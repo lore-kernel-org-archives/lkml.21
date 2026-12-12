@@ -1,55 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797084132;
-	b=DB/d7ES0AvmpTSHmNaS8ZocoVVafs6HG4Jb3YjmhumrXIQAuan9uAEy2UjRjR0dryDsq
-	 3CLxHaOnEw14sUZ9h00qia07Y9Fod7ZiBikP6psWdpOP4eLtgk5QOMPWRU2DmPP3MHPKd
-	 XbkTdasltFBXgtkdiHbtohZLFguvoCIdeAwbt7x3k1nnW37DyFPhsUbaC4bAbkfXcwWfU
-	 sQqEGf5Po01Oo8iuxIwc6QgITvhgx2dSy4GhJpS6Zcw6siNFRjKI6p3V6av/BMNJfuPPx
-	 q96q4Ruib5YnqnMVWuTZ5Rczh1k7yFgoftj7qUfp7cyHF/0V+NaoNT5j4Kd1bT5Hs6w==
+	t=1797084134;
+	b=pcF+P9MmHMNtNQNz2J0Zz9l5/bJM7D7FFxG1h6egPX+WUBeXC2awlIRAsMD+bYV47i15
+	 GR1WC8yEWMa3I07KAF0CzcqoYDOwe02j1bJPBPtlqr5g+3dhh4vWEIDOPVU5ZLV3HbnTs
+	 z3tgWPasY7LFQBAuX+nvsHaJ3j3JAyLiqVYFUWjy1FihsbNpmRmYF0Rxafa0Z96aHjRYD
+	 yBHfj3Stvh7BENet689xtVQFXJb4x58hQ86+j0b2nHBPkzw7vc1ksGgVy9tG4wltZiKvz
+	 +vhB0CL0gcWqXGhTZvCHl3Q1AHAzp6vPOlVhsr/NKvrpsltkS9NlPG6wIlg7z6OcpPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797084132;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=FpfTUGbISlv73rK5Gkwy5xvLX1dr0KLCZy/8ln0j1BU=;
-	b=eqKPpr9EhqFbH3SJk0p0XgDYrZ4ylSR6DK6m1TT0xZViXJ08v23r9J2uXS3r4c8b/UZb
-	 CwN6uEzISeNgD6pdXevCkBE87W+Qoz+HyYGsi1HNona4QVR/q9OzWE2Eq59wtRMYPYhkc
-	 TRgcisM5oxNIsJDc9nEoH0GFUKV0ypKqc1yY/3pFkQbVghyqdMIKVx+94DiN4BVh6cPbZ
-	 GglX9BXiU0RSD1gqUyb2f6WljYmHlW9see4cpfSQd37frV+Km9Z2J2tK51rq46qrjwlM9
-	 n2ONS+OiB38UKUmTjBeRmlmVyACJ1toTuXXj+lf/Vd2L3CW6hqKSiknIBsBOCEVY02g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797084134;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
+	bh=9eVgUDkSpSG9iO9aCIaJLpAxXBKnFxsy7jyto24tqGc=;
+	b=Bsj9PpQ/Mmg9fZ+5cjoDcXuReTWQioEmzkE3H5ZX55ukzPKUDMwX5OutahTlmZ/uDwmu
+	 nNjqtKQXGzwgZg7EJPL1q5c9pZgHPEbzB6Sd81nB8V1NwawbnbCH0LYiBjc16YJ+eoMH4
+	 bLLLGwymV/XJRQCTjIl8w6IrShtZoMbOTL6v24YO87IH/4IK37byy9m0BfT6ELef2Gx10
+	 JwJKMLo1EgNm6XDS7ePqhP64vAPv8utmUOlFu8/mNdtNIxdI3rGLGEld15WO+kiH/2OKy
+	 yUFa8zf3Ugfw5rOZowRa7JRDFnUl1S3MGWOITGTkQ/N1SaPvsPLcQj6XeVwDPZ/470g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEkhWLgr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=wafVr3CB;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DD1NEL9R;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=wafVr3CB;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DD1NEL9R;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97617606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 14:02:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF7C6606A331;
+	Sat, 12 Dec 2026 14:02:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF7C6606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEkhWLgr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E01B1F01562
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 14:02:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797084132;
-	bh=FpfTUGbISlv73rK5Gkwy5xvLX1dr0KLCZy/8ln0j1BU=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=UEkhWLgrpraL0D8QfJguoMoaDMTaP1ncK/eCtzVKqKQWdILGXDHYFUbU4vC5XNRnH
-	 1k1zcxWA4sUOwuQ+miKzFjKa7pi6ujp5SefUX2re8hl1dbJgbizK7WS2ZwKrxDHLTx
-	 ZHvJ0PS4Wc0eVs14RaQpcoSYnvX0Hpj9hLcOpPMzUiFIUfBCFtb97JONhcHLsP4smv
-	 ZHieLyJqq+Lgah8AzTL3ZNjS+GUjDuoTn5xKpgf68BT2KYioLTZ5xwr0XHw6sXH47q
-	 Cz5pwhLXNsFJ+MEvce/6e0xQvns+x6l5SweFlsvSk+dodVc7mBVylqUI/7kimJmQWW
-	 cALwCea0I9enA==
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c525b413cceso273091766b.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 06:02:12 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGfB2dML1Dskb1u2r6dHFS0S8vs6AKBCuIeYmNORUIMSJ0pBb1tYlUvHcs43Q5qIhNWC2mpGUNBE/FwayA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHIZHHrq+BWW5Af5JTIfHfw/03ddSs5WwmbOjHCTDXwYSA1soO4
-	PQzTko8lFbXiQS4wv4Y2NKfjEck7A4fG4FUp+b5YQTOUOqgVnl3JKznb/1LNbCMtj+Nx68TJzT6
-	yCojkuQFnswdvRAXWpBe4cIvlvm2ub4Q=
-X-Received: by 2002:a17:906:5194:10b0:c55:f3a0:42f6 with SMTP id
- a640c23a62f3a-c55f3a04580mr42891966b.18.1797084130874; Sat, 12 Dec 2026
- 06:02:10 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=wafVr3CB;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DD1NEL9R;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=wafVr3CB;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DD1NEL9R
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 55F26220FF;
+	Sat, 12 Dec 2026 14:02:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797084130; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9eVgUDkSpSG9iO9aCIaJLpAxXBKnFxsy7jyto24tqGc=;
+	b=wafVr3CBQknXYD7/B6kgdawvkQujPDQLsPzAjIsv7UYaMpWQiwHEt9FISOH/HxmKaKtoc8
+	acUFIBFPNgTUrxObH5yCkaRghbJjDqGsNGbR4d4vs/9YNtlMgb3kd429Me3ku9JoyaQVCh
+	tDpZ00tRUXQcw6DKRC26FqTo633V3fM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797084130;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9eVgUDkSpSG9iO9aCIaJLpAxXBKnFxsy7jyto24tqGc=;
+	b=DD1NEL9RDcFwdHrm/E//RdwAnPnxXxkm3Jw2M6ynoR/N1A1DIJx/suWodfoCulokCJ+uJT
+	CP5jZy+j69NBUNCQ==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797084130; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9eVgUDkSpSG9iO9aCIaJLpAxXBKnFxsy7jyto24tqGc=;
+	b=wafVr3CBQknXYD7/B6kgdawvkQujPDQLsPzAjIsv7UYaMpWQiwHEt9FISOH/HxmKaKtoc8
+	acUFIBFPNgTUrxObH5yCkaRghbJjDqGsNGbR4d4vs/9YNtlMgb3kd429Me3ku9JoyaQVCh
+	tDpZ00tRUXQcw6DKRC26FqTo633V3fM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797084130;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9eVgUDkSpSG9iO9aCIaJLpAxXBKnFxsy7jyto24tqGc=;
+	b=DD1NEL9RDcFwdHrm/E//RdwAnPnxXxkm3Jw2M6ynoR/N1A1DIJx/suWodfoCulokCJ+uJT
+	CP5jZy+j69NBUNCQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 88F12134B1;
+	Sat, 12 Dec 2026 14:02:09 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id tffHF+FTHWuJNwAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 14:02:09 +0000
+Date: Sat, 12 Dec 2026 15:02:09 +0100
+Message-ID: <87h5giwqam.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: mynameisjune111@gmail.com
+Cc: linux-sound@vger.kernel.org,
+	Anton Yakovlev <anton.yakovlev@opensynergy.com>,
+	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
+	tiwai@suse.com,
+	perex@perex.cz,
+	mst@redhat.com,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	linux-doc@vger.kernel.org,
+	Takashi Iwai <tiwai@suse.de>
+Subject: Re: [PATCH v35 01/16] ALSA: pcm: mark stop-threshold accesses for capture policy sampling
+In-Reply-To: <20261212-fix-virtio-snd-recovery-final-v35-1-01f61ec0cdbd@gmail.com>
+References: <20261212-fix-virtio-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com>
+	<20261212-fix-virtio-snd-recovery-final-v35-1-01f61ec0cdbd@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,39 +120,58 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261212030653.176419-1-chizhiling@163.com>
-In-Reply-To: <20261212030653.176419-1-chizhiling@163.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sat, 12 Dec 2026 23:01:57 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd-hzKLj0q9+ZRTFU_q7b6etgCC5orERyDOrYeSrn29_DQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rQNZBEpny1lWeYEUZyDxmJNcbF5S4zLsJKM_oduoHTU8pFIBlR4EWGl00
-Message-ID: <CAKYAXd-hzKLj0q9+ZRTFU_q7b6etgCC5orERyDOrYeSrn29_DQ@mail.gmail.com>
-Subject: Re: [PATCH] exfat: hash the full i_pos in the inode hash
-To: Chi Zhiling <chizhiling@163.com>
-Cc: exfat@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, 
-	Chi Zhiling <chizhiling@kylinos.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-12.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[14];
+	FREEMAIL_TO(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	RCVD_TLS_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -12.30
+X-Spam-Flag: NO
+X-Spam-Level: 
 
-On Sat, Dec 12, 2026 at 12:07=E2=80=AFPM Chi Zhiling <chizhiling@163.com> w=
-rote:
->
-> From: Chi Zhiling <chizhiling@kylinos.cn>
->
-> exfat_hash() passes the 64-bit i_pos to hash_32(), which takes a u32
-> and therefore drops the cluster number.  i_pos is built as
-> (cluster << 32) | entry, where entry is the in-cluster directory entry
-> index, so 512-byte clusters only produce 16 distinct hash values and
-> 4 KiB clusters 128, leaving most of the 256 buckets unused.
->
-> Use hash_64() so that both the cluster number and the in-cluster
-> entry index contribute to bucket selection. On a 512-byte-cluster
-> volume with 16,000 files and a cold inode cache, du -sh drops from
-> 338 ms to 68 ms.
->
-> Fixes: 5f2aa075070c ("exfat: add inode operations")
-> Signed-off-by: Chi Zhiling <chizhiling@kylinos.cn>
-Applied it to #dev.
-Thanks!
+On Sat, 12 Dec 2026 14:42:10 +0100,
+Joonho Lee via B4 Relay wrote:
+> 
+> From: Joonho Lee <mynameisjune111@gmail.com>
+> 
+> The staged virtio-snd capture path needs to sample stop_threshold from
+> completion context to distinguish free-running capture from bounded
+> capture. Software parameters can update this field while capture runs.
+> 
+> Mark the runtime stop-threshold assignments with WRITE_ONCE and the proc
+> sw_params read with READ_ONCE. This pairs the assignments with the driver's
+> staged-capture policy sampling.
+> 
+> These annotations do not provide a transaction for the entire sw_params
+> update. The driver serializes its cached policy and accounting with its
+> own substream lock.
+> 
+> Signed-off-by: Joonho Lee <mynameisjune111@gmail.com>
+
+Well, there is no reason that only stop_threshold must be ordered, and
+ideally speaking all printed parameters should be.
+That said, you can take the stream lock, get the parameters snapshot,
+and print them out.
+
+
+thanks,
+
+Takashi
