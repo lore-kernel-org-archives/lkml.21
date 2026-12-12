@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797067923;
-	b=ceUSTTivw2WclxagIVuIYmVzBSLIqMD3ORTwR7MRz2Pe2O7icp556KmDrfUNrx8Nt4k9
-	 9MXPHFARQqFBWuaVJiWgwdTnS8sTkwawZ2onKFKUAh2689/WXpDDrlODMEkxjO49RDAvS
-	 QkppWj9gohVHNP8a+/TyQHs3uAKf8NIyPXq/FWkYoDsFNaGTVT+SGRfRQSmPtzMWBUjwJ
-	 fNaChvGKcmDRkVfNXa1sfWdOeyV6W/kE7urF/mNx271qi/PrkauqgsBBYOXytU9HJnLl2
-	 JXBUnr00VlE5OMPq+HkQnfcH/ZFrdDnpF5MBs7x9QP+JSUmDSv3t5qizohik1/7acow==
+	t=1797067929;
+	b=xf+H00z6cC/k0b0lTB54U9BEhI+PF0Q3oMHPs+BIxpE3yTQW8oGVrmWasDjrt+cazhJS
+	 Nj2FZh38f0HV2FYYdAqd4avk2JQn3/2dgIQ27aX9gEy/1deCZrzenVgqYq5awCzwUqCQv
+	 9AWeLz/qQ5TLpCYxfDSG6fkbH85qGle5qzdLVcU6KcFgNsfxBrPDU7X8w6lPxcNOeIILU
+	 SvGC2df/BCX+u1OsUR5xH+9DxKaJtmuSAnvvmLiLqeIFBypDnQU48NdcbuuZIQMgCb2eH
+	 ByWj90VteK8qXrO28w08fdI/NTr4Uq3n5v/AcfPBs/iq72tubfJwLDRE7O35XCNgWXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067929;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=5/l3YH2rDUYQNfW3S8H2jD5lqCPeqq9pUuSLpjHvh7E=;
-	b=feHjvykoltBwL9SBxv4IWofGt4wrKaiFvdxUQJCaHLIBOIHTU80TmgSZSDNR706D1xDq
-	 ONd6SFaTR6FhlMnXC7RTlcnMeL/EcNfM5F/6JwXKMnGQc7MnGWi6DPpljB4u2Jkj7dN6l
-	 Ztg7DfK7Z6b7LhzTFEytNpPER6+/fZir5xtqivaOcpQn4b2NJWQLnzNOaVkPg8hGImB3I
-	 V3jGGzrkp+krzO08BNEqBnhHStQYXChHgiBY/WVXR2M7fZpf4eL7OdfCrujxa+Vs7XlzZ
-	 gqMuUZks8Agol/u8sdM3GkuKOWeL7cuvOBGoUiBFTbBzCj2zpm5lP3n5qzGjA9NTUmg==
+	bh=muKW0NqtL81JwdXtzbB4wX0tH0zC1xHnD+EA4NOpb34=;
+	b=sK9rjtNKa62sw2UIfh5KmPKjspPJp0eqMwr3e1jzqS28J1uvTKwNNQUu9fDF62P8A7I8
+	 3TGupyQYU+dM8ZGntktDmgW6O+EFgd7FtBOuYyEp8Jnm/1juNgMpi9Jf4RFAI9uBqPWnt
+	 u26n4+KrSpX1j8UqcuI7SihI6C0LGWGwvEpkU76MnfHkUEVQHLmtSpTxpScGXVzKnkGFM
+	 ZUrv+1H3uGPs/ITdJIKhUCvyZUnn2mk3dZrDTppimsXSWsaVPRAskrmJCi9JzD6tx55dE
+	 qLxUAeU3vEE/7BRa75p4qDNA8Zl2Ev77lS3Iy9yzespkcSfzvICHIQiizzbQaZqtHhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TGG0Rjq9;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Vwd6SoOb;
 	arc=none smtp.remote-ip=101.71.155.101
 Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED044606A329;
-	Sat, 12 Dec 2026 09:32:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED044606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 820BE606A31A;
+	Sat, 12 Dec 2026 09:32:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 820BE606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TGG0Rjq9
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Vwd6SoOb
 Received: from PKU.. (unknown [61.148.245.227])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad9a93d;
-	Sat, 12 Dec 2026 17:31:58 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad9c273;
+	Sat, 12 Dec 2026 17:32:04 +0800 (GMT+08:00)
 From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>
+To: Ulf Hansson <ulfh@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
 	Hao Jiang <haojiang@stu.pku.edu.cn>,
-	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
+	linux-mmc@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] ASoC: wcd-mbhc-v2: cancel button work before freeing MBHC data
-Date: Sat, 12 Dec 2026 17:31:57 +0800
-Message-Id: <20261212093157.2754847-1-haojiang@stu.pku.edu.cn>
+Subject: [PATCH] mmc: meson-mx-sdhc: disable the IRQ before disabling the clocks
+Date: Sat, 12 Dec 2026 17:32:03 +0800
+Message-Id: <20261212093203.2754918-1-haojiang@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -61,90 +62,100 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa269984c1903a1kunm5835927811139a
+X-HM-Tid: 0aa2699864ec03a1kunm2aff96c41113ae
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCT01LVkgfSk9NGkoaHR1OGFYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQk9IVh9PSx5PHx9OTRhNSVYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
 	9ITFVKS0tVSkJLS1kG
 DKIM-Signature: a=rsa-sha256;
-	b=TGG0Rjq9P1EOPzXlImDcdl5ArasuteDvDFXVTQsu/TD51d99YLXYLQxsxGTXMK18Ij9ZPINrCIYWsS9Fd6u1SQKrWlwk4jVN7gM51A5F7wiWvaKInNE87ko7giOFMmdqDVgm14nBlQ5qldwV9tX/lMFQIh5qtyXGznPrhphz3sg=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=5/l3YH2rDUYQNfW3S8H2jD5lqCPeqq9pUuSLpjHvh7E=;
+	b=Vwd6SoObtOE54kGci7QHjldkTIDj5MkWCzj0Pz90w4Oj9aqOfotpwnlpZFStGCQYycptURXhDDi3vD6mlQtwmijBApYf2q756s23oCBWfVIl/DlKiDXXkn6xT7m2MjFDyYFiylVrsfpCGawq9CfZAEj2cZuMatZ6KymrI780SeM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=muKW0NqtL81JwdXtzbB4wX0tH0zC1xHnD+EA4NOpb34=;
 	h=date:mime-version:subject:message-id:from;
 
-wcd_mbhc_deinit() frees the MBHC data but does not cancel
-mbhc_btn_dwork.  The delayed work is queued by
-wcd_mbhc_btn_press_handler() with a 400 ms delay when a headset
-button is pressed.  If the codec is removed or its component is
-unbound while the button is still held, wcd_mbhc_deinit() frees the
-struct wcd_mbhc while that work is still pending.  When the timer
-expires, wcd_btn_long_press_fn() runs on the freed object and reads
-mbhc->current_plug, mbhc->buttons_pressed and mbhc->jack.
+meson_mx_sdhc_remove() turns the controller clock off and returns before the
+interrupt handler can no longer run.  The IRQ is requested with
+devm_request_threaded_irq() in meson_mx_sdhc_probe(), so it is released by
+devres_release_all() only after .remove() has returned.  Between
+clk_disable_unprepare(host->pclk) and that later free_irq() the handler stays
+installed, and nothing waits for a handler that is already running on another
+CPU.  An interrupt that arrives in this window, or a handler that was already
+entered, runs meson_mx_sdhc_irq(), which reads the controller registers ICTL
+and ISTA with regmap_read() while the module clock is off.  The comment above
+clk_prepare_enable(host->pclk) in probe says that accessing any register
+requires the module clock to be enabled, so these are register accesses to a
+clock-gated block.
 
-The window is deterministic rather than a narrow race: the work is
-armed 400 ms before it runs, and nothing in wcd_mbhc_deinit()
-cancels it.  The accesses are inside the driver, so this is a
-use-after-free of the driver's own object.  A kernel with
-CONFIG_DEBUG_OBJECTS enabled can hide the problem: timer_fixup_free()
-deletes the pending timer while kfree() checks the object, so only
-the "ODEBUG: free active" hint is printed.  The KASAN report below
-was obtained with debugobjects disabled, as on production kernels.
+We observed this on 7.4-rc6 in QEMU with a stub platform device that provides
+a fake MMIO window, clocks and an IRQ; the driver module was unmodified.  A
+kprobe on meson_mx_sdhc_irq shows the handler entering 209-214 ms after
+clk_disable_unprepare(host->pclk), with the IRQ action still installed (the
+devres IRQ has not been freed yet).  In that run the register read returns all
+ones, the handler takes the RXFIFO_FULL/TXFIFO_EMPTY branch, and dereferences
+the command pointer at meson_mx_sdhc_irq+0xc7 (cmd->error = -EIO with
+cmd == NULL); the report is below.  The all-ones value is how the stub models
+the gated bus - the register access that happens after the clock was disabled
+is the defect this change prevents.
 
-Cancel the delayed work before freeing the MBHC data.  free_irq()
-for mbhc_btn_press_intr already runs earlier in wcd_mbhc_deinit(),
-so the threaded handler cannot queue the work again after that
-point, and cancel_delayed_work_sync() then removes a pending timer
-and waits for a running instance to finish.  The cancel is
-unconditional, so it covers every codec that tears down through
-this helper, and it does not change any lock ordering.
+Stop the interrupt before the clocks are turned off: in
+meson_mx_sdhc_remove(), after mmc_remove_host() has returned and before
+meson_mx_sdhc_disable_clks() and clk_disable_unprepare(host->pclk),
+disable the IRQ returned by platform_get_irq().  The handler stays
+registered with devm_request_threaded_irq(), so devres_release_all()
+still releases it after remove() returns; disable_irq() keeps
+meson_mx_sdhc_irq() from being invoked while the clocks are turned off
+and waits for both the hardirq and the threaded handler to finish.  The
+disable is deliberately after mmc_remove_host(): that function may
+issue commands and wait for their completion, which needs the
+interrupt, so the IRQ has to stay enabled while the host is removed.
+The clocks are still on during mmc_remove_host(), so the handler can
+run safely until then.  No handler is running when the clock is
+disabled and no later interrupt can enter it, and no explicit free_irq()
+is needed.
 
-Fixes: a5475829adcc ("ASoC: codecs: wcd-mbhc-v2: fix resource leaks on component remove")
+
+Fixes: 8f4ab5abbbb6 ("mmc: meson-mx-sdhc: Use devm_mmc_alloc_host() helper")
 Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 ---
-Tested in QEMU on Linux 7.4-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
-CONFIG_DEBUG_OBJECTS=y; booted with no_debug_objects because
-debugobjects would otherwise cancel the pending timer and hide the
-use-after-free, while KASAN, lockdep and the other checks stay
-enabled).  The window was opened by unbinding the codec through the
-driver core; a fake codec provider calls wcd_mbhc_init() and
-wcd_mbhc_start() from probe and wcd_mbhc_deinit() from remove, the
-same calls wcd938x makes, so the freed object is the driver's own
-struct wcd_mbhc.  Without the patch the signature appears in
-wcd_btn_long_press_fn() (4/4 runs, including an unbind issued
-immediately after the button interrupt); with the patch the same
-sequence produces no KASAN report and no ODEBUG hint (2/2 runs).
-A reproducer is available privately on request.
+Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y,
+CONFIG_DEBUG_SHIRQ=y and CONFIG_DEBUG_OBJECTS=y. With the unmodified module
+the handler was entered 209-214 ms after the module clock was disabled in 3
+of 3 runs. With disable_irq() after mmc_remove_host() and before the clocks
+are disabled the handler is never entered; no crash
+report appears in 1 of 1 run, although the fake interrupt is still
+delivered inside the same teardown window (it is discarded because the IRQ
+is disabled). A reproducer is available privately on request.
 
- [   13.078484] BUG: KASAN: slab-use-after-free in wcd_btn_long_press_fn+0x15/0x50 [snd_soc_wcd_mbhc]
- [   13.078491] Read of size 1 at addr ffff88800b9e3a00 by task kworker/0:1/12
- [   13.078504] Workqueue: events wcd_btn_long_press_fn [snd_soc_wcd_mbhc]
- [   13.078550]  wcd_btn_long_press_fn+0x15/0x50 [snd_soc_wcd_mbhc]
- [   13.078557]  process_one_work+0x5a2/0xcf0
- [   13.078625] Allocated by task 77:
- [   13.078639]  wcd_mbhc_init+0x97/0x630 [snd_soc_wcd_mbhc]
- [   13.078704] Freed by task 72:
- [   13.078718]  kfree+0x31f/0x500
- [   13.078749] Last potentially related work creation:
- [   13.078760]  __queue_work+0x743/0xaa0
- [   13.078764]  call_timer_fn+0x120/0x3a0
- [   13.078767]  __run_timers+0x30f/0x560
- [   13.078830] The buggy address belongs to the object at ffff88800b9e3800
- [   13.078830]  which belongs to the cache kmalloc-1k of size 1024
 
- sound/soc/codecs/wcd-mbhc-v2.c |    1 +
- 1 file changed, 1 insertion(+)
-diff --git a/sound/soc/codecs/wcd-mbhc-v2.c b/sound/soc/codecs/wcd-mbhc-v2.c
---- a/sound/soc/codecs/wcd-mbhc-v2.c
-+++ b/sound/soc/codecs/wcd-mbhc-v2.c
-@@ -1626,6 +1626,7 @@
- 	wcd_cancel_hs_detect_plug(mbhc,	&mbhc->correct_plug_swch);
- 	cancel_work_sync(&mbhc->mbhc_plug_detect_work);
- 	mutex_unlock(&mbhc->lock);
-+	cancel_delayed_work_sync(&mbhc->mbhc_btn_dwork);
+[   12.189964] BUG: KASAN: null-ptr-deref in meson_mx_sdhc_irq+0xc7/0x1a0 [meson_mx_sdhc]
+[   12.189989] Write of size 4 at addr 0000000000000020 by task reproducer/84
+[   12.190144]  meson_mx_sdhc_irq+0xc7/0x1a0 [meson_mx_sdhc]
+[   12.190238]  __handle_irq_event_percpu+0x110/0x430
+[   12.190496] BUG: kernel NULL pointer dereference, address: 0000000000000020
+[   12.245725] RIP: 0010:meson_mx_sdhc_irq+0xc7/0x1a0 [meson_mx_sdhc]
+
+ drivers/mmc/host/meson-mx-sdhc-mmc.c |    5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/mmc/host/meson-mx-sdhc-mmc.c b/drivers/mmc/host/meson-mx-sdhc-mmc.c
+index fb49ea712..68a0cc924 100644
+--- a/drivers/mmc/host/meson-mx-sdhc-mmc.c
++++ b/drivers/mmc/host/meson-mx-sdhc-mmc.c
+@@ -853,9 +853,14 @@ static int meson_mx_sdhc_probe(struct platform_device *pdev)
+ static void meson_mx_sdhc_remove(struct platform_device *pdev)
+ {
+ 	struct meson_mx_sdhc_host *host = platform_get_drvdata(pdev);
++	int irq;
  
- 	kfree(mbhc);
- }
-
+ 	mmc_remove_host(host->mmc);
+ 
++	irq = platform_get_irq(pdev, 0);
++	if (irq > 0)
++		disable_irq(irq);
++
+ 	meson_mx_sdhc_disable_clks(host->mmc);
+ 
+ 	clk_disable_unprepare(host->pclk);
 -- 
-2.43.0
+2.34.1
