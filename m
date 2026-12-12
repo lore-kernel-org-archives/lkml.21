@@ -1,93 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797058254;
-	b=ie2XfVbmKR43jKHUDQ9Mjzvu9QrSo/6RZ77p03hN8yGRuybZGbGazzosLeRGStEoF4Hj
-	 0gtaOf82XAXEWOuyY2/2htHXPHYdraHy6Txkcn8L2/vrmvASPrc74pA+BM/k1JUQkSyLN
-	 UlKW0jc/tjefmuvjn/G2gRUEGrwY1BgZwBkXoWYQ6kJOi8NOuuLSal9r/ZOOfUyqIoGaK
-	 NmQOwsQ301wBfA1hf4oL3CcYI1cErM2xrZzL4of5UkiP0nLBmyArbMFBsi+3zQ9ZzCdJE
-	 OUwpjLgLLLlPBhTj1eQUToyNxhKEoVOwXyRm4yONW9s4e32gggHQlikZiakh+bppk/w==
+	t=1797058327;
+	b=q6DNQRHuQMtsbammla+peSLLafGlYlopUopzbptMhxf254WkI4dm0PQhcQxMzme3x45g
+	 IJlgX6RSwKy85jEAu7LPXkB5KVG4KMhspzIpg3aVaVO36fpCFNobUT0sM1S3IVXwHfv12
+	 IdhMoVLlRSh7PfAbITU3KRasB3HzzwhVFUnQFrbf4v0zBBXjQuMkhbQiZjdl51BRG+VO7
+	 xj4Wr8IRqTo2piE40hH37GJ1vMNotVUTeoUCeJhQTLzS9ke/DJbspv6g5ZEeABCV/Jk2N
+	 G2BFJGYwWyfNKFacBs/qKSIFzz87yeFNIJZD8t4u1QpwbRfH82sERIyC7yq40/LCC0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797058254;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dylFjc8vrd+FDZmGgukifMfSMyPxTCS03N3zJ9AmtP4=;
-	b=3xj/ulkCxLiDSN2jncCn7eKZPBKuuwvM4T1FCUCpclLALkss3uKzG6N6dhHHB6UJ10Ph
-	 lPaDL2DQ0F+rOKWNTV7qCSZ2a+JN9K86OZNdltYkXKmZAgJpANNAXfET916QLa7ocksDY
-	 BbLf5Hwd4aj52MeL1cbfRnQtOug0691cNTjNSeGESNMF7cZhSfeLy6J57x0dUYpJh9RSB
-	 Lr2zdsTvoNIpPD/g9mvCNsec40xJ+kWVeCRvVgcftdF0lCzUxfbyaXz+9+YV97ry5h90y
-	 W1HqGgvkWEw1HhyKXI7WPOlSQuzTJC7DLf5Y9oTctv1V8pgd9eL9e5RQd003NZxHlHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797058327;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=TsGRCRQvKUVSPH9oYMPeJOZUKz4TzQ0tm0YGa7v2keo=;
+	b=HTVRpBJNwJWZCGJxA3Zg5XaWGFcDyfP4CocdBuxPyfr28Yg3t9SdLfUmVRbJ9K2g6/r7
+	 LFyf5RsinZ6AktBwKvJSG8amu/fpLAiAXFNvJ8u4h+xw/mNAluDsIOxF2iaZfEnCpupxh
+	 Zx70aXpV5E4IUd7BXLUjjkZDFfqck/+Zi5VbpWue9r8UuQ4IeiPgUD0iV1114sOgbEepB
+	 0fHq5omiAyBcFGecXeih3pivsKYGyeAw6JiuiDiUXRb/eOY8eq1d0uNVfUzBOmqOO+Ly0
+	 f0+7nPGsZN36sGjbwD+Eh1XODcefbgG4zesMGQjdGm65W1xBTN/BJuGaaa9I5ryS6Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TbsYZPrB;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=codeconstruct.com.au;
+	spf=pass smtp.mailfrom=codeconstruct.com.au;
+	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=a4KoZCHD;
+	arc=none smtp.remote-ip=203.29.241.158
+Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D123A606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 06:50:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D123A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64EBE606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 06:52:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64EBE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TbsYZPrB
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b8b77ce866so100830a91.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 22:50:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=a4KoZCHD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797058253; x=1797663053; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dylFjc8vrd+FDZmGgukifMfSMyPxTCS03N3zJ9AmtP4=;
-        b=TbsYZPrBvJyxlFDndTTKGftACLvEuGNDsoOAzGM85K3L5E15eAfXCNQ67RPSdZOSOv
-         akRJnLs7OswJIUtrWH5840buDIpgydsLByWpsExcq7nhjRwu6W+VH5RnAIl85TUXhOKw
-         EQ4F8IRuJSb5dpco9jgVgV0l21qkqEZvQKW29V2dvxG9Wy27FYc5p0r4OsFqmz2JHFWY
-         qeK7UeUuOBZhS6FfmaZpjiLQRDrhaaeepaMPom/AIuScCU1CaphvlbbCXSpe1sKryqxv
-         WkZzQdFulvTXMLIvVV5ZkAEI5C5ylfJoRbUlwYnsw6OG9iPHGcvdGZuVsNmDYJXnn1fN
-         etkg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797058253; x=1797663053;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dylFjc8vrd+FDZmGgukifMfSMyPxTCS03N3zJ9AmtP4=;
-        b=0W3rZcRIZX+Sek/kGhksZfERXKI/LCCY6SLcBOCJX0yhs+gza+cW5cFEbQ+1sxP4DR
-         8HeIzfjU0J6Osn1xATBwQVHSchIbfuR6BhjoW4Bkx3ZAKkesV/YRBjsWl8eekngRTZ+O
-         k7A2zCmfWrmqYHq6piFxGXYBQsdSxd65pffDkvz7cuhbsQ8MqePEj2OBEPyN2J5COxu7
-         viUfr8pFfequ+5W++Mf12t12jiyDP0xEWxtFeGUPJ0TN8RzMDRvR3DThgR/zCIzaNWFM
-         7Tu4ZX4mINHvIa3qMbXnf5Dkw56Z7W+BeD1ne6IJSMCB0b0PO0pKMLNlfAHXzP1De60f
-         7VKQ==
-X-Forwarded-Encrypted: i=1; AL+hErEIHNuSsJkIGTkhQgfgu9KO8/pwZvYWZ+JcWbqlKCCMfDJVG3LUNzheTq0SyJHv7FNj2HW/HCoiQo6D7b8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH6OsjHMuqmQKtZ51yCHtAUpwkJJpt5mnbcKdFphUwOcFtVqp9A
-	0lVWZ5yo5H54ChNV2zsfMMXxJe2I21RUWilM9dv18i3kfsKP05S7wxz6
-X-Gm-Gg: AZFdTZcZ4qG48f8tKSrcIA2MHptCZruCypdQaFH8TuDrzjLNefExH8uzpyuHjC+SR6T
-	kohoyG1gDcBGsrTc2wrzuBHhEfBZsm8PU7Za66hKCilG+aNX5/BXnnoTnF3e6cLC8wUEM8V0LHk
-	MRD8h6jWpZPM0GA1AIipu/I9fCsdXnSTB0kVTSUQgTQT5Vsh9SDQwkWVi02wykY1AstOV6clVzh
-	zqUzx1Yfzs2bqvQUmFDDAZks1AFR8+TpQgWdCUN2bC3/Go3NSCSno1z4J9pJ4TwHJztlThIieVA
-	U3xdA75yXe5LyR0xOuZj+lKWfcRmUxXO4K7nJt5Kgl2PdkvO840Oq0t7sklzI8Cl/2r+Koh3GeV
-	JYcmZhlClVPnuciDYmhHoL7GF1B8DyRrNDiC7FM5HmELc8BBC53WEAEjf0nJIfhn8HTHoNTvxjW
-	Dws8qO8+PMOcXcHpPdcBs+ydR4/0H4Ajptez9S5HfM6LqnX0613aulMnY+7C4wVK29SEqIWYD9f
-	1lQRFmK598V5TJcfqF0wXK27bCwbkWpKkiKrFE68tDW2XUHgkGZtfscSOXnpSyDSqECnkfyJ172
-	oRaLgM+PhTVcArYfwVC2JjNeBA==
-X-Received: by 2002:a17:90b:1fcf:b0:3ac:73c7:9c07 with SMTP id 98e67ed59e1d1-3b8dccc7cc6mr1795603a91.0.1797058253078;
-        Fri, 11 Dec 2026 22:50:53 -0800 (PST)
-Received: from WirsDesktop ([159.226.94.124])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf500fccsm6918363a91.12.2026.12.11.22.50.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 22:50:52 -0800 (PST)
-From: Li Sheng <wirsbf@gmail.com>
-To: Min Ma <mamin506@gmail.com>,
-	Lizhi Hou <lizhi.hou@amd.com>
-Cc: Oded Gabbay <ogabbay@kernel.org>,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Li Sheng <wirsbf@gmail.com>
-Subject: [PATCH] accel/amdxdna: validate element_size in amdxdna_drm_get_bo_usage()
-Date: Sat, 12 Dec 2026 14:50:48 +0800
-Message-ID: <20261212065048.366739-1-wirsbf@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	d=codeconstruct.com.au; s=2022a; t=1797058324;
+	bh=TsGRCRQvKUVSPH9oYMPeJOZUKz4TzQ0tm0YGa7v2keo=;
+	h=Subject:From:To:Cc:Date;
+	b=a4KoZCHDDekjUMqkTIrqlVBRqUJIi1vcNgGAPoghosDMWY4AZ/fd4idIJveG4EooV
+	 Aunp4elIMS0LTgVA/mixAyWvrGQ82zFvEdcN7qZIRzu2WiVHc7bplH9+sTuWAsPOo3
+	 i8y83xaDIuvmTHzE2wu2qGxobrJmaHzhAcfelkEr3I1x9Lc3xHEMET3na2faEUdTlt
+	 3UHDFbo0aOPwXCeA/SaEBXJFBqyCBrPXPspid1hC/6PAS+LypIqLijzHFYKH1/YOWv
+	 KqPp98dz6u3lxO9GTVsb1rq1+X1YFKlAcrRtJgNwAmvksAsGBmEtyveD7rA4MvhIGs
+	 /qGrwpwPR56zw==
+Received: from [192.168.68.117] (unknown [180.150.112.139])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id CD1B860866;
+	Sat, 12 Dec 2026 14:52:03 +0800 (AWST)
+Message-ID: <08cf881529c9edc4797efac85cc5f627b7894ef1.camel@codeconstruct.com.au>
+Subject: [GIT PULL] aspeed: First batch of driver changes for v7.5
+From: Andrew Jeffery <andrew@codeconstruct.com.au>
+To: soc <soc@lists.linux.dev>
+Cc: linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org, 
+	linux-kernel@vger.kernel.org, Joel Stanley <joel@jms.id.au>
+Date: Sat, 12 Dec 2026 17:22:03 +1030
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,46 +64,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-amdxdna_drm_get_bo_usage() copies min(args->element_size, sizeof(tmp))
-bytes from userspace into an uninitialized stack variable tmp and then
-reads tmp.pid. Because amdxdna_drm_get_array_ioctl() only rejects
-args->element_size == 0, passing an element_size smaller than
-sizeof(tmp.pid) (1 to 7 bytes) leaves the remaining bytes of tmp.pid
-uninitialized, causing an uninitialized stack read (and allowing
-if (!tmp.pid) to leak whether those bytes are non-zero).
+Hello SoC maintainers,
 
-Zero-initialize tmp and reject args->element_size < sizeof(tmp.pid) with
--EINVAL.
+A small one this time for the ASPEED SoC drivers.
 
-Fixes: 1f513a3ec3a9 ("accel/amdxdna: Add per-process BO memory usage query support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Li Sheng <wirsbf@gmail.com>
----
-Compile-tested only with W=1 (CONFIG_DRM_ACCEL_AMDXDNA=m).
+Please pull.
 
- drivers/accel/amdxdna/amdxdna_gem.c | 4 ++--
+Andrew
+
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4=
+:
+
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/bmc/linux.git tags/aspeed=
+-7.5-drivers-0
+
+for you to fetch changes up to d44af30861244de025488fc7f56f54b6006caffd:
+
+  soc: aspeed: lpc-snoop: Switch to __nonnull_args() macro (2026-12-08 17:2=
+1:12 +1030)
+
+----------------------------------------------------------------
+aspeed: First batch of driver changes for v7.5
+
+Just the one tidy-up, adopting the __nonnull_args() macro in the
+lpc-snoop driver.
+
+----------------------------------------------------------------
+Dmitry Ilvokhin (1):
+      soc: aspeed: lpc-snoop: Switch to __nonnull_args() macro
+
+ drivers/soc/aspeed/aspeed-lpc-snoop.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/accel/amdxdna/amdxdna_gem.c b/drivers/accel/amdxdna/amdxdna_gem.c
-index f14484bc3..954c8a8b7 100644
---- a/drivers/accel/amdxdna/amdxdna_gem.c
-+++ b/drivers/accel/amdxdna/amdxdna_gem.c
-@@ -1531,11 +1531,11 @@ int amdxdna_drm_get_bo_usage(struct drm_device *dev, struct amdxdna_drm_get_arra
- 	char __user *buf = u64_to_user_ptr(args->buffer);
- 	struct amdxdna_dev *xdna = to_xdna_dev(dev);
- 	struct amdxdna_client *tmp_client;
--	struct amdxdna_drm_bo_usage tmp;
-+	struct amdxdna_drm_bo_usage tmp = {};
- 
- 	drm_WARN_ON(dev, !mutex_is_locked(&xdna->dev_lock));
- 
--	if (args->num_element != 1)
-+	if (args->num_element != 1 || args->element_size < sizeof(tmp.pid))
- 		return -EINVAL;
- 
- 	if (copy_from_user(&tmp, buf, min_sz))
--- 
-2.56.1
-
