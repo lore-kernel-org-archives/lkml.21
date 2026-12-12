@@ -1,80 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797046101;
-	b=jnSwP+WTkdyAAKWkNDPgiedDA/3gXCgX2zy8+hbqevrc+q2viwWJ00HYqNwQb9yRzqcY
-	 4xLRuVbeofr3+nJXBD5SsRYbhcyDF8kJuviFxPBgXUx75aDwh/a1G/2uktzdG97bVBsz6
-	 wiLgZil1wwJdzzL2F0/pBPZVY1xMffdjjpdyLmWkMpw4RTNN1Jm/89c9ihoUb31NQEPI6
-	 q0XGxDz4/0wGUSgTFNW4c5lMyGn09A6u8bSZ3yfL1snNJjNUbRYXJ1F4nLrLuM1v6+oPT
-	 bc4QWPlzMlZKL5+0yFKKiQWLqyo9vOMHF0kMitKW9rI0S6KhC8FaBwZrdcB2DNz/SeA==
+	t=1797046392;
+	b=NixT5mfAbXITUef94OQ35CO/OPuq7mmjsOcqGJ6Yj/KAb2jgyzrRnXAlueXZ1kCP7gGL
+	 XOWuGwWYmaT3atH+oUIMVumr6CyjuRNNAoOrVisv7xw3IbfX0HNFBI5d20p9jQx2HWB/E
+	 KmG6ZLAGJ/tM681DBwDU02TnuDvXKL+5aAJVRGpS7SNh6mZoXZ7lOnQSzsFq3xOWYthph
+	 MdZk74XPRPgXOuHFPdaCYHN374soX+ud027k3WX1VN0+wCsa3vwLnR2jguLprozjdlvZb
+	 Si5ymtU962xckHC1+QU6g2JqTSsMWAUKHyN9vkper2PhZRXGwU+7ye8fxliHdhnn0cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797046101;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=rULKnuB2iH/wTG0KQBLLy6LOYqt/UoPa1bwQRoP/NXI=;
-	b=RVi2M1/VlZU6zfzI+K+ERFWeVzHYEXmhRcrFmQ1a/rf3cZ6ak8C7hml48CAe8gpkP+Vr
-	 TLguaazLukrMrSOQosN3h0OitQDIYlN9y8E1TRTt2YeHyZkvwSaC0ZzJnD9Jt0OgU6K6i
-	 aPPMTHtFn+NV8K7D9ogmT6p6kgfYzFdhQr50wdAcsKOQZMWNymr+o57yFJhq3iRrQZKSz
-	 /ijbJP7VDXbeulyIsOdhepHNMlKiQJ0gmrrMTp/Y0FIzAtg4+i2hsTNjR3wrmu3pgff3L
-	 sPEJHzYr5bzLNHK1daqrdmfUqh9RDjaBwAKf+P6fCFaahjsJsBDXZmGia2npMW6v+cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797046392;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=jJIHl10zJabxM4qsTgNj0Mv5t2OVS+g0mhlwOTj6hyY=;
+	b=EVklRxBOU0FnS+lH9Pg1H6apR6CaQKFRcl18i9px6RNuiYWafS21NThRD9AOQrDpaBT8
+	 DzLzPoYOfNfpimC1Wdfryp1E9aVDzpnecu/f75GuislLwzXgYf8b7sLtq5CEczrSjDOKD
+	 K4Rk4PzP3w/t4a+SlpZU4K8DD27KT4gv7Q3Y5M38sYBXF+SVvH42Z2TQu+RizFtLllXhM
+	 9K7LQpCoMqq8Humhq9M+evO0ds0Ha/+mfgaYYgLJedTPx+0Mjq3Qm22kbGOaUgvC4mKFF
+	 pfFFncZdLmOd179Sh4lOSJHFHjN4K86ElHjYbjHxLvZcS9R5raVITy3AMikJfdMup+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=wYPkAaH9;
-	arc=none smtp.remote-ip=43.163.128.50
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.50])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=g2OPhBO5;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7DEB606A32E
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:28:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7DEB606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9387E606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:33:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9387E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=wYPkAaH9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797046089;
-	bh=rULKnuB2iH/wTG0KQBLLy6LOYqt/UoPa1bwQRoP/NXI=;
-	h=From:To:Cc:Subject:Date;
-	b=wYPkAaH9KyHIGT7oEayp/n1KJ0gGbYIjiyjb1SgQVgYI7DFBc+dS3DDE8lmuT5ia2
-	 6lbUwcZYac9WYi0iCzcne2b8HyspFtSQqe7WCxv4bCkcuupQRBT/rbaQfV5RFaN/MI
-	 wAV8o7WPWYoV8INv+eUOeUo0oLRINpFR/byJ2Fwo=
-Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id 70631EA4; Sat, 12 Dec 2026 11:28:06 +0800
-X-QQ-mid: xmsmtpt1797046086t3gf3lug1
-Message-ID: <tencent_6FC847B01F1D64D1126C7B1EC638C71F0907@qq.com>
-X-QQ-XMAILINFO: M1rD3f8svNznXpMMqve4fHGYC1Cm8YZhIBDYTnjuMoQVtTu2HS0a0a8MN/l2aG
-	 uXoDPF0fYPyhY3W7ziiyqJIRxjBBNJGUXWgMFhgX2S1aie1wJW+YfBG9ng+xMVu0CWGdmo6x7sV/
-	 G2ntBvIHfbjw0cg0KocFy+z7Iub9iUw0z9Ll9Ya7CCWUC9jTDEwR7j/QjRbfKzdU5zKGsJqBt3/E
-	 cFxe8d0ORAGzd+Q/SRnGMH8wz5hW1BkXDubwf6uKY0xXiqWYOshoTElkcMOZjZ1jxgSGB1Ctrobg
-	 dX/BnjC6SUFKqUVyXJTC2Qr/HcXO2QGBnGv4+T9YF14uQUTi5eHDNMj614sqcILVHroQRqtE6jIl
-	 S343/9ZxB+Cd2R5UD2Z51vrq8boo81uq9Chm9r3N+m0lbXjk/J8nGXiPpI9n8XaPh0qZZVUrJnwz
-	 eUcLXLtJ+fzJZVNB4RDh7bk5gmeNHUgbokWTnktdmRXAiW8g7joWf1V9O0OQS7Xjod43b/i2LcK6
-	 MI1Lzfcbl53YBhYmIbx9gRmqIQjtroBFVC5yJ0xfzjHj+MpDRTANbD7nmtoU1SlKSs96aS/uKDI6
-	 kjy0U3gsMT3GbmyvqGKb82Mlc+NmZkbX7w92R8X2PBS/u3UowFdvIJPbRDbMqOg3emVvQ1MRq2kl
-	 CpBnNqFhtXx62Scn1BMuYKI5/MJjoiP/p5LbcttcXJtr0SRjgQPconN1lkyhe8WMpvKG+oDJQ858
-	 OkdGHjC400GLLJOqhNMv1fNO0cdoTbI0FAbZN7XaVNaVXAwEtkbxLh+ZsR7SnKlXTjVuc2mxbmiq
-	 rKrX9AKfM4JJ5TS0EtoMzozB8trQSRRxAdurmtS8aP4K1eqa5Dz5f8uFMYrmsBWSk64KieZhYdxw
-	 Mn+pTwUsXjzqnQNbXbCiFuYPM/HTUm65rbv5eQxbLMjMSHmGDlZyPnTZsCZznZiUNb9SqQKrLycN
-	 PfJCFlExS9jmNu8aUYpXAt7LjjCKz2Wovq+YGMpEqjaoDDw9B/d7iFAZgJ0cOGTE0iNe9x2wJb8U
-	 V+0D0G8GULvfcuMcqo7F1893jceo9fxe5vZsVb4DPTgGYzg+g2olZoD8q/jPg=
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: Lingfei Cheng <chenglingfei@foxmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-kernel@vger.kernel.org,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	jinqian@android.com,
-	zyy@google.com,
-	rppt@kernel.org,
-	kees+treewide@kernel.org,
-	o-takashi@sakamocchi.jp,
-	dakr@kernel.org,
-	u.kleine-koenig@baylibre.com
-Subject: [PATCH] platform: goldfish: pipe: release the IRQ before freeing buffers
-Date: Sat, 12 Dec 2026 03:27:58 +0000
-X-OQ-MSGID: <20261212032758.25937-1-chenglingfei@foxmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=g2OPhBO5
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 2226340E01B5;
+	Sat, 12 Dec 2026 03:33:09 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id 1nmc73V34vJ6; Sat, 12 Dec 2026 03:33:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797046384; bh=jJIHl10zJabxM4qsTgNj0Mv5t2OVS+g0mhlwOTj6hyY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=g2OPhBO5+d7VA8H0Cwf71XvLnf5C9Jg0sVTLdy+wJMyVSZwXDgyDmtqrz6MxrnwVV
+	 3t+torlnGGLz4jmx98U2G/S/abjejswq+ATwLgrMvZLmzXkNb0I5RhRzBoQ4LmAwjO
+	 3qVouIKXm+VIyPRm2ZCF9aR5OEIDRF8V6r1Ur1SmkrJ67bVyimf2HYg8O21wZouJDt
+	 b7QFFU2C5N0Y/dW76ZIeZz0ZDlh6A+R58oh5Cw02u78uDQYfU3L1lKKb1kixfHo/Bp
+	 8Xtl20A8m1OX+ng+LohdVSSbMHIdcyR9c0PUPC8aCp3Zh7zE4qfqdQ3zY/FffyYjkc
+	 Qv54+/KcP7Yq+oZGQ/d8t5GnI3qVEaXI+gHiRw/Mfvo9f30DtfbxF4q7hK4Kp+h5ds
+	 IAvPbBkaUgMhe7v2N+9JZK9PXaEaIvhVmmHpvZ6sjictLcemQvIYxCm+QvtaIkqkFR
+	 804uElzX6dJEtTRRcKHo4q8k7NnoHb3kPOgIOPq3D/ADhaOEKp7zCKF17nW0xZOtb1
+	 rxWSZhOu7iYRRRsFRWNmAXCVBoNqO56jCytg2s9pdVDsAtDpMQsutUKsjiEQssJqIw
+	 FRtkK2w6Qpqfnc7H7E0HsAKl4xJ1SKe9oZ4QWd+NpRzH7akx+bVq8LFkUP8mjYZuEb
+	 9VH+bGsK6dOeaImSzEvFNpUE=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 36A0740E00B8;
+	Sat, 12 Dec 2026 03:32:49 +0000 (UTC)
+Date: Fri, 11 Dec 2026 19:32:46 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Reinette Chatre <reinette.chatre@intel.com>
+Cc: Tony Luck <tony.luck@intel.com>, Fenghua Yu <fenghuay@nvidia.com>,
+	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
+	Peter Newman <peternewman@google.com>,
+	James Morse <james.morse@arm.com>, Babu Moger <babu.moger@amd.com>,
+	Drew Fustini <dfustini@baylibre.com>,
+	Dave Martin <Dave.Martin@arm.com>, Chen Yu <yu.c.chen@intel.com>,
+	David E Box <david.e.box@intel.com>, x86@kernel.org,
+	Christoph Hellwig <hch@infradead.org>, linux-kernel@vger.kernel.org,
+	patches@lists.linux.dev
+Subject: Re: [PATCH v14 04/24] x86/resctrl: Apply Intel MBM quirk from
+ rdt_get_l3_mon_config()
+Message-ID: <20261212033246.GJaxzAXlK2zab1slYg@fat_crate.local>
+References: <20261019205031.16977-1-tony.luck@intel.com>
+ <20261019205031.16977-5-tony.luck@intel.com>
+ <4fd631e9-e02a-4494-a331-fce056a20bc2@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,55 +89,171 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <4fd631e9-e02a-4494-a331-fce056a20bc2@intel.com>
 
-goldfish_pipe_device_deinit() frees dev->pipes and dev->buffers.
-The shared IRQ remains registered until devres releases it after
-goldfish_pipe_remove() returns. An interrupt in that window can
-cause goldfish_pipe_interrupt() to read from the freed buffers.
+On Fri, Dec 11, 2026 at 09:15:07AM -0800, Reinette Chatre wrote:
+> Hi Tony,
+> 
+> nit: Same comment as v12. To avoid narrating code the subject can be:
+> 	x86/resctrl: Apply MBM quirk during feature enumeration
 
-Call devm_free_irq() to wait for both the hard IRQ handler and the
-threaded handler to finish before freeing the buffers.
+...
 
-Fixes: 726ea1a8ea96 ("goldfish_pipe: An implementation of more parallel pipe")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+I think I got all your review comments:
+
 ---
+From: Tony Luck <tony.luck@intel.com>
+Date: Mon, 19 Oct 2026 13:50:11 -0700
+Subject: [PATCH] x86/resctrl: Apply MBM quirk during feature enumeration
 
-Tested as root on Linux 7.4-rc6 (292ac9b693fa) with KASAN enabled
-and a synthetic platform device sharing an IRQ. The test used a
-kretprobe to delay devres cleanup after goldfish_pipe_remove().
+The Intel MBM correction factor quirk is applied during CPU model checks
+that precede resctrl feature enumeration, using the RMID count from
+cpuinfo_x86::x86_cache_max_rmid. It is the last reader of the resctrl fields
+in struct cpuinfo_x86 now that monitoring feature enumeration is contained
+within resctrl.
 
-KASAN reported the use-after-free in all three runs with the original
-driver. One run with the patched driver produced no such report.
+This lone reader prevents those fields from being removed, and applies
+MBM specific setup before resctrl has established that MBM is supported.
 
-A reproducer is available privately on request.
+Apply the quirk during monitoring feature enumeration in preparation
+for removing the resctrl fields from struct cpuinfo_x86.
 
-BUG: KASAN: slab-use-after-free in goldfish_pipe_interrupt+0x115/0x280
-Read of size 4 at addr ffff88800e639014 by task init.sh/85
-Call Trace:
- __asan_load4+0x92/0x100
- goldfish_pipe_interrupt+0x115/0x280 [goldfish_pipe]
- __handle_irq_event_percpu+0x1a7/0x6c0
- handle_irq_event+0x65/0x100
- handle_edge_irq+0x235/0x4c0
-Freed by task 94 on cpu 0 at 13.502902s:
- kfree+0x165/0x700
- goldfish_pipe_remove+0x59/0x80 [goldfish_pipe]
- platform_remove+0x4e/0x80
+Keep the decision on whether the quirk is needed with the other model
+specific tests to avoid scattering quirk handling.
 
- drivers/platform/goldfish/goldfish_pipe.c |    1 +
- 1 file changed, 1 insertion(+)
+No functional change intended.
 
-diff --git a/drivers/platform/goldfish/goldfish_pipe.c b/drivers/platform/goldfish/goldfish_pipe.c
---- a/drivers/platform/goldfish/goldfish_pipe.c
-+++ b/drivers/platform/goldfish/goldfish_pipe.c
-@@ -864,6 +864,7 @@
- 					struct goldfish_pipe_dev *dev)
- {
- 	misc_deregister(&dev->miscdev);
-+	devm_free_irq(&pdev->dev, dev->irq, dev);
- 	kfree(dev->pipes);
- 	kfree(dev->buffers);
+  [ bp: Work in Reinette's review comments. ]
+
+Signed-off-by: Tony Luck <tony.luck@intel.com>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Reviewed-by: Reinette Chatre <reinette.chatre@intel.com>
+Link: https://patch.msgid.link/20261019205031.16977-5-tony.luck@intel.com
+---
+ arch/x86/kernel/cpu/resctrl/core.c     |  2 +-
+ arch/x86/kernel/cpu/resctrl/internal.h |  4 +--
+ arch/x86/kernel/cpu/resctrl/monitor.c  | 40 ++++++++++++++++----------
+ 3 files changed, 28 insertions(+), 18 deletions(-)
+
+diff --git a/arch/x86/kernel/cpu/resctrl/core.c b/arch/x86/kernel/cpu/resctrl/core.c
+index b4da197e8f3d..50b7c5e6f1f7 100644
+--- a/arch/x86/kernel/cpu/resctrl/core.c
++++ b/arch/x86/kernel/cpu/resctrl/core.c
+@@ -981,7 +981,7 @@ static __init void __check_quirks_intel(void)
+ 			set_rdt_options("!l3cat");
+ 		fallthrough;
+ 	case INTEL_BROADWELL_X:
+-		intel_rdt_mbm_apply_quirk();
++		intel_rdt_mbm_need_quirk = true;
+ 		break;
+ 	}
  }
+diff --git a/arch/x86/kernel/cpu/resctrl/internal.h b/arch/x86/kernel/cpu/resctrl/internal.h
+index 5ddf21723be8..6594ef4f59cb 100644
+--- a/arch/x86/kernel/cpu/resctrl/internal.h
++++ b/arch/x86/kernel/cpu/resctrl/internal.h
+@@ -155,6 +155,8 @@ static inline struct rdt_hw_resource *resctrl_to_arch_res(struct rdt_resource *r
+ 
+ extern struct rdt_hw_resource rdt_resources_all[];
+ 
++extern bool intel_rdt_mbm_need_quirk;
++
+ void arch_mon_domain_online(struct rdt_resource *r, struct rdt_l3_mon_domain *d);
+ 
+ /* CPUID.(EAX=10H, ECX=ResID=1).EAX */
+@@ -232,8 +234,6 @@ int rdt_get_l3_mon_config(struct rdt_resource *r);
+ 
+ bool rdt_cpu_has(int flag);
+ 
+-void __init intel_rdt_mbm_apply_quirk(void);
+-
+ void rdt_domain_reconfigure_cdp(struct rdt_resource *r);
+ void resctrl_arch_mbm_cntr_assign_set_one(struct rdt_resource *r);
+ 
+diff --git a/arch/x86/kernel/cpu/resctrl/monitor.c b/arch/x86/kernel/cpu/resctrl/monitor.c
+index d3841f5aedf0..b2f46aac9150 100644
+--- a/arch/x86/kernel/cpu/resctrl/monitor.c
++++ b/arch/x86/kernel/cpu/resctrl/monitor.c
+@@ -37,6 +37,8 @@ bool rdt_mon_capable;
+  */
+ unsigned int __ro_after_init rdt_l3_mon_scale;
+ 
++bool __initdata intel_rdt_mbm_need_quirk;
++
+ #define CF(cf)	((unsigned long)(1048576 * (cf) + 0.5))
+ 
+ static int snc_nodes_per_l3_cache = 1;
+@@ -51,7 +53,7 @@ static int snc_nodes_per_l3_cache = 1;
+  * 1. The threshold 0 is changed to rmid count - 1 so don't do correction
+  *    for the case.
+  * 2. MBM total and local correction table indexed by core counter which is
+- *    equal to (x86_cache_max_rmid + 1) / 8 - 1 and is from 0 up to 27.
++ *    equal to num_rmid / 8 - 1 and is from 0 up to 27.
+  * 3. The correction factor is normalized to 2^20 (1048576) so it's faster
+  *    to calculate corrected value by shifting:
+  *    corrected_value = (original_value * correction_factor) >> 20
+@@ -421,6 +423,20 @@ static __init int snc_get_config(void)
+ 	return ret;
+ }
+ 
++static __init void intel_rdt_mbm_apply_quirk(u32 num_rmid)
++{
++	unsigned int cf_index;
++
++	cf_index = num_rmid / 8 - 1;
++	if (cf_index >= ARRAY_SIZE(mbm_cf_table)) {
++		pr_info("No MBM correction factor available\n");
++		return;
++	}
++
++	mbm_cf_rmidthreshold = mbm_cf_table[cf_index].rmidthreshold;
++	mbm_cf = mbm_cf_table[cf_index].cf;
++}
++
+ int __init rdt_get_l3_mon_config(struct rdt_resource *r)
+ {
+ 	struct rdt_hw_resource *hw_res = resctrl_to_arch_res(r);
+@@ -500,25 +516,19 @@ int __init rdt_get_l3_mon_config(struct rdt_resource *r)
+ 		hw_res->mbm_cntr_assign_enabled = true;
+ 	}
+ 
++	/*
++	 * This quirk only applies to Intel Skylake and Broadwell
++	 * CPUs. These do not support MSR_RMID_SNC_CONFIG. Pass the
++	 * raw number of RMIDs enumerated by CPUID(0xF,0x1).ECX.
++	 */
++	if (intel_rdt_mbm_need_quirk)
++		intel_rdt_mbm_apply_quirk(num_rmid);
++
+ 	r->mon_capable = true;
+ 
+ 	return 0;
+ }
+ 
+-void __init intel_rdt_mbm_apply_quirk(void)
+-{
+-	int cf_index;
+-
+-	cf_index = (boot_cpu_data.x86_cache_max_rmid + 1) / 8 - 1;
+-	if (cf_index >= ARRAY_SIZE(mbm_cf_table)) {
+-		pr_info("No MBM correction factor available\n");
+-		return;
+-	}
+-
+-	mbm_cf_rmidthreshold = mbm_cf_table[cf_index].rmidthreshold;
+-	mbm_cf = mbm_cf_table[cf_index].cf;
+-}
+-
+ static void resctrl_abmc_set_one_amd(void *arg)
+ {
+ 	bool *enable = arg;
+-- 
+2.53.0
 
+-- 
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
