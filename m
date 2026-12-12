@@ -1,63 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797069884;
-	b=B+/1Ww0AuKXchTjjnHv+ztu0vPVscVRre87D48/nIDibhRGRot0c69Z89rqLSzwJ3h5F
-	 DW3gkVKs52qHwNOWxilWIJ+sbiK4p4+iw7uJd8A6yRzuBYTKklaTogYnjySyc+aNE8DwY
-	 JtvgiMSuHmL52m70IwW9xeyD+f96WtJ36ysyq8/d7jHVqP2EnBr0J9jH8bDS6E9I3mMks
-	 m+V4M4h9cGN2gEzLdLm5sW/RVf45qTrl3nvNExMoVL+7O3vFOLNxjII6IS4hkQ43S8Hmk
-	 rI7blZaXC2LvB82idHnJ01vt3mirE6lT6U9yBF3o8nXRTCWOthaX+X+zV3iwndAC3Dw==
+	t=1797069976;
+	b=zTJQ3hl5wwrOkh0eipc9Nngk6lPOKRDFrVhVhfpmspXy/dCek2eegXw0x2GaKkgh7yxv
+	 R8G9MueVUih+nBOp9Kej44TkkTD4xMIq/Mu2Oh8zSHDaz7Az39Gcd/ePnX3VFycwG7AHr
+	 3jiJiXqy+oEHlcjD6r2GxuPRrR8JLnXpfxOC5TblpiXWxrf8yEg/WWReTotk2+NVQ3Sg4
+	 6h5vRMd2u9t2aFgtSa/+YyIzo9Q8UgKcbEq6uB7zeV+ZrJF+LLCSptTwnWX4AF04qRSNf
+	 ICFRMmypBEiMX3MpNTUJrM1BL852arI8EpSEviUz5IKzOF9wgXbAY9VzMUeWwUaCmBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069884;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=obgK1XAh0HznjEMtA9kf8ePFl4FtW2qFUcFFY50DneA=;
-	b=rcHctG78YXQYArkglJzJGVyk65GGiT0q3a2R79uGMasOFUKQGgpTSd4l842lnsR+Nb9R
-	 PsLykA4BeOtC+b+P9B2vA+rOPnxfCY/A2iBEX+ScUhSLLnW0Xzlt3SmE+qcBmpD9gW8Se
-	 7RKAGXl74pDaWo2zPvyOXWhSeVGyn7eCGlCmBIVmQa7HZHRRkN66Elf4FctellGShb7hM
-	 nuE5yHEnpGoeWth+f7VD8YoV6bIVuQqRJZ3Mdsymj+hVcuCzmxXx1+sAVYYybHBG9yxCI
-	 73OhgR7Kq1TTPJHKhOnTwv+WqoT3s6R/N4TPxuODyw0jR8Dmr1C1dCtK8GoaH99w4qA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069976;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=4gkJ7MxeyT41tVhjKqQf087YT78CYXADA8icWusvc9A=;
+	b=HD+5IOjvEwhkjj1tEFhq5H7p5z7ZaiLj6GfjfMpD2Hd6a6iNlSWAE1bNeVHcQT6KLmW5
+	 UocJzWDgCC1kD9n+akMb1+1kQ4o+RGToj5Q06kbezIdyImdjDFfFbDVaZnpgN9NDV2GzM
+	 r+yJt1BG6SRbhLuTNwOCAXReRQS4/FEKx9T9Z3xKO+riWR7Akhs++guIcjbCvuEJbaAPw
+	 9MU6sc+X+TKiM4Tiztd27Hm20BqYsOjiReCaG6WiKWXpixsKCUuUxO/7TxLbS7S24Pt+I
+	 gRbA0W1sDzQL70ZLXH8IbGs+gFDznP4vnqYHrz64oqn5cDlnX2PFaVFQ/trAwb5XgUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vr3QoodZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EpgDXNIV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EEB3606A31A;
-	Sat, 12 Dec 2026 10:04:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17D68606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 10:06:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vr3QoodZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1C8E1F00936;
-	Sat, 12 Dec 2026 10:04:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EpgDXNIV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B5021F00936;
+	Sat, 12 Dec 2026 10:06:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797069884;
-	bh=obgK1XAh0HznjEMtA9kf8ePFl4FtW2qFUcFFY50DneA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Vr3QoodZqyrQMZlR1K2JJqCEr4fnR9iBlyxnsjN9nFMYMNej7KtD10w94UkVoGhNY
-	 g3Y9e+566QJ5I3rX2UWfMHMkyzKlgZgMI23gBU+QcUbbqkseYPJQmnV8KHPSwfNykV
-	 R4sb2/sd25y9AOErySlEGHvvgZ3MBjaG1A6rEl0qzfMxNjDY9h98oxquGNtMk/y5Gh
-	 bE3tAnjiIf9gY1UC/4MMIIi5NyBNNmu1C8w3BcN7U4wdsMkV2hisActkFndoWeQtyl
-	 W6vG5RtgiKXVWyvrlCbFt7plPTWcY8MnWLW9KQOpzTehhtfrWO3Lyq94XcNkLPlrjV
-	 RGIdv8IN0tW6Q==
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-To: linuxppc-dev@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org,
-	Vladimir Oltean <vladimir.oltean@nxp.com>
-Cc: Christophe Leroy <chleroy@kernel.org>,
-	Scott Wood <oss@buserror.net>,
-	Claudiu Manoil <claudiu.manoil@nxp.com>,
-	Madalin Bucur <madalin.bucur@nxp.com>,
-	Anthony Pighin <anthony.pighin@nokia.com>,
-	imx@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH 0/2] DPAA1 QBMan fixes
-Date: Sat, 12 Dec 2026 11:04:10 +0100
-Message-ID: <179706983801.3104288.6212347362514087531.b4-ty@kernel.org>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261208201803.645869-1-vladimir.oltean@nxp.com>
-References: <20261208201803.645869-1-vladimir.oltean@nxp.com>
+	s=k20260515; t=1797069975;
+	bh=4gkJ7MxeyT41tVhjKqQf087YT78CYXADA8icWusvc9A=;
+	h=Date:From:To:Cc:Subject;
+	b=EpgDXNIVWqBbUAYTZ68yA5LvWc1I88wwNtNjWPpY56WJmDMmEd6YugtBq2IqxveIi
+	 mtjehZT5EHUuNYMAzyIrrDpPIr274CvOsnuTItaXiX5HJ0Id7nw81EMx8W5uMK3eYn
+	 HW/L5lIJ4vCAT+YaKoqTM9QuIJe8OLV7GgfFgDJw69b/0glnQUWsz9dzO2+KsL4SYD
+	 yF6agROE7s5ahBj9MxLDZq3m+GGLpo+tD6iKNFEBPFpm3QCXCsDz0Fnxv25gouldbA
+	 TR82H87u9mpeS+q8rIL46aoWzrXInxjVUxy2Ua6PKkbdERUfc0Tb7IJKp4kNIB6ktR
+	 SBJpkk6UoO2MA==
+Date: Sat, 12 Dec 2026 11:06:10 +0100
+From: Ingo Molnar <mingo@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@linutronix.de>, Will Deacon <will@kernel.org>,
+	Waiman Long <longman@redhat.com>, Boqun Feng <boqun.feng@gmail.com>
+Subject: [GIT PULL] locking fixes
+Message-ID: <ax0ckvKRWTmasM5k@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,30 +56,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Developer-Signature: v=1; a=openpgp-sha256; l=826; i=chleroy@kernel.org; h=from:subject:message-id; bh=/LEr93pTYxfS02D8DAueOFO3oeMM3O1x/qjpbwuCz3k=; b=owGbwMvMwCV2d0KB2p7V54MZT6slMWTLyqh/v/8t0tTIfjnnzJRJCYvnSru+l24vmZhi8uHu1 JPyxb17O0pZGMS4GGTFFFmO/+feNaPrS2r+1F36MHNYmUCGMHBxCsBEbA0Z/koYqag1qp27aPcz 4JEK0++O37eZ9xY+O1u5aG3NAYEt6dEM/73WGpz52uXk9X1yz7/f6w80lz43X1u8jbNB9o7MzpT 95dwA
-X-Developer-Key: i=chleroy@kernel.org; a=openpgp; fpr=10FFE6F8B390DE17ACC2632368A92FEB01B8DD78
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+
+Linus,
+
+Please pull the latest locking/urgent Git tree from:
+
+   git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git locking-urgent-2026-12-12
+
+for you to fetch changes up to ba420d5fc5d3d43d62272b3075fee3ac5d89193f:
+
+Locking fixes:
+
+ - Fix rwlock macro definitions (Bart Van Assche)
+
+ - Fix rwlock context analysis in the !CONFIG_DEBUG_SPINLOCK
+   case (Bart Van Assche)
+
+ Thanks,
+
+	Ingo
+
+------------------>
+Bart Van Assche (2):
+      locking/rwlock: Pass rwlock to __acquire*() and __release*()
+      locking/rwlock: Report lock acquisition in non-debug do_raw_*_trylock()
 
 
-On Tue, 08 Dec 2026 22:18:01 +0200, Vladimir Oltean wrote:
-> This is a set of two fixes on the DPAA1 BMan and QMan drivers, that came
-> about as a result of this discussion:
-> https://lore.kernel.org/linux-arm-kernel/20261203160158.766599-1-anthony.pighin@nokia.com/
-> 
-> Real world issues have led to investigating these areas, but they are so
-> rare that it is not yet known whether the fixes presented here will make
-> those issues go away completely or not.
-> 
-> [...]
-
-Applied, thanks!
-
-[1/2] soc: fsl: qbman: fix race between finding and filling an RCR entry
-      commit: 2d7c619ca6c7a7ae779350ada95debf80bf83364
-[2/2] soc: fsl: qbman: flush qm_set_memory() on Arm64 as well
-      commit: dad67106b0653d804241bf0f90a1a23c7cdf18ed
-
-Best regards,
--- 
-Christophe Leroy (CS GROUP) <chleroy@kernel.org>
+ include/linux/rwlock.h | 24 ++++++++++++++++--------
+ 1 file changed, 16 insertions(+), 8 deletions(-)
