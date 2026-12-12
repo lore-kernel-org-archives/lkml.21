@@ -1,58 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797044275;
-	b=msKeVXJSQCIEO1SWnJisuzI6ksPH68IINNs+UnByJ3aWTs+kSUrfzKkaQYT0gKEbtoEU
-	 PtBsTTK98CSleC/qMzot4/Mr30owgOIIw9OkdQ5hRVA6wNbAWstXkoSwM0lQ5RtRXqmGQ
-	 nlQ9L1KbIltFmxyWnoahUFh5iP3zl5QhMhdLO6797KtxE3yxy7qabLmR64E2BrjGTheTM
-	 L9wujac8ZHJlIxP9mVx8UCuGmBF3ajzLAvTqGTyatWVblToEGrHBRjThqm/3VQzeWnbd/
-	 xyrx4IPPwlRH+eCvHyehDfDf6jQgqHXpuWgCyotD/NMACJKVvIenGKj8l+dud1PrV7Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797044275;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=EeHPCDm0eJnvdOC8N2VG2iVCqGkZlWXxsSonn4R3r00=;
-	b=H6GjorYXWpas1smPe7BKWufdiQaoMv3KGySuTCriawq+3bkpkKjlNMBP8p/de7LccRlN
-	 3lsE0JlTKjdJnikIEQ7kAPQCkHTzbzkeuNUDqmBJhCJC56JyjaK3StenQYLalbzTnPZE+
-	 83033eYlfn96wkMNknrSKjAXKkMtNeRNSCSlnyMJYaTpd/VChl+t1YCL2pXpnD12wptEX
-	 pjeuzqbyAQ7TDhrfaNoKZqvakui56BGan8TEpetgi3SbgkBZniHpscQQ8LoN3YMKg4dU0
-	 f7O3GlH0HemC4GYZRO/Javkam3Y8ZOI9jy734OJL92+jN5p7+a1gzvIm9Ad7O8cmGvw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MfBN1jsl;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797044308;
+	b=1FbYq3dg858QDVS6kUv6wnexSpEvdbYrJTaDpMvJXc+ev4/V4BToRF5o/MJppBbZVbcx
+	 lEXJpnFe+PJ7O80JFryWhESP9arG5EK8whA9rAVW2KpV3ypV3P3KzOiVdMKqUD6VQ0kwd
+	 4FEDcXOY+OPofMXVXM3Uwli14BPzFbRnhBMnroUyuRLx8zvHzExRUm57bW42ZRD8Auwoc
+	 6ntIYNJflcHy+y4vgc6DE13tGG4EluZgCExT9OAmRoQSW1ndt53zl+h/+2X7NqqNTRCnS
+	 1YZ2CTHZ/GNw5gzcc8S/60zXvVNMWz28eE1opjiEtKJZwRuMtXFbxvDjxojPsqBMCfg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797044308;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=aOTjK2By+Lph/6tuVXkGeCM+mGGN8+x7cr0oSoLFUtc=;
+	b=3Tgs20lUqSBlbQPQqx5AHZ0x7Zi38lhf1UCwoBEwkY7PrhOqQAraF9QXf00WfbTB6xTy
+	 890UYMplDZkd4kuohCdxiKfvRSMonVFL0jcWwd25rb33fHFbnF575L2vdA6J7yjqY0ETd
+	 qw1GRuc0LqMc2zdR26aMJJ7OrKErrBe05XK9v+Dq6OJ6WxREoXIuVClxjv9gxHydpw9DF
+	 1yBoWjVhWj1qDBrsGOVf4OGhh59nLOFwGJ4Ejq09aC4rGjuXOzVarNaXOJUpl4/NNMVGi
+	 aH5KYbOd9hIDsOFYd6/9M5YkE50jpUDrojsRVOxAQ0gP/IM4UAxDg7/ZYTMOB+wLtpQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8gZiBHI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76CED606A31D;
+	Sat, 12 Dec 2026 02:58:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8gZiBHI
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797044308;
+	b=qRTRYQd4Dt1WZvREgttyJIfB7Wy/GSXyLVrwAJ7kfdm6NVIuD8L5XFBY3ryL6PTe1Q1z
+	 /cGzQLYi50FOU8n8LsW4gAtl7SiXBP4hvQkZ43Z8rbW0Ny+WA7PiNRkChEbWj1GK9c8fr
+	 /0ho2ENuLN1JzyymtEZYgmGM46GjxSafkwgbVqSLG6YVt/BdALshgYihvj94BPB4oEDuu
+	 LHV82Ud6J+RWBNT/HzGzxuF0puOhu269y5PDRLWd/ON4QSwnBRlvfwQSVcK7DZb1EsWUX
+	 igXeCZLhrVJQNRF0jLFRvcRSrGYDFMsrM37S1BQADENkGBE1pc6rCvTInNrkwGxP08Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797044308;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=aOTjK2By+Lph/6tuVXkGeCM+mGGN8+x7cr0oSoLFUtc=;
+	b=hAcHxpDjxT1eeSS02AoMetpmzGmAYkoIZJ4S6PkEWOK4/f4Feyr0y/uRQZ0B+RvLqc8h
+	 ev1CGTjHNgT9YMf/oozUymdlBigOFXOu3A8O/8XeDW1g3KJySlMzVsCiQ2nMKf3EZeB11
+	 owrRNsdI/mQ73MrORLhs3DVhyF5hIsc7zPQAwwOhyFuQ475DFPVQ4ocKS6+ayPN+JyugY
+	 a3DJEJG1hs3DtD4sUc0HIdznZiX1Tif0/53g/6O3d3RC26j4ysqy5WsnB1tSHl2fGAFm+
+	 CRi3lUUnaEaORVrpc/uWS3jIiZrwf0jhPI+yHoWXnDj0g75jkkgngloUwDpORkGQ6Jg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A45D606A31D;
-	Sat, 12 Dec 2026 02:57:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A45D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MfBN1jsl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Ee
-	HPCDm0eJnvdOC8N2VG2iVCqGkZlWXxsSonn4R3r00=; b=MfBN1jsld+bnrwozUN
-	HjTtfQF7aXZgur4djsHwtWfCUUX9YXGmPO972HYIcV9YKjv0jhrsdTWc3PCFFHbg
-	NtW2HnnFh2gSAwrXN0Feht/Sq/yfDis0au1yzvrabS6X2+foB/hwD9kLZmeNqvNi
-	hCPressS4Yf+iSYFMzLN5Lq/c=
-Received: from 151-fedora (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3t0wPuBxrE1LbPA--.59700S2;
-	Sat, 12 Dec 2026 10:57:20 +0800 (CST)
-From: Zongqi Liu <13343032355@163.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Andy Shevchenko <andy@kernel.org>,
-	linux-staging@lists.linux.dev,
-	linux-fbdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Zongqi Liu <13343032355@163.com>
-Subject: [PATCH v3] staging: fbtft: fix unaligned access in define_fbtft_write_reg
-Date: Sat, 12 Dec 2026 10:57:00 +0800
-Message-ID: <20261212025700.229039-1-13343032355@163.com>
-X-Mailer: git-send-email 2.56.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 9606C1F00936;
+	Sat, 12 Dec 2026 02:58:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797044308;
+	bh=aOTjK2By+Lph/6tuVXkGeCM+mGGN8+x7cr0oSoLFUtc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Z8gZiBHIYf66RTtoXvtJdhX8Xt4DlfqNEkaAqifw2wAGu9ZaqwxNBZ6HSc8+4YpSc
+	 ngJuZUqa4gIdxNxkTcPTYNaE64KBrnKAhOmRLTf3ySjJr0U2rZIROoy7XcjhO28xf1
+	 MLXPwS/DpqVo1B0951u1ocFmNIcZnLwQJY/kJ0gkUSWciahXxIDb+6ipYDSLDsMsXR
+	 BDSklaU+dXZpD56248XaA3WKG9OtstsRUg0pwKv+VWX/7VhEUbcmvGV1WygvjMV7pM
+	 Eyti+zKdQ2XutjXc1oBk6ogF5yC+9Umn4JIc03xgrIFOS2y9qOZugmzYKfFLGok21L
+	 yNtto/JAzRppQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E831552C0F;
+	Sat, 12 Dec 2026 02:58:26 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Fri, 11 Dec 2026 20:58:27 -0600
+Subject: [PATCH rdma-next] RDMA/core: Use the checked ndev in
+ rdma_read_gid_l2_fields()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,66 +83,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3t0wPuBxrE1LbPA--.59700S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ArW7Gr4UuF4Dtw4DuF4kZwb_yoW8CFW7pF
-	WqkryqgrZ5Ga1jkw4j9F47ZFy3u39rJFyUGrWft34Yvr9FgFs5XrWkKFykKw1Fk397ur43
-	CF1aqr1UG3ykAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0p_zVbUUUUUU=
-X-CM-SenderInfo: jprtjkqtqtjjivv6il2tof0z/xtbC8RAUKWscuBCPHwAA3T
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-kbug-l2629-v1-1-4db4ef27a31c@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAFK4HGsC/yWMyw6CMBAAf4Xs2U3alTSUXzEe+lhxUappwZAQ/
+ p2qx8lkZoPCWbhA32yQ+SNFXqmCPjUQ7i4NjBIrAykymrTCh18GfJIhi+FsLXfOR9MqqME7803
+ W3+wCOU4OE68zXP+qLH7kMH9nsO8HOXnub3kAAAA=
+X-Change-ID: 20261210-kbug-l2629-c399e8abd640
+To: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797044306; l=1716;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=bwclRSDr7MDzLYZZ1ix9NuXpdhpKOPO1BB5Trq9wdf0=;
+ b=msBuPmiAU1qGdBlV3CWInspdm6QPnq1WAPRnOSlXUVtt2qhq8ILEZDvKZUjSx5Q4rEcUaf2x0
+ QZOj7M6nbrpDoSOH2tzJUF7TTobVPaISk6rjcZ/oOY/h9RQTWqsTGfl
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
+Content-Transfer-Encoding: 7bit
 
-When 'startbyte' is enabled, the buffer pointer is advanced by one byte
-(buf = par->buf + 1). For 16-bit data types (e.g., u16), this results in
-an unaligned memory access when dereferencing the pointer.
+From: Weidong Wang <weidongw@illinois.edu>
 
-On architectures with strict alignment requirements (such as ARM),
-this causes an alignment fault and a kernel panic.
+rdma_read_gid_l2_fields() checks the result of
+rcu_dereference(attr->ndev) for NULL, but then reads attr->ndev a second
+time for netdev_walk_all_lower_dev_rcu(). del_gid() clears attr->ndev
+while the GID attribute is still referenced, so the second read can
+return NULL and the lower device walk oopses on dev->adj_list.
 
-Use put_unaligned() to safely write the data regardless of the pointer's
-alignment. The pointer arithmetic itself is left unchanged.
+Pass the already checked ndev instead.
 
-Signed-off-by: Zongqi Liu <13343032355@163.com>
+Found by a static analysis tool.
+
+Fixes: 943bd984b108 ("RDMA/core: Allow detaching gid attribute netdevice for RoCE")
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
 ---
-Changes in v3:
-  - Fix the commit message to match the actual fbtft code changes.
-  - Fix duplicate Signed-off-by and changelog placement.
----
- drivers/staging/fbtft/fbtft-bus.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
-diff --git a/drivers/staging/fbtft/fbtft-bus.c b/drivers/staging/fbtft/fbtft-bus.c
-index 30e436ff19e4..4e1d7ba58d01 100644
---- a/drivers/staging/fbtft/fbtft-bus.c
-+++ b/drivers/staging/fbtft/fbtft-bus.c
-@@ -1,6 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0
- #include <linux/export.h>
- #include <linux/errno.h>
-+#include <linux/unaligned.h>
- #include <linux/gpio/consumer.h>
- #include <linux/spi/spi.h>
- #include "fbtft.h"
-@@ -39,7 +40,7 @@ void func(struct fbtft_par *par, int len, ...)                                \
- 		offset = 1;                                                   \
- 	}                                                                     \
- 									      \
--	*buf = modifier((data_type)va_arg(args, unsigned int));               \
-+	put_unaligned(modifier((data_type)va_arg(args, unsigned int)), buf);  \
- 	ret = fbtft_write_buf_dc(par, par->buf, sizeof(data_type) + offset,   \
- 				 0);                                          \
- 	if (ret < 0)							      \
-@@ -52,8 +53,9 @@ void func(struct fbtft_par *par, int len, ...)                                \
- 	if (len) {                                                            \
- 		i = len;                                                      \
- 		while (i--)						      \
--			*buf++ = modifier((data_type)va_arg(args,             \
--							    unsigned int));   \
-+			put_unaligned(modifier((data_type)va_arg(args,        \
-+						unsigned int)), buf);         \
-+			buf++;						      \
- 		fbtft_write_buf_dc(par, par->buf,			      \
- 				   len * (sizeof(data_type) + offset), 1);    \
- 	}                                                                     \
--- 
-2.56.1
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/infiniband/core/cache.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/infiniband/core/cache.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/infiniband/core/cache.c b/drivers/infiniband/core/cache.c
+index 4e376a866715..972553ef5554 100644
+--- a/drivers/infiniband/core/cache.c
++++ b/drivers/infiniband/core/cache.c
+@@ -1382,8 +1382,8 @@ int rdma_read_gid_l2_fields(const struct ib_gid_attr *attr,
+ 			 * device is vlan device, consider vlan id of
+ 			 * the lower vlan device for this gid entry.
+ 			 */
+-			netdev_walk_all_lower_dev_rcu(attr->ndev,
+-					get_lower_dev_vlan, &priv);
++			netdev_walk_all_lower_dev_rcu(ndev, get_lower_dev_vlan,
++						      &priv);
+ 		}
+ 	}
+ 	rcu_read_unlock();
+
+---
+base-commit: 2813277c2da4f8fd3d25520aa4d6191512b21f72
+change-id: 20261210-kbug-l2629-c399e8abd640
+
+Best regards,
+--  
+Weidong Wang <weidongw@illinois.edu>
+
 
