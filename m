@@ -1,100 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797119236;
-	b=qgInSOxH/a4MeG7jT8AVQILoZ8GNAZHyeobgHFzbfP9GAKSxlRsz5OYxxooxEzkmlPIq
-	 gPwZOtX7yJ+DBcvvBHQaRLSGqPB2sHukbcePFrS1ApJIeQw8WgUrblKz6/UU5gnLCHyCA
-	 oP7ObzgpTcXmEe9P6T8DYEmVy0NxGgI+F2P4PzdwRkg+1GHqur6n5Ogf+8+9RmE5hkNZR
-	 loc/oxYk6vuAhuV2fjOuJ8bLAhOUySRsTjyx4KX19FrLPJuHklBrP63/sxIkl4g9T1XFV
-	 CLstXliM/YJiUUd09AqgUZF3p1vQx/DXOTlfFGkzRCS04ZfsDyhbXv7KV/jYx2jndEA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797119236;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=VCVFPYWf0CxRyJuzGiflJ0Vn/DxnppUDw0U48d2Y4eo=;
-	b=yRAsRpAql9kqqV5+9KtSNY7EZ6opn3/hUthG6I1PbRwAiRZVQa8A427gq4tAzcVaf7RS
-	 P3SE3UygRKQtlMRlII+wIl6Z5PLpj6aOEiqVrGZrpcYhrHbsZ4Xu3LD390blVjS0v7qQ2
-	 F4UMCR7NzeNMGYEWU1TwvAM+Q2p56osokfFU/J1ICko9oBZvCg8yo90Hv5H+GNtOlObQT
-	 r98tIl8IRkm2k814AyXe42lFG16C6oevc2qDUCCsAkVOgTxedPHclK7l+vuHpsLjbuA1K
-	 FGsBoRcHY+nxx2KVOMXrYbAbQhoqMmlGOMhaa6EThhRRHT6Ad0OJtllRuykONrnAjUw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=googlemail.com;
-	spf=pass smtp.mailfrom=googlemail.com;
-	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=SSS5Rwy6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797119592;
+	b=l/uYR43LvnwLg5ItYxhydRANd+vIgUOHtl6bIlnVllIETnLzeFZ6/z3N+VXenUqLTAk9
+	 /y2x1ePze4i1BUlPXpzoi9rTmhNj4557W9tJyMBw838vEG2YMMD/H3F92w9wVpvYHmyyo
+	 iGTl8uYmUjotk5Qv99j6d0d1spxz66rs+NeKT2wuPJX23DVNJjlxOOO0vGHvTsldD2Pfa
+	 bbdPmiOCAElxP6Y7AmIJXZlSzPuV0Oqtdm1MheCUyIt4kZzRGuanFrLn9d6X74IClCBan
+	 G4DWW/i+ztIiG7t4gK8qn5QDZeIL69BxwixUBBFdDmBV5ox4yDgHgmYieJiAFVBduHw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797119592;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=yvn/Q2UdGE074kzgTHxpLgo4nhEE7Z6LQ0p9zSesMJ4=;
+	b=AK0pUhog3utrPMHw4xIPi+nBzxvL0C+hAU+54LGyo4xbK8nADvpw/df9wqFBzi70X+bK
+	 0q1CUll7iN6OsG0eeFzF/RyLevI3ZWAglrOg8HjWwFAYgWMtJYhBpAyE8/CyEeIHgM8xG
+	 GRkjeTHWYDcRMD3Hhdg6nmrzK3UuWRiB9nn1YkZIW8JK1xp1DPa4nCImLijDKi/9R/4/h
+	 UcjZ1B059KZD8ouFC3kPMs/NiX9EFjOrCJm4kJ5KzP9EF6nCVxijWzHbVGjaPFqPubXpU
+	 8mD3MsEyty52u6o9/icA05wKb4vbFKopP7JM0+uUvkgpxa4QXVhNdqQerNd9KY4IWrg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N2wY0H6W;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79670606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 23:47:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79670606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 963D8606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 23:53:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 963D8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=SSS5Rwy6
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b2d14968c9so17578307b3.0
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 15:47:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797119234; cv=none;
-        d=google.com; s=arc-20260327;
-        b=HCX+J6Cu7mxDglez/22qL7cYAGlLRemIfadw2iAclYOK1uz/Qo+FUrMaFoETd6AZjT
-         kl2rnQUwLzu+a0MghBcd50DJarICG+Xu3FDw6Hw6DaJMczNsZXT8QjBYdHW1KnLHvgFD
-         9b3fEcnmmH/j8QysGdov29+2Qhi7WukwCYB6cPkXBacK5pRBdfC7Krbpp5KVaLhDJH2q
-         Ci+qZqAdCdY92inkoVKlDDWrQLYS6Avf17MBsGHfbJ0dRynHO9EH3osufCygcnf2UFZl
-         Gsv8F3AoHM0AKo6zUVJqRG8EESMcpP7M2TakzZ6tTKAmG0r2zcHA47qtVuPu4YWoWOim
-         f7mg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=VCVFPYWf0CxRyJuzGiflJ0Vn/DxnppUDw0U48d2Y4eo=;
-        fh=KS2V2OT/ykvjFuRyJUzPH+nSdaTTlRpr7oT8IXG7srk=;
-        b=olv+dvCP+UZrS03BsbBtBkmR8XJCTQXXcGIE2OjEbyMKu55sTYdEM5znHM3WkMg0I2
-         tJlJ5EUGxF3FUe+r+ekMf6jN4vGf+N/oFAmWImUdYG67nJRsosMDvmwv+/Oo7W4I2ZhB
-         hkZ9HDzRsV/MUL3dJFgs4LPTZKMmBvG30GiuEAifYkKJ28SnHQjnzx1ghH6Rq9E7GBIs
-         n7/MJMWqTkzErmxS/masHpfQrUCs4Ig8+jJTJq0ocvpyZV/AN4b2JrZwnHPO2f9L4310
-         ZKZ8I7oMvrJDJzzY7lUQniHHTc3BbTeEodfxfQGPvhQlFTWYuvdHH8BjNWi6WCbveGUz
-         FM3A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N2wY0H6W
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=googlemail.com; s=20260707; t=1797119234; x=1797724034; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VCVFPYWf0CxRyJuzGiflJ0Vn/DxnppUDw0U48d2Y4eo=;
-        b=SSS5Rwy6q+0p111VUakvGpNcceiNecdabs1I4oPgb4h9aXAbUqhK151bXGXcrIDQd/
-         d4ipq83eTtfa9yWfiS4TCQdE+PG0pTIiud9WjKF98ZRexGbbkR2cfPzxdfWPKsWJm7Js
-         YUadWp9dEQ4dNWMdF1GXIeQmL9wsRH36aLznl9EuCoeGqB8plaiXZpn3OoRODLeI9D5+
-         uWJ0MgWkjjlBDQ/Mh56cup94YjfAGA/jnHdp8db45aFr1MGMyicvxx0NqGf26/ARw6XP
-         onVM9azT5W3Zc6WYVWQ1YAaP4s/HxpEAiFgJ98VvHRuNJ9Onqmw7rU4hOU48u4UxFE9G
-         E2Wg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797119234; x=1797724034;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VCVFPYWf0CxRyJuzGiflJ0Vn/DxnppUDw0U48d2Y4eo=;
-        b=fZRPuVehSfyDIT/KAlaP1wlzSnfrUlwzwCKnEieFvZB1/rR3ClJmvzLrKF72P7Or5E
-         Q2143Qha0xnVM5BN9fFMZieb7C+CElKmq3r4sYayfvNcqEPKr4NMXHn0gv18Vn4+isak
-         PJdsgbL8vWqjPAieMZJm6O2+9zSqf+pshuaI1zKMi7S6y/6RflvRszhk9LZzIyog9eeV
-         p0v1ksGgOFjBpISImTlruRfgxFKfE3iJOj3QsS00gHBRkpJRKdiEhDcJmMbYZc8Ql3LU
-         VlI7VRJGKlGmZA394IwhycKDXZgZaRMpi5xhTYVdi2xAOOoWDW3zFtxNXR/r8CL2WTnY
-         dgQw==
-X-Forwarded-Encrypted: i=1; AL+hErHIU9mcNuHOuEOHaZZ6CEHCCB2IE8xMFOXsfvaLpn+Gxf3S9LScTwfuiwhcEsU4crf2Jet+/Bhg257jnds=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGZjh/v2Ac7LOoobmKJIvnLsbhl3Msz1sXTKMak+ljl7VKIaqbO
-	MchqweMh4pJxmUPukQAldBUUHYYq2SrelptJ9jNeFVfrtNV2OcEK6Ue5I36OvKzyICzhNlM+v2V
-	xMh/TEDyHFccTjzZnds50+DF8JzIX7w4=
-X-Gm-Gg: AZFdTZeA7Ej08EEeSNY4sNTmD6S2mjvl7PG7pEvsIYN4wcn8K5+BLXCSMulHCccXE/r
-	NMtzPRkzmR4Flx292m2mODgz84FflFFQWoKDVnKoqix/um2EyoKjkqJQD6xA+w3hD5yQ+OmOqDP
-	vxxt+PHDbDw2RNo5eGTozLsgO1J5W3CFHJ4GrzUNjsBaAEH8P8ZsvH40N3/RzhCzgbWePs8qZKG
-	H4uxhaR2+qoxJeKHtMjXo0Yht2CVtwfXvbN8zlis9/feTs6py1f2qhcQioz8K5X1rLxAga5CkTK
-	K1cl3fGhsFuLPWIlKZGGQV1QREFLOMdIB8hqgICLaJKAv1TkQf5QFcB2/yxkelgY8QNd+GOPnfh
-	4hxQi0KpEF1B3/jusg09bUaigyAbf3JEHdPhpRSbyLNunRsChShmSKaxsA8ISgdtt6KMFyg==
-X-Received: by 2002:a05:690c:6893:b0:8b7:6073:2114 with SMTP id
- 00721157ae682-8b7775757acmr6327797b3.28.1797119234508; Sat, 12 Dec 2026
- 15:47:14 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797119592; x=1828655592;
+  h=date:from:to:cc:subject:message-id;
+  bh=yvn/Q2UdGE074kzgTHxpLgo4nhEE7Z6LQ0p9zSesMJ4=;
+  b=N2wY0H6WdzAE/eJ4xrr4GhhUIW6SjkNZKz5rrX+n7DPUs3WHaxH2/Y2/
+   Ued6n/r6cg6uzk7Mia+FZkH5d45jNdDsvAuqDEIt9EgnAyPTVtnh3dyFX
+   4eAbut+rqCM4fxpFZfSGdFFtSiPu4dsVGTcDovlxNVM1iid29CfgoVvee
+   lvDkBkXZfYOFcwkgM1NTNL608bur+lX3dFOsry0hZK0XP8fLDGwLyb+9j
+   mRbWXQZkzo40NfcBBIWKkbA+b7n4E0ep4FBU6EMNElWjGB4SsFdAwNIeT
+   CFPR4FAPe+NssHkG7a68+J90CZNNqfz6Jjd79/z4dayC8myuH6o2Um/g3
+   Q==;
+X-CSE-ConnectionGUID: T7vfQ6x3Qy6dm6PXfsua8Q==
+X-CSE-MsgGUID: 4TBFm8s0To20fcvfo/OxVw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6147468"
+X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
+   d="scan'208";a="6147468"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 15:53:11 -0800
+X-CSE-ConnectionGUID: CRWH6nHCQoaJBD4MNTqBnw==
+X-CSE-MsgGUID: Cl9TmKx/TIGNo2Sz3qpJOw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
+   d="scan'208";a="17953293"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by fmviesa011.fm.intel.com with ESMTP; 12 Dec 2026 15:53:09 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xcWtn-000000002Gx-0RDz;
+	Sat, 12 Dec 2026 23:53:07 +0000
+Date: Sun, 13 Dec 2026 00:52:20 +0100
+From: kernel test robot <lkp@intel.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Dinh Nguyen <dinguyen@kernel.org>
+Subject: drivers/firmware/stratix10-svc.c:1447:6-25: WARNING:
+ atomic_dec_and_test variation before object free at line 1448.
+Message-ID: <20261213005138.FCbaJJ6X-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,98 +80,83 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr> <20261212-aml_pll_clock-v2-11-e23b60e8a3d8@aliel.fr>
-In-Reply-To: <20261212-aml_pll_clock-v2-11-e23b60e8a3d8@aliel.fr>
-From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Date: Sun, 13 Dec 2026 00:47:03 +0100
-X-Gm-Features: Aa3M54r1LOfe753yBKdWQiUmQQdxNv9da-5e1E7E56udmu9KyNji_Usywq7hn-c
-Message-ID: <CAFBinCCFR5PFMz2jGqFQ9y_Ca_i2twbDfHaq1sPbGyysPjQ8aw@mail.gmail.com>
-Subject: Re: [PATCH RFC/RFT v2 11/18] dt-bindings: display: amlogic,meson-vpu:
- add clocks and clock-names
-To: linux-kernel-dev@aliel.fr
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Kevin Hilman <khilman@baylibre.com>, Jian Hu <jian.hu@amlogic.com>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Ronald,
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   368c8aaaef5e76664339c54d364cd65e0a1970b0
+commit: 4b00d3b2f84324af9732d663cf0d228a074a37b1 firmware: stratix10-svc: Use proper atomic to fix possible double free
+date:   5 weeks ago
+config: arm64-randconfig-r2111-20261212 (https://download.01.org/0day-ci/archive/20261213/20261213005138.FCbaJJ6X-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 10.5.0
 
-I'm happy to see this!
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 4b00d3b2f843 ("firmware: stratix10-svc: Use proper atomic to fix possible double free")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261213005138.FCbaJJ6X-lkp@intel.com/
 
-On Sat, Dec 12, 2026 at 9:45=E2=80=AFPM Ronald Claveau via B4 Relay
-<devnull+linux-kernel-dev.aliel.fr@kernel.org> wrote:
->
-> From: Ronald Claveau <linux-kernel-dev@aliel.fr>
->
-> The VPU driver currently programs the video clock tree (HDMI PLL,
-> vid_pll, VCLK/VCLK2 dividers, ENCI/ENCP/VDAC/HDMI-TX muxes and gates)
-> through raw HHI register accesses. Converting it to the common clock
-> framework requires the VPU node to reference the clocks it configures.
->
-> Add the "clocks" and "clock-names" properties describing the 25 clocks
-> the driver selects, reparents and gates depending on the output (CVBS
-> or HDMI) and the video mode, and make them required since the hardware
-> always has them.
->
-> The driver keeps looking the clocks up directly in the clock controller
-> node when the properties are absent, so older DTs keep working.
->
-> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
-> ---
->  .../bindings/display/amlogic,meson-vpu.yaml        | 49 ++++++++++++++++=
-++++++
->  1 file changed, 49 insertions(+)
->
-> diff --git a/Documentation/devicetree/bindings/display/amlogic,meson-vpu.=
-yaml b/Documentation/devicetree/bindings/display/amlogic,meson-vpu.yaml
-> index 3ae45db85ea7..98f955b2a9dc 100644
-> --- a/Documentation/devicetree/bindings/display/amlogic,meson-vpu.yaml
-> +++ b/Documentation/devicetree/bindings/display/amlogic,meson-vpu.yaml
-> @@ -74,6 +74,37 @@ properties:
->        - const: vpu
->        - const: hhi
->
-> +  clocks:
-> +    maxItems: 25
-> +
-> +  clock-names:
-> +    items:
-> +      - const: vclk_sel
-> +      - const: vclk_div
-> +      - const: vclk_div1
-> +      - const: vclk_div2
-> +      - const: vclk_div4
-> +      - const: vclk_div6
-> +      - const: vclk_div12
-> +      - const: vclk2_sel
-> +      - const: vclk2_div
-> +      - const: vclk2_div1
-> +      - const: cts_enci_sel
-> +      - const: cts_encp_sel
-> +      - const: cts_vdac_sel
-> +      - const: hdmi_tx_sel
-> +      - const: cts_enci
-> +      - const: cts_encp
-> +      - const: cts_vdac
-> +      - const: hdmi_tx
-> +      - const: hdmi_pll_dco
-> +      - const: hdmi_pll_od
-> +      - const: hdmi_pll_od2
-> +      - const: hdmi_pll
-> +      - const: vid_pll
-> +      - const: vid_pll_sel
-> +      - const: vid_pll_div
-Can you please include CLKID_VPU_INTR in the next revision?
-This is HHI_GCLK_MPEG2 bit 25 which is still poked by
-drivers/gpu/drm/meson/meson_venc.c
-It seems to gate the vsync clock. IIRC with that clock disabled the
-vsync IRQ never arrives.
+cocci warnings: (new ones prefixed by >>)
+>> drivers/firmware/stratix10-svc.c:1447:6-25: WARNING: atomic_dec_and_test variation before object free at line 1448.
+
+vim +1447 drivers/firmware/stratix10-svc.c
+
+  1408	
+  1409	/**
+  1410	 * stratix10_svc_remove_async_client - Remove an asynchronous client
+  1411	 *                                     from the Stratix10 service
+  1412	 *                                     channel.
+  1413	 * @chan: Pointer to the Stratix10 service channel structure.
+  1414	 *
+  1415	 * This function removes an asynchronous client associated with the
+  1416	 * given service channel. It checks if the channel and the
+  1417	 * asynchronous channel are valid, and then proceeds to decrement
+  1418	 * the reference count for the common asynchronous channel if
+  1419	 * applicable. If the reference count reaches zero, it destroys the
+  1420	 * job ID pool and deallocates the asynchronous client ID. For
+  1421	 * non-common asynchronous channels, it directly destroys the job ID
+  1422	 * pool, deallocates the asynchronous client ID, and frees the
+  1423	 * memory allocated for the asynchronous channel.
+  1424	 *
+  1425	 * Return: 0 on success, -EINVAL if the channel or asynchronous
+  1426	 *         channel is invalid.
+  1427	 */
+  1428	int stratix10_svc_remove_async_client(struct stratix10_svc_chan *chan)
+  1429	{
+  1430		struct stratix10_svc_controller *ctrl;
+  1431		struct stratix10_async_ctrl *actrl;
+  1432		struct stratix10_async_chan *achan;
+  1433	
+  1434		if (!chan)
+  1435			return -EINVAL;
+  1436	
+  1437		ctrl = chan->ctrl;
+  1438		actrl = &ctrl->actrl;
+  1439		achan = chan->async_chan;
+  1440	
+  1441		if (!achan) {
+  1442			dev_err(ctrl->dev, "async channel not allocated\n");
+  1443			return -EINVAL;
+  1444		}
+  1445	
+  1446		if (achan == actrl->common_async_chan) {
+> 1447			if (atomic_dec_and_test(&actrl->common_achan_refcount)) {
+> 1448				ida_destroy(&achan->job_id_pool);
+  1449				ida_free(&actrl->async_id_pool,
+  1450					 achan->async_client_id);
+  1451				kfree(achan);
+  1452				actrl->common_async_chan = NULL;
+  1453			}
+  1454		} else {
+  1455			ida_destroy(&achan->job_id_pool);
+  1456			ida_free(&actrl->async_id_pool, achan->async_client_id);
+  1457			kfree(achan);
+  1458		}
+  1459		chan->async_chan = NULL;
+  1460	
+  1461		return 0;
+  1462	}
+  1463	EXPORT_SYMBOL_GPL(stratix10_svc_remove_async_client);
+  1464	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
