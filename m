@@ -1,74 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797091145;
-	b=KBaOZmlnelTScci34Xu9QKG2PC6JKSNJgRH+czNmDTZCeZNV62IwwlpKRjkFy5w/NqmJ
-	 qqD5tjmVk5EIMfcwOv20BaT6iCg+z8TYnGHx7q3U42SuforuD+ncDCrqlL++3XWXbKM6L
-	 EGB54UIeV5Wi18JdMRIX48D3mogKBd4yaFZWaArGMESNzgpIym8htyZt57G/Wx2hoUwx5
-	 Pa2jcTcezS/gco0GFIU2mxCP+JUIiqHmqcoxvQH0YNWQC+iqcdpAefnF9w+DQ8bc9x7am
-	 MqNeC8uR5lz8dXcy0qj2wNHFezWGI6cipj7wkjPtidUY8men3Z0G6/RrVv/XU74AkGA==
+	t=1797091189;
+	b=j+cxioH134u8X57NqMRJcJh8LXjrKSt35JDj6l2TsBsITigjFqjqSv8umoTyg9VfBi9o
+	 RQHEEJNDuH9GN8ADbZoMJwjxNHjV1C1ODEm9GW1Gu6dHKJjl65HoMb9nWy8/4IZYiq1Y2
+	 GicWmQEynP8bteV3EsFRe1PLA1bguz2Q+ejoFq0qadaojK4SgB+FEIYG1lszIjPEZnWVl
+	 5JaacrxZlDSssFWtAZWV4o9QCTqgOPV5ZcjbxLakJIjKbR3CcagMawh8vjdW0QuirTWnl
+	 cSVvCCaqiDDPJOw3JBeND4vMW1dPfD2bQCaGtpaHVDVc3LOgKLcVs/43GAs5fuOl9Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797091145;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Scanned-By;
-	bh=Az832DJds8O/V+m73vjpXHnHY7psk5iDMaUR7iGCAQ8=;
-	b=C9JhNi+J6Cnf40Il3BJzb0RVNRv6xlG9npvFotfLZDD9I910MLo8v09xFmaltkhhfYhY
-	 7dL+iB5bJNRjxM1xMO439NrrdeYEmNW4LWJai+rvHY6WMViRIZW4ONm8Gk1trOcFVCuaC
-	 JPp/NykdVfmSN8E2qG0NUlci0/staWAgFfnzO/NXd9uld7MDuMuXWAcpQ3HsCcntwj+02
-	 f1+YPip9L7210/db+rqvqnngelUYvcssPshz/eFF8Tn3XRf9BE5tLJgPxQBnOGTBo+S3S
-	 yobGv3/vc70S2Z2icdHI5l+uK0OhPhGwA9HGoPx89yksQpz1UUs5XKn5Daus09MC3nQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797091189;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=cBsZ5FGyL2TNPgtVirhKVeKB25qF4T28F24Bnhbiyno=;
+	b=wCmqsx9zE2C7axZzNTQaOzyw/x3LFvfMZATnR6mSkMXWuh5NzaLbmbqoyLuY1ZnYDoNk
+	 KtFr+rQog0XczfIaccoIJvcM4LrYy7UEhh2pCMumll0AwAIn3ABhqNgSoT8ujCUi7SKFJ
+	 jC+ze/GI4gkZj75xik2Lq3n1J131bVDb4+hQySnygnMctoXmkulu0f9pKK8YVJjtr/cwr
+	 Kl9GrhIP0ZuR8pWdOH5ry6QO2ogA9iftLCqJWophVV72QjyWl7Y1jt1GrVFmzvqvsvYyl
+	 Ie8E7eaSUXC2T8eErcZnxWQnDrC5Q3TFZIOOK1J2e1iEDx5ADEaNPYb0HmUuXE8hUPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="S3L/nfDW";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YOx1IhCD;
+	arc=none smtp.remote-ip=209.85.161.46
+Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE9A7606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 15:59:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE9A7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 643E0606A325
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 15:59:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 643E0606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=S3L/nfDW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797091143;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Az832DJds8O/V+m73vjpXHnHY7psk5iDMaUR7iGCAQ8=;
-	b=S3L/nfDWxyzNbLxeZpbNHl6Nl8gr0MrL9E9XxOpN8cpQJHepy9AGm4mJzWrrty0Uq+J4Bz
-	U2IqrYIpfgrRk+EySYNrM1Gcqvr0Z1+lwtQa0W8uI6LAbF/MylpYtMMLiD8Daox+dgC8uh
-	jp/aGjUyOGiG52ZQTKRbHBZol8Rg66U=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-59-WNq-Sw-lNQWtgaAeOQBFMw-1; Sat,
- 12 Dec 2026 15:59:00 +0000
-X-MC-Unique: WNq-Sw-lNQWtgaAeOQBFMw-1
-X-Mimecast-MFC-AGG-ID: WNq-Sw-lNQWtgaAeOQBFMw_1797091139
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 80BD918003FD;
-	Sat, 12 Dec 2026 15:58:59 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id C62CF1800351;
-	Sat, 12 Dec 2026 15:58:57 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Sat, 12 Dec 2026 16:58:58 +0100 (CET)
-Date: Sat, 12 Dec 2026 16:58:56 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: Josef Bacik <josef@bacik.io>
-Cc: Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] pidfs: don't report ppid 0 for a task being reaped
-Message-ID: <ax1vQOdPl869mgXc@redhat.com>
-References: <20261211-b4-pidfs-ppid-v1-1-222cf81f958f@bacik.io>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YOx1IhCD
+Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-70b875f6f13so2257768eaf.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 07:59:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797091188; x=1797695988; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cBsZ5FGyL2TNPgtVirhKVeKB25qF4T28F24Bnhbiyno=;
+        b=YOx1IhCDV5MHIspGbbASGXsD/iY0cCE5sixAL8SQfOEyEvthtrxGURSo+TLxHOyoql
+         1vTdN7jdpTH4J5i7vG1qQW6gohb+/pPJbjXsBk/khRWpIeuQa9bauwODEdfmCYWZ2Bir
+         xUMQnMMLJ7SLb8fH8T5sWN4bjsdzsWr0joy6DodWL+PNAqYju+FXXkYEQbbfNDkCnPKh
+         jMp6AgYCJyYnvcaI+1cSTfM5TqqZcVEfvahe57I/NhFX1S7FEeEND7FxbJxemMjsPhH2
+         GmAG8dbWsuRtLxCHw9C5/uB1wOTC0JFxWSDM472mK/opStb+6O7QalI5fhj9UNQbDiAs
+         U98A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797091188; x=1797695988;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cBsZ5FGyL2TNPgtVirhKVeKB25qF4T28F24Bnhbiyno=;
+        b=ZMXHsDM+ALlpPMNe4xftqh01ElQQYwwVKwyPBDCnwNTpWeHeUxXxrt5sKyzejW6w68
+         HAPHyFeXMT5AQnxO7qIluvpszquejcg3oxLpazKJoThNFnl+qMWUI6zHxHcZqe2uXeTl
+         aZmdc6+Y/IfkYFw3hEEV6hZLzDnTNG+xt0Tdm49lgbt1wInJBCFuODtgBxCZUPmX3HXD
+         NqJpErUw411sgyl8keTb022r9ep0HicNLZLD5qMKPWva5/uKVA8IS/Q/cSqHVQ9YsN9b
+         UyBX8g0JY1Wr0D7mpECynFGhWDSASFWgcMeTC6eM0iT3ChViSNuJJQZ2ULiWXogsnapc
+         Pseg==
+X-Forwarded-Encrypted: i=1; AL+hErGsnNajn0R6UXZ2gLFKy9cdROMKxBTokqdEy5/40RpAm12Pjsrk+W4eG3hg909LsM0hvMtjBMWATOdzLZE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8FF++73XOeVzfzPTvMsCHAeUrAL/lVTUcBlMFLujqfYgUo1uRq
+	aQEypsD2hCYypJ5MYJdJ/Y0AqdkrOHTEZsQKjK09wuz7Z2IAGQEfTP86
+X-Gm-Gg: AZFdTZdp5NbWAep6Enr1MNihfE8oJjY+IEtDrgYy2GeJYhh9IudMpXT8flmAOCJzPPi
+	Et1ciVinVcWyO1OVICYuu9iVc5z0egwnGU26VAC89vLYmbxMSwSVY4Ce/YZ40acLUG/E9mzG4Gz
+	egYEtyTeTo0kI/15nUgQk9wrUu/+83NOrMUcnq7i78rzxam0BBjYPD5ABhqGzwSPUVk/R1ADYjq
+	UVeyS9iKB6vr0iB5Cnuf3Q3BLNHdaYugfH0EGofvErwydzsvdzskdNApP/hzrMtc/aaW+nkrP5g
+	Np9NqMl3TOc/hmCzrKQ3+pvyqMzNSgbNJDxOE3YeFb3iO+S/pCHmdZ3KXIvYNoSC7hd8kAI1h/O
+	ijyuAHOrI0dpk1yV8whjRFA1WlVvraHQ1edA+M8ou/M1avdiA6N7kqGoVIDhrIT16Y0M6m/O+Ln
+	WL57VTr12o8crkwbzRrlMEzi3zByalf52JXTwaN8s9TVRqSu07UxlFX9hRAogAazo2kn9QX0Jio
+	sUs0G0oxb7zt2UowrubrhaPsEftGgGZ1BIipbEFIBFd1eOEEWdupia7d9GFXSMo/Rfbb0hub2SX
+	fvWTPLcowO43fvcumD6zoI4tYsDyGKNjEHS751wWxy+w0CTbwO+Yv6Y7YifPPaWqqPVBdYaRfwM
+	f4hiVUJL06UYZQ4OebpaoZynVDTifRtE+vn85mAWZgpw0aL+h+vPcZh73GsTimtpI66U=
+X-Received: by 2002:a05:6820:2016:b0:716:c04a:4771 with SMTP id 006d021491bc7-71c5fb9c06cmr1876233eaf.24.1797091188016;
+        Sat, 12 Dec 2026 07:59:48 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff50423ce4sm644951fac.0.2026.12.12.07.59.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 07:59:47 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: Juergen Gross <jgross@suse.com>,
+	Stefano Stabellini <sstabellini@kernel.org>
+Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
+	xen-devel@lists.xenproject.org,
+	linux-kernel@vger.kernel.org,
+	Yuho Choi <oss.patchbox@gmail.com>
+Subject: [PATCH] xen/pvcalls: don't trust data grant refs and ring order from the backend
+Date: Sat, 12 Dec 2026 15:59:37 +0000
+Message-ID: <20261212155943.905304-2-oss.patchbox@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,60 +98,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-b4-pidfs-ppid-v1-1-222cf81f958f@bacik.io>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+Content-Transfer-Encoding: 8bit
 
-On 12/11, Josef Bacik wrote:
->
-> On arm64 PIDFD_GET_INFO can succeed with a ppid of 0 for a task that is
-> being reaped.
->
-> __change_pid() takes the task off the list of its pid and then clears
-> ->thread_pid.  The ppid reads as 0 once that is NULL.  But nothing orders
-> the two stores or the two loads, so pidfs_task_owns_pid() can still find
-> the task on the list, and then we don't start over.
+The data interface page of an active socket is granted to the backend
+writable, and the frontend keeps the data grant refs and the ring order
+only in that page. On release and remove it reads them back to end the
+data grants and to free the data ring. A malicious backend can rewrite
+them, so the frontend ends other grants, frees the still-granted data
+pages for reuse, or frees a wrongly sized range. Keep a private copy of
+the data grant refs, and free the ring with the order the frontend
+allocated it with.
 
-Confused... can't pidfs_task_owns_pid() simply check
+Fixes: 235a71c53903 ("xen/pvcalls: implement release command")
+Fixes: 9f51c05dc41a ("pvcalls-front: Avoid get_free_pages(GFP_KERNEL) under spinlock")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+---
+An LLM helped me write this patch and run this reproduction test.
 
-	task_pid(task) == pid;
+Tested on xen/tip for-linus-7.4a 2b66f2cc7532, as an HVM guest under
+QEMU's KVM Xen emulation. A local, test-only pvcalls backend rewrote the
+data interface page before answering RELEASE, and a test module opened,
+connected and released one socket (nothing in the tree calls this API).
+Without this patch, with ref[] rewritten, all 16 data grants could still
+be mapped after the release, and page_poison=1 caught the backend's
+writes to the freed pages (3/3). With ring_order + 1 and DEBUG_VM (4/4):
 
-?
+  page dumped because: VM_BUG_ON_PAGE(page_ref_count(page) == 0)
+  kernel BUG at include/linux/mm.h:1990!
+  free_pages_exact+0xd8/0x150
+  pvcalls_front_destroy_active+0x229/0x300
 
-Oleg.
+With it, no grant could be mapped and nothing was reported (3/3 each).
+As with d33846c8dcc0, this only matters if the backend is not trusted.
 
-> Fix by starting over if ->thread_pid is NULL as well.  That doesn't need a
-> barrier, the lookup of the ppid has loaded the same pointer before.
-> 
-> Fixes: 172658cf6009 ("pidfs: don't let PIDFD_GET_INFO miss a reaped task")
-> Signed-off-by: Josef Bacik <josef@bacik.io>
-> ---
-> I've seen this in arm64 guests with 6.18, which has that commit, and not
-> any more with this patch.
-> 
->  fs/pidfs.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
-> 
-> diff --git a/fs/pidfs.c b/fs/pidfs.c
-> index 8729452293a7c4..7b98739bdc8331 100644
-> --- a/fs/pidfs.c
-> +++ b/fs/pidfs.c
-> @@ -497,8 +497,12 @@ static long pidfd_info(struct file *file, unsigned int cmd, unsigned long arg)
->  	 * while we were looking at it. Start over: there is exit information
->  	 * now, or a new task. Don't go by ->thread_pid, exchange_tids()
->  	 * updates it only after it has moved @pid.
-> +	 *
-> +	 * A NULL ->thread_pid is the exception: the task was reaped. It makes
-> +	 * the ppid read as 0, and can be visible before the task has left @pid.
->  	 */
-> -	if (!pidfs_task_owns_pid(task, pid) || kinfo.tgid == 0) {
-> +	if (!pidfs_task_owns_pid(task, pid) || !pid_alive(task) ||
-> +	    kinfo.tgid == 0) {
->  		put_task_struct(task);
->  		task = NULL;
->  		memset(&kinfo, 0, sizeof(kinfo));
-> 
-> base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
-> 
+ drivers/xen/pvcalls-front.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/xen/pvcalls-front.c b/drivers/xen/pvcalls-front.c
+index 3e7aa807c317..f9ca96a1c107 100644
+--- a/drivers/xen/pvcalls-front.c
++++ b/drivers/xen/pvcalls-front.c
+@@ -63,6 +63,8 @@ struct sock_mapping {
+ 		struct {
+ 			int irq;
+ 			grant_ref_t ref;
++			/* The backend can write ring->ref[], so keep a copy */
++			grant_ref_t data_refs[1 << PVCALLS_RING_ORDER];
+ 			struct pvcalls_data_intf *ring;
+ 			struct pvcalls_data data;
+ 			struct mutex in_mutex;
+@@ -277,7 +279,7 @@ static void pvcalls_front_destroy_active(struct pvcalls_bedata *bedata,
+ 	}
+ 
+ 	for (i = 0; i < (1 << PVCALLS_RING_ORDER); i++)
+-		gnttab_end_foreign_access(map->active.ring->ref[i], NULL);
++		gnttab_end_foreign_access(map->active.data_refs[i], NULL);
+ 	gnttab_end_foreign_access(map->active.ref, NULL);
+ 	free_active_ring(map);
+ }
+@@ -387,7 +389,7 @@ static void free_active_ring(struct sock_mapping *map)
+ 		return;
+ 
+ 	free_pages_exact(map->active.data.in,
+-			 PAGE_SIZE << map->active.ring->ring_order);
++			 PAGE_SIZE << PVCALLS_RING_ORDER);
+ 	free_page((unsigned long)map->active.ring);
+ }
+ 
+@@ -426,10 +428,12 @@ static int create_active(struct sock_mapping *map, evtchn_port_t *evtchn)
+ 	init_waitqueue_head(&map->active.inflight_conn_req);
+ 
+ 	bytes = map->active.data.in;
+-	for (i = 0; i < (1 << PVCALLS_RING_ORDER); i++)
+-		map->active.ring->ref[i] = gnttab_grant_foreign_access(
++	for (i = 0; i < (1 << PVCALLS_RING_ORDER); i++) {
++		map->active.data_refs[i] = gnttab_grant_foreign_access(
+ 			pvcalls_front_dev->otherend_id,
+ 			pfn_to_gfn(virt_to_pfn(bytes) + i), 0);
++		map->active.ring->ref[i] = map->active.data_refs[i];
++	}
+ 
+ 	map->active.ref = gnttab_grant_foreign_access(
+ 		pvcalls_front_dev->otherend_id,
+
+base-commit: 2b66f2cc753243a6adb3e9a5c038b0fc59ba7ec9
+-- 
+2.56.1
 
