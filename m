@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797039033;
-	b=HXgPNbB/aMd9KlCzSekaLqRfcom3ETUHrdmXjL2+qZKhYOtwk+Rp194iMaKQzHyi7LQY
-	 Gkj5tPlA3H+e6MCsFGNjdK3Juexda2VsokaQI9lHGtg4GuDrkhu7GRFcf6Cz3Zj2v1Fh5
-	 sTOspG+e8usAJDurGIRxND12IMrLN6AOK/DJPXgBhuwl+zGozPIn+z+Kjbi/G1d8Mr5ho
-	 BIltYz7ID5cwf7G7IJW5rqCh+I4eEdwNNFtFyjfS3r7Wx+qeip53veSqkT29PelDPlv3n
-	 Z8iQBuKV+cyruxyBWWP5t5iqyXn+MNoRwygGX4NvflhN/hhpKwfBiPZKsI/K2pFKNhA==
+	t=1797039030;
+	b=I1xZyeVj65eDxCV1s7WodGy2+06EOGUCDwGLp5hC68aL9vZySl0md4evASLm71f72ycg
+	 d2w+Mn5MMrs5wAbFb+14KYZYcifVRKvWEEnLLnIKI4hqfwjqhzpmYo/ZnvAOedc/HoR+u
+	 aIYKPQwpsIQ0LJdnGiaLYGxy2VZ/Bv3tlWMxfUwZRtVoVX4RbvWVGpXHQcMvudAb9A6uB
+	 dM6H1TLq/t1YVCpx8XGI+Y+C7J51vJMTf5k2bGRkNs/kK0recS86fyWuMLlkIpJs0TvHM
+	 tb4ytRFaIScIna4umaoJD88bDHxXO/XOgFD7iHI2YIJKhsthDEPiWuu0T0xbNIzHmkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797039033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797039030;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=/t6fWib+1ayrX0uT54Q5HzlsVKkZVP9PFDJgJmDegXc=;
-	b=nQfPzzIklt/Py128e4gpM8hC/qQ+ablZwm8CTZLXu/DIKcO2d6otBN+gwb1saTdc6Yul
-	 H1R3T0sOZMGNMzBP+03F4YQo9UAAFrlQ14C+zjBXDaRUvKonW/tWaLLTfyRfYY9yO9ig+
-	 NcM9x9CjYKm7qOO9f3Y+TZKsqkaqVQAYdusuHNWlJMGxQ3l7YlcGxP2OoeHU71yk0lGah
-	 B7BDYfPL1AxtT86INzZ82oUex4l4qccLIYt9rcQtJUSoVQNoPQcHvKz1x6E6TTAZgur1X
-	 GsTMdmH9mcNLBD7VWso0JdFIz4YKcalPa7Bkrfw5yCCF4meeYMz87SivzbOHfIpLNig==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/0MlSY8AitEN0INi7mF9BVXJ7U2cgKTJRradDsBRklY=;
+	b=TO6z05S+FiUE5o7a3Obf1Ctj5knyQ7dz1Kw2R++NMoNSumUCygKESjUfWnqxsBaqjGuM
+	 7LdAmCoLqpd+Cbw8l/SUH4Q7fuWSy1wia//h5Tclkx9zK3LJMDsFoHqz6vLFwU4+aOn+Y
+	 NAZCFGSdmMBTK5Lrb7wFpIXm+Lk4ZBL7UTHker/XP45mvet6XhKf84DgXEWJCJ+aYgbVm
+	 wEy7H0W9IlKwmhv73mWGK2G0GkC4L2DALYmz75AJJXSDU62FPSw2gR4C43WjojcL5CVCt
+	 1fTuZjDZ60jxcxOY3HvAbfSpV3Fw4DVoM6BMqE4N7J38pLrFDc6/jATA8F0M6teC5uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hU48DF76;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JeUAbC8z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24559606A687;
-	Sat, 12 Dec 2026 01:30:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14400606A325;
+	Sat, 12 Dec 2026 01:30:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hU48DF76
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FC751F01571;
-	Sat, 12 Dec 2026 01:30:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JeUAbC8z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C5F41F01562;
+	Sat, 12 Dec 2026 01:30:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797039032;
-	bh=/t6fWib+1ayrX0uT54Q5HzlsVKkZVP9PFDJgJmDegXc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hU48DF76EzSP/kSMU8eZ7p6Ub+fgOH/dQKa7Txf53vhiLPc5XgoeUnjt8+w3gQcuT
-	 hp50o3rs/5p7g+Yq7TmvNmFopMv5yY8nFeS2nOfBPnHJcwBPejbohauTKhLm8wEt9Z
-	 kjUymHVavAglR9/kNtY5QqfxXvSHGOJ6waulZR2drMauEIAxPgHaVKnzJ96E56wBLy
-	 ECnzI094r0hoosOprhK6D82Z4uK9SrGhQHKJqGiVff4EuQb1/YJBtyqheJ+37l/pzf
-	 ohzCzq2VBPanJku2YxC6CjPcyrrO/Af4Od+ZKYoBimcYvw/FQMVU+udAYHEtRb7Jwp
-	 wDJJv+tpOyLgA==
+	s=k20260515; t=1797039029;
+	bh=/0MlSY8AitEN0INi7mF9BVXJ7U2cgKTJRradDsBRklY=;
+	h=From:To:Cc:Subject:Date;
+	b=JeUAbC8zK4HAc2DVUFo8ubPOnem79tOpsU6UvzPKQeffhnulgDkEbBhmtBP4zBJDB
+	 QxwYJeFaHfTdSK92d7SoX1z812xF67Td1GTpF4NKMnbYnzQ4OH6mVvZyLlDaNi+9Xw
+	 W5A+WXlZZunDIGOlekBbFB6eoPvGBIwg0l+mpTHhLgfQHudSUrU+yDxCWWGq4gSy+o
+	 3wUQAkJfDmhYlI4NqfC5gw5s6CvAcsYJLj0QV/2MJUAuqsgyh+4xWixkE7KeEewJ39
+	 0bVtxzWySpdMfqJtn0ck/+VS4lwIjvZPQXZ8fjkL9g2prPaMf+c3Q+LHTjdc0HALx1
+	 p1Yp0IfeWBPEg==
 From: Tejun Heo <tj@kernel.org>
 To: Johannes Weiner <hannes@cmpxchg.org>,
 	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
@@ -50,12 +50,10 @@ Cc: cgroups@vger.kernel.org,
 	Oleg Nesterov <oleg@redhat.com>,
 	Zhan Xusheng <zhanxusheng@xiaomi.com>,
 	Tejun Heo <tj@kernel.org>
-Subject: [PATCH 03/13] cgroup: Resolve the position of css_task_iter when it is consumed
-Date: Fri, 11 Dec 2026 15:30:18 -1000
-Message-ID: <20261212013028.2105011-4-tj@kernel.org>
+Subject: [PATCHSET cgroup/for-7.5] cgroup: Give processes their own cgroup membership
+Date: Fri, 11 Dec 2026 15:30:15 -1000
+Message-ID: <20261212013028.2105011-1-tj@kernel.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261212013028.2105011-1-tj@kernel.org>
-References: <20261212013028.2105011-1-tj@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,284 +65,114 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-css_task_iter keeps ->task_pos on the task it is going to return next. After
-taking a task, css_task_iter_advance() moves ->task_pos to the next task
-which passes the filters, crossing task lists and css_sets on the way.
+Hello,
 
-When the task at ->task_pos leaves, css_task_iter_skip() moves ->task_pos to
-the next entry, which hasn't been checked against the filters and may be a
-list head. CSS_TASK_ITER_SKIPPED marks such an iterator so that
-css_task_iter_next() finishes advancing it first.
+cgroup tracks membership per task, and that is what controllers work with
+as resources are consumed by threads. What users see is processes:
+cgroup.procs lists and moves them, /proc/PID/cgroup reports where one is
+and the memcg OOM killer picks one to kill. cgroup has nothing which stands
+for a process, so it uses the thread group leader in its place. A process
+is in the cgroup which its leader is in, and a walk over the processes of a
+cgroup is a walk over the leaders.
 
-Resolve ->task_pos when it is consumed instead. ->task_pos is the next entry
-to look at, and css_task_iter_advance() crosses lists and css_sets, applies
-the filters and returns the task while moving ->task_pos past it. A skipped
-iterator is then no different from any other, so CSS_TASK_ITER_SKIPPED and
-the extra css_task_iter_advance() call in css_task_iter_next() go away.
+This breaks down when the leader exits while other threads live on. An
+exiting task is not migrated, so a cgroup.procs write or a
+cgroup.subtree_control change moves the live threads and leaves the leader
+behind. From then on, the process is reported where its leader was left and
+not where it runs. cgroup.procs of the cgroup it runs in doesn't list it,
+and a memcg OOM there can't find it while one in the cgroup it left can
+pick it. Zhan Xusheng reported this and posted a series which made the
+leader walk visit such a process through one of its live threads [1].
 
-css_task_iter_advance_css_set() then doesn't have to find a css_set with
-tasks and the first list of it which has one. It starts on ->tasks of the
-next css_set and css_task_iter_advance() moves on from an empty list like it
-does from one it is done with.
+This patchset gives the process a membership of its own instead. A
+task_struct can't stand for a process, as the leader can exit early and is
+replaced on exec from another thread. signal_struct can. All threads of a
+process share one and it lasts as long as the thread group does. It is
+linked to a css_set, the domain css_set of the process's live tasks, and
+follows them when they are migrated. Tasks keep their own css_sets and
+nothing changes for controllers. The process membership is a layer in
+cgroup core which matches what users see to what controllers work with.
 
-Three things change as a result.
+css_proc_iter walks the processes of a css through that membership, and
+everything which walked leaders is converted to it:
 
-- An iterator which is done with ->tasks of a css_set stays at its head
-  until the next step, where only a skipped one did before.
-  css_set_splice_mg_tasks() already handles an iterator there. If tasks
-  which it returned are moved to ->mg_tasks in the meantime, it returns them
-  again, as it could a migrating task before.
+- cgroup.procs lists a process in the cgroup it belongs to, and a write to
+  it checks permission against that cgroup.
 
-- The css_sets are dropped when css_task_iter_next() returns NULL and not
-  when it returns the last task. A read of cgroup.procs which reaches the
-  end gets there in the same read() as seq_file calls ->next after every
-  record.
+- /proc/PID/cgroup shows the cgroups of the process.
+  /proc/PID/task/TID/cgroup keeps showing those of the task.
 
-- A css_set with no task is pinned and has the iterator registered on it for
-  the step which passes over it, where it was skipped before.
+- The memcg OOM killer scans the processes which belong to the memcg.
 
-While at it, walk ->task_iters in css_set_skip_task_iters() with the plain
-list_for_each_entry(). A skip never took an iterator off the list.
+- BPF programs get the css_proc iterator. The css_task iterator stops
+  taking CSS_TASK_ITER_PROCS and a program which passes it is rejected by
+  the verifier with a message which points to css_proc.
 
-Signed-off-by: Tejun Heo <tj@kernel.org>
----
- include/linux/cgroup.h |   1 -
- kernel/cgroup/cgroup.c | 119 +++++++++++++++++++----------------------
- 2 files changed, 55 insertions(+), 65 deletions(-)
+With the leader walks gone, CSS_TASK_ITER_PROCS and css_set->dying_tasks,
+which only existed to keep a dead leader visible to them, are removed.
 
-diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
-index da54d86d9070..25445a308e63 100644
---- a/include/linux/cgroup.h
-+++ b/include/linux/cgroup.h
-@@ -55,7 +55,6 @@ enum css_task_iter_flags {
- 	CSS_TASK_ITER_PROCS    = (1U << 0),  /* walk only threadgroup leaders */
- 	CSS_TASK_ITER_THREADED = (1U << 1),  /* walk all threaded css_sets in the domain */
- 	CSS_TASK_ITER_WITH_DEAD = (1U << 2),  /* include exiting tasks */
--	CSS_TASK_ITER_SKIPPED  = (1U << 16), /* internal flags */
- };
- 
- /* a css_task_iter should be treated as an opaque object */
-diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index 93a8e6164381..7d2f08887118 100644
---- a/kernel/cgroup/cgroup.c
-+++ b/kernel/cgroup/cgroup.c
-@@ -864,16 +864,14 @@ static void css_set_update_populated(struct css_set *cset, bool populated)
- 
- /*
-  * @task is leaving, advance task iterators which are pointing to it so
-- * that they can resume at the next position.  Advancing an iterator might
-- * remove it from the list, use safe walk.  See css_task_iter_skip() for
-- * details.
-+ * that they can resume at the next position.
-  */
- static void css_set_skip_task_iters(struct css_set *cset,
- 				    struct task_struct *task)
- {
--	struct css_task_iter *it, *pos;
-+	struct css_task_iter *it;
- 
--	list_for_each_entry_safe(it, pos, &cset->task_iters, iters_node)
-+	list_for_each_entry(it, &cset->task_iters, iters_node)
- 		css_task_iter_skip(it, task);
- }
- 
-@@ -883,11 +881,9 @@ static void css_set_skip_task_iters(struct css_set *cset,
-  *
-  * The tasks go to the tail of @cset->tasks.  An iterator that is done with
-  * @cset->tasks and is about to move on to @cset->mg_tasks would miss them.
-- * This happens when cgroup_migrate_add_task() skipped the iterator past the
-- * last task on @cset->tasks and the migration then failed.  Point such an
-- * iterator at the first task that is moved.  It may return tasks that it
-- * returned before, as it may when a task migrates to a css_set it hasn't
-- * walked yet.
-+ * Point such an iterator at the first task that is moved. It may return tasks
-+ * that it returned before, as it may when a task migrates to a css_set it
-+ * hasn't walked yet.
-  */
- static void css_set_splice_mg_tasks(struct css_set *cset)
- {
-@@ -898,7 +894,7 @@ static void css_set_splice_mg_tasks(struct css_set *cset)
- 	if (list_empty(&cset->mg_tasks))
- 		return;
- 
--	/* only a skipped iterator stops at the head, see css_task_iter_skip() */
-+	/* an iterator which is done with ->tasks is at its head */
- 	list_for_each_entry(it, &cset->task_iters, iters_node)
- 		if (it->task_pos == &cset->tasks)
- 			it->task_pos = cset->mg_tasks.next;
-@@ -5394,19 +5390,7 @@ static void css_task_iter_advance_css_set(struct css_task_iter *it)
- 
- 	lockdep_assert_held(&css_set_lock);
- 
--	/* Advance to the next non-empty css_set and find first non-empty tasks list*/
--	while ((cset = css_task_iter_next_css_set(it))) {
--		if (!list_empty(&cset->tasks)) {
--			it->cur_tasks_head = &cset->tasks;
--			break;
--		} else if (!list_empty(&cset->mg_tasks)) {
--			it->cur_tasks_head = &cset->mg_tasks;
--			break;
--		} else if (!list_empty(&cset->dying_tasks)) {
--			it->cur_tasks_head = &cset->dying_tasks;
--			break;
--		}
--	}
-+	cset = css_task_iter_next_css_set(it);
- 	if (!cset) {
- 		it->task_pos = NULL;
- 		/*
-@@ -5426,7 +5410,6 @@ static void css_task_iter_advance_css_set(struct css_task_iter *it)
- 		}
- 		return;
- 	}
--	it->task_pos = it->cur_tasks_head->next;
- 
- 	/*
- 	 * We don't keep css_sets locked across iteration steps and thus
-@@ -5450,6 +5433,13 @@ static void css_task_iter_advance_css_set(struct css_task_iter *it)
- 	get_css_set(cset);
- 	it->cur_cset = cset;
- 	list_add(&it->iters_node, &cset->task_iters);
-+
-+	/*
-+	 * Start on ->tasks whether it has tasks or not. css_task_iter_advance()
-+	 * moves on from an empty list like it does from one it is done with.
-+	 */
-+	it->cur_tasks_head = &cset->tasks;
-+	it->task_pos = it->cur_tasks_head->next;
- }
- 
- static void css_task_iter_skip(struct css_task_iter *it,
-@@ -5457,48 +5447,51 @@ static void css_task_iter_skip(struct css_task_iter *it,
- {
- 	lockdep_assert_held(&css_set_lock);
- 
--	if (it->task_pos == &task->cg_list) {
-+	if (it->task_pos == &task->cg_list)
- 		it->task_pos = it->task_pos->next;
--		it->flags |= CSS_TASK_ITER_SKIPPED;
--	}
- }
- 
--static void css_task_iter_advance(struct css_task_iter *it)
-+/**
-+ * css_task_iter_advance - Advance a task iterator by one task
-+ * @it: the iterator to advance
-+ *
-+ * Return the next task which @it should visit and move @it past it, or %NULL if
-+ * the walk is over.
-+ *
-+ * ->task_pos is the next entry to look at. It isn't looked at until this
-+ * function gets to it, so it may be a task which is going to be filtered out or
-+ * the head of a list which @it is done with. This is what allows
-+ * css_task_iter_skip() to just move it to the next entry.
-+ */
-+static struct task_struct *css_task_iter_advance(struct css_task_iter *it)
- {
- 	struct task_struct *task;
- 
- 	lockdep_assert_held(&css_set_lock);
- repeat:
--	if (it->task_pos) {
--		/*
--		 * Advance iterator to find next entry. We go through cset
--		 * tasks, mg_tasks and dying_tasks, when consumed we move onto
--		 * the next cset.
--		 */
--		if (it->flags & CSS_TASK_ITER_SKIPPED)
--			it->flags &= ~CSS_TASK_ITER_SKIPPED;
--		else
--			it->task_pos = it->task_pos->next;
-+	if (!it->task_pos)
-+		return NULL;
- 
--		if (it->task_pos == &it->cur_cset->tasks) {
--			it->cur_tasks_head = &it->cur_cset->mg_tasks;
--			it->task_pos = it->cur_tasks_head->next;
--		}
--		if (it->task_pos == &it->cur_cset->mg_tasks) {
--			it->cur_tasks_head = &it->cur_cset->dying_tasks;
--			it->task_pos = it->cur_tasks_head->next;
--		}
--		if (it->task_pos == &it->cur_cset->dying_tasks)
--			css_task_iter_advance_css_set(it);
--	} else {
--		/* called from start, proceed to the first cset */
-+	/*
-+	 * We go through cset tasks, mg_tasks and dying_tasks, when consumed we
-+	 * move onto the next cset.
-+	 */
-+	if (it->task_pos == &it->cur_cset->tasks) {
-+		it->cur_tasks_head = &it->cur_cset->mg_tasks;
-+		it->task_pos = it->cur_tasks_head->next;
-+	}
-+	if (it->task_pos == &it->cur_cset->mg_tasks) {
-+		it->cur_tasks_head = &it->cur_cset->dying_tasks;
-+		it->task_pos = it->cur_tasks_head->next;
-+	}
-+	if (it->task_pos == &it->cur_cset->dying_tasks) {
- 		css_task_iter_advance_css_set(it);
-+		goto repeat;
- 	}
- 
--	if (!it->task_pos)
--		return;
--
- 	task = list_entry(it->task_pos, struct task_struct, cg_list);
-+	it->task_pos = it->task_pos->next;
-+
- 	/*
- 	 * Hide tasks that are exiting but not yet removed by default. Keep
- 	 * zombie leaders with live threads visible. Usages that need to walk
-@@ -5522,6 +5515,8 @@ static void css_task_iter_advance(struct css_task_iter *it)
- 		if (it->cur_tasks_head == &it->cur_cset->dying_tasks)
- 			goto repeat;
- 	}
-+
-+	return task;
- }
- 
- /**
-@@ -5554,7 +5549,7 @@ void css_task_iter_start(struct cgroup_subsys_state *css, unsigned int flags,
- 
- 	it->cset_head = it->cset_pos;
- 
--	css_task_iter_advance(it);
-+	css_task_iter_advance_css_set(it);
- 
- 	spin_unlock_irqrestore(&css_set_lock, irqflags);
- }
-@@ -5569,6 +5564,7 @@ void css_task_iter_start(struct cgroup_subsys_state *css, unsigned int flags,
-  */
- struct task_struct *css_task_iter_next(struct css_task_iter *it)
- {
-+	struct task_struct *task;
- 	unsigned long irqflags;
- 
- 	if (it->cur_task) {
-@@ -5578,18 +5574,13 @@ struct task_struct *css_task_iter_next(struct css_task_iter *it)
- 
- 	spin_lock_irqsave(&css_set_lock, irqflags);
- 
--	/* @it may be half-advanced by skips, finish advancing */
--	if (it->flags & CSS_TASK_ITER_SKIPPED)
--		css_task_iter_advance(it);
--
--	while (it->task_pos && !it->cur_task) {
--		it->cur_task = list_entry(it->task_pos, struct task_struct,
--					  cg_list);
-+	while ((task = css_task_iter_advance(it))) {
- 		/* a task on dying_tasks with zero refcount is only valid for
- 		 * RCU readers, not even interesting for
- 		 * CSS_TASK_ITER_WITH_DEAD, find another one */
--		it->cur_task = tryget_task_struct(it->cur_task);
--		css_task_iter_advance(it);
-+		it->cur_task = tryget_task_struct(task);
-+		if (it->cur_task)
-+			break;
- 	}
- 
- 	spin_unlock_irqrestore(&css_set_lock, irqflags);
--- 
-2.56.1
+Nothing changes for a process with a live leader outside of threaded
+subtrees. In a threaded subtree, a process belongs to the thread root no
+matter where its leader is, and the files above now say so.
 
+Based on cgroup/for-7.5 (c7a6a40f0714) and "cgroup: Don't miss migrated
+tasks in task walks" [2] with its two follow-up patches.
+
+This patchset contains the following 13 patches.
+
+ 0001 sched/signal: Add helpers for using signal_struct to refer to a process
+ 0002 cgroup: Use signal_struct to track which css_set a process belongs to
+ 0003 cgroup: Resolve the position of css_task_iter when it is consumed
+ 0004 cgroup: Add css_task_iter_clear_cur_cset()
+ 0005 cgroup: Move the css_set iteration state of css_task_iter into its own struct
+ 0006 cgroup: Factor css_set iteration out of css_task_iter
+ 0007 cgroup: Rename the task walking seq_file handlers to cgroup_threads_*()
+ 0008 cgroup: Add css_proc_iter and list cgroup.procs through it
+ 0009 cgroup: Check cgroup.procs write permission against the process's cgroup
+ 0010 cgroup: Show the cgroups of the process in /proc/PID/cgroup
+ 0011 mm/memcontrol: Walk processes with css_proc_iter in OOM scans
+ 0012 bpf: Add the css_proc iterator and drop CSS_TASK_ITER_PROCS from css_task
+ 0013 cgroup: Remove CSS_TASK_ITER_PROCS and css_set->dying_tasks
+
+The patches are organized as follows:
+
+- 0001-0002 add the process membership.
+
+- 0003-0007 prepare css_task_iter so that the walk over css_sets can be
+  shared with a second iterator.
+
+- 0008 adds css_proc_iter and converts cgroup.procs.
+
+- 0009-0012 convert the other users.
+
+- 0013 removes the leader walk.
+
+The patchset is also available in the following git branch:
+
+ git://git.kernel.org/pub/scm/linux/kernel/git/tj/cgroup.git cgroup-process-membership
+
+diffstat follows. Thanks.
+
+ Documentation/admin-guide/cgroup-v2.rst                |   9 +
+ fs/proc/base.c                                         |   2 +-
+ include/linux/cgroup-defs.h                            |  11 +-
+ include/linux/cgroup.h                                 | 112 +++++-
+ include/linux/sched/signal.h                           |  34 ++
+ kernel/bpf/helpers.c                                   |  22 ++
+ kernel/bpf/task_iter.c                                 |  58 ++-
+ kernel/bpf/verifier.c                                  |  35 +-
+ kernel/cgroup/cgroup-internal.h                        |   5 +-
+ kernel/cgroup/cgroup.c                                 | 700 +++++++++++++++++++++++--------------
+ kernel/cgroup/debug.c                                  |  14 +-
+ kernel/fork.c                                          |   4 +-
+ mm/memcontrol.c                                        |  32 +-
+ tools/testing/selftests/bpf/bpf_experimental.h         |   7 +
+ tools/testing/selftests/bpf/progs/iters_css_task.c     |  41 ++-
+ tools/testing/selftests/bpf/progs/iters_task_failure.c |  22 +-
+ 16 files changed, 790 insertions(+), 318 deletions(-)
+
+--
+tejun
+
+[1] https://lore.kernel.org/all/20261124033547.2373352-1-zhanxusheng1024@gmail.com/
+[2] https://lore.kernel.org/r/20261209221939.1602535-1-tj@kernel.org
