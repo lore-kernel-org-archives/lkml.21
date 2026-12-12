@@ -1,46 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797083639;
-	b=nAttt4eORUerahLWHfAYRD1lIGPpQgqQoS6UvuzBICWixfFrbxKTXkb80PJ7DF5amY8O
-	 N1cPv+WobO0FpHn81feactZKIlOypZrG8FzpdZsrHNFKkUYqGnkVi5Z0dzfcAs/pj5W9m
-	 GVfHQVApV21zdN9/ka2XrVbAXCq32nqJq7FUybsDCMWLsFisPgSgKnfLQ7bTFluAdLQov
-	 POVTF1ZG5vZ5jAJjB6aCzwJ4+rG9/ioHeTi5WzyBi+6vM/VJEu6IrCjE+9i0OM9+Ez8rq
-	 2GcBFZyxyJslpNrBLwO6EQI0SqUjlOADNST8QR8zVi++d7A7FuR3ArK+PMILQ/hWUEQ==
+	t=1797083715;
+	b=WdOXTa5FK3RfYWjxsYW+SDyU2NYczsZuRVucL67o3s7nHFYvaqvxwOzYy8GRn6vZqa0M
+	 7u/zq66etd3+zgnVpSbH3thJR45KymLigGbPmQMitD9Q+mK4mH3qNIAW9iboO0wtdM1Me
+	 YYzxTprvAswIJk9Rgx09scyHPxPg0BEEPRhHtrkqBqFSOlJsfi+czVybbi/A/s9MKYJfQ
+	 boHa0qE4x4uij6HhaeU3DRKvHsdBXEZMqdI1WLBfwVE7I8OHo8Z/fXGZ0O8a+xuhGOml9
+	 IiafTjeeTekJafR/dgS6dOJlnr/asOTT8s3KAZF5V5+DVGQbrZkXU/N0o7bL1rMbA6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797083639;
-	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:In-Reply-To:
-	 References:To:Cc:X-Mailer:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=M/QuzVkJgOGEGL+XyIx9TuUZOXzBasjjtPe2/1fKONU=;
-	b=01vgOUAS8Oe3Pru7ysCW37r4NjmA3SawdAsktC/BodqRDW2DR8LJkzhN77OHPit3cDC9
-	 y9i8JhwZj4FUru1y/IFliEA+N+O8lALPGJPwC/tdq+PrbWsS2Ifh0GDCZqX+CJjNjc5cr
-	 FYFtk5Ki2m66xWTNGOnpFzasxNpRPZ6FYr9dZOAebkkUaVFwKNRWIRRm9oFRUx2ySGIsd
-	 bXzBb7hhSGTZF0NS5nafm3fZlerw00W+0h7TBpPylMuPJSmxEFP8xTDBU5OERXtBpEr5d
-	 5XwOWFNumJ7wunzxxeJOKNLHDJrFLiDfj4SpevoWwpmFiC/jnubV2hvpKVSgaS51N+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797083715;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dYZStP5njgDC4ArcpxhJbAG0Gm8Pyf8P8XDjl65BfF8=;
+	b=Y34YRPQ/4eYrDnZAT0kN57bFF2iXO61wrGwCo2bkPWB5yCadGkyGy/BviQdiDtO7PBXp
+	 4n0aIzDzwICF/ttdgYDn66jG0s3aHPEXjQkjrrljrorv/yegLA2Ow+9wfSkjUenCoOqHz
+	 r9nk5SpR5YPHT/PxX9v2w3hlit79H8p2McHklopW7SIklF5ohR0S9pajrb9PKk2yahPiQ
+	 c2WkgYnBFEFIkjf80zshMGPKDQbDbz4gIPHRN12DYdsAOErapxh4bKi+MBwDQG3ZCbV93
+	 p0sAwJscIEEVIRkyIrvdn43Y5YtMv9nC+872rufNN50D8rGd3ox+DqCMrYrJOsWN43g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=clSUwyw+;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VlSDLkyy;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA328606A32D;
-	Sat, 12 Dec 2026 13:53:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA328606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AAA5606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 13:55:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AAA5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=clSUwyw+
-Received: from [127.0.1.1] (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70afe69df;
-	Sat, 12 Dec 2026 21:53:54 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Date: Sat, 12 Dec 2026 21:53:55 +0800
-Subject: [PATCH v2] iio: adc: vf610: initialize completion before
- request_irq()
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VlSDLkyy
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so20811275e9.1
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 05:55:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797083714; x=1797688514; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dYZStP5njgDC4ArcpxhJbAG0Gm8Pyf8P8XDjl65BfF8=;
+        b=VlSDLkyya3rww6FwJ358HOdTP1U91mcwCUNO7PUdXP9IhTLtlHOIXKbyihD39mN3ti
+         paJG6kUvhoYf/1z+b9k0pOwFcjKYVuD08X505Fnxwslrm4xQApPrrBMC62TJxkqgDPxO
+         yiiv8Km34mVo8ozJKJaaT3TKkbhV7zeD33Ic2lURDhBFWIqXfkploJ8xj8DW1HaFN/wc
+         wS7N12tcKyN/GlBvuONFMRNMXboLJegfVsvaTD9obqsftMUHm4ycGZU6yUuekMR0cmk2
+         na1oHM4fCTD5kvxSOu6Hl+hWOnSUORa5a4PTEQnNDKSh90JmfYN1Lz86tr2/4tlQJFPl
+         lcsg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797083714; x=1797688514;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dYZStP5njgDC4ArcpxhJbAG0Gm8Pyf8P8XDjl65BfF8=;
+        b=NCvSjPeJ/G371Zr2bNLaUrrfyOu/J2YtoYrLfv6qcZ3x0oFflw79Vq6XWWgn9IYu2i
+         f3n29J+48mn6d0IolX47BJfz13WG3h2nui8G0sLGLh062wGDipOz3i7qxIUmWSnrJicj
+         SDr/fDQxZFzPuAvsrtQ76EbKc5X7/WK7sJLHbg0/kQ2jSvkSAfebeAkdEHM0biIVph88
+         hLXBbfHSywSpfYb0dHgNcJvSRfqJDpWNnlstTmT8VwqwhOPJkIRkON1E72BKu5wkLovn
+         4zLrEu6b8dYcfsOcz7d2dh00JZ9tKF0IUkdW79esEsPr3HEkikHbyJBruXZ0R2R968Ka
+         OKPA==
+X-Forwarded-Encrypted: i=1; AL+hErFWSZCpWlSVPRUMhV566kPaVWJdN7awlVjv6EpCM72H5/7u6KpNb5TvNaVWFOTErBX6ous5lelEXO/5Sw4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9A30uO+DxR+sws4e8nz6dBq9eEUbB2As+jMhk5/4R1ExuqLG1U
+	luJBQ0Sd7oQ8V5OiZqZE5a+D4QyzQLO6ESrSzi6ro79ifGgylpjvB27L
+X-Gm-Gg: AZFdTZdVyN0DOH3Gf9gNCSVK2qh4jZW0sK0atoZYCdmwpW6UXtdT9j8371FmstcvN5W
+	fH3daCflxVBi9PnFlsOhC7gyVJfSsNaxTowBvSiGJuOpEbxzAZRWroCbtn0PaepZi5eTRg1BG6K
+	3EXz1NE7bQgeZk65alJ0gjI+3j+S23QYFb+2Wa/A/JwKviDI5Cjkn6swRkx60VPFxTKbKOnbzup
+	uV1zgeOP+KH5c0Fk3EWLe4N+NUGvGYtpakvGEarNuHH3YedKN5z2YWsQEhU9kZIro+dA/YL9pll
+	F49XAatlHoPYm9wj23tM1y910ilEwUYTY9Kb8wEUsz2DNdWMPzZYd1EhEO+Fwh/oqu0VWJZswe9
+	O6hTZNcU4oqThyMDFeUhagL5ComSU8IKUq8/C+tgt0Mi9VwAtlqjJwUTSeK0iIbk0Ab0t2N72G5
+	2/ktUZfzqa64BdFfTHLk1hNYfVBcKDeCnHLj141FAoLt4jaQ/NA/lHavNBgpuAeeI0eSm9wsVKq
+	TeuQy1+dlj4jVXsLLma0l0vvXYVHdxKuGNPOGEyz8zeYbw8GDZncWmEZB2r0aLDVBYtkWie97tp
+	/stD5QnVYteTAr6o+HhwbSPYNcZd4sjERL0tA4hNXz0Zg4UwoJ2oqLKAJVsGlhHHV35QrCJ0Wlm
+	6C26chtV4Q444GywQDkCjArXWd+wJPxDmmBegRaKHL3toDlY=
+X-Received: by 2002:a05:600c:4f82:b0:4a2:a9:ed87 with SMTP id 5b1f17b1804b1-4bc368ae882mr23275395e9.19.1797083713657;
+        Sat, 12 Dec 2026 05:55:13 -0800 (PST)
+Received: from bazzite.cable.virginm.net (cpc158825-hari22-2-0-cust258.20-2.cable.virginm.net. [86.18.133.3])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4d7a70sm99571045e9.14.2026.12.12.05.55.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 05:55:13 -0800 (PST)
+From: David Melikidze <mezigore@gmail.com>
+To: "Lee, Chun-Yi" <jlee@suse.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Armin Wolf <W_Armin@gmx.de>,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] platform/x86: acer-wmi: Add hwmon support for Predator PA08-I51
+Date: Sat, 12 Dec 2026 13:55:00 +0000
+Message-ID: <20261212135500.55742-1-mezigore@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,147 +98,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-b188-v2-v2-1-93da167e98b3@stu.pku.edu.cn>
-X-B4-Tracking: v=1; b=H4sIAPJRHWsC/z3MQQqDMBCF4avIrJvgTILErnqP4iLVWIdClMQER
- bx7Uxdd/o/Hd0B0gV2Ee3VAcJkjz74E3SroJ+vfTvBQGqimBglJvNAYkUn01jZK18qOLUJ5L8G
- NvF3Ssys9cVznsF9wxt/6N2qlW0WSjNEaUaDYk/Vj2tg94prk8knSDUn2HrrzPL+Fju4fowAAA
- A==
-In-Reply-To: <20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn>
-To: haibo.chen@nxp.com, linux-iio@vger.kernel.org, jic23@kernel.org
-Cc: dlechner@baylibre.com, linux-kernel@vger.kernel.org, nuno.sa@analog.com, 
- andy@kernel.org, stable@vger.kernel.org, imx@lists.linux.dev
-X-Mailer: b4 0.13.0
-X-HM-Tid: 0aa26a881b1703a1kunme9fe067711e15b
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGB0fVkNKSEwdGUNKHUhKQlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=clSUwyw+D2luuxBtN1JQNyyrEGIE4AcsfwfScPGlXtlbRRz8cdE5uGc0bS8B7lRKhbWtngxWBxx4/kW3aLADp5I8Y2WUUHmx5Fy88NF55y7fr3dbnrIveiQ6QPxlkXVf93n5HbjENtsphSL2GUXkzA91QStlA0gCpKSLKSIMvQo=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=M/QuzVkJgOGEGL+XyIx9TuUZOXzBasjjtPe2/1fKONU=;
-	h=date:mime-version:subject:message-id:from;
+Content-Transfer-Encoding: 8bit
 
-vf610_adc_probe() calls devm_request_irq() at
-drivers/iio/adc/vf610_adc.c:849 and only calls
-init_completion(&info->completion) at :880.  The interrupt is requested
-without IRQF_NO_AUTOEN and without IRQF_SHARED, so __setup_irq() installs
-the action and starts the line inside the call; vf610_adc_isr() can
-therefore run as soon as devm_request_irq() returns, before the completion
-exists.  The window is longer than a handful of instructions: it spans
-devm_clk_get_enabled() at :855, devm_regulator_get() at :859,
-regulator_enable() at :863, devm_add_action_or_reset() at :867,
-regulator_get_voltage() at :871 and the device-property reads at :873 and
-:876.  The clock and regulator calls take mutexes and can sleep; the devm
-calls allocate with GFP_KERNEL.
+The Acer Predator Atlas 8 handheld (PA08-I51) implements the
+GetGamingSysInfo() sensor interface, but its firmware reports its two
+fan speeds with sensor IDs 0x04 and 0x08 instead of the CPU and GPU fan
+IDs 0x02 and 0x06. The supported sensor bitmap is 0x8D (IDs 1, 3, 4 and
+8), so the fans are currently not exposed.
 
-info lives in the private area of devm_iio_device_alloc(), which is
-kzalloc()ed, so until init_completion() runs info->completion is all
-zeros.  In the ISR, when HS.COCO0 reads as set and iio_buffer_enabled()
-is false (currentmode is still zero at this point), the else branch calls
-complete() on that zeroed completion.  complete() takes x->wait.lock and
-calls swake_up_locked(); with task_list.next zero, list_empty() reports
-the list as non-empty and list_first_entry() yields NULL -
-offsetof(struct swait_queue, task_list), 0xfffffffffffffff8, which
-try_to_wake_up() then reads.
+Allow a quirk to override the fan sensor IDs and enable hwmon for this
+model. The platform profile interface is not enabled because reading
+the current profile fails on this firmware.
 
-With lockdep the zeroed spinlock is reported first as "trying to register
-non-static key", followed by:
+Tested on a PA08-I51 (BIOS V1.05, EC 1.3): fan1_input matches the CPU
+fan speed read from the EC (about 2350 RPM), fan2_input reads 0 while
+the second fan is stopped, and temp1_input/temp3_input match the EC CPU
+and external temperatures. The platform profile and rfkill are
+unaffected.
 
-  BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
-  Read of size 8 at addr fffffffffffffff8 by task swapper/1/0
-  Call Trace:
-  <IRQ>
-  kasan_report+0x96/0xd0
-  complete+0x5f/0xe0
-  vf610_adc_isr+0x184/0x1b0 [vf610_adc]
-  __handle_irq_event_percpu+0x115/0x430
-  handle_irq_event+0x59/0xc0
-  handle_simple_irq+0xdf/0x100
-  ...
-  </IRQ>
-  Kernel panic - not syncing: Fatal exception in interrupt
+This patch was drafted with an LLM coding assistant (opencode with
+Claude Opus 5.5) from my ACPI table dumps and EC readings; I reviewed
+the code and tested it on the device.
 
-Without debug options the same read faults: 0xfffffffffffffff8 is a
-canonical address with no mapping, and on x86 the Oops in interrupt
-context becomes a panic.
-
-Move init_completion() to just before devm_request_irq(), so the
-completion is usable before the handler can run.  init_completion() reads
-no probe state and fails never, so the error paths between the two old
-positions are unaffected.
-
-An interrupt that arrives after init_completion() but before the
-calibration starts can complete the completion early, and the calibration
-wait would then consume that stale completion and stop waiting before
-calibration finishes.  Reinitialize the completion in
-vf610_adc_calibration() before enabling the calibration interrupt.
-
-Fixes: a775427632fd ("iio:adc:imx: add Freescale Vybrid vf610 adc driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: David Melikidze <mezigore@gmail.com>
 ---
-Changes in v2:
-- Reinitialize the completion in vf610_adc_calibration() before enabling
-  the calibration interrupt, so an interrupt delivered between
-  init_completion() in probe and the calibration wait cannot satisfy the
-  wait early.
+ drivers/platform/x86/acer-wmi.c | 35 +++++++++++++++++++++++++++++++--
+ 1 file changed, 33 insertions(+), 2 deletions(-)
 
-Link to v1: https://lore.kernel.org/r/20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn
-
-Testing: v1 was run in a QEMU guest on a 7.4-rc6 debug kernel with KASAN and
-lockdep, with vf610_adc built from the kernel tree source, a stub platform
-device whose HS.COCO0 reads as set, and a 1000 ms kretprobe after
-devm_request_threaded_irq() so the IRQ fires inside the window: the
-unmodified driver produced the zeroed-completion report in 6/6 runs; with
-the v1 patch the same run completed with no report in 3/3 runs. v2
-compile-tested with default and W=1; v2 runtime negative control was not rerun.
-
-A reproducer is available privately on request.
----
- drivers/iio/adc/vf610_adc.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/iio/adc/vf610_adc.c b/drivers/iio/adc/vf610_adc.c
-index bcbeb482e714..ce22e00df244 100644
---- a/drivers/iio/adc/vf610_adc.c
-+++ b/drivers/iio/adc/vf610_adc.c
-@@ -302,6 +302,8 @@ static void vf610_adc_calibration(struct vf610_adc *info)
- 	if (!info->adc_feature.calibration)
- 		return;
+diff --git a/drivers/platform/x86/acer-wmi.c b/drivers/platform/x86/acer-wmi.c
+index 8b28f4610..d0460bb0a 100644
+--- a/drivers/platform/x86/acer-wmi.c
++++ b/drivers/platform/x86/acer-wmi.c
+@@ -137,7 +137,9 @@ enum acer_wmi_predator_v4_sensor_id {
+ 	ACER_WMID_SENSOR_CPU_TEMPERATURE	= 0x01,
+ 	ACER_WMID_SENSOR_CPU_FAN_SPEED		= 0x02,
+ 	ACER_WMID_SENSOR_EXTERNAL_TEMPERATURE_2 = 0x03,
++	ACER_WMID_SENSOR_CPU_FAN_SPEED_2	= 0x04,
+ 	ACER_WMID_SENSOR_GPU_FAN_SPEED		= 0x06,
++	ACER_WMID_SENSOR_GPU_FAN_SPEED_2	= 0x08,
+ 	ACER_WMID_SENSOR_GPU_TEMPERATURE	= 0x0A,
+ };
  
-+	reinit_completion(&info->completion);
+@@ -407,6 +409,7 @@ struct quirk_entry {
+ 	bool platform_profile;
+ 	bool pwm;
+ 	bool commun_bluetooth;
++	const enum acer_wmi_predator_v4_sensor_id *fan_sensors;
+ };
+ 
+ static struct quirk_entry *quirks;
+@@ -519,6 +522,17 @@ static struct quirk_entry quirk_acer_predator_pt14_51 = {
+ 	.pwm = true,
+ };
+ 
++/* Fan sensor IDs used by the Predator Atlas 8 firmware instead of 0x02/0x06 */
++static const enum acer_wmi_predator_v4_sensor_id acer_wmi_fan_sensors_2[] = {
++	[0] = ACER_WMID_SENSOR_CPU_FAN_SPEED_2,
++	[1] = ACER_WMID_SENSOR_GPU_FAN_SPEED_2,
++};
 +
- 	/* enable calibration interrupt */
- 	hc_cfg = VF610_ADC_AIEN | VF610_ADC_CONV_DISABLE;
- 	writel(hc_cfg, info->regs + VF610_REG_ADC_HC0);
-@@ -846,6 +848,8 @@ static int vf610_adc_probe(struct platform_device *pdev)
- 	if (irq < 0)
- 		return irq;
- 
-+	init_completion(&info->completion);
++static struct quirk_entry quirk_acer_predator_pa08_i51 = {
++	.hwmon = true,
++	.fan_sensors = acer_wmi_fan_sensors_2,
++};
 +
- 	ret = devm_request_irq(info->dev, irq,
- 				vf610_adc_isr, 0,
- 				dev_name(&pdev->dev), indio_dev);
-@@ -877,8 +881,6 @@ static int vf610_adc_probe(struct platform_device *pdev)
+ static struct quirk_entry quirk_acer_predator_v4 = {
+ 	.hwmon = true,
+ 	.platform_profile = true,
+@@ -754,6 +768,15 @@ static const struct dmi_system_id acer_quirks[] __initconst = {
+ 		},
+ 		.driver_data = &quirk_acer_nitro_anv16_71,
+ 	},
++	{
++		.callback = dmi_matched,
++		.ident = "Acer Predator PA08-I51",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Predator PA08-I51"),
++		},
++		.driver_data = &quirk_acer_predator_pa08_i51,
++	},
+ 	{
+ 		.callback = dmi_matched,
+ 		.ident = "Acer Predator PH315-53",
+@@ -3013,6 +3036,14 @@ static const enum acer_wmi_predator_v4_sensor_id acer_wmi_fan_channel_to_sensor_
+ 	[1] = ACER_WMID_SENSOR_GPU_FAN_SPEED,
+ };
  
- 	platform_set_drvdata(pdev, indio_dev);
++static enum acer_wmi_predator_v4_sensor_id acer_wmi_fan_sensor_id(int channel)
++{
++	if (quirks->fan_sensors)
++		return quirks->fan_sensors[channel];
++
++	return acer_wmi_fan_channel_to_sensor_id[channel];
++}
++
+ static const enum acer_wmi_gaming_fan_id acer_wmi_fan_channel_to_fan_id[] = {
+ 	[0] = ACER_WMID_CPU_FAN,
+ 	[1] = ACER_WMID_GPU_FAN,
+@@ -3040,7 +3071,7 @@ static umode_t acer_wmi_hwmon_is_visible(const void *data,
  
--	init_completion(&info->completion);
--
- 	indio_dev->name = dev_name(&pdev->dev);
- 	indio_dev->info = &vf610_adc_iio_info;
- 	indio_dev->modes = INDIO_DIRECT_MODE;
-
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261212-b188-v2-caa63403af91
-
-Best regards,
+ 		fallthrough;
+ 	case hwmon_fan:
+-		sensor_id = acer_wmi_fan_channel_to_sensor_id[channel];
++		sensor_id = acer_wmi_fan_sensor_id(channel);
+ 		break;
+ 	default:
+ 		return 0;
+@@ -3080,7 +3111,7 @@ static int acer_wmi_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
+ 		return 0;
+ 	case hwmon_fan:
+ 		command |= FIELD_PREP(ACER_PREDATOR_V4_SENSOR_INDEX_BIT_MASK,
+-				      acer_wmi_fan_channel_to_sensor_id[channel]);
++				      acer_wmi_fan_sensor_id(channel));
+ 
+ 		ret = WMID_gaming_get_sys_info(command, &result);
+ 		if (ret < 0)
 -- 
-Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+2.56.1
 
