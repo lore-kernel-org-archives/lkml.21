@@ -1,65 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797085577;
-	b=C9+9v3XNMb3iavkz7y6rEa2Tr4fOfqxFyTIPPD50lhtQSTUWCWgyniUmU5orVAF5F12n
-	 A8XqW8T4N//+CEbe78GV9Azi6ZaMDizahoaYWUXjvhaFkNDlqrSCkkKblEAhuOvcdFt0d
-	 dEz5QQomrbYj8J39c7/PA8ki2uqsqS5Sutq8GbFxBMfBwJT9EPJOQUwZJ7YaNcnmcZPmC
-	 KZ5wUw2sIoxVR5wqlDA0oZBDqsfbGyOiOXiUMC6ae6uoiSzvVY4+7UxmN/02pmrBzm3ax
-	 yRVMnYPInjucucBRgdBqjIK0qp2gUAi+3ckFXXYErEyuZU1OPtLZbrJB4NQt78RZxJQ==
+	t=1797085642;
+	b=10asfaYgv1Cq3MjelC97lCtuZ/Lb6Addp4SBnUSrN6M9mMkbvNCWQwFGFDTpX8iEO4Cy
+	 pewM3U9ENl2dGcAGCcibQAs1U65Mv4U/ZDJVcQHa3X26mFYzxXFVp42pRgj3U52MlRLLa
+	 is8oAUMIgbd+ByWzjs7l994Uv8ecALJjSR+O88DPWHNrbbwkPWeDOhtEp61wLSOcse5g6
+	 xFe2BaakF8d/8j3WgF2996GM+Ln0FDPVJgId/oHkgB1xe+Arl6OV2XcgtriPZUOS9PWzu
+	 Xk552q4s5bPsifXtR+OVebIAgAa6+azQFF1BGM8JGgFHToNUhMw4BGJXKhva+6LBHtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797085577;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=LhDftLj0XMyOZ+/vjlFAqc+VJHWEYjt3AhUIxItOHTI=;
-	b=AipblESXGypyNAAth0BLo+HcI+4fSJcvtjjZDcGKD1XhFVI2l8gbxC8adhH9QBW4qsBx
-	 iT3ZHH15QMNxo4+K2e2FVw+NRaArgfUJaiC3w7nQja8vlPDeNmTnAnAnrLskKUyJxm+kw
-	 VMMUUqME+YGVpr2B/5+lKQxxSuKf1tiRhxNT4rQ/xPwCh6Og7bmAmdFtjsCmYqoKY3EN0
-	 isDkuJl1lPUQM1c3LrXAaRpXGU0FVTAnE3xqcaGxbMTTevXrzyC6XBl5A0gnVl8ZoU9+d
-	 JJClFfmdX//No+LIGsei+FUOuUj7IEBqH4o+OQABvMPdXlw8Wvl0Szdv+wSGa5ksRsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797085642;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=X4Orkl9w46gcq9dG1ls7/XpGUHtLyToTT0aE333d3Bs=;
+	b=Mi63bxz8K5dLmxV3n98+GftzWORXQvn0CbSsqOJ7XdhySdKnuvV1T3CVYTw2dJw1Mgj0
+	 OoR+2kUwI6hvlBkJ2+hOMvjESmHY57yTpl31JRJjIRp6W/ZnaXgCnDvuCqZn6o98+qKaO
+	 JEva5KEYB6+Asu8nFGGUwnQ/CxbvfW7dt9bY6x6TWH5pFvGrJfmn/rxjB+kpLHw/ypNov
+	 coanhUlWR7sASjjXe+Zead5PXYo6/idOiqwlq0YPNegpKLjqSupo9m3nAGwN6EVdyK8kY
+	 09tSJ486YowAxDQK5Sw6RycTc0LX0UEhAF9GuKcecwND8ISIuAgnmOKmNDEIYBL0mPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=cnXxb8pi;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=x0o4xYyI;
+	arc=none smtp.remote-ip=209.85.210.50
+Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com [209.85.210.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B18606A31A;
-	Sat, 12 Dec 2026 14:26:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15B18606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19F5F606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 14:27:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19F5F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=cnXxb8pi
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=LhDftLj0XMyOZ+/vjlFAqc+VJHWEYjt3AhUIxItOHTI=; b=cnXxb8piLyxt/Z/puUaBtY8I8U
-	0GsNJn8tQkyuKrAtzRgZMrgEdAR+eo/TJ1veHKc544nQrnDH3o1pLPOhtKqzOpwvpVfKhSlEn14Le
-	N1eoTogHXAWTLB92XyUsF57sCI70nrsNWNmh4CmRIzL7k60HylDE93kolJ5tcbcXSf7cwY6Vl0vO6
-	97OvlaNP/wM4a+xlruqtDj7i4KdMPjYPJGd5XHEAHUwY0jV1oE2h/IxHGts4CFghQHmW1IcFxGCAa
-	tJ0oshwNpoU0ybECPn/CI7Tbje+x/HtWIDhhF9sFEZHFQS8gHsF1uCtbmYzkDo0/7yTRtk8kginH6
-	0kQk9rIw==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Eric Anderson <ejona86@gmail.com>, Lee Jones <lee@kernel.org>,
- Tobias Schramm <t.schramm@manjaro.org>,
- Sally Haj <sallysocial-int@yahoo.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>
-Cc: Sasha Levin <sashal@kernel.org>, linux-rockchip@lists.infradead.org,
- stable@vger.kernel.org, regressions@lists.linux.dev,
- linux-kernel@vger.kernel.org
-Subject:
- Re: [REGRESSION] mfd: rk8xx: Pinebook Pro (RK3399/RK808) fails to power off
- completely since v7.3.6
-Date: Sat, 12 Dec 2026 15:26:07 +0100
-Message-ID: <KCIqOeZDQniCrShAAuf3Ag@sntech.de>
-In-Reply-To: <d4e53c81e2f79ea89d43a1011bc7522af771f967.camel@yahoo.com>
-References:
- <065715c1d0a40709680e50b84bb62803a34da4fb.camel.ref@yahoo.com>
- <8HbMsgVVQ-up0D36Q2AbZA@sntech.de>
- <d4e53c81e2f79ea89d43a1011bc7522af771f967.camel@yahoo.com>
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=x0o4xYyI
+Received: by mail-ot1-f50.google.com with SMTP id 46e09a7af769-8479f46ecd8so875899a34.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 06:27:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=riscstar.com; s=google; t=1797085641; x=1797690441; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=X4Orkl9w46gcq9dG1ls7/XpGUHtLyToTT0aE333d3Bs=;
+        b=x0o4xYyIqj83dTcO0MHWV42dCeA4H3ZpTbyKIqoYmfgoLdl/x81tO/92vGPYMaEHOT
+         +sCvIJBTt36AbRbX6X5r3bNgLHgNqbmta6jiUO52AhHE5feRAnsA4akZp15gCJ+Cq6ey
+         MQwXibw2etAqj1Fp/FbXuINPqK6blF1VDXh8uZqt8gu8dBecCPQEsrapRLDC2YtvtcBw
+         iw6eH6mQnTHQccywFvp7g5GL6exl5gp3+s3iCln/ytz/0C96g2C9OCrhUhiGQ/cHpvUt
+         2mrhXQQz70D9TcNR7u40W1WHVjINVNynGw8DBgmCMtHjewwCE38jiGIC6XD6KUuv6cjQ
+         8Rsw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797085641; x=1797690441;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=X4Orkl9w46gcq9dG1ls7/XpGUHtLyToTT0aE333d3Bs=;
+        b=NjyO/WgP+4npKZ6etqsibNGzrY01Y0ySovECa3oJbDuvt3We+iUpVccPMiBVgafKWA
+         27yIPxs/0/Xm6UH1tZyUBvjqZtS76/V6jzAxN3CoeNCE/QKqs7fWFzKqhw1HsIVDeU3y
+         SEc2qkDb5UtBt11R15b0VpKj2BNdW8Qc4I78Q5ZFVV7poA0TJqrFAao/Qm1wP34hiLl5
+         HCZ02MmKM2Z4s7uk9unrR5IcSHbb0tGlz/nqHy9wPTuQZBflqEoebcOSNpblKbx4SchJ
+         tAP7dESu3XR5stAyaHrSqseQxw4rE24gPCX6lw2dzLi7Myc2NUavAi1XRUTWwrqW6wiz
+         dVZQ==
+X-Forwarded-Encrypted: i=1; AL+hErGR2Bw0cZu+3ovmNMN3rvZDMAkOQ4l2IPTyp1FUPWAtMa2myYmmXTiMbr9f3f0PKPlYFyuOzeT70/nwfe8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z876flrs0d9p+JRh+oIWfo/3582JpPvWOmo11pc68qxC3YsQE2D
+	1oVggs4UbC/54q/sxT/0kZV6NLrGKtcYJ4bluD7YXGP/ND3VY+6pnddfBu8pHTN/f4Q=
+X-Gm-Gg: AZFdTZcqiinMF9nCHIOew8hm2ZRMHtghsnbz9/jjS5ql0huiZWN51FV/cs116wlK9L8
+	P+soL+zYJJRq874iNyro2g6+xcRH0TfMevY1z5Manh1+PkjpJyzc6Lqv4UN3rQHPuT7VK68LJLz
+	4iqD+Rg4L2xhNsiqclgVsG23sc59kc4ZojQ3PAfqAomNixGJ0CUQOSXB80caaBcl2y0c8AO+C7x
+	6MiBxCRYh+WwxJFZ9T1355u4PCYhmL/Y0QNixgsafpwMpb2nWoN1VM6Y8kKAG6EunDQ6g9I7SUa
+	aCSUrAzl/TtaPDYITvSwLI+expNnZSF3k/KUHLnGpU6tlHZmUWz3UyeYyYBfHSKJUminYK20vw2
+	Sxp1Ea57Sua1SXxG2ohRYLwmDfXL9jnI1dgH7pm8AllgeqVYevRRyke9IBTGW4NLzvqvClpldmR
+	19w9fUvNY3n7VWFhGS6oQjZUGSrzWWJk2MykXha6ZIVUUhAhKj3GVgJaE3CeMu/RLxKLiPGr8JB
+	sQVxPmpyuALYfNr1XZT+UDi2GPb8g0NhGIC6JQAYA9DMdxnf2U2KAJNRpncnCMVJ4zSiqpt9/Ne
+	xVe2WRU73woxnhg/hIrVw3htP7tlOqmQBQ==
+X-Received: by 2002:a05:6808:1527:b0:57e:c958:59a0 with SMTP id 5614622812f47-57fedc7bc4amr1430868b6e.46.1797085640965;
+        Sat, 12 Dec 2026 06:27:20 -0800 (PST)
+Received: from [172.22.22.234] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57fe713766dsm1444403b6e.10.2026.12.12.06.27.20
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 12 Dec 2026 06:27:20 -0800 (PST)
+Message-ID: <ba6e2921-b964-4f3e-be14-49767b8fd0c9@riscstar.com>
+Date: Sat, 12 Dec 2026 08:27:19 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,239 +90,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] irqchip: include "irq.h" before "irqdesc.h"
+From: Alex Elder <elder@riscstar.com>
+To: tglx@kernel.org, radu@rendec.net
+Cc: mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
+ danielt@kernel.org, linux-kernel@vger.kernel.org
+References: <20261212142148.687154-1-elder@riscstar.com>
+Content-Language: en-US
+In-Reply-To: <20261212142148.687154-1-elder@riscstar.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Sally,
+On 12/12/26 8:21 AM, Alex Elder wrote:
+> My #includes are typically listed in sorted order, and as a
+> result, <linux/irqdesc.h> is included before <linux/irq.h>.
 
-Am Samstag, 12. Dezember 2026, 04:16:58 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Sally Haj:
-> Hi Heiko,
->=20
-> Thanks for looking into this! I connected a serial console and checked
-> the registered power-off handlers, and it turns out your SYS_OFF_PRIO
-> suspicion was spot on =E2=80=94 specifically, efi_power_off is preempting
-> rk808_power_off.
+Subject was supposed to be tagged "irqchip: tc9564:" but I
+guess I was hurrying too much.
 
-Thanks a lot for diving that deep into this.
+Feel free to update that as you see fit.
 
-Just for kicks, can you check what happens when you give the rk808
-poweroff a SYS_OFF_PRIO_FIRMWARE + 2 ?
+I also was a little uncertain about the "Fixes:" line, given
+it's for something on the tip/irq/drivers branch.  There too,
+feel free to delete that line.
 
+Or...  tell me to send v2 and I'll happily do that.
 
-Like right now, psci_sys_poweroff  is running as SYS_OFF_PRIO_DEFAULT
-priority (via the legacy handling) and efi_power_off is trying to get in
-front of acpi as you found out - and we sort of need to be more important
-than all of them .
+					-Alex
 
-So it would be interesting to see what happens if we try to get in front
-of efi here ;-) .
-
-
-Because while a revert might be the easy choice, this gets us back to
-where this then fails for someone else again, so we get another commit
-in the (short) future.
-
-In the end a revert might still be the short term "solution" I guess.
-
-
-And for a bit more like 2 years we have [a] doing some of the same, and
-only just stopped because of the missing spi atomic transfer (which I
-implemented last month).
-
-Especially because of the "kill off the board power and the kernel does
-some extra steps after the prepare handler" in that patch message.
-
-
-Also there is [b] to content with - some sleep issue in the i2c transfer
-that would actually send the power-off command to the pmic.
-
-
-Heiko
-
-
-[a] https://lore.kernel.org/all/20240730180903.81688-1-sebastian.reichel@co=
-llabora.com/
-[b] https://lore.kernel.org/linux-i2c/20261127-rk3x-atomic-transfer-fix-v1-=
-1-076c94c07241@collabora.com/
-
-
-> Firmware / boot environment:
->=20
-> =E2=80=A2 Bootloader: U-Boot 2026.04 (Apr 11 2026) -> UEFI + GRUB
-> =E2=80=A2 Relevant boot dmesg lines on 7.3.6:
-> efi: EFI v2.11 by Das U-Boot
-> efi: RTPROP=3D0xf3ea7040 SMBIOS 3.0=3D0xf4f32000 MOKvar=3D0xf3e60000
-> INITRD=3D0xf3e3c040 RNG=3D0xf3e3b040 MEMRESERVE=3D0xf3e3a040
-> psci: probing for conduit method from DT.
-> psci: PSCIv1.1 detected in firmware.
-> psci: Using standard PSCI v0.2 function IDs
-> psci: MIGRATE_INFO_TYPE not supported.
-> psci: SMC Calling Convention v1.5
-> Remapping and enabling EFI services.
-> rk808-rtc rk808-rtc.2.auto: registered as rtc0
->=20
-> Serial console shutdown comparison:
->=20
-> =E2=80=A2 On 7.3.5 (works, cuts power cleanly):
-> Serial output stops immediately after systemd reaches poweroff.target =E2=
-=80=94
-> reboot: Power down is never printed, because rk808_power_off() cuts
-> power during do_kernel_power_off_prepare().
-> =E2=80=A2 On 7.3.6 with loglevel=3D7 (fails to cut power, board remains p=
-artially
-> powered with audible coil noise):
-> [  193.983334] systemd-shutdown[1]: Powering off.
-> [  194.211215] xhci-hcd xhci-hcd.5.auto: remove, state 4
-> ...
-> [  194.226940] kvm: exiting hardware virtualization
-> [  194.228469] reboot: Power down
-> No error or warning is printed after reboot: Power down (nothing from
-> rk808_power_off() or i2c-rk3x).
->=20
-> Inspecting power_off_handler_list, power_off_prep_handler_list, and
-> pm_power_off via /proc/kcore on 7.3.5 shows:
->=20
-> pm_power_off =3D psci_sys_poweroff
-> power_off_handler_list (SYS_OFF_MODE_POWER_OFF):
-> prio=3D225  cb=3Defi_power_off        (SYS_OFF_PRIO_FIRMWARE + 1)
-> power_off_prep_handler_list (SYS_OFF_MODE_POWER_OFF_PREPARE):
-> prio=3D192  cb=3Drk808_power_off      (SYS_OFF_PRIO_HIGH)
->=20
-> So on this UEFI-booted Pinebook Pro:
->=20
-> =E2=80=A2 efi_shutdown_init() (drivers/firmware/efi/reboot.c) registers
-> efi_power_off in SYS_OFF_MODE_POWER_OFF at priority
-> SYS_OFF_PRIO_FIRMWARE + 1 (225), because arm64's
-> efi_poweroff_required()
-> returns true whenever EFI_RUNTIME_SERVICES is enabled and U-Boot
-> advertises EFI_RT_SUPPORTED_RESET_SYSTEM.
-> =E2=80=A2 Commit 128115b520c6 ("mfd: rk8xx: Register poweroff handler in =
-atomic
-> phase") moved rk808_power_off from SYS_OFF_MODE_POWER_OFF_PREPARE into
-> SYS_OFF_MODE_POWER_OFF at SYS_OFF_PRIO_HIGH (192).
-> =E2=80=A2 Because 225 > 192, efi_power_off now runs before rk808_power_of=
-f.
-> U-Boot's efi_reset_system(EFI_RESET_SHUTDOWN) calls
-> PSCI_0_2_FN_SYSTEM_OFF and spins forever (while (1);). On RK3399,
-> TF-A's rockchip_soc_system_off() only toggles a gpio-poweroff pin
-> (which Pinebook Pro doesn't have; it powers off via RK808 I2C), so it
-> never powers off and never returns to Linux =E2=80=94 rk808_power_off is =
-never
-> reached.
->=20
-> Before 128115b520c6, this was masked because rk808_power_off ran in
-> SYS_OFF_MODE_POWER_OFF_PREPARE ahead of all SYS_OFF_MODE_POWER_OFF
-> handlers.
->=20
-> Full dmesg from 7.3.6 is attached, and I'm happy to test any patch.
-> Thanks,
-> Sally
->=20
->=20
-> On Fri, 2026-12-11 at 13:05 +0100, Heiko St=C3=BCbner wrote:
-> > Hi,
-> >=20
-> > Am Freitag, 11. Dezember 2026, 07:21:28 Mitteleurop=C3=A4ische Normalze=
-it
-> > schrieb Sally A.haj:
-> > > After upgrading from Linux 7.3.5 to 7.3.6 on a Pine64 Pinebook Pro
-> > > (RK3399 + RK808 PMIC), `poweroff` no longer powers the hardware off
-> > > completely.
-> >=20
-> > This is more of a gathering of infos, where I stepped through the
-> > code to
-> > see what happens where:
-> >=20
-> > - The pinebook pro was added back in 2020 [0] with the
-> >   system-power-controller property already in place
-> > - I assume power-off worked at that point
-> >=20
-> > - Back then the mfd/rk808.c was still using the pm_power_off function
-> >   pointer, it was "only" converted to the sys_off_handler in 2023 [1]
-> > - the pm_power_off callback converts to sys_off_handler in the
-> >   SYS_OFF_MODE_POWER_OFF + SYS_OFF_PRIO_DEFAULT stages [2]
-> >=20
-> > So the only difference is the SYS_OFF_PRIO-level right now, between
-> > working in the beginning and not-working now it seems.
-> >=20
-> > Sadly I don't have a Pinebook Pro myself to see what's up, so kernel
-> > logs would definitly be appreciated.
-> >=20
-> > Ideally also the ones from shutdown itself, but I don't know if you
-> > have a serial console on your device.
-> >=20
-> >=20
-> > Heiko
-> >=20
-> >=20
-> > [0]
-> > https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/comm=
-it/?id=3D5a65505a6988443b211d3bf3f5bb5b79907c33b9
-> > [1]
-> > https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/comm=
-it/?id=3D4fec8a5a85c495851007084e632b7f3f87cb7bdb
-> > [2]
-> > https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree=
-/kernel/reboot.c?id=3D4fec8a5a85c495851007084e632b7f3f87cb7bdb#n650
-> >=20
-> > > Symptoms:
-> > > - Userspace shutdown (systemd) completes cleanly in ~4 seconds and
-> > > the
-> > >   display turns off.
-> > > - However, the board remains partially powered: faint
-> > > electrical/coil
-> > >   noise is audible from the underside of the laptop, and leaving
-> > > the
-> > >   laptop powered off for 2-3 days drains the battery to 0%
-> > > (observed
-> > >   twice: 33% -> 0% over 72h, and 22% -> 0% over 64h).
-> > > - Booting back into 7.3.5 and running `poweroff` powers the laptop
-> > > off
-> > >   completely (completely silent).
-> > >=20
-> > > Hardware & environment:
-> > > - Device: Pine64 Pinebook Pro (rk3399-pinebook-pro.dtb)
-> > > - PMIC: Rockchip RK808 on i2c0 (i2c@ff3c0000/pmic@1b, system-power-
-> > > controller)
-> > > - Storage: NVMe SSD (BIWIN CE430T5D100-512G on RK3399 PCIe)
-> > > - Boot: UEFI + GRUB (Debian forky/sid arm64)
-> > > - Last known good: 7.3.5 (Debian linux-image-7.3.5+deb14-arm64
-> > > 7.3.5-1)
-> > > - First known bad: 7.3.6 (Debian linux-image-7.3.6+deb14-arm64
-> > > 7.3.6-1)
-> > >=20
-> > > Suspected commit:
-> > > Between 7.3.5 and 7.3.6, the only rk8xx / rk3399 poweroff change
-> > > is:
-> > >   128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic
-> > > phase")
-> > >   (backported to 7.3.6 as 725b4ba6e592)
-> > >=20
-> > > In 7.3.5, rk808_power_off() was registered in
-> > > SYS_OFF_MODE_POWER_OFF_PREPARE (before syscore_shutdown() and
-> > > local_irq_disable()), and cut power cleanly on this RK3399/RK808
-> > > board.
-> > > In 7.3.6, registering it in SYS_OFF_MODE_POWER_OFF (atomic phase,
-> > > using
-> > > i2c-rk3x polling after syscore_shutdown() / local_irq_disable())
-> > > fails
-> > > to power off the RK808 rails on Pinebook Pro.
-> > >=20
-> > > #regzbot introduced: 128115b520c6b61afbffd01809cfc3e8cbb78516
-> > >=20
-> > > Happy to test patches or collect additional debug output (e.g.
-> > > console
-> > > logs with `quiet` removed) if helpful.
-> > >=20
-> > > Thanks,
-> > > Sally
-> > >=20
-> >=20
-> >=20
-> >=20
->=20
-
-
-
+> 
+> Unfortunately, <linux/irqdesc.h> does not itself include
+> <linux/irq.h>, even though it needs the definition of the
+> irq_common_data structure (and other things).  As a result,
+> any source file that needs <include/irqdesc.h> must include
+> <linux/irq.h> *first*, or errors similar to this arise on
+> (at least) the x86_64 build:
+> 
+>      In file included from drivers/irqchip/irq-tc9564-msigen.c:5:
+>      >> include/linux/irqdesc.h:82:25: error: field 'irq_common_data' has incomplete type
+> 
+> Move the line including <linux/irq.h> up to avoid this issue.
+> 
+> Fixes: 50116671ec439 ("irqchip: Introduce TC9564 SoC MSIGEN support")
+> Signed-off-by: Alex Elder <elder@riscstar.com>
+> ---
+>   drivers/irqchip/irq-tc9564-msigen.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/irqchip/irq-tc9564-msigen.c b/drivers/irqchip/irq-tc9564-msigen.c
+> index 7b1fe5554d9a7..489e0dc9400e4 100644
+> --- a/drivers/irqchip/irq-tc9564-msigen.c
+> +++ b/drivers/irqchip/irq-tc9564-msigen.c
+> @@ -2,9 +2,9 @@
+>   
+>   #include <linux/clk.h>
+>   #include <linux/interrupt.h>
+> +#include <linux/irq.h>
+>   #include <linux/irqdesc.h>
+>   #include <linux/irqdomain.h>
+> -#include <linux/irq.h>
+>   #include <linux/module.h>
+>   #include <linux/of.h>
+>   #include <linux/pci.h>
 
