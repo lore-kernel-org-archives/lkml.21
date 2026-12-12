@@ -1,74 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797061401;
-	b=0iOZ3AzstpIhpZmvxSjFOpuNWzRiAcyuLnApy/a8ynxPPyZZtS6awSovTZFQUDQw64qP
-	 mW6jLMiXeqeiH2X/6+tov/n/YVYMjPYVrvWKxT6HTN0mcii2hpODuV5YcWKeAuP0V9lH6
-	 eoo3h86woRLewglqtt71t/pdLAExC9SPwrfalkzxMouVUKb6QpUAeLVsfNnTEh/DKnh8u
-	 i7wAueouTuvKUQ/szDun+6xAhxiKzuRpyJrH00fGSFTEW2hBkH2Itg3hqohwN9A92J8HS
-	 wp84CBwFSd94Ksk13J2r4J1qUWf5fJBIAt+dLELgU/zjOt4Kexdu7VLP66UhE+H2YEA==
+	t=1797061416;
+	b=2kl0t9P4FFe5dYUU3kVUU66V2spfV+42FGGfLGHLb5RZfgmoCNiSLdbMQl5+KWlz2HPE
+	 IF+CzNOgergKK5jrt7Lc5q6vi4Ywry6SfTI0oXLDF8twBaUKb4I+CDE9rZ9d00jHMLTCU
+	 6SzEKu2TKBhKBGTm5QM5IyuRlESpOCjIGMdWkqqwhVYId+WnfjE4vlIJXGdJDrMVt+MBG
+	 a5oLDBnihonOP1XG0CACamp2AmjhwZnieUaHKHqGVylSp4bafptRWHeyraQmkADMDa6p8
+	 YixCcflfRAWn34xc/A0XU5xf15n4aH0G9hzh+C83vz5LTFuMAuJNuMa8s7B2kZI8fIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797061401;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding;
-	bh=nXGaCb0ImEhXqev27KPHtDnm4wjzGzFtyjntB0uZsWY=;
-	b=OHk7c5yCupc2inNaxQnbhcnGnh6uQ8COs3ZaUZwUeaERUbIFFLYrzVkMHTD5uVn/UUu5
-	 qbwisMMKw6TljhOeehO8p+ZSLIHmqnnIigoRA6oR8iA2UtbfaecZ5owVmgC1Dc79B1gha
-	 FyYJtjxCnZ/NHTBD6vZB3gAXA2qAngGGtVUC/WFLWCC2gVwCCRKhJmcaIVpf1Q/KXkUrz
-	 R2kw8MzS5Ni3bzW6V2P9zB+wyQj8v+CvjVcyOMp8a6/IUMjTDSHOHH1OCBDSj0t+Krx05
-	 9Szj/oBz8uGt7fC81l2lmbPZDv7LIv0O30pCNlJ4SQ3NUn5aPnkjneHobXu/n88AMSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797061416;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Assisted-by:
+	 Content-Transfer-Encoding:X-Envelope-From;
+	bh=QKmzTAQYDDAJwPUCl1Otbh0LfCg6AdiyuOSI1ONRsEg=;
+	b=MMn4KYL8KCQedoc7z1eX/d/mFn5mXEwJduhzlsTYMQGfGk27v6lfzkvMJMNZj9+G8cWO
+	 HnsqF9YJl1omP5ZQHlaRIB+MVHgC1ssZ+5OqBjKYfpdE+wrnqwqlrNGrZ5tnyxmu60fUt
+	 5XiAalfT+DGqn/dZ+yoatOJDn8cA8KKCTO+59AjUJ4JVzmjInP8jo/sqBf0GykpSWiJHC
+	 tvz/4hg9ALfWkONCDIyS7jCt7rC3RHpgVzcA/cVu1MlbAtgpPu/cH2EIvbW6FZnHqbcLR
+	 TIZzDyy0HGnuPO10Kd54l+Yui/w7rwMEvsSbDq8tCQ85nJMNiJ/urf2vv2nkdjnhNHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vivaldi.net;
-	spf=pass smtp.mailfrom=vivaldi.net;
-	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=oLV5GCDa;
-	arc=none smtp.remote-ip=31.209.137.12
-Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
+	dmarc=pass header.from=tychen.cc;
+	spf=pass smtp.mailfrom=tychen.cc;
+	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=mB+W4d4c;
+	arc=none smtp.remote-ip=198.54.127.133
+Received: from out-2z4y-a133.jellyfish.systems (out-2z4y-a133.jellyfish.systems [198.54.127.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB8C6606A31A;
-	Sat, 12 Dec 2026 07:43:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB8C6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D6A606A325
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 07:43:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9D6A606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=oLV5GCDa
-Received: from localhost (localhost [127.0.0.1])
-	by smtp.vivaldi.net (Postfix) with ESMTP id 319DFFC309;
-	Sat, 12 Dec 2026 07:43:18 +0000 (UTC)
-X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
-Received: from smtp.vivaldi.net ([127.0.0.1])
- by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
- id psfNezJ3sKQs; Sat, 12 Dec 2026 07:43:16 +0000 (UTC)
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net 0F042FC123
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
-	s=default; t=1797061396;
-	bh=nXGaCb0ImEhXqev27KPHtDnm4wjzGzFtyjntB0uZsWY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=oLV5GCDaMSr39H56dEvUBVJ5/ZlaTPCIpigc+MZ3A0cE9YviiU4x8xJMSHuntSbDR
-	 lFt5w24hNikYWMddvYJ0QviSC+/hr7BYIAXGu2mUPw/4cFEennEQiBiUvKjtBr9hWd
-	 WGHjCJ36CjFyDEXwYVMSMdT4haW6n6B0vV6jfnak3h3hSZovm1qrgVZRli5CwdwUIH
-	 dAPLHNjtfbAEx8QoUNZxrU6A1c9yfGjA7T3zW+DgZtS4K7RBNgTCAkUhPixvJaGhP2
-	 POu2iH7lGR3uh55nkCz3YUeQXkzcgOA4X3UjEJQXTTbjfTBerSfEI3XKY0ylJLkiep
-	 iI3VdA7G4/pqg==
-From: Denis Yakovlev <mfthesun@vivaldi.net>
-To: =?UTF-8?q?Eren=20=C3=96zen?= <erenozen@protonmail.com>
-Cc: Denis Yakovlev <mfthesun@vivaldi.net>,
-	Fuwei Xie <12313607@mail.sustech.edu.cn>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Ayman Bagabas <ayman.bagabas@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/5] platform/x86: huawei-wmi: HONOR MagicBook Pro 16 (DRA-XX) support
-Date: Sat, 12 Dec 2026 10:43:13 +0300
-Message-ID: <20261212074313.173820-1-mfthesun@vivaldi.net>
-In-Reply-To: <20261210184549.20798-1-mfthesun@vivaldi.net>
-References: <20261210184549.20798-1-mfthesun@vivaldi.net> <20261211201436.79072-1-mfthesun@vivaldi.net> <20261211223404.113450-1-mfthesun@vivaldi.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=mB+W4d4c
+Received: from fedora (unknown [151.145.76.168])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jmdj508qgz8sWP;
+	Sat, 12 Dec 2026 07:43:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
+	s=spacemail; t=1797061404;
+	bh=QKmzTAQYDDAJwPUCl1Otbh0LfCg6AdiyuOSI1ONRsEg=;
+	h=From:To:Cc:Subject:Date:From;
+	b=mB+W4d4cL6fq/4Ssl9eGgwEuVfyblsKYXxhU2sD3SmFA0OpWEA+Cl3hyPz69zRiqA
+	 INVSVDdozl2kapabcvzJMhf+NDCAT/9x+5HutpXcguMZD0IVsv01b9/UpTTWt0HJHX
+	 lGUtYrV72xZfCGJdnC5pa7cfdJF+2gk+C86VjY+J4U55SeSGY7MOXLLlLKri00lC3M
+	 r16ABzhX6rUO+GXFx6eso/sI2p32EyTreR/PRxfdfOivqOZECTpq0Z8FP6TcrwjbNo
+	 2xNROAqY9PP+ZSah53bfj+6/DpDVS4zdYIAikts71umWFWqrS4ReJqD8jucqPCsM+q
+	 tM+MB6HaUTi3w==
+From: Tianyi Chen <hi@tychen.cc>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Tejun Heo <tj@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>
+Cc: Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Ben Segall <bsegall@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Koutny <mkoutny@suse.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Chuck Lever <cel@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: [RFC PATCH 0/2] sched/fair, filelock: Advance group runtime on flock contention
+Date: Sat, 12 Dec 2026 16:43:06 +0900
+Message-ID: <20261212074308.558818-1-hi@tychen.cc>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,23 +79,58 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Assisted-by: LLM
+Content-Transfer-Encoding: 8bit
+X-Envelope-From: hi@tychen.cc
 
-Hi Eren,
+I capped a GDBM writer at 5% of one CPU and left the reader uncapped.
+The reader could still spend most of a 100 ms period retrying LOCK_NB.
+The writer had run out of quota while holding an exclusive flock.
+Deferring throttling until return to userspace doesn't help here:
+the writer needs to run in userspace before it can drop the lock.
 
-A short update on the \GFNS placement.
+This RFC lets the writer's group draw on its next refill once per
+contended flock. The reader contributes no runtime. Every capped
+level must opt in, and none can advance more than half its quota.
 
-I tested the direct ACPI \GFNS interface on DRA-XX using the existing
-honor-fmi driver, changing only the DMI match for the test. Both channels
-worked: fan1_input reported 1560 RPM and fan2_input 1320 RPM.
+With libgdbm 1.23 on v7.4-rc6 and cpu.max set to 5000 100000, I got
+these results (three boots per kernel, stock tested separately):
 
-I have therefore moved my fan patch for the upcoming v4 to
-drivers/hwmon/honor-fmi.c. It now adds DRA-XX to the existing DMI table
-and preserves the honor_fmi chip name. No HWMI wrapper and no competing
-huawei_wmi hwmon device are introduced. This also removes the temporary
-channel-mask probing issue from my previous implementation.
+                                  read p99 (ms)    >50 ms / 3000
+  stock, cpu.max.burst=5000        81.48-85.66          484
+  patched, advance off             68.97-84.90          488
+  patched, 2500 us advance          2.95-4.11             1
 
-Your MateBook 16 result suggests that additional models can be added to
-the same driver after testing. A test there would still be very useful.
+With advances enabled, the writer used 4.99-5.01% of one CPU.
+
+The tradeoff shows up when the writer shares its quota with a busy
+sibling. Reader p99 fell from 193-389 to 83-96 ms. Of 2,250 reads,
+91 took over 100 ms with advances off and none did with them on,
+but the number taking 50-100 ms rose from 195 to 366. The sibling
+got less CPU time in two of the three runs and more in the third.
+
+Would it make sense to let an opted-in group use part of its next
+refill early on a flock conflict, given that tradeoff?
 
 Thanks,
-Denis
+Tianyi
+
+Tianyi Chen (2):
+  sched/fair: Let a throttled group draw on its next refill
+  filelock: Hint at a throttled flock acquirer on LOCK_NB conflicts
+
+ Documentation/admin-guide/cgroup-v2.rst |  34 ++++-
+ fs/locks.c                              |  69 ++++++++-
+ include/linux/filelock.h                |   7 +
+ include/linux/sched.h                   |   6 +
+ kernel/sched/core.c                     |  82 ++++++++++-
+ kernel/sched/fair.c                     | 179 +++++++++++++++++++++++-
+ kernel/sched/sched.h                    |   5 +
+ 7 files changed, 371 insertions(+), 11 deletions(-)
+
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.56.1
+
