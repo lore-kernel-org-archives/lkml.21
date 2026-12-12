@@ -1,74 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.168
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797075250;
-	b=RUSQqamNo6G3gO8jYL9nr3rgArEiQFbKk1dtsvV+rZAhigLRMqhVxMwHsn2Bi1VKN4ci
-	 XlY+JmX8n5Iao06q0lBf7Y9vWrXbV77CBtoCdMkucwp5NRzynrYEsva7/4MPGKhV2vKgR
-	 c48L2OFBFYtlj+SCa0kGXbCKD4cimFxHnuojJOno03a6uJcwyM8UAO/FLXzv+lsTuacXI
-	 24x639qWaQKO8A9nwTIJV7O6WlRmxIsD1a5fXEJ2HykD4zzDRZ+tsKnK7f+nuVltIayZH
-	 r2vxwGGxrhEGxHr6PY0I+1gNG2Jx2iV1ad96VHksYgV4uE6dRlAhHnrIkTGqCOkm2yA==
+	t=1797075406;
+	b=2y82aZSA7ALr2P+/SWiCbsx6w/gx4+7nLbLOeBVa0AZbqv1kcqok9OEq9Fk4qnPIMzFN
+	 hcDwQN2dJvHxtY/ki+EVPetD2x/aJC5NhQyAYwFIWA/PlKu9LaCNbVJEiGQWylamijM3q
+	 A2xat1IVCEFsVNk4RhZRctGqz4AAPk/EM5/rKCUBL7MBIX0dI+JMbrk5bUTLBKA6YmzDK
+	 ff1NuYYeJDhgz9HFZB6rKwVkdkdlGbVMXpTQKdOaQstVrO38halzUUqe4umH7ALftia+I
+	 FHcw/CfRCXmzZ6fRYUwCftdmbune3xUuoeSuHN7MzQgrkBqjbeScOGSywzXREMP3Jpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797075250;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-B4-Tracking:X-Change-Id:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=qA0e35EMfOCgnIl43rHwnMQqWm0kPwmE3Z9hp9rj/R0=;
-	b=K2BN3bpGyZXnSQvK4EayRO+oGF5OU990mBLPY5JC6HUnSVjIDMHgWYDKmPp1dh0ihE+I
-	 uswgQQZYuEhTbROseCxyFqlGapfBfVGnoavv6cE8e3jT5hVmvlezoj6TWpTyagOO3bJzf
-	 axJsmNWSUzMe9xBD+H5Sr9lDurw7aiPP+l4S8Yt5L5nyX0uQRRO/8wwmla8J0uRueywJp
-	 Hf9oLVuFckTF6snqQTXHqmpoeDhvOa77NrGFe0IpVnPtGRgXZqyNqD6dJWBtGZ6q81agW
-	 hftl2yiMBA9P+E5F4FQe8Sd/fo4t7WPqraQGZWcg8MmF2cW5rI12c3tGqCTlk3d3IVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797075406;
+	h=DMARC-Filter:X-KPN-MessageId:Received:DKIM-Signature:X-KPN-MID:
+	 X-KPN-VerifiedSender:X-CMASSUN:X-Originating-IP:Received:Date:
+	 Message-Id:From:To:Cc:In-Reply-To:Subject:References;
+	bh=qgziXCmYBiYyo36KGH0Fh3zB6AqoaO6wTJOttuUQiNM=;
+	b=v4gDgsF1wsiaJxKjcqrJUkl7YygVeh04QitYYqAgGGK/Ue6nQS35a5ps8VGs/jwZ7f2M
+	 6ZoMeufN6/+IKtxmYSPZ461ONVXTKDg42dLbGDZi4vfoDxjzgmynRwndk1EY3u6aa2Fzy
+	 IgVEl13ecroJ5EIUh86+r1TZKNuoaS3vCnE6/SbGUx/bDd4d7IzXsf6Lv+5iO7SHMljVU
+	 DpcZMIi22CnFpjNyrRKy/wAb9d/wLAvrxMhbzbJXiStX+XV520h5Wlf1nGPEYvT3/qfLI
+	 kHBRbEO8+NyE+x+Vm+X6UFpbM6FSb9m5et7/2lptqJEXTDvZSall+C/uts+B4JJvWdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=powQig5r;
-	arc=none smtp.remote-ip=209.85.218.69
-Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com [209.85.218.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=xs4all.nl;
+	spf=pass smtp.mailfrom=xs4all.nl;
+	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=fLlzwJnE;
+	arc=none smtp.remote-ip=195.121.94.168
+Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.168])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5451606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 11:34:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5451606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80837606A327
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 11:36:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80837606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=powQig5r
-Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c55d3b13b11so166208666b.0
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:34:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=fLlzwJnE
+X-KPN-MessageId: 499ab7db-f620-11f1-b8d4-005056aba152
+Received: from smtp.kpnmail.nl (unknown [10.31.155.38])
+	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
+	id 499ab7db-f620-11f1-b8d4-005056aba152;
+	Sat, 12 Dec 2026 12:36:35 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797075248; x=1797680048; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=qA0e35EMfOCgnIl43rHwnMQqWm0kPwmE3Z9hp9rj/R0=;
-        b=powQig5rJ1+X1gOHZi32FfRfDQM51nMXM7/IZHfa9v9p9DJppsNMOJ3iweGTrMCVH9
-         Rhpo6YrY1F8kIWAvs8LGwlGnjKjC8BbJDmLSIyFz7I7zReVK+/JenqDEAZDTOZm5GV5B
-         WPkoZrOZSX3XKgttfjpqoJARk+t1O7NFonekjtLo8IWp/SI2ZUrShKbAb/JRR+uDW0Rh
-         kEo+iTEleufmEJUbqq9iwtUYmJ5VihSQEu1KHaCfq7ECrf6tAmzP18eL5AjOxIN/rT3R
-         Mk3xII5RzbHO5ZgY3wZaCmzIf98dcAILi7lf1Oj0bdpTobCxWCTyQjfYKGXgo5YaWDT8
-         +bGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797075248; x=1797680048;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qA0e35EMfOCgnIl43rHwnMQqWm0kPwmE3Z9hp9rj/R0=;
-        b=StB+o8Lw/llRmxaE21G9qEPwhMiO9cctmEMxvXoun+vXLnLT2Fle9QZIG6MmIqUMKc
-         tEynCrNzRQSj5aj35tKuF/9rJYCp4AAraRr7PpAKoZ3jOLAptR1J1DfeNa6RoRPVezol
-         V4H9lu8uYJLYONo3p47OL1cZef/adyRH4gCVezG2PyPHK7+Rhax/EzaktYHiNm/2fPv6
-         dSeSuWGYDhxj3xlphctfs0Om7PsDzsQgVbJ968YRXbD0cw1jyoUKRuvdrn8WOltIIvAJ
-         YG7Wing+I7mAAt1kBzhC2YdrpvIqo1sSN9Ac6hkxgfsZIOQPCYACObP9keYcoJpjHX8O
-         VQtA==
-X-Forwarded-Encrypted: i=1; AL+hErE+t2HKyMrUH57N/f3x2KE7ZeNPEEwgGB2IbdjRRyNORxBEkFZPb/6JGVm3wL+xgLJlPwo883x5AmwgMAg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHN5QI9JyHjEJBQ+D41PSnuxJB0D5T90QCz2RjqfbBg+6P5A3qW
-	pSSJsdFEPdGLPYSJhbW2ieG2iBDQ57sXR/skp7gdMCDOzsVByWBOLyggykTVa7UTfekxFYiM/Nw
-	88w==
-X-Received: from ejdf4.prod.google.com ([2002:a17:906:844:b0:c32:b659:5925])
- (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:906:4fc9:b0:c49:bc1f:fe2d
- with SMTP id a640c23a62f3a-c55eddc23d8mr73665366b.28.1797075248089; Sat, 12
- Dec 2026 03:34:08 -0800 (PST)
-Date: Sat, 12 Dec 2026 12:33:38 +0100
+	d=xs4all.nl; s=xs4all01;
+	h=subject:to:from:message-id:date;
+	bh=qgziXCmYBiYyo36KGH0Fh3zB6AqoaO6wTJOttuUQiNM=;
+	b=fLlzwJnENB2ENYLjVFukoljGaKA7TB3zwSzDzR5wMjy0F/ODvIaLdwGPhVUGpQ6XcWULWGIG9p/av
+	 KqJKzBHaddt3Fvgc1dlsL2aGeB2EBDJrrWCsdQNgNWz/cMOxVheTc81ucyJHydlOT9/my4igO/MpIt
+	 1N7J0aCUPUUydDm+Yda3TZ3xdF62l78GB3Tq6laBTe5WWXvcsF411i1LiGh2gQJAZGQAUodD4SvL2P
+	 ZKNzJVuWCcn7BW/joM4m7tfS/GGSzii/BpjNB5A//bvBPJjz0o2uIvsf0RwxVADMLBlU68IjO7+kQQ
+	 fNzSgBSzjseZ+3G53ezH4dSCMimt34w==
+X-KPN-MID: 33|wOUkdA/gLX4AYGFk+KLh78erN7C5VL0RqcHSkUy91Ga+oNrhlW5Awg/9kbepu+A
+ GvKNuW+e/ungHeU8oEW/mukt1ZH72n78MdH82Ur/SIG0=
+X-KPN-VerifiedSender: Yes
+X-CMASSUN: 33|swCGSzsAKmxTT5FPrGcB0pHlWVVCBzHDJYQ1ldvpBiMaCZQgJr6Jk+yUIPUs7mp
+ 0AHDyvpnHzDlPWZQ21XHrzA==
+Received: from bloch.sibelius.xs4all.nl (80-61-163-207.fixed.kpn.net [80.61.163.207])
+	by smtp.xs4all.nl (Halon) with ESMTPSA
+	id 4921a289-f620-11f1-bf29-005056abf0db;
+	Sat, 12 Dec 2026 12:36:35 +0100 (CET)
+Date: Sat, 12 Dec 2026 12:36:35 +0100
+Message-Id: <87v74yg27w.fsf@bloch.sibelius.xs4all.nl>
+From: Mark Kettenis <mark.kettenis@xs4all.nl>
+To: Ryan Murray <ryan@aurorasilicon.org>
+Cc: sven@kernel.org, j@jannau.net, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, neal@gompa.dev,
+	asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	dj@aurorasilicon.org, ryan@aurorasilicon.org
+In-Reply-To:
+	<20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-4-54315d7a72ec@aurorasilicon.org>
+	(message from Ryan Murray on Sat, 12 Dec 2026 22:00:07 +1100)
+Subject: Re: [PATCH 4/9] arm64: dts: apple: Describe the full UART0 window on
+ T8140 and T8142
+References: <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-0-54315d7a72ec@aurorasilicon.org> <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-4-54315d7a72ec@aurorasilicon.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,85 +79,55 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIABExHWsC/x2MSQqAMAwAvyI5G7DBBf2KeKgx2uBKKyKIf7d4H
- IaZB4J4lQBN8oCXS4PuWwSTJsDObpOgDpGBMioNGUJ2wvNhT3Y46o2r1aW3PCP3lRR5XdBQE8T 68BL9f2679/0A9uL4v2kAAAA=
-X-Change-Id: 20261212-checkpatch-fix-mailback-cb7e54952d92
-X-Mailer: b4 0.14.3
-Message-ID: <20261212-checkpatch-fix-mailback-v1-1-f66fcddc7622@google.com>
-Subject: [PATCH] checkpatch: fix --mailback missing SoB/Fixes check
-From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
-To: Joe Perches <joe@perches.com>, Andrew Morton <akpm@linux-foundation.org>
-Cc: Andy Whitcroft <apw@canonical.com>, Ingo Molnar <mingo@kernel.org>, linux-kernel@vger.kernel.org, 
-	tools@kernel.org, "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
 
-In --mailback mode, checkpatch currently exits early on clean patches
-before checking for missing Fixes: and Signed-off-by: trailers (as well
-as author sign-off mismatches).
+> From: Ryan Murray <ryan@aurorasilicon.org>
+> Date: Sat, 12 Dec 2026 22:00:07 +1100
+> 
+> The Apple device trees give UART0 a 16 KiB register range on both
+> SoCs. Describe the whole resource so that the last three quarters of
+> the window are accounted for as well.
 
-Notably, `b4 prep --check` enables --mailback by default, so the trailer
-checks go silently unreported whenever they are the only issue.
+Why?  Is there anything there?
 
-Since those diagnostics were already emitted whenever any unrelated
-warning or error was present, existing users were not able to rely on
---mailback to suppress them, but could already do so if desired through
-`--no-signoff --no-fixes-tag`.
+This would potentially just waste page table entries to map what's
+just a hole in the address space.
 
-Therefore, defer --mailback early exit until after the trailer checks
-unless the input is not a patch. In that case, reuse the pre-existing
---no-patch infrastructure.
-
-Fixes: 8905a67c63ff ("update checkpatch.pl to version 0.12")
-Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
----
- scripts/checkpatch.pl | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/scripts/checkpatch.pl b/scripts/checkpatch.pl
-index b8b64f720191..3bdd19d39b4a 100755
---- a/scripts/checkpatch.pl
-+++ b/scripts/checkpatch.pl
-@@ -1298,6 +1298,7 @@ sub git_commit_info {
-=20
- $chk_signoff =3D 0 if ($file);
- $chk_fixes_tag =3D 0 if ($file);
-+$chk_patch =3D 0 if ($mailback);
-=20
- my @rawlines =3D ();
- my @lines =3D ();
-@@ -7867,12 +7868,6 @@ sub process {
- 		exit(0);
- 	}
-=20
--	# In mailback mode only produce a report in the negative, for
--	# things that appear to be patches.
--	if ($mailback && ($clean =3D=3D 1 || !$is_patch)) {
--		exit(0);
--	}
--
- 	# This is not a patch, and we are in 'no-patch' mode so
- 	# just keep quiet.
- 	if (!$chk_patch && !$is_patch) {
-@@ -7923,6 +7918,11 @@ sub process {
- 		}
- 	}
-=20
-+	# In mailback mode only produce a report in the negative.
-+	if ($mailback && $clean =3D=3D 1) {
-+		exit(0);
-+	}
-+
- 	print report_dump();
- 	if ($summary && !($clean =3D=3D 1 && $quiet =3D=3D 1)) {
- 		print "$filename " if ($summary_file);
-
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261212-checkpatch-fix-mailback-cb7e54952d92
-
-Best regards,
---=20
-Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
-
+> 
+> Signed-off-by: Ryan Murray <ryan@aurorasilicon.org>
+> ---
+>  arch/arm64/boot/dts/apple/t8140.dtsi | 2 +-
+>  arch/arm64/boot/dts/apple/t8142.dtsi | 2 +-
+>  2 files changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/arch/arm64/boot/dts/apple/t8140.dtsi b/arch/arm64/boot/dts/apple/t8140.dtsi
+> index 8d79c9f8a..091b65df6 100644
+> --- a/arch/arm64/boot/dts/apple/t8140.dtsi
+> +++ b/arch/arm64/boot/dts/apple/t8140.dtsi
+> @@ -341,7 +341,7 @@ i2c2: i2c@385018000 {
+>  
+>  		serial0: serial@385200000 {
+>  			compatible = "apple,s5l-uart";
+> -			reg = <0x3 0x85200000 0x0 0x1000>;
+> +			reg = <0x3 0x85200000 0x0 0x4000>;
+>  			clocks = <&clkref>, <&clkref>;
+>  			clock-names = "uart", "clk_uart_baud0";
+>  			interrupt-parent = <&aic>;
+> diff --git a/arch/arm64/boot/dts/apple/t8142.dtsi b/arch/arm64/boot/dts/apple/t8142.dtsi
+> index eb0ffc6ea..b331865a6 100644
+> --- a/arch/arm64/boot/dts/apple/t8142.dtsi
+> +++ b/arch/arm64/boot/dts/apple/t8142.dtsi
+> @@ -477,7 +477,7 @@ fpwm0: pwm@3a5040000 {
+>  
+>  		serial0: serial@3a5200000 {
+>  			compatible = "apple,s5l-uart";
+> -			reg = <0x3 0xa5200000 0x0 0x1000>;
+> +			reg = <0x3 0xa5200000 0x0 0x4000>;
+>  
+>  			clocks = <&clkref>, <&clkref>;
+>  			clock-names = "uart", "clk_uart_baud0";
+> 
+> -- 
+> 2.56.1
+> 
+> 
+> 
