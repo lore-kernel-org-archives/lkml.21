@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797067951;
-	b=seuH9hYghXpTTLSLtR+tMdsrK9+rhMRRdlvi24iUqxdQLM8E1VLYz1yLp97tQbtnLJi+
-	 IHDt9fsF705i+klJk6xebaYCuZRJ75hLGtYECeEW5IA7F71ECNEKkKq5aTmUW+IXM83cF
-	 anXhQFgVO55IdI9sLC1k9y0SThsVHFtu1/DWXhvAOCRMNRxU0+OyI1Jo9f+plloPOXIEE
-	 X5e2IWFoq1FI6xzDdIHeE0inmFMqG9gNA5dO6E6bhU/oZbLHYpsaoNjuJOsguik5IV1x3
-	 zgjxiAsOxeY7m+vXdYcn4OBFp5oDO9N//6e/ZwqY7OQhDCKK80jEsIU9lusABEVU75g==
+	t=1797067959;
+	b=T2Aw6x2EGBxC6PWVN+1f607/+CF0eWYdNEZhzqvkvigOEqxfkrrsI6Ka7nATCx6qtEiB
+	 zSyFGcUed9NbjkQxceY2HUKks3j9kgZ2X2Tg2BkyxdZlFNSMRLRH+Ff4R1a7wKet2Jog4
+	 MdOmGmnnti1+CybFuqP4yLciS4C5/82XnRvnRMC7mGLXZgWcYpkAzBY0mQZw73M346ITM
+	 i6QgJAwscKV+UZMeXMv6w471tNlL/idq551Y5de7lVbq0EAn95lwQ3kf8+aS2CxbgXpMO
+	 9LLK3gsvUA7Gv1UpRiKxbdxXIiF6sru3kirEn1zstyaBva/3ybUwJZ+OujAqeQ90dAg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067951;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CPkNLeGI3fRIdeCA0Oj7n84UbAoYOYqhufKrHZKSeiU=;
-	b=NMnLwENSrF0o+1RZqYJd+eBY5f+fRY9gtYvu54oEiLtS0NQq/UM+h9++Rqj9Kp40zrQX
-	 pHueFav3NvrdlMDFE9Ga+CTgyc6JeHMfr3KqIfxIWBLM5nF8nqPpeLbI/ytpG99IBq82C
-	 U9BsIuVuO+RO33GO5ZXPVFwLGpFoBul/EGdloDEJZxSbyhIljY4B07ms4uJpx+aMYBr48
-	 Jgqd2CbbfKn3XKgPsBjvTAIzMhaTtI5flQCfE6Tmy3GSavgHZCilAXk8TxdnooO/Kvs/N
-	 mE+4QOl1zYzCExpB+0aE61sKmxcfRfBmMYoJH5O9PyhEpTBB7ORVJOYhN5Dmlge+waA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067959;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=sxI5KiSnyOucCIfCaNfBMZfYiaw36stLC0JaGLvuAJg=;
+	b=USAChaNylgpnc0JURBkti0PYkzzfab6OSzlkwwEqpt526EzjqEzMUW59fQixS5tJdhKQ
+	 fmQA8E8tntXbBuAh/xf20vDjyphWmkprkqDxa9cA92qjoCXLnQV4FFsWJmNlpgWV+xU1m
+	 +VVE260gdbsYzvipbC2nu0U1nQaPVJYj8N+poh0QaqapiarOx3Snc3qtnn+PV0MwJsPYz
+	 zEsZgxqkq1Z+iuYI2Hcm9+dSKpHIL4R4BF0+et2M9+/0m68r5FLPB+LURvU3L89lqXzz4
+	 d1EqpsywLeFqQl/36mG9LYY4uClMKlWEAZVtz8IHIopmk8ZLI1bg9fd00WLpnyRC/1Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bGtFMcfM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LdlQXU0H;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75BC5606A690;
-	Sat, 12 Dec 2026 09:32:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D764606A33A;
+	Sat, 12 Dec 2026 09:32:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bGtFMcfM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LdlQXU0H
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797067951;
-	b=lHqOIQK+/zAHUQnrmuF7xsJVVNZbVpereawb7W9Lval46I0L7cv437NDZbh3bwEoGvVO
-	 LUXSJ9YofsVHeTuzeFIxLszxa9NnojnkuKUH8rJLAvoAwHTcWjw6UzbEKWa9wCgvsXESe
-	 ToIWFuDX4bdsjHJciS1fK3tmlRlLwXoXWSbDWL6wXaWtuqlre2EJYRtTMuIjhgk/pOqb1
-	 RjAiHzatMC/M0/XJUFbK3+0zyA70nbkOuQ71AUhlblgwqMtxOtEslsDnDPIZOZ1YFqTQ8
-	 2DVDbKA6hGZc/S+FTby1GRhJ/zdaBKnwVuC55tWwTx5F5Cn4PqfE1uQqc6tUtLTiDZg==
+	t=1797067959;
+	b=Dw5TO4PkXAKShXEQwVfnh6nVnrRpml34AgCFYjdvVsqk60PnO2VzIBU1ERm6bLXr8LTk
+	 dGrRwpLAsVjpXi6nBBE0nUqAHXh4ni3aSHwWiB5K4sasNuSR/BlHnVmTyLdUp7ufxOSUr
+	 cl2yX3ITYAxvIW9qplwaxbA0+1z01Z8ctIyWz/A9K2wuW6wC9TEiSayvpns3RVzdSuO38
+	 P/4aPXdD3VIAheTR80CBn0i7gGSJ92T55SXZiFU1rqd3IftNrHo+mlbtXLqsJZlB9RfsK
+	 LM+z6bD4j4X4hRVra/YQhZi2TCL1yAPCCuP/Zogm4Z9FQ6Y2BGveUKXWl7dKAXzhUQg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797067951;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CPkNLeGI3fRIdeCA0Oj7n84UbAoYOYqhufKrHZKSeiU=;
-	b=MWGxsYcxwjg+2DsiW96BRARMfEyIdGiN4iNVIyY/b/wV6u6Q9ygrsOJNhEv4eu0jgxec
-	 Oc9sTNogbbKrFDMnJ/GBx0rUbips0Rs5WfSXgF1sqOrpPM2ZzTFYQxsi1AMswLsBE6Toi
-	 44BOdswW8ti63RS4CWNfCJjmnFMa8FaK7qVmPCwcvTWTtBRwGKY9wfVlLqbDUViGy1apS
-	 CCAIcF9LQ4pc1FnaoYAEBZOEaBXdyUB8cD0xHgFipb9n88Zlw8kaYIbLb/04e+rowl4fe
-	 1juwfdm6E+HfWVnLy2fB/TYK+/lChzl9nmpn6du67jGq2y8eAB4iFKCQKyHWlsZsVPw==
+	c=relaxed/relaxed; t=1797067959;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=sxI5KiSnyOucCIfCaNfBMZfYiaw36stLC0JaGLvuAJg=;
+	b=RHDBHnuXePOzZZ5/31chfMhlMVPstEfBEQEPESQw+WYRHkpE46H18s63AE9FAUNJrLi/
+	 o3jy8FdIHBWmjQyeTet0LL7lrlckraHmvec8R5tZjUxLr+KI4XyPhfwR6AA+kvmxSReyW
+	 PjMj1toPgO5aDSVroHN1ovHy5N0wjhBanu8EGmM1z/MbYpVDdKKcMQK0ZxWkql/M/q2cV
+	 xdOu3Qz6iV7i1LjQGPhEbRYKp/boXDiRbbM9fuxI3Z/cGHbRC5WyzbS4GqS0Qx1lEADEg
+	 8duGYFX3NnvArFLEot/xAcTYnFqMUzL82N3pk3XDPT+vx51OU+BHbhyZiE4mhLzmkXw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 17F831F0156A;
-	Sat, 12 Dec 2026 09:32:30 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 27C2C1F01567;
+	Sat, 12 Dec 2026 09:32:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797067951;
-	bh=CPkNLeGI3fRIdeCA0Oj7n84UbAoYOYqhufKrHZKSeiU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=bGtFMcfM57ZyEJnKBWpt8ilGG89fwJU2ppzeHGD8YfwTtdM9TdB+Qm7xI4FEoDMX8
-	 2wFH8zPN+BTcSvVaISrdg7Bbh2Zbti7eeQ+3zJO7DZ65kuw0QCO8eXT0aSgY6b9WqF
-	 IZgQDVTWW6Qv6Zdclgb70DB42A0f2cY3Z3EEjWs7jKuRjgNvdyh0wCUbGWwWS7W9yy
-	 4bGbQ+BcgUDvGlnnf06TZObpOKF7ZVQ4+mn7f9DP9Yy6G0RUaw5KdPZKjRtg9wYzho
-	 lPlo1OaDabhbpJ6MGO+SITFdqplwbz33d2uLi+ERNMACWvzDzwIF0TS7maSHRZGZyr
-	 xTN1RdwksCqwg==
+	s=k20260515; t=1797067959;
+	bh=sxI5KiSnyOucCIfCaNfBMZfYiaw36stLC0JaGLvuAJg=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=LdlQXU0HfXg+k+Vk0r92Ka6yz8LkO3ZdbtVkdLwjfWZX4wGcKbADYDwiL3Ree2NAj
+	 1tkYyC1RyyfxzGTLLhUspIVK6rbYvxGa0SH1UcswbIfHpwIJxlpf+iWEiUOi6h+kDC
+	 Bs9jgh3b+5twy2MlemFUhw5OTXgiVMnWNHhw2FmD5SCyarjDtk7Rv4K0/DiN1ozJd3
+	 MDTZTQtVNFbARp73RBLPhywkF89YUJdu6OHQ/B+KDyAz5RCh6RQqWKLgtcxMVFgj+5
+	 1ZS26ec+3FId64caVqfSAqyx0owM3rvy4zZMac9zEta5LA/odgfD0FObqg895LWdyL
+	 3pAtRLKgPBskQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 974B952D93;
-	Sat, 12 Dec 2026 09:32:29 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A772B52D73;
+	Sat, 12 Dec 2026 09:32:37 +0000 (UTC)
 From: Felix Marti via B4 Relay <devnull+felixmarti.microsoft.com@kernel.org>
-Date: Sat, 12 Dec 2026 10:32:29 +0100
-Subject: [PATCH net 4/4] net: mctp: test: add KUnit test for failed
- mctp_register_netdev() rollback
+Subject: [PATCH net 0/4] net: mctp: i3c: fix locking deadlocks and
+ device/bus teardown races
+Date: Sat, 12 Dec 2026 10:32:34 +0100
+Message-Id: <20261212-net-mctp-i3c-v1-0-f91e4d7962de@microsoft.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,113 +85,93 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-net-mctp-core-v1-4-3c9878fbb4fd@microsoft.com>
-References: <20261212-net-mctp-core-v1-0-3c9878fbb4fd@microsoft.com>
-In-Reply-To: <20261212-net-mctp-core-v1-0-3c9878fbb4fd@microsoft.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWMwQrCMBBEf6XM2QU3Yi3+iniI66grGEuSilD67
+ 0Y9vmHem1GYnQX7bkbmy4s/UwNddbBbTFeKnxsjrEOvQYMkVnlYHcU3JlQOOxu2vcaIpoyZF3/
+ /cge0J47/sUynO61+Q1iWD65JwkJ1AAAA
+X-Change-ID: 20261212-net-mctp-i3c-e1e87c8561aa
 To: Jeremy Kerr <jk@codeconstruct.com.au>, 
  Matt Johnston <matt@codeconstruct.com.au>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
 Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Felix Marti <felixmarti@microsoft.com>
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Frank Li <Frank.Li@nxp.com>, Leo Yang <leo.yang.sy0@gmail.com>, 
+ linux-i3c@lists.infradead.org, Felix Marti <felixmarti@microsoft.com>, 
+ Simon Horman <horms@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797067948; l=2789;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797067956; l=3080;
  i=felixmarti@microsoft.com; s=20261211; h=from:subject:message-id;
- bh=3ZN+fgSQTl1Vd+BvXGm01EZSTZn2FA2oq7SQJsZS+qg=;
- b=T37gVKeg66+Wtgc3gG7FAiMZYtP0f2rpxgTXktQ2OnXhNagC1i2YS3rcsi/gmiCMkNNtXs5Ko
- SEfpA7A/JfjCN9+jOQXFEpjETfFvcus2P9wn3Uyt5a0xixMmS+m70Fs
+ bh=TPOpKHscWKv7ZaXsP1ujc3A1dPJ8yKidqad9Y1tAPuk=;
+ b=8N3rtSLWPLtBpO9fA+BIZx99aqkqcc4Vk0KVR2sMWwPdlD2X1XdqLxV/fl7whl5Vx/62XnlN4
+ MNp9VUfUTOOAYlYzlKWYwctInc1qNISFXSt+KDQ9svbJuuoINcfp2SI
 X-Developer-Key: i=felixmarti@microsoft.com; a=ed25519;
  pk=hM3A8+GJsEIu770/9ZWbWxHKcxd9MHxxBWFymiHoSWg=
 X-Endpoint-Received: by B4 Relay for felixmarti@microsoft.com/20261211 with
  auth_id=1850
 X-Original-From: Felix Marti <felixmarti@microsoft.com>
 Reply-To: felixmarti@microsoft.com
-Content-Transfer-Encoding: 7bit
 
-From: Felix Marti <felixmarti@microsoft.com>
+This series fixes two AB-BA deadlocks and two device/bus lifecycle bugs
+in drivers/net/mctp/mctp-i3c.c:
 
-Add mctp_test_register_netdev_duplicate_name to verify that when
-mctp_register_netdev() fails with -EEXIST on a colliding interface name
-before NETDEV_REGISTER notifiers run, dev->mctp_ptr is cleared and the
-netdev reference acquired by mctp_add_dev() is released back to its
-post-alloc_netdev() baseline.
+1. Protect mbus->devs with a per-bus devs_lock mutex (and publish mi
+   onto mbus->devs only after mctp_i3c_setup() succeeds) so
+   mctp_i3c_lookup() on tx_thread never contends on the global
+   busdevs_lock held across unregister_netdev() ->
+   kthread_stop(mbus->tx_thread).
+2. In mctp_i3c_remove_device(), unlink mi->list under mbus->devs_lock
+   and release mi->lock after synchronizing with any in-flight
+   tx_thread transfer before calling i3c_device_disable_ibi() and
+   i3c_device_free_ibi(), avoiding the mi->lock vs ibi->wq AB-BA
+   deadlock while keeping mi->lock serialization in mctp_i3c_read().
+3. Acquire busdevs_lock before reading i3cdev_get_drvdata(i3c) in
+   mctp_i3c_remove() so a concurrent I3C_NOTIFY_BUS_REMOVE cannot free
+   mi between the NULL check and mctp_i3c_remove_device().
+4. Make mctp_i3c_bus_free() idempotent and invoke it when
+   mctp_register_netdev() fails prior to ndo_uninit so tx_thread is
+   stopped and mbus->list is unlinked from busdevs.
 
-Drafted with assistance from GitHub Copilot (Claude Opus 5.5) and
-verified on net/main under ARCH=um (CONFIG_KASAN=y) and ARCH=arm
-(CONFIG_PROVE_LOCKING=y), with revert-falsifiability verified under
-ARCH=um (CONFIG_KASAN=y).
+Note on cross-tree interaction (I3C maintainers Cc'd):
+Patch 2 resolves the mctp-i3c mi->lock self-deadlock; a companion series
+submitted to linux-i3c ("i3c: fix IBI slot/workqueue locking, Runtime PM
+balance, and unregister races",
+https://lore.kernel.org/r/20261212-i3c-core-v1-0-3a2b9a91ae74@microsoft.com) moves IBI workqueue draining outside
+bus->lock and desc->ibi_lock in the I3C core so writer-fair rwsem
+contention during DAA cannot stall IBI drain either.
+
+Tooling disclosure (Documentation/process/generated-content.rst):
+GitHub Copilot (Claude Opus 5.5) was prompted to audit OpenBMC AST2600
+MCTP-over-I3C teardown paths, draft fixes and a loadable mock I3C
+controller stress harness, and perform iterative cold code reviews; all
+changes were reviewed and validated by the author.
+
+Validation:
+- Compile-tested (GCC W=1 per-commit bisect and Clang W=1) and tested
+  against net/mctp KUnit tests (CONFIG_MCTP_TEST=y) on net/main.
+- Pre-fix cross-bus transmit stall (patch 1) and bus register-rollback
+  panic (patch 4) reproduced on an unpatched baseline, and post-fix
+  verified across 5 rounds on an integration kernel combining our MCTP
+  and I3C series under 2-SMP qemu-system-arm (-M ast2600-evb,
+  CONFIG_PROVE_LOCKING=y; no physical I3C hardware attached).
 
 Signed-off-by: Felix Marti <felixmarti@microsoft.com>
 ---
- net/mctp/test/route-test.c | 45 +++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
+Felix Marti (4):
+      net: mctp: i3c: protect per-bus device list with dedicated mutex
+      net: mctp: i3c: release mi->lock before draining IBIs on removal
+      net: mctp: i3c: serialize mctp_i3c_remove() against bus removal
+      net: mctp: i3c: clean up bus resources when netdev register fails
 
-diff --git a/net/mctp/test/route-test.c b/net/mctp/test/route-test.c
-index c81726d8afa1..b215613bf5a8 100644
---- a/net/mctp/test/route-test.c
-+++ b/net/mctp/test/route-test.c
-@@ -1828,6 +1828,50 @@ static void mctp_test_route_output_extaddr_no_eids(struct kunit *test)
- 	mctp_test_destroy_dev(dev);
- }
- 
-+static netdev_tx_t mctp_test_dup_start_xmit(struct sk_buff *skb,
-+					    struct net_device *ndev)
-+{
-+	kfree_skb(skb);
-+	return NETDEV_TX_OK;
-+}
-+
-+static const struct net_device_ops mctp_test_dup_netdev_ops = {
-+	.ndo_start_xmit = mctp_test_dup_start_xmit,
-+};
-+
-+static void mctp_test_dup_setup(struct net_device *ndev)
-+{
-+	ndev->type = ARPHRD_MCTP;
-+	ndev->mtu = MCTP_DEV_TEST_MTU;
-+	ndev->netdev_ops = &mctp_test_dup_netdev_ops;
-+}
-+
-+static void mctp_test_register_netdev_duplicate_name(struct kunit *test)
-+{
-+	struct mctp_test_dev *existing;
-+	struct net_device *dup;
-+	int init_refs, rc;
-+
-+	existing = mctp_test_create_dev();
-+	KUNIT_ASSERT_NOT_NULL(test, existing);
-+
-+	dup = alloc_netdev(0, existing->ndev->name, NET_NAME_PREDICTABLE,
-+			   mctp_test_dup_setup);
-+	if (!dup) {
-+		mctp_test_destroy_dev(existing);
-+		KUNIT_FAIL_AND_ABORT(test, "alloc_netdev failed");
-+	}
-+
-+	init_refs = netdev_refcnt_read(dup);
-+	rc = mctp_register_netdev(dup, NULL, MCTP_PHYS_BINDING_SMBUS);
-+	KUNIT_EXPECT_EQ(test, rc, -EEXIST);
-+	KUNIT_EXPECT_NULL(test, rcu_access_pointer(dup->mctp_ptr));
-+	KUNIT_EXPECT_EQ(test, netdev_refcnt_read(dup), init_refs);
-+
-+	free_netdev(dup);
-+	mctp_test_destroy_dev(existing);
-+}
-+
- static struct kunit_case mctp_test_cases[] = {
- 	KUNIT_CASE_PARAM(mctp_test_fragment, mctp_frag_gen_params),
- 	KUNIT_CASE_PARAM(mctp_test_rx_input, mctp_rx_input_gen_params),
-@@ -1855,6 +1899,7 @@ static struct kunit_case mctp_test_cases[] = {
- 	KUNIT_CASE(mctp_test_route_output_direct_no_eids),
- 	KUNIT_CASE(mctp_test_route_output_gw_no_eids),
- 	KUNIT_CASE(mctp_test_route_output_extaddr_no_eids),
-+	KUNIT_CASE(mctp_test_register_netdev_duplicate_name),
- 	{}
- };
- 
+ drivers/net/mctp/mctp-i3c.c | 75 ++++++++++++++++++++++++++-------------------
+ 1 file changed, 44 insertions(+), 31 deletions(-)
+---
+base-commit: 035e8551018552be3eb2fd78c886a0f09d24363e
+change-id: 20261212-net-mctp-i3c-e1e87c8561aa
 
--- 
-Git-157)
+Best regards,
+--  
+Felix Marti <felixmarti@microsoft.com>
 
 
