@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.188.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.189.82
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797075129;
-	b=UZqiOxBCUOKVxfNsLdyUw1CB5xsYm1ARak5HEEIiplk12psMY/fpG0hnIaduh6N0iErk
-	 KgCbQ8VXnQVldlrYINzLSK50d6mmpva9RQItdOCPIhvbGvM80zhP0M7V98+700cZW60LN
-	 HXQ6Y6uSkHA94nKrxvIm1LAX/eiqhuwv2uLWXIT/ktOVy7BdBAh/A+o+sm++IfQtrkjYI
-	 L7YGGWdswItPhNmiwDYSVsULRu1MSnQERZdd05Mgi3gIr+E+/s6r9ncxLS/6P3x/vuftO
-	 EEDn/2chgeQBORYDtG+4eshv7nFSOEDWMtHPelEbavSm3dI0XZnRa1i0/9QY8gLdItA==
+	t=1797075135;
+	b=xMurJ7ZROwrHZOTBjvOmywVcNKXTcEUr4MacNuXnuHqinK2l3RrPBGFZiaS2MtwOWtc+
+	 +bJihhWd+6/D+KJQOzQlXx6ZbFkmL3RRACBhL2MljeCD0K8Lx4xIQ8OWZBY2Nz2GiCl+d
+	 vWIVX+2uK/TX+wpR1hZI+BmwUJg4HeTs/341b9Uxrkmn73nL2mRlmlWQJwP1hkCahWzfa
+	 B+GW/JXXcKjNX3JDVAd8azj/kW4TA4xTXlV9X5nNxNLXvWfzLy6ri8j4aajb8xR4IZEZE
+	 1SOAEzSktqMBzRqP9p0Mqmro81seVRyyo2xfh+pjglvV8LaDInXqD8fFstRATrGqgKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797075129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797075135;
 	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
 	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:References:Content-Language:In-Reply-To:From:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer;
-	bh=pZCLfruf36l+Fs71hLS2g04gA5PxRhlGDxUiRlRhU6I=;
-	b=t3wvuaNK5j3goOvCPNsV0sgd/V0ZI62SQ/83zt83yrFGCHIzB6nnXeKtZC7luEyl13ie
-	 AymoMJCnOeMFLEp7ONyXWVYLmVGbYv/7HntRSnTUctVPM24wh78IKVwHG8njCQrm9PbUj
-	 1A1Uyl99WarFffTAm10XO4mk3OvjtJxtzsMryJkThrLbzgvmtc9o1kHSrf/0W178lDut4
-	 QlX9E5qvMYrV16dL+yZzIT65cfdQJWzyp0IiPbNyOnaNiceea5h1qooxpo6/TCkMNhElT
-	 Vlc+dl+FFnYitMld0+gjgjj7o6+RXujmfS0OcRBmtDXcnqwBEhi74N8wkq/X6ObBNcw==
+	bh=g+AZVvyU4e1sRy05Mz7ZrqJ8BtydAUKcOGHh+nfDaN4=;
+	b=bl73vDxRJG0BwRFm3RObVE+ssS330mAtFFcP38GsHZhZOtIbuyMEyUbjYhqiztEPFQsf
+	 QmSXd/FBiFmzZCH4Oa3E9dq4fnwtOT5s+UqfdwUL4ZHP6Lee+zUc35ykJUll8S1DXB3PP
+	 KRL+/ofGHBx6cHBR8fg9vbUs2NVjxaMXSpWFS1m9f/LrcB8jsX4+kO59smpIfSaKd5sZj
+	 O7EZRqCEuJUmQh6NKPuu2P6AX66BBPHA1XBuEY55zmqkxnR0GDmx2V0ruB5ZePvFmUH7k
+	 asMMrUgcuhtbCUpDDJ2HAF6iScF1i3T8W8H/9tv1dX1tE1Ux9xnNqSW2dnY7u8qcJ6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=yahoo.com;
 	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=LFh6pU0O;
-	arc=none smtp.remote-ip=66.163.188.147
-Received: from sonic303-21.consmr.mail.ne1.yahoo.com (sonic303-21.consmr.mail.ne1.yahoo.com [66.163.188.147])
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=YByvOCFl;
+	arc=none smtp.remote-ip=66.163.189.82
+Received: from sonic306-20.consmr.mail.ne1.yahoo.com (sonic306-20.consmr.mail.ne1.yahoo.com [66.163.189.82])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BC4A606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 11:32:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BC4A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BD41606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 11:32:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BD41606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=LFh6pU0O
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=YByvOCFl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797075127; bh=pZCLfruf36l+Fs71hLS2g04gA5PxRhlGDxUiRlRhU6I=;
+ t=1797075133; bh=g+AZVvyU4e1sRy05Mz7ZrqJ8BtydAUKcOGHh+nfDaN4=;
  h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type;
- b=LFh6pU0Oqo+JHDdVnU5WPeJP33/iVmZ4P43XrE6zyIxkNiZqIWQ5e/BarQJiDpnvB1E3DXvpP4I
- 4QcZ8PPCSrOVCNvvUUxc+YWh4G0XwCb45wsYO/1lrIlbgDhBZgXZfSMzDmupFlg6V4bqLztVrTJas
- zRhDzgPuhc+RycLpTpBrqyT6NSo5whgLtPMVii5agZLMObsQMvXcAX4FUNF4HMp4zoDmKR/IYb3zZ
- JFa6wRoDi/wJI2nxfuegLsrs+kyTVAJPO6/52lv0Hxqlr34FMA6WTZinvD8/gy7ogjfdfdBH8ZnC2
- hWnE+4JiNOg38HshVgQ149F+IKFsn3AUoSww==
+ b=YByvOCFlDPysEKIGSI3o7bTMDWqGLhkKKue0v6sBawcILPsiAemx2hDTcP9+Z7xId3JqhL8hREE
+ OXYzL114a04JFbJSTXJnUFkv1QF3Bkngd8RfRdG90NMPd18g7Gj6nBiROuu+yCnuXYS14rr3mda7x
+ gi8uaW5+lS5Sh1oQ3O65SgUbHILd7nX6eiGyVMPqR7doos1nvTStN8w/ixf3zTWqm16EAPQqYwEHj
+ syowY8B0v+DajgCapx36ZGjRJXZiFyYqRrO2dWKC7jVo2Ft2SoPoxxVZGvjTzHurdVjk7ELBBcvNI
+ amGL5VjNvsrZTfHaBIMdKX1e4/BoN8TEikEA==
 X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797075127; bh=+2yKqEqzfRFkzdNPgxnrZ9glA0Q3AOjoKljzNKQPY66=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=ac8GgBGR4Aqotmea9oAUVNpxBcf
- HodXBRs7dsmOEiUU0GYENt9Bn/wZYVFwrIgWLHtYbLQtXEFBxrjyv3IR24izQC1oKTspORmYfyyHb
- OsXtABuemTnFCRlPQX3u+y5LvVw7UzSKAKwjQbzAWoWn/QDFalDLTTxNiZsULWu0f+FWsu3M7IqMB
- 0xdM5R9BmwAssxUg+U0R7XGqoffghRHtQOt8mRE1AY+EJcK3yI/dQmLKmAhXmebDNzU64SO5RLzNF
- StNsxLknUu7M2JSTRYoke9OdQlhg2fgA6ZODwCIUzS07qkm/X5AO4zcGjrta55tb961Kh/Q1S7shI
- 3e2QbxA==
-X-YMail-OSG: EBAS9R0VM1l2yQPK8SN1POegRipGbJaO.eOb3ItvRw0WXiDN.MxPk_EDK0bLBXJ
- DUm6TzYoot42kLLCccTgGQJK2w5sioXaV4v9yNbk6H.7Hc4mNkd0QE9WpZjyxTLka.gcRLAz8hkx
- T_jLp4fVW2sorVpINmDuPbouSl__.7AxE3n83RQbyWCqG7yatPwl._4ScFaychdngdMbfFm0eDdH
- wGUTXt3NyKINQFMNkfLZfQjlQp8aE.9b4plLe8aLkop3dIC0ob0jozOsjMNL_ghmMWhU0aEFGk3p
- 2CDQVKAMLqg6SMhEhd1kdKvh7ItvIKMYTui991k1CkDD_l7QLczGofXYpU9n_3YcRFsjd51jAUPf
- YMJ8gJK4hkKUdvMoRZhxHfGRC.hZ.d3D_ojqiwNjOwc6fmV2ThSRbgT8FCvaUt_4KGBO5EDD_HEZ
- Ba61f_oGT48NjXXiaynMbQ7_RaMX.z3..UNh5dDB7XTSoLlBVCb0Iy7fJAZl2jns2VpzKCE6mLO.
- mBMMM8MAA8Mj7R3k83pHhdsMXAwR6loLuk3PyipU77oPNQkz4iOslaQdmFndVr2ZhhqRaGuKwS0j
- p1hC.Q.SrHn1MuENJmU8hzjT5dRB2u7nB2rc2Yz7_xyrwOh3KKjLb.D.zAu_z5wb_M6bkY.Dod1z
- 6dkVP.cMt.8rgmzFG74ZOeCJNGuZBDXLviNfolpnVBXYzhR4DcSH8J7h4XL_wPEx77vVut8aWKGm
- iJDcjE8.N3p2P8eNDBv9GfR8i3hb8izBQVb3KPujzNYvfp4yR9pxXrmWBg_Dog0esnqqsk8wX29F
- nlPAVnaogb7_DvdkA2js7MSXfC6aGlSnFjMMCpYp4lfeq89Q6Bhu4jECbJ2sckOSqfainaf45Qzb
- 3gSJre2iwva1U2HNtyr_Pb2jkQ0MlevmSW.FlXFOZ4egU9tL4nE9AOM5QY4WOheaO57A4ds.sawb
- v_AWMiwM2P6vccKJgJEqsQAC71BR9PUvCr2jH9h5cHL3sZmeXYra9maG386fllNL8LTXmXtukon4
- YPFh8r0G6hS67WPcHdlQIcjNUFMulmUNDZ1XnyzbC1t6RzjQUX3psBv8oTHF4Kwr6eK3IJBJMvb0
- PvBRNZp0Fn9oGWfMzi0XnA1lqgSYO.KXTwjGThbhXCAKV1ncZZYzDzXVQWCGGO12pjQpzBM5BcPn
- _WxUMcVv2rAkhS1V6qrDJSC8.V2I4gA5tdIiuxgxEZl5ANAm4ev9aGumT1CiUQGkEbSBCGw6IVKS
- W98W5oYCr1W9bhorkK0sJToje30Cj5a50S1oqycaCeYAzdx9WskGdQpCIfi3elZbmgbaU3foHDpH
- IigOykIJ7zNm3rctLd2ZH.eVTteVOtwOzs7UjS8nBzFoBDzqDDm4G6JI0S67.PLp2VB9IfSNJp9K
- iRPBvGTmOQNEgzBYHkXMe8TGme6EDpL05UkssFzGIYqK7ZVFB5yDnrZXnBU1dnA_wgH5BSPyTHjz
- iuxNz2j5tY72R6JNXADPo6d27J87_sq2Lw9IzBoQl8S63d_pqNw8EvCFh72MK4yP4JZX5YKv1lNU
- fz.E9e7257Do7kVLWqMgFATKFou46eo8CUPNukfQnJk8VLb3_xxjJI74zDCOL1FNJTn2U1RbFt8C
- Vy9ppcxx7Q2YuPkE1LUvxuCsVh.TzoABAWTeIMHgeX0Rc_CFqXWzkBLIdb446jIfANnfKERuZRSH
- Mip1CbLFdTVD6C.M6VbmKmX7V44taCBcoQVM1nmmYfKjZpc10MPdeYkF5mNbKjGrFJn3jx_yNARb
- VtTpWikKwbKvEZUdK1kjeVhVXgVHMYk8n5P0FfTqE2DpqlRH60Dil69yOHutrAiOE_i.B_QMahPE
- hPvBUyyDMZFcxpzz1QtDXc4yjM9bm5bTaI.p1.7lSSBEeTZ_lMOjsQxvFnGffK8Ug6NYYSc1Bs05
- ZSA295b7j0V1sOUcxR7m9n9gwHatQ.zS0LHDr.GGlaE60hfsF6ZNfDD.4zVqhKK6t7RCQPCtM2ce
- a3UIqKDVT10yPe_MtzkRgqMf78qDyPkqNiV7QxCoUSeQzvp_qzFrMOJP6RjGB6BFIh_lReJnNDVM
- XwBpH3NxWR.v3z2CAFhOGm1PtSVAJ13GcgRnKNZpgcJFpZ2Y.zrraSQXlM5_cC9ympYPN7P4sNsp
- .pMRQjs3YAL7v9fMHDGy8jV.L9JQhSbgt5LovhpIYxikY5CaK9Ha16cx3rrvNeLlXIhT4_Q1JzDc
- JyC.tEVYWpfLNLXfNkvUPaOuV411qOmec9ijk.12KIZ5Z2_82F1M2VrxCmPGbiJZDGVlvfYvzoDY
- anJcLcaioHZl0nj6vBgoU9iJCyb_oTLeHGgJsUaKYz_lsDfA-
+ t=1797075133; bh=s8APU8Y+8aSgSfbW6hED/rqg9dl/W7/5f9M3llLwCle=;
+ h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=B1Jy9ikvq3/QyCgxRBEgzRq41J7
+ 8/DBz4yuZ+ZUYz8HayZf5AG46hBz9q/Kvez7ro4vBM7n1v4ZDt1o/2OUpnbH7qykcftmKuP3f8klY
+ BX6MWLeePA+D8JzQ+iYIg+Akcgyz12eBDevYVI5RWTX3tkR2CYKI4i2rDvucacQmILccyxld9232k
+ tSwdoERlq1QnIfnQDYqGvSyIpI3NcBbzdpdUtOURq9V9DTZMeV1H5l+vpgx1b8CL/GSwaeswSm+/U
+ cbILJerf799vMDZzurulJ0WsVck9Byx5DdDHjfvna46I4TWog39SC1+TnJMGeI/JIvI8ZxC9Q1y+y
+ d/fzVEg==
+X-YMail-OSG: zp7_9qEVM1modc5GG3wWJpoEuJGwdjUvr.WvuQfImU2MuBer1xxjTuKftmTsrVL
+ yYZnIhtDQ8EfFiAfAR26X.ncfiM1m6acD3rNVt.FqBNZ8stPQ7eSi0qXVmqUkM67DFoa0K5Y53vY
+ abgPamm.lF67CVrqJCMTKhit0OoDJmywzec3zyFWiQqwa8YXBGnjiwk16e_aw03iQOgcawC9jsbE
+ sor2C0tlvbnZoC03x.f53V7qW.puk0j0tG1yFAA5GmJcwaB9BF_aHsgMbyOpYe77_QzkXnxug5oz
+ f5mIhcPVlZRVmgoTme89PRe3FjrxkMOEB0FKuh9dKNTBaE.kCzQGu0GcZOvKku0I9BvjbKi.sHPC
+ HU9f28uBpbH66x5JNpJLnRr0REEvD5QJMHnymjron3CIuGUM_QE5tXYp7K10YBJ3ry5ADgT31Roz
+ xKJ2oG5dpGrVgwhqEfrMn.ptrmirQAVDUG3djabTXWIrTBxLYUKPLwV7xjS7XCmHG_Luu2A5sydC
+ NICJNaFL6ShTQBjn_WKkg0uSOa0A2eWF3r5qs.3AK6uCobNtl0pFdm.YQqPKJSPIzs3eLn.1qPr.
+ OIJjThY_9Q_jSvCctYjYxw5w_Kk0Z_qWVO.Y4HA6IfbyHzXVnQkj.L1pft2LA_3LNGWskxGykoqB
+ gVMqYSQIf8QFskFgPPzf5mIe7rFbFw67CUAT6iK.x5HCY8_wMm3ginFwbiA.z2Dsdyn3E7HPMyIF
+ q7qbiMZMIPHLhBU2MzRgfvGMsSK_j3R4ca9jo8aKuM.2yZT1kV1yIew9PZOWkDM1uGHb6FCzg_Jj
+ W5melrbZecHJVK6IRXXFXhdszjq83oz56FJW0Gz5K4PFbEfdcz40CXWCupIwhUJXeVz1eogNmF48
+ OBmBOoymw7mQUv.h2bSPg91Qz4f.kneJorsAeGdGinNu0hosvF19VjikSnSLDSkyjuURBib9YyXX
+ MbMdgTjZrs7ckqXrZpmNPSH0C2M3Fxp4eSSf95NCAPxljzIScTcEReqzJYwYEE.Q5o10Pc6gwvzz
+ tAZ4yF1NMo17di3kTND5d4EmEkv.VnyZA1v.4rz.pcKZj2cVVpga88VvaFC85VmpSKUiH9T_1a26
+ 5Yt0gk9ro9RuA31Yhll5ZL63BbZQdFQhDGa3WkzQNTd5621je4QWhn6KaqPXiA7iPhSoVtA1f0Vs
+ GL2GmnPgo6nPOpyLsdh8qpSc1UDM3d.NFHPfD5qCnPMHFoAZvOwqJ9x5A4pNSKdT8nUGoEOF7gS6
+ LvB61syy4qG9iefCu7muD.nxnQkaVqDR.PJ32_FdSsYoSEHsWNBuaWlgR0rVE0m_RbrjYWlfh.Yy
+ C_ARMhzBvZYTme1rFbBdeRvfaUYo6jdMpCh5cyKL20ftCAs0TIwAcinF5patj3n6bt0peVC6bTHd
+ KY9A96nP8xBbaI0Gcw4G9GV.kB91K2VPlrxpk5enffaza8MOgp0Z2jmly74bDjnbAodBPF_Uql3o
+ W7lRBUURv_6tZ16YuUoZi_1HTB.sV81qb47mKb8Ielw0PHlgDtcadQLGuVo086S0O0lX2wmWLYtw
+ rzRGkryjEE.JODA0FrWVWmgSjwr1wWFaEpsB8HvdXBHgrW53Ot1pR5txQS59qpFh64nrK_F7mgmq
+ 8jNvdQ97DNXD8ynTFfVM7ARNi9GuKSZ3OrSPn2epnSSjA3OAOEHX50.MJ8AT2hGK_w8gCugoYpw2
+ QioCNDW9qjMqBSOrs1xewRNlA0Or5f4X23nLy33ZUIU0yOS8aDDmBDupuY70kjCOMpVoQJZ.H.IM
+ U8r4WylB5SJ0n58Bf.08.7JFzh_XcHq9GDw1_qOlgTJMQslmvyI0aqnKI5wUYi8MIHIditcXnnvG
+ Zbdx_lbXdGmmAeO1AKn3trA2IX27CNvyVdYltVGzebIP4VW_Pu3xnSpHerxawQ.HX1P3mtr8guTf
+ Xc7_PJCUAEUj00KI.vYu57TNxNA4ceez.NtDWgV7uiaM3QOqRiUyIM6Z9OuEDptED7fFwDOvN1LY
+ BIGVhbZKUZAPRmaYDZkfbaBTVL9tzpH1Ham22pFZJaoxqqSUcG0DKf6jrX0_yBTiQ9NUd6KKTfpo
+ 8IOnVmIcFtxAE5QCJ_zW8EUv1vwsgQUzbONXdWOQEXeqVtW7qMz1ZcwCsNyvv7mK5SS6ypN2yS7M
+ n58ZRTcXZSRw.FYcx3mStsNNW1QtO10K6tVmtQBRuvIyTv36hKDsJty2wdVbLHobFo6isFFOjZTF
+ ARkQoOcGgUEKD0oIoBkRCj08jhVeKi3zueRuTqWzM6GC.UpFIFJyTmQq2j5mzPqabkeoqS86TIL_
+ nsUXpVHglro4i.YC51_4E4dJzzC.ndQdtkvNe1fsOrUasVVw-
 X-Sonic-MF: <namiltd@yahoo.com>
-X-Sonic-ID: 9cb40500-acf6-40cd-a4ce-38a5ae5375c4
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic303.consmr.mail.ne1.yahoo.com with HTTP; Sat, 12 Dec 2026 11:32:07 +0000
+X-Sonic-ID: 7a8278cf-4433-44c2-b536-7cde0b09bf57
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic306.consmr.mail.ne1.yahoo.com with HTTP; Sat, 12 Dec 2026 11:32:13 +0000
 Received: by hermes--production-ir2-7c4859dc89-2h64k (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 828ca167accd5094d1994ddb61982ebd;
-          Sat, 12 Dec 2026 11:32:03 +0000 (UTC)
-Message-ID: <1369279f-9ff5-4ada-ba7d-5abdcd08cf3b@yahoo.com>
-Date: Sat, 12 Dec 2026 12:32:00 +0100
+          Sat, 12 Dec 2026 11:32:09 +0000 (UTC)
+Message-ID: <8137f0a8-1a36-4d20-b5aa-64c9d8551150@yahoo.com>
+Date: Sat, 12 Dec 2026 12:32:07 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,8 +99,8 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: [PATCH net-next v23 08/15] net: dsa: realtek: rtl8365mb: refactor
- PVID handling
+Subject: [PATCH net-next v23 09/15] net: dsa: realtek: rtl8365mb: use raw VID
+ for PVID on family D
 To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
  davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
  linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
@@ -116,250 +116,507 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
 
-The PVID helpers (rtl8365mb_vlan_port_get_pvid(),
-rtl8365mb_vlan_pvid_port_set() and rtl8365mb_vlan_pvid_port_clear())
-work on a VLAN MC table index, which only family C has. Family D stores
-a raw VID in a per-port register, so it needs its own implementation, and
-also needs its PVID registers cleared at setup.
+Family D has no working VLAN member config (MC) table. Its PVID is a raw
+12-bit VID in a per-port register at 0x0700 + port, whereas family C
+stores a 5-bit MC table index, two ports per register, at
+0x0700 + (port >> 1).
 
-Move the helpers behind struct rtl8365mb_family_info, as already done
-for the VLAN 4k accessors: the existing code becomes the family C
-implementation (rtl8365mb_c_vlan_port_get_pvid() and the like), and
-the three functions above only call it through the vlan_port_get_pvid,
-vlan_pvid_port_set and vlan_pvid_port_clear pointers in the family
-info. Also add a vlan_port_reset_pvid hook, implemented as a no-op on
-family C (rtl8365mb_c_vlan_port_reset_pvid()) so existing setup
-behavior is preserved. The callers are not changed. The following patch
-adds the family D implementation without any is_d() check in the shared
-code.
+Running the family C code on family D therefore reads an MC table that
+does not exist, and writes an MC index into the VID register of port
+(port >> 1) instead of the one of the port being configured.
 
-No functional change.
+Add the family D implementations of the PVID helpers,
+rtl8365mb_d_vlan_port_get_pvid(), rtl8365mb_d_vlan_port_reset_pvid(),
+rtl8365mb_d_vlan_pvid_port_set() and
+rtl8365mb_d_vlan_pvid_port_clear(), which skip the MC table. They keep the
+family C frame filter handling and rollback on error. The shared code
+reaches them through the vlan_port_get_pvid, vlan_port_reset_pvid,
+vlan_pvid_port_set and vlan_pvid_port_clear pointers in struct
+rtl8365mb_family_info, so it needs no is_d() check.
 
-The family C functions are not static because they are referenced from
-the family C info in rtl8365mb_main.c.
+Because a transport error may be reported after the new PVID has reached
+the chip, also make a best-effort attempt to restore the previous PVID
+when the initial register update reports an error. Report an additional
+error if restoring the PVID or frame filter fails rather than silently
+discarding the rollback result.
 
-Tested-by: Gustavo Foletto Mora <gusfmora@gmail.com>
+Also clear the family D PVID registers when the VLAN support is set up.
+Unlike on family C, where VLANMC index 0 is the neutral PVID, the
+register holds a raw VID, and after a reset it keeps its hardware (or
+EEPROM) default. Without clearing it an unconfigured port could report
+a stale PVID from rtl8365mb_vlan_port_get_pvid(), and
+rtl8365mb_port_vlan_filtering() would accept untagged frames into it.
+rtl8365mb_c_vlan_port_reset_pvid() does nothing on family C.
+
+Successful family C behavior is unchanged.
+
+Nothing points to the new functions until the family D info is added
+together with the chip table entry in the last patch. They are
+non-static and declared in rtl8365mb_vlan.h because struct
+rtl8365mb_family_info in rtl8365mb_main.c references them.
+
+Apply the same best-effort recovery while clearing a PVID: restore the old
+PVID if clearing it reports an error, and restore the previous frame filter
+if programming TAGGED_ONLY reports an error, since either write may already
+have reached the chip.
+
+Remember whether the deleted VLAN was the port PVID. If membership
+deletion fails, use a shared VLAN helper to read the entry back and
+restore the PVID only if the port remains a member. Keep the VLAN 4K
+entry representation private to rtl8365mb_vlan.c and assert that the
+helper is called with vlan_lock held. Do not reconstruct the previous
+VLAN entry from the deletion object's incomplete flags.
+
+Use one family D raw-PVID write helper for setup, normal updates and
+rollback, so every path applies the same register mask. Also report a
+rollback failure if port_vlan_add() cannot restore the previous PVID
+after the VLAN 4K membership write fails.
+
 Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
 ---
- drivers/net/dsa/realtek/rtl8365mb.h      |   8 ++
- drivers/net/dsa/realtek/rtl8365mb_main.c |   4 +
- drivers/net/dsa/realtek/rtl8365mb_vlan.c | 101 +++++++++++++++++++++--
- drivers/net/dsa/realtek/rtl8365mb_vlan.h |   6 ++
- 4 files changed, 111 insertions(+), 8 deletions(-)
+ drivers/net/dsa/realtek/rtl8365mb_main.c |  70 +++++-
+ drivers/net/dsa/realtek/rtl8365mb_vlan.c | 268 ++++++++++++++++++++++-
+ drivers/net/dsa/realtek/rtl8365mb_vlan.h |   9 +
+ 3 files changed, 334 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/net/dsa/realtek/rtl8365mb.h b/drivers/net/dsa/realtek/rtl8365mb.h
-index be0f49e..c59e657 100644
---- a/drivers/net/dsa/realtek/rtl8365mb.h
-+++ b/drivers/net/dsa/realtek/rtl8365mb.h
-@@ -9,6 +9,8 @@ enum rtl8365mb_family {
- 	RTL8365MB_FAMILY_D,
- };
- 
-+struct dsa_switch;
-+struct netlink_ext_ack;
- struct rtl8365mb_jam_tbl_entry;
- struct rtl8365mb_vlan4k;
- 
-@@ -23,6 +25,12 @@ struct rtl8365mb_family_info {
- 			    struct rtl8365mb_vlan4k *vlan4k);
- 	int (*vlan_4k_write)(struct realtek_priv *priv,
- 			     const struct rtl8365mb_vlan4k *vlan4k);
-+	int (*vlan_port_get_pvid)(struct realtek_priv *priv, int port,
-+				  u16 *pvid);
-+	int (*vlan_port_reset_pvid)(struct realtek_priv *priv, int port);
-+	int (*vlan_pvid_port_set)(struct dsa_switch *ds, int port, u16 vid,
-+				  struct netlink_ext_ack *extack);
-+	int (*vlan_pvid_port_clear)(struct dsa_switch *ds, int port, u16 vid);
- };
- 
- const struct rtl8365mb_family_info *
 diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
-index 9a0e6d9..a15aa17 100644
+index a15aa17..f176726 100644
 --- a/drivers/net/dsa/realtek/rtl8365mb_main.c
 +++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
-@@ -768,6 +768,10 @@ static const struct rtl8365mb_family_info rtl8365mb_family_c = {
- 	.ext_config_forcemode = rtl8365mb_c_ext_config_forcemode,
- 	.vlan_4k_read = rtl8365mb_c_vlan_4k_read,
- 	.vlan_4k_write = rtl8365mb_c_vlan_4k_write,
-+	.vlan_port_get_pvid = rtl8365mb_c_vlan_port_get_pvid,
-+	.vlan_port_reset_pvid = rtl8365mb_c_vlan_port_reset_pvid,
-+	.vlan_pvid_port_set = rtl8365mb_c_vlan_pvid_port_set,
-+	.vlan_pvid_port_clear = rtl8365mb_c_vlan_pvid_port_clear,
- };
+@@ -2385,10 +2385,11 @@ static int rtl8365mb_port_vlan_add(struct dsa_switch *ds, int port,
+ 				   const struct switchdev_obj_port_vlan *vlan,
+ 				   struct netlink_ext_ack *extack)
+ {
++	struct realtek_priv *priv = ds->priv;
+ 	bool untagged = !!(vlan->flags & BRIDGE_VLAN_INFO_UNTAGGED);
+ 	bool pvid = !!(vlan->flags & BRIDGE_VLAN_INFO_PVID);
++	int rollback_ret;
+ 	u16 pvid_vid;
+-	struct realtek_priv *priv = ds->priv;
+ 	int ret;
  
- /**
+ 	dev_dbg(priv->dev, "add VLAN %d on port %d, %s, %s\n",
+@@ -2432,12 +2433,18 @@ static int rtl8365mb_port_vlan_add(struct dsa_switch *ds, int port,
+ undo_set_pvid:
+ 	/* undo the pvid definition */
+ 	if (pvid != (pvid_vid == vlan->vid)) {
+-		if (pvid_vid)
+-			(void)rtl8365mb_vlan_pvid_port_set(ds, port, pvid_vid,
+-							   NULL);
+-		else
+-			(void)rtl8365mb_vlan_pvid_port_clear(ds, port,
+-							     vlan->vid);
++		if (pvid_vid) {
++			rollback_ret =
++				rtl8365mb_vlan_pvid_port_set(ds, port, pvid_vid, NULL);
++		} else {
++			rollback_ret =
++				rtl8365mb_vlan_pvid_port_clear(ds, port, vlan->vid);
++		}
++
++		if (rollback_ret)
++			dev_err(priv->dev,
++				"VID %u: failed to restore port PVID: %pe\n",
++				vlan->vid, ERR_PTR(rollback_ret));
+ 	}
+ out_unlock:
+ 	mutex_unlock(&priv->vlan_lock);
+@@ -2450,6 +2457,8 @@ static int rtl8365mb_port_vlan_del(struct dsa_switch *ds, int port,
+ 	bool untagged = !!(vlan->flags & BRIDGE_VLAN_INFO_UNTAGGED);
+ 	bool pvid = !!(vlan->flags & BRIDGE_VLAN_INFO_PVID);
+ 	struct realtek_priv *priv = ds->priv;
++	int rollback_ret;
++	u16 pvid_vid;
+ 	int ret;
+ 
+ 	dev_dbg(priv->dev, "del VLAN %d on port %d, %s, %s\n",
+@@ -2461,15 +2470,41 @@ static int rtl8365mb_port_vlan_del(struct dsa_switch *ds, int port,
+ 		return -EOPNOTSUPP;
+ 
+ 	mutex_lock(&priv->vlan_lock);
+-	ret = rtl8365mb_vlan_pvid_port_clear(ds, port, vlan->vid);
++	ret = rtl8365mb_vlan_port_get_pvid(priv, port, &pvid_vid);
+ 	if (ret)
+ 		goto out_unlock;
+ 
++	if (pvid_vid == vlan->vid) {
++		ret = rtl8365mb_vlan_pvid_port_clear(ds, port, vlan->vid);
++		if (ret)
++			goto out_unlock;
++	}
++
+ 	ret = rtl8365mb_vlan_4k_port_del(ds, port, vlan);
+-	/* There is little incentive to try to undo the removal of PVID (if it
+-	 * was really in use) as an error here might indicate the ASIC stopped
+-	 * to answer.
+-	 */
++	if (ret && pvid_vid == vlan->vid) {
++		bool member;
++
++		/* vlan_4k_port_del() attempts a full-entry rollback. Verify
++		 * membership before restoring the PVID; the deletion flags
++		 * do not describe the previous untag state.
++		 */
++		rollback_ret = rtl8365mb_vlan_4k_port_is_member(priv, port,
++								vlan->vid,
++								&member);
++		if (rollback_ret) {
++			dev_err(priv->dev,
++				"VID %u: failed to verify VLAN membership: %pe\n",
++				vlan->vid, ERR_PTR(rollback_ret));
++		} else if (member) {
++			rollback_ret =
++				rtl8365mb_vlan_pvid_port_set(ds, port, pvid_vid,
++							     NULL);
++			if (rollback_ret)
++				dev_err(priv->dev,
++					"VID %u: failed to restore port PVID: %pe\n",
++					vlan->vid, ERR_PTR(rollback_ret));
++		}
++	}
+ 
+ out_unlock:
+ 	mutex_unlock(&priv->vlan_lock);
+@@ -2484,6 +2519,7 @@ out_unlock:
+  */
+ static int rtl8365mb_vlan_setup(struct dsa_switch *ds)
+ {
++	const struct rtl8365mb_family_info *fi;
+ 	struct realtek_priv *priv = ds->priv;
+ 	struct dsa_port *dp;
+ 	int ret;
+@@ -2497,7 +2533,17 @@ static int rtl8365mb_vlan_setup(struct dsa_switch *ds)
+ 		mutex_unlock(&priv->vlan_lock);
+ 	}
+ 
++	fi = rtl8365mb_get_family_info(priv);
+ 	dsa_switch_for_each_available_port(dp, ds) {
++		/* Put the PVID in its neutral state, if the chip needs it */
++		ret = fi->vlan_port_reset_pvid(priv, dp->index);
++		if (ret) {
++			dev_err(priv->dev,
++				"Failed to reset PVID on port %d\n",
++				dp->index);
++			return ret;
++		}
++
+ 		/* Disable vlan-filtering for all ports */
+ 		ret = rtl8365mb_port_vlan_filtering(ds, dp->index, false, NULL);
+ 		if (ret) {
 diff --git a/drivers/net/dsa/realtek/rtl8365mb_vlan.c b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
-index e2b97f1..9eb58f8 100644
+index 9eb58f8..6f9fe50 100644
 --- a/drivers/net/dsa/realtek/rtl8365mb_vlan.c
 +++ b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
-@@ -925,7 +925,7 @@ static int rtl8365mb_vlan_get_pvid_mc(struct realtek_priv *priv,
- }
- 
- /*
-- * rtl8365mb_vlan_port_get_pvid - Retrieve the port PVID
-+ * rtl8365mb_c_vlan_port_get_pvid - Retrieve the port PVID (family C)
-  * @priv: realtek switch private structure
-  * @port: port index
-  * @pvid: pointer to store the retrieved VLAN ID
-@@ -935,7 +935,8 @@ static int rtl8365mb_vlan_get_pvid_mc(struct realtek_priv *priv,
-  * Context: Can sleep. Takes and releases &priv->map_lock.
-  * Return: 0 on success or a negative error code on failure.
+@@ -44,6 +44,10 @@
+  *
+  * VLANMC index 0 is reserved as a neutral PVID, used for standalone ports.
+  *
++ * Everything above describes chips that have a VLAN membership configuration
++ * table. RTL8365MB_FAMILY_D chips do not have one: their PVID is a raw 12-bit
++ * VID in a per-port register, and no VLANMC entries are allocated.
++ *
   */
--int rtl8365mb_vlan_port_get_pvid(struct realtek_priv *priv, int port, u16 *pvid)
-+int rtl8365mb_c_vlan_port_get_pvid(struct realtek_priv *priv, int port,
-+				   u16 *pvid)
- {
- 	struct rtl8365mb_vlanmc vlanmc;
- 	u8 vlanmc_idx;
-@@ -949,6 +950,43 @@ int rtl8365mb_vlan_port_get_pvid(struct realtek_priv *priv, int port, u16 *pvid)
- 	return 0;
- }
  
-+/*
-+ * rtl8365mb_c_vlan_port_reset_pvid() - Put a port's PVID in its neutral state
-+ * (family C)
+ #include "rtl8365mb_vlan.h"
+@@ -124,6 +128,12 @@
+ #define   RTL8365MB_VLAN_PVID_CTRL_PORT_MCIDX_MASK(_p) \
+ 		(0x1F << RTL8365MB_VLAN_PVID_CTRL_PORT_MCIDX_OFFSET(_p))
+ 
++/* Family D: the PVID is a raw VID, one register per port */
++#define RTL8365MB_D_VLAN_PVID_CTRL_BASE			0x0700
++#define RTL8365MB_D_VLAN_PVID_CTRL_REG(port) \
++	(RTL8365MB_D_VLAN_PVID_CTRL_BASE + (port))
++#define RTL8365MB_D_VLAN_PVID_CTRL_MASK			GENMASK(11, 0)
++
+ /* Frame type filtering registers */
+ #define RTL8365MB_VLAN_ACCEPT_FRAME_TYPE_BASE	0x07aa
+ #define RTL8365MB_VLAN_ACCEPT_FRAME_TYPE_REG(port) \
+@@ -175,7 +185,7 @@ struct rtl8365mb_vlan4k {
+  * This structure is used to get/set entries in the VLAN membership
+  * configuration database. This feature is largely vestigial, but
+  * still needed for at least the following features:
+- *   - PVID configuration
++ *   - PVID configuration (family C only, family D has no VLAN MC table)
+  *   - ACL configuration
+  *   - selection of VLAN by the CPU tag when VSEL=1, although the switch
+  *     can also select VLAN based on the VLAN tag if VSEL=0
+@@ -1289,3 +1299,259 @@ int rtl8365mb_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid)
+ 
+ 	return fi->vlan_pvid_port_clear(ds, port, vid);
+ }
++
++/**
++ * rtl8365mb_vlan_4k_port_is_member() - Check VLAN 4K membership of a port
 + * @priv: realtek_priv pointer
-+ * @port: the port number
++ * @port: port index
++ * @vid: VLAN ID
++ * @member: set to true if @port is a member of @vid
 + *
-+ * Family C is left as it was before family D support: its PVID registers are
-+ * not touched at setup, to preserve existing driver behavior.
-+ *
-+ * Return: 0.
++ * Context: Can sleep. Must be called with &priv->vlan_lock held.
++ * Takes and releases &priv->map_lock.
++ * Return: 0 on success, or a negative error code on failure.
 + */
-+int rtl8365mb_c_vlan_port_reset_pvid(struct realtek_priv *priv, int port)
++int rtl8365mb_vlan_4k_port_is_member(struct realtek_priv *priv, int port,
++				     u16 vid, bool *member)
 +{
++	const struct rtl8365mb_family_info *fi;
++	struct rtl8365mb_vlan4k vlan4k;
++	int ret;
++
++	lockdep_assert_held(&priv->vlan_lock);
++
++	fi = rtl8365mb_get_family_info(priv);
++	ret = fi->vlan_4k_read(priv, vid, &vlan4k);
++	if (ret)
++		return ret;
++
++	*member = !!(vlan4k.member & BIT(port));
++
 +	return 0;
 +}
 +
-+/*
-+ * rtl8365mb_vlan_port_get_pvid() - Retrieve the port PVID
-+ * @priv: realtek switch private structure
++static int
++rtl8365mb_d_vlan_port_write_pvid(struct realtek_priv *priv, int port, u16 vid)
++{
++	return regmap_update_bits(priv->map,
++				  RTL8365MB_D_VLAN_PVID_CTRL_REG(port),
++				  RTL8365MB_D_VLAN_PVID_CTRL_MASK,
++				  vid & RTL8365MB_D_VLAN_PVID_CTRL_MASK);
++}
++
++/**
++ * rtl8365mb_d_vlan_port_reset_pvid() - Put a port's PVID in its neutral state
++ * (family D)
++ * @priv: realtek_priv pointer
++ * @port: the port number
++ *
++ * On family D the PVID is a raw VID in a per-port register whose value after
++ * reset is not defined by the driver (it may come from the hardware default or
++ * from an EEPROM), so clear it to 0.
++ *
++ * Context: Can sleep. Takes and releases &priv->map_lock.
++ * Return: 0 on success, or a negative error code on failure.
++ */
++int rtl8365mb_d_vlan_port_reset_pvid(struct realtek_priv *priv, int port)
++{
++	return rtl8365mb_d_vlan_port_write_pvid(priv, port, 0);
++}
++
++/**
++ * rtl8365mb_d_vlan_port_get_pvid() - Retrieve the port PVID (family D)
++ * @priv: realtek_priv pointer
 + * @port: port index
 + * @pvid: pointer to store the retrieved VLAN ID
 + *
-+ * Returns the port PVID if defined or 0 if not, as implemented by the chip
-+ * family.
++ * Family D has no VLAN MC table: the PVID is read straight from the per-port
++ * register.
 + *
 + * Context: Can sleep. Takes and releases &priv->map_lock.
 + * Return: 0 on success or a negative error code on failure.
 + */
-+int rtl8365mb_vlan_port_get_pvid(struct realtek_priv *priv, int port, u16 *pvid)
++int rtl8365mb_d_vlan_port_get_pvid(struct realtek_priv *priv, int port,
++				   u16 *pvid)
 +{
-+	const struct rtl8365mb_family_info *fi;
++	u32 data;
++	int ret;
 +
-+	fi = rtl8365mb_get_family_info(priv);
++	ret = regmap_read(priv->map, RTL8365MB_D_VLAN_PVID_CTRL_REG(port),
++			  &data);
++	if (ret)
++		return ret;
 +
-+	return fi->vlan_port_get_pvid(priv, port, pvid);
++	*pvid = data & RTL8365MB_D_VLAN_PVID_CTRL_MASK;
++	return 0;
 +}
 +
- /*
-  * rtl8365mb_vlan_port_get_framefilter() - Get the ingress frame filtering mode
-  * for a port
-@@ -1011,8 +1049,8 @@ rtl8365mb_vlan_port_set_framefilter(struct realtek_priv *priv,
- }
- 
- /*
-- * rtl8365mb_vlan_pvid_port_set() - Configure a port's PVID and associated
-- * VLANMC entry
-+ * rtl8365mb_c_vlan_pvid_port_set() - Configure a port's PVID and associated
-+ * VLANMC entry (family C)
-  * @ds: dsa switch instance
-  * @port: port index
-  * @vid: target VID
-@@ -1026,8 +1064,8 @@ rtl8365mb_vlan_port_set_framefilter(struct realtek_priv *priv,
-  * Takes and releases &priv->map_lock.
-  * Return: 0 on success, or a negative error code on failure.
-  */
--int rtl8365mb_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
--				 struct netlink_ext_ack *extack)
-+int rtl8365mb_c_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
-+				   struct netlink_ext_ack *extack)
- {
- 	enum rtl8365mb_frame_ingress accepted_frame, prev_accepted_frame;
- 	struct realtek_priv *priv = ds->priv;
-@@ -1119,7 +1157,32 @@ undo_vlan_mc_port_set:
- }
- 
- /*
-- * rtl8365mb_vlan_pvid_port_clear() - Remove a port's PVID configuration
-+ * rtl8365mb_vlan_pvid_port_set() - Configure a port's PVID
-+ * @ds: dsa switch instance
++/**
++ * rtl8365mb_d_vlan_pvid_port_set() - Configure a port's PVID as a raw VID
++ * written to its dedicated register (family D)
++ * @ds: DSA switch instance
 + * @port: port index
 + * @vid: target VID
 + * @extack: netlink extended ACK for error reporting
 + *
-+ * Configures the PVID as implemented by the chip family.
++ * Reads back the previous PVID and frame filter first so both can be
++ * restored if enabling the new PVID fails partway through, matching the
++ * rollback behavior of the family C implementation.
 + *
 + * Context: Can sleep. Must be called with &priv->vlan_lock held.
 + * Takes and releases &priv->map_lock.
 + * Return: 0 on success, or a negative error code on failure.
 + */
-+int rtl8365mb_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
-+				 struct netlink_ext_ack *extack)
++int rtl8365mb_d_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
++				   struct netlink_ext_ack *extack)
 +{
-+	const struct rtl8365mb_family_info *fi;
++	enum rtl8365mb_frame_ingress prev_accepted_frame;
 +	struct realtek_priv *priv = ds->priv;
++	u32 prev_pvid;
++	int rollback_ret;
++	int ret;
 +
-+	fi = rtl8365mb_get_family_info(priv);
++	lockdep_assert_held(&priv->vlan_lock);
 +
-+	return fi->vlan_pvid_port_set(ds, port, vid, extack);
++	ret = regmap_read(priv->map, RTL8365MB_D_VLAN_PVID_CTRL_REG(port),
++			  &prev_pvid);
++	if (ret) {
++		dev_err(priv->dev, "Failed to read current PVID\n");
++		return ret;
++	}
++	prev_pvid &= RTL8365MB_D_VLAN_PVID_CTRL_MASK;
++
++	ret = rtl8365mb_vlan_port_get_framefilter(priv, port,
++						  &prev_accepted_frame);
++	if (ret) {
++		dev_err(priv->dev, "Failed to get current framefilter\n");
++		return ret;
++	}
++
++	ret = rtl8365mb_d_vlan_port_write_pvid(priv, port, vid);
++	if (ret) {
++		dev_err(priv->dev, "Failed to set port PVID\n");
++		/* The write may have reached the chip before the transport
++		 * reported an error. Restore the previous value as a best-effort
++		 * operation.
++		 */
++		rollback_ret =
++			rtl8365mb_d_vlan_port_write_pvid(priv, port, prev_pvid);
++		if (rollback_ret)
++			dev_err(priv->dev,
++				"Failed to restore port PVID after write error: %pe\n",
++				ERR_PTR(rollback_ret));
++		return ret;
++	}
++
++	/* Changing accept frame is what enables PVID (if not enabled before) */
++	ret = rtl8365mb_vlan_port_set_framefilter(priv, port,
++						  RTL8365MB_FRAME_TYPE_ANY_FRAME);
++	if (ret) {
++		dev_err(priv->dev, "Failed to set port frame filter\n");
++		goto undo_pvid_write;
++	}
++
++	return 0;
++
++undo_pvid_write:
++	rollback_ret = rtl8365mb_d_vlan_port_write_pvid(priv, port, prev_pvid);
++	if (rollback_ret)
++		dev_err(priv->dev, "Failed to restore port PVID: %pe\n",
++			ERR_PTR(rollback_ret));
++
++	rollback_ret = rtl8365mb_vlan_port_set_framefilter(priv, port,
++							   prev_accepted_frame);
++	if (rollback_ret)
++		dev_err(priv->dev, "Failed to restore port frame filter: %pe\n",
++			ERR_PTR(rollback_ret));
++	return ret;
 +}
 +
-+/*
-+ * rtl8365mb_c_vlan_pvid_port_clear() - Remove a port's PVID configuration
-+ * (family C)
-  * @ds: dsa switch instance
-  * @port: port index
-  * @vid:  VLAN VID for PVID
-@@ -1131,7 +1194,7 @@ undo_vlan_mc_port_set:
-  * Takes and releases &priv->map_lock.
-  * Return: 0 on success, or a negative error code on failure.
-  */
--int rtl8365mb_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid)
-+int rtl8365mb_c_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid)
- {
- 	enum rtl8365mb_frame_ingress accepted_frame, prev_accepted_frame;
- 	struct realtek_priv *priv = ds->priv;
-@@ -1204,3 +1267,25 @@ undo_set_framefilter:
- 
- 	return ret;
- }
-+
-+/*
-+ * rtl8365mb_vlan_pvid_port_clear() - Remove a port's PVID configuration
-+ * @ds: dsa switch instance
++/**
++ * rtl8365mb_d_vlan_pvid_port_clear() - Remove a port's raw-VID PVID
++ * configuration (family D)
++ * @ds: DSA switch instance
 + * @port: port index
-+ * @vid:  VLAN VID for PVID
++ * @vid: VLAN VID for PVID
 + *
-+ * Removes the PVID as implemented by the chip family.
++ * Reads back the previous PVID and frame filter first so both can be restored
++ * if clearing the PVID fails partway through.
 + *
 + * Context: Can sleep. Must be called with &priv->vlan_lock held.
 + * Takes and releases &priv->map_lock.
 + * Return: 0 on success, or a negative error code on failure.
 + */
-+int rtl8365mb_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid)
++int rtl8365mb_d_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid)
 +{
-+	const struct rtl8365mb_family_info *fi;
++	enum rtl8365mb_frame_ingress prev_accepted_frame =
++		RTL8365MB_FRAME_TYPE_ANY_FRAME;
 +	struct realtek_priv *priv = ds->priv;
++	bool filtering;
++	u32 cur_pvid;
++	int rollback_ret;
++	int ret;
 +
-+	fi = rtl8365mb_get_family_info(priv);
++	lockdep_assert_held(&priv->vlan_lock);
 +
-+	return fi->vlan_pvid_port_clear(ds, port, vid);
++	ret = regmap_read(priv->map, RTL8365MB_D_VLAN_PVID_CTRL_REG(port),
++			  &cur_pvid);
++	if (ret) {
++		dev_err(priv->dev, "Failed to read current PVID\n");
++		return ret;
++	}
++	cur_pvid &= RTL8365MB_D_VLAN_PVID_CTRL_MASK;
++
++	/* Port is not using this VID as PVID. Nothing to remove. */
++	if (cur_pvid != vid)
++		return 0;
++
++	filtering = dsa_port_is_vlan_filtering(dsa_to_port(ds, port));
++
++	/* Changing accept frame is what really removes PVID. But only do
++	 * that if VLAN filtering is enabled.
++	 */
++	if (filtering) {
++		ret = rtl8365mb_vlan_port_get_framefilter(priv, port,
++							  &prev_accepted_frame);
++		if (ret) {
++			dev_err(priv->dev,
++				"Failed to get current framefilter\n");
++			return ret;
++		}
++
++		ret = rtl8365mb_vlan_port_set_framefilter(priv, port,
++							  RTL8365MB_FRAME_TYPE_TAGGED_ONLY);
++		if (ret) {
++			dev_err(priv->dev, "Failed to set port frame filter\n");
++			goto undo_set_framefilter;
++		}
++	}
++
++	ret = rtl8365mb_d_vlan_port_write_pvid(priv, port, 0);
++	if (ret) {
++		dev_err(priv->dev, "Failed to set port PVID to 0\n");
++		/* The write may have reached the chip before the transport
++		 * reported an error. Restore the previous value as a best-effort
++		 * operation.
++		 */
++		rollback_ret =
++			rtl8365mb_d_vlan_port_write_pvid(priv, port, cur_pvid);
++		if (rollback_ret)
++			dev_err(priv->dev,
++				"Failed to restore port PVID after clear error: %pe\n",
++				ERR_PTR(rollback_ret));
++		goto undo_set_framefilter;
++	}
++
++	return 0;
++
++undo_set_framefilter:
++	if (filtering) {
++		rollback_ret = rtl8365mb_vlan_port_set_framefilter(priv, port,
++								   prev_accepted_frame);
++		if (rollback_ret)
++			dev_err(priv->dev,
++				"Failed to restore port frame filter: %pe\n",
++				ERR_PTR(rollback_ret));
++	}
++	return ret;
 +}
 diff --git a/drivers/net/dsa/realtek/rtl8365mb_vlan.h b/drivers/net/dsa/realtek/rtl8365mb_vlan.h
-index 625d4c1..62ee59c 100644
+index 62ee59c..a5d4906 100644
 --- a/drivers/net/dsa/realtek/rtl8365mb_vlan.h
 +++ b/drivers/net/dsa/realtek/rtl8365mb_vlan.h
-@@ -28,6 +28,12 @@ int rtl8365mb_d_vlan_4k_read(struct realtek_priv *priv, u16 vid,
- 			     struct rtl8365mb_vlan4k *vlan4k);
- int rtl8365mb_d_vlan_4k_write(struct realtek_priv *priv,
- 			      const struct rtl8365mb_vlan4k *vlan4k);
-+int rtl8365mb_c_vlan_port_get_pvid(struct realtek_priv *priv, int port,
+@@ -34,6 +34,15 @@ int rtl8365mb_c_vlan_port_reset_pvid(struct realtek_priv *priv, int port);
+ int rtl8365mb_c_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
+ 				   struct netlink_ext_ack *extack);
+ int rtl8365mb_c_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid);
++int rtl8365mb_d_vlan_port_get_pvid(struct realtek_priv *priv, int port,
 +				   u16 *pvid);
-+int rtl8365mb_c_vlan_port_reset_pvid(struct realtek_priv *priv, int port);
-+int rtl8365mb_c_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
++int rtl8365mb_d_vlan_port_reset_pvid(struct realtek_priv *priv, int port);
++int rtl8365mb_d_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
 +				   struct netlink_ext_ack *extack);
-+int rtl8365mb_c_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid);
++int rtl8365mb_d_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid);
++
++int rtl8365mb_vlan_4k_port_is_member(struct realtek_priv *priv, int port,
++				     u16 vid, bool *member);
  
  int rtl8365mb_vlan_port_get_pvid(struct realtek_priv *priv, int port,
  				 u16 *pvid);
