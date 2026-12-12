@@ -1,85 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797051339;
-	b=tYa0wanLzo7UalQMzDTYG6+oPXijrzYOVLDGsyPrNb2PpQfcgLG7cv1J0OiEwS7tXiqg
-	 qUcAkHuATlYFDf4rkxbpgfDk/5aHHrjN8mH+a6Z/XotIsJrhrjXpQZ2cgK43tggb66DBz
-	 iwWd+1AETlecTIrZNCZJaVw0lCGhRqbyQFyUGQokXaOpLMggGx7IzKAPsphMiSDz5FKye
-	 aQrNBZYF2n125PYPdwyCYwDsLxLqm3PLVcyGUoy5Ow4ZAfsr0qZWzOMkinpgeRa7QtgDr
-	 5W3uzV41cYw2NKq3yjjdSqyQngYtwbnqiC1Enf2kMHAmT4MDb0lzWH//VQTxqq6t7eA==
+	t=1797051346;
+	b=TTUKBvc1obi8SsHWh2JdBPIh+Q1On9kvMywnNBCQqtZafjVGupkQspISyBlQB+jrZ6eU
+	 5+KwtsqvCT/eBScsUG0eX2+YppHd9bxX+E3lHHquGU06ya9v/X7xSt17Ul6zpA8RPGNmk
+	 yqt+X/icIeYisuEVL9J0J0Tu6QZN4MMFXabMYJI8WsJIZ0nGTAs/S/aBiusaB75V2g2NP
+	 Sdp8Y11LcXZX/3El6z1WVj7EGHcu5SoUwEu9LjPkfMFoUFIjlclBNTWoxvTJKUP2248ZE
+	 187NpvRYJhPMgPtHbIO+OWbG/+PicHNEreDOfjz3v7O4JjQ2gvfYbbWqAB6gvUcKzOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797051339;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797051346;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NCPosVRSpyVFeRVqf/huSspmexjMKOGt5E2kzEfEPrA=;
-	b=tnv7PMm4QskuDIUVfdR8Y4r/AEawFBg7TXGgEEu4qsKG9JcCPnXvRb7sviczOmdJWJuo
-	 JrIFHAwVdO9BwVd0Xg15RmzwbH6CB0Tjp/MmK7GsTUEOrKgGyjXv5M5YnT1k9ZixanCsq
-	 6ALLFJKWC6iiJynv7d8ck/kua23bP8yjCKNAOAaw0cVh4PQV1fw428v/sdZvGmFVj5yaZ
-	 VbCAQrhzd3uhKUlhZuidlBmGw4Q6jooEVpDIt9W21UHDa/oke+FhC5JwOwPsGw3koPewH
-	 GyC0x3+LWiCxU0wBCPn7jv2P/2O4lbZyftT6h8iJ93tW1ej3p9C72vKJMGV2n34PjKA==
+	bh=IarYw9WhX6r2vhjBLm3Y2xWJ/ipNh2O7mc50mujokwo=;
+	b=iIgzoCcgyA7N8M0wWbdx9pnfzScVUwA6nVMAwe0s/5jiMKR+KqbA0KVNwjdqWAdoJdfy
+	 n7R3cqqkdmVUFQyaPJ/SorT2z3TrdaOcjhsiYXEF6D2KTMlGRIgU/Dgg+RmUDnKeRYewf
+	 mrjTU/YjpbEH3Iw8TcD0B4snJUPj0pmUESHekmsYnjMbSNLIVhHMVjrWGUWyuK9CjFSQw
+	 2MiqPpgO2K3+xPVd+/1xhtehpK0CutyTUEv5yqoGzd/sX2MuoxruawzZMKitmAgADjhxK
+	 kbTJLFZQElwgtDJUDzqrvBJYHpGOhJY02Sp3rl9lpXOzLD/DGna+EfPkFTPXTYPJD8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aP2LTyMq;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rsnsZ+NG;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E7DB606A338
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 04:55:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E7DB606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA89B606A6B8
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 04:55:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA89B606A6B8
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aP2LTyMq
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f0481b35c9so9083345ad.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:55:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rsnsZ+NG
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f066274caeso10843805ad.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:55:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797051338; x=1797656138; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797051345; x=1797656145; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NCPosVRSpyVFeRVqf/huSspmexjMKOGt5E2kzEfEPrA=;
-        b=aP2LTyMq9ohIgeqiZ6xTr3g56blmAXNGdFQk6B3FIahEy8enTXphJjHV7LudztRikt
-         oNaddU66NsTp1T0ravRoGhA/yzXF1VkWmL2mIot83ONmULbFdnIlZCfN/hm6ww++WJs8
-         tO/pGOYLBTM4ptSEWyfiDZxxynbknTVze8HPq9337h0OhhbtoKqNPra+21qY75VTUV6M
-         CeyyEckFHvYCTLI5QzswdDZ+sv7/O3k93NrmfbMzkU+yXgvS4MyqB6I3Uil0VXXZht5P
-         MkGmEGY0ekA56HDO165wDRLm+Hw8sU8ZZ5OzAtphD/MgiU7aMDW14zFYsnnGqpvQRVUL
-         FZ6A==
+        bh=IarYw9WhX6r2vhjBLm3Y2xWJ/ipNh2O7mc50mujokwo=;
+        b=rsnsZ+NGroLlP3AQ3dBjDgxuVqm9foaXU3ulRY28Gkik2M30tr8vC8v4auZqZDTx4f
+         R5RhxNgTTqe01poovW2cauk0GxwxgAJa+/Ym7zp0ppQr9yrXfR/GWE9XOozrDrWzqeug
+         O6sATXwCA9vAlWCjAecKIUj2ohd/R6RoPXlejmNelD3LBCPRyL906mO0B+aBdmlU/uh3
+         Ybe3LYvq4wWuAuE7z1zu6WDtMhXEBF9Fvwh1MphIr9rIz47Oq1Xgj3MNRTFXeRccn6cn
+         7HUKLfi2Wz0PlKIjQX0pESAMCO6FGnD2lZjVvXB4zkCuPTpJeSV2OMXDe1OxJDB9FM6R
+         YH1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797051338; x=1797656138;
+        d=1e100.net; s=20260707; t=1797051345; x=1797656145;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NCPosVRSpyVFeRVqf/huSspmexjMKOGt5E2kzEfEPrA=;
-        b=YJOhcbrgcO6p8Wj6npxt+YdtqJqYsaPgOw6extrQ/bHT2zQ6PoEFGisA/ikzS/ShxV
-         LcdYNML1FetqdRoR7osDQpVP32vx2NQMR9qufH0lUeCT3hgJZOcwodUMdQKOjt53QWoy
-         n6sbsSwo+s+4XEazzmbQvicA0Xjb8bTI1vBJGt37D9pLa2FrPofyQIC88iAxtnsPEriY
-         6ztuMdHbXo7Stznz6Gtv56N6tQmFeHJIYODLdpJCUdONljqtDzm/N6EDzKUBbF4Q486Y
-         ANFSouvGNZYGjrPDc0KUA0b4i6QrCxc7jeUpkQi/tZiR2bIXY5cC1FMZQeUVAPgSSV6m
-         1yqA==
-X-Forwarded-Encrypted: i=1; AL+hErEJ5CXKIl5qwhDGoGYm26nVztlkUOkIjur2n+ivzarL3EObRF0oVmAfAsHCJEPPYM5AgA8X45we4q1B+yo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHalFkFKRSd9kSjai3PDHNwxz5fpksfDYAgTi6hGhAR6OeRIKLs
-	iupqbvd8SyrGZXpUEaKQbej7gJ8oVz1gQ6/W1DlztTxotoYs07VG2kmduO4Yew==
-X-Gm-Gg: AZFdTZfNAfQtdpHm0oHJH8QC8HoXmQPtDgN5F+ENkM3Fng/OAi5clb2JSSJU7Vixhcf
-	xxn/dAPY5dvIwWr0G29aXY7L/Vt8bgji44Ju2GpLuClQgxx7brrU3dxu8cy4MZaLBp9ZwLN9byi
-	vBYanCF4rMzv/rCZgvjqtQvIqI1pipFtvgcx8myQxPu10SZoKH+D5gfNx909j3jDfV7aUvhadCf
-	BsUvl6aaMcoP1LE+XnrnC5S0//Z0AY+89fWNGSSSFlGDOeE+sKUplBf3dukJ9CNZdcQDe+WdrkG
-	rpO2fT81wiiBmdeO8vJ5Tg7r+/ORpu+e8CWIlGAGIZBqK87ARZ8EiNtu5rl7anm/2/tXlFL9b8D
-	5clDT2XGMnQhP9N5bpbgwNWSc/Ov7DUhGn7EkvMyfHIjVLb6Ck2qXwpATEYVVueQNZX9e8UrOUg
-	eVcxRMps5xCq3tK5M2018J2xC6XXNoYU5jY4locDPxfYvTTwcy698T9ZL9ngXp3EAifGpfc3Lx+
-	tUC96idQ/c+Iu7nBJGaY+81LjIaJ68/vhmv15X44b6svZTCYTdaQE6s9LPJlsyNJCYSu+TJcBMj
-	VEqVvr64eFnYm8Q+R4jxnO30Fnh9oJ5T8zO76zB80WI8syBuBUuiAeV75B4TpMLnW8lTlRQfmUt
-	T9vdjvl7vPMULyUqqoz4/5tKoyeYuR2NxiqnJJD2LBgm22kWGCawsb42xQqeFuHeHeK7X71RNys
-	08p0QTvCp5QJltM27ldw7qhL1hwfyTJVb5oNqT5qF2o6PObWAkmDMqeu1SVwg=
-X-Received: by 2002:a17:902:dac4:b0:2e9:7dda:bfce with SMTP id d9443c01a7336-2f49f59736dmr5718155ad.74.1797051338421;
-        Fri, 11 Dec 2026 20:55:38 -0800 (PST)
+        bh=IarYw9WhX6r2vhjBLm3Y2xWJ/ipNh2O7mc50mujokwo=;
+        b=Gxm+P7nKrh5HbXOaTdcdDHU250N9Hdcaty7vxlKFJ0eqFjBSU89uWexowOtDJozoEa
+         P7O0new4qJoIZyJ9lGIeNe4EH2bHUe9XTAx+Jvk4Vfl8RPCk84yN0nFaMtzTlqlFSIvY
+         ySamITXASwvDNqOH4alRMDAsJTMgRBeWMcCnjEDGZ50ip67zVtUeu2bXEOo1hRIWTzrt
+         LhJuRt6DosYIb2AeGbLte4rMbchsxD7Lu6o3BUPMjVmJzm2PzZvZgEcfZIGfNiecDrkg
+         PXovg3cwlWFcibNK8l23f05wzVAjE6hJk9kPMhke7/smcGYeMdCv5qVMD1pwkrttj+em
+         xdiw==
+X-Forwarded-Encrypted: i=1; AL+hErEzqPwIA/y3mX23fXaLqPytxJtiU4EdHPenmRrWT5z7dIuVRJ+u/z5AAm0gqo4wGYXmPJqaWap7HMedtl0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+U56Jbk+6N0buMKGx6yQTjzmaiDO8mXiG8oalQkZLTJvHnV2IG
+	MEosj/3KaokQ3yQw6Aiudowr1ve2AzsuU9gFKDTgSFvTsde9F/T8XEUu
+X-Gm-Gg: AZFdTZcmZRQdrXLh7ct38HS41SXC0iHR8VzkXb/2jZ/MRnvcU3yh65htsPgSOmwPXMg
+	iKADmIkg38Ql6HHaZqCeWAi5gwOxWoWbrHfU6RbcraSsWeO45ISeEUgrLxun70LptwfxPGZAMyu
+	FNs471X5Azv5H47vox3849jGWgzhRG9Q6dcTbkbEDFTRk7tr4RaW1YvbvHCY4Wp7zkkIPYOsxd/
+	3YMLm3anjrNZBerm5Xkwsn/adSpRl1ROHzaa6Rm9UpgzVbWHgpg6xTYp19VwmxxM1nR/p4P6bUC
+	kUJZPmd8hY4a/jzk9oOGhoug9xKjD7xmCY2+VKrrDpT6l0pBIJws5e26fdA5vCTaTJ7lG5ewjvM
+	QlPPZhAA5RRDHYPBk96zHLT/wogIQSQVcUg6WeZ+4aN1Cf2PsNyBPvgMJlYJP+y0z0Qh1a/QrPd
+	zYL3/Wg64xJWmJddPkVenzq2dQb+r8SFEasCYyS8gw057L045WalJrf0NNHEeWxguyBhGdf9acY
+	RVXKa9x1cvWD0WUPxZ4muBM2PudNTzcazakgTQ+4j7ZS1xqSrU8Mtn3h0yJp9/lFpBhnLOi7oEQ
+	YSAppVreE2zdt9UXYf4yt/BkLDlY0H8XoUE66qCA2SsLF0bn80drZ9f789D0fPDFvGCU/UJiuwc
+	00q6XYWIac0tRGK0Jln4OqiClCrdcXO+leucC2FjFZcOMPmEn0k2OmMIZ+RDoAwWtpsDr13JNJB
+	2RsMDdbmbuLm/6/yEFxZTsjNZY8ueKWV8ZEduG3fZG3TvkriYmvdB5IbSOIa230nsCmqpV/IPPJ
+	76sh13T
+X-Received: by 2002:a17:902:cf42:b0:2f3:c6cb:2484 with SMTP id d9443c01a7336-2f4a92cf77fmr67465ad.27.1797051345166;
+        Fri, 11 Dec 2026 20:55:45 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a364dsm31399105ad.49.2026.12.11.20.55.37
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a364dsm31399105ad.49.2026.12.11.20.55.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 20:55:37 -0800 (PST)
+        Fri, 11 Dec 2026 20:55:44 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>,
 	Lorenzo Bianconi <lorenzo@kernel.org>,
@@ -94,9 +95,9 @@ Cc: Shayne Chen <shayne.chen@mediatek.com>,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org
-Subject: [PATCH mt76-fixes v3 02/10] wifi: mt76: don't let frames with a bad FCS update station state
-Date: Fri, 11 Dec 2026 20:55:19 -0800
-Message-ID: <20261212045527.1437149-3-rosenp@gmail.com>
+Subject: [PATCH mt76-fixes v3 07/10] wifi: mt76: mt76x2u: don't calibrate the channel being scanned
+Date: Fri, 11 Dec 2026 20:55:24 -0800
+Message-ID: <20261212045527.1437149-8-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261212045527.1437149-1-rosenp@gmail.com>
 References: <20261212045527.1437149-1-rosenp@gmail.com>
@@ -111,53 +112,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Frames with a bad FCS are only received while a monitor interface asks
-for them (FIF_FCSFAIL), and mt76_rx_poll_complete() passes them to
-mt76_check_sta() like any other frame. Even when the driver doesn't
-assign them to a station, mt76_check_sta() looks up the transmitter of
-a PS-Poll by its address, so a corrupted frame that looks like a PS-Poll
-from an associated station updates its RSSI and inactivity counter, and
-in AP mode makes mac80211 release a buffered frame to it. Frames whose
-corrupted receiver address matches the device's also count as BSS
-airtime.
+mt76x2u_phy_set_channel() clears channel_cal_done and skips the channel
+calibration while scanning. The calibration work runs every second
+regardless, finds channel_cal_done clear and calibrates the scan
+channel: it stops the MAC with mt76x2u_mac_stop() and runs the MCU
+calibrations, about 1.15 s on an MT7612U, on a channel that the scan
+leaves again shortly after. A single-channel off-channel scan took 2.8 s
+instead of 1.5 s because of it. mt76x2u_set_channel() used to cancel the
+work on every channel change, until commit f4fdd7716290 ("wifi: mt76:
+partially move channel change code to core") moved the channel change
+to the core.
 
-None of the contents of such a frame can be trusted. Return early from
-mt76_check_sta() for them.
+Cancel the calibration work when a scan starts, waiting for a run that
+has already started, and skip it while scanning, without queueing it
+again: mt76x2u_phy_set_channel() queues it on every channel change.
+mt76x02_sw_scan_complete() queues it to run at once when the scan is
+done, which does nothing while the work is still pending, so a pending
+run left over from before the scan would also have delayed the
+calibration of the operating channel by up to a second.
 
-Tested with an MT7612U (mt76x2u) AP, a BCM4331 station and a monitor
-interface on the AP that asks for frames with a bad FCS, under iperf3
-for 30 s each way. Before, all of the 24227 bad-FCS frames went through
-the BSS airtime accounting, 2 through the PS-Poll station lookup, and
-1431 of 14936 received A-MPDUs were not charged to the station, because
-a subframe with a bad FCS came first. After, none of the 23177 bad-FCS
-frames got past the new check, every A-MPDU was charged to the station,
-and the monitor interface still received all of them.
+With this, a single-channel off-channel scan takes 0.77 s, and the
+calibration work runs right after mt76x02_sw_scan_complete() (traced on
+an MT7612U).
 
-Fixes: d71ef28636e4 ("mt76: implement AP_LINK_PS")
+Fixes: f4fdd7716290 ("wifi: mt76: partially move channel change code to core")
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- drivers/net/wireless/mediatek/mt76/mac80211.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .../wireless/mediatek/mt76/mt76x2/usb_main.c   | 18 +++++++++++++++++-
+ .../wireless/mediatek/mt76/mt76x2/usb_phy.c    | 10 ++++++++++
+ 2 files changed, 27 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mac80211.c b/drivers/net/wireless/mediatek/mt76/mac80211.c
-index 92e29c089b99..e7c82cb12b5f 100644
---- a/drivers/net/wireless/mediatek/mt76/mac80211.c
-+++ b/drivers/net/wireless/mediatek/mt76/mac80211.c
-@@ -1485,6 +1485,14 @@ mt76_check_sta(struct mt76_dev *dev, struct sk_buff *skb)
- 	int signal;
- 	bool ps;
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76x2/usb_main.c b/drivers/net/wireless/mediatek/mt76/mt76x2/usb_main.c
+index 57550ab3b7da..cb5653021972 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76x2/usb_main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt76x2/usb_main.c
+@@ -89,6 +89,22 @@ mt76x2u_config(struct ieee80211_hw *hw, int radio_idx, u32 changed)
+ 	return err;
+ }
  
-+	/*
-+	 * Frames with a bad FCS are only received for monitor interfaces,
-+	 * and none of their addresses can be trusted: don't let them
-+	 * update the state of a station or the BSS airtime.
++static void
++mt76x2u_sw_scan(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
++		const u8 *mac)
++{
++	struct mt76x02_dev *dev = hw->priv;
++
++	mt76_sw_scan(hw, vif, mac);
++
++	/* Calibration stops the MAC for over a second, so it must not run
++	 * on the channels being scanned. Wait for a run that has already
++	 * started, and drop a pending one: mt76x02_sw_scan_complete()
++	 * queues it again, and that is a no-op while it is still pending.
 +	 */
-+	if (status->flag & RX_FLAG_FAILED_FCS_CRC)
++	cancel_delayed_work_sync(&dev->cal_work);
++}
++
+ const struct ieee80211_ops mt76x2u_ops = {
+ 	.add_chanctx = ieee80211_emulate_add_chanctx,
+ 	.remove_chanctx = ieee80211_emulate_remove_chanctx,
+@@ -108,7 +124,7 @@ const struct ieee80211_ops mt76x2u_ops = {
+ 	.bss_info_changed = mt76x02_bss_info_changed,
+ 	.configure_filter = mt76x02_configure_filter,
+ 	.conf_tx = mt76x02_conf_tx,
+-	.sw_scan_start = mt76_sw_scan,
++	.sw_scan_start = mt76x2u_sw_scan,
+ 	.sw_scan_complete = mt76x02_sw_scan_complete,
+ 	.sta_rate_tbl_update = mt76x02_sta_rate_tbl_update,
+ 	.get_txpower = mt76_get_txpower,
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76x2/usb_phy.c b/drivers/net/wireless/mediatek/mt76/mt76x2/usb_phy.c
+index b63dd7f3ee80..6a70f7575172 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76x2/usb_phy.c
++++ b/drivers/net/wireless/mediatek/mt76/mt76x2/usb_phy.c
+@@ -45,6 +45,16 @@ void mt76x2u_phy_calibrate(struct work_struct *work)
+ 
+ 	dev = container_of(work, struct mt76x02_dev, cal_work.work);
+ 
++	/* Don't calibrate the channel being scanned: it is left again
++	 * shortly, and the calibration stops the MAC for over a second.
++	 * Don't queue the work again either, or the immediate run that
++	 * mt76x02_sw_scan_complete() queues would wait for it.
++	 * mt76x2u_sw_scan() cancels the work when a scan starts, but
++	 * mt76x2u_phy_set_channel() queues it again for every channel.
++	 */
++	if (test_bit(MT76_SCANNING, &dev->mphy.state))
 +		return;
 +
- 	hw = mt76_phy_hw(dev, status->phy_idx);
- 	if (ieee80211_is_pspoll(hdr->frame_control) && !wcid &&
- 	    !(status->flag & RX_FLAG_8023)) {
+ 	mutex_lock(&dev->mt76.mutex);
+ 
+ 	mt76x2u_phy_channel_calibrate(dev, false);
 -- 
 2.56.1
 
