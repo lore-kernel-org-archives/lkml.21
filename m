@@ -1,95 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797066865;
-	b=OCobMbFHUspfdwmCdHPRR3ip3FC0CNSMxSUng9t/0GDmrb6DD/8qTm6lKpqZssG90Teh
-	 e2c9K/pwNGZMJfDwKKxtHztKo9ofV/VRYYL7cB4W+ICrQQHuewOZTHzanTBKriHvoaRlZ
-	 8XQh4n0O9DFmubLuQ3y9shPMc7WzNTYubtjP8VUh3GWvZ8SwXrmytqfvlJnzJbZcce8hl
-	 qZ88QFQQJmD4ypJb+ruLh2xjckg1+MeCb0fxBIIH88ZGiNS3h1d/Pn/pVGi+eY75fz2Ck
-	 Ree86bGxmo4mfrEFiYsJGQ/v5FBaj5obHaXyaDNR0MgJ3eAGIS3Q+qgzB9M6venq27g==
+	t=1797066993;
+	b=yavg7MJ8eUMPEf/Z+BycMH0P30r+zLNe80r69dohkaulKTTTVXjT8yf4+f6axaVxxS8V
+	 IStSaRMFI9rOIEeIAXrUn8H8MJ4UrXL+ObZletfVgUY/woGKFLbBLX35qpsFceGD4kwOp
+	 QKBsVNcqJzZrXwZpwQ2XI/TH2CDNK+jXumaG93lhnVX+Xn+my0OaezfRWeOMqDefXA5hR
+	 M0zmm9ZrxIS0aiifJ0fxNsb1ih5+sH2NkIDz1ZasnQerTP87GmYBMfHAiX5m6YV5tx058
+	 rPfGf/ra4tUAsJNwdTrnzMz49/VCdQujtyjC5xB63JI+wEw1xxN9IlyoELolJcbC2cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797066865;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797066993;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=wUlYs2i9/ZzN8cIdgPgKWXAFqCm7WM8YWyoZDCW4AFE=;
-	b=SuF3ltjJHFHybUA5PM8MUvc3sPun7caMytfS2Q9FEIR33q280Am62mv4Cecrik/XNABE
-	 7QaXN7LDDCNPuTU1rzWRsa2uLlO7lKF76eSiTP8Yl2n6MVJ5sfEZlZQl/ZICnU9xWGvR3
-	 OBXlwuWqwIljHVyMwGIMyZevYh2UOGynbGpUJ8FJL3bj322GvucezWRPGhJqkTGSPAfqj
-	 87p3Shhg/xvJaM3/Afz6aEfnefvNxBKdlRO59V/ycHWquqdOE/C5dbbbPFyQWYY+XXFoy
-	 KYT8hRiduWkJ33f7tbKGdpSHnKQf7MhAQlRjcp6jRABg9uLCIg8GINvLgA8Ma8xdrAA==
+	bh=qjTd8QLKJvmZLfTLj+p7pWXgdZ8m49gmLSWjanSngqg=;
+	b=zUo41zAPJGiSrWPmaaMICbhp60T3IBMzHn+oq3z0RjUZThojfIJRuGXWgLR9GMIi43mc
+	 Fnhg4uKmsAkpvI/0ZUnL2HO6wNV9DTe4G6eJJ7ZHJeqD+nlciN1mU5+/BTrcdHlRRULtF
+	 s7pmlRUml3WvMpth3v0xxis0rW0jUfNkwHmvCUIP5pm4ITMbISt86S6tf8eq0uA5x/dGJ
+	 rvteBgjSRDFXjtw5agzVf6xXR72h3TcGF5HvyNUucPwqmGICqewYil0f2isSvDMyk1oeg
+	 BOBcTLW0Toc6jgcHcRC84sRDCtl8Bh0pX+nGby5/AkcTsSl2RmLlUSPL6M0mTY2ZbVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yk3TW5mU;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LEAVw12w;
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37C04606A327
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:14:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37C04606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0038F606A32D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:16:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0038F606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yk3TW5mU
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-491846221ffso1050980f8f.3
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 01:14:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LEAVw12w
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-93f20b304c0so145622685a.3
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 01:16:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797066862; x=1797671662; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797066992; x=1797671792; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wUlYs2i9/ZzN8cIdgPgKWXAFqCm7WM8YWyoZDCW4AFE=;
-        b=Yk3TW5mUN7CenQNy0CyRd790xZSpGIosdHULTvuLxgUe1V04VRN17rxB3g4xhRFAFL
-         9SnGciJepwXI//Fc+AtaMhQG/gtnh8J+p1DtvpsYbS5MtdzQqlyB1F+eRcO6qL/eAvm4
-         NiIsN0Lty2OFKOHNo7WYkG46tgv1qexOLjSyog5UT0WUcn0vOPAnKQk6tdoxHrnNPMKZ
-         fmuULPg6DjssKLOrTLRJy2oMkRm3SR9spzXE2Wd4/bJJGCHaH1DeTEn9lHuWSYxKR869
-         S3cxPf+xORi5ewtL+Avpc/qBg1R8H7G5obQ9HzlWSnxYo2OTWlWGTmnAk39TyaSm6Lff
-         x4MA==
+        bh=qjTd8QLKJvmZLfTLj+p7pWXgdZ8m49gmLSWjanSngqg=;
+        b=LEAVw12wPOS86TF2cAneWm5aliF8MjUoqlglH2EGzBzwt9GixhWjnOYDQdSnpM60e0
+         yLdhrADFQ1sVMWrvljSAibtt2oimV/attvV8ydjbKqg4gARCw5C0FAVfeaUUGyVrvYAY
+         UeGzGSKwDR2Qcjl2/x1i02z5Fd5K/xvp5RFAxbg9iPAnbpXs42kp7KDwSkY3f0wv9mc8
+         IgOQ6F4r/9gXVpw0sND032BloIAFwQ+/iOr33e5ttUOMT2tyAnHXADzo/MNpkhQ9kBQP
+         6YqBMWAmDA89z+dCzszBrximHGbN4JwXRCZ9xymDz0yO+uqIurfwLBb0IA5CczLSW2Aj
+         9sNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797066862; x=1797671662;
+        d=1e100.net; s=20260707; t=1797066992; x=1797671792;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wUlYs2i9/ZzN8cIdgPgKWXAFqCm7WM8YWyoZDCW4AFE=;
-        b=N7/zdL05txGD3g0Ynw7vb0MvyB/F1E5Vqtpfz7WAGHAAQxzTtSIYII/HfH3TRliTo1
-         6zzq1onWW7yCMH/3eu7RxYD9y2TyPIeyQNRzcyvwhbld51H2xLERjM4+lNY9SKzIf1je
-         CktgQC7xqdfKbTDmhRwhhaS9iO6MXy8gXdJWyZ9kWIwNrrBuYjN3RKMrT94bkZwKbNN5
-         slDE/zFk5QmNOvLiri0pH0zzFoixxRF2YRQ3bzr02SQiXjzxzkh7J2+dlXwxQ0JlSdPy
-         BcMsHl7ojP8MixhQ5cOtwf3Fu/FKg0qOyWxiTIOzSo2iQEdqPmPNisxzSuGo807r6fBo
-         BZsQ==
-X-Forwarded-Encrypted: i=1; AL+hErEdYXfPnGbvy4K4zfDCa9Xjgy03GzB7JM0oHawEp2rF6ncd+rR+kIUWd1yjsqtxIt/9FGu2Dqf5V4CDzrk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFhucxOTlIDIVMgEMidaVpnP7gSBr30tZWqY4E1QPQtskP2XLR6
-	jASDHZrBZCfArx+n2Yoktz7O/dTqUvmYuodZITZMzB4u9Y/AF+zhDRyS
-X-Gm-Gg: AZFdTZe5FPHfA5Gski8szNjxaxoVkgoMOzuy1fSKmMZUta5dLiBlj74lQoLpXO+jHcm
-	27uSkNcpLvYwcWpSjnB097hbD1chLtZWowVuJvODuCTVkzOvHQRkBGrQrXhnZlLm2iAjcfNAzGo
-	fzSz5jbvWiRoFbMMVfYiwZj7S7xv8olzi6Kn3m0x8UCsKEgGMiPuz+7o9KtzSxZ6kzBASQiey+6
-	BSFE1PxinWp1m3gxjJGv/0g5LlwDjsrih3ySdxdxB8IACEe3iW1uiinJAHUeYPzN/Z2UbcO1Wd8
-	eHLFa7NDh4Ybkt0x2UI6RXALoFRa6IsDBTAYVyZ4NK6DZxATzS0HFYkJ1YYVCY+enEvRuyQAU03
-	1QOB60jOSootkwdreAhK/uMDlHEoN79P7LKDoS8KfTLA6/bYURw2zxWVraq5W23G7xMqqQu/U9h
-	d4kLHrV5mBb4v8zl6wQpvY8Q/2zSiwEI1VSk6wI0Qgzgt9vkaiq6d3FLwxjsUskHjpzplBXuZom
-	+8jc/i3w7/S9r4cDqjnsh9Vz8TEkr6tR15AK9AoOov6bUWsBcGeJOBKNlD/jRFb5h3arBZTm8vQ
-	BV/ULnP1HtFdUeOiu8cuoR1lPvo9JmGJK0VAd/VaySiFTENvtYczft1VhSyCltR5oku1akx/4lx
-	EeK5STBA7Ik3+ZbmuHHy5S90N1Kage41+ru9HldiRaA8=
-X-Received: by 2002:a05:6000:2997:20b0:487:27f9:840 with SMTP id ffacd0b85a97d-4e4e7333534mr1500062f8f.53.1797066862367;
-        Sat, 12 Dec 2026 01:14:22 -0800 (PST)
-Received: from hermes-agent.lan (233.red-83-61-65.dynamicip.rima-tde.net. [83.61.65.233])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e33c7c4198sm10550341f8f.0.2026.12.12.01.14.21
+        bh=qjTd8QLKJvmZLfTLj+p7pWXgdZ8m49gmLSWjanSngqg=;
+        b=jggKsNa11ERCM/YexNyZ5JqxlsLSJiNbUX0rLnyHmW/MSzmBrdHvM68KlQBTDJihoj
+         4yokWERiqv6/qFFc6Y2yAhnEO71v5HaNHCSviST+D/DwZFMzRAbClIjpe+rYtAQvRmr9
+         Kpuco6ck6XfJTuPjMmIN6KhUwgv1aLXh6Wnj7aQ6wSTskwfv6tcKWIVoqSqn8nT8NYtw
+         WeqJoOXD6cgRq9sYS758hh4WUYDMm/eBIck2WFokiSGR4LbvIEhI2k7QIbwiJG2V2rGY
+         UKjq12zBKEeaZubZ5ubYdwWn3dNN9sYLP0bJywsNyFSc3RGCf5cNJ1zEYlhSXOv+B62N
+         WBpw==
+X-Forwarded-Encrypted: i=1; AL+hErHmlgBfFSN25GjpMQd1HTrmZTvxdB2vfa/5nO5mtqTd3TboUlYjiRDSRyD+NJtMIi5VZWV+wheVzuKXnW8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+8CclNwiuPPfHe67tUxrSLyzUDXbq0yfEqRzc+FncLNy8nnZG
+	TrQf3wEl+mP+55Aj+xBotzqL+9LWIh/V7RJEMxkGa3dBn7VaymxUszg4x/lH3Rzx0+c=
+X-Gm-Gg: AZFdTZdaS2MkwI0V48pn9ioe6qKZ1/bxRtuQ/yNq9wCq9jDhz7sgAnntKWhx73W1J4E
+	FG39Pe0e32jA4qMPfj0uFpk8NuznNQ8dzuqwD5VH145AYl7qmOvAfnHsAgTpHLk2koYGz9omGN3
+	b2fhdtXx1Leiaw+VWx8ZVuTYlGeO55XEJmGo5NZTLZzJU7YWAW2sPW7W3l4bzbfvaW6Y4OWkjyz
+	pT3wj31nVth1KTNugqLO3nlQrY8qRsHNo1RU6OHa7hUUezF1pwp6MyextRUBZw2PxEX9fdIwTwb
+	kn0jOla9T7QUQQXfLmUMQGU6jqG+31ewyOvfpBtu7OUKDWHtCxyz8D3vxMy+aJJJVaGXGrZlwGA
+	gjrbwuW4J+CnWpynRwKI+xPaO0k+brc1U0LbgFHbB97uSBLuQI/ZDH/IN9U9+H7zXH8Hu0ycgnL
+	9wq2K4U0so7Mr3Duc4t5Mtby++A1ZQerYIQZ5ZfyqyuUrNHYG5JQE027Y795IDhE1Wl+nFaYEmQ
+	6yLsdqtlbuKWiHuVF0l+n+58Chp9qpZD3NA0LEWcaQHqk6gHNYfYtygsg3Z56jXVDuYVUiSkS2q
+	uhrm1A2MckalqeV7HJ9qW9EGkUflAmQPSK15P82Oqtto9Tsu3/WU2cu6Rie9Hl4XzFvR3DDBjzB
+	f/VxTCa22cIY=
+X-Received: by 2002:a05:6214:258c:b0:921:6ddf:1019 with SMTP id 6a1803df08f44-923f5e734c9mr22524456d6.49.1797066991959;
+        Sat, 12 Dec 2026 01:16:31 -0800 (PST)
+Received: from mango-teamkim.. ([129.170.41.73])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3f11cc0sm41236436d6.39.2026.12.12.01.16.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 01:14:22 -0800 (PST)
-From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
+        Sat, 12 Dec 2026 01:16:31 -0800 (PST)
+From: pip-izony <eeodqql09@gmail.com>
 To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
+Cc: Andrei Kuchynski <akuchynski@chromium.org>,
+	Benson Leung <bleung@chromium.org>,
+	Jameson Thies <jthies@google.com>,
+	"Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>,
+	Johan Hovold <johan@kernel.org>,
+	Hsin-Te Yuan <yuanhsinte@chromium.org>,
+	Jacob Riff <jacob@riff.dk>,
+	Prashant Malani <pmalani@chromium.org>,
+	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
+	Kyungtae Kim <Kyungtae.Kim@dartmouth.edu>,
+	Seungjin Bae <eeodqql09@gmail.com>,
 	linux-usb@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
-Subject: [PATCH] usb: typec: mux: ps883x: Clear the connection status after power-up
-Date: Sat, 12 Dec 2026 09:14:05 +0000
-Message-ID: <20261212091405.4182165-1-ramonjesusmiranda@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] usb: typec: ucsi: Use the Swap to DFP/UFP bits for the data role capability
+Date: Sat, 12 Dec 2026 04:14:25 -0500
+Message-ID: <20261212091424.300357-2-eeodqql09@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -102,72 +109,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+From: Seungjin Bae <eeodqql09@gmail.com>
 
-Since the retimer is powered off while nothing is connected, it gets its
-final configuration right after power-up. On a Surface Pro 11, a USB 3
-device plugged in with the reversed orientation is then not detected at
-all. The normal orientation works.
+ucsi_register_port() derives the data role capability of a connector only
+from the Operation Mode field of GET_CONNECTOR_CAPABILITY. It reports
+TYPEC_PORT_DRD only when the DRP bit is set, and reports TYPEC_PORT_DFP or
+TYPEC_PORT_UFP for an Rp only or Rd only connector.
 
-Write a disconnected state and wait 10 ms before the real configuration.
+However, the data role swap capability does not depend on the DRP mode.
+UCSI 3.2 Table 6-17 says the Swap to DFP and Swap to UFP bits are "valid
+only when the operation mode is DRP or Rp only or Rd only", while the Swap
+to SRC and Swap to SNK bits are "valid only when the operation mode is
+DRP". USB PD 3.1 Version 1.7 Section 6.3.9 also says that "DFPs and UFPs
+May have the capability to perform a Data Role Swap", and that the Rp/Rd
+resistors do not change during the swap.
 
-sweatshopking reported the problem on the same machine and proposed a
-similar fix.
+As a result, an Rp only connector that reports Swap to UFP, or an Rd only
+connector that reports Swap to DFP, is registered with a fixed data role.
+data_role_store() in the typec class then returns -EOPNOTSUPP before
+calling ucsi_dr_swap(), because cap->data is not TYPEC_PORT_DRD.
 
-Written with the help of an AI coding assistant (Claude).
+Report TYPEC_PORT_DRD for an Rp only connector that reports Swap to UFP,
+and for an Rd only connector that reports Swap to DFP. These bits are only
+defined since UCSI 1.1, so check the UCSI version before reading them.
+The power role capability is not changed.
 
-Link: https://github.com/dwhinham/archiso-aarch64-sp11/issues/42
-Fixes: b38fa168a848 ("usb: typec: mux: ps883x: Power the retimer off when not in use")
-Signed-off-by: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+Fixes: ceeb162500c3 ("usb: typec: Separate the definitions for data and power roles")
+Assisted-by: LLM
+Signed-off-by: Seungjin Bae <eeodqql09@gmail.com>
 ---
+ v1 -> v2:
+ - Use the UCSI_CONCAP_SWAP_TO_{DFP,UFP}_V1_1 field names, which
+   fixes the build error reported by the kernel test robot.
+ - Read the Swap to DFP/UFP bits only when ucsi->version >= UCSI_VERSION_1_1,
+   to avoid the warning on UCSI 1.0 controllers.
+ - Change the Fixes tag to the commit that introduced the cap->data logic.
 
-Notes:
-    Tested on a Surface Pro 11 (X1E80100), 7.3.8 based kernel, USB 3 SSD
-    at 10 Gbps, with the delay as a module parameter:
-    - reversed, port 1: 0/3 without the change; 5/5 with 100 ms, 1/1 with
-      10 ms, 1/1 with 1 ms
-    - reversed, port 0: 0/1 without, 1/1 with
-    - normal orientation: works with and without
-    Port 0 in the normal orientation fails with and without it (-71 on
-    address), a separate problem. Not tested on a kernel before b38fa168a848.
+ I found this by static analysis and have not observed it on hardware.
+ Section 6.5.9 of UCSI 3.2 says "If the operation mode is DRP, bit 2 will
+ denote whether connector will accept any data role swaps that may be
+ initiated by the port partner", which conflicts with Table 6-17. I have
+ reported this to the USB-IF.
 
- drivers/usb/typec/mux/ps883x.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/usb/typec/ucsi/ucsi.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/usb/typec/mux/ps883x.c b/drivers/usb/typec/mux/ps883x.c
-index 66072a08d3bd..088d0b5f371c 100644
---- a/drivers/usb/typec/mux/ps883x.c
-+++ b/drivers/usb/typec/mux/ps883x.c
-@@ -178,6 +178,7 @@ static int ps883x_configure(struct ps883x_retimer *retimer, int cfg0,
- 			    int cfg1, int cfg2, bool reset)
- {
- 	struct device *dev = &retimer->client->dev;
-+	unsigned int reg;
- 	int ret;
+diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+index 9e453d216c16..464c4dba2303 100644
+--- a/drivers/usb/typec/ucsi/ucsi.c
++++ b/drivers/usb/typec/ucsi/ucsi.c
+@@ -1861,12 +1861,19 @@ static int ucsi_register_port(struct ucsi *ucsi, struct ucsi_connector *con)
+ 	if (ret < 0)
+ 		goto out_unlock;
  
- 	if (reset) {
-@@ -195,6 +196,21 @@ static int ps883x_configure(struct ps883x_retimer *retimer, int cfg0,
- 		msleep(60);
+-	if (UCSI_CONCAP(con, OPMODE_DRP))
++	if (UCSI_CONCAP(con, OPMODE_DRP)) {
+ 		cap->data = TYPEC_PORT_DRD;
+-	else if (UCSI_CONCAP(con, OPMODE_DFP))
++	} else if (UCSI_CONCAP(con, OPMODE_DFP)) {
+ 		cap->data = TYPEC_PORT_DFP;
+-	else if (UCSI_CONCAP(con, OPMODE_UFP))
++		if (ucsi->version >= UCSI_VERSION_1_1 &&
++		    UCSI_CONCAP(con, SWAP_TO_UFP_V1_1))
++			cap->data = TYPEC_PORT_DRD;
++	} else if (UCSI_CONCAP(con, OPMODE_UFP)) {
+ 		cap->data = TYPEC_PORT_UFP;
++		if (ucsi->version >= UCSI_VERSION_1_1 &&
++		    UCSI_CONCAP(con, SWAP_TO_DFP_V1_1))
++			cap->data = TYPEC_PORT_DRD;
++	}
  
- 		retimer->in_reset = false;
-+
-+		/*
-+		 * Start from a disconnected state. Without it, a USB 3
-+		 * device plugged in with the reversed orientation is not
-+		 * detected.
-+		 */
-+		for (reg = REG_USB_PORT_CONN_STATUS_0; reg <= REG_USB_PORT_CONN_STATUS_2; reg++) {
-+			ret = regmap_write(retimer->regmap, reg, 0);
-+			if (ret) {
-+				dev_err(dev, "failed to clear conn_status_%u: %d\n", reg, ret);
-+				return ret;
-+			}
-+		}
-+
-+		fsleep(10000);
- 	}
- 
- 	ret = regmap_write(retimer->regmap, REG_USB_PORT_CONN_STATUS_0, cfg0);
+ 	if (UCSI_CONCAP(con, PROVIDER) && UCSI_CONCAP(con, CONSUMER))
+ 		cap->type = TYPEC_PORT_DRP;
 -- 
 2.43.0
 
