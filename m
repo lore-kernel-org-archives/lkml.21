@@ -1,52 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797091950;
-	b=3SKqUCpVgmjQ6W+PqqEW8HlZCgb3JljqrE2hw7SKPAZdpG53y88sfdcjhrrceYUHjlT0
-	 syH8Ojqw9ZGQ0pO7tzvIwaLeG4Qs7tsrPGihJM2DLHynZrmZ/JMaZzDwow+Ybka0CahIe
-	 8ax/js/3FCq3BX5DdviggE8Kh/Lj1BcwpGcMNLcnIEqQtn6iFbO+v/LXTjGxzkyqQ0xAX
-	 Ua76ujP4aEa6YnmFL92mv/BehQzdR/XlR5QG+9UV5kizELnIfbCNmnbgO6BNg1eBq7TAo
-	 b/0vTEwW6yl1wlaisp/5dY1YXzEwmFCFbKWrsnO+HgcXd+ZLACJCm1q7uh6UiAA9kqg==
+	t=1797092456;
+	b=sroY7Rg0NDfmiK6A7YG5Cd4xI92/rUlDHnKwbVvUByAdCoJkKyrenSoXLydbdkS8xxmp
+	 yRrvMxRIfe3nXmlYmJOYdIdG+zvDqIP0/I7NCxsFoH68SHuoCShAvp0wa4mzeG7YdZBSh
+	 9rjaaudo7PMgV/wG+B9pG/MuO5+HQeCN019r2hIFsH0FucKx6/13mk6hj9gIVEOevQjKx
+	 YycHgAG+t7y3X1yg3eFPD6LezzNI8hCo0Q5ASMoprSy1cI/VGLQ2ZBQtRG6LsVxmQBUO8
+	 2kYR85fJ0UVQRL2RsGkUhxrPPq5ahDZOx+uMIxibhWBgOzJw+/EISNOq6WyesInVLow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797091950;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=GNlhQJkH9DDbwBGmDnWyMGZOpaTmkTq8CG3zE/ftpP0=;
-	b=fIf1UGHDeSn6yJkVmiooGrNzynwfD/9t4WInfUkGlJ7mFoulXBPyUDhwMt+s2Q/woPwB
-	 XWgw/DRwjwklxpctuQeXslMRCySh8s9meBb8pirTwAPETVFRE32v1xvoG9UOSbFzkIxcl
-	 WtvXVV8e/yq1/rDxTUTlOi0lRshFFWUx5RjBXc2qdDL9xf2pREEUp+8QjFic9+S01XWZy
-	 6sA2sQ1kdBDZdZPR4zQvsQv9Euj3z29zt8ZeoWFudQznPcOTr8vBymlsOq48+zB0/spyP
-	 VDS6ItnvQIs2d8C42VEtP3bOVfp/gK7Y/vGo3tbQVjT4ULaUaK+FZlpL1rWTvQ13yuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797092456;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=uYg4dKsTvHZjpm/jSrlWP49GrSCzlwB1PD+MDZOgQW0=;
+	b=x6KHcaTiuQSfJQjpxoJ8btjQmckz1wSsRatqPloMZbzdsM1S9aB4LrJToMqhP39Y5cSv
+	 jZOKAcpJ4Oj/MU3UFxvBxSCxOSxD7NcVS3vPFFyCxpsYK0Y885LhKCxwHECmp8cPU3AWD
+	 J6b8hT7jpwl/KkJRGWQRnKiQ7UXG4OfO3qCwBXH7S8SF3m5PzJ/VAGaeM8XKDD3eALN28
+	 6wyRlWeN0qonrqEADe/qIkPSehbNKWJsOce02ahc7hKtWX5E4JWdPxc+zcLn9hn0joYFe
+	 w0ziADLAvqMqflr/urmDYmrsJ5zPIj34ZCTgARUWhNhfsGvFGgE5WAFBaeOOS/6Hltw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CBREvoMq;
-	arc=none smtp.remote-ip=95.215.58.155
-Received: from mta1.migadu.com (out-155.mta1.migadu.com [95.215.58.155])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6py7RgB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F22BC606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 16:12:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F22BC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8AE9606A31D;
+	Sat, 12 Dec 2026 16:20:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CBREvoMq
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=JiQ2YwZQz6ON0sbGtbQhCGRO5G/DWXECrVuubC0Lcfg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797091947; v=1; x=1797696747;
- b=CBREvoMqXctGDEKD7YC6bwy3NewL/9zZ0jNEK6fUNRH2O/5fNV0BP/ehdial8gNSUuk+Mv79
- 0QIyIOq0777gu6yIss+qqBBqTlG9WsrT6G+8c0xm1/vuwhXCxG6Dj9YLfyFDnBTbuZxUbdpZDDZ
- 8vcmZkJnX84b914/pIFFnzww=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d0234226b9e69320;
-	Sat, 12 Dec 2026 16:12:26 +0000
-X-Mizu-Trace-ID: d0234226b9e69320
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6py7RgB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D5F01F00936;
+	Sat, 12 Dec 2026 16:20:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797092455;
+	bh=uYg4dKsTvHZjpm/jSrlWP49GrSCzlwB1PD+MDZOgQW0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Z6py7RgBITTIELeZF5Q1RCPNt/yn4AoCIAKjUuzPEIlISpEFGWnV0BloBdkNqXyNg
+	 MQpHkVGTcv2Cp1Z2kNiZ04jkLzwqv7ZalqXxJrZv4xT2FJxhFlRFG+a7TpL3VoZkaK
+	 6v5TypuFCl3QeCqCqXh8V2ADBr0bsnMFDjD4dkSflCYMc4bJgrvp14D2cGG3MaQNaZ
+	 CeEhv3kWRVkkCIvyZVkkMoamhl06H5ZK3hIKY9cN4fR/MH8CuNCLWcSy+sC+82MO4w
+	 HrZ1ybDM7htHrzPRVHYQavZsLSXEivKcuG6+nAbXL9OsIB5hiszIVf3jjDpZ1yPXT0
+	 k5UlZ4SUlGx9w==
+Subject:
+ Re: [PATCH net] net: ethernet: sunplus: set mac->comm before register_netdev
+From: netdev-bot+sashiko@kernel.org
+To: yuanfuxie@stu.pku.edu.cn
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, andrew+netdev@lunn.ch,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Sat, 12 Dec 2026 16:20:54 +0000
+Message-ID: <179709245477.3148.6764702257175766674@kernel.org>
+In-Reply-To: <B4F737B7-AFFE-40F4-BA72-A5A85D40C8D7@stu.pku.edu.cn>
+References: <B4F737B7-AFFE-40F4-BA72-A5A85D40C8D7@stu.pku.edu.cn>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,202 +63,222 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 2/2] iio: imu: Add driver for QST QMI8658C
-From: Siratul Islam <siratul.islam@linux.dev>
-To: NanamiKite <nanami@yosoro.hk>
-Cc: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261212-qmi8658-v2-v2-2-05e7dc8d1a7d@yosoro.hk>
-References: <20261212-qmi8658-v2-v2-0-05e7dc8d1a7d@yosoro.hk>
- <20261212-qmi8658-v2-v2-2-05e7dc8d1a7d@yosoro.hk>
-Date: Sat, 12 Dec 2026 22:12:04 +0600
-Message-Id: <179709192435.8936.17878739446845630260.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1797091939; l=5568;
- i=siratul.islam@linux.dev; h=from:subject:message-id;
- bh=JiQ2YwZQz6ON0sbGtbQhCGRO5G/DWXECrVuubC0Lcfg=;
- b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+/WbDJbmZCHSQKMbMrWYNr61BdGVW
- 3NQdfyhdtvQb5IAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QOeajfsaQW/g3T6/BJeG0e6SXhjq6iI2JMQQMrT6R0ZHMG2JOqVt47q5mEb+15gUxc5I0GHDku7
- duZ0Vj81iXQM=
-X-Developer-Key: i=siratul.islam@linux.dev; a=openssh;
- fpr=SHA256:4URYBhQs9vb0OrhRK81uLHzlUhHomCc1AVj7iJwN1OE
 
-> Add an I2C IIO driver for the QST QMI8658C 6-axis IMU [1], supporting
-> 3-axis accelerometer, 3-axis gyroscope, and die temperature reads along
-> with scale, shared 6DOF ODR configuration, and mount-matrix.
-> 
-> None of the existing drivers under drivers/iio/imu/ or the QST
-> magnetometer drivers (qmc5883l, qmc6308) match this hardware: the
-> QMI8658C uses the QST/FIS2108 register map (WHO_AM_I 0x05 at 0x00,
-> CTRL1..CTRL9 at 0x02..0x0a, contiguous 16-bit output registers at
-> 0x33..0x40, soft reset 0xb0 to 0x60, and coupled 6DOF/accel-only ODR
-> encodings).
-> 
-> This initial submission covers I2C direct-mode reads with both sensors
-> enabled while bound; hardware FIFO buffering and runtime PM are left for
-> follow-up patches.
-I thikng the reasoning for a new driver in the cover letter should be
-enough.
-> 
-> Link: https://www.qstcorp.com/upload/pdf/202210/13-52-27%20QMI8658C%20Datasheet%20Rev%20A%20%281%29.pdf # [1] datasheet
-> Signed-off-by: NanamiKite <nanami@yosoro.hk>
->
-...
-> +#define QMI8658_WHO_AM_I_VAL		0x05
-> +#define QMI8658_RESET_CMD		0xb0
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
+
+Critical: 0 · High: 1 · Medium: 1 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix is incomplete.
+- [Medium] net: sunplus: register_netdev() precedes comm->ndev[], MAC,
+  and RX mode setup
+- [Low] The commit message credits the patch with removing an error-path
+  bug that never existed.
+
+--
+
+net: ethernet: sunplus: set mac->comm before register_netdev
+
+This patch moves register_netdev() out of spl2sw_init_netdev() and into
+the per-port loop of spl2sw_probe(). The call now happens after mac->comm
+and the other per-port fields are stored, so that ndo_open can no longer
+run with mac->comm still NULL. comm->ndev[i] is now assigned only after
+registration succeeds.
+
+> Move the register_netdev() call out of spl2sw_init_netdev() into
+> spl2sw_probe(), after mac->comm and the other mac fields are stored, so
+> that an open() after registration always finds the per-port data in
+> place.  The port enters comm->ndev[] only after it is registered, so a
+> register_netdev() failure unwinds through out_unregister_dev with
+> comm->ndev[i] unset for this port: the loop skips it, and the old code's
+> unregister_netdev() on a device that was never registered goes away with
+> it.
+
+[Severity: Low]
+Is the last part of this paragraph accurate? In the old code, a
+register_netdev() failure inside spl2sw_init_netdev() returned before the
+caller stored the device:
+
+spl2sw_init_netdev() {
+	...
+	ret = register_netdev(ndev);
+	if (ret) {
+		...
+		*r_ndev = NULL;
+		return ret;
+	}
+	...
+}
+
+spl2sw_probe() {
+	...
+	ret = spl2sw_init_netdev(pdev, mac_addr, &ndev);
+	if (ret)
+		goto out_unregister_dev;
+
+	ndev->irq = irq;
+	comm->ndev[i] = ndev;
+	...
+}
+
+So comm->ndev[i] was never set for a port whose registration failed, and
+the out_unregister_dev loop already skipped that port. The old code does
+not seem to have ever called unregister_netdev() on an unregistered
+device.
+
+Could this sentence be dropped or corrected, so it doesn't read as a
+second fix carried by this stable-tagged commit?
+
+> diff --git a/drivers/net/ethernet/sunplus/spl2sw_driver.c b/drivers/net/ethernet/sunplus/spl2sw_driver.c
+> index 9ccaf928ed660..b820cc9e53a63 100644
+> --- a/drivers/net/ethernet/sunplus/spl2sw_driver.c
+> +++ b/drivers/net/ethernet/sunplus/spl2sw_driver.c
+
+[ ... ]
+
+> @@ -463,6 +452,14 @@ static int spl2sw_probe(struct platform_device *pdev)
+>  		mac->to_vlan = 0x1 << i;	/* vlan group: i     */
+>  		mac->vlan_id = i;		/* vlan group: i     */
+>  
+> +		ret = register_netdev(ndev);
+> +		if (ret) {
+> +			dev_err(&pdev->dev, "Failed to register net device \"%s\"!\n",
+> +				ndev->name);
+> +			goto out_unregister_dev;
+> +		}
+> +		comm->ndev[i] = ndev;
 > +
-> +#define QMI8658_RESET_DELAY_MS		20
-Why define this as MS but the following as US?
-> +#define QMI8658_READY_POLL_US		(10 * USEC_PER_MSEC)
-> +#define QMI8658_READY_TIMEOUT_US	(500 * USEC_PER_MSEC)
-> +
-> +#define QMI8658_TEMP_SENSITIVITY	256
-> +#define QMI8658_ODR_6DOF_MIN_REG	8
-> +
-> +#define QMI8658_DEFAULT_ACCEL_FS_IDX	0 /* +/-2 g */
-> +#define QMI8658_DEFAULT_GYRO_FS_IDX	4 /* +/-256 dps */
-> +#define QMI8658_DEFAULT_ODR_IDX		3 /* 224.2 Hz */
-> +
-...
-> +
-> +static const struct regmap_range qmi8658_volatile_ranges[] = {
-> +	regmap_reg_range(QMI8658_REG_WHO_AM_I, QMI8658_REG_REVISION_ID),
-You sure these are volatile?
-> +	regmap_reg_range(QMI8658_REG_CTRL9, QMI8658_REG_CTRL9),
-> +	regmap_reg_range(QMI8658_REG_STATUSINT, QMI8658_REG_GZ_H),
-> +	regmap_reg_range(QMI8658_REG_RESET, QMI8658_REG_RESET),
-This too?
-> +};
-> +
-> +static const struct regmap_access_table qmi8658_volatile_table = {
-> +	.yes_ranges = qmi8658_volatile_ranges,
-> +	.n_yes_ranges = ARRAY_SIZE(qmi8658_volatile_ranges),
-> +};
-> +
-...
-> +
-> +static int qmi8658_set_samp_freq(struct qmi8658_data *data, int val, int val2)
-> +{
-> +	unsigned int odr_field;
-> +	u8 ctrl[2];
-> +	int idx, ret;
-Reverse xmas tree. Or if you like the "int ret" to be the last, declare
-it separately.
-> +
-> +	idx = qmi8658_find_table_idx(qmi8658_samp_freqs,
-> +				     ARRAY_SIZE(qmi8658_samp_freqs),
-> +				     val, val2);
-> +	if (idx < 0)
-> +		return idx;
-> +
-> +	odr_field = QMI8658_ODR_6DOF_MIN_REG - idx;
-> +
-> +	guard(mutex)(&data->lock);
-> +
-> +	ctrl[0] = FIELD_PREP(QMI8658_CTRL2_ACCEL_FS_MASK, data->accel_fs_idx) |
-> +		  FIELD_PREP(QMI8658_CTRL2_ACCEL_ODR_MASK, odr_field);
-> +	ctrl[1] = FIELD_PREP(QMI8658_CTRL3_GYRO_FS_MASK, data->gyro_fs_idx) |
-> +		  FIELD_PREP(QMI8658_CTRL3_GYRO_ODR_MASK, odr_field);
-> +
-> +	ret = regmap_bulk_write(data->regmap, QMI8658_REG_CTRL2,
-> +				ctrl, ARRAY_SIZE(ctrl));
-> +	if (ret)
-> +		return ret;
-> +
-> +	data->odr_idx = idx;
-> +
-> +	return 0;
-> +}
-> +
-...
-> +
-> +static const struct iio_info qmi8658_info = {
-> +	.read_raw = qmi8658_read_raw,
-> +	.write_raw = qmi8658_write_raw,
-> +	.write_raw_get_fmt = qmi8658_write_raw_get_fmt,
-> +	.read_avail = qmi8658_read_avail,
-> +};
-> +
-> +static void qmi8658_power_down(void *ctx)
-> +{
-> +	struct qmi8658_data *data = ctx;
-> +	struct regmap *map = data->regmap;
-> +
-> +	regmap_write(map, QMI8658_REG_CTRL7, 0);
-Could this "0" be more readable as a define or with a comment?
-> +	regmap_write(map, QMI8658_REG_CTRL1, QMI8658_CTRL1_SENSOR_DISABLE);
-> +}
-> +
-> +
-...
-> +	/* Soft reset: ~200 us startup (Section 3.3.1) + max 15 ms init (Table 7, Section 7.4) */
-> +	fsleep(QMI8658_RESET_DELAY_MS * USEC_PER_MSEC);
-You can do this multiplication at the definition instead of callsite.
-> +
-> +	ret = regcache_drop_region(map, QMI8658_REG_CTRL1, QMI8658_REG_CTRL8);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Enable auto-increment and clear default big-endian bit */
-> +	ret = regmap_write(map, QMI8658_REG_CTRL1, QMI8658_CTRL1_ADDR_AI);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "Failed to configure CTRL1\n");
-> +
-...
-> +	ret = devm_regulator_get_enable(dev, "vdd");
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "Failed to enable vdd regulator\n");
-> +
-> +	/* POR: ~200 us startup (Section 3.3.1) + max 15 ms init (Table 7, Section 7.4) */
-> +	fsleep(QMI8658_RESET_DELAY_MS * USEC_PER_MSEC);
-Ditto
-> +
-> +	ret = qmi8658_chip_init(data);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = devm_add_action_or_reset(dev, qmi8658_power_down, data);
-> +	if (ret)
-> +		return ret;
-> +
-> +	indio_dev->name = "qmi8658c";
-> +	indio_dev->info = &qmi8658_info;
-> +	indio_dev->modes = INDIO_DIRECT_MODE;
-> +	indio_dev->channels = qmi8658_channels;
-> +	indio_dev->num_channels = ARRAY_SIZE(qmi8658_channels);
-> +
-> +	return devm_iio_device_register(dev, indio_dev);
-> +}
-> +
-> +static const struct of_device_id qmi8658_of_match[] = {
-> +	{ .compatible = "qstcorp,qmi8658c" },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(of, qmi8658_of_match);
-> +
-> +static const struct i2c_device_id qmi8658_id[] = {
-> +	{ .name = "qmi8658c" },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(i2c, qmi8658_id);
-> +
-> +static struct i2c_driver qmi8658_driver = {
-> +	.driver = {
-> +		.name = "qmi8658",
-The part you are adding support for is "QMI8658C". So it should say that
-here as well as in the filename.
+
+[Severity: Medium]
+Moving comm->ndev[i] = ndev after register_netdev() opens a new
+window. In it the netdev is registered and mac->comm is valid, but
+the port is not yet in comm->ndev[].
+
+Now that spl2sw_ethernet_open() gets past the mac->comm dereference,
+can the port come up in that window and then have its traffic
+ignored? spl2sw_rx_poll(), spl2sw_tx_poll(),
+spl2sw_ethernet_interrupt() and spl2sw_ethernet_tx_timeout() all look
+the port up through comm->ndev[] and skip it while the slot is NULL.
+RX packets for this port would then be dropped, and a stopped TX
+queue might never be woken.
+
+The two hardware setup calls that still follow register_netdev() in
+the loop have a similar problem.
+
+spl2sw_mac_addr_add() programs the shared switch address table
+through L2SW_W_MAC_15_0, L2SW_W_MAC_47_16 and L2SW_WT_MAC_AD0. It then
+polls for MAC_W_MAC_DONE, without RTNL or any other lock held. Once
+the device is registered, spl2sw_ethernet_set_mac_address() can run
+concurrently on this port, or on port 0 while port 1 is still being
+probed. It updates mac->mac_addr and runs spl2sw_mac_addr_del() and
+spl2sw_mac_addr_add() on the same registers. Couldn't the two
+sequences interleave and program a wrong address table entry?
+
+spl2sw_mac_rx_mode_set() reads ndev->flags and checks
+netdev_mc_empty(ndev) without netif_addr_lock_bh(). It also does a
+read-modify-write of L2SW_CPU_CNTL. spl2sw_mac_hw_start(), reached
+from ndo_open, does its own read-modify-write of L2SW_CPU_CNTL to
+clear MAC_DIS_SOC0_CPU and set MAC_EN_CRC_SOC0. ndo_set_rx_mode can
+run concurrently as well. If the probe-side write lands last with a
+stale value, could it set MAC_DIS_SOC0_CPU again and leave CPU port 0
+disabled on an interface that is already up?
+
+None of comm->ndev[i], spl2sw_mac_addr_add() or
+spl2sw_mac_rx_mode_set() seems to need a registered netdev. Would it
+be possible to do all three before register_netdev()? The ports that
+were actually registered could then be tracked separately for the
+out_unregister_dev unwind. This would also follow naturally if
+registration became the last step of probe.
+
+[Severity: High]
+Is the device still visible before spl2sw_ethernet_open() has everything
+it needs?
+
+register_netdev() is still inside the per-port loop. ndev->phydev is only
+attached later by spl2sw_phy_connect(), and the NAPI contexts are set up
+only after that:
+
+spl2sw_probe() {
+	for (i = 0; i < MAX_NETDEV_NUM; i++) {
+		...
+		ret = register_netdev(ndev);
+		...
+		ret = spl2sw_mac_addr_add(mac);
+		...
+		spl2sw_mac_rx_mode_set(mac);
+	}
+	...
+	ret = spl2sw_phy_connect(comm);
+	...
+	netif_napi_add(ndev, &comm->rx_napi, spl2sw_rx_poll);
+	napi_enable(&comm->rx_napi);
+	netif_napi_add_tx(ndev, &comm->tx_napi, spl2sw_tx_poll);
+	napi_enable(&comm->tx_napi);
+	return 0;
+	...
+}
+
+With two ports, this window covers the whole probe of port 1 while
+port 0 is already registered.
+
+An open() in this window goes into spl2sw_ethernet_open(). That function
+unmasks the interrupts and then calls phy_start() while phydev is still
+NULL:
+
+spl2sw_ethernet_open() {
+	...
+	mask &= ~(MAC_INT_TX | MAC_INT_RX);
+	writel(mask, comm->l2sw_reg_base + L2SW_SW_INT_MASK_0);
+
+	phy_start(ndev->phydev);
+	...
+}
+
+phy_start() starts with mutex_lock(&phydev->lock) and has no NULL check.
+Can this oops the same way as the trace in the commit message?
+
+The IRQ is already requested and the open has just unmasked it. Could
+spl2sw_ethernet_interrupt() then call napi_schedule(&comm->rx_napi) or
+napi_schedule(&comm->tx_napi) on a zeroed napi_struct?
+
+With state == 0, napi_schedule_prep() succeeds and net_rx_action() would
+call a NULL ->poll. If probe then reaches netif_napi_add() while that
+NAPI is still queued, it would reinitialize a live list node.
+
+Probe can also fail after such an early open, for example when
+spl2sw_phy_connect() fails, or when register_netdev() or
+spl2sw_mac_addr_add() fails for a later port. In that case
+out_unregister_dev calls unregister_netdev(), which runs
+spl2sw_ethernet_stop():
+
+spl2sw_ethernet_stop() {
+	...
+	phy_stop(ndev->phydev);
+	...
+}
+
+Is phy_stop() called with a NULL phydev there as well?
+
+The commit message says "an open() after registration always finds the
+per-port data in place". That doesn't seem to hold for ndev->phydev or
+for the NAPI contexts. The negative control in the test notes only
+opened the interface while mac->comm was NULL, so it would not have
+exercised this window.
+
+Would it work better to set up all ports, connect the PHYs and add and
+enable NAPI first, and only then call register_netdev() as the last step
+of probe? Neither of_phy_connect() nor netif_napi_add() appears to need
+a registered netdev.
+
+>  		/* Set MAC address */
+>  		ret = spl2sw_mac_addr_add(mac);
+>  		if (ret)
 
 -- 
-Best regards,
-Sirat
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/B4F737B7-AFFE-40F4-BA72-A5A85D40C8D7%40stu.pku.edu.cn
