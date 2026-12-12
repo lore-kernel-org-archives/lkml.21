@@ -1,99 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797102278;
-	b=cbzzaKemOAVosnI5SrZEEJrQuxDEGpDuBiIqewobBG1qgz5eB4p0cEiyLOwgjqU4lhvX
-	 qQG53YaiAb+bqBqUOz2oBO3j5t3D7jPme1s1oI8vamH0IO7C7IqMxMkRSz8v5TsSbThhW
-	 c/CIynlI9c9noIQqs7I0xhLzigsyTzAxH6lZ+k4qqHaJM6YcvikjWtU8kzN0PAW9bclk0
-	 vZpMyhabX7Gv4WUyZs+O5txGTHJdSOosLlkV6ZS7cuOVzjve41UUisYkl8Wnfr2RugJ/X
-	 v0IyPlZUC/2LFj0HwaabK/cMLoKl8iWbvL+6pAZBD98p2KZdwyfF9bzVIw6FxgPAwAA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797102278;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=A164FtDY0JBH/aIsxIKdKUhku3KItMd7hAWzzA8CasE=;
-	b=laa5cxxczScmGWfPqO2yGFRdWHqOjwK43OAJ/0W+berPLU+h+pEe4WcyRwMjOV/7Jv/B
-	 1VoFlDY+7Kkx+C/Yll5NqUkuZ1yO9Js2p7FowVeyup5Xi/9ccExxxbcAl/4k/7Gcv0DJz
-	 VO9Z3BpmsOH1FWdyDv4u2XNKPqjjG46q8J5V9OaNcS3+A9jQkwXrMKN/4t+wHiP6k+HCX
-	 pa20f75FSHnUSOwc1GY0bzq/FZW8jIEo9dJKrSpwHcblby2sjCPI/i6T8gn1paYH9LxdE
-	 IVERfGRYvVpVtUFd6G8komUU82UUIsjIWbLi1Vb+YnfvGbO9bA9eBJduFlWNnjwME2Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q2+4lZPn;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797102303;
+	b=qdxGi3ArR8jtdNlQnsuvgiHy3SX7ALpDl2dzCFoiQ5uhrlHuaW3CcedpVwqx7937pjc6
+	 fUQTsoGpuOwJr6x8Pq6vKpPXuGtIe6f5BSRivWYWINkMh6IWKZ03o5dCDmCIHxofnx5F7
+	 tpYLtewIgeBtWYi957QMMQg25nPU49jAThL+kILtljzxuu6Ua4g4nRsSG4bI0VQ/QQYKb
+	 ZPZC9Adi4WeroRA4oJyCxrK5AbixE716l5Tb/EgSQQs1Z0o/7JjsNuCTDpS4gRZswAIDF
+	 7mLJn4MWN44Stdses7+nQXMHSYCVqcJcAewMVSA2Jw2nUYz2QvlGDwkZ+IQXZNy4ZxQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797102303;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=CzUHoPto054tPHZJ4uxoUSVUZ0rOd+66YW2iJUj6wXQ=;
+	b=UXV2kU6WHKY99SafCNqbvF4e1x4z5dFyiw0uQyjMr0BH6XC01HXDZP5wR0ouV8deFOp6
+	 SlZ+Wjd7E1ScO7wcKKaxS3V6AeLJcdmDQ7rWsalFjZggmvm3/nPqC9cMIHmdITZukdwUG
+	 d4qGulzvgzQA5+XGQfTB8QeV9FT22Pt6EKR/DnmcxRjrAEURHrXM7KMUS5+kfqzhAYxlS
+	 DNsBf3bE8trq74SuDOwxvqMK9RFt3fJL8PoLw/ZLIblCbn1qts/DBjZPu5FdVFdI6iLZM
+	 at/hmMF+fNNut7XbV5SWBuCaHq/h6puuu+6raxNbNJ0fr62tRda009ua+lAoQWWy3gQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RloZYlYw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 221D2606A31A;
+	Sat, 12 Dec 2026 19:05:03 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RloZYlYw
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797102303;
+	b=CKVCABYSoWP8uFVGzm0ZB0efloolJhWn6z5W2AGbAAnj/4zK733HLLpG+2B1kbWZDFHJ
+	 GED5VUBlVl8/QVCdLgKcYd+td0Zol9G/ofsfXgHrw1gZeGHHHFd0Yi14w/wN7Z20jcTR9
+	 bRjQGxyFqPYl+7fhHp5nnBG+MuDtx5ETqiab8m6SoaJuWmQ0LQQ4RrwFkBO4sTmF4AiSS
+	 3QEdUVtTxgg9LAyvjlgdrDkyvOvlc1Gvhhe6dycB+jCxodfBapKMuWow5tzse4V9J60t+
+	 55znX8TK3ZNJeeR651xpISY3GHxKV+/pkwqKM+PoX5feT87OxAxEu4fKXYHombN1MZA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797102303;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=CzUHoPto054tPHZJ4uxoUSVUZ0rOd+66YW2iJUj6wXQ=;
+	b=Mim2n9O3HjMWrR8U759V8xDchRQ/QbFHv3uOSy2awsOl0iIgJyUyyX2I7Qo+rE/+ZiVV
+	 8V7jAncGC5/o4D8qedW69AWXBOpKqE0F3rldmc/SYzwUXJBypQCcFIfuBEPkU8uWN+it4
+	 TipdY+r9/12DRntv5valrpe1w/BtdYLocgC/eYdgngqvnfUWhTjScPGk7F580BBwD0xTA
+	 1naYrQ9/XrKpkUBdCppWQ9jMsdMZWnkr+5fsuZdbRLSHyMY4o4jBg1fLjEYOVX/jeThcb
+	 HP0CnD2Cd0dBPp7zEJ/2Wicrs2gTj9Cix1Kxoo6nHpLTfCqnvHA7SP9GYo8MfYgAJtg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68319606A33B
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 19:04:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68319606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q2+4lZPn
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3866a784546so2636716eec.0
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 11:04:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797102277; x=1797707077; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=A164FtDY0JBH/aIsxIKdKUhku3KItMd7hAWzzA8CasE=;
-        b=q2+4lZPnbNnuKSkTO5Xoc4vT4pgvK4t+oEu9ReA3eUwR0rZlYWHlvd6ABD+uokf7Uh
-         TuoSi8Y4/2hxTYbAKyMUf8OjBRJFxy+XBk3/pY8TXA6kSm/IwyPY00SQWxoionpnFfJL
-         ceC0xHZwmjaYwAxammzpollwJUHfUL4o6+YStpOalf61TXWRDkw13mP98OtGVpyLQFNr
-         McKNk8jIiAhnFq4W4rzcrt4u+PV37utIYRF+ZUEpssEJVClpnH33nliV+Z40/wKxI09v
-         xN5qOjlJaxH4l5Bjj+fYUFNk1qjG+o2qLLtMfTDo0UUqF1h5XKfgATQwpLTdXDxRWUj8
-         0FZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797102277; x=1797707077;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=A164FtDY0JBH/aIsxIKdKUhku3KItMd7hAWzzA8CasE=;
-        b=lATA1oMnhPKQtamoSmAlm7KxXZyKsX7Im5CUdEdRlIBZM0N7MwaAqKiw1+QwtdPMji
-         tTOsY8yp1riQdNHEMPpZok9PwsjOzLsaPQ+G4TUmMg9Tvor9qdkZY+uncTO0g35/vrtx
-         XzSKbaQxU7x/RhbFa/sOzlnjuxVldQGS/K2uOuChgXWhrMjusr3DHMX7Sx28FfJ1d8A7
-         ieTXAwJUmW3GOzbFX39s8WUmLP5Nnw/5xzOcfFT9v5PaOQMSzQXjwf2ZkM2629qfe0gn
-         foEQq5yJjE9VIfv1n0khy5Jc7yTTsJfAmxp19ARM4hxl24zsLp4DnkSYV/Lg5dgc0MS4
-         5c1g==
-X-Forwarded-Encrypted: i=1; AL+hErG3MKbS9TI8g79GHc/M8nIBMxpvwbUiAtJR4x4arxnJd2brjif8P5cKLN4MAQLmf2BKBUEApfiFFDmd4GI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEwAOz87V4QjbmTc46u5Xw5HJTZlFcOe0Rok31WXy2xmCwfjLf/
-	ChdT9dDfR8mmKVdxDbpNcH9hHBBJX4GVc7Xd8iKsP/blzsAM1THNHdJO
-X-Gm-Gg: AZFdTZc6sKvi+bdV4X3oP2a9x+uXmYOFzvD4vkxGNikC1fsDPmI4+ChuodfmJgVMJ6r
-	cwJQPQQIT/a+9u4phuO88qcWXhD66hnhOo6ZyNIc8hQYW5UOSGBOpL9l6lnCSRXrgZGL7SUQg7c
-	b7tdM3Nl3Zr7BjRttnGtAES1H6KOdiGpaQS8f1vq6NIr7wePPzCJ9cjwuC+qvpTKE9P6DImfobF
-	uEmI/ovbRF5m7CoY0LkISAC2IrhDEj2w+G4FSJsMi8VILi2a7hEn48pYUJ4IkqzWzjALOyFuFe3
-	vRVpcLXyO1fGoJ9SaIRuxaghfhXj75E2Y7CaLqyYjYmg8YCWQtDFA3EYDvf0Tj+0CyOetgcu/E1
-	hChWMucrHrcX2Eo2O3r6zALZpny5PpX0nbL6UGtHH77fZThC1TeYFumK06QDHnrvCyqU04b3VYS
-	gFUcvA0EkvcS/Q1m9ebeJeZO6/VL2WpexpfXYzdaQegcq0NnFDL1fI4XPSW/9HwO3U4EHy2gBc+
-	18YBKO7JvnWUu3NCpDPCPepzU2kZf+YXGDL10CFgNhVnwHr/D+L40XI7lA4bQNtTZuvCyOip1Xx
-	LZSfdIN7VP5KOczuneRbeinnKzZUO+JmrwBa4aoVpHgJTxi/jGLxEXdhC3O+kJPBngU9alXZxe3
-	sKGHlQQ9laU3JSFiql5+VgdLQNT4LfCAXloFj308i9Uc7lBQYlLYV+3I=
-X-Received: by 2002:a05:7300:fb8a:b0:387:4e5c:397d with SMTP id 5a478bee46e88-389f6315e6bmr2951945eec.11.1797102277271;
-        Sat, 12 Dec 2026 11:04:37 -0800 (PST)
-Received: from localhost.itotolink.net ([42.119.84.11])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770695csm9701414eec.23.2026.12.12.11.04.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 11:04:36 -0800 (PST)
-From: Lee Seong Hyeon <ihopenre@gmail.com>
-To: linux-nvme@lists.infradead.org
-Cc: hare@kernel.org,
-	hch@lst.de,
-	sagi@grimberg.me,
-	kch@nvidia.com,
-	linux-kernel@vger.kernel.org,
-	Lee Seong Hyeon <ihopenre@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 2/2] nvmet-auth: fail the transaction when the hash was changed
-Date: Sun, 13 Dec 2026 02:04:17 +0700
-Message-ID: <20261212190417.45849-3-ihopenre@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212190417.45849-1-ihopenre@gmail.com>
-References: <20261212190417.45849-1-ihopenre@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 5DDF01F00936;
+	Sat, 12 Dec 2026 19:05:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797102302;
+	bh=CzUHoPto054tPHZJ4uxoUSVUZ0rOd+66YW2iJUj6wXQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=RloZYlYw6q4kb2XJEYK6BljvF7rCgPAS10Y8StqQLEgt67jxrUrOcyUOsDAgSJO/s
+	 sdAeBR8uPZaYsaGe52seict5VKsfOSX5yOeycXCe3DpB2FeRtBeJb5lBBUIYf0ElGJ
+	 ZHYZgU6h2OHQAAIJv4zEBEvn1nJ/iLZcezFYOqomVM9QlToNipJhXUPvw9kemGbT9z
+	 exma0GEmbzFYEzxzCMQ6aYckDKw0UJdh0pkWNlYRqWLP22SHnNW89I5ZcqQSSBxSVw
+	 DrG/M0plcfUqAlkRxmZf5oN+uRYTujFZIIgfor+SB9v0ciTVPzgx/ZSeey0hBTnXEq
+	 Pd8VMQe07AxvQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8EFBB53025;
+	Sat, 12 Dec 2026 19:05:01 +0000 (UTC)
+From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
+Date: Sun, 13 Dec 2026 00:35:01 +0530
+Subject: [PATCH] spmi: mtk-pmif: Acknowledge RCS interrupts after their
+ nested handler
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,156 +83,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-aries-spmi-rcs-ack-v1-1-33323d404e0b@yahoo.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0Nj3USQct3igtxM3aLkYt3E5GwgNjS0NDQ0sUwyTVMCaiwoSk3LrAA
+ bGh0L4ReXJmWlJpeATFKqrQUAVKtSpHYAAAA=
+X-Change-ID: 20261213-aries-spmi-rcs-ack-ac1191149b5f
+To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Abel Vesa <abel.vesa@oss.qualcomm.com>, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Haipeng Lin <jimmie.lin@gmail.com>, phone-devel@vger.kernel.org, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797102300; l=3455;
+ i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
+ bh=CGNEyS5XotlfOZsBnOXYeix6Vxee5WvNSAVSD6RuiY0=;
+ b=R/bKe5WrrmwMZaqYfCE1umAUTRmk2/9GQz3kQ2Ve4rFsjYm6iIopyBo8B6fA8ICueEq/Vo9gK
+ cys+pveZ85dBWhIo4sS2KERLSJx+3LRARDx2Ihj/FS/iM162EH3jjJA
+X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
+ pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
+X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
+ with auth_id=1303
+X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Reply-To: venkat.yadlapati@yahoo.com
+Content-Transfer-Encoding: 7bit
 
-The hash negotiated for DH-HMAC-CHAP is kept per controller in
-ctrl->shash_id, but the challenge values belong to a queue:
-sq->dhchap_c1 is allocated with the digest size of the hash in use when
-the challenge is sent, and sq->dhchap_c2 with the one in use when the
-reply is received.
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-nvmet_auth_negotiate() falls back to a hash offered by the host and
-writes it to ctrl->shash_id, so an AUTH_Negotiate on one queue changes
-the hash under a transaction which is in progress on another queue.
-If queue 0 got its challenge for SHA-256 and queue 1 then negotiates
-SHA-512, a DH-HMAC-CHAP_Reply with hl = 64 on queue 0 passes the length
-check and nvmet_auth_host_hash() reads 64 bytes from the 32 byte C1:
+Since the RCS interrupt was converted to a threaded handler dispatching
+to nested interrupts, the child interrupts are handled by
+handle_nested_irq(), which only runs the action of the child interrupt:
+it does not go through the irq_chip flow, so .irq_eoi() is never called.
 
-  BUG: KASAN: slab-out-of-bounds in nvmet_auth_host_hash+0x3ae/0x820
-  Read of size 64 at addr ffff8880034957c0 by task kworker/0:1H/94
-  Workqueue: nvmet_tcp_wq nvmet_tcp_io_work
-  Call Trace:
-   nvmet_auth_host_hash
-   nvmet_execute_auth_send
-   nvmet_tcp_io_work
-  Allocated by task 72:
-   __kmalloc_noprof
-   nvmet_execute_auth_receive
-   nvmet_tcp_try_recv_pdu
-   nvmet_tcp_io_work
-  allocated 32-byte region [ffff8880034957c0, ffff8880034957e0)
+That callback was what cleared the bank of the SID in the
+SPMI_SLV_x_EINT registers. The bank now stays set after the device
+driver has handled and cleared its own interrupt, and as the RCS
+interrupt is level triggered, it fires again immediately and forever.
+On the OnePlus Pad (MT6983), the interrupt of the MT6363 PMIC fired
+100000 times in the first four seconds of boot, until the spurious
+interrupt detector disabled it, taking the power key down with it.
 
-The host does not have to be authenticated for this: a Connect for an
-I/O queue is accepted while the admin queue is still unauthenticated,
-and both queues take authentication commands.
+Acknowledge the bank in the thread handler once the nested handler has
+returned, and drop the now unused .irq_eoi() callback.
 
-Remember in the queue which hash its challenge was generated for, and
-fail the transaction with "hash unusable" when the controller uses
-another one by the time the reply, the Success1 request or Success2
-arrives.  These are all the places where C1, C2 and the session key are
-used.  Success2 is the last message from the host, which does not read
-a Failure1 after it, so a mismatch there ends the transaction with
-Failure2.  The buffer length for Success1 is checked against the hash
-of the transaction, so that the host gets the Failure1 rather than an
-"invalid field" error.  The check relies on ctrl->auth_lock to keep
-ctrl->shash_id stable while a command is processed.
-
-This was found by code review with the help of an AI coding assistant
-(Claude), which also drafted this patch. The out-of-bounds read was
-reproduced under KASAN over nvmet-tcp on v7.4-rc3 and no longer shows
-with this patch applied.
-
-Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
+Fixes: b05a50e2bd26 ("spmi: mtk-pmif: Convert RCS interrupt to threaded nested handler")
+Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/nvme/target/fabrics-cmd-auth.c | 35 ++++++++++++++++++++++++--
- drivers/nvme/target/nvmet.h            |  1 +
- 2 files changed, 34 insertions(+), 2 deletions(-)
+Tested on the OnePlus Pad (MT6983, MT6363 + MT6373 + MT6685 on the SPMI
+bus) on next-20261211, with the MediaTek SPMI PMIC MFD driver (v12) on
+top, converted to request its RCS interrupt as a threaded nested one: with
+this patch, the PMIC interrupts (power key, RTC alarm) work, including as
+wakeup sources from s2idle, and the storm is gone.
 
-diff --git a/drivers/nvme/target/fabrics-cmd-auth.c b/drivers/nvme/target/fabrics-cmd-auth.c
-index 7b35757c00dc..88793a584b79 100644
---- a/drivers/nvme/target/fabrics-cmd-auth.c
-+++ b/drivers/nvme/target/fabrics-cmd-auth.c
-@@ -47,6 +47,15 @@ void nvmet_auth_sq_init(struct nvmet_sq *sq)
- 	sq->dhchap_step = NVME_AUTH_DHCHAP_MESSAGE_NEGOTIATE;
+I used an LLM-based coding assistant to help debug this and write the
+patch; I reviewed and tested it on hardware.
+---
+ drivers/spmi/spmi-mtk-pmif.c | 22 +++++++---------------
+ 1 file changed, 7 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/spmi/spmi-mtk-pmif.c b/drivers/spmi/spmi-mtk-pmif.c
+index 36329eec2bdd..7e22a44dd092 100644
+--- a/drivers/spmi/spmi-mtk-pmif.c
++++ b/drivers/spmi/spmi-mtk-pmif.c
+@@ -529,6 +529,13 @@ static irqreturn_t mtk_spmi_irq_thread(int irq, void *data)
+ 			}
+ 
+ 			handle_nested_irq(virq);
++
++			/*
++			 * Nested handlers bypass the irq_chip flow, so there is no
++			 * .irq_eoi for them: acknowledge the bank here, after
++			 * the device driver acknowledged its own interrupt.
++			 */
++			mtk_spmi_writel(arb, pbus, bank_mask, i);
+ 			irq_handled = true;
+ 		}
+ 	}
+@@ -536,20 +543,6 @@ static irqreturn_t mtk_spmi_irq_thread(int irq, void *data)
+ 	return irq_handled ? IRQ_HANDLED : IRQ_NONE;
  }
  
-+/*
-+ * Tell whether the controller still uses the hash that the challenge of the
-+ * transaction on this queue was generated for.
-+ */
-+static bool nvmet_auth_hash_unchanged(struct nvmet_req *req)
-+{
-+	return req->sq->dhchap_hash_id == req->sq->ctrl->shash_id;
-+}
-+
- static u8 nvmet_auth_negotiate(struct nvmet_req *req, void *d, u32 tl)
+-static void mtk_spmi_rcs_irq_eoi(struct irq_data *d)
+-{
+-	struct pmif_bus *pbus = irq_data_get_irq_chip_data(d);
+-	struct pmif *arb = to_mtk_pmif(pbus->ctrl);
+-	irq_hw_number_t irq = irqd_to_hwirq(d);
+-	unsigned int reg, shift;
+-
+-	/* There are four interrupts (8 bits each) per register */
+-	reg = SPMI_SLV_3_0_EINT + d->hwirq / 4;
+-	shift = (irq % 4) * 8;
+-
+-	mtk_spmi_writel(arb, pbus, PMIF_RCS_IRQ_MASK << shift, reg);
+-}
+-
+ static void mtk_spmi_rcs_irq_enable(struct irq_data *d)
  {
- 	struct nvmet_ctrl *ctrl = req->sq->ctrl;
-@@ -381,6 +390,26 @@ void nvmet_execute_auth_send(struct nvmet_req *req)
- 			NVME_AUTH_DHCHAP_FAILURE_INCORRECT_PAYLOAD;
- 		goto done_kfree;
- 	}
-+	/*
-+	 * The challenge values of this transaction have the length of the
-+	 * hash they were generated for.  Any queue can make the controller
-+	 * switch to another hash, so do not go on with a different one.
-+	 */
-+	if ((data->auth_id == NVME_AUTH_DHCHAP_MESSAGE_REPLY ||
-+	     data->auth_id == NVME_AUTH_DHCHAP_MESSAGE_SUCCESS2) &&
-+	    !nvmet_auth_hash_unchanged(req)) {
-+		req->sq->authenticated = false;
-+		req->sq->dhchap_status = NVME_AUTH_DHCHAP_FAILURE_HASH_UNUSABLE;
-+		/*
-+		 * Success2 is the last message of the host, it does not read
-+		 * a Failure1 afterwards, so end the transaction right here.
-+		 */
-+		if (data->auth_id == NVME_AUTH_DHCHAP_MESSAGE_SUCCESS2)
-+			req->sq->dhchap_step = NVME_AUTH_DHCHAP_MESSAGE_FAILURE2;
-+		else
-+			req->sq->dhchap_step = NVME_AUTH_DHCHAP_MESSAGE_FAILURE1;
-+		goto done_kfree;
-+	}
+ 	struct pmif_bus *pbus = irq_data_get_irq_chip_data(d);
+@@ -575,7 +568,6 @@ static int mtk_spmi_rcs_irq_set_wake(struct irq_data *d, unsigned int on)
  
- 	switch (data->auth_id) {
- 	case NVME_AUTH_DHCHAP_MESSAGE_REPLY:
-@@ -478,6 +507,7 @@ static int nvmet_auth_challenge(struct nvmet_req *req, void *d, u32 al)
- 	req->sq->dhchap_c1 = kmalloc(data->hl, GFP_KERNEL);
- 	if (!req->sq->dhchap_c1)
- 		return -ENOMEM;
-+	req->sq->dhchap_hash_id = ctrl->shash_id;
- 	get_random_bytes(req->sq->dhchap_c1, data->hl);
- 	memcpy(data->cval, req->sq->dhchap_c1, data->hl);
- 	if (ctrl->dh_tfm) {
-@@ -504,6 +534,8 @@ static int nvmet_auth_success1(struct nvmet_req *req, void *d, u32 al)
- 	data->auth_id = NVME_AUTH_DHCHAP_MESSAGE_SUCCESS1;
- 	data->t_id = cpu_to_le16(req->sq->dhchap_tid);
- 	data->hl = hash_len;
-+	if (!nvmet_auth_hash_unchanged(req))
-+		return NVME_AUTH_DHCHAP_FAILURE_HASH_UNUSABLE;
- 	if (req->sq->dhchap_c2) {
- 		if (!ctrl->ctrl_key) {
- 			pr_warn("ctrl %d qid %d no ctrl key\n",
-@@ -533,7 +565,6 @@ static void nvmet_auth_failure1(struct nvmet_req *req, void *d, int al)
- 
- u32 nvmet_auth_receive_data_len(struct nvmet_req *req)
- {
--	struct nvmet_ctrl *ctrl = req->sq->ctrl;
- 	u32 al = le32_to_cpu(req->cmd->auth_receive.al);
- 	u32 min_len;
- 
-@@ -547,7 +578,7 @@ u32 nvmet_auth_receive_data_len(struct nvmet_req *req)
- 	case NVME_AUTH_DHCHAP_MESSAGE_SUCCESS1:
- 		min_len = sizeof(struct nvmf_auth_dhchap_success1_data);
- 		if (req->sq->dhchap_c2)
--			min_len += nvme_auth_hmac_hash_len(ctrl->shash_id);
-+			min_len += nvme_auth_hmac_hash_len(req->sq->dhchap_hash_id);
- 		break;
- 	default:
- 		min_len = sizeof(struct nvmf_auth_dhchap_failure_data);
-diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
-index b87a96a8de7f..d45092a09155 100644
---- a/drivers/nvme/target/nvmet.h
-+++ b/drivers/nvme/target/nvmet.h
-@@ -169,6 +169,7 @@ struct nvmet_sq {
- 	u8			sc_c;
- 	u8			dhchap_status;
- 	u8			dhchap_step;
-+	u8			dhchap_hash_id;
- 	u8			*dhchap_c1;
- 	u8			*dhchap_c2;
- 	u32			dhchap_s1;
--- 
-2.53.0
+ static const struct irq_chip mtk_spmi_rcs_irq_chip = {
+ 	.name			= "spmi_rcs",
+-	.irq_eoi		= mtk_spmi_rcs_irq_eoi,
+ 	.irq_enable		= mtk_spmi_rcs_irq_enable,
+ 	.irq_disable		= mtk_spmi_rcs_irq_disable,
+ 	.irq_set_wake		= mtk_spmi_rcs_irq_set_wake,
+
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261213-aries-spmi-rcs-ack-ac1191149b5f
+
+Best regards,
+--  
+Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+
 
