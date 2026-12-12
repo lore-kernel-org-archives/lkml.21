@@ -1,94 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797042006;
-	b=4e2xLtEa8pC0B7H6bqB35zXrR/kUZG09HqSgZ0Uj+hJGTYvvQy7ehk8BINAJeb22cfhv
-	 akGnk2LXRA2VnwLWZIQYCV8VFHV56ZcvMXqk3x3uih2bOiLCiCViWfktvzYLOQE2bfQHK
-	 YFhZyp1N+w8GS0lLeZYTuqZzyCk9RNZyHqbOxzrwMXdkUhrDcKpTZY6mrMDDPXJN9a6Xm
-	 hAo29QYgofTc+zsRTxGHrk9jqXsMtgVad5hHo/bqUKSqG7jEUEgMQrF/WuJvtoG0n61xL
-	 SHmRBE+wyYtjRHAhEUUgFZ6mgGq5VbH846Qbn0jxc/sOtps2/oq/zqzeiiELxfHZ4aA==
+	t=1797042032;
+	b=JYinpwVEwlBen8FvtnaTRexTYsrhbqGhSxoadYKF1qJ80YiT5rp6OSLzC/shyW+ht2nK
+	 j/2eUXtQVYBzH36k1R64q7IqgkM4JjUYKzdeaGNNqzla2eSvGTq2EarCaQzTvlDcoGYLI
+	 V7yI8Z3ueaAHhkgvNxrSa7ZN/uRUyPxTSAFwYt89Q5C+otmOY6MA19BZkGflZEte5E2QS
+	 2XsDOs4iv+YRuhWmeGa0BVIP2xGaP0knlsp+I+PT9UPz3X1mkqqVR4cwCrOM8xLkcPL0U
+	 JyqYnP6pD8ikm4eB1v59rx+B7HTY8V/UKM9xXsyns/Xee11dMf27uURx94xZN/mptXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797042006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797042032;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=LWuxG0s64Mm7nK4h23VubBNyNwKFNfZ923xtdqRhNi4=;
-	b=1flTyqmfCPQgA/FhLcaNnyrN+LVwYOJ5sB7DnxuLUU2qBFMhEUuShoh8/NaEPWSWskW6
-	 2YJ/FC2VuKKTncw4T4IcCAjsXoE8RVVq2x5ilDx3BJmydb3hu8tJoIiffSqq+nIuVVW5E
-	 yinxGxQ2/zDNk+SHAq1TL0WKod/RSd8JWRuDglQ1iRYMknr0dWz2Ni/35wJwzIc3efajU
-	 UXOmCPA0/KisHOv5Eev3MyIUh79rqzcey3v+xZK/kWpyrytCwty2RqSB7TzwUfzl5i0YO
-	 caXhEKQ3NjmNj/we539lU85WBgGV84ttMmdOCu1fbrxDTHNvRufDgpsBkbO8Gf4/l6Q==
+	bh=dsN2nEXNG4ZJeY4i7kh1l23etYfR0cWYN748ipzOsBc=;
+	b=sA5AihKPHMi4hYdsbTZSvv4oW3/VKggmXZM6ZBXxyU2llHFpw5l50evwKbek8L0Gx9VS
+	 hTIpBwdYR3alIUNnz8VY9AnMyTAx2+5D/sRAzSsMLEUVO5LDUJZyEkr2WR3fdNSs+E3Gi
+	 XhDTv0Y5eR5AU6ZYSvdJPo6CGK+OKvzmR1+KJuhSjcQTjlnsqdKoTKBLnOFCIeNBMT1tW
+	 xUdoh6OyMiNbsAPLDI3e4i6YuTOkhH/emtslhyYCvnrfgDgG1XGGr3ZvxPBRgF0p+WOoY
+	 vfGhtsFJRJ2wfwta6QMT6rdoD+REGlqHaho+PbttNeER9PvOyT65X2gc7GiofrYSzEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JkTAFF9h;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dB5ePgYD;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F2F6606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 02:20:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F2F6606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 253CA606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 02:20:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 253CA606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JkTAFF9h
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so6572575e9.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:20:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dB5ePgYD
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so11793785e9.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:20:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797042004; x=1797646804; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797042030; x=1797646830; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LWuxG0s64Mm7nK4h23VubBNyNwKFNfZ923xtdqRhNi4=;
-        b=JkTAFF9hrY6ioS5OpZTAf0xxEWFyBcuzmsmhdkWNmHBi8Ok0MGuI70Cf59X80lZq3I
-         wxB9DnCLknReyhmmZf5GEcicWFYVlkz4Ly2tWj9GjWRKlhsAT8Wawqt7vIvkJH3R8t9c
-         FFgdX/CdfctJRf5vhVyFGjQIZh/0fbYiZ0vK9jap8chixAF4kuc8q2qrOeNBJAgJJCAq
-         HbemveRIRmhX+8C5lgJqZdYUOU/gcXde0greFHAPugk2QmQfqLy0epF0o9GGo7HG22d/
-         k7WH9JAY1FrwuDze8Pcqu5tcSDWqa0iovSaiOCF2B96/wFxTKzi4VkXY4WyIYtddQtbX
-         tzug==
+        bh=dsN2nEXNG4ZJeY4i7kh1l23etYfR0cWYN748ipzOsBc=;
+        b=dB5ePgYDNYBHZwDgA7BljAEziXt1IWWW0hMfmjh60n/GTy6U17AXJ3y+oZ/5pb3TRO
+         hooekXAaAIH70GsDi9bm/63t/vuBhEngLGmcua7Cmcunoqg8k6oY7g+d1n/POd4r9hRr
+         AS3iSwYG8rHiskJUO32G+NgIihdQgnaK5Sfg9y2f1s0mtvt7G4nTNnHcWysFxAMMEqhU
+         wMJMO/nvrLNkpoDbgBug2CuUTjDZfZV9qNXJSOEvnAQgffds/nwXRJIjiYCKAuJCerkU
+         FZCq4NoqNnTu7tFIKmtiegJE5NBT6G9Ia3bY6YOq3OPZkO30iHqd+1qKuJr5Ocz4w4ZU
+         bUSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797042004; x=1797646804;
+        d=1e100.net; s=20260707; t=1797042030; x=1797646830;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LWuxG0s64Mm7nK4h23VubBNyNwKFNfZ923xtdqRhNi4=;
-        b=OZjBV2tSva6gmWRAfkhbdDnSRD4P5q5ibX2dP9ikJkEzH1g/xghE5wbYlAey4qPtF2
-         Xn1JpskAh3SoAeHbGcyjuWWfwC0yMvhwCbtnh2BP6cbNXQ5j2BVUdy051gGai4iXY0+E
-         GFiBfL6szX0utiKnVvfhABJZF9g7y0J2hHDDFlaHhnK3jfnEbRk6MEmtWu/b5YB8/Kyc
-         iwMU9uUHHximZo1i5PLNQEHrYoj+OtBrfuEreGLcppbludNUpsZGyZ27+d/GRppazzWE
-         hkU6k50aL8CBtwWkoCIYwznpAWA8a9LlKwfQQwBa/omDTZuiIBDkuJC6pairtUeuMvKW
-         9pTQ==
-X-Forwarded-Encrypted: i=1; AL+hErGvcT74mFMTNxSli4cBBRAZRTvyKGVTn9cVgobBwMcq5eKNujljNVH2yDkmsP0cFTOMC90Ii1TpLwqzOB4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/oY/oX3tWdvhB0KjjGnjvroHv2bqjqzPSszsVqliZgqjBnGoUq
-	aejQLuN84ezcmRhHfa5NkzGwR0HJMx7sGfRMmqI6rGvSJ4YeyR4CbQhq
-X-Gm-Gg: AZFdTZdURDbeio0RGH/8bzaULYDhckuLwcYsjgXjLrHTMc/+/faggeIg5HFz8Fb6YkX
-	bg0eEp/d+nAwTGf9N+zHlR/SnP1JoXmOB6PRIP3MHlrq5gqVgptcWBnm6wOnaUhgPKEWtU9zArN
-	6dARGhzu0rYmIegCj+Zt8aBoMPZI+1VHZbStm9n7/dJsPOR5z2g0iIRFNlJMSeVnPe7+jbZkery
-	YqdLCaToX1Zjlic2Nu+e1bxtUTvRBz7F+Xz4N8QWhhnqRUeIuMA3WnZlN9nJLw3xirUV+x6OHAr
-	GGVEac/UGggvMgopahQKREThYjb6w/QRKLKJjPBBI2CMi/v0mlwdDIOpgiNjblYBVMmFUZLAQn0
-	93Oc14aZXm2EFAmhQKpZHB4Opx7n3GZHPoo4iL0/WY2BL/bEeEWqYlxuXwDAJzzjlpZNmeZVV2J
-	edRqp3VfAkLFoXTGfWX0K6i/bCkuRGXz2CD+Vr/YMDHE7xZu8p71LEg4SU+voP4FQYr7F5sRKj6
-	Nk6k8+2vKdmRPErwRVWOHNq+IDq8F5CuUFFf+iJzSAe5MLtSGY6sW5cAD5kqEOhxZQAwEQDinjE
-	+BZuv/gkQFBj8/DjACjnjvjNQ9T711mj9fWkOG11XHPjiqunXw==
-X-Received: by 2002:a05:600c:5307:b0:4bb:65ed:b55c with SMTP id 5b1f17b1804b1-4bc34d695a7mr2937735e9.33.1797042004255;
-        Fri, 11 Dec 2026 18:20:04 -0800 (PST)
+        bh=dsN2nEXNG4ZJeY4i7kh1l23etYfR0cWYN748ipzOsBc=;
+        b=SbIZ3gbd6PW1WPfKoyjdvNRfClCB8JJ8c3KM93JiYIFQH8LXehHJAfmFsheG+AO9Ua
+         MNyUFL7FO7Yxx6yI3DU2UTFiDkJJv234WvERhWDc2BbMBVK356sNnhoEnsqlgHOUFbod
+         gIt49aYiCKa8mEo1CcuOh5LApO+A11DnDOpw/t2ys4K/5gEalabubZMvzAbBJiEwuYm4
+         bQISF3eCN4mGCaX9+sVhMfWy+g3PFfd6VJpUPsIhFgSHUEcaRy7VIRMGPem3DQu3dR4O
+         2dtE28TPY39tgwoRB+hXI0Mc/iBw++mQDRznOoN1CPo5YevLcOTNZ5u3WfN5DsWQJcsG
+         sGYA==
+X-Forwarded-Encrypted: i=1; AL+hErHJsqq1taGkoIFpxBDF+qongr66mb3B8whrOKY3AR8ERizT5b3S2HG+UwrqHa0g+IULUekGvJDftoCH4YQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ZfWl6B/GulwsUmsfgH+yaP/ITCqDMT3L/lbxeqNuG3ZWUdyyT
+	OIoL3pKUg9lsrIbavL8Wsk69EWi0vi3C46HCqjKeTK7y0DgP9uzXWxvh
+X-Gm-Gg: AZFdTZdX5XomvWlw21MlZW/fV02hX7nQXNtWRFhoKKL7wa+ctgNWOEwVBl5xF22+ySi
+	osylL2r+N/FK4GRmwLG2GvclGLw7qnYY9Y9ZcIZtTins3mtNdIUH7aGKWPx1csxBTFU1pvxBwwn
+	mqjHNqz6osgUgNDcSbavvGtrm8i2olvG72RY6b5eRlBvuuj7YNZ3WfWQxPE1rFt1+zPAJcYlp2U
+	QOjjzTM7XuBuvOF5Z0y9qHrGuGmKZjS7NnVF3YHZgszmHkJTYlXJiburo1ck9F+o2E+IoxTd8mS
+	Oheqhzu37IxndVmkEX/0MzQfmhT8LKF3vjPu9JwP8MBb4JeK7HS4Mezt4aNbwtFyTuNV6qR9C1N
+	f3Nr6uC6LedH9XuAjOWmKzpzirlT4hy6dC0he3Oz1As37nHMh182XkBnCP2NOujTEaxt5Ctt6Ew
+	YH+Pr4z4uyk9hVB4HlNVAi54aXHlQ5BVHB7819OuiKJnJdPm2FodLyjqfrrpZUBO+zi5N6r+PAr
+	yc/TGBE6oo6NM2arbYXl4AJBcbYCwZBIJemPWa0Q9lsHpxtmlnTQuzKoiVLpHfjIouV9kPl0FBS
+	azklfpRF7gZZLi8ZKm5M3eqK9ZHi3GtQO3F8NeOyaC1vf2uLXQ==
+X-Received: by 2002:a05:600c:6995:b0:4bb:d46d:a400 with SMTP id 5b1f17b1804b1-4bc27a47310mr95062485e9.25.1797042030467;
+        Fri, 11 Dec 2026 18:20:30 -0800 (PST)
 Received: from asusbook.tailf73661.ts.net ([103.167.163.172])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342af5fd1sm9856657f8f.49.2026.12.11.18.20.02
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3f7dc4089sm5993449f8f.42.2026.12.11.18.20.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 18:20:03 -0800 (PST)
+        Fri, 11 Dec 2026 18:20:30 -0800 (PST)
 From: Abdullah Aamir <abu378072@gmail.com>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Corentin Chary <corentin.chary@gmail.com>,
-	"Luke D . Jones" <luke@ljones.dev>,
+To: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: "Luke D . Jones" <luke@ljones.dev>,
 	Denis Benato <denis.benato@linux.dev>,
-	platform-driver-x86@vger.kernel.org,
+	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Abdullah Aamir <abu378072@gmail.com>
-Subject: [RFC PATCH] platform/x86: asus-wmi: Support 256-level EC PWM kbd backlight on P5440FA
-Date: Sat, 12 Dec 2026 07:19:50 +0500
-Message-ID: <20261212021950.54526-1-abu378072@gmail.com>
+Subject: [PATCH] HID: asus: Support I2C APMD0001 airplane mode LED
+Date: Sat, 12 Dec 2026 07:20:18 +0500
+Message-ID: <20261212022019.54608-1-abu378072@gmail.com>
 X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -101,333 +100,237 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On the ASUS ExpertBook P5440FA (BIOS P5440FA.317), the WMI keyboard
-backlight method (0x00050021 -> \_SB.PCI0.LPCB.EC0.SLKB) indexes a
-4-byte lookup table (PWKB = {0x00, 0x55, 0xAA, 0xFF}) before writing
-the resulting 8-bit duty cycle to the Embedded Controller:
+Some ASUS laptops such as the ExpertBook P5440FA expose an I2C-HID
+wireless radio control device (APMD0001:00, 0B05:0220) whose 35-byte
+report descriptor defines a Generic Desktop / Wireless Radio Controls
+collection on Report ID 0x04 with:
+- 1-bit relative Input usage 0x000100C6 (HID_GD_RFKILL_BTN), which
+  hid-input already maps to KEY_RFKILL.
+- 1-bit Output usage 0x000100C7 (HID_GD_RFKILL_LED).
 
-    Method (SLKB, 1, NotSerialized) {
-        KBLV = (Arg0 & 0x7F)
-        If ((Arg0 & 0x80)) { Local0 = DerefOf (PWKB [KBLV]) }
-        Else { Local0 = Zero }
-        ST9E (0x1F, 0xFF, Local0)
-        Return (One)
-    }
+Currently the airplane mode LED on the F2 key never lights up for two
+reasons:
+1. hid-input ignores non-HID_UP_LED output usages, so hid-generic
+   exposes no LED class device.
+2. Although the descriptor declares HID_GD_RFKILL_LED as a 1-bit
+   Output report, the firmware ignores HID_OUTPUT_REPORT writes and
+   instead controls the LED via HID_FEATURE_REPORT (SET_REPORT) on
+   Report ID 0x04 with inverted polarity: [0x04, 0x00] turns the LED
+   on and [0x04, 0x01] turns it off (matching ASUS's older ACPI
+   ATK4001 asus-wireless driver). GET_REPORT returns 0 bytes.
 
-The EC also exposes \_SB.PCI0.LPCB.EC0.ST8E(0x1F, 0x00) (used by _Q80
-on lid close/open) to read back the exact 0..255 PWM duty cycle.
+Add USB_DEVICE_ID_ASUSTEK_I2C_APMD (0x0220) to hid-asus with a new
+QUIRK_RFKILL_LED flag:
+- Register an "asus::airplane" LED class device using
+  HID_FEATURE_REPORT Report ID 0x04 with default_trigger =
+  "rfkill-none" and LED_CORE_SUSPENDRESUME.
+- Warn and continue if LED initialization fails so KEY_RFKILL input
+  handling remains functional.
+- Keep the existing KEY_RFKILL input handling and device name intact
+  (do not rename it to "Asus Keyboard").
+- Unregister the LED before hid_hw_stop() on remove and probe error.
 
-Because PWKB[1] is already 0x55 (33% duty cycle), the dimmest WMI
-level is overly bright in dark environments and userspace cannot use
-the full 8-bit PWM range supported by the hardware.
-
-Add a kbd_led_ec_pwm quirk flag in struct quirk_entry and enable it
-for the ASUS ExpertBook P5440FA in asus-nb-wmi. When standard WMI
-keyboard backlight presence is detected and both ST9E/ST8E methods
-resolve and read cleanly:
-- Expose max_brightness = 255 on asus::kbd_backlight.
-- Read/write EC PWM directly via ST8E/ST9E serialized under
-  asus_wmi_eval_lock.
-- Clamp brightness writes to asus->kbd_led.max_brightness instead of
-  the fixed 3-level ASUS_EV_MAX_BRIGHTNESS.
-- Step Fn+F3 / Fn+F4 along a 16-level perceptual curve (gamma ~1.8):
-  because asus-wmi handles keyboard brightness hotkeys in-kernel
-  rather than emitting KEY_KBDILLUM* events, stepping by +/-1 over
-  0..255 would require 255 presses to span the range.
-
-Tested on ASUS ExpertBook P5440FA (BIOS P5440FA.317): verified sysfs
-0..255 read/write, Fn+F3/Fn+F4 hotkey stepping, and
-brightness_hw_changed notifications (backported to the running 7.3
-kernel; compile-tested against pdx86/for-next).
+Tested on ASUS ExpertBook P5440FA (BIOS P5440FA.317): bound hid-asus
+to APMD0001:00 (0B05:0220) and verified /sys/class/leds/asus::airplane
+manual sysfs toggling, automatic rfkill-none trigger syncing with
+rfkill block/unblock, intact APMD0001:00 input name and KEY_RFKILL
+capability, and clean driver unbind (backported to running 7.3 kernel;
+compile-tested against hid/for-next).
 
 Signed-off-by: Abdullah Aamir <abu378072@gmail.com>
 ---
- drivers/platform/asus/asus-nb-wmi.c |  15 +++
- drivers/platform/asus/asus-wmi.c    | 165 ++++++++++++++++++++++++++--
- drivers/platform/asus/asus-wmi.h    |   1 +
- 3 files changed, 171 insertions(+), 10 deletions(-)
+ drivers/hid/hid-asus.c | 94 ++++++++++++++++++++++++++++++++++++++++--
+ drivers/hid/hid-ids.h  |  1 +
+ 2 files changed, 92 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/platform/asus/asus-nb-wmi.c b/drivers/platform/asus/asus-nb-wmi.c
-index ef8d6bca5..cfc731cd6 100644
---- a/drivers/platform/asus/asus-nb-wmi.c
-+++ b/drivers/platform/asus/asus-nb-wmi.c
-@@ -103,6 +103,12 @@ static struct quirk_entry quirk_asus_b9406caa = {
- 	.kbd_led_no_readback = true,
+diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
+index e41874df5..8d0bd7ed4 100644
+--- a/drivers/hid/hid-asus.c
++++ b/drivers/hid/hid-asus.c
+@@ -45,6 +45,8 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
+ 
+ #define E1239T_TP_TOGGLE_REPORT_ID 0x05
+ #define T100CHI_MOUSE_REPORT_ID 0x06
++#define FEATURE_RFKILL_LED_REPORT_ID 0x04
++#define FEATURE_RFKILL_LED_REPORT_SIZE 2
+ #define FEATURE_REPORT_ID 0x0d
+ #define INPUT_REPORT_ID 0x5d
+ #define FEATURE_KBD_REPORT_ID 0x5a
+@@ -104,6 +106,7 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
+ #define QUIRK_HID_FN_LOCK		BIT(14)
+ #define QUIRK_FILTER_CAMERA_COMPANION	BIT(15)
+ #define QUIRK_ZENBOOK_DUO_KEYBOARD	BIT(16)
++#define QUIRK_RFKILL_LED		BIT(17)
+ 
+ #define I2C_KEYBOARD_QUIRKS			(QUIRK_FIX_NOTEBOOK_REPORT | \
+ 						 QUIRK_NO_INIT_REPORTS | \
+@@ -154,6 +157,11 @@ struct asus_xgm_led {
+ 	struct hid_device *hdev;
  };
  
-+/* P5440FA: EC supports 256-level keyboard backlight PWM via ST9E/ST8E */
-+static struct quirk_entry quirk_asus_p5440fa = {
-+	.wmi_backlight_set_devstate = true,
-+	.kbd_led_ec_pwm = true,
++struct asus_rfkill_led {
++	struct led_classdev cdev;
++	struct hid_device *hdev;
 +};
 +
- static struct quirk_entry quirk_asus_q500a = {
- 	.filter_i8042_e1_extended_codes = true,
- 	.wmi_backlight_set_devstate = true,
-@@ -195,6 +201,15 @@ static const struct dmi_system_id asus_quirks[] = {
- 		},
- 		.driver_data = &quirk_asus_b9406caa,
- 	},
-+	{
-+		.callback = dmi_matched,
-+		.ident = "ASUS ExpertBook P5440FA",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
-+			DMI_MATCH(DMI_BOARD_NAME, "P5440FA"),
-+		},
-+		.driver_data = &quirk_asus_p5440fa,
-+	},
- 	{
- 		.callback = dmi_matched,
- 		.ident = "ASUSTeK COMPUTER INC. Q500A",
-diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asus-wmi.c
-index 552080ff5..f3c386de5 100644
---- a/drivers/platform/asus/asus-wmi.c
-+++ b/drivers/platform/asus/asus-wmi.c
-@@ -150,6 +150,12 @@ module_param(fnlock_default, bool, 0444);
- #define ASUS_USB0_PWR_EC0_CSEE_OFF	0xB7
- #define ASUS_USB0_PWR_EC0_CSEE_ON	0xB8
+ struct asus_touchpad_info {
+ 	int max_x;
+ 	int max_y;
+@@ -181,6 +189,7 @@ struct asus_drvdata {
+ 	struct asus_hid_listener listener;
+ 	bool fn_lock;
+ 	struct asus_xgm_led *xgm_led;
++	struct asus_rfkill_led *rfkill_led;
+ };
  
-+#define ASUS_KBD_PWM_MAX_BRIGHTNESS	255
-+#define ASUS_EC_METHOD_SET_PWM		"\\_SB.PCI0.LPCB.EC0.ST9E"
-+#define ASUS_EC_METHOD_GET_PWM		"\\_SB.PCI0.LPCB.EC0.ST8E"
-+#define ASUS_EC_REG_KBD_PWM		0x1F
-+#define ASUS_EC_KBD_PWM_MASK		0xFF
-+
- static const char * const ashs_ids[] = { "ATK4001", "ATK4002", NULL };
- 
- static int throttle_thermal_policy_write(struct asus_wmi *);
-@@ -259,7 +265,10 @@ struct asus_wmi {
- 	int kbd_led_wk;
- 	bool kbd_led_notify;
- 	bool kbd_led_avail;
-+	bool kbd_led_pwm;
- 	bool kbd_led_registered;
-+	acpi_handle kbd_pwm_set_handle;
-+	acpi_handle kbd_pwm_get_handle;
- 	struct led_classdev lightbar_led;
- 	int lightbar_led_wk;
- 	struct led_classdev micmute_led;
-@@ -1894,19 +1903,141 @@ static enum led_brightness tpd_led_get(struct led_classdev *led_cdev)
- 	return read_tpd_led_state(asus);
+ static int asus_report_battery(struct asus_drvdata *, u8 *, int);
+@@ -1265,6 +1274,34 @@ static int asus_xgm_led_set(struct led_classdev *led_cdev, enum led_brightness v
+ 	return 0;
  }
  
-+/* Perceptual 16-step curve (gamma ~1.8) for EC PWM hotkey stepping */
-+static const u8 asus_kbd_pwm_steps[] = {
-+	0, 6, 10, 16, 25, 36, 49, 63, 76, 94, 113, 134, 156, 179, 204, 229, 255
-+};
-+
-+static void asus_kbd_pwm_set(struct asus_wmi *asus, int value)
++static int asus_rfkill_led_set(struct led_classdev *led_cdev,
++			       enum led_brightness value)
 +{
-+	u8 pwm = clamp_val(value, 0, ASUS_KBD_PWM_MAX_BRIGHTNESS);
-+	union acpi_object args[3] = {
-+		{ .integer = { .type = ACPI_TYPE_INTEGER,
-+			       .value = ASUS_EC_REG_KBD_PWM } },
-+		{ .integer = { .type = ACPI_TYPE_INTEGER,
-+			       .value = ASUS_EC_KBD_PWM_MASK } },
-+		{ .integer = { .type = ACPI_TYPE_INTEGER,
-+			       .value = pwm } },
++	struct asus_rfkill_led *led =
++		container_of(led_cdev, struct asus_rfkill_led, cdev);
++	/* Inverted polarity: 0x00 turns the airplane LED on, 0x01 turns it off */
++	const u8 buf[FEATURE_RFKILL_LED_REPORT_SIZE] = {
++		FEATURE_RFKILL_LED_REPORT_ID,
++		value == LED_OFF ? 0x01 : 0x00,
 +	};
-+	struct acpi_object_list arg_list = {
-+		.count = ARRAY_SIZE(args),
-+		.pointer = args,
-+	};
-+	acpi_status status;
++	int ret;
 +
-+	guard(mutex)(&asus_wmi_eval_lock);
-+	status = acpi_evaluate_object(asus->kbd_pwm_set_handle, NULL,
-+				      &arg_list, NULL);
-+	if (ACPI_FAILURE(status))
-+		dev_dbg(&asus->platform_device->dev,
-+			"Failed to set keyboard backlight PWM: %#x\n", status);
-+}
-+
-+static int asus_kbd_pwm_get(struct asus_wmi *asus, int *level)
-+{
-+	union acpi_object args[2] = {
-+		{ .integer = { .type = ACPI_TYPE_INTEGER,
-+			       .value = ASUS_EC_REG_KBD_PWM } },
-+		{ .integer = { .type = ACPI_TYPE_INTEGER,
-+			       .value = 0x00 } },
-+	};
-+	struct acpi_object_list arg_list = {
-+		.count = ARRAY_SIZE(args),
-+		.pointer = args,
-+	};
-+	unsigned long long res;
-+	acpi_status status;
-+
-+	scoped_guard(mutex, &asus_wmi_eval_lock)
-+		status = acpi_evaluate_integer(asus->kbd_pwm_get_handle, NULL,
-+					       &arg_list, &res);
-+	if (ACPI_FAILURE(status))
++	ret = asus_kbd_set_report(led->hdev, buf, sizeof(buf));
++	if (ret < 0) {
++		if (ret != -ENODEV)
++			hid_err(led->hdev, "Unable to set rfkill led state: %d\n",
++				ret);
++		return ret;
++	}
++	if (ret != sizeof(buf)) {
++		hid_err(led->hdev,
++			"Unexpected partial transfer for rfkill led: %d\n", ret);
 +		return -EIO;
++	}
 +
-+	if (level)
-+		*level = min_t(unsigned long long, res,
-+			       ASUS_KBD_PWM_MAX_BRIGHTNESS);
 +	return 0;
 +}
 +
-+static int asus_kbd_pwm_step_up(int current_val)
-+{
-+	size_t i;
-+
-+	for (i = 0; i < ARRAY_SIZE(asus_kbd_pwm_steps); i++) {
-+		if (asus_kbd_pwm_steps[i] > current_val)
-+			return asus_kbd_pwm_steps[i];
-+	}
-+	return ASUS_KBD_PWM_MAX_BRIGHTNESS;
-+}
-+
-+static int asus_kbd_pwm_step_down(int current_val)
-+{
-+	int i;
-+
-+	for (i = ARRAY_SIZE(asus_kbd_pwm_steps) - 1; i >= 0; i--) {
-+		if (asus_kbd_pwm_steps[i] < current_val)
-+			return asus_kbd_pwm_steps[i];
-+	}
-+	return 0;
-+}
-+
-+static void asus_kbd_pwm_init(struct asus_wmi *asus, int *led_val)
-+{
-+	acpi_handle set_handle, get_handle;
-+	int val;
-+
-+	if (!asus->kbd_led_avail || !asus->driver->quirks->kbd_led_ec_pwm)
-+		return;
-+
-+	if (!acpi_has_method(NULL, ASUS_EC_METHOD_SET_PWM) ||
-+	    ACPI_FAILURE(acpi_get_handle(NULL, ASUS_EC_METHOD_SET_PWM,
-+					 &set_handle)) ||
-+	    ACPI_FAILURE(acpi_get_handle(NULL, ASUS_EC_METHOD_GET_PWM,
-+					 &get_handle)))
-+		return;
-+
-+	asus->kbd_pwm_set_handle = set_handle;
-+	asus->kbd_pwm_get_handle = get_handle;
-+	if (asus_kbd_pwm_get(asus, &val)) {
-+		asus->kbd_pwm_set_handle = NULL;
-+		asus->kbd_pwm_get_handle = NULL;
-+		return;
-+	}
-+
-+	asus->kbd_led_pwm = true;
-+	asus->kbd_led.max_brightness = ASUS_KBD_PWM_MAX_BRIGHTNESS;
-+	*led_val = val;
-+	dev_dbg(&asus->platform_device->dev,
-+		"Using 256-level EC PWM keyboard backlight control\n");
-+}
-+
- static void kbd_led_update(struct asus_wmi *asus)
+ static int asus_input_configured(struct hid_device *hdev, struct hid_input *hi)
  {
--	int ctrl_param = 0;
-+	int value;
- 
- 	scoped_guard(spinlock_irqsave, &asus_ref.lock)
--		ctrl_param = 0x80 | (asus->kbd_led_wk & 0x7F);
--	asus_wmi_set_devstate(ASUS_WMI_DEVID_KBD_BACKLIGHT, ctrl_param, NULL);
-+		value = asus->kbd_led_wk;
-+
-+	if (asus->kbd_led_pwm) {
-+		asus_kbd_pwm_set(asus, value);
-+		return;
-+	}
-+
-+	asus_wmi_set_devstate(ASUS_WMI_DEVID_KBD_BACKLIGHT,
-+			      0x80 | (value & 0x7F), NULL);
+ 	struct input_dev *input = hi->input;
+@@ -1557,6 +1594,38 @@ asus_xgm_init_err:
+ 	return ret;
  }
  
- static int kbd_led_read(struct asus_wmi *asus, int *level, int *env)
- {
- 	int retval;
- 
-+	if (asus->kbd_led_pwm) {
-+		if (env)
-+			*env = 0;
-+		return asus_kbd_pwm_get(asus, level);
++static int asus_rfkill_led_init(struct hid_device *hdev,
++				struct asus_drvdata *drvdata)
++{
++	struct asus_rfkill_led *led;
++	int ret;
++
++	led = devm_kzalloc_obj(&hdev->dev, *led);
++	if (!led)
++		return -ENOMEM;
++
++	led->hdev = hdev;
++	led->cdev.name = "asus::airplane";
++	led->cdev.brightness = LED_OFF;
++	led->cdev.max_brightness = LED_ON;
++	led->cdev.brightness_set_blocking = asus_rfkill_led_set;
++	led->cdev.default_trigger = "rfkill-none";
++	led->cdev.flags = LED_CORE_SUSPENDRESUME;
++
++	ret = asus_rfkill_led_set(&led->cdev, led->cdev.brightness);
++	if (ret)
++		return ret;
++
++	ret = devm_led_classdev_register(&hdev->dev, &led->cdev);
++	if (ret) {
++		hid_err(hdev, "Asus failed to register rfkill led: %d\n", ret);
++		return ret;
 +	}
 +
- 	/*
- 	 * bits 0-2: level
- 	 * bit 7: light on/off
-@@ -1938,7 +2069,8 @@ static void do_kbd_led_set(struct led_classdev *led_cdev, int value)
- 	asus = container_of(led_cdev, struct asus_wmi, kbd_led);
- 
- 	scoped_guard(spinlock_irqsave, &asus_ref.lock)
--		asus->kbd_led_wk = clamp_val(value, 0, ASUS_EV_MAX_BRIGHTNESS);
-+		asus->kbd_led_wk = clamp_val(value, 0,
-+					     asus->kbd_led.max_brightness);
- 
- 	if (asus->kbd_led_avail)
- 		kbd_led_update(asus);
-@@ -1962,7 +2094,8 @@ static int kbd_led_set(struct led_classdev *led_cdev, enum led_brightness value)
- static void kbd_led_set_by_kbd(struct asus_wmi *asus, int value)
++	drvdata->rfkill_led = led;
++	return 0;
++}
++
+ static int __maybe_unused asus_resume(struct hid_device *hdev)
  {
- 	scoped_guard(spinlock_irqsave, &asus_ref.lock) {
--		asus->kbd_led_wk = clamp_val(value, 0, ASUS_EV_MAX_BRIGHTNESS);
-+		asus->kbd_led_wk = clamp_val(value, 0,
-+					     asus->kbd_led.max_brightness);
- 		asus->kbd_led_notify = true;
- 	}
- 	queue_work(asus->led_workqueue, &asus->kbd_led_work);
-@@ -2188,6 +2321,7 @@ static int asus_wmi_led_init(struct asus_wmi *asus)
- 	asus->kbd_led.max_brightness = ASUS_EV_MAX_BRIGHTNESS;
- 	asus->kbd_led_avail = !asus->driver->quirks->kbd_led_no_wmi &&
- 			      !kbd_led_read(asus, &led_val, NULL);
-+	asus_kbd_pwm_init(asus, &led_val);
- 	INIT_WORK(&asus->kbd_led_work, kbd_led_update_all);
- 
- 	if (asus->kbd_led_avail) {
-@@ -4737,18 +4871,29 @@ static void asus_wmi_handle_event_code(int code, struct asus_wmi *asus)
- 		led_value = asus->kbd_led_wk;
- 
- 	if (code == NOTIFY_KBD_BRTUP) {
--		kbd_led_set_by_kbd(asus, led_value + 1);
-+		int next = asus->kbd_led_pwm ?
-+			   asus_kbd_pwm_step_up(led_value) : led_value + 1;
-+
-+		kbd_led_set_by_kbd(asus, next);
- 		return;
- 	}
- 	if (code == NOTIFY_KBD_BRTDWN) {
--		kbd_led_set_by_kbd(asus, led_value - 1);
-+		int next = asus->kbd_led_pwm ?
-+			   asus_kbd_pwm_step_down(led_value) : led_value - 1;
-+
-+		kbd_led_set_by_kbd(asus, next);
- 		return;
- 	}
- 	if (code == NOTIFY_KBD_BRTTOGGLE) {
--		if (led_value >= ASUS_EV_MAX_BRIGHTNESS)
--			kbd_led_set_by_kbd(asus, 0);
-+		int next;
-+
-+		if (led_value >= (int)asus->kbd_led.max_brightness)
-+			next = 0;
-+		else if (asus->kbd_led_pwm)
-+			next = asus_kbd_pwm_step_up(led_value);
- 		else
--			kbd_led_set_by_kbd(asus, led_value + 1);
-+			next = led_value + 1;
-+		kbd_led_set_by_kbd(asus, next);
- 		return;
+ 	struct asus_drvdata *drvdata = hid_get_drvdata(hdev);
+@@ -1715,6 +1784,14 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ 		}
  	}
  
-diff --git a/drivers/platform/asus/asus-wmi.h b/drivers/platform/asus/asus-wmi.h
-index 14f2c6c8b..ea84733dc 100644
---- a/drivers/platform/asus/asus-wmi.h
-+++ b/drivers/platform/asus/asus-wmi.h
-@@ -42,6 +42,7 @@ struct quirk_entry {
- 	bool wmi_ignore_fan;
- 	bool filter_i8042_e1_extended_codes;
- 	bool kbd_led_no_wmi;
-+	bool kbd_led_ec_pwm;
- 	int key_wlan_event;
- 	enum asus_wmi_tablet_switch_mode tablet_switch_mode;
- 	int wapf;
++	if ((drvdata->quirks & QUIRK_RFKILL_LED) &&
++	    asus_has_report_id(hdev, FEATURE_RFKILL_LED_REPORT_ID)) {
++		ret = asus_rfkill_led_init(hdev, drvdata);
++		if (ret)
++			hid_warn(hdev, "Failed to initialize rfkill led: %d\n",
++				 ret);
++	}
++
+ 	/* Laptops keyboard backlight is always at 0x5a */
+ 	if (is_vendor && (drvdata->quirks & QUIRK_USE_KBD_BACKLIGHT) &&
+ 	    (asus_has_report_id(hdev, FEATURE_KBD_REPORT_ID)) &&
+@@ -1722,10 +1799,13 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ 		hid_warn(hdev, "Failed to initialize backlight.\n");
+ 
+ 	/*
+-	 * For ROG and Zenbook Duo keyboards, skip rename for consistency and
+-	 * ->input check as some devices do not have inputs.
++	 * For ROG, Zenbook Duo keyboards, and standalone RFKILL devices, skip
++	 * rename for consistency and ->input check as some devices do not have
++	 * inputs.
+ 	 */
+-	if (drvdata->quirks & (QUIRK_ROG_NKEY_KEYBOARD | QUIRK_ZENBOOK_DUO_KEYBOARD))
++	if (drvdata->quirks & (QUIRK_ROG_NKEY_KEYBOARD |
++			       QUIRK_ZENBOOK_DUO_KEYBOARD |
++			       QUIRK_RFKILL_LED))
+ 		return 0;
+ 
+ 	/*
+@@ -1755,6 +1835,9 @@ err_stop_hw:
+ 	if (drvdata->xgm_led)
+ 		devm_led_classdev_unregister(&hdev->dev, &drvdata->xgm_led->cdev);
+ 
++	if (drvdata->rfkill_led)
++		devm_led_classdev_unregister(&hdev->dev, &drvdata->rfkill_led->cdev);
++
+ 	asus_worker_stop(drvdata->worker);
+ 	hid_hw_stop(hdev);
+ 	return ret;
+@@ -1770,6 +1853,9 @@ static void asus_remove(struct hid_device *hdev)
+ 	if (drvdata->xgm_led)
+ 		devm_led_classdev_unregister(&hdev->dev, &drvdata->xgm_led->cdev);
+ 
++	if (drvdata->rfkill_led)
++		devm_led_classdev_unregister(&hdev->dev, &drvdata->rfkill_led->cdev);
++
+ 	asus_worker_stop(drvdata->worker);
+ 	hid_hw_stop(hdev);
+ }
+@@ -1909,6 +1995,8 @@ static const struct hid_device_id asus_devices[] = {
+ 	  I2C_KEYBOARD_QUIRKS | QUIRK_FILTER_CAMERA_COMPANION },
+ 	{ HID_I2C_DEVICE(USB_VENDOR_ID_ASUSTEK,
+ 		USB_DEVICE_ID_ASUSTEK_I2C_TOUCHPAD), I2C_TOUCHPAD_QUIRKS },
++	{ HID_I2C_DEVICE(USB_VENDOR_ID_ASUSTEK,
++		USB_DEVICE_ID_ASUSTEK_I2C_APMD), QUIRK_RFKILL_LED },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_ASUSTEK,
+ 		USB_DEVICE_ID_ASUSTEK_ROG_KEYBOARD1), QUIRK_USE_KBD_BACKLIGHT },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_ASUSTEK,
+diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+index f84166707..07180044f 100644
+--- a/drivers/hid/hid-ids.h
++++ b/drivers/hid/hid-ids.h
+@@ -227,6 +227,7 @@
+ #define USB_DEVICE_ID_ASUSTEK_I2C_KEYBOARD	0x8585
+ #define USB_DEVICE_ID_ASUSTEK_I2C_ZENBOOK_KEYBOARD	0x4b42
+ #define USB_DEVICE_ID_ASUSTEK_I2C_TOUCHPAD	0x0101
++#define USB_DEVICE_ID_ASUSTEK_I2C_APMD		0x0220
+ #define USB_DEVICE_ID_ASUSTEK_ROG_KEYBOARD1 0x1854
+ #define USB_DEVICE_ID_ASUSTEK_ROG_KEYBOARD2 0x1837
+ #define USB_DEVICE_ID_ASUSTEK_ROG_KEYBOARD3 0x1822
 -- 
 2.55.0
 
