@@ -1,98 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797087382;
-	b=tiEY/g0HsxoCozIJU5KK337Tua46Hrm1mFxDmTfFhxNp8vR9xHKs8gvcsGLn/YFgBiqq
-	 JRSJPoJoWz14bKWWXo4c+sqS/+xqMHAgANPlSdRLjjcQSUON20YjQyPDigxNu6olm3bkx
-	 cfoefCMNMK75DHStxHd3My8xsbxpjGsrru0ZMmyn9SQXyQoU38hwhXpHKlqYohjUfScCk
-	 Woq9g7AdeqFTlNJmxN6XeclINaKSJA6oLN1qiBufhtla9i4iidqYzvok3TPQoWXkbeTmc
-	 f5sZ22rHY9bF9Q7DHApzP1dnyQFO9INSHtF+hZJ47M/PprzuUNaH3jP8AG42X3NUTHA==
+	t=1797087384;
+	b=AoaB7oB+mTNdMYagk5shiCYppZvUKXTQIbg1TTn6Yth1mzUWO6/NPChfet+YOjmMPkwj
+	 EQocHMVur+8n01amcsnUWpJkl2uVezUSmKROi+7bhhfjYw8GG+He4nH4lvlRSLgk1eta0
+	 hTUMLl3c7LCpvv+HuS/CydYMWD4FzRCJBE7CZuR0pjWQbRE4nfD38hwuq6k31zipxOaOV
+	 LRd2Mt+mD7w6/sQK0/yQhETdig7B9iKNUn3RGSX6z3Fg3S08lUx49vifSTdO1Y4r3QVNP
+	 ep6jAbn0SD72HmREjSH/1Vw+2S/Fcohn8vI4LuMoEjTISX/1PAS1+Gaty0moBvJ/3LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797087382;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087384;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:X-Google-Original-Message-ID:Date:From:To:Cc:Subject:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Rw/zESvXOop5nragUwD0du406Ma5BsNg0v1e47Y0h7w=;
-	b=uIZsg213GocpxfkYtuTGFwC8Xxp5vbPj4EwltLngi7QUzaK2ompU/Yu4jGVB15OsAwrB
-	 ikEw1DG0j5wuJ4pOr7GRhkCHXfZ230MHxS6BI3gFnVO6tevGAnP64f4/n7fy4Tb7H69Po
-	 DkDq9SAK6RoEq71SCLYJ2cBmKhmio1BtuGFNbsmtYPe1cUgCvl1hlfLPERe7zbrbAPG88
-	 fVHmEJx/1Swsi5xOy3xEJdzHuZPKaGOoo9+i+6iCLk09kHKOLwXhvDSO71V9Gd09p4Vk5
-	 YSME/5IlSv421CtoKVYaecHq4p5EXtSn0+f6Zmrm7TOYEovceEHBqhr3Fb03/BA1OMQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9ugjr5mAraEU1cfakRIn+Dfkbh3k8ri2PJfX+DoHksU=;
+	b=wyA5BUiFOvY1za2SO+RLORzOR+9FGoodQoEkwyPufZ1sdBF8P0gbVt90aedKklqMupew
+	 s96MOvZUW6T3fw7aZcMv6BheM2Tf8EeinKiarhaRV8aHKzKPilTVVTuWDfmiU0x3S+sbw
+	 jQ41k1RDfYdc5//6zqYbtEUwSxetNu2X0Lc/Zfgg4SO2AoRLMW57NsZXEOA0p/hmXcT2/
+	 s6M3WSplLwuWvcx2UQ13WVf9pYC2LjhHylvzNwqVFaQ0u0NYEgUy/CrEZAhi/FGSDYTAn
+	 RNubMErnD+KMC8vo1MzQXQ/GCwqtQF561srTTs4dMV05Gw4SoArocNxuYDcCYPlHWNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h+xVfEGo;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dmarc=fail header.from=isslab.korea.ac.kr;
+	spf=none smtp.mailfrom=isslab.korea.ac.kr;
+	dkim=pass header.d=isslab-korea-ac-kr.20260707.gappssmtp.com header.i=@isslab-korea-ac-kr.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=uIeYbdl9;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E84606A325
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 14:56:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80E84606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3DB2606A338
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 14:56:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3DB2606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=isslab.korea.ac.kr
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=isslab.korea.ac.kr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h+xVfEGo
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-491971ac844so1439908f8f.2
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 06:56:21 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=isslab-korea-ac-kr.20260707.gappssmtp.com header.i=@isslab-korea-ac-kr.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=uIeYbdl9
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e8253e8cc1so1166692b3a.1
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 06:56:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797087380; x=1797692180; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:subject:cc:to:from:date:message-id:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Rw/zESvXOop5nragUwD0du406Ma5BsNg0v1e47Y0h7w=;
-        b=h+xVfEGoJt0J3diAEz57KphTZBwQepg+2j4GsN1Ko31ABUL7xckmuN+lpHlMlqEt3j
-         Ltu9efdVKtZIvTGocw0MGyqWhptcSYCOnTRLACdOuxoBxphjWqyBJdltpaKJktXcEean
-         E3PwBITiQll0I9j/bm+xH1NQ8FgwQgP1QOykiy3EIiPeQzfUfBmW4iOQ4GthNF3aA3i2
-         wHSeP+oB28VZ7E0OLdvcRPAYhaXUYBlKtyW80J4bviTqYWPgT392jkMlKPkww4JINUPn
-         T9WS3+Oo4kzz43eVrqeo12cKpjoIOATGfdtxjXsQXPc9prFQV1KKZxWCIMRgmQSiQ2Ch
-         XpUA==
+        d=isslab-korea-ac-kr.20260707.gappssmtp.com; s=20260707; t=1797087382; x=1797692182; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9ugjr5mAraEU1cfakRIn+Dfkbh3k8ri2PJfX+DoHksU=;
+        b=uIeYbdl9nnQB79PBU8XT/HA/Tu4pTyivvdT/1o0HGoQ2wGnkDItSvToXWmf0XFEPDq
+         qGi76flXout7Resxu9aVNRMuHsVoyzcHhLwtgmpwevzwiQGobYXFjUvA6jvRcdtPCOQd
+         LCICJnZlKArVOOdI1X/yXrk8Ck9m/twDTZRaeoFFELVsUu30VsjyGoKJ/lbzuAtC6bWK
+         xRacNQYYn9nvkyz+PDcsWBRqCseClt6GMkqrtLhLzruV52LP2xPxVOihxphNtA9TaesR
+         HUT4xzOKyEiFlitqECF2WEC3XN/GbIK5+G9WA9o6tytfLprOarh1ZndoCLnPH5GROQV1
+         A+LQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797087380; x=1797692180;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:subject:cc:to:from:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Rw/zESvXOop5nragUwD0du406Ma5BsNg0v1e47Y0h7w=;
-        b=mS8W251jM3WMysLrfy9RtcRKaRPrmuRsOVgtEq7whwq1dBMQ1GO6xqoaGAgzuLBQfz
-         oXS++LtDjbKjEnqwb+2VWDi5n/DGer9YRxhUD9yaPhHS/wgg1ul9BPH7AH6LTvjFBx6d
-         InvLw4wfsVTPJjDK5WfYG5CQa97Fj87B7OPy+bHzfYBN5DAMNT3nSM9wE+xqpqr+Orgs
-         HjznXft4hGBeyO4QNZ/GX2Y+7flz2MY5X/BCw14Aj2dzVW9QuAFUxB3In8tTCp+mWFyt
-         sxp2x9Y8gE5RnRhl2J361RVA9i5irzjltdbiKdkyY/czfeJJEoBjrx855jhD0GEV0caY
-         /1qA==
-X-Forwarded-Encrypted: i=1; AL+hErFdoqLIf7IPdOZkfzh212eE66KFtei545XMRhJ12i/O1PQCNTru6UfUkZcQ8UTUM3pkTWsLmaVyjEGcvv4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFoHyDsx4tjvKJJ2XFdPUtyq/8sBtosxK6kqWz3OF7PFEqHAGOJ
-	xjVRd/OGKm3i0kgGHxVLzzXbWqS6Ee+4i+6NXpc4ik8iPVSlpBV8Pehk
-X-Gm-Gg: AZFdTZe6QFsMnxyk/66kyUAt3liQRaELzs7evFykVaByBNhX3qYueTiy4WOS6jXdUvV
-	E/fgAEidtwcbOxQtp7WDOcoqlHO8w0/3RAw4iaqkJ8Ix/4o0R/g17i+AJ7KSJwxEmS3qQhtIlZF
-	s9qSGS48dwnx+uXyFYpY4BHq7mPlvZpT7dlVIxXKZEFf5D6PdNJZHkg2Wuo+97CG86NxJw23R/4
-	5Mjid+iMH86nzTCilcooHb9OgcbV2XTT8zUDPPawBLHnY3xZPgGfLC3AEmuVFoLJ8+08O8jxzM5
-	yTSplGqUWwh4uwO/jx2Z/yLQsIE/0TVIDDdKb2P4OmXZn8iLH4MuHo73kLXpwR2CtwaPv4B4dZc
-	jCE7q/pjqIbX24TeVDFsN5vLp+Ej7qNHTRPunDjwexXMYVkqzu+Fh1zBiZOSdUPcss3krMzMmQF
-	1z2DIrv2cdRCJGidEEFBYDuo5iYs/BtCiS1xZtlw0OLaBC1PFLWtegQikRvkMfwWhc2H6nWJT+9
-	njc7vj8EXkA5Vf4/pwUDcnBRCItPgUbbaTE+kYrNZJ3geQM3rWiVy0XlVKny6wh7fLg2L2G8ohN
-	Nhz6t5VgrdghNeIuBbpJUxpb9ehCzMd4CbiybJIBGvGYD5X8jopNUwowEqCVmLam3IqVqIIKxGM
-	4eG+c78VXVLbk+a/m
-X-Received: by 2002:a05:6000:2309:b0:4a6:4862:28fc with SMTP id ffacd0b85a97d-4e5572ea5b3mr2127877f8f.7.1797087379802;
-        Sat, 12 Dec 2026 06:56:19 -0800 (PST)
-Received: from Ansuel-XPS. (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b33eesm13214303f8f.9.2026.12.12.06.56.18
+        d=1e100.net; s=20260707; t=1797087382; x=1797692182;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9ugjr5mAraEU1cfakRIn+Dfkbh3k8ri2PJfX+DoHksU=;
+        b=PnfEURsSPz05bwRTGlmihWe2p9HmRZt2lpGLBsuk4d3/gZy+qL3tfYUUw01FbRqhSb
+         aahiupzHVuONW88zTlYJErijOqxkgz1Arw49nZCoZ8uUmfqSwliy6QaofgYLKc1tUazD
+         H7+Q/+NB2n0pmfPXnwfzDGgKqh3IAJReIAyk55MrHqO1oAGCLhLQtyd1cM6NA+8a7pF4
+         gfMsknPEN+hkjW+8Ff3ipXgnFQGOHLmWCgC8HgJ1GMu9bJRIkJDeudjBZIGRYcneLnnZ
+         iSI7/KfCARZFx9hYbs2uIfprFy8nho3VWbSRjIKO1t14DtDUplBF9dF33BQUgiNzqM3B
+         j3oA==
+X-Forwarded-Encrypted: i=1; AL+hErHPaqlSRCUrUg/eVXJhL5H+QLOZHnxwLEyeHLddTOUFYxpIfR2UghoKp8DZA4BHa6p0ctHvLZin2bXwR1I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGZjjpiVmgFWJvt0Gp/W+Iwuj8Vmc6izPbTMz1YA+e+rcOV4qVT
+	84Qmb/5S0LS+kbcT4u6bS7uyZkBAbNPmXvLpj1CPcBfpYI1qVy2RnVp24IjIccmTd+M=
+X-Gm-Gg: AZFdTZeLnE/IAx4YloIL9uzIOfVfS/1HV0xIhSwyhq72M/kq/9vl+q/V42AGUXIG+n8
+	ldIcwRyYdqzDdlIWMbQx2Ib6H5MlAEcCzPG5ORlRQ2vY1N5H+lXTakMPj2o4oIfj3BSDh7pVu8+
+	D9+YPzoadYObD8aVNo7y/lPk0h9joPFXJE90uqQ9oKNLOmvj0yTT3gbUUet4iuYtcpcUKM0G8jD
+	5WDTc2gTiehNEnYrbSt4fdlX3hDNypaAapASK0OCyh4J6ZQ6bsjn1C4cTIzfLLvqjMeC5v/6WKj
+	UWRJIULvARxfxKFXKjDZGnBQIjUj9NqApl0PMd6R8/EdNWGQVwzAPk8TQKLeQpbkMD9Km8xZOYM
+	MkCfmv5WmtQ5ipNt0ZRRCfCNzC30e8HwY+Vhcdgvhoy3sdd2sDt0VDQoTJVzLHogZJpvMPeZMzZ
+	B8wZsCnOuwAXJJFUtE50DbfFXPwQU92tNCFc69Vj5Zk9SD5l5GXWUlKMIJFUXenyiyK2GtQ3CAO
+	4QOa+xBWslxB3WkNWHcqCWOgAOFqN1Eu1hu80qXHlDyeS6aS5FiMTycm2+CWFgg+OyNaClIqmmD
+	V8Zv//+gs7ZfILtHgqfRMhpUME202kybD86FmovnpX69syfIFNIzwscO3vAQeen+oR3vZFmENeR
+	tsQ6ucOeYxPGFkKOlvS6pEdees5xoVBawR4leqA==
+X-Received: by 2002:a17:90a:1096:b0:3b8:a67f:995e with SMTP id 98e67ed59e1d1-3b8e9d2c24bmr603797a91.1.1797087381805;
+        Sat, 12 Dec 2026 06:56:21 -0800 (PST)
+Received: from yhlee-960QFG.Davolink ([2406:5900:1044:110c:c5d0:1cb6:12ad:926d])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf08f1f9sm8822041a91.14.2026.12.12.06.56.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 06:56:19 -0800 (PST)
-Message-ID: <6b1d6093.11635741.f2518.c166@mx.google.com>
-X-Google-Original-Message-ID: <ax1gkGZJkWPr8W7P@Ansuel-XPS.>
-Date: Sat, 12 Dec 2026 15:56:16 +0100
-From: Christian Marangi <ansuelsmth@gmail.com>
-To: Alex Guo <alexguo1023@gmail.com>
-Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net: dsa: qca8k: hide multicast addresses from
- "bridge fdb show"
-References: <179707898833.2592380.187092426537116975@gmail.com>
+        Sat, 12 Dec 2026 06:56:20 -0800 (PST)
+From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+To: kbusch@kernel.org,
+	hch@lst.de,
+	sagi@grimberg.me
+Cc: linux-nvme@lists.infradead.org,
+	axboe@kernel.dk,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v13] nvme-tcp: stop a queue that never went live
+Date: Sat, 12 Dec 2026 23:56:11 +0900
+Message-ID: <20261212145611.420840-1-yhlee@isslab.korea.ac.kr>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,32 +98,376 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179707898833.2592380.187092426537116975@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 12, 2026 at 12:36:28PM +0000, Alex Guo wrote:
-> qca8k_port_mdb_add() loads multicast groups into the same ATU table that
-> holds the unicast FDB entries, with the port set in the entry's port
-> mask. qca8k_port_fdb_dump() walks the ATU with a NEXT search filtered
-> only by port and reports every entry it finds through the FDB dump
-> callback, without looking at the address type.
-> 
-> As a result, every MDB group on a qca8k user port, added with "bridge
-> mdb add" or by IGMP/MLD snooping, shows up in "bridge fdb show" as a
-> static FDB entry of that port. Running "bridge fdb del" on such an
-> address goes to qca8k_port_fdb_del() and can remove the MDB entry from
-> the hardware.
-> 
-> Skip multicast addresses in the FDB dump, as the b53 and mv88e6xxx
-> drivers do and as done for sja1105 in
-> commit 02c652f54650 ("net: dsa: sja1105: hide all multicast addresses from
-> "bridge fdb show"").
-> 
-> Fixes: ba8f870dfa63 ("net: dsa: qca8k: add support for mdb_add/del")
-> Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+A command that times out while the controller is not LIVE, such as a
+connect or an authentication command on a queue that never went live, is
+completed in place by nvme_tcp_complete_timed_out(). It stops the queue
+first, so that nothing in the driver still refers to the request by the
+time it is completed.
 
-Reviewed-by: Christian Marangi <ansuelsmth@gmail.com>
+That stop does nothing on such a queue. nvme_tcp_stop_queue_nowait()
+only calls __nvme_tcp_stop_queue() under
+test_and_clear_bit(NVME_TCP_Q_LIVE), so for a queue whose own connect is
+the command that timed out, the socket stays open, data_ready and
+write_space stay installed, io_work is not cancelled, and queue->request
+still points at the half-sent command.
 
+Completing the request frees the bio that blk_rq_map_kern() made for
+that command's inline payload: blk_mq_end_request() returns it to the
+bio mempool while queue->request still points at the command and its
+iterator still points into that bio. The queue is only shut down
+afterwards, from nvme_tcp_start_queue()'s failure path, so anything that
+wakes io_work in between sends from freed memory:
+
+  ==================================================================
+  BUG: KASAN: slab-use-after-free in nvme_tcp_try_send_data+0xc0a/0xf80
+  Read of size 8 at addr ffff888008ba0678 by task kworker/0:0H/10
+
+  Workqueue: nvme_tcp_wq nvme_tcp_io_work
+  Call Trace:
+   <TASK>
+   dump_stack_lvl+0x66/0xa0
+   print_report+0xd0/0x630
+   ? nvme_tcp_try_send_data+0xc0a/0xf80
+   ? __virt_addr_valid+0x209/0x3f0
+   ? nvme_tcp_try_send_data+0xc0a/0xf80
+   kasan_report+0xe4/0x120
+   ? nvme_tcp_try_send_data+0xc0a/0xf80
+   nvme_tcp_try_send_data+0xc0a/0xf80
+   ? __pfx_nvme_tcp_try_send_data+0x10/0x10
+   ? nvme_tcp_io_work+0x2d6/0xa30
+   ? look_up_lock_class+0x59/0x130
+   nvme_tcp_try_send+0x955/0x1060
+   ? _mutex_trylock_nest_lock+0x172/0x310
+   ? nvme_tcp_io_work+0x2d6/0xa30
+   ? __pfx_nvme_tcp_try_send+0x10/0x10
+   ? __lock_acquire+0x56d/0x1ac0
+   nvme_tcp_io_work+0x2e2/0xa30
+   ? __pfx_nvme_tcp_io_work+0x10/0x10
+   ? lock_release+0xc6/0x280
+   process_one_work+0x917/0x1c40
+   ? __pfx_process_one_work+0x10/0x10
+   ? lock_acquire+0x18d/0x300
+   ? lock_is_held_type+0x8f/0x100
+   ? __pfx_nvme_tcp_io_work+0x10/0x10
+   worker_thread+0x528/0xeb0
+   ? __pfx_worker_thread+0x10/0x10
+   kthread+0x300/0x400
+   ? __pfx_kthread+0x10/0x10
+   ret_from_fork+0x52e/0x780
+   ? __pfx_ret_from_fork+0x10/0x10
+   ? __switch_to+0x572/0xdd0
+   ? __pfx_kthread+0x10/0x10
+   ret_from_fork_asm+0x1a/0x30
+   </TASK>
+
+  Allocated by task 55:
+   kasan_save_stack+0x33/0x60
+   kasan_save_track+0x14/0x30
+   __kasan_slab_alloc+0x6e/0x70
+   kmem_cache_alloc_noprof+0x1ca/0x530
+   bio_alloc_bioset+0x85e/0x1140
+   blk_rq_map_kern+0x3e1/0x700
+   __nvme_submit_sync_cmd+0xf1/0x320
+   nvmf_connect_io_queue+0x1c7/0x410
+   nvme_tcp_start_queue+0x76b/0xe40
+   nvme_tcp_setup_queue_async+0x118/0x190
+   async_run_entry_fn+0x8d/0x370
+   process_one_work+0x917/0x1c40
+   worker_thread+0x528/0xeb0
+   kthread+0x300/0x400
+   ret_from_fork+0x52e/0x780
+   ret_from_fork_asm+0x1a/0x30
+
+  Freed by task 32:
+   kasan_save_stack+0x33/0x60
+   kasan_save_track+0x14/0x30
+   kasan_save_free_info+0x3b/0x60
+   __kasan_slab_free+0x43/0x70
+   slab_free_after_rcu_debug+0xd1/0x210
+   rcu_core+0x6b1/0x1e00
+   handle_softirqs+0x1ff/0x8e0
+   __irq_exit_rcu+0x153/0x1e0
+   irq_exit_rcu+0x9/0x20
+   sysvec_apic_timer_interrupt+0x6b/0x80
+   asm_sysvec_apic_timer_interrupt+0x1a/0x20
+
+  Last potentially related work creation:
+   kasan_save_stack+0x33/0x60
+   kasan_record_aux_stack+0x8c/0xa0
+   kmem_cache_free+0x109/0x520
+   mempool_free+0xbd/0x110
+   blk_update_request+0x25c/0x1100
+   blk_mq_end_request+0x54/0x4c0
+   blk_complete_reqs+0xa4/0xe0
+   handle_softirqs+0x1ff/0x8e0
+   run_ksoftirqd+0x2c/0x50
+   smpboot_thread_fn+0x2f9/0x890
+   kthread+0x300/0x400
+   ret_from_fork+0x52e/0x780
+   ret_from_fork_asm+0x1a/0x30
+
+  The buggy address belongs to the object at ffff888008ba0600
+   which belongs to the cache bio-184 of size 184
+  The buggy address is located 120 bytes inside of
+   freed 184-byte region [ffff888008ba0600, ffff888008ba06b8)
+
+  The buggy address belongs to the physical page:
+  page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x8ba0
+  flags: 0x100000000000000(node=0|zone=1)
+  page_type: f5(slab)
+  raw: 0100000000000000 ffff8880088e0a00 dead000000000100 dead000000000122
+  raw: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
+  page dumped because: kasan: bad access detected
+
+  Memory state around the buggy address:
+   ffff888008ba0500: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+   ffff888008ba0580: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+  >ffff888008ba0600: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+                                                                  ^
+   ffff888008ba0680: fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc fc
+   ffff888008ba0700: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+  ==================================================================
+
+Keep the queue's started state separately from NVME_TCP_Q_LIVE: set it
+in nvme_tcp_start_queue() before the connect goes out, and stop the
+queue on a test_and_clear of it under queue_lock. The socket is then
+shut down and io_work cancelled once, live or not, and the connect's
+success sets NVME_TCP_Q_LIVE under queue_lock only if the started bit
+survived.
+
+The stop clears rd_enabled under the socket lock the poll path holds,
+and flushes send_mutex, under which the inline send now tests the
+started bit. io_work and nvme_tcp_queue_rq() bail out on a stopped
+queue, so a retried authentication command is not linked onto it.
+
+The dispatch bails out after nvme_setup_cmd() has run, because
+nvme_host_path_error() completes the request and only that call has
+cleared what a previous user of the tag left in it. It also starts error
+recovery, or such a queue is never noticed; the reset is only allowed
+from NVME_CTRL_LIVE, so it is a no-op while connecting.
+
+nvme_tcp_free_queue() cancels io_work once more, and connect_q and
+fabrics_q are synced, both between the tag set cancel and the queue
+free: the cancel waits for the completions, not for the timeout work
+that dereferences queue->sock, and a command dispatched before the
+cancel could rearm the timer.
+
+Fixes: 236187c4ed19 ("nvme-tcp: fix timeout handler")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+---
+Changes since v12:
+
+- The dispatch gate in nvme_tcp_queue_rq() moved below
+  nvme_tcp_setup_cmd_pdu(), so that nvme_setup_cmd() has cleared the
+  request before nvme_host_path_error() completes it.
+
+- connect_q and fabrics_q are synced after the tag set is cancelled
+  rather than before it, and the connect_q sync moved out of
+  nvme_tcp_stop_io_queues() to each of its callers.
+
+- nvme_tcp_start_queue()'s failure path clears the started bit and stops
+  the queue under queue_lock, as the other stop path already did.
+
+- The dispatch gate starts error recovery, so that a queue a timeout
+  stopped while it was connecting is reconnected rather than left dead
+  on a live controller.
+
+Link: https://lore.kernel.org/linux-nvme/20261129031537.1993449-1-yhlee@isslab.korea.ac.kr/ # v1
+Link: https://lore.kernel.org/linux-nvme/20261130104426.2140231-1-yhlee@isslab.korea.ac.kr/ # v2
+Link: https://lore.kernel.org/linux-nvme/20261201113916.2322397-1-yhlee@isslab.korea.ac.kr/ # v3
+Link: https://lore.kernel.org/linux-nvme/20261202131909.2556796-1-yhlee@isslab.korea.ac.kr/ # v4 (cover letter)
+Link: https://lore.kernel.org/linux-nvme/20261204135345.2994739-1-yhlee@isslab.korea.ac.kr/ # v5 (cover letter)
+Link: https://lore.kernel.org/linux-nvme/20261205114759.3239590-1-yhlee@isslab.korea.ac.kr/ # v6
+Link: https://lore.kernel.org/linux-nvme/20261205230458.3354447-1-yhlee@isslab.korea.ac.kr/ # v7
+Link: https://lore.kernel.org/linux-nvme/20261207135741.3649557-1-yhlee@isslab.korea.ac.kr/ # v8
+Link: https://lore.kernel.org/linux-nvme/20261209113902.3999512-1-yhlee@isslab.korea.ac.kr/ # v9
+Link: https://lore.kernel.org/linux-nvme/20261211115455.152292-1-yhlee@isslab.korea.ac.kr/ # v10
+Link: https://lore.kernel.org/linux-nvme/20261212124110.355936-1-yhlee@isslab.korea.ac.kr/ # v12
+
+ drivers/nvme/host/tcp.c | 62 +++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 56 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
+index 8a5040b3cb7ac8..dc3bffc6c7865f 100644
+--- a/drivers/nvme/host/tcp.c
++++ b/drivers/nvme/host/tcp.c
+@@ -124,6 +124,7 @@ enum nvme_tcp_queue_flags {
+ 	NVME_TCP_Q_POLLING	= 2,
+ 	NVME_TCP_Q_IO_CPU_SET	= 3,
+ 	NVME_TCP_Q_TLS_RECORD	= 4,
++	NVME_TCP_Q_STARTED	= 5,
+ };
+ 
+ #define NVME_TCP_OPT_NR_QUEUES(opts) ((opts)->nr_io_queues + \
+@@ -463,7 +464,8 @@ static inline void nvme_tcp_queue_request(struct nvme_tcp_request *req,
+ 	if (queue->io_cpu == raw_smp_processor_id() &&
+ 	    !nvme_tcp_queue_tls(queue) &&
+ 	    empty && mutex_trylock(&queue->send_mutex)) {
+-		nvme_tcp_send_all(queue);
++		if (test_bit(NVME_TCP_Q_STARTED, &queue->flags))
++			nvme_tcp_send_all(queue);
+ 		mutex_unlock(&queue->send_mutex);
+ 	}
+ 
+@@ -1509,6 +1511,9 @@ static void nvme_tcp_io_work(struct work_struct *w)
+ 		container_of(w, struct nvme_tcp_queue, io_work);
+ 	unsigned long deadline = jiffies + msecs_to_jiffies(1);
+ 
++	if (!test_bit(NVME_TCP_Q_STARTED, &queue->flags))
++		return;
++
+ 	do {
+ 		bool pending = false;
+ 		bool got_send_mutex = false;
+@@ -1582,6 +1587,9 @@ static void nvme_tcp_free_queue(struct nvme_ctrl *nctrl, int qid)
+ 	if (!test_and_clear_bit(NVME_TCP_Q_ALLOCATED, &queue->flags))
+ 		return;
+ 
++	/* the last possible io_work: the tag set is already cancelled here */
++	cancel_work_sync(&queue->io_work);
++
+ 	page_frag_cache_drain(&queue->pf_cache);
+ 
+ 	/**
+@@ -2283,9 +2291,18 @@ static void nvme_tcp_restore_sock_ops(struct nvme_tcp_queue *queue)
+ 
+ static void __nvme_tcp_stop_queue(struct nvme_tcp_queue *queue)
+ {
++	struct sock *sk = queue->sock->sk;
++
+ 	kernel_sock_shutdown(queue->sock, SHUT_RDWR);
+ 	nvme_tcp_restore_sock_ops(queue);
++	/* a receive already inside the socket lock sees this on its way out */
++	lock_sock(sk);
++	queue->rd_enabled = false;
++	release_sock(sk);
+ 	cancel_work_sync(&queue->io_work);
++	/* a send that started before the started bit was cleared ends here */
++	mutex_lock(&queue->send_mutex);
++	mutex_unlock(&queue->send_mutex);
+ }
+ 
+ static void nvme_tcp_stop_queue_nowait(struct nvme_ctrl *nctrl, int qid)
+@@ -2303,7 +2320,9 @@ static void nvme_tcp_stop_queue_nowait(struct nvme_ctrl *nctrl, int qid)
+ 	}
+ 
+ 	mutex_lock(&queue->queue_lock);
+-	if (test_and_clear_bit(NVME_TCP_Q_LIVE, &queue->flags))
++	clear_bit(NVME_TCP_Q_LIVE, &queue->flags);
++	if (test_bit(NVME_TCP_Q_ALLOCATED, &queue->flags) &&
++	    test_and_clear_bit(NVME_TCP_Q_STARTED, &queue->flags))
+ 		__nvme_tcp_stop_queue(queue);
+ 	/* Stopping the queue will disable TLS */
+ 	queue->tls_enabled = false;
+@@ -2360,6 +2379,7 @@ static int nvme_tcp_start_queue(struct nvme_ctrl *nctrl, int idx)
+ 	queue->rd_enabled = true;
+ 	nvme_tcp_init_recv_ctx(queue);
+ 	nvme_tcp_setup_sock_ops(queue);
++	set_bit(NVME_TCP_Q_STARTED, &queue->flags);
+ 
+ 	if (idx) {
+ 		nvme_tcp_set_queue_io_cpu(queue);
+@@ -2368,10 +2388,19 @@ static int nvme_tcp_start_queue(struct nvme_ctrl *nctrl, int idx)
+ 		ret = nvmf_connect_admin_queue(nctrl);
+ 
+ 	if (!ret) {
+-		set_bit(NVME_TCP_Q_LIVE, &queue->flags);
+-	} else {
+-		if (test_bit(NVME_TCP_Q_ALLOCATED, &queue->flags))
++		mutex_lock(&queue->queue_lock);
++		/* a timeout may have stopped the queue while it connected */
++		if (test_bit(NVME_TCP_Q_STARTED, &queue->flags))
++			set_bit(NVME_TCP_Q_LIVE, &queue->flags);
++		else
++			ret = -ECONNRESET;
++		mutex_unlock(&queue->queue_lock);
++	}
++	if (ret) {
++		mutex_lock(&queue->queue_lock);
++		if (test_and_clear_bit(NVME_TCP_Q_STARTED, &queue->flags))
+ 			__nvme_tcp_stop_queue(queue);
++		mutex_unlock(&queue->queue_lock);
+ 		dev_err(nctrl->device,
+ 			"failed to connect queue: %d ret=%d\n", idx, ret);
+ 	}
+@@ -2520,10 +2549,12 @@ static int nvme_tcp_setup_io_queues(struct nvme_ctrl *ctrl, unsigned int first,
+ 	return 0;
+ 
+ out_free_queues:
++	if (ctrl->connect_q)
++		blk_sync_queue(ctrl->connect_q);
+ 	for (i = first; i < last; i++) {
+ 		struct nvme_tcp_queue *queue = &to_tcp_ctrl(ctrl)->queues[i];
+ 
+-		if (test_bit(NVME_TCP_Q_LIVE, &queue->flags))
++		if (test_bit(NVME_TCP_Q_STARTED, &queue->flags))
+ 			nvme_tcp_stop_queue(ctrl, i);
+ 		if (test_bit(NVME_TCP_Q_ALLOCATED, &queue->flags))
+ 			nvme_tcp_free_queue(ctrl, i);
+@@ -2623,6 +2654,8 @@ static int nvme_tcp_configure_io_queues(struct nvme_ctrl *ctrl, bool new)
+ 	nvme_tcp_stop_io_queues(ctrl);
+ out_cleanup_connect_q:
+ 	nvme_cancel_tagset(ctrl);
++	if (ctrl->connect_q)
++		blk_sync_queue(ctrl->connect_q);
+ 	if (new)
+ 		nvme_remove_io_tag_set(ctrl);
+ out_free_io_queues:
+@@ -2673,6 +2706,9 @@ static int nvme_tcp_configure_admin_queue(struct nvme_ctrl *ctrl, bool new)
+ 	nvme_tcp_stop_queue(ctrl, 0);
+ 	nvme_cancel_admin_tagset(ctrl);
+ out_cleanup_tagset:
++	/* no timeout handler is left for the queue the connect ran on */
++	if (ctrl->fabrics_q)
++		blk_sync_queue(ctrl->fabrics_q);
+ 	if (new)
+ 		nvme_remove_admin_tag_set(ctrl);
+ out_free_queue:
+@@ -2687,6 +2723,9 @@ static void nvme_tcp_teardown_admin_queue(struct nvme_ctrl *ctrl,
+ 	blk_sync_queue(ctrl->admin_q);
+ 	nvme_tcp_stop_queue(ctrl, 0);
+ 	nvme_cancel_admin_tagset(ctrl);
++	/* no timeout handler is left for the queue the connect ran on */
++	if (ctrl->fabrics_q)
++		blk_sync_queue(ctrl->fabrics_q);
+ 	if (remove) {
+ 		nvme_unquiesce_admin_queue(ctrl);
+ 		nvme_remove_admin_tag_set(ctrl);
+@@ -2708,6 +2747,9 @@ static void nvme_tcp_teardown_io_queues(struct nvme_ctrl *ctrl,
+ 	nvme_sync_io_queues(ctrl);
+ 	nvme_tcp_stop_io_queues(ctrl);
+ 	nvme_cancel_tagset(ctrl);
++	/* no timeout handler is left for the queues the connects ran on */
++	if (ctrl->connect_q)
++		blk_sync_queue(ctrl->connect_q);
+ 	if (remove) {
+ 		nvme_unquiesce_io_queues(ctrl);
+ 		nvme_remove_io_tag_set(ctrl);
+@@ -2832,6 +2874,8 @@ static int nvme_tcp_setup_ctrl(struct nvme_ctrl *ctrl, bool new)
+ 		nvme_sync_io_queues(ctrl);
+ 		nvme_tcp_stop_io_queues(ctrl);
+ 		nvme_cancel_tagset(ctrl);
++		if (ctrl->connect_q)
++			blk_sync_queue(ctrl->connect_q);
+ 		if (new)
+ 			nvme_remove_io_tag_set(ctrl);
+ 		nvme_tcp_free_io_queues(ctrl);
+@@ -3179,6 +3223,12 @@ static blk_status_t nvme_tcp_queue_rq(struct blk_mq_hw_ctx *hctx,
+ 	if (unlikely(ret))
+ 		return ret;
+ 
++	/* the setup cleared the request; nothing else will revive the queue */
++	if (unlikely(!test_bit(NVME_TCP_Q_STARTED, &queue->flags))) {
++		nvme_tcp_error_recovery(&queue->ctrl->ctrl);
++		return nvme_host_path_error(rq);
++	}
++
+ 	nvme_start_request(rq);
+ 
+ 	nvme_tcp_queue_request(req, bd->last);
 -- 
-	Ansuel
+2.43.0
+
