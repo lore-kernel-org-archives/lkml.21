@@ -1,100 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797112124;
-	b=K3sQ90ZhDSK7xLtfoOFNf5nfBISVoqPfPmzX8M+CtWtDvZe/rdrAjiZ9E8Ir4oI9lcdr
-	 7f9qZXCu9K8admAKApikAsXZ0Q7PoU3W7XM8HDU3bE1M+hmCtetbogMZmxDpgM3+P94w7
-	 YC/shzcriKkjuOuSRmDXcD0+ZN7V1WyHtLsIrm1oqaSi1VjYmSxDtNXepPYeI4x9jD89u
-	 AFItf6kpSc9VBhyV9DTJXCYT3RSbDH30OQezkHw51IRCJ8ohuVhmN20bMKWxqId8Ci0n2
-	 2uW+PtM4kjBdfYHg8kZMNaZsnf2Yn+pGb4pKRJeUx8oaqqHxulDVmUdJg4IFDoaUW6A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797112124;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=0Wb1lscg1oWD5cQ2AhsN+rkhA4A/5cSE8aw54IQUfCI=;
-	b=U4wG4KKDO6ZEvdQlitLhf54pXbAKXlnxojbZpa8FfbuMNu1CvwrP+MsCLg0KUzwo0rbq
-	 plXKnZjQ2sq4dOlcK2RaW4d+CteHFWx/YDhrlY/heyzsd+TEW44+vywJjiBu6TfntpJsu
-	 F/8pyKLkaTjy7NNQxfH1PfsjaTF7rU5vrZAD4CHEh45WjLKcCupdQfNCzz9QInIaHCXaZ
-	 /Sqz3oAIgqxX6NvMEG1tj9TaekQsfMUvzn9b4p5raATzIx4rlYzns4lHhNyYUJmZ1GiTB
-	 mgkbZ+lS52x3n9Nc5S1UxZlKGhWXVUICi4l/nxxtsILtjtl5zc4DeF/6I+Xum/l7iFQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="VNZ/d63Q";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797112342;
+	b=csJbIa8bLFw6ya6HV5+Ev6FvnWmv5Gy3Fr82WTOdOl5yzkgFCzANlbmOt4TzIhOmW+6B
+	 X7KxzoFc4bLv6HT8ZL0KLhIkucgBHWGdXa9YVrX/ZnJumgLxc8e3TBEuq+NM/XAfQJo4f
+	 ewVsQB+O9FEHWfvebaOqxUbARlPa3I1n2vV0CuQ51kDGDhp6oaA4Ba+hIiG6Qxm4aj/Ne
+	 V+MA3d7SFc3hBL9mVYNdseSestDwsEQLmLJSSz/rfZNqyQlLJ96U5sKcjXMjxQW/54eae
+	 Y0PAEJNeL54NMvH1OCjZ89DkGc9sew3LpQ4D0V12yQ73sxLOvQOiVGRvP0cB8ejeVgA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797112342;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TL5AbH40a6/NKEpOJNRSDj1E7D7JtSQ3ASyVuGJ+qTc=;
+	b=mfUWEXDabfRz6AtGR8OrxoqWw5WMqL4HQDrNoL+H3HvgyE+f7RaPBmQprLn07gQAFhn0
+	 AefqCkVlL/iNC01h1rrHBixzkSZTKSRPv4RoSqSnbaZVG4JtJloxGnN2er7ZuPobpsn3U
+	 tqaDBVtad/ZECSSHE2jsLGlXPmIQm2in5g38JW5vcGHHnITMBfPmca/rtmDFvGQFSCqZj
+	 6DFl0g/IvG7NzszFVpMB8h5NQexV2dxyA+gdTyyaxOKHh07T/XKjw884fia0P1FsWWyx/
+	 KkOQr0kUDRNPxYLq1YOmf1zer5cvvdWudKoRYj8keWNSkPksX96dkDgAoSUyCe5eHMQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ALacjCIP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D123A606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 21:48:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D123A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12CAE606A325;
+	Sat, 12 Dec 2026 21:52:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VNZ/d63Q
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b595601695so18865537b3.3
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 13:48:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797112123; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VZoc1xHV7exeWgHq1mdcahuQW9H7gKDjPfPc96J5QM20tS/Rq6/KyH53APHckw69w4
-         RLnFmTkTu+z1y3/C134TL5ZaLnmzqgDeilNub47LPnfsLDiDRstfg2sVWvil+ShKG8Ks
-         2aVFLxBCkOQXOLENIzR3LHTG1aLN3r+2QTjROJUEM+DTznZgbYYwN0QTqnj3fw5Z+66J
-         g2XTRBf84WgF/PuTyac4NynS8sHDbCIbkbb2MeMQXk5YsQPkSLGmHOk1j0KfreDH2C+s
-         WVd48LR5iEFMEIF3Q+r9fcHq3iwHhrSGoZjvte4NW61tG0WGelTV89kKC4cmon7Ez9x6
-         fq9Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=0Wb1lscg1oWD5cQ2AhsN+rkhA4A/5cSE8aw54IQUfCI=;
-        fh=mpc2gqnCZlxD/UiYeXmfxzVEb9SjzN7Iqqk6zb0JKFs=;
-        b=Lx545kyQEhF/lI3PsXFiv3RaxKuyfk8Q9i3WX4IOh6ZK41s4+2bVrLu9zmh1MlKVdO
-         CbA9D5fNU7razjZda0GTR0+5PUjR8kzbYj1AtJv4RP9v/NkLGAoPHgNbwx/SzN/BYkiq
-         5g5rZ42Z7NYSlXJKZrrSx6gN94oallzy2Tgbpe1Q7jUf6VLjchFrvfWD/jAJsL9X3Bub
-         GRHbP0ZoOP6XZuYJzcmCTQO+HIRFPz9Nf6RbcLhmeRquWtu/HMd3uL1WTQMe5Wf72Dyx
-         Rv5BKL6pu2t6XEO/L0Nvo6eELpfJU5X7DVcPlepTllhQJrwjb3pGYnIDVFHo6AuRESJj
-         m4kA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797112123; x=1797716923; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0Wb1lscg1oWD5cQ2AhsN+rkhA4A/5cSE8aw54IQUfCI=;
-        b=VNZ/d63QdLqh/ndLusMhP/r6IWGwR0F/cYkK4dp499wzvh4mz8Tmef/nKG2dflwJ3e
-         /dBIg6vw5vCroLjd24BBJmHV9EXbftvHRNBcN3iUIdW75/JxRVRNyeVV0b2kc8u1lx/3
-         J9P8uXwfxcU/9mjLbZajP8p23zHCxIzL5eJOgJRfG1fMmdV6G6PCJQdsvrrrRcoRpWjT
-         JuTnYHGkKx54no8xM6c15hupUii/Szq7orDuJqMxZ/Tr1Cwn1daxGkJk2wcb/Q9bMKyq
-         98bIvzA2gceoFYZutEOmdH5j/HG8MBMLF7Rf9WY7gfDvOg0Tfqoh3Sy9oOONR5nje6dV
-         yR8g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797112123; x=1797716923;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=0Wb1lscg1oWD5cQ2AhsN+rkhA4A/5cSE8aw54IQUfCI=;
-        b=EOyBrbUn53EKfauVZsINMFSmy5pNq9L/bbw4rOUNLjfViOeoH3ZOJQyKVdBDGslrhB
-         OOKy0jUQpXcG6p17WqSo3B+dQc4HMXRjcU/Dvbp7+VhD7LAmrgsjS/S/394ZdjL3S1aZ
-         74giZT8Qc6LY9HmqHgXD9A4eELZ0VVMUuoi10r7R/QCOwEA8+66zVMysYfZppUR+TWEF
-         uSUzVpDhguG9CjetukXAtJiTovAvXRXWxoW9cGOprMyqIEX+A2VHGdmMXYVmfCYZXvVp
-         P4oq6C1QbO+EWX2kD0qMTQOcnlG1J3YSpkziC/umeCrUGmJWTvaecElEhoAt4yDlxTVg
-         04rQ==
-X-Forwarded-Encrypted: i=1; AL+hErHy6jOssGiE+XsZsGxJxR7SyhaQiXfGVizUERy6zBdkT9ctrh1V+uCMBpXmZ7DBjiTwoZvhPW6AotRqcMM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFcvXVUoHmPBN/+ARDoEqnfdTr0gzRVneUh3dlsM/cTV+x27eNy
-	RmDbtiMSbMKmCgVuC8Pm+xvg7ZxcPTgGHLQIng4EhSp5MSVgH2pXvxzJWnm6wNqsGIQXzviLqcH
-	tSuR3f4CtLGjE5ziAnWEqmAyBkjlWXHc5Sx7rAuMr
-X-Gm-Gg: AZFdTZd7nWRzimhMcPFpzKTfU0DhFqS/iRtiPfQeuf0WeZzZf91jzJYZGgOI9FmuEcJ
-	oVQa21auHfT/57WpDr1BLD0dhYC+16h1gMcZ4wz8MfmRbu1hzaMW575H0EhmIFuEWB1/pX5FyB3
-	XfH6UnzY87k4j9nwmOq3j876YGSmkY7RDG9o9ZYppRwvUtVPDhQdzfXqGzHL/wZRG7oOoncmBjN
-	xunrkRYo85t9ORxr9UleIbMptLVSJLJcOQc2u3xu1SBv8unqevqRNkU6MunWzVkb9u4PNO9p587
-	xtaxvAuja//Vrh97i0icZoxUzHy/wn5recjBrfXsLI6cIP79zBKxPmcHX4k2eD8BvSPYoP5+XFv
-	AXX0iKVCzh5p7zbb00YYmpozv+GYsW7xMOGxJlN+kP6QPJNtrHVe5LvwLiVARAL6AZQh1Cvw9hP
-	fcUO0nLkowDvMM
-X-Received: by 2002:a05:690c:9518:b0:8b3:3fcb:2c15 with SMTP id
- 00721157ae682-8b777666546mr3107117b3.49.1797112122092; Sat, 12 Dec 2026
- 13:48:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ALacjCIP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 635451F00936;
+	Sat, 12 Dec 2026 21:52:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797112341;
+	bh=TL5AbH40a6/NKEpOJNRSDj1E7D7JtSQ3ASyVuGJ+qTc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ALacjCIPHSd+Jtd+NtewFKGZVWr7BPujsWEz/ebw2E8cKhCl2/ZRQjlHe6yOMJw/B
+	 Qq28AahP4sSm3hM7POWpvRgWv4KEjEmU+NVJ/qHiQpP45Hmyk5KnkqJHtzbNiibeTB
+	 aXMGeiORe2UhYBTHECLbSvRBfr+DH2MBKd+XddETJSFfj0L9YqYlyMzCrKf7XpXaMH
+	 xVUxkjCAq1xvE5qjNBn98EKAd4aX86QvecOlI3i6Iex0L0/0X3h0wIGPXiQ7y3DdP3
+	 ggCuTo5nWc5DoLCId9yY8maDeuht9mNBPqWQ2HjUgBpAcyukK0cRXBq7jAU0+FewbA
+	 FpOt53iyIoSmQ==
+Date: Sat, 12 Dec 2026 13:52:19 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
+	David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>, James Morris <jmorris@namei.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Paul Moore <paul@paul-moore.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>
+Subject: Re: [PATCH v2] KEYS: keyctl: Introduce optional
+ CONFIG_ASYMMETRIC_KEY_PKEY
+Message-ID: <20261212215219.GA114276@quark>
+References: <20261212212049.3904104-1-jarkko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,43 +65,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205065552.2594113-1-samagazaryan@google.com>
- <20261205065552.2594113-5-samagazaryan@google.com> <axmU8M14-09ijKdH@lizhi-Precision-Tower-5810>
-In-Reply-To: <axmU8M14-09ijKdH@lizhi-Precision-Tower-5810>
-From: Sam Agazaryan <samagazaryan@google.com>
-Date: Sat, 12 Dec 2026 13:48:30 -0800
-X-Gm-Features: Aa3M54qdD4kvTA8_LRn3ORrcX0tNicQu93A28t_6RzzT3ppPDWJsqeuAIMPoAD0
-Message-ID: <CAHreonHyYD6qSVOwh2OOqbOh=nbiuCmQdOMbvJLK=eVmpNirPw@mail.gmail.com>
-Subject: Re: [PATCH v2 4/4] i3c: master: Preserve IBI workqueue across DAA
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org, 
-	Frank Li <Frank.Li@nxp.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	Miquel Raynal <miquel.raynal@bootlin.com>, Jeremy Kerr <jk@codeconstruct.com.au>, 
-	Joel Stanley <joel@jms.id.au>, Zbigniew Lukwinski <zbigniew.lukwinski@linux.intel.com>, 
-	Ravindra Yashvant Shinde <ravindra.yashvant.shinde@nxp.com>, Bart Van Assche <bvanassche@acm.org>, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212212049.3904104-1-jarkko@kernel.org>
 
-On Wed, Dec 09, 2026 at 12:50:40PM -0500, Frank Li wrote:
-> I remember you add dev information in ibi. Can you check if (olddev == ibi->dev)
-> instead of adding new has_controller_resources?
+On Sat, Dec 12, 2026 at 11:20:48PM +0200, Jarkko Sakkinen wrote:
+> For the sake of reduced attack surface, make CONFIG_ASYMMETRIC_KEY depend
+> on opt-in CONFIG_ASYMMETRIC_KEY_PKEY, which exposes the public key
+> operations for the asymmetric keys.
+> 
+> Updates on affected subsystems:
+> 
+> 1. Turris Omnia and MOX drivers depend now on CONFIG_KEY_PKEY, which
+>    exposes only the public key operations.
+> 2. PKCS#8 private key parser depends on CONFIG_ASYMMETRIC_KEY_PKEY, which
+>    selects CONFIG_KEY_PKEY.
 
-There is no dev pointer in struct i3c_device_ibi_info. Patch 3 added
-ibi and i3cdev pointers to struct i3c_generic_ibi_slot, not to
-i3c_device_ibi_info, so there is nothing to compare olddev against.
+Thanks.  The commit message still doesn't quite match the patch:
 
-The flag is for the failure case. Before this series, if the IBI
-request for newdev failed after DAA, newdev->ibi stayed NULL, and the
-later enable, disable and free returned early on that NULL. With this
-patch, newdev->ibi is never NULL there: it holds the IBI info moved
-over from olddev, workqueue included. So the code needs another way to
-know that the controller has nothing set up for newdev, and that is
-what has_controller_resources records.
+- The option is CONFIG_ASYMMETRIC_KEY_TYPE, not CONFIG_ASYMMETRIC_KEY.
 
-If you prefer, I can replace the flag with a pointer, say ibi->owner,
-set to newdev when the controller request succeeds and to NULL when it
-fails or is freed. The checks then become ibi->owner == dev. I went with
-the bool so the IBI info never points at olddev, which DAA frees. Either
-way works for me.
+- The dependency is the other way around: CONFIG_ASYMMETRIC_KEY_PKEY
+  depends on CONFIG_ASYMMETRIC_KEY_TYPE.
 
-Sam
+- CONFIG_KEY_PKEY doesn't exist; the new option is CONFIG_KEYCTL_PKEY.
+
+- The Turris drivers don't depend on CONFIG_KEYCTL_PKEY.  Rather,
+  TURRIS_SIGNING_KEY selects it and no longer depends on
+  CONFIG_ASYMMETRIC_KEY_TYPE.
+
+It would also be worthwhile to state explicitly that this is useful
+because many kernels need in-kernel signature verification functionality
+but do not need the unprivileged KEYCTL_PKEY_* UAPIs.
+
+> +config ASYMMETRIC_KEY_PKEY
+> +	bool "keyctl() public-key operations on asymmetric keys"
+> +	select KEYCTL_PKEY
+> +	help
+> +	  Allow userspace to query, encrypt, decrypt, sign and verify with
+> +	  asymmetric keys through keyctl(). Say Y if you use iwd as the
+> +	  wireless daemon.
+> +
+> +	  In-kernel signature verification, such as module and kexec
+> +	  verification, does not require this option.
+> +
+> +	  If unsure, say N.
+
+Decryption and signing are private-key operations.  So "public-key
+operations" is a bit misleading in the prompt.  Maybe something like
+"Asymmetric key operations via keyctl()"?
+
+Also this would be a good time to be honest about what the kernel
+actually provides for these, e.g.:
+
+        Private-key operations are supported only with RSA, and their
+        implementation is not hardened against timing attacks.  This
+        interface is usable by unprivileged processes, and it is not
+        suitable for security-critical use cases.
+
+(If it sounds questionable when stated in that way, that's because it
+is...)
+
+> +
+>  config ASYMMETRIC_PUBLIC_KEY_SUBTYPE
+>  	tristate "Asymmetric public-key crypto algorithm subtype"
+>  	select MPILIB
+> @@ -37,6 +50,7 @@ config X509_CERTIFICATE_PARSER
+>  config PKCS8_PRIVATE_KEY_PARSER
+>  	tristate "PKCS#8 private key parser"
+>  	depends on ASYMMETRIC_PUBLIC_KEY_SUBTYPE
+> +	depends on ASYMMETRIC_KEY_PKEY
+>  	select ASN1
+>  	select OID_REGISTRY
+>  	help
+
+Note that when CONFIG_ASYMMETRIC_KEY_PKEY=n, software_key_query() and
+software_key_eds_op() in crypto/asymmetric_keys/public_key.c are dead
+code.
+
+In a follow-up patch (or in this one, if you want to expand the scope),
+it would be nice to guard them (and the .query and .eds_op initializers
+in public_key_subtype) with #ifdef CONFIG_ASYMMETRIC_KEY_PKEY too, so
+that ~200 lines of dead code aren't built.
+
+They're also the only users of crypto_akcipher in
+crypto/asymmetric_keys/, so a follow-up could change
+ASYMMETRIC_PUBLIC_KEY_SUBTYPE to:
+
+	select CRYPTO_AKCIPHER if ASYMMETRIC_KEY_PKEY
+
+> +#ifdef CONFIG_ASYMMETRIC_KEY_PKEY
+>  	.asym_query		= query_asymmetric_key,
+>  	.asym_eds_op		= asymmetric_key_eds_op,
+>  	.asym_verify_signature	= asymmetric_key_verify_signature,
+> +#endif
+>  };
+>  EXPORT_SYMBOL_GPL(key_type_asymmetric);
+
+Likewise, query_asymmetric_key() in crypto/asymmetric_keys/signature.c
+has no callers other than .asym_query here.  So it could be made static
+and moved next to asymmetric_key_eds_op() under the same #ifdef, with
+the declaration removed from include/crypto/public_key.h.  (Deferring
+this to a follow-up patch would be fine, if you don't want to bloat the
+scope of this one too much.)
+
+- Eric
