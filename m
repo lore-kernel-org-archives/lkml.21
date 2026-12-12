@@ -1,94 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797045874;
-	b=lVtT/Fu3N2H1TsAetSLUTjj1BgR5PIuGVSM3uX/fiJNMx0LQLdvc8AE4x4S/mG8sIxU4
-	 tcq9yQs3bc/Sau+YLh68j3akCdBPwAHu6WNZQYKZheazTI0OBIomQwWwrfXjKkBVxtnUd
-	 0NQKLL3/TSXI8+X8EBhd8AN3+1pfUzvar/SklRKAWod5EOHGi1qIiJ5q6TbP/B/nKNpDu
-	 fJ0cNp1gc8owpJyAlFTjMTUoW/T8xY4DMlIfv0B82KyQMfuodo5G1/G9PaFuoDyqZNljZ
-	 ghsnjODRmS/IWqmCbLBZinjGrHiNUbqBLVxPp6vhGstQqJCm1cQwerkDvcbvqXcIetg==
+	t=1797045876;
+	b=fBGDUrYrB21XdzqEhzKcnMmVOFfQG7FfYyEKX8wMh8TDO7+wDAW9ytQV520sBTbw8Trj
+	 NpmgC1fmlS5XeMpxHdMqG9/yTJsBcCaU4IUplaLzAmlzFjNfj9QcJWy5cTxe0jh9jpEUn
+	 rXh4xrKWv60rPxwAK3iONgD21SV7riM2JCHk7ONTzKXC5oHjNyCTlZmoY3HaGSdN5wJbd
+	 f4KmJykOwBo7t7o9TwBdB/tTrrVWXrSk3MhYuDp3ge8n6ciNYAjigH8ml5u5qZgkgzO07
+	 52oWFMJmIoNH3OLuKQRh6EvlwgFKrohELKGm5qEpAccY9EKx9Sn5WrRF+NBLlTu8MhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797045874;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797045876;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=RxrN8AU5yjcJpVLha3mv8N6rIjJBmYpfVbdLSCj0sYM=;
-	b=pq3hXbAZ9wDbw0REnfqhH6llGUyc/QH1MkBWQn7NAUNlYcpMk1WmcKrKgs/5/CxHNZEH
-	 5yLv0nTmgE2Oer5A90wVvU2dM433SMrnfYS8hZ92s/imx1mpFlPBtyJd1tr2p27+gOwnL
-	 DyIlz3c580X4itGznQkrMRNQ8yShUTPMYiLKfEvE3V5FKEa2hnCqQw9JQRIXZH3shTPB/
-	 /9u222Fo4Q7fwsDwh51NEF48TIaEHMRY6qZzndLBXuuPqcQYoDKfCpNi/WhUkirj6JL82
-	 zwoKa3/aSUNkmJiT+v/brZ+C7DySp347Vq4GPcdrQn/jx1uGuyjIv0tMmdlJZWfD2vw==
+	bh=rUTMp2VPyXZcC4HsHcL3idf76GVwr1ERpCx4OKIEbAk=;
+	b=esNr0b/uvXHKZEwGb9w4cm+uLkTcF2OWCIHLJRLFiS007dtx0HfYBV9G3nBIIUaD4A3/
+	 6Uqx8JR3/zpbs86cmam2wvDQTFawoXDalwxZqxO8x7ucTNK552jmoana1b1sYDXex4uOl
+	 XEfsCj0T68jMTkHdIeDIABaTJCwN37X2rr8HhLl30qQQbS9DOvqKtbmfaVYjWnp9IeRPE
+	 9ghN7UHQChmcn1Ay5FH8556ddUJGVpbs+4IpDW4P5AB+b2wFd+NjEvmcLmbNkW/isqPWo
+	 yBkelDRRBi9FD9dp2dMdGfy3JNMYdwiU/UujAglU31u3R+xLl8jMVZKaWKs0tU3uClw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=stellman-greene.com;
 	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=MDPJRVFy;
-	arc=none smtp.remote-ip=209.85.219.54
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=q+G4Llfn;
+	arc=none smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 091EE606A32E
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:24:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 091EE606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E29F9606A336
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:24:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E29F9606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=MDPJRVFy
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-923f3cc84f5so3280356d6.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:24:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=q+G4Llfn
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-5365d26ccbdso16368681cf.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:24:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797045873; x=1797650673; darn=vger.kernel.org;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797045875; x=1797650675; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RxrN8AU5yjcJpVLha3mv8N6rIjJBmYpfVbdLSCj0sYM=;
-        b=MDPJRVFyuFUKmWY98MTnHrDb2feTIlGew9Tx8bBkfzYXcZS5MFv4/dMezsgdYTDqqy
-         xN2leUYgzSp3pmO9fKEvDgXfmQOHI+BeumaRplFc7f2kAduApW/+uGB/vwia4E/k2yMK
-         djy1LTvRZe8I6DSZxdPA9XqZNl3+R8Am4gpUUYTwBNvfwyQv3eLLDJdSYITW7Mx6HMPL
-         7PUSA25G/Q3CwFHA/yopLvqrj+SvPwLmzoDXeXHS5XDHXoTQgRK3we3Vd0829uK3CMAo
-         0FdxbDoZvPp4kPOJMPmPPHWhnt2NOC6N5T01lH3qPH+ous9HDrboL+o4dk0+3+z+e8ye
-         uDeg==
+        bh=rUTMp2VPyXZcC4HsHcL3idf76GVwr1ERpCx4OKIEbAk=;
+        b=q+G4LlfnYiAmPx/B/fNfFRZ/USvi9YtW4jCem4NCUWNQwJz4RgbaPK+pUWAKq8d7D6
+         ICUixtO3iPTS45ia+BxVfCiufGxwNR5EvczQfBi/Ly+nArwFjWMNNJ6ZVgA9vme5QoyZ
+         5rO3PagPtBABOwwdM4YpGTW4fRe0QLtiTfyW/ZRaGdDzHaDatF/XgpLgXf6gj8Q0/IA6
+         8gPLaSEVzEK4ts0xaTQet6gxeggzZUuNgoh7diyTcU6a/6mv0Pte3GzHGRoRgyLk+hkG
+         srDCOjEGgRHNfYi6miAwZ8RPSmCg9IqqOtgdcLEAAxRWWG6kpRnpXfYi/1J6q2O105ye
+         8oQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797045873; x=1797650673;
+        d=1e100.net; s=20260707; t=1797045875; x=1797650675;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RxrN8AU5yjcJpVLha3mv8N6rIjJBmYpfVbdLSCj0sYM=;
-        b=F6SvTxNiA8joQ43glQjfIv80p+KcvsTFIYVIqJglgoxsKPEstIjnMIPl+Se0zKqdot
-         raPJB+d3WjJZcThNpLCM4ZvhDINtD98Tb0udZnoXXe0TU8HXr2ZlHriswIx08LEinVAV
-         bW1OPOtGCz7GmDNPL2YR3sCb6gaw2hGHg0UmXdfjmH1bjB14VWPPemh28gyN76C0rbT8
-         SHg5s0PkeVvmJFXvohkdcf9vKSS+b0DnjyWlJq7xJbl2YwqzfeGgyloj8bne49jZg2Zg
-         Tf2F2CXXm++bdaFeyyGf/1WT3Ec6/P7njfdVm3C40HYqFGW2Z848/T8rFZeOhrUbaJvX
-         oeZw==
-X-Forwarded-Encrypted: i=1; AL+hErGBo1A+SYGdvSxbs3262ePoGNPBBZG7yo+2DUYPF+ZjNZsepIENHIAtThQs2yf3CdjxOvkdMZu7iBY09E0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFWgIzMLrmaVYEmvcKCjXOJ8Hl62IaaZabjrUaXIy/63p146F4/
-	j4sRYcdUT0ngcd7n7gBLHh4+fQNzwTBAfLLbBsBWrJDCh5JSyIELK1JY7oJh+BLe6Yg=
-X-Gm-Gg: AZFdTZccW5pKjA3pddGrvVB0sSedxlsZq5Dm+qE7VzpKtriQJhT98cOcAK2WqQA7SAR
-	HBbGZbXf5L8Xl/X5SOGS8wBZlKenLAXidUlLsM1rxgmQlV6Lr6F5W0dVbN17t4z3vluA962EAx6
-	VE495KNIRt+JDcSwZUuLp07D0ZCii26OwQphGyhyxJT/wgMnwsfUvJhy3KkiH5hrLivY3vPcVbl
-	h9UM2z05miPhjHXnDIs7hjwpShNNstwAg0aRxghTsVG50HfQho8RT79QJZlt8Ev4OwOJ8Rhiih8
-	z/LbcrzMmFuxElYVT71zCEPzUlmSbm7Oua1LVkxo56y53WZrPCpTNwxiytgurnTNiQIvxSsHmCS
-	nRZYyoRc/YaoBNAC3Tiv59e67MIBeXXEctgYyXzF/ej5jo/389tz/HZCnWKDTHu3CoY/xZPmE6x
-	gZNL39Ehvns+9CreJvAVuLbTHSqPJT8/zfTBAVd7NDkiKSKlQChSNQUy3ofpkiegJPwquiFiDnA
-	qZpFFPTSzb6kZPZ3r1DCdzx7g5bxIT35xx1Da5LoqjUrz3wN3GgrdJaaVPULAHl8Hrx+ep4jbUS
-	vlmgqBvDKjsN7LFbOOx1j7V19tkLCtyCdY6WEwTeaJRDsNU23BKvH09dk6xMS2k+RFx6lQhQnsY
-	lbQ==
-X-Received: by 2002:a05:6214:2301:b0:923:ef3e:b08e with SMTP id 6a1803df08f44-923ef3eb095mr44363356d6.44.1797045873022;
-        Fri, 11 Dec 2026 19:24:33 -0800 (PST)
+        bh=rUTMp2VPyXZcC4HsHcL3idf76GVwr1ERpCx4OKIEbAk=;
+        b=ko0zhxyzHzLCjrOAPeW1JTbSntspmOXwBaVo5+ndHkxZvTHv680hobgvgSW7wgYFpv
+         fnD4cW9tiENOyOnyCjdkb3/jUAk/pBOeuYO0upF4lpNNp8iW3QgxAlwUs7cMDnRimTyG
+         diElryfeN0Bh+G3you5X7aylBFCG5W1SK/iujghGVWFUNhXeHj/ZyRtuXzcDO3tWTSAf
+         ssB6O/eA5qQBlRwMpTIDNRBFQcIISMwBjRJHMbO7UZizXizDSxCuPUi4DXEik027lvLf
+         6Cew3ZZIc9ahgU5HREV93naJ1GwZ77Bdyhmmn/RlIjE2y5qKd45U//disLIpVObuG4tF
+         Bmpg==
+X-Forwarded-Encrypted: i=1; AL+hErFyoanxjyULzK2Xu69iFObvB/wRIKGBNICjP6E+d/63CwTHAlDblEAgbqvvNKa/qrRe/0wDeC1E3bWgYg0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9WFJjEbrz0VJMSKzyCer4lsKF/zEftCh6RLP/ZIJrC/2t5utz7
+	TntoLhTwVW0dGmY8Q7hHPK238LiBw9M9pLbXDUGEKfmO+f4xFj9Ou2NFscETrdVrEuMjrHsiEoN
+	VH1Bhih4=
+X-Gm-Gg: AZFdTZdDH5Txf7cd6Hdk1dgkmGDevVId+7hDcrRc5QqsfCdIqBP3viK6i/BZiC8Z1EU
+	Z3r2EOS1iQ5tEQzMsYwNpIT7Jq/kZ07e2njT1Woca6aD7PDhFGmDMtkbc6WNQ3U+hk5r0hYx/nO
+	OrpnxjH7R5/siJZDSucUPWTO8ZbQRqarmEw+Smc4RzoEyJ1+S57FQCM2bLdeQL0WvEUcr1zGDYO
+	S/932Qlr7D/Vtw1gjEa/0GSCI+2jUjJRRXUVC6dPdTDkFra6DUQ0aWvt3bK+eVGfrLDXIfaDMfM
+	WN/o2hLzJSH8p2yZoci8us6psXd9oQoKH15Vg8UVj3YzyzJ47Y103ecXCXTvNqzsLxVdM8y7Dhe
+	wqlSn1StN0OcmLafiftFK40DLXV3yWlva7b7zk4O48sRprqyN81yk+qZzTob4a25usiBTSu18Tc
+	SKvoeHca+1ObVzKIdH3/klVDO5XmirLmu1Fjt2Cqis9WD8LLZ0Gdue/qaQPZzRIRpnCdjgELK5f
+	Hix+65JvTHssWdmnNWzQEVo3nrpIIu7tj4fn6DQ3c+Df1PIvAvGETya4x79dhcX2+9aRFApoAKz
+	LAyyUbKUvrFqgu2doszm0Z9cIxViH4HP6SnsOKZAol3SGszn9oE0RLvr00ID96fUW3Z1Qk3q1Mm
+	aDg==
+X-Received: by 2002:ac8:598d:0:b0:55e:2a9b:1f3c with SMTP id d75a77b69052e-55ea9d722a3mr4305561cf.23.1797045874924;
+        Fri, 11 Dec 2026 19:24:34 -0800 (PST)
 Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:dd5e:58b9:ee7a:d349])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3eaa31csm35878186d6.19.2026.12.11.19.24.32
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e9a776d2esm29725191cf.20.2026.12.11.19.24.34
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 19:24:32 -0800 (PST)
+        Fri, 11 Dec 2026 19:24:34 -0800 (PST)
 From: Andrew Stellman <bugs@stellman-greene.com>
-To: Hannes Reinecke <hare@suse.de>,
-	Christoph Hellwig <hch@lst.de>,
+To: Christoph Hellwig <hch@lst.de>,
 	Sagi Grimberg <sagi@grimberg.me>,
 	Chaitanya Kulkarni <kch@nvidia.com>
-Cc: Keith Busch <kbusch@kernel.org>,
+Cc: Hannes Reinecke <hare@suse.de>,
+	Keith Busch <kbusch@kernel.org>,
 	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] nvmet: require authentication before property get
-Date: Fri, 11 Dec 2026 22:24:32 -0500
-Message-ID: <20261212032432.8938-1-bugs@stellman-greene.com>
+Subject: [PATCH] nvmet: reject TCP ports with TREQ required and no TLS
+Date: Fri, 11 Dec 2026 22:24:33 -0500
+Message-ID: <20261212032433.8960-1-bugs@stellman-greene.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -103,44 +104,61 @@ Content-Transfer-Encoding: 8bit
 
 From: Andrew Stellman <astellman@stellman-greene.com>
 
-nvmet_execute_prop_set() checks whether the admin queue has
-authenticated, but nvmet_execute_prop_get() doesn't. In testing, a host
-was able to read CAP on a controller that required authentication
-without authenticating first. Add the same authentication check to
-nvmet_execute_prop_get().
+It's possible for a TCP port's configuration to have TREQ set to
+required and SECTYPE set to none. nvmet_enable_port() accepts this
+configuration, leaving the port accepting plaintext connections even
+though discovery tells hosts that they need to use TLS. Have
+nvmet_enable_port() return -EINVAL if a TCP port requires TLS but
+doesn't have TLS 1.3 configured.
 
 The issue was found by Claude Opus 5.5 and Claude Sonnet 5.5 running
 Quality Playbook, an LLM-driven code review tool:
 https://github.com/andrewstellman/quality-playbook
 The fix was drafted with OpenAI GPT-6 (Codex); I wrote this changelog.
 
-Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
+Fixes: eb398812bd04 ("nvmet: Set 'TREQ' to 'required' when TLS is enabled")
 Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 ---
-Tested on mainline 03b7d7c0643b in arm64 QEMU with KASAN: an
-unauthenticated CAP Get returned success before the fix and
-Authentication Required after.
+Tested on mainline 03b7d7c0643b in arm64 QEMU with KASAN: the port
+answered plaintext before the fix; linking failed with EINVAL after.
 
 A reproducer is available on request.
 
- drivers/nvme/target/fabrics-cmd.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ Documentation/ABI/stable/configfs-nvmet | 3 ++-
+ drivers/nvme/target/core.c              | 6 ++++++
+ 2 files changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/nvme/target/fabrics-cmd.c b/drivers/nvme/target/fabrics-cmd.c
-index 35d8c2abfcaf..8f381dc0fe59 100644
---- a/drivers/nvme/target/fabrics-cmd.c
-+++ b/drivers/nvme/target/fabrics-cmd.c
-@@ -47,6 +47,10 @@ static void nvmet_execute_prop_get(struct nvmet_req *req)
+diff --git a/Documentation/ABI/stable/configfs-nvmet b/Documentation/ABI/stable/configfs-nvmet
+index 36b587404ee7..6c2aeebbb9c3 100644
+--- a/Documentation/ABI/stable/configfs-nvmet
++++ b/Documentation/ABI/stable/configfs-nvmet
+@@ -26,7 +26,8 @@ Description:
+ 		addr_treq: Shows or sets the transport security requirements.
+ 		Accepted values: "not specified", "required",
+ 		"not required". For TCP with TLS1.3, "not specified" is
+-		rejected.
++		rejected. A TCP port with "required" needs TLS1.3 to be
++		enabled.
  
- 	if (!nvmet_check_transfer_len(req, 0))
- 		return;
-+	if (!nvmet_check_auth_status(req)) {
-+		nvmet_req_complete(req, NVME_SC_AUTH_REQUIRED | NVME_STATUS_DNR);
-+		return;
+ 		All attributes require the port to be disabled before
+ 		modification.
+diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
+index e31d65228c11..88c032f85248 100644
+--- a/drivers/nvme/target/core.c
++++ b/drivers/nvme/target/core.c
+@@ -322,6 +322,12 @@ int nvmet_enable_port(struct nvmet_port *port)
+ 
+ 	if (port->disc_addr.trtype == NVMF_TRTYPE_MAX)
+ 		return -EINVAL;
++	if (port->disc_addr.trtype == NVMF_TRTYPE_TCP &&
++	    nvmet_port_secure_channel_required(port) &&
++	    port->disc_addr.tsas.tcp.sectype != NVMF_TCP_SECTYPE_TLS13) {
++		pr_err("TCP port with treq 'required' needs TLS 1.3\n");
++		return -EINVAL;
 +	}
  
- 	if (req->cmd->prop_get.attrib & 1) {
- 		switch (le32_to_cpu(req->cmd->prop_get.offset)) {
+ 	ops = nvmet_transports[port->disc_addr.trtype];
+ 	if (!ops) {
 -- 
 2.53.0
 
