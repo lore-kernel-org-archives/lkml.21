@@ -1,47 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797092937;
-	b=FzjcrMH7XGf2sfAZZKjXkph4OGWBXYNRRf98qJP9aYxidYYWG7cg7kbfF7PaYcYp4qmC
-	 EZ0PRo37lALbbzo31ah7kloFDF1NW2NFnjbbmE6fNrFgBaaJN1CSudyEaKypx6YBtK832
-	 rrgdeDkuspxtjLR1EMpyY1cPNdv+yUQ6RN95jwu8Nhuh1Z/tuodt7kqcwVaqQKoU81W1C
-	 9tDHyOPvA2H8fznvoMqBEH64tp+hVe6uy155ylWAI2yzeeoH7oMYu0/MigAYUnm9IDeRy
-	 d1hfjl8OSDMiInUs4DjeRcFzMSYYhJ/+EvLhdYH0+bxvAPGtvTiNsiA9y2nTD1Aoxvw==
+	t=1797093001;
+	b=Lw+husKllq4c2fvOtGNHh9+aAgMsdDutEXZgp2VhGUPu7p1bXv3KKd1OdsErGGXdW3ki
+	 au9cXFaxCFj31XDivHrVvusrx2Ypy2LjZIt1AS/UZTOzdG98na13c4Th85gkeLHWD1Y62
+	 9xwPhqqIguYp/cMLVllFFs3qAYtmC/05sI4sp6rn//s4veCIf/njNZ4seWnWF13XHHSHI
+	 kpiPTQ/7GqH8iXMUvk+MM+kKoqivUaPhdzCPmEsUKKCTUKZV00jXxqRSfJP+sby7y64eD
+	 hNNrHq1oFj9h851zteFPsqXrp1TYxj/5txU71z0kmaJG5+Kke1uu/rNcvZJPHMEnqjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797092937;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=kRuhIcVYQXgjJXa308oWqko3ZDwLhb3K6qEboiPXdM4=;
-	b=2cTrE3mjG5SAWZ4tsJ8/nk6/ehPmRYROfvoAj8KDJAYNA2Ri9YXmJfyUPMl04kspcf5m
-	 OYS7vWttnArxkfstTawOfys4SbYuRzpbMTNNdh26nyO03FdLR9iUHCzhhL2OmMZjEvdK5
-	 DmFIo5HrRJg4LjpU03QVTJgLP6VdeluMRNIv3YcY3BXnLHwlTgfh9nMz73xG6+aAj43BY
-	 B2ItWx1ERn4b2GDKLDkxB6ORD1IGWTvMMJLGbx1d+yslUkfSTbQYTd77jnZticrAwlgCF
-	 oKHodswWzk3pI6PmvbFFozz/3MMdTil2dbI8o9rghPa8qbFNHsVURatPRBkWgwMidsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797093001;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=OhGe4E6OR0dhFn/9jfR9q9ShELFw33ApsgB71fGZMpE=;
+	b=3XuKG9+4eMhZxIXsYq4cpIWHTZiJb+Oz7NkFWTWQk2v8juqdZlOOgUxWFyjGsHq9z28W
+	 8G0qMO/sWs+edDNxi/wBUltDJNszAuzDco1s+t6W/6lonpvnGJHuZP6kh2DmaVIQrQj5g
+	 GPlqRlSFPp+WQ9r+t8UUtf7Yo6ZkY7H7JthhgDekyb79WAsF9H1DpiwhKNLSKudsoab1O
+	 kj3VDN6313cHTzcn17rhS8OJptvt238xGlvU1IYD8sAo1lq+SbsHXH4e5a1In+AIMZCI+
+	 R/Cmube/4X4X7pfSeFCToTya+m3EsqTFRSaZ1X/Y1Hd/s2T82iA5QsAMi2sc5BoiLog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iyc2FKqW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=QgNj2gv2;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12C8C606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 16:28:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF94C606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 16:30:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF94C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iyc2FKqW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C6B51F00936;
-	Sat, 12 Dec 2026 16:28:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797092936;
-	bh=kRuhIcVYQXgjJXa308oWqko3ZDwLhb3K6qEboiPXdM4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Iyc2FKqWBFAALVFQ+WVfEFAwAkVSxc8b+sdzpSkNQ+Dicte8Cn5XuIjyICalSDbe9
-	 z+0ucK77vboes9C0ApKEUnJHiDwIuBAMaLys6o1ZtvOHKXRD611vnlRmG3kqRnhuBf
-	 ibz6cil76PRRrPe1dvNlV524+BhT4jgsqICUxIeA1Ievi2iRWrAKY8nIq6MMDjeiA2
-	 SLDjtlo8V1ggqQKjaZ7bqr3wLLx2TqnlEG53Vx2EASqLkP62le/YkxYu0x7BxKckL1
-	 Q/9bTlSPOuCA+X7D0ZQ8XTM10e7yFK5a1u6aphpuaAxP/HPfp4FtsUYKQigYyQ2czR
-	 9woX/+HjW91zQ==
-Message-ID: <6a28dd13-ec66-4e9b-af6d-971f3328391a@kernel.org>
-Date: Sat, 12 Dec 2026 17:28:44 +0100
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=QgNj2gv2
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c55410acdb0so277676866b.1
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 08:30:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1797092999; x=1797697799; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OhGe4E6OR0dhFn/9jfR9q9ShELFw33ApsgB71fGZMpE=;
+        b=QgNj2gv2TuKDXCju5YKM/t3TlhJPoi04pIFyqWkQ7U8WQ7M2O4JQsSWyfAK4vn5y54
+         t88Rq6c7exNTVDe3taeM4uE1eExFlCyvp3D49Pu9lhcHb3DLb0GXZveeYhfwWBek9PS7
+         2nZ1ybdDmI4voYQ+HSu2pMbnO9a+dJRgsSm9SEtCYSGro9dlxzDlt2dg+DY1Jk/HUoUs
+         wwE+HP6Ny1g/CbvRah0IEMF+zEO+1K3zqu0INjDVS9f7JBuqIwMqFOiwjF8A3kKMuZ4e
+         RicojKRIgok3fbtPW1T1ZRK3vrqP4VAjHnKwehDzeMRBpVM1pIyAMFpcYd+T3qghOL5g
+         wLyA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797092999; x=1797697799;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OhGe4E6OR0dhFn/9jfR9q9ShELFw33ApsgB71fGZMpE=;
+        b=EWUbhHizNzQRIUzjWUvyWxudIET7ZQaaicsaDF7SOSkjrutzNBvYtUYZ2uFpHXF5h2
+         xcL50bYilFHaFBSMywVvqElI9b2GYv1UGXA/F0s3NwC36daX6otWEUHID3+TH6iu1Rjz
+         ijM5wihA8wjCAoY5i7MM63oOLqXk+pE9n2+fPcFYNYEzhF3SXV6xCq5bgPeaawtINgkY
+         rDJBgcwXEOTCTbAR/IgJYVcMBDVt53etLiNbv5FLRLqhlmDMKQXBVGypoSDQ2o4W8sM5
+         3UpF8F3ZdrHJvvGeseA1I9y6PQ4tHkYXkWhj5H4ORSm759J04W/o6CwnQgKVOpKP8UvF
+         N5Zw==
+X-Forwarded-Encrypted: i=1; AL+hErFNNdJlyNsRvpUjbktLciC3wYpXQwMvDp50v9KdVOBXQRdaWHrfxMkW/mIvDm+5+00Wgqo1hAbAz28vNWU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF7YGtTaP2WX6FxKEXo+opR0vrmivZCKx3Ay6d4jpxcmRdW3Bl7
+	bShLU7WWeNLovEOvI0UfakfL65uLEpPiEHmCosgClnThxmVm8n0d18aYW5hYR86qWJzKTlrZ5JW
+	LW5I02gNM
+X-Gm-Gg: AZFdTZeWdy45ly1AGnGv/Eq04vQUA+6kkoOJxqShJwDjZ4zi9dwXwrH5TEuZVp+Gyr4
+	L5AnK8YD30cQeUAPcDTQhSsIaChJg2tocHLDYQlKvfjCYomVKXWTOrsLr36yR/VvbkFaOwc8mpW
+	7p1g9RXNC2yNXPP04ieuErcE1hUEOLcMy9BplDiGKEfsp1t3NTZ+0io2HQavFe+ZRSQ+mtcRQxU
+	P6tYBzfkLd+8Pw4tBpY8kJOHkZspuEQzjxT25APmXqjsK2bThqWP+ZHKUfG3mjZpQO2zf//8X05
+	L/4+Zj3yNlaApV3Pp6qmBQsM83FLJVM52etceR+bH1Geig3TxO+2IdH3kaidhgJydKgXXm19DmQ
+	Gu2+fRvNHJ5U+7uDwDhblxgqcAM+t/Kw5kSZ6K6GBe8TOenZesx0KqvovIdtsP9n0G1zfesHIrh
+	9DAqBHOai7t0ubldthfkQz+e5jezVA6PWiDd/tBteoeBae9qY4Vd5TfQr6b+7YN3mcS1oivJr/3
+	oecs4Uhw54Qwc+NaJ4HKCjTc2L1DS+VCud/v/DL54B558sp9dvAjj2mO65M9CpSbJSiUdFO3SYw
+	1GLHusrU/+5dF3AbFXUU9nnT+hdCxN2N9Mp2BzTLVDp8WVLBPYc//UEZ280gqe9KlsVL8TF1pl8
+	6rr+ln4olfwt9s9Zsl/KF3Zj7DlEBYBTyjM9Ay6AJthYIxZSWO8WG1iH+oFogXd5WuNdsTFUYng
+	QLmnJcT4hJSuRyiEt1orLNpvpahjH5PGqwOEs2uyhYroyYqb0zMUyt/prFLL8mg6XW4nNeKP67z
+	cUMQv1rwfKPzps4JymOgS9MUqCmYEcCkRI+t4tqjv4thmeZedJ4hcP7Ij0VxURgdVqNgbA6FfNz
+	JPaZSZ9I/qU=
+X-Received: by 2002:a17:907:1c89:b0:c55:699c:f193 with SMTP id a640c23a62f3a-c55f3c22cc9mr82814766b.48.1797092999391;
+        Sat, 12 Dec 2026 08:29:59 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([202.71.146.25])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55f07459a3sm63919166b.5.2026.12.12.08.29.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 08:29:58 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Ilan Tayari <ilant@mellanox.com>,
+	Antony Antony <antony@phenome.org>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH ipsec-next v2 0/2] xfrm: set the inner transport header in BEET mode
+Date: Sat, 12 Dec 2026 17:29:51 +0100
+Message-ID: <cover.1797092914.git.julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,100 +112,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/4] mm: Pass gfp to user_alloc_needs_zeroing()
-To: =?UTF-8?Q?Pierre-Cl=C3=A9ment_Tosi?= <ptosi@google.com>,
- Zi Yan <ziy@nvidia.com>, Hugh Dickins <hughd@google.com>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Ryan Roberts <ryan.roberts@arm.com>
-Cc: Will Deacon <will@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Baolin Wang <baolin.wang@linux.alibaba.com>,
- Nico Pache <nico.pache@linux.dev>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Mark Rutland <mark.rutland@arm.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Matthew Wilcox <willy@infradead.org>, "Michael S. Tsirkin" <mst@redhat.com>,
- Samridh <samridh@modal.com>, linux-mm@kvack.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261211-mm-zero-thp-tags-with-data-v1-0-7503207c0d31@google.com>
- <20261211-mm-zero-thp-tags-with-data-v1-1-7503207c0d31@google.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261211-mm-zero-thp-tags-with-data-v1-1-7503207c0d31@google.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 12/11/26 20:45, Pierre-Clément Tosi wrote:
-> user_alloc_needs_zeroing() controls whether user pages get zeroed and is
-> commonly called on pages that were just allocated. The allocator can
-> zero pages itself, in which case there is no need to zero them again.
-> 
-> Therefore, pass to it the GFP flags for the allocation it is being
-> called to evaluate, such that it can detect whenever the allocator
-> already zeroed the page and return false accordingly.
-> 
-> Note that it already covered the special case init_on_alloc=1, so this
-> only further extends this pattern. Architectures with aliasing caches
-> are not affected. It's also worth pointing out that the comments above
-> the calls to this helper from vma_alloc_anon_folio_pmd() and
-> alloc_anon_folio() were already describing what this change implements.
+A BEET SA drops every forwarded TCP GSO packet that takes the ESP GSO
+path, with an offload device and also in software once esp4_offload or
+esp6_offload is registered: the BEET encap functions leave
+inner_transport_header unset and qdisc_pkt_len_segs_init() drops the
+packet as SKB_DROP_REASON_SKB_BAD_GSO. Patch 1 saves the inner
+transport header in BEET mode as transport mode does. Patch 2 adds
+IPv4 and IPv6 cases for it to xfrm_state.sh, without an offload device.
 
-Yuck. No need to look any futher into this :)
+Found while chasing GSO drops on forwarded tunnel traffic. In QEMU on
+ipsec-next 4d12fa4df5c1, with tools/testing/selftests/net/config, the
+two new cases fail without patch 1 in 3 of 3 runs (180 to 413 packets
+dropped on s1's egress) and pass with it in 3 of 3; the ten existing
+xfrm_state.sh cases pass on both kernels.
 
-> 
-> Update the callers, none of which currently allocates with __GFP_ZERO.
+I used Claude (Anthropic) to help write these patches.
 
-Yeah, for obvious reasons.
+Changes in v2:
+- target ipsec-next instead of ipsec: the bug was reproduced in QEMU
+  only, not on a real setup; the Fixes: tag is gone and the message
+  names f1bd7d659ef0 instead
+- add the xfrm_state.sh cases (Antony Antony)
+- name 7fb4c1967011 in the commit message as the commit since which
+  the packets are dropped (Sashiko)
+v1: https://lore.kernel.org/all/20261206230503.627379-1-julius@bairaktaris.de/
 
-Sorry, but please don't touch code you don't understand.
+Julius Bairaktaris (2):
+  xfrm: set the inner transport header in BEET mode
+  selftests: net: xfrm_state: test TCP GSO forwarded into a BEET SA
 
+ net/xfrm/xfrm_output.c                    |  8 +++
+ tools/testing/selftests/net/config        |  2 +
+ tools/testing/selftests/net/xfrm_state.sh | 70 ++++++++++++++++++++++-
+ 3 files changed, 79 insertions(+), 1 deletion(-)
+
+
+base-commit: 4d12fa4df5c15cebc587644e84b8f972874e66f1
 -- 
-Cheers,
+2.53.0
 
-David
