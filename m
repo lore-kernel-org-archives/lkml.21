@@ -1,80 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797075498;
-	b=LZ7OPOXgI7a11ZYy1jlYb8ETxAI96ixWZJGutaYHEVZwXQhggrVvbIdvSTvEqsmwqIZR
-	 sN4ngmBsHPi7BflcceiSEG1EtztqbPhf2PeX/dFn6GxZ/3RgXr9YhxcGTS9U3HoYjxFd3
-	 s8Vpa5feKxHmQl4qw/f9NpupSB9dVJ0r4tAH9jedbC/4NN/wFpZW36Yh5lA5sTVblFs5d
-	 O4MTcN/ld6bsd+MiyrSOnDxAforuyvqPyFy15PoyKbrN+6dQAgFUJtoeqbWvHWB++Vvbl
-	 qsLTzmy/qjl6EqHLiXKLOYGCHoINViQFGp9KFM7Dxr5WJBVxVmr4Qx/vp/VNE5/eSaA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797075498;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=K+CIVQ+qsWxpM+iaxgGmMRoDUD2RMvwF2XOXzAhGBfE=;
-	b=chKVBhgjuZ+IFlhcv6IQQCgwVy5Ey+jqq63Pb4V49cfYxdz17OjKVze0cTNoRO51yfXS
-	 JpjiPWYM/TxpjyKqXIuSK0yQMnuOjBo+8IhFJ1TrFUqVvKque8WNXWNbJictC2AYQhbQ4
-	 PHbqvYri0r/LF26zvb4vDbbMZQa02TtNT8w7AzWP0zRDJgOnt4aPRqk/sIvV+j52cIlzC
-	 eu1JpI92TD0gBjZoWKr0Sc3NDr2ocKVStenJeXsscKYgwrvl4AMwbfm9XkTa+Kymad6GZ
-	 JGxTQS8wV1ZauBg2R3m8KhZYXr7cOQrmky2aNV/Mk6028vuUHWoNMRuedS/xWNVUifg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7RRpJsf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F721606A31D;
-	Sat, 12 Dec 2026 11:38:18 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7RRpJsf
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797075498;
-	b=FKLZewuswlycPDMkahomkAbfZTQqg73QzVU5S2ENM8GXHSeKS32vDX+xx0fGhtFMMrov
-	 4/Aa1oxXyi37A4suMQajSjjbkP8+Qwh4Ke1Z0D3XvfsLnY2RL1TscRal/VVVFhBHUKxk9
-	 s3Wo6Fv4zXI/vAZrGnQF6wqJs7FkWpB9T+egJOsUrg7zy3cTWVmRYGPlBPkDDB8OFl7vD
-	 DM83yQTpisEYaUee8qKdjtP7gQGC6lffrAhxYN9lhL967lnkvJ9F5Msd27Dyv1vofLMx+
-	 Y0Mn+9ka99ZqER+3zr1gmX9hsZb7pCwjSW+nF22zitKI03AVNw9DX3YdrkQBRG0IiiA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797075498;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=K+CIVQ+qsWxpM+iaxgGmMRoDUD2RMvwF2XOXzAhGBfE=;
-	b=CIrjMj0TXgGn/dsW7eU6xfOv00sClD6gUCtCsZX3G9Fg7mCgPJwFg8IaJ4xHKl2AzfEH
-	 vHWYuK5GLFOMlAMft1LsYTDfPPj1I56R1GKUftEL1yws8yEsimRcPN0seT8N5vUeAU9Yf
-	 5d70MmW0A5xDEi1ER+y+9TK7OeeTzShPwO8pKG/RlG7fJMp36LydQrv8ALgUxshUgj2cd
-	 dMEd4Le8J3EUxQsRgsXzSr8Q1Mh06UFThw2Gk0L931e5rZoD+r3s5QcX0tYQwBsgDIW96
-	 qVa4pCb9m7Sz3zCIAWgZ87oRN8V+DhnV3RK1z9jey1GctbRPYMGdRFXFI9ktmCx0OUg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.120
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797075936;
+	b=yprQ5qXNSoS5nNOAu7kogyLeXpOpnBUijKUqaUSOjn1LGLHBVW1DZWZnC6FxL98FrhUi
+	 0sW3nWOfm274rLhnczjmv/CgF3uJLkEntveylmvvByk7Ik35Xuruh6Pi/Yt5C3zWIAQWZ
+	 4dYq1rkmfyA9BaEx+XUUpE/rjxjVYK23xpA6WAntoK07twb+EhTUxE60/Isu2E9xDkYst
+	 tKXFN7qmPyMoz4uSxMTPJoVn6rYVpZSAD19STEphRcxhQcbB2G5WopzY6vbCF8dUTxKnQ
+	 lVYoRCGrJC2VrXsdkiH1BPqkJtNwLfJ2b3KUSvZeqXGoTyHCa5rPf/2NLvEyETWAvDw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797075936;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ZTq59YcQiKxy80vR0GwTzv+J4R3EEG4BGBs/Kz1sHyc=;
+	b=KzinIqNEpQ67kYlsOb+cL0V7CqJfJ2TlU9atSKCZUzpUVnLJm4kuYr9vAmXuYTuJkjBu
+	 GpuyhEeoMlbpsY6ap2jgrwMmNFU/O2lH4uh4+HQ2+Qb4kgEGTnNTKfeqRuCKNiG3NRsbG
+	 SF3MzJVw/ukz0rWQt/XNcMNV+5qAy00IlxyzRUpx5B19vMegcpUcFRRO0IXPdVxGRSdqT
+	 YvCmXw6tZ60w05LKJG2CSHnHHGUeoTkghOJEwOUKcfMiFh/6viqjrt0OzRowvD8qUOorp
+	 b7H3UwFIKbz8gWE/C8eUyfCvvXapG9dggpMumZn5dTbz+PcUWhiOCm2w/rdH4TVUYGg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cydkGD0r;
+	arc=none smtp.remote-ip=79.135.106.120
+Received: from mail-106120.protonmail.ch (mail-106120.protonmail.ch [79.135.106.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 80B6D1F00936;
-	Sat, 12 Dec 2026 11:38:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797075498;
-	bh=K+CIVQ+qsWxpM+iaxgGmMRoDUD2RMvwF2XOXzAhGBfE=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=R7RRpJsfoTQdtfMlB9VzGvUDgxr3oRk1eUfmQwE2KyI7pV7LtXSAGP4CF3Sn3LZ1w
-	 aQzGsNd86QiCzla0OORBKhUEjE+ppv3Fdq/MhTRqD+XNi6likQNsriV9AGyz8ZnUom
-	 J0cIuI21Tg4rkon31RmJCfQkWvzbPTsk2CxCPDMtVQcUCRFj+uRKBOxqR0XAaA69wL
-	 Uo0FUYbFYIrXt3IFRlz+5sCPIk+tx1fk2vcji9VRLqKFgl0LUrGYdNNmnMYHEvuwYO
-	 iUO8IVSeTL8sdSv818Um2L9CYQpIhHcRxtaW+aV8zuqCtz4AJkJ0q/QUd5BcSt1VG1
-	 vlw5vK9xqAUbg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DAA7052E0F;
-	Sat, 12 Dec 2026 11:38:16 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Subject: [PATCH 0/2] ASoC: Intel: sof_es8336: Fix GPIO handling on unbind
- and probe errors
-Date: Sat, 12 Dec 2026 11:38:14 +0000
-Message-Id: <20261212-sof-es8336-v1-0-105a0c5eb72c@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B961B606A31A;
+	Sat, 12 Dec 2026 11:45:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B961B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cydkGD0r
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797075933; x=1797335133;
+	bh=ZTq59YcQiKxy80vR0GwTzv+J4R3EEG4BGBs/Kz1sHyc=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=cydkGD0rkjxOlK5g01Y8nCGWiENx8oFT59w/luG8peO4zTwqavOy8BVjKdNsRVl3h
+	 IwfG4yVTnPFM7vdqOeqRPxYuk4umQHPmVRFEmDh/nK8mXPGrQKYznfvVEj1gFmdxoa
+	 kG6p8Fds7JKN7nRp2k9vDAXCra9wq9HHC1khDL/Q2TK+YTi26BHkjyej8cBLzoeeWL
+	 q0VfiVOLvu42+04AUD3N/9YVkNCApdOOC/wsh+JW/CLH6CzF8xH/BP1oRX9ifxQFKk
+	 s8Hr6vdADEbY/fY1bwLNLvkGP0VgxzSPn4lZwSaPTXywwiYtT3gWkPEWySdvsG/HO0
+	 +Oi2U7dH2yvwg==
+Date: Sat, 12 Dec 2026 11:45:26 +0000
+To: =?utf-8?B?0JTQtdC90LjRgSDQr9C60L7QstC70LXQsg==?= <mfthesun@vivaldi.net>
+From: =?utf-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+Cc: Hans de Goede <hansg@kernel.org>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Ayman Bagabas <ayman.bagabas@gmail.com>, Guenter Roeck <linux@roeck-us.net>, Fuwei Xie <12313607@mail.sustech.edu.cn>, platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org, Nikita Dubrovskih <testname142@gmail.com>
+Subject: Re: [PATCH v4 4/4] hwmon: honor-fmi: add DRA-XX fan support
+Message-ID: <7R5ltgz5XZqheW73vl333rd2Mz-mmWBRJCQ_8buA-MyxEiSeNQpKEZhpYxgue0LjrGLA4YyfqnJbwD3ApKTzGtlB7vHkCXAyocS-ITJW5mA=@protonmail.com>
+In-Reply-To: <0cf34113373c343b2e68164997230b5e@vivaldi.net>
+References: <0cf34113373c343b2e68164997230b5e@vivaldi.net>
+Feedback-ID: 19860221:user:proton
+X-Pm-Message-ID: 039478324d9411279c9a29ba6468111e84726668
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,56 +64,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIACcyHWsC/yXMQQ5AMBBA0avIrDUxFSWuIhZtDcYC6SAScXfF8
- i3+v0AoMAnUyQWBDhZe5ghME/CjnQdS3EWDzrRBjVrJ0iuSKs+NMtYVzmeIZUkQgzVQz+c3a9r
- fsruJ/PYe4L4fOyqAIm4AAAA=
-X-Change-ID: 20261212-sof-es8336-6ab5bc01177e
-To: broonie@kernel.org, yung-chuan.liao@linux.intel.com, 
- peter.ujfalusi@linux.intel.com, cezary.rojewski@intel.com, 
- kai.vehmanen@linux.intel.com, liam.r.girdwood@linux.intel.com
-Cc: linux-kernel@vger.kernel.org, perex@perex.cz, tiwai@suse.com, 
- tgaraev653@gmail.com, pierre-louis.bossart@linux.dev, 
- linux-sound@vger.kernel.org, mchehab@kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797075495; l=1108;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=Fvuv/4OPVpW4Umd3qZ2koq5NY1cZH+IEEFbqJos3aGI=;
- b=NxSy4LF2YQCSDMxYiXL9zTvdoL+f5OC2d4YX41wX4XDvAuFgil+QLSo7RzY8cTrERcIMWmJMn
- BCX4VfLfJ/RAL9wFTyTEjK0MJ1nccYRkg8w5rGT6ZOmfwaU9Z51nqYX
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
-Reply-To: shyckless@gmail.com
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Two fixes for the GPIOs of the sof_es8336 machine driver.
+Hi Denis,
 
-1/2 unregisters the card at the start of remove(). With
-devm_snd_soc_register_card() the card is unregistered only after
-remove() has cancelled pcm_pop_work and put the speakers GPIO, and the
-DAPM shutdown during the unregister can queue the work again.
+Thanks for  moving the fan support to honor-fmi.
 
-2/2 puts the headphone GPIO, which is never released, and the speakers
-GPIO when getting the headphone GPIO fails.
+I tested drivers/hwmon/honor-fmi.c from mainline on a HUAWEI MateBook 16
+(CREM-WXX9, BIOS 2.32) with the Fedora 7.3.8 kernel, with one local
+change: a DMI entry for sys_vendor "HUAWEI" and product_name
+"CREM-WXX9". The direct \GFNS interface works the same way there:
 
-Tagir Garaev's HWSP RFC [1] also adds the two missing headphone
-gpiod_put() calls as part of a larger change. 2/2 is a standalone fix
-and also covers the speakers GPIO on the headphone error path.
+- the honor_fmi hwmon device registers with fan1_input and fan2_input;
+- it reported about 2140 and 1990 RPM, and in 9 paired reads each
+  value was within 4 RPM of the EC fan speed registers that \GFNS
+  returns (LFSV/RFSV), read directly with ec_read();
+- unload, reload and unload worked, with no ACPI errors or warnings.
 
-Found with a static analysis tool and checked by hand. Compile tested
-on x86_64 (W=1); I don't have the hardware.
+So the MateBook 16  can use the same driver. I will send a separate
+patch adding it to the DMI table once this one is applied, so that it
+does not conflict with the DRA-XX entry.
 
-[1] https://lore.kernel.org/all/20260614161028.10405-1-tgaraev653@gmail.com/
+Two notes on v4: 4/4 does not Cc Nikita Dubrovskih, the honor-fmi
+maintainer (added here), and does not update the "Supported systems"
+list in Documentation/hwmon/honor-fmi.rst. Also, on lore 3/4 and 4/4
+are not threaded  under the cover letter and were sent format=3Dflowed,
+so b4 cannot assemble the series. 4/4 also has the format-patch header
+pasted into the body: with git am, the commit gets the author
+"=D0=94=D0=B5=D0=BD=D0=B8=D1=81 =D0=AF=D0=BA=D0=BE=D0=B2=D0=BB=D0=B5=D0=
+=B2" and a message starting with the pasted
+From/Date/Subject lines. Sending with git send-email or b4 would avoid
+this.
 
----
-Suyuan Wang (2):
-      ASoC: Intel: sof_es8336: Unregister the card before putting the GPIOs
-      ASoC: Intel: sof_es8336: Release the headphone GPIO
-
- sound/soc/intel/boards/sof_es8336.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
-
+Thanks,
+Eren
 
