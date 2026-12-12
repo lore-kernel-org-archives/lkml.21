@@ -1,72 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797121307;
-	b=jXyBmwPeRq9a7nophVlECmIywqE8xnF7Sh4P0R52lool9eqWdi0wIXXWyVRBfGoUsljD
-	 ZsW+syiZ7GIHdqEDq5pfDp578zyQ6bRnav0ukDqXZ1cubpOPjEds7VgsWA488PxBAgD57
-	 YgH4PlBOBsu2jQDTQPlvIoMBRCd8wRBCOq58h7fcHcgG84IYxUjRI+xIn3MG+GgFQujPy
-	 lleBSUGpvP72uPZCDLqA/Yc7wEGI0DA/9BpSenj76oswEOGuPCaIzgZv8Jj3Os1pjt9Bk
-	 ZLlSOhnYMqrvJf4zOkdBnQZLaFhAnpuW7GZYBVva5fvF/CU4txKoBhT5QdupPOFfohA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797121307;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=MTdepLd/wJ9EsdjmWnVHRFG1Dc+SgwFWFLh9/EKoU2g=;
-	b=gMeiXxeQ2dPo5bwqjPQ834TfsBWkveBuNP2NhLbkweNJyY5LdTq0rssBLIMvZ4hmncAJ
-	 CKxZ0qotQXtDKnR6lSDYoVJSiljZAiT0CJ4cGwb2AMnOkVFZmLrdnfTdmavoykxdaXD4/
-	 7ggAFseDIc6v/SgdNllx7HlcM6SK0X8qxCVs02RP0PGeIzxErGuRbay2wNLg0p8bzH6wF
-	 ResZxBGZLxjCUBSBEJvkfd8DcqJh6zxfFIswz0e8YDUi0EC2v/qUpO8JUF/G0N3jKdwdN
-	 2irmuONCLQ1CSh+g1Z+TOuwEH+LqmyV7+lY7Pe8JacNg+yNbwl/jbEcOkk4Za97sRLA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VlalPJ2j;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797121371;
+	b=lGk5ETRQv6KXev6pUfciNMM0dfhSbtH8OMQhVMbBrLvS3Bdng/M/Q1ktcyerNdbXUQNL
+	 pfPCzVyM5okJC78G1wtGtWAKKMCF9tZUprv0/LdJ1xdnCs1vPRansAzp7//tTjK5/mnwL
+	 SmdECSKc3WwbujWEyo+6CsdHA7uuA1KzFvZSTLV/kExks4ae3yi2mvAMuyH/3VffI2rMR
+	 pBAcFx7d89iq9Fu9SAojt2+MoqiSx39AgQZwvWCShMdvz+XAP6tkupVXq1hfty6b5CeZS
+	 dN/ywZ9GhHXGj8R9uxMJN30UbcCLUpLzjT5cTyjyUMHG+zo8YQFgnF/qHf+w6xxDuNA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797121371;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
+	 X-ZohoMailClient;
+	bh=99qZqhbian81ZVaAXfpRvA7NpiYrE5O9EG9w8NA6Gck=;
+	b=uBD5pXhWt+S0zZlNDKuQBp5+EPs3fZNnJLQWzSr+OijLpmNTHAbttJ/3tNWyhJ9Jgel4
+	 /UWlebBwlZHrJL01Htr3+GOBtM7DmRx34/S7x6Fhxp2q6xq5dkwCmhrP2HbT4d7fFKjue
+	 ZmozEvXE0vxcAwr6nrcik4ijfhpQqdp8ry8D2BGum2TZFE1EjxSi1ozH4PpJW3bYVQbdS
+	 aGEaDljoFPLJtutT4qaLB3gy8mQaziefYVUU2Ch+7fYhvEOSCAw/e3D5pVDF+fWPrXiNo
+	 TINnefLwBcqgy7FveY8F50BddxT4uWcLZtzQWlzKAwUsZnvscSGm+GEmkbUjYM9fHIA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=aqRcn5Ez;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C224606A330;
-	Sun, 13 Dec 2026 00:21:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EA80606A334;
+	Sun, 13 Dec 2026 00:22:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EA80606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VlalPJ2j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 146171F01562;
-	Sun, 13 Dec 2026 00:21:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797121306;
-	bh=MTdepLd/wJ9EsdjmWnVHRFG1Dc+SgwFWFLh9/EKoU2g=;
-	h=From:To:Cc:Subject:Date;
-	b=VlalPJ2jTnvFtV0nKibWQZQ8m/gl8bOemlcZAqZyEiNHzjCsQr/hptt9Sx8LRrVOf
-	 guzKkdU2YSOJZFl/9CMPFs8V0d+Ryvxy8VEoVQPD/PgqIP17ceCGyhPXZFhIxfm9EG
-	 AUfdVdV0G90/Bvh0ONNKagYJdWj8kbdQVNamutYaVYl3HWEzlQxsczLpxhgWKNPePq
-	 ZsTeWMAiRSXrXgrkjGYxGB+3HVNLJePTdvjOUTw8kAulXpBNlTX01RHaDfM0pWAHlO
-	 p03wmhjRfz/oTgcQQVe6Le3mOfATopklYmhpOUpGthYs/ue5ndjWbnxSsx75Kf80fg
-	 F/70rSWD0S0mQ==
-From: "Barry Song (Xiaomi)" <baohua@kernel.org>
-To: akpm@linux-foundation.org,
-	kasong@tencent.com,
-	david@kernel.org,
-	hannes@cmpxchg.org,
-	roman.gushchin@linux.dev
-Cc: mason@kernel.org,
-	qi.zheng@linux.dev,
-	shakeel.butt@linux.dev,
-	axelrasmussen@google.com,
-	yuanchu@google.com,
-	weixugc@google.com,
-	baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,
-	liam@infradead.org,
-	vbabka@kernel.org,
-	rppt@kernel.org,
-	mhocko@suse.com,
-	muchun.song@linux.dev,
-	harry@kernel.org,
-	linux-mm@kvack.org,
-	cgroups@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Barry Song <baohua@kernel.org>
-Subject: [PATCH] mm/mglru: reparent without aging the parent memcg
-Date: Sun, 13 Dec 2026 08:21:33 +0800
-Message-Id: <20261213002133.71858-1-baohua@kernel.org>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=aqRcn5Ez
+ARC-Seal: i=1; a=rsa-sha256; t=1797121311; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=PDsiaA/fEI5NDMiPNUa+zvRi+aN0oOkOHtID2YO1QI7TdbCG2Xz4/pJvVUKCOEKmllI2dMDTI7yLrqe2Nq5srOwqVJIHfuHzmOeeijbUzdtyGRHlPqKWR+42jZQxg8ZsFMIIoTEU3Bj5z0cNJa8UUW3bhR33HUa6keckdNgwDPE=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797121311; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=99qZqhbian81ZVaAXfpRvA7NpiYrE5O9EG9w8NA6Gck=; 
+	b=gBnD2TIqsT4f1aELKvpTPlPYwjA7oPTgwQlNa4r4+La8x3tg+4QfX++WEHMA/5FZFXeVH3Jlk6uyA0WdQOl9z0YoJf064otTiwaC7M2dy0ZOOZXryt4utHxYLXVhq/DT0zX81Cv4BMEmgLVXo3+mb12N0mkFgPQAnvovk5WvhKE=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=aqRcn5EzQIZ/vKBXzU1mIBOTFCioPiyVgNACWq5HrmGhvEeWu6cm6OfPgW5Xu6HbLrkglJDRZP5eR7yhqYGP0nl1jJHM7+H/KEVhU+uIJ7m/heR5c5S9HRK1d9lWKENBwuRAOE0dSOC7Ic/Ih7J4Bn4V1hwxB85I9T6ZoX/LGZ0=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=99qZqhbian81ZVaAXfpRvA7NpiYrE5O9EG9w8NA6Gck=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797121308742292.430739688116;
+	Sat, 12 Dec 2026 16:21:48 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id D5AECDBA309; Sat, 12 Dec 2026 19:22:55 +0100 (CET)
+Date: Sat, 12 Dec 2026 19:22:55 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: Sandy Huang <hjc@rock-chips.com>, 
+	Heiko =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>, Andy Yan <andyshrk@163.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, Andrzej Hajda <andrzej.hajda@intel.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, Jonas Karlman <jonas@kwiboo.se>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
+	Damon Ding <damon.ding@rock-chips.com>, Dmitry Baryshkov <lumag@kernel.org>, 
+	Alexey Charkov <alchark@flipper.net>, dri-devel@lists.freedesktop.org, 
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	kernel@collabora.com, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v12 16/23] drm/rockchip: dw_dp: Add system PM support
+Message-ID: <ax2P0PS8Jhbr-vey@saturn>
+References: <20261114-synopsys-dw-dp-improvements-v12-0-d42d3dc5bdd4@collabora.com>
+ <20261114-synopsys-dw-dp-improvements-v12-16-d42d3dc5bdd4@collabora.com>
+ <20261122151518.GB2881876@killaraus.ideasonboard.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,233 +81,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="4e5nf6lxujkjyte6"
+Content-Disposition: inline
+In-Reply-To: <20261122151518.GB2881876@killaraus.ideasonboard.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.98.2
+X-ZohoMailClient: External
 
-From: Chris Mason <mason@kernel.org>
 
-With MGLRU, steady reclaim from a parent memcg can livelock the
-offlining of a child and stall other cgroup operations behind
-cgroup_mutex.
+--4e5nf6lxujkjyte6
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v12 16/23] drm/rockchip: dw_dp: Add system PM support
+MIME-Version: 1.0
 
-Reparenting splices each list of the child onto the same gen of the
-parent, so the parent needs MAX_NR_GENS generations.
-memcg_reparent_objcgs() runs under cgroup_mutex, ages the parent before
-it takes the lru_locks, and starts over if the parent has fewer
-generations once they are held. Nothing bounds that, and the aging
-itself lets evict_folios() drop empty old generations again:
+Hi,
 
-    memcg_reparent_objcgs()             evict_folios()
-    =======================             ==============
-    retry:
-    max_lru_gen_memcg(parent)
-      nr_gens == MAX_NR_GENS
-                                        lruvec_lock_irq(parent)
-                                        try_to_inc_min_seq()
-                                          nr_gens < MAX_NR_GENS
-                                        lruvec_unlock_irq(parent)
-    reparent_locks()
-    recheck_lru_gen_max_memcg(parent)
-      fails
-    reparent_unlocks()
-    goto retry
+On Sun, Nov 22, 2026 at 05:15:18PM +0200, Laurent Pinchart wrote:
+> On Sat, Nov 14, 2026 at 06:00:49AM +0100, Sebastian Reichel wrote:
+> > Explicitly suspend the DP controller when the system goes to sleep and
+> > more importantly resume it properly after system sleep exit to recover
+> > USB-C HPD register state, which is lost when the system goes to sleep.
+>=20
+> When the system goes to sleep, the display controller should shut down
+> the whole pipeline in an orderly manner, and restart it when the system
+> wakes up. This should call dw_dp_link_disable() and
+> dw_dp_bridge_atomic_enable() respectively, which should in turn (with
+> patch 14/23 applied) runtime-suspend and resume the device. Why is there
+> a need for this patch ?
 
-With commit 9436a736a148 ("mm: mglru: splice all generations when
-reparenting a memcg"), all generations are spliced regardless of
-min_seq and max_seq. In addition, lruvec_evictable_size() now accounts
-for all generations [1].
+dw_dp_link_disable() does not runtime PM disable. It does runtime PM
+_autosuspend_. So if the system suspends within 500ms afterwards the
+DP controller is still RPM resumed.
 
-There is therefore no need to force the parent to have MAX_NR_GENS
-generations before reparenting.
+Greetings,
 
-Although some reparented folios may initially reside outside the
-parent's [min_seq, max_seq] range, they are still accounted for as
-evictable pages and will become eligible for reclaim as subsequent
-aging advances max_seq.
+-- Sebastian
 
-Remove the forced aging and the associated retry loop.
+> > Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+> > ---
+> >  drivers/gpu/drm/rockchip/dw_dp-rockchip.c | 1 +
+> >  1 file changed, 1 insertion(+)
+> >=20
+> > diff --git a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c b/drivers/gpu/dr=
+m/rockchip/dw_dp-rockchip.c
+> > index 99d948a7c51f..4cfb40494379 100644
+> > --- a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
+> > +++ b/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
+> > @@ -269,6 +269,7 @@ static int dw_dp_rockchip_runtime_resume(struct dev=
+ice *dev)
+> > =20
+> >  static const struct dev_pm_ops dw_dp_pm_ops =3D {
+> >  	RUNTIME_PM_OPS(dw_dp_rockchip_runtime_suspend, dw_dp_rockchip_runtime=
+_resume, NULL)
+> > +	LATE_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_r=
+esume)
+> >  };
+> > =20
+> >  static const struct rockchip_dw_dp_plat_data rk3588_dp_plat_data =3D {
+>=20
+> --=20
+> Regards,
+>=20
+> Laurent Pinchart
 
-With the help of ChatGPT, Barry developed a stress test [2] that
-creates a three-level memcg hierarchy (a -> b -> c). Each memcg
-is populated with both anonymous and file-backed folios and is
-subject to a memory limit.
+--4e5nf6lxujkjyte6
+Content-Type: application/pgp-signature; name="signature.asc"
 
-~/reparent # ./reparent 10000
-MGLRU memcg reparent stress test
-Root: /sys/fs/cgroup/mglru-reparent-76
-Loops: 10000
-Anon per worker: 8 MB
-File per worker: 8 MB
-Memory limit per memcg: 10 MB
+-----BEGIN PGP SIGNATURE-----
 
-Iteration 1:
-  a: current=10004 KB, swap=23744 KB, anon=832 KB, file=8208 KB
-  b: current=9640 KB, swap=15620 KB, anon=764 KB, file=8196 KB
-  c: current=9084 KB, swap=7700 KB, anon=492 KB, file=8192 KB
-  Reparenting c -> b ...
-  Reparenting b -> a ...
-  c -> b: 13.608 ms, b -> a: 4.758 ms, a -> root: 4.564 ms
-  pgscan_anon:  7059
-  pgscan_file:  8431
-  pgsteal_anon: 6052
-  pgsteal_file: 4475
-  Max latency: 13.608 / 4.758 / 4.564 ms
-...
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsdkP8ACgkQ2O7X88g7
++pqDmg/+KjAApjWjtxdQ/PlFG7RC8pspeWAQL2NqrA59pvfS/Ni4GGMI3N1llKwR
+d7/dcHf4y7zshLPtwowbFxIEu2HYxrERdp2wSpFfMT5hT//b30keJZF2sl8OWD3Y
+B/ntxEZuf3pjfO7nO0a+Tx2L7nPpoel9L8re5JPoUN6DWhsNEnnQgDC6xxC2OvNo
+BF7L9HJpQSjeKIoitcF+3dGmhlVrl2BKoEVMoLUDu5A1/DxIHVG9aZXNo2A97qdL
+0eCaaNoWJAxvkttyZHinlJWqv5CKFNhoapucBFvtXoZXHjccN1j0RGwYLfr1pNlu
+/pYC13KdHH7QPQ3/nRKjSw/B5FCTwlCGCgp1cCfxsIpNoHmBsq93b/B2cD3IMTXc
+uQ/hzAFwpQa86Mu8eiKOKrollF6HGR7TJTCXOtpkrxRxfTA2OPqUbfC4A1cNUYC2
+Fvmag0oZ9tEaDZwOOAgbySZK34HaBzqXA+STToP67pOjFFSoyTfQ/MBDF0N3cBnA
+M+DgGkfrOJw5py51FRn3MfhhkjD4gsW+GFxtMEwrcccwHeKoN4S/bzVpF7KySiqa
+XguC5XTjRCQQtpCY5KuADwAi7T39K+fzCy4ts2W2UhaJOBYND6Dx/KFVVqnkgrPh
+ZUrcvu+ts2m/Eot8ks2PzViqkso4u4Oc5PN/L2tWdeWbf3vUHXM=
+=LQQx
+-----END PGP SIGNATURE-----
 
-The test repeatedly exercises multi-level memcg reparenting under
-concurrent reclaim. No issues have been observed after running
-many iterations.
-
-[1] https://lore.kernel.org/linux-mm/20261129143759.96221-2-baohua@kernel.org/
-[2] https://github.com/21cnbao/mglru_testcases/blob/main/reparent.c
-
-Fixes: f1cf8d2f36dc ("mm: memcontrol: eliminate the problem of dying memory cgroup for LRU folios")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Co-developed-by: Barry Song (Xiaomi) <baohua@kernel.org>
-Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
----
-The patch was originally proposed by Chris and passed on to Kairui
-and Barry by David. Barry then reworked the patch based on recent
-MGLRU changes in mm-new:
-- Drop the requirement for the parent to have MAX_NR_GENS generations
-  instead of moving min_seq backwards as in Chris's original patch.
-- Update the commit message accordingly.
-- Develop a stress test with the help of ChatGPT to exercise
-  repeated multi-level memcg reparenting under concurrent reclaim.
-  The test creates a three-level memcg hierarchy (a -> b -> c),
-  with both anonymous and file-backed folios in each memcg and
-  memory limits imposed at all three levels.
-
- include/linux/mmzone.h | 11 --------
- mm/memcontrol.c        |  9 ------
- mm/vmscan.c            | 62 ------------------------------------------
- 3 files changed, 82 deletions(-)
-
-diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
-index 3ce98bb398da..e78a95096e1d 100644
---- a/include/linux/mmzone.h
-+++ b/include/linux/mmzone.h
-@@ -733,8 +733,6 @@ void lru_gen_init_memcg(struct mem_cgroup *memcg);
- void lru_gen_exit_memcg(struct mem_cgroup *memcg);
- void lru_gen_online_memcg(struct mem_cgroup *memcg);
- void lru_gen_release_memcg(struct mem_cgroup *memcg);
--void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid);
--bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid);
- void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid);
- 
- #else /* !CONFIG_LRU_GEN */
-@@ -769,15 +767,6 @@ static inline void lru_gen_release_memcg(struct mem_cgroup *memcg)
- {
- }
- 
--static inline void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
--{
--}
--
--static inline bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid)
--{
--	return true;
--}
--
- static inline
- void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid)
- {
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index 3db9a0084198..1b740f7c7b89 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -297,18 +297,9 @@ static void memcg_reparent_objcgs(struct mem_cgroup *memcg)
- 	int nid;
- 
- 	for_each_node(nid) {
--retry:
--		if (lru_gen_enabled())
--			max_lru_gen_memcg(parent, nid);
--
- 		reparent_locks(memcg, parent, nid);
- 
- 		if (lru_gen_enabled()) {
--			if (!recheck_lru_gen_max_memcg(parent, nid)) {
--				reparent_unlocks(memcg, parent, nid);
--				cond_resched();
--				goto retry;
--			}
- 			lru_gen_reparent_memcg(memcg, parent, nid);
- 		} else {
- 			lru_reparent_memcg(memcg, parent, nid);
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 73ec56bdc4eb..41777583a353 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -4862,68 +4862,6 @@ void lru_gen_release_memcg(struct mem_cgroup *memcg)
- 	}
- }
- 
--bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid)
--{
--	struct lruvec *lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
--	int type;
--
--	for (type = 0; type < ANON_AND_FILE; type++) {
--		if (get_nr_gens(lruvec, type) != MAX_NR_GENS)
--			return false;
--	}
--
--	return true;
--}
--
--static void try_to_inc_max_seq_nowalk(struct mem_cgroup *memcg,
--				      struct lruvec *lruvec)
--{
--	struct lru_gen_mm_list *mm_list = get_mm_list(memcg);
--	struct lru_gen_mm_state *mm_state = get_mm_state(lruvec);
--	int swappiness = mem_cgroup_swappiness(memcg);
--	DEFINE_MAX_SEQ(lruvec);
--	bool success = false;
--
--	/*
--	 * We are not iterating the mm_list here, updating mm_state->seq is just
--	 * to make mm walkers work properly.
--	 */
--	if (mm_state) {
--		spin_lock(&mm_list->lock);
--		VM_WARN_ON_ONCE(mm_state->seq + 1 < max_seq);
--		if (max_seq > mm_state->seq) {
--			mm_state->head = NULL;
--			mm_state->tail = NULL;
--			WRITE_ONCE(mm_state->seq, mm_state->seq + 1);
--			success = true;
--		}
--		spin_unlock(&mm_list->lock);
--	} else {
--		success = true;
--	}
--
--	if (success)
--		inc_max_seq(lruvec, max_seq, swappiness);
--}
--
--/*
-- * We need to ensure that the folios of child memcg can be reparented to the
-- * same gen of the parent memcg, so the gens of the parent memcg needed be
-- * incremented to the MAX_NR_GENS before reparenting.
-- */
--void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
--{
--	struct lruvec *lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
--	int type;
--
--	for (type = 0; type < ANON_AND_FILE; type++) {
--		while (get_nr_gens(lruvec, type) < MAX_NR_GENS) {
--			try_to_inc_max_seq_nowalk(memcg, lruvec);
--			cond_resched();
--		}
--	}
--}
--
- /*
-  * Compared to traditional LRU, MGLRU faces the following challenges:
-  *
--- 
-2.39.3 (Apple Git-146)
-
+--4e5nf6lxujkjyte6--
