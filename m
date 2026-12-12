@@ -1,102 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797097553;
-	b=JoBqBJuLvsJ742Syz1mlVROoiUwwBfAGiKwpMpAgwsR5/ULiek2+HYUreFmWTQStKilD
-	 ncB644P47EG0jn66YBZFeBOgl9CM/6JLAjRzPT5dXiE9w85B6/3uXV27quOGRqNr8/mLY
-	 pdurdKgHU/DRwra6XN62fFJUqcWNN/GNfAA0RGQHIbuy8nLKOxhWKgp7B+YHUZ1skKdr9
-	 6j6aQ8x6vgI/IV5yNCWhMaUVPmAX6C2wY6dh1OFLxhv04Hy2rb+S5iCUBQJWNw8BQ1UaJ
-	 V+XvhTnnE+6oRKJQb+w0R/xmkL7vBYSKarI0suQGE5JfYX4wYue4+Hqwxo5+P53TnWw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797097553;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type;
-	bh=YpSe81QPtJPEttnnQwE+hPx2/fU9OalQxzDxtrxy/f8=;
-	b=z78VMUJTrXcDOdCEe+q4NdHhtChgq5ByfZXtljhuTS6/WjKrDHupdfNY8W+j+oE2ecMf
-	 P1I4xsngD7EvOiatkZ61QUY9cy0r3rhXTlfnqx2JkOyugp7Kl58THjS13dkTsBZBdDAxU
-	 ePHc0pRTFoN3p5lWmX7WYbi4KJPELlOrI3JBeP1+wVmWgf6YCZjPMMEeZcFvDNmHYHgmT
-	 I5rt+X/ItmcdzmBtUUs5EXA6Ae+tbJsujRhSAWuaq4oPWRRqPQ5yCuvJZ6Ckf6x3eDgiv
-	 hJeTUIPyP4EbX7ICo2i56CKdwbx80GpfUOBFwG5HhQZ1gbjoto3ZPTjrgXz64yPxAgQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gtlIpY+5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797097686;
+	b=m1mwAxYBulBj5pWnD1jRdk5Nq8pjPKGTij6TZV2j2OHnVxhbeMY6vEh5EI51uKagrjHy
+	 TFoWJyIm5dTKrJEbJD7ilioB1k6yZGJ8PIxNOhrdBSTT8Gy18Juxh6PVjcTlirs6N8gNW
+	 pJ3RoqidWsfYmasW6cI2uXDuzXKJ2gzpG1RuQ0Snzp9LiLokaSuy0UBOgqHEm5z4j4SCK
+	 mdSCzZKJkJ5k+JYhHR9Iw1gon5CexproqUcZQXLDcFG39hvgMQOVfpPEB0qL6X8dqA6DF
+	 adFRvyxqLG5A0lhZjAXTisMx6V0DhI4yD/KXtUiZOXN9czYBmvYVnO9+uHgrTr17V6g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797097686;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=hTlB+gDjIQNicS1pNDe1D/xQ6ZqlKEZirDxf6CViCVU=;
+	b=Is5a6li47tR1PHreBBWB0PzI+ny4o5orRdz8aE7Onw5KcQf9OYDmy91z+UZ6cwJUhse4
+	 ZfG/SQNgOpa93tzGF0Zart3W/BiW5WFiJGGdyN/0ciGUHITqZCbgvAXnBBq7OJPC+jDIL
+	 W1veIVIR19qg144yZ/iCOxenP2fMyDZc0N18hHUP1Abq3/UKhg6To5+O0rv7dh26XTMaz
+	 aah614Fi2j1+57wnomxp7Oi49YIJwui/cV/A2fXZz7dIYQMtpcqhhqxQFoWgdMDtVcQm3
+	 LDX5KAHBhhaBB/soKZS31ADzG9cwLevRPaMJqUUBLfI2gGmMfyg+sScrJ8hhrmjqW5A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZDz3TUA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 113FF606A329
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 17:45:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 113FF606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22A5E606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 17:48:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gtlIpY+5
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c554563b826so330031166b.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:45:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797097551; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cBaSecG+aR9o394Nvzr/xSl1CYnJSsO1sLgb1KKW7X2fFf9NaxVuAKUbh4z6O9Udf8
-         9NV+Gjo3F+Wb2o8N9MNSFkK8Ggs0Mf2WJOZSC7D/LeEqPW82nP+I2qwHP8gbIFTOFgA6
-         tmTteYjGerwZb+fTWZBYgsTHBDiE0u7RpB7wayksg6Q4HTJwSN6kfHmt6uRIXoCWz+Er
-         kgTIfC3sqMenG+RozqwQYAwO1DBPkEPWQr96RC/a43qhpuiK3q3YGZetZ0xJpn0MmP83
-         yDxUcO1cFBRWh5EGBkTMqLBbIp8I0+FFy3vfhqGHhpgmjbzqCXil6xbAioScq6YOsMiq
-         IQAQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=YpSe81QPtJPEttnnQwE+hPx2/fU9OalQxzDxtrxy/f8=;
-        fh=adzczqxMaNL00xM01arIyT66POD00+jipNiqeO+XMZA=;
-        b=etWRpd+CW92mRbgM3qX8Fcxa9/scxCdKVR4kClK8CS7KqJQ5EWOGZHqNu0Dm6GOGUx
-         vNhTJNsHxTzpCsjvjvcdoXhq+Q++qYcdoQ0ncYSeOJqL5Mc0qmD/cBvRZ/UpsGbaDRK4
-         Eg11/9F5Fhrgj1C7cB5YePXCS2TytWvbNm/qptiKok46xH+2CT0ZH4cU/zH+9rLV9iWd
-         c1rucV06mQverLHLnD9IIhzrRCRzOFbeALXoxSshcZhe67d2vfBGZCjmDdn/vyfxYfOn
-         7bNu/yJTN/nqjEn4rBh8h/UL1LjHyozdwouZH2vq/gYTbSNzZOc3fJGFdVBunOBiFRD1
-         gFSA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797097551; x=1797702351; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YpSe81QPtJPEttnnQwE+hPx2/fU9OalQxzDxtrxy/f8=;
-        b=gtlIpY+5KvhS0wZesGRlxE/Tdxx0+zScADpFXIKGljDXPW6TFP5W0JdN372vwzSVbr
-         A4av9XcKu2RXALMXNpQD8SHJXF9nO/FiSKWQ4UuvzL/PXQD0KHro3v3rYEg8nroHKM+3
-         YqSrb0HiH9kE6k9yRTOfiRJxTM0p0flNYjEr5ev60MDPdBiGSjG0opXWGaBwz0lX76W+
-         TiWiQDACcABLOaaUpQ4dgKQn/TeLygbdcpqxOm4ZML56MP6sXL6dkKrglE3tniG8Xo5s
-         +rx1h9xX1kOyRgVzFjsmpsmOX4884OIlKzF/a/owenZ4Hoy5V12wI+d+UlGfWDxhUsjK
-         SOlQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797097551; x=1797702351;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=YpSe81QPtJPEttnnQwE+hPx2/fU9OalQxzDxtrxy/f8=;
-        b=ZwUcDCUHBselItSy2cyM61Pi4SE5vypYBYZ0z+rWCp+YGYlni1DCw2UiPwvX9BbXlW
-         C+Ii53P+VUNm2nbCsc3iZYd6nkeUX6G63fnu2bgLF06YZwchzsZEp+DyA83daGedd5OZ
-         2a7NePu1caiYWbNN7gaXt5iyvBH7N97v95DvYwJoo4W2DQhvhGkMqeGFyIvAm3LB9OT0
-         L9Um51WMdSFrkS8yCuIXgJuxAY5FfikgdXeex10Iw7Gm4FdtJ1gxTtKW5dikLLRPMRDw
-         HVIwXrvW8XFYms5OcGHPGm0qyWkJNPqV8QJnRIz7lKiAvbGnPtYfuA0XcyXFsqvJ2Akl
-         V6Wg==
-X-Forwarded-Encrypted: i=1; AL+hErEbQ26EHsQE458gZso4704OoGsZ8sHzSRnUF3BkqGQXdhz79z3dFhLyUlIiHzBQmcp7W8KmmPE6m/ZvXj0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+UTO6Xf91Z8TUMcaGx/l+oWyDLjfgzq773X1KB2t7dEpBXPyEe
-	IxCVSERWxAnz12a42xVijyE+nQkO0Cx+nXmwon5EvopFho8RRJoncRAQPoTXl/1nKrDii4tknuP
-	4zc/juu2EbHEWqEt33k3eOCqxbsDQ+OI=
-X-Gm-Gg: AZFdTZcmN65yW90xv3u8iKX4phutYZaJIAMeugTU5PHd0xDYBIn1Vpl0q6zqjxz3Xly
-	yAX2vhXwfhtGG4P9qArGrABMHSjyZqUKJwE5uK9BDub7T8ebpGhk+t1yK0VXjk9wRkk1+DsQW1i
-	+xnOBhu/Qu6COvGqpbazLSc2pfkamafbp8u3yA0Ye5+hpKvgtCh6NqZprRpqrjfoZwk4x2MWLyN
-	pLoDMLtgF6Z6FT06zQjI7uCtZ1rAtXst5yw3NZ+euGFkTE0lUPwzx6xcHAKrP29RmRxGwWqSuzV
-	a2iGZO2pPPP9azL4mvyWce44QABTn4PSYGaO2FTqPLQSyrLrVSUNge1Wqfknn+y/rlMxqB34IMI
-	ubgVukLJyAe1RVa36LzNWWF7YrYkjXV+E14vhhePkI8IUYBP5DvgOeVgZtA==
-X-Received: by 2002:a17:907:b40c:b0:c52:5185:e6eb with SMTP id
- a640c23a62f3a-c55e936c1b4mr195585466b.4.1797097550999; Sat, 12 Dec 2026
- 09:45:50 -0800 (PST)
-Received: from 539206464776 named unknown by gmailapi.google.com with
- HTTPREST; Sat, 12 Dec 2026 12:45:50 -0500
-Received: from 374130946952 named unknown by gmailapi.google.com with
- HTTPREST; Sat, 12 Dec 2026 11:39:51 -0600
-From: Joshua Warren <joshua.s.warren@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZDz3TUA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A50521F00936;
+	Sat, 12 Dec 2026 17:47:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797097685;
+	bh=hTlB+gDjIQNicS1pNDe1D/xQ6ZqlKEZirDxf6CViCVU=;
+	h=From:Date:Subject:To:Cc;
+	b=WZDz3TUADBUsOPqRpm84gj6f5OHM0eBr2hY0BYZi1+/ZtU+1i0QQuI/419PVnPCoX
+	 fwU0dhrCE3j8cSbALTiDKA0tHiItmz8gWe3JUL9nZ5p81UtHm/JIg0pg/JCFyPmAvb
+	 qHMGFPDCb9l4iOUW98LZmzGZu8kY1y89OwXuSuzkK1x31jrWWH41FqwcjWwuIytT2E
+	 SrDca0lXDh1YmyCaxcIlERAHX58L+TTD3d5Z4P+gsekncouZC+KkreI1Sn/lBrebvI
+	 r9yC1z1QTNXDtRZ71YAANe9u+2R1cNeikWsCOnfu13yw7NjPWwQ4LVg8zXQqnHPTEj
+	 O5SrofQmrk/eg==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Date: Sat, 12 Dec 2026 18:47:43 +0100
+Subject: [PATCH] mailmap: map old mail addresses of active MM contributors
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,70 +52,379 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 12:45:50 -0500
-X-Gm-Features: Aa3M54ogxSLi4RLr7Rkr1YnsnAerh-OU6QbfoU5u9qmLprKSjydkfJMskoAJcqY
-Message-ID: <CADjP6_DcFfzn3MvzurrSkXAoA=ybCQeGkV-_7JqCYXHj1fPjrQ@mail.gmail.com>
-Subject: [PATCH net] net: atlantic: drop redundant PCI state restore in atl_resume_common
-To: sukhdeeps@marvell.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261212-b4-mailmap_mm-v1-1-b055c6e0c1c3@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/3XNQQ6CMBCF4as0s6amLVikK+5hiCl0hFEKpEWiI
+ dzdgGuXL/nzvRUiBsIIhq0QcKFI4wCGyYRB09mhRU4ODAMllJZKpLzOuLfUezvdvOfuci7qDDE
+ vnIWEwRTwTu/Du1a/HV/1A5t5R/aioziP4XMcLnLv/tmL5JIrp9NcpyKTWpRPDAP2pzG0UG3b9
+ gVxIwJ3vQAAAA==
+X-Change-ID: 20261203-b4-mailmap_mm-d859b4ee79da
+To: Alistair Popple <apopple@nvidia.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Andrey Ryabinin <ryabinin.a.a@gmail.com>, 
+ Anshuman Khandual <anshuman.khandual@arm.com>, 
+ Balbir Singh <balbirs@nvidia.com>, 
+ Brendan Jackman <brendan.jackman@linux.dev>, 
+ Breno Leitao <leitao@debian.org>, Chengming Zhou <chengming.zhou@linux.dev>, 
+ Chris Mason <mason@kernel.org>, Christoph Hellwig <hch@lst.de>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Dave Hansen <dave.hansen@linux.intel.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Dennis Zhou <dennis@kernel.org>, 
+ Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>, 
+ Hugh Dickins <hughd@google.com>, Hui Zhu <zhuhui@kylinos.cn>, 
+ Ingo Molnar <mingo@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+ Josef Bacik <josef@toxicpanda.com>, Kairui Song <kasong@tencent.com>, 
+ Luiz Capitulino <luiz.capitulino@linux.dev>, Michal Hocko <mhocko@suse.com>, 
+ Mike Rapoport <rppt@kernel.org>, Muhammad Usama Anjum <usama.anjum@arm.com>, 
+ Oscar Salvador <osalvador@suse.de>, Pedro Falcato <pfalcato@suse.de>, 
+ Peter Zijlstra <peterz@infradead.org>, Rik van Riel <riel@surriel.com>, 
+ Ritesh Harjani <ritesh.list@gmail.com>, Usama Arif <usama.arif@linux.dev>, 
+ Wei Yang <richard.weiyang@gmail.com>, Zi Yan <ziy@nvidia.com>, 
+ Pasha Tatashin <tatashin@kernel.org>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ Dave Hansen <daveh@kernel.org>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=19432; i=david@kernel.org;
+ h=from:subject:message-id; bh=hx7rxCNth+GZ/VB8OkLurb38OPaeDWlIoV5VT+/Ccxk=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLJlO44UbtqVo68dErfB6N7XWJWVUz7FeFxyzN/791zZc
+ 2nBj7v9O0pZGMQ4GGTFFFmCgu8bvHy5rrbajY8ZZg4rE8gQBi5OAZiIphnDP2X5+pd+SimhgtIu
+ JqelhIsSpuhqnn0huMBQ6nngjkCOXIb/TmUbb6YdnV+eIbUw/+M7FYmH03caXJ6wojft8//zb9U
+ E+AE=
+X-Developer-Key: i=david@kernel.org; a=openpgp;
+ fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-aq_pm_ops uses generic dev_pm_ops callbacks and relies on the PCI PM core
-to save and restore PCI configuration space and power state across sleep.
-aq_suspend_common() never calls pci_save_state(), yet atl_resume_common()
-unconditionally calls pci_set_power_state(pdev, PCI_D0) and
-pci_restore_state(pdev).
+We are missing a bunch of old mail addresses from active MM
+contributors. So people get "surprises" when just using "b4 prep
+--auto-to-cc"/get_maintainer.pl to get the initial set of people to CC.
 
-If system suspend aborts after dpm_suspend_start() and before
-dpm_suspend_noirq() (for example on an early wakeup event, another device
-failing suspend, or pm_test=devices), pci_pm_suspend_noirq() never runs
-and pci_save_state() has never populated pdev->saved_config_space. Because
-pci_restore_state() does not check dev->state_saved, atl_resume_common()
-overwrites PCI_COMMAND (clearing PCI_COMMAND_MEMORY and
-PCI_COMMAND_MASTER) and the BARs with zeroes before pci_restore_msi_state()
-sets DisINTx+, leaving PCI_COMMAND at 0x0400.
+This seems to be especially relevant when fixing decade old bugs ;)
 
-The immediately following aq_nic_init() -> hw_atl2_utils_soft_reset() then
-writes HW_ATL2_MCP_HOST_REQ_INT_CLR_ADR (BAR0 + 0x0f08) to a
-memory-disabled endpoint, triggering an AER Unsupported Request, 0xffffffff
-MMIO reads, "atlantic: Boot code hanged", a WARN in aq_a2_fw_deinit(), and
-a -ETIMEDOUT (-110) resume failure that leaves the NIC unusable until
-driver reload and PCI reset.
+So let's try to improve things and add some more translations.
 
-On normal resume, thaw, and restore, the PCI PM core already restores D0
-and saved config space in pci_pm_resume_noirq(), pci_pm_thaw_noirq(), and
-pci_pm_restore_noirq() (and guards the error path in pci_pm_resume() and
-pci_pm_restore() with pci_dev->state_saved). Drop the redundant calls from
-atl_resume_common().
+While at it, fix up one of Harry's entries, which still maps to the old
+Oracle address.
 
-Fixes: 8aaa112a57c1 ("net: atlantic: refactoring pm logic")
-Signed-off-by: Joshua Warren <joshua.s.warren@gmail.com>
+Acked-by: Dave Hansen <daveh@kernel.org>
+Acked-by: Balbir Singh <balbirs@nvidia.com>
+Acked-by: Alistair Popple <apopple@nvidia.com>
+Acked-by: Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev>
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
+Acked-by: Usama Arif <usama.arif@linux.dev>
+Acked-by: Harry Yoo (Meta) <harry@kernel.org>
+Reviewed-by: Hui Zhu <zhuhui@kylinos.cn>
+Reviewed-by: Pedro Falcato <pfalcato@suse.de>
+Reviewed-by: Ritesh Harjani <ritesh.list@gmail.com>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+Hi,
 
-diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c
-b/drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c
-index c15506667b54..9b6c7bf04215 100644
---- a/drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c
-+++ b/drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c
-@@ -400,17 +400,11 @@ static int aq_suspend_common(struct device *dev)
- static int atl_resume_common(struct device *dev)
- {
--	struct pci_dev *pdev = to_pci_dev(dev);
--	struct aq_nic_s *nic;
-+	struct aq_nic_s *nic = pci_get_drvdata(to_pci_dev(dev));
- 	int ret = 0;
+I sent this beforehand in private to most (not all) affected people. If
+anybody affected disagrees or wants to handle this independently,
+please shout :)
+---
+ .mailmap | 78 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 77 insertions(+), 1 deletion(-)
 
--	nic = pci_get_drvdata(pdev);
--
- 	rtnl_lock();
+diff --git a/.mailmap b/.mailmap
+index 3b79640629dd2..bd4c0473b4331 100644
+--- a/.mailmap
++++ b/.mailmap
+@@ -80,6 +80,7 @@ Aloka Dixit <quic_alokad@quicinc.com> <alokad@codeaurora.org>
+ Alvin Šipraga <alvin.sipraga@analog.com> <alsi@bang-olufsen.dk>
+ Al Viro <viro@ftp.linux.org.uk>
+ Al Viro <viro@zenIV.linux.org.uk>
++Alistair Popple <apopple@nvidia.com> <alistair@popple.id.au>
+ Amit Blay <quic_ablay@quicinc.com> <ablay@codeaurora.org>
+ Amit Nischal <quic_anischal@quicinc.com> <anischal@codeaurora.org>
+ Andi Kleen <ak@linux.intel.com> <ak@suse.de>
+@@ -97,12 +98,14 @@ Andrew Jones <andrew.jones@linux.dev> <andrew.jones@oss.qualcomm.com>
+ Andrew Jones <andrew.jones@linux.dev> <anjones@nvidia.com>
+ Andrew Jones <andrew.jones@linux.dev> <drjones@redhat.com>
+ Andrew Morton <akpm@linux-foundation.org>
++Andrew Morton <akpm@linux-foundation.org> <akpm@osdl.org>
+ Andrew Murray <amurray@thegoodpenguin.co.uk> <amurray@embedded-bits.co.uk>
+ Andrew Murray <amurray@thegoodpenguin.co.uk> <andrew.murray@arm.com>
+ Andrew Vasquez <andrew.vasquez@qlogic.com>
+ Andrey Golovko <andrey.golovko@gmail.com> <andrey@golovko.me>
+ Andrey Konovalov <andreyknvl@gmail.com> <andreyknvl@google.com>
+ Andrey Ryabinin <ryabinin.a.a@gmail.com> <a.ryabinin@samsung.com>
++Andrey Ryabinin <ryabinin.a.a@gmail.com> <arbn@yandex-team.com>
+ Andrey Ryabinin <ryabinin.a.a@gmail.com> <aryabinin@virtuozzo.com>
+ Andrzej Hajda <andrzej.hajda@intel.com> <a.hajda@samsung.com>
+ André Almeida <andrealmeid@igalia.com> <andrealmeid@collabora.com>
+@@ -114,6 +117,7 @@ Andy Shevchenko <andy@kernel.org> <ext-andriy.shevchenko@nokia.com>
+ Andy Yan <andyshrk@163.com> <andy.yan@rock-chips.com>
+ Anilkumar Kolli <quic_akolli@quicinc.com> <akolli@codeaurora.org>
+ Anirudh Ghayal <quic_aghayal@quicinc.com> <aghayal@codeaurora.org>
++Anshuman Khandual <anshuman.khandual@arm.com> <khandual@linux.vnet.ibm.com>
+ Antoine Tenart <atenart@kernel.org> <antoine.tenart@bootlin.com>
+ Antoine Tenart <atenart@kernel.org> <antoine.tenart@free-electrons.com>
+ Antonio Ospite <ao2@ao2.it> <ao2@amarulasolutions.com>
+@@ -143,6 +147,9 @@ Avri Altman <avri.altman@sandisk.com> <avri.altman@wdc.com>
+ Axel Dyks <xl@xlsigned.net>
+ Axel Lin <axel.lin@gmail.com>
+ Balakrishna Godavarthi <quic_bgodavar@quicinc.com> <bgodavar@codeaurora.org>
++Balbir Singh <balbirs@nvidia.com> <balbir@in.ibm.com>
++Balbir Singh <balbirs@nvidia.com> <balbir@linux.vnet.ibm.com>
++Balbir Singh <balbirs@nvidia.com> <sblbir@amazon.com>
+ Banajit Goswami <quic_bgoswami@quicinc.com> <bgoswami@codeaurora.org>
+ Baochen Qiang <baochen.qiang@oss.qualcomm.com> <bqiang@codeaurora.org>
+ Baochen Qiang <baochen.qiang@oss.qualcomm.com> <quic_bqiang@quicinc.com>
+@@ -190,7 +197,9 @@ Boris Brezillon <bbrezillon@kernel.org> <boris.brezillon@free-electrons.com>
+ Bradley Morgan <bradley.morgan@linux.dev> <brads@mainlining.org>
+ Bradley Morgan <bradley.morgan@linux.dev> <include@grrlz.net>
+ Brendan Higgins <brendan.higgins@linux.dev> <brendanhiggins@google.com>
++Brendan Jackman <brendan.jackman@linux.dev> <brendan.jackman@arm.com>
+ Brendan Jackman <brendan.jackman@linux.dev> <jackmanb@google.com>
++Breno Leitao <leitao@debian.org> <leitao@linux.vnet.ibm.com>
+ Brian Avery <b.avery@hp.com>
+ Brian Cain <bcain@kernel.org> <brian.cain@oss.qualcomm.com>
+ Brian Cain <bcain@kernel.org> <bcain@quicinc.com>
+@@ -214,10 +223,17 @@ Chao Yu <chao@kernel.org> <chao2.yu@samsung.com>
+ Chao Yu <chao@kernel.org> <yuchao0@huawei.com>
+ Charlie Jenkins <thecharlesjenkins@gmail.com> <charlie@rivosinc.com>
+ Chen-Yu Tsai <wens@kernel.org> <wens@csie.org>
++Chengming Zhou <chengming.zhou@linux.dev> <zhouchengming@bytedance.com>
+ Chester Lin <chester62515@gmail.com> <clin@suse.com>
+ Chris Chiu <chris.chiu@canonical.com> <chiu@endlessm.com>
+ Chris Chiu <chris.chiu@canonical.com> <chiu@endlessos.org>
+ Chris Lew <quic_clew@quicinc.com> <clew@codeaurora.org>
++Chris Mason <mason@kernel.org> <chris.mason@fusionio.com>
++Chris Mason <mason@kernel.org> <chris.mason@oracle.com>
++Chris Mason <mason@kernel.org> <clmason@fusionio.com>
++Chris Mason <mason@kernel.org> <clm@meta.com>
++Chris Mason <mason@kernel.org> <clm@fb.com>
++Chris Mason <mason@kernel.org> <mason@suse.com>
+ Christian Borntraeger <borntraeger@linux.ibm.com> <borntraeger@de.ibm.com>
+ Christian Borntraeger <borntraeger@linux.ibm.com> <cborntra@de.ibm.com>
+ Christian Borntraeger <borntraeger@linux.ibm.com> <borntrae@de.ibm.com>
+@@ -232,6 +248,13 @@ Christophe Ricard <christophe.ricard@gmail.com>
+ Christopher Obbard <chris.obbard@oss.qualcomm.com> <chris.obbard@collabora.com>
+ Christopher Obbard <chris.obbard@oss.qualcomm.com> <christopher.obbard@linaro.org>
+ Christoph Hellwig <hch@lst.de>
++Christoph Hellwig <hch@lst.de> <hch@sgi.com>
++Christoph Hellwig <hch@lst.de> <hch@tuxera.com>
++Christoph Lameter <cl@gentwo.org> <cl@linux-foundation.org>
++Christoph Lameter <cl@gentwo.org> <cl@linux.com>
++Christoph Lameter <cl@gentwo.org> <clameter@sgi.com>
++Christoph Lameter <cl@gentwo.org> <clameter@engr.sgi.com>
++Christoph Lameter <cl@gentwo.org> <christoph@lameter.com>
+ Christoph Manszewski <c.manszewski@gmail.com> <christoph.manszewski@intel.com>
+ Christoph Paasch <cpaasch@openai.com> <christoph.paasch@gmail.com>
+ Christoph Paasch <cpaasch@openai.com> <christoph.paasch@student.uclouvain.be>
+@@ -271,21 +294,30 @@ Darrick J. Wong <djwong@kernel.org> <djwong@us.ibm.com>
+ Darrick J. Wong <djwong@kernel.org> <darrick.wong@oracle.com>
+ Darrick J. Wong <djwong@kernel.org> <djwong@flax.djwong.org>
+ Darrick J. Wong <djwong@kernel.org> <djwong@djwong.org>
++Dave Hansen <daveh@kernel.org> <dave@linux.vnet.ibm.com>
++Dave Hansen <daveh@kernel.org> <haveblue@us.ibm.com>
+ David Brownell <david-b@pacbell.net>
+ David Collins <quic_collinsd@quicinc.com> <collinsd@codeaurora.org>
+ David Gow <david@davidgow.net> <davidgow@google.com>
+ David Heidelberg <david@ixit.cz> <d.okias@gmail.com>
++David Hildenbrand <david@kernel.org> <dahi@linux.vnet.ibm.com>
+ David Hildenbrand <david@kernel.org> <david@redhat.com>
+ David Rheinsberg <david@readahead.eu> <dh.herrmann@gmail.com>
+ David Rheinsberg <david@readahead.eu> <dh.herrmann@googlemail.com>
+ David Rheinsberg <david@readahead.eu> <david.rheinsberg@gmail.com>
+ David Woodhouse <dwmw2@shinybook.infradead.org>
++Davidlohr Bueso <dave@stgolabs.net> <dave@gnu.org>
++Davidlohr Bueso <dave@stgolabs.net> <davidlohr.bueso@hp.com>
++Davidlohr Bueso <dave@stgolabs.net> <davidlohr@hp.com>
++Davidlohr Bueso <dave@stgolabs.net> <dbueso@suse.de>
+ Dedy Lansky <quic_dlansky@quicinc.com> <dlansky@codeaurora.org>
+ Deepak Kumar Singh <quic_deesin@quicinc.com> <deesin@codeaurora.org>
+ Dengcheng Zhu <dzhu@wavecomp.com> <dczhu@mips.com>
+ Dengcheng Zhu <dzhu@wavecomp.com> <dengcheng.zhu@gmail.com>
+ Dengcheng Zhu <dzhu@wavecomp.com> <dengcheng.zhu@imgtec.com>
+ Dengcheng Zhu <dzhu@wavecomp.com> <dengcheng.zhu@mips.com>
++Dennis Zhou <dennis@kernel.org> <dennisszhou@gmail.com>
++Dennis Zhou <dennis@kernel.org> <dennisz@fb.com>
+ <dev.kurt@vandijck-laurijssen.be> <kurt.van.dijck@eia.be>
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com> <dikshita@codeaurora.org>
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com> <quic_dikshita@quicinc.com>
+@@ -363,6 +395,8 @@ Guilherme G. Piccoli <kernel@gpiccoli.net> <gpiccoli@linux.vnet.ibm.com>
+ Guilherme G. Piccoli <kernel@gpiccoli.net> <gpiccoli@canonical.com>
+ Gokul Sriram Palanisamy <quic_gokulsri@quicinc.com> <gokulsri@codeaurora.org>
+ Govindaraj Saminathan <quic_gsamin@quicinc.com> <gsamin@codeaurora.org>
++Gregory Price <gourry@gourry.net> <gourry.memverge@gmail.com>
++Gregory Price <gourry@gourry.net> <gregory.price@memverge.com>
+ Guo Ren <guoren@kernel.org> <guoren@linux.alibaba.com>
+ Guo Ren <guoren@kernel.org> <ren_guo@c-sky.com>
+ Guodong Xu <guodong.xu@linux.dev> <docular.xu@gmail.com>
+@@ -388,8 +422,9 @@ Hans Verkuil <hverkuil@kernel.org> <hans.verkuil@cisco.com>
+ Hao Ge <hao.ge@linux.dev> <gehao@kylinos.cn>
+ Haowen Bai <baihaowen88@gmail.com> <baihaowen@meizu.com>
+ Haowen Bai <baihaowen88@gmail.com> <calvin.bai@ugreen.com>
+-Harry Yoo <harry.yoo@oracle.com> <42.hyeyoo@gmail.com>
++Harry Yoo <harry@kernel.org> <42.hyeyoo@gmail.com>
+ Harry Yoo <harry@kernel.org> <harry.yoo@oracle.com>
++Harry Yoo <harry@kernel.org> <hyeonggon.yoo@sk.com>
+ Heiko Carstens <hca@linux.ibm.com> <h.carstens@de.ibm.com>
+ Heiko Carstens <hca@linux.ibm.com> <heiko.carstens@de.ibm.com>
+ Heiko Stuebner <heiko@sntech.de> <heiko.stuebner@bqreaders.com>
+@@ -401,10 +436,18 @@ Henrik Rydberg <rydberg@bitmath.org>
+ Herbert Xu <herbert@gondor.apana.org.au>
+ Huacai Chen <chenhuacai@kernel.org> <chenhc@lemote.com>
+ Huacai Chen <chenhuacai@kernel.org> <chenhuacai@loongson.cn>
++Hugh Dickins <hughd@google.com> <hugh.dickins@tiscali.co.uk>
++Hugh Dickins <hughd@google.com> <hugh@veritas.com>
++Hui Zhu <zhuhui@kylinos.cn> <teawater@gmail.com>
++Hui Zhu <zhuhui@kylinos.cn> <zhuhui@xiaomi.com>
++Hui Zhu <zhuhui@kylinos.cn> <hui.zhu@windriver.com>
++Hui Zhu <zhuhui@kylinos.cn> <teawaterz@linux.alibaba.com>
++Hui Zhu <zhuhui@kylinos.cn> <teawater@antgroup.com>
+ Ian Ray <ian.ray@gehealthcare.com> <ian.ray@ge.com>
+ Ignat Korchagin <ignat@linux.win> <ignat@cloudflare.com>
+ Igor Korotin <igor.korotin@linux.dev> <igor.korotin.linux@gmail.com>
+ Ike Panhc <ikepanhc@gmail.com> <ike.pan@canonical.com>
++Ingo Molnar <mingo@kernel.org> <mingo@elte.hu>
+ J. Bruce Fields <bfields@fieldses.org> <bfields@redhat.com>
+ J. Bruce Fields <bfields@fieldses.org> <bfields@citi.umich.edu>
+ Jacob Shin <Jacob.Shin@amd.com>
+@@ -488,6 +531,11 @@ Joe Damato <joe@dama.to> <jdamato@fastly.com>
+ Joel Granados <joel.granados@kernel.org> <j.granados@samsung.com>
+ Johan Hovold <johan@kernel.org> <jhovold@gmail.com>
+ Johan Hovold <johan@kernel.org> <johan@hovoldconsulting.com>
++Johannes Weiner <hannes@cmpxchg.org> <hannes@saeurebad.de>
++Johannes Weiner <hannes@cmpxchg.org> <jw@emlix.com>
++Johannes Weiner <hannes@cmpxchg.org> <jweiner@redhat.com>
++Johannes Weiner <hannes@cmpxchg.org> <jweiner@fb.com>
++Johannes Weiner <hannes@cmpxchg.org> <jweiner@meta.com>
+ John Crispin <john@phrozen.org> <blogic@openwrt.org>
+ John Fastabend <john.fastabend@gmail.com> <john.r.fastabend@intel.com>
+ John Garry <john.garry@linux.dev> <john.garry@huawei.com>
+@@ -502,6 +550,10 @@ Jonas Gorski <jonas.gorski@gmail.com> <jogo@openwrt.org>
+ Jonathan Cameron <jic23@kernel.org> <jonathan.cameron@huawei.com>
+ Jordan Crouse <jordan@cosmicpenguin.net> <jcrouse@codeaurora.org>
+ Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com> <jorge.ramirez-ortiz@linaro.org>
++Josef Bacik <josef@toxicpanda.com> <jbacik@fb.com>
++Josef Bacik <josef@toxicpanda.com> <jbacik@fusionio.com>
++Josef Bacik <josef@toxicpanda.com> <jbacik@redhat.com>
++Josef Bacik <josef@toxicpanda.com> <josef@redhat.com>
+ <josh@joshtriplett.org> <josh@freedesktop.org>
+ <josh@joshtriplett.org> <josh@kernel.org>
+ <josh@joshtriplett.org> <josht@linux.vnet.ibm.com>
+@@ -519,6 +571,7 @@ Justin Iurman <justin.iurman@gmail.com> <justin.iurman@uliege.be>
+ Imre Kaloz <kaloz@kernel.org> <kaloz@openwrt.org>
+ Ira Weiny <iweiny@kernel.org> <ira.weiny@intel.com>
+ Iskren Chernev <me@iskren.info> <iskren.chernev@gmail.com>
++Kairui Song <kasong@tencent.com> <kasong@redhat.com>
+ Kalle Valo <kvalo@kernel.org> <kvalo@codeaurora.org>
+ Kalle Valo <kvalo@kernel.org> <quic_kvalo@quicinc.com>
+ Kalyan Thota <quic_kalyant@quicinc.com> <kalyan_t@codeaurora.org>
+@@ -602,6 +655,7 @@ Lorenzo Stoakes <ljs@kernel.org> <lorenzo.stoakes@oracle.com>
+ Luca Ceresoli <luca.ceresoli@bootlin.com> <luca@lucaceresoli.net>
+ Luca Weiss <luca@lucaweiss.eu> <luca@z3ntu.xyz>
+ Lucas De Marchi <demarchi@kernel.org> <lucas.demarchi@intel.com>
++Luiz Capitulino <luiz.capitulino@linux.dev> <lcapitulino@mandriva.com.br>
+ Luiz Capitulino <luiz.capitulino@linux.dev> <lcapitulino@redhat.com>
+ Luiz Capitulino <luiz.capitulino@linux.dev> <luizcap@amazon.com>
+ Luiz Capitulino <luiz.capitulino@linux.dev> <luizcap@redhat.com>
+@@ -685,6 +739,7 @@ Michael Chan <michael.chan@broadcom.com> <mchan@broadcom.com>
+ Michael Grzeschik <mgr@kernel.org> <m.grzeschik@pengutronix.de>
+ Michael Grzeschik <mgr@kernel.org> <mgr@pengutronix.de>
+ Michael Riesch <michael.riesch@collabora.com> <michael.riesch@wolfvision.net>
++Michal Hocko <mhocko@suse.com> <mhocko@suse.cz>
+ Michal Simek <michal.simek@amd.com> <michal.simek@xilinx.com>
+ Michel Dänzer <michel@tungstengraphics.com>
+ Michel Lespinasse <michel@lespinasse.org>
+@@ -696,7 +751,9 @@ Mika Westerberg <westeri@kernel.org> <mika.westerberg@linux.intel.com>
+ Mike Leach <mike.leach@arm.com> <mike.leach@linaro.org>
+ Mike Rapoport <rppt@kernel.org> <mike@compulab.co.il>
+ Mike Rapoport <rppt@kernel.org> <mike.rapoport@gmail.com>
++Mike Rapoport <rppt@kernel.org> <mike.rapoport@ravellosystems.com>
+ Mike Rapoport <rppt@kernel.org> <rppt@linux.ibm.com>
++Mike Rapoport <rppt@kernel.org> <rppt@linux.vnet.ibm.com>
+ Mike Tipton <quic_mdtipton@quicinc.com> <mdtipton@codeaurora.org>
+ Miodrag Dinic <miodrag.dinic@mips.com> <miodrag.dinic@imgtec.com>
+ Miquel Raynal <miquel.raynal@bootlin.com> <miquel.raynal@free-electrons.com>
+@@ -706,6 +763,7 @@ Morten Welinder <terra@gnome.org>
+ Morten Welinder <welinder@anemone.rentec.com>
+ Morten Welinder <welinder@darter.rentec.com>
+ Morten Welinder <welinder@troll.com>
++Muhammad Usama Anjum <usama.anjum@arm.com> <musamaanjum@gmail.com>
+ Muhammad Usama Anjum <usama.anjum@arm.com> <usama.anjum@collabora.com>
+ Mukesh Ojha <quic_mojha@quicinc.com> <mojha@codeaurora.org>
+ Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com> <msavaliy@codeaurora.org>
+@@ -763,9 +821,14 @@ Oliver Upton <oupton@kernel.org> <oupton@google.com>
+ Oliver Upton <oupton@kernel.org> <oliver.upton@linux.dev>
+ Ondrej Mosnáček <omosnacek@gmail.com> <omosnace@redhat.com>
+ Ondřej Jirman <megi@xff.cz> <megous@megous.com>
++Oscar Salvador <osalvador@suse.de> <osalvador.vilardaga@gmail.com>
++Oscar Salvador <osalvador@suse.de> <osalvador@techadventures.net>
+ Oza Pawandeep <quic_poza@quicinc.com> <poza@codeaurora.org>
+ Pali Rohár <pali@kernel.org> <pali.rohar@gmail.com>
+ Paolo 'Blaisorblade' Giarrusso <blaisorblade@yahoo.it>
++Pasha Tatashin <tatashin@kernel.org> <pasha.tatashin@oracle.com>
++Pasha Tatashin <tatashin@kernel.org> <pavel.tatashin@microsoft.com>
++Pasha Tatashin <tatashin@kernel.org> <pasha.tatashin@soleen.com>
+ Patrick Mochel <mochel@digitalimplant.org>
+ Paul Burton <paulburton@kernel.org> <paul.burton@imgtec.com>
+ Paul Burton <paulburton@kernel.org> <paul.burton@mips.com>
+@@ -784,12 +847,14 @@ Paulo Alcantara <pc@manguebit.org> <palcantara@suse.de>
+ Paulo Alcantara <pc@manguebit.org> <palcantara@suse.com>
+ Paulo Alcantara <pc@manguebit.org> <pc@manguebit.com>
+ Pavankumar Kondeti <quic_pkondeti@quicinc.com> <pkondeti@codeaurora.org>
++Pedro Falcato <pfalcato@suse.de> <pedro.falcato@gmail.com>
+ Peter A Jonsson <pj@ludd.ltu.se>
+ Peter Collingbourne <peter@pcc.me.uk> <pcc@google.com>
+ Peter Hilber <peter.hilber@oss.qualcomm.com> <quic_philber@quicinc.com>
+ Peter Oruba <peter.oruba@amd.com>
+ Peter Oruba <peter@oruba.de>
+ Peter Rosin <peda@lysator.liu.se> <peda@axentia.se>
++Peter Zijlstra <peterz@infradead.org> <a.p.zijlstra@chello.nl>
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev> <pierre-louis.bossart@linux.intel.com>
+ Pratyush Anand <pratyush.anand@gmail.com> <pratyush.anand@st.com>
+ Pratyush Yadav <pratyush@kernel.org> <ptyadav@amazon.de>
+@@ -837,6 +902,12 @@ Richard Leitner <richard.leitner@linux.dev> <me@g0hl1n.net>
+ Richard Leitner <richard.leitner@linux.dev> <richard.leitner@skidata.com>
+ Ridong Chen <ridong.chen@linux.dev> <chenridong@huawei.com>
+ Ridong Chen <ridong.chen@linux.dev> <chenridong@xiaomi.com>
++Rik van Riel <riel@surriel.com> <riel@redhat.com>
++Rik van Riel <riel@surriel.com> <riel@meta.com>
++Rik van Riel <riel@surriel.com> <riel@fb.com>
++Rik van Riel <riel@surriel.com> <riel@conectiva.com.br>
++Ritesh Harjani <ritesh.list@gmail.com> <riteshh@codeaurora.org>
++Ritesh Harjani <ritesh.list@gmail.com> <riteshh@linux.ibm.com>
+ Rob Clark <robin.clark@oss.qualcomm.com> <robdclark@chromium.org>
+ Rob Clark <robin.clark@oss.qualcomm.com> <robdclark@gmail.com>
+ Robert Foss <rfoss@kernel.org> <robert.foss@linaro.org>
+@@ -997,6 +1068,7 @@ Tzung-Bi Shih <tzungbi@kernel.org> <tzungbi@google.com>
+ Ulf Hansson <ulfh@kernel.org> <ulf.hansson@linaro.org>
+ Ulf Hansson <ulfh@kernel.org> <ulf.hansson@stericsson.com>
+ Umang Jain <uajain@igalia.com> <umang.jain@ideasonboard.com>
++Usama Arif <usama.arif@linux.dev> <usama.arif@bytedance.com>
+ Uwe Kleine-König <ukleinek@informatik.uni-freiburg.de>
+ Uwe Kleine-König <u.kleine-koenig@baylibre.com> <ukleinek@baylibre.com>
+ Uwe Kleine-König <u.kleine-koenig@pengutronix.de>
+@@ -1042,6 +1114,9 @@ Wang Yibo <wangyibo@kylinos.cn> <szwyb123@gmail.com>
+ WangYuli <wangyuli@aosc.io> <wangyl5933@chinaunicom.cn>
+ WangYuli <wangyuli@aosc.io> <wangyuli@deepin.org>
+ Wei Wang <weiwan@google.com> <weibunny@fb.com>
++Wei Yang <richard.weiyang@gmail.com> <richard.weiyang@linux.alibaba.com>
++Wei Yang <richard.weiyang@gmail.com> <richardw.yang@linux.intel.com>
++Wei Yang <richard.weiyang@gmail.com> <weiyang@linux.vnet.ibm.com>
+ Weiwen Hu <huweiwen@linux.alibaba.com> <sehuww@mail.scut.edu.cn>
+ WeiXiong Liao <gmpy.liaowx@gmail.com> <liaoweixiong@allwinnertech.com>
+ Wen Gong <quic_wgong@quicinc.com> <wgong@codeaurora.org>
+@@ -1063,6 +1138,7 @@ Yu-Chun Lin <eleanor.lin@realtek.com> <eleanor15x@gmail.com>
+ Yusuke Goda <goda.yusuke@renesas.com>
+ Zack Rusin <zack.rusin@broadcom.com> <zackr@vmware.com>
+ Zhu Yanjun <zyjzyj2000@gmail.com> <yanjunz@nvidia.com>
++Zi Yan <ziy@nvidia.com> <zi.yan@cs.rutgers.edu>
+ Zijun Hu <zijun.hu@oss.qualcomm.com> <quic_zijuhu@quicinc.com>
+ Zijun Hu <zijun.hu@oss.qualcomm.com> <zijuhu@codeaurora.org>
+ Zijun Hu <zijun_hu@htc.com>
 
--	pci_set_power_state(pdev, PCI_D0);
--	pci_restore_state(pdev);
--
- 	if (netif_running(nic->ndev)) {
- 		ret = aq_nic_init(nic);
- 		if (ret)
+---
+base-commit: 368c8aaaef5e76664339c54d364cd65e0a1970b0
+change-id: 20261203-b4-mailmap_mm-d859b4ee79da
+
+Best regards,
+--  
+David Hildenbrand (Arm) <david@kernel.org>
+
