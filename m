@@ -1,73 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.204.71.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797113389;
-	b=Sje6r1Rx9iJvfbnc8qGaVA8426ATLXxBwtCaMRZTX7/X+LrODJfk2X4uwr2bRzjUx4oP
-	 m4Bur7SFMy8t76+q2BYb07vYVmO73WKnWKkh47yZLy0wxdOHYx+erp20tnxz04Ipq5l9K
-	 G74Tbo/8/79Xc0WZhTXPxSmBO34b4xqckvijTLj7rbHPcR88S1ZPVv7ORU5vVtLCfjBwl
-	 hJwh3ibSFXFyavPhaT5crC2rqAmHnhjk9eNnB6RdQC21eOCGoTc+vIYxzqzsThk4VBzL+
-	 NAdhWjvdHgQut3ym1JPXOxO/BUI2GJgDDfrie4ZGNYxtIZ4EeFaYdus7gWAHX3hJKNQ==
+	t=1797113472;
+	b=1I6bvGqdekeeQty3S2Xym3tjDd3zCrakM+VxKHDs0ITV8r9MpSiYP1g82peHHyAoqHTZ
+	 sD3vLrRQPoq05eOw4d/Ju1thgMKTdh2uulMsDrP1VTC1R5dwa0mADqgavHr5nj80+UHdQ
+	 Sr31nzCeeJhv9JMyAYsP0dSHG1SQizWd2qnylIY2iGoYom9wL6jkf7KJx1Do06eZYy6xX
+	 xvogB37RG9diEhcWZub75tULvGRm753jO+dfxek1JCpegw5QfrEFCs906tPZAo5HSoOfn
+	 6ymoeKlhcOJDmd+yE/IaUClA54wHwrOGT6mRJ5XmjZNoLbTnFAgYb7DDIgUvtp0jL/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797113389;
-	h=DMARC-Filter:Received:X-SECURESERVER-ACCT:x-originating-ip:
-	 X-CMAE-Analysis:Received:DKIM-Signature:Received-SPF:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=Bs5jxhTRMfLx3NtPtEySX2SRWGYgazBY6fFX0UtNxSk=;
-	b=19aEN0Iq2fj7n1elgYKxTE2y9gTFSiRYZMWt8rdYN6LsNhMRiY/A0fYcuu3w/7dKfWBX
-	 h5oB+yiwVyNyaE7jKz4dp/12TIgF8EhHR/gV5tetOC6CTFYej8Xp8jRDo1gIazY/Zpzo+
-	 0DN9Ue4a+44K4cXBysQp4AmwEaazs4E5O8DxRvTACXRP/bYaU1q895ZcoL08Dg8xFMRRh
-	 tYXhPgmEPvlJzCCXTUubMlx1CRMiSFZ1OXDLqWJBBGIpvZztiWvxw/6sb4Uq079K7JBEI
-	 N+tDfWE8gF+Pq6YjZukRb8b0WuBHNJ3VobRzLgfG6yuEQVlaKzu1Z9nRjN2dAiB6Qiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797113472;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=PCpFKz4mwt48V/j676uAWgThwYphFcUf6896Z6QyubE=;
+	b=P9zz7yvC+RFtK3es5BZCdEVT2m8b8xJoIIgYvyeXx7D8UUageZ3r6++0jyasrA2mVnnV
+	 V/6+GuEJZIq131m79IdTAIPXo5EeZoBbnDzwwoj6yxhS72xTBmdLSjyuqkIjE/igNTgI4
+	 5HDLdg1p2GoimpHrf34a2VERuxoNonpPwo768fMDiLJuURzDrsIc6ROCi2+VNh3iCMfrk
+	 xfeg5G8rf5AkFBAYJdNcAd0O8HJ1H1faktegySxn+y+nYWhNI95C2ZScUSgO8kCFNFdQ/
+	 phvY+srlLvPcyqpqyuKk/r0+wLGS7K2JvQgU85eVaPsESJ6PVEfsGNcPm0LlQovEKNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mowerk.net;
-	spf=none smtp.mailfrom=mowerk.net;
-	arc=none smtp.remote-ip=92.204.71.161
-Received: from sxb1nlsmtp02-02.prod.sxb1.secureserver.net (sxb1nlsmtp02-02.prod.sxb1.secureserver.net [92.204.71.161])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=vAFuTSJC;
+	arc=none smtp.remote-ip=185.70.43.100
+Received: from mail-43100.protonmail.ch (mail-43100.protonmail.ch [185.70.43.100])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D7E1606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 22:09:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D7E1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mowerk.net
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mowerk.net
-Received: from 64.189.205.92.host.secureserver.net ([92.205.189.64])
-	by : HOSTING RELAY : with ESMTPS
-	id cVGgxrVwVT3kIcVGgx8wEE; Sat, 12 Dec 2026 22:08:39 +0000
-X-SECURESERVER-ACCT: 92.205.189.64
-X-CMAE-Analysis: v=2.4 cv=YpOa1IYX c=1 sm=1 tr=0 ts=6b1dc5e7
- a=CBZFPsu8XN3xZqRUUnmjPA==:117 a=CBZFPsu8XN3xZqRUUnmjPA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=hmkcLg2-ik4A:10
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=-38Avk4fAAAA:8 a=jM8bWXZ8YRmHiTkHY-AA:9
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=qEJGOrSQMkVTVZfT2C9t:22
-Received: from mo-e15-eos.fritz.box (p54b43e1f.dip0.t-ipconnect.de [84.180.62.31])
-	by 64.189.205.92.host.secureserver.net (Postfix) with ESMTPSA id E932325F3;
-	Sat, 12 Dec 2026 22:08:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mowerk.net;
-	s=default; t=1797113318;
-	bh=Bs5jxhTRMfLx3NtPtEySX2SRWGYgazBY6fFX0UtNxSk=; h=From:To:Subject;
-	b=Qa0u1axmyfhe874RKzRv7SDkqsDdlsUtxTiYwvFf+tKqHZOK9lSmYpoAHSE/0xwS5
-	 67oaPPg1dwXd5DCCf50epSwU+E1SvY3VUYDmrfqfZxpianHFNiw9jASmjD1+Htk4lF
-	 WJp0ywgRaj7FJ+P69Bn0bTpI1nfRDrIy7bLOQGLId/7sujUXMGBrTYEvZmtK4q7m8J
-	 44gnjKR1CUYaidDqsWkxM1WoCXt/CPC5DZoJrSxmYaDMbC4GLGhuTDz2le+hXORmgG
-	 5j5FLbIipxuPM93TrqMfiYCBf9ZfPvxiM1WcPjSr0MtYszMwxIQTaoMJrGTjQT1cl7
-	 aMO3jce7qALaQ==
-Authentication-Results: 64.189.205.92.host.secureserver.net;
-	spf=pass (sender IP is 84.180.62.31) smtp.mailfrom=mo@mowerk.net smtp.helo=mo-e15-eos.fritz.box
-Received-SPF: pass (64.189.205.92.host.secureserver.net: connection is authenticated)
-From: =?UTF-8?q?Timo=20K=C3=B6nnecke?= <mo@mowerk.net>
-To: Bartosz Golaszewski <brgl@kernel.org>
-Cc: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Shuai Zhang <shuai.zhang@oss.qualcomm.com>,
-	linux-bluetooth@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] Bluetooth: hci_qca: WCN3950: Drop baudrate change vendor event
-Date: Sat, 12 Dec 2026 23:08:03 +0100
-Message-ID: <20261212220803.571116-1-mo@mowerk.net>
-X-Mailer: git-send-email 2.56.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CF82606A31A;
+	Sat, 12 Dec 2026 22:11:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CF82606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=vAFuTSJC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797113469; x=1797372669;
+	bh=PCpFKz4mwt48V/j676uAWgThwYphFcUf6896Z6QyubE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=vAFuTSJC8OLsZuMUqIa73IkAPE/y9H+P8BpRaZxvRsM6Jtj3t/ivGI4T0Nf/yxSlX
+	 zyiG8XiudEfZWiwUXNbsu03mL2zgXiaOebJWBBSd6mZDlUhntKbxawCBqynK85XOlH
+	 p4TqZHO8aRXHiKLehrGyaYtfJAXXZNFwM0WYmoClzgMXibHkNrfTaHxPgkFwDueLbj
+	 hoPxjHt7IEK5kgz4k4Xpmx4QUBq5/8v8IPC0+Vqbosk9EfxADeEY3RRxxxak3h4yTm
+	 HMpLpQTqPHvRolroBQ91DJpzfG1k6gjcfrjUXPa4Fg+6UwEXOdckuLmsIcddoITeTE
+	 dFiRWyH4NDNsg==
+Date: Sat, 12 Dec 2026 22:11:03 +0000
+To: Daniel Thompson <danielt@kernel.org>, Lee Jones <lee@kernel.org>
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Jingoo Han <jingoohan1@gmail.com>, Pavel Machek <pavel@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Helge Deller <deller@gmx.de>, dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-fbdev@vger.kernel.org
+Subject: Re: [PATCH v3 0/2] backlight: add ktd3137 support
+Message-ID: <UNTB3Q6pvBXvfJUGUQGnQ_6mu1Eb29Y8s1XkgbF1AdTCakgnqjqEqnFZNqujxvtCDfbNfUCwCxrY7ZiBo3QGULydQ6YS9eOTaYO8_DLWAWo=@protonmail.com>
+In-Reply-To: <20261117-6768-ktd3137-v3-0-b4fd957e3b00@protonmail.com>
+References: <20261117-6768-ktd3137-v3-0-b4fd957e3b00@protonmail.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: 4a46581a17abcadf27647dad30d801847038e368
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,78 +64,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfKXwndIT8VnvTlYfsZCqVKiobT7dd4E7uBOyCMTJfZrR7pXRJPzBRZAJnp/GDQK21zIw030fkf0JuBn57si/8i8TL6sCv8M/Z6NH0PapWfrADr7JNkKO
- SEXTJ3FqKXNY/F8DzTPJqewYmHSkTMR9FYAGBKy4mGgfAzSdTNITTrO/+mxUfbI43dO850S6WvlBSTxNjOtrwxRUC6CVD6VNE0Jk+LkC44prFArYD7PWonLR
- 5D4k9EYc4di6f+N9fqr62IDViMPxvKjRq/0klzKdFwZYYkEFyAx6BTG9yzw92InRsFmV27cF8jLnwmkUTZzj8mOxz5CB4ACBQDQWn7NC+ZKzKcWIwOhsncPq
- 1Gy2675HVFHDV7VaugqrRKh+U6EI7SrbdViH1vgac7kED5OBiMvN6jQUXwqlepY4c/qbmIPS91AV+sg58rhteJdDa+kopOuVfqWVvYwZWL4pvONP5G8=
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On a WCN3950 (F(x)tec Pro1-X, SM6115) the firmware download after the
-baudrate change fails now and then:
+On Tuesday, November 17th, 2026 at 7:41 PM, Roman Vivchar via B4 Relay <dev=
+null+rva333.protonmail.com@kernel.org> wrote:
 
-  Bluetooth: hci0: QCA TLV response size mismatch
-  Bluetooth: hci0: QCA Failed to request file: qca/cmbtfw12.tlv (-84)
+> This patch series adds support for Kinetic KTD3137 backlight IC. It
+> supports linear brightness range from 0 to 2047.
+>=20
+> While the chip supports PWM and MSB modes, they weren't included, since
+> MSB mode supports only 8-bit brightness range, and PWM is not enabled on
+> this board. I have checked other Xiaomi vendor kernels, and their
+> configuration appear to be the same as on my board. I'm not aware if any
+> device uses PWM mode with this chip.
+>=20
+> This series was developed and tested on the Xiaomi Redmi Note 9 board.
 
-It happened in 5 of 9 boots that downloaded the firmware, and in 2 of 6
-Bluetooth off/on cycles with a series that downloads it at every power
-on. The controller answers the baudrate change command with a vendor
-event. qca_set_speed() waits for that event and drops it only on some
-SoCs; on the WCN3950 it arrives late and is taken as the response to
-the last firmware segment.
+Hi Daniel, Lee,
 
-Handle the WCN3950 like the WCN3990: drop the event in qca_recv_event()
-and wait for it in qca_set_speed().
+Gentle ping on this series. It has R-b tag for dt-bindings and addressed
+comments from v1 and v2.
 
-With the change, qca_set_speed() waits up to 100 ms for this event
-and fails with "Failed to change controller baudrate" (-ETIMEDOUT) if
-it does not come. In 20 of 20 Bluetooth power-ons, each with a
-firmware download at 3.2 Mbaud, it never timed out and no download
-failed, so the controller sends the event every time. Earlier runs
-gave 10 of 10 off/on cycles, and 10 of 10 again after a reboot.
-
-The problem was found and this change written with the help of an AI
-coding assistant (Claude). I read the change back; it was tested on
-my device.
-
-Fixes: d5712c511cb3 ("Bluetooth: qca: add WCN3950 support")
-Signed-off-by: Timo Könnecke <mo@mowerk.net>
-Shuai Zhang posted the same change for the WCN3988:
-https://lore.kernel.org/all/20261104095026.3414666-1-shuai.zhang@oss.qualcomm.com/
-The two patches touch neighbouring lines.
-
-Testing was done on a 7.4-rc5 based tree with the same two case lines
-added; there the lists held WCN3988 (Shuai Zhang's patch) and WCN3990.
-On bluetooth-next the patch was compile-tested (arm64, clang 23.1.5,
-W=1, no warnings) but not run.
-
-Disclosure: LLMGD-2 · origin O0 (an LLM assistant found the bug, wrote the fix and the commit message and ran the device tests during the author's Pro1-X port; author read it back and attests the test; not shown understood)
-LLMGD: v0.3; assurance=A2; flags=T,R; origin={O0:.75,O1:.25}; origin_headline=O0; scope=linux@bluetooth-next:683a8aa7362c,code+messages; graded-by=claude-opus-5-5; retrieval=author-side
-
- drivers/bluetooth/hci_qca.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-index f695fe3..7b4a5ac 100644
---- a/drivers/bluetooth/hci_qca.c
-+++ b/drivers/bluetooth/hci_qca.c
-@@ -1531,6 +1531,7 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
- 		}
- 
- 		switch (soc_type) {
-+		case QCA_WCN3950:
- 		case QCA_WCN3990:
- 		case QCA_WCN6750:
- 		case QCA_WCN6855:
-@@ -1570,6 +1571,7 @@ error:
- 		}
- 
- 		switch (soc_type) {
-+		case QCA_WCN3950:
- 		case QCA_WCN3990:
- 		case QCA_WCN6750:
- 		case QCA_WCN6855:
-
-base-commit: 683a8aa7362c3f582dae07ffc7ffe2cfe8c6c845
--- 
-2.56.0
+Thanks,
+Roman
