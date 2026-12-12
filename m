@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797067576;
-	b=ItjOKIhgBdo9K0VcioxXkZ/N/B2LyvRi8EI+19fymlqOS96AGJ2CcWF5o5vZTc8lKwMI
-	 NNOvAAXUT+P3bMPufinaSsF6FInHERr1VTuBKkwuqlyDrRGmo9KL8xxuqYpq7q3e1hKCR
-	 iYBephnvCNdUnNHTi0aLBBjNmVe743/x/lQ0owAT+kPrCnm2gblc/xUg17JVMCZ/75Y2h
-	 EY3S5ET7iLrvmS6yz+miiRqv0k0qacy7SONyDZrhVdJijXx8NMj14PPcuApphiCsv7utt
-	 rXUBQI0BhqE688uNktRWNbBC6rkX6RvJRHtQM8rt2kRjaJ32UUFii2rs/r+mDhTvGkA==
+	t=1797067581;
+	b=P9zDufhJPvziWQaSeRhtpsoXEjkMQjIPlalqe7xeJdVshK9X6IlH4Fm/uYPf65kvr13e
+	 MJ2r4Kamtma6iZ//x0wwu1rKgJ0KVcI/ODKWpO94QHp+f1CiKuiu3CbG/OfD2BrT3fne1
+	 XrdkZqDA98DAlU5Wmn7vPC1jZXxJhIjhzdhoz1DECxn6xkvO4JwMM7cwEsKc1mpjFTBQm
+	 84X741e0gmyQxxlNX5uXYKl7uU6R9T+lMl6LFCMz6d34+rnw5l3vNjSgWQJBw4Cw6lXI1
+	 t8IMFSFeC0KkVdW4JtaFg3riSEA8Eh3Pjhn4P0KVDCxtysohiE4kkKjsozao5pIW38A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067576;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067581;
 	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
 	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=YDe+3ECreWu6dALn51G64oIvYsOJNwnkH7gMQpQKg5U=;
-	b=2PuBba4Zww+t7YDWOsJJiWfcOJ0AvLkqGG72+5c26+D9CtqQHlW3NFklTEhS2i+LAOeT
-	 8WgdWFOiEy6h9xLDebtYeuE0dmjZRvJSTWwhNLegpUKZUSHlQD0+qa+Id9qK84AH9z/QU
-	 hA1IQNObwBDTORzuxEJ61Ygq5a/Gv+VEr/PblAmdpaozRCBbqNAE789Y/8vjpzh25ziWN
-	 LD5HVujLlOBy6p254f7IbOefXy+zWyK+t7HYXUPzcWrJ8Bv6YHviUAPpw1DDEbnUs+fLd
-	 05Qk8y70OPzIExkM0N5Hwg1ChP+nkmMvjkARmtoXq4hssLu79JJxNDR/7ZUaE0OX/nw==
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=lI2CqAZCKY2hss33fTGlr+0P/Zku/xUwctb03LMZ0Gw=;
+	b=rq/S9ad2ycJj2NM9iQ4IQ0Lv5TWKvogknqq+Hv5P+96eQnDmXyri3eTvOYNbvhfvS/v0
+	 P+ocgiAYvtz0stwG1VcBiwQJ4Bru7VxKa/HHUFVxTwEmkzKTvbuludF6b9F8k87MmSxb8
+	 uYv0xl4FR9X7Bh6FGgsI16llAGVAHxtppYd61NauHdUZqMBBYE9uNsA8UCB9tI8U9dCLs
+	 XGM5Y9EtyYN99I0ucmqFpKfW7Fa3vW8swUPOtgjDlV/3MIlHf7sHMJ360V+2IE64NA/C8
+	 T4ApGinpoOEsVP5adJqVrB0plmmMH9uHwo3i6bvjogfWBDfcPhZwWVHMe0slAu63Rtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=skku.edu;
 	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=xeoe5qj4;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=nfR2B74U;
-	arc=none smtp.remote-ip=125.209.209.39
-Received: from cvsmtppost101.wmail.worksmobile.com (cvsmtppost101.wmail.worksmobile.com [125.209.209.39])
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=S4pRQ4uj;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=EWbrQ5pJ;
+	arc=none smtp.remote-ip=125.209.209.19
+Received: from cvsmtppost103.wmail.worksmobile.com (cvsmtppost103.wmail.worksmobile.com [125.209.209.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 700D4606A325
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:26:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 700D4606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 541D6606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:26:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 541D6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=xeoe5qj4;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=nfR2B74U
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=S4pRQ4uj;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=EWbrQ5pJ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1797067573;
-	bh=gF9sv7uquWqF98F1Ay/hNUEftf/YMB4/W9yeNF8ZwPk=;
+	s=s20171120; t=1797067572;
+	bh=uMFLtwa+oR69/nnbML1tqF2a/psxGX8J1fyc7QimsVY=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=xeoe5qj4FqSWD3rNDqZ7k7vHBN0JT5lHp/DbdKZ2Gb9V4xFN0BAbOmDuccg1riHW6
-	 xMfi2GQh5uaVT4eBZoYL19ESMyi3xiNXvTjq/LHoM/MofUq53KYA8xCBlAxV1ObFfZ
-	 7jInLdZ9SbS4yDhc+pIDhFe+9inxMDWaDkGAZCKuY4BoerAfa5egzJMQ5f3NqrB8HO
-	 C70yDhg7h2GcwxckLjMgBKKPkNxx7bIhkvx6bydW6RAup5lqoNN8euUqXm6eY2MTq1
-	 ONxgDxQKabVUHGSwOaN5pTSlXAVB5uT7ch4k/WjCijT5GQgf8vgOcT5NMQILYzxV/+
-	 HOaZ5nyjEyeEQ==
-Received: from kr1-hmac-real-2 ([10.174.201.129])
-  by cvsmtppost101.wmail.worksmobile.com with ESMTP id i5KHJBjwSCGJOEOq5Si4Tw
+	b=S4pRQ4ujF7+iUH7rWSMOdRR7l46mM8pg9+OzXqskKL/k9yepOomxqxiEqoi+G3uIn
+	 /bnBGfB/ah1JyfabMPfb52OZWmzwRas+t/W9J0Fr2X/ZKAAqwlYLxlNWZZY1UcIlUI
+	 jKVd2UztpDxijsg2YhE8HPHqXhaYAOIEmtbB8/4DmnSJVSguXMhfR10zuDmXb7yWbp
+	 gxyJAcH1P3JrtywQcybr79ZgRb4FeTMptv6cD0PFovMyp5t0aJfbKw/9vOeg0L3pp5
+	 sOb72FEaZKthXyAayTS/eLdhEwe5CE5+EBcsTvx/vDCx5pVO3yMabUec9R2ugY9NWg
+	 oDVXsspNcj1CA==
+Received: from kr1-hmac-real-1 ([10.174.201.129])
+  by cvsmtppost103.wmail.worksmobile.com with ESMTP id 99BntaMMT3KdpNqeWa4N6g
   for <linux-kernel@vger.kernel.org>;
-  Sat, 12 Dec 2026 09:26:13 -0000
+  Sat, 12 Dec 2026 09:26:12 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1797067573; bh=gF9sv7uquWqF98F1Ay/hNUEftf/YMB4/W9yeNF8ZwPk=;
+	t=1797067572; bh=uMFLtwa+oR69/nnbML1tqF2a/psxGX8J1fyc7QimsVY=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=nfR2B74U+LRK9kFeWW6rdBmeivMUM+7ktgTcFapkbNF7B9Dxxl4mgt6kfZ3Adk5Gn
-	 QD/ZQpFsLovVmHZjNJjmHQGNueocq8NrLHt9BZjqbZIrnMLKrA/rPMrKnuZ3SVDPex
-	 kkubXS5EQBOKx1exVh/PODhzrd2jeSTcOAe1WHvV/Ys7DoZF/5uut+02jsOJoNwu4Y
-	 0HNweMyqcFTaizi4U2ycrrlIpUiMMlZRotH3Zk9bgknyJ4fWytYImx/6Zhbp2+X4QR
-	 FtbKnTVb5yPptKZ0YadKBfB26atZ0w7MRcwW0y6NqoaywKxB2AxxtpVKDQbEfvvPxF
-	 CwdPjfiE/JDDw==
-X-Session-ID: 1BCE87IARfyDajQJ45vgiw
+	b=EWbrQ5pJqDlf+V2TOc2fMkgG1wR7i3cxuw/F2KlUXkVqjya7fiUiufMjmwN61ssCE
+	 b2ffXFZWhPvwFFEy+XyUUPWPffysFsmYKjnusTgw1vWZIBz1dX6N/ZfPvjdlsMt1ZH
+	 MoPCwpHSQBjDtKuL7y9g6lFcLc6RJdTWIJB7HWfm93u4JiJyMhkFNXF9qSUjD8b27f
+	 78EBAHiRhW7T86tdC5nRU+XJBcHikSZQuUSbsRAxl21SAb6pITALHGlWpP257IjGv9
+	 +V2P8YL/6KkZ/aXOfSLT/h3EMLe92k3bYtCFr/lNy8sbSMEF5mEH8tCoKhd+BTTJ0N
+	 39ZYIZwcpN9Ng==
+X-Session-ID: 4jV6oCSwQ-iuPvUOEcTa7Q
 X-Works-Send-Opt: wlnXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA0YKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: sqKqKAblFqJZ+HmqFqu9+6E=
+X-Works-Smtp-Source: sZYqKAblFqJZ+HmZFqu9+6E=
 Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp102.wmail.worksmobile.com with ESMTP id 1BCE87IARfyDajQJ45vgiw
+  by cvnsmtp102.wmail.worksmobile.com with ESMTP id 4jV6oCSwQ-iuPvUOEcTa7Q
   for <multiple recipients>
   (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Sat, 12 Dec 2026 09:26:13 -0000
+  Sat, 12 Dec 2026 09:26:12 -0000
 From: Kyuwon Cho <kyuwon.cho@skku.edu>
 To: Steven Rostedt <rostedt@goodmis.org>
 Cc: Masami Hiramatsu <mhiramat@kernel.org>,
@@ -79,11 +79,9 @@ Cc: Masami Hiramatsu <mhiramat@kernel.org>,
 	Namhyung Kim <namhyung@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org
-Subject: [PATCH v5 2/2] tracing: Compare named histogram expressions recursively
-Date: Sat, 12 Dec 2026 18:26:11 +0900
-Message-ID: <3a9a63487a181aeacf857382c12add2176d59baf.1797036808.git.kyuwon.cho@skku.edu>
-In-Reply-To: <cover.1797036808.git.kyuwon.cho@skku.edu>
-References: <cover.1797036808.git.kyuwon.cho@skku.edu>
+Subject: [PATCH v5 0/2] tracing: Compare named histogram expressions recursively
+Date: Sat, 12 Dec 2026 18:26:09 +0900
+Message-ID: <cover.1797036808.git.kyuwon.cho@skku.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,160 +93,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-hist_trigger_match() compares only the top-level hist_field of each key
-and value. An expression field keeps its subexpressions in operands[],
-so two named histogram triggers whose expressions differ below the top
-level, for example in the event fields they read, still share the
-histogram data. The second trigger then evaluates the first trigger's
-expression tree on the records of its own event, which can read beyond
-the end of those records.
+A named histogram trigger shares the histogram data of an earlier
+trigger with the same name when hist_trigger_match() finds their keys
+and values compatible. That check compares only part of each top-level
+hist_field, so triggers with different expressions can share the data.
+The second trigger then evaluates the first trigger's fields on the
+records of its own event, which can read beyond the end of those
+records.
 
-Move the per-field checks of hist_trigger_match() into a new helper,
-compatible_hist_field(), and have it compare the operands of each field
-recursively. Bound the recursion to the depth the expression parser
-allows: three parsed subexpressions plus one modifier or alias wrapper.
+As requested, v4 is split into two patches so that the move can be
+reviewed on its own:
 
-Fixes: 100719dcef44 ("tracing: Add simple expression support to hist triggers")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
- kernel/trace/trace_events_hist.c | 103 +++++++++++++++++++------------
- 1 file changed, 64 insertions(+), 39 deletions(-)
+Patch 1 adds the missing property checks in place in
+hist_trigger_match(): function, bucket size, operator, constant, type,
+name (except for folded constants), and the system and event of
+variable references. It is a pure addition and does not depend on
+patch 2, so it can be backported on its own.
 
-diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
-index c8a966b21d82..115a7060e2b9 100644
---- a/kernel/trace/trace_events_hist.c
-+++ b/kernel/trace/trace_events_hist.c
-@@ -92,6 +92,7 @@ typedef u64 (*hist_field_fn_t) (struct hist_field *field,
- 				void *event);
- 
- #define HIST_FIELD_OPERANDS_MAX	2
-+#define HIST_FIELD_DEPTH_MAX	4
- #define HIST_FIELDS_MAX		(TRACING_MAP_FIELDS_MAX + TRACING_MAP_VARS_MAX)
- #define HIST_ACTIONS_MAX	8
- #define HIST_DIV_SHIFT		20  /* For optimizing division by constants */
-@@ -6482,6 +6483,67 @@ static bool compatible_optional_string(const char *str, const char *test_str)
- 	return strcmp(str, test_str) == 0;
- }
- 
-+static bool compatible_hist_field(struct hist_field *key_field,
-+				  struct hist_field *key_field_test,
-+				  unsigned int level)
-+{
-+	unsigned int i;
-+
-+	/* Three parsed subexpressions plus one modifier or alias wrapper */
-+	if (level > HIST_FIELD_DEPTH_MAX)
-+		return false;
-+
-+	if (key_field->flags != key_field_test->flags)
-+		return false;
-+	if (!compatible_field(key_field->field, key_field_test->field))
-+		return false;
-+	if (key_field->offset != key_field_test->offset)
-+		return false;
-+	if (key_field->size != key_field_test->size)
-+		return false;
-+	if (key_field->is_signed != key_field_test->is_signed)
-+		return false;
-+	if (!!key_field->var.name != !!key_field_test->var.name)
-+		return false;
-+	if (key_field->var.name &&
-+	    strcmp(key_field->var.name, key_field_test->var.name) != 0)
-+		return false;
-+	if (key_field->fn_num != key_field_test->fn_num)
-+		return false;
-+	if (key_field->buckets != key_field_test->buckets)
-+		return false;
-+	if (key_field->operator != key_field_test->operator)
-+		return false;
-+	if (key_field->constant != key_field_test->constant)
-+		return false;
-+	if (!compatible_optional_string(key_field->type,
-+					key_field_test->type))
-+		return false;
-+	if (!(key_field->flags & HIST_FIELD_FL_CONST) &&
-+	    !compatible_optional_string(key_field->name,
-+					key_field_test->name))
-+		return false;
-+	if (!compatible_optional_string(key_field->system,
-+					key_field_test->system))
-+		return false;
-+	if (!compatible_optional_string(key_field->event_name,
-+					key_field_test->event_name))
-+		return false;
-+
-+	for (i = 0; i < HIST_FIELD_OPERANDS_MAX; i++) {
-+		struct hist_field *operand = key_field->operands[i];
-+		struct hist_field *operand_test = key_field_test->operands[i];
-+
-+		if (!operand && !operand_test)
-+			continue;
-+		if (!operand || !operand_test ||
-+		    !compatible_hist_field(operand, operand_test, level + 1))
-+			return false;
-+	}
-+
-+	return true;
-+}
-+
- static bool hist_trigger_match(struct event_trigger_data *data,
- 			       struct event_trigger_data *data_test,
- 			       struct event_trigger_data *named_data,
-@@ -6489,7 +6551,6 @@ static bool hist_trigger_match(struct event_trigger_data *data,
- {
- 	struct tracing_map_sort_key *sort_key, *sort_key_test;
- 	struct hist_trigger_data *hist_data, *hist_data_test;
--	struct hist_field *key_field, *key_field_test;
- 	unsigned int i;
- 
- 	if (named_data && (named_data != data_test) &&
-@@ -6514,44 +6575,8 @@ static bool hist_trigger_match(struct event_trigger_data *data,
- 	}
- 
- 	for_each_hist_field(i, hist_data) {
--		key_field = hist_data->fields[i];
--		key_field_test = hist_data_test->fields[i];
--
--		if (key_field->flags != key_field_test->flags)
--			return false;
--		if (!compatible_field(key_field->field, key_field_test->field))
--			return false;
--		if (key_field->offset != key_field_test->offset)
--			return false;
--		if (key_field->size != key_field_test->size)
--			return false;
--		if (key_field->is_signed != key_field_test->is_signed)
--			return false;
--		if (!!key_field->var.name != !!key_field_test->var.name)
--			return false;
--		if (key_field->var.name &&
--		    strcmp(key_field->var.name, key_field_test->var.name) != 0)
--			return false;
--		if (key_field->fn_num != key_field_test->fn_num)
--			return false;
--		if (key_field->buckets != key_field_test->buckets)
--			return false;
--		if (key_field->operator != key_field_test->operator)
--			return false;
--		if (key_field->constant != key_field_test->constant)
--			return false;
--		if (!compatible_optional_string(key_field->type,
--						key_field_test->type))
--			return false;
--		if (!(key_field->flags & HIST_FIELD_FL_CONST) &&
--		    !compatible_optional_string(key_field->name,
--						key_field_test->name))
--			return false;
--		if (!compatible_optional_string(key_field->system,
--						key_field_test->system))
--			return false;
--		if (!compatible_optional_string(key_field->event_name,
--						key_field_test->event_name))
-+		if (!compatible_hist_field(hist_data->fields[i],
-+					   hist_data_test->fields[i], 0))
- 			return false;
- 	}
- 
+Patch 2 moves the per-field checks, unchanged, into a new helper,
+compatible_hist_field(), and has the helper compare the operands of
+expression fields recursively with the depth limit from v4. This covers
+expressions with the same text whose operands differ, for example in
+the size of an event field they read.
+
+Both patches carry the Fixes tag of the commit that introduced
+expression fields. Patch 2 applies on top of patch 1.
+
+Changes in v5:
+- Split the patch in two, as requested by Steven Rostedt: patch 1 adds
+  the new conditionals in place, patch 2 moves the checks into
+  compatible_hist_field() without changing them and adds the recursion.
+- Capitalize the subject after the subsystem prefix.
+- Rebase onto the current trace/for-next tip.
+
+Changes in v4:
+- Add the explicit recursion-depth limit requested by Steven Rostedt.
+  The limit covers three parsed subexpressions plus one modifier or
+  alias wrapper.
+- Rebase onto the current trace/for-next tip.
+
+Changes in v3:
+- Ignore the presentation-only field name when comparing constant fields,
+  as identified by the Sashiko review. A folded constant is printed as a
+  literal and reparsed without a name.
+- Rebase onto trace/for-next.
+
+Changes in v2:
+- Correct the Fixes trailer to 100719dcef44, which introduced recursive
+  expression operands, as identified by Sashiko.
+
+v4: https://lore.kernel.org/all/179654229702.483753.11725242665592417659@skku.edu/
+v3: https://lore.kernel.org/all/179633347054.69950.8886355849048927258@skku.edu/
+v2: https://lore.kernel.org/all/179632407670.3855722.5777623149223641405@skku.edu/
+v1: https://lore.kernel.org/all/179620737571.2194197.15463715908322121429@skku.edu/
+v4 review: https://lore.kernel.org/all/20261211171504.3b8aa53f@gandalf.local.home/
+v3 review: https://lore.kernel.org/all/20261204104049.1216a2b7@gandalf.local.home/
+v3 review reply: https://lore.kernel.org/all/179643157816.1720715.5946320154470436468@skku.edu/
+
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
+
+A reproducer is available on request.
+
+Kyuwon Cho (2):
+  tracing: Compare more hist field properties for named histograms
+  tracing: Compare named histogram expressions recursively
+
+ kernel/trace/trace_events_hist.c | 90 +++++++++++++++++++++++++-------
+ 1 file changed, 72 insertions(+), 18 deletions(-)
+
 -- 
 2.43.0
 
