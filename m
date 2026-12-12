@@ -1,78 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797084435;
-	b=DXspeK0BxNnVO5adA++aejGlErifZskKVyKtqVjV3Cb84S400Vn3HsHsQrjrcCbDjuob
-	 MxjGqMi5mdxYeEvCzWfmEn8nf6lDtVoPoWTtEnKYaBd0KMRKC52Zwr/rC3BaROpUuR+gR
-	 QCip+mRcWvK4SVmKmp6m4ZpTSlTCts6b6MTgHQk8+s9yCjyjq4hZT/nG51wMBxavqfheW
-	 75qpg2JejbEEQqnmxbMw03WfLE11B28mZMrJZpVCGbp+5UdPibsQ9yAovIoeq0YxxnB5h
-	 oYsnsWPfkTBVvH9zfpWf/f1J5+irhGlvmXpkJmBjqa6AyqoNlwJ0UPsoMDFzprLqlcA==
+	t=1797084639;
+	b=gP781D0MRU7lfb50QidKOXSKHLOdGpz0ojpHxxUTodp1iztxKaBG9T5izTNkzAXX1qcD
+	 7DD+duKXpP6rcfLFcJ9s3IYD9u7TdX1CjEG0H97c7zyq5xDB4wfgt2fhdfzZI2bRtdvme
+	 yMkkJU26Q/aWLqqLIg+6DJkzfLWuXqFrL73c0PL9c93DKJT9hCmCms9lvQ2u1OhFnJ9qm
+	 Y4BeQc0BM5pjU4C76ExOI3r1HHRbb2AA2TVbgBF21Dm6D/LztQwuBTSCWG+4/c/aJNEfQ
+	 CR+6gPGlCtJ8Poa4hcDQPBEHlDD/fbDrFpYAHZM17DBFmtOyl5rk1DPZtXWXLiEoTuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797084435;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Y1yqWi1qIHwh5t4jXBmuwyj41l3B7pn7oUqQ+oHPs4w=;
-	b=nUqwe8sH+Hg/ZsyW7AAT5b3tjy+uzLwm9MKlAkDv2gCR2E3btxAh5PgIjfJn/2W1q4fe
-	 VIXp3ozPu1JuBYbw54Hr48gF8PQqyH/3HEbwirVnAY/8eAiQnoSbtKgwAqaO/VsYBCX1D
-	 rCrjhgO7dQcQ9H9g0RIjeHCdZQlsjhqkflOarn9PEJKmmsthrhy51GbaC+O4RTw+wVtYk
-	 9EIMxmQvdfehR/zmOilEvWDRR/YY8kU2duR9yHmyUJH5SxHEy/6NcvBrwMJcrS157b2Hh
-	 O8itiV4bpxGJW8qPQQ/tj0aRIkOpA0T9C6OF+qrx37iHEmN1yvWO32dF0VD8IWuQciw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797084639;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=FUBH/IaUoaHMEkVNb89+JZZCJkY5kT6SGQc9MDymZ/k=;
+	b=ugoEB7a1fkS9ZhOqer3pHLUblP6Mw2rjwV5fzSXMgkS7dnE94Hctv8fL9K+NqZduZ+XV
+	 0fO0f6VLlN6g0c9MQh22ZWuFBmtLYWzlEoSMrQf4WCX/Ak4CxBkWyqpIA12MkV4LvlYC8
+	 1qlXm5cRUbZO4hJoNB/7ClBV5O1O9KhU5mcroN+l8wfauvJbrdvZJbmUekaCJiX06DK8c
+	 khNArgaG3sluJPp5nk0aIey9Z/iT9fSKZr2wqutu4hgGgzju5RcF/D+QUCP3vQO8bfpzZ
+	 Kt/5J25RSfk+HGXGq+lIXOtja3GBBmy+292xgvLltYoqeJDK8wJYh7EhHgpmqBRuSWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=ohypJR99;
-	arc=none smtp.remote-ip=111.22.67.151
-Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5CA83606A688;
-	Sat, 12 Dec 2026 14:07:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CA83606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=jHBbIfmT;
+	arc=none smtp.remote-ip=216.40.44.11
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BFA4606A31A;
+	Sat, 12 Dec 2026 14:10:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BFA4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=ohypJR99
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=ohypJR99yGlSPqVAfOTBmk2LbY6bpGuETnUm6zUQ5KbxhJB37xOCDYfVMzHuhql7BKgkP2bzv6bMc
-	 8xV9SvZYUiOB7SEHTpp2DCZplrI2NDZIO4B3jQ0U1QAhsX0fKOVq2jhElvEPwQObIBflRPWR8+fTPM
-	 2bKiiTOPDLPMykXY=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b1d54ff938-29dba;
-	Sat, 12 Dec 2026 22:06:55 +0800 (CST)
-X-RM-TRANSID:2ee26b1d54ff938-29dba
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b1d54f1c17-de710;
-	Sat, 12 Dec 2026 22:06:55 +0800 (CST)
-X-RM-TRANSID:2ee96b1d54f1c17-de710
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: netdev@vger.kernel.org
-Cc: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	virtualization@lists.linux.dev,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2 0/3] virtio_net: restore the receive filters and XDP on resume
-Date: Sat, 12 Dec 2026 06:06:38 -0800
-Message-ID: <20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=jHBbIfmT
+Received: from omf14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id EC491120C8A;
+	Sat, 12 Dec 2026 14:10:34 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf14.hostedemail.com (Postfix) with ESMTPA id CEC8D34;
+	Sat, 12 Dec 2026 14:10:30 +0000 (UTC)
+Date: Sat, 12 Dec 2026 09:10:29 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Lawrence Lin <deduce@gmail.com>, Petr Pavlu <petr.pavlu@suse.com>,
+ Stanislaw Gruszka <stf_xl@wp.pl>, Masami Hiramatsu <mhiramat@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, Luis Chamberlain <mcgrof@kernel.org>,
+ Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen
+ <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, Krzysztof
+ =?UTF-8?B?V2lsY3p5xYRza2k=?= <kwilczynski@kernel.org>, Yaxiong Tian
+ <tianyaxiong@kylinos.cn>, Tiezhu Yang <yangtiezhu@loongson.cn>, Mitch Hen
+ Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
+ when loading them
+Message-ID: <20261212091029.71b89c3f@robin>
+In-Reply-To: <20261212090645.7087d6d2@pumpkin>
+References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
+	<20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
+	<axbZLf14HnDcko0K@wp.pl>
+	<20261207181941.3384cac2@pumpkin>
+	<20261207133246.566a3ae9@gandalf.local.home>
+	<20261210170918.983659-1-deduce@gmail.com>
+	<20261211093604.7a207671@pumpkin>
+	<20261211170315.3a0fc351@gandalf.local.home>
+	<20261212090645.7087d6d2@pumpkin>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,60 +76,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout05
+X-Rspamd-Queue-Id: CEC8D34
+X-Stat-Signature: dormdehfjapd976xinr9krd6cceosdj7
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+ydoG5EMacVL9sTDh4grM4wPQi23Oy83Y=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=FUBH/IaUoaHMEkVNb89+JZZCJkY5kT6SGQc9MDymZ/k=; b=jHBbIfmTJRYgXaDsKBVLICsoVStQQQUYeDMP1eXBe5mtHYKrcpL7c+QHpz6CnWsS3ZVsPrQLYli8JuwyLPRa+o6b0+kmTRtT9A8fV0kHxne2xnAXjJ/fxOeLEEXzfLYXwl3D+7jSYV64Cfua2rMqdKgcdwGKADW05jnhTOW26gU=
+X-HE-Tag: 1797084630-116434
+X-HE-Meta: U2FsdGVkX18HHg/nhZL6ypnGCKuUwC7ftOkD/R9ZUKHc7td0gMsNu2T24uWvJ3N4qG1MqtUv35X8YUg8OO5DIc7mYHorij+jIOwuK/lUDJasePKZdLUdyMQpNGBTLffnaPnuMs4v2YnpimzoW/43TlQ6FsBOk8QVqQ7E4JzIn9FYGvUxcnuGwnINi+V+hOcWOBppAqpGmHCKCXIyoKPgmFaHIceMkL+O2RPk0ffMdEf9na7SkFWL01s+ABB4hEa9e/R2gfr2uUDlub99+BILVkl+27I7nRZKVOwBGRflmF1BORrGEHeDDptnrDbHkZnAiBLeKdhljdMIlDbPcEqx8Xu5cQAx5u86
 
-A virtio_net interface can lose traffic after suspend/resume: the reset
-puts the MAC address back to the default and empties the VLAN filter
-table, and the driver doesn't set them again. Patch 1 restores the MAC
-address, patch 2 the VLAN table.
+On Sat, 12 Dec 2026 09:06:45 +0000
+David Laight <david.laight.linux@gmail.com> wrote:
 
-Patch 3 fixes an attached XDP program that stops running after resume:
-freeze drops it from the queues and restore never installs it again.
+> > > Just zapping the reloc type a build time doesn't work.    
+> > 
+> > Why? If they are unused weak functions that code will never be executed.
+> > Why do we care if it's updated or not? We just don't want them in the
+> > ftrace tables.
+> > 
+> > Or am I misunderstanding something here?  
+> 
+> It doesn't matter for weak symbols (they should never get called).
+> But you don't want to leave in the calls to mcount in functions that get
+> removed from the symbol table by 'strip --strip-unneeded'.
+> (Whether strip-unneeded is a sensible think to do is another matter...)
 
-Tested with s2idle on arm64 (TCG) and with S3 and hibernation on x86
-(KVM), KASAN and lockdep on. Unicast ARP replies after resume, the same
-in all three:
+Do we do that? That is, do we strip out symbols for functions that do
+get called?
 
-                            before   after
-  new MAC, untagged          0/5      5/5
-  default MAC, VLAN 100      0/5      5/5
-  new MAC, VLAN 100          0/5      5/5
-
-With vhost-net the device state is lost too, but packets bypass QEMU's
-filter, so none are dropped. The virtio_net selftest passes.
-
-Patch 3, same setups: with an XDP_DROP program attached, ping (arm64)
-or ARP (x86) gets 0/5 replies before suspend and 5/5 after resume
-without the patch; with it, still 0/5.
-
-The issues were found with the help of an AI coding assistant.
-
-v2:
-- patch 1: drop the new comment (Eugenio), add Acked-by
-- patch 2: use vlan_get_rx_ctag_filter_info() after attaching the
-  device under RTNL instead of vlan_for_each(), so 802.1ad VIDs are not
-  added, errors are reported, and a VLAN deleted right after resume is
-  removed from the device (Sashiko). Acked-by dropped, as the code
-  changed.
-- add patch 3 (XDP)
-v1: https://lore.kernel.org/netdev/20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com/
-
-
-
-
-Haishuang Yan (3):
-  virtio_net: restore the MAC address on resume
-  virtio_net: restore the VLAN filter table on resume
-  virtio_net: keep the XDP program across suspend
-
- drivers/net/virtio_net.c | 104 +++++++++++++++++++++++++++++----------
- 1 file changed, 79 insertions(+), 25 deletions(-)
-
-
-base-commit: acd9eeed81f734009a5ef96724962f300a8ec525
--- 
-2.43.0
-
-
-
+-- Steve
