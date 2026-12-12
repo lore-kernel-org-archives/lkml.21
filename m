@@ -1,71 +1,146 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797097381;
-	b=ZOvzFpjr1ZvqF6MvVZd8lEj71vP3bx1RoHSR4ilmHDoAu6Xn2lC3j5h8Ab+GdhO/VwLe
-	 1019RgkjrIDSSYLAgAP1o/qcHYvH5+7z3T8QdEn1jWqnrRUv4j2h5bDNmjYWypXi3IxXM
-	 G8Q2SRxwoizKrK9pEd3SY43l2Da+agN1HIwgn3hQgnNu6/X6HcTFXQdYIZqNp8/NcieST
-	 lFxJXlEbPOoNGrPxwqDtv+F2S+RbjZj3AAtt9x2cBCs9450+E6zt/nfAezygybM8SK31f
-	 3lhW3V9rkAyxtXJLvAFdIMPQJYUt0NE7kD+ptov3US5uASMsoTq8iRfslJGIi5IU1Xw==
+	t=1797097550;
+	b=XZG7VFE9B+XbbgOT3yo5Xfr32mgVmOSRK9Gf+zrv9TxkYjVDz+6A5qGSXqP+jnmAUbPI
+	 vzLeZMktZguEenno9s7B+80Vd/KWmPu36+9IOn38k2t3GWFtRzcIW8FupuPvvqzYGkM31
+	 wmTCYXIhMBwk/RVFgLnGfGwoB0/mtlXZA7Fcm6Dx8/IQIvu322Lu37g8i/IdpZCG4jACt
+	 iSdDz0f/niArA1fWr0bo8kbcVGowpnHodZnINPVc4u8z+qxka8xPMGL70Qh39EEFG+YVR
+	 sY6GhyhjjpksDtovv7gk2Ysbfx9armc2FlZks4WFKPMCX2KcWrAebA+U/f1XDwUwSPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797097381;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-MBO-RS-ID:X-MBO-RS-META;
-	bh=LSdZM4FDv9fJYyU8GT9rhwb8FjlYn9I9C7ZYXq0jAF8=;
-	b=Y44nOKch12NhPs8lVAadltKY/aqqABOz6ON7cMBZwFleGLmxtqllFLr1dGMexRnqpnua
-	 qOg52vCR4jNXtl+mrbKtldf2azakvYXWeltNH6/5Vm9qL77mpXpPch1R/Fw6RITp3+Wh6
-	 U5pA3BjAPNhep3Gavjiwn47Hhm+2W06pOvUqoa5muzkXYSiv5twzeoZHlOCxg/0D7MI7b
-	 11m6rLe9KBcHErhj9whvgn7E6q5gDa2BeY7BctrVcXbiRUAyrWM5z1JT25quQNr38yoYU
-	 ptNafcyQrN6TlAmaLFK/amK8qFqUKiI3RrLAeOAyFD22bp9Z1A8UlFS9f3Jtn7EGrUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797097550;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:In-Reply-To:References:Date:Message-ID:Content-Type:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=SKzdUEok92ZKhouE8zhKtNoZglyXTqgNbOH9UUH9+CU=;
+	b=mk2tFiO5TuijliDQXC4Mf5HO8X5bzIA1gwjjjabw1zEpSgjPVqNg2WNQ16pXLj66eRql
+	 JrKRQkmkc9bc+Kjc5nDoqpY7gD+zsPAUWYOZKlvLXJNCnLk5YuEKLFiYX8pgWwQ//zZoF
+	 88y+fteyusRoE7K8wV85sWQ6SxRcujkc/O2M3me6jaU3nt0F0HzoO3LixGSPk/D0iFOz3
+	 WLdtGRmwUen4uTWgFB8NFhLeNWVVTcVNBJzDqo56cNzM/vyq8dIkudSgxGktpDRedu773
+	 0TQUEfGxPfXb01XeXCpw4ij7owV9fpwXvluQfghzlZsof4jRkMCLdl6a/2PqVeu8SAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=mwDhVh4p;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XL7Nzcrc;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HFFnsDvG;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FFB7606A31A;
-	Sat, 12 Dec 2026 17:43:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FFB7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DBB7606A325
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 17:45:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DBB7606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=mwDhVh4p
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jmv0n4YVCzKp4c;
-	Sat, 12 Dec 2026 18:42:49 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797097369;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=LSdZM4FDv9fJYyU8GT9rhwb8FjlYn9I9C7ZYXq0jAF8=;
-	b=mwDhVh4pkS8a/PS9XIR1Os2Uq9NIFLzUPYBrZVGPfD9Y+mXk910YsXxhBjAIfsnjtLEQf9
-	zmM4FEi55dPq8mph9dMhLDi+fFiR98H9tx0ycyOdB3lYGNDQaXxbCvGkWc7M/uKcbwa/YW
-	IBjw/ICNVE0GLlC0HbDZj+LqLINecEomMXKQh9fVeR2pxsOY7z2lb9SZU+x0SKXkLSD0/z
-	LLfosjhu/RSUrTo2nkUIchCELsjX2SEEBAIdI0U+gdYzPZa3CZvB85294ScmLR5M5OGAjt
-	vvBw7Srkc8z22DLrELZ15hsdnHqPSrsewVJTuIMD7/KS6ADMdk4YMZ9BQnQ8YA==
-From: Marek Vasut <marek.vasut+renesas@mailbox.org>
-To: linux-usb@vger.kernel.org
-Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	"Rob Herring (Arm)" <robh@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org
-Subject: [PATCH v9 1/2] dt-bindings: usb: dwc3: Document Renesas R-Car Gen5 DWC3 xHCI USB controller
-Date: Sat, 12 Dec 2026 18:42:27 +0100
-Message-ID: <20261212174244.158893-1-marek.vasut+renesas@mailbox.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XL7Nzcrc;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HFFnsDvG
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BC58aTU161314
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 17:45:49 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:references
+	:subject:to; s=qcppdkim1; bh=SKzdUEok92ZKhouE8zhKtNoZglyXTqgNbOH
+	9UUH9+CU=; b=XL7NzcrcGCsNY40ntzKgA87WnC7ZVGP35sBUiLVAV9L0oqIASfG
+	NUFiXkn38/B4C0m0YHXIaTk1Cox411FdaeFUJ8VEe8wmtKxNJduUQuvDzYXCrXFw
+	oQlJtmnSS1FHQ2zUlaijxpxaRhpGKJVghCyDo99/nPWSB6/EZ3wq+OcAgPTrXGOV
+	QS3L2z14wGmWguT3kIiRHTyZNlWII0Vb1/6pGyE+cpJvPCFgq61Lvqto4lA/aLH+
+	5qb1zgxzoqNraHSlwxqEkaDnG/SHKRktZWaWxvud2iLREYq2xSXKw0Vc6UAJcsnV
+	vV1qB8zj8PRe8zvLHMH/wmZgO0GRhBsQWrg==
+Received: from mail-yw1-f200.google.com (mail-yw1-f200.google.com [209.85.128.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyjq1645-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 17:45:48 +0000 (GMT)
+Received: by mail-yw1-f200.google.com with SMTP id 00721157ae682-8b2fb1f981fso28508917b3.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:45:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797097548; x=1797702348; darn=vger.kernel.org;
+        h=content-type:message-id:date:references:in-reply-to:subject:cc:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SKzdUEok92ZKhouE8zhKtNoZglyXTqgNbOH9UUH9+CU=;
+        b=HFFnsDvGM6DlX/9xHUeBp6GBwKYw8CgHRGyFoy2IvwiKpSOlZGaIyBPo9Z+jgZ1ud/
+         DGW4rJpV6P7eoHEN4ChJGO3x8EfIrJRMLhmVivO5vVAHKa+fZqlra+wf7UYRn1Dr++cA
+         n2OhL0UPNqTWoft4lH63CJeTl2LBRvnrBvzfCa3ImCYOij5m3vFVtfovAJZAb61KMJtD
+         5Ap1jEign/3Cd61ClTmx1g+3kjqYArgXPIMYqviRwxDDCS5EBgKHHC4d55rjT47fNeNA
+         4DpZiKr3nG+U+CFh1GXOex7/1Qf94UY8hAxhD3osSg/75wv70t+F5TJSGTflseJ7jxNu
+         rn8g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797097548; x=1797702348;
+        h=content-type:message-id:date:references:in-reply-to:subject:cc:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=SKzdUEok92ZKhouE8zhKtNoZglyXTqgNbOH9UUH9+CU=;
+        b=DNcCIEvHq82zq5e6Je36+W0apkTsGsa7nsDOvSlPak78tQpvQrEzIDlIFHQWbSAFRc
+         wQ0ki3tOvXlDfaIO6NAiNs0XQH/UWi+eaiRiYOiQ1774KSXOp26CGjX3BjHssfMOAGmx
+         gPk1WSKvns2K/nqnAebZL8uzQGSWkxe/LkGe1bQ+mD6gtj1j9lxTvw3rZ5JylwL158wI
+         VzDKhDualAp0bvfPR9J4cJ4zIE3vObv54Tj9tssEOuDDh0i/crvr28VTBWv98ev+pDbO
+         dFMz8eYf08AnBz6YopQuGnOZxeq4lle6ss8oiArw1ekZSid+r2BRdqkJlvJB604Vqt0P
+         JeSw==
+X-Forwarded-Encrypted: i=1; AL+hErFQEpTsQajyaoGzJxh8LkM2Q1cNeJ+zP5fQ+EIb9pG7mNPr591FRYfns7LG8sD+GYesjZXXJl5QVYrzSKI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEUWL/gwJUlj0j6SgCJBdeZj2o8L5RMqarpeH4rXR0ZkhH100DZ
+	8XPjXJKHqxBJltN0UNJTqwNt2XYD1+4gnLqT423nXVNVDSlYzpmikNy5QRI4UvhL9RjWkmRneIR
+	O2WUuOATJa3B94qL+VCcusF5RpkgSl2Iob8EQbiXSwKJnxCagKZuKfwJd3tYuTI7aB1s=
+X-Gm-Gg: AZFdTZd8qrTnE9T+/9nT+mMCyLfF9u8jVpIqxDUcGkRIlrH6RsPcaxucPAnU+npWeJn
+	1FWJZGS6P85kpaIkAiFhbU3gZEPf08afsohv2PZ/lBz/bej9R1IWY5gmPlsGwSSEKJa3K8VbBQL
+	k7cYD4NE++EsdOfTJ45UX1gXDzDoY793uGSaFgOVPsz2pUMPiMUX8DcYlyke5Wi0FeQGnksEBKa
+	78qD3t6BUzG/yTFoUShQ/AAfbN02ygAfcP7lSUWqQvKB4GBBwWF0L0wIeK5vz0EJuZfxZ9Aphco
+	5jtnajcPq81uNRZfBLUtUFAzr3rqffEobIDNRl1nMRfATLtSMlAH80FGTOPMjzEQUhauqyNJ7SK
+	sJi4Ip/BfTzzJBgYWonEwoZ7qtsVCqUVNpYWWaYze8xWud9ycs7UUUa2N57vNcdbYf2uq46T10o
+	F3JnxXVoq0wVHdPMA/HL4+USgzhmZbnE6Hh5ZeMaRRMKOP
+X-Received: by 2002:a05:690c:f15:b0:8b4:cba5:fd6c with SMTP id 00721157ae682-8b77746b8bdmr4994567b3.22.1797097547716;
+        Sat, 12 Dec 2026 09:45:47 -0800 (PST)
+X-Received: by 2002:a05:690c:f15:b0:8b4:cba5:fd6c with SMTP id 00721157ae682-8b77746b8bdmr4994447b3.22.1797097547084;
+        Sat, 12 Dec 2026 09:45:47 -0800 (PST)
+Received: from x2e.localdomain (108-208-224-205.lightspeed.gnbonc.sbcglobal.net. [108.208.224.205])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b77b7fac42sm3616127b3.7.2026.12.12.09.45.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 09:45:46 -0800 (PST)
+From: Tyler Baker <tyler.baker@oss.qualcomm.com>
+To: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-sound@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v1 4/8] arm64: dts: qcom: hawi: add LPASS audio subsystem nodes
+In-Reply-To: <20260923084627.748920-5-prasad.kumpatla@oss.qualcomm.com>
+References: <20260923084627.748920-1-prasad.kumpatla@oss.qualcomm.com> <20260923084627.748920-5-prasad.kumpatla@oss.qualcomm.com>
+Date: Sat, 12 Dec 2026 17:45:45 -0000
+Message-ID: <179709754593.1586321.7819471941943711324@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA3MCBTYWx0ZWRfXzjC4UHHss+la
+ GGr3xWDi1ZkxE7BpaycMWa6GmUhCnQuKXMM6Dqs60tIhZJdncs49QOusk2++kmL/ZNK2BDv+0Dh
+ b1Lx48qg5gx0N3VmEp4ZNkDeBbfPwj8enS8hXyLfKhSglxYnY+3eJeBpFZrPaOTFlZQv91Ho6je
+ zaSty2TkEOREQ16b0NHvSeqBoAlgW/ZVaWa9AlcnLaUhI+dYMtmoe+Sx9byep/UjnH7mvbeMlRM
+ JkcdvqAPWz4jt53jD4ZmzeppWzxkpImFkpprp+8vI1tUnONWh0/G302C3HvxPJDzjoTrijYMp4V
+ NIw8xHV3pNv68ljoty09S6F6ajgAqXOMFWHuYZW6ZQHq7nkjLD8G6U2UO/Du3F1ak4QRqozbi1P
+ 5/eCJbNy5dLWkHbd7VIHWKqrZGL6724KJtrfY3lLZMCdZaO6bCAFHX0U+7dymYz3qjbaAT0hECr
+ Ar/klOK4S1hhT2CgHTA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA3MCBTYWx0ZWRfX0GJLEBjOsUKs
+ xiWYm/9H3EtXVOPVQdCzSrVLhF3rZpU0TFp2zrGFI25RYQ20ir8Pfe9fv/o231z3veBXgcFgCev
+ oo/axOAn+7RSUPbxgbXxS3tX1DnCAEw=
+X-Authority-Analysis: v=2.4 cv=MMz1C8Zl c=1 sm=1 tr=0 ts=6b1d884c cx=c_pps
+ a=NMvoxGxYzVyQPkMeJjVPKg==:117 a=PFxtTy0squD/fJwW5Be2sw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=EUspDBNiAAAA:8 a=sOnDfXEmMANyBQqeG2kA:9 a=QEXdDO2ut3YA:10
+ a=kLokIza1BN8a-hAJ3hfR:22
+X-Proofpoint-ORIG-GUID: 4Uu5nCLWat8Px_6sHONWardtMeMPGKDW
+X-Proofpoint-GUID: 4Uu5nCLWat8Px_6sHONWardtMeMPGKDW
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
+ suspectscore=0 spamscore=0 malwarescore=0 adultscore=0 impostorscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612120070
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,126 +149,5 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-MBO-RS-ID: f0213b94c3fdf3803e2
-X-MBO-RS-META: 17wz937i5ifcszkthuj5t6w93rnxi7ap
 
-The Renesas R-Car Gen5 SoC contains multiple instances of DWC3 USB
-controller with glue logic wrapper around them. Document the glue
-logic and DWC3 controller.
-
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
----
-Cc: Conor Dooley <conor+dt@kernel.org>
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
-Cc: Rob Herring <robh@kernel.org>
-Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-renesas-soc@vger.kernel.org
-Cc: linux-usb@vger.kernel.org
----
-V2: Rework to use flat bindings for generic plat driver
-V3: - Support one or two PHYs to correctly describe the hardware
-    - Make maximum-speed optional
-V4: - Use ref: snps,dwc3-common.yaml and drop generic dr_mode/maximum-speed/phys/phy-names
-    - Switch to unevaluatedProperties: false
-V5: - Limit maximum PHY count to 2
-V6: No change
-V7: No change
-V8: Add RB from Rob
-V9: Rebase on next-20261211
----
- .../bindings/usb/renesas,rcar-gen5-dwc3.yaml  | 76 +++++++++++++++++++
- 1 file changed, 76 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/usb/renesas,rcar-gen5-dwc3.yaml
-
-diff --git a/Documentation/devicetree/bindings/usb/renesas,rcar-gen5-dwc3.yaml b/Documentation/devicetree/bindings/usb/renesas,rcar-gen5-dwc3.yaml
-new file mode 100644
-index 0000000000000..c8a770d7e0241
---- /dev/null
-+++ b/Documentation/devicetree/bindings/usb/renesas,rcar-gen5-dwc3.yaml
-@@ -0,0 +1,76 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/usb/renesas,rcar-gen5-dwc3.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Renesas R-Car Gen5 DWC3 xHCI USB controller
-+
-+maintainers:
-+  - Marek Vasut <marek.vasut+renesas@mailbox.org>
-+
-+allOf:
-+  - $ref: snps,dwc3-common.yaml#
-+
-+properties:
-+  compatible:
-+    items:
-+      - const: renesas,r8a78000-dwc3
-+      - const: renesas,rcar-gen5-dwc3
-+
-+  reg:
-+    maxItems: 2
-+
-+  reg-names:
-+    items:
-+      - const: dwc3
-+      - const: glue
-+
-+  clocks:
-+    maxItems: 1
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  phys:
-+    minItems: 1
-+    maxItems: 2
-+
-+  phy-names:
-+    minItems: 1
-+    maxItems: 2
-+
-+  power-domains:
-+    maxItems: 1
-+
-+  resets:
-+    maxItems: 1
-+
-+required:
-+  - compatible
-+  - reg
-+  - reg-names
-+  - clocks
-+  - interrupts
-+  - phys
-+  - phy-names
-+  - power-domains
-+  - resets
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+
-+    usb@c8800000 {
-+        compatible = "renesas,r8a78000-dwc3", "renesas,rcar-gen5-dwc3";
-+        reg = <0xc8800000 0x100000>, <0xc9c54000 0x2000>;
-+        reg-names = "dwc3", "glue";
-+        clocks = <&scmi_clk 336>;
-+        interrupts = <GIC_SPI 795 IRQ_TYPE_LEVEL_HIGH>;
-+        phys = <&usb30_phy>, <&mp_phy 2>;
-+        phy-names = "usb2-phy", "usb3-phy";
-+        power-domains = <&scmi_devpd 16>;
-+        resets = <&scmi_reset 336>;
-+    };
--- 
-2.53.0
-
+Tested-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
