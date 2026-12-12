@@ -1,62 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797037710;
-	b=xlvU4gHNu9A0Hpx7pgy23ICDk5hExBNM4okbj4aiihJTE56CIzNVRcObrEBOG1zERUp7
-	 XjjTtJLbDMFKUbR5k74xoKS/VMa3qPwJ3Pu99YuL/8yHA5NHDg3Koaf71e+5SGSQ4MzUi
-	 af+Io94q5wOYYhTO52ljP7UGUYDCIwNm9Fjk1QL5776Npq9Y6O50tcUyEnY7kb03cq4gb
-	 PAdy7R13RFIlxcqg9PIc8uHouuCn+FNeQtDf4UBahMuRwfCFm6wUK4o6LDSPCuTJ3+kSL
-	 Z7+I94rGAGI7oNPRwvn5G1czvVah/Wl4s6j4FB+hYwJ+eG5aWKhYd2DP3aQRM0htRug==
+	t=1797037803;
+	b=TxawwkbT9FepsNLJvLhbJPUD2L/JQ5lTeeb+mDlQm4JNQUbpI8C2J2WvgPXMW0U5m+s5
+	 14UWWe2lw1Z8TWoMpX+ne1Gj+QNppKkGjfzrwhuvTkYZxYucGSYuRBJ8zggezeqcCHfN3
+	 ZkzuYtIFOh6n70GFPoo4/A31L7kLOuh4NFqOrFc2taAkVByHAGAgaZ5AojyzZL7jxXAaP
+	 21k4DlF0nCcjb3A9u/F5YFkra6VhvgUlQPmc6vARcejZy4BB8xncQOTZwCWQyYxm7fiBt
+	 kOl93Hvi5xDoD001ZqwzL8pfAnhvt+Yk5GxklsrvYSgYH7FXM2uV3tVBtj0gvV9H3GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797037710;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797037803;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=LYaVjuZQIJXfEcbtjTKfVVKmI2hKD7G/VaNYaiYGorM=;
-	b=oTEpH7JAxst3rKKw0O7tgK4lRnYFx0F5LJFK1axvnRnY9yrHl251RZ6IZChiniK39S5d
-	 Ni8KcZUoj3dB6qw+q6wIricgnlewW3Mj6siApDHl/pbPPV75co4lNZPMwasvS1DURfs1v
-	 xrrAFgF39ldgOjHuxeV+N/VdHPSHj6AwFi4+IJ5p5tjMuSs787eoIiYnrbaJ5e5zgd0kd
-	 4OEP6U1n/wpyJonTMfHzulT0+ZoEcDTzw7sw5eMBxEmV1va7L6tT1U51xEOpUrrZFTX3K
-	 54QYU9nIBIt4Myjn/kxcg+EC+fYNggG4favKRamBOOD2jCVZ9CW1I/vmIBLQzIqxNvQ==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=7dxHhQt3cZty2tC3d7MQJFfgYuuErAJDDHkQ3f5lQFM=;
+	b=U+I5G8QVN+P4qNhDsMnZTAdkilCT7yvyGDMOc3DL4qphRRR872ch/v1OZGYQLt8iAbUv
+	 tKypl6Wa9zGCMg0Hxgz/ePPsrWoHaJtdSbCUYdU2jRrFWUTP8JCmeydHPkKQifIDFBfAR
+	 ae3m8rvuTz/6cUg7GmiKrdAgPH68/HwZVnXGxbs8inL6H9vOFKYJCMdUWPud2zdef0dRZ
+	 zFBXQ3tTSbTPuge3zDMefHB0MAQ1okW2S6JVxAZR6G4IYpPp9G7Yh7+8whXAkkxYjqrJ4
+	 7VZFjMYhVlPL/r8o4j+wdhUgmnTZey/PC1QFWqUaa/iXfNxsgnLB+RbaYQWX6QbJupQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PWmPYE0A;
-	arc=none smtp.remote-ip=91.218.175.118
-Received: from mta0.migadu.com (out-118.mta0.migadu.com [91.218.175.118])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Tr7L3gJq;
+	arc=none smtp.remote-ip=91.218.175.141
+Received: from mta0.migadu.com (out-141.mta0.migadu.com [91.218.175.141])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B6AF606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 01:08:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B6AF606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 340AA606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 01:10:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 340AA606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PWmPYE0A
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Tr7L3gJq
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=kzbeZWst0aAeYYPDC62rEaJMrYV4BZoaOBuD6z71JX4=;
+DKIM-Signature: a=rsa-sha256; bh=wvb59d2vzi9NU0+PqBkz3K3JOhULdqikK6iAmYEMI+0=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797037707; v=1; x=1797642507;
- b=PWmPYE0AZt4UYlUcdFSCJxqpR06Q2ruPqoJc5bPAjhcz3UXqiI4rZ/J4otJBtVCB6Yq4EonZ
- f9uTRabVUg5Kq/hPrSDOy9Gjhm77eEfYtiyBDSW8Ys2GRv7S7bhg+IUlNNhJ5SNTec6DpB+uNQH
- mzczn0na/hPRajJtU77sOFeQ=
+ t=1797037801; v=1; x=1797642601;
+ b=Tr7L3gJqr39Zt45Rmk60TlV8/nk45GpN9SvW9txdbyc5vI9DTX/iMCNU0TpvpVTiAccYL5Q7
+ RLCzb/poaNAiXclVj1vDcaFY2GecsGv+ybugl0bgE6N2+DJnNQ2oOmKBabxRKnj3WqeMIRA9Hr7
+ dzcAj8TcY3l7kkwtLnme2W/Y=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1c0c2f8ea7258619;
-	Sat, 12 Dec 2026 01:08:26 +0000
-X-Mizu-Trace-ID: 1c0c2f8ea7258619
+Received: by smtp.migadu.com with ESMTPS id 56b0b0435a434f12;
+	Sat, 12 Dec 2026 01:10:00 +0000
+X-Mizu-Trace-ID: 56b0b0435a434f12
 X-Migadu-Flow: FLOW_OUT
-Date: Sat, 12 Dec 2026 01:08:26 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: thnkslprpt@gmail.com
-CC: akpm@linux-foundation.org, dianders@chromium.org,
- linux-kernel@vger.kernel.org, liusong@linux.alibaba.com, mrungta@google.com,
- pmladek@suse.com, tglx@kernel.org, yaoma@linux.alibaba.com,
- yaozhenguo1@gmail.com
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v2=5D_watchdog/softlockup=3A_Fix_?=
- =?US-ASCII?Q?CPU_utilization_across_counter_wraparound?=
-In-Reply-To: <20261206044337.93661-1-thnkslprpt@gmail.com>
-Message-ID: <A4255036-E98B-41D5-A05C-31441C185175@linux.dev>
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,71 +57,129 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 0/7] mm/hugetlb_vmemmap: Add page table update hooks
+ and re-enable HVO on s390
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261211193500.17564Bed-hca@linux.ibm.com>
+Date: Sat, 12 Dec 2026 09:09:40 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Oscar Salvador <osalvador@suse.de>,
+ David Hildenbrand <david@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Arnd Bergmann <arnd@arndb.de>,
+ kasan-dev@googlegroups.com,
+ linux-mm@kvack.org,
+ linux-s390@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <DEB8C450-19B6-46A3-846D-4B38A9B44C91@linux.dev>
+References: <20261210115613.2684136-1-hca@linux.ibm.com>
+ <51dec564-71eb-46c9-991d-f207dca83630@linux.dev>
+ <1F395698-F5F1-4194-A4C9-5496C4845A2B@linux.dev>
+ <20261211193500.17564Bed-hca@linux.ibm.com>
+To: Heiko Carstens <hca@linux.ibm.com>,
+ "Luiz Capitulino (Red Hat)" <luiz.capitulino@linux.dev>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-On 6 December 2026 04:43:37 GMT, Avi Weiss <thnkslprpt@gmail.com> wrote:
->update_cpustat() keeps the low 16 bits of each quantized CPU time
->counter. Subtracting two u16 values promotes them to int, so a counter
->that wraps gives a negative delta.
->
->For the sample that spans the wraparound, the softlockup report can
->show 100% utilization instead of 58%, for example when the counter
->advances from 65500 to 100 over the default four-second sample period.
->
->Store the difference in a u16 to recover the modular delta before
->scaling it. Keep the percentage in an unsigned int until after applying
->the 100% cap.
->
->Fixes: d7037381d002 ("watchdog/softlockup: Low-overhead detection of interrupt storm")
->Cc: <stable@vger.kernel.org> # v6.18+
-
-could I be CCed in V2s I review?
-
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
 
 
->Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
->---
->v2:
->- add numerical example of the incorrect utilization reporting
->- add stable cc for v6.18+
->
->v1: https://lore.kernel.org/lkml/20261203065113.686608-1-thnkslprpt@gmail.com/
->
-> kernel/watchdog.c | 8 +++++---
-> 1 file changed, 5 insertions(+), 3 deletions(-)
->
->diff --git a/kernel/watchdog.c b/kernel/watchdog.c
->index 64da2e500144..b75564260562 100644
->--- a/kernel/watchdog.c
->+++ b/kernel/watchdog.c
->@@ -489,8 +489,8 @@ static u16 get_16bit_precision(u64 data_ns)
-> static void update_cpustat(void)
-> {
-> 	int i;
->-	u8 util;
->-	u16 old_stat, new_stat;
->+	unsigned int util;
->+	u16 old_stat, new_stat, delta;
-> 	struct kernel_cpustat kcpustat;
-> 	u64 *cpustat = kcpustat.cpustat;
-> 	u8 tail = __this_cpu_read(cpustat_tail);
->@@ -501,7 +501,9 @@ static void update_cpustat(void)
-> 	for (i = 0; i < NUM_STATS_PER_GROUP; i++) {
-> 		old_stat = __this_cpu_read(cpustat_old[i]);
-> 		new_stat = get_16bit_precision(cpustat[tracked_stats[i]]);
->-		util = DIV_ROUND_UP(100 * (new_stat - old_stat), sample_period_16);
->+		/* Take the delta modulo 2^16 before scaling it. */
->+		delta = new_stat - old_stat;
->+		util = DIV_ROUND_UP(100U * delta, sample_period_16);
-> 		/*
-> 		 * Since we use 16-bit precision, the raw data will undergo
-> 		 * integer division, which may sometimes result in data loss,
->
->base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
->
+> On Dec 12, 2026, at 03:35, Heiko Carstens <hca@linux.ibm.com> wrote:
+>=20
+> On Fri, Dec 11, 2026 at 01:39:32PM +0800, Muchun Song wrote:
+>>> On Dec 11, 2026, at 11:58, Luiz Capitulino (Red Hat) =
+<luiz.capitulino@linux.dev> wrote:
+>>>> Tested with 1M and 2G hugetlb pages, including boot-time cases, =
+using
+>>>> mm selftests. Everything seems to work as expected.
+>>>> /sys/kernel/debug/kernel_page_tables also shows the expected 4k =
+vmemmap
+>>>> mappings.
+>>>=20
+>>> I performed similar tests:
+>>>=20
+>>> - 1M run-time all mm selftests (HVO enabled & disabled)
+>>> - 2 GiB boot-time (Muchun's command-line) only ran hugetlb-mmap for =
+this
+>>=20
+>> Thanks for your testing.
+>>=20
+>>>=20
+>>> All passed now, with the exception that I'm getting this new WARNING
+>>> even when HVO is disabled. It doesn't happen on mm-new w/o this =
+series.
+>>=20
+>> The warning comes from patch 4 ("s390/vmemmap: Use the generic =
+vmemmap
+>> population").
+>=20
+> ...
+>=20
+>> It is unrelated to HVO, which is why it also shows up with HVO
+>> disabled.
+>>=20
+>> Minimal fix is to restore the check in vmemmap_populate():
+>>=20
+>> int __meminit vmemmap_populate(unsigned long start, unsigned long =
+end, int node,
+>>                               struct vmem_altmap *altmap)
+>> {
+>> +       /* The vmemmap area ends below the absolute lowcore. */
+>> +       if (WARN_ON_ONCE(end > __abs_lowcore))
+>> +               return -EINVAL;
+>> +
+>>=20
+>> This keeps populate and free in sync and restores the previous
+>> behavior (the out-of-range chunk is rejected at memremap time).
+>>=20
+>> Please note that this will still trigger a warning, now at memremap
+>> time instead of memunmap time.
+>=20
+> I believe this needs to be revisited when I'm back from vacation -
+> initially I though this would be just a trivial patch set, but.. :)
 
---- Thanks!
+Never mind, it's already a pre-existing issue.
+
+The diff below makes request_free_mem_region() and mhp_range_allowed()
+avoid or reject ranges above ident_map_size, so vmemmap_populate() and
+vmemmap_free() never see an out-of-range range.  It matches other
+architectures: riscv defines it as the vmemmap-covered range ("Needed
+to limit get_free_mem_region()"), and arm64/loongarch/x86 define it to
+their actual direct map limit.
+
+I haven't tested it, but I think this should fix the issue. I don't have
+an S390 machine to test on.
+
+diff --git a/arch/s390/include/asm/page.h b/arch/s390/include/asm/page.h
+index 56da819a79e6..b497d06351b1 100644
+--- a/arch/s390/include/asm/page.h
++++ b/arch/s390/include/asm/page.h
+@@ -203,6 +203,12 @@ extern struct vm_layout vm_layout;
+ #endif
+ #define ident_map_size         vm_layout.identity_size
+
++/*
++ * The identity mapping and the vmemmap only cover ident_map_size.  =
+This is
++ * the maximum physical address for which the kernel can create struct =
+pages.
++ */
++#define DIRECT_MAP_PHYSMEM_END (ident_map_size - 1)
++
+ static inline unsigned long kaslr_offset(void)
+ {
+        return __kaslr_offset;
+
+>=20
+> Thanks a lot to both of you for helping.
+> This is highly appreciated!
+
