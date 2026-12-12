@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797050140;
-	b=03DbZT3piMjHUn48UV7Fi7g2H5xMcED3TWrsb7AKZFgMRmByzuNNipPg+s0XIGl121Mh
-	 H7V3C3mnP4GxGMi/AFB1/HNLJnVm67goEVXZQLCsuEgijpPzASkdmlZ6yvQ/GTjHe1bVw
-	 Wc5/7tF2cPnqzFollj5qqFH2m59bRnXxXKjBJLqCBAvlgY9PjnBK1PNpHrfZmHEi19j9s
-	 E4ynmqVr+ZdBzqgfpRrhkmfzGwz0y/K6WfcC/XEsPAeKUD+CdUAvLyY7Bf4Mz3qZ+atZH
-	 TIIdrbfSIRYBjjG0n9A9LCCvvIPHGHISFntkVyCWzvyAppZ5FC+zrC+jqWadkmxy74w==
+	t=1797050143;
+	b=ZChg+BMWmCSZkupYwg8nXJvZL/DTngdoL7VWhOccdT6+pTSJOFAApbey3Dg3cWi9Vnwz
+	 FymhqbqnI2XEujN+DzzAVuv/f4blumBf6ZYUgbekFRa3pGKIcu9etDY1dXLC5zWqq91jK
+	 QHf8zmWvpzoeMXvzFlD0aX2Ar8ujM3C9dddiEvEHdaiONi5Ew0y/jpvlHQNxYIpSk+clE
+	 8OQV/nB6VIjOi5sel4hyasW1n1q3sgn5DzLnNXWeJ3rs5jBB3ncU2nmog6EWkNaqWbLUj
+	 8DRVascEXPBe8/c9PNAB8vfk2zU7l6KNyS39PNiM7C++MKs8If5MxH0nTPJgd2KClbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797050140;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797050143;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=L6+9sFNMCa/WkfqDeWKQkn7ip0RIbAzxBb4vF5cZlOA=;
-	b=3sdPK4YrhB6qV+U17d+Zr1nKq3mwFffEjeRXT1gNjxjgUUAPnuzqDNorYSeV9Zc8VlYI
-	 Di385vHmEft0/49r6ehxLbcoZwIaZR0TputfsnvcYeTBHiC2Gx8NaKqRlS8fgA4r/2lgO
-	 jOBYX/mH0c/SMjVyOgTvaYCRQjp1hTvVkuMmd7gx+QJyVmjykYI8FaIlmVMEdY1BI43UW
-	 2QEHUyhA+fglMxR/8te2Z+YpdHgi0+oZNr0VAG1OgTn8i0M6HiVea406rkKAuMFJpRCa/
-	 0BOfX29ozxGWeWFYd+5A7uINBMn6XnndDiO+r4ueXWslzQnpK7B+n5fCcduOMYQB4cg==
+	bh=Vcx7A3+q5Ffro12QT4EfCnLTyTyWjwgqrjVn5dPpXj0=;
+	b=I0VPywTUq7AOwNP++awU1s/YNr99G4vwmHd+ofceYNttf6+EOk46JLbkZxtNE/jWPb5J
+	 CZoiA2Mw2KVf1q9FlC1a/IWhlL4te/p6mdVNfFYWa/yt9usi67pUKgIMCz/qW05UZHv2X
+	 +WwnwhZJ+TD+/x1pcEdnCfuXLwOtg+aeUkqtCpGBYEKyrQDMgjtE0sQ2fsJAZ/fJqz+4Y
+	 vaBxu//2AdCb+UamodDwH1Zz9mQVpwKzBOndR/Ca9jzUJ+EkXiLe0OeZrhv8jSmWH+DZN
+	 WMzhtM1XV9dbfVnVPOBtgh6UDFxF/+BZMETV1lJn3aU6Uh+/6JDGAfiwVUEyQhQEzzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UsStgmmg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNTQrj8w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB87A606A681;
-	Sat, 12 Dec 2026 04:35:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0905606A6A9;
+	Sat, 12 Dec 2026 04:35:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UsStgmmg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0F4A1F00936;
-	Sat, 12 Dec 2026 04:35:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNTQrj8w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39D4C1F01562;
+	Sat, 12 Dec 2026 04:35:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797050140;
-	bh=L6+9sFNMCa/WkfqDeWKQkn7ip0RIbAzxBb4vF5cZlOA=;
+	s=k20260515; t=1797050142;
+	bh=Vcx7A3+q5Ffro12QT4EfCnLTyTyWjwgqrjVn5dPpXj0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=UsStgmmghGUfxXbCjftWYeXVE0Pinwuo3dK5k6SThmNEB8ThARSBDfdS0+Z1ZgvWp
-	 Zih5sj+z6SgmkIwK9JpGS9zvdLNmXCS8XGQ9GmdiMUEB0RLsonIUHRpkeu2xpDtQ3G
-	 8Pogsj031GTlKPLoFhBzQZW2czS8LibD52rmhJqWw5agqNie6/jHAt+/ELg7hFEk8u
-	 mO05ou1fexdyEUhGyLFojdYc7EhmJeRJDS8yaG3SgaPgwWNNkzMLasiYBp6Di4MjCK
-	 bKz4T9KKA4Ypd70Kk2Xzkz55QefYmi2RsxtFsI+0w3VrZdYMyFwEsfSJscoCEpn6x9
-	 5PmQV239iAukw==
-Subject: Re: [PATCH RESEND net-next v7 2/7] dt-bindings: net: ftgmac100: Add
- AST2700 compatible
+	b=XNTQrj8wdYVBkgt6+obmZoqraatwxkRczT5vkCSF1fuwK65wdp6pYCtRiW31ZtpGd
+	 Vy4kRuvFH0al8EMxgHnibw/qe4Dh4YNNiRVO16tEf2HzJyxK+v/OJBl2F56mX6IvYe
+	 hLbMGgMPe3swmYLumgtouQbQOpyzxUwt2PxLYH8ob83pRXTDCUThD2onqY3Dol9rrd
+	 vLXNc/jIIKJQYZzv2y9hh16D6RW17KicLUjFpHbj2NdU00XhOn1T1KMBthsoz3gadA
+	 qnlH5SuT4xjJi0RZmaUyDJDAE2D/YSiRVGOdmUhyd1roCcaIv2bROXZBqau2L9afWh
+	 SvbN20xHSI6oQ==
+Subject: Re: [PATCH RESEND net-next v7 3/7] net: ftgmac100: Add AST2700
+ compatible support
 From: netdev-bot+sashiko@kernel.org
 To: jacky_chou@aspeedtech.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, kuba@kernel.org,
@@ -49,10 +49,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, kuba@kernel.org,
  ratbert@faraday-tech.com, edumazet@kernel.org, hkallweit1@gmail.com,
  linux@armlinux.org.uk, netdev@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, conor.dooley@microchip.com
-Date: Sat, 12 Dec 2026 04:35:39 +0000
-Message-ID: <179705013918.3148.3048959113520201609@kernel.org>
-In-Reply-To: <20261208-support_ast2700-v7-2-02c08cf464e5@aspeedtech.com>
-References: <20261208-support_ast2700-v7-2-02c08cf464e5@aspeedtech.com>
+Date: Sat, 12 Dec 2026 04:35:40 +0000
+Message-ID: <179705014076.3148.5472713914929225327@kernel.org>
+In-Reply-To: <20261208-support_ast2700-v7-3-02c08cf464e5@aspeedtech.com>
+References: <20261208-support_ast2700-v7-3-02c08cf464e5@aspeedtech.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -66,10 +66,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 3
+Critical: 0 · High: 0 (1) · Medium: 3 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,227 +77,205 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] `properties: compatible` in faraday,ftgmac100.yaml is now a
-  flat `enum`.
-- [Medium] dt-bindings: net: ftgmac100: missing required clocks breaks
-  faraday,ftgmac100
-- [Low] The commit message's account of driver enforcement is still wrong
-  once the whole series is applied.
-- [Low] Concern: the binding documents aspeed,ast2700-mac, but
-  ftgmac100.c has no match entry, so AST2700 nodes cannot bind.
-- [Low] The AST2700 conditional (faraday,ftgmac100.yaml line 96) uses
-  `oneOf` over `required: [phy-mode]` and `required: [use-ncsi]`.
+- [Medium] This patch adds FTGMAC100_AST2700 only to the is_aspeed
+  conditional in ftgmac100_probe().
+- [Medium] An AST2700 node that passes schema validation can probe with
+  no PHY attached, and ndo_open then dereferences a NULL netdev->phydev.
+- [Medium] AST2700 gets the AST2600 probe/open flow, which assumes
+  enabling the MAC clock also releases the MAC reset.
+- [Low] The comment on the rclk field in struct ftgmac100 (line 117)
+  still says '/* AST2500/AST2600 RMII ref clock gate */'.
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but this patch
+  exposes AST2700 NC-SI users to it.
 
 --
 
-dt-bindings: net: ftgmac100: Add AST2700 compatible
+net: ftgmac100: Add AST2700 compatible support
 
-This adds aspeed,ast2700-mac to the faraday,ftgmac100 binding. It allows
-the reset line and the one-or-two-clock layout for AST2700. It also
-requires exactly one of phy-mode or use-ncsi on AST2700 nodes.
+This patch adds an FTGMAC100_AST2700 mac_id and match data, so that
+aspeed,ast2700-mac device tree nodes bind to the ftgmac100 driver.
+AST2700 joins the is_aspeed group in ftgmac100_probe(). That gives it the
+BIT(30) ring-end masks and the Aspeed clock and reset handling.
 
-> Require exactly one of "phy-mode" or "use-ncsi" in the device tree
-> when the AST2700 compatible is used. The driver only enforces
-> "phy-mode" when NC-SI is not in use: ftgmac100_probe_dt() takes the
-> NC-SI path before ftgmac100_mii_probe(), where the AST2700 phy-mode
-> check lives, is ever reached.
+> diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
+> index 6d2fe5c2f3903..67b1fa464a421 100644
+> --- a/drivers/net/ethernet/faraday/ftgmac100.c
+> +++ b/drivers/net/ethernet/faraday/ftgmac100.c
 
-[Severity: Low]
-Is this description of where the driver enforces phy-mode accurate?
+[ ... ]
 
-The AST2700 phy-mode check in ftgmac100_mii_probe() only arrives later in
-the series, in "net: ftgmac100: Require phy-mode for AST2700". Even with
-that patch applied, the check doesn't look reachable on AST2700.
+> @@ -2017,7 +2018,8 @@ static int ftgmac100_probe(struct platform_device *pdev)
+>  
+>  	if (priv->mac_id == FTGMAC100_AST2400 ||
+>  	    priv->mac_id == FTGMAC100_AST2500 ||
+> -	    priv->mac_id == FTGMAC100_AST2600) {
+> +	    priv->mac_id == FTGMAC100_AST2600 ||
+> +	    priv->mac_id == FTGMAC100_AST2700) {
+>  		priv->rxdes0_edorr_mask = BIT(30);
+>  		priv->txdes0_edotr_mask = BIT(30);
+>  		priv->is_aspeed = true;
 
-ftgmac100_probe() only sets up the MDIO bus for the older MACs:
+[Severity: Medium]
+This is the only mac_id check in ftgmac100_probe() that is extended to
+AST2700. Two AST2600 erratum workarounds later in the same function still
+match only FTGMAC100_AST2600:
 
 drivers/net/ethernet/faraday/ftgmac100.c:ftgmac100_probe() {
     ...
-	if (priv->mac_id == FTGMAC100_FARADAY ||
-	    priv->mac_id == FTGMAC100_AST2400 ||
-	    priv->mac_id == FTGMAC100_AST2500) {
-		err = ftgmac100_setup_mdio(netdev);
+	/* Disable ast2600 problematic HW arbitration */
+	if (priv->mac_id == FTGMAC100_AST2600)
+		iowrite32(FTGMAC100_TM_DEFAULT,
+			  priv->base + FTGMAC100_OFFSET_TM);
+    ...
+	/* AST2600 tx checksum with NCSI is broken */
+	if (priv->use_ncsi && priv->mac_id == FTGMAC100_AST2600)
+		netdev->hw_features &= ~NETIF_F_HW_CSUM;
     ...
 }
 
-So priv->mii_bus stays NULL on AST2700, and ftgmac100_mii_probe() returns
-before it reaches the AST2700 test:
+Elsewhere AST2700 follows the AST2600 path: a separate MDIO controller,
+a reset line, the RCLK gate and the BIT(30) ring-end masks.
 
-drivers/net/ethernet/faraday/ftgmac100.c:ftgmac100_mii_probe() {
-    ...
-	if (!priv->mii_bus) {
-		dev_err(priv->dev, "No MDIO bus available\n");
-		return -ENODEV;
+Does the AST2700 MAC have the same TX arbitration logic and NC-SI TX
+checksum defect as the AST2600? If so, it runs without either fix. That
+could cause TX hangs and bad TX checksums on NC-SI links.
+
+If the workarounds aren't needed, could the commit message or a comment
+say why? Both checks are unchanged at the end of the series.
+
+[Severity: Medium]
+Setting is_aspeed for AST2700 also sends it through this check in
+ftgmac100_reset_and_config_mac():
+
+	/* Aspeed RMII needs SCU reset to clear status */
+	if (priv->is_aspeed && priv->netdev->phydev->interface == PHY_INTERFACE_MODE_RMII) {
+
+Can netdev->phydev be NULL here for an AST2700 node?
+
+Take a node that has phy-mode and an mdio child, but no phy-handle,
+fixed-link or use-ncsi. For aspeed,ast2700-mac, the binding added in this
+series only requires one of phy-mode or use-ncsi, and it allows an mdio
+child. So the schema accepts this node.
+
+AST2700 never calls ftgmac100_setup_mdio(), so priv->mii_bus stays NULL.
+ftgmac100_probe_dt() skips the phy-handle/fixed-link branch and reaches
+this code:
+
+	if (!ftgmac100_has_child_node(np, "mdio")) {
+		...
+		err = ftgmac100_mii_probe(netdev);
+		...
 	}
-    ...
-		if (priv->mac_id == FTGMAC100_AST2700) {
-			dev_err(priv->dev, "phy-mode is required for this SoC\n");
-			return -EINVAL;
-    ...
-}
 
-The only phy-mode enforcement that actually runs for AST2700 seems to be
-the generic of_get_phy_mode() call inside of_phy_get_and_connect(), on the
-phy-handle/fixed-link path.
+	return 0;
 
-Should the commit message point to that path instead? Alternatively,
-should the driver check move to a place where it can run?
+Because the mdio child exists, it returns 0 with no PHY connected, and
+register_netdev() succeeds. Bringing the interface up then runs:
 
-> diff --git a/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml b/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
-> index 9d352e3686aaf..95f4993939cf6 100644
-> --- a/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
-> +++ b/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
-> @@ -16,6 +16,7 @@ properties:
->        - aspeed,ast2400-mac
->        - aspeed,ast2500-mac
->        - aspeed,ast2600-mac
-> +      - aspeed,ast2700-mac
+ftgmac100_open()
+  ftgmac100_reset_and_config_mac()
+    priv->netdev->phydev->interface   <-- phydev == NULL
+
+The other Aspeed variants have had this dereference since commit
+af350ee72e9dda. This patch makes AST2700 reach it too.
+
+A later patch in the series, "net: ftgmac100: Enable AST2700 RMII
+support", adds a second unconditional phydev->interface dereference in
+ftgmac100_start_hw(). Its commit message says:
+
+  ftgmac100_probe_dt() always attaches a phy_device before
+  register_netdev() can succeed
+
+Doesn't the mdio child branch above contradict that?
 
 [Severity: Medium]
-Does this flat enum still accept the existing in-tree Aspeed MAC nodes?
+Does AST2700 depend on the clock driver to bring the MAC out of reset, as
+AST2600 does?
 
-dt-schema treats a bare enum under compatible as a single-item array, so
-it allows only one string. Every in-tree Aspeed MAC node uses the
-two-string fallback form:
+On AST2600, the MAC gates in drivers/clk/aspeed/clk-ast2600.c have reset
+indexes. Enabling the gate asserts reset, enables the clock and releases
+reset, so devm_clk_get_enabled() in ftgmac100_setup_clk() releases the
+MAC reset as a side effect.
 
-arch/arm/boot/dts/aspeed/aspeed-g6.dtsi:
-	compatible = "aspeed,ast2600-mac", "faraday,ftgmac100";
+On AST2700, drivers/clk/aspeed/clk-ast2700.c registers the MAC gates
+without a reset:
 
-aspeed-g4.dtsi (mac0/mac1), aspeed-g5.dtsi (mac0/mac1) and
-aspeed-g6.dtsi (mac0-mac3) all use this form. Every AST2400/2500/2600
-board includes one of these files.
+	GATE_CLK(SCU1_CLK_GATE_MAC0CLK, CLK_GATE_ASPEED, "mac0clk-gate", -1,
+		 SCU1_CLK_STOP, 8, 0),
 
-Won't dtbs_check now report all of these nodes as too long?
+ast2700_clk_enable() only clears the clock-stop bit. The MAC resets are
+separate signals (SCU1_RESET_MAC0/1 in drivers/reset/reset-aspeed.c).
 
-The flat enum came from the preceding patch, "dt-bindings: net:
-ftgmac100: Make Aspeed compatibles standalone". This patch extends it and
-describes the result as "consistent with the other Aspeed compatibles".
-The series doesn't touch arch/, so nothing updates these nodes.
+ftgmac100 toggles reset in one place only, ftgmac100_reset_and_config_mac(),
+and only for PHY_INTERFACE_MODE_RMII. For RGMII ports, or non-RMII
+fixed-link ports, nothing in Linux deasserts the AST2700 MAC reset. Those
+ports work only if the boot firmware has already released it.
 
-Could the dtsi files be updated? Another option is to keep the two-string
-form (the SoC-specific string followed by faraday,ftgmac100) valid next to
-the standalone form.
+If the firmware leaves the MAC in reset, would the SW_RST poll in
+ftgmac100_reset_mac() fail with "Hardware reset failed" and make open
+return -EIO?
+
+The series binding allows resets for AST2700 but doesn't require it. If
+the property is left out, devm_reset_control_get_optional_exclusive()
+returns NULL, and even the RMII toggle does nothing. Nothing later in the
+series changes the reset handling.
 
 [Severity: Low]
-At this commit, ftgmac100_of_match[] in ftgmac100.c has no
-aspeed,ast2700-mac entry, so AST2700 nodes wouldn't bind yet.
+This isn't a bug, but the comment on the rclk field in struct ftgmac100 is
+now stale:
 
-The next patch, "net: ftgmac100: Add AST2700 compatible support", adds
-FTGMAC100_AST2700, ftgmac100_match_data_ast2700 and the matching
-ftgmac100_of_match[] entry. It also sets is_aspeed for AST2700.
+	/* AST2500/AST2600 RMII ref clock gate */
+	struct clk *rclk;
 
-This looks like the normal binding-before-driver order. Are the driver
-changes expected to be merged together with this patch?
-
->  
->    reg:
->      maxItems: 1
+With is_aspeed set for AST2700, ftgmac100_setup_clk() also requests the
+optional RCLK clock for it. The series binding describes this clock as
+"RMII RCLK gate for AST2500/2600/2700". The comment is unchanged at the
+end of the series.
 
 [ ... ]
 
-> @@ -79,12 +80,24 @@ allOf:
->            contains:
->              enum:
->                - aspeed,ast2600-mac
-> +              - aspeed,ast2700-mac
->      then:
->        properties:
->          resets: true
->      else:
->        properties:
->          resets: false
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: aspeed,ast2700-mac
-> +    then:
-> +      oneOf:
-> +        - required:
-> +            - phy-mode
-> +        - required:
-> +            - use-ncsi
+> @@ -2142,6 +2148,8 @@ static const struct of_device_id ftgmac100_of_match[] = {
+>  	  .data = &ftgmac100_match_data_ast2500 },
+>  	{ .compatible = "aspeed,ast2600-mac",
+>  	  .data = &ftgmac100_match_data_ast2600 },
+> +	{ .compatible = "aspeed,ast2700-mac",
+> +	  .data = &ftgmac100_match_data_ast2700 },
+>  	{ .compatible = "faraday,ftgmac100",
+>  	  .data = &ftgmac100_match_data_faraday },
+>  	{ }
 
-[Severity: Low]
-Doesn't oneOf make phy-mode and use-ncsi mutually exclusive here?
+[Severity: High]
+This isn't a bug introduced by this patch, but AST2700 NC-SI users can now
+bind to this driver and hit it. ftgmac100_remove() does:
 
-oneOf fails when both subschemas match, so a node like this would be
-rejected:
+	if (priv->ndev)
+		ncsi_unregister_dev(priv->ndev);
+	unregister_netdev(netdev);
 
-	phy-mode = "rmii";
-	use-ncsi;
+ncsi_unregister_dev() ends with kfree(ndp), and priv->ndev is never
+cleared. If the NC-SI interface is still up at unbind or rmmod,
+unregister_netdev() closes it and calls ndo_stop:
 
-The driver accepts this combination. ftgmac100_probe_dt() checks use-ncsi
-first:
+ftgmac100_remove()
+  ncsi_unregister_dev()          <-- kfree(ndp)
+  unregister_netdev()
+    ftgmac100_stop()
+      ncsi_stop_dev(priv->ndev)
+        ncsi_report_link(ndp, true)
 
-drivers/net/ethernet/faraday/ftgmac100.c:ftgmac100_probe_dt() {
-    ...
-	if (of_get_property(np, "use-ncsi", NULL))
-		return ftgmac100_probe_ncsi(netdev, priv, pdev);
-    ...
-}
+priv->use_ncsi is still true, so ftgmac100_stop() calls ncsi_stop_dev()
+on the freed ndp. ncsi_stop_dev() walks NCSI_FOR_EACH_PACKAGE() over that
+memory. ncsi_report_link() then writes nd->state and nd->link_up and calls
+nd->handler() through the freed structure.
 
-ftgmac100_probe_ncsi() then connects the fixed PHY with
-PHY_INTERFACE_MODE_RMII and never reads phy-mode.
+Is this a use-after-free? Would calling unregister_netdev() before
+ncsi_unregister_dev() avoid it, since ndo_stop would then run while ndp is
+still allocated?
 
-Several in-tree Aspeed boards already set both properties. Examples are
-aspeed-bmc-asus-x4tf.dts (mac2/mac3), aspeed-bmc-nvidia-gb200nvl-bmc.dts,
-aspeed-bmc-quanta-s6q.dts and aspeed-bmc-inventec-starscream.dts.
-
-The rationale in the commit message only calls for at least one of the
-two. Would anyOf fit better? An if on use-ncsi with phy-mode required in
-the else branch would also work.
-
-[ ... ]
-
-> @@ -124,6 +138,7 @@ allOf:
->                  - aspeed,ast2400-mac
->                  - aspeed,ast2500-mac
->                  - aspeed,ast2600-mac
-> +                - aspeed,ast2700-mac
->      then:
->        properties:
->          clocks: false
->
-
-[Severity: Medium]
-Can a plain faraday,ftgmac100 node still pass validation with the
-clock rules as they stand after this series?
-
-This block sets clocks: false and clock-names: false for any compatible
-that isn't one of the Aspeed strings, so a faraday,ftgmac100 node has
-to omit both properties. The allOf entry right after it, added in
-"dt-bindings: net: ftgmac100: Make Aspeed compatibles standalone",
-looks like this:
-
-	- if:
-	    properties:
-	      clocks:
-	        minItems: 2
-	  then:
-	    required:
-	      - clock-names
-
-The if clause has no required: [clocks]. In JSON Schema, properties
-only checks keys that are present. When clocks is absent, the if
-therefore matches vacuously and the then branch requires clock-names.
-That contradicts clock-names: false above. As a result every
-faraday,ftgmac100 node fails dtbs_check, whatever it contains.
-
-There's a second gap in the same rule. When clocks does have two
-entries on AST2500/2600/2700, the then branch only requires clock-names
-to exist. Both the top-level clock-names and the AST2500/2600/2700
-branch allow minItems: 1, so a node with two clocks and only one
-clock-names entry passes. ftgmac100_setup_clk() looks up the RMII
-gate by the name "RCLK". On such a node the second clock would
-silently never be found and enabled.
-
-This patch extends the exclusion list right above that rule, so
-AST2700 nodes are affected by it too.
-
-Could the if clause gain required: [clocks], and could the then branch
-require two clock-names entries? Alternatively, should the check move
-inside the AST2500/2600/2700 then branch?
+This ordering dates from commit 3d5179458d22dc and is unchanged at the end
+of the series.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208-support_ast2700-v7-0-02c08cf464e5%40aspeedtech.com
