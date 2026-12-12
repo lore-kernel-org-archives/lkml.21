@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.189
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797055844;
-	b=rCK1qcFpRgJM8PZvsRa2YSI/DtWV6rfIqVpXpWeXaTqbZwWR7/MvZO8iYmYDMNaTuzgg
-	 dL/iw+swVM+P7vwHl1Fx5uG0xRfHHZFkdscG/K6I24C3C57A1CjUB0frsfF6ugkRzXywY
-	 bMVG5u6KdOcAVymTUAivSJttul9Cu32LcNPw/erPYLpOkcOqFQ5WNH2mP2PvRk4L+P2yn
-	 QVhCnH10i9hTpBXqsbd0J7eRlNObNBLZsR1yj2Fdv6k1GXFkH6R1Y//Jz0+2oxtdtLTLD
-	 +/Dw8KzZKii5RoNKojwBhZRM8jQt6XmaLiC7fs7NWclHVbvRy23C+2jS9AKvhM0ICZQ==
+	t=1797055927;
+	b=ZUNiJrBYx5vVhduhApv8X1mwDnV8/oLCPo6KgUwZwhKacgLX/HWVZUS1cW09mVhl2Bz3
+	 OqOGfQ06xGqivyUcvrONVWbXMcJhK9nIbBUjdJw++taDhEfMd7eoXEFt93AqiX1oKp1c8
+	 0EeYhhuBLKovrdhmAxo3CquFJFxbxWKSSYv1fmMFDX3cX4Uuc/TedBzKg46gEWh1lXagS
+	 QFxSmbzVazjtBdhS5XdKpAmUUaqxaAwKF8VlkOQLtXuHT9ZJ1lQXoQGKRU8z++DYnUK0/
+	 Mrl33Vvzxu6z0EY+1W7jC4mKdGE/M6T7h+BttITo7u8QC9icxp5YsbfrqB/XP6ZW5KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797055844;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=WSbKwPWm2JigJERgEhDnf9dYpxh5SwixMTmo7UYVrtA=;
-	b=gLiGOwo3ojyApHTi+kDg0qVpb+JjlFiJN+9l1iJAeFO9EHulZzSp7AK2S9VLAVHNspli
-	 aJNmKsJiTpKFFDJCUJTjKmc9BCGi8uNV0dyde1bYwhjRQsJGA/9z33ZwRdLv9W2/OinCC
-	 SaOtpVOGg/BmOdaTkgM8IF/gIrN+Fy7ZL6BmwZFSQpyKQWJr9TnQdsbu8vzHDR7in0mxH
-	 1rTlaVg4NcwrpOGVUSX7JiSbz1b7Kovdwo1QUENb3OBlrjoH+OgJ7U2XCJ09GYLHCWW8T
-	 xI9+YC4LRa5v4JrwRIS8qsJsAwZBhiINqfojvJCezNrhVAuC0TXdy/BfRhnOL3Gsr4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797055927;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=QLPLGldPNKNq4pbBTZ9oq24Mwr13wYgDdJl12hmFqJQ=;
+	b=GEtCJfeltodLcsXGXrUHCNsPDqEkse0eZAdDW7hOcuTm2ATseG6GOK/GfC8TnVrZd2PN
+	 u9I81E19mMdQ3HEK/agFW5TLZke0oXRBnGDk8hQH0ZGsUGQFGaSqYaRNwqJ1Doh28v7WP
+	 ieqx1UmxnX/nzF4NrJb37P0a5O4gU83dEGLyjuK44lXyc5RjNUoHJevxwwEYDS5pi2Cxe
+	 4tpZhDGk3Az49A7B+G0A3ii24DQ6unvmgc4W4BKt+Nm8Gufr7cZAsuQHQ3jWqrfMkaQAm
+	 SV9qW2Wom4/KdUBjA+zATWseHB3G2UqqR39/xTBqn8SoTP0pXcKBNymEJNDv+ONuOnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="a/wnIMqg";
-	arc=none smtp.remote-ip=91.218.175.189
-Received: from mta0.migadu.com (out-189.mta0.migadu.com [91.218.175.189])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WNSzLulA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBE2B606A325
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 06:10:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBE2B606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4494C606A31A;
+	Sat, 12 Dec 2026 06:12:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=a/wnIMqg
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=9fvqR3xqC1aZHtQIyuKE8luNCAQPWPO2RdLzTY407pw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797055841; v=1; x=1797660641;
- b=a/wnIMqgqJpNoFZ1engHLQHPIVzo8Ja4AQvZZgTSl+tM6MRRBedVV620bhX1NNVzD8AtqBrg
- eaBT+BicnFkKJ1zM0oxO3mWtuoCGo3CtKUYDquXDcaqT//KYC8NwpdfP2BI3uJzfTA60e9clyPF
- ELn++2glN/Wz1hUUvxcrjHl8=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9607f9e3479d37ca;
-	Sat, 12 Dec 2026 06:10:40 +0000
-X-Mizu-Trace-ID: 9607f9e3479d37ca
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=utf-8
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WNSzLulA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 674371F01562;
+	Sat, 12 Dec 2026 06:12:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797055926;
+	bh=QLPLGldPNKNq4pbBTZ9oq24Mwr13wYgDdJl12hmFqJQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WNSzLulAhA7mFYmW+kwYnd32KUWjpNDd0c8mZqfNqLzmSf19peuj/xXX63c+JwHtd
+	 6Etc8Gy0sYpT5J8VfLoxI3kuen0gllsE4GmDiSxWsHp8m6Bh7CdWKLO9hzNMIdJdPs
+	 lALZS4kqUreN31tDXWfhM81npOTuDgOLWOq6pNaDc07LO50H3Xi2a6lNgCwbO91Con
+	 /OHoYOf3eoiQn0jCIT7pazzx/QfroiMaW8UDNLmgRkguXnYn+TKsI0xO3AKi1Yf0r1
+	 LYmSzHMHTrQSlpKxBfuR8xO7GlTv9Al4k1dlyHhEv//cbnMcRul+ZiEyZlk5qlnJVA
+	 fnfTMIVtF8Dng==
+Message-ID: <sashiko-outbox-265114@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mmc: meson-mx-sdio: Use raw locking for IRQ context
+Reply-To: sashiko-reviews@lists.linux.dev
+To: ShanShanZhang <shanshanzhang711@gmail.com>, linux-amlogic@lists.infradead.org
+Cc: linux-rt-devel@lists.linux.dev, neil.armstrong@linaro.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261212055706.33695-1-shanshanzhang711@gmail.com>
+References: <20261212055706.33695-1-shanshanzhang711@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,165 +58,54 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v3 7/7] kmsan: fix metadata loss during HugeTLB struct
- page reinitialization
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <CAG_fn=Waaf+z=CRWn_PRMtFEWzLBLX74qCq=ZXeCYsXPgP=g9w@mail.gmail.com>
-Date: Sat, 12 Dec 2026 14:10:15 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Muchun Song <songmuchun@bytedance.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Marco Elver <elver@google.com>,
- Dmitry Vyukov <dvyukov@google.com>,
- Chris Down <chris@chrisdown.name>,
- David Hildenbrand <david@kernel.org>,
- "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>,
- Johannes Weiner <hannes@cmpxchg.org>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Zi Yan <ziy@nvidia.com>,
- Joerg Roedel <joerg.roedel@amd.com>,
- Lu Baolu <baolu.lu@linux.intel.com>,
- Pranjal Shrivastava <praan@google.com>,
- Ketan <ketan.kishore@oss.qualcomm.com>,
- Mostafa Saleh <smostafa@google.com>,
- Sang-Heon Jeon <ekffu200098@gmail.com>,
- Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Sashiko <sashiko-bot@kernel.org>,
- kasan-dev@googlegroups.com,
- workflows@vger.kernel.org,
- linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- linux-mm@kvack.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <1B4AA1B9-058F-4BA2-AF81-4616F36673BA@linux.dev>
-References: <20261119065812.89959-1-songmuchun@bytedance.com>
- <20261119065812.89959-8-songmuchun@bytedance.com>
- <CAG_fn=Waaf+z=CRWn_PRMtFEWzLBLX74qCq=ZXeCYsXPgP=g9w@mail.gmail.com>
-To: Alexander Potapenko <glider@google.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Date: Sat, 12 Dec 2026 06:12:05 +0000
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mmc: meson-mx-sdio: missing Fixes trailer for commit
+  ed80a13bb4c4
+--
 
+commit 9ae686ef4b5a920a1d9271f893d981d1783e3d23
+Author: ShanShanZhang <shanshanzhang711@gmail.com>
 
-> On Dec 11, 2026, at 23:07, Alexander Potapenko <glider@google.com> =
-wrote:
->=20
-> On Thu, Nov 19, 2026 at 8:01=E2=80=AFAM Muchun Song =
-<songmuchun@bytedance.com> wrote:
->>=20
->> KMSAN stores each page's shadow and origin pointers in struct page.
->> Boot-time gigantic HugeTLB pages are reinitialized after
->> kmsan_init_shadow() installs these pointers, dropping the mappings =
-and
->> leaving the allocated metadata pages unreachable.
->>=20
->> Move the pointers to page_ext, whose boot-time storage is available
->> before kmsan_init_shadow() and survives struct page reinitialization.
->> Use the inline unchecked lookup under notrace preemption so metadata
->> lookup cannot recurse through instrumented hooks.
->>=20
->> This shrinks struct page from 80 to 64 bytes on x86-64 KMSAN builds,
->> making its size a power of two and allowing HugeTLB Vmemmap =
-Optimization
->> with KMSAN.
->=20
-> I haven't managed to reproduce it yet, but enabling HVO might break =
-KMSAN.
-> KMSAN assumes that every block returned by alloc_pages(order) has
-> contiguous shadow and origin: kmsan_alloc_page() only looks up
-> metadata for the first page and memsets PAGE_SIZE << order bytes from
-> there.
->=20
-> HVO frees memblock-allocated boot vmemmap pages into the buddy
-> allocator via free_reserved_page(). Their metadata comes from
-> kmsan_init_alloc_meta_for_range() and is separate from the metadata of
-> neighboring free memory, so if those pages merge across a
-> memblock-reserved/free boundary into a higher-order block, a
-> subsequent high-order allocation can overwrite unrelated memory past
-> the end of shadow/origin.
->=20
-> Can you please keep HVO disabled under CONFIG_KMSAN (e.g.
-> !IS_ENABLED(CONFIG_KMSAN) in vmemmap-optimization.h or "depends on
-> !KMSAN" in Kconfig), and drop the HVO sentence from the changelog and
+> mmc: meson-mx-sdio: Use raw locking for IRQ context
+>
+> meson_mx_mmc_irq() is the primary handler of a threaded IRQ, so it runs
+> in hardirq context.  It reads the IRQ status and command state, reads
+> the command response if a command has completed, and acks the pending
+> interrupts through the MMIO regmap.
+>
+> On PREEMPT_RT the default regmap spinlock_t is sleeping, so those
+> register accesses can sleep in hardirq context.  Set .use_raw_spinlock
+> in the regmap config; the MMIO bus uses fast I/O, which makes regmap
+> select the raw_spinlock implementation.  The critical sections only
+> perform short register accesses.
+>
+> host->irq_lock serializes the command register sequences between
+> meson_mx_mmc_start_cmd(), meson_mx_mmc_irq() and the timeout callback.
+> Since the hardirq path also takes it, convert the lock to a
+> raw_spinlock_t and use the raw lock variants.  Behavior on non-RT
+> builds is unchanged.
+>
+> Fixes: 59472e8c2943 ("mmc: meson-mx-sdio: Switch to regmap for register a=
+ccess")
+> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
 
-I'll go with the latter to fix this issue. Thanks for the review.
+[Severity: Low]
+In addition to the regmap locking introduced in 59472e8c2943 ("mmc:
+meson-mx-sdio: Switch to regmap for register access"), this commit also
+converts host->irq_lock to raw_spinlock_t to fix taking a sleeping
+spinlock in hardirq context on PREEMPT_RT.
 
-> cover letter? Making KMSAN and HVO play together can be done as a
-> separate series.
->=20
->>=20
->> Fixes: fde1c4ecf916 ("mm: hugetlb: skip initialization of gigantic =
-tail struct pages if freed by HVO")
->=20
-> Will this work if other patches in the series do not have the Fixes: =
-tag?
+Without a Fixes tag for the original driver commit, stable trees
+predating the regmap conversion will not be flagged for the
+host->irq_lock fix.  Should this also include:
 
-I just want to point out that this patch does fix the issue, but it does =
-depend
-on a few earlier patches. I don't think this is a serious issue. Since =
-KMSAN is a
-debug tool, I didn't add CC stable, and it probably won't be backported =
-on the MM
-side.
+  Fixes: ed80a13bb4c4 ("mmc: meson-mx-sdio: Add a driver for the Amlogic Me=
+son8 and Meson8b SoCs")
 
->=20
->=20
->> diff --git a/Documentation/dev-tools/kmsan.rst =
-b/Documentation/dev-tools/kmsan.rst
->> index 0dc668b183f6..5330d21d141d 100644
->> --- a/Documentation/dev-tools/kmsan.rst
->> +++ b/Documentation/dev-tools/kmsan.rst
->> @@ -376,13 +376,11 @@ Metadata allocation
->>=20
->> There are several places in the kernel for which the metadata is =
-stored.
->>=20
->> -1. Each ``struct page`` instance contains two pointers to its shadow =
-and
->> -origin pages::
->> +1. Each page frame has a corresponding ``struct page_metadata`` =
-entry containing
->> +two pointers to its shadow and origin pages::
->=20
-> Please mention somewhere that page_metadata is stored in page_ext.
-
-OK.
-
->=20
->=20
->>        unsigned long *_pp =3D (void *)page;
->>=20
->> -        /* Check that struct page is either 56, 64, 72, 80, 88 or 96 =
-bytes */
->> +       /* Check that struct page is either 56, 64, 72 or 80 bytes */
->=20
-> Nit: Should this go to the patch description?
-
-Although I'd love to, Andrew just told me that this series has already =
-entered the
-stable branch. Therefore, I won't respin this series; I'll send out a =
-separate cleanup
-series instead. If we do that, we won't be able to update the commit =
-message anymore.
-
->=20
->=20
->> +struct page_ext_operations kmsan_ops =3D {
->> +       .size   =3D sizeof(struct page_metadata),
->> +       .need   =3D need_page_metadata,
->> +};
->=20
-> Nit: perhaps name it page_kmsan_ops to match other page_ext clients?
-
-Make sense.
-
-Thanks,
-Muchun
-
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212055706.3369=
+5-1-shanshanzhang711@gmail.com?part=3D1
