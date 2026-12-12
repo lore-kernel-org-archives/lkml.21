@@ -1,92 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797086379;
-	b=c1n1dUE8XVsxvSjCgkAklfnXimz/+Y5R+41nYq02LlNX32/tf2H8hxqPl8i3canbT+Wm
-	 frjmjnOJRrXWv5eMvjBdlLvP5EboaLYXBfXryMaJaoGQzRcvF2MWn3PLtD/vqNcnEKOkI
-	 6flmmxtFQe2da84Ll89SHlKJSG4i72kn60GKgX6HvCqMvVZxkxFA39cbcS0wXPJ8kSqCk
-	 CsLOwNFCVm5bZDohhNFLtZkR9+1ylsoBLJn0P1cz9NgGoJuTTYLns7WggrSRZnNp+Sz55
-	 QOPeeJhwLL12W+eEDKwMey6LWPEBW7Q8039yH2H+ojVsFRseQciNNw58SMSYyY1faHg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797086379;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=IF7/6eRttocxWeVslAYXJPZTlc9shScApALzz1ZedHo=;
-	b=RpaFeydZcksVC2OMeBYIcF0txhpdkszw9D5E/akWk70mtC6XPSI6oNSDD8+/s5+eokr2
-	 3qeLvQBfI5OJdTDU6XadcewQeeeS3LZ4v9GSvTWEOkfrq6NxZh/CMSrZaG1rYgJDujCgR
-	 YwFPMDq/OYP2EyMlcZ9vGESYfVSrawoiqNi5k7E++0TZe6v1tWg8cH2DcxA1REQKX68Kf
-	 zutomXNDdHj916BxYjJOCo+7a4sAlK1EmlqhP+cmGoMfTlSlqB0taej1dVp+TrVeNbN+/
-	 FsXQY3RpbSMiU7PIG/J30nbAPzwpUQFOPs4bRJUfB2CGScCptqZ0G8x0pflJovZ7gaA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dnWFSGBh;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797086479;
+	b=aSTbEB92W09w6dxq10qlsQSnCgBcnoqpvHUdnP0bQRIZzwGj+W1dbyn5XOnGAcqpvqvr
+	 mdJY2ypDe0pwxEcnGimE4nOKiIHTJwRXMJWHCzsJV6CQglh0plShquyIJ2K54qk/3wZnJ
+	 RB0/7e6er0G4dg6lWuWI+zmlQLZz5KQtPdeVzUaj8FwrlBoIaoVIYwzHlrTdUkC8T/mg0
+	 I4005wnSS1PtBATuhv5mU9YjrvWrBhzNvhNFfR4lt+xNV8MBNKB3E0Jh6WUkS3aLF8LyE
+	 /rt29kQdOrgB0vBWeKhMu47C2tMwBsxKhDhvWMZ5BoOuIAdEvWGDy30qUyY8OxI4ihg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797086479;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=K6jETNzGh81Hr+34+Sf/JinOyNVWDQFbx1z9dsLtpuA=;
+	b=bVzcNJ2x98iotMk23JpXBq56T2KCO1vzkDw5I4RTo97V/P2EwbSoM89hD7Wh7PasJx9V
+	 2wIlPhLrJs55EVzqfFsU+0j/9nTzcP/0aZIjIaE6F4bFfziLm3k9f5BbOwkyYTIzR3dDt
+	 nFpGBzgAqfiAIcH5xwnZ2KVLzuzxSpSp0q3gsQVsK5Q1818fGPOWWbEmsj7AKu/nRWtR3
+	 JgbWVmG248p+Uye7UqeZrey5mf2Nr7n3hivYHSjnLb3zOTFYiKhrUuJzK8BHgN8sd41OU
+	 jZA9GuQvVFVyiTfYgauML1EgDiWBS1ssgXmycDuikyTTl/5xWIjiprpkRXTZonvGTJA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUUMLpNk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66628606A330;
+	Sat, 12 Dec 2026 14:41:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUUMLpNk
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797086479;
+	b=OL1a6ykcvss2r40iXzt2nIe7NEwAwXte5N/Af0mxt2gK30yThLhLIypAuDK0frVZxA0C
+	 rkSbGD0RzglU1ykzf0QHSC6f3lsqwR+QAiS1y7m7k6THPrr1borFlDIERUP0D3lBVP+J9
+	 zbSpVC78//223xWtKDazaEM2WoLM5L5saJVgi69fdYyg8kF6zV//Yhn9WT898Jr5TrzRt
+	 55eD1dLXLfA4NOiv7yjixFrolOqcF2zkwaz2jys96K/zJPbisg7ipsCWoFxXnzTLVzaxq
+	 /IflgoNRtDtttyOsTx/CN3Z6iqW2Oxw9DqpJO0tVgvlOaGXNt28lVeOhiljvJ7Wudrw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797086479;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=K6jETNzGh81Hr+34+Sf/JinOyNVWDQFbx1z9dsLtpuA=;
+	b=Rirj1RZeUq0oQ1Gqaduz2KQwdLl/VO+o1yYo60V63D/ntSeeDweJFAp6lsNzs0ewA4YS
+	 HzCKSkwpzInIwpMfMgqbEL70O/K0sHExM66mFxHgCohxWmzaBiGwrnorKzsxdQ6aG44H/
+	 XKIEyjOj9XJ6YzPjN9QF7Eswod5CkmVz6mZ2qXgxvBGbjPcqBP3GVjSA6Y9hWzvNgWXUW
+	 iI0SZt9u5kurjUDzIiw042qTOY3D2aXpVkzcyZcmipoChkWApxSA04uDDAUEwaIMBnDSK
+	 0jzTXAMMAugznmbGCSyDeEZGUmuDv/nFjthFD/13iN8Ov0wIcPbkxCVSe09hXMlo9bQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70966606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 14:39:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70966606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dnWFSGBh
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b546061d58so4369896c88.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 06:39:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797086379; x=1797691179; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IF7/6eRttocxWeVslAYXJPZTlc9shScApALzz1ZedHo=;
-        b=dnWFSGBh8xfHegu/cl2xcKavwqyUxOFao51K9sPYJL4C8IwkajxFFUtPs41bcSLLAN
-         Owt5HgGyJH/ZAivHTtCbQL+HjHNLPYgtDEwFi4m0nBLFU4KGAXtoEBYnGQSi3OAn4TkQ
-         cU1NdpSMK+XhOJRF15A/YvL4vww6g0Jdu3Ze43Sd3C04C+KjIgIeGH5+E4NCNRUBgDfb
-         xU5I5dXPlA5ZJzm5heKFCCEDXRwdj8ttUHP3xQUHmBg3NKPa2bHpDsp+sOvDmcsecBvp
-         DZCiEvFaC/t/ifaHHwCmalhI/Z/MhsTjGoMG+XKvOII/WhH160mFx1B4Yn9rKSTbYEF7
-         hDIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797086379; x=1797691179;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IF7/6eRttocxWeVslAYXJPZTlc9shScApALzz1ZedHo=;
-        b=uA618iL82T9o1fUz8dod5xdKNntAKl0X7EE+3fI55i5ak6IVyfgvqm+bFMZ1R/U7Dy
-         Ff/vS1et4WmB8DLUi8d3lGzDuI+fuDGsAmMYDVz1+ss8N/1N8DDcO6t/yebAymvjqnPR
-         J3D4LW4ugD3LreEl7H03mVxVrRgKHUPgLfCWm7X7ifzuILDn/bN3wxl+wGud/lBqiSOQ
-         3zkeyO5zOY0Ht5WQH1bOdz9xsWLJybgza5zEmD0LJyLHIaj2a1eAqzf3PxBVM3uvsQy0
-         wYRjm/s61rls3FIhorYAwJTi6dqZlbepBUV0Dc1B+tgNz/VAj0qkrd+USB8Ktt7xYCcJ
-         gw0A==
-X-Forwarded-Encrypted: i=1; AL+hErFiF4EQsqS5uCC5G+xfw1CeYcFhvnpwH7yScQZrvod5ERXPeWBaQTET+bZ8QymQB2dj2zTBZBcrpGr6Vr4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+4GL5MtXMExiqmZATccsl2fwvQVdRypkxLLNtfY1h3rKZEcKdZ
-	B0fbfpuJ0uookvlRp1nsUa1KqhbSgyTC2U/dXilHGUgU7Q4kEggtUm1X
-X-Gm-Gg: AZFdTZeRo+7etE6MFK/Xkkuq0G85Oy94oHNJERIiXMHuttfDdzL23Jd3+KTYW9vW/Re
-	XSK1nSrCY1AafSsXXa/qehG3cS+yXiwSEX+WkmABSD7M1D3KaULcehwOF6KE+FcxhmAg47eeVIz
-	oq7sWVO19S3intFsgeOQMWcsXDXBOnjMrzLRcjRXAb+t1LCn1Y7yrfO6cO37ipQm94+yJlrImbY
-	3SDcJ+jdOwO/kbq0XsTQTdcJEfz43GpZubfaVW9Yf2gR194ssQd/2OfKNlgMJNzjWkn+clMP10I
-	kV5Rhx+CE8cICmzyA2nLJmHl1eHSfbLCerqyxxPQkkuW6MNAE/QUTiQ6ExkG438Y3UJyE1u7bj/
-	84z8Z5NEMmJT4soHuPr1YDkwkhgNGzTlBH/92G2NNzMqVkvDotxl3QX22jjTH0xfkQKOsCwCBVM
-	5THOYCRAIqhBy3AjIS8RrI0oFkZyFIjHjlW4Hyw8MdkupGqBQRP4UlRWpFDAeQbuqXuRSC6hJnH
-	NopOzGOMt35SqLTM0UPfZT6mduQThNy1ipSiNhDSIWE4L6guaYqb4qf0L+BuCcXj8GxzucmWWg3
-	xwS0s9uzubOTW959c5JMuG28UOPp985lRxtN5s0mUy34zEChtI04X5qxZL4HM/7kb2Y/Pv7i8Qd
-	/8aiHELZIV6+GWr+TApa2bgKo
-X-Received: by 2002:a05:701b:42cb:20b0:1b6:1ed4:a11 with SMTP id a92af1059eb24-1b6252bc761mr746567c88.28.1797086378434;
-        Sat, 12 Dec 2026 06:39:38 -0800 (PST)
-Received: from localhost.localdomain ([2804:7f0:b101:e75a:8c19:41af:a7dc:2265])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b6221366c9sm7301275c88.6.2026.12.12.06.39.37
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 12 Dec 2026 06:39:38 -0800 (PST)
-From: Joas Antonio dos Santos <joasantonio108@gmail.com>
-To: chunkeey@googlemail.com
-Cc: Joas Antonio dos Santos <joasantonio108@gmail.com>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] wifi: p54: only accept the known Longbow calibration layout
-Date: Sat, 12 Dec 2026 11:39:35 -0300
-Message-Id: <20261212143935.59794-1-joasantonio108@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+	by smtp.kernel.org (Postfix) with ESMTPS id 60A3F1F01564;
+	Sat, 12 Dec 2026 14:41:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797086479;
+	bh=K6jETNzGh81Hr+34+Sf/JinOyNVWDQFbx1z9dsLtpuA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=WUUMLpNkzQoLRU+QGDey9jdxwyeAf+1r1pK9LAiXCa3kh7gaZkKvExqhiGctu2PL7
+	 9wTpaCZ7qNtNBDiJq+YRSjjN5tEcn13pPSAVQxwC3ccJjrQ8QDfnSlSf2aX/GmtCfJ
+	 /ggDjjciM9Sqt3I9nY6sBB3+GGlqeadFqkeHkuTlCX5AHlAtV96KFLpM+p9dF8cC0V
+	 OqpES3CqPDC4YE7u/VIkBBB/8CF9MFprHzLMvdEU44UPCxN6dj97NlrBvEe+aQ/PAN
+	 W8oBtyyEY6xAxsP8a8UuE0qkwgLATN7rWupNFpAO1LO+8yOmG6Lt2hgDlEKYMTsPHI
+	 J3F5tEev1k/Rg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DF76C52F19;
+	Sat, 12 Dec 2026 14:41:17 +0000 (UTC)
+From: Jing Lin via B4 Relay <devnull+kayano050408.gmail.com@kernel.org>
+Date: Sat, 12 Dec 2026 23:41:16 +0900
+Subject: [PATCH v11 2/6] usb: gadget: gadgetfs: isolate ep0_write() buffer
+ and reduce setup race
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,96 +83,166 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-gadgetfs-ep0-v11-2-a3b194680dd5@gmail.com>
+References: <20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com>
+In-Reply-To: <20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com>
+To: Neill Kapron <nkapron@google.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Alan Stern <stern@rowland.harvard.edu>, linux-usb@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com, 
+ stable@vger.kernel.org, Jing Lin <kayano050408@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797086475; l=4520;
+ i=kayano050408@gmail.com; s=20261106-gadgetfs-gmail;
+ h=from:subject:message-id;
+ bh=nXNADiB0/xUNmv7prJUHX/sjX9q/B3+2hhxj0oF8wOE=;
+ b=2E3+r2mZP8khlFR0h9Yw5RkgxCYDEOjBqstrfvw6WS3vDhIp3c0kCNVi+hU0AD6Q0t+er29rC
+ 4fFh1o1CJu2AP7ygsWYiei9ukghTVwEp9qrBYKUJDmiokrlE2ruPDYV
+X-Developer-Key: i=kayano050408@gmail.com; a=ed25519;
+ pk=DtAI52kU3F0sVbAiS4n+5b4UKMnVF398eKHlj3H9KBY=
+X-Endpoint-Received: by B4 Relay for
+ kayano050408@gmail.com/20261106-gadgetfs-gmail with auth_id=1433
+X-Original-From: Jing Lin <kayano050408@gmail.com>
+Reply-To: kayano050408@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Longbow front ends p54_scan() copies one power-limit entry and one
-calibration curve entry into the fixed-size scan body, using the
-entry_size taken from the EEPROM:
+From: Jing Lin <kayano050408@gmail.com>
 
-	memcpy(&body->longbow.power_limits, ..., output_limit->entry_size);
-	memcpy(&body->longbow.curve_data, ..., curve_data->entry_size);
+For a delegated control-IN request, ep0_write() prepares dev->req and
+copies the response from userspace with copy_from_user() after dropping
+dev->lock.  A control request that arrives during that unlocked copy can
+point req->buf at dev->dev or dev->config, letting copy_from_user()
+overwrite a descriptor buffer, or supersede the transfer that userspace
+is responding to.
 
-The _CUSTOM variants of both records take entry_size straight from the
-record through p54_convert_db(), and PDR_PRISM_PA_CAL_CURVE_DATA derives
-it from points_per_channel. Nothing ties these sizes to the 260 byte
-Longbow scan body, so an EEPROM read back from a malicious or broken
-device can make the copies run far past the end of the skb and corrupt
-the slab as soon as the interface is brought up and a channel is set.
+Copy non-empty control-IN payloads from userspace into a private buffer
+with memdup_user() before calling setup_req() or leaving STATE_DEV_SETUP,
+and count setup callbacks in dev->setup_generation so ep0_write() can
+discard a superseded response after retaking dev->lock.  This eliminates
+the copy_from_user() race window, leaving only the unavoidable window
+after dev->lock is dropped to call usb_ep_queue().
 
-The known Longbow EEPROM (p54spi_eeprom.h) uses 26 byte power-limit
-entries and 238 byte curve data entries, without an offset. With those
-the copies land in the scan body plus two bytes that are overwritten by
-the RSSI data put right after it, which is how the firmware has always
-been fed. Rather than changing what p54_scan() sends, reject any other
-layout for Longbow while parsing the EEPROM, so existing devices keep
-working and nothing larger can reach the copies.
-
-Suggested-by: Christian Lamparter <chunkeey@googlemail.com>
-Fixes: 6917f506a03b ("p54: longbow frontend support")
+Fixes: 1da177e4c3f41 ("Linux-2.6.12-rc2")
+Suggested-by: Alan Stern <stern@rowland.harvard.edu>
 Cc: stable@vger.kernel.org
-Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
+Signed-off-by: Jing Lin <kayano050408@gmail.com>
 ---
+ drivers/usb/gadget/legacy/inode.c | 69 +++++++++++++++++++++++++++++----------
+ 1 file changed, 51 insertions(+), 18 deletions(-)
 
-Notes:
-    Changes in v2:
-    - Validate the Longbow calibration layout in the EEPROM parser instead
-      of failing in p54_scan(), as suggested by Christian. v1 compared the
-      curve entry against 226 bytes and would have rejected the 238 byte
-      entries of the known Longbow EEPROM.
-    - v1: https://lore.kernel.org/all/20261211125213.14026-1-joasantonio108@gmail.com/
-    
-    Found and fixed with the help of an AI assistant; I reviewed the
-    analysis and the fix.
+diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
+index f2047e9c0..024bae89f 100644
+--- a/drivers/usb/gadget/legacy/inode.c
++++ b/drivers/usb/gadget/legacy/inode.c
+@@ -143,6 +143,7 @@ struct dev_data {
+ 					ep0_req_queued : 1;
+ 	unsigned			setup_wLength;
+ 	void				*ep0_req_buf;
++	unsigned int			setup_generation;
+ 
+ 	/* the rest is basically write-once */
+ 	struct usb_config_descriptor	*config, *hs_config;
+@@ -1299,27 +1300,55 @@ ep0_write (struct file *fd, const char __user *buf, size_t len, loff_t *ptr)
+ 
+ 		len = min_t(size_t, len, dev->setup_wLength);
+ 		if (dev->setup_in) {
+-			retval = setup_req (dev->gadget->ep0, dev->req, len);
+-			if (retval == 0) {
+-				dev->state = STATE_DEV_CONNECTED;
+-				++dev->udc_usage;
+-				spin_unlock_irq (&dev->lock);
+-				if (copy_from_user (dev->req->buf, buf, len))
+-					retval = -EFAULT;
++			unsigned int	generation = dev->setup_generation;
++			void		*kbuf = NULL;
++
++			if (len > 0) {
++				spin_unlock_irq(&dev->lock);
++				kbuf = memdup_user(buf, len);
+ 				spin_lock_irq(&dev->lock);
+-				--dev->udc_usage;
+-				if (retval < 0) {
+-					clean_req(dev->req);
+-				} else {
+-					if (len < dev->setup_wLength)
+-						dev->req->zero = 1;
+-					retval = queue_ep0_req(dev, true);
+-					if (retval == 0)
+-						retval = len;
++				if (IS_ERR(kbuf))
++					return PTR_ERR(kbuf);
++
++				/*
++				 * Reject the write if a new control request
++				 * arrived while dev->lock was dropped.
++				 */
++				if (dev->setup_generation != generation) {
++					kfree(kbuf);
++					dev->setup_abort = 0;
++					/*
++					 * Do not overwrite STATE_DEV_UNCONNECTED
++					 * or STATE_DEV_UNBOUND.
++					 */
++					if (dev->state == STATE_DEV_SETUP)
++						dev->state = STATE_DEV_CONNECTED;
++					return -EIDRM;
+ 				}
++				if (dev->state != STATE_DEV_SETUP) {
++					kfree(kbuf);
++					return -ECANCELED;
++				}
++			}
+ 
+-				return retval;
++			/* Pass 0 so setup_req() does not allocate a buffer */
++			retval = setup_req(dev->gadget->ep0, dev->req, 0);
++			if (retval == 0) {
++				dev->state = STATE_DEV_CONNECTED;
++				if (kbuf) {
++					dev->ep0_req_buf = kbuf;
++					dev->req->buf = kbuf;
++					dev->req->length = len;
++				}
++				if (len < dev->setup_wLength)
++					dev->req->zero = 1;
++				retval = queue_ep0_req(dev, true);
++				if (retval == 0)
++					retval = len;
++			} else {
++				kfree(kbuf);
+ 			}
++			return retval;
+ 
+ 		/* can stall some OUT transfers */
+ 		} else if (dev->setup_can_stall) {
+@@ -1500,6 +1529,10 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
+ 	u16				w_value = le16_to_cpu(ctrl->wValue);
+ 	u16				w_length = le16_to_cpu(ctrl->wLength);
+ 
++	spin_lock(&dev->lock);
++	/* invalidate userspace copies started for an older control request */
++	dev->setup_generation++;
++
+ 	if (w_length > RBUF_SIZE) {
+ 		if (ctrl->bRequestType & USB_DIR_IN) {
+ 			/* Cast away the const, we are going to overwrite on purpose. */
+@@ -1508,11 +1541,11 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
+ 			*temp = cpu_to_le16(RBUF_SIZE);
+ 			w_length = RBUF_SIZE;
+ 		} else {
++			spin_unlock(&dev->lock);
+ 			return value;
+ 		}
+ 	}
+ 
+-	spin_lock (&dev->lock);
+ 	if (dev->ep0_req_queued) {
+ 		/*
+ 		 * An earlier ep0 request is still being submitted or
 
- drivers/net/wireless/intersil/p54/eeprom.c | 28 ++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
-
-diff --git a/drivers/net/wireless/intersil/p54/eeprom.c b/drivers/net/wireless/intersil/p54/eeprom.c
-index 0475222d54fc1..3f97337e7483b 100644
---- a/drivers/net/wireless/intersil/p54/eeprom.c
-+++ b/drivers/net/wireless/intersil/p54/eeprom.c
-@@ -732,6 +732,26 @@ static struct p54_cal_database *p54_convert_db(struct pda_custom_wrapper *src,
- 	return dst;
- }
- 
-+/*
-+ * p54_scan() copies a whole output limit and curve data entry into the
-+ * fixed-size Longbow scan body. Only accept the layout used by the known
-+ * Longbow EEPROM (see p54spi_eeprom.h): 26 byte power limit entries and
-+ * 238 byte curve data entries, both without an offset.
-+ */
-+static bool p54_longbow_cal_valid(struct p54_common *priv)
-+{
-+	const size_t limit_size = sizeof(__le16) +
-+		sizeof(struct p54_channel_output_limit_longbow);
-+	const size_t curve_size = sizeof(__le16) +
-+		sizeof(struct p54_scan_body_longbow) -
-+		offsetof(struct p54_scan_body_longbow, curve_data);
-+
-+	return priv->output_limit->entry_size == limit_size &&
-+	       priv->output_limit->offset == 0 &&
-+	       priv->curve_data->entry_size == curve_size &&
-+	       priv->curve_data->offset == 0;
-+}
-+
- int p54_parse_eeprom(struct ieee80211_hw *dev, void *eeprom, int len)
- {
- 	struct p54_common *priv = dev->priv;
-@@ -902,6 +922,14 @@ int p54_parse_eeprom(struct ieee80211_hw *dev, void *eeprom, int len)
- 
- 	priv->rxhw = synth & PDR_SYNTH_FRONTEND_MASK;
- 
-+	if (priv->rxhw == PDR_SYNTH_FRONTEND_LONGBOW &&
-+	    !p54_longbow_cal_valid(priv)) {
-+		wiphy_err(dev->wiphy,
-+			  "unexpected longbow calibration data layout!\n");
-+		err = -EINVAL;
-+		goto err;
-+	}
-+
- 	err = p54_generate_channel_lists(dev);
- 	if (err)
- 		goto err;
 -- 
-2.39.5 (Apple Git-154)
+Git-155)
+
 
