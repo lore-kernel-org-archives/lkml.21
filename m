@@ -1,54 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797071022;
-	b=aYiZWsWieDYxLeSvcSukEEtjsb3Chaf8sgXtABqGtep3WxL5INSWytH8K48ZH3/MKE0W
-	 /qXMGV/lOScxpI0qFg2iMy3mGxCfcnzwztm+WbpZ7KoTdSkaA9jR8vJgXWJDYzHU3uKhQ
-	 SZSLtsHtN0eZ39rTxczTli1FQXvoJsQoeKbxapYQMtkfqPSNOTpz4c8j4/9fvzJNbjhDu
-	 FUeT+1LY5lvzCpq4aD73sK9CEnRvZ7p6IMz/LpCOypBruYe0eKRdNQzijZY7Wxm4cbxKs
-	 y985C0PYLbeP5PfqMq+ytp9Ogr4hY02lJxhuxq+pbugLiurvPX20WsUKE5NENhAmGhQ==
+	t=1797071043;
+	b=rbn+w7aFVhjRlZcVcmyikVB/Zqa3DA9nZJCVZ4n/parnI9FXPlLcu7DWE0BNf+87fcj/
+	 BWVDtRrMAMeFO/95fQqNPfPQZlX+jGQwFgSVh3YsDfpdeh9V2KlqjsE5EkfRo3/d+1rHx
+	 WB0cE1U6j7CC/jje0Cvbi+73/QOuzjO2slNpIqJBOqEMRI3l+r5XVOvq9wI3BI8uzHeP0
+	 4rIDD07J+P49Z79oukVpLu2Nzyb6vNkhH6noEOBzhJ1iCGfWU0kxMOy7lf0ykBNdHE9uu
+	 yocy/mf6Ds36nWKnE661pI8oSDfiiNkXse4vvFSo5DLxJ/ASYT4QQQoWY12xNZ5WDkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797071022;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797071043;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=MhKy200GuuTA98svdj3VPtx9IIZEr/xOr4GfbKp+JPs=;
-	b=pLWdDT3wG8UeZONxwJeXkq8VIKmaSclpY3kaQBIjOFEZVSKYdl7M9lwRaO7ccQVc9tUd
-	 EwHeBiA4xMoU1RETa7htB38upIgjPPrxYDNElNU6q+5ki+JViOKvHKYxkd0frotRLL2qN
-	 IGQ6ujbzLpXafICLqjlgdf8MRjqkXU38SKX+wFtX3MVo2bMmM2MeK3EeNXo/1+9iZb2ew
-	 T3OxV87pcscOyj02lupAWrhL3jSryaRO7J8cDgvz+kNb0Z48MIPTYLUZ41MJ0Ngg8F3YM
-	 VO7dGAGzzug8H1ukPfJdT9sZ7FCv4sr2ScSgimMPJh4NwXmL3OU/Oirk35n1NFv6iSA==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=w6jsPCSP1SV+Gjd5nnFjIfWxJnGnXUBriyWzN0vx+x4=;
+	b=RB17p12j059T+OO8ULgxQ7SFv1eSZEyJDfeRzoVwMVDG4cOhejXR7y1N3f+UTT1I6ERE
+	 i7GDfWfgLVHBYezZTYM/qskynJAIohLTQYgdR0A7y72/toU530o0yDwEBqtiYYVt8GpLh
+	 ABKArGllSUlnwRb/0KU1I2H6akC4FH3QFjQYUI3nIQJpgMlcSjNv5CWxpHRZuQdyJAn4t
+	 LdMpkzfI6wYHFBmx3jmvl8Vmw6nlvyoDfKo4VsBKfSW7G7qr6bmXG1ridMbwxgbSY6awo
+	 cVaaP5TUGBe3aEMfCHYHQAGgOAk/kq9nt4L9y5hg2Y5T39DxPcf2FesxZRJ9QQQM1Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PJSXBfyy;
-	arc=none smtp.remote-ip=95.215.58.9
-Received: from mta1.migadu.com (out-9.mta1.migadu.com [95.215.58.9])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XCvDlw75;
+	arc=none smtp.remote-ip=95.215.58.12
+Received: from mta1.migadu.com (out-12.mta1.migadu.com [95.215.58.12])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F446606A329
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 10:23:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F446606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6658606A325
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 10:24:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6658606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PJSXBfyy
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XCvDlw75
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=v7r9zDPtKra62XQqEPF1uR3oCaRgFL2ifJqGc3FyiaM=;
+DKIM-Signature: a=rsa-sha256; bh=A9C4bA9VykqOGVpSsbBQu4qXhDYydZdDRbo6XHIOxOQ=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797071020; v=1; x=1797675820;
- b=PJSXBfyyPEJPN2eMhD82qiYsBm/298o+HM1KTI7zMmebQ46nbUSd6vl8mqaPzycTOnRGaXsY
- GHHXT1T0IFoZ3j0TBW3oWUiwAAwuNyaTQg7vUx+NEZIgk2yqjudaGRh5OOF9oQIzyK6XNIx2QY5
- Jvo0Kdje7n0M236daImTk50U=
+ t=1797071040; v=1; x=1797675840;
+ b=XCvDlw75eSa69jZ1B3ZsX0ZmBj1/fQZeFU4b0Qi5cmzPLSF0yuecYtxYqKR6xUiGmiGaJ6Rd
+ cc93IHp2Bn+ExvJCC6s1ZlZZyOSh0QOP7UlTzEpH91IIo1f/A4+izXlKXHazMcUSmC5iD3S0jkO
+ LrwB8P4rVUmcun+7jgpQcgMw=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e75e80fc95dcbe3d;
-	Sat, 12 Dec 2026 10:23:40 +0000
-X-Mizu-Trace-ID: e75e80fc95dcbe3d
+Received: by smtp.migadu.com with ESMTPS id 6f27f49d0b2c83b3;
+	Sat, 12 Dec 2026 10:23:59 +0000
+X-Mizu-Trace-ID: 6f27f49d0b2c83b3
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <d7c2bf62-6608-4bbb-80a2-cd5a19aa2c43@linux.dev>
-Date: Sat, 12 Dec 2026 11:21:55 +0100
+From: Ridong Chen <ridong.chen@linux.dev>
+To: Waiman Long <longman@redhat.com>,
+	Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: Ridong Chen <ridong.chen@linux.dev>,
+	cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Guopeng Zhang <zhangguopeng@kylinos.cn>,
+	Ridong Chen <chenridong@xiaomi.com>
+Subject: [PATCH v10 00/14] cpuset: rework local partition logic
+Date: Sat, 12 Dec 2026 18:23:27 +0800
+Message-Id: <20261212102341.44275-1-ridong.chen@linux.dev>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,93 +69,187 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] soundwire: master: set md->bus before device_register()
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, Vinod Koul <vkoul@kernel.org>,
- Bard Liao <yung-chuan.liao@linux.intel.com>, linux-sound@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261212043928.2933393-1-yuanfuxie@stu.pku.edu.cn>
-Content-Language: en-US
-From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-In-Reply-To: <20261212043928.2933393-1-yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/12/26 05:39, Yuanfu Xie wrote:
-> sdw_master_device_add() attaches the master_node_groups attribute
-> group to the device and calls device_register() before md->bus is
-> assigned.  device_add() creates the attribute files and emits the
-> KOBJ_ADD uevent before it returns, so the "revision", "clk_stop_modes",
-> "clock_frequencies" and the other master sysfs properties become
-> readable while md->bus is still the NULL returned by kzalloc_obj().
-> 
-> The show callbacks (revision_show() and friends) dereference
-> md->bus->prop.* with no guard, so a read of any of these attributes
-> during that window is a NULL pointer dereference and oopses the
-> reader.  The attributes are 0444, so any local user who reads one of
-> the new /sys/devices/.../sdw-master-N-M files in that window can do
-> this; a uevent handler reacting to KOBJ_ADD lands naturally at the
-> edge of the window.
-> 
-> Trace from a v7.3 KASAN test kernel with the soundwire-bus module
-> built from unmodified sources.  A test module calls
-> sdw_bus_master_add() for a platform device parent while a kretprobe
-> holds device_register() for 1 s; the reader, pinned to the same CPU
-> as the probe, reads the new revision attribute once the hold ends,
-> while md->bus is still NULL:
-> 
->  BUG: KASAN: null-ptr-deref in revision_show+0x30/0x50 [soundwire_bus]
->  Read of size 4 at addr 0000000000000278 by task cat/80
->  CPU: 0 UID: 0 PID: 80 Comm: cat Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
->  Call Trace:
->   <TASK>
->   revision_show+0x30/0x50 [soundwire_bus]
->   dev_attr_show+0x3b/0x90
->   sysfs_kf_seq_show+0x129/0x1b0
->   seq_read_iter+0x2a3/0x7d0
->   do_splice_direct+0xe8/0x160
->   </TASK>
->  BUG: kernel NULL pointer dereference, address: 0000000000000278
->  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-> 
-> 0x278 is offsetof(struct sdw_bus, prop) plus the offset of the
-> revision field in struct sdw_master_prop, taken from a NULL md->bus.
-> 
-> Assign md->bus before device_register() so the attributes always find
-> the bus pointer set.  The assignment only needs the function argument
-> bus, which is already valid at that point; the device_register()
-> failure path only drops a reference and does not need changes, and
-> bus->dev / bus->md keep their original position on the success path.
-> 
-> Fixes: 7ceaa40b930e ("soundwire: bus_type: add sdw_master_device support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> Tested in a QEMU guest on a v7.3 KASAN + lockdep kernel, with the
-> soundwire-bus module built out of tree from the unmodified v7.3
-> soundwire sources: a test module creates a platform device parent
-> (sdw-stub.0) and calls sdw_bus_master_add() with bus->ops == NULL, so
-> the master device and its attributes stay visible after the call
-> fails; a kretprobe holds device_register() for 1 s and the reader is
-> pinned to the same CPU as the probe, so it runs once the hold ends,
-> still before "md->bus = bus".  On the unmodified module this produced
-> the report above in 3/3 runs; with this patch applied the same test
-> read the attribute normally, with no report, in 1/1 run.  The natural
-> window without the kretprobe hold was not tested.  master.c compiles
-> under W=1 with zero C warnings, before and after the patch; that run
-> builds the single file and stops at modpost, so it never links a
-> module, and the soundwire-bus module loaded in the guest was built
-> with the default options.  On current master the order of
-> device_register() and "md->bus = bus" is unchanged; on that tree only
-> git am and checkpatch --strict were run, no build or runtime test.
-> 
-> A reproducer is available privately on request.
-> 
->  drivers/soundwire/master.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
+From: Ridong Chen <chenridong@xiaomi.com>
 
-Sounds totally useless/overkill in practice but it's not wrong either.
+This is v10 of the cpuset local partition rework [1], which I started
+while at Huawei and am now continuing at Xiaomi. Since v4, the fixes and
+preparatory changes at the start of the series have been posted
+separately, last as [2], and merged into cgroup. This version is based
+on cgroup/for-7.5 and only has the part that consolidates the partition
+state changes into common helpers, the remaining parts will follow.
 
-Reviewed-by: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+The partition state of a cpuset is currently changed in many places, and
+local and remote partitions are handled by different code.
+update_parent_effective_cpumask() alone handles five partcmd_* commands
+for local partitions, while the remote partition helpers open code the
+same updates of partition_root_state, prs_err, effective_xcpus,
+subpartitions_cpus and isolated_cpus.
 
-I don't think this belongs in any stable branch though.
+The idea is to have one set of common helpers to enable, disable and
+update a partition. Local and remote partitions only do their own
+validation and then call these helpers, and all partition related
+state is set or changed only inside them. After this series:
+
+     update_prstate()        update_cpumask()
+     update_cpumasks_hier()  cpuset_hotplug_update_tasks()
+                          |
+          +---------------+---------------+
+          |                               |
+          v                               v
+  +-------------------+         +--------------------+
+  |  local partition  |         |  remote partition  |
+  |                   |         |                    |
+  | validate_local_   |         | remote_partition_  |
+  |     partition()   |         |     enable()       |
+  | local_partition_  |         | remote_cpus_       |
+  |     enable()      |         |     update()       |
+  |     update()      |         |                    |
+  +-------------------+         +--------------------+
+          |                               |
+          +---------------+---------------+
+                          |
+                          v
+  +------------------------------------------------+
+  |  partition_enable()                            |
+  |  partition_disable()                           |
+  |  partition_update()                            |
+  +------------------------------------------------+
+                          |
+                          |  partition state, only changed here
+                          v
+  +------------------------------------------------+
+  |  cpuset:  partition_root_state, prs_err,       |
+  |           remote_partition, effective_xcpus,   |
+  |           exclusive_cpus                       |
+  |  global:  subpartitions_cpus, isolated_cpus    |
+  +------------------------------------------------+
+
+  partition_enable()  - make a cpuset a valid partition root, or switch
+                        a valid partition between root and isolated
+  partition_disable() - make a partition a member or invalid, give its
+                        CPUs back to the parent and propagate the change
+  partition_update()  - update the exclusive CPUs of a valid partition
+
+A partition is disabled with partition_disable() directly, for both
+local and remote partitions, as giving the CPUs back to the parent needs
+no partition specific handling.
+
+With this, every caller follows the same pattern (validate, then
+enable/disable/update), and it is much easier to see where and why a
+partition state changes.
+
+Patches 1-3 introduce the common helpers and patches 4-6 use them for
+remote partitions. Patches 7-13 add validate_local_partition(),
+local_partition_enable() and local_partition_update() and convert the
+local partition paths, including the hotplug path, to them. Patch 11
+tracks the clearing of subpartitions_cpus in hotplug with a flag, so
+that no partition is revived in the walk after it. Patch 14 removes
+update_parent_effective_cpumask(), the partition_cmd enum and the
+PERR_NOTEXCL error code.
+
+The series is meant to be functionally equivalent, except that a local
+partition is handled with the same rules on all paths:
+
+ - A valid local partition updated by its parent or by hotplug is
+   validated with the same checks as on the other paths.
+ - A local partition invalidated by hotplug clears its effective_xcpus
+   like any other invalid partition, and the effective_xcpus of its
+   children follow it.
+ - An invalid local partition is revived with the same rule as a new
+   one. It no longer needs its cpuset.cpus not to overlap with any
+   sibling, and takes the CPUs not used exclusively by its siblings.
+ - The failure reason of an invalid partition is kept more accurately.
+   For example, PERR_CPUSEMPTY of a partition with empty cpuset.cpus
+   and cpuset.cpus.exclusive is no longer overwritten by PERR_INVCPUS
+   when its parent changes.
+
+The remaining parts of the rework, e.g. validate_remote_partition(),
+removing the partition field updates left outside the helpers and
+simplifying update_prstate(), will be posted as a follow-up series.
+
+test_cpuset_prs.sh passes with this series applied, with no boot option,
+with isolcpus=10-11 and with nohz_full=8-11.
+
+Changes in v10:
+  - Add patch 11 to track the clearing of subpartitions_cpus in
+    hotplug. With v9, an invalid partition revived in the hotplug walk
+    put its CPUs back to subpartitions_cpus, so the partitions visited
+    later were not invalidated (Sashiko). The flag is also used in the
+    WARN() of partition_disable() (Waiman).
+  - Disable all the partitions in the hotplug walk while the flag is
+    set, and revive an invalid partition on hotplug with the same checks
+    as a new one, so the active CPU check added in v9 is dropped.
+  - Skip the unused compute_effective_cpumask() calls in
+    cpuset_hotplug_update_tasks(), and only take callback_lock there
+    when effective_xcpus needs to be changed (Sashiko).
+  - Link to v9: https://lore.kernel.org/all/20261212035435.3880502-1-ridong.chen@linux.dev/
+
+Changes in v9:
+  - Rebase onto the latest cgroup/for-7.5.
+  - Rename "changed" to "parent_changed" in partition_disable() and
+    partition_update(), and clarify @tmp of partition_update() (Waiman).
+  - Fold v8 patch 14 into patches 11-13, so that only one
+    local_partition_update() helper is needed, and remove PERR_NOTEXCL
+    (Waiman).
+  - Only revive an invalid partition on hotplug if its new effective
+    exclusive CPUs have an active CPU (Guopeng).
+  - Update the comments in patch 13 (Guopeng).
+  - Link to v8: https://lore.kernel.org/all/20261208112928.753766-1-ridong.chen@linux.dev/
+
+Changes in v8:
+  - Address the review comments from Sashiko and Waiman.
+  - Add patch 14 to drop the exclusivity check left only on the
+    partition revival path.
+  - Link to v7: https://lore.kernel.org/all/20261207030509.3673785-1-ridong.chen@linux.dev/
+
+Changes in v7:
+  - Rebase onto the latest cgroup/for-7.5.
+  - Split v6 patch 11 into adding and using local_partition_update().
+  - Address the review comments from Sashiko, Waiman and Guopeng.
+  - Link to v6: https://lore.kernel.org/all/20261129024431.2485721-1-ridong.chen@linux.dev/
+
+Changes in v6:
+  - Rebase onto cgroup/for-7.5.
+  - Address the review comments from Sashiko and Guopeng.
+  - Link to v5: https://lore.kernel.org/all/20261114083124.1340140-1-ridong.chen@linux.dev/
+
+Changes in v5:
+  - Drop the RFC tag and rebase onto cgroup/for-7.4-fixes, which has
+    patches 1-3 of v4 merged [2]. Only post patches 4-14 of v4.
+  - Call partition_disable() directly, instead of local_ and
+    remote_partition_disable().
+  - Add validate_local_partition() in a separate patch.
+  - Keep PERR_CPUSEMPTY for empty cpumasks (Sashiko).
+  - Add __maybe_unused to unused helpers (Guopeng).
+  - Link to v4: https://lore.kernel.org/all/20261101114206.2434398-1-ridong.chen@linux.dev/
+
+[1] https://lore.kernel.org/all/20261101114206.2434398-1-ridong.chen@linux.dev/
+[2] https://lore.kernel.org/all/20261112031931.2815548-1-ridong.chen@linux.dev/
+
+Ridong Chen (14):
+  cpuset: introduce partition_enable()
+  cpuset: introduce partition_disable()
+  cpuset: introduce partition_update()
+  cpuset: use partition_enable() for remote partition enablement
+  cpuset: use partition_disable() for remote partition disablement
+  cpuset: use partition_update() for remote partition update
+  cpuset: introduce validate_local_partition()
+  cpuset: introduce local_partition_enable()
+  cpuset: use partition_disable() for local partition disablement
+  cpuset: use partition_disable() to invalidate local partition
+  cpuset: track subpartitions_cpus clearing in hotplug
+  cpuset: introduce local_partition_update()
+  cpuset: use local_partition_update() to update local partition
+  cpuset: remove update_parent_effective_cpumask
+
+ kernel/cgroup/cpuset-internal.h |   1 -
+ kernel/cgroup/cpuset.c          | 838 ++++++++++++++------------------
+ 2 files changed, 366 insertions(+), 473 deletions(-)
+
+
+base-commit: 13fbbf5706029fbf10c00ca9b85774e88ba8e22c
+-- 
+2.34.1
+
