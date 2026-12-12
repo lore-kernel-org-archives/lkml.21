@@ -1,70 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.105.129.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797081264;
-	b=H3ZgCsCWJPqw+ZvKXtf+t180sXoFWaumpy7WJrpUtcm7PWWi3HjYKtXWUJfSlTA0cN+h
-	 DA6rfivhiJykUSgCKJ1WUhXUuOlumaULN4tgpFdQq0QqLlhXG4iECXEKnSEq3d3XWbsDl
-	 Hlr55/+pPERpid5FoR8gOjfqXaHlQi21PxlG4dhn7gjPWnLVW+43LXGQwBMMnqACTfY/l
-	 gi9HvDFACoAkDTJEze+1JGiqc7eAegj2XatmoIZfoFg23YI0eQRLKdgJezv11FZqVGd7L
-	 biV66n1GUFUFcBmxfrhqmBZeDokEBbC/334BjtUVXzQwmPZ/ZvS6IL810pQccLAOKcQ==
+	t=1797081426;
+	b=2VOkpzB9pfeeIxT16Hr+RThT3j1+isZQyvsPMxQVM2hu/Lsl1IDAX403huTijBZemWpT
+	 1S+u9rNXGkyGB2wZuIoZBuFE3eOKA+x7++IVDRNWs8uUIdAfcvVNVTkoxvxQGf4yAtbLb
+	 DYGzAQW94jrn20YZ/YQWI/vlVbR/Ca1zIKIYs6Nts7O4HC3pORkMPo9jHGqhHhPdf0fQs
+	 ccqEu/KkOJD1j/SZwLiXj0+VzH2kKZsGhcLB2R8UWqf9Jl92jUxvcsVzskV4gQqsh7Xvz
+	 pZXBECPJ3o1my4doy5mE03nIagA0BeW3OoyO/blJQm8V/QQ01ytVP4uo1ha0ahvOgKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797081264;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Originating-IP:Date:
-	 X-CM-HeaderCharset:From:To:Cc:Subject:X-Priority:X-Mailer:
-	 X-CM-CTRLMSGS:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-CM-DELIVERINFO:X-Coremail-Antispam;
-	bh=mSB2ZMFDdwOrgFLxX0LGVTpSISP3dhcTgh4FU50gdmE=;
-	b=b3NvKvnWriGPfBcNA2a3/mcvLJ/JQn5sfQhb4ODesgiSwxf+aSDQU+bRUXXIAjrJkW+d
-	 CjetGhAefN+RVu4LD5SjANg+WESrC8C5V2riLOQFD30LhPhsdVcL1AJSRBt/TyyxIgwSC
-	 ENha+iKrpBSiveEgndLPtb8RfS5iZOLzivYRJceCOWnTMCfNwfFUMSPvO3pYKfsCNezVW
-	 idcmWRUHM717L721SR7bkigVXgAoO8QMkJGP429qd7zJv2wdwEQGEnOu/tVBKAjcz0ZAo
-	 SB7g4zoo+jv3Rs/DtY4djtrF12eBY7XGWmsWCrNP3OdkazCS8/2QVEfTVLhwCybaSZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797081426;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
+	 In-Reply-To;
+	bh=lU/huCFkUBXBYOAaV5QCzp2Y1EpgRi6BCotCgrGIGp4=;
+	b=Mwk+gAdneB/Ha5A9uX5h7auK20XOk1NQ8xpUSx7uhtuROifqaof6g/YhsVfgXLnpkCFb
+	 /1bKCEO0J2qrfkdAaUK1abO2nsOKGaO//Iuu+gin9tWKLsCkKVZhoNHALwNwytLvpyRxD
+	 +JIRyuhtf/0WA8j9X3SUN9S1g88T2aozy4CaTs3qhpudqdQ68OYqh0AZhqu/hGAm7SqPs
+	 R6lYUX9EYjMoN0+KkgGGRaiByrpPVyY0w3KWAqzHs1KAboZe1alMj0nDd80vdrxCoq8Sz
+	 lpW+igVoecE7Kr2vQfPuw81bt7UD7vjeNGOHGvN8ig9kbzjyJr1QwG4DB5SuEohgk8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pku.edu.cn;
-	spf=pass smtp.mailfrom=pku.edu.cn;
-	dkim=pass header.d=pku.edu.cn header.i=@pku.edu.cn header.a=rsa-sha256 header.s=dkim header.b=dm8AJzV2;
-	arc=none smtp.remote-ip=162.105.129.180
-Received: from pku.edu.cn (mx17.pku.edu.cn [162.105.129.180])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Kagq4fiF;
+	arc=none smtp.remote-ip=91.218.175.111
+Received: from mta0.migadu.com (out-111.mta0.migadu.com [91.218.175.111])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A500606A31D;
-	Sat, 12 Dec 2026 13:14:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A500606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 454AD606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 13:17:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 454AD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=pku.edu.cn header.i=@pku.edu.cn header.a=rsa-sha256 header.s=dkim header.b=dm8AJzV2
-Received: from pku.edu.cn (unknown [120.244.216.120])
-	by mtasvr (Coremail) with SMTP id _____7DwrTSoSB1r3tYCAA--.4154S3;
-	Sat, 12 Dec 2026 21:14:16 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=pku.edu.cn; s=dkim; h=Received:Date:From:To:Cc:Subject:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID;
-	bh=mSB2ZMFDdwOrgFLxX0LGVTpSISP3dhcTgh4FU50gdmE=; b=dm8AJzV2aMJO6
-	ulRUMBOyQAed6lbXAyWcH9pX4uHgqcpQatDKnHFrs0oYW6i84Ppj1Sn8kKby1jch
-	xqxo7cfkN45F7cnlgceWFFjO2aNkXacUK1BXfwBd3t2UtbwFbqIG+4rR2gWZQjow
-	m6/kwdjg1HCpTeMqZS8gCU0GDyWI0A=
-Received: from xywang2018$pku.edu.cn ( [120.244.216.120] ) by
- ajax-webmail-front01 (Coremail) ; Sat, 12 Dec 2026 21:13:09 +0800
- (GMT+08:00)
-Date: Sat, 12 Dec 2026 21:13:09 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: "Xinyu Wang" <xywang2018@pku.edu.cn>
-To: "Sylwester Nawrocki" <s.nawrocki@samsung.com>,
-	"Mauro Carvalho Chehab" <mchehab@kernel.org>,
-	"Krzysztof Kozlowski" <krzk@kernel.org>, linux-media@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	yuanfuxie@stu.pku.edu.cn
-Subject: [PATCH] media: exynos4-is: free the IRQ before disabling the FIMC
- clocks
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2026.1-cmXT5 build
- 20260918(16c4a0c3) Copyright (c) 2002-2026 www.mailtech.cn
- mispb-1ea67e80-64e4-49d5-bd9f-3beeae24b9f2-pku.edu.cn
-X-CM-CTRLMSGS: =?B?THgPjjiH6nJ5xwDR7hwMki1N8jM=
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Kagq4fiF
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=znCK/Vfsd0kKz/jdjxKSOm1upVLAcz8neeBoLm2ZBF0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797081423; v=1; x=1797686223;
+ b=Kagq4fiFLOXQEJudaqGC4ePQCIyYOEGnVnXruCH0ZslxGH6urc/qvbytJQOpp9ZIvt7JcFhO
+ YZm/1fU0CM5uKtfc8k9YxmcYi8u/YkRSxOFPUneMT3YS/M/Rnj/fJjtwFwgfZwVFEOMHwJOyUdm
+ /HDjaYbCkL0qLHXN4E7pk07E=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 68574996285459df;
+	Sat, 12 Dec 2026 13:17:03 +0000
+X-Mizu-Trace-ID: 68574996285459df
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,75 +55,60 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Message-ID: <384e1d5.412b9.1a26a62cc4d.Coremail.xywang2018@pku.edu.cn>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:5oFpogD3Ny1lSB1r1HlwAQ--.19984W
-X-CM-SenderInfo: ystqiiirqxkio6sn3hxhgxhubq/1tbiAgETEmsdBioBeAAAsh
-X-CM-DELIVERINFO: =?B?J8NIQ6aAH6dYjNjDbLdWX9VB7tuq1FdBLAfzgqlswLboOekkiQzWkXxQs/ykEse+A/
-	76NGDB1V+/qPNYJIXrEi074swlqtCrVNoaRi/N1SK2q8kJ1UVR8Mrv1++srXN0Lc4qnnml
-	AABb2Qv0CFcArz8LPUyuca7InqbyWAUhXPeMSNecEBsAiJIreSldpt7AjXOTNQ==
-X-Coremail-Antispam: 1Uk129KBj93XoWxZw4DXFy5Zr17Cw4kXw13trc_yoW5Gry5pr
-	yUGa9ayF4DG3W0va1DAa42vFy5Aa1rJa1xZr93Gw1xZwn8KF92yry8ua4UZFWkArykAa1a
-	yrWUt3yfuFWqvabCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3gc02F40EFcxC0VAKzVAqx4xG6I80ewCY02Avz4vE14v_Xr7v73VFW2AG
-	mfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUO-7kC6x804xWl14x267AKxVW8JVW5JwAFc2x0x2
-	IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC6xCI17AI4xWl
-	84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7
-	IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2
-	z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082
-	IY62kv0487Mc804VCY07AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv
-	7VC0I7IYx2IY67AKxVWUXVWUAwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r
-	1j6r4UM4x0Y48IcxkI7VAKI48JM4xvF2IEb7IF0Fy267kGj4kl4wACY4xI67k04243AVAK
-	zVAKj4xxM4xvF2IEb7IF0Fy26I8I3I1lc2xSY4AK67AK6ry8MxAIw28IcxkI7VAKI48JMx
-	C20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAF
-	wI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCI42IY6xIIjxv20xvE14v26r1j6r1xMI
-	IF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4l
-	IxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8Jr1l6VACY4
-	xI67k04243AbIYCTnIWIevJa73UjIFyTuYvjxU2BTYUUUUU
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 12 Dec 2026 21:16:39 +0800
+Message-Id: <DNIS6TNOPXNB.3F024PYU8OT1Y@linux.dev>
+Cc: "Linus Walleij" <linusw@kernel.org>, "Bartosz Golaszewski"
+ <brgl@kernel.org>, "Conor Dooley" <conor@kernel.org>, "Rob Herring"
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Paul
+ Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert
+ Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
+ <linux-gpio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux-riscv@lists.infradead.org>, <devicetree@vger.kernel.org>
+Subject: Re: [PATCH 2/3] riscv: dts: canaan: add GPIO controllers for K230
+From: "Ze Huang" <huang.ze@linux.dev>
+To: "Conor Dooley" <conor.dooley@microchip.com>, "Ze Huang"
+ <huang.ze@linux.dev>
+X-Mailer: aerc 0.22.1.r2.gd81c772c
+References: <20261209-zehuang-k230-b4-gpio-v1-0-f9689c56d2f2@linux.dev>
+ <20261209-zehuang-k230-b4-gpio-v1-2-f9689c56d2f2@linux.dev>
+ <20261211-justice-afford-360cb953ca81@wendy>
+In-Reply-To: <20261211-justice-afford-360cb953ca81@wendy>
 
-ZmltY19yZW1vdmUoKSBkaXNhYmxlcyB0aGUgR0FURSBhbmQgQlVTIGNsb2NrcyB3aGlsZSB0aGUg
-aW50ZXJydXB0IHJlcXVlc3RlZApieSBkZXZtX3JlcXVlc3RfaXJxKCkgaW4gZmltY19wcm9iZSgp
-IGlzIHN0aWxsIGluc3RhbGxlZC4gIFRoZSBJUlEgZGV2cmVzCmFjdGlvbiBydW5zIG9ubHkgYWZ0
-ZXIgcmVtb3ZlKCkgcmV0dXJuczsgYW4gaW50ZXJydXB0IGluIHRoYXQgd2luZG93IGVudGVycwpm
-aW1jX2lycV9oYW5kbGVyKCkgYW5kIGFjY2Vzc2VzIHRoZSBGSU1DIHJlZ2lzdGVyIHdpbmRvdyB3
-aXRoIHRoZSBjbG9ja3Mgb2ZmLgoKT24gYSByZWFsIFNvQyB0aGUgZ2F0ZWQgYmxvY2sgYWJvcnRz
-IHRoZSBhY2Nlc3MuICBJbiB0aGUgdGVzdCBlbnZpcm9ubWVudCB0aGUKY2xvY2sgZ2F0ZSBpcyBt
-b2RlbGxlZCBieSBtYWtpbmcgdGhlIGRyaXZlcidzIGlvcmVtYXAoKWVkIHJlZ2lzdGVyIHdpbmRv
-dwpub24tcHJlc2VudCB3aGlsZSB0aGUgY2xvY2sgaXMgZGlzYWJsZWQ7IHRoZSBhY2Nlc3MgdGhl
-biBmYXVsdHMgaW4gdGhlIGRyaXZlcjoKCiAgQlVHOiB1bmFibGUgdG8gaGFuZGxlIHBhZ2UgZmF1
-bHQgZm9yIGFkZHJlc3M6IGZmZmZjOTAwMDAxZGUwMDgKICAjUEY6IHN1cGVydmlzb3IgcmVhZCBh
-Y2Nlc3MgaW4ga2VybmVsIG1vZGUKICAjUEY6IGVycm9yX2NvZGUoMHgwMDAwKSAtIG5vdC1wcmVz
-ZW50IHBhZ2UKICBPb3BzOiBPb3BzOiAwMDAwIFsjMV0gU01QIEtBU0FOIE5PUFRJCiAgV29ya3F1
-ZXVlOiBldmVudHMgZG9fbnAgW2dhdGVfc3R1Yl0KICBSSVA6IDAwMTA6ZmltY19od19jbGVhcl9p
-cnErMHgzMS8weDUwIFtzNXBfZmltY10KICBDYWxsIFRyYWNlOgogICA8SVJRPgogICBmaW1jX2ly
-cV9oYW5kbGVyKzB4MTgvMHgyMzAgW3M1cF9maW1jXQogICA/IF9fcGZ4X2ZpbWNfaXJxX2hhbmRs
-ZXIrMHgxMC8weDEwIFtzNXBfZmltY10KICAgX19oYW5kbGVfaXJxX2V2ZW50X3BlcmNwdSsweDEz
-My8weDU3MAogICBoYW5kbGVfaXJxX2V2ZW50KzB4YTQvMHgxYjAKICAgaGFuZGxlX3NpbXBsZV9p
-cnErMHgxYzYvMHgyNDAKICAgPyBfX3BmeF92aXJxX2ZuKzB4MTAvMHgxMCBbZ2F0ZV9zdHViXQoK
-RnJlZSB0aGUgaW50ZXJydXB0IGJlZm9yZSB0aGUgY2xvY2sgaXMgZGlzYWJsZWQsIHNvIHRoZSBo
-YW5kbGVyIGNhbm5vdCBydW4gb25jZQp0aGUgcmVnaXN0ZXIgd2luZG93IGlzIGdhdGVkLgoKRml4
-ZXM6IDVmZDhmNzM4OGM5YSAoIlY0TC9EVkI6IHY0bDogQWRkIGRyaXZlciBmb3IgU2Ftc3VuZyBT
-NVAgU29DIHZpZGVvIikKQ2M6IHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmcKUmVwb3J0ZWQtYnk6IFl1
-YW5mdSBYaWUgPHl1YW5mdXhpZUBzdHUucGt1LmVkdS5jbj4KU2lnbmVkLW9mZi1ieTogWGlueXUg
-V2FuZyA8eHl3YW5nMjAxOEBzdHUucGt1LmVkdS5jbj4KLS0tCiAKVGVzdGVkIG9uIHY3LjQtcmM2
-IHdpdGggQ09ORklHX0tBU0FOPXkgYW5kIENPTkZJR19ERUJVR19PQkpFQ1RTPXkgaW4gUUVNVS4K
-VGhlIHRlc3QgbW9kdWxlIG1vZGVscyB0aGUgY2xvY2sgZ2F0ZSBieSBtYXJraW5nIHRoZSBkcml2
-ZXIncyBpb3JlbWFwKCllZApyZWdpc3RlciB3aW5kb3cgbm9uLXByZXNlbnQgd2hlbiB0aGUgY2xv
-Y2sgaXMgZGlzYWJsZWQgYW5kIHJlc3RvcmluZyBpdCBhZnRlcgphIHdpZGVuZWQgd2luZG93LiAg
-V2l0aG91dCB0aGlzIHBhdGNoIHRoZSBwYWdlIGZhdWx0IGFib3ZlIGFwcGVhcnMgaW4gMyBvZiAz
-CnJ1bnM7IHdpdGggaXQgYXBwbGllZCB0aGUgc2FtZSB0cmlnZ2VyIHByb2R1Y2VzIG5vIGZhdWx0
-ICgxIHJ1bikuICBUaGUgZHJpdmVyCmlzIHVubW9kaWZpZWQuICBUaGUgdGVzdCBtb2R1bGUgYW5k
-IHJlcHJvZHVjZXIgY2FuIGJlIHByb3ZpZGVkIHByaXZhdGVseS4KCmRpZmYgLS1naXQgYS9kcml2
-ZXJzL21lZGlhL3BsYXRmb3JtL3NhbXN1bmcvZXh5bm9zNC1pcy9maW1jLWNvcmUuYyBiL2RyaXZl
-cnMvbWVkaWEvcGxhdGZvcm0vc2Ftc3VuZy9leHlub3M0LWlzL2ZpbWMtY29yZS5jCi0tLSBhL2Ry
-aXZlcnMvbWVkaWEvcGxhdGZvcm0vc2Ftc3VuZy9leHlub3M0LWlzL2ZpbWMtY29yZS5jCisrKyBi
-L2RyaXZlcnMvbWVkaWEvcGxhdGZvcm0vc2Ftc3VuZy9leHlub3M0LWlzL2ZpbWMtY29yZS5jCkBA
-IC0xMDk3LDcgKzEwOTcsMTAgQEAKIHN0YXRpYyB2b2lkIGZpbWNfcmVtb3ZlKHN0cnVjdCBwbGF0
-Zm9ybV9kZXZpY2UgKnBkZXYpCiB7CiAJc3RydWN0IGZpbWNfZGV2ICpmaW1jID0gcGxhdGZvcm1f
-Z2V0X2RydmRhdGEocGRldik7Ci0KKwlpbnQgaXJxID0gcGxhdGZvcm1fZ2V0X2lycShwZGV2LCAw
-KTsKKworCWlmIChpcnEgPiAwKQorCQlkZXZtX2ZyZWVfaXJxKCZwZGV2LT5kZXYsIGlycSwgZmlt
-Yyk7CiAJcG1fcnVudGltZV9kaXNhYmxlKCZwZGV2LT5kZXYpOwogCWlmICghcG1fcnVudGltZV9z
-dGF0dXNfc3VzcGVuZGVkKCZwZGV2LT5kZXYpKQogCQljbGtfZGlzYWJsZShmaW1jLT5jbG9ja1tD
-TEtfR0FURV0pOwoKCg==
+On Fri Dec 11, 2026 at 10:11 PM CST, Conor Dooley wrote:
+> On Wed, Dec 09, 2026 at 03:07:39AM +0800, Ze Huang wrote:
+>> The K230 SoC contains two Synopsys DesignWare APB GPIO controllers,
+>> GPIO0 at 0x9140b000 and GPIO1 at 0x9140c000, with 32 lines each.
+>>=20
+>> Map the lines to the pinctrl pins with gpio-ranges, so that requesting a
+>> GPIO switches the pad to its GPIO function through the pinctrl driver.
+>>=20
+>> Signed-off-by: Ze Huang <huang.ze@linux.dev>
+>> ---
+>>  arch/riscv/boot/dts/canaan/k230.dtsi | 110 ++++++++++++++++++++++++++++=
++++++++
+>>  1 file changed, 110 insertions(+)
+>>=20
+>> diff --git a/arch/riscv/boot/dts/canaan/k230.dtsi b/arch/riscv/boot/dts/=
+canaan/k230.dtsi
+>> index 6dcb628a960b..d797f3a90921 100644
+>> --- a/arch/riscv/boot/dts/canaan/k230.dtsi
+>> +++ b/arch/riscv/boot/dts/canaan/k230.dtsi
+>> @@ -109,6 +109,116 @@ sysclk: clock-controller@91102000 {
+>>  			#clock-cells =3D <1>;
+>>  		};
+>> =20
+>> +		gpio0: gpio@9140b000 {
+>> +			compatible =3D "snps,dw-apb-gpio";
+>
+> Please add a soc-specific compatible for this integration.
+>
+
+Will do, thanks
+
+> Thanks,
+> Conor.
+
 
