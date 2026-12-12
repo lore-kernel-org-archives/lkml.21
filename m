@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797111007;
-	b=VdQ2465uxrgcwc3m7nKZc1CZzdzcZjEGhnFso5FumQPV33Iu5c5QMSmnR0gBjrf6EYcr
-	 dnEsVbDFrzkjk4yhhtXVTq2oxarTXQjva74092hs6kBGz7mceV00b60IcN9+fCGeiZeHo
-	 FXxI2ck+6gGDpGPVip6V6RR2Sji0Q+qRXBC50+m5cKe7TjOsJrY6hOvDW4/BH17rzRN3y
-	 GwmEVhmmTKPMI4BrQKs/scCzzMesxVDOaGCX29KPh4QXjqsR1XoyGRI/q1/VBwSuEaq/W
-	 RK8YLta4FkUDrrqmHPEyVxX5B5Q7Kjx1iMcw5WM6atnwD00NV71zoO4XV4OoASSoycg==
+	t=1797111008;
+	b=UnZr97X+iGnYPAeOkhI8u1Ol6/azQjqKL5OghXj5yYgACkprLrBTbATas+Nws573Ja+D
+	 VbP8m//pgDBHkakGyWtOl3/MIpTKxa4s2tDQP82AXWquGUQN2J82+wMHCrCMC3PUPgjWJ
+	 KyMWIKfCMXq8ZLJxLdvFldQQAaToo4/s5JHy7zCOMDrVZfwuWrvRe7QTWZXLK4GgY2nv2
+	 B653jUKlvf8l78b0yCPfWKA/JW5vgIat4QgPgK9OOS3ryylMrjgtwvI0N28ov+LL8ENlW
+	 bfoL4kzqqinCBph/6kx3myLqb9bakhZqvxRz1HrQmyicZ7btrXcPvwiBUPruO9J3pJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797111007;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797111008;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=4os/J7hh/NmCEbirKA1Rwjiaj+Iv7zXSPixbbdN5Ibg=;
-	b=dosFEzV5CDduMXBJo1LyS97HOmK7Y84OH3txLf++NJImNpIqMk4W3ainAN9zEEIcoJLg
-	 m+v+O0CP2I3F3bSvr1rj/JX65ZOF8/e2DMxHdAzCj8TWAW9S7gY/GlL5U3xB6L4tiCGCE
-	 rDPtqxcLW9PIgFj74X4KTNicZocoN149MBprEI8/12ReB+BiN34CsHSOKD8vexIf8+kiB
-	 jB2bRjJzHxwjDDp6ai6+C+6jIMfVaUsMG0GxAknmWqA4icrBS/97YMoE32Esu/Z18MvuF
-	 DUie52azHkIo61mjbC2eLaXMOyqKY9kpC4qbfnCiLcbVXqZWtGOtdHXco55kJ+oTCMw==
+	bh=U5Z+N1jJKe3sldAEQ6ISrrRK4Lt/COeeongMPjzxQZ4=;
+	b=LaIR1w9xYC0aHmrXudJ9MZRnKUifw6limq157KjSn38c56F37fGx6t443VV4Wn/tdp9Z
+	 mbsJpfGMy6aKpZ/3VFpgQyE5jJBwA+hAH+2YCGfCU9/dT453yKRWu3qxbFtZbYAUKVXJj
+	 oKT9OgG/VE1Z/UtfwfmGmhjH3N6WE7JDWGk76xM2/P09NeTV6dmtrPIQOt6yzCg+p5aBB
+	 /trl75ozTf2Te81yrSU2UqD/S/fwaYjQrIKCI5QRQJJBNFtQSFRKaRb/0MKlgX7O2zAYT
+	 ca4m1m3UZxGX+tDq2aVlF0oHLQ3b0kVsYEvCV1C+fsWO2rIGnQ8xMYCxMW7SzfTO2BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kFcd4/he";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mbu+kuQx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4F3D606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 21:30:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DBDE606A330
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 21:30:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kFcd4/he
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65D351F01565;
-	Sat, 12 Dec 2026 21:30:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mbu+kuQx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E08561F01565;
+	Sat, 12 Dec 2026 21:30:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797111006;
-	bh=4os/J7hh/NmCEbirKA1Rwjiaj+Iv7zXSPixbbdN5Ibg=;
+	s=k20260515; t=1797111007;
+	bh=U5Z+N1jJKe3sldAEQ6ISrrRK4Lt/COeeongMPjzxQZ4=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=kFcd4/he9pBVYKRoIW2xkKUNs2aJvWE81UP+OGvZQbiHUlC9JtZF4WzJPPYOfyEgG
-	 47JkbUOLfCG/YGVYfFJdrPjsI0b050qBtqM8dGsNerCUS/g3+ZrD/mD7NUpS0zVB7V
-	 UW3F2ycgt3iBrebzF9VP7w0SDLOry80ntf54mQteyM+vXDS59aPpH0D9Ce6R5iXkq+
-	 9zqnO/4jGwOQjy/UsoWeGtSh9IlKOLVODHMSk7MTx5ABcU391FLz2sEUowCV9TDxwM
-	 L0doEej83WGTnmWBUPQOqAde4Vr9iDvZmtmI+Qd3KxdB6FBbcZmG85LcyBFzTbQlEe
-	 E3CNK79tTv3BQ==
+	b=Mbu+kuQxq1p7bB9Bi8dWVWcd0OKARMj6lJ7yXRw6XiBIcUED3ViSUzI4253ZboqFG
+	 jyiC77btLXyTcNvxCY0Fkw9vhZpJ4Z+koXg4dPUIg8jTzcVJsg/hcOx8Veg6N39T9h
+	 lfhMuuBpRFuy47H+STwHf4NP2RIm3z+ov97rWz8Dg6SjBakJ1iml89NTNvQ4/eZcKS
+	 4cJNyJwFIokYSyxSmyPb5fQIdGHYIjjec8IP/iomdC+AdiSR2fFUdFh6qiLWCWsZrq
+	 juYduwaMe6FIdWelKxw3hS/+2D3Rhq81xx7u1QgH9DjJMEGI0UxfxpDEuDu33QsrdG
+	 Py4KhflcYb1mQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B4E3808236;
-	Sat, 12 Dec 2026 21:30:06 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3ADF3808236;
+	Sat, 12 Dec 2026 21:30:07 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,55 +54,45 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [f2fs-dev] [PATCH RESEND 0/9] f2fs: fix stale data exposure on
- failed O_DIRECT writes
+Subject: Re: [f2fs-dev] [PATCH 0/5] f2fs: fix error handling in direct-write
+ fallback and compression paths
 From: patchwork-bot+f2fs@kernel.org
 Message-Id: 
- <179711100515.1495101.2907182916693619227.git-patchwork-notify@kernel.org>
-Date: Sat, 12 Dec 2026 21:30:05 +0000
-References: <20261112143355.2923939-1-jprusakowski@google.com>
-In-Reply-To: <20261112143355.2923939-1-jprusakowski@google.com>
+ <179711100639.1495101.1472696312626569292.git-patchwork-notify@kernel.org>
+Date: Sat, 12 Dec 2026 21:30:06 +0000
+References: <20261207141258.4085122-1-jprusakowski@google.com>
+In-Reply-To: <20261207141258.4085122-1-jprusakowski@google.com>
 To: Jan Prusakowski <jprusakowski@google.com>
-Cc: jaegeuk@kernel.org, chao@kernel.org, ebiggers@google.com,
- linux-kernel@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net
+Cc: jaegeuk@kernel.org, chao@kernel.org, daehojeong@google.com,
+ ebiggers@google.com, linux-kernel@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net
 
 Hello:
 
 This series was applied to jaegeuk/f2fs.git (dev)
 by Jaegeuk Kim <jaegeuk@kernel.org>:
 
-On Thu, 12 Nov 2026 14:33:46 +0000 you wrote:
-> Resending to include Jaegeuk Kim and the mailing lists
-> (linux-f2fs-devel and linux-kernel), which were accidentally omitted
-> from the initial submission. No changes to the patches.
+On Mon,  7 Dec 2026 14:12:53 +0000 you wrote:
+> This series collects five standalone bug fixes found while working on
+> xfstests generic/250 and generic/252 (stale data exposure on failed
+> writes under dm-error). They are split out from the v1 submission [1]
+> so they can be reviewed and merged independently of the deferred
+> block-address update work.
 > 
-> When an O_DIRECT write fails with an I/O error, f2fs can leave the file
-> pointing to blocks that were never written, so reads return whatever the
-> disk contained before, possibly data of a deleted file. xfstests
-> generic/250 and generic/252 check this for direct writes to fallocated
-> blocks under dm-error, and both fail on f2fs. This series fixes them,
-> along with several error handling issues found on the way.
+> [1] https://lore.kernel.org/lkml/20261112143355.2923939-1-jprusakowski@google.com/
 > 
 > [...]
 
 Here is the summary with links:
-  - [f2fs-dev,RESEND,1/9] f2fs: compress: avoid sleeping in atomic context in f2fs_decompress_cluster()
+  - [f2fs-dev,1/5] f2fs: compress: avoid sleeping in atomic context in f2fs_decompress_cluster()
     https://git.kernel.org/jaegeuk/f2fs/c/9b55d6a0e60d
-  - [f2fs-dev,RESEND,2/9] f2fs: compress: abort on read error in prepare_compress_overwrite()
+  - [f2fs-dev,2/5] f2fs: compress: abort on read error in prepare_compress_overwrite()
     (no matching commit)
-  - [f2fs-dev,RESEND,3/9] f2fs: keep old block address when out-of-place write fails to allocate
+  - [f2fs-dev,3/5] f2fs: keep old block address when out-of-place write fails to allocate
     (no matching commit)
-  - [f2fs-dev,RESEND,4/9] f2fs: propagate errors from buffered fallback of O_DIRECT writes
+  - [f2fs-dev,4/5] f2fs: propagate errors from buffered fallback of O_DIRECT writes
     (no matching commit)
-  - [f2fs-dev,RESEND,5/9] f2fs: truncate blocks allocated past EOF by a failed direct write
-    (no matching commit)
-  - [f2fs-dev,RESEND,6/9] f2fs: roll back failed block updates of O_DIRECT buffered fallback
-    (no matching commit)
-  - [f2fs-dev,RESEND,7/9] f2fs: roll back failed block updates of direct writes
-    (no matching commit)
-  - [f2fs-dev,RESEND,8/9] f2fs: compress: fix cleanup when a cluster write fails to be submitted
-    (no matching commit)
-  - [f2fs-dev,RESEND,9/9] f2fs: compress: roll back failed cluster writes of O_DIRECT buffered fallback
+  - [f2fs-dev,5/5] f2fs: compress: don't update i_compr_blocks if the write wasn't submitted
     (no matching commit)
 
 You are awesome, thank you!
