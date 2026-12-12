@@ -1,73 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797108086;
-	b=XN/Jw8ekVTgz1uoN4zvoMLAR2eq1Qx8UsjKOcC/R4UmMXQ+42+1mn+Ixw1LMaBO76Rwe
-	 038M4NfbWoC5VVSsFUqcL8lTVVFF7sSaoc9JEctZVpEswQvzCqu5iBDzmFkoBVO6xlcvA
-	 gu3feH0ZhL4aLGJQPrDxSud5+p3BzC4H0CBfMwm7GdB3rY8QaLiHP1cFOENxw4/YB3htx
-	 UMoYekAL4MPOG9DCVNvk8MpbSW36Iz+h0CrDS9ScGh14LC6mqMX4ukACh5t4BtBZyOIG4
-	 JDKdYyPnoQs5Yq7ZRyIkqdNHBDS2GzvkWebVtwouO/pduBqOXcCHk3ANtA79ci+CT4A==
+	t=1797108119;
+	b=kFCtSwTEh0Nf2yUx4I2gYj/ie5zIgCN24colkqnue34sji3AZmG+ilMHQZHrmwzgFMSu
+	 T13iuKO9jfuh5z7YlKP+krbdg7dMcKXVjPlP4+JbBG9MZE1d4FKFroa25yuRsYAxEmF38
+	 f3qfJkMEagFV/8tQCtQtxJYyE71Zqbh3ACOerGXmHnCPnQYwdUEJJMrap/I0YVWPw08eV
+	 Anff5eW8Sq30Vm7wTCTfaBrVpTUtHRoDqJVxe43LGWrSm7q/Y7MUCqhRdRCmLEILI834m
+	 7aQpNkoMvCuJ+3eGhuSTysLxTg/mURYNDWyzmOtnkrffqO+VyPW9HPoP/tvUzIblmqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797108086;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nKuZX2hrqlAOS5wozEc5vzd5XeRn9kA09o/fn2f6Pbc=;
-	b=ACmhomTfu9En8gUyxVBEXv8wFLD0jpEHIpkq1ujffuNrk7U4zw9s4jYrWl6YhjtIrj0h
-	 6ssyrhLRjBbf4+064/GYsjgCgvz9TdfZM0SpVfETT+QNhSZIysV6WqyOm3mADP1nU2iZ8
-	 w80ZV0Nx/laISVakBFAjLLr+N42NoDmmngBHkLVSNfBppbMUlP7jLyRGYb6/dblheth08
-	 m98GthiIY6r6vf8Li5jQOa32J3gCkfTI3mVcbt01vxKQWOdj0cIeaSx4lVIR09nLXM78N
-	 PDwfDx/HAp0vWVCoCajhsIHdH0n5rT/UY5SinKHdVx1Y9Bo6tWAxeYJAvAidx4O5MIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797108119;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=qYQNKWVsxmE5gylBcCx51kfb3lMdg8Vpk4e4kMHyvfE=;
+	b=iirl/HkiJjx1xqDkcqkUbxYEYzpR8l8eUIAP47vMhGOFeh3I2R4t3SgIbO0QgBd8BUE6
+	 Y7DA5srA0UMo38nnn7fF+tkveAUEA3X9nSeAmBSruyyRh1OJKRdkwYxM6GwsFcJjbLLyU
+	 AKyg25+yYyTzHXnS+e96VPARu22I3CmQxEcHS85OzsWVqdGGAENdm/FwRKDrWBA7S+lrB
+	 sM6PGJZfhSlHAPsO2tM+tDmASULcg4zCqZe00qmynZWWfo9YG/K1rObUijGs7CoV1vcs3
+	 /bbcRoQOLTSwGhZ28slgysltzgJwxRNE/uzrJ9UboXegwHMD+HidT50MNyzlzfh2MqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=szelinsky.de;
-	spf=pass smtp.mailfrom=szelinsky.de;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=TQswbNrl;
-	arc=none smtp.remote-ip=85.214.127.56
-Received: from szelinsky.de (szelinsky.de [85.214.127.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1paWQwh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DAFC606A31A;
-	Sat, 12 Dec 2026 20:41:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DAFC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 14218606A31A;
+	Sat, 12 Dec 2026 20:41:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=TQswbNrl
-Received: from localhost (localhost [127.0.0.1])
-	by szelinsky.de (Postfix) with ESMTP id 14BA0E830C2;
-	Sat, 12 Dec 2026 21:41:23 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
-	s=mail; t=1797108083;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=nKuZX2hrqlAOS5wozEc5vzd5XeRn9kA09o/fn2f6Pbc=;
-	b=TQswbNrlpKOJ8ryAOXFIeE2wK3grEMbGHBHxltfq98ZKT7b+8SLOjvtb0Tj4IX4wDEPnEt
-	fpHn2ujicOs4eXdYOhlUBd4e/ZN6KbOMNGnUgVPI8vCmoKt+d6xtVh69KJQQnqm6nLWxMr
-	hggJRoo2AXmKYKw+aWd6LbC+PudL+uxhhliBkSnM6bYDzo405zvhlcT6yDqK4OvQLy2/F9
-	8Nn/ErQwhL5DNG2wPr3iEENeGeoVUgBTpmy4qDI8Thgodz940QzpwOGNKUKzIe1nVxcJiK
-	9WU+hViUV4D9yGh9vuR3tugSVZFtanQi9b6wBX5TajET/Imr30p1ZEVs40jQvQ==
-X-Virus-Scanned: Debian amavis at szelinsky.de
-Received: from szelinsky.de ([127.0.0.1])
- by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
- id FS3T4cGKc-tj; Sat, 12 Dec 2026 21:41:23 +0100 (CET)
-Received: from p14sgen5.lanhh (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
-	by szelinsky.de (Postfix) with ESMTPSA;
-	Sat, 12 Dec 2026 21:41:22 +0100 (CET)
-From: Carlo Szelinsky <github@szelinsky.de>
-To: Kory Maincent <kory.maincent@bootlin.com>,
-	Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next] net: pse-pd: pd692x0: log a firmware problem only once
-Date: Sat, 12 Dec 2026 21:41:17 +0100
-Message-ID: <20261212204117.2705444-1-github@szelinsky.de>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1paWQwh
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 15E671F01562;
+	Sat, 12 Dec 2026 20:41:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797108118;
+	bh=qYQNKWVsxmE5gylBcCx51kfb3lMdg8Vpk4e4kMHyvfE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=k1paWQwhlUWNjhmcoxEgspGb7K6ydRyRCp/8+p5XmBgJUjiByIpW77WOZRBTXvAu9
+	 9DwQ9XwoXz1kDPgD+xq9+FYLabnHISV3pQYo0Ys/RgzXbRY22VMMGatIMJeJxc/9aS
+	 GPNZWMHJVv7+Qk3yiudhdczNH8n/4GdGTtDXCGkXgdfjP8MDTEmHzkev/oedwV0idp
+	 ZhGudbMj7SlmPhCYS3Lfh2EzL30s2YbPGTvzpHdSiu/ZqLq686gEzUVEP1QGY6OjPR
+	 +6omRtlrZUX/rEFwvjbe1eMwgj7cK+d5UsJbL8Q9ZQwGkXag4EaKDrIO0F5Ck7vPCC
+	 guWefd991fm7g==
+Date: Sat, 12 Dec 2026 21:41:21 +0100
+From: Nicolas Schier <nsc@kernel.org>
+To: Stephen Brennan <stephen.s.brennan@oracle.com>
+Cc: bpf@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-modules@vger.kernel.org,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	Alan Maguire <almagui@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Omar Sandoval <osandov@osandov.com>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Shuah Khan <shuah@kernel.org>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>
+Subject: Re: [PATCH] bpf: rename BTF ".inline" to ".extra"
+Message-ID: <ax2xcUEG8504_-T1@levanger>
+Mail-Followup-To: Nicolas Schier <nsc@kernel.org>,
+	Stephen Brennan <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-modules@vger.kernel.org, Aaron Tomlin <atomlin@atomlin.com>,
+	Alan Maguire <almagui@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Omar Sandoval <osandov@osandov.com>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Shuah Khan <shuah@kernel.org>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>
+References: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,96 +102,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="jhL2h6T8ts/zYF9n"
+Content-Disposition: inline
+In-Reply-To: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
 
-With an old or broken firmware, or during an update, most driver ops
-log an error on each call. A tool that reads the PSE status in a loop
-fills the log with the same line.
 
-Log the message only when the error changes. The caller still gets
-the error code. A failed update does not always log a line, so clear
-the logged error when an update starts. The next op then logs the
-state again.
+--jhL2h6T8ts/zYF9n
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
----
-Build tested only. I do not have pd692x0 hardware. Kory, can you test
-it? The AI review of the PSE LED series found this flood:
-https://lore.kernel.org/r/179677684920.3148.12008346487296489577@kernel.org
+On Fri, Dec 11, 2026 at 10:46:55AM -0800, Stephen Brennan wrote:
+> The ".inline" BTF may soon contain more data than just inline function
+> call sites. To reflect this, adjust the component naming to use "extra"
+> rather than "inline". This means:
+>=20
+>  * The ELF section becomes .BTF.extra
+>  * The kernel module name becomes btf_vmlinux_extra
+>  * The sysfs file suffix becomes .extra
+>  * The Kconfig becomes CONFIG_DEBUG_INFO_BTF_EXTRA
+>=20
+> In addition to these global renames, adjust local variable names and
+> comments to refer to "extra" BTF rather than "inline" where appropriate.
+> There are no intended changes to the BTF itself. This is just a rename.
+>=20
+> Note that the config name is changed without a transitional step to
+> migrate old configurations. Users who built a config on the old
+> BTF_INLINE name will need to update it.
+>=20
+> Signed-off-by: Stephen Brennan <stephen.s.brennan@oracle.com>
+> ---
+>=20
+> Hi Alexei, Andri, Alan,
+>=20
+> Although the discussion on the BTF global variable approach [1] is
+> ongoing, it seems like there is concensus that .BTF.inline should have a
+> more broad name like ".BTF.extras", and that this should happen soon --
+> before tools begin consuming it. This patch does that rename.
+>=20
 
-The stuck PREPARE state and the race at the start of an update are
-fixed by my pd692x0 series for net:
-https://lore.kernel.org/r/20261212203813.2704048-1-github@szelinsky.de
+[...]
+> diff --git a/.gitignore b/.gitignore
+> index f3efefe2db77a..0f76aae80596e 100644
+> --- a/.gitignore
+> +++ b/.gitignore
+> @@ -73,7 +73,7 @@ modules.order
+>  /vmlinux.symvers
+>  /vmlinux.thinlto-index
+>  /vmlinux.unstripped
+> -/vmlinux.BTF.inline
+> +/vmlinux.BTF.extra
+>  /vmlinux-gdb.py
+>  /vmlinuz
+>  /System.map
+> diff --git a/Makefile b/Makefile
+> index f60562fdd64b3..50653a3655bd9 100644
+> --- a/Makefile
+> +++ b/Makefile
+> @@ -1781,7 +1781,7 @@ endif # CONFIG_MODULES
+>  CLEAN_FILES +=3D vmlinux.symvers modules-only.symvers \
+>  	       modules.builtin modules.builtin.modinfo modules.nsdeps \
+>  	       modules.builtin.ranges vmlinux.o.map vmlinux.unstripped \
+> -	       vmlinux.BTF.inline \
+> +	       vmlinux.BTF.extra \
 
- drivers/net/pse-pd/pd692x0.c | 32 ++++++++++++++++++++++++++------
- 1 file changed, 26 insertions(+), 6 deletions(-)
+iff this renaming will take place after v7.4, please keep the old entry
+in .gitignore and add a line for vmlinux.BTF.inline to
+scripts/remove-stale-files.
 
-diff --git a/drivers/net/pse-pd/pd692x0.c b/drivers/net/pse-pd/pd692x0.c
-index 665c1aaea981..2619bb38a5c1 100644
---- a/drivers/net/pse-pd/pd692x0.c
-+++ b/drivers/net/pse-pd/pd692x0.c
-@@ -100,6 +100,7 @@ struct pd692x0_priv {
- 	struct device_node *np;
- 
- 	enum pd692x0_fw_state fw_state;
-+	int fw_logged_err;
- 	struct fw_upload *fwl;
- 	bool cancel_request;
- 
-@@ -398,21 +399,36 @@ static struct pd692x0_priv *to_pd692x0_priv(struct pse_controller_dev *pcdev)
- 
- static int pd692x0_fw_unavailable(struct pd692x0_priv *priv)
- {
-+	int ret;
-+
- 	switch (priv->fw_state) {
- 	case PD692X0_FW_OK:
--		return 0;
-+		ret = 0;
-+		break;
- 	case PD692X0_FW_PREPARE:
- 	case PD692X0_FW_WRITE:
- 	case PD692X0_FW_COMPLETE:
--		dev_err(&priv->client->dev, "Firmware update in progress!\n");
--		return -EBUSY;
-+		ret = -EBUSY;
-+		break;
- 	case PD692X0_FW_BROKEN:
- 	case PD692X0_FW_NEED_UPDATE:
- 	default:
--		dev_err(&priv->client->dev,
--			"Firmware issue. Please update it!\n");
--		return -EOPNOTSUPP;
-+		ret = -EOPNOTSUPP;
-+		break;
- 	}
-+
-+	/* The ops call this often, so log only when the error changes */
-+	if (ret != priv->fw_logged_err) {
-+		if (ret == -EBUSY)
-+			dev_err(&priv->client->dev,
-+				"Firmware update in progress!\n");
-+		else if (ret)
-+			dev_err(&priv->client->dev,
-+				"Firmware issue. Please update it!\n");
-+		priv->fw_logged_err = ret;
-+	}
-+
-+	return ret;
- }
- 
- static int pd692x0_pi_enable(struct pse_controller_dev *pcdev, int id)
-@@ -1565,6 +1581,10 @@ static enum fw_upload_err pd692x0_fw_prepare(struct fw_upload *fwl,
- 	enum pd692x0_fw_state last_fw_state;
- 	int ret;
- 
-+	/* An update can fail without a log line, so let the next op log
-+	 * the state again.
-+	 */
-+	priv->fw_logged_err = 0;
- 	priv->cancel_request = false;
- 	last_fw_state = priv->fw_state;
- 
--- 
-2.43.0
+Thanks.
 
+--=20
+Nicolas
+
+--jhL2h6T8ts/zYF9n
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEh0E3p4c3JKeBvsLGB1IKcBYmEmkFAmsdsWAACgkQB1IKcBYm
+EmkfPxAAgXNysjxipsi9/r3jbMkfREwbOm01rd+gmF2WW6oAlCOiWtd0Njo3VykA
+eWgkVLR1lgyHijleh1C7hdM2Bj/az0FAVrObU9GNBPZaPZKh1nV/4LPSOhLhYRvT
+TWDABw9DsMWI2VlMxDH9D9Ry+L/DKpvZMdjhF5XxWhFmAJu2LdOYIRkGdL7Ldsaw
+056oTHruY4Kqt3ZZnVYCA6+OQdSPSezWZ2/qljJ8S9//hdxHFodkTB7A42nCaiNw
+PlFR03R1HYrpDuY0MhEeyMF3aYg9iziSIgVs8dNAnUnBamo1CZGXyPascNFfoe+U
+LO8q+oUT0v+GEvVzzI8CG+OQDQMOpV/A0DWV7KlGef/yYV7smPrB8jL3lTo7CQVl
+7UrpHtJi4pJJzsdsmW688Zj/DHtRsHvMa3NXTfIi2bUfLvuyD8T3gmMkugjDi3nP
+wcnu+hGXpEpdcjDBuyY5ediZTNcZm4ZrLt7s67jqtUBHYKuXFNz7XwjP7DIUhwhD
+bEFgfN7ASOS0rxnGr+cuoiJ7ZKXuHHE7xCwPuDZjRXwZnqNo4cl8VRtNA+4jlNhx
+t9/+76mQzgwjYOhs+9eT0SySbMgEGy8wkrjO1Sdf8ei7P0QEid6qOJJKDMxRn4nb
+m7YXDKpwd+CAcYjZs+nBGzuihsh1E0HttSADzVnYxxF+Ou0Wlhw=
+=DP83
+-----END PGP SIGNATURE-----
+
+--jhL2h6T8ts/zYF9n--
