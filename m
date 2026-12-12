@@ -1,62 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.237
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797040004;
-	b=Yq4WhEuHavXQ7D+jWQs1/t9u+163fY3xY/BnAPSfl+CnLyVshWW+YR8de8bfGA/sKbKz
-	 13IXzHdByEHAMO6IFoBr2okqkH0nwLaNqpVtq8WAH34nvOBu74LUbOnjx7XeuMovQF0gO
-	 I9BNPtgCcPtvT4AQ9PNN1C/EQkYv2PGmua+SErgRi3HIqjkq4ktqeNdZ6tUsSKSzoRdcq
-	 girOtHcDUqmgyTrB0Ct07Ix9WT5yIbYhBSM+wK9laMvuQLyI/STMk3jPbV6HT7OBcT1OU
-	 m1nnUCxHrwJH3SDohJxNC9zhjGsN1B/xcWZoS1uQUWpDYQAqEoupprLi/kJgkHVCOWA==
+	t=1797040122;
+	b=Y1Ub+kgboTsos8oi1RUUJCWIzK3N/7Cw6X/1+wI709gLziVZenWy63awITz600Fck/NA
+	 uj+oyrJJZH8exIFXCGGPGDtniPmA8h0JPN7upcVdSKxVxsGCM2wZIWJLiLqPQB9w8Zrgi
+	 oiQF8Zy9kkkRf4PDWe346efQ6vZGBEiz11f6ng4QwibHUSj+xe0v0rA3NbpLLm/Y5R60M
+	 C41EBHjsoaA5/OpGktd5e5IRR85rle8mgS/Tgww2LRGj8OqfdVihvk+K8rnistoAFM0Jt
+	 UjmttjvRxCdABNGdMqCXBR1XYOM7tUrxbDpyyFZBynxogxjHhK2oUpbFe0EI7JAUahA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797040004;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=BjXywqQt94DEBY5EsOdpO0omc78tYcNG2Hn7pt8M9U0=;
-	b=U9imwYBcfdqXauAKo0yA3UwE/0yg81Pen12wN2bgZg0hy6gWU0KNKL7ytN95sQOaaeUl
-	 sg+WoIMYaKB+YG+QS8e/Dhbp9N9W0HSgZ4C6CtfryyIzcwoemNUQKwgbwuu7UMMkgUoQJ
-	 oXolVTKZx14xF1oCsKesUDaNCEZ8IzoC6xaTVFdGbXjYNH09B03zufC4lbMxBwtQT7qTJ
-	 XoJCisRvYs4nXUm8Zr8SfMaeP8T/MWrLcEBe2vIrGhlnCS+jktJtJ09nHj7vUT247O+0Z
-	 oAexlmvliHiL3IbFW7ZZ8mwOsmr8J+K1Y8J3m8yDx28a6kw3XPFBclC4rV02xpQ5Vug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797040122;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Date:Content-Type:
+	 Content-Transfer-Encoding:From:Message-ID:TLS-Required:Subject:To:Cc:
+	 In-Reply-To:References;
+	bh=GdVtu4GI4iyHYh0ymuxkasVrZlzYQnTqiKQxsVO6NyA=;
+	b=EI2FASydaCiLfOkh3RWS2C5WeqeQ6/g3RPLaCw2UhlRG9h+XcTAiHEkGP2ZKzVwVHeMA
+	 WQyaVYHdy9QAqjsKMUEc8/YVRHz1OBCMAAJtIUJZvBiu6Ia2zdXAhZh71d1W0JTxmQdm6
+	 fWywppEAKaZm6pcqOmo+YgMDFfRzQjmyPfyYUhAB4J/W+rM1LElTQaI4aE1cQBJ8cnAW9
+	 p2S+OsNJf6KJXvRxWr6M0Tm7UftH4/M49hliGNb2uuqj+zUOeEizHrFv832/I6nSnTCfs
+	 FPIsEaqNRmogYlbswpyuu7BIP6BGn1QYOBDdTk8qc3kEQ/9K9xQDv1GmhroJCCxSXuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZhAVLnQq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=K9QIh43B;
+	arc=none smtp.remote-ip=95.215.58.237
+Received: from mta1.migadu.com (out-237.mta1.migadu.com [95.215.58.237])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC130606A31D;
-	Sat, 12 Dec 2026 01:46:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18A51606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 01:48:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18A51606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZhAVLnQq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B41211F01562;
-	Sat, 12 Dec 2026 01:46:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797040004;
-	bh=BjXywqQt94DEBY5EsOdpO0omc78tYcNG2Hn7pt8M9U0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ZhAVLnQq33H/uRKDr/gT+oYBxiG0smrqUyPQhTqguAf/wRv4vGsUkeqvq0WbqY+Oj
-	 sDcTS10iK+Hvzx3dQ6CL1qy18PbF7ml34g33Cj+WkoXc+yn38euj6S+oZvKxuwUuvy
-	 EeV1mu6XY4MnEYWczNwdFZOU1/t0HN7OFleCoimzZE50u4UrpK3T5iBOxw2CVdN4su
-	 DyF7KtZMI64vEZQFwNf07rVYxhaRKuVJ2WIip3/N1psdtFrueucFjALvzi6zuEURbx
-	 IKgKd726LlWN8e0+82TP4k0dqWcXn2VaEhfXiqQ4Me3YxZ2MQ/XZVirs6W+bnJFcIB
-	 Jhwrvi8g7Eb/A==
-Date: Sat, 12 Dec 2026 01:46:35 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
-Cc: Lee Jones <lee@kernel.org>, Jiri Kosina <jikos@kernel.org>, Srinivas
- Pandruvada <srinivas.pandruvada@linux.intel.com>, David Lechner
- <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, Sanjay Chitroda
- <sanjayembeddedse@gmail.com>, Archana Patni <archana.patni@intel.com>,
- linux-input@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 12/12] iio: pressure: hid-sensor-press: Validate raw_len
- before reading samples
-Message-ID: <20261212014635.38d77341@jic23-hlaptop>
-In-Reply-To: <20261211165423.563747b9f8ccea91@analog.com>
-References: <20261211153035.4095032-1-lee@kernel.org>
-	<20261211153035.4095032-13-lee@kernel.org>
-	<20261211165423.563747b9f8ccea91@analog.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=K9QIh43B
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=0Kq/xKkJyi1TqNcQLiSGMfLsTU/zSl3ATr6AYoC8wpc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797040119; v=1; x=1797644919;
+ b=K9QIh43BO6bSbl97SqWLSgLSxeZ9b+GoJlmq28hh0y4YRZsVon/jo/uKneMyF1OwT0rPrD8i
+ u14A5DVjiyhHCuNTMiuQN+8Chbnyg0vCMasGvgVd23p3aCun9QvLd7r04JRN++0LU6MM0Up2PqS
+ UzbEF62F4FtH50zCTLeZQwbQ=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id c588c2420efffb2f;
+	Sat, 12 Dec 2026 01:48:39 +0000
+X-Mizu-Trace-ID: c588c2420efffb2f
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,89 +56,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Date: Sat, 12 Dec 2026 01:48:39 +0000
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
-
-On Fri, 11 Dec 2026 16:54:23 +0000
-Nuno S=C3=A1 <nuno.sa@analog.com> wrote:
-
-> On Fri, 11 Dec 2026 15:29:26 +0000, Lee Jones wrote:
-> > press_capture_sample() unconditionally dereferences raw_data as u32 or
-> > s64 without checking raw_len, causing out-of-bounds reads on short HID
-> > reports.
-> >
-> > Handle 1-, 2-, and >=3D 4-byte pressure fields (returning -EINVAL on
-> > unsupported lengths), and require raw_len >=3D sizeof(s64) for timestam=
-ps.
-> >
-> > Fixes: f64a799b8a49 ("iio: hid-sensors: Added Pressure Sensor driver")
-> > Closes: https://sashiko.dev/#/bug/linux-47e5af2a-d772-46e3-a9ec-eef6a3b=
-60420
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Lee Jones <lee@kernel.org>
-> > ---
-> >  drivers/iio/pressure/hid-sensor-press.c | 20 ++++++++++++++++++--
-> >  1 file changed, 18 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/drivers/iio/pressure/hid-sensor-press.c b/drivers/iio/pres=
-sure/hid-sensor-press.c
-> > index 8b41e1461993..e15dfda34cfa 100644
-> > --- a/drivers/iio/pressure/hid-sensor-press.c
-> > +++ b/drivers/iio/pressure/hid-sensor-press.c
-> > @@ -8,6 +8,7 @@
-> >  #include <linux/platform_device.h>
-> >  #include <linux/module.h>
-> >  #include <linux/slab.h>
-> > +#include <linux/unaligned.h>
-> >  #include <linux/hid-sensor-hub.h>
-> >  #include <linux/iio/iio.h>
-> >  #include <linux/iio/buffer.h>
-> > @@ -181,12 +182,27 @@ static int press_capture_sample(struct hid_sensor=
-_hub_device *hsdev,
-> > =20
-> >  	switch (usage_id) {
-> >  	case HID_USAGE_SENSOR_ATMOSPHERIC_PRESSURE:
-> > -		press_state->scan.press_data =3D *(u32 *)raw_data;
-> > +		switch (raw_len) {
-> > +		case 1:
-> > +			press_state->scan.press_data =3D *(u8 *)raw_data;
-> > +			break;
-> > +		case 2:
-> > +			press_state->scan.press_data =3D get_unaligned_le16(raw_data);
-> > +			break;
-> > +		default:
-> > +			if (raw_len < sizeof(u32)) =20
->=20
-> Can it actually be bigger than u32? WOndering if (raw_len !=3D  sizeof(u3=
-2)) is more correct.
-
-or just follow the approach used for the others.
-
-		case 4:
-			pre...
-			break;
-
-		default:
-			return -EIVNAL;
+From: "Zqiang" <qiang.zhang@linux.dev>
+Message-ID: <b4b16194aff074a5f99f2eef42f572babe486111@linux.dev>
+TLS-Required: No
+Subject: Re: [PATCH] rcutorture: Remove redundant fwd_prog_tasks NULL check
+ in cleanup
+To: paulmck@kernel.org
+Cc: frederic@kernel.org, neeraj.upadhyay@kernel.org, jfern@kernel.org,
+ boqun@kernel.org, rcu@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <88e4e3c1-1e87-4187-b941-d74de80569a8@paulmck-laptop>
+References: <20261211152302.140098-1-qiang.zhang@linux.dev>
+ <88e4e3c1-1e87-4187-b941-d74de80569a8@paulmck-laptop>
 
 >=20
-> > +				return -EINVAL;
-> > +			press_state->scan.press_data =3D get_unaligned_le32(raw_data);
-> > +			break;
-> > +		}
-> >  		ret =3D 0;
-> >  		break;
-> >  	case HID_USAGE_SENSOR_TIME_TIMESTAMP:
-> > +		if (raw_len < sizeof(s64))
-> > +			return -EINVAL;
-> >  		press_state->timestamp =3D hid_sensor_convert_timestamp(
-> > -			&press_state->common_attributes, *(s64 *)raw_data);
-> > +			&press_state->common_attributes,
-> > +			get_unaligned_le64(raw_data));
-> >  		break;
-> >  	default:
-> >  		break;
-> > --=20
-> > 2.56.1.987.g2ec0ab4260-goog =20
+>=20On Fri, Dec 11, 2026 at 11:23:02PM +0800, Zqiang wrote:
 >=20
+>=20>=20
+>=20> The rcu_torture_fwd_prog_cleanup() checks "!rcu_fwds || !fwd_prog_t=
+asks"
+> >  before stopping the forward-progress kthreads. however, the
+> >  forward-progress initialization assigns rcu_fwds only after both
+> >  rfp and fwd_prog_tasks have been successfully allocated, if either
+> >  allocation fails, fwd_progress is reset to 0 and rcu_fwds is not
+> >  published. therefore, whenever rcu_fwds is non-NULL, the fwd_prog_ta=
+sks
+> >  must also be non-NULL.
+> >=20=20
+>=20>  This commit therefore remove fwd_prog_tasks NULL check.
+> >=20=20
+>=20>  Signed-off-by: Zqiang <qiang.zhang@linux.dev>
+> >=20
+>=20This added overhead only happens once per run of a stress test, far f=
+rom
+> anything resembling a fastpath. Might it be better to retain the extra
+> test in order to be more robust with respect to possible future changes
+> to the initialization code?
 
+Ok, got it. I only made this modification from a logical perspective ;-) =
+.
+
+Thanks
+Zqiang
+
+>=20
+>=20 Thanx, Paul
+>=20
+>=20>=20
+>=20> ---
+> >  kernel/rcu/rcutorture.c | 2 +-
+> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> >=20=20
+>=20>  diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
+> >  index d56f168e7faa..40d164aaac83 100644
+> >  --- a/kernel/rcu/rcutorture.c
+> >  +++ b/kernel/rcu/rcutorture.c
+> >  @@ -4297,7 +4297,7 @@ static void rcu_torture_fwd_prog_cleanup(void)
+> >  int i;
+> >  struct rcu_fwd *rfp;
+> >=20=20
+>=20>  - if (!rcu_fwds || !fwd_prog_tasks)
+> >  + if (!rcu_fwds)
+> >  return;
+> >  for (i =3D 0; i < fwd_progress; i++)
+> >  torture_stop_kthread(rcu_torture_fwd_prog, fwd_prog_tasks[i]);
+> >  --=20
+>=20>  2.48.1
+> >
+>
