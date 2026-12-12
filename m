@@ -1,64 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797100042;
-	b=gJlA1QKoQ1DsijBcQyYox81CPEnP6h/zrg+guIqHX/tWp8fpzEAMp0EvptIkmGbtekVK
-	 3VsmFzTlosz9bKnQyC+5qLtj3xYvMb7fky0oaaPgtaFBK/eE0+jxpjJ1RJWoFgFJW7X49
-	 nzEDQvteYhf1oa4jPowBmWigA3kUGEvzcXuP7a7wz+mtZbjkp6gquEhzZ9b/zHXLkeFLP
-	 2qHyl0Kog/atzySQzHpsOtNXYJpw56LaxdUjf4ZHmR1zZOr/cSULdLzHwtbtKyeD/fwcl
-	 JZr2wrD/2MRer2/Syyr13pO19GBzMP12QD+tk+F9Unq7tTAWx1caPe01hGMWXyQxy4g==
+	t=1797100117;
+	b=SfhJmfh8kuOYSby/yK+NFkO1bGKOpEjhn7HcMAOIy49fZfDcPMt5LSa8Nf6NwqW3LsXW
+	 hAnDoxtz2vOnz1TcksHko5wJZlw1edWXR25mqucsvnBvaQPIBYc7lDGF0N+QZFzrmBreh
+	 PoxxV9NgvoCZz7BbNMvdYT1TKMeGga6hh/RkHuUeIdjwKZteG6GbdjcjFRIzUPBOgOqKh
+	 KaOfdUohzPEdub+qGwyK3ftsbs6pUnpORV76zhMnFWBx9qsnO+MZuQ0vWqev4ovC7ZUWo
+	 x48CRZ8/NGaPhlccAnqzELkqe4nEE6Buoew7TrQ+VDg0GRD81mchEoPYQMqlDVqos+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797100042;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Message-ID:In-Reply-To:
-	 References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Correlation-ID;
-	bh=7v0CilhftzdqQhBTBuKRar+qx9Oz0NYf7OpdO+PlTnI=;
-	b=qyu3GjIamuDgujHjIccjDSg+gsKkiOMbz6BnTnoLy46gpeuK2S7RWIwOweUw6M7PNgtX
-	 N6US7ysYIK7gUDFPF4YzHqLFEe8Qp05Uv3JOOMtkywnxS9CQEVc39WHq7Suld5m7x2iYX
-	 nLuik5YuO/MphjVHfkvglmeQLArzsRf8DSrJF7K5EtipBaSCc/2WdCxjLpcFQVdHXNJz5
-	 4uG4fVpZwll7RseuuCjY/0HhA9+Mex9lSfljDq5V8cWLCzbQmvow3tPMfEE8YtCr52/t5
-	 XtLMhL2qVcXOSWcqzqPq4cBODzYGxF26f/G3oyjoraVJgUoR7Xj+xSoPNeUCPzLxTBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797100117;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=b7iE9ofbdER536j1PFlcsTlyZc0b1gO/4l8rvbfq9Zk=;
+	b=sKtD+msp+frAUh+BVBGd6QGZeTyzdTSCiOkL742uUjSpXkBleZsQBMd97bEd68ont7Ep
+	 an1+HTk5goX4epXlELMQ8YtWYCaDWqV1FVYQjCW6XoOleZuC5Zv004t45nBrl8qqAnAKm
+	 KTjaRLuGurNVMsI9/muP+EkqJ2uCpKEpY6EZUOV4TUCIVBZcKe5vlnuvYi2b3EtLmK2lE
+	 qSxiIg62iTyErzYQA6PZscGj7pFdZM6oLQA/BpPdkik2o8VgReEhdd0GDowUbBtw3rJA/
+	 LP4p+cQuU7OSIhMX6yzCPDvj720ar52fK60HwvTkKD/EfbCuWACtbrOjr0uw9aPuaOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BSzeVPeU;
-	arc=none smtp.remote-ip=91.218.175.45
-Received: from mta0.migadu.com (out-45.mta0.migadu.com [91.218.175.45])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F4Gg6Y+k;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD9D8606A325
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 18:27:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD9D8606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F39D606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 18:28:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F39D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BSzeVPeU
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7v0CilhftzdqQhBTBuKRar+qx9Oz0NYf7OpdO+PlTnI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797100038; v=1; x=1797704838;
- b=BSzeVPeUS5EjTyQcaDp/R8EGPO5cgExxvcOjs+Fi+uGEn/LHekrXK54OYcYxOfObF2dZc++p
- KgHPlQlPQFr2tH0rZEjrLlCisAnuOU53ORirKM4zWROKm3dyfDIQ3ymIrYkz0jNDd/dNYKN44Ut
- REHjOg0rBRC7/Xm32h25zQQQ=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b5c872f744ca9bbd;
-	Sat, 12 Dec 2026 18:27:18 +0000
-X-Mizu-Trace-ID: b5c872f744ca9bbd
-X-Migadu-Flow: FLOW_OUT
-Date: Sat, 12 Dec 2026 19:27:18 +0100
-From: Denis Benato <denis.benato@linux.dev>
-To: Fedor Rodichev <fedorrodicev@gmail.com>
-Cc: Corentin Chary <corentin.chary@gmail.com>,
-	"Luke D . Jones" <luke@ljones.dev>, Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-Message-ID: <b0df2b82-581f-4943-8c4a-360ffbc6e54b@linux.dev>
-In-Reply-To: <20261212182323.894024-1-fedorrodicev@gmail.com>
-References: <20261212182323.894024-1-fedorrodicev@gmail.com>
-Subject: Re: [PATCH] platform/asus: asus-armoury: add power limits quirk for
- FX707VV
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F4Gg6Y+k
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c55b2b09e44so314655666b.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 10:28:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797100115; x=1797704915; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=b7iE9ofbdER536j1PFlcsTlyZc0b1gO/4l8rvbfq9Zk=;
+        b=F4Gg6Y+ksZbHpT/eUrw9n99YyUWK4VLBhkUc+aDKtmxJsr1WJjUgtA90Hoyd22Lje0
+         bivNrik5hvRAJNYveDDs45REDsPJWpV1mBwI6NdORxitpBpfgNICu9KOOMqPuxSZc3fj
+         hDc5BBfQYJZ3+yKu3l8JzaIafNx9nzNpKkzrM5AnqZ+MnaUwaiwtPg9urWMSn2ThTrpZ
+         pbavySHn8+M5uNKRoOX/Su8wy0JjUS1mdPnzqo/PAdoInn99oOG4faxd8BDWjVM+7N/h
+         t/GiuI8yKB7hbSWDyuJZo9nvmRfWAuHByV7aLjiIy86LGAtHbF3wsezBCaLGqf6+wwA9
+         NpWg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797100115; x=1797704915;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=b7iE9ofbdER536j1PFlcsTlyZc0b1gO/4l8rvbfq9Zk=;
+        b=TNMhVgC/e3G4IItH+j4byUFlBTSgx/JdAr026iouRm/G6sGslwOdO0JAUMHUu8Aj0y
+         nkEXmozxtDtgcs0HR+/zrweWHyeEKw6jfijZtjEEf9/5i50TO4ZsdikkULnTaRnfjZ9n
+         OFGySLNrK4BQ6VPgc3cPHEGLCWyAEwcgsDNadW0bkerUv+WG3/RDjMBuDVdEMBfioOyw
+         kaFi73gMPZkaTB84LySrp5qpEDaMnEeLvFuAEWgrapTrX7Nmp9I4upz/meRIlTf939em
+         sTP3f90V+gfgKVkNw9pu/rjIF7M+x5LDKAU9CAEC3RIEeWjrSktc2n0gkLExsrkcqeQv
+         QWyg==
+X-Forwarded-Encrypted: i=1; AL+hErErB1eTa7OVwuXyUHPIOj/Lw0lGwWfn8Y9bCUGHE95xfkQJjRtNoXHCniUxSJs6QxqP3uwr7LlwEH0BfV8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1m1QSsuChSaTxaFWzcz/AeEbieFvoKbLoXyvbmMPANIRLFckt
+	WDZu99YdSc1/CmQH9p9e30ULh+ue3UanaFAcjWNvyfNYuOqHABnASJwIhzoh16kv
+X-Gm-Gg: AZFdTZc02mcTooWw0tPQuXp1ThyM5l6H4xVkPnJx6djF9eITY/QzV0j0jyGj0OfXbB/
+	aatyOf0qhXgQncR0pRBU/3Dol0Mpl16aByGqbahAAfiHzo70PiJjbStzbHcHlquhrR7ZTESzhyf
+	oeaH1OOuv82QHwCYRlTA2/tOfhTIBEhGDfA98AziaPlHwdAuB4+Eja2xoKq76L7d4Joc/f1QRwW
+	0l/cOmMWSZi/LV1K6Rr2n1s1mN1iLyx3H1vDuWPmQLBGcR72Qcp+P1zt8DU5wr7Dij5k5eyBpwf
+	A5DnyjTF3R1aDOElavTqn5dGOgSV9zXilZIXR/E2wI411CVIhU9y8PWmJgagILWrn/p+MzHeSJB
+	qpfmKjB4PrVXKL3AOeMtuW2Z7mG+jHbIQ+mL16EeDmFqOfNET/RgbrPu5+heuc74HENiJNhJEea
+	BQD/P3yqFynf7lvdDzIujdDmWvWk54WTjMYz6cPf0XQZ/KM2+u7sIU0BXYWcEE8Agkog4MYOA+F
+	l/W8ysSRdnU7Leryv8622bj1BRfn4h3CnGfhpM4vU6YGrUiMDEMVK8e+0t9Tg6DQdgTx2bofTNy
+	dMAMF3J7TW6PUS5bQpmc2cFgGjN58E1YYwCWyERGRddFmY46XL9ii8B8/vcUF35JqGUvhSf+wWU
+	I/tF4bA==
+X-Received: by 2002:a17:907:519a:b0:c52:3373:80bb with SMTP id a640c23a62f3a-c55f3841e88mr100505366b.6.1797100115274;
+        Sat, 12 Dec 2026 10:28:35 -0800 (PST)
+Received: from localhost (89-68-83-101.dynamic.play.pl. [89.68.83.101])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d099265esm213321966b.48.2026.12.12.10.28.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 10:28:33 -0800 (PST)
+From: Michal Gagos <michal.gagos.dev@gmail.com>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: linux-rtc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] rtc: ds1305: Use %4ph to dump alarm registers
+Date: Sat, 12 Dec 2026 19:28:32 +0100
+Message-ID: <20261212182832.12732-1-michal.gagos.dev@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,99 +95,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Correlation-ID: <b0df2b82-581f-4943-8c4a-360ffbc6e54b@linux.dev>
+Content-Transfer-Encoding: 8bit
 
-12 dic 2026 19:23:33 Fedor Rodichev <fedorrodicev@gmail.com>:
+The register offsets DS1305_SEC through DS1305_WDAY are contiguous
+(0x00..0x03). Replace the manual byte-by-byte hex format with %4ph
+format.
 
-> Add a power limits quirk entry for the ASUS TUF Gaming F17 FX707VV
-> (Intel Core i7-13620H, NVIDIA GeForce RTX 4060 Laptop GPU).
->
-> Without this entry the driver logs "No matching power limits found for
-> this system" and reading the PPT and NVIDIA power attributes returns
-> -ENODEV.
->
-> Limits and defaults were read from the ASUS Armoury Crate configuration
-> (ThrottleGear_FX707VV.xml, v1.0.3):
-> - AC: PL1 28-135 W (default 115 W), PL2 28-135 W, NVIDIA Dynamic Boost
-> =C2=A0 5-25 W, NVIDIA Thermal Target 75-87 C
-> - DC: PL1 25-45 W, PL2 35-60 W, NVIDIA Thermal Target 75-87 C
->
-> The issue was diagnosed and this patch was drafted with the help of an
-> AI coding assistant (Gemini); I reviewed and tested the result on
-> hardware (BIOS FX707VV.332, 2025-10-01).
->
+Signed-off-by: Michal Gagos <michal.gagos.dev@gmail.com>
+---
+ drivers/rtc/rtc-ds1305.c | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-Reviewed-by: Denis Benato <denis.benato@linux.dev>
-
-> Signed-off-by: Fedor Rodichev <fedorrodicev@gmail.com>
-> ---
-> drivers/platform/asus/asus-armoury.h | 27 +++++++++++++++++++++++++++
-> 1 file changed, 27 insertions(+)
->
-> diff --git a/drivers/platform/asus/asus-armoury.h b/drivers/platform/asus=
-/asus-armoury.h
-> index 8a14c1a30..12297a647 100644
-> --- a/drivers/platform/asus/asus-armoury.h
-> +++ b/drivers/platform/asus/asus-armoury.h
-> @@ -1227,6 +1227,33 @@ static const struct dmi_system_id power_limits[] =
-=3D {
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .requi=
-res_fan_curve =3D true,
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 },
-> =C2=A0=C2=A0=C2=A0 },
-> +=C2=A0=C2=A0 {
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .matches =3D {
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 DMI_MATCH(D=
-MI_BOARD_NAME, "FX707VV"),
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 },
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .driver_data =3D &(struct power_dat=
-a) {
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .ac_data =
-=3D &(struct power_limits) {
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .ppt_pl1_spl_min =3D 28,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .ppt_pl1_spl_def =3D 115,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .ppt_pl1_spl_max =3D 135,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .ppt_pl2_sppt_min =3D 28,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .ppt_pl2_sppt_max =3D 135,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .nv_dynamic_boost_min =3D 5,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .nv_dynamic_boost_max =3D 25,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .nv_temp_target_min =3D 75,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .nv_temp_target_max =3D 87,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 },
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .dc_data =
-=3D &(struct power_limits) {
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .ppt_pl1_spl_min =3D 25,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .ppt_pl1_spl_max =3D 45,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .ppt_pl2_sppt_min =3D 35,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .ppt_pl2_sppt_max =3D 60,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .nv_temp_target_min =3D 75,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .nv_temp_target_max =3D 87,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 },
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .requires_f=
-an_curve =3D true,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 },
-> +=C2=A0=C2=A0 },
-> =C2=A0=C2=A0=C2=A0 {
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .matches =3D {
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 DMI_MA=
-TCH(DMI_BOARD_NAME, "FX707ZC4"),
-> --
-> 2.56.1
+diff --git a/drivers/rtc/rtc-ds1305.c b/drivers/rtc/rtc-ds1305.c
+index 20c6e4cfd1df..171f0c1b7860 100644
+--- a/drivers/rtc/rtc-ds1305.c
++++ b/drivers/rtc/rtc-ds1305.c
+@@ -292,9 +292,7 @@ static int ds1305_get_alarm(struct device *dev, struct rtc_wkalrm *alm)
+ 	if (status < 0)
+ 		return status;
+ 
+-	dev_vdbg(dev, "%s: %02x %02x %02x %02x\n",
+-		"alm0 read", buf[DS1305_SEC], buf[DS1305_MIN],
+-		buf[DS1305_HOUR], buf[DS1305_WDAY]);
++	dev_vdbg(dev, "%s: %4ph\n", "alm0 read", &buf[DS1305_SEC]);
+ 
+ 	if ((DS1305_ALM_DISABLE & buf[DS1305_SEC])
+ 			|| (DS1305_ALM_DISABLE & buf[DS1305_MIN])
+@@ -357,9 +355,7 @@ static int ds1305_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
+ 	buf[1 + DS1305_HOUR] = hour2bcd(ds1305->hr12, alm->time.tm_hour);
+ 	buf[1 + DS1305_WDAY] = DS1305_ALM_DISABLE;
+ 
+-	dev_dbg(dev, "%s: %02x %02x %02x %02x\n",
+-		"alm0 write", buf[1 + DS1305_SEC], buf[1 + DS1305_MIN],
+-		buf[1 + DS1305_HOUR], buf[1 + DS1305_WDAY]);
++	dev_dbg(dev, "%s: %4ph\n", "alm0 write", &buf[1 + DS1305_SEC]);
+ 
+ 	status = spi_write_then_read(spi, buf, sizeof(buf), NULL, 0);
+ 	if (status < 0)
+-- 
+2.56.1
 
