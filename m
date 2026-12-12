@@ -1,115 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797047929;
-	b=zIJNyzHycVKVDUmOjFaJUHu1GtfAGiOz2+MRyuQbyxDQpB/yS96u6SB1pRgc9nmK3PjL
-	 6RBwN7hZ+8XER1OMQ5bAOXhThOgfQKD7+d/rhOZWKCzFsGRZ/GdtWZK1sl8a0MWxH4dcy
-	 yCTMNSBbwJAfNH8/hoEmRs+7KX1K6UKx1LUKj65FttQhoGUld/7ptPAf5KxZtTk8eVe4z
-	 1Wzb96shDKh8w47aw0o3UAqWj2N3g5+bxv/idYY15QmczhtUgde1WvvICaWWxkuzCh1VA
-	 SM1xX4zmQtR9VL0txkwWjdSYBHtzoGqbpOVVXQNpgxYZYQjqfNcuWfA/jP/I2oHLYbg==
+	t=1797048040;
+	b=ns6YA75m9vBX2UsiB7E3MxSlQmmVg6KbyGHr21PEuHzmt9h73EII8a4nvPwDst+YRUmC
+	 DXi0UFD6BryCA5U64gn9J9AQ/n5oWDMDxrnCjFUwk8GftXVUKCmBo8oAKpF2kEFFxGuuK
+	 Gsveay9oHm+uFGNxsVXpGczmrw2v33b4tRATuww491Y5fUd7/9ryeVrrjMOihOfI3+v9R
+	 wBkokzptKx3v+7EezgLJLWxb5PnX1pLf74DytRXKwcbYcdeOPezP5i95bsaPK47N2Xpe3
+	 FHNOLaiVGw4hO1mwlwRyWe7fWKiOj+KJZjsMN8w79Dztq8Tt6FX/k1JawIjZfv5hv/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797047929;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=v0zyMPRBRpiDgNawwbV0asAnnHPGYQw1FN5Nw1ylizA=;
-	b=HUtDlsWQH6qVSvxY95MuTRWmiFEsZZW8TjWCMGwj41TzFizryB1Mz4prLwAsU5HGeY0j
-	 e4fH2ND0wu50Cor6E9GpGMbEjB9TTmmPnDdz3VfaGy7LhqHd7queRzj2DKQRdInELAyDF
-	 xrtr6srPOaxHRjw6zIa+jdCfANb1qnqZ3LAy1g0ZjDGcU5wCaYdGL8xzWL5BG4rDNaAbx
-	 9IJQxDFLnNmUWceo9fydPaDVR/ThQgknbasjxt2q9IP7VkNKy/wLq7BOoBNFZr8ph9V3r
-	 GdvZ+AXRT0ydLKhwvQYQy3ajOu90Yd0o1EAobUU4QV53z0sSLZj8B7/9q5rYW2rndrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797048040;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:MIME-Version:X-Received:
+	 In-Reply-To:References:Message-ID:Date:Subject:From:To:Cc:
+	 Content-Type;
+	bh=4yPEHpYAU1V6JHBEZDZOr/FAYguEwEM/NjgKK+XFSCA=;
+	b=TImL8likQAYrlrs74s4ODh5+ITw3IbVbMPdfwP93E20bej4DUzhcGCTcifkS3Z0QAbjh
+	 YRBCX+rgRf915TVoo4x70TPxhaWlU8BX20DuWd/RUZuJDAfTyPExO6eZHrSRH1HLlupOy
+	 rFUCeELaQdleYpumeHOVlX5KSXUP+LZY3xa9+MF3uLuaqzhMZNFQdxQenlhRnPN98vn8i
+	 9HKdfppyCNhOruNpXy8gB0DlmeUNyqEeAuMOa9sXPz9bBYfBRA8WLAZrm7uN3Si6AuUy/
+	 /9XzzP72jSiU4YZfITNcmE0Gq48dZchsLwLk3K0En3PG6sCIVnaPh9KgEEL/f3zS6zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lvkasz.us;
-	spf=pass smtp.mailfrom=lvkasz.us;
-	dkim=pass header.d=lvkasz.us header.i=@lvkasz.us header.a=rsa-sha256 header.s=fm1 header.b=Ee4VOWim;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=RbCdLWep;
-	arc=none smtp.remote-ip=202.12.124.136
-Received: from flow-b1-smtp.messagingengine.com (flow-b1-smtp.messagingengine.com [202.12.124.136])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=b2LDMwCK;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 658D3606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:58:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 658D3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=lvkasz.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lvkasz.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4765606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 04:00:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4765606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lvkasz.us header.i=@lvkasz.us header.a=rsa-sha256 header.s=fm1 header.b=Ee4VOWim;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=RbCdLWep
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailflow.stl.internal (Postfix) with ESMTP id 93A48130111B
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 22:58:47 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-10.internal (MEProxy); Fri, 11 Dec 2026 22:58:47 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lvkasz.us; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1797047926; x=1797051526; bh=v0
-	zyMPRBRpiDgNawwbV0asAnnHPGYQw1FN5Nw1ylizA=; b=Ee4VOWimO+ef7fHuk3
-	zZDdmkbe50AmzOt28uSitiy+FrJAVHXfZ1JKEGZvhUYbeg3g/mYKD+OI9xs82XGq
-	XgTdY+5YFTB+mNiUG4HOF5ufwjh93owZDWHTk/RgQTzejPFrJX1+h8xbW9E4ivCH
-	2ofMciEmQDD/T3vtG1jJN7N76L2FIBV0+W5EAQwi/XPk2MO29zKyr7ATcznyt6hF
-	rtG+HOK4CmrU56adP7EIqmaXudyQVlverpEgkciwLLx0JzI+liDZbTK6erIwPkbt
-	/BjnhZ/q3yGoDB0OUUwxf/ceZeigFJcueNGGbymRqIKIyLF3K4clL9Vz5tskfMZG
-	VOrQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797047926; x=1797051526; bh=v0zyMPRBRpiDgNawwbV0asAnnHPG
-	YQw1FN5Nw1ylizA=; b=RbCdLWepYIVSUdRL7Nf7H+FFO+VBf7G5Bv6YluS0F3P1
-	mFPg7pqyKdrvRQvhP8OTM4JZR8QRyA9aCDkeunCcVvrPPcJJrMtQLJCb93iN2VLn
-	DL/KTVzZooa6zs602yaSQ7LK+Ffz5N364hHIA6KOwTn4QKHarCshbg3EIYp4wQaw
-	SlbhZ7+XpkBTXUfzuA/Y85vdJaxunphkrRnRmUlMY1rx1ceD5T09msN7QUr1D8vZ
-	PaiZYgTjQGA0XuJQan/Ag9O6ddFltKuMRlQyYzH0WeSSlYXSVLTX+zkGEyAkTFVP
-	ibf4WZJ7e6cMUP7Cp52HPHjssJZhi+x6cHl4yo8djA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=lvkasz.us a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797047926; d=lvkasz.us;
-	mf=PGtlcm5lbEBsdmthc3oudXM+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:IFyItQoviDF1lGIpn+Sf/1n1nXHLcxkbaf9OAnX119buEbU
-	zI8CaYypnUkhq2rkKFu5xuwMZoNf5KJyoBO51FlvTHbF2e0/tl4EL5D9sJDXZnD9
-	kcSwfvtNIj1pd7GJyLVCf9u84hdNO/ZrjYopcRpFjVtzlOh9JN7wxWejtgViqaa4
-	yQnHdke+iIFXREaVzyXXjTCzPdtZIQELNBF6Ag2FNzzRIA15Y0Y3fU45nzoR4Ahl
-	VUkuEM+AQLn1kEU145yUdWAOMamiczewAIeWQHIEWIA0OTuUAMx6Qs8u25x1Q5Es
-	PBAK9+5jCvORq1HLVgLCIgMWgx4R8d/uhAKZj0g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:EgCJfg+OZJNA4x8Z/45NFR8WQrWblXdfQR2IBR8Yyfw=:QW4hrAxoopyoH7QctDai4PDcX5HNiU6m8KWP+EIBzrc=;
-X-ME-Sender: <xms:dsYcaxBh8kA2LYP8-VOcPSfZjg_UQPGOXLhR_IrdkP8JpZF-ljICAA>
-    <xme:dsYcaxDeyEpmAAmh8uaVuIwpk9xLoq3LxeMfWFO-dJUSs2QKDbFsQ18hWxrBguY5e
-    izOc6f5TGTw2C2Adb2ahM96jx8ftIS925e3ZAD-Kzac3uwefEbTCWM>
-X-ME-Received: <xmr:dsYca8qp3hpHYT9OR-o-FCa1XOHVK2UV7KGKIpMoanxcArQFT3sTx-V8MfkZKEGoJBUhnic4UmqMRliRGOXu8uuwWS57cwdDbA>
-X-ME-Proxy-Cause: dmFkZTGe24lLCiP0NjQBNyw/umVYvXAqoaboKqtgwfZWXAhH2YSQcHJUXwV2dcugAWbPn/
-    1nB1WK9PvMDWVp3Ipzh1ze3mRBIslN/BQe41k9zV2a6OWJLaKEtltt/cbII050sdVewPc0
-    sdaChxUvxl68qgvKXgCZXhTTFvzBinCcqJTTzbbqkxZrazDYbkv8qR7QX8UooYLQA3OdsG
-    Ij/1/7omjHn7tAYdbFAUlgC5+N3EcHFNFSFfAJf5SEgC/dk9ODlhBTk4jGcomKBf75kqrP
-    dMNVviUY8Pd5wRfjincQkFcRwLNsBF9c9lOwNuH+MNQbL1TEfRcNwQPYnMzd9Mh7vVb+B5
-    U10A+zoOjWVM6xesrmngS48sZHo1mQWesfx++31VrAZz7Kfapqib/ppo1ThOcSoYRoG5eE
-    U8xRA/IRutgTaXpi0fBgk8SP7USa49KVzjiSvRg6wf3OvL7dtG9YEfVSdGmpMw6TO94T2k
-    ME2abIIaM88f0Q5Yeyl8gJirnrjKd0ogzHxLT5xkctNotSLD8CmWNBYUKvqwGEJ4C4RI3e
-    +4JnXBYo3n54ONUDjnjQP7ZORttsuqs/dJF0fj3QVDQ19I4LI0KhPnGHwUQDl2aClpZlF3
-    BiTlrRNtVuOhdLbk+VS1xipjDNzjUaS8vXVzWwZiOrjHVbEb+KW958vwjcbA
-X-ME-Proxy: <xmx:dsYca7kgjjMlF0Q6pH9d1dbJsnaNg-8FYledR8C7evXc9mXI6vFCaw>
-    <xmx:dsYca8xsr5OY3RP56uVlTCrgxXhVBiFLqhuArqd-vA4IJjaBcfZKXw>
-    <xmx:dsYcaz_c8ah9luWrmxZd5P3iRKXp2a1l0nj36E2zN1YwYHLNVY_LjQ>
-    <xmx:dsYca4K7si925ass3DrrunuTjcHk0UBcaAqcl7q9yscRqkbuXxdhfg>
-    <xmx:dsYca-VlFUF8oPn60qdLPlSq0JnPYQmFaXzCT-XydWSucMO7ABdEmxlM>
-Feedback-ID: id3904a92:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 11 Dec 2026 22:58:45 -0500 (EST)
-From: =?utf-8?q?=C5=81ukasz_Lebiedzi=C5=84ski?= <kernel@lvkasz.us>
-Date: Sat, 12 Dec 2026 04:58:29 +0100
-Subject: [PATCH] Bluetooth: hci_sync: skip LE Set Default PHY if only 1M is
- supported
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=b2LDMwCK
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b42c3dba96so2228746a91.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:00:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797048039; x=1797652839; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:date:message-id:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=4yPEHpYAU1V6JHBEZDZOr/FAYguEwEM/NjgKK+XFSCA=;
+        b=b2LDMwCKmR01nPCqBmOn15tRFnWIlFPK0oTt+kv+ZJwYhExPnw2GoSmuapCmc+93TB
+         jh/S9qSSKKFLgdWH/3js+cEHwv6AUaFHeiY13tCsKA44qPcoBp2X+rOhOsnuZnctMxdo
+         Y+PvzMRV+oT0MTbdAKG2d9fIcE6iksYdRi6tV72j3goMu5EZmvSPLJ8yXrCZkFost/kH
+         AZxmjL3GgsyizQMriHDZGB1nRAUqlf8M/kNqEwiP+CDWzbb/qw5fQHL1JDp7HTC2YHIk
+         nVA1sredUbLa7meWnPLahgwqM5OpEB4xXJqh3ikMHDUnw1bTyjwDWzahyigpKpdCJk40
+         pyvg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797048039; x=1797652839;
+        h=content-type:cc:to:from:subject:date:message-id:references
+         :in-reply-to:mime-version:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4yPEHpYAU1V6JHBEZDZOr/FAYguEwEM/NjgKK+XFSCA=;
+        b=ZtAX9+BCCQHrgPJbRJFc5Bq1qhwtWyJHiOCI8z3gICszDVBi0AKLKcOk3Btp5lpY7R
+         fh7Fc40AiMnuu99aBj3tLuYeI2vrgaCGAz5qDGsvBJ4m20aqscOtvBOZ1vnNot+N6Cxy
+         ZOw1aSHF8ITA1nY7TAAkyxQmhzTl9jWaKkNyRy00hWgyOfio0+D0t2qQubVAtdWdVB3D
+         XWD/X36BUHFx+GcQCRbQrn1RBwjX4Z3203LkF45AkbcWqi967uHJzfvwm2XbZ2hAt9HI
+         TXxV4gqxAhx+5Dr3V/zBjIaDSBjaJ0C66vk+WLBFLTi0p+kSVppcm7YTkSdx2NBVtJ4V
+         29KQ==
+X-Forwarded-Encrypted: i=1; AL+hErHZoIv4LPtmHod6a8C5F9rpB6Yx1GoSJJYhmiq/kh2ku7zigASv7yGhUkrvRlRvUP9QIdC3uPDWEiP7ab8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGuloGpaPBLkj4KMWALXLVOncm5xrU73FDhEWB391jjnLiId7Ox
+	vFwkLk156dGRMHSL6oizzmMHbKfs+nxDQ8TVEGQ6TZ8NdNL0h3rIEqsIGhrtnGYAYIxahxOfzPq
+	AdhGwzmKGHGTO77gMzui0jA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,83 +73,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261212-bt-phy-fix-v1-1-f876603b5d19@lvkasz.us>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSw5AUAyF4a1Ix5poxXMrYuBR1AC5FyFi7y6G3
- 0nOf4EVo2Ih9y4wsqvVeXIg34NmqKZeUFtn4IBjYmKsV1yGEzs9MKnSkALKmKIE3GEx4uYvVpS
- /7VaP0qxvAe77AVCQccduAAAA
-X-Change-ID: 20261212-bt-phy-fix-7a8310192157
-To: Marcel Holtmann <marcel@holtmann.org>, 
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
- =?utf-8?q?=C5=81ukasz_Lebiedzi=C5=84ski?= <kernel@lvkasz.us>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797047925; l=2324;
- i=kernel@lvkasz.us; s=20260902; h=from:subject:message-id;
- bh=QW4hrAxoopyoH7QctDai4PDcX5HNiU6m8KWP+EIBzrc=;
- b=zotaXndReiO/HjjyG0fNUqXuIuaiJnihQcJZIcz/cE8KcpNF2+2sr42qHAIDvrUjXc+JweSbe
- CkrRHjXxn32BFjS+UH0UowFDS5jz3gukE+KFR0xc4s/esgDdVNJCp9t
-X-Developer-Key: i=kernel@lvkasz.us; a=ed25519;
- pk=QC8jK7n/1I5DKDJZLvjBgYuzA6b9N27+TADQB8+iFFA=
+X-Received: from pjyt4.prod.google.com ([2002:a17:90a:e504:b0:3b4:3d61:7517])
+ (user=ericchancf job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:1646:b0:3b5:8f72:e47d with SMTP id 98e67ed59e1d1-3b8ba7e28a7mr4245052a91.48.1797048038853;
+ Fri, 11 Dec 2026 20:00:38 -0800 (PST)
+In-Reply-To: <sashiko-outbox-264408@kernel.org>
+References: <20261211191316.1122535-1-ericchancf@google.com>
+ <20261211191316.1122535-3-ericchancf@google.com> <sashiko-outbox-264408@kernel.org>
+Message-ID: <18f065ab8afd178a.3137322e31362e3134372e313234.1f41ed.0000sendgmr@google.com>
+Date: Sat, 12 Dec 2026 04:00:38 +0000
+Subject: Re: [PATCH 2/2] coresight: tmc: Add support for Embedded Trace
+ Streamer (ETS)
+From: Eric Chan <ericchancf@google.com>
+To: Suzuki K Poulose <suzuki.poulose@arm.com>, Leo Yan <leo.yan@arm.com>, 
+	James Clark <james.clark@linaro.org>, Mike Leach <mike.leach@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>
+Cc: sashiko-bot@kernel.org, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, coresight@lists.linaro.org, 
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-hci_le_set_default_phy_sync() sends LE Set Default PHY whenever the
-controller lists the command as supported, even if the controller has
-neither the LE 2M nor the LE Coded PHY. All it could set then is 1M,
-which already is the default.
+On Fri, Dec 11, 2026 at 07:28:49PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Medium]
+> Can tmc_shutdown() and tmc_disable_ets_sink() disable and disclaim the
+> ETS device twice during kexec?
+>
+> tmc_shutdown() calls tmc_ets_disable_hw(), clearing the self-hosted
+> claim tag while leaving csdev->mode as CS_MODE_SYSFS.  During arm64
+> kexec, device_shutdown() runs before machine_shutdown() offlines
+> secondary CPUs via coresight_dying_cpu() -> tmc_disable_ets_sink().
+>
+> tmc_disable_ets_sink() then calls tmc_ets_disable_hw() again, even if
+> csdev->mode were already CS_MODE_DISABLED.  The second
+> coresight_disclaim_device() hits dev_WARN_ONCE("External agent took
+> claim tag") in coresight_disclaim_device_unlocked().
+>
+> Setting csdev->mode to CS_MODE_DISABLED in tmc_shutdown() and skipping
+> the hardware disable in tmc_disable_ets_sink() when already disabled
+> would avoid the double disclaim.
 
-The BCM4345C5 on the Samsung Galaxy A6 lists the command as supported
-but rejects it with Invalid HCI Command Parameters (0x12), even for a
-plain 1M request (all_phys 0x00, tx_phys 0x01, rx_phys 0x01). Its LE
-features are ff 00 00 08 00 00 00 00, so there is no 2M and no Coded
-PHY. The init fails with -EINVAL as soon as the controller is
-configured, and the controller is closed.
+Hi Suzuki, Leo, James,
 
-If the controller has neither the 2M nor the Coded PHY, skip the command
-the same way it is already skipped when the controller does not list it
-as supported.
+I verified this Sashiko report and it is a real issue during arm64
+kexec: device_shutdown() -> tmc_shutdown() runs before
+machine_shutdown() offlines secondary CPUs via coresight_dying_cpu().
 
-Verified on a Samsung Galaxy A6 (BCM4345C5) running v7.4-rc6: hci0 stays
-powered with a configured address, and scanning finds both BR/EDR and LE
-devices.
+Fixing this cleanly for ETS requires both setting CS_MODE_DISABLED in
+tmc_shutdown() (skipping the second hardware disable in
+tmc_disable_ets_sink()) and tracking a shutdown flag in tmc_drvdata so
+concurrent enables on still-online CPUs cannot re-enable the sink after
+tmc_shutdown().
 
-Signed-off-by: Łukasz Lebiedziński <kernel@lvkasz.us>
----
-This came up while bringing up the Samsung Galaxy A6 (Exynos7870) on
-mainline. Without it the BCM4345C5 controller fails to initialize, so
-hci0 is closed and scanning does not work.
+While auditing this path, I noticed ETR appears to have the same
+pre-existing issue in tmc_shutdown(), where subsequent CPU offline can
+re-enter tmc_disable_etr_sink() (and tmc_update_etr_buffer() in perf
+mode) after tmc_etr_disable_hw() has already disclaimed the device and
+cleared drvdata->etr_buf.
 
-HDT is configured by a separate init step and is not touched by this
-change.
----
- net/bluetooth/hci_sync.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Would you prefer that I:
+1. Keep this series scoped to ETS only in v2 (fixing the shutdown path
+   for ETS) and send a separate fix patch for ETR, or
+2. Include the ETR shutdown fix as a preceding patch in v2?
 
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index ece4d8e44713..cc0abfc6a3d8 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -5739,9 +5739,11 @@ static int hci_le_set_default_phy_sync(struct hci_dev *hdev)
- {
- 	struct hci_cp_le_set_default_phy cp;
- 
--	if (!(hdev->commands[35] & 0x20)) {
--		/* If the command is not supported it means only 1M PHY is
--		 * supported.
-+	if (!(hdev->commands[35] & 0x20) ||
-+	    !(le_2m_capable(hdev) || le_coded_capable(hdev))) {
-+		/* If the command is not supported, or neither 2M nor Coded PHY
-+		 * is, it means only 1M PHY is supported and there is nothing
-+		 * to set.
- 		 */
- 		hdev->le_tx_def_phys = HCI_LE_SET_PHY_1M;
- 		hdev->le_rx_def_phys = HCI_LE_SET_PHY_1M;
-
----
-base-commit: 683a8aa7362c3f582dae07ffc7ffe2cfe8c6c845
-change-id: 20261212-bt-phy-fix-7a8310192157
-
-Best regards,
---  
-Łukasz Lebiedziński <kernel@lvkasz.us>
-
+Thanks,
+Eric
