@@ -1,105 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797087540;
-	b=O8ojHG+dQQBL/2OWHaVJWcwVhbGXYCMQSJb00ve32Q73X1TyOPuoScdXnQmde5U0ax92
-	 tNdSEpirc5edbnjnmm51FXSFt7QE0tZW77P3cD6U0v+tUOwXjoEjo/1CMm60CBzCmTtxy
-	 /SA6ksA4hcO3CHaasNmEx9tbHLnygfQi4PGcRiucHjKDUCN9c2ZrNm0tAdXUxx1cEUsvI
-	 Qr7Sxtl6EtXfHbRNVNZ0UZ7eg8fz4W8hVeK6q3Hqy/qmeRlpwvNZaK6pUWqaBv3/LhD5B
-	 Vul/r+zT+T84jJCXD10HsK70ybWvhwOTi3yADkHHMy6RtzLF7VzFC3s7XqqCQcl6exA==
+	t=1797087618;
+	b=jzlrome4U8l7N0PYn5uSt9rNhzKTwRvXnmxHf4ayxVB/t/fXjngUOr+mPJhBpKASZUEH
+	 slxCDb7QtdcRLl25TMl6nln/XGhLvGjz8sFrmZeuQKCKaXNeOpq+5lGKqCRhJ4Vu5EVM2
+	 ogJdjSids8ghx/1b8pvRwgLh1FZhkyepSeH+0qqKudCgKKqJzy2iasxCrX+Y979mKtUDy
+	 nuZ8bXIpqqAatSK/9+TxjheLYfMVd8V5iARfYQDW/HbTKwKpgkq5gZcNohFgtdmOR0viQ
+	 I+8sGrmzGGIAuLhf5/GXwLCrurUIlxpCipDXVjDGSykGHoU4xSlNZgM+fpfXw0S92lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797087540;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=GCC6y1XtcImGZuE+A7+RNiSD54m/tgQ7Tj2xcFV7KHw=;
-	b=WlWpVi7+mDWlkTmF5ClrcQHvROwcSVekN38L0WDHVWgO9IESKpgwo5yBi17TMv1omP2R
-	 11uFTuU+KusqVB+ZG2ok7ADw6c858YGzfvc1fXqFGcBa4qrScka63L/GHdvs8YliLx/MW
-	 WwkHRep0s3E7/AKijYSMtDQHdaSok1FhFSekRPiaxDdiDeEJAJaNzMs0Qn8xTLjn+YtyI
-	 0Gf1St6UpN5Zmi8wQl3iXHqmZCtBgYNpue2oF3tPKoGw6cyRvw3qYlcgJKZUXyjIPOvcb
-	 qNl/hdQP/96CY8pjZlIoHel91TyTDYz4DylJUGj0IjXLwJxrjuyMh9iPaSH7FsE7IlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087618;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=UpjbDzpVYdHePjHZJ2+oddH9aqsHY0Q9wfDOX3SDKpg=;
+	b=bSFjPR5W8cq/lhp94dCCx9B4QI63Nq925xeAWyq5Ljp/C9IrG7/MbJS//gseVWf0EWzc
+	 1zDxJXhQV2YrJMAFqByS273gYC7URyAVoSkDGdUt4+VmZzy1GILhD8L7+0WAikXC4Ewbx
+	 wHPk7n5VuI43BOamZLvuDMP1rSTC1aXKkFRd3UOKmx4Nvf9XFsQ8zLmLoN2f3IUbeFQgi
+	 6+SCXdJK/Yx3SVzn2H3/Uyp3xfRcZHNRotEDkKJWlZT3SOZ8BLb26wM/TP05BUpxOksan
+	 P+quEr0NEPUI19VYL8AjD6lji8X4Vre9Z4ZATOEKPaTviEODySzKktiTbWzepGXyEqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=fe+YFp5K;
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=e+VFcZZO;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55AD4606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 14:59:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55AD4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21FC0606A31A;
+	Sat, 12 Dec 2026 15:00:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21FC0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=fe+YFp5K
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c52748f6330so267148266b.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 06:59:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797087539; x=1797692339; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GCC6y1XtcImGZuE+A7+RNiSD54m/tgQ7Tj2xcFV7KHw=;
-        b=fe+YFp5KJVozmfX8kBarKBZMPkdCTx4VH5faaLaMAtqEpWIdurR6eh754KZJUxPcnF
-         FK7tLuyod1/ZTNPY/Eg0if+JSxT6chFw6HA002EIMofU4bX11iPkiI+CIXGbLJEa93hn
-         oX30WK7qLnUE4lrUfyJ89SnsZIXC1nzsn6VgnzOeTMlXczNA65u78+9MaYY1HSAe3mum
-         /L9W6PvuhuBmCMXXeL3iV+gLJNiepiIfqRfMHcKAWoabJUT9PpK3JxE7PALB9Ud1HpSw
-         1ZfZjN0oEJ5ipq7DtyUAJkuY3/dahqjs3e+ksK1xYLTPB377fz2pIlAjm416K3MEpenc
-         0uLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797087539; x=1797692339;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GCC6y1XtcImGZuE+A7+RNiSD54m/tgQ7Tj2xcFV7KHw=;
-        b=On1dGTHcelyuIh0Nvk8svtSpo2IprRQtptIL2al06WBkHyoCzRxFrx7FSkOc9KLCg4
-         jub39MJGmeNph4WLKRwdLXgpCyicuFJphI9Da/SktDqStAuKoF7smcMBqi3q4qF6bahz
-         f9asXUlbpVfP1Iy5AdBS0kNrsxrKzXcG14jXjA6nHIDPJ2VQ6rht+6PNtyT64zPj76sE
-         /PPAzRgyfcYQtOjeWvpYau0eaDL4UVgQUZU3w0NDqvgtdAUUxN8jGMixZaUh9l6VDegd
-         Q4/5plHKn18urO4fDUKY1KHbdc5rwrLncUvJ4ei2Ntx+7kq76boH4URMo8BPqGL7Cobz
-         u19Q==
-X-Forwarded-Encrypted: i=1; AL+hErFKKv41PHb9eEhuLKuF5hYECeYyN9XVXb3K3IdOF2hHwUqz/Pb7Ci0+t3q8VFtoCnEYgUs7Kq5DKqdY97Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFzevcM2eDx4U3uM8Pg5kb/tP2tAQJ22aJdlyxRIKETJGWOs8di
-	GlB6gevxgEojTM7DHjMcqFB0BHmKs0xM6Y3hOWl038Ybj0Nj+PmpaJ7Y/zZPXESQ5g==
-X-Gm-Gg: AZFdTZdKhHvC5lKgW0NosQpW9vze9Nl1ztYbl2+XSijZSx40UjoLUohnFVMzdOK9kSf
-	PvTTmkAc2rJmnUmwLGdKH7ZRwecGPNlc/cuZqZ3s47t1Zgf1MUQjac+mqulzb8d7NwIEzo0764P
-	2nLArw8NEED8/H/jU5K7CTszEYfDqxOu7kqstik5HNI0Zxuz2Cm5/saZckZ7n6xQ7U+JP3mL/nL
-	cdTwq2svjVJa3tDcz9f+xGkFPESUU/eOy58uIKc0rB4BPbmID9bm5J98ybORC19v/5ZjF8FWtJ4
-	1rzvOiD4KM554H/V5UM6FIPqzWoMivw9RGh5VsrITbP/cbtx5z+cYSrXLMSFIErrs8+VpTG14ex
-	p3jR3kgqIJHdREC50VQ2f48ZxJiFcJBA7zEBp5HeU263QxIBLq7vIbqZk5Dl0ImeDWxQCk+8+Lu
-	SwWAXeqBtzni71X3JF2qR4F/EnYCCr72HkmcJqKJoy3EFaOm0Gb18V7i78o4sW99fw8/wWuzMsC
-	7CjWhw1jd5INFwOwlsBx9q3ITRMtE+inZgsrDF90UrBub+Q0s8QXzSj4qMaiCRgwxbq2qr8oR/Q
-	X93w8W6vJr7W3qFZqgE+/KBmAMvlFKhbsXCKC/XqIDJJeDogNDvTExDEjxeSgwEjpCIVusEZfmG
-	R1RMbMzpc/y++m1/ixmgJoWCinqdrBe7inrWNGDXWNKFyeJ1pmkEzD92vKuoNXaJdbm0M3SxF3N
-	DcB0H18OiYsMQJGPkPtJRce7mGoWlElfZiZV4XLtYyJSH1KL4Xuna97abh+rp9x0z1OySuGg/f8
-	CUMjypNbjDYFiOiRrt0ha5PV5L8rT/g3KT8FmH27K18QyjAyO42murd9YYGVKAlaGOu+FKRCOpa
-	eST7XiGii/6+mHalpVf0Z+B88oF0vzgCGIdMuwNmQQ==
-X-Received: by 2002:a17:907:7285:b0:c55:a0c8:f8fa with SMTP id a640c23a62f3a-c55f39a641emr68958066b.44.1797087538802;
-        Sat, 12 Dec 2026 06:58:58 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (pd9513e7a.dip0.t-ipconnect.de. [217.81.62.122])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d06564c1sm201538766b.3.2026.12.12.06.58.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 06:58:58 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: namjain@linux.microsoft.com
-Cc: linux-hyperv@vger.kernel.org,
-	haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	kys@microsoft.com,
-	stephen@networkplumber.org,
-	gregkh@linuxfoundation.org,
-	juvazq@linux.microsoft.com,
-	linmq006@gmail.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] Drivers: hv: vmbus: free a channel once when its sysfs setup fails
-Date: Sat, 12 Dec 2026 15:58:56 +0100
-Message-ID: <20261212145856.462711-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <f47ff465-f923-4a20-b207-437bcf6740df@linux.microsoft.com>
-References: <20261206230514.631151-1-julius@bairaktaris.de> <f47ff465-f923-4a20-b207-437bcf6740df@linux.microsoft.com>
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=e+VFcZZO
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b06236c;
+	Sat, 12 Dec 2026 23:00:11 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Alex Deucher <alexander.deucher@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+Cc: amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] drm/radeon: initialize backlight data before registering device
+Date: Sat, 12 Dec 2026 23:00:09 +0800
+Message-ID: <20261212150010.3831162-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,25 +59,102 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26ac4cae403a1kunm52779f08120ce8
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHRgZVhoaHx5LGkkfS0NPS1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=e+VFcZZOMm9wITMpa06VVCp5SQnOGxQ9NS0Bn90iZVQzKBmNoHUVyzKbwiwVHE+JAM5i1cIPy8mqiajDJ/4R03RIN9rUTWj9BSMBWwJkQUurESJPIKK6CF0j++bhsRP+j+nhxWecYAwjHJ8/29fbOdIs+9bFdCff/LPVD6t3Gqk=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=UpjbDzpVYdHePjHZJ2+oddH9aqsHY0Q9wfDOX3SDKpg=;
+	h=date:mime-version:subject:message-id:from;
 
-On 12/7/2026 2:22 PM, Naman Jain wrote:
-> Sashiko's comments looks genuine to me. You may need to fix these in the
-> next version.
+radeon_legacy_backlight_init() allocates pdata with kmalloc_obj(),
+which does not zero the memory, and registers the backlight device
+before assigning pdata->encoder.  backlight_device_register() creates
+the sysfs attributes, including actual_brightness and brightness, so
+userspace can call radeon_legacy_backlight_get_brightness() or
+radeon_legacy_backlight_update_status() while pdata->encoder still
+holds uninitialized heap data.  Both callbacks dereference that
+pointer.  KASAN reports the read, and the same callback then faults
+on the stale value and kills the accessing task:
 
-They were. v2 hands a failed channel to a rescind handler that has
-claimed it, for primary and sub channels, and lets the device hold a
-reference on its channel instead of clearing hv_dev->channel.
+ BUG: KASAN: use-after-free in radeon_legacy_backlight_get_brightness+0x35/0x80 [radeon]
+ Read of size 8 at addr ffff888009456000 by task cat/945
+ Call Trace:
+  <TASK>
+  radeon_legacy_backlight_get_brightness+0x35/0x80 [radeon]
+  actual_brightness_show+0x5d/0xc0
+  dev_attr_show+0x3b/0x90
+  sysfs_kf_seq_show+0x129/0x1b0
+  seq_read_iter+0x2a3/0x7d0
+  do_sendfile+0x5a2/0x670
+  __x64_sys_sendfile64+0x142/0x160
+  do_syscall_64+0x116/0x5f0
+  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+  </TASK>
 
-> Meanwhile, please look at this ongoing series as well,
-> which has some things common to what you are proposing.
+Move the assignment of pdata->encoder and the backlight level and
+polarity setup before backlight_device_register().  The setup reads
+RADEON_LVDS_GEN_CNTL and only stores into pdata, so it has no failure
+path and does not affect error handling: when registration fails,
+pdata is still freed as before.
 
-Erni's 1/9 makes the same vmbus_add_channel_kobj() change as v2's patch
-2, and 2/9 covers the sub channel half of v2's patch 1. It leaves out
-the primary channel, the error paths where the channel's kobject was
-never initialized, and the vmbus_device_register() failure, which hits
-BUG_ON(!channel->rescind) in hv_process_channel_removal(). The cover
-letter says where the two conflict.
+Fixes: 63ec0119d3720034dfd626c9785aefa5a6f972ca ("radeon: expose backlight class device for legacy LVDS encoder")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/gpu/drm/radeon/radeon_legacy_encoders.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-v2: https://lore.kernel.org/all/cover.1797087109.git.julius@bairaktaris.de/
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, using
+QEMU's ati-vga device (model=rv100) and the radeon module built from
+the same tree.  The driver was loaded with backlight=1
+connector_table=2; a kretprobe on backlight_device_register() held the
+probe for 1 s after registration, and a reader on the second CPU read
+actual_brightness during that window:
 
-Julius
+- unmodified driver: KASAN use-after-free in
+  radeon_legacy_backlight_get_brightness() and the subsequent NULL
+  dereference in the same callback, 3/3 runs
+- with this patch applied: no report and the probe completed, 1/1 run
+
+The module builds with no warnings before and after the patch (W=1 V=1,
+x86_64).  checkpatch --strict is clean.  On master b3b75d4f18c4 the
+order is unchanged and the patch applies.
+
+A reproducer is available privately on request.
+
+diff --git a/drivers/gpu/drm/radeon/radeon_legacy_encoders.c b/drivers/gpu/drm/radeon/radeon_legacy_encoders.c
+index 1f82e2b57f5d..a7f45786b034 100644
+--- a/drivers/gpu/drm/radeon/radeon_legacy_encoders.c
++++ b/drivers/gpu/drm/radeon/radeon_legacy_encoders.c
+@@ -405,13 +405,6 @@ void radeon_legacy_backlight_init(struct radeon_encoder *radeon_encoder,
+ 	props.type = BACKLIGHT_RAW;
+ 	snprintf(bl_name, sizeof(bl_name),
+ 		 "radeon_bl%d", dev->primary->index);
+-	bd = backlight_device_register(bl_name, drm_connector->kdev,
+-				       pdata, &radeon_backlight_ops, &props);
+-	if (IS_ERR(bd)) {
+-		DRM_ERROR("Backlight registration failed\n");
+-		goto error;
+-	}
+-
+ 	pdata->encoder = radeon_encoder;
+ 
+ 	backlight_level = (RREG32(RADEON_LVDS_GEN_CNTL) >>
+@@ -441,6 +434,13 @@ void radeon_legacy_backlight_init(struct radeon_encoder *radeon_encoder,
+ #endif
+ 	}
+ 
++	bd = backlight_device_register(bl_name, drm_connector->kdev,
++				       pdata, &radeon_backlight_ops, &props);
++	if (IS_ERR(bd)) {
++		DRM_ERROR("Backlight registration failed\n");
++		goto error;
++	}
++
+ 	if (rdev->is_atom_bios) {
+ 		struct radeon_encoder_atom_dig *lvds = radeon_encoder->enc_priv;
+ 		lvds->bl_dev = bd;
