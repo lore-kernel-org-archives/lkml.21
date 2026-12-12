@@ -1,110 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797093002;
-	b=AH/Qd+HW452bevF29mtIFx3z7LCy2siNNpdragujiw7N5shbsZTMg+HnrQs5ePd+E9Yy
-	 yWOrxM6DfKKVyFPC2SJXGSlLcVKigRVoK4cxzq4THMqB+VfMcv1KPp4qJHk+L4sfxRSpQ
-	 A1UpoSCc1/XUCzu5GiicnivuKahOWoiWk7LkLuGPu+/nqPKdMRdCJyvXGfMum6DgXZNng
-	 3Ar3TTxyuI7Im9k0mVL5MPmIzsLWkeazWhzuAlGrSCovrIEZCKwNcIcuUbKiHBNU/+Qwd
-	 /2QPoyqcwuZKILfadJIuxRTLtK10K7OCAIpfXbVVoeJ/tdh0ojX9c8GrCTeWgwWsRSA==
+	t=1797093097;
+	b=mU/Hcv4ZrM7deVc7WXothsKMdSeaWkMgzxOb3tkj2AKGNxKAWPPCF0gFyxoeP3VmOtSP
+	 81wBJVVxBsC4i1PYkg6sn9kcsl8qf9ZaJ6Slyk9SfeyZbagIXAQlAYUoNvP9Kia6k3SPm
+	 /J+iVnN12yRN1SclLqBqX46tRRmcx0wzFiOvouwxbR8PYxJQ1JXgkXXviWnoSOc24t08D
+	 ljyjhHMHVleVeATU/NJ/C48rg1RYVNjSmeCUyi2Jx+O9taROX8WlAJxXLbQXzTYnZdxUB
+	 ArsMROO4Syx6Q9ZcN37/CJczmTXeWK39QQMh1bEKD90eC77fqGP2uUkjG9kgnHgX9yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797093002;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797093097;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=oEY6fkvmmXqK+v2DsaiLNNJGc7afVU3ZniSvvQETnvA=;
-	b=HtZqfIvpg8f3FTx19zhs8rgpyAXHS3/lbBO4odC8visaVHtGMql123mBpDLcng5BA2SA
-	 hDJvlN330uzwRR0f7AkBY1IjZmpum/WhxmzKxS1IOHvntHpBVkVOJILSvu9rmuQ6N5IV+
-	 kYmtXn0yIScV12ZaHyZLa4tscQGPgVR0UmJrAmZN90LoccHsrrZ9rHdSMvk8DpLZZrZ0B
-	 JmZJrWV/A22xJS+mvpWGgNNpTj3mFJoU5hojsFA1N3IsJmVBVY/hlQ+RzjC82GENoYh7W
-	 GrV107oaSqsBaUUfFrjqp7SnnGYn5uKVa/tlrk/pva+dBcTJ6le1stxJ2merujFwByQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hoiSdUWgLVAEYPFDXdZDJfo41ccAbEPVHCesQNJ0iBg=;
+	b=DMVIt48fBPXjtB0SnEoHbU4TLwYjyOxEc3gdfkjCj6eVddBD3i2XHvfg0jlFbsTO8CV7
+	 5fvQm1Wg8UEpptsVWtNa4LfGIomsoUj+qdJUqV84U5nrhjKwsRELQQuVWpza2dAvJVfip
+	 rKx7Pg6FJltAZkLW4AhBXgLmlhU12O3/hkmETFRSPijl5iGQVD+KGhJlvHzmyePsZj2mS
+	 4xlsMBeZ0lceUCHnMKGJhYs7rt3qWP1yMQUcZpr1/Ie+A1ElUTUmruw63QE4QZJKjSpye
+	 VY97rPfFQoyEd2uH5NMXDJ90SnXCEcbvUmMYk0KlzPZwSjOMG41zip5FhB20Nc2Ocrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Gn1xLnio;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l9w3s7mv;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C80B2606A33C
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 16:30:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C80B2606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B63606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 16:31:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85B63606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Gn1xLnio
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c55e81a5ecbso149727466b.3
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 08:30:01 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l9w3s7mv
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-3875618ad88so137939eec.3
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 08:31:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797093000; x=1797697800; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oEY6fkvmmXqK+v2DsaiLNNJGc7afVU3ZniSvvQETnvA=;
-        b=Gn1xLniozUydX4A8xUxvGiXWwhDlbCRry/tBA5CdBu4hNV48LIoFoD545IbAu+c4fa
-         XkQYQ6A3cdYf9tEJt0quT3WLsxb1tZudcFPD9Vv6On29jHeQfLnOj00c15Sdvf903NTx
-         BLTQnUezw2R5AHjn/8aL0942oen6Y1Vz9YGODb7rnIakrSyWjhoqMbICplPtSTGjdLhS
-         UtK+sYWMYotgElY3fPOYWEd419V6/6YsLCsXf/B4tAtd5jaOv6PhIwHNYQzSgZeuLMke
-         ughCmcn5FGg3cZLHGjWca7wJAKNC5yl0yhDHuLIFu0XYb8hhofw2JCCv+uxAT0n2U+0Y
-         9jhw==
+        d=gmail.com; s=20260707; t=1797093096; x=1797697896; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hoiSdUWgLVAEYPFDXdZDJfo41ccAbEPVHCesQNJ0iBg=;
+        b=l9w3s7mvF1Vm7Yh0tGHgBJQA9EHhAYrXXP1B/QONh9H8UgnCfJ5aw/uhGRTsjoR6mW
+         N1/BtGq6fj+huYelLVzS04xiF3OMnYcIK9dX9z1FrCBMeT41RAPBQ9OoEdn1VuMIRgoA
+         8LxARIpjsOSAnIKAbTz137nXKlfMqIY+jqaysBbQv9ZZueqauFDtzjEJfuwaHFlZIAEU
+         Z0i9TC9MxlsjhGUnDxHfw0BGwLXPRcOM7z3go3uJfu/8NB0gc3SJPgduSYV2LjLMuESL
+         3E/mjJ39T9CvjUB5WV7a+t6LEZ1BceFbYYKrDOTd3SHCKyu1S796dq7TJG4SaNN2wH++
+         QeYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797093000; x=1797697800;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oEY6fkvmmXqK+v2DsaiLNNJGc7afVU3ZniSvvQETnvA=;
-        b=P4jF3DzO24tk8NL7+i7TFn9n8ALAMIJLErWB/iP/48owDwwrWfrgzJPZoLgCawVYDf
-         F6Kb6ZW1P841mgNRjBNT7Qr8R3uJSHAYz38rVv5/ZkWUgH/Y1q1HPqjxmPshzzDPz2lj
-         H64b4Topiss3ayiL3N9VkUVfGDAL1V6H/Ri/xI/hJjTXDsg8NuGZkFfHzUKnY1ITepQO
-         jbsMkO5eEoKZevbU16TrL4QkKYaBtI6kVhoGFcPLetRhnZngRSSEftgf1so1SEyNW3NU
-         U2nDU7eKRBRxqx/CRXwgpfoeRqmEjsKSUA1BFFrOJSMiZ7YtG7jBx4iLHQvMx3HMQfWP
-         77Jg==
-X-Forwarded-Encrypted: i=1; AL+hErF2jSgtdk0fdDVkRWRKMIB6qSh1Fv0/xTYpxmrjNOTjKAENxI2GrFb3AQPtTAGf+XBhxeDt9SJIWwGWJ6w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+k4zI36bBdygmsnctSr+N5nYpRVG55NGFaM/7lnA9QEVLPrRPd
-	wI3MbtSaNqgvsAivG3LGslKx4fwduTy+HdBI3uXY3k3AHuuxFXa3ifneeGQi9hrJ5A==
-X-Gm-Gg: AZFdTZfwipxDBh/ftwsbzHUzITNX1/V8XjgmDkVRoSe51+1fFdzep/VW/YKzXfgugeb
-	NiEAmOxXmxn3RuuP5y/+5v3WP9TKIuS9K24Ha5aieQ/4QjQ+HoHbwI4J8gv8tJgkOlTId8PBzp/
-	LeilOrrZbXgzMFCrtQhjzpi5kRrlGtG0/r0g1QfNszbbCZMwfEfvYyvklqNKTlAtFkqYcIWAC5j
-	ymxFEtbvxZRaMEkIAu4iOJkk5VvrvZNeplxiQ0nEVVSxLHX4iaU5OIvOXzvH3WqVgFOhQnZKjLM
-	hVi/3OSEQocb+0gx57E4hgn5Z5axeoMrkqGUkVKXWkx2quMAedmmRv1PcdQSLuiCZqA/U+0Zx1G
-	pYmYg9mY+6m4S6TU8QlpzWsMkZxEoxr/YoUsdsN/TdVpMwqpCo3OLTKRb4dPJAbJwqUjAjxQBRb
-	0svIJx/wnPa/Xg+2qvHddZnVVAyhG6Far9fduul2VKoUCFVx+Kgk7Ghdx2qRR1GCfcBbnjemT4O
-	Gvb9jQxsejY6vmMMiNVBJ5rFTtAi65RIqK1i2XOjSSW7UJNGe/nJ5GmAC4YRbnLP6FybdptBZc8
-	kiyaYWN19UbO4AH99g0shOyeqKrm3ZuMriw9laOBPsLQJ/bhXlKrRqoe02Lr5eF54TbBqC22FUJ
-	lCkuQKKt5f0oZX0DepDQGLTMUUp+1M4tGztOGdrczkfSglEj63g7arV9kNVGifQUeNk+LAUrOco
-	CsC4BOlDP86I7pic4fCsv8fcl/2B1SDZzTYvhFcmgegtJDBjRA9YGfz9Lyl2KPsrTB7ECQhZU7f
-	dWuUpb8mCEGXiX8QShDWmKGefTrHNU4zccnNwSZfsBywT5xwN5zOecH0nJucMIUyZc74SWLmNA/
-	ack1CHQnqmg=
-X-Received: by 2002:a17:907:b41a:b0:c52:701c:eab3 with SMTP id a640c23a62f3a-c55f39c7690mr92787266b.43.1797093000191;
-        Sat, 12 Dec 2026 08:30:00 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([202.71.146.25])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55f07459a3sm63919166b.5.2026.12.12.08.29.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 08:29:59 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>
-Cc: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Ilan Tayari <ilant@mellanox.com>,
-	Antony Antony <antony@phenome.org>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH ipsec-next v2 1/2] xfrm: set the inner transport header in BEET mode
-Date: Sat, 12 Dec 2026 17:29:52 +0100
-Message-ID: <7408c42aa63ab4a777222cc3126034ef815b3a45.1797092914.git.julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1797092914.git.julius@bairaktaris.de>
-References: <cover.1797092914.git.julius@bairaktaris.de>
+        d=1e100.net; s=20260707; t=1797093096; x=1797697896;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hoiSdUWgLVAEYPFDXdZDJfo41ccAbEPVHCesQNJ0iBg=;
+        b=J6x5KSOGYxeThxnS/rYreExQAWHeYkiEqK7OqsVerLt3rdPtwNRRophb8OxOMHSBAY
+         B53+tV6VkeTxZ0je48FRH+Z9/nswz3O0nIOrL6zZpf6mA9+1po5wg4GP7NZFV0Ee/ukA
+         KqY5NPb7cN7ENd4vESnJ1NBGhSYYBImxgyE9WpFs15BHf0oGFAbI6tMk3yYl9EFvn5yx
+         ogv5sj5OqVS6BrTyz29SzDr3yj8OqGWBmmSEg/btgbIyp/aC8eoe5DuDkVU5CFsQOrE0
+         5y5YxMGhpGGnBEkhSLgfe540qabrZXV25UIJVQchiNP2P36Tm4DE0MbO9OII2I+IXi/Q
+         faaQ==
+X-Forwarded-Encrypted: i=1; AL+hErGzIM8wYvxiWQ4JlQR0wjMeJO2Jo9FZFlqe84liNAknhj/V/rUYBVgoiBnWP2aAwz9/t3dSVqrS1MHYTQE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHi3OE1mTswDzFwwvOG5iSLasAweChhXD/f09wzaONewb2s5xHk
+	O+mrp3dqt+VJU7uRamwH3Mkbhy5DVCBLZ1tTLfVJLibo9GF6gCuVrlTm
+X-Gm-Gg: AZFdTZemJ56R5FgKp8Y9SLkuJbdLnNmZlc8XhGMcWxi0ekYo1zaa7QG8po2nJFN+yeS
+	6F/Qyde35KIaghbmk5MB9L7nm721dSnTEdNvi/Z3bzVN8Hmd8EtEhfxQ3/VNl/nStOv8LPV8bLb
+	t3CeZIjKcuoGnpO4MVpUeGnWKeakO2YZI35jPV0e3kI56rIhFE4j/dRhL3FGqzMc5h9KJlY4U+S
+	i9kpj65FlggH/u06DyximblbvNUHfLT6wa4v0IsnCb05LMEzqwEZuYkZ09pCogXIKO6UJyrpmdC
+	1P8kUYcWKo3W8lZfwPxERRV0kgH5oh8PCtcOZyqu7hB1NF2dzFcuSiRQi+rCwNMrrfZPrZJv9UM
+	8M9gHYQHxo3ZrxMoLGC4PUpleiUXGm0v1dBJWIRJDGsmdokX/LoMCpA3RvNdU7HDrgY0Rl0kkxB
+	/COPe6+7wJdmuH6WYvR+N7hGlXJK25w/7P+HaO29PUGLhHxHyuzfIAEAU3sPxkKb8LorByKl/Bz
+	9nVur56Uj0md3DTqCaojXC4XrpOVD1Gmd2ZQm2AeGkkQUpG5R3bvsQ63i/OmQkNAbRyKIIZEdsm
+	Sv8ponv9IiZK+pUr/PZQwARkq8fhLT1rmS0vfPBHiu2Zjwv8RnXZ+JG/mCaFevpAxvvaGGfaB0+
+	RAD+NQoFmGveUxEJzihaCueOReXabFza3RRxbQ8WTcVOtSrrb8Y2luwA8P3XYHhmQfqG3bq+Bf6
+	cBBTQMV3w=
+X-Received: by 2002:a05:693c:a7d6:10b0:38a:3c9:cd18 with SMTP id 5a478bee46e88-38a03c9d106mr448199eec.1.1797093096401;
+        Sat, 12 Dec 2026 08:31:36 -0800 (PST)
+Received: from localhost.localdomain ([2409:40c4:28:50e6:2c29:34:4d10:561f])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f7d6sm8558267eec.5.2026.12.12.08.31.32
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 12 Dec 2026 08:31:36 -0800 (PST)
+From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Subject: [PATCH v2 0/2] iio: temperature: fix out-of-bounds reads of sampling_frequency
+Date: Sat, 12 Dec 2026 22:00:48 +0530
+Message-ID: <20261212163050.98529-1-ayushkumar2.0ds@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,63 +102,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-xfrm_output() marks a GSO skb as encapsulated whenever
-xfrm_dev_offload_ok() accepts the state. That covers a state bound to
-an offload device and also every ESP state without one once the ESP
-offload type for its family is registered (esp4_offload/esp6_offload
-built in or loaded): xfrm_set_type_offload() sets x->type_offload for
-every new state, and xfrm_dev_offload_ok() returns true when no device
-is set, so the packet takes the ESP GSO path in software.
+tmp006 and tmp007 index their sampling frequency tables with a rate
+field read from the chip, without checking it against the table. A
+chip left at a rate the table does not describe, for example by
+firmware before the driver probed, makes a read of sampling_frequency
+return memory past the end of the table. Each patch returns -EINVAL for
+such a rate.
 
-Transport and tunnel mode save the inner transport header for it since
-commit f1bd7d659ef0 ("xfrm: Add encapsulation header offsets while SKB
-is not encrypted"). The BEET encap functions do not, so
-inner_transport_header keeps whatever the skb had. For a forwarded TCP
-packet that was never encapsulated it is unset, and
-qdisc_pkt_len_segs_init() gets a negative inner transport offset. Since
-commit 7fb4c1967011 ("net: pull headers in qdisc_pkt_len_segs_init()")
-that drops every such GSO packet as SKB_DROP_REASON_SKB_BAD_GSO, with or
-without crypto offload; before, the header lookup failed and only
-qdisc_pkt_len() was wrong.
+Found by a test harness that runs each driver's unmodified source
+against simulated chips with random register contents, with UBSAN
+enabled. Tested on Linux 6.8 with each driver bound to a simulated
+chip, with and without its fix: without it UBSAN reports the index out
+of range, with it the file fails with -EINVAL and UBSAN is quiet. Not
+tested on hardware.
 
-Save the inner transport header in xfrm4_beet_encap_add() and
-xfrm6_beet_encap_add() as transport mode does, unless a tunnel layer
-already saved it.
+The patches, and the harness that found the bugs, were written with
+the help of an AI coding assistant (Claude).
 
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
-v2: ipsec-next instead of ipsec, Fixes: tag dropped; name 7fb4c1967011
-as the commit since which the packets are dropped (Sashiko).
+Changes in v2:
+- Moved the notes on how the bugs were found and tested out of the
+  commit messages, into this letter (Andy, Jonathan).
 
- net/xfrm/xfrm_output.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+v1: https://lore.kernel.org/all/20261211202328.70660-1-ayushkumar2.0ds@gmail.com/
 
-diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
-index f1f612cd7b438..b77c2dbf30e02 100644
---- a/net/xfrm/xfrm_output.c
-+++ b/net/xfrm/xfrm_output.c
-@@ -230,6 +230,10 @@ static int xfrm4_beet_encap_add(struct xfrm_state *x, struct sk_buff *skb)
- 	struct iphdr *top_iph;
- 	int hdrlen, optlen;
- 
-+	if (!skb->inner_protocol)
-+		skb_set_inner_transport_header(skb,
-+					       skb_transport_offset(skb));
-+
- 	hdrlen = 0;
- 	optlen = XFRM_MODE_SKB_CB(skb)->optlen;
- 	if (unlikely(optlen))
-@@ -364,6 +368,10 @@ static int xfrm6_beet_encap_add(struct xfrm_state *x, struct sk_buff *skb)
- 	struct ip_beet_phdr *ph;
- 	int optlen, hdr_len;
- 
-+	if (!skb->inner_protocol)
-+		skb_set_inner_transport_header(skb,
-+					       skb_transport_offset(skb));
-+
- 	hdr_len = 0;
- 	optlen = XFRM_MODE_SKB_CB(skb)->optlen;
- 	if (unlikely(optlen))
+Ayush Kumar (2):
+  iio: temperature: tmp006: fix out-of-bounds read of sampling_frequency
+  iio: temperature: tmp007: fix out-of-bounds read of sampling_frequency
+
+ drivers/iio/temperature/tmp006.c | 2 ++
+ drivers/iio/temperature/tmp007.c | 2 ++
+ 2 files changed, 4 insertions(+)
+
 -- 
-2.53.0
+2.55.0
 
