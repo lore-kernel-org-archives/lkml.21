@@ -1,72 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797094300;
-	b=ottmxp/No3Ztsel/2iLDwpRcZtI1LClOoBPgKyq6yiU1MraEwdfo7HIYtkPDF7thkXoB
-	 9QJunkR0QVi0SeiR94zczkGJQYio3VYLXlY2gVKwPehxkYURyyM9JBGk1oZoGvOzVTYSF
-	 g67tcZpE+mhDcohbEPYfd5QZQIP2X7Yo0Eem+f8Fn+7CYpsae3xtje/lciSTXG8kUATmX
-	 oPGIOV42fRZhlgnJjc1eFUKdzFixtLgGOKMAQ7SegVRdou/8ngtakaAqhH/PO6gX0Rm0z
-	 V2VhhaLpF7QGaRCejAq+OJMJV2HBjABl89rFKNH2LftckXb7QUD4D8+93v+aP6bUnvw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797094300;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=VmEKxWq0LGqjKfbBIayxEV5YlP4LWbubfUYd9xMfLXE=;
-	b=lxr+QAUUaHHjgFccA1fBN0NA2OW4oqAoO4wo0yZURs/bmrrJLQ28VCBnqjunhqqIfSVt
-	 PpqDOhSpz7FMqyfQp3J5VJAwMmRXxrHUWtsvO1h6GRjqlX3vi/2OglFHYaCTtcx6bplRw
-	 n2LUdFMkjYc+rTB7lNA3lajWjOp8skI4WHMUu4YSdU9OzUjQQqiD6Pir+l6j2bf6Fqokc
-	 8k13JjHk93aIL7r4EbAQ1KZqPfLC/urDMepA5EaqZFfU8DuaM0Uxc7GYh9nV2COQh7s5U
-	 2yhbNSzaAyHbWoP0pgDlMPNLCT9yTcNk5qRTRvJ9+BJCIbmu9stYz3SU1ulh2g1UhBQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=sgkzvjMa;
-	arc=none smtp.remote-ip=35.89.44.33
-Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797094670;
+	b=KKmg0pyjqixBBec0h0AKcm+orsL9EeK30+6NXY8wi5BfeUfpLFT6StzqDgBKdHa6DO55
+	 A6Y6OL4TDhbK7lkjt/VgfWj6iJn+pu+yQiu5D1kRENmJm3JqgOh3oraTrs00sPITDwaiY
+	 mDNT2iYFPP6y5bgaivGbIfXlQvgz7cLhlXNs7yhnBC4wwWOfIovJLTpYlmtWD7X2KJ3UN
+	 vSmwuCr7NOQjkhrYOU5ULQIBZVyZUrPDqB1Maf8kv5HSZpddG0VA/QV2vmwo84+bNMLM3
+	 hw1F4+RnCeBmg93EAGT1nFo7tcSDM8tHotToBBvK2eFISWAnEsZKJjwRqI0LijtMxzw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797094670;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=J0ES0PBctHuTuEQp+suNkhfdslSUQspB+wzP56m/xZg=;
+	b=AmlP+duCmqJvqsk/7XsLyZkw//iloIO8jmeQeGplspXy/m2E6QwU+ukEk1zIi2CvSeBk
+	 sw3xKMlb3qaC3FG6wmSgA4Fj8EibbdYfjDLUlIxzFSLoS2ygWIlLZa+4LJDkbbv0MyEBM
+	 X613XOi0/uKi1B4uEN0Iz4Ikf5yNMjjNEmVpHLl3UcqlyvvxVsmYkl0Zz6u22tNS1DRVb
+	 XMzUC+tlha2uTZRrUP/WdXhvXgtJXUrSpVeitbUTr/ci8KjbgZDJrwhYPLZK0/pgkMGfR
+	 /M0qeZ/l8sr2fsoqQjlvEg3pAom4RBnB+W+frA2hVj91xI5gKlHn7QRAqLOQNeyf6KQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z83PUlxs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51020606A325
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 16:51:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51020606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9CA5606A31A;
+	Sat, 12 Dec 2026 16:57:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=sgkzvjMa
-Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
-	by cmsmtp with ESMTPS
-	id c6mkxunmQAR1icQJuxDWsg; Sat, 12 Dec 2026 16:51:38 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id cQJuxuEtjkya2cQJuxEUtY; Sat, 12 Dec 2026 16:51:38 +0000
-X-Authority-Analysis: v=2.4 cv=IqQecK/g c=1 sm=1 tr=0 ts=6b1d7b9a
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=wcMQMrKKAAAA:8
- a=pGLkceISAAAA:8 a=oSm4KYxRvxiEoEOHdq4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=ruBZECXodCprBXHM8TkG:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=VmEKxWq0LGqjKfbBIayxEV5YlP4LWbubfUYd9xMfLXE=; b=sgkzvjMaKnJt
-	smlC5//wJ7pGDmyB3lHbgHczgebGTE58qH6Vrz2f/DoHLIdaHyFmT3c2+oM0U+z4KtgGySNqMDuo1
-	bxwEsrlNwzd/bfJuiFTWUnd9JT9Ih6SW7hQjBl5nT7YfSeGm/sPhGuDbURYl6TCi6w9BQbSZVuahs
-	FQrvcDXRLR85GSscCORcDByWyR/KUU3D2L1TF1T4ltcrMcH5NOmjox/BNk75eSysnOH/6r2AqJ3cn
-	Y09S4UW6qc3zepXbos+mEEviOStVhoj8P9JhAk4oB4p8fA0luIdEK5C8iknVjsezAH+xhxC7FmZ7i
-	DTKCCDFc4X34chN+gmtHIw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:55386)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xcQJt-000000012ok-38eq;
-	Sat, 12 Dec 2026 22:21:37 +0530
-Message-ID: <b6833c90-1ade-4e04-b5c1-b4995803e1f0@roeck-us.net>
-Date: Sat, 12 Dec 2026 08:51:36 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z83PUlxs
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797094670;
+	b=g6PbZv5t1Sg56vbGRRkcIkXw15zbA3D1xQFN1CReHwZSduJ4Ad0/DatpHJbxejXqKmzg
+	 nghZRmgZ97OTgxqbUZ75XCzkFD27kJlIYm90yJHijKOwsC1kBAiCbFhuBOOZEhnXDxAXi
+	 mbK33mgi1lPs+c6Uj7gRBLgi77OT/lKSBCoCQmrQMGGaGkDwtI6qA9nOPg2EXR69fWL5h
+	 MlAfLgx8nsxoTrIIb+lnAUevTdtZ+ZhlWvAd9R30+V0bMDcfZt0DMnw4z7xRMlwoYbkzd
+	 DQFidDa78RdCHLtElHm8hQnYrgkl8NWd10MO2BdTdZA1GXwJVzbZMB1Iiyv9ZrB4noQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797094670;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=J0ES0PBctHuTuEQp+suNkhfdslSUQspB+wzP56m/xZg=;
+	b=J++/kGEgTimpTSlzxpC2c/gVwewh5g2EHAxCHEBq5d6nt35Kll/ERcqwTVzfbyx3n3oD
+	 Jb9yKQaegIv38oavWLeanMHLtbha/kLJyanzMqf/twWYl9sJFVFb+l6e1BVMFwJTkz9jk
+	 sv5cAJIdAMjPljoPajUH8d/0ZVq4I5vZMXX55NxM6vRO5hg4fkEo91RsiTDAUQXGpbuCv
+	 z1bo43HUuFCo4oGyReCSNEDK755RU2L4mb7vdkLbPG/ET/+RxOk0Fldg4Yj/Szb/zSTLC
+	 MjCzC0NDCJG0G1H6d1MkosCTrVwjuMhmu3hMmwbvV50Uh2JgFGr7Iu9LpXpy0ORZXnQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9DFD71F00936;
+	Sat, 12 Dec 2026 16:57:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797094670;
+	bh=J0ES0PBctHuTuEQp+suNkhfdslSUQspB+wzP56m/xZg=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Z83PUlxsP1tgyacHqZ5hegjcPJjxUDN7rxE5onW3OCMecoNolgrd27i3Nx2hLWkTZ
+	 Emk0WLEb5DFHRXTWRevWSDuvvOqFiKzo2ujBoF4WwgC8cQfgUj1DbQw7JApvVX3djz
+	 EbQOsfQqb7fe5IJWruVcct8IlSPrGQ6BA4eJXfkWSdPto2f6SUsx8svzq7rHk3Mqs7
+	 aZwI7kHNDfNrSmaBHNrtv6NA5elRvO9eyYUARN8GBQbC/p8F4e7mN1ZWEsOXhKOTVf
+	 PqCh0G+oHTIC67n3npPMrrodP/T6aup5qyRK2SEDfJeHw4rE/BUipdQ9T4SGkkr+QK
+	 m6aWH0yORNGRA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EC83F52FA8;
+	Sat, 12 Dec 2026 16:57:48 +0000 (UTC)
+From: Ramon Nogueira via B4 Relay <devnull+ramon.echophase.com@kernel.org>
+Subject: [PATCH v3 0/2] fs/dax: fix PMD downgrade on PTE CoW and shared
+ read fault replacement
+Date: Sat, 12 Dec 2026 11:57:47 -0500
+Message-Id: <20261212-dax-shared-read-v2-v3-0-16e3fcd7d492@echophase.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,166 +84,110 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 4/4] hwmon: honor-fmi: add DRA-XX fan support
-To: =?UTF-8?B?0JTQtdC90LjRgSDQr9C60L7QstC70LXQsg==?= <mfthesun@vivaldi.net>,
- Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
- =?UTF-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>,
- Fuwei Xie <12313607@mail.sustech.edu.cn>,
- platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <0cf34113373c343b2e68164997230b5e@vivaldi.net>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <0cf34113373c343b2e68164997230b5e@vivaldi.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xcQJt-000000012ok-38eq
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:55386
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 1
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfHJ82Ah8bjcfKrE7PhhltG57QMt81To9doG4infaavn9AnN/SY5HtU++WongRo6fZ8BLfUiASjScCk251jMt/uZGCcCpDf5F5XFbs0lqC/fArnjHldYD
- fudzgp+FV1uCXsH3UcbmIKqLd37TIE8zB8dv479CuXvyKGDkvFRpdLJfTDoJC7aJMD25tdCLQFJN67VTrOOXiA+6nCQgJIV6GHFaicbNrc7W4g0ZttS1h4O6
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32OXWvCMBSG/4rkepElUWd31SoqONp9CHNuiByTY
+ xNR65KsVqX/3bbeDw4HHnjP854rcWgNOvLcuhKLuXEmO1QgHlpEajikSI2qmPBH3mOcMaqgoE6
+ DRUUtgqI5p9BX0BVPgQgUkurwaHFjikb6s7yz+1tvUfraVCe0cT6z56Y1Z3WODKM4DnpTHoNIZ
+ 6fvyI/5jH8l8+Ktcxr4pPtZLD4Wq5f3V7H5TSYXb0dRuAeza6fNltme1F05b2z/vVsNo33sMLk
+ GplBBiFJnRw0O75qyLG/KQ6QIGAEAAA==
+X-Change-ID: 20261211-dax-shared-read-v2-a8da537939de
+To: Dan Williams <djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, 
+ Jan Kara <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Christian Brauner <brauner@kernel.org>, 
+ Alistair Popple <apopple@nvidia.com>, 
+ Ritesh Harjani <riteshh@linux.ibm.com>, 
+ Goldwyn Rodrigues <rgoldwyn@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Alison Schofield <alison.schofield@intel.com>, 
+ Shiyang Ruan <ruansy.fnst@fujitsu.com>, 
+ "Darrick J. Wong" <djwong@kernel.org>, linux-fsdevel@vger.kernel.org, 
+ nvdimm@lists.linux.dev, linux-xfs@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Ramon Nogueira <ramon@echophase.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797094668; l=3606;
+ i=ramon@echophase.com; s=20261211; h=from:subject:message-id;
+ bh=9j5C43dKDLaes5gn2mtfc3+erBHSr6berNRSLmBBw9M=;
+ b=uHoybEWVdiLZ4T8bTnoGCdXZgFM2lSflv755Hj6UbZXPwiJ3CDSpG90LP57zPO0uDr7KWA+rx
+ 0YEa0TRsQhYDY0EpdmYWKBfBxRvKu0eweb+ADQb5xqG8+51tYtr5Av+
+X-Developer-Key: i=ramon@echophase.com; a=ed25519;
+ pk=tmzoYO1G402Qps9rZlcG4vaSDp0y0tqBrj+iSsGq93s=
+X-Endpoint-Received: by B4 Relay for ramon@echophase.com/20261211 with
+ auth_id=1837
+X-Original-From: Ramon Nogueira <ramon@echophase.com>
+Reply-To: ramon@echophase.com
 
-On 12/12/26 02:02, Денис Яковлев wrote:
->  From f9362d9a32252544e13d125f6ac2288f454fbb94 Mon Sep 17 00:00:00 2001
-> From: Denis Yakovlev <mfthesun@vivaldi.net>
-> Date: Thu, 10 Dec 2026 09:21:46 +0300
-> Subject: [PATCH v4 4/4] hwmon: honor-fmi: add DRA-XX fan support
-> 
-> The HONOR MagicBook Pro 16 (DRA-XX) provides the same direct ACPI \GFNS
-> interface as the FMI-XX. Fan index is passed in byte 2 and RPM is returned
-> as a little-endian 16-bit value.
-> 
-> Extend the existing honor-fmi driver and its DMI table instead of adding
-> a second hwmon implementation to drivers/platform/x86/huawei-wmi.c. This
-> keeps fan monitoring in drivers/hwmon/ and preserves the honor_fmi chip
-> name without introducing a competing userspace ABI.
-> 
-> Tested on HONOR MagicBook Pro 16 DRA-XX (fan1_input and fan2_input).
-> 
-> Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
+This two-patch series fixes a pre-existing PMD-to-PTE CoW XArray bug
+exposed by testing v2, followed by the original fix to stop replacing
+existing shared DAX entries on read faults.
 
+1. Patch 1 ("fs/dax: downgrade PMD entry on PTE CoW write fault") fixes
+   a pre-existing bug introduced by commit e5d6df73302c ("fsdax: replace
+   mmap entry in case of CoW") and exposed by Alison Schofield's v2
+   testing. When a 4K PTE CoW write fault hits an existing real PMD
+   entry, dax_insert_entry() overwrote the canonical slot of the
+   multi-index PMD entry with an order-0 CoW entry without first
+   clearing its sibling slots or updating mapping->nrpages. Subsequent
+   reads of other pages in that PMD range then loaded the stale CoW
+   entry (hitting WARN_ON_ONCE in dax_folio_put() before Patch 2, or
+   VM_FAULT_SIGBUS with Patch 2), and eviction triggered
+   BUG_ON(inode->i_data.nrpages) in clear_inode(). Fix this by ending
+   the CoW iomap iteration under the still-locked PMD entry, downgrading
+   the PMD entry to an order-0 entry in dax_downgrade_pmd_entry(), and
+   restarting the fault iteration.
 
-I don't see v1..v3 of this patch anywhere in my inbox or in patchwork.
-Sashiko doesn't know about it either. There is no change log.
+2. Patch 2 ("fs/dax: do not replace existing shared DAX entry on read
+   faults") is the original v2 fix: restore cow = write && shared in
+   dax_insert_entry() so shared read faults do not zap other VMAs or
+   overwrite existing entries, with a minor comment wording fix noted by
+   Sashiko.
 
-What is going on ?
+Testing:
+Tested on x86_64 (QEMU/KVM with 1 GiB E820 pmem via memmap=1G!4G) and
+arm64 (QEMU/HVF with 1 GiB nvdimm) on XFS (mkfs.xfs -d su=2m,sw=1 -m
+reflink=1 -b size=4096, mounted -o dax=always, CONFIG_FS_DAX_PMD=y).
+Verified 4K CoW writes at the start, middle, and end of a 2 MiB
+PMD-mapped reflinked file followed by reading all 512 pages and twin
+verification, multiple sequential 4K CoW writes, 4 concurrent reader
+threads racing with PMD downgrades, 2 concurrent 4K CoW writers racing
+on the same page under CONFIG_FAILSLAB=y injecting GFP_NOWAIT -ENOMEM
+into radix_tree_node (27 injections on x86_64, 24 on arm64), shared
+read-fault PMD preservation with zero ping-pong faults, and non-CoW PTE
+writes into PMDs. All cases pass with zero SIGBUS, zero kernel
+warnings/BUGs, and clean unmount. Also verified CONFIG_FS_DAX_PMD=n
+builds cleanly on x86_64.
 
-Guenter
+Signed-off-by: Ramon Nogueira <ramon@echophase.com>
+---
+Changes in v3:
+- Add Patch 1 to downgrade existing PMD entries on PTE CoW write faults,
+  fixing the SIGBUS reported by Alison Schofield (and the accompanying
+  mapping->nrpages leak).
+- In Patch 2, update the dax_insert_entry() comment from "on a read
+  fault" to "on a non-CoW fault" (per Sashiko review) and note the
+  stable backport dependency on Patch 1.
+- Link to v2: https://patch.msgid.link/20261211-dax-shared-read-v2-v2-1-8e41cba1deda@echophase.com
 
-> ---
->   drivers/hwmon/Kconfig     |  4 ++--
->   drivers/hwmon/honor-fmi.c | 10 ++++++++--
->   2 files changed, 10 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
-> index 18c682e1a..f437673a5 100644
-> --- a/drivers/hwmon/Kconfig
-> +++ b/drivers/hwmon/Kconfig
-> @@ -2867,11 +2867,11 @@ config SENSORS_ASUS_EC
->         will be called asus_ec_sensors.
-> 
->   config SENSORS_HONOR_FMI
-> -    tristate "HONOR FMI-XX fan monitor"
-> +    tristate "HONOR FMI-XX/DRA-XX fan monitor"
->       depends on X86 && ACPI
->       help
->         If you say yes here, you get support for fan speed monitoring on
-> -      the HONOR FMI-XX laptop through its firmware ACPI method.
-> +      HONOR FMI-XX and DRA-XX laptops through the firmware ACPI method.
-> 
->         This driver can also be built as a module. If so, the module
->         will be called honor-fmi.
-> diff --git a/drivers/hwmon/honor-fmi.c b/drivers/hwmon/honor-fmi.c
-> index c43a736b9..0f596cb18 100644
-> --- a/drivers/hwmon/honor-fmi.c
-> +++ b/drivers/hwmon/honor-fmi.c
-> @@ -1,6 +1,6 @@
->   // SPDX-License-Identifier: GPL-2.0-only
->   /*
-> - * Read-only fan monitoring for the HONOR FMI-XX.
-> + * Read-only fan monitoring for the HONOR FMI-XX and DRA-XX.
->    *
->    * The firmware-provided \GFNS ACPI method accepts a three-byte buffer.
->    * Byte 2 selects fan 0 or 1. It returns a status byte followed by a
-> @@ -29,6 +29,12 @@ static const struct dmi_system_id honor_fmi_dmi_table[] = {
->               DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "FMI-XX"),
->           },
->       },
-> +    {
-> +        .matches = {
-> +            DMI_MATCH(DMI_SYS_VENDOR, "HONOR"),
-> +            DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "DRA-XX"),
-> +        },
-> +    },
->       {}
->   };
->   MODULE_DEVICE_TABLE(dmi, honor_fmi_dmi_table);
-> @@ -174,5 +180,5 @@ module_init(honor_fmi_init);
->   module_exit(honor_fmi_exit);
-> 
->   MODULE_AUTHOR("Nikita Dubrovskih <testname142@gmail.com>");
-> -MODULE_DESCRIPTION("HONOR FMI-XX fan speed monitor");
-> +MODULE_DESCRIPTION("HONOR FMI-XX/DRA-XX fan speed monitor");
->   MODULE_LICENSE("GPL");
+Changes in v2:
+- No code changes; resend uncorrupted via b4 (v1 was line-wrapped by Gmail's REST API).
+- Pick up Reviewed-by from Jan Kara.
+- Add Alistair Popple and Alison Schofield to recipients.
+- Link to v1: https://patch.msgid.link/CAMM96J2Ma3gSwZAtF2S2XNWxP4wBtN5VxYRY_KQO3fqNGztrEA@mail.gmail.com
+
+---
+Ramon Nogueira (2):
+      fs/dax: downgrade PMD entry on PTE CoW write fault
+      fs/dax: do not replace existing shared DAX entry on read faults
+
+ fs/dax.c | 148 ++++++++++++++++++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 117 insertions(+), 31 deletions(-)
+---
+base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
+change-id: 20261211-dax-shared-read-v2-a8da537939de
+
+Best regards,
+--  
+Ramon Nogueira <ramon@echophase.com>
+
 
