@@ -1,98 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797069487;
-	b=Y20FR1uPTibcD+PR7Hbu99KNsY981m5kCGsLfBInzO59MmJxrWFPpHTadei9GzlYzouH
-	 6lmcyKVzPu0L32TtYnP5F4NOScah3R90sluRpspYuSwNdLJK3kR29dun5Zo6B9VK/BidM
-	 FKvdoDOkNCOak2TFZwevCPuoIGrs4Rtsan8erZSM5GpUwkGdcPeEl8OaJhkGPDh9A6euq
-	 RcUAZD+B9DDw370O05IyG/fxkQG8HWdXbf1YgTk6MscPQzOgaBw+TJk/Xwk1gpDEViSYR
-	 FzHs0A7MIARZ5SYr6/JWPvXlc1jCtPp/wAunpcr7RZw+h1lQWFImGL5RuIEv3dGJWJA==
+	t=1797069514;
+	b=5fM8AM9I4fKUcP9Xqb00q9NSOQnZKd5qddPqGRe7etW2xa6+DnyHIQt9+qOMBrsv1gIv
+	 VpmUe4t3YbJ2h0ltRtInsCkDup1ZcFvXN7qKpwLvgbUcYCunvWRSWfSILdmO/prj85ytR
+	 Ps22G9OYCLMFsCR4Guur/8X6qWreA643EfMcroM/+Mbt+zsFHQasqz5D4/B1ZlnGRC3TM
+	 /q1rMTgk9sxxlmF1cMlzPF8q9SKl2wPvXnRdUtD2PT8hoikyMEDYzNcRnrOMGgMYRvlfm
+	 x4T2rwyRLxhahqJa0L2CbcxRoq7B/km0IH87hrmDBqtjA7K+W7GYyJdJIfNMZnKFKAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069487;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=huaXAe1AmE1K5Ym/l+mvkMggH9smuzgKG7bdzu6SH98=;
-	b=4fXgvWDPlChw1nFpl1zIoLF+vvjk6XYvq0xNWB3QfYPN9uMjZ3y/8JWC+vioCCfudidY
-	 Y2dOgSovQ5TFRJw8f3ifwOfZ151CHL6DB7kI+D4V05SqBsf0C+L4ChJKSI3OSkBzYGvAa
-	 /rNfvi47e8k6ETHKPMfVACL1f3jDMchyzjss2e+wm43bEvkKaxUt+T9xoeb5IxYI1LxXq
-	 n+CvFcl1+1qNz4Brn5oivd9UlPrnMf81qVZpsL/Qvp1pyJ5t+dcKwK7bh0rQw7Lp6ss72
-	 iYQXEVBZGkuyEujz32/HY//doovk5sLc1NsDf+Nf1Nvmt6T25oPVii5zVO2RoAaNAow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069514;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
+	 DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:X-Sender:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=zLhUWoy0UAI6IHvHUky8+d2G081aHf++2qfeSmXhOfo=;
+	b=VK2oLhg/t4RYpQlJpuzu1SOZ0WeAIA4scfyv997IGjTVogO309CyImQ2cc7ybEBP8xtS
+	 eA4JKj34fqOPQlUGUUc+L9/vWLUopGNL03vPCOFIE11wa4A2jgu9/5IDMYeOvn++sEoK3
+	 7f5uhbC8n45Z2pwJ40cY3oG0VHz0qPYOTdT7DmFoehif+EWhJoNEjgi8etc/AP717UEEf
+	 qa54PsrDpw/pn4CMnGcg/zR0alyAttJQtTGmtwTZfZTCXncwnq5DnNJ0aQtDKPu4zHbnA
+	 gVL2NwB+X4r8lG8pUpegEeAal8a4KRh1UDfrLsNMAXXyqn0obCOm7uIBqIxOaSzmloA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GV9DjK47;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=vivaldi.net;
+	spf=pass smtp.mailfrom=vivaldi.net;
+	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=BeAzJNN4;
+	arc=none smtp.remote-ip=31.209.137.12
+Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C78D5606A33A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:58:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C78D5606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1A58606A31A;
+	Sat, 12 Dec 2026 09:58:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1A58606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GV9DjK47
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797069486;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=huaXAe1AmE1K5Ym/l+mvkMggH9smuzgKG7bdzu6SH98=;
-	b=GV9DjK47mCRyQ78N1jB0+eyyDWfETlZtoWMF+J58L0+EHcmJ0XFB4LqUOKuiOHYx9Y77me
-	XGjsJUcIePFLnfab2gt64z5suMgK07ZQRYyZMvXsUOv6hwW/0iXqw8ab94216vrW1x3JkC
-	FvUMOPLWsL5AAsQmQUQudHl7Yy4Mzfc=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-679-P-6pyaLhMfCZOjqGaVbx3A-1; Sat,
- 12 Dec 2026 09:58:00 +0000
-X-MC-Unique: P-6pyaLhMfCZOjqGaVbx3A-1
-X-Mimecast-MFC-AGG-ID: P-6pyaLhMfCZOjqGaVbx3A_1797069477
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2A904195608C;
-	Sat, 12 Dec 2026 09:57:56 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id D49CF30002D3;
-	Sat, 12 Dec 2026 09:57:48 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: David Woodhouse <dwmw2@infradead.org>
-Cc: kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	xen-devel@lists.xenproject.org,
-	x86@kernel.org,
-	Sean Christopherson <seanjc@google.com>,
-	Paul Durrant <paul@xen.org>,
-	Vitaly Kuznetsov <vkuznets@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Juergen Gross <jgross@suse.com>,
-	Boris Ostrovsky <boris.ostrovsky@oracle.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Sascha Bischoff <Sascha.Bischoff@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Jack Allister <jalliste@amazon.com>,
-	Dongli Zhang <dongli.zhang@oracle.com>,
-	joe.jin@oracle.com,
-	David Woodhouse <dwmw@amazon.co.uk>
-Subject: Re: [PATCH v13 04/26] KVM: x86: Allow KVM master clock mode when TSCs are offset from each other
-Date: Sat, 12 Dec 2026 10:57:46 +0100
-Message-ID: <20261212095747.1362498-1-pbonzini@redhat.com>
-In-Reply-To: <20261111180922.4177927-5-dwmw2@infradead.org>
-References: <20261111180922.4177927-1-dwmw2@infradead.org> <20261111180922.4177927-5-dwmw2@infradead.org>
+	dkim=pass (2048-bit key, unprotected) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=BeAzJNN4
+Received: from localhost (localhost [127.0.0.1])
+	by smtp.vivaldi.net (Postfix) with ESMTP id C6E70FCE37;
+	Sat, 12 Dec 2026 09:58:31 +0000 (UTC)
+X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
+Received: from smtp.vivaldi.net ([127.0.0.1])
+ by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id lJCcUD-gBlgb; Sat, 12 Dec 2026 09:58:29 +0000 (UTC)
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net 8F875FCE21
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
+	s=default; t=1797069509;
+	bh=zLhUWoy0UAI6IHvHUky8+d2G081aHf++2qfeSmXhOfo=;
+	h=Date:From:To:Cc:Subject:From;
+	b=BeAzJNN4USbGhJCZxDADP77AFExTjkIRPg8d/qi7GVgyYHNNigrLdaJQsXyYb7Fww
+	 U+HQvGwIup74CwZ02sd3O1VZuAPVRdwE6omOy4VFAuCMxu4W4eNNmpghYtdx/hoJTa
+	 cw2e4hVfzm4kqrRx5+Us50KNXg55hmY2XGNCzYVXWiT4ptJA+j2KZgCPC0RerJ8vN8
+	 TVZ35vfJFxJYv8BVRbY4x+R6JPn56XEnfKS65sKLc932UnaP+d8c8PSsIfadIqOqX3
+	 f+N/gyGnrlZeGvnQNt/38LaysCxf10SRdQQgHF2X9XtZ/RvWpfQsbtIA+6+DjYsq/S
+	 ceXnr5jIZVYbw==
+Date: Sat, 12 Dec 2026 09:58:29 +0000
+From: =?UTF-8?Q?=D0=94=D0=B5=D0=BD=D0=B8=D1=81_=D0=AF=D0=BA=D0=BE=D0=B2?=
+ =?UTF-8?Q?=D0=BB=D0=B5=D0=B2?= <mfthesun@vivaldi.net>
+To: Hans de Goede <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
+ <ilpo.jarvinen@linux.intel.com>
+Cc: Ayman Bagabas <ayman.bagabas@gmail.com>, Guenter Roeck
+ <linux@roeck-us.net>, =?UTF-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>,
+ Fuwei Xie <12313607@mail.sustech.edu.cn>,
+ platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH v4 2/4] platform/x86: huawei-wmi: add keyboard backlight LED
+ and timeout
+Message-ID: <bc5b8271a3efd4b6e729e47db80e7d7b@vivaldi.net>
+X-Sender: mfthesun@vivaldi.net
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,255 +76,489 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-On Wed, 11 Nov 2026 10:09:00 -0800, David Woodhouse wrote:
->  	/*
-> -	 * This also protects nr_vcpus_matched_tsc and
-> -	 * all_vcpus_matched_tsc, which are read from preemption-disabled
-> -	 * regions, so it must be a raw spinlock.
-> +	 * This also protects the matched-state fields
-> +	 * ({nr_vcpus_matched,all_vcpus_matched}_{tsc,freq} and
-> +	 * cur_tsc_freq_generation), which are read from
+ From fd7e7c2f07f7f4ed4c219bbbfdd73fde02a301b6 Mon Sep 17 00:00:00 2001
+ From: Denis Yakovlev <mfthesun@vivaldi.net>
+Date: Tue, 8 Dec 2026 10:14:07 +0300
+Subject: [PATCH v4 2/4] platform/x86: huawei-wmi: add keyboard backlight 
+LED
+  and timeout
 
-This also protects nr_vcpus_matched_*, all_vcpus_matched_*,
-cur_tsc_freq_generation, which are read from
+HONOR MagicBook laptops such as the MagicBook Pro 16 (2024, DRA-XX)
+control keyboard backlight via the HWMI methods \GKBM (0x1306), \SKBM
+(0x1406), \GKBT (0x1206) and \SKBT (0x1106), and emit WMI events
+0x2b1-0x2b4 when Fn+Space cycles modes (off, low, high, auto).
 
->  	/*
-> -	 * To use the masterclock, the host clocksource must be based on TSC
-> -	 * and all vCPUs must have matching TSCs.  Note, the count for matching
-> -	 * vCPUs doesn't include the reference vCPU, hence "+1".
-> +	 * Track whether all vCPUs have matching TSC offsets (for
-> +	 * PVCLOCK_TSC_STABLE_BIT) and matching frequencies (for
-> +	 * master clock eligibility).
-> +	 */
-> +
-> +	/*
-> +	 * A new vCPU might already have incremented ->online_vcpus
-> +	 * and cause a temporary false negative here. But will then
+Register a platform::kbd_backlight LED class device with 
+max_brightness=2
+(0=off, 1=low, 2=high) using LED_BRIGHT_HW_CHANGED when \GKBM/\SKBM
+are present and report a known mode, and expose stop_timeout when
+\GKBT/\SKBT are present.
 
-But it will call...
+Raw EC modes, including AUTO, are preserved across suspend/resume using
+driver PM callbacks. The stop_timeout ABI accepts decimal values with
+s/m/h/d suffixes and reads back in seconds with an s suffix.
 
-> +	 * call kvm_synchronize_tsc() from kvm_arch_vcpu_postcreate()
-> +	 * and finish the job.
-> +	 */
-> +	int online = atomic_read(&vcpu->kvm->online_vcpus);
-> +	/*
-> +	 * WRITE_ONCE() pairs with the READ_ONCE() in kvm_guest_time_update(),
-> +	 * which samples the flag locklessly (outside both tsc_write_lock and
-> +	 * its pvclock seqcount read section); the race is benign (a stale
-> +	 * value merely delays the PVCLOCK_TSC_STABLE_BIT broadcast to the
-> +	 * masterclock update which is requested below).
+Tested on HONOR MagicBook Pro 16 DRA-XX.
 
-Drop parentheses. You can add an em dash before "a stale value" :)
+Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
+---
+  .../testing/sysfs-class-led-driver-huawei-wmi |  12 +
+  drivers/platform/x86/huawei-wmi.c             | 340 +++++++++++++++++-
+  2 files changed, 344 insertions(+), 8 deletions(-)
+  create mode 100644 
+Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
 
-> +	 */
-> +	WRITE_ONCE(ka->all_vcpus_matched_tsc,
-> +		   ka->nr_vcpus_matched_tsc >= online);
-> +
+diff --git a/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi 
+b/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
+new file mode 100644
+index 000000000..11757daa7
+--- /dev/null
++++ b/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
+@@ -0,0 +1,12 @@
++What:		/sys/class/leds/platform::kbd_backlight/stop_timeout
++Date:		December 2026
++KernelVersion:	7.5
++Contact:	platform-driver-x86@vger.kernel.org
++Description:
++		Read/write keyboard backlight auto-off timeout, provided by
++		the huawei-wmi driver. Accepted values are 0..65535 seconds,
++		with an optional suffix: 's' (seconds), 'm' (minutes),
++		'h' (hours), or 'd' (days). Values are parsed in decimal.
++		Writing 0 or 0s disables automatic turn-off. Reading returns
++		the timeout in seconds followed by 's' (for example, "30s").
++		Exposed only when the ACPI \GKBT and \SKBT methods are present.
+diff --git a/drivers/platform/x86/huawei-wmi.c 
+b/drivers/platform/x86/huawei-wmi.c
+index 6671bdca1..19c3bcbf3 100644
+--- a/drivers/platform/x86/huawei-wmi.c
++++ b/drivers/platform/x86/huawei-wmi.c
+@@ -39,6 +39,10 @@ enum {
+  	FN_LOCK_GET			= 0x00000604, /* \GFRS */
+  	FN_LOCK_SET			= 0x00000704, /* \SFRS */
+  	MICMUTE_LED_SET			= 0x00000b04, /* \SMLS */
++	KBDLIGHT_TIMEOUT_SET		= 0x00001106, /* \SKBT */
++	KBDLIGHT_TIMEOUT_GET		= 0x00001206, /* \GKBT */
++	KBDLIGHT_MODE_GET		= 0x00001306, /* \GKBM */
++	KBDLIGHT_MODE_SET		= 0x00001406, /* \SKBM */
+  };
 
-Here: /* If all_vcpus_matched_tsc changed, broadcast PVCLOCK_TSC_STABLE_BIT */
+  union hwmi_arg {
+@@ -65,9 +69,15 @@ struct huawei_wmi {
 
-> +	update_mclock |= (prev_matched_tsc != ka->all_vcpus_matched_tsc);
-> +
-> +	/*
-> +	 * all_vcpus_matched_freq starts true and is cleared when
-> +	 * __kvm_synchronize_tsc() detects a frequency mismatch.
-> +	 * Re-enable when all vCPUs have synced with matching frequency.
-> +	 * If all offsets also match, that implies frequencies match too.
->  	 */
+  	struct huawei_wmi_debug debug;
+  	struct led_classdev cdev;
++	struct led_classdev kbd_cdev;
++	bool kbd_available;
++	bool kbd_suspended;
++	u8 kbd_saved_mode;
+  	struct device *dev;
 
-Not clear why you need to check ka->nr_vcpus_matched_tsc >= online as
-well, and cannot just test if (ka->nr_vcpus_matched_freq >= online).
-Also not clear why "if ()" and not just assign as for all_vcpus_matched_tsc?
+  	struct mutex wmi_lock;
++	/* Serializes keyboard backlight changes with suspend/resume. */
++	struct mutex kbd_lock;
+  };
 
-> -	ka->all_vcpus_matched_tsc = (ka->nr_vcpus_matched_tsc + 1 ==
-> -				     atomic_read(&vcpu->kvm->online_vcpus));
-> +	if (ka->all_vcpus_matched_tsc ||
-> +	    ka->nr_vcpus_matched_freq >= online)
-> +		ka->all_vcpus_matched_freq = true;
->  
->  	/*
-> -	 * Request a masterclock update if the masterclock needs to be toggled
-> -	 * on/off, or when starting a new generation and the masterclock is
-> -	 * enabled (compute_guest_tsc() requires the masterclock snapshot to be
-> -	 * taken _after_ the new generation is created).
-> +	 * Request a masterclock update if needed: toggling master clock,
-> +	 * new generation requiring a fresh snapshot, or a change in
-> +	 * all_vcpus_matched_tsc (to broadcast PVCLOCK_TSC_STABLE_BIT).
->  	 */
-> -	if ((ka->use_master_clock && new_generation) ||
-> +	if ((ka->use_master_clock && update_mclock) ||
->  	    (ka->use_master_clock != use_master_clock))
->  		kvm_make_request(KVM_REQ_MASTERCLOCK_UPDATE, vcpu);
+  static struct huawei_wmi *huawei_wmi;
+@@ -94,6 +104,11 @@ static const struct key_entry huawei_wmi_keymap[] = 
+{
+  	{ KE_IGNORE, 0x295, { KEY_KBDILLUMUP } },
+  	/* Touchpad disabled by the EC, see 0x283 */
+  	{ KE_KEY,    0x2a3, { KEY_TOUCHPAD_OFF } },
++	/* Keyboard backlight mode changed by the EC (Fn+Space) */
++	{ KE_IGNORE, 0x2b1, { KEY_KBDILLUMTOGGLE } },
++	{ KE_IGNORE, 0x2b2, { KEY_KBDILLUMTOGGLE } },
++	{ KE_IGNORE, 0x2b3, { KEY_KBDILLUMTOGGLE } },
++	{ KE_IGNORE, 0x2b4, { KEY_KBDILLUMTOGGLE } },
+  	// Ignore Ambient Light Sensoring
+  	{ KE_KEY,    0x2c1, { KEY_RESERVED } },
+  	{ KE_END,	 0 }
+@@ -311,6 +326,248 @@ static int huawei_wmi_micmute_led_set(struct 
+led_classdev *led_cdev,
+  	}
+  }
 
-The comment here is not needed with above changes, the code is pretty self
-explanatory.
++#define HWMI_KBD_MODE_OFF	0x02
++#define HWMI_KBD_MODE_LOW	0x03
++#define HWMI_KBD_MODE_HIGH	0x04
++#define HWMI_KBD_MODE_AUTO	0x10
++
++static int huawei_wmi_kbd_mode_to_brightness(u8 mode)
++{
++	switch (mode) {
++	case HWMI_KBD_MODE_OFF:
++		return 0;
++	case HWMI_KBD_MODE_LOW:
++	case HWMI_KBD_MODE_AUTO:
++		return 1;
++	case HWMI_KBD_MODE_HIGH:
++		return 2;
++	default:
++		return -EINVAL;
++	}
++}
++
++static int huawei_wmi_kbd_mode_get(u8 *mode)
++{
++	u8 ret[0x100] = { 0 };
++	int err;
++
++	err = huawei_wmi_cmd(KBDLIGHT_MODE_GET, ret, sizeof(ret));
++	if (err)
++		return err;
++
++	*mode = ret[1];
++	return 0;
++}
++
++static int huawei_wmi_kbd_mode_set(u8 mode)
++{
++	union hwmi_arg arg;
++
++	arg.cmd = KBDLIGHT_MODE_SET;
++	arg.args[2] = mode;
++	return huawei_wmi_cmd(arg.cmd, NULL, 0);
++}
++
++static enum led_brightness huawei_wmi_kbd_led_get(struct led_classdev 
+*led_cdev)
++{
++	u8 mode;
++	int b;
++
++	if (huawei_wmi_kbd_mode_get(&mode))
++		return 0;
++
++	b = huawei_wmi_kbd_mode_to_brightness(mode);
++	return b < 0 ? 0 : b;
++}
++
++static int huawei_wmi_kbd_led_set(struct led_classdev *led_cdev,
++				  enum led_brightness brightness)
++{
++	static const u8 modes[] = {
++		HWMI_KBD_MODE_OFF, HWMI_KBD_MODE_LOW, HWMI_KBD_MODE_HIGH,
++	};
++	int err;
++
++	if (brightness >= ARRAY_SIZE(modes))
++		return -EINVAL;
++
++	mutex_lock(&huawei_wmi->kbd_lock);
++	if (huawei_wmi->kbd_suspended)
++		err = 0;
++	else
++		err = huawei_wmi_kbd_mode_set(modes[brightness]);
++	mutex_unlock(&huawei_wmi->kbd_lock);
++
++	return err;
++}
++
++static int huawei_wmi_kbd_timeout_get(u16 *seconds)
++{
++	u8 ret[0x100] = { 0 };
++	int err;
++
++	err = huawei_wmi_cmd(KBDLIGHT_TIMEOUT_GET, ret, sizeof(ret));
++	if (err)
++		return err;
++
++	*seconds = ret[1] | (ret[2] << 8);
++	return 0;
++}
++
++static int huawei_wmi_kbd_timeout_set(u16 seconds)
++{
++	union hwmi_arg arg;
++
++	arg.cmd = KBDLIGHT_TIMEOUT_SET;
++	arg.args[2] = seconds & 0xff;
++	arg.args[3] = (seconds >> 8) & 0xff;
++	return huawei_wmi_cmd(arg.cmd, NULL, 0);
++}
++
++static ssize_t stop_timeout_show(struct device *dev,
++				 struct device_attribute *attr, char *buf)
++{
++	u16 seconds = 0;
++	int err;
++
++	err = huawei_wmi_kbd_timeout_get(&seconds);
++	if (err)
++		return err;
++
++	return sysfs_emit(buf, "%us\n", seconds);
++}
++
++static ssize_t stop_timeout_store(struct device *dev,
++				  struct device_attribute *attr,
++				  const char *buf, size_t count)
++{
++	u32 multiplier = 1;
++	u32 seconds = 0;
++	size_t len = count;
++	u32 max;
++	int err;
++	size_t i;
++
++	if (len && buf[len - 1] == '\n')
++		len--;
++
++	if (len) {
++		switch (buf[len - 1]) {
++		case 's':
++			len--;
++			break;
++		case 'm':
++			multiplier = 60;
++			len--;
++			break;
++		case 'h':
++			multiplier = 3600;
++			len--;
++			break;
++		case 'd':
++			multiplier = 86400;
++			len--;
++			break;
++		}
++	}
++
++	if (!len)
++		return -EINVAL;
++
++	max = U16_MAX / multiplier;
++	for (i = 0; i < len; i++) {
++		u32 digit;
++
++		if (buf[i] < '0' || buf[i] > '9')
++			return -EINVAL;
++
++		digit = buf[i] - '0';
++		if (seconds > max / 10 ||
++		    (seconds == max / 10 && digit > max % 10))
++			return -ERANGE;
++		seconds = seconds * 10 + digit;
++	}
++
++	err = huawei_wmi_kbd_timeout_set(seconds * multiplier);
++	if (err)
++		return err;
++
++	return count;
++}
++
++static DEVICE_ATTR_RW(stop_timeout);
++
++static umode_t huawei_wmi_kbd_attr_is_visible(struct kobject *kobj,
++					      struct attribute *attr, int n)
++{
++	if (!acpi_has_method(NULL, "\\GKBT") || !acpi_has_method(NULL, 
+"\\SKBT"))
++		return 0;
++
++	return attr->mode;
++}
++
++static struct attribute *huawei_wmi_kbd_attrs[] = {
++	&dev_attr_stop_timeout.attr,
++	NULL
++};
++
++static const struct attribute_group huawei_wmi_kbd_group = {
++	.is_visible = huawei_wmi_kbd_attr_is_visible,
++	.attrs = huawei_wmi_kbd_attrs,
++};
++
++static const struct attribute_group *huawei_wmi_kbd_groups[] = {
++	&huawei_wmi_kbd_group,
++	NULL
++};
++
++static void huawei_wmi_kbd_led_setup(struct device *dev)
++{
++	struct huawei_wmi *huawei = dev_get_drvdata(dev);
++	u8 mode = 0;
++	int err;
++
++	huawei->kbd_available = false;
++
++	if (!acpi_has_method(NULL, "\\GKBM") || !acpi_has_method(NULL, 
+"\\SKBM"))
++		return;
++
++	err = huawei_wmi_kbd_mode_get(&mode);
++	if (err || huawei_wmi_kbd_mode_to_brightness(mode) < 0)
++		return;
++
++	huawei->kbd_cdev.name = "platform::kbd_backlight";
++	huawei->kbd_cdev.max_brightness = 2;
++	huawei->kbd_cdev.brightness_set_blocking = huawei_wmi_kbd_led_set;
++	huawei->kbd_cdev.brightness_get = huawei_wmi_kbd_led_get;
++	huawei->kbd_cdev.flags = LED_BRIGHT_HW_CHANGED;
++	huawei->kbd_cdev.groups = huawei_wmi_kbd_groups;
++
++	if (!devm_led_classdev_register(dev, &huawei->kbd_cdev))
++		huawei->kbd_available = true;
++}
++
++static void huawei_wmi_kbd_led_notify(int code)
++{
++	static const u8 modes[] = {
++		HWMI_KBD_MODE_OFF, HWMI_KBD_MODE_LOW,
++		HWMI_KBD_MODE_HIGH, HWMI_KBD_MODE_AUTO,
++	};
++	int b;
++
++	if (!huawei_wmi || !huawei_wmi->kbd_available)
++		return;
++
++	b = huawei_wmi_kbd_mode_to_brightness(modes[code - 0x2b1]);
++	if (b < 0)
++		return;
++
++	mutex_lock(&huawei_wmi->kbd_cdev.led_access);
++	huawei_wmi->kbd_cdev.brightness = b;
++	led_classdev_notify_brightness_hw_changed(&huawei_wmi->kbd_cdev, b);
++	mutex_unlock(&huawei_wmi->kbd_cdev.led_access);
++}
++
+  static void huawei_wmi_leds_setup(struct device *dev)
+  {
+  	struct huawei_wmi *huawei = dev_get_drvdata(dev);
+@@ -827,6 +1084,9 @@ static void huawei_wmi_process_key(struct input_dev 
+*idev, int code)
+  		kfree(response.pointer);
+  	}
 
-> @@ -1336,12 +1378,50 @@ static void __kvm_synchronize_tsc(struct kvm_vcpu *vcpu, u64 offset, u64 tsc,
->  	 * bookkeeping, recorded even for a protected guest TSC — a scaled
->  	 * protected guest (TDX, SNP Secure TSC) must not leave the master
->  	 * clock computing with the host's unscaled frequency.
-> +	 *
-> +	 * If the frequency changed, master clock mode can no longer be used
-> +	 * since the kvmclock scaling factors differ between vCPUs.
->  	 */
-> +	if (vcpu->arch.virtual_tsc_khz != kvm->arch.cur_tsc_khz) {
-> +		kvm->arch.cur_tsc_freq_generation++;
-> +		kvm->arch.all_vcpus_matched_freq = false;
-> +		kvm->arch.nr_vcpus_matched_freq = 0;
-> +	}
-> +
-> +	/* Count each vCPU once per freq generation */
-> +	if (vcpu->arch.this_tsc_freq_generation != kvm->arch.cur_tsc_freq_generation) {
-> +		vcpu->arch.this_tsc_freq_generation = kvm->arch.cur_tsc_freq_generation;
-> +		kvm->arch.nr_vcpus_matched_freq++;
-> +	}
-> +
->  	kvm->arch.cur_tsc_khz = vcpu->arch.virtual_tsc_khz;
->  	kvm->arch.cur_tsc_scaling_ratio = vcpu->arch.l1_tsc_scaling_ratio;
->  
-> -	if (vcpu->arch.guest_tsc_protected)
-> +	if (vcpu->arch.guest_tsc_protected) {
-> +		/*
-> +		 * A protected vCPU synchronizes only here (from postcreate,
-> +		 * host-initiated MSR_IA32_TSC writes and KVM_VCPU_TSC_OFFSET
-> +		 * writes) and never reaches
-> +		 * kvm_track_tsc_matching() — the only other place the
-> +		 * frequency match is re-latched. Without this, the first
-> +		 * vCPU's bump above (cur_tsc_khz starts at zero) would
-> +		 * clear the match for the life of the VM, turning the
-> +		 * master clock off for exactly the guests the init-to-true
-> +		 * serves. On the transition back to matched, request the
-> +		 * masterclock update that kvm_track_tsc_matching() would
-> +		 * have: a refresh in the mismatched window (another vCPU's
-> +		 * creation racing this sync) has latched use_master_clock
-> +		 * off, and nothing else ever re-runs it for a protected
-> +		 * guest.
-> +		 */
++	if (code >= 0x2b1 && code <= 0x2b4)
++		huawei_wmi_kbd_led_notify(code);
++
+  	key = sparse_keymap_entry_from_scancode(idev, code);
+  	if (!key) {
+  		dev_info(&idev->dev, "Unknown key pressed, code: 0x%04x\n", code);
+@@ -902,28 +1162,47 @@ static int huawei_wmi_probe(struct 
+platform_device *pdev)
+  	platform_set_drvdata(pdev, huawei_wmi);
+  	huawei_wmi->dev = &pdev->dev;
 
-/*
- * A protected vCPU synchronizes only here (reached from postcreate,
- * host-initiated MSR_IA32_TSC writes and KVM_VCPU_TSC_OFFSET writes).
- * It never reaches kvm_track_tsc_matching(), so do a subset of its
- * work here: request a master clock update once all the frequencies
- * match, in case the "vcpu->arch.virtual_tsc_khz != kvm->arch.cur_tsc_khz"
- * test was true temporarily during vCPU setup.
- */
++	if (wmi_has_guid(HWMI_METHOD_GUID)) {
++		mutex_init(&huawei_wmi->wmi_lock);
++		mutex_init(&huawei_wmi->kbd_lock);
++
++		huawei_wmi_leds_setup(&pdev->dev);
++		huawei_wmi_kbd_led_setup(&pdev->dev);
++		huawei_wmi_fn_lock_setup(&pdev->dev);
++		huawei_wmi_battery_setup(&pdev->dev);
++		huawei_wmi_debugfs_setup(&pdev->dev);
++	}
++
+  	while (*guid->guid_string) {
+  		if (wmi_has_guid(guid->guid_string)) {
+  			err = huawei_wmi_input_setup(&pdev->dev, guid->guid_string);
+  			if (err) {
+  				dev_err(&pdev->dev, "Failed to setup input on %s\n", 
+guid->guid_string);
+-				return err;
++				goto err_input;
+  			}
+  		}
 
-Paolo
+  		guid++;
+  	}
 
-> +		if (kvm->arch.nr_vcpus_matched_freq >=
-> +		    atomic_read(&kvm->online_vcpus) &&
-> +		    !kvm->arch.all_vcpus_matched_freq) {
-> +			kvm->arch.all_vcpus_matched_freq = true;
-> +			kvm_make_request(KVM_REQ_MASTERCLOCK_UPDATE, vcpu);
-> +		}
->  		return;
-> +	}
->  
->  	if (user_set_tsc)
->  		vcpu->kvm->arch.user_set_tsc = true;
-> @@ -1357,6 +1437,16 @@ static void __kvm_synchronize_tsc(struct kvm_vcpu *vcpu, u64 offset, u64 tsc,
->  	 */
->  	vcpu->arch.tsc_offset_adjustment = 0;
->  
-> +	/*
-> +	 * If the offset changes, the guest-visible pvclock must be
-> +	 * rewritten before the vCPU runs again: its tsc_timestamp was
-> +	 * computed with the old offset, and the masterclock (which now
-> +	 * survives offset changes) will not request the refresh for a
-> +	 * matched write.
-> +	 */
-> +	if (offset != vcpu->arch.l1_tsc_offset)
-> +		kvm_make_request(KVM_REQ_CLOCK_UPDATE, vcpu);
-> +
->  	kvm_vcpu_write_tsc_offset(vcpu, offset);
->  
->  	if (!matched) {
-> @@ -1368,17 +1458,18 @@ static void __kvm_synchronize_tsc(struct kvm_vcpu *vcpu, u64 offset, u64 tsc,
->  		 * exact software computation in compute_guest_tsc()
->  		 */
->  		kvm->arch.cur_tsc_generation++;
-> +		WRITE_ONCE(kvm->arch.all_vcpus_matched_tsc, false);
-> +		kvm->arch.nr_vcpus_matched_tsc = 0;
->  		kvm->arch.cur_tsc_nsec = ns;
->  		kvm->arch.cur_tsc_write = tsc;
->  		kvm->arch.cur_tsc_offset = offset;
-> -		kvm->arch.nr_vcpus_matched_tsc = 0;
-> -		kvm->arch.all_vcpus_matched_tsc = false;
-> -	} else if (vcpu->arch.this_tsc_generation != kvm->arch.cur_tsc_generation) {
-> +	}
-> +
-> +	if (vcpu->arch.this_tsc_generation != kvm->arch.cur_tsc_generation) {
-> +		vcpu->arch.this_tsc_generation = kvm->arch.cur_tsc_generation;
->  		kvm->arch.nr_vcpus_matched_tsc++;
->  	}
->  
-> -	/* Keep track of which generation this VCPU has synchronized to */
-> -	vcpu->arch.this_tsc_generation = kvm->arch.cur_tsc_generation;
->  	vcpu->arch.this_tsc_nsec = kvm->arch.cur_tsc_nsec;
->  	vcpu->arch.this_tsc_write = kvm->arch.cur_tsc_write;
->  
-> @@ -1596,10 +1687,10 @@ static void pvclock_update_vm_gtod_copy(struct kvm *kvm)
->  #ifdef CONFIG_X86_64
->  	struct kvm_arch *ka = &kvm->arch;
->  	int vclock_mode;
-> -	bool host_tsc_clocksource, vcpus_matched;
-> +	bool host_tsc_clocksource, freqs_matched;
->  
->  	lockdep_assert_held(&kvm->arch.tsc_write_lock);
-> -	vcpus_matched = ka->all_vcpus_matched_tsc;
-> +	freqs_matched = ka->all_vcpus_matched_freq;
->  
->  	/*
->  	 * If the host uses TSC clock, then passthrough TSC as stable
-> @@ -1609,7 +1700,7 @@ static void pvclock_update_vm_gtod_copy(struct kvm *kvm)
->  					&ka->master_kernel_ns,
->  					&ka->master_cycle_now);
->  
-> -	ka->use_master_clock = host_tsc_clocksource && vcpus_matched
-> +	ka->use_master_clock = host_tsc_clocksource && freqs_matched
->  				&& !ka->backwards_tsc_observed
->  				&& !ka->boot_vcpu_runs_old_kvmclock;
->  
-> @@ -1639,7 +1730,7 @@ static void pvclock_update_vm_gtod_copy(struct kvm *kvm)
->  
->  	vclock_mode = pvclock_gtod_data.clock.vclock_mode;
->  	trace_kvm_update_master_clock(ka->use_master_clock, vclock_mode,
-> -					vcpus_matched);
-> +					freqs_matched);
->  #endif
->  }
->  
-> @@ -1927,7 +2018,7 @@ int kvm_guest_time_update(struct kvm_vcpu *v)
->  
->  	/* If the host uses TSC clocksource, then it is stable */
->  	hv_clock.flags = 0;
-> -	if (use_master_clock)
-> +	if (use_master_clock && READ_ONCE(ka->all_vcpus_matched_tsc))
->  		hv_clock.flags |= PVCLOCK_TSC_STABLE_BIT;
->  
->  	if (vcpu->pv_time.active) {
-> @@ -9607,6 +9698,7 @@ void kvm_arch_vcpu_postcreate(struct kvm_vcpu *vcpu)
->  	if (!vcpu->arch.guest_tsc_protected) {
->  		raw_spin_lock_irqsave(&ka->tsc_write_lock, flags);
->  		WRITE_ONCE(ka->all_vcpus_matched_tsc, false);
-> +		ka->all_vcpus_matched_freq = false;
->  		raw_spin_unlock_irqrestore(&ka->tsc_write_lock, flags);
->  	}
->  
-> @@ -10095,6 +10187,7 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
->  	ratelimit_state_init(&kvm->arch.kvmclock_update_rs, HZ, 10);
->  	ratelimit_set_flags(&kvm->arch.kvmclock_update_rs, RATELIMIT_MSG_ON_RELEASE);
->  	kvm->arch.kvmclock_offset = -get_kvmclock_base_ns();
-> +	kvm->arch.all_vcpus_matched_freq = true;
->  
->  	/*
->  	 * Start with all (zero) vCPUs considered matched, so that a VM whose
-> -- 
-> 2.43.0
+-	if (wmi_has_guid(HWMI_METHOD_GUID)) {
+-		mutex_init(&huawei_wmi->wmi_lock);
++	return 0;
+
+-		huawei_wmi_leds_setup(&pdev->dev);
+-		huawei_wmi_fn_lock_setup(&pdev->dev);
+-		huawei_wmi_battery_setup(&pdev->dev);
+-		huawei_wmi_debugfs_setup(&pdev->dev);
++err_input:
++	while (guid > huawei_wmi_events_id_table) {
++		guid--;
++		if (wmi_has_guid(guid->guid_string))
++			huawei_wmi_input_exit(&pdev->dev, guid->guid_string);
+  	}
+
+-	return 0;
++	huawei_wmi->kbd_available = false;
++
++	if (wmi_has_guid(HWMI_METHOD_GUID)) {
++		huawei_wmi_debugfs_exit(&pdev->dev);
++		huawei_wmi_battery_exit(&pdev->dev);
++		huawei_wmi_fn_lock_exit(&pdev->dev);
++	}
++
++	return err;
+  }
+
+  static void huawei_wmi_remove(struct platform_device *pdev)
+@@ -937,6 +1216,8 @@ static void huawei_wmi_remove(struct 
+platform_device *pdev)
+  		guid++;
+  	}
+
++	huawei_wmi->kbd_available = false;
++
+  	if (wmi_has_guid(HWMI_METHOD_GUID)) {
+  		huawei_wmi_debugfs_exit(&pdev->dev);
+  		huawei_wmi_battery_exit(&pdev->dev);
+@@ -944,9 +1225,52 @@ static void huawei_wmi_remove(struct 
+platform_device *pdev)
+  	}
+  }
+
++static int huawei_wmi_suspend(struct device *dev)
++{
++	struct huawei_wmi *huawei = dev_get_drvdata(dev);
++	int err;
++
++	if (!huawei->kbd_available)
++		return 0;
++
++	mutex_lock(&huawei->kbd_lock);
++	err = huawei_wmi_kbd_mode_get(&huawei->kbd_saved_mode);
++	if (!err) {
++		huawei->kbd_suspended = true;
++		err = huawei_wmi_kbd_mode_set(HWMI_KBD_MODE_OFF);
++		if (err)
++			huawei->kbd_suspended = false;
++	}
++	mutex_unlock(&huawei->kbd_lock);
++
++	flush_work(&huawei->kbd_cdev.set_brightness_work);
++	return err;
++}
++
++static int huawei_wmi_resume(struct device *dev)
++{
++	struct huawei_wmi *huawei = dev_get_drvdata(dev);
++	int err;
++
++	if (!huawei->kbd_available)
++		return 0;
++
++	mutex_lock(&huawei->kbd_lock);
++	err = huawei_wmi_kbd_mode_set(huawei->kbd_saved_mode);
++	huawei->kbd_suspended = false;
++	mutex_unlock(&huawei->kbd_lock);
++
++	flush_work(&huawei->kbd_cdev.set_brightness_work);
++	return err;
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(huawei_wmi_pm_ops,
++				huawei_wmi_suspend, huawei_wmi_resume);
++
+  static struct platform_driver huawei_wmi_driver = {
+  	.driver = {
+  		.name = "huawei-wmi",
++		.pm = &huawei_wmi_pm_ops,
+  	},
+  	.probe = huawei_wmi_probe,
+  	.remove = huawei_wmi_remove,
+-- 
+2.53.0
 
