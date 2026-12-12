@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797058327;
-	b=q6DNQRHuQMtsbammla+peSLLafGlYlopUopzbptMhxf254WkI4dm0PQhcQxMzme3x45g
-	 IJlgX6RSwKy85jEAu7LPXkB5KVG4KMhspzIpg3aVaVO36fpCFNobUT0sM1S3IVXwHfv12
-	 IdhMoVLlRSh7PfAbITU3KRasB3HzzwhVFUnQFrbf4v0zBBXjQuMkhbQiZjdl51BRG+VO7
-	 xj4Wr8IRqTo2piE40hH37GJ1vMNotVUTeoUCeJhQTLzS9ke/DJbspv6g5ZEeABCV/Jk2N
-	 G2BFJGYwWyfNKFacBs/qKSIFzz87yeFNIJZD8t4u1QpwbRfH82sERIyC7yq40/LCC0g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797058327;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=TsGRCRQvKUVSPH9oYMPeJOZUKz4TzQ0tm0YGa7v2keo=;
-	b=HTVRpBJNwJWZCGJxA3Zg5XaWGFcDyfP4CocdBuxPyfr28Yg3t9SdLfUmVRbJ9K2g6/r7
-	 LFyf5RsinZ6AktBwKvJSG8amu/fpLAiAXFNvJ8u4h+xw/mNAluDsIOxF2iaZfEnCpupxh
-	 Zx70aXpV5E4IUd7BXLUjjkZDFfqck/+Zi5VbpWue9r8UuQ4IeiPgUD0iV1114sOgbEepB
-	 0fHq5omiAyBcFGecXeih3pivsKYGyeAw6JiuiDiUXRb/eOY8eq1d0uNVfUzBOmqOO+Ly0
-	 f0+7nPGsZN36sGjbwD+Eh1XODcefbgG4zesMGQjdGm65W1xBTN/BJuGaaa9I5ryS6Cw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codeconstruct.com.au;
-	spf=pass smtp.mailfrom=codeconstruct.com.au;
-	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=a4KoZCHD;
-	arc=none smtp.remote-ip=203.29.241.158
-Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797058459;
+	b=Bd3r0S7D3kcscalNTH3FJcZu/Wy5izUCy2hWDH1fN60apQZ1NN7Hps16nWLf0kqcxpNa
+	 Y/+IT9mAxaLyBQkjAG5D8uBe5xk1XlKJKL8CLULr3mAtvSgV2o3HaCo3TA035nyzGDO5P
+	 YbkUtFWZ5NnicZGsvc9sKR0JZaAwZzEcvlZ0j6znmuWlsNuWLKLrx2BdcFaaDwb5bPiGa
+	 94IKkXYW0HDvW8ZaOU2LcU/FSRTapxTTeJULuSD/F3zZfAz4NQVbvpPejijAGwyt6S4Rw
+	 FFKWm5evQxDjaeXX36bZeq0FXAMOeWKifxeaRzK3y4ThZkPyDgDekFFX8FBojiarFDQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797058459;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=XhZ79SM4w5DrLotA+TsdHk+gkEAvz73SmQNOtqS9zbo=;
+	b=mj7aDU4nQHGfyYtovEV+9id8uTxvYmJudeXVXX9WF7ZRZjBWyMOss/xRkfVT2oRbhVKE
+	 LAZf47UCpY692DZCooXq0b1Dqo24rOaWxH1jszAVNAmOY//FAxiEZkMog5+IPlT6qApXK
+	 AEHfsvImHqkXdiovMochVNm0pqoz7niqTNXmcnUQj7G4uzCmXEp7f8BuR9TfHHXlG86BV
+	 czqG9vEYE24qUo9bkIgtrq7qDLV4cr1l+C9bGAoG+qWlF+yQXWv8jWd8drsXjhBAGDLhQ
+	 hcx+eq/7OGamnYK59CO0j8CnWbxvis9AYVi/KftlxZITDfyf4+hYxRdUAEns6ObL0tA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZnSgflne;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6794606A32C;
+	Sat, 12 Dec 2026 06:54:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZnSgflne
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797058459;
+	b=NHz8nujH1tqlcUT5z86REhtkeulLD8v8o95U7PIrRtDE0S2durbtl7haJ01LCVGcGUxW
+	 tIaGmtz+dAHL33OfBfuB9EeecFdm3aE+5EdEgHwXQTmbKCeboUYNCGS7RVxuUA4CnTD2b
+	 xQoWaJf9ggyJ3paYNm1iRuKlVGGr++hDw1XZJDjd1Z89xcy/B4NzkDby3ZTzCH9VwjN2R
+	 SxizNr3CHG+T+08kx+fJnn2BEJSHhE3GMsO8D7+cyU9CrgHzBc28oFbIGvbmpbbWPHmI7
+	 NcwStqiYZ0NXAL3qtMdOeLG1+M1PbqGLdPLKm6odUaOxMefu60Qx7L450rwioYOr8Bg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797058459;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=XhZ79SM4w5DrLotA+TsdHk+gkEAvz73SmQNOtqS9zbo=;
+	b=fKstmLKAEr/okFbw9lyaH3Nes9WPz7MKQAelZz2oVElhKfe2hOq4xqJQiYX/eKYtKugA
+	 qvJ8fWO0b8jrhSvlAMKKq9Dl7BaFp7XyqMrCvkTyXhk/Yn9XJ+5ogFo8gdgIRwkl42kw7
+	 w5qyK20C+E/TfNes79mQqbB/vIhvxN0x/Sof93LZZgLvNpMGWWY4SfusrUOHuI7gxL5Lu
+	 VAhpaYe/e20UUvSrQJ9epFjYTZ2CD1S0eNZChZlWzqtKmcZeIlRiXvCVMTeXUuChIecMw
+	 hmbKA0SjfhoPe2GtwdgwtH3cg5xGaM6CPKKgVaOKj5O16FgYIgTfBJACB2P/uIunQSw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64EBE606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 06:52:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64EBE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=a4KoZCHD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1797058324;
-	bh=TsGRCRQvKUVSPH9oYMPeJOZUKz4TzQ0tm0YGa7v2keo=;
-	h=Subject:From:To:Cc:Date;
-	b=a4KoZCHDDekjUMqkTIrqlVBRqUJIi1vcNgGAPoghosDMWY4AZ/fd4idIJveG4EooV
-	 Aunp4elIMS0LTgVA/mixAyWvrGQ82zFvEdcN7qZIRzu2WiVHc7bplH9+sTuWAsPOo3
-	 i8y83xaDIuvmTHzE2wu2qGxobrJmaHzhAcfelkEr3I1x9Lc3xHEMET3na2faEUdTlt
-	 3UHDFbo0aOPwXCeA/SaEBXJFBqyCBrPXPspid1hC/6PAS+LypIqLijzHFYKH1/YOWv
-	 KqPp98dz6u3lxO9GTVsb1rq1+X1YFKlAcrRtJgNwAmvksAsGBmEtyveD7rA4MvhIGs
-	 /qGrwpwPR56zw==
-Received: from [192.168.68.117] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id CD1B860866;
-	Sat, 12 Dec 2026 14:52:03 +0800 (AWST)
-Message-ID: <08cf881529c9edc4797efac85cc5f627b7894ef1.camel@codeconstruct.com.au>
-Subject: [GIT PULL] aspeed: First batch of driver changes for v7.5
-From: Andrew Jeffery <andrew@codeconstruct.com.au>
-To: soc <soc@lists.linux.dev>
-Cc: linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org, 
-	linux-kernel@vger.kernel.org, Joel Stanley <joel@jms.id.au>
-Date: Sat, 12 Dec 2026 17:22:03 +1030
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	by smtp.kernel.org (Postfix) with ESMTPS id 9C6631F01564;
+	Sat, 12 Dec 2026 06:54:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797058459;
+	bh=XhZ79SM4w5DrLotA+TsdHk+gkEAvz73SmQNOtqS9zbo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ZnSgflneTZHTrzuoUJovl/BRgWQR83QE+WFspJNipAM5gbogDLAhcE//3wcAAyGl9
+	 Zd2xJGjDKsQKZPpO+Y1x+LCCc/bXEOpaLpYZjt4K5eyOX1oOZdA6zeBNJzAUDZn1x0
+	 et0BPweugP54B0bwNQk8yqrrsky6km3eGy2pgtomPQ4kEre1oonsHvhFZkVOkEnR11
+	 fuilylWz3ot9MmhI4btC/gtLATpguGwLYf9f67Xz1lvUQswPsCCqiVwO+2WOPqE25b
+	 j0l3EIoRQGbcRff72CKy63nl3XTzUJ5Dz/loSD2+ZrnOThpndE78E3Cb/sc9L496EV
+	 JQJPiuVcxaGaw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2927452D02;
+	Sat, 12 Dec 2026 06:54:18 +0000 (UTC)
+From: Shashwath via B4 Relay <devnull+shashwath.manjunath.gmail.com@kernel.org>
+Date: Fri, 11 Dec 2026 22:53:26 -0800
+Subject: [PATCH 2/5] dt-bindings: interrupt-controller: Add Apple AIC1
+ binding and Makefile
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,39 +83,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-b4-n94ap-dts-v1-2-01c7eb3459b1@gmail.com>
+References: <20261211-b4-n94ap-dts-v1-0-01c7eb3459b1@gmail.com>
+In-Reply-To: <20261211-b4-n94ap-dts-v1-0-01c7eb3459b1@gmail.com>
+To: krzk+dt@kernel.org, conor+dt@kernel.org, robh@kernel.org
+Cc: Shashwath <shashwath.manjunath@gmail.com>, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797058453; l=2628;
+ i=shashwath.manjunath@gmail.com; s=20261212; h=from:subject:message-id;
+ bh=4c+Vt81AGpSgDmnWJ7nUBFKgAOoMD2AkVvVcsu3ZEyM=;
+ b=XjiuA7+KTH2i1ZF6p5AMa0tIw039VM/ONp+BqM5Ogfl+vjPEU+eINgC1fiEENd92ejlVyTH4N
+ At1TPPYS5dtAOjDkGnXmC7JKvNhkMrmeFKOd8oOhCeksRaLSikwWAcU
+X-Developer-Key: i=shashwath.manjunath@gmail.com; a=ed25519;
+ pk=OqQm/YEIYLuONoRtwHHf3VSE6Jg4wn21ww0OWzg6Wgg=
+X-Endpoint-Received: by B4 Relay for shashwath.manjunath@gmail.com/20261212
+ with auth_id=1852
+X-Original-From: Shashwath <shashwath.manjunath@gmail.com>
+Reply-To: shashwath.manjunath@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hello SoC maintainers,
+From: Shashwath <shashwath.manjunath@gmail.com>
 
-A small one this time for the ASPEED SoC drivers.
+Signed-off-by: Shashwath <shashwath.manjunath@gmail.com>
+---
+ .../bindings/interrupt-controller/apple,aic1.yaml  | 67 ++++++++++++++++++++++
+ arch/arm/boot/dts/apple/Makefile                   |  1 +
+ 2 files changed, 68 insertions(+)
 
-Please pull.
+diff --git a/Documentation/devicetree/bindings/interrupt-controller/apple,aic1.yaml b/Documentation/devicetree/bindings/interrupt-controller/apple,aic1.yaml
+new file mode 100644
+index 000000000..12bd136f9
+--- /dev/null
++++ b/Documentation/devicetree/bindings/interrupt-controller/apple,aic1.yaml
+@@ -0,0 +1,67 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/interrupt-controller/apple,aic1.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Apple Interrupt Controller revision 1 (aic,1)
++
++description: |
++  The first-generation Apple Interrupt Controller used on 32-bit S5L SoCs
++  (Apple A4 through A6X).  Found at 0x3f200000 on S5L894x (iPad mini 1 /
++  P105AP).
++
++  On aic,1 (P105 lab): per-CPU EVENT is at offset 0x5004 + (cpu << 7);
++  the shared 0x2004 view stays idle.  EVENT words are type<<16|num with
++  HW type=1.  Do not clock-gate PMGR id 0x4D while AIC must remain live.
++
++maintainers:
++  - Apple S5L Linux port <noreply@localhost>
++
++properties:
++  compatible:
++    oneOf:
++      - const: aic,1
++      - items:
++          - const: apple,aic1
++          - const: aic,1
++
++  reg:
++    maxItems: 1
++
++  interrupt-controller: true
++
++  "#interrupt-cells":
++    const: 1
++    description: Single cell is the hardware IRQ index.
++
++  apple,main-cpus:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    description: Number of CPU targets wired to the controller.
++
++  use-ldrex:
++    type: boolean
++    description: Present in Apple ADT; driver may use LDREX/STREX for masks.
++
++required:
++  - compatible
++  - reg
++  - interrupt-controller
++  - "#interrupt-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    soc {
++        #address-cells = <1>;
++        #size-cells = <1>;
++
++        aic: interrupt-controller@f200000 {
++            compatible = "aic,1";
++            reg = <0xf200000 0x10000>;
++            interrupt-controller;
++            #interrupt-cells = <1>;
++            apple,main-cpus = <2>;
++        };
++    };
+diff --git a/arch/arm/boot/dts/apple/Makefile b/arch/arm/boot/dts/apple/Makefile
+new file mode 100644
+index 000000000..39958e03c
+--- /dev/null
++++ b/arch/arm/boot/dts/apple/Makefile
+@@ -0,0 +1 @@
++dtb-$(CONFIG_ARCH_APPLE_S5L) += s5l8940x-iphone4s.dtb
 
-Andrew
+-- 
+Git-157)
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4=
-:
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
-
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/bmc/linux.git tags/aspeed=
--7.5-drivers-0
-
-for you to fetch changes up to d44af30861244de025488fc7f56f54b6006caffd:
-
-  soc: aspeed: lpc-snoop: Switch to __nonnull_args() macro (2026-12-08 17:2=
-1:12 +1030)
-
-----------------------------------------------------------------
-aspeed: First batch of driver changes for v7.5
-
-Just the one tidy-up, adopting the __nonnull_args() macro in the
-lpc-snoop driver.
-
-----------------------------------------------------------------
-Dmitry Ilvokhin (1):
-      soc: aspeed: lpc-snoop: Switch to __nonnull_args() macro
-
- drivers/soc/aspeed/aspeed-lpc-snoop.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
