@@ -1,54 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797037803;
-	b=TxawwkbT9FepsNLJvLhbJPUD2L/JQ5lTeeb+mDlQm4JNQUbpI8C2J2WvgPXMW0U5m+s5
-	 14UWWe2lw1Z8TWoMpX+ne1Gj+QNppKkGjfzrwhuvTkYZxYucGSYuRBJ8zggezeqcCHfN3
-	 ZkzuYtIFOh6n70GFPoo4/A31L7kLOuh4NFqOrFc2taAkVByHAGAgaZ5AojyzZL7jxXAaP
-	 21k4DlF0nCcjb3A9u/F5YFkra6VhvgUlQPmc6vARcejZy4BB8xncQOTZwCWQyYxm7fiBt
-	 kOl93Hvi5xDoD001ZqwzL8pfAnhvt+Yk5GxklsrvYSgYH7FXM2uV3tVBtj0gvV9H3GA==
+	t=1797038023;
+	b=FhpnYc/tWl0aWgWbLocWJo8gbAOmQ7ND024njLpsglKCEBUnYjsAcFhfH7PMwkLm4y7r
+	 yoeg7ItSzL0JpM5h/UVYrC+Pej/L4hYFQ0tOe3e63usmMePFOaRcEmA+R3mG3Sd6PS9zG
+	 upV8riADXQeRNU/c9bsOTIvZI2KCNRAObnWWIk5zB7lltzfG+Y2ViRP7vrYauUBpEIXJt
+	 HOQuB/r6HY4mdpuRt5H4cd95HZJL6xgdEDHOnJsk5UqwNflcDmP865+ZdFQK0wF9WDuEZ
+	 t39BKfAA3KKte9PthbEA+WhirrUX6kK9jiEHpTlGy+0+fIRlQnjmCMQWCodHKtAqKnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797037803;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=7dxHhQt3cZty2tC3d7MQJFfgYuuErAJDDHkQ3f5lQFM=;
-	b=U+I5G8QVN+P4qNhDsMnZTAdkilCT7yvyGDMOc3DL4qphRRR872ch/v1OZGYQLt8iAbUv
-	 tKypl6Wa9zGCMg0Hxgz/ePPsrWoHaJtdSbCUYdU2jRrFWUTP8JCmeydHPkKQifIDFBfAR
-	 ae3m8rvuTz/6cUg7GmiKrdAgPH68/HwZVnXGxbs8inL6H9vOFKYJCMdUWPud2zdef0dRZ
-	 zFBXQ3tTSbTPuge3zDMefHB0MAQ1okW2S6JVxAZR6G4IYpPp9G7Yh7+8whXAkkxYjqrJ4
-	 7VZFjMYhVlPL/r8o4j+wdhUgmnTZey/PC1QFWqUaa/iXfNxsgnLB+RbaYQWX6QbJupQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797038023;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=dp+h/mMSAHmPd8u6kBD2kVy5Cei5o7vq2iMmqBwME9o=;
+	b=gL7rRB4FchKb9tjw/DgJ1rTQlGD0y+vl5UcGXeUnOedZJ8DbzbUghHI46Waa09gcVVW6
+	 /Q2kIh+T18NEY5aOSYFG1k7QXWvk/wZaSCFshCT/mkRj7nysRyqQT5GvkvSGYHYuJ6A0L
+	 GBuGso4GTUQV+cOukHrRCmpJilLojRtSj/kdDwChemgAgWhTEFzRlTPfi6NXmn5Oc/wxv
+	 9Y9HcBNbLPUL5VHQJHlnGrlb1/Tue+FohHxJ+Nx0K08qUUKL0QXDfIgVa4gIpgaRvPcaV
+	 c1czQKy/SPx0BniAVWLSCGbp1gp0DASX+w2o2uyx5XN9fiwEt2kMCtIpUR+R7vJJEag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Tr7L3gJq;
-	arc=none smtp.remote-ip=91.218.175.141
-Received: from mta0.migadu.com (out-141.mta0.migadu.com [91.218.175.141])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=akwd3cey;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 340AA606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 01:10:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 340AA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FCFE606A31A;
+	Sat, 12 Dec 2026 01:13:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FCFE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Tr7L3gJq
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=wvb59d2vzi9NU0+PqBkz3K3JOhULdqikK6iAmYEMI+0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797037801; v=1; x=1797642601;
- b=Tr7L3gJqr39Zt45Rmk60TlV8/nk45GpN9SvW9txdbyc5vI9DTX/iMCNU0TpvpVTiAccYL5Q7
- RLCzb/poaNAiXclVj1vDcaFY2GecsGv+ybugl0bgE6N2+DJnNQ2oOmKBabxRKnj3WqeMIRA9Hr7
- dzcAj8TcY3l7kkwtLnme2W/Y=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 56b0b0435a434f12;
-	Sat, 12 Dec 2026 01:10:00 +0000
-X-Mizu-Trace-ID: 56b0b0435a434f12
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=akwd3cey
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=dp+h/mMSAHmPd8u6kBD2kVy5Cei5o7vq2iMmqBwME9o=; b=akwd3cey8I+S3qKVJeMhCOUrpm
+	shviBts1VFKQAHQHtKniuz9C/tkUPjUz1hD7cgG8trKf7l1/NHQknlBvFm9hnqEU+Vnj2EXEQH5mW
+	zqb2yVLqU4w9u9OgQzbfFQwN7+eqdScFLznsBf4leNJ29fvDekQLa2Zikg8z2FfCBi8I=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xcBg1-004iEq-Br; Sat, 12 Dec 2026 02:13:29 +0100
+Date: Sat, 12 Dec 2026 02:13:29 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Tristram.Ha@microchip.com,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: =?iso-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	UNGLinuxDriver@microchip.com, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] net: macb: Fix MAC phylink capabilities so that it
+ can activate rx flow control
+Message-ID: <6f142d29-270b-45cf-8011-33021c34af78@lunn.ch>
+References: <20261211025047.12777-1-Tristram.Ha@microchip.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,129 +68,35 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2 0/7] mm/hugetlb_vmemmap: Add page table update hooks
- and re-enable HVO on s390
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261211193500.17564Bed-hca@linux.ibm.com>
-Date: Sat, 12 Dec 2026 09:09:40 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>,
- Arnd Bergmann <arnd@arndb.de>,
- kasan-dev@googlegroups.com,
- linux-mm@kvack.org,
- linux-s390@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <DEB8C450-19B6-46A3-846D-4B38A9B44C91@linux.dev>
-References: <20261210115613.2684136-1-hca@linux.ibm.com>
- <51dec564-71eb-46c9-991d-f207dca83630@linux.dev>
- <1F395698-F5F1-4194-A4C9-5496C4845A2B@linux.dev>
- <20261211193500.17564Bed-hca@linux.ibm.com>
-To: Heiko Carstens <hca@linux.ibm.com>,
- "Luiz Capitulino (Red Hat)" <luiz.capitulino@linux.dev>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211025047.12777-1-Tristram.Ha@microchip.com>
 
+On Thu, Dec 10, 2026 at 06:50:47PM -0800, Tristram.Ha@microchip.com wrote:
+> From: Tristram Ha <tristram.ha@microchip.com>
+> 
+> MAC cannot send PAUSE frames but can handle receiving PAUSE frames when
+> PAE function bit is enabled.
 
+Maxime has dug into pause recently, so i will let Maxime correct me if
+i'm wrong.
 
-> On Dec 12, 2026, at 03:35, Heiko Carstens <hca@linux.ibm.com> wrote:
->=20
-> On Fri, Dec 11, 2026 at 01:39:32PM +0800, Muchun Song wrote:
->>> On Dec 11, 2026, at 11:58, Luiz Capitulino (Red Hat) =
-<luiz.capitulino@linux.dev> wrote:
->>>> Tested with 1M and 2G hugetlb pages, including boot-time cases, =
-using
->>>> mm selftests. Everything seems to work as expected.
->>>> /sys/kernel/debug/kernel_page_tables also shows the expected 4k =
-vmemmap
->>>> mappings.
->>>=20
->>> I performed similar tests:
->>>=20
->>> - 1M run-time all mm selftests (HVO enabled & disabled)
->>> - 2 GiB boot-time (Muchun's command-line) only ran hugetlb-mmap for =
-this
->>=20
->> Thanks for your testing.
->>=20
->>>=20
->>> All passed now, with the exception that I'm getting this new WARNING
->>> even when HVO is disabled. It doesn't happen on mm-new w/o this =
-series.
->>=20
->> The warning comes from patch 4 ("s390/vmemmap: Use the generic =
-vmemmap
->> population").
->=20
-> ...
->=20
->> It is unrelated to HVO, which is why it also shows up with HVO
->> disabled.
->>=20
->> Minimal fix is to restore the check in vmemmap_populate():
->>=20
->> int __meminit vmemmap_populate(unsigned long start, unsigned long =
-end, int node,
->>                               struct vmem_altmap *altmap)
->> {
->> +       /* The vmemmap area ends below the absolute lowcore. */
->> +       if (WARN_ON_ONCE(end > __abs_lowcore))
->> +               return -EINVAL;
->> +
->>=20
->> This keeps populate and free in sync and restores the previous
->> behavior (the out-of-range chunk is rejected at memremap time).
->>=20
->> Please note that this will still trigger a warning, now at memremap
->> time instead of memunmap time.
->=20
-> I believe this needs to be revisited when I'm back from vacation -
-> initially I though this would be just a trivial patch set, but.. :)
+asymmetric pause allows the Rx and the Tx path to the configured
+independently. Symmetric pause has the Rx and the Tx path configured
+the same.
 
-Never mind, it's already a pre-existing issue.
+> I think the capabilities work like PHY advertisement.  Just asymmetric
+> pause means the MAC only sends PAUSE.  Having both symmetric pause and
+> asymmetric pause means the MAC only receives PAUSE.  It can send PAUSE
+> but it won't.
 
-The diff below makes request_free_mem_region() and mhp_range_allowed()
-avoid or reject ranges above ident_map_size, so vmemmap_populate() and
-vmemmap_free() never see an out-of-range range.  It matches other
-architectures: riscv defines it as the vmemmap-covered range ("Needed
-to limit get_free_mem_region()"), and arm64/loongarch/x86 define it to
-their actual direct map limit.
+I would say you are wrong here. What you need is independent
+configuration of Rx and Tx. That means asymmetric pause.
 
-I haven't tested it, but I think this should fix the issue. I don't have
-an S390 machine to test on.
+Plus you need to return -EOPNOTSUPP when the user tries to enable
+pause on Tx, since your hardware does not support that. As far as i
+understand phylink, you cannot express this using capabilities. You
+need the macb set_pauseparam function to enforce this.
 
-diff --git a/arch/s390/include/asm/page.h b/arch/s390/include/asm/page.h
-index 56da819a79e6..b497d06351b1 100644
---- a/arch/s390/include/asm/page.h
-+++ b/arch/s390/include/asm/page.h
-@@ -203,6 +203,12 @@ extern struct vm_layout vm_layout;
- #endif
- #define ident_map_size         vm_layout.identity_size
-
-+/*
-+ * The identity mapping and the vmemmap only cover ident_map_size.  =
-This is
-+ * the maximum physical address for which the kernel can create struct =
-pages.
-+ */
-+#define DIRECT_MAP_PHYSMEM_END (ident_map_size - 1)
-+
- static inline unsigned long kaslr_offset(void)
- {
-        return __kaslr_offset;
-
->=20
-> Thanks a lot to both of you for helping.
-> This is highly appreciated!
-
+     Andrew
