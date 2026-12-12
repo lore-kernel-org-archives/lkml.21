@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797099983;
-	b=kTq21P1JeuJ76dLOo0Sl2vGk7KUCueeIE5s3+MRF6EOjdr1eF67P36Omt9pDIzu6B4tp
-	 +wfJNxiaS694T10n2+aFlDQQKGOmHLKyXj9257VoTVeCgKCG+3Vu3vnkAmt6HD77xnEjE
-	 KIrs4FLLNl5qWPsds52ZqZnxyqARKRQCmY+pqFbJE9D39sGlld91eQkZsCW+t36tTQggb
-	 5KuzMNIuxwy0vqXJq3nokRmmxKWAQ8GiYNPRvs3p42XKteaxx5d9JN/vvis/waVyEi5Aj
-	 SWeI09wiIBjaveF+kV1jVksFpkX/k2WMeaqV7Ht4KhYVml5r4MR8aqi54euw6k390Kw==
+	b=SCbyTuQc4pi9s8u6UmO0TH38QkkavFo1R83k7zSRT0VxLjuf0a+/iu4PeAmTj4YZgG2M
+	 NZiCoI3rQ2vsUaYlW7c1IN91FZ6fcM1LKvN0A9uaQt8OEBwTLqk/OuVjfCWUPRTk+UqUG
+	 0viecZPadpuDk2o02iQgTVrrMYgGinD7VCP2vZ1X2G1U38qyKDVAFEGAuxlbF+qPxc41U
+	 c6vorZvL7kgrjq6UaEIELekLoIZf60AraYiSf5S2hLHrhBeCX4E6LI4L5OxiAaQao1W9e
+	 AWsqZBqdwW8G/Wn6q98fXf8+WkKSlORSe35nF7/AasXGYGAIooaA8FHwRDlI2st40Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797099983;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=Ujm5VYnwRdzcTxU1BQow/tnRzZP9Ia51YJXzeEc7Ak8=;
-	b=CkN5LDpfUrGMFOtBIZ+/9Z/ZM1XX+mrVPyOM97VrJS/wBZs54axkznmL81QyRs0ifUGP
-	 SynW6XRQnBPLCybGHu3bYwIgaE1cTEsu0qw+K60xFUHfuRe5ORokoG5WnSWFwx+1/jKbR
-	 nJDg/aLfIeojQ2j06I06IYxmYpKe7LzTI8Sd6M4F5mq6cdDj0B5yzQpCFhYxJkQwdRO1q
-	 TsZkBTLOr5iWqR0QHgq7qQBigitjEs+8Fms8VQcauRkpx2BQ6qo62CJXsKtOjFlt54T9f
-	 VOR3MdkwhWBA0zrQo3o8po4OI52onPyCJwKtQq2RBQ9RmvkpakZapREKqNx/IgEIl0w==
+	bh=bO9mV9wT0onS+2uCHMvf1/R5CTvLvXTPGcOKGzkw8EA=;
+	b=c4+i3z4XAWww6AponCayrJUdhqbyR3uvfCw641WCZhhTq2EXcLcyc1LQeEtlSf6PicGp
+	 fsTyZoWEONzlQOwpzfMNmv2+D+i6bIZucFLReUAkHRndb5vd9eVfY6OnndLG9SlsN5COv
+	 lvtHHI2Yud1t4anOZIc7neVPfZ+++AW4YA6wQTYDgkR1Jj/rCNMgrXoTiUEXQ2qPDp+M5
+	 cmgjmFqiWeVupZpC91u6QvYClcbqPV8VHYM1yQ9rl7zj194KbWHDT/RtkHGbds/76PTDn
+	 wChww7rR0oWnCMxTSd5+XA1cMP2jkLm4BsbRxSQN79pBZcPySSrjwNZFJKttDpPF8YA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=mcKHse4m;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b="X/EwyyQK";
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96CA360A260E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2537606A680;
 	Sat, 12 Dec 2026 18:26:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96CA360A260E
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2537606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=mcKHse4m
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=X/EwyyQK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797099970;
-	bh=ciGGxrRLZ4cnk5fXvcOkcJU4bRTFXls2hcVfjnXlcVM=;
+	s=mail; t=1797099969;
+	bh=kZZMeL2rdRlWdNaX0vINnIw4MXBmwYF8zcpCRQEhNfo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=mcKHse4muAPdVW8a7G2twE2o1D48CdIiBO4jM4RvoOQ2bjJAoJ90pyLtKsKBcTDZt
-	 8cOH4hk9nar4zY8cewIHio7/jr/8wAgp5gYBiuf/nMeCHCjqvOrOH5aBzppVG/AR/K
-	 hZrId+/IeuIw4DbbdJXmTQ6BeXMU4Xb9FGaUlnzvPvGZ2LKwO9PiK3UDPduA867Rep
-	 lMUQdcipn/g3iWRi0XcqCokTcqYZEwTofcNNjdelxwPfhDYOA2eGFbaRLFNxQJHeoI
-	 YHQra+7qZzMmBiB/D21XHmZU2cmwn9jz47HwBUIqGJYYTLYSWFh8R/ecAFWNtybdEx
-	 iZI2P/YsPg4rg==
+	b=X/EwyyQK1+Ma6QgtRM4Gzlt+VxCk1Xh7KWMyIQEmuMYUtLF28v2+TKoXdQDjPILFu
+	 d8nJt97AdCh1A6eAYyjgvWscV3nEjZy69ZjmpGBTW+zNd2CcPrC3XOhs2RWGsLwR9t
+	 garANwLQIo3+dmb9gLK5PaQYuQKxiV1zjvdzcwm02qfafGAutGF8jNylnvNpy57ZIQ
+	 fZqw8hwCMpZEnR91DH0eGfL6UCjax7C0SE9TpK3RKidE9Aexq45sHgaMPHQoV8XPF5
+	 G/429XiBr42nNYnYhnE3Jlr6so0wz3KBvfvDUdFvGSgNA5bHLYOBX3allTzkT26if5
+	 RLhZEXzfOpTlg==
 Received: from jupiter.universe (unknown [100.64.1.62])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
 	(Authenticated sender: sre)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 5232D17E3CA9;
-	Sat, 12 Dec 2026 19:26:10 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id C082717E3C8B;
+	Sat, 12 Dec 2026 19:26:09 +0100 (CET)
 Received: by jupiter.universe (Postfix, from userid 1000)
-	id 40E4148006D; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
+	id 248EA480041; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
-Date: Sat, 12 Dec 2026 19:26:10 +0100
-Subject: [PATCH v13 23/23] drm/bridge: synopsys: dw-dp: Retrain on hotplug
- with pre-enabled link
+Date: Sat, 12 Dec 2026 19:25:53 +0100
+Subject: [PATCH v13 06/23] drm/bridge: synopsys: dw-dp: Fix AUX transfer
+ timeout race condition
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,7 +68,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-synopsys-dw-dp-improvements-v13-23-0570a9844237@collabora.com>
+Message-Id: <20261212-synopsys-dw-dp-improvements-v13-6-0570a9844237@collabora.com>
 References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 To: Sandy Huang <hjc@rock-chips.com>, 
@@ -93,63 +93,80 @@ Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
  devicetree@vger.kernel.org, kernel@collabora.com, 
  linux-arm-kernel@lists.infradead.org, 
  Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Yury Smirnov <yurymonzon@gmail.com>
+ Sashiko <sashiko-bot@kernel.org>, Igor Paunovic <royalnet026@gmail.com>, 
+ Ricardo Pardini <ricardo@pardini.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1441;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2362;
  i=sebastian.reichel@collabora.com; h=from:subject:message-id;
- bh=4eTqPyFdr6iOsucES5CeGeW8rJl9XYNn1WA4/5tsS4Q=;
- b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcFs0gMbpewzfr0EMpR8YWMWmnuaF9UGC
- 9UcLAl7irUR24kCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHBAAoJENju1/PI
- O/qaxOYQAImaI67t2DE8Gj8A570M7OXPuWokKJpsWxWv53AF5blvomWV2P/GjCwi4Kc4rE/hx0A
- JXF/0fAzy9UCqcjleIIYzb+jtukF2os8t57Y8bjlt7hiWC43BzdIvyNrmGh0jceherS4SCKqCFB
- 7WeehpKg/gsmGaJlxmCwKLgmoJnS8VUX04xjX+wFShvy30xEotygKDvcz54+/yfs1FDwF20aqWA
- 4546bQPSp8wYbaBZ4tcy2Nmm3oxodkvocNCLLsJIKv3XsKwja1egiaMKv8pLhw66WAEK3udsyqc
- DMm0wYAVVr8xlHcZMn6TmjeqkVuvOnMpIrWMJJo6TmyjDLOvdAxECuxlQ3yv7xqiZ5RVwEIE5zM
- d6l1fOTt11j5Jl8UohKxc9YrodBI0kmvDjJbFGGggli18TYzLzoHTSF5zpyKA0kw3daqnwnCEr9
- IsybZdtuKr8KausN2hyM4EeOyQUCZDywZqHUHidHcsIBUghXX8ZwDOzvgShW22bVdj0mUFNxV02
- RZa82JW4bxcXu+MSJsBHgqIvHIgEufolTJU9wmVoCxRSwJENH6Q9YXB7V6Fcc5jx6rlB8e7qxx7
- mR2Qps5aOfX939PJX+aHkxI94uSoxvW8V0BILvzDDPvNIryuW+Roy9GgA0aw1DdymVE6f2K5zod
- 42yqJU02WlVwAOwXNMgImbA==
+ bh=kZZMeL2rdRlWdNaX0vINnIw4MXBmwYF8zcpCRQEhNfo=;
+ b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcD5sRm1Y07utF/Trp5INAU4TtXeCkUdq
+ FXtfhJmal2DX4kCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
+ O/qa1acP/icSzRkBKO9aRUul6/PJJF6ncU6JNCieDdkuE/C6wMDl8f/Ebg76roc28GgVvAIquoU
+ IVIeVt9c6ZgGqGG0CNvJzs1x6BZAz2RIQoB/WRLGXY1d1OQPMCeZTjFU0hlpFMsgzNsWgSnTNKR
+ ZMbgdZc71YqvJhpAnbjTEIVi3pstW8+8DdYky35iu0pjw2vPIgeowSZezgNjHZl5QmWD2/hPPuF
+ hKRvYqVrZSFZAdNrkanoddOXcVpUPLY/XZ0kqDJOl5wTvEo1Rk/wXG78z77RgFahJxpmGR+10i2
+ oGxLaPhj+qKY5pCPMQyARJIYLc5pOZ3CoUBfMe3RK1lJ6cD4DQY/H/ONQXLFoDoIjKXLX4MthQN
+ PKXjyZZdFGK3T/7BUiB33yNvPh+Uqf5EDst4UjZY1ob3uktR//r9IDLSJRWBnRwGiJXQZ2zOnab
+ JPt9p0dNfxIQBubCLz8tKxS68TKVj3fqCdIKTac/CT3SXdtrNJwVlET8N4/YloRMzUUJhT1kgcO
+ 9wtiNVUtXOxhBNiavyryWBt612COzS3TRnFg7usDyQOAM6anRe+NM1hiVWqqVlzJTvvzhV1SXbM
+ jOdoPgyb7kZKaCwV3D2H6uOAIcxH4mzv9xm5MStgNuYATvuDA8UEStSOvjmm5Tjgq8iP8Tt2p/I
+ KJtZ+LSlODmUciDEP2MkpvA==
 X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
  fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
 
-From: Yury Smirnov <yurymonzon@gmail.com>
+The DP AUX transfer method uses a completion triggered by an interrupt,
+which can timeout. If the function runs into the timeout and the
+interrupt fires afterwards, the following DP aux transfer completion
+would trigger immediately without waiting for the interrupt. This in
+turn means the next one would also be broken and so on.
 
-A long HPD pulse only sends a hotplug event. When the sink is replugged
-while the output stays enabled with an unchanged mode, the compositor
-might not do any modeset and the link is never trained again, so the
-sink shows no signal.
+Fix this potential issue by re-initializing the completion directly
+before sending the AUX command.
 
-On a long pulse with the link enabled and the sink present, retrain
-the link if its status shows it lost. The retrain uses the link
-parameters from the previous detection. If they were reset by a failed
-detection (e.g. a branch device reporting no sink), the retrain is
-skipped and left to the modeset following the hotplug event.
+As this is racy (the interrupt might arrive between the completion
+re-init and the new command being programmed), also reset the AUX
+controller on timeouts and synchronize pending interrupts to guarantee
+that there are no pending AUX transfers when the dw_dp_aux_transfer()
+returns. The AUX reset is held for 10us, which is the same value used
+for the controller reset in dw_dp_reset() since the driver was
+introduced.
 
-Signed-off-by: Yury Smirnov <yurymonzon@gmail.com>
+Due to lack of a sink, which generates AUX timeouts, this change is
+effectively untested.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Fixes: 86eecc3a9c2e ("drm/bridge: synopsys: Add DW DPTX Controller support library")
+Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
+Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
 Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 ---
- drivers/gpu/drm/bridge/synopsys/dw-dp.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/gpu/drm/bridge/synopsys/dw-dp.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-index af54f74781e3..18d65c33ef22 100644
+index 10777ac5d000..5a1138d7fc52 100644
 --- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
 +++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-@@ -2437,6 +2437,13 @@ static void dw_dp_hpd_work(struct work_struct *work)
- 				dev_warn(dp->dev, "Retrain link failed\n");
- 		}
- 	} else {
-+		if (dp->link.enabled && dp->link.rate && dp->link.lanes &&
-+		    dw_dp_hpd_detect(dp)) {
-+			ret = dw_dp_link_retrain(dp);
-+			if (ret)
-+				dev_warn(dp->dev, "Retrain link failed\n");
-+		}
+@@ -1465,6 +1465,8 @@ static ssize_t dw_dp_aux_transfer(struct drm_dp_aux *aux,
+ 	if (WARN_ON(msg->size > 16))
+ 		return -E2BIG;
+ 
++	reinit_completion(&dp->complete);
 +
- 		drm_helper_hpd_irq_event(dp->bridge.dev);
+ 	switch (msg->request & ~DP_AUX_I2C_MOT) {
+ 	case DP_AUX_NATIVE_WRITE:
+ 	case DP_AUX_I2C_WRITE:
+@@ -1491,6 +1493,10 @@ static ssize_t dw_dp_aux_transfer(struct drm_dp_aux *aux,
+ 	status = wait_for_completion_timeout(&dp->complete, timeout);
+ 	if (!status) {
+ 		dev_err(dp->dev, "timeout waiting for AUX reply\n");
++		regmap_set_bits(dp->regmap, DW_DP_SOFT_RESET_CTRL, AUX_RESET);
++		fsleep(10);
++		regmap_clear_bits(dp->regmap, DW_DP_SOFT_RESET_CTRL, AUX_RESET);
++		synchronize_irq(dp->irq);
+ 		return -ETIMEDOUT;
  	}
- }
+ 
 
 -- 
 2.53.0
