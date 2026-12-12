@@ -1,94 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.184.200
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797074986;
-	b=opDOe6/nX+wKqlD9zDfL8R9t26RRzrfJd3PwjMcc8GSe1NyQHscJmN1tJVdqUNql1yGv
-	 skgeHYmX5A+djOwOAe3QLr/RHSMRV6nUaUqXtdAPIXbWgYhKppRgCIdRYubDbsh75KJxP
-	 B1Fd7LxJ16CvfAe2H2IfeTGg5psKde+d4xn97KtpmK+cPHodOxzfRBFVghukOBoQufE1C
-	 hDth24fRJSIstXgFrK1LurRuWu3NYJ0HtUPYCWbVT1TBM5GVhk9O1aV1r8eF73iQP0IV0
-	 U61wTCiYUrbm40dEHcuzY+j6YM46xXYoJR4dwh+FJZ3SJzuEF/BwY2Wret02QWVK6jg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797074986;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Content-Language:To:From:Subject:Content-Type:
-	 Content-Transfer-Encoding:References:X-Mailer;
-	bh=VyVtvqWAYLNqkDl/gle+Y1RvbnMIysUgi5Vx3M4o9LY=;
-	b=XvKl/b0EJb3aIMrlQePwF9IiI8J8AUP577rJ2N6M4BngN+nw7D3VACO9/u5OjmhNE9XZ
-	 OqxeGQddIz8p1eQDa/rUYQcHYSrf/7nFKp5B35K2Jqi8mW9eal2Bm0La8ecjKo29rFpRh
-	 AL7GpVlM4aKUUU3eMcW4iLhVAWpU0B/uKPKiZdKTeG6BKmfUAZeNmPzetzc4xUpW8Wc79
-	 E75bVO7jmmgWOqlbOd0gULDZZpBCy+5vQWLVZtXDrVsv7wMZbqrKJljUlpv7dDYaP4CPB
-	 8sKESb+rVuKVOhZYVJrzuDFtUCjTHSQwb9v2lDZh1KoTqfAUWx96pj+ZcV89LCDbozw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b="i/3/zXXu";
-	arc=none smtp.remote-ip=66.163.184.200
-Received: from sonic301-31.consmr.mail.ne1.yahoo.com (sonic301-31.consmr.mail.ne1.yahoo.com [66.163.184.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797075032;
+	b=HrxYFPJsGsOzv0rOhPHgBlFgfgobV9Oi58k+pyPZPTk1Gy2ai0tk29MhTVk0XtiHqC4w
+	 Wu3wqJzjcV15Z4z/YYuw2oqvQ1c0hTqgFbt/5UJpsbus/bO9PLvdJ5O3c+lT+zjIrKNCq
+	 iTvcnF3YGz7Smiz326iziVRGbhm4auKE4TopNcysqfSULnCyB0blDu5pd2cofS0ppX3pp
+	 bhbW5zEAYCMaTl6+2vXSvlVC1HkEz/R50z5Ii1LxhugyymghH4o4c1rHMuD9XghG1NUv8
+	 Tj/3xKyI/9IENkESSKGsN8mb/FKC3/lPYwMusa9eLab5FkllM5NxdYVcR21SROd/vnA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797075032;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=PWHyBmdKQ2pmxBw8E04jJ3/XrdBB53Fp3ahCrHDE6xs=;
+	b=lmQOOucCSw9ARzQ5RjSUB8R1jVVnRdAGGRybsEY+0ACMyJJznLwcBtSiQ0GTBAESEUTF
+	 TlQrQnpP+bPg5bT14tWDzIcChWzc4XeUO0AqP09GcHlfnATWYJOxjIbie2YSjDFBOnMGm
+	 wV+DFq1T7WyJUw1bk/bvWPKurE+TFrdDc6ZCiAeBHFXj3QzpP89HElogQANmrIobaLf86
+	 a+bhjx/tZegcBfsjK8ip8xXc6eNGT7vSZMYs6O+RAuDaA36N8t+8CpS9TzwAuIGYf0ufl
+	 mH2//q0cooQi7iyDJaKCB2NU7Ul5tcJT/cg6dhOcvJNllY2DnPxhZ4hIgS/Cn4Vx/Iw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bu2FKMp3;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Z2QnyKKv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A234606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 11:29:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A234606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2DB9606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 11:30:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2DB9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=i/3/zXXu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797074983; bh=VyVtvqWAYLNqkDl/gle+Y1RvbnMIysUgi5Vx3M4o9LY=;
- h=Date:To:From:Subject:Content-Type:References:From:Subject:Reply-To:Content-Type;
- b=i/3/zXXuaAPgs5Kwy7gUBS3Mxfxmq2A3QeYkVHNRA6Pk3i0nQHfrL0Jr/ET8VBkKlvHy1/jTQ1X
- 6MnNxnZ6BDdg5lzHw9QMmpQOtyY6I2RlpDGd2Hms5OQgPNrc65ZhLwZkFaeTj+X8bTfWtN++ZPsam
- ISsk074g3qPXo1Jd2Dslqv3i91c8nNjOpfjrEBa/u/U/XFS+KdS9bZsABeQVm5cgmwtJ6bNiM2hs/
- 8fUdCf0K6HaWI/PZPaRrwMWUu88WHN2bkoDr9aJmujqkI8Br5K2NfchSZvGCw1Vm1BYdALmozl04N
- dPFXQ4NmHsHw95XCn+tZ6um8tB/VmWLypAnw==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797074983; bh=NzWhgUrksrHR+Bs3rCWXbhiy1jvqjvLR7NDszYeLHs3=;
- h=X-Sonic-MF:Date:To:From:Subject:From:Subject; b=Pfl1UgGhhW6mma1kT8eglRjRPti
- 8+KZzSO1dZeICnk/FR12h04vyiSQW6at7Ec5aHIREsnco4KJLY/jR0tMEsG5/+0OzSONQKo8EHyAw
- 1CNiWzCnccYsBupB/aSe9AN3QK/4e2+Ns5h/zr1MCS2zrxY9cSvyjeZoZJa80R0OdATbI6LCprgrv
- jtu5XiF1zWQsqbOCkppseceeWQUA7stObP0McdOzhmVY7ExzxA81Bmr1kdAXdtTP4CLgGq02QvLwx
- 6uVePwa2EUqeIz/COJnMI1nAXQUcJ6onV8+adtATuIS6qb5XU3CYNAUeSSNGu7tK/8/hoMrxHNwuE
- 1yIRMCg==
-X-YMail-OSG: tyFpDE0VM1n4EjvI4R5vg0S6XSbSIDLd76SDJr0HfzUx9aOxWEIozFXFRaS1OaF
- VLbEbj28sXiwmII8Bf76FFw94ohYqEecxb6.RUpu4Dai_weoHBvo196W07gA5vKQ_AitJ_1yjz08
- _ZJAo5F2WK6sXrGhQwSV37zRVNPNQEAkQRPSAmoxMBStlfhtlA8HtFXI3hDgrzXY4swRaa9B5TKW
- ccC_AumbPS2AkuPOR5Mji4IAzMnWTV7466MPSBtdVbBGvsK47_Qo2nWWXOg86YIt.lC7RE03.1V3
- NcYRyI20EPrcOqO7nWMvSIXIjchOEIOH.TrccrOr3rKMbjS2Xfp6aa5KghAVDrBlREiMEnfsnyJ9
- BKr8npg0Si10DrTnpFH1XsAmWxntbAty_78PR_MA1z97aX68NBgEYjvu7ixQL5BbtPwL77wCRC_4
- NR45ohas1PR6Zdb1nFWQzn_8Cgn__eJ4gzsDLcGLeZDHoWGQfI9bzbxcMgc7eEgAux35o4UuDTR4
- NmdQG7t.oikPPDoqR90XtVb1HKwlOxjF7GVdx5ySGS9tmINNbRt.qvLk1iJ5SNkOgH26rVs4P7Yq
- Nu_B3U19lwRzeQRyMwP59vgqP.Hq3yTdahNioOHxgCAqn0VukVhrS_SLMbl.lniXjo1ottps7bfs
- f_.uJRe0h0XYvziL.fM0kEUeVGBx9kXtPxUxXZNp_QupK3v0MG9_.vBJvlkbsDkZOSI7dafU8n94
- gYrwCktrCUPX.juy4optqYpk1TFmHVA26vQIUC8.vWqOz5W85V5YxcNtQiMygMomT_QS_jD6_4RJ
- IsaAzntu4YAcyTIaago9O669ar5qHkuAQcMnJny_1ij46Jpu.yyKEMMtljyxmtszV5xonD_f_tTj
- dd15yd3ORsaA83tvgj5TRDTzbjXb6xhMSz5cvspprqREsgssAo.TWs6h8ESrQX41Ws2XJnrCjsHG
- ab3V559j1CqD9nbleGh2o23M61ZQh37y5HQGS99dG0Fx6iqZq86CyT_w5uI2LV6g3fLYAdbzW7MJ
- IQBXjMzYZR.J2jGlVuWFhP6p.l8r5VDfAauueZYPVlLxyQfxZuK05wjxOTNmiI.Frl056WpXUXSm
- ZDu9B6jaz5BTH0VQrBoyjas7903CpF_2zkFvs6BXo4rc9wE4eue2q.tyeSVmHkI3_Vt7JE3U3K0l
- 5uIH4dgVFK2gqP4mXzOi1CeremidP5kdg_yP0m5xcn4xY2wbUCc2pvnRXfRIMP2xSG9iBXw49Tne
- 5_PBpikBbaawoWgwJFQNSCtbZbS4teWBkpzk.zFLC2TtUVwFs__S7qiViw.c8GtyvWiTWT0V.UYF
- PDoa.0JRGn7NwyjcY7.YmbIHQPHAi40Z474h7oT0xm6JdjYu8Ctawm_n1.5Cgcb6hzcL4yV.LTxh
- fAj3eyIC5shWPO80BfNZGGonVb0VR6BH2U3fNOiONXSioCttdzcuI97OKRgUUPablppP.PipItZv
- yn2TkQp4L6ZQ5oOTN5AtTGysk4sI9lL9z1.K7icUmDlcq1fl0ODLYyHOLyKRyFou6vW0y74FZ0Yi
- boqaoOXU_ItIOlCvOk1X7uC4EiXf4LxP2RFHmPrFQ4fCKIp.fheEd9.OlRRASX10cWkUkFM7vcE1
- 8Ht8QUORx3oswOcn4XUSxRRcK82PAqObpCRi1Gj5S0ZLNGiNEuwFC1r55t2XoNdN28nlaX8UJVko
- tkBq2lBJb.CXdBI2ezdVGyTUOZGzegCpYdfhSKrB3wo5QS0Ei5qkW28fkEBUDX6dgtc.quLgTS44
- NMXaC.jBboU1iulbdMoEemV49IfqDnmSzRL8v.KUjM_CFvDKOJkeB4QOWX9vLxiiSH7k_VdhqtCu
- bkvdCE2RBTLlnc1_B5LJkzStC70A711vEzkUHrJO_93WKDKiFxsF4OODvvKA_n8KiNa05vrPVc_a
- qXqjjDtyjhU7LiAdacfc6HREU6uefkHZM8R6nv6wt5gWq9zGatLTwvnKPE66FgSPbbLtdD_MhhIq
- ofonJVsPW_O.O4mN5iGoWGp07OER194LpH961fUUPUkWzp3Cp4OWJySh4I7Nlv2HhnXWYLOWbV7_
- pWjy1EWuYlDWsEhVjE8zXXI6t2rCz68a8A7F9yd..2xojBM7ImQ07KgVZVb6dvEs1QIZohdNNCU3
- gDRXxwoJDyzG9kxO8rXG6uEIlnZMOTm_ZODvIkZ.jJd3XKAWn6MDjHId0yVvMD0gAEST1HAJnMGB
- oWU05uQKvX9oppIQ3bGO6MT8Vid38AnQpDe9RfnlFkNe9oa8AJB.Mox9a.Q54bAWNZNw5ojgabyv
- jh4_eczeisN.kW_6lMPzkQYJ_pKJ2fWgDqtJFUcv85O4TMawd
-X-Sonic-MF: <namiltd@yahoo.com>
-X-Sonic-ID: b6a35273-fbfb-4c1b-a95d-782c653db08b
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic301.consmr.mail.ne1.yahoo.com with HTTP; Sat, 12 Dec 2026 11:29:43 +0000
-Received: by hermes--production-ir2-7c4859dc89-fxzr8 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 13b40114c74e5b6b69e9ef12d5ece90c;
-          Sat, 12 Dec 2026 11:29:39 +0000 (UTC)
-Message-ID: <c445d2af-893b-4249-ae28-765837afb33f@yahoo.com>
-Date: Sat, 12 Dec 2026 12:29:34 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bu2FKMp3;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Z2QnyKKv
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BC58gtL3807153
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 11:30:29 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	PWHyBmdKQ2pmxBw8E04jJ3/XrdBB53Fp3ahCrHDE6xs=; b=bu2FKMp3tqAW6WMf
+	uZPmrllBw4lr+XW7vSTjRn/0ruFZ2CtOmpA6EDHmiUJCityfeQgApXaYgZVR04HF
+	Srr+dtQ+GO/J/V4glKQWiit21GLQpIp8ruWMKnOtmAnhsFqXTnFPb/lAs98qOZeH
+	qksxgxWTs1aPNMYvDueqODmg/3KrwvckwbVNtaJ/UEKWIO9brZikyjv8WcqKmLgB
+	AqKpR12uSGIsMXka6utfTx+MXZOT7HFg3LxonEmQr1GSFT5BQBuSDWXRa0yErSbz
+	PbdtFj/h3S9rfUjI+zCrEYgUUGMMfuTOJ3Krw09AWh7Luty73AJFRjpcq3WiwZW3
+	73/bEg==
+Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyk60k47-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 11:30:29 +0000 (GMT)
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cd652c0385bso1288244a12.2
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:30:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797075028; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EEKmSfouaRZzjIYF4gHpqjgRUzg1D4KMpE+jiqhzuedzQvFXxukVpUiARiNkUXDYJb
+         vuC4ufbmpIlO0OvwklStkrrkho/M284Mpbzzk7YKSbD9cb1K3DD+KO0LUNzyMJduX0pv
+         lwuSPoyyd9cBd+iuXQqpFM1rX4ZnolzfI5dXwIBNObEMH2t1vjnlPoLKtqyGQ4cy1DW6
+         UId51WuwzsmwpwoWXFSwDZdauUxQaxww/2Fg/MO98t+2zwjgGxZ3Me7RfhpW2J8cuSOE
+         UAnv2m65No95r/4oLzTKv/7c/np6g3/Y1iDSeiDuXgHEeTaz7yuw2Q0Vw1I4zfs4rtai
+         KDOw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=PWHyBmdKQ2pmxBw8E04jJ3/XrdBB53Fp3ahCrHDE6xs=;
+        fh=rBnPm1fjJ7Xr6DjW03hPW0XZvEXreeXQF6q1Lh/tZhQ=;
+        b=LxTqHVlhHa+4oXFAUTTFx/VRPE9vrlzWWi6cGWpS5hfiJR+AxZtEUa77JeAGFXtKqf
+         LPbD6OO0t3qS6kB02OkTNqEE53KJIGK+Uhwweqk5vmAGpAxN15X3FBz6dmXU2CiusVSi
+         q8objoS3Y4DzuF/xsmrEbHU6KHATJqjZxRqGzw7eRsEw3if6EBZQBkNRPVrankQ/0FYM
+         8IDYmCEpsF34TSQieK981fbV5lAEyimln5K8xdF0g6DWz6VS7gAbsgK4x1LUW+myLZpq
+         WFJoqBbnMD27mWhqRDXWjkOHISeAKg2u7Y0bUV+/HSbyHqUq72XZtQt18D9i2uB9Qica
+         kCQw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797075028; x=1797679828; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=PWHyBmdKQ2pmxBw8E04jJ3/XrdBB53Fp3ahCrHDE6xs=;
+        b=Z2QnyKKvfvYDsLlxJ3sW2CLUtrKT3FCD4z1q2Ath8qQA5yobmfn5FOVydU7BnaHyam
+         OW3NSiKB0eBBNpdtJfjsW9JRwBuXXYi45UYBttWLqMYOaVl98H0Egb3jmQ31G+eTVllt
+         cF1cWq0b2XSsedU/hYinB2PV7wlWziRMMuc/5E9/TCRV4l9pUXDooQUGwGsvK87p8AqE
+         9pVeYFZderZoNAtXTixmeI8PlhFf00XEPq1D9DxXfsDQZarrJprZqnWjghcLjrPvYg2s
+         BP4hikcPYT0wtFRZXyNarPWj4dgrc2n4VG9BdCEdoQSrOh0yyyHh0MDo/F11F3vKpNmF
+         tiuw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797075028; x=1797679828;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PWHyBmdKQ2pmxBw8E04jJ3/XrdBB53Fp3ahCrHDE6xs=;
+        b=Kqdxr5OQMrVK9f4pMM8104A4zbetdSCcwAjtujemTFdPRxMRoFV6djVQJ7lZGybfeJ
+         smFisYDFptD1MaKt+w5i1LF+0gtm4zCNnMbtU13MH+Hgjp7ytnF2s4iTxLklAiYIizKR
+         sX3QlfoIqxbrwIe5OkLf+3gGEYWLFrLfO7anikM1Aw0y3g4fpFHE2l8V02Eag2TgZ1SC
+         PgdQZWiXG2EzXoVrfSm9lCs/sfbQb9HrcV+zsdb+gl7U9jKFzEJfFf7MbCqictEgfpzJ
+         vQ2eqqfaBQ5IJbNpfyYSboEZ9JHtrVQhtjvFIocc5ONFzN/LEZ5NwZETwBmEGi9exZft
+         gAeA==
+X-Forwarded-Encrypted: i=1; AL+hErF3ypFTdlIKk9sNytONDIoTWgtfP0KdJULoDcc1yvP3349cs50xjQqNhmmBZobxxap3lDJT55VECisNa7c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z96+KksNGCVyAZT4dvGpVXzd/aluae663vxdtJFEbbR5hbNVckO
+	FCw2NVDQ0jZ+NhP+Iu4UvktvNdnT/Qk/+VX+fyYkdGEqt7bwtkNzg8REQ1bvKegwRw9i8dSv4pj
+	iIu+o9QPtILwDp73tX8V8qrK83fVCYYJBJiaQaZaCUq3RHlZaji60TIlNh8i3FIJiaS4WegM8q/
+	7GSYrEDJOxYKdVgH2zVKA1WMKaKtizJ4ko9njsE3IiSw==
+X-Gm-Gg: AZFdTZd/mIpC2v1KAYYe8IF88H6b2Kma/X7PTD9Hr/qrKICb3LtAjfcnnBPliDtjp1S
+	xFo+NQjIRblrVymkrgrtvIcCghzoAdBLvVCRFgsOF47q4acTKn7IOKofcECmd51kGQTIrPs6SO6
+	/p1feAq2OcxUL1aLuOm5VXk92+/TwD1M/JIjHkNH6QY2klqNgbS0sNvRkLkdiDgfpG+TQa
+X-Received: by 2002:a05:6a20:7d8a:b0:41d:f389:7744 with SMTP id adf61e73a8af0-42341619447mr515720637.36.1797075028144;
+        Sat, 12 Dec 2026 03:30:28 -0800 (PST)
+X-Received: by 2002:a05:6a20:7d8a:b0:41d:f389:7744 with SMTP id
+ adf61e73a8af0-42341619447mr515683637.36.1797075027564; Sat, 12 Dec 2026
+ 03:30:27 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,799 +127,389 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: pl
-To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
- davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
- fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
- o.rempel@pengutronix.de
-From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Subject: [PATCH net-next v23 00/15] net: dsa: realtek: rtl8365mb: add support
- for RTL8367S-VB
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-References: <c445d2af-893b-4249-ae28-765837afb33f.ref@yahoo.com>
-X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+References: <20261125000349.3385325-1-briannorris@chromium.org>
+ <20261124160343.v2.3.I42273470eab028b2ae2e128d338783b5bdcb4e55@changeid>
+ <CAPx+jO_Pjjqu3usy1XczyvMOH-Q+tgkZZF5xfTBpxFDJsAAgiA@mail.gmail.com>
+ <axsFEJe0WMpfkRtH@google.com> <CAPx+jO_n4JfHynP982fyUNq32m=HFnzo-6biweDZtCnkPWqc8w@mail.gmail.com>
+ <axyS6z5thLT99u0h@google.com>
+In-Reply-To: <axyS6z5thLT99u0h@google.com>
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Date: Sat, 12 Dec 2026 12:30:15 +0100
+X-Gm-Features: Aa3M54oG8i_G_t202fbp2ZVgb7pCgv2AfgroYTzt_23V0brLy58n1p-8Ok2o-Zg
+Message-ID: <CAPx+jO8NzXegYghn5EB2_HKYDANHBBxDDj7qpVAGRqcgg-irZw@mail.gmail.com>
+Subject: Re: [PATCH v2 3/9] pmdomain: google: Add CPM power-domain driver
+To: Brian Norris <briannorris@chromium.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Thomas Gleixner <tglx@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+        Philipp Zabel <p.zabel@pengutronix.de>,
+        Peter Griffin <peter.griffin@linaro.org>,
+        Tudor Ambarus <tudor.ambarus@linaro.org>,
+        =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
+        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+        Radu Rendec <radu@rendec.net>,
+        =?UTF-8?Q?Jakub_G=C5=82owacki?= <jglow@google.com>,
+        linux-clk@vger.kernel.org, Douglas Anderson <dianders@chromium.org>,
+        devicetree@vger.kernel.org, linux-pm@vger.kernel.org,
+        Mariano Marciello <mmarciello@google.com>, google-soc@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA0NSBTYWx0ZWRfXxFOLqp9aj9IP
+ 6KaxVKf2ffA9OEMwrytEuB9JBC1YhVA7E32Qpmihq30YN9yhd9kJ2NwdYfSTdAp/n1Kzqs4RYQC
+ LzCZjOcuFXmimnXMejiYu7zIoJyRrEc9ogkx2qqP+twZjlb3KQ6uJFcR+4nrzK6vKK629vpiDk6
+ P33eZcCcWC5jr9wHC8G1f7uvmTB/AQjtBtB2osWbdXc6fZmyvtSzFazhp7cMAojJjTT+bWHwEjG
+ 7kgXWvKIJmexCFWGnrC2Y3uiS8i0LJnQOYZYjEi5m/UYy5tJmxqVQGDbcK1MBH0RMXKvDA47BUX
+ e8wJnurZFoDKLwRH+NkUm40w4mFhjfRa6v01+C4tFJOI8K4YfO439WiTpModug0EaSuJConbRiH
+ 6XZ876aqriE35hDqNFMBukbHXs8tsvfz2ndYzfPrBBUMxtERw/X7r5uEbpPORZE+F9+a5TFPyze
+ S0S0A32BaJhp1Aor4Bw==
+X-Proofpoint-GUID: JSzgR8qVZvqFF4dbHfFIr8LKTyA4Ulku
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA0NSBTYWx0ZWRfX2ZIEsF9rOoo3
+ P4qtqBrepZBmZAy7iXzSH8B/7UhjpVblpMZud19iwWJYdAIKA7GoKsMtuWOAh7YCF0++1Z2/qU0
+ PfFvg9w+RyyJ7YSZQD1I4uUuI0AXG/0=
+X-Proofpoint-ORIG-GUID: JSzgR8qVZvqFF4dbHfFIr8LKTyA4Ulku
+X-Authority-Analysis: v=2.4 cv=A+P5rKWG c=1 sm=1 tr=0 ts=6b1d3055 cx=c_pps
+ a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=3WHJM1ZQz_JShphwDgj5:22 a=cm27Pg_UAAAA:8 a=LUV0FBgvgUD8V-vLLwYA:9
+ a=QEXdDO2ut3YA:10 a=3WC7DwWrALyhR5TkjVHa:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 impostorscore=0 adultscore=0 phishscore=0 spamscore=0
+ bulkscore=0 lowpriorityscore=0 priorityscore=1501 suspectscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612120045
 
-This series adds support for the RTL8367S-VB (chip ID 0x6642) to the
-rtl8365mb driver. The chip belongs to a new "family D" that differs from
-the existing family C in its VLAN and L2 table layouts, speed/RGMII
-configuration, SerDes (SDS13) and untagged PCP handling.
+On Sat, Dec 12, 2026 at 1:18=E2=80=AFAM Brian Norris <briannorris@chromium.=
+org> wrote:
+>
+> Hi Ulf,
+>
+> On Fri, Dec 11, 2026 at 11:55:19AM +0100, Ulf Hansson wrote:
+> > On Thu, Dec 10, 2026 at 9:01=E2=80=AFPM Brian Norris <briannorris@chrom=
+ium.org> wrote:
+> > >
+> > > Hi Ulf,
+> > >
+> > > On Thu, Dec 10, 2026 at 03:58:20PM +0100, Ulf Hansson wrote:
+> > > > On Wed, Nov 25, 2026 at 1:07=E2=80=AFAM Brian Norris <briannorris@c=
+hromium.org> wrote:
+> > > > >
+> > > > > The Central Power Manager (CPM) is a co-processor on the Google T=
+ensor
+> > > > > SoCs, as used on Pixel phones. Among other features, CPM manages =
+most of
+> > > > > the power domains on these SoCs. We talk to the CPM over a pair o=
+f
+> > > > > mailboxes, and we hide many of these details beneath a
+> > > > > cpm_send_message() API.
+> > > > >
+> > > > > Tensor SoCs consist of various regions called Subsystem Wrappers
+> > > > > (SSWRP). SSWRPs and their sub-domains can be powered on and off b=
+y
+> > > > > interfacing with the Local Power and Clock Manager (LPCM) associa=
+ted
+> > > > > with each SSWRP. Thus, the power-domain mapping tends to consist =
+of a
+> > > > > "LPCM ID" (the SSWRP) and a "subdomain ID", although the mappings=
+ are
+> > > > > complicated enough we simply expose a single "power domain ID" in=
+ the
+> > > > > device tree binding, and figure out the rest of the details by pe=
+r-SoC
+> > > > > tables.
+> > > > >
+> > > > > Most of the complexity in this driver is in the hardware tables, =
+and the
+> > > > > mappings between domains.
+> > > > >
+> > > > > Because it may be useful both for reviewers familiar with the dow=
+nstream
+> > > > > Linux support for these devices, or for future developers looking=
+ at
+> > > > > adapting/improving/adding further features later on, it's worth n=
+oting
+> > > > > some major deviations from the downstream drivers:
+> > > > >
+> > > > >  * Use auxiliary_bus. The whole CPM-interface structure was rewor=
+ked for
+> > > > >    upstream Linux, so rather than a bunch of DT nodes and platfor=
+m
+> > > > >    devices, most/all CPM services are simply instantiated as auxi=
+liary
+> > > > >    devices from the CPM driver, and share the same CPM DT node.
+> > > > >
+> > > > >  * As a corollary to the DT restructuring: we eliminate the use o=
+f
+> > > > >    per-domain DT nodes. Downstream DTs would describe each power =
+domain
+> > > > >    as its own node (with #power-domain-cells =3D <0>), and a vari=
+ety of
+> > > > >    custom DT properties ("irq-safe", "always-on"). These are all =
+encoded
+> > > > >    in the driver's per-SoC tables instead, and devices simply use=
+ a
+> > > > >    single cell (power domain ID) to refer to which domain they us=
+e.
+> > > > >
+> > > > >  * Use devm more heavily
+> > > > >
+> > > > >  * Drop 'no-auto-resume' feature. This was a Pixel optimization t=
+o avoid
+> > > > >    excessive power-on latency during system resume. It required u=
+nsound
+> > > > >    overrides to basic genpd functionality. I assume it should be
+> > > > >    replaced by more aggressive use of direct-complete eventually.
+> > > > >
+> > > > >  * Drop CPM_LGA_LSIO_S_CLI_GPIO_IRQ_SAFE_ID,
+> > > > >    CPM_LGA_LSIO_N_CLI_GPIO_IRQ_SAFE_ID, and
+> > > > >    CPM_LGA_LSIO_E_CLI_GPIO_IRQ_SAFE_ID. They were not actually us=
+ed
+> > > > >    downstream.
+> > > > >
+> > > > >  * Drop debugfs test helpers
+> > > > >
+> > > > >  * Replace a downstream "GENPD_FLAG_ALWAYS_ON" (but only during s=
+ystem
+> > > > >    suspend) feature with simply applying GENPD_FLAG_ACTIVE_WAKEUP=
+ to the
+> > > > >    SSWRP_AOC domain. This domain is for an "Always On Compute" su=
+bsystem
+> > > > >    on the SoC, but it also can be powered off temporarily for res=
+et or
+> > > > >    similar. Any drivers for this component should simply manage i=
+ts
+> > > > >    wakeup status properly, to ensure it stays "on" in the appropr=
+iate
+> > > > >    system suspend states.
+> > > > >
+> > > > > Signed-off-by: Brian Norris <briannorris@chromium.org>
+> > > > > ---
+> > > > >
+> > > > > Changes in v2:
+> > > > >  * Move pmdomain per-SoC info from .h to .c file
+> > > > >  * Remove custom pmdomain debugfs 'state' (get/set on/off) file
+> > > > >  * Restructure pmdomain SoC tables for simplicity and readability
+> > > > >  * adapt to cpm_* interface changes (devm_cpm_register_rx_callbac=
+k(),
+> > > > >    ...)
+> > >
+> > >
+> > > > > diff --git a/drivers/pmdomain/google/cpm-power-lga.c b/drivers/pm=
+domain/google/cpm-power-lga.c
+> > > > > new file mode 100644
+> > > >
+> > > > [...]
+> > > >
+> > > > > +static const struct cpm_power_domain_desc lga_pm_domains[] =3D {
+> > > > > +       [PD_SSWRP_AOC] =3D {
+> > > > > +               .name =3D "sswrp-aoc-pd",
+> > > > > +               .type =3D CPM_PD_LPB,
+> > > > > +               .lpb_id =3D LPB_ID_AOC,
+> > > > > +               .flags =3D GENPD_FLAG_ACTIVE_WAKEUP,
+> > > > > +               .on_at_init =3D true,
+> > > > > +       },
+> > > > > +       [PD_AOC_CORE] =3D {
+> > > > > +               .name =3D "aoc-core-pd",
+> > > > > +               .type =3D CPM_PD_LPCM,
+> > > > > +               .lpcm_id =3D LPCM_GENPD_SSWRP_AOC,
+> > > > > +               .subdomain_id =3D SUB_AOC_CORE,
+> > > > > +               .on_at_init =3D true,
+> > > > > +               .parent_id =3D PD_SSWRP_AOC,
+> > > >
+> > > > I think it's better to model the PM domain hierarchy properly with
+> > > > separate PM domains/genpds.
+> > >
+> > > To be clear, I think I'm already doing this? See how cpm-power.c
+> > > registers all domains (pm_genpd_init()) and then for those with
+> > > .parent_id, locates the proper parent and calls
+> > > pm_genpd_add_subdomain().
+> > >
+> > > > Moreover, we have generic power domain DT
+> > > > bindings to use to describe parent/childs domains, I think it would=
+ be
+> > > > better to use them rather than hard coding them here.
+> > >
+> > > May I ask: why? It feels like this complicates things (see below), an=
+d
+> > > I'm not sure where it really reduces hard coding or makes things more
+> > > flexible -- we need fairly large tables of fixed per-SoC details in
+> > > either case, but now we need to split them across DT and driver, and
+> > > avoid any mismatches.
+> > >
+> > > Is the main advantage in utilizing shared registration code (at the
+> > > expense of a more complex DT binding)?
+> >
+> > By describing them in DT, we can allow fw_devlink to see them and all
+> > that comes with it.
+>
+> What are those benefits? Notably, I think you're not actually suggesting
+> a new 'struct device' in here, and fw_devlink only operates at that
+> level. So I don't think there are any new devlinks here that didn't
+> already exist.
 
-Patch 1 documents the chip in the devicetree binding.
-Patch 2 adds the chip family infrastructure, with the per-family data
-(init jam table, with the common jam table folded into family C) in
-struct rtl8365mb_family_info (no functional change).
-Patch 3 moves the external interface force-mode configuration behind
-the family info (no functional change).
-Patches 4-5 add the port speed and RGMII mode configuration for family D.
-Patch 5 also programs the EXT1 RGMII pad controls explicitly, including
-the pin drive and slew controls, the DN=7 and DP=5 values prescribed by
-the RTL8367D port API, and SEL33_EXT1. The vendor headers name SEL33_EXT1
-but do not document its electrical meaning.
-Patch 6 moves the VLAN 4k table accessors behind the family info (no
-functional change).
-Patch 7 adds the VLAN 4k table access and tracks the last successfully
-programmed switch-wide IVL learning mode for family D. It makes L2 flush
-failures visible, rolls the VLAN table back after a failed transition and
-invalidates the cache so the next operation retries both the scan and the
-flush. Ordinary VLAN membership writes also restore the complete old entry
-if a reported write error may have reached the chip. If the IVL refresh
-fails, the previous VLAN egress mode is restored before unwinding the
-frame-filter and transparent-VLAN changes.
-Patch 8 refactors the PVID handling behind the family info (no functional
-change).
-Patch 9 adds the raw-VID PVID handling for family D, skips redundant
-PVID clears and uses a shared, vlan_lock-protected VLAN helper to verify
-membership before restoring the PVID after a failed deletion. It keeps
-the VLAN 4K entry representation private to the VLAN implementation,
-uses one raw-PVID write helper and reports rollback failures.
-Patch 10 adds SDS13 PCS support and shares the external-interface
-metadata scan between families C and D. It serializes each complete
-SDS_INDACS transaction so accesses to the shared data, address and command
-registers cannot interleave.
-Patch 11 refactors the family C L2 MAC handling by introducing shared
-pack/unpack helpers and reaching the family C serializers through
-function pointers in the family info (no functional change).
-Patch 12 makes the L2 (FDB/MDB) table access work on family D, which
-has a 5-word entry layout, narrower table access fields and no EFID,
-where a VLAN-unaware bridge (VID 0) is isolated in FID 1 using
-port-based FID, and where LUT hits outside the ingress isolation mask
-fall back to flooding within the isolation mask (0x0A10 bit 0) with
-each port included in its own mask.
-It also centralizes the ordered PBFID/PBFIDEN updates in a shared family
-D helper, checks the fast-age operation after a PBFID change, and restores
-the saved state and fast-ages the port again on error. Reported write
-errors in VLAN filtering and bridge isolation are treated as potentially
-committed: the current write is included in rollback, isolation updates are
-read back and retried, and rollback failures are reported. The identical
-isolation add and remove readback/retry sequences share one update helper.
-Patch 13 refactors the QoS priority handling: the conversion between
-the traffic types of the shared QoS layer and the chip's priorities, and
-the programming of the PCP of untagged frames, move behind hooks in the
-family info (no functional change).
-Patch 14 numbers the internal priorities like PCP values on family D, as
-the vendor API does, so that with the default priority untagged frames
-keep PCP 0 and the PCP, DSCP and port priority tables stay consistent
-with the traffic type numbering of the shared QoS layer. Family D has no
-separate untagged-PCP register (0x0851-0x0852), and its PVID registers
-contain only the VID.
-Consequently, PCP trust requests are rejected with -EOPNOTSUPP on
-family D, because untagged frames could not be assigned the requested
-PCP before 802.1Q priority classification. Port-based default priority
-and DSCP trust remain supported.
-Patch 15 adds the RTL8367S-VB chip table entry. It comes last, so that
-no intermediate commit exposes a family D chip with incomplete
-handling and the series stays bisectable.
+Genpd creates them for child nodes, but doesn't pay attention to
+power-domains-child-ids, yet.
 
-Family C's functional behaviour is unchanged. The L2 table access and
-FDB/MDB code is shared; the family D handling is selected at runtime
-through the family info and rtl8365mb_is_d() (patch 12), and the QoS
-handling through family info hooks only (patches 13 and 14). The
-RTL8367S-VB exposes seven ports, numbered 0-4, 6 and 7, as described by
-port_mask in its chip info (patch 15). On family D, FDB/MDB offload is
-available, but there is no per-bridge EFID.
-Instead, port-based FID (FID 1) isolates the offloaded VLAN-unaware
-bridge from standalone and software-bridged ports in FID 0, and 0x0A10
-bit 0 (with self-bits in the port isolation masks) ensures tagged frames
-on standalone ports matching an IVL bridge VLAN flood to the CPU instead
-of dropping. max_num_bridges = 1 limits this switch to allocating one new
-bridge number, and rtl8365mb_port_set_efid() rejects any bridge number
-other than 1 with -EOPNOTSUPP so any other bridge falls back to software
-forwarding instead of sharing FID 1. Bridges that DSA cannot offload
-are isolated by the port isolation masks (patch 12).
+I was mostly thinking from a consumer point of view. I guess there
+must be some consumers of these child power domains, right?
 
-Tested on a TP-Link Archer AX55 v1 (RTL8367S-VB, CPU port 6 over
-HSGMII (2500base-x) to an IPQ5018, with the UNIPHY mode sequence run
-at GMAC probe) with bridge VLAN filtering and per-port PVIDs, and in
-a reboot loop (16 boots, none broken, with traffic through the CPU
-port and no FCS or symbol errors), by Oleg Gavrilov.
+>
+> > > > Please see the power-domains-child-ids DT property along with the
+> > > > genpd of helper function of_genpd_add_child_ids().
+> > >
+> > > I'm not sure if I understand your full suggestion, so I'd like to map
+> > > out what I'm interpreting, and see whether the implications make sens=
+e.
+> > >
+> > > For the DT: it currently looks like:
+> > >
+> > >         cpm: power-controller {
+> > >                 compatible =3D "google,lga-cpm";
+> > >                 #power-domain-cells =3D <1>;
+> > >                 #clock-cells =3D <1>;
+> > >                 ...
+> > >                 // potentially future additions, where CPM may contro=
+l
+> > >                 // an external PMIC or other components:
+> > >                 pmic {
+> > >                         ...
+> > >                         regulators { ... };
+> > >                         ...
+> > >                 };
+> > >         };
+> > >
+> > > I think you're essentially requesting:
+> > >
+> > >         cpm: system-controller {
+> > >                 compatible =3D "google,lga-cpm";
+> > >                 #clock-cells =3D <1>;
+> > >                 ...
+> > >                 cpm_pd: power-controller {
+> > >                         // does this need its own 'compatible' ?
+> > >
+> > >                         #power-domain-cells =3D <1>;
+> > >                         power-domains =3D <&cpm_pd PD_SSWRP_AOC>, /* =
+~21 more entries */ ...;
+> > >                         power-domains-child-ids =3D <PD_AOC_CORE>, /*=
+ ~21 more entries */ ...;
+> > >                 };
+> >
+> > No, this looks awkward. The node has a cyclic dependency to itself.
+>
+> Notably, the only current DTS user (commit d6ee7c681427 ("ARM: dts:
+> ux500: Add power domains"), in linux-next) also has cyclic
+> dependencies...
 
-Tested on family D by Gustavo Foletto Mora on a TP-Link EX511 v2
-(RTL8367S-VB, CPU port 6 over 1G SGMII to an IPQ5018) on a live network,
-with a VLAN-aware bridge (tagged trunk with VIDs 10-40, access ports on
-VIDs 10 and 20) and a VLAN-unaware one: VLAN table and PVIDs, tagged and
-untagged traffic through the CPU port, VLAN isolation, FDB and MDB
-entries, VLAN add/delete churn, moving a port to a second bridge,
-traffic in the switch and through the CPU port, a conduit down/up and
-reboots, with no FCS, symbol, drop, fragment or jabber errors on the
-checked ports. A further run of 66 tests passed without failures, with
-the same results as before, and the SerDes CPU port came up at 1G as
-before.
+Oh, I will need to look at that, that's not how it supposed to be done.
 
-Gustavo Foletto Mora tested the L2/LUT handling with port-based FID
-isolation (register readback across live vlan_filtering toggles and
-bridge leave, unicast between standalone ports through a VLAN-unaware
-bridge) and the lookup-hit isolation fallback (0x0A10) with self-port
-isolation masks.
+>
+> > Instead, the "cpm: system-controller" is probably the correct place to
+> > specify the parent domain with a #power-domain-cells =3D <1>.
+> >
+> > Then for the child power domains, a child node in DT should be used.
+> > Along the lines of:
+> >
+> > cpm_pd_child: power-controller {
+> >       #power-domain-cells =3D <1>;
+> >       power-domains =3D <&cpm PD_SSWRP_AOC>, /* ~21 more entries */ ...=
+;
+> >       power-domains-child-ids =3D <PD_AOC_CORE>, /* ~21 more entries */=
+ ...;
+> > };
+>
+> Hmm, I'm still not sure how that one will turn out. The hierarchy here
+> is up to 4 levels deep, so that's a lot of new artificial
+> power-controller nodes. And it means my genpd driver now has to
+> dynamically walk its descendants to create a bunch of providers.
 
-Gustavo Foletto Mora also tested the family D init without the jam
-table: 20 of the 26 jam registers read differently than on an image
-that still writes it, and everything passes the same. Reading back right
-after each VLAN filtering toggle showed no learned rows left under the
-old key (lan2:0 after off, lan2:100 after on).
+I see your concern. The part I am missing to better understand is the
+consumer part. Don't we have consumers for any of these child power
+domains?
 
-Jumbo frames also passed at 1G on the EX511 v2 with the MTU at 8992, the
-largest that its conduit accepts. 0x088C reads 0x2336 (9014) while 0x0883
-(0) and 0x088D stay unchanged, and ping -s 8964 passed 20/20 between
-standalone ports, with VID 100 and through a VLAN-unaware bridge, with no
-drops in the counters. 0x03FA reads 0x0007 right after boot without the
-jam table.
+>
+> And it again makes it even harder for the clock driver to find the
+> correct power controller node. (Or, perhaps I'm doing it all wrong in
+> patch 4?)
 
-Tested on family D by tutzulyk on a TP-Link Archer AX53 v1 (RTL8367S-VB,
-CPU port 6 over HSGMII to an IPQ5018) with a bridge (br-lan, with a
-VLAN 99 interface on top) over LAN ports 1 and 4, with several gigabytes
-of traffic through the CPU port and no RX/TX errors on the checked ports.
+I will have a look.
 
-Regression-tested on family C by Stanislaw Pal on a TP-Link Archer AX55
-v1 (RTL8367S, CPU port 6 over a 2500base-x fixed link to an IPQ5018),
-on a tree that also carries an 802.1Q-based tagger for this switch:
-three boots (after sysupgrade, a reboot and a cold start), a further run
-of 23 boots (20 reboots, 3 power cycles, none broken, with the UNIPHY
-mode sequence run at GMAC probe), and traffic between a LAN client and
-an 802.11s mesh in both directions, with no FCS errors, drops or driver
-warnings. Family D paths are not exercised on that chip.
+>
+> All in all, it feels like power-domains-child-ids is most relevant for a
+> cross-provider hierarchy, and not necessarily for an intra-provider
+> hierarchy.
+>
+> > >
+> > >                 // potentially future additions, where CPM may contro=
+l
+> > >                 // an external PMIC or other components:
+> > >                 pmic {
+> > >                         ...
+> > >                 };
+> > >         };
+> > >
+> > > Notably, this requires a new node because I do not want 'cpm' to have
+> > > its own 'power-domains' property -- doing so would create ambiguity f=
+or
+> > > the other functions within this multi-device (i.e., it would appear t=
+o
+> > > be describing domains that should also attach to the clock controller=
+,
+> > > reset controller, irqchip, ...).
+> >
+> > Not sure what the problem is with that. We have plenty of cases where
+> > a device node represents a provider of multiple types (clks,
+> > power-domain, reset, etc).
+>
+> I was specifically talking about the 'power-domains' property, as placed
+> on the same node as the clock controller.
+>
+> In such a case auxiliary_bus_probe() -> dev_pm_domain_attach() would
+> (try to) attach those domains to all of the above devices, which is
+> semantically wrong (even though it will fail, as there is likely more
+> than 1 domain entry).
+>
+> But I see you were suggesting inventing new DT nodes for these
+> sub-power-controllers. So that concern is not relevant.
+>
+> > In many of those case, it also make sense to spin of an auxiliary
+> > device/driver per provider type from the parent platform driver.
+> > Except that it makes sense from high level point of view, it also
+> > allows us to put the clock driver in the clock subsystem and the
+> > power-domain driver in pmdomain subsystem, for example. You should
+> > probably do that here as well, if it makes sense of course.
+>
+> To be clear, this series already uses auxiliary devices for its genpd
+> provider, clock, irqchip, and reset drivers.
 
-Not covered: the family D RGMII path on hardware, real Wi-Fi stations,
-flow control on the family D SerDes port, DCB DSCP trust on family D and
-the rejection of PCP trust on family D (the tested images have no
-CONFIG_DCB), which is intentional because the chip cannot assign a
-configurable PCP to untagged ingress frames. The EXT0 field of
-DIGITAL_INTERFACE_SELECT is not programmed for the SerDes on family D and
-keeps its power-on or strap default. The vendor RTL8367D API (TP-Link
-ER7212PC v2 GPL release 2.2.3) does not write it for the SerDes either,
-and the link came up on all tested boards.
-The error paths in 7/15, 9/15 and 12/15 (including VLAN-entry and PVID
-rollback, L2 flush failures, IVL_EN rollback, VLAN-filtering rollback,
-isolation retry, PBFID/PBFIDEN restore and rollback fast-age), as well as
-rejecting a second offloaded bridge in 12/15, were not exercised either.
-The QoS refactor in 13/15 was retested on family D, but not on family C
-hardware. The successful data paths changed by the v22 and v23 error
-recovery have not been retested on hardware. The SDS indirect-access
-serialization added in 10/15 has not been retested on hardware either; it
-preserves the register sequence while holding the existing map lock across
-the complete transaction.
+That's great!
 
-Throughput above 1 Gbps on the family D SerDes port was not tested; the
-HSGMII link was only verified to come up and carry traffic.
+>
+> > > Is this structure what you're looking for?
+> > >
+> > > If so:
+> > >
+> > > This adds a little complication to clock handling. CPM clocks have a
+> > > dependency on power domains. This is easily expressed today, where
+> > > clocks come from the same 'cpm' node and can simply look up their kno=
+wn
+> > > firmware-ID -> PD-ID mapping directly on the same node. Now, they nee=
+d
+> > > to find the 'cpm_pd' subnode for this. Doable, but would require
+> > > teaching multiple drivers to memorize the 'power-controller' subnode
+> > > name or some similar scheme. Is this what you'd like to see?
+>
+> I don't think you addressed this point. Specifically, see
+> cpm_clk_attach_pd() in patch 4. This is much more difficult to do with
+> your suggested DT structure.
 
-A cold boot without prior firmware/bootloader SerDes initialization has
-not been tested on family D.
+I will have look and get back to you.
 
-Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
----
-v23:
-  - 9/15: in rtl8365mb_port_vlan_del(), clear the PVID only when the
-    deleted VLAN is the port PVID; add a shared, vlan_lock-asserting
-    helper in rtl8365mb_vlan.c to query port membership without exposing
-    the VLAN 4K entry representation; use it before restoring the PVID
-    after a failed deletion instead of reconstructing membership from
-    deletion flags
-  - 12/15: fast-age the port after restoring PBFID during rollback
+[...]
 
-v22: https://lore.kernel.org/netdev/4ed49960-855f-4c31-b009-3ecb9ac7fb5e@yahoo.com/
-  - 5/15: document that the vendor RGMII sequence also forces
-    SEL33_EXT1, whose electrical meaning is not described by the vendor
-    headers; drop the Reviewed-by tag because the RGMII setup changed
-    after the review
-  - 7/15: call cond_resched() in the forward IVL_EN scan and rollback
-    loop so a large VLAN set cannot monopolize the CPU; exclude the
-    current VID from rollback after a failed read, but include it after
-    a failed write because the write may have reached the chip; add a
-    checked fast-age helper and roll back all used VLAN entries if an L2
-    flush fails after the IVL_EN rewrite; invalidate the cached state after
-    every failed transition so the next operation retries the table scan
-    and L2 flush; restore the complete old VLAN 4K entry when an ordinary
-    membership update reports an error; correct the stale VLAN egress
-    rollback comments and document restoring the previous egress mode
-    after an IVL refresh failure
-  - 9/15: when clearing a raw PVID, best-effort restore the previous PVID
-    if clearing it reports an error and restore the previous frame filter
-    if programming tagged-only mode reports an error; report rollback
-    failures; if deleting VLAN membership fails after clearing its PVID,
-    restore membership before restoring the PVID; use one raw-PVID write
-    helper for setup, normal writes and rollback; report a failed PVID
-    restore after a VLAN 4K membership update error; document map_lock
-    use in the family D PVID set and clear helpers
-  - 10/15: serialize the complete SDS_INDACS read and write transactions
-    with map_lock and map_nolock so their shared data, address and command
-    registers cannot be interleaved; drop the Tested-by tag because this
-    synchronization change has not been retested on hardware
-  - 12/15: keep ordered PBFID/PBFIDEN writes in the family D helper but
-    move rollback to the callers; restore the saved state from
-    port_vlan_filtering() and best-effort fall back to standalone state
-    from port_set_efid(); convert the saved PBFIDEN bit explicitly to bool;
-    check fast-age immediately after a PBFID change and restore the saved
-    PBFID/PBFIDEN state if the flush fails; include possibly committed
-    VLAN-filtering and isolation writes in rollback, report rollback
-    failures, read back and retry failed isolation-mask updates, and fold
-    the identical isolation add/remove sequences into one update helper
-  - cover letter: document that the v22 error-path changes have not been
-    retested on hardware
-
-v21: https://lore.kernel.org/netdev/7e21a9eb-14f5-40b1-ab9b-c88434d294e9@yahoo.com/
-  - 7/15: track the last successfully programmed family D IVL_EN state
-    under vlan_lock and use it for new VLAN entries; invalidate it when
-    rollback cannot restore every entry so the next filtering operation
-    rescans all used VIDs; document why static L2 entries are retained;
-    clear vlan_4k_used and initialize the empty post-reset VLAN table as
-    valid SVL state in vlan_setup(); drop Reviewed-by and Tested-by
-    because the code changed
-  - 9/15: best-effort restore the previous raw PVID when the initial
-    register update reports an error, since the write may already have
-    reached the chip; drop Tested-by because the error path changed
-  - 10/15: reuse the existing extints[] metadata scan for both families
-    and return for family D before accessing the family C option register;
-    no functional change
-  - 12/15: centralize the ordered family D PBFID/PBFIDEN writes and their
-    rollback in rtl8365mb_d_pbfid_set(), shared by port_set_efid() and
-    port_vlan_filtering(); best-effort restore the previous PBFID even
-    when the first write reports an error; no intended functional change
-  - cover letter: document that the v21 code changes have not been
-    retested on hardware
-
-v20: https://lore.kernel.org/netdev/9efcb80a-517c-4413-8261-4f9380e0eb83@yahoo.com/
-  - 10/15: state in the commit message and in the comment that the vendor
-    RTL8367D API does not write the EXT0 field of DIGITAL_INTERFACE_SELECT
-    for the SerDes, and name the vendor source (TP-Link ER7212PC v2 GPL
-    release 2.2.3) of the tuning tables; no code change, tags kept
-    (Sashiko)
-  - 12/15: port_vlan_filtering(): restore the previous PBFID instead of 0
-    when the PBFIDEN write fails while disabling VLAN filtering
-  - cover letter: note that the vendor RTL8367D API (TP-Link ER7212PC v2
-    GPL release 2.2.3) also leaves EXT0 in DIGITAL_INTERFACE_SELECT
-    unprogrammed for the SerDes
-
-v19: https://lore.kernel.org/netdev/59c7992d-1c83-4bf1-a2f4-c853d4777190@yahoo.com/
-  - 5/15: disable SerDes 1 before muxing the shared pins to MAC7,
-    so the pins are never owned by both at once (Sashiko); tags kept
-  - 7/15: make rtl8365mb_d_want_ivl() and rtl8365mb_d_vlan_4k_set_ivl()
-    static and drop them from rtl8365mb_vlan.h; log a failed read or
-    write in the IVL_EN rollback loop; fix the commit message, which
-    mentioned an error path that does not exist (Sashiko); tags kept
-  - 10/15: correct the commit message and the comment above the
-    DIGITAL_INTERFACE_SELECT skip: the EXT0 field keeps its power-on or
-    strap default, as the chip is reset before PCS configuration, not a
-    bootloader value (Sashiko); no code change, tags kept
-  - 11/15: rename RTL8365MB_TABLE_CTRL_PORT_MASK and
-    RTL8365MB_TABLE_ADDR_MASK to RTL8365MB_C_TABLE_CTRL_PORT_MASK and
-    RTL8365MB_C_TABLE_ADDR_MASK; no functional change, tags kept
-  - 12/15: restore the port's previous PBFID/PBFIDEN state in the
-    rtl8365mb_port_vlan_filtering() error path instead of assuming the
-    opposite of vlan_filtering (Sashiko); document the self bit in the
-    isolation masks (Sashiko); update the bridge_join/leave comments in
-    rtl83xx.c for chips without an EFID (Sashiko)
-  - 13/15: document in the struct rtl8365mb_family_info kernel-doc that
-    jam_table is optional and may be NULL (family D) (Sashiko); no
-    functional change, tags kept
-  - 14/15: document in the same kernel-doc that qos_set_untag_pcp is
-    optional and may be NULL (family D); no functional change, tags kept
-  - cover letter: note that EXT0 in DIGITAL_INTERFACE_SELECT is not
-    programmed on family D
-
-v18: https://lore.kernel.org/netdev/1383a67b-15e4-4c76-8bbf-65d3cbfa1fc1@yahoo.com/
-  - 7/15: mention IVL in the commit subject and note in the commit
-    message that only the internal rollback loop skips the L2 flush
-  - 9/15: say in the commit message that the family D PVID helpers are
-    non-static because the family info in rtl8365mb_main.c references
-    them
-  - 10/15: explain in a comment and in the commit message why
-    DIGITAL_INTERFACE_SELECT is not written for the SerDes on family D,
-    and that the vendor sequence was not checked for EXT0
-  - 12/15: replace the stateful bridge_num/bridge_ports tracking in
-    rtl8365mb_port_set_efid() with a stateless check rejecting any bridge
-    number other than 1 (efid > 1), drop the unused fields from struct
-    rtl8365mb, and update the max_num_bridges comment in
-    rtl8365mb_setup() to match; check br_vlan_enabled() of the bridge in
-    rtl8365mb_port_set_efid() instead of dp->vlan_filtering, which DSA
-    has not synced yet on bridge join, and comment why; update
-    PBFID/PBFIDEN before rtl8365mb_d_vlan_4k_refresh_ivl() in
-    rtl8365mb_port_vlan_filtering() and call rtl83xx_port_fast_age() on
-    the port afterward so dynamic entries learned under the previous
-    PBFID key are flushed even without a switch-wide IVL flip; clear
-    PBFID on PBFIDEN write failure in rtl8365mb_port_set_efid()
-  - 14/15: name both causes in the apptrust error message in
-    rtl83xx-qos.c (unsupported selector or order) and mention the
-    change in the commit message
-
-v17: https://lore.kernel.org/netdev/236d002f-5ca5-4f12-bf5b-0ed6442e5c9a@yahoo.com/
-  - 5/15: reword the commit message to say that EXT1 RGMII pin controls
-    rely on reset, EEPROM, or bootloader defaults rather than the family C
-    init jam table; no code change, Reviewed-by kept
-  - 7/15: clarify the DSA dp->vlan_filtering update ordering in the
-    comment above rtl8365mb_d_want_ivl() (both normal and error-restore
-    paths), note that the IVL_EN rollback does not flush L2 entries, and
-    update the commit message for the single-bridge offload limit in
-    12/15; no code change, Reviewed-by and Tested-by kept
-  - 10/15: reformatted comment to fit in 80 columns (checkpatch); clarify
-    in comments that FIBER_CFG2 bit 6 only disables the optical/fiber RX
-    path and that family D has no TXFC/RXFC bits in SDS_MISC (controlling
-    pause only via the MAC force register); no code change, Tested-by kept
-  - 12/15: reject offloading a second bridge on family D with -EOPNOTSUPP
-    in rtl8365mb_port_set_efid() so distinct bridges never share FID 1;
-    clarify the DSA dp->vlan_filtering ordering in the undo_refresh_ivl
-    comment and update the max_num_bridges comment in rtl8365mb_setup();
-    drop Tested-by as the bridge offload check changed
-  - 14/15: clarify in the commit message that the driver relies on the
-    hardware default leaving 1p remarking disabled, and update the
-    rtl83xx_port_set_apptrust() error message not to advertise PCP
-    support on hardware families that reject it; Reviewed-by kept
-
-v16: https://lore.kernel.org/netdev/aebcc7f6-d5f8-4157-b63a-e2e707d9859b@yahoo.com/
-  - 7/15: rewrite the commit message: merge the paragraphs on the
-    switch-wide IVL policy, say that port-based FID comes with the L2
-    patch, and word the LUT flush so that it does not depend on what the
-    chip does on its own; no code change, Tested-by tag kept
-  - 10/15: mention in the kernel-doc of sds_supported and in the comment
-    above rtl8365mb_sds_probe_option() that family D requires an SGMII or
-    HSGMII external interface in the chip metadata; no code change
-  - 14/15: say in the commit message what the reporter confirmed on
-    hardware (baseline QoS, no CONFIG_DCB) and that neither the rejection
-    of PCP trust nor DSCP trust was exercised; log a dev_err() message in
-    rtl8365mb_qos_set_apptrust() when rejecting PCP apptrust on chips
-    without qos_set_untag_pcp, so users get feedback in dmesg without
-    complicating the shared selector-order check in rtl83xx-qos.c; keep
-    the Tested-by tag dropped, as the new dev_err() path cannot be tested
-    without CONFIG_DCB
-  - 15/15: explain in the commit message why jam_table is left unset
-    on family D: the vendor RTL8367D API does not write an init jam
-    table (dal_rtl8367d_switch_init() writes nothing) and several jam
-    addresses are other registers on family D; merge the paragraphs
-    describing the ports and the jam table; say in the comment above
-    rtl8365mb_sds_raise_rate_limits() and in the commit message that
-    LINE_RATE_HSG_H (0x03FA) is not written on family D, as in the vendor
-    RTL8367D API; Gustavo Foletto Mora's Tested-by tag kept after
-    retesting without the jam; reword the comment on the max packet length
-    registers (0x088C, selected through 0x0883; 0x088D unused), note that
-    0x1200 and 0x0884 do not set the maximum frame length on family D, and
-    add the jumbo frame results and state that throughput above 1 Gbps was
-    not tested
-  - 12/15: drop the reference to the jam table from a comment, as family
-    D does not write it; no code change, Tested-by tag kept
-  - cover letter: state what the EX511 v2 tests did not cover (error
-    paths in 7/15 and 12/15, PCP trust rejection and throughput above
-    1 Gbps) and add their results
-
-v15: https://lore.kernel.org/netdev/790b9ea4-09d9-4a57-a393-cf10d58ed8cf@yahoo.com/
-  - 2/15: fold rtl8365mb_init_jam_common into the family C init jam
-    table (renamed to rtl8365mb_c_init_jam) and drop the separate common
-    jam loop from rtl8365mb_switch_init(), as family D does not use these
-    writes; no functional change, tags kept
-  - 5/15: program the family D EXT1 RGMII pad controls explicitly;
-    set the RG1 DN and DP fields to 7 and 5 respectively, as prescribed
-    by the RTL8367D port API, while preserving unrelated register fields;
-    drop the Reviewed-by tag because the RGMII setup changed
-  - 7/15: capitalize VLAN in the subject; flush dynamic LUT entries
-    after a successful switch-wide IVL_EN change; clarify why VLAN
-    filtering remains per-port rather than advertising
-    vlan_filtering_is_global; document that the IVL policy is
-    switch-wide and the resulting limitation for a VLAN-aware and a
-    VLAN-unaware bridge sharing the switch; Gustavo Foletto Mora's
-    Tested-by tag kept after retesting; make the IVL/SVL comment reflect
-    that the family D static L2 helpers are introduced later in the
-    series
-  - 9/15: list the family D PVID reset helper and its family-info callback
-    in the commit message
-  - 10/15: require an SGMII or HSGMII external interface in the chip
-    metadata before enabling the family D SerDes path and its port 6
-    rate-limit setup (no change for RTL8367S-VB); note in the commit
-    message that the port 6 rate-limiter register addresses and field
-    masks have been verified against the vendor RTL8367D API, and in the
-    code that SDS_MISC shares its address with family C; drop Reviewed-by
-    and unretested Tested-by tags as rtl8365mb_sds_probe_option()
-    changed, Gustavo Foletto Mora's Tested-by kept after retesting
-  - 12/15 and cover letter: clarify that max_num_bridges limits new bridge
-    number allocation, while a bridge already numbered by another switch
-    may also be offloaded and share FID 1 on VLAN-unaware ports; Gustavo
-    Foletto Mora's Tested-by tag kept after retesting; state explicitly
-    that a new local bridge stays software-forwarded if bridge number 1
-    is already held elsewhere
-  - 13/15: add kernel-doc for the complete rtl8365mb_family_info; call the
-    priority-to-queue table index hw_prio consistently in its comments,
-    macro and helper; reword the qmap/file comments in rtl8365mb_qos.[ch]
-    so that they match the hw_prio indexing; drop the unused hw_prio
-    parameter from qos_set_untag_pcp; Gustavo Foletto Mora's Tested-by
-    tag kept after retesting
-  - 14/15: reject PCP trust on family D because its PVID registers hold
-    only the VID and the chip cannot assign a configurable PCP to
-    untagged ingress frames; keep port-based default priority and DSCP
-    trust supported; make qos_set_untag_pcp an optional family capability
-    and use its absence to reject PCP trust without a direct family check;
-    clarify the qos_set_port_prio callback contract and the family-specific
-    QoS register comments; drop the Tested-by tag because the DCB
-    behaviour changed
-  - 15/15: leave jam_table unset (NULL) in rtl8365mb_family_d so the
-    family C init jam sequence is not run on family D, and update the
-    commit message accordingly
-  - cover letter: document the untested family D RGMII path, distinguish
-    rejected PCP trust from untested DSCP trust, and note that the
-    SerDes tests have not isolated possible firmware/bootloader
-    initialization
-
-v14: https://lore.kernel.org/netdev/874b29a3-f47f-4bf2-a0f6-2f9fea712f4c@yahoo.com/
-  - 4/15: drop the unused extint variable in
-    rtl8365mb_d_ext_config_forcemode(); no functional change, tags kept
-  - 7/15: restore the entry whose write failed too when rolling back the
-    IVL_EN rewrite in rtl8365mb_d_vlan_4k_set_ivl(), as the write may
-    have reached the chip before the error was reported; correct the
-    comment on vlan_4k_used (rtl8365mb family D only) (Sashiko)
-  - 10/15: say in the commit message that the port 6 rate limiter
-    registers were not compared with the vendor RTL8367D API and that
-    flow control on the family D SerDes port was not tested (Sashiko)
-  - 12/15: in rtl8365mb_port_vlan_filtering(), write PBFIDEN before PBFID
-    when VLAN filtering is enabled on a bridged port (PBFID first
-    otherwise), as rtl8365mb_port_set_efid() does, so that a port is not
-    left learning in FID 0 with port-based FID enabled (Sashiko); note
-    that bridges already assigned a number from another switch share
-    FID 1; drop the else after return in rtl8365mb_port_set_efid() and
-    note in the comments of the family D L2 serializers that an entry
-    with IVL=0 and FID 0 is written back with FID 1 (no functional
-    change)
-  - 13/15 (new): refactor the QoS priority handling behind
-    rtl8365mb_family_info hooks (qos_iprio_to_hw, qos_hw_to_iprio,
-    qos_set_untag_pcp) instead of rtl8365mb_is_d() checks in
-    rtl8365mb_qos.c, like VLAN, PVID and L2; no functional change
-    (Oleksij Rempel)
-  - 14/15: add the family D implementations of the QoS hooks; say in the
-    commit message that DCB priority trust with a non-zero default
-    priority was not tested on family D (Sashiko)
-  - 15/15: say in the commit message that the common init jam table is
-    also applied to family D without comparison with the vendor RTL8367D
-    initialization (Sashiko); wire up the family D QoS hooks in
-    rtl8365mb_family_d
-
-v13: https://lore.kernel.org/netdev/3f1826f8-3096-40dd-a278-c70fce4852c8@yahoo.com/
-  - 7/14: write IVL_EN cleared when a 4K entry loses its last member, so
-    that an emptied entry is not left in IVL (Sashiko); move the IVL_EN
-    rewrite into rtl8365mb_d_vlan_4k_set_ivl(), which 12/14 also uses on
-    its error path; Tested-by from Gustavo Foletto Mora kept after
-    retesting the changed scan and empty-entry paths
-  - 12/14: comment on the shared vid/fid storage in
-    rtl8365mb_d_l2_data_to_mc(); unlike the v12 attempt that took FID 1
-    from VLAN 4k entries (which failed for bridges without a PVID),
-    isolate the offloaded VLAN-unaware bridge from standalone ports using
-    family D's per-port PBFID registers (0x07AC / 0x07AD + port, assigning
-    FID 1 to VLAN-unaware bridge ports and serializing VID 0 entries with
-    FID 1), keeping standalone ports in FID 0; set 0x0A10 bit 0 and
-    include each port in its own isolation mask on family D so tagged
-    frames on standalone ports matching an IVL bridge VLAN reach the CPU
-    instead of dropping; if programming the port-based FID fails in
-    rtl8365mb_port_vlan_filtering(), restore IVL_EN through
-    rtl8365mb_d_vlan_4k_set_ivl(); drop the Tested-by tags of Stanislaw
-    Pal and Oleg Gavrilov on 12/14 as the L2/bridge FID path changed;
-    Tested-by from Gustavo Foletto Mora kept after retesting
-  - 13/14 (new): number family D internal priorities like PCP values, as
-    the vendor API does, converting from traffic types at the register
-    boundary, so untagged frames keep PCP 0 (reported and tested by
-    Gustavo Foletto Mora)
-  - 14/14: patch text is unchanged, but chip behavior changed through
-    12/14 and 13/14; Gustavo reconfirmed his tag on the full series;
-    Linus, Oleg, please reconfirm yours
-
-v12: https://lore.kernel.org/netdev/bc42ae96-dc7e-4b6e-b9cc-64cde5dc51ce@yahoo.com/
-  - rebased on the current net-next, which describes the available ports
-    with port_mask in struct rtl8365mb_chip_info
-  - 2/13, 3/13: drop num_ports from struct rtl8365mb_family_info and
-    the num_ports use in rtl8365mb_detect(), as the ports are now
-    described by port_mask; reword the commit message
-  - 7/13: track the active 4K VLAN entries in a vlan_4k_used bitmap, so
-    rtl8365mb_d_vlan_4k_refresh_ivl() visits only the entries in use
-    instead of all 4094 VIDs (about 5 s per vlan_filtering toggle before,
-    20-30 ms with the bitmap, measured by Gustavo Foletto Mora); if
-    rewriting IVL_EN fails midway, restore the entries already rewritten
-    (best effort); the Reviewed-by and Tested-by tags stay dropped, as
-    the update code changed; entries that were already in the table
-    before the driver loaded are not visited
-  - 8/13: reword the comment on the family C PVID reset: family C is left
-    as it was before family D support, its PVID registers are not
-    touched at setup
-  - 9/13: add the missing kernel-doc markers and parameter descriptions
-    to rtl8365mb_d_vlan_port_get_pvid(), rtl8365mb_d_vlan_pvid_port_set()
-    and rtl8365mb_d_vlan_pvid_port_clear(); reword the comment in
-    rtl8365mb_vlan_setup(), as the PVID is only reset where the chip
-    needs it
-  - 10/13: clarify the comment on RTL8365MB_BYPASS_LINE_RATE_REG for
-    family D (port 5 is not an external port on the RTL8367S-VB), and
-    state in the commit message that the register layout is the same as
-    in the vendor RTL8367D API
-  - 12/13: fix the max_num_bridges comment and commit message (a bridge
-    that already has a number from another switch can still be offloaded
-    here), mention static multicast entries in the FID 0 paragraph, and
-    explain why a per-bridge FID from the VLAN 4k entries does not help.
-    Giving the offloaded bridge its own FID (FID 1) was tried and
-    dropped: it only works for bridges whose ports have a PVID, i.e. a
-    VLAN 4k entry carrying the FID. A bridge without VLANs (the default
-    br-lan) is classified into FID 0, so the static entries written with
-    FID 1 no longer match what it learns, and with fdb_isolation the
-    standalone ports' host entries in FID 0 shadow its traffic. FID 0
-    stays shared as described in the commit message, which is a known
-    limitation of the chip without EFID
-  - 13/13: describe the ports of the RTL8367S-VB with .port_mask instead
-    of a family D port count and set .num_tx_queues, as required after
-    the rebase; reword the commit message, which now says that the init
-    jam table is the RTL8367C one and has not been compared with the
-    vendor RTL8367D initialization; num_tx_queues is 8 as for the other
-    chips and has not been checked against the family D vendor code
-
-v11: https://lore.kernel.org/netdev/cf3fd237-2290-4002-8de0-ea4100ef0f85@yahoo.com/
-  - 7/13: add rtl8365mb_d_vlan_4k_refresh_ivl() to update IVL_EN across
-    active 4K VLAN entries when a vlan_filtering change flips the
-    switch-wide filtering state; drop Reviewed-by and Tested-by tags as
-    this adds a new scan path
-  - 8/13 (new): move the PVID get/reset/set/clear helpers behind struct
-    rtl8365mb_family_info, the existing code becoming the family C
-    implementation; no functional change (Luiz)
-  - 9/13: add the family D PVID get/reset/set/clear implementations and
-    call vlan_port_reset_pvid() through struct rtl8365mb_family_info
-    instead of using an rtl8365mb_is_d() check; drop Reviewed-by and
-    Tested-by tags as the PVID path was reworked
-  - 10/13: note in a comment that the DW8051 reset/enable bits in
-    CHIP_RESET and MISC_CFG0 are identical on family D in the vendor SDK
-  - 12/13: clarify in the comment on max_num_bridges = 1 that DSA
-    allocates bridge numbers system-wide
-  - 13/13: wire up the family D PVID callbacks in rtl8365mb_family_d,
-    make rtl8365mb_d_ext_config_forcemode() static and drop its
-    declaration from rtl8365mb.h
-  - Added a test report from tutzulyk on family D (RTL8367S-VB); no
-    Tested-by tag, as no real name and e-mail were provided
-  - Added a new family C regression run from Stanislaw Pal (Archer AX55
-    v1, RTL8367S): 23 boots, none broken
-  - Added Tested-by from Oleg Gavrilov on 2-4, 6 and 10-13 (family D,
-    Archer AX55 v1, RTL8367S-VB, 2500base-x): 16 of 16 good boots
-  - Dropped Tested-by from Stanislaw Pal on 3 and 6, as these patches
-    were added after his test
-
-v10: https://lore.kernel.org/netdev/d9da17af-f49e-4878-a8dd-59a8919e6930@yahoo.com/
-  - 8/11 of v9 (SerDes re-latch): dropped. Johan Alvarado traced the
-    symptom to the SoC side: the bootloader hands the UNIPHY over in SGMII
-    and the out-of-tree qca-uniphy PCS programs SGMII+ only from
-    pcs_config() at the first open of the conduit, about two seconds after
-    the switch brought its SerDes up in HSGMII at DSA setup, so the switch
-    receiver trains against the wrong line rate. Running the UNIPHY mode
-    sequence at GMAC probe, before the switch probes, fixes it with no
-    change in rtl8365mb (0 of 32 broken boots, versus 18 of 51). As neither
-    dwmac-ipq5018 nor pcs-qca-uniphy is in mainline, the workqueue, the
-    extra locks and the reboot notifier are not needed in this driver
-    (Johan, Alvin)
-  - 2/12: say "family-specific" in the comment on the init jam table
-  - 3/12 (new): move ext_config_forcemode() behind struct
-    rtl8365mb_family_info, the existing code becoming the family C
-    implementation; no functional change (Alvin)
-  - 4/12: only add the family D force-mode implementation, instead of
-    is_d() branches in the shared code; no functional change; say in the
-    commit message why the function is not static until the last patch
-  - 5/12: log an error instead of a warning when RGMII is not available
-    on port 7, and say in the commit message that port 7 then has no
-    supported interface
-  - 6/12 (new): move the VLAN 4k table accessors behind struct
-    rtl8365mb_family_info, the existing code becoming the family C
-    implementation; no functional change (Alvin)
-  - 7/12: only add the family D VLAN 4k accessors, instead of is_d()
-    branches in the shared code; on family D enable IVL while any user
-    port has VLAN filtering enabled, independent of the port being
-    configured (so the CPU port cannot reset it); document that IVL_EN
-    (bit 3, versus bit 14 on family C) is refreshed on the next
-    port_vlan_add/del of the VID, not on a vlan_filtering change; say in
-    the commit message why the accessors are not static until the last
-    patch
-  - 9/12: do not advertise 10 and 100 Mbit/s on the family D SerDes port,
-    as no SerDes rate is programmed for them
-  - 11/12: do not delete a dynamic unicast entry on family D; correct the
-    commit message about standalone ports (DSA programs no entries for
-    them without fdb_isolation) and describe that FID 0 is shared; name
-    the vendor function that writes the LUT aging value
-    (dal_rtl8367d_l2_init); say in the commit message why the family D
-    functions are not static until the last patch
-  - 2/12 and 12/12: restored Reviewed-by from Linus, reconfirmed on the
-    list after v9
-
-v9: https://lore.kernel.org/netdev/9b73858d-fc09-4988-8bab-fd7b88db9412@yahoo.com/
-  - 2/11: add struct rtl8365mb_family_info holding per-family data
-    (port count, init jam table); use num_ports from it in
-    rtl8365mb_detect(); rename the port count constant to
-    RTL8365MB_C_MAX_NUM_PORTS (Alvin)
-  - 3/11: drop the FORCE_SPEED_WIDTH macro and add a mask for the most
-    significant speed bit (Alvin)
-  - 5/11: restructure the family D checks when unpacking the untag
-    field; no functional change
-  - 7/11: update the kernel-doc of sds_supported and the commit message
-    for family D always setting it; note in a comment that the register
-    and field names follow the vendor API
-  - 8/11:
-    - use explicit mutex_lock()/mutex_unlock() instead of
-      guard(mutex); no functional change
-    - arm the re-latch only for 2500base-x on a CPU port, and say
-      so in the commit message; ignore conduit state changes of other
-      switches in the tree
-  - 9/11: reach the family C L2 serialisers and entry size through
-    function pointers in the family info (Alvin)
-  - 10/11:
-    - add the family D L2 serialisers to the family info, drop
-      RTL8365MB_D_L2_MAX_PORT and the port checks, as the core never
-      passes a port above num_ports - 1 (Alvin)
-    - use an SVL key (IVL=0, FID=0) for VID 0, so static unicast
-      and multicast entries match the learned ones in a VLAN-unaware
-      bridge; they were written with IVL set and never replaced the
-      learned entries (reported and tested by Gustavo Foletto Mora)
-    - offload only one bridge on family D (max_num_bridges = 1),
-      as the LUT cannot tell bridges apart without EFID; further bridges
-      fall back to software forwarding
-    - do not delete a unicast entry on family D if the entry
-      found belongs to another port; update the l2_lock and EFID
-      comments; note that the LUT aging value is undocumented
-  - 11/11: describe the available RTL8367S-VB ports in its family info
-    instead of a family check in rtl8365mb_detect(); mention the L2/LUT
-    and table access differences in the family D overview comment
-  - Dropped the Reviewed-by tags of Linus and Luiz from 2/11 and the
-    one of Linus from 11/11, as these patches changed substantially.
-    Linus, Luiz, could you please take another look? Tags on the other
-    patches are unchanged.
-  - Added Tested-by tags: Gustavo Foletto Mora on 2, 3, 5, 6, 7, 9, 10,
-    11 and Stanislaw Pal on 2, 3, 7, 8, 9, 10
-
-v8: https://lore.kernel.org/netdev/08611959-c555-46d9-8e7e-20b85d0c4056@yahoo.com/
-  - 2/11: declare the rtl8365mb_is_d() helper as a global inline function
-    in the new header
-  - 9/10: split into two patches to improve structure and address reviewer
-    comments:
-    - 9/11 (new): introduce shared MAC pack/unpack helpers and refactor
-      family C serializers without functional changes
-    - 10/11: drop the confusing _any() suffixes in favor of clean
-      symmetric dispatchers, switch to the global rtl8365mb_is_d() helper,
-      and fix the memset size in family D serializers
-
-v7: https://lore.kernel.org/netdev/3bf4dd70-9771-497b-8c27-e925e0ef81eb@yahoo.com/
-  - 3/10, 6/10: note that the family D path is unreachable until the last
-    patch
-  - 4/10: program EXT_TXC_DLY, the pin mux and the SerDes 1 disable
-    before selecting RGMII; warn when RGMII is disabled because MAC4 owns
-    EXT1
-  - 8/10: act only on the conduit of the CPU port that carries the
-    SerDes; queue the work with schedule_delayed_work() and rename the
-    devres action to rtl8365mb_sds_relatch_disable()
-  - 9/10: new, make L2/LUT access work on family D (5-word entries,
-    narrower table access fields, LUT init, no FDB isolation)
-  - 10/10: update the NET_DSA_REALTEK_RTL8365MB help text
-
-v6: https://lore.kernel.org/netdev/5a4715dd-89e0-4868-9ffb-c8fb73b18d04@yahoo.com/
-  - 4/9: do not advertise RGMII for port 7 when MAC4 owns EXT1, instead
-    of returning -EBUSY from mac_config(), which phylink ignores
-  - 5/9: take IVL_EN from vlan4k->ivl_en and leave SVLAN_CHK_IVL_SVL at
-    0, as the vendor API does
-  - 7/9: pcs_get_state(): keep phylink's speed and duplex for SGMII and
-    never report the link up with an unknown speed
-  - 8/9: start the re-latch work when the conduit comes up and stop it
-    when it goes down (.conduit_state_change); serialize it against
-    pcs_config() with sds_cfg_lock; disable it for good on shutdown and
-    unbind
-
-v5: https://lore.kernel.org/netdev/aa5fa12c-e43e-4e5e-9f77-c6eaf477abc4@yahoo.com/
-  - 1/9: fix the subject
-  - 4/9: refuse RGMII on EXT1 with -EBUSY when it is owned by MAC4,
-    before touching any EXT1 register
-  - 5/9: drop the unverified rationale for forcing SVLAN_CHK_IVL_SVL, say
-    that the vendor API leaves it at 0, and note that the family D paths
-    are not reachable until the last patch
-  - 6/9: init prev_accepted_frame to avoid a maybe-uninitialized warning
-  - 7/9: comment the write of the whole RX disable field, as in the vendor
-    sequence; fix two comments that still credit pcs_link_up() on family D
-  - 8/9: cancel the re-latch work from a reboot notifier instead of
-    checking the driver data; fix the RESTORE_TRIES comment and do not
-    sleep after the last failed restore attempt
-  - 9/9: fix the description of the external interface indices. The v4
-    changelog said that only HSGMII is exposed; that was wrong, SGMII is
-    still exposed
-
-v4: https://lore.kernel.org/netdev/38872e6f-1264-4a93-9f81-8212173e909d@yahoo.com/
-  - 1/9: reword the commit message (support is added by the series)
-  - 3/9: document the per-port force enable register
-  - 5/9: document both forced IVL bits, update stale comments
-  - 6/9: clear the family D PVID registers at setup
-  - 7/9: do not override the forced SGMII speed in pcs_get_state(),
-    update stale comments, note that the patch is preparatory
-  - 8/9: remember a failed restore and retry it first; stop the work
-    after shutdown (driver data cleared)
-  - 9/9: expose HSGMII only on the SerDes port, update the SerDes
-    interface comment
-
-v3: https://lore.kernel.org/netdev/e84d76ee-03df-49b0-8c9a-b289dfae8728@yahoo.com/
-  - add a dt-bindings patch (1/9): RTL8367S-VB listed under
-    realtek,rtl8365mb
-  - add chip family infrastructure as its own patch (2/9), no
-    functional change
-  - squash the family D PVID getter and the PVID set/clear patches
-    into one (6/9), so the read and write paths use the same register
-    layout at every point of the series
-  - add the RTL8367S-VB chip table entry last (9/9), after the family
-    D speed, RGMII, VLAN and PCS support, so no intermediate commit
-    can reach the chip with incomplete handling (reported by the
-    automated review)
-  - 6/9: fix the commit message (port p's write lands in port p >> 1)
-    and update the stale kernel-doc and file comments
-  - 8/9: start the re-latch work only for 2500base-x, cancel it from
-    .pcs_disable, from pcs_config() and via a devres action; retry the
-    SDS_MISC restore and come back soon if it fails; rewrite the
-    commit message to match the code (reported by the automated
-    review)
-  - 9/9: document family D in the file header comment and in the
-    learn limit comment (limit confirmed against the Realtek vendor
-    API)
-
-v2: https://lore.kernel.org/netdev/28382f3f-03c1-4606-9b11-86f118abeafe@yahoo.com/
-  - 2/8: mask r_speed to the width of the FORCE_SPEED field before passing
-    it to FIELD_PREP(), so that the family D 2500M value (5) cannot trip
-    the compile-time range check; bit 2 still goes to FORCE_SPEED2
-    (reported by the automated review).
-  - 4/8: the commit message now explains why EXT_TXC_DLY[5:3] is cleared
-    for RGMII on EXT1: the vendor RGMII setup does it, and the init jam
-    table leaves the field at 2, which would add an extra TX delay on top
-    of tx-internal-delay-ps. Add a comment describing the EXT_TXC_DLY
-    layout (Andrew Lunn's review).
-  - 8/8: document the new struct rtl8365mb members in the kernel-doc
-    comment (sds_lock, sds_relatch, sds_relatch_count,
-    sds_misc_target_val), which fixes the kernel-doc warnings.
-  - 1/8, 3/8, 5/8, 6/8, 7/8: no changes.
-
-v1: https://lore.kernel.org/netdev/84fc7483-b22d-45ea-a3b8-3285dc357265@yahoo.com/
-
-Mieczyslaw Nalewaj (15):
-  dt-bindings: net: dsa: realtek: add RTL8367S-VB
-  net: dsa: realtek: rtl8365mb: add chip family infrastructure
-  net: dsa: realtek: rtl8365mb: refactor forcemode handling
-  net: dsa: realtek: rtl8365mb: set speed for family D
-  net: dsa: realtek: rtl8365mb: set RGMII mode for family D
-  net: dsa: realtek: rtl8365mb: refactor VLAN 4k handling
-  net: dsa: realtek: rtl8365mb: add VLAN 4k/IVL for family D
-  net: dsa: realtek: rtl8365mb: refactor PVID handling
-  net: dsa: realtek: rtl8365mb: use raw VID for PVID on family D
-  net: dsa: realtek: rtl8365mb: add family D SDS13 PCS support
-  net: dsa: realtek: rtl8365mb: refactor L2 MAC handling
-  net: dsa: realtek: rtl8365mb: make L2/LUT access work on family D
-  net: dsa: realtek: rtl8365mb: refactor QoS priority handling
-  net: dsa: realtek: rtl8365mb: use PCP numbering on family D
-  net: dsa: realtek: rtl8365mb: add support for RTL8367S-VB
-
- .../devicetree/bindings/net/dsa/realtek.yaml  |    2 +-
- drivers/net/dsa/realtek/Kconfig               |    3 +-
- drivers/net/dsa/realtek/realtek.h             |   24 +-
- drivers/net/dsa/realtek/rtl8365mb.h           |   78 ++
- drivers/net/dsa/realtek/rtl8365mb_l2.c        |  269 +++-
- drivers/net/dsa/realtek/rtl8365mb_l2.h        |   21 +
- drivers/net/dsa/realtek/rtl8365mb_main.c      | 1180 ++++++++++++++---
- drivers/net/dsa/realtek/rtl8365mb_qos.c       |  163 ++-
- drivers/net/dsa/realtek/rtl8365mb_qos.h       |   10 +-
- drivers/net/dsa/realtek/rtl8365mb_table.c     |   48 +-
- drivers/net/dsa/realtek/rtl8365mb_vlan.c      |  653 ++++++++-
- drivers/net/dsa/realtek/rtl8365mb_vlan.h      |   29 +
- drivers/net/dsa/realtek/rtl83xx-qos.c         |    2 +-
- drivers/net/dsa/realtek/rtl83xx.c             |   84 +-
- drivers/net/dsa/realtek/rtl83xx.h             |    1 +
- 15 files changed, 2225 insertions(+), 342 deletions(-)
- create mode 100644 drivers/net/dsa/realtek/rtl8365mb.h
-
---
-2.53.0
-
+Kind regards
+Uffe
