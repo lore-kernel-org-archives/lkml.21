@@ -1,78 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797061430;
-	b=J6jLGH+wDs8ALSSgXWbHjacl0dfyz85OPXIrgXbBqU9gVNOvMjOg1T0WdtzD4xhQpiYN
-	 gE0w2n7PMzKcDRz6AFDSKaT+LlDIM7FrRdu+L0m5KMQRcGZnoVeeNW5vAof007RdvfRNY
-	 2Nc5qwi+6/2MAr0OaBx16OxYgGsJ1vMopn6Kl4qVFJvahMh+iAnGzhJULcQaYcCtuq/g5
-	 +6PEp3vNgoDMfhYQXhrTqXJvyFbJowp7UuOcFv5Gcuv/xy2rCHa1fn7WMH2k3gjqaaRwX
-	 F/FAYUpaevpCXySIofIBCu8lWfIKD12HygtEfnF4YgJ3HKkgyiE9ZHeUkFLghDTm3sQ==
+	t=1797061435;
+	b=oi5S0Z+dn/78c2bJkG+SdUQSnaBu7iEJYEHyrEYjlp3SlzeBbjoITUNTsauuigYBRPnA
+	 KR83VMc1VRce+yo6odttGUwRNFe4obQnVfdXnDYZKi7qwlrp/EiGNTvg9mxeuE43NqhAs
+	 kD/HuSFn+cycJ6f2wVGZl+z8VgY5f5Gl0qrTN//oS3ia8n8vMYQzimNwRiutdBUFZ8fmk
+	 3PV4jYmu4e9jwu5YWOLLmUEvqGAW72yGYhv2Fm9vxlZON7TmdZx4ekoNd1I6J++Mt0RMy
+	 DCILzYEEy4Q+PMvgUs8jlmWOTi7AZjgH+XMByEKP1XIyQSGMBJv5vmuWPoiO4Cr0huQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797061430;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Assisted-by:
-	 Content-Transfer-Encoding:X-Envelope-From;
-	bh=BLTFScwSZ0l+i4fmDArapVhT9/wxfzeo7jihCc1IDK4=;
-	b=vw47xT5G0WVKLCPQGfK2Cib5zet1VNf/gchsgFXdEnzf6KhWLVuJc+AZb1ohWbNhhPMB
-	 qSVRQUH5l7n+Cmnrx7n5JaT/aKBf5WB2JAQs3HtqbriCZj/MioHKTDkHUVwNlDdyLkBwS
-	 /RXH1r2+yfvnqybl9zxmO9J8tROpsiQs89x7M9xGwPXd5P5vZ6dmTAaBvz5Jrb6tclej0
-	 spKDKwEp84IBHkM+c7M9zQ9Y6/TgXBH4rWJbx/6jiEjiQSmIVfc0phJ/bJMF6t9u4VGJy
-	 jTRMs0YUTQMMXXPn1fLEJ5dPC8/DPlqWy45W8so0espQSnFmoJLRvy+SfUW9JRLA8bQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797061435;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=u5ZSLKGl6ub0nXszZF9VUiW0f2PVRWiCd+QV64uD+5A=;
+	b=jaGd3zxcdhlghKil/maWzRwfMAlkCPhEUXMEzsrM+rdB49yXGnr8c3mMLcWwlyJ69KGw
+	 hlwlARKrBZTKfobWqD3LX87pvbG1kgiQ5zony0W91/C2DICToeX6QloFJHXYEGnnRAfSH
+	 Wo8ObmIvPlubKtfJJn73qP2FaECG/OT9bo/GIFIKVqEnr41SpUhocDJoPM1zEIwcO5qjk
+	 1eYSNQv81U9rH79FCEE26jA8OZofMTss1s6cGWRtQzlG91/tMkY3fe8XWNwecCIDr+q44
+	 hyRxEJ6GqIPe6lqCLIA7zFEuGO1xoD3cPemw2jW/NI57iys/51kM3wrR7gmUryQHiOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tychen.cc;
-	spf=pass smtp.mailfrom=tychen.cc;
-	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=Cp7RBGl3;
-	arc=none smtp.remote-ip=198.54.127.133
-Received: from out-2z4y-a133.jellyfish.systems (out-2z4y-a133.jellyfish.systems [198.54.127.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ex0I6kBQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B07F8606A325
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 07:43:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B07F8606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D728606A31A;
+	Sat, 12 Dec 2026 07:43:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=Cp7RBGl3
-Received: from fedora (unknown [151.145.76.168])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jmdj91jTpz8sWQ;
-	Sat, 12 Dec 2026 07:43:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
-	s=spacemail; t=1797061410;
-	bh=BLTFScwSZ0l+i4fmDArapVhT9/wxfzeo7jihCc1IDK4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Cp7RBGl3ZZrU048PpaTz0iS/EXm3PAcYjTolgkyj+djMvOqhL8AcCyDoXewQJiCt3
-	 Ksx6G+wa4bRDWuUSqgwDa9ebBxU3rjgyhM0ij1PMRj4XqfbsLvUZBpE9mG9BUlVqlM
-	 V/blCnjXtJ5/PSTJzsxPSiJ3f9UnO/bbqnFV4JHv6zj5MUkHdgN4LpGZQ2kqGOdlmr
-	 JKlEnmgtwEeSwc+dYSyfmgQg8moaPUw7nrTR/BjOlQn1U7iks8TYcLPJ4naUdi45v0
-	 0p91A/5fXZzNRnWLpSO8mr0CT6Lan9vtJInYm2pQrCq8mGF78Zdta0tINK49MsYhyy
-	 Y7VKlw0W8sneg==
-From: Tianyi Chen <hi@tychen.cc>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Tejun Heo <tj@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>
-Cc: Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Ben Segall <bsegall@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Koutny <mkoutny@suse.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Chuck Lever <cel@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	cgroups@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: [RFC PATCH 1/2] sched/fair: Let a throttled group draw on its next refill
-Date: Sat, 12 Dec 2026 16:43:07 +0900
-Message-ID: <20261212074308.558818-2-hi@tychen.cc>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261212074308.558818-1-hi@tychen.cc>
-References: <20261212074308.558818-1-hi@tychen.cc>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ex0I6kBQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEBCE1F00936;
+	Sat, 12 Dec 2026 07:43:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797061434;
+	bh=u5ZSLKGl6ub0nXszZF9VUiW0f2PVRWiCd+QV64uD+5A=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ex0I6kBQn3MxoRzXnrKvgFA1SefBk/E6Y4ArsMf7usSMEofEcl1i6pZrRPjo46bRX
+	 KBRz/DUJJdLvdEbkYorvnMNa7vIEeoqieaMRBcCuwnAqPW5qzIBFv6NqHFMwjj4BZY
+	 JiD4U63l8P9ulNPdhGvPY/U5ZONwvVAZfYVjtykqo4v49ivBVHsoVz03QobB90oc7m
+	 yKS5oOcThCDj3eeYIPVvvpwy25LfkhilROgk1B8NKWGtjxOqHVg8x2pOJX/UUt+oW/
+	 DmAYVrWMkqE0VMcIfTxoDhcf+y6VGKkbdZ6Cz1q3o1K1B5JWn9jysUwT9KFXWDwO7J
+	 RpfSHm7+HbLOA==
+Message-ID: <130ee037-73cd-4b40-9948-47bd65c5cdda@kernel.org>
+Date: Sat, 12 Dec 2026 08:43:49 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,530 +51,158 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Assisted-by: LLM
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] i2c: cpm: request the IRQ after mapping the registers
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, Jochen Friedrich
+ <jochen@scram.de>, Andi Shyti <andi.shyti@kernel.org>,
+ linuxppc-dev@lists.ozlabs.org, linux-i2c@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261212034723.2882734-1-yuanfuxie@stu.pku.edu.cn>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <20261212034723.2882734-1-yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Envelope-From: hi@tychen.cc
 
-An uncapped reader can wait for a throttled writer to return to user
-space and finish a transaction. A busy writer may have no unused
-runtime to accumulate with cpu.max.burst.
 
-Let a lock conflict bring part of the group's next refill forward.
-Require every capped level to opt in and use the smallest limit on
-the path, at most half of each quota. Skip the hint if more than one
-runqueue at a level is throttled.
 
-Trylock the bandwidth path before issuing any credit so a refill or
-policy change cannot invalidate a partial grant. Distribute runtime
-through the slack timer, without exempting a task from throttling
-or charging the reader.
+Le 12/12/2026 à 04:47, Yuanfu Xie a écrit :
+> [Vous ne recevez pas souvent de courriers de yuanfuxie@stu.pku.edu.cn. Découvrez pourquoi ceci est important à https://aka.ms/LearnAboutSenderIdentification ]
+> 
+> cpm_i2c_setup() calls request_irq() at drivers/i2c/busses/i2c-cpm.c:442
+> before cpm->i2c_reg is assigned at :486, while the handler dereferences
+> it: cpm_i2c_interrupt() loads cpm->i2c_reg at :125 and reads
+> in_8(&i2c_reg->i2cer) at :128, an access to offset 0x10.
+> 
+> The line is not left masked by request_irq().  __setup_irq() runs
+> irq_startup() at kernel/irq/manage.c:1773 unless IRQF_NO_AUTOEN is set,
+> which on the CPM1 PIC ends in cpm_unmask_irq() setting the vector's
+> mask bit back (arch/powerpc/platforms/8xx/cpm1-ic.c:26-32), and installs
+> the action at :1796 before returning.  cpm comes from kzalloc_obj(), so
+> cpm->i2c_reg is NULL throughout the window between :442 and :486.  An
+> I2C interrupt that is pending or arrives inside that window reaches
+> cpm_i2c_interrupt(), which has no NULL check on the pointer, and the
+> read at NULL + 0x10 faults in interrupt context.
+> 
+> Request the interrupt at the end of cpm_i2c_setup(), after the parameter
+> RAM setup, the register mapping and the writes that clear i2cmr and
+> i2cer.  Everything request_irq() needs is already set up at that point:
+> cpm->irq, cpm->adap and cpm->i2c_wait are ready earlier in the function.
+> As the request is now the last step, the two failure paths above it have
+> no interrupt to release and return directly, a failed request goes to
+> out_muram so the mURAM/DPRAM buffer allocated before it is released, and
+> the out_irq label is removed.
+> 
+> With the unmodified driver, the fault reads:
+> 
+>    BUG: kernel NULL pointer dereference, address: 0000000000000010
+>    #PF: supervisor read access in kernel mode
+>    Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+>    CPU: 1 UID: 0 PID: 80 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>    RIP: 0010:cpm_i2c_interrupt+0x38/0x70 [i2c_cpm_driver]
+>    RAX: 0000000000000010 RBX: ffff88800bce8000 RCX: ffffffffc001006d
+>    CR2: 0000000000000010
+>    Call Trace:
+>     <IRQ>
+>     __handle_irq_event_percpu+0x115/0x430
+>     handle_irq_event+0x59/0xc0
+>     handle_level_irq+0x120/0x250
+>     </IRQ>
+> 
+> RAX holds the NULL pointer plus 0x10, the offset of i2cer in struct
+> i2c_reg, and CR2 matches it.
+> 
+> Fixes: 61045dbe9d8d ("i2c: Add support for I2C bus on Freescale CPM1/CPM2 controllers")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-On release, recover available runtime against the matching debt.
-Recheck throttling before returning to userspace if this empties
-the local slice. Deduct the balance at refill, keeping the timer
-active if a smaller quota requires multiple refills. Removing the
-quota cancels the debt and disables advances.
+Not sure it is worth giving line numbers in the commit message, I think 
+giving the name of functions is good enough, line numbers reduce the 
+readability of the message.
 
-Expose cpu.max.lock_advance_us and report the number of grants and
-the runtime deducted at refill in cpu.stat.
+Nevertheless,
 
-This prototype and the tests were developed with coding assistants.
+Reviewed-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
 
-Signed-off-by: Tianyi Chen <hi@tychen.cc>
----
-The cpu.max.lock_advance_us knob and cpu.stat counters are experimental.
+> ---
+>   drivers/i2c/busses/i2c-cpm.c | 23 +++++++++--------------
+>   1 file changed, 9 insertions(+), 14 deletions(-)
+> 
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep.  The
+> driver was built from an unmodified v7.3 source file; on x86_64 the
+> PowerPC MMIO accessors were mapped to the generic raw helpers, and the
+> device came from a synthetic "fsl,cpm1-i2c" node with a fake IRQ
+> domain.  A kretprobe held request_irq() for 3 s and a test module
+> injected the I2C interrupt in that window: the unmodified driver
+> reported the oops above in 5 of 5 runs.  With this patch applied the
+> same test gave no report in 3 of 3 runs and the probe completed.
+> checkpatch --strict is clean, and the patch applies to master
+> b3b75d4f18c4.
+> 
+> A reproducer is available privately on request.
+> 
+> diff --git a/drivers/i2c/busses/i2c-cpm.c b/drivers/i2c/busses/i2c-cpm.c
+> index 2cb6a233d313..4ccc5dd79ef2 100644
+> --- a/drivers/i2c/busses/i2c-cpm.c
+> +++ b/drivers/i2c/busses/i2c-cpm.c
+> @@ -438,18 +438,10 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
+>          if (!cpm->irq)
+>                  return -EINVAL;
+> 
+> -       /* Install interrupt handler. */
+> -       ret = request_irq(cpm->irq, cpm_i2c_interrupt, 0, "cpm_i2c",
+> -                         &cpm->adap);
+> -       if (ret)
+> -               return ret;
+> -
+>          /* I2C parameter RAM */
+>          i2c_base = of_iomap(ofdev->dev.of_node, 1);
+> -       if (i2c_base == NULL) {
+> -               ret = -EINVAL;
+> -               goto out_irq;
+> -       }
+> +       if (!i2c_base)
+> +               return -EINVAL;
+> 
+>          if (of_device_is_compatible(ofdev->dev.of_node, "fsl,cpm1-i2c")) {
+> 
+> @@ -478,8 +470,7 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
+> 
+>          } else {
+>                  iounmap(i2c_base);
+> -               ret = -EINVAL;
+> -               goto out_irq;
+> +               return -EINVAL;
+>          }
+> 
+>          /* I2C control/status registers */
+> @@ -576,6 +567,12 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
+>          out_8(&cpm->i2c_reg->i2cmr, 0);
+>          out_8(&cpm->i2c_reg->i2cer, 0xff);
+> 
+> +       /* Install interrupt handler. */
+> +       ret = request_irq(cpm->irq, cpm_i2c_interrupt, 0, "cpm_i2c",
+> +                         &cpm->adap);
 
-I ran unmodified libgdbm 1.23 in 4-vCPU KVM guests. The patched runs
-used ext4; I didn't record the filesystem for the earlier stock runs.
-The writer does 1,000 replacements per open, closes the DB and sleeps
-5 ms. The reader targets 50 reads/s and retries open every 0.5 ms.
-I measured from the first attempt to completion, 1,000 reads per boot.
+This could probably fit on a single line.
 
-Shortening the period helped too: stock at 1000 20000 with 1000 us
-burst gave 36.27-46.44 ms p99. At 5000 100000 the writer completed
-475/459/399 batches with advances off and 502/490/387 with a 2500 us
-limit. In the separate busy-sibling test, the sibling used 489/519/361
-ms of CPU time vs 484/492/413 ms with advances on, in 15 s per run.
-
-The writer can block on I/O before releasing the lock. To check the
-other extreme, I had it spin immediately after LOCK_UN. In 12 trials
-the reader acquired the lock but saw no progress in the spin loop
-during the next 5 ms, before refill.
-
- Documentation/admin-guide/cgroup-v2.rst |  34 ++++-
- include/linux/sched.h                   |   6 +
- kernel/sched/core.c                     |  82 ++++++++++-
- kernel/sched/fair.c                     | 179 +++++++++++++++++++++++-
- kernel/sched/sched.h                    |   5 +
- 5 files changed, 297 insertions(+), 9 deletions(-)
-
-diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
-index 9e3c67b02..d9323004c 100644
---- a/Documentation/admin-guide/cgroup-v2.rst
-+++ b/Documentation/admin-guide/cgroup-v2.rst
-@@ -1151,7 +1151,7 @@ will be referred to. All time durations are in microseconds.
- 	- user_usec
- 	- system_usec
- 
--	and the following five when the controller is enabled, which account for
-+	and the following seven when the controller is enabled, which account for
- 	only the processes under the fair-class scheduler:
- 
- 	- nr_periods
-@@ -1159,8 +1159,13 @@ will be referred to. All time durations are in microseconds.
- 	- throttled_usec
- 	- nr_bursts
- 	- burst_usec
-+	- nr_lock_advances
-+	- lock_advance_usec
- 
--	Note that the above five CFS bandwidth stats are non-hierarchical;
-+	The last two count advances and the amount deducted at refill,
-+	not CPU time used by a particular task.
-+
-+	Note that the above seven CFS bandwidth stats are non-hierarchical;
- 	they only account for throttling caused by this cgroup's own bandwidth
- 	limit, not including throttling inherited from ancestor cgroups.
- 
-@@ -1237,6 +1242,31 @@ will be referred to. All time durations are in microseconds.
- 	scheduler with the ``cgroup_set_bandwidth`` callback depending on what
- 	the callback actually does.
- 
-+  cpu.max.lock_advance_us
-+	A read-write single value file on non-root cgroups with CFS
-+	bandwidth control. Zero (the default) disables new advances.
-+
-+	A positive value permits a throttled fair group to draw runtime
-+	from the next refill on a lock contention hint. It requires a finite
-+	quota and cannot exceed half that quota. Each capped level must opt
-+	in. The smallest limit on the path applies. Reducing the quota
-+	clamps the limit to half the new quota, rounded down to whole
-+	microseconds. Removing the quota clears the limit and debt.
-+	Reapplying a quota does not re-enable advances.
-+
-+	Each throttled level issues at most one advance between refills,
-+	and only when a single runqueue is throttled at that level. A
-+	hint is skipped if a bandwidth lock is busy or the path has more
-+	than eight non-root levels.
-+
-+	The controller distributes advances like other group runtime. The
-+	lock acquirer has no priority over peers.
-+	Releasing a lock can return unused runtime toward the debt.
-+	Undistributed credit is canceled at refill. While the group is
-+	capped, refills pay the balance even if advances have since been
-+	disabled or the group is idle. Borrowing can increase short-term
-+	CPU use and change the share received by other tasks in the group.
-+
-   cpu.pressure
- 	A read-write nested-keyed file.
- 
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index adde12445..279335ca6 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -2529,4 +2529,10 @@ extern void migrate_enable(void);
- 
- DEFINE_LOCK_GUARD_0(migrate, migrate_disable(), migrate_enable())
- 
-+#ifdef CONFIG_CFS_BANDWIDTH
-+DECLARE_STATIC_KEY_FALSE(sched_lock_advance);
-+u64 sched_try_lock_advance(struct task_struct *p);
-+void sched_end_lock_advance(u64 cookie);
-+#endif
-+
- #endif
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 514c4b529..07646be12 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -9602,10 +9602,18 @@ static void cpu_cgroup_css_released(struct cgroup_subsys_state *css)
- 	sched_release_group(tg);
- }
- 
-+#ifdef CONFIG_CFS_BANDWIDTH
-+DEFINE_STATIC_KEY_FALSE(sched_lock_advance);
-+#endif
-+
- static void cpu_cgroup_css_free(struct cgroup_subsys_state *css)
- {
- 	struct task_group *tg = css_tg(css);
- 
-+#ifdef CONFIG_CFS_BANDWIDTH
-+	if (tg->cfs_bandwidth.advance_limit)
-+		static_branch_dec(&sched_lock_advance);
-+#endif
- 	/*
- 	 * Relies on the RCU grace period between css_released() and this.
- 	 */
-@@ -9862,6 +9870,7 @@ static int tg_set_cfs_bandwidth(struct task_group *tg,
- {
- 	int i, ret = 0, runtime_enabled, runtime_was_enabled;
- 	struct cfs_bandwidth *cfs_b = &tg->cfs_bandwidth;
-+	bool disable_advance = false;
- 	u64 period, quota, burst;
- 
- 	period = (u64)period_us * NSEC_PER_USEC;
-@@ -9891,6 +9900,17 @@ static int tg_set_cfs_bandwidth(struct task_group *tg,
- 		cfs_b->quota = quota;
- 		cfs_b->burst = burst;
- 
-+		if (!runtime_enabled) {
-+			disable_advance = cfs_b->advance_limit != 0;
-+			WRITE_ONCE(cfs_b->advance_limit, 0);
-+			cfs_b->runtime -= min(cfs_b->runtime, cfs_b->advance_debt);
-+			cfs_b->advance_debt = 0;
-+			cfs_b->advance_cookie = 0;
-+		} else if (cfs_b->advance_limit > quota / 2) {
-+			/* Keep the configured limit in whole microseconds. */
-+			WRITE_ONCE(cfs_b->advance_limit, quota_us / 2 * NSEC_PER_USEC);
-+		}
-+
- 		__refill_cfs_bandwidth_runtime(cfs_b);
- 
- 		/*
-@@ -9916,6 +9936,8 @@ static int tg_set_cfs_bandwidth(struct task_group *tg,
- 		}
- 	}
- 
-+	if (disable_advance)
-+		static_branch_dec_cpuslocked(&sched_lock_advance);
- 	if (runtime_was_enabled && !runtime_enabled)
- 		cfs_bandwidth_usage_dec();
- 
-@@ -10235,6 +10257,46 @@ static int cpu_burst_write_u64(struct cgroup_subsys_state *css,
- }
- #endif /* CONFIG_GROUP_SCHED_BANDWIDTH */
- 
-+#ifdef CONFIG_CFS_BANDWIDTH
-+static u64 cpu_lock_advance_read_u64(struct cgroup_subsys_state *css,
-+				     struct cftype *cft)
-+{
-+	struct cfs_bandwidth *cfs_b = &css_tg(css)->cfs_bandwidth;
-+	u64 bound_us = READ_ONCE(cfs_b->advance_limit);
-+
-+	do_div(bound_us, NSEC_PER_USEC);
-+	return bound_us;
-+}
-+
-+static int cpu_lock_advance_write_u64(struct cgroup_subsys_state *css,
-+				      struct cftype *cft, u64 val_us)
-+{
-+	struct task_group *tg = css_tg(css);
-+	struct cfs_bandwidth *cfs_b = &tg->cfs_bandwidth;
-+	bool enabled;
-+
-+	if (tg == &root_task_group || val_us > max_bw_runtime_us)
-+		return -EINVAL;
-+
-+	guard(cpus_read_lock)();
-+	guard(mutex)(&cpu_max_mutex);
-+	if (val_us && (cfs_b->quota == RUNTIME_INF ||
-+		       val_us * NSEC_PER_USEC > cfs_b->quota / 2))
-+		return -EINVAL;
-+
-+	enabled = cfs_b->advance_limit != 0;
-+	if (val_us && !enabled)
-+		static_branch_inc_cpuslocked(&sched_lock_advance);
-+
-+	scoped_guard(raw_spinlock_irq, &cfs_b->lock)
-+		WRITE_ONCE(cfs_b->advance_limit, val_us * NSEC_PER_USEC);
-+
-+	if (!val_us && enabled)
-+		static_branch_dec_cpuslocked(&sched_lock_advance);
-+	return 0;
-+}
-+#endif /* CONFIG_CFS_BANDWIDTH */
-+
- #ifdef CONFIG_RT_GROUP_SCHED
- static int cpu_rt_runtime_write(struct cgroup_subsys_state *css,
- 				struct cftype *cft, s64 val)
-@@ -10395,20 +10457,26 @@ static int cpu_extra_stat_show(struct seq_file *sf,
- 	{
- 		struct task_group *tg = css_tg(css);
- 		struct cfs_bandwidth *cfs_b = &tg->cfs_bandwidth;
--		u64 throttled_usec, burst_usec;
-+		u64 throttled_usec, burst_usec, advance_usec, nr_advances;
- 
- 		throttled_usec = cfs_b->throttled_time;
- 		do_div(throttled_usec, NSEC_PER_USEC);
- 		burst_usec = cfs_b->burst_time;
- 		do_div(burst_usec, NSEC_PER_USEC);
-+		advance_usec = READ_ONCE(cfs_b->advance_total);
-+		do_div(advance_usec, NSEC_PER_USEC);
-+		nr_advances = READ_ONCE(cfs_b->nr_advances);
- 
- 		seq_printf(sf, "nr_periods %d\n"
- 			   "nr_throttled %d\n"
- 			   "throttled_usec %llu\n"
- 			   "nr_bursts %d\n"
--			   "burst_usec %llu\n",
-+			   "burst_usec %llu\n"
-+			   "nr_lock_advances %llu\n"
-+			   "lock_advance_usec %llu\n",
- 			   cfs_b->nr_periods, cfs_b->nr_throttled,
--			   throttled_usec, cfs_b->nr_burst, burst_usec);
-+			   throttled_usec, cfs_b->nr_burst, burst_usec,
-+			   nr_advances, advance_usec);
- 	}
- #endif /* CONFIG_CFS_BANDWIDTH */
- 	return 0;
-@@ -10590,6 +10658,14 @@ static struct cftype cpu_files[] = {
- 		.read_u64 = cpu_burst_read_u64,
- 		.write_u64 = cpu_burst_write_u64,
- 	},
-+#endif /* CONFIG_GROUP_SCHED_BANDWIDTH */
-+#ifdef CONFIG_CFS_BANDWIDTH
-+	{
-+		.name = "max.lock_advance_us",
-+		.flags = CFTYPE_NOT_ON_ROOT,
-+		.read_u64 = cpu_lock_advance_read_u64,
-+		.write_u64 = cpu_lock_advance_write_u64,
-+	},
- #endif /* CONFIG_CFS_BANDWIDTH */
- #ifdef CONFIG_UCLAMP_TASK_GROUP
- 	{
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 8a55571b9..205596816 100644
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -6793,6 +6793,14 @@ void __refill_cfs_bandwidth_runtime(struct cfs_bandwidth *cfs_b)
- 	if (unlikely(cfs_b->quota == RUNTIME_INF))
- 		return;
- 
-+	/* A refill can beat the slack timer. Cancel undistributed credit. */
-+	if (cfs_b->advance_debt) {
-+		u64 unused = min(cfs_b->advance_debt, cfs_b->runtime);
-+
-+		cfs_b->runtime -= unused;
-+		cfs_b->advance_debt -= unused;
-+	}
-+
- 	cfs_b->runtime += cfs_b->quota;
- 	runtime = cfs_b->runtime_snap - cfs_b->runtime;
- 	if (runtime > 0) {
-@@ -6800,6 +6808,16 @@ void __refill_cfs_bandwidth_runtime(struct cfs_bandwidth *cfs_b)
- 		cfs_b->nr_burst++;
- 	}
- 
-+	/* Repay issued runtime, even if further advances were disabled. */
-+	if (cfs_b->advance_cookie) {
-+		u64 paid = min(cfs_b->advance_debt, cfs_b->quota);
-+
-+		cfs_b->runtime -= paid;
-+		cfs_b->advance_debt -= paid;
-+		cfs_b->advance_total += paid;
-+		if (!cfs_b->advance_debt)
-+			cfs_b->advance_cookie = 0;
-+	}
- 	cfs_b->runtime = min(cfs_b->runtime, cfs_b->quota + cfs_b->burst);
- 	cfs_b->runtime_snap = cfs_b->runtime;
- }
-@@ -7337,6 +7355,151 @@ static void unthrottle_cfs_rq_async(struct cfs_rq *cfs_rq)
- 	__unthrottle_cfs_rq_async(cfs_rq);
- }
- 
-+/*
-+ * Keep the path stable under rq->lock and hold all bandwidth locks
-+ * through the grant. A hint is optional: skip busy or deep paths rather
-+ * than waiting for another bandwidth lock with one already held.
-+ */
-+static u64 cfs_advance_path(struct task_struct *p)
-+{
-+	static atomic64_t sequence = ATOMIC64_INIT(0);
-+	struct cfs_rq *path[8];
-+	struct sched_entity *se = &p->se;
-+	u64 amount = U64_MAX, deficit = 0, cookie = 0;
-+	unsigned int nr = 0, i;
-+	bool throttled = false;
-+
-+	for_each_sched_entity(se) {
-+		struct cfs_rq *q = cfs_rq_of(se);
-+		struct cfs_bandwidth *b = tg_cfs_bandwidth(q->tg);
-+
-+		if (is_root_task_group(q->tg))
-+			break;
-+		if (nr == ARRAY_SIZE(path) || !raw_spin_trylock(&b->lock))
-+			goto unlock;
-+		path[nr++] = q;
-+
-+		if (b->quota == RUNTIME_INF) {
-+			if (q->throttled)
-+				goto unlock;
-+			continue;
-+		}
-+		if (!b->advance_limit)
-+			goto unlock;
-+		amount = min3(amount, b->advance_limit, b->quota / 2);
-+		if (!q->throttled)
-+			continue;
-+
-+		/* Do not choose between CPUs competing for the same refill. */
-+		if (!list_is_singular(&b->throttled_cfs_rq) || q->h_curr ||
-+		    b->advance_cookie || b->runtime || q->runtime_remaining > 0 ||
-+		    !list_empty(&q->throttled_csd_list))
-+			goto unlock;
-+
-+		deficit = max_t(u64, deficit, -q->runtime_remaining);
-+		throttled = true;
-+	}
-+
-+	if (!throttled || amount <= deficit)
-+		goto unlock;
-+
-+	cookie = atomic64_inc_return(&sequence);
-+	for (i = 0; i < nr; i++) {
-+		struct cfs_rq *q = path[i];
-+		struct cfs_bandwidth *b = tg_cfs_bandwidth(q->tg);
-+
-+		if (!q->throttled)
-+			continue;
-+
-+		b->advance_debt = amount;
-+		b->advance_cookie = cookie;
-+		b->nr_advances++;
-+		/* Reuse normal distribution rather than picking a CPU. */
-+		b->runtime += amount;
-+		b->slack_started = true;
-+		hrtimer_start(&b->slack_timer, 0, HRTIMER_MODE_REL);
-+	}
-+unlock:
-+	while (nr) {
-+		struct cfs_rq *q = path[--nr];
-+
-+		raw_spin_unlock(&tg_cfs_bandwidth(q->tg)->lock);
-+	}
-+	return cookie;
-+}
-+
-+u64 sched_try_lock_advance(struct task_struct *p)
-+{
-+	struct task_group *tg;
-+
-+	if (same_thread_group(current, p))
-+		return 0;
-+
-+	guard(rcu)();
-+	tg = READ_ONCE(current->sched_task_group);
-+	if (READ_ONCE(tg->cfs_bandwidth.hierarchical_quota) != RUNTIME_INF)
-+		return 0;
-+
-+	scoped_guard(task_rq_lock, p) {
-+		if (p->sched_class != &fair_sched_class || !p->throttled ||
-+		    list_empty(&p->throttle_node) || (p->flags & PF_EXITING))
-+			return 0;
-+
-+		return cfs_advance_path(p);
-+	}
-+	return 0;
-+}
-+
-+/*
-+ * Only recover runtime available to the releasing task and its groups.
-+ * A different task may close the file, or the acquirer may have moved.
-+ * Any unrecovered balance is still charged to the original group.
-+ */
-+void sched_end_lock_advance(u64 cookie)
-+{
-+	struct sched_entity *se = &current->se;
-+	struct rq_flags rf;
-+	struct rq *rq;
-+
-+	rq = task_rq_lock(current, &rf);
-+	if (current->sched_class != &fair_sched_class ||
-+	    !task_current_donor(rq, current))
-+		goto out;
-+
-+	update_rq_clock(rq);
-+	update_curr_fair(rq);
-+	for_each_sched_entity(se) {
-+		struct cfs_rq *q = cfs_rq_of(se);
-+		struct cfs_bandwidth *b = tg_cfs_bandwidth(q->tg);
-+		bool exhausted = false;
-+		u64 refund;
-+
-+		if (is_root_task_group(q->tg))
-+			continue;
-+		scoped_guard(raw_spinlock, &b->lock) {
-+			if (b->advance_cookie != cookie)
-+				break;
-+
-+			refund = min(b->runtime, b->advance_debt);
-+			b->runtime -= refund;
-+			b->advance_debt -= refund;
-+			if (q->runtime_remaining > 0) {
-+				refund = min_t(u64, q->runtime_remaining,
-+					       b->advance_debt);
-+				q->runtime_remaining -= refund;
-+				b->advance_debt -= refund;
-+				exhausted = !q->runtime_remaining;
-+			}
-+		}
-+
-+		/* Throttling may take b->lock again to refill the local slice. */
-+		if (exhausted)
-+			account_cfs_rq_runtime(q, 0);
-+	}
-+out:
-+	task_rq_unlock(rq, current, &rf);
-+}
-+
- static bool distribute_cfs_runtime(struct cfs_bandwidth *cfs_b)
- {
- 	bool throttled = false, unthrottle_local = false;
-@@ -7442,10 +7605,10 @@ static int do_sched_cfs_period_timer(struct cfs_bandwidth *cfs_b, int overrun, u
- 	__refill_cfs_bandwidth_runtime(cfs_b);
- 
- 	/*
--	 * idle depends on !throttled (for the case of a large deficit), and if
--	 * we're going inactive then everything else can be deferred
-+	 * Stay active for throttled queues and outstanding debt. A quota
-+	 * reduction may spread repayment across several idle refills.
- 	 */
--	if (cfs_b->idle && !throttled)
-+	if (cfs_b->idle && !throttled && !cfs_b->advance_debt)
- 		goto out_deactivate;
- 
- 	if (!throttled) {
-@@ -7577,7 +7740,10 @@ static void do_sched_cfs_slack_timer(struct cfs_bandwidth *cfs_b)
- 
- 		cfs_b->slack_started = false;
- 
--		if (runtime_refresh_within(cfs_b, min_bandwidth_expiration))
-+		/* An advance may be smaller than a bandwidth slice. */
-+		if (cfs_b->advance_debt)
-+			slice = 0;
-+		else if (runtime_refresh_within(cfs_b, min_bandwidth_expiration))
- 			return;
- 
- 		if (cfs_b->quota != RUNTIME_INF && cfs_b->runtime > slice)
-@@ -7713,6 +7879,11 @@ void init_cfs_bandwidth(struct cfs_bandwidth *cfs_b, struct cfs_bandwidth *paren
- 	cfs_b->quota = RUNTIME_INF;
- 	cfs_b->period = us_to_ktime(default_bw_period_us());
- 	cfs_b->burst = 0;
-+	cfs_b->advance_limit = 0;
-+	cfs_b->advance_debt = 0;
-+	cfs_b->advance_total = 0;
-+	cfs_b->nr_advances = 0;
-+	cfs_b->advance_cookie = 0;
- 	cfs_b->hierarchical_quota = parent ? parent->hierarchical_quota : RUNTIME_INF;
- 
- 	INIT_LIST_HEAD(&cfs_b->throttled_cfs_rq);
-diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index 804c70317..9706c6659 100644
---- a/kernel/sched/sched.h
-+++ b/kernel/sched/sched.h
-@@ -471,6 +471,11 @@ struct cfs_bandwidth {
- 	int			nr_burst;
- 	u64			throttled_time;
- 	u64			burst_time;
-+	u64			advance_limit;
-+	u64			advance_debt;
-+	u64			advance_total;
-+	u64			nr_advances;
-+	u64			advance_cookie;
- #endif /* CONFIG_CFS_BANDWIDTH */
- };
- 
--- 
-2.56.1
+> +       if (ret)
+> +               goto out_muram;
+> +
+>          return 0;
+> 
+>   out_muram:
+> @@ -595,8 +592,6 @@ out_ram:
+>                  iounmap(cpm->i2c_ram);
+>          if (cpm->version == 2)
+>                  cpm_muram_free(cpm->i2c_addr);
+> -out_irq:
+> -       free_irq(cpm->irq, &cpm->adap);
+>          return ret;
+>   }
+> 
+> --
+> 2.43.0
+> 
+> 
 
