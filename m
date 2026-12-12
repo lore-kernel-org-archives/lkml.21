@@ -1,78 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.165
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797061436;
-	b=4Dt5cF6TlO8TBOR379BEfjEwO1khvdinx5KNK0Rnka+XxnqjJapkW5CPwV+AF9LpVd3H
-	 xfHDlO5NwsL8pNWnZcnIIiTXuNYaZy0uKwlNVeeuP9BJMkM0IPPUFBHT3WrEP14h3+ptT
-	 9ZPw7oxw64yyjG9gExlg6JT2TVWOeGoyTLO73xmWtztj3BgfBLHcyumqiieuSGokEXM6a
-	 UoWUqmphFgcgZ2RygaySGmi01/ftCNPVZjsQuEJmQ0DuDsvqP+uwMJw7e6yqgHWPoSMZA
-	 kq2zEFuIb6hw4ICbus7SpEMrtHiK94872zYjuL+83M82z/LXY6mezE2Jp6wYh/2MDNQ==
+	t=1797061507;
+	b=1SzHCHkWUPHxtLCDaRvNME/o/tTzF8/1E34pmzWH7CWxXjOafCRORjynNvyNaSxIo0oB
+	 KsC5kfqYEr25q9oah9ffcit+iReXTAYBiWLaYh3bF5aJc8HOSWd3bXBgDoxjV5yWaeHaI
+	 7QUXHc6jpM3bLt60LXE0rRJ59EEcmTXCBw3y2hm1FgUTkwDSIkMnaH7RMo+F+H971wes1
+	 OjfeVcKJrr6c/shBcmHzbSIEAwZSJ/ejrCO38XJwLhzabI6bYu/erYOlpQbvkRW1F6Egl
+	 /z2HaDzJUdb6IE1Cq6inegCUO+k+oDjGS1/sU6/lXswU7ffOVpZzj3m3XH9smtKX7Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797061436;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Assisted-by:
-	 Content-Transfer-Encoding:X-Envelope-From;
-	bh=+X94KkuKkFQy5ebYnoV35DNwYfOb1UtFWwQ6utvOS7o=;
-	b=KO6n7G4xxV840SONWYe9cELgnkDJwszcsbqG+65hRoUm0GPDrdLInL198p2tIHptBwqr
-	 c3fM27lf/IxSFwsIzG0NvMK1myX/Qk69MZCmtAZ4nP0gESAnbSuOGK8gZRmNfx1WMQ+Et
-	 iC9KmIYy1SaNtIrN54omuUvsE/s/KTRav5o9qm/yVPddGlVY+GMWai5oUnfijYZLfi8gU
-	 g4wX6WsG79IfvdhOEJPrjBECnilvOy8J/p/2HNYOHTmUiGC4Zpt+majuZc1C2OAzyfN0+
-	 mA8lSDD2PMlbS10XWiS239UxUrU/qacjUNY7ZWw/v7yGzuNXRSVg2fsAMk5Nqhy2taA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797061507;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=o1pBef3FCWntjqnhzbqF5rZlmpjtE6NKSvLxiGxTtf8=;
+	b=a9sXeI3ikqImfzAMBrhKrciI0XfRZtOfr2oDp34Cu6v7Neji386zMN0kfPYF3T7MKJZA
+	 fYwVgjeUsYN9A1vDIhs6u8lWUMklN3FsNVUzqSK4Pdk3Scn9aGFeBe/AAkhB86fhPw/u/
+	 LWB9KaIH4wq886vO3cYGnJWlAfTMbb0fV/zFidD93F5QUOeSELNoeM0ip2V2Kc4SNo7Nm
+	 7iS48/EBBtwoEoKBO14i2gQYhl/KgZKiH5jhpkODuw2JdBF5SOtbyK4uXBjedpU4ICo2s
+	 pBhPS7ug4aLOer4W8lhlNuFXVjyPUaDNGqzAjK0+dMU6b721RTE+XD92YfpVQialaUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tychen.cc;
-	spf=pass smtp.mailfrom=tychen.cc;
-	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=GGi7ukI1;
-	arc=none smtp.remote-ip=198.54.127.165
-Received: from out-2z4y-a165.jellyfish.systems (out-2z4y-a165.jellyfish.systems [198.54.127.165])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZM3w+p/F";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C208D606A338
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 07:43:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C208D606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 160B7606A32D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 07:45:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=GGi7ukI1
-Received: from fedora (unknown [151.145.76.168])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jmdjG6cn7z8sWS;
-	Sat, 12 Dec 2026 07:43:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
-	s=spacemail; t=1797061415;
-	bh=+X94KkuKkFQy5ebYnoV35DNwYfOb1UtFWwQ6utvOS7o=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=GGi7ukI1HOf5xz+atDf5Z9p5CDdqIK2gRx8khL2KG8AKzJfYHc8lr/AkcmqPb/0Xq
-	 0UBX0yfAdAUfmBqHMahPSD+0sWsrz9P+Z2tedCU+BqDDyjC+gULdvC7jZjTMi//7CO
-	 t6oYmkXzC3QdMFXE+Q9k7Ge6ARDtw7DNyj0YJvf+QXiMsn18RMehySRJAV0+kcySZ0
-	 LYDzEi98Jpkx5nwcbQOfxWBDdQX6XBWgZYRQ5sNI0YtnlKFEbkivVaUOAWx3Q7lv6K
-	 bp78pvlRIvdFWGxOeUMySsCIbX5wAhkw+Ylmfch948pn62fxH3fQxT7Cg68G2xtEj3
-	 IUsQWQDfIFtDA==
-From: Tianyi Chen <hi@tychen.cc>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Tejun Heo <tj@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>
-Cc: Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Ben Segall <bsegall@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Koutny <mkoutny@suse.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Chuck Lever <cel@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	cgroups@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: [RFC PATCH 2/2] filelock: Hint at a throttled flock acquirer on LOCK_NB conflicts
-Date: Sat, 12 Dec 2026 16:43:08 +0900
-Message-ID: <20261212074308.558818-3-hi@tychen.cc>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261212074308.558818-1-hi@tychen.cc>
-References: <20261212074308.558818-1-hi@tychen.cc>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZM3w+p/F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 608941F01562;
+	Sat, 12 Dec 2026 07:45:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797061506;
+	bh=o1pBef3FCWntjqnhzbqF5rZlmpjtE6NKSvLxiGxTtf8=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=ZM3w+p/FD03kBDGrAOOTSC6OIQnejTyEXcv6Wuu8BH8Ds5anZWr0EYrTCtBm42tf9
+	 ObVfMoyCz8S48YhZYt95KOvjGHFzA5m2kj5aBjZVRnZly4cw40p+KUCeTa18W/G90+
+	 3imAk0SWLAxn6uzcJK0Y79qFb+PxMfU9jwZPko7BVhlE8qFE2YgLVCpdMfEPJp2ZMP
+	 PDPYxYn3HD1laVxksrEWDq16BubDRNm+zpJsAKUoxH4NpaLhpPNG3Q3IqYns5ZzhvJ
+	 9YuB5eLd7wjNsjgASFOpTy+nS36s35dNz9r++MsEYxHDipQv0qeQ42oORKv1Lc1gYz
+	 0fJlw5u9nWhoA==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 81C70198003A;
+	Sat, 12 Dec 2026 02:45:04 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Sat, 12 Dec 2026 02:45:04 -0500
+X-ME-Sender: <xms:f_sca9MTt978fcrchtQkmZrk577VIQR_zZO9n5puGZJMHyBPrtPy3A>
+    <xme:f_sca6zW1WtF8Fu0Y4weoeBdLv2vFD-DQUq3KIIY4DePX9ATqmgtUEG98SCgqkdjR
+    0GzFp2Jh2BlLyVxczB8h9KQNmktuKUOu4TWh9SjkmG92P9zycK9VKhw>
+X-ME-Proxy-Cause: dmFkZTEw4rHVH/OxQzKk03u9coK6lBldIpBKjtf5+OJ3mpOuXUv9XJcN+ZgEthdJ4ZwG8R
+    ExG2lTy58DNhl2q5xjVgmUenU+wbvy3CJChZjBxuPPOXSXRqO6IXnt6vHfF4tgBXJASOf0
+    kET8bDzoTr3vOcabHv1LaCNhbDbB8tVKlTwO9hCB5XYIRZzK1P8BtPeDBpNwAt6Yn2X1U0
+    dRair43SXuqT4fayru55szqMDjs1NG8xo+qf9JPqzcuROql9sptn7SqAC51TKt3p0SuvaX
+    5kaYYepQBhRsltK3D1THCGFS1uahc2StRyunl6I1wAm0g/yYjDaiLsOv9htY4Jv18/FkHk
+    7xuJfqixq2Wk2QdVVrhJm4KQ6++SPfTGkXHh4TSMxZTPGACpOFbMHoQEQRaJ+v1jo5ay2q
+    PxawS31XpW2JN9+lw3ZsjPmF45k4XYBnSmWxc8N5SgfmkXsielaC3g5ISSUezO9PjmempY
+    mByzhHSw+G2lvLCRuF72tPtzLgpGkoQEZWXRbnSDWYie96q1AG70Su4tOXsi2Ly8tmxZL5
+    EcreS3RxrmL4KPrlraxcerbb+4QDAy6FCYA3aT9KzIA3GErDNT1/Wa6KT93jEeSFr+rYEa
+    LNa93L2DOa+vAQnJUEgJ2yF7dTZXYTGy9GKGg6Hv4upFeI5UEAuIsnYxr1Fw
+X-ME-Proxy: <xmx:gPsca0ZlpZeOERhgNVM-ZmOGCwGFerV7mxmLR1tFn1sM70mg2r5tPw>
+    <xmx:gPsca2x5-UjlJUR25rvzZTFLT1yQRJivx3OnL1ZVDvwq9feTcRLfdA>
+    <xmx:gPsca0i_rcu3aC4TswCU-_HCH2n5QtxzlEa6-lfkamGRXA5pHocIpA>
+    <xmx:gPsca6n9eIT7srn4p4NXuv181ZpqA2xlGV7kDKJ2oTMXg9LjvbLZ2g>
+    <xmx:gPscayhF5Q8lCX9BfaQDIcceu2pY21Rv8Fvg7qrNz89roCEub9ka1pEE>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id E0649F80093; Sat, 12 Dec 2026 02:45:02 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,165 +77,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Assisted-by: LLM
-Content-Transfer-Encoding: 8bit
-X-Envelope-From: hi@tychen.cc
+X-ThreadId: ATdDR1VaeI7g
+Date: Sat, 12 Dec 2026 08:44:42 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>,
+ "Andi Shyti" <andi.shyti@kernel.org>, linux-i2c@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Message-Id: <39ccab36-d348-4a34-ac03-9c502ee77fa1@app.fastmail.com>
+In-Reply-To: <20261212034750.2883173-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261212034750.2883173-1-yuanfuxie@stu.pku.edu.cn>
+Subject: Re: [PATCH] i2c: synquacer: initialize completion before requesting IRQ
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-A failed LOCK_NB request never queues behind the conflicting lock.
-Use the conflict itself to request an advance for the group of the
-thread that acquired an exclusive flock.
 
-Record a pid reference and the original fd for generic flock(2)
-acquisitions while the feature is in use. Check that the fd still
-refers to the locked file. This rules out a parent that closed its
-copy after fork, but not a shared description whose eventual unlock
-will come from another thread.
+On Sat, 12 Dec 2026, at 04:47, Yuanfu Xie wrote:
+> synquacer_i2c_probe() registers synquacer_i2c_isr() with devm_request_irq()
+> at drivers/i2c/busses/i2c-synquacer.c:576 and initializes
+> i2c->completion only at :589. i2c comes from a zero-initializing devm
+> allocation at :542, so completion.wait.task_list is {NULL, NULL} while the
+> handler is already reachable.
+>
+> synquacer_i2c_hw_init() is called at :596 and writes BCR at :245, after
+> both. An interrupt delivered in that window makes synquacer_i2c_isr()
+> (:357) read a BCR with MSS clear and take the arbitration-lost branch at
+> :374 into synquacer_i2c_stop() (:177), which calls
+> complete(&i2c->completion) at :195. swake_up_locked() treats the zeroed
+> list as non-empty, derives a list entry from NULL and passes it to
+> try_to_wake_up(), which faults:
+>
+>   BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
+>   Read of size 8 at addr fffffffffffffff8 by task repro/79
+>   Call Trace:
+>    <TASK>
+>    complete+0x5f/0xe0
+>    synquacer_i2c_isr+0x129/0x5c0 [i2c_synquacer]
+>    __handle_irq_event_percpu+0x115/0x430
+>    handle_irq_event+0x59/0xc0
+>    </TASK>
+>
+> Initialize i2c->state, i2c->dev and i2c->completion before the handler is
+> registered. All three are plain assignments and initialization that do not
+> depend on anything done after devm_request_irq(). No failure path changes:
+> none of the three needs to be undone when a later step fails.
+>
+> Fixes: 0d676a6c439028b046610f7593f4ddb62680f1fb ("i2c: add support for 
+> Socionext SynQuacer I2C controller")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+> Tested on a v7.3 KASAN + lockdep test kernel (c03c1a14507d), driver 
+> built
+> out of tree as a module and bound to a stub platform device whose 
+> virtual
+> IRQ line is driven every 20 ms, with a kretprobe holding the return of
+> devm_request_threaded_irq(), the call devm_request_irq() expands to, for
+> 1000 ms.
 
-Make the decision under flc_lock and allow one successful hint per
-acquisition. Return unused runtime on disposal of the lock, not when
-the acquirer sleeps: it may block on I/O before unlocking.
-
-This prototype and the tests were developed with coding assistants.
-
-Signed-off-by: Tianyi Chen <hi@tychen.cc>
----
-After fork, the parent closed its fd and the child kept the lock.
-The parent's group got no advances in three runs. In a separate test
-a writer held the lock for 15 seconds without releasing it. Its group
-got one advance per run despite over 26,000 retries each time.
-
-The hook takes the task and runqueue locks in turn under flc_lock.
-That keeps the decision ordered against unlock, but adds work under
-the inode lock. A 30 s lockdep run with concurrent quota changes
-reported no warnings.
-
- fs/locks.c               | 69 ++++++++++++++++++++++++++++++++++++++--
- include/linux/filelock.h |  7 ++++
- 2 files changed, 74 insertions(+), 2 deletions(-)
-
-diff --git a/fs/locks.c b/fs/locks.c
-index 6e4ff7fce..9010d06d9 100644
---- a/fs/locks.c
-+++ b/fs/locks.c
-@@ -63,6 +63,7 @@
- #include <linux/hashtable.h>
- #include <linux/percpu.h>
- #include <linux/sysctl.h>
-+#include <linux/sched/task.h>
- 
- #define CREATE_TRACE_POINTS
- #include <trace/events/filelock.h>
-@@ -1123,6 +1124,67 @@ static bool posix_locks_deadlock(struct file_lock *caller_fl,
- 	return false;
- }
- 
-+#ifdef CONFIG_CFS_BANDWIDTH
-+static void flock_copy_hint(struct file_lock *dst, struct file_lock *src)
-+{
-+	dst->fl_u.flock = src->fl_u.flock;
-+	get_pid(dst->fl_u.flock.pid);
-+}
-+
-+static void flock_drop_hint(struct file_lock *fl)
-+{
-+	if (fl->fl_u.flock.cookie)
-+		sched_end_lock_advance(fl->fl_u.flock.cookie);
-+	put_pid(fl->fl_u.flock.pid);
-+}
-+
-+static const struct file_lock_operations flock_hint_ops = {
-+	.fl_copy_lock = flock_copy_hint,
-+	.fl_release_private = flock_drop_hint,
-+};
-+
-+static void flock_set_hint(struct file_lock *fl, unsigned int fd)
-+{
-+	if (!static_branch_unlikely(&sched_lock_advance) ||
-+	    fl->c.flc_type != F_WRLCK)
-+		return;
-+
-+	fl->fl_ops = &flock_hint_ops;
-+	fl->fl_u.flock.pid = get_pid(task_pid(current));
-+	fl->fl_u.flock.fd = fd;
-+}
-+
-+/*
-+ * Serialize the decision with lock removal. The acquiring thread is
-+ * only a hint: the file description may have been shared or passed on.
-+ * Skip it if the original descriptor no longer refers to this file.
-+ */
-+static void flock_try_advance(struct file_lock *fl, unsigned int flags)
-+{
-+	struct task_struct *p;
-+	struct file *file;
-+
-+	if (!static_branch_unlikely(&sched_lock_advance) ||
-+	    (flags & (FL_ACCESS | FL_SLEEP)) || fl->fl_ops != &flock_hint_ops ||
-+	    fl->fl_u.flock.cookie)
-+		return;
-+
-+	guard(rcu)();
-+	p = pid_task(fl->fl_u.flock.pid, PIDTYPE_PID);
-+	if (!p)
-+		return;
-+
-+	task_lock(p);
-+	file = p->files ? files_lookup_fd_raw(p->files, fl->fl_u.flock.fd) : NULL;
-+	task_unlock(p);
-+	if (file == fl->c.flc_file)
-+		fl->fl_u.flock.cookie = sched_try_lock_advance(p);
-+}
-+#else
-+static inline void flock_set_hint(struct file_lock *fl, unsigned int fd) { }
-+static inline void flock_try_advance(struct file_lock *fl, unsigned int flags) { }
-+#endif
-+
- /* Try to create a FLOCK lock on filp. We always insert new FLOCK locks
-  * after any leases, but before any posix locks.
-  *
-@@ -1177,6 +1239,7 @@ static int flock_lock_inode(struct inode *inode, struct file_lock *request)
- 	list_for_each_entry(fl, &ctx->flc_flock, c.flc_list) {
- 		if (!flock_locks_conflict(&request->c, &fl->c))
- 			continue;
-+		flock_try_advance(fl, request->c.flc_flags);
- 		error = -EAGAIN;
- 		if (!(request->c.flc_flags & FL_SLEEP))
- 			goto out;
-@@ -2316,12 +2379,14 @@ SYSCALL_DEFINE2(flock, unsigned int, fd, unsigned int, cmd)
- 	if (can_sleep)
- 		fl.c.flc_flags |= FL_SLEEP;
- 
--	if (fd_file(f)->f_op->flock)
-+	if (fd_file(f)->f_op->flock) {
- 		error = fd_file(f)->f_op->flock(fd_file(f),
- 					    (can_sleep) ? F_SETLKW : F_SETLK,
- 					    &fl);
--	else
-+	} else {
-+		flock_set_hint(&fl, fd);
- 		error = locks_lock_file_wait(fd_file(f), &fl);
-+	}
- 
- 	locks_release_private(&fl);
- 	return error;
-diff --git a/include/linux/filelock.h b/include/linux/filelock.h
-index e909db319..472b4b5ab 100644
---- a/include/linux/filelock.h
-+++ b/include/linux/filelock.h
-@@ -131,6 +131,13 @@ struct file_lock {
- 	const struct file_lock_operations *fl_ops;	/* Callbacks for filesystems */
- 	const struct lock_manager_operations *fl_lmops;	/* Callbacks for lockmanagers */
- 	union {
-+#ifdef CONFIG_CFS_BANDWIDTH
-+		struct {
-+			struct pid *pid;
-+			unsigned int fd;
-+			u64 cookie;
-+		} flock;
-+#endif
- 		struct nfs_lock_info	nfs_fl;
- 		struct nfs4_lock_info	nfs4_fl;
- 		struct {
--- 
-2.56.1
+So you are use a fake device to inject spurious interrupts into the driver
+before it has actually enabled the hardware? 
 
