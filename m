@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.181
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797068529;
-	b=uaFtSBSWXIMoJL6SXTmbM0ti5s9XS8v8QDMcsaby37AJ1PQcgfrj2K8a1ofFkeMolecw
-	 3C1/JrSScHXv4KvhgxVur5FqZXjb6vtHTKIdkjwEROWualHoOhqioU6HKV3m+VknPlar3
-	 Ce+5MCShNKbVnXjUuI/3iDR+oEya2nZwxQY/HJQLyl3jNZuIvqA/g1HVapYCzMxuUF/u+
-	 2nEqcnfF0FsgyjRijv6SYqCh29gnwn71kdiseRNxyN2qX1gNEJClcqa3cqoLyl+APQD7Y
-	 ENbTNfj6qxxm0vxtTynIYNpYPcrM8KPkLJw+qni+ccvEQ0yUJunwID02lw6rCQfzjbA==
+	t=1797068837;
+	b=bUNG53xyl9GPLKObJnbF5BG9xRFVUgFrXWAnhKZMIyYKkD2xc4XvGpOGAjH40kObeCKQ
+	 WVe5jcYVwsrCe/AulPczauMScyK6gbeM3+4tBO9Rr7m65VJ+1qKqw78yPzXoS/jB3dhbW
+	 /I0IkXpWJb9SeEQjcrCEO5yS1AdgIr9y8jBPNeTRYoss2R2wKT+YX6bAI5Z768UJAWYV2
+	 i8m1z8GKvat32ScA/u2f5D0fg9lc2+068KcoHMJzFgr0ttCh6tXXiAhM6yc1Z5tuPDbWi
+	 +8yphU3rBZAcLm/yRdyx/GQOEKP1GW947QiGVZCBI8NKXsmSwHxd/4LETuL+U9Cj3mA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797068529;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=evB125NjadiQzM4CAG8OIp+bj9YaVpGQ6gxzPI0rNiI=;
-	b=2891tQyX6eAly9wz2PkZb+HdnM2DB88i6QK6dedGsqjKff69bNow+YTNZuOrvq3YgwbA
-	 WB/XnE0y5gD12y4rXQCXVuk3y0ioBgeK0enPVNv/E8ae1xbRfsgfLZLTJbZZPPMnN15q4
-	 0Lst5aRY8dpcWkhF8n4G77uP9lsnPZQVs1zaLMwirZD890SZGWU0xtqIdX6zvRi812hcV
-	 PVeZH00J9fwWbqHVaSGUhrxS0PMfkaXtIsBM7o3/q6QHFQwu1XTlIWiDmymqPdRUSf9IQ
-	 6qFzkXwv1wVUjqqi/N/wGUdTz0a5xmYK3FmMB5pjCMk39hqHNFWDj/yPGXUUHSBIOjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797068837;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ZJCLVqrb20DxxiUDXsiqRiRPsWH1jcF58J55L4V3HOw=;
+	b=zqcxskXa6KMgGRN6maKzES88bB5NR5wfU9Zn6PO+nLXLpXUfltRYCyADdMBSvzzCDJd3
+	 x7g1MolTuxD9qftTUdfwltZsCJ3dzdxiYcXFZSDDzzPB0XEuV8KK7uYcZnt9mgpEqX2Cx
+	 omCy1xV95JkZjZstysbw8MevOaRoNZspTrNWpQSKS+3BbmSl8JADNVlZm2f7rh3GnK3f+
+	 n7CHVsNBgU4c0I9Otg7h3HgUGfDAamdNWmicPQtc17alJZ/Y/OVDJlPPeopxwedGPjBLK
+	 JOOdsrARaegh6mLJQc+MXs5jLTWBJ40AMc+ocU0OV2NOf/FIdEpc/bZaagbfG/o0PnQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QuX0kcQe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B73606A31A;
-	Sat, 12 Dec 2026 09:42:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QuX0kcQe
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797068528;
-	b=JuTDl15J7wXHgB2OovPTfCrsknoSVvBoI1u+MwuVmUo5cS1sB78hwKUkCFPaiiPZyZbX
-	 ixiTG/6gF46GhHDuIZZYdEvagycEpOSt5yInVyJ1vndJFcH9UCyDgGYEzbEoJoI7gflb+
-	 4GQISnXNdgZwbY6NB6mEY4fg03wwt2XkOARbE3xpw/w6DxbAXAQcpYz8SjI7YUAoytw0V
-	 EK2wX0S2/jMv/OtZTtMnlHrqB6wDt2CEle41R6fUoJ8aSuo+xvyfFUrbUURxcUp0Ozw3I
-	 +D4iL6qSz2cdeI7C5Vw/eSARHlRIE3r6HM5CEzft2tm6nBnOsTNApPCKzwxNpMrhVEg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797068528;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=evB125NjadiQzM4CAG8OIp+bj9YaVpGQ6gxzPI0rNiI=;
-	b=VRYH0TuRGeiJ/g4mv1+XMgupQsZIDX8lvqePpWKbXBEs1PEYHAxVLEjZGSYH8HFOnZqU
-	 K4V41L97tvbvnv9vQE/nZJfszocPJDiuGpTRsYlyoNrnmMDmogj9JgRLa7oQz0G0Z9KDA
-	 1hDCLd9CGik+l18oPLSyYHXbTkvDeK5/TcTMB3TlFqiip10uUiOxIguWemcL1awaoMmPD
-	 oK1lK6ODCDdYvToPoL2b8npeM+OwmKn3ZAmaHD8PvqsQR/EFdFuL361aoojRIGpk+qj46
-	 RjIjLxTdFfTWrzvsvGZ9xJVj9OcV8LDMyPMwV+3fgd7b0jSVRvLiNzOKfLQcu7eSISw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=dionne-riel.com;
+	spf=pass smtp.mailfrom=dionne-riel.com;
+	dkim=pass header.d=dionne-riel-com.20260707.gappssmtp.com header.i=@dionne-riel-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hc3Shxf0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.181
+Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E86381F00936;
-	Sat, 12 Dec 2026 09:42:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797068528;
-	bh=evB125NjadiQzM4CAG8OIp+bj9YaVpGQ6gxzPI0rNiI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=QuX0kcQeZ2Z22VjsCpF8kzuUKC3zS5ZZK2j33MxUekumXd+8/eVt0bgDX9X31X44k
-	 CL2joqJyF3kqjeaebN3dxfD2N+wUf3R4epCdtmz6RPEU+0xWHPi5VSpMkIdyR74opE
-	 g0af7OElfLYCEN0CzqPBIUvrUKQkNxs0jvFEIerkm51XoxxZZCWiFcaUbUn4WRDQaO
-	 9dpIpmFxnCV6FZ9aqNnEabF2kdYKiTi3KFM29utOMxvV63BYTzpSZLUReyY9WEki1X
-	 03nwie/dR1hyu1VBO1hIjsujI+aSXmKYtyr5ASiweI+nWgNMx4SyM5af8cNec4wLmd
-	 TFd1C4UBrp72A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 48AF852D6F;
-	Sat, 12 Dec 2026 09:42:07 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Sat, 12 Dec 2026 10:42:01 +0100
-Subject: [PATCH] libceph: fail a sparse read whose receive buffer is too
- small
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BAF8606A327
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:47:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BAF8606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dionne-riel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dionne-riel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=dionne-riel-com.20260707.gappssmtp.com header.i=@dionne-riel-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hc3Shxf0
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3b03815c0f9so15513151fa.2
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 01:47:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797068834; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gi0qbcvhFaPe0O+sTwfkON45g6C4hPThR/kQ2TmHhC52ZAfKQCS16aMfm/wuXp948E
+         Yz7sHEDyl8AaIhOdp1nHLXqwf/upeGSAV+LHvwfwT+FnSCcn6ZKRowHD5tRt+WuRV2cK
+         7n8ZLsoUlXTg64qup5s5m0CYRxDy6B+mlchBz+Xm5DHFIaswyRZVe2gohG0JeFdZnsJl
+         jYnawTjxKh76+iPBXc8imIvH6qwkiB6fAuWK9aQW9aNP4/EWGmAGBFe6MN44Z0EvMx8S
+         INaNqwanb+yGlVBda4HQg7x9jjszZ5gSWwy+nkE0XYy9VBF4SBC+u8nZDoV2GRVOQkId
+         YtXw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ZJCLVqrb20DxxiUDXsiqRiRPsWH1jcF58J55L4V3HOw=;
+        fh=d2tIOypjfRA/3SD2rErqwihXUfowSS2jEkQDhnVVj8U=;
+        b=iAgUkgSrbphVYb7kQUtp2Sv09tguQRddoLTctkcgXoLK7NAxs1C7BeUlf8ocGKSmBI
+         m+LsgDaPDu6uQZ7hSAV/5DcZEX8bKVzMwGmsmY4zQA0tnXMaewugsHyAoXVQXyEV1c16
+         E5W8YJpM+FfQvrfKdFchTm8myV4mnHe65c8yDgqKimBt4cHZdUUYKSfish13YMLcVXjx
+         +pYDPSu/a1kNH34BdjmNePRj4Xh9scFnsDiU+H58dpTZAqZUwksWVgcx0q1x9qUg97J9
+         m4rnieR5llHKuE/V/kxOF/PyPDtHatP2v5/OcnbxWjrsTJV/0ME9JOPEJWjfcBBeT9DI
+         bZhQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dionne-riel-com.20260707.gappssmtp.com; s=20260707; t=1797068834; x=1797673634; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZJCLVqrb20DxxiUDXsiqRiRPsWH1jcF58J55L4V3HOw=;
+        b=hc3Shxf0KOEAqPtM7cyZLX9c7b424MNkCDZsC1+EP8ah9JlJrhHyqEMXKjgYtmtTLP
+         tWPrJLFX98Wha5hSpXUd4R1Ez6vZWnXoLNYybfoeNEhhDjaNz7sXfLms69yH+pzjLRT8
+         ctnzZYg+cf5/eRfasKD8BZBO9gzKaEKhuJdJrqPGHgXf5vqa8r5h3p/Inp5wekx25h0t
+         +byMNymD5zoNXzzxPllT7EnhoyWV8d6JOU3KI+HT/iQyX9yG/I3JtWxIq7eSy4WK8hNW
+         pAQiVIyIJHUATS/XShEZBDJe5JXmAV42xqRliXBABS4uoha07qlvC4mKdM5kxjn8HEK7
+         DQmw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797068834; x=1797673634;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZJCLVqrb20DxxiUDXsiqRiRPsWH1jcF58J55L4V3HOw=;
+        b=jqSkHd4LwVo3FBgI/lCWsorHry1/fiYkQMsvskN3vbdmdasVVnSR2nyc3fyb9veTIQ
+         THrwo3l1dDP2lozsvEBSOoQQHQeHDTJAxnxA/R15ViP+FEHmtdsH/v6e2hPMKtOKQtfz
+         GLTRyv2ixPXuws7mTjkW2OSftJsbxJQmMxbZvg371MleZX5Ob7i/E0q2ZaH0cLjOs4uE
+         YvTv2uQT25CGZyfxG53bLpZKbzY5C0A/5TQmN6WpsQk1GrZ8HXOnRXacHMto2iWj4vxp
+         Tfiqq4NUfGM6eHLBoSM+I3z6SWLbO1hLT53c+JVqVNKKYZEj1EpbGQwvsELR7TASnZGW
+         rYDg==
+X-Forwarded-Encrypted: i=1; AL+hErHZjl9PpgADECkau0TpaBMUaHSgvrtlM4KqciXCr6CbUZijtveO5KUDj89h9j23wTLe8y2gOLSsFLFC5Cs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGig1qKCZDvw0L2/05UHO3nL01Q4Mr1XO6GpVZqra6hfebfH2cw
+	jYezKM0nz8G4l2rC6Y7gQfCaAsgpY22J8yPY3f9hP/X2+DXp6JK6ClgIDWvAong16geBeGbh3oa
+	O5/vu+LGTkzT5Ujmv+kIENwdMseCssjVbIe9gxS5U
+X-Gm-Gg: AZFdTZedB3DD3gX3l4p/W7N7h8lPgjnMJD+jimwIAZkge44ez+0BbLI6FqLZ3mB60Co
+	gyxmI6PusqbH8fOxd6aTirg8GVspYCt1rOZIqtAAqzzbssu56RKgBukl2QcGA8PVFhWtZzhSqYk
+	YcKKbb0HJZq4+//z5NDh29eXlFoFRVNVvkd4WeB62C76wQCR5sKIKqnMiiZJ2l6uutVzPMRXSg6
+	rMQiv8eRDAHAB3xdGAjpQl60/7kzzxM/kDXaZeBQtujRVPM0EPKFgxulOwrD2uVRfTDB6HRYdMg
+	M72Pk8byQkeR+vBrIPytMMbRkvPVXuQ8VVIQsboWbVlvKsV2IlLRPKscWRKkluykuDen0vdhIfd
+	BRgKXnfByh50XVQOBz7bV+btVK0Qn92q5ptH5ibVKZwEvD4SfdD6NRKEOg52LmiD3aJ9h8A==
+X-Received: by 2002:a2e:bd11:0:b0:3b0:4025:bb03 with SMTP id
+ 38308e7fff4ca-3b45ac201c9mr2656561fa.16.1797068833914; Sat, 12 Dec 2026
+ 01:47:13 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,181 +104,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-libceph-sparse-read-len-v1-1-cf65de98051a@clyso.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQoCMQxA0asMWRuwQUW9irho09SJDLUkowjD3
- N2qy7f4fwEXU3E4DwuYvNT1UTvCZgAeY70Jau4G2tIhUCCcNLG0Eb1Fc0GTmHGSily4HHcUTvu
- UodfNpOj7d75c//ZnugvP3x2s6wfKx8BUewAAAA==
-X-Change-ID: 20261212-libceph-sparse-read-len-cfcf842195bd
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>, 
- Milind Changire <mchangir@redhat.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xiubo Li <xiubo.li@clyso.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797068524; l=6535;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=N8GZdnOuwYlPYFSHLj72ooxYRB2ws3qdN4tUjBDM7BE=;
- b=MvUX7cwHvj4RBAZc4j6OW9lFli2NZ09VL7rk1fRtgOMNmh/gB2fO1mUviWD+eR3BFovoK5KaV
- Sj1Z1s9ReXICNANLLp3y7gANLk2hFWlTDqufDxkHGolKnfA2mreqm26
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
-Content-Transfer-Encoding: 7bit
+References: <20260928210648.17166-1-jwuerz@gmail.com> <20260928210648.17166-3-jwuerz@gmail.com>
+ <20261019030725.72670a4f@jic23-hlaptop>
+In-Reply-To: <20261019030725.72670a4f@jic23-hlaptop>
+From: Samuel Dionne-Riel <samuel@dionne-riel.com>
+Date: Sat, 12 Dec 2026 10:47:02 +0100
+X-Gm-Features: Aa3M54rt2DUsm_h9BuVytHJXjQiFG2MeDJ3uSc-0LyIZxD-P5vqL8PWwX5fUZ2U
+Message-ID: <CAN1fySVKOxgjn_rH5MVaFCVd4gjb30fFd-NmwADD+5dFQjADug@mail.gmail.com>
+Subject: Re: [PATCH v5 2/2] iio: imu: st_lsm6dsx: Add ACPI ID SMOCF05 for LSM6DS3TR-C
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Jared Wuerzburger <jwuerz@gmail.com>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+	Andy Shevchenko <andriy.shevchenko@intel.com>, David Lechner <dlechner@baylibre.com>, 
+	=?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Xiubo Li <xiubo.li@clyso.com>
+In the interest of transparency, and for future reference, I, the
+author of this trivial change, Samuel Dionne-Riel, was not =E2=80=9Cassiste=
+d
+by=E2=80=9D an LLM while authoring this patch, now making its way toward th=
+e
+mainline kernel tree, despite what is claimed in the commit message.
 
-The messenger receives the extents of a sparse read into the reply's
-data items, and starts by initializing its cursor for the whole length
-the request asked for.  ceph_msg_data_cursor_init() BUGs when that
-length is larger than the receive buffer.  Seen with fstests
-generic/397 on an el10 (6.12.0-264.16.1.el10_3) kernel:
-
-  kernel BUG at net/ceph/messenger.c:1071!
-  Workqueue: ceph-msgr ceph_con_workfn [libceph]
-  RIP: 0010:ceph_msg_data_cursor_init+0x34/0x40 [libceph]
-  Call Trace:
-   read_partial_message
-   ceph_con_v1_try_read
-   ceph_con_workfn
-   process_one_work
-
-The BUG kills the ceph-msgr worker and leaves the OSD connection and
-every request on it stuck, and with panic_on_oops (as on the test node
-there) it takes the machine down.
-
-The caller there is ceph_netfs_issue_read(): for an encrypted inode it
-widens the read to CEPH_FSCRYPT_BLOCK_SIZE boundaries, but pins the
-pages from the subrequest's iterator, whose count is not widened, so
-a file of 1K or 33K sends a 4K or 36K sparse read with a 1K or 33K
-buffer.  Commit 060909278cc0 ("ceph: avoid kernel BUG for encrypted
-inode with unaligned file size") fixed that caller and is tagged for
-stable; the el10 kernel just does not have it yet, and backporting it
-is the fix for that kernel.
-
-libceph itself does not check this, though: get_reply() skips a
-non-sparse reply whose data does not fit the preallocated buffer, but
-for a sparse read it only uses the length the client asked for, so any
-caller that sets up a buffer smaller than the extent it asks for
-crashes the messenger the moment the reply comes in, far away from the
-code that got it wrong.  Skipping the reply in get_reply() as for a
-non-sparse read would not help much: the request would then hang
-forever (osd_request_timeout is 0 by default).
-
-Check each sparse read op against its data buffer when the request is
-submitted, and fail the request with -EIO if the op asks for more than
-the buffer can take, with a rate-limited warning naming the object and
-extent, and a one-time stack trace that points at the caller.  The
-caller gets an error for its read instead of a dead connection.  As
-the check is per op, it also catches a multi-op request where one op's
-data would spill into the next op's buffer.  No in-tree caller builds
-such requests today: the netfs, sync, direct and fscrypt RMW read paths
-all hand in a buffer of at least the extent length.
-
-Tested on a KASAN/lockdep 7.4-rc2 kernel against a vstart cluster,
-with ceph.ko/libceph.ko built from the ceph-client tree (base) and
-with the fix to ceph_netfs_issue_read() above taken out ("unfixed",
-like the el10 kernel).  Seven files of 1K, 4K, 33K, 33000, 65K, 100K
-and 8191K in a v2-policy encrypted directory are written, then read
-back after a remount:
-
-  variant              ms_mode     result
-  unfixed              legacy      kernel BUG at messenger.c, read hangs
-  unfixed + patch      legacy      5 unaligned files: EIO and a warning,
-                                   aligned 4K/100K files read fine
-  base + patch         legacy      7/7 read back correctly
-  base + patch         crc/secure  7/7 read back correctly
-
-fstests on the same setup:
-
-  variant              ms_mode     result
-  unfixed              legacy      generic/397: kernel BUG, test hangs
-  unfixed + patch      legacy      generic/397: fails with EIO and a
-                                   warning, no crash
-  base                 legacy      -g encrypt: 29 tests, 0 failures
-  base + patch         legacy/crc  -g encrypt: 29 tests, 0 failures,
-                                   nothing in dmesg
-
-(13 of the 29 tests run there, the others are not run on cephfs or in
-this VM, the same set on both sides.)
-
-Fixes: f628d7999727 ("libceph: add sparse read support to OSD client")
-Link: https://tracker.ceph.com/issues/84355
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
----
-The crash in the tracker was hit on an el10 kernel that lacks commit
-060909278cc0 ("ceph: avoid kernel BUG for encrypted inode with
-unaligned file size"); backporting that commit fixes the caller there.
-This patch makes libceph fail such a request instead of BUG()ing in the
-messenger, should any caller get the buffer size wrong again.
----
- net/ceph/osd_client.c | 36 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
-
-diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index ad1f4e2bf0d2..e892dec2aa49 100644
---- a/net/ceph/osd_client.c
-+++ b/net/ceph/osd_client.c
-@@ -2423,6 +2423,39 @@ static void maybe_request_map(struct ceph_osd_client *osdc)
- static void complete_request(struct ceph_osd_request *req, int err);
- static void send_map_check(struct ceph_osd_request *req);
- 
-+/*
-+ * The messenger reads the extents of a sparse read into the reply data
-+ * items and cannot cope with a requested length larger than the buffer
-+ * set up to receive it (ceph_msg_data_cursor_init() BUGs).  That is a
-+ * bug in the caller: fail the request instead of the box.
-+ */
-+static bool sparse_read_overflows(struct ceph_osd_request *req)
-+{
-+	int i;
-+
-+	if (!(req->r_flags & CEPH_OSD_FLAG_READ))
-+		return false;
-+
-+	for (i = 0; i < req->r_num_ops; i++) {
-+		struct ceph_osd_req_op *op = &req->r_ops[i];
-+		u64 data_len;
-+
-+		if (op->op != CEPH_OSD_OP_SPARSE_READ)
-+			continue;
-+
-+		data_len = ceph_osd_data_length(&op->extent.osd_data);
-+		if (op->extent.length > data_len) {
-+			pr_warn_ratelimited("%s: %s op %d sparse read %llu~%llu > buffer %llu\n",
-+					    __func__, req->r_base_oid.name, i,
-+					    op->extent.offset, op->extent.length,
-+					    data_len);
-+			WARN_ON_ONCE(1);
-+			return true;
-+		}
-+	}
-+	return false;
-+}
-+
- static void __submit_request(struct ceph_osd_request *req, bool wrlocked)
- {
- 	struct ceph_osd_client *osdc = req->r_osdc;
-@@ -2449,6 +2482,9 @@ static void __submit_request(struct ceph_osd_request *req, bool wrlocked)
- 	if (osdc->abort_err) {
- 		dout("req %p abort_err %d\n", req, osdc->abort_err);
- 		err = osdc->abort_err;
-+	} else if (sparse_read_overflows(req)) {
-+		dout("req %p sparse read overflows its buffer\n", req);
-+		err = -EIO;
- 	} else if (osdc->osdmap->epoch < osdc->epoch_barrier) {
- 		dout("req %p epoch %u barrier %u\n", req, osdc->osdmap->epoch,
- 		     osdc->epoch_barrier);
-
----
-base-commit: 27102e1331bc102fb241ecd79091024b605a566d
-change-id: 20261212-libceph-sparse-read-len-cfcf842195bd
-
-Best regards,
---  
-Xiubo Li <xiubo.li@clyso.com>
+On Mon, Oct 19, 2026 at 4:07=E2=80=AFAM Jonathan Cameron <jic23@kernel.org>=
+ wrote:
+>
+> On Mon, 28 Sep 2026 16:06:48 -0500
+> Jared Wuerzburger <jwuerz@gmail.com> wrote:
+>
+> > From: Samuel Dionne-Riel <samuel@dionne-riel.com>
+> >
+> > The Minisforum V3 and V3 SE tablets declare their ST LSM6DS3TR-C IMU in
+> > the DSDT with the hardware ID SMOCF05 instead of SMO8B30, so the driver
+> > never binds and the accelerometer and gyroscope are missing. The
+> > Windows driver (version 1.0.4.3) binds the LSM6DS3TR-C to both IDs.
+> >
+> > The device has two I2C resources for the same address; the I2C core
+> > uses the first one.
+> >
+> > The vendor-specific SLA0/SLG0 matrix methods in the DSDT are not parsed=
+,
+> > because SLA0 is not usable as a mount matrix as it is. Its X and Y sign=
+s
+> > are right, but it also negates Z. It follows the Windows sensor
+> > convention, which reports Z =3D -1g with the screen facing up, while
+> > iio-sensor-proxy uses the same X and Y signs but expects Z =3D +1g in t=
+hat
+> > posture. Applied as a mount matrix, SLA0 gives correct screen rotation,
+> > but iio-sensor-proxy reports the tilt inverted. The actual mounting is =
+a
+> > plain 180 degree rotation about Z (-1 0 0; 0 -1 0; 0 0 1), with which
+> > orientation and tilt are both right. As for SMOCF00, the matrix is
+> > therefore provided by the systemd hwdb instead.
+> >
+> > Tested on:
+> >  - V3 SE (Ryzen 7 7735U, BIOS 1.03) with this change.
+> >  - V3 (Ryzen 7 8840U, BIOS 1.06), kernel 7.2.7, with this change and
+> >    the stock firmware tables. The driver binds to i2c-SMOCF05:00, the
+> >    WHO_AM_I check passes (0x6a), and both lsm6ds3tr-c_accel and
+> >    lsm6ds3tr-c_gyro are registered. Screen auto-rotation and tilt work
+> >    with iio-sensor-proxy and the matrix above (checked with the device
+> >    renamed to SMO8B30 via a DSDT override, i.e. the same
+> >    ST_LSM6DS3TRC_ID driver data).
+> >
+> > Closes: https://github.com/mudkipme/awesome-minisforum-v3/issues/2
+> > Signed-off-by: Samuel Dionne-Riel <samuel@dionne-riel.com>
+> > [Jared Wuerzburger: rewrote the changelog with test results and the
+> >  mount matrix rationale, converted the entry to C99 initializers,
+> >  dropped the mount matrix patch]
+> > Assisted-by: LLM
+> > Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> > Signed-off-by: Jared Wuerzburger <jwuerz@gmail.com>
+> > ---
+> >
+> > Notes:
+> >     Jonathan, the full DSDT excerpt is in the cover letter; a Link: to =
+the
+> >     series (or b4 shazam -M) would keep it reachable from the commit.
+>
+> Ah. I was working backwards in time today and applied a patch equivalent
+> to your patch 1 from someone else.  So just this one applied on top
+> of that.
+>
+> Sorry about that!  I tend to work backwards when I'm way behind as
+> a lot of older threads have already resolved themselves :)
+>
+> Thanks,
+>
+> Jonathan
+>
+> >
+> >  drivers/iio/imu/st_lsm6dsx/st_lsm6dsx_i2c.c | 1 +
+> >  1 file changed, 1 insertion(+)
+> >
+> > diff --git a/drivers/iio/imu/st_lsm6dsx/st_lsm6dsx_i2c.c b/drivers/iio/=
+imu/st_lsm6dsx/st_lsm6dsx_i2c.c
+> > index c4097ce2bf..11e5ec3798 100644
+> > --- a/drivers/iio/imu/st_lsm6dsx/st_lsm6dsx_i2c.c
+> > +++ b/drivers/iio/imu/st_lsm6dsx/st_lsm6dsx_i2c.c
+> > @@ -145,6 +145,7 @@ MODULE_DEVICE_TABLE(of, st_lsm6dsx_i2c_of_match);
+> >  static const struct acpi_device_id st_lsm6dsx_i2c_acpi_match[] =3D {
+> >       { .id =3D "SMO8B30", .driver_data =3D ST_LSM6DS3TRC_ID },
+> >       { .id =3D "SMOCF00", .driver_data =3D ST_LSM6DSO_ID },
+> > +     { .id =3D "SMOCF05", .driver_data =3D ST_LSM6DS3TRC_ID },
+> >       { }
+> >  };
+> >  MODULE_DEVICE_TABLE(acpi, st_lsm6dsx_i2c_acpi_match);
+>
 
 
+--
+=E2=80=94 Samuel Dionne-Riel
