@@ -1,58 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797046684;
-	b=bMk1+hvn0v5YoNwPxdPdnRuxyu+F3tBY0UgOwyEOd2E6MrHNa0WrL4toJy7MQTsLoDDw
-	 FZpySMyMEIo1d695p08SRCGYCsErsLUEY/Kjt4b3T7OAMyaW2I3DCl2m1nt0NZeFSJoQW
-	 JmNiR2GbfHFXtlDbvgDgxzQlIKGLMUbP1FZy7vTmna5v57/bM8xtJx48/+vhlOQljjWaX
-	 RXLhjKBsund6CBsP3pqij9PRK2q8inCvXtncw5s5yCwiX3DIDRI71NXnGw3RForfj25gi
-	 2jjITCYsSQ33mxjkPZniMmptaBhckm9ObjTffpep07NUlGnEOJT0kll8Q+cc32/hjHQ==
+	t=1797046693;
+	b=1lMRGorLj5vcyH5yER8ojQnkNcBXnxjdCo+EPLiSmx1azaHxwTvsefK2/98vChPumUqB
+	 +++MiLPb3lQpIPUkhkboDlI4MfmPxYMP0ewFMzq8/oG23C/p8KRWY2p9WQ0IWsLBOs/0X
+	 jGynmHbLQGPrn85VnnM1HnL/LB0CDYUA9tzKhc/fOGfC+++ytYZcn0QSo0/59BaAhgJiy
+	 eEggyDxzz/ZKL0E+NgHRa25+gK5Yw/S30b0Tbrs2ljytDDXlfe5h9L0DzuINGXG9sTioD
+	 WwvZIU76YB6x6pR5uxfCSgNy4FWNEE127QJdGSXPZqIICyhnZQaWrb9/2Ck5uz30Liw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797046684;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=Vc9M0K2cq+ws3eRvHKRNtphxibRIXZ+jOS23TsdkQ/w=;
-	b=i4XgAGU3nWUgORpINdYbeIuash5ruvXVCawKd2EPCc4fesEzjDai76MrJbWN/IJF5AaU
-	 FzNBZ/3c7S4YOeAW/62EeZOBLMUTzXEZpmgOuoSZB1wBPK2kBIjCd2NtNK5RlydRcJWGi
-	 7n9E7ZSu3RF7qn7HCogonErJ6yYokGdSxYZEIhoORcyQyOS3xZgAikc5zpOQpTXGOqKJi
-	 4t4Bq50dCiJ06FbNPqPBRr6G8Bas2WAIcHfCOhKy52VTz8s0MsB1LBCeeyhCn91ycyo55
-	 Nld5PZ/zzF0wB9ktsw+abaOBON+0xprxylbHoGWTvOtAWWXqri7+FxgbZ0NQZUvQOsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797046693;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Lq5GK581V8x7ovO5oAhOTbEGADqrrK51A5iNkY/jsEw=;
+	b=bJwrOTAJ65h95fYRcsVdQxzMCPkAWORgVEIFXev+4/1vr4R3/+4Hyt/JzZUXzMxWPlqw
+	 mVUFSwEkoEDTz9Z/jQUr3RJNLzQqVjBgZZNxwNLDCJczjor4Z+zgtDb5d2pj6pziG1s7A
+	 XrhkNZVQ5i4DvEp/TtndPrVD6cVO4tqhRih7+VudGfbgBH4gFFa4UAsU7wO8hYktWneVp
+	 nFVcL54WapNknHq/X5VSckhcNOipY/BdtL1saBwsV0dXHoKc5mJ0YdO0VIMVuItUGtopQ
+	 QTuD+INNuCyKRlUpsJdoX+/+I4Z7E4BKaW7YoxCXNoPr+AHf1X1X98yguu9aMnyfjbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsqDx0ru;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PcApE087;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2667606A325;
-	Sat, 12 Dec 2026 03:38:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 831EB606A688
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:38:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 831EB606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsqDx0ru
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FA911F00936;
-	Sat, 12 Dec 2026 03:37:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797046683;
-	bh=Vc9M0K2cq+ws3eRvHKRNtphxibRIXZ+jOS23TsdkQ/w=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=XsqDx0ruJdaFL37DkggfmzTyPiYAxWhdcGiHGCx5I+q6D+TLwLQfjHfJDNAMk+3yh
-	 +OgecsRA8OMqjQqDjszPAwhe7cHN0qs4T7llLFcidi1ahoPedFKZ67Rus2Q5u0EQtQ
-	 H3lGWwLKrTYo2kcfKUA9xe8NHVkQGyFoKevdtJQlW/KmF4BUCQEP+aKcQAC0FCmIZE
-	 HzeqCM9IC90kwVfR8gZSVWMrauTBtXiIeNelzt7Y/sJFLKLNBcHqsPyNsbfFWzPRLD
-	 p2+S6QF0QmTjHjFenyjIWv4VREysyUVVyxLZopRcsdv1AovlvBAB96IGE3rBg4++Qg
-	 ZBUZvmPavvZfQ==
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Cc: mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>, 
- Len Brown <len.brown@intel.com>, stable@vger.kernel.org
-In-Reply-To: <20261202-mhi-suspend-fix-v1-0-451bdce5733c@oss.qualcomm.com>
-References: <20261202-mhi-suspend-fix-v1-0-451bdce5733c@oss.qualcomm.com>
-Subject: Re: [PATCH 0/2] bus: mhi: host: Do not abort system suspend when
- the MHI device is busy
-Message-Id: <179704667765.9401.4897460259126969462.b4-ty@b4>
-Date: Sat, 12 Dec 2026 09:07:57 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PcApE087
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc1c8e8e73so9073275e9.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:38:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797046691; x=1797651491; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Lq5GK581V8x7ovO5oAhOTbEGADqrrK51A5iNkY/jsEw=;
+        b=PcApE087CZ6bTRJuoHHCjRT/iKMuVq8MPmI5ejHEiQEAw3c5rbYS5TaiMECJ42n4dA
+         oo8A1jwRn0WbG4XssLwLp7Ws9PUCZgqjMaVU1qhwCobHE1xIndh1AWPTAUxZutQZJEuP
+         bIcPIwQrcKoLImhuR5UBqZzdNlCgETUAfFRZZJxxYixlnYDBUrw3GNUgkxvU6o3rgzwj
+         Uj78Z8P580BJDbdJYG2P2SQpGqwc4dHYzh2CBLNv3EFZJ/jPrK9Seag9tsV+6PcVk2Pa
+         5kYMjgcWms2NP9A57i1O4myuxyS/y1VQ8l97dIX/l8bf56xoZkbrJi3B+MY6Vdx/1YvT
+         vb7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797046691; x=1797651491;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Lq5GK581V8x7ovO5oAhOTbEGADqrrK51A5iNkY/jsEw=;
+        b=cCnPplPkXcEZ5Xx/uJboSPAUXNIHbE+WTO34J6N/R1KT60MfJpd1f7DmNWMnXVVe38
+         QFC4sUtPqBU/oU7R9aaGHn5O50c9RFT22d+47yb6pwGtD4zWCsV0b5CE+BIIgWq5tARu
+         APm6ohKnKXhC3tJ/h8b0Cej7lCAabzBu8ZFtBKwMWJXylTYZ2w3bMGIHQg9iipw7QaYc
+         XW/zjOnU40zoFsOvWWsuA6eNl0Ca874wRS9nqscEYfWuOk3vlyWlGePQ/mqIJhbCA4us
+         ITrvEg4oFtFU1lqmA4Xt6CTfRP4NPKN86Y+JSyhqt3+ZSFE0O+HGr61Nm7gM79GndOOF
+         xIbg==
+X-Forwarded-Encrypted: i=1; AL+hErHlDy57w+XN28bff9V00ZyBVO6tE4hTcT16nkP4G2furEfcorS5V9SxMWGPXifMhLWgVZtZw8hKxLbZgAc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+9qEPPrdpxdHF3VHAd1TzTpleoMo8uF4Gzu8mh9Cz7OZrl+MQY
+	qFMEHZGU1PhUlx+UBfbuHf9jKoTHVagti6KvrUEcSAk1qTQgFc/fY5Qe
+X-Gm-Gg: AZFdTZfGdWTl/SXKBbLx0aul2DTn/FiZMcpCyiLtLLYvdg7EjY1dNiiPSy1xE1fv4CR
+	FJXgyX2sI0qVGiLAyXeEUy/+DiZJ++uZVZkkkhK4uSSvtC1oppM7ve6cyd0QoX1HejxuH49y17g
+	w8ibfZ/OaANTHGu47REU0bRi6rW+MUrQCCMmL2oaqBXkrWtPCDZ9ZxdZ18bf0Xl9cJE/K/bDKPX
+	E6opg5tvabA0G8Snh05CdWG2uouO+uhnxw4GUZ5HtMM+8OJxrAC4wze4/3wRTyMn8MUSA31n7hi
+	z+9+UgithkqMED8NUtwolrlFKowuMoyG2UdHeNXfQTG9BwbXwG9Cn0Dlgu6M8Vk+jEagI1Gfquq
+	R1mgBBrgSbEHaWpxq8F97JwZ+KFj+bh+jSHnmVTbAAUhcGJyu1B+KSa4p/bQi7TMkpfrZlC6KYA
+	23gORn9wX/cMg/xWbDZUngUrxNT2ALo38tMEn3sq4W/3VP+kF0OLkO22fIE2t35BLU7b13LO8o6
+	AcMQ19YHXuo6Jk/wIDImtuM1Tqem/zcu7JYHw3vdQlOTbEdbuaVOK+0H+dZSHhMchscJoXtw/Ms
+	UYcMNLEvcCaN3o45HC33oPRfNvz55k3OCuklFBBj4UpZrD0x/EgPUq3TI/JKYBXtlzLkz+MMXxx
+	CDBciIA4fXfeMW1p5pPGypAjWsw==
+X-Received: by 2002:a05:600c:6705:b0:4ba:6d8:dfad with SMTP id 5b1f17b1804b1-4bc34d2d086mr5919435e9.14.1797046690891;
+        Fri, 11 Dec 2026 19:38:10 -0800 (PST)
+Received: from DESKTOP-BJ3EVC4.lan (91-83-111-125.pool.digikabel.hu. [91.83.111.125])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28b1c383sm71347855e9.3.2026.12.11.19.38.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 19:38:09 -0800 (PST)
+From: Abdur Rofik <rofikcoga@gmail.com>
+To: linux-arm-msm@vger.kernel.org
+Cc: devicetree@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	dri-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Abdur Rofik <rofikcoga@gmail.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH v7 1/6] dt-bindings: arm: qcom: add LG V60 ThinQ 5G (timelm)
+Date: Sat, 12 Dec 2026 04:38:02 +0100
+Message-Id: <20261212033807.32422-2-rofikcoga@gmail.com>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261212033807.32422-1-rofikcoga@gmail.com>
+References: <20261212033807.32422-1-rofikcoga@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,30 +106,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.16.0
 
+Document the compatible for the LG V60 ThinQ 5G (timelm), based on
+the Qualcomm SM8250 platform.
 
-On Wed, 02 Dec 2026 09:43:55 +0100, Manivannan Sadhasivam wrote:
-> This series fixes the system suspend issue reported on both Qcom Glymur based
-> laptops and Lenovo Thinkpad T16. The MHI driver was preventing the system
-> suspend by erroring out the suspend callback if the device was busy. But now,
-> the series tries to drain the in flight uplink transfers and proceeds with the
-> system suspend upon timeout. During resume, the resume callback will recover
-> the device if needed.
-> 
-> [...]
+Signed-off-by: Abdur Rofik <rofikcoga@gmail.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+---
+ Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-Applied, thanks!
-
-[1/2] bus: mhi: host: Add mhi_pm_suspend_force() API
-      commit: 41cff416e25165756ea51d1949153338a3aeaa13
-[2/2] bus: mhi: host: pci_generic: Use mhi_pm_suspend_force() for system suspend
-      commit: 2e0e254f096341899320821cfac61cb0a2f1e0ea
-
-Best regards,
+diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
+index 121ca557ce1ef..85635a871e7f3 100644
+--- a/Documentation/devicetree/bindings/arm/qcom.yaml
++++ b/Documentation/devicetree/bindings/arm/qcom.yaml
+@@ -1139,6 +1139,7 @@ properties:
+ 
+       - items:
+           - enum:
++              - lg,timelm
+               - qcom,qrb5165-rb5
+               - qcom,sm8250-hdk
+               - qcom,sm8250-mtp
 -- 
-மணிவண்ணன் சதாசிவம்
-
+2.39.5
 
