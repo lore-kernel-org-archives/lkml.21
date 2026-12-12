@@ -1,100 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797087748;
-	b=CPT4TdLpa7y9gh2Q+dz0K7DUcPO5j2MIqCLpTWsd38bQCwhgjZOTcWOoUZEcpg3gz4YQ
-	 PUQlg5QbMrZq6do+xWGWtVtmJZHVLyzyRMfVIazNazb30lRsXhuR5IQ4eQtmkq/hHqm8L
-	 0NMHNgv/ENHn29q+ZEzhryXMEFM6red1YROkNpE2DFWE1YakbKqyYZ1oxECnBO3fqQsOF
-	 7EYuAnhpYZhh1UK8yr71u+Is/41nbcZMGaMmHFUHErCz9HQqpG+VszoGM1xoCHLo2kHiZ
-	 rL6cnEKO4bcYQdPHO0IvytKa7asKEAu9TguAhzVjez+EZDoZ/K7y2XPZhjHW8m/i13g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797087748;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=CVA+nsHPdtnCyl2hW5OrVYq8W3NoPxcmiElapPvsXck=;
-	b=sREGP+Ey4wyM0rXUKlYkOX7OxXMROf2kGtRYZg6HRkazMGiJNYWTdj0NzfPgVtgCzuhF
-	 pXhQ0uD7DgX00f6G3YjCh7GY2UE6NPTn4/oyXRub5hqTX2AZLDDX82p/25iLwrw7mHIuZ
-	 xjNfqfFGzHEQYT5df4CDG4lSF1fjYRn8gCforhikwN8VA40TVoDkNJRQyp6lyDwy8oxhU
-	 JJWAPc1LaC35JqJjkJiAx71HJWi8Mfhw6c8SG+DzJ970Utfn26R9M101E1DdiAKoV9ePH
-	 9rg27KmeO3XgeVADO6G/90KTMbnGvFvcJqOO9byhRQIugZKFnYjIBuJq/usTQ981QfA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="zIMqPc2/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797087794;
+	b=CxJjfWq1QHqX+GDFH7cweKKAKG2q4rWzKLMCjUwOvF/Qf03AdZJE5S1e67+UZozTINzV
+	 9lM/1ylRgjdA1V4RtewhAnGt+KGWlLVSAWyzgXwByYQtRJiCX7Q3OQ8qFZCbMuAl2Tu9s
+	 jmIfwtnzws2fQ7bsVbmmUR1Nuh34F17lbOmx6z0F+Yw//ihEj7RRcjKWwALRhK33BEGl0
+	 H9vDLXUnbDp8Bkrq/mrkv5TWem7xyEE1zSUEvDzryfZUqj0G7PRCWkVKY2ssBiY3OsY07
+	 Hlic86TMk7RPEn803mtDBw4VKRHDrBfKfOgXbEGtDod8JDesluEJc6KFahjSvoMVdug==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087794;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=kPdaS2SmBPpkHXLFZDsUXqPWr3dPxS54EiPvEQrQngQ=;
+	b=fPXYz+hbotnI/qKLwaZGWGC5SzdHX12oZhGWANg+19AI96TRPndGKL4/k67Irl1y21s7
+	 FN8S8ceKmZ1coAHGYR4DKOBagbRZYkDumu0lF+B1NbCn6rtcIqRt6biazSn1RisZQmSJm
+	 0ZBFoPsGB12Xj6/R5m4azu9CzhD9ZCiFh6+MA+FFkTihCA5TUW8Mta+wxXNE4sPo0Q6Zx
+	 tBSM/3ZhpCdpV8x/2WZR/tceqV+SqmgkpvLA9bCMyLqyNqp0eLpAU9co1sF0uTgDAqLkO
+	 duGNoDpINrHoaptnigBgZ5rcSxeJRDEMMy1PhipuL9DViZ3SJpLYjZ2otyTJCK57J9A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=OLptHWLS;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05BAA606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 15:02:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05BAA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F5B3606A31A;
+	Sat, 12 Dec 2026 15:03:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F5B3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zIMqPc2/
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6c3755fe71bso702500a12.0
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 07:02:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797087746; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AX6aEojXL+kiqUaxh38ZEJq2Akua4e+d+4E/f5+CG1YW7OUU7uJJMwPBJx6PsZyHOl
-         GWMQ2WbRvSc+enQHIC9lb70oFI1my2jAZ/7ATeLdUjb13VviagBtrcB7jk7TSjZyZ8vw
-         dAV7GRl5BgZ2UNjapCpMYxujvtFNHuW5KCSiQ122WGmjwPAoKRIOYBtp+l5NOecEe2OZ
-         RV2l8NyY3ple1SHFwRkWXpnyg4IRIAYA44uZN1YrXDfCI3HElgBJYLTzLISj+ZBTkBpk
-         IEgNvHc+l6AftI6jU2gnmIW+yNRkfRHqF045MazG4CbUjt29jKGOlgXuVQFemySRA1mK
-         ijgA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=CVA+nsHPdtnCyl2hW5OrVYq8W3NoPxcmiElapPvsXck=;
-        fh=y/8Yea6LXAmxLZm0Gh+uIbgis03CBqbVZS9mRSxQstc=;
-        b=NAo9HmCPKaESpLTAsLTkLTWaTm18O0aRAKkeIYIAeXFZ9aSaPCWr4cEtZgIUfwqghd
-         iurx6jsnfsv4h5nIyQjGk7xh3zJBVzRbkKOLECZzIa1hVFYV4ZdyhQTxOlNwENj51fi/
-         k+mfMYo/aHG8B4ZiFQcWHf2/QgukbI+l6bD5A8UPY1N82oCuazh5aT+YQGsKHddnQtuO
-         L/pmkNt5d6c15l3VTnG/Br50YizU8HTRMyI8TmT1CfikH05jauqdRu07Fb/ACo9fTKva
-         noTRIWaGUHCBqNrPFon8obuxQ6BA/jj1RHaxmcHLgtdvTyYQkAsW5SbRHXMmp/8bMm++
-         8HIA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797087746; x=1797692546; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CVA+nsHPdtnCyl2hW5OrVYq8W3NoPxcmiElapPvsXck=;
-        b=zIMqPc2/I3rcvQO/hvs3sFanwMsTxJDzJ4N5OUB0Kr5lQ3fQZJgZ+Y0q0dqnRg9YY0
-         gEFDJwIuEZrIFXvPA/SBFGZZ0jgqwfpABcDxSbh++OIS6TayQPuFIRdfDyYtapyrljYv
-         4+6GhxsOL3+/qinpsX+uM16KVeOthltIv4MV4A7z6yVda/E5rr2fA8ONXSfari6zoXE0
-         sKG0dNwiQfELDNj4qBcZyKWhA8MK3O6U3TP2rtuN5nW6ip1MLQ6c/an7pSdq9GDNBcKw
-         v2hzJaEYqMzU/98LVll7v3lk3SCqg1NN5h6f4UvhyX/8ktVthuP6j/q0JH9ke9Jon+XZ
-         86yg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797087746; x=1797692546;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CVA+nsHPdtnCyl2hW5OrVYq8W3NoPxcmiElapPvsXck=;
-        b=xFAyRnbZfdodDvfKcmjXEquuaIS4Hn7KHBhH6BuxoqkKWr9KXzNcC4o049KphRwPDZ
-         3r+/Q7T10RmsYMWL6VPyaiDHQlEsgdv/FAWE2A9E6HG8n4dRfByxqztOz/KftvC4GwgJ
-         wT4aqzxRFFXl3m3GVQZFclqvz2g+4hvVZDaszYxT88co1bUuKlZOZsZBH2ZQ2zGIXTLT
-         rzTcn5ExBUioToS/uGRA3V5xWsP0sHnfwf3UW/SXL7hngvU52Y8bZ1Fs2+1iZXGTng7i
-         pWXVsRZIJChj+hcFzz/KXmHWuwV5qb5tWIyxgYYbEexiFJ2iRsVxRCx7/nPzxPZOYZJ8
-         MSKw==
-X-Forwarded-Encrypted: i=1; AL+hErE+RZG5h7Js0EFNfbg6Lp69Vv8q940GEMwS0skJi08AhEIUvdSaZbg1VGVmH84elO8ZVMVtjMU41znNuCY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEVyptI9LMxWsfDClxK7Qu7T+/Ala+AjuvjwtE1wYNlRlFfFCfJ
-	39JsT1r5gB47ysWPftIp4IehC1tA1hkI+bKnCRW+MDDfWHmgGmzcSCFeMgIlMXQmeSxQPmxlpBa
-	9asuyW49KgjEXscGpRtQsfkfgjXi1XIc=
-X-Gm-Gg: AZFdTZdbC4mP7iFIw0p+/iJ7IZGo16j+Adh8JgkAyRf4kz6EfxFgfNjelXqrVhcOWjA
-	cq+8YCZDq9N7FqRdCiCp+foDG9Gjeotvd6UiAamU1Tc7sNsl2R0SwPX6gT9nviXA/uo+TpjviBX
-	bJxHJPkcxAaJLA/acetDUy75NnaCQRl1ljBwAbWLHziLjt4NPrd8GzzGsrdUfTx06BicQTcb2nw
-	BURW0aqxbCXO8W1kwYkCzP2Xo3qoa+LDHnYYv5OsCZOmUVHzm1ogWA3G7umNvhxUatZalpL19os
-	MK774ch7bACAscCkKTcsQgwP7Bt+aWwv8MtJjYDwgowUlVvnxl/HosqCoJWUaQYtjfEJJwJ20FS
-	trppx3Gq+4e7tSjyB0KGVdTnn9LcITikhBgYge8VDe2UBjHIQTd5W/wvxOsiZZbjx3L5VUQ==
-X-Received: by 2002:a05:6402:2114:b0:6b7:182c:5d4e with SMTP id
- 4fb4d7f45d1cf-6c3c282751cmr566015a12.5.1797087746318; Sat, 12 Dec 2026
- 07:02:26 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=OLptHWLS
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b069369;
+	Sat, 12 Dec 2026 23:03:08 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Lachlan Hodges <lachlan.hodges@morsemicro.com>,
+	Dan Callaghan <dan.callaghan@morsemicro.com>,
+	Arien Judge <arien.judge@morsemicro.com>,
+	linux-wireless@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] wifi: mm81x: init rate control before ieee80211_register_hw()
+Date: Sat, 12 Dec 2026 23:03:05 +0800
+Message-ID: <20261212150306.3841908-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,90 +56,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212124342.1477113-1-pointerliu@126.com>
-In-Reply-To: <20261212124342.1477113-1-pointerliu@126.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Sat, 12 Dec 2026 16:02:14 +0100
-X-Gm-Features: Aa3M54qD9syIrxFAhp5lA8wH_Yz0Gn2nLA6PFEUaDWVOWaJDmjIvZZbMr7_Ws6I
-Message-ID: <CAOQ4uxg_UtLjxHjr-sj_4J8BoLLoZfMx0dsy1Zhx-P8nTXT0ag@mail.gmail.com>
-Subject: Re: [PATCH] backing-file: don't use the kiocb after a read was queued
-To: Zizhen Liu <pointerliu@126.com>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
-	linux-unionfs@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26ac77c3803a1kunm9740e851120ef5
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGU1KVhhLH0lOGkMeQ04YSlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	JKVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=OLptHWLSu7vcg5C/eCf/Hc9E0ZSqRaw6xo6bxjQkEsUKpXO0mmFQn1Rb5gRP5N+aQ5nT+D+TaJE8WYR5k/TpoUpEPywOGiNpht2aJfE/QpppbD4KTBDYXBPmyBkxvW6Wjk33prTmqaablo/jLCRRLvVDY0GEctNXJ5IiBwY+Z6k=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=kPdaS2SmBPpkHXLFZDsUXqPWr3dPxS54EiPvEQrQngQ=;
+	h=date:mime-version:subject:message-id:from;
 
-On Sat, Dec 12, 2026 at 1:44=E2=80=AFPM Zizhen Liu <pointerliu@126.com> wro=
-te:
->
-> backing_file_read_iter() should not dereference iocb after
-> do_backing_file_read_iter() has submitted an asynchronous read to the
-> backing file.
->
-> Currently, commit 48b50624aec4 ("backing-file: clean up the API") replace=
-d
-> the saved user file pointer with iocb->ki_filp in the post-submission
-> ctx->accessed(iocb->ki_filp) call. Once do_backing_file_read_iter() queue=
-s
-> asynchronous I/O (-EIOCBQUEUED), backing_aio_rw_complete() can invoke
-> orig_iocb->ki_complete() before do_backing_file_read_iter() returns.
-> In-kernel callers such as the LIO fileio backend (fd_async_io=3D1) free t=
-he
-> structure embedding iocb inside ->ki_complete(), causing
-> backing_file_read_iter() to read iocb->ki_filp from freed slab memory,
-> which is the same bug class fixed in commit a63f17c4caca ("ext4:
-> don't use the kiocb after a direct read was queued").
->
-> Save iocb->ki_filp in a local variable before submitting the read and pas=
-s
-> the saved pointer to ctx->accessed().
->
-> Discovered by an LLM-driven Linux kernel vulnerability discovery tool
-> developed for academic research, and verified in QEMU on mainline v7.4-rc=
-6.
->
-> Fixes: 48b50624aec4 ("backing-file: clean up the API")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zizhen Liu <pointerliu@126.com>
-> ---
->  fs/backing-file.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
->
-> diff --git a/fs/backing-file.c b/fs/backing-file.c
-> index c601b27f0fd3..2f4b635629db 100644
-> --- a/fs/backing-file.c
-> +++ b/fs/backing-file.c
-> @@ -222,6 +222,7 @@ ssize_t backing_file_read_iter(struct file *file, str=
-uct iov_iter *iter,
->                                struct kiocb *iocb, int flags,
->                                struct backing_file_ctx *ctx)
->  {
-> +       struct file *user_file =3D iocb->ki_filp;
->         ssize_t ret;
->
->         if (WARN_ON_ONCE(!(file->f_mode & FMODE_BACKING)))
-> @@ -238,7 +239,7 @@ ssize_t backing_file_read_iter(struct file *file, str=
-uct iov_iter *iter,
->                 ret =3D do_backing_file_read_iter(file, iter, iocb, flags=
-);
->
->         if (ctx->accessed)
-> -               ctx->accessed(iocb->ki_filp);
-> +               ctx->accessed(user_file);
->
->         return ret;
->  }
-> --
-> 2.43.0
->
->
+mm81x_mac_register() calls ieee80211_register_hw() and only then
+mm81x_rc_init(), which initializes mors->mrc.stas, mors->mrc.lock, the
+work and the timer. ieee80211_register_hw() registers the wiphy and
+creates the default wlan%d interface; once it drops rtnl and the wiphy
+mutex, a station can be added through nl80211 while mors->mrc is still
+zeroed.
 
-Already fixed by:
-https://lore.kernel.org/all/20261116-work-fs-frozen_writes-v2-6-ecc4a2aac40=
-e@kernel.org/
+The station transition to ASSOC ends in mm81x_rc_sta_add(), which takes
+the uninitialized spinlock and inserts a node into the uninitialized
+list. lockdep reports a non-static key for the lock, and list_add()
+aborts on the {NULL, NULL} list head: list_add corruption turns into a
+BUG with CONFIG_BUG_ON_DATA_CORRUPTION, a WARN with DEBUG_LIST, and a
+NULL pointer write without either.
 
-which is the correct place for the fix.
+Call mm81x_rc_init() before ieee80211_register_hw(). The error path of
+ieee80211_register_hw() calls mm81x_mac_unregister(), which calls
+mm81x_rc_deinit(), so the moved initialization is undone there.
 
-Thanks,
-Amir.
+Fixes: b1906cea00b021acea22460225401d5b27bc7c36 ("wifi: mm81x: add mm81x Wi-Fi HaLow driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+
+Tested on v7.3 (x86_64, KASAN and lockdep) with the v7.3 mm81x
+sources built out of tree and a software bus stub around the exported
+mm81x_core_alloc/init/register() entry points. The unmodified
+mm81x_core.ko registers under a 40 s kretprobe window after
+ieee80211_register_hw(), and a kernel thread calls the driver's
+.sta_state inside the window. Unpatched, 3/3 runs report a lockdep
+non-static key followed by kernel BUG at lib/list_debug.c:27
+(list_add corruption) from mm81x_rc_sta_add(). With this patch applied,
+the same in-window call reaches the driver and returns 0 with no
+report. The changed object builds with no new warnings (default and
+W=1) and checkpatch --strict is clean. On master the patch applies with
+offsets; it was not built there.
+
+ drivers/net/wireless/morsemicro/mm81x/mac.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/wireless/morsemicro/mm81x/mac.c b/drivers/net/wireless/morsemicro/mm81x/mac.c
+index 0fa80b1..4e0ee47 100644
+--- a/drivers/net/wireless/morsemicro/mm81x/mac.c
++++ b/drivers/net/wireless/morsemicro/mm81x/mac.c
+@@ -2374,6 +2374,8 @@ int mm81x_mac_register(struct mm81x *mors)
+ 	mm81x_mac_hw_scan_init(mors);
+ 	mm81x_mac_stale_tx_status_timer_init(mors);
+ 
++	mm81x_rc_init(mors);
++
+ 	ret = ieee80211_register_hw(hw);
+ 	if (ret) {
+ 		dev_err(mors->dev, "ieee80211_register_hw failed %d", ret);
+@@ -2381,8 +2383,6 @@ int mm81x_mac_register(struct mm81x *mors)
+ 		return ret;
+ 	}
+ 
+-	mm81x_rc_init(mors);
+-
+ 	/*
+ 	 * At this stage, we know bus and pager system interrupts are enabled.
+ 	 * Trigger the receive workqueue to drain any incoming chip-to-host
+-- 
+2.43.0
+
