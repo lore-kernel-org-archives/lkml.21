@@ -1,88 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.1.125
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797074077;
-	b=KTT5V1z0SfzVk61b2efufycO8k5jQnkP9b3pkzBL5X3r++2F1BVJh3GpOo1bRGYThhyI
-	 tlq7pUzPYqzDO8R/fYva0rzSOihdxyM824ElqJKvutXnaNG/w17tYkiZPnw0gZUdVXFHE
-	 6Ir6WFOxCNW3lcbYj3SpyCqVoSJ7w3R4RYthAkSt9nDAZbsNGMvVbM+6Ynv61NwlBn+8J
-	 1FJSHxtXqSmOWYihKLMMuqFC2InxW2YPFsFDP0HjvQSU0jez07beg124QOOobqrUfbbR2
-	 xvhuB3gb9KNclfwtS463mGNuymGCKY7P7g2OPb5GgwCRNott5HczrC84Q2YrpBLbDdw==
+	t=1797074092;
+	b=J2kBBoMtzR+BCasLr4USIZZtWVdbg+j6j6NqZxfhrHQ7bKtrZ/oLQ10/NUhWsoscUwky
+	 3DFvIQ+O6RTN4t4kNG0nSH/k5yLcKyLzY5C2Ystv8Td8PVZb3BHZEbwH7BaN+3xyB0zWt
+	 ymEnkGQqOk7BV7jCr8Mv2QeetZ/JlX4XEizRCfpeAVv/R1d6ewMQgb7zTyzVgAUQTwz2S
+	 G1hTYX4+feRuSt9gEiUVTvqIxNPZag+fMWYZI8EKZoCTwX805IlUHksCJwfrWCe1Ed9iO
+	 qnAyHekbTe5Jj8DYYc1No+Emm4V9GhLU2Ns4XORnEimfiHZ0CjiYlAE3HkARTsEKlZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797074077;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=xSIF7v3Q6U31guIzgDFo6KQVZWXKkt7twleLyEgyezk=;
-	b=UJEvuv4bWQ162hOyaSGO78VFmvgi9UEBIgBAuWRThiPPldlwDJbJDX7J1y5bfK5UYwf4
-	 LQ8ViQKiDx46hhG+t8qjvFTEn2dnl2MYgfx/q26CxOG7Q5VdGlAYJnumdv6LfWBg3ujNY
-	 f9Q5OJHTtm9WGV4nPTMcEugP5LgwQd8dPH+ksGTJO3OyfekCvax8o1EVmjvdfF126XFya
-	 UAk9Mmwxm9yB9HRsGC1E0Uvmb7q4/hDR4HIpPR9iOwflcWZwvX9Lu8yK1jN1lPhQn/BCE
-	 Jk3Br3a6ngy5g1DUJqdel326q0P81uRWQavc/zqsVcYqqSecWOfwgDNwzmdhLxzKElg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797074092;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ZsJU6UYvvGYcXrRSx2rsYwVjT1UTn4NdvENrbP1WdEk=;
+	b=qXMoMLEjnVfd1H7x9TcuYL7NDVsmJiYHHsD1BiOf2uVTnbp/7GIo2/onwaF9OU43dNrk
+	 Tn7tQbLOVZtBR3YCuOaQhagFEsEGceY0X2YnSp2WmaXN4ZXgvt3p6ChD24Cm+4hN8t43+
+	 53j1Tavk1twEOnQXUpsrcgzhWc7Tl58G/KJBy3jljZv/1WX6+uUD+9VoqKBZo4NMvJUvw
+	 wfng6aLCIHffY34Pb23TDXXagbAZzndA4a69ioTsxH8jmDzix8tExnYQTugFp8ScG55Dc
+	 dDuwF99599xeAltAV4ISYXa3+XJUn3V6CeCnaZPvhVxYhhuVbxb6huP4Zsh5ywkOmJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=V83rBKzy;
-	arc=none smtp.remote-ip=44.246.1.125
-Received: from pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.1.125])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R+wHZ3tU;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FFCB606A32C;
-	Sat, 12 Dec 2026 11:14:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FFCB606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 290CA606A325
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 11:14:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 290CA606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=V83rBKzy
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R+wHZ3tU
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b877050391so972351a91.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:14:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797074076; x=1828610076;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=xSIF7v3Q6U31guIzgDFo6KQVZWXKkt7twleLyEgyezk=;
-  b=V83rBKzyVEWfkXohO/5XvX90HIHrQTKL+epFarIvaLTKZoJqmuN2HzPr
-   XQKtHRg6HO2imRheLicL3vG3QEjjUtkx0aVriu/jp5NqOJMEkcP3+do7/
-   D4OP604pa3lkHuM7916GqV7H/F8NY64j6fFBgLH1+22U28LD6onvOiAO5
-   OBcbckjbhWWMH66MRCEJBp6/I4VI2KszXInkamWFxAeVYxpCDtKTgzPBX
-   zZZWT6y7SKlbFbmhk5PnOFQ3NiRwKv5/C5ykFnY4y3NQBqhBU8od9uMf6
-   Ujrugj1EpJE3moK7hqtBDWxwHJ575mCA7IQFHAWoJf61+bsJW2BEj+zLa
-   Q==;
-X-CSE-ConnectionGUID: djIfbudpR2e9kyKVeBZMog==
-X-CSE-MsgGUID: ZNwdyoRBQR2C2/seBl4bHQ==
-X-IronPort-AV: E=Sophos;i="6.29,96,1794873600"; 
-   d="scan'208";a="36726033"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 11:14:34 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:11890]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.8.157:2525] with esmtp (Farcaster)
- id 634b656b-1103-44db-ba31-9d4c321d0f02; Sat, 12 Dec 2026 11:14:33 +0000 (UTC)
-X-Farcaster-Flow-ID: 634b656b-1103-44db-ba31-9d4c321d0f02
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 12 Dec 2026 11:14:33 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 12 Dec 2026 11:14:29 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	<linux-kernel@vger.kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
-	<robin.murphy@arm.com>, Andrew Morton <akpm@linux-foundation.org>, "David
- Hildenbrand" <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, "Jonathan
- Corbet" <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, "Randy
- Dunlap" <rdunlap@infradead.org>, <diapop@amazon.com>, <mancio@amazon.com>,
-	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
-	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
-	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
-Subject: [PATCH v3 00/23] nitro_enclaves: Fix enclave release, command retries and the CPU pool
-Date: Sat, 12 Dec 2026 11:13:50 +0000
-Message-ID: <cover.1797062400.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
+        d=gmail.com; s=20260707; t=1797074091; x=1797678891; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZsJU6UYvvGYcXrRSx2rsYwVjT1UTn4NdvENrbP1WdEk=;
+        b=R+wHZ3tUcx30GYA/yITvvTQk9xgfqGPL6uNB7MX1eWuJmpbyEUVu/DCHxwvj9fWidF
+         mvDCYYJTeiLMNTsHBKHQMfGRaZOBQdV2/UlOMhZ+C6AEHMeEAk7C/tatIbSBOjxoFeeU
+         dNF9UcseoJyKpYLFKX21v13cwJqrD0fgxM3AeQbyPCw2sWRyqjgXlh2MXHy95sM3sy3D
+         1kCOCXsgiKfE3MoX7EQ9vTagp8ecPJ77R4wXKkLvED+QMis9+wIX9FKSZK8Ldp6GIvck
+         8e3cfMLPRc8rbwp+RmWZtjWZyB33qjIvt7OD8nXgyJqn5JSwe7ooMq+rBpbTtGhnOlHJ
+         pSbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797074091; x=1797678891;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZsJU6UYvvGYcXrRSx2rsYwVjT1UTn4NdvENrbP1WdEk=;
+        b=ri98Sw/GCi99G1qZSZqc7PrVoM7sdT6lRsnCyIaOiHIt3UJf1N7tyK1s3laBONO1wP
+         v7x/hx+0ue3/Dqn9wYyfE1IQFrDCc7yzeEiUDqRRo4+Sz0Q5xBNWsX3rY3Bln9/nyqk2
+         c9FH1uUqNRCqlzUhXYLLmK4KEQtH/2ADplV7asQ5B0xfz+yyYhGZqsVrV86KmIIqqD5z
+         VRYgfy00h3MBEiRM3hJlrSn65c/DOzt8BfnwbmqHAsZTZodD0XyTD7m9ZSITep3lmS/N
+         VQwQGGz1Yhixn7vi+0pdS+zyB/kpsZ0oR2m4+Ex3MNwtImCVzsQBoF8QbMjPQyfm+1GA
+         TvuA==
+X-Forwarded-Encrypted: i=1; AL+hErHWZXdxBwhK/BVlSzie0ihPFCjVldef3/rOJJwGeh8qFt41aYLsPmN+lxLJsckHgJi3RUlg0Vdq4PEcYHU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEgWcdXJeI3H64MotOfDBTGvwBQ8FeXj45QzSNDsSuaGKjWGY8m
+	Gw2AqH35IJevDhADjLsFTaHBBtw8v5tIq61Vfafw0MYCFlXF5axWufpn
+X-Gm-Gg: AZFdTZfD+NA4qPJSCu0XsnkMLyOv9r53D8hMYPosJwDpM5YQTfjQ00OpwNKXv5F9xz/
+	+bwPyUyJNxUIuNSrSLUhCpQ5V5TIqMLnEzhwKiAv8cwSieKy1/HaRlgQndo4x/tjVgDf6aLwh12
+	j5ldfdAKrJ+mkgpdip4tF0JHHe6oi9KhMXbrWKmzMOHlddGjREmVMlVkX9T85Jc1tWoF2HRfdTP
+	0lO89jh+plPI0sTy7nL+q8oMC2h3h3luHB7jhdpmxm9hKVgvCV+g3mYhljft/nO4mEy/1l8mm9c
+	ccYQAQJAq2xsLl/4+H86jPOMD6/A99KJJ+GJSU+nGZNbmvV54Fuvrp44TpdRy6MC2Seno/5ur+R
+	sA9GLtlr4CeBI8/o61CKqHq9CHIOBsrc6fiZ+H6T1APlSEQ7MYHOqopLVEv1qU++47UytOax+AD
+	EI6c7dBUcJ6Q5pCyHHjowyaDjoUxq+5uB0Jkk98OkqeRxPHhAVGS5U8Ngkg7uIa5yr1l0t7LsOt
+	HLQIqqE+lFDOWngoR/hn4262U26zuHo/prHwwkSJpCpxBwkmMmCeA1SzAQJWhNikEdtzmEPTSN1
+	TryFzAbU5OXqyJJbrEPnYHcJCMigyGX1QrxGiR2oPqV7y1nS5JcAhb+onjqg
+X-Received: by 2002:a17:90b:3f8d:b0:3a0:cca0:4a8c with SMTP id 98e67ed59e1d1-3b8dd738941mr907972a91.7.1797074091406;
+        Sat, 12 Dec 2026 03:14:51 -0800 (PST)
+Received: from X870E-AORUS-MASTER.kkp-group.com ([2400:4053:d960:1a00:fc86:6903:8c67:e17b])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf0e7c80sm8122991a91.0.2026.12.12.03.14.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 03:14:51 -0800 (PST)
+From: Shigeaki Asai <asai.6265@gmail.com>
+To: kuldeep.singh@oss.qualcomm.com
+Cc: neeraj.soni@oss.qualcomm.com,
+	andersson@kernel.org,
+	konradybcio@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	sophon@radxa.com,
+	konrad.dybcio@oss.qualcomm.com,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v9 1/2] arm64: dts: qcom: kodiak: enable inline crypto engine for SDHC
+Date: Sat, 12 Dec 2026 20:14:36 +0900
+Message-ID: <20261212111436.1509928-1-asai.6265@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20260707-ice_emmc_support-v9-1-701c86f3c25b@oss.qualcomm.com>
+References: <20260707-ice_emmc_support-v9-1-701c86f3c25b@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,84 +107,35 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-While working with AI on the nitro_enclaves driver, it stumbled over a few
-issues in the code. None of them are out of the ordinary, but they all fix
-legit corner cases that are better to have fixed upstream.
+I am running LibreELEC on the Radxa Dragon Q6A (QCS6490). I am reporting
+an issue that has arisen on the Q6A following the commit 2cbc3fca923e
+("arm64: dts: qcom: kodiak: enable inline crypto engine for SDHC")
+that enabled sdhc_ice by default.
 
-While at it, I also realized that the MAINTAINERS file is outdated.
-Alexandru Ciobotaru no longer works on Nitro Enclaves. I'm taking over
-the maintainer role instead.
+Issue:
+With the device tree (DT) left as-is (i.e., with sdhc_ice enabled) and
+the kernel configured with BLK_INLINE_ENCRYPTION=y and MMC_CRYPTO=y, the 
+system resets during the boot process without any output, and then 
+enters a continuous reset loop. No eMMC module is inserted.
 
-Alex
+Observations:
+I have confirmed that the ICE probe completes successfully:
+  qcom-ice 7c8000.crypto: Found QC Inline Crypto Engine (ICE) v3.2.0
+  qcom-ice 7c8000.crypto: QC Hardware Key Manager (HWKM) version v1
+  qcom-ice 7c8000.crypto: A supported HWKM is not present. Supporting raw keys only.
 
-Changes in v3:
+Subsequently, the system resets when the deferred probe process resumes
+(occurring before the sdhci_msm entry for 7c4000.mmc appears).
+This was verified via UART with the keep_bootcon parameter enabled.
 
-  - Rebase onto v7.4-rc6
-  - Wait idle, not uninterruptibly, where a release, a slot free or an
-    unbind waits behind another slot free (Sashiko)
-  - Charge the region tracking arrays to the caller's memory cgroup and
-    size them by the regions the slot can still take
+Environment:
+The kernel 7.4-rc6 with https://lore.kernel.org/all/20261211-dragon-q6a-feat-fixes-v2-0-213d08b9c7df@radxa.com/
+patch series; boot firmware is the Radxa WP version
+(BOOT.MXF.1.0.1-00549-KODIAKWP-1).
 
-v2: https://lore.kernel.org/r/cover.1794820000.git.graf@amazon.com
+Workaround:
+In LibreELEC, the issue was avoided by disabling sdhc_ice in the Q6A
+device tree (with MMC_CRYPTO also set to off).
 
-Changes in v2:
-
-  - Rebase onto v7.4-rc4+
-  - Move the MAINTAINERS update to the front
-  - New patch "nitro_enclaves: Request write access to enclave memory regions"
-    to require write permission when pinning an enclave's memory
-  - New patch "nitro_enclaves: Online and offline pool CPUs with no pool lock held"
-    so that no driver lock is held across CPU hotplug (Sashiko)
-  - New patch "nitro_enclaves: Free the CPU pool when driver registration fails"
-    so that a failed module init does not leave the pool CPUs offline (Sashiko)
-  - New patch "nitro_enclaves: Free the CPU pool that ne_exit() does not see"
-    for a module load that fails or an rmmod that races a ne_cpus write
-  - Add the Fixes: tag on the interrupt setup reorder (Sashiko)
-  - Clear a rejected boot-time ne_cpus value (Sashiko)
-  - Refuse a CPU list that does not fit the parameter buffer
-
-v1: https://lore.kernel.org/r/cover.1794300000.git.graf@amazon.com
-
-Alexander Graf (23):
-  MAINTAINERS: Take over the Nitro Enclaves driver
-  nitro_enclaves: Release the reference on a rejected region page
-  nitro_enclaves: Request write access to enclave memory regions
-  nitro_enclaves: Split freeing the slot from freeing the enclave
-  nitro_enclaves: Ignore the reply of a failed slot info command
-  nitro_enclaves: Retry a command the device asks us to retry
-  nitro_enclaves: Stop sending commands to a broken device
-  nitro_enclaves: Set up the device state before requesting its
-    interrupts
-  nitro_enclaves: Online and offline pool CPUs with no pool lock held
-  nitro_enclaves: Wait for file operations before unbinding the PCI
-    device
-  nitro_enclaves: Let the region tracking arrays fall back to vmalloc
-  nitro_enclaves: Do not return enclave threads to a replaced CPU pool
-  nitro_enclaves: Do not report a torn down CPU pool as set
-  nitro_enclaves: Keep the CPU pool when the new CPU list does not parse
-  nitro_enclaves: Put the CPU pool back when the new CPU list is refused
-  nitro_enclaves: Initialise the CPU pool mutex statically
-  nitro_enclaves: Free the CPU pool when driver registration fails
-  nitro_enclaves: Free the CPU pool that ne_exit() does not see
-  nitro_enclaves: Build the boot-time CPU pool once the CPUs are online
-  nitro_enclaves: Set up the CPU pool under the CPU hotplug read lock
-  nitro_enclaves: Let 32-bit processes use the ioctl interface
-  nitro_enclaves: Index CPU pool cores by sibling mask
-  nitro_enclaves: Time the wait for the device to turn off by the clock
-
- MAINTAINERS                               |   2 +-
- drivers/virt/nitro_enclaves/ne_misc_dev.c | 837 ++++++++++++++++------
- drivers/virt/nitro_enclaves/ne_misc_dev.h |  24 +-
- drivers/virt/nitro_enclaves/ne_pci_dev.c  | 240 ++++++-
- drivers/virt/nitro_enclaves/ne_pci_dev.h  |  47 ++
- 5 files changed, 885 insertions(+), 265 deletions(-)
-
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
--- 
-2.47.1
-
+The problem was investigated with the help of Claude (AI).
