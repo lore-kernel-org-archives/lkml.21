@@ -1,95 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797099810;
-	b=CrbsvxkaduQRcOLBFKj/mL2q1UKhbGEJoAg6cFjDn/VuoDy2A0Wdp6rjfUvcgA92/8qQ
-	 TGtSU67fmX3XLYsgDof+lqNLxzKfrMtuCsL12uthxgA81L05z6shUhGaTyQOHfXgteg6o
-	 40UTGI2h254Rp+bp7t5Pi8atlh18FDp7dBvu3J42AfH7a0krAO2yeDKAMd355vZxd9y4M
-	 AZ9k+GEpWZV63JzrasA7j2r6dG00SVN0FdJRL+k31Qwj/0e8c3JrS3T1MAvec304UNZUn
-	 sxTwLvfOjpCU+7iFVzJqIdPvVNJcAm8UzvxZeMDK7t/g/5AESdvoZLfwnf0dj6yCsOQ==
+	t=1797099978;
+	b=wO+PhkUm7ME0g2aXqGkxT3mWlh9Nd3+Uy6eYU7S1jBQ3YbPnRZKn9ArgVdH5CBtarDWN
+	 hiAkp4rvO5D6KUSVdaklWq8ATJOrGMWSJvcRYX1AJV2ghcVl3XN6mbSSr/OnHEkAs1IfT
+	 oiTXu6ii0OUkrWNomusdo0nTknLBWaDJU0gMS1FQFDPt35rW8cF479Oxpwe59SktOhl5c
+	 8/fpYrUiA+TIjvkej3V8y7t6cQgfJaDXJkM46agQZjneNi/HC5Q16+Q3BM3VPJm6arVd4
+	 Rhe5Kd/2tfzZmlVDYfN0ZmBN7/3GsWUan5olRFtB5b1uXnCs6m2q6s33QWGLtfmaQgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797099810;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0Oc3XUqeWt2DV1E2DMxoKmwoBmqahqQ9CvyFcCTsm6E=;
-	b=pqVh30vWJxFHbD6c3ixARcnm3NdczuI9rk0lAgwKcG2uQXixL8spAQQmdAKFxTdqPBUl
-	 TbogLXcUHiUSAQOulRP1WNIXIb5eRjMMc/kt0Mb8enPRBl4aXU+hfZCVa99WIWOKdA3g1
-	 xX7Q3vbl+WkaKJ/G2cRkkKH4/IiRvZkEX75WdMOsYtzMdjRUFf85J0jWDYGBOQqPC/fEK
-	 74T7LBbScYrBxW1cyhx6luaTDXpfAOWFHmrmAmtrljcTkpLNRwPhanQr13eL69wtAlTOU
-	 SE+lVpLNUwmF/sz1jm2aa2D7GvQ5H4ry9XLmLTpG8U9C1yKoQsGRSOuH5uzWdYdwuOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797099978;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=uSc2inxCbf8Z5h7gekOUazG6WouppLbHWQ93hy9WRQY=;
+	b=bolzKmDW/1pPCUHiuc4Ckerhxvf0twZHzsEy+zGuA2B5D7wNwjAWPOYb6/Tyf1DSn/kx
+	 eZpErRsr3xjLd561zhHzdMleELM1qJRX7/TzI8YG97kG/RAgMEzQA54YvSuXOHjQrNcze
+	 KptSmTclVJ1s7U7ls1xwf8YK7DbYnfQJn3dGmYzVLCS7juRXZi4TsBTUoon8KyktE9s5V
+	 NOWBR1yc2LlY2oTB7910ZwD26SVJmcbuwOdlvxBKvJ56MMcgd2JivXoVsKRRuXrFvJXb/
+	 ckNM8gl98QsbtP2AdZhnfj8jB1utrv52oH+WRL0YyELo1x+SOas9++ddcmI35YkJIfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BlxgfYZg;
-	arc=none smtp.remote-ip=209.85.167.46
-Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=d9wm4mLz;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3474606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 18:23:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3474606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B0E606A31D;
+	Sat, 12 Dec 2026 18:26:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5B0E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BlxgfYZg
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c3a381c84eso1418737e87.3
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 10:23:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797099808; x=1797704608; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0Oc3XUqeWt2DV1E2DMxoKmwoBmqahqQ9CvyFcCTsm6E=;
-        b=BlxgfYZg34P/xaLafl/n/yhJYlQjH1NvRmmEeLbH5gKjVLqnQf0v50PmRaFD7Ow3o5
-         fQ6p8n1qIgSByI++ryAil/A+N89SYQYI79xXwfg6zS3Ak6DFeFjR8McyK3XTE9zfIzsS
-         ouUBwPsyTa/7Dp5imKSi79jP1i2E/Ql2IKoP8K2l8VpwYh4lsceCC+JO1VUTeyocVE62
-         V+zjdRggv6VYFD7t2KS0FACeMJOSn/MpGt2XIm4e2QjR9QYAN717nPo8efdIx1nZpFUp
-         /2nDPRb/VJyxlG/kJ0o+EUUGbc3n2BcRuNztHlV8mxo95onXXS3r1s1Eok0Pj7T9nB35
-         x42Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797099808; x=1797704608;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0Oc3XUqeWt2DV1E2DMxoKmwoBmqahqQ9CvyFcCTsm6E=;
-        b=ovQCfhvy+sSbEY219OMeXW6PvMIPHrvZBVQF4Qov2sEHlUumJCFGBn5EiGZkabX9E7
-         HStaIbaTk2eIpBC1hhDyEfZgR3t0Bt+35Vdj2GaQzJESAFirh212zObXMpkiv9z4gkIx
-         eH5NUnjr1YaSoNHfu2v/I7656pU9jj6EPSD2dHu0Ho2Lg8NMH9EFBSQ+vlF9Ofy9wuYo
-         90NkAhGRi2PiA1fkJNP6XX0tLFfZbB1GOFsthbuo2++Tz15440+hHxKg6wFGu1op0K6M
-         CbXeztw+q1X4tiZ2E6Z0Aw24ctFMpwXKTQvrpKNvM8//OxYlzZCBzY24SD6CyFvRBu9x
-         AFGw==
-X-Forwarded-Encrypted: i=1; AL+hErGqYTMvuU341rC1LSSMfbkLxfMYrseCJzGwQWn5MYFnLyasvpGoXwbzKskTyfDYmTpJYy0mjSMxJ590yKw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEsYxP2vrYLbV0UmKWYBw5Qk7Zu5N5SCtaL0zVgFDD/N6kQQIZW
-	Z/Yoq0LH4E9MDvkOphJgTTtTQgvaKt0wtkxHVNXLUXQWaZhCWkQ6FbNm
-X-Gm-Gg: AZFdTZfH8wMX6G7Ek+jca3N6y00V3e89klXNAND8U3iwGlnZ7eKGai9Rm6Ur0um0vrP
-	q2KnGTu3nNeqGvhLvoQD9tgiWibTUu0zFTpL2g+jC0i1pvOJ2D1aGj9uSlJusLaSXqDTggIa21R
-	8F9gcj+UWA4C7J5+0Ag1Ccc6JNpsxEC+C+bzVkYI4e+TfD+cAZjLiosAlFtLNi9klG6U6NR+nmn
-	S0VBAbyZPKeai8HNCp91WqoyCaug6lOoiUj+jOjYm/eQUxrvxTfCZJtmb6pr0Oe9A25rfd2UAUy
-	wTLRk9ktxevlbEW2YPQ/o7sYCBlwI5dFa8VSxqMKaih5aTYe2QphrJ2C/I0HcmXDOAmFihyqp8W
-	dOZW6isZXLb4GdJdRnWW/e2OiidPvZSGUaqQq7WjbHR5TvOqLr+trMhndE0u9MhT6k2/V0rYfaP
-	WSRqS/nZvWpZdBLN+MGxvvq5vzZTWXXJP8iaB5OLjoAOlnnkwtY/2zxDZb5MytDOupMVe5xKCUt
-	/eOVCvNLvDcrTrpcGBnCUKSH7v8WMnBgUT8Hxvsdu6FDgGeXwSsjgh036sbdZZ8D6ijN7/y+ylD
-	vSI8NKuzeZfZi2JeX/Iy48xIf+KeApcW7WQ+PTJnXXRwwhqB
-X-Received: by 2002:a05:6512:2310:b0:5c3:a802:4056 with SMTP id 2adb3069b0e04-5c5189209c8mr301097e87.35.1797099807948;
-        Sat, 12 Dec 2026 10:23:27 -0800 (PST)
-Received: from omarchy ([85.143.146.216])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51ae13cb2sm237954e87.1.2026.12.12.10.23.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 10:23:27 -0800 (PST)
-From: Fedor Rodichev <fedorrodicev@gmail.com>
-To: Corentin Chary <corentin.chary@gmail.com>,
-	"Luke D . Jones" <luke@ljones.dev>,
-	Denis Benato <denis.benato@linux.dev>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Fedor Rodichev <fedorrodicev@gmail.com>
-Subject: [PATCH] platform/asus: asus-armoury: add power limits quirk for FX707VV
-Date: Sat, 12 Dec 2026 21:23:23 +0300
-Message-ID: <20261212182323.894024-1-fedorrodicev@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=d9wm4mLz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797099969;
+	bh=OFWULhTEesxxWFEUOXBRwgoGmMZBA3wYOmKa+GfBiXo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=d9wm4mLz7fFN6XXUI3fX8qDrGWAEXieIV2uN8kUPnPhjWGzaFIM9ZazgYreto0OeM
+	 CIPYwNFQlpRjzsKCrT6gFjvCQwXSz03GhEQ5KegKBvuY/EPfZgkl8WoZF4sj1Tw6Hr
+	 x3kEj4s/FbTTW0ONVV1Oqi/qnF4pIbn0/wMhZ9CJBWq6eitNBoA7WgSDSD+0wqbhXE
+	 ZGZqFIPSPvIr5S2WZLaAGifH2U2nL+FlCzCVFJ2tvG3uh5IohPi+jjhcOVWAi0xN/B
+	 9X9E03+4xxtUDe9sM6VPrXHbCo75mrcLCYjf/zBB+o80Af2azVTr0B7AbqSVo6/+0v
+	 /kbdtWzlClu/Q==
+Received: from jupiter.universe (unknown [100.64.1.62])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: sre)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 6F53717E15CF;
+	Sat, 12 Dec 2026 19:26:09 +0100 (CET)
+Received: by jupiter.universe (Postfix, from userid 1000)
+	id 2118148003A; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+Date: Sat, 12 Dec 2026 19:25:51 +0100
+Subject: [PATCH v13 04/23] drm/bridge: synopsys: dw-dp: Document missing
+ reset line deassert
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,68 +66,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261212-synopsys-dw-dp-improvements-v13-4-0570a9844237@collabora.com>
+References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
+In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
+To: Sandy Huang <hjc@rock-chips.com>, 
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+ Andy Yan <andyshrk@163.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
+ Damon Ding <damon.ding@rock-chips.com>, Dmitry Baryshkov <lumag@kernel.org>, 
+ Alexey Charkov <alchark@flipper.net>, dri-devel@lists.freedesktop.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, kernel@collabora.com, 
+ linux-arm-kernel@lists.infradead.org, 
+ Sebastian Reichel <sebastian.reichel@collabora.com>, 
+ Sashiko <sashiko-bot@kernel.org>, Ricardo Pardini <ricardo@pardini.net>, 
+ Andy Yan <andyshrk@163.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1741;
+ i=sebastian.reichel@collabora.com; h=from:subject:message-id;
+ bh=OFWULhTEesxxWFEUOXBRwgoGmMZBA3wYOmKa+GfBiXo=;
+ b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcCzfDw0DKz5Dnt8LDZLiymQJKfnEQGWc
+ 3vNBR4wSRqjkYkCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
+ O/qaJOEP/2nlewL2bkuaUiAFXaipA6pjvz1HiSG/DZgmiSUUC+AUjGFW6AL8wPJ6hhxJASY0hJb
+ LNqUVTQYmutIkiNTNhO2ibv+WH9POghpJldo918JZThtT3+60VcMBqoND3c8ISPWy361xVQIvqM
+ GiGXgv1kfiZu5EFgdf0Uw13HxGZ21PESX2H1moRJ8W2tLBpuCehN+QJEIHNTwdm4XtES43xsqZY
+ JRd8BWmW02i+TsUqmzv6C8R69rnIgHIbY//tBKMAb+lZSzbqo0ZlkgX4Rd/9eY8dGozSSIhDKMz
+ jQZcRnZ7oPJe28Cu8fBSfNQXkynjMa6EIepQ+61lhga9JAq34JKAu01o2nukI9I4RjZf1wcl582
+ +R1ExksMfhhFibjY7d5YHYUCukHZ0NXgaGmeQnklUFvuANaKUpToDoqMFYhRnHRnIRBrSM8Vc06
+ xuWvXuWpLzp6vpY4yNYvB9194CNMM6Co1jWO+cfKkoSem0c/RM4ELonyDPUg++tFLR9CBdym6Hu
+ tAw3nWg+RsCwHo58f6WNRvmyfHRBwTqUi7AWtl8NMyygCventTn0Ww9MfrDViZcspeU0N0LwvCJ
+ S9C/w4JMqLdkPgqzOy/pwXcwMrbHPg085mPmEE51/4kLnfVmW5ofyPSiykUrfDJWUJSBqqjGNyw
+ Jbysio8ISU9f3yfYC1+MlAw==
+X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
+ fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
 
-Add a power limits quirk entry for the ASUS TUF Gaming F17 FX707VV
-(Intel Core i7-13620H, NVIDIA GeForce RTX 4060 Laptop GPU).
+If the driver uses devm_reset_control_get_exclusive_deasserted() instead
+of devm_reset_control_get() and thus automatically deasserts during
+probe, the SoC will hang when the device is unbound.
 
-Without this entry the driver logs "No matching power limits found for
-this system" and reading the PPT and NVIDIA power attributes returns
--ENODEV.
+This does not happen, when runtime PM is being used (not yet supported
+in mainline), which suggests the power-domain involved requires this reset
+line to be deasserted.
 
-Limits and defaults were read from the ASUS Armoury Crate configuration
-(ThrottleGear_FX707VV.xml, v1.0.3):
-- AC: PL1 28-135 W (default 115 W), PL2 28-135 W, NVIDIA Dynamic Boost
-  5-25 W, NVIDIA Thermal Target 75-87 C
-- DC: PL1 25-45 W, PL2 35-60 W, NVIDIA Thermal Target 75-87 C
+Even with runtime PM there is no guarantee that the power-domain is
+disabled as it is shared. Considering the power-domain does not have
+the reset dependency described in DT, document the problem but leave
+things in the current state until a better solution is found as the
+reset line is deasserted by default on all supported platforms.
 
-The issue was diagnosed and this patch was drafted with the help of an
-AI coding assistant (Gemini); I reviewed and tested the result on
-hardware (BIOS FX707VV.332, 2025-10-01).
-
-Signed-off-by: Fedor Rodichev <fedorrodicev@gmail.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Reviewed-by: Andy Yan <andy.yan@rock-chips.com>
+Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 ---
- drivers/platform/asus/asus-armoury.h | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+ drivers/gpu/drm/bridge/synopsys/dw-dp.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/platform/asus/asus-armoury.h b/drivers/platform/asus/asus-armoury.h
-index 8a14c1a30..12297a647 100644
---- a/drivers/platform/asus/asus-armoury.h
-+++ b/drivers/platform/asus/asus-armoury.h
-@@ -1227,6 +1227,33 @@ static const struct dmi_system_id power_limits[] = {
- 			.requires_fan_curve = true,
- 		},
- 	},
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_NAME, "FX707VV"),
-+		},
-+		.driver_data = &(struct power_data) {
-+			.ac_data = &(struct power_limits) {
-+				.ppt_pl1_spl_min = 28,
-+				.ppt_pl1_spl_def = 115,
-+				.ppt_pl1_spl_max = 135,
-+				.ppt_pl2_sppt_min = 28,
-+				.ppt_pl2_sppt_max = 135,
-+				.nv_dynamic_boost_min = 5,
-+				.nv_dynamic_boost_max = 25,
-+				.nv_temp_target_min = 75,
-+				.nv_temp_target_max = 87,
-+			},
-+			.dc_data = &(struct power_limits) {
-+				.ppt_pl1_spl_min = 25,
-+				.ppt_pl1_spl_max = 45,
-+				.ppt_pl2_sppt_min = 35,
-+				.ppt_pl2_sppt_max = 60,
-+				.nv_temp_target_min = 75,
-+				.nv_temp_target_max = 87,
-+			},
-+			.requires_fan_curve = true,
-+		},
-+	},
- 	{
- 		.matches = {
- 			DMI_MATCH(DMI_BOARD_NAME, "FX707ZC4"),
+diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+index c4b78f5662e3..bb5cddf9cb02 100644
+--- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
++++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+@@ -2087,6 +2087,10 @@ struct dw_dp *dw_dp_probe(struct platform_device *pdev, const struct dw_dp_plat_
+ 		return ERR_CAST(dp->hdcp_clk);
+ 	}
+ 
++	/*
++	 * This reset line is deasserted by default; asserting it hangs the SoC if the
++	 * related power-domain is still active.
++	 */
+ 	dp->rstc = devm_reset_control_get(dev, NULL);
+ 	if (IS_ERR(dp->rstc)) {
+ 		dev_err_probe(dev, PTR_ERR(dp->rstc), "failed to get reset control\n");
+
 -- 
-2.56.1
+2.53.0
 
