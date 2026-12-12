@@ -1,91 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797100117;
-	b=SfhJmfh8kuOYSby/yK+NFkO1bGKOpEjhn7HcMAOIy49fZfDcPMt5LSa8Nf6NwqW3LsXW
-	 hAnDoxtz2vOnz1TcksHko5wJZlw1edWXR25mqucsvnBvaQPIBYc7lDGF0N+QZFzrmBreh
-	 PoxxV9NgvoCZz7BbNMvdYT1TKMeGga6hh/RkHuUeIdjwKZteG6GbdjcjFRIzUPBOgOqKh
-	 KaOfdUohzPEdub+qGwyK3ftsbs6pUnpORV76zhMnFWBx9qsnO+MZuQ0vWqev4ovC7ZUWo
-	 x48CRZ8/NGaPhlccAnqzELkqe4nEE6Buoew7TrQ+VDg0GRD81mchEoPYQMqlDVqos+Q==
+	t=1797100174;
+	b=4SuKnP0qUW9a67jT7yRtzSCosp7ofkIL3L68awHAevuSzQvwTSUl6E/ZEmk5gtLXjwj8
+	 7gxz1v13GOrmbky5EcmEAfT3VqxeoDspUrJNLhFSG9Lk9xIWAPb7SDaAevJZr7IQbF2RG
+	 oSbfhZBSes9V804EHnMHTM/Gbnpyo0C1rOLDS/W91tcnuQpOngOzpk2C4KP7BuksZtD2Q
+	 59MEzh84TU5BaUS2qrqT9ovO+FycBAUpAcGGkAA0grBaI+qZhLbViA0ZV4I6YemSTNEbm
+	 OZfBUvj+C7OrzET7UM38+Zn5yWxpFGT1F2twfSL0i2RysPEzDQNVmvSTOWKDLv/ohKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797100117;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=b7iE9ofbdER536j1PFlcsTlyZc0b1gO/4l8rvbfq9Zk=;
-	b=sKtD+msp+frAUh+BVBGd6QGZeTyzdTSCiOkL742uUjSpXkBleZsQBMd97bEd68ont7Ep
-	 an1+HTk5goX4epXlELMQ8YtWYCaDWqV1FVYQjCW6XoOleZuC5Zv004t45nBrl8qqAnAKm
-	 KTjaRLuGurNVMsI9/muP+EkqJ2uCpKEpY6EZUOV4TUCIVBZcKe5vlnuvYi2b3EtLmK2lE
-	 qSxiIg62iTyErzYQA6PZscGj7pFdZM6oLQA/BpPdkik2o8VgReEhdd0GDowUbBtw3rJA/
-	 LP4p+cQuU7OSIhMX6yzCPDvj720ar52fK60HwvTkKD/EfbCuWACtbrOjr0uw9aPuaOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797100174;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=RDTZ1i9hH9yoaW20efaAnRgYAjXBcRoGs4XSC7z/r3g=;
+	b=XuDoUrqTkSwH/RXRWpBXTfJ3jJo0pmwQRSzMgA2+oGKZ7mQZ5RXs5P/VplAmx4eUbwbF
+	 XoPk2UM21mW8YmHTBki/qmEZc6ESAQUoVKAy6e+5w64TugVxkacERzZ0lwY5sKTPhbZ3m
+	 RSO3z24/+d8oAk5Lq6TTThwRfh/rmvt08iK+UPu3nFozoo963srXva/H2UHYUpRHu91/5
+	 zaavHW+I3C+X0tnHcwyRsbQsk+M57FiAspX52N8X4VcrVXmacnfV+Vdgb0lfmADiF4el1
+	 KhfSWvl/DfhWzf5EoDLedFuVAL0Ca9G2fUy6OAsm/vOMBtmmNFEb+hqPTUTbx5/4nAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F4Gg6Y+k;
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=lyD12KUB;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F39D606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 18:28:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F39D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3127606A31A;
+	Sat, 12 Dec 2026 18:29:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3127606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F4Gg6Y+k
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c55b2b09e44so314655666b.0
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 10:28:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797100115; x=1797704915; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=b7iE9ofbdER536j1PFlcsTlyZc0b1gO/4l8rvbfq9Zk=;
-        b=F4Gg6Y+ksZbHpT/eUrw9n99YyUWK4VLBhkUc+aDKtmxJsr1WJjUgtA90Hoyd22Lje0
-         bivNrik5hvRAJNYveDDs45REDsPJWpV1mBwI6NdORxitpBpfgNICu9KOOMqPuxSZc3fj
-         hDc5BBfQYJZ3+yKu3l8JzaIafNx9nzNpKkzrM5AnqZ+MnaUwaiwtPg9urWMSn2ThTrpZ
-         pbavySHn8+M5uNKRoOX/Su8wy0JjUS1mdPnzqo/PAdoInn99oOG4faxd8BDWjVM+7N/h
-         t/GiuI8yKB7hbSWDyuJZo9nvmRfWAuHByV7aLjiIy86LGAtHbF3wsezBCaLGqf6+wwA9
-         NpWg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797100115; x=1797704915;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=b7iE9ofbdER536j1PFlcsTlyZc0b1gO/4l8rvbfq9Zk=;
-        b=TNMhVgC/e3G4IItH+j4byUFlBTSgx/JdAr026iouRm/G6sGslwOdO0JAUMHUu8Aj0y
-         nkEXmozxtDtgcs0HR+/zrweWHyeEKw6jfijZtjEEf9/5i50TO4ZsdikkULnTaRnfjZ9n
-         OFGySLNrK4BQ6VPgc3cPHEGLCWyAEwcgsDNadW0bkerUv+WG3/RDjMBuDVdEMBfioOyw
-         kaFi73gMPZkaTB84LySrp5qpEDaMnEeLvFuAEWgrapTrX7Nmp9I4upz/meRIlTf939em
-         sTP3f90V+gfgKVkNw9pu/rjIF7M+x5LDKAU9CAEC3RIEeWjrSktc2n0gkLExsrkcqeQv
-         QWyg==
-X-Forwarded-Encrypted: i=1; AL+hErErB1eTa7OVwuXyUHPIOj/Lw0lGwWfn8Y9bCUGHE95xfkQJjRtNoXHCniUxSJs6QxqP3uwr7LlwEH0BfV8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1m1QSsuChSaTxaFWzcz/AeEbieFvoKbLoXyvbmMPANIRLFckt
-	WDZu99YdSc1/CmQH9p9e30ULh+ue3UanaFAcjWNvyfNYuOqHABnASJwIhzoh16kv
-X-Gm-Gg: AZFdTZc02mcTooWw0tPQuXp1ThyM5l6H4xVkPnJx6djF9eITY/QzV0j0jyGj0OfXbB/
-	aatyOf0qhXgQncR0pRBU/3Dol0Mpl16aByGqbahAAfiHzo70PiJjbStzbHcHlquhrR7ZTESzhyf
-	oeaH1OOuv82QHwCYRlTA2/tOfhTIBEhGDfA98AziaPlHwdAuB4+Eja2xoKq76L7d4Joc/f1QRwW
-	0l/cOmMWSZi/LV1K6Rr2n1s1mN1iLyx3H1vDuWPmQLBGcR72Qcp+P1zt8DU5wr7Dij5k5eyBpwf
-	A5DnyjTF3R1aDOElavTqn5dGOgSV9zXilZIXR/E2wI411CVIhU9y8PWmJgagILWrn/p+MzHeSJB
-	qpfmKjB4PrVXKL3AOeMtuW2Z7mG+jHbIQ+mL16EeDmFqOfNET/RgbrPu5+heuc74HENiJNhJEea
-	BQD/P3yqFynf7lvdDzIujdDmWvWk54WTjMYz6cPf0XQZ/KM2+u7sIU0BXYWcEE8Agkog4MYOA+F
-	l/W8ysSRdnU7Leryv8622bj1BRfn4h3CnGfhpM4vU6YGrUiMDEMVK8e+0t9Tg6DQdgTx2bofTNy
-	dMAMF3J7TW6PUS5bQpmc2cFgGjN58E1YYwCWyERGRddFmY46XL9ii8B8/vcUF35JqGUvhSf+wWU
-	I/tF4bA==
-X-Received: by 2002:a17:907:519a:b0:c52:3373:80bb with SMTP id a640c23a62f3a-c55f3841e88mr100505366b.6.1797100115274;
-        Sat, 12 Dec 2026 10:28:35 -0800 (PST)
-Received: from localhost (89-68-83-101.dynamic.play.pl. [89.68.83.101])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d099265esm213321966b.48.2026.12.12.10.28.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 10:28:33 -0800 (PST)
-From: Michal Gagos <michal.gagos.dev@gmail.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: linux-rtc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] rtc: ds1305: Use %4ph to dump alarm registers
-Date: Sat, 12 Dec 2026 19:28:32 +0100
-Message-ID: <20261212182832.12732-1-michal.gagos.dev@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=lyD12KUB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797100171;
+	bh=ryJUxzVvoMcqOCaG2H4pIXVsv1WyAY/6XFqWEC3ZZ+E=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=lyD12KUBvzfmpWMj+mA/zKQCAulHiOEnrhF2rWQHk/PFIODMQO5mHh2M1zKjn5rSd
+	 hdqJ/a02fIX8nftv9KOXVcXBE/uh3L9zjf3nxBfEP0axRzidpbQcAsZ0QN95VUSnuc
+	 D0EvWiI9DbnbnKur0hfAZ1hbLACxCrKig0rjJ5ORJ7WgOp4wkHu5Yg+b7EWmMEG+ZB
+	 fw7FSPBSFlcvM5wNUD+lH3wDUJSiZSZe61XOCjMOwHmQJ6cJqY9ze8jlqhgcHp9xSY
+	 7lGy6FT+MJQNAllj/UehZsPrsoFPhqYxqf2eVCB0/HTkVhDMQRUJE0J9XkLn+/xXnV
+	 7+/lxVSYhuowQ==
+Received: from jupiter.universe (unknown [100.64.1.62])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519)
+	(No client certificate requested)
+	(Authenticated sender: sre)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 94DD317E3CB8;
+	Sat, 12 Dec 2026 19:29:31 +0100 (CET)
+Received: by jupiter.universe (Postfix, from userid 1000)
+	id 3BCB6480069; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+Date: Sat, 12 Dec 2026 19:26:07 +0100
+Subject: [PATCH v13 20/23] drm/bridge: synopsys: dw-dp: Use regmap_set_bits
+ in dw_dp_send_sdp
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,43 +66,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261212-synopsys-dw-dp-improvements-v13-20-0570a9844237@collabora.com>
+References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
+In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
+To: Sandy Huang <hjc@rock-chips.com>, 
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+ Andy Yan <andyshrk@163.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
+ Damon Ding <damon.ding@rock-chips.com>, Dmitry Baryshkov <lumag@kernel.org>, 
+ Alexey Charkov <alchark@flipper.net>, dri-devel@lists.freedesktop.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, kernel@collabora.com, 
+ linux-arm-kernel@lists.infradead.org, 
+ Sebastian Reichel <sebastian.reichel@collabora.com>, 
+ Igor Paunovic <royalnet026@gmail.com>, 
+ Ricardo Pardini <ricardo@pardini.net>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1402;
+ i=sebastian.reichel@collabora.com; h=from:subject:message-id;
+ bh=ryJUxzVvoMcqOCaG2H4pIXVsv1WyAY/6XFqWEC3ZZ+E=;
+ b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcCeQZ/C2GZNIL9noQCZhtCzCnA/yW1QW
+ P27U2cJ91qVbokCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
+ O/qag+IQAKm5qnNmQABNaw0QC9k+TfWfA/MJnUD2G0xDw/6zZG1p7G0E7qDW5wn7r6ZLq21FEJk
+ DD3h1W3ggoiL+qrpzKnOiZA5BjnEvQEO61Vpq2uJM/W0ULnL0QeoX7Bm5KMXhvWU96N1oYQj+uh
+ zXONqmfNsOtpBRZ/Q9r2H/LK1C4gW2nX/+bYFdynxrFgK/ar9QldJSe40eh7uf76M9WKq6ELkbd
+ l9b6N+4dfdtkQvNX1xauWsTTvn1w+/aumY0dQ2v8hnH+TKAldmkz/ccrDMesrt0mkQ2eCuBPYcJ
+ K5TutKvJNQHctSwCNIyrwXQ+K+N5oJg16gZHHe2BL61ci4mmKtlbsQr1BD1WP3gT8u61V0F4yFb
+ bgX1FzrM0QKZbAWq8LvMJxOGaC0BUrUQBPFS9o4CxuKZ3UmRWclbi8/XCEk/vHEJJxuyZ2qPkW9
+ ZJSH0UGWaWwRso0aaXPC+wGeeNLohu7VWSr3vwN5Iqdp7h23fJgtvjW5R+6pFAMaHVjTVWcC7no
+ KCif9YXo/wes7tHPitvrin+1GEEHG6cCIjAo1TavFCGM7C4e5RBtu581oCjPpxVvLMx68Jsfm46
+ bXJu9YUpzXRfDBgpEEQ3ii7a+rK1GHeSce2cSM6idTxm6rbFjOjXNpDrbmddb/Bq8G8tZVNe121
+ SZm0tHUkQ6kqZDTliavYt2Q==
+X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
+ fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
 
-The register offsets DS1305_SEC through DS1305_WDAY are contiguous
-(0x00..0x03). Replace the manual byte-by-byte hex format with %4ph
-format.
+Simplify dw_dp_send_sdp() a little bit by making use of
+regmap_set_bits.
 
-Signed-off-by: Michal Gagos <michal.gagos.dev@gmail.com>
+No functional change intended.
+
+Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
+Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 ---
- drivers/rtc/rtc-ds1305.c | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/bridge/synopsys/dw-dp.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/rtc/rtc-ds1305.c b/drivers/rtc/rtc-ds1305.c
-index 20c6e4cfd1df..171f0c1b7860 100644
---- a/drivers/rtc/rtc-ds1305.c
-+++ b/drivers/rtc/rtc-ds1305.c
-@@ -292,9 +292,7 @@ static int ds1305_get_alarm(struct device *dev, struct rtc_wkalrm *alm)
- 	if (status < 0)
- 		return status;
+diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+index 741da5d4ec6e..7c528461ac1d 100644
+--- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
++++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+@@ -1068,14 +1068,12 @@ static int dw_dp_send_sdp(struct dw_dp *dp, struct dw_dp_sdp *sdp)
+ 			     FIELD_PREP(SDP_REGS, get_unaligned_le32(payload)));
  
--	dev_vdbg(dev, "%s: %02x %02x %02x %02x\n",
--		"alm0 read", buf[DS1305_SEC], buf[DS1305_MIN],
--		buf[DS1305_HOUR], buf[DS1305_WDAY]);
-+	dev_vdbg(dev, "%s: %4ph\n", "alm0 read", &buf[DS1305_SEC]);
+ 	if (sdp->flags & DW_DP_SDP_VERTICAL_INTERVAL)
+-		regmap_update_bits(dp->regmap, DW_DP_SDP_VERTICAL_CTRL,
+-				   EN_VERTICAL_SDP << nr,
+-				   EN_VERTICAL_SDP << nr);
++		regmap_set_bits(dp->regmap, DW_DP_SDP_VERTICAL_CTRL,
++				EN_VERTICAL_SDP << nr);
  
- 	if ((DS1305_ALM_DISABLE & buf[DS1305_SEC])
- 			|| (DS1305_ALM_DISABLE & buf[DS1305_MIN])
-@@ -357,9 +355,7 @@ static int ds1305_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
- 	buf[1 + DS1305_HOUR] = hour2bcd(ds1305->hr12, alm->time.tm_hour);
- 	buf[1 + DS1305_WDAY] = DS1305_ALM_DISABLE;
+ 	if (sdp->flags & DW_DP_SDP_HORIZONTAL_INTERVAL)
+-		regmap_update_bits(dp->regmap, DW_DP_SDP_HORIZONTAL_CTRL,
+-				   EN_HORIZONTAL_SDP << nr,
+-				   EN_HORIZONTAL_SDP << nr);
++		regmap_set_bits(dp->regmap, DW_DP_SDP_HORIZONTAL_CTRL,
++				EN_HORIZONTAL_SDP << nr);
  
--	dev_dbg(dev, "%s: %02x %02x %02x %02x\n",
--		"alm0 write", buf[1 + DS1305_SEC], buf[1 + DS1305_MIN],
--		buf[1 + DS1305_HOUR], buf[1 + DS1305_WDAY]);
-+	dev_dbg(dev, "%s: %4ph\n", "alm0 write", &buf[1 + DS1305_SEC]);
- 
- 	status = spi_write_then_read(spi, buf, sizeof(buf), NULL, 0);
- 	if (status < 0)
+ 	return nr;
+ }
+
 -- 
-2.56.1
+2.53.0
 
