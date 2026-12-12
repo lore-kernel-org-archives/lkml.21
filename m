@@ -1,96 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797037610;
-	b=xJ+9mr9bPpmSTGr0zJ8CrjgoMr9e4kV34m9Y2PmhxX2w0qr4aQkHR73UPE4oxRrXMrqi
-	 qJwid1rqrGNQt3ZJsbjizuOnhA01xt3Wc16l5VJvuhGrXyhqMhXnOKZ+2nc5g43BmdEzE
-	 NEhM4+zqVEV/RRS9sZ/IgLXIQyzBdvHEup3u4ruAyULs10EpROa3iveQHkgasnYwcqTIV
-	 okdZ6Mhqr97PpWVKPLrRS5asOXxAhksJD7u8d83zgys/UV5ZDjrQ5M6D77eJaXlRHm/ME
-	 tiBifFDOAoz9wRH2f9TiQNuMXa6ZuXU5VKygkQcv/ehj10wp0UQDApsxyBYSSIe6chg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797037610;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797037682;
+	b=PbRWmzS8m1INuf3OL18BpCas+84rDzJlrTdWS46TbCt/ZHPYisNulP5sYCOladX9P5Rl
+	 Q2EWoZ1OM8yrnG1Xa3uZ49jB/CkSSl8A2QGB7bw5w19Yyg0NjhHpVuDL5Auz60uxz7NBB
+	 TUT8uvXWJgFvy/hLWDXtAjJ3qSJRlx7OYQVNmMKEtniNb3bqDAIzE3LdMUcjng0K6Iivt
+	 NGydP4Fr8SoNwpLTaOGBYJcGSTTexLV7wTtVcOqrSrDdOYL5RV5itD7Mv/mMdFvrpBbZ3
+	 B26U+IAj7AUGNLnoyhtNybTl1VsNNFhRbpTTf6fx9YcIkPSha8yXnrctniMZ+fi2SyQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797037682;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Content-Type:Date:
-	 Message-ID;
-	bh=ZxKJhDzh/xiZB5sNIuqtB9xGgWJ3LwfbV+oLKJV3txI=;
-	b=woKYc7LcQE4Nwy1WkRvvMDGiezDgosqqU0AwgxDej8VrnMi1QdeKg1KPUbyg413nkBl0
-	 xYQPRvsvvdXDP98n9WciQu+4L4/28R2YADSN0c1HkSLrupg4uuYbEW7jqJcNMu74ulB3n
-	 e+GSJ4q5NyagGt9FyldCHZzFY+Y3lZ8WUGT5xt1yhn2vUizMeBrksilmHHiS1sOqrRxRk
-	 QxFKV47x8bI8PxSGln1Uh3LmGlkv6iuiQgrwr2meacE4evunqohCDnsm172lkVEnKx9vj
-	 Pj1U00au4HhobuJyuaC60XV/boRHhtv6BUEfbzBT7YhyBjB42wRN0DiHQy1Fc9K6l3g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e0iQfoYg;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=iYbww7JWNDpQuMfWl4sEPLOlRadpWYu1kGokr6EJZ+E=;
+	b=QqWIUtR19qUVLhYdaB2Ct8rT50uY68JJr6tl9bXLu2pxXA7oQhieNchDLFYhvuojzH/Z
+	 k0gnB9bVBZCZdz7v3/UeVz3AnyW54qxKXnJusdFh2f/Pyu3oOEdoM/dd2vzh72NleQxB6
+	 QrLAigM+2J9WssD9odX3x4p67uoVAX1IZvdKUDSBgTcs3eMk7DyIrhp9uMjxnfv90K5sH
+	 cciSKJLAD/FVh3jg/JOjgW449nS5qpePdIqEomWaM97yPUmllnmt4Tf1uhVSDtxDyQ/R9
+	 iIh866RjLj5bliO4xmwYfob7N5xj3ksKSK5pvN592HNhj42eBdlU37U17b6FdLfjXTA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WLefh6HZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.48
+Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A942C606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 01:06:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A942C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD956606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 01:08:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD956606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e0iQfoYg
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so1299566b3a.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:06:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WLefh6HZ
+Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-71bb0f27587so970691eaf.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:08:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797037681; cv=none;
+        d=google.com; s=arc-20260327;
+        b=UxOZXtuyfuCYbsjK/sKxynDeBXgkZTaCyA0kHCmGZG4asJxXfUxXCjOPwALjpAxI+x
+         /Z/ive21tD/deGClIlt/f+rNskDxkitNj+xJ//lzcWyYx3x8G8OpfkCA4+VOJ7e7ExXY
+         3txbdNRvhZ7fUou5q17UqVUwDVH+VeqXbRmfnDzTmEfKrXIP6Gg3hu6gH1zfDELJLRDB
+         7e5wWQnqsI0GUtXXUIyHKuxJYJ1+rPRSsq7X1e/GEBNvDs7bIf3yLZndn5c6gMRAUlad
+         yNClP1/USodmzDyjeYlZNhvgkbXXycDR317hlkKECQn8OxBbx77t2XSbg1g0gHY10jOQ
+         pkLw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=iYbww7JWNDpQuMfWl4sEPLOlRadpWYu1kGokr6EJZ+E=;
+        fh=bmGdU1ov9za9AGUAdpzX3yY90DyPT7090w7UpkjT2Q0=;
+        b=EjvlXf9cy64o2QDr5X5Uq+jd+BW550eAL33mKZSQTuK3z7ec1sp4B2YV1zlOyiyWiL
+         uUnKAhDszNG1kIirM6Ei6VVtKt79+vxokhLACUqUUHKjrFNyqHKiW9azTzwwET0UJ7YE
+         PXGclbS9Ag3cQZ5RiOZbXCn0sE69h/V4MZSDLYjlQwGCawVBkxsS5NNMWEGt7P3OxEy9
+         +ytbBti9b+67aS+27UjDWFXImBg1jldtb5xnX5dQX1GV+nCrNh3FzBMrS+6ytnGPFenc
+         LSIbipKOxzOHIXvz8RnUP9b7K1c/Ee9apdT02+3tOBwi5ZH34jcdawK8LGz5D4BVbEW5
+         8leQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797037609; x=1797642409; darn=vger.kernel.org;
-        h=message-id:date:content-type:references:in-reply-to:subject:cc:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZxKJhDzh/xiZB5sNIuqtB9xGgWJ3LwfbV+oLKJV3txI=;
-        b=e0iQfoYgnplARUuSrGKXEXIsmgcNgOYNGETg3YPi+J8es2m9ib1Op6ehf9DGQ7nGqz
-         XFaChvR8GjQFDebOPSbhRF/gdmzbhJn+5ovq2X/BC6p2SukIcHuHcU3WhKBlBnyEZnvv
-         3Gp0AXGLIMQJwfoFAxnZkO7L5r7atS2+hKb0xEwv+HWAcFW96/F/+MtEYSrrhJwf+5PM
-         nuAzI7/+FyYIATLqKJEaeW7+X/0fu3rnSDg+gU9dX6l2Whk/elWLpQlqnW45tc6r+sHE
-         iHtXNIdw7yjEN6jF2gcwCDH6s2OTwPjDHw+2lfaOsLw061F3gK9NmLyRitq5GLLJoCgh
-         k2wQ==
+        d=google.com; s=20260707; t=1797037681; x=1797642481; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=iYbww7JWNDpQuMfWl4sEPLOlRadpWYu1kGokr6EJZ+E=;
+        b=WLefh6HZjqSOBq4slPpoe98uRpRsRDM/NfttZfD7ISvOATB/jgrGmxZJwa9d13Jg06
+         AfQrHbMY3FDnd6oTN5VkiEbyqGJ3tMJzaNU+13swt3midJWScM7oZDRcXcx5jdIcqar7
+         MhzFyMPT8i7ByvOQduLgwhDBMURvy78tifSAU1KDr0nGzu7ZTB/TPbAOsYod+6nWXz44
+         ITYiOzjomSDmMmgVTXh5qoiVpH+nh2tT1IWKM+7bzzxJkCRsqUcFn1K/VMJfynanPpu6
+         /ViKr0odkku7Qwq7s4V97NBu9ezwUnZ9LhtTl2dvUYnZNOrH81NseONHrP0M5/BsGvcT
+         D+Vg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797037609; x=1797642409;
-        h=message-id:date:content-type:references:in-reply-to:subject:cc:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ZxKJhDzh/xiZB5sNIuqtB9xGgWJ3LwfbV+oLKJV3txI=;
-        b=2X0lUcCnF+jzpgH408Esf4+i0JW8naxfoimOB5VCFx1DVDs1RYzJwK6xexzpYkvALt
-         1Rsxn5s+le82WBc8Kcd/XNJqed6fr2mROLt5AFWPIugBKpQ1Cs4stz/577x5VB2KcATY
-         mnZ/fsXkA+v1QBWzcZIeSw5kXMbY5hTfsbBWP4+CGkHSGpPRFrO415xntF1bZFCjeD3v
-         QqD9knCvI2lf2IdLQIBq3lsSSxqjPLralBSiizN77Pt0chellGGpSqKohQbFUDonma2B
-         yRUFNP3B0NFAHnxHV5r07SEFTWsdv6lz6nzUetGIehLAIGPr1wjqQnDgABlquM6sngXO
-         milQ==
-X-Forwarded-Encrypted: i=1; AL+hErG8EB3i9Ysq8ZQ7o+JJ9VDJwdPRqIyPDtnusgjfPtVyyQinMPBVZEe4YFALzEYAFRzPVDKGV89tiuQgAdc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGBavr4WIVtOrdZP3/Ifo/wP5OYa6sf6EgDBdGALbrXY+8Mbe7E
-	SaoxXAn/PauUdP8WCew257Ajnw8rT3ab76hXvKjT6jIn2Q55MnsYfpc3
-X-Gm-Gg: AZFdTZcTsLT8L51A8yhRd7njFT4O/Up7+WEq1ce7uHSbI62oDiMtWPcR1bdhnHIOQH5
-	bo+lTCSMrPqtSKvUmRxliSLvHtZBjJOJBLeIDPwJ2HQ2V/GyDh4K24PjYkGPwXZPpFlrcWozlSV
-	YJdgHmFF6pY+NBO1r4vWUArJRlzvM0iiLR312mVFVX0Lwc8dfsmAPW1sczy00KOxE/oLRQskZI5
-	/j3BcfHiv8O2BPMUfo+oCgCNkwaRJPB+sfBa/JptuSRRAWZa69nY3xBFwey/v7qFYixaLgjcDXX
-	DC+2KHQR+W48ByW3B8b5SDHhMcw5GQ+Z0eiPkqKsN2kLME1+c9VVrh+E9d+TOAWLKR0iwo+Mxlv
-	Hi82ygdgQ45hpVowbOOXnu3VYbqPqaEQWN/46Z0fGKC/qbJTw1zxdpCf+gtOJhWxemO3rKTqu03
-	UFVfxDl95aBqDihjuFzAgf6Av7l5fybbaD1maQImyztcFUimXXW2jBo46CQ7VPXb0bdO368C+K2
-	cz+9jlgqJWPKELPowGQnwuskv3CK0cJLeJuL1UiX0i6mjZ/T38Uj6aUQnhQxtKwBp5c/1N+Sojt
-	YEp/iN5ZS3y07v2SyGYcPDBKdaDp6ehlbi5Pp4PWoWptkBgfbWwNR1B8O9kJmMR7JeS2Xkkp9rH
-	guuvKZ1nU8AHup3dgmqaNigM05MOacXLp0L5rBSDU4pcPo65ZpS3Ix7rQSFaY
-X-Received: by 2002:a17:90b:55cf:b0:3b0:9e2c:9b5f with SMTP id 98e67ed59e1d1-3b8ba420f89mr3645585a91.2.1797037608998;
-        Fri, 11 Dec 2026 17:06:48 -0800 (PST)
-Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([2400:2410:bf75:9000:f002:185f:e0ac:bf9])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf002b59sm5740862a91.4.2026.12.11.17.06.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 17:06:48 -0800 (PST)
-From: Ilia Snezhkov <iasnezhkov@gmail.com>
-To: broonie@kernel.org
-Cc: lgirdwood@gmail.com, Chen-Yu Tsai <wenst@chromium.org>,
- matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
- linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] regulator: mt6358: fix MT6366 VDRAM2 vosel_mask
-In-Reply-To: <20261125234822.94684-1-iasnezhkov@gmail.com>
-References: <20261125234822.94684-1-iasnezhkov@gmail.com>
- <CAGXv+5FgDoHPGcSHqMvGKb1R+2me0_JPr3xq_twbw-n693KNHg@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8
-Date: Sat, 12 Dec 2026 10:06:43 +0900
-Message-ID: <179703760344.238.6076611581715604021@gmail.com>
+        d=1e100.net; s=20260707; t=1797037681; x=1797642481;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iYbww7JWNDpQuMfWl4sEPLOlRadpWYu1kGokr6EJZ+E=;
+        b=NDE6vukS/+l2A9ehCFmS0GC9kCfWDkkDfRMrugP4VQO2mi52e4UC5m7o963ikUxKPB
+         e837+W6U6qUoiOHCJt1K0muIrPE9M8Fc/iGj8CupeN0XoLHqqd/Kd5w6CpNqwj23lDQH
+         agHAywsR21cm7blpaNuaeK2Z6/c17SDy+g8d89W+Xx1b2ayXYnMikBzoza6/8Bu0QyNH
+         JvG8VHUKIoHwRoDU+AY4taUzcANMafLwTUZGrzW4S+CV2bknRJMYUsmaHb4ZrDw/XGCx
+         6PfpXS+2XB9pudq+CrMRMC3ovpaBpzoMSJ+KQkuhuypT/6lG8QWNoS+fZZJclyiXfdQn
+         jwKA==
+X-Forwarded-Encrypted: i=1; AL+hErELNxRi/eEZERENnjnselob/e62pwvMyBe5GlHk8PQ1HjxvGNKDYd2yjsmz1zxNueKaOMrGEie0jB6a/tA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z93D23KcU8WcyVut5iJgfxKRAGxsJATcuNiH7XChRi3Byiiuycy
+	RXoNHMJ2BwaDmNGgRkoWYmYWSPp+IKYoUpjRAsZvCAn36niuXudDESq1C7DYKV9r0S9JKmD0NRQ
+	LEXlZInHirJYVgP3OOQ+e48Cfmo/e0J1+fWZmLu8b
+X-Gm-Gg: AZFdTZeQ10De7TsUos5CwHBu3IDzvpab9ggFyZq94eVzuRkpGlnVXDmps2VTK4+LU7x
+	Q1S6yUvpKJViM/fgqG7fsmYT+LvZ+9QeD4+NkiQpVERzrztNAD5XyTMKlL1JlJTs+Lkoc9+Wdxe
+	WCYiBdjpyx8rkA/K58/R1B8PXmRH4Q1ftrYuCodubfrvcH3VC6JSvXDaDjoYTZ8hI07y82gtNgL
+	HY7GwNiPMMQzuFcSw9zOr652peiK2ATP+4NybXKYCa+l+sfUlrunzRegh2e2QTDkQdcQMpfU+Il
+	p1WHMpbCzI3Uglyg+LMOtNJ1Fj1T/ML1IaYy5yge0Wyqm7DtAH/4eE7WBncO6tvZ/ZTTKNay5EH
+	uA9Nqs4eAxc8tJvAgfhXpHz83dOlYkAqGO0bfDCj07GkHtNLl4UlAyg0X4wuGpF3EWVEUtxyCpC
+	rgS7T+XX6qtgR/vw==
+X-Received: by 2002:a05:6820:210:b0:71b:416d:eb26 with SMTP id
+ 006d021491bc7-71c4cf03bfdmr3709431eaf.24.1797037680373; Fri, 11 Dec 2026
+ 17:08:00 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,11 +104,138 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261112031629.396819-1-mrungta@google.com> <20261112031629.396819-2-mrungta@google.com>
+ <87a4mbfimr.ffs@fw13>
+In-Reply-To: <87a4mbfimr.ffs@fw13>
+From: Mayank Rungta <mrungta@google.com>
+Date: Fri, 11 Dec 2026 17:07:49 -0800
+X-Gm-Features: Aa3M54qQumEdfjr-IEsPDEOx2Cw2s4PlMggrI6uNDtRGpPaqrHDQs3a1e9WF1YI
+Message-ID: <CABz7rdBiwZgSObSG_PWfm37aNoU6KzJeKswGvtC0pEgGJf4Usw@mail.gmail.com>
+Subject: Re: [PATCH v4 1/7] genirq: Synchronize in-flight handlers during NMI teardown
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, 
+	Radu Rendec <radu@rendec.net>, Marc Zyngier <maz@kernel.org>, 
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, linux-watchdog@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	"Kirill A . Shutemov" <kas@kernel.org>, Douglas Anderson <dianders@chromium.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Mark,
+On Fri, Dec 11, 2026 at 4:27=E2=80=AFPM Thomas Gleixner <tglx@kernel.org> w=
+rote:
+>
+> On Wed, Nov 11 2026 at 19:16, Mayank Rungta wrote:
+> > diff --git a/kernel/irq/chip.c b/kernel/irq/chip.c
+> > index de754db414d1..565cb0233fff 100644
+> > --- a/kernel/irq/chip.c
+> > +++ b/kernel/irq/chip.c
+> > @@ -364,13 +364,19 @@ static void __irq_disable(struct irq_desc *desc, =
+bool mask)
+> >               if (mask)
+> >                       mask_irq(desc);
+> >       } else {
+> > -             irq_state_set_disabled(desc);
+> >               if (desc->irq_data.chip->irq_disable) {
+> >                       desc->irq_data.chip->irq_disable(&desc->irq_data)=
+;
+> >                       irq_state_set_masked(desc);
+> >               } else if (mask) {
+> >                       mask_irq(desc);
+> >               }
+> > +             /*
+> > +              * Mask in hardware before setting IRQD_IRQ_DISABLED so a
+> > +              * lockless NMI firing before hardware masking completes =
+does
+> > +              * not observe IRQD_IRQ_DISABLED, skip its handler, and E=
+OI an
+> > +              * unmasked level-triggered line into an infinite NMI sto=
+rm.
+> > +              */
+> > +             irq_state_set_disabled(desc);
+> >       }
+> >  }
+>
+> If at all this want's to be split out. This patch is doing way too much
+> things at once.
+>
+> The current code is correct because it's fully serialized, but it's
+> arguable that the state should be set after the masking even without NMI
+> in mind.
+>
+> Though this abuse of non-NMI safe state is just wrong. See below.
+>
+> > @@ -792,21 +798,32 @@ EXPORT_SYMBOL_GPL(handle_fasteoi_irq);
+> >  void handle_fasteoi_nmi(struct irq_desc *desc)
+> >  {
+> >       struct irq_chip *chip =3D irq_desc_get_chip(desc);
+> > -     struct irqaction *action =3D desc->action;
+> >       unsigned int irq =3D irq_desc_get_irq(desc);
+> > +     struct irqaction *action;
+> >       irqreturn_t res;
+> >
+> > -     __kstat_incr_irqs_this_cpu(desc);
+> > +     atomic_inc(&desc->nmi_active);
+> > +     /* Ensure nmi_active is visible before reading action or disabled=
+ state */
+> > +     smp_mb__after_atomic();
+>
+> Seriously?
+>
+> You want to inflict an atomic operation _and_ a full smp barrier into
+> the NMI hotpath just to be able to tear down a NMI and thereby
+> inflicting the penalty on everyone. And then you use a racy access in
+> irqd_disabled() to figure out state, which will be flagged by KCSAN in
+> no time.
+>
+> The point is that the NMI handler has to be as low overhead as possible
+> and the overhead in the teardown synchronization path does not matter at
+> all.
+>
+> Though you decided to "design" for an easy synchronization path by
+> making the hotpath more expensive, where "design" means "add enough duct
+> tape to make it work".
+>
+> Stop abusing existing infrastructure and create a mechanism which is
+> explicitly designed for the NMI use case and avoids all this insanity.
+>
+> It's not rocket science to come up with something sane.
+>
+> But before we debate that I want a coherent explanation why removing an
+> installed watchdog is useful for a production environment. It's surely
+> useful for development and testing, but that does not justify adding
+> overhead to everyone just because it's conveniant to you.
+>
+> If you can't come up with a coherent explanation for that, I'm not going
+> to waste time on discussions about a proper design.
+>
+> Thanks,
+>
+>         tglx
+>
 
-Gentle ping on this one-line fix for MT6366 VDRAM2 vosel_mask, which has
-Chen-Yu Tsai's Reviewed-by. Please let me know if anything else is needed.
+Hi Thomas,
 
-Best,
-Ilia
+Fair point, putting atomics, full barriers, and an unsynchronized
+irqd_irq_disabled() read into handle_fasteoi_nmi() was wrong.
+
+To answer your question directly: there is no production use case for
+removing or unbinding an installed SoC hardware watchdog. The only
+production requirement is that qcom-wdt can be built as a loadable
+module (CONFIG_QCOM_WDT=3Dm) for generic ARM64 / GKI kernels, not that
+it be unloadable or unbindable once armed.
+
+If we make qcom-wdt non-removable (builtin_platform_driver() +
+suppress_bind_attrs =3D true) and register/enable the NMI with
+IRQF_NO_SUSPEND at the end of probe:
+
+- Patches 1 and 3 (handle_fasteoi_nmi() tracking, __synchronize_nmi(),
+and disable_nmi()) can be dropped completely, leaving the NMI hotpath
+untouched.
+- Only request_nmi() and enable_nmi() need to be exported to qcom-wdt
+(not free_nmi() or disable_nmi()).
+
+Would that approach be acceptable?
+
+Thanks,
+Mayank
