@@ -1,104 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797076331;
-	b=TLVwTHnVOe78kBHwU7DHEwpde0f8lWzkXmUj/Ckt8C0eMv3AZ3PtAZ3Sb3RidKTncw9P
-	 Eiv3CM3xzLfwSy9NujMBo8dZn99jPGVnA6GaBVripF1rtZ+9n8ivwJfaQjYhPZqbgtggq
-	 3pC7A2fCGm3QE/Wq5Ir8o3pJLS95SroaIiBN4MieQ7F5ON+7OPMC5RXWqFYFlhgcoT7y3
-	 Zz2BB8ogBvxJrMdSLpKq/XySaBtZQ9vNFkM/C2dzY8SJCgiFksPvHZYNi/9F/jprRq0Ly
-	 VD5WjESkas4ol0GJXlot5K0soSsv/u8IqPExk9BCohieKBwHVdUalyMOItC+86QL4iA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797076331;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ICttCQyOCe2Uc5c87T+ZIuTUDPPdfPn/Zw2xIv9Byn0=;
-	b=beSQxFZKCak32kUq/Pjr/NrtcpgayEE0G0UL8v4TQp/E2gQVqb9fiwoUREAc9u3IlqmK
-	 ZQD9q3ATCxld0dA+FOBf6CxNGIB/WEnFREsbNpMW6PNJlH+rljSYuha2jUYH9r6Xl2eWs
-	 /BCaC2TBZck/fYl0696qEpjFklMP/1mjmL0xdhj7uBmG/K/Pm42aCJ1gOOkRdgi2expqE
-	 2aL/n0IQGir1Og9F8tWx1k7u313w2U9PqMQ/obrpsGIUs5q/RF8+kcVtuk5RC+vMh9ZIn
-	 I2/KYsWb2M7qTgGAb4UTpuYyRn9i6s66RzWx128JfcpRjiMBcj24Swkv+aTaL+/uD5g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=JjuVu0fC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.45
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013045.outbound.protection.outlook.com [40.107.159.45])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797076355;
+	b=0H5ib0xAJWaWrkL2pZpvR3VMBqAehPa67vDttxFgYQ60jEYVhpMCzkb9YPee1RTIn7Md
+	 W5QrjxOeDFcqMzPTaCIZDF7mzGc5Ir2CPNorGQgSAzXfihShhGF5UKeymI1bkojCeaEHs
+	 DqZcHmoQMXx8iMMlxOdisMUoHIcb7jaPLlul46J5rVoQEQBjXOdoeGIaZuTJdVnf//Rum
+	 eP4LwQ0sP8KXvmxaeuMN8w5Rs8KL4DlCqh3g9iOMTh14ggpOaa68Fwr8bUOA9eo/w1sQ2
+	 qTlpD/Muh29//y4c8RJHViBECH62TjMbTCzff2JJNJnjRcxomgvkJ3ezUZO0xTmrxiQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797076355;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=pKbSITY15I2wEy5QTucs2IcSm7L6Utl9Hza7mlbT+I8=;
+	b=Oi7n3wzrxuncZrDK3fa4U4T6P2YFzPpQ6GP41ziAIaatFasis4Uqrrjv81+3Hg9XtL9o
+	 P1DpAELf04iq2/9qDDE/Hy5Apvxc0jtwvxr9+42TEtaCexVcyVKES9S7OMS6/Orq2Q6JL
+	 e1sPNEBhX6U/YOZkEIzYaRR2/+l2CLQl3jx1m7bqthdWhRASs7IrY/FhajVvBzPCcu23T
+	 HXND6xB2pGL3yrv/PdSko8+kzYuO1nHsyHcgfxtiltUnhp5oGZD3dVFBQKmSW5V3821ES
+	 dPxRSp2yS12RhZF9jXgZ26afdna0735/DcDfGXVUuVzLZ1Mw1aImre/9W+JR2xMNccQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.130
+Received: from mail-oo2-f2.google.com (mail-oo2-f2.google.com [74.125.231.130])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28515606A31D;
-	Sat, 12 Dec 2026 11:52:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28515606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=JjuVu0fC
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=l/RuqMt4qGax4SFJZaIlepums0mK3HxNaiTjxgJB8o121+tcSkofWMsFozRThsRCraxYVZs/VdtFs2I1m3ryAf8p/dUUGeqGU0S/Z55OJhC1DDY6LwFbFunLk3es97Q8iwj/eMeIz+TVDUB6PyPRBGmvfjE6+1VSaARBh0F839YtvubZWRO8/+XU6sRzCrR3WnKHEtR9bZor0rlnEKaStXQqldPQbnkfRXQKdVLtFRUmamZQYrjs4vRRvcyE8WTE365Xm1BdrgH+wtioVyrNDJSHn776itFR5D57JyR+WBE4PPR4vPO8eEpZZ2nICrAMrT26nf3DNEM+4uzbTiAjsw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ICttCQyOCe2Uc5c87T+ZIuTUDPPdfPn/Zw2xIv9Byn0=;
- b=ReKsNPCJt6sKH1liSBLrDE7Jt0q0OCMy8bGhc5ddB/xOJd84EuwcuraFWzIYhCPN/Q+0u7cpvXJNuxc4H1QBE6CmofN16mMZ5dwUqgklAfjzpjjb7+qcxrBCnHddtATpN6grAovixvJ9HX13s0DmlaFqkWjK/mYr3rBYw8mL8gq//jl0WwtyIDq9zdNxDZlPPW3fBleEuXsma2RJPDSD9pdYESbS4Q0lqXcq3WXpvMOGx101B4pNQZOttTG+6ddZBKps0AS0EheMDHvJtx+xtY42KcaWZmBbSU7Jn49WEkYzxgi0rNU1ID7JiLxnrtTv8l3upmvmjp25RE7Ed599rw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ICttCQyOCe2Uc5c87T+ZIuTUDPPdfPn/Zw2xIv9Byn0=;
- b=JjuVu0fCF14ahNME1yqQuZcHDmpYqTrskNvkdPslAH++gEHZjWVpawSP6X2Gw5x6mtiIm6VwLGSalHRweFBrEDaqK+HY1WHr3IlLRnkqnwO7VV8TkJEjhcYJIv7PyNk1cNkP64XJgWq64Ldcyt/yCzNIZTts9tZY7JanXQSZx4Pi4Nhe/xZ7s8tUaD64c79KoouP2JOJ+xcxErSijQmFfDkglZoEoY6F0F0pe6qTrpOkgOtZ0eyiuhOFqqQ75fqYLAS28VpfCypTW7/pJIVngAHSROOeaj43CBf1kLRQGA26LB/h3nU8Q5AePn95C3ui4xy7k8TmJ96aOVZ6AIBn/A==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
- by AM9PR04MB7682.eurprd04.prod.outlook.com with HTTP via P2P; Sat, 12 Dec
- 2026 11:52:07 +0000
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0709.009; Sat, 12 Dec 2026
- 11:52:07 +0000
-From: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
-To: Andrej Picej <andrej.picej@norik.com>
-Cc: Peng Fan <peng.fan@oss.nxp.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	kernel@pengutronix.de,
-	Fabio Estevam <festevam@gmail.com>,
-	Teresa Remmet <t.remmet@phytec.de>,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	upstream@lists.phytec.de,
-	Peng Fan <peng.fan@nxp.com>
-Subject: Re: [PATCH v3] arm64: dts: imx8mm-phyboard-polis-rdk: Keep WLAN powered in suspend
-Date: Sat, 12 Dec 2026 19:48:26 +0800
-Message-ID: <20261212114827.1635347-1-peng.fan@oss.nxp.com>
-X-Mailer: git-send-email 2.51.0
-In-Reply-To: <20261211060857.3998466-1-andrej.picej@norik.com>
-References:
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SI1PR02CA0024.apcprd02.prod.outlook.com
- (2603:1096:4:1f4::12) To AM8PR04MB7874.eurprd04.prod.outlook.com
- (2603:10a6:20b:24d::9)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 903BE606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 11:52:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 903BE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo2-f2.google.com with SMTP id 46e09a7af769-849c2965b9eso532695a34.1
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:52:35 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797076354; x=1797681154;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pKbSITY15I2wEy5QTucs2IcSm7L6Utl9Hza7mlbT+I8=;
+        b=QZgzcefdoNUkGxP0UVFCh5UF0zIxgM06yYMC1POgDEc2COM4bVjHIa7R6swQQVUSzI
+         wopV+c0kaeNCIDnWttet/M+y774l21YVqIPXcFn3RR26cddBj3dN8EkwillmG2ud2tg5
+         cvUXcpIuEb008lPFjikY0r4jpzP1BxE+tLczgYxyjrM2wvc++dcoyzl6YPv1ouyJvby4
+         ZpXzD4i2n2Rs0wbDX/tBvPo9ceDk3qGW1iIWMeYrkeqagZQ0pajgo6F+ivSzFOS6QmGw
+         WxF/+O62toybNelIrei7/9Vs2/LqKDe+CQJe4XYgpJgPOfmfdxo6NS25qCS4Ke8MPsAT
+         wBhQ==
+X-Forwarded-Encrypted: i=1; AL+hErGtUjQATr0VGGBQLEqzw0k1aI0Z5Xm7oIYva5RRiZe+LAzm5hXkPzk/W9RBWd5yLd5a6953Ch3GtOsPqcs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+AqIKHkNfINQ4fWt43jzxD6mjxTVkRivRc5s3bXiNwwkPn9XdA
+	jJzPjYxlunKX/PMx2m5RUPQ+amu6pXGS4Ur6NrcirJ/Jc9VWS3VCEhZ9Eb4W3uDKDQAxQMRw3VI
+	K+rUnAHQkgTYiEkiWyb6LgBOTz5kzlxk3XEVxY4J54gny4HalXOi0uHOuf24=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,73 +58,211 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|AM9PR04MB7682:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 00a6298d-3ca0-4dfe-b096-e88d61a1e1e3
-request-id: 91cc13c2-c6c8-4b09-4bd0-08df584658bd
-X-MS-Office365-Filtering-Correlation-Id: 91cc13c2-c6c8-4b09-4bd0-08df584658bd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|23010399003|366016|1800799024|376014|7416014|56012099006|11063799006|18002099003|22082099003|261022075727099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	Y+R+UmdR/7TGA9VstxK7NHwvZ7k+6uyP2mwe8zeAcNRfo3JjPiBkWICSemszXW9Uu58vw2ddDSHgKH3KWAA4v5i2K6eDwirrpLZCamhlf4N2lmY7QHfjjOemTSneXTC5mPmWtS3pKIjuYtxlQMXE0LLxFK4U0VmrfCOmGDnQLwLkhlw2ljJuF8Nvg7SPYvrMACc9DIUwA6x7VRPxN90r5xa4UeA1ZdXrJyA84XNZ6apXmZ29ZD3Owews3UGwVv/NZvODhW8qzXh8ZjPNU+BHT31fJxZcWJn8T4p971ci64BMvKroR3U+FPlQhm2I73TxXTdJZIvNKaupHXkaoM7sv8EH3x8nYlzLwLLGaK9XxmpWU1sbV6TlM9OjPJzO/XZNLT0jxAz2T4W855K9hM254VbcnzghiAjT4R+mfLrwxyO7qFZvw3lp+ZWEZ+tlgENCQxV3fuZOtucCSGeFRCk9QydENdDhNImw6l5jFbVHeAZ7pAXNYRyZay4GziGxQjZH9BNaNmPWfxjhDU6QMQHBX7Dtm66a2LAS5B26qoRcL/MQ75p5nbKA0YJ2RTCYccUWAle4wnI29CX1zg3UYgpsbYMmRoI/TrZfUfy0cfVq2J8QVYihxPEX/xr/wc6bo/jXZqdvSOaSkdFmIBZ5SPxg53kRBbQWUBq6glYnhp22gnw=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(366016)(1800799024)(376014)(7416014)(56012099006)(11063799006)(18002099003)(22082099003)(261022075727099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?W5Zg9+9FMBvI49Kp0HmjmVROJVgA7emwzY3KP1xPsCfzLqCygt+UtuygAjJL?=
- =?us-ascii?Q?R58KQiquXXoKvOW+zj33owAfZq7UTuvBdcBauQjBNtOxHfyDNcEhLosM1YcA?=
- =?us-ascii?Q?Ix2Ox0twKomNyiEwHNjp9n1qxjANM6ezIaID94cCDhiko9X2Z/gHz16Qy3Qf?=
- =?us-ascii?Q?69gHPoIGCK9ao7AcvPC86ClJikPXQHz4BHxJK4wsFWACMXyP1By08lRgtooE?=
- =?us-ascii?Q?awuCRgKNLwN4QkYSc4IOQpIQVvxp20vTKTw4MEXHn55NFSWAbqcBgaMUl7OX?=
- =?us-ascii?Q?dfgLSI/zv56wjDf/bv2tX5+/IeST8sc3kxxs8T4TrJqORWCAaAni5XgCsGJr?=
- =?us-ascii?Q?lyCGdJgTRV+U9P2imX0WAcKufpbcK24nBi9dVWr7fCHoU/WzBnn3Lh07CKrZ?=
- =?us-ascii?Q?HDzfM9Bg/7s338G0B2Kx8VZZJjucfcskGfwBdmDtJb2HOkprmV2OGA4ihgNl?=
- =?us-ascii?Q?+E9L7IEEv7qsZnfVIxH2VnmQSzu5hZjwGL8G/Zx+GgNVZlJmUPvo4In/itjw?=
- =?us-ascii?Q?9bKHnaxAaPoAwqD3Nxsjr5DIL9UiRo69b00zWNgNaeD5LTexPKB+wdC/QvqK?=
- =?us-ascii?Q?rbDw0KlU3aiQ7jZkoV3AFE6f5ZZpjDG1K70R+AWuyzsPdv161RgYZn276Hr2?=
- =?us-ascii?Q?Sjw3p8H5WTf7gy8gnGaV+UWNAkfiJFQ1yDtLBB1Qe426MAriWFpxwgPPQH7F?=
- =?us-ascii?Q?i9/TMbm95bOBda+tgdVpRhnQPuoIXRpWUsrxiRA/d0Q2tKpcyndAdreGFTGv?=
- =?us-ascii?Q?+0RDkhn95m6/COfAhCD2uNRHJizo390k4eCn2UHHsjLYiyGF2Z+WwEDGZ4lh?=
- =?us-ascii?Q?5+SbtqEqVld6PqxgdQy5oWKMG0hLjYln8itqr8cI3PC/2MmlesTR0VdNCfn6?=
- =?us-ascii?Q?04jX0TdDyvtGJg0c8fJyUEgWd44H8rtdlc3bMwMc8QqRzfZLEx5eHT7xxSyN?=
- =?us-ascii?Q?Ze9c+ma6pb+4mq2SS4SwfDeSsOLsse3IWfdGkUsOT6o6A6PEkIw6ISHGV9vu?=
- =?us-ascii?Q?3rTXg9leZQm5L0laH5PDCeszY5rRTsahH+VGn4NgGIojITYHS97RqsKOBsAb?=
- =?us-ascii?Q?Y4COTdwu03W6TY4oFk9Dd2igRkUd6AGKaJHO2CcxaCpaLGFvfaEkBwm6gQOI?=
- =?us-ascii?Q?76ilkt4/hyMDvPOrP4mDvO2Uxx8YdFXMhQf9EoRFWJnozK3f1qa4cWy9ADxS?=
- =?us-ascii?Q?c90Yf3YDeGy2arhvHUm9VmCvBjG9uUqZTxWPbd+crnAAHFGDHiR7E5k0/QX0?=
- =?us-ascii?Q?ZRLnmIaPag5FURf54XE/D1cT7IyGqwb18rIS8EoqGF8Le7FOCd6nVX2ttvOQ?=
- =?us-ascii?Q?t3zF15f7Zw7QE3EPuJDSl3N35m6xwZhMgovWkdso2xT+sWTAbyZjuSJPSKgk?=
- =?us-ascii?Q?l2uSYFf2Kk8ABiYVS35HmFF+DetWp1OUPuhb4BAG0/iV3Jtz3m/NVgvMaYnG?=
- =?us-ascii?Q?s+AuF1O5A2qsaVfOHXQxWxjxMiKnac+5yEdl3GrexIRjkQr7RlUqC5HHxgZA?=
- =?us-ascii?Q?48zVBKbmJoALBkAlAGK+cITvIet+QnOHV2MBzzqfgbLW9uKfveNNc0Emnz3K?=
- =?us-ascii?Q?RG/yy2Sc0q7MwZYh+N53iZsKZrbo+monrTpl9jQa1Czn6LTugZFds9CCts5+?=
- =?us-ascii?Q?YrCQcZTgUoQUPbDEGqmeJRtX6tog6QXIE4DEvQ6IMmfYYVqyUaCa57tooP/6?=
- =?us-ascii?Q?pjXbpcIMz9P7+hPvJH0FLknbKs6YqK92NzA/BwAl8tsl0HFvtslK2PfcSl7e?=
- =?us-ascii?Q?aLIOanYc4on/DyJ6HvdlxDM7f6cL0mshwR+4fmLzFlcwKHPjUZWw?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 91cc13c2-c6c8-4b09-4bd0-08df584658bd
-X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 12 Dec 2026 11:52:07.2379
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: uL0gtge5jF8r2qpRaCFBbz8Fbx64vtZlTN/vOawKQInDQVe8w+g14TsusU/JO3QzKNYUVf/zOIan3A6EGW6qmUJ/Iu7gYEssSiBBu3ZmES+NmTc0tpJRHvt2Q7POokhi
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB7682
+X-Received: by 2002:a05:6820:4d0b:b0:71c:5dc6:e36d with SMTP id
+ 006d021491bc7-71c6250176fmr641940eaf.86.1797076354553; Sat, 12 Dec 2026
+ 03:52:34 -0800 (PST)
+Date: Sat, 12 Dec 2026 03:52:34 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b1d3582.52e61036.2cb50a.0012.GAE@google.com>
+Subject: [syzbot] [x25?] inconsistent lock state in __serial8250_console_fifo_write
+From: syzbot <syzbot+6f96d78f2147721f0005@syzkaller.appspotmail.com>
+To: davem@davemloft.net, duoming@zju.edu.cn, edumazet@kernel.org, 
+	horms@kernel.org, kuba@kernel.org, linma@zju.edu.cn, 
+	linux-kernel@vger.kernel.org, linux-x25@vger.kernel.org, ms@dev.tdt.de, 
+	netdev@vger.kernel.org, pabeni@redhat.com, syzkaller-bugs@googlegroups.com, 
+	willemb@google.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, 11 Dec 2026 07:08:57 +0100 Andrej Picej <andrej.picej@norik.com> wrote:
+Hello,
 
-> Without cap-power-off-card, brcmfmac keeps the WLAN card powered during
-> suspend and requests MMC_PM_KEEP_POWER. usdhc1 does not advertise it, so
-> mmc_sdio_suspend() warns and the card stops responding (-110).
-> 
-> Add keep-power-in-suspend to usdhc1. As the card stays powered, also keep
-> NVCC_SD1, the I/O supply of the usdhc1 pins and WL_REG_ON, on at 3.3 V in
-> suspend.
-> 
-> Signed-off-by: Andrej Picej <andrej.picej@norik.com>
+syzbot found the following issue on:
 
-Reviewed-by: Peng Fan <peng.fan@nxp.com>
+HEAD commit:    d61ae230f2f0 netdevsim: fix the inverted queue count check..
+git tree:       net-next
+console output: https://syzkaller.appspot.com/x/log.txt?x=162546cd580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=e9d235254b80f741
+dashboard link: https://syzkaller.appspot.com/bug?extid=6f96d78f2147721f0005
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+
+Unfortunately, I don't have any reproducer for this issue yet.
+
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/eb06c9814b3c/disk-d61ae230.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/40a1c126170e/vmlinux-d61ae230.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/b3da3dfa3724/bzImage-d61ae230.xz
+
+The issue was bisected by AI to:
+
+commit 7781607938c8371d4c2b243527430241c62e39c2
+Author: Duoming Zhou <duoming@zju.edu.cn>
+Date:   Sat Mar 26 10:43:46 2022 +0000
+
+    net/x25: Fix null-ptr-deref caused by x25_disconnect
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=c671e51e-8c23-4fcf-8db6-e2aeee82befd
+
+AI-generated root cause summary:
+x25_kill_by_neigh() in net/x25/af_x25.c acquires the sleeping socket lock via
+lock_sock(s) and release_sock(s), even though it is invoked from softirq
+(bottom-half) context during network packet reception. Specifically,
+lapbeth_napi_poll() -> netif_receive_skb_core() -> x25_lapb_receive_frame()
+calls x25_link_terminated() or x25_receive_data() -> x25_link_control() in
+net/x25/x25_link.c, both of which call x25_kill_by_neigh(). Because lock_sock()
+has mutex semantics (acquiring sk->sk_lock.dep_map with softirqs enabled in
+process context such as x25_bind(), and calling __lock_sock() -> schedule() if
+sk->sk_lock.owned is set), calling it in softirq context violates locking rules
+and triggers lockdep's inconsistent lock state warning ({SOFTIRQ-ON-W} ->
+{IN-SOFTIRQ-W}).
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=6f96d78f2147721f0005
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+6f96d78f2147721f0005@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 7781607938c8 ("net/x25: Fix null-ptr-deref caused by x25_disconnect")
+
+================================
+WARNING: inconsistent lock state
+syzkaller #0 Not tainted
+--------------------------------
+inconsistent {SOFTIRQ-ON-W} -> {IN-SOFTIRQ-W} usage.
+ksoftirqd/0/16 [HC0[0]:SC1[1]:HE1:SE0] takes:
+ffff88807b90a260 (sk_lock-AF_X25){+.?.}-{0:0}, at: lock_sock include/net/sock.h:1743 [inline]
+ffff88807b90a260 (sk_lock-AF_X25){+.?.}-{0:0}, at: x25_kill_by_neigh+0x10d/0x250 net/x25/af_x25.c:1776
+{SOFTIRQ-ON-W} state was registered at:
+  lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
+  lock_sock_nested+0x41/0x100 net/core/sock.c:3925
+  lock_sock include/net/sock.h:1743 [inline]
+  x25_bind+0x209/0x450 net/x25/af_x25.c:692
+  __sys_bind_socket net/socket.c:1947 [inline]
+  __sys_bind+0x2e3/0x410 net/socket.c:1978
+  __do_sys_bind net/socket.c:1983 [inline]
+  __se_sys_bind net/socket.c:1981 [inline]
+  __x64_sys_bind+0x7a/0x90 net/socket.c:1981
+  do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+  do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+irq event stamp: 8907644
+hardirqs last  enabled at (8907644): [<ffffffff818980d6>] __local_bh_enable_ip+0xd6/0x140 kernel/softirq.c:478
+hardirqs last disabled at (8907643): [<ffffffff81898072>] __local_bh_enable_ip+0x72/0x140 kernel/softirq.c:455
+softirqs last  enabled at (8907578): [<ffffffff8189ae16>] run_ksoftirqd+0x36/0x60 kernel/softirq.c:1133
+softirqs last disabled at (8907583): [<ffffffff8189ae16>] run_ksoftirqd+0x36/0x60 kernel/softirq.c:1133
+
+other info that might help us debug this:
+ Possible unsafe locking scenario:
+
+       CPU0
+       ----
+  lock(sk_lock-AF_X25);
+  <Interrupt>
+    lock(sk_lock-AF_X25);
+NMI backtrace for cpu 0
+CPU: 0 UID: 0 PID: 16 Comm: ksoftirqd/0 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
+RIP: 0010:io_serial_out+0x7c/0xc0 drivers/tty/serial/8250/8250_port.c:432
+Code: 4e 41 fc 44 89 f9 d3 e5 49 83 c6 40 4c 89 f0 48 c1 e8 03 42 80 3c 20 00 74 08 4c 89 f7 e8 fc 9a b9 fc 41 03 2e 89 d8 89 ea ee <5b> 41 5c 41 5e 41 5f 5d c3 cc cc cc cc cc 44 89 f9 80 e1 07 38 c1
+RSP: 0018:ffffc90000156ee0 EFLAGS: 00000002
+RAX: 0000000000000049 RBX: 0000000000000049 RCX: 0000000000000000
+RDX: 00000000000003f8 RSI: 0000000000000100 RDI: 0000000000000020
+RBP: 00000000000003f8 R08: 0000000000000100 R09: 0000000000000004
+R10: dffffc0000000000 R11: ffffffff858801a0 R12: dffffc0000000000
+R13: 0000000000000049 R14: ffffffff9c22bf40 R15: 0000000000000000
+FS:  0000000000000000(0000) GS:ffff8881233e3000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007fe2159656c8 CR3: 0000000044722000 CR4: 00000000003526f0
+Call Trace:
+ <TASK>
+ serial_port_out include/linux/serial_core.h:817 [inline]
+ serial8250_console_putchar drivers/tty/serial/8250/8250_port.c:3311 [inline]
+ __serial8250_console_fifo_write+0x1e6/0x3e0 drivers/tty/serial/8250/8250_port.c:3383
+ serial8250_console_fifo_write drivers/tty/serial/8250/8250_port.c:3402 [inline]
+ __serial8250_console_write drivers/tty/serial/8250/8250_port.c:3456 [inline]
+ serial8250_console_write+0xa7e/0x1200 drivers/tty/serial/8250/8250_port.c:3520
+ nbcon_emit_next_record+0xef5/0x1a90 kernel/printk/nbcon.c:-1
+ __nbcon_atomic_flush_pending_con+0x1d2/0x370 kernel/printk/nbcon.c:1592
+ nbcon_atomic_flush_pending_con kernel/printk/nbcon.c:1626 [inline]
+ __nbcon_atomic_flush_pending+0x37f/0x440 kernel/printk/nbcon.c:1675
+ vprintk_emit+0x1a6/0x5f0 kernel/printk/printk.c:2458
+ _printk+0xdd/0x130 kernel/printk/printk.c:2504
+ print_usage_bug_scenario kernel/locking/lockdep.c:4046 [inline]
+ print_usage_bug+0x267/0x2e0 kernel/locking/lockdep.c:4081
+ valid_state+0xbe/0xf0 kernel/locking/lockdep.c:4100
+ mark_lock_irq+0x36/0x380 kernel/locking/lockdep.c:4311
+ mark_lock+0x117/0x190 kernel/locking/lockdep.c:4797
+ mark_usage kernel/locking/lockdep.c:-1 [inline]
+ __lock_acquire+0x71e/0x2de0 kernel/locking/lockdep.c:5242
+ lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
+ lock_sock_nested+0x41/0x100 net/core/sock.c:3925
+ lock_sock include/net/sock.h:1743 [inline]
+ x25_kill_by_neigh+0x10d/0x250 net/x25/af_x25.c:1776
+ x25_lapb_receive_frame+0x1a1/0xf80 net/x25/x25_dev.c:138
+ __netif_receive_skb_one_core net/core/dev.c:6501 [inline]
+ netif_receive_skb_core+0x2a6/0x2b0 net/core/dev.c:6526
+ lapbeth_napi_poll+0x42/0x90 drivers/net/wan/lapbether.c:100
+ __napi_poll+0xaa/0x330 net/core/dev.c:8066
+ napi_poll net/core/dev.c:8129 [inline]
+ net_rx_action+0x61d/0xf50 net/core/dev.c:8286
+ handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
+ run_ksoftirqd+0x36/0x60 kernel/softirq.c:1133
+ smpboot_thread_fn+0x5f8/0xb30 kernel/smpboot.c:162
+ kthread+0x38b/0x480 kernel/kthread.c:436
+ ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+ </TASK>
+----------------
+Code disassembly (best guess):
+   0:	4e                   	rex.WRX
+   1:	41 fc                	rex.B cld
+   3:	44 89 f9             	mov    %r15d,%ecx
+   6:	d3 e5                	shl    %cl,%ebp
+   8:	49 83 c6 40          	add    $0x40,%r14
+   c:	4c 89 f0             	mov    %r14,%rax
+   f:	48 c1 e8 03          	shr    $0x3,%rax
+  13:	42 80 3c 20 00       	cmpb   $0x0,(%rax,%r12,1)
+  18:	74 08                	je     0x22
+  1a:	4c 89 f7             	mov    %r14,%rdi
+  1d:	e8 fc 9a b9 fc       	call   0xfcb99b1e
+  22:	41 03 2e             	add    (%r14),%ebp
+  25:	89 d8                	mov    %ebx,%eax
+  27:	89 ea                	mov    %ebp,%edx
+  29:	ee                   	out    %al,(%dx)
+* 2a:	5b                   	pop    %rbx <-- trapping instruction
+  2b:	41 5c                	pop    %r12
+  2d:	41 5e                	pop    %r14
+  2f:	41 5f                	pop    %r15
+  31:	5d                   	pop    %rbp
+  32:	c3                   	ret
+  33:	cc                   	int3
+  34:	cc                   	int3
+  35:	cc                   	int3
+  36:	cc                   	int3
+  37:	cc                   	int3
+  38:	44 89 f9             	mov    %r15d,%ecx
+  3b:	80 e1 07             	and    $0x7,%cl
+  3e:	38 c1                	cmp    %al,%cl
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
