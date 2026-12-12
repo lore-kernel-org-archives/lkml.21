@@ -1,80 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797093117;
-	b=1sK6kEDrttzmsPDePo64xbIguwSMLkMboLhK0miBImre/RH8RWN7htMirCk14z4E+ymg
-	 FUgSpV8mZ2nOlW33WApH2+rMf6OiT61Ed1tQgqKriySiZ8ro7XazfEmOkE4C17vjyg/Ep
-	 IDa5/Dsd7tb/luhS5x19aM385G7VRehK0tF/vIl/RpPyjOpC7AUbH0zlnzhY7etjFBSQ+
-	 BptRB0iiTXYolNbKsAy8Jrbf//3kofr26MmT4N3Esn4pWzx1qpihMkyM9o9ub7LW1ydHL
-	 tCYwWnHixY0Hq6ffAMwA6cmBmK3i8rV4WC84y3ZJGe88hVnAXN8qii4iI5mf7xagTTw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797093117;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=4tnPqKsjdvySAeg3/aBCiD+o6vVu5j/XU0op+AB5Fo8=;
-	b=4jOf0fpVOUowFK6b0GXt8gi7+GFx+dvLHaNkdxUehENNrMOn8sqrwit4OwRw9jpVSZFH
-	 KhqZVQV6TupGKGFcPvUWFcq8CDowxUN66QOWsgEpoOxHGIChOSm6x7UFiDLoMd0M1u6YD
-	 s5Hvzt834bCKTNMyADBItl4R1a4M6tzi9Gizt5N0JfkLeyM/T976NZW1osJFVRYfS/RUY
-	 j7yCmomYgZqSy8XHcxEjamiWpybLYfxGQ4sollK4xSey1Qoc5VgpiD53sJqNHWxSw0fpf
-	 BeCZxxcJFXQs2Y6x3d/AfhLe7bVLu0NjGK5aGfX/acuHZGsK/cXP94j8VVyrM4CPC6g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pql+Gx20;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797093132;
+	b=pfuwfzQU3bDGah2csfsNT2qItiLPVB3X61Bnbprrh2cb1Jijf+GjYJgBGJUMmXW987aP
+	 KOwVnECHmhnWLn84lcnZJPqgQysx/HlSi2fdxOKW5bKODF6lopXiD0BR3SfynSQh+tbzu
+	 t8rJzi2X0X1jBg0AOUWrjQp7SwfU323zqBx4rbD4Ce9XL/6q8vV05bpzI5RiOilfT8wNS
+	 YJnoWgaV2BWuQlLoBiPIJwnswSNmrEqzcaSHWvevEfLAfRNvlexZDm0XQ09tOihedDqdr
+	 lssjAFMx3d2AAiNCYDrwl+mJ1ZC+Wqy4ssynPGSitQbXuP89FBDkmzgQCwMznGIKP/w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797093132;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=l4qMhd39vgSuKLhytLmDO9jIXMTkxxRHui975KhBvpY=;
+	b=eQQQLtE6HaiTV9ScE7CUWyu0U4+CFKLGcZXOsUetsU31HU75JcLJRI7jbUMDJVeFbULl
+	 2pwvB0Eq8LZt65I/Hf9SNMVg3N3Aj26HJ/BJYXIdwcpHvXgfUtAZCk0CsZdHaUtNKvodZ
+	 iS4EoPnPihbj2fmkDJOYYmUCp+5nXSjYkwgIKqf99PUnf5gF+U2VNeUqJedJioxDS+XxH
+	 7UCO7ElVC/OCuvYSswqLQeMfNDN4wSARJyt+oapaQPy/BnOlQQYq+hxwKXZ8xi9RvSmCo
+	 fNFu/mmPbZIvo49LKk5z2GLuHUL3eBuXMEzenM7zGNDvCUmaD1MeH29cBGosyh10EZg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FclDcww2;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32D05606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 16:31:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A784606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 16:32:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pql+Gx20
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797093116;
-	b=hFdfB+MzPDueOaRDKqB+m8d6y0f5tSpduNhB/XpXTnZaoQJwfIvu5dRk/MUCv0cAOM3o
-	 k7OkIoE7K1kyWCDLIiHDfINTsXwWFJOBNxt0hoiGCNgOHIWPmM6Pqw9i5Artw4jo4kOZ3
-	 mHqhUm9N3XWgV8GgTn4JJNgFay7rqKJ6vU/IyXKz0FCHhMhJZ8JZEMpExZNPQBd8y2z/6
-	 QV6M7kWWYJ+8c6C/JIhu8d53OWIRK13cSxeptzrYeIfg4RCQS1yq7S2ij7dyyIGEoyRuv
-	 o8gpCu3xr6hNtIwl5XDhgY0QFwg63QibIOsRkoydZXPSQ3Dz4rwwoJOh/e4mU5q0ndQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797093116;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=4tnPqKsjdvySAeg3/aBCiD+o6vVu5j/XU0op+AB5Fo8=;
-	b=vUu33TYH+cSfVT9di7VZgfV5NQBpvtVgCZMhE3zOF5cY8MVng6VwEYKMNX28iJwmUC4d
-	 W7bnZZUeJFytQyWSsqg/CLlTy3Nt8jjc7BQllOQJqEkUlEIF9BnaI9J2osS7dgQeC/QMF
-	 +6PTkJYU1vxHwtULPdVaaOw4ilphCwn6GN+1QFNIq4JGPjt6uU9QzElf1I+CRgrkrdTxL
-	 DVAO6FNf9ZNB4peQTkqNtzvs3XALlzV+S5C1jy/Cbb/VpT/si+inpa9Nj1VbhBOjY5/Uk
-	 VmBELwGOWtR745jDQ+vwThKyYRBjAd3fu8xmopgjmv1al1t9SCDk9B4ls3U90EAkOUg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 47FBD1F00936;
-	Sat, 12 Dec 2026 16:31:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FclDcww2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A9D31F00936;
+	Sat, 12 Dec 2026 16:32:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797093116;
-	bh=4tnPqKsjdvySAeg3/aBCiD+o6vVu5j/XU0op+AB5Fo8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Pql+Gx20210aJ+m/xXCCl53/mZtdOC+7dSTPVdC+F6vMtWgwCB2RjyUqENpi0NKBX
-	 cUr/3JFmLmu/khEr0WpxVgOXmTX46KGp2+MTOk8dok6/Aq8iYAgApXBZiYUX83ZS9M
-	 uefaGDi3MhIvzi/Ay+HcDfN6emnOblrf7vcR0wLrstN47G84Z3rEdpvYnk05awRqRN
-	 mT8N+FfrOAPRbOVwCDf8fhv93nNCvTJopXy4eBtm8CFgo9SeyjWD3FkQK4LtFrLy+T
-	 YqO/53ojOufoOeMk88xCQRanHjKJINoGFyUWnpKBmzs9roDa74jDn4uvrMJrJsvq++
-	 W4JHKAyBHNleA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9A0CF52F86;
-	Sat, 12 Dec 2026 16:31:55 +0000 (UTC)
-From: Joshua Horne via B4 Relay <devnull+hornejd.etsu.edu@kernel.org>
-Subject: [PATCH 0/2] drm/amd/display: stop advertising 64 bpp formats on
- DCE 11.0
-Date: Sat, 12 Dec 2026 11:29:31 -0500
-Message-Id: <20261212-dce11-64bpp-v1-0-ffb9ccb42dd4@etsu.edu>
+	s=k20260515; t=1797093132;
+	bh=l4qMhd39vgSuKLhytLmDO9jIXMTkxxRHui975KhBvpY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=FclDcww2HvrNmJ5ZBvMh7Tl8uibNhYGUIJ6pzA/iR9vufGalUwG9a+Zdee1IJvZOs
+	 /vyVOdjeCkCaa7WoS/YwnyEYy2RofG/+xvsX3Nu0nAGa8HKtToJc9BZVBxLLav9tK7
+	 P26muHhf7sT29HB/7P55HZUmpADjaPq2fLFGc7T+nWPWRkzy/Ylu4ctG9MRG2LH6SO
+	 CcRtIxqhe4P2ZUCPu0dMud/yxqA+zB2lN8xevOLx120JIuX1MDzhaCLTMQ0buej65l
+	 p9W85T+vSE0CHKlnvlJtLHBY6D2AUBEnsDPVcrC2AMcHHvjAYJ6N8ZSN+dASq9S5bQ
+	 VpoxncGjts+rA==
+Message-ID: <117514fe-739b-41a8-8a51-8a6725bd6169@kernel.org>
+Date: Sat, 12 Dec 2026 17:32:01 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,75 +51,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBBA0avIrDVpq2lxFbGgHYwFTYtIxN0Vy
- 7f4/4KIgTBCnV0Q8KBI65Ig8gzs1C0jMnLJILnUQnLNnEUhmFa996yqOm6cKpwtDaTCBxzo/G5
- N+zvu/Yx2exdw3w+1C/rMbwAAAA==
-X-Change-ID: 20261206-dce11-64bpp-99a07d43dc87
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
- Rodrigo Siqueira <siqueira@igalia.com>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>, 
- Mario Kleiner <mario.kleiner.de@gmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Joshua Horne <hornejd@etsu.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797093115; l=2245;
- i=hornejd@etsu.edu; s=20261109; h=from:subject:message-id;
- bh=pty39p8KNrcOdwWwPtScGmzRiFynlTW/mBWNKCIRbNo=;
- b=w8ttHZG/DJmiPbTgVFC9EvxNACUSR12SzTjXklNzJJb9o1W3koRALcphwAQlH1HDW3htaWRfW
- 6DuSPfR2kD9C/OcxRUBP/0HQ5JipwPcj/dfAI+GZeq2Qz7ZWeIrayy0
-X-Developer-Key: i=hornejd@etsu.edu; a=ed25519;
- pk=HNOtiwerBbrJhfhzLHLxj3GDsUH9udRXflqnaI8sQmQ=
-X-Endpoint-Received: by B4 Relay for hornejd@etsu.edu/20261109 with
- auth_id=1469
-X-Original-From: Joshua Horne <hornejd@etsu.edu>
-Reply-To: hornejd@etsu.edu
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] mm: Skip zeroing user folios under init_on_free=1
+To: =?UTF-8?Q?Pierre-Cl=C3=A9ment_Tosi?= <ptosi@google.com>,
+ Zi Yan <ziy@nvidia.com>
+Cc: Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Alexander Potapenko <glider@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
+ Geert Uytterhoeven <geert+renesas@glider.be>, Hugh Dickins
+ <hughd@google.com>, Kees Cook <kees@kernel.org>,
+ Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ "Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Matthew Wilcox <willy@infradead.org>, "Michael S. Tsirkin" <mst@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>,
+ Samridh <samridh@modal.com>, Usama Arif <usama.arif@linux.dev>,
+ Vlastimil Babka <vbabka@kernel.org>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+References: <20261211-mm-dedupe-init-on-free-v1-0-5cbb12ae5325@google.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261211-mm-dedupe-init-on-free-v1-0-5cbb12ae5325@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Carrizo (DCE 11.0), the 16 bpc unorm formats and fp16 are accepted by
-KMS on the primary planes but scanned out with wrong colors, or as a
-black screen for XRGB16161616F and ARGB16161616F. Userspace that picks
-one of them gets a wrong picture. Changing the plane registers from
-debugfs gave no correct output (details in patch 1), so this series
-stops advertising the 64 bpp formats on DCE 11.0. The 8 and 10 bpc
-formats are unchanged.
+On 12/11/26 20:38, Pierre-Clément Tosi wrote:
+> (Based on mm-core/for-next @ commit 5c05274b2f45)
+> 
+> This series removes the unnecessary zeroing of multi-page allocations
+> (and on some architectures order-0 ones) under init_on_free=1.
+> 
+> As a motivation, running on Google Pixels with Tensor G3 through G6,
+> booted with init_on_alloc=0 init_on_free=1, and following
 
-Patch 1 turns fp16 off in the DCE 11.0 plane cap. Patch 2 skips the
-16 bpc unorm formats in amdgpu_dm_plane_get_plane_formats() when the
-DCE version is 11.0, since dc_plane_cap has no field for them. The two
-patches do not depend on each other. If a plane cap field for the
-16 bpc unorm formats is preferred, I can redo patch 2 that way; it
-would have to be set in every DCE and DCN resource file.
+Why would you do that and why should we care about optimizing this?
 
-Tested on an A10-8700P (ASUS X555DA) with an eDP panel, on v7.4-rc3 with
-the series applied: the primary planes list no 64 bpp format, AddFB2
-refuses them, XRGB8888 output gives the same CRTC CRCs as before, and
-the amdgpu_dm_plane KUnit tests and the plane init tests in amdgpu_dm
-pass. The run had KASAN, lockdep and kmemleak enabled and showed no
-reports from the code the series changes. All eight 64 bpp formats were
-tested for colors before the series. Only display pipe 0 was driven; the
-other pipes and Stoney are untested.
+-- 
+Cheers,
 
-I used an AI coding assistant (Claude Code) for this series. It wrote
-the code, the commit messages and a draft of this letter, and wrote
-and ran the test scripts on my hardware. I reviewed the series and the
-test results, and I am responsible for it.
-
----
-Joshua Horne (2):
-      drm/amd/display: stop advertising fp16 on DCE 11.0
-      drm/amd/display: do not advertise 16 bpc unorm formats on DCE 11.0
-
- .../drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c    | 12 ++++++++---
- .../drm/amd/display/amdgpu_dm/amdgpu_dm_plane.h    |  3 ++-
- .../display/amdgpu_dm/tests/amdgpu_dm_plane_test.c | 24 +++++++++++++++-------
- .../display/dc/resource/dce110/dce110_resource.c   |  2 +-
- 4 files changed, 29 insertions(+), 12 deletions(-)
----
-base-commit: 64181d5f84b51a3f80b7667ae468891de18a5eb9
-change-id: 20261206-dce11-64bpp-99a07d43dc87
-
-
+David
