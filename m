@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797052671;
-	b=2Ov0NWJVYF+7uVkreyG/iEdd9L3+NaptlxHAeimqV1KfsYHR8GAHkvsHJeFWZJOe5Bij
-	 sN82lY75ORMUZOsvOAOmixFqTCv6zi7cK78ksLPzHsOPJ0U76lrvXqIV5E4CTKjurwIYC
-	 DRLQU1ShEobSRVM2rp4MzQp0Cg4EjduFyOw1RqjZqmo2vmVi09vTs481WUmsxjmo3MqX1
-	 geqwiB1MkHHFXnlv4O2n5Y967GMljJXuFMMxsOQlNuv8XGtYkkIWKE1y4KLfqs5ZTZcUe
-	 8NslhSU3hf4kVd1I+KVW95YewJRm70upUyXL/fxgxurLzSDgkLPCo1N+6KpnZq0aepQ==
+	t=1797052667;
+	b=dFKLQQO9/CGkhvbH4rSSohVQZ6jbNUvWBujAzWim7gnZCeysdXpsQLNE9f1wyFCATGkj
+	 ASm9Pjj5Tjkc+yIAqBnSfIhkc6U9LyJiG448MDiZsPtOn0ngytfax0gHRM9oimc0zgq6W
+	 xmzjJnpkN3zct00SIS1MVjMKn/MfAG/Gz5v7rSwljhti8cC7DXpYLKiIaUzOM04eHi7Qp
+	 uHa0AclX4F+s9F748/WZyOhkKMkgYTY2+uXEXQUA2NbraTyQ5+wCs4DFa704PLnNCXTzz
+	 OcQMyWo8WJb8n/qjSKm9/aRGRx4HuQNqEPIe6jQivkU9j4rNOI04caHgq3svhXp+WFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797052671;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797052667;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=EFjyhT30gsh6v5T3eZE4deIxtl7TOoWAYeZJEHVP/Ws=;
-	b=rcqX4KVoCyOcPWneuYl3RC/enSGWyntw57UEOx+yvOKOQCKM77AsM656g3HSE3GfzMni
-	 bfb50jzXIsQ0V3BqTD2vKVKxyjpIAA3pIGDBmNUmUApxHRtE14updIf5w3bvPKfg9hp+x
-	 OuQKbC1O4fKkbN0/akHTe7YAR0HSlgaBIf2UYCAbxbbdgSMc9nFUeYtUHMEAvFEPgAXCK
-	 px5aCEnqqfVH5p4k/zGFUj1QljLUSmwFBpUb2W9Gyc2f0y64p1kLuTVHpENzNvH+Qza8w
-	 O1B79uGtMmttp97gE9pVtHNxkxKXQfcyFsT8P4aa7goqAbrSWDWDUs6y1olbtnRCttA==
+	bh=092WaDNy3GJ/MEk+4NorFT31ELVMrSCAhFkguduhk0g=;
+	b=Cj98NHZIZrBchWdVu1FHzLG9zloWX1YOppAov8vYpswi6Su4s8cANpN4qSJQWfcXL27G
+	 gKtqtsz2PskDxB4h7MQDsVs1vzTCOmuYAlG7wypIesThM17v0ntUMu92q0jSBJapZCe60
+	 gueUdXw7vlz2XfV9LLV+1iIOMpgmLzwY2piQE7UBMuS0cZ7fffQC4XgmnVr4+VBh7txEw
+	 PvqrR0OXaDi4OYHBP0gRRJFDcZtSr9NCZg+6vRftOWoGP6iiaT5y5mdWaUko9P17+vfcZ
+	 QVyt3ddhhD3id+5I6eiq/2aewCODD8pj7p18KU5mLk1AyzL2Qy6eOdA17SjlHnU8UWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oizBN7ie;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHj3JeKV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3C3D606B4EB;
-	Sat, 12 Dec 2026 05:17:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D271C606A68F;
+	Sat, 12 Dec 2026 05:17:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oizBN7ie
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5903A1F0156C;
-	Sat, 12 Dec 2026 05:17:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHj3JeKV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46D791F01803;
+	Sat, 12 Dec 2026 05:17:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797052671;
-	bh=EFjyhT30gsh6v5T3eZE4deIxtl7TOoWAYeZJEHVP/Ws=;
+	s=k20260515; t=1797052667;
+	bh=092WaDNy3GJ/MEk+4NorFT31ELVMrSCAhFkguduhk0g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oizBN7ieZm+sGsT/JXJ54ixQXhcxIYkbnKSakCxHan78as/hE//+fWsQVHl80uW5e
-	 YB6Uc+xsOeOKO1VPu0JKgTFsY96F7lztGSzrW/69QG+GKgpYqVHu8gkG41QvAEAwA3
-	 YlT6ATqOSxrhaazdM4zHmZy3f9o9k51+T7t+pxjwGOOEfnFfplzeesN5OUt1hLvR4h
-	 d5AW6EL4LwViN+QS13Qm6HVZ5LzjbHVVHYl07FVJuWbWXTqhRwvrnllXxKqvZN6PZc
-	 uzA0xpIcDdxlnb3Bd97RC3pCY2T0UWd1jhNLhYWaRKJIVL6TsiHQyAw6d6jQTsoW/J
-	 GdnwEdVDiIClA==
+	b=XHj3JeKVP0dnq9l7tSniY3M4RGU49z2RnBl1fUV4RUM1UmCvmY3PoEO3mjfvvUk1R
+	 4dF/GmTFTT15BNXSLylcH5VikAu+ft7ORpwLOywU3+l2UpvIBznWpqsWPExFQ5SQg9
+	 Ip1khCSfY/2XOHMnEaS+CF6G4sAQ7IDK42meYjUklx5TnCMAPlS0SYtycKZtkujZGM
+	 3uI51xfkt8gCJVL4yKO4PHzcb/HvEB5DNj0sJfncXDGfxW986FyHh8ghLz4AVRi6St
+	 ddxBreq3hIibiekhPvX+r+PXjgkDu0k1zkPU2U7WtOz6BSvIz5HLJ6Ct3jzZ/pNWun
+	 TGN/JEaMjB7rg==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,9 +50,9 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v3 26/26] perf test: Add lazy symbol DSO data cache test
-Date: Fri, 11 Dec 2026 21:17:35 -0800
-Message-ID: <20261212051736.195902-27-namhyung@kernel.org>
+Subject: [PATCH v3 18/26] perf dso: Reuse resolved binary_type in unwind and intel-pt
+Date: Fri, 11 Dec 2026 21:17:27 -0800
+Message-ID: <20261212051736.195902-19-namhyung@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261212051736.195902-1-namhyung@kernel.org>
 References: <20261212051736.195902-1-namhyung@kernel.org>
@@ -67,145 +67,145 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add test__symbol_lazy_cache() to verify that lazy symbol loading caches
-the symtab_type fd, reopens it cleanly after dso__data_close(), serves
-cached pages even after truncating the backing file, and frees the
-symtab_type page cache (while keeping the fd open) when
-dso__named_symbols() runs.
+In __libunwind__find_proc_info(), resolve binary_type once via
+dso__find_binary_type() and pass it to read_unwind_spec_eh_frame(),
+unwind_spec_ehframe(), and read_unwind_spec_debug_frame() instead of
+calling dso__find_binary_type() repeatedly.
 
-Reviewed-by: Alireza Haghdoost <haghdoost@uber.com>
+In intel_pt_cache_size(), intel_pt_cache_add() runs after map__load()
+and dso__find_binary_type() have resolved binary_type, so read
+dso__binary_type() directly instead of re-checking
+dso__bintype_searched() via dso__find_binary_type().
+
 Tested-by: Alireza Haghdoost <haghdoost@uber.com>
 Signed-off-by: Namhyung Kim <namhyung@kernel.org>
 ---
- tools/perf/tests/symbol-lazy.c | 108 +++++++++++++++++++++++++++++++++
- 1 file changed, 108 insertions(+)
+ tools/perf/util/intel-pt.c         |  3 ++-
+ tools/perf/util/unwind-libunwind.c | 27 +++++++++++++++++----------
+ 2 files changed, 19 insertions(+), 11 deletions(-)
 
-diff --git a/tools/perf/tests/symbol-lazy.c b/tools/perf/tests/symbol-lazy.c
-index 08fb2fe1d8c751f3..4ba0df095521e69a 100644
---- a/tools/perf/tests/symbol-lazy.c
-+++ b/tools/perf/tests/symbol-lazy.c
-@@ -632,6 +632,113 @@ static int test__symbol_lazy_parity(struct test_suite *test __maybe_unused,
- 	return ret;
+diff --git a/tools/perf/util/intel-pt.c b/tools/perf/util/intel-pt.c
+index a7da72f79563786f..44ab9eb7e489b960 100644
+--- a/tools/perf/util/intel-pt.c
++++ b/tools/perf/util/intel-pt.c
+@@ -585,7 +585,8 @@ static unsigned int intel_pt_cache_size(struct dso *dso,
+ {
+ 	off_t size;
+ 
+-	size = dso__data_size(dso, machine, dso__find_binary_type(dso));
++	/* intel_pt_cache_add() runs after map__load() and dso__find_binary_type(). */
++	size = dso__data_size(dso, machine, dso__binary_type(dso));
+ 	size /= intel_pt_cache_divisor();
+ 	if (size < 1000)
+ 		return 10;
+diff --git a/tools/perf/util/unwind-libunwind.c b/tools/perf/util/unwind-libunwind.c
+index e936414d69053b6d..0ae53efab1d80f45 100644
+--- a/tools/perf/util/unwind-libunwind.c
++++ b/tools/perf/util/unwind-libunwind.c
+@@ -150,7 +150,8 @@ static u64 elf_base_address(int fd)
  }
  
-+/*
-+ * Verify lazy symbol name loading uses the DSO data cache (keeping the fd open
-+ * for symtab_type, reopening after dso__data_close(), serving cached pages
-+ * after truncating the backing file, and freeing the symtab_type page cache
-+ * when dso__named_symbols() runs).
-+ */
-+static int test__symbol_lazy_cache(struct test_suite *test __maybe_unused,
-+				   int subtest __maybe_unused)
-+{
-+	static const size_t len[] = { 10, 20, 30 };
-+	bool saved_lazy = symbol_conf.lazy_load_symbols;
-+	enum dso_binary_type type;
-+	struct lazy_fixture f;
-+	struct symbol *sym;
-+	u64 off;
-+	u8 byte;
-+	int ret = TEST_FAIL;
-+
-+	symbol_conf.lazy_load_symbols = true;
-+	if (lazy_fixture__init(&f, len, ARRAY_SIZE(len)))
-+		goto out;
-+
-+	type = dso__symtab_type(f.dso);
-+	if (dso__data_is_open(f.dso, type)) {
-+		pr_debug("symtab fd should not be open before lookup\n");
-+		goto out_exit;
-+	}
-+
-+	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START);
-+	if (!lazy_symbol_ok(sym, &f, 0)) {
-+		pr_debug("lookup of name 0 failed\n");
-+		goto out_exit;
-+	}
-+
-+	if (!dso__data_is_open(f.dso, type)) {
-+		pr_debug("symtab fd should be cached open after lookup\n");
-+		goto out_exit;
-+	}
-+
-+	if (dso__data_is_open(f.dso, DSO_BINARY_TYPE__FEDORA_DEBUGINFO)) {
-+		pr_debug("unrelated binary type should not be open\n");
-+		goto out_exit;
-+	}
-+
-+	/*
-+	 * Close the cached fd and verify a subsequent lookup reopens it and
-+	 * resolves name 1.
-+	 */
-+	dso__data_close(f.dso);
-+	if (dso__data_is_open(f.dso, type)) {
-+		pr_debug("symtab fd should be closed after dso__data_close\n");
-+		goto out_exit;
-+	}
-+
-+	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START + LAZY_SYM_SIZE);
-+	if (!lazy_symbol_ok(sym, &f, 1)) {
-+		pr_debug("lookup of name 1 failed after dso__data_close\n");
-+		goto out_exit;
-+	}
-+	if (!dso__data_is_open(f.dso, type)) {
-+		pr_debug("symtab fd should be open again after lookup\n");
-+		goto out_exit;
-+	}
-+
-+	/* Name 2 is in the same cached page and resolves even after truncate. */
-+	sym = symbols__find(dso__symbols(f.dso), LAZY_SYM_START + 2 * LAZY_SYM_SIZE);
-+	if (!sym || !symbol__needs_lazy_name(sym)) {
-+		pr_debug("name 2 should still be lazy\n");
-+		goto out_exit;
-+	}
-+	off = sym->name_off;
-+	if (truncate(f.path, 0) < 0) {
-+		pr_debug("truncate failed\n");
-+		goto out_exit;
-+	}
-+	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START + 2 * LAZY_SYM_SIZE);
-+	if (!lazy_symbol_ok(sym, &f, 2)) {
-+		pr_debug("lookup of cached name 2 failed\n");
-+		goto out_exit;
-+	}
-+
-+	/*
-+	 * Before dso__named_symbols(), the cached page still serves @off even
-+	 * though the backing file is truncated.  Afterwards the page cache for
-+	 * symtab_type is freed (leaving the fd open), so reading @off hits EOF.
-+	 */
-+	if (dso__data_read_offset(f.dso, /*machine=*/NULL, type, off, &byte, 1) != 1) {
-+		pr_debug("cached page should still serve offset before named_symbols\n");
-+		goto out_exit;
-+	}
-+	dso__named_symbols(f.dso);
-+	if (!dso__data_is_open(f.dso, type)) {
-+		pr_debug("symtab fd should remain open after dso__named_symbols\n");
-+		goto out_exit;
-+	}
-+	if (dso__data_read_offset(f.dso, /*machine=*/NULL, type, off, &byte, 1) != 0) {
-+		pr_debug("symtab page cache should be freed after dso__named_symbols\n");
-+		goto out_exit;
-+	}
-+	ret = TEST_OK;
-+out_exit:
-+	lazy_fixture__exit(&f);
-+out:
-+	symbol_conf.lazy_load_symbols = saved_lazy;
-+	return ret;
-+}
-+
- #endif
+ static int unwind_spec_ehframe(struct dso *dso, struct machine *machine,
+-			       u64 offset, u64 *table_data_offset, u64 *fde_count)
++			       enum dso_binary_type type, u64 offset,
++			       u64 *table_data_offset, u64 *fde_count)
+ {
+ 	struct eh_frame_hdr {
+ 		unsigned char version;
+@@ -181,7 +182,7 @@ static int unwind_spec_ehframe(struct dso *dso, struct machine *machine,
+ 	u8 *end = (u8 *) &hdr.data;
+ 	ssize_t r;
  
- static struct test_case tests__symbol_lazy[] = {
-@@ -641,6 +748,7 @@ static struct test_case tests__symbol_lazy[] = {
- 	TEST_CASE("Lazy symbol names loaded concurrently", symbol_lazy_race),
- 	TEST_CASE("Lazy and eager symbol parity", symbol_lazy_parity),
- 	TEST_CASE("Lazy symbol names after a failed open", symbol_lazy_open_failed),
-+	TEST_CASE("Lazy symbol names use DSO data cache", symbol_lazy_cache),
- #endif
- 	{ .name = NULL, }
- };
+-	r = dso__data_read_offset(dso, machine, dso__find_binary_type(dso),
++	r = dso__data_read_offset(dso, machine, type,
+ 				  offset, (u8 *) &hdr, sizeof(hdr));
+ 	if (r != sizeof(hdr))
+ 		return -EINVAL;
+@@ -236,6 +237,7 @@ static int elf_section_address_and_offset(int fd, const char *name, u64 *address
+ }
+ 
+ static int read_unwind_spec_eh_frame(struct dso *dso, struct unwind_info *ui,
++				     enum dso_binary_type type,
+ 				     u64 *table_data, u64 *segbase,
+ 				     u64 *fde_count)
+ {
+@@ -246,7 +248,7 @@ static int read_unwind_spec_eh_frame(struct dso *dso, struct unwind_info *ui,
+ 	int ret, fd;
+ 
+ 	if (dso__data(dso)->eh_frame_hdr_offset == 0) {
+-		if (!dso__data_get_fd(dso, ui->machine, dso__find_binary_type(dso), &fd))
++		if (!dso__data_get_fd(dso, ui->machine, type, &fd))
+ 			return -EINVAL;
+ 
+ 		/* Check the .eh_frame section for unwinding info */
+@@ -264,8 +266,9 @@ static int read_unwind_spec_eh_frame(struct dso *dso, struct unwind_info *ui,
+ 	args.base_addr -= dso__data(dso)->elf_base_addr;
+ 	/* Address of .eh_frame_hdr */
+ 	*segbase = args.base_addr + dso__data(dso)->eh_frame_hdr_addr;
+-	ret = unwind_spec_ehframe(dso, ui->machine, dso__data(dso)->eh_frame_hdr_offset,
+-				   table_data, fde_count);
++	ret = unwind_spec_ehframe(dso, ui->machine, type,
++				  dso__data(dso)->eh_frame_hdr_offset,
++				  table_data, fde_count);
+ 	if (ret)
+ 		return ret;
+ 	/* binary_search_table offset plus .eh_frame_hdr address */
+@@ -284,7 +287,8 @@ static u64 elf_section_offset(int fd, const char *name)
+ }
+ 
+ static int read_unwind_spec_debug_frame(struct dso *dso,
+-					struct machine *machine, u64 *offset)
++					struct machine *machine,
++					enum dso_binary_type type, u64 *offset)
+ {
+ 	int fd;
+ 	u64 ofs = dso__data(dso)->debug_frame_offset;
+@@ -296,7 +300,7 @@ static int read_unwind_spec_debug_frame(struct dso *dso,
+ 	 *    has to be pointed by symsrc_filename
+ 	 */
+ 	if (ofs == 0) {
+-		if (dso__data_get_fd(dso, machine, dso__find_binary_type(dso), &fd)) {
++		if (dso__data_get_fd(dso, machine, type, &fd)) {
+ 			ofs = elf_section_offset(fd, ".debug_frame");
+ 			dso__data_put_fd(dso);
+ 		}
+@@ -402,6 +406,7 @@ int __libunwind__find_proc_info(void *as, uint64_t ip, void *pi, int need_unwind
+ 	struct unwind_info *ui = arg;
+ 	struct map *map;
+ 	struct dso *dso;
++	enum dso_binary_type type;
+ 	u64 table_data, segbase, fde_count;
+ 	int ret = -EINVAL;
+ 
+@@ -417,8 +422,10 @@ int __libunwind__find_proc_info(void *as, uint64_t ip, void *pi, int need_unwind
+ 
+ 	pr_debug3("unwind: find_proc_info dso %s\n", dso__name(dso));
+ 
++	type = dso__find_binary_type(dso);
++
+ 	/* Check the .eh_frame section for unwinding info */
+-	if (!read_unwind_spec_eh_frame(dso, ui, &table_data, &segbase, &fde_count)) {
++	if (!read_unwind_spec_eh_frame(dso, ui, type, &table_data, &segbase, &fde_count)) {
+ 		struct table_entry {
+ 			u32 start_ip_offset;
+ 			u32 fde_offset;
+@@ -436,14 +443,14 @@ int __libunwind__find_proc_info(void *as, uint64_t ip, void *pi, int need_unwind
+ 	}
+ 
+ 	/* Check the .debug_frame section for unwinding info */
+-	if (ret < 0 && !read_unwind_spec_debug_frame(dso, ui->machine, &segbase)) {
++	if (ret < 0 && !read_unwind_spec_debug_frame(dso, ui->machine, type, &segbase)) {
+ 		int fd;
+ 		u64 start = map__start(map);
+ 		u64 base = start;
+ 		const char *symfile;
+ 		struct libarch_unwind__dyn_info di = {};
+ 
+-		if (dso__data_get_fd(dso, ui->machine, dso__find_binary_type(dso), &fd)) {
++		if (dso__data_get_fd(dso, ui->machine, type, &fd)) {
+ 			if (elf_is_exec(fd, dso__name(dso)))
+ 				base = 0;
+ 			dso__data_put_fd(dso);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
