@@ -1,73 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.154.21.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797107095;
-	b=yJ6kHQNTpr98AVMoHK/oZk7ewg1hKWAEny4G8olbJFeGz72lMtuYvZEeXvk940fSnmz0
-	 NMuk6ZTgSxCED5MP45/sYHtIlmNCoVF58miX6weJNCVuMoiPxzKOBE6aod2euslwICe1q
-	 vUl7lmUVVdmnh+zgmvgsVhhInyvFckO1hkdYnOFfXfMNP/A542dxj8PuCtcXEDWR2Ii5e
-	 sJJKhPFuC+SGfhi24qhXk72XJuJ/jCzlMmr9nnJW/wOAWT2VoW1xIk1FSz1Mq98yETXZv
-	 2coqM6B0yELNAesfzdjRc0MQyqYvOND1RLg75ttvKJ0lwOaNJ7H7FIrM8u0oVDVxgHw==
+	t=1797107613;
+	b=gpGXrM2s0lUzyYo1+Wtjxpw5wMIa7BRgCqUOOrycGjzNiwH3FSOlxqwoL4bUnU3JB5cW
+	 51XxN4QRYvRcGamTz8mI7es6Y9A5J0kRC1WeWu/Afmk0x/0gBCUHEaWa+vyE6L/GZLIBD
+	 efKpvU09UpaB7zKLwaUaJcgK29DkNDHVcNQAYV8bSV+ZqFFWyeLi+8+6C1YG81o9L3buy
+	 /H9el1/UT/7oUsaK7fvnWSjrCd0BzmTMYP8erOPrVff8qxQdeWIZOfub285DbiJPisTxL
+	 s3Q/DQORJLYWBr+hEZ0zjzRvF0MvFcGhWqrUnPYmFL2S3hax7VTZ9znHnQO9nL+sYmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797107095;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=P+d8pdZfRTvT2gijb0c6s8XS6mVX+q2ojC0OzPfDOS4=;
-	b=UTctBZtNhTVe+gr5FnwTTARy9zXxrEJvnPLlkV2MNBDh+aJxgm3luI3oZp0zvyvk/Cxr
-	 8FZ6tjvm0LcukChuW4YdshpeJzl7vFX7EojO/8MyOKMCCqCqdudczoUqt5hAn0QHz69b1
-	 M+KbRho7uYmSbQmldF4ukabG8Le9W6Rvvd7+ageCZsbsl6s9esiyBgbmWJFJ2M+1GO+wv
-	 bjeByuzj8aPZSWZW72+HfHYoCP6HfjFUuTP0Xue1MhPyZ/FGJ1+Lsce4E8jsmQ60Dkgdg
-	 A7ToR8TzrjuxZRpxu1crxeLhvmRcdaqVK+C4J9Qo6UWzKCtLW1rWvAmu55WfIf87WiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797107613;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:CC:References:Content-Language:From:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy:X-KSE-ServerInfo:X-KSE-AntiSpam-Interceptor-Info:
+	 X-KSE-AntiSpam-Version:X-KSE-AntiSpam-Status:X-KSE-AntiSpam-Method:
+	 X-KSE-AntiSpam-Rate:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
+	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
+	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
+	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
+	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
+	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
+	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
+	 X-KSE-Antiphishing-Info:X-KSE-Antiphishing-ScanningType:
+	 X-KSE-Antiphishing-Method:X-KSE-Antiphishing-Bases:
+	 X-KSE-Antivirus-Interceptor-Info:X-KSE-Antivirus-Info:
+	 X-KSE-Attachment-Filter-Triggered-Rules:
+	 X-KSE-Attachment-Filter-Triggered-Filters:
+	 X-KSE-BulkMessagesFiltering-Scan-Result;
+	bh=Wdw1CoSMMAim2fI1u89X124HK5v2ta/bj6JhRsSc6oM=;
+	b=4SwtwhpqtWV5fsu8NZgAzQgslhiZ/bZQGUWc/C3aSIOW0D/0UMVbhZPebq60mcem1MBm
+	 KgWKFqlf/9Mh7cVF2mohR+StuMWqhCdJIHmuyfsrXYUQzIcJsgy5qkrbmOIXb9o+w5vpe
+	 tsQEqLJ5FOTJT13sXQ9sLpTXVJeZ+7nQVZXFy2sF0FO7OyaKnLsMzQrQE7tBdZo9PMV5B
+	 wtltJv5hC6BE02R/VX/MyERkPuqzC5TwRzVzXy6hzmFAyltJmaMirpWZi/aQHcJ9aEoG9
+	 tt9AldemPMaaryZDLMWlj0CMP6n8tkZbqmVNroxEgrrXW7rfRPOXnfpJiWWlUVkU9eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Re88Ynm4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=omp.ru;
+	spf=(null) smtp.mailfrom=omp.ru;
+	arc=none smtp.remote-ip=90.154.21.10
+Received: from mx01.omp.ru (mx01.omp.ru [90.154.21.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52477606A31A;
-	Sat, 12 Dec 2026 20:24:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Re88Ynm4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 163101F00936;
-	Sat, 12 Dec 2026 20:24:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797107094;
-	bh=P+d8pdZfRTvT2gijb0c6s8XS6mVX+q2ojC0OzPfDOS4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Re88Ynm41e9bPbceiOxhKT/nixDs5nzMhkSKyPThiVvwnlUZZ/D7AsI3pnsyMdJZB
-	 +xHjnmkI0b0KEcJlHHrrys8RQiT9arcYLDkCgetZVW+eC/DvLS0q9k7YYCE+4Z/gD6
-	 57vecSOyIjuMoTdsW9GRKePK/PAVhHnwFhN/b8lgNF1jZxA5gaRgT4ko9htoHvhPOM
-	 MMjxFU7LJs5sCE0fk+DgwDK4KMK8tdpdc2YV1iGlnIu6Dnd3V+0udZTaNRWPAwzYma
-	 sX35sXXjXVSfH1B/ePX1jBJ+5oykHJ7baKDujs5g1RpZIDHzFIe1CzwxeapTs1IuVP
-	 36b15GSyoTofQ==
-Date: Sat, 12 Dec 2026 12:24:51 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Roberto Sassu <roberto.sassu@huaweicloud.com>
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
-	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
-	mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
-	samitolvanen@google.com, atomlin@atomlin.com,
-	akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
-	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
-	omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
-	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
-	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
-	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
-	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
-	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
-	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
-	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
-Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
-Message-ID: <20261212202451.GA8422@quark>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261209030904.GC2380@sol>
- <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
- <20261210214330.GA1983@quark>
- <716e2678-377b-4dd9-a196-04877b8fddfa@huaweicloud.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4217606A31A;
+	Sat, 12 Dec 2026 20:33:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4217606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=omp.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=omp.ru
+Received: from [192.168.2.104] (91.79.12.137) by msexch01.omp.ru (10.188.4.12)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384) id 15.2.1258.12; Sat, 12 Dec
+ 2026 23:30:48 +0300
+Message-ID: <2178c5b8-fd81-4207-a3f3-592af12f0b85@omp.ru>
+Date: Sat, 12 Dec 2026 23:30:16 +0300
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,120 +59,133 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <716e2678-377b-4dd9-a196-04877b8fddfa@huaweicloud.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: ravb: request the IRQ after driver state is
+ ready
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, =?UTF-8?Q?Niklas_S=C3=B6derlund?=
+	<niklas.soderlund@ragnatech.se>, <netdev@vger.kernel.org>,
+	<linux-renesas-soc@vger.kernel.org>
+CC: Paul Barker <paul@pbarker.dev>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Claudiu
+ Beznea <claudiu.beznea.uj@bp.renesas.com>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>
+References: <20261211192045.2237063-1-yuanfuxie@stu.pku.edu.cn>
+Content-Language: en-US
+From: Sergey Shtylyov <s.shtylyov@omp.ru>
+Organization: Open Mobile Platform
+In-Reply-To: <20261211192045.2237063-1-yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: msexch01.omp.ru (10.188.4.12) To msexch01.omp.ru
+ (10.188.4.12)
+X-KSE-ServerInfo: msexch01.omp.ru, 9
+X-KSE-AntiSpam-Interceptor-Info: scan successful
+X-KSE-AntiSpam-Version: 6.1.1, Database issued on: 12/12/2026 20:22:17
+X-KSE-AntiSpam-Status: KAS_STATUS_NOT_DETECTED
+X-KSE-AntiSpam-Method: none
+X-KSE-AntiSpam-Rate: 19
+X-KSE-AntiSpam-Info: Lua profiles 208376 [Dec 12 2026]
+X-KSE-AntiSpam-Info: Version: 6.1.1.29
+X-KSE-AntiSpam-Info: Envelope from: s.shtylyov@omp.ru
+X-KSE-AntiSpam-Info: LuaCore: 138 0.3.138
+ 1cb7477389d6c54661f6462440612b22bd165dc4
+X-KSE-AntiSpam-Info: {rep_avail}
+X-KSE-AntiSpam-Info: {Tracking_from_domain_doesnt_match_to}
+X-KSE-AntiSpam-Info: {SMTP from is not routable}
+X-KSE-AntiSpam-Info: {Found in DNSBL: 91.79.12.137 in (user) dbl.spamhaus.org}
+X-KSE-AntiSpam-Info:
+	91.79.12.137:7.1.3,7.1.4;d41d8cd98f00b204e9800998ecf8427e.com:7.1.1;127.0.0.199:7.1.2;omp.ru:7.1.1
+X-KSE-AntiSpam-Info: {Tracking_ip_hunter}
+X-KSE-AntiSpam-Info: {Tracking_test_not_seen_ips}
+X-KSE-AntiSpam-Info: {Tracking_test_seen_ips_negative}
+X-KSE-AntiSpam-Info: {Tracking_test_seen_urls_domains_negative}
+X-KSE-AntiSpam-Info: FromAlignment: s
+X-KSE-AntiSpam-Info: ApMailHostAddress: 91.79.12.137
+X-KSE-AntiSpam-Info: {DNS response errors}
+X-KSE-AntiSpam-Info: Rate: 19
+X-KSE-AntiSpam-Info: Status: not_detected
+X-KSE-AntiSpam-Info: Method: none
+X-KSE-AntiSpam-Info: Auth:dmarc=temperror header.from=omp.ru;spf=temperror
+ smtp.mailfrom=omp.ru;dkim=none
+X-KSE-Antiphishing-Info: Clean
+X-KSE-Antiphishing-ScanningType: Heuristic
+X-KSE-Antiphishing-Method: None
+X-KSE-Antiphishing-Bases: 12/12/2026 20:24:00
+X-KSE-Antivirus-Interceptor-Info: scan successful
+X-KSE-Antivirus-Info: Clean, bases: 12/12/2026 7:00:00 PM
+X-KSE-Attachment-Filter-Triggered-Rules: Clean
+X-KSE-Attachment-Filter-Triggered-Filters: Clean
+X-KSE-BulkMessagesFiltering-Scan-Result: InTheLimit
 
-On Fri, Dec 11, 2026 at 12:10:42AM +0100, Roberto Sassu wrote:
-> > Opening files from the kernel is almost never a good idea.
+On 12/11/26 10:20 PM, Yuanfu Xie wrote:
+
+> ravb_probe() calls ravb_setup_irqs() at
+> drivers/net/ethernet/renesas/ravb_main.c:3060.  That registers
+> ravb_interrupt() with IRQF_SHARED (:2940, :2948).  priv->addr is
+> assigned at :3091, priv->lock is initialized at :3100 and
+> priv->ts_skb_list at :3143, so an interrupt on the shared line can run
+> the handler before any of them is ready.  The natural window is only
+> the short interval between the IRQ request and those initializations;
+> the test widened that interval deliberately to make it deterministic.
+   Oops, looks like I missed it while reviewing Clauidiu's patch... :-/
+
+> The handler's early-out is !pm_runtime_active() (:1270).  A device
+> starts with disable_depth == 1 (drivers/base/power/runtime.c:1864) and
+> pm_runtime_active() is true while disable_depth is non-zero
+> (include/linux/pm_runtime.h:170-171), so the guard lets the handler
+> through.  The handler then takes the zeroed priv->lock (:1273) and reads
+> ISS through ravb_read() -> ioread32(priv->addr + ISS) with priv->addr
+> still NULL (ravb.h:1175).  In the test kernel below, which uses the
+> generic iomap path, that read warns and returns 0xffffffff; the
+
+   Hm, I thought a read from non-powered/clocked device usually returns 0
+on ARM...
+
+> all-ones status then reaches ravb_timestamp_interrupt() (:1247) and
+> ravb_get_tx_tstamp() (:721), which walks the never initialized
+> priv->ts_skb_list (:741) and dereferences NULL:
+
+   Hm, your patch description looks excessively detailed -- no need to give
+the line #s (which will change in the future anyway). Did you employ AI for
+writing the description? :-)
+
+>   BUG: KASAN: null-ptr-deref in ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
+>   Read of size 8 at addr 0000000000000000 by task repro/82
+>   Call Trace:
+>    <IRQ>
+>    ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
+>    ravb_interrupt+0x13b/0x1e0 [ravb]
+>    __handle_irq_event_percpu+0x115/0x430
+>    handle_irq_event+0x59/0xc0
+>    handle_simple_irq+0xdf/0x100
+>    </IRQ>
+>   BUG: kernel NULL pointer dereference, address: 0000000000000000
+>   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+>   RIP: 0010:ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
+>   CR2: 0000000000000000
 > 
-> Yet, we do a kernel read in the following cases:
+> On R-Car hardware ioread32() is a direct read of priv->addr + ISS, so
+> the same path faults at that read.
 > 
-> 	id(FIRMWARE, firmware)		\
-> 	id(MODULE, kernel-module)		\
-> 	id(KEXEC_IMAGE, kexec-image)		\
-> 	id(KEXEC_INITRAMFS, kexec-initramfs)	\
-> 	id(POLICY, security-policy)		\
-> 	id(X509_CERTIFICATE, x509-certificate)	\
-> 	id(MODULE_COMPRESSED, kernel-module-compressed) \
+> Found by a static analysis of probe() ordering in this driver.  The
+> test used loadable modules and did not modify the driver or the rest of
+> the kernel.
 > 
-> FIRMWARE, POLICY and X509_CERTIFICATE are opened by the kernel itself.
+> Move ravb_setup_irqs() after netif_napi_add() and before
+> register_netdev(), so priv->addr, priv->lock, priv->ts_skb_list and both
+> NAPI instances are ready before the handler can run.  A failure now
+> goes to out_napi_del, which undoes the NAPI registrations, the MDIO bus
+> and the coherent descriptor memory exactly like the existing
+> register_netdev() failure path.  INIT_LIST_HEAD(&priv->ts_skb_list)
+> moves next to spin_lock_init() so the list is initialized with the
+> lock.
 
-Those are loaded at well-defined points (driver init, boot, or an
-explicit administrative request), and some are legacy use cases that
-should have done something else.
+   This last change doesn't seem necessary in this fix IIUC, it should
+better be done as a follow-up patch (against net-next.git)...
+> Fixes: 32f012b8c01c ("net: ravb: Move getting/requesting IRQs in the probe() method")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+[...]
+MBR, Sergey
 
-This series opens files, iterates directories, loads kernel modules,
-etc. inside arbitrary VFS/LSM hooks (file_post_open, bprm_check,
-mmap_file) triggered by file operations by arbitrary tasks.
-
-That naturally causes a lot of reentrancy and locking problems, along
-with hacks to try to work around those problems.
-
-> > > > If this feature is really needed it should work via a "push" model
-> > > > instead, where userspace explicitly loads this data ahead of time via a
-> > > > UAPI for that purpose.  That's how everything else works.
-> > > 
-> > > That is how the old IMA Digest Lists/DIGLIM worked. Unfortunately, it is not
-> > > the most efficient design, because it forces you to load all the digest
-> > > lists in memory, since you don't know which ones will be used.
-> > > 
-> > > The Integrity Digest Cache solves this problem by loading the digest lists
-> > > on demand, and by making them evictable at any time together with the
-> > > inodes.
-> > 
-> > Mutable files on a live filesystem should not be treated as an in-kernel
-> > security database.
-> 
-> Sure, digest lists can be protected by fsverity, and this is actually how
-> IPE verifies them. For IMA, fsnotify takes care of invalidating the
-> integrity evaluations done with the modified digest lists.
-
-I was not suggesting using fsverity for this.  It protects only the
-file's contents, not what file exists at the path -- resulting in this
-series using fsnotify marks, xattr generation counters, etc.
-
-And even if immutable, it's still a file on a live filesystem that the
-kernel should not be pulling security policy from.
-
-> > Your Documentation/filesystems/digest_cache/performance.rst cites
-> > ~124000 files across 1883 packages on a Fedora VM.  A flat array of
-> > SHA-256 digests would be under 4 MiB, which is not prohibitive.
-> 
-> It is not the memory that worries me, even if we should always care, it is
-> more the overhead at boot, while all digest lists are sequentially parsed. I
-> already tried that route [1], and from my experience the system gets stuck
-> for a few seconds at boot before it moves forward.
-
-That isn't inherent to a push model.  That 2019 prototype processed
-~1900 separate lists, and it did a kmalloc(), lookup, and insert in a
-hash table for each of ~124000 digests.  That hash table was
-substantially undersized, and the chosen hash function considered only
-the first byte of each digest, so there were at most 256 hash buckets,
-degenerating into linked lists of length ~500.  When measuring, it also
-did a TPM extend per list.  (practical_examples.rst likewise notes that
-measuring all the digest lists causes a noticeable boot delay.)
-
-As a flat array, loading and sorting 124000 SHA-256 digests would take
-milliseconds, and lookups are just a binary search.
-
-The per-list costs (signature verification, TPM extend) come from
-splitting the digests across ~1900 separate lists rather than from using
-a push model.
-
-On-demand loading doesn't save much memory either.  Per performance.rst,
-each cached digest costs 64 bytes (vs. 32 in a flat array) plus a
-128-byte mark per accessed inode.
-
-> > As Christoph noted, adding in-tree hooks (let alone a custom in-kernel
-> > module loader) to support an out-of-tree module is a non-starter.
-> > 
-> > More fundamentally, package-manager formats like RPM headers do not
-> > belong in the kernel at all, whether in-tree or out-of-tree.  If this
-> > feature is added, the kernel should accept a single, simple, flat binary
-> > digest-list format whose parser is tiny and always built in.
-> > 
-> > Converting distribution metadata into that format belongs in userspace /
-> > build tooling, not in the kernel.
-> 
-> That means that a system administrator is always involved in doing the
-> conversion in user space, signing the converted digest list with their own
-> key and loading that key in the MOK keyring. Would you trust this process in
-> the same way you trust software vendors signing their packages with their
-> HSM? Would RPM maintainers/Linux distribution vendors be willing to generate
-> a custom digest list for every package and inject it into the RPM?
-
-As your use_cases.rst notes, verifying the vendor's signature on an RPM
-header requires in-kernel PGP key and signature support, which isn't
-upstream.  So practical_examples.rst already does exactly what you
-describe: it generates a TLV digest list locally and relies on a local
-key.
-
-Reusing vendor RPM signatures would require in-kernel PGP, plus either
-an in-kernel RPM parser or in-tree hooks for an out-of-tree one.  The
-latter two have already been rejected.
-
-Vendors who want to vouch for files can sign a simple digest list, or
-ship per-file signatures, which Fedora/RHEL already do.
-
-- Eric
