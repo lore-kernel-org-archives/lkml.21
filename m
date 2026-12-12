@@ -1,57 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797064162;
-	b=ag+7SkhbFk7N2hgLSkQxv/OdevStWegXUT5X+vqhWQjTAXRtGbEmfMJ+dNX819aE3DOU
-	 0H0Z2fHTpd0jTAFcwQ6QTgd+36xxtfkWW4AqBHptyXIG5X9ITJGyyrkywlvcfzgNshvmX
-	 r+7h39x9ns0ZGF+RF9zYhDSyMOzuKnhUludCdx8EnEM/7DBwwTkp2Khk+5eNWfapSFati
-	 OQGVAEjRCBnbqJtxG1Et9Qod9V5HQ/VVn/NAqQ0qkRkdyo/CUOK4O7cVxg3+SnFLB+fCd
-	 x/UlD2a4UgLHSagOgM3ZkVagTG7gvb1RGBSlaVfy0u6qEpRy5DaJCTqLwEeh0CSIE/A==
+	t=1797064281;
+	b=Dm6jYrCKE/oHFUhWsYYmd7x/vkISqFtk6x/WBrbFde73WpHotBFwkXoCwTz/uPhWF2B2
+	 lylZAnedbydQLHzeneViwtZWmcV5KQaBQs/H32esgjHGaTPd/5FzRC0tlBlwKgAbITSog
+	 ioxFLKea4uWevDCPqAEZH9oF0nTHt8+gd/yJY/hAPkyK+KEJUg4nK5i8OfWrw3a/z9CUu
+	 2J61QayANw2m2DQTNdnri5Go/HiReqq9U7efo5XdAkVk4h1ho0rewmH2fCZSgNUjvJQJK
+	 GwXafRnqueGihXm30/B+O4RgOL5eTwjWOlQVOCwfsbPQN2IV5yxzp8a2+03SwtwFH7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797064162;
-	h=DMARC-Filter:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
-	 X-CM-SenderInfo;
-	bh=9uKb7CgHDzC06Cr3xu78aojfDJs9xbM6W6Ah6WPQVqQ=;
-	b=I5PIaacxa422LZ2Olxatq1znu8b9gNZpDaQkKku3ZEU10iWjMGnji7l0eCbIlRkyPLEy
-	 rPgbF/qJsSpyTHYv7CC02j3E4lz5rvgpuC4T/UBn6RjDN5ShOlXqdox+C42gzVxhJ/Nrx
-	 kWowAPGhx/HdJsm+Qm3PkrTmqjkUNBwcYimLYNbnPSPDZjJEgpyY3hEdT/i4up4OUF5Ea
-	 IpQYhEEEWlD/m78kLAioqxMh0gy62kMuTRwrOsdEu9G5ZY/0Kkpx5BAfW+UWeL4JtR/lV
-	 /3FRj9B7I/rAUJ7YkamqjkD9lqQT+fAjRkV9/UDlqRndi2o+0LxA5RvaAMQPuCO5pxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797064281;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=V8lzMddVZrDYF1b/YSjZfQc849zj3TvN4Hi98AbCUzk=;
+	b=BD9Utz5NHzgqqNFJ7a2Uhg7JwZBjPssDDVkectoAiDYZLHPFNnYOGpPlNggUBFIB0Oti
+	 6bK8lZmcSbLk3LeiaexLIaT4EfkxpqmltlcpjgRQCzV+hoe6VJspjAgshteqVQlru0Rpt
+	 fjBLpySTLjHKASVMC8XOmncwg4jVf8E814UZwwpr9qYLFB58WzWrcRB24IblGi5JFkFC8
+	 yeGb7oLjwLQiu+8aQY9Y1ZsDLj7Ur16hph/BKVqIRCwCTU0dQUzR9UfnSfa3b2xG/ithx
+	 SHP33naE/zrdyYoNfO4ODxf9hLskKhSs4d5ZlRYJg6KFFnmdPf52aX5Cob9FhaAUZ2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.25
-Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CpWisr8y;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDDFB606A31D;
-	Sat, 12 Dec 2026 08:29:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDDFB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from edelgard.fodlan.icenowy.me (unknown [112.94.100.186])
-	by APP-05 (Coremail) with SMTP id zQCowABX8rfOBR1rRsgTAw--.5928S2;
-	Sat, 12 Dec 2026 16:29:03 +0800 (CST)
-Message-ID: <215f370b1d1314f890f89a53407ffec4ce951374.camel@iscas.ac.cn>
-Subject: Re: [PATCH v6 0/2] phy: add support for TH1520 USB PHY
-From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
- <neil.armstrong@linaro.org>,  Manivannan Sadhasivam	 <mani@kernel.org>, Rob
- Herring <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor
- Dooley <conor+dt@kernel.org>, Wei Fu <wefu@redhat.com>,  Drew Fustini
- <dfustini@tenstorrent.com>, Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Han Gao <rabenda.cn@gmail.com>, Conor Dooley	
- <conor.dooley@microchip.com>, Drew Fustini <fustini@kernel.org>, Manivannan
- Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Date: Sat, 12 Dec 2026 16:29:02 +0800
-In-Reply-To: <20261203-b4-th1520-usb-phy-v6-0-2f78f81d6d78@iscas.ac.cn>
-References: <20261203-b4-th1520-usb-phy-v6-0-2f78f81d6d78@iscas.ac.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 524A9606A31D;
+	Sat, 12 Dec 2026 08:31:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 524A9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CpWisr8y
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=V8
+	lzMddVZrDYF1b/YSjZfQc849zj3TvN4Hi98AbCUzk=; b=CpWisr8yHNvEgE+HlQ
+	rFibiOBBdGF+ZlTJjBeagHbfrJxwhz6XMjK9E5h94YXOqV1hhBqkDVf7k0jjsLUL
+	Y0N5uoYt19qPDpwBD6pCONqkzT8VG0sFyVlLAinoqLdVgHvi58uManzpOpL7vXVF
+	eATiSYaYepfRe9WyYRfMcTa2E=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3H1hBBh1rxyhvPA--.41742S2;
+	Sat, 12 Dec 2026 16:30:58 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Valentina Manea <valentina.manea.m@gmail.com>,
+	Hongren Zheng <i@zenithal.me>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3 0/3] usbip: vhci: fix request lifetime races
+Date: Sat, 12 Dec 2026 16:30:53 +0800
+Message-ID: <20261212083057.24-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,98 +63,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:zQCowABX8rfOBR1rRsgTAw--.5928S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxZF1DCw1fJFW8Jw43WFy3Jwb_yoW5GFWfpa
-	98Gr4Fkr4DtFnI9a1fGr18Ca4Fy3Zaqry5GFyfK345Za15uF18X3sxKr98Zr4DWrW8Zay7
-	K3W5uF1S9Fn7ArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvGb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVAC
-	Y4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJV
-	W8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkI
-	wI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr
-	0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY
-	17CE14v26r4a6rW5MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcV
-	C0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY
-	6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa
-	73UjIFyTuYvjxUqiFxDUUUU
-X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3H1hBBh1rxyhvPA--.41742S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWr17Jr18tw4xXF45uF48WFg_yoW5GrW5pa
+	9YqFWYyF1UtF9rtr4fJ3y8Jr15Xa1fJFy7KF9xtw13t398ArW7AFn2kr45uF9rGr97CF13
+	tr4qg3s8uF1DZ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j39N3UUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7gOz8WsdBkPUngAA3W
 
-=E5=9C=A8 2026-12-03=E5=9B=9B=E7=9A=84 00:38 +0800=EF=BC=8CIcenowy Zheng=E5=
-=86=99=E9=81=93=EF=BC=9A
-> This patchset is split from the "Add TH1520 USB support" patchset,
-> with only the PHY binding/driver part.
+This is v3 of the USB/IP vhci request lifetime series.
 
-Gently ping. The binding patch has already received an ACK from a binding
-maintainer and the driver patch received a R-b tag from a PHY reviewer.
+Previous postings:
+  https://lore.kernel.org/all/20261212021421.35-1-shxzhaosr@163.com/ (v1)
+  https://lore.kernel.org/all/20261212062930.36-1-shxzhaosr@163.com/ (v2)
 
-Thanks,
-Icenowy
+v2 review found that the middle patch published priv on priv_rx before
+the rx wait existed, so a fast RET_SUBMIT could free it before
+vhci_tx_done() wrote priv->state.  v3 reorders the series:
 
->=20
-> ---
-> Changes in v6:
-> - Removed `binding for` in the binding commit's subject per Sashiko
->   suggestion.
-> - Removed Kconfig dependency on RESET_CONTROLLER as suggested by
->   Philipp.
-> - Link to v5: https://patch.msgid.link/20261130-b4-th1520-usb-phy-v5-0-23=
-0a05b7e5bf@iscas.ac.cn
->=20
-> Changes in v5:
-> - Removed the platform device pointer in the PHY data struct as it's
->   never used.
-> - Added Drew's and Manivannan's R-b to the driver.
-> - Link to v4: https://patch.msgid.link/20261103081444.1983071-1-zhengxing=
-da@iscas.ac.cn
->=20
-> Changes in v4:
-> - Added Conor's R-b to the binding.
-> - Make exit callback always success to prevent PHY state machine desync
->   with clk/rst state as suggested by Sashiko.
-> - Re-wrap some comments targetting full 80 columns.
-> - Use dev_err_probe for PHY creation error handling, to prevent spamming
->   the kernel log with -EPROBE_DEFER.
->=20
-> Changes in v3:
-> - Re-add avdd33-usb3-supply to the required DT properties list.
-> - Add reg to the required DT properties list, as this is a MMIO
->   peripheral.
-> - Use fsleep() to replace udelay(), and add proper inclusion of
->   linux/delay.h for this function. (fsleep() suggested by Drew and
->   inclusion suggested by Sashiko)
-> - Adapt Drew's suggestion on the wording of the commit message's 2nd
->   paragraph.
->=20
-> Changes in v2:
-> - Lifted avdd33-usb3-supply from required DT properties list.
-> - Removed unreferenced register names.
-> - Changed the behavior to leaving bus clock on instead of binding it to
->   the regmap.
-> - Removed early return for reset deassert failure in phy exit callback.
-> - Tweaked the Kconfig item (removed default value and added "select
->   REGMAP_MMIO).
->=20
-> ---
-> Icenowy Zheng (2):
->       dt-bindings: phy: add T-Head TH1520 USB PHY
->       phy: add a driver for T-Head TH1520 USB PHY
->=20
->  .../bindings/phy/thead,th1520-usb-phy.yaml         |  75 +++++++++
->  drivers/phy/Kconfig                                |   1 +
->  drivers/phy/Makefile                               |   1 +
->  drivers/phy/thead/Kconfig                          |  11 ++
->  drivers/phy/thead/Makefile                         |   2 +
->  drivers/phy/thead/phy-th1520-usb.c                 | 176 +++++++++++++++=
-++++++
->  6 files changed, 266 insertions(+)
-> ---
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> change-id: 20261126-b4-th1520-usb-phy-3ce536951c5a
->=20
-> Best regards,
-> -- =20
-> Icenowy Zheng <zhengxingda@iscas.ac.cn>
+1. Copy the unlink request fields before publishing the request.
+2. Add the request state and the bounded rx wait together, fixing the
+   early-completion use-after-free without an intermediate window.
+3. Give back unsent URBs locally in vhci_urb_dequeue() and take
+   priv_lock when reading urb->hcpriv.
+
+The final code is unchanged from v2; only the patch split/order changed.
+
+Testing: x86_64 QEMU with KASAN, PROVE_LOCKING, DEBUG_ATOMIC_SLEEP,
+DEBUG_LIST, DEBUG_KMEMLEAK and DETECT_HUNG_TASK.  Test-only module
+parameters add delays after the request is queued on priv_rx and after
+the unlink is queued on unlink_rx; they are not part of these patches.
+A fake USB/IP peer over a socketpair was used for:
+
+  S2  early RET_SUBMIT inside the wait window          PASS
+  S3  early RET_SUBMIT after the bounded wait times out PASS
+  S4  RET_SUBMIT while tx is blocked in sendmsg()       PASS
+  S5a compliant CMD_UNLINK / RET_UNLINK                 PASS
+  S5b detach with a pending unlink                      PASS
+  S5c early RET_UNLINK while the unlink is queued       PASS
+  S7a peer closes the socket during tx                  PASS
+
+All patched runs completed with no KASAN report, lockdep complaint,
+DEBUG_LIST/DEBUG_ATOMIC_SLEEP warning, hung task, or leaked vhci priv.
+On the unpatched 7.4-rc4 baseline, S3 reports
+slab-use-after-free in vhci_send_cmd_submit() and S5c reports
+slab-use-after-free in vhci_send_cmd_unlink().  S6a (real usbip-host
+loopback with dummy_hcd/g_zero/usbtest) passed 5 iterations of tests
+11/12/24 with a test-only workaround for a pre-existing stub
+priv->num_urbs UAF; higher iteration counts hit an independent
+usbip-host/dummy_hcd UAF.  S6b/S6c were not run.
+
+Shirong Zhao (3):
+  usbip: vhci: copy unlink request fields before sending
+  usbip: vhci: fix use-after-free on early completion
+  usbip: vhci: give back unsent URBs locally on unlink
+
+ drivers/usb/usbip/vhci.h     |  17 ++++++
+ drivers/usb/usbip/vhci_hcd.c | 108 ++++++++++++++++++-----------------
+ drivers/usb/usbip/vhci_rx.c  |  95 ++++++++++++++++++++++++++++--
+ drivers/usb/usbip/vhci_tx.c  |  43 +++++++++++---
+ 4 files changed, 197 insertions(+), 66 deletions(-)
+
+-- 
+2.53.0
 
