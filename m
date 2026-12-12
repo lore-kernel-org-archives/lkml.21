@@ -1,72 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797069769;
-	b=y3yQBU5+NUpP25ycj2LrP5CstursaqNi97IWdXMrndRilVEnh6JCSCuFwHz/gVmK2LYt
-	 4cEUi9j2QZYADCbLicv2ead1FDnWCHhjpltFKoTYzWDEB/11x31lhDqbmncz9X+p/bw1I
-	 Bjtnrh4N9L9HyDOAr7FRwvwJrP84lw6Mmdy7buWKCekr1xYwjWKUvJXqi9w8adrF347nu
-	 99Al5bHWD3jqufIyRvlJE2XyOWeFv6vMTHIpmTG/PajmazS1RF5WK2mN1WEj3PUgo8X61
-	 D2r4RM6mgJswG07+l0wTiru3R8l1mvYCLuBgsdZ+5PhJDlbPkVHXeV/4Al7szWVM4Dg==
+	t=1797069849;
+	b=XF1vhSkWw/PQXQPQBiWvkfBoNIzmemzVCPL9dptRCk2X92mky0IAOkJyVG4z3uCQRVxB
+	 zuY/g/Czm7Dpv7m9vWHdzVRXJLf2+QQAU5GFlEsWx4xI2czAKEoN6pguQpq0musNy9EOu
+	 az+TOld94u0wZ+Ppev6cm/1LO0ZJAj+c8hY9yQ6+NjtM/1Cj7q9cxEeEXcZbivpm0kJmf
+	 9n1HsriMmihwVC6+CbVcqucHP7yQZtxaKafDraVBjbokm+XnNrOYcblK9gU3yQ/CUrYqy
+	 H6q5a1BXkxbw99pgBD393fCpbKLKhHguhcxjK0WFM4nfPrqLlh+gWshpUkplYwb5Y6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069769;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
-	 DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:X-Sender:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=7PteEjYmbkStWDXAE0RkEEzR8QWHA4RlAKH1qAGjEtY=;
-	b=kJIqYBX5MkbeBaWgxX6JtG4lInt+AvR7+uV9EBvjXYyNCdauXF1J62zrHGt6X64z3Lun
-	 /ks+U8mfVHNNrCAJidANWfPxmq33fPfmEgVAdnp55Xk3O1XhAUeuT/hQJSIreWutHXS2y
-	 8RcrxJWGHRck1lguD4FBsDeGLIPYf9FPrcmmfPaqmTbJggB/FESEbGkm+5dU8KOvYsjI8
-	 DriQkxXPLMBdWFG0UnqDA25+e2z/YqhDnP2oo2/R7E+seJ3/5VzB3oHzAD65J6fy6Gn6E
-	 LcUx2GOfiIGBS/9xpHYwodp6U3Ge7n+w0iTI9cJuC4ucjUPNZGSut8OmpieUG30rnRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069849;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ZQjZlZMHkJ/iFeewCtUvr5pRJfb5ILPjN3RPqskAbp0=;
+	b=SB3FMgNDRUtylFTelpS6DxbQ4KRwLHIhci5J0rfqv+6QbCsKf6skx/pNlhRsRi7rJSS6
+	 WslVLcBYid57KGbUCg+nSzyFr8lmB2esSgI64K8006A0aCcyQjzLsNqaYfMS9/izICJ0A
+	 5D9FkR6+Mkgdro8hhNWLmhyVhK+06Y7mAA/J8KVxP/nDLzmkt5RLflIh9iTmWD4MWMVvy
+	 9G1iHevMppB9xt0xBU4RoIC1DAnBg+OXbzvedYdYi6VbNhd8054b50qQy6V14R9N8m2oc
+	 kdz4xhjQBqpj1BPE9+NQLMBEI8U3UxV5I9tlYW/s+q7HpeLo9bF0mTHwC/fsD8QkEqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vivaldi.net;
-	spf=pass smtp.mailfrom=vivaldi.net;
-	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=ssf5tEm4;
-	arc=none smtp.remote-ip=31.209.137.12
-Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NEr+Nu6g;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81EB3606A31A;
-	Sat, 12 Dec 2026 10:02:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81EB3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD613606A330
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 10:04:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD613606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=ssf5tEm4
-Received: from localhost (localhost [127.0.0.1])
-	by smtp.vivaldi.net (Postfix) with ESMTP id A17D1FCE20;
-	Sat, 12 Dec 2026 10:02:46 +0000 (UTC)
-X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
-Received: from smtp.vivaldi.net ([127.0.0.1])
- by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8qX1-gsW0CgF; Sat, 12 Dec 2026 10:02:44 +0000 (UTC)
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net 6F8ECFCE1D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
-	s=default; t=1797069764;
-	bh=7PteEjYmbkStWDXAE0RkEEzR8QWHA4RlAKH1qAGjEtY=;
-	h=Date:From:To:Cc:Subject:From;
-	b=ssf5tEm4xqCzsnYr9tsNgu9dexbf6WEKSz1BCrrYi53m57/8H6SK78lhro8rpqVma
-	 6iVlF3uNpFm6BAqWf54hYrR7fqywcoVmy3hFgRLFlpGYEqUldV5h6vYHKVLYIVtLP0
-	 8XlwxVOW6przZo5xQaZnNnaa6vLCwsCMph6BhT/nRx6EGRLZn4u3kC9YRqG1SvdOhD
-	 OwUrAB66TxqUWJdlhrQ30lEZXBh6ISL7rWC4JHLatUFE0ibj3Z4gMMhrHNCZcGya4R
-	 o8IWVV799mMvaeNrLhxAD6RVPmpcdGrxdSgwIntFH6MxpNioFE8to4zwLJgtByyS/6
-	 z44Xm+0VJ6dfQ==
-Date: Sat, 12 Dec 2026 10:02:44 +0000
-From: =?UTF-8?Q?=D0=94=D0=B5=D0=BD=D0=B8=D1=81_=D0=AF=D0=BA=D0=BE=D0=B2?=
- =?UTF-8?Q?=D0=BB=D0=B5=D0=B2?= <mfthesun@vivaldi.net>
-To: Hans de Goede <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
- <ilpo.jarvinen@linux.intel.com>
-Cc: Ayman Bagabas <ayman.bagabas@gmail.com>, Guenter Roeck
- <linux@roeck-us.net>, =?UTF-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>,
- Fuwei Xie <12313607@mail.sustech.edu.cn>,
- platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH v4 4/4] hwmon: honor-fmi: add DRA-XX fan support
-Message-ID: <0cf34113373c343b2e68164997230b5e@vivaldi.net>
-X-Sender: mfthesun@vivaldi.net
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NEr+Nu6g
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-89d6bd67045so807037b3a.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 02:04:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797069848; x=1797674648; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZQjZlZMHkJ/iFeewCtUvr5pRJfb5ILPjN3RPqskAbp0=;
+        b=NEr+Nu6g8DwcQzpuMo3MEJnEP98ORhPDZaRvfVaK66fuZbaGKtUH16A5HaeVzTB/OR
+         2FqIuMDAG0ss2EFYjUvhtVFfB0+iGbSF1YoCs2HKVXACOwzdmaWvOzRbJ+pnsx08IGrA
+         Sz0aJJIHiWnu/4Wxb4V38oyARXOH0YUkpnfLa3ED8zVEQEgoAUDv5fHt/GuQf8wvfbii
+         jMkGtLvpoWDZpaGtI/cCzdXzLBNG7B3+sbmF0zS7Zjl8lIEyNWtJA60/O5qhI3snvW28
+         b5ys87wufWvFZj4D7TzgSqJS3Q3vD4Hc4yiD47o71UTlF0oXwYMKq+0GWOzdDDJLp66M
+         M7/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797069848; x=1797674648;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZQjZlZMHkJ/iFeewCtUvr5pRJfb5ILPjN3RPqskAbp0=;
+        b=z9MkZ6g062f7iZtv0DysqhTCg0wYNS8qygMkRJe8kDCWBgxe7kKjG4G0vyTU5ecxLl
+         +oNuV7Svgy+A/3XoDhKnTqdcOL6GBIxiAxs3cVymlshRcgzkJaUa25T9OCFViZVh/JcD
+         FR0yG0jGIztKtcDY+fu89bV2EYLy0jSys2EPiLvEAYailE1BXYI1f3RGAO5qUQIAIava
+         dFkB89nS1/91PCx9neQKgCa8YyPWdmcYGd2il2KzLT4q7/f4yJ9eC5PjlZLZCGDP+93X
+         6dY+Xj6KS2pd12AwS8y2mzaVajTVanDY30fCxdCJ0a5ph9OJwVJ1q16ntgtHUMjmX8iv
+         wVvQ==
+X-Forwarded-Encrypted: i=1; AL+hErGKc9oWPZVWcJCVrrOQtgMbHnHvpRqqaHZMcjvtkshTU1l2MUZsANJAMrwo8pQ3W2jh8S21HMWa12vNwog=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgwaoC0IM1PAzGchpmzWLB1MFh/0eG5MdvUOzvHPMuhx68sRUp
+	gB87clEsPW2fIXQJhbI0MxxNIDrzp1VB508mtW+s4vCc81oPYUULSGc=
+X-Gm-Gg: AZFdTZcOyrIZ6qxHKyI4dX2tRgAV1A2TJEHRy+tGbQbLFdGIbj7WxI9rrTtVHZwOKMo
+	24wJ3//A1lI7Ru+ggsIe1/SOMkQwpkL+/pcRMccKR3iL3ukHhIKI+rc4gsQOX1BLNpFcjuS80Ga
+	p8HaL84KYcKZfr1+1xT5p7APtKnOCUVZmVanNAn+D1vUViukaWM5axcvIp3jdf5IvWZbUnUOhNK
+	ANmTVxMriu/J9CiQR4QjUFZHXxq5OU68OcgCqx1bzm71oCZNObo1e0Yxjhk+I7kXfUJ8G98Xo17
+	t+73f7mPNjfi64t6bCwzlMn55mXMvpK81jZKuPWbWF4od/kdjsVvJVgLcI4OZiumGmVHbEyP5MR
+	Qi8Q1tU7i+k00EMOzF+70rcGM3JIZjnALZiBvOG7Tl153Gdpth3NNL30f8oaXyr1THv1JY2QxV6
+	WuHtDMPJ6ljNRxLAR3YIx38/bpnOLKsl88fKmEJMJwp3yFcBQLLk4kpjXGVi58ih/u3yrAnC8l+
+	3Crl7DWKMPPhFdAYsZNPGS+B6pHZPmwDZfgqRNMbuzZJf6WF7SeEkDBV9bteXWbJCFK84yPsFI6
+	hQAvtSzN9rWjC9k6iearwQvfLkP4OpwR9nkiqF7RHRbgxcsTgNgBGqw96pB58yE=
+X-Received: by 2002:a05:6a00:1d0f:b0:89f:3447:2ddd with SMTP id d2e1a72fcca58-8e93e02af69mr1279032b3a.30.1797069848154;
+        Sat, 12 Dec 2026 02:04:08 -0800 (PST)
+Received: from [10.1.1.198] ([71.212.222.246])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea06664e78sm357366b3a.5.2026.12.12.02.04.06
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 12 Dec 2026 02:04:07 -0800 (PST)
+Message-ID: <170f5197-775b-421c-99ec-a14a483c56de@gmail.com>
+Date: Sat, 12 Dec 2026 02:04:06 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,81 +91,33 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: robin.clark@oss.qualcomm.com, Dmitry Baryshkov <lumag@kernel.org>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Xilin Wu <sophon@radxa.com>, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, regressions@lists.linux.dev,
+ Thorsten Leemhuis <regressions@leemhuis.info>
+References: <20261104072048.3486286-1-burke.cates@gmail.com>
+ <5q53k4tfz6c3mk5sn3yx4euv6eprp42olmv4cnwgw3n4v2dnke@toqmayttlpke>
+Content-Language: en-US
+From: Burke Cates <burke.cates@gmail.com>
+In-Reply-To: <5q53k4tfz6c3mk5sn3yx4euv6eprp42olmv4cnwgw3n4v2dnke@toqmayttlpke>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
- From f9362d9a32252544e13d125f6ac2288f454fbb94 Mon Sep 17 00:00:00 2001
- From: Denis Yakovlev <mfthesun@vivaldi.net>
-Date: Thu, 10 Dec 2026 09:21:46 +0300
-Subject: [PATCH v4 4/4] hwmon: honor-fmi: add DRA-XX fan support
+On 06/12/2026 03:20, Dmitry Baryshkov wrote:
+> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Hi Dmitry,
 
-The HONOR MagicBook Pro 16 (DRA-XX) provides the same direct ACPI \GFNS
-interface as the FMI-XX. Fan index is passed in byte 2 and RPM is 
-returned
-as a little-endian 16-bit value.
+Thanks for the review. I see it landed in msm-next. Any chance it could go into msm-fixes for 7.4 as well, since it fixes a regression from 7.4-rc1?
 
-Extend the existing honor-fmi driver and its DMI table instead of adding
-a second hwmon implementation to drivers/platform/x86/huawei-wmi.c. This
-keeps fan monitoring in drivers/hwmon/ and preserves the honor_fmi chip
-name without introducing a competing userspace ABI.
-
-Tested on HONOR MagicBook Pro 16 DRA-XX (fan1_input and fan2_input).
-
-Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
----
-  drivers/hwmon/Kconfig     |  4 ++--
-  drivers/hwmon/honor-fmi.c | 10 ++++++++--
-  2 files changed, 10 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
-index 18c682e1a..f437673a5 100644
---- a/drivers/hwmon/Kconfig
-+++ b/drivers/hwmon/Kconfig
-@@ -2867,11 +2867,11 @@ config SENSORS_ASUS_EC
-  	  will be called asus_ec_sensors.
-
-  config SENSORS_HONOR_FMI
--	tristate "HONOR FMI-XX fan monitor"
-+	tristate "HONOR FMI-XX/DRA-XX fan monitor"
-  	depends on X86 && ACPI
-  	help
-  	  If you say yes here, you get support for fan speed monitoring on
--	  the HONOR FMI-XX laptop through its firmware ACPI method.
-+	  HONOR FMI-XX and DRA-XX laptops through the firmware ACPI method.
-
-  	  This driver can also be built as a module. If so, the module
-  	  will be called honor-fmi.
-diff --git a/drivers/hwmon/honor-fmi.c b/drivers/hwmon/honor-fmi.c
-index c43a736b9..0f596cb18 100644
---- a/drivers/hwmon/honor-fmi.c
-+++ b/drivers/hwmon/honor-fmi.c
-@@ -1,6 +1,6 @@
-  // SPDX-License-Identifier: GPL-2.0-only
-  /*
-- * Read-only fan monitoring for the HONOR FMI-XX.
-+ * Read-only fan monitoring for the HONOR FMI-XX and DRA-XX.
-   *
-   * The firmware-provided \GFNS ACPI method accepts a three-byte buffer.
-   * Byte 2 selects fan 0 or 1. It returns a status byte followed by a
-@@ -29,6 +29,12 @@ static const struct dmi_system_id 
-honor_fmi_dmi_table[] = {
-  			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "FMI-XX"),
-  		},
-  	},
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "HONOR"),
-+			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "DRA-XX"),
-+		},
-+	},
-  	{}
-  };
-  MODULE_DEVICE_TABLE(dmi, honor_fmi_dmi_table);
-@@ -174,5 +180,5 @@ module_init(honor_fmi_init);
-  module_exit(honor_fmi_exit);
-
-  MODULE_AUTHOR("Nikita Dubrovskih <testname142@gmail.com>");
--MODULE_DESCRIPTION("HONOR FMI-XX fan speed monitor");
-+MODULE_DESCRIPTION("HONOR FMI-XX/DRA-XX fan speed monitor");
-  MODULE_LICENSE("GPL");
--- 
-2.53.0
-
+Thanks,
+Burke
