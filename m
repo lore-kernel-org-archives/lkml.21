@@ -1,79 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797083408;
-	b=dt9KhQ0simed1ZbOYCGWGbE2em79KjVISRNLUu/qaP3SZIi0JVMVeufYvTmqcvloBfUm
-	 mhkGIrbDi0vSvkWkoC51J9fHJMPiN96jRaK9jdGHhRvCwXGjEV4N29gGqn14WgDIqNoZP
-	 UjM7oYvcij86fM6uHMHNZjdRvroJnhjQRGhgCuBZOexouL1paBmE7Ie2l+thtZqJT3Cx0
-	 QUny3SS37vmiX3C6uLIbuCLkn0GFFW885eOjY/aWoFok710PuzCAfveQsg5/IufNwsvXK
-	 2tJFqTebJvJu8TW6utNStmtndFOhwADs0sgr38oJ5Zyx5t+/CPcUdoOygojmN9h40LA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797083408;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=1Jjb6Yy61nSoiNvIQ7099GLexehR2AISo0vwmioy7Ak=;
-	b=CLZJ3MFmAZVlOzThFhbL6Zrb1n4dTx9swLScbqisbQI23LpI/lKMAsNHhbxuQIJZdlcK
-	 VWqWwN6pnvymsTRs9Ui18x0Hup5Dccvov5knAKC/Zvj018idBWLZ3/msWuRM1DvnjTV9/
-	 dgrR1NinEzeUvez7/skOt3ZCTs65wYbSCpT+KDpw0G748o9LqfvTo73kbwgqywn+O07eh
-	 jxzR77NWklIqlwAaJwKlL2JTXNCClt7G/cH4Lv/7mc0f1hBhGrKd94Y5dqdskbKBL0KXX
-	 rSoQf1bCCKCxNLriHC22wHHRgJ45IZpO8VbXI0yvNU7Bi0sbsZqLvlbBGZ5TJyETXbw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOyCDjv3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E075606A33B;
-	Sat, 12 Dec 2026 13:50:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOyCDjv3
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797083408;
-	b=e3RDqbbo6aKVX5qXFnHk2//4FFalSuo6B9GlxXRLyr+LbXY0MMy03QCmOWdojLqZIAMz
-	 aeORZiz3QrdoU+8J8/Nhuez5HvApV1J/0uVKm65M15P1xUCUh48yRfKyCd7j4mJhLdihV
-	 ZdpQ2t9y/NQ02ov/vclw/KOQwD/nuHPaKYTs8IM3lrVNjv49veWeXq4fYSXomkkksASLS
-	 SdgMgIB+6B6xP6eq2pQ5hTggw5r3aVN9kbSFHX8M/58QbfWJR0si1fo9ZTrYoJWDFahfR
-	 qsh9Q46xaBGyYpMvodlfwhxGBdYiGapzCe7FulLrI7o6SZ8ezKIwp+n3QKQpeYqOu4g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797083408;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=1Jjb6Yy61nSoiNvIQ7099GLexehR2AISo0vwmioy7Ak=;
-	b=pnutEALW+AP/iKsiBZLGwJk/nmRjiPhavh675INvWjXSJJ7q1NWomNDJocH0uCzRy3ww
-	 LHaCEYL4VdWT7HDXN9CXEDYVDcUqaSBkfv+T0pI8RQdf8Sgp8xWyirY05HUmlckbNDan3
-	 ObswJ6kVX0yIH5IZ2kQRPeWWj0274BuswdEY5S1vBNkQo2ehWoOjIfYC/edVThxdynD9r
-	 DhHgGuINDgCgHVWp+OT8+qYTdwWUzUUp0/KsimqJe6fY9XzDCWkz2Y2ptnxJq9gpBQcVK
-	 v3HtX3/BeEUA5oZu/WzHTo47ELOfrGZzF05cm1IiZurK8ji12+RX2YlA021R1nU9Dmw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797083614;
+	b=1KOkmhJwvLW3Z2gslJHu/zOPU34axHKTfLf6dqoCtUzM+Meqc8k3nDEvJxyw97cNwv9q
+	 UAIYMQBkurrXMK8c/LEaRxgXBiEZgYwCn8uaRy//HVG+8r5n/6IWwNyf73SbN29P/q73L
+	 M1MaEKiWPkJrdFg9MSU+pxvjAbRfHG7tovsw2yIXNSz6+e08ix4dPZA6+uv5cWFw+EheU
+	 Y3KTevVeYMEfkJOps5pMiC6tUB5knwuyWRRiX2+WvMFcsfaIdANA93opRUkXAyh/rpQHY
+	 0w8sB1C/7Wvec4shU52VqFEFYfEBt7Y6tWP7/5z0d7RWo/+N3p4mzWMlKb0FmQJpxNg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797083614;
+	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:In-Reply-To:
+	 References:To:Cc:X-Mailer:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=wTK4JVIDuC5aZrBL/yCqeKjqhmDebAqpJQIY/ez8nu0=;
+	b=Iei05AdGB/PqAgS/z0q0546rkk62cx/PEDrG58T/3gJw4+/ktQXY5U36ONriE+wTFpQH
+	 4HoXbd5gqaF/llzV8cWgFtCSx+U8vSjVRsK72oyjr/VlAdvTykvpLb0xjdjTd1LrwRayh
+	 2s4ecHC6drRGXFnm9lT0xzaitUD8aS2fHvznJdEdFwepcLpHcbcxvPslCi6DJPYEbIgDS
+	 ZLUTxM8UqOgLAPV+kFzMELv3b2c9bUu7pf9xd3AB3wNIbfUth+LoHKnM2MgyqZelbcdvE
+	 94bHzKBxQMMAVvrkjklsiww9chMab5jqOVHWq6w9DRhai2ca9Sl+nhPwMWB5s7O048A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=HV2+hLwH;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id ED4B51F01565;
-	Sat, 12 Dec 2026 13:50:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797083408;
-	bh=1Jjb6Yy61nSoiNvIQ7099GLexehR2AISo0vwmioy7Ak=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=mOyCDjv3uSgRfqVK+QEPT02A0DT0Phtv/MUUXv2yf6e1+LlsbClTXRojGzY9v9LAT
-	 35G/CW8ne7XsQI/D+qCkg40oUSP9+WZa8ChwTGtX2jtZt41wbxpaE3DYU7Py9KU4bS
-	 kcunUT5a9lgvZ32YggwP6i467DPc0pYknzibYapV4AlrsJ5fYGHzItlEik8ksnwlFV
-	 FBPBlO1p4eVtcY1dOLGbhpY4E42aipP9V+JJ3VvKEmxvumBC36pZWIvjHJsAAAAD/D
-	 tA41d0MLpt7W1qSITJYoRbXZxVIqKdia4aJrLAaN7uuE5Y2XowJp03xSKu3dM6Jh5r
-	 xSh1BQOwFZV3w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7B7EA52EC3;
-	Sat, 12 Dec 2026 13:50:06 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Sat, 12 Dec 2026 13:50:05 +0000
-Subject: [PATCH wpan 2/2] ieee802154: mcr20a: Undo a failed start and skip
- stop when not started
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A40B9606A31A;
+	Sat, 12 Dec 2026 13:53:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A40B9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=HV2+hLwH
+Received: from [127.0.1.1] (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70afe673a;
+	Sat, 12 Dec 2026 21:53:25 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Date: Sat, 12 Dec 2026 21:53:26 +0800
+Subject: [PATCH v2] crypto: s5p-sss: init tasklets before requesting the
+ IRQ
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,121 +52,177 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-ieee802154-start-v1-2-ef74692a0b69@gmail.com>
-References: <20261212-ieee802154-start-v1-0-ef74692a0b69@gmail.com>
-In-Reply-To: <20261212-ieee802154-start-v1-0-ef74692a0b69@gmail.com>
-To: alex.aring@gmail.com, michael.hennerich@analog.com, 
- miquel.raynal@bootlin.com
-Cc: edumazet@kernel.org, linux-kernel@vger.kernel.org, kuba@kernel.org, 
- andrew+netdev@lunn.ch, linux-wpan@vger.kernel.org, pabeni@redhat.com, 
- netdev@vger.kernel.org, davem@davemloft.net
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797083404; l=2871;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=Q6jx3fFt/cDhe65EroY1D5+DHxl+A9skCk8dn4+nuHw=;
- b=tzpMlzrfDdHJ4MrDTkY628a84G7kq6axThj4beiPMuOkWXEkr81eTllVeAQn5C/uXvq9fyp8j
- s3V2a6s5ExWAn5+S5P2iIhQssZhF3E15dy+7xrQaCZppV/uhcQ8u+mi
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
-Reply-To: shyckless@gmail.com
+Message-Id: <20261212-b175-v2-v2-1-fc367613427c@stu.pku.edu.cn>
+X-B4-Tracking: v=1; b=H4sIANVRHWsC/z3MQQqDMBCF4avIrJuQjLFRV71HcWF1rEMhSmJEE
+ e/e1EWX/+PxHRDIMwWoswM8rRx4cinwlkE3tu5NgvvUgArvGjWKl7aFWFGgMkopU9i27CG9Z08
+ Db5f0bFKPHJbJ7xe86t/6N1RuDFqJpa3ySgst9ti6IW5Mj7BEOX+ipD7KzkFznucX8wk6cKMAA
+ AA=
+In-Reply-To: <20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn>
+To: vz@mleia.com, herbert@gondor.apana.org.au, linux-crypto@vger.kernel.org, 
+ krzk@kernel.org, davem@davemloft.net, linux-samsung-soc@vger.kernel.org
+Cc: stable@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.13.0
+X-HM-Tid: 0aa26a87a96e03a1kunm61ade03911e0d9
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGB9DVk1LQk1LHk9JSx9DGVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=HV2+hLwHM9QMNwsbwNYuLVo24wkHnhiVwlm8Mtj94dSHNIjprTadDsXyUjwZq9mgoBZSi3GXQqAB1chLR3YmUQm5k5KPitwe9Uv4Z2GCZo29rhn5zikQkb6HPWd+d8z9UvFxt4K4HPM8kWuPzYKCOSHPY2eYPUGIJw51KDzGyzI=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=wTK4JVIDuC5aZrBL/yCqeKjqhmDebAqpJQIY/ez8nu0=;
+	h=date:mime-version:subject:message-id:from;
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+s5p_aes_probe() requests the feed control interrupt at
+drivers/crypto/s5p-sss.c:2221 and initialises pdata->tasklet and
+pdata->hash_tasklet only afterwards (:2234 and :2247). The action is
+published inside request_threaded_irq(): __setup_irq() stores it at
+kernel/irq/manage.c:1796 before the call returns. The natural window is
+only the rest of that setup and a few assignments, but
+s5p_aes_interrupt() can run while both tasklets are still zeroed.
 
-mcr20a_start() enables the interrupt and then does two more register
-updates. If one of them fails, it returns the error with the interrupt
-still enabled:
+pdata comes from devm_kzalloc_obj() (:2142), so hash_tasklet.func is
+NULL. When FCINTSTAT reports HDONEINT or HPARTINT, s5p_aes_interrupt()
+sets hx_end and calls tasklet_schedule(&dev->hash_tasklet) (:752-753).
+tasklet_schedule() only tests TASKLET_STATE_SCHED, so the zeroed tasklet
+is queued and tasklet_action_common() calls t->func(t->data) through a
+NULL pointer. The fault is in interrupt context, so the oops is followed
+by a kernel panic even with panic_on_oops=0. Reaching this needs one of
+those status bits set when the line is unmasked, for example left over
+from a warm reboot, kexec or a rebind.
 
-	enable_irq(lp->spi->irq);
+With the unmodified driver on 7.4-rc6 (KASAN and lockdep), an interrupt
+delivered in that window produces:
 
-	ret = regmap_update_bits(lp->regmap_dar, DAR_PHY_CTRL2,
-				 DAR_PHY_CTRL2_SEQMSK, 0x0);
-	if (ret < 0)
-		return ret;
+ BUG: kernel NULL pointer dereference, address: 0000000000000000
+ #PF: supervisor instruction fetch in kernel mode
+ Oops: Oops: 0010 [#1] SMP KASAN NOPTI
+ RIP: 0010:0x0
+ Call Trace:
+  <TASK>
+  tasklet_action_common+0x187/0x200
+  handle_softirqs+0x133/0x5f0
+  run_ksoftirqd+0x33/0x60
+  smpboot_thread_fn+0x156/0x490
+  kthread+0x1dc/0x220
+  ret_from_fork+0x3ca/0x530
+  ret_from_fork_asm+0x1a/0x30
+  </TASK>
 
-When this happens while opening the interface, mac802154 does not call
-mcr20a_stop(), so the enable_irq() is never balanced. The next start
-then enables an already enabled interrupt.
+Initialise both tasklets, both queues, platform_set_drvdata() and s5p_dev
+before the interrupt is requested. The hash tasklet and queue are
+initialised unconditionally: the handler schedules them whenever hx_end
+is set, regardless of pdata->use_hash, so leaving them inside the use_hash
+branch would still leave them zeroed when the hash algorithms are not
+registered. Kill both tasklets unconditionally on probe failure and
+removal for the same reason, but only after the algorithms that can
+reach them are unregistered: tasklet_kill() does not stop a later
+tasklet_schedule(), so a request still reachable through the registered
+ahash algorithms could reschedule the hash tasklet after the kill and
+the callback would then run after pdata has been freed. The probe error
+path already unwinds in that order, err_hash unregisters the ahash
+algorithms before err_algs kills the tasklets.
 
-Disable the interrupt again on these error paths.
-
-The scan code in mac802154 can also call stop() for a device that is
-not started: the scan cleanup stops the device again after the scan
-worker has already stopped it, or after a failed start. mcr20a_stop()
-then disables the interrupt a second time, and it stays disabled after
-the next start. Record a successful start and return early from
-mcr20a_stop() if the device is not started.
-
-Found with a static analysis tool and checked by hand.
-
-Fixes: 22e8860cf8f7 ("net: ieee802154: fix missing checks for regmap_update_bits")
+Fixes: c2afad6c6105 ("crypto: s5p-sss - Add HASH support for Exynos")
 Cc: stable@vger.kernel.org
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/net/ieee802154/mcr20a.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+Changes in v2:
+- In s5p_aes_remove(), kill hash_tasklet only after
+  crypto_unregister_ahashes(), so no hash request can reschedule it between
+  the kill and the unregister.
+- Keep the v1 reorder: both tasklets and the hash queue are initialized
+  before devm_request_threaded_irq().
 
-diff --git a/drivers/net/ieee802154/mcr20a.c b/drivers/net/ieee802154/mcr20a.c
-index d7e076397550..adee96cb6ef3 100644
---- a/drivers/net/ieee802154/mcr20a.c
-+++ b/drivers/net/ieee802154/mcr20a.c
-@@ -403,6 +403,8 @@ struct mcr20a_local {
- 	u8 *buf;
- 
- 	bool is_tx;
-+	/* the interrupt was enabled by a successful start() */
-+	bool started;
- 
- 	/* for writing tx buffer */
- 	struct spi_message tx_buf_msg;
-@@ -533,16 +535,21 @@ mcr20a_start(struct ieee802154_hw *hw)
- 	ret = regmap_update_bits(lp->regmap_dar, DAR_PHY_CTRL2,
- 				 DAR_PHY_CTRL2_SEQMSK, 0x0);
- 	if (ret < 0)
--		return ret;
-+		goto err_disable_irq;
- 
- 	/* Start the RX sequence */
- 	dev_dbg(printdev(lp), "start the RX sequence\n");
- 	ret = regmap_update_bits(lp->regmap_dar, DAR_PHY_CTRL1,
- 				 DAR_PHY_CTRL1_XCVSEQ_MASK, MCR20A_XCVSEQ_RX);
- 	if (ret < 0)
--		return ret;
-+		goto err_disable_irq;
- 
-+	lp->started = true;
- 	return 0;
-+
-+err_disable_irq:
-+	disable_irq(lp->spi->irq);
-+	return ret;
- }
- 
- static void
-@@ -552,12 +559,17 @@ mcr20a_stop(struct ieee802154_hw *hw)
- 
- 	dev_dbg(printdev(lp), "%s\n", __func__);
- 
-+	/* Not started, or a failed start has already been undone */
-+	if (!lp->started)
-+		return;
-+
- 	/* stop all running sequence */
- 	regmap_update_bits(lp->regmap_dar, DAR_PHY_CTRL1,
- 			   DAR_PHY_CTRL1_XCVSEQ_MASK, MCR20A_XCVSEQ_IDLE);
- 
- 	/* disable irq */
- 	disable_irq(lp->spi->irq);
-+	lp->started = false;
- }
- 
- static int
+Link to v1: https://lore.kernel.org/r/20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn
 
+Testing: v2 was re-run with the probe-window PoC: the trigger fired inside the widened window and the v2 module produced no target signature (the v1 base still oopsed in tasklet_action_common()). The remove path is not exercised by this PoC.
+
+A reproducer is available privately on request.
+---
+ drivers/crypto/s5p-sss.c | 27 +++++++++++++--------------
+ 1 file changed, 13 insertions(+), 14 deletions(-)
+
+diff --git a/drivers/crypto/s5p-sss.c b/drivers/crypto/s5p-sss.c
+index d06419c75f54..43b148277fe4 100644
+--- a/drivers/crypto/s5p-sss.c
++++ b/drivers/crypto/s5p-sss.c
+@@ -2218,14 +2218,6 @@ static int s5p_aes_probe(struct platform_device *pdev)
+ 		dev_warn(dev, "feed control interrupt is not available.\n");
+ 		goto err_irq;
+ 	}
+-	err = devm_request_threaded_irq(dev, pdata->irq_fc, NULL,
+-					s5p_aes_interrupt, IRQF_ONESHOT,
+-					pdev->name, pdata);
+-	if (err < 0) {
+-		dev_warn(dev, "feed control interrupt is not available.\n");
+-		goto err_irq;
+-	}
+-
+ 	pdata->busy = false;
+ 	pdata->dev = dev;
+ 	platform_set_drvdata(pdev, pdata);
+@@ -2233,6 +2225,17 @@ static int s5p_aes_probe(struct platform_device *pdev)
+ 
+ 	tasklet_init(&pdata->tasklet, s5p_tasklet_cb, (unsigned long)pdata);
+ 	crypto_init_queue(&pdata->queue, CRYPTO_QUEUE_LEN);
++	tasklet_init(&pdata->hash_tasklet, s5p_hash_tasklet_cb,
++		     (unsigned long)pdata);
++	crypto_init_queue(&pdata->hash_queue, SSS_HASH_QUEUE_LENGTH);
++
++	err = devm_request_threaded_irq(dev, pdata->irq_fc, NULL,
++					s5p_aes_interrupt, IRQF_ONESHOT,
++					pdev->name, pdata);
++	if (err < 0) {
++		dev_warn(dev, "feed control interrupt is not available.\n");
++		goto err_irq;
++	}
+ 
+ 	for (i = 0; i < ARRAY_SIZE(algs); i++) {
+ 		err = crypto_register_skcipher(&algs[i]);
+@@ -2244,10 +2247,6 @@ static int s5p_aes_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	if (pdata->use_hash) {
+-		tasklet_init(&pdata->hash_tasklet, s5p_hash_tasklet_cb,
+-			     (unsigned long)pdata);
+-		crypto_init_queue(&pdata->hash_queue, SSS_HASH_QUEUE_LENGTH);
+-
+ 		for (hash_i = 0; hash_i < ARRAY_SIZE(algs_sha1_md5_sha256);
+ 		     hash_i++) {
+ 			struct ahash_alg *alg;
+@@ -2268,12 +2267,12 @@ static int s5p_aes_probe(struct platform_device *pdev)
+ 
+ err_hash:
+ 	crypto_unregister_ahashes(algs_sha1_md5_sha256, hash_i);
+-	tasklet_kill(&pdata->hash_tasklet);
+ 	res->end -= 0x300;
+ 
+ err_algs:
+ 	crypto_unregister_skciphers(algs, i);
+ 	tasklet_kill(&pdata->tasklet);
++	tasklet_kill(&pdata->hash_tasklet);
+ 
+ err_irq:
+ 	clk_disable_unprepare(pdata->pclk);
+@@ -2297,9 +2296,9 @@ static void s5p_aes_remove(struct platform_device *pdev)
+ 					  ARRAY_SIZE(algs_sha1_md5_sha256));
+ 
+ 		pdata->res->end -= 0x300;
+-		tasklet_kill(&pdata->hash_tasklet);
+ 		pdata->use_hash = false;
+ 	}
++	tasklet_kill(&pdata->hash_tasklet);
+ 
+ 	clk_disable_unprepare(pdata->pclk);
+ 
+
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261212-b175-v2-204000457a8d
+
+Best regards,
 -- 
-2.34.1
-
+Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
