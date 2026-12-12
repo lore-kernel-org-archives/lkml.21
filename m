@@ -1,55 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.154.21.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797107613;
-	b=gpGXrM2s0lUzyYo1+Wtjxpw5wMIa7BRgCqUOOrycGjzNiwH3FSOlxqwoL4bUnU3JB5cW
-	 51XxN4QRYvRcGamTz8mI7es6Y9A5J0kRC1WeWu/Afmk0x/0gBCUHEaWa+vyE6L/GZLIBD
-	 efKpvU09UpaB7zKLwaUaJcgK29DkNDHVcNQAYV8bSV+ZqFFWyeLi+8+6C1YG81o9L3buy
-	 /H9el1/UT/7oUsaK7fvnWSjrCd0BzmTMYP8erOPrVff8qxQdeWIZOfub285DbiJPisTxL
-	 s3Q/DQORJLYWBr+hEZ0zjzRvF0MvFcGhWqrUnPYmFL2S3hax7VTZ9znHnQO9nL+sYmA==
+	t=1797107674;
+	b=mbim+Ud5TZT85AsLMEQWYAhrZcYfslRpwe8JJ5ttlo1jEZbgSm6t3L7N5a0nyxsnMu39
+	 sQp8ed8zVpEdJ/s+jcrd8Mc+AV4hAWbPM2pAz03eFxr6PzpJ5Reav1L5JI6Mgd/B6H1g6
+	 WBsv1BDRGV122aBEWyli80RkRQmQnVqhJ6NBd/6VSn2aztEqg+Jagci3rkhgXRM+y9DLb
+	 m+DEjZEz7EChkFJ+9hYNz3harHCQZ7YEofV/z7dHTwdotWloZHsqati3nZkoatX25fhk7
+	 /nXUgNLZ26dCg3obuA6F34WXmO7NSlHIkJtRqZLl2bFpSlJu4Yxoi/KyJ65WVJvs16Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797107613;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:CC:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy:X-KSE-ServerInfo:X-KSE-AntiSpam-Interceptor-Info:
-	 X-KSE-AntiSpam-Version:X-KSE-AntiSpam-Status:X-KSE-AntiSpam-Method:
-	 X-KSE-AntiSpam-Rate:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
-	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
-	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
-	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
-	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
-	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
-	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
-	 X-KSE-Antiphishing-Info:X-KSE-Antiphishing-ScanningType:
-	 X-KSE-Antiphishing-Method:X-KSE-Antiphishing-Bases:
-	 X-KSE-Antivirus-Interceptor-Info:X-KSE-Antivirus-Info:
-	 X-KSE-Attachment-Filter-Triggered-Rules:
-	 X-KSE-Attachment-Filter-Triggered-Filters:
-	 X-KSE-BulkMessagesFiltering-Scan-Result;
-	bh=Wdw1CoSMMAim2fI1u89X124HK5v2ta/bj6JhRsSc6oM=;
-	b=4SwtwhpqtWV5fsu8NZgAzQgslhiZ/bZQGUWc/C3aSIOW0D/0UMVbhZPebq60mcem1MBm
-	 KgWKFqlf/9Mh7cVF2mohR+StuMWqhCdJIHmuyfsrXYUQzIcJsgy5qkrbmOIXb9o+w5vpe
-	 tsQEqLJ5FOTJT13sXQ9sLpTXVJeZ+7nQVZXFy2sF0FO7OyaKnLsMzQrQE7tBdZo9PMV5B
-	 wtltJv5hC6BE02R/VX/MyERkPuqzC5TwRzVzXy6hzmFAyltJmaMirpWZi/aQHcJ9aEoG9
-	 tt9AldemPMaaryZDLMWlj0CMP6n8tkZbqmVNroxEgrrXW7rfRPOXnfpJiWWlUVkU9eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797107674;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=+RjDauUtnaW7NLBdXpAIkpk3nGGuDmoWCxh0LkT7OYE=;
+	b=pgn34Gu22QjVxDYYbyYTvA0fuA/Bq/6zw8bEsJTlC4ZpgCmhu3sSkjVvRv6AA0gALZ/r
+	 0rnBwy0GbE9lAEnAQT1XbqiUdFhy41hXifm+4BxZFp30QDe3l7g2PbTu8OFdR6k47JWGy
+	 hggCZkdnTCKCgeGxkNdACTw/Bhi4P7F8DBNtPaZ/wN28Gi/oXmeIV00E0MJkR/WYFAS7O
+	 TqiGcD/hQ4VINRaLSrE6oP4rcOJ8NqP7jGRiM1RlYw6KIxJb+D+2X8bYI8/ruRnUkswJq
+	 QeeY3wL3NXDE4oG3wzKWSyyKn6UWM+jIep41PUrnTb0LshpvFi6FmYRIiDAa+2EstDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=omp.ru;
-	spf=(null) smtp.mailfrom=omp.ru;
-	arc=none smtp.remote-ip=90.154.21.10
-Received: from mx01.omp.ru (mx01.omp.ru [90.154.21.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JDbXDfrw;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4217606A31A;
-	Sat, 12 Dec 2026 20:33:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4217606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=omp.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=omp.ru
-Received: from [192.168.2.104] (91.79.12.137) by msexch01.omp.ru (10.188.4.12)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384) id 15.2.1258.12; Sat, 12 Dec
- 2026 23:30:48 +0300
-Message-ID: <2178c5b8-fd81-4207-a3f3-592af12f0b85@omp.ru>
-Date: Sat, 12 Dec 2026 23:30:16 +0300
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC9C606A327
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 20:34:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EC9C606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JDbXDfrw
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-48dee593f18so1547246f8f.3
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 12:34:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797107672; x=1797712472; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+RjDauUtnaW7NLBdXpAIkpk3nGGuDmoWCxh0LkT7OYE=;
+        b=JDbXDfrwOBdkKZksuQzBCl5D336Yle9dUUoA++Ka9x+qTkRPzWLfmJcAZr/1S9aFJE
+         rHlxRN1MFaZAiXv2e77LFgR0cuEyQMT/EQCel6H3WgcpjaN6WdDp0xYDjwEB0RIhqi6B
+         Gz8eN15F13jXybOliHgeYf2OG/1YJim9TzRpmrc9isNC1cUH985sJSrZvyDlnckbD5iP
+         2QDJksARwsTVw8KGXGaaLQBk8dehCR3hD8X/Ozgk7zB4gsEAINyohxopZODsGiKdWP2A
+         IhlaFaW+9ZXgWKSze24kdbsfxIprh6K+mq1uS7Bt8nx1kLz91BrpJgNcnjP3xDhMx2pc
+         4XGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797107672; x=1797712472;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+RjDauUtnaW7NLBdXpAIkpk3nGGuDmoWCxh0LkT7OYE=;
+        b=nrYUk+iTK6nKUoFaoPxl1zSn7/wGQT2b6zTqgHcblr5rxv57UuoQdsZ3QYD+DmSihn
+         liMiHw26eOQVQoZ2SQu33iG+U1Gc2ys9IReB7F9+GfJLIWlzl6lM7JA36AXPog49RuXR
+         2G7LktqXYe+urAmJYyrSdoZx7MddFFK5M0uFMeWx4TAo4Mgfy8rEdBvCOlYFtqT6EKOs
+         kAhDbR2Bp6Lu/yfCzrejMj2hmuWG/Sy3rzBr4KLtPg945+Rd626pbEJvWE9+GKKnCIcr
+         VACBchfumON+B/XY7v7+iswPhztT0SaTzyA4TrGNYSeIDcKfasUz7k1KWbsH+DbNPqRs
+         GZjA==
+X-Gm-Message-State: AB4q+uG/cTEY6A3D9eIa3AFU6Ik6FaOf3CgFtizgaVa6ybv7sG26HuO5
+	32ywsV3KhE0EPmgFg0jgXPiNvvwecHTFt17Mmxh2Zwp4kEkLgp4gbh3i
+X-Gm-Gg: AZFdTZdF++ul7bCiDG6dlLn7NkkGZyOcj0beDFN5i/XML12hjnbOjyffEcupjO2zNXx
+	079Mb4wMjBPcyrhLPHV2azFmpLFWOmA/rbSn+rVWc0ZNw+EPmpIQ4C5rNFKMbIYn3UGmJ7N7MQ7
+	EsV3n6gsDFbzTghkIHPe7oNFyddr2F39X7F/+MI87EUCmQ65KCYlz4LHyjr8B5axf2gF1jHt4t5
+	pEpzsfZ2h1vrj1/diU3k6ltWwClRwfJLtAFQzNGkgdXgZ07dpq6E9FrxV93bbvxaEpuJ6zs92pE
+	5ZOVTuQF8d9JtLlQ6MWwiy9p4xsfKdw6BAJkEx69f7ep4MVVQenobbJ/usnxx4YByWar0zpu9Bf
+	b/Jjig0RFPylVg113bpGF5OueruUh8hMl/JcAToLpf+UBenRPadt5O4oim3p11aP04cJPVkwvrH
+	+/xZyy/ECEYFgpcabi++kry+7OV1FYiLLAUDv4sfqSGwewF3PNos3j6eFkvYsUhUBj8lFYJGrFl
+	G53emuITw8i/7TiVllitskqBmPjlQ5eGVGJOVHYIzKeW/55BC2ardSEmLWgEorKy4C+ZsCq0p8T
+	gaNhS2nPwNyVCRmT/qGuWBlCyNAQSj79hYmHXhQlVxUi9Zgry/mcLXSQr+43bQ7fH4aUorKclwY
+	igl0=
+X-Received: by 2002:a05:6000:288c:b0:491:da8f:7276 with SMTP id ffacd0b85a97d-4e5588f29d4mr2965408f8f.26.1797107671406;
+        Sat, 12 Dec 2026 12:34:31 -0800 (PST)
+Received: from ?IPV6:2a0d:e487:41cf:3cea:5aaa:2ef9:7aaf:a79f? ([2a0d:e487:41cf:3cea:5aaa:2ef9:7aaf:a79f])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e61be93e31sm505232f8f.34.2026.12.12.12.34.29
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 12 Dec 2026 12:34:31 -0800 (PST)
+Message-ID: <ae007860-5645-4274-abea-f097b3409a16@gmail.com>
+Date: Sat, 12 Dec 2026 21:34:28 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,132 +92,247 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: ravb: request the IRQ after driver state is
- ready
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, =?UTF-8?Q?Niklas_S=C3=B6derlund?=
-	<niklas.soderlund@ragnatech.se>, <netdev@vger.kernel.org>,
-	<linux-renesas-soc@vger.kernel.org>
-CC: Paul Barker <paul@pbarker.dev>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Claudiu
- Beznea <claudiu.beznea.uj@bp.renesas.com>, <linux-kernel@vger.kernel.org>,
-	<stable@vger.kernel.org>
-References: <20261211192045.2237063-1-yuanfuxie@stu.pku.edu.cn>
+Subject: Re: [PATCH v10 06/14] futex: Use the multi-robust list infrastructure
+ for current syscalls
+To: =?UTF-8?Q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>,
+ Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
+ Darren Hart <dvhart@infradead.org>, Davidlohr Bueso <dave@stgolabs.net>,
+ Arnd Bergmann <arnd@arndb.de>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Waiman Long <longman@redhat.com>, Ryan Houdek <Sonicadvance1@gmail.com>,
+ Florian Weimer <fweimer@redhat.com>, Thomas Gleixner <tglx@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-api@vger.kernel.org, kernel-dev@igalia.com,
+ libc-coord@lists.openwall.com
+References: <20261211-tonyk-robust_futex-v10-0-b67ace9ff926@igalia.com>
+ <20261211-tonyk-robust_futex-v10-6-b67ace9ff926@igalia.com>
 Content-Language: en-US
-From: Sergey Shtylyov <s.shtylyov@omp.ru>
-Organization: Open Mobile Platform
-In-Reply-To: <20261211192045.2237063-1-yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: msexch01.omp.ru (10.188.4.12) To msexch01.omp.ru
- (10.188.4.12)
-X-KSE-ServerInfo: msexch01.omp.ru, 9
-X-KSE-AntiSpam-Interceptor-Info: scan successful
-X-KSE-AntiSpam-Version: 6.1.1, Database issued on: 12/12/2026 20:22:17
-X-KSE-AntiSpam-Status: KAS_STATUS_NOT_DETECTED
-X-KSE-AntiSpam-Method: none
-X-KSE-AntiSpam-Rate: 19
-X-KSE-AntiSpam-Info: Lua profiles 208376 [Dec 12 2026]
-X-KSE-AntiSpam-Info: Version: 6.1.1.29
-X-KSE-AntiSpam-Info: Envelope from: s.shtylyov@omp.ru
-X-KSE-AntiSpam-Info: LuaCore: 138 0.3.138
- 1cb7477389d6c54661f6462440612b22bd165dc4
-X-KSE-AntiSpam-Info: {rep_avail}
-X-KSE-AntiSpam-Info: {Tracking_from_domain_doesnt_match_to}
-X-KSE-AntiSpam-Info: {SMTP from is not routable}
-X-KSE-AntiSpam-Info: {Found in DNSBL: 91.79.12.137 in (user) dbl.spamhaus.org}
-X-KSE-AntiSpam-Info:
-	91.79.12.137:7.1.3,7.1.4;d41d8cd98f00b204e9800998ecf8427e.com:7.1.1;127.0.0.199:7.1.2;omp.ru:7.1.1
-X-KSE-AntiSpam-Info: {Tracking_ip_hunter}
-X-KSE-AntiSpam-Info: {Tracking_test_not_seen_ips}
-X-KSE-AntiSpam-Info: {Tracking_test_seen_ips_negative}
-X-KSE-AntiSpam-Info: {Tracking_test_seen_urls_domains_negative}
-X-KSE-AntiSpam-Info: FromAlignment: s
-X-KSE-AntiSpam-Info: ApMailHostAddress: 91.79.12.137
-X-KSE-AntiSpam-Info: {DNS response errors}
-X-KSE-AntiSpam-Info: Rate: 19
-X-KSE-AntiSpam-Info: Status: not_detected
-X-KSE-AntiSpam-Info: Method: none
-X-KSE-AntiSpam-Info: Auth:dmarc=temperror header.from=omp.ru;spf=temperror
- smtp.mailfrom=omp.ru;dkim=none
-X-KSE-Antiphishing-Info: Clean
-X-KSE-Antiphishing-ScanningType: Heuristic
-X-KSE-Antiphishing-Method: None
-X-KSE-Antiphishing-Bases: 12/12/2026 20:24:00
-X-KSE-Antivirus-Interceptor-Info: scan successful
-X-KSE-Antivirus-Info: Clean, bases: 12/12/2026 7:00:00 PM
-X-KSE-Attachment-Filter-Triggered-Rules: Clean
-X-KSE-Attachment-Filter-Triggered-Filters: Clean
-X-KSE-BulkMessagesFiltering-Scan-Result: InTheLimit
+From: Gabriel Ravier <gabravier@gmail.com>
+In-Reply-To: <20261211-tonyk-robust_futex-v10-6-b67ace9ff926@igalia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On 12/11/26 10:20 PM, Yuanfu Xie wrote:
-
-> ravb_probe() calls ravb_setup_irqs() at
-> drivers/net/ethernet/renesas/ravb_main.c:3060.  That registers
-> ravb_interrupt() with IRQF_SHARED (:2940, :2948).  priv->addr is
-> assigned at :3091, priv->lock is initialized at :3100 and
-> priv->ts_skb_list at :3143, so an interrupt on the shared line can run
-> the handler before any of them is ready.  The natural window is only
-> the short interval between the IRQ request and those initializations;
-> the test widened that interval deliberately to make it deterministic.
-   Oops, looks like I missed it while reviewing Clauidiu's patch... :-/
-
-> The handler's early-out is !pm_runtime_active() (:1270).  A device
-> starts with disable_depth == 1 (drivers/base/power/runtime.c:1864) and
-> pm_runtime_active() is true while disable_depth is non-zero
-> (include/linux/pm_runtime.h:170-171), so the guard lets the handler
-> through.  The handler then takes the zeroed priv->lock (:1273) and reads
-> ISS through ravb_read() -> ioread32(priv->addr + ISS) with priv->addr
-> still NULL (ravb.h:1175).  In the test kernel below, which uses the
-> generic iomap path, that read warns and returns 0xffffffff; the
-
-   Hm, I thought a read from non-powered/clocked device usually returns 0
-on ARM...
-
-> all-ones status then reaches ravb_timestamp_interrupt() (:1247) and
-> ravb_get_tx_tstamp() (:721), which walks the never initialized
-> priv->ts_skb_list (:741) and dereferences NULL:
-
-   Hm, your patch description looks excessively detailed -- no need to give
-the line #s (which will change in the future anyway). Did you employ AI for
-writing the description? :-)
-
->   BUG: KASAN: null-ptr-deref in ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
->   Read of size 8 at addr 0000000000000000 by task repro/82
->   Call Trace:
->    <IRQ>
->    ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
->    ravb_interrupt+0x13b/0x1e0 [ravb]
->    __handle_irq_event_percpu+0x115/0x430
->    handle_irq_event+0x59/0xc0
->    handle_simple_irq+0xdf/0x100
->    </IRQ>
->   BUG: kernel NULL pointer dereference, address: 0000000000000000
->   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
->   RIP: 0010:ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
->   CR2: 0000000000000000
+On 12/11/26 1:27 PM, André Almeida wrote:
+> Use the multi-robust list infrastructure for the current system calls and
+> drop robust_list and robust_list32 from struct futex_sched_data, relying
+> solely on the robust_lists member. Make use of the reserved array positions
+> for the current system call and the compat entry point.
 > 
-> On R-Car hardware ioread32() is a direct read of priv->addr + ISS, so
-> the same path faults at that read.
+> For the robust_list_clear_pending() functions, walk the array of robust
+> list heads checking which one, if any, matches the pop address.
 > 
-> Found by a static analysis of probe() ordering in this driver.  The
-> test used loadable modules and did not modify the driver or the rest of
-> the kernel.
+> Syscall set_robust_list() now can return -ENOMEM in case the allocation
+> fails.
 > 
-> Move ravb_setup_irqs() after netif_napi_add() and before
-> register_netdev(), so priv->addr, priv->lock, priv->ts_skb_list and both
-> NAPI instances are ready before the handler can run.  A failure now
-> goes to out_napi_del, which undoes the NAPI registrations, the MDIO bus
-> and the coherent descriptor memory exactly like the existing
-> register_netdev() failure path.  INIT_LIST_HEAD(&priv->ts_skb_list)
-> moves next to spin_lock_init() so the list is initialized with the
-> lock.
+> Signed-off-by: André Almeida <andrealmeid@igalia.com>
+> ---
+>   include/linux/futex_types.h |  6 -----
+>   kernel/futex/core.c         | 58 +++++++++++++++++++++++++++++++--------------
+>   kernel/futex/syscalls.c     | 29 +++++++++++++++++++----
+>   3 files changed, 65 insertions(+), 28 deletions(-)
+> 
+> diff --git a/include/linux/futex_types.h b/include/linux/futex_types.h
+> index 3584c59849eb..760fc4e7b717 100644
+> --- a/include/linux/futex_types.h
+> +++ b/include/linux/futex_types.h
+> @@ -12,8 +12,6 @@ struct robust_list_head;
+>   
+>   /**
+>    * struct futex_sched_data - Futex related per task data
+> - * @robust_list:	User space registered robust list pointer
+> - * @robust_list32:	User space registered robust list pointer for compat tasks
+>    * @robust_lists:	List of robust lists heads
+>    * @pi_state_list:	List head for Priority Inheritance (PI) state management
+>    * @pi_state_cache:	Pointer to cache one PI state object per task
+> @@ -21,10 +19,6 @@ struct robust_list_head;
+>    * @state:		Futex handling state to handle exit races correctly
+>    */
+>   struct futex_sched_data {
+> -	struct robust_list_head __user		*robust_list;
+> -#ifdef CONFIG_64BIT
+> -	struct robust_list_head32 __user *robust_list32;
+> -#endif
+>   	uintptr_t __rcu				*robust_lists;
+>   	struct list_head			pi_state_list;
+>   	struct futex_pi_state			*pi_state_cache;
+> diff --git a/kernel/futex/core.c b/kernel/futex/core.c
+> index 977f6cbe4ad7..11039baa838b 100644
+> --- a/kernel/futex/core.c
+> +++ b/kernel/futex/core.c
+> @@ -1226,7 +1226,8 @@ static void exit_robust_list(struct task_struct *curr,
+>   
+>   static bool robust_list_clear_pending(unsigned long __user *pop)
+>   {
+> -	struct robust_list_head __user *head = current->futex.robust_list;
+> +	uintptr_t *rl = current->futex.robust_lists;
 
-   This last change doesn't seem necessary in this fix IIUC, it should
-better be done as a follow-up patch (against net-next.git)...
-> Fixes: 32f012b8c01c ("net: ravb: Move getting/requesting IRQs in the probe() method")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-[...]
-MBR, Sergey
+Sparse complains about this.
+
+> +	unsigned int i;
+>   
+>   	if (!put_user(0UL, pop))
+>   		return true;
+> @@ -1240,8 +1241,24 @@ static bool robust_list_clear_pending(unsigned long __user *pop)
+>   	 * task exits.  Better a few stale futexes than corrupted memory. But
+>   	 * that's mostly an academic exercise.
+>   	 */
+> -	if (pop == (unsigned long __user *)&head->list_op_pending)
+> -		current->futex.robust_list = NULL;
+> +	if (!rl)
+> +		return false;
+> +
+> +	for (i = 0; i < FUTEX_ROBUST_LIST2_MAX_IDX; i++) {
+> +		struct robust_list_head __user *head;
+> +
+> +		if (!rl[i] || rl[i] & FUTEX_ROBUST_LIST2_ENTRY_32BIT)
+
+This can't ever match a head registered with the compat 
+`set_robust_list`, no? I'd think this needs to use 
+robust_list_entry_is_compat? (and I assume on the other loop, too)
+
+> +			continue;
+> +
+> +		head = (struct robust_list_head __user *)
+> +		       (rl[i] & FUTEX_ROBUST_LIST2_ENTRY_MASK);
+> +
+> +		if (pop == (unsigned long __user *)&head->list_op_pending) {
+> +			WRITE_ONCE(rl[i], (uintptr_t) NULL);
+> +			break;
+> +		}
+> +	}
+> +
+>   	return false;
+>   }
+>   
+> @@ -1345,14 +1362,31 @@ static void exit_robust_list32(struct task_struct *curr,
+>   
+>   static bool robust_list_clear_pending32(u32 __user *pop)
+>   {
+> -	struct robust_list_head32 __user *head = current->futex.robust_list32;
+> +	uintptr_t *rl = current->futex.robust_lists;
+
+Sparse complains about this.
+
+> +	unsigned int i;
+>   
+>   	if (!put_user(0U, pop))
+>   		return true;
+>   
+>   	/* See comment in robust_list_clear_pending(). */
+> -	if (pop == &head->list_op_pending)
+> -		current->futex.robust_list32 = NULL;
+> +	if (!rl)
+> +		return false;
+> +
+> +	for (i = 0; i < FUTEX_ROBUST_LIST2_MAX_IDX; i++) {
+> +		struct robust_list_head32 __user *head;
+> +
+> +		if (!rl[i] || !(rl[i] & FUTEX_ROBUST_LIST2_ENTRY_32BIT))
+
+See above remark on loop in robust_list_clear_pending.
+
+> +			continue;
+> +
+> +		head = (struct robust_list_head32 __user *)
+> +		       (rl[i] & FUTEX_ROBUST_LIST2_ENTRY_MASK);
+> +
+> +		if (pop == (unsigned __user *)&head->list_op_pending) {
+> +			WRITE_ONCE(rl[i], (uintptr_t) NULL);
+> +			break;
+> +		}
+> +	}
+> +
+>   	return false;
+>   }
+>   #else
+> @@ -1535,18 +1569,6 @@ static void futex_cleanup(struct task_struct *tsk)
+>   	if (unlikely(tsk->futex.robust_lists))
+>   		exit_robust_lists(tsk);
+>   
+> -	if (unlikely(tsk->futex.robust_list)) {
+> -		exit_robust_list(tsk, tsk->futex.robust_list);
+> -		tsk->futex.robust_list = NULL;
+> -	}
+> -
+> -#ifdef CONFIG_64BIT
+> -	if (unlikely(tsk->futex.robust_list32)) {
+> -		exit_robust_list32(tsk, tsk->futex.robust_list32);
+> -		tsk->futex.robust_list32 = NULL;
+> -	}
+> -#endif
+> -
+>   	if (unlikely(!list_empty(&tsk->futex.pi_state_list)))
+>   		exit_pi_state_list(tsk);
+>   }
+> diff --git a/kernel/futex/syscalls.c b/kernel/futex/syscalls.c
+> index 4a45bace75fc..495aad96c97b 100644
+> --- a/kernel/futex/syscalls.c
+> +++ b/kernel/futex/syscalls.c
+> @@ -27,21 +27,38 @@
+>    */
+>   SYSCALL_DEFINE2(set_robust_list, struct robust_list_head __user *, head, size_t, len)
+>   {
+> +	uintptr_t *rl = futex_get_robust_lists();
+> +
+>   	/* The kernel knows only one size for now. */
+>   	if (unlikely(len != sizeof(*head)))
+>   		return -EINVAL;
+>   
+> -	current->futex.robust_list = head;
+> +	if (!rl)
+> +		return -ENOMEM;
+
+glibc seems convinced this call can never fail; pthread_create.c in 
+glibc appears to treat this as implying robust lists aren't supported at 
+all. Then again I suppose this is probably academic given that I think 
+the only way this can return ENOMEM ever is with either failslab or if 
+the process is literally about to be SIGKILL-ed.
+
+> +
+> +	WRITE_ONCE(rl[FUTEX_ROBUST_LIST2_NATIVE_IDX], (uintptr_t)head);
+>   	return 0;
+>   }
+>   
+>   static inline void __user *futex_task_robust_list(struct task_struct *p, bool compat)
+>   {
+> +	uintptr_t *rl, head = 0;
+> +	unsigned int idx = FUTEX_ROBUST_LIST2_NATIVE_IDX;
+> +
+>   #ifdef CONFIG_COMPAT
+>   	if (compat)
+> -		return p->futex.robust_list32;
+> +		idx = FUTEX_ROBUST_LIST2_COMPAT_IDX;
+>   #endif
+> -	return p->futex.robust_list;
+> +
+> +	scoped_guard(rcu) {
+> +		rl = rcu_dereference(p->futex.robust_lists);
+> +		if (!rl)
+> +			return NULL;
+> +
+> +		head = READ_ONCE(rl[idx]);
+> +	}
+> +
+> +	return (void __user *)head;
+>   }
+>   
+>   static void __user *futex_get_robust_list_common(int pid, bool compat)
+> @@ -481,11 +498,15 @@ SYSCALL_DEFINE4(futex_requeue,
+>   COMPAT_SYSCALL_DEFINE2(set_robust_list, struct robust_list_head32 __user *, head,
+>   		       compat_size_t, len)
+>   {
+> +	uintptr_t *rl = futex_get_robust_lists();
+> +
+>   	if (unlikely(len != sizeof(*head)))
+>   		return -EINVAL;
+>   
+> -	current->futex.robust_list32 = head;
+> +	if (!rl)
+> +		return -ENOMEM;
+>   
+> +	WRITE_ONCE(rl[FUTEX_ROBUST_LIST2_COMPAT_IDX], (uintptr_t)head);
+>   	return 0;
+>   }
+>   
+> 
 
