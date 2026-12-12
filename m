@@ -1,79 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797088090;
-	b=iClp71PaIaGfP3RBfrwMwmCVpFGvuQnM1rCad5+CNvNGp+wuaURuzxbdfJcqRnDyZM/i
-	 Q8B8O9KHdFh5zncKx0BXVUDW3IFyySwdGQFBjl74/WLVwNWFAm1HrmI9YjvmLPxRb6oSm
-	 5fKk/xb8pPAaqFjv/igZU40IfjPVkkG/j1qcqZuzLgaepGRkgN52AGZ3tAy2hS1CVX8Kr
-	 Ldwy6sUwo3mHqKbwKKrPkQIGGmDwglDUS9ccA4n8I3cD3YjM4LCxCJN6L3toLxYHOEQWv
-	 PFWDTCWST6Ao2YuFwLoQATcXTHlexjrjXAuXLY/h9wGA1cnwbqooqGMOGR4JEPYVgKA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797088090;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Xfqwa2S9h0PYpsEJ+q3pXBZvLsa0z8CVpGtXvAGytTE=;
-	b=NiZePgjLE32p0Yffw2ueiVmo1k9w2f2DFIJU7ffRUF/pYRfWSR2LQ4FTSaYj/B4dZ/1t
-	 TOeY9JQUs00dxkxXlTJ0BUEyeHfjS4xj58x8zpPnpaoMbuS6zrpxnS6QaxkcWaxAsWFue
-	 JGzTPQ5pUmJ7M1yvzqDcDgGRWpeuQlniBsLq17c6vI0+8th3ukKSkv/LBR0Z4OxE53G8Z
-	 DOYD04OKJFgJIb0gQF7DSvEU1CcUwsXB2PDwyXP/vcPc2NeGkCnly6ws2aHI1gaY066F8
-	 Ha+fBKA2Q2KJpEvZ2jqnJJxyjNkpmfo8QCsjwMFbK/XHuT/m1L0uRw6vjmpHmNSXAVA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8Qb3AHt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C0B606A327;
-	Sat, 12 Dec 2026 15:08:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8Qb3AHt
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797088089;
-	b=HtL6+8HrwpZBdg6eMvHmqQWBJU62AJRkATOd/f/lbCSCkQClajZhm9Pgu3TdjlltTC0T
-	 2NNmod195gRHu4lhbJitad93lfiP+elxWlWoxfX3FzOzcgtcutpNfY3ylt0GXoAfDvIay
-	 W1BODXquraDEqbVq91q3hIRnOXDJM+pZ0ZfgsEj6hnbalijMKNs0AfR8UPKxBw7iaUQLj
-	 2C2xn6zKIZlEOcG4I+5xEurxS1nUb67JRc3uNUBqkVszPwadQIq+x4k2dk3dRYwxEMAxw
-	 NLyg/k0EKr0RjCta2Zdn5MzY4tTVNqz7Rd5vaFMOL3Nnn+Z49bW8s+u4+beGcc6kDOg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797088089;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Xfqwa2S9h0PYpsEJ+q3pXBZvLsa0z8CVpGtXvAGytTE=;
-	b=S1qzyBebY1awwoCy1OZEoiXR4MIWGMGeRBjMgIPM1z+YRq7cKArSpYxRvVPfmqZwbFDs
-	 nODD92epVGjQvE5QXy6eRHIEdYfXyVmyslILpcKWBwwA4cHfEdyNs4n4Mki8jntR8gTEP
-	 COI0bqfMh8QDSN0p5vs3AsEXNVQVAw6VVRIVQoFqJxkTEM5Suzss4VxgeoGNPqKut2w5u
-	 qDZobkjLyCdxtuApiYGeV9AWRqkdNH/dIqJMqfQAJ+BJZlBhz3JwHfVmuUF/zPPb4tBN3
-	 Ty5At7taveyTm7hf23iHfCSczTZvyQLH5P079PcfX6+jeNvcKYiq3juFCJTGi/3D09Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797088111;
+	b=ScpqE+zKX/NIFYgEEnnJqVUKZxdUfzvwZ1u3wpp2dxl7aoiKRMB/ZymL8l61rDom/n1v
+	 m0OKz2AaJ+6YfGVJGcGLgDUIul/FJ49Onw1bGJVw4FbmZXbw83deQim0MUnFy0lQygI55
+	 PCTA/FEOgWBx3IJGJF9qxztbex3KrGhvh/Q/FJYTcyjivBOGLMBM/8m3qAp2XHijBWg4n
+	 4hVdlYnBaX+gby+N7jDEM4dbCqGe4uZjldvWo3zIqk6KBWNsF9h5PLDxTBTyuLz+rQq3X
+	 SnIX3GBzymQyWVm/uzbDAmDm8IwqyiuUy0qsTtQ/VLfqJW5JaDopehOXGuo5wiVPzTQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797088111;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Skd//+CPRUn34aYcqTLAeScnxt7MBuDoUCUqXJhqVo4=;
+	b=Wwb+FypT6SJu5nMlerhb9AUpwFgHP/Sg5cBHb9ofYvplHgT/9rOyyMFyg0B+Yqdkrc97
+	 Q9rYtvEcP6qURdFYDOMGHRQZVWXWUoP+KTEUVsw5X5bBX7dZZc3Lbv4A0zm88jaBkSdjv
+	 r+9bEbFDGYVLl6BDk/yUWFfnfQymzaQbY5Ne/4YjNBwzh+pz5AwozEk2KVcEP75OI9En+
+	 yVnXMnwT6lXwWRgrp3TyHogxDP0Bdo6pzfn1SHgi5Qx90jEEqRDWyWyTjWZca1Z5uxABH
+	 mmDV4sellPcPYxJBTgk6aLiEKdzRKFp8Tln5zmNA3AxcwzyzymYzCM+4QiqVo+/WiMA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="zz0lYP/c";
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CC0911F01562;
-	Sat, 12 Dec 2026 15:08:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797088089;
-	bh=Xfqwa2S9h0PYpsEJ+q3pXBZvLsa0z8CVpGtXvAGytTE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=c8Qb3AHtlWvK5ScotAE7DVnh5ijiLgoV2wehIRGyzgMPtr5Z/224P5oc/0Mtr8JMI
-	 WDWTKYmgP7wLQzxznTY5YjhSmNoM919HZ6VT+8BiDfOYYy+uvLgvdpBWo/l/agY/gd
-	 9XNrX4eaHkdLGRfT+dv03Ih2fvOMvu4SIXudhK/4oO1E9sA1eB1fdyV28s0r+EypCA
-	 q3pAi0dCj5JDB5m1PxdpKCZYbnUssAQxzEdQPzykByhW8N3eYHIYXWevhKE/z+BHKo
-	 whx32zyMg9bD61Mq/XnQRY/5/m+cZV7alcpvJiGM2XKTCD6oxUB2MKYXw6DbV/0yrg
-	 IxO/6MHr9pl6A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2BAF752F31;
-	Sat, 12 Dec 2026 15:08:08 +0000 (UTC)
-From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Date: Sat, 12 Dec 2026 23:08:06 +0800
-Subject: [PATCH] writeback: pin bdi in inode_switch_wbs_work_fn() for root
- wb
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0083C606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 15:08:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0083C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zz0lYP/c
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-386c336eab8so1642964eec.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 07:08:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797088110; x=1797692910; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Skd//+CPRUn34aYcqTLAeScnxt7MBuDoUCUqXJhqVo4=;
+        b=zz0lYP/cKgnRpUm4CKtvC7ZCXfvhgdqf2Q0CNXSGFWTGB9G2NS2OZHdCT3Ryb7KsTc
+         iGmGcyWZM8U4lu3vvWV6fMAOWvvRFRQWWYYL9IzIgmt0aKWjbH+CT0rFjRxbndc1HoR4
+         MyIxGrGMiXn3lUQR6mSDINJHnzAzCji2TbCRoBvxFcpIhtCsHMhVTFPOu6NOAKUALEqd
+         KNa3PGyKqjzENH8Jndl4jGudNtXqOwvs+77D6NyGkW749l94ak80hWJ4ZqY8d1spBp/4
+         b1Fm5BEoxXcbDJPThQJjjey94qAl2H2hfz0SmJ6ujdv+8bQPauvG093kGtXHJdzcGkLQ
+         gjNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797088110; x=1797692910;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Skd//+CPRUn34aYcqTLAeScnxt7MBuDoUCUqXJhqVo4=;
+        b=Duppr955ecdkLdyRsgXub4MzQ2ZLaCyBiX663JgnrEy6M2hH2cKh6OY7mfVnyaIMPR
+         VTXTCLh5hFx/L2e5E0NEuYec1qc29wYY18S6j9QM/VnL2rkzrUzEIfxipTokFDxXnRsE
+         rfY40JP1NfgPlO8l0QVPtgMH3uHtUwx5OOj/Yxl2gxM+DCs+AhUuVwqSgroWHTCguC6y
+         +ZWC+GM7o2iyxZhm9Rp0C3UPDn/AlCkCNyWnR56AN8klUwsxNijxFS4jpYXjJHkP+j00
+         Ji+yy9Mvzh14jj+BzGnyM1mJUFcaKttLUB5Px/Bpk+2a/pcasWVpWs6B4Mtg0QXHt+o7
+         JzFQ==
+X-Forwarded-Encrypted: i=1; AL+hErG8ybPPS0kjJ+qRjb+2KS1eeM88gXvGOccnt9vwqRBiAbA2KPlb13KsD69QoV8hdK9J3r3KDiziS7t/i5w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGKLOr+q7OHAyObgLhzLWanirrK4+F/KZa8cUvHTohiRwMedXVk
+	MwzrkR4wcvm/Zuc1uaY8apTrP2W4E2kaeZtYbK8Es4h0Ml9zUMPbxx7LFPT9
+X-Gm-Gg: AZFdTZdbKa0Un6jS91sq9rY7Uw5lIKwbTCMwVHck/xMuSxTz3sJKKxCBNvP0PHVmxg5
+	nE8XliUhhA6FHSr1oi/v+pkefoFCjePd6BOZ6IHWecGzaO0n/jxcGdRxu+fgZmL6dSeYRQ+nRF8
+	FfEdDgB+LmmnEWuuIsWd/D1Ia2LnXKHbFN2pHw52Zwb95Y3k6sI2lM7pofGLqXkaTdnk4vG5BmA
+	KSQCAoAjjGWKYJZMZw4IYY9ao7dQOsxX9YcDxguaU4Q0XGz9E3HwqmfTmUNz5Do7VOGgQ2JjkO0
+	hvpJHU3ltWFK6sz8PwXHVnhApWlrSQS6Tmx4XuTtV+RLtO5IH0OwJkI2TfX9X8ukTXoT2wEuQUz
+	0xApSIDRIvMO3E9DQHXWguUMylStF0y5IaCkpz75YBFsoPqw9IU3mxPkmJpI2u6xQl4IrWm+QN6
+	ELomaPhTeeD6qlqhBj5pdOtE+VlX6b2NrAdlxPM+iZ2epklI1w+wwdSu3LmcQL0c+WfuHSn7Qcs
+	fmU44RpE1EkN9x3B2qU5BuqI1BJ1QkBLJW99iVQxeFJ03my1iX2/UR2BbVNm7UBO0UiyB+JGtOU
+	vpc07wkVJB5x2TPocHnSfm2iO5B2sPZ4C3L4apyUwEXIqdHZEmsFH9+FvvxmcWZj/5o=
+X-Received: by 2002:a05:7300:b091:b0:387:3d8a:d7f6 with SMTP id 5a478bee46e88-389f454d61fmr2005159eec.0.1797088109340;
+        Sat, 12 Dec 2026 07:08:29 -0800 (PST)
+Received: from MalHyuk.localdomain ([211.201.32.99])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068077sm7654105c88.2.2026.12.12.07.08.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 07:08:28 -0800 (PST)
+From: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
+To: "Liam R. Howlett" <Liam.Howlett@oracle.com>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: maple-tree@lists.infradead.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: maple_tree: mas_prev_setup()/mas_find_rev_setup() can return a node pointer as the entry
+Date: Sun, 13 Dec 2026 00:08:25 +0900
+Message-ID: <20261212150825.178168-1-malhyuk97@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,167 +96,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-writeback-pin-bdi-root-wb-v1-1-7d677ac2f421@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywrCMBBG4Vcps3agE2/gq4iLJv2jo5CUSbRC6
- bsbdfktzlmowBSFTt1ChpcWzalBNh2F25CuYB2byfXuIE4cz6YVfggPnjSxH5Ut58qzZ9lBcIz
- Yx21PrZ8MUd+/9/nyd3n6O0L9DmldP5jl+XV9AAAA
-X-Change-ID: 20261212-writeback-pin-bdi-root-wb-14e1e7fe5f30
-To: Alexander Viro <viro@zeniv.linux.org.uk>, 
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
- Tejun Heo <tj@kernel.org>
-Cc: Baokun Li <libaokun@linux.alibaba.com>, 
- Liz Fong-Jones <lizf@honeycomb.io>, linux-fsdevel@vger.kernel.org, 
- cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Pavee Zheng <pavee.zheng@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797088087; l=5362;
- i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
- bh=65BjsXJhvbMPg8YUGA7vZLBktOydTETNz66t48b+aIM=;
- b=YVCrVmTtIeaOk0yKq8n1pmnYBdsNfv0YmJM88d7UOh07j0UXl2DDQnRCtkhBmoVTyKeWGtLv/
- 7x+K4/MoaxKD5HQnGozb+fO31Nyb492kmJrSN1IlRytUxNRGWBepfVI
-X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
- pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
-X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
- auth_id=1729
-X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
-Reply-To: pavee.zheng@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Pavee Zheng <pavee.zheng@gmail.com>
+Hi Liam,
 
-Commit 31c1d19ead2c ("writeback: use a per-sb counter to drain inode wb
-switches at umount") replaced flush_workqueue(isw_wq) in
-cgroup_writeback_umount() with a per-sb counter drained via
-cgroup_writeback_unpin(sb).  However, process_inode_switch_wbs() calls
-cgroup_writeback_unpin(sb) before calling wb_put(new_wb), and
-inode_switch_wbs_work_fn() subsequently calls wb_put(new_wb).
+While looking at the reverse-iterator side of e8a71f284ba7 ("maple_tree:
+fix rcu reader NULL dereference after the tree is emptied"), I think the
+setup functions have a related issue that the series did not touch.
 
-For non-root cgwbs, inode_switch_wbs_work_fn() grabs a percpu_ref on
-new_wb via wb_get(new_wb), which pins new_wb->bdi until
-cgwb_release_workfn() drops it.  For the root writeback (&bdi->wb),
-wb->refcnt is unused, so wb_get() and wb_put() do not keep bdi alive
-(while wb_put() still dereferences wb->bdi).  Once
-cgroup_writeback_unpin(sb) wakes umount, generic_shutdown_super() can
-unregister and free bdi via bdi_put(sb->s_bdi) -> release_bdi() ->
-kfree(bdi) before process_inode_switch_wbs() and
-inode_switch_wbs_work_fn() finish accessing &bdi->wb:
+In mas_prev_setup() and mas_find_rev_setup() the walk is done once and
+then the root is read a second time to produce the entry:
 
-  BUG: KASAN: slab-use-after-free in inode_switch_wbs_work_fn+0xf9c/0x1330
-  Read of size 8 at addr ffff00000c632068 by task kworker/0:2/67
-  Workqueue: inode_switch_wbs inode_switch_wbs_work_fn
-  Call trace:
-   __asan_load8
-   inode_switch_wbs_work_fn
-   process_one_work
-  Freed by task 93:
-   kfree
-   release_bdi
-   bdi_put
-   generic_shutdown_super
-   kill_anon_super
-   btrfs_kill_super
+  lib/maple_tree.c (current master):
 
-In inode_switch_wbs_work_fn(), when new_wb is &bdi->wb and list is
-non-empty (at which point every queued isw still holds
-cgroup_writeback_pin(sb) and pinned inodes referencing a non-root
-old_wb, keeping bdi alive), pin bdi directly with bdi_get() instead of
-wb_get(), and drop it with bdi_put() after processing all items.
+  mas_prev_setup():
+    5288	if (mas_is_start(mas))
+    5289		mas_walk(mas);
+    5290
+    5291	if (unlikely(mas_is_ptr(mas))) {
+    ...
+    5296		mas->index = mas->last = 0;
+    5297		*entry = mas_root(mas);        /* reread */
+    5298		return true;
+    5299	}
+    5301	if (mas_is_none(mas)) {
+    5302		if (mas->index) {
+    5304			mas->index = mas->last = 0;
+    5305			mas->status = ma_root;
+    5306			*entry = mas_root(mas);        /* reread */
+    5307			return true;
+    ...
 
-Fixes: 31c1d19ead2c ("writeback: use a per-sb counter to drain inode wb switches at umount")
-Cc: stable@vger.kernel.org
-Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
----
-This issue was investigated and the patch drafted with the assistance of
-an AI coding assistant, and the change has been reviewed and verified by
-the submitter.
+  mas_find_rev_setup():
+    5613	if (unlikely(mas_is_none(mas))) {
+    5618		mas->last = mas->index = 0;
+    5619		mas->status = ma_root;
+    5620		*entry = mas_root(mas);        /* reread */
+    5621		return true;
 
-Notes for vfs-7.5.writeback merge:
-- This patch is based on vfs.fixes (0ca54c94c5b1) so it applies cleanly
-  to v7.4 and stable backports (v7.2+).  When merging with commit
-  55b4a5cc4655 ("writeback: switch a replaced cgwb's inodes to its
-  successor") in vfs-7.5.writeback, cgwb_kick_replaced(new_wb) belongs
-  in the non-root `else` branch alongside wb_put(new_wb), as &bdi->wb
-  leaves wb->refcnt and wb->replaced_work uninitialized.
+mas_root() is rcu_dereference of tree->ma_root, and it is read again here
+after mas_walk() already decided the state from an earlier read of the
+same root.  For a lockless reader, a writer can grow the tree from a
+single-value root (0 -> value in the root pointer) into a node-rooted
+tree in that window.  The second read then returns an encoded maple node
+pointer (xa_is_node()), and it is handed back to the caller as the entry.
 
-Testing:
-- Built arm64 kernel with CONFIG_KASAN=y, CONFIG_PROVE_LOCKING=y,
-  CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_CGROUP_WRITEBACK=y, and
-  CONFIG_BTRFS_FS=y (plus W=1 builds of fs/fs-writeback.o with
-  CONFIG_CGROUP_WRITEBACK=y and =n) and booted under QEMU (4 vCPUs).
-- Unpatched (vfs/vfs.git vfs.fixes 0ca54c94c5b1): writing and syncing
-  files on a btrfs loop mount inside non-root cgroups and then
-  offlining those cgroups caused cleanup_offline_cgwb() to queue
-  attached inodes back to the root wb while racing umount(); widening
-  the post-unpin window before wb_put(new_wb) in
-  process_inode_switch_wbs() with a temporary debug delay reproduced
-  the KASAN slab-use-after-free in inode_switch_wbs_work_fn() after
-  release_bdi() freed bdi.
-- Patched: 20/20 iterations with the same temporary delay and 20/20
-  iterations on the clean patched kernel passed with zero KASAN or
-  lockdep warnings (tainted=0), along with a remount data-integrity
-  check.
-- Scope note: runtime testing was performed on arm64 QEMU only; x86_64
-  runtime testing and xfstests were not run.
----
- fs/fs-writeback.c | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+This is the same shape e8a71f284ba7 addressed on the mas_prev_slot() dead
+path: mas_prev_no_node() is documented to return "a node if the root
+changed again since the walk; the caller restarts."  The setup paths above
+do not have that check.
 
-diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
-index 15260cf2a29b..af2e2bf3e0d3 100644
---- a/fs/fs-writeback.c
-+++ b/fs/fs-writeback.c
-@@ -593,7 +593,9 @@ void inode_switch_wbs_work_fn(struct work_struct *work)
- 	struct bdi_writeback *new_wb = container_of(work, struct bdi_writeback,
- 						    switch_work);
- 	struct inode_switch_wbs_context *isw, *next_isw;
-+	struct backing_dev_info *bdi;
- 	struct llist_node *list;
-+	bool is_root;
- 
- 	list = llist_del_all(&new_wb->switch_wbs_ctxs);
- 	/*
-@@ -603,11 +605,18 @@ void inode_switch_wbs_work_fn(struct work_struct *work)
- 	if (WARN_ON_ONCE(!list))
- 		return;
- 
-+	bdi = new_wb->bdi;
-+	is_root = (new_wb == &bdi->wb);
-+
- 	/*
- 	 * Grab our reference to wb so that it cannot get freed under us
--	 * after we process all the isw items.
-+	 * after we process all the isw items.  For the root wb, wb_get()
-+	 * is a no-op, so pin its parent bdi directly instead.
- 	 */
--	wb_get(new_wb);
-+	if (is_root)
-+		bdi_get(bdi);
-+	else
-+		wb_get(new_wb);
- 	/*
- 	 * In addition to synchronizing among switchers, I_WB_SWITCH
- 	 * tells the RCU protected stat update paths to grab the i_page
-@@ -619,7 +628,11 @@ void inode_switch_wbs_work_fn(struct work_struct *work)
- 
- 	llist_for_each_entry_safe(isw, next_isw, list, list)
- 		process_inode_switch_wbs(new_wb, isw);
--	wb_put(new_wb);
-+
-+	if (is_root)
-+		bdi_put(bdi);
-+	else
-+		wb_put(new_wb);
- }
- 
- static bool inode_prepare_wbs_switch(struct inode *inode,
+Reachability: I could not find an in-tree lockless reverse walker that
+reaches these paths concurrently with a root-growing writer.  The only
+RCU-only reverse caller is offset_dir_lookup() (fs/libfs.c), whose writers
+hold the directory i_rwsem exclusively while readers hold it shared, so
+the tree does not change under the walk; and the VMA trees never sit in
+the [0,0] single-pointer-root state (a VMA always spans at least a page),
+so lock_vma_under_rcu()/the /proc/<pid>/maps readers never take these
+branches.  So this looks latent rather than reachable today, but it is the
+unfixed counterpart of a bug you just fixed in the forward direction.
 
----
-base-commit: 0ca54c94c5b1c4280fe344ac848faec1e425f095
-change-id: 20261212-writeback-pin-bdi-root-wb-14e1e7fe5f30
+Reproducer (userspace model only, no kernel calls): a small harness that
+injects a writer between mas_walk() and the mas_root() reread returns an
+xa_is_node() pointer as the entry on current master and on 6.12.y, 3 of 4
+positions:
 
-Best regards,
---  
-Pavee Zheng <pavee.zheng@gmail.com>
+  find_rev empty->node     ret=0x...1e xa_is_node(ret)=1 status=2 index=0 last=0
+  find_rev ptr-root->node  ret=0x...1e xa_is_node(ret)=1
+  prev ptr-root->node      ret=0x...1e xa_is_node(ret)=1
 
+Proposed direction (your call on the exact form): guard each reread so a
+node restarts the walk, mirroring mas_prev_no_node(), e.g.
 
+    *entry = mas_root(mas);
+    if (unlikely(xa_is_node(*entry))) {
+        mas_reset(mas);
+        /* re-walk: the root grew under us */
+        ...
+    }
+
+or reuse the value mas_walk() already returned instead of reading the root
+a second time.
+
+Found by auditing the reverse-direction sibling of e8a71f284ba7.
+
+Thanks,
+JongHyuk Kim(MalHyuk) <malhyuk97@gmail.com>
