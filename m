@@ -1,62 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.96
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797100175;
-	b=bHR9NaoSEi8gvV4chxczqF1537FcDqgE1nYYV/tItTx8is+1NMRqS4UfbQDKGKlD5EoJ
-	 +GGWuakQkisK6mKTN6gLYiJkNSuInzFCwjLObCPxEJSz1U8cPBByEriTHNwF5yIrot88b
-	 lBxyHYXhvAyyvXqaGH7p9SlQAZ/8YMZ3EFFYtLsuqfVJ/7FYeEph2edYnEbIurG9GNAPE
-	 HjoRtJZlc/EF5MpEo64RCSqq67sFxryb8zr/YzgiqrCvnTcS1EIGHNUDYQWyoAQh7talM
-	 PDJid15QccZM+tUZfJk/RXw/zimg1je9IegSr3VHXZqQftiSZC7kY7/kGS1l+VPNVeA==
+	b=UnA6EsV/pT67OzfVd1D1CpuN4Up58PvGo/iVXSBcurj84bfgf3bbCL/NboY7cGgLpM0i
+	 IIswTCzxIci2J6MHAR+Z/ZxgPHAGYogSQKk5E6O3anNxo8UxZeZUFjRw8zgNDeeG/0we0
+	 DB/yY+kOwwYO6ik/3+qFm37GfbOdG3Wc6olzkIN2rVkA6P2JvfebY+8OaLVCC/9WMRERX
+	 22LHeDKVjDq5ej346fRMQhme8YTUtd0ue8JSAy5TB/9Uy8DeazKn1l5jvhoRwlh6z3j/g
+	 HvoCJWMyjrBLFc6w0/QmtnLgI1nvIjW5WB0SPUqhJcx8Vy+6VdZCr5w/OXCz5pahuIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797100175;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=3qpe6swvxevs86uS93H5Rn9LquppRi1Kg5iTG3JrkT4=;
-	b=OGIKE/wN2cWwdB+yW3yXEBHFrS1+JYucgT6mcmiL+odp78wF75ft10iVv1Wl43QSslsY
-	 RtV/konjh1c1j/Mck79MV2eL4uFE9AHBYw16ihGHmmtyfZI1PkJOEI1ODxikvw/69j3C7
-	 1BAfESg9ylLNkpldaOaatIn4U/6dZLcfVIw2n956gMk7jerc2vK7pTu0E5rCS7ihuv6cz
-	 c0bCRozkvrEt8oZMHFPc0eeszMSAvB7KFjv4CR00FwAGcZ7RW4f6xhPyXB5Kd99PKlC1a
-	 q4eRaetfklOLalC6rq7ryW1hjxK59mi4os95V2edhvwhAOdZZmcsR2UPJsulj1ZL2Cg==
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=9m+je+lvEdXTMi8z1+V+QeJ/JUFsTUtr21EcXQ3UY/M=;
+	b=Z/ArUpARXTJa+dM1GAi2CaNsZ/bMnpNfQgVOakWcKnyPU09xiJILD6+hjM8PN7dQ7MEg
+	 sAi5tsIdGJdmwwCWWEqPGMctDyPW9cZAK7x4xdoZOm9CoMJWG3wxtfc4BZDmzoLfw99Yy
+	 JqYLn7mxlaNKgYEoRkbxUjWZ0qzUHtsmxS2Q60ocDsLn20kmMJKlcFSTIMdYtbWcdv/CS
+	 wyTrmCYzZyqKXBoBkIpyWPYpw+8YlrZkow0jRM55jAhNTMfmjWzi1usJJRMbchI/Kcse5
+	 0bsgfgJnGPkPt+V/SidNpixkItpjvp+3Azmi5n+EP0oJhQuJqy67MyxvggwttocaF4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=k8GmkKpM;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=g4WBgn4N;
+	arc=none smtp.remote-ip=185.70.43.96
+Received: from mail-4396.protonmail.ch (mail-4396.protonmail.ch [185.70.43.96])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7A65606A339;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 193FB606A681;
 	Sat, 12 Dec 2026 18:29:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7A65606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 193FB606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=k8GmkKpM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797100171;
-	bh=eLMjULf/uqh9unQd90UJCBuZr7Nhjzwilsso0cd/NHM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=k8GmkKpMxuW5h3vqetJdUwYMvY5sfiqUBm4PNvlG783cl3na81IJy9UzIsE6Ckaif
-	 8CL1aCOYToW3br3eVF5eK47oDje8JMcWttEuSRB6zYPCaC3buO1xunRIrLx+AR4Rnh
-	 zCCCpnEzKL8eawkCm9AmXm5pHguSKaHZfgmGXWq9ZfLYjyWEG6NDP2MwHwBJOBOGDO
-	 c9m0veqkMeNsBj6wkxVlfdoPh+XKuHFqDBnQQz/TOLrpmdu3AxDQC9s9QTbA+Yz04K
-	 OtkmoN2OiVco8UrbcIVNpw8s+M+KJz5jFa27peQB924GPNLNaGWjE4JRLVzlL5H8Ol
-	 x7QMBkY+glE8g==
-Received: from jupiter.universe (unknown [100.64.1.62])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
-	(No client certificate requested)
-	(Authenticated sender: sre)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 9686417E3CB9;
-	Sat, 12 Dec 2026 19:29:31 +0100 (CET)
-Received: by jupiter.universe (Postfix, from userid 1000)
-	id 385E2480067; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-Date: Sat, 12 Dec 2026 19:26:05 +0100
-Subject: [PATCH v13 18/23] drm/bridge: synopsys: dw-dp: Drop useless
- reservation of first slot
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=g4WBgn4N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1797100172; x=1797359372;
+	bh=9m+je+lvEdXTMi8z1+V+QeJ/JUFsTUtr21EcXQ3UY/M=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=g4WBgn4NDyUBkgidrrFacYq+C/oAY78JRm+YHHACnY1YoGZ7Y1gvpaU6hRhDqlkOW
+	 w2otLtFJTN5leuOVQgXg72KnCQ7Kr/G6GKq+P2TmZPvyIk80Z3OfJURgyrlZZYZ1IO
+	 S1HEj6HPSppWzCWuQ2OxHmXPTP1MkfeL7Tupi04Iorr5skE9IlZFE4K/OwUoZ/HI9a
+	 oDfSx7iLlwQCIh4w4km+GFxYio9EHG3/gkjiHG5tpk2Llcn+A6t8wG5f+Dccub4cJZ
+	 SDWppM/OOMTMxjaEBiGIlF0ksvyXB3VBDwWcUY5WNOe77VZm261Btz6IBa5AthTWkD
+	 HkvXmmQtDf56g==
+Date: Sat, 12 Dec 2026 18:29:27 +0000
+To: netdev-bot+sinfo@kernel.org
+From: Yun Wang <arsenova@a7snv.com>
+Cc: "D. Wythe" <alibuda@linux.alibaba.com>, Dust Li <dust.li@linux.alibaba.com>, Sidraya Jayagond <sidraya@linux.ibm.com>, Mahanta Jambigi <mjambigi@linux.ibm.com>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>, Simon Horman <horms@kernel.org>, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, furina.see.fun@gmail.com
+Subject: Re: [PATCH net] net/smc: reject CLC ACCEPT with version greater than SMC_V2
+Message-ID: <shtvWeOElt60y0zmCte2LeRot6amisHnBx6uW_0XkZee5MDo0zkJdSx4FPD9u43-a2ffDI2dmsVudMBcoZWW30roHByhW9RxL0z085tk5Wk=@a7snv.com>
+In-Reply-To: <179709950272.3307.1518948944190340555@kernel.org>
+References: <20261212181528.2778191-1-arsenova@a7snv.com> <179709950272.3307.1518948944190340555@kernel.org>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: aeb3ccd242c731de5ffe881f83ef16877609f304
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,87 +64,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-synopsys-dw-dp-improvements-v13-18-0570a9844237@collabora.com>
-References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
-In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
-To: Sandy Huang <hjc@rock-chips.com>, 
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
- Andy Yan <andyshrk@163.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
- Damon Ding <damon.ding@rock-chips.com>, Dmitry Baryshkov <lumag@kernel.org>, 
- Alexey Charkov <alchark@flipper.net>, dri-devel@lists.freedesktop.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, kernel@collabora.com, 
- linux-arm-kernel@lists.infradead.org, 
- Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Igor Paunovic <royalnet026@gmail.com>, 
- Ricardo Pardini <ricardo@pardini.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1447;
- i=sebastian.reichel@collabora.com; h=from:subject:message-id;
- bh=eLMjULf/uqh9unQd90UJCBuZr7Nhjzwilsso0cd/NHM=;
- b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcC0mlt0is6TmuHdyvPUVPp0p1hnf0ceQ
- 9FEfZLsBgJdEokCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
- O/qaqMAP/2RPtr+UYUCMKBoWGU8SFJUAqFXVBiXxYJR9X1KSx946PvHtVAT/cN1JQZbWZPff/Gq
- K3DKvKKcCehtSStonbZ6p2oaVO8uq6r4WgB51StqOHina9B4BKbl/VERxgb6fc/VLHj0Ob8ibJZ
- 7MiSg5DpUza04Fc4y/yj98VpLzmN9j9vLRthWh4y8LGpv7wTvWs/fhZz63W2buoyP2aJe8bizw8
- MD/TB8snKIdO4T2usyEV71XbhTLt2ErmqVE6oVXtIvZK4neOlYwFmQxBZMKmdFdDFVrN6iePJdC
- a14/8WoRfvvGFpT+R4zfZNbfca7N3Ev9/S26nOlqa2c6gW1UuecXIi59wbnHc9QyzG57qDurBd6
- W0zlN0vMEmtSaFF/muTPrCuRbUnhD68MJV5jIBU+IF7NmgZiO89Y7L1+pvvsdb2NAxathOq6a/w
- 3A16HdQOa+p8BnbVG1yZH5aqKIdLAAL+cPI0FgOv4sO7/Rpnxvvq5X1H0VP6XNf5H17r7C5dIl/
- 95I8Y+shV0Os5XZRleh5v6Wa1GyLzV65FzMbWvu35Dd/bhgDlNPb0lS4Bqm4mAJ6PwqD9LhVfeu
- IfAtnlLMdRy2TPGZw0nS/WeGZ1MxirVKDW2TvT+sRDwwv7HxatFSLg4xQxvXydahICGHSBwH5U1
- vUS5DToWk/MRYvgkixSM0+w==
-X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
- fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-The origin of this reservation is unclear, but it is a problem in the
-atomic_enable code since it potentially races with the audio SDP
-reservation once that feature is added. I suppose it was either meant to
-be bitmap_zero(), but that is obviously not needed (and would also be a
-problem for audio support) or some left-over development code before the
-VSC SDP slot was allocated automatically.
+On Sunday, December 13th, 2026 at 2:18 AM, netdev-bot+sinfo@kernel.org <net=
+dev-bot+sinfo@kernel.org> wrote:
 
-From my tests SDP slot 0 works fine and can be used. If SDP slot 0
-really needs to be reserved for some reason, the bit should be set in
-the probe function to ensure there are no race conditions.
+> Hi!
+>=20
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>=20
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+>=20
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+>=20
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
+> --
+> The evaluation is done by an LLM so it may be wrong, if you think
+> that is the case please reply and explain.
+>
 
-Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
-Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
-Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
----
- drivers/gpu/drm/bridge/synopsys/dw-dp.c | 3 ---
- 1 file changed, 3 deletions(-)
+Thanks for the pointer. The missing information:
 
-diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-index 0d1c0b616323..31fc8d000e93 100644
---- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-+++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-@@ -1710,9 +1710,6 @@ static void dw_dp_bridge_atomic_enable(struct drm_bridge *bridge,
- 		return;
- 	}
- 
--	scoped_guard(mutex, &dp->sdp_lock)
--		set_bit(0, dp->sdp_reg_bank);
--
- 	ret = dw_dp_link_enable(dp);
- 	if (ret < 0) {
- 		dev_err(dp->dev, "failed to enable link: %d\n", ret);
+Discovery: found by an AI code review agent while reviewing the SMC CLC
+handshake code. It flagged that smc_connect_check_aclc() accepts any ACCEPT
+with hdr.version >=3D SMC_V2, while smc_connect_ism() only runs the V2 setu=
+p
+block when hdr.version =3D=3D SMC_V2. That leaves ini->ism_selected at its
+default value 0, so on clients with only V2 ISM devices ini->ism_dev[0] is
+NULL when smc_conn_create() takes the lgr lock.
 
--- 
-2.53.0
+Validation: reproduced without modifying the kernel, in a QEMU (virtme-ng)
+guest with CONFIG_SMC=3Dy, CONFIG_DIBS_LO=3Dy and CONFIG_TUN=3Dy. A userspa=
+ce TUN
+peer answers the AF_SMC client's 192-byte CLC PROPOSAL with a 78-byte SMC-D
+ACCEPT carrying hdr.version =3D 3, typev1 =3D SMC_TYPE_D, typev2 =3D 0 and
+d1.chid =3D 0. The unpatched kernel panics in _raw_spin_lock_bh(), reached =
+from
+smc_conn_create() -> smc_lgr_create(), dereferencing NULL at 0x60
+(the lgr_lock offset in that build).
 
+Testing: same reproducer on the patched kernel. The client sends a 44-byte =
+V2
+CLC DECLINE (peer_diagnosis 0x030c0000, SMC_CLC_DECL_VERSMISMAT), falls bac=
+k
+to TCP and transfers data with no Oops or warnings. A W=3D1 build of net/sm=
+c/
+is warning-free. checkpatch.pl --strict reports only one pre-existing gap i=
+n
+its own signature tag list: it does not know "Assisted-by:" yet, so it emit=
+s
+"Non-standard signature" plus an address-format complaint for the
+"Assisted-by: DeepSeek:deepseek-v4.1-flash-1017" tag this patch carries.
+There are no SMC selftests under tools/testing/selftests/net/, so none were
+run.
+
+I will fold this into the commit message the next time a repost is needed
+for other reasons.
+
+Thanks,
+Yun Wang
