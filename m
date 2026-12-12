@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797115156;
-	b=y23zqQUebz69Aje0COu1H5GuTP1fiBiHtRrKGbkfVilCvIfyo4CTRYxeq2+GnWyF0GXK
-	 1DWsvFiP70jWjoqB2BFGtxunMNGT0qj55rncRAeH+NNtJhkaCTlttg8lvEKgtFKBqq8Fi
-	 sQuqNEGt5W/EqTRVg+oSPLNo3rUlD/rLGe4mZPQ8syek0v+8udVW6T9HWBZ54WObf693q
-	 673J7R5+VWnW01OlXiLnG7n/cyPB4EtKyZAEeUie5LSkWPhPVdPMkfco/xcbPLyaAtEfG
-	 jVvczZxMLCFuwerFOH0clxTuhPM78Qsya8W0wtqE1Zlx0IoDybta3dTvv4XRxEbde7Q==
+	t=1797115171;
+	b=nvP1zOp9WP7Uc42IVZoy607SMkHwrFplKV/oStF29CwLB9+Ua8cgQEeKyrqfudqU9X4G
+	 E35Qh8+vdNti1TMZtcFMf/9IehnndZ1g3QlK43jW63wuarrWe2IBkiAqpVJ6uNorckLfr
+	 cCfecKnhx4Yu9lXbg+eVd1f/QaGCGCaHhIa5OtDc+Z7Jph28gJUIDgMeoZTcp01AWYw83
+	 AVDBbE7bLdsskOR/E7LixUl0r/mO0O1A/GO7WGsEiqAL/vQnmI4BB3paZqV6GAEdr0yJd
+	 OEOoEG6YmIWaJdufKBmHcZBmas0kzCoU+jdHtxtbKM/hCuHNXQ2IM5zHA370Hzm3SMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797115156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797115171;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=VBiwgmV8TsEBt5/MUAtc22yopBRWKSNvI8fDV9kLwoM=;
-	b=LNF7mj5NfbrdAAfyqvRZfqkDuSH1X0BxgoslHp/HJ5TZ9Vyw30pn//izXkD1ktBAUIQz
-	 +nmyvvmGLF69eupIqJABr1cNCNedgzR/NaCLsAbZcC5Z0fYL2BNWRmiSjPzYpFoBU+aCe
-	 5/me0slayLImAaJRZfF0VutioiEF1s0bcFhQt7OhXcu6WBL7h5nuvSCbzvYoLllkOak8E
-	 csKS1XHlxFcxRq1YRp3r+IDFTJjBtUAWhR9afRAig3qe2R0p5VU4KepT9XRGj8qq3YtY+
-	 JEa71aBrkaK/8sn4Hb7aFOmb+rlaLod/5bipAvXRhj8xmT0JXaMq7/AaXS8vWjamHfA==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=o+boRLYKOu/E1vPqoymMSkciuRm26HnHhE7Po3K4kbs=;
+	b=mkUDPNWdrDjLkrAnLDPaw00U0gOL1MrkPZbrGWoHdhAt4dX28F1DyU3ER7DT1rHy+MNo
+	 g/40DFIjDoSuYHzGOPjbdJnt2XLJtq4DXsLYV+iMZAUxGJBCM29IJNkM1ODcWMlC+B5IX
+	 SUPXVonTkWjlWYNSFJCn4H86xZK3n2QQEmM3gsEgZsDzM+puT42v8m9g6Ihavwv+8HYDP
+	 5cBl46qeiKV0Iomz8JKv0QdlhDP7eQd/0QMQc7Hjtoqg3Sp4ymJXLeIyaXyFg20bHwI2Z
+	 /TboRT9EKx5pkxv8ZJdikAPehT3r5VZS5RluJpns2NR2OdwkDMO0/7kriTVL5/LF3SA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEXmH32C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fcz3+9Fu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8923606A31A;
-	Sat, 12 Dec 2026 22:39:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id AD14D606A31A;
+	Sat, 12 Dec 2026 22:39:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEXmH32C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC5CB1F00936;
-	Sat, 12 Dec 2026 22:39:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fcz3+9Fu
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id ACCE31F00936;
+	Sat, 12 Dec 2026 22:39:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797115156;
-	bh=VBiwgmV8TsEBt5/MUAtc22yopBRWKSNvI8fDV9kLwoM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=OEXmH32C+RbOoCQFVCFuvEfHklL8bcRTwrMW3r6iEFqp2vBkPQlePs86j5DbByb2u
-	 ayiFo7DQh1n8BPbDoFHricZ6/f4xq9hsUNbkhxfY3AhwScHWAk9MJDSfEcXNwTshJC
-	 Uu2D1WX8IVRDH7lULw9Ya1PI9Zq1BjtFSiLnSasO0YUAAkPMU+xF4xJamgjWQKX7e5
-	 Aj47dopgj3y0t4DboQA95i5FTwhHLss+MhhcVO3ORA2ELoYTm+tQT5uPJWXnu0OPxD
-	 WMQB3zx3Xtyl3X47KFuSzU5v0KM4PiAEYKfytNua2Km3vMoNG8O5ldH4TLuGFjhBpS
-	 zdO7Aw0cGYyog==
-Date: Sat, 12 Dec 2026 22:39:12 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] iio: temperature: fix out-of-bounds reads of
- sampling_frequency
-Message-ID: <20261212223912.1fed5d79@jic23-hlaptop>
-In-Reply-To: <20261212163050.98529-1-ayushkumar2.0ds@gmail.com>
-References: <20261212163050.98529-1-ayushkumar2.0ds@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1797115171;
+	bh=o+boRLYKOu/E1vPqoymMSkciuRm26HnHhE7Po3K4kbs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fcz3+9Fuu1LbPcXIxfg4B+yKwH6SBLHystE+lxo/8thh+jON4KqAr9JJ9b3/xV5FU
+	 NDeEFbtZtx17Em4yilbRndY5KfRLVJre8i307WKzUKMY+cDofliE/vL5VfRpkdJnTt
+	 nxu4HhmgNGTa9wjOpLLVwTBfO2n2IvjlFOKc2z+nfx5Ni1F0vbFiBD98g9hAaJdP7W
+	 ynY8OUEyj+1/SStbaOhMHgN1gLy4GTF2QPxOjyuyknB5dL0ng2Teijr8x9jiQVYyau
+	 jAaT+yag/zBW1smsjTQNKmUV0DQDSWlJ6lFBNtXwyPx7PMAcoNzfmuttAGVo2plAiS
+	 EkuWC8r2aeG1w==
+Date: Sun, 13 Dec 2026 00:36:45 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
+	David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>, James Morris <jmorris@namei.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Paul Moore <paul@paul-moore.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>
+Subject: Re: [PATCH v2] KEYS: keyctl: Introduce optional
+ CONFIG_ASYMMETRIC_KEY_PKEY
+Message-ID: <ax3MfYmXLnaEORpU@kernel.org>
+References: <20261212212049.3904104-1-jarkko@kernel.org>
+ <20261212215219.GA114276@quark>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,57 +66,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212215219.GA114276@quark>
 
-On Sat, 12 Dec 2026 22:00:48 +0530
-Ayush Kumar <ayushkumar2.0ds@gmail.com> wrote:
-
-> tmp006 and tmp007 index their sampling frequency tables with a rate
-> field read from the chip, without checking it against the table. A
-> chip left at a rate the table does not describe, for example by
-> firmware before the driver probed, makes a read of sampling_frequency
-> return memory past the end of the table. Each patch returns -EINVAL for
-> such a rate.
+On Sat, Dec 12, 2026 at 01:52:19PM -0800, Eric Biggers wrote:
+> On Sat, Dec 12, 2026 at 11:20:48PM +0200, Jarkko Sakkinen wrote:
+> > For the sake of reduced attack surface, make CONFIG_ASYMMETRIC_KEY depend
+> > on opt-in CONFIG_ASYMMETRIC_KEY_PKEY, which exposes the public key
+> > operations for the asymmetric keys.
+> > 
+> > Updates on affected subsystems:
+> > 
+> > 1. Turris Omnia and MOX drivers depend now on CONFIG_KEY_PKEY, which
+> >    exposes only the public key operations.
+> > 2. PKCS#8 private key parser depends on CONFIG_ASYMMETRIC_KEY_PKEY, which
+> >    selects CONFIG_KEY_PKEY.
 > 
-> Found by a test harness that runs each driver's unmodified source
-> against simulated chips with random register contents, with UBSAN
-> enabled. Tested on Linux 6.8 with each driver bound to a simulated
-> chip, with and without its fix: without it UBSAN reports the index out
-> of range, with it the file fails with -EINVAL and UBSAN is quiet. Not
-> tested on hardware.
+> Thanks.  The commit message still doesn't quite match the patch:
 > 
-> The patches, and the harness that found the bugs, were written with
-> the help of an AI coding assistant (Claude).
-
-These sit in the fuzzy ground between hardening against the unexpected
-and actual bugs.  The first one does seem to be a bug we might see and
-I can't be bothered to split these up, so applied to the fixes-togreg
-branch of iio.git and marked for stable.
-
-I'm running through these quicker than normal because I'll be rebasing
-in a few weeks time anyway and will be travelling with an unknown amount
-of time to look at IIO stuff for next few weeks - so trying to clear the
-decks as much as possible!
-
-Thanks,
-
-Jonathan
-
-
+> - The option is CONFIG_ASYMMETRIC_KEY_TYPE, not CONFIG_ASYMMETRIC_KEY.
 > 
-> Changes in v2:
-> - Moved the notes on how the bugs were found and tested out of the
->   commit messages, into this letter (Andy, Jonathan).
+> - The dependency is the other way around: CONFIG_ASYMMETRIC_KEY_PKEY
+>   depends on CONFIG_ASYMMETRIC_KEY_TYPE.
 > 
-> v1: https://lore.kernel.org/all/20261211202328.70660-1-ayushkumar2.0ds@gmail.com/
+> - CONFIG_KEY_PKEY doesn't exist; the new option is CONFIG_KEYCTL_PKEY.
 > 
-> Ayush Kumar (2):
->   iio: temperature: tmp006: fix out-of-bounds read of sampling_frequency
->   iio: temperature: tmp007: fix out-of-bounds read of sampling_frequency
+> - The Turris drivers don't depend on CONFIG_KEYCTL_PKEY.  Rather,
+>   TURRIS_SIGNING_KEY selects it and no longer depends on
+>   CONFIG_ASYMMETRIC_KEY_TYPE.
 > 
->  drivers/iio/temperature/tmp006.c | 2 ++
->  drivers/iio/temperature/tmp007.c | 2 ++
->  2 files changed, 4 insertions(+)
-> 
+> It would also be worthwhile to state explicitly that this is useful
+> because many kernels need in-kernel signature verification functionality
+> but do not need the unprivileged KEYCTL_PKEY_* UAPIs.
 
+s/many/most/ ?
+
+Br, Jarkko
