@@ -1,57 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797049162;
-	b=diQt14jHs3uzUjUWSJqfWRmYLauFgDbp7WHBtpSVr1j757bBSl3XLRjmVdnPohedUV6q
-	 v1Gho5RYccR/GxxqZQHZ2c+u0ULy0kRGlrVvOYjpKU0mbPNfJFq08GsnchsdDPd7Y86H7
-	 5oWy5QyPQmeYJzcgU4yXz8fSS2aBT3Efe5XcwMg0eDh8509gCOYYqatoPqyLqAm3y17Zs
-	 2nyluH27Lj6fjhCoDMvve1Nsqit6qVILbCjhH/ErhIsU7x88bbi3XXRvipKr5K3rBLW6T
-	 GEmo4m+cUoWLHg2Ax30LtnnMLkmVmLTY10I/8jpHNzPsR2zDkO4/EtcbTKl9BYkvH/Q==
+	t=1797049173;
+	b=Jxe/V/wKGIxfEzX7qWS+Plvw/LLOvc6wF+748hHxWs8HBvcbeoPR4w3QcuzJJ4HtJ5Tt
+	 odmyrt0k6DeQP34B38JaDu+FCQHzuWeJbmsAxGTbob0BfugaMomQ88Vm5eNWzyZy9raqX
+	 GT7HVR7msCAAgAKqVY9llbzncNzD4Aq71pUCZR7jWD7NaiqrVW3BJ+so6Apj1wUe7f2Du
+	 yEYYIzkLfYQzengCMlcsTFe+SSTQFzIT51g02QeMHtLEMOTFbvoujey3gdP0gYzj4CjOd
+	 T0w1xAKPhTBoVKvc2RMhrmMzm14GjEvSQ++I+IDFOAI7lT+TKSXEXo8+yFiFEcGOT3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797049162;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=whKvd7oOqqWRp/vdw2W8DeIdSpv6rAVJK3uloaG7h0w=;
-	b=U/+xy82z6K9niNnKxB8a+mznuTFx3Hh1jGg2i2xfehaC2nuL2oG5dmkpkASDDz4nZkgJ
-	 bvnYMyrAv3p4iG+AMkM0MKY5T/WhzC0ju3U+jc/NCi1UgWCimO4Hzj4hdi6sEPWtrPYv7
-	 Fbc5xNd6yEtWDObvtKGqh0V1gpxrc1OQhpd/X7gUmlirQyfdL0q8kKFiWbqNoT16jLpjQ
-	 EbiKJ+Pqo356BkQPyMko8Ndr14Ll7Hsptho09t9gE9ZbVA1/tTIoIFCCPmMVrkDrl8e2V
-	 UMhm/kOLZOLPlroAoNb3+bgz90q472qOroUVSIbr/lfCu4D0xcY+YHMo5FkvOm1UyjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797049173;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=Uw5aJuo5YQrgciEn3tzO/qjCnVJ/aZrKh1FYJ2Mvsac=;
+	b=Sp5LyZacy2dQCrELdGJiDtw+h9GXy4voTGI2OHopge1wGuEYvlknupOe3Y8shFKyvfBa
+	 YvFZI2qBMZ646SgNWL3ph14YfIpbNaJTP1Z36qkjPZOm/Npk6/UZqBwOinMLtOtrkvTOS
+	 wLZ89VNrX0iPZ+J9bS6RbKVak3/WlJDj7ZNQqjD4K5jTlgKQAk4Fo66Zx9f1gqvy/ooXk
+	 raLAT5L4EacGkyAF5SxtZXj8Fs1qShPLaAOIrHgKfGWTbdImnmTPIWrbKqklLOhNquJTF
+	 TPnRsZ5cFvlgEzUU+mmq7JZu/FSw1fdpjo5qpMdwD+ccYCtDJC+2arVJ7XT3Qu4wGcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="hEhxtkz/";
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=xQEhn2TS;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=dDK5LhxZ;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00376606A31A;
-	Sat, 12 Dec 2026 04:19:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00376606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 576CD606A31D;
+	Sat, 12 Dec 2026 04:19:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 576CD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=hEhxtkz/
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a9ddd9a;
-	Sat, 12 Dec 2026 12:19:17 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: linux-hwmon@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-aspeed@lists.ozlabs.org
-Cc: linux@roeck-us.net,
-	joel@jms.id.au,
-	andrew@codeconstruct.com.au,
-	ryan_chen@aspeedtech.com,
-	billy_tsai@aspeedtech.com,
-	c_mykolak@mellanox.com,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] hwmon: (aspeed-pwm-tacho) init cooling device before publishing
-Date: Sat, 12 Dec 2026 12:19:15 +0800
-Message-ID: <20261212041915.2913945-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=xQEhn2TS;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=dDK5LhxZ
+Date: Sat, 12 Dec 2026 04:19:29 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797049170;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Uw5aJuo5YQrgciEn3tzO/qjCnVJ/aZrKh1FYJ2Mvsac=;
+	b=xQEhn2TSMn8T1Hu2eOjjZV1CNrWAHdpzJ4XD+jtjBSFgEgqdZFww3Vu7z4kW/hQs+gRbal
+	ksXhblB8a98hxhfkxKoMLKNBz6Ob5kGASF2SVyfC6wMwZwFfezdByV890L3gbd5yrQEn04
+	5d9ByaIAYnbjVBCcG+FFuYid61GqQr6umz80zsOu+yELioW6YgbxADYmSlRydHN8679gKg
+	pUbnRiHvqD8KJjCjMgJ7Efwtv61P5LPfKZCDmTvOh7d6rb4SEYp4tLdxL6lYmcSLhUKCJ1
+	Wc9Yh5J7oYYrnd6VlOKkKJkRMalNnYqK3cR3jOiCM2kF+XCRdvDFjcfgxP16BQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797049170;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Uw5aJuo5YQrgciEn3tzO/qjCnVJ/aZrKh1FYJ2Mvsac=;
+	b=dDK5LhxZ9sChiMmxj92HIIfYbuOr/88z9K5NZR+ZRiQl46ham2Kc+rHsBp6S5yufs9bI1n
+	2uGF6FWRUg8SjKCQ==
+From: "tip-bot2 for Tony Luck" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: x86/cache] x86/cpuid: Define Intel RDT enumeration leaves
+Cc: Tony Luck <tony.luck@intel.com>, "Borislav Petkov (AMD)" <bp@alien8.de>,
+ x86@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <axw_cRam-BZt4V--@agluck-desk3>
+References: <axw_cRam-BZt4V--@agluck-desk3>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,89 +77,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2687a064b03a1kunm154ff7d010234a
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSBlOVhgaT0pCGBlCSU8fTlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=hEhxtkz/vbbQmJn1E8tAp5pmUMiwGE+QU2tkyg4DtH5wIvdnyQ5ld+tG544z41FBWe5wsBWhezWR1bxYKxGkL127IZsjJvC6nqc5lHFTupXuK66q2KBMXYPfuVbQy7Wjk6ZoFXhauxlmUM3r7l8YHIBS71Bdrb9ATRMNhydiR1E=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=whKvd7oOqqWRp/vdw2W8DeIdSpv6rAVJK3uloaG7h0w=;
-	h=date:mime-version:subject:message-id:from;
+Message-ID: <179704916941.3375513.15749383178821949721.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-aspeed_create_pwm_cooling() publishes the cooling device to the thermal
-core with devm_thermal_of_child_cooling_device_register() before assigning
-cdev->priv and cdev->pwm_port.  The registration reaches
-thermal_cooling_device_add() and completes device_add(), so
-/sys/class/thermal/cooling_deviceN/cur_state becomes writable while
-cdev->priv is still NULL: cdev is a zeroed devm allocation
-(devm_kzalloc_obj) and no other assignment writes cdev->priv.  A write
-to cur_state in that window reaches aspeed_pwm_cz_set_cur_state(), which
-dereferences cdev->priv to store the fan control value and crashes:
+The following commit has been merged into the x86/cache branch of tip:
 
-  BUG: KASAN: null-ptr-deref in aspeed_pwm_cz_set_cur_state+0x8b/0xd0
-  Write of size 1 at addr 000000000000004e by task sh/81
+Commit-ID:     4eda883fd24d2c663211d61c23f9daa8fc8ef98f
+Gitweb:        https://git.kernel.org/tip/4eda883fd24d2c663211d61c23f9daa8fc8=
+ef98f
+Author:        Tony Luck <tony.luck@intel.com>
+AuthorDate:    Fri, 11 Dec 2026 10:22:41 -08:00
+Committer:     Borislav Petkov (AMD) <bp@alien8.de>
+CommitterDate: Fri, 11 Dec 2026 19:54:04 -08:00
 
-  Call Trace:
-   aspeed_pwm_cz_set_cur_state+0x8b/0xd0 [aspeed_pwm_tacho]
-   cur_state_store+0xe1/0x140
-   kernfs_fop_write_iter+0x1f3/0x2b0
-   vfs_write+0x5fd/0x7d0
-   ksys_write+0xc9/0x160
+x86/cpuid: Define Intel RDT enumeration leaves
 
-The 0x4e offset matches offsetof(struct aspeed_pwm_tacho_data,
-pwm_port_fan_ctrl), i.e. NULL + offset of the array indexed through the
-uninitialized priv pointer.
+Intel RDT monitoring and allocation use separate symmetric and asymmetric
+CPUID leaves. The symmetric leaf numbers are also hard-coded in resctrl.
 
-Move the two assignments ahead of the registration call.  They depend
-only on the function arguments, not on the registration result, and no
-failure path between them needs to undo them, so this only removes the
-window without changing any other behavior.
+Define constants for all four leaves and use the symmetric monitoring and
+allocation constants instead of numeric leaf values.
 
-Fixes: f198907d2ff6 ("hwmon: (aspeed-pwm-tacho) cooling device support.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+  [ bp: Drop unused defines for now. ]
+
+Signed-off-by: Tony Luck <tony.luck@intel.com>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Link: https://patch.msgid.link/axw_cRam-BZt4V--@agluck-desk3
 ---
-Tested on Linux 7.4-rc6 (292ac9b693fa, KASAN): with the unmodified
-driver, a write to cur_state during the probe window crashed in 3/3
-runs with the null-ptr-deref above; with this patch applied, the same
-trigger succeeded in 2/2 runs and no splat appeared.  The window is a
-few instructions of driver code on real hardware, so in the reproducer
-it was widened to 1000 ms with a kretprobe module on
-devm_thermal_of_child_cooling_device_register() and the device was
-injected through a device tree stub; the target driver itself was
-never modified.  The patch also applies cleanly to torvalds/master
-b83b037f934e and to the mirror master e844957d (no runtime test
-there).  A reproducer is available on request.
+ arch/x86/include/asm/cpuid/types.h    | 2 ++
+ arch/x86/kernel/cpu/resctrl/core.c    | 4 ++--
+ arch/x86/kernel/cpu/resctrl/monitor.c | 2 +-
+ 3 files changed, 5 insertions(+), 3 deletions(-)
 
- drivers/hwmon/aspeed-pwm-tacho.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/hwmon/aspeed-pwm-tacho.c b/drivers/hwmon/aspeed-pwm-tacho.c
-index 9e64b3d5a787..4b3ccab0cd87 100644
---- a/drivers/hwmon/aspeed-pwm-tacho.c
-+++ b/drivers/hwmon/aspeed-pwm-tacho.c
-@@ -841,15 +841,15 @@ static int aspeed_create_pwm_cooling(struct device *dev,
- 	}
- 	snprintf(cdev->name, MAX_CDEV_NAME_LEN, "%pOFn%d", child, pwm_port);
- 
-+	cdev->priv = priv;
-+	cdev->pwm_port = pwm_port;
-+
- 	cdev->tcdev = devm_thermal_of_child_cooling_device_register(dev, child,
- 								    cdev->name, cdev,
- 								    &aspeed_pwm_cool_ops);
- 	if (IS_ERR(cdev->tcdev))
- 		return PTR_ERR(cdev->tcdev);
- 
--	cdev->priv = priv;
--	cdev->pwm_port = pwm_port;
--
- 	priv->cdev[pwm_port] = cdev;
- 
- 	return 0;
--- 
-2.43.0
-
+diff --git a/arch/x86/include/asm/cpuid/types.h b/arch/x86/include/asm/cpuid/=
+types.h
+index 3d0e611..32c65e5 100644
+--- a/arch/x86/include/asm/cpuid/types.h
++++ b/arch/x86/include/asm/cpuid/types.h
+@@ -28,6 +28,8 @@ enum cpuid_regs_idx {
+ #define CPUID_LEAF_MWAIT	0x05
+ #define CPUID_LEAF_DCA		0x09
+ #define CPUID_LEAF_XSTATE	0x0d
++#define CPUID_LEAF_RDT_M	0x0f
++#define CPUID_LEAF_RDT_A	0x10
+ #define CPUID_LEAF_TSC		0x15
+ #define CPUID_LEAF_FREQ		0x16
+ #define CPUID_LEAF_TILE		0x1d
+diff --git a/arch/x86/kernel/cpu/resctrl/core.c b/arch/x86/kernel/cpu/resctrl=
+/core.c
+index bd6c870..21b200c 100644
+--- a/arch/x86/kernel/cpu/resctrl/core.c
++++ b/arch/x86/kernel/cpu/resctrl/core.c
+@@ -188,7 +188,7 @@ static __init bool __get_mem_config_intel(struct rdt_reso=
+urce *r)
+ 	union cpuid_0x10_x_edx edx;
+ 	u32 ebx, ecx, max_delay;
+=20
+-	cpuid_count(0x00000010, 3, &eax.full, &ebx, &ecx, &edx.full);
++	cpuid_count(CPUID_LEAF_RDT_A, 3, &eax.full, &ebx, &ecx, &edx.full);
+ 	hw_res->num_closid =3D edx.split.cos_max + 1;
+ 	max_delay =3D eax.split.max_delay + 1;
+=20
+@@ -256,7 +256,7 @@ static void rdt_get_cache_alloc_cfg(int idx, struct rdt_r=
+esource *r)
+ 	union cpuid_0x10_x_edx edx;
+ 	u32 ebx, default_ctrl;
+=20
+-	cpuid_count(0x00000010, idx, &eax.full, &ebx, &ecx.full, &edx.full);
++	cpuid_count(CPUID_LEAF_RDT_A, idx, &eax.full, &ebx, &ecx.full, &edx.full);
+ 	hw_res->num_closid =3D edx.split.cos_max + 1;
+ 	r->cache.cbm_len =3D eax.split.cbm_len + 1;
+ 	default_ctrl =3D BIT_MASK(eax.split.cbm_len + 1) - 1;
+diff --git a/arch/x86/kernel/cpu/resctrl/monitor.c b/arch/x86/kernel/cpu/resc=
+trl/monitor.c
+index b2f46aa..1f8dbb7 100644
+--- a/arch/x86/kernel/cpu/resctrl/monitor.c
++++ b/arch/x86/kernel/cpu/resctrl/monitor.c
+@@ -446,7 +446,7 @@ int __init rdt_get_l3_mon_config(struct rdt_resource *r)
+ 	u32 num_rmid;
+=20
+ 	/* Resource monitoring leaf is 0xf. L3 monitoring details in subleaf 1 */
+-	cpuid_count(0xf, 1, &eax, &ebx, &ecx, &edx);
++	cpuid_count(CPUID_LEAF_RDT_M, 1, &eax, &ebx, &ecx, &edx);
+ 	mbm_offset =3D eax & GENMASK(7, 0);
+ 	rdt_l3_mon_scale =3D ebx;
+ 	num_rmid =3D ecx + 1;
