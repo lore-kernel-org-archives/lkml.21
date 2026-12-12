@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797121372;
-	b=MCvKG9tGrNVmbiWcRP+/d6XAER+YhDMPyhRgau5TbPRSQAGeUp/q0MQxsqUl8HI/D//R
-	 +WkRJ0wVhGclapz+D6YVj7yPI89X5oecqS4ks5jMBusna7UqgqCO+g3q84IFsjDAr8KtU
-	 Wa1jfeOIZco0o57toHC6LZ9VfyWX4J4DCd1iX8d0WWELnCDzZ5ruPh3y8FlnTvrX2x4nL
-	 iIANkfn/9Tx8npZubAbNQhJynDoLwMgK9juRmYX4I8yygSvLLDLHe313YIHKOelxvopTd
-	 JXxKHU2qfcwg6VP0PV/7bxzrXuqTCO7VuJJRm84cTk7RZBmg8XbxEgnJnpnE46F6plg==
+	t=1797121369;
+	b=DcLT7C7JOzupUrsUXCNDR/5oM26NIJjHNTdmIu/Vufj7j0yjYhjTWWTkCu6gCCn6i7n5
+	 KeDCOmxWKwiShdLtbseddvG/3y8+f15K1lxnen7X/tUF+vTwHEgJ4GB584Z9vwB874Tbj
+	 rv5hkqYlW9QQIFxm7alv0KbUl4nijx6QjGrrwMhg4iFUoYnBap9EGsFK/gXGtHu9yCPDb
+	 8WLHyweZaZVlABZnTDZOQlvkT6JYyKqg9WW2HK9porunsivISI4IBDp/xEHe1KROzfzND
+	 xNwbC5DIesYRG5N4hSX63KoQnAC21EcDYGffrIF9DDVtnT26AJv+C95z4kBbcRPDjBw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797121372;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797121369;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
 	 X-ZohoMailClient;
-	bh=gLlLKY0lctnNPe8JnN2ZcNv15lipRSJETZh6cjAeQoI=;
-	b=GtfBidzLVpirjMa7XuqfltwOzd1MVs4vXYIyVKTKtiI8UoYGUncZkMltHf/HJRV9FjEt
-	 yE+iI/7ZEEfweZ9T34acf4ZT3J666Guey982FWUwGegMOfYM/unroynY89qlnY27cMh9b
-	 /59rucWogQL+4q76QKtVNKr3BLJE4QOqCD6eQpbw3J3U0PHetXZRfkE7CJDd0zFhJiAci
-	 Zp8ZVOUwN2Ab+dm5FlS0KZyOfi98NVqSnKbElRcbeU/IgVo9Tb+fU+aYFJ/oFYN4VWc1y
-	 dqrvveeb/RY9M++gwn/Nog4nf4NoRGkprSmmrzzx7SZxMTYkbXQlt5CoJIX6ZaZlICA==
+	bh=pLJaGaDDIGijzW/rQ9VDHYaUD5oJ/QMQSjlKlJZGAoQ=;
+	b=Njsx2izxZ0WxU3gyyk6Kba/NQpedwRd8L6wyh4G2sFr3utJyi7ItjXqRFSNHNIkiHhez
+	 9wKFKPMJlWubNviODQhCYdvuANmx2rUwFujIIgK+HbCWYM7bX/Zgx06ggynuJ4XT9oD0G
+	 ePJAqEjHBu+AtgU58jZotCwGBUl1NzWhq2FSCBgXsER3DVNb9hdJMEjPWn5eAQ/Vdf60m
+	 NILvIK41y96pZfhdIbfjctpyxq7OnH5MG5U509AQ4PWgFGLBE/WXc9SRBM9vKeWhB2sGR
+	 dyQeDQtJis8xccYlD0RwRBAc98cxWj3gkjTjffLBeQ1gWyzPDbeqr7q4pc8jERP5P6w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=AjqyhNYI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=deBSsxF+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B326606A31D;
-	Sun, 13 Dec 2026 00:22:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B326606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A626F606A31A;
+	Sun, 13 Dec 2026 00:22:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A626F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=AjqyhNYI
-ARC-Seal: i=1; a=rsa-sha256; t=1797121311; cv=none; 
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=deBSsxF+
+ARC-Seal: i=1; a=rsa-sha256; t=1797121312; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=g9vnI3O0AbGC8qdUKC+ExrVJeQ1NPb32fXk61wRv4wZyofPZCRL0Xr0xjgeZtLepuHTaWl53CuoY8WK5hyclZVfrtvg63ZZB45Jjcv8bFb4zV/18rWoE3SEApmA9hB3emjBWZkglpMNiI+KGRVbRYIsKwe+3l8tf48eYw1+sbaY=
+	b=RBwMtkjfGIyiNQmLHDGyPzNAG3U6qfbN3d8l2ZDQhdsHjDEHcxq8QUcSs4vHrft2gYVA0oOtO7dfVQsTYZxyCVehCcTlrAmzZCbWrlhdGJQojpKTjI98xOB8+1IiMjnRThs5/oO1a2DmWO++0lfUqGiU1kJK6r4wchZQ6956nXc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797121311; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=gLlLKY0lctnNPe8JnN2ZcNv15lipRSJETZh6cjAeQoI=; 
-	b=iWpZzld7YbBwfOf97S2LYATKGR+txR3qCRCVFQxL3mnXGi/lyzpd33y+HowbDkyiDbzRU49tLmZmABbjiIuKMopHNvk0P7T1iO6BUywV7vLE1EA2RYQmfOZMpGDnb0VSC8HOSks7inOfvy2nYAVknDvf1fCcQO5OoQYlM3/03Zc=
+	t=1797121312; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=pLJaGaDDIGijzW/rQ9VDHYaUD5oJ/QMQSjlKlJZGAoQ=; 
+	b=V0eQmKSjz+5MT5UwneHOqdGwTpyezFoXjWpFPg6/4gcdDg8xerkfWbUKv8Ws+qEmME4QJ/S2vBRTwQSEYYMBsqsTMXyOzYOA0j6sWMqf/j8scKjl9AgDViFffICNbBi2JyqwYyH1i7Ri5Z98ba5fLAyv3wTGHTFYURRlp9uWiiU=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=collabora.com;
 	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
 	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=AjqyhNYILQNi2jh9j61ZPgqpfOt6fntgGQtIcBlapxnlJu3wcRo4gxxstfTjiVIw9buytGc15Azb5yJ6I8jwwMTfcFXzbr24EOLl70F9ICNxvlN1TOs/qiT4HKwdxu5g6xF6vUBJdpjIxSffjHcwsqKc9SYktltM5aiuIiKNeWw=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=gLlLKY0lctnNPe8JnN2ZcNv15lipRSJETZh6cjAeQoI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797121309269457.8409863969191;
-	Sat, 12 Dec 2026 16:21:49 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=deBSsxF+3NFTI4vCLhc6o5WkV6ArPrVLnNBvMC32PhSw3Z1GaTrQv2s3VN1pecwvMje2mCPFTjww/1Q7lUpOf85ZFWom4eXQKqEnrczL/lhjmUCnQX9KwkhVS3OHXVBogmYvKT1x4KYnvJ0jsa+gRvsh3/DHc60bSETGWaj9TWs=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=pLJaGaDDIGijzW/rQ9VDHYaUD5oJ/QMQSjlKlJZGAoQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797121308676517.845103412875;
+	Sat, 12 Dec 2026 16:21:48 -0800 (PST)
 Received: by venus (Postfix, from userid 1000)
-	id 08C5DDBA308; Sat, 12 Dec 2026 19:17:45 +0100 (CET)
-Date: Sat, 12 Dec 2026 19:17:45 +0100
+	id 356B1DBA307; Sat, 12 Dec 2026 19:14:50 +0100 (CET)
+Date: Sat, 12 Dec 2026 19:14:50 +0100
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Cc: Sandy Huang <hjc@rock-chips.com>, 
@@ -67,13 +67,13 @@ Cc: Sandy Huang <hjc@rock-chips.com>,
 	Alexey Charkov <alchark@flipper.net>, dri-devel@lists.freedesktop.org, 
 	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
 	kernel@collabora.com, linux-arm-kernel@lists.infradead.org, 
-	Sashiko <sashiko-bot@kernel.org>, Igor Paunovic <royalnet026@gmail.com>
-Subject: Re: [PATCH v12 06/23] drm/bridge: synopsys: dw-dp: Fix AUX transfer
- timeout race condition
-Message-ID: <ax2PbRnvYodoIVPL@saturn>
+	Igor Paunovic <royalnet026@gmail.com>
+Subject: Re: [PATCH v12 14/23] drm/bridge: synopsys: dw-dp: Add Runtime PM
+ support
+Message-ID: <ax2LoOcb78ToHyfo@saturn>
 References: <20261114-synopsys-dw-dp-improvements-v12-0-d42d3dc5bdd4@collabora.com>
- <20261114-synopsys-dw-dp-improvements-v12-6-d42d3dc5bdd4@collabora.com>
- <20261122150948.GA2881876@killaraus.ideasonboard.com>
+ <20261114-synopsys-dw-dp-improvements-v12-14-d42d3dc5bdd4@collabora.com>
+ <20261122152148.GC2881876@killaraus.ideasonboard.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,122 +84,178 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ubtekdfs443ub2au"
+	protocol="application/pgp-signature"; boundary="r7dyhwjghclvhdfo"
 Content-Disposition: inline
-In-Reply-To: <20261122150948.GA2881876@killaraus.ideasonboard.com>
+In-Reply-To: <20261122152148.GC2881876@killaraus.ideasonboard.com>
 X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/295.760.39
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.98.2
 X-ZohoMailClient: External
 
 
---ubtekdfs443ub2au
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+--r7dyhwjghclvhdfo
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v12 06/23] drm/bridge: synopsys: dw-dp: Fix AUX transfer
- timeout race condition
+Subject: Re: [PATCH v12 14/23] drm/bridge: synopsys: dw-dp: Add Runtime PM
+ support
 MIME-Version: 1.0
 
 Hi,
 
-On Sun, Nov 22, 2026 at 05:09:48PM +0200, Laurent Pinchart wrote:
-> On Sat, Nov 14, 2026 at 06:00:39AM +0100, Sebastian Reichel wrote:
-> > The DP AUX transfer method uses a completion triggered by an interrupt,
-> > which can timeout. If the function runs into the timeout and the
-> > interrupt fires afterwards, the following DP aux transfer completion
-> > would trigger immediately without waiting for the interrupt. This in
-> > turn means the next one would also be broken and so on.
+On Sun, Nov 22, 2026 at 05:21:48PM +0200, Laurent Pinchart wrote:
+> Hi Sebastian,
+>=20
+> Thank you for the patch.
+>=20
+> On Sat, Nov 14, 2026 at 06:00:47AM +0100, Sebastian Reichel wrote:
+> > Add runtime PM stubs to the Synopsys DesignWare DisplayPort bridge
+> > driver. Support is not enabled automatically and must be hooked up
+> > in the platform specific glue code.
 > >=20
-> > Fix this potential issue by re-initializing the completion directly
-> > before sending the AUX command.
+> > The early bits of the dw_dp_probe function are split into a new
+> > function called dw_dp_alloc, so that the platform driver can assign
+> > it before running dw_dp_probe. This is necessary because the runtime
+> > PM resume/suspend events land at the platform driver and must be
+> > forwarded to the helper once runtime PM is enabled in the middle
+> > of the probe function.
 > >=20
-> > As this is racy (the interrupt might arrive between the completion
-> > re-init and the new command being programmed), also reset the AUX
-> > controller on timeouts and synchronize pending interrupts to guarantee
-> > that there are no pending AUX transfers when the dw_dp_aux_transfer()
-> > returns.
-> >=20
-> > Due to lack of a sink, which generates AUX timeouts, this change is
-> > effectively untested.
-> >=20
-> > Reported-by: Sashiko <sashiko-bot@kernel.org>
-> > Fixes: 86eecc3a9c2e ("drm/bridge: synopsys: Add DW DPTX Controller supp=
-ort library")
 > > Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
 > > Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 > > ---
-> >  drivers/gpu/drm/bridge/synopsys/dw-dp.c | 8 ++++++++
-> >  1 file changed, 8 insertions(+)
+> >  drivers/gpu/drm/bridge/synopsys/dw-dp.c   | 207 ++++++++++++++++++++++=
++++-----
+> >  drivers/gpu/drm/rockchip/dw_dp-rockchip.c |   8 +-
+> >  include/drm/bridge/dw_dp.h                |   7 +-
+> >  3 files changed, 187 insertions(+), 35 deletions(-)
 > >=20
 > > diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/=
 bridge/synopsys/dw-dp.c
-> > index 7351b70bdac9..df0b98cbbaab 100644
+> > index b4eed4d0a520..4d61ca8f0174 100644
 > > --- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
 > > +++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-> > @@ -1465,6 +1465,8 @@ static ssize_t dw_dp_aux_transfer(struct drm_dp_a=
-ux *aux,
+> > @@ -329,6 +329,9 @@ struct dw_dp {
+> >  	struct dw_dp_plat_data plat_data;
+> >  	struct drm_bridge *next_bridge;
+> >  	u8 pixel_mode;
+> > +	bool usbc_mode;
+> > +	bool usbc_hpd;
+> > +	bool pm_active;
+> > =20
+> >  	DECLARE_BITMAP(sdp_reg_bank, SDP_REG_BANK_SIZE);
+> >  };
+> > @@ -1466,6 +1469,11 @@ static ssize_t dw_dp_aux_transfer(struct drm_dp_=
+aux *aux,
 > >  	if (WARN_ON(msg->size > 16))
 > >  		return -E2BIG;
 > > =20
-> > +	reinit_completion(&dp->complete);
+> > +	PM_RUNTIME_ACQUIRE_AUTOSUSPEND(dp->dev, pm);
+> > +	ret =3D PM_RUNTIME_ACQUIRE_ERR(&pm);
+> > +	if (ret)
+> > +		return ret;
 > > +
+> >  	reinit_completion(&dp->complete);
+> > =20
 > >  	switch (msg->request & ~DP_AUX_I2C_MOT) {
-> >  	case DP_AUX_NATIVE_WRITE:
-> >  	case DP_AUX_I2C_WRITE:
-> > @@ -1491,6 +1493,12 @@ static ssize_t dw_dp_aux_transfer(struct drm_dp_=
-aux *aux,
-> >  	status =3D wait_for_completion_timeout(&dp->complete, timeout);
-> >  	if (!status) {
-> >  		dev_err(dp->dev, "timeout waiting for AUX reply\n");
-> > +		regmap_update_bits(dp->regmap, DW_DP_SOFT_RESET_CTRL,
-> > +				   AUX_RESET, FIELD_PREP(AUX_RESET, 1));
+> > @@ -1681,6 +1689,13 @@ static void dw_dp_bridge_atomic_enable(struct dr=
+m_bridge *bridge,
+> >  	struct drm_connector_state *conn_state;
+> >  	int ret;
+> > =20
+> > +	ret =3D pm_runtime_get_active(dp->dev, RPM_TRANSPARENT);
 >=20
-> As this is just one bit, I'd find
->=20
-> 		regmap_update_bits(dp->regmap, DW_DP_SOFT_RESET_CTRL,
-> 				   AUX_RESET, AUX_RESET);
->=20
-> more readable. Same below with s/AUX_RESET);/);0/. Up to you.
->=20
-> > +		usleep_range(10, 20);
->=20
-> fsleep() uses udelay() for delays up to 10=B5s included. Is there a
-> particular reason to sleep ?
->=20
-> Please also document somewhere (the commit message is fine) where the
-> value of the delay comes from.
->=20
-> > +		regmap_update_bits(dp->regmap, DW_DP_SOFT_RESET_CTRL,
-> > +				   AUX_RESET, FIELD_PREP(AUX_RESET, 0));
-> > +		synchronize_irq(dp->irq);
-> >  		return -ETIMEDOUT;
-> >  	}
+> What's wrong with the usual pm_runtime_resume_and_get() (which
+> does not set RPM_TRANSPARENT)?
 
-Thanks, I will take these comments over in v13. FWIW the sleep time
-is taken over from the existing full-reset function.
+I wrote the bridge layer in a way that it works with or without
+runtime PM support. It is only enabled when the platform sets
+plat_data.autosuspend_delay. The RPM_TRANSPARENT means that the
+call succeeds when RPM is not enabled instead of failing with
+-EACCESS.
+
+Note that the helpers like PM_RUNTIME_ACQUIRE_AUTOSUSPEND do
+the same. So RPM_TRANSPARENT is used throughout the driver and
+not just here.
+
+> The pm_active logic seems overly complicated. Runtime PM is
+> reference-counted, if you need more than get/put, please explain
+> why.
+
+The complexity is due to atomic_enable being void and me not simply
+ignoring the failed state and running into SErrors as a follow-up.
+See also Dmitry Baryshkov's talk at LPC:
+
+https://www.youtube.com/watch?v=3D5Ell3CpdCr4
+
+> > +	if (ret) {
+> > +		dev_err(dp->dev, "runtime PM failure\n");
+> > +		return;
+> > +	}
+> > +	dp->pm_active =3D true;
+> > +
+
+[...]
+
+> > @@ -2208,39 +2283,67 @@ struct dw_dp *dw_dp_probe(struct platform_devic=
+e *pdev, const struct dw_dp_plat_
+> >  	dp->rstc =3D devm_reset_control_get(dev, NULL);
+> >  	if (IS_ERR(dp->rstc)) {
+> >  		dev_err_probe(dev, PTR_ERR(dp->rstc), "failed to get reset control\n=
+");
+> > -		return ERR_CAST(dp->rstc);
+> > +		return PTR_ERR(dp->rstc);
+> >  	}
+> > =20
+> >  	dp->irq =3D platform_get_irq(pdev, 0);
+> >  	if (dp->irq < 0)
+> > -		return ERR_PTR(dp->irq);
+> > +		return dp->irq;
+> > =20
+> >  	ret =3D devm_request_threaded_irq(dev, dp->irq, NULL, dw_dp_irq,
+> >  					IRQF_ONESHOT | IRQF_NO_AUTOEN, dev_name(dev), dp);
+> >  	if (ret)
+> > -		return ERR_PTR(ret);
+> > +		return ret;
+> > +
+> > +	/*
+> > +	 * Disable IRQ a second time; this ensures the interrupt is only
+> > +	 * enabled when the bridge is attached AND runtime PM is enabled.
+>=20
+> I's quite unusual to disable interrupts manually when runtime-suspending
+> a device. Please explain why this is needed.
+
+It ensures there are no issues with spurious interrupts. Running the
+interrupt handler while the device is runtime suspended is a safe
+way into an SError. FWIW I don't expect any spurious interrupts to
+arrive, but it's also not very expensive to handle it in an
+always-safe manner.
+
+> > +	 * Also register a devm action to restore the correct balance during
+> > +	 * device removal.
+> > +	 */
+> > +	disable_irq(dp->irq);
 
 Greetings,
 
 -- Sebastian
 
---ubtekdfs443ub2au
+--r7dyhwjghclvhdfo
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsdj8gACgkQ2O7X88g7
-+ppW5g/9Hdo3Wty2FsSxSDtn3TFaFbIqvPQ/b6ZOC6qd/Q162j33yiRj4LhMkejK
-6LTfqJwtkLIBqhYK7gTeEi0UQIXNwTObGC+ESUxU+7lpkkxsGH0Yfbv83HbS/FGD
-+oFrWJEtARD07ph+gHzb/iXlYZSRS0o9vzE5gaNeNUuvdbqA6ju+rczg7gIvkmy1
-QfM+64PuBkqVVHIlL+i/C+HsMQgDyZLGNRpVElqDuQkfGr+JkFsG5kDsCsLuWOG4
-MaE4wPy96JnQA80uocYfZZn8USsho9fhrB9e9l240YGbY8zrfVBqwVd749Cpr4DY
-5XE+BWcAKX2WweSiF6O4HPIbuW36iLs9fjGd50axZZLdHIfCW/5VemCgH2xk/hiT
-dljScegjNjKTBfRWvHCJokHZsADE4rZw231nhoGrum3zQQ3aOGL9B8WoKoqr4WEv
-WAyFw6jnccEU9sSr+lCxbjarq2tMpwaITTDKChRHuHKafGfWwqYGiij0WUxLdQJZ
-hv2/ZBQsLjEB5cRP+eY2pT3HRejCelMWyKBgOUVKE8tmaqsLHLnpxTjfnQhLKyoe
-RqK8iYEK6WSCHdwz7CrychcSfgtOhHHCBOvtbuvo8Qtdk3OIQMG+y9bj6Y2tOjj6
-8QSCLDlfbfxBUR1STfo6fWqIdiF32DUoI8/zVYxcqWVp9dSQfpA=
-=CKBc
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsdjxYACgkQ2O7X88g7
++pr44A//e3nJWz/E3m7VCWqqMVfrrcRp0DgR6mr6Mm6NQYWJHRWIztruJh97gL/Z
+VJETc6ldbA/38eAL9FsNsScMySHC6ADxXtTTneVq32h/1P62gjD9SFkDCAg9ocNm
+yrR0Vv+ENdHDbbUPVABxBrQdg88qvjhMS2QH4iRKfdyXWLS8OdkT6Z84SPYXjqH2
+wp+jLi493vwwncvFJ7uuCQhIwkLsAL0zDoTVCVIMGfXfx6nFS8hQ3rQj8de963e8
+e/6rvbIdoBebMweY2H1XZfTIXOTmGG1F4a+hmKzQTUzDEAIvmNmfeqLQmBfivrT3
+NF6o7j7jGLhukJ4Jl7HVLIsAnA4oIHKXodJCjMx92spWWeTBisy8eHw8an+eVhos
+NK2rNwcWRXolwR2+6DQv4AjrVvsk6z55OoY5bLA+iS7y8q84+1XYdpp69GytRUOm
+GDch+D8EXwwvyQtxv/Vp7qcxN8JNMJt73g73td71Ip4vsXCcANxmS3VBmUuEq+w2
+8Z8KfcVLaZHQXbYF9k+8BY+6vo+oK2M4/u9OurySScVY9HxyCYEMeZcwncWE90+T
+JmXCi39Sod62C/EuIgbpl7+qRYlECIBj6iNrgZBaQNNDOF1XUC1PzGgLrqmVtVv1
+gtNqzmOL8wCRBJiZFz7MLPYTE4ui+OdKsYHael9SnlIxihpz3gE=
+=wdUF
 -----END PGP SIGNATURE-----
 
---ubtekdfs443ub2au--
+--r7dyhwjghclvhdfo--
