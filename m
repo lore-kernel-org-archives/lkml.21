@@ -1,61 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797113782;
-	b=rt0LWYD7Kj6mf6fOr3iIj0p2LUfGkVGwfZ9bHi0wXq9uWvbcul9EnXuYv8zfKhA1PGOy
-	 rc8Af8jCtOthzJPIM3+hC0UggdaghetJICgbORMqmVIJFXtUcVyh33tb2ZSI5ILAwJue8
-	 I90k9Hroy+bgN7xRzR/lBqPFof39G03ZeyHfa1m3Qu2LAc/godQr4RKyd2BZyQuzI7+sn
-	 YsjJUdN/6kc8Pg1TdKx1Rv3fUij/17xkjVsQ+BlvuD4TnhLbBmVxkdFXZ2Klsa+W+mpQ1
-	 ECWkb5iRLzpQIBjmah6VQoG8bxPUgwXjYlUbAjiCwxf22Lhc3ZEYsUFfl4jYypHeh8Q==
+	t=1797113801;
+	b=Zr+5qkyMplNMuFhUvmCsGqRTswYOAg8P4rw9WfNgiW8sbzNALdJHa5CIhk7KYbtEzqvI
+	 XT+Ys0ZqmJHC8QRg0AUrrAaEgrrPKycX25o9UcHMmrbtdCrj364nonpQonQWoCXYn/FEm
+	 FDm0MwSzpYLq0w7ua6alzHo5Zv3I3Qhp/Wzw9NQwRUaKtsuEG0v69y1aHw7Tp5LHvRMYo
+	 vSSlxCoZVVjUPZF1mMJ47XB+Bqal3iC7Q+cT1yugc1egMrHu379wWWZcY6/Rg983+kD6r
+	 3lD3JC3DA3j+fAI7oegivcNrRJ3PUbw/LAAFZK68BE1wUc3L2Y/mYoy1KVuyu/MBCjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797113782;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=3ARgrBx8lu7Ivj7DGuZeK9Gr0PAa3muc/32RiN2kd70=;
-	b=yMWQKtb+hZ7cyWnUDWELgEKef+7O8a9MWwGxcHzstByy5nYaM5IWuGs68/mNW/LwIF4v
-	 bs5g97Xxd8kH2ONH3TRZaFJY8sIReupRC7ItAZmpJArRrt5Rw4zDAzABDxc9eqVecnmJZ
-	 urOfiqJQ4y9tNW21anF7pevrZC6Ib/C9hTIHgqyGebxS32mkGo1e12YjbcgdKLX8mpzlS
-	 h0hTYn4IzfsjWBHjVHUcgfMehOTxOL1Nj20+bboym5p9Y3zAkxvOYfP+Jhh9NNQm9lZJD
-	 tuqvED9S2auLaKUYARZITgNBpl/XUna8ny36j5ezkzIiB3Oou7v+XgchBpUeZT+CMoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797113801;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=yRoiVttAdAnZLXPwWqo0tM4KI8SELCPhEirZpn6RMjg=;
+	b=o8imb8XShkr8jV4++5SAajNdghpNq5iUsb6L1IhFNGvohB92J1divu7SuxkdPDQ6rrqT
+	 SzNnwQ0TLFvkbtt8kUZZo5g9wDS5RBhIvYl3oHilZuE0XuhIvyNwULtP3rxCvPXUIcVuP
+	 TII1PmdXXRqMc2DxAazn6179FnigHrOdxgYomNbQS/O5tzezvIJ4BnFs59meRSgxe97yF
+	 +6wpJ+pkEC5EcvyIgzFzuwSKP8WMWfELImiJKGhvPWRr1TrTB9NhzWl+sO1Ohl/Q5Qxfh
+	 GaM3GuyEM0SLU+/PUbGsW8WsCtUiLwWmkKUj1YmiQk/M5zfxnaWeyra6BI3AGLr0TBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ETPZd3fo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--nilayvaish.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oN9S5fXO;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26F87606A336;
-	Sat, 12 Dec 2026 22:16:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67EDF606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 22:16:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67EDF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--nilayvaish.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ETPZd3fo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D30F1F01564;
-	Sat, 12 Dec 2026 22:16:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797113782;
-	bh=3ARgrBx8lu7Ivj7DGuZeK9Gr0PAa3muc/32RiN2kd70=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ETPZd3foATQtr5fG/R7nmMNJ1gU/EfXgbT8lQM5AUGIUjeNmHmtRWG83NGu8dhrVm
-	 E6bajcMWqhvDWMRvAWZWu3/EibhUHWbTkq4krN36+81eV/2evVyPQdT3UxOisJ6sda
-	 CLlYtgnjjDozyPXqgIkYnteK3NAoCUvbvRTYn0hTEYW5rdt+xqbiy3/T3IV45Cwdnu
-	 8Lc0Kw4kaTdOKxIgoKVUri+2Auj8ZzWr02vCfgZ1bXLy6wWvGBjAWC/Y8mEI1ddT11
-	 FAjumrQ3qsRZ6t3ztu536gFA8yeohISDpQIdYhbq5uJi8aQxGOOujTgIbhShGQshNc
-	 Uj2qH4YX3tLjA==
-Subject: Re: [PATCH net 2/2] xen-netfront: keep the TX slot until its grant
- has been ended
-From: netdev-bot+sashiko@kernel.org
-To: oss.patchbox@gmail.com
-Cc: jgross@suse.com, sstabellini@kernel.org, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- oleksandr_tyshchenko@epam.com, jbeulich@suse.com,
- xen-devel@lists.xenproject.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Sat, 12 Dec 2026 22:16:20 +0000
-Message-ID: <179711378087.3136.8202390871054407602@kernel.org>
-In-Reply-To: <20261211213852.642577-6-oss.patchbox@gmail.com>
-References: <20261211213852.642577-6-oss.patchbox@gmail.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oN9S5fXO
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-30bcb065bfdso2820726eec.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 14:16:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797113800; x=1797718600; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yRoiVttAdAnZLXPwWqo0tM4KI8SELCPhEirZpn6RMjg=;
+        b=oN9S5fXOBDHYH6Xvrb0YNpQ9hXz2uZRFxxA+Ea+p7stVkrcwphhPJZtETDHnbtu4he
+         /B9syfG5hSw1qjIerBxwkwwiKi9ZqdPg6qge4erhrBIaygF9e9pqRr6BAjuGEZPvRvKf
+         R8vHlBgXIIiQwcvKnp4S+ynNfqcpl9W29CeRRbk/qhH90Xq+23YVvh3+Twl9q3Ddk0f+
+         i/S1yuBXe2o0gjPNIDKj/aqiaHsjE61+ruAHA6OPlkDH6MQjWBC3llyh5E5nO7rVRmpW
+         5HC/xmIlnCogS8QQXIzTYeKLvs2kNZqHCGXylrziwixtcV+OQNV3CixyP5RA+ppS/Ys5
+         QGhw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797113800; x=1797718600;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yRoiVttAdAnZLXPwWqo0tM4KI8SELCPhEirZpn6RMjg=;
+        b=MK2qiNe2o6YJDPww/iTSje2O93MTPKuVKN6iZ113nV5sL/P0PficikZN6uFgcH3N8R
+         im3lPzwktDJIJYg1xSfdWtuhpf4abIG4ZECtw9sIt7/EPYC4f8tyPDo6/q2VGDFlZEuS
+         0ZodCe67jtxidHLvAfT16EpfiW8Giw5RWquZhj+zdTgvJ3si8dftZVXz4iOIzNpmoyyo
+         C/fjVKgszMUzfHEYGfBq1K/XCJsNLFv5r+OuPV72MNr2Am2252UH/7Dfjg2HdJ5nyAfO
+         WIrki8nsP9ZWZ3qBCt1Y0M7hx+Q8jqagSxqNRZDGbGAhUyjBtMURarpZVKqASISxTTKZ
+         9rCA==
+X-Forwarded-Encrypted: i=1; AL+hErFFSWCYPQiT/TRl41w73IhQ0PQeLCEWRNpNM8ipRYSB4L7F0dzbq1PWeoyIWaoCxWMM16Mv+5YWgwrMKGA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE//aU/v3UE9mGQLOxXXapPWfIJwVPoRpl7OQlTIchoQTc442os
+	fJGmjTZ2ZaV7s8q67uunQCDwMX0W/IrousefuSpZ9UmL6P9b5gf/3nxhObDMpPPPU06g/9LX4vp
+	qcVRPP0/5k/J5yrPw4pOw7A==
+X-Received: from dybun13.prod.google.com ([2002:a05:7300:f3cd:b0:383:9b3f:7909])
+ (user=nilayvaish job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7301:4902:b0:383:71a:2b14 with SMTP id 5a478bee46e88-389f63943b6mr3109680eec.10.1797113800182;
+ Sat, 12 Dec 2026 14:16:40 -0800 (PST)
+Date: Sat, 12 Dec 2026 14:16:36 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,89 +75,71 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261212221636.2988785-1-nilayvaish@google.com>
+Subject: [PATCH] KVM: arm64: Avoid page_mte_tagged() on hugetlb pages in MTE_COPY_TAGS
+From: Nilay Vaish <nilayvaish@google.com>
+To: maz@kernel.org, oupton@kernel.org, catalin.marinas@arm.com
+Cc: fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, 
+	suzuki.poulose@arm.com, yuzenghui@huawei.com, will@kernel.org, 
+	mark.rutland@arm.com, yang@os.amperecomputing.com, david@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Nilay Vaish <nilayvaish@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+When KVM_ARM_MTE_COPY_TAGS reads tags from the guest,
+kvm_vm_ioctl_mte_copy_tags() first tests a hugetlb folio with
+folio_test_hugetlb_mte_tagged() and, if the folio is not tagged, falls
+through to page_mte_tagged(). That helper is not meant for hugetlb
+pages and warns on them when CONFIG_DEBUG_VM is enabled. The tags
+returned are still correct: the per-page flag is not set either, so
+zeros are copied out.
 
-Low priority / nit picks for your consideration:
+Decide on folio_test_hugetlb_mte_tagged() alone for hugetlb folios, and
+use page_mte_tagged() only for other pages.
 
-- [Low] In drivers/net/xen-netfront.c, the patch now leaves a TX slot
-  populated in xennet_tx_buf_gc() when gnttab_end_foreign_access_ref()…
+Tested with QEMU (virt,mte=on,virtualization=on) by reading the tags of
+a memslot backed by an untagged 2 MiB hugetlb page: before the change
+the warning fires; after it there is none. The tags read from tagged
+and untagged hugetlb and base pages are the same before and after.
 
---
+Fixes: 25c17c4b55de ("hugetlb: arm64: add mte support")
+Reported-by: Catalin Marinas <catalin.marinas@arm.com>
+Closes: https://lore.kernel.org/r/axw2cp8WM4Pohou_@arm.com
+Signed-off-by: Nilay Vaish <nilayvaish@google.com>
+---
 
-xen-netfront: keep the TX slot until its grant has been ended
+Notes:
+    This patch was written with the help of an AI coding assistant (Gemini).
 
-This patch reorders xennet_tx_buf_gc() so that a TX slot's tx_link and
-tx_skbs entries are cleared only after gnttab_end_foreign_access_ref()
-succeeds. If the grant is still in use, the slot stays populated, and
-xennet_release_tx_bufs() can deal with it later at disconnect.
+ arch/arm64/kvm/guest.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-> diff --git a/drivers/net/xen-netfront.c b/drivers/net/xen-netfront.c
-> index 18e71ffc41936..14fd228b442f7 100644
-> --- a/drivers/net/xen-netfront.c
-> +++ b/drivers/net/xen-netfront.c
-> @@ -429,15 +429,15 @@ static bool xennet_tx_buf_gc(struct netfront_queue *queue)
->  				goto err;
->  			}
->  
-> -			queue->tx_link[id] = TX_LINK_NONE;
-> -			skb = queue->tx_skbs[id];
-> -			queue->tx_skbs[id] = NULL;
->  			if (unlikely(!gnttab_end_foreign_access_ref(
->  				queue->grant_tx_ref[id]))) {
->  				dev_alert(dev,
->  					  "Grant still in use by backend domain\n");
->  				goto err;
->  			}
-> +			queue->tx_link[id] = TX_LINK_NONE;
-> +			skb = queue->tx_skbs[id];
-> +			queue->tx_skbs[id] = NULL;
+diff --git a/arch/arm64/kvm/guest.c b/arch/arm64/kvm/guest.c
+index ba4570c52a91..941d40bc20f6 100644
+--- a/arch/arm64/kvm/guest.c
++++ b/arch/arm64/kvm/guest.c
+@@ -1045,9 +1045,14 @@ int kvm_vm_ioctl_mte_copy_tags(struct kvm *kvm,
+ 		maddr = page_address(page);
+ 
+ 		if (!write) {
+-			if ((folio_test_hugetlb(folio) &&
+-			     folio_test_hugetlb_mte_tagged(folio)) ||
+-			     page_mte_tagged(page))
++			bool tagged;
++
++			if (folio_test_hugetlb(folio))
++				tagged = folio_test_hugetlb_mte_tagged(folio);
++			else
++				tagged = page_mte_tagged(page);
++
++			if (tagged)
+ 				num_tags = mte_copy_tags_to_user(tags, maddr,
+ 							MTE_GRANULES_PER_PAGE);
+ 			else
 
-[Severity: Low]
-Should the commit message say that this change depends on the previous
-patch, 7ef677bf6671 ("xen-netfront: don't free a TX skb whose grant is
-still in use")?
-
-With this reorder, a slot whose grant the backend still holds keeps
-tx_skbs[id] set and tx_link[id] == TX_PENDING. That slot then reaches
-xennet_release_tx_bufs() on disconnect.
-
-The commit message says the skb can be freed later "or leak it if the
-grant is still in use". Only the previous patch adds that behaviour,
-through gnttab_try_end_foreign_access().
-
-The two patches have different Fixes: tags (a884daa61a7d here, and
-cefe0078eea5 on the previous one). Their hunks don't overlap, so this
-patch applies cleanly on its own.
-
-If a stable tree picks up only this patch, the baseline
-xennet_release_tx_bufs() would run on that slot:
-
-drivers/net/xen-netfront.c:xennet_release_tx_bufs() {
-    ...
-		skb = queue->tx_skbs[i];
-		queue->tx_skbs[i] = NULL;
-		get_page(queue->grant_tx_page[i]);
-		gnttab_end_foreign_access(queue->grant_tx_ref[i],
-					  queue->grant_tx_page[i]);
-		...
-		dev_kfree_skb_irq(skb);
-    ...
-}
-
-Without this patch, such a slot was skipped and leaked. With only this
-patch, could the skb head (usually slab memory) be freed and reused
-while the backend still has the read-only grant mapped?
-
-Would a stable prerequisite note, or a mention of the previous patch in
-the commit message, help prevent a partial backport?
-
->  			gnttab_release_grant_reference(
->  				&queue->gref_tx_head, queue->grant_tx_ref[id]);
->  			queue->grant_tx_ref[id] = INVALID_GRANT_REF;
-
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211213852.642577-4-oss.patchbox%40gmail.com
+2.56.1.987.g2ec0ab4260-goog
+
