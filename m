@@ -1,100 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797066039;
-	b=KQ0au7Dpjx6qOz54f7yexspbuzLTOSiFoQhyMQuNsRukylfSt1mtqMFRJvP1jfy6ntVf
-	 +/TCjf5LRH0OytMzs9PPw7KkP256NzsUiox5CyZRP8guqpG10i6niDRZ04RUr2ymEjGTD
-	 Xu1jWrRW5iLgnVeWoEaG3bUT/fHDz18j3LV+6mPsXR81INkGq/dMYFUaA4TXiUmDiUq+S
-	 LSflrNgEWseUXrQfUb6nOz4y5FSaxcrYq0ZCbe5xlHUlERWqLi2IttmgqRmTfiaT4cR9c
-	 jPdowx4Jwem1xF9LT/M0E+JbWqS8VH997ZQ11tuiNbWmxokYiXsrkNfeqDwDo5rfvbw==
+	t=1797066108;
+	b=bp/SHMzkItRq+6UI/20UD9/4CBTyazbFVFsPxfISMU/pldBB/gKu4sgSZYUjVO7DoWdO
+	 GQjV+ssBuH+u4/+m45H57flcYR6OJQUU6Rb8J4+381L0YUQu6+e0FzeiiHXi3rwXNKGog
+	 hsy66Dzf+x5i/3bG9jRKMMluRofZOV9xyTZN+S/3wq+rhNaZ6uHlh2wBlQjFW8QuenuXO
+	 lYuHmgX1X1bYN5hWd4Rkss/q88Zkk68yWGHmJzeM8kNqojtyV3ZoKb6L7G1bj2TrWPu9G
+	 xE7Lm48lcFHRm8xjUqAa6Bv4zN2SNQhZTyue3yqKrFIEKnjyFNYsXlrRs3WeFdQ2aPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797066039;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+haTk1Y3lGGXvPv8BR5Nmy7pS7eoeZWmrXY7qYF20LQ=;
-	b=FJaupFgu7k+xuLfYu84zZjhvwirQkpMv6+//IoIcxKxZz/+4mgc/ziFyJ/KA9rwlB49O
-	 O34LKwCqqzFSbiuc1J23PaULA0X7eqG9+Wq6EkUqQb49cF+Mt7LqbkEoor75jpWfHJPMO
-	 1xGkX1oDfn/d9hcX2iJ6jNkIF4kZQQ0H1ae7bCDM9byVYfNpBpiu/nOB0JFNWHgVvie8f
-	 q+8gE1c429f3r/SlPqAcj6ZHrAh8V1OdcIF55TfJwA97HMLWA+SzU4TT+8WdUMh+IrF1r
-	 ki9cH5M2dQ9YrvAaINar0lguPR0oUZvObivQtV1CSYZ90FYAaVPo3kU/TbSjZT3PCzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797066108;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=T3zqB2+4tRCQiKCGQYqd8gvMX4AadH/5uaxIttCWuCg=;
+	b=q153R4b7pO2PLNtpFKSPovceUW77EPNptchUIXKQwvBnX2YolKZaSPiZtAXh6iRLVKqY
+	 GsWGWZ4afGSdNiX4+Gau8qu6M2mMW0IDJOBLN/dONjiEOAtRU5lpK0zBodDXy+yhQNmn6
+	 IxurvMp+kepHPTNsS72Pxj4buGi/Mpq8+ef1jrQkEdvzyDpfzCyt8MXmv8uDfdnG4syUj
+	 u5lwHe4Ir3Xb4+pTNMzB7LLZ7ZoAJ8ql06cTr57sXUtN145jxqmG+GxQBcLc/laWB3tJC
+	 Cq+dvhaid5RjG1hLm2batruWFD+Q4tI8N8e0wVIHXjD/+RhRshVQgK6eOu04L71qSgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JX0SQAVR;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="uVero/nO";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1621F606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:00:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1621F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 653CE606A31A;
+	Sat, 12 Dec 2026 09:01:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JX0SQAVR
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b49a6e8212so1094954a91.2
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 01:00:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797066038; x=1797670838; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+haTk1Y3lGGXvPv8BR5Nmy7pS7eoeZWmrXY7qYF20LQ=;
-        b=JX0SQAVRecVGrGAu1E9TqxH2X6cKLaZ3ZRuuPxA6pj25tw5IYGaGRWx4RK6d/+TAxr
-         BsW92cCIMxlbg+LJlJvVWu1/6ORPNLmLuzMk+jEf11U9rj0NFKUibnGRWl1vYO1a6RaN
-         7C6ejyyRp03wd3bUdsUiY2aacHcVgTNjXqWSRz1jCnC/RgiSySf6XFq4FHHxOFZBSBPg
-         AGRmPAQ+wHRuk2Z+4CN3hqQd0vd29BA/e65kySRwFIJC5TPgmkfP0H9jDpYMTgvygit4
-         xGW6D71x73OwY0c2UAS+YV5nMTK2tTPTrDvXyegWbf6l+4zjlE/kzmGOvCSZmMDsJREL
-         3kmA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797066038; x=1797670838;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+haTk1Y3lGGXvPv8BR5Nmy7pS7eoeZWmrXY7qYF20LQ=;
-        b=1m6zFgKDadLjXvMb3oz8hJmivmTUBSUSyxHf1BzuuxSk8D02zIHFbJT4d9XtxEMv5T
-         NJgYEJu/qwgoPCUT8XJGANJWd+6FlGZbdDasJ6wIFj/PiuefN6LdgbjNejvZkWLy1XC1
-         RMTXUfDvWr2PhbQbQy/lnkedffjqwc+A3VEkYdjhGvjInS7bSXr6S4rVPnBqa47h9pM8
-         tEtTiLEg7ZP79OtYkifLwTddCcPbRoXnz3/SMwXSWCVo4CQ7LoyA5+VeUuqfTcgRnrIH
-         ccg4w0LMJsI7zxJIhKuRcBhn5H2CRgWndk7XA2a+qNvZjM1wtLA7Epd3zNc//BH41SP7
-         +RkA==
-X-Forwarded-Encrypted: i=1; AL+hErFkQjZ5zjBYhzMNTxVJp6OYet1uVnSm6n6CGpvnmJHrxjYV0BZbl9LWrubrtqIEc4HXZ7o0DL8RQqUhk54=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEmGcJ8cGDfhHXmiR9rB03scQjDaEFhx4S4y427bmdnXohpB7Se
-	w+a2xvH+tyQJcMQ1fkgD9iPFzD4prrXgtXpy6MZaUhPDw8fvUf/nlTbL
-X-Gm-Gg: AZFdTZff459QCR9N+wuuRwFz+cPu3pGIDI8ZJtQ4+MR381LdkJgEgXrWHHnzfBMQqH1
-	PIw81QZ4DgQUIGmc2efEe7E8lVVgIhcfKLfFov6sS9btzPBtFUiW0hyJW7aY4R9qzRQjI1BSKz8
-	LgohBEUWZbOt6haxw3LVGOfjbMJxRIWd/bpxNGt0yRKjtQAsxiVMQYMj9b1BAQfFy/8iH6oXxHw
-	NGWUT76c0cZkReNqAw2Nb8AuchrwjIVLuwSEhVhXj/BFhPcZSDALES4ufj4OvBI69Pnkdkuwkl5
-	2v/oMQZdUH9SXYAwugmY+NGsmU25u9HJBdrE+jf+mUA2feGvmCvS6A3JhFwLbCgZoJaZpW2i4iI
-	An9RRZAOsK01DDZC9YsZEdMQIS3zAjQKf7VlyiGD0nCnzZaxokv2pwRZyj5vl/gZhzaHSuJtnsm
-	r3fpfDVgaQKUDKolu4heTTn4cTu7E16fNMYrtSYP19RDBA3y3MfFTA2Ergt0D9R5P2wABFa28+S
-	JjI9gaIjg/ICkdRb+LcNrgGwFKrgEqGtetD+rLfqalpt/IiYVeOazNgiCGOiM5Cv0W/1jauQyix
-	fyxtLqpzH1Bsn9SVEzTHn9UnWx00y2hBqZyptD04dujMXG+sAMxiMAbup9SakEeZXgM=
-X-Received: by 2002:a17:90b:5247:b0:3b0:a1af:e4fa with SMTP id 98e67ed59e1d1-3b8ea001e14mr206847a91.24.1797066038335;
-        Sat, 12 Dec 2026 01:00:38 -0800 (PST)
-Received: from osman.mioffice.cn ([43.224.245.178])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90b9cb2sm4495919a91.0.2026.12.12.01.00.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 01:00:37 -0800 (PST)
-From: Zhan Xusheng <zhanxusheng1024@gmail.com>
-To: tj@kernel.org
-Cc: hannes@cmpxchg.org,
-	mkoutny@suse.com,
-	cgroups@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	bpf@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	oleg@redhat.com,
-	zhanxusheng@xiaomi.com
-Subject: Re: [PATCHSET cgroup/for-7.5] cgroup: Give processes their own cgroup membership
-Date: Sat, 12 Dec 2026 17:00:33 +0800
-Message-ID: <20261212090033.2034608-1-zhanxusheng1024@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212013028.2105011-1-tj@kernel.org>
-References: <20261212013028.2105011-1-tj@kernel.org>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uVero/nO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20F711F01565;
+	Sat, 12 Dec 2026 09:01:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797066107;
+	bh=T3zqB2+4tRCQiKCGQYqd8gvMX4AadH/5uaxIttCWuCg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=uVero/nOmyN+yS33OtPWz16dSzEKyt0KlhwTGqDYScXM1bCFjiSMmjp86ZDfO7/DO
+	 vPc6LvJjMmQZ/SI7YtLrz//ACwxrZK6fo7f7w/87DvAzomV6zDEb7SzxvbLjBJNq7r
+	 lLQsNk4kk0y2Ibf/6YihKIhIGtySkch+k893JMb4=
+Date: Sat, 12 Dec 2026 10:01:45 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: SJ Park <sj@kernel.org>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev,
+	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
+	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
+	patches@kernelci.org, lkft-triage@lists.linaro.org,
+	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+	sr@sladewatkins.com
+Subject: Re: [PATCH 6.18 000/583] 6.18.68-rc2 review
+Message-ID: <2026121213-treadmill-veto-9357@gregkh>
+References: <20261211105211.123655142@linuxfoundation.org>
+ <20261212024929.155992-1-sj@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,41 +60,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212024929.155992-1-sj@kernel.org>
 
-Hi Tejun,
+On Fri, Dec 11, 2026 at 06:49:28PM -0800, SJ Park wrote:
+> Hello,
+> 
+> On Fri, 11 Dec 2026 12:06:14 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
+> 
+> > This is the start of the stable review cycle for the 6.18.68 release.
+> > There are 583 patches in this series, all will be posted as a response
+> > to this one.  If anyone has any issues with these being applied, please
+> > let me know.
+>  
+> [...]
+> > Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> >     mm/vma: drop mm asynchronously in vma_start_read()
+> 
+> I found this patch (commit 05ba2b7861c2 on linux-stable-rc.git) breaks
+> !CONFIG_MMU kernel build on my system, like below.
+> 
+>     kernel/fork.o: In function `__put_task_struct':
+>     fork.c:(.text+0x7e2): undefined reference to `mmdrop_async'
+> 
+> I confirmed simple change like below fixes it:
+> 
+> '''
+> --- a/mm/internal.h
+> +++ b/mm/internal.h
+> @@ -1719,7 +1719,15 @@ static inline bool reclaim_pt_is_enabled(unsigned long start, unsigned long end,
+>  void dup_mm_exe_file(struct mm_struct *mm, struct mm_struct *oldmm);
+>  int dup_mmap(struct mm_struct *mm, struct mm_struct *oldmm);
+> 
+> +#ifdef CONFIG_MMU
+> +
+>  /* mmap_lock.c */
+>  void mmdrop_async(struct mm_struct *mm);
+> 
+> +#else
+> +
+> +static inline void mmdrop_async(struct mm_struct *mm) {}
+> +
+> +#endif
+> +
+>  #endif /* __MM_INTERNAL_H */
+> '''
+> 
+> The mainline commit for the patch (75404e07663b) has no such issue, since the
+> function definition on it is not guarded by CONFIG_MMU.
+> 
+> Maybe we need to add another dependency commit, or add a quick fix like above?
 
-I ran my tests from [1] and a few new ones on f7169534fa0c and on its
-base 18bafb4ca447, in a 2-CPU guest with KASAN and lockdep.  The
-process has an exited leader and two live threads, and one thread ID
-is written to dst/cgroup.procs:
+Can you turn that into a patch I can merge with the original?
 
-                                      base           series
-  dst/cgroup.procs                    empty          lists it
-  /proc/PID/cgroup                    src            dst
-  OOM in dst                          no victim      killed
-  OOM in dst, oom.group, another      only the       both
-  process in dst                      other killed   killed
-  OOM in src                          picks it       leaves it
-  test_cgkill_exited_leader_migrated  fails 5/5      passes 5/5
+thanks,
 
-Also with the series:
-
-- When a non-leader thread execs after the move, the process is in
-  dst before and after the exec.  Base has it there only after.
-- In a threaded subtree, /proc/PID/cgroup shows the thread root and
-  /proc/PID/task/TID/cgroup each thread's cgroup, as documented.
-- With del/ delegated to uid 1000, uid 1000 can move such a process
-  from del/x to del/y.  Base fails with EACCES.
-
-test_core, test_freezer, test_pids and test_memcontrol match base.  A
-150 second stress run of migrations, controller toggles, exec from
-non-leader threads, cgroup.kill and reads of cgroup.procs and
-/proc/*/cgroup gave no reports.
-
-Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
-
-[1] https://lore.kernel.org/all/20261124033547.2373352-1-zhanxusheng1024@gmail.com/
-
-Thanks,
-Zhan Xusheng
+greg k-h
