@@ -1,56 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797091264;
-	b=lNJOTkNYlFNbCFI93RpV0UYlE+gDEc7gJJRoS9vzmUMYBG6o3ZzjWi3UMR2kstUD3ULH
-	 WdNV/fxV0qRT1XGygohly2tQ15+IFGcXrnySJqUlFdgoS7MaAxn3JYGuLtNqBzeFEbnF/
-	 O/HbzrvyZJUYn07am4KN39EKk+NcPCJlP3aJidSfvLd11Uq/RjebcbaBxsG0BkDTMVgPs
-	 I5X+DXVYsnU+63d91dUFTWEmXLnzAtfuJCEgadCUk/kyIsri8LiqP9oS++l5fdJbLVm8S
-	 qQjUefAdOWnyeSqUhVWG+R9kPf5SWuWJcqACYki25C0n6IXf70OnznT47zhtRfExK1g==
+	t=1797091269;
+	b=Qy0Eo99l81OgCMqgdLnyX3C5M1ik+8Dk1LR5iqYHdYDo32UD1DhQpXmooTFVM26xZ0Qd
+	 0gdu0a5RcFpOcXxZN2COWbi53i/5s6mumozcJ17iBBZtun4mX/laRGgHR/k6LLyJ5Uk+a
+	 0VjE9ru9ijQlQuEAbGidAlDNvbfP2W1k9kwGHRvLtBzhFO4l7+vmcVMmwSxP2KYasVLtx
+	 ICehZ2GnE6SnKtX3wD2apiBmsamo/71Rxvc4ug2WeknLlnBDm07d2VC7MFg4BKGIdnMwp
+	 ojmBXdVWxyP/1T12tgJz9JsoQ/Vi9cV8lupmYO1bRIG6ybZnAwRgfjh9claAnj46AQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797091264;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=O36vqebDt66VoGkEm0DCaAFnt6FfOCtnCxSHZGgD86Y=;
-	b=3tmwa/8ds1VlfH4Om44snih3seFEuRZj992ld2XC+jab3cXTcdczy4fLm5lTAdzj1jEF
-	 NY8SWA9ahBNR5IEiopGmf5uK1RSZ59GMLnZfpFw5ssF7doVN3xDIGUDrGywuOR7ow1vSP
-	 VH4lyuLL3fuSeMa76IYzu1ZDlGWtMw8hLBqvQTEtlcmS/gWUsPiFFoYFxAWcKhAHRIaPz
-	 IOR3PBT+B5OMxPetgitx4ffbna1KAOv/woyC5jdFzJ4POSG/x6w1Y9tej6YipRoj2OZ9D
-	 Az7QOGoYOsQtEHXiH2Fr+Z0a7hn2U5Y0opGD0M+jTzIOjH9ESjwVSsF96PoEQyVqfIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797091269;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ceQZUJtsiyRvKT3HPIlMbIam/jC+yK5XvMmKmQkVcIc=;
+	b=Ip5pWj3S/5s6KQWFTMM+TYk3nbZApgqOx5ozu0fjfV0ql4ro+05fv15XYPQRt8kDqxha
+	 dnjiKRLUo9Hl5CNoo5LIQzfDYt7p9okGCOMhcQHb/9Q/sRBLyQ1UuGljNNikY8WP2LToC
+	 t3ClvGaQIk7b0JABalL8MVJVR0jn124mi6DQSnbd8Mw74lS3lpRlTzNDc8LXWeLP/8TDu
+	 5YpPTzQFml4EveSxB1vWMuBYxtcKHKWmZd3NyJkETqS2qbmAt7KGcXwkMQ7OuufgE3Fvx
+	 fWmvVOiPVqgyLQVOa2R+PmNji2MJcNCC1AIymeDSaXrUs2X86VKA6dZIazeRXnVTDWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bKk63pnA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4376606A33F;
-	Sat, 12 Dec 2026 16:01:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4376606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xcNvt-000000005Lr-0AeO;
-	Sat, 12 Dec 2026 16:00:57 +0000
-Date: Sat, 12 Dec 2026 16:00:54 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Mehdi Djait <mehdi.djait@linux.intel.com>,
-	Michael Riesch <michael.riesch@collabora.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>, Bryan O'Donoghue <bod@kernel.org>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Gerald Loacker <gerald.loacker@wolfvision.net>,
-	linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Cc: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
-Subject: [PATCH v2 4/6] media: rockchip: rkcif: restart the MIPI DMA when it
- slips
-Message-ID: <8b698f325025d680e5a7ef7016e6d2ec3ed2af12.1797085955.git.daniel@makrotopia.org>
-References: <cover.1797085955.git.daniel@makrotopia.org>
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D5618606A335;
+	Sat, 12 Dec 2026 16:01:09 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bKk63pnA
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 374721F01569;
+	Sat, 12 Dec 2026 16:01:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797091269;
+	bh=ceQZUJtsiyRvKT3HPIlMbIam/jC+yK5XvMmKmQkVcIc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bKk63pnAPs5AJI/2XCM3feDP1JKYs9/MoOpLuUdqqgH2RNW4LMHxX6HVD6qy947XN
+	 husqug9xDbIV9A6GmMOKC9jPZaIKzJ6AJhK1Qs6V48XPb1ca2d3FI4iCRf33HQA52h
+	 1bhYur1mApmqtF9DwpP9wb7W6GcXYBzSRMecBkvCcWF+Xji1uDpVyOUqTcdgfKXs2O
+	 F8GtWv0BVLhvHUCuo2NHJM5wypvnpSjNysfVBkstUZeYHHUnJmyWmRY4ughgrmR3Ll
+	 P/HDF4otHfFXegZCQ5R++FswzehKqys7Pme+SjDJagX3feHvrSHsEHzZZrM6DPenR1
+	 4bTc9di6SDxkg==
+Date: Sat, 12 Dec 2026 11:01:08 -0500
+From: Joel Fernandes <jfern@kernel.org>
+To: Ziwei Dai <ziwei.dai@unisoc.com>
+Cc: rcu@vger.kernel.org, linux-kernel@vger.kernel.org,
+	"Paul E . McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>, Will Deacon <will@kernel.org>,
+	Waiman Long <longman@redhat.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>, lina.yang@unisoc.com
+Subject: Re: [PATCH v2] rcu: Stop re-initializing ->boost_mtx on every boost
+ cycle
+Message-ID: <20261212160108.GC526970@joelbox>
+References: <20261207021544.402879-1-ziwei.dai@unisoc.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,307 +71,211 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cover.1797085955.git.daniel@makrotopia.org>
+In-Reply-To: <20261207021544.402879-1-ziwei.dai@unisoc.com>
 
-The MIPI DMA ends a frame after the configured number of lines and the
-sensor frame start does not reset that count. A line dropped on the
-CSI-2 link, which the receiver reports as a frame boundary or sequence
-error, therefore leaves every later buffer composed of the tail of one
-frame and the head of the next, with the Bayer phase flipped when the
-offset is odd. Observed on an RV1126 with an IMX415 after a night of
-streaming, reproducible on demand by shortening the D-PHY settle time.
+On 12/06, Ziwei Dai <ziwei.dai@unisoc.com> wrote:
+> rcu_boost() calls rt_mutex_init_proxy_locked() on the permanently
+> embedded rcu_node::boost_mtx at the beginning of every boost cycle.
+> That helper runs __rt_mutex_base_init(), which rewrites lock->wait_lock
+> via raw_spin_lock_init().
+> 
+> The rewritten spinlock may still be in use by the task that was
+> boosted in the previous cycle.  That task releases ->boost_mtx with
+> rt_mutex_futex_unlock() from rcu_preempt_deferred_qs_irqrestore(),
+> and it does so *after* raw_spin_unlock_irqrestore_rcu_node().
+> rnp->lock therefore does not serialize that release against the next
+> round's re-initialization, contrary to what the comment in rcu_boost()
+> claims.
+> 
+> Nothing else serializes the two, either.  rt_mutex_futex_unlock()
+> clears ->owner under ->wait_lock, and only then releases ->wait_lock.
+> As soon as ->owner is NULL, the rt_mutex_lock()/rt_mutex_unlock() pair
+> of the boost kthread takes the fast path, which does not touch
+> ->wait_lock at all.  The kthread can thus complete that pair, return
+> from rcu_boost(), enter rcu_boost() again and re-initialize
+> ->boost_mtx while the previous owner is still inside the wait_lock
+> critical section of its rt_mutex_futex_unlock().
+> 
+> When this happens, the non-atomic rewrite lands on a spinlock that
+> another CPU currently holds.  On ARM32, which uses ticket spinlocks,
+> this was observed on a 32-bit ARM system with CONFIG_DEBUG_SPINLOCK=y
+> during a reboot stress test (the RCU boost code there is identical to
+> mainline) as a lock word going from 0x00010000 (next=1, owner=0:
+> held) to 0x00010001 (next=1, owner=1: free) while the real holder was
+> still inside the critical section: the re-initialization clears the
+> lock word, the unlock of the previous holder increments the owner
+> ticket, and the next acquisition of the boost kthread then "succeeds"
+> on a lock word with owner == next.  The unlock of the boost kthread
+> fails
+> 
+> 	SPIN_BUG_ON(!raw_spin_is_locked(lock), lock, "already unlocked");
+> 
+> in debug_spin_unlock() and panics:
+> 
+>   BUG: spinlock already unlocked on CPU#1, rcub/0/22
+>   lock: rcu_state+0x6c/0x880, .magic: dead4ead, .owner: rcub/0/22, .owner_cpu: 1
+> 
+> On architectures using qspinlocks the tail/pending encoding of a
+> queued waiter is lost instead, so the failure is expected to be less
+> obvious there (a hang or silent corruption rather than a clean BUG()).
+> 
+> Fix it by initializing ->boost_mtx exactly once, in
+> rcu_spawn_one_boost_kthread(), before the boost kthread is published
+> via ->boost_kthread_task and hence before any rcu_boost() can run.
+> Each boost cycle now only transfers ownership through the new
+> rt_mutex_boost_set_owner(), which is rt_mutex_init_proxy_locked() minus
+> the destructive re-initialization.
+> 
+> This is safe because the waiters tree is always empty at the start of a
+> boost cycle: rcu_boost() is only called by the single per-rcu_node
+> boost kthread, which completes its rt_mutex_lock()/rt_mutex_unlock()
+> pair before returning.  A WARN_ON_ONCE() documents and checks that
+> invariant.
+> 
+> Fixes: 02a7c234e540 ("rcu: Suppress lockdep false-positive ->boost_mtx complaints")
+> Reported-by: Houtang Zhang <houtang.zhang@unisoc.com>
+> Signed-off-by: Ziwei Dai <ziwei.dai@unisoc.com>
+> Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
+> ---
+> 
+> v2:
+>  - Add the missing __must_hold(&lock->wait_lock) annotation to
+>    rt_mutex_boost_set_owner(), mirroring rt_mutex_init_proxy_locked(),
+>    to fix the clang -Wthread-safety-analysis warning reported by the
+>    kernel test robot.
+>  - Fix the kernel-doc "bad line" warning: the summary continuation line
+>    was missing its " *" prefix. Reflow the summary onto a single line.
+>  - Collect Paul's Reviewed-by. No functional change.
+> 
+>  kernel/locking/rtmutex_api.c    | 34 +++++++++++++++++++++++++++++++++
+>  kernel/locking/rtmutex_common.h |  3 +++
+>  kernel/rcu/tree_plugin.h        | 29 +++++++++++++++++++++++++++-
+>  3 files changed, 65 insertions(+), 1 deletion(-)
+> 
+> diff --git a/kernel/locking/rtmutex_api.c b/kernel/locking/rtmutex_api.c
+> index eb18b094473c..7c0a1ca7df59 100644
+> --- a/kernel/locking/rtmutex_api.c
+> +++ b/kernel/locking/rtmutex_api.c
+> @@ -294,6 +294,40 @@ void __sched rt_mutex_init_proxy_locked(struct rt_mutex_base *lock,
+>  	rt_mutex_set_owner(lock, proxy_owner);
+>  }
+>  
+> +/**
+> + * rt_mutex_boost_set_owner - set the owner of an already-initialized rt_mutex
+> + * @lock:		the rt_mutex, which must have been initialized already
+> + * @proxy_owner:	the task to set as owner
+> + *
+> + * No locking. Caller has to do serializing itself.
+> + *
+> + * Counterpart of rt_mutex_init_proxy_locked() for RCU priority boosting,
+> + * which reuses a single, permanently embedded rt_mutex
+> + * (rcu_node::boost_mtx) for every boost cycle.  This performs exactly the
+> + * same owner assignment, but deliberately does *not* re-initialize @lock
+> + * and therefore does not rewrite lock->wait_lock.
+> + *
+> + * Re-initializing ->wait_lock is not possible once the mutex is in use.
+> + * The task which was boosted in the previous cycle releases ->boost_mtx
+> + * via rt_mutex_futex_unlock(), and it does so without holding the rcu_node
+> + * lock.  The ->owner = NULL store in that path happens while ->wait_lock
+> + * is held, so the fast path of rt_mutex_lock() can already succeed at
+> + * that point.  Rewriting ->wait_lock from the boost kthread in this
+> + * window lands on a spinlock which the other CPU still holds, which
+> + * corrupts the lock word (on ARM32 ticket spinlocks the previous holder
+> + * then trips "BUG: spinlock already unlocked") or, worse, lets two CPUs
+> + * run inside the wait_lock protected section at the same time.
 
-Enable the frame start interrupts and read the line counter there: it
-is zero in the vertical blanking while the DMA is in step and holds the
-offset otherwise. Disabling and re-enabling the capture only pauses the
-counter, so once a second frame confirms the offset the stream is
-restarted through the existing stop and start paths, and the runtime
-suspend in between resets the block. With other streams keeping the
-block powered the restart is skipped and a warning given once; the
-restarts are counted in debugfs next to the error counters.
+nit: Can your AI-generated comment be condensed? Also, I don't know if it Ok to
+add RCU-related wording in a non-RCU subsystem? rt-mutex is common to RCU. Is
+it required to give a history lesson of ticket locks on 32-bit ARM systems?
 
-Fixes: 1f2353f5a1af ("media: rockchip: rkcif: add support for rk3568 vicap mipi capture")
+Otherwise lgtm, +Boqun, I applied this patch with Paul's tag to the rcu/dev
+branch for testing but please monitor it for 7.6 for any further revisions. I
+trimmed the comment in the rcu/dev version as well.
 
-Signed-off-by: Daniel Golle <daniel@makrotopia.org>
----
-v2:
-- rebased onto the RK3576 support; the RK3576 has no line counter
-  register in the driver, so the check reads zero there
-- v1: https://lore.kernel.org/linux-media/4d98fcb8e77fb75dc55944d92635c02634ff165d.1793702189.git.daniel@makrotopia.org/
+thanks,
 
- .../rockchip/rkcif/rkcif-capture-mipi.c       | 55 ++++++++++++++++
- .../platform/rockchip/rkcif/rkcif-common.h    |  8 +++
- .../platform/rockchip/rkcif/rkcif-stream.c    | 64 +++++++++++++++++++
- .../platform/rockchip/rkcif/rkcif-stream.h    |  2 +
- 4 files changed, 129 insertions(+)
+Joel Fernandes
 
-diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
-index cf21260808715..5fc2708cecb51 100644
---- a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
-+++ b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
-@@ -51,10 +51,17 @@
- #define RKCIF_MIPI_CTRL0_VC_ID(id)    ((id) << 8)
- #define RKCIF_MIPI_CTRL0_CAP_EN	      BIT(0)
- 
-+#define RKCIF_MIPI_INT_FRAME0_START(id) BIT((id) * 2 + 0)
-+#define RKCIF_MIPI_INT_FRAME1_START(id) BIT((id) * 2 + 1)
- #define RKCIF_MIPI_INT_FRAME0_END(id) BIT(8 + (id) * 2 + 0)
- #define RKCIF_MIPI_INT_FRAME1_END(id) BIT(8 + (id) * 2 + 1)
- #define RKCIF_MIPI_INT_ALL_END GENMASK(15, 8)
- 
-+#define RKCIF_MIPI_LINE_CNT_MASK GENMASK(13, 0)
-+
-+/* a slipped frame boundary persists, so a second frame confirms it */
-+#define RKCIF_MIPI_MISALIGNED_FRAMES 2
-+
- #define RK3568_MIPI_INT_DMA_Y_FIFO_OVERFLOW BIT(16)
- #define RK3568_MIPI_INT_DMA_UV_FIFO_OVERFLOW BIT(17)
- #define RK3568_MIPI_INT_CONFIG_FIFO_OVERFLOW BIT(18)
-@@ -612,6 +619,8 @@ const struct rkcif_mipi_match_data rkcif_rk3576_vicap_mipi_match_data = {
- 		[RKCIF_MIPI_CTRL] = 0x20,
- 		[RKCIF_MIPI_INTEN] = 0x74,
- 		[RKCIF_MIPI_INTSTAT] = 0x78,
-+		[RKCIF_MIPI_LINE_CNT_ID0_1] = RKCIF_REGISTER_NOTSUPPORTED,
-+		[RKCIF_MIPI_LINE_CNT_ID2_3] = RKCIF_REGISTER_NOTSUPPORTED,
- 	},
- 	.regs_id = {
- 		[RKCIF_ID0] = {
-@@ -953,6 +962,41 @@ static void rkcif_mipi_debugfs_init(struct rkcif_interface *interface)
- 		debugfs_create_ulong(match_data->errors[i].name, 0444,
- 				     interface->debugfs_dir,
- 				     &interface->error_count[i]);
-+	debugfs_create_ulong("restarts", 0444, interface->debugfs_dir,
-+			     &interface->restarts);
-+}
-+
-+static u32 rkcif_mipi_line_cnt(struct rkcif_stream *stream)
-+{
-+	unsigned int index = RKCIF_MIPI_LINE_CNT_ID0_1 + stream->id / 2;
-+	u32 val = rkcif_mipi_read(stream->interface, index);
-+
-+	return (val >> (stream->id % 2 * 16)) & RKCIF_MIPI_LINE_CNT_MASK;
-+}
-+
-+/* the DMA frame boundary is a line count that only a block reset resyncs */
-+static void rkcif_mipi_check_alignment(struct rkcif_stream *stream)
-+{
-+	u32 line;
-+
-+	if (!stream->streaming || stream->stopping || stream->restart_pending ||
-+	    stream->realign_disabled)
-+		return;
-+
-+	line = rkcif_mipi_line_cnt(stream);
-+	if (!line) {
-+		stream->misaligned_frames = 0;
-+		return;
-+	}
-+
-+	if (++stream->misaligned_frames < RKCIF_MIPI_MISALIGNED_FRAMES)
-+		return;
-+
-+	stream->misaligned_frames = 0;
-+	dev_warn(stream->rkcif->dev,
-+		 "%s: frame starts at line %u, restarting the capture\n",
-+		 stream->vdev.name, line);
-+	rkcif_stream_restart(stream);
- }
- 
- static void rkcif_mipi_queue_buffer(struct rkcif_stream *stream,
-@@ -998,6 +1042,8 @@ static int rkcif_mipi_start_streaming(struct rkcif_stream *stream)
- 	else
- 		ctrl1 = RKCIF_XY_COORD(width, height);
- 
-+	int_mask |= RKCIF_MIPI_INT_FRAME0_START(stream->id);
-+	int_mask |= RKCIF_MIPI_INT_FRAME1_START(stream->id);
- 	int_mask |= RKCIF_MIPI_INT_FRAME0_END(stream->id);
- 	int_mask |= RKCIF_MIPI_INT_FRAME1_END(stream->id);
- 	int_mask |= rkcif_mipi_error_mask(interface);
-@@ -1039,6 +1085,8 @@ static void rkcif_mipi_stop_streaming(struct rkcif_stream *stream)
- 
- 	rkcif_mipi_stream_write(stream, RKCIF_MIPI_CTRL0, 0);
- 
-+	int_mask |= RKCIF_MIPI_INT_FRAME0_START(stream->id);
-+	int_mask |= RKCIF_MIPI_INT_FRAME1_START(stream->id);
- 	int_mask |= RKCIF_MIPI_INT_FRAME0_END(stream->id);
- 	int_mask |= RKCIF_MIPI_INT_FRAME1_END(stream->id);
- 
-@@ -1086,6 +1134,10 @@ irqreturn_t rkcif_mipi_isr(int irq, void *ctx)
- 		for (unsigned int j = 0; j < interface->streams_num; j++) {
- 			struct rkcif_stream *stream = &interface->streams[j];
- 
-+			if (intstat & RKCIF_MIPI_INT_FRAME0_START(stream->id) ||
-+			    intstat & RKCIF_MIPI_INT_FRAME1_START(stream->id))
-+				rkcif_mipi_check_alignment(stream);
-+
- 			if (intstat & RKCIF_MIPI_INT_FRAME0_END(stream->id) ||
- 			    intstat & RKCIF_MIPI_INT_FRAME1_END(stream->id)) {
- 				ret = IRQ_HANDLED;
-@@ -1096,6 +1148,9 @@ irqreturn_t rkcif_mipi_isr(int irq, void *ctx)
- 					continue;
- 				}
- 
-+				if (stream->restart_pending)
-+					continue;
-+
- 				rkcif_stream_pingpong(stream);
- 			}
- 		}
-diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-common.h b/drivers/media/platform/rockchip/rkcif/rkcif-common.h
-index 91301b3c7050b..d9f1cf044be5e 100644
---- a/drivers/media/platform/rockchip/rkcif/rkcif-common.h
-+++ b/drivers/media/platform/rockchip/rkcif/rkcif-common.h
-@@ -14,6 +14,7 @@
- #include <linux/clk.h>
- #include <linux/mutex.h>
- #include <linux/regmap.h>
-+#include <linux/workqueue.h>
- 
- #include <media/media-device.h>
- #include <media/media-entity.h>
-@@ -158,6 +159,12 @@ struct rkcif_stream {
- 	bool stopping;
- 	wait_queue_head_t wq_stopped;
- 
-+	bool streaming;
-+	bool restart_pending;
-+	bool realign_disabled;
-+	unsigned int misaligned_frames;
-+	struct work_struct restart_work;
-+
- 	/* queue of available buffers plus spinlock that protects it */
- 	spinlock_t driver_queue_lock;
- 	struct list_head driver_queue;
-@@ -201,6 +208,7 @@ struct rkcif_interface {
- 
- 	struct dentry *debugfs_dir;
- 	unsigned long error_count[RKCIF_MIPI_ERRORS_MAX];
-+	unsigned long restarts;
- 
- 	/* interrupt enable and status are shared by the streams of a block */
- 	spinlock_t irq_reg_lock;
-diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-stream.c b/drivers/media/platform/rockchip/rkcif/rkcif-stream.c
-index 005a45eaf4972..30b3df3972f6b 100644
---- a/drivers/media/platform/rockchip/rkcif/rkcif-stream.c
-+++ b/drivers/media/platform/rockchip/rkcif/rkcif-stream.c
-@@ -248,6 +248,60 @@ static void rkcif_stream_queue_buffer(struct vb2_buffer *vb)
- 	rkcif_stream_push_buffer(stream, buffer);
- }
- 
-+static void rkcif_stream_restart_work(struct work_struct *work)
-+{
-+	struct rkcif_stream *stream =
-+		container_of(work, struct rkcif_stream, restart_work);
-+	struct rkcif_device *rkcif = stream->rkcif;
-+	u64 mask = BIT_ULL(stream->id);
-+	int ret;
-+
-+	mutex_lock(&stream->vlock);
-+	if (!stream->streaming || !stream->restart_pending)
-+		goto out;
-+
-+	v4l2_subdev_disable_streams(&stream->interface->sd, RKCIF_IF_PAD_SRC,
-+				    mask);
-+	stream->stop_streaming(stream);
-+
-+	/* the runtime suspend resets the block and with it the line counter */
-+	pm_runtime_put_sync(rkcif->dev);
-+	if (!pm_runtime_suspended(rkcif->dev)) {
-+		stream->realign_disabled = true;
-+		dev_warn(rkcif->dev,
-+			 "%s: cannot reset the block while other streams run\n",
-+			 stream->vdev.name);
-+	}
-+	ret = pm_runtime_resume_and_get(rkcif->dev);
-+	if (ret < 0) {
-+		pm_runtime_get_noresume(rkcif->dev);
-+		dev_err(rkcif->dev, "failed to resume for the restart: %d\n",
-+			ret);
-+		goto out;
-+	}
-+
-+	stream->frame_phase = 0;
-+	stream->queue_buffer(stream, 0);
-+	stream->queue_buffer(stream, 1);
-+	ret = stream->start_streaming(stream);
-+	if (!ret)
-+		ret = v4l2_subdev_enable_streams(&stream->interface->sd,
-+						 RKCIF_IF_PAD_SRC, mask);
-+	if (ret)
-+		dev_err(rkcif->dev, "failed to restart the capture: %d\n", ret);
-+	stream->interface->restarts++;
-+
-+out:
-+	stream->restart_pending = false;
-+	mutex_unlock(&stream->vlock);
-+}
-+
-+void rkcif_stream_restart(struct rkcif_stream *stream)
-+{
-+	stream->restart_pending = true;
-+	schedule_work(&stream->restart_work);
-+}
-+
- static int rkcif_stream_start_streaming(struct vb2_queue *queue,
- 					unsigned int count)
- {
-@@ -258,6 +312,9 @@ static int rkcif_stream_start_streaming(struct vb2_queue *queue,
- 
- 	stream->frame_idx = 0;
- 	stream->frame_phase = 0;
-+	stream->misaligned_frames = 0;
-+	stream->realign_disabled = false;
-+	stream->restart_pending = false;
- 
- 	ret = video_device_pipeline_start(&stream->vdev, &stream->pipeline);
- 	if (ret) {
-@@ -287,6 +344,8 @@ static int rkcif_stream_start_streaming(struct vb2_queue *queue,
- 	if (ret < 0)
- 		goto err_stop_stream;
- 
-+	stream->streaming = true;
-+
- 	return 0;
- 
- err_stop_stream:
-@@ -308,6 +367,9 @@ static void rkcif_stream_stop_streaming(struct vb2_queue *queue)
- 	u64 mask;
- 	int ret;
- 
-+	stream->streaming = false;
-+	stream->restart_pending = false;
-+
- 	stream->stopping = true;
- 	ret = wait_event_timeout(stream->wq_stopped, !stream->stopping,
- 				 msecs_to_jiffies(1000));
-@@ -550,6 +612,7 @@ int rkcif_stream_register(struct rkcif_device *rkcif,
- 	spin_lock_init(&stream->driver_queue_lock);
- 
- 	init_waitqueue_head(&stream->wq_stopped);
-+	INIT_WORK(&stream->restart_work, rkcif_stream_restart_work);
- 
- 	mutex_init(&stream->vlock);
- 
-@@ -621,6 +684,7 @@ int rkcif_stream_register(struct rkcif_device *rkcif,
- 
- void rkcif_stream_unregister(struct rkcif_stream *stream)
- {
-+	cancel_work_sync(&stream->restart_work);
- 	video_unregister_device(&stream->vdev);
- 	media_entity_cleanup(&stream->vdev.entity);
- }
-diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-stream.h b/drivers/media/platform/rockchip/rkcif/rkcif-stream.h
-index 590faf5d1a87a..61347179818f2 100644
---- a/drivers/media/platform/rockchip/rkcif/rkcif-stream.h
-+++ b/drivers/media/platform/rockchip/rkcif/rkcif-stream.h
-@@ -20,6 +20,8 @@
- 
- void rkcif_stream_pingpong(struct rkcif_stream *stream);
- 
-+void rkcif_stream_restart(struct rkcif_stream *stream);
-+
- int rkcif_stream_register(struct rkcif_device *rkcif,
- 			  struct rkcif_stream *stream);
- 
--- 
-2.56.1
+
+> + *
+> + * Callers must initialize @lock once, up front, and use this function for
+> + * every subsequent ownership transfer.  @lock must be free and have no
+> + * waiters queued when this is called.
+> + */
+> +void __sched rt_mutex_boost_set_owner(struct rt_mutex_base *lock,
+> +				      struct task_struct *proxy_owner)
+> +{
+> +	rt_mutex_set_owner(lock, proxy_owner);
+> +}
+> +
+>  /**
+>   * rt_mutex_proxy_unlock - release a lock on behalf of owner
+>   *
+> diff --git a/kernel/locking/rtmutex_common.h b/kernel/locking/rtmutex_common.h
+> index c38b7bdea7b3..1d8565f91585 100644
+> --- a/kernel/locking/rtmutex_common.h
+> +++ b/kernel/locking/rtmutex_common.h
+> @@ -81,6 +81,9 @@ struct rt_wake_q_head {
+>  extern void rt_mutex_init_proxy_locked(struct rt_mutex_base *lock,
+>  				       struct task_struct *proxy_owner)
+>  	__must_hold(&lock->wait_lock);
+> +extern void rt_mutex_boost_set_owner(struct rt_mutex_base *lock,
+> +				     struct task_struct *proxy_owner)
+> +	__must_hold(&lock->wait_lock);
+>  
+>  extern void rt_mutex_proxy_unlock(struct rt_mutex_base *lock)
+>  	__must_hold(&lock->wait_lock);
+> diff --git a/kernel/rcu/tree_plugin.h b/kernel/rcu/tree_plugin.h
+> index ae5d21bae7bc..11f5acf544f1 100644
+> --- a/kernel/rcu/tree_plugin.h
+> +++ b/kernel/rcu/tree_plugin.h
+> @@ -1222,9 +1222,22 @@ static int rcu_boost(struct rcu_node *rnp)
+>  	 * rnp->lock also resolves races between our priority boosting
+>  	 * and task t's exiting its outermost RCU read-side critical
+>  	 * section.
+> +	 *
+> +	 * But rnp->lock does not cover the release of ->boost_mtx itself:
+> +	 * the task boosted in the previous cycle drops it with
+> +	 * rt_mutex_futex_unlock() *after* it has dropped rnp->lock, so that
+> +	 * release can still be in flight here.  Never re-initialize
+> +	 * ->boost_mtx, as that would rewrite ->wait_lock while the other CPU
+> +	 * might still hold it.  ->boost_mtx was initialized once by
+> +	 * rcu_spawn_one_boost_kthread(), so only transfer the ownership.
+> +	 *
+> +	 * The waiters tree must be empty here: rcu_boost() is only ever
+> +	 * called by this rcu_node's single boost kthread, which completes
+> +	 * its rt_mutex_lock()/rt_mutex_unlock() pair before returning.
+>  	 */
+>  	t = container_of(tb, struct task_struct, rcu_node_entry);
+> -	rt_mutex_init_proxy_locked(&rnp->boost_mtx.rtmutex, t);
+> +	WARN_ON_ONCE(!RB_EMPTY_ROOT(&rnp->boost_mtx.rtmutex.waiters.rb_root));
+> +	rt_mutex_boost_set_owner(&rnp->boost_mtx.rtmutex, t);
+>  	raw_spin_unlock_irqrestore_rcu_node(rnp, flags);
+>  	/* Lock only for side effect: boosts task t's priority. */
+>  	rt_mutex_lock(&rnp->boost_mtx);
+> @@ -1334,6 +1347,20 @@ static void rcu_spawn_one_boost_kthread(struct rcu_node *rnp)
+>  	if (WARN_ON_ONCE(IS_ERR(t)))
+>  		return;
+>  
+> +	/*
+> +	 * Initialize ->boost_mtx exactly once, here, before it is made
+> +	 * reachable through ->boost_kthread_task and therefore before the
+> +	 * first rcu_boost() can run.  Passing a NULL proxy owner leaves the
+> +	 * mutex unlocked and unowned, and applies the same lockdep class to
+> +	 * ->wait_lock that rt_mutex_init_proxy_locked() used to re-apply on
+> +	 * every boost cycle.
+> +	 *
+> +	 * rcu_boost() only transfers the ownership of ->boost_mtx from now
+> +	 * on, so that ->wait_lock is never rewritten while the task boosted
+> +	 * in the previous cycle may still be inside rt_mutex_futex_unlock().
+> +	 */
+> +	rt_mutex_init_proxy_locked(&rnp->boost_mtx.rtmutex, NULL);
+> +
+>  	raw_spin_lock_irqsave_rcu_node(rnp, flags);
+>  	rnp->boost_kthread_task = t;
+>  	raw_spin_unlock_irqrestore_rcu_node(rnp, flags);
+> 
+> base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
+> -- 
+> 2.43.0
+> 
