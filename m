@@ -1,89 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797071964;
-	b=n5xJEo6mL1XxTCNybkhj3gu3InGnNupsI7jG/sCzKk9z/43b2bewchmFoePy2TARcNU1
-	 9xVdZ5YyJlDusK4qaKdQ4HWIPyr3RLlud3T0l/8Ahxu8Cq44mVYMIrm9tg1dm4cyRu5uC
-	 PKvhSeTHVHchCgmoKIYT2WKuN0HWDowML0qr3Qi9Oa+UfPsZ6TefiqQJFmereR14Po4Cc
-	 I+6MYalUx8K3nqADmYS5OBc6eLeVY4IsPp3bhP+BhMIDsvAGnQHUGRab6vTh1BHQ0KGUv
-	 E2UZl59Xpw9ZylBDLJI8zza84jppEBwkcDuFiHksI8njeSQJn1W5nzelSaSFUfVrS/A==
+	t=1797071978;
+	b=3sU6BiFnqvhlCt57saVgkgO4nHL2ymbqkq/fed6JeoRgPmof+gnace4JDDqXr/q4jpzX
+	 1t3RnAwBKS6oLA8xvrmShMcWUN3ax+VPQ39L+ZML5VEqZ9QJKjqUEQ6MmNAu0CaKaR+rp
+	 r2wq3A4dspujEhwoPW+/3bcIi1clswHB6rg7ZZgZkd/rvYmnVtPv0iAUhzO3loroMvbkZ
+	 42XyLFA+WznsoRs54WYsTi7RnRCcCXHPSm3uyGdKdN37guroHyuerQ3ZxYemuvR8Abuhc
+	 OIlr6Ga4kdFAEPvaWiGE/Rg/glZy8BHfZTffrW6Liz1jH4ONXbtrq0IkbzUmPnE3ejw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797071964;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
-	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=1IsejPQyZXHvztUc5iqV5SCVSOeiOTAYbnRERzYRNfQ=;
-	b=eHz6Qx+Cfjv897Uyqyf8Nqee/UlP8afOY+e5IepEvI9Tuh9MsEqRH0Gd+QQKouvQUNOo
-	 MTxiHSrSGQRccAZFBeXnDRb3w4Q/4HFxRUwO/A+wnPVM/qbcvkjOHEwCNY5Q4Z3rhPA2q
-	 wxVC8BgMe/XXaV7V+LtVA+lTQG9pN7F5uAQiQBMcUbOs1GgGiStn4wvgZC1WqdjOubnWJ
-	 vMICwE1vyTdiekPrubPndvoOKUewBcVrQO72Qbmim03JjvTy8HkfX1AiIJa71JEjBTzm6
-	 Nb59dcUBGh873Brmdd/k65j7ws0VYt9xo25PYlMQsbl9I4HrwxSsVKns+5NQulbodGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797071978;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=QQF4x8AkK2hm1gAwf813ER626Qjc1SOy+27MHHP6e7o=;
+	b=I1XXMabhpIQHYKCMLHwTwIJrydgFTPm8CFDje3PHlKa8H0zkGhD3L+D1bVigmKAap5nS
+	 JzX1Q4WSxmFEniigwpAT6VP+5uw191cYotUrUSi0DR5RojH2ew4AkL1R/yPx3u7yQRx6O
+	 023wiu5g/EFE/wkvb1hKfy7sl1nFEFSWfefWD4uBPNqH3F5NFE4cO11dzvxvEosWsQoAY
+	 P0yioERGG1nt4WUkmiCGuntC8m6rej1wf2SUH1023NBsHYDb2oYRYHSgKWswB3ij7Cy7I
+	 CZ+kE8Z22KBBwuBu0WGl9tVRW4Ua7bCGQtS+KEMzd9YSJXoGyf9YIZPRmkWewMr3EYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=sA1zNOB9;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JsyLXYSd;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C3A606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 10:39:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00C3A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81FD7606A31D;
+	Sat, 12 Dec 2026 10:39:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81FD7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=sA1zNOB9
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4c84abcb549so1073550f8f.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 02:39:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797071962; x=1797676762; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1IsejPQyZXHvztUc5iqV5SCVSOeiOTAYbnRERzYRNfQ=;
-        b=sA1zNOB9KehOEew6NhapmdxQso8DlkPRuHHRZ5Ql7Z3jVEgyiVZ7lmHO9Op/6oYsg/
-         Z9lxZPOH/e95VkOIInaRVOJHpCpXevvYBpDmjxkFKUrjXo+/ZmKjGB+ukz1SghmZnJr5
-         ml9eva0/cBkIlWBtjAtZ4CaiIzTkTJj2vKe+K6qoj5QZdpsSpt+cgAgmFQ5A7gPfrxIg
-         Z+8qa3dn8+1r7YsTNRQ3ZZ/tdPBwjnthgh5m87vAWM7wYqoJg6f1eyrLFrYM2Er4u3IZ
-         p7xjMK1GkYK6devDlqPcTp7FUUMuh1QVjvBwcomYnSCPbpn23ybsCpF+AQK5FFRYeoX/
-         BBEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797071962; x=1797676762;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1IsejPQyZXHvztUc5iqV5SCVSOeiOTAYbnRERzYRNfQ=;
-        b=kO039Xb9w076KdofaGfGHe1M/lNZcXcbo2dL8XcRDSPpTuPTHaNjKRqF4EQKptnhjR
-         TxbQXm9iif+kIlz9kc258FTwrSOqKKG+9nC7Q9qY4Zl5DaK/0ll5N2xN3qMK3zXbSihG
-         PHnmZKtokcX7PKleLbnq9tSGr4Bw3xwYYDSKve7WorZozFe9BSlknxc6FdT5MUXw4Kib
-         518b7RSezRmpUcuMJqOjtbcc4AYM/jYIFjURQuWjZ1CEF1ntzhHFG/P6Uv5DWphKjHFE
-         bS4RFXR/hPc1LpCFLLRjhoDkUv4O0bKidQ7C9MZtJJrDXyuqNo4vIryfawezjIbgwTzu
-         aVOw==
-X-Forwarded-Encrypted: i=1; AL+hErHGEtCb5hpmgCLYWjy+LjqdeDlBJziGNECZfeeek64vsMOqpgHi+DFdQzUu1f3cWl9Od43BZndz+HKhZ/g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGPXIjtpvjtgg0UtWjrYiuKf6frlZSe2L8faiNEB8AbZHFtOx6E
-	pbugsYo9Lp2yLOKx9z1Z9wJvZrYJ07Prio29TB2aXHo/VGLtWwxDto0gKJk23z+64W4=
-X-Gm-Gg: AZFdTZfWneSGnjXEsxtWYaLUawJJvTKqEfHSAVphdNlIJ61Hslh5/1Ct4yt3FIRhNKd
-	gfPVD2TOAJU2RIC4wEsoxqW2HntBkAIH8TNJXVWOGbnv0WYO3JjnqRSQkZvEfkHBQQCoL+wVO2S
-	F1X5tCknbPVTfOYxVi0HKglUiP+sTmdlHtUg4/8x+XuOIXIhA6rLAhgVZ4QBmOC7gZYH5LcwWr1
-	cMHHiV4/CYOI02n0PUg+dpDVvOHNi/JwnDOVSeiJ+G778otBzFjPiZ/7PcQfyzVKTO/9/TmBhQK
-	7Be9/H4rJKe0jWLwh+/BBwa7EA5IHwSat/HqRE3qsZcUrKU76tw739uItHTNCnX8VSH7rfVkBww
-	AAh25jcmxElDaP5e1buwwh+fbU/IP/6vHut5j++EzV9EZ/aZ0faBdVWO77SAfkjWaR4kKrZp5Mn
-	jz9KuPHBk6eGpEO4rt4O2clQjgtpn/BjhmN63y4iTFCaEjM9Jipw2QJb3jb63rLmFW1Ixn149iF
-	TZ5Bk9r4hDe4zNQCmFx/6TZQYb3CqqJjG0NcFQQtNxlXB7o9KljqT/q2EiU2B3PrQXLmEZ1AVKm
-	f9FiMpo70pq7bfZsZ8hKmjs7ni21K/T5Y0etdV8kfDXUdXelterdlFv1Quvt53NF/Gh58JovpNb
-	dWwzEhr5ALo+ylWYVb+Olh5IME/zRCA==
-X-Received: by 2002:a05:6000:1861:b0:4d6:2a4e:17a0 with SMTP id ffacd0b85a97d-4e4e6a969d1mr2921092f8f.40.1797071962255;
-        Sat, 12 Dec 2026 02:39:22 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:8882:314d:f46e:10bb? ([2a01:e0a:106d:1080:8882:314d:f46e:10bb])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341e7a178sm11765045f8f.22.2026.12.12.02.39.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 12 Dec 2026 02:39:21 -0800 (PST)
-Message-ID: <da703860-6b18-4b48-989c-d3b5a386a2c9@linaro.org>
-Date: Sat, 12 Dec 2026 11:39:20 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JsyLXYSd
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 91B51C0A295;
+	Sat, 12 Dec 2026 10:39:44 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 0597360439;
+	Sat, 12 Dec 2026 10:39:29 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D6FDA11ED0C37;
+	Sat, 12 Dec 2026 11:39:22 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797071967; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=QQF4x8AkK2hm1gAwf813ER626Qjc1SOy+27MHHP6e7o=;
+	b=JsyLXYSd+V/4WZupYewCchkKvacsETUotQsGmHG3AjCbURHLcydKBN4rbxQePRuI03iFf8
+	h6ZQp3iGOcZr5ehVQEAXSDJUipE0kphMAXab/Jzw5okYK7pj7HFhrp4Blr88YBvnSVCFFt
+	Y5xGmVnBLmSWX+Hm61aKjfUREx8wisV7sRW1C7uKgNJha+zWhT0FY7ld3HVialQihAXS47
+	9M7qCCg3ISzbza2aDvd5ZfuaE/BKfvKG689ey4N3gVsj4tvSk/NZrcx/BMAGI9WOCxnlbG
+	ya+2MOjrwlIj4wzK4BBNK5oaDcu8TDgUv7xFueQhxp6A9pACGTqVfNitwaeP7g==
+Message-ID: <74cf9936-010a-4522-9c7d-5383648b6650@bootlin.com>
+Date: Sat, 12 Dec 2026 11:39:21 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,111 +63,128 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v2 9/9] arm64: dts: amlogic: t7: add the USB3 PHY
-To: Lucas Tanure <tanure@linux.com>, Kevin Hilman <khilman@baylibre.com>,
- Vinod Koul <vkoul@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Mathias Nyman <mathias.nyman@intel.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Manivannan Sadhasivam <mani@kernel.org>,
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
- linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261212103055.170862-1-tanure@linux.com>
- <20261212103055.170862-10-tanure@linux.com>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261212103055.170862-10-tanure@linux.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: [PATCH net v1 1/1] r8169: disable EEE on RTL8168h/8111h
+To: Oleksij Rempel <o.rempel@pengutronix.de>
+Cc: Andrew Lunn <andrew@lunn.ch>, nic_swsd@realtek.com,
+ Heiner Kallweit <hkallweit1@gmail.com>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Dennis Piecha <d.piecha@ymail.com>, stable@vger.kernel.org,
+ kernel@pengutronix.de, linux-kernel@vger.kernel.org, netdev@vger.kernel.org
+References: <20260925071040.2137178-1-o.rempel@pengutronix.de>
+ <33b49886-7cfb-47af-9e71-3014ba1b39cc@bootlin.com>
+ <axU4o2GTunolflVr@pengutronix.de>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <axU4o2GTunolflVr@pengutronix.de>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/12/26 11:30, Lucas Tanure wrote:
-> The first USB controller of the Amlogic T7 has a USB 3 port, but its
-> PHY is not described. USB 3 devices on that port connect only at high
-> speed, and the SuperSpeed root hub stays empty.
-> 
-> The PHY is the USB3 + PCIe combo PHY, used here in USB 3 mode. It runs
-> from the 100MHz PCIe reference clock.
-> 
-> Signed-off-by: Lucas Tanure <tanure@linux.com>
-> ---
->   arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi | 19 +++++++++++++++++--
->   1 file changed, 17 insertions(+), 2 deletions(-)
-> 
-> diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-> index 28c98ce13526..1d18db52fbd4 100644
-> --- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-> +++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-> @@ -4,6 +4,7 @@
->    */
->   
->   #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +#include <dt-bindings/phy/phy.h>
->   #include <dt-bindings/power/amlogic,t7-pwrc.h>
->   #include "amlogic-t7-reset.h"
->   #include <dt-bindings/clock/amlogic,t7-scmi.h>
-> @@ -267,8 +268,8 @@ usb0: usb@fde00000 {
->   			interrupts = <GIC_SPI 130 IRQ_TYPE_EDGE_RISING>;
->   			power-domains = <&pwrc PWRC_T7_USB_COMB_ID>;
->   			resets = <&reset RESET_USB>, <&reset RESET_U3DRD>;
-> -			phys = <&usb2_phy0>;
-> -			phy-names = "usb2-phy";
-> +			phys = <&usb2_phy0>, <&usb3_pcie_phy PHY_TYPE_USB3>;
-> +			phy-names = "usb2-phy", "usb3-phy";
->   			usb2-lpm-disable;
->   			status = "disabled";
->   		};
-> @@ -672,6 +673,20 @@ usb2_phy1: phy@3e000 {
->   				#phy-cells = <0>;
->   			};
->   
-> +			usb3_pcie_phy: phy@62000 {
-> +				compatible = "amlogic,t7-usb3-pcie-phy";
-> +				reg = <0x0 0x62000 0x0 0x2000>,
-> +				      <0x0 0x3a080 0x0 0x20>;
-> +				clocks = <&pcie CLKID_PCIE_PLL>;
-> +				clock-names = "ref_clk";
-> +				resets = <&reset RESET_PCIE1_PHY>,
-> +					 <&reset RESET_PCIE1_APB>;
-> +				reset-names = "phy", "apb";
-> +				assigned-clocks = <&pcie CLKID_PCIE_PLL>;
-> +				assigned-clock-rates = <100000000>;
-> +				#phy-cells = <1>;
-> +			};
-> +
->   			uart_a: serial@78000 {
->   				compatible = "amlogic,t7-uart", "amlogic,meson-s4-uart";
->   				reg = <0x0 0x78000 0x0 0x18>;
+Hi,
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+On 12/6/26 11:27, Oleksij Rempel wrote:
+> Hi Maxime,
+> 
+> On Sun, Dec 06, 2026 at 08:09:02AM +0100, Maxime Chevallier wrote:
+>> Hi Oleskij, Dennis,
+>>
+>> On 9/25/26 09:10, Oleksij Rempel wrote:
+>>> Force EEE off on the RTL8168h/8111h (RTL_GIGA_MAC_VER_46) at PHY connect
+>>> with phy_disable_eee().
+>>>
+>>> Commit 202fef9bbbf5 ("net: phy: realtek: fix EEE advertisement write on
+>>> the internal PHY MMD path") made EEE actually advertise on the generic
+>>> Realtek PHY; the write had been a no-op before. On the RTL8168h that
+>>> un-masks a latent defect: once EEE negotiates, RX silently stalls after
+>>> ~7-20 minutes. The carrier stays up, no counter or dmesg moves, and only
+>>> "ip link set down/up" recovers it; disabling EEE keeps the link stable.
+>>>
+>>> Root-causing the RTL8168h LPI/RX path needs hardware not available now, so
+>>> disable EEE for this version. Use phy_disable_eee() rather than dropping
+>>> the version from rtl_supports_eee(): the latter also skips
+>>> rtl_enable_tx_lpi(), whose disable branch clears the MAC TX-LPI bits (ERI
+>>> 0x1b0[1:0]) on link up. rtl_hw_start_8168h_1() does not clear them (the
+>>> RTL8402/RTL8106e init does), so a warm reboot from an EEE-active state
+>>> could otherwise leave TX-LPI asserted while the PHY no longer negotiates
+>>> EEE. Keeping the version EEE-capable preserves that clear path. This also
+>>> covers the RTL8168M, which shares RTL_GIGA_MAC_VER_46.
+>>
+>> I recently got a bunch of quad-ports RTL8168h/8111h cards with the same version
+>> info that you report, and I'm using these to test EEE kselftests I'm planning
+>> to upstream next week.
+> 
+> Thx for diving into it!
+> 
+>> I tried to reproduce this issue with multiple peers :
+>>  - Intel i350 (igb driver)
+>>  - mvpp2 + marvell 88e1510 PHY
+>>  - mvneta + 88e6341 switch and its internal PHY
+>>  - mvneta + 88e6176 switch and its PHY
+> 
+> I would recommend to use some device having a LPI counter, which report
+> amount of transactions to the Low Power Idle mode (and/or reporting time
+> spent in the LPI). For example LAN7850 support it.
+> 
+> Otherwise, you will need to attach oscilloscope and measure signal on
+> the MDI side. Active EEE will be visible without any advanced equipment.
+> 
+> See:
+> https://youtu.be/jfm0GoPu3jM?si=wHtlgta6Qt2zeJM3&t=1185
+> 
+>> I tested multiple loads: just pings, high-throughput tests with iperf3, mix of
+>> UDP + TCP +  random delays, this has been running for multiple hours each with
+>> this patch reverted, and I didn't reproduce any of these stalls.
+> 
+> The combination of tx-timer configurations and link-speed should be correct.
+> In the 1000Mbit mode, the link will be switched to the LPI , only if
+> both timers on both link sides are agree. Means, if peer A has short
+> tx-timer and other side has long or infinite timer, then LPI well be
+> never activated. Active EEE do not mean active LPI.
+> 
+> In 100Mbit mode, we will get separate LPI behavior on each pair. And
+> may be higher chance to trigger something.
+> 
+>> Any chance the original problem was on the link-partner side maybe ?
+> 
+> It can be very high chance.
+> 
+> Other questions is, if the system has external or internal PHY. If
+> external, do it has active SmartEEE?
+> 
+>> What was the partner's HW (PHY + MAC) in that case, and what kind of traffic
+>> did you use to trigger that ?
+> 
+> I guess, any traffic with measurable LPI effects. If you can measure
+> MAC+PHY power consumption (or at leas system wide power) it will be
+> great.
+> 
+> Except of this, I can imagine that cable length and/or injected noise
+> can trigger some of issues.
+> 
+>> It's not very urgent on my side, I have enough i350 ports to run the stmmac CI and
+>> the eee tests when they land, but TBH the realtek cards are cheaper, and if I could
+>> use these in my setup to test EEE that'd be awesome :)
+>>
+>> In the meantime, I'll keep running long tests with this patch reverted, see if I can
+>> reproduce that...
+> 
+> Probably you will need to monitor link drop counts and any kind of
+> packet drops (corruptions too).
 
-Thanks,
-Neil
+I've been running extensive tests over one full week now, 24/7 with traffic going
+on with different shapes:
+
+100Mbms, 1G, With different LPI values at both ends, and I haven't reproduced
+any hang here.
+
+Could it be that the peer on the original report wasn't sending the wake word correctly,
+or something like that ?
+
+On my end, I do see a few rx align issues here and there, one such event every 5~6 hours,
+but that's it, no full RX stall...
+
+Can we consider reverting this ?
+
+Maxime
+
