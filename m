@@ -1,71 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797038832;
-	b=PGYnXREPTPzHwwhUi0RzelZscK7TrifGCBJvJzZmtACGSvOsfZGcFTHrSmvm3mqbobEv
-	 RsdJwzLw310w9fmWPG4bk6ZKsNReDMDfyaf80o7PPmUFfn7ys0W5uddyEtNph3nP4LRAy
-	 UIqf7EXzW8BlRVHf992v9oKsPuVvsDvdZWpeTlv5am/UWxLfvuQP2Fj0/rHK2ofLxbySl
-	 27/WjXoRE0molLgv44wM/V7ch+X5fQkS4h7hw/j6OX0hZoFqATeF4aQrO0P0BUdDgjCKA
-	 efay3q1hvbQ5+8P50atJdzIee81vVNtjMpcu0KtSAHzzyMPn0Vf5OoZYhw1Pyl3D4Sg==
+	t=1797038891;
+	b=TlOR8PDmpyvNh35Kv9gs7cCbWf6OM0peRl43TMGuErHrkO3VZgz2nmSc1avalnoMP+sx
+	 BFpH2cA2EhrBr4eHb3y8g44dtGoSw0rWkKGg9DGCVPSGubBYZ6eOd8fPKdSTJ/ThgMFTN
+	 vRJwHPjItmWHE9YhleHKgR01tvB/msmbIrCoixA6vj025iNInt8UWW4ERXbemSBWiuH+C
+	 5HWzERF3E9ENNUTcVVAp9yoOwm01YX0IMxdft9wcHipUvm7or+KFWheIGGBPAjzp/th7+
+	 lVmr0lZvYXJZ2HbNEDvkG+9mUBmxAcaLrMBkSFbzeZ9t8Vn96bbtoGrgNUZUCX5GsBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797038832;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=3Oiubv9Irtm768q/0M2x8Nw0PizJ2gj487FurqiI6sg=;
-	b=DXe/cLTbwracTxbyeO/oG5yCgUapF3jlXAokicbH5uzUO4EaAK3ygGRVMirZ+rsWaouJ
-	 VBYsMMeQ7NFDdL33jz/m4Z/O1s3cT7EMDHYp6zAYmyjDoIdcUHafN9ai+VwVRBz9ZU3Ay
-	 teePaRfQcggol+4e4QHR9HXotwjaQ1dhhPQJNwSxJboiHQ4/S4eoj06bna3c8WhJLXjLD
-	 hbESYK+14eb5pRZLC45v0Qd6pWCM+/QZrpZJPdJSObYdfG2q0yXsyDmxJaqhUFBR7sVQe
-	 iU1k5L6AqGVK1NG0ZeP/rckxAcvS3jPn2tRgiURbII7f9xMKi+Wvm3Bjn8HiJmC0J3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797038891;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=K7G89Co39QwwzsaO1XHfGNKBDJd2y6Q5VXgkamQx+0Q=;
+	b=oGGtxEn+xawLk6jfYNdZZMz3HWclT/Vnt+tqIv9xXhOtVpgL6pSaNORnz++/siUriVdJ
+	 /6AD4HnCz5jTpEq8wRm5AhRrD8qXBYsjBE1ktkAO8lzGec47G6Q6NkqKSF7SHmHXPYWP7
+	 1gKf5KJZvvo7SwViBPdtdtsvFLB//YitTpItqXqk28V/cjffiw5uj9BkzQJNLsb2erCMN
+	 mCy3YMU7ZfRCLxK5IQR7h8fjLSL5Zgxti4Olmm4oG66iDvggVjWusKwfuGFKcQatqiJa1
+	 9Al53m7V4m0eU33Q1qevYKc931iIOy+YdaG99QtLNKMFteVIbqnwlsos4WMX1Qb4Lpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=bNuBGIad;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODXvSdNj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5808A606A31A;
-	Sat, 12 Dec 2026 01:27:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5808A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6BBC606A31A;
+	Sat, 12 Dec 2026 01:28:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=bNuBGIad
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=3Oiubv9Irtm768q/0M2x8Nw0PizJ2gj487FurqiI6sg=; b=bNuBGIadiJl1xF0GILBPv81sdT
-	PdhvLl/ozsBddwszQ6PnqbNMW5XHgvLVO0hV5yIW2pZTwbTbxVlKeNgzlFATh1UQ4aiU7YA/rG6U6
-	pur0Vf1PUm64fa53EmNFwYsOg9RGkcwJtR4T1/u2H6AYy5kmlRK14nZ1s05vk0ngXBs0=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xcBt5-004iLJ-72; Sat, 12 Dec 2026 02:26:59 +0100
-Date: Sat, 12 Dec 2026 02:26:59 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Luo Jie <jie.luo@oss.qualcomm.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	lei.wei@oss.qualcomm.com, quic_kkumarcs@quicinc.com,
-	quic_linchen@quicinc.com
-Subject: Re: [PATCH net-next 2/2] net: mdio: Add AHB MDIO driver for IPQ5210
- SoC
-Message-ID: <275f6ecb-e9e8-48d4-8390-67bdbb7753fa@lunn.ch>
-References: <20261211-qcom_ipq5210_ahb_mdio-v1-0-74e61b918ae2@oss.qualcomm.com>
- <20261211-qcom_ipq5210_ahb_mdio-v1-2-74e61b918ae2@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODXvSdNj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 275661F01564;
+	Sat, 12 Dec 2026 01:28:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797038891;
+	bh=K7G89Co39QwwzsaO1XHfGNKBDJd2y6Q5VXgkamQx+0Q=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ODXvSdNjtv35BXVYXJazv17Rcu03eqz1RsIDoFeAUS2ih8qlxJ8ixUJu82AZp1CY9
+	 FQhjHGuHNZeDFdUcrYlLVPCWmnuKdQ0lnytn1hJv344xK36YCa8iGKN4+ZWW/HVDmS
+	 d8TFWLLugH8ALmjpaFIJlNTSGW2nCCRqwRpzqD0c2SI8UccSFJx0y19BO1hfhxx8o2
+	 di2zwFseyqC9jdD4mIGNt+hevIh0gvKeelNh1ZXG79FMBoycbd9fLKVpM+HckxdFc2
+	 k97tzznKMokMdi2F0TUts41JOuNY+EunHJ70kMmY0pNH5DeHU35SBrnCXxQW4H4Sj8
+	 iGcvMif3gSHSw==
+Date: Sat, 12 Dec 2026 01:28:05 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-iio@vger.kernel.org, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] iio: light: st_uvis25: allocate trigger before
+ request_irq
+Message-ID: <20261212012805.714fb2bb@jic23-hlaptop>
+In-Reply-To: <20261211192511.2247936-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261211192511.2247936-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,91 +61,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-qcom_ipq5210_ahb_mdio-v1-2-74e61b918ae2@oss.qualcomm.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-> +static int ipq5210_ahb_mdio_offset(struct ipq5210_ahb_mdio *priv, int mmd,
-> +				   int reg)
-> +{
-> +	unsigned int offset;
-> +	u32 index;
-> +
-> +	switch (mmd) {
-> +	case MDIO_MMD_PMAPMD:
-> +		index = IPQ5210_AHB_MMD1;
-> +		break;
-> +	case MDIO_MMD_PCS:
-> +		index = IPQ5210_AHB_MMD3;
-> +		break;
-> +	case MDIO_MMD_AN:
-> +		index = IPQ5210_AHB_MMD7;
-> +		break;
-> +	case MDIO_MMD_VEND2:
-> +		index = IPQ5210_AHB_MMD31;
-> +		break;
-> +	default:
-> +		return -EOPNOTSUPP;
-> +	}
-> +
-> +	offset = FIELD_PREP(IPQ5210_AHB_MMD_MASK, index) |
-> +		 FIELD_PREP(IPQ5210_AHB_REG_MASK, reg & 0xffff);
-> +	if (offset + sizeof(u32) > priv->size)
-> +		return -EINVAL;
+On Sat, 12 Dec 2026 03:25:10 +0800
+Yuanfu Xie <yuanfuxie@stu.pku.edu.cn> wrote:
 
-Can that happen? Is the window not sized to allow all 65536 addresses
-in MMD31?
+> st_uvis25_allocate_trigger() requests the threaded interrupt before it
+> allocates the trigger whose pointer the handler dereferences:
+> 
+> 	err = devm_request_threaded_irq(dev, hw->irq, NULL,
+> 					st_uvis25_trigger_handler_thread,
+> 					irq_type | IRQF_ONESHOT,
+> 					iio_dev->name, hw);
+> 	if (err)
+> 		return err;
+> 
+> 	hw->trig = devm_iio_trigger_alloc(dev, "%s-trigger",
+> 					  iio_dev->name);
+> 
+> The driver does not set IRQF_NO_AUTOEN, so __setup_irq() calls
+> irq_startup() and the line is live before devm_request_threaded_irq()
+> returns. The interrupt thread can run from that point on: when the
+> STATUS register reports UV_DA it calls iio_trigger_poll_nested(hw->trig),
+> which reads trig->use_count. hw is iio_priv() of a zeroed iio_dev, so
+> hw->trig is NULL in the window before the allocation, and nothing between
+> the handler entry and iio_trigger_poll_nested() checks it.
+> 
+> Allocate the trigger and set its driver data before requesting the
+> interrupt, so the handler always sees a valid hw->trig. The allocation
+> only needs dev and iio_dev->name, both available at that point, and a
+> failure unwinds through devres as before.
+> 
+> Fixes: 3025c8688c1e ("iio: light: add support for UVIS25 sensor")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-> +static int ipq5210_ahb_mdio_parse_phy_addr(struct device *dev,
-> +					   struct ipq5210_ahb_mdio *priv)
-> +{
-> +	unsigned int count = 0;
-> +	int addr = -ENODEV;
-> +
-> +	for_each_available_child_of_node_scoped(dev->of_node, child) {
-> +		addr = of_mdio_parse_addr(dev, child);
-> +		if (addr < 0)
-> +			return addr;
-> +		count++;
-> +	}
-> +
-> +	if (!count)
-> +		return dev_err_probe(dev, -ENODEV, "no PHY node found\n");
-> +
-> +	if (count > 1)
-> +		return dev_err_probe(dev, -EINVAL,
-> +				     "only one PHY node is supported\n");
-> +
-> +	priv->phy_addr = addr;
+Patch looks good but much less is needed for description. Something simple along
+the lines of:
 
-The binding says only 0 is allowed. There should be a check that addr
-is actually 0. And since only 0 is allowed, you don't need to store it
-in priv.
+The interrupt handler dereferences hw->trig which is allocated after
+the interrupt is enabled. As such a spurious interrupt can dereference
+a NULL pointer.  Reorder so the allocation and setting of the trigger
+drv_data are both done prior to interrupt request.
 
-> +static int ipq5210_ahb_mdio_probe(struct platform_device *pdev)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	struct ipq5210_ahb_mdio *priv;
-> +	struct reset_control *rst;
-> +	struct resource *res;
-> +	struct mii_bus *bus;
-> +	struct clk *clk;
-> +	int ret;
+> ---
+>  drivers/iio/light/st_uvis25_core.c | 14 +++++++-------
+>  1 file changed, 7 insertions(+), 7 deletions(-)
+> 
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, built with
+> the IIO core as modules and with the st_uvis25 driver unmodified. A test
+> module held the probe for 2 s right after devm_request_threaded_irq() with
+> a kretprobe and raised a virtual interrupt from another CPU every 50 ms in
+> that window: the NULL dereference in iio_trigger_poll_nested() followed by
+> the Oops below appeared in 5/5 runs, with the trace landing in
+> st_uvis25_trigger_handler_thread().
+> 
+>  BUG: KASAN: null-ptr-deref in iio_trigger_poll_nested+0x28/0xf0 [industrialio]
+>  Read of size 4 at addr 0000000000000500 by task irq/26-uvis25/85
+>  Call Trace:
+>   <TASK>
+>   kasan_report+0x96/0xd0
+>   kasan_check_range+0x39/0x1c0
+>   iio_trigger_poll_nested+0x28/0xf0 [industrialio]
+>   st_uvis25_trigger_handler_thread+0xcb/0xe0 [st_uvis25_core]
+>   irq_thread_fn+0x45/0xb0
+>   irq_thread+0x275/0x470
+>   kthread+0x1dc/0x220
+>   ret_from_fork+0x3ca/0x530
+>   </TASK>
+>  BUG: kernel NULL pointer dereference, address: 0000000000000500
+>  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+> 
+> With this patch applied the same test gave no report in 2/2 runs, with 39
+> interrupts injected inside the window each time. The module builds with
+> W=1 and with the default options, zero new warnings, and
+> checkpatch --strict is clean. The patch applies to master b3b75d4f18c4
+> with git am, where the order in st_uvis25_allocate_trigger() is unchanged.
+> 
+> A reproducer is available privately on request.
+> 
+> 
+> diff --git a/drivers/iio/light/st_uvis25_core.c b/drivers/iio/light/st_uvis25_core.c
+> index 94d5261b2663..d9d0ff5d09dc 100644
+> --- a/drivers/iio/light/st_uvis25_core.c
+> +++ b/drivers/iio/light/st_uvis25_core.c
+> @@ -192,13 +192,6 @@ static int st_uvis25_allocate_trigger(struct iio_dev *iio_dev)
+>  	if (err < 0)
+>  		return err;
+>  
+> -	err = devm_request_threaded_irq(dev, hw->irq, NULL,
+> -					st_uvis25_trigger_handler_thread,
+> -					irq_type | IRQF_ONESHOT,
+> -					iio_dev->name, hw);
+> -	if (err)
+> -		return err;
+> -
+>  	hw->trig = devm_iio_trigger_alloc(dev, "%s-trigger",
+>  					  iio_dev->name);
+>  	if (!hw->trig)
+> @@ -206,6 +199,13 @@ static int st_uvis25_allocate_trigger(struct iio_dev *iio_dev)
+>  
+>  	iio_trigger_set_drvdata(hw->trig, iio_dev);
+>  
+> +	err = devm_request_threaded_irq(dev, hw->irq, NULL,
+> +					st_uvis25_trigger_handler_thread,
+> +					irq_type | IRQF_ONESHOT,
+> +					iio_dev->name, hw);
+> +	if (err)
+> +		return err;
 > +
-> +	bus = devm_mdiobus_alloc_size(dev, sizeof(*priv));
-> +	if (!bus)
-> +		return -ENOMEM;
-> +
-> +	priv = bus->priv;
-> +
-> +	priv->base = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
-> +	if (IS_ERR(priv->base))
-> +		return PTR_ERR(priv->base);
-> +
-> +	priv->size = resource_size(res);
+>  	return devm_iio_trigger_register(dev, hw->trig);
+>  }
+>  
 
-You know how big the window should be. So validate it here, return
--EINVAL if it is not the expected size, and then you can simplify read
-and write.
-
-	Andrew
