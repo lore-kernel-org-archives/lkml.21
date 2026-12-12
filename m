@@ -1,50 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797057892;
-	b=ShSp9k8E50oXrNQdxq/9PfnlCivnT0fr4bB6vz8E9Xg9tURVzxIRdUJFrhaEyNYMljNa
-	 jYoToRLYD+BjaNoHGcRAM6+z9Lu6GgHDEYYJtp6CVEhXge+YVIXHCmx+dQUbGsDfklH89
-	 XWEFH3AHg5wXU2c0zyLh/SiMahA4BLCGtMBdZMIzIzWoaa+0+OHk8ibbkih2k52Mwn16w
-	 V6xX09oeVa6zupF3OY3uSt1Gg5TtoCwJ+iCs8N0Hkc8kaHQf+EX6hePHydUGhgYJMA8qD
-	 3qd5bobfzqXcFLPtyeLrsyk2hklU239ZXd5Iq7bRSn7I7XP4wrelwKI+1wyuZ+Vz1cg==
+	t=1797057957;
+	b=Ya5TJmfIQksqTCELlL4oti33q2vtMC80H/uh7r1ruks92jplVGdGuo94Lx8zYymqKzwl
+	 CQvMA/6SgMBXpUNYhjuNSVrREW09rZE0VzIFHezTl/C+Ya3tPmmPJam4S3H1Qn2sHe2XQ
+	 5st2+yENvUWnS5Tv16UaINZmW+SZMrLEKNqgSUpprNUqxQyc/8EXmDUFeCUWp2clcW5ro
+	 yn7z5wzlS2jaohsyg+56hYZNrGhwBRdUihBipkeqwL2MjLCCcg34Ws382o8s5jQKP128e
+	 dBHO6BmqVA1/KVoQ+MK/l3pYl7ih75DpJont/+aLe1/N2NLkto6+rSqcagKDMCobDvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797057892;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=JrJ5ODlXK86sF8ex8MKuu2ngDA/k4wWK5y6Ny1q05xQ=;
-	b=p02lJscCWAZ4KDC+X2KTXLRI4i4yaHyZOeiLm41Q4a3dBWOcwRkc6qCYG1WXh/91c5f+
-	 QlNOPI0OrkOfn1VGO9/TvkTokT+FSN3WsXx452PIlkCikFUGCYA06CaR9pz8UsAWDoVq1
-	 o6xSSXgEqxhXQFpsAvkBIsTKGtRVreq8/IqSfjWjQuDqmIpP00FATo5BUsAzJyQmtczlB
-	 ZVpNlk+s/sGIZXAIFuasdQrDYhezi/ECmglEKTFQPJ2bvqPnOU/mFbHUcZOhjzzxt4LyI
-	 96znFx4df1aQ/C28cx0zgQUiF8JSnRVbn2H1c+j5hmvsyejFtVqj0D8sJDeQ2sWJ7Cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797057957;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=8ISv+T8wjdEViQAMkU6J5gYYZrKfc2Vx9MAeuZFq+Mk=;
+	b=UXZ4UDsSuJdqF9Eq5nBe0T93pvqKD5i9tAJmizzmOJa1SfxX0FJvN+Pv0T03FrWFdoQF
+	 mgvck8osNiFKQGz2p+d16s/fIbq91h1hKcLNRd+3RTSt0cvVtls3YuLKbowcrZvRhs8aY
+	 IByTFpMYkF3XOmbOi3V2VhY/MrUYY0G6QMhbJVzD2rPFWOH+MlE0B/WUms+mcOdpN6sad
+	 x5HoPfPbZvuM8ikcAvkLcFV4mkBSc9G7UuJMqE7qHBF/STUBNJOuI4d3Xw9UFxIIAkmW5
+	 BYRgPMTswixyHPg1vksg4k5nM+IZZSQntYrCdV1rsfkBt2KyIDKsLHVOkhwVJQ/qQsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gHrMFnl0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qJn3RtN8;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F786606A31A;
-	Sat, 12 Dec 2026 06:44:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BD60606A31A;
+	Sat, 12 Dec 2026 06:45:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BD60606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gHrMFnl0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DF8D1F00936;
-	Sat, 12 Dec 2026 06:44:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797057892;
-	bh=JrJ5ODlXK86sF8ex8MKuu2ngDA/k4wWK5y6Ny1q05xQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gHrMFnl0cM1uY6cF3ukxzzfF3zNHNKPClIBJVfnR249/Pqqsv4uhC/duALoaUqsul
-	 V4WILKauUVNORiHi9jbeMlmnpUJ+ACRqD36LrhCcM6GL3T81V2S14VHfGnTYr8o5II
-	 ZYxpUb/TaCLOnKUDFjpQxwCpb/SgC+2BZjj6NN/c=
-Date: Sat, 12 Dec 2026 07:33:26 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	jonathan.cameron@oss.qualcomm.com
-Subject: Re: [PULL] IIO: New device support, features, cleanup and fixes for
- 7.5
-Message-ID: <2026121218-owl-traitor-1978@gregkh>
-References: <20261211191836.71b5314a@jic23-hlaptop>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qJn3RtN8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=8I
+	Sv+T8wjdEViQAMkU6J5gYYZrKfc2Vx9MAeuZFq+Mk=; b=qJn3RtN82Vhsicli7/
+	8yQJe5YZ3ezjj0VDz/JwrYATnu2pSkZL3+09CgJk2Nuor12RMUdXk9bZOcnIfJlp
+	JKRDNzC4Y7vMJDOMfMg0jzJ+lVs7yPxxxFwpDD4Hgdrez15xkEHpYS4VAffHhH6a
+	GyIXdS9bsKMyrr03RK1axUGLs=
+Received: from DESKTOP-0QKAPUH.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wBXRTeI7RxrQwqIOQ--.25781S2;
+	Sat, 12 Dec 2026 14:45:35 +0800 (CST)
+From: ZiYue Luo <yyymoon3@163.com>
+To: mamin506@gmail.com,
+	lizhi.hou@amd.com,
+	ogabbay@kernel.org
+Cc: dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Ziyue Luo <yyymoon3@163.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] accel/amdxdna: Fix hwctx use-after-free in amdxdna_cmd_submit()
+Date: Sat, 12 Dec 2026 14:45:24 +0800
+Message-ID: <20261212064524.165914-1-yyymoon3@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,19 +63,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211191836.71b5314a@jic23-hlaptop>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wBXRTeI7RxrQwqIOQ--.25781S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uF1UCw43AFWkAw15XFyxZrb_yoW8KFWfpF
+	W7CrW3ArZ8Jr109a12kr4DurWxAayYvay5Wwn5Gw45ZFykZF1DWry3AryFqF4DGw1xCrZr
+	ursxt3s8Ar1qyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRsmitUUUUU=
+X-CM-SenderInfo: 5111z0trqtqiywtou0bp/xtbC9g+Aomsc7Y9frgAA3-
 
-On Fri, Dec 11, 2026 at 07:18:36PM +0000, Jonathan Cameron wrote:
-> The following changes since commit b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f:
-> 
->   Linux 7.4-rc4 (2026-11-22 14:57:40 -0800)
-> 
-> are available in the Git repository at:
-> 
->   https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git tags/iio-for-7.5
+From: Ziyue Luo <yyymoon3@163.com>
 
-Pulled and pushed out, thanks.
+In amdxdna_cmd_submit(), trace_amdxdna_debug_point(hwctx->name, *seq,
+"job pushed") is called right after srcu_read_unlock(&client->hwctx_srcu,
+idx).
 
-greg k-h
+Once srcu_read_unlock() returns, a concurrent
+DRM_IOCTL_AMDXDNA_DESTROY_HWCTX ioctl running amdxdna_hwctx_destroy_rcu()
+can pass synchronize_srcu(), tear down the hardware context, and free both
+hwctx->name and hwctx. Tracing hwctx->name after unlocking SRCU therefore
+causes a use-after-free.
+
+Move trace_amdxdna_debug_point() before srcu_read_unlock() so hwctx->name
+is accessed while still protected by the SRCU read-side critical section,
+which is safe since trace_amdxdna_debug_point() does not sleep.
+
+Fixes: aac243092b70 ("accel/amdxdna: Add command execution")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziyue Luo <yyymoon3@163.com>
+---
+v2:
+- Drop inaccurate reference to amdxdna_drm_wait_cmd_ioctl() from the
+  commit message. (Sashiko)
+
+Note: This issue was identified during an AI-assisted static code audit.
+The full call chain and preconditions (including amdxdna_hwctx_destroy_rcu()
+freeing hwctx->name and hwctx after synchronize_srcu(), and the tracepoint
+being safe inside the SRCU read-side critical section) were manually traced
+and verified against drm-misc-fixes and torvalds/linux. Compile-tested on
+x86_64 with W=1 and checked with Sparse (C=2); no hardware runtime testing
+was performed.
+
+ drivers/accel/amdxdna/amdxdna_ctx.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/accel/amdxdna/amdxdna_ctx.c b/drivers/accel/amdxdna/amdxdna_ctx.c
+index 888e857ec..0a8ac086b 100644
+--- a/drivers/accel/amdxdna/amdxdna_ctx.c
++++ b/drivers/accel/amdxdna/amdxdna_ctx.c
+@@ -659,6 +659,8 @@ int amdxdna_cmd_submit(struct amdxdna_client *client,
+ 	if (ret)
+ 		goto put_fence;
+ 
++	trace_amdxdna_debug_point(hwctx->name, *seq, "job pushed");
++
+ 	/*
+ 	 * The amdxdna_hwctx_destroy_rcu() will release hwctx and associated
+ 	 * resource after synchronize_srcu(). The submitted jobs should be
+@@ -666,7 +668,6 @@ int amdxdna_cmd_submit(struct amdxdna_client *client,
+ 	 * For here we can unlock SRCU.
+ 	 */
+ 	srcu_read_unlock(&client->hwctx_srcu, idx);
+-	trace_amdxdna_debug_point(hwctx->name, *seq, "job pushed");
+ 
+ 	return 0;
+ 
+-- 
+2.53.0
+
