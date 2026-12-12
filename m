@@ -1,94 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797091189;
-	b=j+cxioH134u8X57NqMRJcJh8LXjrKSt35JDj6l2TsBsITigjFqjqSv8umoTyg9VfBi9o
-	 RQHEEJNDuH9GN8ADbZoMJwjxNHjV1C1ODEm9GW1Gu6dHKJjl65HoMb9nWy8/4IZYiq1Y2
-	 GicWmQEynP8bteV3EsFRe1PLA1bguz2Q+ejoFq0qadaojK4SgB+FEIYG1lszIjPEZnWVl
-	 5JaacrxZlDSssFWtAZWV4o9QCTqgOPV5ZcjbxLakJIjKbR3CcagMawh8vjdW0QuirTWnl
-	 cSVvCCaqiDDPJOw3JBeND4vMW1dPfD2bQCaGtpaHVDVc3LOgKLcVs/43GAs5fuOl9Mw==
+	t=1797091226;
+	b=eW4LoP/EvSJyO92Lu9CjmQ7n5jx5MoDXHxa6DzjKZXSuQLlMv1yy1rnsXp68MvF+Ctr2
+	 2d2zFFIMZ/mHAnNwmN5eqMQ1PBuEpYPoVzKHOMM0zEkTqtm/Vh9KH/0HMszC+McLVYDHs
+	 z0AEcoar1DQLKMftvHeD7dmxC1MuSI47gHJ0mgU4AZIdMVo/s/6aIMvB0uJiqdI/yTLbH
+	 qDFLwnVJOILNtaJ7sCsjNOG45+uR6bBW459Bh9gtrAG2iPXoTe1bdq8LHv6uuru4La1Y1
+	 b2A6zQ5/jzDVc2PP/nONV9t0cHjw8y0V/zG/qFsLnbOjGrIPqlyqOTjtmd0UGFpEHKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797091189;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=cBsZ5FGyL2TNPgtVirhKVeKB25qF4T28F24Bnhbiyno=;
-	b=wCmqsx9zE2C7axZzNTQaOzyw/x3LFvfMZATnR6mSkMXWuh5NzaLbmbqoyLuY1ZnYDoNk
-	 KtFr+rQog0XczfIaccoIJvcM4LrYy7UEhh2pCMumll0AwAIn3ABhqNgSoT8ujCUi7SKFJ
-	 jC+ze/GI4gkZj75xik2Lq3n1J131bVDb4+hQySnygnMctoXmkulu0f9pKK8YVJjtr/cwr
-	 Kl9GrhIP0ZuR8pWdOH5ry6QO2ogA9iftLCqJWophVV72QjyWl7Y1jt1GrVFmzvqvsvYyl
-	 Ie8E7eaSUXC2T8eErcZnxWQnDrC5Q3TFZIOOK1J2e1iEDx5ADEaNPYb0HmUuXE8hUPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797091226;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=4oA6jJRFz9oTx5qIFpMysbWEsokpy6ILzqGNtmFxObU=;
+	b=WszhkM/5m4SU5FKbkXEL90k/cyEjj6yyW8+jrJroxSjlKDfzCOG5mROKonrCTAW3d1yw
+	 /dGs1ELLI7jVUJlfoF0wULp/6Sz11GWqdK1M/GRD4rNuDm477BNHVKYvWFyHItpVgHj4p
+	 3y1+2hvxV8QEO9vx5IKBOqbHGLFKXVWcIarM7Bb5EEVUWeiH8h+F9R0Z2zkoECRtpAT0y
+	 heMLXT2f7cfoxRwX6CPgvSMrZIgVZgBBbk/yA3jHpCiowaDkFNXa6zPS5z2zjXFA/v8ow
+	 kBO5PkLXRZ1WnlVN6i4UO5d93MYF5u6QbsAsaFq3BNeSQIcAN7wk7z/v6lDfitieuOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YOx1IhCD;
-	arc=none smtp.remote-ip=209.85.161.46
-Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=makrotopia.org;
+	spf=pass smtp.mailfrom=makrotopia.org;
+	arc=none smtp.remote-ip=185.142.180.65
+Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 643E0606A325
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 15:59:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 643E0606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YOx1IhCD
-Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-70b875f6f13so2257768eaf.0
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 07:59:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797091188; x=1797695988; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cBsZ5FGyL2TNPgtVirhKVeKB25qF4T28F24Bnhbiyno=;
-        b=YOx1IhCDV5MHIspGbbASGXsD/iY0cCE5sixAL8SQfOEyEvthtrxGURSo+TLxHOyoql
-         1vTdN7jdpTH4J5i7vG1qQW6gohb+/pPJbjXsBk/khRWpIeuQa9bauwODEdfmCYWZ2Bir
-         xUMQnMMLJ7SLb8fH8T5sWN4bjsdzsWr0joy6DodWL+PNAqYju+FXXkYEQbbfNDkCnPKh
-         jMp6AgYCJyYnvcaI+1cSTfM5TqqZcVEfvahe57I/NhFX1S7FEeEND7FxbJxemMjsPhH2
-         GmAG8dbWsuRtLxCHw9C5/uB1wOTC0JFxWSDM472mK/opStb+6O7QalI5fhj9UNQbDiAs
-         U98A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797091188; x=1797695988;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cBsZ5FGyL2TNPgtVirhKVeKB25qF4T28F24Bnhbiyno=;
-        b=ZMXHsDM+ALlpPMNe4xftqh01ElQQYwwVKwyPBDCnwNTpWeHeUxXxrt5sKyzejW6w68
-         HAPHyFeXMT5AQnxO7qIluvpszquejcg3oxLpazKJoThNFnl+qMWUI6zHxHcZqe2uXeTl
-         aZmdc6+Y/IfkYFw3hEEV6hZLzDnTNG+xt0Tdm49lgbt1wInJBCFuODtgBxCZUPmX3HXD
-         NqJpErUw411sgyl8keTb022r9ep0HicNLZLD5qMKPWva5/uKVA8IS/Q/cSqHVQ9YsN9b
-         UyBX8g0JY1Wr0D7mpECynFGhWDSASFWgcMeTC6eM0iT3ChViSNuJJQZ2ULiWXogsnapc
-         Pseg==
-X-Forwarded-Encrypted: i=1; AL+hErGsnNajn0R6UXZ2gLFKy9cdROMKxBTokqdEy5/40RpAm12Pjsrk+W4eG3hg909LsM0hvMtjBMWATOdzLZE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8FF++73XOeVzfzPTvMsCHAeUrAL/lVTUcBlMFLujqfYgUo1uRq
-	aQEypsD2hCYypJ5MYJdJ/Y0AqdkrOHTEZsQKjK09wuz7Z2IAGQEfTP86
-X-Gm-Gg: AZFdTZdp5NbWAep6Enr1MNihfE8oJjY+IEtDrgYy2GeJYhh9IudMpXT8flmAOCJzPPi
-	Et1ciVinVcWyO1OVICYuu9iVc5z0egwnGU26VAC89vLYmbxMSwSVY4Ce/YZ40acLUG/E9mzG4Gz
-	egYEtyTeTo0kI/15nUgQk9wrUu/+83NOrMUcnq7i78rzxam0BBjYPD5ABhqGzwSPUVk/R1ADYjq
-	UVeyS9iKB6vr0iB5Cnuf3Q3BLNHdaYugfH0EGofvErwydzsvdzskdNApP/hzrMtc/aaW+nkrP5g
-	Np9NqMl3TOc/hmCzrKQ3+pvyqMzNSgbNJDxOE3YeFb3iO+S/pCHmdZ3KXIvYNoSC7hd8kAI1h/O
-	ijyuAHOrI0dpk1yV8whjRFA1WlVvraHQ1edA+M8ou/M1avdiA6N7kqGoVIDhrIT16Y0M6m/O+Ln
-	WL57VTr12o8crkwbzRrlMEzi3zByalf52JXTwaN8s9TVRqSu07UxlFX9hRAogAazo2kn9QX0Jio
-	sUs0G0oxb7zt2UowrubrhaPsEftGgGZ1BIipbEFIBFd1eOEEWdupia7d9GFXSMo/Rfbb0hub2SX
-	fvWTPLcowO43fvcumD6zoI4tYsDyGKNjEHS751wWxy+w0CTbwO+Yv6Y7YifPPaWqqPVBdYaRfwM
-	f4hiVUJL06UYZQ4OebpaoZynVDTifRtE+vn85mAWZgpw0aL+h+vPcZh73GsTimtpI66U=
-X-Received: by 2002:a05:6820:2016:b0:716:c04a:4771 with SMTP id 006d021491bc7-71c5fb9c06cmr1876233eaf.24.1797091188016;
-        Sat, 12 Dec 2026 07:59:48 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff50423ce4sm644951fac.0.2026.12.12.07.59.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 07:59:47 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: Juergen Gross <jgross@suse.com>,
-	Stefano Stabellini <sstabellini@kernel.org>
-Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
-	xen-devel@lists.xenproject.org,
-	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH] xen/pvcalls: don't trust data grant refs and ring order from the backend
-Date: Sat, 12 Dec 2026 15:59:37 +0000
-Message-ID: <20261212155943.905304-2-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B770606A31A;
+	Sat, 12 Dec 2026 16:00:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B770606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xcNvE-000000005KZ-1OAy;
+	Sat, 12 Dec 2026 16:00:16 +0000
+Date: Sat, 12 Dec 2026 16:00:13 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: Mehdi Djait <mehdi.djait@linux.intel.com>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>, Bryan O'Donoghue <bod@kernel.org>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Gerald Loacker <gerald.loacker@wolfvision.net>,
+	linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Cc: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
+Subject: [PATCH v2 0/6] media: rockchip: rkcif: recover from a lost MIPI line
+Message-ID: <cover.1797085955.git.daniel@makrotopia.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,90 +58,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-The data interface page of an active socket is granted to the backend
-writable, and the frontend keeps the data grant refs and the ring order
-only in that page. On release and remove it reads them back to end the
-data grants and to free the data ring. A malicious backend can rewrite
-them, so the frontend ends other grants, frees the still-granted data
-pages for reuse, or frees a wrongly sized range. Keep a private copy of
-the data grant refs, and free the ring with the order the frontend
-allocated it with.
+The VICAP MIPI DMA ends a frame after the configured number of lines
+and the sensor frame start does not reset that count. A line dropped on
+the CSI-2 link therefore leaves every later buffer composed of the tail
+of one frame and the head of the next, with the Bayer phase flipped
+when the offset is odd, until the capture is restarted. This was seen
+on an RV1126 (same VICAP MIPI block as the RK3568) with an IMX415 after
+a night of streaming, and it can be provoked at will by shortening the
+D-PHY settle time for a second.
 
-Fixes: 235a71c53903 ("xen/pvcalls: implement release command")
-Fixes: 9f51c05dc41a ("pvcalls-front: Avoid get_free_pages(GFP_KERNEL) under spinlock")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
----
-An LLM helped me write this patch and run this reproduction test.
+The series makes the capture notice the slip and recover, and makes
+the two blocks involved report what they see:
 
-Tested on xen/tip for-linus-7.4a 2b66f2cc7532, as an HVM guest under
-QEMU's KVM Xen emulation. A local, test-only pvcalls backend rewrote the
-data interface page before answering RELEASE, and a test module opened,
-connected and released one socket (nothing in the tree calls this API).
-Without this patch, with ref[] rewritten, all 16 data grants could still
-be mapped after the release, and page_poison=1 caught the backend's
-writes to the freed pages (3/3). With ring_order + 1 and DEBUG_VM (4/4):
+- patch 1 makes a stream stop wait for the capture before it stops the
+  source, and replaces the subdev state mutex taken on the stop path,
+  which the interrupt handler calls, with a spinlock around the shared
+  interrupt registers;
+- patch 2 writes the interrupt enable register from the sources the
+  streams use, as it comes out of reset with all 27 sources enabled;
+- patch 3 enables and counts the VICAP error interrupts in debugfs;
+- patch 4 reads the line counter at every frame start and restarts the
+  stream through the existing stop and start paths once two frames in
+  a row show an offset, as the runtime suspend in between is what
+  resets the counter;
+- patch 5 programs the DMA write priority the vendor driver uses;
+- patch 6 lets the Synopsys CSI-2 receiver request its err1 and err2
+  interrupts and count the error classes in debugfs.
 
-  page dumped because: VM_BUG_ON_PAGE(page_ref_count(page) == 0)
-  kernel BUG at include/linux/mm.h:1990!
-  free_pages_exact+0xd8/0x150
-  pvcalls_front_destroy_active+0x229/0x300
+Tested on an RV1126 board (vendor DT, rkcif and dw-mipi-csi2rx with
+local RV1126 compatibles) with the fault injection described in patch
+4; the RK3568 and RK3588 register layouts for the error bits and the
+line counter come from the vendor kernel and are untested here, and the
+RK3576 keeps its current behaviour for the new parts. Alex Mihaylov
+reported that the v1 stop path fix resolves the stop deadlock he hit on
+an RK3568 [1].
 
-With it, no grant could be mapped and nothing was reported (3/3 each).
-As with d33846c8dcc0, this only matters if the backend is not trusted.
+The patches were written with an LLM coding assistant (Claude Code)
+working under my direction, from the prompts "find out why the picture
+shifts after a night of streaming and fix it" and, for this version,
+"address the review comments as the reviewers suggested". It traced the
+faults on the board with a debug module and register dumps, wrote the
+code and the commit messages and built and tested the changes; I
+reviewed all of them.
 
- drivers/xen/pvcalls-front.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Changes since v1:
+- patch 1 (v1 2/6): moved to the front; the stream stop disables the
+  source after the capture has stopped (Mehdi); scoped_guard() and the
+  lock renamed to irq_reg_lock (Michael)
+- patch 2 (v1 1/6): the enable register is written from the streams'
+  mask at stream start and stop instead of being masked after reset and
+  resume (Michael); rkcif_runtime_suspend() is no longer touched
+- patches 3 to 6: rebased onto the RK3576 support, the GREY/Y10 formats
+  and the D-PHY testclr fix; the RK3576 has no error table, no line
+  counter and keeps its MIPI control value
 
-diff --git a/drivers/xen/pvcalls-front.c b/drivers/xen/pvcalls-front.c
-index 3e7aa807c317..f9ca96a1c107 100644
---- a/drivers/xen/pvcalls-front.c
-+++ b/drivers/xen/pvcalls-front.c
-@@ -63,6 +63,8 @@ struct sock_mapping {
- 		struct {
- 			int irq;
- 			grant_ref_t ref;
-+			/* The backend can write ring->ref[], so keep a copy */
-+			grant_ref_t data_refs[1 << PVCALLS_RING_ORDER];
- 			struct pvcalls_data_intf *ring;
- 			struct pvcalls_data data;
- 			struct mutex in_mutex;
-@@ -277,7 +279,7 @@ static void pvcalls_front_destroy_active(struct pvcalls_bedata *bedata,
- 	}
- 
- 	for (i = 0; i < (1 << PVCALLS_RING_ORDER); i++)
--		gnttab_end_foreign_access(map->active.ring->ref[i], NULL);
-+		gnttab_end_foreign_access(map->active.data_refs[i], NULL);
- 	gnttab_end_foreign_access(map->active.ref, NULL);
- 	free_active_ring(map);
- }
-@@ -387,7 +389,7 @@ static void free_active_ring(struct sock_mapping *map)
- 		return;
- 
- 	free_pages_exact(map->active.data.in,
--			 PAGE_SIZE << map->active.ring->ring_order);
-+			 PAGE_SIZE << PVCALLS_RING_ORDER);
- 	free_page((unsigned long)map->active.ring);
- }
- 
-@@ -426,10 +428,12 @@ static int create_active(struct sock_mapping *map, evtchn_port_t *evtchn)
- 	init_waitqueue_head(&map->active.inflight_conn_req);
- 
- 	bytes = map->active.data.in;
--	for (i = 0; i < (1 << PVCALLS_RING_ORDER); i++)
--		map->active.ring->ref[i] = gnttab_grant_foreign_access(
-+	for (i = 0; i < (1 << PVCALLS_RING_ORDER); i++) {
-+		map->active.data_refs[i] = gnttab_grant_foreign_access(
- 			pvcalls_front_dev->otherend_id,
- 			pfn_to_gfn(virt_to_pfn(bytes) + i), 0);
-+		map->active.ring->ref[i] = map->active.data_refs[i];
-+	}
- 
- 	map->active.ref = gnttab_grant_foreign_access(
- 		pvcalls_front_dev->otherend_id,
+v1: https://lore.kernel.org/linux-media/cover.1793702189.git.daniel@makrotopia.org/
 
-base-commit: 2b66f2cc753243a6adb3e9a5c038b0fc59ba7ec9
+[1] https://lore.kernel.org/linux-media/72ed4979-2f8a-41f6-846d-496a6f577ed2@rambler.ru/
+
+Daniel Golle (6):
+  media: rockchip: rkcif: fix the MIPI stop path
+  media: rockchip: rkcif: write the MIPI interrupt enable mask
+  media: rockchip: rkcif: count the MIPI capture errors
+  media: rockchip: rkcif: restart the MIPI DMA when it slips
+  media: rockchip: rkcif: raise the MIPI DMA write priority
+  media: synopsys: csi2rx: handle the error interrupts
+
+ .../rockchip/rkcif/rkcif-capture-mipi.c       | 217 +++++++++++++++---
+ .../platform/rockchip/rkcif/rkcif-common.h    |  25 ++
+ .../media/platform/rockchip/rkcif/rkcif-dev.c |   5 +
+ .../platform/rockchip/rkcif/rkcif-regs.h      |   2 +
+ .../platform/rockchip/rkcif/rkcif-stream.c    |  70 +++++-
+ .../platform/rockchip/rkcif/rkcif-stream.h    |   2 +
+ .../media/platform/synopsys/dw-mipi-csi2rx.c  | 122 +++++++++-
+ 7 files changed, 401 insertions(+), 42 deletions(-)
+
+
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
 -- 
 2.56.1
-
