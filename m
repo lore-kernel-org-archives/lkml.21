@@ -1,96 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797091787;
-	b=vHKas1LPHzisRDSKfx203Wireok9immp40PsupdRjpiWQB17s2GvNGnojW0Olqx2w1qZ
-	 /7BfmQqQWWjZ2cS0zdbdkpWUvXaAe5lEsfYGO+L0/KKvNTmLFXYnWpPZkhM6mUJ7jyTFN
-	 YQjhs56jaGSXGD8ywqdWgdFO2U6uvnDbF2qaei9NTIHLVA7dKvxRiF3ZkCGQt0sp6l3bN
-	 crbjY7UVoM6wy08x1XSmZdm0/+zFTpZQsKy3ReLNKGETuQth4o+urCjv9emSO1ndrvfAX
-	 QFIsoq8DfMd3qr/w85fqBqxfGDAX8uU9jY/Oypx0+SVdQ0ftWhCmqBpDA5mj/dHTgBw==
+	t=1797091950;
+	b=3SKqUCpVgmjQ6W+PqqEW8HlZCgb3JljqrE2hw7SKPAZdpG53y88sfdcjhrrceYUHjlT0
+	 syH8Ojqw9ZGQ0pO7tzvIwaLeG4Qs7tsrPGihJM2DLHynZrmZ/JMaZzDwow+Ybka0CahIe
+	 8ax/js/3FCq3BX5DdviggE8Kh/Lj1BcwpGcMNLcnIEqQtn6iFbO+v/LXTjGxzkyqQ0xAX
+	 Ua76ujP4aEa6YnmFL92mv/BehQzdR/XlR5QG+9UV5kizELnIfbCNmnbgO6BNg1eBq7TAo
+	 b/0vTEwW6yl1wlaisp/5dY1YXzEwmFCFbKWrsnO+HgcXd+ZLACJCm1q7uh6UiAA9kqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797091787;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=grKvxRXhW30VSqJW+zhTjTB1bPMMHzFLtTu/mTUReFo=;
-	b=QrWzqYTaZfq4O5HsWngTl30zHqf5TxfVqN9Kr62gv+xbjIe5E/U29lTNg8B42McJXA8H
-	 Ld5S6cUTmvcxOuAGmKPyAIZgkhen2UG68AM/A/n+eKe8tKL/p7Z8NZ/4SdCuOT2RD19jc
-	 9pAMpYn+vGeYagTWA1JwtiKI8e4/7UVpQl7yp9/WxULenhLdNpTmB54RFQE1a23X5hD8j
-	 P16zmZn9ULBVIeOWGw46zMoiQ2NRbbnPCZqlqtIO83vH+iaib1SHJmLQzvKwPVcnkVW8c
-	 9kUw23MMIo/H6Iw5taNn0CiK3z88HlOjTVSJRahGIYULc0m0M3h4CnGOl0JjAgr1M/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797091950;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=GNlhQJkH9DDbwBGmDnWyMGZOpaTmkTq8CG3zE/ftpP0=;
+	b=fIf1UGHDeSn6yJkVmiooGrNzynwfD/9t4WInfUkGlJ7mFoulXBPyUDhwMt+s2Q/woPwB
+	 XWgw/DRwjwklxpctuQeXslMRCySh8s9meBb8pirTwAPETVFRE32v1xvoG9UOSbFzkIxcl
+	 WtvXVV8e/yq1/rDxTUTlOi0lRshFFWUx5RjBXc2qdDL9xf2pREEUp+8QjFic9+S01XWZy
+	 6sA2sQ1kdBDZdZPR4zQvsQv9Euj3z29zt8ZeoWFudQznPcOTr8vBymlsOq48+zB0/spyP
+	 VDS6ItnvQIs2d8C42VEtP3bOVfp/gK7Y/vGo3tbQVjT4ULaUaK+FZlpL1rWTvQ13yuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FQDFCfCj;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CBREvoMq;
+	arc=none smtp.remote-ip=95.215.58.155
+Received: from mta1.migadu.com (out-155.mta1.migadu.com [95.215.58.155])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3244E606A325
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 16:09:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3244E606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F22BC606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 16:12:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F22BC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FQDFCfCj
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-492f0a1b685so1216846f8f.0
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 08:09:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797091785; x=1797696585; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=grKvxRXhW30VSqJW+zhTjTB1bPMMHzFLtTu/mTUReFo=;
-        b=FQDFCfCj90ByatDv6lAkoOL9GX4tbLqfTVYJnvIp6tNGkidKl2bhkN91/FXEAq/DQZ
-         QvfmXmSqArMUFSWSAWGhL1lp/HkRR84QFZLbjPvkbS5MbJJoiSPFSF4XfTg+PkvqPWqb
-         YabY8PG7nS4yD8Agz05RvKX/Im2EZAkBbLHxa1Thd3W60ksGTHtP8//z4dFL49K29Xfk
-         h7vnUdLVabdIMoSRB0SuWJo6uKHdRoEsDXNEd5z4FKSPz/uBlehPBFAO+BUY4FRYBlA/
-         qwo9QAoYBAaseuG1znnBhUU+3L/NKJEFNcZ20wVvYeojJeXjQh8ys3+9ItHcJQ9oDe4V
-         BzKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797091785; x=1797696585;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=grKvxRXhW30VSqJW+zhTjTB1bPMMHzFLtTu/mTUReFo=;
-        b=uqsD5+ApJvhCEdzGF7EBSU0ftEERbzBP/Hy7/KmzHZlqb+ot6CLT7JflYzz34+I6zq
-         Jdd2Za1ouqUOqi3lfHif6loshk1yIPpRcI1UxfJUx4cGTem4/SM+TYgeI58/JLoNCcgR
-         Ys5vBC/d2nqQPY8vDaQFG3ET97qNTOB9WEzWgBbOEGOiRNnWzCj3iXxdqHBmHuypMFQ/
-         l9zljPmQ/90Thx9whgiZ9zifUldtIQgTfiHq6ZeHEb1qkzn9vFE2T08XKaiPhWrFzCDj
-         yneOE7vR4dbOay8hrUB5SukM5kkpAxbN+ALJNXqnDQQ+gHjX7O+zUMStWOj6RMzLEWbr
-         pPyQ==
-X-Forwarded-Encrypted: i=1; AL+hErGq1TmHy6dPN/h800dIpd9OTAkwiZui73e5qEIcmXHVqF+DPZqXoZol6BFwRiPHg6OOPOnUbdqaF40kcv8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEK0VIO6g86xQq2/IQOJZyl9OsKQGQfYUyJugoE3JirSJYM2kFd
-	azRPY4t/HVvhnO/IiQdk3gkOktoT4LOKlLLL4sx6I/e+l3YoRqN/V8GcA+aIjNTI
-X-Gm-Gg: AZFdTZfPy6Cl3Jhs1gCgMrFlF0aEQjBG2R8U43WNbzvVlvSe5xA8RY7Yyul+IH+xjwC
-	/A0+i+MrXChuJdIHI/4yMgY9+I5+ZPfnUnyFL5AXfVHxzuwb9TksvK/pFiDf5OSxXYdkkb7BAmj
-	HJv/lpp9mhyjeEPfwCzYH0JWBc+nYzfL/n4lu5/eMRqKr302DFqDEkmEFFxoZ72SfWIofiiOPUR
-	2cl0pXAVESfE2cgSvTtmtpicArtUXYmNsxseMtFOC1TvH5HiP9PhrbUeQk0sYrF5tQZpIenWlNn
-	LPubegKDYy8/mpXojTXRnct0hYXLtONttEmbWPgmZAlBvFjwllTRYv9mCW1adHNEc/1dxx+YUC7
-	owGl4oa8lie4TlkJJcl9lxCZCEjTynonb9CTb/7sgjAs3IiFRRaxNqx9kdZrp8LwxrJltijafzV
-	MHBAuOXH9d0IeDs5SKCU/MDvUk51Hzu88OSuE/cwQN7WcWszASuqkqPQ+TtSEvgy8N7agJx01wI
-	XXxBDnsXoA1lBCqdoFrd/43nMngwzCf6Wv+s4W7eq4Al9snbN6ax4mGZn29A/xQW5Xgw6ppgs53
-	y62MiuJN/Cv4SRx/ttSn6gN4/Vs8J8YoZxwHMj/6PltSeYhwqlo8aA==
-X-Received: by 2002:adf:e001:0:10b0:4aa:812f:4cc6 with SMTP id ffacd0b85a97d-4e4e5a5217bmr2668176f8f.22.1797091785304;
-        Sat, 12 Dec 2026 08:09:45 -0800 (PST)
-Received: from center.. ([131.189.143.225])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430b7ceasm13173310f8f.58.2026.12.12.08.09.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 08:09:43 -0800 (PST)
-From: Orgad Shaneh <orgads@gmail.com>
-To: richard@nod.at,
-	miquel.raynal@bootlin.com,
-	dwmw2@infradead.org
-Cc: linux-mtd@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v2] jffs2: check the data CRC of a node in RAM, not through point()
-Date: Sat, 12 Dec 2026 16:09:41 +0000
-Message-ID: <20261212160942.141693-1-orgads@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-263333@kernel.org>
-References: <20261211114851.3803152-1-orgads@gmail.com> <sashiko-outbox-263333@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CBREvoMq
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=JiQ2YwZQz6ON0sbGtbQhCGRO5G/DWXECrVuubC0Lcfg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797091947; v=1; x=1797696747;
+ b=CBREvoMqXctGDEKD7YC6bwy3NewL/9zZ0jNEK6fUNRH2O/5fNV0BP/ehdial8gNSUuk+Mv79
+ 0QIyIOq0777gu6yIss+qqBBqTlG9WsrT6G+8c0xm1/vuwhXCxG6Dj9YLfyFDnBTbuZxUbdpZDDZ
+ 8vcmZkJnX84b914/pIFFnzww=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id d0234226b9e69320;
+	Sat, 12 Dec 2026 16:12:26 +0000
+X-Mizu-Trace-ID: d0234226b9e69320
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,23 +56,202 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 2/2] iio: imu: Add driver for QST QMI8658C
+From: Siratul Islam <siratul.islam@linux.dev>
+To: NanamiKite <nanami@yosoro.hk>
+Cc: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261212-qmi8658-v2-v2-2-05e7dc8d1a7d@yosoro.hk>
+References: <20261212-qmi8658-v2-v2-0-05e7dc8d1a7d@yosoro.hk>
+ <20261212-qmi8658-v2-v2-2-05e7dc8d1a7d@yosoro.hk>
+Date: Sat, 12 Dec 2026 22:12:04 +0600
+Message-Id: <179709192435.8936.17878739446845630260.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openssh-sha256; t=1797091939; l=5568;
+ i=siratul.islam@linux.dev; h=from:subject:message-id;
+ bh=JiQ2YwZQz6ON0sbGtbQhCGRO5G/DWXECrVuubC0Lcfg=;
+ b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+/WbDJbmZCHSQKMbMrWYNr61BdGVW
+ 3NQdfyhdtvQb5IAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
+ QOeajfsaQW/g3T6/BJeG0e6SXhjq6iI2JMQQMrT6R0ZHMG2JOqVt47q5mEb+15gUxc5I0GHDku7
+ duZ0Vj81iXQM=
+X-Developer-Key: i=siratul.islam@linux.dev; a=openssh;
+ fpr=SHA256:4URYBhQs9vb0OrhRK81uLHzlUhHomCc1AVj7iJwN1OE
 
-> Neither physmap-core nor Octeon's flash_setup sets map->cached, so an
-> uncached AMD NOR no longer takes the mtd_point() path.
+> Add an I2C IIO driver for the QST QMI8658C 6-axis IMU [1], supporting
+> 3-axis accelerometer, 3-axis gyroscope, and die temperature reads along
+> with scale, shared 6DOF ODR configuration, and mount-matrix.
+> 
+> None of the existing drivers under drivers/iio/imu/ or the QST
+> magnetometer drivers (qmc5883l, qmc6308) match this hardware: the
+> QMI8658C uses the QST/FIS2108 register map (WHO_AM_I 0x05 at 0x00,
+> CTRL1..CTRL9 at 0x02..0x0a, contiguous 16-bit output registers at
+> 0x33..0x40, soft reset 0xb0 to 0x60, and coupled 6DOF/accel-only ODR
+> encodings).
+> 
+> This initial submission covers I2C direct-mode reads with both sensors
+> enabled while bound; hardware FIFO buffering and runtime PM are left for
+> follow-up patches.
+I thikng the reasoning for a new driver in the cover letter should be
+enough.
+> 
+> Link: https://www.qstcorp.com/upload/pdf/202210/13-52-27%20QMI8658C%20Datasheet%20Rev%20A%20%281%29.pdf # [1] datasheet
+> Signed-off-by: NanamiKite <nanami@yosoro.hk>
+>
+...
+> +#define QMI8658_WHO_AM_I_VAL		0x05
+> +#define QMI8658_RESET_CMD		0xb0
+> +
+> +#define QMI8658_RESET_DELAY_MS		20
+Why define this as MS but the following as US?
+> +#define QMI8658_READY_POLL_US		(10 * USEC_PER_MSEC)
+> +#define QMI8658_READY_TIMEOUT_US	(500 * USEC_PER_MSEC)
+> +
+> +#define QMI8658_TEMP_SENSITIVITY	256
+> +#define QMI8658_ODR_6DOF_MIN_REG	8
+> +
+> +#define QMI8658_DEFAULT_ACCEL_FS_IDX	0 /* +/-2 g */
+> +#define QMI8658_DEFAULT_GYRO_FS_IDX	4 /* +/-256 dps */
+> +#define QMI8658_DEFAULT_ODR_IDX		3 /* 224.2 Hz */
+> +
+...
+> +
+> +static const struct regmap_range qmi8658_volatile_ranges[] = {
+> +	regmap_reg_range(QMI8658_REG_WHO_AM_I, QMI8658_REG_REVISION_ID),
+You sure these are volatile?
+> +	regmap_reg_range(QMI8658_REG_CTRL9, QMI8658_REG_CTRL9),
+> +	regmap_reg_range(QMI8658_REG_STATUSINT, QMI8658_REG_GZ_H),
+> +	regmap_reg_range(QMI8658_REG_RESET, QMI8658_REG_RESET),
+This too?
+> +};
+> +
+> +static const struct regmap_access_table qmi8658_volatile_table = {
+> +	.yes_ranges = qmi8658_volatile_ranges,
+> +	.n_yes_ranges = ARRAY_SIZE(qmi8658_volatile_ranges),
+> +};
+> +
+...
+> +
+> +static int qmi8658_set_samp_freq(struct qmi8658_data *data, int val, int val2)
+> +{
+> +	unsigned int odr_field;
+> +	u8 ctrl[2];
+> +	int idx, ret;
+Reverse xmas tree. Or if you like the "int ret" to be the last, declare
+it separately.
+> +
+> +	idx = qmi8658_find_table_idx(qmi8658_samp_freqs,
+> +				     ARRAY_SIZE(qmi8658_samp_freqs),
+> +				     val, val2);
+> +	if (idx < 0)
+> +		return idx;
+> +
+> +	odr_field = QMI8658_ODR_6DOF_MIN_REG - idx;
+> +
+> +	guard(mutex)(&data->lock);
+> +
+> +	ctrl[0] = FIELD_PREP(QMI8658_CTRL2_ACCEL_FS_MASK, data->accel_fs_idx) |
+> +		  FIELD_PREP(QMI8658_CTRL2_ACCEL_ODR_MASK, odr_field);
+> +	ctrl[1] = FIELD_PREP(QMI8658_CTRL3_GYRO_FS_MASK, data->gyro_fs_idx) |
+> +		  FIELD_PREP(QMI8658_CTRL3_GYRO_ODR_MASK, odr_field);
+> +
+> +	ret = regmap_bulk_write(data->regmap, QMI8658_REG_CTRL2,
+> +				ctrl, ARRAY_SIZE(ctrl));
+> +	if (ret)
+> +		return ret;
+> +
+> +	data->odr_idx = idx;
+> +
+> +	return 0;
+> +}
+> +
+...
+> +
+> +static const struct iio_info qmi8658_info = {
+> +	.read_raw = qmi8658_read_raw,
+> +	.write_raw = qmi8658_write_raw,
+> +	.write_raw_get_fmt = qmi8658_write_raw_get_fmt,
+> +	.read_avail = qmi8658_read_avail,
+> +};
+> +
+> +static void qmi8658_power_down(void *ctx)
+> +{
+> +	struct qmi8658_data *data = ctx;
+> +	struct regmap *map = data->regmap;
+> +
+> +	regmap_write(map, QMI8658_REG_CTRL7, 0);
+Could this "0" be more readable as a define or with a comment?
+> +	regmap_write(map, QMI8658_REG_CTRL1, QMI8658_CTRL1_SENSOR_DISABLE);
+> +}
+> +
+> +
+...
+> +	/* Soft reset: ~200 us startup (Section 3.3.1) + max 15 ms init (Table 7, Section 7.4) */
+> +	fsleep(QMI8658_RESET_DELAY_MS * USEC_PER_MSEC);
+You can do this multiplication at the definition instead of callsite.
+> +
+> +	ret = regcache_drop_region(map, QMI8658_REG_CTRL1, QMI8658_REG_CTRL8);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Enable auto-increment and clear default big-endian bit */
+> +	ret = regmap_write(map, QMI8658_REG_CTRL1, QMI8658_CTRL1_ADDR_AI);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to configure CTRL1\n");
+> +
+...
+> +	ret = devm_regulator_get_enable(dev, "vdd");
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to enable vdd regulator\n");
+> +
+> +	/* POR: ~200 us startup (Section 3.3.1) + max 15 ms init (Table 7, Section 7.4) */
+> +	fsleep(QMI8658_RESET_DELAY_MS * USEC_PER_MSEC);
+Ditto
+> +
+> +	ret = qmi8658_chip_init(data);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = devm_add_action_or_reset(dev, qmi8658_power_down, data);
+> +	if (ret)
+> +		return ret;
+> +
+> +	indio_dev->name = "qmi8658c";
+> +	indio_dev->info = &qmi8658_info;
+> +	indio_dev->modes = INDIO_DIRECT_MODE;
+> +	indio_dev->channels = qmi8658_channels;
+> +	indio_dev->num_channels = ARRAY_SIZE(qmi8658_channels);
+> +
+> +	return devm_iio_device_register(dev, indio_dev);
+> +}
+> +
+> +static const struct of_device_id qmi8658_of_match[] = {
+> +	{ .compatible = "qstcorp,qmi8658c" },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(of, qmi8658_of_match);
+> +
+> +static const struct i2c_device_id qmi8658_id[] = {
+> +	{ .name = "qmi8658c" },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(i2c, qmi8658_id);
+> +
+> +static struct i2c_driver qmi8658_driver = {
+> +	.driver = {
+> +		.name = "qmi8658",
+The part you are adding support for is "QMI8658C". So it should say that
+here as well as in the filename.
 
-Octeon's flash_setup sets it in mips-next: b28fa14015b4 ("MIPS: Octeon:
-flash: use the simple map accessors without a shared eMMC") sets
-map->cached to map->virt. With both trees the board takes the point()
-path again. The numbers were taken when cfi_amdstd_point() returned
-map->virt; it now returns map->cached, the same address, so the reads
-are the same. v3 says the board needs the mips-next patch.
+-- 
+Best regards,
+Sirat
 
-> The list of pointable MTDs also omits mtdram, phram (when cached),
-> slram, pmc551, and uclinux.
-
-Right, I listed only the flash ones. Those are RAM-backed, where a
-buffer costs a copy that point() saves. v3 lists them:
-https://lore.kernel.org/all/20261212160922.141565-1-orgads@gmail.com/
-
-Orgad
