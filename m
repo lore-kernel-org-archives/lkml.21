@@ -1,115 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797053410;
-	b=npnvMezmIwL+msFOHfp2TVV8v4zSMvM/8ZAPQJtDp4cCmK/PpUc4fuh5OZlMT3FSzwVg
-	 W+SjlQ+yRAFfMf24WtBdPbocTOI66qFfwilL6P7jqmG/9QOzmYDUG0O+Um9qcmzOnWWgE
-	 vYveQIdIwoB5ObvUTqK6ON/Ngl7J4GAFshkKswq4XKyUiB/fNcaHonpWv58TRdtjSsWa8
-	 EEJ0bhr6j92NqghEhMKYdHYfskac1leoRmaVNLiCN8NSDzJdSmrvVKizAEomD61hJL/gV
-	 jBCYrCSP2zR8P1rcyfYyP1i75tlyl3m/vtuOd5B9aVJt+rfOgJlCRrS1cP/AHd5Rm2A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797053410;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=7NUj0v/VbshGYzOv14xXqpyOppqVwEbgStX/5te5VKA=;
-	b=AZNDD4tMtbwQGJMBxBwL8rsPXBCpThcJ4m6rsvXQoU/O2W32wZHTxwOZwmYkDEElQ7p8
-	 wwR5P32UkNSohAsKwDl/+rd+3eSl78LchQ4hVJ5Ca6PEQ/6GKQxkXJU9uKMJ8hgnQUN0S
-	 awSll8h/jOe9piW22Mi623KbsYrGAD+k8tsKM6zcR2HCa6uXQ8Yb3hKgwfL3oG36AwGTP
-	 kREkQCnbYW+hMxuGIoanG1lGLTGjtyIydD2p7BGGf8FX/ocXTtw3sBv22hLbXzgwjQu+J
-	 Ny9W6NNpJ0uX2ygY1fHLahYD7hKNh8rFmGtzr6586+rkP4nqMUorPrLg/M3KdnsmWpg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lvkasz.us;
-	spf=pass smtp.mailfrom=lvkasz.us;
-	dkim=pass header.d=lvkasz.us header.i=@lvkasz.us header.a=rsa-sha256 header.s=fm1 header.b=AnM6p6DA;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kFZZ74mZ;
-	arc=none smtp.remote-ip=202.12.124.140
-Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.95
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797054727;
+	b=uGpeeVLPzZT8I+H4OfDnMfLaK6MfoRECc+OWeNzBwFquu9EXl3wKJKvmp3RCVAFRCJgO
+	 p/yi1V+O4qgKLP5eC5K2+y0YKPGs2a3KO5bwHQTTjgixWfubhNmY5dRTksUvvEVs6lupz
+	 GfP73qpEJFjHQ+fO7d2wECEGnaiEKkPgTT3yDa4vFogK+iy2CV369X3YmZR1S9RECLi36
+	 9GE0r+e5Sm6tOawRKRlnfcoIIy12Cutkhh9n89iZmTqn+SSj+35ENOzRCCx3Mj5j+Jo9W
+	 g78vjyQ4zY6WSfHgKIn5bPTQZIpJoVkLFP7uqd4pIycOphYc+earc8wG+fYsb9fRT0g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797054727;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:Date:
+	 Message-Id:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=KYdHGGh+aBLLEZTmgYgBUnm9BkF0bgtSprNDT1gzYoQ=;
+	b=Lnj76fWUnZUFgvhkcmS9338b7ihyuTGXyVxU+Qu57IDchIsO/BBqDHZJ8oLPBKhLvy8U
+	 BXnm/WamHmsesjCepnLnXWtLP945hhDkUiQyPFaLTxs9w2OHfopaVXW2jWkTGkU2+Okvv
+	 hNQy/57AK8qHYgkSVsTNEk8lO+YN3FfBijzQvbCxvmoyJjyYFLzS2PQZG0TjZFvkuZb2W
+	 Yoe1QaCPvVtNWV6lT6NuOAVyS0jjCvWE11nDot0khzWFods7Dju3OVN8Ijf6a9P0Yejpc
+	 9uXAxzeF5mVFgqZTcjCJuWzvJTd0/jsTbm0pPIXRWv2qwUBz7qUuu5Gzvs0C82UdqLw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=vaisala.com;
+	spf=pass smtp.mailfrom=vaisala.com;
+	dkim=pass header.d=vaisala.com header.i=@vaisala.com header.a=rsa-sha256 header.s=selector1 header.b="e/5e+D68";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.95
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11023095.outbound.protection.outlook.com [40.107.162.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0D6B606A329
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 05:30:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0D6B606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=lvkasz.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lvkasz.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3FE2606A31D;
+	Sat, 12 Dec 2026 05:52:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3FE2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vaisala.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vaisala.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lvkasz.us header.i=@lvkasz.us header.a=rsa-sha256 header.s=fm1 header.b=AnM6p6DA;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kFZZ74mZ
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailflow.stl.internal (Postfix) with ESMTP id 535BF1300EA7
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 00:30:09 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Sat, 12 Dec 2026 00:30:09 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lvkasz.us; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1797053407; x=1797057007; bh=7N
-	Uj0v/VbshGYzOv14xXqpyOppqVwEbgStX/5te5VKA=; b=AnM6p6DAxP7GeycAgu
-	SrbRhfX0hIco1Bi251FAmaeqmIIvCwQDq/uRpUa7UcueGN8jaiwgnZUgzF+7TQ6V
-	f1zleEhfqxOFk6WBn/V9Pu7cyzuU+kXqJLAj23BjpnAVK3DjB7xOu8Dl14lqIfn4
-	D8jJIOgPvcE2yZs6MiCQ0ek86vEzFwWKHnM8yZLa8RwtKK9ghCTeTvQt56/Cp73Q
-	8m672jU16tbNtN2qbh7y5XUJLOik7Loqf+hdiTgJoLaWiIDcuMV0ft5IL/0mi5TF
-	BJkzo2McEk60/vEWjyean0Y/Y+HhjIZnwtDb5HgdVGFmKHTlNgZkhNI8DO1IYgeT
-	iw6A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797053407; x=1797057007; bh=7NUj0v/VbshGYzOv14xXqpyOppqV
-	wEbgStX/5te5VKA=; b=kFZZ74mZp/5fIu8LnvSB/zuWxNrcSf16e5vodF9XfDq7
-	flW9QOFEvKCXKVpgNQ0fbGut5ZZQTELCNgv9/hh5BhQsDeii6A9zSjrN6Aqvcu9R
-	x6Vg++u6BD6PxPi3Z0/OG6xWqWhOCzqUlCXQkPgtyxhr+N8fv4r1bGP2vny+Rb8G
-	anjmOR7B5wCyvobRIPwRQFXgL5oPl+qPWsLNZgWhtCMHCwq+umF1wquxty7xeXfl
-	jZ0Yxyt/PwfBNeNy+lOPq1YUWRMUmqTXlhrrOOZ6luyh2LmGvZoob6yf4K0PHUu/
-	IrjSrjExA286rpqbB7HjDb8V1mL882+aA6aM8fvozA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=lvkasz.us a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797053407; d=lvkasz.us;
-	mf=PGtlcm5lbEBsdmthc3oudXM+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:VrJ+glQQc9LC2EjR9EgQvgGgDUvA/P7LIw6Vf1DgO/kjC8S
-	6qm8mXUhM+eWRA6pL4T6f5h5DnB/dNsb51mXbSk/H3vDhAUuJ/Mx8OV+yv9Qd6L5
-	VGNr1AgCnYqhwEKYIlWN98B8tIZ8fdJbS6WrroTBI+cBJN9WI8onvQCselV9+pCE
-	XQ1k+NPDe2sYsyJIGbcQ+1xZW2jmCJ5w3CZRvlUILhRnmZ2Cuc6YPdYscujKFcMP
-	9VroEb2qodtawtdAc7xB5pu8otaWe/bGx0KpKx68W8I49y0lyCz4JQzI51QNctHx
-	Yt42qKH1XSnqPABl0RbqVDjuDwwHnLh0lNsTiHQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:0VIeG7S6CeJ/l3b82zX/rw4LXanA3Hur4SKXeLatb8w=:tPGm6iZpc5DmBL01c6ed9Dh5AWr6lM8FP5MZlAPiKOs=;
-X-ME-Sender: <xms:3tsca966eYhUVziP7GVdlXXr7jrOW_B-xITdYQMpdLhaLrHGj5nMCg>
-    <xme:3tsca2tvkf9S5cY4K1UcD_NbgVtHZr0DLYKidaTRYTCsVIfjV3vOPdYV30DVXyLmt
-    FLpWIoJY0ndqSadhwe2u_I8nL0Cue65qYlmfFc4ZrF_gwBXj7uxi9E>
-X-ME-Received: <xmr:3tsca_3L-8P5QCC3PY8BYDsuOdB1vO-_mT9XqdbtbTgL8MHqsCLpZxSYmsnZzanWTK3WKKtablheIm2NzcPxkJb4IWmft9fSMA>
-X-ME-Proxy-Cause: dmFkZTFFyAMAvZU1wO09ti52+WLyHxji3pczD4/ZE3NZvVX9T9/C04OOXPNockw8DdmL/l
-    pRM4HgQ/1DV38x6vcvpnu0ebCx8j6KqJP/g6DLqLCpAaVxHzJVXBJguW6wJ5NRF6zIddFn
-    /r8ReG5x4jcWIhB4rY2na7+ZzqgvM6Zt/5pNBdhdMm9Y542dGm5eGnQ1t6fMI5l+PSX5l6
-    621uXXqo4tlcKNwSYV1WQxCTiI5yzSadUWUz+4O9fTUfB1glPU3d7/qId8lpEvAMAVZ2fx
-    hMciAVvG6e4aotuScWsvmPfJnpMluy8n1Grs7h6xYgdhlx+KV/HGawJaNdqVhytE1PBgSt
-    VoZoP/SiILzlH7ab0tsqGi+zNXtNUJ9JNSBY+yZkmw88wabzmP7fayLYPoSFPpG/7nFjv3
-    aSAKghktLNwFz75WHvcJLaL1MBBrUW4udHBN2ojY3H+ikPBZNQ+/aAHC4/siu63SJW1Z5y
-    rxt6Q7jXbAARWIXrgeMoy2vCBKu6CoCsdYF2NJmr6x7NhJxEDaf41o7zqF9pdYh1qqDWb5
-    kjYjk1W2nZIGaLgHYNyedisclGdH2YdAkDSayce5Grau8IuRzEdz8MrrqPHo3QisebtWRB
-    diU987Qr+KvkLfcxjl4xZArb+JGBrMOAxQ6v3X7iqDiv82E0igZToEfqrEUQ
-X-ME-Proxy: <xmx:3tsca_plZVGD3mXbk-iWi8-kY-b1qBapy--lSIQOfietavr1guNhMA>
-    <xmx:3tsca_KdzdYqDtKPOhoVhlIU5bjWI7QnM803LLL0-2Y9yybod0PQZw>
-    <xmx:3tsca7R9itMbuCilvEQTa82_2H1lZ8ywBg3CllR7Ar6OHj356u41rg>
-    <xmx:3tsca3NLcELDCHL9tI9fsjwWeQgpy1UO4RdtsxclmSylV845hlq4xA>
-    <xmx:39sca1epLUdNtM7rzMAaHy7Cpy6wl2EUG-3vSEmkKqyBHfMQeTPxcS-X>
-Feedback-ID: id3904a92:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 12 Dec 2026 00:30:03 -0500 (EST)
-From: =?utf-8?q?=C5=81ukasz_Lebiedzi=C5=84ski?= <kernel@lvkasz.us>
-Date: Sat, 12 Dec 2026 06:29:47 +0100
-Subject: [PATCH RFC] mmc: dw_mmc: skip the IDMAC OWN wait on the Exynos7870
- SDIO host
+	dkim=pass (2048-bit key, unprotected) header.d=vaisala.com header.i=@vaisala.com header.a=rsa-sha256 header.s=selector1 header.b=e/5e+D68
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=TzEhsRZLlTSYfnFMsfgWOM1Qu+HY98Zgv5MkUuyjb/d6ExlN1YElxzv4/9pi2I4AaMOhNElFdspWLwNajz39M5rWQttCXUEM+23QwKZg3jlDxK/shmXYfZynwhenwV5xvt36p32u977z7EFzhF3OSrcfGs8WtfMCyFoK8G4+zHKGL5mlG5S48F3mR13xL1vus31ceNGrES5dX8csPKtJh6SR6S+KrnEMTEo0c23urB/jWepD1U4B2Di0CDJdeLBeI6M5ICr1tU6Vg7/a2mGiInfEWvS/h8dcp2scpWIJUE0N6FxyBaUJ0lkyIzekJ004yAkiRk9YADPbvGThXMwTUQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=KYdHGGh+aBLLEZTmgYgBUnm9BkF0bgtSprNDT1gzYoQ=;
+ b=lMPM1/HBWwv8NOMmACCF836Pp/zZZ+udKQt6y6D8yLnuFYYiDrtY7NeQ0wAEe/07vEW1PH5yZ4y7dR0LC70KucCZN4+1Q6hjh/7cA80V3Lu6anbZOjO5T4+OXI0PaQtC9FRKwmXOe1e9oaifO1HGIKAPT3ocXeD5asYtR8GQUCc5PZk7W/4zI30IB8pnQMEWnFlWp1Y6UivjakGfpTh4FjTmCnPhP4wzf4bHtWVdOl3QCvF0pUw5R6XKcEAUib9+ZA23l3KAE7VKv20dR5ab4JW6s2UxerE0sCOL3mRj3+N6ImxfHnwe6F6LusxcJxW3ZkGaa47AfKK+0EEO/HzbBg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=vaisala.com; dmarc=pass action=none header.from=vaisala.com;
+ dkim=pass header.d=vaisala.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vaisala.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=KYdHGGh+aBLLEZTmgYgBUnm9BkF0bgtSprNDT1gzYoQ=;
+ b=e/5e+D688U3OXEJTWx2sHokTACOvPdzYC/QxkQvE7OEWkL9gew4x/ENV2fNK8KVcBlDNxu9H2TsF96HDYjvjObc2w62dOd/SxtSx8dlKrV0F3cRjDDwrdgPGMfrR6RzcJ0FbQ9r9L+N4wvMj1jtheB5+zI7nPIkTExgS8vlNtbj87cXAxIPCHjV7YNbVB6A6PmgofRVEqMdkCUz18LoqR75LqZZYFIlRcdS9CAntsCcdPUHAbXCCd+36EsgZQ4SZRyk6WJP+dP9mGHZ5SzWaXRahJvYgttVtape6EE3yxxaEZATOg4Az91dQxT7hQzppVZjIKBH9Fyrwb/nDNUo97w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=vaisala.com;
+Received: from AMBPR06MB107719.eurprd06.prod.outlook.com
+ (2603:10a6:20b:819::9) by VI0PR06MB10686.eurprd06.prod.outlook.com with HTTP
+ via P2P; Sat, 12 Dec 2026 05:51:58 +0000
+Received: from AMBPR06MB107719.eurprd06.prod.outlook.com
+ ([fe80::6a5e:f07c:3763:6583]) by AMBPR06MB107719.eurprd06.prod.outlook.com
+ ([fe80::6a5e:f07c:3763:6583%6]) with mapi id 15.21.0709.005; Sat, 12 Dec 2026
+ 05:51:58 +0000
+From: Tapio Reijonen <tapio.reijonen@vaisala.com>
+Subject: [PATCH v2 0/3] serial: max310x: teardown ordering and CTS locking
+ fixes
+Date: Sat, 12 Dec 2026 05:51:49 +0000
+Message-Id: <20261212-max310x-teardown-fixes-v2-0-32c637efcc40@vaisala.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAPXgHGsC/3WNwQ6CMBBEf4Xs2TXtVhA8+R+GQ4FFNhFqWlIxh
+ H+34tnjm8mbWSGwFw5wyVbwHCWImxLQIYN2sNOdUbrEQIoKrajE0S5GqwVntr5zrwl7WTgga1O
+ dqrMpODeQ5KfnvUjurU48SJidf+8/UX/T36Qm9W8yalTITU5t2RSauv4arQT7sMfWjVBv2/YBH
+ ndue74AAAA=
+X-Change-ID: 20261028-max310x-teardown-fixes-e13949736e53
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Alexander Shiyan <shc_work@mail.ru>, 
+ Andy Shevchenko <andy.shevchenko@gmail.com>
+Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Hugo Villeneuve <hugo@hugovil.com>, stable@vger.kernel.org, 
+ Tapio Reijonen <tapio.reijonen@vaisala.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797054718; l=3156;
+ i=tapio.reijonen@vaisala.com; s=20250903; h=from:subject:message-id;
+ bh=eZa2xB4pFYXcoZkqN2pnGsczkMGTl+0hcNg5EPa7PQo=;
+ b=qw74nlD8UqRE7vRVSqDBIXOfmhejKc3/wFb5WPEd6j0FkF/ziFEBcx3QPBvmFQauvRMjVru+5
+ Fkz0OuSPccvAxkHtOFXd+/7bXes0wFfsA8K2MuuN0S66xYqK0yzu6Np
+X-Developer-Key: i=tapio.reijonen@vaisala.com; a=ed25519;
+ pk=jWBz3VD84WbWgfEgIqB5iFFiyVIHZr52zVBPOm7qiGo=
+X-ClientProxiedBy: GV3P280CA0073.SWEP280.PROD.OUTLOOK.COM
+ (2603:10a6:150:a::12) To AMBPR06MB107719.eurprd06.prod.outlook.com
+ (2603:10a6:20b:819::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,160 +109,138 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261212-mmc-sdio-own-v1-1-d6fbb7e27b64@lvkasz.us>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0Mj3dzcZN3ilMx83fzyPF3DFCNzY9NEo+REUwsloJaCotS0zAqwcdF
- KQW7OSrEQweLSpKzU5BKQQUq1tQAQ/GjcdQAAAA==
-X-Change-ID: 20261212-mmc-sdio-own-1d2735a2ca58
-To: Jaehoon Chung <jh80.chung@samsung.com>, 
- Shawn Lin <shawn.lin@rock-chips.com>, Ulf Hansson <ulfh@kernel.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>
-Cc: linux-mmc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- =?utf-8?q?=C5=81ukasz_Lebiedzi=C5=84ski?= <kernel@lvkasz.us>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797053403; l=5747;
- i=kernel@lvkasz.us; s=20260902; h=from:subject:message-id;
- bh=tPGm6iZpc5DmBL01c6ed9Dh5AWr6lM8FP5MZlAPiKOs=;
- b=pOSte5LpIKBeQQhzkj7A7rz7BnyxjL+37+FCFiz7ywi3q6DyxV8Zdf6c9jXQfjfzpoKSz43oq
- /XKbhogJ/WiAZ4+4W0qMc8R5t0ssZeqLT7qnjnJ1joQ/9oMbqlH5JTB
-X-Developer-Key: i=kernel@lvkasz.us; a=ed25519;
- pk=QC8jK7n/1I5DKDJZLvjBgYuzA6b9N27+TADQB8+iFFA=
+X-MS-TrafficTypeDiagnostic: AMBPR06MB107719:EE_|VI0PR06MB10686:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: ee29ac09-f149-4234-b46c-57eaa26fcbdd
+request-id: 14ddc816-a79c-45a1-026c-08df5814092f
+X-MS-Office365-Filtering-Correlation-Id: 14ddc816-a79c-45a1-026c-08df5814092f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|52116014|11063799006|261026140227099003|261021123027099003|261021121427099003|261022105027099003|261022113327099003|261022075727099003|261026121527099003|38350700014|18002099003|56012099006|260925021911599003|260925022911599003|260925021311599003|261009223027099003|261028144727099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	6e/T/vQRZqkovVQCOWDhNtJY82lJY090n3Tp+QBAL1E7C8PwAfPzk3JZDB6ycWosdpLMXnRljlaHSZJ7JhSDxmgyjVXb3AqIbg0NmMcixBzSJgIHmeoLB5aR8UuQpOOQO7yhipjZsMLeSB6KaGUR7kSlfmL9cMVr3eKzye0RJGh8NeaYZ+XE0mQZ0Tsn1IRJVmcQtAyPEkk1jaCem8BYK180NPoKvXZOSYEP3PvVhS2u4bWz49ImotYMadS4iNoZiD6fQ1IbbeRJN0rq1bRO9eK0sHo/styNG7TioZm7pJLUq8hCeexRi/HSC34r3NcWGnrFNGnTNBu4MRfWcvbXpt5H1Du7TMXjug5yiDSMI8FypEwPnDnzxfCmYIKRKBx8Q1elIGCacrLh7jjW+vixX2HuMJr13a6U2TXCRoBd10s54jXgR7EgFBBNEVIoGNPP0K7iyPGohpq4Zdj6e7b6obOiVLP1+pZFPP1oNXb8F/8v++hSXw5yBJ3cEqzYDncgIk3dLvhe6OC7B/IYM7/0V9Elv0iJD8PZDq8CnLOcMzwVaF2122q/UosxqQN2TbS1e75bXmsUzhh2M6+8jVQ76tkBhl95dLDS3I6Y7wY7ByNqYNUjRdRKQmFsQWLMj49yodC+xwqLgbKiGRDEjxZcQb91xsAcci7BDK3WsyCEnpg=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(52116014)(11063799006)(261026140227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022113327099003)(261022075727099003)(261026121527099003)(38350700014)(18002099003)(56012099006)(260925021911599003)(260925022911599003)(260925021311599003)(261009223027099003)(261028144727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?NVFkcU5oT2I1dmdhQWFSVnVNcWF0MVBlYnRFT3JIWkdYSkdsTkxlUFlJNkxX?=
+ =?utf-8?B?c2w2N25PRGM4aHpPRk03NmE4dG5URk9rTUtYTjIxejJJWENpNGRhOTZEUmY3?=
+ =?utf-8?B?TXVuaXRIQ21kLzVWTHpEaHI2Tzg5bm9FcUZUOU9sSExxVTljakxwRkZwSzR6?=
+ =?utf-8?B?WTNqUUc1U3JXTmpuVWdwRTBmc0YwRmFnSms1cDBiOUhGL05yd0tyWEZKRy9I?=
+ =?utf-8?B?aC9FOXlNUzVGdk0wSHd5eXA0ZTB2Q1IwZm9YRGtCTEw5LzUzdDNHam9KZkJH?=
+ =?utf-8?B?UHI1YWlERkw1TzY0RVhOTk9kYVp1NFpLcXFWbmRCOHZuK2xCTUNjbzdQcFRE?=
+ =?utf-8?B?cTE0M0IzbngxdWo4K1QzS2hxSWFVVVY0cEg5bWgyRit6SjRMek1WNXBUdjhi?=
+ =?utf-8?B?aWppZHhwZmpsK0l4ZjJlalc2eG1vMStKeFhFSW1CQjdHa3hyeFlYZ2hmeHJp?=
+ =?utf-8?B?V2RnVlo4R3pjWUZscGtMdmhKSzJabFUrS0xFWnVYcU1GVDlRY1Q1SmdsbGdE?=
+ =?utf-8?B?Nk1FMjB5dVhJZ2U1NU1uVHV1YmtSdi9TV2RsSXRKNmY3cTJJQzFCV3hrRndC?=
+ =?utf-8?B?WkJJcnlmZXc3QjAvUWowTWZJNGdqeEt5NTNkY0p4RlNCa3NaQzhSQTE3U1oz?=
+ =?utf-8?B?OGZteHljTndXeUdEVmRjN21zR1hzK21sRUNyYy8zWndEajdQbUxzMHI0UjVD?=
+ =?utf-8?B?VTNiTDJWUXdhTGF6QWVEbFgzYzFEeERQRC9CMWdPeFBKMWhyZUIybWp2dzA0?=
+ =?utf-8?B?VnozMTlqNXlSM3NkUzhGUGRUZmlNRFhjbzBBVDB0MkREUnI3YmhOdUFkVFZk?=
+ =?utf-8?B?K2NBZjZBTk5BZXduS3k5emt6VkppSmNrT3l0bDBiRjNzUkFieHJiT2FPbVhy?=
+ =?utf-8?B?elpRK245alNaRk9XNGVqNytwa0xvd3M5OXMvU0YrNFZOdHd4MU9xRHhxdDNW?=
+ =?utf-8?B?Q2xtcEtLb2o4ZkRHL2Jrb1FYNUV3M3RKamU0NkRqVEUwd2JJZmxaVUZnc0JW?=
+ =?utf-8?B?cUQrbHN4Mk9zeVdZc1ZoSjZiUi9iRWV2V2FHYVJzd2o5RURjN25tTVU2ellS?=
+ =?utf-8?B?NnpWRC9nMTh5eHZBRHRBb1RhbjRhRmhkR0dUUnRPREltZUhiRkdVREsxQWVH?=
+ =?utf-8?B?dmhEV2luQSsyUlNWZHlRQUQ4RHBTTjZ5NWRBVVhZWWh1eTZlUU1LZTVNT3dm?=
+ =?utf-8?B?TkI2UThoc1RDMVlXMGJ0OXRrQitNYUg5ZHNjNm9TQkRSd1c2dm1rdktyYXpo?=
+ =?utf-8?B?TzZsYzdwMkdqZjRBY1NtaWtPcG1sZm9CRkN3d0EvSktJNVVGOVpNY2F5QXlZ?=
+ =?utf-8?B?K3d2MlVrZ3pvNWdFWTFOdjloMXNxVlo5L2dMYjF6Syt6UzlBa2xiVWJxMjNL?=
+ =?utf-8?B?d2ZrOW5LaGVhbzRlY1JVZ1ZIUGYyMjkzRkZ6cCt0TFY2VG83SlNCOXNyQm12?=
+ =?utf-8?B?WDQwZGM0OVR3NHlaWUFsZGtSRU5MV2hHYnFBSWN5T3Qzd25RQTBjbTcrMmtL?=
+ =?utf-8?B?QjdFUjFXSTRXVUVHTGZGQlZlMGpXOWxQVUVuQS96T3RlZ1RwUVFpWHZIa2pu?=
+ =?utf-8?B?YzZzYUYzbmNKUEhDVWpVMXhNNVQ2T0hjT1B2SW96NkdhZUdiSGw1ZVZ4Rmd0?=
+ =?utf-8?B?U1Y2clEzU1F1YTdIUVYrcmJvNUttRUZabmpQckEwV0o0bmlYbEM5QitIa2Ry?=
+ =?utf-8?B?VThaZEhrcDl3a2QrcFY4c0IrREpVcUhIUU9Fc1k0K1BRc05udDlmTlhXcXd6?=
+ =?utf-8?B?M1ZWSW9Oa3d3VFdvcnFuS1R4QzRHbjAvK25idDc1Q0FNOVdjQ3U2L01rWjVG?=
+ =?utf-8?B?Q21iZTkzNlZOUXJCNUtRNm00VU5ZclB2czZ6cnVHaXFaS3hNZmxSUHhuVG5r?=
+ =?utf-8?B?V25USnBKbDBTc0R6K2UyY2luWFR6RmNXZmhqdWtMWEtxS0lPT0hxZVZwR3c0?=
+ =?utf-8?B?d0Jza1BraDdSSWt1RERDbGtTVXpRWWN3N3BuQnM1SCtQR2tnUlYxYVB6UDFC?=
+ =?utf-8?B?ZCt4UURKL1Nib2duWnRva1hMOWRaQjFheUhLMTc4NWRmSG9wR0hka0RWQ01Q?=
+ =?utf-8?B?MTRORjBXZ21TbFo2K201R3dLam1IZFh6dFdIcHFRRlY0alYzNWxBdkRrenB2?=
+ =?utf-8?B?a050bnZNUjZreHQvRTVqcU9YOTZKN0loVEYveGRDUzFzd284VEYvQlFHNjJu?=
+ =?utf-8?B?U0xNSE54SDRZRzJTSkREcFhNdC93NXdhelJDU1NwK0t3eCtDYVNqMHY4SGpV?=
+ =?utf-8?B?K2pydnBoWGNsaFNWcFUxSnhJKzVSY1A1REFEdllidkthUFBvWkJ3Y1NtTDdq?=
+ =?utf-8?B?Sy9XUVVaY0VrbVBrc3VBWHhOdisxeUl2NHcrM2xDM09jbVU4SjZmODdwejJz?=
+ =?utf-8?Q?RRygg7SxvlWY9F0Y=3D?=
+X-OriginatorOrg: vaisala.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 14ddc816-a79c-45a1-026c-08df5814092f
+X-MS-Exchange-CrossTenant-AuthSource: AMBPR06MB107719.eurprd06.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 12 Dec 2026 05:51:58.7492
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 6d7393e0-41f5-4c2e-9b12-4c2be5da5c57
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: LF8/ofheCZOaofwVSoXR23NcCDeOQelCRGEV/aCesd5I2zYwh4TCnAvpfg49zOQ5G/rLrmLf2XXuKXwUP2YausKPxlUFNUCNC1YPQavehcs=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR06MB10686
 
-dw_mci_prepare_desc() waits up to 100 ms for the OWN bit of a
-descriptor to be cleared before it reuses it. The wait was added by
-commit 3b2a067b98b4 ("mmc: dw_mmc: avoid race condition of cpu and
-IDMAC") against a late OWN clearing write from the IDMAC hitting a
-freshly configured descriptor.
+Three fixes for problems that predate the RS485 software-delay series
+and were raised during its review: port removal cancelled the per-port
+work before the IRQ was freed and the port unregistered, a failed probe
+left queued work behind and could mark another chip's port line as
+free, and the CTS change was reported to serial core without the port
+lock.
 
-On the Exynos7870 SDIO host (the one the Wi-Fi chip sits on) the IDMAC
-does not clear OWN in many of the descriptors it has completed. Counting
-the descriptors that still have OWN set at the start of each request
-shows that 99% of the requests find at least one (23891 of 24064 in one
-run), and resetting the IDMAC does not clear them. They stay set until
-a request rewrites that descriptor, so the wait runs into its 100 ms
-timeout, the request fails with -EINVAL and falls back to PIO. With
-brcmfmac this keeps brcmf_wq at 99% CPU and limits Wi-Fi to about
-2 Mbit/s. The eMMC host on the same SoC appears to clear OWN in time,
-the reason for the difference between the two hosts is not known. The
-vendor kernel never checks OWN, so it does not notice.
+Tested on two MAX14830 on SPI, on an ARMv7 single-core board, with
+PROVE_LOCKING, DEBUG_OBJECTS, DEBUG_ATOMIC_SLEEP, DEBUG_KMEMLEAK and
+init_on_free, on tty-next from the 7.4 merge window and again on
+v7.4-rc3:
 
-Add DW_MMC_QUIRK_IDMAC_STALE_OWN for the Exynos7870 controllers and
-skip the wait on a host that has the quirk and MMC_CAP_SDIO_IRQ, which
-only picks the SDIO controller here. Other hosts, such as the eMMC one,
-are unchanged.
+- Patch 1: unbinding a chip with a port open made md_work run on the
+  freed port and oops. With the fix, 100 unbind and bind cycles with
+  sixteen processes opening and closing the ports, and 100 with a
+  blocked reader, TIOCMIWAIT waiters and a draining close pending on
+  every port, give no lockdep, debug-objects or kmemleak report.
+- Patch 2: with injected probe failures (IRQ request, port
+  registration on the second chip) no work is left queued and the
+  first chip keeps its port 0.
+- Patch 3: no lockdep report with the chip's internal loopback feeding
+  RTS to CTS.
 
-Tested on a Samsung Galaxy A6 2018 (SM-A600FN) running v7.4-rc6: iperf3
-over Wi-Fi goes from about 2 to 120 Mbit/s upload. With 4 parallel
-streams for 60 s in each direction there are no errors in the kernel
-log, and a 256 MiB random file copied in both directions has the same
-SHA-256 at every end.
+Patches 1 and 2 are marked for stable. On stable trees without the
+software RTS delay code the backport of patch 1 drops the rts_work and
+tx_delay_tmr lines. Patch 3 is not marked: in practice the symptom is
+limited to the lockdep report.
 
-The root cause analysis, the instrumentation behind the numbers above,
-the code and this commit message were prepared with the help of an LLM
-(Claude, claude-sonnet-5-5). I reviewed the result and tested it on the
-hardware described above.
+Not addressed here: on the multi-port parts the IRQ thread does not
+return while a port receives faster than the thread reads it out, and
+the close of another port or an unbind then waits until the traffic
+pauses. On the test board that starts at a continuous stream of about
+19200 baud on one port. It predates this series.
 
-Signed-off-by: Łukasz Lebiedziński <kernel@lvkasz.us>
----
-Sending this as an RFC: I am new to the dw_mmc IDMAC code and the root
-cause is not understood. The analysis and the patch were prepared with
-the help of an LLM, as described in the commit message. I reviewed the
-result and tested it on hardware.
-
-Two questions:
-
-- Is skipping the wait acceptable here, given the race described in
-  3b2a067b98b4? In testing (60 s, 4 streams, both directions, SHA-256
-  check of a 256 MiB file) no problems showed up.
-- Is a per host quirk selected by MMC_CAP_SDIO_IRQ the right way to pick
-  the SDIO host, or would a separate controller type or a DT property be
-  preferred?
----
- drivers/mmc/host/dw_mmc-exynos.c |  2 ++
- drivers/mmc/host/dw_mmc.c        | 18 +++++++++++++++++-
- drivers/mmc/host/dw_mmc.h        |  2 ++
- 3 files changed, 21 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/mmc/host/dw_mmc-exynos.c b/drivers/mmc/host/dw_mmc-exynos.c
-index 4b76b997ddc1..e72a7cef72ce 100644
---- a/drivers/mmc/host/dw_mmc-exynos.c
-+++ b/drivers/mmc/host/dw_mmc-exynos.c
-@@ -141,6 +141,8 @@ static int dw_mci_exynos_priv_init(struct dw_mci *host)
- 		priv->ctrl_type == DW_MCI_TYPE_EXYNOS7870_SMU) {
- 		/* Quirk needed for certain Exynos SoCs */
- 		host->quirks |= DW_MMC_QUIRK_FIFO64_32;
-+		/* IDMAC leaves OWN set in completed descriptors, see dw_mmc.c */
-+		host->quirks |= DW_MMC_QUIRK_IDMAC_STALE_OWN;
- 		host->dma_threshold = 512;
- 	}
- 
-diff --git a/drivers/mmc/host/dw_mmc.c b/drivers/mmc/host/dw_mmc.c
-index e0d3508b915e..2953cc019acc 100644
---- a/drivers/mmc/host/dw_mmc.c
-+++ b/drivers/mmc/host/dw_mmc.c
-@@ -696,6 +696,19 @@ static int dw_mci_idmac_init(struct dw_mci *host)
- 	return 0;
- }
- 
-+/*
-+ * The IDMAC of the Exynos7870 SDIO host leaves OWN set in descriptors it
-+ * has already completed, so the wait for OWN to clear in
-+ * dw_mci_prepare_desc() often runs into its timeout. Hosts with
-+ * DW_MMC_QUIRK_IDMAC_STALE_OWN that are also SDIO capable (which only
-+ * selects the SDIO controller here) skip that wait.
-+ */
-+static bool dw_mci_idmac_unreliable_own(struct dw_mci *host)
-+{
-+	return (host->quirks & DW_MMC_QUIRK_IDMAC_STALE_OWN) &&
-+	       (host->mmc->caps & MMC_CAP_SDIO_IRQ);
-+}
-+
- static inline int dw_mci_prepare_desc(struct dw_mci *host, struct mmc_data *data,
- 				      unsigned int sg_len, bool is_64bit)
- {
-@@ -703,6 +716,7 @@ static inline int dw_mci_prepare_desc(struct dw_mci *host, struct mmc_data *data
- 	struct idmac_desc *desc_first, *desc_last, *desc;
- 	struct idmac_desc_64addr *desc64_first, *desc64_last, *desc64;
- 	u32 val, des0;
-+	bool unreliable_own = dw_mci_idmac_unreliable_own(host);
- 	int i, err;
- 
- 	if (is_64bit)
-@@ -727,7 +741,9 @@ static inline int dw_mci_prepare_desc(struct dw_mci *host, struct mmc_data *data
- 			 * isn't still owned by IDMAC as IDMAC's write
- 			 * ops and CPU's read ops are asynchronous.
- 			 */
--			if (is_64bit)
-+			if (unreliable_own)
-+				err = 0;
-+			else if (is_64bit)
- 				err = readl_poll_timeout_atomic(&desc64->des0, val,
- 					IDMAC_OWN_CLR64(val), 10, 100 * USEC_PER_MSEC);
- 			else
-diff --git a/drivers/mmc/host/dw_mmc.h b/drivers/mmc/host/dw_mmc.h
-index 5c2a8d0e9fb4..22e7be7af472 100644
---- a/drivers/mmc/host/dw_mmc.h
-+++ b/drivers/mmc/host/dw_mmc.h
-@@ -275,6 +275,8 @@ struct dw_mci_dma_ops {
- #define DW_MMC_QUIRK_EXTENDED_TMOUT            BIT(0)
- /* Force 32-bit access to the FIFO */
- #define DW_MMC_QUIRK_FIFO64_32                 BIT(1)
-+/* IDMAC does not clear OWN in completed descriptors, do not wait for it */
-+#define DW_MMC_QUIRK_IDMAC_STALE_OWN           BIT(2)
- 
- #define DW_MMC_240A		0x240a
- #define DW_MMC_280A		0x280a
+The patches were written and reviewed with help from an LLM assistant
+(Claude), used for code reading, review of the drafts, the stress
+harness and the reproducer setup; the analysis, the changes and the
+testing on hardware are mine.
 
 ---
-base-commit: 7aa13b7bc3a4d1efc0cbe3d24233db2c033cbf01
-change-id: 20261212-mmc-sdio-own-1d2735a2ca58
+Changes in v2:
+- Shorten the commit messages and this cover letter (Hugo Villeneuve).
+- Patch 1: change max310x_remove() in place, without helpers, and
+  replace the three comments with one about the order (Hugo
+  Villeneuve).
+- Patch 2: add the two helpers here, where the probe error path is
+  their second caller.
+- The resulting code is the same as in v1 apart from the comments;
+  the tests above were run on v1. v2 was built and booted on the
+  board, and one unbind with a port open was repeated on it.
+- Link to v1: https://lore.kernel.org/r/20261120-max310x-teardown-fixes-v1-0-eb52c8b612df@vaisala.com
+
+---
+Tapio Reijonen (3):
+      serial: max310x: fix use-after-free on remove
+      serial: max310x: unwind only the registered ports when probe fails
+      serial: max310x: hold the port lock around the CTS change
+
+ drivers/tty/serial/max310x.c | 54 +++++++++++++++++++++++++++++---------------
+ 1 file changed, 36 insertions(+), 18 deletions(-)
+---
+base-commit: 0fc23d8d9db8e31249755a7954546703ae22b870
+change-id: 20261028-max310x-teardown-fixes-e13949736e53
 
 Best regards,
---  
-Łukasz Lebiedziński <kernel@lvkasz.us>
+-- 
+Tapio Reijonen <tapio.reijonen@vaisala.com>
 
