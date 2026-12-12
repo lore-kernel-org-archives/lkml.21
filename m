@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797059186;
-	b=wAn5GrT7+naH8cwKWbdrKKjQsZ8IJUwtmRN0YGBEAn11+4zeACQ7FWP8ibzzl0adZzNB
-	 HVJ57kvdWtbXiViGr9AuJhEoP4dpNCOPlpKpAeXQ7+qgcAzu7AvAT4wVPLn2DOagpBbhi
-	 7zwPpzpVETqL9q2VTUiOiojI6XOO0LPFhP/+4wTNr1OB7fgj9byVkSPMnhM8M2pVWHJH1
-	 6frGeS57F6Hb7FV9YFFOQXcNPho/6PWaS6HooSYzusIk1oF+ebJmsJztMh3cvj9Gl3w9U
-	 5vrUfl9SqZZVlB759By0peZCw78qZVEHvysbHOyk8FOWdrTfHWUSU0wIixpaCWCRXNw==
+	t=1797059538;
+	b=qvfNG+GscdpE2dKi6L2m36FwXj6IDTk7O40J3LIWAt2ilq8nWxzOVovfICGRwVIiSG7q
+	 s979OheHAxfmHuWsACDsRGQqUMnuSu/1tr0FtGp0f+iORuYOpdf0Zri4fyO97d+x0fOBZ
+	 3ep+BfBqC41Vc24kSKLKoa1/4tsK34leTD6Wh+thte/qpzzG/oNQcXKgMS52aHIOTYIVd
+	 pxnHsWwm+ZLcG+l1mSXdbvXSXUw6XyqU00T2poe9L3XMZdxWGZNmb0mC051vJaOlXuoJX
+	 DoY3Ou0oqXz8yrCuhlzHoIIA3A7r5Dk/lKgjpi1QPDlHyxWKCU+BUm9Kl1/MmLWHtCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797059186;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=l+Ndv77ltngFx0c+vAyXMG0HHt/c6gTHAG5Ta0JIdQc=;
-	b=a6DXML6HAgFmbs1OsfZn4ng00G2WEA/gN881Dd+svMRV+Bhbb/GPeJqQADZ4A55mpoOS
-	 SzYb8aYBxRSzwexhqi6JmjQ2DwPrH+pgVcYLtbnD7IGqbnjl6B+RlRzyYVMnr+dyrqdVz
-	 EfNr/P5f52O6XhbRbMGX5jJ3jtRcSbSqrgn4tPbIDLFHr2n/Y7us8x6kw+iU7uYWBGGK4
-	 mz5do/6GkpWBL3Z9qAyUQqcpNEixH5ybZAEX++oAVBgcTE2do3/K4NcAyPu8UWaXrOpAT
-	 mYPwRAb279VJw0eqJjjh3C6mNvmnd926k2A3g4GS30VFB4l7OuDzGpUriczcGgJC9aA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797059538;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=z/dqgtosMv0XrjkuIdkBD+g81+62v/g97kQtm8xDDmU=;
+	b=Rb3ZLSDBBVRrWz2DmgsPYRjbPnPY1qXuj0pH/0uk8QsnfSowhc9g4Hdk95BfG8kfiZal
+	 HIb4QgXjdZW+HSFdRnZm+EFc7gp8bO8UoCE484iTg8ny2wwpXexLePmNtWIyNqniu+KQr
+	 aasaFWs4ZoZppwlKmoWHmXr2rFdKvNEZtvauoogtiKT98Bcj4W37ykkrfvIvwjClw8Epz
+	 eYiL5PaS+x8KtsONSKuBfHzHwAKQuON/xSChKgZWPiVi7qF9LpmlwGobd9cY/akhPkqo8
+	 s+kRHT0cT+aq0jPXAXJC9YpYmkmnBYpxAxJ+as0aMyjHt4XaymsIvOCBJe3qHoq8fBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=efBi6CU9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=codeconstruct.com.au;
+	spf=pass smtp.mailfrom=codeconstruct.com.au;
+	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=UZVhb8Wf;
+	arc=none smtp.remote-ip=203.29.241.158
+Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FBCF606A31A;
-	Sat, 12 Dec 2026 07:06:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DFB3606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 07:12:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DFB3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=efBi6CU9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF17F1F00936;
-	Sat, 12 Dec 2026 07:06:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797059186;
-	bh=l+Ndv77ltngFx0c+vAyXMG0HHt/c6gTHAG5Ta0JIdQc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=efBi6CU9P6Vp7uCfg9RDyAF7Qzz06B1MlXtmZk/dvW2cNcjC3WfMFnR7cd7BpXPnZ
-	 DMyRmnDquG01KaeE+irXJmJ7detQ3iPqgLX9SosZH5OYdbuudIOQu0ro9OKzzV5wbS
-	 +TXAryHJKB+MZ2mtY4ih1bgeQ0SZ6ssOJyt8iZhQ=
-Date: Sat, 12 Dec 2026 07:55:18 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: "Usyskin, Alexander" <alexander.usyskin@intel.com>
-Cc: Joe Finzel <joe@sudmix.de>, Arnd Bergmann <arnd@arndb.de>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"Adin, Menachem" <menachem.adin@intel.com>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: Re: [PATCH char-misc v2] mei: me: Revert "mei: me: add adler lake
- point LP DID"
-Message-ID: <2026121207-skype-handset-64b3@gregkh>
-References: <20261011-remove_adl_lp-v2-1-3da6f6f671e6@intel.com>
- <c66f4c14-ff30-418c-b8d3-537d505d9839@sudmix.de>
- <2026120502-nativity-sensation-5e41@gregkh>
- <DM3PPF2B3CC4BE4ED3841A0B1F8BC32590BED482@DM3PPF2B3CC4BE4.namprd11.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=UZVhb8Wf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=codeconstruct.com.au; s=2022a; t=1797059535;
+	bh=z/dqgtosMv0XrjkuIdkBD+g81+62v/g97kQtm8xDDmU=;
+	h=Subject:From:To:Cc:Date;
+	b=UZVhb8WfO4VgE3WSo79brZwXgJQJqk/lz/JVjdAceJEY6VxUP/dJclsWKQdmMI70i
+	 bH9ZLcLUFAYu+8ejK/0TGooHBfVqy/cjmL+e4horwduxAerg2+wWVixm8cKp+6Nj5f
+	 GBkX45diLzyKJWeVVLR8trKiCAXQMn/2RsAatmnXUfp8YC7pk4xLCf73ZHtUaAPEFy
+	 /3avkBasM68v3vINYVswuBequsAqwyZuyxexG9tLGzU1dS8//hk2/pk+BPLbjUZPnA
+	 Vz8ubEq2OkEGAgcCEoXv8Gl/yQu+bTeWaU7JQRxpH7/ijyUFCu21K3X8ljmBu3Mkp7
+	 75qr7VKZVbHFw==
+Received: from [192.168.68.117] (unknown [180.150.112.139])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id B2C0160866;
+	Sat, 12 Dec 2026 15:12:13 +0800 (AWST)
+Message-ID: <ee005aecde9266f9887b5d85c176bef268c42e6f.camel@codeconstruct.com.au>
+Subject: [GIT PULL] aspeed: Update MAINTAINERS for v7.5
+From: Andrew Jeffery <andrew@codeconstruct.com.au>
+To: soc@lists.linux.dev
+Cc: linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org, 
+	linux-kernel@vger.kernel.org, Joel Stanley <joel@jms.id.au>
+Date: Sat, 12 Dec 2026 17:42:12 +1030
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,27 +64,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DM3PPF2B3CC4BE4ED3841A0B1F8BC32590BED482@DM3PPF2B3CC4BE4.namprd11.prod.outlook.com>
 
-On Sun, Dec 06, 2026 at 09:40:31AM +0000, Usyskin, Alexander wrote:
-> > Subject: Re: [PATCH char-misc v2] mei: me: Revert "mei: me: add adler lake
-> > point LP DID"
-> > 
-> > On Sat, Dec 05, 2026 at 12:42:05PM +0100, Joe Finzel wrote:
-> > > Hi Alexander, Greg,
-> > >
-> > > gentle ping: I can't find this revert in char-misc or mainline yet
-> > > (checked today). Is anything still missing for it?
-> > 
-> > I see no context here to know what you are referring to, sorry...
-> 
-> There is a patch "[PATCH char-misc v2] mei: me: Revert "mei: me: add adler lake point LP DID""
-> waiting for inclusion in char-misc.
-> If this patch is not in your char-misc/char-misc-next queue that means that I somehow
-> mismanaged my b4 setup for sending patches for upstream.
-> 
-> Is this patch in one of your queues or I should fix my b4 and resend?
+Hello SoC maintainers,
 
-Please resend, I don't see it anywhere, is it on lore?
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4=
+:
+
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/bmc/linux.git tags/aspeed=
+-7.5-maintainers-0
+
+for you to fetch changes up to 1c1c86e60e6e9fee39cac99f302e5b3f113ef6d3:
+
+  MAINTAINERS: add Tan Siewert as reviewer for ARM/ASPEED (2026-11-11 12:24=
+:47 +1030)
+
+----------------------------------------------------------------
+aspeed: Update MAINTAINERS for v7.5
+
+Add Tan Siewert as a reviewer for ASPEED patches.
+
+----------------------------------------------------------------
+Tan Siewert (1):
+      MAINTAINERS: add Tan Siewert as reviewer for ARM/ASPEED
+
+ MAINTAINERS | 1 +
+ 1 file changed, 1 insertion(+)
