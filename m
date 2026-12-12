@@ -1,67 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.12.242.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797097238;
-	b=jBFfHdOni+T/M3IX5mrehzcqU8SxuH8FsWgLnIfK59UZP9MZTxtNx9IIDpPmODWO30x8
-	 RG0cgZ0ZNIW3hgMTc51sRjGDMFcsVmbLgXmA6lL+A2lYLIUJU5K5HpLksFYSeGB3+Qry2
-	 GRcuiyejFP2Wn1C3OgDHogcBHYvAuH4FewqLmqNw3B4AqNt0IV+4X/z+z3p97nUiIz+k7
-	 apSGm6YZ/tZrzckEunPTEipE3evlMrNkzlSnpuMT/PqjPiuB7ztm9jLJRy9XuhH9xReBs
-	 0r4q8GLtXFwigOGwS5BeBBZah+Fme+DNuy+SWTCmHE02CdCx4XXauLItrUfEFZgPMfA==
+	t=1797097382;
+	b=F76IwrZkEuNNgz4xXqAYaazJXHODFeVEnKmiBXPwCiDhN+kpdmVtovjlfLgto1FZ0Yll
+	 u+8tmof/k/kTOZw5SDQxtjqCcaZqEbuMPNDQmFX5dDJWDivohAnhSWUFd70RMGmRJuKrT
+	 361wrGE5WVubfXqC2glUdRmP3da2jTEbey7vMp5uvCsMiDQte0axEC6HmsDOJL5hyZocH
+	 R3oE9XTOGPOmT60Up1oLyV4unk0B92Oh5Zjb4QneJwQ6zmYvLMQxX3HpRI3hDFlrPEbDY
+	 C5L03iIjUi5XlnCDDWd3xQJcVccPI1mivsWFEbmHl06Nby2WhTv/g+tKc/p5d+5VgsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797097238;
-	h=DMARC-Filter:Received:DKIM-Signature:X-ME-Helo:X-ME-Auth:X-ME-Date:
-	 X-ME-IP:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=SA2Iu6bx3Z18dJQ7deKzkJyFrKBacE6GPV2RQlt9y8o=;
-	b=fl1RI1qabFBChg1+MCc6NN3Uc436Z98CG2kRlgYmMQwO51HTmO1kdlsbJKD4byP0sM06
-	 DqKwkWjWNvebsWggM4rpXGzjtoZ7BtwDxWPgvXxufxBPOFLslVO1jNwrRKJYtgcCENRC6
-	 qpsD23EKNwCXLFe6Df43/6TSv2oNau0suIlb7qgHjXS1n4jhnkaNqH2qZL7XWa2IKmjsx
-	 MKi0UOBDk57/P7a89XUmS6XTmdKdcebBMJCw0M0PI+kLqv4ew59YvP38BjU/NP5g2GmnN
-	 A+oC7CjJ3BwcX0umfG4Uirf8UACtfbipGTffHp+FGLfTDpBBMVpIiO2QJ0JU8YyJ97A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797097382;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=C02tmqDmvMTQziBVRb75AzqRuPYjXxE6hpK5kKX1H/w=;
+	b=GLA0VmKaV372zFvXW5u9zlxR8tX+B7FOC9yo39UNBxEIFUjLrUfs33EnDjlJA4Yu2IYV
+	 YOsD8UL0/NUX1yfNqAU264JGCCjqk8LFalH48P228xcSsgcdy8Es1MW5JFRiaNB4Mmssf
+	 lCL5i7CJSoU2dtsFXnr3B+VhPn3UaBs5Vr8hBMn1jw0XBCChzphAuUi+dcH3YpjA9S3sw
+	 XtGSi9rI06fSRk9yGCeyMXFWe1AnAAHJdwL8fLO8kFhIxyaFof+cBNWuvbELQImxr0QCA
+	 I7CmP7Y5oBBU1IA9eBoaNacBjsHT8rhPZhbKxrA9hL+djiyvfUHpb/kDDHBQQT18bcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wanadoo.fr;
-	spf=pass smtp.mailfrom=wanadoo.fr;
-	dkim=pass header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=gN5SIYzB;
-	arc=none smtp.remote-ip=80.12.242.74
-Received: from smtp.smtpout.orange.fr (smtp-74.smtpout.orange.fr [80.12.242.74])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=FOQhOs0a;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C23F606A31A;
-	Sat, 12 Dec 2026 17:40:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C23F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wanadoo.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wanadoo.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C459606A336;
+	Sat, 12 Dec 2026 17:43:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C459606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=gN5SIYzB
-Received: from device-42.home ([IPv6:2a01:cb10:785:b00:9f13:a1ff:dc18:901b])
-	by smtp.orange.fr with ESMTPSA
-	id cR5AxDIvnnXwPcR5AxX7da; Sat, 12 Dec 2026 18:40:28 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wanadoo.fr;
-	s=t20230301; t=1797097228;
-	bh=SA2Iu6bx3Z18dJQ7deKzkJyFrKBacE6GPV2RQlt9y8o=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=gN5SIYzB8UlqXhM9Y7rzjdrWnwFq59BjNjKgAfC1d9c54rPsQZVjJegjTVzCFp83/
-	 tZBW1xSLslp0VuClGkxbXo6X9r+ayi/M3PzJhB87NNOeQ+6qan2FuLOyZfL+1hGzgJ
-	 viFG64AZX1LX9oZ2kQvMrR7PipMbqdu6R/C5HXn8oTO8oTi2f9gZ2QRX9uIoRLJd/B
-	 vym/7C/Q+Mg6zysZH7bVL6XK43OtN59KmZuRhoaYP7nrOjOb7QLiiKfBwlDKWhUFuE
-	 jpgCqlpqV988+FXh7phQymicn7Ck8piRYqGVYdG0e90m5fnVl8PNcxBaG+Tp2GeCxj
-	 3c94skcgsfigw==
-X-ME-Helo: device-42.home
-X-ME-Auth: Y2hyaXN0b3BoZS5qYWlsbGV0QHdhbmFkb28uZnI=
-X-ME-Date: Sat, 12 Dec 2026 18:40:28 +0100
-X-ME-IP: 2a01:cb10:785:b00:9f13:a1ff:dc18:901b
-From: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
-To: Ming Qian <ming.qian@nxp.com>,
-	Zhou Peng <eagle.zhou@nxp.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	kernel-janitors@vger.kernel.org,
-	Christophe JAILLET <christophe.jaillet@wanadoo.fr>,
-	linux-media@vger.kernel.org
-Subject: [PATCH] media: amphion: Constify struct vpu_inst_ops
-Date: Sat, 12 Dec 2026 18:40:15 +0100
-Message-ID: <61bc20c9258bca9ddd8d964e6197c9939f21ea87.1797097197.git.christophe.jaillet@wanadoo.fr>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=FOQhOs0a
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jmv0q3WLmzMljc;
+	Sat, 12 Dec 2026 18:42:51 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797097371;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=C02tmqDmvMTQziBVRb75AzqRuPYjXxE6hpK5kKX1H/w=;
+	b=FOQhOs0aC9k8jZZyZPfutsXs/XysgmzZ0Ou20n04D+9ozYewXbOv20GxtOyJ6T5Mqlcpo5
+	S6S7wJ3vkVK+XZOvbygJEYHjqBd3TTewg7Zip040Vqcnmrs3lH8LGn5ADO2lC4kJIiEvn4
+	k0pggaDQFRiHUYxE51hY671Pig209ltfuqnpsDMfZWWbmlywr8K5tzXnk3rHxtarC4ZroO
+	aiGiwLe/boQOlrRWxv8Mq9oO1gYwA38v4ww+ekt+H+/NX/WD4mJIcmK0swCakf7On1lKD1
+	C92yFMLE78hAF0YsYNkOOjv4T4gfe3PqubhQqBSpyZcME2ldnamiUu13YMklVg==
+From: Marek Vasut <marek.vasut+renesas@mailbox.org>
+To: linux-usb@vger.kernel.org
+Cc: Thanh Quan <thanh.quan.xn@renesas.com>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org
+Subject: [PATCH v9 2/2] usb: dwc3: dwc3-generic-plat: Add Renesas R-Car Gen5 DWC3 xHCI USB controller glue
+Date: Sat, 12 Dec 2026 18:42:28 +0100
+Message-ID: <20261212174244.158893-2-marek.vasut+renesas@mailbox.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261212174244.158893-1-marek.vasut+renesas@mailbox.org>
+References: <20261212174244.158893-1-marek.vasut+renesas@mailbox.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,74 +80,124 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: 0217dcf54e40e696e57
+X-MBO-RS-META: 4xorwn3rhpu5cyfuqebaa8ha1zx8qs6s
 
-'struct vpu_inst_ops' is not modified in these drivers.
+From: Thanh Quan <thanh.quan.xn@renesas.com>
 
-Constifying these structures moves some data to a read-only section, so
-increases overall security, especially when the structure holds some
-function pointers.
+The Renesas R-Car Gen5 SoC contains multiple instances of DWC3 USB
+controller with glue logic wrapper around them. Extend the generic
+DWC3 platform driver with Renesas R-Car Gen5 glue logic specifics.
 
-On a x86_64, with allmodconfig:
-Before:
-======
-   text	   data	    bss	    dec	    hex	filename
-  96168	  19184	     64	 115416	  1c2d8	drivers/media/platform/amphion/vdec.o
-  57253	  10056	    128	  67437	  1076d	drivers/media/platform/amphion/venc.o
-
-After:
-=====
-   text	   data	    bss	    dec	    hex	filename
-  96392	  18960	     64	 115416	  1c2d8	drivers/media/platform/amphion/vdec.o
-  57477	   9832	    128	  67437	  1076d	drivers/media/platform/amphion/venc.o
-
-Signed-off-by: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
+Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Signed-off-by: Thanh Quan <thanh.quan.xn@renesas.com>
+Co-developed-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
 ---
-Compile tested only.
+Cc: Conor Dooley <conor+dt@kernel.org>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-renesas-soc@vger.kernel.org
+Cc: linux-usb@vger.kernel.org
 ---
- drivers/media/platform/amphion/vdec.c | 2 +-
- drivers/media/platform/amphion/venc.c | 2 +-
- drivers/media/platform/amphion/vpu.h  | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+V2: Extend dwc3-generic-plat driver instead
+V3: Handle maximum-speed as optional property, test for USB 3 PHY
+    non-presence to determine whether the controller is USB 2 only,
+    consider optional maximum-speed DT property, but if it is missing
+    then default to maximum controller capabilities based on the
+    presence of PHY phandles.
+V4: No change
+V5: - Drop superfluous code comment
+    - Drop duplicate speed >= USB_SPEED_LOW test
+V6: Reinstate speed >= USB_SPEED_LOW test to avoid triggering on USB_SPEED_UNKNOWN
+V7: Drop wireless USB check
+V8: - Add AB from Thinh
+    - Limit PHY programming to USB 2.0 mode only
+V9: Rebase on next-20261211
+---
+ drivers/usb/dwc3/dwc3-generic-plat.c | 51 ++++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
 
-diff --git a/drivers/media/platform/amphion/vdec.c b/drivers/media/platform/amphion/vdec.c
-index 75808482d090..1d8c2da58c5d 100644
---- a/drivers/media/platform/amphion/vdec.c
-+++ b/drivers/media/platform/amphion/vdec.c
-@@ -1878,7 +1878,7 @@ static int vdec_get_debug_info(struct vpu_inst *inst, char *str, u32 size, u32 i
- 	return num;
+diff --git a/drivers/usb/dwc3/dwc3-generic-plat.c b/drivers/usb/dwc3/dwc3-generic-plat.c
+index ad09065825057..da5c3efcab2b1 100644
+--- a/drivers/usb/dwc3/dwc3-generic-plat.c
++++ b/drivers/usb/dwc3/dwc3-generic-plat.c
+@@ -72,6 +72,51 @@ static int dwc3_eic7700_init(struct dwc3_generic *dwc3g)
+ 	return 0;
  }
  
--static struct vpu_inst_ops vdec_inst_ops = {
-+static const struct vpu_inst_ops vdec_inst_ops = {
- 	.ctrl_init = vdec_ctrl_init,
- 	.check_ready = vdec_check_ready,
- 	.buf_done = vdec_buf_done,
-diff --git a/drivers/media/platform/amphion/venc.c b/drivers/media/platform/amphion/venc.c
-index 2ba4ae20f829..8b89d1ff76e4 100644
---- a/drivers/media/platform/amphion/venc.c
-+++ b/drivers/media/platform/amphion/venc.c
-@@ -1242,7 +1242,7 @@ static int venc_get_debug_info(struct vpu_inst *inst, char *str, u32 size, u32 i
- 	return num;
- }
++static int dwc3_renesas_rcar_gen5_init(struct dwc3_generic *dwc3g)
++{
++	struct device *dev = dwc3g->dev;
++	struct platform_device *pdev = to_platform_device(dev);
++	enum usb_device_speed speed = usb_get_maximum_speed(dev);
++	bool usb2only = false;
++	void __iomem *glue;
++
++	/* No USB 3 PHY in DT means this is surely USB 2 controller */
++	if (device_property_match_string(dev, "phy-names", "usb3-phy") < 0)
++		usb2only = true;
++
++	if (speed >= USB_SPEED_LOW && speed <= USB_SPEED_HIGH)
++		usb2only = true;
++
++	/* USB2 does need additional register programming. */
++	if (!usb2only)
++		return 0;
++
++	glue = devm_platform_ioremap_resource_byname(pdev, "glue");
++	if (IS_ERR(glue))
++		return PTR_ERR(glue);
++
++	/*
++	 * The datasheet describes initialization procedure without full
++	 * information about the registers. Therefore, the source code is
++	 * based on the bare metal code shared by the board team.
++	 */
++	writew(0x201, glue + 0x26);
++
++	writew(0x11, glue + 0x81c);
++	writew(0x0, glue + 0x81a);
++	writew(0x1, glue + 0x802);
++
++	usleep_range(10000, 20000);
++
++	writew(0x0, glue + 0x802);
++	writew(0x1, glue + 0x2a);
++	writew(0x1, glue + 0x81a);
++
++	usleep_range(10000, 20000);
++
++	return 0;
++}
++
+ static int dwc3_spacemit_k1_init(struct dwc3_generic *dwc3g)
+ {
+ 	struct device *dev = dwc3g->dev;
+@@ -232,12 +277,18 @@ static const struct dwc3_generic_config eic7700_dwc3 =  {
+ 	.properties = DWC3_DEFAULT_PROPERTIES,
+ };
  
--static struct vpu_inst_ops venc_inst_ops = {
-+static const struct vpu_inst_ops venc_inst_ops = {
- 	.ctrl_init = venc_ctrl_init,
- 	.check_ready = venc_check_ready,
- 	.input_done = venc_input_done,
-diff --git a/drivers/media/platform/amphion/vpu.h b/drivers/media/platform/amphion/vpu.h
-index bfd171a3ded4..780fe9251599 100644
---- a/drivers/media/platform/amphion/vpu.h
-+++ b/drivers/media/platform/amphion/vpu.h
-@@ -256,7 +256,7 @@ struct vpu_inst {
- 	unsigned long cmd_seq;
- 	atomic_long_t last_response_cmd;
- 
--	struct vpu_inst_ops *ops;
-+	const struct vpu_inst_ops *ops;
- 	const struct vpu_format *formats;
- 	struct vpu_format out_format;
- 	struct vpu_format cap_format;
++static const struct dwc3_generic_config renesas_rcar_gen5_dwc3 = {
++	.init = dwc3_renesas_rcar_gen5_init,
++	.properties = DWC3_DEFAULT_PROPERTIES,
++};
++
+ static const struct of_device_id dwc3_generic_of_match[] = {
+ 	{ .compatible = "altr,agilex5-dwc3", },
+ 	{ .compatible = "spacemit,k1-dwc3", &spacemit_k1_dwc3},
+ 	{ .compatible = "spacemit,k3-dwc3", },
+ 	{ .compatible = "fsl,ls1028a-dwc3", &fsl_ls1028_dwc3},
+ 	{ .compatible = "eswin,eic7700-dwc3", &eic7700_dwc3},
++	{ .compatible = "renesas,rcar-gen5-dwc3", &renesas_rcar_gen5_dwc3},
+ 	{ .compatible = "samsung,exynos8855-dwc3", },
+ 	{ .compatible = "starfive,jhb100-dwc3", },
+ 	{ /* sentinel */ }
 -- 
-2.56.1
+2.53.0
 
