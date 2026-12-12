@@ -1,78 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797116548;
-	b=SrV12B0+8Rg1H+Yef3nj/bP7yy6qp5xdzzbBLAjaNrdPUzrOb/yZDWScwpo7CeP2yny3
-	 BQ5OjYqD51Zz5AkarwZMYtxoTAZ1vSXNUdwrJ0rGDcMVDC+sNfa3uE+W+b7Etnapa6nHu
-	 JI7jnftR42p90Lm3jOu2fI9+5wRzvk7hGG8UXwO33nb/77KC0TBnIsraJzrMaCOFWNdKf
-	 ZOC/IMM3JCZeSvpxuN4jLi+0ItzVz95wHtSSjF2kGuzbRLGM2k7EZAzKzXXXbU3KKGSbo
-	 BA7qcp6t+XjytBzdbivZx99D8UFoQkWD2QNQrxVWrTHIVCqQxZuF5q0RYivwiYMqmVQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797116548;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vdGvdtOB6mhtPvHJW6ywrvQTNO4S86XuoJPGRHwVrnM=;
-	b=bHhB46DWHqZ3QrYldQn1UBhrZoNEIHuqnpP2vKvwyRqTgSdnowjBEqoC95atEYeSk10A
-	 hw2x+rsC7YD9Hns0UsQcidrgAtGGWoQYGOg6xaq7IWGzziUqCHOTmzF91iVV0axi0KTPB
-	 BBOABRKOrORJX4+XsB4zIQzQg4lSeigphZe2bQKFh9t49q6koRj0TzVPXud/6fHp3tSXi
-	 d9XSZhLeUT0OHbLdEJHtCRV1VsaSSo+GfUi2CvgnFaXb7jVhrALWioHDJgCWHaItQZzry
-	 PuW+LqiYwTm88orTb3NvhsDH+wBLN6LqB2RQ4V2k1AVDW284vr3MhWQoupaIsxh99xQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b30e7OV9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797116935;
+	b=eoz3XcgPUB9CzJZ9vUCn7hF50YwL1hfaMcafivWwHs8uFWZivsMoOKqK4Yu79pk4DacA
+	 K+mrGKgQb5LPI6vCwD7ft1BhIL+2JrAFJH/Pmigh6eKL7eST+eA5j4zF5ipx2cO9jDYnG
+	 xRqENl1ohTb9G6DaiZmAZcke1AwnjfL7R3+NkEXzfyXIRT85iYYu5QJl08pgdry2+Stey
+	 rDH4oT7rjgUxgxY6jCNq7tCexjaxBJ6RaF3usSTBmyiMat+ZFZQ9+y27BI5pi2geyq1IU
+	 55gz1hh9vGi27/KrA7wGcRB7cMMrQYtsfQh36iz3j0tnl2ZHhKv3+6x9jhItxq8OXWw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797116935;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=aG+MND21yb9QVTTTLRuuv0kdaYObQt7reU9WFIR15Kw=;
+	b=e39g/GzZ5uAl/1mz6rsDxvrapAg89iAJDZz3xD6aDlBdTwMdtsmeNVh5aXrXUwhzsqC2
+	 v+btLCB3tDD44oHnI1iR9noIBQqGp64vKoNj2U8Ui/hoV0oR8zyKKOGS/EYU6IrZFd69P
+	 jQgLIAZOXgnNMHHgZJ8A6FPFkgdOykK01UeVLCMwhS9qDmxGaudZM8xYm6Y75R+bNRkJC
+	 D09MXkT2isQYlyEX6BjaXJA7A1kxAKRQycU9VrsSMNhM4oz5miOtwSh2Wqo/NGyoUvswr
+	 ALtVRoFkSsOL9OT5SdC3u2p4ZKCrGr3UlHRjEMY8ECOc8gLU/+8SZpcOOaI1O7/qokQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMCER+NK;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26743606A696;
-	Sat, 12 Dec 2026 23:02:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C77D9606A31A;
+	Sat, 12 Dec 2026 23:08:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b30e7OV9
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797116547;
-	b=B2nyNWUMEGJzU3P1Ep8Blh6kFhzWgkSgIAuFIrhc0PphbZhaa26mkBPnunbp/dGh5QBc
-	 wH+YCg8taXDeV/N0h0I81NHerMKlwk94KPnTF5uUP5L3LZ9iW67lOlsQYG6Gvxte9BdJg
-	 mI4jPuJkQv0ZzEu75tUKZTrYiZn1oFMQqIgIOQYT7G9i8HsrngdpO4PyU2UB+FwZ2oy8i
-	 Cu19erH4IXDxcKJptwnNlPnnazeEHbLp3xiealVjOXuJ7Q2lDi0FCZhK09YeYYrXzNPEO
-	 Oj1wTvLzy19svIWWEByP58y42Yuz5ImoNUzuhSO4uqbe4kTKzslT85WKUewoqmPK6vA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797116547;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vdGvdtOB6mhtPvHJW6ywrvQTNO4S86XuoJPGRHwVrnM=;
-	b=UZM1oz5Nasg7p8jIvWur+aBDe8b9D/GXH5pQVGb2/D6iwfP6+Y8dZC/ZTRIkLYAneCEY
-	 awtsFlnYcjTv/09nSoGH/KMioSEiF6HNlK2ZyPgxZdVtD502CJNL1Mo42r8TgVoIVbkX3
-	 /uUTkZNWSIoyXt+aTfsqs5YGUeK94SWTVlFCyw1lys5xMX1ODANSfWgvnKzIPJ8uDi7Mv
-	 AezqfD+yRjzlRw7Fyc+6PL2M288K8rSlZeHiknN4pIA29AVmirWrSGGCLS9I+uW5sZtxO
-	 3tZeHcdWecbTjRFhD9Jn7QChCE6bebEDQ+ozjamVLB1aNdzp8aJ5WFq+h9ezfN3IA8A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EC2421F01564;
-	Sat, 12 Dec 2026 23:02:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMCER+NK
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 994C61F00936;
+	Sat, 12 Dec 2026 23:08:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797116547;
-	bh=vdGvdtOB6mhtPvHJW6ywrvQTNO4S86XuoJPGRHwVrnM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=b30e7OV99z5m2BgKb6NTseqCQT2H+e1kIkGR9S/9ve5jRgtDiJsQa5y1ResoVcBkM
-	 eoUnOfHg2iawxk62EEtX32MKXg6HVxZsIUOLT8NPHulQ+0u/KVrRAcSB+eL4N4yjKk
-	 Ef3ANrzeJiCwsZQRD+9LikUAg8+LgS+W1r7QtdKAtkCsXk2Uh8g2kCXKCRLvnS9wZY
-	 Dqskn/HtdknOVP2Hv33pjfVcWCHG9O9HOsSEgMhf88s77G5g7nBDZ0oSc7o5F3XCVo
-	 pzfQU5mBszIDClpUmiAZAiYnYe6xGqehah4qa20FHXYMseKujjnkIkGqBMJM70VzP1
-	 oNMi9mx2DuHKA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 77C8A53106;
-	Sat, 12 Dec 2026 23:02:25 +0000 (UTC)
-From: Zhengyi Zhang via B4 Relay <devnull+zhang.zhengyi.b1.s.mail.nagoya-u.ac.jp@kernel.org>
-Date: Sun, 13 Dec 2026 08:02:19 +0900
-Subject: [PATCH 1/2] uprobes/x86: Emulate ENDBR as NOP
+	s=k20260515; t=1797116935;
+	bh=aG+MND21yb9QVTTTLRuuv0kdaYObQt7reU9WFIR15Kw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JMCER+NKnm/Vv7GS4cgwDj2RjPsxUEMS2aTkBt5GMGrXuBY0KTMbhW6i29jlIi9Xo
+	 eCPjak/yszl4/pwXMLxdUvwuwdRkWblFeXQEzlkL378lsXU0LUP2A1gFFNLnZC9VX7
+	 GxDVbLXBcGNvYCcizHcLodQuclxvFqcR23ErV/X0mSHz/9rIxPTnFVA/DbJg+vdmDD
+	 hi9Yk/2FdUj4xldzekFqSIb7kRxRpbuP2553uT3PsrEodsofKo/AXTpsJ8qxfIhWYw
+	 3hdHoPaMNaoX7roQv1qvxzSnT4NgDptYoub2oBbkGZfzx+iOIaLJFGHMBMTg+APpUK
+	 w1kX+7L41iUjg==
+Date: Sun, 13 Dec 2026 01:06:10 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
+	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
+	netdev@vger.kernel.org, Alexander Gordeev <agordeev@linux.ibm.com>,
+	Anna Schumaker <anna@kernel.org>,
+	Benjamin Coddington <bcodding@hammerspace.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Christoph Hellwig <hch@lst.de>, David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>, Jens Axboe <axboe@kernel.dk>,
+	Jonathan Corbet <corbet@lwn.net>, Keith Busch <kbusch@kernel.org>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
+	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Guicai Ma <maguicai@kylinos.cn>
+Subject: Re: [PATCH v8 02/14] KEYS: key_garbage_collector(): process in chunks
+Message-ID: <ax3TYjli7KkRP-TC@kernel.org>
+References: <20261212225653.4053928-1-jarkko@kernel.org>
+ <20261212225653.4053928-3-jarkko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,125 +90,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-uprobe-endbr-v1-1-fc7927b91c41@s.mail.nagoya-u.ac.jp>
-References: <20261213-uprobe-endbr-v1-0-fc7927b91c41@s.mail.nagoya-u.ac.jp>
-In-Reply-To: <20261213-uprobe-endbr-v1-0-fc7927b91c41@s.mail.nagoya-u.ac.jp>
-To: Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
- Peter Zijlstra <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, 
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, Alexei Starovoitov <ast@kernel.org>, 
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
- Eduard Zingerman <eddyz87@gmail.com>, 
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
- Emil Tsalapatis <emil@etsalapatis.com>, 
- Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- Zhengyi Zhang <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797116544; l=3353;
- i=zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp; s=20261213;
- h=from:subject:message-id;
- bh=WEIoX6Nz6TanKT0Uqyo61HUawhQQyNMNKbrHeF/TQg8=;
- b=43WsqO6TROGQluRZHKy5x9ntgP8+Rnc6cUp3xtaeawPBUgK31OMfKK5oEdiBK6WhRsZfOTCSe
- Aon5Qjd3vYdBhsVo33gaBy8qrXsONM8sK4jA3cEu4gPNr5sBu25vS+8
-X-Developer-Key: i=zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp; a=ed25519;
- pk=aKfDhjcFRLCdA0l1j8nexj59aNDwIexoZawys+SGsOM=
-X-Endpoint-Received: by B4 Relay for
- zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp/20261213 with auth_id=1858
-X-Original-From: Zhengyi Zhang <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>
-Reply-To: zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212225653.4053928-3-jarkko@kernel.org>
 
-From: Zhengyi Zhang <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>
+On Sun, Dec 13, 2026 at 12:56:40AM +0200, Jarkko Sakkinen wrote:
+> key_garbage_collector() scans the entire serial tree and destroys all
+> unused keys in one work item. As the tree grows, a single invocation
+> can occupy a worker for seconds and trigger workqueue lockup warnings.
+> 
+> Limit each scan and destruction batch to 64 keys. Save the cursor and
+> the collection state in key_gc_work and requeue the work to continue.
+> Resume destruction without waiting for another RCU grace period, and
+> remember requests for a new pass that arrive during collection.
+> 
+> A previous sweep of chunk sizes from 1 to 1024, with three runs per
+> size, found that processing one key at a time reduced variance by 97%
+> relative to 64 keys but increased total task time by 133%.
+> 
+> With identical kernel configurations and default key quotas, keygcbench
+> on x86-64 KVM with two vCPUs measured the following GC work item times
+> in ms (variance in ms^2):
+> 
+>                   min       avg       max        variance
+> Before
+>   unused      111.998   372.831   811.786       97481.035
+>   expired       0.001  1374.340  2450.068     1045055.435
+>   combined      0.001   873.585  2450.068      822023.313
+> After
+>   unused        0.007     0.023     6.187           0.019
+>   expired       0.002     0.289   700.700          83.489
+>   combined      0.002     0.101   700.700          24.504
+> 
+> Fixes: 0c061b5707ab ("KEYS: Correctly destroy key payloads when their keytype is removed")
 
-With -fcf-protection, which Fedora and Ubuntu build their packages with,
-most functions start with ENDBR64, so a uprobe on a function entry lands
-on it. branch_setup_xol_ops() does not handle ENDBR, so every hit
-single-steps it out of line and takes a second trap.
+Will drop (mishap).
 
-User space IBT is not supported, so ENDBR executes as a NOP there.
-Emulate it as one, like the NOPs handled since commit 610f6e14c29d
-("uprobes/x86: Add support to emulate NOP instructions"). Commit
-e7ed9d9bd037 ("uprobes/x86: Emulate push insns for uprobe on x86") made
-entry probes cheap for functions starting with "push %rbp"; with ENDBR64
-in front of the push, that no longer applies.
+> Link: https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/tree/br2-external/package/keygcbench
+> Reviewed-by: Guicai Ma <maguicai@kylinos.cn>
+> Tested-by: Guicai Ma <maguicai@kylinos.cn>
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-Check for ENDBR here rather than in insn_is_nop(), which is also used
-for kernel text, where ENDBR matters. If user space IBT is ever
-supported, uprobes must not put INT3 on ENDBR in IBT-enabled tasks; the
-comment notes this.
+Other than that it makes sense to do also this change in order to have a
+more stable teardown when draining cached keys.
 
-trig-uprobe-endbr and trig-uretprobe-endbr (next patch), M/s, KVM guest
-on an i5-1240P host:
-
-                    before   after
-  uprobe-endbr        0.38    3.15
-  uprobe-nop          3.12    3.15
-  uretprobe-endbr     0.34    2.03
-  uretprobe-nop       2.02    2.03
-
-On the bare-metal host (Linux 6.12, unpatched), uprobe-endbr runs at
-0.90 M/s against 2.79 M/s for uprobe-nop.
-
-Signed-off-by: Zhengyi Zhang <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>
----
- arch/x86/kernel/uprobes.c | 30 +++++++++++++++++++++++++++++-
- 1 file changed, 29 insertions(+), 1 deletion(-)
-
-diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
-index fc07bcd0f4627c7bd32bf32155dedeb9617e5114..7c2d8bb81573f389d83e3ad6a2ff2dc48ae6a1e3 100644
---- a/arch/x86/kernel/uprobes.c
-+++ b/arch/x86/kernel/uprobes.c
-@@ -1484,13 +1484,41 @@ static const struct uprobe_xol_ops push_xol_ops = {
- 	.emulate  = push_emulate_op,
- };
- 
-+/*
-+ * ENDBR64 (f3 0f 1e fa) and ENDBR32 (f3 0f 1e fb) have an effect only when
-+ * indirect branch tracking is enabled for the task, which the kernel does not
-+ * support for user space; until then they execute as NOPs. Code built with
-+ * -fcf-protection starts most functions with ENDBR, so this is where function
-+ * entry uprobes land. Emulate it like a NOP rather than single-stepping it out
-+ * of line.
-+ *
-+ * If user space IBT is ever supported, a uprobe must not replace ENDBR with
-+ * INT3 in an IBT-enabled task (an indirect branch would raise #CP before the
-+ * uprobe runs), so this needs to be revisited then.
-+ */
-+static bool insn_is_endbr(struct insn *insn)
-+{
-+	/*
-+	 * Match the decoded fields, not the four raw bytes: a compare against
-+	 * the 0xfa1e0ff3 immediate would put an ENDBR64 into kernel text.
-+	 */
-+	return insn->length == 4 &&
-+	       insn->prefixes.nbytes == 1 &&
-+	       insn->prefixes.bytes[0] == 0xf3 &&
-+	       insn->opcode.nbytes == 2 &&
-+	       OPCODE1(insn) == 0x0f &&
-+	       OPCODE2(insn) == 0x1e &&
-+	       insn->modrm.nbytes == 1 &&
-+	       (insn->modrm.value == 0xfa || insn->modrm.value == 0xfb);
-+}
-+
- /* Returns -ENOSYS if branch_xol_ops doesn't handle this insn */
- static int branch_setup_xol_ops(struct arch_uprobe *auprobe, struct insn *insn)
- {
- 	u8 opc1 = OPCODE1(insn);
- 	insn_byte_t p;
- 
--	if (insn_is_nop(insn))
-+	if (insn_is_nop(insn) || insn_is_endbr(insn))
- 		goto setup;
- 
- 	switch (opc1) {
-
--- 
-2.47.3
-
-
+Br, Jarkko
