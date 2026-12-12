@@ -1,110 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.191
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797066409;
-	b=VrVkKOv6hPag+F5zKIFKvdi5IRE2dCx2A6d6CD6Aml2y+1gOQJufqdS4qmxi0thjLAXl
-	 lT9JiAWt0imAntBWdFkFvbbaMHEXQ3BS+OBT025BtN/ZdmnWCkYHdIQz7fw4JA3sOeaAY
-	 Pv2rTPseqUWAODi0aNf41qpzTQrPGOHDfMVli6DUhY1wFeZYvu5RTDrWOcXS4AHkSpyfr
-	 YN2znzrREoejTHOzIBgzcK+ZW/Fp/y8w1A2lJLTtf8EqkNRfK20U8+gy87m4RD5w128mj
-	 2WDe9CZ/6EbqutrCZIv9F8PBbiTLzca57z9P4KTVPbZU4VwViAUKgiQ3fT7cebrAznA==
+	t=1797066456;
+	b=LAx6kICBaWIqMycHWFa7X11uhwgP+haxfSFYPSdjbYREA9T0uMVn0Aw6ay7nca/7bNbK
+	 D2pm63j7JlHmH/L3Soz4BXXy0+BRtyOjU8XBwCgasQFinDGA4dWbfo6VAMw//I4BsThcR
+	 R1jcoN1xeG1YZc6hyJ9/H9l00J4bYvl+/QGYX0Nq0r04Xy611pQmGcc2xvEBDprtNhRMk
+	 7FLKQ798zdtV4FQ4ZkQFWqIi1HRp/rFg3kKxRlMVT4ENCrBGRvVx64f3L7N32hhRrFJgt
+	 VAjoTVEhA+xie35x5mCvLQGguYlQ6JC0WnEfbXoPL5juf2UZXNwpqUjUyPwZPnGrgsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797066409;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=k1S1AuIVkbXfrrrmQcwDYiBmT9ojnEOi/X1I6IPRtSY=;
-	b=eOlGG8g1Jg2MnElJx1GYoepXDi2ox3XCdznuB6doowy8tAGhLlL6j+UXB+TOKP0PhHn9
-	 QVeYHVO/qYXLj15UYgb3PJtcmlwu9E+nlWOF2Eiaj8PInSEjfp4UwcouqFioJQqO+ZRwq
-	 lggH6OVYwgx8jigI7WGOUYQ+pi0zbOp2oUSq9yjz+Dvi1j2ufEOO2m/77dKq1ruDnYXo0
-	 FDh61BEKdK/NB5strujo2AWPK+B11K81phu/pUL2lc0hygu+6GtSM/co16fMtsYl+eH27
-	 rUF1ypJ9qAxCdGFAmN7m7i70RIosIFTloRVb00cdQKOe5Aq/TrLP1RcCFp2Iyfc/m3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797066456;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-OQ-MSGID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=d5cC/YNJgF37kCbMewJny8uC+f5BGo0rxwCODKoj7VM=;
+	b=Hb5qy2vHeGX/wEjHf4CIO4R9UXPHwnQ9tYj2brrRH7RuQppQrU0FhOYHcdS3rQi7YPIZ
+	 rHPxYtgwCBdqX5kuzeEXTwFrLgST9w8HV71T2HAYVd6N8tI+9BZ4YUVw/W86zU4VFpEIi
+	 zjYo+14REfEygjViCJyT6Stnv83m/QPdYvb7lRfdONrulhsPJ0mKEhw+J+PF3I+cVTUZr
+	 +V4mrepe1j9agSrgvwiQVMXsPZiET1Jvr/sNr7lsOGpV9dqJYxovc4JLRvkRClUuD4ec/
+	 d+zmPHadERs2NGAyng1u4VI0EdAhLEDR4COHSlxa4Wa/4fUdzwmO8v02jmgKQzEEdtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y2CiT7XY;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=RNYFkkeV;
+	arc=none smtp.remote-ip=203.205.221.191
+Received: from out203-205-221-191.mail.qq.com (out203-205-221-191.mail.qq.com [203.205.221.191])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E72606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:06:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3E72606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76252606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:07:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76252606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y2CiT7XY
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc28257948so15307915e9.3
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 01:06:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797066407; x=1797671207; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=k1S1AuIVkbXfrrrmQcwDYiBmT9ojnEOi/X1I6IPRtSY=;
-        b=y2CiT7XYQKLGsXCYgqIAHFZhjwUj7lxZ6xEfZRn+1awBTkYC5BupI/aa5FAawglHZk
-         LX6oAL3a/nBdpJrW76pR7sycU0kQIJcUCW+pwvFHL8wKhKVlo9paam1+3GFVo8QEeS0v
-         B1jF00vn6rTaqyKCC5KOtryQjIwoASaYitZybEzVUjK7oQhv7jiiTbUdGKeQxQXhdrpJ
-         OJjelGFcxzC9wQmkeVysoyeaSFWTqt+Pj4hwZUEWSc5/xTtt6txJsjjRUAQCNXDGxTIs
-         HYTx/8g1aJo6gIuRP4qWgMkt7cPDrctxem3h0JkMHDvB5ebW1gNkD7aggcgiLfOLj/oc
-         KMHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797066407; x=1797671207;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=k1S1AuIVkbXfrrrmQcwDYiBmT9ojnEOi/X1I6IPRtSY=;
-        b=zrIp4dgAEvlHviFQlxGfeabTeCkDYyrR1nxn5xmm9qZGummVFn/2cqUubWLmkqGtcR
-         Xq6o14T0Z+rKu/wbRqbFmakPzgmQtdNdzmRjFMjYYnh3NVIXDzcoi/mngpl4jOEbzUGB
-         EsjcrHpHe1ZWOFsFLS+GykQEGPy2C0hf6cSdPE2iaj9tlzBzPDT2MQsb000mDfPxtXfN
-         dyQZ+avcMeRseZ21TzP5MdoH9f6fHTxwO8n6X/848oQ3/SnPeXyh+n6DqRPeWV9xbRwP
-         JU7pJucFMcTbsxUd9lquVa83PYvROJoJpRRW+VsCZFiG7EX4QXi0TDl6GAQa2nnGpCeU
-         0L0Q==
-X-Forwarded-Encrypted: i=1; AL+hErF4L9/w7jc/JTlPzCuZy27RsJvM5YnvE7rs5kOfL+yFlAq8Rv40S/jFQWpzbKQ/ka7wJdiaWEJO0AsX4AI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+yFcpdJPGTJj+FmBBNOGMNMq0jZ86onhQpkSyl6bO3dHr3a06o
-	jm1lPLgNN+SMP98NTUw7N/Tz5G0wgPYyB2R8yyr590yiAAatyWEVt8TK
-X-Gm-Gg: AZFdTZfdD9y/C2DG8vaZRJYr5WTBtHZHEDB15nEm50QDh2bYPbm+GSpvNoshqEHe3y5
-	G0ZaM95cLaZAxhvP1aDoiTUg5pxCQrMt5uiu1NkZbOL6IBGrDytVfZNaM0g++WtxezOl81BtDMn
-	tPsNCEFt474cAML5jmYI8URbnmikMKrHxHIqJ+f1wnF2lMPrnHTbGlSDobTYRUvsq+NoVtqUqF9
-	DvNvX0prIgaNkPS3vu6Ja8A+4kcJtlhWgefngWylQNGzeICrhqBKanoVjveNr3UT1BGv7Clfx97
-	H9qsnY6PT+pnxiGklq4Cfdf5YqgaOd4rljhQwv0E82mVKequzsAqqztzjLS/EGEEqHWJeVjnCVS
-	mNNrEyuXLiFQFOnm2puqNj82XagEYdpQFzZ9VCCXxn68D3+pyNGMQpDn6X/T0LVJh6IrsO/FEe1
-	ukNCyUddmWay3qrAeWuTxbdaX+6pmRwihY/8sB8YlcsCjAXwpSaEs33umSR9n0uqa49F/xy0oSh
-	m8RoIUaqPgW0MeijnEx9DzMD1TyDRbHvIm5TdS75wZYJBSll/Ij2o46Pg1w0EcjQY0Dw//t8LJ6
-	STErrUSf0UiippWz7o/KOrzUGPxMNP9Br1zK6STkFAmv8ChXF4raRTWqUji1XnhILrE=
-X-Received: by 2002:a05:600c:3508:b0:4a2:677:ad8e with SMTP id 5b1f17b1804b1-4bc3507d308mr17740355e9.34.1797066406845;
-        Sat, 12 Dec 2026 01:06:46 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b3496sm10644763f8f.18.2026.12.12.01.06.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 01:06:46 -0800 (PST)
-Date: Sat, 12 Dec 2026 09:06:45 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Lawrence Lin <deduce@gmail.com>, Petr Pavlu <petr.pavlu@suse.com>,
- Stanislaw Gruszka <stf_xl@wp.pl>, Masami Hiramatsu <mhiramat@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Luis Chamberlain <mcgrof@kernel.org>,
- Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen
- <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, Krzysztof
- =?UTF-8?B?V2lsY3p5xYRza2k=?= <kwilczynski@kernel.org>, Yaxiong Tian
- <tianyaxiong@kylinos.cn>, Tiezhu Yang <yangtiezhu@loongson.cn>, Mitch Hen
- Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
- when loading them
-Message-ID: <20261212090645.7087d6d2@pumpkin>
-In-Reply-To: <20261211170315.3a0fc351@gandalf.local.home>
-References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
-	<20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
-	<axbZLf14HnDcko0K@wp.pl>
-	<20261207181941.3384cac2@pumpkin>
-	<20261207133246.566a3ae9@gandalf.local.home>
-	<20261210170918.983659-1-deduce@gmail.com>
-	<20261211093604.7a207671@pumpkin>
-	<20261211170315.3a0fc351@gandalf.local.home>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=RNYFkkeV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797066452; bh=d5cC/YNJgF37kCbMewJny8uC+f5BGo0rxwCODKoj7VM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=RNYFkkeVL8WjOngaiZu/WI7fvgRkefnkX2dbQC9W/BSSOS3BuY8AbyiDmxzKBYbOv
+	 eXtlF0OrGKzhiN4STyPuehq/vCdKoIlsOr1azYQQ4ReI3+tcC4Ns0zCgsoraqf/jF9
+	 8fyVx+de+XqyEGFPg3NUTyiGbuCdv70/I7utpr6Y=
+Received: from [198.18.0.1] ([61.173.158.147])
+	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
+	id 1DD83898; Sat, 12 Dec 2026 17:07:29 +0800
+X-QQ-mid: xmsmtpt1797066449towdaiglq
+Message-ID: <tencent_0169F0D7E53475C009D5A059888B8454B807@qq.com>
+X-QQ-XMAILINFO: M0Kf5GqryI/OQGddMOaoHE+atePGlY+pOUPySRMH/f75dK/N20klNkXeWlGEZR
+	 H60mBnqKP/DnTlcfGFxaP/6SKR5aySsWYCfmXDvCGMAkCqiGrqOGe0ZrhqlLEqmkKRhtmc0jeY4Q
+	 OEewYp2qiKpnVIp9gu9jvEnAC5icbyN/38s/HSnCrxakTjb/gr5MZFZK/WVqAgHAjkbDdQEZsRZ9
+	 vwM0S4Q6N19NkmpHM73GITx1GxUeuu9a0/SJtoj/zwup//rjGWSlTcll8LjmxHpKe67hQmTJFVs7
+	 RpBYdygxqcBtwXTfDn44BdTt6qFZS5QKCee++OEwXQoy0ZE61L+OhouZ4yPcOSgLMWFZWYkQI4Dl
+	 OYaz3BtKWjJKCcsJe1EUYwcMJp638Vfw7wRRtWJI7zeA/NQDzV7QHtMnwOCfOoKEY+kScKKJ+F6E
+	 F5ajgB36zPnd7iqliCGOlajSP0gglUQrzsSDnZbczT17cVj4WRdJk4ujmvjyuHRAZhWd/mKWwzx3
+	 dG0AHTz5ujbBeudGeceJMDA9vUqDxLPS/0kxK1jjO1DYSD4q+wen+fOm6eevUQTtfL3rIfXfR98p
+	 zU8nwNdKrXSQa8QII7ezW+9HWudarXNAm+nq7qhU4IBqsWS8Wet/rd77kR6EUdzU+9pZ72SX3uHt
+	 6IvxLLcR/M8oTluSU1k3IIulaowBb6JKzoS++HMGajjGWDfvQf1MVTVU0nB7BL0picGC/GfWKNpQ
+	 CM7VPpu1fwnNKuwhhlwOBPUbbWPJlJLWJWAxygFN3cTh6kDLfWti/m2e3q2Vs7yNd/Fu3X4damMH
+	 CJ3CJH8v4XHcVdv0bxlqW5gpdx8Rx0rUZ1uOrmMm0hC6571dlNJbspDfE4KaPpZ7yYkIWl5m+La4
+	 yFdAJ+VZyP/ZeDxfaKqmWGf4gN9u4DoKl601rc/mKtMJTzC4T4vyGlK/6FAe4wJ917J1wzzCKbUl
+	 JYJ8lF8ClYPR+nrplitwMHjH1In26Mq03Si7T31kwsnS2nfzmsi/jTMb6nzDhooSaIpo0PAdHyHB
+	 UbBUT1nBl4e5DYS8AUKuhV/0jIfeGlI6Cxe9XtbUuGkmdS0jKxPM3enuSn9zU=
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-OQ-MSGID: <6d85677d-293d-4225-ae77-2d5387ecf676@qq.com>
+Date: Sat, 12 Dec 2026 17:07:26 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,67 +71,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] mtd: spinand: foresee: Drop QE bit of FS35ND01G-S1Y2
+To: Angelo Compagnucci <angelo.compagnucci@gmail.com>,
+ Miquel Raynal <miquel.raynal@bootlin.com>, linux-mtd@lists.infradead.org
+Cc: Richard Weinberger <richard@nod.at>, Vignesh Raghavendra
+ <vigneshr@ti.com>, Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>,
+ linux-kernel@vger.kernel.org
+References: <20261211103629.353092-1-angelo.compagnucci@gmail.com>
+ <20261211103629.353092-2-angelo.compagnucci@gmail.com>
+Content-Language: en-US
+From: Pengji Li <wjjsn@qq.com>
+In-Reply-To: <20261211103629.353092-2-angelo.compagnucci@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On Fri, 11 Dec 2026 17:03:15 -0500
-Steven Rostedt <rostedt@goodmis.org> wrote:
+On 12/11/2026 6:36 PM, Angelo Compagnucci wrote:
+> The FS35ND01G-S1Y2 has no QE bit. In the datasheet (Rev 1.4,
+> figure 3-26b), bit 0 of the configuration register (B0h) is reserved.
+> Section 2.1.3 says that the quad commands need a QE bit, but no
+> register has one.
+> 
+> The quad commands are disabled only by WP-E in the protection
+> register (A0h), see note 10 of table 4. The core leaves WP-E at 0,
+> so the quad commands work with no setup.
+> 
+> The FS35ND02G-S3Y2, the 2 Gbit part of the same family, was tested in
+> quad mode without setting any QE bit: the 6Bh and EBh reads work with
+> bit 0 of B0h left clear.
+> 
+> With SPINAND_HAS_QE_BIT, the core sets the reserved bit when it picks
+> a quad op. Drop the flag.
+> 
+> Link: https://datasheet.lcsc.com/datasheet/pdf/675207bf902e7778b52e6f0f18fb2d89.pdf?productCode=C719495
+> Fixes: b239bcea9269 ("mtd: spinand: foresee: Add support for FS35ND01G-S1Y2")
+> Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+> ---
+>   drivers/mtd/nand/spi/foresee.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/mtd/nand/spi/foresee.c b/drivers/mtd/nand/spi/foresee.c
+> index c12591395a300..b06e3b15fd198 100644
+> --- a/drivers/mtd/nand/spi/foresee.c
+> +++ b/drivers/mtd/nand/spi/foresee.c
+> @@ -140,7 +140,7 @@ static const struct spinand_info foresee_spinand_table[] = {
+>   		     SPINAND_INFO_OP_VARIANTS(&fs35nd01g_read_cache_variants,
+>   					      &write_cache_variants,
+>   					      &update_cache_variants),
+> -		     SPINAND_HAS_QE_BIT, SPINAND_ECCINFO(NULL, NULL)),
+> +		     0, SPINAND_ECCINFO(NULL, NULL)),
+>   };
+>   
+>   static const struct spinand_manufacturer_ops foresee_spinand_manuf_ops = {
+Hi Angelo,
 
-> On Fri, 11 Dec 2026 09:36:04 +0000
-> David Laight <david.laight.linux@gmail.com> wrote:
-> 
-> > On Thu, 10 Dec 2026 11:08:45 -0600
-> > Lawrence Lin <deduce@gmail.com> wrote:
-> >   
-> > > They differ on a module whose local symbols were stripped. After
-> > > "strip --strip-unneeded" amdgpu.ko has no symbol for 8234 of its 15957
-> > > ftrace locations:
-> > > 
-> > > - for-next disables those 8234 records and lists them as
-> > >   __ftrace_invalid_address___.
-> > > - v3 zeroes them along with the weak ones, leaving 7723 records. This
-> > >   is what the sashiko review of v3 pointed out.
-> > > - The build-time kernel keeps all 15957 records, as the weak ones were
-> > >   decided before the strip (kvm.ko still loses exactly its 18). But
-> > >   with the check gone the 8234 are no longer disabled, and reading
-> > >   available_filter_functions hits the WARN_ON_ONCE() in t_show().
-> > > 
-> > > So deciding at build time is the only one of the three that tells a
-> > > weak function from a stripped static one, but ftrace_module_enable()
-> > > then still needs some answer for records without a symbol. If it keeps
-> > > the check for them, it is back to what for-next costs at enable time,
-> > > and the build step only removes the placeholders.    
-> > 
-> > Just zapping the reloc type a build time doesn't work.  
-> 
-> Why? If they are unused weak functions that code will never be executed.
-> Why do we care if it's updated or not? We just don't want them in the
-> ftrace tables.
-> 
-> Or am I misunderstanding something here?
+Thanks for looking into this.
 
-It doesn't matter for weak symbols (they should never get called).
-But you don't want to leave in the calls to mcount in functions that get
-removed from the symbol table by 'strip --strip-unneeded'.
-(Whether strip-unneeded is a sensible think to do is another matter...)
+In section 2.1.3 of the datasheet in the link you provided, it is 
+clearly written that "The FS35ND01G-S1Y2 supports Quad SPI operation ... 
+Quad SPI instructions require the Quad Enable bit (QE) to be set.", but 
+Figure 3-26b marks bit 0 of the configuration register
+(B0h) as reserved, and no QE bit is defined elsewhere in the
+datasheet.
 
-David
+I did test quad reads (6Bh and EBh) and quad program loads (32h and
+34h) on the FS35ND01G-S1Y2 (ID CD EA 11) on a TCL T20 Pro, and all
+of them worked correctly.
 
-> 
-> -- Steve
-> 
-> 
-> > The full list of relocated mcount_loc addresses is needed to patch out
-> > the calls to mcount.
-> > For x86 the 'call mcount' could be converted to 'cmp $mcount,%eax'
-> > (both are 5 bytes) in the .ko file at build time.
-> > But that won't work for calls that aren't in .text or for architectures
-> > that have absolute addresses in call instructions (nios2 at least).
-> > 
-> > I wonder if some of the work could be done by the module loader?
-> > It has access to the entire .ko file.
-> > (I've not looked at the module loader code.)
-> > 
-> > David  
-> 
+However, those tests were performed with SPINAND_HAS_QE_BIT set.
+While I confirmed that bit 0 of B0h could be set and read back, I did
+not verify whether setting it was actually correct for quad
+operations.
+
+Given the register definition and the description of WP-E in section
+3.8.1, I agree that we should avoid writing to a reserved bit and
+drop the flag.
+
+Acked-by: Pengji Li <wjjsn@qq.com>
 
