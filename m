@@ -1,62 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797065309;
-	b=wqqY2Pzezm492pJe+o8p+H6AVzCYY+NGSfBPNFFwFlv09zpkRpiGoljfVclBYeQHETX3
-	 6bOX66jQJ64Jt0ciyxUQdQckzueSPzkMmF5bNBV8N1skGFIo21N0zKp99tkRwDVJ5sMqd
-	 P59wOWtz+1Oo3XIsng0XgFDxqe9TuIWiBQ2ZXzKxzixzL2kvzS6kS2ZY9E3VMky8P86X7
-	 ZIk4haAgarBjLDk6Icl0yNMCAEqjrSnWPdtAadoiM+HcJSEpPuh8L8l+zCKyx2ma9d7kM
-	 F1k4+/yZNjf6o80Es6GrYZOjEjTzr+V0W2cCGyMMNbmU4Lt1Co47wmNAQ42sJCDCFmQ==
+	b=Pr2rYR91OtF1feVmtXuvLGdHXQsnRbIR/P6hV99kKo9tvwGzsX3m+EGy6IbjhoCLa/ws
+	 UJRulZMYnSRxRWXn1RJ5l72LabcMmYm0J0bKMyPCac5AnepZPN9cEB/4C92sa3IVAHEHs
+	 vHphbmL3E4TyLRKnYEtw8pap6kXQCHT12U1dcEjPIzvvUarVgzm9dpt5JFv4Ekk8Cyq3v
+	 L6pHvwacAvPFPOzOyLkpK/b3kDytC76sCfnw7/4iYX9mdcDV3tYg0OsmrGANVqvR6eXJG
+	 Z4OVUgn+lpypkkOg8di9HKGjt/DTDI5Thk7HfkYvGgeT5FTz2p4TukFJlGuZjtpqCSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797065309;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=zDnVGNezK/+t1diy7CaZAspm6LnOIGFuIDungjGekkk=;
-	b=iPKGlnShX7AffjUCymLnhCMAM4HyS1x78IRwqaOJLb3wf9k9Xdhz01yc5w4vs2G1bOI0
-	 w5GqQh1jt20DGr5wqyVJ0cgIZhp/urD7JqqDbPMv45sG8pwjsRxVwFKVISCjfrAUKLl2S
-	 zWU5wQpZ/0E7+5RPmsGwM/ESZOE/QncVHCNiaJPdM0HSdYHjqLtZK361Ld+yHKsMcbFbn
-	 7EG4CQmmCLHn56F1xAHcWW8Z8abo+9u07N2oQc80PKjBRbA4LaWe2ViYaqL9aiD8tEsBi
-	 3igSM1PkxW5Wx9DJ1uS+vSyNmyybfgII4NA+mjhYbMzoxo7KosJAAFlzyGllNyHk7eQ==
+	bh=qf1tKWRcVNqb+TCBJ1r/EIrYr50ZGag/X9zITX3O9/w=;
+	b=zNx0JPiGshPJkLXLQgzDi5xU47ChX86ZZwz7F6wm3kxRjqng9P8mL88LUMPEzMpCxWJb
+	 ky4A5e5s47iAxdVs02bhQLC3+DwY8dkPPHl573BNS2mMfD7yZmLE+2JECIGmEB6puSRav
+	 b1oqhYfFIS5f1CEzrEpymJk6G8DBnSRPj2fOHs8FHsmXI/hVfTJYYjp/qqu65Wx2UHaNZ
+	 Aemn8+6DlMjDOVafy3WO+B+W1BfIYfe2GWYMK/djEQrGvpkZVCskrP8t/qEnEkzYoDglg
+	 2sUdN2Ie9TROMV6cJkfOTIAFzEZyQc2PfgIws3WizUS4zZvWkF1DYTs6r+OjDTivR/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=i40TQIvZ;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="Px13W/QY";
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F50606A31D;
-	Sat, 12 Dec 2026 08:48:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94F50606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1590606A31A;
+	Sat, 12 Dec 2026 08:48:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1590606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=i40TQIvZ
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Px13W/QY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=zD
-	nVGNezK/+t1diy7CaZAspm6LnOIGFuIDungjGekkk=; b=i40TQIvZ4c/ru2pKnF
-	DArksMF5XgRxvDoggilwD5jrUAfh36qa/s740+SEfNhKxC05896bsOC2EIlYlPzO
-	MoO91GZOeleUeZ0dGj1ZN13oWQFHBhFXHAUCXCMJAIfnt8uUaGgd2u2wpQ6eyzGA
-	8p2syO+T59EeXtfIP/JlYxNNk=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=qf
+	1tKWRcVNqb+TCBJ1r/EIrYr50ZGag/X9zITX3O9/w=; b=Px13W/QYlcyFahz5+d
+	DYj1antbOxtiMbDUz2v25nmOx43RaNu402is0FHSwzYDaNcV5+3nHscivx6dBtwQ
+	N0+0+iJjgDgPBfDdOqGFmgNKKcM2uaWBR+VZWGz1hBps5a+rl2Q+ow1R58Udwm2m
+	Jiy2UKiYH+5OUQnlIKefSPx2c=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3F_xGCh1rgA9NNQ--.24548S4;
-	Sat, 12 Dec 2026 16:48:08 +0800 (CST)
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDXn9JBCh1rYFCsNg--.19661S3;
+	Sat, 12 Dec 2026 16:48:02 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Johannes Thumshirn <johannes.thumshirn@wdc.com>,
-	David Sterba <dsterba@suse.com>,
-	Chris Mason <mason@kernel.org>
-Cc: Naohiro Aota <naohiro.aota@wdc.com>,
-	linux-btrfs@vger.kernel.org,
+To: Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3 2/2] btrfs: zoned: split partially truncated ordered extents at endio
-Date: Sat, 12 Dec 2026 16:48:06 +0800
-Message-ID: <20261212084806.58876-3-zihengw03@163.com>
+Subject: [PATCH v2 2/2] usb: gadget: r8a66597-udc: guard against empty ep->queue in IRQ handlers
+Date: Sat, 12 Dec 2026 16:48:01 +0800
+Message-ID: <20261212084801.58866-2-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212084806.58876-1-zihengw03@163.com>
-References: <20261212084806.58876-1-zihengw03@163.com>
+In-Reply-To: <20261212084801.58866-1-zihengw03@163.com>
+References: <20261212084801.58866-1-zihengw03@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,155 +65,127 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3F_xGCh1rgA9NNQ--.24548S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW3GF1UXw13Cry5ZryxAF1rtFb_yoWxJryxpF
-	W7K3WfJr48Jws2kFs7ua10yw1Fgrs7J3WrJr98t39xAay3Jr1avryIvw1FyFyayr4kZr10
-	qr1UtrWUKF1DAFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07bepnPUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gi2B2sdCkhQCAAA37
+X-CM-TRANSID:_____wDXn9JBCh1rYFCsNg--.19661S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZF4rXr1DCr4xtr43CF1xXwb_yoWrAw1UpF
+	WUGa98Kw4UXrWxur18Ja9rXFWakr9ayrW2krZ2yw17ZFn8X34DCw40qa4Fqr1qkrWkAr4q
+	9r4jyan7Kr47JrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07bbBT5UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QK0BWsdCkJSLQAA3f
 
-In btrfs_finish_ordered_zoned(), the early return for
-BTRFS_ORDERED_TRUNCATED only handles fully truncated ordered extents
-(ordered->truncated_len == 0).  When an ordered extent is partially
-truncated (0 < ordered->truncated_len < ordered->disk_num_bytes),
-sectors at or beyond i_size are marked finished without submitting bios
-or adding btrfs_ordered_sum entries to ordered->csum_list.
+In r8a66597-udc, irq_pipe_ready(), the BEMP0 branch of
+irq_pipe_empty(), the CS_IDST branch of irq_control_stage(), and
+sudmac_finish() all unconditionally call get_request_from_ep(ep) (which
+wraps list_entry(ep->queue.next, ...)) without checking whether
+ep->queue is empty. If an interrupt fires when ep->queue is empty, this
+dereferences a type-confused pointer into struct r8a66597_ep.
 
-The loop then compares the accumulated csum length against
-ordered->disk_num_bytes and advances sum with list_next_entry(sum, list)
-without checking whether sum is already the last entry on
-ordered->csum_list.  This walks onto the list head inside struct
-btrfs_ordered_extent, reading garbage logical addresses and triggering
-WARN_ON_ONCE(!block_group) in btrfs_zone_finish_endio() as well as
-"Unable to find block group" errors.
+Use list_first_entry_or_null() in all four handlers, disabling the
+corresponding ready/empty interrupt when the queue is empty (and still
+invoking transfer_complete() in CS_IDST when ep->internal_ccpl is set).
+In sudmac_finish(), check ep->queue and clear DSTSCLR before touching
+CFIFOSEL, waiting for FRDY, or setting BCLR.
 
-Simply stopping the loop at list_is_last() and falling through to
-btrfs_rewrite_logical_zoned() is also insufficient because it leaves
-ordered->disk_num_bytes larger than the zone-append bytes actually
-written, breaking zoned accounting and causing hangs in testing.
+Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
-Stop advancing past the last entry on ordered->csum_list, and when
-len < ordered->disk_num_bytes split off the written len bytes via
-btrfs_zoned_split_ordered() so only [logical, logical + len) is
-registered while the unwritten tail (truncated_len == 0) is dropped and
-freed in btrfs_finish_one_ordered().  Compressed ordered extents are
-submitted whole so their csum_list always covers disk_num_bytes and
-never enters this split path.
-
-Also move nodatasum dummy-csum freeing into a helper called from
-btrfs_zoned_split_ordered() before btrfs_finish_one_ordered(new), which
-avoids passing dummy csums into add_pending_csums() on both the new
-partial-truncation split and existing non-contiguous splits.
-
-Found by LLM-assisted static analysis; reproduced and verified in
-QEMU (KASAN + LOCKDEP + BTRFS_DEBUG + BTRFS_ASSERT) on a zoned null_blk
-device across default, commit=1, nodatasum, and qgroups mounts followed
-by btrfs check --check-data-csum.
-
-Fixes: 71df088c1cc0 ("btrfs: defer splitting of ordered extents until I/O completion")
+Fixes: c41442474a26 ("usb: gadget: R8A66597 peripheral controller support.")
+Fixes: b8a56e17e18c ("usb: gadget: r8a66597-udc: add support for SUDMAC")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
-v1 -> v2:
-- Split off the written len bytes via btrfs_zoned_split_ordered() when
-  exiting the loop with len < ordered->disk_num_bytes, instead of
-  falling through with the oversized pre-truncation disk_num_bytes
-  (flagged in v1 review and confirmed to hang in QEMU testing).
-- Move nodatasum dummy-csum cleanup into btrfs_zoned_split_ordered() so
-  split-off ordered extents free dummy csums before finishing.
-- Added patch 1/2 to fix BTRFS_ORDERED_TRUNCATED handling in
-  btrfs_split_ordered_extent() (found when testing the reproducer).
-- v1: https://lore.kernel.org/r/20261204031023.1758536-1-zihengw03@163.com
+Changes in v2:
+- Move the empty-queue check and DSTSCLR write to the start of
+  sudmac_finish() before pipe_change(), the FRDY wait loop, and BCLR
+  (Sashiko-bot).
+- Add Fixes tag for b8a56e17e18c (SUDMAC support) (Sashiko-bot).
+- v1: https://lore.kernel.org/r/20261212040251.44470-2-zihengw03@163.com
+ drivers/usb/gadget/udc/r8a66597-udc.c | 39 +++++++++++++++++++++------
+ 1 file changed, 31 insertions(+), 8 deletions(-)
 
- fs/btrfs/zoned.c | 50 +++++++++++++++++++++++++++++++++---------------
- 1 file changed, 35 insertions(+), 15 deletions(-)
-
-diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
-index bdadc704c..3bc090cf3 100644
---- a/fs/btrfs/zoned.c
-+++ b/fs/btrfs/zoned.c
-@@ -2111,6 +2111,28 @@ static void btrfs_rewrite_logical_zoned(struct btrfs_ordered_extent *ordered,
- 	write_unlock(&em_tree->lock);
- }
+diff --git a/drivers/usb/gadget/udc/r8a66597-udc.c b/drivers/usb/gadget/udc/r8a66597-udc.c
+index 469075b06..9be5512b1 100644
+--- a/drivers/usb/gadget/udc/r8a66597-udc.c
++++ b/drivers/usb/gadget/udc/r8a66597-udc.c
+@@ -1104,15 +1104,25 @@ static void irq_pipe_ready(struct r8a66597 *r8a66597, u16 status, u16 enb)
+ 		r8a66597_mdfy(r8a66597, 0, CURPIPE, CFIFOSEL);
  
-+static void btrfs_zoned_free_dummy_csums(struct btrfs_ordered_extent *ordered)
-+{
-+	struct btrfs_inode *inode = ordered->inode;
-+	struct btrfs_fs_info *fs_info = inode->root->fs_info;
-+	struct btrfs_ordered_sum *sum;
+ 		ep = &r8a66597->ep[0];
+-		req = get_request_from_ep(ep);
+-		irq_packet_read(ep, req);
++		req = list_first_entry_or_null(&ep->queue,
++					       struct r8a66597_request, queue);
++		if (req)
++			irq_packet_read(ep, req);
++		else
++			disable_irq_ready(r8a66597, 0);
+ 	} else {
+ 		for (pipenum = 1; pipenum < R8A66597_MAX_NUM_PIPE; pipenum++) {
+ 			check = 1 << pipenum;
+ 			if ((status & check) && (enb & check)) {
+ 				r8a66597_write(r8a66597, ~check, BRDYSTS);
+ 				ep = r8a66597->pipenum2ep[pipenum];
+-				req = get_request_from_ep(ep);
++				req = list_first_entry_or_null(&ep->queue,
++							       struct r8a66597_request,
++							       queue);
++				if (!req) {
++					disable_irq_ready(r8a66597, pipenum);
++					continue;
++				}
+ 				if (ep->ep.desc->bEndpointAddress & USB_DIR_IN)
+ 					irq_packet_write(ep, req);
+ 				else
+@@ -1134,8 +1144,12 @@ static void irq_pipe_empty(struct r8a66597 *r8a66597, u16 status, u16 enb)
+ 		r8a66597_write(r8a66597, ~BEMP0, BEMPSTS);
+ 
+ 		ep = &r8a66597->ep[0];
+-		req = get_request_from_ep(ep);
+-		irq_ep0_write(ep, req);
++		req = list_first_entry_or_null(&ep->queue,
++					       struct r8a66597_request, queue);
++		if (req)
++			irq_ep0_write(ep, req);
++		else
++			disable_irq_empty(r8a66597, 0);
+ 	} else {
+ 		for (pipenum = 1; pipenum < R8A66597_MAX_NUM_PIPE; pipenum++) {
+ 			check = 1 << pipenum;
+@@ -1369,9 +1383,12 @@ __acquires(r8a66597->lock)
+ 	case CS_IDST: {
+ 		struct r8a66597_ep *ep;
+ 		struct r8a66597_request *req;
 +
-+	/*
-+	 * If we end up here for nodatasum I/O, the btrfs_ordered_sum structures
-+	 * were allocated by btrfs_alloc_dummy_sum only to record the logical
-+	 * addresses and don't contain actual checksums.  We thus must free them
-+	 * here so that we don't attempt to log the csums later.
-+	 */
-+	if ((inode->flags & BTRFS_INODE_NODATASUM) ||
-+	    test_bit(BTRFS_FS_STATE_NO_DATA_CSUMS, &fs_info->fs_state)) {
-+		while ((sum = list_first_entry_or_null(&ordered->csum_list,
-+						       typeof(*sum), list))) {
-+			list_del(&sum->list);
-+			kfree(sum);
-+		}
+ 		ep = &r8a66597->ep[0];
+-		req = get_request_from_ep(ep);
+-		transfer_complete(ep, req, 0);
++		req = list_first_entry_or_null(&ep->queue,
++					       struct r8a66597_request, queue);
++		if (req || ep->internal_ccpl)
++			transfer_complete(ep, req, 0);
+ 		}
+ 		break;
+ 
+@@ -1404,6 +1421,13 @@ static void sudmac_finish(struct r8a66597 *r8a66597, struct r8a66597_ep *ep)
+ 	u32 len;
+ 	int i = 0;
+ 
++	req = list_first_entry_or_null(&ep->queue,
++				       struct r8a66597_request, queue);
++	if (!req) {
++		r8a66597_sudmac_write(r8a66597, CH0STCLR, DSTSCLR);
++		return;
 +	}
-+}
 +
- static bool btrfs_zoned_split_ordered(struct btrfs_ordered_extent *ordered,
- 				      u64 logical, u64 len)
- {
-@@ -2125,6 +2147,7 @@ static bool btrfs_zoned_split_ordered(struct btrfs_ordered_extent *ordered,
- 	if (IS_ERR(new))
- 		return false;
- 	new->disk_bytenr = logical;
-+	btrfs_zoned_free_dummy_csums(new);
- 	btrfs_finish_one_ordered(new);
- 	return true;
- }
-@@ -2158,7 +2181,8 @@ void btrfs_finish_ordered_zoned(struct btrfs_ordered_extent *ordered)
- 	logical = sum->logical;
- 	len = sum->len;
+ 	pipenum = ep->pipenum;
+ 	pipe_change(r8a66597, pipenum);
  
--	while (len < ordered->disk_num_bytes) {
-+	while (len < ordered->disk_num_bytes &&
-+	       !list_is_last(&sum->list, &ordered->csum_list)) {
- 		sum = list_next_entry(sum, list);
- 		if (sum->logical == logical + len) {
- 			len += sum->len;
-@@ -2173,24 +2197,20 @@ void btrfs_finish_ordered_zoned(struct btrfs_ordered_extent *ordered)
- 		len = sum->len;
+@@ -1418,7 +1442,6 @@ static void sudmac_finish(struct r8a66597 *r8a66597, struct r8a66597_ep *ep)
  	}
  
-+	if (len < ordered->disk_num_bytes) {
-+		if (!btrfs_zoned_split_ordered(ordered, logical, len)) {
-+			btrfs_mark_ordered_extent_error(ordered);
-+			btrfs_err(fs_info,
-+				  "failed to split partially truncated ordered extent");
-+		}
-+		goto out;
-+	}
-+
- 	if (ordered->disk_bytenr != logical)
- 		btrfs_rewrite_logical_zoned(ordered, logical);
+ 	r8a66597_bset(r8a66597, BCLR, ep->fifoctr);
+-	req = get_request_from_ep(ep);
  
- out:
--	/*
--	 * If we end up here for nodatasum I/O, the btrfs_ordered_sum structures
--	 * were allocated by btrfs_alloc_dummy_sum only to record the logical
--	 * addresses and don't contain actual checksums.  We thus must free them
--	 * here so that we don't attempt to log the csums later.
--	 */
--	if ((inode->flags & BTRFS_INODE_NODATASUM) ||
--	    test_bit(BTRFS_FS_STATE_NO_DATA_CSUMS, &fs_info->fs_state)) {
--		while ((sum = list_first_entry_or_null(&ordered->csum_list,
--						       typeof(*sum), list))) {
--			list_del(&sum->list);
--			kfree(sum);
--		}
--	}
-+	btrfs_zoned_free_dummy_csums(ordered);
- }
- 
- static bool check_bg_is_active(struct btrfs_eb_write_context *ctx,
+ 	/* prepare parameters */
+ 	len = r8a66597_sudmac_read(r8a66597, CH0CBC);
 -- 
 2.43.0
 
