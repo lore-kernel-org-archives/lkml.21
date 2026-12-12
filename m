@@ -1,78 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797095516;
-	b=aT2lgJKQJCq4X+PbpIk4kkQnxLnEUSGfzH/pPINa+6ZwVxQkIMmLUGDQ1c/h8kZVivmP
-	 ReeYv+yZs6haatHjI3knLherlUVX5rOvDHWQSK2t45IHMncbuY8nn2O+RoQdwJRDOMcWi
-	 gPwi6E/3Otpl2OpMcEo+whD6GBxnkZZmyG2fOpPhC40+PbFo5+G96q1ZQuYwscaq17XeA
-	 c12gRlTH3DLiNWyDJytSQ/OGPuGgbrFEiSwPOcHcHDwQyCR4V8jOZLuD6u9wBNtos5kQu
-	 ewlZ17XxybNL9Eb5eQ9aHUMG4VNBjZhqGIjeUEEwP/+fiXYhnX2PTzi18KfRN+X/+Sg==
+	t=1797095609;
+	b=kxZeAUXL9xL4auzsj1W87OedeRoE+dpVgZ3cLyKQPws1uuwBPSiKgR6tb569580z6o94
+	 5rnJXv/x5ezThUngw4KNUto6S3QlDVtrudFqhTAGw3Y787fwuxP9/Jub5m5qvIrH3Z4Ov
+	 nnTDtVxGs0A5C/zRaWZBYJ+2BKasb7YxnEqAemPozM88U4QJdYlSA1IP5Lnxwjtc1SDXt
+	 lC9ISW6P0H7OH37B4pqSaar5xphXWy4Js5BbtOP+wr7KQM/Gj6+WwX2H6HSyyi1y05JvY
+	 NG+dR2Ii5M6ALCtyvMwKTWdff1+RlolYM55cQxrJj10k/JpRyCYYNPniy/HfaYCx8kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797095516;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=NxipEFxEkUPaP7sc8qiCXEYkrQpqprUgsuP9Ig1QnDc=;
-	b=lOocRzCDQlVRK9jA26O7GF02BkWz/mLCT1novgcuDg5NKnInUEml/G7RcLZ7zPrgo+9M
-	 v8QHK8JMqQex6SKvC3aqh+v+t1i6g+UlB8D+cvXood5Pk1I9L6fK2WUwpl+0hcp/nW8Nt
-	 8Ujk7xV3tpMB0F00Xv3JAWWin70PjfVPZDSmURWWTXYYoNahW067W6RWqYEjpf4lRtquQ
-	 kR5z0E3FwTzgSProRKN4j+qwqu0rGKeNF5/JOR51etheQoIcTfT9TUqrhj3YhCn7VOUc4
-	 rCO3eLqdOPIJlpejPyRYsdYX4bwgITuj7wcp75sByDoS4za7msIMMAsKilI3EyxeQiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797095609;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+wc/gT7/owW/vmUEWLpTuKufuG/Nor17ElBhDh6R/zQ=;
+	b=Au+Y07jJ3e6Uz0scbb3nfutQ78yUq9f7mRenCDxWIaoK4r9tsIIEttoRLotLS3ZPtOJK
+	 gBwv5WyEq/fczdhM3W1/3bkJkI5cfD+eZN7h5NXMJKXutL3UHdJOXtWpyJ8sRmVPScllu
+	 5qsCBD0ogJfjvJWD+SctgGUxTHz385RNk/POtgKPft755SxkQ0HIadtDxMllTKbDPiMjz
+	 ETekMYH9pNnMW47n9gX6tunUl2mcoWGq+z6dlvBdeRyt37Vmegz85ocV27mKYR3lbxexD
+	 A3b5m0xpQGeqJqTTY1MjAOcM36+Fr0j8NKMzph4OH4vRiz+L01QLWCTZrcDORcOdwbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oldschoolsolutions.biz;
-	spf=pass smtp.mailfrom=oldschoolsolutions.biz;
-	dkim=pass header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=B0C7CtfK;
-	arc=none smtp.remote-ip=212.227.17.13
-Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.17.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JldW1qB4;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFE1F606A686
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 17:11:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFE1F606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oldschoolsolutions.biz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oldschoolsolutions.biz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4FF4606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 17:13:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4FF4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=B0C7CtfK
-DKIM2-Signature:  i=1; m=1; t=1797095513;
- mf=PGplbnMuZ2xhdGhlQG9sZHNjaG9vbHNvbHV0aW9ucy5iaXo+;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=oldschoolsolutions.biz;
- s=s1-ionos:rsa-sha256:MxR3rdSwOGEOaMM7kzdHXP4cnjc9
-   jalZFM6yj8AdAT/PLOTka3ohi8xdISqGmEgNFKzZey5cerjA2vTdfYkn6iwm37eGpvYcX/gBRlw
-   V41ofkKqRU038GFySlYUC2+t4GeSaYjY52rpk5yxScnwm8gWtdBTHi/JK7uA3Dddfwx04tkGnQ/
-   EzPiWKHumc92eGc09X22UInkbuM5gFNss670YjaLW9wUKx0IqAP2F4BMueJkINrjC/jl0xP8Pg+
-   7Ssh4A2K+NcjP3SU93JOtjkERHAudKfm+4MyCeTUAIJpdWSnMs/baCbD4FI8msWnRFih2/WZ31F
-   1vOlAduijnHrZA==;
-Message-Instance:  m=1;
- h=sha256:
-   XlsFwU5L6hwmUg5DbJjpgoCyqsAMRUNPWvAcxvKzDLk=:
-   NxipEFxEkUPaP7sc8qiCXEYkrQpqprUgsuP9Ig1QnDc=,
-  sha512:
-   6mxt6OxOYy8kTPOpF7bB/lzrdXOAA2c3qyG3cWPNQzXVxQYg2CNMdzxkoOaf3YL5UPfgDdx0I+aD91f74egJzw==:
-   mK6JJm5XHHE8UqzZfKkmJJQzNAuwpjUc7EaOvMKMIGPlx6f8kcchOQ02lQUr34TyZKh8ICZFImx3zJWKr9VZTA==;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JldW1qB4
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-387486ad5abso3616766eec.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:13:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=oldschoolsolutions.biz; s=s1-ionos; t=1797095499; x=1797700299;
-	i=jens.glathe@oldschoolsolutions.biz;
-	bh=NxipEFxEkUPaP7sc8qiCXEYkrQpqprUgsuP9Ig1QnDc=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=B0C7CtfKUZH+XYjdOCjy6IRkkHJkWSmLVK65uL1TyXbZmb/crAE0vq2PZ10+YPaL
-	 sdXOok4k0ClqmmYmmnGB9z2unz2BdFcRSNyeufAtkvoJTf1t+CyM11v54wpD5wtu3
-	 OWpYBddY6etN3Suy8iDf4L+S8friwDh7xkkyKk6jiKp3gz14bCat0O1gOUos1mji8
-	 pumKCa+cybXtj4sUk4SrBjz9i/tIB3Uvktdxa4ZdBs9Us2u3k77YNvv/g79sIqIdH
-	 1E8CoQvQpRH5RSTbyL2+wf7pxBTByQmK07TwcrJVWD8cl6Ay2Pzc2WB7BPJthepFa
-	 MErNF6XxvpfKbIRYqA==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue107
- [212.227.15.183]) with ESMTPSA (Nemesis) id 1MgNtR-1y469F3AIp-00kXW0; Sat, 12
- Dec 2026 18:11:38 +0100
-Message-ID: <3fe3cc75-e401-47de-9022-3c55bc61e8cf@oldschoolsolutions.biz>
-Date: Sat, 12 Dec 2026 18:11:36 +0100
+        d=gmail.com; s=20260707; t=1797095607; x=1797700407; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+wc/gT7/owW/vmUEWLpTuKufuG/Nor17ElBhDh6R/zQ=;
+        b=JldW1qB47tr6hKvkdRZMVTE+tGl+C6j+ZbrJLWk0tDATVLD3pUlEmHxxn4/jds1xEG
+         mW7TEjoK/sjuqVMgLxiAQwQG2wL/EfLWxXvfKTJqKpx2TWPFZTmBrjfTyT3adLNmTLyY
+         OteGxvtphB9w8P5fLVOXyQInnJwqYvPJJc83SxPDLYLc9XOat5Z6uOEpLYG1L055Px1h
+         uimoOO46QY6WrGGaEKXGzl1g8eMFjSQNHrYiUObTCzin7Bd2JP2d/Rov+VSdp0QPz3Jw
+         UKa6FTzJuvTOZNAIiT4G+i/t4Qi6vTT3XSLE4ZK1nNtKc4xcvXtvYV5p0Zz0HBTDtUEW
+         /6HQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797095607; x=1797700407;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+wc/gT7/owW/vmUEWLpTuKufuG/Nor17ElBhDh6R/zQ=;
+        b=U1AXvR3IUoh9Kl16YTLRtyfOoXLWUwXEillNpUgfxbNUaZNBx6naudSTIkegBNipv6
+         de3fNVLcRaZlDJbDO0mhSVZ3Ba4l08slbPtGZizzojokqSIq4dFysLpLOmzANQOSeMaY
+         wKQmSfOXLekn/9DjUlGPGtAVP6upnxTqMc/IqMJ7Q3XI1Ym/brJfQ3UIEMX/1bmqKLPl
+         LFadklfK8ml3zZAziYjjuz/QZiUUt8wt3KtJxx1Yf4xPQYmm/jiIuX2DhkQl+ECUoD+b
+         iTiA9cWfI87KIu1p1Ll28pWP4wF3EXsJgcE3JfsI0tQnSPVbJiigGyDJigYX1m5KSu5V
+         GVHQ==
+X-Forwarded-Encrypted: i=1; AL+hErFBHfe5rnfDsE9N1nzvmJsbWRBbEiUVPltzKF9TnaUUpo0VnP25TZdW/V4cXJHigf8txnWAnG/JjPXvOMg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvw7kz6Mjv2x3xRDtQE+FLDwz12KT17T7Dx7MseyhtMCtQt+U6
+	iCs6sgVyrxa2oSlDlganESAdwjoZVin9yG6vBK93h2ndt+R9waX/BuSONqq8jSiT
+X-Gm-Gg: AZFdTZcOYdFKGHkeXnXxFvKwdAsRqX5N5/8ckVnrraKOB7LCLaViUoLeOHjFwVw8CEm
+	aU79JPuB5EP0ZoQrhY1o/0Imv4Juj77WoEeEIKEwbKD7WtZChe4gD+5C8+r+YlriN+OUc6lju8d
+	rNSIZKedOg/oRFZHicnMzQtOncNeWOeaKUgrpWwJ2Iay75MPDapuCOiR27lecSw9iVhq6BQhxA5
+	YSluMpoVZAVY8qzpZz+MQyJW4ALVvAk4/Ahtv1EAEsgRGX9DhfHR9D7w9zVVlTN7pYEv551IbUm
+	1g+vSKrerBExP+SWR5eVsxgMzwCmEB0cbJmWIkiuXHhXm+h4ek69MmSgQIhDVEQBkr2UeulWP6t
+	4HgWc8nDIy3fIwQkutqqNFUP3kpbr9ZkS7UwZmixE7XxrVXeaO2OFKeFaXMYWpLoltuylpXhrAb
+	+Pv5Rm38tzAsoZWu7H9edOXT+fVxhwphVTgb6W0SDUDJ8LqMr+72rxeuWidQuWTNa4hnKIwg8Ws
+	4nk6Fjy4t42n5Obx6b0a0s8L9Zl/XuWAg5PxIoWdQDMdb3jCzhSNBfj87RL0df37wKz0kjc6KIu
+	n52nzeo6d25BIEtOjx6J9dHkvMZY951u05Np1AOubFCy
+X-Received: by 2002:a05:7300:1911:b0:387:49fa:acd with SMTP id 5a478bee46e88-389f648ef1amr2735080eec.41.1797095606744;
+        Sat, 12 Dec 2026 09:13:26 -0800 (PST)
+Received: from localhost.localdomain ([61.255.248.240])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm10244515eec.3.2026.12.12.09.13.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 09:13:26 -0800 (PST)
+From: Song jeonghak <thdwjdgkr123@gmail.com>
+To: Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	Yangtao Li <frank.li@vivo.com>,
+	Shardul Bankar <shardul.b@mpiricsoftware.com>,
+	Aditya Prakash Srivastava <aditya.ansh182@gmail.com>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+2bf21610eea63cb2ce93@syzkaller.appspotmail.com,
+	Song jeonghak <thdwjdgkr123@gmail.com>
+Subject: [PATCH v2 2/2] hfs: keep a corrupted volume read-only on remount
+Date: Sun, 13 Dec 2026 02:09:15 +0900
+Message-ID: <20261212170915.92524-3-thdwjdgkr123@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261212170915.92524-1-thdwjdgkr123@gmail.com>
+References: <20261212170915.92524-1-thdwjdgkr123@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,99 +103,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] usb: typec: mux: ps883x: Clear the connection status
- after power-up
-To: =?UTF-8?B?UmFtw7NuIEplc8O6cyBNaXJhbmRh?= <ramonjesusmiranda@gmail.com>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261212091405.4182165-1-ramonjesusmiranda@gmail.com>
-Content-Language: en-US
-From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-In-Reply-To: <20261212091405.4182165-1-ramonjesusmiranda@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:C83YiYtyQPHhBWwAfFK/OnbAlu9wPXslVC+vVjid80PKB9KxxtI
- Xau9OEmBmsl9x1alYd0jx0QojCe6iYOo/hsUHitD+AyrayAgw+4WKlxcA2jX52gFsRn/fzg
- A59+bXNwDGlytc3YZQF6+46phEU9LeUTB/NHKdLIilchU8BsEu3DEeqAqBFoJaqn9p72UK3
- +CRQE255mrE7JUeOsz/aA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:aRSb5xHJAxI=;0rWFuUIH67cB6U+pjCwMOsALaXb
- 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
+Content-Transfer-Encoding: 8bit
 
-Hi Ramon,
+hfs_btree_open() forces the volume read-only when the map record of a
+b-tree is invalid or does not mark the header node (node 0) as used. As
+in hfsplus, that decision is only kept in SB_RDONLY and
+hfs_reconfigure() does not check it again, so "mount -o remount,rw"
+makes the volume writable.
 
-On 12/12/26 10:14, Ram=C3=B3n Jes=C3=BAs Miranda wrote:
-> From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
->
-> Since the retimer is powered off while nothing is connected, it gets its
-> final configuration right after power-up. On a Surface Pro 11, a USB 3
-> device plugged in with the reversed orientation is then not detected at
-> all. The normal orientation works.
->
-> Write a disconnected state and wait 10 ms before the real configuration.
->
-> sweatshopking reported the problem on the same machine and proposed a
-> similar fix.
-I tested this on a Snapdragon Dev Kit (X1E001DE, three parade,ps8830
-retimers) on a 7.3.8-based kernel with a USB 3 flash drive (ORICO
-EB05-32GB) cold-plugged in reversed orientation.
+When the b-tree then needs a new node, the allocator can hand out node 0
+while the header node is still hashed. hfs_bnode_create() returns that
+node without taking a reference. On a volume with a damaged catalog map,
+a mkdir hit the BUG_ON() in hfs_bnode_put() that way:
 
-Without this patch, a cold boot with the drive plugged in reversed
-either fell back to USB 2 on the host-mode ports or failed to enumerate
-at all on the OTG port, and only worked at SuperSpeed after replugging.
-With this patch applied, cold boots with the drive reversed enumerate
-straight at 5000M SuperSpeed on both the OTG port (port1) and the rear
-host-mode port (port2).
+  hfs: new node 0 already hashed?
+  WARNING: fs/hfs/bnode.c:491 at hfs_bnode_create+0xa8/0x2c0
+   hfs_bmap_alloc+0x486/0x4f0
+   hfs_bnode_split+0x4e/0x4c0
+   hfs_brec_insert+0x104/0x4d0
+   hfs_cat_create+0x3dc/0x4a0
+   hfs_mkdir+0x5b/0xd0
+  kernel BUG at fs/hfs/bnode.c:536!
 
-The patch sweatshopking did is also worth keeping, you probably need all t=
-hree delays there. I post my version of it soon.
+Remember the corruption in a new HFS_FLG_CORRUPTED flag and leave the
+volume read-only in hfs_reconfigure() when it is set. Also set it for the
+CNID count check in hfs_mdb_get(), so that both mount-time corruption
+checks are handled the same way.
 
-Tested-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+Claude (Anthropic) was used for the root cause analysis, the test images
+and scripts, and drafting this changelog.
 
-with best regards
+Fixes: b4160f6325a8 ("hfs: port HFS+ b-tree bitmap corruption check")
+Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Signed-off-by: Song jeonghak <thdwjdgkr123@gmail.com>
+---
+v2: new patch
 
-Jens
+Tested in QEMU (x86_64) on for-next, with an HFS volume of 301 files in
+which only the node 0 bit of the catalog or extents map record was
+cleared. Without the patch, "remount,rw" makes both volumes writable and
+the catalog one hit the BUG above. With it, both stay read-only after
+"remount,rw" and after a remount following "mount -o ro", the images are
+unchanged and all files have the right checksums. An undamaged volume
+can still be remounted read-write and back, and the damaged ones can be
+used read-write again after fsck.hfs repaired them.
+
+The CNID count path is not tested: hfs_mdb_get() fills the counters from
+32-bit fields, so they cannot exceed U32_MAX at that point.
+
+ fs/hfs/btree.c  | 1 +
+ fs/hfs/hfs_fs.h | 1 +
+ fs/hfs/mdb.c    | 1 +
+ fs/hfs/super.c  | 4 ++++
+ 4 files changed, 7 insertions(+)
+
+diff --git a/fs/hfs/btree.c b/fs/hfs/btree.c
+index 21ab54585889..d26ef7f0b82f 100644
+--- a/fs/hfs/btree.c
++++ b/fs/hfs/btree.c
+@@ -269,6 +269,7 @@ struct hfs_btree *hfs_btree_open(struct super_block *sb, u32 id, btree_keycmp ke
+ 			sb->s_id, id == HFS_EXT_CNID ? "extents" : "catalog", id);
+ 		pr_warn("Run fsck.hfs to repair.\n");
+ 		sb->s_flags |= SB_RDONLY;
++		set_bit(HFS_FLG_CORRUPTED, &HFS_SB(sb)->flags);
+ 	}
+ 
+ 	hfs_bnode_put(node);
+diff --git a/fs/hfs/hfs_fs.h b/fs/hfs/hfs_fs.h
+index a07675e29fe6..7f4c53282be6 100644
+--- a/fs/hfs/hfs_fs.h
++++ b/fs/hfs/hfs_fs.h
+@@ -143,6 +143,7 @@ struct hfs_sb_info {
+ #define HFS_FLG_BITMAP_DIRTY	0
+ #define HFS_FLG_MDB_DIRTY	1
+ #define HFS_FLG_ALT_MDB_DIRTY	2
++#define HFS_FLG_CORRUPTED	3	/* metadata corruption found at mount */
+ 
+ /* bitmap.c */
+ extern u32 hfs_vbm_search_free(struct super_block *sb, u32 goal, u32 *num_bits);
+diff --git a/fs/hfs/mdb.c b/fs/hfs/mdb.c
+index d17d7f9ac4f5..1512515cdebd 100644
+--- a/fs/hfs/mdb.c
++++ b/fs/hfs/mdb.c
+@@ -238,6 +238,7 @@ int hfs_mdb_get(struct super_block *sb)
+ 	if (!is_hfs_cnid_counts_valid(sb)) {
+ 		pr_warn("filesystem possibly corrupted, running fsck.hfs is recommended. Mounting read-only.\n");
+ 		sb->s_flags |= SB_RDONLY;
++		set_bit(HFS_FLG_CORRUPTED, &HFS_SB(sb)->flags);
+ 	}
+ 
+ 	/* TRY to get the alternate (backup) MDB. */
+diff --git a/fs/hfs/super.c b/fs/hfs/super.c
+index f4983e39daf5..3aab71023c88 100644
+--- a/fs/hfs/super.c
++++ b/fs/hfs/super.c
+@@ -135,6 +135,10 @@ static int hfs_reconfigure(struct fs_context *fc)
+ 			pr_warn("filesystem was not cleanly unmounted, running fsck.hfs is recommended.  leaving read-only.\n");
+ 			sb->s_flags |= SB_RDONLY;
+ 			fc->sb_flags |= SB_RDONLY;
++		} else if (test_bit(HFS_FLG_CORRUPTED, &HFS_SB(sb)->flags)) {
++			pr_warn("filesystem is corrupted, running fsck.hfs is recommended.  leaving read-only.\n");
++			sb->s_flags |= SB_RDONLY;
++			fc->sb_flags |= SB_RDONLY;
+ 		} else if (HFS_SB(sb)->mdb->drAtrb & cpu_to_be16(HFS_SB_ATTRIB_SLOCK)) {
+ 			pr_warn("filesystem is marked locked, leaving read-only.\n");
+ 			sb->s_flags |= SB_RDONLY;
+-- 
+2.43.0
+
