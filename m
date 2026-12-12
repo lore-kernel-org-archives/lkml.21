@@ -1,75 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797033966;
-	b=LN6/fPEEHV09yO2wB7i9yVQVWM4z03EilKvnVPBgP6ySZqEVOcK+8/Wuc45wHL+pW9+c
-	 7yVg1i7UI0JiwIxYoJ0ovAZCpB6jvLL/29jdDn/MLRONudR7XN1+KLa2VhGTfJuNdJliC
-	 GKRfWPXtre63S8tmnWxEjXt4CjPLOfB6YLENbpPr+x41/wwmOZFrhMxc9h1lW4SXc0UTh
-	 WdgAUvwAv26Zc1ERoXM7mRDgx1RNOQs46feVWIHO/1RWc1t2M42bLsqvVvC/8fkeQitqO
-	 XvvCDsrpYWsChHsWTJ+G0ZFSQg8NevBJoZqKJw4fElfEGQYoS9PfggIxvB0OXHiat1Q==
+	t=1797034072;
+	b=PNjm9SJYLEU3Pab19b947G8H+9pbcCb/VUovNMEQ4x8orpm91XKTV9ek6VvgskP1LzzJ
+	 1kkqvnvOYT1zqMw217amPWu1vejzJVpTBNNIsrZ3J9NZpjJbrD+TO7jKiH5l3LJiLawfS
+	 YB0IaFhcd9qoJgJ00HnieXRkmnHxfp2gmrxTFLxIZCpbtGjoIY50s3aythvdp00TmGNgG
+	 vMmgz3KjO0qHmFplfA4zAEOGb3HTGAEdU07ONK3XY5OUksp1k/TC5EWobY300TwBhGeql
+	 BhIyieMPyiAruVjYrMC+sFpOyqFZZBWTMsKlRI1J4y0quj+91N9XH82cNixKOlrPojQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797033966;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=cdCRumTW5akqkV6bxCkQwa5z6BAACEIC6KOtePXIPOk=;
-	b=dBZsCdK/SVac261p2hbTg01S8PJDEkcGhKPbCnQCXN2yZ+t4dQxtjNXEIq1jcF4ekoiK
-	 Ys57n4EVW4W33klkcyTTGkvakSr6YaCFqmCq/b/wZ4EYKErcgBAuHGsPsj5niruzE8OrQ
-	 1vIZyChNFpqapVk7mqBMx5iANu2jX9MJWbkp70vYLGmW9KRAy2TP03BLQQniLP/nxhwgY
-	 x9aYdyUCIXEka4jdx4ICNCYLYsXnbhKMbzNpA5GKu4dplypyeZQXznh5VVMYFjD7V7UlI
-	 /9OrcB8vLTZrlNe9NEVy8G1LioFGAUcaVccNFU5Vz+f1p15E3mbKI8vEnYdtEMx+s/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797034072;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:MIME-Version:Content-Type;
+	bh=DGR4kjrhiomncS0tALWRjiYZA/E2YwMRRIWk0JF1nm0=;
+	b=ZUwK/80AHpb3asX5PaB8vXlEp3VMOduf2zbCmxNAXfA6pF91bRu7lrtJmdOvmULBj8LX
+	 ZCr736zijmaWpB+yq9UDcbwxfe4b/VsiC8gqakN49VFTrlX8lYJOLo6pdRPFJx9WJ67s1
+	 p3nC4ayv2Ysa3jAJMwxirBJ1jqJFDFNHITLuDVtRbjrA0BW2V2rftQq3fYBrYfg7IiqfX
+	 P/mupAssCeX4rGaQbviSmOeknHAt6S8jBZX5zqS8f1go+BykGufobDydbHG+Wjl1CRftp
+	 usT5Ipg0UA731+0STSiJkAzbp//80a7WUa9CRSP7kMugf8Vi9xauJexH1y8bcfgC3FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="H/sCdlAJ";
-	arc=none smtp.remote-ip=209.85.210.198
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=manguebit.org;
+	spf=pass smtp.mailfrom=manguebit.org;
+	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=wn4sBJkw;
+	arc=none smtp.remote-ip=143.255.12.172
+Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A56FB606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 00:06:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A56FB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A627606A31A;
+	Sat, 12 Dec 2026 00:07:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A627606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=H/sCdlAJ
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e1b177df04so924371b3a.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:06:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797033965; x=1797638765; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cdCRumTW5akqkV6bxCkQwa5z6BAACEIC6KOtePXIPOk=;
-        b=H/sCdlAJWO0yDTxu1iULsNoa+Lzdo8oOFhLgRIjKnyvZqfMzCdIuVAIEbvxWuqB7Lb
-         HxT6ZdKjg2Rz63P38RidjFTe+lCvg794Rvp6kCKPrGMCf0iwu+KC17uGxQqR2qKnYamV
-         VSc9Cc193VqK8lYQJvI+O0x5XK3QaMY0UkvQ/irPNwbBvGgnImUlX5lE0jsGSP6XD3aZ
-         Y013qad5kSvc/xmhKw6GM1n6dzcZ3UJMqMuHGthI7mB4XQPygPe0DpTj9nyE2aoDKfE/
-         Fc/vmwddWpIZSONb6xiYkPL+rMi6b6gjt9js21vm2I3ihm17YS7QfB8TolxUpZSJSPVj
-         YJVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797033965; x=1797638765;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cdCRumTW5akqkV6bxCkQwa5z6BAACEIC6KOtePXIPOk=;
-        b=i+pSKORQjZdy94c/3Ry6wba0bA7ncLa5jV9t6k4a2lwzS4+3/3kCmjYlgg509Apco9
-         UZ3Tl4K3xlFYU8FA0X2YQsLJ8rbgMMp53BpZ1dUDGwkdJD1nz5lDILy/+HP857m43NVH
-         e75rmQW/F62jpvYY2GSHcGgnSGvz3h3zpPOOIv4+9E8Pb0f6IH7JCy8won5KUw7j1AJ5
-         +W6KGG6nDD/5pOH10JAmJ3OGjPaOHTUE6ZbUyQKgpCHwAVbvyKAHSHqpmZVHnotK/XJ5
-         E/G02c64ooSvszM6ZeFLuLSRYrAETPX28IddJR9wukkCEt5aYIlcMCSRjCSHjfhqOOZM
-         apsQ==
-X-Forwarded-Encrypted: i=1; AL+hErHKPyzc5o82o8g/6yYIGxTUmFpkswMHrP8waHCXp/RCR1yBGD1I6qKbDGmSsz9+xIR3O/ogGtok7pHWkqY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHolMBhJ9+tDocVlmjaooDwXNpV3w1gyq8c9zamjrnW8AQuDURv
-	Ybt1TzxAFBwV4J85NpT2VQsOBAVcYjCHFG+IuilZBAUJCPkL/xOcuvhmxk4kBKLj8HtxD0VlyS4
-	5WKmMZt6Z/xAL2WHC+05zNgTZDZqNNTFwjg==
-X-Received: from pfbhw21.prod.google.com ([2002:a05:6a00:8915:b0:8e0:5884:671d])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:1ad1:b0:8e1:bab1:bc2 with SMTP id d2e1a72fcca58-8e985b7507emr209902b3a.47.1797033964734;
- Fri, 11 Dec 2026 16:06:04 -0800 (PST)
-Date: Sat, 12 Dec 2026 00:06:04 +0000
-In-Reply-To: <20261022115218.1937861-1-qirui.001@bytedance.com>
+	dkim=pass (2048-bit key, unprotected) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=wn4sBJkw
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=manguebit.org; s=dkim; h=Content-Type:MIME-Version:Date:References:
+	In-Reply-To:Subject:Cc:To:From:Message-ID:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=DGR4kjrhiomncS0tALWRjiYZA/E2YwMRRIWk0JF1nm0=; b=wn4sBJkwhBwBTosMYQgXrQl4nF
+	Hq1ZLu2NlPEFEnSZrzb0upjGqI9/AipT28vGQVPJSfqVXYz+1lnV8+iHoTvp2YUi+wdUD+7l22pYK
+	AsC+iZTC2V/62tOENFY58cgCwUuqR3T6d2N4s3JtV5Opc4fkkC7kon9BKhAX9NQA+GOymD+L2aG7D
+	X41KpNOjbvYyGXTPn2KnpOebf04QejZgwy/Eq2RUGLWyq3WLaTqOcxR2oKB7m3d/sHbxhHRAay6SE
+	ne/1YmaNPO5selDsCh80nM1zcseGd6s7ANR449k94xI6+mGKkTmmLOKiWX9mw4ItUHCDsM/CP/q9h
+	JzbWBqqA==;
+Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
+	id 1xcAeN-00000000IUs-1bbW;
+	Fri, 11 Dec 2026 21:07:43 -0300
+Message-ID: <6078fdb9696bac0dd8e080e60b2b4ae5@manguebit.org>
+From: Paulo Alcantara <pc@manguebit.org>
+To: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>, Shyam Prasad N
+ <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, Bharath SM
+ <bharathsm@microsoft.com>, Allen Pais <apais@microsoft.com>, Rachel Menge
+ <rachelmenge@linux.microsoft.com>, Hardik Garg
+ <hargar@linux.microsoft.com>, Siddharth Chintamaneni
+ <sidchintamaneni@gmail.com>, Gillian Laming <glaming@microsoft.com>,
+ linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] smb: client: fix cached-dir and deferred-close
+ unmount races
+In-Reply-To: <20261130181159.93456-1-sidchintamaneni@gmail.com>
+References: <20261130181159.93456-1-sidchintamaneni@gmail.com>
+Date: Fri, 11 Dec 2026 21:07:43 -0300
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,45 +68,33 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261022115218.1937861-1-qirui.001@bytedance.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261212000604.1124127-1-rathodpriyank@google.com>
-Subject: Re: [PATCH] ACPI: APEI: GHES: Cache EFI memory attributes
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Rui Qi <qirui.001@bytedance.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	"H . Peter Anvin" <hpa@zytor.com>, Tony Luck <tony.luck@intel.com>, Hanjun Guo <guohanjun@huawei.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Shuai Xue <xueshuai@linux.alibaba.com>, 
-	Len Brown <lenb@kernel.org>, Chengwen Feng <fengchengwen@huawei.com>, 
-	Jonathan Cameron <jic23@kernel.org>, Punit Agrawal <punit.agrawal@oss.qualcomm.com>, 
-	Osama Abdelkader <osama.abdelkader@gmail.com>, mrigendrachaubey <mrigendra.chaubey@gmail.com>, 
-	Peixin Xie <peixin.xie@linux.spacemit.com>, Vivian Wang <wangruikang@iscas.ac.cn>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	Ricardo Neri <ricardo.neri-calderon@linux.intel.com>, Dexuan Cui <dexuan@kernel.org>, 
-	Dave Jiang <dave.jiang@intel.com>, 
-	"Fabio M . De Francesco" <fabio.m.de.francesco@linux.intel.com>, Breno Leitao <leitao@debian.org>, 
-	Terry Bowman <terry.bowman@amd.com>, Dan Williams <djbw@kernel.org>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, linux-acpi@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain
 
-Hey Rui,
+Siddharth Chintamaneni <sidchintamaneni@gmail.com> writes:
 
-On Thu, 22 Oct 2026 19:52:06 +0800, Rui Qi wrote:
-> Return the end of the matching EFI descriptor through the APEI memory
-> attribute hook and let GHES reuse the computed page protection while
+> While investigating the cifs_kill_sb() unmount busy-dentry race fixed in
+> "smb: client: fix busy dentry and inode on unmount from late oplock
+> break" [1], I wrote a static analysis tool with AI assistance to scan
+> for the same teardown pattern where objects are moved off shared lists
+> and locks are dropped before their underlying dentry references are
+> released.
+>
+> That scan identified two more unmount races in cifs_kill_sb(), both of
+> which I reproduced in QEMU where cifs_kill_sb() reaches
+> generic_shutdown_super() while dentries are still in use:
+>
+> - Patch 1 walks cfids->dying under cfids->cfid_list_lock in
+>   close_all_cached_dirs(), filters both cfids->entries and cfids->dying
+>   for dentries belonging to cifs_sb, and holds cifs_sb->outstanding_rreq
+>   across dput(dentry) in smb2_close_cached_fid() so dentries for dying
+>   or concurrently closed cached directories are dropped before
+>   kill_anon_super() runs.
+> - Patch 2 counts cancelled deferred-close handles in
+>   cifs_sb->outstanding_rreq while they sit on a local stack list before
+>   _cifsFileInfo_put() completes in cifs_close_deferred_file(),
+>   cifs_close_all_deferred_files(), and
+>   cifs_close_deferred_file_under_dentry().
+> ...
 
-Nice optimization for fragmented EFI maps on arm64 during error storms.
-Heads-up that the `arch/riscv/include/asm/acpi.h` hunk doesn't apply on
-mainline yet since `arch_apei_get_mem_attribute()` isn't upstream there,
-so it'll need a rebase if you're aiming to land it standalone (and
-initializing `*end = 0` on lookup failure would keep the helper contract
-clean for callers).
-
-Thanks,
-Priyank
+Applied.
