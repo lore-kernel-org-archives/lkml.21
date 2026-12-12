@@ -1,76 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.191
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797062798;
-	b=vcJUVqm/sX9lPAMSXrgwPwhLVZBuuN8zgBZekQ72W967EghHkIBnOsebrZzEXwSD9JU6
-	 DGIRYZ24D4aSFu0DRwED4mcGxRH4/2lOwxFMDtAuggRHt6/oQbLfn59Gs076rhbXELWZz
-	 LeEvCAbeqJhq9l+E7V5kVnVqncOvaBaXgNGJb3xGLYmbDf8GuxWTi5PyT7No+MdPOGa7V
-	 9jO/+v6Ngzb+bcxpi+q8xdlu/elhgjcG0V8B8fuFfkeiDELyZUX3ZsVzq1vSQ9/Ykb/Hf
-	 cwchWGv7SGIxuqkQUff2ec4mEFVhsM8EtIW+ACHRFFZktiYuMPgXqvVQvQqz1yei05g==
+	t=1797062837;
+	b=CsAiWZbo7Gx33kI4IumQWaIIx+9iVwMzpr1maSbQk39J2albSljy/mgtwz9uRRCI0aMx
+	 +PMQshOswvIlWZaCMO2d/R+tw6WiC7h8Gv6v5ug4LYtMt8PA/+AuYAGvopekpYIU+w80p
+	 OqWHwJZVtGx4HcZwr+B6Xt+sWvVIQ18ryMRPpD8XqylPOzVGrjwqCv6pEWjYhvPDpJy5A
+	 G5y+lAZmFkMTJLhxvmoku3JU8JLHr+/F0If6ony8lBlYOGhnXx/o3T2v7IZqnskUVVB91
+	 JNUE5ApV5F91M3n1JEa30HUw3YR39D0nVUP46CoZr3gnfCL9cmAyT6UOmeHh5lAqQ5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797062798;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ygwVHpk65Z29UrCvU+rjs/IZj66LGr+rnwWaLJmxvxw=;
-	b=sot/4XMRcl9EkSQa3V8CIoxTKuxPUI7mqaTXm5mJkrp/TTaveGLHAoyeSbHVE+AjLd+o
-	 fDzZ1n55QlKnyD7HZ3Ks5snZkqzrTcU61i1f3iJKsOaXKliBJB45nX0qTKASVkqmWBiYr
-	 6N8Wsxy2lzkuoalUNWDbqaD8u3qgJFR08vA3fltwrCnTFQRsT1YRxtUgG/CrIwFBLcJ/E
-	 87jeDOHuAD+LWKLGcWyKGCKXC/DxXjKLzhCvunhbL2AFiSTdUU8AOIO3RSj4zLWaGzMX0
-	 /Y9Xkn5kt7gvPMkt7nnB+0uJ4xO6PtXLWURsz+8Yjq6DMZ1IemFg8S0s76iSRg9TTmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797062837;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=G6k+DZQKCvTEWiztQ2FW1i7BTnzeGi0vS2w7r85CXXY=;
+	b=zvDBrAlgmxjkAnLRKPP2mRLaD+214QhysFvIBkGma+KfzPLMw0ydhlxHEnHxQLinISZJ
+	 OcaYYh0rfkifY8DHPbFUHYQQz9DqgbC6zIdCc2ivhrogOBOU9ifXHbCYTCYVGQ4TW3toZ
+	 eoWK/Kf4iROXX5TZ7LkaHSajKzlAqbr6SVMmi+/ZFZEKf5Uu4MazxSinS/u7gtjcWdN+o
+	 7nF8jOV3sGZMlkyNzpUmm/tAajkg4kKnbpFYAGvrJNnMptyEhkrXVeOpOdmM7mt2SYJCY
+	 FdEw2nDv9t38rhqEl4ACb5NqDzvTQOGHrcAIDZV1tO/7QSkegf+V0JA0maVPh5BOY8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=r77EM6oh;
-	arc=none smtp.remote-ip=203.205.221.191
-Received: from out203-205-221-191.mail.qq.com (out203-205-221-191.mail.qq.com [203.205.221.191])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ATpt663j;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A026606A31D;
-	Sat, 12 Dec 2026 08:06:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A026606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1071606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 08:07:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1071606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=r77EM6oh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797062787;
-	bh=ygwVHpk65Z29UrCvU+rjs/IZj66LGr+rnwWaLJmxvxw=;
-	h=From:To:Cc:Subject:Date;
-	b=r77EM6ohGQba0IqVda8I4e8/whtLjiWCjZHqjeR8FtRiDmQTqeZKGQS/rM3qKE76N
-	 nk4c+YLdkItS8UlbSfpVEdUny2Owef9CwZR+XMEKqThyCM96kt/D8xng64ylnlOTe2
-	 HQamqwu045eUnkVmiLKLYBdmc+q3t8ghoxoWHsU8=
-Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 199384F2; Sat, 12 Dec 2026 16:06:25 +0800
-X-QQ-mid: xmsmtpt1797062785th2lx5z6u
-Message-ID: <tencent_493C0A71123F99903960EB3A71A234D8AC08@qq.com>
-X-QQ-XMAILINFO: MR/iVh5QLeie7OnOOhWcnecIxofh4OFDpYXnrE+dcWqDrB3lajZcW4/KCuFwbs
-	 jlzB7BKeYBC4WkFsxbRHIGIw7NB+qGpLHxho5rI30ZzDWBl58Yo1Q6SRUpm+XW3JFSgFzjp2zWdn
-	 Pn+JhXDUGGizWf5Ig3Lz9sMPPsWvl8hcHSC2VYlsUWmTQKGDUAEzTiyyerE5lHKUL6K1LkMqgQ9r
-	 oIYk40qSXDo8MyBj5nVDXa6zjGKEn/0JExIJ11ZjFWNtzcPqlpZzxQZtjnDlIY5BASpGEbuhqTTh
-	 db4h6VbSE/h4vzWXGgdLdeLR3vqWPGqKDUfplyOANsdcq6fgKFvTifimMx2hYiajWEwE/1gpsxsi
-	 a5nOyPxYgEUygy3I+GsVi4GRIcyz9dHLVsRMumlTBboNbllk/3uWFnZ+W1JYLPQ1iqv6WHOgDzzs
-	 OMirN9CAQuGj070m/7IAUZgcLPNWjnlO7QwnDWTTmMTuJ8BglcjJI3iaXs6PnFfm28RQjuXwmxDB
-	 KSScKp0Bo9XA0rPdy2ftXrFqei75PeX//zyJ0tUsIlvbiPEAgYN4iIrLSoUChKb0h6TO4JUjOY9p
-	 7rs5cC2hZdFcuXeskKUY3xxqXgUZkMrccdWKKkHph8dGavbcWGLKMUpvA4wQbs0nUmaRDXcyuOKY
-	 i7GPsV3DqjoMpmKWGk5zpeag2uCNE8810ANNU8OkGYCTBoJKMQ+vQyiXYrHREQr8gbyz5X0x0YmC
-	 7D0NzPhXx10EaMUscr4qCAicSEN1mPm6uu9APRjDQnj8YQuTmP5C0kPh+yM9PDmss1XfJUh+/PVl
-	 LzvBs6MO6ixqkxgBsSifB/dJm7dwICmnRiEBiKguGJuFXMgg2ECR7BDvLKr4sMbtByEypv9RTKG+
-	 38/zfKtGPNhS09TSQhZtJcr9fL2oBInUU5Mwe6jXbev+qVqg5RWRtd1EH4dEh1fEqfPWK/FYUTmV
-	 S3vOnulem8D8DK7+sLJa4SXQouVtWQUliss6UoXDfpCLTRjAB1SSHuq43KTEJ576PVJtazxYVnJ7
-	 7thludP8G2m0MQWyWoUdcdo0S/NcglyErT2wXj+E/AQ52y+f0VikHuTb3nQh92KoHcNg+a2C6w1k
-	 szpOdm18fILtGESatx+P0/xdF2jGoHGfuQycbtf+Hfw2CiD6w=
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-From: Lingfei Cheng <chenglingfei@foxmail.com>
-To: Peter Rosin <peda@lysator.liu.se>,
-	linux-i2c@vger.kernel.org
-Cc: Phil Reid <preid@electromag.com.au>,
-	linux-kernel@vger.kernel.org,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Subject: [PATCH] i2c: muxes: pca954x: Free the parent IRQ before removing the IRQ domain
-Date: Sat, 12 Dec 2026 08:06:22 +0000
-X-OQ-MSGID: <20261212080622.865296-1-chenglingfei@foxmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ATpt663j
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c559930c761so252756666b.2
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 00:07:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797062835; x=1797667635; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G6k+DZQKCvTEWiztQ2FW1i7BTnzeGi0vS2w7r85CXXY=;
+        b=ATpt663j52bxds6v5nXbp/Pm6bX1PG9e6nwpT8qNU1Hhl/mbftMRJ6LMAb+KquqhMG
+         19W14PdEHmFgXz8oe7kpBMMk/fiQWWFSnCMPJ4xbiIzIXsd4gZXGEdTGhqr4SxLC7JEQ
+         dNxwsuoimLo8euYJzDx1/LCbUm1UdfEF7EJgtYNp63g0QG35u3AuvA3peLRaX0VfLPji
+         NWftdLHCQmEFqHw9ck2D+gc2d/KSATD8cRu7UreZNLvxVoMD4nmW1LEXHR1TujciJqZU
+         O323YXzkF716qU/kaLgdDfN0Sh90SnUrJRDvmaiDTLKlqhrHNxVbKzEG6jjKE8yoAOzz
+         X2bw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797062835; x=1797667635;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=G6k+DZQKCvTEWiztQ2FW1i7BTnzeGi0vS2w7r85CXXY=;
+        b=ee4JJlBx4T6vxM4UoyDnM8qRS1BTpA1XsBsirasUkReLm96QZ5Y4926DrvrV9TbfcY
+         dhlUchhaJTP1yXPc3vOht2LwA9ATQ6pV+IRUt/RMRATYz8G7e8/gJEgG63JQxd/AMVtc
+         Sr7QD+hk88YgR+8M8Djz3bvtridA/bYrGUkeAiCK8C+pusDCVHbdG/S+CChrOZ0PxWt9
+         mgFZpJE+er82BN2aKPaJ4u9wcrLaEb8sRH+qHjxkboXevoRf0qErHDqmlz/T/jTbQ6NT
+         I/Jj6WzYw4cVWFcZhJUxyj9hd9chvjHpa0PTP3owJide0FFXiAnlgfSNRWN67RgwC5h/
+         h/Kw==
+X-Forwarded-Encrypted: i=1; AL+hErHIpezkCGdHJnixtRxVvrUQDjTofjrRwkhakAazCvFD+SYpytT0gGTu1KvBLrAPRp5/GDc+Gi2XFrRz9c8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+7NUpbJtq6+UgQD0Mmvj1+DqrWnCORKl5XwYn+9DM/GV2om/r5
+	Jz38R6LAsdj0sM4l+gugyjsgUcj8h0srvW9f7Bw6RNK6yOLopDnOPCA=
+X-Gm-Gg: AZFdTZdxrMS6tOhOuDtEeMrXg+cHio3izjGHcYCdPIQPmphc7GxkQoM6PP0rouEd7cF
+	Iso7/bGiTzBnD5MqnzfbB7moiA9J2aCzO1z9Re5hauLr1rEH3WumoCgoUbAZaTKJUPGoXcZYyxQ
+	qS1H3fg9O8me+SMqxtUQNN0tH5IoMqoy5LZh2FziPNEZQ192l/9zOZAt1sOMZs+JEOXFHfJJq5w
+	4JaVcRqw2RcUCMfdsiKhLS1HNBU15jNEWBL21iZDqigGvjAVXkoggDqXOlcCQbSnAxroB8uZasy
+	xstPTHoTbpbg//apQUdrVYrhMyloAWuJZS7yuEmC4+ghirarNlwWrYB4bPzaaf18pkpmrXTqRkh
+	c0ccHTZE9rJSDAbkL25ojPrjq0EHoPEzy4lzt9DGqC+ASXPKcrKgHzSFpFip25gLG/4OBHBUdJu
+	B4QZUJLP2UEQ3mCZcNmEGJlDoND2mRTDICFbGmdlPHrKswbus5vOe4TCJoXBveFHhmZKsKjWYIt
+	Sb8nduUwgEaW/VZFc9Fk72pn2PN6QJKwTkOIh02Yen9bdRFUhhBhsPNP697D8/ucfhWHISW6Zrj
+	zWbbrA/32a0slQrlrE4ZdRbDAgZzuoGUIAE89p+lUKIbIGY8p0pBn9V95dZqZT3jEc8P8PE0wEr
+	Q/rKT5+YIROgksVEcCiPO1NPXqv5oR1W8wj7osYGcVVs8YUbMJpC1sF7W
+X-Received: by 2002:a17:907:961e:b0:c29:3c97:c994 with SMTP id a640c23a62f3a-c55f3982dd0mr24169366b.35.1797062835107;
+        Sat, 12 Dec 2026 00:07:15 -0800 (PST)
+Received: from sohrab-omarchy.taila18b31.ts.net (2a02-a44e-4ae7-1-c0e-6d5a-8ae2-915.fixed6.kpn.net. [2a02:a44e:4ae7:1:c0e:6d5a:8ae2:915])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d096f0c7sm177191366b.34.2026.12.12.00.07.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 00:07:14 -0800 (PST)
+From: Majid Hajiheidari <majidhhdri@gmail.com>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	=?UTF-8?q?Barnab=C3=A1s=20Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>,
+	Roman Linev <admin@mswin.me>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: sm6125: Add CPU idle states
+Date: Sat, 12 Dec 2026 09:07:13 +0100
+Message-ID: <20261212080713.27366-1-majidhhdri@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <4c592ccf-1842-48e8-8f3f-e5c65402377d@oss.qualcomm.com>
+References: <20261125215550.1834075-1-majidhhdri@gmail.com> <20261125215550.1834075-3-majidhhdri@gmail.com> <4c592ccf-1842-48e8-8f3f-e5c65402377d@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,47 +110,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-pca954x_cleanup() removes the IRQ domain before the managed parent IRQ
-is freed. A concurrent pca954x_irq_handler() can therefore dereference
-the freed domain, causing a use-after-free.
+Hi Konrad,
 
-Free the parent IRQ in pca954x_remove() before calling pca954x_cleanup()
-so any running handler finishes before the domain is removed. Check
-data->irq to match the condition used when requesting the IRQ.
+On 2026-12-11 17:00, Konrad Dybcio wrote:
+> You might want to add the remaining ones (you can ask an LLM to
+> translate trinket-pm.dtsi into arm states) in a follow-up
+>
+> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Fixes: f2114795f721 ("i2c: mux: pca954x: Add interrupt controller support")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: stable@vger.kernel.org
-Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
----
-Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with KASAN and
-CONFIG_DEBUG_TEST_DRIVER_REMOVE enabled. With synthetic IRQ injection,
-the unmodified driver triggered a KASAN slab-use-after-free in
-__irq_resolve_mapping() during probe-time removal in all three runs.
+Thanks for reviewing both patches! I'll follow up with the remaining
+idle states from trinket-pm.dtsi once I test them on the Mi A3.
 
-With this patch, the pca9542 test completed without the KASAN report
-or a devm_free_irq() warning. The pca9540 test also completed without
-that warning, even with an IRQ specified for a chip that has no
-interrupt controller.
-
-A reproducer is available privately on request.
-
- drivers/i2c/muxes/i2c-mux-pca954x.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/i2c/muxes/i2c-mux-pca954x.c b/drivers/i2c/muxes/i2c-mux-pca954x.c
-index 8fca709ed279..4240c868b789 100644
---- a/drivers/i2c/muxes/i2c-mux-pca954x.c
-+++ b/drivers/i2c/muxes/i2c-mux-pca954x.c
-@@ -677,6 +677,10 @@ static int pca954x_probe(struct i2c_client *client)
- static void pca954x_remove(struct i2c_client *client)
- {
- 	struct i2c_mux_core *muxc = i2c_get_clientdata(client);
-+	struct pca954x *data = i2c_mux_priv(muxc);
-+
-+	if (data->irq)
-+		devm_free_irq(&client->dev, client->irq, data);
- 
- 	device_remove_file(&client->dev, &dev_attr_idle_state);
- 
-
+Thanks,
+Majid
