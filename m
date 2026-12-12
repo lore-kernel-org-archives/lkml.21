@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797039035;
-	b=C+ZYPHKlTSr0k3qKuhrzxxH84egvO1rR1BlK6VL1gGBYc+Eauh40ze6tNBzPx+bAqXW6
-	 t0gMSxOEMyf9ADfZlIR29ttGzVn4QCIm/18JVFQaIs21fYTrZNEL+k6KMlnHaCYJdLNV1
-	 JZO1fI1r6SoOFD6/EC6YT2zzVeMyVHjoRjEZERt4EaRwWAxHvZw+zv4RhfqtLZe5T0zJL
-	 oHM+mWhHA4fnOuRHRwhLg7nbPR1tSjIZ4ZhrsaSNsOkoGOTIUkWkwJ9QMjkySEVuux5/O
-	 HThgnR4TP7rOXUHTqkxFfI4TRdJhiqUfWeGKEKpPhZ3JPunEdlWP142PUAvqtNRdGDw==
+	t=1797039041;
+	b=sEdhihkR7mE7SWRQpzbQJ2y+e/grrzQYOxQHT6qM0HLeCzupBr4ps9Y/itjV2im/ZLfE
+	 Ox0qQkVdf3YluGLdE2MCyAYzM9Fw0gZ8tyPB8b1oHWSOXWt8dvcsA99lhhm9fG9apbm+T
+	 Py/t99VC16camZbBc7agS4gU4jGTheN+mJWalNskYua7KuLJIQXpvnwiwFSd9mhkrCuCW
+	 +VyTYnsyPtdD0ETqFoqiN9GHlrVIdlDcABfnFHt52T1uR1ceAWek1dspLUJpVsvFZ+W54
+	 lDx81kogxSrXFI+IL1xEyS+NxM2tO5Mx6qqCCO/33os1LmcN8+/8upqebXkwNjeOhLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797039035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797039041;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=uA1RG/UXPvOgWp0nKR7oE8yrO8g3sp4yL7AZeaUO7N0=;
-	b=oVCc2EVjX08IyhQ8U/0KkvGaeXwqisrdo6XO/BFH6hoFhMKVu9CLRWCdz4noZZNcRRbu
-	 eEAMBoAGlW38F0+d8CVExHzZHvuAT1xNLPU61qxS1/OwJ9fY7BcopEXRqcNkOCB4S5LZi
-	 lkTHBAlt1IpU5CRFYvYAOzjx8jXeY1TRcr9xM4SW8f/QBgWNiaKQbMU+B8FcqtdpPg+Ah
-	 FRL0KOC9+hRCzkCRmt6sx+tAhpKPXpHawKmQgnQL6v+Exc7fDXkQ5YTzdKvFl/KlZ2CO3
-	 2b//PnITgpl8gj8Uq/I4lE1duCbwYls7LhpZTFeLOkuCrOjGSZ40LwhUeVJwGpmF2wA==
+	bh=ImDOmUXHi29scdmtVb9AqPoQXsanU3Cl6hDW2Yt4mXU=;
+	b=5Hvus5pId/YM8Bh3lmRJDgYFoDbpORqPNenj4FFdTmL0QMl5hRINHfsotyULGt1XtGBG
+	 Bdwv8hW51+S7jt/YoB8kFIjF8Id5c1kJjVxnTJmgo8pV1wUMiwxbxYsyWDgditDwEJbxH
+	 +YwcqbRXQsCis+woMLhzWuXAB+LAOrfsGYwO2sTFGEBXXxPyQnveDU5DTZpn0habuuL/d
+	 f5IndhM4Vk6qBuRvX9Z4OmtTf+EOJxKvIB3EHFQiwL7xdM8x+9rkF1AWlnmb6gmzFks/N
+	 s7E/zdAkOsg6nOBywWCQ31kbHVdjHeQG/Vb3JFKv9bcRcsw9MnZPXhwVhKML7R+imSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iavwxiSs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z7LJaclp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1499E606A68C;
-	Sat, 12 Dec 2026 01:30:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BFF3606A690;
+	Sat, 12 Dec 2026 01:30:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iavwxiSs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 870E21F01572;
-	Sat, 12 Dec 2026 01:30:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z7LJaclp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9054F1F01801;
+	Sat, 12 Dec 2026 01:30:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797039034;
-	bh=uA1RG/UXPvOgWp0nKR7oE8yrO8g3sp4yL7AZeaUO7N0=;
+	s=k20260515; t=1797039040;
+	bh=ImDOmUXHi29scdmtVb9AqPoQXsanU3Cl6hDW2Yt4mXU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iavwxiSskxv1FkuTCiJMzffetRtzAlsTnUdSbWBRiUFx9b1YUismez2AE+91fE/Yp
-	 u6o0QOyi170A/VjmiizXA89l5F5XIN4iG7T9h4vZE3WUZ9ZbuQ9tI0ZvZMYayvNt8T
-	 tMHd1FXBApZXLLzpkOL2jVYLA/LLrbPxoIoKGLQ1r12djpYE3FhcqM7NX6I8Z3GO7/
-	 95jeswV8rA/+SNIcPzeHSIypEg6a3tyQHoLzOu/yTX29qn2fJff9kTp9PNvvftsYCl
-	 keArDtX3RW2FTn3G4wJAbKneNFelI3dcp5urXtg0dlkeed706CVHa+bJCLN6dDL7Ur
-	 q81kbFNCawDbw==
+	b=Z7LJaclp7v6eFI2VV90XGLXEAfufPJzge2qCgBajcKAN+zkGxwRhIfbcOU3mH5mix
+	 IfC8v94wxwJ2t3ivUVwlnf355gIu4RlL7KgfbMpRhYaODE+ih6SIvtSqDCC1WVT+Fn
+	 sJow+Idm+LSSdSYWVixon/xT3guJjHVs3/e1+AbOKcbi7PC48A1d5BlvmcjK8Mq2IU
+	 35Xhf5aWSB2cTxyfCDoE1xGLREpz2DnDP9G3mEozdAWREYwwvqlbckoEB1PG4gmYUZ
+	 YoYC+Gm0N1noK2/miKCcsoyb98Ki/rfYxsQBEGguZxR+hGES0nykp7+v1hsrczimBC
+	 xkls+tjbrYFvQ==
 From: Tejun Heo <tj@kernel.org>
 To: Johannes Weiner <hannes@cmpxchg.org>,
 	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
@@ -49,10 +49,15 @@ Cc: cgroups@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org,
 	Oleg Nesterov <oleg@redhat.com>,
 	Zhan Xusheng <zhanxusheng@xiaomi.com>,
-	Tejun Heo <tj@kernel.org>
-Subject: [PATCH 05/13] cgroup: Move the css_set iteration state of css_task_iter into its own struct
-Date: Fri, 11 Dec 2026 15:30:20 -1000
-Message-ID: <20261212013028.2105011-6-tj@kernel.org>
+	Tejun Heo <tj@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>
+Subject: [PATCH 11/13] mm/memcontrol: Walk processes with css_proc_iter in OOM scans
+Date: Fri, 11 Dec 2026 15:30:26 -1000
+Message-ID: <20261212013028.2105011-12-tj@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261212013028.2105011-1-tj@kernel.org>
 References: <20261212013028.2105011-1-tj@kernel.org>
@@ -67,342 +72,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-css_task_iter walks the css_sets of a css and the tasks on each. Most of its
-state is about the former and about holding a position on a list of the
-css_set being walked, neither of which is specific to tasks.
+mem_cgroup_scan_tasks() walks the leaders in a memcg. A process whose leader
+was left behind exiting by a migration is found in the memcg it left and not
+in the one its threads are in. An OOM in the new memcg doesn't see it, and
+one in the old memcg can pick it.
 
-An iterator over the processes of a css is going to be added and needs the
-same. To prepare for sharing it, move that state into struct css_set_iter
-and embed it in css_task_iter as ->csi. ->task_pos becomes ->csi.pos. No
-functional change.
+Walk the processes that belong to the memcg with css_proc_iter, and hand
+each one's leader to the callback as before. The memcg an OOM victim's
+process belongs to can differ from the victim's own if the victim is an
+exited leader, so look up memory.oom.group and report task_memcg through the
+process's css.
+
+On cgroup1, the threads of a process can be moved to different memcgs one by
+one. The scans found such a process in its leader's memcg and now find it in
+the memcg of the thread which was moved last. Neither is right for a process
+which is spread over memcgs, and the memory is charged to the memcg of
+mm->owner either way.
 
 Signed-off-by: Tejun Heo <tj@kernel.org>
+Cc: Oleg Nesterov <oleg@redhat.com>
+Cc: Zhan Xusheng <zhanxusheng@xiaomi.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>
 ---
- include/linux/cgroup.h |  24 ++++++---
- kernel/cgroup/cgroup.c | 119 +++++++++++++++++++++--------------------
- 2 files changed, 77 insertions(+), 66 deletions(-)
+ mm/memcontrol.c | 32 ++++++++++++++++++++------------
+ 1 file changed, 20 insertions(+), 12 deletions(-)
 
-diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
-index 25445a308e63..ca05a678f222 100644
---- a/include/linux/cgroup.h
-+++ b/include/linux/cgroup.h
-@@ -57,10 +57,12 @@ enum css_task_iter_flags {
- 	CSS_TASK_ITER_WITH_DEAD = (1U << 2),  /* include exiting tasks */
- };
- 
--/* a css_task_iter should be treated as an opaque object */
--struct css_task_iter {
-+/*
-+ * Walks the css_sets of a css and, in each, the entries on one of its lists.
-+ * Embedded in the iterators below.
-+ */
-+struct css_set_iter {
- 	struct cgroup_subsys		*ss;
--	unsigned int			flags;
- 
- 	struct list_head		*cset_pos;
- 	struct list_head		*cset_head;
-@@ -68,15 +70,23 @@ struct css_task_iter {
- 	struct list_head		*tcset_pos;
- 	struct list_head		*tcset_head;
- 
--	struct list_head		*task_pos;
-+	struct css_set			*cur_dcset;
- 
--	struct list_head		*cur_tasks_head;
-+	/* the css_set being walked and the next entry to look at in it */
- 	struct css_set			*cur_cset;
--	struct css_set			*cur_dcset;
--	struct task_struct		*cur_task;
-+	struct list_head		*pos;
- 	struct list_head		iters_node;	/* css_set->task_iters */
- };
- 
-+/* a css_task_iter should be treated as an opaque object */
-+struct css_task_iter {
-+	struct css_set_iter		csi;
-+	unsigned int			flags;
-+
-+	struct list_head		*cur_tasks_head;
-+	struct task_struct		*cur_task;
-+};
-+
- enum cgroup_lifetime_events {
- 	CGROUP_LIFETIME_ONLINE,
- 	CGROUP_LIFETIME_OFFLINE,
-diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index 5268f430bf37..f23782536702 100644
---- a/kernel/cgroup/cgroup.c
-+++ b/kernel/cgroup/cgroup.c
-@@ -871,7 +871,7 @@ static void css_set_skip_task_iters(struct css_set *cset,
- {
- 	struct css_task_iter *it;
- 
--	list_for_each_entry(it, &cset->task_iters, iters_node)
-+	list_for_each_entry(it, &cset->task_iters, csi.iters_node)
- 		css_task_iter_skip(it, task);
- }
- 
-@@ -895,9 +895,9 @@ static void css_set_splice_mg_tasks(struct css_set *cset)
- 		return;
- 
- 	/* an iterator which is done with ->tasks is at its head */
--	list_for_each_entry(it, &cset->task_iters, iters_node)
--		if (it->task_pos == &cset->tasks)
--			it->task_pos = cset->mg_tasks.next;
-+	list_for_each_entry(it, &cset->task_iters, csi.iters_node)
-+		if (it->csi.pos == &cset->tasks)
-+			it->csi.pos = cset->mg_tasks.next;
- 
- 	list_splice_tail_init(&cset->mg_tasks, &cset->tasks);
- }
-@@ -2159,12 +2159,12 @@ int rebind_subsystems(struct cgroup_root *dst_root, u32 ss_mask)
- 			 * all css_sets of scgrp together in same order to dcgrp,
- 			 * patch in-flight iterators to preserve correct iteration.
- 			 * since the iterator is always advanced right away and
--			 * finished when it->cset_pos meets it->cset_head, so only
--			 * update it->cset_head is enough here.
-+			 * finished when cset_pos meets cset_head, so only
-+			 * update cset_head is enough here.
- 			 */
--			list_for_each_entry(it, &cset->task_iters, iters_node)
--				if (it->cset_head == &scgrp->e_csets[ss->id])
--					it->cset_head = &dcgrp->e_csets[ss->id];
-+			list_for_each_entry(it, &cset->task_iters, csi.iters_node)
-+				if (it->csi.cset_head == &scgrp->e_csets[ss->id])
-+					it->csi.cset_head = &dcgrp->e_csets[ss->id];
- 		}
- 		spin_unlock_irq(&css_set_lock);
- 
-@@ -5336,16 +5336,17 @@ static void css_task_iter_clear_cur_cset(struct css_task_iter *it)
- {
- 	lockdep_assert_held(&css_set_lock);
- 
--	if (it->cur_cset) {
--		list_del(&it->iters_node);
--		put_css_set_locked(it->cur_cset);
--		it->cur_cset = NULL;
-+	if (it->csi.cur_cset) {
-+		list_del(&it->csi.iters_node);
-+		put_css_set_locked(it->csi.cur_cset);
-+		it->csi.cur_cset = NULL;
- 	}
--	it->task_pos = NULL;
-+	it->csi.pos = NULL;
- }
- 
- static struct css_set *css_task_iter_next_css_set(struct css_task_iter *it)
- {
-+	struct css_set_iter *csi = &it->csi;
- 	struct list_head *l;
- 	struct cgrp_cset_link *link;
- 	struct css_set *cset;
-@@ -5353,44 +5354,44 @@ static struct css_set *css_task_iter_next_css_set(struct css_task_iter *it)
- 	lockdep_assert_held(&css_set_lock);
- 
- 	/* find the next threaded cset */
--	if (it->tcset_pos) {
--		l = it->tcset_pos->next;
-+	if (csi->tcset_pos) {
-+		l = csi->tcset_pos->next;
- 
--		if (l != it->tcset_head) {
--			it->tcset_pos = l;
-+		if (l != csi->tcset_head) {
-+			csi->tcset_pos = l;
- 			return container_of(l, struct css_set,
- 					    threaded_csets_node);
- 		}
- 
--		it->tcset_pos = NULL;
-+		csi->tcset_pos = NULL;
- 	}
- 
- 	/* find the next cset */
--	l = it->cset_pos;
-+	l = csi->cset_pos;
- 	l = l->next;
--	if (l == it->cset_head) {
--		it->cset_pos = NULL;
-+	if (l == csi->cset_head) {
-+		csi->cset_pos = NULL;
- 		return NULL;
- 	}
- 
--	if (it->ss) {
--		cset = container_of(l, struct css_set, e_cset_node[it->ss->id]);
-+	if (csi->ss) {
-+		cset = container_of(l, struct css_set, e_cset_node[csi->ss->id]);
- 	} else {
- 		link = list_entry(l, struct cgrp_cset_link, cset_link);
- 		cset = link->cset;
- 	}
- 
--	it->cset_pos = l;
-+	csi->cset_pos = l;
- 
- 	/* initialize threaded css_set walking */
- 	if (it->flags & CSS_TASK_ITER_THREADED) {
--		if (it->cur_dcset)
--			put_css_set_locked(it->cur_dcset);
--		it->cur_dcset = cset;
-+		if (csi->cur_dcset)
-+			put_css_set_locked(csi->cur_dcset);
-+		csi->cur_dcset = cset;
- 		get_css_set(cset);
- 
--		it->tcset_head = &cset->threaded_csets;
--		it->tcset_pos = &cset->threaded_csets;
-+		csi->tcset_head = &cset->threaded_csets;
-+		csi->tcset_pos = &cset->threaded_csets;
- 	}
- 
- 	return cset;
-@@ -5417,9 +5418,9 @@ static void css_task_iter_advance_css_set(struct css_task_iter *it)
- 		 * freed.
- 		 */
- 		css_task_iter_clear_cur_cset(it);
--		if (it->cur_dcset) {
--			put_css_set_locked(it->cur_dcset);
--			it->cur_dcset = NULL;
-+		if (it->csi.cur_dcset) {
-+			put_css_set_locked(it->csi.cur_dcset);
-+			it->csi.cur_dcset = NULL;
- 		}
- 		return;
- 	}
-@@ -5441,15 +5442,15 @@ static void css_task_iter_advance_css_set(struct css_task_iter *it)
- 	 */
- 	css_task_iter_clear_cur_cset(it);
- 	get_css_set(cset);
--	it->cur_cset = cset;
--	list_add(&it->iters_node, &cset->task_iters);
-+	it->csi.cur_cset = cset;
-+	list_add(&it->csi.iters_node, &cset->task_iters);
- 
- 	/*
- 	 * Start on ->tasks whether it has tasks or not. css_task_iter_advance()
- 	 * moves on from an empty list like it does from one it is done with.
- 	 */
- 	it->cur_tasks_head = &cset->tasks;
--	it->task_pos = it->cur_tasks_head->next;
-+	it->csi.pos = it->cur_tasks_head->next;
- }
- 
- static void css_task_iter_skip(struct css_task_iter *it,
-@@ -5457,8 +5458,8 @@ static void css_task_iter_skip(struct css_task_iter *it,
- {
- 	lockdep_assert_held(&css_set_lock);
- 
--	if (it->task_pos == &task->cg_list)
--		it->task_pos = it->task_pos->next;
-+	if (it->csi.pos == &task->cg_list)
-+		it->csi.pos = it->csi.pos->next;
- }
- 
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index a05d9a8baa1b..f510c8b0b97a 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -1429,13 +1429,13 @@ static void invalidate_reclaim_iterators(struct mem_cgroup *dead_memcg)
  /**
-@@ -5468,7 +5469,7 @@ static void css_task_iter_skip(struct css_task_iter *it,
-  * Return the next task which @it should visit and move @it past it, or %NULL if
-  * the walk is over.
+  * mem_cgroup_scan_tasks - iterate over tasks of a memory cgroup hierarchy
+  * @memcg: hierarchy root
+- * @fn: function to call for each task
++ * @fn: function to call for the leader of each process
+  * @arg: argument passed to @fn
   *
-- * ->task_pos is the next entry to look at. It isn't looked at until this
-+ * ->csi.pos is the next entry to look at. It isn't looked at until this
-  * function gets to it, so it may be a task which is going to be filtered out or
-  * the head of a list which @it is done with. This is what allows
-  * css_task_iter_skip() to just move it to the next entry.
-@@ -5479,28 +5480,28 @@ static struct task_struct *css_task_iter_advance(struct css_task_iter *it)
+- * This function iterates over tasks attached to @memcg or to any of its
+- * descendants and calls @fn for each task. If @fn returns a non-zero
+- * value, the function breaks the iteration loop. Otherwise, it will iterate
+- * over all tasks and return 0.
++ * This function iterates over the processes which belong to @memcg or to any of
++ * its descendants and calls @fn for the leader of each. If @fn returns a
++ * non-zero value, the function breaks the iteration loop. Otherwise, it will
++ * iterate over all processes and return 0.
+  *
+  * This function must not be called for the root memory cgroup.
+  */
+@@ -1448,16 +1448,21 @@ void mem_cgroup_scan_tasks(struct mem_cgroup *memcg,
+ 	BUG_ON(mem_cgroup_is_root(memcg));
  
- 	lockdep_assert_held(&css_set_lock);
- repeat:
--	if (!it->task_pos)
-+	if (!it->csi.pos)
- 		return NULL;
+ 	for_each_mem_cgroup_tree(iter, memcg) {
+-		struct css_task_iter it;
++		struct css_proc_iter it;
++		struct signal_struct *sig;
+ 		struct task_struct *task;
  
- 	/*
- 	 * We go through cset tasks, mg_tasks and dying_tasks, when consumed we
- 	 * move onto the next cset.
- 	 */
--	if (it->task_pos == &it->cur_cset->tasks) {
--		it->cur_tasks_head = &it->cur_cset->mg_tasks;
--		it->task_pos = it->cur_tasks_head->next;
-+	if (it->csi.pos == &it->csi.cur_cset->tasks) {
-+		it->cur_tasks_head = &it->csi.cur_cset->mg_tasks;
-+		it->csi.pos = it->cur_tasks_head->next;
+-		css_task_iter_start(&iter->css, CSS_TASK_ITER_PROCS, &it);
+-		while (!ret && (task = css_task_iter_next(&it))) {
+-			ret = fn(task, arg);
++		css_proc_iter_start(&iter->css, 0, &it);
++		while (!ret && (sig = css_proc_iter_next(&it))) {
++			task = signal_get_leader(sig);
++			if (task) {
++				ret = fn(task, arg);
++				put_task_struct(task);
++			}
+ 			/* Avoid potential softlockup warning */
+ 			cond_resched();
+ 		}
+-		css_task_iter_end(&it);
++		css_proc_iter_end(&it);
+ 		if (ret) {
+ 			mem_cgroup_iter_break(memcg, iter);
+ 			break;
+@@ -1842,8 +1847,10 @@ void mem_cgroup_print_oom_context(const struct mem_cgroup *memcg,
+ 	} else
+ 		pr_cont(",global_oom");
+ 	if (p) {
++		struct css_set *cset = signal_css_set(p->signal);
++
+ 		pr_cont(",task_memcg=");
+-		pr_cont_cgroup_path(task_cgroup(p, memory_cgrp_id));
++		pr_cont_cgroup_path(cset->subsys[memory_cgrp_id]->cgroup);
  	}
--	if (it->task_pos == &it->cur_cset->mg_tasks) {
--		it->cur_tasks_head = &it->cur_cset->dying_tasks;
--		it->task_pos = it->cur_tasks_head->next;
-+	if (it->csi.pos == &it->csi.cur_cset->mg_tasks) {
-+		it->cur_tasks_head = &it->csi.cur_cset->dying_tasks;
-+		it->csi.pos = it->cur_tasks_head->next;
- 	}
--	if (it->task_pos == &it->cur_cset->dying_tasks) {
-+	if (it->csi.pos == &it->csi.cur_cset->dying_tasks) {
- 		css_task_iter_advance_css_set(it);
- 		goto repeat;
- 	}
+ 	rcu_read_unlock();
+ }
+@@ -2023,7 +2030,8 @@ struct mem_cgroup *mem_cgroup_get_oom_group(struct task_struct *victim,
  
--	task = list_entry(it->task_pos, struct task_struct, cg_list);
--	it->task_pos = it->task_pos->next;
-+	task = list_entry(it->csi.pos, struct task_struct, cg_list);
-+	it->csi.pos = it->csi.pos->next;
+ 	rcu_read_lock();
  
- 	/*
- 	 * Hide tasks that are exiting but not yet removed by default. Keep
-@@ -5517,12 +5518,12 @@ static struct task_struct *css_task_iter_advance(struct css_task_iter *it)
- 			goto repeat;
+-	memcg = mem_cgroup_from_task(victim);
++	/* @victim's own cgroup is not its process's if it's an exited leader */
++	memcg = mem_cgroup_from_css(signal_css_set(victim->signal)->subsys[memory_cgrp_id]);
+ 	if (mem_cgroup_is_root(memcg))
+ 		goto out;
  
- 		/* and dying leaders w/o live member threads */
--		if (it->cur_tasks_head == &it->cur_cset->dying_tasks &&
-+		if (it->cur_tasks_head == &it->csi.cur_cset->dying_tasks &&
- 		    !atomic_read(&task->signal->live))
- 			goto repeat;
- 	} else {
- 		/* skip all dying ones */
--		if (it->cur_tasks_head == &it->cur_cset->dying_tasks)
-+		if (it->cur_tasks_head == &it->csi.cur_cset->dying_tasks)
- 			goto repeat;
- 	}
- 
-@@ -5549,15 +5550,15 @@ void css_task_iter_start(struct cgroup_subsys_state *css, unsigned int flags,
- 
- 	spin_lock_irqsave(&css_set_lock, irqflags);
- 
--	it->ss = css->ss;
-+	it->csi.ss = css->ss;
- 	it->flags = flags;
- 
--	if (CGROUP_HAS_SUBSYS_CONFIG && it->ss)
--		it->cset_pos = &css->cgroup->e_csets[css->ss->id];
-+	if (CGROUP_HAS_SUBSYS_CONFIG && it->csi.ss)
-+		it->csi.cset_pos = &css->cgroup->e_csets[css->ss->id];
- 	else
--		it->cset_pos = &css->cgroup->cset_links;
-+		it->csi.cset_pos = &css->cgroup->cset_links;
- 
--	it->cset_head = it->cset_pos;
-+	it->csi.cset_head = it->csi.cset_pos;
- 
- 	css_task_iter_advance_css_set(it);
- 
-@@ -5608,14 +5609,14 @@ void css_task_iter_end(struct css_task_iter *it)
- {
- 	unsigned long irqflags;
- 
--	if (it->cur_cset) {
-+	if (it->csi.cur_cset) {
- 		spin_lock_irqsave(&css_set_lock, irqflags);
- 		css_task_iter_clear_cur_cset(it);
- 		spin_unlock_irqrestore(&css_set_lock, irqflags);
- 	}
- 
--	if (it->cur_dcset)
--		put_css_set(it->cur_dcset);
-+	if (it->csi.cur_dcset)
-+		put_css_set(it->csi.cur_dcset);
- 
- 	if (it->cur_task)
- 		put_task_struct(it->cur_task);
 -- 
 2.56.1
 
