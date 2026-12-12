@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797072923;
-	b=nUhtSJQdzc27fmjn7i33Og23D9py38jX3sibuBgx9v6hBvF+Uxa3XRoR9DA+C49rFQDA
-	 fIRcw09jXdA4eIkT79ubNZZJ8AzkCU0IP59NihrJBtdH9IoiGlYnYzEFVe52ShbU7ciCK
-	 uBNipHiRNdrBwS1rdDQJzSuLMOg5VF7OmQDl4a0+UZZK0so5rYwR3R14DWcnlbjbXpT5x
-	 Ad74WocTi/SPdl0pnOaF0e2a7ut0YI68Nz1bFzA/n9UwpP892Aezzq35iOcFlXb6/X4Pa
-	 1Y5dlRBhd2iRhMLsHZPdnuZK5fPIg2CP9E8cg3odHhkYIkGZEy37TVeZ4CsJ8Y2qMNg==
+	b=Utt+r6njQCxxSCfNDYgyrCrNbZxbkng3HM67TEAmVsoNYn/6+dIS8jWRvEWyIhdCb3uo
+	 ul7EQhNUMDMp1c12t+oKn1Yhn14q5rC3JD87w7B3LOml/rhtp0Ok8pcRV4anfbK4QrgJP
+	 fdPZ6S/NlqtICFLes6GX9V6JIWc9cjcn+Q0GZ0YrFuu8SesSCe6QNo5v0/Wcqip7K7j4T
+	 TeTzEBp0cPUENGDNcvnOsg//blClmfX62J0YEE90E3EkjuklIwa0giOOSAOtccMzgPydM
+	 XWPGD+S4d8pQEe5cGR7XWPVRUnVM2EC0zuUvnSscbxeaA8t2eK+UcbrJKcCj+DrSB9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797072923;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=bB5V3ByBeUozH3bwc+fFJOgOhLHLX3sX5d7o2iap6jY=;
-	b=auTBpv47GaKmCUBboNKz6QTZ/M3g3cXF/4tsnn9muR0mh87Jp07XeQ3a46vZejlPsI0L
-	 CVNvpfxf/jnvDUzKjFgSAEirc81nVt7KAFttDCY481aJ/s6F2UtGYG22G0ofEYgHnbZ1U
-	 f0rbyslJuWMbC6K+GBRMSMDl4DSZ1CNvM3t4ymxwsrk/HviDco1yhJRO+sVu6RphvjyVM
-	 9yZS+nl0+qaXLPrACC+XMIuwlVYDkeuA1EMxdV8TpzX/6LT0mJsOze1Ko/amzbv0Bu3fI
-	 0q89BNW9Din79ttjWKviEnuiuJs/xzU2tnfZJtul7zRlzUPxmRlddea3Ar4G3HZGXTg==
+	bh=VrfY5kcy824P+TueuJ/BSkWm9ShNHISgfZuYcwvsIqI=;
+	b=CiEZ9JCW/BXrkQRRD3ykb+rJCFciUNa3FwZJhii1Vjk85uHqz9toeuF6uNlQ/6fkReUO
+	 eyg6U1Zw1Ty323Zp0OsUfz3QpQ725CeiE/U+Ho2TwBf+0EEzV/M77Oylu4zLvXKYdfkqc
+	 GVSnsXuC7lVAg4SEQPE2gCyZqlbM/e09b0vEJ2NInZsUecAzelsquVhTyAj2WftnAykxP
+	 BbqoKO0x0DxAuehtOsIVWJQAfYukcHkEpZeC07XGbxgfcNx3gym0jQFBCFDtdHaauHBJD
+	 elFE3YpKRTpiXSFxAfEcKBCuIrSjveJCUS4N7O0FfUlYMg5V77nGMe1k4FSzo7NtfJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="AP/4yTkz";
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PE1GzehY;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9B49606A327;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 357F8606A334;
 	Sat, 12 Dec 2026 10:55:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9B49606A327
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 357F8606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AP/4yTkz
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PE1GzehY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=bB
-	5V3ByBeUozH3bwc+fFJOgOhLHLX3sX5d7o2iap6jY=; b=AP/4yTkzbPtbeWzZdc
-	IWHTxC+IE0KGWzxvSCoJKInIcGemlZ25MzaCif/Bo9VGmsnjWpsYU5IsNvC1Z0jb
-	4FW8j9dlQYyUstTW3OhSzNzDA6JKzABIiW9d3PASeyeBeuxogUkMpwVDeDXMMpdt
-	MdoqA1iNQm11XI82o6padowEg=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Vr
+	fY5kcy824P+TueuJ/BSkWm9ShNHISgfZuYcwvsIqI=; b=PE1GzehYWra3EOQixy
+	dH895ujYjpOl/UnNwvmoMmsK86THMQYtTcY6x63nkRzvY3zuMD0lpG+sCfOTx/tu
+	NFfKewkMqC3g6Bu3qY3Cx+hT3KW/+83ZDo/msq5Z37GkEfEZIDfHfUP6/q+PbD64
+	o0BXOu/Fu+w0NIL4hio+mBrus=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgDXdiXwJx1rj9QWLg--.15065S2;
-	Sat, 12 Dec 2026 18:54:41 +0800 (CST)
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wDXPyPrJx1rYtHBNw--.61394S2;
+	Sat, 12 Dec 2026 18:54:36 +0800 (CST)
 From: Junlin Li <junlin_0118@163.com>
 To: Andrew Lunn <andrew@lunn.ch>,
 	Heiner Kallweit <hkallweit1@gmail.com>,
@@ -53,9 +53,9 @@ To: Andrew Lunn <andrew@lunn.ch>,
 	Richard Cochran <richardcochran@gmail.com>
 Cc: netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net] net: phy: micrel: protect rx_ts_list cleanup with rx_ts_lock
-Date: Sat, 12 Dec 2026 18:54:40 +0800
-Message-ID: <20261212105440.82930-1-junlin_0118@163.com>
+Subject: [PATCH net] net: phy: microchip_rds_ptp: remove matched rx_ts entry under rx_ts_lock
+Date: Sat, 12 Dec 2026 18:54:33 +0800
+Message-ID: <20261212105433.82915-1-junlin_0118@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -67,56 +67,56 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgDXdiXwJx1rj9QWLg--.15065S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7try3GFW3XF1UZr4xZF13urg_yoW8Cr1fpF
-	WrAry2yr1vvrs2vw4DCF18GFyYvw1fWrykuasF9w4fZry3GFy7Wr1fAry2vr98WFWkXFsx
-	WayqqF18JFs5uwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jJ5rxUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC2xEou2sdJ-HfpwAA3B
+X-CM-TRANSID:_____wDXPyPrJx1rYtHBNw--.61394S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Ww1ktr1rKrW8AF4kKF4xXrb_yoW8AFyDpF
+	W5Ary2yr1kXr1kZan7C3W0gwn8Zw12qF1agFWjk3sIkr15JF1DX3Wvyay0v398GrZ5J3Zr
+	Xr4qvFn3Zan5uF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jJqXdUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC3AwnumsdJ+wY6QAA3B
 
-lan8814_hwtstamp_set() traverses and frees entries from
-ptp_priv->rx_ts_list without holding ptp_priv->rx_ts_lock, whereas
-lan8814_match_rx_skb() and lan8814_match_rx_ts() access the list under
-that lock. Concurrent RX timestamp matching or insertion can corrupt the
-list or cause a double-free.
+mchp_rds_ptp_match_rx_skb() finds a matching entry in clock->rx_ts_list
+under clock->rx_ts_lock, releases the lock, and only then calls
+list_del() and kfree() on rx_ts_var. Concurrent callers of
+mchp_rds_ptp_match_rx_skb(), mchp_rds_ptp_match_rx_ts(), or
+mchp_rds_ptp_hwtstamp_set() can corrupt rx_ts_list or double-free the
+same entry.
 
-Hold ptp_priv->rx_ts_lock across the list cleanup loop in
-lan8814_hwtstamp_set().
+Call list_del() while still holding clock->rx_ts_lock and move
+netif_rx() outside the spinlock, matching lan8814_match_rx_skb() in
+micrel.c.
 
 LLM assistance was used for code review.
 Runtime testing was not performed due to lack of the required hardware.
 
-Fixes: ece19502834d ("net: phy: micrel: 1588 support for LAN8814 phy")
+Fixes: fa51199c5f34 ("net: phy: microchip_rds_ptp : Add rds ptp library for Microchip phys")
 Signed-off-by: Junlin Li <junlin_0118@163.com>
 ---
- drivers/net/phy/micrel.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/net/phy/microchip_rds_ptp.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/phy/micrel.c b/drivers/net/phy/micrel.c
-index ac3a12d0e..466006d81 100644
---- a/drivers/net/phy/micrel.c
-+++ b/drivers/net/phy/micrel.c
-@@ -3305,6 +3305,7 @@ static int lan8814_hwtstamp_set(struct mii_timestamper *mii_ts,
- 	struct kszphy_ptp_priv *ptp_priv =
- 			  container_of(mii_ts, struct kszphy_ptp_priv, mii_ts);
- 	struct lan8814_ptp_rx_ts *rx_ts, *tmp;
-+	unsigned long flags;
- 	int txcfg = 0, rxcfg = 0;
- 	int pkt_ts_enable;
+diff --git a/drivers/net/phy/microchip_rds_ptp.c b/drivers/net/phy/microchip_rds_ptp.c
+index e1bd879c4..44c742f9a 100644
+--- a/drivers/net/phy/microchip_rds_ptp.c
++++ b/drivers/net/phy/microchip_rds_ptp.c
+@@ -435,8 +435,7 @@ static void mchp_rds_ptp_match_rx_skb(struct mchp_rds_ptp_clock *clock,
  
-@@ -3384,10 +3385,12 @@ static int lan8814_hwtstamp_set(struct mii_timestamper *mii_ts,
- 		lan8814_config_ts_intr(ptp_priv->phydev, false);
+ 		shhwtstamps = skb_hwtstamps(skb);
+ 		shhwtstamps->hwtstamp = ktime_set(rx_ts->seconds, rx_ts->nsec);
+-		netif_rx(skb);
+-
++		list_del(&rx_ts->list);
+ 		rx_ts_var = rx_ts;
  
- 	/* In case of multiple starts and stops, these needs to be cleared */
-+	spin_lock_irqsave(&ptp_priv->rx_ts_lock, flags);
- 	list_for_each_entry_safe(rx_ts, tmp, &ptp_priv->rx_ts_list, list) {
- 		list_del(&rx_ts->list);
- 		kfree(rx_ts);
- 	}
-+	spin_unlock_irqrestore(&ptp_priv->rx_ts_lock, flags);
- 	skb_queue_purge(&ptp_priv->rx_queue);
- 	skb_queue_purge(&ptp_priv->tx_queue);
+ 		break;
+@@ -444,7 +443,7 @@ static void mchp_rds_ptp_match_rx_skb(struct mchp_rds_ptp_clock *clock,
+ 	spin_unlock_irqrestore(&clock->rx_ts_lock, flags);
  
+ 	if (rx_ts_var) {
+-		list_del(&rx_ts_var->list);
++		netif_rx(skb);
+ 		kfree(rx_ts_var);
+ 	} else {
+ 		skb_queue_tail(&clock->rx_queue, skb);
 
 base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
