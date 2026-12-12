@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797045872;
-	b=gNdSQUf4M2/DlvQzmKfKW/lDDURw7Kx9DMvsBHsciGt8NXTNE54gV+Xzvxgy8VXDFWvf
-	 kswIDGa0YRM3LW+v/EqKHKfV0RbZCXn842FCdjYCdQUH3OPK8LuxVimsawodtSuJMinDd
-	 dQDYVKt/jx/d9z1fi3i9MkmGb0wBOVnYbscQ8cLaLsDScRlv4QEcQz079KuD9pacl6HLL
-	 GKa8y4iOMMczJPNyX9hIRB1l+pTJ0pKdClFWYC7ehDy4iFqF/ga4L9S29bLMsVB+ObQ8k
-	 RDC52xcpCgYuwwW18pgc28aKVfszX37FWLL1q77Vtj+Pz//B5yJYyT5NB5BMmdgpIBw==
+	t=1797045874;
+	b=lVtT/Fu3N2H1TsAetSLUTjj1BgR5PIuGVSM3uX/fiJNMx0LQLdvc8AE4x4S/mG8sIxU4
+	 tcq9yQs3bc/Sau+YLh68j3akCdBPwAHu6WNZQYKZheazTI0OBIomQwWwrfXjKkBVxtnUd
+	 0NQKLL3/TSXI8+X8EBhd8AN3+1pfUzvar/SklRKAWod5EOHGi1qIiJ5q6TbP/B/nKNpDu
+	 fJ0cNp1gc8owpJyAlFTjMTUoW/T8xY4DMlIfv0B82KyQMfuodo5G1/G9PaFuoDyqZNljZ
+	 ghsnjODRmS/IWqmCbLBZinjGrHiNUbqBLVxPp6vhGstQqJCm1cQwerkDvcbvqXcIetg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797045872;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797045874;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=I1Rz8s3YF64jDeRlhQWXu7BRCHZ7PhmFeax3qQ3ZQXM=;
-	b=es9rNxIDR9adNkMtqZh3WvVCgFTOWUkaNsLGHDTk2OYzX0vZFT2ThK32HYNpCuOgkILy
-	 meINjvUAwo5NrE/mWPWjXzGHTBiwJDG8s/8L2WSSZI3vrWUPNvv2fUgPah7D9Mkr1e/uu
-	 o+4e9JwYrCtc0aIYbrb1cTAI3AeFGT5zIJ2z0ipko9kl3cSl+4jsiXVVP6BEMRimUTyfJ
-	 DPkNNXwaY88ocFtXXyYQUStgNtEMOolPulqHUP+ji2HrkhMUSkw15ukBsYw2yeWMItMX1
-	 r0tKgjVRW4vY+VL8uvPZF8WW0zizKg+ENwf0lpKmmEEGqbozc82S1L16QNWtwFDeDng==
+	bh=RxrN8AU5yjcJpVLha3mv8N6rIjJBmYpfVbdLSCj0sYM=;
+	b=pq3hXbAZ9wDbw0REnfqhH6llGUyc/QH1MkBWQn7NAUNlYcpMk1WmcKrKgs/5/CxHNZEH
+	 5yLv0nTmgE2Oer5A90wVvU2dM433SMrnfYS8hZ92s/imx1mpFlPBtyJd1tr2p27+gOwnL
+	 DyIlz3c580X4itGznQkrMRNQ8yShUTPMYiLKfEvE3V5FKEa2hnCqQw9JQRIXZH3shTPB/
+	 /9u222Fo4Q7fwsDwh51NEF48TIaEHMRY6qZzndLBXuuPqcQYoDKfCpNi/WhUkirj6JL82
+	 zwoKa3/aSUNkmJiT+v/brZ+C7DySp347Vq4GPcdrQn/jx1uGuyjIv0tMmdlJZWfD2vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=stellman-greene.com;
 	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=jV+HFNkc;
-	arc=none smtp.remote-ip=209.85.160.177
-Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=MDPJRVFy;
+	arc=none smtp.remote-ip=209.85.219.54
+Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F8EC606A335
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:24:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F8EC606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 091EE606A32E
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:24:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 091EE606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=jV+HFNkc
-Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-5365f9a04c5so18986371cf.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:24:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=MDPJRVFy
+Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-923f3cc84f5so3280356d6.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:24:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797045871; x=1797650671; darn=vger.kernel.org;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797045873; x=1797650673; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=I1Rz8s3YF64jDeRlhQWXu7BRCHZ7PhmFeax3qQ3ZQXM=;
-        b=jV+HFNkceuBby8/J+a6A/v3ftP5mgcAnaOZ9WjqZTR50NrBXRp29oVDSkqBZJopksv
-         SLSToD1sz2uJGMICNX60y1BsScw1MWLVcgzLVpNiW/X86+Kp4rXmnMs9/0VNT70YNRFO
-         GBLhB4rC5LC5gjxdNLYJL/w9kX7nm9UE0xAlAcWrgMpwInLV8BtnytvtinT7AJzQMV1P
-         lI4z2QttwtZz4zhhJeZTZhEge4wSUIdQOg92GH5mUCwguZ4F2dSnYMXTvVZpEdeXYvYI
-         lxP5lP3qkM+rhaSrmk88oExceor91bIRey4fU3D00nGCoWFIMvQgQxAdGmuPwArog20s
-         o2gw==
+        bh=RxrN8AU5yjcJpVLha3mv8N6rIjJBmYpfVbdLSCj0sYM=;
+        b=MDPJRVFyuFUKmWY98MTnHrDb2feTIlGew9Tx8bBkfzYXcZS5MFv4/dMezsgdYTDqqy
+         xN2leUYgzSp3pmO9fKEvDgXfmQOHI+BeumaRplFc7f2kAduApW/+uGB/vwia4E/k2yMK
+         djy1LTvRZe8I6DSZxdPA9XqZNl3+R8Am4gpUUYTwBNvfwyQv3eLLDJdSYITW7Mx6HMPL
+         7PUSA25G/Q3CwFHA/yopLvqrj+SvPwLmzoDXeXHS5XDHXoTQgRK3we3Vd0829uK3CMAo
+         0FdxbDoZvPp4kPOJMPmPPHWhnt2NOC6N5T01lH3qPH+ous9HDrboL+o4dk0+3+z+e8ye
+         uDeg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797045871; x=1797650671;
+        d=1e100.net; s=20260707; t=1797045873; x=1797650673;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=I1Rz8s3YF64jDeRlhQWXu7BRCHZ7PhmFeax3qQ3ZQXM=;
-        b=ttoIosdse7QUEEVSL98DAiCmfBGn42jbApzXSObhGG/PHF5GNmqbx++iFRie/yoRwX
-         AbuLL6fcy7cXk/cbU/lvUoGOxctiLzwCR7Ew/atvlnuWJCMJbuTuARAFGNqU6/hnLCqY
-         /13NvsRQ0FgcaLTeSe2wddj1v0GfbQtmmUk7HkkodUc0nRj5O4AqQTAi5MWY6oxvIgN9
-         7qHHFy+0XcdaDIUXNhp+SZpfCnpgoj8t+/kp/iEUtVwU3fpv/PUPERrHu+Q8DgCJUNr5
-         UlY5ebG8nmRsgwa38JJu8kNQLCLPxLTw3/3rxwKLDyxQ29R8qf8hpb6muhHxFamq8026
-         A/0w==
-X-Forwarded-Encrypted: i=1; AL+hErEdxX9N+JZidxiZH4UrCZuue1Mn1NPp/Vwp+QIAkIfrmWPhck26PYnB6uAO0QI3JloQm2beK8C0XuVjAZo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8cvMY7eU0/ZzHMU0uTF3xDFOP+v2jzAstmbT0eVo4fJpu/h3+W
-	XW7mYulfcN3XrlumYCe5cEcbFXxnpyZkj1eZPNaTvUxEtKkGoiNiZ8gmLd2G0PmCd4k=
-X-Gm-Gg: AZFdTZe+IM0iiTM45sovFcK8mDLWg63VZBMpL+80GMjKvFLNS4G0mbdqdICBwX6yss4
-	ZeOgO/GJJgAec94dQngma7F5J9C65hfuU9SUfnMZk3T3DhfZA4z76KidBdadB9uLD/0/qf5Qw+1
-	0sOCFjCSzTyA/ICzzCedHWxJJ6KfxiVFTrUNoVteJuDeKbUqHk7G1rj9cbwnUMJHTdPmRbB/mO5
-	iBIG5lzfvORZmi9werKVvkoVq83+cVC+sKonehtxdYgpxw/zBWYPtq4/R7IMUdQu/VDJ+CoLC0a
-	tSia081sPJAk7tRK+nLFiewaVWy/717lS/weVKCMI6yCiqtKhU2mDRHKlZVpQU96dqWgKc3z8WL
-	JA4iWRyDi7TmA5b2ZSgeSq0qVmej7NDrZGXArEm7ELhRtiEoy+6YuFOVvIpV45VQnB55cxSLN5i
-	YwNoCxXY5tqcueXdty8OqlVuFMF+NRXNZux9LElrV5mYsts2wTLx+fZlTAGIINO5Abo2KEFttn6
-	6/drdDQm9SdzKBM3wUbLeLLX3ayXYJ2RwxdRTVYes7b5aA82027gi5r/QWUVMpQMvInOl/4ozgu
-	BQJpbO+HrN9uv04aOYpiDK7wj5eLN+LqtnpTFj1VbY8MTUJ2K5+K9COZ62k28KGmrfGozHxZCvX
-	dWA==
-X-Received: by 2002:ac8:5fc3:0:b0:55d:2caf:ae85 with SMTP id d75a77b69052e-55e990e1409mr77959551cf.18.1797045871213;
-        Fri, 11 Dec 2026 19:24:31 -0800 (PST)
+        bh=RxrN8AU5yjcJpVLha3mv8N6rIjJBmYpfVbdLSCj0sYM=;
+        b=F6SvTxNiA8joQ43glQjfIv80p+KcvsTFIYVIqJglgoxsKPEstIjnMIPl+Se0zKqdot
+         raPJB+d3WjJZcThNpLCM4ZvhDINtD98Tb0udZnoXXe0TU8HXr2ZlHriswIx08LEinVAV
+         bW1OPOtGCz7GmDNPL2YR3sCb6gaw2hGHg0UmXdfjmH1bjB14VWPPemh28gyN76C0rbT8
+         SHg5s0PkeVvmJFXvohkdcf9vKSS+b0DnjyWlJq7xJbl2YwqzfeGgyloj8bne49jZg2Zg
+         Tf2F2CXXm++bdaFeyyGf/1WT3Ec6/P7njfdVm3C40HYqFGW2Z848/T8rFZeOhrUbaJvX
+         oeZw==
+X-Forwarded-Encrypted: i=1; AL+hErGBo1A+SYGdvSxbs3262ePoGNPBBZG7yo+2DUYPF+ZjNZsepIENHIAtThQs2yf3CdjxOvkdMZu7iBY09E0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFWgIzMLrmaVYEmvcKCjXOJ8Hl62IaaZabjrUaXIy/63p146F4/
+	j4sRYcdUT0ngcd7n7gBLHh4+fQNzwTBAfLLbBsBWrJDCh5JSyIELK1JY7oJh+BLe6Yg=
+X-Gm-Gg: AZFdTZccW5pKjA3pddGrvVB0sSedxlsZq5Dm+qE7VzpKtriQJhT98cOcAK2WqQA7SAR
+	HBbGZbXf5L8Xl/X5SOGS8wBZlKenLAXidUlLsM1rxgmQlV6Lr6F5W0dVbN17t4z3vluA962EAx6
+	VE495KNIRt+JDcSwZUuLp07D0ZCii26OwQphGyhyxJT/wgMnwsfUvJhy3KkiH5hrLivY3vPcVbl
+	h9UM2z05miPhjHXnDIs7hjwpShNNstwAg0aRxghTsVG50HfQho8RT79QJZlt8Ev4OwOJ8Rhiih8
+	z/LbcrzMmFuxElYVT71zCEPzUlmSbm7Oua1LVkxo56y53WZrPCpTNwxiytgurnTNiQIvxSsHmCS
+	nRZYyoRc/YaoBNAC3Tiv59e67MIBeXXEctgYyXzF/ej5jo/389tz/HZCnWKDTHu3CoY/xZPmE6x
+	gZNL39Ehvns+9CreJvAVuLbTHSqPJT8/zfTBAVd7NDkiKSKlQChSNQUy3ofpkiegJPwquiFiDnA
+	qZpFFPTSzb6kZPZ3r1DCdzx7g5bxIT35xx1Da5LoqjUrz3wN3GgrdJaaVPULAHl8Hrx+ep4jbUS
+	vlmgqBvDKjsN7LFbOOx1j7V19tkLCtyCdY6WEwTeaJRDsNU23BKvH09dk6xMS2k+RFx6lQhQnsY
+	lbQ==
+X-Received: by 2002:a05:6214:2301:b0:923:ef3e:b08e with SMTP id 6a1803df08f44-923ef3eb095mr44363356d6.44.1797045873022;
+        Fri, 11 Dec 2026 19:24:33 -0800 (PST)
 Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:dd5e:58b9:ee7a:d349])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e9a761db9sm30146141cf.11.2026.12.11.19.24.30
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3eaa31csm35878186d6.19.2026.12.11.19.24.32
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 19:24:30 -0800 (PST)
+        Fri, 11 Dec 2026 19:24:32 -0800 (PST)
 From: Andrew Stellman <bugs@stellman-greene.com>
 To: Hannes Reinecke <hare@suse.de>,
 	Christoph Hellwig <hch@lst.de>,
@@ -86,9 +86,9 @@ To: Hannes Reinecke <hare@suse.de>,
 Cc: Keith Busch <kbusch@kernel.org>,
 	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] nvmet-auth: reject a reply whose C2 equals C1
-Date: Fri, 11 Dec 2026 22:24:30 -0500
-Message-ID: <20261212032430.8917-1-bugs@stellman-greene.com>
+Subject: [PATCH] nvmet: require authentication before property get
+Date: Fri, 11 Dec 2026 22:24:32 -0500
+Message-ID: <20261212032432.8938-1-bugs@stellman-greene.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -103,10 +103,11 @@ Content-Transfer-Encoding: 8bit
 
 From: Andrew Stellman <astellman@stellman-greene.com>
 
-The DH-HMAC-CHAP spec requires the controller to fail authentication if
-the host sends back the same challenge it received from the controller.
-nvmet_auth_reply() doesn't check for this. Compare C2 with C1 and return
-NVME_AUTH_DHCHAP_FAILURE_FAILED if they match.
+nvmet_execute_prop_set() checks whether the admin queue has
+authenticated, but nvmet_execute_prop_get() doesn't. In testing, a host
+was able to read CAP on a controller that required authentication
+without authenticating first. Add the same authentication check to
+nvmet_execute_prop_get().
 
 The issue was found by Claude Opus 5.5 and Claude Sonnet 5.5 running
 Quality Playbook, an LLM-driven code review tool:
@@ -116,29 +117,30 @@ The fix was drafted with OpenAI GPT-6 (Codex); I wrote this changelog.
 Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
 Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 ---
-Tested on mainline 03b7d7c0643b in arm64 QEMU with KASAN: a test-only
-host change sent C2 equal to C1, accepted before and rejected after.
+Tested on mainline 03b7d7c0643b in arm64 QEMU with KASAN: an
+unauthenticated CAP Get returned success before the fix and
+Authentication Required after.
 
 A reproducer is available on request.
 
- drivers/nvme/target/fabrics-cmd-auth.c | 4 ++++
+ drivers/nvme/target/fabrics-cmd.c | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/drivers/nvme/target/fabrics-cmd-auth.c b/drivers/nvme/target/fabrics-cmd-auth.c
-index 34c2e14d0bd9..7f9f42592788 100644
---- a/drivers/nvme/target/fabrics-cmd-auth.c
-+++ b/drivers/nvme/target/fabrics-cmd-auth.c
-@@ -216,6 +216,10 @@ static u8 nvmet_auth_reply(struct nvmet_req *req, void *d, u32 tl)
- 			 __func__, ctrl->cntlid, req->sq->qid);
- 		return NVME_AUTH_DHCHAP_FAILURE_FAILED;
- 	}
-+	if (data->cvalid && req->sq->dhchap_c1 &&
-+	    !crypto_memneq(data->rval + data->hl, req->sq->dhchap_c1,
-+			   data->hl))
-+		return NVME_AUTH_DHCHAP_FAILURE_FAILED;
- 	req->sq->dhchap_s2 = le32_to_cpu(data->seqnum);
- 	if (data->cvalid) {
- 		req->sq->dhchap_c2 = kmemdup(data->rval + data->hl, data->hl,
+diff --git a/drivers/nvme/target/fabrics-cmd.c b/drivers/nvme/target/fabrics-cmd.c
+index 35d8c2abfcaf..8f381dc0fe59 100644
+--- a/drivers/nvme/target/fabrics-cmd.c
++++ b/drivers/nvme/target/fabrics-cmd.c
+@@ -47,6 +47,10 @@ static void nvmet_execute_prop_get(struct nvmet_req *req)
+ 
+ 	if (!nvmet_check_transfer_len(req, 0))
+ 		return;
++	if (!nvmet_check_auth_status(req)) {
++		nvmet_req_complete(req, NVME_SC_AUTH_REQUIRED | NVME_STATUS_DNR);
++		return;
++	}
+ 
+ 	if (req->cmd->prop_get.attrib & 1) {
+ 		switch (le32_to_cpu(req->cmd->prop_get.offset)) {
 -- 
 2.53.0
 
