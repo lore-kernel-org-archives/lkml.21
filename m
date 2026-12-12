@@ -1,76 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797096048;
-	b=4qM+Txt2BHXMj5EwCggdjVzGaaRTYRGZKZtcSGLEzVZNAaF3B4Zzmpk+mBsdM1rOQqCV
-	 BTVUawKT5JG9keKuhOTrqwPwaG3XK2AbBKCDiA0CPGVyf4APPr7SjSQs4zyQcxCElTxDh
-	 ZQRwdwmz0bMaIUmO+UmdTYNsezQaAM3TR8CpowEKKBKXHvW40HHJhm0zne2QVwLeGPKwI
-	 LQQbqsrCcvQn+PsJe1bN4xvM1nHln0aeZvOpgY4a/7jbseV2GOFmLtM/39LBLUmYgU+9c
-	 31uVjbQZ0Y1ZesZowe6TW67c/qoYQvQjU58krPpiPuYVNpCgQSA63LRPZZ+rUSX/0Mg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797096048;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=fGdLbHKbVg9XIcH4vjozk0YP0gdAtha5YQltpf9ap84=;
-	b=WBVl5FdcN+tiDOfe8VkLloaY1rTUfPz4ckbF5eFcf0G4QdsB4XKD4E/+cMZpY2ENMNWj
-	 DHfVBspBP6GuEQmjemijfVxl5N8BiaiZPfm2iMueBWk3rgjQfuS/udQsZVZWLH0MiM8+p
-	 4gcUAN3tIBVR/WjB/y2X5Q69R0UIJC4x6QJDe3FzjflHNaLoYeR7Q/YrXgi+KHBSJQf0N
-	 kMohasRZXYtne8+ktzHRsHyRGTfy4B6J/Tq/FQpee+j9lBmM/sbuR2GF4P0pNLnRMBI//
-	 cIBXPQHzKh4sNHTYUIgB5w6ueIpuCDCEYcddx03Ji/UZZu2ZGLLHdVmccl2zGB0eicQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=R3jPxtGR;
-	arc=none smtp.remote-ip=35.89.44.37
-Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797096064;
+	b=jhqSyrdUl2gztFvbEteqiXOsOxmBFl4ysRf4jS+wVVB6Zz/6R08cFbur1iyb4fLdHYpq
+	 n1km2P5m9yb0ITbHDvxy2De2+zZxEF+dVBb/CscOEh5m+ZuSmm97ZfJ5ra+JCHTHpE9QZ
+	 +MdHrmI4+IyXOe3LLWLLVQ9EGEart+gfIaWTs6dEbqdfuWfAP9/UUXRlf8d0BG1ULQMgT
+	 xczKSbwv758Z+bApTwUAtNfDFT7Mp3R6l1NdeuT8s4cbiWZ1DIc4BoUWmlEm/tI5ZbDG0
+	 1Oc+KHTGyWZLGMf57b4XQZVDxX31Guf3pcQIw9H8gpMY8060neA9jrk6zDPw6oHX/xA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797096064;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=G/OsHcNrQ5gpPUfZ7qP07NvZs0VhTaUyasXwHT028Wo=;
+	b=x0/kjW9aV77cGXetSiiobBjFae3Lb82Y3VxryiFmhqrYPDRRU1zh3Dp3Qm+xPE298PBe
+	 Gy8KSiBTB43bjClFJetOTlx8f9s9FMLMqcS+hrIGpGk5FFP6wdilgRRe10lMlrGtxQFCi
+	 xfvDMavcvC7nkzq327kY7Y0/ZXNQ81ZWOVLa19klPlQksOYU/faOi2UMlp8/DjWTYujQz
+	 2l0Xs6YhUfyGfNhymyqejX5paivozRVU7wyZplzP10gHECIjnRMqmgxtBR4ynHYluCln6
+	 MKuQhmXLlPRXahMYBn7/XN6AfUcQDhDOfOq/ddNOfMJYYbjBrK/6aCmerbhAkw286zA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iAiwJ0o4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 473E4606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 17:20:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 473E4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76DEF606A31A;
+	Sat, 12 Dec 2026 17:21:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=R3jPxtGR
-Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
-	by cmsmtp with ESMTPS
-	id c9asxaG0tVK9UcQm7xbgxv; Sat, 12 Dec 2026 17:20:48 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id cQm7xiNaNDPUgcQm7x8BnQ; Sat, 12 Dec 2026 17:20:47 +0000
-X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b1d826f
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=pGLkceISAAAA:8
- a=3MH-SCagSvRF0SbpOfMA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=fGdLbHKbVg9XIcH4vjozk0YP0gdAtha5YQltpf9ap84=; b=R3jPxtGRkjxOpr51jt1TqbNKA8
-	fJbxI03fOWXvdSOL/RRncF4pjkPt+SbgygTNCY5Ea1K9xDUTAAHgC4LhSNHS2J2o1HxVe0kpxaxdb
-	FNTILacz68s0Fa8RA5twaPCo/lwy2EwxIkC7AcfwYMNf/hcN1ZZxeJK2glPz9eZ7G1U0Co2alMbxq
-	EoELT/87NyUpZ5+rEaUM5yLY42a/te2rgp/XXhrMrsE0om+ZH/lANEPTLTufmIwfCgxbZu09N1Imk
-	LUAxKFWoGlrBcBBm2kCIYsnnNwy6+1QUVLBXQst+PlB2xZ7Hi+IssGeYyQar3b/OJ98Hp+XQbdYX/
-	Gm59TiPg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:50874 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xcQm6-00000001FR9-3ViI;
-	Sat, 12 Dec 2026 22:50:46 +0530
-Date: Sat, 12 Dec 2026 09:20:46 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Cc: linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] hwmon: (lm93) fix out-of-bounds read of lm93_interval_map
-Message-ID: <f25e1fe1-4d99-4788-86c3-90c8e49a1578@roeck-us.net>
-References: <20261211202757.72180-1-ayushkumar2.0ds@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iAiwJ0o4
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797096064;
+	b=z9xwCmOwythCOoXLtI3MD7gGw3rOD4ZD3zz7XiTwzKb3KLkHrYcfVJ0GcDnNCj7CBHLU
+	 DIg9XlQm53sqRafSNcy88JDxdbcKNm5lQL366PbkYy5TDoHg24RZmy2Hl4wQ9KbHsrjgj
+	 Fgpy2XG4dkerlebfXjFyz2PyLn1gEmQQfgmqoG8M1hH1m4ZJwN0TQKuhbuBTXU+ZauMvN
+	 Voa44LejUYyzndI8AYrnEU5AZcqGfHFI0Sv4wXu/C9rjwVvsrUddH7N5s/93xqILRCxRC
+	 haa0gxbaBY39ifflQmsKpQZY1w4MV7ll/5zkSX2274+BoVaVqODmSg730rErVlX1Jig==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797096064;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=G/OsHcNrQ5gpPUfZ7qP07NvZs0VhTaUyasXwHT028Wo=;
+	b=NgTVi4sQbGRuYFnlitDEcwHkYGU5rnu6599H9A+nuaYWBOII0aIdceVAyVqWA3o2Zn3A
+	 tdOtKTjW2d5mVYbOH7X+xsgrKHgv4FHNyWNNc5FwrcNHdlJwLbgmsL5RZ2pLhkYVazxfa
+	 ANBbfkGLj6rbHSEPcYcpI2pj99b/398bJOL0Gp6s38H/TDUZ3nHrirtbUb++AO+yWgNTu
+	 RR3ZRS/ak1I3ZoTbY/wDi7XtMF6CeJv+qO8Lu5m2K8Vl62bXc6pKYh0fl95JdTaDJBM5m
+	 1hxrdVRflhdMBH1xJvSteVsk6ZrG3UfQnG4zcb3RfKPZnpF++facXED4tHJHrAJN1bw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6F7691F00936;
+	Sat, 12 Dec 2026 17:21:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797096064;
+	bh=G/OsHcNrQ5gpPUfZ7qP07NvZs0VhTaUyasXwHT028Wo=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=iAiwJ0o4sXraDFLJDo68FoAn4K9QzgFyw6yJkevsvOvp/5zSYmgDUBndnFXiSCJqQ
+	 aQoq0h1IdSC+8W2jpUzmGl1VMCGVghMf4VFRDllj4tl+y6fDYtKpXYGsJbqX/Q0jF/
+	 YpvAOx5eZ0IcyeBf8532kSUVXoyCqUfROU2uJjTKFc4tSEgJo5AoS9DSTY48ytnlio
+	 iMzZ0g7QMTEKuhnRuQL1MBINKdX6xyIfQpjtbU4uSHwAMm9AiWU5B1kgcQikRIPy87
+	 T89YIl6yGz33oL75yj+Ag0hSN+F5OfTBLvX0IZgvAwfaMvkm6NziVLV4/xqafAV6ZT
+	 RTcNAueEHAjVA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BE19D52FBB;
+	Sat, 12 Dec 2026 17:21:02 +0000 (UTC)
+From: Shashwath via B4 Relay <devnull+shashwath.manjunath.gmail.com@kernel.org>
+Subject: [PATCH 0/6] EDITME: cover title for b4/n94ap-dts
+Date: Sat, 12 Dec 2026 09:20:27 -0800
+Message-Id: <20261212-b4-n94ap-dts-v1-0-0d0516171be4@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,57 +83,191 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211202757.72180-1-ayushkumar2.0ds@gmail.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xcQm6-00000001FR9-3ViI
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:50874
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 30
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfOn9LRFxdpgjGXVYGwuP7KqYBle1AG2qFrU0L/imY9hkbLu6zwCneEsIZSczhHzOUMucoOuev82vmkcswqxAV7+7QfuG3sXql0wjEvoVKsQAloxFwbZy
- MVbhhcC63qEOPHRbbXrIVA/ihiFBa+oHC4Ud0Flhdna/y8+0FTAYisQsf8fPec+AkYLi+LB7a60XfsMHacX3VUnSdUpP1uPmaaxHLVwD3qJZzLEw7oaWKYH4
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQqDMBBA0avIrB1wQgi0VykuYjJpp4tUMipC8
+ O5Gu3yL/ysoF2GFZ1eh8CYqv9xAfQfh4/ObUWIzmME4MkQ4WcwP62eMi6JNQ3DkYrLGQ0vmwkn
+ 2e/ca/9Z1+nJYrgccxwmHIXYbcAAAAA==
+X-Change-ID: 20261211-b4-n94ap-dts-4f0c616df42a
+To: robh@kernel.org, conor+dt@kernel.org, krzk+dt@kernel.org
+Cc: Shashwath <shashwath.manjunath@gmail.com>, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797096036; l=10010;
+ i=shashwath.manjunath@gmail.com; s=20261212; h=from:subject:message-id;
+ bh=kkDEd/u3wWjrI06QIcJi1lNxPVerdv8Rhsn4KGSkFZc=;
+ b=2KfAjZvXIuxNvZGqImG+bC3P6+niEsYbFw+M9W3gT7O1M0Q42ec0jPAe72EKa847WlpYSMf3T
+ icb+QmS82pVD9hGZT2H+kgyutJ/Nw8sckZKEWWSwvMs8cohJMvW/SBq
+X-Developer-Key: i=shashwath.manjunath@gmail.com; a=ed25519;
+ pk=OqQm/YEIYLuONoRtwHHf3VSE6Jg4wn21ww0OWzg6Wgg=
+X-Endpoint-Received: by B4 Relay for shashwath.manjunath@gmail.com/20261212
+ with auth_id=1852
+X-Original-From: Shashwath <shashwath.manjunath@gmail.com>
+Reply-To: shashwath.manjunath@gmail.com
 
-On Sat, Dec 12, 2026 at 01:57:57AM +0530, Ayush Kumar wrote:
-> LM93_INTERVAL_FROM_REG() indexes lm93_interval_map[], which has 10
-> entries, with a 4-bit field of the PROCHOT interval register. A value
-> of 10 to 15 reads past the table, and prochot1_interval and
-> prochot2_interval report whatever follows it in kernel memory:
-> 
->   UBSAN: array-index-out-of-bounds in drivers/hwmon/lm93.c:706:26
->   index 11 is out of range for type 'int [10]'
-> 
-> With the register at 0xfb the two files read 1685091679 and 7105653.
-> 
-> Report the longest interval for the values the table does not cover.
-> 
-> Found by running the driver against random register contents with
-> UBSAN enabled, and checked with the register set to 0xfb: 37200 for
-> both, and no UBSAN report.
-> 
-> Tested on Linux 6.8 with a simulated chip only, not on hardware.
-> 
-> The patch was written with the help of an AI coding assistant (Claude),
-> which also found the bug with a test harness that runs the driver's
-> own source against simulated chips.
-> 
-> Fixes: e46957edfb85 ("hwmon: Add LM93 support")
-> Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Signed-off-by: Shashwath <shashwath.manjunath@gmail.com>
+---
+Shashwath (6):
+      ARM: dts: apple: Add Apple iPhone 4S (N94AP / S5L8940X) device tree
+      dt-bindings: interrupt-controller: Add Apple AIC1 binding and Makefile
+      dt-bindings: apple: Add S5L8940X (A5) and iPhone 4S device bindings
+      ARM: apple: Add S5L8940X (A5) SoC and driver support
+      dt-bindings: interrupt-controller: Fix apple,aic1 schema and compatible
+      ARM: dts: apple: Fix PMD alignment, chosen framebuffer, and aic1 example
 
-Applied.
+ .../devicetree/bindings/arm/apple,s5l8940x.yaml    |   23 +
+ .../clock/apple,s5l8940x-pmgr-clk-gate.yaml        |   20 +
+ .../bindings/display/apple,s5l8940x-clcd.yaml      |   20 +
+ .../bindings/gpu/apple,s5l8940x-sgx.yaml           |   20 +
+ .../bindings/i2c/apple,s5l8940x-i2c.yaml           |   20 +
+ .../input/touchscreen/apple,z2-multitouch.yaml     |   20 +
+ .../bindings/interrupt-controller/apple,aic1.yaml  |   57 +
+ .../devicetree/bindings/mfd/apple,pmu-d1881.yaml   |   22 +
+ .../bindings/mtd/apple,s5l8940x-fmi.yaml           |   20 +
+ .../bindings/phy/apple,s5l8940x-otgphy.yaml        |   20 +
+ .../bindings/pinctrl/apple,s5l8940x-gpio.yaml      |   20 +
+ .../power/supply/apple,s5l8940x-hdq-battery.yaml   |   20 +
+ .../devicetree/bindings/serial/apple,s5l-uart.yaml |   21 +
+ .../bindings/soc/apple/apple,s5l8940x-pmgr.yaml    |   20 +
+ .../bindings/spi/apple,s5l8940x-spi.yaml           |   20 +
+ .../bindings/timer/apple,s5l8940x-wdt-timer.yaml   |   20 +
+ .../bindings/usb/apple,s5l8940x-dwc2.yaml          |   20 +
+ .../bindings/usb/apple,s5l8940x-ehci.yaml          |   20 +
+ arch/arm/Kconfig                                   |    2 +
+ arch/arm/Makefile                                  |    1 +
+ arch/arm/boot/dts/Makefile                         |    1 +
+ arch/arm/boot/dts/apple/Makefile                   |    1 +
+ arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts      |  796 +++++++
+ arch/arm/include/asm/apple_boot.h                  |   50 +
+ arch/arm/kernel/entry-armv.S                       |   10 +
+ arch/arm/kernel/smp.c                              |    3 +-
+ arch/arm/mach-apple/Kconfig                        |   30 +
+ arch/arm/mach-apple/Makefile                       |    4 +
+ arch/arm/mach-apple/apple.c                        |  441 ++++
+ arch/arm/mach-apple/apple_pmu_clkevt.c             |  271 +++
+ arch/arm/mach-apple/apple_sof_clkevt.c             |  201 ++
+ arch/arm/mach-apple/apple_wdt_clkevt.c             |  243 ++
+ arch/arm/mach-apple/font8x8.h                      |  109 +
+ arch/arm/mach-apple/j1_earlyfb.c                   |  171 ++
+ arch/arm/mach-apple/p105_fb_dbg.c                  |  212 ++
+ arch/arm/mach-apple/p105_fb_dbg.h                  |   22 +
+ arch/arm/mach-apple/platsmp.c                      |  224 ++
+ arch/arm/mach-apple/pmccntr.c                      |  117 +
+ arch/arm/mm/alignment.c                            |    9 +-
+ drivers/bluetooth/btbcm.c                          |   15 +-
+ drivers/clk/Kconfig                                |    8 +
+ drivers/clk/Makefile                               |    1 +
+ drivers/clk/clk-s5l8940x-pmgr.c                    |  514 ++++
+ drivers/gpu/drm/Kconfig                            |    2 +
+ drivers/gpu/drm/Makefile                           |    1 +
+ drivers/gpu/drm/apple-sgx/Kconfig                  |   23 +
+ drivers/gpu/drm/apple-sgx/Makefile                 |    3 +
+ drivers/gpu/drm/apple-sgx/apple_sgx.h              |  249 ++
+ drivers/gpu/drm/apple-sgx/apple_sgx_drm.c          | 1378 +++++++++++
+ drivers/gpu/drm/apple-sgx/apple_sgx_hw.c           | 2497 ++++++++++++++++++++
+ drivers/gpu/drm/apple-sgx/apple_sgx_kms.c          |  756 ++++++
+ drivers/i2c/busses/Kconfig                         |    4 +
+ drivers/i2c/busses/Makefile                        |    1 +
+ drivers/i2c/busses/i2c-s3c2410.c                   |   23 +-
+ drivers/i2c/busses/i2c-s5l8940x.c                  |  557 +++++
+ drivers/iio/accel/Kconfig                          |    2 +-
+ drivers/iio/accel/st_accel.h                       |    1 +
+ drivers/iio/accel/st_accel_core.c                  |   91 +
+ drivers/iio/accel/st_accel_i2c.c                   |    5 +
+ drivers/iio/accel/st_accel_spi.c                   |    5 +
+ drivers/input/touchscreen/Kconfig                  |    5 +
+ drivers/input/touchscreen/Makefile                 |    1 +
+ drivers/input/touchscreen/apple-z2.c               |  808 +++++++
+ drivers/irqchip/Kconfig                            |   13 +
+ drivers/irqchip/Makefile                           |    1 +
+ drivers/irqchip/irq-apple-aic1.c                   | 1078 +++++++++
+ drivers/media/platform/Kconfig                     |    1 +
+ drivers/media/platform/Makefile                    |    1 +
+ drivers/media/platform/apple/Kconfig               |   18 +
+ drivers/media/platform/apple/Makefile              |    2 +
+ drivers/media/platform/apple/apple-h4isp.c         | 2315 ++++++++++++++++++
+ drivers/mfd/Kconfig                                |   15 +
+ drivers/mfd/Makefile                               |    1 +
+ drivers/mfd/apple-pmu-i2c.c                        |  388 +++
+ drivers/mmc/host/Kconfig                           |   11 +
+ drivers/mmc/host/Makefile                          |    1 +
+ drivers/mmc/host/sdhci-apple-s5l.c                 |  522 ++++
+ drivers/mtd/devices/Kconfig                        |   18 +
+ drivers/mtd/devices/Makefile                       |    1 +
+ drivers/mtd/devices/mtd-apple-h2fmi.c              |  656 +++++
+ drivers/mtd/nand/Kconfig                           |    1 +
+ drivers/mtd/nand/Makefile                          |    1 +
+ drivers/mtd/nand/apple/Kbuild                      |   25 +
+ drivers/mtd/nand/apple/Kconfig                     |   34 +
+ drivers/mtd/nand/apple/apple_ftl_main.c            |  553 +++++
+ drivers/mtd/nand/apple/apple_ppn.c                 | 1417 +++++++++++
+ drivers/mtd/nand/apple/apple_ppn.h                 |   45 +
+ drivers/mtd/nand/apple/sftl.h                      |  515 ++++
+ drivers/mtd/nand/apple/sftl_format.c               |  222 ++
+ drivers/mtd/nand/apple/sftl_lwvm.c                 |  152 ++
+ drivers/mtd/nand/apple/sftl_map.c                  |   63 +
+ drivers/mtd/nand/apple/sftl_mount.c                | 1231 ++++++++++
+ drivers/mtd/nand/apple/sftl_port.h                 |   34 +
+ drivers/mtd/nand/apple/sftl_write.c                | 1206 ++++++++++
+ .../broadcom/brcm80211/brcmfmac/cfg80211.c         |   58 +-
+ .../wireless/broadcom/brcm80211/brcmfmac/common.c  |   24 +-
+ .../wireless/broadcom/brcm80211/brcmfmac/fweh.c    |   20 +-
+ .../wireless/broadcom/brcm80211/brcmfmac/fwil.c    |   40 +
+ .../net/wireless/broadcom/brcm80211/brcmfmac/usb.c |  198 +-
+ drivers/phy/Kconfig                                |    8 +
+ drivers/phy/Makefile                               |    1 +
+ drivers/phy/phy-apple-s5l-usb.c                    |  674 ++++++
+ drivers/pinctrl/Kconfig                            |    7 +
+ drivers/pinctrl/Makefile                           |    1 +
+ .../pinctrl/pinctrl-new/pinctrl-s5l8940x-gpio.c    |  541 +++++
+ drivers/pinctrl/pinctrl-s5l8940x-gpio.c            |  629 +++++
+ drivers/power/supply/Kconfig                       |   16 +
+ drivers/power/supply/Makefile                      |    2 +
+ drivers/power/supply/apple-hdq-battery.c           |  287 +++
+ drivers/power/supply/apple-pmu-charger.c           |  416 ++++
+ drivers/regulator/Kconfig                          |    4 +
+ drivers/regulator/Makefile                         |    1 +
+ drivers/regulator/apple-pmu-pwrsw.c                |  168 ++
+ drivers/spi/Kconfig                                |   12 +
+ drivers/spi/Makefile                               |    1 +
+ drivers/spi/spi-s5l8940x.c                         |  476 ++++
+ drivers/tty/serial/Kconfig                         |    2 +-
+ drivers/tty/serial/samsung_tty.c                   |   44 +-
+ drivers/usb/dwc2/core.c                            |   15 +-
+ drivers/usb/dwc2/core_intr.c                       |   14 +
+ drivers/usb/dwc2/gadget.c                          |   75 +
+ drivers/usb/dwc2/params.c                          |   18 +
+ drivers/usb/host/ehci-hub.c                        |   11 +-
+ drivers/usb/host/ehci-platform.c                   |    2 +
+ drivers/usb/host/ehci.h                            |    3 +
+ drivers/video/backlight/Kconfig                    |    7 +
+ drivers/video/backlight/Makefile                   |    1 +
+ drivers/video/backlight/apple-pmu-wled.c           |  117 +
+ fs/hfsplus/Kconfig                                 |    1 +
+ fs/hfsplus/Makefile                                |    3 +-
+ fs/hfsplus/decmpfs.c                               |  366 +++
+ fs/hfsplus/hfsplus_fs.h                            |    7 +
+ fs/hfsplus/super.c                                 |    8 +-
+ include/linux/apple-pmu-i2c.h                      |   19 +
+ include/uapi/drm/apple_sgx_drm.h                   |  263 +++
+ init/main.c                                        |   93 +-
+ kernel/fork.c                                      |   24 +
+ net/bluetooth/hci_event.c                          |   10 +-
+ sound/soc/apple/Kconfig                            |   14 +
+ sound/soc/apple/Makefile                           |    3 +
+ sound/soc/apple/s5l-audio.c                        | 1046 ++++++++
+ sound/soc/codecs/Kconfig                           |   17 +
+ sound/soc/codecs/Makefile                          |    4 +
+ sound/soc/codecs/cs35l19.c                         |  408 ++++
+ sound/soc/codecs/cs42l63-seq.h                     |  394 +++
+ sound/soc/codecs/cs42l63.c                         | 1220 ++++++++++
+ 146 files changed, 28561 insertions(+), 44 deletions(-)
+---
+base-commit: adc218676eef25575469234709c2d87185ca223a
+change-id: 20261211-b4-n94ap-dts-4f0c616df42a
 
-Thanks,
-Guenter
+Best regards,
+--  
+Shashwath <shashwath.manjunath@gmail.com>
+
+
