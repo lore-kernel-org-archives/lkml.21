@@ -1,50 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.32.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797062494;
-	b=DQQJGUf5MZDckEGZmo7MHPqjIwJCImyBBIzT/qL+LP163wVHVCta4YN/iz7Lnai/5LQo
-	 GwjGk/Weo3tYPOJuACE/+qsO8hcDdHEyl4tYrWh9ikmoeD3JmctXti+QD2k2LBb51DJ4z
-	 AGVC6RPxa30t2EeRHyt/yE2U6CBbOIQhsjL8BCEjYgC32ZYSOfKbRtwszY4vpgR3G0OBp
-	 JBS8Nqn9u/fMN+CJ9hT5n9mUqBo8B9ZVfmWMnuWejV6J25IItSZBxVbaMZyaqdF8acwSA
-	 CyOHV5bd5S8rFCT49unDtuThs1bGnyJGBoK/DHuN/jNyDzRkgUZ0QIZ3/O+hmYBh+Wg==
+	t=1797062514;
+	b=pzKbjJhCY3mU9tk6kbd4DWTVwkUPN7sQiQXjAhySiH9KdoOAMhdRFmyHAlrYFKrAA4E5
+	 JgLMrk7u6XgUWg2vcrq1e8QF414gwPu24TnlIoA7HUVJFhmqXh/ex+9kSyIq0MIcfGq6j
+	 ZL78ytds0spChoryoztIDEWT/4aLg+Qa0+RktUWQcFtfy6KWrIPRBSR9bo53OMfFxPoxa
+	 ejm+TKJMLQLdDxmvAnTFB6dZN2XRsh2oBHw5ekLe+Jw4W7zclKqWn935ZeMhpwm/cF+vP
+	 o01rYPp0uASjkclYF/PD0dphCYXIzds8p5bKzzeguKCUjhPhu7fu9+HiykV44LXdxZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797062494;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=hEbebD7J4V5K+9TJzUEQVdgVmNMBS+NpvAOwnZKpZ1I=;
-	b=YHyk9ZNI0Tq+WkHeB7W675MXA3FvIdbLc10BhyZ0ChukOi+WdnfLJJEw7VfAwG4stBtQ
-	 TN672s5phGUdl9bzbh6JWbJHQzXcFY4wPrGcBfdkJogiMDtxYkK0uJrB+iBq/Bm2ep+jt
-	 IAsqYjCbjZJMhafTLlqz9v1KURiJdDm75kVxA5auX+6czEEWY9vzyVOT7MgrYgcw/0zQl
-	 N5CRGGopyAHCKd/Q2dshg27ALrpDbTo6ihb5gA22xkeVzgeLoAqecSn+mvp2fTDgyPTE2
-	 ftVem/EWMGIiV/PJhpxlKacxlr315TtlGjenkZhBZr6xtwFMcqqoCvy2Nq3XKOKNQYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797062514;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=SJdXbPUmDLHET95Bf3/6mS9Y5H+s1Xf4IwhofFZGFzU=;
+	b=fLWjx6vaqIEctqyCrpVxUVVOKTSzsKLv59W7z36ZPZNyxqqZIK472OTn5wteBctNY/qD
+	 pfc426Wn3/96KOodlwX8ueGAGFThsMTZEoRDv1P1Wd6gnk128cF9zeWo+e8mlViKx6933
+	 AiZI7miF2ppijeyjx178ygybEZhqYh7nF/mqAydn1RqMRBRPITCxnKnFRVMa6x9DK8M4r
+	 irT9/A07ckVKjyurTihmO1v752d8bWB6klUU/7iJ5SYEbXNem0Fbuck5y6wM6JDbyb+IV
+	 AUF+Iuh0oH51nUoPJlok/zDrhQntneDYaUeWO0b0r7OOrUwFec/AmM4wa43HTjqq60Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mqktPf4s;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dmarc=pass header.from=yeah.net;
+	spf=pass smtp.mailfrom=yeah.net;
+	dkim=pass header.d=yeah.net header.i=@yeah.net header.a=rsa-sha256 header.s=s110527 header.b=nmb+cN5t;
+	arc=none smtp.remote-ip=220.197.32.17
+Received: from mail-m16.yeah.net (mail-m16.yeah.net [220.197.32.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CE1F606A330;
-	Sat, 12 Dec 2026 08:01:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CE1F606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84FC6606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 08:01:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84FC6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yeah.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yeah.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mqktPf4s
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=hEbebD7J4V5K+9TJzUEQVdgVmNMBS+NpvAOwnZKpZ1I=;
-	b=mqktPf4sH9PT0kcteBc+aTWNM03mxBxiGdE/rBfclkAIB+G5bVBvdmJ+bsVTcW
-	80IFkQEx/Aijr6/wkeQw8FTEyWy2bjk2fbzh4fLVwUzEJAWcTiKcZvJIUMCmOJXF
-	z2BsgXG30cfFtI3WxWxgaj5V1JINr2dMe1dvq9BX2ys6c=
-Received: from [IPV6:2409:8900:1a93:1297:e020:1c88:87f9:8bec] (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgDnU5c3_xxr9auYLQ--.2095S2;
-	Sat, 12 Dec 2026 16:00:56 +0800 (CST)
-Message-ID: <fe5dbec7-e870-4da8-93a2-7078ee17cc00@163.com>
-Date: Sat, 12 Dec 2026 16:00:55 +0800
+	dkim=pass (1024-bit key) header.d=yeah.net header.i=@yeah.net header.a=rsa-sha256 header.s=s110527 header.b=nmb+cN5t
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yeah.net;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=SJ
+	dXbPUmDLHET95Bf3/6mS9Y5H+s1Xf4IwhofFZGFzU=; b=nmb+cN5tkAZI59tTJs
+	j90cHUo53yghA/MXvsIFNjbq1KH+boRtg6fFD0GQtNl6zE6EfHsWC5yPMj2fz1Rw
+	TZlZCBVkZHQAuGSK1iTBWjbF6vdKqSxFr+RI79i9hjSQDJ3DdrJ7tRpTw8YhFOom
+	IEphW2N1yTG6vNZy6wzEE3OBY=
+Received: from deepin (unknown [])
+	by gzsmtp2 (Coremail) with UTF8SMTPA id Ms8vCgBXl9Mh_xxrsZFoBg--.44367S2;
+	Sat, 12 Dec 2026 16:00:34 +0800 (CST)
+From: Ziran Zhang <zhangcoder@yeah.net>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Nilay Shroff <nilay@linux.ibm.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	"Paul E . McKenney" <paulmck@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Jordan R Abrahams-Whitehead <ajordanr@google.com>,
+	Marco Elver <elver@google.com>,
+	Edward Cree <ecree.xilinx@gmail.com>,
+	Simona Vetter <simona.vetter@ffwll.ch>,
+	linux-kernel@vger.kernel.org,
+	Ziran Zhang <zhangcoder@yeah.net>
+Subject: [PATCH] list: Document hlist_move_list() behavior for non-empty new
+Date: Sat, 12 Dec 2026 16:00:30 +0800
+Message-ID: <20261212080030.13009-1-zhangcoder@yeah.net>
+X-Mailer: git-send-email 2.51.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,289 +68,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 16/18] ntfs: write through the page cache when direct
- I/O hits a hole
-To: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>,
- Hyunchul Lee <hyc.lee@gmail.com>
-Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>,
- "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev,
- linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org,
- linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>,
- stable@vger.kernel.org
-References: <20261211-b4-ntfs-delalloc-fixes-v9-0-989a44664d2d@proton.me>
- <20261211-b4-ntfs-delalloc-fixes-v9-16-989a44664d2d@proton.me>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261211-b4-ntfs-delalloc-fixes-v9-16-989a44664d2d@proton.me>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgDnU5c3_xxr9auYLQ--.2095S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWfGw1fZF1kAF15Zw4UWr1kGrg_yoWDAw4fpr
-	ZxKFZ8KwsxtrW2grs3ta15Wa4F9w1rt3y7X34xGr1fZ3s8Ar1xKF1Yga4F9FW0kr9rAF4U
-	JF4j93yUGr1qvrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Un_-PUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6Rnvumsc-zkEhwAA3X
+X-CM-TRANSID:Ms8vCgBXl9Mh_xxrsZFoBg--.44367S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7Xry7ZryfKFyUAF47Ww15Jwb_yoWkWFbE93
+	4fXr48Ca1UXrs2qw4IkF9avw1jgr17XF1UWrn7tw43AFykCa15t3WfG3sxAw17Wan5Cr98
+	A3Z5XrWF9r17XjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
+X-CM-SenderInfo: x2kd0wpfrgv2o61htxgoqh3/1tbiIQLpqmsc-yKHtwAA36
 
+hlist_move_list() overwrites new->first without checking whether new
+already contains entries. If new is not empty, its original entries
+are silently discarded.
 
+Document this in the kernel-doc comment to warn callers.
 
-在 2026/12/12 06:02, Ernest Borowski via B4 Relay 写道:
-> From: Ernest Borowski <ernest.borowski.git@proton.me>
-> 
-> A direct I/O write into a hole allocates the clusters
-> in ntfs_write_da_iomap_begin_non_resident(): ntfs_attr_map_cluster()
-> puts the new cluster numbers into the runlist, and the data reaches them
-> only when the bios complete. Buffered reads that do not take the inode
-> lock (page faults, splice()), and any read once an asynchronous write
-> has dropped it, map the new clusters in that window and read what they
-> held before, data of deleted files. The partial clusters at the start
-> and the end of the write are zeroed on disk only after the runlist shows
-> them, which opens the same window for the parts the write does
-> not cover; a reader can leave the old data in the page cache there.
-> initialized_size covers the write before it is issued, so appending
-> writes are affected as well.
-> 
-> Reproducer: fill the free space of a volume with a marker pattern and
-> delete it, create a sparse file, and fill its holes with O_DIRECT writes
-> while other processes read the clusters being written through new
-> mappings and splice() after dropping the page cache. The marker shows
-> up within the first two writes, with 4 KiB and with 64 KiB clusters.
-> 
-> NTFS has no unwritten extents to hide the clusters until the data
-> is there, so do what ext2 and gfs2 do: ->iomap_begin() returns -ENOTBLK
-> for a hole instead of allocating, and ntfs_dio_write_iter() writes
-> the rest of the request through the page cache with delayed allocation.
-> That fallback was not reached before, and it had two bugs: it wrote back
-> the wrong range, and when the buffered write failed it lost the bytes
-> direct I/O had written. Use direct_write_fallback() for this fallback,
-> and write back the parts of the edge clusters that the buffered write
-> zeroed in the page cache. The fallback clears IOCB_DIRECT
-> for the buffered write; set it again afterwards, so that the rollback
-> of a failed write still writes back what it zeroes for direct reads.
-> A NOWAIT write gets -EAGAIN at a hole, since -ENOTBLK makes iomap wait
-> for the bios it has already submitted. Overwrites of allocated clusters
-> stay direct. The only clusters direct I/O still allocates are those
-> of a delalloc run whose folios are gone (writeback failed to allocate
-> it); zero them on disk before the runlist shows them, like a write fault
-> does, instead of zeroing only the partial clusters at the edges after
-> they are mapped.
-> 
-> Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
-> ---
->   fs/ntfs/file.c  | 47 +++++++++++++++++++++-------------
->   fs/ntfs/iomap.c | 78 +++++++++++++++++++++++++++++++++++++++------------------
->   2 files changed, 83 insertions(+), 42 deletions(-)
-> 
-> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-> index 5a430d681b8..0c49741e9df 100644
-> --- a/fs/ntfs/file.c
-> +++ b/fs/ntfs/file.c
-> @@ -805,9 +805,11 @@ static ssize_t ntfs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
->   		goto out;
->   
->   	if (iov_iter_count(from)) {
-> -		loff_t offset, end;
-> +		struct address_space *mapping = iocb->ki_filp->f_mapping;
-> +		u32 cs = NTFS_I(file_inode(iocb->ki_filp))->vol->cluster_size;
-> +		loff_t pos = iocb->ki_pos;
->   		ssize_t written;
-> -		int ret2;
-> +		int err;
->   
->   		if (iocb->ki_flags & IOCB_NOWAIT) {
->   			if (!ret)
-> @@ -815,7 +817,6 @@ static ssize_t ntfs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
->   			goto out;
->   		}
->   
-> -		offset = iocb->ki_pos;
->   		iocb->ki_flags &= ~IOCB_DIRECT;
->   
->   		/*
-> @@ -825,22 +826,32 @@ static ssize_t ntfs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
->   		inode_dio_wait(file_inode(iocb->ki_filp));
->   
->   		written = ntfs_file_buffered_write(iocb, from);
-> -		if (written < 0) {
-> -			ret = written;
-> -			goto out;
-> -		}
-> -
-> -		ret += written;
-> -		end = iocb->ki_pos + written - 1;
-> -		ret2 = filemap_write_and_wait_range(iocb->ki_filp->f_mapping,
-> -				offset, end);
-> -		if (ret2) {
-> -			ret = ret2;
-> -			goto out;
-> +		/*
-> +		 * The write zeroed the parts of its edge clusters that it does
-> +		 * not cover in the page cache: write them back with the data,
-> +		 * and drop them, as direct_write_fallback() drops the rest, so
-> +		 * that later direct I/O does not find them.
-> +		 */
-> +		if (written > 0) {
-> +			loff_t start = round_down(pos, cs);
-> +			loff_t end = round_up(iocb->ki_pos, cs) - 1;
-> +
-> +			err = filemap_write_and_wait_range(mapping, start, end);
-> +			if (err) {
-> +				iocb->ki_pos -= written;
-> +				written = err;
-> +			} else {
-> +				invalidate_mapping_pages(mapping,
-> +							 start >> PAGE_SHIFT,
-> +							 end >> PAGE_SHIFT);
-> +			}
->   		}
-> -		invalidate_mapping_pages(iocb->ki_filp->f_mapping,
-> -					 offset >> PAGE_SHIFT,
-> -					 end >> PAGE_SHIFT);
-> +		ret = direct_write_fallback(iocb, from, ret, written);
-> +		/*
-> +		 * The caller's rollback writes back what it zeroes only for
-> +		 * direct I/O, which a direct read would otherwise miss.
-> +		 */
-> +		iocb->ki_flags |= IOCB_DIRECT;
->   	}
->   
->   out:
-> diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-> index c5f5dcfd805..858fbc52c90 100644
-> --- a/fs/ntfs/iomap.c
-> +++ b/fs/ntfs/iomap.c
-> @@ -737,6 +737,27 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
->   /* Zero the clusters ->iomap_begin() allocates before mapping them. */
->   #define	NTFS_IOMAP_FLAGS_ZERO_NEW	BIT(5)
->   
-> +/*
-> + * Return true if clusters [vcn, end) of @ni are all allocated, false if a
-> + * hole, a delalloc run or a part of the runlist that is not mapped lies in
-> + * the range.
-> + */
-> +static bool ntfs_range_is_allocated(struct ntfs_inode *ni, s64 vcn, s64 end)
-> +{
-> +	struct runlist_element *rl;
-> +
-> +	lockdep_assert_held(&ni->runlist.lock);
-> +	rl = __ntfs_attr_find_vcn_nolock(&ni->runlist, vcn);
-> +	if (IS_ERR(rl))
-> +		return false;
-> +	for (; vcn < end; rl++) {
-> +		if (!rl->length || rl->lcn < 0)
-> +			return false;
-> +		vcn = rl->vcn + rl->length;
-> +	}
-> +	return true;
-> +}
-> +
->   static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
->   		loff_t offset, loff_t length, unsigned int flags,
->   		struct iomap *iomap, int ntfs_iomap_flags)
-> @@ -746,7 +767,7 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
->   			ntfs_base_inode(ni) : ni;
->   	struct ntfs_volume *vol = ni->vol;
->   	loff_t vcn_ofs, rl_length;
-> -	s64 vcn, start_lcn, lcn_count;
-> +	s64 vcn, end_vcn, start_lcn, lcn_count;
->   	bool balloc = false, update_mp, zero_new;
->   	int err;
->   	s64 max_clu_count =
-> @@ -765,7 +786,31 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
->   	zero_new = (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE &&
->   		    (offset | length) & vol->cluster_size_mask) ||
->   		   ntfs_iomap_flags & NTFS_IOMAP_FLAGS_ZERO_NEW;
-> +	/*
-> +	 * Direct I/O does not fill holes: the new clusters would be in the
-> +	 * runlist, readable by buffered reads, page faults and splice(),
-> +	 * before the data reaches them.  ntfs_dio_write_iter() writes the
-> +	 * rest of the request through the page cache instead.  It can still
-> +	 * allocate a delalloc run whose folios are gone (writeback failed to
-> +	 * allocate it), so zero what it allocates before the runlist shows it.
-> +	 */
-> +	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_DIO)
-> +		zero_new = true;
->   	down_write(&ni->runlist.lock);
-> +	/*
-> +	 * iomap submits the bios of each mapping before it asks for the next,
-> +	 * so a NOWAIT write that met a hole after the first mapping would
-> +	 * return -EAGAIN with that part written, and one that met a delalloc
-> +	 * run would block to allocate it.  Check the whole range first.
-> +	 */
-> +	end_vcn = ntfs_bytes_to_cluster(vol, round_up(offset + length,
-> +						      vol->cluster_size));
-> +	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_DIO && flags & IOMAP_NOWAIT &&
-> +	    !ntfs_range_is_allocated(ni, vcn, end_vcn)) {
-> +		up_write(&ni->runlist.lock);
-> +		mutex_unlock(&mrec_ni->mrec_lock);
-> +		return -EAGAIN;
-> +	}
->   	/*
->   	 * ntfs_writeback_range() checked the uncopied range under an earlier
->   	 * hold of this lock.  A write may have started since and made clusters
-> @@ -780,11 +825,18 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
->   	}
->   	err = ntfs_attr_map_cluster(ni, vcn, &start_lcn, &lcn_count,
->   			max_clu_count, &balloc, update_mp,
-> -			ntfs_iomap_flags & NTFS_IOMAP_FLAGS_WRITEBACK, zero_new);
-> +			ntfs_iomap_flags & (NTFS_IOMAP_FLAGS_WRITEBACK |
-> +					    NTFS_IOMAP_FLAGS_DIO), zero_new);
->   	up_write(&ni->runlist.lock);
->   	mutex_unlock(&mrec_ni->mrec_lock);
->   	if (err)
->   		return err;
-> +	/*
-> +	 * -ENOTBLK makes iomap wait for the bios already submitted before
-> +	 * ntfs_dio_write_iter() falls back, which a NOWAIT write must not do.
-> +	 */
-> +	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_DIO && start_lcn == LCN_HOLE)
-> +		return flags & IOMAP_NOWAIT ? -EAGAIN : -ENOTBLK;
+Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
+Signed-off-by: Ziran Zhang <zhangcoder@yeah.net>
+---
+Resend with collected review tags.
+Link: https://lore.kernel.org/all/949dbee3-36c6-484c-92a4-2d1392609bb8@linux.ibm.com/
 
-Hi Ernest,
-    Thanks for the patch.
-    Earlier under the same runlist.lock hold, the IOMAP_NOWAIT path
-already calls ntfs_range_is_allocated(ni, vcn, end_vcn) and returns
--EAGAIN if any cluster in the range is not allocated (including
-LCN_HOLE), so we can't reach here with IOMAP_NOWAIT set.
-    Could we simplify this to just return -ENOTBLK and update the comment?
-    What do you think? Looking forward to your opinion.
+ include/linux/list.h | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Thanks,
-Baolin.
-
->   
->   	iomap->bdev = inode->i_sb->s_bdev;
->   	iomap->offset = offset;
-> @@ -804,28 +856,6 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
->   
->   	iomap->addr = ntfs_cluster_to_bytes(vol, start_lcn) + vcn_ofs;
->   
-> -	if (balloc == true) {
-> -		if (flags & IOMAP_DIRECT) {
-> -			loff_t end = offset + length;
-> -
-> -			if (vcn_ofs || ((vol->cluster_size > iomap->length) &&
-> -					end < ni->initialized_size))
-> -				err = ntfs_dio_zero_range(inode,
-> -							  start_lcn <<
-> -							  vol->cluster_size_bits,
-> -							  vol->cluster_size);
-> -			if (!err && lcn_count > 1 &&
-> -			    (iomap->length & vol->cluster_size_mask &&
-> -			     end < ni->initialized_size))
-> -				err = ntfs_dio_zero_range(inode,
-> -							  (start_lcn + lcn_count - 1) <<
-> -							  vol->cluster_size_bits,
-> -							  vol->cluster_size);
-> -		}
-> -		if (err < 0)
-> -			return err;
-> -	}
-> -
->   	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE &&
->   	    iomap->offset + iomap->length > ni->initialized_size) {
->   		err = ntfs_attr_set_initialized_size(ni,
-> 
+diff --git a/include/linux/list.h b/include/linux/list.h
+index e3753695e..70b35d968 100644
+--- a/include/linux/list.h
++++ b/include/linux/list.h
+@@ -1166,6 +1166,9 @@ hlist_is_singular_node(struct hlist_node *n, struct hlist_head *h)
+  *
+  * Move a list from one list head to another. Fixup the pprev
+  * reference of the first entry if it exists.
++ *
++ * The caller must ensure @new is empty; otherwise entries already
++ * linked to @new become unreachable from that list head.
+  */
+ static inline void hlist_move_list(struct hlist_head *old,
+ 				   struct hlist_head *new)
+-- 
+2.51.0
 
