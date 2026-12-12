@@ -1,73 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.32.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797062429;
-	b=3hyT9vjeMBMynDrU8GFOthVZ32db4MgoBSweYktHQzBqEpEWVGulTwZmWck3UH6gTw0m
-	 nnFOrYkPfWGi2uraOo1jWH9hmraBEXVOSmj//rZ6MJTjRzTlsVka4bRTJ7Xdprto9+ixe
-	 YZaKCqw7+0ofSb94+ZVCL1xy1Nz1HkeZGn30ZFKElnZiu8hec61l4iPcoOoi0rrr1FL/8
-	 UR9yZCl5aW8nf7EBOl3k8Em9R5xmOtyTf2Q6AWeeluaoSDUNOS7Y54N/cjOvVyr6Ktpkq
-	 hBASXEtDDFFaWO18kbZtk3YP5oQwFrn/a1ChKXVwHpkB1tqGJ4LGhELBbiAlGTm+RIg==
+	t=1797062485;
+	b=Z37oWwwW6smPFhVXMXc2VFkdlNZL2pPFy0ApbWEMKE23KgYu5KQO/3izAMckygt/7MzW
+	 QmfAF4zP5GWDGcqXmykloEVwUbw656A0HPK8NmdBLex8hhqRFIdHziGasC0pvNty1/Lzg
+	 A4rFmb+H1jaAV2aZemK01KlYJJw4If9Cy+e6Jd5ZCbDIuB/R4R36Z5SU3SsK+orJyMsEl
+	 mi5YpHChfa9tTYqMz8WGiVmSw2pd4pNFe+7BRamz1h9D7nVMc0sj7INzUNcCqKcwvNVuw
+	 HQzBX2YEPOTMg6iWOoFOlq77wqG7yIHF3JrVEeh0D3JFfrhDkG1Jx1A+yyeL3OrOLYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797062429;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:Content-Transfer-Encoding;
-	bh=J9TUkbtuA0EMyOII+XAIaHkdgv3hmGOAPS4RImJdCpQ=;
-	b=vym/HAqkmMV50epFlcaEkg36KTmcE7aVo99lJHaoqbdIcipfOulvMbQbLxCNkT5Kd2dM
-	 K7nM9u5ThRJx4YDX5MlMdvhAs1JKb0JCHUv1H6Sli49dn3W34SKdAmQrJ0JuZ6yEuATCP
-	 tzpWKG0X3solzd5mDn4V9n4jtMwM41ZdRxpIXzmaH4xiwCFIL9HfmJax4Sh/gbV21+TsC
-	 a4se1CzV7mI7SeBWo1rYik7TupaK2C1pyLGBE/GTAS4FPRnuKw1WaokFM7ndnx2++cYHX
-	 RsmmDfi6AP2MCrjhgFkqAeBsUIrNk7GL35YAgmurp4AAv/Lqf54UVVDquXB4ICHAgbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797062485;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=/MIqqKFAlhimN6y21VetMMW4c2VLSgHbyOZXLpfL4SQ=;
+	b=iPNcNcHs5duD3xE+qNzKdm37Y0CcTEKuVRyWkLDdwKYZPVtBiD2ULT5fqGldeF6KVN1i
+	 qcGJkvAGgaGKQQ/lVTQ/0ttv3LXHzq/BvQBuZMLmzwGJ1j35Sq5iKNOXMzbHJXswq9gAn
+	 7dNgImdtAyjit24W889zeOm8Q8X9Jm6GJK3Gh3qmQW7dcNMFaNP0iOFzJn8CtsXQPolhQ
+	 AeBiYc/XfJNHuarKrk8B/plKCBkJyEU4AwPp4pn+OvSe9zyuNGofLEv63BFquHITiUisQ
+	 vZWZbiIxDvBVpzxA9e+uPsU30nb3LjkPALy8nz4zxvq1Pg2yXh3TTHPdnmQcsBZ/AaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vivaldi.net;
-	spf=pass smtp.mailfrom=vivaldi.net;
-	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=qoiAqkAf;
-	arc=none smtp.remote-ip=31.209.137.12
-Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
+	dmarc=pass header.from=yeah.net;
+	spf=pass smtp.mailfrom=yeah.net;
+	dkim=pass header.d=yeah.net header.i=@yeah.net header.a=rsa-sha256 header.s=s110527 header.b=UAc1HDkP;
+	arc=none smtp.remote-ip=220.197.32.18
+Received: from mail-m16.yeah.net (mail-m16.yeah.net [220.197.32.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B905C606A31A;
-	Sat, 12 Dec 2026 08:00:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B905C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5F22606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 08:01:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5F22606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yeah.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yeah.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=qoiAqkAf
-Received: from localhost (localhost [127.0.0.1])
-	by smtp.vivaldi.net (Postfix) with ESMTP id 11F8CFC314;
-	Sat, 12 Dec 2026 08:00:26 +0000 (UTC)
-X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
-Received: from smtp.vivaldi.net ([127.0.0.1])
- by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
- id hcnrWYDQ6Bl0; Sat, 12 Dec 2026 08:00:23 +0000 (UTC)
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net DBD97FC324
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
-	s=default; t=1797062423;
-	bh=J9TUkbtuA0EMyOII+XAIaHkdgv3hmGOAPS4RImJdCpQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=qoiAqkAfSFshSEGI1BLw5mruz3ejfwaGjrbfWa5dgLvemTD7dR1hgFdkiAf1OGV+n
-	 VLPup2o4lqh5GFH86R+h9K5gBbgZ6EUPAJSa8ntC20kJBNUTAC7V7myT7hh5Y8su7o
-	 8FaBzuIXPg9YxFABLUSn3q37mIjdelMkgRfR/eOGxbY+43GE1IEbSrnxAYTxs3qqSH
-	 /nmv1fFRPFCr2k8iiuW79fQN2FOzL18jTME2afTHKnCy25HeuCk0+dUiPqBaxFosjp
-	 69hS3bfnKdtt1ZpXRHRaWaLYqeGQT/vrNbr76hrltjIWzHVITL4gSIJUscjMiyuR0f
-	 vmCw0JS9UpWzA==
-From: Denis Yakovlev <mfthesun@vivaldi.net>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	=?UTF-8?q?Eren=20=C3=96zen?= <erenozen@protonmail.com>,
-	Fuwei Xie <12313607@mail.sustech.edu.cn>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=yeah.net header.i=@yeah.net header.a=rsa-sha256 header.s=s110527 header.b=UAc1HDkP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yeah.net;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/M
+	IqqKFAlhimN6y21VetMMW4c2VLSgHbyOZXLpfL4SQ=; b=UAc1HDkP2WtaQvWqFN
+	PSu5tXMuNgz0PAY0Ncjj5kXzLYJ6lgA/90L+3dcs4qirTAAArln7RqXlP3KpJjpc
+	xJ1X/92thSWlP2VcGzulb7LOa7Zt/63BtuicNY+xI+FZsEgeQpb96fgsXbDeLXa3
+	J4Kz4R23mERjVM5ffExyILHro=
+Received: from deepin (unknown [])
+	by gzsmtp1 (Coremail) with UTF8SMTPA id Mc8vCgDHr4QE_xxrfiimCA--.61179S2;
+	Sat, 12 Dec 2026 16:00:05 +0800 (CST)
+From: Ziran Zhang <zhangcoder@yeah.net>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Nilay Shroff <nilay@linux.ibm.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	"Paul E . McKenney" <paulmck@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Jordan R Abrahams-Whitehead <ajordanr@google.com>,
+	Marco Elver <elver@google.com>,
+	Edward Cree <ecree.xilinx@gmail.com>,
+	Simona Vetter <simona.vetter@ffwll.ch>,
 	linux-kernel@vger.kernel.org,
-	Denis Yakovlev <mfthesun@vivaldi.net>
-Subject: [PATCH v4 0/4] platform/x86: huawei-wmi: HONOR MagicBook Pro 16 (DRA-XX) support
-Date: Sat, 12 Dec 2026 11:00:17 +0300
-Message-ID: <20261212080021.182584-1-mfthesun@vivaldi.net>
-In-Reply-To: <20261211223404.113450-1-mfthesun@vivaldi.net>
-References: <20261211223404.113450-1-mfthesun@vivaldi.net>
-Content-Transfer-Encoding: 8bit
+	Ziran Zhang <zhangcoder@yeah.net>
+Subject: [PATCH] list: make list_count_nodes() take a const head
+Date: Sat, 12 Dec 2026 15:59:55 +0800
+Message-ID: <20261212075956.12809-1-zhangcoder@yeah.net>
+X-Mailer: git-send-email 2.51.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,46 +67,44 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:Mc8vCgDHr4QE_xxrfiimCA--.61179S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7Xw4UGw1rCw17AFy8KF45Jrb_yoWkWrg_C3
+	4rXr17Cr48ArsY9w10gF929F1rtw17JFykZr1IvFWUA34DGan09an5GF1DAw1DWrnrZr98
+	G3Z5GrWvkrnrWjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
+X-CM-SenderInfo: x2kd0wpfrgv2o61htxgoqh3/1tbiOQXio2sc-wWnCQAA3e
 
-This series adds support for the HONOR MagicBook Pro 16 (2024, DRA-XX)
-WMI/ACPI features in huawei-wmi and honor-fmi:
+list_count_nodes() never modifies the head it traverses,
+so make the head argument const.
 
-1. Map EC touchpad toggle events (0x283 / 0x2a3) to KEY_TOUCHPAD_ON
-   and KEY_TOUCHPAD_OFF.
-2. Register the platform::kbd_backlight LED class device (\GKBM/\SKBM)
-   with hardware-change notifications (0x2b1-0x2b4), suspend/resume
-   handling, and the stop_timeout sysfs attribute (\GKBT/\SKBT) with
-   ABI documentation.
-3. Map Fn+R refresh-rate toggle event (0x2a7) to KEY_REFRESH_RATE_TOGGLE.
-4. Add DRA-XX to the existing drivers/hwmon/honor-fmi.c driver, using
-   the direct ACPI \GFNS interface shared with FMI-XX.
+No functional change.
 
-Changes in v4:
-- Use a driver-owned kbd_lock and kbd_suspended flag instead of touching
-  LED core suspend internals. Deferred brightness updates are flushed
-  after resume so they are reconciled with the restored raw EC mode.
-- Place GFNS fan support in the existing drivers/hwmon/honor-fmi.c and
-  preserve the honor_fmi chip name, avoiding a competing hwmon ABI.
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
+Signed-off-by: Ziran Zhang <zhangcoder@yeah.net>
+---
+Resend with collected review tags.
+Link: https://lore.kernel.org/all/axp2nUfxyDcSpIIh@ashevche-desk.local/
+Link: https://lore.kernel.org/all/771a9a6f-6404-4f7c-bec5-84a711009247@linux.ibm.com/
 
-The platform_profile patch remains separate from this series in favor of
-Fuwei Xie's v5 implementation, which has been tested on DRA-XX.
+ include/linux/list.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-The v1 and v2 series were tested on HONOR MagicBook Pro 16 (2024, DRA-XX).
-The v4 series has been compile-tested against pdx86/for-next.
-
-Denis Yakovlev (4):
-  platform/x86: huawei-wmi: add touchpad toggle keys
-  platform/x86: huawei-wmi: add keyboard backlight LED and timeout
-  platform/x86: huawei-wmi: add refresh rate toggle key
-  hwmon: honor-fmi: add DRA-XX fan support
-
- .../testing/sysfs-class-led-driver-huawei-wmi |  12 +
- drivers/hwmon/Kconfig                         |   4 +-
- drivers/hwmon/honor-fmi.c                     |  10 +-
- drivers/platform/x86/huawei-wmi.c             | 344 +++++++++++++++++-
- 4 files changed, 358 insertions(+), 12 deletions(-)
- create mode 100644 Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
-
+diff --git a/include/linux/list.h b/include/linux/list.h
+index e3753695e..8448d34b6 100644
+--- a/include/linux/list.h
++++ b/include/linux/list.h
+@@ -805,7 +805,7 @@ static inline void list_splice_tail_init(struct list_head *list,
+  * list_count_nodes - count nodes in the list
+  * @head:	the head for your list.
+  */
+-static inline size_t list_count_nodes(struct list_head *head)
++static inline size_t list_count_nodes(const struct list_head *head)
+ {
+ 	struct list_head *pos;
+ 	size_t count = 0;
 -- 
-2.53.0
+2.51.0
 
