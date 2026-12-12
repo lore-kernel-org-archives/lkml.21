@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797110719;
-	b=26kTm64ihOF2nF/niROXbEuXE6136NdVkY7FHAFpAWezvU4z1ma7RrnThCd7yajV2J8Y
-	 UI5lXE8fQo26MHJErrYhrqOn9zSUjI6imfkYbe2P1MmAfJxMCC+Slc4x2CIkQk46fPxgy
-	 qLJxg6Lqs/cOQjzTSf2y6iu8FSbWealUyKNeIvH3jGM+5eXpziuMCuGFUtLWiyzMWJcnV
-	 jjr01hWwhSvpAlNaS+9xTt0zy7GjNMRSIhFKMIXxALdzOe8BHN3uVNsIlITo5c54UAmU6
-	 GEVOV0DilUK6+DIDnNLVZVgHHdWx0jWnTPmpo2dg2KxGALboI0XKYORgMLPvnUxh8bg==
+	t=1797110721;
+	b=DMaYmscZHxzBOHAtY7SA7h4iioth3yvdcktGZY9CzsHrJ39VMDLfN7YVSIZCOoTl1tAd
+	 tniCaSdd7+swhVRZUzws4uZlwxCG+LipvZOlu2Zv6EFPdmAZ3fqmnELXGCJrEzCAIbEpD
+	 Gdn0ayvymKNLhVUkOLGxsbbmS1dmycNV3eXwzrjI8SE8Lg36cmUQJ2wPR95LySKAbyywl
+	 x8W5iA/bCQTHA1CTHstcRRWOo89CK9spVDB9gXwRG20hXhN6C3aUkpx7oQeQSa2S10GR0
+	 Wloqhmpj4FeZI66B4Wu7eUNDoa3GhS/x32OmRMHTs0DdnpPznecYhYohLtrphpsTw6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797110719;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797110721;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=4y6oeukn50/6aBpwiazw8A1yYOgue1s/DFa2VfHbZxk=;
-	b=vn6BdjtXpTcqMN1N5IM/UHbhhcinEtxVsjbDeniIKfJPxiJSRi3xJP4NsrKznSFPDXtt
-	 4P0pkdDydrzrq92rP4NScB+OAky3iU2UmO9yP7GwbCrhLSfduQ0hjVV+kUQsOr/UehRz1
-	 ToQLFRiQy4vJpJO+bHxTD0tHBcu7nAh7wvyGVhHNEzCr7J+WVcbA3+udYdUHaPmY+Degv
-	 lOdgJi+WA/6zZ2ZthgkVovkz7qOpYhvQ6Gcp4woo/PRYLLTb21b+cdCgeDJYYL4PMXmg8
-	 Zubij+iraT+/DyFo22hej5tAnuqoMAvHaARvTu2rCLqrqZ8k7gmidPvypiSor5iPg3g==
+	bh=ip4YglpAcUMtW1ipGdOrBT8o8fvpuKs1iKp0SiGAySg=;
+	b=uj12LM6PH43uTrnYCtecsXAbvPDIXo3XoAqDDZd+U7tgskZBidpk9hrZ/2Cn0qPa++Jo
+	 4EFqxo8/7CthTQ4niW3IeZRTqV5ZtPirCNIfJ53iCB6au1pXi8SqOPsk+ZIUcncdWxLnx
+	 3EmyUY6BLM3cPUyy9muU/9nfzy+Gw4xHDUIF5Hv/bmVG71OJ//BXP3f7t5KoFy23nNml9
+	 1H1KYBgfpSNAk+Mv8ET7RH4QghYSiayafmQhCWVKwyI5O5qTuLb5H6aoXCM3zMJhmVGbU
+	 5AXluuiUwGGSlVa7BRe2OXOCFJqC/Wan6ZBtwZZrI/B1KZtEiSwz+Iu4qyNHmXtHHUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S+wsXFDK;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Nj/zQwYb";
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75AC2606A331
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 21:25:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75AC2606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE671606A327
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 21:25:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE671606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S+wsXFDK
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a8eed31158so171674f8f.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 13:25:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nj/zQwYb
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb72b6e1b2so1011115e9.2
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 13:25:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797110718; x=1797715518; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797110719; x=1797715519; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=4y6oeukn50/6aBpwiazw8A1yYOgue1s/DFa2VfHbZxk=;
-        b=S+wsXFDK3Ox9SJs8Ie+Xz6riHsei/LwF7LQDg+/O8Aa3c09FnJnAYtfPZ7rwwZ2Iqr
-         lIefP5l8hWQ0kSgFFZwTG7aT8IWyrd9bk6K0ZvTSpn2kwWKMZQlLlS0qDy7WXLSalgOP
-         DhdPHtgO8/Q11TPaQ1Nyl7Jb9m+dBRSQp/NF051dFrsqFWxw+Q3vNdpmIi2KS+/x8cs+
-         KVNKi3gjRaD50b+ohGsH/W1m6wOuI7Y3+7nJs3YMG+BAEb+LrlX1aLaT3ZaFJCK+0u8z
-         UA7MGWFuPReeiw1iUMiPaQyaWKZ+VILMWEk9AU3FLD1Y8dhqROuRiZqmowVEWJHgD4f/
-         zCNw==
+        bh=ip4YglpAcUMtW1ipGdOrBT8o8fvpuKs1iKp0SiGAySg=;
+        b=Nj/zQwYbwEwcLW9czM3I24wwfvtBqtVwdJ8csGvXbCB2ofPXK3Xl05f9I+V/nXHdLx
+         0GUQoE1iHzjlkBhLViyk12OCdBgBGTA+dRIHxRzhURZEbGiu7d5S6YOUilPyXJ+Vz78K
+         g/UanpOQFXKS0ErfBcVc9699x03S4H3LgVJaS9ZuJ0QWQDOgLCBNY57tjwjj0vsE/4N5
+         BxqKxx4mo2IYXsGAf0T6sGYKoJbw0mclzN0gfS4RFjRurF2dm/rmmm56bfVsZGl7sdNy
+         +aYsOLCGsdvwBDez95RWTcrWXF4mhmwi2DL+4c8ktcgo7BJfXTL480xAxmRjrh7hkJOl
+         UEGA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797110718; x=1797715518;
+        d=1e100.net; s=20260707; t=1797110719; x=1797715519;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4y6oeukn50/6aBpwiazw8A1yYOgue1s/DFa2VfHbZxk=;
-        b=DyrQkqGNzqR1/gJzEnQXtVoBTuRbqSe+aB2EgngK58xtBw4Juy16UKP1N0r052HY1g
-         9/bZi8B2E6PGl2WLvcNC3xNc2LL+JjmWlDYVm+nhEy/WsHuNhXrFxzjJN69z3owQ8qJJ
-         h4pLdbxiF/pfaC5wb2yqWWLtGcwYVIioCOQgMm7q+6ngek92kOnyHTTwNe9DoS72b06y
-         nL03dC1Dc31uj3/viEm9YAg36pgI54B5NRq8G8+5xfoZ+cfP1QesKLBBTFvM0Dx7Oyt8
-         YhgM0Yl7WUqZpPOjCUBoaSVwr56uwxXwllrSlgRAI+53RxMuxALHNoSIOjvZsz7gVr9g
-         0F6w==
-X-Forwarded-Encrypted: i=1; AL+hErEZZ1+TAnUJEKfRMST35LHRuAIgMnRXg5PEYl9sglz5Ft+lO4SsdAcM1WH00LG32jOgjl5EZBQchYbh2ew=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGqzIMqK3k1LjMFSthLHoNlRfmlfYkbfzYUhHErmtdka8Tmw0Kt
-	/LPqfD3tKAyq2S/lNfvL86QcYDb00OH9pY8+rlgVTVozSlgwXDs1m3uy+x+xTisG
-X-Gm-Gg: AZFdTZeyhoDANRQWwOZrs6Dp8xO8/ILtell6vm21RLiKecjur9/7722WNEzMFxfT9XK
-	8nKTw+FNLc4Qs1e0Pq+Me5u161eBOlIb3w8GZNIk/ZuxWzdx2/gRPoBLJK8JiQniZY4qP2ouF2q
-	0mVEyDWRCLUSJRQ7FthotRu5rjyxrLaEjAEr3/+00mXzDbYkXmcZXYzJpp4oV1/Fvf9aSA+04bM
-	sCMCUR16jnXdAolcB2Ta/L8KAKZAuwwyd2WobE7vu9k/z0xTlwLsvW3M3tgAewTDVGOPFQEvxqL
-	Pd2I0bOZgMAcgi+wD581G9ehPCM9oRMoleKENYw1bCtGGpKxctOjOnzzNMWez91cHSCtolpVKTm
-	eamPJTjA1uUJ+Vr5xxpC0zv2vg1vhGNYmam/Ya5YQUar5tcObEygnDIMhYzwk5ukReoYfR/B6Uw
-	MSTkU08KpzJt6r/FPGMSaahdj9kOkti/6JIQ3EPfEZLjlY4Bq+gKI3KFw4nHrm/Xyt2SnxJtXks
-	j2OCufzfnDYTBdNCZO9/ds2sF+BcdHYnq3nBrRw17cYJOFAxc6TTef4LIaiuisetY0tkSwloOF6
-	/fwoOIf+pVSdQwSQMMM0WUtY18RcMxqQXGeJJaALf76TeuFZLiUX7hb7cSE5gYISrEcttwnoN6r
-	+UmA=
-X-Received: by 2002:a05:6000:4913:b0:4d3:f708:1af9 with SMTP id ffacd0b85a97d-4e4ada3487bmr5662623f8f.0.1797110717936;
-        Sat, 12 Dec 2026 13:25:17 -0800 (PST)
+        bh=ip4YglpAcUMtW1ipGdOrBT8o8fvpuKs1iKp0SiGAySg=;
+        b=T8HdxYxent8+BOaWJTY5XUQrwuDR5MFynW/dffsE/xKcXa5NAjPON8xAX+b00bIW4y
+         gul43Rowg8tW9daa+kJMrMRhvyJLMXjp2bap0yR/zEzHt5Xa957SRLtjJsN2erP2o+G8
+         w2mwByxjN/ms0iyFI2nyGoJ8arEIII85sUVvORTzaEGCAU9/sRxpJuPri57U3ChD0bHe
+         o2ntMiWtObUDjyRhjGjvLyg43+67wrdF+sBx/gL/m4ZshnDcs36iXJXCPFJQgzSkKrkV
+         F0u1Ppy4RYOUqEyQsEFplES/nD3KGk241LeXKRe/Oq2jdHgCWLsy+mRdzHT1YEilZix4
+         RoRw==
+X-Forwarded-Encrypted: i=1; AL+hErFoMIJlQ0Iohlv7ZGltnKoW0QBGFRXnN4Tk07yUSRaXShqb1ed6PWqmfpp2RjDDhlwsSEq6V/7D6QEb0Lo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+vOW6mePwGv5NXQngLTyLNpNTXm8vAclz3mJLzIZAfNiBBcIut
+	CIP9JAn7rnruIO/vAI/0v20Bt7JrM1yqNm2wkdF1OBg6v9CMut/xPimh
+X-Gm-Gg: AZFdTZfp5NRLJwt8rhf1zguqcBWwC21yz2TpNer9nR7q0KenSuycpNhge5eezf0ym/D
+	C3JrSpbp7rvCXTPBkYLp3tQDQkIHgTgIhDAhaZE3M4cWDVcfcYXlrcKsDkwa78H7EXoQK5s3tI/
+	9SDkEupwdM/KNdL/auOyKruzfwzR/7INvb56zHn9gHNKgksJUYHWPs7bg4h83NW31bZFAEL6X7y
+	17ibs9pmhHo9f534uT3Qn4ADQ7yQQ5lRu0mJfEBuDDkdFoH3BoRkCUrc3eCHwWK8kBCYgWnElu8
+	/7RbaVmpdG93VkeELQf5UocIDXhppRwZeotKxnM3jW68YGAZmAEztO84p70+TcHjjhGByFhNKBE
+	imh4vpleH4hm3VV6mg4WTpz8GmApGbeAmgm5wyDpzwVQ+LrvOJ4hpy6Qom+OubPrx7KeB+wiPlM
+	4+hxbpuMH4+rVl5b4ZmxSDFbW/XYGC70uT0Qu6Wdw2zqKqSsUmyhydvFzrazFLWqKYovf7OrK/A
+	Lu4sm/aqZTHwLnXXRQCKAvEKZPSa6DPsKqmli9fEBvAXVb3xjB4eoDd1N+D4dblUtJa/yOUY7Hz
+	JnWoJdthFQ9wVWOWpiBwKL8augGr29IdJCrrMc4mMjMaI4bcjw5brfn+byb5eYLM2+MWQ69+k0C
+	dpEM=
+X-Received: by 2002:a05:600d:8641:20b0:4bc:3a46:f6f2 with SMTP id 5b1f17b1804b1-4bc3a46fa13mr8736825e9.1.1797110719302;
+        Sat, 12 Dec 2026 13:25:19 -0800 (PST)
 Received: from localhost.localdomain ([2a02:e0:5b02:1800:a5ee:2a7b:8661:5c57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e6194598efsm733224f8f.7.2026.12.12.13.25.16
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e6194598efsm733224f8f.7.2026.12.12.13.25.18
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 12 Dec 2026 13:25:17 -0800 (PST)
+        Sat, 12 Dec 2026 13:25:18 -0800 (PST)
 From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
 To: netdev@vger.kernel.org
 Cc: david@ixit.cz,
@@ -89,9 +89,9 @@ Cc: david@ixit.cz,
 	johan@kernel.org,
 	horms@kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2 1/2] nfc: nfcmrvl: set drv_data->priv before submitting bulk URBs
-Date: Sun, 13 Dec 2026 00:25:13 +0300
-Message-ID: <20261212212514.38464-2-ahmetbilalyazicioglu@gmail.com>
+Subject: [PATCH net v2 2/2] nfc: nfcmrvl: test NCI_RUNNING in priv->flags
+Date: Sun, 13 Dec 2026 00:25:14 +0300
+Message-ID: <20261212212514.38464-3-ahmetbilalyazicioglu@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261212212514.38464-1-ahmetbilalyazicioglu@gmail.com>
 References: <20261212212514.38464-1-ahmetbilalyazicioglu@gmail.com>
@@ -107,42 +107,56 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nfcmrvl_probe() sets drv_data->priv only after
-nfcmrvl_nci_register_dev() returns. By then nci_register_device() has
-already registered the NFC device, so userspace can bring it up in
-between. nfcmrvl_usb_nci_open() then submits the bulk URB, and
-nfcmrvl_bulk_complete() dereferences drv_data->priv when the URB
-completes successfully, while it may still be NULL.
+nfcmrvl_bulk_complete() and nfcmrvl_resume() test NFCMRVL_NCI_RUNNING
+in drv_data->flags. NFCMRVL_NCI_RUNNING is a priv->flags bit, set and
+cleared by nfcmrvl_nci_open() and nfcmrvl_nci_close(). In
+drv_data->flags, bit 1 is NFCMRVL_USB_BULK_RUNNING, so both checks
+really test whether the bulk URBs are running.
 
-nfcmrvl_usb_nci_open() gets priv as its argument, so set
-drv_data->priv there, before any bulk URB is submitted. Bulk URBs are
-only submitted from open and from resume. Resume gets drv_data through
-usb_get_intfdata(), which probe sets after drv_data->priv, and it only
-resubmits them after open. Keep the assignment in probe, since
-nfcmrvl_disconnect() needs drv_data->priv also when the device was
-never opened.
+The two bits differ when nfcmrvl_submit_bulk_urb() fails in
+nfcmrvl_resume(): BULK_RUNNING is cleared, but the NCI device stays
+open. On the next resume, the check jumps to done and skips
+nfcmrvl_play_deferred(), so TX URBs deferred during suspend stay on the
+anchor until the device is closed.
 
-Compile tested only, with W=1 and sparse.
+Test the bit in drv_data->priv->flags, as btusb does with HCI_RUNNING
+in hdev->flags. nfcmrvl_bulk_complete() now dereferences
+drv_data->priv on every completion. This is safe after the previous
+patch, which sets drv_data->priv before any bulk URB is submitted.
+Probe sets drv_data->priv before usb_set_intfdata(), so
+nfcmrvl_resume() always sees it set.
+
+Found by Sashiko while reviewing an earlier nfcmrvl patch. Compile
+tested only, with W=1 and sparse.
 
 Fixes: f26e30cc6b50 ("NFC: nfcmrvl: Initial commit for Marvell NFC driver")
 Signed-off-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
 ---
- drivers/nfc/nfcmrvl/usb.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/nfc/nfcmrvl/usb.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/nfc/nfcmrvl/usb.c b/drivers/nfc/nfcmrvl/usb.c
-index c9a6b59606cf..42e878df0c1d 100644
+index 42e878df0c1d..f847c9943fd9 100644
 --- a/drivers/nfc/nfcmrvl/usb.c
 +++ b/drivers/nfc/nfcmrvl/usb.c
-@@ -167,6 +167,8 @@ static int nfcmrvl_usb_nci_open(struct nfcmrvl_private *priv)
- 	struct nfcmrvl_usb_drv_data *drv_data = priv->drv_data;
- 	int err;
+@@ -61,7 +61,7 @@ static void nfcmrvl_bulk_complete(struct urb *urb)
+ 	dev_dbg(&drv_data->udev->dev, "urb %p status %d count %d\n",
+ 		urb, urb->status, urb->actual_length);
  
-+	drv_data->priv = priv;
-+
- 	err = usb_autopm_get_interface(drv_data->intf);
- 	if (err)
- 		return err;
+-	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->flags))
++	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->priv->flags))
+ 		return;
+ 
+ 	if (!urb->status) {
+@@ -408,7 +408,7 @@ static int nfcmrvl_resume(struct usb_interface *intf)
+ 	if (--drv_data->suspend_count)
+ 		return 0;
+ 
+-	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->flags))
++	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->priv->flags))
+ 		goto done;
+ 
+ 	if (test_bit(NFCMRVL_USB_BULK_RUNNING, &drv_data->flags)) {
 -- 
 2.56.0
 
