@@ -1,68 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797047763;
-	b=SmZbk5pp/fejFRTWMgzG9KY8H1LVfpPh1ZqFAfCuley77OlInzQm+byQ6m7ncGEivGcQ
-	 bH5H00uNzOXUsebxoydpSIjbIlBWphYjP5SAlYBnbRXoMXr2t2RYTg0s9eOakR29VKDDi
-	 /Bs+IoUgXzJp3dCXlVODlqJ8qnUD5UEiLMXPNxl9cawqsg0rbP4cfK54DnUlNQt87Sgy4
-	 35RJ7YtKoYpeeXPWS20Bx1jjHtktncgrKTzAF1i37DJVQPWbkHSutSBvreEixQMS2O6JZ
-	 9iJf1Rzobp2IB3JFoGSxvwRmazJKPzitDQ68ZgpiQh9kybydufCcayPWPjeoO+2OJGg==
+	t=1797047929;
+	b=zIJNyzHycVKVDUmOjFaJUHu1GtfAGiOz2+MRyuQbyxDQpB/yS96u6SB1pRgc9nmK3PjL
+	 6RBwN7hZ+8XER1OMQ5bAOXhThOgfQKD7+d/rhOZWKCzFsGRZ/GdtWZK1sl8a0MWxH4dcy
+	 yCTMNSBbwJAfNH8/hoEmRs+7KX1K6UKx1LUKj65FttQhoGUld/7ptPAf5KxZtTk8eVe4z
+	 1Wzb96shDKh8w47aw0o3UAqWj2N3g5+bxv/idYY15QmczhtUgde1WvvICaWWxkuzCh1VA
+	 SM1xX4zmQtR9VL0txkwWjdSYBHtzoGqbpOVVXQNpgxYZYQjqfNcuWfA/jP/I2oHLYbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797047763;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3eeCtMsdZoQlqVN09lwmQeyFbKXJ8755+e8g5CoAnwQ=;
-	b=znFqFZpE0qtJ5ZMcZIBPvTibMCDVfhw0NxCra5p4QS6SZtS6Kyp6Oi/10H1fAiBghFSy
-	 hHC+C76IK92NH3Km6HIED4Mg9uJDDuUx2dMbTYEo5TeSHgJZY2/nqYHzKN9+5eh9loYRJ
-	 QzUlLeRPRj6LOkQbBpH4smmq7DK/NWoyOk1dgt6wlFPt18z9VwwTOy31/A/KjpEx81nqr
-	 nEkNN6ALnoRVsSU0fmBi98S4Lf/K4lhO2Y3YPWF1YccIQbCnJx2T8slDdgB1zLOsP1pIh
-	 ZDFUaAXjWIo8e1W0VYMVMXYe/626XPQY7WvfUWyBVjQk2dFhEWBlgtH29wRs0d/Pm+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797047929;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=v0zyMPRBRpiDgNawwbV0asAnnHPGYQw1FN5Nw1ylizA=;
+	b=HUtDlsWQH6qVSvxY95MuTRWmiFEsZZW8TjWCMGwj41TzFizryB1Mz4prLwAsU5HGeY0j
+	 e4fH2ND0wu50Cor6E9GpGMbEjB9TTmmPnDdz3VfaGy7LhqHd7queRzj2DKQRdInELAyDF
+	 xrtr6srPOaxHRjw6zIa+jdCfANb1qnqZ3LAy1g0ZjDGcU5wCaYdGL8xzWL5BG4rDNaAbx
+	 9IJQxDFLnNmUWceo9fydPaDVR/ThQgknbasjxt2q9IP7VkNKy/wLq7BOoBNFZr8ph9V3r
+	 GdvZ+AXRT0ydLKhwvQYQy3ajOu90Yd0o1EAobUU4QV53z0sSLZj8B7/9q5rYW2rndrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LEWHQNBy;
-	arc=none smtp.remote-ip=91.218.175.98
-Received: from mta0.migadu.com (out-98.mta0.migadu.com [91.218.175.98])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=lvkasz.us;
+	spf=pass smtp.mailfrom=lvkasz.us;
+	dkim=pass header.d=lvkasz.us header.i=@lvkasz.us header.a=rsa-sha256 header.s=fm1 header.b=Ee4VOWim;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=RbCdLWep;
+	arc=none smtp.remote-ip=202.12.124.136
+Received: from flow-b1-smtp.messagingengine.com (flow-b1-smtp.messagingengine.com [202.12.124.136])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44EF7606A325
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:56:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44EF7606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 658D3606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:58:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 658D3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=lvkasz.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lvkasz.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LEWHQNBy
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=9fMVm2+u56WVBtJNIgYibkiHVIEBc9GK2BFpqaptWdk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797047760; v=1; x=1797652560;
- b=LEWHQNBycxrPp3+vK2WeoA/v+I7sZ94nuymSjfWF/XxcM66bJ/+iE/YE4OhsHZE/EqsknaP3
- bEq0vQyQYn1EW7ygis9+Uq8ccAyIva/L0dDBsqEtsEILomIl9nka7rTzgSFNklRYdsOZbDUf4ek
- ApXIIlJict70z79JEw/77DFI=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 510c873419e56132;
-	Sat, 12 Dec 2026 03:56:00 +0000
-X-Mizu-Trace-ID: 510c873419e56132
-X-Migadu-Flow: FLOW_OUT
-From: Ridong Chen <ridong.chen@linux.dev>
-To: Waiman Long <longman@redhat.com>,
-	Tejun Heo <tj@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
-Cc: Ridong Chen <ridong.chen@linux.dev>,
-	cgroups@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Guopeng Zhang <zhangguopeng@kylinos.cn>,
-	Ridong Chen <chenridong@xiaomi.com>
-Subject: [PATCH v9 13/13] cpuset: remove update_parent_effective_cpumask
-Date: Sat, 12 Dec 2026 11:54:35 +0800
-Message-Id: <20261212035435.3880502-14-ridong.chen@linux.dev>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261212035435.3880502-1-ridong.chen@linux.dev>
-References: <20261212035435.3880502-1-ridong.chen@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=lvkasz.us header.i=@lvkasz.us header.a=rsa-sha256 header.s=fm1 header.b=Ee4VOWim;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=RbCdLWep
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailflow.stl.internal (Postfix) with ESMTP id 93A48130111B
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 22:58:47 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-10.internal (MEProxy); Fri, 11 Dec 2026 22:58:47 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lvkasz.us; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1797047926; x=1797051526; bh=v0
+	zyMPRBRpiDgNawwbV0asAnnHPGYQw1FN5Nw1ylizA=; b=Ee4VOWimO+ef7fHuk3
+	zZDdmkbe50AmzOt28uSitiy+FrJAVHXfZ1JKEGZvhUYbeg3g/mYKD+OI9xs82XGq
+	XgTdY+5YFTB+mNiUG4HOF5ufwjh93owZDWHTk/RgQTzejPFrJX1+h8xbW9E4ivCH
+	2ofMciEmQDD/T3vtG1jJN7N76L2FIBV0+W5EAQwi/XPk2MO29zKyr7ATcznyt6hF
+	rtG+HOK4CmrU56adP7EIqmaXudyQVlverpEgkciwLLx0JzI+liDZbTK6erIwPkbt
+	/BjnhZ/q3yGoDB0OUUwxf/ceZeigFJcueNGGbymRqIKIyLF3K4clL9Vz5tskfMZG
+	VOrQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797047926; x=1797051526; bh=v0zyMPRBRpiDgNawwbV0asAnnHPG
+	YQw1FN5Nw1ylizA=; b=RbCdLWepYIVSUdRL7Nf7H+FFO+VBf7G5Bv6YluS0F3P1
+	mFPg7pqyKdrvRQvhP8OTM4JZR8QRyA9aCDkeunCcVvrPPcJJrMtQLJCb93iN2VLn
+	DL/KTVzZooa6zs602yaSQ7LK+Ffz5N364hHIA6KOwTn4QKHarCshbg3EIYp4wQaw
+	SlbhZ7+XpkBTXUfzuA/Y85vdJaxunphkrRnRmUlMY1rx1ceD5T09msN7QUr1D8vZ
+	PaiZYgTjQGA0XuJQan/Ag9O6ddFltKuMRlQyYzH0WeSSlYXSVLTX+zkGEyAkTFVP
+	ibf4WZJ7e6cMUP7Cp52HPHjssJZhi+x6cHl4yo8djA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=lvkasz.us a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797047926; d=lvkasz.us;
+	mf=PGtlcm5lbEBsdmthc3oudXM+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:IFyItQoviDF1lGIpn+Sf/1n1nXHLcxkbaf9OAnX119buEbU
+	zI8CaYypnUkhq2rkKFu5xuwMZoNf5KJyoBO51FlvTHbF2e0/tl4EL5D9sJDXZnD9
+	kcSwfvtNIj1pd7GJyLVCf9u84hdNO/ZrjYopcRpFjVtzlOh9JN7wxWejtgViqaa4
+	yQnHdke+iIFXREaVzyXXjTCzPdtZIQELNBF6Ag2FNzzRIA15Y0Y3fU45nzoR4Ahl
+	VUkuEM+AQLn1kEU145yUdWAOMamiczewAIeWQHIEWIA0OTuUAMx6Qs8u25x1Q5Es
+	PBAK9+5jCvORq1HLVgLCIgMWgx4R8d/uhAKZj0g==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:EgCJfg+OZJNA4x8Z/45NFR8WQrWblXdfQR2IBR8Yyfw=:QW4hrAxoopyoH7QctDai4PDcX5HNiU6m8KWP+EIBzrc=;
+X-ME-Sender: <xms:dsYcaxBh8kA2LYP8-VOcPSfZjg_UQPGOXLhR_IrdkP8JpZF-ljICAA>
+    <xme:dsYcaxDeyEpmAAmh8uaVuIwpk9xLoq3LxeMfWFO-dJUSs2QKDbFsQ18hWxrBguY5e
+    izOc6f5TGTw2C2Adb2ahM96jx8ftIS925e3ZAD-Kzac3uwefEbTCWM>
+X-ME-Received: <xmr:dsYca8qp3hpHYT9OR-o-FCa1XOHVK2UV7KGKIpMoanxcArQFT3sTx-V8MfkZKEGoJBUhnic4UmqMRliRGOXu8uuwWS57cwdDbA>
+X-ME-Proxy-Cause: dmFkZTGe24lLCiP0NjQBNyw/umVYvXAqoaboKqtgwfZWXAhH2YSQcHJUXwV2dcugAWbPn/
+    1nB1WK9PvMDWVp3Ipzh1ze3mRBIslN/BQe41k9zV2a6OWJLaKEtltt/cbII050sdVewPc0
+    sdaChxUvxl68qgvKXgCZXhTTFvzBinCcqJTTzbbqkxZrazDYbkv8qR7QX8UooYLQA3OdsG
+    Ij/1/7omjHn7tAYdbFAUlgC5+N3EcHFNFSFfAJf5SEgC/dk9ODlhBTk4jGcomKBf75kqrP
+    dMNVviUY8Pd5wRfjincQkFcRwLNsBF9c9lOwNuH+MNQbL1TEfRcNwQPYnMzd9Mh7vVb+B5
+    U10A+zoOjWVM6xesrmngS48sZHo1mQWesfx++31VrAZz7Kfapqib/ppo1ThOcSoYRoG5eE
+    U8xRA/IRutgTaXpi0fBgk8SP7USa49KVzjiSvRg6wf3OvL7dtG9YEfVSdGmpMw6TO94T2k
+    ME2abIIaM88f0Q5Yeyl8gJirnrjKd0ogzHxLT5xkctNotSLD8CmWNBYUKvqwGEJ4C4RI3e
+    +4JnXBYo3n54ONUDjnjQP7ZORttsuqs/dJF0fj3QVDQ19I4LI0KhPnGHwUQDl2aClpZlF3
+    BiTlrRNtVuOhdLbk+VS1xipjDNzjUaS8vXVzWwZiOrjHVbEb+KW958vwjcbA
+X-ME-Proxy: <xmx:dsYca7kgjjMlF0Q6pH9d1dbJsnaNg-8FYledR8C7evXc9mXI6vFCaw>
+    <xmx:dsYca8xsr5OY3RP56uVlTCrgxXhVBiFLqhuArqd-vA4IJjaBcfZKXw>
+    <xmx:dsYcaz_c8ah9luWrmxZd5P3iRKXp2a1l0nj36E2zN1YwYHLNVY_LjQ>
+    <xmx:dsYca4K7si925ass3DrrunuTjcHk0UBcaAqcl7q9yscRqkbuXxdhfg>
+    <xmx:dsYca-VlFUF8oPn60qdLPlSq0JnPYQmFaXzCT-XydWSucMO7ABdEmxlM>
+Feedback-ID: id3904a92:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 11 Dec 2026 22:58:45 -0500 (EST)
+From: =?utf-8?q?=C5=81ukasz_Lebiedzi=C5=84ski?= <kernel@lvkasz.us>
+Date: Sat, 12 Dec 2026 04:58:29 +0100
+Subject: [PATCH] Bluetooth: hci_sync: skip LE Set Default PHY if only 1M is
+ supported
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,457 +119,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Message-Id: <20261212-bt-phy-fix-v1-1-f876603b5d19@lvkasz.us>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSw5AUAyF4a1Ix5poxXMrYuBR1AC5FyFi7y6G3
+ 0nOf4EVo2Ih9y4wsqvVeXIg34NmqKZeUFtn4IBjYmKsV1yGEzs9MKnSkALKmKIE3GEx4uYvVpS
+ /7VaP0qxvAe77AVCQccduAAAA
+X-Change-ID: 20261212-bt-phy-fix-7a8310192157
+To: Marcel Holtmann <marcel@holtmann.org>, 
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?=C5=81ukasz_Lebiedzi=C5=84ski?= <kernel@lvkasz.us>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797047925; l=2324;
+ i=kernel@lvkasz.us; s=20260902; h=from:subject:message-id;
+ bh=QW4hrAxoopyoH7QctDai4PDcX5HNiU6m8KWP+EIBzrc=;
+ b=zotaXndReiO/HjjyG0fNUqXuIuaiJnihQcJZIcz/cE8KcpNF2+2sr42qHAIDvrUjXc+JweSbe
+ CkrRHjXxn32BFjS+UH0UowFDS5jz3gukE+KFR0xc4s/esgDdVNJCp9t
+X-Developer-Key: i=kernel@lvkasz.us; a=ed25519;
+ pk=QC8jK7n/1I5DKDJZLvjBgYuzA6b9N27+TADQB8+iFFA=
 
-From: Ridong Chen <chenridong@xiaomi.com>
+hci_le_set_default_phy_sync() sends LE Set Default PHY whenever the
+controller lists the command as supported, even if the controller has
+neither the LE 2M nor the LE Coded PHY. All it could set then is 1M,
+which already is the default.
 
-Clean up by removing the update_parent_effective_cpumask() function.
-Its logic has now been fully replaced and centralized by the new
-helper functions.
+The BCM4345C5 on the Samsung Galaxy A6 lists the command as supported
+but rejects it with Invalid HCI Command Parameters (0x12), even for a
+plain 1M request (all_phys 0x00, tx_phys 0x01, rx_phys 0x01). Its LE
+features are ff 00 00 08 00 00 00 00, so there is no 2M and no Coded
+PHY. The init fails with -EINVAL as soon as the controller is
+configured, and the controller is closed.
 
-The partition_cmd enum type is removed as well, as it is no longer
-referenced. So are cpusets_are_exclusive() and the PERR_NOTEXCL error
-code and its message, as the sibling exclusivity check for reviving a
-partition is gone with update_parent_effective_cpumask().
+If the controller has neither the 2M nor the Coded PHY, skip the command
+the same way it is already skipped when the controller does not list it
+as supported.
 
-Update the comment about where subpartitions_cpus and isolated_cpus are
-updated when a partition takes CPUs from or gives CPUs back to its
-parent, which is now done in the common partition helpers for both
-local and remote partitions. Also update the comment in
-update_cpumasks_hier() that referred to the removed function.
+Verified on a Samsung Galaxy A6 (BCM4345C5) running v7.4-rc6: hci0 stays
+powered with a configured address, and scanning finds both BR/EDR and LE
+devices.
 
-Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+Signed-off-by: Łukasz Lebiedziński <kernel@lvkasz.us>
 ---
- kernel/cgroup/cpuset-internal.h |   1 -
- kernel/cgroup/cpuset.c          | 354 +-------------------------------
- 2 files changed, 7 insertions(+), 348 deletions(-)
+This came up while bringing up the Samsung Galaxy A6 (Exynos7870) on
+mainline. Without it the BCM4345C5 controller fails to initialize, so
+hci0 is closed and scanning does not work.
 
-diff --git a/kernel/cgroup/cpuset-internal.h b/kernel/cgroup/cpuset-internal.h
-index b1c8f8fc2edf..331ddab0bc29 100644
---- a/kernel/cgroup/cpuset-internal.h
-+++ b/kernel/cgroup/cpuset-internal.h
-@@ -28,7 +28,6 @@ enum prs_errcode {
- 	PERR_INVCPUS,
- 	PERR_INVPARENT,
- 	PERR_NOTPART,
--	PERR_NOTEXCL,
- 	PERR_NOCPUS,
- 	PERR_HOTPLUG,
- 	PERR_CPUSEMPTY,
-diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-index 510c7dcf355f..201a28d17452 100644
---- a/kernel/cgroup/cpuset.c
-+++ b/kernel/cgroup/cpuset.c
-@@ -53,7 +53,6 @@ static const char * const perr_strings[] = {
- 	[PERR_INVCPUS]   = "Invalid cpu list in cpuset.cpus.exclusive",
- 	[PERR_INVPARENT] = "Parent is an invalid partition root",
- 	[PERR_NOTPART]   = "Parent is not a partition root",
--	[PERR_NOTEXCL]   = "Cpu list in cpuset.cpus not exclusive",
- 	[PERR_NOCPUS]    = "Parent unable to distribute cpu downstream",
- 	[PERR_HOTPLUG]   = "No cpu available due to hotplug",
- 	[PERR_CPUSEMPTY] = "cpuset.cpus and cpuset.cpus.exclusive are empty",
-@@ -140,9 +139,9 @@ static cpumask_var_t cpuset_scratch_mask;
-  */
+HDT is configured by a separate init step and is not touched by this
+change.
+---
+ net/bluetooth/hci_sync.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index ece4d8e44713..cc0abfc6a3d8 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -5739,9 +5739,11 @@ static int hci_le_set_default_phy_sync(struct hci_dev *hdev)
+ {
+ 	struct hci_cp_le_set_default_phy cp;
  
- /*
-- * For local partitions, update to subpartitions_cpus & isolated_cpus is done
-- * in update_parent_effective_cpumask(). For remote partitions, it is done in
-- * the remote_partition_*() and remote_cpus_update() helpers.
-+ * When a local or remote partition takes CPUs from or gives CPUs back to
-+ * its parent, subpartitions_cpus & isolated_cpus are updated in the
-+ * partition_enable(), partition_disable() and partition_update() helpers.
-  */
- /*
-  * Exclusive CPUs distributed out to local or remote sub-partitions of
-@@ -690,21 +689,6 @@ static inline bool xcpus_empty(struct cpuset *cs)
- 	       cpumask_empty(cs->exclusive_cpus);
- }
- 
--/*
-- * cpusets_are_exclusive() - check if two cpusets are exclusive
-- *
-- * Return true if exclusive, false if not
-- */
--static inline bool cpusets_are_exclusive(struct cpuset *cs1, struct cpuset *cs2)
--{
--	struct cpumask *xcpus1 = user_xcpus(cs1);
--	struct cpumask *xcpus2 = user_xcpus(cs2);
--
--	if (cpumask_intersects(xcpus1, xcpus2))
--		return false;
--	return true;
--}
--
- /**
-  * cpus_excl_conflict - Check if two cpusets have exclusive CPU conflicts
-  * @trial:	the trial cpuset to be checked
-@@ -1147,17 +1131,6 @@ void cpuset_update_tasks_cpumask(struct cpuset *cs, struct cpumask *new_cpus)
- 	css_task_iter_end(&it);
- }
- 
--/*
-- * Commands for update_parent_effective_cpumask
-- */
--enum partition_cmd {
--	partcmd_enable,		/* Enable partition root	  */
--	partcmd_enablei,	/* Enable isolated partition root */
--	partcmd_disable,	/* Disable partition root	  */
--	partcmd_update,		/* Update parent's effective_cpus */
--	partcmd_invalidate,	/* Make partition invalid	  */
--};
--
- static void update_sibling_cpumasks(struct cpuset *parent, struct cpuset *cs,
- 				    struct tmpmasks *tmp);
- 
-@@ -1628,7 +1601,7 @@ static int compute_trialcs_excpus(struct cpuset *trialcs, struct cpuset *cs)
-  * This has the side effect of invalidating valid child partition roots,
-  * if necessary. Since it is called from either cpuset_hotplug_update_tasks()
-  * or update_cpumasks_hier() where parent and children are modified
-- * successively, we don't need to call update_parent_effective_cpumask()
-+ * successively, we don't need to call local_partition_update()
-  * and the child's effective_cpus will be updated in later iterations.
-  */
- static void compute_partition_effective_cpumask(struct cpuset *cs,
-@@ -2153,319 +2126,6 @@ static int local_partition_update(struct cpuset *cs, struct cpumask *xcpus,
- 	return PERR_NONE;
- }
- 
--/**
-- * update_parent_effective_cpumask - update effective_cpus mask of parent cpuset
-- * @cs:      The cpuset that requests change in partition root state
-- * @cmd:     Partition root state change command
-- * @newmask: Optional new effective xcpus for partcmd_update
-- * @tmp:     Temporary addmask and delmask
-- * Return:   0 or a partition root state error code
-- *
-- * For partcmd_enable*, the cpuset is being transformed from a non-partition
-- * root to a partition root. The effective_xcpus (cpus_allowed if
-- * effective_xcpus not set) mask of the given cpuset will be taken away from
-- * parent's effective_cpus. The function will return 0 if all the CPUs listed
-- * in effective_xcpus can be granted or an error code will be returned.
-- *
-- * For partcmd_disable, the cpuset is being transformed from a partition
-- * root back to a non-partition root. Any CPUs in effective_xcpus will be
-- * given back to parent's effective_cpus. 0 will always be returned.
-- *
-- * For partcmd_update, if the optional newmask is specified, the cpu list is
-- * to be changed from effective_xcpus to newmask. Otherwise, effective_xcpus
-- * will be computed and a valid partition will be invalidated if it is the new
-- * cpumask is empty. The cpuset should either be a valid or invalid partition
-- * root. The partition root state may change from valid to invalid or vice
-- * versa.
-- *
-- * For partcmd_invalidate, the current partition will be made invalid.
-- *
-- * The partcmd_enable* and partcmd_disable commands are used by
-- * update_prstate(). An error code may be returned and the caller will check
-- * for error.
-- *
-- * The partcmd_update command is used by update_cpumasks_hier() with newmask
-- * NULL and update_cpumask() with newmask set. The partcmd_invalidate is used
-- * by update_cpumask() with NULL newmask. In both cases, the callers won't
-- * check for error and so partition_root_state and prs_err will be updated
-- * directly.
-- */
--static int __maybe_unused update_parent_effective_cpumask(struct cpuset *cs, int cmd,
--							  struct cpumask *newmask,
--							  struct tmpmasks *tmp)
--{
--	struct cpuset *parent = parent_cs(cs);
--	int adding;	/* Adding cpus to parent's effective_cpus	*/
--	int deleting;	/* Deleting cpus from parent's effective_cpus	*/
--	int old_prs, new_prs;
--	int part_error = PERR_NONE;	/* Partition error? */
--	int parent_prs = parent->partition_root_state;
--	bool nocpu;
--
--	lockdep_assert_cpuset_lock_held();
--	WARN_ON_ONCE(is_remote_partition(cs));	/* For local partition only */
--
--	/*
--	 * new_prs will only be changed for the partcmd_update and
--	 * partcmd_invalidate commands.
--	 */
--	adding = deleting = false;
--	old_prs = new_prs = cs->partition_root_state;
--
--	if (cmd == partcmd_invalidate) {
--		if (is_partition_invalid(cs))
--			return 0;
--
--		/*
--		 * Make the current partition invalid.
--		 */
--		if (is_partition_valid(parent))
--			adding = cpumask_and(tmp->addmask,
--					     cs->effective_xcpus,
--					     parent->effective_xcpus);
--		if (old_prs > 0)
--			new_prs = -old_prs;
--
--		goto write_error;
--	}
--
--	/*
--	 * The parent must be a partition root.
--	 * The new cpumask, if present, or the current cpus_allowed must
--	 * not be empty.
--	 */
--	if (!is_partition_valid(parent)) {
--		return is_partition_invalid(parent)
--		       ? PERR_INVPARENT : PERR_NOTPART;
--	}
--	if (!newmask && xcpus_empty(cs))
--		return PERR_CPUSEMPTY;
--
--	/*
--	 * Except for partcmd_disable and non-NULL newmask, use delmask
--	 * to compute the current effective xcpus value and use it for
--	 * tasks_nocpu_error check.
--	 */
--	if ((cmd != partcmd_disable) && !newmask) {
--		compute_excpus(cs, tmp->delmask);
--		nocpu = tasks_nocpu_error(parent, cs, tmp->delmask);
--	}
--
--	if (newmask) {
--		/*
--		 * Empty cpumask is not allowed
--		 */
--		if (cpumask_empty(newmask)) {
--			part_error = PERR_CPUSEMPTY;
--			goto write_error;
--		}
--		if ((parent_prs == PRS_ISOLATED) && (old_prs == -PRS_ROOT)) {
--			part_error = PERR_ISOPARENT;
--			goto write_error;
--		}
--
--		/*
--		 * partcmd_update with newmask:
--		 *
--		 * Compute add/delete mask to/from effective_cpus
--		 *
--		 * For valid partition:
--		 *   addmask = effective_xcpus & ~newmask
--		 *			      & parent->effective_xcpus
--		 *   delmask = newmask & ~effective_xcpus
--		 *		       & parent->effective_xcpus
--		 *
--		 * For invalid partition:
--		 *   delmask = newmask & parent->effective_xcpus
--		 *   The partition may become valid soon.
--		 *
--		 * Note that the no-cpu check is not repeated here:
--		 * validate_partition() has already evaluated
--		 * tasks_nocpu_error() with this very mask, and a failing
--		 * write is routed to partcmd_invalidate instead.
--		 */
--		if (is_partition_invalid(cs)) {
--			adding = false;
--			deleting = cpumask_and(tmp->delmask,
--					newmask, parent->effective_xcpus);
--		} else {
--			cpumask_andnot(tmp->addmask, cs->effective_xcpus, newmask);
--			adding = cpumask_and(tmp->addmask, tmp->addmask,
--					     parent->effective_xcpus);
--
--			cpumask_andnot(tmp->delmask, newmask, cs->effective_xcpus);
--			deleting = cpumask_and(tmp->delmask, tmp->delmask,
--					       parent->effective_xcpus);
--		}
--
--		/*
--		 * The new CPUs to be removed from parent's effective CPUs
--		 * must be present.
--		 */
--		if (deleting) {
--			cpumask_and(tmp->new_cpus, tmp->delmask, cpu_active_mask);
--			WARN_ON_ONCE(!cpumask_subset(tmp->new_cpus, parent->effective_cpus));
--		}
--	} else {
--		/*
--		 * partcmd_update w/o newmask
--		 *
--		 * delmask = newly computed effective xcpus value
--		 *
--		 * This can be called from:
--		 * 1) update_cpumasks_hier()
--		 * 2) cpuset_hotplug_update_tasks()
--		 *
--		 * Check to see if it can be transitioned from valid to
--		 * invalid partition or vice versa.
--		 *
--		 * A partition error happens when parent has tasks and all
--		 * its effective CPUs will have to be distributed out.
--		 */
--		nocpu |= cpumask_empty(tmp->delmask);
--		if (nocpu) {
--			part_error = PERR_NOCPUS;
--			if (is_partition_valid(cs))
--				adding = cpumask_and(tmp->addmask,
--						     cs->effective_xcpus,
--						     parent->effective_xcpus);
--		} else if ((parent_prs == PRS_ISOLATED) &&
--			   ((old_prs == PRS_ROOT) || (old_prs == -PRS_ROOT))) {
--			/* Parent partition state changed to PRS_ISOLATED */
--			part_error = PERR_ISOPARENT;
--			if (old_prs == PRS_ROOT) {
--				cpumask_copy(tmp->addmask, cs->effective_xcpus);
--				adding = true;
--			}
--		} else if (is_partition_valid(cs) &&
--			   !cpumask_equal(tmp->delmask, cs->effective_xcpus)) {
--			/*
--			 * If there is an expansion of parent's effective_xcpus,
--			 * we may take more xcpus from parent. The parent's
--			 * effective_cpus should still have active CPUs or nocpu
--			 * should have been set. We also need to do a
--			 * housekeeping check for an isolated child with root
--			 * parent to make sure that it won't exhaust all the
--			 * active housekeeping CPUs.
--			 */
--			cpumask_andnot(tmp->addmask, cs->effective_xcpus, tmp->delmask);
--			if ((parent_prs == PRS_ROOT) && (old_prs == PRS_ISOLATED)) {
--				part_error = prstate_housekeeping_conflict(old_prs, parent_prs,
--								tmp->delmask, tmp->addmask);
--				if (part_error)
--					adding = cpumask_and(tmp->addmask, cs->effective_xcpus,
--							     tmp->delmask);
--			}
--			if (!part_error)
--				deleting = cpumask_andnot(tmp->delmask, tmp->delmask,
--							  cs->effective_xcpus);
--		} else if (is_partition_invalid(cs)) {
--			struct cgroup_subsys_state *css;
--			struct cpuset *child;
--			bool exclusive = true;
--
--			/*
--			 * Convert invalid partition to valid has to pass the
--			 * cpu exclusivity test when cpuset.cpus.exclusive is
--			 * empty as well as the housekeeping check.
--			 */
--			part_error = prstate_housekeeping_conflict(cs->partition_root_state,
--							parent_prs, tmp->delmask, NULL);
--			if (part_error)
--				goto write_error;
--
--			if (cpumask_empty(cs->exclusive_cpus)) {
--				rcu_read_lock();
--				cpuset_for_each_child(child, css, parent) {
--					if (child == cs)
--						continue;
--					if (!cpusets_are_exclusive(cs, child)) {
--						exclusive = false;
--						break;
--					}
--				}
--				rcu_read_unlock();
--			}
--			if (exclusive)
--				deleting = !cpumask_empty(tmp->delmask);
--			else
--				part_error = PERR_NOTEXCL;
--		}
--	}
--
--write_error:
--	if (part_error)
--		WRITE_ONCE(cs->prs_err, part_error);
--
--	if (cmd == partcmd_update) {
--		/*
--		 * Check for possible transition between valid and invalid
--		 * partition root.
--		 */
--		switch (cs->partition_root_state) {
--		case PRS_ROOT:
--		case PRS_ISOLATED:
--			if (part_error)
--				new_prs = -old_prs;
--			break;
--		case PRS_INVALID_ROOT:
--		case PRS_INVALID_ISOLATED:
--			if (!part_error)
--				new_prs = -old_prs;
--			break;
--		}
--	}
--
--	if (!adding && !deleting && (new_prs == old_prs))
--		return 0;
--
--	/*
--	 * Change the parent's effective_cpus & effective_xcpus (top cpuset
--	 * only).
--	 *
--	 * Newly added CPUs will be removed from effective_cpus and
--	 * newly deleted ones will be added back to effective_cpus.
--	 */
--	if (old_prs < 0 && new_prs > 0) {
--		/*
--		 * An invalid partition becomes valid again, its effective_xcpus
--		 * was cleared or recomputed when it was invalidated.
--		 */
--		partition_enable(cs, parent, new_prs, tmp->delmask);
--	} else {
--		spin_lock_irq(&callback_lock);
--		if (old_prs != new_prs)
--			cs->partition_root_state = new_prs;
--
--		/*
--		 * Adding to parent's effective_cpus means deletion CPUs from cs
--		 * and vice versa.
--		 */
--		if (adding)
--			partition_xcpus_del(old_prs, parent, tmp->addmask);
--		if (deleting)
--			partition_xcpus_add(new_prs, parent, tmp->delmask);
--
--		spin_unlock_irq(&callback_lock);
--	}
--
--	if (adding || deleting) {
--		cpuset_update_tasks_cpumask(parent, tmp->addmask);
--		update_sibling_cpumasks(parent, cs, tmp);
--	}
--
--	/*
--	 * For partcmd_update without newmask, it is being called from
--	 * cpuset_handle_hotplug(). Update the load balance flag and
--	 * scheduling domain accordingly.
--	 */
--	if ((cmd == partcmd_update) && !newmask)
--		update_partition_sd_lb(cs, old_prs);
--
--	notify_partition_change(cs, old_prs);
--	return 0;
--}
--
- /*
-  * update_cpumasks_hier - Update effective cpumasks and tasks in the subtree
-  * @cs:  the cpuset to consider
-@@ -2528,7 +2188,7 @@ static void update_cpumasks_hier(struct cpuset *cs, struct tmpmasks *tmp,
- 		/*
- 		 * A partition with no effective_cpus is allowed as long as
- 		 * there is no task associated with it. Call
--		 * update_parent_effective_cpumask() to check it.
-+		 * local_partition_update() to check it.
+-	if (!(hdev->commands[35] & 0x20)) {
+-		/* If the command is not supported it means only 1M PHY is
+-		 * supported.
++	if (!(hdev->commands[35] & 0x20) ||
++	    !(le_2m_capable(hdev) || le_coded_capable(hdev))) {
++		/* If the command is not supported, or neither 2M nor Coded PHY
++		 * is, it means only 1M PHY is supported and there is nothing
++		 * to set.
  		 */
- 		if (is_partition_valid(cp) && cpumask_empty(tmp->new_cpus)) {
- 			update_parent = true;
-@@ -2552,8 +2212,8 @@ static void update_cpumasks_hier(struct cpuset *cs, struct tmpmasks *tmp,
- 
- update_parent_effective:
- 		/*
--		 * update_parent_effective_cpumask() should have been called
--		 * for cs already in update_cpumask(). We should also call
-+		 * cpuset_update_tasks_cpumask() will be called for tasks in cs
-+		 * if cs->effective_cpus changes. We should also call
- 		 * cpuset_update_tasks_cpumask() again for tasks in the parent
- 		 * cpuset if the parent's effective_cpus changes.
- 		 */
--- 
-2.34.1
+ 		hdev->le_tx_def_phys = HCI_LE_SET_PHY_1M;
+ 		hdev->le_rx_def_phys = HCI_LE_SET_PHY_1M;
+
+---
+base-commit: 683a8aa7362c3f582dae07ffc7ffe2cfe8c6c845
+change-id: 20261212-bt-phy-fix-7a8310192157
+
+Best regards,
+--  
+Łukasz Lebiedziński <kernel@lvkasz.us>
 
