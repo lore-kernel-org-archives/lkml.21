@@ -1,69 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.44.14.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797099117;
-	b=2IwfKDQlFfckYzAIiwCF4Xwpq/l93v+FLTX613QhHqd+01FdwA85JCRuQeoTZ027ITsy
-	 9m3psvhaC6oCgXu4s+v+R4/YXwHNubKaHnCis1c4NtQ+8gplBkuDjOiPpxFJmgrxL+u32
-	 jSMv0GxihEeREwViGZnseE5P16LXtjQPOHFlDWOw3meLn1hAX/KUjt2p3fwTdrsNlYegB
-	 afCFykxqcLERwRJHYl4hxxeKEovJ5xS64tfkYKF9Vid8rXiU9U3VVahMQXz/n5vkbnOn/
-	 WgPGQw9vp1nWeA692hnX8zRlijckBCzMjF8xUoYbxySmbasz4w/OgI1qSp08UlZkYiw==
+	t=1797099163;
+	b=1b3t653h4ry53XF77zVfy+J2nQlolNGm/hwhRh22C4LoYtQ/bP9vo8jbHz3ZAq3M9k8U
+	 avPxuBdK/3VfvoE/00PVoaOP0ldDO5EKwRNQikiC3RcU6huIP61gq93V375g5nlIMcp+s
+	 OoONyUubpZA+qixH8QpUqhVwQyul+diGwdPFM8TqdpLHi0+tl58aWC9mNi0CrfV4aI35N
+	 NmeHHjh/xxmQS5OPWjfCX6AgbpSzuc0Vo40NJnndkDdwX9w25Vqj4MRT1Mmq/UV1VYqNu
+	 09qq0MRe/JUr4c88M+z6bcuvAHsO02EL6pUL8pmpr6o2vTfcjAEUCiPWiBMMQeCT3bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797099117;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=uxUHEK7/kLPn2Lkz1SoAg9fIC9XSflK0jowsovGCAQw=;
-	b=fWaA7YZjx6/azGHB0z64gEV6wGPP8COVNSRtDbBQF1AyVLQmOFwgAmSHndIRvNyxlM4M
-	 xlO6IFHT3kOsZs4/g/U5GqCbtdIrWkBRZJeWZE9aUzA362xU4JUx6w4ywevfEDEaQdnxQ
-	 Nlx26R9b0WYaX4OpRJNv1bnmjDjsKkaONf791nzNX2iyAdLeIbVAKqfoFYaSs6IEZ3Qea
-	 Ad/MLaHzsqL2blFe5V0cW3ULHNN48xJdHGC2BwpUGr6J4KmyL5qGS6AycAt7WchHatfcj
-	 jc234A5OXciU5JJwY89OCpH7PiiwBVafMmgsINZJkMJ/SzzuIeX8oiL0A3fEJhqpJQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797099163;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=lkiYfF4GMc3d1POj1KxBaWt6OMKGv5hGGIAY4YEY2Bg=;
+	b=YOpgM2H49kGxujRXj2vstIX9OX9YEVW/Jc/En2hd/M0wQuC9kVGaRCP7iB69atPg+5PE
+	 Jlwct1o/szhqOECKyHCT0UnlrYfPxQczAOsRjtdCscCM0P+zXKRifZ6FFXhLt6ollPv/x
+	 Hu++hokK2jYvzFVgguNCJ+BDGYdeB7lckZtnGhZpII4GIf3uTAbWaIr0W81oa+gTIuc5g
+	 m6+U07eYDCKrB60d62jVykQeUZ/N6oPC2auK6kva5wTYe/PPNf2TTW+HJD4Sn4Od0Lj6w
+	 Zm2UxdI8tVSBuVSDYSEOdVsD81pfyQVcWSd/xICdWUxDAeBpfLsd6sAVscl5kEmB34g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mfthesun.ru;
-	spf=pass smtp.mailfrom=mfthesun.ru;
-	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=paQlOhWP;
-	arc=none smtp.remote-ip=31.44.14.19
-Received: from forward503d.mail.yandex.net (forward503d.mail.yandex.net [31.44.14.19])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iTr1dBRz;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Fy8Gk6y2;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A04F2606A31D;
-	Sat, 12 Dec 2026 18:11:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A04F2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mfthesun.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mfthesun.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E34FA606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 18:12:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E34FA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=paQlOhWP
-Received: from mail-nwsmtp-smtp-production-main-68 (mail-nwsmtp-smtp-production-main-68.yp-c.yandex.net)
-	by forward503d.mail.yandex.net (postfix) with ESMTPS id 6E568100036;
-	Sat, 12 Dec 2026 21:11:53 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-68 with ESMTPSA id nBaTRIcWFqM0-6PTMQss8;
-	Sat, 12 Dec 2026 21:11:52 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mfthesun.ru; s=mail;
-	t=1797099112; bh=uxUHEK7/kLPn2Lkz1SoAg9fIC9XSflK0jowsovGCAQw=;
-	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
-	b=paQlOhWPKrwt01JJQADIUGlPHzqrdNAqqEYFOoyAeoQFZNsIrSyaRGiVaY3y/lbev
-	 /mtwj2UPl6ON+kv+lD2BZyQYcIyhJZiaY32R3GC1L9Rrnjaff2WZk9VM/FObih1yBB
-	 y+GlYRN0A8rA8HXXKILFb2y4hSAwKoDwxzWLlB5g=
-Authentication-Results: mail-nwsmtp-smtp-production-main-68; dkim=pass header.i=@mfthesun.ru
-From: Denis Yakovlev <denis@mfthesun.ru>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	=?UTF-8?q?Eren=20=C3=96zen?= <erenozen@protonmail.com>,
-	Fuwei Xie <12313607@mail.sustech.edu.cn>,
-	Nikita Dubrovskih <testname142@gmail.com>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Denis Yakovlev <mfthesun@vivaldi.net>
-Subject: [PATCH v7 1/4] platform/x86: huawei-wmi: add touchpad toggle keys
-Date: Sat, 12 Dec 2026 21:08:40 +0300
-Message-ID: <20261212180843.352993-2-denis@mfthesun.ru>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212180843.352993-1-denis@mfthesun.ru>
-References: <20261212180843.352993-1-denis@mfthesun.ru>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iTr1dBRz;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Fy8Gk6y2
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BC58Wdf3027562
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 18:12:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	lkiYfF4GMc3d1POj1KxBaWt6OMKGv5hGGIAY4YEY2Bg=; b=iTr1dBRzZOBRFWeg
+	D6ZszMOBzta0QVw5jQFWwxIGgh82igwwkY8kFpBprFqvUnPH5mykbEGxuQr2CYWs
+	zQG74yromET/mpdf8XCPNg7FtIBW7OqciAC8c6+Ji1PwAjVl105vN2+SrxW3Kzwg
+	g+J9Drdc69UfiyOAsc5NlA6W7gISzpWz32OAYzizS0KA5gGkKRklSZUA3nUSgbKo
+	FvbGT08YTujsuDGmhgbui6vZiw+XuWUZY2i9ktQwWa4jU6VZnGXf6vSy87iRnx2T
+	jNjv+ZVL5Ln/rTvG0HMkqp2veFydwhYLo+HvNuEhquY6/bMFdF6S9YbLpFP3dKCZ
+	kDTPfQ==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgykv979x-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 18:12:42 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-544019b1831so40401381cf.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 10:12:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797099161; x=1797703961; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lkiYfF4GMc3d1POj1KxBaWt6OMKGv5hGGIAY4YEY2Bg=;
+        b=Fy8Gk6y29mka/L+EvsYHUiZtzbmf1/K1+vhjlp5YYJFyk2yjTEO+xshTwh4unWb0LV
+         6cUXXCojPQfyQ01aAf78aWR7ticuFuaR1NtVkoPAWVwwrhmoFGftR4igfMr+zAlzRjFi
+         u25F42SMErNMciGilsw19Be+k6g5cHacAyVviRgcCaT3BfdSzJXjE51iGfsHJG5lC8Lh
+         4a0GgMsicXLSGYyDxFDYB2JXLVR/qNwJ72F/bLrwVPVgLXkdmLG4u3nHgfzlbamygNsK
+         tY+NfkN2oYdjsMvLLM+dvstzVdLpd7OYG5YBYCgx2fotK96Z8fmKDdkk9zwVZBR7/2Xw
+         kf6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797099161; x=1797703961;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=lkiYfF4GMc3d1POj1KxBaWt6OMKGv5hGGIAY4YEY2Bg=;
+        b=pxF5D+MGxvshjQWaQ/J8gCG11T/PW8fh4QoKuZxivdsWOrh4EUjPEbhRUyf4V/zMEp
+         OwJuDpgTMoPVIJHfP2zhKxKR8jC180gFqskRg7nRlomFBOMescYK5m2L7wo4AKanqZBT
+         ru3ARn/QWp0oKHXvKh1A1KxV/fOPR8M+hesFpkc6+kBMKeXGzwFV2zL7J+i6fJhA7/6W
+         AqCkmcn/tIRsD+0rV7hvCCHsnqSQ5gl7ivxIxhasb8g1K5l8l+JSyP5X0jnU2jIFVHdC
+         M64AWeFZZ6fiZVw/jpBPaFqISgvXToDJo+oYZuCBvinABGZv3eV+OFET8ZOJVfT+9EPn
+         /Uxw==
+X-Forwarded-Encrypted: i=1; AL+hErFkrE0/CRTSAU3PB9r1bpQ9f0sM85qpmAyc3K7aiQFy39iXK9OQ8/D/mgLph/6u4Gqdd2g3aTELam3mV8c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8XMQxFQcYY1nzpHdhi/J4wiKlTgz8vbU032fpyfYjONiFDgZ1c
+	uRUN8+R2BoKxDGydQDzCXkhjHajFRc/srbeADDTUQy/1c4i1AtHcVC9cO1DjX9gSy6Dcnwf0GmN
+	G4ZMljuj958GGhxOUeAfFNYbegZncKmDxbuUzZjHLhka2CRA3UHkbJmTZ8PL6r4WOZFw=
+X-Gm-Gg: AZFdTZcl2RwUc7Stfj9urqjP7HkJatMsZ3D4yH4GJRACb/Lm//hR8kZMfo77/u/Htma
+	DeVxVkny3pReiptSdn7E3WF0saRMY4YjMv3j7Iux+5ZrrgY3OHQFSZhzCNiLh3rpQzAbuw5A4NB
+	QZ2jQBDEkJPooRW1qhqQjzsoSXCuMpF9ksksdB+5flGms+J758HdJ2b2hB7FQs1WXLajs3qEnM6
+	8/26SzHs3VlsWlAapMh/rLQb45UH0q1I5qjYOx7b7EHTAL5EfBk0hX+dcjgy1KIXvCY2ytiXkCs
+	PGhX6+LnBEsLWT/MwwVIaWLNgvOpiAxe6dAubs8ku6uJRyha2rkH4Wi6kWu9hrq4XA6NHCR9sfD
+	sRU1aHkgRBCn4ZyL6S/wEYEoAHDYLRDWvKqdd8TQqRZmHfnWyz8j3/Ak3K4y+Zs8fryJ51MGHLk
+	mz/ooqVOT3gy6fTe9Lg5Cw3t+BoMbn291Aa0as6uE0WBlvybcAwRKU7VVT4P3Bjw==
+X-Received: by 2002:ac8:5992:0:b0:535:2794:851c with SMTP id d75a77b69052e-55ea9d94f9amr32104841cf.39.1797099160912;
+        Sat, 12 Dec 2026 10:12:40 -0800 (PST)
+X-Received: by 2002:ac8:5992:0:b0:535:2794:851c with SMTP id d75a77b69052e-55ea9d94f9amr32104501cf.39.1797099160451;
+        Sat, 12 Dec 2026 10:12:40 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51ae13c7esm235174e87.11.2026.12.12.10.12.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 10:12:39 -0800 (PST)
+Date: Sat, 12 Dec 2026 20:12:37 +0200
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+To: Nicolas Dufresne <nicolas@ndufresne.ca>
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Hans Verkuil <hverkuil+cisco@kernel.org>, linux-media@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/5] media: iris: sort out the 10-bit support on HFI Gen1
+Message-ID: <irlapietufglwspmz3r4cgkgxoyuzwh5uomvvf4kdyyu7yhhog@ukcxbeibfbej>
+References: <20261206-b4-iris-gen1-10bit-v1-0-a01a8b901ce1@oss.qualcomm.com>
+ <55da4e709ffb199b2e3e661cc81459de0b7d1261.camel@ndufresne.ca>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,46 +126,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <55da4e709ffb199b2e3e661cc81459de0b7d1261.camel@ndufresne.ca>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA3MiBTYWx0ZWRfX+YtOU44nfM6Y
+ Ynn7c2VlAGVhdeoXuljnJ8oAOCT75iP8m5RrRpdeJaJtZ28IdjYCd2jwcF3ecCeRM6ah1tfeBRj
+ uMHySwWNUpow2aAM8UchqVtPJOz4l9g=
+X-Authority-Analysis: v=2.4 cv=c/8+0h9l c=1 sm=1 tr=0 ts=6b1d8e9a cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=xqWC_Br6kY4A:10 a=8nJEP1OIZ-IA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=EUspDBNiAAAA:8
+ a=sG__LmZMd8-NzKpndacA:9 a=3ZKOabzyN94A:10 a=wPNLvfGTeEIA:10
+ a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-ORIG-GUID: RPX0AtPVsmJjpgFNGHLiaBzn8IV6boV1
+X-Proofpoint-GUID: RPX0AtPVsmJjpgFNGHLiaBzn8IV6boV1
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA3MiBTYWx0ZWRfXzKQbSJoTK5H/
+ zT7He6MI51f9E1//UF8J/iKbw1+0qPCfw2EK5QqpGOHvbPwLsGCR6eNVQQtDJZGc7dFROQe5KRX
+ pZgPfgPyavEBAvQJGSGsK9vQlNwXeeLQVfAinVKMxOfy5bZCvG1XyV6F3LykgxgPdNDxYpBV5WY
+ 5fOH7rq3b7/G0Hh5MlRg1VC9Jwls2r4aBodriQnn+SbixntcRFK21rTriFc8UWHz0VQsTZXsuK4
+ m8sp3m3NocnsBPhEai5aOEcMb8/uNg23BXMocxi4uwkXYmMy/voLFdgavDpiQiT8nxIaZVDnf+D
+ F7+8uigoclMHoa1yXEanBdjy9Uv4UnqfaGmKk1uEOS7GYqkYq1RXUMZCIMcm0raWE9j1IDFRLtz
+ KPmTLU/CECkXbEg69ARFH2uviYhlVpAQJ5NJAeb+OlOmUYZNxd2pU8NMkDqsrVKGfpWms68OAsd
+ PvOoLahJ2oxnVmO2DXQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 lowpriorityscore=0 bulkscore=0 spamscore=0
+ priorityscore=1501 adultscore=0 clxscore=1015 malwarescore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612120072
 
-From: Denis Yakovlev <mfthesun@vivaldi.net>
+On Mon, Dec 07, 2026 at 10:32:45AM -0500, Nicolas Dufresne wrote:
+> Le dimanche 06 décembre 2026 à 01:09 +0200, Dmitry Baryshkov a écrit :
+> > Implement missing bits and pieces to properly handle P010, QC010C
+> > (P030+UBWC) and NV21 on HFI Gen1 platforms. 
+> > 
+> > Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> > ---
+> > Dmitry Baryshkov (5):
+> >       media: iris: give the gen1 encoder the visible frame size
+> >       media: iris: decode 10-bit streams on HFI gen1 platforms
+> >       media: iris: add NV21 encoder input
+> >       media: iris: size the encoder buffers for 10-bit input
+> >       media: iris: encode from P010 and QC10C
+> > 
+> >  drivers/media/platform/qcom/iris/iris_buffer.c     |  4 +
+> >  .../platform/qcom/iris/iris_hfi_gen1_command.c     | 80 ++++++++++++++-----
+> >  .../platform/qcom/iris/iris_hfi_gen1_defines.h     |  8 ++
+> >  .../platform/qcom/iris/iris_hfi_gen1_response.c    | 34 +++++++-
+> >  .../platform/qcom/iris/iris_hfi_gen2_command.c     | 38 ++++-----
+> >  drivers/media/platform/qcom/iris/iris_venc.c       | 91 +++++++++++++++++-----
+> >  drivers/media/platform/qcom/iris/iris_vpu_buffer.c | 36 +++++----
+> >  7 files changed, 218 insertions(+), 73 deletions(-)
+> > ---
+> > base-commit: 3191063649dbf7c0d0b768e1f3655e4c5fc6edb5
+> > change-id: 20261125-b4-iris-gen1-10bit-fdf18085c4e6
+> > prerequisite-change-id: 20260708-iris-vp8-8130cdae989d:v2
+> > prerequisite-patch-id: 626f96eadaad3cbdbb42fb21afbb1bf84deb3c78
+> > prerequisite-patch-id: 4bf69def16b7dba300d296532d15e98e249d3a2e
+> 
+> [ . . . few hundred more ]
+> 
+> Seriously!? what is this based on?
 
-On the HONOR MagicBook Pro 16 (2024, DRA-XX) the touchpad key (F3)
-is handled by the embedded controller: it enables or disables the
-touchpad itself and then reports the new state through the HWMI
-event GUID as 0x2a3 (touchpad off) or 0x283 (touchpad on).
+I had an older branch tracked as the b4's base-commit.
 
-Map them to KEY_TOUCHPAD_ON and KEY_TOUCHPAD_OFF so userspace can
-reflect the touchpad state (e.g. desktop OSD).
-
-Tested on HONOR MagicBook Pro 16 DRA-XX.
-
-Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
----
- drivers/platform/x86/huawei-wmi.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
-index 96ee9a97c..6671bdca1 100644
---- a/drivers/platform/x86/huawei-wmi.c
-+++ b/drivers/platform/x86/huawei-wmi.c
-@@ -75,6 +75,7 @@ static struct huawei_wmi *huawei_wmi;
- static const struct key_entry huawei_wmi_keymap[] = {
- 	{ KE_KEY,    0x281, { KEY_BRIGHTNESSDOWN } },
- 	{ KE_KEY,    0x282, { KEY_BRIGHTNESSUP } },
-+	{ KE_KEY,    0x283, { KEY_TOUCHPAD_ON } },
- 	{ KE_KEY,    0x284, { KEY_MUTE } },
- 	{ KE_KEY,    0x285, { KEY_VOLUMEDOWN } },
- 	{ KE_KEY,    0x286, { KEY_VOLUMEUP } },
-@@ -91,6 +92,8 @@ static const struct key_entry huawei_wmi_keymap[] = {
- 	{ KE_IGNORE, 0x293, { KEY_KBDILLUMTOGGLE } },
- 	{ KE_IGNORE, 0x294, { KEY_KBDILLUMUP } },
- 	{ KE_IGNORE, 0x295, { KEY_KBDILLUMUP } },
-+	/* Touchpad disabled by the EC, see 0x283 */
-+	{ KE_KEY,    0x2a3, { KEY_TOUCHPAD_OFF } },
- 	// Ignore Ambient Light Sensoring
- 	{ KE_KEY,    0x2c1, { KEY_RESERVED } },
- 	{ KE_END,	 0 }
 -- 
-2.53.0
-
+With best wishes
+Dmitry
