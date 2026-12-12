@@ -1,79 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797071880;
-	b=13Z4v9tK0ZwM2DorxyrDg8CZnBUAL0utYJ8c2fqUovx3pLC2k6cmR3fdblStXuNZoKyT
-	 VPqWKicf5htnzR4uDQDM9SqW8X5jwO9yYWqDlOe0yg6x0qcPsJoSnN5uj1bi4yUvitnZn
-	 qxEAuYAuteTGQm7KsuChg6Vv0ZaXboIdOsKGYgeFslN896YIsOydXI3k0hA8tb/U0PGmG
-	 vTcKPwGNsCV/BGDN7RBAtHOY2wpGvTkYk62HxOcp8CmOWFyTbmhE7PLvLz8CHTB7zc8oR
-	 S54Ngc2pDPesnyLTAXbfq79vF4Jvja3jWDLnwNhslf1yDejUcGvGtp/kWcXdR/Zdajg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797071880;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BeXe1Xp9Di09mU7ohVtydaTi+hMSnm3FhJZYoE3Q5A0=;
-	b=bLfE71JdR2F2UZfdBioTifHOHp+duXkf96k7nuzZ9Iwf29HF50k/oqlgXIhrqFRi2mgX
-	 n2zDw9sTws+NINjQeLXEStoUqGcGssFOZlo18sniV2e7TD0BgCrhmXGOnSGb0EAV0bxAr
-	 Jb6hD87jNEEVfKm9BckwDXgBBT4/GZ8gZLW8rL/ODdfVfKS3zj55allGA8eg5CW+nUbNF
-	 4PAGlZJ6/LBWSCYbPY5KoApTnImLSOxQs2QaAKAdQkocZfGRIsZgO66eG4NdXoO3DafUs
-	 Ap0oHP6qFUhatk8ws3Wnrad6gUYCqw61kdBrOYg/VJFNy235PkVip4GCWpGDYNLclhQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iic7ofPU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D862606A31A;
-	Sat, 12 Dec 2026 10:38:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iic7ofPU
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797071880;
-	b=uUBByVXHB01wfdDcK//bYi6JnYcJSrrUAXe00USH1Ji4TYyGPXjTfpOBIsyXBGjjTrgo
-	 ufxeAZD1/PKVxxuvmKpJSKz6AG+WyKY3d+5plj5dZte4gvpncWrul6TU289akNTd3LXzd
-	 qO33rcOb0+hwQ9NYV1JvMGSBcDymlNWjBxxWx0rkcwCr8UncUAP1fX06PcZexQrUitoTw
-	 XPJf9pBLoM0eWodEEwk1tJ4oMmPjyPVR/gwKYSdmdV6DPPmYaBq2JIDtFNuyYoskK7tgL
-	 QaolQYLACqtfT5uDIzhwbNLs68hLD3j7Hf7w9OSRP6WdU6ouBi2etjRe+eQ4oy/7fCg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797071880;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BeXe1Xp9Di09mU7ohVtydaTi+hMSnm3FhJZYoE3Q5A0=;
-	b=c8SVcCv89yu3uv+Mhzg6RlprAVwI1ZBkxfXTQOmNg2ffO7eHNDrJJNf3SygcY5STFx/L
-	 ipkkAc350gUdRt3Otv5q54cnHJZgDxPMnj080fO0RYDeQvllWCTSWakrfotSsB1IAC28Z
-	 FuAPwpg7WYdw0PI7P7myK/1/wjVXHzB+Vgkn2SLv4NaIN+KmnhCQ6JpDahHkuSLKcbN8u
-	 jywTaM42ycK8571GVceQVb8XcyKqjchp9cRy6hx95zBPwM83KB+/3pvEDAh8wKh/o+DXL
-	 iKLM8eU0SnMvpTRiIHUQQsaqPp+hNcDJVutSb14gxPd1KQ7F7kwtSDQ0g9FD+VpHtbg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797071919;
+	b=eHiR+zSyT5yp8jhr+mYitm+J/+/54j5awEphFg3epIqURQVgSQEkClLzzquOjYj9Ui6w
+	 98301xylD5YOVT7BzWWhWXcokcD26Twb4Kb2PnnpQtjlnrDxcskw9I4SpuENxIWAgdELP
+	 QKndVbdqbiHBsAPkS1ZAdKTTnYeKw0TMCDtDH6Mtfc3rXweBEZpAXDplA8+avwF7Wr6yd
+	 py9ylIxufgqRKDtavsSMl1tZiHWphjM+AF3158UufxK4YbFrfIXsLyW5HjhuFIk8V+J8Z
+	 82mdELnzV0iokaRQyhdjIo5LsWPpxofWg5PlP9WgXQ98luebYF0todGLKSX98AKMEpQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797071919;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
+	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=UrzxrMli9MqHWWOnlxIMwADX4Cy46LE3zjc1x1f9nRU=;
+	b=LRWJHZwxwnpyZ65hewZu2GUYfe6sagErdYBySiv6GeXM63RgxJDuDoeVI2XyTEEbqhbh
+	 J/0uG9m5M2Ixn8/Ukc4+p/jI4n0M/FQ8/p6uJ2KibJVjIqOwrUUrzBmbtg7qaIZn+2YzP
+	 pkVJ/SMENDNutf//P7lgY0tbr4F3EY6RweHohhpF0GHM17lH62u3wQ/DSh69P3oXwFsz7
+	 q6XjLpbQCXVTGBawyLVoOkbzooScN0UOcoeSV8o29ONuu96fThvhoa+JEkAQkXfqsiGJg
+	 AjFko8Fr0ML5ODqnCFRAvFOrkGNyzxCVsKOhWyiN7R+ZnEsEnSE418rAaKmn6tstoQA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=emCL6RqN;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8A2D91F00936;
-	Sat, 12 Dec 2026 10:37:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797071880;
-	bh=BeXe1Xp9Di09mU7ohVtydaTi+hMSnm3FhJZYoE3Q5A0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Iic7ofPUiFP2Bu2dCgQ3kC+1u029dDZ45nhyIyQbXZdU34HeK+BwBnQej9ucAWHuf
-	 wS2ieMK/JdWK3eH+TKDl01a1l/VvPngBlLyeIpWhwHzbLxGnyFFEk+AR2j2Nz5tIJS
-	 rylbYdopz67FujkfyJ8c5LxTQRy9iwscoNa/EMw/orqmuP1RaBpVtDJRLbBcjeRPo1
-	 f8U94ZQLwLwv2pSpSYtcOnhr576WeNrKV4H9+4oc5HbYz59pUNbnHwLb8/6O9JCeQW
-	 H3hMpvXeSqSwiQZnjRQGG9Nf2y3bmI4FAmk0qw/BEPpS2NqkZK7JOyD8uGNDqg04vI
-	 yDn69zKQnzzLw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1861052DF8;
-	Sat, 12 Dec 2026 10:37:59 +0000 (UTC)
-From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Date: Sat, 12 Dec 2026 18:37:54 +0800
-Subject: [PATCH] mm/slab: always queue irq_work in defer_free() and
- defer_kfree_rcu()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25909606A325
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 10:38:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25909606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=emCL6RqN
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so13423365e9.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 02:38:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797071917; x=1797676717; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UrzxrMli9MqHWWOnlxIMwADX4Cy46LE3zjc1x1f9nRU=;
+        b=emCL6RqNzm/bByDA/xR80aKxpPfOBSNZYvvh325jekj9kBegc/bvbDtWhA0bAjQ1lg
+         4Zea3C7RDTr8lrnz3rbqKBR6yX74ri32wiZ+FogUEnFuR6M448JaITDLS6KghIJrxxb3
+         wzEATB490LBfupxqT3+VBb7wQ2pLIh6yWGEQHSpurlfk96c+wWmdfSAFe15Gau3IcrP3
+         WrRqALe+YHoJ69Wtp8kNpgWht3IKlu1UEANp/0wNPc+H9ra4NaWmbt3S7stwHTdhlGAn
+         gbw09qC/A6GRFVO7gD5PumfupGhVh5cdtGc/Fjs+mYsMSyv8n28MLTLydlli9vNA+B+s
+         MsUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797071917; x=1797676717;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UrzxrMli9MqHWWOnlxIMwADX4Cy46LE3zjc1x1f9nRU=;
+        b=JS56Xe9h/BCCQsr9HPSZSNOSslFqigGQjT0AfZsy7yngc2AIR0obvX3+OoOOhXakmw
+         hoLTY9AVGJZfmTxa2hIJ+uUqjk16u0iPf5C9aby5gzF6PHw4SbycZkB8Ob8NI2IjembB
+         dBgpcA6srumUgfgGKLmlAjBuFJxf5lDViMCkKdvn9IcXQN4Auo4x/1nbCegT2gKA8r6F
+         ZMzBxcCUOsqPjY8EKSE5MSMcMy7OVGDEuo7lJhWm6QsCl4kqTHtT7Qy43WLp2er9BB0s
+         //lEu+/+ISUGZvKV23qq52/iPAnMl99MT3aPa6eYvYXIphloqR0UrlRCPi8+yMalQzy0
+         RzDw==
+X-Forwarded-Encrypted: i=1; AL+hErHLdY5GzJqZyyBN7PsgpUOEvBqkH3ESzyTYXnT114YJgl6nIjTofdK5y6+PwWHbdq9x0ZncXfHkb0woK0g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ISw1zd9Ym2oQt1Z6dZ16Kdb4xCGA+4WpKEt5f9p+yU4El+Oe+
+	sChjqNfn3RfRb5DyP8WW93Bm4pF2wY6gFUWZlsBD02D8lLlXXAC8wSTNPxXUOapZ5mA=
+X-Gm-Gg: AZFdTZdGxatkntMaUFlcy2YFSlq8CZUg51Ck1CGHZB3nHh3ewb9eTXPO7DCxJCRBLo9
+	cn8j1oEJsVHNMA1vxkAGiQYhX++rhXFnIAjIg0YnCLA5ms2AaYdEq7fD3Gc7fUGbQnbDfvc75DJ
+	xRNpaP2n/4FlLwVlxonj+7HQdR7UT1ostDKu1ry3SbQzI5Z738H0sa3mqVWhLc7QVZDlmpJBdns
+	/oJ3GGk0PwkqLxfcg8J0tcyBllABuAz/p+C15aF4t260DnNqLqtUFXBJIbQmZqJDPHgcZ/Mzjlg
+	46Vq6S/Q3KD1Kp6uTTD9Lxxlg2PavvSVnyzH/1mcafepFTOL8CEeuqzcT2Q1fnmVDSxLDr+6PKT
+	BOCB7nGzoiTHxrHyOJeOlozK2JofDq8z35hhN0EhvgAADtcWriGVyHADnhRsQo8Ysa6zNlZeYet
+	c8rHwVLsYLzVrTRKGXJsfB4A6SPv86zdViuclYINPA/Lc0J3X9SHDT/Eceq5Fg5RSrNTzUMnPV/
+	lZUzLykPiSJRsejeTZorTx5XZ2Rq3wGQBquHsm1XE1ZIJM22KVtlJ9fII24EaHeCwCnVkmLdP3V
+	6ZchzKcmeljFtNMdcz0V9WZ98JzfDbtel6PJobfvqyhswxDAIS/bvD0540/1pl0MCATxO7gpcdP
+	DH+Fu97kttxR+1ttnOii70dnO7oRL7Q==
+X-Received: by 2002:a05:600d:82c5:b0:4bb:e751:e04d with SMTP id 5b1f17b1804b1-4bc36887537mr16348535e9.13.1797071917384;
+        Sat, 12 Dec 2026 02:38:37 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:8882:314d:f46e:10bb? ([2a01:e0a:106d:1080:8882:314d:f46e:10bb])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27beed39sm151248885e9.1.2026.12.12.02.38.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 12 Dec 2026 02:38:37 -0800 (PST)
+Message-ID: <b364fa0b-2360-4d98-a073-0c4c71947621@linaro.org>
+Date: Sat, 12 Dec 2026 11:38:35 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,144 +93,138 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-patch-fix-mm3-slub-defer-free-irqwork-v1-1-2ee9185b0454@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNSw7CMAwFr1J5jSWSokZwFcQiTRwaoD+7BaSqd
- 68py5HmzVtAiDMJXIoFmN5Zct8pmEMBofHdnTBHZbBHWxlrLA5+Cg2m/MW2LVFec42REjEmJpV
- 5/PT8xMq709mVNroYQFsDk072n+vtzzLXDwrTLw7rugHCoR9kiQAAAA==
-X-Change-ID: 20261212-patch-fix-mm3-slub-defer-free-irqwork-6a749732d7dc
-To: Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
- David Rientjes <rientjes@google.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Alexei Starovoitov <ast@kernel.org>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Pavee Zheng <pavee.zheng@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797071877; l=5135;
- i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
- bh=niiPw+ukvZBgXqdZqI3J6q9eixPPEY4eNtWO+dE5wUI=;
- b=BtH2E7rmpb4fHGGxNC0eRNjUM6tp++OOsLOjqxowR1HDcL7zTgyQchLGbKTlJ6fwBdxJn8kdV
- fRl8k+Mfs8nBp5zv8Adas3t+M1r6DHlRgJshBWkhlCmdAlgkcUYojN+
-X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
- pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
-X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
- auth_id=1729
-X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
-Reply-To: pavee.zheng@gmail.com
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH v2 5/9] arm64: dts: amlogic: t7: add the USB controllers
+To: Lucas Tanure <tanure@linux.com>, Kevin Hilman <khilman@baylibre.com>,
+ Vinod Koul <vkoul@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Mathias Nyman <mathias.nyman@intel.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261212103055.170862-1-tanure@linux.com>
+ <20261212103055.170862-6-tanure@linux.com>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <20261212103055.170862-6-tanure@linux.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Pavee Zheng <pavee.zheng@gmail.com>
+On 12/12/26 11:30, Lucas Tanure wrote:
+> The two USB controllers of the Amlogic T7 and the USB 2 PHYs of their
+> ports are not described, so no T7 board can use USB.
+> 
+> The USB 3 PHY of usb0 is not described yet, so it runs at USB 2.0
+> speed; usb1 has no USB 3 port. USB 2 link power management stays off,
+> as in the vendor kernel. The nodes stay disabled because the board
+> decides which ports are wired and how they are powered.
 
-defer_free() and defer_kfree_rcu() disable preemption via guard(preempt)()
-but can still be interrupted by an IRQ, NMI, or instrumentation handler
-between llist_add() making the list non-empty and
-irq_work_queue(&dpw->work) claiming the per-CPU work item.
 
-If the interrupting context calls the same function (adding to the same
-list), llist_add() sees the list already non-empty and returns false,
-skipping irq_work_queue(). Once that nested call returns, another CPU
-entering deferred_work_barrier() (such as from kmem_cache_destroy() or
-kvfree_rcu_barrier()) can see IRQ_WORK_BUSY clear on the interrupted CPU
-and return immediately while the nested caller's object is still pending on
-dpw->objects or dpw->objects_by_rcu. During kmem_cache_destroy(),
-__kmem_cache_shutdown() then detects remaining objects, causing
-kmem_cache_destroy() to emit a WARN and leak the cache.
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 
-Call irq_work_queue(&dpw->work) unconditionally after llist_add() in both
-defer_free() and defer_kfree_rcu(). irq_work_claim() uses a full-barrier
-atomic_fetch_or() to set IRQ_WORK_PENDING | IRQ_WORK_BUSY, ensuring
-IRQ_WORK_BUSY cannot be observed clear after defer_free() or
-defer_kfree_rcu() returns until an irq_work_single() that cleared
-IRQ_WORK_PENDING and executed its pairing smp_mb() after the llist_add()
-has finished running deferred_percpu_work_fn(). With producers stopped
-prior to the barrier, deferred_work_barrier() cannot return before all
-previously deferred objects have been passed to __slab_free() or
-kvfree_call_rcu() (with subsequent RCU reclamation still synchronized by
-kvfree_rcu_barrier*()).
+Thanks,
+Neil
 
-When IRQ_WORK_PENDING is already set, irq_work_claim() returns false
-without re-queuing the work item or raising an extra IPI, and the normal
-per-CPU sheaf fastpath is untouched.
-
-Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
-Fixes: 3bc999d944b3 ("mm/slab: introduce kfree_rcu_nolock()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
----
-This issue was investigated and the patch drafted with the assistance of
-an AI coding assistant, and the change has been reviewed and verified by
-the submitter.
-
-Testing:
-- Built arm64 kernel with CONFIG_KASAN=y, CONFIG_PROVE_LOCKING=y,
-  CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_SLUB_DEBUG=y,
-  CONFIG_SLUB_RCU_DEBUG=y, and CONFIG_SLUB_KUNIT_TEST=m (also
-  compile-tested CONFIG_KVFREE_RCU_BATCHED=n) and booted under QEMU
-  (4 vCPUs).
-- Unpatched (slab/for-next 634df9537f52): an out-of-tree kprobe-assisted
-  SMP test module hooking irq_work_queue() entry to deterministically hit
-  the nested re-entry window reproduced deferred_work_barrier() returning
-  prematurely and triggering "Slab cache still has objects" WARNs in
-  kmem_cache_destroy() on both default and slab_tiny=1 boots.
-- Patched: the exact same kprobe-assisted tests passed (0 failures across
-  default and slab_tiny=1), and module-built slub_kunit.ko passed 9/9
-  tests on both default and slab_tiny=1 boots with zero KASAN or lockdep
-  warnings.
-- Scope note: reproduction used an out-of-tree kprobe to inject the
-  nested re-entry; bare-metal cycle benchmarks, PREEMPT_RT runtime
-  testing, and KCSAN were not run. If the extra irq_work_claim()
-  atomic_fetch_or() on batched slowpath frees (e.g. slab_tiny or
-  cross-NUMA kfree_rcu_nolock bursts) is a concern, an alternative is
-  gating irq_work_queue(&dpw->work) with !irq_work_is_pending(&dpw->work)
-  (relying on llist_add()'s full barrier paired with irq_work_single()'s
-  smp_mb()).
----
- mm/slub.c | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
-
-diff --git a/mm/slub.c b/mm/slub.c
-index f0ba388d573a..cd80b5d7f754 100644
---- a/mm/slub.c
-+++ b/mm/slub.c
-@@ -6659,8 +6659,15 @@ static void defer_free(struct kmem_cache *s, void *head)
- 	head = kasan_reset_tag(head);
- 
- 	dpw = this_cpu_ptr(&deferred_percpu_work);
--	if (llist_add(head + s->offset, &dpw->objects))
--		irq_work_queue(&dpw->work);
-+	/*
-+	 * Queue irq_work unconditionally: an interrupting IRQ/NMI may add an
-+	 * object after llist_add() here makes the list non-empty and before
-+	 * irq_work_queue() claims the work. If that nested call skipped
-+	 * queuing, deferred_work_barrier() could observe the work as idle and
-+	 * return before the object is processed.
-+	 */
-+	llist_add(head + s->offset, &dpw->objects);
-+	irq_work_queue(&dpw->work);
- }
- 
- void defer_kfree_rcu(struct kvfree_rcu_head *head)
-@@ -6670,8 +6677,9 @@ void defer_kfree_rcu(struct kvfree_rcu_head *head)
- 	guard(preempt)();
- 
- 	dpw = this_cpu_ptr(&deferred_percpu_work);
--	if (llist_add((struct llist_node *)head, &dpw->objects_by_rcu))
--		irq_work_queue(&dpw->work);
-+	/* See comment in defer_free(). */
-+	llist_add((struct llist_node *)head, &dpw->objects_by_rcu);
-+	irq_work_queue(&dpw->work);
- }
- 
- /* Must be called before flush_rcu_sheaves_on_cache() */
-
----
-base-commit: 634df9537f520b325d7da52eb50acb2360f7ee4c
-change-id: 20261212-patch-fix-mm3-slub-defer-free-irqwork-6a749732d7dc
-
-Best regards,
---  
-Pavee Zheng <pavee.zheng@gmail.com>
-
+> 
+> Signed-off-by: Lucas Tanure <tanure@linux.com>
+> ---
+>   arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi | 48 +++++++++++++++++++++
+>   1 file changed, 48 insertions(+)
+> 
+> diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
+> index aacdd0db1ca2..28c98ce13526 100644
+> --- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
+> +++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
+> @@ -247,6 +247,32 @@ soc {
+>   		#size-cells = <2>;
+>   		ranges;
+>   
+> +		usb1: usb@fdd00000 {
+> +			compatible = "amlogic,t7-usb";
+> +			reg = <0x0 0xfdd00000 0x0 0x8000>;
+> +			clocks = <&clkc_periphs CLKID_SYS_USB>;
+> +			interrupts = <GIC_SPI 131 IRQ_TYPE_EDGE_RISING>;
+> +			power-domains = <&pwrc PWRC_T7_USB_COMB_ID>;
+> +			resets = <&reset RESET_USB>, <&reset RESET_U2DRD>;
+> +			phys = <&usb2_phy1>;
+> +			phy-names = "usb2-phy";
+> +			usb2-lpm-disable;
+> +			status = "disabled";
+> +		};
+> +
+> +		usb0: usb@fde00000 {
+> +			compatible = "amlogic,t7-usb";
+> +			reg = <0x0 0xfde00000 0x0 0x8000>;
+> +			clocks = <&clkc_periphs CLKID_SYS_USB>;
+> +			interrupts = <GIC_SPI 130 IRQ_TYPE_EDGE_RISING>;
+> +			power-domains = <&pwrc PWRC_T7_USB_COMB_ID>;
+> +			resets = <&reset RESET_USB>, <&reset RESET_U3DRD>;
+> +			phys = <&usb2_phy0>;
+> +			phy-names = "usb2-phy";
+> +			usb2-lpm-disable;
+> +			status = "disabled";
+> +		};
+> +
+>   		gic: interrupt-controller@fff01000 {
+>   			compatible = "arm,gic-400";
+>   			#interrupt-cells = <3>;
+> @@ -624,6 +650,28 @@ gpio_intc: interrupt-controller@4080 {
+>   					<10 11 12 13 14 15 16 17 18 19 20 21>;
+>   			};
+>   
+> +			usb2_phy0: phy@3c000 {
+> +				compatible = "amlogic,t7-usb2-phy";
+> +				reg = <0x0 0x3c000 0x0 0x2000>,
+> +				      <0x0 0x3a000 0x0 0x20>;
+> +				clocks = <&xtal>;
+> +				clock-names = "xtal";
+> +				resets = <&reset RESET_U2PHY20>;
+> +				reset-names = "phy";
+> +				#phy-cells = <0>;
+> +			};
+> +
+> +			usb2_phy1: phy@3e000 {
+> +				compatible = "amlogic,t7-usb2-phy";
+> +				reg = <0x0 0x3e000 0x0 0x2000>,
+> +				      <0x0 0x3a020 0x0 0x20>;
+> +				clocks = <&xtal>;
+> +				clock-names = "xtal";
+> +				resets = <&reset RESET_U2PHY21>;
+> +				reset-names = "phy";
+> +				#phy-cells = <0>;
+> +			};
+> +
+>   			uart_a: serial@78000 {
+>   				compatible = "amlogic,t7-uart", "amlogic,meson-s4-uart";
+>   				reg = <0x0 0x78000 0x0 0x18>;
 
