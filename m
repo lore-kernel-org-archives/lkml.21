@@ -1,52 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797067917;
-	b=BH5b66bgYxwFgk+EKyAkbYRNLIxF+ZOleOb0PnyIJY2F9krjRIoR7xfkbE0yLlADyDIo
-	 rtg5P3e3HAL9muGGbsiXqgA1xVaHpz4Dq8/RfTNl8zU9z2XxrePzoz9Oqjpe2K5WSZZEl
-	 8d377Uy8Frw7V46BtR2mfYozfYkxXz+JxQe8D5LssbEIml1qZ7c4AC+Vj2L/9mIk+xErj
-	 h+LgqSy+xIIxzIuEKvEMqthbRMKthEBlx3G3jKeLoWq933vaU70zSwS/RXHuXyqWOM4sa
-	 qxQQxZ9UgIDh+euuMo9N9+zeYEcWWe9ehe3lv2sJ3mTWMMU4BmepCA3jB4mg7ZTcPVw==
+	t=1797067923;
+	b=ceUSTTivw2WclxagIVuIYmVzBSLIqMD3ORTwR7MRz2Pe2O7icp556KmDrfUNrx8Nt4k9
+	 9MXPHFARQqFBWuaVJiWgwdTnS8sTkwawZ2onKFKUAh2689/WXpDDrlODMEkxjO49RDAvS
+	 QkppWj9gohVHNP8a+/TyQHs3uAKf8NIyPXq/FWkYoDsFNaGTVT+SGRfRQSmPtzMWBUjwJ
+	 fNaChvGKcmDRkVfNXa1sfWdOeyV6W/kE7urF/mNx271qi/PrkauqgsBBYOXytU9HJnLl2
+	 JXBUnr00VlE5OMPq+HkQnfcH/ZFrdDnpF5MBs7x9QP+JSUmDSv3t5qizohik1/7acow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067917;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067923;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=xmy4OInAXv46znzJ4AAAKj6F6uYfw/9l1Ze7uhaKQyY=;
-	b=O3A5QofcjTsbV7kAz7Yfonc9oN60ob66T0+DhN1jnA2YVAR79QsxCtkvcE4n+XPcIyEe
-	 m1b0wD9BBMC9ejtcsEm8cHhLU9Mab5hO3NulRXw/QRHd1iICIDrifZU5z0yn1l5UN4pKY
-	 Nx0vOBA/1QkoAftiPdT8sGv8qaq9Vt3YmN/DyH2cx4GVcRfaE5Qj2s26y63RRTCdYuC5L
-	 ptpQcRGru8v3X4Ep9dfP2GSFPLwf4PxG8WWmJTIHQjDhD3SEmDwBowXrH88KTiaM81ILI
-	 z9cXmrSgPorGyJQIgvMy7m2V9nelsb3X+tvBCsk1X28JEJaC4eXhCn2VU6UxmYmZ1iw==
+	bh=5/l3YH2rDUYQNfW3S8H2jD5lqCPeqq9pUuSLpjHvh7E=;
+	b=feHjvykoltBwL9SBxv4IWofGt4wrKaiFvdxUQJCaHLIBOIHTU80TmgSZSDNR706D1xDq
+	 ONd6SFaTR6FhlMnXC7RTlcnMeL/EcNfM5F/6JwXKMnGQc7MnGWi6DPpljB4u2Jkj7dN6l
+	 Ztg7DfK7Z6b7LhzTFEytNpPER6+/fZir5xtqivaOcpQn4b2NJWQLnzNOaVkPg8hGImB3I
+	 V3jGGzrkp+krzO08BNEqBnhHStQYXChHgiBY/WVXR2M7fZpf4eL7OdfCrujxa+Vs7XlzZ
+	 gqMuUZks8Agol/u8sdM3GkuKOWeL7cuvOBGoUiBFTbBzCj2zpm5lP3n5qzGjA9NTUmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=O9soCltq;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TGG0Rjq9;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB5FF606A33A;
-	Sat, 12 Dec 2026 09:31:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB5FF606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED044606A329;
+	Sat, 12 Dec 2026 09:32:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED044606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=O9soCltq
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TGG0Rjq9
 Received: from PKU.. (unknown [61.148.245.227])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad9c144;
-	Sat, 12 Dec 2026 17:31:53 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad9a93d;
+	Sat, 12 Dec 2026 17:31:58 +0800 (GMT+08:00)
 From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
 Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
 	Hao Jiang <haojiang@stu.pku.edu.cn>,
+	linux-sound@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] soc: qcom: pdr: stop the workers before freeing the lookups
-Date: Sat, 12 Dec 2026 17:31:52 +0800
-Message-Id: <20261212093152.2754830-1-haojiang@stu.pku.edu.cn>
+Subject: [PATCH] ASoC: wcd-mbhc-v2: cancel button work before freeing MBHC data
+Date: Sat, 12 Dec 2026 17:31:57 +0800
+Message-Id: <20261212093157.2754847-1-haojiang@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -58,102 +61,90 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26998372503a1kunm83d8970e11138e
+X-HM-Tid: 0aa269984c1903a1kunm5835927811139a
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCT0IdVkNCTh5CTU8dQ00aHlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCT01LVkgfSk9NGkoaHR1OGFYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
 	9ITFVKS0tVSkJLS1kG
 DKIM-Signature: a=rsa-sha256;
-	b=O9soCltqvBW8g9FZGvQCGeBB2h47rIcUpziULL23K6BcjfTgzKNzHrqc7qOMlJkg3Kvm7S9eJnVuuik7CrTAfFWWuAcqeDxPCzpdr0mzeXoN64Tt+SuVZujhfwJ/+3I8RMdvXA8VHzOhxEEqvgmpUlhlaF16AjkSvDrw0dnfV9M=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=xmy4OInAXv46znzJ4AAAKj6F6uYfw/9l1Ze7uhaKQyY=;
+	b=TGG0Rjq9P1EOPzXlImDcdl5ArasuteDvDFXVTQsu/TD51d99YLXYLQxsxGTXMK18Ij9ZPINrCIYWsS9Fd6u1SQKrWlwk4jVN7gM51A5F7wiWvaKInNE87ko7giOFMmdqDVgm14nBlQ5qldwV9tX/lMFQIh5qtyXGznPrhphz3sg=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=5/l3YH2rDUYQNfW3S8H2jD5lqCPeqq9pUuSLpjHvh7E=;
 	h=date:mime-version:subject:message-id:from;
 
-pdr_handle_release() frees every struct pdr_service hanging off
-pdr->lookups before it cancels pdr->indack_work.  pdr_indack_work()
-walks pdr->indack_list without taking list_lock and stores into the
-pdr_service it reaches through ind->pds, so an indication that was
-queued before the teardown can still be processed after its lookup has
-been freed.  A KASAN report for the write of pds->state in a freed
-object is included below.
+wcd_mbhc_deinit() frees the MBHC data but does not cancel
+mbhc_btn_dwork.  The delayed work is queued by
+wcd_mbhc_btn_press_handler() with a 400 ms delay when a headset
+button is pressed.  If the codec is removed or its component is
+unbound while the button is still held, wcd_mbhc_deinit() frees the
+struct wcd_mbhc while that work is still pending.  When the timer
+expires, wcd_btn_long_press_fn() runs on the freed object and reads
+mbhc->current_plug, mbhc->buttons_pressed and mbhc->jack.
 
-The failure reproduces on Linux 7.4-rc6 (292ac9b693fa) with the
-unmodified pdr_interface module, using a minimal PDR client and a stub
-ADSP provider that sends SERVREG_STATE_UPDATED_IND indications.  The
-same report is produced on current mainline (07aa4b02beee).
+The window is deterministic rather than a narrow race: the work is
+armed 400 ms before it runs, and nothing in wcd_mbhc_deinit()
+cancels it.  The accesses are inside the driver, so this is a
+use-after-free of the driver's own object.  A kernel with
+CONFIG_DEBUG_OBJECTS enabled can hide the problem: timer_fixup_free()
+deletes the pending timer while kfree() checks the object, so only
+the "ODEBUG: free active" hint is printed.  The KASAN report below
+was obtained with debugobjects disabled, as on production kernels.
 
-Fix the order of the teardown: release the two QMI handles first, so no
-indication callback can queue pdr_indack_work any more; cancel the
-three works next, which waits for a running pdr_indack_work to finish
-its status callback; then free the lookups; destroy the workqueues and
-free the handle last.  The lookup free loop and the two
-qmi_handle_release() calls swap places, so the change is a 7-line move
-and the existing ordering that keeps queue_work() away from a destroyed
-workqueue is kept.
+Cancel the delayed work before freeing the MBHC data.  free_irq()
+for mbhc_btn_press_intr already runs earlier in wcd_mbhc_deinit(),
+so the threaded handler cannot queue the work again after that
+point, and cancel_delayed_work_sync() then removes a pending timer
+and waits for a running instance to finish.  The cancel is
+unconditional, so it covers every codec that tears down through
+this helper, and it does not change any lock ordering.
 
-Fixes: fbe639b44a82 ("soc: qcom: Introduce Protection Domain Restart helpers")
+Fixes: a5475829adcc ("ASoC: codecs: wcd-mbhc-v2: fix resource leaks on component remove")
 Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 ---
-Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
-(07aa4b02beee), with CONFIG_KASAN=y.  Without the patch the unmodified
-module reports the KASAN use-after-free below in 3 of 3 runs on
-7.4-rc6 and in 2 of 2 runs on mainline; with the patch applied the same
-trigger produces no KASAN report and no kernel warning in 2 of 2 runs,
-and the teardown completes.
+Tested in QEMU on Linux 7.4-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
+CONFIG_DEBUG_OBJECTS=y; booted with no_debug_objects because
+debugobjects would otherwise cancel the pending timer and hide the
+use-after-free, while KASAN, lockdep and the other checks stay
+enabled).  The window was opened by unbinding the codec through the
+driver core; a fake codec provider calls wcd_mbhc_init() and
+wcd_mbhc_start() from probe and wcd_mbhc_deinit() from remove, the
+same calls wcd938x makes, so the freed object is the driver's own
+struct wcd_mbhc.  Without the patch the signature appears in
+wcd_btn_long_press_fn() (4/4 runs, including an unbind issued
+immediately after the button interrupt); with the patch the same
+sequence produces no KASAN report and no ODEBUG hint (2/2 runs).
 A reproducer is available privately on request.
 
-[   12.485936] ==================================================================
-[   12.485940] BUG: KASAN: slab-use-after-free in pdr_indack_work+0xbf/0x200 [pdr_interface]
-[   12.485954] Write of size 4 at addr ffff88800b7386a0 by task kworker/u9:0/87
-[   12.485985] Workqueue: pdr_indack_wq pdr_indack_work [pdr_interface]
-[   12.486070]  pdr_indack_work+0xbf/0x200 [pdr_interface]
-[   12.486082]  process_one_work+0x5a2/0xcf0
-[   12.486140]  worker_thread+0x30a/0x5a0
-[   12.486156]  kthread+0x1d7/0x220
-[   12.486227] Allocated by task 85:
-[   12.486255]  pdr_add_lookup+0x90/0x230 [pdr_interface]
-[   12.486289] Freed by task 88:
-[   12.486320]  pdr_handle_release+0x1bb/0x200 [pdr_interface]
-[   12.486365] The buggy address is located 160 bytes inside of
-[   12.486365]  freed 192-byte region [ffff88800b738600, ffff88800b7386c0)
+ [   13.078484] BUG: KASAN: slab-use-after-free in wcd_btn_long_press_fn+0x15/0x50 [snd_soc_wcd_mbhc]
+ [   13.078491] Read of size 1 at addr ffff88800b9e3a00 by task kworker/0:1/12
+ [   13.078504] Workqueue: events wcd_btn_long_press_fn [snd_soc_wcd_mbhc]
+ [   13.078550]  wcd_btn_long_press_fn+0x15/0x50 [snd_soc_wcd_mbhc]
+ [   13.078557]  process_one_work+0x5a2/0xcf0
+ [   13.078625] Allocated by task 77:
+ [   13.078639]  wcd_mbhc_init+0x97/0x630 [snd_soc_wcd_mbhc]
+ [   13.078704] Freed by task 72:
+ [   13.078718]  kfree+0x31f/0x500
+ [   13.078749] Last potentially related work creation:
+ [   13.078760]  __queue_work+0x743/0xaa0
+ [   13.078764]  call_timer_fn+0x120/0x3a0
+ [   13.078767]  __run_timers+0x30f/0x560
+ [   13.078830] The buggy address belongs to the object at ffff88800b9e3800
+ [   13.078830]  which belongs to the cache kmalloc-1k of size 1024
 
- drivers/soc/qcom/pdr_interface.c |   14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
-diff --git a/drivers/soc/qcom/pdr_interface.c b/drivers/soc/qcom/pdr_interface.c
-index 6d879e154..b0ebf15e1 100644
---- a/drivers/soc/qcom/pdr_interface.c
-+++ b/drivers/soc/qcom/pdr_interface.c
-@@ -715,6 +715,13 @@ void pdr_handle_release(struct pdr_handle *pdr)
- 	if (IS_ERR_OR_NULL(pdr))
- 		return;
+ sound/soc/codecs/wcd-mbhc-v2.c |    1 +
+ 1 file changed, 1 insertion(+)
+diff --git a/sound/soc/codecs/wcd-mbhc-v2.c b/sound/soc/codecs/wcd-mbhc-v2.c
+--- a/sound/soc/codecs/wcd-mbhc-v2.c
++++ b/sound/soc/codecs/wcd-mbhc-v2.c
+@@ -1626,6 +1626,7 @@
+ 	wcd_cancel_hs_detect_plug(mbhc,	&mbhc->correct_plug_swch);
+ 	cancel_work_sync(&mbhc->mbhc_plug_detect_work);
+ 	mutex_unlock(&mbhc->lock);
++	cancel_delayed_work_sync(&mbhc->mbhc_btn_dwork);
  
-+	qmi_handle_release(&pdr->locator_hdl);
-+	qmi_handle_release(&pdr->notifier_hdl);
-+
-+	cancel_work_sync(&pdr->locator_work);
-+	cancel_work_sync(&pdr->notifier_work);
-+	cancel_work_sync(&pdr->indack_work);
-+
- 	mutex_lock(&pdr->list_lock);
- 	list_for_each_entry_safe(pds, tmp, &pdr->lookups, node) {
- 		list_del(&pds->node);
-@@ -722,16 +729,9 @@ void pdr_handle_release(struct pdr_handle *pdr)
- 	}
- 	mutex_unlock(&pdr->list_lock);
- 
--	cancel_work_sync(&pdr->locator_work);
--	cancel_work_sync(&pdr->notifier_work);
--	cancel_work_sync(&pdr->indack_work);
--
- 	destroy_workqueue(pdr->notifier_wq);
- 	destroy_workqueue(pdr->indack_wq);
- 
--	qmi_handle_release(&pdr->locator_hdl);
--	qmi_handle_release(&pdr->notifier_hdl);
--
- 	kfree(pdr);
+ 	kfree(mbhc);
  }
- EXPORT_SYMBOL_GPL(pdr_handle_release);
+
 -- 
 2.43.0
