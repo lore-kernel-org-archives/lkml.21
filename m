@@ -1,60 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797059538;
-	b=qvfNG+GscdpE2dKi6L2m36FwXj6IDTk7O40J3LIWAt2ilq8nWxzOVovfICGRwVIiSG7q
-	 s979OheHAxfmHuWsACDsRGQqUMnuSu/1tr0FtGp0f+iORuYOpdf0Zri4fyO97d+x0fOBZ
-	 3ep+BfBqC41Vc24kSKLKoa1/4tsK34leTD6Wh+thte/qpzzG/oNQcXKgMS52aHIOTYIVd
-	 pxnHsWwm+ZLcG+l1mSXdbvXSXUw6XyqU00T2poe9L3XMZdxWGZNmb0mC051vJaOlXuoJX
-	 DoY3Ou0oqXz8yrCuhlzHoIIA3A7r5Dk/lKgjpi1QPDlHyxWKCU+BUm9Kl1/MmLWHtCA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797059538;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=z/dqgtosMv0XrjkuIdkBD+g81+62v/g97kQtm8xDDmU=;
-	b=Rb3ZLSDBBVRrWz2DmgsPYRjbPnPY1qXuj0pH/0uk8QsnfSowhc9g4Hdk95BfG8kfiZal
-	 HIb4QgXjdZW+HSFdRnZm+EFc7gp8bO8UoCE484iTg8ny2wwpXexLePmNtWIyNqniu+KQr
-	 aasaFWs4ZoZppwlKmoWHmXr2rFdKvNEZtvauoogtiKT98Bcj4W37ykkrfvIvwjClw8Epz
-	 eYiL5PaS+x8KtsONSKuBfHzHwAKQuON/xSChKgZWPiVi7qF9LpmlwGobd9cY/akhPkqo8
-	 s+kRHT0cT+aq0jPXAXJC9YpYmkmnBYpxAxJ+as0aMyjHt4XaymsIvOCBJe3qHoq8fBg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codeconstruct.com.au;
-	spf=pass smtp.mailfrom=codeconstruct.com.au;
-	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=UZVhb8Wf;
-	arc=none smtp.remote-ip=203.29.241.158
-Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797059583;
+	b=u1BwBWJeN4GmJNGNfDj335+wlk78eXKV0kFPC9fpTJPW3dmXWfK3nDQo3p9YUcFL3yrT
+	 nQuwq/5O8hFplWahH+CS8eFVMhqQY6xlARdGoF1uf+X78Yvh8lIaIi4yKn1sDDw3dyxL4
+	 +G53hlCP7/diG1U3fzAc/DFh0kAZ/3TY39LFfIpHJ66DGGHu95PmMc1jT4IMbjYYNNfX+
+	 KO4jtIr81ksP1F59gJp4KFhXQK909KwYYWe1mNozFEJ0T6R+DyScCvB1F4sB+pVXLkjTD
+	 iHzGI1iPLDp07saWJdy12KCP8YI0g6T561p0ZTE94XSwUgewFygsia9yvJvQcjb+4ew==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797059583;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ah7kgryKjFBVs7GnuGW5CALPAgQShVR+gtEhdbik+Sc=;
+	b=20B/7Y/s22z0CH56jtMXMfQK720Z9PjMgoCRq0/g73JyXGwj9nNmerZTeAEzKCtiDW9C
+	 Hg1M714lkRAh+n/ua2p4WI+IiMf8lJOOywN6ubzgvtUtiO/moYGpEDrUHr4aGodATpVtM
+	 5nGSlag6xRYpZhJnviGA2COaHqMJpiltrQQF9TrQxAvoDfKKLcJZ0h4xF+My5g8ewwarA
+	 5xONYTpRfXD4pC0f/hky8dY8vtUVawfwr9riZEzoNsqWEUlA0N7DP/DZTdYBdHWD87gyK
+	 bJ9rWuEgRhQZRADCY3ebAROU7Tz2K062G+nN62wRte0stanb5W+UZ5NBA/bWhXWjK1A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Js5aEyU8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DFB3606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 07:12:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DFB3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A81D606A325;
+	Sat, 12 Dec 2026 07:13:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=UZVhb8Wf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1797059535;
-	bh=z/dqgtosMv0XrjkuIdkBD+g81+62v/g97kQtm8xDDmU=;
-	h=Subject:From:To:Cc:Date;
-	b=UZVhb8WfO4VgE3WSo79brZwXgJQJqk/lz/JVjdAceJEY6VxUP/dJclsWKQdmMI70i
-	 bH9ZLcLUFAYu+8ejK/0TGooHBfVqy/cjmL+e4horwduxAerg2+wWVixm8cKp+6Nj5f
-	 GBkX45diLzyKJWeVVLR8trKiCAXQMn/2RsAatmnXUfp8YC7pk4xLCf73ZHtUaAPEFy
-	 /3avkBasM68v3vINYVswuBequsAqwyZuyxexG9tLGzU1dS8//hk2/pk+BPLbjUZPnA
-	 Vz8ubEq2OkEGAgcCEoXv8Gl/yQu+bTeWaU7JQRxpH7/ijyUFCu21K3X8ljmBu3Mkp7
-	 75qr7VKZVbHFw==
-Received: from [192.168.68.117] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id B2C0160866;
-	Sat, 12 Dec 2026 15:12:13 +0800 (AWST)
-Message-ID: <ee005aecde9266f9887b5d85c176bef268c42e6f.camel@codeconstruct.com.au>
-Subject: [GIT PULL] aspeed: Update MAINTAINERS for v7.5
-From: Andrew Jeffery <andrew@codeconstruct.com.au>
-To: soc@lists.linux.dev
-Cc: linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org, 
-	linux-kernel@vger.kernel.org, Joel Stanley <joel@jms.id.au>
-Date: Sat, 12 Dec 2026 17:42:12 +1030
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Js5aEyU8
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797059583;
+	b=lAdGS23ZXjIRG+TuQe+KjQt6CXvyrBTfjDJa0tZx4XFzUE32aNmKjseMnG6KiRi2hp+n
+	 tU0tqVpe/4tkGQWm/PCAJu6f1HjBWaUki65xEatto5DZkp3ez6Ty+9O/hkp0tBovR0Ri5
+	 koiUtNyb1AhhScUGCxVhn8ZjvJ6Demo2xX7K02USBbXBELJ2hNmgISp6ebqhVSA034K00
+	 sIJiqsOD1ZPnruWLupvOYzKp5hknloeB1sz8accLHgX241bo0SIVjqNKUxNfRBVINRQL1
+	 6hqlMWHDspROwrgPPJP/X/HrIh1Rjbap+4T12WisGtr5TTAWLdvPROs2f6smThuUFVw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797059583;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ah7kgryKjFBVs7GnuGW5CALPAgQShVR+gtEhdbik+Sc=;
+	b=gTypjOdyrFLkTQwmN8mTElY7cPqOgtZzv5yj12iYosbUFuXnO5NQhLL/Ga6OFLOv7F1S
+	 7eWWhilCng9Ngdb9/Bb+pDSuhK1bDrkaLB+8MTjp+Sk4oaHo2AscxEo0MNiinoRKkW5Y8
+	 MgWrmTkrqBfJuUU4Wpv/5StRD5EZnFIkzUbb9yWHWCpl64oVGugU5c29WmKKCTYiXyVlV
+	 +xux3ulJwlsV1EyvcuG2K475rXDVGKiwce1FMg1WzeQU9CXZvbkLhG+RA+yNKZBC5kEdA
+	 cFV+RBU3fTpiinjnRK38Bi3gxLN7wBwTE5uflIoBBtCK8H+h4okmgt+Drg/ajEvT68w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 607981F00936;
+	Sat, 12 Dec 2026 07:13:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797059583;
+	bh=ah7kgryKjFBVs7GnuGW5CALPAgQShVR+gtEhdbik+Sc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Js5aEyU8Zux1M9ZOTjKWh3jTk6l+m5HXcu3imTevZ7rN4aRQsWkc6rwF/k+9nQeme
+	 W9AhOuZubspF5TX4TTXqg4LahzCuCz9T/w6P57RGqko9D3iSazYho9yKeDC+sZ2tXU
+	 d2vApeF/HPnkJPH2Vc5LHSxHoF8RzYgcI+8EqNXkjJ9VYSiF4aB4sCNtRhEZOOH2R2
+	 Qp9a7v9rPUyxzQ83vtXHCPeHYIe23LjhfbKP1+jJh/3HJAQGg+dqX/u6bmLoAhQaXE
+	 b1k/EEA50H8uRcu6RBMQEvYi9tvGxw7CgZQA4f4NhiRYTa5uR3IQWon2pKyK/h7dk4
+	 qEWjYnmqudlbQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B2E5752CF4;
+	Sat, 12 Dec 2026 07:13:01 +0000 (UTC)
+From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
+Date: Sat, 12 Dec 2026 08:13:01 +0100
+Subject: [PATCH v2] arm64: dts: qcom: msm8937: Add MPSS remoteproc node
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,32 +82,168 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-msm8937-mpss-v2-1-f9bff8b76f5f@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqEMAxA4atI1lOwEevPVQYXYxs1QlUalQHx7
+ lZdfov3DhAKTAJ1ckCgnYXnKQI/CdjhN/Wk2EUDpmg0aq28+LLKCuUXEWXQpK3LcmeLEmKyBOr
+ 4/+y+zWvZ2pHsej/gPC9Et7iVcAAAAA==
+X-Change-ID: 20261211-msm8937-mpss-6260bd35dc78
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Devon Openheim <devopenm@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797059580; l=3879;
+ i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
+ bh=3R2MmOEe3uCzyHLbuyn/Qd8uaMMV+tNHGWq6mjtkU8o=;
+ b=RYCgQLTUSob+5MW7f5XzkU3tm0JlBntXZ7zMg9X3VwwKShmXqk5lw7lVQG05IvMjkosP7xjDm
+ oAtWCJ8+WAsDZAHnJUwptPyWEVlx08hu9Fn+oG1Wf0E4DFIHdAIPuwz
+X-Developer-Key: i=devopenm@proton.me; a=ed25519;
+ pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
+X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
+ auth_id=1792
+X-Original-From: Devon Openheim <devopenm@proton.me>
+Reply-To: devopenm@proton.me
+Content-Transfer-Encoding: 7bit
 
-Hello SoC maintainers,
+From: Devon Openheim <devopenm@proton.me>
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4=
-:
+Add the MPSS remoteproc node with its BAM-DMUX child, SMD edge, and
+reserved-memory placeholder to msm8937.dtsi.
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+Signed-off-by: Devon Openheim <devopenm@proton.me>
+---
+Changes in v2:
+- Put interrupt-names, clock-names, and power-domain-names one per line
+  (Konrad Dybcio)
+- Use RPMPD_VDDCX and RPMPD_VDDMX
+- Trim commit message
+- Note on supplies (Konrad Dybcio): qcom,msm8916-mss-pil.yaml and
+  qcom_q6v5_mss.c already define and require both pll-supply and
+  mss-supply for qcom,msm8937-mss-pil; since the PM8937 regulators are
+  included at board level, boards provide mss-supply and pll-supply
+  when enabling &mpss.
+---
+ arch/arm64/boot/dts/qcom/msm8937.dtsi | 89 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 89 insertions(+)
 
-are available in the Git repository at:
+diff --git a/arch/arm64/boot/dts/qcom/msm8937.dtsi b/arch/arm64/boot/dts/qcom/msm8937.dtsi
+index 7de6447de..ba977b0b2 100644
+--- a/arch/arm64/boot/dts/qcom/msm8937.dtsi
++++ b/arch/arm64/boot/dts/qcom/msm8937.dtsi
+@@ -212,6 +212,19 @@ reserved@86400000 {
+ 			no-map;
+ 		};
+ 
++		mpss_mem: mpss@86800000 {
++			/*
++			 * The memory region for the mpss firmware is generally
++			 * relocatable and could be allocated dynamically.
++			 * However, many firmware versions tend to fail when
++			 * loaded to some special addresses, so it is hard to
++			 * define reliable alloc-ranges.
++			 */
++			reg = <0x0 0x86800000 0x0 0>; /* size is device-specific */
++			no-map;
++			status = "disabled";
++		};
++
+ 		rmtfs@92100000 {
+ 			compatible = "qcom,rmtfs-mem";
+ 			reg = <0x0 0x92100000 0x0 0x180000>;
+@@ -1436,6 +1449,82 @@ bam_dmux_dma: dma-controller@4044000 {
+ 			status = "disabled";
+ 		};
+ 
++		mpss: remoteproc@4080000 {
++			compatible = "qcom,msm8937-mss-pil";
++			reg = <0x04080000 0x100>,
++			      <0x04020000 0x040>;
++			reg-names = "qdsp6",
++				    "rmb";
++
++			interrupts-extended = <&intc GIC_SPI 24 IRQ_TYPE_EDGE_RISING>,
++					      <&modem_smp2p_in 0 IRQ_TYPE_EDGE_RISING>,
++					      <&modem_smp2p_in 1 IRQ_TYPE_EDGE_RISING>,
++					      <&modem_smp2p_in 2 IRQ_TYPE_EDGE_RISING>,
++					      <&modem_smp2p_in 3 IRQ_TYPE_EDGE_RISING>;
++			interrupt-names = "wdog",
++					  "fatal",
++					  "ready",
++					  "handover",
++					  "stop-ack";
++
++			clocks = <&gcc GCC_MSS_CFG_AHB_CLK>,
++				 <&gcc GCC_MSS_Q6_BIMC_AXI_CLK>,
++				 <&gcc GCC_BOOT_ROM_AHB_CLK>,
++				 <&rpmcc RPM_SMD_XO_CLK_SRC>;
++			clock-names = "iface",
++				      "bus",
++				      "mem",
++				      "xo";
++
++			power-domains = <&rpmpd RPMPD_VDDCX>,
++					<&rpmpd RPMPD_VDDMX>;
++			power-domain-names = "cx",
++					     "mx";
++
++			resets = <&gcc GCC_MSS_BCR>;
++			reset-names = "mss_restart";
++
++			qcom,halt-regs = <&tcsr 0x18000 0x19000 0x1a000>;
++
++			qcom,smem-states = <&modem_smp2p_out 0>;
++			qcom,smem-state-names = "stop";
++
++			memory-region = <&mba_mem>, <&mpss_mem>;
++
++			status = "disabled";
++
++			bam_dmux: bam-dmux {
++				compatible = "qcom,bam-dmux";
++
++				interrupt-parent = <&hexagon_smsm>;
++				interrupts = <1 IRQ_TYPE_EDGE_BOTH>,
++					     <11 IRQ_TYPE_EDGE_BOTH>;
++				interrupt-names = "pc",
++						  "pc-ack";
++
++				qcom,smem-states = <&apps_smsm 1>,
++						   <&apps_smsm 11>;
++				qcom,smem-state-names = "pc",
++							"pc-ack";
++
++				dmas = <&bam_dmux_dma 4>, <&bam_dmux_dma 5>;
++				dma-names = "tx",
++					    "rx";
++
++				status = "disabled";
++			};
++
++			smd-edge {
++				interrupts = <GIC_SPI 25 IRQ_TYPE_EDGE_RISING>;
++
++				mboxes = <&apcs1 12>;
++				qcom,smd-edge = <0>;
++				qcom,remote-pid = <1>;
++
++				label = "modem";
++			};
++		};
++
+ 		sdhc_1: mmc@7824900 {
+ 			compatible = "qcom,sdhci-msm-v4";
+ 			reg = <0x07824900 0x500>,
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/bmc/linux.git tags/aspeed=
--7.5-maintainers-0
+---
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+change-id: 20261211-msm8937-mpss-6260bd35dc78
 
-for you to fetch changes up to 1c1c86e60e6e9fee39cac99f302e5b3f113ef6d3:
+Best regards,
+--  
+Devon Openheim <devopenm@proton.me>
 
-  MAINTAINERS: add Tan Siewert as reviewer for ARM/ASPEED (2026-11-11 12:24=
-:47 +1030)
 
-----------------------------------------------------------------
-aspeed: Update MAINTAINERS for v7.5
-
-Add Tan Siewert as a reviewer for ASPEED patches.
-
-----------------------------------------------------------------
-Tan Siewert (1):
-      MAINTAINERS: add Tan Siewert as reviewer for ARM/ASPEED
-
- MAINTAINERS | 1 +
- 1 file changed, 1 insertion(+)
