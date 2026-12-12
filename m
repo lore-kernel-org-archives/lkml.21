@@ -1,118 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650710;
-	b=LkxI6TI7PwsvEtFo5x159+8s4UYZvPOl1blkrlFVOnMDULRRjfDaeY66KDVnU1RF1SLy
-	 OCflsKi3Bdgh/7Sg4dTJliqWgGBzjGRMtypJhAkwxf/v/9NG/Uv7+lyBHp8XdZVdQ/s3O
-	 YH8gRayK+UMRHOphp4wX4sODkSt51usRHtp8Xzsk9GtnqqQeBveXUUoEIoXdUKg8si8r7
-	 QpbSsDo+5isnejjz8KeW5Io0b+sxkdf9Almz2tuaI7tEVH17IXRwtO6cevZJk3KR7WkaN
-	 fFkUms8UyaDNElZZ/TZUaKACsVXF3vmxY0pnxixaxlNFCuSUjU/P7X6VDN8tgcVmmNg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650710;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=StMTj3WTTqen0L71EMPoLh+uv6zMr2NYd3PFWnXDmkE=;
-	b=lk5ATYwpgEW9bCb5nq6ra3GrxgwJFd8ph4o6FQwgCc6e8W3rNxE6C2GKK7UDHhILkT9L
-	 zprQssgmx/ydXNKc3sVELisSNMAgep4koaJZyB8ktb5nJekqcAyxZHGrv+k2+a+t8SiRa
-	 cCULQqq+zBvJzliU0Oc8Y7AM7yXZF63ZY+8r3NhkkSRK7Wq2uO5UTKGBmcY5jIIQfCJ8o
-	 bSxTBoxbkI0DQuWpOlASeNOzFTDG9sNWaJj1ZTwClPZXjJOW945tjlaPxUAAHv/JSxHT+
-	 ap/a+JpjRmq7+oqllq1JsEVn7SVj7j7bTr3x/w2IrWe0Ce6DN7zFHKJjj4UCls1DOCA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=readmodwrite.com;
-	spf=none smtp.mailfrom=readmodwrite.com;
-	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=he+wQ58Y;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796650713;
+	b=YH7OXsvcbo1QyVxffD5zN9YsmUu3rUJBYs0tHdh156zWRBs3WhfKKNtOBQhXLU5kVual
+	 Tfxd2rY/cW5hSFrwxvsqMSANXIc8cYEXH9MeNn0OVum97UcyUg5e6ZFtTwZbdXwiS6IUT
+	 F2mXA5iZhEp8LOix6sCbQpouASG+MmDBYR1V298or5pKrqj/xUJ3/MjIU3rtqNyOwcD5w
+	 fZ/5dxdSkEALDxWUtQ8+mrs+G8FZACs6mNWit2XpfTyFzaAAWBo1PJLng5Z+bcoemtKAo
+	 4nztPUh35zk06cibTHcJPvGc3eHfGmvQEEES6x4jdp4Efi03dPOU2AZNJKroJttdGmQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650713;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=wZR1zLP9qPkN7IwRUonj6K6QKYDpOf7QCWT2tnjK9mo=;
+	b=3TFHU2mJutyjcrIkQjMwIMsaKEid1k07FP8dmg4h4oMn08wdrquIXxz4d9wxab0UoelG
+	 sOwVN4FRtm+LMwjbO1ZBpkRIKLJJbb4tM/ZopbymQqFMmtjYavJbtnWNpBTB9KCMXwTwC
+	 vV+XKVjrrWvr5+IWt2icP9UXkQYUZijUfRNvZja+UtQeZ/kGqMPQ8YnoPIkNAd8VGqx6N
+	 gZ7KG8WHOvL9ZLGGDaBL3gsgXfGZHLPWk89JFrKaj6Aa7uTtJWWm+ZEyolViCyofayXGd
+	 tI7mBDMnRdMnTg68sTLg+UXI2XT6hUAXIFArubZWqHeqWolqPVM0ri3sOSARj1g02zw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Sr0dCbIn;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=he0epKpT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D95606A68B
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:38:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63D95606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=readmodwrite.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=readmodwrite.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19742606A6AE
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:38:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19742606A6AE
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=he+wQ58Y
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so2297250f8f.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 05:38:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Sr0dCbIn;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=he0epKpT
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7CxdwK1751395
+	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 13:38:32 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	wZR1zLP9qPkN7IwRUonj6K6QKYDpOf7QCWT2tnjK9mo=; b=Sr0dCbInDOn9NBS2
+	VL7wxghg6nr37T5vTYPwocTuSxzFsyRhF1Mu0WmaHMK53gGC/m15iNUpgcfVj6vN
+	hCgEQeuuRpkTMXLUd/C2o/r7UqXn7HGn6klRmLOpIxPbQcq+4zQP+9tHpfUQnbtP
+	l+aZsI2nzpEYO0xCpJyDQiM8kWrU0IZKGfQ4Q0tBp/oinAsEtrUgZa4BDhlDB0zi
+	yVEYwuopLwLouIXxjsf2Bl3AvuadFe9msP14r4OYjnwAL0D0PXV9dAEcN0+69p9w
+	0AL7IlB8OwqFS2ArtaEsF7DrT21BAcCAzp4EREZptVIDTzUAzqJt49HAU/CPoFNf
+	Ha5bDQ==
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdw9vr493-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 13:38:32 +0000 (GMT)
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-921dd642509so88549446d6.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 05:38:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796650711; cv=none;
+        d=google.com; s=arc-20260327;
+        b=d5G/U+jldOWnzPFfAIKog0RbiObURHvSodK71sJpEoojb83LOZwx8rW3h3lBkk+Qwe
+         +vmnwHlM9oOUFqFcSiIOy7z1Nu6wsPPHz1zciJbuQZQ2WxWcZsgpdjP7CtG0On3QMGNR
+         x7/1AYSuUhU/879vfH4VywnzkaCicS8IOVIoHg/pZ5vfEIf9jF9I5hRbBoHDbR7inSHG
+         9t7yd/ttGPa1IK3jwNziJ95/ONwgZNCiPpTaFk8wAE32UkBlCVhSl+2efpFOTdK94dyJ
+         UqZPx8nISJAzUm2Tm2t1inq4lsUIi644y9Xsdp5krf1x9hNNL/fIDoyEntSR1O1Smvi3
+         SBCw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=wZR1zLP9qPkN7IwRUonj6K6QKYDpOf7QCWT2tnjK9mo=;
+        fh=wd1HxBFt38Yztn+Z8UUkKrTdkyqNe05K1/WrQVX0CTg=;
+        b=fY7hdnePYK45YkfGyPEkopg5MSKr0wh3sct0hoAY9hjhgRYPmxd2OTMsGVvkxI3sJZ
+         EBUUash1otB6OsBO1+rfBuL8KRRBEKupBUgt986iCPlAgtcYCYyVxkR0gqaLUml+ezuZ
+         L7Lv3PD5kHLSSJJqoaBqWGLjv9AOof2lr2ynuPA4HmM6gk+w+z+L+RJU5rfzTsIt1Ty1
+         9vrOqkjHxj7HG4DrL1l91g0HQKGdqVaeKPHZhe6YuQJ0xRlNh2P7RHiL4aIHL2ZhGAQa
+         bzBx4rvT1W30dr4E4JcxdmVt6AURj/hxEMNuyT4bNvaRbnwVRi71w0lcfPFIJ1ezcsRw
+         qvOQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1796650709; x=1797255509; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=StMTj3WTTqen0L71EMPoLh+uv6zMr2NYd3PFWnXDmkE=;
-        b=he+wQ58YtlWQRrTNtHr4UTUAUAaCq8JJKsMKIBSXolLlbM9+hIS/BrPNFdzZ0PoHPP
-         etLSaNJiwvYPEsjn6XqR4Yh5R5kGdPFFKeKDzTp0uwsfYXfCNXApLCThAXX7SR4qbNu8
-         OyUMFnQirXU3YJIAa+rYe4Xtv9YKSUG/wsX3fvMzGyRtYmlasgx/e0xRubXPwpqHBsAF
-         FhiHxnY2bQBwrtewMb5eCBvV5cyd/ypgW1EZSwpr0qCsH2hzYYmoJ92Uwtx0lo9E9sVB
-         Uo2fs9qBA24b2WE5vSlZfBXsWVDs2Imt9xKZG8uCr5aMIpl32s8v0gmgauyoA1spqYjv
-         HsRg==
+        d=oss.qualcomm.com; s=google; t=1796650711; x=1797255511; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wZR1zLP9qPkN7IwRUonj6K6QKYDpOf7QCWT2tnjK9mo=;
+        b=he0epKpTl257Faj3Fjny8T5+/zx2vAGavSqpPddtKrCjiCsp8uMvDBGKShCUPDUWQp
+         M4V5OVbIYOpxueU8r5UV8xdBkzDZJpcI+Epij0zaRoI+/fbdkhftC7L5FT5E+H0Au6bY
+         G7DpSnbalGF1sEs5hr+JafEYx3Rwz+638qEnhB2Z+I98+hCqsGMclwKOuf03Osv20Bgr
+         +GZXOoAzHNi3uxP/Y8yY6EKKAHoI9Ka2997kSTmAduAp5RKAExtUAfyTTZI+O5OSU23+
+         dg+Ia/Tz1vJVrjTfTcd9ktn4OJ6ECHFGWrxXoyxtdlmNEDeDh91SKlsB29zj3H6tPlUg
+         gXhw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796650709; x=1797255509;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=StMTj3WTTqen0L71EMPoLh+uv6zMr2NYd3PFWnXDmkE=;
-        b=sna5rdvXcmHDaLw5kLYv+Nv32lHZtAy0OBrmzq7SGLHv6ukY/J34ExdVFj175jSWkm
-         wNWEeaXxcb/0SrQiYELI1A6wO/SP8/VdIxqCneelQUGBVWP173wgn6WMUFnQK37znB2P
-         G0V0vYTk3c/D6WWM2RTuqx1aHuh3zs19Li835d0vV7Ov1IxloKnvkgGlul7EzRBr5yZ0
-         LPJ3v1ats9ppTNU+2YJqoct1acPGNxgAKgyNSLZRUiPvUq5/yGVvcxMh3LdI2HBkJZg5
-         DWYc7s6BTQpy6ba+6A+rkcwPGg+7afmPMy7dKOor9aUfjHKksMPngsXWhEWxJNKMocsu
-         3TqA==
-X-Forwarded-Encrypted: i=1; AL+hErEySg0i3tN/raQ7RjEPsA7/JfuwW9l3TQHBbIbMXG8HRWGtG+78gAKUXWLYaIOHWmHPO0y4yg+Y6qYh+6k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG9NxBpN8mi/dNm8r0Y5Q5M8aHJdBL+1m6U60ntaLTltVqNO8aY
-	+uvZdQOUek+tJGCap93v/7j2o2HnPBLIiHoLRyOLj/I/lo0zcMma0S9xwOaatASwaRQ=
-X-Gm-Gg: AZFdTZc2jWr728en6zKmQijoauOSYKd4GcsjeRSJ3GtzQkf/kaiHlyPpBK6SSRZaFiN
-	Yn9vwuExpRoaundTLJ/BBG0TT9Fey2+VZe1zIwM5FogozmkgjnjIzq/XsoyCrvuIjmGjk5ow37K
-	tuCZCZBcydN72ObMk22BLZr9IMjtsLj0Dor9T4eNVQ6t1bBKcBxgGMy7pAF2UbzErTdE4J9lz+Q
-	jF1jRHaZvU4TakWj4NZfToE6TcYHFoWzDz8bh9F15z/HVFEqX5Eim0ee63U8vIkSajmUFCxUhn8
-	uFnPnnafIejBZq5G2WVxAB8Mj6zGIOJzYwipf5ndaPSurTDcfweLyBCVDa5h1EDwM/rrMBh3XWk
-	VRbW8rv2kyvd2jhdQk0OGtozmg22zkDg1kQlJ2uzjSSkeWqwUJF65ULn7ryUlVV45UxkE7PDmgk
-	asy1DmX1TCO0r/A/3rd+N7vu7v8qSFUNFiFUMdJCVLUjYIu9XFqzPDjxLZON5NNzCrpsrOrgiHc
-	iyiz53ryx0HnnUrJ5ANpUswf++VOLXDCklz18ftWZuYDEpWMtpMDSRxTmhOGhxqNZxJviohb0LW
-	RejVwV95KwhAG750Re8LrDoTWJRj3LVSZSzNdsB/6636E8bIcpXr
-X-Received: by 2002:a05:6000:2003:b0:4a4:6f81:ca15 with SMTP id ffacd0b85a97d-4d1e9b20846mr20728326f8f.15.1796650708734;
-        Mon, 07 Dec 2026 05:38:28 -0800 (PST)
-Received: from matt-Precision-5490.. ([2a09:bac6:37a8:294b::41d:3e])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad151sm23850474f8f.15.2026.12.07.05.38.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 05:38:28 -0800 (PST)
-From: Matt Fleming <matt@readmodwrite.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Marco Elver <elver@google.com>
-Cc: Alexander Potapenko <glider@google.com>,
-	Andrey Konovalov <andreyknvl@gmail.com>,
-	Dmitry Vyukov <dvyukov@google.com>,
-	Oscar Salvador <osalvador@suse.de>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Harry Yoo <harry@kernel.org>,
-	Hao Li <hao.li@linux.dev>,
-	Christoph Lameter <cl@gentwo.org>,
-	David Rientjes <rientjes@google.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Jani Nikula <jani.nikula@intel.com>,
-	Jan Kiszka <jan.kiszka@siemens.com>,
-	Kieran Bingham <kbingham@kernel.org>,
-	Omar Sandoval <osandov@osandov.com>,
-	Caleb Kan <calebkan1106@gmail.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	kasan-dev@googlegroups.com,
-	dri-devel@lists.freedesktop.org,
-	kernel-team@cloudflare.com
-Subject: [PATCH v5 10/10] scripts/gdb: Decode compressed stack depot frames
-Date: Mon,  7 Dec 2026 13:38:07 +0000
-Message-ID: <20261207133807.3175503-11-matt@readmodwrite.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207133807.3175503-1-matt@readmodwrite.com>
-References: <20261207133807.3175503-1-matt@readmodwrite.com>
+        d=1e100.net; s=20260707; t=1796650711; x=1797255511;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wZR1zLP9qPkN7IwRUonj6K6QKYDpOf7QCWT2tnjK9mo=;
+        b=PGWJCOe3yeMsXB910uZZqJK/EhgflVoZKWr+CGWp8KdSv66H8DhKm/b/numdCb/0uw
+         8pDHyTHuDrTBkH6JSLPCz3QLkn8NDYqg4AajtlDtnAAibC1iqoN0Yl6RWymaov3NPnaH
+         ALJQS9yQtUa39DIrLY/GzQqdzq5dJk/Ebpa9PCP/5/3GgkwApge5ptwj/jxkL41B/yG4
+         FhkwTzI1Bhvn8eW9qgvf854UFK4e3Jsm5CDz227bBUX5lKMIW4jn3zQ7nBdwKD+Vd9dl
+         3MiMHUteHIJ2+IFGlL1nsh6heshHap/TSTZxES6eSXb8eXdKytbFX5hemf8Y3jfhSjb4
+         Oc6Q==
+X-Forwarded-Encrypted: i=1; AL+hErF+dq9cJHQixNdkPxWrihnPFZUwHIgw3z6Sn2pD5Wb2NCNSbmV3j1iM8ZGsSFb+xj6Y4VsBViG2jTuNZcg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9O42hj8FAaAvcrsMgDBn6T56MVN9cOZS/w8Izgf2zvuysH1/Ja
+	fwiracd6YrWhyRFfMl812asYPLlSAh2w+7wNH6jTuyM65CkjjXGOtmNzIvuFJB+qo+mQI85a/+J
+	OBGJSfiEg4rr6EAiaS7XbuLBsmZaAqcjPyS2WUnPPWhxVbmI2oxGT4sSkyKwi+o0ldVqVcwgGm3
+	+cKO5CWnSy75S2jqP1caQlN9XRSvwESQXGbyxW5RQ6iA==
+X-Gm-Gg: AZFdTZdjnO6Rw0+CL90fR/R5w9v1Z6CE3xOHx3etaz4fFtmPUU2jF0bh0luaeT9VjxO
+	f5Gw7tHmrBr2xdzKTO7kxfnf7w1N7L7sc1VyjP+ISW2baqa6gUL/gPlKeOPoHcWJ723q2KqMfJy
+	sKZ8Rvo71t+eM/ycQ2rMmtXcrDNZqopZ8q/MF/75inJVyP9+gVW7NjKVA1YD1XZuAZxG7gEp4qB
+	e14X0AtzgWrms+r6QQFYUqgnBgJK6W8Vrnv5SPPwQ4cwvszmWynOoVTIk+MP6Bog4DU9ZZzMN/n
+	WqNdBrQnRTsW8rr/LWmRfjPxiBGj
+X-Received: by 2002:a05:620a:462c:b0:93f:5519:5e87 with SMTP id af79cd13be357-94a826b6f25mr1538681085a.4.1796650711182;
+        Mon, 07 Dec 2026 05:38:31 -0800 (PST)
+X-Received: by 2002:a05:620a:462c:b0:93f:5519:5e87 with SMTP id
+ af79cd13be357-94a826b6f25mr1538675285a.4.1796650710372; Mon, 07 Dec 2026
+ 05:38:30 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -122,97 +129,243 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261207-sc8180x-cci-v2-0-8f9cb9e33cba@gmail.com> <20261207-sc8180x-cci-v2-2-8f9cb9e33cba@gmail.com>
+In-Reply-To: <20261207-sc8180x-cci-v2-2-8f9cb9e33cba@gmail.com>
+From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Date: Sun, 13 Dec 2026 00:14:22 +0100
+X-Gm-Features: Aa3M54qrOR_accVIeeVABygC93AGtsOH815XdWXWlkTZiLrYl3xv2pQNww1Npvk
+Message-ID: <CAFEp6-3mJ3ROKdg+oTzu3sdhdH4MGJqTDs2kJUufV7sQgVXcZA@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: sc8180x: add CCI nodes
+To: robertijtsma@gmail.com
+Cc: Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>,
+        Wolfram Sang <wsa+renesas@sang-engineering.com>,
+        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+        linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Authority-Analysis: v=2.4 cv=bd7+w+PB c=1 sm=1 tr=0 ts=6b16b6d8 cx=c_pps
+ a=oc9J++0uMp73DTRD5QyR2A==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8
+ a=zOaafFyWSaVUKtswz9wA:9 a=QEXdDO2ut3YA:10 a=iYH6xdkBrDN1Jqds4HTS:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0NCBTYWx0ZWRfX41jKWR7B8GM5
+ mV0ON1yH+F8PCmo46DzvowhOVGCaVekGVUl1dOeBRpjY4e+89dZirHfQc2EGXxu3q2VUbWAGWUJ
+ VHEuobQ35gCUC9OwaqedYW4ZeSR9qCzwvxv345/ih6+tpM0lXPWs9wMSl+HsAFzg42RTmybAgKl
+ uKcFydgI+VelsizgKHYtrZQOL6e35Yt6FR6TFXBOcIPCKRbACHtPuX5bils8WrfqOEBRAqqq4dO
+ 0Akg4LufJPp1UC0Qq0Q/rSUF6HEQJ6XWd/HXfUrWL+rFJ+sK8HZ80s4oCX7d2Cjj5uCFrJb+Iy8
+ b0n4wJeFZZgBRsHLA2xc2aHFf0DYxkJYK0OSOwwh02Gh8SEzh3GybByHrefNk3NNzqrBv2z0Ifu
+ yyrdzt+VbVaJxO/tPPQ+J7WKdgNr6TbzLFIMqLjYcob95APaKzkLrEbor9jWINjQIeAUGOIMlKX
+ BBjfPpjM7/fSArQjGcw==
+X-Proofpoint-GUID: FnwqNbzENBVXk8QmDewAZmHymc0tmxDJ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0NCBTYWx0ZWRfXyAPeZjLJZVWM
+ ZFt8uzpqLUmALlrBQEEcQDkQ6iyUSJ1gBfTzX1SeOI/vER/2NIKSZ49TlZMa3NDV51sA84mDRr9
+ mOnGpogDJfw4OdXTWTgXcIQOzhYvHtY=
+X-Proofpoint-ORIG-GUID: FnwqNbzENBVXk8QmDewAZmHymc0tmxDJ
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 adultscore=0 phishscore=0 lowpriorityscore=0
+ impostorscore=0 bulkscore=0 spamscore=0 clxscore=1015 malwarescore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612070044
 
-From: Matt Fleming <mfleming@cloudflare.com>
+On Mon, Dec 7, 2026 at 2:18=E2=80=AFPM Robert Ijtsma via B4 Relay
+<devnull+robertijtsma.gmail.com@kernel.org> wrote:
+>
+> From: Robert Ijtsma <robertijtsma@gmail.com>
+>
+> Add the first two Camera Control Interface (CCI0 and CCI1) I2C
+> controllers and their TLMM pin states to sc8180x.dtsi, left disabled by
+> default for boards to enable. CCI2 and CCI3 are omitted until their
+> register and interrupt assignments can be verified on hardware.
+>
+> Verified on a Microsoft Surface Pro X SQ2 (SC8180X), where CCI0 bus 0
+> and bus 1 connect the rear OV13858, front IR OV7251, and front RGB
+> OV5693 camera sensors.
+>
+> Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
 
-lx-stack_depot_lookup reads stack_record->entries directly and would
-misread compressed frames as full-width addresses. Export
-STACK_RECORD_COMPRESSED through constants.py.in and decompress frames
-the same way as depot_frame_decompress().
+Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 
-Signed-off-by: Matt Fleming <mfleming@cloudflare.com>
----
- scripts/gdb/linux/constants.py.in |  5 +++++
- scripts/gdb/linux/stackdepot.py   | 19 +++++++++++++++----
- 2 files changed, 20 insertions(+), 4 deletions(-)
-
-diff --git a/scripts/gdb/linux/constants.py.in b/scripts/gdb/linux/constants.py.in
-index dab8b80bed69..da6b39c3dc13 100644
---- a/scripts/gdb/linux/constants.py.in
-+++ b/scripts/gdb/linux/constants.py.in
-@@ -22,6 +22,7 @@
- #include <linux/radix-tree.h>
- #include <linux/maple_tree.h>
- #include <linux/slab.h>
-+#include <linux/stackdepot.h>
- #include <linux/threads.h>
- #include <linux/vmalloc.h>
- 
-@@ -112,6 +113,10 @@ if IS_BUILTIN(CONFIG_PAGE_OWNER):
-     LX_GDBPARSED(PAGE_EXT_OWNER)
-     LX_GDBPARSED(PAGE_EXT_OWNER_ALLOCATED)
- 
-+/* linux/stackdepot.h */
-+if IS_BUILTIN(CONFIG_STACKDEPOT):
-+    LX_GDBPARSED(STACK_RECORD_COMPRESSED)
-+
- /* linux/slab.h */
- LX_GDBPARSED(SLAB_RED_ZONE)
- LX_GDBPARSED(SLAB_POISON)
-diff --git a/scripts/gdb/linux/stackdepot.py b/scripts/gdb/linux/stackdepot.py
-index aaa18af25cd1..49927f03baf4 100644
---- a/scripts/gdb/linux/stackdepot.py
-+++ b/scripts/gdb/linux/stackdepot.py
-@@ -20,6 +20,17 @@ def help():
-     gdb.write("Unrecognized command\n")
-     raise gdb.GdbError(t)
- 
-+def stack_record_entry(stack, i):
-+    if not int(stack['flags']) & constants.LX_STACK_RECORD_COMPRESSED:
-+        return int(stack['entries'][i])
-+
-+    # Mirror depot_frame_decompress().
-+    payload = int(stack['compressed_entries'][i])
-+    if payload & 0x80000000:
-+        payload -= 1 << 32
-+    stext = int(gdb.parse_and_eval("(unsigned long)&_stext"))
-+    return (stext + payload) & 0xffffffffffffffff
-+
- def stack_depot_fetch(handle):
-     global DEPOT_STACK_ALIGN
-     global stack_record_type
-@@ -40,7 +51,7 @@ def stack_depot_fetch(handle):
-     pool_index = parts['pool_index_plus_1'] - 1
-     if pool_index >= pools_num:
-         gdb.write("pool index %d out of bounds (%d) for stack id 0x%08x\n" % (pool_index, pools_num, handle))
--        return gdb.Value(0), 0
-+        return [], 0
- 
-     stack_pools = gdb.parse_and_eval('stack_pools')
- 
-@@ -48,10 +59,10 @@ def stack_depot_fetch(handle):
-         pool = stack_pools[pool_index]
-         stack = (pool + gdb.Value(offset).cast(utils.get_size_t_type())).cast(stack_record_type.get_type().pointer())
-         size = int(stack['size'].cast(utils.get_ulong_type()))
--        return stack['entries'], size
-+        return [stack_record_entry(stack, i) for i in range(size)], size
-     except Exception as e:
-         gdb.write("%s\n" % e)
--        return gdb.Value(0), 0
-+        return [], 0
- 
- def stack_depot_print(handle):
-     if not constants.LX_CONFIG_STACKDEPOT:
-@@ -61,7 +72,7 @@ def stack_depot_print(handle):
-     if nr_entries > 0:
-         for i in range(0, nr_entries):
-             try:
--                gdb.execute("x /i 0x%x" % (int(entries[i])))
-+                gdb.execute("x /i 0x%x" % entries[i])
-             except Exception as e:
-                 gdb.write("%s\n" % e)
- 
--- 
-2.43.0
-
+> ---
+>  arch/arm64/boot/dts/qcom/sc8180x.dtsi | 140 ++++++++++++++++++++++++++++=
+++++++
+>  1 file changed, 140 insertions(+)
+>
+> diff --git a/arch/arm64/boot/dts/qcom/sc8180x.dtsi b/arch/arm64/boot/dts/=
+qcom/sc8180x.dtsi
+> index a85e3211958d..56011c3429d6 100644
+> --- a/arch/arm64/boot/dts/qcom/sc8180x.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
+> @@ -2417,6 +2417,70 @@ tlmm: pinctrl@3100000 {
+>                         #interrupt-cells =3D <2>;
+>                         gpio-ranges =3D <&tlmm 0 0 191>;
+>                         wakeup-parent =3D <&pdc>;
+> +
+> +                       cci0_0_default: cci0-0-default-state {
+> +                               /* SDA, SCL */
+> +                               pins =3D "gpio17", "gpio18";
+> +                               function =3D "cci_i2c";
+> +                               drive-strength =3D <2>;
+> +                               bias-disable;
+> +                       };
+> +
+> +                       cci0_0_sleep: cci0-0-sleep-state {
+> +                               /* SDA, SCL */
+> +                               pins =3D "gpio17", "gpio18";
+> +                               function =3D "cci_i2c";
+> +                               drive-strength =3D <2>;
+> +                               bias-pull-down;
+> +                       };
+> +
+> +                       cci0_1_default: cci0-1-default-state {
+> +                               /* SDA, SCL */
+> +                               pins =3D "gpio19", "gpio20";
+> +                               function =3D "cci_i2c";
+> +                               drive-strength =3D <2>;
+> +                               bias-disable;
+> +                       };
+> +
+> +                       cci0_1_sleep: cci0-1-sleep-state {
+> +                               /* SDA, SCL */
+> +                               pins =3D "gpio19", "gpio20";
+> +                               function =3D "cci_i2c";
+> +                               drive-strength =3D <2>;
+> +                               bias-pull-down;
+> +                       };
+> +
+> +                       cci1_0_default: cci1-0-default-state {
+> +                               /* SDA, SCL */
+> +                               pins =3D "gpio31", "gpio32";
+> +                               function =3D "cci_i2c";
+> +                               drive-strength =3D <2>;
+> +                               bias-disable;
+> +                       };
+> +
+> +                       cci1_0_sleep: cci1-0-sleep-state {
+> +                               /* SDA, SCL */
+> +                               pins =3D "gpio31", "gpio32";
+> +                               function =3D "cci_i2c";
+> +                               drive-strength =3D <2>;
+> +                               bias-pull-down;
+> +                       };
+> +
+> +                       cci1_1_default: cci1-1-default-state {
+> +                               /* SDA, SCL */
+> +                               pins =3D "gpio33", "gpio34";
+> +                               function =3D "cci_i2c";
+> +                               drive-strength =3D <2>;
+> +                               bias-disable;
+> +                       };
+> +
+> +                       cci1_1_sleep: cci1-1-sleep-state {
+> +                               /* SDA, SCL */
+> +                               pins =3D "gpio33", "gpio34";
+> +                               function =3D "cci_i2c";
+> +                               drive-strength =3D <2>;
+> +                               bias-pull-down;
+> +                       };
+>                 };
+>
+>                 remoteproc_mpss: remoteproc@4080000 {
+> @@ -2957,6 +3021,82 @@ videocc: clock-controller@ab00000 {
+>                         #power-domain-cells =3D <1>;
+>                 };
+>
+> +               cci0: cci@ac4a000 {
+> +                       compatible =3D "qcom,sc8180x-cci", "qcom,msm8996-=
+cci";
+> +                       reg =3D <0 0x0ac4a000 0 0x1000>;
+> +
+> +                       interrupts =3D <GIC_SPI 460 IRQ_TYPE_EDGE_RISING>=
+;
+> +                       power-domains =3D <&camcc TITAN_TOP_GDSC>;
+> +
+> +                       clocks =3D <&camcc CAM_CC_CAMNOC_AXI_CLK>,
+> +                                <&camcc CAM_CC_CPAS_AHB_CLK>,
+> +                                <&camcc CAM_CC_CCI_0_CLK>;
+> +                       clock-names =3D "camnoc_axi",
+> +                                     "cpas_ahb",
+> +                                     "cci";
+> +
+> +                       pinctrl-0 =3D <&cci0_0_default &cci0_1_default>;
+> +                       pinctrl-1 =3D <&cci0_0_sleep &cci0_1_sleep>;
+> +                       pinctrl-names =3D "default", "sleep";
+> +
+> +                       #address-cells =3D <1>;
+> +                       #size-cells =3D <0>;
+> +
+> +                       status =3D "disabled";
+> +
+> +                       cci0_i2c0: i2c-bus@0 {
+> +                               reg =3D <0>;
+> +                               clock-frequency =3D <1000000>;
+> +                               #address-cells =3D <1>;
+> +                               #size-cells =3D <0>;
+> +                       };
+> +
+> +                       cci0_i2c1: i2c-bus@1 {
+> +                               reg =3D <1>;
+> +                               clock-frequency =3D <1000000>;
+> +                               #address-cells =3D <1>;
+> +                               #size-cells =3D <0>;
+> +                       };
+> +               };
+> +
+> +               cci1: cci@ac4b000 {
+> +                       compatible =3D "qcom,sc8180x-cci", "qcom,msm8996-=
+cci";
+> +                       reg =3D <0 0x0ac4b000 0 0x1000>;
+> +
+> +                       interrupts =3D <GIC_SPI 271 IRQ_TYPE_EDGE_RISING>=
+;
+> +                       power-domains =3D <&camcc TITAN_TOP_GDSC>;
+> +
+> +                       clocks =3D <&camcc CAM_CC_CAMNOC_AXI_CLK>,
+> +                                <&camcc CAM_CC_CPAS_AHB_CLK>,
+> +                                <&camcc CAM_CC_CCI_1_CLK>;
+> +                       clock-names =3D "camnoc_axi",
+> +                                     "cpas_ahb",
+> +                                     "cci";
+> +
+> +                       pinctrl-0 =3D <&cci1_0_default &cci1_1_default>;
+> +                       pinctrl-1 =3D <&cci1_0_sleep &cci1_1_sleep>;
+> +                       pinctrl-names =3D "default", "sleep";
+> +
+> +                       #address-cells =3D <1>;
+> +                       #size-cells =3D <0>;
+> +
+> +                       status =3D "disabled";
+> +
+> +                       cci1_i2c0: i2c-bus@0 {
+> +                               reg =3D <0>;
+> +                               clock-frequency =3D <1000000>;
+> +                               #address-cells =3D <1>;
+> +                               #size-cells =3D <0>;
+> +                       };
+> +
+> +                       cci1_i2c1: i2c-bus@1 {
+> +                               reg =3D <1>;
+> +                               clock-frequency =3D <1000000>;
+> +                               #address-cells =3D <1>;
+> +                               #size-cells =3D <0>;
+> +                       };
+> +               };
+> +
+>                 camcc: clock-controller@ad00000 {
+>                         compatible =3D "qcom,sc8180x-camcc";
+>                         reg =3D <0 0x0ad00000 0 0x20000>;
+>
+> --
+> 2.56.1
+>
+>
