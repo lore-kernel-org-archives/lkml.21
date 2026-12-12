@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797067696;
-	b=NIwVY7fw/o+/cz5dhsMCe8s4LsGZDOBUZ8hxUdEkgf+RzyPBQSoBtnDM7cCovnn/EjQs
-	 2ukJfsszhE2difRdagSUDzm3ZGEes4J8aOYSdOEzi2Pp8YnXcleTsF7vwSI5kSjt/VgRz
-	 //avaYbRTS6LpGmR4mC/iKOYV76YoIM5Lv9Xw+Pna8/ke06BkIJrlu+uNCGzOgT1ds8dx
-	 f4kWHcWHoqdVRwACg1ErvLtsWGmDCWj2bezb8/R6yWVDKru5p1yywo+3mpk+CF5ewqZEn
-	 Vxq1GdjfOlB2mJdBTyCEQOMGzVgXMtt8yztpB22u32eK+ZXuHsPc69WFM1rlmu/0kqQ==
+	t=1797067703;
+	b=oBp7sy00PDP/OWZMSdL1XL1122Yiq6fBaLINzJmjujEH7V7iL0mdrAbWDO56vb89q9bv
+	 P66Fc4Kt+FGbaLt1fSc6pnmbdIt0/7N+ROdtinXJ+MRFoyt1XseqpB/j07/69ZchYUBer
+	 Wqje02cOBN7JbUjzz65Q9Ue9Aolr7Ve5+AsfAk7JzFqJncY9oLuf9VpkzUnLwuDfblOAQ
+	 O5nYSWgULlrT3ftqNgH/OgS2kXxDksMiJZggxKneBtJvEOvUBTa+DB86CGTLZs6Z+u+ul
+	 l/FdfZoVE6eGsl/ZLB7d1KgzQDirwkBuml1mM1Mi7hGB7yFOTpKSWak+wYtaBGQdQog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067696;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067703;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=2cKcdibVhvV4wcolN/yDsgdW76/rbQdeZV2VTHV0vCo=;
-	b=Ov8z3olgf/S/LV//JKbkCuFk0qhmDPr1QME4Qf5cvy+Hz3mLvTUqYLv9L6bBTzYVQGcU
-	 2EGvTvPSvyoEzo23dQZMvwa1+rv0B/Zs1yYcCkWsb36yxbLDMx7ZvMjSsvchurDtBwzCo
-	 J5Wz/zwKApG6mgag3aCftJ5bYfaMThWXAj1z5qHEIDPwYEebzgKtEld56yDkzL+/6Y3BJ
-	 bTlaCw6DcuF26yIaGQYvEY36jApQ29eHVXsuQFziOBSz+hC4O06TF1aNR34yhErsrcTCg
-	 eVZyGwJzRAmk2GqYI/lBjfqy1BzXERB4rTmoqYxzBrUEF7TQw4fmfKgiXFiLOo6QSgg==
+	bh=KGE2KdsB6oaWylzBPyEniGijcxkPgdAMIt1FCt5BB4o=;
+	b=2gVzGY4x+g5OItNKz0aXtAwGQmSC+MOZL1POSJhKARCQmAGeFvT4Rp1NeDS/kdAMk2vw
+	 zgMFk6AOnIRba5GupIp7WP2a0MEjOX7ikGIUHVM9kxoJ86l+6xVWC1ZSU/9xf66yXVQCU
+	 jyDMlwCUdeMz2qyWB2nYglU7kj68tPaMz5DawOZX8+545Eka/kAzf1Gs94KApERC5kQLn
+	 eGeCeuno9mOZy3a+yxM4fDfPZTvS4SzUvbfqTLj4/ohEu11cJRS5RXqAicdE/yGJAiQWk
+	 PNhu1RU6lFARN9cTH2UqQFtlQcFOivamarKpJZiHyhpnmsIn2XjQzEjX4ZYcMejm+Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=ETkQlf9O;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=ZOedE2xV;
 	arc=none smtp.remote-ip=45.254.49.197
 Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E0A3606A33B;
-	Sat, 12 Dec 2026 09:28:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E0A3606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3EB6606A31D;
+	Sat, 12 Dec 2026 09:28:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3EB6606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=ETkQlf9O
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=ZOedE2xV
 Received: from PKU.. (unknown [61.148.245.227])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad91306;
-	Sat, 12 Dec 2026 17:28:12 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad9137e;
+	Sat, 12 Dec 2026 17:28:18 +0800 (GMT+08:00)
 From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Patrice Chotard <patrice.chotard@foss.st.com>,
-	Sean Young <sean@mess.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
+To: Jian Shen <shenjian15@huawei.com>,
+	Jijie Shao <shaojijie@huawei.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
 Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
 	Hao Jiang <haojiang@stu.pku.edu.cn>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: st-rc: disable the IRQ before removing the device
-Date: Sat, 12 Dec 2026 17:28:11 +0800
-Message-Id: <20261212092811.2752848-1-haojiang@stu.pku.edu.cn>
+Subject: [PATCH net] net: hip04: unregister the netdev before freeing the rings
+Date: Sat, 12 Dec 2026 17:28:17 +0800
+Message-Id: <20261212092817.2752866-1-haojiang@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -59,99 +62,85 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26994d94503a1kunm29d831e011107d
+X-HM-Tid: 0aa26994f08b03a1kunm24ab1d9011108d
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTUJIVhlDH0oaQ05KGkxPTVYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHUMZVkMeTB0eGkJMGU5OS1YeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
 	9ITFVKS0tVSkJLS1kG
 DKIM-Signature: a=rsa-sha256;
-	b=ETkQlf9Om8gPg7Cg1I9IPpMBNV1fDhuLqm2FMQggrynoXvVvSsIPtxC457fOiUCVQbCSLCkctikQfFyc/8EvVJTkCwarNGpo3VkXOJdFSf+y1UeRbcKGowp1NOkTS3uapRwLQFXi8A3eophfu8GHI87ovpWlsdOItz6eutkloHU=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=2cKcdibVhvV4wcolN/yDsgdW76/rbQdeZV2VTHV0vCo=;
+	b=ZOedE2xVk8LFX9W2LhZFz3bEaj02Ss1q5SoT/Z9jwKBYr0X4iw/kVxLCWkdBis2tZvxLFi8mVy9dJnAK749H0RtejtGuAK/cou9VWMelvFaUKInrr789hfxlA/M/HhrP0Gojyx2Vj2Or6KR87k1yip03QJMxdIkLEcFUAvHq4rE=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=KGE2KdsB6oaWylzBPyEniGijcxkPgdAMIt1FCt5BB4o=;
 	h=date:mime-version:subject:message-id:from;
 
-st_rc_remove() unregisters and frees the rc device, but the interrupt
-handler requested by devm_request_irq() in st_rc_probe() is still
-installed at that point.  The devres entry that releases the IRQ is
-only handled by devres_release_all(), which runs after st_rc_remove()
-returns, so an interrupt delivered in between runs st_rc_rx_interrupt()
-against a freed struct rc_dev: ir_raw_event_handle() reads dev->raw
-from the freed object.
+hip04_remove() frees the transmit ring before it unregisters the net device.
+It calls hip04_free_ring() first (hip04_eth.c:1039), which releases the
+pending transmit skbs and dma_free_coherent()s priv->tx_desc, and only then
+calls unregister_netdev() (:1040).  The close path that unregister_netdev()
+runs reaches hip04_tx_reclaim() through ndo_stop() and through pending NAPI,
+and hip04_tx_reclaim() reads desc->send_addr out of priv->tx_desc (:461-462),
+so a transmit that is still pending at unbind time gets reclaimed from a ring
+that has already been freed.
 
-The window is only a few instructions wide and the driver has nothing
-that serializes the handler against the teardown, so hitting it needs
-an interrupt arriving on another CPU at exactly that moment.
+Found by a static analysis of device removal ordering in network drivers, and
+validated by reproducing it in QEMU on 7.4.0-rc6.  Reproducing it does not
+require changing the kernel: the unmodified driver is bound to a fake
+platform device created by a loadable module, which then unbinds the device
+while a transmit is pending.  The KASAN report is included below.
 
-A KASAN report in ir_raw_event_handle() is included below.  It was
-reproduced on 7.4-rc6 with CONFIG_KASAN=y when the platform device is
-unbound; the freed object is the struct rc_dev allocated by
-rc_allocate_device() in st_rc_probe(), and the stale field read is
-struct rc_dev.raw at offset 0x608.
+Fix this by unregistering the net device before freeing the rings.
+unregister_netdev() closes the device first, so ndo_stop() reclaims the
+pending transmits and disables NAPI while priv->tx_desc is still valid, and
+dev_deactivate_many() drains any NAPI instance the transmit timer has already
+scheduled.  hip04_free_ring() is then called with no path left that can touch
+the ring.  The change is a single moved statement, adds no locking, and
+matches the order used by other network drivers.
 
-Stop the interrupt before the rc device is released: disable the IRQ at
-the beginning of st_rc_remove(), before dev_pm_clear_wake_irq() and
-before rc_unregister_device()/rc_free_device().  The IRQ remains
-devres-managed by devm_request_irq(), so devres_release_all() still
-releases it after remove() returns.  disable_irq() keeps
-st_rc_rx_interrupt() from being invoked and also waits for a handler
-that is already running, so the handler can no longer touch the freed
-struct rc_dev or the device registers.  No explicit free_irq() is
-needed.
-
-Fixes: a2d1e1ed18db ("media: st-rc: remove misuse of IRQF_NO_SUSPEND flag")
+Fixes: a41ea46a9a12 ("net: hisilicon: new hip04 ethernet driver")
 Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 ---
-Tested in QEMU on Linux 7.4-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
-CONFIG_LOCKDEP=y): without the patch the KASAN report below appears on
-3/3 runs; with the patch applied to the same kernel and the same steps
-the interrupt is still delivered into the teardown window and no KASAN
-report appears in 1/1 run.  The remove() window was widened with a
-kretprobe in the test environment only; the driver source and the module
-under test were not changed.
-The same report reproduces on current mainline (07aa4b02beee).
-A reproducer is available privately on request.
+Tested in QEMU on 7.4.0-rc6 (x86_64, CONFIG_KASAN=y) with a fake platform
+device standing in for the hip04 controller; no real hip04 hardware was
+available and the driver itself was not modified in either case.  Without the
+patch, 5 out of 5 runs report the KASAN report below; with the patch, 2 out
+of 2 runs report no KASAN report and the unbind completes normally.  No
+kernel selftest covers this driver, so the fix was tested against the
+reproducer only.  A reproducer is available privately on request.
 
-[    9.066364] BUG: KASAN: slab-use-after-free in ir_raw_event_handle+0x14/0x40
-[    9.066370] Read of size 8 at addr ffff88800be5d608 by task reproducer/80
-[    9.066385] Call Trace:
-[    9.066386]  <TASK>
-[    9.066426]  ir_raw_event_handle+0x14/0x40
-[    9.066430]  st_rc_rx_interrupt+0x22c/0x310 [st_rc]
-[    9.066449]  __handle_irq_event_percpu+0x110/0x430
-[    9.066466]  handle_irq_event+0x54/0xc0
-[    9.066470]  handle_simple_irq+0xda/0x100
-[    9.066474]  handle_irq_desc+0x5b/0x70
-[    9.066527] Allocated by task 82:
-[    9.066543]  rc_allocate_device+0x2c/0x200
-[    9.066546]  st_rc_probe+0xaf/0x4f0 [st_rc]
-[    9.066604] Freed by task 94:
-[    9.066618]  kfree+0x31f/0x500
-[    9.066622]  device_release+0x70/0x100
-[    9.066626]  kobject_put+0xad/0x120
-[    9.066630]  rc_free_device+0x68/0x80
-[    9.066632]  device_release_driver_internal+0x21b/0x2e0
-[    9.066636]  unbind_store+0xac/0xb0
-[    9.066660] The buggy address belongs to the object at ffff88800be5d000
-[    9.066660]  which belongs to the cache kmalloc-2k of size 2048
-[    9.066662] The buggy address is located 1544 bytes inside of
-[    9.066662]  freed 2048-byte region [ffff88800be5d000, ffff88800be5d800)
+[    8.532205] ==================================================================
+[    8.532209] BUG: KASAN: use-after-free in hip04_tx_reclaim+0x112/0x320 [hip04_eth]
+[    8.532223] Read of size 4 at addr ffff88800c1ec000 by task insmod/79
+[    8.532258]  <IRQ>
+[    8.532332]  hip04_tx_reclaim+0x112/0x320 [hip04_eth]
+[    8.532342]  hip04_rx_poll+0x44/0x580 [hip04_eth]
+[    8.532352]  __napi_poll.constprop.0+0x53/0x240
+[    8.532363]  net_rx_action+0x5a9/0x730
+[    8.532414]  handle_softirqs+0x12e/0x5f0
+[    8.532455]  dev_deactivate_many+0x232/0x890
+[    8.532486]  __dev_close_many+0xfe/0x3a0
+[    8.532506]  netif_close_many+0x17f/0x3d0
+[    8.532533]  unregister_netdevice_many_notify+0x32e/0xe90
+[    8.532600]  unregister_netdev+0x18/0x40
+[    8.532605]  hip04_remove+0x51/0x70 [hip04_eth]
+[    8.532963] The buggy address belongs to the physical page:
+[    8.532966] page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0xc1ec
 
- drivers/media/rc/st_rc.c |    3 +++
- 1 file changed, 3 insertions(+)
-diff --git a/drivers/media/rc/st_rc.c b/drivers/media/rc/st_rc.c
-index 211e06e74..ffefcc0c6 100644
---- a/drivers/media/rc/st_rc.c
-+++ b/drivers/media/rc/st_rc.c
-@@ -199,6 +199,9 @@ static void st_rc_remove(struct platform_device *pdev)
- {
- 	struct st_rc_device *rc_dev = platform_get_drvdata(pdev);
+ drivers/net/ethernet/hisilicon/hip04_eth.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/drivers/net/ethernet/hisilicon/hip04_eth.c b/drivers/net/ethernet/hisilicon/hip04_eth.c
+index 8f0fac38d..0a4ea7416 100644
+--- a/drivers/net/ethernet/hisilicon/hip04_eth.c
++++ b/drivers/net/ethernet/hisilicon/hip04_eth.c
+@@ -1036,8 +1036,8 @@ static void hip04_remove(struct platform_device *pdev)
+ 	if (priv->phy)
+ 		phy_disconnect(priv->phy);
  
-+	if (rc_dev->irq > 0)
-+		disable_irq(rc_dev->irq);
-+
- 	dev_pm_clear_wake_irq(&pdev->dev);
- 	device_init_wakeup(&pdev->dev, false);
- 	clk_disable_unprepare(rc_dev->sys_clock);
+-	hip04_free_ring(ndev, d);
+ 	unregister_netdev(ndev);
++	hip04_free_ring(ndev, d);
+ 	of_node_put(priv->phy_node);
+ 	cancel_work_sync(&priv->tx_timeout_task);
+ 	free_netdev(ndev);
 -- 
-2.34.1
+2.43.0
