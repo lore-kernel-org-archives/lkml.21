@@ -1,79 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797116546;
-	b=czS0gcFehRNCBkvLa1GmT9Z3P8Cd4A879b2wmQntbiP+tM2Zia99dFLnU7p66VwvGqcj
-	 CqgZUQjfj4tE6ejXy7EH8QuncFX6j2k+K1V/vyugv/gES0uB47D9E3QVYokcLmPLPLElM
-	 H+J086dg90zAvdBTKgy4Ms+kgKb/Xz9ClOi+7KWup79ZbkMbl6K1QOpHE64474vKnAf7i
-	 T8tLtarauUQqI/T4bjp7+HX6BjvOjznPB5Vd52V0y6WNEN6rTlUty3BzmCWcthB3enAEl
-	 GBvl7CSA5qPzzPNKc9lp++yXafGi0h+FmqEvCCcmfirCMuHEW5ehXQHvkyHX9L4L4kw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	b=Bbz27mxJwrxvim/yMGknuCLgf8jFCdT0f7u2CJJpCWA9rrtuQDMgDCZQjCeVMq5aAKJD
+	 uQcLxJGO7wyTwgwoDPhjBy3GHM4Sd8BkJ+VKcyy9KhZqGS1GukNwZooBP/MUJNZ8H9pWl
+	 v5TXlie5c5raqNF8smik9e2TEWCwSJLdKeYa+GCP1wgnBhwB3a4oqY5irm7UmHsw4VJWE
+	 aCmNBvjeK/v2PvxD75xOPg99rLrsva/43rJQ0mLelGaYO6I5YC0GywpqYZTXucn6WvC1V
+	 Cf6VdQ5nvd6jgumJDkoxANjmH3Sb2lcD8UvDTxJ+jwNHX3f1nn6f0EPm2SICZJvcmHA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797116546;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=Cpfc+lmMdjPmoDS7Uh/fpdagigzZzZaQdYD6PzVuC2c=;
-	b=L/0PUjLd7Yuk044ZxR2uvLLKHYnY07Jn9iWIrVy4gPrG7Us0k5QuHJ66ivxKxJ78pxCx
-	 vC1lY1GGApvQ7sBU4H1Z3+WheyOsZgXwEDuh31+r1m9npv6J2QGo0QWxeLof9GwTLUHtb
-	 oS26zuPobAQO+/q+MelcL6eglSU66ckEGsKm8Sqcoj9a9naSP5oqqo5jqi7yTlf6oS8xK
-	 l6Nr1Ixb8VwoTOOfpXdzUJ1WPLC7nJAdTkW7gtHVdmrrMf5BviSFrfqW2X1TzQ87spwce
-	 oXZuEUJiZdIBuTChUfwmFzXBAAMzsQeg94mESWOfMCtP6hNNBAwJoTjVF8pkH23gJZg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U0csJWOB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABEC0606A327;
-	Sat, 12 Dec 2026 23:02:26 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U0csJWOB
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797116546;
-	b=fX74JKm6d9dkaBtpLQQ8u7Qv3WXdWn6MY6VX1VF7BgxVuh9kv8KnKBxnPdwNnb3h1pIg
-	 YT8XX697MYXVXu43yXoV1oI+tFwe9g+InVNodvPnRBQRsp/x0Fz5O1krzXQjKhbRX/RUO
-	 5nyxQnppaCtydQLDSQbUSX6xZJkaalEuqJX1YVY2XwFA3W91qXr3V7J2uvqfmEK+5EkFs
-	 VgZerAN1EanZdRGbex9ol8uDpt63W3Ad34f3fAIre47D+hxS5wJ+ch7ZDvOn2M6n00VKF
-	 SrppSShLmJihJsOZNaFI6iLLN65XsG3CWhXaEXVMIHZtuNRsBX4MU2H7eEWU6YHU6BA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797116546;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=Cpfc+lmMdjPmoDS7Uh/fpdagigzZzZaQdYD6PzVuC2c=;
-	b=sSdjP5INq5AJY+9t11IFiYwv3agbSaLjG27I9RWFwPbMcEqL0TJo2jWBoMNWVV8UUNAu
-	 vGVgXQpGi2l8N082z+JPaJA44MVK0ZkoIvSBHVP5SfVpaAYFy96ssjjxbukyof8UqnONk
-	 W3+IZBekoRFSwWF78dBvtaFVHIFkMawGdwkgM1vUaPeg9jnXTdYILZeDOjeSV+JXTSlU7
-	 JjZXYB/ZEsMKunjZfZLPPFlhnFcSbgDTfJ0nH3T5Pit/84mkvew8KBruQ35TmUXdNTmYg
-	 xL4VxHB248fjYtrhls+/+5c9ierySvdGKmsvG1V3r4CBPviEATaou0HnNdefJi8CEAw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=NvNDGKk8HNNYhGOnd0OHtfvfk7HFjKt6fkpkyGNRK+o=;
+	b=4Kgi0s1sEpZrqPzpWitX9LLivASlOSJi4NwkbRxQFI0HwqJgh6bYgoP/jT7AbvezGBIG
+	 leJddHmeA8nUPdLHKVgfQjE6FV6+uHaYRwLbyvY4o8UTWai4q14FSjHGdz09YBFPvjlax
+	 Iz/D2FdMHZcbXkWKGIfkWOatyB6msCcx69ifdQ9ZYIrj3atMI8+1Qy7ZFnWlh0etGSwMR
+	 LpWHFn/4O0xPayAz1fdTwq0T+p+Y4qPbAkKa7RmjS182Gn62/p4g9Iy9gQ6dTyRsc4exm
+	 GwqDgZ2MWf5Mr+WUfQmvZlLfYv00iEzyecrY4IsYPVcdNZXoGFvo0CP/XBaiR8UO4Sg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=pZSmFYGQ;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E09CB1F00936;
-	Sat, 12 Dec 2026 23:02:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797116546;
-	bh=Cpfc+lmMdjPmoDS7Uh/fpdagigzZzZaQdYD6PzVuC2c=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=U0csJWOBRkHCgLf0cn6KHqmSJH4wb2JAuZmC3qoV6Dtevp9t0O7q1yiKypyhZsFN6
-	 Hn268KgVx+16cMHXMasHA2KMZq7IAs4tBk/cr1exTDXE2xksE4ebGvpkDtIABAqN2i
-	 8clROa8d879g1CPAT4pxHEufMGmp+9yDqGQRY72tPycqpETFLhiYGA/t/buR9R6OzC
-	 ePPbysSEOCr4leOTtn8ep88CzT6+awfFo8fWngQs80M1MFecuVSitlHynaH0PfFgaG
-	 z50lxrWnKV1LroqW3TmPwE6r5CJxU9Vw0xudNgLHYgqSO71khIBGagCaVDD8M/TlA0
-	 6Glz58LBMsmIA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3CBA15310E;
-	Sat, 12 Dec 2026 23:02:25 +0000 (UTC)
-From: Zhengyi Zhang via B4 Relay <devnull+zhang.zhengyi.b1.s.mail.nagoya-u.ac.jp@kernel.org>
-Subject: [PATCH 0/2] uprobes/x86: Emulate ENDBR as NOP
-Date: Sun, 13 Dec 2026 08:02:18 +0900
-Message-Id: <20261213-uprobe-endbr-v1-0-fc7927b91c41@s.mail.nagoya-u.ac.jp>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 799D0606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 23:02:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 799D0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=pZSmFYGQ
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so1036525e9.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 15:02:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797116545; x=1797721345; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NvNDGKk8HNNYhGOnd0OHtfvfk7HFjKt6fkpkyGNRK+o=;
+        b=pZSmFYGQrJoxJho6gmrYuA9S+hcAfOWZPwS3kFsQtt/dGoPSHp4OJx5G4fAJUBgKqM
+         GfpwPidMYgXzISESMSsIh0FhL+NwAaULFA+CQL/JuCN1LYrW6aMGpdkVuuvMVDE48eYS
+         na9zMjQ7j7xRjlXldZGola4RiW+i3mvFAOAA2rF0KfvuW2ocYXRXKrCYUS/08mHvwQsv
+         t8Wim0K+LVAbdINMbfbhSOAA0vu2/The5VGBXzoytGgM0ik8lC9hF1DpMh3WVPYP+AvF
+         +lpY9A4gm6W9H0aoiVPEcwTC5YLHxbazYkLTo+RUKA6ycLOv13cdr+Pa+DDFWgsHwI+C
+         CdMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797116545; x=1797721345;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NvNDGKk8HNNYhGOnd0OHtfvfk7HFjKt6fkpkyGNRK+o=;
+        b=SxpHBePsyhi/1pf+kTN2bV/UeNhpVrLwQnQoOvt+ptqeFXgyEpTU3iq9MzN2FFj4vc
+         Fu6kP0wgMw8sRX/WE99OzJ2STr0zfkdCLSpzXmWEBSdrZo1F423+bzHneMznj/aiLLvR
+         FauO+YJ+6eU+f1oWI4BRzUbgtJEGJBbnvWDL0jRcLvmnyzPw822Y4o8O1D3g6EO3oHso
+         sPsq8iPOB0L8ep2po8NoVlEHOofEiTNZVTg3FXNNwBf+YlPQZWwLP4EPDjV2BH4NWirM
+         makAoZvSuAIwcLmi8l3VmGU+ELX5EDDVm/c6iMXv/sjdMArI99bF+cSxFNlGKJHoa84w
+         qPoA==
+X-Forwarded-Encrypted: i=1; AL+hErEn1SBLxZlqUTIuvtpbelrxHJmo0eFMnfmtJ9cNSWc+W4mtk70sn9SxDXFe4odv8SQR/YwR4JI9LSjRfrw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/V7aaJisobr/srpBzhC8Wn4VoeNFU68pv0+U+ETlogINRPeZsu
+	S7SW5bmP5JhM4WavE0BiBvZh6e+oj50hQaxx971S3gSKN0UGBewYzhh8h7YW9YwPQzw=
+X-Gm-Gg: AZFdTZd5K87diiuDPha8SbS2lcfBDm8qO2J3OVQsuIl1W2ZQ1qEDnWlH9CCoG+OuFd7
+	SgdtkHQDkvKeCBqXxa+4FV/5TB0dlWLoXa+PsTqe1YVdvxdhkdHeasVOM/hny76lEEWjsAcWfqS
+	ciYTmzCPvIB/7CoQXOAhmFEZU2eSQJwdD+dA/nZfmc2+PbfhE7fPtnfWXhwnJNM5zYcDzYhg4e6
+	rZMaU7uR0F4kDEvW+Wzk6s68RnstRaqa6l3Vk/AodIDhInzMhljSvr4pZLT4rfg0LfwHYVgIdFQ
+	wKWM0ELOvjp+hnE3l3BUHL5Wd9bPxQBAVrnfOC7qhpz9ke+IHAkRL+651i4FXdp3BFMORF7UeHY
+	aAlajoX1urhK6AnFqT6TkOX5zm9RJvAQlGLdJIc9vMfOL09wqitjolRlBJ1fmV83WGroPc1avCE
+	pmU4CnfGsz6GP7UBaXaT0WLBEWebqagFxJeQ39bK1E/CmpkAdQ/HJjeakd/VrS2ZXUfUVg9S489
+	H5LU7h/UVX2aBazSuXFAIMnSFICaB8Y4Vp4EOqf8SDLJRKgTd106RjWNYYlGK5lzMyDXMTXxloY
+	sw4YagnfQYOMlp0ou+KG9lSo28iyc19ITBOGeuN21A==
+X-Received: by 2002:a05:600c:5247:b0:4bc:e426:9550 with SMTP id 5b1f17b1804b1-4bce426981fmr4428985e9.26.1797116544535;
+        Sat, 12 Dec 2026 15:02:24 -0800 (PST)
+Received: from [192.168.0.167] ([93.107.73.184])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d2615adsm262799f8f.47.2026.12.12.15.02.22
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 12 Dec 2026 15:02:23 -0800 (PST)
+Message-ID: <202f1240-87e7-4f6d-b594-172248c2eebf@linaro.org>
+Date: Sat, 12 Dec 2026 23:02:19 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,99 +90,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAHrSHWsC/x3MQQqAIBBA0avIrBNyLKGuEi0yx5qNxUgRSHdPW
- r7F/wUyCVOGURUQujnzkSpMo2Ddl7SR5lAN2KIzaKy+Tjk8aUrBi3ZoMWJHbT84qMkpFPn5d9P
- 8vh+SeUaxXgAAAA==
-X-Change-ID: 20261213-uprobe-endbr-6232f24e0596
-To: Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
- Peter Zijlstra <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, 
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, Alexei Starovoitov <ast@kernel.org>, 
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
- Eduard Zingerman <eddyz87@gmail.com>, 
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
- Emil Tsalapatis <emil@etsalapatis.com>, 
- Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- Zhengyi Zhang <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797116544; l=2763;
- i=zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp; s=20261213;
- h=from:subject:message-id;
- bh=N4gczWNk5Q+nqHrUNR++UoCWPvYf1y8Ex6PZZtmV3yA=;
- b=k0EbxrntsYAR7yAo9SdBD3v936UUOoLlaSHpMb73qztuUFwt9HHc6etiRnFlY1OLODKfnXt6C
- Vbh7zRwlTMSD27sUOLGoYYKv29nKd+KKYsVZSWb9vFQJYQtk9OEu3e5
-X-Developer-Key: i=zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp; a=ed25519;
- pk=aKfDhjcFRLCdA0l1j8nexj59aNDwIexoZawys+SGsOM=
-X-Endpoint-Received: by B4 Relay for
- zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp/20261213 with auth_id=1858
-X-Original-From: Zhengyi Zhang <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>
-Reply-To: zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] media: qcom: camss: Use contiguous DMA buffers
+To: David Heidelberg <david@ixit.cz>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Todor Tomov
+ <todor.too@gmail.com>, Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Allan Siriani <allan@fatecpompeia.edu.br>,
+ phone-devel <phone-devel@vger.kernel.org>
+References: <20261105-camss-fix-dma-v1-1-74e9ec56e518@oss.qualcomm.com>
+ <03d17da3-a7b3-4945-b5b6-fe7f65f6187c@ixit.cz>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <03d17da3-a7b3-4945-b5b6-fe7f65f6187c@ixit.cz>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On distributions that build user space with -fcf-protection (Fedora,
-Ubuntu), almost every function starts with ENDBR64, so a uprobe on a
-function entry single-steps ENDBR64 out of line on every hit. Commit
-e7ed9d9bd037 ("uprobes/x86: Emulate push insns for uprobe on x86")
-emulated push because it was the typical first instruction of a
-function; with ENDBR64 in front, that emulation no longer applies at
-function entries. The uprobe trigger benchmarks do not show the cost,
-because their targets are built with __nocf_check since commit
-af8d27bf15c8 ("selftests/bpf: Mark uprobe trigger functions with
-nocf_check attribute").
+On 12/12/2026 16:41, David Heidelberg wrote:
+> I'm afraid this commit made a slideshow from imx519 and imx363 
+> (downstream code, thou still, not shiny ccs driver yet 🙂 ).
 
-Patch 1 emulates ENDBR64 and ENDBR32 like a NOP. This is valid as long
-as the kernel does not support indirect branch tracking for user space;
-the comment in the patch says what has to change if it ever does.
-
-Patch 2 adds uprobe-endbr and uretprobe-endbr to the trigger benchmarks.
-Patch 1 does not depend on it and can be applied on its own.
-
-In a KVM guest on an i5-1240P host, uprobe-endbr goes from 0.38 to
-3.15 M/s and uretprobe-endbr from 0.34 to 2.03 M/s, the same as the
--nop targets; patch 1 has the table and a bare-metal comparison.
-
-Other testing, in the same guest:
-- The uprobe-related BPF selftests (attach_probe, uprobe,
-  uprobe_autoattach, uprobe_multi_test, uprobe_syscall, uretprobe_stack,
-  usdt) pass on a lockdep kernel; uretprobe_shadow_stack is skipped
-  because the guest has no CET.
-- A tracefs uprobe on a function starting with ENDBR32 in a 32-bit task,
-  and on one starting with ENDBR64 in a 64-bit task: 2.9-4.6 and
-  2.7-4.5 us per probed call before, 0.42-0.64 and 0.38-0.40 us after.
-  Every hit is counted, and every call, direct or through a function
-  pointer, returns the right value.
-Not tested: the patched kernel on bare metal.
-
-Of the FUNC symbols in the Ubuntu 24.04 and Fedora 42 base images, 100%
-and 98.6% start with ENDBR64.
-
-An AI assistant (Claude Opus 5.5) drafted the patches and changelogs and
-ran the tests; I reviewed and revised everything.
-
-Based on tip/perf/core (9ab83cacdf).
+What's the resolution you are running here ? Could you post your 
+libcamera output ?
 
 ---
-Zhengyi Zhang (2):
-      uprobes/x86: Emulate ENDBR as NOP
-      selftests/bpf: Add uprobe trigger benchmarks on ENDBR64
-
- arch/x86/kernel/uprobes.c                          | 30 +++++++++++++++++++++-
- tools/testing/selftests/bpf/bench.c                |  4 +++
- tools/testing/selftests/bpf/benchs/bench_trigger.c | 30 ++++++++++++++++++++++
- .../selftests/bpf/benchs/run_bench_uprobes.sh      |  3 ++-
- 4 files changed, 65 insertions(+), 2 deletions(-)
----
-base-commit: 9ab83cacdf4ce4e00c2240dd2e748166f6132b89
-change-id: 20261213-uprobe-endbr-6232f24e0596
-
-Best regards,
--- 
-Zhengyi Zhang <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>
-
-
+bod
