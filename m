@@ -1,79 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797067911;
-	b=pLtxYV6/BScpNU7VoLtCjRy4bdxrYc1ssa+fivUPust4uqJs+l3s/RNg+JBV8gDuVrxJ
-	 jKU9L0Vo4HT9pOwMMSoO2yxMCw0K0t7o3IgPnxWTOGDofCgrqT1chl9fRtooIT1KjK/ct
-	 7BHoe2UHyHbbQWTEVL7bsXrrCwddqhWNgGORym7J13Steuwkx6Z7rTRo8Tw5egwFTGA62
-	 axXTPwwskcruFg7gO1joP1kDsXlbfQK2g4UKFf2tStR+p8J1Nmyucb2qW6kjeOnNlQMON
-	 7Xo0ItCrj8CuMsTCbeICyuhcRwSoa+swCoEoYITtpl/XR+cPmz4jqZp0YhI4zB9QDXg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067911;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6ghi1dgcYOR1D/jGAB344bYGGrHLBf1YfWdTSOJ86wk=;
-	b=hdJwpRGvS4dqWJDFhFfoXypZrONlrhyRvehFspfPorsZ9mFO7iSzmYd0sUYOxZrwWN5/
-	 KJ3s/RLKbCvHsMCAjDWMt8xwIfzxs2pz9HNkMkBRaIi9EA4RNT9KGv1exlO0omyD78rFY
-	 v2SFiod4wLKwsE5pUkKJ4pc/WKirua1KrrQJ8PlV1zlzzAtYMDZ8AY6sPHe1kvpJ6fc+9
-	 YXKwAPJStgfxDYo5h6MhDEGj+TdLM+bAgjGwmbqwgNGRoOfZnIHIIOj8dGJeHUnCO1T7k
-	 nNoFnICYvNxb0/ezqoL1HtH9oEHKVXOuKeLyQNPsVYotGkbz1oetpgEKOJhcCARxAjg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZ54n5PD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB5D6606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:31:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZ54n5PD
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797067910;
-	b=JT3CwYE1WFI5vEiGldjLvHs1HgdgUjmTwpvNflIbrEMh5n2ihCWHdR8mymvbL+RC4Ukc
-	 dnAVAqxLvVb57c4hNoAXWRw+kb4+4g3jK7BLJ8JcVnyZXZSekHcKj7+SJzMERIjeeCCpA
-	 TgQto79Z0MmmhX5lV4oDLEz9b/utD9ss7Dek9wBrrdKaPv4pxCNgHzhOGFp3SaAkfo5l5
-	 K3w0w+4ViWzA4quLKFldOWo96ycDeizhjPmO363QlmtMGBUtcn6SQ2Cb28xQu6r09zoGv
-	 Oh52s37WnitU3BnKTfEdlxSZUDZXzXCvkJVfjzIzOoKK/PpY1CbLkJhyIbvLoJyZYVQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797067910;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6ghi1dgcYOR1D/jGAB344bYGGrHLBf1YfWdTSOJ86wk=;
-	b=pzNzk5YT4staBRENzGLdfwV1oYkQYGU3bN0Q7tBLNcVT75LfuW68E8NlRrKF087lGyK4
-	 uKHhTNbX5f3yIaGXY3935yid7ogV90B4fbXc30KmlW0KiuF/EUcfA/COuSJjpQnrZqPzR
-	 uldPVJNB70sq/4Kl6Uor1pQ52AqMDlEmiEcgtSNEM/qWsOv1dLltfTXoc6FTkU4PiEzXJ
-	 8VRtbxgo2wzulm884Yz/dhcYyhSPiEIlECNYHL4osID2GX0lk9IbF5aH2GDAX4fNgq0du
-	 0hLWwV5n+6zSckDdM/VBcNil4yoKhkirAS++IqNPG1gGh0Bx8rbQgXbVj9DJGGJQa6Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797067917;
+	b=BH5b66bgYxwFgk+EKyAkbYRNLIxF+ZOleOb0PnyIJY2F9krjRIoR7xfkbE0yLlADyDIo
+	 rtg5P3e3HAL9muGGbsiXqgA1xVaHpz4Dq8/RfTNl8zU9z2XxrePzoz9Oqjpe2K5WSZZEl
+	 8d377Uy8Frw7V46BtR2mfYozfYkxXz+JxQe8D5LssbEIml1qZ7c4AC+Vj2L/9mIk+xErj
+	 h+LgqSy+xIIxzIuEKvEMqthbRMKthEBlx3G3jKeLoWq933vaU70zSwS/RXHuXyqWOM4sa
+	 qxQQxZ9UgIDh+euuMo9N9+zeYEcWWe9ehe3lv2sJ3mTWMMU4BmepCA3jB4mg7ZTcPVw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067917;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=xmy4OInAXv46znzJ4AAAKj6F6uYfw/9l1Ze7uhaKQyY=;
+	b=O3A5QofcjTsbV7kAz7Yfonc9oN60ob66T0+DhN1jnA2YVAR79QsxCtkvcE4n+XPcIyEe
+	 m1b0wD9BBMC9ejtcsEm8cHhLU9Mab5hO3NulRXw/QRHd1iICIDrifZU5z0yn1l5UN4pKY
+	 Nx0vOBA/1QkoAftiPdT8sGv8qaq9Vt3YmN/DyH2cx4GVcRfaE5Qj2s26y63RRTCdYuC5L
+	 ptpQcRGru8v3X4Ep9dfP2GSFPLwf4PxG8WWmJTIHQjDhD3SEmDwBowXrH88KTiaM81ILI
+	 z9cXmrSgPorGyJQIgvMy7m2V9nelsb3X+tvBCsk1X28JEJaC4eXhCn2VU6UxmYmZ1iw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=O9soCltq;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AEE891F01569;
-	Sat, 12 Dec 2026 09:31:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797067910;
-	bh=6ghi1dgcYOR1D/jGAB344bYGGrHLBf1YfWdTSOJ86wk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WZ54n5PDO4PU+e83EtFKprlrUw/8mBzK2le4DhEcpGE0gCJ0NEbjLbdkeDIcPyiMu
-	 xSFU2VouM2NiE0rotgovsBKWjO7YlfSrIOISN2zOpRLZ1nxxH6N6ZZU2WIZ535r8oK
-	 8oECjrEkQ65fSSf7vJ0KVFrKXsEilxh+3Qn/+Msu/PZwj6JtXLZuQ6monBYUWcuAYo
-	 XirCF4X4ycunyw3T5wA6fy/S3p9ig988zeEvRg4ddl2Ld/ID4tvS5CXF1r8lK1lN3H
-	 BcE/oCWphEmWzLm2WIcNd8aYouBj2kRwWo/bd+F0NpkfKEu3tjbX3LdjegKx+O8oAI
-	 psMNHu2G853dw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D60A752D85;
-	Sat, 12 Dec 2026 09:31:48 +0000 (UTC)
-From: Felix Marti via B4 Relay <devnull+felixmarti.microsoft.com@kernel.org>
-Date: Sat, 12 Dec 2026 10:31:48 +0100
-Subject: [PATCH 4/4] i3c: serialize dev->desc clear and free leaked IBIs on
- unregister
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB5FF606A33A;
+	Sat, 12 Dec 2026 09:31:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB5FF606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=O9soCltq
+Received: from PKU.. (unknown [61.148.245.227])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad9c144;
+	Sat, 12 Dec 2026 17:31:53 +0800 (GMT+08:00)
+From: Hao Jiang <haojiang@stu.pku.edu.cn>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Hao Jiang <haojiang@stu.pku.edu.cn>,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] soc: qcom: pdr: stop the workers before freeing the lookups
+Date: Sat, 12 Dec 2026 17:31:52 +0800
+Message-Id: <20261212093152.2754830-1-haojiang@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,158 +57,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-i3c-core-v1-4-3a2b9a91ae74@microsoft.com>
-References: <20261212-i3c-core-v1-0-3a2b9a91ae74@microsoft.com>
-In-Reply-To: <20261212-i3c-core-v1-0-3a2b9a91ae74@microsoft.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Frank Li <Frank.Li@nxp.com>
-Cc: Boris Brezillon <bbrezillon@kernel.org>, 
- Zbigniew Lukwinski <zbigniew.lukwinski@linux.intel.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, linux-i3c@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Jeremy Kerr <jk@codeconstruct.com.au>, 
- Matt Johnston <matt@codeconstruct.com.au>, 
- Felix Marti <felixmarti@microsoft.com>, stable+noautosel@kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797067906; l=5246;
- i=felixmarti@microsoft.com; s=20261211; h=from:subject:message-id;
- bh=Z49qQExPDBLFDRprouu5kEOld4hG677r6l2f14AYdd0=;
- b=t9S8sYfSkGy2GYMPQ182JoopVzqKn0mB+TChBkQxvkOAIkDIcjFd50Z/dlZ9+8SK4KHBaMtBV
- GO1xXa3JOSdDYV9m57BIFUHMdmNlykidGcGquYVN9ZJ2/0Fap+xqk7i
-X-Developer-Key: i=felixmarti@microsoft.com; a=ed25519;
- pk=hM3A8+GJsEIu770/9ZWbWxHKcxd9MHxxBWFymiHoSWg=
-X-Endpoint-Received: by B4 Relay for felixmarti@microsoft.com/20261211 with
- auth_id=1850
-X-Original-From: Felix Marti <felixmarti@microsoft.com>
-Reply-To: felixmarti@microsoft.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26998372503a1kunm83d8970e11138e
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCT0IdVkNCTh5CTU8dQ00aHlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
+	9ITFVKS0tVSkJLS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=O9soCltqvBW8g9FZGvQCGeBB2h47rIcUpziULL23K6BcjfTgzKNzHrqc7qOMlJkg3Kvm7S9eJnVuuik7CrTAfFWWuAcqeDxPCzpdr0mzeXoN64Tt+SuVZujhfwJ/+3I8RMdvXA8VHzOhxEEqvgmpUlhlaF16AjkSvDrw0dnfV9M=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=xmy4OInAXv46znzJ4AAAKj6F6uYfw/9l1Ze7uhaKQyY=;
+	h=date:mime-version:subject:message-id:from;
 
-From: Felix Marti <felixmarti@microsoft.com>
+pdr_handle_release() frees every struct pdr_service hanging off
+pdr->lookups before it cancels pdr->indack_work.  pdr_indack_work()
+walks pdr->indack_list without taking list_lock and stores into the
+pdr_service it reaches through ind->pds, so an indication that was
+queued before the teardown can still be processed after its lookup has
+been freed.  A KASAN report for the write of pds->state in a freed
+object is included below.
 
-Fix two teardown bugs in i3c_master_unregister_i3c_devs():
+The failure reproduces on Linux 7.4-rc6 (292ac9b693fa) with the
+unmodified pdr_interface module, using a minimal PDR client and a stub
+ADSP provider that sends SERVREG_STATE_UPDATED_IND indications.  The
+same report is produced on current mainline (07aa4b02beee).
 
-1. i3cdev->dev->desc is cleared without holding master->bus.lock, racing
-   with concurrent holders of struct i3c_device calling
-   i3c_device_do_xfers(), i3c_device_get_info(), or
-   i3c_device_get_supported_xfer_mode() under i3c_bus_normaluse_lock()
-   before i3c_master_detach_free_devs() frees the descriptor, and both
-   i3c_device_get_info() and i3c_device_get_supported_xfer_mode()
-   dereference dev->desc without a NULL check after teardown.
-2. During controller unregistration, after device_unregister() has run
-   both bus_type.remove() and any driver devm cleanup actions (preserved
-   by commit 5b9481a41571 ("i3c: master: Remove i3c_device_free_ibi from
-   i3c_device_remove")), any remaining i3cdev->ibi left behind by a
-   driver without IBI teardown leaks its workqueue and controller IBI
-   pool when the descriptor is freed.
+Fix the order of the teardown: release the two QMI handles first, so no
+indication callback can queue pdr_indack_work any more; cancel the
+three works next, which waits for a running pdr_indack_work to finish
+its status callback; then free the lookups; destroy the workqueues and
+free the handle last.  The lookup free loop and the two
+qmi_handle_release() calls swap places, so the change is a 7-line move
+and the existing ordering that keeps queue_work() away from a destroyed
+workqueue is kept.
 
-Hold i3cdev->dev->ibi_mutex across tearing down any remaining IBI and
-clearing i3cdev->dev->desc under i3c_bus_maintenance_lock(&master->bus),
-flush any pending IBI reaper work before releasing struct i3c_device,
-and guard dev->desc in i3c_device_get_info() (zero-filling *info when
-detached) and i3c_device_get_supported_xfer_mode().
-
-Discovered by an AI code review agent and drafted with assistance from
-GitHub Copilot (Claude Opus 5.5) while auditing I3C controller unbind
-teardown; the concurrent dev->desc clear race was not triggered
-directly, and the patch was compile-tested (W=1) on i3c/next and
-regression-tested on an integration kernel under 2-SMP qemu-system-arm
-(-M ast2600-evb, CONFIG_PROVE_LOCKING=y; no physical I3C hardware
-attached).
-
-Fixes: 3a379bbcea0a ("i3c: Add core I3C infrastructure")
-Fixes: 5b9481a41571 ("i3c: master: Remove i3c_device_free_ibi from i3c_device_remove")
-Cc: <stable+noautosel@kernel.org> # depends on core IBI slot refactoring
-Signed-off-by: Felix Marti <felixmarti@microsoft.com>
+Fixes: fbe639b44a82 ("soc: qcom: Introduce Protection Domain Restart helpers")
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 ---
- drivers/i3c/device.c    | 18 ++++++++++++++----
- drivers/i3c/internals.h |  1 +
- drivers/i3c/master.c    |  8 +++++++-
- 3 files changed, 22 insertions(+), 5 deletions(-)
+Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
+(07aa4b02beee), with CONFIG_KASAN=y.  Without the patch the unmodified
+module reports the KASAN use-after-free below in 3 of 3 runs on
+7.4-rc6 and in 2 of 2 runs on mainline; with the patch applied the same
+trigger produces no KASAN report and no kernel warning in 2 of 2 runs,
+and the teardown completes.
+A reproducer is available privately on request.
 
-diff --git a/drivers/i3c/device.c b/drivers/i3c/device.c
-index 3c288df2741c..6a024e4cfb63 100644
---- a/drivers/i3c/device.c
-+++ b/drivers/i3c/device.c
-@@ -102,7 +102,10 @@ void i3c_device_get_info(const struct i3c_device *dev,
+[   12.485936] ==================================================================
+[   12.485940] BUG: KASAN: slab-use-after-free in pdr_indack_work+0xbf/0x200 [pdr_interface]
+[   12.485954] Write of size 4 at addr ffff88800b7386a0 by task kworker/u9:0/87
+[   12.485985] Workqueue: pdr_indack_wq pdr_indack_work [pdr_interface]
+[   12.486070]  pdr_indack_work+0xbf/0x200 [pdr_interface]
+[   12.486082]  process_one_work+0x5a2/0xcf0
+[   12.486140]  worker_thread+0x30a/0x5a0
+[   12.486156]  kthread+0x1d7/0x220
+[   12.486227] Allocated by task 85:
+[   12.486255]  pdr_add_lookup+0x90/0x230 [pdr_interface]
+[   12.486289] Freed by task 88:
+[   12.486320]  pdr_handle_release+0x1bb/0x200 [pdr_interface]
+[   12.486365] The buggy address is located 160 bytes inside of
+[   12.486365]  freed 192-byte region [ffff88800b738600, ffff88800b7386c0)
+
+ drivers/soc/qcom/pdr_interface.c |   14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+diff --git a/drivers/soc/qcom/pdr_interface.c b/drivers/soc/qcom/pdr_interface.c
+index 6d879e154..b0ebf15e1 100644
+--- a/drivers/soc/qcom/pdr_interface.c
++++ b/drivers/soc/qcom/pdr_interface.c
+@@ -715,6 +715,13 @@ void pdr_handle_release(struct pdr_handle *pdr)
+ 	if (IS_ERR_OR_NULL(pdr))
  		return;
  
- 	i3c_bus_normaluse_lock(dev->bus);
--	*info = dev->desc->info;
-+	if (dev->desc)
-+		*info = dev->desc->info;
-+	else
-+		memset(info, 0, sizeof(*info));
- 	i3c_bus_normaluse_unlock(dev->bus);
- }
- EXPORT_SYMBOL_GPL(i3c_device_get_info);
-@@ -325,7 +328,14 @@ int i3c_device_request_ibi(struct i3c_device *dev,
- }
- EXPORT_SYMBOL_GPL(i3c_device_request_ibi);
- 
--static void i3c_device_free_ibi_locked(struct i3c_device *dev)
-+/**
-+ * i3c_device_teardown_ibi_locked() - Tear down device IBI under ibi_mutex
-+ * @dev: I3C device whose IBI resources should be released
-+ *
-+ * Context: Process context with @dev->ibi_mutex held and outside
-+ *          &i3c_bus.lock.
-+ */
-+void i3c_device_teardown_ibi_locked(struct i3c_device *dev)
- {
- 	struct i3c_master_controller *master = i3c_bus_to_i3c_master(dev->bus);
- 	bool rpm_ibi_allowed = i3c_bus_rpm_ibi_allowed(dev->bus);
-@@ -390,7 +400,7 @@ static void i3c_device_free_ibi_locked(struct i3c_device *dev)
- void i3c_device_free_ibi(struct i3c_device *dev)
- {
- 	mutex_lock(&dev->ibi_mutex);
--	i3c_device_free_ibi_locked(dev);
-+	i3c_device_teardown_ibi_locked(dev);
- 	mutex_unlock(&dev->ibi_mutex);
- 
- 	flush_work(&dev->reap_ibi_work);
-@@ -470,7 +480,7 @@ u32 i3c_device_get_supported_xfer_mode(struct i3c_device *dev)
- 	u32 modes;
- 
- 	i3c_bus_normaluse_lock(dev->bus);
--	modes = i3c_dev_supported_xfer_modes_locked(dev->desc);
-+	modes = dev->desc ? i3c_dev_supported_xfer_modes_locked(dev->desc) : 0;
- 	i3c_bus_normaluse_unlock(dev->bus);
- 
- 	return modes;
-diff --git a/drivers/i3c/internals.h b/drivers/i3c/internals.h
-index e599ae87a420..605d5130b1ea 100644
---- a/drivers/i3c/internals.h
-+++ b/drivers/i3c/internals.h
-@@ -43,6 +43,7 @@ int i3c_dev_request_ibi_locked(struct i3c_dev_desc *dev,
- 			       const struct i3c_ibi_setup *req);
- void i3c_free_ibi_info(struct i3c_device_ibi_info *ibi);
- void i3c_device_drain_reap_ibis_locked(struct i3c_device *i3cdev);
-+void i3c_device_teardown_ibi_locked(struct i3c_device *dev);
- 
- /**
-  * i3c_writel_fifo - Write data buffer to 32bit FIFO
-diff --git a/drivers/i3c/master.c b/drivers/i3c/master.c
-index 21ea97f1bf4d..47f50f02e653 100644
---- a/drivers/i3c/master.c
-+++ b/drivers/i3c/master.c
-@@ -3712,8 +3712,14 @@ static void i3c_master_unregister_i3c_devs(struct i3c_master_controller *master)
- 			get_device(&i3cdev->dev->dev);
- 			device_unregister(&i3cdev->dev->dev);
- 		}
--		flush_work(&i3cdev->dev->reap_ibi_work);
-+		mutex_lock(&i3cdev->dev->ibi_mutex);
-+		i3c_device_teardown_ibi_locked(i3cdev->dev);
-+		i3c_bus_maintenance_lock(&master->bus);
- 		i3cdev->dev->desc = NULL;
-+		i3c_bus_maintenance_unlock(&master->bus);
-+		mutex_unlock(&i3cdev->dev->ibi_mutex);
++	qmi_handle_release(&pdr->locator_hdl);
++	qmi_handle_release(&pdr->notifier_hdl);
 +
-+		flush_work(&i3cdev->dev->reap_ibi_work);
- 		put_device(&i3cdev->dev->dev);
- 		i3cdev->dev = NULL;
++	cancel_work_sync(&pdr->locator_work);
++	cancel_work_sync(&pdr->notifier_work);
++	cancel_work_sync(&pdr->indack_work);
++
+ 	mutex_lock(&pdr->list_lock);
+ 	list_for_each_entry_safe(pds, tmp, &pdr->lookups, node) {
+ 		list_del(&pds->node);
+@@ -722,16 +729,9 @@ void pdr_handle_release(struct pdr_handle *pdr)
  	}
-
+ 	mutex_unlock(&pdr->list_lock);
+ 
+-	cancel_work_sync(&pdr->locator_work);
+-	cancel_work_sync(&pdr->notifier_work);
+-	cancel_work_sync(&pdr->indack_work);
+-
+ 	destroy_workqueue(pdr->notifier_wq);
+ 	destroy_workqueue(pdr->indack_wq);
+ 
+-	qmi_handle_release(&pdr->locator_hdl);
+-	qmi_handle_release(&pdr->notifier_hdl);
+-
+ 	kfree(pdr);
+ }
+ EXPORT_SYMBOL_GPL(pdr_handle_release);
 -- 
-Git-157)
-
-
+2.43.0
