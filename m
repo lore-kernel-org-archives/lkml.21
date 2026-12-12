@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797079041;
-	b=Om3C8MVKNBaIViG1r1iDt/iZl+jp+EjoETG7I+dTOR8NwYzK0X5SS78r1XrcmQkrISyt
-	 adhsKcVYIqlf3XHRn4Q3ICcxaCJ4cEuhe68sblqBZUV/MREazCYxlSOiGxPx8uG8bqAJR
-	 /dCPsoFbKWJvlkPqTIZ2+uv/S/M7W8PRI+o2QaoHEGxLhvH+YuW91AolFBbaBGaOOAqsM
-	 NgLYp8VO6k01pr/EUd6ju4/26Xp14myhvhd056Nv3tB/9UY5B4+b1wzVZab25IzIME23d
-	 aax4NSwqWRWs+lM1OlqDcIS4NgpJs8i4jE1ZuTD3clZCaWf0gsS8DaPVVuB21RXIPSg==
+	t=1797079188;
+	b=n6T2nRJZ6rW3FHBBT7pO42t6+Rk0NTcWr8qzRRubkX9rXOETiGE4o8LMQKsgtgKmMu1o
+	 uj0gfmThBaEzktgFkFaTwb6QChuDDC/0tQtLCF2MbJ+H9tSxEbdWJunDMXtbp/HES6YyX
+	 16n0Tevpe0VOu89v0TZ0Ni/QoFMQY5yWAFZQ6tEYanwSJPr80kNcQLCXXDScLDQ2Bett9
+	 9mya2b7Mh5OwJ5p1HuEZaNs2sU5d4AtsvSIa+KlzQ38IlD/A3lA9X6VHRZTo4xJCbqkUt
+	 XkTwcCZr6F1H/JAXT/L/cOOg7e6yjVk+2YggsqS82zlY3CmfhFekhUpioJeBLhmYZSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797079041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797079188;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Subject:From:To:Cc:Date:Message-ID;
-	bh=rR45X8jeJnvtpg42Z0SJzkKm+e4YdipTgWPdgrAqhHo=;
-	b=bv0sdhLIQHNtw4w+3htlJvQt4VGNO2t/G9EoD+lIoyJGRMnaiWSpdiVR1oCK9YKhcLHU
-	 zQc7VoEsQkvLr+YM94RFFv/LK3LuyTOFfMAF2bCyCZpIKtZGMyPxa/pVZcWUqPX64oeaK
-	 5/goM+ghdx2AR1oEtjYfxTgicaKwxLHIAMH8fTWghd7AJb3XV+KgqiRZcaCUtD2DoQff7
-	 kPicYTKfziFWAwnM+yUSTv2vFuC0PkFuL+e1WLthsgO2JrM4YOEQ9Q0VB3+txwpdFijku
-	 ysLkMXa5sUfIKC+XRYq/JW4CxhaFHOR2idiyvXS7x9mvBGMmkXPWHxkZek1dJMrINdA==
+	bh=a6chK31zP6aYqTFufQzMbNxQVtimzAmgKA/DvaAZlKg=;
+	b=PddS4x4NXf78m4ombQ4zIRxMmYEJzhPl6OrpdFfXWHKpj2h0cjo3G23PXym9hw0joWd3
+	 DjBCSFG8hWNk2FFQr+qZmIvFSK/Y13tUP2YEbPhWiECDLzccVaYZPa0woYA67CN8mtgPm
+	 gaa9qRKCyX8xFqx8Tj3hCtCSTIjVEo6+g5JrO9xtO1aP3iXJqVoqrp+zWcxlF22Tos3+h
+	 xELc7QurN1ZwTP/blQ6A+KvM5mmFitarXqQU0jn2wHKLq8MJRlFgMx3OSKW+qW83tPzi8
+	 zdE70j1T7PZB4hD6ycMG6JQy8SRDTcrmJ4URyN0MmgzCzdKF52PqaYLcM1yi+kZOrpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WuNxk2f4;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="v/ehJsrp";
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BBA0606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 12:37:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BBA0606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB2F7606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 12:39:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB2F7606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WuNxk2f4
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f05b465cd1so10994835ad.3
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 04:37:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v/ehJsrp
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso885441a91.1
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 04:39:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797079040; x=1797683840; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797079187; x=1797683987; darn=vger.kernel.org;
         h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rR45X8jeJnvtpg42Z0SJzkKm+e4YdipTgWPdgrAqhHo=;
-        b=WuNxk2f4vqqC+4g9LygVy5pooINrhCjCxpKGTqlr65Hr+rqVLIkGb0lgKrgB8U7UR9
-         AKOy/DUWjvZe1LmEPDFzXOk0Z6LpYcS6vXeDPxHIexXLs1d0VjQ2n2hzgKxJtS8s8z3d
-         wfUx17pqHtEL+TK/guzjzuMpqcTftVRThsup2XLqfQE6nbJ/yBiz5LwtmEdEJgAdzLpx
-         cI/ZcaBM9ehql2G3bjVOfUIyaRgREPvMprG8zZ8DAIA0sRrfw3hkS4XT7IldATvFpEuJ
-         Y0DkTcch4yhMwhKAI7jFt6ZxdnCziVsv0JgqY1AW83l7jmGWzGUrrDwJ+uzhtnBrO6hO
-         +BRA==
+        bh=a6chK31zP6aYqTFufQzMbNxQVtimzAmgKA/DvaAZlKg=;
+        b=v/ehJsrpExO7jO5nD/UNotqXMI1KHvzq2qOUadE9HGOPTVWeWhZq4g6zD15Yui/LFT
+         ZzJrDeHc0xTOH+53+Re/IdIZG9A+E/sgT8CM3kNPuzTAbbOAjF9iH5QtWFCTpgGbUNws
+         lhsXo6iXyPBfuxP+L1JvaLeDgxWS3TLM+zAedkZC+U9liZy9FgTWexYFUcbhQoRcEsWR
+         LDUKiesNdfXhxjG77Qrn8MbsQIApnIKQnjZGtcjWjYDGvXSLzIlvjepvYzJpDVJK38cp
+         aQcpFxMqsfp//1orFR1N7jnqZjlzeH5VPLbGl40TE7FEW2BFimc69/ciiz1gnzQOCpOD
+         1T5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797079040; x=1797683840;
+        d=1e100.net; s=20260707; t=1797079187; x=1797683987;
         h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rR45X8jeJnvtpg42Z0SJzkKm+e4YdipTgWPdgrAqhHo=;
-        b=q4qF6zK3kHf0PzcsDH+6c8rIPHGVu5TA5pK5GrJG1X6xIdBs7SExIVz8ZkVTo8p9qi
-         NhcjquItfAr8XYHedk+fQDrw232Rhfbzue6MaCB8czScVzWnZ024IU1jUPzNdpw6X+//
-         mgq4EQRZX6dRdfxsI0LIUQF9Ks4hz6R64fKO38XC/M4qaLn5RZUlhbrwZbc72Ng0Dft7
-         kVemAG9MLuUNoyS38dkxOVUoe5kXgAqM8Y03BMc/N3jSJzBdLgLNtm9IglDEke4r3YFT
-         irdYz2wHlDiQ8i9ewblcCZlOZw17l2r2LOYeye2aX8TxlQX4Bqlnlw67TLmK9X8P3oNc
-         ZocQ==
-X-Forwarded-Encrypted: i=1; AL+hErHwAw0IeVD9j/haam5Dst5Wf02o6CnnyjRF0up44jvyG3bq3Dfhr2mTmfdiPynsJr1HEjMC0BXfs2T963s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGGh0/GcVgdFI1Bz2IB4Y4L1qVa6vPKXnW1yk3bIrh9Fq/U68jE
-	Xg/Wm/vBQv8Cwb/O6vtq9vc41jisKtRql306k3DMITDzJAtNzweUchaF
-X-Gm-Gg: AZFdTZejqQKujMzMilREjqVfEcy3yVhCMeKjhDOGJgSJ0Wn1r+ZCAWbuUg2eJi0gcZQ
-	t/TMyLgVC0lK6ugwvl8YpuYh4uEGwMd67H+mrEQaPNDbeyXuHiZq5VbHZnaAp4u2L3RUZwMuEw8
-	EZsyhhoRCS0gSALDDSZDyWawaq5Rq+ICSM3Ohc1eNIxaNRf5tYWeCzLb1S7DEHueoYwwTXNex1m
-	tyxmjtRdVXBhC23F1TTV0xXDy9XuKRMPU2De1eml6l0P7kV7qN0VwWjVRqbQPh/EVWgrPAT/ZeA
-	Csb8TXGh6FR5pNkx/1VhDkNPIfbYgO9hEbrDxfmoxo2okmKO3Kbt4UVyoCk3gzbyo3uwEztAno0
-	FnwfJp3W1hMLcQo+zIrnGbFm2LRFjKADtjeULe0IXwc3Y0GOeTT2tDbzQf08MPzzMuizNo8QdMR
-	S97KPIOWnTPyVas3AwVpan/ZxGAExJyn7ZhXXnOa1VZBTeGNH+VeebqkEBlz+jURuZYmc2RnMpd
-	4Zoet9/Komxvi7SIszN/MUgAYvYTHr5CeUtzck0etxocPWV5Ih26OBCGu7e92hvPgiOhh3/YlT6
-	LocXRVLqrAH/QJcMrKak6BbuRW6tbQNWiL/945uw
-X-Received: by 2002:a17:903:2c10:b0:2ea:778e:8652 with SMTP id d9443c01a7336-2f49f518fe9mr12357665ad.14.1797079039937;
-        Sat, 12 Dec 2026 04:37:19 -0800 (PST)
+        bh=a6chK31zP6aYqTFufQzMbNxQVtimzAmgKA/DvaAZlKg=;
+        b=A6dFIU0VijIdx6KR/ehPCpj0waZGnOFFNBzz/DyGoo/iwU8GcDHFZAZxhCRlrhTSYi
+         U01B6gVH+iqXsZZd5BZSZuVN/6P9FWcpA0mUikM8LN1qoRHWHia5DUQxc60aUKaoNgKn
+         O0YTEsl+K5IaRFKlCg3vAafcUdqoJJGJCuF//+Oa8FC0ExaViS5Z3XEjGYdLzMzlyLOh
+         7vfG+aqx29WybnLzAOpMxX1QmHAxydT0bBxYpFq8tLBX13cQDFCChfCRQUilSZ6CHg0T
+         r3jAlr7MIFj5AVEsiKYzI8IyKtGbTMhIY6tPDwAPtvVT3mLIG1Hkjif+qRGDIqRDWHPz
+         T3uw==
+X-Forwarded-Encrypted: i=1; AL+hErF7fM5W99C/hrE7geC9//QkWc6oHZb89LyCW/t3WPLA9CTLV4Ni1o9H2pK/2heWi8ybU9lyOrWTXQWSB4o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF/0RkMsAB2xQmNOHGkmNZWAA4iXZbAWrj/61gnYbXKQvZ8rbOX
+	9IF/d5OOfxTvhKcVwKF0RgdxR8gUG/EZQwu4cFClpF8T2LKUxFmF/QRm
+X-Gm-Gg: AZFdTZfl42+Q9wmNwCcDficWwAhGcuPqriLxBb1d13KlABj1TzYnD77hzjM5LcVtiDE
+	xP5qMaASSOeMqGU/s7rxArKlKDuLy5ZyE86sv65CdW9WDT2MwqDAj1n80ivkFyfDd8WwiWXBB9A
+	2vJUnMDAsV2NnjkwDkT9+4ZnARGUaWMwgTNYz1pqeqW0hLq7jUo/zsIJ6eEzvkjoSEfOnVhD4t+
+	8fRs/TmaDy+m81Rx2h9P/eF8+rPIozYVE9hceh4UUHXT8U1yjfH9fPwyQfVumVyESgZ9eGVER47
+	6Aj4jjtcfEaNcgPhcJJld7vYDUyJEJm0tbquMNH6LPRnXAzj5b+/YQczWf6+HqmxJhNsFvigiqe
+	MXzesJpRkSFMLgiE672vPwyzfbioyNNa+08VlR8lCpUgJHWGbkWjchu5PzetKGE+O19qRHP/jRf
+	lqGpCca8aBKF1HQRze9xVhPTjE/APcwz1FQ3xWru7O1o6KKRgwoderp2rldyrVCcvkOlhMiTSGS
+	x8VJS1/uVgYXF2YHNaP+O3x35d6zgLJ9vZypEplmqgx7axabj2xBCWIiyrpFEGHO20f2b3NSDZB
+	vuldJL9Bh9QE5uIb5iaWfTx5VRvaaZui1wtTKVNXMPuBF+NgNz7MWg2jNt9x3A==
+X-Received: by 2002:a17:90b:5487:b0:3a8:337d:228a with SMTP id 98e67ed59e1d1-3b8dd5e5045mr1065438a91.6.1797079187051;
+        Sat, 12 Dec 2026 04:39:47 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3079f6esm2453705ad.24.2026.12.12.04.37.17
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf507f8esm8266746a91.14.2026.12.12.04.39.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 04:37:19 -0800 (PST)
+        Sat, 12 Dec 2026 04:39:46 -0800 (PST)
 Subject: [PATCH net] net: dsa: lan9303: do not dump multicast ALR entries as
  FDB entries
 From: Alex Guo <alexguo1023@gmail.com>
@@ -83,8 +83,8 @@ To: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
 Cc: Egil Hjelmeland <privat@egil-hjelmeland.no>, netdev@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Date: Sat, 12 Dec 2026 12:37:13 +0000
-Message-ID: <179707903351.2593024.11443888274533735821@gmail.com>
+Date: Sat, 12 Dec 2026 12:39:42 +0000
+Message-ID: <179707918233.2593909.11728866358269906155@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,8 +117,6 @@ Signed-off-by: Alex Guo <alexguo1023@gmail.com>
     Similar fixes:
     - d42bce414d1c net: dsa: b53: skip multicast entries for fdb_dump() (same defect: multicast entries leaking into the FDB dump)
     - The seed commit for this case (sja1105: hide all multicast addresses from 'bridge fdb show') uses the same is_multicast_ether_addr() filter
-    
-    Build: Compile-tested with x86_64 allmodconfig: drivers/net/dsa/lan9303-core.c.
     
     How it was found: by an LLM-based static analysis tool that starts from
     existing bug fixes and looks for other code with a similar bug pattern,
