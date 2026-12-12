@@ -1,78 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797069480;
-	b=1f98WiBIqxuI5CHsqFS/BvckNf2UF+ZcoLJsrxluSzf2fIB072CvqZKOpsZ5IrrHyo/l
-	 CdRS/9W8fYbARaIuEx6fwANAmbS9XpsnCLjUtRzA5VSyqg9WJkXIo6r+s7A8iw6vLtq1n
-	 JsY3NpKgIC/aje4De+HBHmMQI7peGk15/F8NCYvyN0VYx5FYTzh658SFV0fknWicq25A2
-	 66r1oNf1YEZl2zVGLlNXJGbg5Yet92ab6RL6t/DaP3hvg7DVyvgKJhmFh9TkvnHNc77FL
-	 ZqUiNtjgcF8Ng3yM21DIFmcLIg5M3uZKTEc4B/cHkx0GaAOmPzsMFw72OHNQcCIOmxg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069480;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2yxOw2ytrwGOOpLQ8lFvN7lILj0/Vaki0s0HDw5kHTo=;
-	b=TDEotvFjbUbvfaftk30u/8SG5FKXvS0PYzNEMBfZvco70nUdmbFu/c4SlWN7QZXia5tu
-	 qkZUO5SgtMkomjjz46CDrzaS8ucTjG/WGrPB6PiiayUNOhfdRzzmhhFd8zmypr1Gmyq32
-	 /x3Ol+AIisaigmrRp/X4hfhz86a7D1B3h7kLp0UUB0DrjykASLy5C7GfvwCFS2b+ejGNA
-	 DH6NQkfM4bJyI2WSQjSjBBiUn7mizT4IIjH885Bm5fzgRcs5velZa6kJUAlr7haIfnvIX
-	 OORYya4IkZCFomSgWMCydPzb7d+wSpbfML5vcDrUnKPQQbXCRnfB6yUCcY5R8NyDY1g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7yD1L03;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56AF5606A31A;
-	Sat, 12 Dec 2026 09:58:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7yD1L03
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797069480;
-	b=iOKSHzxSwLv8HVAbVDSmeaWw3sX0EErdkp1HsGVJ1SkuZUgBoWFiUd4uDdLLt1rCXppl
-	 pWtPxHP9D84cvs091SVcts5gv5BCb0mDFKOrV8kj79EEAMZeR1lsDOFRnraOLKNtjdfxk
-	 I846thwhRzMdAno5a20WufzeJQ0q1ehBNfXFH50XF6x2SLqjiLJYN3TVkMMeCMKhuFPsz
-	 Cv1+12NWhNA4+erYH/8dr7rtDzYCazF2KCb5j9l1gfh//iSlxx3L7IiRy4M2Eo8r2J150
-	 37AjoLPq1qFHy62tN4dLEnT4hVbXnHkEj55u1XmV1GmtpKg1xDnvF/tcRV3DN6tmJ9w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797069480;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2yxOw2ytrwGOOpLQ8lFvN7lILj0/Vaki0s0HDw5kHTo=;
-	b=DlW1Oytr+pcUumHTTZV9IwhlraM9cSS84ymvaso80LpKdbft6Z7Fseza992H4qaUKeDN
-	 KQ+AYt4C9vbdliGOnFxVLPXWcmyFyAgIBFnePLhG4Vj4kEetsI9ng9y26PNudkiWYDb77
-	 9MSjlPZsOeF7JO7ZojhlSFPWYO3DozbZIq/8hk74RN5PInk7W0MDUcp9GcKr33mSrFU1a
-	 4Wj5cXlQ7ErA2HHx154oXfPxDSCYuPG9/1NpolHWHRVw0dIIpfOi6rz2uGwhr3XMRmk56
-	 Q8TgMlerszGxYMfVVIgnYYo9uM8jchYamMJfOEu88gWVZzU60RGoLkozeIB1LMGG56Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797069487;
+	b=Y20FR1uPTibcD+PR7Hbu99KNsY981m5kCGsLfBInzO59MmJxrWFPpHTadei9GzlYzouH
+	 6lmcyKVzPu0L32TtYnP5F4NOScah3R90sluRpspYuSwNdLJK3kR29dun5Zo6B9VK/BidM
+	 FKvdoDOkNCOak2TFZwevCPuoIGrs4Rtsan8erZSM5GpUwkGdcPeEl8OaJhkGPDh9A6euq
+	 RcUAZD+B9DDw370O05IyG/fxkQG8HWdXbf1YgTk6MscPQzOgaBw+TJk/Xwk1gpDEViSYR
+	 FzHs0A7MIARZ5SYr6/JWPvXlc1jCtPp/wAunpcr7RZw+h1lQWFImGL5RuIEv3dGJWJA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069487;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=huaXAe1AmE1K5Ym/l+mvkMggH9smuzgKG7bdzu6SH98=;
+	b=4fXgvWDPlChw1nFpl1zIoLF+vvjk6XYvq0xNWB3QfYPN9uMjZ3y/8JWC+vioCCfudidY
+	 Y2dOgSovQ5TFRJw8f3ifwOfZ151CHL6DB7kI+D4V05SqBsf0C+L4ChJKSI3OSkBzYGvAa
+	 /rNfvi47e8k6ETHKPMfVACL1f3jDMchyzjss2e+wm43bEvkKaxUt+T9xoeb5IxYI1LxXq
+	 n+CvFcl1+1qNz4Brn5oivd9UlPrnMf81qVZpsL/Qvp1pyJ5t+dcKwK7bh0rQw7Lp6ss72
+	 iYQXEVBZGkuyEujz32/HY//doovk5sLc1NsDf+Nf1Nvmt6T25oPVii5zVO2RoAaNAow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GV9DjK47;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6C69D1F00936;
-	Sat, 12 Dec 2026 09:57:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797069480;
-	bh=2yxOw2ytrwGOOpLQ8lFvN7lILj0/Vaki0s0HDw5kHTo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=B7yD1L0303TMtEOHzKGzh7zACCw09ihPzitiyxnPNAiD2H3687e879KsrWYYK4dRX
-	 29+gyGZvMuN9Q3y6P2g/BmGfycgGZOVNuyIhop5EHFRj00KVXRsIu+2PCioPOfoRdw
-	 cZsvkEJMHvz8JIR0qLFsWilO7gCU1qihvj5LCiaxH9g6bxufCAGufFUOCMvNUExas7
-	 xeADhUn9mjKAJPG8y4URPC3P8Pbo96GNohYx1ywQ6ctlabVMnIfA4bSlD0YEMlB9Rc
-	 qextqofem3Yg/FWpwLQRIHfeOsBpCfhtiTTq229qfono/peGnej6A3N4VhEzqrnTaj
-	 /NW+96uhJ2Obw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C4C5052DCA;
-	Sat, 12 Dec 2026 09:57:58 +0000 (UTC)
-From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
-Date: Sat, 12 Dec 2026 16:57:58 +0700
-Subject: [PATCH] dm cache: fix discard limits on large origins
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C78D5606A33A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:58:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C78D5606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GV9DjK47
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797069486;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=huaXAe1AmE1K5Ym/l+mvkMggH9smuzgKG7bdzu6SH98=;
+	b=GV9DjK47mCRyQ78N1jB0+eyyDWfETlZtoWMF+J58L0+EHcmJ0XFB4LqUOKuiOHYx9Y77me
+	XGjsJUcIePFLnfab2gt64z5suMgK07ZQRYyZMvXsUOv6hwW/0iXqw8ab94216vrW1x3JkC
+	FvUMOPLWsL5AAsQmQUQudHl7Yy4Mzfc=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-679-P-6pyaLhMfCZOjqGaVbx3A-1; Sat,
+ 12 Dec 2026 09:58:00 +0000
+X-MC-Unique: P-6pyaLhMfCZOjqGaVbx3A-1
+X-Mimecast-MFC-AGG-ID: P-6pyaLhMfCZOjqGaVbx3A_1797069477
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2A904195608C;
+	Sat, 12 Dec 2026 09:57:56 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id D49CF30002D3;
+	Sat, 12 Dec 2026 09:57:48 +0000 (UTC)
+From: Paolo Bonzini <pbonzini@redhat.com>
+To: David Woodhouse <dwmw2@infradead.org>
+Cc: kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	xen-devel@lists.xenproject.org,
+	x86@kernel.org,
+	Sean Christopherson <seanjc@google.com>,
+	Paul Durrant <paul@xen.org>,
+	Vitaly Kuznetsov <vkuznets@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Juergen Gross <jgross@suse.com>,
+	Boris Ostrovsky <boris.ostrovsky@oracle.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Sascha Bischoff <Sascha.Bischoff@arm.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Jack Allister <jalliste@amazon.com>,
+	Dongli Zhang <dongli.zhang@oracle.com>,
+	joe.jin@oracle.com,
+	David Woodhouse <dwmw@amazon.co.uk>
+Subject: Re: [PATCH v13 04/26] KVM: x86: Allow KVM master clock mode when TSCs are offset from each other
+Date: Sat, 12 Dec 2026 10:57:46 +0100
+Message-ID: <20261212095747.1362498-1-pbonzini@redhat.com>
+In-Reply-To: <20261111180922.4177927-5-dwmw2@infradead.org>
+References: <20261111180922.4177927-1-dwmw2@infradead.org> <20261111180922.4177927-5-dwmw2@infradead.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,119 +102,254 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-kbug-l2324-v1-1-1ee8f0815474@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAKUaHWsC/yXMQQ5AMBBA0avIrDVpR9PgKmKhDAZBWkQi7q5Yv
- sX/F3hyTB7y6AJHB3te5gAVR1D31dyR4CYYUKJRqFCMdu/EhAlqYTBrMqlTMlpCCFZHLZ/frCh
- /+90OVG/vAe77AQGa5cVuAAAA
-X-Change-ID: 20261212-kbug-l2324-629d9048e640
-To: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>, 
- Mikulas Patocka <mpatocka@redhat.com>, 
- Benjamin Marzinski <bmarzins@redhat.com>
-Cc: Joe Thornber <ejt@redhat.com>, dm-devel@lists.linux.dev, 
- linux-kernel@vger.kernel.org, Anh Nguyen Hoang <anhnh.4work@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797069478; l=3806;
- i=anhnh.4work@gmail.com; s=20261210; h=from:subject:message-id;
- bh=qTYzE5PtiPJhSIA+juGYv1b9wUZg4i/WKi6d4WPYfXA=;
- b=x9XU4HQvE0SAYIPBkiBNGp/yHdEDtxumbhuvqWZSKfMCiXZOwiG0keHQqLaLAn9xbXLl2Hcdl
- ISA/Rtv2IkjBA1167WVICxJQleF49nbKRGzliTe30l+I+X7EZmoVMQB
-X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
- pk=qep3A1lIz9kbrRbJzMKJBUqwrN9O7QoQUSno6aVko3g=
-X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261210 with
- auth_id=1820
-X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Reply-To: anhnh.4work@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+On Wed, 11 Nov 2026 10:09:00 -0800, David Woodhouse wrote:
+>  	/*
+> -	 * This also protects nr_vcpus_matched_tsc and
+> -	 * all_vcpus_matched_tsc, which are read from preemption-disabled
+> -	 * regions, so it must be a raw spinlock.
+> +	 * This also protects the matched-state fields
+> +	 * ({nr_vcpus_matched,all_vcpus_matched}_{tsc,freq} and
+> +	 * cur_tsc_freq_generation), which are read from
 
-When discards are not passed down, set_discard_limits() multiplies the
-32-bit discard_block_size by 1024 before widening it, which overflows
-on large origins. With 256KiB cache blocks and a 32TiB origin
-max_hw_discard_sectors becomes 0 and blkdiscard fails with EOPNOTSUPP.
-On bigger origins the discard block reaches 4GiB, which fits neither
-discard_granularity nor a bio, so discard cannot work there.
+This also protects nr_vcpus_matched_*, all_vcpus_matched_*,
+cur_tsc_freq_generation, which are read from
 
-Multiply in 64 bits and cap the result at UINT_MAX. Keep the discard
-block below 4GiB. Large origins then have more than 2^14 discard blocks.
-Refuse a table that needs more than INT_MAX of them, in place of the
-discard block size check that can no longer trigger.
+>  	/*
+> -	 * To use the masterclock, the host clocksource must be based on TSC
+> -	 * and all vCPUs must have matching TSCs.  Note, the count for matching
+> -	 * vCPUs doesn't include the reference vCPU, hence "+1".
+> +	 * Track whether all vCPUs have matching TSC offsets (for
+> +	 * PVCLOCK_TSC_STABLE_BIT) and matching frequencies (for
+> +	 * master clock eligibility).
+> +	 */
+> +
+> +	/*
+> +	 * A new vCPU might already have incremented ->online_vcpus
+> +	 * and cause a temporary false negative here. But will then
 
-Tested in a KVM guest with no_discard_passdown, 256KiB cache blocks and
-dm-zero origins from 1TiB to 16PiB. Above 16TiB discard_max_bytes was 0
-and is now 2199023255040, and a whole-device blkdiscard marks every
-discard block. A discard bitset saved with the old block size loads
-correctly.
+But it will call...
 
-Found by a static analysis tool.
+> +	 * call kvm_synchronize_tsc() from kvm_arch_vcpu_postcreate()
+> +	 * and finish the job.
+> +	 */
+> +	int online = atomic_read(&vcpu->kvm->online_vcpus);
+> +	/*
+> +	 * WRITE_ONCE() pairs with the READ_ONCE() in kvm_guest_time_update(),
+> +	 * which samples the flag locklessly (outside both tsc_write_lock and
+> +	 * its pvclock seqcount read section); the race is benign (a stale
+> +	 * value merely delays the PVCLOCK_TSC_STABLE_BIT broadcast to the
+> +	 * masterclock update which is requested below).
 
-Fixes: 08b184514f65 ("dm cache: revert "prevent corruption caused by discard_block_size > cache_block_size"")
-Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
----
-This patch was drafted with AI assistance (Claude, claude-fable-5-2).
+Drop parentheses. You can add an em dash before "a stale value" :)
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/md/dm-cache-target.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/md/dm-cache-target.c | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+> +	 */
+> +	WRITE_ONCE(ka->all_vcpus_matched_tsc,
+> +		   ka->nr_vcpus_matched_tsc >= online);
+> +
 
-diff --git a/drivers/md/dm-cache-target.c b/drivers/md/dm-cache-target.c
-index 969d60cf653e..0cd572ae4ddc 100644
---- a/drivers/md/dm-cache-target.c
-+++ b/drivers/md/dm-cache-target.c
-@@ -2377,7 +2377,8 @@ static int create_cache_policy(struct cache *cache, struct cache_args *ca,
- 
- /*
-  * We want the discard block size to be at least the size of the cache
-- * block size and have no more than 2^14 discard blocks across the origin.
-+ * block size and have no more than 2^14 discard blocks across the origin,
-+ * unless that needs a discard block too big for the discard granularity.
-  */
- #define MAX_DISCARD_BLOCKS (1 << 14)
- 
-@@ -2393,7 +2394,8 @@ static sector_t calculate_discard_block_size(sector_t cache_block_size,
- 	sector_t discard_block_size = cache_block_size;
- 
- 	if (origin_size)
--		while (too_many_discard_blocks(discard_block_size, origin_size))
-+		while (too_many_discard_blocks(discard_block_size, origin_size) &&
-+		       discard_block_size * 2 <= UINT_MAX >> SECTOR_SHIFT)
- 			discard_block_size *= 2;
- 
- 	return discard_block_size;
-@@ -2524,8 +2526,8 @@ static int cache_create(struct cache_args *ca, struct cache **result)
- 	discard_block_size =
- 		calculate_discard_block_size(cache->sectors_per_block,
- 					     cache->origin_sectors);
--	if (discard_block_size > U32_MAX) {
--		*error = "Discard block size exceeds 32 bits";
-+	if (dm_sector_div_up(cache->origin_sectors, discard_block_size) > INT_MAX) {
-+		*error = "Too many discard blocks";
- 		r = -EOVERFLOW;
- 		goto bad;
- 	}
-@@ -3524,8 +3526,8 @@ static void set_discard_limits(struct cache *cache, struct queue_limits *limits)
- 
- 	if (!cache->features.discard_passdown) {
- 		/* No passdown is done so setting own virtual limits */
--		limits->max_hw_discard_sectors = min_t(sector_t, cache->discard_block_size * 1024,
--						       cache->origin_sectors);
-+		limits->max_hw_discard_sectors = min3((sector_t)cache->discard_block_size * 1024,
-+						      cache->origin_sectors, UINT_MAX);
- 		limits->discard_granularity = cache->discard_block_size << SECTOR_SHIFT;
- 		return;
- 	}
+Here: /* If all_vcpus_matched_tsc changed, broadcast PVCLOCK_TSC_STABLE_BIT */
 
----
-base-commit: ddbc383fddf8bd27e9e49401ce775f5ec80b8fbe
-change-id: 20261212-kbug-l2324-629d9048e640
+> +	update_mclock |= (prev_matched_tsc != ka->all_vcpus_matched_tsc);
+> +
+> +	/*
+> +	 * all_vcpus_matched_freq starts true and is cleared when
+> +	 * __kvm_synchronize_tsc() detects a frequency mismatch.
+> +	 * Re-enable when all vCPUs have synced with matching frequency.
+> +	 * If all offsets also match, that implies frequencies match too.
+>  	 */
 
-Best regards,
---  
-Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Not clear why you need to check ka->nr_vcpus_matched_tsc >= online as
+well, and cannot just test if (ka->nr_vcpus_matched_freq >= online).
+Also not clear why "if ()" and not just assign as for all_vcpus_matched_tsc?
 
+> -	ka->all_vcpus_matched_tsc = (ka->nr_vcpus_matched_tsc + 1 ==
+> -				     atomic_read(&vcpu->kvm->online_vcpus));
+> +	if (ka->all_vcpus_matched_tsc ||
+> +	    ka->nr_vcpus_matched_freq >= online)
+> +		ka->all_vcpus_matched_freq = true;
+>  
+>  	/*
+> -	 * Request a masterclock update if the masterclock needs to be toggled
+> -	 * on/off, or when starting a new generation and the masterclock is
+> -	 * enabled (compute_guest_tsc() requires the masterclock snapshot to be
+> -	 * taken _after_ the new generation is created).
+> +	 * Request a masterclock update if needed: toggling master clock,
+> +	 * new generation requiring a fresh snapshot, or a change in
+> +	 * all_vcpus_matched_tsc (to broadcast PVCLOCK_TSC_STABLE_BIT).
+>  	 */
+> -	if ((ka->use_master_clock && new_generation) ||
+> +	if ((ka->use_master_clock && update_mclock) ||
+>  	    (ka->use_master_clock != use_master_clock))
+>  		kvm_make_request(KVM_REQ_MASTERCLOCK_UPDATE, vcpu);
+
+The comment here is not needed with above changes, the code is pretty self
+explanatory.
+
+> @@ -1336,12 +1378,50 @@ static void __kvm_synchronize_tsc(struct kvm_vcpu *vcpu, u64 offset, u64 tsc,
+>  	 * bookkeeping, recorded even for a protected guest TSC — a scaled
+>  	 * protected guest (TDX, SNP Secure TSC) must not leave the master
+>  	 * clock computing with the host's unscaled frequency.
+> +	 *
+> +	 * If the frequency changed, master clock mode can no longer be used
+> +	 * since the kvmclock scaling factors differ between vCPUs.
+>  	 */
+> +	if (vcpu->arch.virtual_tsc_khz != kvm->arch.cur_tsc_khz) {
+> +		kvm->arch.cur_tsc_freq_generation++;
+> +		kvm->arch.all_vcpus_matched_freq = false;
+> +		kvm->arch.nr_vcpus_matched_freq = 0;
+> +	}
+> +
+> +	/* Count each vCPU once per freq generation */
+> +	if (vcpu->arch.this_tsc_freq_generation != kvm->arch.cur_tsc_freq_generation) {
+> +		vcpu->arch.this_tsc_freq_generation = kvm->arch.cur_tsc_freq_generation;
+> +		kvm->arch.nr_vcpus_matched_freq++;
+> +	}
+> +
+>  	kvm->arch.cur_tsc_khz = vcpu->arch.virtual_tsc_khz;
+>  	kvm->arch.cur_tsc_scaling_ratio = vcpu->arch.l1_tsc_scaling_ratio;
+>  
+> -	if (vcpu->arch.guest_tsc_protected)
+> +	if (vcpu->arch.guest_tsc_protected) {
+> +		/*
+> +		 * A protected vCPU synchronizes only here (from postcreate,
+> +		 * host-initiated MSR_IA32_TSC writes and KVM_VCPU_TSC_OFFSET
+> +		 * writes) and never reaches
+> +		 * kvm_track_tsc_matching() — the only other place the
+> +		 * frequency match is re-latched. Without this, the first
+> +		 * vCPU's bump above (cur_tsc_khz starts at zero) would
+> +		 * clear the match for the life of the VM, turning the
+> +		 * master clock off for exactly the guests the init-to-true
+> +		 * serves. On the transition back to matched, request the
+> +		 * masterclock update that kvm_track_tsc_matching() would
+> +		 * have: a refresh in the mismatched window (another vCPU's
+> +		 * creation racing this sync) has latched use_master_clock
+> +		 * off, and nothing else ever re-runs it for a protected
+> +		 * guest.
+> +		 */
+
+/*
+ * A protected vCPU synchronizes only here (reached from postcreate,
+ * host-initiated MSR_IA32_TSC writes and KVM_VCPU_TSC_OFFSET writes).
+ * It never reaches kvm_track_tsc_matching(), so do a subset of its
+ * work here: request a master clock update once all the frequencies
+ * match, in case the "vcpu->arch.virtual_tsc_khz != kvm->arch.cur_tsc_khz"
+ * test was true temporarily during vCPU setup.
+ */
+
+Paolo
+
+> +		if (kvm->arch.nr_vcpus_matched_freq >=
+> +		    atomic_read(&kvm->online_vcpus) &&
+> +		    !kvm->arch.all_vcpus_matched_freq) {
+> +			kvm->arch.all_vcpus_matched_freq = true;
+> +			kvm_make_request(KVM_REQ_MASTERCLOCK_UPDATE, vcpu);
+> +		}
+>  		return;
+> +	}
+>  
+>  	if (user_set_tsc)
+>  		vcpu->kvm->arch.user_set_tsc = true;
+> @@ -1357,6 +1437,16 @@ static void __kvm_synchronize_tsc(struct kvm_vcpu *vcpu, u64 offset, u64 tsc,
+>  	 */
+>  	vcpu->arch.tsc_offset_adjustment = 0;
+>  
+> +	/*
+> +	 * If the offset changes, the guest-visible pvclock must be
+> +	 * rewritten before the vCPU runs again: its tsc_timestamp was
+> +	 * computed with the old offset, and the masterclock (which now
+> +	 * survives offset changes) will not request the refresh for a
+> +	 * matched write.
+> +	 */
+> +	if (offset != vcpu->arch.l1_tsc_offset)
+> +		kvm_make_request(KVM_REQ_CLOCK_UPDATE, vcpu);
+> +
+>  	kvm_vcpu_write_tsc_offset(vcpu, offset);
+>  
+>  	if (!matched) {
+> @@ -1368,17 +1458,18 @@ static void __kvm_synchronize_tsc(struct kvm_vcpu *vcpu, u64 offset, u64 tsc,
+>  		 * exact software computation in compute_guest_tsc()
+>  		 */
+>  		kvm->arch.cur_tsc_generation++;
+> +		WRITE_ONCE(kvm->arch.all_vcpus_matched_tsc, false);
+> +		kvm->arch.nr_vcpus_matched_tsc = 0;
+>  		kvm->arch.cur_tsc_nsec = ns;
+>  		kvm->arch.cur_tsc_write = tsc;
+>  		kvm->arch.cur_tsc_offset = offset;
+> -		kvm->arch.nr_vcpus_matched_tsc = 0;
+> -		kvm->arch.all_vcpus_matched_tsc = false;
+> -	} else if (vcpu->arch.this_tsc_generation != kvm->arch.cur_tsc_generation) {
+> +	}
+> +
+> +	if (vcpu->arch.this_tsc_generation != kvm->arch.cur_tsc_generation) {
+> +		vcpu->arch.this_tsc_generation = kvm->arch.cur_tsc_generation;
+>  		kvm->arch.nr_vcpus_matched_tsc++;
+>  	}
+>  
+> -	/* Keep track of which generation this VCPU has synchronized to */
+> -	vcpu->arch.this_tsc_generation = kvm->arch.cur_tsc_generation;
+>  	vcpu->arch.this_tsc_nsec = kvm->arch.cur_tsc_nsec;
+>  	vcpu->arch.this_tsc_write = kvm->arch.cur_tsc_write;
+>  
+> @@ -1596,10 +1687,10 @@ static void pvclock_update_vm_gtod_copy(struct kvm *kvm)
+>  #ifdef CONFIG_X86_64
+>  	struct kvm_arch *ka = &kvm->arch;
+>  	int vclock_mode;
+> -	bool host_tsc_clocksource, vcpus_matched;
+> +	bool host_tsc_clocksource, freqs_matched;
+>  
+>  	lockdep_assert_held(&kvm->arch.tsc_write_lock);
+> -	vcpus_matched = ka->all_vcpus_matched_tsc;
+> +	freqs_matched = ka->all_vcpus_matched_freq;
+>  
+>  	/*
+>  	 * If the host uses TSC clock, then passthrough TSC as stable
+> @@ -1609,7 +1700,7 @@ static void pvclock_update_vm_gtod_copy(struct kvm *kvm)
+>  					&ka->master_kernel_ns,
+>  					&ka->master_cycle_now);
+>  
+> -	ka->use_master_clock = host_tsc_clocksource && vcpus_matched
+> +	ka->use_master_clock = host_tsc_clocksource && freqs_matched
+>  				&& !ka->backwards_tsc_observed
+>  				&& !ka->boot_vcpu_runs_old_kvmclock;
+>  
+> @@ -1639,7 +1730,7 @@ static void pvclock_update_vm_gtod_copy(struct kvm *kvm)
+>  
+>  	vclock_mode = pvclock_gtod_data.clock.vclock_mode;
+>  	trace_kvm_update_master_clock(ka->use_master_clock, vclock_mode,
+> -					vcpus_matched);
+> +					freqs_matched);
+>  #endif
+>  }
+>  
+> @@ -1927,7 +2018,7 @@ int kvm_guest_time_update(struct kvm_vcpu *v)
+>  
+>  	/* If the host uses TSC clocksource, then it is stable */
+>  	hv_clock.flags = 0;
+> -	if (use_master_clock)
+> +	if (use_master_clock && READ_ONCE(ka->all_vcpus_matched_tsc))
+>  		hv_clock.flags |= PVCLOCK_TSC_STABLE_BIT;
+>  
+>  	if (vcpu->pv_time.active) {
+> @@ -9607,6 +9698,7 @@ void kvm_arch_vcpu_postcreate(struct kvm_vcpu *vcpu)
+>  	if (!vcpu->arch.guest_tsc_protected) {
+>  		raw_spin_lock_irqsave(&ka->tsc_write_lock, flags);
+>  		WRITE_ONCE(ka->all_vcpus_matched_tsc, false);
+> +		ka->all_vcpus_matched_freq = false;
+>  		raw_spin_unlock_irqrestore(&ka->tsc_write_lock, flags);
+>  	}
+>  
+> @@ -10095,6 +10187,7 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
+>  	ratelimit_state_init(&kvm->arch.kvmclock_update_rs, HZ, 10);
+>  	ratelimit_set_flags(&kvm->arch.kvmclock_update_rs, RATELIMIT_MSG_ON_RELEASE);
+>  	kvm->arch.kvmclock_offset = -get_kvmclock_base_ns();
+> +	kvm->arch.all_vcpus_matched_freq = true;
+>  
+>  	/*
+>  	 * Start with all (zero) vCPUs considered matched, so that a VM whose
+> -- 
+> 2.43.0
 
