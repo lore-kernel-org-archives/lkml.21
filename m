@@ -1,70 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797036199;
-	b=fE64bJMsm0WTtEKdUpPbS6wJQ86IheSZZezyywJWZ95rBYiaAmVoXf4t9drhzNlvYsm4
-	 /DQDcb9qpvvat3ZYO/yqDLEGhmRkmn/ezNne944IctZ0GXCLYOnQTlDjXghisIAoCTwcd
-	 p6WjvFOUrhCBcjsZy99Jya301ujFe1v5t3g//WyJdyUXs/jgPTBYicBmbGxzerPoB3uOV
-	 JJU0PNI/1qoDdu8HKRFRRzxssgJ+sWXiEArfRRQKQPUd+cYObRi9EmrvQZZ0JLJ2j09+Q
-	 syDPW0cQGpMgoQKZmOeCXbcu3Zaoi5QfqrhbvWmASqglKTZNGba/+uRppCs9LF+hPmg==
+	t=1797036213;
+	b=TPxo1AJgG1XL+IrQ329GvCmNQkYG8u7pPm+MRBp0BHTSjH7kIda3pgawYvciFU2YTuBH
+	 FEiIqwSLkA+UoKq5iU/jsm3sUQiGNgeIHFxU/uzVc6cDdaCT46bRdYpaDVy1bUHJaU4ZW
+	 GGXsBuSFSv4h1SFdrd80gYx0QLpw4Lm9J/Shyrqa4fzEtkwgdsQTzehqb8R6U5QMYVvOX
+	 haaTAHo8eoD3QFuV8/dlsijcINM+sf5YEApVJ/XZwtJpovjE0o5wFT2WC8a9F1xpjnekN
+	 iSjkYN4r6nNLo+eb8a8CH5PMz9uVBEzoORyhInzEykU9G6FtOBPUuRljgFBTG6UOy6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797036199;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797036213;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=kwtG78uJ1IL3+tAPQx7BZAyVNMPrDXbxV/nn5kTvfbI=;
-	b=p5PD6s0bqk/p4tEOdZY2CzJWAfp6x2hroUE/P5yW5DFLPNNFAHXyIiCpLV+/e6hhSwOs
-	 C8mSk2AeGD4GIb5tAFV+RGMRkd0CfPU1F45KAPMPfj6aU18rW1euEDU9wcBym8Jn+4J+Z
-	 VbiP7RTasRUGwZiJPawtyV+XL6ro5irBZdog4ik4WwahWfPEcddMM0f960DQ7rVrCM5Ax
-	 wVjZByrCnJA1ptXBxs841WKiYU8CQn/nynzKS2zpQkk5MGO850i/mbywDR+a/17L71sx2
-	 LCREkJLDVn8B7KL1dCiD3fWA3NpOLg7JNbDIY9X1QPURTb5FWJ0v8FzDOphC93uJbnw==
+	bh=fjaVJTAJGioQSmOtyIfKyWy3t7PxO8ZEw6Qv9ZI55ng=;
+	b=Jkdjw7qCdYXEch8MuHF/eQfdh6lO6giXHINLe3ZiP02A9CsT/pPWSqrjYZrQjP5X/Nx2
+	 ZyYEfEdjF9mXPv/wFYwthiee7m3l+tR/tjLR6GEDD+Rjpc7F1wbqa/MGEIzVuYnfGEZIT
+	 f+X+X9gdePrZcvqhQ+irXbQxBsZP/lWXdMfRadO2aiSzQfUorC8uGxJc2vovuJgyDQ0eS
+	 1E5E6daJ/SXNiKBK+IQEJ7LCuktiMBBpqwDFlSEpqP4HpadIiyU4wmcD0LndULxl/NzHP
+	 +F43vb2spwB/PDJ+04njKuTHbMp6jnqsAVFPOQiRLwk6tpYsdcIAVv3yZk/sreO3W+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rDa6LaNn;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7E921606A325
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 00:43:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E921606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qG3uHs8D;
+	arc=none smtp.remote-ip=74.125.224.48
+Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A70606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 00:43:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37A70606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rDa6LaNn
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4C2B51476;
-	Fri, 11 Dec 2026 16:43:16 -0800 (PST)
-Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 493093F86F;
-	Fri, 11 Dec 2026 16:43:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797036199; bh=1wmc0g4CXr3dY1bRxbvbK49erZMlonArV+Xvb+/4ImE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=rDa6LaNndNLAdB76PuOvXhwBRXZ8Q8DxdnQoUQCBoMe7MaimW7AlVSTyEH/kDHP9E
-	 m50m+QQrH2LO0CC+TL8A2awmNBWd5evfKiybu63OSctggs79GODbu6jJwdLiYVTAhV
-	 kLaeICb2nAwa9NGjG2GLDpzOhGq1fVvTBbZzTVBQ=
-From: Jia He <justin.he@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: nd@arm.com,
-	Jia He <justin.he@arm.com>,
-	Sascha Bischoff <sascha.bischoff@arm.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qG3uHs8D
+Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-67c246c0c60so1143807d50.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:43:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1797036212; x=1797641012; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fjaVJTAJGioQSmOtyIfKyWy3t7PxO8ZEw6Qv9ZI55ng=;
+        b=qG3uHs8DH2D6Ft5ke2V6wNxqqLEFqPP68tqP7z+2ARKrR2AcXYN5jGTwRymP9RXeT/
+         A9bg6TUa+DPeiPuWqcikORQHKk72KorD+O4B/Fb5f5dq3lyftia2YBg8KElhnB3tQ64x
+         2d4UaSj7jGRu3RyGA9HgHaHDsBOy0KTALiJM4ETglwn9J25LXMeFpVdlpXYi+FizC34F
+         iyOSOrrSkm8Y3GshdSQT2zp88Smnttdhhc/xR1kM07J+znBEz6uR2QRDJiaeYJmuy1mK
+         EFNKpDR3U7Pr49De5dZxT/e0hERIHfELBYZ4HSjwj6mEcHnyNjNad5AMFyft9ToSTzL2
+         RI+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797036212; x=1797641012;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fjaVJTAJGioQSmOtyIfKyWy3t7PxO8ZEw6Qv9ZI55ng=;
+        b=B+XnNDqpmw4aXxwLXBHTPXpXeynWJr0xao4Rx3yJNREwgcMl8VslS4F5DWI6uWYf6v
+         QtL/9LQpWijU6I7r9peDt+TMUz+zUwkX/MARWIEii+a4v0jQWg+IOTNBWB2kzWC1Uv88
+         4zYYZ0hWcLaG99ZAcVlCe5cO+mVckoLorn3ENRbxlumho23w4QfvLH7HaROpox0ozhRg
+         cbpbRZqQsh8JjyMWBzXL8WtgJ81iwlf7kSpTvE5aAsy9SkeAJXDxkz/6Vb+SOx9gdrrL
+         adrDHz7jeQAnWnkovRiAPP0ai/OmkNrhfKhZ84QQezaTLaT0AOonoN4rNIKXpXaHTHoe
+         yGJA==
+X-Forwarded-Encrypted: i=1; AL+hErE5C8apqyHtRwi2Rn+scobylOrX+5cwWUfux23alWe7lM8M6t/OY8XMCIvF42rzvjYSMmSQTj9IXzBR9kM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPIP0P7CW2JHyrsWjrjxVm8iTgpcVJ6Go5QdxmZsh6emNlI3re
+	vcUYfu+1OjxRXBW/7+xkYlhWjCR3YZH6gzHq2vRHnh7dYIN0KvmAY8gH/kE79WVvf0s=
+X-Gm-Gg: AZFdTZdWnEr1/B93Ek61wiUNClLcIG5Jnxzf3DaIwmgLKfjIOj6pqiyAwCWj0v/1DTm
+	HMq+IRDknZzTIGaJKFjKhxDzlEcUhhY/9qYJSVyynxEPYBlLRP3Eqa2NZKBDVOOcx2bHxAxLWLk
+	w885UwcwBfJHjVBPzhyWJH0azpeVOBshrF38eNVN12g6jwFmEn4N30uw382xp9077BPZT79CfJ6
+	Gnl/7rhvZculAs/wiNQ2dggow5lcHc2SL3DG0YlwVkMm8YIPL4IPge8gJt/DLJopuI/7+ECST9q
+	bhHZ1JhEO7i/RIA5gcl/J6YH9LH9YTpPwhkEUJzaVmdsMmXgbra66nB4YpgWaPX6z20ea0SNoWn
+	ThE+2urRd8U0GxwOBcnYAflr5GkV87GCfldFSg8CvgFHTvZEHXzT2TjDRPI8EU1+hxipilWLFYC
+	4vXS/vMTXJzE9XdPjmHeC/g8y0Gpfq4/0In+aFyNn3IjLnjyLo4F8/t7SKaOe0cvS0yhQQASgYf
+	vZh1A0HdtPjWQUi/B91XBtlCC8K94vl2cfM1NJQsE0LP/At4+tQ6lru3RGV2l30yuybFZIyEC0O
+	jzJAkN+LUh0+KhPowf0P0QF3aKgxbwGyIrLB1nNIXjN6kptdOGkFdcjytesOoQ1hNUR26BcjqB7
+	bR8ps56NOIYN0U8E+vbxmfoIHuM4p7ipgEiScdLat5YnCJO5YDF8TULpfwbr/8hzTuTIptw==
+X-Received: by 2002:a05:690e:b4c:b0:67d:b5b3:b9a3 with SMTP id 956f58d0204a3-6805e9b478dmr418752d50.42.1797036212105;
+        Fri, 11 Dec 2026 16:43:32 -0800 (PST)
+Received: from system76-laptop.attlocal.net ([2600:1700:6476:1430:1d2d:7088:668:af4e])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68050b9ae0bsm1986683d50.23.2026.12.11.16.43.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 16:43:31 -0800 (PST)
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: glaubitz@physik.fu-berlin.de,
+	frank.li@vivo.com
+Cc: linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev
-Subject: [PATCH v2 2/2] KVM: arm64: gic-v5: Don't make the vPE resident while in WFI
-Date: Sat, 12 Dec 2026 00:42:50 +0000
-Message-Id: <20261212004250.1405546-3-justin.he@arm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261212004250.1405546-1-justin.he@arm.com>
-References: <20261212004250.1405546-1-justin.he@arm.com>
+	vdubeyko@coreweave.com,
+	Viacheslav Dubeyko <slava@dubeyko.com>
+Subject: [PATCH] hfs: enable cgroup writeback support
+Date: Fri, 11 Dec 2026 16:43:26 -0800
+Message-ID: <20261212004326.2228105-1-slava@dubeyko.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,43 +100,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If a vCPU is scheduled back in during kvm_vcpu_halt(), vgic_v5_load()
-makes its vPE resident and cancels any doorbell request. If the vCPU
-has migrated, the next schedule-out can change the doorbell affinity
-under the runqueue lock. With forced IRQ threading this can deadlock:
+HFS writes file data back with mpage_writepages(), which already
+associates every writeback bio with the cgroup that owns the inode
+(wbc_init_bio()) and charges the written pages to it
+(wbc_account_cgroup_owner()). Its fallback through
+__block_write_full_folio() does the same. But the superblock doesn't
+set SB_I_CGROUPWB, so cgroup writeback is disabled for HFS. All
+writeback started by the flusher or by fsync() from another cgroup is
+charged to the root cgroup, not to the cgroup that dirtied the pages.
 
-  rq->__lock -> desc->lock -> p->pi_lock -> rq->__lock
+xfstests generic/563 shows it. When a file is written in one cgroup and
+fsync() is called from another, the first cgroup is charged nothing:
 
-Keep the vPE non-resident until kvm_vcpu_wfi() clears IN_WFI, as
-vgic_v4_load() does. This preserves the doorbell request across
-preemption.
+  write -> read/write
+  read is in range
+  write has value of 0
+  write is NOT in range 15938355.2 .. 17616076.8
 
-Fixes: 2111261ac1c8 ("KVM: arm64: gic-v5: Request doorbells when VPEs enter WFI")
-Signed-off-by: Jia He <justin.he@arm.com>
+Set SB_I_CGROUPWB, as ext2 does for the same writeback path.
+
+Signed-off-by: Viacheslav Dubeyko <slava@dubeyko.com>
+cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+cc: Yangtao Li <frank.li@vivo.com>
+cc: linux-fsdevel@vger.kernel.org
 ---
- arch/arm64/kvm/vgic/vgic-v5.c | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ fs/hfs/super.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/arm64/kvm/vgic/vgic-v5.c b/arch/arm64/kvm/vgic/vgic-v5.c
-index 91810fbd99af..e27467b41c47 100644
---- a/arch/arm64/kvm/vgic/vgic-v5.c
-+++ b/arch/arm64/kvm/vgic/vgic-v5.c
-@@ -1171,13 +1171,8 @@ void vgic_v5_load(struct kvm_vcpu *vcpu)
- 	u16 vm = vgic_v5_vm_id(vcpu->kvm);
- 	u16 vpe = vgic_v5_vpe_id(vcpu);
- 
--	/*
--	 * On the WFI path, vgic_load is called a second time. The first is when
--	 * scheduling in the vcpu thread again, and the second is when leaving
--	 * WFI. Skip the second instance as it serves no purpose and just
--	 * restores the same state again.
--	 */
--	if (cpu_if->gicv5_vpe.resident)
-+	/* Preserve any doorbell request across schedule-ins during WFI. */
-+	if (cpu_if->gicv5_vpe.resident || vcpu_get_flag(vcpu, IN_WFI))
- 		return;
- 
- 	kvm_call_hyp(__vgic_v5_restore_vmcr_apr, cpu_if);
+diff --git a/fs/hfs/super.c b/fs/hfs/super.c
+index f4983e39daf5..11ff43fc5cf5 100644
+--- a/fs/hfs/super.c
++++ b/fs/hfs/super.c
+@@ -345,6 +345,7 @@ static int hfs_fill_super(struct super_block *sb, struct fs_context *fc)
+ 	sb->s_op = &hfs_super_operations;
+ 	sb->s_xattr = hfs_xattr_handlers;
+ 	sb->s_flags |= SB_NOATIME | SB_NODIRATIME;
++	sb->s_iflags |= SB_I_CGROUPWB;
+ 	sb->s_time_gran = NSEC_PER_SEC;
+ 	/* on-disk timestamps are in local time */
+ 	sb->s_time_min = HFS_MIN_TIMESTAMP_SECS + sys_tz.tz_minuteswest * 60;
+
+base-commit: 6ff40fdfc7e4ccc6ba7f64d76591ca2c288e49d8
 -- 
-2.34.1
+2.53.0
 
