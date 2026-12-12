@@ -1,85 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797096681;
-	b=k8hCDnDTt4cs2jvxudiGF6SlgUTCk2pPaIr+szybo+r4LheoUxL1AJy/Mq6LjONl3ygH
-	 Y4xZwy6fqrFP5K6HfhUz198IsgTOpFfr9n6RWmWVPdmR8yI23296lj4QprCubW4XWR9iq
-	 SJ8AKsPTuwEh3dp/vdaxgqJOpmYFHZ4t+VwUdihFlh/Sb/4BNF0RJz49vsQNX75YdulHW
-	 vf9pUdf7XCbUBVe8TFsRKmnSUvNIPVWgBxREPsNlUsKBnXPqgUGfiv12OnnZZMn8WjALc
-	 rtKMr59NaV2iz7mrTduZToQO1glQ4dIvdUgZnHqFmIsKFS/zUlI+VXyS+LoD9vePcrQ==
+	t=1797096737;
+	b=zeDvGwHtZm02/RYhjMj5x4w9fIskEQymXsJzvtWJ2yajCwyhIBwJMIqPMgWbVtKsB9Xy
+	 TuANZwoWUjBeK6CUofX+tfbOhwhD6HvXA5HTLqeus88UeYop8W8fe49d45Wd2ThfKJmDL
+	 tQyXfDnOMfBKJtUC/3M/JOTqYMdwARnEdh9CK07cAPi93sGXZcOrYrjsThgORk3o3ILJA
+	 TWIIenAn0g3e+HjoZILOY/9UR/avtbOnFyENR+4ZhZ4K7OtB8RqPv9facvFydSAMOIqog
+	 kxXqwLsk5I5ivF6/7bJJVESyVe/4eFVFSCmUlXLFJwy8xy/7lqXPyrIhyNawFe8OIiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797096681;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797096737;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=5t93I2uN3C0PF2zyi4Nb6pF4F+i5c7KvwaEMYVSm6aQ=;
-	b=4MrcxSoszCuoelrLxzltwYUnV6x5rITo7KvjxH68J6GAgbkhTXqOh1KEhdJrN8UDqsmu
-	 1IV3lSZO0IOmSCuOlcTZAXy+YwHTczZhgTSGiJTk61tWS4S/aMCyIB0o9iJ+cv4pJvrmV
-	 CVqBRsKTwl8HvigNJIpcALrxf9eQhF2JojDijPT9k1ZedkPzh6ChRvCTjEmSALjtNLKh9
-	 G4/GhHIOYLYprVQHER55PjCVs1WsSoakTw44QM9+reZs+NdNRCfgfApdcm+hZESBO1Y/p
-	 vVSmUNE2BjCia4zeM/4Hutr+HI/CAR/h600QjBnPoj7soyw81yXNOVwnd4A8JPcbFWQ==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=izUVxKBufqZMdtNg6XMleDzFBiK8k5T2suwhAy8x3AM=;
+	b=OpccAOm5NeFUHWDxxewQeBeq/VfnjBjNeJzRKs6FahIUiFO/G9OeSRr66Risxd14R0mY
+	 SjDH975UowriWImuUtfi5/+GnY2B4wwOY+/ha4NAKUAvqjfDWrGN6360zMWtgG6Nqn85Q
+	 lNiXj2roFpr6HpBzjVV3zZ98/ukiLlKz3/lFCgrUNs/TvIIsdBAR5RDs4q0ttu2LSbTRw
+	 oCMgO0RbKEriYsnWpr2d5DWyBrnnq6uDcq0J/lAsCgg36050uT/+h+QItZ0n0L3SNanPL
+	 bP7IXIobNl4XkxGxjTZeC+qv8LW/TOq4rvdbBLd+X0Fflf/BYBpA3bT7H2iGTiH+1JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i9+XyOOV;
-	arc=none smtp.remote-ip=209.85.221.174
-Received: from mail-vk1-f174.google.com (mail-vk1-f174.google.com [209.85.221.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CFNOaoll;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BED4606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 17:31:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BED4606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E60B606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 17:32:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E60B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i9+XyOOV
-Received: by mail-vk1-f174.google.com with SMTP id 71dfb90a1353d-5f01145a64bso825507e0c.2
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:31:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CFNOaoll
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-492f0a1b685so1256272f8f.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:32:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797096679; x=1797701479; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=5t93I2uN3C0PF2zyi4Nb6pF4F+i5c7KvwaEMYVSm6aQ=;
-        b=i9+XyOOVDqg3mnsFCfk91MIRSWk8wIOry8KKkgWNwYq6onmOtv33L+ABN7oydCr0cD
-         6tFZEO6jkjwHg4kd/1JeoqnodmLPgfzzQ623gDKoV0qxbIAQyysPZFEncwpI9ykXao6w
-         5wDYi9yH8aiWtZV1JAsT/FYRTQuKKKtzJEBsurx4/WNYJY86DB7FmU4dV32rPke8mRJI
-         5+vbIRfE30Fd3V6cYXz8CpFq2EXkIc2hhdyi/l7/Sh+O1HSWDRSfPQ2IyJwDO2KW45PH
-         bvTsbkQWIgCDQrWnTb0uouiLzoeJDswCpGanIvhq8YM9nm13L8tmO6buPPIoDy7+TRTs
-         kljQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797096679; x=1797701479;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797096736; x=1797701536; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5t93I2uN3C0PF2zyi4Nb6pF4F+i5c7KvwaEMYVSm6aQ=;
-        b=20kbI3PvLH/rsyNB/oGNJR48vXDRXbm5+se6fO0jabsQLT3YwIPjF+Ob+Li6CWoRzw
-         O6HZwfGO3LFIXQ8VcPC8xv1bkFiJH5kPOZI1PaifAVM3myRWJTP4dfgrZyZQV7MVbHwh
-         yvcpD/hx7L/N8etwZ1fQG/WWQyOCcuD4jjcQ2+2q3lohszQe+Swh2zyS537UX5bDcoHd
-         LgUsTZlvvsb7Ibuo9omIG7H9RxmUOYia6E7EOqvfKhs/5LQletVwLt9o4uQnBUDBwWwt
-         OhEUGboi2eVL93hnQ0BdzgQlkFTcIYTE1rugBkio3tHP3GDzDIOStguvIGdjrNsoe0IB
-         ToIg==
-X-Forwarded-Encrypted: i=1; AL+hErElswC7Ll89E0r9qI37mhFGMeAMH7VJJA6k1dY0AVHIgAEIgW/rLwx2Y1ozso0k9bJ0IbTNiC2TtPyN1IM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEM70T6DXoM1z+2/4Hye2A3cWAZ6p3E5fHfHAIjc88xFSDyfzBG
-	2E6MpX68++BizYfN2Igz3birk6lN+jwsceY9qPJcxzr86PalQ8FaWANq
-X-Gm-Gg: AZFdTZf+PCOA998r2yrdwwHzOSLw3TE/4LH1oVeInekd+b4ihAi/u8j6vvgQgt63Qag
-	zqool8/GR2HgY6nq0RW5VnQxDG7JprLBqftqEeu5hYjD17R31Y1UtcU7lCEQ1ZhDJFshZfe+UQ7
-	J2kIrRMnf0TtPPVEMuXc9yKtm9yTjEgMNzZZhZyf2YrClIoh3HzeLOLjv35DwYhhPgYGxsgw20t
-	WNG95bNs00cLTTHTQGsduP/d2jMG5w0WtaKjovumWFXWaNAbfBSNjf5BPnFuHLkl8JHlluS3YLn
-	aufFxpiH27BuXHdxpsazWWDPiImyv30NC76UHDXwDCUEwiQ3rJkL+4tnilO6NX4VWiXkMRHxTvG
-	8cQ36INQhWtl+gIRFZf2mdUxhKx/1FMAS/B0eP9ORQxtjIZ7DhPQWeBaVnh70vk7/aw0Y3/9q4M
-	EejdppMa1EPe+tD0mta1IfEB9BAeqdJ5Z5aF2khYrb2qPW+XX94zwHJeyLgr5Fhgi6g8nXIrGPj
-	JGCAeVgEQxm0HqxyM6nRmzDqeR9XUQCVWwrf4eDN+s1MwxMWtfPxywN6EOLMvxq82neyr14KMkm
-	4WK3WjwxGnMl5oZDBhxxjhObSrrPHJ/Pn+MbCrp8plEExD4uUd54l3LWWpvGz/VfIVVZEwmZsbM
-	QOZVayMGPW+vrkDscJpCZ5/y+QPVB/44O/nIuGLk+dh+qA+RoiJKGV2I=
-X-Received: by 2002:a05:6122:4b1a:b0:5f0:5058:ec76 with SMTP id 71dfb90a1353d-5f17ea9c7ccmr1723625e0c.13.1797096679239;
-        Sat, 12 Dec 2026 09:31:19 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a1479b3f25sm409435241.6.2026.12.12.09.31.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 09:31:18 -0800 (PST)
+        bh=izUVxKBufqZMdtNg6XMleDzFBiK8k5T2suwhAy8x3AM=;
+        b=CFNOaoll9krdfiQTHxGHl7+S/OFzRn64vLBeSYXLZjsZTrf4t0BvEwMxzTf1X48IeI
+         WkISioMp/Lks0lF3TaruZmCC7oIYTZ2JFJ3VsZIMh4tpp3EVLVv8z1NhL6YR26vJjgpA
+         YHv5+zoJWXS3Xnp+2rYYehTpBpi0dl09BSyTrWlVwnPo4WkQocObtKcy5Z30C/4QwEWM
+         lv4n+WSCv5z9jmI7W9VU/7uJR47+925B+j6jQV1s7ARyf1Dpynuqv7wmRMhvhvtfOisn
+         HPeMJUswtrhIw2gD5xX5ZAsfXYbwCDhLGTFSWxOK+CB4RBjVVxxlt0OEwucp/0y+ajRe
+         82Lg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797096736; x=1797701536;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=izUVxKBufqZMdtNg6XMleDzFBiK8k5T2suwhAy8x3AM=;
+        b=XEXcsyptifrdjlOq1wKyzE/hF6P++LxLiWrp8RTj1sccqXrYQjmU8utjMiF4KLn6iD
+         /1T1Hb70aalB73BeRE0SnPAcfoKoqNbq+qgDRu04uxifI4lRWySP/Z9wPzxWKscoZS66
+         SEkbBvWhpt0Ys6z6GdMWE1Qu1O3b2F7iQxMD1umyvnoigM7LKNkm92g5CuOCAQJ+nSyw
+         HAMCM+/A/UMMkw3BEVpBA61e3hS3KZr24zO0cOcz2/The/beiWR6FOEziFkIbYMyx5PT
+         uwR6FjavCeSON9ZvEYNCFCj2LkvcJI1lzYp2A6+B2KpiqJCipdoJ91EzxazEQlJ+vBHY
+         pKxw==
+X-Forwarded-Encrypted: i=1; AL+hErFIcRG3W+gMm4kdRBQDMhslBeaFMgphEfOOmUue52zOVkvZJUP+ECeK1Fn/iNaiY3AMHH4KSYfbMylzQp8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF6RY/sJv+bKUT6sMFnguH7GCGiRWrWUIn7/svO2r1N9u4O1i8k
+	LDFLrmX/NhLDVNBoaUSuA678XuNAQH4Km1/4LBwHfTwaOfpt93KCsc+S
+X-Gm-Gg: AZFdTZcQRnSLiD2mZ7Pqg8aaHGtMOa5ovWrz6uFudXDZ/uGruqUewz9G9DtG5tQMM1n
+	d9D+9iF5SNQ4l98Ng312bdLbcw4Qc+Xan9fInFZeX+f86WyvS+pPQMkqpWKAXxog3qZ56LQdXfD
+	JvkVYzCuhdUHknslaBF5humDb2FG3qYkgQW6f9Fhr2utNoPyEONUJ5EUO3UbRmDzuRrvYWW0j3J
+	15TuGa2FfCxUK0161+rukam0V5Qnr8uwSEEJ/r0w89WbvtwvoE84K3T4aoyhPBch8hxGpLPXAYg
+	+YazJqrqSLlpnSHfbFxA0U5lJT3OvvZHAIf9FHFwsAXVEZ4q2rYjrL+8rbF3u+diNmY//bDswlH
+	MiSHB6I7dTHUP9dvFGHU2R3reVEgjGUkV9DMfrstAJjyiRvhDAcYrgUQwVojxIuF72JqKG4Yd0U
+	fZU9ClJzJsrXgVijBns4lcgzs/tQRiG3RT/Inx1xJctN2tPudPJX4ISFwZ3HMnU8E5SxIEN/zh4
+	ZfcYpqKquSccQe3og+CQhZgk+VMuWlMXwIycwJzSfkXgLxnfqrpOk/OAhkRmt/m/YvMgcOilwZy
+	YECBY8MLw9g0xlaw8mwslTUydpNvUfnkzoA=
+X-Received: by 2002:a05:6000:4b04:b0:4ab:97ca:c110 with SMTP id ffacd0b85a97d-4e4e5b4776amr3724796f8f.27.1797096735644;
+        Sat, 12 Dec 2026 09:32:15 -0800 (PST)
+Received: from [192.168.1.8] ([93.65.246.26])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e33f5f8b85sm13831219f8f.2.2026.12.12.09.32.12
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 12 Dec 2026 09:32:15 -0800 (PST)
+Message-ID: <0db9201f-7244-400d-b48c-47b7d4db6afb@gmail.com>
+Date: Sat, 12 Dec 2026 18:32:11 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,197 +91,65 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 12 Dec 2026 09:31:08 -0800
-Message-Id: <DNIXLO8CIVT4.L5B850PGN8PR@gmail.com>
-Cc: "Aaron Tomlin" <atomlin@atomlin.com>, "Alexei Starovoitov"
- <ast@kernel.org>, "Andrew Morton" <akpm@linux-foundation.org>, "Andrii
- Nakryiko" <andrii@kernel.org>, "Arnd Bergmann" <arnd@arndb.de>, "Daniel
- Borkmann" <daniel@iogearbox.net>, "Daniel Gomez" <da.gomez@kernel.org>,
- "Eduard Zingerman" <eddyz87@gmail.com>, "Emil Tsalapatis"
- <emil@etsalapatis.com>, "Ihor Solodrai" <ihor.solodrai@linux.dev>, "Jiri
- Olsa" <jolsa@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
- "Luis Chamberlain" <mcgrof@kernel.org>, "Martin KaFai Lau"
- <martin.lau@linux.dev>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
- Schier" <nsc@kernel.org>, "Omar Sandoval" <osandov@osandov.com>, "Petr
- Pavlu" <petr.pavlu@suse.com>, "Sami Tolvanen" <samitolvanen@google.com>,
- "Shuah Khan" <shuah@kernel.org>, "Song Liu" <song@kernel.org>, "Yonghong
- Song" <yonghong.song@linux.dev>
-Subject: Re: [PATCH] bpf: rename BTF ".inline" to ".extra"
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Alan Maguire" <almagui@kernel.org>, "Stephen Brennan"
- <stephen.s.brennan@oracle.com>, <bpf@vger.kernel.org>,
- <linux-arch@vger.kernel.org>, <linux-kbuild@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
- <linux-modules@vger.kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
- <DNIAZTT95UD4.1J6ULN184XUFE@gmail.com>
- <982a1666-e295-44a0-8bf2-8ba1528e10d5@kernel.org>
-In-Reply-To: <982a1666-e295-44a0-8bf2-8ba1528e10d5@kernel.org>
+MIME-Version: 1.0
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH v3] ACPI: power: Serialize power resource _ON and _OFF
+ methods
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>,
+ Ayush Singh <ayush@beagleboard.org>
+Cc: Len Brown <lenb@kernel.org>, linux-acpi@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261210-ssd-fix-v3-1-3cf8d2ec9ff8@beagleboard.org>
+ <CAJZ5v0gTXqaXkeB45zsjVpsFobf5+ue9Lnp=5c=x-RP-MeGh+Q@mail.gmail.com>
+Content-Language: en-US
+From: Andrea Farrelli <farrelliandrea@gmail.com>
+In-Reply-To: <CAJZ5v0gTXqaXkeB45zsjVpsFobf5+ue9Lnp=5c=x-RP-MeGh+Q@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sat Dec 12, 2026 at 3:32 AM PST, Alan Maguire wrote:
-> On 12/11/26 11:48 PM, Alexei Starovoitov wrote:
->> On Fri Dec 11, 2026 at 10:46 AM PST, Stephen Brennan wrote:
->>> The ".inline" BTF may soon contain more data than just inline function
->>> call sites. To reflect this, adjust the component naming to use "extra"
->>> rather than "inline". This means:
->>>
->>>  * The ELF section becomes .BTF.extra
->>>  * The kernel module name becomes btf_vmlinux_extra
->>>  * The sysfs file suffix becomes .extra
->>>  * The Kconfig becomes CONFIG_DEBUG_INFO_BTF_EXTRA
->>>
->
-> Thanks for doing this Stephen!
->
->>> In addition to these global renames, adjust local variable names and
->>> comments to refer to "extra" BTF rather than "inline" where appropriate=
-.
->>> There are no intended changes to the BTF itself. This is just a rename.
->>>
->>> Note that the config name is changed without a transitional step to
->>> migrate old configurations. Users who built a config on the old
->>> BTF_INLINE name will need to update it.
->>>
->>> Signed-off-by: Stephen Brennan <stephen.s.brennan@oracle.com>
->>> ---
->>>
->>> Hi Alexei, Andri, Alan,
->>>
->>> Although the discussion on the BTF global variable approach [1] is
->>> ongoing, it seems like there is concensus that .BTF.inline should have =
-a
->>> more broad name like ".BTF.extras", and that this should happen soon --
->>> before tools begin consuming it. This patch does that rename.
->>>
->>> It is based on Linus's master (applies on bpf tree master as well), as
->>> my understanding is that we'd want the rename to occur before v7.4 is
->>> released. It does unfortunately conflict with commit 6a82d647cfdd9
->>> ("resolve_btfids: Exclude the code of kernel/bpf and of the JIT")
->>> currently in bpf-next. Thankfully the conflict is minor, just context
->>> lines changing.
->>>
->>> I've compile tested y/m/n on Fedora-based configs, booted all of them,
->>> and am working on running BPF selftests now.
->>>
->>> [1]: https://lore.kernel.org/bpf/20261208010400.2462647-1-stephen.s.bre=
-nnan@oracle.com/
->>>
->>> Stephen
->>>
->>>  .gitignore                                    |   2 +-
->>>  Makefile                                      |   2 +-
->>>  include/asm-generic/vmlinux.lds.h             |  26 +--
->>>  include/linux/btf.h                           |   2 +-
->>>  include/linux/module.h                        |   6 +-
->>>  kernel/bpf/Makefile                           |   2 +-
->>>  kernel/bpf/btf.c                              | 174 +++++++++---------
->>>  kernel/bpf/btf_vmlinux_extra.c                |  29 +++
->>>  kernel/bpf/btf_vmlinux_inline.c               |  29 ---
->>>  kernel/module/main.c                          |  10 +-
->>>  lib/Kconfig.debug                             |  14 +-
->>>  scripts/Makefile.btf                          |  10 +-
->>>  scripts/gen-btf.sh                            |  36 ++--
->>>  scripts/link-vmlinux.sh                       |   4 +-
->>>  scripts/package/kernel.spec                   |   4 +-
->>>  tools/bpf/resolve_btfids/btf_colors.c         |  22 +--
->>>  tools/bpf/resolve_btfids/btf_colors.h         |   2 +-
->>>  tools/bpf/resolve_btfids/main.c               |  38 ++--
->>>  tools/testing/selftests/bpf/config            |   2 +-
->>>  .../selftests/bpf/prog_tests/btf_inline.c     |   2 +-
->>>  .../selftests/bpf/prog_tests/btf_sysfs.c      |   2 +-
->>>  21 files changed, 209 insertions(+), 209 deletions(-)
->>=20
->> This is huge. All that is not necessary to do in bpf tree.
->>=20
->>> diff --git a/.gitignore b/.gitignore
->>> index f3efefe2db77a..0f76aae80596e 100644
->>> --- a/.gitignore
->>> +++ b/.gitignore
->>> @@ -73,7 +73,7 @@ modules.order
->>>  /vmlinux.symvers
->>>  /vmlinux.thinlto-index
->>>  /vmlinux.unstripped
->>> -/vmlinux.BTF.inline
->>> +/vmlinux.BTF.extra
->>>  /vmlinux-gdb.py
->>>  /vmlinuz
->>>  /System.map
->>> diff --git a/Makefile b/Makefile
->>> index f60562fdd64b3..50653a3655bd9 100644
->>> --- a/Makefile
->>> +++ b/Makefile
->>> @@ -1781,7 +1781,7 @@ endif # CONFIG_MODULES
->>>  CLEAN_FILES +=3D vmlinux.symvers modules-only.symvers \
->>>  	       modules.builtin modules.builtin.modinfo modules.nsdeps \
->>>  	       modules.builtin.ranges vmlinux.o.map vmlinux.unstripped \
->>> -	       vmlinux.BTF.inline \
->>> +	       vmlinux.BTF.extra \
->>=20
->> this can stay.
->>=20
->>> -#ifdef CONFIG_DEBUG_INFO_BTF_INLINE
->>> -#define BTF_INLINE							\
->>> +#ifdef CONFIG_DEBUG_INFO_BTF_EXTRA
->>=20
->> rename can be done in bpf-next.
->>=20
->>> -	vmlinux_inline_attr =3D sysfs_btf_add("vmlinux.inline", NULL,
->>> -					    vmlinux_inline_link->btf_size, true,
->>> -					    vmlinux_inline_link->module_name);
->>> -	if (IS_ERR(vmlinux_inline_attr)) {
->>> -		pr_warn("failed to register vmlinux inline BTF in sysfs: %ld\n",
->>> -			PTR_ERR(vmlinux_inline_attr));
->>> -		vmlinux_inline_attr =3D NULL;
->>> +	vmlinux_extra_attr =3D sysfs_btf_add("vmlinux.extra", NULL,
->>=20
->> only this one is needed.
->>=20
->>> diff --git a/tools/testing/selftests/bpf/prog_tests/btf_inline.c b/tool=
-s/testing/selftests/bpf/prog_tests/btf_inline.c
->>> index e630e5f0f5fa5..aa274fe3a7dcb 100644
->>> --- a/tools/testing/selftests/bpf/prog_tests/btf_inline.c
->>> +++ b/tools/testing/selftests/bpf/prog_tests/btf_inline.c
->>> @@ -6,7 +6,7 @@
->>>  #include <bpf/libbpf.h>
->>> =20
->>>  #define BTF_SYSFS_DIR		"/sys/kernel/btf"
->>> -#define BTF_INLINE_SUFFIX	".inline"
->>> +#define BTF_INLINE_SUFFIX	".extra"
->>> =20
->>>  /*
->>>   * For a specific inline site, verify we have the right function,
->>> diff --git a/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c b/tools=
-/testing/selftests/bpf/prog_tests/btf_sysfs.c
->>> index 3fde8598189f4..76834fa31e188 100644
->>> --- a/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c
->>> +++ b/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c
->>> @@ -11,7 +11,7 @@
->>>  #include <unistd.h>
->>> =20
->>>  #define BTF_SYSFS_DIR		"/sys/kernel/btf"
->>> -#define BTF_INLINE_SUFFIX	".inline"
->>> +#define BTF_INLINE_SUFFIX	".extra"
->>=20
->> and selftest changes.
->>=20
->> pw-bot: cr
->
-> I think we should rename the ELF sections to .BTF.extra too as in Stephen=
-'s
-> patch; it is likely tools will want to read a .BTF.extra section in modul=
-es/vmlinux
-> files at some point so keeping name consistent there too has value IMO. S=
-o concretely
-> that would require the vmlinux.lds.h change, the kernel/module/main.c cha=
-nge, the
-> kernel.spec change preserving the section and the few related changes in =
-gen-btf.sh.
 
-rc7 is tomorrow. 200 line diff is not something I can PR at this point.
+On 12/11/26 20:18, Rafael J. Wysocki (Intel) wrote:
+> I guess we'll just need to do a quirk as you originally proposed because
+> those serializing locks cannot be used in all cases.
+> 
+> I'll look for your original patch.
 
-user space would have to deal with it then.
+Hello Rafael and Ayush,
 
+I am reproducing the same dual-M.2 s2idle resume failure on a Lenovo
+Legion 5 15AGP11. If you return to a DMI quirk list, please consider
+including this model as well.
+
+System details:
+   sys_vendor:      LENOVO
+   product_name:    83Q6
+   product_version: Legion 5 15AGP11
+   board_name:      LNVNB161216
+   bios_version:    T3CN41WW (10/20/2026; also reproduced on T3CN37WW)
+   CPU:             AMD Ryzen AI 7 450
+   Kernel:          Fedora 45 (7.3.8-300.fc45.x86_64)
+   Root ports:      0000:00:02.1 (GPP3), 0000:00:02.2 (GPP4) [1022:1126]
+   Slot 1 (bf:00.0): WD_BLACK SN770 1TB [15b7:5017], FW 731150WD (root)
+   Slot 2 (c0:00.0): SKHynix_HFS512GEM4X182N [1c5c:1f69], FW 61000A31
+
+With a single SSD installed, s2idle works reliably. With both drives
+installed on the stock 7.3.8 kernel, resume fails on 0000:00:02.1 (link
+retraining failure / NVMe reset failure -19), even after updating to
+BIOS T3CN41WW and testing standard NVMe/PCIe power-management boot
+parameters.
+
+Decompiling the T3CN41WW ACPI tables confirms identical NotSerialized
+PWEN methods in ssdt27.dsl (\_SB.PCI0.GPP3) and ssdt26.dsl
+(\_SB.PCI0.GPP4), called from PONV._ON. Both perform an unlocked read-
+modify-write on CLKR at 0xFED80E00 with Sleep (0x50) in between.
+
+I tested a local patch functionally equivalent to v3 (wrapping the _ON
+and _OFF acpi_evaluate_object() calls in drivers/acpi/power.c with a
+dedicated mutex) on Fedora's 7.3.8 kernel, and it resolved the issue
+completely (5/5 clean dual-SSD suspend/resume cycles so far).
+
+Please let me know if you would like the ssdt26/ssdt27 disassembly or if
+I can help test an updated quirk patch.
+
+Best regards,
+Andrea Farrelli
