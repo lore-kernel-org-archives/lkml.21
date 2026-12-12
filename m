@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797082966;
-	b=2hlu/2RInGh4VE9sIwjJTdNQNZHLuNUMLm6Qp+JcOHfO1G1Zp9Erwyr5T3QXJv/w1YZd
-	 NpY4s8c4eKjM/NQoCATM9DXPa/sgKFB/vXmujfd8V3G40CWJCbfhtQSsSkHY9Run/2H/2
-	 noS010veIYqiIufNyqoqdj+pLukfsm4yXo39H/gjLt5yRBqRf6Wx3Vk2P4ST8Tz3jmMQ1
-	 o1zAf3jamf3123I14AE14OUgPcu7WBM8ayPq+EYChUNB57T6Kny14rzYRLuEENLkCEtyU
-	 wyHgUsozalskmkjlkDzX8jXucaprMIPY+MKIJj8d3mYlvx8jnThxKLmpoiCA+IhhzSQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797082966;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9JkvYT4YBSQYjuCnOw7A9E++ACfoDN5qxVwldose88M=;
-	b=MIS5KEG7Nmg9QhCEHb8yoD7TbwANz+YJdlTvvwVj2AlIZ6UhiyfJfIIXY9nP+toF0oVQ
-	 XD/YA6iEPNVDqmciK+MG3259cJ9JEbItQs9Zx4kBpYx5wqwxJfM8KTV/kfvfzWt0qT/Aq
-	 2xiHGib1IjGefv7/+9ed9q08No3+BqgcdCM0SmmhnZsYiA1Nlh5o/n4pTN0rK4q9NjXxj
-	 rQ98e4WbyJqDIlZAF6iCoIhW29JlVLjJ6cuQrkFkVHvVnob1uYGIBMSyt/JlYWiYUJgLc
-	 GcD93zqAVX8NyHjk5Ddwv7ICSoqUAuI58T3Es7Zf9/dq5DvZ5MFjQfwld2n7qZcrfDQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNQYkRxV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1115C60A2619;
-	Sat, 12 Dec 2026 13:42:46 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNQYkRxV
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797082965;
-	b=TVmldudtsKtX2SttnjadmCqed+awBvxZXKdu+CXEYBkT9A2SZrQMhq2QcBaQEiAgiCNB
-	 nTCe3fHpND4lhRhxmBM20vy3/+Udzg1oWCVejhe8rh6J4wyg1uvguxFEPrSmeqHQLsI/a
-	 nXWgl3gbM+62mYII0D09/z+kW2+8zCQmb4OHs0vd1/Tt73vBP0xn9WpJ/MSWf6tilqzjt
-	 QGBZDEtfsSEyw9IcyF0H8CFE0PzGdw1QEA0KZh2h3SYhXNuxptS4pZk2k+1fbC3OlgvU7
-	 AHul9DYoMlTFOpXV3KhA9YpM8jw9mfKTiZkPWsmm2wS7v+yp4lAI9AlWl0AjbsVFtAg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797082965;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9JkvYT4YBSQYjuCnOw7A9E++ACfoDN5qxVwldose88M=;
-	b=Ksoz24ExVXrZXo/cMjHCL8XGgRYgeZl4Ew4A40EPSWMNN83yZJpDtf7l1cbaauDkhtjW
-	 vOi1petKHZW8nl9dBfSebEBTeMtfX/IPaDKDa7rBNRoRcyPEW0ZNfX3jGqSlZ0IJlVa8Q
-	 g3goAMvvDEyjEhriSXvJvmHogBAjMUNWlr2OCO+Y/OdrITC7XKNVkCcEfrTv538u7syYn
-	 1hMk/Mr0hO2Io6k7ROc6BbnYenhE4rp7U3J1MTllo3iYPCdkC+zHoeg4bU0jZussvpnzP
-	 xWuB1S8uGXsdMCPrwOP9wPPFPmwB14W6cASmYjX4uSKN3oM+pTJNLA9OU7Osob7M6cw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.8
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797083087;
+	b=LJaxcRYCprOsCIMBZ7VXqb2tSm/DyqqSjjRkkkhpe7v7TxpWl9o1KtHLU86T97xROvjL
+	 pqoVMTCJGJyOLSZIcvDcGRB69OVUamY1hw5qpqvOzhtwqlElS9X2dHN6sUKY9VTORwkBX
+	 1hIK0a5UGDUc3ZFjxn/X7Xunfwmi4Oj9vlmnpV6E9iuDcXKwTRKqvhpoLZFJzFS364gyo
+	 EGY6H4M9j4wUf8o108AN73hiN690BPn/w/GpQQv7D7tj23SdVbC3e4oKYnvVLvVFaCVkP
+	 eB+vE0zpQgQWCUCjKOSI98kv9iluRcVf8TBQA45U/qx8IOZJvPu4rGi2lNX6KvU4knA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797083087;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=LnyUsEstH69COpMSgExdlLVKQGlN5KVJ5OuK8C26oH0=;
+	b=rNaW2HD0XhEEdhh6wfBotvMQtgTt64cVY9hQf3aIe+h1YNwLyFaHP6PzO4WvzOTJr+Tg
+	 z5WLtj7QJyXQJCqpGydyIGfDHgDRz9lKXXBm+2mom4zIIyERCEL7R1NFqlKz80eieUUSo
+	 TlEAyhVF2SQMW+7D2HvSixcHK83dpjXc9x7XHtIIev7xcOKUZc2EYV4L1o9VXze9T/00s
+	 F54jQEws1Q0ztJ1TcMfSBDsofGc5zINiyvPGPBx5uf1zTsn3bPINeR+iga/P/Fph1DbUe
+	 eE5jf7zpVB6OWLCVt/Ruw7SdPpSVL6bmWa452sn9wG/Lv08rJYJgpJTtjQx+hPDz+dQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=steDbtJ9;
+	arc=none smtp.remote-ip=91.218.175.8
+Received: from mta0.migadu.com (out-8.mta0.migadu.com [91.218.175.8])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AA5B81F01566;
-	Sat, 12 Dec 2026 13:42:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797082965;
-	bh=9JkvYT4YBSQYjuCnOw7A9E++ACfoDN5qxVwldose88M=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=lNQYkRxVNunjh5uGMR+rGhFL0EvIhHO+UYfXvP6WIZdbvzfTKgN1HKTkl9JkcpMQL
-	 noVGCcb+0FQBuZxGiCDdb2AOrhvJEZMcTqAyIzV5zQwvxNF8l2cQibiXaLdGgtsZF+
-	 3hzNAS/okzzXVqxCWmGDliZ0cu9jy38c3cSLlIJ+xxguvOrHObaZcx0bzQyAhW4ZKI
-	 7x8kIpMAhaSMI9p59Ie/yxnSKUFu4qYIXKgjwt/9X4H1tqYQrH/yQC6MwoxkasxEpN
-	 ThW5EYHwxRqs1tIJpCtrvEwxLc+PalvD3ZG0Bl+y5BxyUdfB5BZMjQSq01goWI3wjN
-	 zLbqvocW4RPbw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0969A52ED6;
-	Sat, 12 Dec 2026 13:42:34 +0000 (UTC)
-From: Joonho Lee via B4 Relay <devnull+mynameisjune111.gmail.com@kernel.org>
-Date: Sat, 12 Dec 2026 22:42:23 +0900
-Subject: [PATCH v35 14/16] ALSA: pcm: add an explicit application pointer
- to indirect playback transfer
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F64E606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 13:44:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F64E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=steDbtJ9
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=JGJ8oNHrXvgYLcEf3EdkXl0s/r4g8AtA9zjN8U3YYJk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797083084; v=1; x=1797687884;
+ b=steDbtJ94We6W8zNGzJbI8O+FX5AvIw2dp6yZNHaOqwP9AQ0+I15LwOXPPp7FGvZSEb55pHJ
+ DB3w5vhEFGUqW2PqxRkhr//HkCxXFQe0Q1oHEHsiRaPoPJ1avkXZO2lvm1gvDwXFD9F4uySJ5RG
+ WGha39Ek3aL6fK7xQRHYCwFc=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id ec8c3f00df7a4cc7;
+	Sat, 12 Dec 2026 13:44:44 +0000
+X-Mizu-Trace-ID: ec8c3f00df7a4cc7
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <3d93b2ba-86bf-44d4-9007-ed4123bca5f1@linux.dev>
+Date: Sat, 12 Dec 2026 14:44:40 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,100 +58,264 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-fix-virtio-snd-recovery-final-v35-14-01f61ec0cdbd@gmail.com>
-References: <20261212-fix-virtio-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com>
-In-Reply-To: <20261212-fix-virtio-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com>
-To: linux-sound@vger.kernel.org, 
- Anton Yakovlev <anton.yakovlev@opensynergy.com>, 
- Matias Ezequiel Vara Larsen <mvaralar@redhat.com>
-Cc: tiwai@suse.com, perex@perex.cz, mst@redhat.com, 
- virtualization@lists.linux.dev, linux-kernel@vger.kernel.org, 
- corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
- linux-doc@vger.kernel.org, Takashi Iwai <tiwai@suse.de>, 
- Joonho Lee <mynameisjune111@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797082948; l=2587;
- i=mynameisjune111@gmail.com; s=default; h=from:subject:message-id;
- bh=j7bSdcHLw5M2Ec7oX/aObdQhEYpgUWVRiNY6DW5yjHU=;
- b=LEFgi2SGB0EFqX0Kl2g7UTPGXraV2KAdnrT/hLRUl1jMXBetDXMiw21/U2pErdkweldQSUbf/
- OydHh9vlRmODks/C/CQBJGfdsxjS1jJNIJ9X6oLRBOAloAwADOFfrAT
-X-Developer-Key: i=mynameisjune111@gmail.com; a=ed25519;
- pk=wqkZdvfcC8g8fDi6f0Y58LlaXIo+ubf6Y/9Lr9yhshc=
-X-Endpoint-Received: by B4 Relay for mynameisjune111@gmail.com/default with
- auth_id=1508
-X-Original-From: Joonho Lee <mynameisjune111@gmail.com>
-Reply-To: mynameisjune111@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] HID: asus: Support I2C APMD0001 airplane mode LED
+To: Abdullah Aamir <abu378072@gmail.com>, Jiri Kosina <jikos@kernel.org>,
+ Benjamin Tissoires <bentiss@kernel.org>
+Cc: "Luke D . Jones" <luke@ljones.dev>, linux-input@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261212022019.54608-1-abu378072@gmail.com>
+Content-Language: en-US
+From: Denis Benato <denis.benato@linux.dev>
+In-Reply-To: <20261212022019.54608-1-abu378072@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-From: Joonho Lee <mynameisjune111@gmail.com>
 
-The indirect playback transfer helper samples runtime->control->appl_ptr
-internally. A driver that needs to refill already committed data from a
-pointer callback cannot pass the application-pointer snapshot used for
-ACK validation.
+On 12/12/26 03:20, Abdullah Aamir wrote:
+> Some ASUS laptops such as the ExpertBook P5440FA expose an I2C-HID
+> wireless radio control device (APMD0001:00, 0B05:0220) whose 35-byte
+> report descriptor defines a Generic Desktop / Wireless Radio Controls
+> collection on Report ID 0x04 with:
+> - 1-bit relative Input usage 0x000100C6 (HID_GD_RFKILL_BTN), which
+>   hid-input already maps to KEY_RFKILL.
+> - 1-bit Output usage 0x000100C7 (HID_GD_RFKILL_LED).
+>
+> Currently the airplane mode LED on the F2 key never lights up for two
+> reasons:
+> 1. hid-input ignores non-HID_UP_LED output usages, so hid-generic
+>    exposes no LED class device.
+> 2. Although the descriptor declares HID_GD_RFKILL_LED as a 1-bit
+>    Output report, the firmware ignores HID_OUTPUT_REPORT writes and
+>    instead controls the LED via HID_FEATURE_REPORT (SET_REPORT) on
+>    Report ID 0x04 with inverted polarity: [0x04, 0x00] turns the LED
+>    on and [0x04, 0x01] turns it off (matching ASUS's older ACPI
+>    ATK4001 asus-wireless driver). GET_REPORT returns 0 bytes.
+>
+> Add USB_DEVICE_ID_ASUSTEK_I2C_APMD (0x0220) to hid-asus with a new
+> QUIRK_RFKILL_LED flag:
+> - Register an "asus::airplane" LED class device using
+>   HID_FEATURE_REPORT Report ID 0x04 with default_trigger =
+>   "rfkill-none" and LED_CORE_SUSPENDRESUME.
+> - Warn and continue if LED initialization fails so KEY_RFKILL input
+>   handling remains functional.
+> - Keep the existing KEY_RFKILL input handling and device name intact
+>   (do not rename it to "Asus Keyboard").
+> - Unregister the LED before hid_hw_stop() on remove and probe error.
+>
+> Tested on ASUS ExpertBook P5440FA (BIOS P5440FA.317): bound hid-asus
+> to APMD0001:00 (0B05:0220) and verified /sys/class/leds/asus::airplane
+> manual sysfs toggling, automatic rfkill-none trigger syncing with
+> rfkill block/unblock, intact APMD0001:00 input name and KEY_RFKILL
+> capability, and clean driver unbind (backported to running 7.3 kernel;
+> compile-tested against hid/for-next).
 
-Add snd_pcm_indirect_playback_transfer_appl_ptr() so callers can supply
-that snapshot. Keep snd_pcm_indirect_playback_transfer() as a wrapper
-that samples the runtime pointer as before, preserving existing callers.
+Hi!
 
-The explicit-pointer form lets virtio refill accepted data without
-accepting new application progress while the ALSA buffer-access gate is
-closed.
+Same as the other patch: I can't understand how to apply it:
+please rebase on top of review-for-ilpo and make this part of
+a patchset.
 
-Signed-off-by: Joonho Lee <mynameisjune111@gmail.com>
----
- include/sound/pcm-indirect.h | 24 +++++++++++++++++++-----
- 1 file changed, 19 insertions(+), 5 deletions(-)
+> Signed-off-by: Abdullah Aamir <abu378072@gmail.com>
+> ---
+>  drivers/hid/hid-asus.c | 94 ++++++++++++++++++++++++++++++++++++++++--
+>  drivers/hid/hid-ids.h  |  1 +
+>  2 files changed, 92 insertions(+), 3 deletions(-)
+>
+> diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
+> index e41874df5..8d0bd7ed4 100644
+> --- a/drivers/hid/hid-asus.c
+> +++ b/drivers/hid/hid-asus.c
+> @@ -45,6 +45,8 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
+>  
+>  #define E1239T_TP_TOGGLE_REPORT_ID 0x05
+>  #define T100CHI_MOUSE_REPORT_ID 0x06
+> +#define FEATURE_RFKILL_LED_REPORT_ID 0x04
+> +#define FEATURE_RFKILL_LED_REPORT_SIZE 2
+>  #define FEATURE_REPORT_ID 0x0d
+>  #define INPUT_REPORT_ID 0x5d
+>  #define FEATURE_KBD_REPORT_ID 0x5a
+> @@ -104,6 +106,7 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
+>  #define QUIRK_HID_FN_LOCK		BIT(14)
+>  #define QUIRK_FILTER_CAMERA_COMPANION	BIT(15)
+>  #define QUIRK_ZENBOOK_DUO_KEYBOARD	BIT(16)
+> +#define QUIRK_RFKILL_LED		BIT(17)
+>  
+>  #define I2C_KEYBOARD_QUIRKS			(QUIRK_FIX_NOTEBOOK_REPORT | \
+>  						 QUIRK_NO_INIT_REPORTS | \
+> @@ -154,6 +157,11 @@ struct asus_xgm_led {
+>  	struct hid_device *hdev;
+>  };
+>  
+> +struct asus_rfkill_led {
+> +	struct led_classdev cdev;
+> +	struct hid_device *hdev;
+> +};
+> +
+>  struct asus_touchpad_info {
+>  	int max_x;
+>  	int max_y;
+> @@ -181,6 +189,7 @@ struct asus_drvdata {
+>  	struct asus_hid_listener listener;
+>  	bool fn_lock;
+>  	struct asus_xgm_led *xgm_led;
+> +	struct asus_rfkill_led *rfkill_led;
+>  };
+>  
+>  static int asus_report_battery(struct asus_drvdata *, u8 *, int);
+> @@ -1265,6 +1274,34 @@ static int asus_xgm_led_set(struct led_classdev *led_cdev, enum led_brightness v
+>  	return 0;
+>  }
+>  
+> +static int asus_rfkill_led_set(struct led_classdev *led_cdev,
+> +			       enum led_brightness value)
+> +{
+> +	struct asus_rfkill_led *led =
+> +		container_of(led_cdev, struct asus_rfkill_led, cdev);
+> +	/* Inverted polarity: 0x00 turns the airplane LED on, 0x01 turns it off */
+> +	const u8 buf[FEATURE_RFKILL_LED_REPORT_SIZE] = {
+> +		FEATURE_RFKILL_LED_REPORT_ID,
+> +		value == LED_OFF ? 0x01 : 0x00,
+> +	};
+> +	int ret;
+> +
+> +	ret = asus_kbd_set_report(led->hdev, buf, sizeof(buf));
+> +	if (ret < 0) {
+> +		if (ret != -ENODEV)
+> +			hid_err(led->hdev, "Unable to set rfkill led state: %d\n",
+> +				ret);
+> +		return ret;
+> +	}
 
-diff --git a/include/sound/pcm-indirect.h b/include/sound/pcm-indirect.h
-index 98e06ea73..ed73bf8ef 100644
---- a/include/sound/pcm-indirect.h
-+++ b/include/sound/pcm-indirect.h
-@@ -28,15 +28,17 @@ typedef void (*snd_pcm_indirect_copy_t)(struct snd_pcm_substream *substream,
- 					struct snd_pcm_indirect *rec, size_t bytes);
- 
- /*
-- * helper function for playback ack callback
-+ * Playback transfer using a caller-supplied application pointer snapshot.
-+ * Passing rec->appl_ptr refills previously accepted data without accepting
-+ * additional application progress.
-  */
- static inline int
--snd_pcm_indirect_playback_transfer(struct snd_pcm_substream *substream,
--				   struct snd_pcm_indirect *rec,
--				   snd_pcm_indirect_copy_t copy)
-+snd_pcm_indirect_playback_transfer_appl_ptr(struct snd_pcm_substream *substream,
-+					    struct snd_pcm_indirect *rec,
-+					    snd_pcm_indirect_copy_t copy,
-+					    snd_pcm_uframes_t appl_ptr)
- {
- 	struct snd_pcm_runtime *runtime = substream->runtime;
--	snd_pcm_uframes_t appl_ptr = runtime->control->appl_ptr;
- 	snd_pcm_sframes_t diff = appl_ptr - rec->appl_ptr;
- 	int qsize;
- 
-@@ -74,6 +76,18 @@ snd_pcm_indirect_playback_transfer(struct snd_pcm_substream *substream,
- 	return 0;
- }
- 
-+/* Preserve the application pointer sampling of the ordinary ACK helper. */
-+static inline int
-+snd_pcm_indirect_playback_transfer(struct snd_pcm_substream *substream,
-+				   struct snd_pcm_indirect *rec,
-+				   snd_pcm_indirect_copy_t copy)
-+{
-+	snd_pcm_uframes_t appl_ptr = substream->runtime->control->appl_ptr;
-+
-+	return snd_pcm_indirect_playback_transfer_appl_ptr(substream, rec, copy,
-+							  appl_ptr);
-+}
-+
- /*
-  * helper function for playback pointer callback
-  * ptr = current byte pointer
+I would have used else if here and spared a line.
 
--- 
-Git-157)
+> +	if (ret != sizeof(buf)) {
+> +		hid_err(led->hdev,
+> +			"Unexpected partial transfer for rfkill led: %d\n", ret);
+> +		return -EIO;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+>  static int asus_input_configured(struct hid_device *hdev, struct hid_input *hi)
+>  {
+>  	struct input_dev *input = hi->input;
+> @@ -1557,6 +1594,38 @@ asus_xgm_init_err:
+>  	return ret;
+>  }
+>  
+> +static int asus_rfkill_led_init(struct hid_device *hdev,
+> +				struct asus_drvdata *drvdata)
+> +{
+> +	struct asus_rfkill_led *led;
+> +	int ret;
+> +
+> +	led = devm_kzalloc_obj(&hdev->dev, *led);
+> +	if (!led)
+> +		return -ENOMEM;
+> +
+> +	led->hdev = hdev;
+> +	led->cdev.name = "asus::airplane";
+> +	led->cdev.brightness = LED_OFF;
+> +	led->cdev.max_brightness = LED_ON;
+> +	led->cdev.brightness_set_blocking = asus_rfkill_led_set;
+> +	led->cdev.default_trigger = "rfkill-none";
+> +	led->cdev.flags = LED_CORE_SUSPENDRESUME;
+> +
+> +	ret = asus_rfkill_led_set(&led->cdev, led->cdev.brightness);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = devm_led_classdev_register(&hdev->dev, &led->cdev);
+> +	if (ret) {
+> +		hid_err(hdev, "Asus failed to register rfkill led: %d\n", ret);
+> +		return ret;
+> +	}
+> +
+> +	drvdata->rfkill_led = led;
+> +	return 0;
+> +}
+> +
+>  static int __maybe_unused asus_resume(struct hid_device *hdev)
+>  {
+>  	struct asus_drvdata *drvdata = hid_get_drvdata(hdev);
+> @@ -1715,6 +1784,14 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
+>  		}
+>  	}
+>  
+> +	if ((drvdata->quirks & QUIRK_RFKILL_LED) &&
+> +	    asus_has_report_id(hdev, FEATURE_RFKILL_LED_REPORT_ID)) {
+> +		ret = asus_rfkill_led_init(hdev, drvdata);
+> +		if (ret)
+> +			hid_warn(hdev, "Failed to initialize rfkill led: %d\n",
+> +				 ret);
 
+I would have put ret in the same line: I don't see issues doing that.
 
+> +	}
+> +
+>  	/* Laptops keyboard backlight is always at 0x5a */
+>  	if (is_vendor && (drvdata->quirks & QUIRK_USE_KBD_BACKLIGHT) &&
+>  	    (asus_has_report_id(hdev, FEATURE_KBD_REPORT_ID)) &&
+> @@ -1722,10 +1799,13 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
+>  		hid_warn(hdev, "Failed to initialize backlight.\n");
+>  
+>  	/*
+> -	 * For ROG and Zenbook Duo keyboards, skip rename for consistency and
+> -	 * ->input check as some devices do not have inputs.
+> +	 * For ROG, Zenbook Duo keyboards, and standalone RFKILL devices, skip
+> +	 * rename for consistency and ->input check as some devices do not have
+> +	 * inputs.
+>  	 */
+> -	if (drvdata->quirks & (QUIRK_ROG_NKEY_KEYBOARD | QUIRK_ZENBOOK_DUO_KEYBOARD))
+> +	if (drvdata->quirks & (QUIRK_ROG_NKEY_KEYBOARD |
+> +			       QUIRK_ZENBOOK_DUO_KEYBOARD |
+
+Why splitting a line that was perfectly fine?
+
+> +			       QUIRK_RFKILL_LED))
+>  		return 0;
+>  
+>  	/*
+> @@ -1755,6 +1835,9 @@ err_stop_hw:
+>  	if (drvdata->xgm_led)
+>  		devm_led_classdev_unregister(&hdev->dev, &drvdata->xgm_led->cdev);
+>  
+> +	if (drvdata->rfkill_led)
+> +		devm_led_classdev_unregister(&hdev->dev, &drvdata->rfkill_led->cdev);
+> +
+>  	asus_worker_stop(drvdata->worker);
+>  	hid_hw_stop(hdev);
+>  	return ret;
+> @@ -1770,6 +1853,9 @@ static void asus_remove(struct hid_device *hdev)
+>  	if (drvdata->xgm_led)
+>  		devm_led_classdev_unregister(&hdev->dev, &drvdata->xgm_led->cdev);
+>  
+> +	if (drvdata->rfkill_led)
+> +		devm_led_classdev_unregister(&hdev->dev, &drvdata->rfkill_led->cdev);
+> +
+>  	asus_worker_stop(drvdata->worker);
+>  	hid_hw_stop(hdev);
+>  }
+> @@ -1909,6 +1995,8 @@ static const struct hid_device_id asus_devices[] = {
+>  	  I2C_KEYBOARD_QUIRKS | QUIRK_FILTER_CAMERA_COMPANION },
+>  	{ HID_I2C_DEVICE(USB_VENDOR_ID_ASUSTEK,
+>  		USB_DEVICE_ID_ASUSTEK_I2C_TOUCHPAD), I2C_TOUCHPAD_QUIRKS },
+> +	{ HID_I2C_DEVICE(USB_VENDOR_ID_ASUSTEK,
+> +		USB_DEVICE_ID_ASUSTEK_I2C_APMD), QUIRK_RFKILL_LED },
+>  	{ HID_USB_DEVICE(USB_VENDOR_ID_ASUSTEK,
+>  		USB_DEVICE_ID_ASUSTEK_ROG_KEYBOARD1), QUIRK_USE_KBD_BACKLIGHT },
+>  	{ HID_USB_DEVICE(USB_VENDOR_ID_ASUSTEK,
+> diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+> index f84166707..07180044f 100644
+> --- a/drivers/hid/hid-ids.h
+> +++ b/drivers/hid/hid-ids.h
+> @@ -227,6 +227,7 @@
+>  #define USB_DEVICE_ID_ASUSTEK_I2C_KEYBOARD	0x8585
+>  #define USB_DEVICE_ID_ASUSTEK_I2C_ZENBOOK_KEYBOARD	0x4b42
+>  #define USB_DEVICE_ID_ASUSTEK_I2C_TOUCHPAD	0x0101
+> +#define USB_DEVICE_ID_ASUSTEK_I2C_APMD		0x0220
+>  #define USB_DEVICE_ID_ASUSTEK_ROG_KEYBOARD1 0x1854
+>  #define USB_DEVICE_ID_ASUSTEK_ROG_KEYBOARD2 0x1837
+>  #define USB_DEVICE_ID_ASUSTEK_ROG_KEYBOARD3 0x1822
