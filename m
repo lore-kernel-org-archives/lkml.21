@@ -1,74 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797062610;
-	b=cmmEDCP3isAjEQtoN0kZKcI81eZBZnfVylhFPK46q508Yupw3AxsnnUozjtmLZKA8+72
-	 0MQNicqEdckI7FUjUzW8oFwSjXHBQe+d5UHyjBviyBBoNRJHJgOYMA+BLUeH9qPe5CySn
-	 kZ0lNq8YY9EE3pXlOt2tHsU+RGCYsk8JVzZhgD1MnzwjRDpok6lXZ8fod3jpr6T+7pEpQ
-	 UufgAYvcuA8PitlULYCPoE3DZGtksf2TxSgUckcbyT8dIiE62sYeNpYDGZu8lSNleDAyp
-	 RuI+8lwBxVKoG2l0OMLmEBa7OjbR/wQwqYDta02Ex5gaaeuredq4JGCJftYLQHHrBiw==
+	t=1797062613;
+	b=5QMJTelJQgWJup2xY+5N4nzTFkdJE05QNm3stVb4QBrUCgfdA6H5VTHidouAl8Fx8t8r
+	 zo2uu2PANX5iUuluae8Pgw9nWUbEA4OC7gOln6y3S+IPUINGD9yZaGl8faZ0bnVzor3RO
+	 dvVoXlqyibOfPXohwj1iBveeHcGe5ZVn4S8+nzGCQDM699yqfdS3WYarrMKrbC49BtNvD
+	 vAMdvh/npRyr1T5ZGcVy7AkSFgXchhtLmhtrnrp6aFmAkdGuOX8NYIDqzdf5l9Vigo4/C
+	 8swDwtiRiUZoipGYg9NA9hWUwFeQhbGcaG3Nzj/O+bYxVvgvQukeZF9tkxJkJFCRxEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797062610;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:Content-Transfer-Encoding;
-	bh=RPYyXdVqnuBEXJ8wzCvrUPm0wOFI4y+e4Z9AB7mDuLA=;
-	b=Uf+bUew6INheaSH8cn7Jpv0CGqWzrDktA8zPKFW6w5lcxLufg8jF2+JMFdiW3dFdCsC2
-	 j0F/ata51lOvGohAxTe7juuziJ7fSRVW2intV7ehgfcU8o9w1/4oJVW+ycLERq7c+n7Az
-	 sSP9cx+JW4BGydD3YHZQhaipxRcPZkGK4hLyiq3AREEpNgxlBSYuyV3amG+kg64+dc5RL
-	 J3K1N7hqU5VIYjmXry0Estwa1QP20hxDJXNVqM8khtQBrQ79rhJnEMunzIIVAaH0LZpCu
-	 JSp1fhQ1fjDt76GXfK+SI1MVqssEaoIkKXZwZkA0GDnbzuTs7gIEXp3JCklgC3WmVIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797062613;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=l1YanExJ2mr7QwFXLre7QrAv921bgtK03fk39fRJQak=;
+	b=gYtLTjsBoK989CxzSteEjoVFJ50EZkAZF0XdZcOUrwcyiFab6u+HblMiFZk24CKrbY2S
+	 rgY2Ve/+b4WfJQ5ynvU/zB/Tf24Znx8w3ITLb/3XdreMDACySsI/VvJ+IoLsUdEFI86ml
+	 7jdwD5kVIUSc/UH99t2ZRV+MAw4qt7JFYAGEOcEqIFOoNL/bdNrfiperP/moTHWY7FEQW
+	 l4b+rCB5zSie2+K7LrOU7PKw3CRyblMFIcaP8l+nkwNmlkQPmMrDdwdW7t8Sw2UNSrnC+
+	 3GHsHCFjy/zChMs6vS9vB7h5AOAZU8eYV6JsD4x2AA6PROPZV3fAK3t7xEzZLeeA/ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vivaldi.net;
-	spf=pass smtp.mailfrom=vivaldi.net;
-	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=BpwHUhk6;
-	arc=none smtp.remote-ip=31.209.137.12
-Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJHy4lQl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46AF0606A31A;
-	Sat, 12 Dec 2026 08:03:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46AF0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1860A606A327
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 08:03:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=BpwHUhk6
-Received: from localhost (localhost [127.0.0.1])
-	by smtp.vivaldi.net (Postfix) with ESMTP id 06EC1FC312;
-	Sat, 12 Dec 2026 08:03:28 +0000 (UTC)
-X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
-Received: from smtp.vivaldi.net ([127.0.0.1])
- by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
- id J4JDWZc3PXnf; Sat, 12 Dec 2026 08:03:25 +0000 (UTC)
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net E1508FC2C4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
-	s=default; t=1797062605;
-	bh=RPYyXdVqnuBEXJ8wzCvrUPm0wOFI4y+e4Z9AB7mDuLA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=BpwHUhk6JcRkSg66cOjGfpnWf/a5H8Lnlg+myg/En7eI0gUZw6weplfvGEZlVbVXF
-	 kI1O3UeuVU11fjRnK/wYKFY1g9KZbaUlM7hljte1LJa6pOsMoMX31plyUf1MyNN/Fh
-	 Hp6rF+9lcSzTSI92qn3eLbjrJkEvp5efoKJwnNTy4Pl0/if91Iq7vNjlbVmu0RT1X6
-	 W/5tgyro7FQTdA7euJtm2kHYA4KeyQjZZ836LJlLcFu6uGpYWzlwe0eDxk6DitcwhY
-	 J7S38xTL41ewKm0ChvSM70JbA2tFAQhPeQWmPlHdSW26vR3T1f/iBD1x4pZ63nhRIh
-	 6D3sWP+9ITDOw==
-From: Denis Yakovlev <mfthesun@vivaldi.net>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	=?UTF-8?q?Eren=20=C3=96zen?= <erenozen@protonmail.com>,
-	Fuwei Xie <12313607@mail.sustech.edu.cn>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Denis Yakovlev <mfthesun@vivaldi.net>
-Subject: [PATCH v4 1/4] platform/x86: huawei-wmi: add touchpad toggle keys
-Date: Sat, 12 Dec 2026 11:00:18 +0300
-Message-ID: <20261212080021.182584-2-mfthesun@vivaldi.net>
-In-Reply-To: <20261212080021.182584-1-mfthesun@vivaldi.net>
-References: <20261211223404.113450-1-mfthesun@vivaldi.net>
- <20261212080021.182584-1-mfthesun@vivaldi.net>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJHy4lQl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C73681F01562;
+	Sat, 12 Dec 2026 08:03:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797062612;
+	bh=l1YanExJ2mr7QwFXLre7QrAv921bgtK03fk39fRJQak=;
+	h=Date:Cc:Subject:To:References:From:In-Reply-To;
+	b=SJHy4lQlQv8QVbqAHrm0ZD3mY8X4cBZYXcBYzeFEEJqRaFfymzYyL7a3uMlT4vTGb
+	 I0CPBoL8mc/Rk12pgfs0KT8h6ARVKBS3BMnSER8zAFEY15J5HBhZjb8aYl+FdkDpRk
+	 J9ikLe6uwS3vDsi8lPayVigT1dA1FX0lrsnQMliHgAodmxilDPophoyVl7Ryu85ccV
+	 HFob72SW5idp1V57zqaoRk8ZAiG37+vnl9aayiFOwYoKoU4ONlBWLkox4PX2Psjhjv
+	 SE2To5aSjILeOABlO0qXt8CWZqcef2XLnAkBQSqXvCLu2jcsRE9yzfIZUbtNnHY021
+	 xZsZtfTIuVQ/Q==
+Message-ID: <b03b9169-5768-4d06-bd0b-d20e61493fe6@kernel.org>
+Date: Sat, 12 Dec 2026 16:03:30 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,43 +50,66 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: chao@kernel.org, Jaegeuk Kim <jaegeuk@kernel.org>,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] f2fs: return an error when the entry to unlink is
+ not found
+To: Yifei Chu <yifeichu24@gmail.com>, linux-f2fs-devel@lists.sourceforge.net
+References: <20261211124813.719943-1-yifeichu24@gmail.com>
+ <20261211124813.719943-2-yifeichu24@gmail.com>
+Content-Language: en-US
+From: Chao Yu <chao@kernel.org>
+In-Reply-To: <20261211124813.719943-2-yifeichu24@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On the HONOR MagicBook Pro 16 (2024, DRA-XX) the touchpad key (F3)
-is handled by the embedded controller: it enables or disables the
-touchpad itself and then reports the new state through the HWMI
-event GUID as 0x2a3 (touchpad off) or 0x283 (touchpad on).
+On 12/11/26 20:48, Yifei Chu wrote:
+> f2fs_find_entry() can return NULL with a folio that is not an error
+> pointer, and in that case @err is still the result of the previous
+> f2fs_dquot_initialize() calls, so f2fs_unlink() returns 0 without having
+> removed anything.
+> 
+> That 0 is indistinguishable from a successful removal for the caller.
+> Through ->unlink() it is hard to reach, because the VFS looks the entry up
+> first, but f2fs_symlink() calls the function directly and the rollback
+> added by the next patch has to tell "the removal was performed" from
+> "there was nothing to remove": return -ENOENT when the entry is not found.
+> 
+> This says nothing about whether an entry may be left behind; that is what
+> the rollback path in f2fs_symlink() deals with.
+> 
+> Signed-off-by: Yifei Chu <yifeichu24@gmail.com>
+> ---
+>   fs/f2fs/namei.c | 8 ++++++--
+>   1 file changed, 6 insertions(+), 2 deletions(-)
+> 
+> diff --git a/fs/f2fs/namei.c b/fs/f2fs/namei.c
+> index cac03b8..4f93e1e 100644
+> --- a/fs/f2fs/namei.c
+> +++ b/fs/f2fs/namei.c
+> @@ -582,8 +582,12 @@ static int f2fs_unlink(struct inode *dir, struct dentry *dentry)
+>   
+>   	de = f2fs_find_entry(dir, &dentry->d_name, &folio);
+>   	if (!de) {
+> -		if (IS_ERR(folio))
+> -			err = PTR_ERR(folio);
+> +		/*
+> +		 * f2fs_symlink() uses this function to roll back a name it has
+> +		 * just created, so a missing entry means the removal did not
+> +		 * happen and must not be reported as success.
+> +		 */
+> +		err = IS_ERR(folio) ? PTR_ERR(folio) : -ENOENT;
+>   		goto out;
 
-Map them to KEY_TOUCHPAD_ON and KEY_TOUCHPAD_OFF so userspace can
-reflect the touchpad state (e.g. desktop OSD).
+It needs to rebase the patch to dev branch?
 
-Tested on HONOR MagicBook Pro 16 DRA-XX.
+Can you explain more about why in error path of f2fs_symlink(), we will fail to
+find symlink entry in __do_unlink()?
 
-Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
----
- drivers/platform/x86/huawei-wmi.c | 3 +++
- 1 file changed, 3 insertions(+)
+Thanks,
 
-diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
-index 96ee9a97c..6671bdca1 100644
---- a/drivers/platform/x86/huawei-wmi.c
-+++ b/drivers/platform/x86/huawei-wmi.c
-@@ -75,6 +75,7 @@ static struct huawei_wmi *huawei_wmi;
- static const struct key_entry huawei_wmi_keymap[] = {
- 	{ KE_KEY,    0x281, { KEY_BRIGHTNESSDOWN } },
- 	{ KE_KEY,    0x282, { KEY_BRIGHTNESSUP } },
-+	{ KE_KEY,    0x283, { KEY_TOUCHPAD_ON } },
- 	{ KE_KEY,    0x284, { KEY_MUTE } },
- 	{ KE_KEY,    0x285, { KEY_VOLUMEDOWN } },
- 	{ KE_KEY,    0x286, { KEY_VOLUMEUP } },
-@@ -91,6 +92,8 @@ static const struct key_entry huawei_wmi_keymap[] = {
- 	{ KE_IGNORE, 0x293, { KEY_KBDILLUMTOGGLE } },
- 	{ KE_IGNORE, 0x294, { KEY_KBDILLUMUP } },
- 	{ KE_IGNORE, 0x295, { KEY_KBDILLUMUP } },
-+	/* Touchpad disabled by the EC, see 0x283 */
-+	{ KE_KEY,    0x2a3, { KEY_TOUCHPAD_OFF } },
- 	// Ignore Ambient Light Sensoring
- 	{ KE_KEY,    0x2c1, { KEY_RESERVED } },
- 	{ KE_END,	 0 }
--- 
-2.53.0
+>   	}
+>   
 
