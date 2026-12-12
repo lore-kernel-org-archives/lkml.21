@@ -1,72 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797064152;
-	b=l3ja0xNAgh6xw/zU2DeKSN+RxDjg0HfmcAylD9176ak58fmx6H3hrJ9gXnAaFgImDZYp
-	 Sfhzvv1mtTPo3xIXByXvhckkzbaaLx+53hRNgEW40QMVDxvl4GRGtjG+DdMr2ygypm7UC
-	 rO3FqXhqIEHfDHs4zO+zRbRvImt4EOdcX0qkWlV4H3AvwP1NqKizIzbUXgV0rW6vy6k8k
-	 5wSTMAvM7DOpnSjRbKudW0kjDOZeVeL3S3xrt34hTJlZlA8pHNcJovSJluhsSTW7MMihs
-	 EUkW+zGcrwC7Qb+Hp3ASWJXMnWWYt5tvAWFljFBAqtoYbgj7fABVvJuKDPaFdTHlSRQ==
+	t=1797064162;
+	b=ag+7SkhbFk7N2hgLSkQxv/OdevStWegXUT5X+vqhWQjTAXRtGbEmfMJ+dNX819aE3DOU
+	 0H0Z2fHTpd0jTAFcwQ6QTgd+36xxtfkWW4AqBHptyXIG5X9ITJGyyrkywlvcfzgNshvmX
+	 r+7h39x9ns0ZGF+RF9zYhDSyMOzuKnhUludCdx8EnEM/7DBwwTkp2Khk+5eNWfapSFati
+	 OQGVAEjRCBnbqJtxG1Et9Qod9V5HQ/VVn/NAqQ0qkRkdyo/CUOK4O7cVxg3+SnFLB+fCd
+	 x/UlD2a4UgLHSagOgM3ZkVagTG7gvb1RGBSlaVfy0u6qEpRy5DaJCTqLwEeh0CSIE/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797064152;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=fmRl1dyyeFAw8yrVKnizqi8nyTywpsrVPP5KVVnZwJo=;
-	b=Qr5qE7uaGAxVXnTNWvg5ZhR/fvqz4TEo6t+NXUes+4BI6HpBR+JMID2RMRAj1R0T8WS5
-	 fMJhjq4TyfYT2VjYYPqiCXNx/VW+iv6KcnZFSm9sVxWVb0HxGhgHBGinmH0N2E/skGg3j
-	 4F3sZSKUuhr/FU3t3OgRPZA3RMLgAkTomJOk67J8ed3vrFsanC1KkuWCciLcBfOVqQbtH
-	 ImtHmfiaDNjXhTocSX2CJh7Up8rDdM9MN39uW2Mp98n6Mbb/AjirfVcQJOhtYQTj2adaY
-	 VwXxcXWytIK0wH3ZbFuCwwYTCCxS2twfmEWYuLpGeXj7rTeUA0fxFy3VngCG3XbjOgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797064162;
+	h=DMARC-Filter:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
+	 X-CM-SenderInfo;
+	bh=9uKb7CgHDzC06Cr3xu78aojfDJs9xbM6W6Ah6WPQVqQ=;
+	b=I5PIaacxa422LZ2Olxatq1znu8b9gNZpDaQkKku3ZEU10iWjMGnji7l0eCbIlRkyPLEy
+	 rPgbF/qJsSpyTHYv7CC02j3E4lz5rvgpuC4T/UBn6RjDN5ShOlXqdox+C42gzVxhJ/Nrx
+	 kWowAPGhx/HdJsm+Qm3PkrTmqjkUNBwcYimLYNbnPSPDZjJEgpyY3hEdT/i4up4OUF5Ea
+	 IpQYhEEEWlD/m78kLAioqxMh0gy62kMuTRwrOsdEu9G5ZY/0Kkpx5BAfW+UWeL4JtR/lV
+	 /3FRj9B7I/rAUJ7YkamqjkD9lqQT+fAjRkV9/UDlqRndi2o+0LxA5RvaAMQPuCO5pxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Q9bYTJvZ;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=iscas.ac.cn;
+	spf=pass smtp.mailfrom=iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.25
+Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D5CC606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 08:29:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D5CC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Q9bYTJvZ
-Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
-	by cmsmtp with ESMTPS
-	id c1umxl8mJyb4YcITfxTiA1; Sat, 12 Dec 2026 08:29:12 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id cITfx9eOT4QrncITfxnuIW; Sat, 12 Dec 2026 08:29:11 +0000
-X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b1d05d7
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=pGLkceISAAAA:8 a=7K_T5p_TrcnaJoUhF3oA:9 a=QEXdDO2ut3YA:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=fmRl1dyyeFAw8yrVKnizqi8nyTywpsrVPP5KVVnZwJo=; b=Q9bYTJvZP9td
-	QoxV/RBbHQGrNqzZkwTJUVkRkF9gFMBeRFcxz6a/6Z/6A7IgIYc6qppJJqcOdkmonhs3U2s8OSXqJ
-	BLSsqHI5doQ6ddWsPx2+qlDy9hj9o8N93VhoNMAfgm9EoBmOFZHhGRaw9EONVkCPt3MCUSe/gkmvW
-	an9Kx3MGCrVQDsnxG/gImT92Y/c/6qbEVmztHediOPGBxjnEZOJ03f798EbUa3XtrxkVszXqUBZyW
-	2g8FBImS0WQrH/bjsWqSpZfkE32wa6HZRv0FfDYuYp0CXDVo+7DqRU3l/E7vbTuSPOxuLLuEj2W5k
-	URJAkFF9GGpIqb9N6vCn1g==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:60604)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xcITf-00000001R7B-0NAW;
-	Sat, 12 Dec 2026 13:59:11 +0530
-Message-ID: <a6335d9c-fcec-4e51-ad32-a023f7234a87@roeck-us.net>
-Date: Sat, 12 Dec 2026 00:29:09 -0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDDFB606A31D;
+	Sat, 12 Dec 2026 08:29:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDDFB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
+Received: from edelgard.fodlan.icenowy.me (unknown [112.94.100.186])
+	by APP-05 (Coremail) with SMTP id zQCowABX8rfOBR1rRsgTAw--.5928S2;
+	Sat, 12 Dec 2026 16:29:03 +0800 (CST)
+Message-ID: <215f370b1d1314f890f89a53407ffec4ce951374.camel@iscas.ac.cn>
+Subject: Re: [PATCH v6 0/2] phy: add support for TH1520 USB PHY
+From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+ <neil.armstrong@linaro.org>,  Manivannan Sadhasivam	 <mani@kernel.org>, Rob
+ Herring <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor
+ Dooley <conor+dt@kernel.org>, Wei Fu <wefu@redhat.com>,  Drew Fustini
+ <dfustini@tenstorrent.com>, Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Han Gao <rabenda.cn@gmail.com>, Conor Dooley	
+ <conor.dooley@microchip.com>, Drew Fustini <fustini@kernel.org>, Manivannan
+ Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Date: Sat, 12 Dec 2026 16:29:02 +0800
+In-Reply-To: <20261203-b4-th1520-usb-phy-v6-0-2f78f81d6d78@iscas.ac.cn>
+References: <20261203-b4-th1520-usb-phy-v6-0-2f78f81d6d78@iscas.ac.cn>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,219 +61,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] watchdog: pretimeout: Use raw spinlock
-To: sashiko-reviews@lists.linux.dev,
- ShanShanZhang <shanshanzhang711@gmail.com>, linux-watchdog@vger.kernel.org
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261212072755.52338-1-shanshanzhang711@gmail.com>
- <sashiko-outbox-265167@kernel.org>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-265167@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xcITf-00000001R7B-0NAW
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:60604
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 1
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfKruijDVPVDyYsEeuiE271tlL15tcQBvkh19HBtGiOYjUcFT0brmojmEPjRjAxx4y47ERGVNgZGLtn/jjKniv49bnxM7phdsDsrNTDKjEuK5h38dxWAk
- 6hPOHBx7KOJ3Jw64dH7+7bKkjTFErwz/P4kDMYgqkUiGfjxc/t8ntQB4WBwxEhHVTrqTOMkTY0pptzuB5kXH7ftX5aIvLhc0uC+mf6VCk4foMSN0ht5YuNR/
+X-CM-TRANSID:zQCowABX8rfOBR1rRsgTAw--.5928S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxZF1DCw1fJFW8Jw43WFy3Jwb_yoW5GFWfpa
+	98Gr4Fkr4DtFnI9a1fGr18Ca4Fy3Zaqry5GFyfK345Za15uF18X3sxKr98Zr4DWrW8Zay7
+	K3W5uF1S9Fn7ArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvGb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVAC
+	Y4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJV
+	W8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkI
+	wI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr
+	0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY
+	17CE14v26r4a6rW5MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcV
+	C0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY
+	6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa
+	73UjIFyTuYvjxUqiFxDUUUU
+X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
 
-On 12/11/26 23:40, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [High] watchdog: pretimeout: kfree() called under raw_spin_lock_irq()
-> - [High] watchdog: holding raw pretimeout_lock across governor
->    pretimeout() callback
-> - [Low] watchdog: pretimeout: inaccurate PREEMPT_RT claims in commit
->    message
-> --
-> 
-> commit 21aaba7892ec77bd48226115b5721b0cc286bbdf
-> Author: ShanShanZhang <shanshanzhang711@gmail.com>
-> 
-> watchdog: pretimeout: Use raw spinlock
-> 
-> This commit converts pretimeout_lock in drivers/watchdog/watchdog_pretimeout.c
-> from a regular spinlock_t to a raw_spinlock_t and updates all of its lock
-> and unlock call sites accordingly.
-> 
->> watchdog_notify_pretimeout() is exported to watchdog drivers and is not
->> limited to process context.  It is called from hrtimer callbacks, the
->> generic hrtimer-based pretimeout support, softdog, and many hardware
->> watchdog interrupt handlers, including those used by aspeed, dw, imx,
->> keembay, marvell, mediatek, npcm, orion, pm8916, qcom, realtek,
->> renesas, sprd and stm32 devices.
->>
->> On PREEMPT_RT, pretimeout_lock is a sleeping spinlock_t.  Taking it in
->> a hardirq or hrtimer context can trigger sleeping-while-atomic reports,
->> stall the interrupt, or block delivery of a pretimeout event.  That is
->> particularly severe for watchdog handling because the event may be the
->> last diagnostic before a reset and the selected governor may need to
->> log, dump state, or panic.
->>
->> Protect the governor pointer and pretimeout list with a raw spinlock.
->> The governors only log, dump backtraces or panic, and the protected
->> operations are short list and pointer updates.  The raw lock therefore
->> matches the required atomic context without changing non-RT behavior.
-> 
-> [Severity: Low]
-> Are the PREEMPT_RT context claims in the commit message accurate for the
-> cited callers?
-> 
-> None of the listed in-tree callers run in hardirq or hard-hrtimer context
-> on CONFIG_PREEMPT_RT: watchdog_hrtimer_pretimeout and softdog use
-> HRTIMER_MODE_REL (softirq on PREEMPT_RT), renesas_wwdt uses a threaded
-> IRQ, imx_sc_wdt runs from a workqueue, and the remaining
-> devm_request_irq() drivers omit IRQF_NO_THREAD and IRQF_PERCPU so they are
-> force-threaded.
-> 
-> The last paragraph also states that only short list and pointer updates
-> are protected, whereas pretimeout_lock is still held across kfree() in
-> watchdog_unregister_pretimeout() and wdd->gov->pretimeout(wdd) in
-> watchdog_notify_pretimeout().
-> 
->> diff --git a/drivers/watchdog/watchdog_pretimeout.c b/drivers/watchdog/watchdog_pretimeout.c
->> index 02e09b9e396da..9a61dd64bbd33 100644
->> --- a/drivers/watchdog/watchdog_pretimeout.c
->> +++ b/drivers/watchdog/watchdog_pretimeout.c
-> 
-> [ ... ]
-> 
->> @@ -103,14 +103,14 @@ void watchdog_notify_pretimeout(struct watchdog_device *wdd)
->>   {
->>   	unsigned long flags;
->>   
->> -	spin_lock_irqsave(&pretimeout_lock, flags);
->> +	raw_spin_lock_irqsave(&pretimeout_lock, flags);
->>   	if (!wdd->gov) {
->> -		spin_unlock_irqrestore(&pretimeout_lock, flags);
->> +		raw_spin_unlock_irqrestore(&pretimeout_lock, flags);
->>   		return;
->>   	}
->>   
->>   	wdd->gov->pretimeout(wdd);
->> -	spin_unlock_irqrestore(&pretimeout_lock, flags);
->> +	raw_spin_unlock_irqrestore(&pretimeout_lock, flags);
->>   }
->>   EXPORT_SYMBOL_GPL(watchdog_notify_pretimeout);
-> 
-> [Severity: High]
-> Can holding raw pretimeout_lock across wdd->gov->pretimeout(wdd) violate
-> raw lock nesting and stall hard IRQs?
-> 
-> When the dump governor is active, pretimeout_dump() calls
-> trigger_all_cpu_backtrace().  On sparc64, arch_trigger_cpumask_backtrace()
-> acquires the non-raw spinlock_t global_cpu_snapshot_lock, which nests a
-> sleeping lock inside raw pretimeout_lock and triggers a lockdep invalid
-> wait context splat under CONFIG_PROVE_RAW_LOCK_NESTING.
-> 
-> On CONFIG_PREEMPT_RT, nmi_trigger_cpumask_backtrace() can also busy-wait
-> with mdelay(1) for up to 10 seconds (NMI_BT_TIMEOUT_SEC) while hard IRQs
-> and preemption are disabled.
-> 
-> On architectures whose backtrace IPI is maskable (such as arm64 without
-> SDEI or pseudo-NMI), another CPU spinning in
-> watchdog_pretimeout_governor_get() with hard IRQs disabled cannot service
-> that IPI until the 10-second timeout expires.
-> 
-> Protecting wdd->gov with RCU and waiting with synchronize_rcu() in
-> watchdog_unregister_governor() would avoid holding the raw spinlock across
-> the governor callback.
-> 
+=E5=9C=A8 2026-12-03=E5=9B=9B=E7=9A=84 00:38 +0800=EF=BC=8CIcenowy Zheng=E5=
+=86=99=E9=81=93=EF=BC=9A
+> This patchset is split from the "Add TH1520 USB support" patchset,
+> with only the PHY binding/driver part.
 
-Does that mean that this is solving a non-problem ? Has an actual problem
-been observed anywhere ?
+Gently ping. The binding patch has already received an ACK from a binding
+maintainer and the driver patch received a R-b tag from a PHY reviewer.
 
-Guenter
+Thanks,
+Icenowy
 
-> [ ... ]
-> 
->> @@ -205,7 +205,7 @@ void watchdog_unregister_pretimeout(struct watchdog_device *wdd)
->>   	if (!watchdog_have_pretimeout(wdd))
->>   		return;
->>   
->> -	spin_lock_irq(&pretimeout_lock);
->> +	raw_spin_lock_irq(&pretimeout_lock);
->>   	wdd->gov = NULL;
->>   
->>   	list_for_each_entry_safe(p, t, &pretimeout_list, entry) {
->> @@ -215,5 +215,5 @@ void watchdog_unregister_pretimeout(struct watchdog_device *wdd)
->>   			break;
->>   		}
->>   	}
->> -	spin_unlock_irq(&pretimeout_lock);
->> +	raw_spin_unlock_irq(&pretimeout_lock);
->>   }
-> 
-> [Severity: High]
-> Does watchdog_unregister_pretimeout() still call kfree(p) while holding
-> raw pretimeout_lock?
-> 
-> kfree() enters slab_free() -> free_to_pcs() / __slab_free(), which acquire
-> regular spinlock_t locks (such as cpu_sheaves->lock and n->list_lock) that
-> can sleep on CONFIG_PREEMPT_RT and trigger lockdep invalid wait context
-> reports under CONFIG_PROVE_RAW_LOCK_NESTING.
-> 
-> Saving the unlinked entry in a local pointer and calling kfree() after
-> raw_spin_unlock_irq(&pretimeout_lock) avoids freeing under the raw lock.
-> 
+>=20
+> ---
+> Changes in v6:
+> - Removed `binding for` in the binding commit's subject per Sashiko
+>   suggestion.
+> - Removed Kconfig dependency on RESET_CONTROLLER as suggested by
+>   Philipp.
+> - Link to v5: https://patch.msgid.link/20261130-b4-th1520-usb-phy-v5-0-23=
+0a05b7e5bf@iscas.ac.cn
+>=20
+> Changes in v5:
+> - Removed the platform device pointer in the PHY data struct as it's
+>   never used.
+> - Added Drew's and Manivannan's R-b to the driver.
+> - Link to v4: https://patch.msgid.link/20261103081444.1983071-1-zhengxing=
+da@iscas.ac.cn
+>=20
+> Changes in v4:
+> - Added Conor's R-b to the binding.
+> - Make exit callback always success to prevent PHY state machine desync
+>   with clk/rst state as suggested by Sashiko.
+> - Re-wrap some comments targetting full 80 columns.
+> - Use dev_err_probe for PHY creation error handling, to prevent spamming
+>   the kernel log with -EPROBE_DEFER.
+>=20
+> Changes in v3:
+> - Re-add avdd33-usb3-supply to the required DT properties list.
+> - Add reg to the required DT properties list, as this is a MMIO
+>   peripheral.
+> - Use fsleep() to replace udelay(), and add proper inclusion of
+>   linux/delay.h for this function. (fsleep() suggested by Drew and
+>   inclusion suggested by Sashiko)
+> - Adapt Drew's suggestion on the wording of the commit message's 2nd
+>   paragraph.
+>=20
+> Changes in v2:
+> - Lifted avdd33-usb3-supply from required DT properties list.
+> - Removed unreferenced register names.
+> - Changed the behavior to leaving bus clock on instead of binding it to
+>   the regmap.
+> - Removed early return for reset deassert failure in phy exit callback.
+> - Tweaked the Kconfig item (removed default value and added "select
+>   REGMAP_MMIO).
+>=20
+> ---
+> Icenowy Zheng (2):
+>       dt-bindings: phy: add T-Head TH1520 USB PHY
+>       phy: add a driver for T-Head TH1520 USB PHY
+>=20
+>  .../bindings/phy/thead,th1520-usb-phy.yaml         |  75 +++++++++
+>  drivers/phy/Kconfig                                |   1 +
+>  drivers/phy/Makefile                               |   1 +
+>  drivers/phy/thead/Kconfig                          |  11 ++
+>  drivers/phy/thead/Makefile                         |   2 +
+>  drivers/phy/thead/phy-th1520-usb.c                 | 176 +++++++++++++++=
+++++++
+>  6 files changed, 266 insertions(+)
+> ---
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> change-id: 20261126-b4-th1520-usb-phy-3ce536951c5a
+>=20
+> Best regards,
+> -- =20
+> Icenowy Zheng <zhengxingda@iscas.ac.cn>
 
