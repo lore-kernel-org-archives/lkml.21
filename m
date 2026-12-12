@@ -1,51 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797047437;
-	b=AnlNjjXULlrN7uzimfkvJYwDJ8Krlk2q8vh5zTv7MhMOdlIDFdXb2VjCOc5DJzllQ9eM
-	 3sQfIXNBZIkUHvH/+VOh1i9fWITOeC5wGRKbOD1THecSjxq6AMUV3SUzdWpPrXg/DA4va
-	 iYj9qFPnQL2znAgrCDCKh+WIAfyMeQip7k2P2jWoKM88KO42TaBBl2FWl5iTgS22inqf2
-	 Qjnz9kLI0EFdR7/64dNh76W0RcgazsGLKROrXi5kCIuUIFAvjXB9JhdcFIA/xXEH+SprF
-	 yfr1AkqXcf56FQX8m3sg85zh6vbdH6arqnnsIUnaVIn3IHcQXJheQ75obnPa0gONdOQ==
+	t=1797047547;
+	b=xgI8DaWK00Htl1i4IC9oHJClgthxMkwZJNrsLeo/l4/tv4lzUKaOHBxymw1jZniqfNbf
+	 BFVOiyfyh60ZMiS9EXtrlzgJb+89/hfgRW4Ek38kpozRNnBDNbSDJCNYZ/Z4tVQFvdGW9
+	 UiN9LLqSHcOl/ifwMFpIkM8FeXKgV0Ktf9doS/+AnpS52eLvh6nHLKN8OBrx2suEwlA2b
+	 XxnjgmzWHzlwIV1vZ24uWQDq53/3bRW6t1/3er1SHV9Qzpcmw9lNHNnlb652p0g0Ea1X+
+	 Epa/OBPBm1lSaaSVQPYhY/lwie3gUtd9q5iA4RMZLF68Y+E5vPwzudQyBZMkrz0wetQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797047437;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=FZF6Pl5AZednAWHj8UiQrwFHeWShbMIrWh/BeLxn64w=;
-	b=awgi5fbcEoLx+3a9ZCct9Nk1BdZU9tlyPwSHhNR7JI5p7E0szYHPpyRvtkRfu1YeO9cW
-	 zxb8S+uVwbG0Sgg/2pt5vrC66bOwzyBkvXk9qE3M6IUrVYqBiZRBVqhZhZ9aUXJ9YvUT1
-	 82B1L7SU0xDkzW1/yZL6mxbi1E0hmlal1iKG/7ZAlKXFBexZnOv3ad8FLMRg0NXcbkHdm
-	 P2S31QsE+h1m9VV0mNct8lE9h2HdDwSStUab1evHyR1NoRjW2x7m7ucBaw2Q2Sdp2zVaa
-	 h4SvW4pRrCSNHthakhJjP+OkLBJgyuqZe7Z6cDK8U2Dx4F/QsCT30iJgLWdI9xEjiKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797047547;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=vAMlpvjAzI5y4SzuMoGxMFcYc9lsIEuMXxrxVaxaeeE=;
+	b=ji2DcE49WwZtXh3a7gU128t/7v/wsQOKBorKOiIEGeDSCYT5FRtuDA6rDiqZHHgyVw/J
+	 Ba48JSdf0BW0/IifGNrecFVVm+KEqmh7QOXof4GedA8Z5yA8+Rou+ILVAMp0s2jzwWzvq
+	 K3G8ngRDfTBnfq3w1VfNQz99lKKPf+MgkF4wyqS0sZDdCrKZF/9O4S6JHUJRTs6pFXDMF
+	 +sYcLkcibQb/bzkLrPnl6vWIL/dKrf3PUXSeo+BquiqfP/I+OHBTELumtOCg+AKYN+pwb
+	 uxruQKN0waVDYsiKcmZ6M1nBg4DtjuWAGFtvDelx6JWtsp8andk3fsokC6+Mnrc0uTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YvyBvmNA;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TNp0N2Fw;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE52B606A327;
-	Sat, 12 Dec 2026 03:50:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE52B606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14C42606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:52:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14C42606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YvyBvmNA
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a97c61b;
-	Sat, 12 Dec 2026 11:50:32 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Yemike Abhilash Chandra <y-abhilashchandra@ti.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: ti: vpe: request IRQ after the slice is initialized
-Date: Sat, 12 Dec 2026 11:50:29 +0800
-Message-ID: <20261212035030.2885262-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TNp0N2Fw
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-389abda70cbso1988707eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:52:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797047546; x=1797652346; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vAMlpvjAzI5y4SzuMoGxMFcYc9lsIEuMXxrxVaxaeeE=;
+        b=TNp0N2FwjO/wmX18jb76W5nJmLuOhbfPwvOgmp3u0MJyeWpvSqVdwTEuwVVKyz8AnK
+         YVz2d2Xxg3TXZMTTuxWZpcyQycdlI9e/WLl1VowAmiUn6zIb4MtskEw9totHG3jIaj2k
+         s1UR1wsjzrGTx0UB6NPXHxB0TnZU3SUYl/m+DgRTgphiq1qcTIMSNExCQ1wTGiYGyKAo
+         u/IoSo2xmufvuDo9NBs0FpjC2djyCqBXf5fPwNWlsybKyV3qxbyndvBd5t45b1a1cCZ+
+         Rnw80KauL6BijNCBqHXML2bRK218rQn6/56I3KiH2C5zDIRS8f+8oBG2Clr4SWfLrsH9
+         N49w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797047546; x=1797652346;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vAMlpvjAzI5y4SzuMoGxMFcYc9lsIEuMXxrxVaxaeeE=;
+        b=ROin4HwI2w7xIz6lCvHJaDk14IJ0Uq266j2INcvOloNAC78Gzf6/KSnozh92pxM0og
+         NBpz2buqE0h8cdsfnjt1WOXcC+1Fen2f4/xAonY54ds+tNYXDaUxI8pQIzKvFCpUpA8j
+         0SsiD5FNRW1JHPlArr5JJyPOJ6jz17xUllcC3bhA9e78iAPTjETniCAhTkl0wHBfn0S8
+         qWlfHI0KAWJzZNbWs7gKPICz5H6m4faLcr8PnFI38owFkgmGz2JUM6GfSyoceqXD5TWn
+         Vn4iqv53Unw9cdevlcgN5cDbxRhkUT4I4f5Wrdh79lRV+I2/l6S/RL8B5ctNCBC6t+K/
+         X5uA==
+X-Forwarded-Encrypted: i=1; AL+hErEkafoD4ND++/MpitPv6G1IEsEgFg1+ZOLywCZl1bd5tiE93vKCu1YuzTgw2u9z41xUqDgfIptV0lmaIAY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEi0FABGaxwkiy3dVnIFFO02xmOfXUFpBAMdqxjlBMHilp2oNas
+	cAK/e7VVy1hDTiOP47xXTeUdqsfFeLndtViM+fQ07dXKlqD9b7RdOg6q
+X-Gm-Gg: AZFdTZfgbnQeSUhscU7RuJni9g8pwk1P47i5Zt0MnIZrOgpxxhSAH+wGCl1Uu+z4wNR
+	1WJaDAa8Zopgy6L9djWJ7v3pTab9noWkyZIHZPheqlSgTSMkkXB+3mShftYO1T4iO0IyMlH8LtR
+	JFobbHlcLdBUwGjtFHx0NUWiDHnpjkhQG+iT7UfqdFJ6s/qfTHYm2jepAAbcpNv/Lrh2whmGBvN
+	UCYYSTLlBu3NGvGQhdMXstWTjugucCNtB2bLUO4LMzz6Lm7Ep06sl6+dFTdfmKmXdlG/X/CrAVB
+	mGd8yTROQF5SQAj3uJq5lL5sxzKKFn1sMNzjzg+K0xowZF9dSK87coWLLEvWhunB1VSmWe/ycVI
+	GYvyUlqWgJlwS/yvpDpvZwrxM3oIh52pchhuDzYM0KCLH6lzu488Ezu/fpT/t1cCrCbRZ8D2jmh
+	X0YNyL0xUH3+IfuwCQzNfvwc8g60VptXpZ0pjtR1luuKH8/5ZYQxAcg2XqfuLAtLNTKd92qMDgm
+	gbrTp50S/yn+zDa4hyTUyLpEWapEbXiF7Pyq9MmPwIOYvbppq1Lyzxgf7z5D+Asm3LPH1qw5wOP
+	HpzSigjo+Y11/LUjZYGraah9yf3lnA==
+X-Received: by 2002:a05:7300:fd08:b0:387:cb1:2214 with SMTP id 5a478bee46e88-389f63d5f1bmr919239eec.22.1797047546087;
+        Fri, 11 Dec 2026 19:52:26 -0800 (PST)
+Received: from [127.0.1.1] ([114.203.237.180])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76d763csm2884752eec.16.2026.12.11.19.52.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 19:52:25 -0800 (PST)
+From: Young-Jun Hong <nirvanahyj@gmail.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>, Henrik Grimler <henrik@grimler.se>
+Cc: Sylwester Nawrocki <s.nawrocki@samsung.com>,
+ Chanwoo Choi <cw00.choi@samsung.com>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, linux-samsung-soc@vger.kernel.org,
+ linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/4] clk: samsung: exynos5420: add VPLL rates for 650, 700
+ and 750 MHz
+In-Reply-To: <58e3580d-4488-4d13-80c6-27189e26991c@kernel.org>
+References: <20261106054210.2893230-3-nirvanah@nirvanahyj.com>
+ <gab995302678.0.1795335886363@nirvanahyj.com>
+ <20261201094226.GA817@localhost>
+ <20261205134340.2439865-1-nirvanah@nirvanahyj.com>
+ <58e3580d-4488-4d13-80c6-27189e26991c@kernel.org>
+Date: Sat, 12 Dec 2026 12:52:21 +0900
+Message-ID: <179704754189.4044815.13552620731285194815@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,124 +110,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2685fb43b03a1kunmb9bf8207100ace
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCT0JLVh5PQxgdSB8YHR8aH1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=YvyBvmNAQ7Di8kmykeVpyqfywPm1qwuWzx1f8rcyqYZQLA+hcmpxcRiLgeGNi2Cy6CbMPHoI3FQsBrQl1MFVLw13X/qlbRc1UDZg8oQSXnVye4+LHA9kAYHmFr8xlP8OmBISbIJgPYFNcmrfDgXSTxGIXBHvKsalwWc2/i3uVyg=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=FZF6Pl5AZednAWHj8UiQrwFHeWShbMIrWh/BeLxn64w=;
-	h=date:mime-version:subject:message-id:from;
 
-vip_probe_slice() registers vip_irq() with devm_request_irq() before it
-fills in the slice data that the handler reads:
+On 05/12/2026 15:10, Krzysztof Kozlowski wrote:
+> I have no clue and I also assume there were different bins, I think,
+> which could explain missing some frequencies. This should be compared
+> also with vendor kernel for Odroid XU3 and XU4. And with older designs
+> as well, because this is Exynos5420 as well and vendor kernel clearly
+> limits MPLL at 600 MHz (e.g. arch/arm/mach-exynos/clock-exynos5420.c
+> from Galaxy SM T800 vendor dump)
 
-	ret = devm_request_irq(&pdev->dev, dev->irq, vip_irq, 0, ...)  :3502
-	...
-	dev->shared = shared;                                          :3515
-	vip_top_reset(dev);                                            :3518
-	dev->parser = parser;                                          :3530
+Thanks, I compared them. None of the vendor kernels I checked has a
+VPLL rate above 600 MHz:
 
-The IRQ is requested without IRQF_NO_AUTOEN, so __setup_irq() starts it
-and the handler can run on another CPU as soon as devm_request_irq()
-returns.  vip_irq() only checks dev->shared (:1189), which is set at
-:3515, so between :3515 and :3530 the handler passes that check while
-dev->parser is still NULL.  If the slice status register has the parser
-interrupt bit set, vip_irq() calls handle_parser_irqs() (:1203), which
-does reg_read(parser, VIP_PARSER_FIQ_STATUS) at :1090 and dereferences
-the NULL dev->parser:
+  - ARTIK linux-artik 3.10:          VPLL max 600, GPU max 543
+  - Hardkernel odroidxu3-3.10.y:     VPLL max 600, GPU max 600
+  - Hardkernel odroidxu4-4.14.y,
+    odroid-5.4.y, odroidxu4-6.1.y:   VPLL max 600, GPU max 600
+  - SM-T800 3.4 (clock-exynos5420.c): VPLL max 600, GPU max 533
 
- BUG: KASAN: null-ptr-deref in vip_irq+0x239/0xe80 [ti_vip]
- Read of size 8 at addr 0000000000000000 by task vip_irq_fire/80
+In the SM-T800 file the 600 MHz limit is on the VPLL table (the MPLL
+table has only 532 MHz), and the G3D clock comes from VPLL. The
+G3D ASV voltage tables there also stop at 533/543 MHz.
 
- Call Trace:
-  <TASK>
-  vip_irq+0x239/0xe80 [ti_vip]
-  __handle_irq_event_percpu+0x115/0x430
-  handle_irq_event+0x59/0xc0
-  </TASK>
+So there is no vendor or documentation basis for 650/700/750 MHz on
+VPLL, only measurements from my board. I am withdrawing patch 2/4 and
+will not send a v2. Thanks to you and Henrik for the review.
 
-Nothing in vip_probe_slice() disables the slice interrupt source or
-clears its status word, so the handler sees whatever the reset default or
-the bootloader left enabled and pending.  A parser interrupt that is both
-pending and enabled when devm_request_irq() returns is delivered to the
-handler inside the window above.
-
-Request the IRQ at the end of vip_probe_slice(), after the parser,
-scaler and CSC blocks of the slice have been allocated and published, so
-that the handler cannot run before those are set and the 200-250 us wait
-in vip_top_reset() no longer overlaps a live handler.  dev->ports[] is
-filled later, from vip_probe_complete() through alloc_port(), and is not
-covered by this change.  Earlier allocation failures now happen before
-the IRQ exists, so probe has nothing extra to unwind; a failing
-devm_request_irq() returns the error and the driver core releases the
-devres allocations as before.
-
-Line numbers above are v7.3 line numbers; the same statements sit at the
-same line numbers on master b3b75d4f18c4.
-
-Fixes: fc2873aa4a21 ("media: ti: vpe: Add the VIP driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
-ti-vip.ko built out of tree from the unmodified v7.3 sources.  The device
-is synthetic: a reserved MMIO page (memmap=64K$0x10000000) holding the
-VIP PID and a latched parser status bit, two virtual IRQs from
-irq_alloc_descs(), and a CPU1 kthread raising the slice-0 IRQ through
-generic_handle_irq().  The stub never writes VIP_INT0_ENABLE0, so the
-line stands for a source that is both pending and enabled.  The
-unmodified module produced the report above in 4/4 runs.
-
-Those runs also loaded a 2000 ms kretprobe (max_hits=2) on
-usleep_range_state().  Hit #1 is the return of its call in
-vip_top_vpdma_reset() (vip.c:524), before any slice is probed; hit #2 is
-the return of its call in vip_top_reset() (vip.c:502) inside the window.
-In all four runs the report came after hit #1 resumed and before hit #2
-fired, i.e. from the natural 200-250 us wait with no stall active; no run
-without kprobe_widen.ko was made.
-
-With this patch applied, the same test ran the full IRQ storm with no
-report in 1/1 run, and hit #2 did fire and stall the rest of the window.
-Both builds are warning-free with W=1.  On master b3b75d4f18c4 the patch
-applies cleanly and checkpatch --strict reports nothing for the diff.
-
-A reproducer is available privately on request.
-
- drivers/media/platform/ti/vpe/vip.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/media/platform/ti/vpe/vip.c b/drivers/media/platform/ti/vpe/vip.c
-index 9f71cf0ffa6a..2ebc5f7af522 100644
---- a/drivers/media/platform/ti/vpe/vip.c
-+++ b/drivers/media/platform/ti/vpe/vip.c
-@@ -3499,11 +3499,6 @@ static int vip_probe_slice(struct platform_device *pdev, int slice)
- 	if (dev->irq < 0)
- 		return dev->irq;
- 
--	ret = devm_request_irq(&pdev->dev, dev->irq, vip_irq,
--			       0, VIP_MODULE_NAME, dev);
--	if (ret < 0)
--		return ret;
--
- 	spin_lock_init(&dev->slock);
- 	mutex_init(&dev->mutex);
- 
-@@ -3553,6 +3548,11 @@ static int vip_probe_slice(struct platform_device *pdev, int slice)
- 	csc->pdev = pdev;
- 	dev->csc = csc;
- 
-+	ret = devm_request_irq(&pdev->dev, dev->irq, vip_irq,
-+			       0, VIP_MODULE_NAME, dev);
-+	if (ret < 0)
-+		return ret;
-+
- 	return 0;
- }
- 
--- 
-2.43.0
-
+Best regards,
+YJ
