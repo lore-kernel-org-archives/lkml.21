@@ -1,76 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797102997;
-	b=bEE6cpH4SwQSyJMSQenr51aVgtyyoE+kgUKp/x8DcDOrCmDBYXxIOVy22+xa8j1oRso3
-	 04ORI5gMIOiR1BGakzNGJ3M71Qe/fFWNVy06oLPknoo9I7XPkLwFXsAAOpLCz09GwOlV3
-	 bHadULL6xWmmUUcjaxXWrZnvV/cWN3wZd3AHb7UMNyz8NnvF0GQjp49vxS7bh+Uky91SD
-	 widkOCPr6G8jiSEB+zHCQDjVlXYM4zwT2hjmBQGX04Abx3OM5w29Oi81k8SwssqtwWFAO
-	 nSYGaN7sLOqMYT4Cul0ZiUJNOcwPxAUO/zXV40lOJuXSFLlp7AP2LujzJvOtPkH0IgQ==
+	t=1797103101;
+	b=r6Lsr43Lo2826pZpih/C0f1id6F1u2V0msfWcV6m2FtpWHJX6vc5HHHS8gTpao1OoWpi
+	 auP8NLvRnrRTxjQ2ID+BMilGFtuQ0dbE0kiRR/w6mEejxZ77nMVEnWDRTJuGApk3ovfqW
+	 rHHdWnwU49mu0np65f0w399iMR0jauIlqrsp+GqwAsiOGs9yNlUAAtJeqiQlB5tC0gMEu
+	 2ocNydTt4vqldXDWQMLxKAgGuR4LjIztHSQdD9K+WWvoN5qQOmtJVOyR4zYXhTxJEpUb6
+	 MKuCqTaMBdbgI8kOC4INPrEZ66veUlGe+KKxuX2FqQKsItD57ZRmbAlTks4I7Jw/YZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797102997;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=xzmqjKWrNYGR39hHrz2fbKxiIj474D74Rr/q60hPDj8=;
-	b=mQEqR92BvDrGWc+QRsj5OxxqIGn7hTRDymescmRUQ/sIJ3SNylOc4nepSLFOEgDb/Uvx
-	 e/Op5bJ0gzt0+4FF+M/tLQYVhC7wPbNQQ/fuuHKgC814s5yMiSl3OW944nBYBWZ4xWcNE
-	 AXVUUOeveqQOdsPLE+AginOyAP4fQNOirm+Kc+E0V5LSp4S8JUQeKaki5GhzgiH6ihFXK
-	 uUllaeL7T/2W7UapNpypmPn9vfhp04iumwtKa5XVoFfH7/79qudI+oGJnfsgI57jbGlc/
-	 pltQPAm3ZRwnVCrzn1SwGqa6QyYiednO8QJf5aa/+jDkxdgXYcd6t/wLOsRFQS9x9pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797103101;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=70G847+upNyqVvPYEA//gXWHZghrfrxx85OPzX8cUb4=;
+	b=K6qwyk250mvKHfzoFC4rorUaEPBuW3WElugrdv4e83K+L+S+qIEzQmNkROxXID45zc0D
+	 QzJqYQNqRT6DHLmR+Dz6wMg3r3RoSigZTVo67I06yW1co3/hDBFwoauUNuIPcuTIzQdmP
+	 ymlUz2iod3QzjKlWLFnnM4nkHQWb4ty5XQCU/HI1Fg7g/Lx/rPkGQWhB2EaWIYqmQEz8Q
+	 xHSwto3YNd9RPdKT6MJn062NsE4K4IMCRx2TrJTtbjOMODSA81/VPpYHmESZPTFxCfY9a
+	 eja4bowhrfxv29OeiCpnllPYPp8+Tsw4HGlJTD8Z4Lfqfrk0r+HYWyu9FmqJ7G0ENfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=AxVcfovJ;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	dmarc=none header.from=mfthesun.ru;
+	spf=pass smtp.mailfrom=mfthesun.ru;
+	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b="s/P6OXcd";
+	arc=none smtp.remote-ip=93.77.172.86
+Received: from forward501e.mail.yandex.net (forward501e.mail.yandex.net [93.77.172.86])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BB2B606A31A;
-	Sat, 12 Dec 2026 19:16:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BB2B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D670606A31A;
+	Sat, 12 Dec 2026 19:18:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D670606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mfthesun.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mfthesun.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=AxVcfovJ
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 2DFC340E00DC;
-	Sat, 12 Dec 2026 19:16:34 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id 9Hq6kDQOFAqV; Sat, 12 Dec 2026 19:16:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797102991; bh=xzmqjKWrNYGR39hHrz2fbKxiIj474D74Rr/q60hPDj8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=AxVcfovJgb/SaQD7kGOHNfatnUXYLuC3+P8VvvC2Y1ytY+RP9JrKHMsrP3irpYMB/
-	 5WFBD0Pyk2m4uLaDGbV4jPNgWiIB06IPO9ZWk+XeKMo3nFuQnNjjBoPUDVLJLsTcCf
-	 nkYYGiPDcdSG6UKL4jzN4KESx2JCfdZeSVybWEMXjn4f2HU8+z7djW9PItKyaEnmII
-	 1fwO6ooE8/klBs5wwRJ36Fp9qI4exH6FMuHIPaY+OXzyZVptveltcp84AB6Qx9QuS4
-	 78vO2cboXApVqK1qU+KK9l+nYQLLCOC86Q/yflY1zHkDGTj4K7MIAY3XR703wHRqyb
-	 unt//A9940Tmv1eGU3W2k1In0eMmfmX2TEUy4vPzZcRmAx+eet00qa+ZmTmVlFbPVb
-	 rV9RQsjy6M9Od/F0Y8ggMjoTBNEr2IAUwUfsxs2OH+4IxDwT2/KZoT1nQdUiaQjrG1
-	 1CfGfVpVxplyUzD8EhPwMTgcsBSYCliXyJutYCxouWitsfkrZzUJkw6nvtp8PfKbwp
-	 FNXVIK9Jl4pop+dX9dPfXLfD4QEMryOSJ+p51AhURCveWvZmm2O0GhaZBtXesAblyx
-	 WIMOYygL/HeG5bWdpLi4K/WHtqwBXBgYL8+FtT7X9KvHRQbEbYyHqGDay9ovdjNRU3
-	 9t4QsIopmHXDfqTLieFn5T68=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 9D4F640E0217;
-	Sat, 12 Dec 2026 19:16:25 +0000 (UTC)
-Date: Sat, 12 Dec 2026 11:16:22 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Eliav Farber <farbere@amazon.com>
-Cc: Tony Luck <tony.luck@intel.com>, Talel Shenhar <talel@amazon.com>,
-	linux-edac@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] EDAC/mc: Add device-managed edac_mc_alloc() and
- edac_mc_add_mc()
-Message-ID: <20261212191622.GAax2dhu_aQ6eQ1uo_@fat_crate.local>
-References: <20261212183112.11059-1-farbere@amazon.com>
+	dkim=pass (1024-bit key) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=s/P6OXcd
+Received: from mail-nwsmtp-smtp-production-main-38 (mail-nwsmtp-smtp-production-main-38.yp-c.yandex.net)
+	by forward501e.mail.yandex.net (postfix) with ESMTPS id 7B849C0111;
+	Sat, 12 Dec 2026 22:18:18 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-38 with ESMTPSA id FIbvetbaMeA0-tVScLvss;
+	Sat, 12 Dec 2026 22:18:17 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mfthesun.ru; s=mail;
+	t=1797103097; bh=70G847+upNyqVvPYEA//gXWHZghrfrxx85OPzX8cUb4=;
+	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
+	b=s/P6OXcdGZffZaX19NZ6E/saJUq/H5zgeDUtGl2lWcXE4xsj12ASZRmMU1dwadR0F
+	 Ua+9t3XwJXFv/kSk4lQJGncn+OfI0AfYJIDau59Fdpew8N0S4/5j67Pkrtt+H92Bdh
+	 79iQ55SDLDB4CD3vVSnq30YUPt/F+mbfc9ASJE24=
+Authentication-Results: mail-nwsmtp-smtp-production-main-38; dkim=pass header.i=@mfthesun.ru
+From: Denis Yakovlev <denis@mfthesun.ru>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	=?UTF-8?q?Eren=20=C3=96zen?= <erenozen@protonmail.com>,
+	Fuwei Xie <12313607@mail.sustech.edu.cn>,
+	Nikita Dubrovskih <testname142@gmail.com>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Denis Yakovlev <mfthesun@vivaldi.net>
+Subject: [PATCH v8 4/4] hwmon: honor-fmi: add DRA-XX fan support
+Date: Sat, 12 Dec 2026 22:06:00 +0300
+Message-ID: <20261212190600.370177-5-denis@mfthesun.ru>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261212190600.370177-1-denis@mfthesun.ru>
+References: <20261212190600.370177-1-denis@mfthesun.ru>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,27 +73,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261212183112.11059-1-farbere@amazon.com>
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 12, 2026 at 06:31:10PM +0000, Eliav Farber wrote:
-> This series adds devm_edac_mc_alloc() and devm_edac_mc_add_mc(), the
-> device-managed versions of edac_mc_alloc() and edac_mc_add_mc(), and
-> uses them in al_mc_edac.
-> 
-> al_mc_edac registers two devres actions of its own for this, one to free
-> the mem_ctl_info and one to remove it from the EDAC core. It is the only
-> driver that does, so it is the only one converted here. The other
-> drivers still call edac_mc_del_mc() and edac_mc_free() from remove() and
-> from their error paths. I did not touch them.
+From: Denis Yakovlev <mfthesun@vivaldi.net>
 
-I can kinda see that from the diffs.
+The HONOR MagicBook Pro 16 (DRA-XX) provides the same direct ACPI \GFNS
+interface as the FMI-XX. Fan index is passed in byte 2 and RPM is returned
+as a little-endian 16-bit value.
 
-What I cannot see is the "why".
+Extend the existing honor-fmi driver and its DMI table instead of adding
+a second hwmon implementation to drivers/platform/x86/huawei-wmi.c. This
+keeps fan monitoring in drivers/hwmon/ and preserves the honor_fmi chip
+name without introducing a competing userspace ABI.
 
+Tested on HONOR MagicBook Pro 16 DRA-XX (fan1_input and fan2_input).
+
+Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
+---
+ Documentation/hwmon/honor-fmi.rst |  3 ++-
+ drivers/hwmon/Kconfig             |  4 ++--
+ drivers/hwmon/honor-fmi.c         | 10 ++++++++--
+ 3 files changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/Documentation/hwmon/honor-fmi.rst b/Documentation/hwmon/honor-fmi.rst
+index a42a1dd53..ca4f5b355 100644
+--- a/Documentation/hwmon/honor-fmi.rst
++++ b/Documentation/hwmon/honor-fmi.rst
+@@ -6,13 +6,14 @@ Kernel driver honor-fmi
+ Supported systems:
+ 
+   * HONOR FMI-XX
++  * HONOR DRA-XX
+ 
+ Author: Nikita Dubrovskih <testname142@gmail.com>
+ 
+ Description
+ -----------
+ 
+-The driver provides read-only monitoring of the fan speed on the HONOR FMI-XX.
++The driver provides read-only monitoring of the fan speed on the HONOR FMI-XX and DRA-XX.
+ The system firmware implements a ``GFNS`` ACPI method which returns the speed
+ of one of two firmware fan channels in RPM. Embedded Controller access and
+ serialization are handled by the firmware method.
+diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+index 18c682e1a..f437673a5 100644
+--- a/drivers/hwmon/Kconfig
++++ b/drivers/hwmon/Kconfig
+@@ -2867,11 +2867,11 @@ config SENSORS_ASUS_EC
+ 	  will be called asus_ec_sensors.
+ 
+ config SENSORS_HONOR_FMI
+-	tristate "HONOR FMI-XX fan monitor"
++	tristate "HONOR FMI-XX/DRA-XX fan monitor"
+ 	depends on X86 && ACPI
+ 	help
+ 	  If you say yes here, you get support for fan speed monitoring on
+-	  the HONOR FMI-XX laptop through its firmware ACPI method.
++	  HONOR FMI-XX and DRA-XX laptops through the firmware ACPI method.
+ 
+ 	  This driver can also be built as a module. If so, the module
+ 	  will be called honor-fmi.
+diff --git a/drivers/hwmon/honor-fmi.c b/drivers/hwmon/honor-fmi.c
+index c43a736b9..0f596cb18 100644
+--- a/drivers/hwmon/honor-fmi.c
++++ b/drivers/hwmon/honor-fmi.c
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ /*
+- * Read-only fan monitoring for the HONOR FMI-XX.
++ * Read-only fan monitoring for the HONOR FMI-XX and DRA-XX.
+  *
+  * The firmware-provided \GFNS ACPI method accepts a three-byte buffer.
+  * Byte 2 selects fan 0 or 1. It returns a status byte followed by a
+@@ -29,6 +29,12 @@ static const struct dmi_system_id honor_fmi_dmi_table[] = {
+ 			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "FMI-XX"),
+ 		},
+ 	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "HONOR"),
++			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "DRA-XX"),
++		},
++	},
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(dmi, honor_fmi_dmi_table);
+@@ -174,5 +180,5 @@ module_init(honor_fmi_init);
+ module_exit(honor_fmi_exit);
+ 
+ MODULE_AUTHOR("Nikita Dubrovskih <testname142@gmail.com>");
+-MODULE_DESCRIPTION("HONOR FMI-XX fan speed monitor");
++MODULE_DESCRIPTION("HONOR FMI-XX/DRA-XX fan speed monitor");
+ MODULE_LICENSE("GPL");
 -- 
-Regards/Gruss,
-    Boris.
+2.53.0
 
-https://people.kernel.org/tglx/notes-about-netiquette
