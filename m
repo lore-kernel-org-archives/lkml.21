@@ -1,47 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797061923;
-	b=nllnkRN5vlbpVMTwGDj9lLU7bEQEDfdDJ8zxLcD2k32Lkh7NNVvrSl9G2EawwbDR8/jS
-	 q8j1QHnoRBesb8g1MzRUCq7S+XdebEe3JkItPIK/qtlhg5qP1s0kjRbhXHTqdtRbrpFC/
-	 KWzuNE2Yl/INeRENSPMw8F+xXN9PvqcAdtlVn3keguMaRshxkiFBnnOdSsCTfvtL50wUw
-	 VwxRZSvSncdFSnDN352dnQDxQABl1C9aDE8bPyv9sKxKv81C5sA+ljLItJGcHwYT75+XS
-	 YtABFysUiS4m16Tr6ECTMzUAhDKM67Cg6cj3dk17zSgFSous1cbn6wHGJp+BtghD4Yw==
+	t=1797061937;
+	b=Ls2PhOM+2yTcP5XjUHhVLzhirQVN9At4vNFdWhT1P2kwG+WqCg7FeoW4omdVU211ZV+9
+	 rgwY5eo5s6d+XUq+FERk11ZH6AqPc/BFfvVLBh98RVkKTzK3AhRnR9E9RBlyYGaUeZdEU
+	 pnADEw7R9nYOMXuIaWa1YB/JEJrXzmmX+y26hR09MykIxdods2YJRQ/NwdkC1HHcn2C06
+	 ZR9ZhU2ri4yu9ax9Wv4nk3vWArA9wEYP3ZCsteLMm8DjoaaJcIayTloco5el7aBy0xLy2
+	 b5ld51fc61ykPjmpmqCDYB2qfzjgrmh1Hf25byzHszG45f1yp9Jf2Lwl3STMNq70ETw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797061923;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=F23RC8gGMMPEion87z70/vxL5/c2aOI454oC3iOX34c=;
-	b=aUY0hKsjJ1+a9HYVpGUGVE/xs4Oe5xVkoX6aW3bteYahqQA/SjJ+c4rar1pxABp8KREt
-	 HQR5uKZ2kYEv+/nKxz2e+2A3RrGnKmAH2ASEbYiCcRl865pV1gCVVbu6/7zHArCVigt4M
-	 YHz07b15Ejjro6jrqncSvNa/q+NNzubWy3fkBGMvjRpapiIOepc+ThcdJg/ihE+h7XIXh
-	 p+N8HnzKR5wUH2zaq7QzVm57GrpepUAoYW/WqUen+kD6wtkNH7njN8bvbJIN5bJ2IulVe
-	 NUpEHKjp92qRrKNm1NE0TaPZgxpA2/HUQ07wQzpgvzoZLvkvq0doB1vYW33kZsbuvjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797061937;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
+	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
+	 X-Fangmail-MID-QID;
+	bh=5Au7ynarzjbGWsaR37cEwTPCKujtGhddFlYv9ditf0c=;
+	b=Jb7oqUxdcscPoLgMmz/OVMoGwR7oHHhGiJdZ0gKFEdrxRf5Kl6jXuI48Byvsq8mIFe5R
+	 Ip4XF73eyoPpxmk9JyakzHBsbFC5xHK7WSRjTunqNKLmG4gw32JiJhUinNcLDsaVOCn52
+	 ZXqaxB3Kn6wxUG/V1FRhgyDWFGZ639d0i6ZUxG5E98yeuQ4IVxuNTCQQvw6a0T5j7xYTz
+	 ud0eTPRKkB2LZ3GJShD4GzXbSN5giXMAEnGaULgu4LVO4cjVIrUFNmXTUkobOOyT/eYN4
+	 tNOMhPGE4+i6BgXf8MV0U8JZiRBvMI5W2NI4V+BIX59TmgaKMOPKkZivS2+ObaFSDeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kxRksEpj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=yz1zVfVk;
+	arc=none smtp.remote-ip=183.62.165.209
+Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9783606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 07:52:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97CEC606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 07:52:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97CEC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kxRksEpj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B8BE1F00936;
-	Sat, 12 Dec 2026 07:52:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797061922;
-	bh=F23RC8gGMMPEion87z70/vxL5/c2aOI454oC3iOX34c=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=kxRksEpjuAhLnF+mAVbTuSxObPbMkhw+8nT4v47KL8JqgD/bXiJYexyi7krDyBt8H
-	 747oTtM6kw208P1eS75EceFGJu8o5hY+ERFtUIrvGGctsZaYofQWidGqWb+0eogdsz
-	 m/ecbx5p9bJp5giFTwLXBNYAEqjlPgILC3HaABnfxAWru7OSAKFgKiqaJ5OsDwHF1n
-	 a4SmG3x2aB8vLKCdFOXqUcF1XI0+6FapHrDCudrzpUQQ2+qd5olSwH1iBQyhykzmFy
-	 ObPaypIG27sXXqD5om5a7p7CYbTeFoJlt91rKIS4DPR55Q/6txvII5ugo/2DEFo21K
-	 U8ITUmo+cdLeA==
-Message-ID: <31eafe38-4950-4da7-9b60-33861d6c6845@kernel.org>
-Date: Sat, 12 Dec 2026 08:51:57 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=yz1zVfVk
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jmdv36R9Mz4xNt6;
+	Sat, 12 Dec 2026 15:51:59 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1797061919;
+	bh=7fe1DrlUH9RDZJGqg14RPok/gr4Ubi43th3LJ9UuW4s=;
+	h=In-Reply-To:References:Date:From:To:Cc:Subject;
+	b=yz1zVfVkXPn/WqSWYxqYFPW+eMUgZsiPN0onHqxeeqHtShC4MqiPsgtGGCf94+dvT
+	 nyY2ZdB4/1ePSIe3zujmAL9jIXc5tkexUqV39Qtrt2uvxsuyRLDvLzCZwmPfbMQ4UG
+	 CvMet7NHOeJjb1lxC8f1Q5oVVMMOKIAFTeV6wDVNsemhDPZY1ztFHp6jflRoYaNBHp
+	 GnAISxiXLIo+PVT5tWcY6Q1gYno7WUPDaro0qd43ajH2flgder7Pg50Z3F0xYCEIOG
+	 DNxYFXQAiPtOVkyGtmzPMd0DNvmJdThSAGRp1f3/gTfMb+tv1tFxabfYYp1V1q4Vr/
+	 LSk/A++dA3vIQ==
+Received: from xaxapp01.zte.com.cn ([10.88.99.176])
+	by mse-fl2.zte.com.cn with SMTP id 6BC7pw1N016445;
+	Sat, 12 Dec 2026 15:51:58 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp05[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Sat, 12 Dec 2026 15:52:00 +0800 (CST)
+X-Zmail-TransId: 2afc6b1cfd207ad-51888
+X-Mailer: Zmail v1.0
+Message-ID: <20261212155200487YqHSQJytuKvQ6ZltWQ4NA@zte.com.cn>
+In-Reply-To: <20261210144924.GD6070@lst.de>
+References: 20261209221813508XoToKpfkxOEERQV7rRXNq@zte.com.cn,20261210144924.GD6070@lst.de
+Date: Sat, 12 Dec 2026 15:52:00 +0800 (CST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,45 +72,31 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] macintosh: macio_asic: fix macio_add_one_device()
- kernel-doc
-To: Thorsten Blum <blum@kernel.org>, Rosen Penev <rosenp@gmail.com>
-Cc: linuxppc-dev@lists.ozlabs.org, open list <linux-kernel@vger.kernel.org>
-References: <20261004234025.524281-1-rosenp@gmail.com>
- <axvhm9HUXIvQF4_5@kernel.org>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <axvhm9HUXIvQF4_5@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <hch@lst.de>
+Cc: <kbusch@kernel.org>, <axboe@kernel.dk>, <sagi@grimberg.me>,
+        <linux-nvme@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+        <stable@kernel.org>
+Subject: =?UTF-8?B?UmU6IFtQQVRDSF0gbnZtZXQ6IHJlamVjdCBhbiBvdmVyZmxvd2luZyBTTEJBIGluIHRoZSBiZGV2IEkvTyBjb21tYW5kcw==?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl2.zte.com.cn 6BC7pw1N016445
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.133 unknown Sat, 12 Dec 2026 15:52:00 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B1CFD1F.000/4jmdv36R9Mz4xNt6
 
+> The first one is real, the second one probably doesnt matter, but it
+> might not hurt to explain why in the commit log.
 
+Both will be addressed in v2.  I'll drop the ineffective error_slba
+assignment from the discard path, and explain in the commit log why the
+ZNS paths check only the starting LBA, so an unaligned SLBA in the last
+zone will keep returning NVME_SC_INVALID_FIELD rather than
+NVME_SC_LBA_RANGE.
 
-Le 11/12/2026 à 12:42, Thorsten Blum a écrit :
-> On Sun, Oct 04, 2026 at 04:40:25PM -0700, Rosen Penev wrote:
->> The kernel-doc comment for macio_add_one_device() does not describe
->> @parent and @parent_res or the return value, and describes @in_bay as
->> a flag although it is the media-bay device the new device sits in.
->>
->> Document the missing parameters and the return value, and correct the
->> @in_bay description.
->>
->> Assisted-by: LLM
->> Signed-off-by: Rosen Penev <rosenp@gmail.com>
->> ---
->>   drivers/macintosh/macio_asic.c | 6 +++++-
->>   1 file changed, 5 insertions(+), 1 deletion(-)
-> 
-> Reviewed-by: Thorsten Blum <blum@kernel.org>
-> 
-> If applied, the earlier version of this patch can be marked as
-> superseded in Patchwork:
-
-Thanks for spotting this.
-
-Regardless of application, I set it to superseeded. We only keep latest 
-version in Patchwork.
-
-Christophe
+Thanks,
+Shao
