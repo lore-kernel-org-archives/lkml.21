@@ -1,80 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797067994;
-	b=KfyOyHNThcm93q+G05p9hcPBQSsS0hnuaIqHLLo0JSkIDaUEV5f5Q4SCFyAwla91CHff
-	 wSqYAZgLi4LMjCbtiZORZ2Pbjl8+xyM+Wr+IAJ005p6ujLqTU3pdJJGWRzle+aO7HEOcm
-	 p2sjMEtuE5R+ITaVpB5PywOwHy8SaVqb8PoWsrT9qXp0Do/BWaW4ToGks5fX06l2Iwy5L
-	 3CIgaouxnBJ+Do5TIJ4ZaHjUsPCk9WkUGYhDaMJaqR3Slr76EiNhMs71gf0HSv2FFuIgz
-	 wJK4KAt0LlhPZUTQEFPpdHDXE1QbYGBYeLf8q4K4pAlYaLU4VSsQbVVf40hdfOG9ivA==
+	t=1797068002;
+	b=AKOQprypG3IyYv6QSpYwWpDTvbnESGxAgO48Cidtu/fb2w4tlOgK+DEMP3HUvZAEthWL
+	 UR5EvUgp8i7bMJBRi+cwoT35tp/tpjYolCmvNLacCIdEPvFxm6vssALOXtIUYZX1IqYQD
+	 fBBkUlmNSz0h8gq12gIlreYHTsG+ObKUyryNkgseRZe0wVzNQzTah4sU0NH2lAjD1KWXj
+	 Uxljb7j/QGCcU8jYq/sewI+x8h/emf8K+eDC7TqtZoPJc6rvaR4D942jCF99iEwgucgkt
+	 9Djl5H/8Gi4xlNY1tz6daNFXEsxaQqNTw6qW1MTurzrGz73BgYrsnCiUTSEb+xufvZw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067994;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797068002;
 	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
 	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=DImZ6FmsNl8RVejiyQBSMnzX6Pog+6bkgidLAlcIhA0=;
-	b=gqH35zwtvtpsTXqNIm+IukuWfIRJscUKP00OirbhkC9fX4n3rfyAII4HUe9Wm3nUtVny
-	 J9C/rOYH4Tgcq+flQ4cbc8w157ORR5qceQzGbz4b6KkD2MExTB+gv8vzgcZm49DBpHEUj
-	 5lK15sVU2bvvtGqJA1RKenSdTrgzB94X18Y4SjN0pBU20LOQcIthGo/XXgRPNyvpSvm30
-	 eQTSRV5gJGLjQS+rIL0T1etMmsDL6yEqhbryAQ664OHLKMU9Zxsq0Ieib9q4qdHUzMmt6
-	 O04A+tYbxe1mJ7tC2EcIFyeiAkS9L8yCMMdLFA6IEoMMJhD7smAvJOJXQdhhhl6eD5A==
+	bh=aFUyXRKMwB6njTcJl/topcUedhposJ1mU39FALBTzw8=;
+	b=Z/nvR1x0E7pfJl7sw6/kCdV6AiRcqQKGTMhF8NzucYotCZFpVYkMELNjyF4ewcoxvwYN
+	 0zWc+ldX21ck9Gx6uaonJvyE7iD2DjwoxVqSD29kc3z8Bz1ei2ff16s5aDg08Q5AERbY6
+	 ajyZIjpPU4xDlKIijjkHbZgXCmb6l76u2gORbzlU0NCWSsgS2lP6lWfVs6CETqUaIt2bG
+	 xdTa1uAIbVkpxTWMes4O61PXn/7TcvorsoPT0e5qVnOPBFiNZbP4gYsAwIDzRLZtFE9rb
+	 gl8Bjj7nzvRWBrECtYstQSpW8Ey0Ox5gVzIgRkdnIJfNQdUrcnVH+pgJjdOAxJTkGqg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jlSFGces;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bu7ddR8D;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 466D4606A31D;
-	Sat, 12 Dec 2026 09:33:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E198606A6B3;
+	Sat, 12 Dec 2026 09:33:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jlSFGces
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bu7ddR8D
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797067993;
-	b=oCk5CC4oiX0QIgZGIrFUe4dPRpv03R4hWKTAvF1fgIeI8h5xY8hMm1y+HPpRVTqK5OvZ
-	 iTbR5o+W5djmWuertIW+K6GbD70ESMeYVq2RJcC87s1sXzrZixf1mxJdXsOPGAOoqwJ5O
-	 VujksRwvEKM+dExB+MHYGE7DaKJrkHJT2aojq6zhRLYqSgFBXzlDgo07PQoTwWWMguETg
-	 yTMFY93IxpQlR6NNQMCNDp1e1vhkWgV15ZxcvnGbQLjLzjF2b4p/U/KXpAoUUuh69ER+t
-	 aCY0HpaOLYlEYKEzDFrmMu+iRZTDRA6Nf4ivDUSxXjVEpa0fuWbtF2isn4pRwIz0oOA==
+	t=1797068001;
+	b=uJ3gm8kUEj5TFCCKznXx7wedmLdnmhwZ/Nk7YSkPi9lGn9ukQ0ilf4Hjbx6BX79aDk29
+	 coSAshsyIThRxCK00q2sRCvIuZwb0cRwSQPFrACBKRz/uMf/Cq+n7tUaTrSOfi2gTc00k
+	 MG0rgIvMdakn7fvqX3KGW5fUMUbgwBmnQF+pHtjGj0G5GEDLbEK7yFzzusIz0R7VzJ204
+	 UN+O8eo7gWbdDmKzfyghI9B9BNY6sCUt/KolCiZcPPMHQ50t8qY2Ry+aB6JtcPV2BV///
+	 7JP4+ZjfEWBPkbUtdRkiWOoQDTQtgLPDogp1/EObPzWmBxeFfNX3Ey0OGzdXu0HDh7Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797067993;
+	c=relaxed/relaxed; t=1797068001;
 	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
 	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=DImZ6FmsNl8RVejiyQBSMnzX6Pog+6bkgidLAlcIhA0=;
-	b=nvtax/LcPWa4s3P26Oc5npApmjIsMPryU948LzoKOiI226CACx05R4MTeWELV19jLTT2
-	 N9m/E6ExK4h5T0c5lMAkT+9RBBCD+uGdrhvwAO0Nsl4Sq4zC+XeBeDb0Ntfj7We9dgWt/
-	 85+up4UY5yKAzF3N+FMyLpQDRshUP+o01Dk3LmgYbiibTMuFarM9ZkwxmbkbnlFoCDEwg
-	 TMlA2XXPcP4UEDDUHOb976QZVA9LQMGCXGbAmhlw7CUuL1shWid8fHjgnCycR9S+N48gA
-	 tfaegEh0DBt2heiWDUrcsSqgSBoxpPAhJsC/ezMbZB17ca5VYxrTq+hgGW8XAaubHpQ==
+	bh=aFUyXRKMwB6njTcJl/topcUedhposJ1mU39FALBTzw8=;
+	b=lIb0EWLytdMZJ1zoQbZDeXWcSa9juZrNj4uKncEQpBfsrYBX00dJVEStPz6odcEtnyoM
+	 Uk4kmiMz/TazMXK362gd7TVqprVqBKOSSvOQhiLnsFxPk/EKHF+jc7XsE6pZ0HMRKEK1v
+	 rPQYa7zbwKeWZ5cddsSYhjTF5cA3HU0QkTkurCiTeenYmi3vl80iRdQBDovcXbcUKnQCL
+	 egEgTX98UG1AXIO+p0m1CJrYSR4J7xciVUJBwm4Cy4YwqalUVkJ2549HH4kHfZGnA/voK
+	 myBKwNZEtnjEv7fPb9TaH6hv0y1Xq9iFHp0z4sdG3DIXTZWUV4LRdWqGHFy5zWassXQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 51AFF1F00936;
-	Sat, 12 Dec 2026 09:33:13 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3B84F1F0156B;
+	Sat, 12 Dec 2026 09:33:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797067993;
-	bh=DImZ6FmsNl8RVejiyQBSMnzX6Pog+6bkgidLAlcIhA0=;
+	s=k20260515; t=1797068001;
+	bh=aFUyXRKMwB6njTcJl/topcUedhposJ1mU39FALBTzw8=;
 	h=From:Subject:Date:To:Cc:Reply-To;
-	b=jlSFGcesmKW5TwjIIkE/OoXQa5tjVbc8NwJv2JJVA05bFTYLbf88C4PiQWq9AqXm7
-	 0R4j5SCPF7mI96T2TExUjnz+HCEDVGJ+ZhCLAZbf3we3G894W8aDQoGBRCDGpu/Qw0
-	 Gm5AIzCw/2toFpBPTOb1ygLEJXdfJXueClaQxjHhwShASbLG0mxqxkp+zOB/BR6Fn4
-	 rubEj3ND/oENlDoqAQvi7OGhF5IC0fI1LfZky0ccwv0Mlv+8vPwM3hdo5e6E1qBAG0
-	 jWKYxR3hQp18XRj+7J5uR412J0M6OGvFOpxQsi9ncR/yEYAUb2/BRCy9DrMFol7Pg4
-	 7kgm0oZyarUUQ==
+	b=bu7ddR8DimUDnITgIxNT5NJ/8Svz6lrtuZZPlVwkj9vbwYZcRA51ylY+DdJmadNW8
+	 j7VExGaJ7GSAqRuc4I1dp9fdR0xRoTMPz89hgE4z+9qAaD66/kIqX8DdkB23GkL2Vf
+	 8GiDL16e/gtL9EY0C16s4VPIjgYMQzflqYrf7ulilSaB5f+OMznb/f2NDrsGwvWKh4
+	 XfzIuk6506W7RgbXcCVsihed1OHOUfA2L0GnrZwhAuIvCh4vyxbNUDtf3VPAVaRAfa
+	 98VnJG9ztnRY7F/2E3U33KurylzQC1YmOFZUUMxZRn5Frj/wTgNll4Vvo/76SXM++A
+	 L9AAgQVCzE+Fw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CF6D752D93;
-	Sat, 12 Dec 2026 09:33:12 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id B95F052D93;
+	Sat, 12 Dec 2026 09:33:20 +0000 (UTC)
 From: Felix Marti via B4 Relay <devnull+felixmarti.microsoft.com@kernel.org>
-Subject: [PATCH net 0/3] net: mctp: i2c: fix active-flow rt_mutex unlock
- and teardown hazards
-Date: Sat, 12 Dec 2026 10:33:09 +0100
-Message-Id: <20261212-net-mctp-i2c-v1-0-2519d7c1b93d@microsoft.com>
+Subject: [PATCH 0/2] i2c: aspeed: fix transfer timeout stack UAF and remove
+ ordering
+Date: Sat, 12 Dec 2026 10:33:17 +0100
+Message-Id: <20261212-i2c-aspeed-v1-0-eb797754ee51@microsoft.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,24 +86,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWM0QqDMBAEf0X2uQfmhBD8ldKHJjntFZpKkoog/
- ntT+zjLzuwoklUKxm5HllWLvlMDc+kQHvc0C2lsDO7ZGjZMSSq9Ql1IOdBgvYvR2ck4j6YsWSb
- dztwV7Ynbfywf/5RQfyEcxxehiZG8dQAAAA==
-X-Change-ID: 20261212-net-mctp-i2c-36b8dd86f18b
-To: Jeremy Kerr <jk@codeconstruct.com.au>, 
- Matt Johnston <matt@codeconstruct.com.au>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Felix Marti <felixmarti@microsoft.com>, Simon Horman <horms@kernel.org>, 
- stable@vger.kernel.org
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMMQqDQBBG4avI1FlwBhX0KiGF7v7qWBjZSUQQ7
+ +6q5Ve8t5MhKoyabKeIVU2/cwK/MvJjOw9wGpJJcqlYWJyKd60tQHABZc19UUlZMKVgieh1u2f
+ vz2P7dxP87zrQcZxrYdZSbgAAAA==
+X-Change-ID: 20261212-i2c-aspeed-de591f462541
+To: Ryan Chen <ryan_chen@aspeedtech.com>, 
+ Benjamin Herrenschmidt <benh@kernel.crashing.org>, 
+ Joel Stanley <joel@jms.id.au>, Andi Shyti <andi.shyti@kernel.org>, 
+ Andrew Jeffery <andrew@codeconstruct.com.au>, 
+ Billy Tsai <billy_tsai@aspeedtech.com>
+Cc: Brendan Higgins <brendan.higgins@linux.dev>, 
+ Tommy Huang <tommy_huang@aspeedtech.com>, linux-i2c@vger.kernel.org, 
+ openbmc@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
+ linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
+ Felix Marti <felixmarti@microsoft.com>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797067992; l=2064;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797068000; l=1894;
  i=felixmarti@microsoft.com; s=20261211; h=from:subject:message-id;
- bh=BE8q6nNcD7NGCPiq4X2mwhGqnRtUK69Q7LctEHdnCnw=;
- b=NPafZmLWOBCpP1MCOnWkZypNyIP9Awzh7H3wMgY2eKyihCTgzwU5+0rWFKtJ2Yu+9Z0nrR8On
- W32a6uycYQ6AgxexbTE+GVCsXmdAwCzhkEBQWUsqNC94myjOE7ADOwE
+ bh=5ObxqpwmWhgvmXzftcfsjpaLtQdHpU9i7GFWr3c9G/I=;
+ b=wQtUFdDYc7HxFPo256mEdjlnPdfquLgPwBB7oHNN0K1nD/lDzN5I2vFHfE3PHtLQry2cCpmVh
+ t2WPfjxep59CYAKHcA/m1FH4bS6EBnsA0MUVLbt7WkP2FSqTsH7dsMR
 X-Developer-Key: i=felixmarti@microsoft.com; a=ed25519;
  pk=hM3A8+GJsEIu770/9ZWbWxHKcxd9MHxxBWFymiHoSWg=
 X-Endpoint-Received: by B4 Relay for felixmarti@microsoft.com/20261211 with
@@ -111,45 +113,45 @@ X-Endpoint-Received: by B4 Relay for felixmarti@microsoft.com/20261211 with
 X-Original-From: Felix Marti <felixmarti@microsoft.com>
 Reply-To: felixmarti@microsoft.com
 
-This series fixes three teardown bugs in drivers/net/mctp/mctp-i2c.c:
+This series fixes two bugs in drivers/i2c/busses/i2c-aspeed.c
+(targeting i2c/i2c-fixes):
 
-1. Release any flow-held I2C adapter/mux lock from mctp_i2c_tx_thread()
-   before exiting rather than from mctp_i2c_midev_free(), preserving
-   rt_mutex owner semantics (i2c_lock_bus() / i2c_mux_lock_bus()).
-2. Gate enqueueing the embedded midev->unlock_marker skb on
-   !midev->tx_stopped under tx_queue.lock (with spin_lock_irqsave() for
-   consistency) and unlink unlock_marker before purging queued SKBs on
-   teardown.
-3. Make mctp_i2c_midev_free() idempotent so mctp_i2c_add_netdev() error
-   unwind does not double-unlink midev->list or double-put device
-   references when register_netdevice() already invoked ndo_uninit.
+1. Clear bus->msgs, bus->msgs_index, bus->msgs_count, bus->master_state,
+   and armed master command bits under bus->lock when
+   wait_for_completion_timeout() expires so a racing IRQ on another CPU
+   cannot dereference stack-allocated i2c_msg buffers after
+   aspeed_i2c_master_xfer() returns -ETIMEDOUT, and allow
+   ASPEED_I2C_MASTER_STOP to complete when bus->msgs is NULL.
+2. Unregister the I2C adapter before disabling hardware, ack latched
+   interrupts, synchronize/free the IRQ before asserting reset, check
+   probe reset/IRQ errors, and quiesce controller registers on probe
+   failure paths sharing bus->rst.
 
 Tooling disclosure (Documentation/process/generated-content.rst):
-GitHub Copilot (Claude Opus 5.5) was prompted to audit MCTP-over-I2C flow
-locking and netdev teardown paths, draft fixes and a loadable QEMU test
-module, and perform iterative cold code reviews; all changes were
-reviewed and validated by the author.
+GitHub Copilot (Claude Opus 5.5) was prompted to audit Aspeed I2C
+timeout and controller unbind paths, draft fixes, and perform iterative
+cold code reviews; all changes were reviewed and validated by the
+author.
 
 Validation:
-- Compile-tested (GCC W=1 per-commit bisect and Clang W=1) and tested
-  against net/mctp KUnit tests (CONFIG_MCTP_TEST=y) on net/main.
-- Pre-fix lockdep and refcount_t failures for patches 1-2 reproduced (1
-  run) and post-fix verified across 5 rounds on an integration kernel
-  under 2-SMP qemu-system-arm (-M ast2600-evb, CONFIG_PROVE_LOCKING=y;
-  no physical MCTP-over-I2C endpoint hardware attached).
+- Compile-tested (GCC W=1 per-commit bisect and Clang W=1) on
+  i2c/i2c-fixes.
+- Regression-tested across NACK transfers, disable_irq()-induced
+  timeouts, and repeated sysfs unbind/bind cycles on 1e78a080.i2c under
+  2-SMP qemu-system-arm (-M ast2600-evb, CONFIG_PROVE_LOCKING=y; no
+  physical AST2400/AST2500/AST2600 silicon attached).
 
 Signed-off-by: Felix Marti <felixmarti@microsoft.com>
 ---
-Felix Marti (3):
-      net: mctp: i2c: release held bus lock from tx_thread on teardown
-      net: mctp: i2c: prevent freeing embedded unlock_marker skb
-      net: mctp: i2c: make mctp_i2c_midev_free() idempotent on register error
+Felix Marti (2):
+      i2c: aspeed: clear bus->msgs under lock on transfer timeout
+      i2c: aspeed: unregister adapter and free IRQ before asserting reset
 
- drivers/net/mctp/mctp-i2c.c | 72 +++++++++++++++++++++++++++++++++------------
- 1 file changed, 53 insertions(+), 19 deletions(-)
+ drivers/i2c/busses/i2c-aspeed.c | 120 ++++++++++++++++++++++++++++++----------
+ 1 file changed, 92 insertions(+), 28 deletions(-)
 ---
-base-commit: 035e8551018552be3eb2fd78c886a0f09d24363e
-change-id: 20261212-net-mctp-i2c-36b8dd86f18b
+base-commit: 05095bfe7562ed171e2b1154139dd70f3f63117f
+change-id: 20261212-i2c-aspeed-de591f462541
 
 Best regards,
 --  
