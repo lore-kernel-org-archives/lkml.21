@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797076628;
-	b=jO6sO72zcC2fWTySyI93LBeJI8u+bqK5Fip//AQBAarqcnDe01QpzThmAo38puCkRf2V
-	 9BaXrJyM+r3UsPii5xSO2gcpbvWuNXKp/vV51RFEjvzesX5VD0PMJOynLs/3tqRRb3GI5
-	 YKu1C6vPMOYm1jCV61LLN383CPaU12wJBTLllyQKumNODGhpoaR+umQUhdKpvCAoFG5xG
-	 BgU9NwAf47/GqEhvF6gRV4Eoc+bygrDDdounbWaDyd8vnCZt/dvPjHz8oYVmG7ErKpDRN
-	 2H/3qGHf842gaVS/9u30v8DwcQ9Pqnrdt4cdsnPWDBJ3Gw1/Kf4S7U0okdK56IFE+VA==
+	t=1797076930;
+	b=Y0pKE3lZBn8gV0hcz930nsTNDRJD5SLJa4dVlSHcuAtNapyLR/OmjnepcycC84QN5mGx
+	 0iFTZVMnkf92Ui4q6ai8Wk+SGnfZyGiGm0sZxSi8ZNfRkRJZHIhlKeSGwtTH/noE93S0V
+	 SRnGzinGdqlFqcPfX+oNhWxOCnHYvdnaG0YI2b1jmpGCLB7KqnQip5HjXeWroI5RN3rH/
+	 snzK7B9ETfM74jkbjPDtu4fuaNXWYJMhm7XtO9uLVSk1fCR9BWx+8+HivekisT9VNZg7N
+	 YR+TPCVJAuEKnvpYRssh3yv/VTlcETCcABMEsESCLHRqTrFKczBoZnjxk0dxU7U60Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797076628;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=dM3Aa8h9qPYRmXm0x+RRyog3yozASruirdcNMA8KvXE=;
-	b=jeLeSW2QrBCAwQr8y0YpdhXgQYFy619yKiwst087Ekl5fAB6oAksPx9bxzDcvs19FRAi
-	 g7gJ+3XQ0pS+iqTl9BfbFHlP4qlLeR8fJbsloCyKxsrBUDyhyg2WowXWvVrY/jTixA+fb
-	 z0vful/2KSFJ9hovnYRHG7HEcdAgb3CqAIjGRsg0FMnXEVlW3wGRgGQ0GcaJC4QGPdkuN
-	 UqX8MseGFXNAF0YI8OXr66ksMJ4udNz83zzIYnKRIPfiri/dzpE1P1Is9wDIn4Eui4cUf
-	 snDDopzpRUcEFnG6E8NLNcsnPh5VlWprPagXw95R4ze3SOnswr1xTixBOWOHXVU4eBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797076930;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=k7kt+Uh60VzZs56UVsH1uPg6YqXWuVRC1XbyNyqLFbA=;
+	b=nqz8J5Yw2noeWlcHMZXERQb3Get7M13kq+KzVZMXlSUlO9P1vuq24rSDUwlV1sKDFOyE
+	 nbcee1S8n+xtL9RVdKvvgjAQ+FHyn19+kRhndZN7Uc7JvdStcil+K2DsjUqCjEr/+W2W9
+	 0WAIQyqC9Q+AkYOvkm+X1X1dv9+52nLAUzTizzL6KzywRRTlBt11WJNl3mKu/mtup/jaV
+	 VAuY3DL2tGJyAWFQkbnc/402S+pbrpe25UlsG44J8DAA6OeeKIqvKEETMgNg0HjVGFly0
+	 aENXr458l9Tn4NPt1NKvgJEqma9nhzIgkY4XYbvjRzhkW1Or7Yc6awsJdxNnD4IMxVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="aiwMbL/x";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m6Jodbrg;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D248B606A327
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 11:57:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D248B606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C6A9606A327
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 12:02:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C6A9606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aiwMbL/x
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797076627;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dM3Aa8h9qPYRmXm0x+RRyog3yozASruirdcNMA8KvXE=;
-	b=aiwMbL/xLKnFl9kkxQWVL6Bqbf0cBbxmzoW8k3EfirMPLdiDbeHmXS3QQg8VQGNGLceCHG
-	Hzjig3tErlAze3Aohy9eGxeTv7bKP/PNQyNPzflJ4o6Zo4pF/LYsplWnY2rMypDzmrTiYl
-	XIadZSJU0aPGAGz4E4rWsbJSIVB75fM=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-68-2nKfN77GN56PYsj6tHHbkQ-1; Sat,
- 12 Dec 2026 11:57:03 +0000
-X-MC-Unique: 2nKfN77GN56PYsj6tHHbkQ-1
-X-Mimecast-MFC-AGG-ID: 2nKfN77GN56PYsj6tHHbkQ_1797076620
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8D55E19560AA;
-	Sat, 12 Dec 2026 11:56:59 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id D02C430002C9;
-	Sat, 12 Dec 2026 11:56:51 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: David Woodhouse <dwmw2@infradead.org>
-Cc: kvm@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m6Jodbrg
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f02f04a426so15880925ad.1
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 04:02:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797076929; x=1797681729; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=k7kt+Uh60VzZs56UVsH1uPg6YqXWuVRC1XbyNyqLFbA=;
+        b=m6JodbrguC19W6RgNs79B81AU3wkoDbJHIeq+jzCx6Psc1PDegG+AAteFdCvyrBA7M
+         UBNBzSaVYnZx4GrTuAvfRZYq4nyd4lsEQ617unmSrTUSqnIEBsbQDYLg7NS8QzgR+rAm
+         cdtXe1E06qNx+cF130Cz3mXMnFKop6QfgT+N2Sp2eCo61tgSnhtIXfRiZ4mU3ASIW/Rk
+         6E9u+pW+w9QudQ2Svmc5SRN0NqMK3OtFyDBlYw0XDYshq7wt7Di61afrQTUN3PEZ3W5D
+         y54IAilYTT+IvAfBqCmForDQVQpeTsBStoCbW0qHyNbnk/3bB6K70pemv+YmzrVRZwGz
+         b36Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797076929; x=1797681729;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=k7kt+Uh60VzZs56UVsH1uPg6YqXWuVRC1XbyNyqLFbA=;
+        b=VKz0KGVf3QSVfMnFA+KRJ5/d7lnecL4e0Qw4p1ZXFoNz1f6LFJR3J2p8b415L+vZWV
+         j5P09zxhIwA+hyPhfvACN+uTCZlz7UxPSr2v62K2HgkSaX3vcrsWDnIT5c2ydLrj1vWJ
+         VvAEC3eFDyBU3WocItxuEPNOZ9+OuJVBFEnWYMItMKIjrhOo8Cwf5/KJE4HNhReTkwWX
+         ENZAd4yJYea/vk0Ov39vMILtaNP8mhcyW5rIvGAyZf8d6Il3IHi0oB09DtySVjqdJbgJ
+         B1YKHbltp4Ro+1v55zDkonRDv6sVdxqvfzjCzflP0bbQZEGkS1Yr6cAIFHBTxlaSutM5
+         y68A==
+X-Forwarded-Encrypted: i=1; AL+hErGYFfKR0+E4OU/oK+MR5DhSsI0rCtgvOlD38UDfDwO3jnLvo2NnPmi37cM44y9DvtFV9M+DvlYsPthypB0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEgAYiSUK5Dkbo+pt9236jnyMNJe0THJNthyxA06YBqJJO1uVvw
+	cr17a5MUV2x2HWkHwhQLlYoOJT1WNyHzILRSH8HdfP2xEk7V7dfNyXct
+X-Gm-Gg: AZFdTZdNR76ZuZgYVfqwAayKth1LvwQ+KaJtDQdaXS6rtw0/OVrTocZIq24YWJeYoRM
+	w9QQ4WKN4LuJ+v64RjjXhD6fFSnPIXsOmGrQzCtYPoV6itM766rmt0be+lxJpJeipHe4YFXFdar
+	fZcaYBiN8AJ2XQvAqjsKYu15r/UdzYRsvea9CjYfITx3qTJO2bNYULFHLIhP9U1iafkWR0IEoQR
+	/tBgpyHYiVVwfPMLv8e0lAIUUJ1LXBPtQv4SEvLbJ1SBBWAyzg9oD6555MQJYfgi6YuC2NIwqmy
+	yNuWeH5AQtDeELaMb7/2smG0SWlw9xYstNfW+IuPYRHcM2b43InckhTAPOaTBbStP1lC1AxOPL9
+	/dJTwrF5dBXE2hQR+5vVJt5WAb8SB2lBRmjsIWb8yWao5RX3lYtgkPeEXRnKeXSs+LIOuoEWzoL
+	I7T2MeAPlnqeKXAfeTxlrF+tVg/LmOEcPSUIngbQPg2lG/2qAtfhs7PL+6o2XfgtOMQpwoIAl3M
+	oEzNXsTsDnMqDdOMWAMFWRaZm9wjsiryHnF1z/40LYFaq68lNEXXPFsGWsB/eAdNrij5NAWS6ue
+	B8cCV7HssP1QTU3UAPrTlcvt3WLaqn9V4EUtKoeqowctfEZY0jcuAzwRZ1a04TZy4G6xcg==
+X-Received: by 2002:a17:902:cec4:b0:2ea:192a:13b8 with SMTP id d9443c01a7336-2f49f529827mr12827245ad.20.1797076928729;
+        Sat, 12 Dec 2026 04:02:08 -0800 (PST)
+Received: from Vicious.localdomain ([103.37.82.147])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3078e42sm1922175ad.22.2026.12.12.04.02.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 04:02:08 -0800 (PST)
+From: Ashmit Kumar <work.ashmitkumar@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>
+Cc: David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	linux@analog.com,
+	linux-iio@vger.kernel.org,
+	linux-staging@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	xen-devel@lists.xenproject.org,
-	x86@kernel.org,
-	Sean Christopherson <seanjc@google.com>,
-	Paul Durrant <paul@xen.org>,
-	Vitaly Kuznetsov <vkuznets@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Juergen Gross <jgross@suse.com>,
-	Boris Ostrovsky <boris.ostrovsky@oracle.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Sascha Bischoff <Sascha.Bischoff@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Jack Allister <jalliste@amazon.com>,
-	Dongli Zhang <dongli.zhang@oracle.com>,
-	joe.jin@oracle.com,
-	David Woodhouse <dwmw@amazon.co.uk>
-Subject: Re: [PATCH v13 13/26] KVM: x86: Keep the master clock trustworthy while the VM has no vCPUs
-Date: Sat, 12 Dec 2026 12:56:48 +0100
-Message-ID: <20261212115650.1387749-1-pbonzini@redhat.com>
-In-Reply-To: <20261111180922.4177927-14-dwmw2@infradead.org>
-References: <20261111180922.4177927-1-dwmw2@infradead.org> <20261111180922.4177927-14-dwmw2@infradead.org>
+	Ashmit Kumar <work.ashmitkumar@gmail.com>
+Subject: [PATCH] staging: iio: addac: adt7316-spi: Fix DMA-unsafe stack buffers in SPI transfers
+Date: Sat, 12 Dec 2026 12:01:43 +0000
+Message-ID: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,174 +102,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-On Wed, 11 Nov 2026 10:09:09 -0800, David Woodhouse wrote:
-> +		/*
-> +		 * The generation's offset can be reused directly: it is in
-> +		 * this vCPU's scaling domain, because every generation is
-> +		 * opened by a vCPU (the initial VM-creation generation is
-> +		 * not matchable) and set_tsc_khz() derives the scaling
-> +		 * ratio deterministically from the kHz value, so two vCPUs
-> +		 * at the same frequency carry the same ratio.
-> +		 */
+In adt7316_spi_multi_read() and adt7316_spi_multi_write(), stack-allocated
+buffers (cmd and buf) are passed directly to spi_write(). Because SPI
+controllers may perform DMA directly on spi_write() buffers, passing stack
+memory is not DMA-safe and can trigger DMA-API warnings or corrupt memory
+when CONFIG_VMAP_STACK is enabled.
 
-Comment belongs much earlier in the series?
+Replace both spi_write() calls with spi_write_then_read(), which uses an
+internal DMA-safe bounce buffer.
 
-> +	/*
-> +	 * While the VM has no vCPUs, nothing can refresh the snapshot
-> +	 * after a host suspend resets the TSC (both the resume
-> +	 * compensation and the clocksource notifier work through vCPUs),
-> +	 * and firmware may re-init the TSC to an arbitrary value —
-> +	 * including one below master_cycle_now, which would underflow the
-> +	 * delta. Sanity-check the snapshot against the raw clock in that
-> +	 * window, and use the fallback clock rather than return a
+Signed-off-by: Ashmit Kumar <work.ashmitkumar@gmail.com>
+---
+ drivers/staging/iio/addac/adt7316-spi.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-s/in that window/while online_vcpus is 0/
-
-> +	 * discontinuity flagged KVM_CLOCK_TSC_STABLE.  Both sides of the
-> +	 * comparison derive from one coherent {ns, TSC} sample, so a
-> +	 * preempted reader cannot fake a discrepancy.
-
-What does that even mean?!?
-
-Something like "and use the fallback clock if the snapshot and the raw
-clock disagree.  This is better than causing the clock to jump while
-KVM_CLOCK_STABLE is set."  I guess.
-
-The second part could be "Both sides of the comparison must derive from
-one coherent {ns, TSC} sample, because the reader could be preempted here".
-But that'd be just stupid to do.  Drop it.
-
-> +	 * the first vCPU's creation can see online_vcpus already raised
-> +	 * before the postcreate refresh has run and skip the check
-> +	 * against a still-stale snapshot; that narrow window existed in
-> +	 * full before the check did.) Once vCPUs exist
-> +	 * the check must not run: the raw clock's and the masterclock's
-> +	 * multipliers quantize the frequency differently, drifting apart
-> +	 * by ~0.1ppm, which would trip a 1-second threshold after a few
-> +	 * months of an undisturbed snapshot and make the host-side clock
-> +	 * jump while the guest's pvclock sails on.
-
-Ok.
-
-> +	 * A VM genuinely parked
-> +	 * with no vCPUs for those months serves the fallback clock from
-> +	 * then on — the conservative direction for a snapshot that old.
-
-s/serves/uses/ and no f***ing em-dash.  Again, either this is Claude
-or we found who taught it how to write comments—you. ಠ_ಠ
-
-> +	 */
-> +	if (unlikely(!atomic_read(&kvm->online_vcpus))) {
-> +		u64 chk_tsc, delta;
-> +		s64 chk_ns, diff;
-> +
-> +		if (!kvm_get_time_and_clockread(&chk_ns, &chk_tsc))
-> +			return false;
-> +
-> +		delta = chk_tsc - ka->master_cycle_now;
-> +		if (kvm_caps.has_tsc_control)
-> +			delta = kvm_scale_tsc(delta,
-> +					      ka->master_tsc_scaling_ratio);
-> +		/*
-> +		 * Two-sided compare rather than abs(): abs(S64_MIN) is
-> +		 * S64_MIN again, which would fail open on that one value.
-> +		 */
-
-Pointless since you could do (u64)abs(delta) > NSEC_PER_SEC and that
-would handle S64_MIN.  Drop the comment.
-
-> @@ -10039,8 +10094,19 @@ void kvm_arch_vcpu_postcreate(struct kvm_vcpu *vcpu)
->  	}
->  	vcpu_load(vcpu);
->  	kvm_synchronize_tsc(vcpu, NULL, false);
-> -	if (kvm_check_request(KVM_REQ_MASTERCLOCK_UPDATE, vcpu))
-> +
-> +	/*
-> +	 * Refresh the VM-creation masterclock snapshot (see
-> +	 * kvm_arch_init_vm), synchronously so that it is valid even for
-> +	 * userspace which queries the clock before ever running a vCPU.
-> +	 * Likewise service any masterclock update the synchronization
-> +	 * above requested on this vCPU, which would otherwise languish
-> +	 * until it first enters the guest.
-> +	 */
-> +	if (kvm_check_request(KVM_REQ_MASTERCLOCK_UPDATE, vcpu) ||
-> +	    vcpu->vcpu_idx == 0)
->  		kvm_update_masterclock(vcpu->kvm, NULL);
-> +
->  	vcpu_put(vcpu);
->  
->  	/* poll control enabled by default */
-> @@ -10510,9 +10576,13 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
->  	seqcount_raw_spinlock_init(&kvm->arch.pvclock_sc, &kvm->arch.tsc_write_lock);
->  	ratelimit_state_init(&kvm->arch.kvmclock_update_rs, HZ, 10);
->  	ratelimit_set_flags(&kvm->arch.kvmclock_update_rs, RATELIMIT_MSG_ON_RELEASE);
-> -	kvm->arch.kvmclock_offset = -get_kvmclock_base_ns();
-> -	kvm->arch.all_vcpus_matched_freq = true;
->  
-> +	kvm->arch.default_tsc_khz = max_tsc_khz ? : tsc_khz;
-> +	kvm->arch.apic_bus_cycle_ns = APIC_BUS_CYCLE_NS_DEFAULT;
-> +	kvm->arch.guest_can_read_msr_platform_info = true;
-> +	kvm->arch.enable_pmu = enable_pmu && !kvm->arch.has_protected_pmu;
-> +
-> +	kvm->arch.all_vcpus_matched_freq = true;
->  	/*
->  	 * Start with all (zero) vCPUs considered matched, so that a VM whose
->  	 * vCPUs never reach kvm_track_tsc_matching() — notably when the guest
-> @@ -10529,14 +10599,30 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
->  	kvm->arch.cur_tsc_scaling_ratio = kvm_caps.default_tsc_scaling_ratio;
->  
->  	raw_spin_lock_irqsave(&kvm->arch.tsc_write_lock, flags);
-> +
-> +	/*
-> +	 * Take the master clock snapshot now, so that KVM_GET_CLOCK works
-> +	 * before any vCPU exists. It is refreshed again when the first
-> +	 * vCPU is created, in case the host clocksource changed (and
-> +	 * changed back) in between: pvclock_gtod_update_fn() does not
-> +	 * notify a VM with no vCPUs.
-> +	 *
-> +	 * No TSC generation is established here: cur_tsc_khz stays zero,
-> +	 * which no vCPU frequency ever equals, so the first vCPU opens
-> +	 * its own generation with its TSC starting at zero, exactly as
-> +	 * it always has.
-
-No comments referring to the past.  Add it to your skill.
-
-> +	 *  Letting it match a VM-creation generation would
-> +	 * make the first vCPU's TSC start at the cycles elapsed since
-> +	 * KVM_CREATE_VM — a silent guest-visible change over an unbounded
-> +	 * window — and would hand it a stale offset when a host suspend
-> +	 * reset the TSC in between, since the backwards-TSC compensation
-> +	 * in kvm_arch_enable_virtualization_cpu() detects the jump only
-> +	 * through existing vCPUs.
-
-Again, why does it have to be so verbose?
-
-"Leave the TSC generation to zero; because cur_tsc_khz is zero, the
-first vCPU will start the first actual generation and the TSC (unless
-it is protected) will be set to 0 at that time, rather than ticking
-from VM creation."  That's it.  As in other cases, no need to describe
-the mountain of consequences coming from a wrong choice.
-
-Paolo
-
-> +	 */
-> +	kvm->arch.kvmclock_offset = -get_kvmclock_base_ns();
-> +
->  	pvclock_update_vm_gtod_copy(kvm);
->  	raw_spin_unlock_irqrestore(&kvm->arch.tsc_write_lock, flags);
->  
-> -	kvm->arch.default_tsc_khz = max_tsc_khz ? : tsc_khz;
-> -	kvm->arch.apic_bus_cycle_ns = APIC_BUS_CYCLE_NS_DEFAULT;
-> -	kvm->arch.guest_can_read_msr_platform_info = true;
-> -	kvm->arch.enable_pmu = enable_pmu && !kvm->arch.has_protected_pmu;
-> -
->  #if IS_ENABLED(CONFIG_HYPERV)
->  	spin_lock_init(&kvm->arch.hv_root_tdp_lock);
->  	kvm->arch.hv_root_tdp = INVALID_PAGE;
-> -- 
-> 2.43.0
+diff --git a/drivers/staging/iio/addac/adt7316-spi.c b/drivers/staging/iio/addac/adt7316-spi.c
+index 459dd7416b1d..92836075e2c7 100644
+--- a/drivers/staging/iio/addac/adt7316-spi.c
++++ b/drivers/staging/iio/addac/adt7316-spi.c
+@@ -34,7 +34,7 @@ static int adt7316_spi_multi_read(void *client, u8 reg, u8 count, u8 *data)
+ 	cmd[0] = ADT7316_SPI_CMD_WRITE;
+ 	cmd[1] = reg;
+ 
+-	ret = spi_write(spi_dev, cmd, 2);
++	ret = spi_write_then_read(spi_dev, cmd, 2, NULL, 0);
+ 	if (ret < 0) {
+ 		dev_err(&spi_dev->dev, "SPI fail to select reg\n");
+ 		return ret;
+@@ -65,7 +65,7 @@ static int adt7316_spi_multi_write(void *client, u8 reg, u8 count, u8 *data)
+ 	for (i = 0; i < count; i++)
+ 		buf[i + 2] = data[i];
+ 
+-	ret = spi_write(spi_dev, buf, count + 2);
++	ret = spi_write_then_read(spi_dev, buf, count + 2, NULL, 0);
+ 	if (ret < 0) {
+ 		dev_err(&spi_dev->dev, "SPI write error\n");
+ 		return ret;
+-- 
+2.43.0
 
