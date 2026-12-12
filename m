@@ -1,98 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797116452;
-	b=mtssg/uTTT2U1H1vZN4AefRujkT2bJxXA7MNgMVUvfYXgOMjIAlftHYT+8angjiKmebH
-	 vnHEpuTA1uSI2u7HxsroJjZc84G+HufrB63WclvET+8hR+YTtmAdir3A65JQdR14MFb5Y
-	 Nn93hobNFc+7JWQZHVQFAP5e3KueImqm5IGiuca4kklib6VRiUVxolFOAs/G2k6jGTKXL
-	 1pSQ+2USWDomMotkB+xcAER9NjvmBRjCQ+lJDD58ASIFC12MeVmqTqfuVpIYsfSy1LpS+
-	 CKb6s0SPnsLS7o3Y9s+rL2vFOxiGO+slksWE5z269kNAsritrlD733DIV0AXe4QUPNg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797116452;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=STR80q5VHwE+2qvupUN61kGTQp5mvwo9Hjibwgk3kpQ=;
-	b=NraqHyAQyXTFsMevwLHalyyoBAGuMef1jqrCTRSNSx/QtMaXBvaUi9SGQW78BAPTWQo0
-	 lTSneZH4esMTby2xUlxaT1SBdEgEXmsU4QeL2iWff9XhqU50MwkGlInBeFOGoT03H7j2L
-	 Az9w4lrJ7YlJCMd7IZGxpVzFG6p08HEabhF4XnsC7h28F8Y+hmQllcOShbkCSEXyt+/4U
-	 uKBtN/70EoCTfp/97OLQ7yUXZIcluFVUQZuyMx4yQrf+V2zGFepb0AfezCrmSP3kL+XcO
-	 USwVw2zYODuR4NQk3ASfvXCY9/dDJaK6nHyjBrcLJTRwt/Y5tfJNpEdqWDy69TyWEGQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDDVLsZL;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797116546;
+	b=czS0gcFehRNCBkvLa1GmT9Z3P8Cd4A879b2wmQntbiP+tM2Zia99dFLnU7p66VwvGqcj
+	 CqgZUQjfj4tE6ejXy7EH8QuncFX6j2k+K1V/vyugv/gES0uB47D9E3QVYokcLmPLPLElM
+	 H+J086dg90zAvdBTKgy4Ms+kgKb/Xz9ClOi+7KWup79ZbkMbl6K1QOpHE64474vKnAf7i
+	 T8tLtarauUQqI/T4bjp7+HX6BjvOjznPB5Vd52V0y6WNEN6rTlUty3BzmCWcthB3enAEl
+	 GBvl7CSA5qPzzPNKc9lp++yXafGi0h+FmqEvCCcmfirCMuHEW5ehXQHvkyHX9L4L4kw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797116546;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=Cpfc+lmMdjPmoDS7Uh/fpdagigzZzZaQdYD6PzVuC2c=;
+	b=L/0PUjLd7Yuk044ZxR2uvLLKHYnY07Jn9iWIrVy4gPrG7Us0k5QuHJ66ivxKxJ78pxCx
+	 vC1lY1GGApvQ7sBU4H1Z3+WheyOsZgXwEDuh31+r1m9npv6J2QGo0QWxeLof9GwTLUHtb
+	 oS26zuPobAQO+/q+MelcL6eglSU66ckEGsKm8Sqcoj9a9naSP5oqqo5jqi7yTlf6oS8xK
+	 l6Nr1Ixb8VwoTOOfpXdzUJ1WPLC7nJAdTkW7gtHVdmrrMf5BviSFrfqW2X1TzQ87spwce
+	 oXZuEUJiZdIBuTChUfwmFzXBAAMzsQeg94mESWOfMCtP6hNNBAwJoTjVF8pkH23gJZg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U0csJWOB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 31F5B606A681;
-	Sat, 12 Dec 2026 23:00:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABEC0606A327;
+	Sat, 12 Dec 2026 23:02:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDDVLsZL
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DD99C1F01564;
-	Sat, 12 Dec 2026 23:00:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U0csJWOB
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797116546;
+	b=fX74JKm6d9dkaBtpLQQ8u7Qv3WXdWn6MY6VX1VF7BgxVuh9kv8KnKBxnPdwNnb3h1pIg
+	 YT8XX697MYXVXu43yXoV1oI+tFwe9g+InVNodvPnRBQRsp/x0Fz5O1krzXQjKhbRX/RUO
+	 5nyxQnppaCtydQLDSQbUSX6xZJkaalEuqJX1YVY2XwFA3W91qXr3V7J2uvqfmEK+5EkFs
+	 VgZerAN1EanZdRGbex9ol8uDpt63W3Ad34f3fAIre47D+hxS5wJ+ch7ZDvOn2M6n00VKF
+	 SrppSShLmJihJsOZNaFI6iLLN65XsG3CWhXaEXVMIHZtuNRsBX4MU2H7eEWU6YHU6BA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797116546;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Cpfc+lmMdjPmoDS7Uh/fpdagigzZzZaQdYD6PzVuC2c=;
+	b=sSdjP5INq5AJY+9t11IFiYwv3agbSaLjG27I9RWFwPbMcEqL0TJo2jWBoMNWVV8UUNAu
+	 vGVgXQpGi2l8N082z+JPaJA44MVK0ZkoIvSBHVP5SfVpaAYFy96ssjjxbukyof8UqnONk
+	 W3+IZBekoRFSwWF78dBvtaFVHIFkMawGdwkgM1vUaPeg9jnXTdYILZeDOjeSV+JXTSlU7
+	 JjZXYB/ZEsMKunjZfZLPPFlhnFcSbgDTfJ0nH3T5Pit/84mkvew8KBruQ35TmUXdNTmYg
+	 xL4VxHB248fjYtrhls+/+5c9ierySvdGKmsvG1V3r4CBPviEATaou0HnNdefJi8CEAw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E09CB1F00936;
+	Sat, 12 Dec 2026 23:02:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797116451;
-	bh=STR80q5VHwE+2qvupUN61kGTQp5mvwo9Hjibwgk3kpQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LDDVLsZLu19y/KgQDHkeHfCJB01URi8Lgj7pdLYKRv6F+SffIT83uzqekT8kq5zNF
-	 OGVsY76rJfQ2gl5pOvznaY718V8Tn7d47hYLW2MRdPmLsOjEy3gNO/AnSKZWw9Js4U
-	 1XC9DXraLsWfg3UvzUw8/5GG351emC4n97zV51kkwNnnLYLr7BUdNyq/SGr4h9k353
-	 t5fQenvh6I/MMDEeim+avokJitC3WLuFoGSo1nzISB7SSRewL7JcFJQuk82N7Jkz5/
-	 X1W0gx/ZAlHgCyaZeh0QBfBu7lApHsQXI2QOR+U2m65TLSmHShM1V/a81smQvd8XpK
-	 oX0KhSspT47gQ==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	linux-afs@lists.infradead.org,
-	linux-cifs@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-nfs@vger.kernel.org,
-	linux-s390@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Anna Schumaker <anna@kernel.org>,
-	Benjamin Coddington <bcodding@hammerspace.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Christoph Hellwig <hch@lst.de>,
-	David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	James Bottomley <James.Bottomley@HansenPartnership.com>,
-	James Morris <jmorris@namei.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Keith Busch <kbusch@kernel.org>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	=?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Simon Horman <horms@kernel.org>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Tom Talpey <tom@talpey.com>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH v8 13/14] KEYS: Pin the backing kernel module for a key type
-Date: Sun, 13 Dec 2026 00:56:51 +0200
-Message-ID: <20261212225653.4053928-14-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261212225653.4053928-1-jarkko@kernel.org>
-References: <20261212225653.4053928-1-jarkko@kernel.org>
+	s=k20260515; t=1797116546;
+	bh=Cpfc+lmMdjPmoDS7Uh/fpdagigzZzZaQdYD6PzVuC2c=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=U0csJWOBRkHCgLf0cn6KHqmSJH4wb2JAuZmC3qoV6Dtevp9t0O7q1yiKypyhZsFN6
+	 Hn268KgVx+16cMHXMasHA2KMZq7IAs4tBk/cr1exTDXE2xksE4ebGvpkDtIABAqN2i
+	 8clROa8d879g1CPAT4pxHEufMGmp+9yDqGQRY72tPycqpETFLhiYGA/t/buR9R6OzC
+	 ePPbysSEOCr4leOTtn8ep88CzT6+awfFo8fWngQs80M1MFecuVSitlHynaH0PfFgaG
+	 z50lxrWnKV1LroqW3TmPwE6r5CJxU9Vw0xudNgLHYgqSO71khIBGagCaVDD8M/TlA0
+	 6Glz58LBMsmIA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3CBA15310E;
+	Sat, 12 Dec 2026 23:02:25 +0000 (UTC)
+From: Zhengyi Zhang via B4 Relay <devnull+zhang.zhengyi.b1.s.mail.nagoya-u.ac.jp@kernel.org>
+Subject: [PATCH 0/2] uprobes/x86: Emulate ENDBR as NOP
+Date: Sun, 13 Dec 2026 08:02:18 +0900
+Message-Id: <20261213-uprobe-endbr-v1-0-fc7927b91c41@s.mail.nagoya-u.ac.jp>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,344 +83,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAHrSHWsC/x3MQQqAIBBA0avIrBNyLKGuEi0yx5qNxUgRSHdPW
+ r7F/wUyCVOGURUQujnzkSpMo2Ddl7SR5lAN2KIzaKy+Tjk8aUrBi3ZoMWJHbT84qMkpFPn5d9P
+ 8vh+SeUaxXgAAAA==
+X-Change-ID: 20261213-uprobe-endbr-6232f24e0596
+To: Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+ Peter Zijlstra <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+ "H. Peter Anvin" <hpa@zytor.com>, Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+ Eduard Zingerman <eddyz87@gmail.com>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ Zhengyi Zhang <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797116544; l=2763;
+ i=zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp; s=20261213;
+ h=from:subject:message-id;
+ bh=N4gczWNk5Q+nqHrUNR++UoCWPvYf1y8Ex6PZZtmV3yA=;
+ b=k0EbxrntsYAR7yAo9SdBD3v936UUOoLlaSHpMb73qztuUFwt9HHc6etiRnFlY1OLODKfnXt6C
+ Vbh7zRwlTMSD27sUOLGoYYKv29nKd+KKYsVZSWb9vFQJYQtk9OEu3e5
+X-Developer-Key: i=zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp; a=ed25519;
+ pk=aKfDhjcFRLCdA0l1j8nexj59aNDwIexoZawys+SGsOM=
+X-Endpoint-Received: by B4 Relay for
+ zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp/20261213 with auth_id=1858
+X-Original-From: Zhengyi Zhang <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>
+Reply-To: zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp
 
-Add the owner field (populated with THIS_MODULE) to struct key_type.
+On distributions that build user space with -fcf-protection (Fedora,
+Ubuntu), almost every function starts with ENDBR64, so a uprobe on a
+function entry single-steps ENDBR64 out of line on every hit. Commit
+e7ed9d9bd037 ("uprobes/x86: Emulate push insns for uprobe on x86")
+emulated push because it was the typical first instruction of a
+function; with ENDBR64 in front, that emulation no longer applies at
+function entries. The uprobe trigger benchmarks do not show the cost,
+because their targets are built with __nocf_check since commit
+af8d27bf15c8 ("selftests/bpf: Mark uprobe trigger functions with
+nocf_check attribute").
 
-Pin the module in key_alloc() and keyring_restrict(), and release both
-key and restriction module references in key_gc_unused_keys() under RCU
-read lock after freeing the key.
+Patch 1 emulates ENDBR64 and ENDBR32 like a NOP. This is valid as long
+as the kernel does not support indirect branch tracking for user space;
+the comment in the patch says what has to change if it ever does.
 
-Keep the restriction type under RCU protection on keyring allocation
-failure too, until its key count reflects the dropped module reference.
+Patch 2 adds uprobe-endbr and uretprobe-endbr to the trigger benchmarks.
+Patch 1 does not depend on it and can be applied on its own.
 
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+In a KVM guest on an i5-1240P host, uprobe-endbr goes from 0.38 to
+3.15 M/s and uretprobe-endbr from 0.34 to 2.03 M/s, the same as the
+-nop targets; patch 1 has the table and a bare-metal comparison.
+
+Other testing, in the same guest:
+- The uprobe-related BPF selftests (attach_probe, uprobe,
+  uprobe_autoattach, uprobe_multi_test, uprobe_syscall, uretprobe_stack,
+  usdt) pass on a lockdep kernel; uretprobe_shadow_stack is skipped
+  because the guest has no CET.
+- A tracefs uprobe on a function starting with ENDBR32 in a 32-bit task,
+  and on one starting with ENDBR64 in a 64-bit task: 2.9-4.6 and
+  2.7-4.5 us per probed call before, 0.42-0.64 and 0.38-0.40 us after.
+  Every hit is counted, and every call, direct or through a function
+  pointer, returns the right value.
+Not tested: the patched kernel on bare metal.
+
+Of the FUNC symbols in the Ubuntu 24.04 and Fedora 42 base images, 100%
+and 98.6% start with ENDBR64.
+
+An AI assistant (Claude Opus 5.5) drafted the patches and changelogs and
+ran the tests; I reviewed and revised everything.
+
+Based on tip/perf/core (9ab83cacdf).
+
 ---
- include/linux/key-type.h |  6 ++++-
- security/keys/gc.c       | 20 ++++++++++++++--
- security/keys/key.c      | 49 ++++++++++++++++++++++++++++------------
- security/keys/keyring.c  | 35 ++++++++++++++++++++++------
- 4 files changed, 86 insertions(+), 24 deletions(-)
+Zhengyi Zhang (2):
+      uprobes/x86: Emulate ENDBR as NOP
+      selftests/bpf: Add uprobe trigger benchmarks on ENDBR64
 
-diff --git a/include/linux/key-type.h b/include/linux/key-type.h
-index ca73de01628f..ebb0efda57c8 100644
---- a/include/linux/key-type.h
-+++ b/include/linux/key-type.h
-@@ -10,9 +10,11 @@
- 
- #include <linux/key.h>
- #include <linux/errno.h>
-+#include <linux/init.h>
- 
- #ifdef CONFIG_KEYS
- 
-+struct module;
- struct kernel_pkey_query;
- struct kernel_pkey_params;
- 
-@@ -163,13 +165,15 @@ struct key_type {
- 	/* internal fields */
- 	atomic_t		nr_keys;	/* Number of allocated keys */
- 	atomic_t		gc_pending;	/* Unreferenced keys pending GC */
-+	struct module		*owner;
- 	struct list_head	link;		/* link in types list */
- 	struct lock_class_key	lock_class;	/* key->sem lock class */
- } __randomize_layout;
- 
- extern struct key_type key_type_keyring;
- 
--extern int register_key_type(struct key_type *ktype);
-+int __register_key_type(struct key_type *ktype, struct module *owner);
-+#define register_key_type(ktype) __register_key_type(ktype, THIS_MODULE)
- extern void unregister_key_type(struct key_type *ktype);
- 
- extern int key_payload_reserve(struct key *key, size_t datalen);
-diff --git a/security/keys/gc.c b/security/keys/gc.c
-index a0999bd4066a..cb10e075da34 100644
---- a/security/keys/gc.c
-+++ b/security/keys/gc.c
-@@ -7,6 +7,7 @@
- 
- #include <linux/mutex.h>
- #include <linux/slab.h>
-+#include <linux/module.h>
- #include <linux/security.h>
- #include <keys/keyring-type.h>
- #include "internal.h"
-@@ -169,8 +170,11 @@ static noinline void key_gc_unused_keys(struct list_head *keys)
- 		struct key *key =
- 			list_entry(keys->next, struct key, graveyard_link);
- 		struct key_type *type = key->type;
-+		struct module *owner = type->owner;
- 		struct key_type *restrict_type =
- 			key->restrict_link ? key->restrict_link->keytype : NULL;
-+		struct module *restrict_owner =
-+			restrict_type ? restrict_type->owner : NULL;
- 		short state = key->state;
- 
- 		list_del(&key->graveyard_link);
-@@ -184,8 +188,13 @@ static noinline void key_gc_unused_keys(struct list_head *keys)
- #endif
- 
- 		/* Throw away the key data if the key is instantiated */
--		if (state == KEY_IS_POSITIVE && type->destroy)
--			type->destroy(key);
-+		if (state == KEY_IS_POSITIVE) {
-+			if (type->destroy)
-+				type->destroy(key);
-+		} else if (key->restrict_link) {
-+			key_put(key->restrict_link->key);
-+			kfree(key->restrict_link);
-+		}
- 
- 		security_key_free(key);
- 
-@@ -199,12 +208,18 @@ static noinline void key_gc_unused_keys(struct list_head *keys)
- 
- 		memzero_explicit(key, sizeof(*key));
- 		kmem_cache_free(key_jar, key);
-+
-+		/* Keep types mapped across free_module()'s synchronize_rcu(). */
-+		rcu_read_lock();
- 		if (restrict_type) {
-+			module_put(restrict_owner);
- 			atomic_dec_return_release(&restrict_type->nr_keys);
- 			atomic_dec_return_release(&restrict_type->gc_pending);
- 		}
-+		module_put(owner);
- 		atomic_dec_return_release(&type->nr_keys);
- 		atomic_dec_return_release(&type->gc_pending);
-+		rcu_read_unlock();
- 	}
- }
- 
-@@ -554,6 +569,7 @@ static void key_garbage_collector(struct work_struct *work)
- 	kdebug("destroy key %d", key->serial);
- 	down_write(&key->sem);
- 	atomic_inc(&key_type_dead.nr_keys);
-+	module_put(key_gc_dead_keytype->owner);
- 	atomic_dec_return_release(&key_gc_dead_keytype->nr_keys);
- 	key->type = &key_type_dead;
- 	if (key_gc_dead_keytype->destroy)
-diff --git a/security/keys/key.c b/security/keys/key.c
-index c9aa72d23d34..a6ac676da4bd 100644
---- a/security/keys/key.c
-+++ b/security/keys/key.c
-@@ -7,6 +7,7 @@
- 
- #include <linux/export.h>
- #include <linux/init.h>
-+#include <linux/module.h>
- #include <linux/poison.h>
- #include <linux/sched.h>
- #include <linux/slab.h>
-@@ -234,21 +235,32 @@ struct key *key_alloc(struct key_type *type, const char *desc,
- 
- 	key = ERR_PTR(-EINVAL);
- 	if (!desc || !*desc)
--		goto error;
-+		goto out;
- 	if (restrict_link && type != &key_type_keyring)
--		goto error;
-+		goto out;
-+
-+	if (!try_module_get(type->owner)) {
-+		key = ERR_PTR(-ENOENT);
-+		goto out;
-+	}
-+
-+	if (restrict_link && restrict_link->keytype &&
-+	    !try_module_get(restrict_link->keytype->owner)) {
-+		key = ERR_PTR(-ENOENT);
-+		goto out_put_module;
-+	}
- 
- 	if (type->vet_description) {
- 		ret = type->vet_description(desc);
- 		if (ret < 0) {
- 			key = ERR_PTR(ret);
--			goto error;
-+			goto out_put_restrict_module;
- 		}
- 	}
- 
- 	desclen = strlen(desc);
- 	if (desclen >= KEY_MAX_DESC_SIZE)
--		goto error;
-+		goto out_put_restrict_module;
- 	quotalen = desclen + 1 + type->def_datalen;
- 
- 	/* get hold of the key tracking for this user */
-@@ -328,8 +340,6 @@ struct key *key_alloc(struct key_type *type, const char *desc,
- 	if (restrict_link && restrict_link->keytype)
- 		atomic_inc(&restrict_link->keytype->nr_keys);
- 	key_alloc_serial(key);
--
--error:
- 	return key;
- 
- security_error:
-@@ -343,7 +353,7 @@ struct key *key_alloc(struct key_type *type, const char *desc,
- 	}
- 	key_user_put(user);
- 	key = ERR_PTR(ret);
--	goto error;
-+	goto out_put_restrict_module;
- 
- no_memory_3:
- 	kmem_cache_free(key_jar, key);
-@@ -357,13 +367,22 @@ struct key *key_alloc(struct key_type *type, const char *desc,
- 	key_user_put(user);
- no_memory_1:
- 	key = ERR_PTR(-ENOMEM);
--	goto error;
-+	goto out_put_restrict_module;
- 
- no_quota:
- 	spin_unlock_irqrestore(&user->lock, irqflags);
- 	key_user_put(user);
- 	key = ERR_PTR(-EDQUOT);
--	goto error;
-+
-+out_put_restrict_module:
-+	if (restrict_link && restrict_link->keytype)
-+		module_put(restrict_link->keytype->owner);
-+
-+out_put_module:
-+	module_put(type->owner);
-+
-+out:
-+	return key;
- }
- EXPORT_SYMBOL(key_alloc);
- 
-@@ -1311,20 +1330,19 @@ int generic_key_instantiate(struct key *key, struct key_preparsed_payload *prep)
- EXPORT_SYMBOL(generic_key_instantiate);
- 
- /**
-- * register_key_type - Register a type of key.
-+ * __register_key_type - Register a type of key.
-  * @ktype: The new key type.
-+ * @owner: Module owning the key type.
-  *
-  * Register a new key type.
-  *
-  * Returns 0 on success or -EEXIST if a type of this name already exists.
-  */
--int register_key_type(struct key_type *ktype)
-+int __register_key_type(struct key_type *ktype, struct module *owner)
- {
- 	struct key_type *p;
- 	int ret;
- 
--	memset(&ktype->lock_class, 0, sizeof(ktype->lock_class));
--
- 	ret = -EEXIST;
- 	down_write(&key_types_sem);
- 
-@@ -1334,6 +1352,9 @@ int register_key_type(struct key_type *ktype)
- 			goto out;
- 	}
- 
-+	memset(&ktype->lock_class, 0, sizeof(ktype->lock_class));
-+	ktype->owner = owner;
-+
- 	/* store the type */
- 	list_add(&ktype->link, &key_types_list);
- 
-@@ -1344,7 +1365,7 @@ int register_key_type(struct key_type *ktype)
- 	up_write(&key_types_sem);
- 	return ret;
- }
--EXPORT_SYMBOL(register_key_type);
-+EXPORT_SYMBOL(__register_key_type);
- 
- /**
-  * unregister_key_type - Unregister a type of key.
-diff --git a/security/keys/keyring.c b/security/keys/keyring.c
-index 6f2a819fe094..a759463b37b0 100644
---- a/security/keys/keyring.c
-+++ b/security/keys/keyring.c
-@@ -7,6 +7,7 @@
- 
- #include <linux/export.h>
- #include <linux/init.h>
-+#include <linux/module.h>
- #include <linux/sched.h>
- #include <linux/slab.h>
- #include <linux/security.h>
-@@ -493,8 +494,12 @@ struct key *keyring_alloc(const char *description, kuid_t uid, kgid_t gid,
- 	if (!IS_ERR(keyring)) {
- 		ret = key_instantiate_and_link(keyring, NULL, 0, dest, NULL);
- 		if (ret < 0) {
--			if (restrict_link && restrict_link->keytype)
-+			if (restrict_link && restrict_link->keytype) {
-+				rcu_read_lock();
-+				module_put(restrict_link->keytype->owner);
- 				atomic_dec_return_release(&restrict_link->keytype->nr_keys);
-+				rcu_read_unlock();
-+			}
- 			keyring->restrict_link = NULL;
- 			key_put(keyring);
- 			keyring = ERR_PTR(ret);
-@@ -923,7 +928,7 @@ int keyring_restrict(key_ref_t keyring_ref, const char *type,
- 
- 		if (!restrict_type->lookup_restriction) {
- 			ret = -ENOENT;
--			goto error;
-+			goto out;
- 		}
- 
- 		restrict_link = restrict_type->lookup_restriction(restriction);
-@@ -931,7 +936,13 @@ int keyring_restrict(key_ref_t keyring_ref, const char *type,
- 
- 	if (IS_ERR(restrict_link)) {
- 		ret = PTR_ERR(restrict_link);
--		goto error;
-+		goto out;
-+	}
-+
-+	if (restrict_link && restrict_link->keytype &&
-+	    !try_module_get(restrict_link->keytype->owner)) {
-+		ret = -ENOENT;
-+		goto out_free_restriction;
- 	}
- 
- 	down_write(&keyring->sem);
-@@ -951,12 +962,21 @@ int keyring_restrict(key_ref_t keyring_ref, const char *type,
- 	up_write(&keyring_serialise_restrict_sem);
- 	up_write(&keyring->sem);
- 
--	if (ret < 0) {
-+	if (ret < 0)
-+		goto out_put_module;
-+
-+	goto out;
-+
-+out_put_module:
-+	if (restrict_link && restrict_link->keytype)
-+		module_put(restrict_link->keytype->owner);
-+
-+out_free_restriction:
-+	if (restrict_link)
- 		key_put(restrict_link->key);
--		kfree(restrict_link);
--	}
-+	kfree(restrict_link);
- 
--error:
-+out:
- 	if (restrict_type)
- 		key_type_put(restrict_type);
- 
-@@ -1722,6 +1742,7 @@ void keyring_restriction_gc(struct key *keyring, struct key_type *dead_type)
- 
- 		key_put(keyres->key);
- 		keyres->key = NULL;
-+		module_put(dead_type->owner);
- 		atomic_dec_return_release(&dead_type->nr_keys);
- 		keyres->keytype = NULL;
- 	}
+ arch/x86/kernel/uprobes.c                          | 30 +++++++++++++++++++++-
+ tools/testing/selftests/bpf/bench.c                |  4 +++
+ tools/testing/selftests/bpf/benchs/bench_trigger.c | 30 ++++++++++++++++++++++
+ .../selftests/bpf/benchs/run_bench_uprobes.sh      |  3 ++-
+ 4 files changed, 65 insertions(+), 2 deletions(-)
+---
+base-commit: 9ab83cacdf4ce4e00c2240dd2e748166f6132b89
+change-id: 20261213-uprobe-endbr-6232f24e0596
+
+Best regards,
 -- 
-2.47.3
+Zhengyi Zhang <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>
+
 
