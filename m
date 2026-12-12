@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797087488;
-	b=ObPAHs6GbN3i3tG4xd8MMm30YoYc+9oOwrh+IILcSkYdHiBurhxibB/abrn+bUXC+LVN
-	 9HHL2vncrcHaxmPw4NYnEg76jVQwfSLrsjWjYGrWXh0vm8t4VH0X4R9IrjVbJjkxvG9Va
-	 I8IM5DOQikuAamnPLsDQXiLWkDbHwsKBqyN0r3xNBhuKkchobzWRiNVbQdeRGJ1lSpaBI
-	 THP67vuunMGTpqELf0c5CHa79c55nK4ve/eZSRgaQzDE6rZe2G63k3kSoxYhO0YXJDL4/
-	 Rb1p9aV0InPbJedVF1XbqWySF70B5S2tp6YxmpDI2r5NPkRqoPICvBnp22C0MW8w8rw==
+	b=KYFTbr2jWrkUd/3E+aZh59Lv5BZjTgLGuCykfJMEZKdifAry3kRrp0sU4Ju/0+1t2lUV
+	 7kFBgSctdI2a7RLcS7gnn4ZSX2jmDHmKMxy7dQeipB1NRMdmzArT6QyRB0Ut6V07riGg/
+	 Xd7RdiE3wAJb01HWAi2lWfRYYoBwCWFxJUevbRiougpV3gP5v7+NuH4F1ZSZrGkJ9XX2C
+	 HtA3ZWbu35gWIx59nme1tTOsX+lxo43yughOnlSqe8R2k8yPJlempTb6NbT9zFIvYy/2A
+	 pqrVZrJHzQbyv63Z20dguiV3ptsBfnYZtMXoBXIwKS7HRQf16oI0ukAMZ3OQfzIif9w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797087488;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=HtGezZacsqpY3t2bzAkus/n1GdmVf5iSTBXKPIQPg/4=;
-	b=ObHNYzQFILkszXRJxBSrpO1ZsrGyAo8Q+UVTi3zF2bBIgNkbcKKEfV9N0jxDgV/4kXwD
-	 BgvU+0OCItJLRwRL5KlPW3KUG2ZE8dQ+tJkjyJbJftcJWd0CSJXA5lGsPri+G2/6avs2j
-	 3+tg0Em7Yi5zZqKFlDsiwV8w4h5Sv5oApt8qIH23PMi9b1TG6pjhU6bEi35z8Fc46t9SK
-	 N4BY3nMMVBA8KotFS/97OR0MuobWluiSAfBNAnh2F6UgKfALdK2igeSi7edY92zI6IV+7
-	 pP9LkVAyrH0WMb9uq21hX7G0E23UjDipi36OW4Yer0M42qvvTIamGTJujYkXSyo7isA==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Fl84nBq7TrjaZtosvJTT4MOHa6hcCKzBEhaF+hAoDLY=;
+	b=y6lavFVRLF8wm9O19BILdzi94lHMfWG8uV0SApFpjEoAH05HrlhljmBt9pzg1i8SYVyM
+	 xQBBrz2hUdp7q2YLzWXOLTyTWXXTWuTLo+IhC7tHZc4scjEetvGwLFV99XvAa291bYi0k
+	 yaZcIN/v4at2glRxy1U2bvKM+zcnaVpjbYRraeVASpVPuDYF9W+xFzt4l8cdbL8sV391e
+	 ABOUFzDacsbkSOdbMQSe+2mhFi2863fr6S3Qe6hCUPf6n9D/uAHM3GEsKBV8QYi6nMdAf
+	 SxnoIZrO0bA3ToYU8zXw3F5nZX5ikPke4ydZhQRRqcigpg66aCEEqMBPn8X5r0jhVZw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MZ3Twclo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5M63yhP;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E673606A31A;
-	Sat, 12 Dec 2026 14:58:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 432F8606A329;
+	Sat, 12 Dec 2026 14:58:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MZ3Twclo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5M63yhP
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797087487;
-	b=3LxBj4j9ygDITRRx8JYFsySiRikYbfJK2f0lTIWEJlBIjSF44R8hN/pPvJKm4DnRs7jH
-	 Mk0EEXGxd4o1Ovof/Ged6Cm06f02ttNrzx/ITmoSafpS+zZdzpyO73L752yqvj7Rn4i8e
-	 OM2DIb7OshkK8uR2/zHPWc8EZRIwSWSFUbeovvw5HqR8HPXNGp3jFSSAYOzVIOIkdefcX
-	 1P82IvwwwHXaqCVXnZiBRY9TnpwAjI/9rj+1w3o2bW/5rYNTwGGN7jNT4xcSJp7Xv2t/4
-	 2bnPuC/NBnjbc5IOo3ASR3TEIHIYXzTPsrIO4m3VoZaMAOusVtLMKSWS3k+5Sx6ScKQ==
+	t=1797087488;
+	b=WcPGNQdY94StyGE13d5BDip+MW2CqmD9/nYLRubAtOxOZ2xs3RJ644BgVXOHBird+wub
+	 idB8+iyMSx5zPoIiYTk0UkWnU1dmVjmaSrepA690MVZzX+l9v3iJgDf4Mj6YJd+QTMBoK
+	 1NX+IxyAocWgE5XwTz8P51PkYP9tkjgvR84nQGshljpZBI3mUZC1+NVvF3ch24wP6xwaG
+	 XX0m8HiYI4bFKaGd9xJNCEoJ5t7Vvnx32iOaV5DJmSiVr7hh0Jt2EPHybJBZBq/hbA3Nm
+	 XKKxaI+wD174w8aIEy6yexGTcFmj41KiRij4VWRmmHnyA2bTl+TckkPAHBViae7PfZA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797087487;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=HtGezZacsqpY3t2bzAkus/n1GdmVf5iSTBXKPIQPg/4=;
-	b=OxvcA1rDb6Hc9dafeZE3Oqy3sOlGmMES5yFk9lSrslbblcKtAzfK5iiYnjbFVqROsGLR
-	 WG1yBpvR0jy5tlj2zoiUUhr3UWSs5BBuc0BMEdS+n8HOSCMNJ8n7P1ASQiMFEp5VHY1ZZ
-	 vAMlKos246uok0I5pxz319NtopOKWxdpCOm8Oh4UV7J+ZX4K0qoO6gw/z2DDF4sTcgoi8
-	 FiLgUROX9A75VQus1OIa+NkRQfFT0KpeX9g4iwkXPVr9srJ1E+NkVCyc7GghmfRJfk4DA
-	 bE9hvRj1+MSiTzUEXn9CcRmF2KrWFOZ63EfHrXeUevivwnVwB7UuxN3Np4+FvW3lLkg==
+	c=relaxed/relaxed; t=1797087488;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Fl84nBq7TrjaZtosvJTT4MOHa6hcCKzBEhaF+hAoDLY=;
+	b=HVM0hAlIuTYyYHSqqlhZwB70w7NBd0wGrvvMpMfxfs4AszrZhqNlBOFve6NsI+S3Enr1
+	 Vs19T/6KSm3EIHTCosL1ghn3cx6BQdcr93Ig/nIH8xufXq6ya5HjS+4gOQBbaaeLDjRp9
+	 r4+Ipq67feKddSV14h2dOYHKcniN7zxEzIdNBUkW2MkLWBnjPlgiJhYaYdaHpeXPHl7NZ
+	 sPhS4O6d2msKWIH2NCxjn4/5EOKQNjyYPzftwocrly+aOzLfVP47eowS9mOkubDRfHAyG
+	 SUUqKNvB98Qlkjo8qiSAHLxGzlsG2DX22IfnIvlSCHLVLhnVwHegeXnOyMmvbiv7Fog==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EABB21F01562;
-	Sat, 12 Dec 2026 14:58:06 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0A7BE1F01564;
+	Sat, 12 Dec 2026 14:58:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797087487;
-	bh=HtGezZacsqpY3t2bzAkus/n1GdmVf5iSTBXKPIQPg/4=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=MZ3Twcloly1eKIA63FE6o9CVEunxfOYg5UvoxAolWjCBKIaFl2VW5yLv06V9jU0OY
-	 Qk4Ro5W1L6QfN9agy6RnoWuxf7wIRvPwbNQxhpb/9rEWklIIjkyqI5v6NuMDNBB6gQ
-	 NgQ7dM+disG3rnnBIpftLw5edst1bHS94766rotKDn1v5NmqZDGNHWG1UO5wCR0z9y
-	 +cAcWXhTbe3TvhmFW/+SrBO8dLVnxuH5Sdq3uWk+/SWFEz2PjPDFY66vKmBHt/8GxS
-	 5NJVHnUQf+OZ6EhsXfBuNjB6a6k3w3telirEU1L7WAfgeCVYf0f9+qLcgXJgIIaerB
-	 gYVOx0EWw8xoQ==
+	s=k20260515; t=1797087488;
+	bh=Fl84nBq7TrjaZtosvJTT4MOHa6hcCKzBEhaF+hAoDLY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=O5M63yhPnPafIuOLEmCMWH/5yekUDPLnPlph5sjbv3a5nA4pF+gh/dLFP8lHKcMuQ
+	 LUO3Q54aDJvR2STeQHmYGmx/yPyzPDXTnQeflRojzZLWPto9DYA2tXGUPJ0RPgFj2g
+	 Z5utMK0hfdQUM/3G3gZuXe2qZYRFDhoZVoK4eGuTW+R4FTZnhQDI2A5OL6yzEZoTSC
+	 Urk6VcBmcmL3jFxWwexyg/EmVc9jPqhEcDG6ggrVrbB+BcVpBYFQb3G+tY82LahSNJ
+	 kEhyBUgpOoRubX8V1My3tnMlX5D9zO6PIVOrGs4BjcaAe/B7ncPfsQsSACdb5w7rIN
+	 3lYGiY7fBwiGg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4BCB552F33;
+	by lkml.kernel.org (Postfix) with ESMTP id 8A50E52F30;
 	Sat, 12 Dec 2026 14:58:06 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Subject: [PATCH net-next v15 0/3] Add Cortina Systems CS7542 network engine
- support
-Date: Sat, 12 Dec 2026 17:58:04 +0300
-Message-Id: <20261212-b4-cs7542-ethernet-v15-0-97afd80ff2b3@gmail.com>
+Date: Sat, 12 Dec 2026 17:58:05 +0300
+Subject: [PATCH net-next v15 1/3] dt-bindings: net: Add Cortina CS7542
+ network engine
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,17 +84,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33S227cIBAG4FdZ+bquGGA4rKqq71H1gsOQddX1J
- saxEkX77sVOoiIb9ZLTx8D8b12maaDcnU9v3UTLkIfbWAaAX05duLjxgfohlomOM64AuOi97EP
- WKHlP84WmkeYebQCMPmjS1JWDjxOl4WVTf3brhpFe5u7X+0p+9r8pzKv5sXeip+dy8fxxwLtMf
- bhdr8N8PhmOijkdCGPUwjEwqDyUQiQZSNEoQ9onlCt1pZzdVvD59G2rlzPzWWx+zeE29ovuWW+
- lD8KjUVaZHw9XN/z5Wu77vlV4GfJ8m163D1lgK+h/T1+geCl6JBN4RFZ5G7fwmsAmwQsRGTkRF
- HmhcU+ImlBNQhSidACj0JzAxz0ha0I3CVkIcjKaEBUlODwE/xGcQZPAQrDAtE02GA9+T6ia4E1
- CFcKZAJYhJWfTntA10e6I3v7COpWS9sGqPWFqQjYJUwjpFcdANpHhe8LWRLupthAm+aRJCJDu0
- FRgtdHuKrA1Gdo4G6Qt4bAHBGqk3VdYExocJUPRSevEAeE1YtvImlFhSsa5lRwYHJAqpGW9jaw
- pZRx9SlYh6CMia6SdMVhzyi1yYURJqmQ1cr/f/wKqou1P0gQAAA==
-X-Change-ID: 20261123-b4-cs7542-ethernet-59c15dbc7e7e
+Message-Id: <20261212-b4-cs7542-ethernet-v15-1-97afd80ff2b3@gmail.com>
+References: <20261212-b4-cs7542-ethernet-v15-0-97afd80ff2b3@gmail.com>
+In-Reply-To: <20261212-b4-cs7542-ethernet-v15-0-97afd80ff2b3@gmail.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
@@ -107,90 +98,200 @@ Cc: Philipp Zabel <p.zabel@pengutronix.de>,
  linux-arm-kernel@lists.infradead.org, Willem de Bruijn <willemb@google.com>, 
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797087484; l=3857;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797087484; l=5386;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=cbeSgimzlEbhJhNU4MEnvqsCOC7oXHhkRcwIA5nzBLM=;
- b=mi9NU4sBqBa3N2rrXruF+4iJ8p4d9HqW7wilqXWpf+JhDhDv35BU1560hRI2B/x+iyslmlj69
- Borjd+YWvn2A/xnYYLWR1ONuTuA6kc+8tQJKaNh0j8bs9SsNVXm9/SE
+ bh=dvDIeTBp42c9RW9QoQiW6nZNxyDyZb097Ms9xPimZAA=;
+ b=SDGjZGVi/v/Yf7Gf23OOFMwgUkmL/faZ6307d6nSqqdguwBbAUzbZ86ggrAZXHAIj3LIYhTF/
+ YTHmYf6WbnhCX2Y7MtjLLDKWIiG3y9jTNfF6ph/iNHPHNpXYskY07jt
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
  auth_id=1085
 X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
 Reply-To: filipp.dunsky@gmail.com
+Content-Transfer-Encoding: 7bit
 
-This series adds the three-GMAC network engine used by Cortina CS7542.
-It depends on the reset IDs and provider in CS7542 global-controls v7.
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-I tested the RX changes on Almond+ with three RAM boots. Each run
-completed 128 TCP connections via LAN1 with verified replies. Neither
-the CPU port nor LAN1 recorded RX errors, drops or FIFO errors. This
-was a functional test on one port. I did not measure throughput or
-contention between ports.
+Describe the register windows, interrupts, resets, GMACs and reserved
+queue-manager memory. LSO and SSP share the DMA register window and
+reset line.
 
-Changes in v15:
-- Use one lock per RX pool to claim buffers and hand them back to
-  the queue manager. Keep a shared lock for the FIFO and refill lists.
-- Defer RX tail and ownership retries with a per-port timer. Preserve
-  the settling time for DMA and report the actual NAPI work done.
-- Add MODULE_AUTHOR() and keep review links in the cover letter.
-- Review: https://lore.kernel.org/netdev/sashiko-outbox-265579@kernel.org/
-- Link to v14: https://patch.msgid.link/20261211-b4-cs7542-ethernet-v14-0-2952383cd640@gmail.com
-
-Changes in v14:
-- Drop the RESET_CONTROLLER Kconfig dependency following Philipp
-  Zabel's review. Probe continues to require the seven exclusive reset
-  controls. The ARM module also builds with reset support disabled.
-- Follow DT property order in the binding and example, and separate
-  the fixed-link node from the preceding property.
-- Expedite an already pending RX refill when the batch budget is
-  exhausted. Keep the existing retry when the hardware FIFO is full.
-- Preserve the DDR tail settle delay and limit it to once per NAPI
-  poll. Repoll before waiting on a second tail.
-- Link to v13: https://patch.msgid.link/20261210-b4-cs7542-ethernet-v13-0-025bff965171@gmail.com
-
-Changes in v13:
-- Refer to global-controls v7 in the binding and describe hardware.
-- Gate the driver on CS7542 or COMPILE_TEST.
-- Verify RX buffer ownership before claiming an RX descriptor and
-  require rebinding if ownership cannot be established.
-- Let phylink handle carrier and fixed-link GPIO. Apply RX-only PAUSE
-  to full-duplex asymmetric fixed links in the MAC.
-- Preserve the unused QM MTU field and document the XRAM and VOQ setup.
-- Recheck the XRAM tail before completing NAPI, batch QM FIFO refills
-  and keep RX interrupt coalescing disabled.
-
-Series dependencies: https://patch.msgid.link/20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com
-Review: https://lore.kernel.org/netdev/c6ff9d655a384d2d8d0a1932fbf45306656f4f8f.camel@pengutronix.de/
-
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
-Fil Dunsky (3):
-      dt-bindings: net: Add Cortina CS7542 network engine
-      net: cortina: Add CS7542 CPU network datapath
-      MAINTAINERS: Add CS7542 network engine support
+ .../bindings/net/cortina,cs7542-ethernet.yaml      | 162 +++++++++++++++++++++
+ 1 file changed, 162 insertions(+)
 
- .../bindings/net/cortina,cs7542-ethernet.yaml      |  162 ++
- MAINTAINERS                                        |    7 +
- drivers/net/ethernet/cortina/Kconfig               |   14 +
- drivers/net/ethernet/cortina/Makefile              |    3 +
- drivers/net/ethernet/cortina/cs752x_fe.c           |  475 +++++
- drivers/net/ethernet/cortina/cs752x_ne.c           | 2119 ++++++++++++++++++++
- drivers/net/ethernet/cortina/cs752x_ne.h           |   13 +
- drivers/net/ethernet/cortina/cs752x_sch_tm.c       |  690 +++++++
- 8 files changed, 3483 insertions(+)
----
-base-commit: 82560a7ce5dd73a01856b11124e81fd868e7bf54
-change-id: 20261123-b4-cs7542-ethernet-59c15dbc7e7e
-prerequisite-message-id: <20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com>
-prerequisite-patch-id: 27fe25055bcadb3c3fbc8b6788f31c2fb791df38
-prerequisite-patch-id: 3a72bfb97a8b8d54a532e67116fac24ef8e4cddf
-prerequisite-patch-id: ba09f70c0f7c0acf2fe012c5ef8e06a05710657a
-prerequisite-patch-id: 66fccae72a8f951ac0ee182490e98543af29bd89
-prerequisite-patch-id: 7fbe9405265ef3d1ec62811415a46c0061afd7c8
-prerequisite-patch-id: dc663ae1878ed0321a83eb8062ecf4fc379f122b
+diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
+new file mode 100644
+index 000000000000..6389f8bd5ca5
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
+@@ -0,0 +1,162 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/cortina,cs7542-ethernet.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Cortina Systems CS7542 network engine
++
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
++
++description: |
++  The CS7542 network engine contains three GMACs, the network interface (NI),
++  forwarding engine (FE), queue manager (QM), traffic manager (TM), scheduler,
++  CPU XRAM interface and packet DMA. The DMA-LSO and DMA-SSP functions
++  share a register block and reset line.
++
++  The three GMAC station addresses share their first five bytes in NI
++  registers; only the last byte is independent for each port.
++
++properties:
++  compatible:
++    const: cortina,cs7542-ethernet
++
++  reg:
++    items:
++      - description: NI registers
++      - description: Complete DMA-LSO and DMA-SSP registers
++      - description: FE registers and indirect table interfaces
++      - description: QM registers
++      - description: TM registers
++      - description: Scheduler registers
++      - description: CPU XRAM
++
++  reg-names:
++    items:
++      - const: ni
++      - const: dma
++      - const: fe
++      - const: qm
++      - const: tm
++      - const: sch
++      - const: xram
++
++  interrupts:
++    items:
++      - description: GMAC0 CPU receive queue interrupt
++      - description: GMAC1 CPU receive queue interrupt
++      - description: GMAC2 CPU receive queue interrupt
++
++  interrupt-names:
++    items:
++      - const: eth0
++      - const: eth1
++      - const: eth2
++
++  resets:
++    items:
++      - description: Network interface reset.
++      - description: Forwarding engine reset.
++      - description: Traffic manager reset.
++      - description: Scheduler reset.
++      - description: Queue manager reset.
++      - description: Shared DMA-LSO/SSP reset, exclusively owned by this consumer.
++      - description: Network interface XRAM reset.
++
++  reset-names:
++    items:
++      - const: ni
++      - const: fe
++      - const: tm
++      - const: sch
++      - const: qm
++      - const: dma
++      - const: xram
++
++  memory-region:
++    maxItems: 1
++    description: Reserved no-map DDR region used by the packet queue manager.
++
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 0
++
++  cortina,global-syscon:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: Global control syscon for network drive strength and status.
++
++patternProperties:
++  "^ethernet-port@[0-2]$":
++    type: object
++    $ref: ethernet-controller.yaml#
++    unevaluatedProperties: false
++
++    properties:
++      reg:
++        maxItems: 1
++
++      phy-mode:
++        enum: [rgmii, rgmii-id, rgmii-rxid, rgmii-txid]
++
++    required:
++      - reg
++      - phy-mode
++
++required:
++  - compatible
++  - reg
++  - reg-names
++  - interrupts
++  - interrupt-names
++  - resets
++  - reset-names
++  - memory-region
++  - "#address-cells"
++  - "#size-cells"
++  - cortina,global-syscon
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/reset/cortina,cs7542-reset.h>
++
++    ethernet@f0010000 {
++        compatible = "cortina,cs7542-ethernet";
++        reg = <0xf0010000 0x500>, <0xf0090000 0x800>,
++              <0xf0020000 0x4000>, <0xf0030000 0x400>,
++              <0xf0040000 0x800>, <0xf0060000 0x100>,
++              <0xf0400000 0x100000>;
++        reg-names = "ni", "dma", "fe", "qm", "tm", "sch", "xram";
++        interrupts = <GIC_SPI 37 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 38 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 39 IRQ_TYPE_LEVEL_HIGH>;
++        interrupt-names = "eth0", "eth1", "eth2";
++        resets = <&global CS7542_RESET_NI>,
++                 <&global CS7542_RESET_FE>,
++                 <&global CS7542_RESET_TM>,
++                 <&global CS7542_RESET_SCH>,
++                 <&global CS7542_RESET_QM>,
++                 <&global CS7542_RESET_DMA>,
++                 <&global CS7542_RESET_NI_XRAM>;
++        reset-names = "ni", "fe", "tm", "sch", "qm", "dma", "xram";
++        memory-region = <&qm_reserved>;
++        #address-cells = <1>;
++        #size-cells = <0>;
++        cortina,global-syscon = <&global>;
++
++        ethernet-port@1 {
++            reg = <1>;
++            /* Fixed MAC-to-switch link; peer inserts RX/TX clock delays. */
++            phy-mode = "rgmii-id";
++
++            fixed-link {
++                speed = <1000>;
++                full-duplex;
++            };
++        };
++    };
 
-Best regards,
---  
-Fil Dunsky <filipp.dunsky@gmail.com>
+-- 
+2.53.0
 
 
