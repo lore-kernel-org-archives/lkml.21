@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797073575;
-	b=y+wk4Q3rTQvUJvqGTe73k5ZJ3+LlmI1Vu6Nw+MqhmQ4IRt7ZqeXmz2RHOCvwRgukDBX6
-	 7raEpWPkJ/1xc2iIQASk5j3kQquQqe89MelT0wa6ic6QPjWhj6UlAce/womI0M1UDpgd6
-	 P+f2qgHck9bjA5tf92Y3UDL0qQH3LynFhp5fnk+YbF8DafRPxrXkKoVHdgFBLK6uCuxkb
-	 WCznmG2gTCZSRXeA1V0+do5GtP8YwhAEKztWdJjpIQOgP2+DUg5r8JMenD8rllHAU9po4
-	 e5TDRCp2YXG1VyRTFBF4AYar2cLzJnvbmSkTCzkmkCKIOv+d3CJOV3YvpV9j96vanMQ==
+	t=1797073581;
+	b=Vt5XKy7TkMPjTlKitXV4L3LSm/6B9GjSmtdj1MRC5cdTNTAfvxYELVLMFhqLHps42+iw
+	 P54Gmoxc9wRY8i9/PiEQP/zqDJX9ie7Qgi1/SelI3YY3kyIWqIzVOhbB9FmPeryGGjsaU
+	 q+lkKCDKGlkGEaI9uoBVf0O+8nur8aHI9zOJR0sKR0eZz9yR8OxpNMKBZuRABWC3pFmxn
+	 teWAGhnDC3EZQKfNPz5mldLHiUZ3cSeEvDYPXOqdWP/Db/khUMxx3wfND0wERGkYrj/dU
+	 D1Wqhf09usbVs+XkdA+B9uG6SapE6HXMrrQEiWtHJvMB3Ta1Os+NFsiSbR6ZLirffVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797073575;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797073581;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KV8Ek9nLMYO0aNIIqA1vUz7zCtf6Q8tONGAECKpRB4U=;
-	b=09DsCLLMoLt+pCmBoA0Fo6ULN17UZ0/WsYyZy38Dhpi22X6cIXDiDPTRnCM6T6SE1yva
-	 N4OQPJ4TA6fKwziqFgAdS+bnocK99oTGgl3PtUNfDms77o2hhRq9YZL0JRSiYV8BBT5ZH
-	 n1PLR7xLlWRb5BenbncvqrwII+JY128asC9KocoUhZoIJO0klMbhAbb0H9l5H1w+kQRww
-	 V+GnpzY2KsT1S8W47lG2GS1hXSyqK44lZRfZFttmTYPFSERMTYGWhIsSWmM5racqOVtod
-	 2tjvJtNVEpaRjgM/6N6knitT9GxXJY26/EqUNIrBAAV/9IBoBu7CQEjinivNHrSe5Zw==
+	bh=csW10t/ceE8ekAi8iypG4oSe8TDfuPqs/gJaM/Qs8D0=;
+	b=LoqBHTEatlnpgGIqSXRMsofPeFtzdSSsu71daEmklzGemOGtMUES8O0cmKsp/LAE9S6f
+	 80wRYzUcJnRRrqdfIkH3shORMIumDw5Cnas6G3RMMyytpm1kGmEr3Ou8tUrnHClEgXxMT
+	 U3s38Ulmzm6MA/AZpRZZ69qe8v1DZr/1Ftxe+VlKIbFh0UmAb+vWnXE8UKv3PeCMo02Gy
+	 uIKycmsNyML3jl7b7DlC2bOpkiZVS96achRa8BqY1Las+wo/1/wDyM2gOYePd+c4pPXOx
+	 smU8jioulEU3C/m7g1xyqAPvvALaCajW+O5o5M1PbUeyO02s0qXBvQYKsQOap9Z2MNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pl47mr+K;
-	arc=none smtp.remote-ip=74.125.227.132
-Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="d/ZV4K/K";
+	arc=none smtp.remote-ip=74.125.227.134
+Received: from mail-pj2-f6.google.com (mail-pj2-f6.google.com [74.125.227.134])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB4FE606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 11:06:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB4FE606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B35B606A32D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 11:06:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B35B606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pl47mr+K
-Received: by mail-pj2-f4.google.com with SMTP id 98e67ed59e1d1-3b426133d98so604562a91.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:06:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d/ZV4K/K
+Received: by mail-pj2-f6.google.com with SMTP id d9443c01a7336-2f0a42f6d3aso7885195ad.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:06:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797073574; x=1797678374; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797073580; x=1797678380; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KV8Ek9nLMYO0aNIIqA1vUz7zCtf6Q8tONGAECKpRB4U=;
-        b=Pl47mr+KeTJLu052LaFiJjVxDOu27pZx7gRwy88KCfxhn9wnCnO2qcc/z24uTKy+2V
-         qIT/O8IlsWJf5KRxRx88WaCIRUCu5e9g86RFqAzRTfpWZlT6F9L7l+nq5iJUSexQskoa
-         nJ0Zqu36RhCrRzRjO3Yknk1c7ChRyxhiSD/IHbcq31TzZLYDbezvlsCRUPfSPb/NDSol
-         zkTR/lQsXJC1kccqSd8dFuoGacmfIk070NvRm0PkuPoT7l/+rpf/+KAcNLy9P1nZ926A
-         f8I0+x3R1vy8lzZlee7s/uDquAUOKXvoDF19fOUStylxPuMooaVG3lceBL1vo7/hUBoE
-         vX8A==
+        bh=csW10t/ceE8ekAi8iypG4oSe8TDfuPqs/gJaM/Qs8D0=;
+        b=d/ZV4K/K4etsEmbqvWSe4Lk+mAW+WAvaCVF0juOvPsNe0df2K5UG849n2av2DOl9E8
+         jSPn1aWYu+s2xjXQokD6hYnjFLK2oAHRgeP6w31UQVq8CcaVpHp8kZ1gFSmKbA2yL+Qk
+         qaj6mbLbKIreuuOj/PhhP5Ke1my5Zhp3YivgmHwUNH2Twd9ZWucai+M6EUYa27+bMFXd
+         zeJL+RiJrvHbr6PHGU0vAlSP8cmDfDxOt2PUg0FA0A2p2u3q71hv+mjJWfeGH8XDcuUT
+         Rct+HtPnib3vOO0yFBzclCyD/XK6EYvenE9nyRXT9BEYDh2CqIH4HdPuYsV3ngrqGQlB
+         2SwQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797073574; x=1797678374;
+        d=1e100.net; s=20260707; t=1797073580; x=1797678380;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KV8Ek9nLMYO0aNIIqA1vUz7zCtf6Q8tONGAECKpRB4U=;
-        b=SOMbR2B27dx3hf6r+SiDacnDWrugB7AND9uEx1igh77dv/sQ7bQqOlMgRAAFykQ1SD
-         x97E/DcrJ1dXc048UiqFk0+SNM+twkV65hIHh5Q1WIVmt6r/BO/FVRYOTRP9bqPxraBO
-         moSleRlMAWNQp2vN5JaEW1fI7IRCqtrAv8iRQgis5M9vHqapc/zBZuftXlimBxXqIPe/
-         Ffnm3XXMEPkwnhJVcToV1S+ErAl2shQww7SC3HbYOgrBpfW/ceXwThWdGLU6UyHXbb3P
-         vR2iU7rkqXNC8ErB3DxnMJhW/761aZxlDj+UJI29/0bliF3binp2LPHz+3tirVgrvwP8
-         vtAg==
-X-Forwarded-Encrypted: i=1; AL+hErGKqc5IrZ51w/XeOMBtFhTQumFqmCqsYD5mBj6L/aIA9uj8QyD5cXSgNVTSs4JhFil2cwclf9FaU/Svl+A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGWO37Lt2o3DqcXy00cOVvHintwAPbaSokMc8b9BnGg3KpvfLMr
-	JGZHw45PJ5F6JaB/9oSBEg/KiiJ4B2XX5Z8yOcsGtSg2W2VKvmza4Std
-X-Gm-Gg: AZFdTZfIrcjtvXtM1vkiAJLVNs9DtBRAQrSXhMKw2kTha6o26Le6Hfl4ieX/+nXRhrr
-	JFVdAbjWqZZa90L8DBnof4ReriTb+ClwHmWXeoTQY/07lH9/GFsGbYKTz6z+8Bl00Br2g1qlMoz
-	UxB/B8gxlhZs2MUK2usTvOpm1V93gBLaPoUdDWIFCFu1/x4pL0aRBIFGDT5m3udLI/z9oNPcnSH
-	Q2JzMrbvWuUjrWvh+MOhB/Z2CJt4GfY86eER7k9X4FnTx0Ii1LVh+x/3fA/mllpczuf6nrJvxDS
-	+jzeVEZT1Mve4EfNHmeTG6b90OdD6d9paGut+phkpxV84AeYMJCzdDAxie2HqZJfJCPIFio1vUm
-	2xynPDb8831ys1LDW1WP1b8YrnWYJndc7A4wKvjAQt42Y14GxyiEa9oncB1+v0e03nyGyCxwB41
-	t+tXQN1gPrSkKUSnaU3XbxuAT4PnU2Pd5I1lc72Yk8NLsgIiMOaP4JpCa7qZwx44KpFNMCd38Pq
-	TWT6dc6M6bXcjzTBC0PKgNbsUBkX/tZoaM0gon8mCWt/LgoTzUOG5UyRV0PwvOMPIkZRJtqbqUb
-	1k2/JJQeBBspq8Kdd7YNkz58wruNOyZCl8k3tQCV2XDn3ijA5MdzyzJqHz6Sh7GmRhxGoys40zQ
-	GXjD7VqtcvRok
-X-Received: by 2002:a17:90b:568f:b0:3a2:b16d:928b with SMTP id 98e67ed59e1d1-3b8ea02f374mr355073a91.46.1797073574158;
-        Sat, 12 Dec 2026 03:06:14 -0800 (PST)
+        bh=csW10t/ceE8ekAi8iypG4oSe8TDfuPqs/gJaM/Qs8D0=;
+        b=U6RaZP9Gyh7OFoIAJbMLhHHW/CE8IfuLiAXJfD1JJeQmp0h3zzjHHWBPgdm+4+zZ06
+         glKE+O6aIgTu3jNvSasFm5GjTnz4vRKM4wqa4R1btGccvwv12/lYS4AgFtOsOcvCVf/y
+         W0kVqqP2r0WX6+5/mNZkKZXMlwh9WcOPKC50of5giullj0vxiJsTUdDVEdsn9I8y45cE
+         Muq1rwhY3VXkoi0MmiPOmndT/BKM7mRnjmebxq30tqRc0VsyzeTx8M78HND65RfSLSzQ
+         g2Ufsv26vBWs5ptOX2IJTjU7hE1rkaab0a9BBOn1JiQFS1MOdoSF7nzf/niV+fj098TQ
+         Mn6g==
+X-Forwarded-Encrypted: i=1; AL+hErEt2tD6FpmzgT5oRwwVQs1kyrZIdAFD0MkwwDEJf2ii7RNYNFgENzbM5kfaK7IW/Row9hYpmXlFI+xfgX0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkydFBC5ZN0i85PTNRjBqJgcUlnyaB0vUDTNmqEmJybRWbmESV
+	tlWhE2sIfRyE7/HrqAyte7l9IJbC/eM8YhK8LKWg22ODSChsf2jljkYR
+X-Gm-Gg: AZFdTZfllhNKmoEFjirTIf2GL5EW8UzbMKr/uEASZAIoKByDppqKYPpzB91Mr4nmVAI
+	2CvR3CFbrGhVjTsHVTGABSLtB3Wh4vlDY0RvyPQcB+eTxujTCVxOFBA3IvvnCBiHvZfQMRgTZGF
+	54PFqDVG2lYZK3SbhWjNAC4lt9HLrk04J0/1JrXowI1RrDum6dmvQMhAnK5QzQO5Aapex0MwyEq
+	7jUeSNoR21Q67lspQwO7MXuQGnc/TXQRsm2uYkTRizcqj0ITijx5QavKq7RDMorT2fo0+qHV7gS
+	OzEiEtn+ZSc+FM3WF0kJMFfLipH143ZsGMVXUF5s3Z2/+Swp2j6x2m5YKRKEblA73oyTcLxx5m1
+	H2+ZHeDh7/qnU53R42uMsOmhEPc2g3GuRy/J7VcU3BL3gkQnTFvlVGAZ+BwzP2hbIj9UbD4hZdt
+	s//8zdduQ2wYRiQm++K2WTks/LCcoyvf5aJWL+RQ/rHkOpERAMkUCL69TnH5z8SeE4hSaaVpuCz
+	/6qpkDI9tA7BDyp3h7Vtl7+ltIYznINDVV78tnmVdYNunxvBLkaoFtPTx/f4w1acIukGwwpw0UU
+	4n6LJu7rgZaHdVBOQ8PQGftqhFknZibBQXRdSihi00BdYd8jI0hpm04pF+ePG51gGz0ZsrCTXRT
+	F3AuVj7QgBuXe
+X-Received: by 2002:a17:902:f606:b0:2ed:107a:4f5d with SMTP id d9443c01a7336-2f49f38de86mr10952905ad.1.1797073579683;
+        Sat, 12 Dec 2026 03:06:19 -0800 (PST)
 Received: from nzzhao-ThinkCentre-M760t.mioffice.cn ([43.224.245.179])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b71a0esm964145ad.51.2026.12.12.03.06.08
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b71a0esm964145ad.51.2026.12.12.03.06.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 03:06:13 -0800 (PST)
+        Sat, 12 Dec 2026 03:06:19 -0800 (PST)
 From: Nanzhe Zhao <nzzhao.sigma@gmail.com>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: Nanzhe Zhao <zhaonanzhe@xiaomi.com>,
@@ -106,9 +106,9 @@ Cc: Nanzhe Zhao <zhaonanzhe@xiaomi.com>,
 	Barry Song <baohua@kernel.org>,
 	Tangquan Zheng <zhengtangquan@oppo.com>,
 	Bo Zhang <zhangbo56@xiaomi.com>
-Subject: [RFC PATCH v6 3/4] zram: backend_zstd: use multi-page size for zstd parameter setup
-Date: Sat, 12 Dec 2026 19:05:47 +0800
-Message-ID: <20261212110548.2540976-4-nzzhao.sigma@gmail.com>
+Subject: [RFC PATCH v6 4/4] mm: swap: allow reclaim for synchronous multi-page swapin
+Date: Sat, 12 Dec 2026 19:05:48 +0800
+Message-ID: <20261212110548.2540976-5-nzzhao.sigma@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212110548.2540976-1-nzzhao.sigma@gmail.com>
 References: <20261212110548.2540976-1-nzzhao.sigma@gmail.com>
@@ -123,43 +123,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Barry Song <baohua@kernel.org>
+From: Nanzhe Zhao <zhaonanzhe@xiaomi.com>
 
-zstd_setup_params() passes PAGE_SIZE to zstd_get_params() and
-zstd_get_cparams() as the source size hint. When multi-page compression
-is enabled, compressing 16 KiB blocks with 4 KiB-tuned parameters limits
-zstd's match window to a single page and prevents it from finding
-cross-page redundancy.
+Synchronous swap devices such as zram complete swap I/O in the faulting
+context. With multi-page compression enabled, a block of up to
+PAGE_ALLOC_COSTLY_ORDER pages is stored and decompressed as a single
+object.
 
-Pass ZCOMP_MULTI_PAGES_SIZE instead of PAGE_SIZE so that zstd configures
-its parameters for the multi-page block size.
+For anonymous memory the swapin allocation inherits the VMA's THP gfp
+mask, which drops __GFP_RECLAIM for VMAs without MADV_HUGEPAGE.
+Under memory pressure, the allocation fails and falls back to order-0,
+requiring the entire block to be decompressed just to swap in an order-0
+page.
 
-Signed-off-by: Barry Song <baohua@kernel.org>
-Co-developed-by: Nanzhe Zhao <zhaonanzhe@xiaomi.com>
+Allow reclaim for swapin allocations up to
+PAGE_ALLOC_COSTLY_ORDER to improve the allocation success rate and avoid
+partial reads. Shmem is left unchanged because this path only handles
+anonymous memory.
+
 Signed-off-by: Nanzhe Zhao <zhaonanzhe@xiaomi.com>
 ---
- drivers/block/zram/backend_zstd.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ mm/swap_state.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/drivers/block/zram/backend_zstd.c b/drivers/block/zram/backend_zstd.c
-index 824174815ddf..63f133fcb4b3 100644
---- a/drivers/block/zram/backend_zstd.c
-+++ b/drivers/block/zram/backend_zstd.c
-@@ -73,7 +73,7 @@ static int zstd_setup_params(struct zcomp_params *params)
- 		return -ENOMEM;
- 
- 	params->drv_data = zp;
--	zp->cprm = zstd_get_params(params->level, PAGE_SIZE);
-+	zp->cprm = zstd_get_params(params->level, ZCOMP_MULTI_PAGES_SIZE);
- 
- 	zp->custom_mem.customAlloc = zstd_custom_alloc;
- 	zp->custom_mem.customFree = zstd_custom_free;
-@@ -81,7 +81,7 @@ static int zstd_setup_params(struct zcomp_params *params)
- 	if (!params->dict || !params->dict_sz)
- 		return 0;
- 
--	prm = zstd_get_cparams(params->level, PAGE_SIZE,
-+	prm = zstd_get_cparams(params->level, ZCOMP_MULTI_PAGES_SIZE,
- 			       params->dict_sz);
- 	zp->cdict = zstd_create_cdict_byreference(params->dict,
- 						  params->dict_sz,
+diff --git a/mm/swap_state.c b/mm/swap_state.c
+index 886b58bea86b..cc55089c59a9 100644
+--- a/mm/swap_state.c
++++ b/mm/swap_state.c
+@@ -462,6 +462,17 @@ static struct folio *__swap_cache_alloc(struct swap_cluster_info *ci,
+ 	if (mpol || !vmf) {
+ 		folio = folio_alloc_mpol(gfp, order, mpol, ilx, numa_node_id());
+ 	} else {
++		/*
++		 * zsmalloc can store a compressed block in up to
++		 * PAGE_ALLOC_COSTLY_ORDER pages.  Allow reclaim for
++		 * those orders so the block is swapped in as a whole,
++		 * rather than falling back to a partial read.
++		 *
++		 * This only applies to anonymous memory.  Shmem keeps the
++		 * THP gfp mask and is left unchanged.
++		 */
++		if (order <= PAGE_ALLOC_COSTLY_ORDER)
++			gfp |= __GFP_RECLAIM;
+ 		address = round_down(vmf->address, PAGE_SIZE << order);
+ 		folio = vma_alloc_folio(gfp, order, vmf->vma, address);
+ 	}
