@@ -1,64 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.32.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797062485;
-	b=Z37oWwwW6smPFhVXMXc2VFkdlNZL2pPFy0ApbWEMKE23KgYu5KQO/3izAMckygt/7MzW
-	 QmfAF4zP5GWDGcqXmykloEVwUbw656A0HPK8NmdBLex8hhqRFIdHziGasC0pvNty1/Lzg
-	 A4rFmb+H1jaAV2aZemK01KlYJJw4If9Cy+e6Jd5ZCbDIuB/R4R36Z5SU3SsK+orJyMsEl
-	 mi5YpHChfa9tTYqMz8WGiVmSw2pd4pNFe+7BRamz1h9D7nVMc0sj7INzUNcCqKcwvNVuw
-	 HQzBX2YEPOTMg6iWOoFOlq77wqG7yIHF3JrVEeh0D3JFfrhDkG1Jx1A+yyeL3OrOLYQ==
+	t=1797062489;
+	b=iese9KwI/qA7B3zcQH575dn77xp/fhlikw8SMr0aJtqiY74C4/wmrrG+vLLkXaOv3kEj
+	 QJrh/tixClmThEfaQvJvr9LPi2AI6d4/4CM+cMPaJZldCgI4iTbOtlmy7GGAHOcjVK3gd
+	 Y/smQeHqz8MUid071txZbQAD8irmqSap7jZpNqPtfzjDFSBSO3p+a4WII2bfQQR7fEcFF
+	 BZdyzKM/6YnANuFBA57OFB/j0vXm78ctoWeCTUTMFTbK4xhAIabQKWiMUe8WwMzAhjGiN
+	 ov4SbWmX47ian0OmxYUe5R5Z30Pr3Xi9GrtW833fgwzVBDzE19wm3X5qkZOwR9IEARw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797062485;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=/MIqqKFAlhimN6y21VetMMW4c2VLSgHbyOZXLpfL4SQ=;
-	b=iPNcNcHs5duD3xE+qNzKdm37Y0CcTEKuVRyWkLDdwKYZPVtBiD2ULT5fqGldeF6KVN1i
-	 qcGJkvAGgaGKQQ/lVTQ/0ttv3LXHzq/BvQBuZMLmzwGJ1j35Sq5iKNOXMzbHJXswq9gAn
-	 7dNgImdtAyjit24W889zeOm8Q8X9Jm6GJK3Gh3qmQW7dcNMFaNP0iOFzJn8CtsXQPolhQ
-	 AeBiYc/XfJNHuarKrk8B/plKCBkJyEU4AwPp4pn+OvSe9zyuNGofLEv63BFquHITiUisQ
-	 vZWZbiIxDvBVpzxA9e+uPsU30nb3LjkPALy8nz4zxvq1Pg2yXh3TTHPdnmQcsBZ/AaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797062489;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=wc/bda8Zb5UBkFy5JiJ0WkvqyDZLyd7OeCckGAG68xY=;
+	b=gTcJQyNoP2hWqQmVyUy+HiESPuqOF8v4LxFn8z9c2Hie16PaEP2sr60BnNkhYoNwUQPD
+	 61Vu0hy7j/+kuGDCD2ZrpRjw4YgqQkcLIZwEIpddOtTkDcxDhugC/LyznkZJto57g9c+i
+	 3afRDWJVE52o8CyZ/AurLJioH/YdUSc0cW5aOrIIFgI9KiC90ccUVdKIDiY+gJuiL/BSK
+	 qqA3MFrQeMfPP4VeD2afMt85X9cmnW2LQE62GnfleIc4lkomyeVMv/l02ouxztxvR/eW5
+	 dkEqro2vjsgyQCMWgge/ZdmJ7txs4k8/I/OCJ25ULLFdVpGUAneTjvRO742FV8na2yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yeah.net;
-	spf=pass smtp.mailfrom=yeah.net;
-	dkim=pass header.d=yeah.net header.i=@yeah.net header.a=rsa-sha256 header.s=s110527 header.b=UAc1HDkP;
-	arc=none smtp.remote-ip=220.197.32.18
-Received: from mail-m16.yeah.net (mail-m16.yeah.net [220.197.32.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=WjJPFYCV;
+	arc=none smtp.remote-ip=203.205.221.221
+Received: from out203-205-221-221.mail.qq.com (out203-205-221-221.mail.qq.com [203.205.221.221])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5F22606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 08:01:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5F22606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yeah.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yeah.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D771F606A325
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 08:01:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D771F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=yeah.net header.i=@yeah.net header.a=rsa-sha256 header.s=s110527 header.b=UAc1HDkP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yeah.net;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/M
-	IqqKFAlhimN6y21VetMMW4c2VLSgHbyOZXLpfL4SQ=; b=UAc1HDkP2WtaQvWqFN
-	PSu5tXMuNgz0PAY0Ncjj5kXzLYJ6lgA/90L+3dcs4qirTAAArln7RqXlP3KpJjpc
-	xJ1X/92thSWlP2VcGzulb7LOa7Zt/63BtuicNY+xI+FZsEgeQpb96fgsXbDeLXa3
-	J4Kz4R23mERjVM5ffExyILHro=
-Received: from deepin (unknown [])
-	by gzsmtp1 (Coremail) with UTF8SMTPA id Mc8vCgDHr4QE_xxrfiimCA--.61179S2;
-	Sat, 12 Dec 2026 16:00:05 +0800 (CST)
-From: Ziran Zhang <zhangcoder@yeah.net>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Nilay Shroff <nilay@linux.ibm.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	"Paul E . McKenney" <paulmck@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Jordan R Abrahams-Whitehead <ajordanr@google.com>,
-	Marco Elver <elver@google.com>,
-	Edward Cree <ecree.xilinx@gmail.com>,
-	Simona Vetter <simona.vetter@ffwll.ch>,
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=WjJPFYCV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797062478;
+	bh=wc/bda8Zb5UBkFy5JiJ0WkvqyDZLyd7OeCckGAG68xY=;
+	h=From:To:Cc:Subject:Date;
+	b=WjJPFYCV+Wgz3RTexlYeKuQ3dS0QEB4nfLpyDYfbbr7r1eyrhd0ZinjtrsUY2fKWU
+	 go0oQtImpEwYkZO0EBXTYdNwmHYwj4n1v/10ZHlLTyGYzVWm/BLnq4N9FM96GnRF1w
+	 K9HR/Vw8mKYi2qeIWTB/20L2rBb3v1JBW2U6A8Z0=
+Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id 4F2E6A5; Sat, 12 Dec 2026 16:01:15 +0800
+X-QQ-mid: xmsmtpt1797062475trg97qe6x
+Message-ID: <tencent_DFF68241E854891A603FF240C4E1FD10400A@qq.com>
+X-QQ-XMAILINFO: NMiAo2azIaDAGh9q0FIMml/vFlzJyDJAQkUTxMIDL/xG9r3ktvRlnTO6b2J1yn
+	 Qa7NChGFRVZ/B73kzIyOk+tLrnzCUZKm5t3lJ54B4jNHgl1tVopljizfU4BmilXWZ2ZXCpdlQU35
+	 ATN6Ugdy/YCDhMFu9ETsTZaVodw3QZT2crXJchSTabXBJ6r4vqSkXCfX8f+nQHr9tMi3UFmvHvce
+	 Z1ZNcvXYApPBc0z1mCVO557adFV8DU1d0u3ozAXmAeyXMXPGv8vueIyII3Tg1DeIMubhjXfkTvVL
+	 azUspw7cR0i0a96pa6TzfIs2LDZjHkvOiLjnJcSp59YBV1dXUBTS0EC/rWUQNkm7kRItiDHhMaQe
+	 dz0OdUTK4KyVoZYWNIODeNWiwFulufaqvv7wBVPCNMW/rUxaPcMi+t8LW/YnXOJW3QcspRqYDI4H
+	 wAguM+v+m8HvbViXToilFB5fzIFu0u0s7Fp2r7IfnxAgP9pySPdc5Z5W8cf08eZCecknYafV+ziu
+	 p/Wmm7GgOrhc7H55oeeqCvK54z4P5pHUyN03wr1Tn86B1qhgIZja6Lpg348fkJo/jajVdrPMP65C
+	 Du1zzlM4S96SVzcQqJq6bNEsHhQg7cppG4lM58zkd6rOujqu0ZkDMmRA2s2WkNTfuuGy7qPJhMeg
+	 kxP1Bcff4VQNu++3k4gbUvdJ/KvoRoNuqggjslpvdbjARW/buDC5gzG42I4AkAOO5IZSM60LX4ym
+	 7CRhvOMWBOfqxLqAKXhwf7B35RYCZVnhQq6rAiLNuvOpKg18h7fDHNSE3TtOa8N2/k0rLgjJ9IiF
+	 mDqNtGxcGc+1yGOjICiQJz3Y9X8sD8/5Fjvun30kSzwbZZCY3wUqb2uNm7sUeABuuA6PsKc2bSOQ
+	 3YJ07GcqxfsVE+6h2satToCg1LorOh0KmFAI6K9m9oioJPzzAgbMfPTJny2FYiWHoj5mBHr5AhHl
+	 ykHtp0yRGmktDlxnoOfQlHx4BTtQ/cHKwoglIJ5R0BHps7zQREaT7KmptHanqs2MIKvUC0j/a1gf
+	 IZhM//jVWSomt1EE4MXBkMlYyvDtA3IsitFclUnrxNILfNAzNbkK2TEFP3LQsGBdo2QuxdUmLlgN
+	 MzRyXC
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: Lingfei Cheng <chenglingfei@foxmail.com>
+To: Sen Chu <sen.chu@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Macpaul Lin <macpaul.lin@mediatek.com>,
+	Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>
+Cc: Griffin Kroah-Hartman <griffin@kroah.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-leds@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Ziran Zhang <zhangcoder@yeah.net>
-Subject: [PATCH] list: make list_count_nodes() take a const head
-Date: Sat, 12 Dec 2026 15:59:55 +0800
-Message-ID: <20261212075956.12809-1-zhangcoder@yeah.net>
-X-Mailer: git-send-email 2.51.0
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] leds: mt6323: Fix premature mutex destruction
+Date: Sat, 12 Dec 2026 08:01:13 +0000
+X-OQ-MSGID: <20261212080114.821648-1-chenglingfei@foxmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,42 +89,64 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:Mc8vCgDHr4QE_xxrfiimCA--.61179S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7Xw4UGw1rCw17AFy8KF45Jrb_yoWkWrg_C3
-	4rXr17Cr48ArsY9w10gF929F1rtw17JFykZr1IvFWUA34DGan09an5GF1DAw1DWrnrZr98
-	G3Z5GrWvkrnrWjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
-X-CM-SenderInfo: x2kd0wpfrgv2o61htxgoqh3/1tbiOQXio2sc-wWnCQAA3e
 
-list_count_nodes() never modifies the head it traverses,
-so make the head argument const.
+mt6323_led_remove() destroys leds->lock before devres unregisters the
+LED class devices. During unregistration, led_classdev_unregister()
+can queue a brightness update to turn off the LED. The worker calls
+mt6323_led_set_brightness(), which tries to acquire the destroyed
+mutex and triggers a warning when CONFIG_DEBUG_MUTEXES is enabled.
 
-No functional change.
+  DEBUG_LOCKS_WARN_ON(lock->magic != lock)
+  WARNING: kernel/locking/mutex.c:625 at __mutex_lock
+  Workqueue: leds set_brightness_delayed
+  Call Trace:
+   mutex_lock_nested
+   mt6323_led_set_brightness
+   set_brightness_delayed_set_brightness
+   set_brightness_delayed
+   process_one_work
+   worker_thread
 
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
-Signed-off-by: Ziran Zhang <zhangcoder@yeah.net>
+Use devm_mutex_init() before registering the LED class devices so
+that the mutex remains valid until all LEDs have been unregistered
+and their pending brightness work has been flushed. This also ensures
+proper cleanup on probe failure.
+
+Fixes: 216ec6cc4c19 ("leds: Add LED support for MT6323 PMIC")
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
 ---
-Resend with collected review tags.
-Link: https://lore.kernel.org/all/axp2nUfxyDcSpIIh@ashevche-desk.local/
-Link: https://lore.kernel.org/all/771a9a6f-6404-4f7c-bec5-84a711009247@linux.ibm.com/
+Tested on Linux v7.4-rc6 (292ac9b693fa) in QEMU with a simulated MT6323
+device, CONFIG_DEBUG_MUTEXES=y and CONFIG_DEBUG_TEST_DRIVER_REMOVE=y.
+The original driver warned during automatic removal after the first
+probe in all three runs. With the fix, the automatic remove/reprobe
+cycle and a subsequent manual unbind completed without warnings.
 
- include/linux/list.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/leds/leds-mt6323.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/include/linux/list.h b/include/linux/list.h
-index e3753695e..8448d34b6 100644
---- a/include/linux/list.h
-+++ b/include/linux/list.h
-@@ -805,7 +805,7 @@ static inline void list_splice_tail_init(struct list_head *list,
-  * list_count_nodes - count nodes in the list
-  * @head:	the head for your list.
-  */
--static inline size_t list_count_nodes(struct list_head *head)
-+static inline size_t list_count_nodes(const struct list_head *head)
- {
- 	struct list_head *pos;
- 	size_t count = 0;
--- 
-2.51.0
+diff --git a/drivers/leds/leds-mt6323.c b/drivers/leds/leds-mt6323.c
+index bac5c40985a2..f58938068fdc 100644
+--- a/drivers/leds/leds-mt6323.c
++++ b/drivers/leds/leds-mt6323.c
+@@ -553,7 +553,9 @@ static int mt6323_led_probe(struct platform_device *pdev)
+ 	 * controlled.
+ 	 */
+ 	leds->hw = hw;
+-	mutex_init(&leds->lock);
++	ret = devm_mutex_init(dev, &leds->lock);
++	if (ret)
++		return ret;
+ 
+ 	status = RG_DRV_32K_CK_PDN;
+ 	ret = regmap_update_bits(leds->hw->regmap, regs->top_ckpdn[0],
+@@ -637,8 +639,6 @@ static void mt6323_led_remove(struct platform_device *pdev)
+ 	regmap_update_bits(leds->hw->regmap, regs->top_ckpdn[0],
+ 			   RG_DRV_32K_CK_PDN_MASK,
+ 			   RG_DRV_32K_CK_PDN);
+-
+-	mutex_destroy(&leds->lock);
+ }
+ 
+ static const struct mt6323_regs mt6323_registers = {
 
