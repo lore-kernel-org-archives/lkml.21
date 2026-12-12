@@ -1,115 +1,108 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797085308;
-	b=J03N8lHJv9rQ67y1yckq3WF7gmSRD24yry1+c7eo8Mn07oRPskucC8sawWIZi3TfpvXB
-	 LQYvK/v/1e3DFKWxpu1QPkX0F8CLqgJu1DB+B2TsQ9opAdBt6AjgK3MybbC9qc0W8ctbN
-	 Coc1D+DxVvoG/b4+KgvuICHPayVQ6SqcTCanYIirzJH3FAXwxGodZTljSQGWyf49ZF6QC
-	 xmADZhVF/Ciy2iDMonz69hkkBzzS9QTU6wHqW1Q9bJ3z9DIYi1IAxqAx2/XuGyHTg9Le8
-	 KctpNQ9jVePuGEq+Al4m6wxhFDc99qQVBOL/ARZcVhubSJaS5WQIaHm+7SLIE+GEj4g==
+	t=1797085473;
+	b=cAZ2rYvBr5//5BsgAtaWhanIYyv4caCQ7BPYk5Bp0zdZASSZAdAOeOlzhCfNWa6M3nKN
+	 iNjUZHJPSUt6NAT96QWHRm8UDONRNYgK4XiZ8qWbr4IYgPS6uvoUNX+wVoIyXWk9rLW43
+	 di8VAI35i2flW1UWp+5hkijN6ue/k+/TAJLWGue5LfdgNmzN0x6wNOC2iKjw+hW6WYmyp
+	 6NfmzfsnYwGS7ocbS0/eU7CElfAmao9BKUEC5fLdfLzp+7mbT3xq5AZ4btRkd9zGtdLUv
+	 4tMfKT4lpm/jxLXW8h9OCkUwO1KR9GWkjdpEib9Vlw5Zp+Ktf2KNTWU46ubSKnRhNtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797085308;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797085473;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:
-	 X-Spamd-Result:X-Spam-Level:X-Spam-Score;
-	bh=z7A6xWzBqGoRbPxmZfGSzpbEvLFNVOfpiyM1aQvDe58=;
-	b=DZoWzcPCMir1jO9Q3TcimKQsfklMsq48oFVKvgphjiVzgkMbJT46S5HpvlM6nmP27vV5
-	 xhaflNS8A7dJrU4aN1CVGSDw3W0bRCcXzDxP4aLeoX28RN+YGMJB3Pww81PTTjM/r2hE5
-	 +3WOjWIRXztlSkEpUq9nItn9ACdY6JHSiaUTjq2P0JWutuVfeOoZdZpv+QC7dUwWkgc9M
-	 j++mb1+09eygSC5tyJu40LScR6hvaSiHsUnXrBtdPFlXB62yAO7QN4bEiScY3v00xHnNa
-	 QPaAQRS8/uNEBE0uxmwW9adoZ+6DQvupzRv0YEns/2dq/c2OURmQ8EcPuoVQ9bXy9+Q==
+	 X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
+	bh=5n6M7/WAFLWOPicaFG66egeik7N6VwR0hDbrzrGvIno=;
+	b=Zq2sjrBLnTX0KUb3Mhv/wIGIiZz7ZkZFFBNLMIlCvDxRsHo8wASepgrCiWPtiKQLaxA6
+	 Enc1Z0TV/QtgRpbVXq7yntNNj8Avy562fOWPaRf0wba2BOb4EeKgQfOiSBZYLvHhUoXhY
+	 7ziWZJODcsGcTQzkvCv4c+vE7cInpgEnpAS2rLMeVgM/vtr7haJCGk3GmO/ihsIT5HL2F
+	 0qNA8WKoUlXbgoJ5igiVmH7gP6PDQodj0Z2XqwkFK95uDrTv6TEvAHtCwG5d2sp6XURtD
+	 F7FuMZ6bBe5tbgFTkBfE4MAuPRAjQo0iC/7n8HdmYSymffQt0Z0Fe0iwOJ0/bX+Y4QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.de;
 	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=CdJvA4ph;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=+d01dRgP;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=fuGtVMn3;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=96sfNGDA;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jaNgynMq;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=SiTFwzD0;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jaNgynMq;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=SiTFwzD0;
 	arc=none smtp.remote-ip=195.135.223.131
 Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15AB6606A31A;
-	Sat, 12 Dec 2026 14:21:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15AB6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36A32606A327;
+	Sat, 12 Dec 2026 14:24:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36A32606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=CdJvA4ph;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=+d01dRgP;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=fuGtVMn3;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=96sfNGDA
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jaNgynMq;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=SiTFwzD0;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jaNgynMq;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=SiTFwzD0
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id EC1AF1F832;
-	Sat, 12 Dec 2026 14:21:45 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 5BE2D1F832;
+	Sat, 12 Dec 2026 14:24:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797085306; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797085471; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=z7A6xWzBqGoRbPxmZfGSzpbEvLFNVOfpiyM1aQvDe58=;
-	b=CdJvA4phRcGvCI37ONsDmIdPwkEpAowA1sAEYBA6xrd2c42vZyBZ1vrcMRlsN4NSHt4CZ+
-	zLK5xk1P/5kgazFX4tghAUIHzIGo/noipfuxjSkmLmsLY09E9fFfFmDyqgPODsWpsCxWs8
-	Y00imZUJcMPCVOK1RA95WIkaYKkdBuo=
+	bh=5n6M7/WAFLWOPicaFG66egeik7N6VwR0hDbrzrGvIno=;
+	b=jaNgynMqCBRfXX3ftTWJNesX7uwzdovsuxeTUBMe74PXU+Xa2wqI3RGlKvGp4X6dXLbtcV
+	nJc17/FsLH8N2ytK8LcAmYzuNYN3ddUrV37t+KF2guaLSnb7RtM+fAJt4KGbZh7DU0gB+H
+	JoHfiOXOx53Q9CQ3seApk3RoezSEBwE=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797085306;
+	s=susede2_ed25519; t=1797085471;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=z7A6xWzBqGoRbPxmZfGSzpbEvLFNVOfpiyM1aQvDe58=;
-	b=+d01dRgP6paTR8q1p9Is1v3JltCTRS2fRFuUKvdZxVFMZ04GGX9gUJvWyykbzSa+LAExYT
-	Cbt3GfurQZDR0mAg==
+	bh=5n6M7/WAFLWOPicaFG66egeik7N6VwR0hDbrzrGvIno=;
+	b=SiTFwzD0KqpMNY3N590NcAYgqgQT/rS27LT4xjTRPqj/Y1simQ7+f/+OqET3sdvh5jQb8d
+	qq5W5cfyC9Bx4xDQ==
 Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=fuGtVMn3;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=96sfNGDA
+	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797085305; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797085471; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=z7A6xWzBqGoRbPxmZfGSzpbEvLFNVOfpiyM1aQvDe58=;
-	b=fuGtVMn3BUuWW9iS6Y/0MqxJ9Nb/2AMBI3WdhUqZH9kW6Y3AyqHZQXTKli87b0Lc59Sx/b
-	H/A5fDhO23vSrcIJAv9hTC5003tP+5vXC62RbDRYqoMPc2RWlf+2/rhqdbndlDT2xD5CEa
-	QCBqjwZvgqeaQWRSHtaU+pccpQr2Cy0=
+	bh=5n6M7/WAFLWOPicaFG66egeik7N6VwR0hDbrzrGvIno=;
+	b=jaNgynMqCBRfXX3ftTWJNesX7uwzdovsuxeTUBMe74PXU+Xa2wqI3RGlKvGp4X6dXLbtcV
+	nJc17/FsLH8N2ytK8LcAmYzuNYN3ddUrV37t+KF2guaLSnb7RtM+fAJt4KGbZh7DU0gB+H
+	JoHfiOXOx53Q9CQ3seApk3RoezSEBwE=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797085305;
+	s=susede2_ed25519; t=1797085471;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=z7A6xWzBqGoRbPxmZfGSzpbEvLFNVOfpiyM1aQvDe58=;
-	b=96sfNGDAL0dvpvFqksfDR7Qc53QcT3xvSEhrUbA2EEXrFsokNS2/TABtg8hC36bgDawiMI
-	Xek/DMZzMRkQ/aDw==
+	bh=5n6M7/WAFLWOPicaFG66egeik7N6VwR0hDbrzrGvIno=;
+	b=SiTFwzD0KqpMNY3N590NcAYgqgQT/rS27LT4xjTRPqj/Y1simQ7+f/+OqET3sdvh5jQb8d
+	qq5W5cfyC9Bx4xDQ==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 79E19134B1;
-	Sat, 12 Dec 2026 14:21:45 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id D81A5134B1;
+	Sat, 12 Dec 2026 14:24:30 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id gFDnE3lYHWtzSgAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 14:21:45 +0000
-Date: Sat, 12 Dec 2026 15:21:45 +0100
-Message-ID: <87cxr6wpdy.wl-tiwai@suse.de>
+	id bgvqKR5ZHWskTAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 14:24:30 +0000
+Date: Sat, 12 Dec 2026 15:24:30 +0100
+Message-ID: <87a4mawp9d.wl-tiwai@suse.de>
 From: Takashi Iwai <tiwai@suse.de>
-To: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+To: aladex@gmail.com
 Cc: Jaroslav Kysela <perex@perex.cz>,
 	Takashi Iwai <tiwai@suse.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-input@vger.kernel.org,
 	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	Chris Chiu <chris.chiu@canonical.com>,
-	zhanjun@uniontech.com,
-	kernel@uniontech.com
-Subject: Re: [PATCH RFC v3 0/4] ALSA: usb-audio: allow user-defined mixer volume ranges
-In-Reply-To: <20261211-sound-rfc-v3-0-1b82f044f69d@linux.dev>
-References: <20261211-sound-rfc-v3-0-1b82f044f69d@linux.dev>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v6 0/3] ALSA: usb-audio: Make the EPOS GSX 1000 v2 volume ring work
+In-Reply-To: <20261212-gsx1000-v6-0-70a833d73e24@gmail.com>
+References: <20261212-gsx1000-v6-0-70a833d73e24@gmail.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -121,83 +114,78 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
-X-Rspamd-Queue-Id: EC1AF1F832
-X-Rspamd-Action: no action
 X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-12.51 / 50.00];
+X-Spam-Score: -10.80
+X-Spamd-Result: default: False [-10.80 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
+	SUSPICIOUS_RECIPS(1.50)[];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	MID_CONTAINS_FROM(1.00)[];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
+	RCVD_COUNT_TWO(0.00)[2];
 	RCVD_TLS_ALL(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_CC(0.00)[perex.cz,suse.com,gmail.com,vger.kernel.org];
 	ARC_NA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[12];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received,2a07:de40:b281:104:10:150:64:97:from];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
 	FROM_EQ_ENVFROM(0.00)[];
 	FROM_HAS_DN(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	RCPT_COUNT_SEVEN(0.00)[7];
 	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[linux.dev:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:dkim];
-	DKIM_TRACE(0.00)[suse.de:+]
+	FREEMAIL_ENVRCPT(0.00)[gmail.com]
 X-Spam-Level: 
-X-Spam-Score: -12.51
 
-On Fri, 11 Dec 2026 04:52:41 +0100,
-Cryolitia PukNgae wrote:
+On Sat, 12 Dec 2026 11:12:09 +0100,
+Andrei Aleksandrov via B4 Relay wrote:
 > 
-> Some USB audio devices mute the output over part of their reported
-> volume range, as discussed for the ECHO-A quirk [1]. This series lets
-> users determine a usable minimum without rebuilding the driver and
-> provides a table for incorporating the resulting quirks.
+> The volume ring of the EPOS / Sennheiser GSX 1000 v2 has never worked on
+> Linux: turning it makes the volume oscillate or run down, and the usual
+> workaround is to disable it with a hwdb rule [1][2][3]. This series makes
+> it behave as on Windows, based on USB captures of the Windows inbox
+> driver (usbaudio.sys + HID, there is no vendor driver):
 > 
-> Following the v2 feedback, the device-specific range table and the
-> remaining special range quirks are kept in quirk/mixers/range.c. The
-> generic matching and range application stay in mixer.c. The table
-> can set min, max and res, and retains existing name-based matches
-> using glob patterns. The ECHO-A entry demonstrates an interface/unit
-> match for a quirk reported through the module parameter.
+> - the ring sends HID Vol+/Vol- until the volume the host writes to FU 12
+>   matches the ring position, and compares it with 1/256 dB precision;
+> - Windows writes fractional dB values from its 0..100 % scale to
+>   channels 1 and 2 of FU 12, in 2 % steps per ring detent.
 > 
-> The read-only mixer_range module parameter accepts a comma-separated
-> list of VID:PID:IFACE:UNIT:min=VALUE entries. For example:
+> Patch 1 renames the DualSense input handle connect/disconnect helpers
+> so the GSX quirk can share them. Patch 2 replaces the 1 dB FU 12 volume
+> with a 0..100 control that writes the exact values measured from
+> Windows, with a DB_RANGE TLV fitted to them. Patch 3 answers the ring's
+> Vol+/Vol- in the driver with the Windows step: an input handler with a
+> .filter callback swallows KEY_VOLUMEUP/KEY_VOLUMEDOWN from this card's
+> own HID interface only.
 > 
->     snd_usb_audio.mixer_range=3302:12c5:0:16:min=-14464
+> With the TLV, PipeWire and PulseAudio map their volume through the dB
+> curve, so the desktop percent differs from the number on the device
+> display (50 on the device shows as 67 %). I'll propose a udev rule to
+> PipeWire that sets ACP_IGNORE_DB for this device; with that rule the two
+> match, tested here.
 > 
-> The rules are applied after the special quirks and static table.
-> Only minimum overrides for ordinary Feature Unit volume controls
-> with standard dB reporting and a range available at probe are
-> supported. Device-specific dB/TLV and minimum-mute quirks remain
-> untouched. The usbmixer proc file also reports the resolution.
+> Only 1395:00b1 is enabled. The GSX 1000 v1 (005e, 00a0) and GSX 1200
+> (005f, 00a1) are likely similar, but I have no captures of them.
 > 
-> The ESS Technology Asus USB DAC (0495:3042) still uses a fixed minimum
-> of -90, based on the original report in commit 4020d1ccbe55.
+> The captures, their decoding and a DKMS package of the same code (in
+> use on 7.3) are at https://github.com/Aladex/epos-gsx.
 > 
-> The series builds with the Arch Linux kernel configuration. The v2
-> parameter was tested on an ECHO-A; the v3 offline regression tests
-> also cover the dB bounds reported by Sashiko.
+> Disclosure: the reverse engineering and these patches were prepared with
+> the help of an AI coding assistant. I reviewed the code, and I tested it
+> on my own device; the captures are from my hardware.
 > 
-> Codex (GPT-6.2) assisted with the implementation, documentation,
-> commit messages, test harness and revisions based on review feedback.
+> [1] https://bugs.launchpad.net/bugs/1821496
+> [2] https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/3714
+> [3] https://github.com/evilphish/sennheiser-gsx-1000
 > 
-> [1] https://lore.kernel.org/all/20261208-sound-v1-1-07249d6ccc40@linux.dev/
-> 
-> Signed-off-by: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+> Signed-off-by: Andrei Aleksandrov <aladex@gmail.com>
 
-The code changes looks mostly OK, and I guess we can go for
-upstreaming.  Could you submit v4 without RFC after addressing an
-issue suggested by Sashiko?  If it's done quickly, we can take for
-7.5, too.
+Applied to for-next branch.  Thanks.
 
-
-thanks,
 
 Takashi
