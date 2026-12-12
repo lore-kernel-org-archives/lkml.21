@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797118715;
-	b=XPCMSm7cyxK9SttC69qBZa8bnxEXfdRk/nbANMz/FIm4xvxbAxM41oTJDwvcKVRwHqaF
-	 FKUFuJLPsw2fSrX1QfRlQ/04swDUhlsyKbg6krQbP08YCqojMQDfTiBI1xZPSti5VoDDa
-	 WJBtB0QwFhyqCtbjoxCvfl3VWtPOGkGGVf9Z6M7/saJ+rg3uwTudT8AImRqnFOBFnv+Kp
-	 SmNSBYOvi1ppZ8eT3QnaP0WydKI/Rszcbo7a14tNk2mCTU3dJ4CyO4RmuJcwoK5U41aMy
-	 eEkM1B2sPFTSaA6K4jZdD1GinUw4FqDIp1xXxqmtJQqnhiRf0z908yUx9I5s6Hqj3SQ==
+	t=1797118716;
+	b=rPn6xHBMTkqA6MVGtwjFV6Xa4wcStGUd6wV752MDnlXuYW69RwwLGd78yqjW8osOsQka
+	 SYICtyi/d/SXFq+nNC/DCEhg4gypZC4QHnOb5uLd5xOrjH/dgtUyb9Xuim9QsreTFwfDE
+	 E7uHPG5ckW3cidgnOYVONBglh4j3X6WtLafj73eL9fop3J3qLOrX2EsK6IO2egd2EhdqN
+	 l2VfrufnB/sjTl9OjA6z/mUL9TB6HtYLYCLi/t4G5242TxFBtsRL+9cVh+uDoupgvYAxG
+	 KGy9CgzRdHbMwdLn93MxWmVXHcSkTQ+9d0gQWk5gvHole8QNKk0FP9tkT/TH6OGuUxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797118715;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797118716;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vXz0TfKCP5AXMWnTaeYly0BVshn6Ztu4ZTufaJB468w=;
-	b=yoLtbbNx3DS/0qGI4bPiYLJrx3LVczE97BFCPr/0mWCo/zyerJ87uJuFDwUYSmYMFCZm
-	 QtPry+9dP20kH/VsYU6YVmV105GNcknt9gV3FSsKAiK+TuoDRqdP10cFWPAKlgDsXMrYo
-	 WZZ6nf4lGVexMB2pB3f1VmrRrmEaOqIN7QfGx96GUHSOPONm8RycapS0FACyfd9JBfcig
-	 FRvcH5GBfEh/HKMxi+ExIGWzcI/e/2nW3rdsMDXemDWZSOG+Q4y848tm6vd+JdwU8aROT
-	 97bDHbTyiIR5S0SK6+yBBmA7yuBPYGkOGGDqmmbx18N6sKh5r/91++ekHy3t4XwK65A==
+	bh=5qu+M57knBA7LPCNUcC06MBrD5m88Q83dXlYxaDip/4=;
+	b=iErUFjdoPyc18nsARmszQVW/FCDMU/MCGtmkLZja6bRFm8f0yiPb1PNtq+aKveim4pyg
+	 HYFt8hSO0zs9iTJO88CubtYoI7+PuaCnlvrVQUJUF1p7qQ5b1pgoKOxqAhWScha2GnrUf
+	 1AIoqcBf3QaCtj8YkIQAfBZlwHTCDZzZLHcjeZbLuBgDGpwCMAhak9V3VnYVT8ToO37up
+	 XGFUthksAS1WOFIqpKy2TUSBFp9CRjldflKPqtZqVPcTpFyfmwPbPy8CWmmtKkwG2tsCE
+	 dFl0fn4MeYI22bohMKUnqGRtXEoNNe0AYAFcB4Ev0MQ86bjFTBPsIoZnIqZNmK0wWog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GzRMsYvR;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="aHjz/rjZ";
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B431606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F3E606A33F
 	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 23:38:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B431606A32D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02F3E606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GzRMsYvR
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so1399615b3a.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aHjz/rjZ
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so1698553b3a.0
         for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 15:38:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797118715; x=1797723515; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vXz0TfKCP5AXMWnTaeYly0BVshn6Ztu4ZTufaJB468w=;
-        b=GzRMsYvREa9ZHhEtGCjrXZRMqB7biuWDpCGBNeVts0YG4c9giiendIrxgmjH5cF6SN
-         UtGIFd9LXkJ1y/pCGU8/YtF+jD4yn/qSzkpwmpWcVhy0NaqRf6sJhXe9Gz1sjTIbXOqH
-         QClPZdIbjG+ZhJooYZshL+d2w+Ss1Zjx/5jAB2aGjHDWQXmBRNgJtok9p5QCdqDPOL8l
-         0t3/nmzaO3Er9YzrNZMRAwVrZa9QvctSmtf+TA5BMPYXZrZe0EJlEMxbLcNXzNgY7UAG
-         UBLKsQVfu2hlgz/J0mqeVHOd2pSMnrR5ioAs094iQZNxhSVuMEqzgGvf6AUDpP2J3vCY
-         yd0A==
+        bh=5qu+M57knBA7LPCNUcC06MBrD5m88Q83dXlYxaDip/4=;
+        b=aHjz/rjZxB8KYazC+FitRFKZjGB4m2+5ngJTqAkDM9Ntvd+yPAiN+sF0rD37j+3a9t
+         v8kOHKaG5qMSH+Kjr+f1L1ehKzg9QfswWWyhbyBkmOmdkD18ifF68+awaOoi6jLND7GY
+         514R8ncnIGzrLf/MHpDATEKZf45RObv4N29h4gyxSnhyzbN5JX6ILiqdXtoJlgIlnSG3
+         C7oWDNO/S8MzyS39SWSII9BnbYXS/5Ht0GxuO01jyHQi4Wcm069TObGy7u2UGtI3q0WB
+         ZOaDP3tUVoahSQmHoQV7bCMyxpGm11hQg80BzCGv+YG8X6VlvjJrMNwvjcQRMTjgAvL1
+         10Fw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797118715; x=1797723515;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vXz0TfKCP5AXMWnTaeYly0BVshn6Ztu4ZTufaJB468w=;
-        b=UxF6tyx/82J2PeNwsNaguIebb77UxDj02xRz7m5hUCKpr/xAUF+GlEJi/egcz+mAjt
-         M7nj0zZ0zE5MK6G2wDFdMfQix06vrlKLqwJspdw1Hgh6yU/uk2xV/mT1DVHdTBllrGgQ
-         RbKfSgDI3lDBKMdQVD3o+z43pGwY6d5qUeAujrZnz3EeF/XRfcWkWRVJgJdnrfeyq4lV
-         JRVF0vrx8wjgmUqIP6ttWzVQ7uSKqtQtIaZzzNH79DiZJKCtVvzyVOhjlwFuA44jsWZl
-         YC19IPN88tTIfXtqFXEGEgm6Gd0r69jaWAwl3SZaF0PAPaDKbRjSqLbPw/OG5RQcJBZZ
-         7t1A==
-X-Forwarded-Encrypted: i=1; AL+hErH+0z5HJqKcOpZvx5vZblnxMA/ffFU/hGaat2h0EvKC7Ocn8Xx+cqI991kPShAqV2aQQOyzsHyEsYa+R3Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGguw+ldcoiW/7C3kZ+oXFzajJ1exmmr6ASNGG/8cm679qRc/zU
-	vWMwYcLzrmyX1cEdF6HKfJoVwAomM87ujRdwkVp/sEBpouWl9ihEHhsF
-X-Gm-Gg: AZFdTZc+q0xKdHl9dnONFoiv2iRr3yyAUcuqEzyY9NQCAQCeHcXs000QcmmCdmUyvO9
-	+k62BtFCuWEZXUFjnF2a23LcdQN/PCwUtprQFJS0ALCFB+N093WPpoSAM2F+ChJBBhc3vXIHjgy
-	45indJcwg8q0sMBhWMBeCFnqSB8ZrUv+w9LrjLKXWygK4mdT1/aCO0Q0WiTUvVS+0XhZ3AazNVG
-	uAsCZ2DK1YP6IJp5/GKBBoVyr15z58fkV3y6X4TAVm0cw+NlPv6q3dorWpHfGScx4gI718wT2pQ
-	dX9M81caeIxkarpPl6sGlr630b9Dv81N8ciEgr7zUfcts34HXzzX2m0z9h9PLth9iXNZpYpgmr6
-	/4MF+W3Lc9ZacibnUBLCadG/I83eMv2F24IuffEFqUjO/sivgK4Afpg28PUWirrYliv1Oo4B881
-	8wXmiC20Dzhe0DWL9Tp3y884oV+UoIhfm4nEg4zSq5io0BnsP0Z2rjtL7SRxOuhfIOHNcUqOP2d
-	eLAEiePDmn1RHYbmfUaZtTyH3AX0MS5pKCEzexsQzToKNEZnUBClNGAJETw41iLS02Fu8ZnkXkn
-	HCAeSVo4H1LxHegYRwdjzOerXtptmdc9gM2EJJtxUK6geQLQ5sAl4+0U6Yi9HWVREgQDQw/YmIu
-	f/pTZn3Taz7e7VTvN46foh4GbMaSht3vNBmn3gN3nmy5LimO13cln/Bu+U++wSHlFprHb+wdlo6
-	lTxPiKjp3oBjRQ7YwlefLxuzJHuxQAkP4=
-X-Received: by 2002:a17:90b:4d0b:b0:3b3:fc1f:a5ba with SMTP id 98e67ed59e1d1-3b8ea01cd0cmr1308580a91.44.1797118714688;
-        Sat, 12 Dec 2026 15:38:34 -0800 (PST)
+        bh=5qu+M57knBA7LPCNUcC06MBrD5m88Q83dXlYxaDip/4=;
+        b=nq7X7HWAZE0EXsJ7wnrOoE0FMbNGami/Qh4Lagfk1GXCT2EvX9jnjzZ/Fb2250H/Cz
+         KIs1KFBfOdJtOmHfn7ZMGJp0PzK+cB4aPOasqCbw5wDYn8Q/9wEYViuAgz4buVFeuFbJ
+         vYQHgTvuiUgdKPImLAhmsVNW9LH61dqs5H3UJuz8oItrRL842IFQd1lR8LN9vUMGhIjQ
+         aXkN7oMiN4lMz7Q9H/RmR+Rg9HCMhx7ijWteGO/Aq3hwclM95/SWoiNCSWL/Gzbp9MhG
+         Z7iZCj71UOJqEcCNkGWJQEmU6CAjxlfLdC4pI7isA//R5jswOZ6Kt0M02v2LaNWNMI6z
+         xjew==
+X-Forwarded-Encrypted: i=1; AL+hErFJSLQymaeLtQfk9cJjTP+SoD8WN53ChDWSiwEPLHjm1ArQYVZEpYjVr5nLCEChSVLLLZMEPGpN4BQDrpc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGGvu29Ev1Gm5o08uGCK8QVeyQzEY0xWSwaOa8uy8Vc79+Gq1eS
+	E9pX90daUMavoNb8kUNkMziXhHKF10zIGGgCzCAoNVUkQvGeADAL3OoX
+X-Gm-Gg: AZFdTZfP516qNVJZ1cYjdizS3BIVF4FRRl1sFg2u4jN4dC9J53NN2lqSefHFjQ15A+d
+	qfCq+P5RhnlrQ/zdRmCDi093iQjFGBvQDg0xvF1OzTXrTupi9jPllB91u8K+GHqBlEGZMhl36Gu
+	rSEnlCN+/CbuJVW+FWXcPZztIxU4JcoxudyxqY1sXj9q4nctS3sTW58kaXq5s78aROXmZL7lVnM
+	8meh/FAzi1AheIb18lBmv/zm0lhjFvatOlrd7IKfTGaCmJ/48y2CEDy98rA3HFoKhswq39xMxdq
+	OfOwNOxF8wF4cxOxvqNtdx9+E5vivQN3YZ2zZrL76olw89hP1VXnNlzWv3c5IS1PAZhIiWARqzT
+	8kKKHlAHA/AWLyv+WyF1tV9UCQ9/2r7RIF02ZWpyvrO3nPfYQZofPm/NC8otOB0aATZoZxv5joG
+	H8kbCoQplXZDkaXlhNl8LSH/jA5scQiB3NXY96sq8RI4g9MioBn73DIqR6FtDj4ZKUjhAIBcNvj
+	szzCInmFV7bcvoxVGXJaxcIAJtVOgFAKTlg/NDSEkhX4a0Zh/nTXOiHVu9xBK0IEQ33T5U+zw+g
+	Cia+uLA3q88v2O3UdvNjRwuk1HmYraYtMigh9NDF7kX/WyIwa1rbKiYWkiQbo0QfCI8uDF71qZ0
+	ExlDelQjIzQ0qh6pRtHhC6eF15pAZqh2r2/H12hz4WfT6XkVYisjrxKfAG95hv8WD+pEB7s/iGJ
+	49yKCuxmDXxQ==
+X-Received: by 2002:a05:6a00:4f96:b0:8e1:8f12:3129 with SMTP id d2e1a72fcca58-8e9e9a08072mr1391409b3a.10.1797118715280;
+        Sat, 12 Dec 2026 15:38:35 -0800 (PST)
 Received: from cs-arch-srv04.cmpt.sfu.ca (cs-arch-srv04.cmpt.sfu.ca. [142.58.10.48])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea422ff604sm759420b3a.6.2026.12.12.15.38.33
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea422ff604sm759420b3a.6.2026.12.12.15.38.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Sat, 12 Dec 2026 15:38:34 -0800 (PST)
 From: Mahmoud Abumandour <ma.mandourr@gmail.com>
@@ -88,9 +88,9 @@ Cc: Jim Mattson <jmattson@google.com>,
 	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Mahmoud Abumandour <ma.mandourr@gmail.com>
-Subject: [PATCH v4 1/2] KVM: nVMX: Don't clobber VM-Entry instruction length when saving soft INTn
-Date: Sat, 12 Dec 2026 15:38:05 -0800
-Message-ID: <20261212233806.1736469-2-ma.mandourr@gmail.com>
+Subject: [PATCH v4 2/2] KVM: selftests: Verify nested VM-Exits while vectoring INT3 and INTn
+Date: Sat, 12 Dec 2026 15:38:06 -0800
+Message-ID: <20261212233806.1736469-3-ma.mandourr@gmail.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261212233806.1736469-1-ma.mandourr@gmail.com>
 References: <20261212233806.1736469-1-ma.mandourr@gmail.com>
@@ -105,51 +105,143 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a nested VM-Exit occurs while L2 is vectoring a software interrupt,
-don't save its length in vmcs12's VM-Entry instruction length.
-prepare_vmcs12() already reports the length in the VM-Exit instruction
-length, where it also overwrites the length saved for a software
-exception, so drop that save too.
+Verify that a VM-Exit while L2 is vectoring INT3 or INTn reports the
+event and its instruction length, and leaves the VM-Entry instruction
+length alone, including VM-Exits that KVM synthesizes.
 
-Fixes: 5f3d5799974b ("KVM: nVMX: Rework event injection and recovery")
-Suggested-by: Jim Mattson <jmattson@google.com>
 Signed-off-by: Mahmoud Abumandour <ma.mandourr@gmail.com>
 ---
- arch/x86/kvm/vmx/nested.c | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ .../kvm/x86/nested_exceptions_test.c          | 81 ++++++++++++++++++-
+ 1 file changed, 80 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
-index d0e09d59c41..d4df14236c5 100644
---- a/arch/x86/kvm/vmx/nested.c
-+++ b/arch/x86/kvm/vmx/nested.c
-@@ -3943,11 +3943,9 @@ static void vmcs12_save_pending_event(struct kvm_vcpu *vcpu,
- 		nr = vcpu->arch.exception.vector;
- 		idt_vectoring = nr | VECTORING_INFO_VALID_MASK;
+diff --git a/tools/testing/selftests/kvm/x86/nested_exceptions_test.c b/tools/testing/selftests/kvm/x86/nested_exceptions_test.c
+index e83c1f41703..2c25a8f676e 100644
+--- a/tools/testing/selftests/kvm/x86/nested_exceptions_test.c
++++ b/tools/testing/selftests/kvm/x86/nested_exceptions_test.c
+@@ -40,12 +40,26 @@
+ #define GP_ERROR_CODE_INTEL ((SS_VECTOR * 8) | ERROR_CODE_IDT_FLAG | ERROR_CODE_EXT_FLAG)
+ #define GP_ERROR_CODE_ZHAOXIN ((SS_VECTOR * 8) | ERROR_CODE_IDT_FLAG)
  
--		if (kvm_exception_is_soft(nr)) {
--			vmcs12->vm_exit_instruction_len =
--				vcpu->arch.event_exit_inst_len;
-+		if (kvm_exception_is_soft(nr))
- 			idt_vectoring |= INTR_TYPE_SOFT_EXCEPTION;
--		} else
-+		else
- 			idt_vectoring |= INTR_TYPE_HARD_EXCEPTION;
++/* Software events don't set the "External event" flag. */
++#define GP_ERROR_CODE_SOFT_INT(vector) (((vector) * 8) | ERROR_CODE_IDT_FLAG)
++
+ /*
+  * Intel and AMD both shove '0' into the error code on #DF, regardless of what
+  * led to the double fault.
+  */
+ #define DF_ERROR_CODE 0
  
- 		if (vcpu->arch.exception.has_error_code) {
-@@ -3964,11 +3962,9 @@ static void vmcs12_save_pending_event(struct kvm_vcpu *vcpu,
- 		nr = vcpu->arch.interrupt.nr;
- 		idt_vectoring = nr | VECTORING_INFO_VALID_MASK;
++#define INTR_INFO_VALID_MASK		BIT(31)
++#define INTR_TYPE_SOFT_INTR		(4 << 8)
++#define INTR_TYPE_SOFT_EXCEPTION	(6 << 8)
++
++/* Arbitrary, but VM_ENTRY_INSN_LEN isn't the length of INT3 or INTn. */
++#define INTN_VECTOR		0x40
++#define VM_ENTRY_INSN_LEN	7
++
++/* Canonical, but unmapped. */
++#define UNMAPPED_GVA		0x700000000000ull
++
+ #define INTERCEPT_SS		(BIT_ULL(SS_VECTOR))
+ #define INTERCEPT_SS_DF		(INTERCEPT_SS | BIT_ULL(DF_VECTOR))
+ #define INTERCEPT_SS_GP_DF	(INTERCEPT_SS_DF | BIT_ULL(GP_VECTOR))
+@@ -70,6 +84,24 @@ static void l2_ss_injected_tf_test(void)
+ 	GUEST_SYNC(FAKE_TRIPLE_FAULT_VECTOR);
+ }
  
--		if (vcpu->arch.interrupt.soft) {
-+		if (vcpu->arch.interrupt.soft)
- 			idt_vectoring |= INTR_TYPE_SOFT_INTR;
--			vmcs12->vm_entry_instruction_len =
--				vcpu->arch.event_exit_inst_len;
--		} else
-+		else
- 			idt_vectoring |= INTR_TYPE_EXT_INTR;
++static void l2_int3_test(void)
++{
++	asm volatile("int3");
++}
++
++/* In asm, so that nothing touches the stack before the INTn. */
++extern char l2_intn_test[];
++asm(".pushsection .text\n"
++	"l2_intn_test:\n"
++	"	int $" __stringify(INTN_VECTOR) "\n"
++	"	ud2\n"
++	".popsection");
++
++static void l2_intn_injected_test(void)
++{
++	GUEST_SYNC(INTN_VECTOR);
++}
++
+ static void svm_run_l2(struct svm_test_data *svm, void *l2_code, int vector,
+ 		       u32 error_code)
+ {
+@@ -172,9 +204,18 @@ static void vmx_run_l2(void *l2_code, int vector, u32 error_code)
+ 	GUEST_ASSERT(!vmread(GUEST_INTERRUPTIBILITY_INFO));
+ }
  
- 		vmcs12->idt_vectoring_info_field = idt_vectoring;
++static void vmx_check_soft_int(u32 type, int vector, u32 insn_len)
++{
++	GUEST_ASSERT_EQ(vmread(IDT_VECTORING_INFO_FIELD),
++			INTR_INFO_VALID_MASK | type | vector);
++	if (insn_len)
++		GUEST_ASSERT_EQ(vmread(VM_EXIT_INSTRUCTION_LEN), insn_len);
++	GUEST_ASSERT_EQ(vmread(VM_ENTRY_INSTRUCTION_LEN), VM_ENTRY_INSN_LEN);
++}
++
+ static void l1_vmx_code(struct vmx_pages *vmx)
+ {
+-	unsigned long cr0;
++	unsigned long cr0, rsp;
+ 
+ 	prepare_for_vmx_operation(vmx);
+ 
+@@ -193,6 +234,29 @@ static void l1_vmx_code(struct vmx_pages *vmx)
+ 	vmx_run_l2(l2_ss_injected_gp_test, GP_VECTOR,
+ 		   host_cpu_is_zhaoxin ? GP_ERROR_CODE_ZHAOXIN : GP_ERROR_CODE_INTEL);
+ 
++	/* INT3 and INTn also #GP, due to the empty IDT. */
++	vmwrite(VM_ENTRY_INSTRUCTION_LEN, VM_ENTRY_INSN_LEN);
++	vmx_run_l2(l2_int3_test, GP_VECTOR, GP_ERROR_CODE_SOFT_INT(BP_VECTOR));
++	vmx_check_soft_int(INTR_TYPE_SOFT_EXCEPTION, BP_VECTOR, 1);
++	vmx_run_l2(l2_intn_test, GP_VECTOR,
++		   GP_ERROR_CODE_SOFT_INT(INTN_VECTOR));
++	vmx_check_soft_int(INTR_TYPE_SOFT_INTR, INTN_VECTOR, 2);
++
++	/* Without EPT, KVM intercepts the #PF and synthesizes the VM-Exit. */
++	rsp = vmread(GUEST_RSP);
++	vmwrite(GUEST_RSP, UNMAPPED_GVA);
++	vmwrite(GUEST_IDTR_LIMIT, get_idt().size);
++	vmwrite(EXCEPTION_BITMAP, INTERCEPT_SS_GP_DF | BIT_ULL(PF_VECTOR));
++	vmx_run_l2(l2_intn_test, PF_VECTOR, PFERR_WRITE_MASK);
++	vmx_check_soft_int(INTR_TYPE_SOFT_INTR, INTN_VECTOR, 2);
++	vmwrite(GUEST_IDTR_LIMIT, 0);
++	vmwrite(GUEST_RSP, rsp);
++
++	/* Userspace injects INTn and pends its #GP, but can't give a length. */
++	vmx_run_l2(l2_intn_injected_test, GP_VECTOR,
++		   GP_ERROR_CODE_SOFT_INT(INTN_VECTOR));
++	vmx_check_soft_int(INTR_TYPE_SOFT_INTR, INTN_VECTOR, 0);
++
+ 	vmwrite(EXCEPTION_BITMAP, INTERCEPT_SS_DF);
+ 	vmx_run_l2(l2_ss_injected_df_test, DF_VECTOR, DF_ERROR_CODE);
+ 
+@@ -340,6 +404,21 @@ int main(int argc, char *argv[])
+ 	 */
+ 	queue_ss_exception(vcpu, true);
+ 	vcpu_run(vcpu);
++
++	/* On VMX, L2 first asks for INTn; inject it with its #GP pending. */
++	if (kvm_cpu_has(X86_FEATURE_VMX)) {
++		assert_ucall_vector(vcpu, INTN_VECTOR);
++		vcpu_events_get(vcpu, &events);
++		events.exception.pending = true;
++		events.exception.nr = GP_VECTOR;
++		events.exception.has_error_code = true;
++		events.exception.error_code = GP_ERROR_CODE_SOFT_INT(INTN_VECTOR);
++		events.interrupt.injected = true;
++		events.interrupt.soft = true;
++		events.interrupt.nr = INTN_VECTOR;
++		vcpu_events_set(vcpu, &events);
++		vcpu_run(vcpu);
++	}
+ 	assert_ucall_vector(vcpu, DF_VECTOR);
+ 
+ 	/*
 -- 
 2.50.1
 
