@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065492;
-	b=X3VezX1Jhg7zHc8hSALeDkrP/j9dP+V0SED2lfBJQhrWXBQ4kBUpUawWLGYFAMvCdZlr
-	 Xrl+5HUbxKMUf5FbfV/DdiK8ZNHm+Gxkp7eVmJ/8yIQEc9KzRXkolhZceFdJ2ebu5jV4k
-	 BNQk3hVCKblVwNYUvz2GOHlHlSrOY1YEfb68c3vsFA9WDCWqFcdURWKZWh0d0VU195Y9b
-	 dY3KOfgQggO7oeEJLjw/QRGa9UDY3d5NXUBItwFkyxf98IwBrsCmGe2k7fdlEieiy+/b8
-	 vQQFn2J7RyXcd6uaeJGB/zmUOD85uKRAMFymiuNiEi/QmhEqFIj+/JRSVXKh2zCJW5Q==
+	t=1797065491;
+	b=wNcT59XE7UDtfaVTSaQmUNLs1e6w/f+lLoovhwGXdl1LH0b5+459zcwL1o565Pd+Fe0I
+	 f2tn/XXdkRrI2IREnnX0iWpEeK+oAJhvqKqSDLnsUCRI54lc/Hb1hB9tKdqGqXjP5be/m
+	 ZnIcLPSjWdcDLYJTHPI22HgWzd7WCWjSYbL//GeOdui3RSnPMsasUosvQUD2Wnr8IvZ69
+	 Q+c1YCwsaqWtvtmEdlF+SMiFflIhePN8Tp+XA5ZBePEYlDuEN6p0bcPBKnW2Cqfbfu9aM
+	 i682C35uvKTu65cgLs1xSoV5zbXjWThqX+l3XkFjO0Atsc5Y/8iLkkOc1nqGPFVUs3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065492;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=LkxkbbMt58oTYcQqV1pNmcgH30TTi6+268PrrY7gNCs=;
-	b=o7rAGyrLVpuJoMq1ezf+luZisLyU5+XE39zAbG4PrspqXkXJc7dPpteM8SmYgBllYlDk
-	 tDikKS2LT/Lu4B6aW38+WrABTnQMf2TVaJgwKUnnmIOz3yS//LTel+j5iRp3jYuVSBfHH
-	 J8hcsfv6GxGkulqRh5L1SMlGj4de2zN61akTx04kVXmbepXVw3bO7OhRISjiLbS1BuNjT
-	 5CooLCwBSxJFK9NzH7wapgcSHljfoGHEGJW8Lsq1/r2mivYCZYboD2jEVxK/lAfqgChdE
-	 0rvKmyNWjq4dwtu0AnZJlaS1EsZWuXDkFStg2k6szzXFYRmIaNWeWvCozaDd+WETSFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065491;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=/Rxcea55LEnp9NF37wuOLdVuMz2SSSkzHAz1f9ntY/w=;
+	b=MJVGiWXAGkeVbd2PtY929kohBW6+UogGeqg2HMSRz9yGfoOi1TOVUr02/5U+kjaE/fVd
+	 YVAKAUNT0Bz5eVGMcAiX8MiyVz49rygJJihUlmpJjcNg1wEzQ8yKFXd+P2+DtVPjuKsiL
+	 455DrqaRcW3tafRS/arSRnAp5iakQJ0bFsSzV+fzng0UwPlTqXfOtgIhs0WWC15gXVQFk
+	 lwWDj4rwixZg21w3x8NStQRw6vjIe4c0+e6NARmHo3qojuHbjyh6/Jfy8lmRwPk7vwUh9
+	 fnec5ArIV1b2kZ+LcO82Oi+XJwMa/Yxg0TcRBIz18ZwaoYrnizk3pbTF6XBMk+CAk1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hn5AhZxN;
-	arc=none smtp.remote-ip=74.125.227.132
-Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YQ4vcVSi;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0037A606A327
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 08:51:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0037A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A4A6606A31A;
+	Sat, 12 Dec 2026 08:51:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A4A6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hn5AhZxN
-Received: by mail-pj2-f4.google.com with SMTP id 98e67ed59e1d1-3b426133d98so583382a91.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 00:51:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797065490; x=1797670290; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LkxkbbMt58oTYcQqV1pNmcgH30TTi6+268PrrY7gNCs=;
-        b=Hn5AhZxNOhp5JShHOsKo40oWeum8JOGBTcbHQSl48wTR3ZTGcf56OP5iYxrqUbUQBk
-         O/oiaxGzyZFBaHAHNVfxNO30UCt5ycsjhMcfl3FDPKNhrVC3nmW+XTF2otlHOvSKsxVp
-         PPUWjbjApT6986TRsJD7OsGMm3xh0zPlcHfeT3uWfG3p/EKg93bCubMqCvN/SQ8TrDf4
-         VtFXlkLNlaT/UB5994FTbD2z3pv1/oEUW0cjdxVR00dm0tUK5yzHtEmE8+/PGMsqd6Bw
-         N2rreWhjB/X+33A7wMKrPOF/FdVLAahq+U11rnXpIgGVoqkdKetFqHs6TFzeEmgXEBmZ
-         lCnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797065490; x=1797670290;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LkxkbbMt58oTYcQqV1pNmcgH30TTi6+268PrrY7gNCs=;
-        b=a+kiiuOFD2JA5Qpk2z9uP3oGCuZwRoATra5VPRaF2xjv4J0hgZ70kWnalw8XkfCXqM
-         3ckzRdWvYVMrnDvWH8zIANzHLTw8UCzcl8YjMPJ5N66dtYvb2uJx8xDXWMPHjh3pHfv6
-         T2p3WhR/75eRNV4NxDSl3CxfrP67cBgzJD2lQWaWKJBnUfVtiXyaoiQ/+94/mIJ0aVwJ
-         +uvsgRz0FK6EE7ojpuWTmt70uvlrtumbeY0R1bAD5CHyH33EiIKny+RS2zxjYuGoSNjt
-         x0ntf+iLGdWgtlMZNCd/uK/e7NHEef7RgH4DPdvLaXW0LuBj2S9YavBKZzyKNRPznFmJ
-         5qqQ==
-X-Forwarded-Encrypted: i=1; AL+hErG/c/NAIvG0FWqwkZ9RiUGFGaQI3jK41kD7UbJ/s8Qi+c2hbqgkQ9yEKbC+6bkjCvf7735Dfp4ZkNyDn5w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFLGavjhHs6+fXX7iV4wG8fkmMi6Kyc8IyctqtsIi7IzAhlCwVq
-	GnAYh8AbpVYmXkYysOyLh/9IVDwxbKsfzxWyY8Dt2NFy/2Sx9opE53TR
-X-Gm-Gg: AZFdTZdCHIP3exnS4Trj/PEZcjR6pp9OtvrmSRnEbmzGK51kJKGdQ3YVIT36bzPLM6d
-	0zgc8XvEXy+8VboT1TsXhR+79H1J+w7SZaPxfT0wXaRI1w5ZfTVPwD3u5ZZTf0PnjA4hyeJtz7F
-	4W5oB63MFXNzqgiRtXOm/aayslwllxvq6gGn2fynm+3+1dKscTyCeMg9CsB2e8BYKDtIQKPg9pV
-	9S4jlUtcyw58djnGYMprS/pXpFGIxwy0XbHVGvcvG/UroD8LfpleAZs0owRT4UYzTw44KOwWMnU
-	4aIHrRXGmNVlIXk15aVRNS9+kYGGk6GvPOTMMW1wTKZJ4eGbZxCPoVhGv37MnU5gjXSiAwl8KrO
-	PZ/m0tHc7pf/n1VTDN378iQVOo3vRlWpRyd7dYirrtydsjik3t3MtKyu08nM7FZrrxa/2F3pR6x
-	WwH2rGO/SCERWSsMQky7TB07cBEF53mPZhkNEGWxctGEkURt3dXYpStduNMqur6vVZkNF9r8VNk
-	P90aYHU0ZdKAn8asPzFEYrdczjss5E8FF9/EprDP2sLLzk8qLqwc2MRIDcdxUQo5AxL0qpKgzY2
-	Ohvgf3FoYcy/t1JfFKFewm5/oCIqSgGrqP+AGfxqhiZwTK4kuOQmhJ7U5I11iQ==
-X-Received: by 2002:a17:90b:3f8f:b0:3b1:64d3:f308 with SMTP id 98e67ed59e1d1-3b8ea02d948mr223665a91.43.1797065490313;
-        Sat, 12 Dec 2026 00:51:30 -0800 (PST)
-Received: from shan-YTG-XXX.. ([23.151.104.235])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4ad4943ffsm1806125ad.6.2026.12.12.00.51.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 00:51:30 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-kernel@vger.kernel.org
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	linux-rt-devel@lists.linux.dev,
-	mfd@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: [PATCH 0/3] Hi6421v600: Make IRQ chip access RT safe
-Date: Sat, 12 Dec 2026 16:51:15 +0800
-Message-ID: <20261212085118.67875-1-shanshanzhang711@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YQ4vcVSi
+Received: from PKU.. (unknown [223.104.3.225])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad23ebc;
+	Sat, 12 Dec 2026 16:51:20 +0800 (GMT+08:00)
+From: Hao Jiang <haojiang@stu.pku.edu.cn>
+To: Philipp Zabel <p.zabel@pengutronix.de>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>
+Cc: Hao Jiang <haojiang@stu.pku.edu.cn>,
+	linux-media@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH v2] media: imx-pxp: manage the m2m device lifetime with devres
+Date: Sat, 12 Dec 2026 16:49:59 +0800
+Message-Id: <20261212084959.2721190-1-haojiang@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <667fe7ade76b609f2c32d9ae7c60094fc528bb90.camel@pengutronix.de>
+References: <667fe7ade76b609f2c32d9ae7c60094fc528bb90.camel@pengutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,33 +65,156 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa269731add03a1kunm02de282010f3ef
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGhgeVktPHUIdSEpJGk0fSVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSktPVUhVSUlOWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
+DKIM-Signature: a=rsa-sha256;
+	b=YQ4vcVSi/NEUamLDpp32fA0uWywSu88TtRlUhN6kSN+0LLqdoFPVy5NooQchc7kfDWWIn4EA55FjNyRqZ2FMaiiT/W0RtK6MOs4gtfnl23IU2c8XfVy4MwclCl3QUOJTz0sO9CyB6Xv5wAHJWU5p1e6Hw93hCJwFQ3e6q8hszMY=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=/Rxcea55LEnp9NF37wuOLdVuMz2SSSkzHAz1f9ntY/w=;
+	h=date:mime-version:subject:message-id:from;
 
-The Hi6421v600 PMIC IRQ chip callbacks run with the genirq interrupt
-descriptor raw spinlock held.  A static-analysis report identified the
-driver's private spinlock in that context, but source inspection shows
-that the private lock is only the outermost problem: the parent regmap
-and the Hisilicon SPMI controller also use sleeping spinlock_t locks on
-PREEMPT_RT.
+pxp_remove() releases dev->m2m_dev with v4l2_m2m_release() while the
+interrupt handler registered by pxp_probe() is still installed.  Probe
+requests the IRQ with devm_request_irq() before the clock and the m2m
+device are set up, so the action is only removed by devres_release_all()
+after pxp_remove() returns; the remove path never calls devm_free_irq().
+An interrupt delivered in that window enters pxp_irq_handler(), which
+calls pxp_job_finish() and then v4l2_m2m_get_curr_priv(); the latter takes
+job_spinlock in the m2m_dev that v4l2_m2m_release() has already freed.
 
-Convert the SPMI controller transfer lock to a raw spinlock, select a
-raw lock for the PMIC's fast-io regmap, and replace the redundant
-private driver lock in the IRQ chip with regmap_update_bits().  The
-patches are ordered so the bus becomes atomic-safe before the regmap,
-and the regmap becomes atomic-safe before the child IRQ chip relies on
-it.
+Manage the m2m device lifetime with devres instead of adding an explicit
+free_irq(): call v4l2_m2m_init() before devm_request_irq() and register
+v4l2_m2m_release() with devm_add_action_or_reset().  devres actions run in
+reverse order, so the IRQ action registered afterwards is released first
+and the m2m device is released only after the interrupt handler has been
+removed.  The explicit v4l2_m2m_release() calls in pxp_remove() and in the
+probe rollback path are dropped; devm_add_action_or_reset() also releases
+the m2m device if probe fails after it has been created.
 
-Base commit: c283b6cbdd9c ("Merge tag 'char-misc-7.4-rc7' of
-git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/char-misc")
+Fixes: 51abcf7fdb70 ("media: imx-pxp: add i.MX Pixel Pipeline driver")
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+---
+Changes in v2:
+- Manage the m2m device lifetime with devres as suggested: v4l2_m2m_init()
+  is called before devm_request_irq() and v4l2_m2m_release() is registered
+  with devm_add_action_or_reset(), instead of calling devm_free_irq() from
+  pxp_remove() and the probe error paths.
+- Drop the explicit v4l2_m2m_release() calls; devres releases the m2m
+  device after the IRQ action.
 
-ShanShanZhang (3):
-  spmi: hisi-spmi-controller: Use raw spinlock
-  mfd: hi6421-spmi-pmic: Use raw spinlock for regmap
-  misc: hi6421v600-irq: Use regmap update bits
+On the single-core question: this is not about the device raising a new
+interrupt after the reset.  The IRQ stays enabled while pxp_remove() runs
+and is not masked before v4l2_m2m_release(); a previously latched
+interrupt can be delivered in process context at any instruction
+boundary, including between v4l2_m2m_release() and the
+devres_release_all() call that removes the action.  The test injects an
+interrupt into exactly that window to make the ordering deterministic; on
+real hardware it would be a late delivery of an already-pending
+interrupt rather than a new one.
 
- drivers/mfd/hi6421-spmi-pmic.c      |  3 ++-
- drivers/misc/hi6421v600-irq.c       | 32 ++++-------------------------
- drivers/spmi/hisi-spmi-controller.c | 12 +++++------
- 3 files changed, 12 insertions(+), 35 deletions(-)
+Test notes:
+- QEMU, Linux 7.4.0-rc6, CONFIG_KASAN=y and CONFIG_DEBUG_SHIRQ=y; the
+  imx-pxp driver is unmodified, a stub platform device supplies MMIO, a
+  fake virq, a fake OF node and a fake clock.
+- The removal window is widened with a kretprobe in the test environment
+  only, and a fake interrupt is injected after v4l2_m2m_release() returns
+  and before devres_release_all().
+- Without the patch the same unbind gives the report below in 3 of 3
+  boots.  With this version the window is still widened and the interrupt
+  is still injected in 1 of 1 run, but no KASAN report and no warning
+  appears; probe and unbind complete normally.
+- A reproducer is available privately on request.
 
+[   10.885363] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
+[   10.885385] Read of size 1 at addr ffff88800c2ae230 by task sh/93
+[   10.885450]  <IRQ>
+[   10.885697]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
+[   10.885742]  pxp_irq_handler+0xdc/0x2f0 [imx_pxp]
+[   10.885959]  </IRQ>
+[   10.886694] Allocated by task 81:
+[   10.886748]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
+[   10.886790]  pxp_probe+0x55e/0x7d0 [imx_pxp]
+[   10.886989] Freed by task 93:
+[   10.887040]  kfree+0x31f/0x500
+[   10.887051]  pxp_remove+0xda/0xf0 [imx_pxp]
+[   10.887163]  which belongs to the cache kmalloc-1k of size 1024
+[   10.887172]  freed 1024-byte region [ffff88800c2ae000, ffff88800c2ae400)
+
+ drivers/media/platform/nxp/imx-pxp.c |   27 +++++++++++++++------------
+ 1 file changed, 16 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/media/platform/nxp/imx-pxp.c b/drivers/media/platform/nxp/imx-pxp.c
+index abad39d74..ffa8a8db9 100644
+--- a/drivers/media/platform/nxp/imx-pxp.c
++++ b/drivers/media/platform/nxp/imx-pxp.c
+@@ -1768,6 +1768,11 @@ static int pxp_soft_reset(struct pxp_dev *dev)
+ 	return 0;
+ }
+ 
++static void pxp_m2m_release_action(void *data)
++{
++	v4l2_m2m_release(data);
++}
++
+ static int pxp_probe(struct platform_device *pdev)
+ {
+ 	struct pxp_dev *dev;
+@@ -1805,6 +1810,16 @@ static int pxp_probe(struct platform_device *pdev)
+ 
+ 	spin_lock_init(&dev->irqlock);
+ 
++	dev->m2m_dev = v4l2_m2m_init(&m2m_ops);
++	if (IS_ERR(dev->m2m_dev))
++		return dev_err_probe(&pdev->dev, PTR_ERR(dev->m2m_dev),
++				     "Failed to init mem2mem device\n");
++
++	ret = devm_add_action_or_reset(&pdev->dev, pxp_m2m_release_action,
++				       dev->m2m_dev);
++	if (ret)
++		return ret;
++
+ 	ret = devm_request_irq(&pdev->dev, irq, pxp_irq_handler, 0,
+ 			       dev_name(&pdev->dev), dev);
+ 	if (ret < 0) {
+@@ -1845,17 +1860,10 @@ static int pxp_probe(struct platform_device *pdev)
+ 
+ 	platform_set_drvdata(pdev, dev);
+ 
+-	dev->m2m_dev = v4l2_m2m_init(&m2m_ops);
+-	if (IS_ERR(dev->m2m_dev)) {
+-		v4l2_err(&dev->v4l2_dev, "Failed to init mem2mem device\n");
+-		ret = PTR_ERR(dev->m2m_dev);
+-		goto err_v4l2;
+-	}
+-
+ 	ret = video_register_device(vfd, VFL_TYPE_VIDEO, 0);
+ 	if (ret) {
+ 		v4l2_err(&dev->v4l2_dev, "Failed to register video device\n");
+-		goto err_m2m;
++		goto err_v4l2;
+ 	}
+ 
+ #ifdef CONFIG_MEDIA_CONTROLLER
+@@ -1886,8 +1894,6 @@ static int pxp_probe(struct platform_device *pdev)
+ err_vfd:
+ 	video_unregister_device(vfd);
+ #endif
+-err_m2m:
+-	v4l2_m2m_release(dev->m2m_dev);
+ err_v4l2:
+ 	v4l2_device_unregister(&dev->v4l2_dev);
+ err_clk:
+@@ -1912,7 +1918,6 @@ static void pxp_remove(struct platform_device *pdev)
+ 	v4l2_m2m_unregister_media_controller(dev->m2m_dev);
+ #endif
+ 	video_unregister_device(&dev->vfd);
+-	v4l2_m2m_release(dev->m2m_dev);
+ 	v4l2_device_unregister(&dev->v4l2_dev);
+ }
+ 
 -- 
-2.43.0
+2.34.1
