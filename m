@@ -1,53 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797087831;
-	b=Ng4Mx+QmqvAmQ/tr0lKGqTXZuat7HhQ4fQDSS79oN4ZQhPuun6oJYFNiPDRHTnOlZknO
-	 QFmBTB6w2GsixGHcIRgA55/fv/Jwtq0/XVyxHJjUiQA3GVTvTIdYdJeQxCvuGSJp5buyv
-	 1QrkhLyiPXXQ/l+mFW/IIRMLqn82/IGYwlUYrS4+Vs0OB3iXr3XIPg2VPYyoXC/xGdrnl
-	 jQKKqO1SwyTPRbWUKRTHn0B8pOkBq9q1G8n/p/KZU0IeS1lwFRGnVkscvtlbqzMspLK9g
-	 Xno/2vfFHyCVDm2U7f+IVyfm9dvp4tC/egTu4WfY+0gdPic2wOtWVFoYX+FSZn3xtXA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797087831;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=w45JK94zw6Gv9B/b7jjQbR3dofyjC6TZt9oJEi4Y4sU=;
-	b=vYB4aNCGNW47BCaiwUuOEQxbInInrs4FmxV/ZNj/LqwJdCHVuL9zRZIy26pJa/UPe4eM
-	 rcGXFkDxx5xIbdT40GBQTYs+VtuC8K4cm9Alz9oFJQk0w8G4LVbF2RH4JGuiuBzz8jru+
-	 7yn7uLi+IvDyU9ayd7ccxJtGrl3iNMl2r7x+QpwL0c4A8KQz0jbnD5gxT7JOzwbi37JK4
-	 xWyxqiNQpfa/7BIKa+6i55DOWZaIP7RA0YZI4dkoPOGvzMflLFHAOos5211pNuwqg2Dka
-	 6+stpSEDleDLqqTqUQmVNWivWoqemQ2U4JQEf6WBKMy4Gz5mP2qP1TuTfgPRY5p5SxA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Gf5SL6n6;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797087838;
+	b=ktJdPO56ntzoQ6yYFRHuka6cI2qyLG/oxcxBR8DgvJzFmCvEKzNCicgHSybpdcJZqpGe
+	 ockTVemrdrW2fpv9MRgucamm1h95BepqyxtqgIME49VUIm8shpLeeRScJMcPIzUL/KVbB
+	 MbyRTM16gJtAbowfPljpKW0MdAtsa7d30EJ3FlLxjGuSvYn9uOEZ+rmJ9wVxjbNin68f3
+	 UFI5xK9Snj4KWKxB10nTKYMjGX50z4Gf5B9AcJr4Kwbrm5dt2upk2ygmPYI9S43/dMEff
+	 vAPhNyiVDsNadfS0xIGYEYWfwjwdACCYu/+57E7A5vVRYAS3K29RkftFk+38IEAX11g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087838;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=gDLsMjfWysFhymn+ZDF7ogQ9cLwttKlFLBxDaL18a9U=;
+	b=tmnZIWUPKLVeO0LEkyTjTDZE36RvKCf+3RDTR/8qyX2K7a3SsRtO+Xmilg5UfyqjhoAw
+	 hd+6tnxl/kN2sxEchIE/5Fw/aDb5DQKg3/Xp51sBnaJ/y/8A1ahIl4jfmhV2wmZOmCW8l
+	 Iu/9En1i2uKHxnEhKxXbyvGoF/GYhhs1MaIOTiChciQfglAGeWXQX3hRmR04zheqSgkEZ
+	 H4ouErIRhM1GbzkiH4Oxp9oYpW/JN9JH8r+mIvog8avSRWhioK9EiNTGk6d/nU1lqv+3p
+	 FZVv3Sqcl28LaI/r7t2Iz5q/EMRQv6QKhbsu61VvTtVYlQKk58IRJzvbwAKhp97afCw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DmcNosJr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
+Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB550606A325;
-	Sat, 12 Dec 2026 15:03:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB550606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43A39606A325
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 15:03:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43A39606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Gf5SL6n6
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70b06b537;
-	Sat, 12 Dec 2026 23:03:45 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: "Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] HID: hid-lenovo-go: initialize LED pointer and completion before sysfs
-Date: Sat, 12 Dec 2026 23:03:43 +0800
-Message-ID: <20261212150344.3844351-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DmcNosJr
+Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b4fb5d96b3so20794437b3.1
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 07:03:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797087837; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VCASPF8a2YgoStcGgT+qYUnXiGmLc/UzuiXwVJKDMwhuascpytquH9YH6KjUrUljF8
+         4DEjYVJMm9Dg1f77KSPouywCQGrCIvQ60XAan6iwwTP6ibojSAXNjJlVAMyZScCwyUD/
+         caqLHcdkHzM0aP7B7hmRlEKewfrwxG5bsDilz0Q7Nk8+JlCTfJ0Tk0O+K0ecRraNgRv5
+         y69g+dLrGDybvLnUZckAl5L6zfl/cEJ/CywxXdlH65q+KJswBhliuWaiZtlQA5SHRBYc
+         y6f+4SBElZeTnWmPlB1U2kvkTUku9VDAoriPJ50EAktG6hFnSa6COkFhk9Jvf0LVaL/2
+         Uhbg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=gDLsMjfWysFhymn+ZDF7ogQ9cLwttKlFLBxDaL18a9U=;
+        fh=G1/HwYf9cW/Ao2HpeHdajgwOr0LFs5c1pgsNHEeCNzs=;
+        b=SQ269KTPdD1uppxhd/J8PQqbVb21ZMXWmI5E6X7M/g1Vd94JK3+R8BiLZJX4nBDuuI
+         Kd2lZ5I57Lxp/5QrvDPejMmCkEulgC6aizSEf8ooWfUZJjQRB/rYBbVfa1G5VezsiNWF
+         A3z2vasBoQ/JLRYXhsMTx8I2X/48EOiY4R6OB15+hV3zXVYOwM9AkG70Z1wUDaxlEvzd
+         Tytd8zxt5IuYlsL0Ldyi4dtFtzHAqPny+bV6IUIjxQ64cVAGww8G8oIPB/YA66gQ4MGR
+         hpT4zdqZ0eNWKowqg4y47fjKMMnUoy7taTGtrP0kW1W+uAaYwqHIw0C5iYKIcDbXTPX5
+         Jn7w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797087837; x=1797692637; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gDLsMjfWysFhymn+ZDF7ogQ9cLwttKlFLBxDaL18a9U=;
+        b=DmcNosJrTx24jwGQr8mvFFM1vQcW3DYIWQCaE6yDavBKb7yWYA7b2ke2dxmowyuM3P
+         bhx+9HfkEnajc/3SubnE5/pLtDiCuVJoH+j8R9ZS2b3k/bspjig88T+LJxkwTmFXQdt/
+         rky/8v0cnd0EkGJfuhwOhaZXrl4w5d5VJ9VWKCIGujDpirIcepCRG0wbTiv5zHuxPFic
+         HKnaDETo4oDArsj6hQQUde4yGocuvpftSwtBWZ4k9j5SZQr1/apJWg7lee2ux8ZV3dy2
+         ZWzfN9b148yYCA7SKJweZMCVVDtUuaskj1IPtoW80N7dOLQG4MhuJrg68aVE1n8LImG/
+         kfCg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797087837; x=1797692637;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gDLsMjfWysFhymn+ZDF7ogQ9cLwttKlFLBxDaL18a9U=;
+        b=v/Q+NftSauFjj/BRtztIWaKwdkUIzr8G8QWuevui5XedwJDPICfBAD3fE+08h1V8R0
+         +AHgwgxmzD1vdUjjKauxclsUXw/6vpfT/8QVqO258ss4+fp+zq9ouedk6PG0bg7G/JIK
+         4ZWNJvS5Ua1T4MYYLhGA9iW+WOaKYvleh4avISkZxjPZT1BJw4HfRaHyrQR9kHy3XOV0
+         CIDh614g4YK//QPqZsjrYYblloUZ9P/ARih2nLAlwPMGm4wJ3/SFkYU+7qJL+nmPM8wB
+         ucFehfTSv0DFy0CT8MCMUxlvWRpt5B8UTHXRIXjdCCmi0MmkYqF6GoqCTfJspLTXvNTy
+         p1FA==
+X-Forwarded-Encrypted: i=1; AL+hErERxn8DzYowum+7JpZNY4WxBi8JnWl+AHYorA7x5/XAlZeG+r1AtwHko+w32V7AkesiFKXnkkbvG++GZiQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFIfy2FbQa1uEPss3jaK1QeiV32cdeIxdApMjv+K+fQF9qzzVwZ
+	zgbQxTpoPAAO4mi5aWNRL18XedpN4HR8+gd1zFct6UbdKnffCqVCPX8TdFM6rKhfQLM74fyWs7t
+	pocrYEht2XLNyuIj3C7enafRHRvUQNSA=
+X-Gm-Gg: AZFdTZeQMU4YNucvM1stXwMXoDsrI2hXbYiTj/sbXzvUTHNhTI+JwxveAEQ1/REj0yN
+	AIaRrjoAWmYNsuIZA+9L6CYH7LbCCa1PwuiA5MwyCs//TQYyV69ayTtniLDGzkYBRkQlIiDGNfM
+	sFx3FRw/bPENHrgJ04XVluuL9agHDzJocuOSROI+UCZnh/nf2H/rdlrYdoOHI9n+y/P2LAMmNwE
+	xWjRv4LfFNkaxZ/fVM0OH2AKiQGUIzIahjViB9K5EybO9X0zl3jjGFV0TmJqCIADsWC5GufKSZw
+	7sUNOA9zoriKmofgOC9PMAsaOgVLDGRhD1+xwJx1yW6NSr9PVEV2ywWGnk/2dmZdSenGwHgTlBC
+	qhoVUuVoWAoEU/aVVCVnLDvNVLD8aIIdhBZZplqlzD2SQCi8F+eD351tHaq9ABc0CPyy3
+X-Received: by 2002:a05:690c:397:b0:87e:645c:182b with SMTP id
+ 00721157ae682-8b76fd6afb6mr7432777b3.26.1797087837246; Sat, 12 Dec 2026
+ 07:03:57 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,104 +104,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26ac80fc103a1kunm7feb5a9a120f59
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSE5LVkIaHUxKTEJJS0hDGlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=Gf5SL6n61v7v13PGgJ6fWtD4LNi7hBGB74z1qBdXPqomLPpEiPCgrNsMVyYllRtMWa0dQBxO1R80xNuAEc3XxVvwkr7kWGTVzISHYeRZhvgqVDjvqVxeqpA4MHxXOBxn/Htut7n8mOtjWviheVD6kj74fvudIktsYygr6WdOIXs=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=w45JK94zw6Gv9B/b7jjQbR3dofyjC6TZt9oJEi4Y4sU=;
-	h=date:mime-version:subject:message-id:from;
+References: <20261209-max17135-v2-0-83c7d4e04dba@gmail.com>
+ <20261209-max17135-v2-1-83c7d4e04dba@gmail.com> <179685379813.65207.1340494861916028450.b4-review@b4>
+In-Reply-To: <179685379813.65207.1340494861916028450.b4-review@b4>
+From: Michiel van Beers <michielvanbeers@gmail.com>
+Date: Sat, 12 Dec 2026 16:03:45 +0100
+X-Gm-Features: Aa3M54pglJBo3MosaPJLJhKw3gZ_YWPERcUIOWCjr9w2t82YmrCkJuP1qxYCv_A
+Message-ID: <CALcvxfEHg6LO6CHNg5An0tVAuPY8bkbkc0e7k-KwvaPfQVDy=A@mail.gmail.com>
+Subject: Re: [PATCH v2 1/3] regulator: dt-bindings: Add Maxim MAX17135
+To: Mark Brown <broonie@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
+	Andreas Kemnade <andreas@kemnade.info>, Pablo Mazzini <pmazzini@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-hid_go_cfg_probe() creates the gamepad configuration attribute group,
-registers the multicolor LED class device and adds the RGB attribute
-group before drvdata.led_cdev is assigned and
-drvdata.send_cmd_complete is initialized. The sysfs files and the LED
-device are usable as soon as the registration calls return, so a
-process that reads a top-level attribute or writes the LED brightness
-in that window reaches the driver callbacks with the fields not set up.
+On Wed, Dec 9, 2026 at 11:03=E2=80=AFPM Mark Brown <broonie@kernel.org> wro=
+te:
 
-hid_go_brightness_set() passes drvdata.led_cdev, still NULL, through
-lcdev_to_mccdev() and dereferences mc_cdev->subled_info; with KASAN the
-read is reported at offsetof(struct led_classdev_mc, subled_info), and
-the callback then oopses. mcu_property_out() waits on the all-zero
-drvdata.send_cmd_complete: with CONFIG_DEBUG_LIST and
-CONFIG_BUG_ON_DATA_CORRUPTION the wait ends in "list_add corruption.
-prev is NULL." and a BUG in lib/list_debug.c; without the list checks
-it faults in list_add_tail().
+> The datasheet shows two pins, IN and INN:
+> [...]
+> which don't appear tied together.
 
-Assign drvdata.led_cdev and initialize the completion before the first
-registration. Both only reference the static go_cdev_rgb object and the
-global drvdata, so nothing else depends on their old position, and the
-error paths still return directly as before.
+Good point. v3 will keep vin-supply for IN and add vinn-supply for INN,
+both required.
 
-Fixes: d69ccfcbc955 ("HID: hid-lenovo-go: Add Lenovo Legion Go Series HID Driver")
-Fixes: 325262fa1d2e ("HID: hid-lenovo-go: Add RGB LED control interface")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
+Warm regards,
 
-Tested in an x86_64 QEMU guest on a v7.3 kernel with KASAN, lockdep,
-DEBUG_LIST, DEBUG_SPINLOCK and BUG_ON_DATA_CORRUPTION, using dummy_hcd
-with a configfs f_hid
-gadget that presents the gamepad interface. An environment stub sets
-the IN endpoint address the driver expects and answers
-hid_hw_output_report() the way the device would; a kprobe holds
-led_classdev_register_ext() in the publish window for 3 s while a
-process on the second CPU reads product_version and writes the LED
-brightness.
-
-- unmodified driver: 5/5 runs with both triggers inside the window;
-  the read reports spinlock bad magic, "list_add corruption. prev is
-  NULL." and "kernel BUG at lib/list_debug.c:25" with
-  __wait_for_common <- mcu_property_out <- version_product_mcu_show,
-  and the write reports "BUG: KASAN: null-ptr-deref in
-  hid_go_brightness_set" (8-byte read at 0x2c8,
-  offsetof(struct led_classdev_mc, subled_info)).
-
-- with this patch applied: no report in 3/3 runs; in the two runs that
-  repeated the completion trigger with the matching fixed module, both
-  triggers completed inside the window (the product_version read
-  returns 0, so mcu_property_out() went through the wait; the
-  brightness write succeeds).
-
-The module builds with no new warnings before and after the patch
-(default and W=1, x86_64). checkpatch --strict is clean. On v7.4-rc6
-(292ac9b693fa) and master b3b75d4f18c4 the order is unchanged and the
-patch applies.
-
-A reproducer is available privately on request.
-
- drivers/hid/hid-lenovo-go.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/hid/hid-lenovo-go.c b/drivers/hid/hid-lenovo-go.c
-index 318b115..026b2c9 100644
---- a/drivers/hid/hid-lenovo-go.c
-+++ b/drivers/hid/hid-lenovo-go.c
-@@ -2365,6 +2365,8 @@ static int hid_go_cfg_probe(struct hid_device *hdev,
- 	hid_set_drvdata(hdev, &drvdata);
- 	drvdata.hdev = hdev;
- 	mutex_init(&drvdata.cfg_mutex);
-+	drvdata.led_cdev = &go_cdev_rgb.led_cdev;
-+	init_completion(&drvdata.send_cmd_complete);
- 
- 	ret = sysfs_create_groups(&hdev->dev.kobj, top_level_attr_groups);
- 	if (ret) {
-@@ -2386,10 +2388,6 @@ static int hid_go_cfg_probe(struct hid_device *hdev,
- 		return ret;
- 	}
- 
--	drvdata.led_cdev = &go_cdev_rgb.led_cdev;
--
--	init_completion(&drvdata.send_cmd_complete);
--
- 	/* Executing calls prior to returning from probe will lock the MCU. Schedule
- 	 * initial data call after probe has completed and MCU can accept calls.
- 	 */
--- 
-2.43.0
-
+Michiel
