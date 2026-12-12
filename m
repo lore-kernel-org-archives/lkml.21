@@ -1,82 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797115809;
-	b=SazhivNAAs8aYhup4uelaKPeUnxBrGByoEuyqIvwZUGnHyQXs1Qo4att9ld+mDH7ZsxT
-	 I2G2cvGEd5NmWGg3LFFNxmDsR1uEm3tG3AGvFUFOIQaO7l29U2V0qOTwpC227xIac4blb
-	 FWecxgzitmXzRVJpWiFAHjMGdvNPIzb7FzQ9Rf9g1hXR3IiHkMqnTgRLL1vE1x3rll1h/
-	 oF0zMTKjTnUKXmUBO1rmKq3ggkgIc62cwFTV9xZAWkk3VuSP4yvSX1GUuQUWaoSgR/jlI
-	 FXIU1sANurj+UqSFWwyRKuqOnG29D2qPmlcagp47aKxhkKsT6NzpG1ruklR7dSJV62g==
+	t=1797115814;
+	b=t+AcvMY/EnsARZrnsztZwSCIoSZGXQ3q+G5Oop9EdDGSkhsOv1OQlVZGrlelMvB6G9yB
+	 z4XNXJtAfUKEdztcJ5mM2quqqHNft+aoOLLm8CBTZf7tnJHVTyJzFbthsR27qEv9JbYAc
+	 s+nJLZsvj3GnMLrU/0z6W7bbpbplprk99FiGmjkXXmnNR5PeW372g+ev53+Ciu+nsqXs8
+	 DX7fICIipgNB8GXmo5N49u8k9evlHJdz1RlB3KAvRQEsXrMCeSm0GkvECjmpmzYodnCM/
+	 elkTN3ZFB2473HDXftbr8vRbvOfEpcUX7GPGnkM0QQMJOzn5oq/CvlFRq8lTiJfanpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797115809;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797115814;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8K1AZRn1BWfQZ3XWDozj35m9EJ7HR3kwFhRU6A+I0sg=;
-	b=kZ00MRpqyKGW6f+umywhthiMmh2ezP1uKU/JCH/yHWt8m6vty2dWv18bT3lQHunPf13u
-	 fTG9M97KGjMqNiglImJ0QDj3KgPwrJH7jKJM4/AGo/9zhI+Ewycd3yqc2hYmE2YQ/Z2uu
-	 Yo7uHHZSPbyg7N4/pZBFOAgDuHaF4xxHbAUw7fngBvgiLR0J4CzzCaEixNw+AI6O2BOKm
-	 +DRmamhyLZySzqWjoPaUZ/PiA52XsG9Umi2axl7GIlwj1RU+esShO/FHo4uXejBZkE822
-	 EMQumWI8Z3uAAoD9zhaUxDIWdVEutCJ4WbRKFKQcZTLlnB3113Yu4ynTCEgt+o41BhA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=48VZ04a08PWfLnMTPT/BI7JAgnKJ0+B4WJ+fBQPDefw=;
+	b=IugkKmqF9SzJ/zy+R+S1kWiRc2Ze3W6fF2wQpLDnYgY+2ElP9j9N4ofoV21a6c9M/jcg
+	 ohscHO8+bjOjFaYjwG/FWxyAttva9+7pd7zSd4DZDFSq/kkvRi+o6pPwkaUl2PJhdMjwW
+	 SmuVO6nDRqJDHM8gx/0sjTW9YE2DI3WzLIgSTs1t0xTvqaTmosSny3YNQ1sQpHKTqkTm+
+	 amd6ED5LTHbE39LtqwatPuNYYx06MKyhTrMua0VRS8eMZeZi2/oX0nRpk7nfxlqwRyoNq
+	 7CTG/o4eqxOkzBzBxNsZmjAGrzrzuOdiWgnhUZFkUa9fSj6qDCz0sXJ0gL/2dhTlDcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZM18h01V;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oVc3+5c1;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8E1D606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 22:50:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8E1D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C43C606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 22:50:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C43C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZM18h01V
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc1c8e8e73so12310445e9.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 14:50:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oVc3+5c1
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so11833655e9.1
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 14:50:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797115807; x=1797720607; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8K1AZRn1BWfQZ3XWDozj35m9EJ7HR3kwFhRU6A+I0sg=;
-        b=ZM18h01VAIGudFMlqPr8UFTsmPyaYqQqg3GDCqaslhh2ZoNavXyNCxMe0JC4Jb62BD
-         X7n5TKd/elZNt5h1slLXWgO5Zxos5HqLRuGVqB7IqLV2s/5NU4eCfxadJYbXcXDcnA8T
-         Z8g69utXuP5LlRn0M9ooqlWzCQVnrl0oTYuRd9FetAM1bzvsa7V/jvvbql+MWtAsmHTL
-         laPISNQWXy8U2B8g3eoT0JHpLZvydp3xksgf7ejC+di1wO9ex22ZT0eoWwmbiXQLKmBj
-         lraQ140PKkwWHeFSn1Ove0YSVxNDzJeihf3WdfJgCuT4upkLJRcyrX/f31jFl4mhB+B2
-         VWJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797115807; x=1797720607;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797115813; x=1797720613; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8K1AZRn1BWfQZ3XWDozj35m9EJ7HR3kwFhRU6A+I0sg=;
-        b=Q8rOq48lVQeOKrRb5oiDCNlsHE0HbMRxVBd6OXs5lmqVdgc6BMTuNnUBhJ+EQ0WFvF
-         BB6TGHS596DKtmW4UEQtWy9Ephgk8xnr5YyoTSoA20DLYxPHVv/GfxavfXP2dNi4XISe
-         Qn4Ud/kCmSFkMVvZhVmNuDksiBBpLenukirCL8hplZjVi9CN7I44AO/2kcq2Ru0D6S7C
-         1na2H3TbCrErN3xK4HgEQ8XDoH17j80PaaUxqc9wi63G1w+hc61y0h33p2iK9dusjKQ9
-         9a+49RVYDemaeh7cQjd8+cltJVysVVIHGRB2oC0ppwj6eLBJod6TeRPa045pR4l3yhM4
-         WE7Q==
-X-Forwarded-Encrypted: i=1; AL+hErEUxKpLx2tDiwP48s8a5XDk9RVyaB5hP+peTTMWc1SE0fNfV5WdCX06T22HTRpDIGx6CnB28b8L03hwFFg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8g4d6shOrqvCk9TWT1RIujoVlBG8g1ovcPndKXYPYuR8QOhZyt
-	6uKWXYYMvM7j/iYxiMEofJvNSeqMMYkE7BOSpscasdWM+JoXrIRMR+Id
-X-Gm-Gg: AZFdTZcjExtoTCqs2qnqlluRxuAgTfRUMLLhjNq1IFRT2MnV3snVBSAB0ebrm4Pl1NQ
-	aQTRfNbrlW+ditvCHqXjWRy/f5kYEhgIP6IaR8XM+bUjZPppmibRAnjc203DTqednJPfEYkPg06
-	qa/NiymqIWVRoudtPMEDurbGtfOJ9ETZUWzA80DHrz+DZ7SeIFpLEN7I5gLtV2HjDm/9icT9xz8
-	EU5qV5K77J5DHOBg8tCthcke4BuQWvlctfgDDkqOxpEmW7RR6xOtNW31T2JtlFD1E136qCjkf42
-	2vwG3FdeyuCiBLMxDITf86ZzeyQC/F/VT7HxYc63hty/fAdYnBrg8REwjiWTYvPTQWkEVIvn/HE
-	3LUoZnSx9r6rvP08e/w27aK0qYrfb4leX7Z5UaH2JKmuDODZbiuolR51+ZRckibQZXj0R2N4bOH
-	Tbm/M5pN8KN7c/gnZ7nOTGEgl3wTjq0Gs0bC2covBSGwV8Mri0YqB4aKsAmHH4LovKZ5wFiK/Px
-	uyOqk4DtPUpTYKaAdEdZ4OJYwDbIxos616zfylzIrvI0+VQUnKxc3x3Y7GEimsDF6Cf7l5wCVqA
-	tluqAbcFbAiIU7vObcm00MX3wxt+ysOsKt5w9h/6xRThtVtXuNO0QHw=
-X-Received: by 2002:a05:600c:1988:b0:4bb:f74e:eafc with SMTP id 5b1f17b1804b1-4bc34d74314mr51475085e9.31.1797115807076;
-        Sat, 12 Dec 2026 14:50:07 -0800 (PST)
+        bh=48VZ04a08PWfLnMTPT/BI7JAgnKJ0+B4WJ+fBQPDefw=;
+        b=oVc3+5c1cAQrJjZGcfa+s16d+pkGHJ6QjZmWJv7f+Db40USY+XCQ+RkzU99GrNn8jt
+         TEr+Kr+k7zOHEIpiKSiDgPrtm49vilg4MIaC66T8/Xe94BTn58MZiHPACNnfwLICpcBo
+         iOrQaK4pMKhXa7ETg00uIAPguhxzFoXDgC0rJATky52nVhG5pFK38xfIm8c7HaWCQAYp
+         KqEb8L4VqVgw4CpditE3XEz12iMl73mUlJwbfqCnSga5fyr/VUez/rG21K2wpsN24gg+
+         dvSZqY0XxDmZkeL6xCqtj2F71BcXAbz6JRmvNAIW6ueza0cFbu6rHRmGBdpRJNo8J9fs
+         WETg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797115813; x=1797720613;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=48VZ04a08PWfLnMTPT/BI7JAgnKJ0+B4WJ+fBQPDefw=;
+        b=N9rBqWBD59bTDY7lQlUwWbQOOrG4NOgdACVoY5njmAucWOicAr5dVxJ3i0JYHeVUk3
+         WGnKUqI6X2hfpD6MYeqAEx8ueVtAiBzD0tQgs3QVwhQq/Fq3O2xuU8KlzDunVtXnB4r3
+         u3h4utrRYOBYnXBLP7v1WA26R/Kal5Fn2s88M+fsS16AP3sAxRufgu1LbqU5A+nn9Xnu
+         2fzcMYkuuFIuyqDPtzD/BAfh9HoWumPnnUX4B1vM0HfsC+D5ohd9fg5c/nAjEi1dbb/V
+         wy+8za+4SGsmJhLGpDIhI0ZPtKp0FKBNpJZtYt/Pw1KtCdTv/g5Pz3bVyW/jd35+m7mR
+         9qmQ==
+X-Forwarded-Encrypted: i=1; AL+hErG+rseltufKlxStf/PhgN5CNtKyjLhZmT1n2jRHyUzwNyhCFFdqhxx+7LLW6aglcji4r21AGAEJfoa6S6c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ixEQP1tLpNENz/DVHdeT7C858InFUzqW9/dZcMTdnQvlf3BT/
+	1jDilfjNpkCLBRayCFER2H5eY4K8JsqPcleByFscyZ8Nu0RMxWEk+SrS
+X-Gm-Gg: AZFdTZeR9TMxV7QkTQ76JpGyyh+N1pFkE1IvGwc71/FSWSoCxviCofZV3y3OpEKig4D
+	6OINviib1WrRjZC2kpYLgPQIOUQjcNIvnbP7D5LfrLkboTCOX00M2XNio80AHY9geNWggswn2ec
+	JLcIWR61CHmGQ347aQOgKpbWdspPLmUqpyobwLJcp2Doe/LLjhsXJSGgmJNrRWtrKO2zstuEqKk
+	EgJ9FCwt9oVTxzpU7xm/wpRsgEw0eYZuFH/K1NqUZN3DVRgfPV+u/F/RWVAKkgXV7DyyQB0vdf5
+	Qojs8oQ+hMsomuwIXx1ptEfzxy5QhfsWoBLTa1aEYMjScoaKEJgrXtiYweANsESb1axyhVJdxo5
+	uIz/fYlbgtBeqyoBd/C4JvnkRxxjyySzW1PdZ6XLVS6RpuJcL5Ew6G2OL8wbhCo/naiDQrF8vuA
+	jVitJ+E/69Jn9IbKBGLVpIIrNBpe0YG3SQcLgSVHwVYu3Fdy32g19rWCb+RHoH81Ey/xCpOuN7M
+	xyI5SZsxAJMx07OzoJRP91dJG1jnmBMplPAe323ZCyMSdBSAiEDg2JycW9AN7AryNl+YypLlVqL
+	YePVqrkuyCBrstkf8GtNkYpvCqkI2PD1DiI+cUh6m2oku5UUWNE6AqUWmgp0CP0X8hloeqjgx6D
+	U
+X-Received: by 2002:a05:600c:4594:b0:4bc:1aec:987d with SMTP id 5b1f17b1804b1-4bc31c39515mr72635485e9.14.1797115812823;
+        Sat, 12 Dec 2026 14:50:12 -0800 (PST)
 Received: from debian.tfbnw.net ([2620:10d:c092:400::5:7cd8])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm164040165e9.15.2026.12.12.14.50.00
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm164040165e9.15.2026.12.12.14.50.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 14:50:06 -0800 (PST)
+        Sat, 12 Dec 2026 14:50:12 -0800 (PST)
 From: Pablo Mazzini <pmazzini@gmail.com>
 To: maarten.lankhorst@linux.intel.com,
 	mripard@kernel.org,
@@ -91,10 +93,12 @@ Cc: javierm@redhat.com,
 	dri-devel@lists.freedesktop.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/3] drm/solomon: Add SSD2677 e-paper driver
-Date: Sat, 12 Dec 2026 22:48:12 +0000
-Message-ID: <20261212224815.548589-1-pmazzini@gmail.com>
+Subject: [PATCH 1/3] dt-bindings: vendor-prefixes: Add Dalian Good Display Co., Ltd.
+Date: Sat, 12 Dec 2026 22:48:13 +0000
+Message-ID: <20261212224815.548589-2-pmazzini@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261212224815.548589-1-pmazzini@gmail.com>
+References: <20261212224815.548589-1-pmazzini@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,38 +110,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds a DRM driver for the Solomon SSD2677 e-paper controller,
-with the Good Display GDEH0576T81 panel (920x680) of the Veidoo E7
-e-book reader.
+Good Display makes e-paper display modules.
 
-The panel is driven in black and white. Updates only send the damaged
-area and use the fast differential waveform, and enabling the CRTC does
-a full 4-grey update. The waveforms are stored in the controller.
+Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
+---
+ Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Patch 1 is the same as patch 1 of the SSD16xx e-paper series from TI
-(v3), which also adds the Good Display vendor prefix and is not merged
-yet. Whichever lands first, the other can drop it.
-
-Tested on the Veidoo E7 (RK3126). Its device tree will be sent
-separately.
-
-Pablo Mazzini (3):
-  dt-bindings: vendor-prefixes: Add Dalian Good Display Co., Ltd.
-  dt-bindings: display: Add Solomon SSD2677
-  drm/solomon: Add SSD2677 e-paper driver
-
- .../bindings/display/solomon,ssd2677.yaml     |  73 +++
- .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
- MAINTAINERS                                   |   7 +
- drivers/gpu/drm/solomon/Kconfig               |  14 +
- drivers/gpu/drm/solomon/Makefile              |   1 +
- drivers/gpu/drm/solomon/ssd2677.c             | 593 ++++++++++++++++++
- 6 files changed, 690 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/display/solomon,ssd2677.yaml
- create mode 100644 drivers/gpu/drm/solomon/ssd2677.c
-
-
-base-commit: a2ed11ba63f14b369c5d52b524e83a796338218f
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index 71c4fecc30a3..c0f19ab85915 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -698,6 +698,8 @@ patternProperties:
+     description: GOcontroll Modular Embedded Electronics B.V.
+   "^goldelico,.*":
+     description: Golden Delicious Computers GmbH & Co. KG
++  "^gooddisplay,.*":
++    description: Dalian Good Display Co., Ltd.
+   "^goodix,.*":
+     description: Shenzhen Huiding Technology Co., Ltd.
+   "^google,.*":
 -- 
 2.53.1
 
