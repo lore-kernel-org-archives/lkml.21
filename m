@@ -1,95 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797098339;
-	b=SUjcOn97kG1o03CCQHa4ZiY2HPZVY/tFIpV9pTihHbfzf55vWPui5A2sDD8dm8V37twK
-	 fjiYRzVeocdw/Oh/p9Aqsjin0R4FiaptGACibBNIRdD45QBYiw1EyDwQeXGVIecKmnJ1L
-	 pJLk+ocKq0ttDcmxixl/yIkODhIgsRBBUTWcAB1YEWfNsNM1/u25grpwlhL0yeYINi2BM
-	 u4kyhBnVUexEH76mdzqqvE7ek5S8HuBbseXV713RK833g11KckneIryBRH2A8BAt09XC5
-	 SI7stHNEISxKfx258AETIZlZgfhSE9EJKcJ45LWDWUsWpxfeq2Hztu5kw04NuWmhO8g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797098339;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=CowCFx6lxJtqX8sXNJ2jtNS4HkIjJcPPofwT0o0qHCE=;
-	b=kvqqGsu/UwO941cqjzB8LLw0/IEwoaYLiIUA7SOeChhxmBkIkOmWjzwujdvfZPTT5De/
-	 iC2NKBckJ5XbWCtlorVqSYItOZmqonSG3nxUxpMlJtvgZFD/VrrDVib6i2Gk18h9AoIWI
-	 38ArfyGh6YSCtqhMZV7TJ/YD5qL3Ha+Clq+A7MfcwRFnmZViSMht6nL5j6ocs9mJgWOfe
-	 KIqDCE3pdP8o62g9vexxGumjNUq6nWxkosLqruwpwH8n5DE10pSedJ+p7TJL3FqjFK3Ff
-	 L9iKSUxXaclc7cpTaDKNU2j0l1bVW7Zg8VRUlrTb6f+bX1YalrOoo+3sGUIUph4Cqiw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tO0UsIaO;
-	arc=none smtp.remote-ip=209.85.160.178
-Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797098495;
+	b=iX+zM0f22OeEzd/17vNHfEK1Mm4N0rEv2jvFH9UUkbSEBBV8Js7VLllkPGQoY2b6+6VV
+	 ZlH49NpBCjc+plvE/7kp36C8JyUbmB+iwWzsPo8MOd4A6E/cDa2vkibYp1OQtCb/xGPBh
+	 QY13k90fpC23LQlCl3lZuiqx6Iqsd+rguIAYkY4IR8cLaMh3KRijQ8g0vq7RyVQpA0VDh
+	 aFe8Iz+sBiFBV8zm2UUDjTvRHRt7IXJy0JzuEnMIvDVKZR/Ggcm1O26uc9kYrgF88hpsA
+	 tcozJ30+KsDhyY9hMAWh34hYWS5QYLRgB4rWUQo5h9pKUkI5HsE7lthjoNJLux3jHWg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797098495;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=FEfs0HkB5i2pMwgT4fDv8hJC21HuzwW69d9yE7v0DS4=;
+	b=z8Mc6lxt4N3WR6Kl5leetxll4YwmlDPjUHht6z/tg2dn4nrpjZZimki0qBvDKYs2+zlj
+	 RjWo15toBwWnoAaJVC7IKsS30iXKV9+/aNAs5zgIS2z8ABbAsXQdVT8p7chSgL4F34HmP
+	 MJXuTNAndj1jbvi9naVkJEt3+5CgefaltEwLpCovetT/eI7jO+X5EwKdAWeiYguhcLz3Q
+	 RbznvWGG00qWB888OoyL4ihjBIjPzAb8CAEaAAO+9IIIQEuwtHRMKuJTsCWxzKGs3OI7a
+	 8HMJCNo4ej+OH1KnMlzbWAc71SR7mXDq5nM19hVaJFqleMJYbTlhso6d48TNAFxCVVw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvX50yBB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA965606A31A;
+	Sat, 12 Dec 2026 18:01:35 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvX50yBB
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797098495;
+	b=vf+PuAyP16qeEU+giSapy3L1y52wcWTCQ6tPH93acWoxdcKjQLeVkRzpFvqSIF5+zv1J
+	 YZKjWHzF0ZmDb7qKsNCamg7nX5XIFDAFt+cjv8L97pCNcpuwPUASaL4OAyNh+r/Qdb2JW
+	 gh0DqDoBkSxHafrsYMxr0hsgomiKhU+snRvSUQRAdFsOpkjBCaHLLlKwy0IeUgHCinQva
+	 Wgrw9+wHpzjzZS3gl2wty8FTfTr1D/IBGqaoG13gzh+sHRM8CTEGqn8MLMA8oYVaRC3w4
+	 R01elH3ri+C7vCZ6ei30tOjktKZFd6R9rWDKdN/OMrtYXjLtxZX/wQLvdROOXFHWvhg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797098495;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=FEfs0HkB5i2pMwgT4fDv8hJC21HuzwW69d9yE7v0DS4=;
+	b=U/anxzzT5QnzjdrmXf0XtgiJBnB1XcWgvAVk5A5nKjmnlPOPJBqgOjxjRr8334sR7DOR
+	 5V/UWOqO0pjADa33CV6mvb5OactWU8IGqBu+THWsLBm7YCgK9GQ4MFkM7F1rdaK8oM61A
+	 +gTbPT0wA94MHJ9mCF7sStpOzMN94f1i1McBf7h1KlpiauSDkNt8gFePdgInmAen6C71l
+	 yNkazXOsGD55C3AxYNQBpdXp7RCtMIb1V6kQ+Vjsk8JpdDOFUniSJbkLMGaM6koRVWAKD
+	 xf2zq1K2aWkqg2A+zAEfgVAvoReRyJZpnPPxL8IdngXCu0YGuXqxTdwNXqcdqRIc+2w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5746606A681
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 17:58:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5746606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tO0UsIaO
-Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-55d2d380f6aso19451491cf.2
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 09:58:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797098338; x=1797703138; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CowCFx6lxJtqX8sXNJ2jtNS4HkIjJcPPofwT0o0qHCE=;
-        b=tO0UsIaOXOMQJHUXBex30I7kolYk7zVq5u0lHSK0nhk/dr7BLfK/R/PiMGoFl/f3qi
-         5oBvrhoQCvnbQ++8mmJ4RSWxZe4P8Cq03r/ShxPx1ZIPzVHUfyPZEqeF2nzA5phJspob
-         f2DZi+ZTmkpQx7nKT45xcnEe9mhx7HTa8VZClwdlf620iSaZisnFoPK1bSx9+GJyd4CV
-         aQrerIHxubOAIWQkiEPA8DKxIKz00AKYVge5L6jRzBJv55QMBk3/7qieAJmaUI+aEJ+c
-         VQoAkY5vceEhBP4Oj0sO+XfalN8sSkw6abr+gILAAtDZvjN92DYxCgYUAcJInUfVRKGg
-         58IA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797098338; x=1797703138;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CowCFx6lxJtqX8sXNJ2jtNS4HkIjJcPPofwT0o0qHCE=;
-        b=0PV1qbzfY+ZucQRHotqZRAwUAwQXFitUqwQVu0eakVT0e3EwYd7xmpDAu4W0S49n+m
-         HSIzAkvkCuoDlJW12q9ct6de4o+g7ZwX0C1HYCKWxbuBY6Wla9EphlMKtCdpmq0atv8o
-         VGm/3XE1rqD9jW5sglRlRo7K8b3YA/I258zgMVTBPr1Zc660ZIvONQB+fHbAjt09R5RK
-         0oQSgM6Yp5wbYEOyBjoFapYNdaSdpC4XJNddeVkT5AXshYIS5z7l3Wtq3A8zUgCKlruV
-         EmDrmVMQJ04IFiitFjowBtoCtfz2WX6aDCSqDT2QtKIE8hpu6bkiVqIcTAaZ+j0yJHEj
-         4cEg==
-X-Forwarded-Encrypted: i=1; AL+hErGZ+K+4nbil6/1SKMzymsUdFx+QtDZHX9aSMFNXJyap1JrVNZaRaRXMLv1V+ZkdwO2oyECLEVZNjDUfPgg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/n4g3ZURzvCURmKhOwCs1ZtQ9iM6IlvoJYi2UT6OVavi8QRv18
-	+38QlBuDfTz88t6FDqi1oLNpS8oR9Rf0rtB/mhyMQAN4eIoeWXPGOXDFLP2YoGgsidg=
-X-Gm-Gg: AZFdTZejvLEFu6wifLWR3xrpUkph5t5r9d5x4maCUKKmZQXCHkdOccBq9yIrpgrq6/f
-	IdTqfy5/2YhtxmF7v5IIRu+p6pqZaPxCPTeJW/SA8fPuMgaHShjfOYekacwOUAsocFwBkBhfV04
-	+RfJu6VmMHcx/NAPDbR7olQtfSKeP4morVUOkQCSTsSh/oLUBBZEy/Sp3d0VQWg5Y7pebuCq7Ml
-	HpyOPyKl1aULaEl4r8A664qtsz6/e4nkDDv3Ifn4w5vXKQ6nr/A9YqwX8MSfXxzOJzcf816+DrI
-	U/RaBFP60xRUZ9dVc7loMPcJPPC6xrxejCRH1/qE6jcE1BNAPeuGq3sdwpcL4I19pEjdT5sHNDK
-	KcPpSydTmB+soKdoI/QOJ99rZgTbD9grY5JA5S0QbjZdohesk6bWc1SKLI1SnHQne01u933RbUl
-	WoMj8M+F8+5XFvnC9A8rAq/tO4sw9JJNRoU12BmTN74GntGz048b65uOL1YgzW7SMoI7VM7T3VK
-	XPmrQiB6gOlUi/p9HywX7JzdHdZ5EOLV77XLOfwOjUKk/nER5D8QGKt1MIPq2OxT7hdm6AmtrAF
-	Hs7ZZQKCPAsY14IMiO6Wj1Ml5hk6n7zZbvZu8AxD4T5PDPXM7pGtv/3On2x2TzqFLuILJqs0omj
-	iiUOWjeVCcmWvNj5eFfavC/A=
-X-Received: by 2002:ac8:5751:0:b0:54d:8cea:50bb with SMTP id d75a77b69052e-55ea9dd21fbmr33064381cf.66.1797098337869;
-        Sat, 12 Dec 2026 09:58:57 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:296d:bead:b9ad:301b])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e9a791b72sm42155321cf.24.2026.12.12.09.58.57
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 12 Dec 2026 09:58:57 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Hannes Reinecke <hare@suse.de>,
-	Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Chaitanya Kulkarni <kch@nvidia.com>
-Cc: Keith Busch <kbusch@kernel.org>,
-	linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] nvmet-auth: generate a DH key pair for each transaction
-Date: Sat, 12 Dec 2026 12:58:56 -0500
-Message-ID: <20261212175856.36822-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.kernel.org (Postfix) with ESMTPS id CF5441F01562;
+	Sat, 12 Dec 2026 18:01:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797098495;
+	bh=FEfs0HkB5i2pMwgT4fDv8hJC21HuzwW69d9yE7v0DS4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=PvX50yBBYqu8VKh994UGDigWbjB9lIvFV/Hl30QexiMxkIaXtharbuyLEpEsesPrZ
+	 iJnG39i9G0rCxEFb+tcd+1V6KVcoMvn2ccLcdP5znW8Aid8jY8aJeMvZRtnaBWMjVi
+	 P+MPDq+8bA729FORd+jTrpO5qYOAgWw8DvII5bCPsjKAGQbE44wxheQ5BRzdKO7LRc
+	 rXOmspDlQCARLiXT0ZrjLRKgm/fVgYG8aXBhugt1RZH1pfN8vehxHTBHgns6mGczj1
+	 sKvxbYn5/I++aIUqWxXQKcu2gDp+bzez5k0DlBBCjHdiH5ezEwj+bfBr8+Oc03ZeWs
+	 MryjXQfdO58BQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 313B552FDB;
+	Sat, 12 Dec 2026 18:01:34 +0000 (UTC)
+From: Shashwath via B4 Relay <devnull+shashwath.manjunath.gmail.com@kernel.org>
+Subject: [PATCH 0/3] EDITME: cover title for b4/n94ap-dts
+Date: Sat, 12 Dec 2026 10:01:19 -0800
+Message-Id: <20261212-b4-n94ap-dts-v1-0-77da2825c743@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,330 +83,188 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMMQ6DMAxA0asgz1hKDI0KV0EMEJzWHQKKASEh7
+ t7Qjm/4/wTlJKzQFick3kVljhm2LMC/h/hilCkbyJCzZAnHGmNTDwtOq2LwTxceRDaYCnKyJA5
+ y/HZd/7du44f9ej/gur6TbIARcAAAAA==
+X-Change-ID: 20261212-b4-n94ap-dts-fc86f5221f03
+To: krzk+dt@kernel.org, conor+dt@kernel.org, robh@kernel.org
+Cc: Shashwath <shashwath.manjunath@gmail.com>, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797098486; l=9773;
+ i=shashwath.manjunath@gmail.com; s=20261212; h=from:subject:message-id;
+ bh=kOJ8AcvJn+gCdDK+McmJpC6k9kyFmKhp/g8awUFoNfQ=;
+ b=b4cR79O3MkLb99O/LkrOWyNO7vP+jbIvmJlqPhgmvlAqwVrJR+0bskTKHl+e6Ap/4NgJTvZtM
+ T5VE1bY9E+WDsw2//gFREDFZN1iALHSgSXmSg/KTbsT4bpHgptEMo70
+X-Developer-Key: i=shashwath.manjunath@gmail.com; a=ed25519;
+ pk=OqQm/YEIYLuONoRtwHHf3VSE6Jg4wn21ww0OWzg6Wgg=
+X-Endpoint-Received: by B4 Relay for shashwath.manjunath@gmail.com/20261212
+ with auth_id=1852
+X-Original-From: Shashwath <shashwath.manjunath@gmail.com>
+Reply-To: shashwath.manjunath@gmail.com
 
-From: Andrew Stellman <astellman@stellman-greene.com>
-
-nvmet_setup_dhgroup() generates a DH key pair when the controller is set
-up, so nvmet_auth_challenge() uses the same DH value for every
-authentication transaction on that controller. Generate a new key pair
-in nvmet_auth_challenge() for each Challenge and free it after
-nvmet_auth_ctrl_sesskey() derives the session key. This moves the cost
-of generating the key pair from controller setup to each Challenge.
-
-The issue was found by Claude Opus 5.5 and Claude Sonnet 5.5 running
-Quality Playbook, an LLM-driven code review tool:
-https://github.com/andrewstellman/quality-playbook
-The fix was drafted with OpenAI GPT-6 (Codex); I wrote this changelog.
-
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+Signed-off-by: Shashwath <shashwath.manjunath@gmail.com>
 ---
-Tested on nvme-7.5 23d20e47c809 (arm64 QEMU, KASAN, ffdhe2048): one DH
-value in a connect and two reauthentications before, three after.
+Shashwath (3):
+      dt-bindings: apple: Add S5L8940X (A5) and iPhone 4S device bindings
+      ARM: dts: apple: Add Apple iPhone 4S (N94AP / S5L8940X) device tree
+      ARM: apple: Add S5L8940X (A5) SoC and driver support
 
-A reproducer is available on request.
- drivers/nvme/target/auth.c             | 134 +++++++++++++------------
- drivers/nvme/target/fabrics-cmd-auth.c |  21 ++--
- drivers/nvme/target/nvmet.h            |   8 +-
- 3 files changed, 87 insertions(+), 76 deletions(-)
+ .../devicetree/bindings/arm/apple,s5l8940x.yaml    |   23 +
+ .../clock/apple,s5l8940x-pmgr-clk-gate.yaml        |   20 +
+ .../bindings/display/apple,s5l8940x-clcd.yaml      |   20 +
+ .../bindings/gpu/apple,s5l8940x-sgx.yaml           |   20 +
+ .../bindings/i2c/apple,s5l8940x-i2c.yaml           |   20 +
+ .../input/touchscreen/apple,z2-multitouch.yaml     |   20 +
+ .../bindings/interrupt-controller/apple,aic1.yaml  |   57 +
+ .../devicetree/bindings/mfd/apple,pmu-d1881.yaml   |   22 +
+ .../bindings/mtd/apple,s5l8940x-fmi.yaml           |   20 +
+ .../bindings/phy/apple,s5l8940x-otgphy.yaml        |   20 +
+ .../bindings/pinctrl/apple,s5l8940x-gpio.yaml      |   20 +
+ .../power/supply/apple,s5l8940x-hdq-battery.yaml   |   20 +
+ .../devicetree/bindings/serial/apple,s5l-uart.yaml |   21 +
+ .../bindings/soc/apple/apple,s5l8940x-pmgr.yaml    |   20 +
+ .../bindings/spi/apple,s5l8940x-spi.yaml           |   20 +
+ .../bindings/timer/apple,s5l8940x-wdt-timer.yaml   |   20 +
+ .../bindings/usb/apple,s5l8940x-dwc2.yaml          |   20 +
+ .../bindings/usb/apple,s5l8940x-ehci.yaml          |   20 +
+ arch/arm/Kconfig                                   |    2 +
+ arch/arm/Makefile                                  |    1 +
+ arch/arm/boot/dts/Makefile                         |    1 +
+ arch/arm/boot/dts/apple/Makefile                   |    1 +
+ arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts      |  792 +++++++
+ arch/arm/include/asm/apple_boot.h                  |   50 +
+ arch/arm/kernel/entry-armv.S                       |   10 +
+ arch/arm/kernel/smp.c                              |    3 +-
+ arch/arm/mach-apple/Kconfig                        |   30 +
+ arch/arm/mach-apple/Makefile                       |    4 +
+ arch/arm/mach-apple/apple.c                        |  441 ++++
+ arch/arm/mach-apple/apple_pmu_clkevt.c             |  271 +++
+ arch/arm/mach-apple/apple_sof_clkevt.c             |  201 ++
+ arch/arm/mach-apple/apple_wdt_clkevt.c             |  243 ++
+ arch/arm/mach-apple/font8x8.h                      |  109 +
+ arch/arm/mach-apple/j1_earlyfb.c                   |  171 ++
+ arch/arm/mach-apple/p105_fb_dbg.c                  |  212 ++
+ arch/arm/mach-apple/p105_fb_dbg.h                  |   22 +
+ arch/arm/mach-apple/platsmp.c                      |  224 ++
+ arch/arm/mach-apple/pmccntr.c                      |  117 +
+ arch/arm/mm/alignment.c                            |    9 +-
+ drivers/bluetooth/btbcm.c                          |   15 +-
+ drivers/clk/Kconfig                                |    8 +
+ drivers/clk/Makefile                               |    1 +
+ drivers/clk/clk-s5l8940x-pmgr.c                    |  514 ++++
+ drivers/gpu/drm/Kconfig                            |    2 +
+ drivers/gpu/drm/Makefile                           |    1 +
+ drivers/gpu/drm/apple-sgx/Kconfig                  |   23 +
+ drivers/gpu/drm/apple-sgx/Makefile                 |    3 +
+ drivers/gpu/drm/apple-sgx/apple_sgx.h              |  249 ++
+ drivers/gpu/drm/apple-sgx/apple_sgx_drm.c          | 1378 +++++++++++
+ drivers/gpu/drm/apple-sgx/apple_sgx_hw.c           | 2497 ++++++++++++++++++++
+ drivers/gpu/drm/apple-sgx/apple_sgx_kms.c          |  756 ++++++
+ drivers/i2c/busses/Kconfig                         |    4 +
+ drivers/i2c/busses/Makefile                        |    1 +
+ drivers/i2c/busses/i2c-s3c2410.c                   |   23 +-
+ drivers/i2c/busses/i2c-s5l8940x.c                  |  557 +++++
+ drivers/iio/accel/Kconfig                          |    2 +-
+ drivers/iio/accel/st_accel.h                       |    1 +
+ drivers/iio/accel/st_accel_core.c                  |   91 +
+ drivers/iio/accel/st_accel_i2c.c                   |    5 +
+ drivers/iio/accel/st_accel_spi.c                   |    5 +
+ drivers/input/touchscreen/Kconfig                  |    5 +
+ drivers/input/touchscreen/Makefile                 |    1 +
+ drivers/input/touchscreen/apple-z2.c               |  808 +++++++
+ drivers/irqchip/Kconfig                            |   13 +
+ drivers/irqchip/Makefile                           |    1 +
+ drivers/irqchip/irq-apple-aic1.c                   | 1078 +++++++++
+ drivers/media/platform/Kconfig                     |    1 +
+ drivers/media/platform/Makefile                    |    1 +
+ drivers/media/platform/apple/Kconfig               |   18 +
+ drivers/media/platform/apple/Makefile              |    2 +
+ drivers/media/platform/apple/apple-h4isp.c         | 2315 ++++++++++++++++++
+ drivers/mfd/Kconfig                                |   15 +
+ drivers/mfd/Makefile                               |    1 +
+ drivers/mfd/apple-pmu-i2c.c                        |  388 +++
+ drivers/mmc/host/Kconfig                           |   11 +
+ drivers/mmc/host/Makefile                          |    1 +
+ drivers/mmc/host/sdhci-apple-s5l.c                 |  522 ++++
+ drivers/mtd/devices/Kconfig                        |   18 +
+ drivers/mtd/devices/Makefile                       |    1 +
+ drivers/mtd/devices/mtd-apple-h2fmi.c              |  656 +++++
+ drivers/mtd/nand/Kconfig                           |    1 +
+ drivers/mtd/nand/Makefile                          |    1 +
+ drivers/mtd/nand/apple/Kbuild                      |   25 +
+ drivers/mtd/nand/apple/Kconfig                     |   34 +
+ drivers/mtd/nand/apple/apple_ftl_main.c            |  553 +++++
+ drivers/mtd/nand/apple/apple_ppn.c                 | 1417 +++++++++++
+ drivers/mtd/nand/apple/apple_ppn.h                 |   45 +
+ drivers/mtd/nand/apple/sftl.h                      |  515 ++++
+ drivers/mtd/nand/apple/sftl_format.c               |  222 ++
+ drivers/mtd/nand/apple/sftl_lwvm.c                 |  152 ++
+ drivers/mtd/nand/apple/sftl_map.c                  |   63 +
+ drivers/mtd/nand/apple/sftl_mount.c                | 1231 ++++++++++
+ drivers/mtd/nand/apple/sftl_port.h                 |   34 +
+ drivers/mtd/nand/apple/sftl_write.c                | 1206 ++++++++++
+ .../broadcom/brcm80211/brcmfmac/cfg80211.c         |   58 +-
+ .../wireless/broadcom/brcm80211/brcmfmac/common.c  |   24 +-
+ .../wireless/broadcom/brcm80211/brcmfmac/fweh.c    |   20 +-
+ .../wireless/broadcom/brcm80211/brcmfmac/fwil.c    |   40 +
+ .../net/wireless/broadcom/brcm80211/brcmfmac/usb.c |  198 +-
+ drivers/phy/Kconfig                                |    8 +
+ drivers/phy/Makefile                               |    1 +
+ drivers/phy/phy-apple-s5l-usb.c                    |  674 ++++++
+ drivers/pinctrl/Kconfig                            |    7 +
+ drivers/pinctrl/Makefile                           |    1 +
+ .../pinctrl/pinctrl-new/pinctrl-s5l8940x-gpio.c    |  541 +++++
+ drivers/pinctrl/pinctrl-s5l8940x-gpio.c            |  629 +++++
+ drivers/power/supply/Kconfig                       |   16 +
+ drivers/power/supply/Makefile                      |    2 +
+ drivers/power/supply/apple-hdq-battery.c           |  287 +++
+ drivers/power/supply/apple-pmu-charger.c           |  416 ++++
+ drivers/regulator/Kconfig                          |    4 +
+ drivers/regulator/Makefile                         |    1 +
+ drivers/regulator/apple-pmu-pwrsw.c                |  168 ++
+ drivers/spi/Kconfig                                |   12 +
+ drivers/spi/Makefile                               |    1 +
+ drivers/spi/spi-s5l8940x.c                         |  476 ++++
+ drivers/tty/serial/Kconfig                         |    2 +-
+ drivers/tty/serial/samsung_tty.c                   |   44 +-
+ drivers/usb/dwc2/core.c                            |   15 +-
+ drivers/usb/dwc2/core_intr.c                       |   14 +
+ drivers/usb/dwc2/gadget.c                          |   75 +
+ drivers/usb/dwc2/params.c                          |   18 +
+ drivers/usb/host/ehci-hub.c                        |   11 +-
+ drivers/usb/host/ehci-platform.c                   |    2 +
+ drivers/usb/host/ehci.h                            |    3 +
+ drivers/video/backlight/Kconfig                    |    7 +
+ drivers/video/backlight/Makefile                   |    1 +
+ drivers/video/backlight/apple-pmu-wled.c           |  117 +
+ fs/hfsplus/Kconfig                                 |    1 +
+ fs/hfsplus/Makefile                                |    3 +-
+ fs/hfsplus/decmpfs.c                               |  366 +++
+ fs/hfsplus/hfsplus_fs.h                            |    7 +
+ fs/hfsplus/super.c                                 |    8 +-
+ include/linux/apple-pmu-i2c.h                      |   19 +
+ include/uapi/drm/apple_sgx_drm.h                   |  263 +++
+ init/main.c                                        |   93 +-
+ kernel/fork.c                                      |   24 +
+ net/bluetooth/hci_event.c                          |   10 +-
+ sound/soc/apple/Kconfig                            |   14 +
+ sound/soc/apple/Makefile                           |    3 +
+ sound/soc/apple/s5l-audio.c                        | 1046 ++++++++
+ sound/soc/codecs/Kconfig                           |   17 +
+ sound/soc/codecs/Makefile                          |    4 +
+ sound/soc/codecs/cs35l19.c                         |  408 ++++
+ sound/soc/codecs/cs42l63-seq.h                     |  394 +++
+ sound/soc/codecs/cs42l63.c                         | 1220 ++++++++++
+ 146 files changed, 28557 insertions(+), 44 deletions(-)
+---
+base-commit: adc218676eef25575469234709c2d87185ca223a
+change-id: 20261212-b4-n94ap-dts-fc86f5221f03
 
-diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
-index 3cbe90a432ef..c48d4ffa6c63 100644
---- a/drivers/nvme/target/auth.c
-+++ b/drivers/nvme/target/auth.c
-@@ -57,22 +57,14 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
- int nvmet_setup_dhgroup(struct nvmet_ctrl *ctrl, u8 dhgroup_id)
- {
- 	const char *dhgroup_kpp;
--	int ret = 0;
-+	struct crypto_kpp *dh_tfm;
- 
- 	pr_debug("%s: ctrl %d selecting dhgroup %d\n",
- 		 __func__, ctrl->cntlid, dhgroup_id);
- 
--	if (ctrl->dh_tfm) {
--		if (ctrl->dh_gid == dhgroup_id) {
--			pr_debug("%s: ctrl %d reuse existing DH group %d\n",
--				 __func__, ctrl->cntlid, dhgroup_id);
--			return 0;
--		}
--		crypto_free_kpp(ctrl->dh_tfm);
--		ctrl->dh_tfm = NULL;
--		ctrl->dh_gid = 0;
--	}
--
-+	if (ctrl->dh_gid == dhgroup_id)
-+		return 0;
-+	ctrl->dh_gid = NVME_AUTH_DHGROUP_NULL;
- 	if (dhgroup_id == NVME_AUTH_DHGROUP_NULL)
- 		return 0;
- 
-@@ -82,45 +74,12 @@ int nvmet_setup_dhgroup(struct nvmet_ctrl *ctrl, u8 dhgroup_id)
- 			 __func__, ctrl->cntlid, dhgroup_id);
- 		return -EINVAL;
- 	}
--	ctrl->dh_tfm = crypto_alloc_kpp(dhgroup_kpp, 0, 0);
--	if (IS_ERR(ctrl->dh_tfm)) {
--		pr_debug("%s: ctrl %d failed to setup DH group %d, err %ld\n",
--			 __func__, ctrl->cntlid, dhgroup_id,
--			 PTR_ERR(ctrl->dh_tfm));
--		ret = PTR_ERR(ctrl->dh_tfm);
--		ctrl->dh_tfm = NULL;
--		ctrl->dh_gid = 0;
--	} else {
--		ctrl->dh_gid = dhgroup_id;
--		pr_debug("%s: ctrl %d setup DH group %d\n",
--			 __func__, ctrl->cntlid, ctrl->dh_gid);
--		ret = nvme_auth_gen_privkey(ctrl->dh_tfm, ctrl->dh_gid);
--		if (ret < 0) {
--			pr_debug("%s: ctrl %d failed to generate private key, err %d\n",
--				 __func__, ctrl->cntlid, ret);
--			kfree_sensitive(ctrl->dh_key);
--			ctrl->dh_key = NULL;
--			return ret;
--		}
--		ctrl->dh_keysize = crypto_kpp_maxsize(ctrl->dh_tfm);
--		kfree_sensitive(ctrl->dh_key);
--		ctrl->dh_key = kzalloc(ctrl->dh_keysize, GFP_KERNEL);
--		if (!ctrl->dh_key) {
--			pr_warn("ctrl %d failed to allocate public key\n",
--				ctrl->cntlid);
--			return -ENOMEM;
--		}
--		ret = nvme_auth_gen_pubkey(ctrl->dh_tfm, ctrl->dh_key,
--					   ctrl->dh_keysize);
--		if (ret < 0) {
--			pr_warn("ctrl %d failed to generate public key\n",
--				ctrl->cntlid);
--			kfree(ctrl->dh_key);
--			ctrl->dh_key = NULL;
--		}
--	}
--
--	return ret;
-+	dh_tfm = crypto_alloc_kpp(dhgroup_kpp, 0, 0);
-+	if (IS_ERR(dh_tfm))
-+		return PTR_ERR(dh_tfm);
-+	crypto_free_kpp(dh_tfm);
-+	ctrl->dh_gid = dhgroup_id;
-+	return 0;
- }
- 
- u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl, struct nvmet_sq *sq, bool reset)
-@@ -207,6 +166,56 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl, struct nvmet_sq *sq, bool reset)
- 	return ret;
- }
- 
-+static void nvmet_auth_sq_free_dhkey(struct nvmet_sq *sq)
-+{
-+	if (sq->dhchap_tfm) {
-+		crypto_free_kpp(sq->dhchap_tfm);
-+		sq->dhchap_tfm = NULL;
-+	}
-+	kfree_sensitive(sq->dhchap_pubkey);
-+	sq->dhchap_pubkey = NULL;
-+	sq->dhchap_pubkey_len = 0;
-+}
-+
-+int nvmet_auth_sq_gen_dhkey(struct nvmet_req *req)
-+{
-+	struct nvmet_sq *sq = req->sq;
-+	struct nvmet_ctrl *ctrl = sq->ctrl;
-+	const char *dhgroup_kpp;
-+	int ret;
-+
-+	nvmet_auth_sq_free_dhkey(sq);
-+	if (ctrl->dh_gid == NVME_AUTH_DHGROUP_NULL)
-+		return 0;
-+
-+	dhgroup_kpp = nvme_auth_dhgroup_kpp(ctrl->dh_gid);
-+	if (!dhgroup_kpp)
-+		return -EINVAL;
-+	sq->dhchap_tfm = crypto_alloc_kpp(dhgroup_kpp, 0, 0);
-+	if (IS_ERR(sq->dhchap_tfm)) {
-+		ret = PTR_ERR(sq->dhchap_tfm);
-+		sq->dhchap_tfm = NULL;
-+		return ret;
-+	}
-+	ret = nvme_auth_gen_privkey(sq->dhchap_tfm, ctrl->dh_gid);
-+	if (ret < 0)
-+		goto out_free;
-+	sq->dhchap_pubkey_len = crypto_kpp_maxsize(sq->dhchap_tfm);
-+	sq->dhchap_pubkey = kzalloc(sq->dhchap_pubkey_len, GFP_KERNEL);
-+	if (!sq->dhchap_pubkey) {
-+		ret = -ENOMEM;
-+		goto out_free;
-+	}
-+	ret = nvme_auth_gen_pubkey(sq->dhchap_tfm, sq->dhchap_pubkey,
-+				   sq->dhchap_pubkey_len);
-+	if (ret < 0)
-+		goto out_free;
-+	return 0;
-+out_free:
-+	nvmet_auth_sq_free_dhkey(sq);
-+	return ret;
-+}
-+
- void nvmet_auth_sq_free(struct nvmet_sq *sq)
- {
- 	sq->auth_expiry_active = false;
-@@ -218,6 +227,7 @@ void nvmet_auth_sq_free(struct nvmet_sq *sq)
- 	kfree(sq->dhchap_skey);
- 	sq->dhchap_skey = NULL;
- 	sq->dhchap_skey_len = 0;
-+	nvmet_auth_sq_free_dhkey(sq);
- }
- 
- void nvmet_auth_sq_destroy(struct nvmet_sq *sq)
-@@ -229,14 +239,7 @@ void nvmet_auth_sq_destroy(struct nvmet_sq *sq)
- void nvmet_destroy_auth(struct nvmet_ctrl *ctrl)
- {
- 	ctrl->shash_id = 0;
--
--	if (ctrl->dh_tfm) {
--		crypto_free_kpp(ctrl->dh_tfm);
--		ctrl->dh_tfm = NULL;
--		ctrl->dh_gid = 0;
--	}
--	kfree_sensitive(ctrl->dh_key);
--	ctrl->dh_key = NULL;
-+	ctrl->dh_gid = 0;
- 
- 	if (ctrl->host_key) {
- 		nvme_auth_free_key(ctrl->host_key);
-@@ -412,16 +415,16 @@ int nvmet_auth_ctrl_exponential(struct nvmet_req *req,
- 	struct nvmet_ctrl *ctrl = req->sq->ctrl;
- 	int ret = 0;
- 
--	if (!ctrl->dh_key) {
-+	if (!req->sq->dhchap_pubkey) {
- 		pr_warn("ctrl %d no DH public key!\n", ctrl->cntlid);
- 		return -ENOKEY;
- 	}
--	if (buf_size != ctrl->dh_keysize) {
-+	if (buf_size != req->sq->dhchap_pubkey_len) {
- 		pr_warn("ctrl %d DH public key size mismatch, need %zu is %d\n",
--			ctrl->cntlid, ctrl->dh_keysize, buf_size);
-+			ctrl->cntlid, req->sq->dhchap_pubkey_len, buf_size);
- 		ret = -EINVAL;
- 	} else {
--		memcpy(buf, ctrl->dh_key, buf_size);
-+		memcpy(buf, req->sq->dhchap_pubkey, buf_size);
- #ifdef CONFIG_NVME_TARGET_AUTH_DEBUG
- 		pr_debug("%s: ctrl %d public key %*ph\n", __func__,
- 			 ctrl->cntlid, (int)buf_size, buf);
-@@ -437,15 +440,18 @@ int nvmet_auth_ctrl_sesskey(struct nvmet_req *req,
- 	struct nvmet_ctrl *ctrl = req->sq->ctrl;
- 	int ret;
- 
-+	if (!req->sq->dhchap_tfm)
-+		return -ENOKEY;
- 	req->sq->dhchap_skey_len = nvme_auth_hmac_hash_len(ctrl->shash_id);
- 	req->sq->dhchap_skey = kzalloc(req->sq->dhchap_skey_len, GFP_KERNEL);
- 	if (!req->sq->dhchap_skey)
- 		return -ENOMEM;
--	ret = nvme_auth_gen_session_key(ctrl->dh_tfm,
-+	ret = nvme_auth_gen_session_key(req->sq->dhchap_tfm,
- 					pkey, pkey_size,
- 					req->sq->dhchap_skey,
- 					req->sq->dhchap_skey_len,
- 					ctrl->shash_id);
-+	nvmet_auth_sq_free_dhkey(req->sq);
- 	if (ret)
- 		pr_debug("failed to compute session key, err %d\n", ret);
- #ifdef CONFIG_NVME_TARGET_AUTH_DEBUG
-diff --git a/drivers/nvme/target/fabrics-cmd-auth.c b/drivers/nvme/target/fabrics-cmd-auth.c
-index 8b60065cbc2d..acbfcd082b44 100644
---- a/drivers/nvme/target/fabrics-cmd-auth.c
-+++ b/drivers/nvme/target/fabrics-cmd-auth.c
-@@ -158,12 +158,12 @@ static u8 nvmet_auth_reply(struct nvmet_req *req, void *d, u32 tl)
- 		 data->hl, data->cvalid, dhvlen);
- 
- 	if (dhvlen) {
--		if (!ctrl->dh_tfm)
-+		if (!req->sq->dhchap_tfm)
- 			return NVME_AUTH_DHCHAP_FAILURE_INCORRECT_PAYLOAD;
- 		if (nvmet_auth_ctrl_sesskey(req, data->rval + 2 * data->hl,
- 					    dhvlen) < 0)
- 			return NVME_AUTH_DHCHAP_FAILURE_DHGROUP_UNUSABLE;
--	} else if (ctrl->dh_tfm) {
-+	} else if (req->sq->dhchap_tfm) {
- 		return NVME_AUTH_DHCHAP_FAILURE_INCORRECT_PAYLOAD;
- 	}
- 
-@@ -438,12 +438,15 @@ static int nvmet_auth_challenge(struct nvmet_req *req, void *d, u32 al)
- {
- 	struct nvmf_auth_dhchap_challenge_data *data = d;
- 	struct nvmet_ctrl *ctrl = req->sq->ctrl;
--	int ret = 0;
-+	int ret;
- 	int hash_len = nvme_auth_hmac_hash_len(ctrl->shash_id);
- 	size_t data_size = sizeof(*data) + hash_len;
- 
--	if (ctrl->dh_tfm)
--		data_size += ctrl->dh_keysize;
-+	ret = nvmet_auth_sq_gen_dhkey(req);
-+	if (ret)
-+		return ret;
-+	if (req->sq->dhchap_tfm)
-+		data_size += req->sq->dhchap_pubkey_len;
- 	if (al < data_size) {
- 		pr_debug("%s: buffer too small (al %u need %zu)\n", __func__,
- 			 al, data_size);
-@@ -462,15 +465,15 @@ static int nvmet_auth_challenge(struct nvmet_req *req, void *d, u32 al)
- 		return -ENOMEM;
- 	get_random_bytes(req->sq->dhchap_c1, data->hl);
- 	memcpy(data->cval, req->sq->dhchap_c1, data->hl);
--	if (ctrl->dh_tfm) {
-+	if (req->sq->dhchap_tfm) {
- 		data->dhgid = ctrl->dh_gid;
--		data->dhvlen = cpu_to_le16(ctrl->dh_keysize);
-+		data->dhvlen = cpu_to_le16(req->sq->dhchap_pubkey_len);
- 		ret = nvmet_auth_ctrl_exponential(req, data->cval + data->hl,
--						  ctrl->dh_keysize);
-+						  req->sq->dhchap_pubkey_len);
- 	}
- 	pr_debug("%s: ctrl %d qid %d seq %d transaction %d hl %d dhvlen %zu\n",
- 		 __func__, ctrl->cntlid, req->sq->qid, req->sq->dhchap_s1,
--		 req->sq->dhchap_tid, data->hl, ctrl->dh_keysize);
-+		 req->sq->dhchap_tid, data->hl, req->sq->dhchap_pubkey_len);
- 	return ret;
- }
- 
-diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
-index 2c2460ef5e2b..7800d9a2d3f1 100644
---- a/drivers/nvme/target/nvmet.h
-+++ b/drivers/nvme/target/nvmet.h
-@@ -176,6 +176,9 @@ struct nvmet_sq {
- 	u32			dhchap_s2;
- 	u8			*dhchap_skey;
- 	int			dhchap_skey_len;
-+	struct crypto_kpp	*dhchap_tfm;
-+	u8			*dhchap_pubkey;
-+	size_t			dhchap_pubkey_len;
- #endif
- #ifdef CONFIG_NVME_TARGET_TCP_TLS
- 	struct key		*tls_key;
-@@ -312,10 +315,7 @@ struct nvmet_ctrl {
- 	struct nvme_dhchap_key	*host_key;
- 	struct nvme_dhchap_key	*ctrl_key;
- 	u8			shash_id;
--	struct crypto_kpp	*dh_tfm;
- 	u8			dh_gid;
--	u8			*dh_key;
--	size_t			dh_keysize;
- #endif
- #ifdef CONFIG_NVME_TARGET_TCP_TLS
- 	struct key		*tls_key;
-@@ -1014,6 +1014,8 @@ static inline bool nvmet_has_auth(struct nvmet_ctrl *ctrl, struct nvmet_sq *sq)
- {
- 	return ctrl->host_key != NULL && !nvmet_queue_tls_keyid(sq);
- }
-+
-+int nvmet_auth_sq_gen_dhkey(struct nvmet_req *req);
- int nvmet_auth_ctrl_exponential(struct nvmet_req *req,
- 				u8 *buf, int buf_size);
- int nvmet_auth_ctrl_sesskey(struct nvmet_req *req,
--- 
-2.53.0
+Best regards,
+--  
+Shashwath <shashwath.manjunath@gmail.com>
+
 
