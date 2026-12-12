@@ -1,78 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797096138;
-	b=UTd+5XjOc/ZVVUkE6h2C77w/D4FGBWpRxmdG0vztBfnPVFWrmi9tn1P673PzwRH8+r+/
-	 JJuLzwp7WWwu9sMy0LOElWYeV8NpQm7aqcZn2xjf0RtPVlRJfLPhTtAOKeeH35J24Zmdb
-	 W9QoAGjKggC12sCGmrSBqOPea4imkCw93H4x5A8gQ/tRqUzEOfjHi/I9YVN5gAM6DQkIt
-	 mkJBe1guuauHpGGCUvItvY+EP1fY17sJzxOwzkmUt0Zsalp8yz+ZfXc5Qpzzqur0IqO94
-	 hSMAVKWSU2F6yUNHBTfpsTViRHo3CbM8CAbSGptSN5udxkxDZmjTmoGYpxMr/9/aEuw==
+	t=1797096469;
+	b=0ENe4sLFS6DTxtgN4FNhT3x8Y/Pq6nfICQDpe+37u2ILMVwPXTmQD8YvN2WOKzKiX85x
+	 Cz3kx9u6875F8IayTVaDU7ZA1us0UOVux0Mg8kKsHdGLL0gN9aUbuYZ8uR2d+BLM8KWIR
+	 CIYZ4ISx4Gf7w22XIXXcRl7xmwXcQKUCa3p6gg271823NPD65ZVGUMsOK2SiSPSRVdqzJ
+	 5ORORJakj1sGIOOM6Cobm9sOBKgJZCGSHld+/19jIWF4Z3Dnk9eIHaivQI3gA6ZKyiJ/y
+	 PGFiGcEbpeKYbanY3oKPJoz/RL6fnZP6xy8ser04ImaOJg2hYguigc4kq/qw5+0FJPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797096138;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=DLKtCkXocQAD4AQHywTNWsw1kf2wdbUbCEmUmXy17eA=;
-	b=Lh1LfzGW8/7B7KaMMQlPXiLgSi+vMRbvI/eZo57EGQifY3QaPQM27RdVPTh4UsPfnC9H
-	 SBydNhGSeWTLpUre3r4/4AZC+KOikuB4Gt2n3LT+DNNwa5w7+tqXyd7cDu+DONde5BVd1
-	 GkPJUPHFnO2IcfBPnNOQ1KhgzrNNhXbqrMh3DLg1LlUGJbOFoPcCk+FvO98mP4z4sVUe6
-	 Kxz0NSEPljO0fadBjvUnoT5oaFNPtpxzwMGlL9eqG6pmw4eySV68KVEwuvEZ72Hs6GMET
-	 EdDCFk9MOgHCjLrnCqlHtFyh07HXfKiX/QCsfXCXvBCGPp3bKVJcmd3obOxvH8eiOEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797096469;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=XOue+YIHLbvrpao8o1Fdpid14ulKXHMxA7p7ruDtJ54=;
+	b=5sL1f3ThWpX8hWIb/tJ7KLLo/YEAdbNADn83i98DwmddDdAfzaRne9ZWf/zyHO7se7UG
+	 Y/BGzDSZkt3OroifLtnEG9g7tLoZPzdGG8hMIvzvIlpFhNRS0u/Fk6utmA4OjGjNS0U+I
+	 X3YmfGPE6aza4pR7dlebIo4Gh2WkOmDpXzNb9Y1BBcBzGKik1yWrTL6MeulXvsvMAYSWk
+	 W3SyQ2g2QP3X52cO6lx9K6XZSKsD7CX7Z24AKauNrzxUBTMJeNcwC77o17TcXeQsppRHv
+	 diGIYR1nCnJGsRjrLaNryP8uKwbOvbS+gE7vtZ8kWnhSGrmVUob5/xcrkfMRh6Zuw2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=vZbiDYFV;
-	arc=none smtp.remote-ip=35.89.44.37
-Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=U20zLoci;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59FCF606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 17:22:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59FCF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72BD7606A31D;
+	Sat, 12 Dec 2026 17:27:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72BD7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=vZbiDYFV
-Received: from eig-obgw-6007b.ext.cloudfilter.net ([10.0.30.166])
-	by cmsmtp with ESMTPS
-	id cGP7xbgmEVK9UcQnaxbhIe; Sat, 12 Dec 2026 17:22:18 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id cQnZxUNpaxnYNcQnZxQ8Mv; Sat, 12 Dec 2026 17:22:17 +0000
-X-Authority-Analysis: v=2.4 cv=UuVjN/wB c=1 sm=1 tr=0 ts=6b1d82c9
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=pGLkceISAAAA:8
- a=2pFeM1Adeg5BQY5Tx1sA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=U20zLoci
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=DLKtCkXocQAD4AQHywTNWsw1kf2wdbUbCEmUmXy17eA=; b=vZbiDYFVNJIFBdW/KU/vxIFzlP
-	JXeRQkkVfp77W1xyGF4ASdXAUfrjwH8XbPet/VLKw04cchXYrtaZf7zumZrgEf/0G2GKKw+3rRc0A
-	Fmjj/IvdykzJybG7i7gMXQQjKHuuov2EONd5PcFrVY5OGA8/6oIkw7OrB+uROlrRRTmW30vThZRrV
-	05kX6e+l67x9uxry63uVEJvsxaNTk/tEytw9OfshhQDTBiUc1w9M22nQVp2fnmHVNjWP4xMkyl0sd
-	mcyna+ySZgvHxvZGqodAfyJiM/VZwxMKbLMtyWDuBnd8cvjF8N/H6z0c0iF6dmxoFlg0CdpvShJ0N
-	QqNgeK+A==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:60512 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xcQnZ-00000001GmM-0glY;
-	Sat, 12 Dec 2026 22:52:17 +0530
-Date: Sat, 12 Dec 2026 09:22:16 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Cc: clabbe.montjoie@gmail.com, linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] hwmon: (adm1029) fix out-of-bounds read of fan_div in
- fan_show()
-Message-ID: <a2025198-e253-4c19-a218-ba0bafe28b9a@roeck-us.net>
-References: <20261211202751.72157-1-ayushkumar2.0ds@gmail.com>
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=XOue+YIHLbvrpao8o1Fdpid14ulKXHMxA7p7ruDtJ54=; t=1797096469; x=1798306069; 
+	b=U20zLoci3uvC4nBXDc0N+OFRY6AzEA+ue+JI2bZ01HzlmkQGmPGJqFTswSWF4jKDM2e4X/5Am0C
+	5YKZrFkLnYAarRKElA5/9/S+X352O10opvIr+YTY3/3t0wuGg0sI2WCmDHIQS3EFeVdwVresI3OCM
+	+6ImhCUhBuCJRHVf6U+sbiuXv3AY1CrqcPtntLD4hnOKMG5dzt0Yrsdecq7/vDf5NpjEjE4OVsebh
+	tiTU9omxMapxIRTEmXdON3g6Z1wgn9yCzplyqXnM6oEtB8EkQbAn6nLDSACEMEzSaAiEzWMlEYYcL
+	7waWmNFQkhf6qrE+sKD7BQFfVzfhwx11uLuw==;
+Date: Sat, 12 Dec 2026 18:27:23 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Michiel van Beers <michielvanbeers@gmail.com>
+Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Guenter Roeck <linux@roeck-us.net>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-hwmon@vger.kernel.org,
+ linux-doc@vger.kernel.org, Pablo Mazzini <pmazzini@gmail.com>
+Subject: Re: [PATCH v2 2/3] regulator: Add Maxim MAX17135 driver
+Message-ID: <20261212182723.10b9f120@kemnade.info>
+In-Reply-To: <CALcvxfGgeYzXB0hpvrnk83ByoaUBm2cgsS3B_BM9wrLStrdb-w@mail.gmail.com>
+References: <20261209-max17135-v2-0-83c7d4e04dba@gmail.com>
+	<20261209-max17135-v2-2-83c7d4e04dba@gmail.com>
+	<179685379814.65207.2456386783788588697.b4-review@b4>
+	<CALcvxfGgeYzXB0hpvrnk83ByoaUBm2cgsS3B_BM9wrLStrdb-w@mail.gmail.com>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,61 +69,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211202751.72157-1-ayushkumar2.0ds@gmail.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xcQnZ-00000001GmM-0glY
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:60512
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 33
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfFst62OFknjsx+Uf4VI4LuUInsuRUSulyzdh2KuBMNU78abgnsmoTnOVz/QFm000kWm32N82N+XDBTFLim5LIQ3lSDTU/pRxL7Ecjrjl3WsuSxhE5tk7
- MXQh1FaNrTfM7MBhXQ5ml1AWVy1sI6YTidj+oCF/cX6D+RpVynWglWAqY14OlEikc9vdtUU1rqWqqemVm7/Rh1T3urCzW3YNY1Z/LJEMgk2BUPXFQyCrcVw0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 12, 2026 at 01:57:51AM +0530, Ayush Kumar wrote:
-> fan1_min and fan2_min are fan_show() attributes with index 2 and 3,
-> which fan_show() uses for data->fan[], a 4-entry array, and also for
-> data->fan_div[], which has 2 entries and is the last member of
-> struct adm1029_data. Every read of fan1_min or fan2_min with a fan
-> reading other than 0 or 255 reads past the end of the driver's data:
-> 
->   UBSAN: array-index-out-of-bounds in drivers/hwmon/adm1029.c:175:20
->   index 2 is out of range for type 'u8 [2]'
-> 
-> and computes the minimum with whatever follows the struct as its
-> divisor.
-> 
-> The minimums use the divisor of their fan: take fan_div[] modulo its
-> size.
-> 
-> Found by running the driver against random register contents with
-> UBSAN enabled.
-> 
-> Tested with the same change on Linux 6.8 against a simulated chip, with
-> and without it: UBSAN stays quiet and both minimums are read back. Not
-> tested on hardware.
-> 
-> The patch was written with the help of an AI coding assistant (Claude),
-> which also found the bug with a test harness that runs the driver's
-> own source against simulated chips.
-> 
-> Fixes: cae2caae7825 ("hwmon: New driver for the Analog Devices ADM1029")
-> Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+On Sat, 12 Dec 2026 16:06:10 +0100
+Michiel van Beers <michielvanbeers@gmail.com> wrote:
 
-Applied.
+> On Wed, Dec 9, 2026 at 11:03 PM Mark Brown <broonie@kernel.org> wrote:
+> > Please keep the entire comment block C++ so it looks consistent.  
+> 
+> Will do, in both drivers.
+> 
+> > > + if (!ddata->vcom_programmed && !ddata->vcom_calibrated) {
+> > > + dev_err(ddata->dev, "VCOM is not calibrated\n");
+> > > + return -EINVAL;  
+> >
+> > Should be -ENODATA (see set_machine_constraints()).  
+> 
+> I suggest dropping the calibration check altogether in v3. I reviewed
+> how tps65185, fp9931 and sy7636a handle VCOM enable: none of them
+> checks, they enable VCOM with the value the chip holds. The MAX17135
+> datasheet also describes the factory value as an ordinary preset. The
+> driver would only warn at probe when DVR holds a default value.
+> 
+There are differences here, while FP9931 and SY7636a do not have
+calibrated values in nvmem. TPS65185 has.
 
-Thanks,
-Guenter
+Regards,
+Andreas
