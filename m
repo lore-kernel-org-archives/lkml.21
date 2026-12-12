@@ -1,86 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797037125;
-	b=riEgiZWlq2/m4H4xeFkJ3Dx9jYqd5Ab8BM8jvNOI9ckBoCtPU5B+otiDMUi8+8NIXYOA
-	 zDVS+dl9vw6Wpdwj5PousY2Lo17HqO9wW0P3BBuqdY35RPPm3o5bDOuRPQpDGEvej25Z/
-	 Fs/xffp+aTtufHQK/PnyYhJEk9iAMOS1ntRHMWUptcOgMqTCbfONgcUS2cF1CEZuWJKRO
-	 4aP1mrc7ELLeHLjG5Cw+8GeycfBe8SGYD5J2ozky1BfYUetNUb47FLqKJVaFWGqwyLgIs
-	 rEuqzJzyUX5sKFnitRJbfERo9iy+WouRst+ZAb74yf6KeSAfRYDcSapK81GEQ0sUTiQ==
+	t=1797037131;
+	b=oaqKhCTyt8/L36GM0KS1fQBUkWHZzH1cYgiZwD1HyI6IKHfafzKjnbCfyyTmmPxlKBIY
+	 GI98A6i9SCQ4lZkVK/mxhXSLO06W4FKN0Ldt6gm9D8yUxIQVHH2ZwROqrTDLKKAoVQ8fv
+	 muXOB6OjBCOvT8ayqOhh7dBbtyl/6SsJNOwf2LRa3Ousv/8JPQ2cfB4rLKUiwYy1ofCvw
+	 rflAM7jshbAtYEH9pJCVVQ4fLXjB3e1mKIZC9L9QcwDwjGOdiHLPApxO1jna0RquJ/SWO
+	 ijrqDtP42OI8xkfme1azMF/44I81U/850UU4CLtBsd0HEDC48nYcm+Ic34gD74Qmstw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797037125;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=aAwuaBSivSMBOBoN7vQq5e9LGqBtw2wYGq2xq5ddRfQ=;
-	b=MjrPpxTUxF4W0YndzNPwA4+GGdabRHkR26o3Aor7NimjWp8NLWudrGng0ivVc/eQJTej
-	 vq8dAqq7N0FVr3fPNc12B4e4r14QhXNEDu6zUwCRfb3Y4Mk+X2yHZEFXgr9NATGfM8+lS
-	 0wYxoz3/CzoY/6BRLX7tIPgg2pB9o2ljqmplWS4qMW2lLFm8odwlwCsy/VGhKlxh3xaq+
-	 Cu8AQJQIHb+pcXVdP1PaNBYgsQUGuhIc5hgNFDeLqWbKDRiWOuQIWwo35EWpUij1e0S3y
-	 bEN63zafDCcq0y9KUhcXoE3RSA2RfbUiSpZD4wOaZNGAsvLfco6ZNlfxTkG2EHlWL9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797037131;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=x9x/dDJkE6QhYpP1IebZio8VLLNiZaSw8tWUCbgtVS4=;
+	b=zAdLmZR0jL0yk99yHDOsf3PPSuQK4OuMxHdImT1u0XHVWfY7Yj1I9nAqruFO5I3hm9nY
+	 IQDmEW1nRQwqzRTwN2pIw7s9vvnTFISWzeEFcD/EiwaQVH6O3Wsu8/39iVk/OigcFQwl7
+	 YG/Aeqb8cRUUInxcE42eWPUMZsLRpD5J2VTQM4TTryJuzBRGcup9rXf0Ca05l+nbaG0FQ
+	 wMfG7OuBXa9qdxKmtx0pvudpi99RK02Y27Q8dU5ZvB2zRTAzhO1AUkKMgnTm2ExVOLaIh
+	 yvJ6GR3Ekd3vx3Mfk1hXlKNDp44dk58E0tyGw/Bs4/U9Cq2roECZEFise9qA0kMquDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S0VjfzWs;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.93.99
+Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA5A606A32D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 00:58:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAA5A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S0VjfzWs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797037125; x=1828573125;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=aAwuaBSivSMBOBoN7vQq5e9LGqBtw2wYGq2xq5ddRfQ=;
-  b=S0VjfzWsPTEb5LzWsOSxa5bvhnzHKp/UkC8lUK8oMQ2rUolx5Nt1xQQ8
-   s6KAMsTJsZ5b0BCKAKsEvhPbepp+SAHfOZEQF68c4zP07ExlXXCPB/54K
-   mY8iSw551UYFypBKzHWc0kARQCPaT/bkaeYOpnguvKqpbGuaD+EgbBOFv
-   kCip15usIGqWdNqTThpeSRGUcPbUU/LpY5ODB/6bYGc3EibisziuTkRxH
-   28rMKzngRYoZw9seq1KjRMtKrQfz4JAlxVZVpoId7cXsy30LwJvn06hTu
-   RSeNjW0wuFSvGSC3TiTu6axvd7ghNwk/3kdweAuVPjUb63vLJD5pvu0QG
-   g==;
-X-CSE-ConnectionGUID: sItN4GhMRFCkQa9NEtqUbQ==
-X-CSE-MsgGUID: xW5cBuHSTw6/wWtf7su5ag==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5980488"
-X-IronPort-AV: E=Sophos;i="6.29,95,1794902400"; 
-   d="scan'208";a="5980488"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 16:58:44 -0800
-X-CSE-ConnectionGUID: NR6D1vlVSx6Y2rg7iFxoCg==
-X-CSE-MsgGUID: u/mywll9T2iC+CuVtov+zA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,95,1794902400"; 
-   d="scan'208";a="16133184"
-Received: from rpedgeco-desk.jf.intel.com ([10.24.81.149])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 16:58:44 -0800
-From: Rick Edgecombe <rick.p.edgecombe@intel.com>
-To: yan.y.zhao@intel.com,
-	ackerleytng@google.com,
-	bp@alien8.de,
-	chao.gao@intel.com,
-	dave.hansen@intel.com,
-	hpa@zytor.com,
-	kas@kernel.org,
-	linux-kernel@vger.kernel.org,
-	mingo@redhat.com,
-	nik.borisov@suse.com,
-	seanjc@google.com,
-	tglx@kernel.org,
-	vannapurve@google.com,
-	x86@kernel.org,
-	yilun.xu@intel.com
-Cc: rick.p.edgecombe@intel.com
-Subject: [PATCH v2] x86/virt/tdx: Add command line param for DPAMT
-Date: Fri, 11 Dec 2026 16:58:36 -0800
-Message-ID: <20261212005836.1212582-1-rick.p.edgecombe@intel.com>
-X-Mailer: git-send-email 2.56.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25886606A325;
+	Sat, 12 Dec 2026 00:58:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25886606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.177])
+	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jmSjT2t2Hz1c0Qx;
+	Sat, 12 Dec 2026 08:58:05 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id 4EC0940881;
+	Sat, 12 Dec 2026 08:58:40 +0800 (CST)
+Received: from [10.174.178.164] (unknown [10.174.178.164])
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgC3npU+nBxrvujrAg--.50160S3;
+	Sat, 12 Dec 2026 08:58:40 +0800 (CST)
+Message-ID: <9fa8d60d-8138-4add-ae4d-c4267f50a23b@huaweicloud.com>
+Date: Sat, 12 Dec 2026 08:58:37 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,93 +51,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] iomap: cap DIO reads at the last block of the file
+To: Yun Wang <arsenova@a7snv.com>, Zizhi Wo <wozizhi@huaweicloud.com>
+Cc: Carlos Maiolino <cem@kernel.org>, brauner@kernel.org, dgc@kernel.org,
+ jack@suse.com, djwong@kernel.org, hch@lst.de, linux-xfs@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ yangerkun@huawei.com, chengzhihao1@huawei.com, houtao1@huawei.com,
+ yi.zhang@huawei.com, Mengmeng Zhao <mengmeng.zhao@linux.dev>,
+ Anuj Gupta <anuj20.g@samsung.com>
+References: <20261205011151.3117141-1-wozizhi@huaweicloud.com>
+ <axpeL7ftRbqG0GzY@cronus.toxiclabs.cc>
+ <cda28297-1e40-4c25-b41b-acbda5562058@huaweicloud.com>
+ <kYFLZfyVQ-aqQLrD-jr9-7funsfj-XrzWjXIxP--wEa5YQsMaRUTRvLahvBxrGDI412Wsvh22cMyjj15S4vWhEm2gyO9U1enaKCaHoBnjUE=@a7snv.com>
+From: Zizhi Wo <wozizhi@huaweicloud.com>
+In-Reply-To: <kYFLZfyVQ-aqQLrD-jr9-7funsfj-XrzWjXIxP--wEa5YQsMaRUTRvLahvBxrGDI412Wsvh22cMyjj15S4vWhEm2gyO9U1enaKCaHoBnjUE=@a7snv.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:cCh0CgC3npU+nBxrvujrAg--.50160S3
+X-Coremail-Antispam: 1UD129KBjvJXoW7ZFW3Jr15Xr15Jr4ftFy8Grg_yoW5JryUpr
+	93Kws8Cr4DKwnIyr4xAr18GayF9w1fGry5Wr1Sqry3Aws8Wr1SyFWkKF4DZF1UWws5C3y2
+	yan0qay3Zr4jk37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvE14x267AKxVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j
+	6r4UJwA2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gc
+	CE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E
+	2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJV
+	W8JwACjcxG0xvEwIxGrwACjI8F5VA0II8E6IAqYI8I648v4I1lFIxGxcIEc7CjxVA2Y2ka
+	0xkIwI1lc7CjxVAaw2AFwI0_GFv_Wryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7
+	v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF
+	1VAY17CE14v26r4a6rW5MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIx
+	AIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI
+	42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWI
+	evJa73UjIFyTuYvjTRNJ5oDUUUU
+X-CM-SenderInfo: pzr2x6tkl6x35dzhxuhorxvhhfrp/
 
-The Physical Address Metadata Table (PAMT) holds TDX metadata for
-physical memory and must be allocated by the kernel during TDX module
-initialization. Dynamic PAMT (DPAMT) is a TDX module feature that can
-reduce this memory use by allocating part of the PAMT dynamically.
 
-In order to work with DPAMT, the kernel needs to perform upkeep on the
-DPAMT for each page that it gives to the TDX module. Late during the
-upstreaming of DPAMT, an optimization patch that avoided taking a global
-lock for each maintenance operation was dropped. The plan was to follow up
-the initial upstreaming with optimization work, however priority for this
-work has yet to materialize.
 
-Separately from the wrinkle of the global lock, TDX continues to struggle
-with large patchsets to enable new features. Doing DPAMT maintenance for
-the new types of memory these features require, further grows the initial
-patchsets.
+在 2026/12/11 21:03, Yun Wang 写道:
+> 
+> On Thursday, December 10th, 2026 at 5:24 PM, Zizhi Wo <wozizhi@huaweicloud.com> wrote:
+>> Interestingly, the dma-buf DIO series ran into essentially the same EOF
+>> edge case and dealt with it in iomap_dio_hole_iter() as well — Yun Wang
+>> reported that reads straddling EOF into a registered dma-buf failed as a
+>> whole, and fixed it by detecting iter->pos >= dio->i_size in
+>> iomap_dio_hole_iter() and stepping over the tail hole instead of calling
+>> iov_iter_zero():
+>>
+>> https://lore.kernel.org/all/20261125171600.4053585-1-arsenova@a7snv.com/
+>>
+>> That said, I think the real root cause is that iomap is doing
+>> unnecessary hole processing past EOF in the first place, which is what
+>> this patch addresses.
+> 
+> Agreed, capping the length is the better fix, and it covers the dma-buf
+> case as well.  I tested it against that case.
+> 
+> Setup: v7.4-rc2 with the ext4 dma-buf RFC (2/8 from v3, the rest from
+> v2), ext4 with 4 KiB and 1 KiB blocks on an emulated NVMe namespace in
+> QEMU, reading with IORING_OP_READ_FIXED into a udmabuf registered
+> against the file, and comparing with an O_DIRECT pread() of the same
+> range.  I applied your patch with the EOF step-over from v3 2/8
+> reverted, so that only your patch handles the tail:
+> 
+>                                              without     with your patch
+>    5000-byte file, [4096, 12288)             -EOPNOTSUPP 904
+>      (first read, inline, and IOSQE_ASYNC)
+>    same file, 1 KiB blocks, [4096, 8192)     -EOPNOTSUPP 904
+>    8192-byte file, [4096, 12288)             -EOPNOTSUPP 4096
+> 
+> With your patch every read returns what pread() returns, and the data
+> matches.  A hole that starts before EOF still fails with -EOPNOTSUPP,
+> as it should, since its zeroes would be returned to the caller.
+> 
+> I also left the step-over from v3 2/8 in place and added a printk to
+> it.  With your patch applied it was never taken, neither in the cases
+> above nor in our dma-buf test suite (without your patch it is taken on
+> every read that crosses the last block), because the length is already
+> capped before the loop: for the 5000-byte file, 8192 becomes 4096 with
+> 4 KiB blocks and 1024 with 1 KiB blocks.  So once this lands, that
+> branch can be dropped from the dma-buf series; adding Mengmeng and Anuj
+> for that.
+> 
+> Tested-by: Yun Wang <arsenova@a7snv.com>
+> 
+> Thanks,
+> Yun
+> 
+> 
 
-Adding a kernel parameter for DPAMT can help these two separate problems.
-Having DPAMT be default off can make the offensive global lock the rare
-case, while still giving some big memory conscious users the option to use
-DPAMT. Having DPAMT capable of being off means that the upcoming TDX
-features can be merged in smaller pieces by ignoring DPAMT to start.
+Thanks a lot for the testing, and especially for instrumenting the step-
+over branch to confirm it never fires with this patch. :)
 
-So add a parameter and make DPAMT default off.
+Thanks,
+Zizhi Wo
 
-Signed-off-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
----
-v2:
- - Adjust tags in kernel-parameters.txt (Yan)
- - Use core_param() instead of __setup() for simplicty (Yan)
----
- Documentation/admin-guide/kernel-parameters.txt | 7 +++++++
- arch/x86/virt/vmx/tdx/tdx.c                     | 7 +++++++
- 2 files changed, 14 insertions(+)
-
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 62868c7461439..047b6487cd814 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -7567,6 +7567,13 @@ Kernel parameters
- 
- 	tdfx=		[HW,DRM]
- 
-+	tdx_dpamt=
-+			[KNL,X86-64] Controls whether TDX will use Dynamic PAMT
-+			to save memory, when supported.
-+
-+			Valid parameters: "on", "off"
-+			Default: "off"
-+
- 	test_suspend=	[SUSPEND]
- 			Format: { "mem" | "standby" | "freeze" }[,N]
- 			Specify "mem" (for Suspend-to-RAM) or "standby" (for
-diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
-index 96ced0494b687..648fd1dc095d0 100644
---- a/arch/x86/virt/vmx/tdx/tdx.c
-+++ b/arch/x86/virt/vmx/tdx/tdx.c
-@@ -50,6 +50,8 @@
- /* Number of DPAMT pages to be provided to TDX module per 2MB region of PA */
- #define TDX_DPAMT_ENTRY_PAGE_CNT 2
- 
-+static bool tdx_enable_dpamt __ro_after_init;
-+
- struct tdx_module_state {
- 	bool initialized;
- 	bool sysinit_done;
-@@ -2055,6 +2057,9 @@ EXPORT_SYMBOL_FOR_KVM(tdh_phymem_page_wbinvd_hkid);
- 
- bool tdx_supports_dynamic_pamt(const struct tdx_sys_info *sysinfo)
- {
-+	if (!tdx_enable_dpamt)
-+		return false;
-+
- 	return sysinfo->features.tdx_features0 & TDX_FEATURES0_DYNAMIC_PAMT;
- }
- EXPORT_SYMBOL_FOR_KVM(tdx_supports_dynamic_pamt);
-@@ -2316,6 +2321,8 @@ void tdx_free_control_page(struct page *page)
- }
- EXPORT_SYMBOL_FOR_KVM(tdx_free_control_page);
- 
-+core_param(tdx_dpamt, tdx_enable_dpamt, bool, 0);
-+
- void tdx_sys_disable(void)
- {
- 	struct tdx_module_args args = {};
--- 
-2.56.1
 
