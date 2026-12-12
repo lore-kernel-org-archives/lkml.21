@@ -1,56 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.252.153.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797035045;
-	b=Cx2p3g8SWDbzOtVipp5fRa7zD0gcqqa1d/zRgJG3I+LVYuMo5DtHuHMVbwhKRLoNa2mc
-	 NRCSKj5u3KaP+BUOFtAL6EHL49NIrytYvEGrHIeL6M40LAXhCs+12MwRd7giH514AMdG7
-	 tnGuOkIDh62qYQJYBU6QCxk550hh5mU+Go1MLiIxT02zFvqfX9r0Qb1PYV2IsUB0Kw0eM
-	 NA2VRGrSMY3tYZ9fOQCRqPkvh/C5QRt6VLbpbTo0epzLvvmX/PnfOJ1IhwJE12d/RUmU6
-	 m6tZg+6NwfWgrfhA/vbXGYUVO5LnJ0jttwrrbE5T0CN4OesS1E2ZayaqwxHUnFFmUHg==
+	t=1797035226;
+	b=il9ZO9hSSSaBl4cT9r1mQaFG6nPr5pYYQOPyYhQu7nCQYEuy4HTBk0sVBOqK6+sktLuq
+	 ht2+FnvIDnr5YABIWFmyZy3kFv00NKw1P5wi1vAMWHZbvTveRBTmAp3bXfzbgGxVa3HRI
+	 exBnVDAUxFRKgfpzlJfKiSOQAZlk0JTG3UhAW3hHBqWQ3vJq8EWyxK3oXWM1w1lPH2amT
+	 RldTG4uGKABgRuuUyi9ZutVJ/DHhv8d6NlgUs6qb9PnrYlHHCZ/P3Vf0+y3bJpYwV8USW
+	 ObXgkPsWWAH78XkbCv5vWMX/sw6N0s+Q1OG/T9GmlLx+j/1tM0peuQMi59JISqODspA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797035045;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Riseup-User-ID:Received:
-	 Message-ID:Date:MIME-Version:To:Cc:References:Subject:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type;
-	bh=JCRz6Y7IagWHiu6GFJpKegCZF6FSXc0+xPDR/PnmBrY=;
-	b=IHI+4l7c/yoXCZaHEzLGbWUyphmp/ph1QfalvBh3ATh8Ko3Eg0h2BOhwtpzL90ZxX37V
-	 W41JaayHJmS5GQRgSnMDB5CRUWkNGPOF4SBQqLuimUJtm38U9wUhoNSkr7jNjfR/gISYo
-	 9m5jxXf92Yl5qZoWK3Iz4A+ja7ivVp9gGaA+s8qBsKD5+8cP1kqv8uhKNggTyEfdUDMUT
-	 bH0dDZ9BDRaHeFexL5yeypdnbs3NaQcw2TUo75/obXz6fLsQnpNbXc7B5RpaR7gFqOXcj
-	 c7CcTt8b3YLgSUT3RAoFRW1OclMNciZ7OhDRnuZYZpkJXdhzaXjtQLNmQ1bvB7VczJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797035226;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ccnJhIo54jGqHL5AbZ/XNtkqgsMqwdNs721QlheHpLU=;
+	b=pEeckj28wAInKmUWMXSX4LYi9woh0SmJCsPCy1i1gMN5ccAHpaE+wqDsiJNaCZ1SMtX2
+	 kslzfOp24K8bQKlAyKwZyX1+S0tGyHNeWreu5nbGcITqSWWOYgFM1oBcLKjkU2eKoBmRI
+	 8lGOrlYcYcayebYoRbbFqSr8UuNvjtlkJxenrK53KuyeoDUhoWYQhEDhi273jmvvB9ZUp
+	 ZFap4HE2fGrY0JdYXwfLIQ8feLlSe0P45n46f3p15rzqFYbWkeG0cmRH68nnvlNw8yqf6
+	 9TwbznjC2Lcg2CKTjfjCmXT5yD78jFcNG57UA/IlSPoDPZrB1UWM/F+6ZdMMN8Q48yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riseup.net;
-	spf=pass smtp.mailfrom=riseup.net;
-	dkim=pass header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b="LGQcnV/p";
-	arc=none smtp.remote-ip=198.252.153.6
-Received: from mx0.riseup.net (mx0.riseup.net [198.252.153.6])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nk3nCPq8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42086606A31A;
-	Sat, 12 Dec 2026 00:24:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42086606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riseup.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riseup.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7250C606A31A;
+	Sat, 12 Dec 2026 00:27:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b=LGQcnV/p
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=riseup.net; s=squak;
-	t=1797035039; bh=JCRz6Y7IagWHiu6GFJpKegCZF6FSXc0+xPDR/PnmBrY=;
-	h=Date:To:Cc:References:Subject:From:In-Reply-To:From;
-	b=LGQcnV/pROsn7hVzGOckOJl9NVJ0NjAlBw5StLFRC74d0Pn2wMGv4uhu7xj1RfwuH
-	 3jlldD3sIaOETUu4tAqQNkzzj/sG4SRTt8tP6uC+oPUltUBUew2J9QK20BsuBJJ7Dp
-	 k9CR+AEliz+n9H2rD9mfoAniFrwk6IK2m4+i/f8Y=
-Received: from fews03-sea.riseup.net (fews03-sea-pn.riseup.net [10.0.1.153])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx0.riseup.net (Postfix) with ESMTPS id 4jmRy72cQpz9s6j;
-	Sat, 12 Dec 2026 00:23:59 +0000 (UTC)
-X-Riseup-User-ID: E3ED730D3B72044FEC35B0FA84827B02DC49B6C06F5E6E1414A05DAAFC0D6383
-Received: from [127.0.0.1] (localhost [127.0.0.1])
-	 by fews03-sea.riseup.net (Postfix) with ESMTPSA id 4jmRy551hBz1xs2;
-	Sat, 12 Dec 2026 00:23:57 +0000 (UTC)
-Message-ID: <372124e9-3c2d-4cc5-afeb-5fba4a5d32fa@riseup.net>
-Date: Sat, 12 Dec 2026 00:23:49 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nk3nCPq8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97CF61F01562;
+	Sat, 12 Dec 2026 00:27:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797035226;
+	bh=ccnJhIo54jGqHL5AbZ/XNtkqgsMqwdNs721QlheHpLU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Nk3nCPq820AzExKglDoPDUfNWNG9LHQZej4ouOs0O8E7aRcXznxFPfiSqqfIYGiiF
+	 aosXv5lhWilfnvc50pVkmmuuC/U9+U3qkS5gHixTw6EgmJFRyVh1ORx4sgWf8mV4Q9
+	 2gyYoidgZ6ab7ANFT6PrYw8pPn9o2hoLBqYHlp8sUUk6cOXLDgpMXF7ZOY9imMnG1K
+	 fgpOfCry2X4nRpO9V0Jk0FbRAzi8xJLutgagv4CYP6IVrkcR/gEYiuPhPb5X2l7wjC
+	 V6h3NeskTKMNj4K6Q/vK63lkkSwQQMZD6XFqX2iEAcpQkH2NHdLfPw4Mdl3uudc5Lm
+	 2w5Ocoxz5vpsQ==
+Date: Sat, 12 Dec 2026 00:26:59 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Petr =?UTF-8?B?xaB0ZXRpYXI=?= <ynezz@true.cz>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, Petr
+ =?UTF-8?B?xaB0ZXRpYXI=?= <petr.stetiar@prplfoundation.org>
+Subject: Re: [PATCH v3 2/2] iio: pressure: add driver for InvenSense
+ ICP-20100
+Message-ID: <20261212002659.00c7cf95@jic23-hlaptop>
+In-Reply-To: <20261211-submit-iio-testing-icp20100-v3-2-c4491aab3628@true.cz>
+References: <20261211-submit-iio-testing-icp20100-v3-0-c4491aab3628@true.cz>
+	<20261211-submit-iio-testing-icp20100-v3-2-c4491aab3628@true.cz>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,201 +65,425 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: ckeepax@opensource.cirrus.com
-Cc: broonie@kernel.org, lgirdwood@gmail.com, linux-sound@vger.kernel.org,
- linux-kernel@vger.kernel.org, patches@opensource.cirrus.com
-References: <20261209112127.3269002-1-ckeepax@opensource.cirrus.com>
- <axlCcWKwd2vSnWhe@opensource.cirrus.com>
- <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
- <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
-Subject: Re: [PATCH] ASoC: wm8731: Power blocks before ACTIVE and OUTPD
-Content-Language: en-US
-From: Rafael Diniz <rafael@riseup.net>
-Autocrypt: addr=rafael@riseup.net; keydata=
- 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
-In-Reply-To: <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------XoUzjRz1Vw0YY0X2RmhEPX1F"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------XoUzjRz1Vw0YY0X2RmhEPX1F
-Content-Type: multipart/mixed; boundary="------------BIDnWBzr3Ruxj3b4ukDDRUhG";
- protected-headers="v1"; hp="clear"
-Message-ID: <372124e9-3c2d-4cc5-afeb-5fba4a5d32fa@riseup.net>
-Date: Sat, 12 Dec 2026 00:23:49 +0000
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: ckeepax@opensource.cirrus.com
-Cc: broonie@kernel.org, lgirdwood@gmail.com, linux-sound@vger.kernel.org,
- linux-kernel@vger.kernel.org, patches@opensource.cirrus.com
-References: <20261209112127.3269002-1-ckeepax@opensource.cirrus.com>
- <axlCcWKwd2vSnWhe@opensource.cirrus.com>
- <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
- <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
-Subject: Re: [PATCH] ASoC: wm8731: Power blocks before ACTIVE and OUTPD
-Content-Language: en-US
-From: Rafael Diniz <rafael@riseup.net>
-Autocrypt: addr=rafael@riseup.net; keydata=
- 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
-In-Reply-To: <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
+On Fri, 11 Dec 2026 21:51:37 +0100
+Petr =C5=A0tetiar <ynezz@true.cz> wrote:
 
---------------BIDnWBzr3Ruxj3b4ukDDRUhG
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+> From: Petr =C5=A0tetiar <petr.stetiar@prplfoundation.org>
+>=20
+> Add an IIO driver for the TDK InvenSense ICP-20100 barometric pressure
+> and temperature sensor connected over I2C.
+>=20
+> The driver supports direct single-shot reads of the signed 20-bit
+> pressure and temperature channels (raw, scale, and offset) using forced
+> Mode 4 conversions.
+>=20
+> Signed-off-by: Petr =C5=A0tetiar <petr.stetiar@prplfoundation.org>
 
-T24gV2VkLCBEZWMgMDksIDIwMjYgYXQgMTI6MjA6MTdQTSArMDAwMCwgTWFyayBCcm93biB3
-cm90ZToNCj4gT24gV2VkLCBEZWMgMDksIDIwMjYgYXQgMTE6NTg6NDFBTSArMDAwMCwgQ2hh
-cmxlcyBLZWVwYXggd3JvdGU6DQo+DQo+ID4gUHJvYmFibHkgYSBiaXQgb2YgYSBxdWVzdGlv
-biBpZiBvbmUgd2FudHMgdGhlIGNvbnZlcnRlcnMgdG8gcG93ZXINCj4gPiB1cCBpbiB0aGF0
-IGNhc2UgYXMgd2VsbCwgc2luY2UgSSBndWVzcyBpdCBtaWdodCB3ZWxsIG1ha2Ugc2Vuc2UN
-Cj4gPiB0byBzdGFydCBhIGNhcHR1cmUgZnJvbSB0aGUgbGluZSBieXBhc3MgY2FzZS4NCj4N
-Cj4gPiBJbiB3aGljaCBjYXNlIHRoZSBDb252ZXJ0ZXJzIFBvd2VyIHdpZGdldCBwcm9iYWJs
-eSBuZWVkcyBsaW5rZWQNCj4gPiB0byBPdXRwdXQgTWl4ZXIgdG9vLiBCdXQgbGV0IG1lIGtu
-b3cgd2hhdCB5b3UgdGhpbmsuDQo+DQo+IEkgZG9uJ3Qgc3VwZXIgY2FyZSBidXQgdGhlIGNh
-cHR1cmUgYW5kIGJ5cGFzcyBjYXNlIGRvZXMgc291bmQgbGlrZSBhDQo+IHBsYXVzaWJsZSB0
-aGluZyB5b3UgbWlnaHQgd2FudCB0byBkbyAocmVjb3JkIGFuZCBtb25pdG9yKS4NCg0KVGhh
-bmtzIENoYXJsZXMsIHRoaXMgd29ya3MgaGVyZSBhbmQgaXMgbXVjaCBzaW1wbGVyIHRoYW4g
-bXkgdjYsIHNvDQpwbGVhc2UgZHJvcCB2NiBpbiBmYXZvdXIgb2YgdGhpcyBwYXRjaC4NCg0K
-SSB0ZXN0ZWQgaXQgdGhlIHNhbWUgd2F5IGFzIHY2LCBvbiB0aGUgQXVkaW9JbmplY3RvciBj
-YXJkIChjb2RlYyBhcw0KY2xvY2sgcHJvdmlkZXIsIDk2IGtIeiwgUzMyX0xFKTogYSByZWdp
-c3RlciB0cmFjZSwgdGhlbiAzMCByZXN0YXJ0cw0Kb2Ygb3VyIGRhZW1vbiwgYnVpbHQgd2l0
-aG91dCBpdHMgdXNlci1zcGFjZSB3b3JrYXJvdW5kLiBBbGwgMzAgaGVhcmQNCnRoZSB0ZXN0
-IHRyYW5zbWlzc2lvbiwgZXZlcnkgZnJhbWUgb2YgaXQuDQoNClRoZSB3cml0ZXMgdG8gUjYg
-YW5kIFI5LCBzdGFydGluZyBmcm9tIFI2ID0gN2U6DQoNCiAgIGNhcHR1cmUgYWxvbmU6ICBS
-NiA1ZSAoT1NDKSwgNTIgKEFEQywgREFDKSwgUjkgMQ0KICAgICAgICAgICBlbmRzOiAgIFI5
-IDAsIFI2IDVlLCA3ZQ0KICAgcGxheWJhY2sgYWxvbmU6IFI2IDVlLCA1MiwgUjkgMSwgUjYg
-NDIgKE9VVFBEKQ0KICAgICAgICAgICBlbmRzOiAgIFI2IDUyLCBSOSAwLCBSNiA1ZSwgN2UN
-CiAgIGEgc2Vjb25kIHN0cmVhbSBzdGFydGluZyBvciBzdG9wcGluZyB1bmRlciB0aGUgZmly
-c3Q6IG5vIHdyaXRlcw0KICAgYnlwYXNzIGFsb25lOiAgIFI2IDZlIChPVVRQRCkgYW5kIGJh
-Y2ssIFI5IHVudG91Y2hlZA0KDQpUaGUgbGluZSBpbnB1dCBpcyBuZXZlciBwb3dlcmVkIGRv
-d24gb24gdGhpcyBjYXJkICh0aGUgbWFjaGluZSBkcml2ZXINCmluIHRoZSBSYXNwYmVycnkg
-UGkgdHJlZSBoYXMgaXRzIExpbmUgSW4gcm91dGUgdGhlIHdyb25nIHdheSByb3VuZCksIHNv
-DQp0aGUgdHJhY2UgY2FuJ3Qgc2hvdyBMSU5FSU5QRCwgYW5kIHRoZSBtaWMgd2Fzbid0IHNl
-bGVjdGVkLiBGcm9tIHRoZQ0KY29kZSBib3RoIGFyZSB3cml0dGVuIGluIHRoZSBzYW1lIFI2
-IHdyaXRlIGFzIEFEQ1BEL0RBQ1BELCBiZWZvcmUNCkFDVElWRSwgd2hpY2ggaXMgd2hhdCB3
-ZSB3YW50Lg0KDQpSZWNvcmQgYW5kIG1vbml0b3IgYWxyZWFkeSB3b3JrcyB3aXRoIHRoZSBw
-YXRjaCBhcyBpdCBpcy4gV2l0aCB0aGUNCmJ5cGFzcyBvbiwgYSBjYXB0dXJlIHdyaXRlcyBS
-NiA0ZSAoT1NDKSwgNDIgKEFEQywgREFDKSwgdGhlbiBSOSAxLCBhbmQNCnRha2VzIHRoZW0g
-ZG93biBpbiByZXZlcnNlIHdoZW4gaXQgc3RvcHMsIGxlYXZpbmcgdGhlIG91dHB1dHMgdXAu
-DQpUdXJuaW5nIHRoZSBieXBhc3Mgb24gYW5kIG9mZiB1bmRlciBhIHJ1bm5pbmcgY2FwdHVy
-ZSB3cml0ZXMgT1VUUEQNCm9ubHkuDQoNClNvIEknZCBsZWF2ZSB0aGUgcm91dGVzIGFzIHRo
-ZXkgYXJlLiBUaGUgYnlwYXNzIGlzIGFuYWxvZyBhbmQgZG9lc24ndA0KbmVlZCB0aGUgaW50
-ZXJmYWNlOyB0aGUgZHJpdmVyIG5ldmVyIHNldCBBQ1RJVkUgZm9yIGl0IGJlZm9yZSBlaXRo
-ZXIuDQpMaW5raW5nIEFDVElWRSBhbG9uZSB0byB0aGUgT3V0cHV0IE1peGVyIHdvdWxkIGJy
-aW5nIGJhY2sgdGhlIHByb2JsZW0NCnRoaXMgcGF0Y2ggZml4ZXM6IHdpdGggdGhlIGJ5cGFz
-cyBvbiwgQUNUSVZFIHdvdWxkIGJlIHNldCB3aGlsZSB0aGUNCmNvbnZlcnRlcnMgYXJlIGRv
-d24sIGFuZCBhIGNhcHR1cmUgc3RhcnRlZCBsYXRlciB3b3VsZCBwb3dlciB0aGUgQURDDQph
-bmQgREFDIHdpdGggQUNUSVZFIGFscmVhZHkgc2V0LiBMaW5raW5nIGJvdGggQUNUSVZFIGFu
-ZCBDb252ZXJ0ZXJzDQpQb3dlciB0byB0aGUgT3V0cHV0IE1peGVyIHdvdWxkIGJlIGNvcnJl
-Y3QsIGJ1dCBpdCBrZWVwcyBib3RoDQpjb252ZXJ0ZXJzIHBvd2VyZWQgd2hlbmV2ZXIgb25s
-eSB0aGUgYnlwYXNzIGlzIGluIHVzZSwgYW5kIGEgY2FwdHVyZQ0KYnJpbmdzIHRoZW0gdXAg
-aW4gdGhlIHJpZ2h0IG9yZGVyIGFueXdheS4NCg0KVGVzdGVkLWJ5OiBSYWZhZWwgRGluaXog
-PHJhZmFlbEByaXNldXAubmV0Pg0KDQpUaGFua3MsDQpSYWZhZWwNCg==
+A few minor things inline.  Note there is no particular rush as
+we are just at the end of this cycle and whilst I might queue
+things up over the next few weeks, they won't go upstream until
+sometime around March next year now.
 
---------------BIDnWBzr3Ruxj3b4ukDDRUhG--
+Thanks
 
---------------XoUzjRz1Vw0YY0X2RmhEPX1F
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+Jonathan
 
------BEGIN PGP SIGNATURE-----
+> diff --git a/drivers/iio/pressure/icp20100.c b/drivers/iio/pressure/icp20=
+100.c
+> new file mode 100644
+> index 000000000000..aa5cfe2d46ce
+> --- /dev/null
+> +++ b/drivers/iio/pressure/icp20100.c
+> @@ -0,0 +1,551 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * InvenSense ICP-20100 barometric pressure and temperature sensor
+> + *
+> + * Copyright (c) 2026 Petr =C5=A0tetiar <petr.stetiar@prplfoundation.org>
+> + *
+> + * Datasheet: DS-000416 revision 1.5
+> + * https://product.tdk.com/system/files/dam/doc/product/sensor/pressure/=
+capacitive-pressure/data_sheet/ds-000416-icp-20100.pdf
+> + */
+> +
+> +#include <linux/array_size.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/bitops.h>
+> +#include <linux/bits.h>
+> +#include <linux/cleanup.h>
+> +#include <linux/delay.h>
+> +#include <linux/device.h>
+> +#include <linux/err.h>
+> +#include <linux/errno.h>
+> +#include <linux/i2c.h>
+> +#include <linux/module.h>
+> +#include <linux/mutex.h>
+> +#include <linux/regmap.h>
+> +#include <linux/regulator/consumer.h>
+> +#include <linux/types.h>
+> +#include <linux/unaligned.h>
+> +#include <linux/units.h>
+> +
+> +#include <linux/iio/iio.h>
 
-wsF5BAABCAAjFiEEhwy1rTUmyiCmsezSosoy7GG8TlwFAmsclBYFAwAAAAAACgkQosoy7GG8Tlzt
-hQ/+JEQ1deGFKXmkVCF5V3FZUz7pebfzhkf5SYAkTmnZcafcxGspH10EfQy6F5P4e4DlTk/4PoJx
-3fkj0V17IH8pwFoWuB9NVKCNcv1DoDNhtQPrbpDgUFQX9Tih71Dc83eq9XGvVxmXC+s/RolCl0d5
-C+s8E+jreM/DNqyy5Fq3p2MtSYWDJQjIYwtExiDI1R3GlTcG90GQymKOAs9xQAgFbsr0hRjm4mph
-rJd9gvJZP5wsmS2jAbePcxQFmvOgvw7FcybFOW2kO2yaTe+doQ7lzLyuplZByV+XB+gGvNkO4uKr
-UlmZkmJ8WVOu9IK770ZYnah9O2Tm+DkPbuqvBv3L6ZoJNKHj3LQKSXIfaN35DU/skG/dotJa5M+/
-3bSoKu3mcOAl+rITS6KMZnynIT9IuZXTgChY0NZBm8smI/5NnhZiN44DU2Ma5QY2hXoE6I+V2hJM
-/gs2SGLpleQ0R4SzQNoUfmTnsCYcedksE7Vl6TkywyE/AzBoan4Fa8nQy9x0NQNgx7sfKGLv2iFv
-WR0dz2XpWBD6nxd5CaYlQz/aAU4j95iIGVGadx3NprT8AWDr/lmPXK2hGbtqrhbIbf6rqyGPWsNO
-ogFbKGde8JET/EISzkDPF0wUSPv670FqsomqY0shMv2vpIyqkZ7OF/mF7gMgmSz0bkQI0Phh+XSP
-UCM=
-=vvqM
------END PGP SIGNATURE-----
+> +
+> +#define ICP20100_REG_INTERRUPT_STATUS	0xc1
+> +#define ICP20100_PRESS_DELTA_INT	BIT(6)
+> +#define ICP20100_PRESS_ABS_INT		BIT(5)
+> +#define ICP20100_FIFO_WMK_LOW_INT	BIT(3)
+> +#define ICP20100_FIFO_WMK_HIGH_INT	BIT(2)
+> +#define ICP20100_FIFO_UNDERFLOW_INT	BIT(1)
+> +#define ICP20100_FIFO_OVERFLOW_INT	BIT(0)
+> +
+> +#define ICP20100_REG_INTERRUPT_MASK	0xc2
+> +#define ICP20100_INTERRUPT_MASK_ALL	GENMASK(7, 0)
 
---------------XoUzjRz1Vw0YY0X2RmhEPX1F--
+Build that from specific field defines so we
+know what is being enabled.  (+ the reserved 1 at the
+top).  Given they map to the ones for status, can reuse those.
+Worth noting that bit 4 is reserved and doesn't say to write
+to 1.
+
+
+> +
+> +#define ICP20100_REG_FIFO_FILL		0xc4
+> +#define ICP20100_FIFO_FLUSH		BIT(7)
+> +#define ICP20100_FIFO_LEVEL		GENMASK(4, 0)
+> +
+> +#define ICP20100_REG_DEVICE_STATUS	0xcd
+> +#define ICP20100_MODE_SYNC_STATUS	BIT(0)
+> +
+> +#define ICP20100_REG_VERSION		0xd3
+> +#define ICP20100_REV_A			0x00
+> +#define ICP20100_REV_B			0xb2
+> +
+> +#define ICP20100_REG_PRESS_DATA_0	0xfa
+> +#define ICP20100_REG_TEMP_DATA_2	0xff
+> +#define ICP20100_SAMPLE_BYTES		6
+
+> +static const struct regmap_config icp20100_regmap_config =3D {
+> +	.precious_reg =3D icp20100_precious_reg,
+> +	.reg_bits =3D 8,
+> +	.val_bits =3D 8,
+> +	.max_register =3D 0xff,
+> +	.cache_type =3D REGCACHE_NONE,
+
+Why no cache?  Usually good to have a comment for anyone looking at
+this later.
+
+> +};
+> +
+> +static int icp20100_end_sequence(struct regmap *map, int status)
+> +{
+> +	unsigned int dummy;
+> +	int ret;
+> +
+> +	/*
+> +	 * DS-000416 section 4.1.3: finish the last transaction with a read
+> +	 * of 0x00. On a shared bus the host also needs one such read per
+> +	 * 255 reads to other devices, which this driver cannot observe.
+> +	 */
+> +	ret =3D regmap_read(map, ICP20100_REG_BUS_IDLE, &dummy);
+> +
+> +	return status ?: ret;
+
+See below. I'd open code this.  If you want the helper for the comment
+that's fine, but not this passing through of return values which is too sub=
+tle.
+
+> +}
+
+
+> +
+> +static int icp20100_boot(struct regmap *map)
+> +{
+> +	int ret, lock_ret, standby_ret;
+> +
+> +	/* DS-000416 section 6.5, steps 5-6: power the OTP domain first. */
+> +	ret =3D icp20100_set_mode(map, ICP20100_POWER_MODE);
+> +	if (ret)
+> +		return ret;
+> +
+> +	fsleep(4 * USEC_PER_MSEC);
+> +	ret =3D regmap_write(map, ICP20100_REG_MASTER_LOCK, ICP20100_UNLOCK);
+> +	if (!ret)
+> +		ret =3D icp20100_load_trims(map);
+
+If any of the accesses fail do we care about getting back to a specific sta=
+te?
+I'd just expect to fail probe without trying to continue.  Whilst sashiko
+in particular loves to suggest recovery paths from this sort of thing, in
+practice if you get access issues during probe, no point in trying to do
+anything more.  What we want is to not be stuck in a state where a rebind
+of the driver wouldn't recover from some temporary issue.
+
+Skipping this sort of stack of ret handling makes the code simpler to maint=
+ain
+at the cost of something we aren't recovering from anyway.
+
+> +
+> +	/* Steps 23-25: relock and enter standby before marking boot done. */
+> +	lock_ret =3D regmap_write(map, ICP20100_REG_MASTER_LOCK, 0);
+> +	standby_ret =3D icp20100_set_mode(map, 0);
+> +	if (ret || lock_ret || standby_ret)
+> +		return ret ?: lock_ret ?: standby_ret;
+> +
+> +	return regmap_set_bits(map, ICP20100_REG_OTP_STATUS2, ICP20100_BOOT_UP_=
+STATUS);
+> +}
+> +
+> +static int icp20100_init(struct regmap *map)
+> +{
+> +	unsigned int value;
+> +	int attempt, ret;
+> +
+> +	/* Section 4.1: clock the interface until it acknowledges a write. */
+
+What does acknowledge mean for SPI?
+
+> +	for (attempt =3D 0; attempt < ICP20100_WAKE_ATTEMPTS; attempt++) {
+> +		if (attempt)
+> +			fsleep(2 * USEC_PER_MSEC);
+
+We don't care about a bonus sleep on final exit as should never
+get there, so can just put this after the regmap_write().
+
+> +
+> +		ret =3D regmap_write(map, ICP20100_REG_MASTER_LOCK, 0);
+> +		if (!ret)
+> +			break;
+> +	}
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Check the part before VERSION can select a trim procedure. */
+> +	ret =3D regmap_read(map, ICP20100_REG_DEVICE_ID, &value);
+> +	if (ret)
+> +		return ret;
+> +	if (value !=3D ICP20100_DEVICE_ID_VALUE) {
+> +		dev_err(regmap_get_device(map), "Unexpected DEVICE_ID 0x%02x\n", value=
+);
+
+Can we make any assumptions about newer backwards compat devices will
+work with whatever is latest trim procedure?  If not I guess it is fine
+to just fail probe unlike normal cases where we don't fail on ID match
+failure because we want DT fallback compatibles to work.
+
+> +		return -ENODEV;
+> +	}
+> +
+> +	ret =3D regmap_read(map, ICP20100_REG_VERSION, &value);
+> +	if (ret)
+> +		return ret;
+> +	if (value !=3D ICP20100_REV_A && value !=3D ICP20100_REV_B) {
+
+This because we know REV_C won't work?  If REV_B is the 'fixed' one
+I'd expect later versions to be fine and not need this explicit defence.
+
+> +		dev_err(regmap_get_device(map), "Unsupported VERSION 0x%02x\n", value);
+> +		return -ENODEV;
+> +	}
+> +
+> +	/* Direct reads poll the FIFO, so keep the interrupt pin inactive. */
+> +	ret =3D regmap_write(map, ICP20100_REG_INTERRUPT_MASK, ICP20100_INTERRU=
+PT_MASK_ALL);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D regmap_write(map, ICP20100_REG_INTERRUPT_STATUS,
+> +			   ICP20100_PRESS_DELTA_INT | ICP20100_PRESS_ABS_INT |
+> +			   ICP20100_FIFO_WMK_LOW_INT | ICP20100_FIFO_WMK_HIGH_INT |
+> +			   ICP20100_FIFO_UNDERFLOW_INT | ICP20100_FIFO_OVERFLOW_INT);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* DS-000416 section 6.5: Rev A needs OTP once per power cycle. */
+> +	if (value =3D=3D ICP20100_REV_A) {
+> +		ret =3D regmap_read(map, ICP20100_REG_OTP_STATUS2, &value);
+> +		if (ret)
+> +			return ret;
+> +		if (!(value & ICP20100_BOOT_UP_STATUS))
+> +			return icp20100_boot(map);
+> +	}
+> +
+> +	return icp20100_set_mode(map, 0);
+> +}
+
+> +
+> +static int icp20100_measure(struct icp20100_state *st, u8 *sample)
+> +{
+> +	struct regmap *map =3D st->map;
+> +	int ret;
+> +
+> +	if (!st->settled) {
+> +		/*
+> +		 * Stop any prior measurement before flushing stale data on
+> +		 * rebind or after an interrupted transfer (section 6.3).
+> +		 */
+> +		ret =3D icp20100_set_mode(map, FIELD_PREP(ICP20100_MEAS_CONFIG,
+> +							ICP20100_MEAS_MODE4));
+> +		if (ret)
+> +			return ret;
+> +
+> +		/* DS-000416 section 6.3 step 7: wait 10 us before flushing. */
+> +		fsleep(10);
+> +		ret =3D icp20100_wait_mode_sync(map);
+> +		if (ret)
+> +			return ret;
+> +
+> +		ret =3D regmap_write(map, ICP20100_REG_FIFO_FILL, ICP20100_FIFO_FLUSH);
+> +		if (ret)
+> +			return ret;
+> +
+> +		/*
+> +		 * DS-000416 section 6.3: with FIR off, discard the first pair
+> +		 * after changing MEAS_CONFIG. Keep Mode 4 between triggers.
+> +		 */
+> +		ret =3D icp20100_convert(map, sample);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	ret =3D icp20100_convert(map, sample);
+
+I'm not sure why an error from that all means not settled? A comment might
+clear that up, or a rename of settled to something that indicates more.
+
+> +	st->settled =3D !ret;
+> +
+> +	return ret;
+> +}
+> +
+> +static int icp20100_decode(const u8 *word)
+> +{
+> +	return sign_extend32(get_unaligned_le24(word) & GENMASK(19, 0), 19);
+
+Mask not needed given sign extend will wipe out the higher bits anyway.
+Without that, I'd just put it inline.
+
+
+> +}
+> +
+> +static int icp20100_read_sample(struct icp20100_state *st,
+> +				enum iio_chan_type type, int *val)
+> +{
+> +	u8 sample[ICP20100_SAMPLE_BYTES];
+> +	int ret;
+> +
+> +	guard(mutex)(&st->lock);
+> +	ret =3D icp20100_measure(st, sample);
+> +	ret =3D icp20100_end_sequence(st->map, ret);
+
+As below. I'd burn a few lines and and bit of repetition to improve
+readability here.
+
+> +	if (ret)
+> +		return ret;
+> +
+> +	*val =3D icp20100_decode(type =3D=3D IIO_PRESSURE ? sample : sample + 3=
+);
+I think more readable as something like
+	if (type =3D=3D IIO_PRESSURE)
+		*val =3D sign_extend32(get_unaligned_le24(sample), 19);
+	else
+		*val =3D sign_extend32(get_unaligned_le24(sample + 3), 19);
+
+	return IIO_VAL_INT;
+> +
+> +	return IIO_VAL_INT;
+> +}
+
+
+> +static int icp20100_probe(struct device *dev, struct regmap *map)
+> +{
+> +	static const char * const supplies[] =3D { "vdd", "vddio" };
+> +	struct icp20100_state *st;
+> +	struct iio_dev *indio_dev;
+> +	int ret;
+> +
+> +	indio_dev =3D devm_iio_device_alloc(dev, sizeof(*st));
+> +	if (!indio_dev)
+> +		return -ENOMEM;
+> +
+> +	st =3D iio_priv(indio_dev);
+> +	st->map =3D map;
+> +
+> +	ret =3D devm_mutex_init(dev, &st->lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(supplies), suppl=
+ies);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to enable supplies\n");
+> +
+> +	/* DS-000416 Table 8 gives 2 ms typical power-up time with no maximum. =
+*/
+> +	fsleep(5 * USEC_PER_MSEC);
+> +
+> +	ret =3D icp20100_init(map);
+> +	ret =3D icp20100_end_sequence(map, ret);
+
+That passing in of ret obscures what is going on here - which is just
+some return value shuffling after the actual call is made unconditionally.
+
+I'd just have a tiny bit of duplication
+	ret =3D icp20100_init(map);
+	if (ret) {
+		icp20100_end_sequence(map);
+		return ret;
+	}
+	ret =3D icp2010_end_sequence(map);
+	if (ret)
+		return ret;
+
+
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Sensor initialization failed\n");
+> +
+> +	indio_dev->name =3D "icp20100";
+> +	indio_dev->modes =3D INDIO_DIRECT_MODE;
+> +	indio_dev->info =3D &icp20100_info;
+> +	indio_dev->channels =3D icp20100_channels;
+> +	indio_dev->num_channels =3D ARRAY_SIZE(icp20100_channels);
+> +
+> +	return devm_iio_device_register(dev, indio_dev);
+> +}
+> +
+> +static int icp20100_i2c_probe(struct i2c_client *client)
+> +{
+> +	struct regmap *map;
+> +	size_t max_read;
+> +
+> +	/* Byte-only SMBus adapters cannot read a coherent sample pair. */
+
+This is relying rather more strongly than we'd normally do so on the
+internal implementation details of regmap.
+
+> +	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C) &&
+> +	    !i2c_check_functionality(client->adapter, I2C_FUNC_SMBUS_I2C_BLOCK))
+> +		return -EOPNOTSUPP;
+> +
+> +	map =3D devm_regmap_init_i2c(client, &icp20100_regmap_config);
+> +	if (IS_ERR(map))
+> +		return PTR_ERR(map);
+> +
+> +	max_read =3D regmap_get_raw_read_max(map);
+
+Unusual to see this for such a small read.  I'm not saying it is
+necessarily wrong, just that we would normally assume absolutely everything
+will come with 6 bytes!  Is there something unusual here that might make
+that less likely than normal?  i.e. is this another part of the checks
+to ensure you can do a single coherent read?
+
+> +	if (max_read && max_read < ICP20100_SAMPLE_BYTES)
+> +		return -EOPNOTSUPP;
+> +
+> +	return icp20100_probe(&client->dev, map);
+> +}
+
+>=20
+
