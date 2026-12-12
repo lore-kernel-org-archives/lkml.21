@@ -1,54 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.236
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797085678;
-	b=kJzimmf+9+A5lXQ5sdWxteY+1bXgg+0Efy6biq5xyKbQM6Eu+vsVT6I18hX3H4H+6TOo
-	 gX6L2DzRzUaNUqGZjkTaBMpYEkH1AKXEEfJqDMtOb266q3k51pkQKE6cqoWLG5e9zfr1W
-	 3HpbHFxhffMFpZfx4xZM5ofEaAINAoPdPV0LvuhKguZyqTDPKIkWfdeOCvVihSuK4z9AC
-	 FR4sfhhwzhIGwhjNwB7JxXKfi9rdSv0O7bnYUCUqBQQ7+jnu7APXCINzfweojF2uqes3T
-	 MYxpahU7JuxXBKzd3ZccnGVHd/dvCku/DWGvIlNNJO+r6BFbACCkz6SSEBYVLKh0zBg==
+	t=1797085745;
+	b=gOECY1CNnLiMRKSHe/lY3LRZP6x61ap0De4xsu6CLWf6smldsg6vKkQUCelIN4DOlICp
+	 NQ8DHJRfcy/zpYfVbdEoE7uYip4Y1cA6GEHrTLc8hQL0vZ2ZkZwiOyoaQKbAOnU8fFXzK
+	 +uESoeNEQpz+uOa9931PNAwj9kJ5HBe32aTiYwuZPk/RaitGd3m1HCDTDd5h4ldEUO5el
+	 1hVveOGLy6qmVWANMWC0a1QRVw3RMIvtlFWxDq8ZSYgdWFTrM8BYsITgGDBFAx5pgyiBC
+	 EhbrhU1pY2d0UP8a6/FTN3D4jxdoYRVPzfRlK4GOEHrGbcipVshL0y4cNUpa98Hm3vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797085678;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:To:Cc:Subject:From:X-Mailer:References:
-	 In-Reply-To;
-	bh=RGj810eWP7DC0bC/eJUt5OwaoIQo+SHRCJuPEOVjy5I=;
-	b=IUQhlc7R1fSCHKg1mnXWX2V/akrCryqsO/GDnt7KRu0O+p081rq9rFC9rG1sua3UjoM7
-	 R9RbH8vqcPUB3gU16qtVN/lH4y9ICutWR7MXfDxsF4CL0Cxz6emHXFg46m1JudzDdMtdV
-	 cTWnrVaz11aSwYaX2mOFdz7Y43CTCcY77bC9KgW1KYRBf3MaxwW1olAnAYfGJieJ5RVbQ
-	 o7aCuaUWQ/QEx6tvIu5P0UuEcXjUdP8rf2zb6b9Uq43P9fyI37M928zF5iQdJsT17MPvz
-	 l358/mUZOpAcsZ2C6cRUigOcjHxaa7LQLJ3mDQPP+rU2oIjvgy3fjObEJhLvSYjdQ9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797085745;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
+	bh=Cl9+AXI2vii3FPVi37ixM1AOQii+6RkeEnCOWEqcxk0=;
+	b=QEccnyqyxRGQXGs9D/X0vpkxTNqgGpNBI++Bns7DPeO5H/uzqr7uig9hMIZPOD6XSkCM
+	 c5WMG7+VPrXm0ceTDJuMe4/n1qNeS8d3YBA7YcPvPUia8TVJ6Cz3yW5BhN8V+z5U3B66z
+	 57pSGl7h9GWrLgUn/OI3PW8eA5QgkMehHLd2iyU7h6yw0wSrPzy7cDq1NhosnR2glZHgw
+	 9hczmR5uh5go4xi2G7CUUaCQkncdlXSqqSzRhYYWWAnwzEfgdHeOJ2Vn97GqH8hSbKKN3
+	 I9+cCT5wd9NvV719DyNbJIAyTzUyPzwXnukyUaHdpHEwgAP6CcuemI2LLZ7CLe26SQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cknow-tech.com;
-	spf=pass smtp.mailfrom=cknow-tech.com;
-	dkim=pass header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=c7ZbD+Q8;
-	arc=none smtp.remote-ip=91.218.175.236
-Received: from mta0.migadu.com (out-236.mta0.migadu.com [91.218.175.236])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=MELqc+Ap;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DczST7f4;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=mhLcTOix;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=xCrFkLfV;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EAA7606A325
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 14:27:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EAA7606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cknow-tech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cknow-tech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF0F2606A31A;
+	Sat, 12 Dec 2026 14:29:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF0F2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=c7ZbD+Q8
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=FvExjAh/OEdOnHt0/dwJT2K9luwXGRbqX0ZiPSu0GrY=;
- c=simple/simple; d=cknow-tech.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797085674; v=1; x=1797690474;
- b=c7ZbD+Q8c2VJbVojxi8X/ZrcmJL21QWM9mOUtpcub3z1E5l59K0beZ6wP8w9KmGiYeYr/vGH
- wFmSWakU97iELEPQZywsoPuWyPZHfzh7M/o+8mKKggSrSnjlV3KCMvTbi/D7YkwiP7miGocKD/k
- 9e+ziKF43tuchcAxwmNQdCCWktyE4PdL8vjtFNg48TswXFUGqTkHu1XuCvV6RfYLEjr6yHmEp9K
- vjp8/j6ntz07UAnyESBRpzpMdXvWOL5m7DVp6tShczr4AsUriTduiywdGwyQHG1lfux4Zn8E+rB
- U1ltRTYI3N8evDTQaPrqxBjyJ4T3vXIxt6kZyEfpAQJKg==
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 03507c364a4b3dd6;
-	Sat, 12 Dec 2026 14:27:54 +0000
-X-Mizu-Trace-ID: 03507c364a4b3dd6
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=MELqc+Ap;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DczST7f4;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=mhLcTOix;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=xCrFkLfV
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id E61AA22445;
+	Sat, 12 Dec 2026 14:29:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797085743; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Cl9+AXI2vii3FPVi37ixM1AOQii+6RkeEnCOWEqcxk0=;
+	b=MELqc+AphPSD87/JyCV1GC+Y5oVi0R/Bs/pXx8VpoxNC5n/e7HYUfMcttuloaLgszYI9/p
+	wZWyss1/GvH488z+Z052rf00LJKV3U3lxmn68IIJtzECr7gTJOeLYULdV72b9+6fOTLS1o
+	Y6H2czSTq97euRW/z9bnIfVXI8VE8r4=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797085743;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Cl9+AXI2vii3FPVi37ixM1AOQii+6RkeEnCOWEqcxk0=;
+	b=DczST7f4LAkCK3NiDJWdlydyhZ5N8FCCIf8SP3cfTDpB1yfq8frRgX5HbNL+CXv7ZKRXy4
+	ZqGCuKUrnTFV6OAg==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797085742; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Cl9+AXI2vii3FPVi37ixM1AOQii+6RkeEnCOWEqcxk0=;
+	b=mhLcTOixKyDVNjSJcrLUS8KJ0Pu/H9rYQ3Id11fxMEaoBDphl0Wte2CHshBK0SdRVlKRwz
+	Vcv5eslQAwla2H3DM8hJvPUvw0WX6pPSzxPtspvlXXquMWRmMtCpTOOxvEZfOB2Ro+OsDT
+	9s7A0BIt9P1iI915pHxiwGJOmJRFevI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797085742;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Cl9+AXI2vii3FPVi37ixM1AOQii+6RkeEnCOWEqcxk0=;
+	b=xCrFkLfVDmmos1j59znrWHHc+S1/NivATVcJil9Km1hKDFSHk8vQLeeRORjOlWF8AdJ/jR
+	arJU/RCVxhhdKGDg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 8922F134C1;
+	Sat, 12 Dec 2026 14:29:02 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id zCEjGi5aHWvPUAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 14:29:02 +0000
+Date: Sat, 12 Dec 2026 15:29:02 +0100
+Message-ID: <878q1uwp1t.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Lee Jones <lee@kernel.org>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Matze Braun <MatzeBraun@gmx.de>,
+	Zach Brown <zab@redhat.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 11/11] ALSA: es1968: Guard against freeing mmapped buffers and clear runtime buffer
+In-Reply-To: <20261211130835.3757133-12-lee@kernel.org>
+References: <20261211130835.3757133-1-lee@kernel.org>
+	<20261211130835.3757133-12-lee@kernel.org>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,76 +114,58 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 12 Dec 2026 15:27:53 +0100
-Message-Id: <DNITPDG39IUP.197T1I5NR2I4Z@cknow-tech.com>
-To: "Sally A.haj" <sallysocial-int@yahoo.com>, "Eric Anderson"
- <ejona86@gmail.com>, "Lee Jones" <lee@kernel.org>, "Heiko Stuebner"
- <heiko@sntech.de>
-Cc: "Sasha Levin" <sashal@kernel.org>, <linux-rockchip@lists.infradead.org>,
- <stable@vger.kernel.org>, <regressions@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [REGRESSION] mfd: rk8xx: Pinebook Pro (RK3399/RK808) fails to
- power off completely since v7.3.6
-From: "Diederik de Haas" <diederik@cknow-tech.com>
-X-Mailer: aerc 0.22.1-1-g4d019fac5ade
-References: <065715c1d0a40709680e50b84bb62803a34da4fb.camel.ref@yahoo.com>
- <065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com>
-In-Reply-To: <065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com>
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-12.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_TLS_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmx.de];
+	ARC_NA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCPT_COUNT_SEVEN(0.00)[8];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_CC(0.00)[perex.cz,suse.com,gmx.de,redhat.com,vger.kernel.org];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[sashiko.dev:url]
+X-Spam-Score: -12.30
+X-Spam-Flag: NO
+X-Spam-Level: 
 
-On Fri Dec 11, 2026 at 7:21 AM CET, Sally A.haj wrote:
-> Hi,
->
-> After upgrading from Linux 7.3.5 to 7.3.6 on a Pine64 Pinebook Pro
-> (RK3399 + RK808 PMIC), `poweroff` no longer powers the hardware off
-> completely.
->
-> Symptoms:
-> - Userspace shutdown (systemd) completes cleanly in ~4 seconds and the
->   display turns off.
-> - However, the board remains partially powered: faint electrical/coil
->   noise is audible from the underside of the laptop, and leaving the
->   laptop powered off for 2-3 days drains the battery to 0% (observed
->   twice: 33% -> 0% over 72h, and 22% -> 0% over 64h).
-> - Booting back into 7.3.5 and running `poweroff` powers the laptop off
->   completely (completely silent).
->
-> Hardware & environment:
-> - Device: Pine64 Pinebook Pro (rk3399-pinebook-pro.dtb)
-> - PMIC: Rockchip RK808 on i2c0 (i2c@ff3c0000/pmic@1b, system-power-
-> controller)
-> - Storage: NVMe SSD (BIWIN CE430T5D100-512G on RK3399 PCIe)
-> - Boot: UEFI + GRUB (Debian forky/sid arm64)
-> - Last known good: 7.3.5 (Debian linux-image-7.3.5+deb14-arm64 7.3.5-1)
-> - First known bad: 7.3.6 (Debian linux-image-7.3.6+deb14-arm64 7.3.6-1)
->
-> Suspected commit:
-> Between 7.3.5 and 7.3.6, the only rk8xx / rk3399 poweroff change is:
->   128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic
-> phase")
->   (backported to 7.3.6 as 725b4ba6e592)
->
-> In 7.3.5, rk808_power_off() was registered in
-> SYS_OFF_MODE_POWER_OFF_PREPARE (before syscore_shutdown() and
-> local_irq_disable()), and cut power cleanly on this RK3399/RK808 board.
-> In 7.3.6, registering it in SYS_OFF_MODE_POWER_OFF (atomic phase, using
-> i2c-rk3x polling after syscore_shutdown() / local_irq_disable()) fails
-> to power off the RK808 rails on Pinebook Pro.
->
-> #regzbot introduced: 128115b520c6b61afbffd01809cfc3e8cbb78516
->
-> Happy to test patches or collect additional debug output (e.g. console
-> logs with `quiet` removed) if helpful.
+On Fri, 11 Dec 2026 14:07:20 +0100,
+Lee Jones wrote:
+> 
+> Neither snd_es1968_hw_params() nor snd_es1968_hw_free() checks
+> substream->mmap_count before freeing chan->memory, nor do they clear
+> runtime->dma_area via snd_pcm_set_runtime_buffer(substream, NULL).
+> When a DMA buffer is freed while mapped into userspace (for instance
+> during OSS emulation or reallocation), subsequent accesses or page
+> faults dereference freed DMA pages.
+> 
+> Reject buffer reallocation or freeing with -EBADFD when
+> substream->mmap_count is non-zero (while still permitting reuse of an
+> adequately sized buffer in snd_es1968_hw_params()), and clear the
+> runtime buffer with snd_pcm_set_runtime_buffer(substream, NULL) before
+> freeing chan->memory.
+> 
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Closes: https://sashiko.dev/#/bug/linux-e9c4a343-062c-405d-bda9-30c913479d72
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-On my NanoPi-R5S (RK3568), poweroff does not actually power off my board
-with 7.4-rc1 (it actually uses more power then idle :-O)
-On a 7.4-rc1 kernel with 128115b520c6 reverted, poweroff does power off
-my board again. So that seems to confirm 128115b520c6 as the 'offending'
-commit.
+This is superfluous now, as the mmap race was already addressed in
+ALSA core side.
 
-In case it matters: I'm NOT using (U)EFI on this board.
 
-Cheers,
-  Diederik
+thanks,
+
+Takashi
