@@ -1,52 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.185
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797045361;
-	b=3Iwfee3bNChvCY0X1wJjdxSa6KTqBalqLgy006DuZja6RocuxB8GOEXlefk1KNQbJ3H0
-	 ryGNUEf3KtFdae2EcI4Jw5S55vkQmDxmkpiFPLybZ7GEzi5U/f36TufuB6zdm6Ft3RtM8
-	 Y8a1ll97PwT9es/LwXp20atHraXWxOknDMcVXB31eoL522TPZutRsZqVFO2kxh6xNPsMT
-	 cakniFGXJ0cUCzM5HIWqUyjcLMZF2atAHtvieN7SvPc6gMyOBqwiD9HOVeSqqLSoFHioV
-	 qoLKmREO6jz7zMDDzYJM8lYOVsarqMRGBj+nqVx19A6IjBfS7/l0yz5YQQ9Sl9zL+Gg==
+	t=1797045375;
+	b=ZHePrkfDYDr9z7EIxWzLH4zo6ZPQo4ZGgSobFoK+LjXOKPWcwJ1aRLjHF1Th0qtPdvln
+	 E+/wrpGDhYOw26QxDq2d1YJunNesoR4oIcOa1L2Lsb0vugEP32E3b+UqcudRHIG6wY2VG
+	 +knfVYwCiQQya+WUXppZjSBT3BCuqWGtZ1JY62oEuJXHETHLscegWp4eAHoFEPdeSW+iH
+	 0waDG3qYHRqx19R6tn+c6k9hbHT7MiRc2O3wsuj1JqjDPl32KoOEejiW4jSWDcmpplA3T
+	 ow1YWcYeiMVx/VPI57MFJPKkmH5P/TEujIXASxWphQnUc6Lcp0oBE0heXcnpo2GW9AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797045361;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Date:Content-Type:
-	 Content-Transfer-Encoding:From:Message-ID:TLS-Required:Subject:To:Cc:
-	 In-Reply-To:References;
-	bh=w0ZyaAEnTqAjDSPCJrl0b7rXABGNW8uUFVg1WkIsWYQ=;
-	b=U+zpcDCQL/N09Q4j15h8r4CfQEJxBm7407iF6mg89rYBQODP7GP565tr/iSycCF6Wk5f
-	 f0olH/KVosz9UkHgGJ07UHNp3y3OFU4omOGt4AYsgpPuHOkT61ERkESn3ChuM9P2ZCE3Q
-	 iCLqPzwrso55b7JnLdNVARB9RBsW1qyGEKwUEUL2/iDRkPOlLQuKYPp+v3UcESr96ywTp
-	 ewAXWJqQw2C+YeTPWlIzFtfHgaNtXRAu0J51BdprZ75XgCCVUAGyu30tFeUyujSbkb/0Q
-	 EqjOflo7N4Uf7rbUuLh/UlV9HAnxCEP88E2m8hDz4mcN3SKIJjvzkkfsmeBvqmzg6VQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797045375;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MeJ3yzsGDEJriEps+XqdpP3v4xpy8HB+inF1Wc4wzO0=;
+	b=z3jLFlXUs7UxcqlkZyhhwK2xOKtj5aSczlA2s3ZqKhN4gom0sb7Jd2qNIhLl0xvxIbZI
+	 Vgl1YiDUt1oRWofo0vTJgqucGlMxAp/pVCJByTLL2eRX5gAG820CWcnmE1MpwFa/T8nkn
+	 LZOuCE5Tcp6HxpQjUhQ8biYRrMpW+c+polJEbJGTNfwnK6YLJw2KbzyMaRKEJ0DnXtqg8
+	 2CvigSZXsp2haaoErfcMTgWoQJ2cxMhG9ggBspUaYkif0u9F3ab8eAZL+CaJGn0deGufN
+	 oyWrZ6FNEnh/4Hd4HrrRi2zZo3vaCCDaC/JZ3Uq6AvdxPonh+TLnNGxKxJ3F1ZAnbUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VUt0ki9V;
-	arc=none smtp.remote-ip=91.218.175.185
-Received: from mta0.migadu.com (out-185.mta0.migadu.com [91.218.175.185])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9DCD606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 03:16:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9DCD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=S88zVmXl;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BF0F1606A325;
+	Sat, 12 Dec 2026 03:16:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF0F1606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VUt0ki9V
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=/24zQtyLZwXghCoeVflLuBfceTmo7jFw7+szzJMp0I0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797045358; v=1; x=1797650158;
- b=VUt0ki9VF0ZTwuOzQCvHqBDQgRV37ptYjr/1/jyh3qA1GcOd69bGS9i02JvG68EGMS6eLy5d
- o5nv3YRpsNCxUBsdMXP/Pg2sJa0ouay7jrhaHGhpS6533l0I37zTeOT23RdOW/sLiqgdfihj7tc
- D4MsVYLZHdaO0HfKOtkW5/i4=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c70ad410d964db5b;
-	Sat, 12 Dec 2026 03:15:58 +0000
-X-Mizu-Trace-ID: c70ad410d964db5b
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=S88zVmXl
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 78AB415A1;
+	Fri, 11 Dec 2026 19:16:11 -0800 (PST)
+Received: from a079125.blr.arm.com (a079125.arm.com [10.164.21.43])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 4A6743F7B4;
+	Fri, 11 Dec 2026 19:16:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797045374; bh=ub/3YpnFGmutn+gUlkDoIExbPvzzTFmUB0HdN52jiEo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=S88zVmXlaa2Q/a4PBKgDNlkw9SDj7Oqfae7JAAH8lAs/gyW7x9+VFgHi8Qz2X4Klr
+	 eDbKKj960Hyvg9Czajk9rGqP+bl/HmctZdp8IMo7cMJGUuKA1U6E9ctuZ/hiVE6+pG
+	 41rD+ymIkdQuXxgnmwaA69z9I3ZoH34klmrdRXCw=
+From: Linu Cherian <linu.cherian@arm.com>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>
+Cc: Mark Rutland <mark.rutland@arm.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arch@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Linu Cherian <linu.cherian@arm.com>
+Subject: [PATCH 1/2] mm: Allow __set_fixmap_offset to take dynamic indices
+Date: Sat, 12 Dec 2026 08:45:50 +0530
+Message-ID: <20261212031551.3120295-2-linu.cherian@arm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261212031551.3120295-1-linu.cherian@arm.com>
+References: <20261212031551.3120295-1-linu.cherian@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,300 +68,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 03:15:57 +0000
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-From: "Zqiang" <qiang.zhang@linux.dev>
-Message-ID: <2faeb458ba11ed1e4434eb2d26bd946b3a81ce51@linux.dev>
-TLS-Required: No
-Subject: Re: [PATCH v2 03/17] srcu: Try idle expedited GPs in the caller
-To: "Kunwu Chan" <kunwu.chan@gmail.com>, dave@stgolabs.net,
- paulmck@kernel.org, josh@joshtriplett.org, frederic@kernel.org,
- neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com, boqun@kernel.org,
- urezki@gmail.com
-Cc: rostedt@goodmis.org, mathieu.desnoyers@efficios.com,
- jiangshanlai@gmail.com, linux-kernel@vger.kernel.org,
- rcu@vger.kernel.org, dwmw2@infradead.org, "Kunwu Chan"
- <kunwu.chan@gmail.com>
-In-Reply-To: <20261211135630.1294602-4-kunwu.chan@gmail.com>
-References: <20261211135630.1294602-1-kunwu.chan@gmail.com>
- <20261211135630.1294602-4-kunwu.chan@gmail.com>
+Content-Transfer-Encoding: 8bit
 
->=20
->=20Avoid the completion callback round trip for expedited GPs that can
-> finish in the caller. Disable preemption before trying either mutex.
-> If the cookie is already complete after taking the locks, return.
-> Otherwise start the GP, scan each retired rank once and use normal GP
-> completion. A cookie taken before synchronize_srcu_expedited() must
-> poll complete when the call returns.
->=20
->=20If either scan misses, the caller has already started a GP. Register
-> the caller's completion under srcu_gp_mutex before handing that GP to
-> the worker. Drop the domain's raw spinlock before queueing the work,
-> while both mutexes still serialize the handoff. This avoids the
-> irq_work relay, which can wait for a tick on systems without a
-> self-IPI. The worker takes the completion under srcu_gp_mutex and
-> signals it after GP-end processing. The caller checks its original
-> cookie without queueing a callback that needs a later GP.
->=20
->=20When the caller completes a SMALL GP, try to lock the boot CPU's
-> callback list. Skip queueing callback work only if the trylock
-> succeeds and the callback count is zero.
->=20
->=20Suggested-by: Paul E. McKenney <paulmck@kernel.org>
-> Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
-> ---
-> Changes in v2
->  - On a scan miss, queue the GP worker directly and wait for the
->  original GP.
->  - After a caller-completed SMALL GP, skip callback work only if
->  the caller gets the boot CPU's callback lock and finds the list empty
->=20
->=20 include/linux/srcutree.h | 1 +
->  kernel/rcu/srcutree.c | 156 +++++++++++++++++++++++++++++++++++++--
->  2 files changed, 151 insertions(+), 6 deletions(-)
->=20
->=20diff --git a/include/linux/srcutree.h b/include/linux/srcutree.h
-> index 332d228da2700..cd2cdb79ffeee 100644
-> --- a/include/linux/srcutree.h
-> +++ b/include/linux/srcutree.h
-> @@ -81,6 +81,7 @@ struct srcu_usage {
->  struct mutex srcu_cb_mutex; /* Serialize CB preparation. */
->  raw_spinlock_t __private lock; /* Protect counters and size state. */
->  struct mutex srcu_gp_mutex; /* Serialize GP work. */
-> + struct completion *srcu_gp_waiter; /* Handoff waiter, under GP mutex.=
- */
->  atomic_t srcu_atomic_gp_flag; /* Serialize atomic GP work. */
->  unsigned long srcu_gp_seq; /* Grace-period seq #. */
->  unsigned long srcu_gp_seq_needed; /* Latest gp_seq needed. */
-> diff --git a/kernel/rcu/srcutree.c b/kernel/rcu/srcutree.c
-> index 16b1a6b677e13..ba379545023df 100644
-> --- a/kernel/rcu/srcutree.c
-> +++ b/kernel/rcu/srcutree.c
-> @@ -588,6 +588,25 @@ static unsigned long srcu_readers_unlock_idx(struc=
-t srcu_struct *ssp, int idx, u
->  return sum;
->  }
->=20=20
->=20+/*
-> + * Check the inactive rank once under srcu_gp_mutex. Retirement limits
-> + * late increments for the wrap bound in srcu_readers_active_idx_check=
-().
-> + * Reject SLOWGP even without PROVE_RCU.
-> + */
-> +static bool srcu_readers_inactive_check(struct srcu_struct *ssp)
-> +{
-> + int idx =3D !(ssp->srcu_ctrp - &ssp->sda->srcu_ctrs[0]);
-> + unsigned long rdm;
-> + unsigned long unlocks;
-> +
-> + lockdep_assert_held(&ssp->srcu_sup->srcu_gp_mutex);
-> + unlocks =3D srcu_readers_unlock_idx(ssp, idx, &rdm);
-> + if (rdm & SRCU_READ_FLAVOR_SLOWGP)
-> + return false;
-> + smp_mb(); /* A, pairs with the readers' B and C. */
-> + return srcu_readers_lock_idx(ssp, idx, false, unlocks);
-> +}
-> +
->  /*
->  * Return true if the number of pre-existing readers is determined to
->  * be zero.
-> @@ -992,6 +1011,7 @@ static void srcu_schedule_cbs_snp(struct srcu_stru=
-ct *ssp, struct srcu_node *snp
->  static void __srcu_gp_end(struct srcu_struct *ssp, bool is_atomic, int=
- ss_state)
->  {
->  unsigned long cbdelay =3D 1;
-> + bool caller_small =3D ss_state =3D=3D SRCU_SIZE_SMALL;
->  bool cbs;
->  bool last_lvl;
->  int cpu;
-> @@ -1030,8 +1050,15 @@ static void __srcu_gp_end(struct srcu_struct *ss=
-p, bool is_atomic, int ss_state)
->  if (ss_state < 0)
->  ss_state =3D smp_load_acquire(&sup->srcu_size_state); /* Size-state pu=
-blication. */
->  if (!is_atomic && ss_state < SRCU_SIZE_WAIT_BARRIER) {
-> - srcu_schedule_cbs_sdp(per_cpu_ptr(ssp->sda, get_boot_cpu_id()),
-> - cbdelay);
-> + sdp =3D per_cpu_ptr(ssp->sda, get_boot_cpu_id());
-> + cbs =3D true;
-> + /* Order the empty check after GP completion and against enqueue. */
-> + if (caller_small && raw_spin_trylock_irqsave_rcu_node(sdp, flags)) {
-> + cbs =3D rcu_segcblist_n_cbs(&sdp->srcu_cblist) !=3D 0;
-> + raw_spin_unlock_irqrestore_rcu_node(sdp, flags);
-> + }
-> + if (cbs)
-> + srcu_schedule_cbs_sdp(sdp, cbdelay);
->  } else if (!is_atomic) {
->  idx =3D rcu_seq_ctr(gpseq) % ARRAY_SIZE(snp->srcu_have_cbs);
->  srcu_for_each_node_breadth_first(ssp, snp) {
-> @@ -1098,10 +1125,21 @@ static void __srcu_gp_end(struct srcu_struct *s=
-sp, bool is_atomic, int ss_state)
->=20=20
->=20 static void srcu_gp_end(struct srcu_struct *ssp, bool is_atomic)
->  {
-> - /* Prevent more than one additional grace period. */
-> - if (!is_atomic)
-> - mutex_lock(&ssp->srcu_sup->srcu_cb_mutex);
-> + struct completion *waiter =3D NULL;
-> + struct srcu_usage *sup =3D ssp->srcu_sup;
-> +
-> + if (!is_atomic) {
-> + lockdep_assert_held(&sup->srcu_gp_mutex);
-> + /* Prevent more than one additional grace period. */
-> + mutex_lock(&sup->srcu_cb_mutex);
-> + /* Detach the waiter before dropping srcu_gp_mutex. */
-> + waiter =3D sup->srcu_gp_waiter;
-> + if (waiter)
-> + sup->srcu_gp_waiter =3D NULL;
-> + }
->  __srcu_gp_end(ssp, is_atomic, SRCU_GP_END_CURRENT_SIZE);
-> + if (waiter)
-> + complete(waiter);
->  }
->=20=20
->=20 /*
-> @@ -1693,8 +1731,110 @@ void call_srcu(struct srcu_struct *ssp, struct =
-rcu_head *rhp,
->  EXPORT_SYMBOL_GPL(call_srcu);
->=20=20
->=20 /*
-> - * Helper function for synchronize_srcu() and synchronize_srcu_expedit=
-ed().
-> + * Try to complete a reader-free GP in the caller. On a scan miss,
-> + * hand the started GP to the worker and wait for its completion.
-> + * Take both mutexes before GP start to exclude an older callback tail=
-.
-> + * Disable preemption across both mutexes to keep the GP moving.
->  */
-> +static bool srcu_expedited_fastpath(struct srcu_struct *ssp, struct co=
-mpletion *completion)
-> +{
-> + unsigned long cookie, delay, flags;
-> + int cpu;
-> + int ss_state;
-> + struct srcu_usage *sup =3D ssp->srcu_sup;
-> +
-> + if (!srcu_init_done || rcu_scheduler_active !=3D RCU_SCHEDULER_RUNNIN=
-G ||
-> + (READ_ONCE(ssp->srcu_reader_flavor) & SRCU_READ_FLAVOR_SLOWGP))
-> + return false;
-> +
-> + /* Pending callbacks are a hint to use the worker. */
-> + for_each_possible_cpu(cpu)
-> + if (rcu_segcblist_n_cbs(&per_cpu_ptr(ssp->sda, cpu)->srcu_cblist))
-> + return false;
-> +
-> + /* Reader hint. Ordered scans follow GP start. */
-> + if (srcu_readers_active(ssp))
-> + return false;
-> + cookie =3D get_state_synchronize_srcu(ssp);
-> +
-> + preempt_disable();
-> + if (!mutex_trylock(&sup->srcu_gp_mutex))
-> + goto out_preempt;
-> + if (!mutex_trylock(&sup->srcu_cb_mutex))
-> + goto out_gp;
-> + raw_spin_lock_irqsave_rcu_node(sup, flags);
-> + if (poll_state_synchronize_srcu(ssp, cookie)) {
-> + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
-> + mutex_unlock(&sup->srcu_cb_mutex);
-> + mutex_unlock(&sup->srcu_gp_mutex);
-> + preempt_enable();
-> + return true;
-> + }
-> +
-> + ss_state =3D smp_load_acquire(&sup->srcu_size_state); /* See init_src=
-u_struct_nodes(). */
-> + /* Keep per-CPU sequence maintenance in the normal driver. */
-> + if (rcu_seq_state(READ_ONCE(sup->srcu_gp_seq)) !=3D SRCU_STATE_IDLE |=
-|
-> + ULONG_CMP_LT(sup->srcu_gp_seq, sup->srcu_gp_seq_needed) ||
-> + !((sup->srcu_gp_seq + RCU_SEQ_GP) & counter_wrap_check) ||
-> + (ss_state !=3D SRCU_SIZE_SMALL && ss_state !=3D SRCU_SIZE_BIG)) {
-> + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
-> + goto out_cb;
-> + }
-> +
-> + smp_store_release(&sup->srcu_gp_seq_needed, cookie); /* See srcu_funn=
-el_gp_start(). */
-> + WRITE_ONCE(sup->srcu_gp_seq_needed_exp, cookie);
-> + srcu_gp_start(ssp);
-> + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
-> +
-> + /* Match the scan and flip order in srcu_advance_state(). */
-> + if (!srcu_readers_inactive_check(ssp))
-> + goto out_reschedule;
-> +
-> + srcu_flip(ssp);
-> + raw_spin_lock_irqsave_rcu_node(sup, flags);
-> + rcu_seq_set_state(&sup->srcu_gp_seq, SRCU_STATE_SCAN2);
-> + sup->srcu_n_exp_nodelay =3D 0;
-> + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
-> +
-> + if (!srcu_readers_inactive_check(ssp))
-> + goto out_reschedule;
-> +
-> + /*
-> + * Contention can set ALLOC during a SMALL GP. Both states queue
-> + * callbacks on the boot CPU. Leave allocation to the worker.
-> + */
-> + __srcu_gp_end(ssp, false, ss_state);
-> + preempt_enable();
-> + return poll_state_synchronize_srcu(ssp, cookie);
-> +
-> +out_reschedule:
-> + /* Only the caller that started this GP can register here. */
-> + init_completion(completion);
-> + sup->srcu_gp_waiter =3D completion;
-> + /*
-> + * Queue the work after dropping the domain's raw spinlock. Both
-> + * mutexes still protect the handoff. This avoids the irq_work
-> + * relay, which can wait for a tick on systems without a self-IPI.
-> + */
-> + raw_spin_lock_irqsave_rcu_node(sup, flags);
-> + delay =3D srcu_get_delay(ssp);
-> + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
-> + queue_delayed_work(rcu_gp_wq, &sup->work, !!delay);
-> + mutex_unlock(&sup->srcu_cb_mutex);
-> + mutex_unlock(&sup->srcu_gp_mutex);
-> + preempt_enable();
-> + wait_for_completion(completion);
-> + return poll_state_synchronize_srcu(ssp, cookie);
-> +
-> +out_cb:
-> + mutex_unlock(&sup->srcu_cb_mutex);
-> +out_gp:
-> + mutex_unlock(&sup->srcu_gp_mutex);
-> +out_preempt:
-> + preempt_enable();
-> + return false;
+arm64 needs to use multiple fixmap PTE slots in order to
+optimize the unmapping of PTE fixmap slots by batching them.
 
-Do we also use 'return poll_state_synchronize_srcu(ssp, cookie)' instead =
-of 'return false' here ?
+__set_fixmap_offset() currently uses fix_to_virt(), whose BUILD_BUG_ON()
+prevents its use with runtime-selected indices.
 
-Thanks
-Zqiang
+Rework __set_fixmap_offset() to use __fix_to_virt() and retain the
+compile time checks by adding a conditional BUILD_BUG_ON, so that
+constant index callers retain the existing behaviour.
 
+Signed-off-by: Linu Cherian <linu.cherian@arm.com>
+---
+ include/asm-generic/fixmap.h | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-> +}
-> +
->  static void __synchronize_srcu(struct srcu_struct *ssp, bool do_norm)
->  {
->  struct rcu_synchronize rcu;
-> @@ -1716,6 +1856,10 @@ static void __synchronize_srcu(struct srcu_struc=
-t *ssp, bool do_norm)
->  }
->  might_sleep();
->  check_init_srcu_struct(ssp, false);
-> +
-> + if (!do_norm && srcu_expedited_fastpath(ssp, &rcu.completion))
-> + return;
-> +
->  init_completion(&rcu.completion);
->  init_rcu_head_on_stack(&rcu.head);
->  __call_srcu(ssp, &rcu.head, wakeme_after_rcu, do_norm);
-> --=20
->=202.43.0
->
+diff --git a/include/asm-generic/fixmap.h b/include/asm-generic/fixmap.h
+index 3ff832ebcea5..348a258fb6c8 100644
+--- a/include/asm-generic/fixmap.h
++++ b/include/asm-generic/fixmap.h
+@@ -74,8 +74,10 @@ static inline unsigned long virt_to_fix(const unsigned long vaddr)
+ #define __set_fixmap_offset(idx, phys, flags)				\
+ ({									\
+ 	unsigned long ________addr;					\
++	if (__builtin_constant_p(idx))					\
++		BUILD_BUG_ON(idx >= __end_of_fixed_addresses);		\
+ 	__set_fixmap(idx, phys, flags);					\
+-	________addr = fix_to_virt(idx) + ((phys) & (PAGE_SIZE - 1));	\
++	________addr = __fix_to_virt(idx) + ((phys) & (PAGE_SIZE - 1));	\
+ 	________addr;							\
+ })
+ 
+-- 
+2.43.0
+
