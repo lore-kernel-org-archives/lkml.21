@@ -1,54 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.24
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797080014;
-	b=XNv7xFeDaTZgHXVsnwZnMPSMmV8vTdjekV34sT/1KPycqIVvXWPCMykSscVVYNW95ZdP
-	 VMVNdW7by+4jXTsYXpVRUdrNSRn0PveLgNiQtQ0FuYORC0gfhyDA1fnvmUcYX4bvP+nrG
-	 BUrdIYy6V6kC3nsfxEVC7UjouyNM4CfulyN4IIgm83Da1Ympr5wm6LGPfdwCy+qHVxFlK
-	 DE/12HzQV9HahduKjau5Vrp9zhH4eCM+px5IQ715nXrhsmHtIfn/S5QnZz9oMXCLYIMac
-	 v/85cFP8hCjNZ/ygSSqb2j5HhXwnLVllOSJzqTc0dSBqFCMVyUD6uqUvLOeoJNFhoBg==
+	t=1797080016;
+	b=hFe1s24LeewGml7Kr9I354wq/D96ysd4kGS0Koa7KPJ+bJYjaZA3FrhVeDBbBrk+fuq1
+	 bZIJYsTdhuAnw73h4Rd4kVXv28MpiDtGVRrlo7Jkoq1f0bWRijrOkbSzjUmjNs95HHau7
+	 GjD1iGCIVPT4/BzHzv698cycGvbAzf1z5nfkD7apjWEjuN+RREu5Q3lU/1GXJJLFznHvN
+	 Y/yluNwOqQax2WMwiAmrOnJ8Ksnr1or7xw7xI7mVNQ132M8Jy0uK8MO2Cr54GHVinxg5t
+	 vTBkFyq5kSsVGpl5l2/Hlj1d9jeby0Pxqm2BMKOk9w7n2p7/lPj2FTUJI4U1crYxqxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797080014;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Ip1rxuUQbmvmJLDpCJtGtuauTrPpU2D3Vu0lmxh5qM4=;
-	b=gL2pMEY26Z4ejcnUMCxhcNeMSsy75gF7Xzib4PEZNAqnOv3KqgLI9etaopq81Pf7+XVC
-	 rtlRarQW6yo45Oet/m+Qc2QRvb3/L9iNu/vewdGkaz01FoohL2aawsetVPoBC+9ai0Tq4
-	 LquJi2uWduChPHrGpZ8i+ELKDpxjlM5Kwvbtp5lIM7NqH1KzCAaHx0nBCLVioZIF/9JQv
-	 471vSrumE1oFMWVNYI/BQQHYF6k6zn0Ob0hkRfEOOQB0AQvfcF5hclgZ7Rzpoa19ZUfEK
-	 qirFu8NlHEAckou1fC7juPRZxgmrLnPM5Cc2BMpHWognfTP25J3zOStJM/eEDoZgMgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797080016;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=W6ByZw+xCRrhVpnQvtMgTGjsvmo7sZ5a4TvaQDC910U=;
+	b=DPdajhLQ589DwvNS5nqM2R3RAwHACle/euOntvsAohWFgsI4TGVR7r+61K16RulVuxVv
+	 95880Ka04sUn4YvspZrKoUFS1nmkFa+wV2hJ6oBbGkAGHW2nsUkpYq5Zh7D8CoI9i0Efi
+	 LesN1BWEhBy5+7WIZHwXqwYSNt5Xf6iNyF3iS3ddU8KIP4fCpGP/DfP57wSXZbMloWIJW
+	 ZqV0qj6qu48JbGkf4ecv+nBiuwRIRN3Ltd5ykI6H3pMwuBudYDFyMzH2GaOuAUZULdqmJ
+	 L69VVfhYKO6wDVT4v87kCuhASJ5QCrXe/Jx7V+hRxtnhgspsLeUS8KUbjLlus/Ozg7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="LkwBg/+j";
-	arc=none smtp.remote-ip=95.215.58.24
-Received: from mta1.migadu.com (out-24.mta1.migadu.com [95.215.58.24])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=np7Pb2l0;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0BBF606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 12:53:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0BBF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00177606A335
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 12:53:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00177606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LkwBg/+j
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Lkv5udIlnfEF2uY5EufdkKeeq5aecwGESw21e6/+64Y=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797080010; v=1; x=1797684810;
- b=LkwBg/+jWBFNEm+le4RNWL+7OCzU7zzgWn8hXVho+cy8Uvqh9blQpRP2QysNBaaBZTQsr2XB
- zr9lZNZ4eBKEgOze8D5AureVaRd0eUq8q7OMPpCp7dieEIc5zx464o1a4BEKGFy1pNmUHrG4Sai
- DlEbR0VkF2jUAtP4MLwJSpqg=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ce76e0e438bbb74c;
-	Sat, 12 Dec 2026 12:53:30 +0000
-X-Mizu-Trace-ID: ce76e0e438bbb74c
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <2bb72bf0-0f09-439e-b594-26d6fcd7b347@linux.dev>
-Date: Sat, 12 Dec 2026 13:53:29 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=np7Pb2l0
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8dfd285e3b9so995282b3a.1
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 04:53:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797080015; x=1797684815; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=W6ByZw+xCRrhVpnQvtMgTGjsvmo7sZ5a4TvaQDC910U=;
+        b=np7Pb2l0FfjDG0HHdDAzU7D3tG2HxFP8zx5aA9xppQUkOFIyBHx1RHWm6D624SXdCK
+         A3hwvJ8KCporrTpO1SAYMqb6lEjlU8Q/zm6rtBEKo/orec+AN1Rv60CpbZ95NHzk5dNe
+         NPFyVCWrtoONAVew385niIQYpg3NkBHqybYmcT3LNu7J2uDe7ObiHEQMTwW14HFa8tUQ
+         T6r537Qk1b5lUkzZmEF2XCWS4Td0znppjHs09wYk75tfg8bvcVUA17pz/UAhe1z2tB/H
+         CjadiUqaoi5KRTdaO2jPMFvhZOy+RU/DwIWja97BFnndz4rtorkiDUdpkr38yXj8/Fco
+         UKHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797080015; x=1797684815;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=W6ByZw+xCRrhVpnQvtMgTGjsvmo7sZ5a4TvaQDC910U=;
+        b=cbhyUkm/d1Dyk8A1d7vMy3N2IajhbvA9QppyswZfd3dz0LCWW/QdkLDzd/0ltu8g/K
+         W9XEWyV+u5RYDaywpfu9SPPnSaVHB3YQILfwuhDY2hEHwTQPp3JveJ66EHKPNR8bE1aF
+         GBJdQN4IGN3UWRlRjpEsOKjOX/0AO5ateV43rSTKhNphK/zQ8Lqx+mc2wZE6LbWtVIGn
+         QWsC10VmKmnHAk+fHqR/jsJPjAt89p5MjYXesbVknexQgSkGKbGusFu/LaCVmzWbGnd9
+         2lJS5/r5iVLFzzzcjuiTgf3b0dVUT5HS7qfgwfK7ICE0YuhlFzLjviprj3x8tST4KWvT
+         /3OA==
+X-Forwarded-Encrypted: i=1; AL+hErG45khDhDFgJJQKKGr3oDFn1E9tYmuMPAWBMadwWbv8S4LIXN8DNuYepluLxZGF1UgsFkc51WVNxqFNRqw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZSDFfAdmi0odB5tqBtqjTOnKcA78LAnQudNjdE7VmETfDQmnP
+	emNkI1FJ1biTWiAB2iY7Ub3PKFIf0w5p83di1VIseuBpKf/EcMNfN2jz
+X-Gm-Gg: AZFdTZdo2WREOIjdXo8tYchy45UTeBSyglz/9GuUXyd/du0Bce6EW4uIP7Efku0ICUM
+	l20lZhOrolrHqOXAzY0LDu/xe0XrWFUrGVg5o7RgBKRRYzaoZTzF+nvLwAEWECtNVBiV/fwp5D6
+	YcOeHLCBF6HKluNb0zGJvpOkEgN9bIAx0QOKB9d+CVFjySXMCqAGZNhDmkeIBeJTcR/IeE8mP0z
+	JCCPsbWrSVFBSPgxq7LFmZLEUKnfeYxinr0EGSUUvs+GqoHiWAsKw8KW5oeKPdBIk4FairXQpfb
+	0CHjv0M/Ql4jt5UQOtR481Fa0qSUfYg2lp8VR5Zq2FexeF9gqxbycbUm0KtMllYSE61i9NUVKXx
+	D1r8kP7XhueLd1zRr5xNWgDHkQD+6krk6lN7lQAoTdvZnMnSbIraSumVbH6pTFuuCGfBIp1eOR3
+	HpnIIWLcKwDtDlKZp7qDQ1iTSMrTOl0s/ce/uOqLwDAyqDazPURZLEjrx/qW9UaqMBUj3E5HtDt
+	mmQTkv5ev8dF7gGvnFln5YCF8gkxJegWtFsykMdfIQZ2rrl99yZw+urR0Da3TcxfaxF4aHQwuSi
+	OdXK1Jmi+XSkpCiTsTSC2ShCXL2GVapx0ZjsBgvJeqFcnjs=
+X-Received: by 2002:a05:6a00:421b:b0:8a0:1e49:71bb with SMTP id d2e1a72fcca58-8e9848f4e80mr1323330b3a.57.1797080014878;
+        Sat, 12 Dec 2026 04:53:34 -0800 (PST)
+Received: from dbg-srv ([188.253.12.39])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea4535df30sm188521b3a.42.2026.12.12.04.53.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 04:53:34 -0800 (PST)
+From: Jia Jia <physicalmtea@gmail.com>
+To: "Martin K . Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] scsi: target: sbc: reject protected WRITE SAME before DIF processing
+Date: Sat, 12 Dec 2026 12:53:13 +0000
+Message-ID: <20261212125313.16890-1-physicalmtea@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,111 +95,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] platform/x86: asus-laptop: drain sysfs before destroying
- rfkill
-To: Hao Jiang <haojiang@stu.pku.edu.cn>,
- Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones"
- <luke@ljones.dev>, Ahmed Yaseen <yaseen@ghoul.dev>,
- Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261212093135.2754670-1-haojiang@stu.pku.edu.cn>
-Content-Language: en-US
-From: Denis Benato <denis.benato@linux.dev>
-In-Reply-To: <20261212093135.2754670-1-haojiang@stu.pku.edu.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+WRITE SAME carries one logical block, but sbc_setup_write_same() passes
+the destination block count to sbc_check_prot(). With WRPROTECT set,
+this can inflate cmd->data_length beyond the supplied data SGL. A
+protected WRITE SAME spanning multiple blocks produces this report
+before the backend is reached:
 
-On 12/12/26 10:31, Hao Jiang wrote:
-> asus_acpi_remove() frees the gps rfkill before it removes the sysfs
-> attribute group.  asus_platform_init() creates the driver's platform
-> device and its attribute group, which makes the "gps" attribute visible;
-> gps_store() calls rfkill_set_sw_state(asus->gps.rfkill) after the ACPI
-> switch.  In asus_acpi_remove() asus_rfkill_exit() runs before
-> asus_platform_exit(), so rfkill_destroy() drops the last reference to the
-> gps rfkill and frees the struct rfkill, and only later does
-> sysfs_remove_group() remove the attributes and wait for store handlers
-> that are already running.  A write to "gps" that is in flight at that
-> point reaches rfkill_set_sw_state() with the freed rfkill.  The window in
-> the driver is a few instructions long, which is why it has not been seen
-> without widening it in the test environment.
->
-> The report below was reproduced on Linux 7.4-rc6 (292ac9b693fa) with the
-> unmodified asus-laptop module, and on current mainline (07aa4b02beee),
-> where asus-laptop.c is unchanged.  It is a use-after-free read in
-> gps_store(): rfkill_set_sw_state() takes the lock of the rfkill that
-> rfkill_destroy() freed, and the allocation and free stacks point at
-> rfkill_alloc() from asus_acpi_probe() and asus_rfkill_exit() from
-> asus_acpi_remove().
->
-> Fix the ordering by calling asus_platform_exit() before asus_rfkill_exit()
-> and the other exit helpers in asus_acpi_remove().  sysfs_remove_group()
-> deactivates the attribute nodes and drains the store handlers that are
-> already running, so after it returns a new write to "gps" gets -ENODEV and
-> cannot enter gps_store(), and the rfkill can be destroyed safely.  The
-> platform device is unregistered at the same time; it is the parent of the
-> rfkill, backlight and input devices, and each child holds a reference on
-> its parent until it is released, so unregistering it before the children
-> are torn down does not free anything they still use.  The attribute group
-> is removed at the same point relative to the platform device as before, so
-> no other ordering changes.
+  BUG: KASAN: use-after-free in crc_t10dif_update+0x91/0xf0
+  Read of size 1
 
-Hi!
+  Call Trace:
+   crc_t10dif_update+0x91/0xf0
+   sbc_dif_verify+0x549/0x790 [target_core_mod]
+   target_execute_cmd+0x16f/0x580 [target_core_mod]
+   vhost_scsi_write_pending+0xe/0x20 [vhost_scsi]
+   transport_generic_new_cmd+0x2d5/0x690 [target_core_mod]
+   __target_submit+0x93/0x190 [target_core_mod]
+   target_queued_submit_work+0x56/0x160 [target_core_mod]
 
-Thank you for fixing this!
+The fileio and iblock backends already reject non-normal protection
+operations for WRITE SAME. Reject them in sbc_setup_write_same(), before
+protection SGL allocation or DIF processing, using the same sense reason.
+Checking prot_op also covers protection insertion with WRPROTECT=0.
 
-Reviewed-by: Denis Benato <denis.benato@linux.dev>
+Restore the original data length before returning the error, since
+iSCSI still uses it to allocate iovecs and drain Immediate Data after
+a CDB parse failure.
 
-> Fixes: 18e1311ee71a ("asus-laptop: add gps rfkill")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
-> ---
-> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y,
-> CONFIG_KASAN_GENERIC=y, CONFIG_DEBUG_SHIRQ=y and CONFIG_PROVE_LOCKING=y.
-> The machine has no ASUS ACPI device, so the test environment provides a
-> fake platform device and ACPI return values; the asus-laptop module under
-> test is unmodified, and the short window was widened with a probe module
-> in the test environment only.  With the unmodified module an in-flight
-> write to "gps" during unbind produces the report below in 3 of 3 runs;
-> with the patch applied the same write in the same window returns -ENODEV
-> and produces no KASAN report and no warning in 2 of 2 runs.  A reproducer
-> is available privately on request.
->
-> [   10.909967] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-> [   10.909988] Read of size 1 at addr ffff88800c804018 by task repro/79
-> [   10.910259]  _raw_spin_lock_irqsave+0x3b/0x60
-> [   10.910272]  ? rfkill_set_sw_state+0x2a/0x150
-> [   10.910286]  rfkill_set_sw_state+0x2a/0x150
-> [   10.910316]  gps_store+0x139/0x1a0 [asus_laptop]
-> [   10.910416]  kernfs_fop_write_iter+0x1ee/0x2a0
-> [   10.910782] Allocated by task 83:
-> [   10.910835]  rfkill_alloc+0x71/0x190
-> [   10.910844]  asus_acpi_probe+0x1587/0x1bc0 [asus_laptop]
-> [   10.911064] Freed by task 101:
-> [   10.911126]  device_release+0x70/0x100
-> [   10.911152]  asus_rfkill_exit+0x10e/0x130 [asus_laptop]
-> [   10.911173]  asus_acpi_remove+0x6c/0x120 [asus_laptop]
->
->  drivers/platform/x86/asus-laptop.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> diff --git a/drivers/platform/x86/asus-laptop.c b/drivers/platform/x86/asus-laptop.c
-> --- a/drivers/platform/x86/asus-laptop.c
-> +++ b/drivers/platform/x86/asus-laptop.c
-> @@ -1914,12 +1914,12 @@
->  
->  	acpi_dev_remove_notify_handler(asus->device, ACPI_ALL_NOTIFY,
->  				       asus_acpi_notify);
-> +	asus_platform_exit(asus);
->  	asus_backlight_exit(asus);
->  	asus_rfkill_exit(asus);
->  	asus_led_exit(asus);
->  	asus_input_exit(asus);
->  	pega_accel_exit(asus);
-> -	asus_platform_exit(asus);
->  
->  	kfree(asus->name);
->  	kfree(asus);
->
+Fixes: afd73f1b60fc ("target: Perform PROTECT sanity checks for WRITE_SAME")
+Signed-off-by: Jia Jia <physicalmtea@gmail.com>
+---
+Changes in v2:
+- Restore the original data length on rejection, as suggested by Sashiko,
+  so iSCSI error handling uses the length supplied by the fabric.
+
+ drivers/target/target_core_sbc.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/target/target_core_sbc.c b/drivers/target/target_core_sbc.c
+index d50be66d32b9..b25f7de20e06 100644
+--- a/drivers/target/target_core_sbc.c
++++ b/drivers/target/target_core_sbc.c
+@@ -285,6 +285,7 @@ sbc_setup_write_same(struct se_cmd *cmd, unsigned char flags,
+ 	struct se_device *dev = cmd->se_dev;
+ 	sector_t end_lba = dev->transport->get_blocks(dev) + 1;
+ 	unsigned int sectors = sbc_get_write_same_sectors(cmd);
++	u32 data_length = cmd->data_length;
+ 	sense_reason_t ret;
+ 
+ 	if ((flags & 0x04) || (flags & 0x02)) {
+@@ -342,6 +343,12 @@ sbc_setup_write_same(struct se_cmd *cmd, unsigned char flags,
+ 	if (ret)
+ 		return ret;
+ 
++	if (cmd->prot_op) {
++		cmd->data_length = data_length;
++		pr_err_ratelimited("WRITE_SAME: Protection information not supported\n");
++		return TCM_LOGICAL_UNIT_COMMUNICATION_FAILURE;
++	}
++
+ 	cmd->execute_cmd = ops->execute_write_same;
+ 	return 0;
+ }
+
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+-- 
+2.53.0
