@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797099981;
-	b=wow5X5eX1DKAVbvsM9WXnMLq8RAygtRdx7BjBGtN9JCjdtyop9sf16cYEuTGPbdecBCk
-	 ETMBTnXuQeAbfW1u274BvveZuF23OSDzCsle+SOQ+Pg/DyNdKX7ohTfFnvBCTRg9GnYDN
-	 tsLPx4VJrFS0cSvYc/iCFclYIWZLeDfti6e60w9nMldzBtxSxKaCVqsYcu63EmZm1189p
-	 XjzSDU8kIWROExl0A0KRJw11RMeNLDuQZUsUCMf7CygVIe3nmtVAfWbZdGX8QyPUJPqba
-	 RLW+cEzAbo/JG/DNhpNVYWKeBxaZOnyj/al2xehohDGJNFwIDNHUrj3peaAiwDi++mw==
+	t=1797099984;
+	b=vn5WV/hsJT6yBEXYwvfTM8StSGFlELCi5gAnMk1ihzHMUv38sxnF0E8ltb0+cQILfON5
+	 1jgfj/koJ1wU0NzcIpVZCiMIJ8mD40qOqz29PpqBNQqCfedxPhNUDT140HchcRjAKvUHB
+	 97QEiMqpwcoDpKw/Owdxng1QZyeKfsjXoFl24EWTuhZ2dtaXIyU2iR18h0mOqFrINpCDF
+	 E0bCJR62jSs87u+0q+hhw+h1NzvNQ5Lx6jW9bCn7Lf156YsdXuwA7XZmESJe8CoRP6qVC
+	 LCCl6RJ3NKCcvkyHDJAWZQUOT25hp8kBVS4mq9M+Lu7w/3t57kJkLO6eVL2Mmo8a/9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797099981;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797099984;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=ts3vdeicRGOZbLOLE11KjmlYGE/NgTAuAiFNwy8gtnQ=;
-	b=g4UjUnEI61QmTEIayCPxQPgiwl+lKf1wcHlVk8DDnaAGmKVzvLvZqOqP546H5fLw0t+9
-	 TpyYs9lG05S+CjwbybU4tk0RxbBjxeCc/CIfq0MasUYygFNBHVHGB1Lr9+xMaDQoXvE1x
-	 DlScxrLOUwWqmk0LIZ8f3LxUTlGTuc8PC3mOVy/tsIjt1WA8zBLyulL46MeHgMQ5nEFnX
-	 cH9PZ/0gfiAGfe+Q8YxfE2ZPlEhTKHBVVsg+pVniwww+YbBlxW0NoBO2SOmLV/1adao5z
-	 QqLN1eU2WzQy+kyQv6GbXfwkwtaN9XXodfG/vVsquiUxvkFHinLhtBHD5weqJ0AD75g==
+	bh=YW2rOwv96x6Ko9ALF52+rRmeucc7JJhLerRmDtKSwq4=;
+	b=xaClXbcbBnNfHQ07h2e9254E8X7fYcPAhU+SNmvpZzg3F6FRZ1T34gPI60uaKnEJe3a/
+	 Rpgx5f4SCp3QP9EqHnx06E+lNHGxEeyRtrC7WhuZhuTy44s1I9cyRpeS32krt85JcIAvo
+	 R0/AfKF8W2KkOYDTmR4OvfeCeJBka1EwUoCQNevG/DPQDaIwEnCXrGeSl54LFaOFPq2RU
+	 po8Fi9VPKAdFv4ooZX6StXmhjyB56bf5cRuAh1ohB/5tbJdqSujmThBsYyPNllQlVOHST
+	 xrnBvP/KGiuOMXI8iXMBD6T3VuB51jiKVdnQecBF2bAZYEp5Va4u1L4rdFq3beBH6cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=OWrmAFgK;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Z8gxjOkI;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D797606A690;
-	Sat, 12 Dec 2026 18:26:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D797606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A239A60A2629;
+	Sat, 12 Dec 2026 18:26:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A239A60A2629
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=OWrmAFgK
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Z8gxjOkI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797099969;
-	bh=vExs18SpAoBl8pfjZY48sNyR2NKDjbByJsTYt//7Zv4=;
+	s=mail; t=1797099970;
+	bh=0pQJCpQ2+7qT5ZWcGACaiWoY+gKVBYLOHFjMhAhwi+U=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=OWrmAFgKOEKOkcLabX3y9DoQL+z0x/E8LZrzkyaRZ9AuO6TvNIb/Li90XQafaSzJ5
-	 jw8arbkTINVpo6sCrd/gnbP7oVM0onEoN+4gY5ngk8W9uykszjFML5pqV6MAMJve+F
-	 vF1F9a35LLl1voO2VGOp6oyMHwgHqVOUVJAfnr9u/2TxCAGPlMhQ4FKsxKgrSwkBsk
-	 J9/b7ojA7avm5PH4XjAbrBiSKFcn8BHTIAOwUC51Ets548xbyyqZTcDODUEsHSotTL
-	 uU1D1zmwMbTU0IgLayZZoYxH6AOoZ3o2j0NOCwON7QeyV/ox8hpsFVJhvce1zl0cqq
-	 Kn8+nbFRwYLnw==
+	b=Z8gxjOkIgkyYW6CJemUTrNAAz1UXWsG7N974OlXkc6TAUI3LBgflaS3esPirFRa0r
+	 DxdTx8P/woMTevxaQ/1uWS9qWOQ6c29fE17gmhI6fkkhGs6xmVE+yfdMJtdAgL/TdL
+	 f7QHwvcMnvVq96GYr6/8WPaPdIURfM0ORsSGNZ2bcJJsxP9PaQvwLFW5cH2gLLSNX6
+	 fOOO/nIqQkESteFacpY6sWlR9gHguJIwX12yvgkH6M2kQBunmgSCavF+auIDo8q5ic
+	 bPnyALBOyfYp64sNqdwT0LMAbnURk7GxdsvXPqDShJJCXCVwZFvFIeMeADhOJhcA6a
+	 I3QHBMo+CzbQg==
 Received: from jupiter.universe (unknown [100.64.1.62])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
 	(Authenticated sender: sre)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 6A63917E03CC;
-	Sat, 12 Dec 2026 19:26:09 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 4546F17E3CA8;
+	Sat, 12 Dec 2026 19:26:10 +0100 (CET)
 Received: by jupiter.universe (Postfix, from userid 1000)
-	id 1DE95480031; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
+	id 3F4AE48006B; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
-Date: Sat, 12 Dec 2026 19:25:49 +0100
-Subject: [PATCH v13 02/23] drm/bridge: synopsys: dw-dp: Fix incorrect
- resource lifetimes in bind callback
+Date: Sat, 12 Dec 2026 19:26:09 +0100
+Subject: [PATCH v13 22/23] drm/bridge: synopsys: dw-dp: Add audio support
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,7 +67,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-synopsys-dw-dp-improvements-v13-2-0570a9844237@collabora.com>
+Message-Id: <20261212-synopsys-dw-dp-improvements-v13-22-0570a9844237@collabora.com>
 References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 To: Sandy Huang <hjc@rock-chips.com>, 
@@ -92,346 +91,500 @@ Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
  linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
  devicetree@vger.kernel.org, kernel@collabora.com, 
  linux-arm-kernel@lists.infradead.org, 
- Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Sashiko <sashiko-bot@kernel.org>
+ Sebastian Reichel <sebastian.reichel@collabora.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10804;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=13702;
  i=sebastian.reichel@collabora.com; h=from:subject:message-id;
- bh=vExs18SpAoBl8pfjZY48sNyR2NKDjbByJsTYt//7Zv4=;
- b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcDPKMktQLyp38HDBzbA+VggGEE1NboNm
- 2TGoWIY03JpQYkCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
- O/qaNpcP/iDP4JuJgNG0eXJjhCM1Bon3j5yAmeuYGh45yJk2NfPR7SHnyoLotoVNIhUywWIlKNE
- Cpwi/dpeMqBd5KSaojTcwdpV4XxQPpPdVda3gh5AUPZlbL9BnviHg/zY/oZLZbR+QMCMsSfoKIw
- OvlyI5S2WmTf8JkMwpKIWShxbVIKq0D5dI2SKIn2vjx/Bih0M8Xim/JVNsuu4jsx4FlTUjj5XtE
- LSthJ4/6lIHcYSM3Lv5a1cVZRnqoopyFadrdjMBpfwrSzvmkoawe580RKABnlSSsPC0h77bGRlJ
- DsQIxuDrdtXkWcihoo5Leb+4wzlI2rBpcf3lVAOfaaByGBXPu6kLo4YLjxVbDMkJcdxMdfUvc19
- tzB74IrysuJaEfJjkbYSXn0dhGLzAOUFGsxt1s4iLO7M89s2n64CmZgqEVoHdKYV4VYaIF9ctzw
- Qw9oOuPUbqEDoi5fROLudufoBuemDQjtZHYfADUeJPZyHjZeD7dgD3axgQVbbsDTXNA5bE+l0DZ
- lOdKMTSRR5ZioM9tx2p2c4W+lB8+i6lFsDCIn64j/pT7ZQsYKHmMUI69Sw5gEMJYtg4WnTn/eqs
- pUGepMd7f/BokqkF5uRnC4oJY0MmEmu42cLa6IZ9jcobpf5yw2OiH4B3iTShbLk5dQIycoegWWY
- GTpiUV3JqmnsJFXcYDRgk1w==
+ bh=0pQJCpQ2+7qT5ZWcGACaiWoY+gKVBYLOHFjMhAhwi+U=;
+ b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcEKcQDEIZFnJBoUQZ1+rI9b3Z0dp95Vd
+ uZowleejbYK64kCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHBAAoJENju1/PI
+ O/qaZaEP/RN3s9TcA9hY3ZJfft455KZnVeFTmCBJZ3hSilYoz9vGpbIiiLG8KjN9SYdFlDRScd4
+ afTobEQOpzMlcjz/henkqZf0yOf/nBDs94jDtL/5Pix//h3EUnS0Ew9nUvCTmjzCZXtokG5Zu+u
+ p5yewEERQyqAISCntjzwrx4qVK/f7ulc2ulo9D6f7g8toODtaxe8682Ozv9KzoqinZpBQh5VFBo
+ FlC3wczU7mqIpDMFOCdLNMeyQ7ggyPIxS4Z9FPe+KSYwxvg+NMRkwMFHAWZvyOBsUII/7PQ47re
+ fliYlFI0aypaS8c/D04E/tly+VIW4hqlz1EvCWudKLXaoewARVZ6nq2E+wuG6JCz0XkaPPcePHK
+ sibjVuyZJ6e+z5am81WFrfhvXbBkD67pAm48dNKdwA3usuya7wD+du2Zo7OnBAw5WU6yOmQ0YWC
+ /sAuE1qh9VkJ0AQipQuPywneM/G1QN48YPBGU6wMc1nUYQT09gmLSbKc4j9D2Xt2ZzSmuiZdnv2
+ OMRya6CKrGbaJVG9r3/mpGfvVF2cOichfkqNhTQ13VvdRpUwDyPeSGuxaMxakOuzMnpcFdNyJVS
+ Hq1N7r0xWm7xiAHc4xOb5EfL54/QdkNB0aGonteNpbyXTd5fu1tj+7XubnfRxwqzgScbT1pgrOS
+ ZDPVI/VnpEnxK3veZGuM0tQ==
 X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
  fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
 
-Currently the Synopsys DesignWare DP controller driver's bind function
-requests lots of resources using device managed functions. These are
-free'd on driver removal instead of at unbind time. Fix this discrepancy
-by introducing a new probe helper function and moving over the whole
-bind function. This results in a fully functional DRM bridge once probe
-succeeded. The only thing still happening when the component is bound
-is the bridge attachment, which requires the encoder.
+Implement audio support for the Synopsys DesignWare DisplayPort
+controller.
 
-The interrupt is kept disabled while the bridge is detached to ensure no
-spurious interrupts can arrive as the interrupt handler triggers a
-worker, which accesses the DRM device. The same is done for the HPD
-worker. On detach the worker is disabled and DP AUX is unregistered before
-the interrupt is disabled, as both rely on the AUX reply interrupt.
-
-The Rockchip glue code is switched from drmm_encoder_init() to
-drm_encoder_init() with an explicit drm_encoder_cleanup() in the unbind
-callback. Otherwise the bridge stays attached until the last reference
-to the DRM device is dropped, which might be after the platform device
-has been removed (e.g. when userspace keeps the DRM device open). That
-also means a re-bind fails, as the bridge is still attached.
-
-Fixes: 86eecc3a9c2e ("drm/bridge: synopsys: Add DW DPTX Controller support library")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
 Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 ---
- drivers/gpu/drm/bridge/synopsys/dw-dp.c   | 59 ++++++++++++----------
- drivers/gpu/drm/rockchip/dw_dp-rockchip.c | 83 +++++++++++++++++++++----------
- include/drm/bridge/dw_dp.h                |  6 ++-
- 3 files changed, 93 insertions(+), 55 deletions(-)
+ drivers/gpu/drm/bridge/synopsys/dw-dp.c | 352 +++++++++++++++++++++++++++++++-
+ 1 file changed, 351 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-index b31131c86900..8248c6c0f603 100644
+index 7c528461ac1d..af54f74781e3 100644
 --- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
 +++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-@@ -1827,17 +1827,24 @@ static int dw_dp_bridge_attach(struct drm_bridge *bridge,
- 	dp->aux.transfer = dw_dp_aux_transfer;
+@@ -23,16 +23,20 @@
+ #include <drm/drm_bridge.h>
+ #include <drm/drm_bridge_connector.h>
+ #include <drm/display/drm_dp_helper.h>
++#include <drm/display/drm_hdmi_audio_helper.h>
+ #include <drm/drm_edid.h>
+ #include <drm/drm_of.h>
+ #include <drm/drm_print.h>
+ #include <drm/drm_probe_helper.h>
  
- 	ret = drm_dp_aux_register(&dp->aux);
--	if (ret)
-+	if (ret) {
- 		dev_err(dev, "Aux register failed: %d\n", ret);
-+		return ret;
-+	}
- 
--	return ret;
-+	enable_work(&dp->hpd_work);
-+	enable_irq(dp->irq);
++#include <sound/hdmi-codec.h>
 +
-+	return 0;
- }
+ #define DW_DP_VERSION_NUMBER			0x0000
+ #define DW_DP_VERSION_TYPE			0x0004
+ #define DW_DP_ID				0x0008
  
- static void dw_dp_bridge_detach(struct drm_bridge *bridge)
- {
- 	struct dw_dp *dp = bridge_to_dp(bridge);
+ #define DW_DP_CONFIG_REG1			0x0100
++#define AUDIO_SELECT				GENMASK(2, 1)
+ #define DW_DP_CONFIG_REG2			0x0104
+ #define DW_DP_CONFIG_REG3			0x0108
  
-+	disable_work_sync(&dp->hpd_work);
- 	drm_dp_aux_unregister(&dp->aux);
-+	disable_irq(dp->irq);
- }
+@@ -109,6 +113,10 @@
+ #define HBR_MODE_ENABLE				BIT(10)
+ #define AUDIO_DATA_WIDTH			GENMASK(9, 5)
+ #define AUDIO_DATA_IN_EN			GENMASK(4, 1)
++#define AUDIO_DATA_IN_EN_CHANNEL12		BIT(0)
++#define AUDIO_DATA_IN_EN_CHANNEL34		BIT(1)
++#define AUDIO_DATA_IN_EN_CHANNEL56		BIT(2)
++#define AUDIO_DATA_IN_EN_CHANNEL78		BIT(3)
+ #define AUDIO_INF_SELECT			BIT(0)
  
- static const struct drm_bridge_funcs dw_dp_bridge_funcs = {
-@@ -1982,6 +1989,12 @@ static const struct regmap_config dw_dp_regmap_config = {
- 	.rd_table = &dw_dp_readable_table,
+ #define DW_DP_SDP_VERTICAL_CTRL			0x0500
+@@ -252,6 +260,8 @@
+ 
+ #define SDP_REG_BANK_SIZE			16
+ 
++#define DW_DP_SDP_VERSION			0x12
++
+ struct dw_dp_link_caps {
+ 	bool enhanced_framing;
+ 	bool tps3_supported;
+@@ -305,6 +315,19 @@ struct dw_dp_hotplug {
+ 	bool long_hpd;
  };
  
-+int dw_dp_bind(struct dw_dp *dp, struct drm_encoder *encoder)
-+{
-+	return drm_bridge_attach(encoder, &dp->bridge, NULL, DRM_BRIDGE_ATTACH_NO_CONNECTOR);
-+}
-+EXPORT_SYMBOL_GPL(dw_dp_bind);
-+
- static void dw_dp_phy_exit(void *data)
- {
- 	struct dw_dp *dp = data;
-@@ -1989,13 +2002,12 @@ static void dw_dp_phy_exit(void *data)
- 	phy_exit(dp->phy);
- }
- 
--struct dw_dp *dw_dp_bind(struct device *dev, struct drm_encoder *encoder,
--			 const struct dw_dp_plat_data *plat_data)
-+struct dw_dp *dw_dp_probe(struct platform_device *pdev, const struct dw_dp_plat_data *plat_data)
- {
--	struct platform_device *pdev = to_platform_device(dev);
--	struct dw_dp *dp;
-+	struct device *dev = &pdev->dev;
- 	struct drm_bridge *bridge;
- 	void __iomem *res;
-+	struct dw_dp *dp;
- 	int ret;
- 
- 	dp = devm_drm_bridge_alloc(dev, struct dw_dp, bridge, &dw_dp_bridge_funcs);
-@@ -2004,11 +2016,11 @@ struct dw_dp *dw_dp_bind(struct device *dev, struct drm_encoder *encoder,
- 
- 	dp->dev = dev;
- 	dp->pixel_mode = plat_data->pixel_mode;
--
- 	dp->plat_data.max_link_rate = plat_data->max_link_rate;
--	bridge = &dp->bridge;
-+
- 	mutex_init(&dp->irq_lock);
- 	INIT_WORK(&dp->hpd_work, dw_dp_hpd_work);
-+	disable_work(&dp->hpd_work);
- 	init_completion(&dp->complete);
- 
- 	res = devm_platform_ioremap_resource(pdev, 0);
-@@ -2063,21 +2075,15 @@ struct dw_dp *dw_dp_bind(struct device *dev, struct drm_encoder *encoder,
- 		return ERR_CAST(dp->rstc);
- 	}
- 
--	bridge->of_node = dev->of_node;
--	bridge->ops = DRM_BRIDGE_OP_DETECT | DRM_BRIDGE_OP_EDID | DRM_BRIDGE_OP_HPD;
--	bridge->type = DRM_MODE_CONNECTOR_DisplayPort;
--	bridge->ycbcr_420_allowed = true;
-+	dp->irq = platform_get_irq(pdev, 0);
-+	if (dp->irq < 0)
-+		return ERR_PTR(dp->irq);
- 
--	ret = devm_drm_bridge_add(dev, bridge);
-+	ret = devm_request_threaded_irq(dev, dp->irq, NULL, dw_dp_irq,
-+					IRQF_ONESHOT | IRQF_NO_AUTOEN, dev_name(dev), dp);
- 	if (ret)
- 		return ERR_PTR(ret);
- 
--	ret = drm_bridge_attach(encoder, bridge, NULL, DRM_BRIDGE_ATTACH_NO_CONNECTOR);
--	if (ret) {
--		dev_err_probe(dev, ret, "Failed to attach bridge\n");
--		return ERR_PTR(ret);
--	}
--
- 	dw_dp_init_hw(dp);
- 
- 	ret = phy_init(dp->phy);
-@@ -2090,20 +2096,19 @@ struct dw_dp *dw_dp_bind(struct device *dev, struct drm_encoder *encoder,
- 	if (ret)
- 		return ERR_PTR(ret);
- 
--	dp->irq = platform_get_irq(pdev, 0);
--	if (dp->irq < 0) {
--		ret = dp->irq;
--		return ERR_PTR(ret);
--	}
-+	bridge = &dp->bridge;
-+	bridge->of_node = dev->of_node;
-+	bridge->ops = DRM_BRIDGE_OP_DETECT | DRM_BRIDGE_OP_EDID | DRM_BRIDGE_OP_HPD;
-+	bridge->type = DRM_MODE_CONNECTOR_DisplayPort;
-+	bridge->ycbcr_420_allowed = true;
- 
--	ret = devm_request_threaded_irq(dev, dp->irq, NULL, dw_dp_irq,
--					IRQF_ONESHOT, dev_name(dev), dp);
-+	ret = devm_drm_bridge_add(dev, bridge);
- 	if (ret)
- 		return ERR_PTR(ret);
- 
- 	return dp;
- }
--EXPORT_SYMBOL_GPL(dw_dp_bind);
-+EXPORT_SYMBOL_GPL(dw_dp_probe);
- 
- MODULE_AUTHOR("Andy Yan <andyshrk@163.com>");
- MODULE_DESCRIPTION("DW DP Core Library");
-diff --git a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c b/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
-index 940acf224346..f31c36640d91 100644
---- a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
-+++ b/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
-@@ -26,7 +26,7 @@
- struct rockchip_dw_dp {
- 	struct dw_dp *base;
- 	struct device *dev;
--	struct rockchip_encoder encoder;
-+	struct rockchip_encoder *encoder;
- };
- 
- static int dw_dp_encoder_atomic_check(struct drm_encoder *encoder,
-@@ -71,58 +71,89 @@ static const struct drm_encoder_helper_funcs dw_dp_encoder_helper_funcs = {
- 	.atomic_check		= dw_dp_encoder_atomic_check,
- };
- 
-+static const struct drm_encoder_funcs dw_dp_encoder_funcs = {
-+	.destroy = drm_encoder_cleanup,
++enum dw_dp_audio_interface_support {
++	DW_DP_AUDIO_I2S_ONLY = 0,
++	DW_DP_AUDIO_SPDIF_ONLY = 1,
++	DW_DP_AUDIO_I2S_AND_SPDIF = 2,
++	DW_DP_AUDIO_NONE = 3,
 +};
 +
- static int dw_dp_rockchip_bind(struct device *dev, struct device *master, void *data)
- {
--	struct platform_device *pdev = to_platform_device(dev);
--	const struct dw_dp_plat_data *plat_data;
-+	struct rockchip_dw_dp *dp = dev_get_drvdata(dev);
- 	struct drm_device *drm_dev = data;
--	struct rockchip_dw_dp *dp;
- 	struct drm_encoder *encoder;
- 	struct drm_connector *connector;
- 	int ret;
- 
--	dp = drmm_kzalloc(drm_dev, sizeof(*dp), GFP_KERNEL);
--	if (!dp)
-+	dp->encoder = drmm_kzalloc(drm_dev, sizeof(*dp->encoder), GFP_KERNEL);
-+	if (!dp->encoder)
- 		return -ENOMEM;
- 
--	dp->dev = dev;
--	platform_set_drvdata(pdev, dp);
--
--	plat_data = of_device_get_match_data(dev);
--	if (!plat_data)
--		return -ENODEV;
--
--	encoder = &dp->encoder.encoder;
-+	encoder = &dp->encoder->encoder;
- 	encoder->possible_crtcs = drm_of_find_possible_crtcs(drm_dev, dev->of_node);
--	rockchip_drm_encoder_set_crtc_endpoint_id(&dp->encoder, dev->of_node, 0, 0);
-+	rockchip_drm_encoder_set_crtc_endpoint_id(dp->encoder, dev->of_node, 0, 0);
- 
--	ret = drmm_encoder_init(drm_dev, encoder, NULL, DRM_MODE_ENCODER_TMDS, NULL);
-+	ret = drm_encoder_init(drm_dev, encoder, &dw_dp_encoder_funcs,
-+			       DRM_MODE_ENCODER_TMDS, NULL);
- 	if (ret)
- 		return ret;
- 	drm_encoder_helper_add(encoder, &dw_dp_encoder_helper_funcs);
- 
--	dp->base = dw_dp_bind(dev, encoder, plat_data);
--	if (IS_ERR(dp->base))
--		return PTR_ERR(dp->base);
-+	ret = dw_dp_bind(dp->base, encoder);
-+	if (ret) {
-+		dev_err_probe(dev, ret, "failed to bind DW-DP bridge\n");
-+		goto err_encoder_cleanup;
-+	}
- 
- 	connector = drm_bridge_connector_init(drm_dev, encoder);
--	if (IS_ERR(connector))
--		return dev_err_probe(dev, PTR_ERR(connector),
--				     "Failed to init bridge connector\n");
-+	if (IS_ERR(connector)) {
-+		ret = dev_err_probe(dev, PTR_ERR(connector),
-+				    "Failed to init bridge connector\n");
-+		goto err_encoder_cleanup;
-+	}
- 
- 	return 0;
++enum dw_dp_audio_interface {
++	DW_DP_AUDIO_I2S = 0,
++	DW_DP_AUDIO_SPDIF = 1,
++	DW_DP_AUDIO_UNUSED,
++};
 +
-+err_encoder_cleanup:
-+	drm_encoder_cleanup(encoder);
-+	return ret;
+ struct dw_dp {
+ 	struct drm_bridge bridge;
+ 	struct device *dev;
+@@ -320,10 +343,19 @@ struct dw_dp {
+ 	int irq;
+ 	struct work_struct hpd_work;
+ 	struct dw_dp_hotplug hotplug;
++	enum dw_dp_audio_interface audio_interface;
++	struct hdmi_audio_infoframe audio_infoframe;
++	int audio_channels;
++	int audio_sample_width;
++	bool audio_muted;
++	bool audio_plugged;
++	int audio_sdp_nr;
+ 	/* Serialize hpd status access */
+ 	struct mutex irq_lock;
+ 	/* Serialize sdp_reg_bank access */
+ 	struct mutex sdp_lock;
++	/* Serialize audio state */
++	struct mutex audio_lock;
+ 
+ 	struct drm_dp_aux aux;
+ 
+@@ -1694,6 +1726,264 @@ static int dw_dp_link_enable(struct dw_dp *dp)
+ 	return ret;
+ }
+ 
++static int dw_dp_audio_infoframe_send(struct dw_dp *dp)
++{
++	struct dw_dp_sdp sdp;
++	int ret;
++
++	ret = hdmi_audio_infoframe_pack_for_dp(&dp->audio_infoframe, &sdp.base,
++					       DW_DP_SDP_VERSION);
++	if (ret < 0)
++		return ret;
++
++	sdp.flags = DW_DP_SDP_VERTICAL_INTERVAL;
++
++	return dw_dp_send_sdp(dp, &sdp);
 +}
 +
-+static void dw_dp_rockchip_unbind(struct device *dev, struct device *master,
-+				  void *data)
++static void dw_dp_audio_infoframe_clear(struct dw_dp *dp)
 +{
-+	struct rockchip_dw_dp *dp = dev_get_drvdata(dev);
++	if (dp->audio_sdp_nr >= 0) {
++		dw_dp_clear_sdp(dp, dp->audio_sdp_nr);
++		dp->audio_sdp_nr = -1;
++	}
 +
-+	drm_encoder_cleanup(&dp->encoder->encoder);
++	regmap_clear_bits(dp->regmap, DW_DP_SDP_VERTICAL_CTRL,
++			  EN_AUDIO_STREAM_SDP | EN_AUDIO_TIMESTAMP_SDP);
++	regmap_clear_bits(dp->regmap, DW_DP_SDP_HORIZONTAL_CTRL,
++			  EN_AUDIO_STREAM_SDP);
++
++	regmap_clear_bits(dp->regmap, DW_DP_AUD_CONFIG1, AUDIO_DATA_IN_EN);
++}
++
++static struct clk *dw_dp_audio_clk(struct dw_dp *dp,
++				   enum dw_dp_audio_interface audio_interface)
++{
++	switch (audio_interface) {
++	case DW_DP_AUDIO_I2S:
++		return dp->i2s_clk;
++	case DW_DP_AUDIO_SPDIF:
++		return dp->spdif_clk;
++	default:
++		return NULL;
++	}
++}
++
++static void __dw_dp_audio_disable(struct dw_dp *dp)
++{
++	dw_dp_audio_infoframe_clear(dp);
++
++	clk_disable_unprepare(dw_dp_audio_clk(dp, dp->audio_interface));
++
++	dp->audio_interface = DW_DP_AUDIO_UNUSED;
++}
++
++static int __dw_dp_audio_enable(struct dw_dp *dp)
++{
++	struct clk *unused_clk;
++	u8 audio_data_in_en;
++	int ret;
++
++	switch (dp->audio_channels) {
++	case 1:
++	case 2:
++		audio_data_in_en = AUDIO_DATA_IN_EN_CHANNEL12;
++		break;
++	case 8:
++		audio_data_in_en = AUDIO_DATA_IN_EN_CHANNEL12 |
++				   AUDIO_DATA_IN_EN_CHANNEL34 |
++				   AUDIO_DATA_IN_EN_CHANNEL56 |
++				   AUDIO_DATA_IN_EN_CHANNEL78;
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	/*
++	 * Only the clock of the selected interface is kept running, but both
++	 * must be running while AUDIO_INF_SELECT is switched.
++	 */
++	unused_clk = dw_dp_audio_clk(dp, dp->audio_interface == DW_DP_AUDIO_I2S ?
++				     DW_DP_AUDIO_SPDIF : DW_DP_AUDIO_I2S);
++	ret = clk_prepare_enable(unused_clk);
++	if (ret)
++		return ret;
++
++	regmap_update_bits(dp->regmap, DW_DP_AUD_CONFIG1,
++			   AUDIO_DATA_IN_EN | NUM_CHANNELS | AUDIO_DATA_WIDTH |
++			   AUDIO_INF_SELECT | HBR_MODE_ENABLE | AUDIO_MUTE,
++			   FIELD_PREP(AUDIO_DATA_IN_EN, audio_data_in_en) |
++			   FIELD_PREP(NUM_CHANNELS, dp->audio_channels - 1) |
++			   FIELD_PREP(AUDIO_DATA_WIDTH, dp->audio_sample_width) |
++			   FIELD_PREP(AUDIO_INF_SELECT, dp->audio_interface) |
++			   FIELD_PREP(HBR_MODE_ENABLE, 0) |
++			   FIELD_PREP(AUDIO_MUTE, dp->audio_muted));
++
++	/* Wait for inf switch */
++	usleep_range(20, 40);
++
++	clk_disable_unprepare(unused_clk);
++
++	/*
++	 * Send audio stream during vertical and horizontal blanking periods.
++	 * Send out audio timestamp SDP once per video frame during the vertical
++	 * blanking period
++	 */
++	regmap_update_bits(dp->regmap, DW_DP_SDP_VERTICAL_CTRL,
++			   EN_AUDIO_STREAM_SDP | EN_AUDIO_TIMESTAMP_SDP,
++			   FIELD_PREP(EN_AUDIO_STREAM_SDP, 1) |
++			   FIELD_PREP(EN_AUDIO_TIMESTAMP_SDP, 1));
++	regmap_update_bits(dp->regmap, DW_DP_SDP_HORIZONTAL_CTRL,
++			   EN_AUDIO_STREAM_SDP,
++			   FIELD_PREP(EN_AUDIO_STREAM_SDP, 1));
++
++	if (dp->audio_sdp_nr >= 0) {
++		dw_dp_clear_sdp(dp, dp->audio_sdp_nr);
++		dp->audio_sdp_nr = -1;
++	}
++
++	dp->audio_sdp_nr = dw_dp_audio_infoframe_send(dp);
++	if (dp->audio_sdp_nr < 0) {
++		dw_dp_audio_infoframe_clear(dp);
++		return dp->audio_sdp_nr;
++	}
++
++	return 0;
++}
++
++static int dw_dp_audio_startup(struct drm_bridge *bridge,
++			       struct drm_connector *connector)
++{
++	struct dw_dp *dp = bridge_to_dp(bridge);
++
++	dev_dbg(dp->dev, "audio startup\n");
++
++	return pm_runtime_get_active(dp->dev, RPM_TRANSPARENT);
++}
++
++static void dw_dp_audio_unprepare(struct drm_bridge *bridge,
++				  struct drm_connector *connector)
++{
++	struct dw_dp *dp = bridge_to_dp(bridge);
++
++	guard(mutex)(&dp->audio_lock);
++
++	__dw_dp_audio_disable(dp);
++}
++
++static int dw_dp_audio_prepare(struct drm_bridge *bridge,
++			       struct drm_connector *connector,
++			       struct hdmi_codec_daifmt *daifmt,
++			       struct hdmi_codec_params *params)
++{
++	struct dw_dp *dp = bridge_to_dp(bridge);
++	u8 supported_audio_interfaces;
++	enum dw_dp_audio_interface audio_interface;
++	u32 cfg1;
++	int ret;
++
++	guard(mutex)(&dp->audio_lock);
++
++	/*
++	 * prepare might be called multiple times, so release the clocks
++	 * from previous calls to keep the calls in balance.
++	 */
++	if (dp->audio_interface != DW_DP_AUDIO_UNUSED)
++		__dw_dp_audio_disable(dp);
++
++	/* channel setup has hardware limitation */
++	switch (params->channels) {
++	case 1:
++	case 2:
++	case 8:
++		break;
++	default:
++		dev_err(dp->dev, "invalid audio channels %d\n", params->channels);
++		return -EINVAL;
++	}
++
++	if (params->sample_width < 16 || params->sample_width > 24) {
++		dev_err(dp->dev, "invalid data sample width %d\n", params->sample_width);
++		return -EINVAL;
++	}
++
++	switch (daifmt->fmt) {
++	case HDMI_SPDIF:
++		audio_interface = DW_DP_AUDIO_SPDIF;
++		break;
++	case HDMI_I2S:
++		/*
++		 * It is recommended to use SPDIF instead of I2S, since the hardware
++		 * only inserts the PCUV control bits in SPDIF mode. In I2S mode they
++		 * would have to be provided manually.
++		 */
++		audio_interface = DW_DP_AUDIO_I2S;
++		break;
++	default:
++		dev_err(dp->dev, "invalid DAI format %d\n", daifmt->fmt);
++		return -EINVAL;
++	}
++
++	regmap_read(dp->regmap, DW_DP_CONFIG_REG1, &cfg1);
++	supported_audio_interfaces = FIELD_GET(AUDIO_SELECT, cfg1);
++
++	if (supported_audio_interfaces != DW_DP_AUDIO_I2S_AND_SPDIF &&
++	    supported_audio_interfaces != audio_interface) {
++		dev_err(dp->dev, "unsupported DAI %d\n", daifmt->fmt);
++		return -EINVAL;
++	}
++
++	ret = clk_prepare_enable(dw_dp_audio_clk(dp, audio_interface));
++	if (ret)
++		return ret;
++
++	dp->audio_infoframe = params->cea;
++	dp->audio_channels = params->channels;
++	dp->audio_sample_width = params->sample_width;
++	dp->audio_interface = audio_interface;
++
++	ret = __dw_dp_audio_enable(dp);
++	if (ret < 0) {
++		dev_err(dp->dev, "failed to enable audio\n");
++		__dw_dp_audio_disable(dp);
++		return ret;
++	}
++
++	dev_dbg(dp->dev, "audio prepare with %d channels using DAI=%d\n",
++		dp->audio_channels, dp->audio_interface);
++
++	return 0;
++}
++
++static void dw_dp_audio_shutdown(struct drm_bridge *bridge,
++				 struct drm_connector *connector)
++{
++	struct dw_dp *dp = bridge_to_dp(bridge);
++
++	dev_dbg(dp->dev, "audio shutdown\n");
++
++	dw_dp_audio_unprepare(bridge, connector);
++	pm_runtime_put_autosuspend(dp->dev);
++}
++
++static int dw_dp_audio_mute_stream(struct drm_bridge *bridge,
++				   struct drm_connector *connector,
++				   bool enable, int direction)
++{
++	struct dw_dp *dp = bridge_to_dp(bridge);
++
++	dev_dbg(dp->dev, "audio %smute\n", enable ? "" : "un");
++
++	guard(mutex)(&dp->audio_lock);
++
++	dp->audio_muted = enable;
++
++	regmap_update_bits(dp->regmap, DW_DP_AUD_CONFIG1, AUDIO_MUTE,
++			   FIELD_PREP(AUDIO_MUTE, enable));
++
++	return 0;
++}
++
+ static void dw_dp_bridge_atomic_enable(struct drm_bridge *bridge,
+ 				       struct drm_atomic_commit *state)
+ {
+@@ -1732,12 +2022,22 @@ static void dw_dp_bridge_atomic_enable(struct drm_bridge *bridge,
+ 		dev_err(dp->dev, "failed to enable video: %d\n", ret);
+ 		return;
+ 	}
++
++	scoped_guard(mutex, &dp->audio_lock) {
++		if (dp->audio_interface != DW_DP_AUDIO_UNUSED) {
++			ret = __dw_dp_audio_enable(dp);
++			if (ret < 0)
++				dev_err(dp->dev, "failed to restore audio: %d\n", ret);
++		}
++	}
  }
  
- static const struct component_ops dw_dp_rockchip_component_ops = {
- 	.bind = dw_dp_rockchip_bind,
-+	.unbind = dw_dp_rockchip_unbind,
+ static void dw_dp_reset(struct dw_dp *dp)
+ {
+ 	int val;
+ 
++	guard(mutex)(&dp->audio_lock);
++
+ 	disable_irq(dp->irq);
+ 	regmap_update_bits(dp->regmap, DW_DP_SOFT_RESET_CTRL, CONTROLLER_RESET,
+ 			   FIELD_PREP(CONTROLLER_RESET, 1));
+@@ -1826,6 +2126,30 @@ static const struct drm_edid *dw_dp_bridge_edid_read(struct drm_bridge *bridge,
+ 	return edid;
+ }
+ 
++static void dw_dp_bridge_hpd_notify(struct drm_bridge *bridge,
++				    struct drm_connector *connector,
++				    enum drm_connector_status status)
++{
++	struct dw_dp *dp = bridge_to_dp(bridge);
++	bool plugged = status == connector_status_connected;
++	const struct drm_edid *drm_edid;
++
++	guard(mutex)(&dp->audio_lock);
++
++	if (plugged == dp->audio_plugged)
++		return;
++	dp->audio_plugged = plugged;
++
++	/* The audio codec reads the ELD on plug, so update it first */
++	if (plugged) {
++		drm_edid = dw_dp_bridge_edid_read(bridge, connector);
++		drm_edid_connector_update(connector, drm_edid);
++		drm_edid_free(drm_edid);
++	}
++
++	drm_connector_hdmi_audio_plugged_notify(connector, plugged);
++}
++
+ static u32 *dw_dp_bridge_atomic_get_output_bus_fmts(struct drm_bridge *bridge,
+ 						    struct drm_bridge_state *bridge_state,
+ 						    struct drm_crtc_state *crtc_state,
+@@ -1955,6 +2279,8 @@ static int dw_dp_bridge_attach(struct drm_bridge *bridge,
+ 		goto err_runtime_pm_put;
+ 	}
+ 
++	dp->audio_plugged = false;
++
+ 	enable_work(&dp->hpd_work);
+ 	enable_irq(dp->irq);
+ 
+@@ -2049,7 +2375,13 @@ static const struct drm_bridge_funcs dw_dp_bridge_funcs = {
+ 	.atomic_disable = dw_dp_bridge_atomic_disable,
+ 	.detect = dw_dp_bridge_detect,
+ 	.edid_read = dw_dp_bridge_edid_read,
++	.hpd_notify = dw_dp_bridge_hpd_notify,
+ 	.oob_notify = dw_dp_bridge_oob_notify,
++
++	.dp_audio_startup = dw_dp_audio_startup,
++	.dp_audio_prepare = dw_dp_audio_prepare,
++	.dp_audio_shutdown = dw_dp_audio_shutdown,
++	.dp_audio_mute_stream = dw_dp_audio_mute_stream,
  };
  
--static int dw_dp_probe(struct platform_device *pdev)
-+static int dw_dp_rockchip_probe(struct platform_device *pdev)
- {
-+	const struct dw_dp_plat_data *plat_data;
-+	struct device *dev = &pdev->dev;
-+	struct rockchip_dw_dp *dp;
+ static int dw_dp_link_retrain(struct dw_dp *dp)
+@@ -2266,6 +2598,10 @@ int dw_dp_probe(struct dw_dp *dp)
+ 	if (ret)
+ 		return ret;
+ 
++	ret = devm_mutex_init(dev, &dp->audio_lock);
++	if (ret)
++		return ret;
 +
-+	plat_data = of_device_get_match_data(dev);
-+	if (!plat_data)
-+		return -ENODEV;
-+
-+	dp = devm_kzalloc(dev, sizeof(*dp), GFP_KERNEL);
-+	if (!dp)
-+		return -ENOMEM;
-+	platform_set_drvdata(pdev, dp);
-+	dp->dev = dev;
-+
-+	dp->base = dw_dp_probe(pdev, plat_data);
-+	if (IS_ERR(dp->base))
-+		return PTR_ERR(dp->base);
-+
- 	return component_add(&pdev->dev, &dw_dp_rockchip_component_ops);
+ 	res = devm_platform_ioremap_resource(pdev, 0);
+ 	if (IS_ERR(res))
+ 		return PTR_ERR(res);
+@@ -2386,12 +2722,26 @@ int dw_dp_probe(struct dw_dp *dp)
+ 		return ret;
+ 
+ 	dp->vsc_sdp_nr = -1;
++	dp->audio_interface = DW_DP_AUDIO_UNUSED;
++	dp->audio_sdp_nr = -1;
+ 
+ 	bridge = &dp->bridge;
+ 	bridge->of_node = dev->of_node;
+-	bridge->ops = DRM_BRIDGE_OP_DETECT | DRM_BRIDGE_OP_EDID | DRM_BRIDGE_OP_HPD;
++	bridge->ops = DRM_BRIDGE_OP_DP_AUDIO |
++		      DRM_BRIDGE_OP_DETECT |
++		      DRM_BRIDGE_OP_EDID |
++		      DRM_BRIDGE_OP_HPD;
+ 	bridge->type = DRM_MODE_CONNECTOR_DisplayPort;
+ 	bridge->ycbcr_420_allowed = true;
++	bridge->hdmi_audio_dev = dev;
++	bridge->hdmi_audio_max_i2s_playback_channels = 8;
++	bridge->hdmi_audio_i2s_formats = SNDRV_PCM_FMTBIT_S16_LE |
++					 SNDRV_PCM_FMTBIT_S20_3LE |
++					 SNDRV_PCM_FMTBIT_S24_3LE |
++					 SNDRV_PCM_FMTBIT_S24_LE;
++	/* No OF graph port for audio; DAIs use #sound-dai-cells */
++	bridge->hdmi_audio_dai_port = -1;
++	bridge->hdmi_audio_spdif_playback = true;
+ 
+ 	return devm_drm_bridge_add(dev, bridge);
  }
- 
--static void dw_dp_remove(struct platform_device *pdev)
-+static void dw_dp_rockchip_remove(struct platform_device *pdev)
- {
- 	component_del(&pdev->dev, &dw_dp_rockchip_component_ops);
- }
-@@ -150,8 +181,8 @@ static const struct of_device_id dw_dp_of_match[] = {
- MODULE_DEVICE_TABLE(of, dw_dp_of_match);
- 
- struct platform_driver dw_dp_driver = {
--	.probe	= dw_dp_probe,
--	.remove = dw_dp_remove,
-+	.probe	= dw_dp_rockchip_probe,
-+	.remove = dw_dp_rockchip_remove,
- 	.driver = {
- 		.name = "dw-dp",
- 		.of_match_table = dw_dp_of_match,
-diff --git a/include/drm/bridge/dw_dp.h b/include/drm/bridge/dw_dp.h
-index 25363541e69d..20391ce8561a 100644
---- a/include/drm/bridge/dw_dp.h
-+++ b/include/drm/bridge/dw_dp.h
-@@ -9,6 +9,7 @@
- #include <linux/device.h>
- 
- struct drm_encoder;
-+struct platform_device;
- struct dw_dp;
- 
- enum {
-@@ -22,6 +23,7 @@ struct dw_dp_plat_data {
- 	u8 pixel_mode;
- };
- 
--struct dw_dp *dw_dp_bind(struct device *dev, struct drm_encoder *encoder,
--			 const struct dw_dp_plat_data *plat_data);
-+int dw_dp_bind(struct dw_dp *dp, struct drm_encoder *encoder);
-+
-+struct dw_dp *dw_dp_probe(struct platform_device *pdev, const struct dw_dp_plat_data *plat_data);
- #endif /* __DW_DP__ */
 
 -- 
 2.53.0
