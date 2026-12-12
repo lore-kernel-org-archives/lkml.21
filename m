@@ -1,69 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797048040;
-	b=ns6YA75m9vBX2UsiB7E3MxSlQmmVg6KbyGHr21PEuHzmt9h73EII8a4nvPwDst+YRUmC
-	 DXi0UFD6BryCA5U64gn9J9AQ/n5oWDMDxrnCjFUwk8GftXVUKCmBo8oAKpF2kEFFxGuuK
-	 Gsveay9oHm+uFGNxsVXpGczmrw2v33b4tRATuww491Y5fUd7/9ryeVrrjMOihOfI3+v9R
-	 wBkokzptKx3v+7EezgLJLWxb5PnX1pLf74DytRXKwcbYcdeOPezP5i95bsaPK47N2Xpe3
-	 FHNOLaiVGw4hO1mwlwRyWe7fWKiOj+KJZjsMN8w79Dztq8Tt6FX/k1JawIjZfv5hv/g==
+	t=1797048135;
+	b=anVUXH9xbDYAOhi9MkgI6UkxdyD8hGUEEPFZBq325dmYeVLVzbicaAWeXtgSzNpSGK1M
+	 rr4q5tYi+zY/bAGEQTcYW2OWhhzQVSGhseoUR2SfSDryV34s8WTTGwhHy5Zf/LyvZYLsw
+	 gs2JwsXbNmsRSqokfJd2qhKIDD9rCnv5/67cLyXN8KU1eVhoQtY5XgK9iPPB3BXXQLHzs
+	 0HMWsXr7e2UH+2+rGkaNOEr7XtI7064hcDLDnQfd0V9oT6Gdartm08+cN+YMDeaJ0ZzZk
+	 cK7u5yXKIT5YbMUgWscpjgXlfb5vHVWMtN914e51eM5IfU7svmopAQoLO5XfHas8h9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797048040;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:MIME-Version:X-Received:
-	 In-Reply-To:References:Message-ID:Date:Subject:From:To:Cc:
-	 Content-Type;
-	bh=4yPEHpYAU1V6JHBEZDZOr/FAYguEwEM/NjgKK+XFSCA=;
-	b=TImL8likQAYrlrs74s4ODh5+ITw3IbVbMPdfwP93E20bej4DUzhcGCTcifkS3Z0QAbjh
-	 YRBCX+rgRf915TVoo4x70TPxhaWlU8BX20DuWd/RUZuJDAfTyPExO6eZHrSRH1HLlupOy
-	 rFUCeELaQdleYpumeHOVlX5KSXUP+LZY3xa9+MF3uLuaqzhMZNFQdxQenlhRnPN98vn8i
-	 9HKdfppyCNhOruNpXy8gB0DlmeUNyqEeAuMOa9sXPz9bBYfBRA8WLAZrm7uN3Si6AuUy/
-	 /9XzzP72jSiU4YZfITNcmE0Gq48dZchsLwLk3K0En3PG6sCIVnaPh9KgEEL/f3zS6zQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797048135;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=yeQDbfYG1PtDpRwO23sVHgRy4icHR1xtUivYLMmNCxs=;
+	b=SW3whX4oqS6A+sFwD1L4voQyHgOl6s4mgm74WujEcJ6LhFsr3HaYsoo2fybrL3fyP0OC
+	 S+RnLhoq+u+2DTQec3sSpYBU6CXqBPiQebra+uNfV7TY/qj0a4p5651mzuF9j84gVpgoy
+	 J5wHTTZsu4IAcFbWZlZRdwRNrIkZVLM9+Ox2Y7YulWu3uh5U3Un/uvdM4DPJ970251HoT
+	 0SR/RJOuES//cJ5VEf3qI6Kc73HQzDIxGoMjhvGvncnUM/RlA9rEe1g+6Cz2uC0hkIJiS
+	 ZxNLM26Oyc1j0BryGrsgt7zhN25QhuEK/zdz5OIZT21W0S9D2BV0lMhHYGgkF2GPfpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=b2LDMwCK;
-	arc=none smtp.remote-ip=209.85.216.70
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=enhVFw63;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4765606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 04:00:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4765606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE953606A31A;
+	Sat, 12 Dec 2026 04:02:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE953606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=b2LDMwCK
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b42c3dba96so2228746a91.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:00:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797048039; x=1797652839; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:date:message-id:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=4yPEHpYAU1V6JHBEZDZOr/FAYguEwEM/NjgKK+XFSCA=;
-        b=b2LDMwCKmR01nPCqBmOn15tRFnWIlFPK0oTt+kv+ZJwYhExPnw2GoSmuapCmc+93TB
-         jh/S9qSSKKFLgdWH/3js+cEHwv6AUaFHeiY13tCsKA44qPcoBp2X+rOhOsnuZnctMxdo
-         Y+PvzMRV+oT0MTbdAKG2d9fIcE6iksYdRi6tV72j3goMu5EZmvSPLJ8yXrCZkFost/kH
-         AZxmjL3GgsyizQMriHDZGB1nRAUqlf8M/kNqEwiP+CDWzbb/qw5fQHL1JDp7HTC2YHIk
-         nVA1sredUbLa7meWnPLahgwqM5OpEB4xXJqh3ikMHDUnw1bTyjwDWzahyigpKpdCJk40
-         pyvg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797048039; x=1797652839;
-        h=content-type:cc:to:from:subject:date:message-id:references
-         :in-reply-to:mime-version:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4yPEHpYAU1V6JHBEZDZOr/FAYguEwEM/NjgKK+XFSCA=;
-        b=ZtAX9+BCCQHrgPJbRJFc5Bq1qhwtWyJHiOCI8z3gICszDVBi0AKLKcOk3Btp5lpY7R
-         fh7Fc40AiMnuu99aBj3tLuYeI2vrgaCGAz5qDGsvBJ4m20aqscOtvBOZ1vnNot+N6Cxy
-         ZOw1aSHF8ITA1nY7TAAkyxQmhzTl9jWaKkNyRy00hWgyOfio0+D0t2qQubVAtdWdVB3D
-         XWD/X36BUHFx+GcQCRbQrn1RBwjX4Z3203LkF45AkbcWqi967uHJzfvwm2XbZ2hAt9HI
-         TXxV4gqxAhx+5Dr3V/zBjIaDSBjaJ0C66vk+WLBFLTi0p+kSVppcm7YTkSdx2NBVtJ4V
-         29KQ==
-X-Forwarded-Encrypted: i=1; AL+hErHZoIv4LPtmHod6a8C5F9rpB6Yx1GoSJJYhmiq/kh2ku7zigASv7yGhUkrvRlRvUP9QIdC3uPDWEiP7ab8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGuloGpaPBLkj4KMWALXLVOncm5xrU73FDhEWB391jjnLiId7Ox
-	vFwkLk156dGRMHSL6oizzmMHbKfs+nxDQ8TVEGQ6TZ8NdNL0h3rIEqsIGhrtnGYAYIxahxOfzPq
-	AdhGwzmKGHGTO77gMzui0jA==
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=enhVFw63
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ye
+	QDbfYG1PtDpRwO23sVHgRy4icHR1xtUivYLMmNCxs=; b=enhVFw63Y6eZi/NOb5
+	7V7Tg8RqWMBLsnXMHq1VQ/G4TMV2UUAa8gWUpV+JSCOkRHqTSce77EuizsN6MUrs
+	om7kbqL7Gp3bHeLRHWCCYeuypW+BZhlQ0zlWKOYTXkEoXXgzJ2icvu9seqvmfXlF
+	R8zNx+o4oVk6miwPk4+kTDnuk=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgD3n345xxxr8KajKA--.19285S2;
+	Sat, 12 Dec 2026 12:02:01 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Sebastian Reichel <sre@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] HSI: hsi_char: separate reader mutual exclusion from RX completion flag
+Date: Sat, 12 Dec 2026 12:02:01 +0800
+Message-ID: <20261212040201.44333-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,68 +59,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: from pjyt4.prod.google.com ([2002:a17:90a:e504:b0:3b4:3d61:7517])
- (user=ericchancf job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:1646:b0:3b5:8f72:e47d with SMTP id 98e67ed59e1d1-3b8ba7e28a7mr4245052a91.48.1797048038853;
- Fri, 11 Dec 2026 20:00:38 -0800 (PST)
-In-Reply-To: <sashiko-outbox-264408@kernel.org>
-References: <20261211191316.1122535-1-ericchancf@google.com>
- <20261211191316.1122535-3-ericchancf@google.com> <sashiko-outbox-264408@kernel.org>
-Message-ID: <18f065ab8afd178a.3137322e31362e3134372e313234.1f41ed.0000sendgmr@google.com>
-Date: Sat, 12 Dec 2026 04:00:38 +0000
-Subject: Re: [PATCH 2/2] coresight: tmc: Add support for Embedded Trace
- Streamer (ETS)
-From: Eric Chan <ericchancf@google.com>
-To: Suzuki K Poulose <suzuki.poulose@arm.com>, Leo Yan <leo.yan@arm.com>, 
-	James Clark <james.clark@linaro.org>, Mike Leach <mike.leach@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>
-Cc: sashiko-bot@kernel.org, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, coresight@lists.linaro.org, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PCgvCgD3n345xxxr8KajKA--.19285S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWF45Ww1ftr4xtFW5GF43GFg_yoWrXFWfpr
+	WUGay5ZF45JFZayFW8Wr45ur18trWxXwsrXrWkKwnxZ3W3ArsYyFyrCa4rKF4DArZ3Ar4U
+	KF15Kr4Yga1jqrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j6GQDUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hnhMmscxznDlQAA37
 
-On Fri, Dec 11, 2026 at 07:28:49PM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> Can tmc_shutdown() and tmc_disable_ets_sink() disable and disclaim the
-> ETS device twice during kexec?
->
-> tmc_shutdown() calls tmc_ets_disable_hw(), clearing the self-hosted
-> claim tag while leaving csdev->mode as CS_MODE_SYSFS.  During arm64
-> kexec, device_shutdown() runs before machine_shutdown() offlines
-> secondary CPUs via coresight_dying_cpu() -> tmc_disable_ets_sink().
->
-> tmc_disable_ets_sink() then calls tmc_ets_disable_hw() again, even if
-> csdev->mode were already CS_MODE_DISABLED.  The second
-> coresight_disclaim_device() hits dev_WARN_ONCE("External agent took
-> claim tag") in coresight_disclaim_device_unlocked().
->
-> Setting csdev->mode to CS_MODE_DISABLED in tmc_shutdown() and skipping
-> the hardware disable in tmc_disable_ets_sink() when already disabled
-> would avoid the double disclaim.
+hsc_read() uses HSC_CH_READ both to exclude concurrent readers and to
+indicate an active RX request.  When a hardware break arrives,
+hsc_break_received() clears HSC_CH_READ before hsc_read() has finished
+dequeuing and copying the message, allowing a second reader to enter
+concurrently and later having its HSC_CH_READ bit cleared by the first
+reader.
 
-Hi Suzuki, Leo, James,
+Introduce HSC_CH_RX_PENDING to coordinate RX completion and HWBREAK
+flushing while keeping HSC_CH_READ strictly owned by hsc_read().
 
-I verified this Sashiko report and it is a real issue during arm64
-kexec: device_shutdown() -> tmc_shutdown() runs before
-machine_shutdown() offlines secondary CPUs via coresight_dying_cpu().
+Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
-Fixing this cleanly for ETS requires both setting CS_MODE_DISABLED in
-tmc_shutdown() (skipping the second hardware disable in
-tmc_disable_ets_sink()) and tracking a shutdown flag in tmc_drvdata so
-concurrent enables on still-online CPUs cannot re-enable the sink after
-tmc_shutdown().
+Fixes: 4e69fc22753f ("HSI: hsi_char: Add HSI char device driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/hsi/clients/hsi_char.c | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-While auditing this path, I noticed ETR appears to have the same
-pre-existing issue in tmc_shutdown(), where subsequent CPU offline can
-re-enter tmc_disable_etr_sink() (and tmc_update_etr_buffer() in perf
-mode) after tmc_etr_disable_hw() has already disclaimed the device and
-cleared drvdata->etr_buf.
+diff --git a/drivers/hsi/clients/hsi_char.c b/drivers/hsi/clients/hsi_char.c
+index a31cc1466..f6afab263 100644
+--- a/drivers/hsi/clients/hsi_char.c
++++ b/drivers/hsi/clients/hsi_char.c
+@@ -52,6 +52,7 @@
+ enum {
+ 	HSC_CH_OPEN,
+ 	HSC_CH_READ,
++	HSC_CH_RX_PENDING,
+ 	HSC_CH_WRITE,
+ 	HSC_CH_WLINE,
+ };
+@@ -227,7 +228,7 @@ static void hsc_rx_completed(struct hsi_msg *msg)
+ 	struct hsc_client_data *cl_data = hsi_client_drvdata(msg->cl);
+ 	struct hsc_channel *channel = cl_data->channels + msg->channel;
+ 
+-	if (test_bit(HSC_CH_READ, &channel->flags)) {
++	if (test_and_clear_bit(HSC_CH_RX_PENDING, &channel->flags)) {
+ 		hsc_add_tail(channel, msg, &channel->rx_msgs_queue);
+ 		wake_up(&channel->rx_wait);
+ 	} else {
+@@ -280,12 +281,15 @@ static void hsc_break_received(struct hsi_msg *msg)
+ 	for (i = 0; i < HSC_DEVS; i++, channel++) {
+ 		struct hsi_msg *msg2;
+ 
+-		if (!test_bit(HSC_CH_READ, &channel->flags))
++		if (!test_bit(HSC_CH_RX_PENDING, &channel->flags))
+ 			continue;
+ 		msg2 = hsc_get_first_msg(channel, &channel->free_msgs_list);
+ 		if (!msg2)
+ 			continue;
+-		clear_bit(HSC_CH_READ, &channel->flags);
++		if (!test_and_clear_bit(HSC_CH_RX_PENDING, &channel->flags)) {
++			hsc_add_tail(channel, msg2, &channel->free_msgs_list);
++			continue;
++		}
+ 		hsc_msg_len_set(msg2, 0);
+ 		msg2->status = HSI_STATUS_COMPLETED;
+ 		hsc_add_tail(channel, msg2, &channel->rx_msgs_queue);
+@@ -434,8 +438,10 @@ static ssize_t hsc_read(struct file *file, char __user *buf, size_t len,
+ 	hsc_msg_len_set(msg, len);
+ 	msg->complete = hsc_rx_completed;
+ 	msg->destructor = hsc_rx_msg_destructor;
++	set_bit(HSC_CH_RX_PENDING, &channel->flags);
+ 	ret = hsi_async_read(channel->cl, msg);
+ 	if (ret < 0) {
++		clear_bit(HSC_CH_RX_PENDING, &channel->flags);
+ 		hsc_add_tail(channel, msg, &channel->free_msgs_list);
+ 		goto out;
+ 	}
+@@ -443,8 +449,9 @@ static ssize_t hsc_read(struct file *file, char __user *buf, size_t len,
+ 	ret = wait_event_interruptible(channel->rx_wait,
+ 					!list_empty(&channel->rx_msgs_queue));
+ 	if (ret < 0) {
+-		clear_bit(HSC_CH_READ, &channel->flags);
++		clear_bit(HSC_CH_RX_PENDING, &channel->flags);
+ 		hsi_flush(channel->cl);
++		clear_bit(HSC_CH_READ, &channel->flags);
+ 		return -EINTR;
+ 	}
+ 
+@@ -463,6 +470,7 @@ static ssize_t hsc_read(struct file *file, char __user *buf, size_t len,
+ 		hsc_add_tail(channel, msg, &channel->free_msgs_list);
+ 	}
+ out:
++	clear_bit(HSC_CH_RX_PENDING, &channel->flags);
+ 	clear_bit(HSC_CH_READ, &channel->flags);
+ 
+ 	return ret;
+@@ -643,6 +651,7 @@ static int hsc_release(struct inode *inode __maybe_unused, struct file *file)
+ 	hsc_reset_list(channel, &channel->rx_msgs_queue);
+ 	hsc_reset_list(channel, &channel->tx_msgs_queue);
+ 	hsc_reset_list(channel, &channel->free_msgs_list);
++	clear_bit(HSC_CH_RX_PENDING, &channel->flags);
+ 	clear_bit(HSC_CH_READ, &channel->flags);
+ 	clear_bit(HSC_CH_WRITE, &channel->flags);
+ 	clear_bit(HSC_CH_OPEN, &channel->flags);
 
-Would you prefer that I:
-1. Keep this series scoped to ETS only in v2 (fixing the shutdown path
-   for ETS) and send a separate fix patch for ETR, or
-2. Include the ETR shutdown fix as a preceding patch in v2?
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
 
-Thanks,
-Eric
