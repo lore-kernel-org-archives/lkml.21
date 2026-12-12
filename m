@@ -1,105 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.244.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797102354;
-	b=CCbKLCgs67mXzf+V+YfQT+0N/RvBe1w/BAnfiy89NX7dNl3DzUOrSzXxvpyXi/gV+FpZ
-	 Qu1xW3zVXU+Z8Y4D4AnZMzxhcOErW0X19s3c8eEJ7B/SNvIL5VofP99CuZ+QKNSJ3wjbp
-	 dFvFPIbWj9nyS34rAJWjHGPYsJDYn6f5/2EwmxL1f3rXj5Ma8PBgTvdVgnvJTkNJ65958
-	 M4X+iFsQhXulozoH/9CLgSCcnDrK1vVIa5RnM3uGQn0ZK8LpejWoYAWLWhztAzN4zGAgZ
-	 T14V7DW09AR8NM1JrnGhmZNWWd20b3LcKq/w6anD9nEOuCCWTloibGRlKQUZ/fD/Lfg==
+	t=1797102373;
+	b=EfCT+ZrMA/knoLBXQTZlltu2SMIErgphRqZ9Ili9HWnQOy7OZJQyGAygDD7KISUYp9qo
+	 RlrBVrvrguuV+AMcuEFY5dcDK5N5WUcioP3epT1q2yaP4Cb2lSAjNJmjKRzLEQc6MK5i5
+	 imEMM5fF3kY3U0G/MV2dY0L//QtNQmH5MlOlvJOnGOHORTeETyq4+i+3BpM0sci9M1Twz
+	 /8tcXU64h8Laa6UWIbwuN+UZEPnKmfGgwqBdVdj728pRdZu8Io8td/Y8KinJ8lIzEfrO3
+	 n6J9xSWL2+1mfWaH7GOFc1VlemEzqUwcEA/48MFg/cj9VY9K3SXv6b4agryt3lglLWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797102354;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797102373;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=93UvS1IU2mU8/MW0I2hXDoNBe2+rdVkysdOEWXMd7og=;
-	b=iVmojdKbtdodLZy0+ETN/Xd7UA/XxIgGvduEIeywaJ7rhDkLg02AsqLVcCiz4TVw77EM
-	 kGdlbLk/lo85s/7Vr5lqqtXnO5oGFtRCzyx90ws8e77gUWokLUgVMg3kYWn3Q3gs7f/OQ
-	 6ewVRxZulERmkmY9/blAh0ohMl7zRFl6wRwssllADQLJjRjmC1AcfktLyiUSnpfc3e41C
-	 gTjnBBizGn44FWB3iLGDa3tXrGOF2PGqdZXvH+n9ir2wT7CRJbFyZCrA89D6ILDDMUeNH
-	 rRJmbEpWFGiYZWMUOgNqmOEAQMH/rm++iuWryLkL9AiO1k6hdIJbOJNk8zvL7dECLLQ==
+	bh=Xo5JEqYhrYKcvRNtRUOoBy4xhpoEQf73SlDN4F+PiCI=;
+	b=l4NxKdh64k2rvgXmyR9PtSOLUMsHOEdaq/6jfPpVuh1gFrCNAcGZY75LJtuaXaKS9Inr
+	 ioMPWnI+zKwoZU1n6cF0p2dIDYvTlNLjOqkdYR87aNgyTmb9IX6YSzZJ8gYwOilxNVlXz
+	 ABaOJrhznXO4fArGUDERmwG0j9H9eAfPNQ32OuCyScYguYzpF7tCf3goGK6sBWpXlqziF
+	 v6N8SsQ/jjzwdDTjfJS9zHY26OwvQtCld8fa0XTUBwo0fgjhs7byCDjUVBfMq/rOHRy2L
+	 QJJmPHx1nOqIIsifp1dT8N4BGkMt0By9q98MPnaXfgr9uMF/R6xn7x/Soanm/QC1pKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=FgNUM4Hc;
-	arc=none smtp.remote-ip=106.10.244.83
-Received: from sonic309-20.consmr.mail.sg3.yahoo.com (sonic309-20.consmr.mail.sg3.yahoo.com [106.10.244.83])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DNwGnwTB;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2668A606A31D
-	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 19:05:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2668A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED591606A31D
+	for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 19:06:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED591606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=FgNUM4Hc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797102352; bh=93UvS1IU2mU8/MW0I2hXDoNBe2+rdVkysdOEWXMd7og=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
- b=FgNUM4Hcy+CAYdc9GzX2Msp5HKMIFHbXpeZZ18xbILq27k22+viN94VBm42vcI79twY4c5RINxV
- 6PyuxOqiBstxo9VE8wdHQp+ZTfYikcNu1rs40IcQS7F4o7NNxmuNxx9YspID0GM8FvZfLLTD9/nOT
- sjw6Trj4uPeBpvkNPKwm5vFGPWpTWOIgZ9CgOmu08k5V9niLSwA4nXqpnvBb12XJHIpk9KR0YY0cN
- iX4mf3QW+vYESTwtn5fUqOgkMdYA0u1koBsEa52VDXhwSJa9/YrrBp59lpupaApiPB5fIvgEpuFS0
- 5FoG52yt80KMuuSj4fzuaMnsfUOk2mwdnuWg==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797102352; bh=iQRdXekzr1hH7wcf19EnHj+IgE0MMyWZrMS6NaYFF+3=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=rREHACCAaQHJgCje9yjVgaQc0Vt
- bqw4rsCpPGFZ/2V2RW97C93lezOkX7MJzW/yTUrSoUmxFjUpXSwBlFZK/EKFXU8ksdMOYzjyckFk7
- LnQSKcCp9RMkzR1MecFJNvvnqb0ODqTaBuwEdAzkmWlUZqoypRgnM3VtGESnAG0Og5uI29pVL6sX/
- OslodYOVpbN4ZIU4k4oWjQOs4NZQIxAkjiVDEsjw3gqi9i7m11VHQQxae6pakRfdPMWJBUGlOXiiv
- /hqcaKmq8IZyQ0rMnmKlLTf4UNB0jyahkIQ/rtHdvcCmS6WRyw6QqUxF7q+2GQ4h8c1dIsJ2b8IKM
- vH+xQEQ==
-X-YMail-OSG: xI8pV94VM1nYTMmXLt.8G356CmrvoOKf0ybY17v7FKbYKVAbb2Go9RPFMjcNJ5N
- .mG56qpFVLWLkjcJC6B.pmjtpxciJxBTvCIjf7Ct9nxLL.DwnIXwEq4dekD7huQOnNlh2txQOle5
- ky6WZfiIj9yJLLFKKL7oBggIDNsFA67OB5PC86e2Flrrxl8zjtTWDYC0cvVeh2rNZFLghl1_7lx9
- 5MyNYooTw9Qrc.VWTOp6JORq10Qwv7lxxSgY69E3oM8WlqJbfKdSXv50O5EDJB57xN2_aroP.Lzh
- 0XGjkUAhhuO3rfkt1QezIIIK0vt9UZFxvthwKvvYwzEXjF96d79.NB0FemaOQdNjOIIdwRLKf797
- H8HzGTUcVsA6EZO0jBQbmK.Supobnrj9xrZ4cJiAb5hZi.WrEmPcC8q.ArPnkAHynQ4v3O4LKHOw
- 8zopAgMasdO5uqo4SqKGzVY.KRyoJbwyIupCQa1eoLtuguHVpc6_zv8zzQltFySbAPg7W4octcVd
- sJdHLJC3KO7CH8kmyfcnyuNEx48X5tlZlm7ObgglyxWz.e_QSjKnNxbBb.S9vYtBFhp7r471MfLa
- COO522FE2UeO4XUQAPZ4UpCZnr5dDJKSvQVtFvGJOcC3_eoe_9C35JfnV25O4GjL8UeE2L08yxIA
- PE30210FkeYoYCzr0sRglPdaN27vZLTLZbCmKaidU_N45hnOEfHdG8jEIPQmxZ0KiA5wmey34XSy
- cURFrejCozvN4YA7urJ9ZX4D3o5MDrFvGZzMtKgiN8lNDlguI.7V9hWNt95_Em42CPzttfNp0y30
- NHrD3DUhJfvNLStGNyAp3vHFzl7dHnGvn0UQxXlahF.vW_gD9spFkCk28T8s9zNdnnNjDCh_XiIM
- oqA7Yzb6tvpUQRjP4kDO2QeoVS4OYQHNK1E7dLy7VGGKsK.YgZ.tqo81mJS7JvsnFBmBBVArLnep
- K1vk5tOePGvMgcTK2KwkWqbQ19jL7E0q9H6TGG4asmmcyA2TF6oTxG_gcqzpCEqPoJ0Vm8Tjj.Tn
- CBq65cIMWCBBwcih.CFkgj9w5Qcmfdv29gsgFo1uUEnZlf.LevjjeyizRKxlhj83zQ68XGOua8n2
- Y0PKN9MZHgYFMqrBjUcPtkTrUjgD7z_wMRMgtQkFhsrfPmYRNjsaGhdIE20fXB0r7wYsM5QDTmGT
- lF4wjeQeOIQYEX6tFSDr3UWWDZePQid71K22uRgRuj.mNElLpOMsKqrYLO3AhggEGRdjUfurg_8U
- 6jtiuM0u_GZwBCW1AwWgkVIz3wwXX9Zg3Jk5AMc307amyVYZlou8jNnlhsj9M.PhYCXlf0fFZLyY
- pW5wPQLd8i.Ijl9XA_s9DVFIR3v8aZjBYDmt0m5rbZ5Rqt1A.umqhYrchFrSFAe2DHB_JKC1KEK0
- 1sd0aE8aLRizgKVzLn1Oeu8p_w0d1bgtzcEeP6mqeZmWzAh9hR0PvopEW122Jn1D7LJCEMQNLBAM
- IZSv3eiU40j7W8zS3l17b4ZlEXjnNUgb4Du4QziVgeqDqExc73XCrkfd4KqyC9OaE8SSNjqpTMkZ
- i16ok7qbVx59h62Nu6SiWhtxGkA7o3JC.V1xLYU508ts3JuNt1WuGoPhkRLk3pTl0at9gb7Ac7.K
- zDtflzPbx9MD7qftoBjc5aJux7hR9qBA6U8nvolTNxv3s01o0p_aDZC7U5uZGMb4XcTUEfk2E37u
- DnOEcTBqzEDtYPvcyfjLxx4hCp5pXIXoaB7b8EzsV2BDP2fZDAJnzxArJ5FNPx2UCL1AcmvaNvAB
- 97Aej0OnmCCUidrN4P4VubHuNfK47jyUTL_7Y3pWCObTZZtzbONlCZoDAXkpGZDLjHUL96abBYfP
- XcHf4FsEwcSaDkoaWJ0j1DKWhA7JU9PU4VUQg.0O7QLOUzqjZ7PkXFNQAMXXZ1IvWMK_ldBW2lFF
- zutfrNCo5Divg4xkybxPh4H32D5eQuG2StZVTCUkfAEex_5vRLnMpjDJ1kEstN1xNuvsx4McY03O
- W7KW3hd09cviHXLRni4VWiJJnneQTWNeB6MoIURU1d2shPw1MmJ5MrA6lmhmF675_ciKn0SPAxov
- FQ9ToGC9_jj2NbW2gcuIXhvG5B3rNGmwqIUz9FFBwBs_O7yXmu3gZA6r5B4ZMP4ufnAauS7YwdWV
- 0GfV28HoEiWafTdrCMHpgeeYcPR8i7yqvMOMtGWpOH4CFnGHX3F.r6OLbYU7AqBZ_zviEtZhLjtd
- 5zyh_D4hA17ocToylryNehYTyUzrDQ.ep20FCVqg-
-X-Sonic-MF: <venkat.yadlapati@yahoo.com>
-X-Sonic-ID: 62845ace-e8ba-42ec-afc9-42a782642700
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic309.consmr.mail.sg3.yahoo.com with HTTP; Sat, 12 Dec 2026 19:05:52 +0000
-Received: by hermes--production-sg3-5ff9d6888d-cf5wf (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 98d64f74fdd96e1e4db6e6addb7c1b6a;
-          Sat, 12 Dec 2026 19:05:50 +0000 (UTC)
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Lee Jones <lee@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH v12 5/5] mfd: Add support for MediaTek SPMI PMICs and MT6363/73
-Date: Sun, 13 Dec 2026 00:35:30 +0530
-Message-ID: <20261212190545.1225832-1-venkat.yadlapati@yahoo.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260511101355.122478-6-angelogioacchino.delregno@collabora.com>
-References: <20260511101355.122478-6-angelogioacchino.delregno@collabora.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DNwGnwTB
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so16322695e9.1
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 11:06:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797102371; x=1797707171; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Xo5JEqYhrYKcvRNtRUOoBy4xhpoEQf73SlDN4F+PiCI=;
+        b=DNwGnwTB/sZ5STXOPA/Z8lC7+gZpepLcOUNZSUrAqoMVWg1tZELEGZQtLKKSIef/yw
+         B46i9FANCv31kRwurfUfT+3LpazosD4rDaz/zvBvp1waQfydC5Ipjt1FH0qXJZUEh6VU
+         IL3+5jP3siCfoqXW414oDzblcRKS8Mz54efMMAZ19TNaxps2ArBMIgLU/9K5iOjFCSRQ
+         OKTEe+X8adxJXzlnNH9Q5H6JTURnzj4CJhBPCidlbgcepp4wkIA7mb7OdjpkQze9hxsA
+         ICbLnRQvx0IVvkE13GJgN6fmgLz6XINXeOFX4FAIwsjtTNdM/UsDzmtf8cK5x6ZEvWqK
+         /AcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797102371; x=1797707171;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Xo5JEqYhrYKcvRNtRUOoBy4xhpoEQf73SlDN4F+PiCI=;
+        b=0YumCu5B3rTGsUCMP975vUtCNr6W5K+qhUrn8zPA07x1OTI/UB2THKmqur6g05MtTW
+         A3jxkyKaw4Zge2lWiQQAFYoO2h+kq7mzDJRechuXhurjkxK8uHk/bbQYlfsOB1Zd+2qR
+         TNoDajORTftpk8Wk0rIDSqtZXQClBgSxiuoMtCnrbGwc/weYfCuVXEspj2LrKn8R79Cq
+         O4QnvJVo0tX3BkqIh3fREv1FYN7iu459pSNCcf8lTMMMG7iwKhPuSgyMhE5ckrETmfHf
+         SE2bLjKCAOdfG+IqCGchDAJc8eoFYH7VNEDH9FF0290YsqOyt8F0xBfJOkOFjHNhrpol
+         Vi/w==
+X-Forwarded-Encrypted: i=1; AL+hErG9Wtv2OdIaB4DC7vyiQtWd8STYQv08B7fxWfTmcfhNmhXGJmcd/TvUSf9fVuvu/DIp/LVzXFwI2IHimns=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Db64wwj1cvN7zrR7T1j8ZuXPynhwj2Z8bK+7+zi54IYnT+J4r
+	oHm3LwyGzgMHT8qXBpaosFiDzNag21Pa7yp5w+BRrv6JqusjPU1CSfAW
+X-Gm-Gg: AZFdTZdUneGoiYPnKf27tLW/PKY6W6lAMpRWWVQE8108YmK6u03vpM2v+5nvgkmfg9+
+	9fht/P9l4fC5t+iTZUGlzS9u74ApUWXaNHbah6uP94aMJu+5/ggflEnR7tf90paZvZYiJn0UH5J
+	JijJyiQjSysAoi4AJ+K84pVZ/1vvBOAs8HyE1q/BjDT/bGkyH0BjJcc0zQtboACef/WxlTwg3WC
+	FdtDVH9nwn41ZcWyGsp00GaRlfHiEouFhdSJuZornA73/fezdkAxjuLhHgV+vL3somw/zQgIoFd
+	T3B4/xBsnRYHnG4RMx//VfPiD7qH9Ro3T5+UaNS4+cMigjM4A+CG4XPs+4tnkfpdVKZ5c8wj4Va
+	nYVG+hbchtiftB1OHMw1oIK8vKYNhQbegPLBKG4z9lwzENOeQ+gl3TXsKy9qYhKOcTbdaQaryoO
+	X0VBLh3OvO3daonDyyEp/BAzIpyv000ondjDwfo+7b5hy2z/I/1RxiHiulIxgiux4marpoyMRki
+	c/QdKAap0aPBwX7UyfAN/WS/1KRPqBK8apG3fKeMGnD1dl6oQFeHHNV5SiVkpBeAfj5U8wG4zw8
+	H0LMWCMJ9weBCLfWWM4f+Ct/01A30QSZ5uYRyXw7IR3F8UJYcXFM6XU5SGEjyFU4vvSJGvNyKJ9
+	HjByj
+X-Received: by 2002:a05:600c:350f:b0:4a5:75d2:c104 with SMTP id 5b1f17b1804b1-4bc368947e1mr32064125e9.22.1797102371125;
+        Sat, 12 Dec 2026 11:06:11 -0800 (PST)
+Received: from [172.20.10.2] ([212.163.32.123])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a469c03sm212510225e9.5.2026.12.12.11.06.08
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 12 Dec 2026 11:06:10 -0800 (PST)
+Message-ID: <8fd76f8d-094b-450f-bb30-7047730e78cd@gmail.com>
+Date: Sat, 12 Dec 2026 11:06:07 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,71 +93,298 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/5] platform/x86/amd/hsmp: Add amd_hsmp class with
+ per-socket devices
+To: Erwan Velu <erwanaliasr1@gmail.com>,
+ Naveen Krishna Chatradhi <naveenkrishna.chatradhi@amd.com>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Hans de Goede <hansg@kernel.org>
+Cc: Carlos Bilbao <carlos.bilbao@kernel.org>,
+ Muralidhara M K <muralidhara.mk@amd.com>, Suma Hegde <suma.hegde@amd.com>,
+ Muthusamy Ramalingam <muthusamy.ramalingam@amd.com>,
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Erwan Velu <e.velu@criteo.com>
+References: <20261116155147.769630-1-erwanaliasr1@gmail.com>
+ <20261116155147.769630-3-erwanaliasr1@gmail.com>
+Content-Language: en-US
+From: Carlos Bilbao <carlos.bilbao.osdev@gmail.com>
+In-Reply-To: <20261116155147.769630-3-erwanaliasr1@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Angelo,
+On 11/16/26 07:51, Erwan Velu wrote:
 
-I have been running this patch on the OnePlus Pad (MT6983, with an
-MT6363, an MT6373 and an MT6685 on the SPMI bus), currently on top of
-next-20261211. As you mentioned v13 is ready locally, here is what I
-needed on top of v12, besides what Sashiko already pointed out (the
-double indexing of irq_grp, the alloc loop, the unmask register/bit
-computation, the double free), in case some of it is still useful:
+> From: Erwan Velu <e.velu@criteo.com>
+>
+> The per-socket attributes live in different places depending on the
+> driver that probed. With the ACPI driver, they are under
+> /sys/devices/platform/AMDI0097:0X/. With the platform driver, the
+> per-socket directories are /sys/devices/platform/amd_hsmp/socketN/.
+> "modprobe amd_hsmp" picks the right driver, but userspace cannot know
+> in advance which of these trees it has to read.
+>
+> Add an amd_hsmp class, and a socketN device per socket in it that
+> carries hsmp_sock_groups. The device is a child of the device of the
+> driver that probed the socket, so /sys/class/amd_hsmp/socketN/ is the
+> same path whichever driver is in use.
+>
+> Register the socket devices from the ACPI driver. They are children of
+> the AMDI0097:0X devices. The attributes on AMDI0097:0X are kept, as
+> they are documented.
+>
+> The socket device is unregistered before remove takes hsmp_sock_rwsem:
+> device_unregister() waits for in-flight sysfs reads, which take the
+> rwsem for read.
+>
+> On a dual socket Zen5 (Family 1Ah) server probed by the ACPI driver,
+> this gives:
+>
+>    $ ls -l /sys/class/amd_hsmp/
+>    socket0 -> ../../devices/platform/AMDI0097:00/amd_hsmp/socket0
+>    socket1 -> ../../devices/platform/AMDI0097:01/amd_hsmp/socket1
+>    $ cat /sys/class/amd_hsmp/socket0/pwr_current_active_freq_limit
+>    3120
+>
+> The amd_hsmp directory below AMDI0097:0X is the glue directory the
+> driver core creates for class devices whose parent is not a class
+> device. The attributes directly under AMDI0097:0X are unchanged.
+>
+> Assisted-by: claude-opus-5-5
+> Signed-off-by: Erwan Velu <e.velu@criteo.com>
+> ---
+>   Documentation/arch/x86/amd_hsmp.rst   | 12 ++++-
+>   drivers/platform/x86/amd/hsmp/acpi.c  | 14 ++++++
+>   drivers/platform/x86/amd/hsmp/hsmp.c  | 19 +++++++
+>   drivers/platform/x86/amd/hsmp/hsmp.h  |  6 +++
+>   drivers/platform/x86/amd/hsmp/sysfs.c | 71 ++++++++++++++++++++++++++-
+>   5 files changed, 120 insertions(+), 2 deletions(-)
+>
+> diff --git a/Documentation/arch/x86/amd_hsmp.rst b/Documentation/arch/x86/amd_hsmp.rst
+> index c483c68dcfad..f145ea12af99 100644
+> --- a/Documentation/arch/x86/amd_hsmp.rst
+> +++ b/Documentation/arch/x86/amd_hsmp.rst
+> @@ -65,6 +65,16 @@ In-kernel integration:
+>   HSMP sysfs interface
+>   ====================
+>   
+> +Each socket has a socket%d device in the amd_hsmp class, whose parent is the
+> +device of the driver that probed the socket. Its per socket sysfs files are
+> +therefore available at /sys/class/amd_hsmp/socket%d/, whichever driver
+> +probed.
+> +
+> +With the ACPI driver, the socket devices are children of the ACPI devices,
+> +e.g. /sys/devices/platform/AMDI0097:00/amd_hsmp/socket0/. For backward
+> +compatibility, the files are also available directly under
+> +/sys/devices/platform/AMDI0097:0X/.
+> +
+>   1. Metrics table binary sysfs
+>   
+>   AMD MI300A MCM provides GET_METRICS_TABLE message to retrieve
+> @@ -88,7 +98,7 @@ The same is defined in the amd_hsmp.h header.
+>   
+>   2. HSMP telemetry sysfs files
+>   
+> -Following sysfs files are available at /sys/devices/platform/AMDI0097:0X/.
+> +Following sysfs files are available at /sys/class/amd_hsmp/socket%d/.
+>   
+>   * c0_residency_input: Percentage of cores in C0 state.
+>   * prochot_status: Reports 1 if the processor is at thermal threshold value,
+> diff --git a/drivers/platform/x86/amd/hsmp/acpi.c b/drivers/platform/x86/amd/hsmp/acpi.c
+> index a1e13aff9c86..2c9389b8f139 100644
+> --- a/drivers/platform/x86/amd/hsmp/acpi.c
+> +++ b/drivers/platform/x86/amd/hsmp/acpi.c
+> @@ -452,6 +452,14 @@ static int hsmp_acpi_probe(struct platform_device *pdev)
+>   		dev_dbg(&pdev->dev, "AMD HSMP ACPI misc device registered\n");
+>   	}
+>   
+> +	/*
+> +	 * The attributes stay available on the ACPI device itself, so a
+> +	 * failure here is not fatal to the probe.
+> +	 */
+> +	ret = hsmp_sock_dev_register(&pdev->dev, dev_get_drvdata(&pdev->dev));
+> +	if (ret)
+> +		dev_warn(&pdev->dev, "Failed to register HSMP socket device: %d\n", ret);
+> +
+>   	return 0;
+>   }
+>   
+> @@ -459,6 +467,12 @@ static void hsmp_acpi_remove(struct platform_device *pdev)
+>   {
+>   	struct hsmp_socket *sock = dev_get_drvdata(&pdev->dev);
+>   
+> +	/*
+> +	 * Must run before taking hsmp_sock_rwsem below: unregistering the
+> +	 * class device waits for in-flight sysfs reads, which take it for read.
+> +	 */
+> +	hsmp_sock_dev_unregister(sock);
+> +
+>   	/*
+>   	 * Serialize the kref_put() and any release it triggers against a
+>   	 * concurrent probe, and drain the data plane for the whole
+> diff --git a/drivers/platform/x86/amd/hsmp/hsmp.c b/drivers/platform/x86/amd/hsmp/hsmp.c
+> index 45d20beda946..a498f904f900 100644
+> --- a/drivers/platform/x86/amd/hsmp/hsmp.c
+> +++ b/drivers/platform/x86/amd/hsmp/hsmp.c
+> @@ -16,7 +16,9 @@
+>   #include <linux/compiler.h>
+>   #include <linux/delay.h>
+>   #include <linux/device.h>
+> +#include <linux/init.h>
+>   #include <linux/io.h>
+> +#include <linux/module.h>
+>   #include <linux/mutex.h>
+>   #include <linux/nospec.h>
+>   #include <linux/rwsem.h>
+> @@ -857,6 +859,23 @@ struct hsmp_plat_device *get_hsmp_pdev(void)
+>   }
+>   EXPORT_SYMBOL_NS_GPL(get_hsmp_pdev, "AMD_HSMP");
+>   
+> +/*
+> + * The amd_hsmp class must exist before the ACPI or platform driver probes a
+> + * socket. When built in, subsys_initcall() runs it ahead of their
+> + * device_initcall()s.
+> + */
+> +static int __init hsmp_common_init(void)
+> +{
+> +	return hsmp_sock_class_register();
+> +}
+> +subsys_initcall(hsmp_common_init);
+> +
+> +static void __exit hsmp_common_exit(void)
+> +{
+> +	hsmp_sock_class_unregister();
+> +}
+> +module_exit(hsmp_common_exit);
+> +
+>   MODULE_DESCRIPTION("AMD HSMP Common driver");
+>   MODULE_VERSION(DRIVER_VERSION);
+>   MODULE_LICENSE("GPL");
+> diff --git a/drivers/platform/x86/amd/hsmp/hsmp.h b/drivers/platform/x86/amd/hsmp/hsmp.h
+> index 7a0e3af67691..35b4e2312bf2 100644
+> --- a/drivers/platform/x86/amd/hsmp/hsmp.h
+> +++ b/drivers/platform/x86/amd/hsmp/hsmp.h
+> @@ -32,6 +32,7 @@
+>   
+>   #define HSMP_CDEV_NAME		"hsmp_cdev"
+>   #define HSMP_DEVNODE_NAME	"hsmp"
+> +#define HSMP_CLASS_NAME		"amd_hsmp"
+>   #define ACPI_HSMP_DEVICE_HID    "AMDI0097"
+>   
+>   #define DRIVER_VERSION		"2.6"
+> @@ -71,6 +72,7 @@ struct hsmp_socket {
+>   	/* Size of the region mapped at @metric_tbl_addr, as reported by SMU */
+>   	size_t metric_tbl_size;
+>   	void __iomem *virt_base_addr;
+> +	struct device *sysfs_dev;
+>   	struct semaphore hsmp_sem;
+>   	/* Serializes HSMP_GET_METRIC_TABLE fill-and-copy for this socket */
+>   	struct mutex metric_read_lock;
+> @@ -104,6 +106,10 @@ int hsmp_create_sensor(struct device *dev, u16 sock_ind);
+>   static inline int hsmp_create_sensor(struct device *dev, u16 sock_ind) { return 0; }
+>   #endif
+>   int hsmp_msg_get_nargs(u16 sock_ind, u32 msg_id, u32 *data, u8 num_args);
+> +int hsmp_sock_class_register(void);
+> +void hsmp_sock_class_unregister(void);
+> +int hsmp_sock_dev_register(struct device *parent, struct hsmp_socket *sock);
+> +void hsmp_sock_dev_unregister(struct hsmp_socket *sock);
+>   extern const struct attribute_group *hsmp_sock_groups[];
+>   
+>   /*
+> diff --git a/drivers/platform/x86/amd/hsmp/sysfs.c b/drivers/platform/x86/amd/hsmp/sysfs.c
+> index 06c0a5a02ca2..94670c8e689b 100644
+> --- a/drivers/platform/x86/amd/hsmp/sysfs.c
+> +++ b/drivers/platform/x86/amd/hsmp/sysfs.c
+> @@ -4,7 +4,8 @@
+>    * Copyright (c) 2024, AMD.
+>    * All Rights Reserved.
+>    *
+> - * This file provides the per-socket sysfs attributes of the HSMP interface.
+> + * This file provides the per-socket sysfs attributes of the HSMP interface
+> + * and the amd_hsmp class devices carrying them.
+>    */
+>   
+>   #include <asm/amd/hsmp.h>
+> @@ -13,6 +14,9 @@
+>   #include <linux/bitfield.h>
+>   #include <linux/bits.h>
+>   #include <linux/device.h>
+> +#include <linux/err.h>
+> +#include <linux/kdev_t.h>
+> +#include <linux/lockdep.h>
+>   #include <linux/sysfs.h>
+>   
+>   #include "hsmp.h"
+> @@ -346,3 +350,68 @@ const struct attribute_group *hsmp_sock_groups[] = {
+>   	NULL
+>   };
+>   EXPORT_SYMBOL_NS_GPL(hsmp_sock_groups, "AMD_HSMP");
+> +
+> +/*
+> + * Every socket gets a socket%u device in this class, parented to the device of
+> + * the driver that probed it, whichever that driver is. This gives userspace a
+> + * single /sys/class/amd_hsmp/socket%u path to the per-socket attributes.
+> + */
+> +static const struct class hsmp_class = {
+> +	.name = HSMP_CLASS_NAME,
+> +};
+> +
+> +int hsmp_sock_class_register(void)
+> +{
+> +	return class_register(&hsmp_class);
+> +}
+> +
+> +void hsmp_sock_class_unregister(void)
+> +{
+> +	class_unregister(&hsmp_class);
+> +}
+> +
+> +/**
+> + * hsmp_sock_dev_register() - Create the amd_hsmp class device of @sock.
+> + * @parent: device of the driver that probed @sock.
+> + * @sock: fully probed HSMP socket.
+> + *
+> + * The device is named socket%u after @sock's index, is a child of @parent and
+> + * carries hsmp_sock_groups with @sock as its drvdata, so @sock must stay valid
+> + * until hsmp_sock_dev_unregister() returns.
+> + *
+> + * Return: 0 on success, a negative error code otherwise.
+> + */
+> +int hsmp_sock_dev_register(struct device *parent, struct hsmp_socket *sock)
+> +{
+> +	struct device *dev;
+> +
+> +	dev = device_create_with_groups(&hsmp_class, parent, MKDEV(0, 0), sock,
+> +					hsmp_sock_groups, "socket%u", sock->sock_ind);
+> +	if (IS_ERR(dev))
+> +		return PTR_ERR(dev);
+> +
+> +	sock->sysfs_dev = dev;
+> +
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_NS_GPL(hsmp_sock_dev_register, "AMD_HSMP");
+> +
+> +/**
+> + * hsmp_sock_dev_unregister() - Remove the amd_hsmp class device of @sock.
+> + * @sock: HSMP socket; a no-op if its device was never registered.
+> + *
+> + * device_unregister() waits for in-flight show/read handlers, which take
+> + * hsmp_sock_rwsem for read. The caller must therefore not hold it, or a
+> + * concurrent sysfs read would deadlock the teardown.
+> + */
+> +void hsmp_sock_dev_unregister(struct hsmp_socket *sock)
+> +{
+> +	lockdep_assert_not_held(&hsmp_sock_rwsem);
+> +
+> +	if (!sock->sysfs_dev)
+> +		return;
+> +
+> +	device_unregister(sock->sysfs_dev);
+> +	sock->sysfs_dev = NULL;
+> +}
+> +EXPORT_SYMBOL_NS_GPL(hsmp_sock_dev_unregister, "AMD_HSMP");
 
-1. Since b05a50e2bd26 ("spmi: mtk-pmif: Convert RCS interrupt to
-   threaded nested handler"), now in next, the RCS interrupt the PMIC
-   gets is a nested thread one, so irq_set_chained_handler_and_data()
-   on it installs a flow handler that never runs, and no PMIC interrupt
-   is delivered at all. Requesting it with
-   devm_request_threaded_irq(dev, pmic->irq, NULL, thread_fn,
-   IRQF_ONESHOT, ...), with the PMIC interrupts set up with
-   handle_simple_irq and irq_set_nested_thread(), and dispatched with
-   handle_nested_irq(), works.
 
-   With that, the RCS interrupt was stormed and then disabled by the
-   spurious interrupt detector: the PMIF driver no longer acknowledges
-   the RCS bank, as .irq_eoi() isn't called for nested interrupts. I
-   just sent a fix for that:
-   "spmi: mtk-pmif: Acknowledge RCS interrupts after their nested handler".
+Reviewed-by: Carlos Bilbao <carlos.bilbao@kernel.org>
 
-2. The irq_chip has IRQCHIP_SKIP_SET_WAKE, so enable_irq_wake() on a
-   PMIC interrupt (rtc-mt6397, mtk-pmic-keys) never reaches the RCS
-   interrupt, and neither the power key nor the RTC alarm can wake the
-   system up from s2idle. Forwarding .irq_set_wake to
-   irq_set_irq_wake(pmic->irq, on) fixes it.
-
-3. RCS_IRQ_DONE has to be written even when the interrupt group status
-   read returns 0 (the "very unlikely" early return), otherwise the PMIC
-   never raises another RCS interrupt. Writing it once at probe, after
-   requesting the interrupt, also helps with one the bootloader left
-   pending.
-
-4. On this device the bootloader leaves PMIC interrupts enabled that no
-   driver requests (the MT6363 PSC ones), which then fire forever.
-   Masking all the TOP_INT_CON registers and clearing the
-   TOP_INT_STATUS ones at probe, before requesting the interrupt, fixes
-   that.
-
-5. The MT6685 (here at SID 9, for the RTC and the clock buffers) has a
-   single interrupt group, at
-
-	#define MT6685_REG_SCK_TOP_INT_CON0	0x528
-	#define MT6685_REG_SCK_TOP_INT_STATUS0	0x534
-
-   and no RCS_IRQ_DONE register, so I made that register a per variant
-   field, zero when the PMIC has none, and added an mt6685 variant.
-
-   Your PMIF cover letter mentions MT6685 clock drivers you are working
-   on: are you also planning an MT6685 variant for this driver, and its
-   compatible in the binding? I'd rather not duplicate that. I need it
-   for the RTC (rtc-mt6397 with an MT6685 variant) and the 26 MHz audio
-   clock buffer output, which I'd send on top once this is merged.
-
-Happy to test v13 on this device, and to send any of the above as
-patches on top of it instead if you prefer.
-
-I used an LLM-based coding assistant while debugging these on
-the device.
-
-Thanks,
-Venkat
