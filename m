@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797194739;
-	b=x0MnNi4HTHt45n5lTqV9EeT66ZxXJnbUvkhQ7uXXQOFPMxgr8MMafBFhZ8ABxDzQd274
-	 CA76+qZ19+V+l1OpJ1cHSSPEdPDgZqgGbFJFjrn71f9u+D1fJ0bfQ3cG7RMfMLHSZQeJj
-	 n7CNHZ5kNzxgCYIAXCg8C2UPVDa5hpCz4hSvQQoxImolkHrk91PFq5aYwga2K3Tq58lAz
-	 wqG4pGoWgKTwDyK9jpXN4SEYVmfVn6Qm2KkkrtXL2J8JTB4a8qNEN+aAaa6xhNh2Lpowu
-	 9pcwhQAJWVB/jxEdUsyboGSj9gTOsa5RNV5ivrmJwMrt9cP51l9XJFVThU8GCH9TEkg==
+	t=1797194740;
+	b=UVhCi0fB/t+nuiIgimSuipuE+loiARDrdPlL44X/5UQ0+0jBrzNGoV3bA/3s3eYJDJRF
+	 Pma59j0p9jVd8YaU26lPocpUPMApVXIs5NaqPfl+AWZXsqGl3eD7lI4tHJKw0HTq1AeNE
+	 n81ngEGTV1c1XaeQmlVxmZQiCDdmwzhaMSb+ccaF9zWiYIAHQuR12HLXfpTgaYHCyp2x5
+	 R4FlqXv9n15xsBDdyB5qEC8oJGJEd357fyxEcg1r50QgFTDc8jGlFBQ7HiQvCcWpfZAtx
+	 awonPIUq9Ngw089cBX1tnSZuTwsaujglszAJU+DEsbPjpnbOj84HXFGzz6FkG2/zP7Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797194739;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797194740;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iE7SLtxfHeQWFw3s4E9z9b7SXdLFUmlJWjRaZtQp4Bg=;
-	b=KNgz8k9D+nGFxWuSv8A0uU+L5yr+ji/o4e5iXnDPhp2ePfJRkVu3YebWGRhOB+NWJj77
-	 gI9a4GVkGwg93cb5xMnx/impL9gjtWT9mSXOqGjVmspnssZYDK2JXRvnofk2XfqllJQwr
-	 npGl9amrzn2LOl7L4RM//dzY3MJ0IoioBBMLeBqQSZnNCWE9BQKHaNQLGmBdnRI3snPKh
-	 1OW+YJnJCyR1Sv67oLf/wu5afv0brhWybeBWmYKR4Y1ff6V3biIfhEdDw/Tg4/X5x8HBb
-	 VWpefgrGXI9tGNnckmAlbDTOJNOcZlVeBttw/+7tAc9AN5c96T2kVjkUqr3F0GOGvNQ==
+	bh=aO5PGxGC0JwAIA1obVYX5HahGKbpyfEGot39oAprxTg=;
+	b=xhzuxW4eFYvuGyI/KMQZVnDxmywNwyt0dDU56bC8ZUabCAmgOLkfglA1EIAZC5xBrqBA
+	 FNQu8kK/qpmPSX1ifVh8sCVnTwI6Q8rPKBFd+SGLpxdxwrosDQekfJlo2zfs0xs7v/sGo
+	 zky7khzfNRtimqFlaBHCDbwsVE5KExUYwJQX3pUvE+T8evh/1kAJVGaED2O6k8Sq8Bv96
+	 SPLCFsZNOP04TrH+3xLUgKLIuDq1ACRMaEjbjXI0VOwRIm2O2Omqjew9I6WiC2FW4t2Dw
+	 tfN3ys0gjACZ93ng8Bpx7B/MvHKYlLpid7olad3uUrsD2eMeIgtJyTSWWOrmjM8CVaQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbTPCi66;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AmnvZDXS;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67275606A334
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 20:45:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B08EA606A6A1
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 20:45:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbTPCi66
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AmnvZDXS
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797194739;
-	b=FTfmZV3fv8aUs9Z6WE4usa3YnUEsGKF+zpHoK5XjxZQ3k6lIOs/Mh8tDb8s9VQB0PCp3
-	 ROloRuu2fayb32eIia5K3KZ6/4axXuny++/Bqe42ya2DfnOhOzrhvTPooGijoczEmtns5
-	 +Nlvix/nx9QG8e2j68/y80kpMlyhrg6wpAcfL6rscVLNHgIN3Iu24dE3ad6gBzBmVA6ZX
-	 5Wdb34ENYNbazr9ltA4oiMQcwDw4/+CR7EdpVTtGwqthLLPnlFENBJKw3LVvduKdFvxin
-	 14pxm/KOsQ8/ik31eCakoO79URA3eBmdgMEpg0BHIBKAE8t437jgAeKriVgxPvpzvFg==
+	t=1797194740;
+	b=3LVwF5ok7th7bozcmDQfqttoOtI2prAjyO396Hu++KE+GqigmWXLFX82uF8S48CQGRPH
+	 HWfEzlLlQjYmVCBnvGRW7mByuHChzAWp9GDbKsMR8znR/TmDOXxSBHaMXNTDCmnb9SVJv
+	 5WVlnBcDrGufkpRmaV3iDNuqc8qGMU5AcSUKbmtbxeYe2whF2BmaPAe9fgdRveOiOAOyU
+	 r8ErNBrPyb37ekGAPnvariqB8YqYRaHtdEB2jVcIrdKL8YUVH653lPmB2cWCGS6WTPFc+
+	 1IScIwy03GGiWkiGhVna+EyNI/XuCu5UOtWkJzB5G1ymv08bUSMqGvv/9pHoON7nAJQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797194739;
+	c=relaxed/relaxed; t=1797194740;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iE7SLtxfHeQWFw3s4E9z9b7SXdLFUmlJWjRaZtQp4Bg=;
-	b=VANUynhuRiALUdJmZDuX0J7CQqOEpfTsSmDhdHs/DC+2U5Twb7uH2L+jRPzZe1WweTma
-	 M8LcNUlV/qaMHc8tUaaJYTpZwZxKwWUNSXNsO8TbFIyP57dx6R3wzPxtjPePhkmKeRwPs
-	 6kUvabC9+Ip803Vw7msl4wLZGlzsROtREzAxJxC6bu3urDUIHNK19iyDWoveubw1FYmKo
-	 ufOBm4jb3xtYb6a/XBD2IF56lax210ftTbfTQJxrEB9kAsRRp8Wixg8LJIqL/1ieLwYez
-	 1p1lEGd5iSg6QYa6yZc6jStuuC2xkv67SFKZoGoHrA1c3WyyuKwGheUWfFilm9vSsWw==
+	bh=aO5PGxGC0JwAIA1obVYX5HahGKbpyfEGot39oAprxTg=;
+	b=AzaH6u0VnYj5QKwcfk2V1QrCmi8bYB0hvhIuIWmWfvfOiRyuoNHt+Oiv/Quk00ef0yeg
+	 FKxqNp6W2I1TxUkCY6Sfi4RtF+02QJNH4VCA1MKOnDU1D6icfvFNajhN5Q1LxYnhQQhjb
+	 A3ArihSZcc/ZgHmJ3Id9z+s0lKxtiYClwRGkBiGOr4Y1JAe+gMBxQEwxtF0Z67Hyiyjzq
+	 pdcWpEtLdfbiHemS+IopxxLYznUC0yreypL2Ghoht/4tyCufRVAPbqaiuWI6krt1BVDlC
+	 gVNr7Lp/CmmqpCW9AHXiXU8Oulhs3/RZaxrqxKUz/4Al878D92C0OQP5LFgbNJRxqyg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 042491F01563;
-	Sun, 13 Dec 2026 20:45:38 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 94CC71F01563;
+	Sun, 13 Dec 2026 20:45:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797194739;
-	bh=iE7SLtxfHeQWFw3s4E9z9b7SXdLFUmlJWjRaZtQp4Bg=;
+	s=k20260515; t=1797194740;
+	bh=aO5PGxGC0JwAIA1obVYX5HahGKbpyfEGot39oAprxTg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=GbTPCi66jMdwpKNogeKSAj3tiiBzn7bHgHdJzCT3ZEMCngl6siHLc9p9bJ50ZZk74
-	 HPG/n3ijpH7drfCJKJWR+NJt5oXJsdPa6TZ04aWKs3ExtCo6dJunY2gWgQEpjt2Xax
-	 q9ATBWLmuB6Wd6RBDIvHcnvMYTVbvA1BhY/PiV98CyQwXgIJq5AioFy8WtdJIbEXqM
-	 3ze7hY0lR7QUwAdWxG3rW+OdwvyMiLKNhf25WhdAx6K9TzkLcevwPwz3ok2KhtnARm
-	 WDf3D9qzasmvg1HGXw/2RGm7UlZ8QY1oVqoDVWyfzPgoezsgb1bwf1kTW94P0v1hga
-	 OD7e+isgYWiCg==
+	b=AmnvZDXSuls/ODwN6NkvxORWWtOlJQiy5hK81G6PZ4fqBSFZfXyYMTndqTdonZg4G
+	 e4eKBvrA1p7x2roOT8i8RBVXtMpRyquAxFYCkPqQZntWSOjdaZU3lK/WAMj8jNjqeg
+	 3DdQbQurSb5Q1sCjsQ1hBffwbf3gjIzVu/1J3PHJZXXJw1kxxfdVpqhgffkcbNESNd
+	 gLgGKUWbI4UjlKN8sVZtRm4jcSO9FjekebIgQfoIWF1ym3/Tsj6e1bYS638fMtDQCy
+	 oE/XhQzrbsoWzKI5jYryxyOymMelB3qoyHyGDW5WKVd0AVVG1SDj67/0uO2svUe9P3
+	 dvVkc0JLrBQoA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 84BBD536BE;
-	Sun, 13 Dec 2026 20:45:37 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 11B0C536D9;
+	Sun, 13 Dec 2026 20:45:39 +0000 (UTC)
 From: Hugo Sales via B4 Relay <devnull+hugo.hsal.es@kernel.org>
-Date: Sun, 13 Dec 2026 20:45:36 +0000
-Subject: [PATCH 2/9] drm/connector: Use drm_connector_for_each_mode() in
- GETCONNECTOR
+Date: Sun, 13 Dec 2026 20:45:43 +0000
+Subject: [PATCH 9/9] drm/tests: Use drm_connector_for_each_mode() in the
+ HDMI state helper tests
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-drm-connector-modes-lockdep-v1-2-3d30b2915dfa@hsal.es>
+Message-Id: <20261213-drm-connector-modes-lockdep-v1-9-3d30b2915dfa@hsal.es>
 References: <20261213-drm-connector-modes-lockdep-v1-0-3d30b2915dfa@hsal.es>
 In-Reply-To: <20261213-drm-connector-modes-lockdep-v1-0-3d30b2915dfa@hsal.es>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -108,13 +108,13 @@ Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
  Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org, 
  Hugo Sales <hugo@hsal.es>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1620; i=hugo@hsal.es;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1862; i=hugo@hsal.es;
  h=from:subject:message-id;
- bh=1jjIZKzoQlaFVVVNpUnYeTn4YcfWxXntx5XAifwQArw=;
- b=owJ4nJvAy8zAJVbLU7f+5A3TBYyn1ZIYsuWZ38fxtez4mhL5d8/sQt2i6BmnJEuq9ATiy0Ved
- O95ZLb3bH1HKQuDGBeDrJgii+4NTwaWiZNn5hQ9XwIzh5UJZAgDF6cATGT9eUaGFf2LPupW+Cwr
- 9HByOP0mYxvLY76KzVGLNp5KvN5j+/gHFyPDu5TWeE4HgUL5Myv7lq78eqdh08S4bgeZZU/2ZcX
- n3JDhBgArxUrZ
+ bh=YSr/JUDj2B03NCZJPSb6lLmgRKYEGvSQrjmiYK/1+Mc=;
+ b=owJ4nJvAy8zAJVbLU7f+5A3TBYyn1ZIYsuWZ38ed2JHvk72zsyLyXs1+Fmsz6wd/J05Zr9Byd
+ V426xb1k5s6SlkYxLgYZMUUWXRveDKwTJw8M6fo+RKYOaxMIEMYuDgFYCIOIgz/Q6NVLVcpMmxh
+ VRW83qxU+rjKKkvZoozp2M6dHP4mark6DP8T6m1fcKo6Z+nscNgzudvAUPnen3UNs8PD0w2iVjg
+ ISvIDADFbQz8=
 X-Developer-Key: i=hugo@hsal.es; a=openpgp;
  fpr=193D095149CF7E8737B39064D912B0DB205A91C1
 X-Endpoint-Received: by B4 Relay for hugo@hsal.es/default with auth_id=1417
@@ -124,45 +124,46 @@ Content-Transfer-Encoding: 7bit
 
 From: Hugo Sales <hugo@hsal.es>
 
-drm_mode_getconnector() holds mode_config.mutex. Walk connector->modes
-with drm_connector_for_each_mode() so the loops assert it
+The mode lookup helpers take mode_config.mutex before they walk
+connector->modes. Use drm_connector_for_each_mode() so the loops
+assert it
 
 Signed-off-by: Hugo Sales <hugo@hsal.es>
 ---
- drivers/gpu/drm/drm_connector.c | 6 +++---
+ drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
-index da0b16f25ac4..75e64d5fbbd7 100644
---- a/drivers/gpu/drm/drm_connector.c
-+++ b/drivers/gpu/drm/drm_connector.c
-@@ -3701,7 +3701,7 @@ int drm_mode_getconnector(struct drm_device *dev, void *data,
- 	out_resp->connection = connector->status;
+diff --git a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
+index acfa0932a6dc..b1d24ce4a0c3 100644
+--- a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
++++ b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
+@@ -52,7 +52,7 @@ static struct drm_display_mode *find_preferred_mode(struct drm_connector *connec
  
- 	/* delayed so we get modes regardless of pre-fill_modes state */
+ 	mutex_lock(&drm->mode_config.mutex);
+ 	preferred = list_first_entry_or_null(&connector->modes, struct drm_display_mode, head);
+-	list_for_each_entry(mode, &connector->modes, head)
++	drm_connector_for_each_mode(mode, connector)
+ 		if (mode->type & DRM_MODE_TYPE_PREFERRED)
+ 			preferred = mode;
+ 	mutex_unlock(&drm->mode_config.mutex);
+@@ -66,7 +66,7 @@ static struct drm_display_mode *find_420_only_mode(struct drm_connector *connect
+ 	struct drm_display_mode *mode;
+ 
+ 	mutex_lock(&drm->mode_config.mutex);
 -	list_for_each_entry(mode, &connector->modes, head) {
 +	drm_connector_for_each_mode(mode, connector) {
- 		WARN_ON(mode->expose_to_userspace);
+ 		if (drm_mode_is_420_only(&connector->display_info, mode)) {
+ 			mutex_unlock(&drm->mode_config.mutex);
+ 			return mode;
+@@ -83,7 +83,7 @@ static struct drm_display_mode *find_420_also_mode(struct drm_connector *connect
+ 	struct drm_display_mode *mode;
  
- 		if (drm_mode_expose_to_userspace(mode, &connector->modes,
-@@ -3718,7 +3718,7 @@ int drm_mode_getconnector(struct drm_device *dev, void *data,
- 	if ((out_resp->count_modes >= mode_count) && mode_count) {
- 		copied = 0;
- 		mode_ptr = (struct drm_mode_modeinfo __user *)(unsigned long)out_resp->modes_ptr;
--		list_for_each_entry(mode, &connector->modes, head) {
-+		drm_connector_for_each_mode(mode, connector) {
- 			if (!mode->expose_to_userspace)
- 				continue;
- 
-@@ -3751,7 +3751,7 @@ int drm_mode_getconnector(struct drm_device *dev, void *data,
- 		}
- 	} else {
- 		/* Clear the tag for the next time around */
--		list_for_each_entry(mode, &connector->modes, head)
-+		drm_connector_for_each_mode(mode, connector)
- 			mode->expose_to_userspace = false;
- 	}
- 
+ 	mutex_lock(&drm->mode_config.mutex);
+-	list_for_each_entry(mode, &connector->modes, head) {
++	drm_connector_for_each_mode(mode, connector) {
+ 		if (drm_mode_is_420_also(&connector->display_info, mode)) {
+ 			mutex_unlock(&drm->mode_config.mutex);
+ 			return mode;
 
 -- 
 2.56.0
