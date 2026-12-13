@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797189464;
-	b=MjRfWQ4ftngiIRTlSGE1uiJFyj38IrvaALHeb5LrW5Gzs9TEYv94z8XcXccQzUJmmtf0
-	 XLF2qaU08cBjEH+8BjDn54h0Gc1l1bbEvuMB2QzT6BtDpo0SeMJnylAqggo5Bdsyf+QGY
-	 OjgHIBBkF0EEP3MvOAvShtr+GS5F/eI9cU94Es4O0MN9v8okk/BSxT/4iKouMk6ozaeBo
-	 TkP5rAEjbRNhysRv4ewI8H2BMGi9oZZBJCkeFT9VYsHjZWWndPs70C/kaC+pYwavvXKGn
-	 n7ohl9VgpJXIJZx5iwvn85kfOUbqaHCIv3ZLB6fIwABqOIOuho7mR6UbpmlRIqg16Iw==
+	t=1797189474;
+	b=0wi19eCum1igkAW+7+FvZN99AZCcBb9lK2GmsCQeqQoWoWaqwRJ+kGP+dapm08d3b5eI
+	 I2Y56PNODrjcyTUA2cFyYMQ76rDwYlDbCg64v2CctjSwLBDogpdcsWeK1WkbIwYOe1y0c
+	 n6wpfpgkFzgMciV5AWXwxFK7aRxgZQ+mLf3qBcI6BmL7HeWFYOWQQ3sURsHnoR4rlxOMY
+	 Ps88Y51n2Rdu8KUm5vvTMg5qzZ+3Gu+W+N1W8E/hhJjtfdq8uKBqvv8NtPVYucPiKc45F
+	 wtUgTm79e9s8jZsmKQqRqfaCYsF+zXq/YTnQgaXade/+fcAHTzky8+BdUb4UfkqfOvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797189464;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797189474;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=rICDKqhIv8o1CeF060U3KxkSf4Rfbtpq5vFTFt7j6qE=;
-	b=Rs8Fr+UZXoAhbHIyhVEEK43HUQkzzoO6sT2UvWhv/PvoVIKADDRtt520qXaKstsn+8jz
-	 wnNZu/2xdmYaTbZ4lmCIGYrAiNa8RgYZiwjDgqIn/0YBQdEoDVmrM92SK+rXMhFx2vd+E
-	 CmcWjwwnA6J/K6WnWjPdgUZ07jZsE5t6590ozLSZyn7ZgRzYY6WVptcCSyP/LghKaiBOo
-	 O/Nu9evdvev0leaZWumvGT0FwOtbjqa0v2vLhB9oRCaizR7pGxU/suhy6kkJE1xoWg+Lc
-	 2DR0T6gllapjKJBtNSbNisYiNbkcDFr2YkGrgKCXDxPxS0pl0ZUKWJ7yG3OWRlNnVUw==
+	bh=7SX2aTY8JYrG8xLBotg9MbuRVdWgI5/gmOg+v2eXOcI=;
+	b=kuj5DuOEonp56z9gqmD26xSCCsBgWIyGn+kpxPdUe4cdaCIGlNJBlHxj0h2H0JzLStjK
+	 vzFPdlJ2P+QOCNeZboZmuabfNHlbkoC/ZWDohSHUbr/qfI1BXMo/lRp83My//9PFhYbu8
+	 GowXEYjfCYG4akU/4M8bURX3mmOdFsTXfo2I7qfmZaPpvqgkzeNGMoYcAN4XstMabwdYn
+	 XQlLFH3D26i9AcA1R7Srq5VtvQ9XWLNGc8JfS+5lbfPvBIa4ca9vdOm7AIpdgehLK47wQ
+	 Nvgb4/tL0OjQp1w+XIYL7qu/USo7A4ybTyzia60IjxAqZDtagC/rVU6e0+j6cPj112Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TedRS8hM;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d3K7mOBD;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEE2C606A32C
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 19:17:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEE2C606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F01E6606A31D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 19:17:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F01E6606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TedRS8hM
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3875618ad88so191106eec.3
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 11:17:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d3K7mOBD
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-389c0b3ede3so190586eec.2
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 11:17:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797189463; x=1797794263; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797189473; x=1797794273; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rICDKqhIv8o1CeF060U3KxkSf4Rfbtpq5vFTFt7j6qE=;
-        b=TedRS8hMQTlBkiw8+kFBMT9sngQIB5R4Vh9OsVhUoO95kMY2OiEK9XYeutzt753B9h
-         iBf1NGYDTAKro9wDStKDY5hw6R+DZMNOdjSshpYmt4Ys7JbfAKPSZ7vN7RImS6Q0WkeB
-         SYcRSmE4rLr0B/vlFCdJU6S339I1yzSxQNqcjf224Xu2meUXpBQnBwR8kyqiipvIf+PN
-         mtHm2LEy9UW0lNgmkaApZvoHXfpO5DUDdRDEp21xWo37wv6IAUStpTKz8KCJEfdaRKvq
-         TezVxzw/QbOPAieXNTqATL1vyJ2B4kmP2nYO69ALcCJ0kRYK8Ra7GTSaKd/yNsLIqc60
-         v/xw==
+        bh=7SX2aTY8JYrG8xLBotg9MbuRVdWgI5/gmOg+v2eXOcI=;
+        b=d3K7mOBDRi8RcqwOP9prR5S9mYpBR09SnZ77NCIDUaXdKrfS6uLAP3b4bAFSaO50FO
+         Cxx+C5WWJeazlnEoRMrZ+x0BXf+OaCyIxnWgkAkTfPh04bEk1soBPGOuFFPYlUdLLoVc
+         HjvExVqezbdf3+Ce5b3uzNXUpiqAyvqcM2cljWh8UVrDNQaGCHvbhl1jWQ8vIbf02otZ
+         JCozvNtcOXCbcCQ3OqPY5N6bzjS82FctvfpWaRv9uznKrslUTUolgU1eC1jFgED6yNUa
+         egYc+MdEu0SFOc28QWo2wuSx7dRgrCROUE5LraLsW61tyqcQdm+tAi8Dr+AAkosiWbvw
+         wBgg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797189463; x=1797794263;
+        d=1e100.net; s=20260707; t=1797189473; x=1797794273;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rICDKqhIv8o1CeF060U3KxkSf4Rfbtpq5vFTFt7j6qE=;
-        b=VsnI9Eiz0mlAEkIIJYTKe9elOG+iAcvP+SxSyNNmE2Iie8QD2SjWoE7szohA2E+G8I
-         YuKuCU94jSCWXryWEVG1VbEUbyS3kpYd52ZufJm1eEAujr4ewNbOiei+vYyrZxQe98X6
-         +f3P7zjaIUD2qmJ1wljr+NMFohtCyEoAtCVKsEJ0tcgfi7TR2DnVYzR5d/C6OnoCSr9c
-         SBuxRCxc6fEYiBSVqj5BG47HQaPMUXcx26i3RbvPFIHkgb4VUwHiyXBn8P0kvrFYvTgl
-         z8UtHE2/VVJsmdJHXOpWsOj1fkdrr5osZ5ppcTn5HXSIxhVVdu0VXZa+EMwWlbWRL0kJ
-         5NQA==
-X-Forwarded-Encrypted: i=1; AL+hErHX46N3nHLokg08hSLjoccQKWeySJXiCaR6qkGWYbu8vjQP1t+ZwBHCfsgAPxHREX++TzfwLCHrHci3qHE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEk3YdHicpLNa2xucoV/9NJDu/E/DkMfqt94nObvK3IkUxXVgL/
-	H9WZc/bxk9Ic04YNgmyTMzEd0XvCZVBbEgSD/+uL6wUxZGbrgHOOU4Ic
-X-Gm-Gg: AZFdTZe6nKi4t3bPCA2cvQm+l11CzckUhXj6OCyXl0WYMZ1iAKm3/ivKlcDaN0K8YNy
-	ga/RUOpmURJDLwYnDhK1KeLpQ/lhQLNImhP8ANTQHM+W+xEC6nY7RRqNfuxwMo2M0zhmf4fDbqh
-	yMq7ZJWMLAXsWA3jTYy8iCb7euGfobLxwNPZaX7fR1aYVZ8GfcQjjVqta/M+pltecz3yjEcUaKO
-	EfQDQ7HL8tUH1+ctkkpxJTM1SMNk6N0/jJAus6xhl4TJZ2NxlzjaH09WJ0q44ZL5QR0UesMdXaL
-	2TQXtIujLlHK/IpF7eFfOKCa8goU5b3JX8nUynGuCxlQdIG7yyA9rrpupGngLaWASCNro7nJG+4
-	7tdY+l6D45ltYq5uQ4hdH0cpUrcajSsgaQgcG83Wut0zVFX3BV/sDrU8a7IYiS85m0c6jCsMj7G
-	veX6I8epOCYxSHHLpyikgD/KHtiFiGALc55rp+xiThpoXFYyS3AuwWyTmCttX2i3PEAsuXMzQMp
-	zDc2X8LyjuWVIuRwU1GmThmpd7yy5E6hG33w1Z69AkGb99ZYLd7gQBrRZnLJRJgrmWl3vgacgAe
-	CiJzB1Dryf0LBcboP6/0OkmTt2qNXmHqXLKOu+UcbQ==
-X-Received: by 2002:a05:693c:a7d6:10b0:38a:3c9:cd18 with SMTP id 5a478bee46e88-38a03c9d106mr4693981eec.1.1797189462945;
-        Sun, 13 Dec 2026 11:17:42 -0800 (PST)
+        bh=7SX2aTY8JYrG8xLBotg9MbuRVdWgI5/gmOg+v2eXOcI=;
+        b=vPfYyNwcolFOHNXs2ER4rCB2Bztxd+/GAGMv+ID6xqPGUaJqPPAg6PAD+8YSLa1elz
+         /230u56Piyej056mGnIz5vk2vXAt2j69yfxcOOaeP4kkpftiZLBr9z74JqmIgns2FkKy
+         1c1QYGIJuJNgZvfu4uZH3BuSh3kh2bm2bdZEpyeSlR43p2hu7qo/gOcCjDpR4l1pMAe2
+         G0f9CKbVo/l/44XrfTk+gpbZ6MRqsmTYJ8N50/E9fuNlHBENp6qWDA5VHLptDcBF4Vrh
+         EdxykIWHYpHaBtNGPbESbi1TicMvKPB17fzFjXo/rHI2JriQgygUOPKg75H5rfD5ULVB
+         oYSw==
+X-Forwarded-Encrypted: i=1; AL+hErF+fvaQ+rC47GqKpZ88Sz33s/scXWJUgDkgvi9PtRRawi0OIry5kE/CZa6+4yOZLt+9wP6iIU434MGE0dM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGevJuB5aA1VlsDdT8JSuBKnpqoA+uHLTsWlbxjTH9zzPbORkxe
+	TeI4edV3JHTgVeTCr8MGYQNCakyWQu71ARYG2G0GANPnaAZUfrRIccNc
+X-Gm-Gg: AZFdTZeEtSTzIpDa0o/flGXuP3t1i23aDl3gdpflTlvN62/bQtCF6CNCixbmfQUW0IT
+	avTHa9bG8HXEdssEfR9v9MDTIESZeoA0ZtXLdTUKrlZ5Ic7N3e+efX2LCCod9ZHWk1k9o5iOsiQ
+	eXTTQLMioe33UGKchN1arJutt45EMlZQSOtFEwVUsj6NWIR/biYrl+u7t4gFdrbQhH7wK/c7Xb8
+	EsbZ2eWIqVsP7lhrkwZTu/M0Ppj2C8eSzoxdEyGgT5cJVLMPhmvyHHgNJd5+Pwrh6+Y4CejfL5F
+	xUXVvXdeFeI44em0hYQq9EukA6+xRgeXWpnbATxYGzVqcFH5YIcBLlI8zW/LtCV/yBEUWXrGNQ6
+	Dl6mGIPBQL6hHddfRy50WIKeyESlWVE/COm1dzr58we4QeoqiMjV3g1yLAY6ShDEBzBoIv0WPiC
+	qnpqfl/iMteGnldCxS3U9jCkB7d4ay8NoTwt3oK65QnLFMBz0rK3aZDbA332h4+SVzM4ne+XXes
+	1FYteihrzJcxGuHXlJ2SRThoCWu2pNcz/sM2/NCsDroguZiiCcCmuG/UAqpuhlDlFmOZW95qC3j
+	bOE6tpoA+chEV0qOm29eE7QnKmT/VULB/YLKFGd1GQ==
+X-Received: by 2002:a05:693c:8210:b0:386:c9b4:86e9 with SMTP id 5a478bee46e88-389f483b28fmr8444949eec.2.1797189473004;
+        Sun, 13 Dec 2026 11:17:53 -0800 (PST)
 Received: from [10.192.232.252] ([2409:40c2:5047:a832:160b:ae75:f668:e740])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f772f97asm22589134eec.28.2026.12.13.11.17.31
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f772f97asm22589134eec.28.2026.12.13.11.17.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 11:17:42 -0800 (PST)
+        Sun, 13 Dec 2026 11:17:52 -0800 (PST)
 From: Bhargav Joshi <j.bhargav.u@gmail.com>
-Date: Mon, 14 Dec 2026 00:45:47 +0530
-Subject: [PATCH v3 6/9] dt-bindings: arm: omap: fix CompuLab SBC-T3517
- compatible
+Date: Mon, 14 Dec 2026 00:45:48 +0530
+Subject: [PATCH v3 7/9] ARM: dts: ti: omap: am335x: add board compatibles
+ for nano and pdu001
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-ti-omap-dts-fix-v3-6-9d26a909f619@gmail.com>
+Message-Id: <20261214-ti-omap-dts-fix-v3-7-9d26a909f619@gmail.com>
 References: <20261214-ti-omap-dts-fix-v3-0-9d26a909f619@gmail.com>
 In-Reply-To: <20261214-ti-omap-dts-fix-v3-0-9d26a909f619@gmail.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -106,54 +106,52 @@ To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
 Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-omap@vger.kernel.org, Bhargav Joshi <j.bhargav.u@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797189380; l=1587;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797189380; l=1387;
  i=j.bhargav.u@gmail.com; h=from:subject:message-id;
- bh=d1LeYgrjn7SCfYbMlaXxAGzkjmtkWfJPrN+/8ordZVI=;
- b=J1vv2OMHN4tUaSHjy8yS5FWsEY/kuPpTKhJvsBH7HtMIhmCd41azVzUUs2q+RmuWpdQZj0mR7
- IthmnFpy4avDpQ6UYrRHWSVWmmft2tJ9gY6jXwPxbZVLnEERnuZHd7c
+ bh=jW7sr5jj3bhRcZ4V1MpuvV9adrhmBatk5n3S4PSQJ8A=;
+ b=JI3gABtxgPcTrzyYhMsaxkcgkWe26+e2jRrUysFvtIGPkIoJLqel1jZuM8ulthLTd0g3AL07S
+ SOqEOPeO9cOACuGTHOAot5WPiVMGIq2LcoHG7VTkAZiYIASxn/Qxa3J
 X-Developer-Key: i=j.bhargav.u@gmail.com; a=ed25519;
  pk=IqNDwUZKECEA+n8wXctFLBbYL9NhFstZNbOznm/nX1k=
 
-omap.yaml lists "compulab,omap3-sbc-t3517" as a plain AM35 board, but
-omap3-sbc-t3517.dts uses "compulab,omap3-sbc-t3517",
-"compulab,omap3-cm-t3517", "ti,am3517", "ti,omap3", so dtbs_check
-fails on it.
-
-Drop it from the AM35 list and give it its own entry with the CM-T3517
-fallback, like the existing SBC-T335 entry.
+am335x-nano.dts (Newflow NanoBone) and am335x-pdu001.dts (EETS PDU001)
+only list the SoC compatible "ti,am33xx", so the root compatible does
+not identify the board. Add board specific "newflow,am335x-nanobone" for
+the Newflow NanoBone and "eets,pdu001" for the EETS PDU001 keeping
+"ti,am33xx" fallback.
 
 Signed-off-by: Bhargav Joshi <j.bhargav.u@gmail.com>
 ---
- Documentation/devicetree/bindings/arm/ti/omap.yaml | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ arch/arm/boot/dts/ti/omap/am335x-nano.dts   | 2 +-
+ arch/arm/boot/dts/ti/omap/am335x-pdu001.dts | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/arm/ti/omap.yaml b/Documentation/devicetree/bindings/arm/ti/omap.yaml
-index 0a6047f1f85b9..86c68f118c5a8 100644
---- a/Documentation/devicetree/bindings/arm/ti/omap.yaml
-+++ b/Documentation/devicetree/bindings/arm/ti/omap.yaml
-@@ -133,7 +133,6 @@ properties:
-       - description: TI AM35 SoC based platforms
-         items:
-           - enum:
--              - compulab,omap3-sbc-t3517 # CompuLab SBC-T3517 with CM-T3517
-               - compulab,omap3-cm-t3517
-               - teejet,mt_ventoux
-               - ti,am3517-craneboard     # TI AM3517 CraneBoard (TMDSEVM3517)
-@@ -141,6 +140,14 @@ properties:
-           - const: ti,am3517
-           - const: ti,omap3
+diff --git a/arch/arm/boot/dts/ti/omap/am335x-nano.dts b/arch/arm/boot/dts/ti/omap/am335x-nano.dts
+index d51cdd6e1ab40..40e60e0abaa87 100644
+--- a/arch/arm/boot/dts/ti/omap/am335x-nano.dts
++++ b/arch/arm/boot/dts/ti/omap/am335x-nano.dts
+@@ -8,7 +8,7 @@
  
-+      - description: Compulab board variants based on TI AM35
-+        items:
-+          - enum:
-+              - compulab,omap3-sbc-t3517
-+          - const: compulab,omap3-cm-t3517
-+          - const: ti,am3517
-+          - const: ti,omap3
-+
-       - description: TI AM33 based platform
-         items:
-           - enum:
+ / {
+ 	model = "Newflow AM335x NanoBone";
+-	compatible = "ti,am33xx";
++	compatible = "newflow,am335x-nanobone", "ti,am33xx";
+ 
+ 	cpus {
+ 		cpu@0 {
+diff --git a/arch/arm/boot/dts/ti/omap/am335x-pdu001.dts b/arch/arm/boot/dts/ti/omap/am335x-pdu001.dts
+index 9f611debc2090..c36e1b7922c9c 100644
+--- a/arch/arm/boot/dts/ti/omap/am335x-pdu001.dts
++++ b/arch/arm/boot/dts/ti/omap/am335x-pdu001.dts
+@@ -18,7 +18,7 @@
+ 
+ / {
+ 	model = "EETS,PDU001";
+-	compatible = "ti,am33xx";
++	compatible = "eets,pdu001", "ti,am33xx";
+ 
+ 	chosen {
+ 		stdout-path = "serial3:115200n8";
 
 -- 
 2.56.1
