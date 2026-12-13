@@ -1,101 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168232;
-	b=skB/Nb4Iob6msJl0gbH1N6/1TWKwQUOel4Ojwebmeq9NwDDYwEGLTNFNjqvaMx90BPnf
-	 nlGU/B79kfFCMeBWQBJuVYDm/pvhP5AkQYHm/yODnpGhaw5WL7OboLADHUAZwrAECfKKF
-	 MEwUWop8v+UNXEaCyBZvfUr0JXmdcn5psS2PXy7x0Quy5Lx+CznKRyjAamM8ui+yhAiu5
-	 xkJPfnM/RR5PbmOoIrH6YWsi8eqgjTbgNpwsMiGjEflr0k4GK+NaK8Y2AOFV6qh9PrrE9
-	 fSejX6PoOqeSMnBrar/Vi7E9yL/lzwuQkxjXy4ssSafbL93jsP7yaCO/ATqNh/bFzZQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168232;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=nVKa0OsJZEwmfPYhCP3hsnXzM9V3HtHbQSjRfSb5PPo=;
-	b=H4nj189/24Td4lesBYY9zDTIMDdHyxHV1hla2hXr7pZ6U6YGgNV2qf+iBVnNlsbVRIAk
-	 mpeFk490Ra6nNwmnnp2+MJUiUewjpnPexnTaFeQ3jw2xB9IH/g4u0Q24rxiiPR+bp1gGG
-	 krofahBodlGNeoIGiVJvtlztErLFYm6PmsdN2Oe2J5vUx95I+CUQZGck7QTwnsmZz0/UF
-	 1HZ5RGFJ1gFD0e8SgiYAEcdD+PiWKwswmYT/rxQ02oD1DsNaiVmd98vgcp7gi2tca/v2b
-	 eiRhiEASmCFVPcnO1roWsrXOg7dYZQkG6O/mx72ej1jm39D3jDJBciihvIszUX//0xw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dROQ8FPt;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797168222;
+	b=HGnFv3sETZnQqhjWst+/NNYNAEkiPQnxGf+36Yo/uEb/kj9LCH9Lvz5W+13sIRxkZipP
+	 pthc8MonQ7g3bFkvP96KZ0ktY78Ox7jOe3AGtJCrc1njB5bUGhzUIvSNm4WXL5pm/srCm
+	 eLg1gbHV83uOwWe8cNBqN7vNAx5ZC8cuMqvK8Tc6OtHRzVnrXGfBX6uiXfm/p2NM2i4lQ
+	 aqOzEpGiDyARr8TgI2WKmq+TGRrovzMUsNZauDwvoCfy7N8t58fJwC4Y12rY2rH+Y7HRX
+	 bdUPoJMWgqTGmpFm7tVrFxP6wD12CiLJtyIleHHaRFA/K8KE/P0UkqHuwrBC1toKNxA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797168222;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ODFpZthaQrRSxtHXOuWRcJv2+/VWfZ2oaDzsUTLmsRQ=;
+	b=BGEy6MkB/oqNSD9IUwbwQHi21ZYpbzPDqw/+12XGBA71YQSof0o+Hco6GBHWpDTxzxY4
+	 kjkEi3762MC+dNY4HUbRB4aBer8iJl+YVfMAcygs/NbOEuNIPAruZZ0WOdb34aoDHEOgn
+	 G2ZxTTovIXFNqPjiDmI/VC3q3ffem+BjkmPpzzAJcqK4ACE/7UYVaodq9fST3p1cFLg8c
+	 pefgpnSTwTbOjyGf7Ahk3JpKzhEvvZwJYURsSgG7gjl8UyCkVyDv6z4JtJvDuysY06Htm
+	 OLJnooVwbGeyMhznjoODqlPI5C6bd8+3pM6m9XDCewxOzAjqyLaRS1GnDTBtiDme3MQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QvdQrCaP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEA72606A338;
+	Sun, 13 Dec 2026 13:23:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QvdQrCaP
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797168222;
+	b=nnSrLJPcExLkatkM3gxPS4pBYenLSSUcIYmctO3a0E+x98pM6dtNteoavlGcjPpj8xAr
+	 BwP+IJE57I3HAblafU1ATKZULg0hyHVhI8byXsNcL6/ryLp4PsUaAn+7mcV7fms3A+CtK
+	 cO34NACudy9HtkGT/uSTbmJcGJtoy9IuHlm0NgaCqmPBiRxLq3L4pZJrTJMP2fOsSSlnD
+	 xp6J3/Sjkw+ChvGk9aFUX4EOEDckMdZDPKfmgg8ah6gjJbHnjGID5NWHlEhxSMM5HsTlm
+	 riLyf6pTdnss83tqQzmdDPgCm+aR7HVah5jAWFEkJr4HV9lwlQTMCl2rfGxtU3Ei1nA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797168222;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ODFpZthaQrRSxtHXOuWRcJv2+/VWfZ2oaDzsUTLmsRQ=;
+	b=oZTeiIQ81npm97mBP+0GF0M/eaLYttQbt7GLmAxrzS76/fvq7LogGsL08bYlBbQ/bicC
+	 YtorkVeIiYkeLIy7J7UmrKJuJe8lho2Y2G/LX1Deh3gNpB86qWrI7Cxqs99cBsSGruYgE
+	 7iEfwbcnkxwBXuqfrJn26IXAd1fL3QNuZUAOmnqAeGFn+yhg4LU89B1F38/hky2+AGW57
+	 Gg7kq3M3QV22+3k7B0Hv5LQEe5bJnySyS+1JJt6dbxfa+k4aSJ3Fnb0xEpt67LPFIhNda
+	 STF+D/ikJV7ZzmdyWhc0tpl0hjMmInf7HSa65K4cOf8hdcgVS2uWeaZF8ky0JZbUhvw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EFEA606A6A1
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:23:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EFEA606A6A1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dROQ8FPt
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-386ab9ab619so3940738eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 05:23:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797168231; x=1797773031; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nVKa0OsJZEwmfPYhCP3hsnXzM9V3HtHbQSjRfSb5PPo=;
-        b=dROQ8FPtgfbfUk1bqeSqKPdo2K9ZjBN7aV/Nj7nXXibg4+gQCdsw2/74VlTAFte7LX
-         bBAl5w3mHLtwTeTOcsvj8NBG/AImc0HW09oGjOKH9NvlM0zKdB0a+CWQzBV4Ixc7aZWt
-         Yaoa+kJ5MBrmTZNve+fpUnIuXi8AeSP6OIRNhvfY1aG95VKuSksMHGU4b5IA+4qcALZL
-         6kAIHJ1h5RKeIm8XbpbKdaSC2HRlubGd2oQ0lz/9VgJVL/tnqWJRVhslD5+QNGPaAiVN
-         vmmFjPOvrOJT2AhkjqAed4ndSSHas/SFMbht8U+jlNKiEsCinON4X+cKdxmxTYj1Kg/Z
-         hr9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797168231; x=1797773031;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=nVKa0OsJZEwmfPYhCP3hsnXzM9V3HtHbQSjRfSb5PPo=;
-        b=lpu7bmdOWG4yyNdkVeWz0DNBfPgs7Hawa2KJ19tZS4qf5ZkG5QzDx7xXRGTBpctQQN
-         V6P4Rva3owD47NukNHqsFo6khJfgFdUu5gzztZ+7j2bmI/LKWxyHIVPnUuGsRRqYZFkz
-         N3VTkmgWcbVZAmRIhCaSda/PLfgnFK1NoOdWgxwvwHiDIg7f77XAMFGMa+a7tLs38HUG
-         x2IMDRFb6J7iMii3qh+D4pECuT3Mrq4nPX5MVUjmOP5H4CnQXYB4jRAPCiNYycIsDjHY
-         ljXY+tmTn1cNU21caJ6OvkpCkIXJEnmm/6gk/HcfGX0feGbQaG9fZm6526nRwUDtq3j4
-         6yKQ==
-X-Forwarded-Encrypted: i=1; AL+hErGj228SSeRonJMnB0iWmcRM6UwPIq5Pm/5dW4zxmi65Y+G3V3h+a5U75iQQzgXUjhRpa8iCLe0H3qWXM/o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGHmQlbnbpczC/Oy17Acl4psivkNhvMarKSJSsaWbJwu4b9kixA
-	R2y2h8C92W9BS3tiAU/x6bUINHpSju+24e7eE4nPm9Rllm/tO1nyDT8s
-X-Gm-Gg: AZFdTZdgcZMmyo1zBjM0SFCb6TBY9aqvqVo6MghfPHaGXb4eXrOYZeM8gOOxlnZpyJA
-	23LdWr4DlsRfeA8iW8EOiiD9hKXgAx68IvkhX/assCPiCpXahKhTNnbUk7sVKm7X1Zxk1qyJsME
-	7E5W7apghX+p19Z+JgfujITeU9iUyvfdXqK77tJ0Vg88gldV62z0rxUdAd6hZ4sX8x2Ad1uSV5O
-	XxZq+1WcHvsBAYUaK/saErlFFUUs1ctvUct3cF+61IEVziheDxfiZ9Zz7eQpiGQ5tZCDYjvZVo3
-	0TdOqCD4P9knNWWHI8CRC7AyBy3ky7RJor74K50B7wMuVvpQpet1xAZ6FQMClWDVd7ZxvkVC1xi
-	uhyeAzS7kjiGpKsBMluuICFyUocM80sknvYSUjWPDNitclbcJMhcWF76rVLOv3ZNpOrptaB3kAF
-	Rl4ub+NV12OQrd7LT1364/wgmB5HF4CtW6jq0SS1ZiwC5S/VR1GSvrvQMAk8efI+08POT0YGTbZ
-	MIEfsxVPWvkcQ0kVvQqT+ItbNwAfJlp53f+U4jsCOgveBpfxI2Om9XoCWia56AhDpzs431C1YwW
-	BaDcGmR88k/I30Wuac9ozeg=
-X-Received: by 2002:a05:7300:6c2b:b0:384:df31:69fd with SMTP id 5a478bee46e88-389f6343d26mr5160893eec.14.1797168231172;
-        Sun, 13 Dec 2026 05:23:51 -0800 (PST)
-Received: from localhost ([2a13:edc0:18:16f::a])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f7d6sm17745257eec.5.2026.12.13.05.23.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 05:23:50 -0800 (PST)
-Date: Sun, 13 Dec 2026 21:23:43 +0800
-From: Mingyou Chen <qby140326@gmail.com>
-To: =?utf-8?B?44OE44OQ44Kt?= <tsubakui39@gmail.com>
-Cc: Ilya Gladyshev <ilya.gladyshev@linux.dev>, 
-	Hans de Goede <hansg@kernel.org>, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
-	Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Armin Wolf <W_Armin@gmx.de>, platform-driver-x86@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH 1/4] platform/x86: bitland-mifs-wmi: Skip platform
- profile on echoed GET
-Message-ID: <ax6a0ngjf6o-lwEd@qby-laptop>
-References: <20261213-huaqin-hqwi-tm2127-v1-0-1b315d8dd4db@gmail.com>
- <20261213-huaqin-hqwi-tm2127-v1-1-1b315d8dd4db@gmail.com>
- <ax6LQPkMqt4zK7uH@qby-laptop>
- <CAA=we4_rDALH4BcPLq3N+puH3FYHKiPxn3jVpdzm-GiGfbPTwQ@mail.gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id E8BAA1F01563;
+	Sun, 13 Dec 2026 13:23:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797168222;
+	bh=ODFpZthaQrRSxtHXOuWRcJv2+/VWfZ2oaDzsUTLmsRQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=QvdQrCaPbJwihJrF7yb29EHOo70rLyIQ7eXa+UWo0y3zkTCuwdFB1pr8G/b1Huu4n
+	 yAc1GpIuHfM7eDaAIWVKfQnGQeJjhlHm+YYrCkFIU15LuHm+vwJHwjFFHD/axtRmhs
+	 Jmcqn2FNE2rk0u7DECswz+J7awxtPqS3lo+IuHcrub5O27/fShUaZSspc4oHY48jA3
+	 tBoODedBgI4JdDFzY1WEActYVwYSKHNDb8TNE4Z5ZVIIMoQk/KSNcN5M/Cr6fGQ4G+
+	 20IYrwbrfTQr38BLuIEYOpIKOva1at0QwhvO3IXVGvVGfKsQzHGFMVW91mBCMZvWz2
+	 TsP+cZf9R8Rvw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 75E04534C6;
+	Sun, 13 Dec 2026 13:23:41 +0000 (UTC)
+From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
+Date: Sun, 13 Dec 2026 14:23:36 +0100
+Subject: [PATCH v2 1/3] arm64: defconfig: Move bq27xxx into a module
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,19 +82,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAA=we4_rDALH4BcPLq3N+puH3FYHKiPxn3jVpdzm-GiGfbPTwQ@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-oneplus-link-bq-fg-v2-1-971328fc8f8e@ixit.cz>
+References: <20261213-oneplus-link-bq-fg-v2-0-971328fc8f8e@ixit.cz>
+In-Reply-To: <20261213-oneplus-link-bq-fg-v2-0-971328fc8f8e@ixit.cz>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ phone-devel@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1074; i=david@ixit.cz;
+ h=from:subject:message-id;
+ bh=/3niVi9pi4yg97/Gr/AdJp+QAb5eXoUocQFMEtbpVNM=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrHpxc+4lg6JqO2RGa4XfPRMGiV3XFG82kC5sJG
+ ApfmSLqPvCJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCax6cXAAKCRBgAj/E00kg
+ crpkD/48+rufIxXZFEAv+z9O/26qLzAveUnnAzGv9EtiVvBZ0b2hFpdKjVvBmtZwl1GWCrofG25
+ 27l2DqIkyTx5JWlFqB4JD3NjzqK5OV8Lx3jERW54qGo8YqCfk8NRMytvyURt+LNnJFRmIBrvYsf
+ oqVYoBi65yGDkgk8NGo8JNr7hBKN44H1lkwGcXECm/9tDhbT0I9CVGgXuyP/SIJo2ZbWEvJT7Qc
+ NKyjQ4Eqkl0n/VjIfCTMaGz9sh+21KRDRSCZVLvatE6fQc48jVvIPLhHArq6x7XbKxGTWLapW8B
+ 0wQZjYLnJQR9oJQivyZOIZo1/RsBx8jOqZI9ZhF3txEPwzfs+81dA29nT0vZGo6xFjrG+NWl9TA
+ nEtCvcy0x0MSntN194NUfKMdXhF3HHEvAJJYZY4z2ujk8ZrtsbrSPdTvLAFh7mB5B+d+Va3pyqt
+ Q2UbXQ8paSl5Uv5MD/TQ3Atq7xToPWt1/j1B90+1IgfBdUSdRQ1SH460hvhNyb6pHeR6mGvyRA2
+ e+V/hHsxfixWHwNo7UHpWozBUfV8IMylYV+dLurK+HOuP4fJv8/pPzUedmvsqrZcP+F4qYz4/Te
+ uOx5XxzJO/XB2ahhvqoZOGy+loCKWzJG6Kagy2+rC168RGVC/wm86iiFRdKps4iFAwMh50IuHEL
+ 1Bac+qYpb9SL5wQ==
+X-Developer-Key: i=david@ixit.cz; a=openpgp;
+ fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
+X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
+X-Original-From: David Heidelberg <david@ixit.cz>
+Reply-To: david@ixit.cz
+Content-Transfer-Encoding: 7bit
 
-On 26/12/13 08:58PM, ツバキ wrote:
-> Hi Mingyou,
-> 
-> Thanks for the review. I've seen others contribute without using their
-> real names, and "tsubaki39" is what I go by publicly. Does that work,
-> or would you still prefer a real name in v2?
+From: David Heidelberg <david@ixit.cz>
 
-Yes, the kernel community doesn't accept anonymous or handle-based
-contributions -- the Signed-off-by tag needs to use a standard personal name.
+There is no explicit reason for a bq27xxx to be part of the kernel, move
+it to the module.
 
-Also, please avoid top-posting on the mailing list.
+Required enabling link between bq27xxx and pmi8998_charger.
+
+Signed-off-by: David Heidelberg <david@ixit.cz>
+---
+ arch/arm64/configs/defconfig | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
+index 2b815cdf0b638..0807f3df3d4d2 100644
+--- a/arch/arm64/configs/defconfig
++++ b/arch/arm64/configs/defconfig
+@@ -756,17 +756,17 @@ CONFIG_POWER_RESET_QCOM_PON=m
+ CONFIG_POWER_RESET_TORADEX_EC=m
+ CONFIG_POWER_RESET_XGENE=y
+ CONFIG_POWER_RESET_SYSCON=y
+ CONFIG_POWER_RESET_SYSCON_POWEROFF=y
+ CONFIG_SYSCON_REBOOT_MODE=y
+ CONFIG_NVMEM_REBOOT_MODE=m
+ CONFIG_BATTERY_QCOM_BATTMGR=m
+ CONFIG_BATTERY_SBS=m
+-CONFIG_BATTERY_BQ27XXX=y
++CONFIG_BATTERY_BQ27XXX=m
+ CONFIG_BATTERY_MAX17042=m
+ CONFIG_CHARGER_MT6360=m
+ CONFIG_CHARGER_BQ25890=m
+ CONFIG_CHARGER_BQ25980=m
+ CONFIG_CHARGER_RK817=m
+ CONFIG_SENSORS_ARM_SCMI=y
+ CONFIG_SENSORS_ARM_SCPI=y
+ CONFIG_SENSORS_GPIO_FAN=m
+
+-- 
+2.55.0
+
+
