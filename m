@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.83.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797148296;
-	b=r2aqO7yUFl3o1K2J0yMQ3J1c0o69syEWm0TaHeX6fduTTrw9n7xxW6fHON/lpEY+CvJb
-	 +4UBTZMddn4KlGInEgf0d0eIw7nn5TTMt3EcRejrxzEVm9BNTEeltITFJb3k1GVj6Tltb
-	 HHOvFdu0cPaO0YmlTt5Z4g22LRM0CKQUEu6fN5HRSc8H4rKolDTulGn5ag9BuWt6wkwrb
-	 2w64t0prETqJFyKUg+4VFFpYyy1AN0kx9A5qHtDthY5KFYke6teWXm8znJu5VVWUfJ9r8
-	 VD5Ts87rxrq1+pCz7p2MSYhBnFgsIybEVxJ4ArKgIs2nay9Gftcft1J7JTG5jLm9zzQ==
+	t=1797148298;
+	b=rBKveLHgHzyHUn7pkuT4wy1sezZ7KzqqbuyyEyKTYqCS3PEmqSfOFnZv5/zQjBhr6775
+	 2tskAU+zH6wDoggl014ABnAxWq/seU0vd6Bs76JDO8iodhDzuqt0+75M4MtmGkahK8HXK
+	 fDYVk3sdCLzmMcolSgivC1PyUAUtWE59dgxP63GyrN7do4V3fMiCVJ6V2ZNpDDrx7wQCQ
+	 h1XuM692JiOQ04uWlxfuccVKmKm/Pvs1wS54C/Jy9/Fl9TsEaRXbJ64LQ7ujM3Yyv2Pua
+	 lbQxEgEKdysixHFOzpvE4vsh69TyChSlCRMiNR2bk7jRWEMmljIwSyRy2HODo9RWP2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797148296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797148298;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Report-Abuse:Feedback-ID:
 	 X-smtpcorp-track;
-	bh=Q2j2Hewbz5B4tIcMBrqz/+slc4kqDstDNy8GHh1rgUs=;
-	b=GszGANiaiME7J2BscLDW16xAMvRHCTstOLLoLbjZYeTP2lN/yfDoISgfkn/PNPiuoC2o
-	 xlAKzmdSQM4tuJzIFzWEwrtFF4+gJiaEcDaXy+jcK8bHziLMxK+MBWPCqeR4luZuMiIcQ
-	 j71X28d8etkJUn9GbRUUIpJWU18zdMcbXHElsT4DVZwcqn470t6o9eP5AQ63oML6KsQIC
-	 NKUpMbOYCxQkXQbuL5wibAzfyfguANSZsXMTfY9MgusPAja9JU5MZclZkMxcxgffX65oL
-	 a586iUgkQPt9tNNK2v7mL8082t1Broam9/otK48pOA2Hp4Et1sReL+fkQPEBTxlZSgg==
+	bh=ZG1jRyeLW+Cp0kemufGVFg8nqVjoVYSqbcpAd/ET1BM=;
+	b=YEUiof0h6wD+YIpMmvw6r8zp7wdcWHYA8GspgltzcURR2mgoluqyOnXOE29UNCzzwMpq
+	 X5pHu+Pi2k5mXpYpQ+K20idpSMTpAEawnueo7zPYrDfwoGws6L9HsP321HH4AcItvp5UP
+	 Ox3RUMfgMQXNcXvalQbPc1khG/bqCHEXMhbydAOfPopVbzihhjHNy3Os/Z874WVgaNsPN
+	 p8klO3e46ErTzlZi3C+DVy/llhXs9llt2clOy1JSRQ6clCuIWIaiQ3xmGuHQXZIwx0hZP
+	 K0pZl+Pk/BxLJQOFdDMKLRtCijKxxHqsv2HlMonX2BpYQOWF5R0JS11YvCCUEDgkeTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=schn.dev;
 	spf=pass smtp.mailfrom=em1293540.schn.dev;
-	dkim=pass header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b=DL04AKOo;
+	dkim=pass header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b=DUFF+OzP;
 	arc=none smtp.remote-ip=158.120.83.102
 Received: from a4i870.smtp2go.com (a4i870.smtp2go.com [158.120.83.102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C1F6606A330
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 07:51:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C1F6606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99EBF606A685
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 07:51:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99EBF606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=schn.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1293540.schn.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b=DL04AKOo
+	dkim=pass (2048-bit key, unprotected) header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b=DUFF+OzP
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schn.dev;
- i=@schn.dev; q=dns/txt; s=s1293540; t=1797148290; h=from : subject :
+ i=@schn.dev; q=dns/txt; s=s1293540; t=1797148297; h=from : subject :
  to : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=Q2j2Hewbz5B4tIcMBrqz/+slc4kqDstDNy8GHh1rgUs=;
- b=DL04AKOoxzERKMNSF7zywm26sf1S7cr6F9PM/saQB/+WH7EN4pbJwROdc08HIuMX38bma
- tdk3dKWGLwa3wMoPEowG5S3p2EHdnLLIBPuAv1iJEMBqTj9onUR9H+dJFSt7wLu535H29Yz
- dC67Q+dr7PbRkm5cKR4uVsp/d7qQxt3gLzOD7m3FKki3JW+LTVYX0fx1Zz8X2rGmXEzVyDh
- M3PMAqIFyBzmx38WG3w43coTbpi3Dvi4ydqIOnQLpQ+Ch17TMZPtY0OayU+gX9uAk/n5K+t
- 9qw2/BlrCxsOshXrNExUKHpAf5XeUSd6FTxQLQZy2QA0865wq0OkTVD/Qf3A==
+ bh=ZG1jRyeLW+Cp0kemufGVFg8nqVjoVYSqbcpAd/ET1BM=;
+ b=DUFF+OzPhYlNdlqAX364MyanKjiCEQ1aHdjad1j3u0RBo5vV9gjiOK+zbfInOU/9yWvjS
+ 02mlwLx5XtOTdooQ8rb8Y4CgoMf2qDsE+D3flTSyPFQovAD/ZNuoISo6aLxfBjLgKe4zpWf
+ yNhNznSVGJEjbsAVwC+Brf+PEBIXa/4ZKYVe5c+DgAcwS9Dbpp5YAphMrAZRDBZIzIeri8g
+ TQE4VRUxjc1yXiANhLG8QEOx1ChcNQenQctDdTG0CLDTdeQOnxA4406rnw7uNm/hBytNh4u
+ 9/V5GQc9fJgeZWI7BojC9EbHizxI8NY58trtbzUs8p3T91GFGQAtL9iNC6Sw==
 Received: from [10.47.251.38] (helo=desktop-sofia.tail6da7e8.ts.net)
 	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
 	(Exim 4.100.3)
 	(envelope-from <sofia@schn.dev>)
-	id 1xceMf-4o5NDgrr47U-mG51;
-	Sun, 13 Dec 2026 07:51:25 +0000
+	id 1xceMl-4o5NDgrr47U-nise;
+	Sun, 13 Dec 2026 07:51:32 +0000
 From: Sofia Schneider <sofia@schn.dev>
 To: Jiri Kosina <jikos@kernel.org>,
 	Benjamin Tissoires <bentiss@kernel.org>
 Cc: linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Sofia Schneider <sofia@schn.dev>
-Subject: [PATCH 1/3] HID: hp: Use hdev->id for battery power supply name
-Date: Sun, 13 Dec 2026 04:51:13 -0300
-Message-ID: <20261213075115.553207-2-sofia@schn.dev>
+Subject: [PATCH 3/3] HID: hp: Pause polling across suspend and resume
+Date: Sun, 13 Dec 2026 04:51:15 -0300
+Message-ID: <20261213075115.553207-4-sofia@schn.dev>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213075115.553207-1-sofia@schn.dev>
 References: <20261213075115.553207-1-sofia@schn.dev>
@@ -72,38 +72,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 1293540m:1293540aeMqBQq:1293540seezrCX_l_
-X-smtpcorp-track: gi8hOoBzpNP7.Qn9i_YZHnaNV.IVGbqw2CmD-
+Feedback-ID: 1293540m:1293540aeMqBQq:1293540sRIAYfr75s
+X-smtpcorp-track: STm9utqoP_-c.4gHrqbQkjTMq.iUbkTgpwXKC
 
-The HyperX Cloud III Wireless dongle reports a hardcoded all-zero
-serial number ("0000000000000000") in hdev->uniq. Using hdev->uniq in
-the power supply name would cause a sysfs filename collision (-EEXIST)
-if more than one dongle were connected at the same time.
+Cancel poll_work on suspend and reschedule a poll on resume/reset_resume
+so polling does not run while the device is suspended and headset state
+is refreshed upon wake.
 
-Use hdev->id instead, which is guaranteed to be unique per hid_device.
+Also switch hp_remove() to disable_delayed_work_sync() and
+disable_work_sync() so a concurrent resume/reset_resume during unbind
+cannot re-queue work after teardown.
 
 Fixes: cdda4107e527 ("HID: hp: Add support for HyperX headset devices")
 Assisted-by: LLM
 Signed-off-by: Sofia Schneider <sofia@schn.dev>
 ---
- drivers/hid/hid-hp.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ drivers/hid/hid-hp.c | 26 ++++++++++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/hid/hid-hp.c b/drivers/hid/hid-hp.c
-index 723e4bbf9f29..70ab2cc341b4 100644
+index 01733e5c95ed..72f2a250a670 100644
 --- a/drivers/hid/hid-hp.c
 +++ b/drivers/hid/hid-hp.c
-@@ -286,9 +286,8 @@ static int hp_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 	drvdata->battery_desc.num_properties = ARRAY_SIZE(hp_headset_battery_props);
- 	drvdata->battery_desc.get_property = hp_headset_battery_get_property;
- 	drvdata->battery_desc.name = devm_kasprintf(&hdev->dev, GFP_KERNEL,
--						    "hp_headset_battery_%s",
--						    strlen(hdev->uniq) ?
--						    hdev->uniq : dev_name(&hdev->dev));
-+						    "hp_headset_battery_%d",
-+						    hdev->id);
- 	if (!drvdata->battery_desc.name)
- 		return -ENOMEM;
+@@ -9,6 +9,7 @@
+ 
+ #include <linux/hid.h>
+ #include <linux/module.h>
++#include <linux/pm.h>
+ #include <linux/power_supply.h>
+ #include <linux/slab.h>
+ #include <linux/spinlock.h>
+@@ -373,12 +374,12 @@ static void hp_remove(struct hid_device *hdev)
+ 	struct power_supply *ps;
+ 	unsigned long flags;
+ 
+-	cancel_delayed_work_sync(&drvdata->poll_work);
++	disable_delayed_work_sync(&drvdata->poll_work);
+ 
+ 	hid_hw_close(hdev);
+ 	hid_hw_stop(hdev);
+ 
+-	cancel_work_sync(&drvdata->battery_work);
++	disable_work_sync(&drvdata->battery_work);
+ 
+ 	spin_lock_irqsave(&drvdata->lock, flags);
+ 	ps = drvdata->battery;
+@@ -389,6 +390,24 @@ static void hp_remove(struct hid_device *hdev)
+ 		power_supply_unregister(ps);
+ }
+ 
++static int hp_suspend(struct hid_device *hdev, pm_message_t message)
++{
++	struct hp_headset_device *drvdata = hid_get_drvdata(hdev);
++
++	cancel_delayed_work_sync(&drvdata->poll_work);
++
++	return 0;
++}
++
++static int hp_resume(struct hid_device *hdev)
++{
++	struct hp_headset_device *drvdata = hid_get_drvdata(hdev);
++
++	schedule_delayed_work(&drvdata->poll_work, 0);
++
++	return 0;
++}
++
+ static const struct hid_device_id hp_devices[] = {
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_HP, USB_DEVICE_ID_HP_HYPERX_CLOUD_III_WIRELESS) },
+ 	{}
+@@ -401,6 +420,9 @@ static struct hid_driver hp_driver = {
+ 	.probe = hp_probe,
+ 	.raw_event = hp_raw_event,
+ 	.remove = hp_remove,
++	.suspend = pm_ptr(hp_suspend),
++	.resume = pm_ptr(hp_resume),
++	.reset_resume = pm_ptr(hp_resume),
+ };
+ module_hid_driver(hp_driver);
  
 -- 
 2.56.1
