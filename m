@@ -1,79 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797198268;
-	b=X9/kHcIABx7HYhAKMQCdFGahXdOQ8F8GK6sfWKebPcmUyQa/T5zykC2a9TVr/yTgYuKO
-	 jbMCsPlBZ6eY0nJgF11+UaRk+3L70CbiQtpiv9nsqfh0XahqyHnKiDbSB4KKwnv5tqdzm
-	 zwpPct2qWhy6/m+TBE4JfZRrWN84mRv3WisUGjBUZh19z5LGXNkY7IOaYUo/g2oGhO5VV
-	 qVxbJnsMHwVz86kZHOuKYKnHSfE6TkwSWaN6+tF2ncfMKJLVm/khbwc2hVcAQdT89vc+8
-	 uHsUzYf2HkbtIRYr13mDXFYQ8ZLCRRtxgXLKKsQnrAiEUssFoKX28aHIg05XrqlfqbA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797198268;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=D4yGG364elfKTy+9qsNC72MOTfyUWMwlMKIWsVuwOcY=;
-	b=qOgkxZPnP5Yxq5nGcyJSvYA9/BT7x0QD690dIhMPU6q/q4JOdx7pNTA81U7+OUvYhM8Y
-	 2LjelxDQetGjRfNtxPaIfS9O5LDqjUclww0l7U8QxgXrecxPOkAYTizpgpg5HuDwzMcOG
-	 N9VqknDhH/rexTmqV5J3mV6fQPaUpZZ3yXNKj+VL6WMP9qCpUe9Ps4esgUeWTKtq0oGkk
-	 biZzD0iJMP8eTXhBXbIJz4sgE+8Jbs8aFd6vNrsd3CiwN3UOeY+WuleQf1bH/alBxCQS2
-	 HOHUyCJal/Yn4SHUxwAhfnQtmbopfKxE5vGKWxk6YjzVSW6b6EmkxUH6ReiQAwpz2/g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=neQL6Qjj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9FEF606A327;
-	Sun, 13 Dec 2026 21:44:28 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=neQL6Qjj
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797198268;
-	b=084IJuT6ByC4Ug5FLvrR6+BS+mZ7JBKb/I+f+vWHlDl/wZDeOglf2V26rbw3myTw/Zu7
-	 KpFtVjl2pnZM3YkcNTsICJGIYOLaETVSUrKBkJ/J/UB9iDrDn8ELErcZpQePzKO2ehl9a
-	 s7qXIIGUrG6PfYbzna4l0HtjqF9NOaxvx04aVUMXvL7vRtglrJViaeyTUn/zgN1xrQnoi
-	 EYBqtgp/NO8m1wxZruESi4LjRI/VRiwwmIjdpQiy+FL6NXBumh/3mvhVbecltGftRWOIW
-	 L9ecxFOYs/nQs5mASGFu7+4RYWoQlXgPeaqgXFTffFOWLFfC3OzFGSuBmfgOn5q1Z/Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797198268;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=D4yGG364elfKTy+9qsNC72MOTfyUWMwlMKIWsVuwOcY=;
-	b=j0vcOsDQaEFLIkRpIX8Eo0AAwH8LoXgmZv7BByidHEuknvSOnnZ9yD7Z9d5dzCFCZMJD
-	 k6FnOgnRDJm0PFZuS5EZiQw6NMmHBacGc+Z4XTPDqGeAD7tuI1x3LvIh0quwTv6/+IQZH
-	 IKGVOOPNoE2I3gESGlWz1M7Uht5h0s25r8jOzcEDAdKveoMGljnH70i6I4Et6wc3O4YQc
-	 /uAgcK9XndmJxNum7OZQ1aTaYycvQEODcVZD9sNCvHmqdaPU6IuaPyv+U8U9KuQfSeeBB
-	 8vAqhsAJoFdGibynxT7A4p5lixh5sQF19UbHzcKSUfUdYfVTrlLD7gQR46TUHlJtzFQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797198271;
+	b=YRXdiiwaFw1qpt5JqjBngMujHfWrMnDBsSqbs5jROv7ULPJ9jtZEK55XDX3bw/WdDYnc
+	 Kjz5KB9yAenJ+l/tZ3BZTeo0LviuiWjcaW2IAobH9udcr1W9vBF+nJUB4fK5AIsyLY0+9
+	 0oqatqfc3usuBrcRBM1vLBr//WJcyYK1F5usm6ts0CFnBD51E82jJQjbkkAREc2zPY4wG
+	 y+WJOzMZFO7KTktVmZyKXMe/0aCq+m01T7TXC7zruqq7exGoN0Zor4S6JIUh+cOYjFdm2
+	 3Upn5IyY/qoZZLkhhON97XHSjHuq3H7s6fh+SYcIb82XPPXtowxGlx5O2VLmJPBAtRg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797198271;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=0agYWYL4YDZ8C9E7LDfl7KcZFbNl9+fRfLy8tAvsP40=;
+	b=xwYlz/Bc0+g7dM4E7R/2eVo1BG7hxNm0Svek8QYF/vE4bcL0ikgjQMrX9e4zRYMGmObI
+	 dflPhXQ2F3jbD85cm6n4O6Ouk3s1SCReCSrbq35PGvozhVUuHr8WVztSy94K5rsaCbFjJ
+	 yLC1mD9OX9oNzPAHc8G1OJLt3dHY+MzKcPdVidNj2CKeVa+QTdnyHqCNu03SxNQonWwKA
+	 84rcSPQAtNnWpeBwrEFv/kEajM9zXPI6dSzfud4r9NNHZPJbTYgrhFeloYO4Wx5FSdtdR
+	 x5Ky+T8efjEM/Z7wC8MoYVdIiqVNIzoqccbQ5bsj8FFkIdCxQngjA2MIH+u3B/X4mww==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=S791a7EQ;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 055EB1F0156B;
-	Sun, 13 Dec 2026 21:44:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797198268;
-	bh=D4yGG364elfKTy+9qsNC72MOTfyUWMwlMKIWsVuwOcY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=neQL6QjjpYDKWm9HP21P7rfjycVRtoSWBv7oisErXxSpk9FLC3XbD4IU+O5nhhb48
-	 o6k41obZLqSZRv9FypIMd/WFf2UQu3d+QOxvYsMabAKT+khW6+4Ctmo1DlD5GXN3oe
-	 eUChbr0MFDtWz2Dhc7XzLPxNGm6P+/+Ka6RxApRFTEB2I5PSqZbMeqXXb0fFAIFeJX
-	 0QwlZWYrBZ2nGdnpLYkZ1adiV3LtDiuWWnWqfdPU2UTitE1pZQMXkJUsXuGM0/MBDp
-	 elKm6s42LISnT4KcfuMs67kkIUjn8jEVz5ij9dsAOp9n1PE0J0D/hXFhfbN2MANKdY
-	 ga5cVGiJwx17Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8247253704;
-	Sun, 13 Dec 2026 21:44:27 +0000 (UTC)
-From: Rajan Yadav via B4 Relay <devnull+rajanyadav0307.gmail.com@kernel.org>
-Date: Sun, 13 Dec 2026 15:44:28 -0600
-Subject: [PATCH v4 3/4] arm64: dts: allwinner: a100: Add I2C3 pins on
- PH12/PH13
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5D81606A695;
+	Sun, 13 Dec 2026 21:44:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5D81606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=S791a7EQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=0a
+	gYWYL4YDZ8C9E7LDfl7KcZFbNl9+fRfLy8tAvsP40=; b=S791a7EQywvNmCpYsW
+	/dy5QCpjRTUNe5RlYqOJUMIwlQzjIkwpssh/HesbrMxI/3Qnw6GO8BcR00fhjNLo
+	pHidXbq0EQUBGVBiSn8rSMRQHKoHAPQ80vhBJDgMjaPay4bDWlMkOEc+5dazLSwa
+	VwDaaVovoFrZnbSwo6C+qKKSQ=
+Received: from localhost (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD356KjER9rIuYyOg--.41383S2;
+	Mon, 14 Dec 2026 05:44:04 +0800 (CST)
+From: Yong Zhang <zy349931@163.com>
+To: broonie@kernel.org,
+	srini@kernel.org
+Cc: lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yong Zhang <zy349931@163.com>
+Subject: [PATCH] ASoC: qcom: q6apm/q6prm: publish driver data with release semantics
+Date: Mon, 14 Dec 2026 05:44:02 +0800
+Message-ID: <20261213214402.18351-1-zy349931@163.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,75 +65,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-k5c-dt-v1-v4-3-9405dbdd8940@gmail.com>
-References: <20261213-k5c-dt-v1-v4-0-9405dbdd8940@gmail.com>
-In-Reply-To: <20261213-k5c-dt-v1-v4-0-9405dbdd8940@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
- Andre Przywara <andre.przywara@arm.com>, 
- Paul Kocialkowski <paulk@sys-base.io>, 
- Rajan Yadav <rajanyadav0307@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797198265; l=1346;
- i=rajanyadav0307@gmail.com; s=20261103; h=from:subject:message-id;
- bh=9BXrjqfrfff9F1Px569KaCSMgIZrH64PZ7wwpIZcxgQ=;
- b=rxFs1iwT/t0YrcuwjZZfnbM95p/UrbV5xo1Nsy3KC16RoQBN0YE/v4FUQFwCuJdgFe6VzVdYT
- A/Tl08o5vzGCwgYp5iMCym4twoa8jFsv64Bp+YUAxh68FNq4uVWtH8L
-X-Developer-Key: i=rajanyadav0307@gmail.com; a=ed25519;
- pk=4ZPeiP5qrv2b44q/Obxi2koUS70Q6npbttJnpUoTlgg=
-X-Endpoint-Received: by B4 Relay for rajanyadav0307@gmail.com/20261103 with
- auth_id=1391
-X-Original-From: Rajan Yadav <rajanyadav0307@gmail.com>
-Reply-To: rajanyadav0307@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD356KjER9rIuYyOg--.41383S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWrW5tFWxWry7Zr4DKr1xZrb_yoW5Ww1xpr
+	WDua90vrykAFWfZ347tF48ua4Sgws7Aa9xJr10k3yakw15Grs5Z3srJry2vFWYkrWDKFZ7
+	GFyY9ryFkrykJ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pi6VbDUUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6gQQFWsfEaSSEAAA3o
 
-From: Rajan Yadav <rajanyadav0307@gmail.com>
+The GPR callback can run as soon as the service is registered, and the
+APR core now installs it before the driver's probe runs so that a reply
+to a command sent from probe is not dropped.  The callback reads the
+driver data with dev_get_drvdata(), while probe stores it with
+dev_set_drvdata() after initialising the structures it points to; both
+are plain accesses, so on weakly ordered CPUs the store can become
+visible before the initialisation.
 
-Add pin setting for I2C3 on PH12 & PH13.
-The KickPi K5C's RTC (Real Time Clock) is wired to PH12 & PH13.
-"/omit-if-no-ref/" keeps the setting only in boards that use it.
+Publish the driver data with smp_store_release() and load it with
+smp_load_acquire() in the callback of both drivers.
 
-Reviewed-by: Andre Przywara <andre.przywara@arm.com>
-Signed-off-by: Rajan Yadav <rajanyadav0307@gmail.com>
+Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
-Changes in v2:
-- rebased on next-20261127; no code changes
-- moved AI note below "---" line
-- added Andre's Reviewed-by
+ sound/soc/qcom/qdsp6/q6apm.c | 10 ++++++++--
+ sound/soc/qcom/qdsp6/q6prm.c |  9 +++++++--
+ 2 files changed, 15 insertions(+), 4 deletions(-)
 
-Anthropic's Claude Code (Opus 5.5) added the 6 lines in v1.
-For v2 it rebased the patch onto next-20261127;
-ran dtbs_check, a W=1 build and checkpatch.
-I reviewed the code line by line, ensuring correctness and purpose
-of change.
----
- arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi
-index ba6020989ce9..8ce214db1e5f 100644
---- a/arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi
-+++ b/arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi
-@@ -210,6 +210,12 @@ pio: pinctrl@300b000 {
- 			interrupt-controller;
- 			#interrupt-cells = <3>;
+diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
+index 4cb597d73..bf95796aa 100644
+--- a/sound/soc/qcom/qdsp6/q6apm.c
++++ b/sound/soc/qcom/qdsp6/q6apm.c
+@@ -903,7 +903,12 @@ static int apm_probe(gpr_device_t *gdev)
  
-+			/omit-if-no-ref/
-+			i2c3_ph_pins: i2c3-ph-pins {
-+				pins = "PH12", "PH13";
-+				function = "i2c3";
-+			};
-+
- 			mmc0_pins: mmc0-pins {
- 				pins = "PF0", "PF1", "PF2", "PF3",
- 				       "PF4", "PF5";
-
+ 	idr_init(&apm->modules_idr);
+ 
+-	dev_set_drvdata(dev, apm);
++	/*
++	 * Publish the driver data before the state query below can be
++	 * answered; the callback pairs with this through
++	 * smp_load_acquire().
++	 */
++	smp_store_release(&dev->driver_data, apm);
+ 	g_apm = apm;
+ 
+ 	q6apm_get_apm_state(apm);
+@@ -941,7 +946,8 @@ static int apm_callback(const struct gpr_resp_pkt *data, void *priv, int op)
+ {
+ 	gpr_device_t *gdev = priv;
+ 	struct audioreach_graph_info *info;
+-	struct q6apm *apm = dev_get_drvdata(&gdev->dev);
++	/* Pairs with the release store in apm_probe(). */
++	struct q6apm *apm = smp_load_acquire(&gdev->dev.driver_data);
+ 	struct apm_cmd_rsp_shared_mem_map_regions *rsp;
+ 	struct device *dev = &gdev->dev;
+ 	struct gpr_ibasic_rsp_result_t *result;
+diff --git a/sound/soc/qcom/qdsp6/q6prm.c b/sound/soc/qcom/qdsp6/q6prm.c
+index 73b5a96e8..b58496c34 100644
+--- a/sound/soc/qcom/qdsp6/q6prm.c
++++ b/sound/soc/qcom/qdsp6/q6prm.c
+@@ -190,7 +190,8 @@ EXPORT_SYMBOL_GPL(q6prm_set_lpass_clock);
+ static int prm_callback(const struct gpr_resp_pkt *data, void *priv, int op)
+ {
+ 	gpr_device_t *gdev = priv;
+-	struct q6prm *prm = dev_get_drvdata(&gdev->dev);
++	/* Pairs with the release store in prm_probe(). */
++	struct q6prm *prm = smp_load_acquire(&gdev->dev.driver_data);
+ 	const struct gpr_ibasic_rsp_result_t *result;
+ 	const struct gpr_hdr *hdr = &data->hdr;
+ 
+@@ -225,7 +226,11 @@ static int prm_probe(gpr_device_t *gdev)
+ 	cc->gdev = gdev;
+ 	mutex_init(&cc->lock);
+ 	init_waitqueue_head(&cc->wait);
+-	dev_set_drvdata(dev, cc);
++	/*
++	 * Publish the driver data with release semantics; the callback
++	 * pairs with this through smp_load_acquire().
++	 */
++	smp_store_release(&dev->driver_data, cc);
+ 
+ 	if (!q6apm_is_adsp_ready())
+ 		return -EPROBE_DEFER;
 -- 
-2.34.1
-
+2.56.1
 
