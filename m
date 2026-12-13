@@ -1,53 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182125;
-	b=hFAHWvtqm0oGMq9133Fzd0oqkC0+4RNBSv/6L+3VahRRVvOaYbhOm5u+lsgMpW2Hqbv/
-	 FLx/NQxAMVIjhQPgIPCjLPN11NCg3gtFkUepS1yT7eGCTQdxRqGyF5/916BNW49HaqZhV
-	 7b/b6PA2ePjfMY3FUYcGtCkygYm3/yohMBH2S62X6yvrbaUdoQTEsqBYR7UzKaUl91aOY
-	 iBPAeFoYy7nhz+7I088nQJM8vAuafGhu5GQJcm7GoCvu53AZ1RkjzywlCC8nn0Oz8tGhB
-	 SfPyVjiT+Q5hAnpqAYixOHcHJCMno7UNmfGhT9ugGsa+XlZ+1Ilfa8CjaC4Ug7BOwYQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182125;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=Uq3sRQcNQ8vLZtGnYQh9qK3EdyzU9AYB9McheUGGGI4=;
-	b=xYpIz/ZsJvaIta/8nHJKi7MTLPUOUxY6WQbe+/fytjhNbeNr3/ASoRvJQWHeqU5BtKvb
-	 H4AjLl1W1m/qv7cGEGDy1+T9ZMrrqxCmb5jbdX/Ou/oz1K7fByM8MsEIBxSgZeHlb+bke
-	 Vfzz+0pwTieoRTryTlTVZOdrz1y7GhcL/c+/+T8GIY0JmL2poo4m0u3uY7phjMkgFaM/X
-	 iilzgFnlDwDExjW2GOx/YBTvblQOwfH9l4ZoLXrYXUJWPRlpmkaaJfUTGHuFhAkBb61Mu
-	 kqmfSzZJSeEzYTxMYI9PPENjozaVIE0dfNMXHK9tkZ5G5FzIPjCWtLo5rjUmRShj21g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bkpn1vn2;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797182129;
+	b=SZJhinwUbRu3alBDunfJb3f0rRQrzyxXOE5oUI+v/P4Y+6YKVMrJ8MXBu5JDmYzazR3J
+	 CwO3O9Ud6Kqvdk8hIgWvBYGdFYwsoUmIBZZycpvy3DIYDlb9rP2E0mt7wLFLu6LjxuI1F
+	 1nEp/yaY0g/3HnEDWjExPpBX7IgU08I5y6s4tlQ2lSTnPlJi3jAlsm/k3m2uVjxIWazwc
+	 w4qAYTn6s+Rwm9mmAxAB780/4WiawNjpERAFzAYRkc2N7SJ7SMTilJKSvlRLatjqiel4l
+	 IgYIWSKUC6XH5mQ/Lc4V9VrfTLjXrZ5q4RkC84sbraI28z6b3aXmbG8ogPyMm40FrUQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182129;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=LOH96vdBZy36PHkAXo80NpoK8rIUg747w4c2FUeRabw=;
+	b=iSiLpPlA9VgA3oGsKk+iqaops3IhOVJFPXiCfN1rVjlhdR1RO8TCcQcdbsgoqyVtYaav
+	 34To/jri8DOJLY1xISjoeUjxbGj5ZtOHKwbIU90n7RZ7sA/CgaKPuSkqSGjmgOYUwTn9l
+	 JMBDCiNRrGviN1mBxQyDxghHowoF/9QtOgrRFQoUSakx94O6iBlyjDZEXAGWh1UTDHYfV
+	 fD4I2Mg7b7jxo+bxBCP/2KZIgVPH1W/ynXKMJGydzCb/Hw+tstpOUvjxLvzCE5sTSjlhs
+	 jN58OUi5DAge3NkbMtoLdUN0gLQA4Xft0NrBZ/a3CEaRv66U5AZ6X7Yx+onoUgRwYXw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=f9hQJbm0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A97606A329;
-	Sun, 13 Dec 2026 17:15:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3A97606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA95F606A685;
+	Sun, 13 Dec 2026 17:15:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA95F606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bkpn1vn2
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70bc546a7;
-	Mon, 14 Dec 2026 01:15:18 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Scott Branden <scott.branden@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	kernel test robot <lkp@intel.com>
-Subject: [PATCH v2] misc: bcm-vk: create tty workqueue before requesting its IRQ
-Date: Mon, 14 Dec 2026 01:15:17 +0800
-Message-ID: <20261213171517.1607614-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=f9hQJbm0
+ARC-Seal: i=1; a=rsa-sha256; t=1797182027; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=UNMfLtVTG+3QJ/JKzFlo7VwCrAKUptaQPwVCgXTT4zOezPTRVFXmJWlu1fdqpo+DaeB2S+zi+S3GsIbmmLXdp602vpwr2IMlOQvrXjKEZK9QP7nVZkcpc24BEgnDVpqDEytw4MRNOZCQgeNCyN+7Y7K6Zn0IVA88rnQa2scQjx8=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797182027; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=LOH96vdBZy36PHkAXo80NpoK8rIUg747w4c2FUeRabw=; 
+	b=fEn1ZyqEEb8WaKDqZr0W8Wu3Hhc4T0cQ4cOQXsqDdugYwoAfjsBgGaM42XitKP+g1FIyqbt6F5jcXyQsLTLB1EYOZr7rCV+goPAQT93ZvWcOohjjTSJ66+WHUW26UxNAFLw9aDwzHcbNxa4ejdQcwz10n+ZJer5/m/aaHozSGXM=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=f9hQJbm0aO3xiFT7z2VY2NvlOHYZ6YUS6JsKIv0HYkEgAYSAPx0Gk34epkDW37UyxZTIeew0CIq6S1wsPl9JWECysQstwvRr8Mr6rgAefutA2XLYVOPRd3O2AbbK5s8VTJkebWxXKyzMupSApN1AZjp9M+gjVVsk49rDi10H1ejMa6ThzPKrrE5SroY1KnyatuhthLvPlFHOMzT+TtpmE+HzM/V0TYCurU9W8DB1BcS01h2sYlpuuPq/3uTWQD43qU2Ub4PDdVDWspXCjpHfERHW/wXyB8hzl9mvdbT34dHBF7Ts0Y9azZB1tJ1YvAOlubR/+y3spMjfhxuFDbJcNA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=LOH96vdBZy36PHkAXo80NpoK8rIUg747w4c2FUeRabw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797182025894794.7596177860789;
+	Sun, 13 Dec 2026 09:13:45 -0800 (PST)
+From: Rong Zhang <i@rong.moe>
+Date: Mon, 14 Dec 2026 01:12:54 +0800
+Subject: [PATCH 4/6] platform/x86: lenovo-wmi-other: Expose fan sensors
+ without Fan Test Data
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,249 +60,269 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa27066d86203a1kunm8b963c1a16362f
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSx0ZVhgZQx5JSE5KT0pIHVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=bkpn1vn24Afjp+ff9dThwqZvZNzj15fWjOBYKI1hE7MgL6YlWqo1t+AG323EyboJkb2Ug/BqhyXtqF3zeaZslNKJezf2iBVlm2crr9Ad4nHFgW5u+drVmEdh31taLnl/sFEp9laRhq3sSgmmy+6FwTfWTYfPjv0WK+S5crnn4cE=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=Uq3sRQcNQ8vLZtGnYQh9qK3EdyzU9AYB9McheUGGGI4=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-lwmi-fan-pwm-v1-4-b4d6d62811bd@rong.moe>
+References: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
+In-Reply-To: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
+To: Mark Pearson <mpearson-lenovo@squebb.ca>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+ Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Armin Wolf <W_Armin@gmx.de>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>, 
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-doc@vger.kernel.org, Gabriele <rocchiagabriele@proton.me>, 
+ Rong Zhang <i@rong.moe>
+X-Mailer: b4 0.17-dev-ce4c1
+X-ZohoMailClient: External
 
-bcm_vk_probe() requests up to six MSI-X vectors with IRQF_SHARED up
-front; the loop that arms bcm_vk_tty_irqhandler is at
-drivers/misc/bcm-vk/bcm_vk_dev.c:1386-1393 (master b3b75d4f18c4; the
-file is identical to 292ac9b693fa). vk->tty_wq_thread, the workqueue
-that handler feeds, is only created by bcm_vk_tty_init(), called at
-bcm_vk_dev.c:1448, which runs INIT_WORK() and
-create_singlethread_workqueue() at
-drivers/misc/bcm-vk/bcm_vk_tty.c:279-280.  The handler itself
-(bcm_vk_tty.c:52) calls queue_work(vk->tty_wq_thread, ...) with no guard
-(:56) -- unlike the msgq and notification handlers, it does not check
-bcm_vk_drv_access_ok() first.  misc_register() at bcm_vk_dev.c:1413
-additionally publishes /dev/bcm-vk.N before INIT_WORK() (:1419),
-create_singlethread_workqueue() (:1422) and bcm_vk_msg_init() (:1429),
-so an open() can reach bcm_vk_open()
-(drivers/misc/bcm-vk/bcm_vk_msg.c:974) and the spin_lock(&vk->ctx_lock)
-in bcm_vk_get_ctx() (:218) while that lock and the pid hash lists are
-still zeroed; they are only initialized in bcm_vk_data_init()
-(bcm_vk_msg.c:941-953), reached from bcm_vk_msg_init().
+From: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
 
-Once devm_request_irq() has returned, the tty vector is enabled and an
-interrupt from the card runs bcm_vk_tty_irqhandler() with
-vk->tty_wq_thread == NULL; vk comes from a zeroed allocation
-(bcm_vk_dev.c:1292).  queue_work() ends in __queue_work()
-(kernel/workqueue.c:2416 on master), whose first use of wq reads
-wq->flags (:2428) -- a read through the NULL workqueue pointer.
+Currently lwmi_om_hwmon_add() hides every fan channel that lacks
+min_rpm/max_rpm from LENOVO_FAN_TEST_DATA unless expose_all_fans=1 is
+passed. This avoids exposing dummy or broken fan channels when Fan Test
+Data is missing or incomplete, but it also hides working read-only fan
+RPM telemetry on laptops where LENOVO_FAN_TEST_DATA is unavailable.
 
-Trace from a v7.3 KASAN test kernel with an unmodified bcm_vk module.
-The probe thread was held for 1.5 s right after misc_register() by a
-kretprobe test module -- in this driver misc_register() sits between the
-tty IRQ request and bcm_vk_tty_init() -- and a test stub kernel thread
-injected the tty MSI-X interrupt every 20 ms during the hold:
+On Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW), LENOVO_CAPABILITY_DATA_00
+advertises fan RPM attributes 0x04030001 and 0x04030002 with capability
+0x07 (VALID|GET|SET), and GetFeatureValue() returns live RPM values.
+However, capdata00 does not advertise Fan Test (0x04050000), the
+LENOVO_FAN_TEST_DATA GUID is absent, and SetFeatureValue() for those
+attributes is a no-op returning 0. As a result, fan monitoring is hidden
+by default and the driver logs:
 
- BUG: KASAN: null-ptr-deref in __queue_work+0x96/0x970
- Read of size 4 at addr 00000000000001c0 by task bcmvk_stub_fire/98
- CPU: 1 UID: 0 PID: 98 Comm: bcmvk_stub_fire Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
- Call Trace:
-  <IRQ>
-  __queue_work+0x96/0x970
-  queue_work_on+0x7c/0x80
-  bcm_vk_tty_irqhandler+0x31/0x40 [bcm_vk]
-  __handle_irq_event_percpu+0x115/0x430
-  handle_irq_event+0x59/0xc0
-  handle_edge_irq+0x1a1/0x360
-  handle_irq_desc+0x60/0x80
-  irq_work_single+0x94/0x110
-  irq_work_run_list+0x46/0x60
-  irq_work_run+0x18/0x30
-  sysvec_irq_work+0x6b/0x80
-  </IRQ>
- BUG: kernel NULL pointer dereference, address: 00000000000001c0
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+  fan reporting/tuning is unsupported on this device
 
-0x1c0 is the offset of the flags member of struct workqueue_struct in
-the test kernel.  The fault is taken in hardirq context and the kernel
-panics ("Fatal exception in interrupt"); on a kernel without KASAN the
-same read faults directly.
+Track whether a non-NULL Fan Test Data list (cd_fan_list) was delivered.
+Channels absent from a delivered list, or with bogus constraint, stay
+hidden by default as before. When cd_fan_list is NULL and
+expose_all_fans is not set, probe readable channels via
+GetFeatureValue():
+- If the probe fails due to an error, hide the channel as before.
+- If the probe succeeds, clear LWMI_SUPP_SET and expose read-only
+  channels (fanX_input and fanX_div only).
 
-Request the MSI-X vectors after bcm_vk_tty_init() and the message queue
-init, and register the misc device last, so that an interrupt or an
-open() never reaches state that is not set up yet.  The error paths
-follow the moves: a failed devm_request_irq() or a failed
-misc_register() unwinds through bcm_vk_tty_exit(), the panic notifier,
-the workqueue, the name and the ida and then reaches the IRQ loop, which
-frees exactly the vectors requested so far and, after the handlers are
-stopped, cancels the pending tty work and destroys the workqueue that
-bcm_vk_tty_init() created; a failed bcm_vk_trigger_autoload() now
-deregisters the misc device first; and a failed
-create_singlethread_workqueue() jumps straight to err_kfree_name,
-because at that point nothing has been registered.
+With expose_all_fans they are kept visible; with relax_fan_constraint
+they are also tunable.
 
-Fixes: 91ca10d6fa07 ("misc: bcm-vk: add ttyVK support")
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261213232407.xnawpc78-lkp@intel.com/
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+The GetFeatureValue() probe cannot distinguish a firmware returning 0 as
+a stub from a stopped fan, so this relies on capdata00 GET capability
+when Fan Test Data is unavailable.
+
+Signed-off-by: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+Co-developed-by: Rong Zhang <i@rong.moe>
+Signed-off-by: Rong Zhang <i@rong.moe>
 ---
-Changes in v2:
-- Guard the tty workqueue cleanup with CONFIG_BCM_VK_TTY, fixing the
-  kernel test robot build error when tty support is disabled.
+Tested on Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW) with an equivalent
+v7.3.6 backport across default, relax_fan_constraint=1,
+expose_all_fans=1, both parameters together, and sysfs unbind/bind, and
+compile-tested with W=1 on review-ilpo-next.
+---
+Changes in v1:
+- Picked from https://msgid.link/20261212-fix-lenovo-wmi-other-ro-fans-v2-2-99106e414897@gmail.com
+- Drop dev_dbg() from lwmi_om_fan_probe_ro()'s success path
+- Move the fan tuning disabled warning to where it's determined and make
+  it per-fan
+- Massage commit message and documentation
+- Drop my Reviewed-by tag in favor of Co-developed-by
 
-Tested with CONFIG_BCM_VK=m and CONFIG_BCM_VK_TTY=y/n; both default and
-W=1 builds pass.  The only W=1 warning is the pre-existing _ttyVK
-format-truncation warning.
- drivers/misc/bcm-vk/bcm_vk_dev.c | 85 +++++++++++++++++---------------
- 1 file changed, 45 insertions(+), 40 deletions(-)
+Changes in original v2:
+- Rephrase commit message to describe cd_fan_list NULLability instead of
+  emptiness, tighten the intro, and drop internal EC register names
+  (Rong Zhang)
+- Drop " (RO probe)" from the visibility table row label (Rong Zhang)
+- Change dev_dbg() failure format to "fan%d read probe failed: %d\n"
+  and trim lwmi_om_fan_probe_ro() kernel-doc (Rong Zhang)
+- Pick up Reviewed-by from Rong Zhang
+---
+ Documentation/wmi/devices/lenovo-wmi-other.rst |  4 ++
+ drivers/platform/x86/lenovo/wmi-other.c        | 93 ++++++++++++++++++++------
+ 2 files changed, 76 insertions(+), 21 deletions(-)
 
-diff --git a/drivers/misc/bcm-vk/bcm_vk_dev.c b/drivers/misc/bcm-vk/bcm_vk_dev.c
-index 88ee3a417616..66aa1b558551 100644
---- a/drivers/misc/bcm-vk/bcm_vk_dev.c
-+++ b/drivers/misc/bcm-vk/bcm_vk_dev.c
-@@ -1364,34 +1364,6 @@ static int bcm_vk_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+diff --git a/Documentation/wmi/devices/lenovo-wmi-other.rst b/Documentation/wmi/devices/lenovo-wmi-other.rst
+index 011054d64eac..beb2a0bacad4 100644
+--- a/Documentation/wmi/devices/lenovo-wmi-other.rst
++++ b/Documentation/wmi/devices/lenovo-wmi-other.rst
+@@ -46,6 +46,10 @@ The following HWMON attributes are implemented:
+  - fanX_input: current RPM
+  - fanX_target: target RPM (tunable, 0=auto)
+ 
++When LENOVO_FAN_TEST_DATA is unavailable, only read-only attributes (fanX_div
++and fanX_input) are exposed by default; other attributes remain hidden unless
++both expose_all_fans and relax_fan_constraint are set.
++
+ Due to the internal RPM divisor, the current/target RPMs are rounded down to
+ its nearest multiple. The divisor itself is not necessary to be a power of two.
+ 
+diff --git a/drivers/platform/x86/lenovo/wmi-other.c b/drivers/platform/x86/lenovo/wmi-other.c
+index ff8f2a7b6419..af347a5c45cf 100644
+--- a/drivers/platform/x86/lenovo/wmi-other.c
++++ b/drivers/platform/x86/lenovo/wmi-other.c
+@@ -206,6 +206,7 @@ struct lwmi_om_priv {
+ 	struct {
+ 		bool capdata00_collected : 1;
+ 		bool capdata_fan_collected : 1;
++		bool has_fan_test_data : 1;
+ 	} fan_flags;
+ 
+ 	enum power_supply_charge_behaviour charge_behaviour;
+@@ -215,19 +216,27 @@ struct lwmi_om_priv {
+ };
+ 
+ /*
+- * Visibility of fan channels:
++ * Visibility of fan channels (assuming required GET/SET capability bits):
+  *
+- * +-------------------+---------+------------------+-----------------------+------------+
+- * |                   | default | +expose_all_fans | +relax_fan_constraint | +both      |
+- * +-------------------+---------+------------------+-----------------------+------------+
+- * | canonical         | RW      | RW               | RW+relaxed            | RW+relaxed |
+- * +-------------------+---------+------------------+-----------------------+------------+
+- * | -capdata_fan[idx] | N       | RO               | N                     | RW+relaxed |
+- * +-------------------+---------+------------------+-----------------------+------------+
++ * +-------------------------+---------+------------------+-----------------------+------------+
++ * |                         | default | +expose_all_fans | +relax_fan_constraint | +both      |
++ * +-------------------------+---------+------------------+-----------------------+------------+
++ * | canonical               | RW      | RW               | RW+relaxed            | RW+relaxed |
++ * +-------------------------+---------+------------------+-----------------------+------------+
++ * | no Fan Test Data list   | RO / N  | RO               | RO / N                | RW+relaxed |
++ * +-------------------------+---------+------------------+-----------------------+------------+
++ * | missing/invalid cd_fan  | N       | RO               | N                     | RW+relaxed |
++ * +-------------------------+---------+------------------+-----------------------+------------+
+  *
+  * Note:
+  * 1. LWMI_ATTR_ID_FAN_RPM[idx].supported is always checked before exposing a channel.
+- * 2. -capdata_fan implies -capdata_fan[idx].
++ * 2. When Fan Test Data list is unavailable, readable channels are probed and exposed
++ *    read-only; channels that fail the probe are hidden.
++ * 3. When Fan Test Data list is present, channels absent from it, or with an unusable
++ *    constraint, are treated as dummy fans and hidden by default.
++ * 4. expose_all_fans skips the probe and keeps channels without a usable constraint;
++ *    relax_fan_constraint makes fanX_target tunable, but only for channels kept by
++ *    expose_all_fans.
+  */
+ static bool expose_all_fans;
+ module_param(expose_all_fans, bool, 0444);
+@@ -238,8 +247,8 @@ MODULE_PARM_DESC(expose_all_fans,
+ static bool relax_fan_constraint;
+ module_param(relax_fan_constraint, bool, 0444);
+ MODULE_PARM_DESC(relax_fan_constraint,
+-	"Do not enforce fan RPM constraint (div/min/max) "
+-	"and enables fan tuning when such data is missing. "
++	"Do not enforce fan RPM constraint (div/min/max) from capdata; "
++	"combined with expose_all_fans, this enables fan tuning when such data is missing. "
+ 	"Enabling this may results in HWMON attributes being out-of-sync, "
+ 	"and setting a too low RPM stops the fan. Use with caution.");
+ 
+@@ -329,12 +338,6 @@ static umode_t lwmi_om_hwmon_is_visible(const void *drvdata, enum hwmon_sensor_t
+ 			     priv->fan_info[channel].max_rpm >= 0))
+ 				return 0644;
+ 
+-			/*
+-			 * Reaching here implies expose_all_fans is set.
+-			 * See lwmi_om_hwmon_add().
+-			 */
+-			dev_warn_once(&priv->wdev->dev,
+-				      "fan tuning disabled due to missing RPM constraint\n");
+ 			return 0;
+ 		case hwmon_fan_div:
+ 		case hwmon_fan_input:
+@@ -510,6 +513,34 @@ static const struct hwmon_chip_info lwmi_om_hwmon_chip_info = {
+ 	.info = lwmi_om_hwmon_info,
+ };
+ 
++/**
++ * lwmi_om_fan_probe_ro() - Probe a fan channel for read-only reporting
++ * @priv: Driver private data
++ * @channel: Fan channel index (0-based)
++ *
++ * Verify that reading @channel via GetFeatureValue() succeeds before exposing
++ * it read-only when Fan Test Data is unavailable.
++ *
++ * Return: true if the channel can be exposed read-only, false otherwise.
++ */
++static bool lwmi_om_fan_probe_ro(struct lwmi_om_priv *priv, int channel)
++{
++	u32 rpm;
++	int err;
++
++	if (!(priv->fan_info[channel].supported & LWMI_SUPP_GET))
++		return false;
++
++	err = lwmi_om_fan_get_set(priv, channel, &rpm, false);
++	if (err) {
++		dev_dbg(&priv->wdev->dev, "fan%d read probe failed: %d\n",
++			LWMI_FAN_ID(channel), err);
++		return false;
++	}
++
++	return true;
++}
++
+ /**
+  * lwmi_om_hwmon_add() - Register HWMON device if all info is collected
+  * @priv: Driver private data
+@@ -536,17 +567,34 @@ static void lwmi_om_hwmon_add(struct lwmi_om_priv *priv)
+ 
+ 	valid = 0;
+ 	for (i = 0; i < LWMI_FAN_NR; i++) {
++		bool tunable;
++
+ 		if (!(priv->fan_info[i].supported & LWMI_SUPP_VALID))
+ 			continue;
+ 
+-		valid++;
++		if (priv->fan_info[i].min_rpm >= 0 && priv->fan_info[i].max_rpm >= 0) {
++			valid++;
++			continue;
++		}
+ 
+-		if (!expose_all_fans &&
+-		    (priv->fan_info[i].min_rpm < 0 || priv->fan_info[i].max_rpm < 0)) {
++		if (expose_all_fans) {
++			tunable = relax_fan_constraint;
++		} else if (!priv->fan_flags.has_fan_test_data && lwmi_om_fan_probe_ro(priv, i)) {
++			priv->fan_info[i].supported &= ~LWMI_SUPP_SET;
++			tunable = false;
++		} else {
+ 			dev_dbg(&priv->wdev->dev, "missing RPM constraint for fan%d, hiding\n",
+ 				LWMI_FAN_ID(i));
+ 			priv->fan_info[i].supported = 0;
+-			valid--;
++			continue;
++		}
++
++		valid++;
++
++		if (!tunable) {
++			dev_warn(&priv->wdev->dev,
++				 "fan%d tuning disabled due to missing RPM constraint\n",
++				 LWMI_FAN_ID(i));
  		}
  	}
  
--	for (vk->num_irqs = 0;
--	     vk->num_irqs < VK_MSIX_MSGQ_MAX;
--	     vk->num_irqs++) {
--		err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
--				       bcm_vk_msgq_irqhandler,
--				       IRQF_SHARED, DRV_MODULE_NAME, vk);
--		if (err)
--			goto err_irq;
--	}
--	/* one irq for notification from VK */
--	err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
--			       bcm_vk_notf_irqhandler,
--			       IRQF_SHARED, DRV_MODULE_NAME, vk);
--	if (err)
--		goto err_irq;
--	vk->num_irqs++;
--
--	for (i = 0;
--	     (i < VK_MSIX_TTY_MAX) && (vk->num_irqs < irq);
--	     i++, vk->num_irqs++) {
--		err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
--				       bcm_vk_tty_irqhandler,
--				       IRQF_SHARED, DRV_MODULE_NAME, vk);
--		if (err)
--			goto err_irq;
--		bcm_vk_tty_set_irq_enabled(vk, i);
--	}
--
- 	id = ida_alloc(&bcm_vk_ida, GFP_KERNEL);
- 	if (id < 0) {
- 		err = id;
-@@ -1408,13 +1380,7 @@ static int bcm_vk_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 		err = -ENOMEM;
- 		goto err_ida_remove;
- 	}
--	misc_device->fops = &bcm_vk_fops,
--
--	err = misc_register(misc_device);
--	if (err) {
--		dev_err(dev, "failed to register device\n");
--		goto err_kfree_name;
--	}
-+	misc_device->fops = &bcm_vk_fops;
+@@ -614,6 +662,7 @@ static void lwmi_om_fan_info_init(struct lwmi_om_priv *priv)
  
- 	INIT_WORK(&vk->wq_work, bcm_vk_wq_handler);
+ 	priv->fan_flags.capdata00_collected = false;
+ 	priv->fan_flags.capdata_fan_collected = false;
++	priv->fan_flags.has_fan_test_data = false;
+ }
  
-@@ -1423,7 +1389,7 @@ static int bcm_vk_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	if (!vk->wq_thread) {
- 		dev_err(dev, "Fail to create workqueue thread\n");
- 		err = -ENOMEM;
--		goto err_misc_deregister;
-+		goto err_kfree_name;
- 	}
+ /**
+@@ -653,6 +702,8 @@ static void lwmi_om_fan_info_collect_cd_fan(struct device *dev, struct cd_list *
+ 	if (!cd_fan_list)
+ 		goto out;
  
- 	err = bcm_vk_msg_init(vk);
-@@ -1449,6 +1415,40 @@ static int bcm_vk_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	if (err)
- 		goto err_unregister_panic_notifier;
- 
-+	for (vk->num_irqs = 0;
-+	     vk->num_irqs < VK_MSIX_MSGQ_MAX;
-+	     vk->num_irqs++) {
-+		err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
-+				       bcm_vk_msgq_irqhandler,
-+				       IRQF_SHARED, DRV_MODULE_NAME, vk);
-+		if (err)
-+			goto err_bcm_vk_tty_exit;
-+	}
-+	/* one irq for notification from VK */
-+	err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
-+			       bcm_vk_notf_irqhandler,
-+			       IRQF_SHARED, DRV_MODULE_NAME, vk);
-+	if (err)
-+		goto err_bcm_vk_tty_exit;
-+	vk->num_irqs++;
++	priv->fan_flags.has_fan_test_data = true;
 +
-+	for (i = 0;
-+	     (i < VK_MSIX_TTY_MAX) && (vk->num_irqs < irq);
-+	     i++, vk->num_irqs++) {
-+		err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
-+				       bcm_vk_tty_irqhandler,
-+				       IRQF_SHARED, DRV_MODULE_NAME, vk);
-+		if (err)
-+			goto err_bcm_vk_tty_exit;
-+		bcm_vk_tty_set_irq_enabled(vk, i);
-+	}
-+
-+	err = misc_register(misc_device);
-+	if (err) {
-+		dev_err(dev, "failed to register device\n");
-+		goto err_bcm_vk_tty_exit;
-+	}
-+
- 	/*
- 	 * lets trigger an auto download.  We don't want to do it serially here
- 	 * because at probing time, it is not supposed to block for a long time.
-@@ -1458,7 +1458,7 @@ static int bcm_vk_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 		if ((boot_status & BOOT_STATE_MASK) == BROM_RUNNING) {
- 			err = bcm_vk_trigger_autoload(vk);
- 			if (err)
--				goto err_bcm_vk_tty_exit;
-+				goto err_misc_deregister;
- 		} else {
- 			dev_err(dev,
- 				"Auto-load skipped - BROM not in proper state (0x%x)\n",
-@@ -1473,6 +1473,9 @@ static int bcm_vk_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 
- 	return 0;
- 
-+err_misc_deregister:
-+	misc_deregister(misc_device);
-+
- err_bcm_vk_tty_exit:
- 	bcm_vk_tty_exit(vk);
- 
-@@ -1483,9 +1486,6 @@ static int bcm_vk_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- err_destroy_workqueue:
- 	destroy_workqueue(vk->wq_thread);
- 
--err_misc_deregister:
--	misc_deregister(misc_device);
--
- err_kfree_name:
- 	kfree(misc_device->name);
- 	misc_device->name = NULL;
-@@ -1497,6 +1497,11 @@ static int bcm_vk_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	for (i = 0; i < vk->num_irqs; i++)
- 		devm_free_irq(dev, pci_irq_vector(pdev, i), vk);
- 
-+#ifdef CONFIG_BCM_VK_TTY
-+	if (vk->tty_wq_thread)
-+		bcm_vk_tty_wq_exit(vk);
-+#endif
-+
- 	pci_disable_msix(pdev);
- 	pci_disable_msi(pdev);
- 
+ 	for (i = 0; i < LWMI_FAN_NR; i++) {
+ 		err = lwmi_cd_fan_get_data(cd_fan_list, LWMI_FAN_ID(i), &capdata_fan);
+ 		if (err)
+
 -- 
-2.43.0
+2.55.0
 
