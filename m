@@ -1,79 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797197451;
-	b=ynk/zaso8I/C845+w1yUdytU2QjLHJV42GFzkYsb9otHkhMSDaR2S6d9i81YsoqncEsr
-	 66YhAcT1SiBg4aaCLyJfk3kX/ZnGKsgVCld4dfXYtaAid1IEeAFw1ArROV0rQ5anqbvma
-	 i4Z3cnpGjZpufs5EnF4eTKHvDpGsUxUbG2Ga+cOze6r5VJrOP7lLSbB42R047GbLOOnAe
-	 Flayc0d9UxA17tWvHutKe7zA13nVUDtwf62640ledvr9VaUYmTAEXJEgwh0gt3wIE8nje
-	 F7Qq0zhAFDqaBgj0DlIS0V/wbTwIqJUsf4peDgbXhlYu0YfYfMmQsAITvM5ha8vuYgg==
+	t=1797197529;
+	b=Ds3JNu4ACcLQGZzYiGdH9AkdCUWgS37tfdJcCA+F7ryHSJsYqxg1MMKX2wGgCJLuWUqH
+	 kUCGLou+1kOiaUFVOMIda9kjO1UPrjyamc+E7bYA9Z6zqhvDLgVGhKcCNSyRGNrAtwn1x
+	 FRoY5/1ZJ54n1phpUoI29ZUyiMXRBpY4ec6R8rVTdwNEtVOoARzrje4dXKz+9Lr3Z8Vaf
+	 o5RmHlgr4/nmMaUxATlmAIwyzMokSHh6BR+vpZVYw7u/VNYuRRgXiOBsLcH/XGCAxZZvf
+	 agiUuSdwVvrhiFyftSbQENDeQBSmb68BIPsAiNTgu3OkKTNESzdJg0dzhmSkKcuFjXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797197451;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3kqw8VCZUhSxvCkDuKK85aoyKI4gMAONz4L+YTLhmVE=;
-	b=i/1Z9h1OhHFhutrDs5phNVc76kqHywVfHolpKnKtDF1Ax9MGHadBs4P3LW9d5Qv84X15
-	 tM5pfbCaWQbIP+/TdjAoNRvdAvQ1l9VZgpSPr/9/SV6iBUIGNY4cNH9kgr0rSsz06gDew
-	 KQJHGGnoVYOYVMVrYZF6L94lfWwQsu/CmFNQBc1LXFSN+gu4YHVivy3pQGWRacoB1K9Sv
-	 pfiKtsgGTXQM/UjKIoMJDjc1/zucP+tdNif6ueLV/zawYmwB0r01ctsHrRWKbWJgQKftO
-	 aQieP5MZ21wvktvSwn+aKQtxqlOX//TFuKAPAcXOHFH4bYXCLZsznJAHRcemlN+ZcXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797197529;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=IM1ik4YvnrFBgLj/iT2FztQ6iEiWQ24joS9WWdgbij4=;
+	b=Ae4SWSYJMtIvp+QUS1ykO2s0DnAZCHX5sTHvmQcoYXfpcvp1q3ohB2N++aeITtKj5dNy
+	 2bvFwYPN1YbWeIvs1oegv0VayvUvR/xHMf0MEAlJ2crXm6hrdRhOFI3nq8dvPSZH+LIR6
+	 GbrUpVQmwHqE+VqEkOZL4ShJvPQ5DWzKIwSA8KEhPO9kwlF6aZ5s3eksMTCqsD48malRk
+	 3O9huNixfcUx6oWQQaahJ1Te+HWKHsfRyWWEo+s8gElowvDAYpoeXAmX3iSntpNcHJGyN
+	 N0YbIf1MXhR3gWeieJJXkLUEV8xzcy1g9rYs5hcSQplDS7RF1ckWX72CfeHrYKTJsAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=g7sKs87p;
-	arc=none smtp.remote-ip=95.215.58.114
-Received: from mta1.migadu.com (out-114.mta1.migadu.com [95.215.58.114])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tFQzxJsz;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E70E4606A334
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 21:30:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E70E4606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1457D606A329
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 21:32:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1457D606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=g7sKs87p
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Yk6Rlf6dKkXDOlQrGamaNQHiLjRIBOjRwSUemPq/mj8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797197448; v=1; x=1797802248;
- b=g7sKs87pGHFp4xFkwiel5INK1P5/5jIb/SklUpI1+CasM21VTdvomJj1U24SmLRW/gd5x1s9
- b16UqRQKUc2Eay2OuHykQh5SFyPbjLHEmIt3yolDoxXX1Pslj8bz3bLZ+ZGAykufRPw/dK6dXiZ
- cYGad0JYD4NpTGqcfILaGbGw=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 482be601adf537ca;
-	Sun, 13 Dec 2026 21:30:48 +0000
-X-Mizu-Trace-ID: 482be601adf537ca
-X-Migadu-Flow: FLOW_OUT
-From: Denis Benato <denis.benato@linux.dev>
-To: linux-kernel@vger.kernel.org
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	kernel@lists.opengamingcollective.org,
-	"Benjamin Tissoires" <bentiss@kernel.org>,
-	"Jiri Kosina" <jikos@kernel.org>,
-	"Luke D . Jones" <luke@ljones.dev>,
-	"Mateusz Schwartz" <matthew.schwartz@linux.dev>,
-	"Denis Benato" <benato.denis96@gmail.com>,
-	"Jonathan LoBue" <jlobue10@gmail.com>,
-	"Khamunetri Clark" <khamunetriclark@gmail.com>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	"Joshua Leivenzon" <hacker1024@users.sourceforge.net>,
-	"Nathan Chancellor" <nathan@kernel.org>,
-	=?UTF-8?q?Rebecca=20Mara=20M=C3=BCller?= <rebecca.mara@posteo.de>,
-	"Ivan Levchenko" <me@livan.pro>,
-	"Corentin Chary" <corentin.chary@gmail.com>,
-	"Hans de Goede" <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Denis Benato <denis.benato@linux.dev>
-Subject: [PATCH v18 20/20] MAINTAINERS: add maintainer for the ASUS HID driver
-Date: Sun, 13 Dec 2026 21:29:22 +0000
-Message-ID: <20261213212922.68817-21-denis.benato@linux.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261213212922.68817-1-denis.benato@linux.dev>
-References: <20261213212922.68817-1-denis.benato@linux.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tFQzxJsz
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-48e47347279so1553755f8f.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:32:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797197527; x=1797802327; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IM1ik4YvnrFBgLj/iT2FztQ6iEiWQ24joS9WWdgbij4=;
+        b=tFQzxJsz3m3+CQJw6oYFOdZXs6GIw57TUuMkVerow5Vx16/e5lP2xVgvkgvGGKREhw
+         HORFhWriKOFa4JewcdTCP9vLDD95uWoUTg1ZpWVmZocIdf266YQoaiL12OkkVfwPJb9P
+         7Dm+zN90al450aa4Qs7gmd0ABX24V7MDVJV/BE1wf/o/c8oNLNNP795rLbAROBTjFpYD
+         R5koxtxa9PfppR96nDO5re2ySZNVU1U0dokDT7oRxPreCQudJJzSpLoyuKCFd/M4lP0+
+         9a5qmIiQsn+9utzzQXgvi0rkodGUBtAa+990NeGfdgXRUwJn9eMMAfFsu2H1+gQe/RIc
+         XUBw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797197527; x=1797802327;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IM1ik4YvnrFBgLj/iT2FztQ6iEiWQ24joS9WWdgbij4=;
+        b=cAp4l6kcYREIY8moUKUshi2YS3I2yjwyK+vjZ+dLYdhl8+hV1+sudUHEcCe3rgXSCr
+         7m6o8xdYyxYnS5fI8XUfz5q0gihkprpi0m9pOgkbDcf/MODaWg4GLqLymapHh/kmu3qM
+         qET67ajef+TC0cDr/fmgO2MPqIf/dnU4x6R4Th4tTC3CsEc4QK7+ByykOW4S8M74KMwB
+         +HRUMLNS9BTKpRefDLXM9gHWQSWxtWtRdEWlwMr0+AvSnFWNmTzXG4Mjq92Q4VHu7WSJ
+         6bubpd5VhoOPJca8ezMDzCdAFpnXTj59mHv3I0WJVuXRIkkAYI5IgxYSKx8htslmnNhr
+         nIAw==
+X-Forwarded-Encrypted: i=1; AL+hErFYUp2A77Y8Hu2E23g6dMe6QSc8UMly0TG08cweepJLFcwLnH2AhIup/xTPiZqrLdooFLMh1Bf7vdtr7Bw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFSq3bWpu1WmYJGMZY+G/dyaSP3JnJYCdq7nA5p2/suRUCHUxH/
+	DRUg9eYIxryLxksM11m3UZsRnMrP9cdKH5TMQgHQMnkV1WMOoopsgQIfdVxTJwIR
+X-Gm-Gg: AZFdTZdmJy/warghlAA1UB2SRfeVWG2IhMYGw7pPdpDsbpTTRpYEbKSBdgNs08GUU2K
+	XqPT7gtjoZmcDx995+kKdxFxKkrY7qy5YdxfwijZFjNNGTiDRc1EYFsQw8QyHsBXhsd/hCAKApw
+	az5DMCOYBwM8X9Te8dgnVThmlTjeUsgU2VNHpvt0RzgRaPZszz/j4EKdhZwhQNtuHAhJDOqI4y4
+	Mg5ERvNwsLU1HZUKQxkMYRmaF2ilBWYfSZU9TqzusYbDdAqZEPhDX+GJSeU7y+85gMhn+Rrb1uO
+	Xr7Kbs6lr4G/aVPUXUVaj8yYT0ZKb2RBylo6LZdqqlgny5jTNpRAgMXoFE3yhKa2D6Myb50LGqP
+	4pcDjnca24KLFzBvcNszwIoCGxQpbvXQf253auJzxLVeVf/0YWHHIIyihVrRXheVNMg74pZNOFR
+	ul/OWeuJKY2mKY0zlyVBQ1eSYlr5ggdZN1YAYfydssEScKj/wCbMFLECBDVlOhI+iqSoAk8CJXX
+	j32TWNYkbqPNLbPqOZ3K16wX6p7AhMQaeYR1VEiblzCF8FsDK4zDr1+AtVOM2RO5lY+VsHy9IbU
+	Y7DQWHWl8O/yueov
+X-Received: by 2002:a05:6000:4201:b0:4a7:b365:19df with SMTP id ffacd0b85a97d-4e55b358fa4mr6746375f8f.35.1797197527280;
+        Sun, 13 Dec 2026 13:32:07 -0800 (PST)
+Received: from krava ([176.74.159.170])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c2091ecsm5817886f8f.9.2026.12.13.13.32.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 13:32:06 -0800 (PST)
+From: Jiri Olsa <olsajiri@gmail.com>
+X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
+Date: Sun, 13 Dec 2026 22:32:05 +0100
+To: Alan Maguire <almagui@kernel.org>
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>, bpf@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	x86@kernel.org, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Quentin Monnet <qmo@kernel.org>
+Subject: Re: [PATCH RFC bpf-next 01/31] x86/ptrace: Add
+ regs_get_dwarf_register function
+Message-ID: <ax8O1R-bW-xNvlo6@krava>
+References: <20261202123035.10335-1-jolsa@kernel.org>
+ <20261202123035.10335-2-jolsa@kernel.org>
+ <a68a2407-ad3d-4be9-9b64-1cf47a19c99b@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,37 +106,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a68a2407-ad3d-4be9-9b64-1cf47a19c99b@kernel.org>
 
-I already maintain the ASUS drivers in platform/x86, know these
-devices well, have contributed in reviewing and bugfixing and have a
-lot more work pending so I volunteer on helping making this driver
-better: give hid-asus.c and its sysfs ABI file a dedicated entry
-and list me as its maintainer.
+On Sun, Dec 06, 2026 at 06:25:09PM +0000, Alan Maguire wrote:
 
-Signed-off-by: Denis Benato <denis.benato@linux.dev>
----
- MAINTAINERS | 7 +++++++
- 1 file changed, 7 insertions(+)
+SNIP
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index a6474e59d1e5..6b42d7738684 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -4311,6 +4311,13 @@ L:	linux-hwmon@vger.kernel.org
- S:	Maintained
- F:	drivers/hwmon/asus-ec-sensors.c
- 
-+ASUS HID DRIVER
-+M:	Denis Benato <denis.benato@linux.dev>
-+L:	linux-input@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/ABI/testing/sysfs-driver-hid-asus
-+F:	drivers/hid/hid-asus.c
-+
- ASUS NOTEBOOKS AND EEEPC ACPI/WMI EXTRAS DRIVERS
- M:	Corentin Chary <corentin.chary@gmail.com>
- M:	Luke D. Jones <luke@ljones.dev>
--- 
-2.47.3
+> > +/**
+> > + * regs_get_dwarf_register() - get register value from its DWARF number
+> > + * @regs:	pt_regs from which register value is gotten.
+> > + * @regno:	DWARF register number.
+> > + * @value:	the register value is stored here.
+> > + *
+> > + * regs_get_dwarf_register() stores value of the register specified by its
+> > + * DWARF register number @regno in @value and returns 0. If there's no
+> > + * value for the register in @regs, this returns -EOPNOTSUPP;
+> > + */
+> > +int regs_get_dwarf_register(struct pt_regs *regs, unsigned int regno,
+> > +			    unsigned long *value)
+> > +{
+> > +	if (regno >= ARRAY_SIZE(dwarf_regs))
+> 
+> Do we need to handle BTF_LOC_PARAM_FBREG (0xffffffff) here too?
+> (we use a clearly out of range register number for it to ensure
+> it doesn't clash with other register numbers)
 
+sorry, I missed this email earlier, also we will not need this commit
+in new version.. but anyway I think the condition covers the 0xffffffff
+value and returns -EOPNOTSUPP
+
+jirka
+
+> 
+> 
+> > +		return -EOPNOTSUPP;
+> > +	*value = regs_get_register(regs, dwarf_regs[regno]);
+> > +	return 0;
+> > +}
+> > +#endif
+> > +
+> >  /*
+> >   * does not yet catch signals sent when the child dies.
+> >   * in exit.c or in signal.c.
+> > diff --git a/include/linux/ptrace.h b/include/linux/ptrace.h
+> > index 2839d5c8eaa0..04f6e0fa7447 100644
+> > --- a/include/linux/ptrace.h
+> > +++ b/include/linux/ptrace.h
+> > @@ -398,6 +398,16 @@ static inline void user_single_step_report(struct pt_regs *regs)
+> >  #define exception_ip(x) instruction_pointer(x)
+> >  #endif
+> >  
+> > +#ifndef regs_get_dwarf_register
+> > +/* Get value of the register specified by DWARF register number. */
+> > +static inline int regs_get_dwarf_register(struct pt_regs *regs,
+> > +					  unsigned int regno,
+> > +					  unsigned long *value)
+> > +{
+> > +	return -EOPNOTSUPP;
+> > +}
+> > +#endif
+> > +
+> >  extern int task_current_syscall(struct task_struct *target, struct syscall_info *info);
+> >  
+> >  extern void sigaction_compat_abi(struct k_sigaction *act, struct k_sigaction *oact);
+> 
