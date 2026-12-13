@@ -1,101 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=63.250.43.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797174453;
-	b=qscoopOZfbDadyAljrmW4VX7E189ZZhsj+t7ZtF/RZ/NmkyKIFfX+nm5ze4eSehKnRRm
-	 UEI6zDMp5JMxQO1IWYTJ5/kEOQbZpNUCpobTacabNJ853cP2nMMN0dSFYl7IR7CFc1dnB
-	 vwlxe5q9kATI5yjJWiSNcQJ1Tva3RVy9Oxs3VRdNYDxcwypizLkpPUJFUiaYOjEibELe8
-	 xzYfUojGjTYZXxFnQSRzLoTPbMFUiX0f9bZ3do8mURmiOH4SQHFuFFjmvU9QlX4sry2IH
-	 7CjScTSVjfjS6l8K1IsKX4EvI2q9a3tgcQaZUo6SQcHKJONwlfw/x/4r4eP2VgXqW7g==
+	t=1797174456;
+	b=r57QlnBAJFK++CG7BjOcRn8FMPBBxYfURDhA9xZOaj9K8+IKH4aR9JUSiYc4Zcnhq86E
+	 CY+Su6MitsBMRWI1xj3CwpIeMNz5G5lHiEhLF/IXKYvjd02xN76iGfCOf/B3HtKTjXDG9
+	 WlemeQt7T52/ownSUVHH11kr75XW+dSWTyvnGSNmiFkhVx9bBxCQJSc1Qr/XdSdDJqxor
+	 XiuYMuZtNocQzOenwRAN/H40FZ3AXOEneMwcEv+Ad/VLuquuhzNOueAZWhHCPUJwvGHXn
+	 cdrksI6Ecb7zyf9xb6ozd+BeaG0z8TYwtjaYQU+JLzun6WmsRjFUPusPjstfMRl02AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797174453;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Xnz/xYyI+g/oLtgWN7D2jiDa32vvu49KBb7hrej9O04=;
-	b=r5OArEWNl+RP0xPVk9dGuFVpLuv6PLmlIJwOx+SsblpCVCYCzaG8FB3BpnMZw8DQSVzl
-	 m2YrECIEri9mPizLOi9DAxf2pk+feoBH6yMMiHiaCqkbteRiIXde0vnOBiThNffXVOUCy
-	 WHj44tqzxz+C7HpUUIBoED1mvYUOfpfKCtIkGysm3NzSzggCAJH9V8ulL3SbJvhGlG0HV
-	 rwS7Z9H5GFeQkbgpz2raxqioXa3O63sD0GiGBvGxjI4EvHQaz5N4mZm+rmyLy/Uw85EpF
-	 Oos8ge3YyePeEnqMVNWLL3vc7Ph64ipRUhfLqHkwAH9gbaaoNN1bu+nbgma5GryxlUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797174456;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Envelope-From;
+	bh=hNvqsWJasH2z+jWOLv0qprlfD6iKEYWx0cOVip9ohdI=;
+	b=FwL+HgYXV9zeAjqSZpbzLEs72JhvOCOCiZVuTvqiY6EqrEIJ9i1rpgxRkiw9OLvMnEv2
+	 fAFhFPUZDUFb6geksLfuOAUIAiVH0RG1gwBaNB+w7bCgLFsQAgrbZXGTyoYqGo89tUEX3
+	 huxV2HLiA3FtU+G/6KGnfBlFS9PsjD64+KmLHr8mvq/ol0jkaB3LBavwpOdLQmsbRavul
+	 WqfjX7+d7gq70Ik1JkJZ+0gNqxUcOsQxlnTqz0MYAmoABd+n7Sam9xGcShhVEd66a0LCL
+	 kkhQtqqRebSZIqKnCzR73eP0UDjzUtiqibr15CiVUPHucSUP3zmQ4loflheP1W5TPnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="wp/tgdVF";
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=eltavine.com;
+	spf=pass smtp.mailfrom=eltavine.com;
+	arc=none smtp.remote-ip=63.250.43.81
+Received: from out-2uec-a81.jellyfish.systems (out-2uec-a81.jellyfish.systems [63.250.43.81])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AE68606A329
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 15:07:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AE68606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wp/tgdVF
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-389abda70cbso3233767eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 07:07:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797174452; x=1797779252; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Xnz/xYyI+g/oLtgWN7D2jiDa32vvu49KBb7hrej9O04=;
-        b=wp/tgdVF1Mebh1Nqh9HvPoP0TGShrvp+hDo+JqMFHuJryhTvEjfPLxha60K9Ez7j7u
-         I1bGsXt3hi8/RbGQbzO+cfIq6YGWcUpQlf1ezIimQExXbYhd3CLK0TmAOg+ruhv/1nIa
-         4k73X9YUMj33EWyj+1v0ehghfMdg46iVl82ZhikZQGKLOy0uZmiv0Npc+o90qzqJKNPs
-         WxcHJr5uBZS5khxODu604LjhsPfA3p3WWXmti57TWnsN/eSTNAqD2ox2XtnpRQ5++R9C
-         prwU9IMVKRS2gyg+o+XTM1kVpm3Fp8vL+E4Ovr2AfRBiEOQfbH5iI6nu0Ho2Kmwzfhiu
-         lJRw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797174452; x=1797779252;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Xnz/xYyI+g/oLtgWN7D2jiDa32vvu49KBb7hrej9O04=;
-        b=UxIBHbzloCEUuu4mPd8Qb+UBzgc+aprM7X91PiUSEirS3SfLfMW0YdaqmTZEND4C/8
-         iK/7pSltXfvFsmBmFB6NBG9XUlQhxkYB+/BmG2H8xxoaYRe/W/4Hj02NkqbUfzbydkAJ
-         KP6Wow1iwpdwIpG4pILL+pvEbxcTFJ6Od3GpXN1bUjohCQkqrVdu7sELFt1sPzx2ae1m
-         SPf6c+aIt3DL3hYXRaI0kwuj6sVZGVe7ZjyOBq7pJRz4+vPu/PFYFRCLCcWvLcOsM/u3
-         TZXOjqfqPYTV5Ugcq+Ggl7MVritia4HvgVpepejtU3yX1XLng9Z2WjTZhrCplRGiviGx
-         mdUA==
-X-Forwarded-Encrypted: i=1; AL+hErEGuIruoSn0Xmz+CTk10UaZQLGOcNhjZBK1aNRFwrP6QLh4Ek/mZXHbjDzSnaoVv2Sa34B5d5fV9Y8FO2U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFOa7qzUZJMzWblFz72drXZnqNJGZGHRSZyyCBXkVwcqBJ68vxd
-	xrX1nALU113/Ajto122WDalb2MZO8HZEP41OR7UNpCVOSqE7aLgD0iro
-X-Gm-Gg: AZFdTZeRNXNzkr1VmQdHnq4UF/t/23lvX2R8GBVPk1eRD0Ae1iUSk8cHFjbuaMzk1Hb
-	MTJzZNlrGeqcfd0IXgGUP8DP98q4Oi5Ga2cywEiIosF89LAolAVDBWJp10KiGxekcR9jHa0QJ/U
-	V9vabqDRUoJuXFsui8x3b4IwHpZYbL81bP52qx+nNagRCOsIRzZ0hGEgzVlQeYTPx3EZaHoxnox
-	ecWlygSbD7UjdO/62ji3TOaLs1EfUsFFNeSg1qd3W63TrqkifrooreIddxjHqZGsfA79mUWd9Jk
-	vhnaVIECu9hSPpK1T+R2oFglRph8cArQAED/kAppoewrv35wr696Ge4DtY90uiV4HJJJ4Teno2Y
-	3VpB9cy+MgtmI6TrdJhIXaynyeTdeWptQ5ZdbpNSKZqpScvgFwb/gEqYchtXl0SJdprQx7+LWXX
-	quxneTBJCCznoCTliGLFq5f1FJ5V581ZTa2CXgdN7FbshRp+dvJErJo3fp1xYPZq/QcyYSzQbHO
-	vokE/Zh5RJDU2IRXvvmXUImXZom4Ft/1lMrPCt5Xwuk/tbANtWatmvjG7cFHdyYnNM7nG0DfdBg
-	ydK+j8RVh/DNJgYeAWUDDer0uZGKt63O5Q==
-X-Received: by 2002:a05:7301:688a:b0:372:32a1:b384 with SMTP id 5a478bee46e88-389f642580bmr6021028eec.33.1797174451666;
-        Sun, 13 Dec 2026 07:07:31 -0800 (PST)
-Received: from pve-server.rlab ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7702c4asm18536129eec.22.2026.12.13.07.07.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 07:07:31 -0800 (PST)
-From: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-To: nvdimm@lists.linux.dev
-Cc: linux-cxl@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 974AC606A338
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 15:07:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 974AC606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eltavine.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eltavine.com
+Received: from localhost.localdomain (unknown [64.118.140.61])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA512)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jnRVj2YMTz8sWS;
+	Sun, 13 Dec 2026 15:07:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eltavine.com;
+	s=spacemail; t=1797174433;
+	bh=hNvqsWJasH2z+jWOLv0qprlfD6iKEYWx0cOVip9ohdI=;
+	h=From:To:Cc:Subject:Date:From;
+	b=gb6lhcxEIKRQAy6ZlVmg6es0GajkZva/BrEJ3MqFUbF1nFY1ya3j1iPbnRezE8oWB
+	 iH+rr1/j3MnmLYqpK1SwzTWsdVD1YZ6BxNsGNhLNdyE3/62dAEx5wNnk3XnxSojJRk
+	 NLUK+6iL0AMPJ4fFH8j2/JcqZh/NknG4hS2U1pJfFdGpMzmByC/awU2VeftYuccOMF
+	 TCpplipMYBP0X0O5n5wkkIX5UykVb3TafJNe9zeCLnN7XCTCIXR101KUrwzR4/iWTI
+	 e3V0wDwOwR9o64hTjehWVOFUhVqEncgX3+yUCP3XBqotUOmBCYl1LdppYFlRTnMhHC
+	 wJ35pjADbqHRQ==
+From: eltavine <me@eltavine.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>
+Cc: Robin Murphy <robin.murphy@arm.com>,
+	Nicolin Chen <nicolinc@nvidia.com>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	iommu@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Muchun Song <muchun.song@linux.dev>,
-	Pavithra Prakash <pavrampu@linux.ibm.com>,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-mm@kvack.org,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Subject: [PATCH 1/3] dax/bus: Fix dev_dax range leak when device_add fails
-Date: Sun, 13 Dec 2026 20:37:15 +0530
-Message-Id: <fddbf8459a1a0fe30522b478c008cbebad979624.1797170921.git.ritesh.list@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <cover.1797170921.git.ritesh.list@gmail.com>
-References: <cover.1797170921.git.ritesh.list@gmail.com>
+	stable@vger.kernel.org
+Subject: [PATCH] iommufd: Drop viommu refcount after unlocking in veventq destroy
+Date: Sun, 13 Dec 2026 23:07:06 +0800
+Message-ID: <20261213150706.13536-1-me@eltavine.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,31 +71,101 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Envelope-From: me@eltavine.com
 
-When device_add fails, we never release the ranges which are allocated
-by alloc_dev_dax_range(). dev_dax_release() frees the id, the pgmap and
-dev_dax, but not the ranges.
+Destroying a vEVENTQ concurrently with its parent vIOMMU can trigger a
+slab-use-after-free on struct iommufd_viommu:
 
-So let's explicitly call free_dev_dax_ranges() when device_add() fails.
+  BUG: KASAN: slab-use-after-free in up_write+0x5a0/0x7b0
+  Read of size 8 at addr fff0000003c41cf0 by task kunit_try_catch/51
+  Call trace:
+   up_write+0x5a0/0x7b0
+   iommufd_veventq_destroy+0x60/0x8c
+   iommufd_object_remove+0x1b0/0x360
+  Freed by task 52:
+   kfree+0x2b0/0x480
+   iommufd_object_remove+0x1b8/0x360
 
-Fixes: 6268d7da4d19 ("device-dax: Fix range release")
-Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+iommufd_veventq_destroy() acquires viommu->veventqs_rwsem, calls
+iommufd_veventq_abort(), and releases viommu->veventqs_rwsem. However,
+iommufd_veventq_abort() decrements viommu->obj.users before calling
+list_del(&veventq->node) and before iommufd_veventq_destroy() unlocks
+viommu->veventqs_rwsem. Once viommu->obj.users drops to 1, a concurrent
+IOMMU_DESTROY on the vIOMMU can free viommu while it is still accessed.
+
+Move the locked list cleanup into __iommufd_veventq_abort(). Have
+iommufd_veventq_destroy() drop viommu->obj.users only after unlocking
+viommu->veventqs_rwsem, and keep iommufd_veventq_abort() dropping
+viommu->obj.users after list_del() (where iommufd_veventq_alloc() still
+holds a reference on viommu).
+
+Fixes: e36ba5ab808e ("iommufd: Add IOMMUFD_OBJ_VEVENTQ and IOMMUFD_CMD_VEVENTQ_ALLOC")
+Cc: stable@vger.kernel.org
+Signed-off-by: eltavine <me@eltavine.com>
 ---
- drivers/dax/bus.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/iommu/iommufd/eventq.c | 33 +++++++++++++++++++++------------
+ 1 file changed, 21 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/dax/bus.c b/drivers/dax/bus.c
-index b809e1a264af..83442430dc01 100644
---- a/drivers/dax/bus.c
-+++ b/drivers/dax/bus.c
-@@ -1536,6 +1536,7 @@ static struct dev_dax *__devm_create_dev_dax(struct dev_dax_data *data)
- 	rc = device_add(dev);
- 	if (rc) {
- 		kill_dev_dax(dev_dax);
-+		free_dev_dax_ranges(dev_dax);
- 		put_device(dev);
- 		return ERR_PTR(rc);
+diff --git a/drivers/iommu/iommufd/eventq.c b/drivers/iommu/iommufd/eventq.c
+index 3c3282fd5b..e966145edc 100644
+--- a/drivers/iommu/iommufd/eventq.c
++++ b/drivers/iommu/iommufd/eventq.c
+@@ -225,15 +225,12 @@ static ssize_t iommufd_fault_fops_write(struct file *filep, const char __user *b
+ 
+ /* IOMMUFD_OBJ_VEVENTQ Functions */
+ 
+-void iommufd_veventq_abort(struct iommufd_object *obj)
++static void __iommufd_veventq_abort(struct iommufd_veventq *veventq)
+ {
+-	struct iommufd_eventq *eventq =
+-		container_of(obj, struct iommufd_eventq, obj);
+-	struct iommufd_veventq *veventq = eventq_to_veventq(eventq);
+-	struct iommufd_viommu *viommu = veventq->viommu;
++	struct iommufd_eventq *eventq = &veventq->common;
+ 	struct iommufd_vevent *cur, *next;
+ 
+-	lockdep_assert_held_write(&viommu->veventqs_rwsem);
++	lockdep_assert_held_write(&veventq->viommu->veventqs_rwsem);
+ 
+ 	list_for_each_entry_safe(cur, next, &eventq->deliver, node) {
+ 		list_del(&cur->node);
+@@ -241,18 +238,30 @@ void iommufd_veventq_abort(struct iommufd_object *obj)
+ 			kfree(cur);
  	}
+ 
+-	refcount_dec(&viommu->obj.users);
+ 	list_del(&veventq->node);
+ }
+ 
++void iommufd_veventq_abort(struct iommufd_object *obj)
++{
++	struct iommufd_eventq *eventq =
++		container_of(obj, struct iommufd_eventq, obj);
++	struct iommufd_veventq *veventq = eventq_to_veventq(eventq);
++
++	__iommufd_veventq_abort(veventq);
++	refcount_dec(&veventq->viommu->obj.users);
++}
++
+ void iommufd_veventq_destroy(struct iommufd_object *obj)
+ {
+-	struct iommufd_veventq *veventq = eventq_to_veventq(
+-		container_of(obj, struct iommufd_eventq, obj));
++	struct iommufd_eventq *eventq =
++		container_of(obj, struct iommufd_eventq, obj);
++	struct iommufd_veventq *veventq = eventq_to_veventq(eventq);
++	struct iommufd_viommu *viommu = veventq->viommu;
+ 
+-	down_write(&veventq->viommu->veventqs_rwsem);
+-	iommufd_veventq_abort(obj);
+-	up_write(&veventq->viommu->veventqs_rwsem);
++	down_write(&viommu->veventqs_rwsem);
++	__iommufd_veventq_abort(veventq);
++	up_write(&viommu->veventqs_rwsem);
++	refcount_dec(&viommu->obj.users);
+ }
+ 
+ static struct iommufd_vevent *
 -- 
-2.39.5
+2.43.0
 
