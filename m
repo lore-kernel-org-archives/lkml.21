@@ -1,101 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797179536;
-	b=oKY1LKuEd4iws4rNyRIUOyuUey/mwnEQi2pmWoWOfBwSlkttW+kzsBUUYHRxgGCjRmg6
-	 KbCAtttoITi5Mav+xRoUBoBJ/0/PWvxWvb6HWTSElvJUydNiETQGh+BPyOITldqytggZG
-	 75n7qBpGy1XelQJjP7J14Viq18X4KqELJBnPmYC2x3nhtRMcXLBdadzK7Snyu1lCd0mjQ
-	 F2+H9dIepa7Pn7epa2ViIAVhT7ew6GJTcZ30LJvcD1FoiQ2WnjEciUAUEHiWcfLPJ9vj8
-	 vpzaV4rcClHwDhcWBCmsUBcfQNiVglTpnA3LulsZU/UDeFPifgLG9b+31nBlZ7OpB1Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797179536;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=lolNKV5aqNnwe+dwPbB7TiPKyGVE2mzWY4Qu/xsXIXM=;
-	b=i8DEFrHLWP7bAzn3627Bb8jnxIFrUNJSruaXyO1y16SkTD9EI0J+EsQJWElifslsvOix
-	 5P7odA3VHvMwSeUG6f7tOZEuLQImSEC5TrD8PHNWCLUm6B0GvtY8H/5zDU1Tz8sLpzdtt
-	 GEWKpQmvhXHZGQaVGkX7oeTxVQoUvPreqe7llvymqA3GZ0OuBeLLTahAnTjyH+7v1fD4H
-	 NUazczKwKRtJ5ptjxfPZke+sj0sTAKQBS1v2L0Lmp2Dfs7cuJratI5g7Ub1gvyy2fnqLG
-	 8+Y39CbYTpUNSK9g4oh7f97iCwaFHUZTY/5sKSDkBUV4Wy9UxmWIDDgRLofcFEsQKFg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="hjeO/rrl";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=173.37.142.93
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797179569;
+	b=p2W4dvLla4w1zHOAJoa1tFnafWinfaHPvmQ/ajnWOUKGzD7Vgd5vlbS4ijAFJ8De4PrW
+	 o83uSyPEgSI4xdrfoWnDJPXiKtEhlNVrDHczkHdfJAO1SldT4icqz1Rbg6Ug+w3S2gtxd
+	 UZNg0L7HwxA800IKbaL0f63N1zi6JTlAlXUDMIDqJ/mSckK8lYb7zP77zCadPU2/WOley
+	 4bwXVYd7AZ0vJfbfYaDvjUP4weI0Jsk6lqbWm9jaQtmDdPvk1CxJq1zsrHaC20VU7x5oA
+	 yJap38gcvwSmGX44oY4gIAjYxMO6+9ZXXgqFLQ4VpmCA8+77jlW7xwPINAG/heNa61w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797179569;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IPAS-Result:IronPort-Data:IronPort-HdrOrdr:X-Talos-CUID:
+	 X-Talos-MUID:X-IronPort-Anti-Spam-Filtered:X-IronPort-AV:Received:
+	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Outbound-Client-TLS:
+	 X-Outbound-SMTP-Client:X-Outbound-Node;
+	bh=MQ4SLCxGx2wC/TgSzncpMe0PLoJwNr2HXVhv49/C4PA=;
+	b=Q8Bhj7LnNK2cfEnKbGu64Y4U5fBW89kPb6f4Bqcx1iMrmlhlqZUIMC5TedmaRx583q7x
+	 hMPtC+BbAKYMvusSrV5C+wyNDDOunDtXY+kwhDczQuSaQW2YQUTxUhwlgH6TkxZltF/yJ
+	 VDWrkNWcBSHBAWZ8E0vWS8u0yGa6ykbFO/79HlZhd3X1HvSQI9WsuLP/eQrqduijCC0rT
+	 a2fPC8de7E4rFXn7nZLKpJHfNPog09AFumLNb1AvIZ4BFS22FJ+Mh8cEaHDjdwkJ7GSSb
+	 mXnAV2bhWvtuM+1ToQq9RIihuVfDS8/oo5nNPvokrbajT18TPN667xXgkIoTECSHV2g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cisco.com;
+	spf=pass smtp.mailfrom=cisco.com;
+	dkim=pass header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=gaNmzxgV;
+	arc=none smtp.remote-ip=173.37.142.93
+Received: from alln-iport-6.cisco.com (alln-iport-6.cisco.com [173.37.142.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4FE9606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 16:32:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4FE9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B42C606A31D;
+	Sun, 13 Dec 2026 16:32:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B42C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cisco.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cisco.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hjeO/rrl
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3866a784546so3304153eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 08:32:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797179535; cv=none;
-        d=google.com; s=arc-20260327;
-        b=krSpOSgyluTdQj6WivxJDOWBdufuKicnHT+Dz6Neveip6S3OZFc9OcX2HlFOP9rMab
-         lQZ8VzUW/vPTJ/n1A1DW+8xMI5wMCyiRaqpCs2lTwam5rUOvbycX/XyiNltU6lMGDhIU
-         XTPquCTHMv0cLtXyswTD46DhO+S/A2Xxm/NZB4ToP28e98K/x/zVJ8HMS30Jmbds0wMh
-         e3slZS2RsmAvin1v6TcUmSfzrsZJMHx2ix0SRxW8x8a+jdMZMD5K1X3LEStV44zXb+zn
-         Yd7QPKb/ZhS29Me0s/gaJkaYMtJW3EGJPZq+Hs3BM2Y2jYpVadtRhcR4s202dSsQIFil
-         IGeQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=lolNKV5aqNnwe+dwPbB7TiPKyGVE2mzWY4Qu/xsXIXM=;
-        fh=JB6O4wqduXq0BX0oVBBEdwOlIc/6YWukcmhASgBoado=;
-        b=l9VmGjMdZdEWigN+1/Fwn+hUUxvE/BdbHRDqQTVaLhi13j/dd+JhoTxXMnsmc445YC
-         Iol1SbeB1raW9JkYg8/QfBV/ZWZ384bMDxNOEIGNoy4r1kQEYyMvYnfqNvKAa1WByaAi
-         B9GkKUNS76EAFUa3zgAasnr+XfJhq8REsp4hpuDiRTHcf09yi8IZpgpBC9qQemLQodn8
-         iK/UOzOCKAFFQWXTfZWHp5ueXXP3cxD7jnwWzRQRXb1X6ICl6Gtad46ly+tHe07SFFhh
-         i0dxZqvsSaqfk4cPygQBzv5EGnFWjTWqu/fl+X20HtrPx8l3Z6mN5kns9dM2p/Uck2ij
-         PfEg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=gaNmzxgV
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797179535; x=1797784335; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lolNKV5aqNnwe+dwPbB7TiPKyGVE2mzWY4Qu/xsXIXM=;
-        b=hjeO/rrlwer8dLdi8oXo5T5Aob4VeI3w0c0LO0xHHfqIX03dpNXr0CijGU7cOBN50B
-         HIugIqTfw+CZzPEwwRg+VaeolQSzATvWaO/9Q+yJcj4Uq1gp3Il7C9TAdZub+V8VA90i
-         sTm30jNCpsYr7VDSSZr/nT7cg/p5hfnWtVUdLBt+FaqimM2PYxg8UQJJLQqnruS1+I9g
-         mNKoP0WHbfETM/hDTvGyyffHZkJy0h7z0l0IwbWmNQOnw/rK3on6yclSMxzw1YY8Uy7M
-         Vi0UZKsYxg4LuvRK84IVogA5TSWMyTllEP7+JjtnCTk5oyiQDt5OxwvYnCAjpHpcyqF0
-         a6nA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797179535; x=1797784335;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lolNKV5aqNnwe+dwPbB7TiPKyGVE2mzWY4Qu/xsXIXM=;
-        b=C8sRwVjuPg+JtP5+xXEUPeoAW77P/iNXShVR+za4IFajmjW2VM0x5GatXStq2j5Lis
-         z1t18jYBUFReqFUaM5j3DqLmjtE3DfXfHIsKb9WHNZHA4HjzCWLaL0lOMmQqq4O05Mvp
-         jdxpfPwOGJT5mfnP8gpb4C1bePDcwvpYgN2KUAPPcnYXojDSmaHq+tfW+i5uk8WLZ8Mn
-         1Q36jVPprTHcf9Z0kPnSJ8KPgItNp7AzdnJFuRHaVxzEEELUgUX0eskhEkVStXzNSJ3l
-         HryIPB1lveEBa6AP+jvClgw4x7yy0epsgAmeTYaH35hMSUeHRfGhyGgO2/5KAgt97IqE
-         FBTA==
-X-Forwarded-Encrypted: i=1; AL+hErGknMAeSYXVmOyxUeMz+XPYXwvDIACR3BTI0DldNDWZWz98nDT1dJtCipU6f65n88qN6bUlbu0Qgw7p7IY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6yAoglgGJnW9CEqzAkQW92OVD2W33/0DIlpGie5YTs+i7rCW9
-	TPotQMp5ACjc3okU64az9PEOr2uxK/WbUe+7d+tsTbstdvBGoGBcFuHctm9f6yPZn9DqTygQ+mu
-	FCUVIZvRqKP2aO4T1wO0ckOiplwlZPdc=
-X-Gm-Gg: AZFdTZc+JFmWosdXiszUkQAnNZK2+tc2/uf7jTsr08FGKe1ALDomBrzKQD0X+ArYn9k
-	5CQM/Jp4Zz0ACPAc/zTxfeFG001i5QzJEqxRBVCXd3cLhXvWZqz+4RLBPsZWlTEKW0+EvNpZ2sf
-	xs3lkLJPYn0gzeX2mF+418O9dWY4FJs169qf6ACjQIrdxadJCtWBz74SLswUCaLSQdjLB4FuQ3Y
-	ExUGZbL3KNlmKtTpF9kfX7tmNLQXX6cSwHKauzWWWiS3pkyV3mbXUIMFTtuKn72Eey2sXgFJ+52
-	9jnD6aPkJej3+VrgkJBgk4rhdYGHsb9d+MMxnnWyxK9xVS8azHNYPIrutazB6YYrLbj/9NkTKif
-	huYferNhfku7q0GMBoQBGF2UzKOaR2utyATWbgEO0YTabrli/rc9uWP0GZr5PoSr3rkw4HP47A/
-	VeuiTSn7CcOBItDxLegOOW7ik0Wk6qOQ==
-X-Received: by 2002:a05:693c:2d92:b0:386:c5b8:960b with SMTP id
- 5a478bee46e88-389f6343912mr5712382eec.17.1797179534667; Sun, 13 Dec 2026
- 08:32:14 -0800 (PST)
+  d=cisco.com; i=@cisco.com; l=5412; q=dns/txt;
+  s=iport01; t=1797179569; x=1798389169;
+  h=from:subject:date:message-id:mime-version:
+   content-transfer-encoding:to:cc;
+  bh=MQ4SLCxGx2wC/TgSzncpMe0PLoJwNr2HXVhv49/C4PA=;
+  b=gaNmzxgVi2hrJV3T+CAfaEQ8QunjnpDaulaGAWYpZJ9wkD0meAgmsXv3
+   aqqtNcEg3n7HfGP8hj8pOVh0Ip5DJx/KECaYgm1BQV8geCMzljR3i0AUW
+   w3eGhCXyNld0jTHXoFUNdcURboDKQgOvaOBSh9dBxQZ43ONHPma7sAeGH
+   JW/sbqAyVqwimSTMsLzDQpkMzJHHn8ydX6UceGWSf8Wo1yUoU1PFX0K6G
+   +11kpPO9oT0wjAVF8RkQIioJWk6tlmjv7a8vQeB9Jtt74KCgp5hCYjHdF
+   hxFHKb/j3ev33iI4EqPtSnNcOuZsY25ZFIbkj1Jyct097L3xxTZCSJREB
+   w==;
+X-CSE-ConnectionGUID: Yu/eJaFIQLGjmxKmUh+1Rw==
+X-CSE-MsgGUID: aeZBpNcsQSi+wO2beYGa6w==
+X-IPAS-Result: =?us-ascii?q?A0AnAACpxx5r/5UQJK1aHAEBAQEBAQcBARIBAQQEAQGBf?=
+ =?us-ascii?q?AcBAQsBg0tgQ0kEhFWIG4c4giGeLBSBag8BAQEPSgcEAQGFBY4mAiY0CQ4BA?=
+ =?us-ascii?q?gQDAgMBAQEBAQEBAQEBAQEKAQEFAQEBAgEHBYEOE4ZPDZAVJ1Y1AiYCSBYBC?=
+ =?us-ascii?q?QmDAgGCdAMRuGR6gTKBAYR+2UuBdBWBCi4BhXOCbgGBcoQKO4REJxuBSUSBF?=
+ =?us-ascii?q?YNqhBsECgEDg3KCagSBDn8VgQyCVoIegxaEG4QHihwJP4ECHANZLAFVEw0KC?=
+ =?us-ascii?q?wcFY1IzAyAKCxISGBUCFB0SDwQWMh1wDCcSKRcvWBsGBYEccxQEE4ESgQNbg?=
+ =?us-ascii?q?SsmXQEhgQZOgSgCBoJKggACAUZBDgdFUwklQxJHJCIIEgkBExosCoEaNTwJJ?=
+ =?us-ascii?q?j8VDGcIAxoFQAIfCAINDHI5EDAcJC8FFyY8GweBDCcdGxcOAigGFSELgQsaB?=
+ =?us-ascii?q?QdtBxcnAhgNSBEsNwYPGQQ9AW4HlUiCLgFwAQ5KCyELBx4GUAQMOk4aARABH?=
+ =?us-ascii?q?gkCOpJXg0JJjV1rgTWfXIQtgWmKPZVVM4Vbkg+TCZYlgmMjjWiVbRgDTYRrg?=
+ =?us-ascii?q?Wg8gVkzGggbFTuCZwlKGQ+OKxmIc1GJWQG/FicyAjsCBwIHDgMLhkaLIwEPF?=
+ =?us-ascii?q?weBUQEB?=
+IronPort-Data: A9a23:jyi2HKARgtI3cxVW/4Liw5YqxClBgxIJ4kV8jS/XYbTApD8i1TdTz
+ GRLXmGPbvmCNDT2fotyPYS08hsAv5XWyNI3OVdlrnsFo1CmBibm6XV1Cm+qYkt+++WaFBoPA
+ /02M4eGcYZsCC+G+39BC5C5xVFkz6aEW7HgP+DNPyF1VGdMRTwo4f5Zs7ZRbrVA357jUmthh
+ fuo+5eBYQX8gGYuWo4pw/vrRC1H7ayaVAww5jTSVdgT1HfCmn8cCo4oJK3ZBxPQXolOE+emc
+ P3Ixbe/83mx109F5gSNy+uTnuUiG9Y+DCDW4pZkc/HKbitq+kTe5p0G2M80Mi+7vdkmc+dZk
+ 72hvbToIesg0zaldO41C3G0GAkmVUFKFSOuzXWX6aSuI0P6n3TE8ugpAWM/E6wh3sl1BHFt8
+ MEYa2k3cUXW7w626OrTpuhEj8AnKozveYgYoHwllGufBvc9SpeFSKLPjTNa9G5v3YYVQ7CHO
+ YxANWsHgBfoO3WjPn8MAY4/h+erhlH0ciZTrxSeoq9fD237nVYvi+W9bYePEjCMbcxYrGyAg
+ Gndxl/4QQ49btaS+BWMrG3504cjmgu+Aur+DoaQ+vd0jVi7ymUNBRgSUlWn5/+0liaWQN5RA
+ 0IT/yslraUsskmmJvHiXhm8rXuOlhEbXNVUHqsx7wTl4qfY/gOQFGUYZj1MctorsIkxXzNC/
+ l+OhdbyLT9iqruYTTSa7Lj8hTCvMyE9LmIYYyIACwwf7LHLu4EuhxLnTdt5FqOxyNrvFlnYy
+ jaGtiUhxLMekcIGyY2/4FbBxTmszrDRRwQ44AT/RG+p7gplIoWiYuSA7Vnd8OYFL4uDSFSFl
+ GYLltLY7+0UC5yJ0iuXT40lGLCv+ubAMybRhVBzEoI93yqi9mTlfo1K5jx6YkBzPa4sfzL1b
+ ELNkR1e6YUVP3awa6JzJYWrBKwXIbPIHNDhULXQK9FJeJU0LVXB9yB1bknW1Gfo+KQxrZwC1
+ V6gWZ7EJR4n5W5PlVJam891PWcX+x0D
+IronPort-HdrOrdr: A9a23:YUTn4a63zENvGinTXQPXwFbXdLJyesId70hD6qm+c20wTiX+ra
+ CTdZUgtCMc5wx8ZJhNo7q90cq7L080i6Qb3WB5B97LNzUO01HEEGgN1/qG/xTQXwaistNH3a
+ 1jc69xYeeAbmRSvILR4QG+Hdpl4PTvytHLuc7ui1pgUg1ubbht9ENaBhbzKDwOeCB2Qbc0C5
+ aY4NNKvH6beXoRZtmmHXVtZZmkmzSyruOAXTc2Qzg69QKJkTSkrJT+ExSew1Midgkn+8ZbzY
+ AA+DaJnJlKdJqAu2Th61M=
+X-Talos-CUID: =?us-ascii?q?9a23=3Am2fI/2juWZTMmWwl1TTLQV7NwjJuQ2CawVXZDW6?=
+ =?us-ascii?q?BLUlrTa22TGKQu/pejJ87?=
+X-Talos-MUID: 9a23:PgDPywlpmNJyz6bwjZF9dnprOfVC+4KlE3k2kNYZnJOOOB1fMmmC2WE=
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-AV: E=Sophos;i="6.29,98,1794873600"; 
+   d="scan'208";a="926358552"
+Received: from alln-l-core-12.cisco.com ([173.36.16.149])
+  by alln-iport-6.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 13 Dec 2026 16:32:41 +0000
+Received: from [127.0.0.1] (unknown [10.188.114.96])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by alln-l-core-12.cisco.com (Postfix) with ESMTPS id F070C18000156;
+	Sun, 13 Dec 2026 16:32:39 +0000 (GMT)
+From: Satish Kharat <satishkh@cisco.com>
+Subject: [PATCH net-next v7 00/10] enic: add V2 VF receive control over
+ MBOX
+Date: Sun, 13 Dec 2026 08:32:22 -0800
+Message-Id: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-0-242d103cf9dc@cisco.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,81 +112,141 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213154802.5990-1-sidchintamaneni@gmail.com>
- <CAPVz0n0XiheJJ8w2xP2h10rFCrCW-0P1xFeebT5Rkky++CFk=w@mail.gmail.com> <CAE5sdEgCBdX9xnYrfYBY90DZfYae46x4uEeuSJJ7p3_+4moiBA@mail.gmail.com>
-In-Reply-To: <CAE5sdEgCBdX9xnYrfYBY90DZfYae46x4uEeuSJJ7p3_+4moiBA@mail.gmail.com>
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Sun, 13 Dec 2026 18:32:03 +0200
-X-Gm-Features: Aa3M54oBlZb83NXa3qOAYtrBmMsyXIMmT8J6A-37vZwUaUrvJa_vy6HaYYllGKo
-Message-ID: <CAPVz0n1nrMYKjugpavMya63kB16kK7rWj76r1fq2gGHeynL8uA@mail.gmail.com>
-Subject: Re: [PATCH] ARM: tegra: tegra114: add missing nvidia,sample-rate to
- the DFLL node
-To: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
-Cc: Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Mikko Perttunen <mperttunen@nvidia.com>, linux-tegra@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAJbIHmsC/yWNwQ6CMBBEf8Xs2U3aQov1V4yH7rJIjSmmxYaE8
+ O+CHt/MZN4KRXKUAtfTCllqLHFKO3TnE/AY0kMw9juDUcYprx1Si5IiY8lxqlgN1gGzsMQqyFO
+ a8/RCstwq6oNY8rA/vbMMcflZbpBkxiTLDPd/Uz70FJ4PybGlUAQph8TjEdm+Yd/oToszwV+8c
+ Z0nxdr31mvbNNboYFpi2LYvYvxSGcwAAAA=
+X-Change-ID: 20260916-b4-enic-sriov-v2-vf-receive-control-b5c40bdae5b9
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Sesidhar Baddela <sebaddel@cisco.com>, 
+ Aravind Dhanasekaran <aradhana@cisco.com>, 
+ Reese Faucette <rfaucett@cisco.com>, Stanislav Fomichev <sdf@fomichev.me>, 
+ Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797179559; l=5743;
+ i=satishkh@cisco.com; h=from:subject:message-id;
+ bh=qFODfMMpUu6lOwP/xzthi4w+QXxaUzprAfKQ/wLysAk=;
+ b=cF06Tqao/29sADrtF3YxAS1ChSs2RIB7UeOmBUjP2YcsMOwj59TeknYI3BF0kqGVTzXfT3XE1
+ 9sAVrj2uurUAVHxAmQrj8aWus3h9bp4VrPtorKszFWLamWfwE5/zNRu
+X-Developer-Key: i=satishkh@cisco.com; a=ed25519;
+ pk=4BxbLoCGvHeIMH/PbpiNVx8/2IcTjFvqcr0AD8K6WLY=
+X-Outbound-Client-TLS: ANONYMOUS;unknown [10.188.114.96];TLSv1.3;TLS_AES_256_GCM_SHA384;256
+X-Outbound-SMTP-Client: 10.188.114.96, [10.188.114.96]
+X-Outbound-Node: alln-l-core-12.cisco.com
 
-=D0=BD=D0=B4, 13 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 18:1=
-2 Siddharth Chintamaneni
-<sidchintamaneni@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5:
->
-> On Sun, 13 Dec 2026 at 08:03, Svyatoslav Ryhel <clamor95@gmail.com> wrote=
-:
-> >
-> > =D0=BD=D0=B4, 13 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE =
-17:48 Siddharth Chintamaneni
-> > <sidchintamaneni@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5:
-> > >
-> > > The nvidia,tegra124-dfll binding requires nvidia,sample-rate, and the
-> > > clk-dfll driver fails probe with -EINVAL in dfll_fetch_common_params(=
-)
-> > > if it is missing. The Tegra114 DFLL node in tegra114.dtsi omits this
-> > > property, so any Tegra114 board DT that enables the DFLL without
-> > > providing its own nvidia,sample-rate fails to probe it and gets no
-> > > DFLL-backed CPU DVFS.
-> > >
-> > > Add nvidia,sample-rate =3D <12500> to tegra114.dtsi, matching
-> > > tegra124.dtsi. Existing boards that already specify a board-specific
-> > > value (such as tegra114-asus-tf701t.dts) continue to override it.
-> > >
-> > > Tested on a Microsoft Surface 2 (Tegra114) with the DFLL enabled in t=
-he
-> > > board DT: clk-dfll probes, cpufreq-dt registers 17 OPPs, and the CPUs
-> > > scale up to 1.9125 GHz.
-> > >
-> > > Fixes: 93ff9ffaf343 ("ARM: tegra: Add DFLL clock support for Tegra114=
-")
-> > > Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
-> > > ---
-> > >  arch/arm/boot/dts/nvidia/tegra114.dtsi | 1 +
-> > >  1 file changed, 1 insertion(+)
-> > >
-> > > diff --git a/arch/arm/boot/dts/nvidia/tegra114.dtsi b/arch/arm/boot/d=
-ts/nvidia/tegra114.dtsi
-> > > index a5958f3a965b2..74c35fa3a4187 100644
-> > > --- a/arch/arm/boot/dts/nvidia/tegra114.dtsi
-> > > +++ b/arch/arm/boot/dts/nvidia/tegra114.dtsi
-> > > @@ -987,6 +987,7 @@ dfll: clock@70110000 {
-> > >                 reset-names =3D "dvco";
-> > >                 #clock-cells =3D <0>;
-> > >                 clock-output-names =3D "dfllCPU_out";
-> > > +               nvidia,sample-rate =3D <12500>;
-> > >                 nvidia,droop-ctrl =3D <0x00000f00>;
-> > >                 nvidia,force-mode =3D <1>;
-> > >                 nvidia,cf =3D <10>;
-> > > --
-> > > 2.50.1 (Apple Git-155)
-> > >
-> >
-> > NAK, nvidia,sample-rate was now added deliberately since 12500 rate
-> > may damage other Tegra114 devices if they do not overwrite it. See
-> > here https://lore.kernel.org/lkml/12734451.O9o76ZdvQC@senjougahara/
->
-> Thanks for the pointer. I'll drop this patch and will it be ok if I
-> keep sample-rate
-> in the Surface 2 board DT instead when I submit it upstream.
+An ENIC V2 VF relies on the PF for its station address and receive
+filters. Add VF mailbox support for the station address, secondary
+address lists and packet-filter modes. Serialize VF requests around
+the single expected reply slot and recover the mailbox when the VF
+can no longer establish the PF's state.
 
-nvidia,sample-rate has to be defined in the device specific DT, so yes.
+Patches 1 and 2 prepare the shared ENIC code. They serialize address
+list reset with receive-mode updates and make datapath stop and reset
+bookkeeping consistent. Patch 3 adds the receive-mode scheduling
+helper. Patches 4 through 6 serialize VF requests, recover the mailbox
+and validate replies. Patch 7 adds synchronized address publication.
+Patch 8 manages station MAC policy. Patch 9 gives the default self FDB
+its own address reference before patch 10 uses asynchronous receive
+mode to apply and replay VF filters.
+
+The net-next base contains b3ae89a2e167 ("enic: retain admin-channel DMA
+until queues stop") and 65230b3ffd75 ("enic: require DEVCMD2 and set
+the V2 VF mailbox source"). The in-tree V2 PF enable path remains
+dormant. A later PF series must supply the mailbox and cleanup
+contracts and register sriov_configure. A compatible PF must permit
+CMD_SRIOV_STATS_GET for the VF index query.
+
+Changes in v7:
+- Put the shared address-list and stop/reset changes first, ahead of
+  the VF mailbox work. Preserve deferred INIT on legacy soft-reset
+  fallback and limit INIT after a direct soft reset to V2 VFs.
+- Clarify that another mailbox fault during internal reopen can
+  require an administrative down/up. Leave a bounded automatic
+  retry to follow-up work.
+- Require fresh registration after an unrecognized MAC reply status,
+  including for an ADD-only request. Clarify mailbox payload lengths
+  and the dev_addr_set_sync() calling context.
+- Allow VF_UNREGISTER through the recovery send gate while the VF is
+  registered and the admin channel is live with unpoisoned TX.
+  Quiesce the administrative-MAC worker on detach before unregister.
+  Attempt unregister before closing the channel if recovery fails
+  after registration.
+- Document the running VF's fixed station MAC policy, align cached
+  MAC storage and snapshot administrative-MAC flags under their lock.
+- Track default self-FDB references separately so rapid re-add and
+  duplicate delete preserve receive filter synchronization. Keep the
+  existing global multicast flag in netlink and procfs.
+- Count link-local self-FDB group addresses against multicast capacity
+  and keep one PF filter while either netdev address list needs it.
+
+Validation
+
+- Fixed and delegated MAC policy, live administrative MAC changes,
+  and secondary unicast and multicast reception passed.
+- Packet checks covered 31 secondary unicast and 32 total multicast
+  entries. With selective denial enabled, an allowed address received
+  frames while a denied address in the same batch received none.
+- Bidirectional VF-to-VF traffic passed with Ethernet frames of 1514
+  and 9014 bytes.
+- Secondary unicast reception continued across a rapid self-FDB delete
+  and re-add. A repeated delete returned -ENOENT and the filter was
+  removed once. A netlink selftest covered overlapping multicast owners.
+- With an injected datapath reopen failure after VF re-registration,
+  the PF received VF_UNREGISTER before the admin channel closed.
+  The VF came up again after an administrative down/up.
+- Mocked PF tests covered link-local address reference transfers and
+  ambiguous mailbox replies.
+
+Sashiko reported the reviewed findings.
+An LLM assisted with implementation, code review, changelog drafting,
+and test automation.
+
+Link to v6: https://lore.kernel.org/netdev/20261204-b4-enic-sriov-v2-vf-receive-control-v6-0-ca38950bbe07@cisco.com/
+
+---
+Satish Kharat (10):
+      enic: hold the address list lock while resetting filter state
+      enic: track datapath state through stop and reset
+      net: add netif_rx_mode_schedule_update()
+      enic: serialize V2 VF mailbox requests
+      enic: recover V2 VF mailbox after request failure
+      enic: validate V2 VF configuration replies
+      net: add dev_addr_set_sync() for driver address updates
+      enic: manage V2 VF station and administrative MAC
+      net: track default self FDB address ownership
+      enic: configure V2 VF receive mode over mailbox
+
+ drivers/net/ethernet/cisco/enic/enic.h         |   67 +-
+ drivers/net/ethernet/cisco/enic/enic_admin.c   |   39 +-
+ drivers/net/ethernet/cisco/enic/enic_dev.c     |   11 +
+ drivers/net/ethernet/cisco/enic/enic_dev.h     |    1 +
+ drivers/net/ethernet/cisco/enic/enic_ethtool.c |    5 +
+ drivers/net/ethernet/cisco/enic/enic_main.c    | 1823 ++++++++++++++++++++++--
+ drivers/net/ethernet/cisco/enic/enic_mbox.c    |  783 +++++++++-
+ drivers/net/ethernet/cisco/enic/enic_mbox.h    |   89 ++
+ drivers/net/ethernet/cisco/enic/enic_rq.c      |   11 +-
+ drivers/net/ethernet/cisco/enic/vnic_dev.c     |   21 +-
+ drivers/net/ethernet/cisco/enic/vnic_dev.h     |    2 +
+ include/linux/netdevice.h                      |    4 +
+ net/core/dev.h                                 |    7 +
+ net/core/dev_addr_lists.c                      |   77 +-
+ net/core/dev_addr_lists_test.c                 |   79 +
+ net/core/dev_api.c                             |   23 +
+ net/core/net-procfs.c                          |    2 +-
+ net/core/rtnetlink.c                           |   17 +-
+ tools/testing/selftests/net/rtnetlink.py       |   90 +-
+ 19 files changed, 2984 insertions(+), 167 deletions(-)
+---
+base-commit: 5d3c93171e62a9892679b0c19d591533521a24bc
+change-id: 20260916-b4-enic-sriov-v2-vf-receive-control-b5c40bdae5b9
+
+Best regards,
+--  
+Satish Kharat <satishkh@cisco.com>
+
