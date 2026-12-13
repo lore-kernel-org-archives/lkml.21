@@ -1,84 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797169032;
-	b=yFe0ntp35Tj3sVbC69srfFwfNgCDlmvqu8eMVp0/0zcJISce5QIHIJHx9Z2tN3TFe66K
-	 XcY3Ze0I0ws5zDu3q16aubxAj5GSdLuTR1/PkOjjpMvfgzUwLQ18ZD9mQDHPNH1Yc/qfa
-	 tJhBhZhTDxAy1tl0titNajFklqBPIgOHqwF2R5VCkmdc01dcrl6lWSww1WGuNOXCNfnFS
-	 ohtuTe/nyYYp+Kp6r/ol2qvhLUkkdS6xwZhqonu/OwmfG/0TinLTD9SqfGQv9sKc5uAHT
-	 DlRCxy8n0s7zQyoXR835ZETXWfl7PETMW0Nc9TR0Y61C70VdVa1qlbskG5dtLcoKvFQ==
+	t=1797169097;
+	b=1jRP3/1SNoT7oFTYyIGsXiQiGobZ8htX9mlGzsJoJ8ZT3SPE0MrPmGq3rCntiBnpwScE
+	 DeNUum5TjB2KxBlnQ50HV7r5orKd9eENqiK6y5dfg0ctGR1i4yNIYIAqSROBGU2QqeoYI
+	 k3cUYEtUZQJGbnS9MHOdgI5qtAvb85txRp9VBQXsdVeBSfgkOh/FMALn8WDsk14kgUD9T
+	 FYjL9lfhF8BrXYs8r68tht2z6nHeyj20NPehHVgj6nRVYyBOUwOBRpBB6AZQLlvLXRVA3
+	 v6e8L9S02q6x4T0uc7nqR/MeWL2CKfkIu6Unr3q/OWBSZSOMWh0nPBH4FsyNlmtynIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797169032;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=d9jy+g5chAn9pbH2/mAhqdYgpCSCucBHAHY5LlKJNcM=;
-	b=iTpgUTWDfqLcm0fYkKn8kUaVHW2ezIIDRacSk69xnYwI/lQkBZJxAV/mCI+idPLVJeUf
-	 xlKUvOf3BasWSTcw4E2o868KNTe7jFFj1VDvGNnKiY+ymDP3rYfg0Saq3gNBKkJ4eg7zK
-	 iSKCFBOoszw5Iciq0BXPeeCKaWG5b5CR84DrHBxBEOjAbyV7GKd+67Y4JC2L/Y6XARGSd
-	 DEu2adU5qoAwukZcAtlzdljfKvdP6tuOZFHKTTGAdKvs18NhRJ6CGjKc2cpk0NGzzXMcz
-	 k0iHo1m6N4Y98X5hMiyfWv+YPsxkwgo2w7I/PwatgjmMVuDT8MIjwGI7EoCvFurzHIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797169097;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8INCZkqwuAiEHtqMXm+dwAn9eFlEL1VKNOEAgLBILzA=;
+	b=w39JKD4+X7fEHuqjgpTUMcklrrITNeENQxZmMoZb+/kDFcaqDKgcLKgY7DYrKVzbgSOJ
+	 +vC5W1ieE8WDZ3yTYIEupDdzAeAiuXcTfsNJvQU3ORBZuBSVCtW6IjWFNyAjSDwL/8d8E
+	 hOKB5ImP+qneki3+fdDSGKJqZHyEQULlUCGMGk12GvUa3Avaa/S6COpM8nW5aEyil0x6L
+	 kjKN9U30GsVWwupvNHrc6kFRWYAZey85ehU+Zi+JNGyZF637e+OHiUy7HUSTgex2NqSOF
+	 /Mph67ZdXZxSA4ckdy5eqZmE03qmpYLc6R2mcruh6iuRcOfz03Pf9Tl+cjWHomkFo6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="asr8+0a/";
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=L33BGTfI;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dQn5zNa4;
+	arc=none smtp.remote-ip=202.12.124.144
+Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A88B9606A31D;
-	Sun, 13 Dec 2026 13:37:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A88B9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA24F606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:38:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA24F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=asr8+0a/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797169032; x=1828705032;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=d9jy+g5chAn9pbH2/mAhqdYgpCSCucBHAHY5LlKJNcM=;
-  b=asr8+0a/nkJYYIgIpkgAAeTuN/VPIY4e2QQTi028HEfm7jaljoOmvsmm
-   nwTIdK2WPXeTBHJsvi8S4VBBbbld0uviBNQS0QFpvKgf3zD5VPZwuofjH
-   z8OFxWiU5jUZKpFyqVGaHcFVhRLVU3ayMwreaTTet0/PRG6wHL4bqNfpm
-   dKKMdR7hhQe5dJPHAug6tjBwWy66eVviOKkrmEAX6xtWSmSAGeMY+6czN
-   0NaRJTaJI06OJ1dvv0DV99kb3tiqGI3IgmECbWdYE8FpXh4n0xUx9nhX/
-   HArG7I3yosrSW+2QP89OAFyMoPqiEfzPIc0FqEalx8wp36WtVJf7Cr4Ew
-   Q==;
-X-CSE-ConnectionGUID: KEtcgapRTke3RXk4vuxJAQ==
-X-CSE-MsgGUID: As7gViOZTiKE578StkN+wQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6213509"
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="6213509"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:37:12 -0800
-X-CSE-ConnectionGUID: 2pJ2K24RTqq3JGHCCcujig==
-X-CSE-MsgGUID: kIhfbVv0Tue361rSjBtHLQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="16388025"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:37:07 -0800
-Date: Sun, 13 Dec 2026 15:37:05 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>, Tony Lindgren <tony@atomide.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Petr Mladek <pmladek@suse.com>,
-	Crescent Hsieh <crescentcy.hsieh@moxa.com>,
-	Hugo Villeneuve <hvilleneuve@dimonoff.com>,
-	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
-Subject: Re: [PATCH] serial: 8250: Pin runtime PM across RS485 stop delay
-Message-ID: <ax6fgXBDJDCaWQ19@ashevche-desk.local>
-References: <20261213022423.117892-1-shanshanzhang711@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=L33BGTfI;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dQn5zNa4
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.stl.internal (Postfix) with ESMTP id 624401D00218
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 08:38:16 -0500 (EST)
+Received: from phl-frontend-01 ([10.202.2.160])
+  by phl-compute-06.internal (MEProxy); Sun, 13 Dec 2026 08:38:16 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797169095;
+	 x=1797255495; bh=8INCZkqwuAiEHtqMXm+dwAn9eFlEL1VKNOEAgLBILzA=; b=
+	L33BGTfI0Sbk3AIaLpiiwNUApQp2Fyg2N277Gyce9qdWygL1uOds+I+pu/fo8Ypr
+	vCX5obEohtCLgYnBn0wH7r546fcweDFVaoLxKb3cMf+nvemtHue/lTagmpp7D+RD
+	a+h1B79qKsQonDE7gWcT4wmwyC7eNmXVptj15gYAbRE9/kETPZ07YUTAZbXvge9H
+	p6qNWmN2yhcv75SUqWRPqmJotX8FuC9p1/KSd20wMiXNKsN8cJ5ZPJ/+hlDoXO+z
+	FrpdMUd5T5mRW8zxRyl8mjC2coRJNO5eiOi2qHeNobe4HHe/ScLGCvNz4/hP9bUx
+	v2phZVLOcUbo+z6eWnTYIw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797169095; x=
+	1797255495; bh=8INCZkqwuAiEHtqMXm+dwAn9eFlEL1VKNOEAgLBILzA=; b=d
+	Qn5zNa4/OAZMogq1Hu0YIq60RYLRalBfdXzCoSueGf3X1GUrib2U5s403zPZj46d
+	uGLrbr+BUOjGxLp1MydlRRrZe8c40LXdRYld9wAsTqnYups0NfZuJCQORo2d5Fik
+	AZANRiju6kMNjyjpOhKBf9RGY+tphm3M7hIDd/HLR4BT06N7gQ/gimhKgdonrXBr
+	SnMFg5Djx4IslQDU+HiW+Zt7upTNE4A7gprv9vCUzcWa/xEdry3UJ7IMhoJ2MHS4
+	Q5xl1ITP86gqhvipuYJHwXS9FIWKyrpwA2Drd17GHBXvR9KX5AogCtEinp0UC1WA
+	u89Ah6jUvlPgiE/CBdwiw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797169095; d=pobox.com;
+	mf=PGJhcnJ5bkBwb2JveC5jb20+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:dxhh7jRHnLvh9XT0Nf8Jrb0Ll9ncDayki9BrUNZuhj10jV4
+	0Ov3oFLCCzaRCLVCt7KWLIQaq92XPCTCEW/7gqAt0yLNh6FmlyHvaLVLDb5OWphg
+	lbTWV09iO4ybVekdEFia2UOMV8mNUE1P/x7XRnnwxBuZWy+b3Zd66NDTCo2UDm/6
+	wMy+Oi0wE+5mdwH/jvZq1oOZHiL0GDn4M57rMbDLChDR2Z0MOYcFx49llYp0XPZy
+	c47gzwtrrq/yeaiV0NZ/QwJv3yrO5irlpWqKXEHAgeZtu0BisJoKEwMUg2idNuZH
+	hAtEsR/FneEtyZD1qG7naWBm7ZVhpkkU6wDCKQw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:xBLpLnyq2Okp05SzkX4KpSle4K5YaZTG0hDOFxdgsWo=:f1Nr9yQtHXhCK/n+R2CGzsOjF6zNOBkVm7qabiCML70=;
+X-ME-Sender: <xms:x58ea4fHRC1us9JxlTKIRuuG2_oQFO6jl2FAlpqx3W3sTFHVMCrqPg>
+    <xme:x58ea2GNA_CSkA8yt26DX3Hmo1GGz0OqQ4q7F9n9lyB-WggE7uu-2pB4RZKF8GL1X
+    lQ5QjyehKj2SHqIrlAyaoR3s133Aw5MLs8mOaO9Gs1iC7zdzqyuMEcL>
+X-ME-Received: <xmr:x58ea1A_CN8-NcSEoxkeVqcI4Bl6Zq4YThnkvp7S9-RXnm3zwPRIXPGqAyE5pyohEEeJc7igiRyVdvaZNwj7IDqsrJ9GXZ4G>
+X-ME-Proxy-Cause: dmFkZTEHMiFGB3OuTdLNvBYa2J8ZtzVYOHU41JTJM/vEMuS4kfKxUhFbCcSLaAYQhUNKK+
+    DOUNzMzWkjVC/RrSm6iBAMWH/vUyCYJj+lHHaMUiuhcJfogILnKVUsOieFmrZkl3FYogS8
+    S+dpeTGMFLrwZZ5lvpzIrGHpH018HUTTM4sMQMAqDOkmA2Umhyu/u1+FBf9q5k92g8lHIu
+    36X7J6vDdPjuMlTRntVAw263sBxW+fjXIbFuC80C7Aecv0eNlA/9V7nzW3EC5Spxkp6SLj
+    iGA9C6mUXZI3EsMMxbQbQsTQnZxostyClnEwHKYd1rVy2WaPm/rgmvkQo4KEgwsHeci2Jd
+    bkjDBfTDeCOYxARjkkAhCqw5RFt+RmuKHez5CnCSb7Ov1j1UIMiu8ygmh0iWOaxe8QT3aD
+    SWOJ3enLgmfAnql1cEpIk0mYalKL8mmiuAL2DLDc+znm85uIrZBybZCq9wHFYmBAVc9M7+
+    tWv7zFQ/UEUqmsJ4h/NrbJcTOKJWA+OMsqx9aZj/yQePsDnVV4qE8uWCkwwo5eVl1rUvc/
+    EwG+WBhv85WJxmyylmCvGkVb/jJbSrDdUdvzxJinwz7yZRfVyt+Hhq3NL5ua5YRZ6y2jgU
+    VD4Ku1cjcO//u4lN3eZH1iYzWfCbdOSGlKC7gpL0vmizfWBo8V9cJyhq10KQ
+X-ME-Proxy: <xmx:x58eax6_l3BWp7OkIOpN8jxSjwl-hfbTgCJg1In8qNLrVVU4GvZDOQ>
+    <xmx:x58ea8kMZfXGKiLBAJMkC2rx-_mOYkXtUCiIN2yANUVsqjOPSFxTFw>
+    <xmx:x58eay6eKh0JQ3lWNwx7MG9bFtHSXMeafJ0Pcumr35aQaSFo-aEvwA>
+    <xmx:x58eayXPdHVomeBd5f5bLDrLyts4ntaWvsL2ANCG1QtujSC71dYM4A>
+    <xmx:x58ea-zZVrSn0OdPLQNPbm_P1L-2DqHlhCH4i7aO1z5RFr-OIfZ3xule>
+Feedback-ID: i6289494f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 13 Dec 2026 08:38:13 -0500 (EST)
+Message-ID: <896b9590-0887-40c2-ad01-36fab40137ab@pobox.com>
+Date: Sun, 13 Dec 2026 05:38:12 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,48 +119,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213022423.117892-1-shanshanzhang711@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.6 000/497] 6.6.165-rc2 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261211105158.476393655@linuxfoundation.org>
+Content-Language: en-US
+From: "Barry K. Nathan" <barryn@pobox.com>
+In-Reply-To: <20261211105158.476393655@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 13, 2026 at 10:24:23AM +0800, ShanShanZhang wrote:
-
-You sent a few more patches nearby to this area. Are there dependencies?
-Are they substitute each other? Don't do this mess, if you want independent
-patches to be sent, do it in a few steps and not like a rain to the mailing
-list.
-
-> The RS485 stop-delay hrtimer is not marked HRTIMER_MODE_HARD.  On a
-> !PREEMPT_RT kernel it therefore runs in hard interrupt context.  Its
-> callback takes the 8250 runtime PM guard, which calls
-> pm_runtime_get_sync(); if the device is not active, the runtime PM core
-> can wait and the callback can sleep in atomic context.
+On 12/11/26 3:05 AM, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.6.165 release.
+> There are 497 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 > 
-> Commit 8700a7ea5519 ("serial: 8250_omap: Drop pm_runtime_irq_safe()")
-> removed the irq_safe runtime PM flag which had previously made the
-> callback's synchronous get safe.  The generic RS485 stop-timer path was
-> not updated at that time.
+> Responses should be made by Sun, 13 Dec 2026 10:51:03 +0000.
+> Anything received after that time might be too late.
 > 
-> This is reachable on UART_CAP_RPM hardware, currently OMAP, when the
-> hardware falls back to software RS485 and a nonzero RTS-after-send
-> delay is configured.  After the last FIFO byte is written, the stop
-> timer may be armed and the TX runtime PM reference can be dropped
-> before the timer callback accesses the hardware to deassert RTS.
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.6.165-rc2.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.6.y
+> and the diffstat can be found below.
 > 
-> Keep an atomic noresume runtime PM reference for the armed stop-delay
-> window.  At that point the device is already active by the normal TX
-> or stop_tx reference, so no synchronous resume is needed.  Track the
-> reference with a new rpm_held bit and release it from the stop timer or
-> from the em485 destroy path if the timer is cancelled first.  Use an
-> asynchronous autosuspend put, which is atomic-safe.  This preserves the
-> existing RTS timing and avoids sleeping in hard IRQ.
+> thanks,
+> 
+> greg k-h
 
-Write the commit message yourself, do not use AI for that.
+I tested 6.6.164 + stable-queue as of commit
+9b23eebc5a2dcc7b14acaec93002e5f32512064f ("Fixes for all trees"),
+the latest as of this writing. This includes the changes that
+have been made (so far) post-rc2.
+
+Tested on my Lenovo ThinkPad T14 Gen 1 and an arm64 virtual machine.
+Working well, no regressions observed.
+
+Tested-by: Barry K. Nathan <barryn@pobox.com>
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
+-Barry K. Nathan  <barryn@pobox.com>
