@@ -1,61 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.82.102.206
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797135437;
-	b=askLn2w+i9epCSAaAEbeKI/iU3OccNTP2C/ykOdQZrDgqnJYEdiQ5Jk0a4OzrE7Zp1M4
-	 ODcEV/0F20hHS2AnHwVyZFaLqHdHxy30ps/f0J0/wvdZAkpNcLb1Hepa+kbMcF27JObJ0
-	 Na5bI+X5zojxBSLFhwhSeCuhCvEhJofDmzH0lcO/3d/uzGnz2eyK4trH8R5Y4+cqAR9rS
-	 5eHnic6RwQteI1xALZsPts32XNnnCEV5J4K1UHmkS5LlhW1ovJErRDLIip/MQWVKRvItC
-	 Xwpx7Nd2auqxHklZ1I+WlYSDRGO4x8o/clQknNuvoYv8KWYaGBb6blzmxMuUNsoedZA==
+	t=1797135457;
+	b=Mc3VdrWH6YfIC1taH0Mzae9EF3bPwkvXpS7WlJ+fsi9KBPfNXeNV2tR82Bp04QB7QRma
+	 4JD3lnOF7EqBdvfmcjD/mTRus50JhRwIpa+hHvVTE4+z4r+ELghA80h957cHQQ82sq88K
+	 ebnxbnGnQy8bqb/IgRymHKw+MqwPfNHllkiy7gAPeCCHeiy2ovS9NBAYlWLbkZgPP1mVw
+	 JD0l5AFPvOTXcW3/Aq0BotXZW7C53HbcIU6HLwF1ChrEOi8zdonPKs5sSHeLF1qsAsavp
+	 vnLIGsHZGO/0N+JmuohANWVVuoVWeQXKB4noaLofhuhThnI8w3hmsBP/A8hpkSDTcEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797135437;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=wHMhk6sKP8UDMnsuORDwspKYSL4MKcpK6igjZACMCok=;
-	b=dy00yfWTUzeimFzQNunkhpl/64q/qF/sq30VFDYDP0O5qDz8Yd5uIIhN1qAk55UDszti
-	 7GKQBNq/F0zRMjnyAW2d50jDQkX8NlVdOZsvSQN3xLY8UBB+/rsuk7N9zg0DnkrekiPtz
-	 LID8QVHmd9CPPvRaeV7Mz9Bj39wIcJngxhTbD5MCMAp2fcWjXWox2mGGehW8hiQpPWlbi
-	 RCz4klmnr93g+bvHvaI4BpwH4pf0KWsBr1EpGdNjZCmSIGZmKav80Yigj2+HhdHwU3ftu
-	 LKZd1SGwUO2wbT31lgzQ/8ft2BRu+gERuMQddeAgBVWKagQct7WCdy3uG4EgoegYJ8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797135457;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding;
+	bh=Jmyrp6+FCpI/HPFgWhwmtuktnUMV6NNazPyu2AM5354=;
+	b=5qSc4E+Gjpl+rPLJADUsu0cdJ9m4uhGIFI2SMsqZes2EpyNdDMLkD6rr+r1R5SGVuCDT
+	 MBDbQWG7vYA7SOyvxx2Nnglv/mtndibQZoeMwSqxEuEcn4t2sAZkoKT0G35VMwto72Te5
+	 Mw2nh8UfCgwYNg3mbTDPgPhx3F43vTctx355Kt4oMGPKgWlkGMLqWwv86MDBr0D5BpYy4
+	 MGiw9XJKObpZveF19+jXH0YPgYFTsfktp88Or9bA5I6n5RnkxnGHIjRS4StDhu0x6DGvi
+	 Efg3ukkV7cv1KAJGrZMLmB6Ptn1P4j4G0F3PGpbcsU9Df66GT5DBG4tWfC+DgybB/ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=parsaj.dev;
-	spf=pass smtp.mailfrom=parsaj.dev;
-	dkim=pass header.d=parsaj.dev header.i=@parsaj.dev header.a=rsa-sha256 header.s=default header.b="Qznd8v3/";
-	arc=none smtp.remote-ip=35.82.102.206
-Received: from hognose1.porkbun.com (hognose1.porkbun.com [35.82.102.206])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=H6G8dxXy;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BGWIN6gD;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5AB4606A31D;
-	Sun, 13 Dec 2026 04:17:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5AB4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=parsaj.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=parsaj.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14EEA606A32E;
+	Sun, 13 Dec 2026 04:17:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14EEA606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=parsaj.dev header.i=@parsaj.dev header.a=rsa-sha256 header.s=default header.b=Qznd8v3/
-Received: from parsaj.dev (unknown [169.150.196.31])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(Client did not present a certificate)
-	(Authenticated sender: hi@parsaj.dev)
-	by hognose1.porkbun.com (Postfix) with ESMTPSA id AAC8B47D38B;
-	Sun, 13 Dec 2026 04:17:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=parsaj.dev;
-	s=default; t=1797135436;
-	bh=wHMhk6sKP8UDMnsuORDwspKYSL4MKcpK6igjZACMCok=;
-	h=From:To:Cc:Subject:Date;
-	b=Qznd8v3/pTSkXez+h/flmvrOb7g0cHJURQfzuPia2SlgpmcjX883vlRv9lNDI06D5
-	 ie5In3VvymRf8OVSxiFqo3WXqxihEeEnhjggLLiNMwv1CFXW9/1Ag+cLXFj4vlnOMF
-	 x5PnszwNFqFoSbTB1EqYdCxiNQLvV76HqudJA6z8=
-From: Parsa Jafari <hi@parsaj.dev>
-To: sakari.ailus@linux.intel.com,
-	mchehab@kernel.org
-Cc: linux-media@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=H6G8dxXy;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BGWIN6gD
+From: John Ogness <john.ogness@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797135448;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=Jmyrp6+FCpI/HPFgWhwmtuktnUMV6NNazPyu2AM5354=;
+	b=H6G8dxXyVwGvuXIFwgcFQSVtg2Vi8UOz7mtf3zexX5NW1NnDtLgpH7Rts/WtFKLyaZA1Di
+	Kxrz05cippJNMeJzgbGPtyDZgPFNQNdvr02hiyS96243KbhMizYDiAcnFjxPf5/GrbZKGc
+	4xWpPzHuqsfuIslQHtinipImEuNNVm8qK/Ry55PwWThbtGpYOmGRn5MoSH2HtAW0JRXV8N
+	kiV7K3iiXEhVNQSkSZdqYWM25fqmtNucDI+1RI+FQxK0wkv1/29fEPsLU5puwopI4HST12
+	QLXYTcE80MKYa6emEsvNL5QyxkRk25oZZB8ykN/C4SCMdshJyhYpAGdSt0OnpQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797135448;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=Jmyrp6+FCpI/HPFgWhwmtuktnUMV6NNazPyu2AM5354=;
+	b=BGWIN6gD9WlqsMmGrO4DkbfqnmL9nF/+BtnGdoqzERoLBvrQDve1WYqpwEw62vVroEKyu0
+	KqCy8OAWbzuXkWDg==
+To: Petr Mladek <pmladek@suse.com>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Breno Leitao <leitao@debian.org>,
+	printk@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	quentin.schulz@cherry.de
-Subject: [PATCH] media: i2c: ov5675: Report the native size in get_selection
-Date: Sat, 12 Dec 2026 22:17:03 -0600
-Message-ID: <20261213041703.1861084-1-hi@parsaj.dev>
-X-Mailer: git-send-email 2.56.1
+	Andrew Morton <akpm@linux-foundation.org>,
+	Rio <rioo.tsukatsukii@gmail.com>,
+	Bradley Morgan <brads@mainlining.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	Gal Pressman <gal@nvidia.com>,
+	Alessandro Carminati <acarmina@redhat.com>,
+	Pnina Feder <pnina.feder@mobileye.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Dave Young <ruirui.yang@linux.dev>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Bradley Morgan <include@grrlz.net>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	"Cen Zhang (Microsoft)" <blbllhy@gmail.com>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	kexec@lists.infradead.org,
+	Gustavo Luiz Duarte <gustavold@gmail.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org
+Subject: [PATCH printk v5 0/8] Introduce policies for unsafe flushing
+Date: Sun, 13 Dec 2026 05:19:22 +0106
+Message-ID: <20261213041727.551897-1-john.ogness@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,55 +102,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ov5675_get_selection() handles the CROP_BOUNDS, CROP_DEFAULT and CROP
-targets but returns -EINVAL for V4L2_SEL_TGT_NATIVE_SIZE:
+v4 is here [0].
 
-  $ v4l2-ctl -d /dev/v4l-subdev17 --get-subdev-selection \
-        pad=0,target=native_size
-  VIDIOC_SUBDEV_G_SELECTION: failed: Invalid argument
+Until now unsafe flushing is only performed at the very end of
+panic(), before entering the infinite loop. For other situations
+(such as panic-kexec or panic-reboot or emergency-reboot) no
+unsafe flushing is performed. The reasoning for this is because
+an unsafe flush could lead to fireworks, which could prevent the
+kexec or reboot from occurring.
 
-Report the full 2624x2000 pixel array for it, so that userspace can
-query the sensor geometry. As described in commit 221827ee2da4 ("media:
-i2c: ov5675: add .get_selection support"), the array has 2592x1944
-active pixels, a border of 16 dummy pixels and 24 black rows below it.
-This is the rectangle the driver already returns for the crop bounds.
+However, some users may be willing to take on such risks in order
+to see panic output. Indeed, for the netconsole (which does not
+support safe atomic printing) it is a regression that such unsafe
+printing does not occur [1].
 
-With this change:
+This series adds unsafe flushing policy flags per-console to
+allow individual consoles to perform unsafe flushing for such
+scenarios. The unsafe flushing is hard-code-enabled for the
+netconsole in patch 8/8. The justification is that this is not
+less safe than the legacy netconsole.
 
-  Selection: native_size, Left 0, Top 0, Width 2624, Height 2000, Flags:
+Later these policy flags could be easily exposed to userspace
+via /sys/class/consoles/, once the sysfs per-console interface
+is available.
 
-Tested on the OV5675 of a Xiaomi Redmi Note 10 Pro (SM7150) with a
-downstream v7.1-rc3 based kernel and device tree, in which
-ov5675_get_selection() differs only by the client_info argument.
-v4l2-compliance -u on the sub-device gives the same result without and
-with the change: 46 tests, 45 pass, and VIDIOC_(UN)SUBSCRIBE_EVENT/DQEVENT
-fails as the driver has no event support. On this tree the change is
-compile-tested only, as mainline has no device tree for this phone. I
-have not seen an application fail because of the missing target.
+The first 5 patches have no functional changes.
 
-An AI coding assistant (Claude) was used for this patch: it noticed the
-missing target while the camera was being brought up on this phone,
-drafted the change and this message, and ran the tests on my device.
+Patches 6 and 7 have no functional changes because no drivers
+use the new policies yet.
 
-Signed-off-by: Parsa Jafari <hi@parsaj.dev>
----
- drivers/media/i2c/ov5675.c | 1 +
- 1 file changed, 1 insertion(+)
+Changes since v4:
 
-diff --git a/drivers/media/i2c/ov5675.c b/drivers/media/i2c/ov5675.c
-index 47837d13c1f..4937e9bb22f 100644
---- a/drivers/media/i2c/ov5675.c
-+++ b/drivers/media/i2c/ov5675.c
-@@ -1083,6 +1083,7 @@ static int ov5675_get_selection(struct v4l2_subdev *sd,
- 		return -EINVAL;
- 
- 	switch (sel->target) {
-+	case V4L2_SEL_TGT_NATIVE_SIZE:
- 	case V4L2_SEL_TGT_CROP_BOUNDS:
- 		sel->r.top = 0;
- 		sel->r.left = 0;
+- Lots of renaming:
 
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+  enum nbcon_unsafe_flush_flags -> enum nbcon_unsafe_flush_policy
+  NBCON_PANIC_RESTART_FLUSH     -> NBCON_UF_POLICY_PANIC_RESTART
+  NBCON_EMERGENCY_RESTART_FLUSH -> NBCON_UF_POLICY_EMERGENCY_RESTART
+  PR_FLUSH_RUNTIME              -> PR_FLUSH_REASON_RUNTIME
+  PR_FLUSH_RESTART              -> PR_FLUSH_REASON_RESTART
+  PR_FLUSH_HANG                 -> PR_FLUSH_REASON_HANG
+  __console_is_usable()         -> console_is_usable_unsafe()
+  nbcon_allow_unsafe()          -> nbcon_check_unsafe()
+  console.allow_unsafe_policy   -> console.unsafe_flush_policy
+  local unsafe_policy           -> local uf_policy
+
+- Remove nbcon_is_unsafe_usable(). Use console_is_usable_unsafe()
+  directly instead.
+
+- Let nbcon_check_unsafe() set @allow_unsafe_takeover.
+
+John Ogness
+
+[0] https://lore.kernel.org/lkml/20261121163557.963029-1-john.ogness@linutronix.de
+[1] https://lore.kernel.org/lkml/20260915100140.3631650-1-ryan.roberts@arm.com
+
+John Ogness (8):
+  printk: Introduce and specify flush reasons
+  printk: nbcon: Move unsafe takeover check to higher level
+  printk: Move unsafe takeover check out of console_is_usable()
+  printk: nbcon: Use @reason instead of global variable to check flush
+    policy
+  printk: nbcon: Expand unsafe takeover check for general unsafe
+  console: Support unsafe flushing for panic/emergency restarts
+  printk: Add unsafe flush points for panic+kexec and emergency_restart
+  netconsole: Perform unsafe flushing on panic and emergency restart
+
+ drivers/net/netconsole.c |   2 +
+ include/linux/console.h  |  46 ++++++++++++++---
+ include/linux/printk.h   |  21 +++++++-
+ kernel/crash_core.c      |   1 +
+ kernel/panic.c           |   2 +-
+ kernel/printk/nbcon.c    | 103 ++++++++++++++++++++++++++++-----------
+ kernel/reboot.c          |   1 +
+ 7 files changed, 137 insertions(+), 39 deletions(-)
+
+
+base-commit: 3678834b387de9c9bb796275bf505a17a5bcbed9
 -- 
-2.56.1
+2.47.3
 
