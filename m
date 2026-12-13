@@ -1,84 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797196296;
-	b=FM3TXUxfDoKlvhXHsZdQhejjcTkx3CEJ0mv86viUz1HNFK6v8qPZqZ1QUMmNlWLOL8IB
-	 xxwPRf7BlobToIv/rL2K9+AKltSHOc9ZomONuvCPNJWQXIDVDA5Q6hKNOEmJqUmZTnhuz
-	 qfGQOsh4tizI7rB2t16gtVCz6n0mRTtiTlo9kfUKPu3J1XJ1xutyf2bO3t1y4TKFZZwEm
-	 rh1qWvU4HAvFE94T0wPNWQUDs0BjJLMF+jJI3t4EGjWrQyp3YmEV4NQm0J7+z5coZfYeX
-	 29ECybATJw5BoLyWpzE/ek1rK/5IkDLcgBFcJ+qQeMPfsDtiXUn2Q3ncZ33GJhWw4cQ==
+	t=1797196301;
+	b=d2IjdyLIr2tQnpKR+Fsh7WkEW3dBVKWunObXxxDqWUhlDWIfGHaINLL89NN8Y52WOciS
+	 dbGzbLEF9wz1xfEOsZe7i7ebtZcDwpGWFfoJ4O5wLKoNEGiCxjGj/n6mfDiIWHhKam64Y
+	 nDqfG8mIwdvQ4r4P8HaQxDm38LuNPnDiXVN8POP3gwt4UmeAFFF6kUCLTf6angA3ugTFL
+	 1XdUguFvoCPjNayRfF9nL7LwQp7jGwkZUGCDC84bFCD6jyoc8erTEn4A7O2aqfx3ZEqB9
+	 SEnKqV14kOWIHmobR1neUNw3rWMrwKqVbPPf0+Xz2G6rqqH+YhDYvtJxiaPRY4eC4Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797196296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797196301;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gZRS8pzRZ3WPkii2fMKD74K75DUl7DtR1FruklDd/u4=;
-	b=v3dLFHsQnzdEWucp0DcCDOHhZ9EC/ABecSL1x+g2sOhzxtIHB/PAuYQN6Nl9OydB0aBj
-	 P48Yh1AUjkke+hjZndNaQdtBF6sCKaTmqlasFJ1LHUBj10Q4z1alc1AkjJ7imSkT416Hy
-	 IoQr70YxEp46GppQUWwiCHgVV1LBWS1y3oH9TECC+VuB2bn6PtvOtuphHK2ampcY2thGB
-	 pFbXE4wHtN0wglQn7C9ya7geTSmra5LrdZxwxKu6ttp9z2CrzrnS2LxXMUE0kYQh9u1oQ
-	 57VK2EQai8n++jO/6jfGrEeMheIi22OmXsjrTOTIu9FZhQ5mCNk6T0ESHyNy5eHhZ4A==
+	bh=O4fh0cvYd+XpcpLJIGkwQH2raWhJensvrdOzUbrUy8s=;
+	b=WnrmKgNFVcLl6/u4H7C8yJ4pIYV0WYLAOFuv+b/ls8J4OtIpQy/m12X87eXw6nJg+hoV
+	 oQHrMqGifv81ncdM1BV2+wJ3R/84yncHyNC4lFLuwR76URuL6uHVLBQuoL4EWFTE517a4
+	 1iqtmggoVq+Gm33OZ3NRxsLCO1gAGOKR5VTGR4gjYDH3raaC7RwqPPBoiVQa6sNzLOfnP
+	 JazBScTK/fLazMzGqG+K1kQoUo8GOQ0cY9JfLWDzYyYI4/4XYom8xaWcxn56sWs4qIXJG
+	 KjMCW1Y2W8TcfsWyka9+za4tBCGeGL7M8D96+AdV4ej4n8TOhrTdDu9wJpy7fRy4r6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pSmEn2pC;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IQhNLGJR;
 	arc=none smtp.remote-ip=74.125.82.178
 Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25480606A32F
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 21:11:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25480606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45061606A33A
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 21:11:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45061606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pSmEn2pC
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38747f42472so4167035eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:11:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IQhNLGJR
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-389b2887035so2992461eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:11:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797196294; x=1797801094; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797196299; x=1797801099; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gZRS8pzRZ3WPkii2fMKD74K75DUl7DtR1FruklDd/u4=;
-        b=pSmEn2pCCWwZjmg6wi4MstiFlC08A/OqoL62pB4C//JMjbvU3QEonmSQ6cChlJpzqb
-         mRSB8l7/PAeW76h/fxBUAGcJBEKqctcY0yGFs1KGTtk7+vxfOtGjzWr1WTiSj+xvQ6hs
-         uzY0cL+z4A5MJEDo11RAS+os14ymR8S2nqGMp8Do8i6H6Kwn4ow6V5x3EASD7mOwu2Jh
-         PQKlROyuTyOPVenhzoNV+nrDt4hekzAI50/3KgbXPLt1dTLEI1fvlnmrWC/xOMjpv2XA
-         1mowgsiyjl+HcbLBFPVeCRvJ5KUfp5z6Tt8Y5UFJuBKtVOwvr7tySy847yTSfORjIEjS
-         1gFA==
+        bh=O4fh0cvYd+XpcpLJIGkwQH2raWhJensvrdOzUbrUy8s=;
+        b=IQhNLGJRgyLDRUpBbBgoRKQS6c2YOSo22wgb4to3A7ZDFIdl24r08DzwxhglmYrOUT
+         5Q8fNbwutcHjFFrrt/sImduHshyuyIfbQf02SGhO4VSK8H0J+4AKZo6En5hSkhM9zm4D
+         1vCyONeu204ow5sz4ATG0TP4jzvEbVehWJkeaI8EdRQknVe6qb7Utk4dOXIGva1a5ZnX
+         bniBm0hH4Yjso0LSe46gwphtSrIyGt3e107Qc0s+WF+aUZv/s9pUUERunFbhctpkvJ61
+         3GpaGr1lM0p8KhnQT0PtzvSJZWMU9ZeEdRkNIzV7p5CwIYbtUipRQCD1Wt2lp3fxlWiT
+         oQOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797196294; x=1797801094;
+        d=1e100.net; s=20260707; t=1797196299; x=1797801099;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gZRS8pzRZ3WPkii2fMKD74K75DUl7DtR1FruklDd/u4=;
-        b=cKyNHia86oMtSPGwXK+i+O2kbfXjWB7WcwK7kilaRbJaQ3WNQ9gUe4Y6p+w7zIyrKT
-         3rfFbzxXkHp9gyj4995Qlha69PBvDqQMRgIH4f/qcUxSxl/eKWKon2FlTn0Q8tXzG+xI
-         VywBawSI2Ham4D1/WPvut058pJj6op462xwsyrWIybycfeR5CGl6R5kb67imG2oor17x
-         6ZWgYhuwKCwr9iVQ4RsBw5kqf0NfcYbnSiwNKXoqGEmoZgYNt2sFyTVzbWK75RkfVlu8
-         gSDyQ7v3m15zKRDup8z26PFZSf3RISBBXQjJAxjB+Qz0405sbcs4HEjtUkdbFI4ecXhO
-         fKVQ==
-X-Forwarded-Encrypted: i=1; AL+hErHtTz8lHkrgFxB2ft6f6JV7HQrTxkBopnbVrpcj4XKSS8FKb0Tsy0Q2B7JmRAJD8G85GTX8SoGazJ17LF0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEmsNi7hlyUtSbRraq8kMjG2UTk1gQWKmbc2A/s18WuKO9NStBB
-	o5g7MNIGPviD5VX256Pnu0WxAaPTt5Vcw3m5rMJlSPSUicxG9S3Fc4va
-X-Gm-Gg: AZFdTZef+zQG88C//5n2pH6P19CCKTFFJHBcfvUtF8IJrJOZyPruRRZSFquQTnhNUeH
-	cMqEtjktjB8ZmoH2En9yqpqH31j9CH5iQMEIF8sqFjrV42/m/zdivdzJPF1eAkR+JmUlsq8kOyB
-	Jp0ANug1J1E7XLAyDzcUtEaBJxPt4lA5T30bif8DXHKUKvBiyLJKe3O3za5Rpi+SZR11GItuxMf
-	/DyLO56eiquzJmUq/SPRo+XstqkgFrXnIGkpCLculvCHPBUPWbU4t2SH8SKaEiM4Myt+J2/te7b
-	n7cFwVoMmAF9+gYWhq8ZKQvYYYVZ3DXqX/0TKtZzN8kka5AdFj+mkJKi3v3FMzbn5/aLe9tkbpG
-	c8Ydl3nDCaTXk65g0KDJ+FcZW/gpmPM5mVCvm7/HYh0nlctQcWxyJF5N3Boj+vxnE9hdVMic5kA
-	HEJ7xaatUQ1vk5hkuN3cwTFgDirx69Xdm/QP5WcWgZTDyLgSImYh5dkndaa69pkImKN1i11ZE8Z
-	cggJjwffirqVlWQA3u7JWorbLS74j8oFuo1Ft0T+a+rjpxzzZF9k89FIQizF7L27tvrpO/eQj1s
-	xTcO7D4KQsOj8sPC8abkr+ye18C/XLgy80CFErqp1TF7QHIzgzvUIukpQyrD9bWLTSSqVHyfPcY
-	YOYCdF5rPiSV/oO4tmAN57ZH2rVKEwj2Cutwb4yk+aPTBLEkSXhiEtGaT
-X-Received: by 2002:a05:7300:4305:b0:386:a8de:2bfc with SMTP id 5a478bee46e88-389fc92e725mr4784677eec.6.1797196294192;
-        Sun, 13 Dec 2026 13:11:34 -0800 (PST)
+        bh=O4fh0cvYd+XpcpLJIGkwQH2raWhJensvrdOzUbrUy8s=;
+        b=JEAd7UC5gkbZE78onedt6Lo6/b75WEmHHGEAFnUz8hfg+PRP2JDGRSPpDKc6HsVuXv
+         EsqMK6NyqZE++vlFnAWrPJFmK4ckJY5PyRnebZyrhsD7bTib+BYvWljnhbB27RGo/n0d
+         x0OW0G4DIU7otHfdqX62JasMdbM9UeWtJNKlnxvo1MNNc1VSAG5J8NkmCX29fEzkQJnR
+         s6hZ9eeZM+TqMOwLTRc3mc19mQxEMJYIpi29NVCYJl5DOw9hmRdERGXxKWf4c16DZwON
+         PUrKM8jTMx0C74IN9p3wHUEuJnfCtIEVIOZbBdN0G9gByI3j6trSoB2oPiU6JVDeRduC
+         uB8Q==
+X-Forwarded-Encrypted: i=1; AL+hErE9OEXpHx+5OHKbo+qxRvy4CDSIEYds8KAXTyJp/d15/aH+DbPmjz6MFk0ollpURpVhVhCDTYr6E/HfSJc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE/EyTGLKOqPjWyhqjNFM5mAw6H7MO2+FnwtALvJ14fu6GK8Gqh
+	EOeu+AIsHt2qc/GJS6C8bShANOc7D/D6DUp2aZaT0KRw6rARtqt0LmB1
+X-Gm-Gg: AZFdTZc9TYQYLzvSVKTPtsWmREPAZ4hhQMhyI23kTAK4h/6QDgH5wyHKYBftI4CCc7T
+	zzRe9ILyv7E1oM5ZKMXBQw0viNnXtnJQXcKzsEAiJBaF4AE1MzYK4+1E+qvS0DSDBstrwoIFYNU
+	KdtZ94ZUYoJkvlbJA9/Vhzt8yvmss4KIQcK2axgOdSG9L/z72m1Sk3QFnsqlO+xQ5NpQTSmJwym
+	BQZWavdAXa1pfAjXjOaP/4ahPjhWJeqpoYO+ay4QDl8kI8VckB0wVpDd9qmGoiIFD15Zag+FLA7
+	r+SyfG6DnEjayFETxXcr/d5J6RSWKQALev11m3w3oigfeDses6dr//DWLkIFCNWsEYoajwOO+oh
+	S6HihVrGK78B6/1+ku4V/DsZLKzOgxuKfRoEf31C4pb2u3bE6WRpIZ1MqjLJ3zSgyU+FyI93Clr
+	ikMPTk2yjOVPCfrBG/SPX0K1o7bAoeAnu6QQy+D4Yel6L8iH3vA0LS3hClYeHplyHyd3yplUuaL
+	RfdtK01xF7UtkfbQmfTvjWB3e+aNGv5byGoonKKk/3fEsyaQLLMDHqR737rnxokirztdFo8prDr
+	K4Njgy3ErRwGmjgzEsvpXLUeOHaobnVjX00lhAE8Pb39cNAPvVUMQq0RFFX3Tm/Y7DZbm7wt+9Q
+	ubV8CY27+eksV7hwJ99WZl5u3MYT+mQ/+7ak5GRWVGLk7uHsBZozQtwhA
+X-Received: by 2002:a05:7301:5f04:b0:386:acf5:b4b5 with SMTP id 5a478bee46e88-389fc960de6mr5328538eec.23.1797196299358;
+        Sun, 13 Dec 2026 13:11:39 -0800 (PST)
 Received: from server1868-4.tail96fc24.ts.net ([199.188.91.198])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm23146750eec.3.2026.12.13.13.11.33
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm23146750eec.3.2026.12.13.13.11.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 13:11:33 -0800 (PST)
+        Sun, 13 Dec 2026 13:11:38 -0800 (PST)
 From: Austin Schuh <austin.linux@gmail.com>
 To: Xin Long <lucien.xin@gmail.com>,
 	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
@@ -94,10 +94,11 @@ Cc: "David S . Miller" <davem@davemloft.net>,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Austin Schuh <austin.linux@gmail.com>,
+	Tim Budding <tim.budding@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH net 1/9] sctp: send a FORWARD TSN for the unsent rest of an abandoned message
-Date: Sun, 13 Dec 2026 13:11:13 -0800
-Message-ID: <20261213211121.1036527-2-austin.linux@gmail.com>
+Subject: [PATCH net 3/9] sctp: drop late fragments of skipped messages
+Date: Sun, 13 Dec 2026 13:11:15 -0800
+Message-ID: <20261213211121.1036527-4-austin.linux@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261213211121.1036527-1-austin.linux@gmail.com>
 References: <20261213211121.1036527-1-austin.linux@gmail.com>
@@ -112,156 +113,290 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a partly sent message expires before its sent fragments are
-acknowledged, the SACK that acknowledges them abandons them, as
-sctp_check_transmitted() checks for that before the ack.  Their TSNs
-are at or below the cumulative TSN, so they don't move the
-Advanced.Peer.Ack.Point and no FORWARD TSN is sent.
-sctp_outq_flush_data() then frees the rest of the message without TSNs.
-The peer waits for the rest forever, holding up the stream, and then
-the rest of the association once later messages fill the receive
-window.
+A fragment of a message the peer skipped can arrive after the FORWARD TSN
+if the network reorders them.  Its TSN is above the new cumulative TSN, so
+it isn't a duplicate.
 
-RFC 3758, Section 3.5, A3 says all fragments of a message are abandoned
-at the same time.  Do that in sctp_check_transmitted(): give the unsent
-fragments TSNs and put them on the abandoned list, so that the FORWARD
-TSN generated right after skips the whole message.  The other places
-that abandon sent chunks only see ones above the cumulative TSN, so a
-FORWARD TSN is sent for those already.
+For an ordered message, its stream sequence is now below the next expected
+one, and the association is aborted with a protocol violation.  For an
+unordered I-DATA message, nothing checks at all.  The fragment sits in the
+reassembly queue holding receive window, or if it is the first one, starts
+a partial delivery which the next message on that stream gets merged into.
 
-The unsent rest can be longer than the peer's TSN map, and the peer
-drops a FORWARD TSN beyond that, so skip at most that far at a time.
-And since these fragments now have TSNs, report them as unsent in
-SCTP_SEND_FAILED events by whether they were sent rather than by their
-TSN.
+Remember the last message each FORWARD TSN skipped per stream, and report
+the TSN but drop fragments of it.  A sender transmits the messages of a
+stream in order, so only the last one can have fragments above the
+cumulative TSN.  Anything else below the next expected sequence is still a
+protocol violation.  An unordered message has no next expected sequence
+to compare with, so forget its skip once the stream is 2^30 messages
+past it, long before its MID can be used again.  This adds 8 bytes to
+struct sctp_stream_in, of which there is one per inbound stream.
 
-Found by a unit test for the I-DATA support in our userspace SCTP
-message bridge application, which hung.  Over loopback, it sends a
-512 KiB message with a 400 ms PR-SCTP lifetime to a receiver with a
-128 KiB receive buffer that doesn't read for 1.2 s, then a second
-message on the same stream.  The receive window holds back the end of
-the first message while everything that was sent gets acknowledged, so
-when the lifetime runs out the rest is freed unsent.  A packet capture
-showed no FORWARD TSN, and the reader blocked forever on the partly
-delivered message.  That was on an unmodified distribution 7.1.3
-kernel with no packet loss or other fault injection, and a stock
-6.12.121 kernel fails the same test every run.
+Tim Budding reported both cases while fixing I-FORWARD-TSN: the ordered
+abort, and, answering an AI review, that a late unordered fragment holds
+receive window.  Xin Long asked for the drop to be a follow-up.  Our own
+review found that such a fragment can also start a partial delivery
+which the next message joins.
 
-The same happened with the bridge itself between two ARM64 boards: 1 MB
-messages at 30 Hz with their real 50 ms lifetime, a 128 KiB receive
-buffer, and netem delay 3 ms +/- 3 ms and 1% loss on the sender.  With
-the sender on a 6.12.121 vendor kernel, a message stopped partway and
-the receiving bridge timed out and reset the association 7 or 8 times a
-minute, in 6 of 6 runs; with this patch, in none of 3.
+We then hit the ordered case with our userspace SCTP message bridge
+application between two ARM64 boards: 1 MB ordered messages at 30 Hz
+with 10 or 50 ms PR-SCTP lifetimes, and netem delay 3 ms +/- 3 ms and 1%
+loss on the sender.  The receiver, on a 6.12.121 vendor kernel whose
+SCTP code carries one other change of ours, to reassembly, aborted the
+association with a protocol violation a few seconds into all 12
+one-minute runs with I-DATA, and 2 of 5 with DATA.  Each ABORT named a
+fragment of a message the FORWARD TSN before it had skipped.  With this
+patch added, none of 4 I-DATA runs did.
 
-The unsent_tail cases added to sctp_ifwdtsn.sh later in this series
-reproduce this on net/main.  Without this patch, no FORWARD TSN is sent
-and the next message on the stream is never delivered.  With it, they
-pass in 10 of 10 runs.  The other two changes have tests too: the
-unsent_tail_long cases, whose unsent rest is longer than the TSN map,
-fail without the limit in sctp_generate_fwdtsn() and
-sctp_generate_iftsn(), and the unsent_tail cases fail if
-SCTP_SEND_FAILED events go by the TSN.
+sctp_inject.sh, added later in this series, reproduces this without
+hardware.  A scripted peer sends a FORWARD TSN, then a late fragment of
+the message it skipped.  Without this patch, its late_ordered_data,
+late_ordered_idata and late_unordered_idata cases fail on net/main: the
+receiver either aborts the association or adds the late fragment to the
+next message.  The same sequences also fail on an unmodified
+distribution 7.1.3 kernel.  With this patch, all three cases pass.  Its
+unordered_skip_expires case checks that the skip is forgotten.
 
-Fixes: e5f612969c6f ("sctp: abandon the whole msg if one part of a fragmented message is abandoned")
+Reported-by: Tim Budding <tim.budding@gmail.com>
+Closes: https://lore.kernel.org/all/20261026052706.187296-1-tim.budding@gmail.com/
+Fixes: f1751c57f7bb ("sctp: Catch bogus stream sequence numbers")
+Fixes: 9d4ceaf154a9 ("sctp: implement validate_data for sctp_stream_interleave")
 Cc: stable@vger.kernel.org
 Signed-off-by: Austin Schuh <austin.linux@gmail.com>
 ---
- net/sctp/chunk.c             |  3 ++-
- net/sctp/outqueue.c          | 37 ++++++++++++++++++++++++++++++++++++
- net/sctp/stream_interleave.c |  3 +++
- 3 files changed, 42 insertions(+), 1 deletion(-)
+ include/net/sctp/stream_interleave.h |  1 +
+ include/net/sctp/structs.h           |  5 +++
+ net/sctp/sm_statefuns.c              |  6 +++
+ net/sctp/stream.c                    | 17 +++++---
+ net/sctp/stream_interleave.c         | 63 ++++++++++++++++++++++++++++
+ net/sctp/ulpqueue.c                  |  2 +
+ 6 files changed, 89 insertions(+), 5 deletions(-)
 
-diff --git a/net/sctp/chunk.c b/net/sctp/chunk.c
-index 0ed251421cda..c69c4a15393f 100644
---- a/net/sctp/chunk.c
-+++ b/net/sctp/chunk.c
-@@ -89,7 +89,8 @@ static void sctp_datamsg_destroy(struct sctp_datamsg *msg)
+diff --git a/include/net/sctp/stream_interleave.h b/include/net/sctp/stream_interleave.h
+index 5263585552e1..264c47b5655c 100644
+--- a/include/net/sctp/stream_interleave.h
++++ b/include/net/sctp/stream_interleave.h
+@@ -25,6 +25,7 @@ struct sctp_stream_interleave {
+ 					    int len, __u8 flags, gfp_t gfp);
+ 	void	(*assign_number)(struct sctp_chunk *chunk);
+ 	bool	(*validate_data)(struct sctp_chunk *chunk);
++	bool	(*skipped_data)(struct sctp_chunk *chunk);
+ 	int	(*ulpevent_data)(struct sctp_ulpq *ulpq,
+ 				 struct sctp_chunk *chunk, gfp_t gfp);
+ 	int	(*enqueue_event)(struct sctp_ulpq *ulpq,
+diff --git a/include/net/sctp/structs.h b/include/net/sctp/structs.h
+index b21f23b736fd..fd00a92d5fc2 100644
+--- a/include/net/sctp/structs.h
++++ b/include/net/sctp/structs.h
+@@ -1426,6 +1426,11 @@ struct sctp_stream_in {
+ 	__u32 fsn_uo;
+ 	char pd_mode;
+ 	char pd_mode_uo;
++	/* The last messages a FORWARD TSN skipped, if skip_valid says so. */
++	char skip_valid;
++	char skip_valid_uo;
++	__u32 skip_mid;
++	__u32 skip_mid_uo;
+ };
  
- 		asoc = chunk->asoc;
- 		error = msg->send_error ?: asoc->outqueue.error;
--		sent = chunk->has_tsn ? SCTP_DATA_SENT : SCTP_DATA_UNSENT;
-+		/* Abandoned fragments can get a TSN without being sent. */
-+		sent = chunk->sent_count ? SCTP_DATA_SENT : SCTP_DATA_UNSENT;
+ struct sctp_stream {
+diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
+index 6a4205de0aa6..163b639265f6 100644
+--- a/net/sctp/sm_statefuns.c
++++ b/net/sctp/sm_statefuns.c
+@@ -6724,6 +6724,12 @@ static int sctp_eat_data(const struct sctp_association *asoc,
+ 		return SCTP_IERROR_BAD_STREAM;
+ 	}
  
- 		if (sctp_ulpevent_type_enabled(asoc->subscribe,
- 					       SCTP_SEND_FAILED)) {
-diff --git a/net/sctp/outqueue.c b/net/sctp/outqueue.c
-index 3dafa6e6cab3..8523b6663e0a 100644
---- a/net/sctp/outqueue.c
-+++ b/net/sctp/outqueue.c
-@@ -342,6 +342,39 @@ static void sctp_insert_list(struct list_head *head, struct list_head *new)
- 		list_add_tail(new, head);
++	/* A late fragment of a message the peer skipped: ack it, drop it. */
++	if (asoc->stream.si->skipped_data(chunk)) {
++		sctp_add_cmd_sf(commands, SCTP_CMD_REPORT_TSN, SCTP_U32(tsn));
++		return SCTP_IERROR_BAD_STREAM;
++	}
++
+ 	/* Check to see if the SSN is possible for this TSN.
+ 	 * The biggest gap we can record is 4K wide.  Since SSNs wrap
+ 	 * at an unsigned short, there is no way that an SSN can
+diff --git a/net/sctp/stream.c b/net/sctp/stream.c
+index 30037d0ca160..2442ec57a02f 100644
+--- a/net/sctp/stream.c
++++ b/net/sctp/stream.c
+@@ -201,6 +201,13 @@ void sctp_stream_free(struct sctp_stream *stream)
+ 	genradix_free(&stream->in);
  }
  
-+/* RFC 3758 A3: abandon the unsent rest of a message along with what was
-+ * sent, giving it TSNs so that a FORWARD TSN can skip the whole message.
-+ */
-+static void sctp_outq_abandon_unsent(struct sctp_outq *q,
-+				     struct sctp_datamsg *msg)
++static void sctp_stream_in_reset(struct sctp_stream_in *sin)
 +{
-+	struct sctp_stream *stream = &q->asoc->stream;
-+	struct sctp_chunk *chunk;
-+
-+	/* Fragments are sent in order: nothing to do if the last one has a
-+	 * TSN, or was already freed unsent by another path.
-+	 */
-+	chunk = list_last_entry(&msg->chunks, struct sctp_chunk, frag_list);
-+	if (chunk->has_tsn || list_empty(&chunk->list))
-+		return;
-+
-+	if (stream->out_curr == SCTP_SO(stream, sctp_chunk_stream_no(chunk)))
-+		stream->out_curr = NULL;
-+
-+	q->sched->unsched_all(stream);
-+	list_for_each_entry(chunk, &msg->chunks, frag_list) {
-+		if (chunk->has_tsn || list_empty(&chunk->list))
-+			continue;
-+
-+		sctp_sched_dequeue_common(q, chunk);
-+		sctp_chunk_fail(chunk, 0);
-+		sctp_chunk_assign_tsn(chunk);
-+		/* Newest TSN, so it goes last. */
-+		list_add_tail(&chunk->transmitted_list, &q->abandoned);
-+	}
-+	q->sched->sched_all(stream);
++	sin->mid = 0;
++	sin->skip_valid = 0;
++	sin->skip_valid_uo = 0;
 +}
 +
- static int sctp_prsctp_prune_sent(struct sctp_association *asoc,
- 				  struct sctp_sndrcvinfo *sinfo,
- 				  struct list_head *queue, int msg_len)
-@@ -1466,6 +1499,7 @@ static void sctp_check_transmitted(struct sctp_outq *q,
- 		if (sctp_chunk_abandoned(tchunk)) {
- 			/* Move the chunk to abandoned list. */
- 			sctp_insert_list(&q->abandoned, lchunk);
-+			sctp_outq_abandon_unsent(q, tchunk->msg);
+ void sctp_stream_clear(struct sctp_stream *stream)
+ {
+ 	int i;
+@@ -211,7 +218,7 @@ void sctp_stream_clear(struct sctp_stream *stream)
+ 	}
  
- 			/* If this chunk has not been acked, stop
- 			 * considering it as 'outstanding'.
-@@ -1878,6 +1912,9 @@ void sctp_generate_fwdtsn(struct sctp_outq *q, __u32 ctsn)
- 			list_del_init(lchunk);
- 			sctp_chunk_free(chunk);
- 		} else {
-+			/* The peer drops a FORWARD TSN past its TSN map. */
-+			if (TSN_lte(ctsn + SCTP_TSN_MAP_SIZE, tsn))
-+				break;
- 			if (TSN_lte(tsn, asoc->adv_peer_ack_point+1)) {
- 				asoc->adv_peer_ack_point = tsn;
- 				if (chunk->chunk_hdr->flags &
+ 	for (i = 0; i < stream->incnt; i++)
+-		SCTP_SI(stream, i)->mid = 0;
++		sctp_stream_in_reset(SCTP_SI(stream, i));
+ }
+ 
+ void sctp_stream_update(struct sctp_stream *stream, struct sctp_stream *new)
+@@ -603,10 +610,10 @@ struct sctp_chunk *sctp_process_strreset_outreq(
+ 
+ 	if (nums)
+ 		for (i = 0; i < nums; i++)
+-			SCTP_SI(stream, ntohs(str_p[i]))->mid = 0;
++			sctp_stream_in_reset(SCTP_SI(stream, ntohs(str_p[i])));
+ 	else
+ 		for (i = 0; i < stream->incnt; i++)
+-			SCTP_SI(stream, i)->mid = 0;
++			sctp_stream_in_reset(SCTP_SI(stream, i));
+ 
+ 	result = SCTP_STRRESET_PERFORMED;
+ 
+@@ -783,7 +790,7 @@ struct sctp_chunk *sctp_process_strreset_tsnreq(
+ 		SCTP_SO(stream, i)->mid_uo = 0;
+ 	}
+ 	for (i = 0; i < stream->incnt; i++)
+-		SCTP_SI(stream, i)->mid = 0;
++		sctp_stream_in_reset(SCTP_SI(stream, i));
+ 
+ 	result = SCTP_STRRESET_PERFORMED;
+ 
+@@ -1052,7 +1059,7 @@ struct sctp_chunk *sctp_process_strreset_resp(
+ 				SCTP_SO(stream, i)->mid_uo = 0;
+ 			}
+ 			for (i = 0; i < stream->incnt; i++)
+-				SCTP_SI(stream, i)->mid = 0;
++				sctp_stream_in_reset(SCTP_SI(stream, i));
+ 		}
+ 
+ 		for (i = 0; i < stream->outcnt; i++)
 diff --git a/net/sctp/stream_interleave.c b/net/sctp/stream_interleave.c
-index 1113b3455369..b0e3baa80369 100644
+index b0e3baa80369..190615f76674 100644
 --- a/net/sctp/stream_interleave.c
 +++ b/net/sctp/stream_interleave.c
-@@ -1118,6 +1118,9 @@ static void sctp_generate_iftsn(struct sctp_outq *q, __u32 ctsn)
- 		if (TSN_lte(tsn, ctsn)) {
- 			list_del_init(lchunk);
- 			sctp_chunk_free(chunk);
-+		} else if (TSN_lte(ctsn + SCTP_TSN_MAP_SIZE, tsn)) {
-+			/* The peer drops an I-FORWARD-TSN past its TSN map. */
-+			break;
- 		} else if (TSN_lte(tsn, asoc->adv_peer_ack_point + 1)) {
- 			__be16 sid = chunk->subh.idata_hdr->stream;
- 			__be32 mid = chunk->subh.idata_hdr->mid;
+@@ -102,6 +102,29 @@ static bool sctp_validate_data(struct sctp_chunk *chunk)
+ 	return !SSN_lt(ssn, sctp_ssn_peek(stream, in, sid));
+ }
+ 
++/* Is this a fragment of a message a FORWARD TSN skipped, reordered behind
++ * it?  Only the last skipped message per stream can still have fragments
++ * above the cumulative TSN, as messages on a stream are sent in order.
++ */
++static bool sctp_skipped_data(struct sctp_chunk *chunk)
++{
++	struct sctp_stream *stream = &chunk->asoc->stream;
++	struct sctp_stream_in *sin;
++	__u16 sid, ssn;
++
++	if (chunk->chunk_hdr->type != SCTP_CID_DATA ||
++	    chunk->chunk_hdr->flags & SCTP_DATA_UNORDERED)
++		return false;
++
++	sid = sctp_chunk_stream_no(chunk);
++	ssn = ntohs(chunk->subh.data_hdr->ssn);
++	sin = sctp_stream_in(stream, sid);
++
++	/* SSNs wrap, so also make sure we're past it. */
++	return sin->skip_valid && (__u16)sin->skip_mid == ssn &&
++	       SSN_lt(ssn, sctp_ssn_peek(stream, in, sid));
++}
++
+ static bool sctp_validate_idata(struct sctp_chunk *chunk)
+ {
+ 	struct sctp_stream *stream;
+@@ -121,6 +144,38 @@ static bool sctp_validate_idata(struct sctp_chunk *chunk)
+ 	return !MID_lt(mid, sctp_mid_peek(stream, in, sid));
+ }
+ 
++/* See sctp_skipped_data(). */
++static bool sctp_skipped_idata(struct sctp_chunk *chunk)
++{
++	struct sctp_stream *stream = &chunk->asoc->stream;
++	struct sctp_stream_in *sin;
++	__u32 mid;
++	__u16 sid;
++
++	if (chunk->chunk_hdr->type != SCTP_CID_I_DATA)
++		return false;
++
++	sid = sctp_chunk_stream_no(chunk);
++	mid = ntohl(chunk->subh.idata_hdr->mid);
++	sin = sctp_stream_in(stream, sid);
++
++	if (chunk->chunk_hdr->flags & SCTP_DATA_UNORDERED) {
++		if (!sin->skip_valid_uo)
++			return false;
++		/* Forget the skip once the stream is 2^30 to 2^31 messages
++		 * past it, long before its MID can come round again.
++		 */
++		if (mid - sin->skip_mid_uo - (1U << 30) < (1U << 30)) {
++			sin->skip_valid_uo = 0;
++			return false;
++		}
++		return sin->skip_mid_uo == mid;
++	}
++
++	return sin->skip_valid && sin->skip_mid == mid &&
++	       MID_lt(mid, sctp_mid_peek(stream, in, sid));
++}
++
+ static void sctp_intl_store_reasm(struct sctp_ulpq *ulpq,
+ 				  struct sctp_ulpevent *event)
+ {
+@@ -1246,6 +1301,10 @@ static void sctp_intl_skip(struct sctp_ulpq *ulpq, __u16 sid, __u32 mid,
+ 	struct sctp_stream *stream  = &ulpq->asoc->stream;
+ 
+ 	if (flags & SCTP_FTSN_U_BIT) {
++		if (!sin->skip_valid_uo || MID_lt(sin->skip_mid_uo, mid)) {
++			sin->skip_mid_uo = mid;
++			sin->skip_valid_uo = 1;
++		}
+ 		if (sin->pd_mode_uo && !MID_lt(mid, sin->mid_uo)) {
+ 			sin->pd_mode_uo = 0;
+ 			sctp_intl_stream_abort_pd(ulpq, sid, sin->mid_uo, 0x1,
+@@ -1265,6 +1324,8 @@ static void sctp_intl_skip(struct sctp_ulpq *ulpq, __u16 sid, __u32 mid,
+ 
+ 	sctp_intl_reasm_flush_mid(&ulpq->reasm, sid, mid);
+ 	sctp_mid_skip(stream, in, sid, mid);
++	sin->skip_mid = mid;
++	sin->skip_valid = 1;
+ 
+ 	sctp_intl_reap_ordered(ulpq, sid);
+ }
+@@ -1295,6 +1356,7 @@ static struct sctp_stream_interleave sctp_stream_interleave_0 = {
+ 	.make_datafrag		= sctp_make_datafrag_empty,
+ 	.assign_number		= sctp_chunk_assign_ssn,
+ 	.validate_data		= sctp_validate_data,
++	.skipped_data		= sctp_skipped_data,
+ 	.ulpevent_data		= sctp_ulpq_tail_data,
+ 	.enqueue_event		= do_ulpq_tail_event,
+ 	.renege_events		= sctp_ulpq_renege,
+@@ -1324,6 +1386,7 @@ static struct sctp_stream_interleave sctp_stream_interleave_1 = {
+ 	.make_datafrag		= sctp_make_idatafrag_empty,
+ 	.assign_number		= sctp_chunk_assign_mid,
+ 	.validate_data		= sctp_validate_idata,
++	.skipped_data		= sctp_skipped_idata,
+ 	.ulpevent_data		= sctp_ulpevent_idata,
+ 	.enqueue_event		= do_sctp_enqueue_event,
+ 	.renege_events		= sctp_renege_events,
+diff --git a/net/sctp/ulpqueue.c b/net/sctp/ulpqueue.c
+index 93823eebd727..b3f9bf3d4c02 100644
+--- a/net/sctp/ulpqueue.c
++++ b/net/sctp/ulpqueue.c
+@@ -948,6 +948,8 @@ void sctp_ulpq_skip(struct sctp_ulpq *ulpq, __u16 sid, __u16 ssn)
+ 
+ 	/* Mark that we are no longer expecting this SSN or lower. */
+ 	sctp_ssn_skip(stream, in, sid, ssn);
++	sctp_stream_in(stream, sid)->skip_mid = ssn;
++	sctp_stream_in(stream, sid)->skip_valid = 1;
+ 
+ 	/* Go find any other chunks that were waiting for
+ 	 * ordering and deliver them if needed.
 -- 
 2.47.3
 
