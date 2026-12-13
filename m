@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797198017;
-	b=wjVKhWXrCKnGf55Nyy9wo0MUdPWTcibGEP0FjZtUHPvMuEwCWvpOh1M+MacayT+A4sX5
-	 J2z9iBWpx8aYZwAh+/YOEbFl5bCs/707DJGroMYvBWJLGkyKFwCv/jBjUHxwfzUio1VeL
-	 zdS+e+2vUHINKw7pIQJa81iEMp6UYAziw3BSf/USVVJ2hZg8lBpXc8zhSmE7K6G++nT/f
-	 /C0b5tQA1VRUOHla+fXGMr7e3q7G1inRmYo7klicsZCHV52M6+i0FwlwA4bhqDgNy/lZh
-	 zdF9HTuVEoZys2yWmX6Z5Z8ELBs7KWdWZcVpopqDWFKgkkhTC90ebOTLkPxCrvO8YjA==
+	t=1797198039;
+	b=JUzm3mJ8QM52ch9jcKlKIqcfUqYgi2yYWFQrhCoxSyB4O/79Av/NbnS1KRCLyjPd135V
+	 /snxLe28n4yXnG8jz2MrWi1vXFCp+R6JqWAIFsiBu3hxZI/QBcysjOmGVN5ynCroDJ8ch
+	 KjSxboNbVdiyE+XptMTSJK6SSMs7c/43Vw+EhWPtFGuNuhssiGrOGFShOqEMtWlojP5YU
+	 +D8oczYI8dSrj1O1msnvB724gdtFb42VWXGyeo190V/6S4m2tQv2ANe6Liu5g4H5LseI0
+	 QxjqTjq6U9aiKJs9CtMNcbqIDJeJXdwkJ/vGsyyJHPHMtiOSyJQOtdwc24FmZo+59Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797198017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797198039;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=zk3E10SjTi+irYEn0D166o0TObWrqVRwU1s2EH3cQRo=;
-	b=i62EExr9OrZhy408VGosibWcWHd+NccBK+wUIjLCd2LSLUnIdD5hZU6omcHm/ggHoSfZ
-	 rj06BNrXUUbN5TuJrYCzSAhT/BkQbc+I+tCF0/Za9gHtakTJjV5Ps+n3aS2PAut0HZsJS
-	 4xpYJSzFHlUEmlVsVR3FUqiPAKhzyYXdLQhByvYdQTGBFssSSfyS8N1eWtLtRVQ1zDcFk
-	 gs/1xF4B0/5OBkMidepHEkVnZmnrO2u+pA8rdb7uZWAnzo+EA75vvovvTRDTU1gDE++J2
-	 NMwAlFSlBHVqTk+Wi/d30ckbhjKoaJ+byI8FhOMI8f0ScVKzpM6VbQ8KpAMdxwV3uPw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2B8RRAEa6eI25U1pR6wsy4G7nrWKgimDw8V83Rbkt54=;
+	b=p78aX2I8Ixq7xBtWAGJgZ4uUTvZn3+coPBIW6Vgg3onMAXADYNL7uYIC2mbgpTsdqFiY
+	 HmlNQjmvFqg8DOyC9m78zR4SdD0Ryf1vyakEvQtMOiGVD5Fs+l2Rs3ZS7tRE1DD8Z/wUy
+	 5gGENfKNB6q8QL42oiuWfCMvJLg7DKsVN4VytuZ2utSkbqBlNHKvhduHao3ok8MmTyWcW
+	 E3MU2nWj1P2PxMiiUgV1iroRik2N1hMVHxkGOhdAdXkfYjFNqhbk41aTFP8GYIV/aXX98
+	 C9NYCCNlPOu8Lg2QTdSIy8RkrvW1HiApdKU5/82X8vqK+Wx9TTI+Tn2w+cC0ocfIqoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uMXFbLdi;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MFLTBu9o;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB2B606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 21:40:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FB2B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEA0B606A32D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 21:40:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEA0B606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uMXFbLdi
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b8f071259fso140632a91.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:40:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MFLTBu9o
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f04e3bf46dso22208395ad.2
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:40:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797198016; x=1797802816; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zk3E10SjTi+irYEn0D166o0TObWrqVRwU1s2EH3cQRo=;
-        b=uMXFbLdiCBulqW7HZC60y5nAWjJp8X1kTzWU9D+f2AXylwqlQ8oQHoPvD/VpjXxQyd
-         E+9sgtM+Tb0UY2MtPNflie2KbYv9uoOj0GijBq8yVPcLcCH1F8bqp30Tjq3MNCOliGAI
-         ZmKsKY7IpAjfPsrYsi7rXllVTzE7EC1k2APODVcTm47eAgGUpDFB+CyqDu2DBcoRfDn2
-         rcvkWybf73rqpDjSj39+NHERwh7cAswGJeatHbuEdFDOt0vcsRlhGWualZtnjVgluqCf
-         UgafRcQK8JWLHt9RqxmQcfNLyRk+yUtIxqfETux0UAaVLHL9KKCQVCeKRo/ARtGR/FKy
-         KfxA==
+        d=gmail.com; s=20260707; t=1797198038; x=1797802838; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2B8RRAEa6eI25U1pR6wsy4G7nrWKgimDw8V83Rbkt54=;
+        b=MFLTBu9owWROqNMF9Gy+4n2n2ikBvKXCZYzez82WyTnJwqoV92yML3JXCEy5abkbCt
+         cddF7pNQD2u8SiSi3/V4zmQK8qkriJVVmKGQ7X6vNpKhefV4ho7JWBpRnDSogbHaQ+xf
+         Cvilh6fizRUkK536EcYwcnAExAgX4fihIWPYvtMkudbg54T2ZNGjc6SsAhHuw9rJi2JO
+         pFKH52bVs5qsqJXF9TanrtVfNs8KH7CYvMQ7FuWE1Wrc3YUFzJWSFYzOYqVqK32S1CPn
+         +iHSKWKoIKyLj9xlHzCJnq3bV4e7Hh6Tq2yHZaWtIemcpYl+eF9WTNxAOclczJLKOmnV
+         iYNQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797198016; x=1797802816;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zk3E10SjTi+irYEn0D166o0TObWrqVRwU1s2EH3cQRo=;
-        b=x6/u601XB2Mykj6mL5QTV7dEDhMb0Frnt4Da5X0rJrDXHDCtuDXla1gHw7ifhreRfT
-         jQJ64XQasqLmhU4EEe057Mb8H0thhozPt70gwimYjP2akXtrHu4VHorQ+OxqVpnJESOQ
-         eiVMlrRpEep0nt5HGlRyW6KV686oVDn6prZBiG4x+mvL4QwAuRUFpXMb/tu8ObbHCHDb
-         s+axSQgDaRtF+HqX32VqafSb+CeanKRDDqhThlY8s4R7OLPDQQT901SFRDlT/GjgkY2I
-         QYrPn1md33L6f7fkyhRoZM/7GyMtt5zrGG7lttQA8YCVkj+esPqdXty7Lfjz+6ULfpfu
-         3WEw==
-X-Forwarded-Encrypted: i=1; AL+hErHTAmg1f7XS83+J4LCMUHmXs52x/clozoMOgCz9p8dOf+ODqK0um1Tlpo8XKJV+kfs3bqFflBEW+8pOYig=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGu17MoUN8Qzp8ydZkskiSDovixZZz0Ha0idVWkVhP8lwBonE+n
-	RY5GgVNGlvNoCtB0g0Ks7uZj4Dr0n0QAgTQFk9cXgjW1+Y3kC6AgfaMK
-X-Gm-Gg: AZFdTZd76+4L6W6YEOCmMwjR/BaYUJDdxol4UrGcghpXWOOO4uSepTu+QbGNmZnsHPq
-	ojt1YKcD/DjRRcX7piYDZhty23eicJ+y5iZMRQJQSeRanFp7h2F4qvDtW7GKrIcHVcsQtn5eQ0M
-	hUX7o+SbgRs65vYoYrHXGlbOzy6d3FHn2vhJjCwVqg/7wsURa1tcUQ9bQw7+vL7WdNhCJOY8V9W
-	S5Eo+yLBqsvFkcpYYIShpq1TaUaoHQAxoCWgYe7LGhtcW4ZHmwhe3oPDT4qwUMx928M8UXCADaf
-	UoEqxlyM6glCGs0EMyiYmnSUHRar4YOG/pAFXe/+f50T1FjpiS53ZapvKymm4mDKduRRMXjfTHT
-	TfgtOzKUdgIhQyNFVtlWnfsgwr2rue3+Q/cn66O6ttMSYVcLaWgHpy5QTI6O06kdAINTTS7G2zN
-	7R3jSOV6oc0Yn8tvr9yb0yYdPwFqbbYzkFSSZ3pwKf/GYG58YQmNIHPgVAo/mT1eSENqGQoT5bw
-	mW6Ee1yvYwlhUm56dwf8CPuLhkALThZUvnjP3Mrj0MBq2s4hcSoo1LRsqtZNnzUrC7P4aPNSEPy
-	OQjTZO0ekFNAXV80dH62HaJcKQuXmiz57MpeueADcA1OlAT5ODengt9bYVCBSelYPZIWaysi583
-	gbTtkpHgVEVdNKQY=
-X-Received: by 2002:a17:90b:2d83:b0:3b4:e3e:642 with SMTP id 98e67ed59e1d1-3b8c8b2595amr10584044a91.0.1797198016583;
-        Sun, 13 Dec 2026 13:40:16 -0800 (PST)
-Received: from lima-ssd (60-198-96-189.dynamic.tfn.net.tw. [60.198.96.189])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3cabc9sm7573859a91.2.2026.12.13.13.40.13
+        d=1e100.net; s=20260707; t=1797198038; x=1797802838;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2B8RRAEa6eI25U1pR6wsy4G7nrWKgimDw8V83Rbkt54=;
+        b=DkK+UR3zKIm+NsNHqyjh5RqIK8HUo5Q5koeZnd5mxkw4BdBeGf5kfKXQyYscjdXAav
+         ta+w90xHumRxyzhvJ/G8b0giBI7pwrqBGNG6+KnHrLBxDUw5th1TZ6ybfTO3BmEv6Imo
+         n+z5Mp4BpCyQn+lqmFl+gURDZSVKwxPWyOAgFkFC7aEuOfdJkfeSwtcm76GIcxEFLLmb
+         +lf+5xLXwJ1ytYHYmlcV7iqRF9b/MaRCdTY3nSjzSVn1NpbLpyPYh75EHaJSdfhTih9A
+         teTEZW03iAiK+VbINXpjg142M2YX9B0xY0KDSsnPCkp5TmaQfVFFych017OdYafxgbKr
+         O76Q==
+X-Forwarded-Encrypted: i=1; AL+hErEvkCgUo2vy7kM5VoJiXktaZbFgFt8JJKv0SjiQ5JbkREBaF0Qjr5COecs3p7LsopJzoMU0E8wpbmglv2E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEdRbN8zUrDVqExIS5pFvQp8F/wRi6Mn3kVSbrdz0DtcPumJLFy
+	JtlxXqlsCQivvPY2ICfxJLO0XbW6tnXZF4sNmRcmxUG3ySfXsgAF+hc=
+X-Gm-Gg: AZFdTZftaZ03V+ezzvFCIBFCAcKoPCtV5xvsdSbBcjjIH7uUiwYJDkXm6xuAOIZrrLw
+	/sEGdGjvPyZsX6L2EpGN8BmeiQX0j8agdEOMN7Cmrw+JQNhMdBaCmTNyi5aHCF1FFoxN/IfbOK+
+	uwqa13Y04vwQg14zq3JpUOB7WmdkAW5nMUouOB26LVcrH2KOopRADFW/TzSXhgK00s4KKEIKfNf
+	8wpKcfWB4Avm74epEATD/SoGnnS5NaYKfwq1/myZg+fBInzBgmp6/RhDKOb3JLLtWNTFGdNyvtU
+	+sxQmEYXBn/w7vjafH230gLUtXS6pSmaScrqgw4VcRYuuz1GMGbvr/RcrI2hnSxbfDuHbRlZav2
+	jhApdVC3ACk1qMqTJTBjSsgJ/Ho2+ysHaNsdKh2yFpNGY5hBjrGLq3bdOnopZbSspyTzRKG6+2E
+	ZAMtz/Hv2KM0cw0SSvgPeUqVM+lzM8ZS2EGUCRZIOrB73pJvA0lz6c5PTZHD3AKE/AnoBfSPv7R
+	uKTyS8EyYWV4HtbqrX1eZ8wClObqW33pYUH9JqxBZOZZ+ZbxBwMPiVOxR1y03UgVlL/YgNOyjrm
+	oH6we0+/joOOdTo4Net2s4/iEhT9tE4DMHkD+28Hlvl+IXrUWLHHj+YRB8rjYDKr9L9o
+X-Received: by 2002:a17:902:d48e:b0:2ef:e28e:8f15 with SMTP id d9443c01a7336-2f4a9780defmr35943605ad.53.1797198038162;
+        Sun, 13 Dec 2026 13:40:38 -0800 (PST)
+Received: from freddie-kane.lan ([71.212.222.246])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307aa49sm23245255ad.25.2026.12.13.13.40.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 13:40:16 -0800 (PST)
-From: Chung-Wei Lan <zwwe1f@gmail.com>
-To: John Garry <john.garry@linux.dev>
-Cc: linux-nvme@lists.infradead.org,
-	Keith Busch <kbusch@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	Nilay Shroff <nilay@linux.ibm.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
+        Sun, 13 Dec 2026 13:40:36 -0800 (PST)
+From: Burke Cates <burke.cates@gmail.com>
+To: robin.clark@oss.qualcomm.com,
+	Dmitry Baryshkov <lumag@kernel.org>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Nabige Aala <nabige.aala@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] nvme: log ignored AWUPF once per controller
-Date: Mon, 14 Dec 2026 05:40:01 +0800
-Message-ID: <20261213214001.50801-1-zwwe1f@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <53e234c8-4d13-40d7-9552-d6b2690b4388@linux.dev>
-References: <53e234c8-4d13-40d7-9552-d6b2690b4388@linux.dev>
+Subject: [PATCH 0/2] drm/msm/dpu: don't reuse an SSPP that another CRTC still scans out
+Date: Sun, 13 Dec 2026 13:40:31 -0800
+Message-ID: <20261213214033.1491655-1-burke.cates@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,28 +106,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 13, 2026 at 04:42:57PM +0000, John Garry wrote:
-> Sure, but I think that in this case the user now knows this restriction
-> and so can manually check for other controllers.
+With virtual planes, an SSPP that one CRTC gives up can be programmed
+for another CRTC while the first one still scans it out. On an ASUS
+Zenbook A16 (Glymur, 120 Hz eDP panel, 60 Hz DP monitor) that causes
+underruns and visible corruption when the mouse pointer moves from one
+display to the other.
 
-Fair enough. Once the message shows up, the user knows what to look
-for, and nvme id-ctrl on each controller tells the rest.
+Patch 1 fixes this for separate commits, one per CRTC. That is the
+pointer case. Patch 2 fixes it for a handover within one commit.
 
-> Please note that you are not supposed to be telling a story in the
-> commit message.
+Nabige Aala posted a patch for this problem first [1], and the
+atomic_commit_setup hook in patch 1 comes from it. This series covers
+the two points that Sashiko raised there: a commit waits only if it
+takes an SSPP that another CRTC gave up, so the displays keep their own
+frame rates, and a handover within one commit is handled. My test
+results for [1] are in that thread. If a v2 of [1] is the preferred way
+forward, anything here is free to use in it, and I'm happy to test it.
 
-Understood, sorry about that. The v2 commit message only says what is
-wrong and how it is fixed, and the test notes are below the --- line.
+Underruns on eDP / DP, from the encoder status in debugfs:
 
-> It is convenient, but using one of these bits for just remembering that
-> a message has been printed seems a bit overkill. I'd just use a new bool
-> and use cmpxchg
+                                    no patch   patch 1   both
+  pointer, Hyprland                  13 / 14    0 / 0    0 / 0
+  pointer, niri                      13 / 0     0 / 0      -
+  300 moves in one commit              -       26 / 0    0 / 0
+  same, no other DMA SSPP free         -       34 / 11   0 / 0
 
-Agreed, a flag bit is too much for this. v2 adds a bool to struct
-nvme_ctrl and sets it with cmpxchg(), so each controller still prints
-the message only once.
+For the pointer rows, I moved the mouse pointer back and forth between
+the displays: about 50 to 60 times each way per run, 190 each way with
+Hyprland and patch 1, and at least 40 each way with both patches.
 
-v2: https://lore.kernel.org/r/20261214-nvme-awupf-v2-1-cef9745f09f1@gmail.com
+vkmark (fifo) on both displays at once runs at 119 and 60 FPS without a
+patch, with patch 1 and with both. In the last row's run with both
+patches, one of 3358 DP frames was late (33 ms). That may come from
+patch 2, which delays the new CRTC's flush there.
 
-Thanks for the review,
-Chung-Wei
+The compositors send one commit per output, so for the one-commit rows I
+used a small KMS test program [2]. It drives both displays directly, and
+each keeps flipping at its own refresh rate. I ran three of its modes:
+
+  static         No plane moves. This is the control.
+  combined       One nonblocking commit turns off a cursor plane on eDP
+                 and turns on another one on DP. Other SSPPs are free,
+                 so DP doesn't need the one that eDP gives up.
+  combined-full  Like combined, but seven planes are on, which takes all
+                 six DMA SSPPs and one VIG SSPP. Each commit turns off
+                 three planes on eDP and turns on three on DP, so DP has
+                 to take DMA SSPPs that eDP gives up.
+
+The table shows runs of 300 moves from eDP (CRTC 0) to DP (CRTC 1), made
+at varying points in the refresh cycles. After each move, separate
+commits put the planes back. From reading the code, only a move from a
+lower to a higher CRTC index can hand over an SSPP within one commit,
+because the CRTCs are checked in index order. 50 moves the other way
+gave no underruns, and neither did the control. I polled the counters in
+debugfs during all runs. The counts vary a lot: an earlier run of 50
+combined-full moves with patch 1 gave 2 underruns.
+
+Limits: one laptop and one kernel version, v7.4-rc5 with out-of-tree
+Glymur patches, including patches 1-3 of Dmitry's "drm/msm: fix SMMU
+fault dumps" v5. One boot per kernel for the test program, and I haven't
+run it without any patch. On msm-next, which this series is based on, it
+is only compile-tested.
+
+An AI coding assistant (Claude Code, Claude Opus 5.5) wrote both patches
+and the test program, and helped run the tests and draft this text. The
+results are from the hardware runs.
+
+[1] https://lore.kernel.org/all/20261201-underrun-fix-v1-1-23af33abd2d7@oss.qualcomm.com/
+[2] https://github.com/burk3/kms-plane-handover
+
+Burke Cates (2):
+  drm/msm/dpu: wait for an SSPP released by another CRTC
+  drm/msm/dpu: handle SSPPs handed over within one commit
+
+ drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c |   2 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.h |   3 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c  | 133 ++++++++++++++++++++++-
+ drivers/gpu/drm/msm/disp/dpu1/dpu_kms.h  |   4 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_rm.c   |  30 ++++-
+ drivers/gpu/drm/msm/msm_atomic.c         |  11 ++
+ drivers/gpu/drm/msm/msm_drv.h            |   1 +
+ drivers/gpu/drm/msm/msm_kms.c            |   1 +
+ drivers/gpu/drm/msm/msm_kms.h            |   9 ++
+ 9 files changed, 185 insertions(+), 9 deletions(-)
+
+
+base-commit: b1aa8624ea18f29fee8ce2f343071d7f7563c54f
+-- 
+2.56.1
+
