@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797166049;
-	b=DQIlCzxwXZJZnDgA1sXQCxYKdT8nY3gvdNRpgRnF4zi6m0ayByn1Rq6Gjjlc14XMRomz
-	 xeGaqZLBLGoeFidkQYiaindKJEYNk9twnzVlvvJUEbWTFGvjVGO8KLVSJsd1brC9bwebJ
-	 4eaTnrQf/3O2FpPL3b+axczwN/wXoImCr+bbz/CLQgVxoRwlpuJe5mvyJ4mkQuo5/fH/6
-	 bMsvGwHGx7JuVDoFSDO/uqweWsSyXF32HuPjuBcuArsRyGHWflN4SOJ+3VkT5F713vhOL
-	 4ieGUyYKDr6yEg99tdoawimRW0YzR7SpUJzQI5MvFJ1f+VzDAHTQkrIDhoL8oYx8v4w==
+	t=1797166051;
+	b=PX8NnZ6zF2w+VbiimhX2E27kDT2SJHQeuOqkjTXH5E2dmaVfFgI5ylAM/m4IwDmnruoD
+	 nnhYOMLZsJlhHAFnuAEZgvrXQHP9y+nCxFE9YSbJfcGkXN90quhL/1T2xLJ6XZYYdeW4B
+	 t1Xu2e3PjkONNOpv081mdTwsmMVPVev/B8rjMRdzinKq4gxEOru+p8YGuNKOyqG+vXLyc
+	 SUTB9bojkuitXam2NwbJbjcWZgkkpWRziN8ExrWkqoEwURXKSO4aMBgkyd4eGaZAtz1ha
+	 MD7kZ/KKYvZtNyr7b9hvkcTQ8rTby4f/2CN+YauHKxzT3s1knrMOYjO2ak0CGHSTQjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797166049;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797166051;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=a3kiPdEIuyV9OeOh9jKuCIk5hSsulZtffyyPn7h/NYY=;
-	b=luUNI7o3iNGEmJ+qY5k6lGCiMIqcua/R+3K/uG6TZqVJeXdquD8tgVqRsDZjRWdLa9WX
-	 BbtMlOUVnseRFNyEDsiC7xAZbbu5AokHPZO7AK5+Ec28kabdgn7u0UomNCfuy4hy6Mtal
-	 vsCl72J5p0QrYTmrnGxUXwe1D4bFG6ywtt/9v4QZnrjZhOyndETetqohwkj0psvdKwbsn
-	 QAtnM64wTFTiFVTOy3du1HC6ACYuS0q20pxuPgNnkm3EwZj1C/35PFlQ8L2+ZdrFfNGAT
-	 fzxuUiDfIeiiXBBdHzFSpfak0c5Y03saiPGqzdMYI54OmvSyX0CgYRUjagZSqM5P+qA==
+	bh=kaCvLXnLRH/tfowufKcfq+dcaoDVcxDzvz5XKp5f8W8=;
+	b=aXEcu4OsLCvMkkBPjVxkb+6MyryFTwBAzJLOcCQmDCnyKrIwEJsQzxAFUt9pWqBPqrfY
+	 dHHNW36jK6W+IH5jyiDSgKd7dNFaHDeQg3MP3EZ9/mWfoR9SDdtcpsvM8jJntq7g2bIUO
+	 JEQK8KO8zABaEyvjbkFqJmiSkXTQRm3iDw1qKHotxF6IAE3emBImN8FFpAafdh3r1T4Rt
+	 znVsDYXF1ZpkCOCy/ZqTVJVYzgHnQrL/T/2W17nhlivNRwM2OYsyHD7WDHGu4wkHgtCJG
+	 BmgfTBQDtw4GYFvIU1ZCBoVMooxjTap9yXjvgZ/C5hBBaXutHxfjhmD23xCOXqDVEzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FtwVacdL;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JUI+TKCI;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9AE3606A32C
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 12:47:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9AE3606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D19E8606A684
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 12:47:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D19E8606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FtwVacdL
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38747f42472so3743768eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 04:47:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JUI+TKCI
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso5091763c88.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 04:47:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797166048; x=1797770848; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797166050; x=1797770850; darn=vger.kernel.org;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=a3kiPdEIuyV9OeOh9jKuCIk5hSsulZtffyyPn7h/NYY=;
-        b=FtwVacdLBvi9E0pOSGZxGrPXI8wBQKq4xgKaOFUcrcMgJLaB15E546kDRz4w+uxbUT
-         J2YqSQ/qPX6jYEbDPuvHWexODCJSx1y8Y1dD4zkkLZv4FBFg4TAusGfwzxwlHxKX3HiG
-         pAcwfeeWtybBL5lVwXfEl8rylyZHDcGk5vJxDuzBrqjVwD5NIA54pRyUq+jH73yRdU1K
-         oZoyLNHEtVNN3oin7xOalmZ3Y/6XE63FMbaKR++HFgxd8GigPvk+qceYYoov19sucopH
-         RIrvP4cHwQLohOE0YaAEld2TN5JcobboydYxWrajgoqKl6vofp4CM6Xi4sgwH99aA8FQ
-         SlwQ==
+        bh=kaCvLXnLRH/tfowufKcfq+dcaoDVcxDzvz5XKp5f8W8=;
+        b=JUI+TKCIWhZ8Oy8qGJKbtVowfUSqtn2/LTSyZIrMDEdZkEJ+RlOK5s/OGvSpNIIsRX
+         6rh2IflpNJW6lZ35VFrzNGP3H4PKJdlaTCePBOWn0QacUO+8bCGGuT8ACaYDFq6ETUpP
+         D1/cNY4mdsWBgZZNBOuH7Kbk60ejiWRmcduO0fljUJ1GaN+zGo72V7R9Godg2L8nt0Pp
+         /1wniYJCGj1pUVtP6RkJEUYe46KLkaVq077ZgVEi5M3Zs4o5i57weDbhnEJU2I20jyPk
+         x8ElwatTG+fGgmn2lcaiTNsmQZjSGD4v3EBZQJSDHDsw0Czid2shvRxQfqByUwVF0acz
+         k5fg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797166048; x=1797770848;
+        d=1e100.net; s=20260707; t=1797166050; x=1797770850;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=a3kiPdEIuyV9OeOh9jKuCIk5hSsulZtffyyPn7h/NYY=;
-        b=P6oH+NaM5rG98bKgdX5KvYYmpZ8soea0rQsawf55dJfm9NB0sPtDRqpz0yB0UBQB03
-         JgBq4+CioXSfnJO3R/cXjt/NsL2aqMUwbFw224dpJzsjH5at9L8WkS/IDYYCsRfe4LQt
-         edq4CAgXw9cFOrslvhoPLLVUqNajXOIxzAaQun66gUcu8A/MW/rdqQydM4uaZXD6hJt5
-         DjU0x83WLLTAJeeNAUSO6tCuwzG9sFI9x04Slc3lA7gScDJZ3REbAirf7WRRD2uu2b+v
-         ppuHtt3sp25mzE0hTbxe8tVrVY7EiCEI4w7s4RkCPtX5R3BaympNR0qjeZlZbFkr1dmB
-         QikA==
-X-Forwarded-Encrypted: i=1; AL+hErEdaukRtd3Apr9TjYLwHLtMv4dRRjtBPfTLqZHCCT9r8nUAejo6uc3pU0WBbVIf8MHWt2Lj5QaZg4gzwEE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGGNYaP+TtjOsU8FJNqOxfHU02mRqQtHW5t7eUG+3JdAjE80VaP
-	IAUAs6ujz4DJWaFk5UdgxAFM8UWNt6V/zGsa+ODKbJdCLZmJWKvkI2q4
-X-Gm-Gg: AZFdTZd205yEuWwGwi1qFOGd2DXpwmmdk7r+bW3pL65chGISw4NDr3jvnT+B7KtUePE
-	ZANyUNGUe0XCt/zrZhoGK9i+a9/kBRZJao9FX6q7DYrdVrzDQdSPyPJGczKc1rMZg7bxHLfNP26
-	v9cGf2RO1+NyV5Gj+0jS5EVitGVFwnqM7d3F6WXqDlVHw7fdzUeMelr19GXIppM/H7oLM6HAnfV
-	O7+o61nZHD4uXy2MVeif4hOOyu7+F6JSkhwcGeIKEIR5oh/wJ5FgJIH29U2iulREY9RJTPFTnxs
-	GbhOLKgfH2Y3MGWpOXJYYI+PtanwntTorKRtxZFnrUo7tYWYRLCh6ZZt5tCvmB62pPG9VZ9oo/W
-	EIHmt4YSEWANeXT1mtD1+h0qRV/8K5cTU4q100cqNGEAa1n8HisNYi0sR/8AS4s8/igp7KMeve+
-	PJYQErU5FPM40McOPM+5b89l71yN1FKrRbzzmaVx6cmfLsK6eiLw1OPxkf5cC4H1JoSklbrdOrf
-	gjxW0hK8M9IfTJUUv+jSti2j2bg6B0YAPqrcpptgRLcQbvI4S+QP+GCSfNSS+J0JkI6rZ2b4GCP
-	4BpGAIR7rmem7qt+xn2mLvAtAs1ak0z9js0AOERVoQI2Y5KkfKt7PxhgHMzdHq3mWv/Mkr57GJB
-	oLSCjFG6wW4Li6bYVHel8+ed2WntN1yvhkxZp
-X-Received: by 2002:a05:7300:7313:b0:367:185e:867a with SMTP id 5a478bee46e88-389fc9a0d99mr4763651eec.38.1797166047758;
-        Sun, 13 Dec 2026 04:47:27 -0800 (PST)
+        bh=kaCvLXnLRH/tfowufKcfq+dcaoDVcxDzvz5XKp5f8W8=;
+        b=xpZUNqq2WeeIcFkKc8RLNo8qCPP3EYkTkDB8pjg7D/528lOCKcYcJ6w9GLGle4N4uI
+         IoJ0ErJguPBGmLNx4iA467LSyfT+Wd2chZow0sDPCcR2ZWfygh7DrXI4fGLXgBx9MaN3
+         zz2mFfQXPz3LALOHLlk1IHcll7ZTb5H6iQlzZrTevsZTb7FvwF/k8xsh8nLQY3VR2vQt
+         W09d8fGFtZtwuSC5B1+26HsHfRpF9ud03ywWyTE4FTRg6HfTSPr7QNG9KDsEsrhHn0Uw
+         CbRaRjKPhgHy4EqrYR8VeqGYjyTiZLxOYM2el1jjnef2X0HtUr1R+ElUm5FEdX6TUcKu
+         HNJg==
+X-Forwarded-Encrypted: i=1; AL+hErGWAwz4FHeWuRDOLnGBlwRQci5hi6y1FF3xzZ/WmHm52UXGdpeetppOYx4NSGDV0xPAj1xwd0kBr8vAyAg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/9FZMg9PO3dD4Hb/PnocvFKvvAN/BUlWxQrY5F+VbOO6wVEsk0
+	kwn/9asnnf6S1ypN/xBTzJhRwQt7E6tTNlpYffVeI3DWucUgedxstNw+
+X-Gm-Gg: AZFdTZeLryyZharAH0TERbHxflHwyjMFVDh+aLEVBE5+dRsxD1oVzKuB/unQ/EZOD9u
+	YExQw50BfmN0LZhrBWUw0L0Ue7J8E+gbhWtW7xrSqcqnjPkicg6N2krICLpaODhbV43v8AlUwcb
+	oo80XOo2sLr+V+iPh18TQRlZAiBpkZV61uApNVVZNJgsqIlCHriFB5qzAYNcFFwn42nZkFS0q3R
+	wAGXjS6lSQJ2nqFtrUIX8uIQnVgILj98gUPAql2mwo/Jr66dxdtWT6A8dap7X9V15eK96eTrrFk
+	bqMAYxHhJbRGsMiqqM6//hyAHGjYUm2ba35skyiMMDfC/rQb0EeiKiWCMGy/Nd+xvTXCgxk1y3x
+	b/ulgwW7dzjTW7x6iSFGrcSTjTaExrmX42whzkuv3i6vH8GGypePvpBQ5z95cEkGNC3YTbOT7vW
+	2am475gGisbEuDlUOwLZYlwgm/CggUFxKuUWN1yQzRo7A4QbRC23MRwBjTUiVLnith7UxHmeFrE
+	zYsNRFVtgxiXXq0jLwj0J7Uflnm7j0oQPR11ZIlmkkLfwzBq/2OA8qi7QUO1WhZROvbkPffpYz+
+	6ChI/+Sx/zod76/joKVrv0MvtnT3nmJt8tsUEXVxRIx+Pu5eLxYKELUWrDPHdmwFAiINKVHP+OR
+	xqAsSKj609cstskDPi/rb7ggvtEQIvucH6Z8=
+X-Received: by 2002:a05:7022:92a:b0:1b3:b4cf:8f18 with SMTP id a92af1059eb24-1b621c1c62cmr5391060c88.41.1797166049894;
+        Sun, 13 Dec 2026 04:47:29 -0800 (PST)
 Received: from [192.168.0.254] (KD059138194111.ppp-bb.dion.ne.jp. [59.138.194.111])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b62f33632fsm5585036c88.4.2026.12.13.04.47.25
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b62f33632fsm5585036c88.4.2026.12.13.04.47.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 04:47:27 -0800 (PST)
+        Sun, 13 Dec 2026 04:47:29 -0800 (PST)
 From: Lee Youngjoon <getfeus@gmail.com>
 To: Pengyu Luo <mitltlatltl@gmail.com>
 Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
@@ -87,12 +87,13 @@ Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
  Ilpo =?utf-8?q?J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
  "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>, platform-driver-x86@vger.kernel.org,
  linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v5 1/3] usb: typec: ucsi: gaokun: Return connector numbers from refresh
+Subject:
+ Re: [PATCH v5 2/3] usb: typec: ucsi: gaokun: Validate port updates before acknowledging them
 Date: Sun, 13 Dec 2026 21:47:00 +0900
-Message-ID: <179716602066.49732.534304374389854273@gmail.com>
-In-Reply-To: <179708174099.96393.9216386841992281434.b4-review@b4>
-References: <20261205002923.1370-1-getfeus@gmail.com> <20261205002923.1370-2-getfeus@gmail.com>
- <179708174099.96393.9216386841992281434.b4-review@b4>
+Message-ID: <179716602067.49732.9488254643265236358@gmail.com>
+In-Reply-To: <179708174100.96393.11764144456235713079.b4-review@b4>
+References: <20261205002923.1370-1-getfeus@gmail.com> <20261205002923.1370-3-getfeus@gmail.com>
+ <179708174100.96393.11764144456235713079.b4-review@b4>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -107,15 +108,24 @@ MIME-Version: 1.0
 
 Hi Pengyu,
 
-I agree. port_num makes it clear that this is the one-based connector
-number. I'll use port_idx for the zero-based array index.
+The fallback passes the zero-based index of the port whose connector
+change triggered it. It should only consume an update for that port.
+The USB event path passes GAOKUN_UCSI_ANY_PORT and takes the first
+set bit. I agree that expected_port_idx would be clearer than expected.
 
-Greg picked up v5 in usb-testing on December 11 and it's now in
-usb-next. Would a small follow-up on top of usb-next covering the
-naming here and in 2/3, along with the fallback comment you suggested
-in 3/3, work for you?
+> As I said before, I hardly remember the hardware behavior. Is there
+> a way we can observe the usb event with null updt bit?
 
-Thanks for reviewing the series.
+I checked the I2C traces from my November tests on the MateBook E Go.
+In 20 sequences where the same IRQ thread read event 0x22 and then
+immediately read the EC registers (0xd3), port_updt was 0x01 ten times
+and 0x02 ten times. I haven't observed a zero mask in that path.
+
+My commit message was too strong in saying that the EC needs a zero
+ACK. I was preserving the driver's handling of a successful read with
+an empty mask while avoiding the shift by a negative port ID. I have
+no evidence that the firmware requires that ACK. In v5 we skip the
+ACK on a read error or an empty fallback read.
 
 Best regards,
 Lee Youngjoon
