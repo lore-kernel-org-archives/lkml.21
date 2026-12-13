@@ -1,78 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797122555;
-	b=2i4+FMKIgYsARwiqNOqDXxW786rl0GXvHSQfH9qGtBtVn3I7SeLPwxLO7HzZvHIIzv/d
-	 RlgYLHJMgb02UI8or43oGqJvU5Y0rUacnRq/Zn3TYWZbDs7hMEwpRygspnJR+XHb8Dx6p
-	 DJi4o0w7DLMHgLpHazPEhPUkkSxggEQueljqnAlGWBtYKUNI4hULHXr1/qNqz7I9GUOcw
-	 zYFyED8zuDF0QHsVpYmwvJ9iR+c3YtMgPD8CU33PI7iKvq2Mo430IYngCPWsGd/0fNVSb
-	 2EmEHAPQFmUiUwnFdcs45nncXqR9J2lDOoc05Qw6KgEy+4paAsj2XQed1v0fF65g2jA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797122555;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=n8aeOE0kyOhuR1rTvaHQOSlkHNfKs06f4ORty3XguPQ=;
-	b=U9YHWpLCa3z14e8iEE9IsTSm5VGsD3EROpufRZVpUdFksqo9BJQY9ZDVMfd2CO6FHNM/
-	 MukxAY20eSJmvA6Ywxhnbn9H3pQ0a/6VHjcD/pQvOOXThYZNKyCd6K4hPfwS9HUHBkha8
-	 VhUt9g5KYIIn0QLylcabzgFNjrrw9lpDekVIMerAz7NypXvKrGzct8LyV4rSYwNjLj16K
-	 MQTVfaUnGNrM8kjS2rNfh6mDQMOge7xwixkIEp64c9yCkQ+qWZXnImMjupop7+1RJnxEF
-	 fziCz1GNmajBxl0a8C5n5U4oJesiq7haKIUD1F0PAhj30V4O6bb58+y4Lu+nq+jpz2A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=drWMtr4N;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FD98606A31A;
-	Sun, 13 Dec 2026 00:42:35 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=drWMtr4N
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797122555;
-	b=hmdEVrI2gKORLixNd66y/MBmBp0AScsrg7AdWdJyu3GEIs0qGGMA4m7ROy8jdQ7yQ8Wo
-	 iCqD89IbmBHsIYq++mQbzt5dO1m9r/1jmADy4He9pZsO/IqqrJFoVUFgF1CvVDI7CmJC0
-	 7zckCTKhhfjpC2vOuK00jdgSHtL3Ic+/YOJYQitxPaImit/prHgrHYJGMoHf4T5OyYRse
-	 nceoobs4FeRc77OTLFOEQo+TAUQJhngqZl/ueOZizF4LV7RI3zmEoT4IGIr63/KT4YABD
-	 m0submpimnei4SRwQeRH67LGuSZbkSLQimHrrkM9mp9XVrTuBxjn2+jW6tH+awK/EkQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797122555;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=n8aeOE0kyOhuR1rTvaHQOSlkHNfKs06f4ORty3XguPQ=;
-	b=BPPrZ98gODt2Vxkc+NOrO2UnfMC9jpbv0sOD6+bMmytviq+RrHEWE0wLQ4hW5HUSVDj/
-	 79s9kHS2xbrOQnxfaDaqmmayVraP+Z1ROEUCGnfRCREhAhz6ktp4TOOPUbaNG1PqsMb7c
-	 Q5sKVRWFdKfgA9P8IOO/L69lLnkoFNCcKPDVGIgjDa7j6f3L04icL4d4flMingn9Iz90n
-	 15ZnIH8576/tAM/G9PcdqAzeXwqwqbNL5KntppfIYAsBut9cC0S8gcyi2ZiEKZui4BVtN
-	 IAcyv2sOCl261HQsYAuJCh54COr4maN7SuHJogB4UpOSQ0dYm0SaTs57QjrsILhGhTA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.251
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797122719;
+	b=U/atLJTZBcsPGZyFQbQqBdySGu48fJAJU7vXYg8oAPPEFpj4rP92yhegoj6pD3kz5ccp
+	 A97UGxClBsutZNgUtY1a5N+Yn9ZOjWzOQ04jDe3hcfoJWcBZ+T5dH7uLMc+EcTHRZ5diT
+	 8TVI5NSwww7TY4hytID5SKwNJ9w9qGhcp7K89r0lSmZlThO7nYzOs6UABYgjCXjvg94SM
+	 n4tnDbHkGQ4RvTF/xMAaUbXAwQAqXfYeYUl/e4ltrfhphInReA2Mo5qNGB7U8JNSeIiFl
+	 QTvloBy5A3jq0SFu04KUfYiaW+NOiHttqvMWyCb3eJ7eqbY0tLC97h+UhQLQ2jWEiUA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797122719;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
+	 X-Mailer;
+	bh=xRiVWgCvMWHyyBQcQUjU4o9BXAbWk8YX95M9kKbF/RE=;
+	b=2dvTSeS7bLQ2OvfseRPZjPF+SmFii1LmJJnqP6s8lmykXKWefFaOk61dc3WSCaRj/Gue
+	 dk/lzFSpBbxqdVHqvTtOsVjDy3NAIL7E4KL+WxF7hLj/Z8phdfFvHPMFR6UJuMsdj0BSC
+	 /z43hSWZxi3+z+Fn3Xrefsh6fKQxv7akS6yqrradYzqgNsCYTzgEKo+RgfQvKMW1sU3BJ
+	 BIXKsvk14HlNUfQkpiUQ/BsB96pRo1JQku3GkMNfc1w6bNQOL1NmPE7WGgtl75fWS7GeY
+	 Gq4Vk3FpCjpeT3Q2pr7b4bEHyoOsPnDP5h19pSZzF/d5AcjqNUiAUwNQ4GRWj5+jrYA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dAQCVmY9;
+	arc=none smtp.remote-ip=91.218.175.251
+Received: from mta0.migadu.com (out-251.mta0.migadu.com [91.218.175.251])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 99CFF1F01562;
-	Sun, 13 Dec 2026 00:42:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797122555;
-	bh=n8aeOE0kyOhuR1rTvaHQOSlkHNfKs06f4ORty3XguPQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=drWMtr4NUPwml1sFxVQ+2+4NioVSW1rie7jcCy/f53TLVOpiisXPTLrDUT5btUa3f
-	 c3OEMpNTshzr6ajVf1siKqvJW7KsbIWt1a5tYPiSj0X8W6MyyYr0FX1h2WIGlHcM3l
-	 RkqQ//LLNq/VueakCafTsmm59U14PAyh5n1D6siQMjl64vUUwme48jVS5utcr/2mQ/
-	 Bx4nnwemjxa0oOQ+wqVuDZulLocBbG1IUdN8lkwkosFhtv+8HvA31/vKyB/Sw0kREK
-	 Ul/3VugNFECnsRdjmhe6QwhUwFs934X15Kix8hXswEg7c86YUcEnJeEH2Z/1qWmKaG
-	 W53tLKCfnRfQQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EC7A753136;
-	Sun, 13 Dec 2026 00:42:33 +0000 (UTC)
-From: Slava Birin via B4 Relay <devnull+slavabirin1.yandex.ru@kernel.org>
-Date: Sun, 13 Dec 2026 01:42:33 +0100
-Subject: [PATCH net] ppp: prevent reconnecting channel during unregister
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68224606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 00:45:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68224606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dAQCVmY9
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=vmoPyrveRyi9hIHKJCpy+uZyMWNRkd8iEuSy5KnXmkE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797122715; v=1; x=1797727515;
+ b=dAQCVmY9h7jUv/YvhgoiZIHAoAhEalYJKABix1Uu41Thob9qA7pevFZu1S/hBHlwVfxkt2G+
+ dcKlI7S1khvun+e67uvWBEEg4ye/u5U7aJFRlVeJV+nSyHgRibzvnU65iBwjJ2XDVNEblmRWHcT
+ kyaPuMclrzVjJGjSn77opXU4=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 47e0242d1df6bcb9;
+	Sun, 13 Dec 2026 00:45:14 +0000
+X-Mizu-Trace-ID: 47e0242d1df6bcb9
+X-Migadu-Flow: FLOW_OUT
+From: Atish Patra <atish.patra@linux.dev>
+Date: Sat, 12 Dec 2026 16:45:07 -0800
+Subject: [PATCH v2] efi: Make the runtime service timeout configurable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,123 +60,211 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-ppp-fix-unregister-connect-race-v1-1-448e1738143b@yandex.ru>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNSw7CMAxEr1J5jaUkIH5XQSySMBSzcCMnRUhV7
- 06A5RvNvFmowgSVzsNChpdUmbSD3wyUH1FHsNw6U3Bh74PfcimF7/LmWQ2j1AbjPKkiN7aYwS7
- FncMxp8MpULcUQ6//Hi6kaHT9h3VOzz76umldP4L/+RaIAAAA
-X-Change-ID: 20261213-ppp-fix-unregister-connect-race-0ba40e8cb792
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: linux-ppp@vger.kernel.org, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Qingfang Deng <dqfext@gmail.com>, 
- syzbot+3b775de8f788645b9a61@syzkaller.appspotmail.com, 
- Slava Birin <slavabirin1@yandex.ru>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797122553; l=3279;
- i=slavabirin1@yandex.ru; s=20261208; h=from:subject:message-id;
- bh=vS1BgNmUWitliTf80+cdwbVBzRlHV5t24qwPtyc+T4A=;
- b=P3x3sERhKqGNVy8O0iYK3CKdagQNfIXycKGiH5zDRWaWqcyvdAsRGZL4JYDtxWQXh1IGbcur1
- /3URLpK6ZsCCsBh8PRuPTZ40so4XTTr0Ji9RwptqBHDzhC3hvwbAWGg
-X-Developer-Key: i=slavabirin1@yandex.ru; a=ed25519;
- pk=lCMJTKIqpFN0JekBqI0LyzjdOZEYZxVJ4VIx403ESMA=
-X-Endpoint-Received: by B4 Relay for slavabirin1@yandex.ru/20261208 with
- auth_id=1794
-X-Original-From: Slava Birin <slavabirin1@yandex.ru>
-Reply-To: slavabirin1@yandex.ru
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261212-efi-runtime-timeout-v2-1-3c0bfb283d85@meta.com>
+X-B4-Tracking: v=1; b=H4sIAJPqHWsC/32NSw6DMAxEr4K8rqs4idLPintULIC4xQtIlQTUC
+ nH3Bg7QzUhvNJ8VEkfhBPdqhciLJAlTAX2qoB/a6cUovjBopR1pIuSnYJynLCPjLmHOaM3VqEv
+ HynsDpfmOJfU5Vh9N4UFSDvF7nCy0u//3FkLCvlPWebI3p0w9cm7PfRih2bbtB9mX/su1AAAA
+To: Ard Biesheuvel <ardb@kernel.org>, 
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
+ Breno Leitao <leitao@debian.org>, Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: linux-kernel@vger.kernel.org, linux-efi@vger.kernel.org, 
+ Atish Patra <atishp@meta.com>
+X-Mailer: b4 0.13.0
 
-From: Slava Birin <slavabirin1@yandex.ru>
+From: Atish Patra <atishp@meta.com>
 
-After commit 6a196e83a1a7 ("ppp: disconnect channel before nullifying
-pch->chan"), ppp_unregister_channel() calls ppp_disconnect_channel()
-before clearing pch->chan. Between those steps, a concurrent
-PPPIOCCONNECT can still re-attach pch to a ppp unit because pch->file.dead
-is not set yet and pch->chan is still non-NULL. Clearing pch->chan then
-causes a NULL pointer dereference in ppp_push(). Similarly, dropping
-pch->upl before list_del_rcu() in ppp_disconnect_channel() allows a
-concurrent disconnect to race with unregister before synchronize_net()
-completes.
+Commit 60618389de92 ("efi/runtime-wrappers: bound the wait for EFI runtime
+service calls") added a fix timeout of 120s for EFI runtime service calls
+assuming firmware wedged and disables it until next boot.
+However, we found that some firmware updates legitimately take longer
+sometimes on Nvidia Grace systems with AMI firmware. The SetVariable()
+actually takes more than 120s not the UpdateCapsule(). Here is the dmesg:
 
-Mark pch->file.dead under pch->upl at the start of
-ppp_unregister_channel() and reject dead channels in ppp_connect_channel()
-with -ENOTCONN. Keep pch->upl held across ppp_lock(ppp) and
-list_del_rcu() in ppp_disconnect_channel(), and ensure synchronize_net()
-runs in ppp_unregister_channel() before clearing pch->chan.
+efi: EFI runtime service 7 wedged in firmware; disabling EFI runtime services
 
-Reported-by: syzbot+3b775de8f788645b9a61@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=3b775de8f788645b9a61
-Fixes: 6a196e83a1a7 ("ppp: disconnect channel before nullifying pch->chan")
-Signed-off-by: Slava Birin <slavabirin1@yandex.ru>
+I think it is reasonable to allow the timeout to be configurable from
+userspace while keeping the 2min as default. The previous conversation[1]
+around this was to make it configurable only for UpdateCapsule() which
+would not have helped in this case.
+
+Thus, make the timeout configurable for every service so that the userpsace
+can choose it accordingly.
+
+Link: https://lore.kernel.org/20260903113238.2291844-1-yeoreum.yun@arm.com/ [1]
+Signed-off-by: Atish Patra <atishp@meta.com>
 ---
- drivers/net/ppp/ppp_generic.c | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+We are already following up with Nvidia about this to investigate why
+does a SetVariable takes more than 120s during firmware upgrade.
+---
+Changes in v2:
+- Addressed Sashiko's comment to enable the flag only when native runtime is setup. 
+- Link to v1: https://lore.kernel.org/r/20261211-efi-runtime-timeout-v1-1-cb046d149603@meta.com
+---
+ Documentation/ABI/testing/sysfs-firmware-efi | 10 ++++++
+ drivers/firmware/efi/efi.c                   | 54 ++++++++++++++++++++++++++++
+ drivers/firmware/efi/runtime-wrappers.c      | 12 ++-----
+ include/linux/efi.h                          |  2 ++
+ 4 files changed, 69 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
-index 29847dc4b..d722f0442 100644
---- a/drivers/net/ppp/ppp_generic.c
-+++ b/drivers/net/ppp/ppp_generic.c
-@@ -3092,11 +3092,16 @@ ppp_unregister_channel(struct ppp_channel *chan)
- 
- 	chan->ppp = NULL;
- 
-+	spin_lock(&pch->upl);
-+	pch->file.dead = 1;
-+	spin_unlock(&pch->upl);
+diff --git a/Documentation/ABI/testing/sysfs-firmware-efi b/Documentation/ABI/testing/sysfs-firmware-efi
+index 927e362d49747..b2838fa6b1d58 100644
+--- a/Documentation/ABI/testing/sysfs-firmware-efi
++++ b/Documentation/ABI/testing/sysfs-firmware-efi
+@@ -43,3 +43,13 @@ Contact:	Gerd Hoffmann <kraxel@redhat.com>, linux-efi@vger.kernel.org
+ Description:	Displays the content of the OVMF debug log buffer.  The file is
+ 		only present in case the firmware supports logging to a memory
+ 		buffer.
 +
- 	/*
- 	 * This ensures that we have returned from any calls into
- 	 * the channel's start_xmit or ioctl routine before we proceed.
- 	 */
--	ppp_disconnect_channel(pch);
-+	if (ppp_disconnect_channel(pch))
-+		synchronize_net();
- 	mutex_lock(&pch->chan_sem);
- 	spin_lock_bh(&pch->downl);
- 	pch->chan = NULL;
-@@ -3110,7 +3115,6 @@ ppp_unregister_channel(struct ppp_channel *chan)
++What:		/sys/firmware/efi/runtime_timeout
++Date:		December 2026
++Contact:	linux-efi@vger.kernel.org
++Description:	Number of seconds the kernel waits for an EFI runtime service
++		call to return before declaring the firmware wedged and
++		disabling EFI runtime services until the next boot. The
++		default is 120. If a firmware update can legitimately take
++		longer, the update tool may raise it accordingly. Writing 0
++		removes the limit. Non-zero values below 120 are rejected.
+diff --git a/drivers/firmware/efi/efi.c b/drivers/firmware/efi/efi.c
+index daf578d9a328c..14e006fb1bdbd 100644
+--- a/drivers/firmware/efi/efi.c
++++ b/drivers/firmware/efi/efi.c
+@@ -74,6 +74,23 @@ struct mm_struct efi_mm = {
  
- 	ppp_unbridge_channels(pch);
+ struct workqueue_struct *efi_rts_wq;
  
--	pch->file.dead = 1;
- 	wake_up_interruptible(&pch->file.rwait);
++/*
++ * Upper bound on how long we wait for a single EFI runtime service call to
++ * finish before declaring firmware wedged, in jiffies. The default bounds
++ * a reasonable userspace wait time. The firmware updates that legitimately
++ * take longer can raise it, or remove the bound, through
++ * /sys/firmware/efi/runtime_timeout.
++ */
++#define EFI_RTS_TIMEOUT		(120 * HZ)
++unsigned long efi_rts_timeout = EFI_RTS_TIMEOUT;
++
++/*
++ * Set by efi_native_runtime_setup(). Paravirt (Xen) and x86 mixed mode
++ * install runtime service callbacks that bypass efi_rts_wq, and with it
++ * efi_rts_timeout.
++ */
++bool efi_rts_native __initdata;
++
+ static bool disable_runtime = IS_ENABLED(CONFIG_EFI_DISABLE_RUNTIME);
+ static int __init setup_noefi(char *arg)
+ {
+@@ -156,11 +173,43 @@ static ssize_t fw_platform_size_show(struct kobject *kobj,
+ 	return sysfs_emit(buf, "%d\n", efi_enabled(EFI_64BIT) ? 64 : 32);
+ }
  
- 	ppp_release_channel(pch);
-@@ -3603,6 +3607,9 @@ ppp_connect_channel(struct channel *pch, int unit)
- 		goto out;
- 	dev = netdev_from_priv(ppp);
- 	spin_lock(&pch->upl);
-+	ret = -ENOTCONN;
-+	if (pch->file.dead)
-+		goto outl;
- 	ret = -EINVAL;
- 	if (rcu_dereference_protected(pch->ppp, lockdep_is_held(&pch->upl)) ||
- 	    rcu_dereference_protected(pch->bridge, lockdep_is_held(&pch->upl)))
-@@ -3652,7 +3659,6 @@ ppp_disconnect_channel(struct channel *pch)
++static ssize_t runtime_timeout_show(struct kobject *kobj,
++				    const struct kobj_attribute *attr, char *buf)
++{
++	unsigned long timeout = READ_ONCE(efi_rts_timeout);
++
++	return sysfs_emit(buf, "%lu\n", timeout == MAX_SCHEDULE_TIMEOUT ? 0 : timeout / HZ);
++}
++
++static ssize_t runtime_timeout_store(struct kobject *kobj,
++				     const struct kobj_attribute *attr,
++				     const char *buf, size_t count)
++{
++	unsigned long secs, timeout;
++	int ret;
++
++	ret = kstrtoul(buf, 10, &secs);
++	if (ret)
++		return ret;
++
++	if (!secs)
++		timeout = MAX_SCHEDULE_TIMEOUT;
++	else if (secs >= EFI_RTS_TIMEOUT / HZ && secs <= MAX_SCHEDULE_TIMEOUT / HZ)
++		timeout = secs * HZ;
++	else
++		return -EINVAL;
++
++	WRITE_ONCE(efi_rts_timeout, timeout);
++	return count;
++}
++
+ extern __weak const struct kobj_attribute efi_attr_fw_vendor;
+ extern __weak const struct kobj_attribute efi_attr_runtime;
+ extern __weak const struct kobj_attribute efi_attr_config_table;
+ static const struct kobj_attribute efi_attr_fw_platform_size =
+ 	__KOBJ_ATTR_RO(fw_platform_size);
++static const struct kobj_attribute efi_attr_runtime_timeout =
++	__KOBJ_ATTR_RW_MODE(runtime_timeout, 0644);
  
- 	spin_lock(&pch->upl);
- 	ppp = rcu_replace_pointer(pch->ppp, NULL, lockdep_is_held(&pch->upl));
--	spin_unlock(&pch->upl);
- 	if (ppp) {
- 		/* remove it from the ppp unit's list */
- 		ppp_lock(ppp);
-@@ -3660,6 +3666,9 @@ ppp_disconnect_channel(struct channel *pch)
- 		if (--ppp->n_channels == 0)
- 			wake_up_interruptible(&ppp->file.rwait);
- 		ppp_unlock(ppp);
+ static const struct attribute *const efi_subsys_attrs[] = {
+ 	&efi_attr_systab.attr,
+@@ -537,6 +586,11 @@ static int __init efisubsys_init(void)
+ 			pr_warn("unable to register efi dynamic sysfs interface\n");
+ 	}
+ 
++	if (efi_rts_wq && efi_rts_native) {
++		if (sysfs_create_file(efi_kobj, &efi_attr_runtime_timeout.attr))
++			pr_warn("unable to register runtime_timeout sysfs interface\n");
 +	}
-+	spin_unlock(&pch->upl);
-+	if (ppp) {
- 		synchronize_net();
- 		ppp_release_interface(ppp);
- 		err = 0;
++
+ 	if (efi_rt_services_supported(EFI_RT_SUPPORTED_GET_VARIABLE |
+ 				      EFI_RT_SUPPORTED_GET_NEXT_VARIABLE_NAME)) {
+ 		error = generic_ops_register();
+diff --git a/drivers/firmware/efi/runtime-wrappers.c b/drivers/firmware/efi/runtime-wrappers.c
+index eea4f32e64741..91f0c6bc2d1a5 100644
+--- a/drivers/firmware/efi/runtime-wrappers.c
++++ b/drivers/firmware/efi/runtime-wrappers.c
+@@ -118,14 +118,6 @@ union efi_rts_args {
+ 
+ struct efi_runtime_work efi_rts_work;
+ 
+-/*
+- * Upper bound on how long we wait for a single EFI runtime service
+- * call to finish before declaring firmware wedged. Chosen to be longer
+- * than any plausible legitimate call (including UpdateCapsule on slow
+- * SPI-NOR) while still bounding userspace wait time.
+- */
+-#define EFI_RTS_TIMEOUT		(120 * HZ)
+-
+ /*
+  * Set when __efi_queue_work() gives up waiting for a call that is wedged in
+  * firmware. EFI runtime services are disabled for good at that point.
+@@ -406,7 +398,7 @@ static efi_status_t __efi_queue_work(enum efi_rts_ids id,
+ 	}
+ 
+ 	if (!wait_for_completion_timeout(&efi_rts_work.efi_rts_comp,
+-					 EFI_RTS_TIMEOUT)) {
++					 READ_ONCE(efi_rts_timeout))) {
+ 		pr_err("EFI runtime service %d wedged in firmware; disabling EFI runtime services\n",
+ 		       id);
+ 		WRITE_ONCE(efi_rts_abandoned, true);
+@@ -697,6 +689,8 @@ void __init efi_native_runtime_setup(void)
+ #if IS_ENABLED(CONFIG_LKDTM)
+ 	efi.lkdtm_rt_test		    = efi_lkdtm_rt_test;
+ #endif
++
++	efi_rts_native = true;
+ }
+ 
+ #ifdef CONFIG_ACPI_PRMT
+diff --git a/include/linux/efi.h b/include/linux/efi.h
+index 3ac5befcfbc05..2d4e3a0d22de9 100644
+--- a/include/linux/efi.h
++++ b/include/linux/efi.h
+@@ -1299,6 +1299,8 @@ extern struct efi_runtime_work efi_rts_work;
+ 
+ /* Workqueue to queue EFI Runtime Services */
+ extern struct workqueue_struct *efi_rts_wq;
++extern unsigned long efi_rts_timeout;
++extern bool efi_rts_native;
+ 
+ void __noreturn efi_rts_park_worker(void);
+ 
 
 ---
-base-commit: 651456dcd86b1c066076ab895490e8557e2dcf9e
-change-id: 20261213-ppp-fix-unregister-connect-race-0ba40e8cb792
+base-commit: 3761befb80e3ddb736357aee306e09410a97faef
+change-id: 20261211-efi-runtime-timeout-438307be0dd3
 
 Best regards,
---  
-Slava Birin <slavabirin1@yandex.ru>
-
+-- 
+Atish Patra <atishp@meta.com>
 
