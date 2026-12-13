@@ -1,65 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168192;
-	b=C0E8D4haXgt6EpdWdYK6UBSx7Y9oYxGamqBTqbjlCGE3kKFwBdbaR7o+v/XymyPimXgO
-	 xGxUy8lOr3NmwZnkaKiZN6MyS1tiK7OoTRXPNiSWVZOuxnzzt/j3CN4f7U7G6FZl+ss2U
-	 8pH/IxGBTP2i0XlXWzXCcKfHkIMn21HGeEqEvFpPTeaClIXr3/ZH0pjsv8Km12HSa6r5y
-	 myUfH5Z29/FyH6qvXyXzLPbCCUrf/kbkanTYz9TcQOMMOmnv7/ysioPsW8ySEKSK+Rp80
-	 qI31Y3SpF4RFCGtL5hCCDB8k8p45VHWaUZyv/CNge45Xt+IxHtZbf/8/ITNK+ZZzZoQ==
+	t=1797168194;
+	b=kqE/KGfR1mBu16npOUP055kaCzysaPUbsRIUNRQZSYJzh0GEgS84uD6NuYA5SaJVIFy2
+	 z5pfCYDDRElaMMceTpsD0VI8NNaZXM1ymEEKSjyXKOUKK7FyEFYIPpWO2pqfLbkQdz9MY
+	 DjgZAd7mm/wnme0NLC1Wms1Jvjn/1d1nwC73ICsB/8HG7EK185W7VFcp0vw/DaUOqgSfK
+	 CkOORHWLDshKxZYv/RMnhfaY8LuRqN4MzgZOv7w5rcBJEIdJJdBKEdmbN2y4XSQsn3f3a
+	 KKuIXj6zJu1XeJUaqA3Z6eboS867xBLnpcwXHHmfpl7/qTPmSU6KFgg5D3ni0fB30Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168192;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797168194;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=vUyDZcM0sK42vlMf0rKjglyLqTW5MvOcMDyZkEP/xso=;
-	b=ZmVxXzUhphfDOZ4cSq7kX2SLFVHWijXx9Xp8GlTpg1p+Qr5ftV4JOAopJ2WoUBm3eE+z
-	 QxYKJYUsCxlQsXF3e1jDzatwVZEqmvIzlk2hz7NZJE0jgKkA53aqEhttDC3FMAVE8in3A
-	 iQ1Gy1E5yUgoBomeN9lRLN2lWlKX7uusYn9o/V6MKbcHavfCgLl9aBBsCzuKEDXsYOft0
-	 uFVpi7ywS2GAw9SDgCoipLsp/fnxn1rc3GATHjgzGcSYYIOp3szWp4VQR6dCli3JihNVN
-	 MsocZPCPg56vNKrEMik8F1oCzgSBXryLMf5MQ9IRbzLLgkRtl2y28RwCdHnsmxZ9Etw==
+	bh=b6DeeCHwF37lqDCBSxlT9rmf3lnzs6L5Dfn/bXkF9iY=;
+	b=tEdGITJwNJWCS3pTW+STzw0X1/S8ANAWAW0Kt2B1/490w7i7mLI6P2d9/Dw0tfv5/3z7
+	 m4mEoz6fkOtJhWq4LwwyqWNQxxlRFyp5xfQzTsP+jCCYJ6+PRlITtZjjHOW9FlXc85Nrg
+	 4b01zOcA5yqzzUH1IIey+hWxEpFYGImZf78bVXBnuW0UdqaSTKkjaGF1ctZ39WpM7csZA
+	 XBin9L3Lh6z6IjXi0FodbW9ch6HswUnE2qcniiEFLCUTZE+zE1H/1IhOpBmlvPMzBBecS
+	 muiDtjLmj76Osj+zlG51kGhy+CezmRl/i2bIHEvb/94osFlC1wy2GJqdp5a8p8M5D7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Df3plT2m;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CIDTx5dH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A6B6606A31D;
-	Sun, 13 Dec 2026 13:23:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D704606A32E
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:23:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Df3plT2m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 912E21F01562;
-	Sun, 13 Dec 2026 13:23:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CIDTx5dH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9B711F00936;
+	Sun, 13 Dec 2026 13:23:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797168192;
-	bh=vUyDZcM0sK42vlMf0rKjglyLqTW5MvOcMDyZkEP/xso=;
+	s=k20260515; t=1797168194;
+	bh=b6DeeCHwF37lqDCBSxlT9rmf3lnzs6L5Dfn/bXkF9iY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Df3plT2mpIovhm/gsjL0fpgNpcwpBBk0qwXqzwWdIzUjAQR5Ok32LHUtk0UzOrTW8
-	 N0oKFsjRB89ha5R+AGWYkemuntKg4uXaj3rjVPgZgic5KwI+iV7A7NYssDtsj2pLfQ
-	 8hp/l1Cyv/1eWRbokgDj6nBpv3g4a9YHS9REKopMmA3knfDUk4Xs5GQ+CmtvjeDPZK
-	 eDm9t/piztl/8bzxdva7neZamU3b066hAOlfMU/uDXx1zASt5QbWcFvQOek/x+71bm
-	 dMR36rK17fPfLywaE6jEqBl5l4yQkuE/lDKYi6Q25CqABkASpqIdMEZ8Q/muEWI8uV
-	 lAJVK+VgGJ0mg==
+	b=CIDTx5dH51xqks4m12cXT4C2HwafJT8b8YUtsQuibzijgckY5ZKsDg9Y8dmg1H289
+	 jvcCQGXWSoI1S8fUllmOklgAHNoKuIDergw0uUsPSCOny+GNGZOU82C0LFExwxSYx7
+	 b4vWgGrdqzZuepRiA3pD1sHM08AU0H7CDviDN3sH/HCxpva0sOhfmr8wbg6EJU/LJr
+	 SxesFlJq/7Mk2fndMHhklFEGX+XIuw6uV32/zkit0c0nXWwtMb1rVXL9IqjTbRGIZ3
+	 2r23zZ3tU0ne1AuEvzEHvlEkwwFAtx50yvv1rTEDuHwT1kbVSyJW3eCl8W5ezcPLEZ
+	 MYNjgSDLZPM1A==
 From: Will Deacon <will@kernel.org>
-To: Juergen Gross <jgross@suse.com>,
-	Ajay Kaher <ajay.kaher@broadcom.com>,
-	Alexey Makhalov <alexey.makhalov@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Thorsten Blum <blum@kernel.org>
-Cc: kernel-team@android.com,
+To: catalin.marinas@arm.com,
+	Bradley Morgan <brads@mainlining.org>
+Cc: mark.rutland@arm.com,
+	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	virtualization@lists.linux.dev,
-	x86@kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RESEND] arm64: paravirt: Mark steal_acc as __initdata
-Date: Sun, 13 Dec 2026 13:22:35 +0000
-Message-ID: <179711413515.3210660.17033175022576803815.b4-ty@kernel.org>
+Subject: Re: [PATCH RESEND] arm64: entry: drop the unused tmp2 argument of mte_set_kernel_gcr()
+Date: Sun, 13 Dec 2026 13:22:36 +0000
+Message-ID: <179711419957.3217218.8984086195684698537.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261112193513.2655-2-blum@kernel.org>
-References: <20261112193513.2655-2-blum@kernel.org>
+In-Reply-To: <20261007185512.2.mte-tmp2@mainlining.org>
+References: <20261007185512.2.mte-tmp2@mainlining.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,16 +66,20 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Thu, 12 Nov 2026 20:35:14 +0100, Thorsten Blum wrote:
-> steal_acc is only written by parse_no_stealacc() and read by
-> pv_time_init(), both of which are __init functions.
+On Wed, 07 Oct 2026 17:45:01 +0000, Bradley Morgan wrote:
+> mte_set_kernel_gcr() takes a tmp2 argument the macro never uses. It
+> used to, the body passed \tmp and \tmp2 to mte_set_gcr, then
+> commit 82868247897b ("arm64: kasan: mte: use a constant kernel
+> GCR_EL1 value") swapped that for
 > 
+>     mov     \tmp, KERNEL_GCR_EL1
 > 
+> [...]
 
 Applied to arm64 (for-next/misc), thanks!
 
-[1/1] arm64: paravirt: Mark steal_acc as __initdata
-      https://git.kernel.org/arm64/c/9b5774b0ac11
+[1/1] arm64: entry: drop the unused tmp2 argument of mte_set_kernel_gcr()
+      https://git.kernel.org/arm64/c/acfbf6869f80
 
 Cheers,
 -- 
