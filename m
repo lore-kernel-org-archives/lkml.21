@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797194026;
-	b=bP2ALRywqw0TZy3iWNrCiEz2dWsZ7mN/ofnCvIonaD+GDYLhuPeFaX+aH0D7WsQFRiW0
-	 1jpHmS/uBvQpcCi6YgRSenlFiXBpAXnG+qvX2UZ/oHLVGNZcUx/i9FYMirUqSsDMf38pY
-	 VMJnLFCZPH+HLLTU8A2dyXPEG6BIQvVUMCCXWwffsmbYEcXRtvHwS/5wa3o2AimtuIe1e
-	 7hFo4SSUPWoaRTwaDjlSXx/ToeSG0x5GShNhrbpLK9KivLFOOcXEuLaRv+rE/h+J0kaMQ
-	 iECwn/XwaaK8Kvx3dvZ7zRBd5TvplWYickmHe2n0S12boWfEaS1QwSzgVKSwrnBbQdg==
+	b=T6uBzqMwM74weF5oA6nd0Qj0BQKNciXDOUm9ESLA7ZT8wouojkOp3II3wDUp0bt4T0Y9
+	 /FeWOhul4AT6/6IGI7TiPNCI5zjkY3ZpvIQYdH5qeZ8kTIWvrx4crUhk6xDq3EctoqP+M
+	 mS6rlrB/tL9tDDy7glCVyYn9xU0MBSlpDA2qLJFy3bxcDYGJy0zhBiz6KIZhrZY9yQtNM
+	 mSCpIRlZN+4+s9JcbrMEt0rlmP77frkcSqPy7WiDc2+YShw7stLh3uH0hd3futVrWId6A
+	 TxcGoK0J/xThynla4LdRLmZsw4dD77odDi99C9vTA9JCU4Injayp6PoSfovXYjxplhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797194026;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:MIME-Version:X-Received:Date:
 	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
 	 Subject:From:To:Content-Type;
-	bh=uQ7WTQ9hx3F4eCyY9hNWrdC7baJSTMB8Ewz8oI2MPlc=;
-	b=ZEeqyYtBIRJN0TBuGGaVZTVz8x56mXNN56jPxqgH7FBEl4tGiEcSGIMvoHTFrqTAUzf1
-	 bsJ6QEQN8sUyUqAI3kZj5Pj2M2dUJ4RF0jtaVNFdo5Hj7GsKstBascGAKTMKKMnb6LUeV
-	 D+FbVEmuIJkLYuEcXDrr5SZPw4OkqdVP3Ori/xJ4XEhRnW1Z3rlu1pQxqh/a4yjK9B0+U
-	 uL+7rQq101kW4P/k2a9rDOQE+0VxaaU/a1eK161Wl83wbBDfmV2219PgNxmGN7a+sA+uO
-	 9aPuvRBa+XMWzG8kCvmVTPu5r6Kk0K0YgbJIhMHtleCtU+kNfNWmTsf0cg28QP4Kshg==
+	bh=ME+0k3RNRDTKIbu8muZvqQ32BHnlSpyQvXdwfkGgczw=;
+	b=PYlCBFjTy7MyCZKpGql77AzxDVCdUZU/gYq3RpYU16qfMRZ2dLiVl6j/ep6eMrNKe233
+	 qYsxkY3xfeA+JavSxLxkQxQZgUoTmigENZi1cwy9BpzeCoxzHgGQxYrM4mkIEVWQF7ltw
+	 x1WTtku5e4Ul1K9hUeZ86XUYPCyEj3qAoFLoHH5EZR82pJMAw+OvJBmn4mWf+ToW4UGCh
+	 64CkC1hkgoai6eg7gwtCwDDodne7dr+LtN3syvH0VEonAac12uYKQAJ3P/YxMA2tdwb1u
+	 +JPeSZZVECBHjgpMfzF0WMa5rYTgpdZ1YFyTdMyjfKHFX3fmbyMgeEceLhKAbQQ98Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=syzkaller.appspotmail.com;
 	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	arc=none smtp.remote-ip=209.85.210.69
+Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E3A5606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A4D2606A32D
 	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 20:33:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E3A5606A329
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A4D2606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-5735cd94235so2624241b6e.0
+Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-84c4dce8182so2918918a34.2
         for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 12:33:46 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797194025; x=1797798825;
         h=content-type:to:from:subject:message-id:date:mime-version
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=uQ7WTQ9hx3F4eCyY9hNWrdC7baJSTMB8Ewz8oI2MPlc=;
-        b=RDBsIOEAkv37yjPLbdjGTqHLFgVfPm1+yE0KPTsIx6/qhoEfoPfIi7xFFl/Nd+1Y+j
-         ihjz3vGDX7+BQtO3hYSx3CdQTA0QFSqZFVnECk8G9oyEySd/WMBTXU0+OWm1Tn+RzSWN
-         b5QZPNCYl/3epQo/xeLQyzyaelwJeOOZ4L4vP6Hq/v0+6yZ5mfykkjADTUm5UGIxeDF3
-         UZNhKiHZiHHAaou9RoiWQXlaWfu1tTruLnk1fQAk14q8CTHeiLcApwXaSTNyV3H3kQxG
-         dABm2hKio4jH20+0R+MmKxMQruSR0Zx+WpQFRX+Yc6cD8M9AZP/UKxfPSr8oJjnVo3NI
-         DDiw==
-X-Forwarded-Encrypted: i=1; AL+hErFDh2KhVAY6GN5OkL/mSEsLrGlmWcMsf40V9xDs1Q448fpVguXC9rVHxU8LG0SobKkIu9ka5A/CXmRnRug=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+y9iizqS5SfafKiLDNPqpR7ZLVW0Ne+Nkwx5+6Z7j+OjLat0qY
-	FqLQmJQfiAB8QYL2+HmUiTplwGvjkmHFTKtObAZ8K2OW9PkRQ6hTybL2Yj7BjDdBA3P5s90vaTM
-	xs75wgUAV41nU180nDVE3qgtTCtHpmIA/vKW3x1ueh2xG7yswhrVJBzfFK5w=
+        bh=ME+0k3RNRDTKIbu8muZvqQ32BHnlSpyQvXdwfkGgczw=;
+        b=SERvnDfuCnz+spRXpHIJE2FsA7c3CAqP3fYLhCzQKnnCslKTODoZx3NuBh1360sQuC
+         79CGms7OR7fZmb5KYZppnpC+sZPtqXn6fEnnpcTjRB81znb8BGF5CHOWmEG/oF04CQar
+         Z9rkqMijLRDbJp/Wa5pb/5SZ3sYPt/K9ocPLS0vmIPkrEUTf1H3oQqYGhNhOxzMqVVOz
+         QaqBWnwbqrZ5CUn+/vz5rMHACMwTLcckv0jj//grPAr854ks329DFNKBFS1nOG4sKunN
+         0mPZOINFLpJtOhmcXRhgSg/q5rR5CLr0C82iWyWIguSTlRRO1jtwN/rzDPkDPCXXT9WR
+         dpng==
+X-Forwarded-Encrypted: i=1; AL+hErHFE1Pcla+5Am489iYx+uGHmMhClSxIjwhoQJ5zUbgT+sZsP1aoqN6EFA+/TWJ+n2yVmT0dGWFyCko96M8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+h2bEx5GaEFQICal33sUxR7fmhVTtapwAyuqu538m6Vme4VNhO
+	0IiskdZcAjMimNNCGo//B0UxnjstAcFXTvmSqHLscJle0HC21S4yh3IVUOisXzRMK1Ggdb+NiWK
+	QQGqt51C8yI7l5oCrWvzTfLj3HmpiJDwe+e2KoCSxr9RAUGUhV1PmGuoqyyE=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,52 +58,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:2204:b0:57e:b6f5:3ebb with SMTP id
- 5614622812f47-57fe97cdbfdmr6755804b6e.6.1797194025446; Sun, 13 Dec 2026
+X-Received: by 2002:a05:6808:c1ba:b0:572:e8fb:2125 with SMTP id
+ 5614622812f47-57fe99bc2bamr6066497b6e.20.1797194025723; Sun, 13 Dec 2026
  12:33:45 -0800 (PST)
 Date: Sun, 13 Dec 2026 12:33:45 -0800
 X-Google-Appengine-App-Id: s~syzkaller
 X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b1f0129.77af066b.f53e0.01b0.GAE@google.com>
-Subject: [syzbot] Monthly fs report (Dec 2026)
-From: syzbot <syzbot+liste7e8001801d9d65bdbe8@syzkaller.appspotmail.com>
-To: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+Message-ID: <6b1f0129.77af066b.f53e0.01b1.GAE@google.com>
+Subject: [syzbot] Monthly ocfs2 report (Dec 2026)
+From: syzbot <syzbot+list3a1ae89af8a0fe5ffbd2@syzkaller.appspotmail.com>
+To: jlbec@evilplan.org, joseph.qi@linux.alibaba.com, 
+	linux-kernel@vger.kernel.org, mark@fasheh.com, ocfs2-devel@lists.linux.dev, 
 	syzkaller-bugs@googlegroups.com
 Content-Type: text/plain; charset="UTF-8"
 
-Hello fs maintainers/developers,
+Hello ocfs2 maintainers/developers,
 
-This is a 31-day syzbot report for the fs subsystem.
+This is a 31-day syzbot report for the ocfs2 subsystem.
 All related reports/information can be found at:
-https://syzkaller.appspot.com/upstream/s/fs
+https://syzkaller.appspot.com/upstream/s/ocfs2
 
-During the period, 0 new issues were detected and 0 were fixed.
-In total, 30 issues are still open and 651 have already been fixed.
-There are also 26 low-priority issues.
+During the period, 0 new issues were detected and 1 were fixed.
+In total, 16 issues are still open and 63 have already been fixed.
+There are also 3 low-priority issues.
 
 Some of the still happening issues:
 
 Ref  Crashes Repro Title
-<1>  15735   Yes   VFS: Busy inodes after unmount (use-after-free) (4)
-                   https://syzkaller.appspot.com/bug?extid=d569e274f46ca86f78fa
-<2>  12574   Yes   KASAN: use-after-free Read in hpfs_get_ea
-                   https://syzkaller.appspot.com/bug?extid=fa88eb476e42878f2844
-<3>  8844    Yes   INFO: task hung in __iterate_supers
-                   https://syzkaller.appspot.com/bug?extid=b10aefdd9ef275e9368d
-<4>  2010    Yes   INFO: task hung in lookup_slow (3)
-                   https://syzkaller.appspot.com/bug?extid=7cfc6a4f6b025f710423
-<5>  181     Yes   INFO: task hung in vfs_coredump (2)
-                   https://syzkaller.appspot.com/bug?extid=6ed94e81a1492fe1d512
-<6>  80      Yes   UBSAN: shift-out-of-bounds in befs_check_sb
-                   https://syzkaller.appspot.com/bug?extid=fc26c366038b54261e53
-<7>  47      Yes   KASAN: slab-use-after-free Read in lockref_get (2)
-                   https://syzkaller.appspot.com/bug?extid=227dbc9afd022922d624
-<8>  31      Yes   INFO: task hung in writeback_iter (3)
-                   https://syzkaller.appspot.com/bug?extid=1e3ff4b07c16ca0f6fe2
-<9>  11      Yes   KASAN: use-after-free Read in hpfs_count_dnodes
-                   https://syzkaller.appspot.com/bug?extid=7d1563afac6cb196a444
-<10> 8       No    possible deadlock in uvcg_format_bma_controls_store
-                   https://syzkaller.appspot.com/bug?extid=50560f9ba016e97e2023
+<1>  435478  Yes   possible deadlock in ocfs2_try_remove_refcount_tree
+                   https://syzkaller.appspot.com/bug?extid=1fed2de07d8e11a3ec1b
+<2>  50091   Yes   possible deadlock in ocfs2_reserve_suballoc_bits
+                   https://syzkaller.appspot.com/bug?extid=5d516fba7bc3c966c9a9
+<3>  20088   Yes   possible deadlock in ocfs2_setattr
+                   https://syzkaller.appspot.com/bug?extid=d78497256d53041ee229
+<4>  9618    No    possible deadlock in ocfs2_xattr_set
+                   https://syzkaller.appspot.com/bug?extid=ba9a789bd1f4d21fcefe
+<5>  6342    Yes   kernel BUG in ocfs2_write_cluster_by_desc
+                   https://syzkaller.appspot.com/bug?extid=18a87160c7d64ba2e2f6
+<6>  604     Yes   kernel BUG in ocfs2_reserve_suballoc_bits
+                   https://syzkaller.appspot.com/bug?extid=fd05de09d1267725aa95
+<7>  481     Yes   kernel BUG in ocfs2_dio_wr_get_block
+                   https://syzkaller.appspot.com/bug?extid=f8b081be889b639423bb
+<8>  306     Yes   kernel BUG in _ocfs2_free_suballoc_bits
+                   https://syzkaller.appspot.com/bug?extid=2d6d9df993967dde8297
+<9>  38      No    possible deadlock in ocfs2_xattr_set_handle (2)
+                   https://syzkaller.appspot.com/bug?extid=b4732eab3dcd27c32ae6
+<10> 74      Yes   kernel BUG in ocfs2_populate_inode
+                   https://syzkaller.appspot.com/bug?extid=779d072a1067a8b1a917
 
 ---
 This report is generated by a bot. It may contain errors.
