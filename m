@@ -1,64 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797150503;
-	b=lNJ9l8lFcQOdhU8JEJw/yokqfJonSY3ldOb4SvFkv08uzSPI1Js8CBgnNObdtYcz4TM0
-	 C9EcPLBejiL3VhpvkK2+JplaQsknEZxOL2qWeDApi183Ml4NTXExu7pfT2WIoULom4pbl
-	 sfJ7xjjfinKwEoWrVgBCyW5E16+oD181sAsv+jP78vlisZQsA59YpC4PHc+KsZwvFJu1w
-	 wyyIgDdWXJCrSh5jy4HW7dGlEptslYzCLCWgg9askKNaoFehfOrRcPK6g1jyOe0A74SZQ
-	 sRMopwaWC4auAzshRujIHu3Xnaz0uLNimhbaGFBOklU2P5JWOfRyeRMh/uPYgJv5ydg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150503;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	b=PtlM/W2v/DLbtOzAA14h0nhd2oKDi/3WTfmr2MJOI1tgbuJMmNML+ZyQsZvVxYOpvixM
-	 5QQk60qVVQ8Ft8iOZSeJgEQ4GsQtNISt8U6SSzOa505CjqphgNbQ6G6gsczAKGlmOF6WK
-	 Mm9LwTz4DsIxHr5HvqWASY792AsLZGCEl0PHj8HjTl3iyLN+ehB7jJPeKqd3sDAsZvZ+A
-	 bROKMYOMYeWPZPYe8MolEZaYJpGtX3BBZ0sZIt5L+gJgvz3DiGaQtHM4JLSIZU5N53BSt
-	 BWFLdjMBUmrnQGfVDOhicsDjNRTCoDnURtFWib4dboxf9obEsjvkGw1sDtd4htofUgA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQTYI8Xf;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797150770;
+	b=R5jDXGpokqbdbPDBLL51J6oUtrbsbp4djQLrwER9V7/tdbIZ8qzYHK/8H+vUYdUwV1sz
+	 cmpKbSEqpLxsAwhXA7JTc6x2PGlvs6vYNv2usGyKOWpNLFJLAkfjaiKldrpBEJqJpedOT
+	 b09EUQpoB+U0E8oABETstvq8Z40Ih5E8Pb8aY9KQG+K9zh4aiN9AFLp8Qz6mPrsHccWyL
+	 VIiKTulZTpxoPZYL/DcQH8z9wTnn/5MCXN5NLHlv5Zfzkv82SzssUbqYBPeDnhGP4hdrY
+	 lDayZJPHvT6w1fwci/jtlP54c8fJdj10F10L+PMtHq2/D+XckpU9k4dzBl0Yet1lhcQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150770;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PGmjEjIt2BpIplyLWR4EgGLuDrYZG7Kkip7QrqdcJtE=;
+	b=4e4/GxylXqhBv3WSjxP4HHERHx46Huod7Gp8rDGxqmU/qk4tA6TCdPQh3pcxz33cnG9s
+	 k7wkYUc5sLBVq08gOBSKCEzOcfEvzptUkYFH0Ta/A5FBZnQfBmGCiWqd0EDzRdNIESgjY
+	 iwU8NIynBGVDgnBhGbOpYlLFTdVHDBTSRfaE8AzVrys05Xs2xq3FTTwUf785V79rOdeft
+	 MqH51KLTtBmvCNLyHqDfJ0sq0M4yaLpEfVQCjhkO9r11lPvq14Jj7kfBBq9nFHcOBM9GA
+	 /U1Bu5Z9ZCFrLnTUYlb9bQ58uPdll4VEtpzPzKb1eMQOaZFdDugClB2wL6UuIEUMXZQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yz465NZ1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75C90606A31D;
-	Sun, 13 Dec 2026 08:28:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68A31606A31D;
+	Sun, 13 Dec 2026 08:32:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQTYI8Xf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 371F91F01562;
-	Sun, 13 Dec 2026 08:28:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yz465NZ1
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797150770;
+	b=cR/vLSnQGTn6Uww6vuXoxhEWnzi7QqLcd3eK9eRXFHZrWOtmwoktNGl95mVXEflM9m6s
+	 cCzteFAQYDyn5w4ySInH4u4aP0V+xZi9iGrNq2TV1HKMO2pOaIvrvwbGOwLB8Hc5XAyuj
+	 oY7eEfN3Ix46Lquere+/0dLnn5rkgAw4xEmxwwNTd2abwHIzsb5d0R1I+jJN4LmgA4cdO
+	 lTyAW7hRMh4yz/nz6qi1pnxGJdzVR/Z34qvMwr0AWCja0974nFATP6lIJSd/28mPepPJI
+	 ZbOwierCPiVw97dcwZicb04UAwPtEEVGlQTuMBJqdZfOcxqLoMFncrNxBCXKxTdhPEQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797150770;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PGmjEjIt2BpIplyLWR4EgGLuDrYZG7Kkip7QrqdcJtE=;
+	b=e6V17+eZlcSL9nMRw6+Jce5KlS1wS/tgkeo1YjrvJQQNawH1JmqkjPC6XzqqFNozqjeR
+	 jhk/1+pfIBW/nIPFovUw3yldkPPqrJqUrEPClAb1uz1X/KblYOHCxLRVFb16WPX5DX9fm
+	 k6/vZXSQ/f0MFY0RQIb7RVheoZFokb4SVP/vIiNiNb57QZaxt+6rG5hi13TY/e2BVjWxY
+	 ExWJB+VYwDU3zxE72HREjLTvHNh5oxoEXYxs0jqbFk/pPXXn/VrAMKGIhZ4GYBuZ4enlg
+	 fkDAPkRpxN+71513n4QtfCCJelpBcoUphcmyla2Y/lmwQhwGcSq/R9+G3fiiX06Mxig==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 81E451F00936;
+	Sun, 13 Dec 2026 08:32:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150503;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UQTYI8XfO2fRd7Ofu8LR0fNNmJeB6GXf+sWlbxvicDb5mwWX5l4VJn9ImodOG2qcy
-	 6EauW9lW9VGOPCKx741GJJ+DsNtMlG2vz1ohVnXOC/qld9ZYA8sm2KCAy1GOl+tTsd
-	 vRe29WTPjrjtMOipx2EfRKjGKCvkiU1YDxwEE0xE0ia4GCReNxNcR9duzZUoZ7zaZf
-	 UrYlBWV8Emwz6cfEY0NiM40IfFSdmPcdoPgK9u9YeLA0ylL2trNG/RoETInGH+1wlO
-	 qMFrI1AL9OZKQukiNuqmqvn+Xt7snwA8fzYZxyEpFRJyYGTNm3SCkOmDayYrGBl3t2
-	 Z2y7YqETkhaHw==
-From: netdev-bot+sinfo@kernel.org
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Niklas =?utf-8?q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
- netdev@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- Paul Barker <paul@pbarker.dev>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
- Sergey Shtylyov <s.shtylyov@omp.ru>, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: 
- Re: [PATCH net v2] net: ravb: request the IRQ after driver state is ready
-Date: Sun, 13 Dec 2026 08:28:21 +0000
-Message-ID: <179715050169.3294.14621469609609113411@kernel.org>
-In-Reply-To: <20261213-b160-v2-v2-1-fc74efef1115@stu.pku.edu.cn>
-References: <20261213-b160-v2-v2-1-fc74efef1115@stu.pku.edu.cn>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1797150770;
+	bh=PGmjEjIt2BpIplyLWR4EgGLuDrYZG7Kkip7QrqdcJtE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Yz465NZ1PUtMBpOdflvXXNuEIhrDcgCkf9vE945yWeNhBGpPUPOJinIdSqVN80syV
+	 G6HKoWN+tw2iLky9RZhhbuV0KAQo4tCdBiFDoOTYCLHUVwHFB24Dg53rlmQrPcqTKm
+	 ksGy5quUUCG3Mbr6NxDihofZFKPi+zEaEZq8Tloz2DCSci+N7WISI/nPCHwWR8Bpoo
+	 DIaCsY9N8pkThDn+xWJQn6gAG3hi+vPGia0lkCa9xIRVMvK9rnjKIZpXzreGlI8zxu
+	 dVYVBWJ5mud7QxpfR5s7uENUmFls8oWZ18NLeV/mzzBLhoqkDSoh2Wla+X+NrufuyA
+	 xKuHFB4Le+xvA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D374453277;
+	Sun, 13 Dec 2026 08:32:48 +0000 (UTC)
+From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
+Date: Sun, 13 Dec 2026 14:02:48 +0530
+Subject: [PATCH] pmdomain: mediatek: mtk-mfg: Fix the size of the nvmem
+ device
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,30 +83,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-aries-mfg-nvmem-v1-1-9d0f6072312f@yahoo.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QpAMBTG8VfRuXZqG5O8ilwYB0dttCEl7264/
+ NX3/S8I5JkCVMkFng4OvLgImSbQTa0bCbmPBiVUIZXMsH3naIcR3WHJopFaCy1MKfoc4mv1NPD
+ 5Fevmd9jNTN32ZuC+H53BtVFzAAAA
+X-Change-ID: 20261213-aries-mfg-nvmem-b155050b80d4
+To: Ulf Hansson <ulfh@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150767; l=1605;
+ i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
+ bh=yTFVyAgwDqf1IiMSwgKACLt8KvhMYXQJDOHnSIqc+38=;
+ b=h+r1s1/8nyg8DY5+DFuE2eQ3Jfvtyr/RrTnqcyh8cT8XSs5/QVqtF0tyo29AzNQxUlrTG5Sct
+ 3EVn+hvMjeHCHYmnbsEdGV9THZ4S8rbsMv9ZK0iRt6G92CHI9eByc0a
+X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
+ pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
+X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
+ with auth_id=1303
+X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Reply-To: venkat.yadlapati@yahoo.com
+Content-Transfer-Encoding: 7bit
 
-Hi!
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+The nvmem device is registered with a size of 4 bytes, but its only cell,
+the shader present mask, is at offset 0xd8 of the shared memory. The
+nvmem core then refuses to read the cell with -ERANGE.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Make the nvmem device cover the shared memory, as its read callback
+already expects.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+Fixes: aeb6d7c676f9 ("pmdomain: mediatek: mtk-mfg: Expose shader_present as nvmem cell")
+Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+---
+The shader-present nvmem cell is at offset 0xd8 of a 4 byte nvmem device,
+so panthor's read of it fails with -ERANGE.
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+Found while adding the MT6983 (Dimensity 9000) GPU of the OnePlus Pad.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+I used an LLM-based coding assistant to help write and split this patch.
+I reviewed every change and tested it on the OnePlus Pad.
+---
+ drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+index a52e71b3912a..e6e4be81016c 100644
+--- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
++++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+@@ -888,7 +888,7 @@ static int mtk_mfg_init_nvmem_provider(struct mtk_mfg *mfg)
+ 	config.dev = dev;
+ 	config.read_only = true;
+ 	config.priv = mfg;
+-	config.size = 4;
++	config.size = mfg->shared_mem_size;
+ 	config.word_size = 4;
+ 
+ 	nvdev = devm_nvmem_register(dev, &config);
+
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261213-aries-mfg-nvmem-b155050b80d4
+
+Best regards,
+--  
+Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+
+
