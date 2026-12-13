@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797183207;
-	b=HVBkqjTBAEgnROOwkUagR5QZfSFiuYepn/TscLU+dU6IUjC02mRG0CYmqFgyBB/KSzCe
-	 c8b85otLxePi6ZFLrI/1Xve37XOIy8PtbpJM8BoqhUBUy82N6usXr+Q9fP0XngvgTbgK4
-	 cP63TnXYyb1be+2XOozJ62/Php9KplMh7N1emECL1qPrMcmuqFIrTrZYv2rZ/jxYD4iYf
-	 XckQh41mz7zvfZiyuvkcTRy5Ud43cUdCSOO0bMSusb5ucE9z0t/0nHeXv2bAyhbZ1fam3
-	 zuVeLE77qePlEaBLBEG/56DubJ8ifoihDmcetB/ZLcQGgOFK6CGR685HiZS9ktrDp/A==
+	t=1797183394;
+	b=uSCyNX+WN7hUOSv9C7ChurEC+1hy7A7vNRjSE7Cl3E3VvgKrqaMKiwypIF7eFtPqUKNW
+	 aZ1DbmTHgZPNTGKHvu44yYSaN1Xtzd/hR8xMvUJp9QmZrZS9FiGh6DKG1AcxDLixzIbAF
+	 Mxahb8zYpbtHfGIJCgH+awzyzpLD9FPmK7DAdGpN7AW9oBIHi4Rieg0gCvbdSBF6C0ODc
+	 ZFrm6HatXedJhIh80Jw77Xv+Kj/mxjKFN6fkoMEG9D1qyCVzKRAcY0OgWmEuSz/m5sIkk
+	 Bcm29u9K5/FCO5Jx1PN8qmkcjisOlcNmnSoCg8Oe1X/0ktBSkccTUA2s0Y3XiFSozqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797183207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797183394;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=VeA2Ahtv+wykaM3eXaaX9+5DUC4s6/PHiHc1WglQUe8=;
-	b=3tL3fQpDjKgJbpH7WQwlAzsQRHY0VFIADXF/Vs/5QN5tqfVItjsKMaMZ4k/EOvb7qXkO
-	 OiIFRY+dIwivq5r+msuYiq93QP8pzjfTl70h+HSd/7SFWz67C4i7tAQBwISuJs5eUswgm
-	 mSZj22IBdLc9Z01IE4SqAS/6e1CqOVhHiEB8IRSjRFFn1K+1WTj0hpeNUSAb/1gpTgODn
-	 ZcwODj+KMjee299h/0k4rc1JA+cy4y8Mk5+B1ECjX16lNy/WkXdCbXl855cTL9KiGmq+F
-	 SWEjOf3wLaRge6HsCSzJ/mrnLhN4ZFsqYV320WOeFstam39rs2VyO4ewPZ2gYBr320Q==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=HTAqGPbTqFY1oxx5CFmF2e0lSBg3RbnV4Gq6nL7qwD0=;
+	b=WIhg2/2txECi/n0OlRSfGdAlRRJVy5z+HbZEb3w9sEl7jQQLcrilIz75Q5kY9cb/VIhF
+	 0e0xj8Da7/MYVgO1ruBS6PfXwDK0nahRa3KoVTAnk8CeP2uo72HGNfsWqs2SxjNtTPrXl
+	 hrjZ3DpgZG0E3IKMqBo3++7zT0li94hqsJ5LStLYQiepVF3NMvrVeqsAeJe3sHiovvu7v
+	 OkTqySeG342qKngHKFUcrUwADg0Zl9x8f/4vc/hyzs6KfPawYsi9zJ0Ac8OKzZkMaIRfE
+	 pg844bgZguQU3DERbIfqmPml+cZhJYKAQSQiquHXMPCVolCzXb3ou9uwpwNTYRG3MmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFFKbNNb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gfxM2oj2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF75D606A31D;
-	Sun, 13 Dec 2026 17:33:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AE4B606A31D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:36:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFFKbNNb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51DB41F00936;
-	Sun, 13 Dec 2026 17:33:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gfxM2oj2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BADBA1F00936;
+	Sun, 13 Dec 2026 17:36:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797183207;
-	bh=VeA2Ahtv+wykaM3eXaaX9+5DUC4s6/PHiHc1WglQUe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XFFKbNNbFgjw5XsLiaX0O8xKnYnSQxUMLLikEfUGu+31o/8f1y/3IIm1yUS2QSfTn
-	 MEcXGYdBO121VnDQrWpvFIHVaM5iDlfhXUtF0rolnMyS2PB7MPqah/SyzMSUwmJybm
-	 roIuEcaQqiuz0cEYtKzr1nf/ScXt8RZI0wq2g+fRRoCAfH8T+AG4rlI/OBBN3v++dx
-	 pqTX75qxr38jApIie5qzVfWmJRHAsT6SG2VD0n6lrmvpsLv9sneYLPP1SLVNaFyVyO
-	 sMeV9glbpvcUBdCzHt3W3mvyRVlcgsHaRXCzbQC3lSrrAcyuWeGNUlo/y4cJpS7lfx
-	 pzPoZjchgjxuA==
+	s=k20260515; t=1797183394;
+	bh=HTAqGPbTqFY1oxx5CFmF2e0lSBg3RbnV4Gq6nL7qwD0=;
+	h=From:To:Cc:Subject:Date;
+	b=gfxM2oj2BxY7q5aXxJvtXaz5/+rOI0JYMwnROhq3MUqQQQFftRij2vUujT+jisjh4
+	 8ohsLNc06Rtznw8iS/R5LlVQN5MEt+1NXkLGa8fZrhPmNaf66NobFsYFzrc7qNCMO0
+	 tfqgzlJVjlStq81JcEEaCtmheDWaWHl6wIR+sU4aDI0JAhUxwWdiOoCZ0ZEx4GNzqX
+	 NIZ1Jz8JT1AxnVjv/NIsBrQf075QKw34G8hXUm/4Qvn8dMUz5mhMYp0rEPuFpBpTbR
+	 8ihIymZVzJRP12QhJD/YImjEEVySiocpdpGFMQCmJjo/CQkcxPwTdPYwqPCZn4WhuD
+	 uQvUKAVpIoQ3w==
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	Esteban Blanc <eblanc@baylibre.com>,
+	Jerome Neanne <jneanne@baylibre.com>,
 	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Douglas Anderson <dianders@chromium.org>,
-	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH v3 2/2] regulator: core: Defer supply cleanup on set_machine_constraints() error
-Date: Sun, 13 Dec 2026 17:32:46 +0000
-Message-ID: <20261213173303.3561761-3-lee@kernel.org>
+	Mal Nadar <m.nirmaladevi@ltts.com>,
+	Mark Brown <broonie@kernel.org>
+Subject: [PATCH v3 0/2] regulator: tps6594-regulator: Fix external IRQ handler and devres binding
+Date: Sun, 13 Dec 2026 17:36:17 +0000
+Message-ID: <20261213173630.3569645-1-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261213173303.3561761-1-lee@kernel.org>
-References: <20261213173303.3561761-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,84 +60,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When enabling rdev->supply fails in set_machine_constraints(), the error
-path calls _regulator_put(rdev->supply) without holding
-regulator_list_mutex and clears rdev->supply to NULL.  Neither
-regulator_register() nor regulator_resolve_supply() holds
-regulator_list_mutex here, and when called from
-regulator_resolve_supply() under regulator_lock_dependent(), clearing
-rdev->supply prevents regulator_unlock_dependent() from unlocking the
-supply chain and skips unregister_regulator_event_forwarding().
+These issues were reported by Sashiko.
 
-Leave rdev->supply intact on failure so the callers tear down event
-forwarding and release the supply under the proper locking, and remove
-the now-unused forward declaration of _regulator_put().
-
-Also register rdev->bdev on regulator_bus in regulator_register() when
-rdev->constraints_pending is set despite rdev->supply having been
-resolved early, so deferred probing retries set_machine_constraints().
-
-Fixes: 05f224ca6693 ("regulator: core: Clean enabling always-on regulators + their supplies")
-Fixes: 8d38423d9dea ("regulator: core: don't fail regulator_register() with missing required supply")
-Closes: https://sashiko.dev/#/bug/linux-c298f465-43b5-4d9a-a205-248c300f31e2
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+This 2-patch series fixes external regulator IRQ handler type confusion
+and child platform device devres lifetime in tps6594-regulator, split
+out from the earlier batch 2 series into a per-driver submission as
+requested.
 
 v2 => v3:
- - Register rdev->bdev on regulator_bus in regulator_register() when
-   rdev->constraints_pending is set even if rdev->supply was already
-   resolved early, fixing probe deferral retry
+ - Rebase onto latest linux-next and split out as a standalone 2-patch
+   series per Mark Brown
+ - Patch 1: drop the dead empty event_name check in
+   tps6594_ext_regulator_irq_handler() as pointed out by Mark Brown
 
- drivers/regulator/core.c | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+Cc: Esteban Blanc <eblanc@baylibre.com>
+Cc: Jerome Neanne <jneanne@baylibre.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>
+Cc: Mal Nadar <m.nirmaladevi@ltts.com>
+Cc: Mark Brown <broonie@kernel.org>
 
-diff --git a/drivers/regulator/core.c b/drivers/regulator/core.c
-index fe667f56d16f..90566e0d5eca 100644
---- a/drivers/regulator/core.c
-+++ b/drivers/regulator/core.c
-@@ -103,7 +103,6 @@ static struct regulator *create_regulator(struct regulator_dev *rdev,
- 					  struct device *dev,
- 					  const char *supply_name);
- static void destroy_regulator(struct regulator *regulator);
--static void _regulator_put(struct regulator *regulator);
- 
- const char *rdev_get_name(struct regulator_dev *rdev)
- {
-@@ -1667,11 +1666,8 @@ static int set_machine_constraints(struct regulator_dev *rdev,
- 			ret = (is_locked
- 			       ? _regulator_enable(rdev->supply, NULL)
- 			       : regulator_enable(rdev->supply));
--			if (ret < 0) {
--				_regulator_put(rdev->supply);
--				rdev->supply = NULL;
-+			if (ret < 0)
- 				return ret;
--			}
- 			supply_enabled = true;
- 		}
- 
-@@ -6356,12 +6352,13 @@ regulator_register(struct device *dev,
- 	}
- 
- 	/*
--	 * If we have a supply but couldn't resolve it yet, register a device
--	 * with our bus, so that the bus probe gets called whenever any new
--	 * driver binds, allowing us to retry matching supplies and which then
--	 * triggers (re)probe of consumers if successful.
-+	 * If we have a supply but couldn't resolve it yet or still have
-+	 * pending constraints, register a device with our bus so that the bus
-+	 * probe gets called whenever any new driver binds, allowing us to
-+	 * retry supply resolution and machine constraints and then trigger
-+	 * (re)probe of consumers if successful.
- 	 */
--	if (rdev->supply_name && !rdev->supply) {
-+	if (rdev->supply_name && (!rdev->supply || rdev->constraints_pending)) {
- 		device_initialize(&rdev->bdev);
- 		rdev->bdev.bus = &regulator_bus;
- 		rdev->bdev.parent = &rdev->dev;
+Lee Jones (2):
+  regulator: tps6594-regulator: Use dedicated handler for external
+    regulator IRQs
+  regulator: tps6594-regulator: Bind IRQ resources to child platform
+    device
+
+ drivers/regulator/tps6594-regulator.c | 20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
+
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
