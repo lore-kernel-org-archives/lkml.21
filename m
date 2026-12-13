@@ -1,66 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797193026;
-	b=VXGpEU8R+4GWF9QS2qXkwDLzIJK4YCtO8wo7H0PP406AtUk+EFockU8bd33Y3vL2OJSk
-	 36rlPY5+OQaa5ftFprdgUNW0UY7+uc9VIJI8efq7G/EpKbdJX+BfeNSrwMOHQck4Qo2Xb
-	 jf9dimEGu+sVutwWTR5Xj90k723//7/mD33Llzd+a47R42/bdckmudRzvgFF/361OFI4d
-	 gtUltYii9En6j1zZQOLjILTk0w2k/Qf9rDiTa624J/jX4apijPUP0iU2mrQsMS2fJHsC3
-	 +KlDmzeAPGT8+BFAlz4BQzqiLyUuJlXWcbrq2CN54ssQv0yDnCYZG7qAukf/hxsi6og==
+	t=1797193043;
+	b=kHIK/CfEMt3GgdPnZWX6BcyqNKg7y/pQRxuPwHzoQlA0CzxBkmnsAaxMnhWLRY0+QBu3
+	 yUtztiy+1XwMIzAwoOy9jVRBVuMGnutLhWc3SEcOxp7lo/GdWFVD2huZG+1M+JNHm23mt
+	 h/Q8zVAH7fSwbgnb6yGzuAudMh3gRpStBBYn4g+5gC84EvF2m9MppfKrkFlR0FBhHMnX6
+	 NWP2WimGyCAhLYiMG3URz95Q+45t8L1Nnxlb7at2+ICE+/SbVvTZ081zGtTf0s8PB/DJ1
+	 ksLJZvLNXf1CUHuABQRaNeJcUHqWcgQsQcHgek0S50JNL0H4/D6TZLxiOE8ryzBPSaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797193026;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=xyJwE8SmWYoKMgyxS6iYoDPZD6cIg5J5Vpy/CBei+bA=;
-	b=EKeVhFkAcFNVgKCs9buLBg6CJjj9YJWsko2SdHjU/WckJTxk3RIoFNoUDEaYiRNIZDkz
-	 6ogN0MeK8S3PdSBtIPLz6TjGcovZGtvAxo17Tcom7HYv668TFQ3phEL3oknw2n1GZn9SO
-	 +vQwKpIAcZyYz9Xbv6KxVU0aPhHShf17X4uHDHf1RWWqaZ5YGyDplkh83YJff/fND3zc5
-	 hi/5Nx9shJtP+4Z/0YdnSoQvW6J2AH1tbZTCmhN+i9US1vhs/vrcepwhx4fD1AAXb0Qr2
-	 4csyu4Sh4JvZ2dxKMoOGmctiofme11dZXetvS78za0pfDGB7Hh7xElbAcCNwkf5Nb8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797193043;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=oYHLewbXuVnxnmixhYfkzyB18oKFUbGS8D6s8m89ZSA=;
+	b=SlQhCIqePX2psMamI8LOMTe8dZYCM2JlgHZCr6xEQXHLhftTP7Fciti4YlesjfVRMz5/
+	 wDug5Z5somoFTCZ+oCEkliR+Ho3vR3ubljY6zUbTonX7ItQ9W09YEVq3HJEiuex52wAdY
+	 rHu2BPKPR663nW79Zei47GXEaDC5IzNGsz49DY715xWjTrob74mRYPmtO/5Ep5MuHEZ31
+	 Mn/tuK7Xk2qGlJEepy+ZkJonJ9SFeDa0HK7avr+xaCCQVhLYZ96+gDFPJVrPBwvwzc+QV
+	 yS5zdsdpaadWyH6xvtN3bwXfBA2KTkidEZoPgbywvS15rFeJELgb4WvCrpxXHlvZzSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YniW2prZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GeCM9u3L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58574606A32F;
-	Sun, 13 Dec 2026 20:17:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19FDB606A32C;
+	Sun, 13 Dec 2026 20:17:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YniW2prZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62B371F00936;
-	Sun, 13 Dec 2026 20:17:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GeCM9u3L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CCFA1F0157C;
+	Sun, 13 Dec 2026 20:17:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797193026;
-	bh=xyJwE8SmWYoKMgyxS6iYoDPZD6cIg5J5Vpy/CBei+bA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YniW2prZojv70UKBFFJAT8rtFaMYz/O360SNhGiCUxkc0qkMwWmo02xrKuyz+EflY
-	 bDf6pku09F3dK88ZgnjgmgF6476ku/TZpvU68I5F/VgtHby8ggnTubFQZMyYekvnZc
-	 lQOok+2F2taGR0y6iG7fVtfe268fpGlNRu8JZyQaFWCEyZtnZITtlZylTQkpX4Rn7Z
-	 eJRAexnjCDErw0xDYxOaLrOH6vo4/DbIXVI4OiY7CegBLmdo3TYxk8mmb5f0NdP9TM
-	 M9voul3KkzGEGYWvnMD7OpjJHGTNxvdKV8Pj2GOltfeoySLu0RlmuzLm/QFZtPcLa6
-	 VbjT3GrWo5y7Q==
+	s=k20260515; t=1797193042;
+	bh=oYHLewbXuVnxnmixhYfkzyB18oKFUbGS8D6s8m89ZSA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GeCM9u3Leg66V3PKGLscdNpR1iiUWg8BdHEDbR1mocWBV3SbmSTbOUI1MqexBanCQ
+	 kwNwJ4onZytbfot7gjz7A+yOIm2Of75f0+u/fcsDxmxID4RHPLmbz6Oej86zuFqTx1
+	 Y7OopW0qaJG+ZN8bDCmezgL84a+q2FnQZrP70B3YATd/5xIe73D58+XdRez118WWHI
+	 Ml9+y3LSJsvrgNZQ1XOs8uUJIsDOCI5SVO70HhBt7Pu6/caOH9Uj54rWgptx3S7Cun
+	 I3vSDmqZxCoGqd9CkY65qKv9OwCnpVVFe2K6+1Q0JL/0vKOhA0n586Vc5unYgkWcLM
+	 vKGs90GgdnkDg==
+Date: Sun, 13 Dec 2026 20:17:16 +0000
 From: Will Deacon <will@kernel.org>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	TAKANO Mitsuhiro <takano32@gmail.com>
-Cc: mark.rutland@arm.com,
-	kernel-team@android.com,
-	Will Deacon <will@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	James Clark <james.clark@linaro.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4] arm64: perf: Drop the example the userspace counter section points at
-Date: Sun, 13 Dec 2026 20:15:49 +0000
-Message-ID: <179717210341.1162557.13528579365801891116.b4-ty@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261125100357.1937729-1-takano32@gmail.com>
-References: <20261111034432.2020955-1-takano32@gmail.com> <20261125100357.1937729-1-takano32@gmail.com>
+To: Arnd Bergmann <arnd@arndb.de>
+Cc: Jerrin Shaji George <jerrin.shaji-george@broadcom.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Cyprien Laplace <cyprien.laplace@broadcom.com>,
+	Keerthana K <keerthana.kalyanasundaram@broadcom.com>,
+	Ajay Kaher <ajay.kaher@broadcom.com>,
+	Alexey Makhalov <alexey.makhalov@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Mark Rutland <mark.rutland@arm.com>, linux-kernel@vger.kernel.org,
+	virtualization@lists.linux.dev, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 0/2] vmw_balloon: Add arm64 support
+Message-ID: <ax79TPglCJCb-l2_@willie-the-truck>
+References: <20261208070013.24933-1-jerrin.shaji-george@broadcom.com>
+ <43522704-a79e-42f4-a77f-f018bdbd8152@app.fastmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,33 +66,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <43522704-a79e-42f4-a77f-f018bdbd8152@app.fastmail.com>
 
-On Wed, 25 Nov 2026 10:03:57 +0000, TAKANO Mitsuhiro wrote:
-> Documentation/arch/arm64/perf.rst points at
-> tools/perf/arch/arm64/tests/user-events.c, in the text and in the link
-> target, but that file is not in the tree and no commit in the history
-> leading to this base has added one.
+On Tue, Dec 08, 2026 at 09:08:35AM +0100, Arnd Bergmann wrote:
+> On Tue, Dec 8, 2026, at 08:00, Jerrin Shaji George wrote:
+> > Notes on the design:
+> >
+> >  - Detection: VMware's arm64 firmware does not describe a balloon
+> >    device in ACPI, but it identifies the hypervisor in the ACPI 6.0
+> >    FADT Hypervisor Vendor Identity field as "VMware", the same way
+> >    arm64 Hyper-V does. vmware_hypervisor_detected() checks that field,
+> >    and the driver returns -ENODEV unless it reports a VMware guest.
+> >    The hypervisor does not implement the SMCCC vendor hypervisor UID
+> >    call, so arm_smccc_hypervisor_has_uuid() cannot be used. If a future
+> >    version adds it, vmware_hypervisor_detected() can check it as well,
+> >    as Hyper-V does.
 > 
-> The section already describes how to use the libperf helpers and points at
-> tools/lib/perf/tests/test-evsel.c as the example, so the sentence that
-> sends the reader elsewhere is redundant.  Remove it and the link target
-> rather than pointing at another test, and give the commands to build and
-> run that example in the How-to section, next to the reference it belongs
-> to.
-> 
-> [...]
+> I think this is currently a show-stopper. As far as I can tell,
+> the vmware on arm64 is only a technology preview, so I would hope
+> that they eventually come up with a proper interface for this.
 
-Applied to arm64 (for-next/docs), thanks!
+Completely agreed. There's no need for us to bend over to a broken
+interface for new functionality, so please fix your hypervisor if you
+want this to work.
 
-[1/1] arm64: perf: Drop the example the userspace counter section points at
-      https://git.kernel.org/arm64/c/0cd91072f367
-
-Cheers,
--- 
 Will
-
-https://fixes.arm64.dev
-https://next.arm64.dev
-https://will.arm64.dev
