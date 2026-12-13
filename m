@@ -1,77 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797174813;
-	b=HDLQvx5QD9gNHJ6q/ldm6NVMYOqY4euASSxDzs/QxL4TTS9NYpxFyCLwvywY3hUUPts4
-	 dFFfoWz7ZrE/esxlWoQZ1eNILdW9k+Qe1JpwrblEwDdzyUaAsCJmLfffLPqb/PlI5V2sF
-	 NWxrs8R0MYSQR9UiwSH4H7s+HmLMUE+/L//dT8PfiSQjm+C+3aNNIr6BEVxLfx0+rMKbv
-	 kRJDUc5XrMcNxCMQqQwhW7Jv8eNM6Qw2r7s65Dvax+9YmKNpbKLJPLQtPY/HXTgAl4g0M
-	 JoQOZMpiL4AxLW7NxsX9JWRPgnqpVLvkr8hyFCZwI/xB/wJl+3W5tp4PIcEBqzInHmA==
+	t=1797174870;
+	b=n4ro44JB+gk6ThaiDrjflAtmXEFJY2w+8Fov9DJbqI8a5nmo2/yG7GNa5+IBEysmNmv5
+	 rzhPY3F3+/bgvpLSP7cgflkgmLxHoUOofI4E0yZUnA6eonSt2Uc9IxbRrXfDeINfQrWbL
+	 Egh8+DnoG+YAnC11pdGoml0d3uWTH9S+GrYdGkb1mS2YSumCAMPCpaKJ35/lQhGtiuyfh
+	 l5Vc228UAX+LtAtScudcXHIiq7p7IwguqdHw6rK+TgXLBjQbFU1JtZ9hQIYNUmpq4nXkC
+	 iY4WiTLvn6ZiMT3PVu3ZWBAAjmMWtfk3Z/TZwnJgpjdAKJ6ci39hANNxuEb8ZchzBeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797174813;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=IzAZNi2e2mGFprp00aNceez22bkwrZ0UJS/jheC+VQM=;
-	b=oPAiVIdbMwxbNOzRyRPJKl3K0t4H+1uhcJpmoDZ04Xc7vfytaP8e3w2A0pu+9tawP69/
-	 maHk5BZ42yG0AZH9Pz+u3TkeoTTUyUWblCLCWw4u01IfEbTWYSwfzJ+QwRJVOJFO/IzhA
-	 UqOqAsugHurSqHNGNF3n7Jn2LDBFhnYjWYU0SxG4Ng8qtEPixeEmScCpVhv70Bm3FQ2RP
-	 EPq5ubOjZM4tfjMyjOY1H/2Yy5lECOD5tMCxag/QoZVlg/KbzP2zCHvUlHuvjPr6XsbSo
-	 TkMG7MQa16DhV297QsJlEF6o3fQ31vY4KO1igqOAHu0ckXVfoXoW9Fbl/6qJwXQ5o5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797174870;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=YTPEKTUW/7iU/ngyRnll45DJhaU6SoIO+Wl/jxUQZ3M=;
+	b=DFFOw5KOUP9uojT4KVtqPln+n4ik0EjT8JNzfUzxqqHXFZYCkoC3I2K8RCUBwoqvNrsQ
+	 CZ0ulTyXtlYstAqr65lMKqJ+mmO6Qo/EXeD3gkW5eZY3euliuqQzsV10t9nQolMz0jBIa
+	 Hat3uBehFSK15aE0G9wo//yaWt610KsmgBbAnXR45J3aCpL7vgcmohx+zw53+4bkgXiL5
+	 oaQf3xsugDjQgUndKSQW41uqJSrogNPiDeBt3i8dwCtwjOdFTuTyjQKjmKIcBeTutVmcl
+	 37azXuJx2UsSx+iZS4yXuBjOdIw36JHb6Tubgu1Trih9hPoE0NXqlEY4GgUK2UdiDOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jO1pbEVE;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sNyUrEiU;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82EF8606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 15:13:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82EF8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 532D8606A31D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 15:14:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 532D8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jO1pbEVE
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sNyUrEiU
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc35989ec3so9834785e9.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 07:14:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797174812; x=1828710812;
-  h=date:from:to:cc:subject:message-id;
-  bh=IzAZNi2e2mGFprp00aNceez22bkwrZ0UJS/jheC+VQM=;
-  b=jO1pbEVEhpb5yO3ToBbeUtrnzhsN4CQN7ldymgnnR9Uw6WEB9adFGxM7
-   qx5XiFTS8A5kAlFyJnDd7Dmez5bOpqpzMdC6+rPrsi1NFoGcppzTr+sZb
-   D4JEZRdY8NJnUcJNn9uUFM05YEMaSZQcWOneBZXRDo2q+eASc/fMJmFM1
-   DXlzCJLdadxRECPt43LFQY68mG75DZJXsRMPvTWDMaQhr9e0JF8Sl7Cvp
-   8NMTycPCCDenDvPuBjlvFZREmKs8XAGROHKLfppa73/6FvaxKPQWLE+zd
-   coy0IYxuTWUvhis1ClXmrbWHSe9nl7ashDsFTo+iOimJDoDuf5fq4OnBS
-   w==;
-X-CSE-ConnectionGUID: Jl7Hl8NPRTGGaFej71NpNA==
-X-CSE-MsgGUID: wRdHfoRoTqmwCyVq2a80dg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6322093"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6322093"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 07:13:31 -0800
-X-CSE-ConnectionGUID: WWC2+VynSFu2XRSNNXjN1Q==
-X-CSE-MsgGUID: k7tktI7DR6qMA/byrmk/bA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="18366912"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 13 Dec 2026 07:13:29 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xclGR-000000002ZJ-1Tif;
-	Sun, 13 Dec 2026 15:13:27 +0000
-Date: Sun, 13 Dec 2026 16:13:00 +0100
-From: kernel test robot <lkp@intel.com>
-To: Chao Yu <chao@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Jaegeuk Kim <jaegeuk@kernel.org>, Zhiguo Niu <zhiguo.niu@unisoc.com>
-Subject: fs/f2fs/cache.c:147:5-24: WARNING: atomic_dec_and_test
- variation before object free at line 148.
-Message-ID: <20261213160737.eZuofudG-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=gmail.com; s=20260707; t=1797174869; x=1797779669; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YTPEKTUW/7iU/ngyRnll45DJhaU6SoIO+Wl/jxUQZ3M=;
+        b=sNyUrEiUyK+JubYDej8/+8HYhYyEL+5pBsfeULiwZb+K5HjwrcPC5HsuDbSn7msAp8
+         9ESzPlvQI/3k4WeT+F7NiEd/hVHMz2wc/ZYUzOkpfelW7/27radDj5GBW7TsRO0rjWns
+         3P0yMH/5VSV8zjnpcct28xWefNLQhGMdnMUcO2pAA3X8OtTdtFXnI+PBhfURCmFYWHSq
+         ZswTWGjjsKnUEKwwrjeianKjLUIZE4YfIsr7KE+6XHnWgqGleZ9kT20+eDutNF+EYqii
+         e7BfK1tI2qq23YQVCvb9d8HcvtrfAJOYEfqUfKNFV5n2iVwPtgfv+sxCktr1gsBBQ+I0
+         G45A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797174869; x=1797779669;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YTPEKTUW/7iU/ngyRnll45DJhaU6SoIO+Wl/jxUQZ3M=;
+        b=SSVrut4uXFPa0xGHsTxF6Q1gMrvEhW5i+HvlQyiScUOzt8TyASvMWqWF90cbwHnaJE
+         bLQQPttWtVBP1Up11CMmAsx5b1N9KDrQqEYJt1N73SUQHPEH41JCnmZJ1rOB5Bq9YYWt
+         QzvMKR9aIBS0ZYiImCM3cW8zsbq13/zc6bBLqUkpFzwCMFFH4LZ0b5dzKjCjqiTHKsxI
+         DN047CeLOa14zhGOY769tP8g9/OGgpDcLp5iI37dwf5vl6wNec9TV25h2RXLS4SzSntO
+         nQL9I1FRjTLOZ1bJd5ndLvyqGJ2lZkOIRGzzbB3VpkRAlC4tXg7M6Wk5x0/2oCJct9R2
+         qrkA==
+X-Forwarded-Encrypted: i=1; AL+hErF6XE8uxNmQXfiyJ10jtGCYUQnRhZ/wYn64PhktkDBw+MAf9vNK2e9MMzJhpENHH68x1GdmLyvb7PIquVg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z++BwwCgcfnksqpjalN3LD7CXz3nmjSzvkHbIWzdQsJN3L/46mP
+	alkvJLuFUJIpxtmAiGiDMoAMG+H0mC4Rp6Z40oQZJXpm/yaOH5TVFrHo
+X-Gm-Gg: AZFdTZe6UJiNc98LDBX2LBpPAFUhqzxFk4uMlTksTFuJpHwU6m/D8F9JKBOtUrfyQaG
+	bdW34CedX0fAB08GMsqoAWw3hrBAGl4524oX5Urd6xS7flm6F/RODpeG28ypNxnpNcYc9dn9kIC
+	GJjab3QMt/g7SJGpmegPCocenEucqi5ad9EZNvZASdKNi+2T45JZtsAWNY1ZSeDkzux45qiDcxe
+	4kCYgBRUAIsm139up341yljzAW9YKtJl08crjo/p9WVjRQmY8GLIw9W3QDhrxzTl2r9QI2MOy8G
+	GWFcmjMasLIIWq76Yx78UPm6ek4sRj++bPaCWcXd1ErKfenvZzjCzSdTEtS3aEubkNojBdo8RY/
+	ejm12ROn0lVPhDIWA4s3Z8HX4bI/BRp6f02cSU2HW9Kc/Itd/SNRJrlZ+3URHAVhsJ7x/9vvI5l
+	PJi6v7xod81xZwfYigq0FR2lyLa+13Ed6LLeoEERDgOjxKf3TsyWhusyca5XVFq36KI9ZmyvXlz
+	tN7Em2/TX4pc0HbfcqipcT9KVn3m/rSLNxfvt1OYRVEYgU3oe6FlsLvgGiUq6qUbdrKsSUriiHD
+	geaEfEklIUK6K5/R0qKcQWjzXRR9XpkiiWmcHXY4RCNg
+X-Received: by 2002:a05:600c:3542:b0:4bb:7987:fbc4 with SMTP id 5b1f17b1804b1-4bc34d4c004mr88807805e9.19.1797174868488;
+        Sun, 13 Dec 2026 07:14:28 -0800 (PST)
+Received: from kali ([169.224.126.250])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a70e0a7sm205851855e9.1.2026.12.13.07.14.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 07:14:28 -0800 (PST)
+From: Ali Firas <alishmery18@gmail.com>
+To: luiz.dentz@gmail.com,
+	marcel@holtmann.org
+Cc: linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	pav@iki.fi
+Subject: [RFC] Bluetooth: HCI event path waits on socket locks held by user space
+Date: Sun, 13 Dec 2026 18:14:17 +0300
+Message-ID: <20261213151417.139825-1-alishmery18@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,37 +95,139 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   09a36f3815fa2b8b490d085bd52abe1817fe9b25
-commit: 4e80250bcfbc689efc6fd4d1b4e9d581ac3a7ea1 f2fs: cache: implement metadata cache
-date:   3 months ago
-config: hexagon-randconfig-r2109-20261212 (https://download.01.org/0day-ci/archive/20261213/20261213160737.eZuofudG-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 46df0d77dc500b16a9688600632595f2523acea4)
+Hi Luiz, Marcel,
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 4e80250bcfbc ("f2fs: cache: implement metadata cache")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261213160737.eZuofudG-lkp@intel.com/
+The HCI event path tears down SCO, ISO and L2CAP channels with
+hdev->lock and the global hci_cb_list_lock held, and it waits there for
+the socket lock (for L2CAP, the channel mutex) of the affected socket. A
+local user can keep that lock held for as long as it likes, because
+several socket calls copy to or from user memory while holding it, and a
+user page backed by a stalled FUSE request makes the copy block. In QEMU
+the hci0 rx worker stayed blocked for a whole 600 s run, and a second
+controller stopped processing connections too, because hci_cb_list_lock
+is global. Moving the user copies out of the locked sections does not
+close this, so I would like your view on the direction before writing
+patches.
 
-cocci warnings: (new ones prefixed by >>)
->> fs/f2fs/cache.c:147:5-24: WARNING: atomic_dec_and_test variation before object free at line 148.
+Affected ranges and Fixes candidates
+  SCO     v5.15+  27c24fda62b6 ("Bluetooth: switch to lock_sock in SCO")
+  RFCOMM  v5.15+  b7ce436a5d79 ("Bluetooth: switch to lock_sock in
+                  RFCOMM")
+  L2CAP   v3.3+   aa2ac881ba1e ("Bluetooth: Don't use spin_lock socket
+                  lock anymore"); the second-controller effect since
+                  v4.1, 539c496d88f7 ("Bluetooth: Convert connect_cfm to
+                  be triggered through hci_cb")
+  ISO     v6.0+   ccf74f2390d6 ("Bluetooth: Add BTPROTO_ISO socket
+                  type"), once ISO sockets are enabled through mgmt
+For SCO and RFCOMM I built the parent and the commit: no stall before,
+stall after.
 
-vim +147 fs/f2fs/cache.c
+Mechanism (bluetooth-next 683a8aa7362c)
+The lock is held across a user copy:
+  sco.c:1006,1056      sco_sock_setsockopt(), BT_PKT_STATUS
+  sco.c:1138,1154      sco_sock_getsockopt(), copy_to_iter()
+  l2cap_sock.c:962,963   l2cap_chan_lock() + lock_sock(), setsockopt
+  rfcomm/sock.c:653,657  iso.c:2137,2146  the same in setsockopt
+  net/core/sock.c:1313   sk_setsockopt() copies some SOL_SOCKET
+                         payloads under the socket lock (e.g. :1410)
+  l2cap_core.c:2453      l2cap_chan_send(), under the channel mutex
+  af_bluetooth.c:495     bt_sock_stream_recvmsg(), under lock_sock()
+The event path waits for it:
+  sco.c:286            sco_conn_del() lock_sock(), reached through
+                       hci_connect_cfm()/hci_disconn_cfm(), which hold
+                       hci_cb_list_lock (hci_core.h:2314,2329) inside
+                       event handlers that hold hdev->lock
+  l2cap_core.c:2025    l2cap_conn_del() l2cap_chan_lock(); without
+                       ca2c4c264986 it blocks later, in
+                       l2cap_sock_teardown_cb() lock_sock_nested()
+                       (l2cap_sock.c:1826)
+  iso.c:339            iso_conn_del() lock_sock()
+  rfcomm/sock.c:76     rfcomm_sk_state_change() lock_sock(), from
+                       krfcommd with rfcomm_mutex held
+Measurements were taken on bluetooth-next 2892a50b803a and on the same
+tree with the fix applied (both before the 2026-12-09 rebase). The
+stall, the 600 s hold, the cross-controller block and the SIGKILL
+behaviour reproduced on both; the recovery and max_request_timeout
+figures were measured on 2892a50b803a; the SCO prototype on that tree
+with the fix and the prototype applied. The file:line references are
+from 683a8aa7362c, where the cited locking operations are unchanged.
 
-   143	
-   144	static bool f2fs_cache_put(struct f2fs_cached_block *entry)
-   145	{
-   146		WARN_ON_ONCE(!f2fs_cache_refcount(entry));
- > 147		if (atomic_dec_and_test(&entry->refcount)) {
- > 148			f2fs_free_cache(entry);
-   149			return true;
-   150		}
-   151		return false;
-   152	}
-   153	
+Impact (QEMU, uid 1000, no capabilities, no_new_privs, initial netns,
+vhci controller)
+- The hci0 rx worker stayed blocked for the full 600 s of a run (21
+  hung-task reports); the duration is up to the user.
+- A second controller's rx worker blocked in hci_connect_cfm(): 3 of 3
+  runs each for the SCO and the L2CAP case. For RFCOMM, krfcommd and
+  rfcomm_mutex blocked; the controllers did not.
+- SIGKILL of the whole process group did not release it when the FUSE
+  server is a thread of the same process (3 of 3): the copy waits in
+  request_wait_answer(), whose final wait is not killable, and the
+  thread that would answer is gone.
+- What released it: root writing to /sys/fs/fuse/connections/*/abort
+  (0.08-0.09 s), root umount -f (0.09 s), killing a FUSE server that
+  runs as a separate process (0.08 s), or a server that negotiated
+  FUSE_ASYNC_READ (then SIGKILL works).
+- fs.fuse.max_request_timeout (default 0) bounds it: released after
+  12.7 s with a value of 30.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Preconditions: initial network namespace; unprivileged FUSE mounts
+(the user namespace route was used); a powered adapter and a connection
+that fails or drops while the lock is held.
+
+Levers, and what each fix direction covers
+  lever                              copy outside   defer in the
+                                     the lock       event path
+  SCO/ISO/RFCOMM set/getsockopt      yes            yes
+  L2CAP set/getsockopt               yes            no (mutex)
+  SOL_SOCKET options                 no             yes
+  L2CAP stream and RFCOMM recvmsg    no             yes
+  L2CAP sendmsg                      no             no (mutex)
+"Defer" is measured for the SCO option levers only (below); the other
+rows follow from where the lock is taken. The SOL_SOCKET, recvmsg and
+sendmsg rows are from source reading, not a runtime test; the recvmsg
+and sendmsg rows also need an established connection to a peer.
+
+Proposed direction
+When the event path finds the socket owned by user space, record the
+teardown and complete it from sk->sk_prot->release_cb, as
+tcp_release_cb() does for TCP timers; otherwise tear down under
+sk_lock.slock. For SCO this also needs conn->hcon to be cleared under
+conn->lock before the hci_conn is freed, because socket calls can no
+longer rely on lock_sock() ordering. A prototype for SCO, on top of
+commit 2f6a5b3abac7 ("Bluetooth: SCO: avoid deadlock in
+sco_conn_free()"), stopped the stall for the SCO setsockopt and
+getsockopt levers (0 of 6 runs, both controllers kept working) and gave
+identical results in a functional comparison of connect, close, shutdown
+and timeout. It splits into four steps of 54 to 82 lines with context.
+The prototype is experimental: I have not yet tested every
+deferred-completion path, including the sco_conn_free() deadlock
+reproducer, on top of it. I can post the SCO prototype as an RFC series
+if the direction is acceptable. It does not help L2CAP, where the event
+path needs the channel mutex that l2cap_chan_send() holds across the
+copy.
+
+Questions
+1. Is deferring sco_conn_del()/sco_conn_ready(), and the ISO and RFCOMM
+   equivalents, to sk_prot->release_cb acceptable, or do you prefer
+   another way to take socket teardown off the HCI event path?
+2. For L2CAP, should l2cap_conn_del() defer the channel teardown when
+   the channel mutex is held, or should l2cap_chan_send() copy before
+   taking it?
+3. Do you also want the per-protocol "copy outside the lock" changes as
+   interim hardening? Within the stable size limit they come to about
+   14 patches.
+4. Which tree for the stable-bound part: bluetooth.git or
+   bluetooth-next? The L2CAP, ISO and RFCOMM option code differs between
+   them because of the HDT PHY work.
+
+This is independent of commit 2f6a5b3abac7 ("Bluetooth: SCO: avoid
+deadlock in sco_conn_free()"): the stall reproduces with that patch
+applied.
+
+LLM-based tools were used for analysis and testing.
+A reproducer is available on request.
+
+Ali
