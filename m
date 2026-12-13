@@ -1,63 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.133.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178151;
-	b=uYsgSqabA4Glo1dtrMOFVwnTW94HRWoQmrfLX4AxGeG7L7Ev8QE/N70Kmk1qXpSRxZuJ
-	 /V0cV2eQAIT1taUPF0XZxMSt8RMVQeeOAttl9+t3+ooMkpAYVfexiQYHWl33teRZ0ZJNH
-	 sCyIctGoo3GUlWUgWoVvzfUC9rHaCx46tGRCPfgilhEW/+D29x+K9KLbowKT4EnLWRP+j
-	 voLN1EiICL5OQQGY9RyIHdwVVaZGr3JdDv5abyLfqrh7L3cc+IMtj3gqzb2NuaEkOa+by
-	 qDTMCZXX+lUJOEl0lUjEY8g+viWr5L9vWzycZBQtdBgyrbSa59B994GyoBb0s9Z4bTg==
+	t=1797178160;
+	b=Q/18mEHeZ0jl2BxWUegGtQxfadobCA1XfdsOhtBYkhnF3ftCGx3CNyUQgp1Mn40uK479
+	 RPXiG8K9KIezLUjPukNpcq9bH/T4sBdX/SBiUiamq2ADmfUp4xx7WqIzE/BV3eLPqvf3p
+	 zfkJ/pwEIjV4id7XTOvPnjnKUIWFER9GZBYhXSBQQgdEVUbs1eim0PPUGmDEVNImReTsP
+	 FSTtLoSJ9qu4mJLkGTXsj5QjbWMZ2M6HPlGVVVKfaC4iaDtlLlMRfyMuyDkn6M5b4IuyB
+	 bfjf6XqbXxFSbdKKjjX5Np7+ioyhHejCSje575SnIwu51RAFj9Y3zuadCTaPSh2NHCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178151;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=CSw9mMvycyjnSrbdgq7fYjR3NxMK6SG6ACUvKgn7GY8=;
-	b=a3nIZ1xuxcLwBM6lxqZXRPFPQsimwTxte63CQGg7ounjDz2m6bhfHy2EJvZN7MEgZQq3
-	 xUmvxmuyjeUCK9az6rkOaOCBl1xKb9olwFuJgGGYavZ+N5X1Pz1pelugOlmp3Zzv/Q/MD
-	 QD3U89rcBHS7pFauuavV3eA5hy8uCnXUO/XRabazxYP+vYmd+dFx+VAFI/E0T7gNkKMVi
-	 epJPeWG7oSMcXH8vIGg8ySToxzO4VCQgdK/HxbcHhVwaY1WAW5A1AiI6GjXq0O15YKZrP
-	 c5pYcrofXvosYR5GYSmrv4GweOyJ+XeZ5+StoznoBMASKgvlcLm4JL/V97dQiRFQ9TQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178160;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=leLRawasiEwvFHYmWRZfXxvIV+GCviuXJMmBGSjIgVo=;
+	b=IUoonhs1Adt5seBexg1X9InS1Ageb7OuFdz0T/vSTnLj0QBgnOBkNPXaqzEMdBxXUZdN
+	 tYaMuwmbjSGa5XVOm9xxS8F9qUXueczkFq6rjk6XA2xjThcurEgHhQd3S1rvBTEWvnD8M
+	 sFt2JnsTIM0AOfV1RbYjN6RnTKuuVXSW0eD1r13PYY0bW2tLHY0iNHyc2k7vluuR05um6
+	 cNUhD4G/y/ZBcHx5ZXe2ZgYZknM5gmdxNJYTEE2a36/bKrf/tEUlnHITFh2MRI5z4JnSv
+	 E9EGYPXxE8FV/mTrUlffZjNBGv333N5TrFGg2xmB3vrA6uNaR6fP3TwV3fQh/z+mQPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=144.76.133.104
-Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIsKomEq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99486606A32C;
-	Sun, 13 Dec 2026 16:09:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99486606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
-	by mailout3.hostsharing.net (Postfix) with ESMTPS id 540B2174F;
-	Sun, 13 Dec 2026 17:09:08 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 1E4A8603BE03; Sun, 13 Dec 2026 17:09:08 +0100 (CET)
-Date: Sun, 13 Dec 2026 17:09:08 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
-	David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>, James Morris <jmorris@namei.org>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Paul Moore <paul@paul-moore.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Eric Biggers <ebiggers@kernel.org>
-Subject: Re: [PATCH v3] KEYS: keyctl: Introduce optional
- CONFIG_ASYMMETRIC_KEY_PKEY
-Message-ID: <ax7DJEk1q5PCFMwl@wunner.de>
-References: <20261212232652.4115402-1-jarkko@kernel.org>
- <ax5wT1ZmN5pjNR4C@wunner.de>
- <ax7AKgNVpIftW1u1@kernel.org>
- <ax7BLEG3Y20E9Xbd@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F78606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 16:09:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIsKomEq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0ECBA1F01568
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 16:09:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797178160;
+	bh=leLRawasiEwvFHYmWRZfXxvIV+GCviuXJMmBGSjIgVo=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=aIsKomEqyysaFJRsH3VF9gi96GGuhzx0ogmcozDL0pvjLHDazMW0nGUljTgiIqMc9
+	 3cfjvsseaptv6jpTt27fvejY/uY1qYgCfz/V4Warg4CvQxxhX/EpEaDzciuvEDn0GH
+	 fIZxMOYMk9RiwaGGwOQASTmpMmsnmltScG5Gl45I8Ygbzjq5dMnaK0UaN3xgBSk0Cz
+	 aHPbBl8BYUileSkeNg+DaBmJDDX8oT74/PoG/0TfeUe+pLTnzno4+KOMSCEuzKMKRR
+	 1mIx+F7IxKrzAOU96HONn6QuNlush7xOgGf7I9u1dLLvz5M0+OINUXWckAGDF4/1AR
+	 6VV1c/PMzdoFg==
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3b22635df33so25002801fa.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 08:09:19 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF/med8pu2FA51X6Vrnq1s2T60pNhmefRd9oeSsapzxbRK/YClg3KnJiJRv6Zv2fz0rGiNZtNj+OFJ9OHE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFKXmkIfqZ3C8WGouu9Ym5FtcB3tcxqmxaT6DbTnpssdwKN49Qk
+	Sca4yXWcMM9LLZyIflZBcPRU+ItBmxwEgEg4sJX9iBFMFpmQd4p3Xjoydw3TQK6OQOWse0RdU1u
+	IuR6aK8M+yB7qBVVY2ByeTP4N8JSzV9A=
+X-Received: by 2002:a05:651c:25cf:20b0:3b4:7f1a:d09a with SMTP id
+ 38308e7fff4ca-3b47f1ad289mr6828151fa.18.1797178158535; Sun, 13 Dec 2026
+ 08:09:18 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,20 +59,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ax7BLEG3Y20E9Xbd@kernel.org>
+References: <20261213160241.3094679-1-lee@kernel.org> <20261213160241.3094679-8-lee@kernel.org>
+In-Reply-To: <20261213160241.3094679-8-lee@kernel.org>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Mon, 14 Dec 2026 00:09:04 +0800
+X-Gmail-Original-Message-ID: <CAGb2v6645PO9cjsjUp1Ya3nVtTfzhkWMson46xrVGWSiBtHqRA@mail.gmail.com>
+X-Gm-Features: Aa3M54rdiP6W1uH-By79gGSKqCrFo3gdaA8d51Gjt2LjLvC5ww4nZXEyRrItbF4
+Message-ID: <CAGb2v6645PO9cjsjUp1Ya3nVtTfzhkWMson46xrVGWSiBtHqRA@mail.gmail.com>
+Subject: Re: [PATCH v3 7/9] mailbox: sun6i-msgbox: Synchronise IRQ during
+ channel shutdown
+To: Lee Jones <lee@kernel.org>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 13, 2026 at 06:00:44PM +0200, Jarkko Sakkinen wrote:
-> Lukas, would it make sense for you if I split this into debatable and
-> less debatable patches?
+On Mon, Dec 14, 2026 at 12:04=E2=80=AFAM Lee Jones <lee@kernel.org> wrote:
+>
+> sun6i_msgbox_shutdown() disables the channel receive interrupt and
+> immediately flushes the receive FIFO and returns to mbox_free_channel()
+> without waiting for an already-executing sun6i_msgbox_irq() on another
+> CPU.  Both contexts can concurrently read MSG_DATA_REG(n) and underflow
+> the FIFO, and the ISR can invoke mbox_chan_received_data() after the
+> client is torn down.
+>
+> Read back LOCAL_IRQ_EN_REG to flush the posted write and call
+> synchronize_irq(mbox->irq) after disabling the channel receive
+> interrupt and before flushing the FIFO.
+>
+> Fixes: 25831c44b0b7 ("mailbox: sun6i-msgbox: Add a new mailbox driver")
+> Closes: https://sashiko.dev/#/bug/linux-bdac10dc-aab3-41b2-a13a-eb012e1fd=
+2f9
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-Sure, the cleanups are uncontroversial from my point of view.
-
-My point was just that for anyone reading your patch, it's easier
-to see the "meat" of the patch if the distracting / unrelated changes
-are separate.
-
-Thanks,
-
-Lukas
+Reviewed-by: Chen-Yu Tsai <wens@kernel.org>
