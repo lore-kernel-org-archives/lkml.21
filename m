@@ -1,103 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797172172;
-	b=5rTuv7RmZ9jzbIsqO3hNsmr/qVhirgJwbvFPNCnM2gOakUIOKkPjU0rByy5HN/qv+VX0
-	 o4wAuVnB+WzKqd73el05RbuCtlbD3FkwEPKkOfcCGRE/e8T/Z7c5IVQzD2IvWmQ/WoG6+
-	 0R9u7ZZeS32XV46Sft5OW1meLrMY00Fi3y008af3Zf/+zWkFfGGm7YdtNSRI2/8iZRtZ+
-	 k00oiS4chrfmAhqNDquAcKhz/U7Oq9Dj93p9rPx610m/B5AH9hlP7aWesgGLkE61G/mFJ
-	 dprFlpu6/kB2P2OeQV8jzT/bymz/Y1g3k5HY0YNi2JkJ2T5ZFyYUTLS5SoKZtlE+C8Q==
+	t=1797172325;
+	b=ekKnykntp1CRv+A9R00e8xuvUvGNi7zDwJxurSOdSZP/O5Gu444jQixpxTk8xPuzZoiq
+	 a6m67Gs0y7Lm5iRGXgk+dBiC6Ur/VB9TTRrDD5ntyPFShU4Duy/hedvED9VtYju5nmsMx
+	 L723XAiZi1UELsw/nPW9I7/uiOIib+3HWYXvzOh/CRdS5RF1Dgtes4+kT0y/dELlhR9WK
+	 ARDGycjuJgKfazrYKsSCj6pPN/hKOt/mOdXu2wxQ8AY7UBq4OekFU3Cse2FP0odiCLdlt
+	 XtBKFAC5g0P8REYubfUGVwVjXhI4cizTYiYgHqtdE7wW+JUJ6BjDGBIQSndE5ryTVrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797172172;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=U+pb+Nx8dCD5pecyyBqrMW+ftuyEMAI08HUe65XVDac=;
-	b=f4FrjJCetfrhu0vl+L7a2S7Jr1yulBUr/w1g9A+sSFpbobamrUCOo0D94mtUw9mGaMi6
-	 taCT22PHUmGBMafsBFxjFWKQlBeqcn0ywC2vsqWlrtwybpxkyfUH1nKtp/F8q/AmIlV6r
-	 G8wMiQ8YTJuXDtr9DxVexJSTUA2DwaOW24/2kmT+54cUQEokaCLjkYetVnl+7am3FLTNi
-	 i3X5gD0ZrR1I+8IpibtyKiteyCF30QTOY/yuVruuvGiaf3l4WBgtfNc0fv2cf3JW+fRuw
-	 ksHJTnkbjZAzO8nSa6zdFTyF560smuVjGaLrnF7z36hzmdmkABWOPlb1O5R5ceyIuug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797172325;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=1Q6RWyYNtAzL1y94CqfSLOenR9DbB5XeRL00MOSv0d0=;
+	b=4ztetWoxDW+DlcWqzvK2jsGktDbqRYvltxz/kahAv0j3gCmndnQMMUkE+XjbY/b3qFij
+	 S4wP3t8SqX83od1kI3MoDJFwlRVqDWWSQsFUw2jbB7cxqjUHjYsA29w1xREBbdXkullKu
+	 UiF8du6o6kI3ebJ+h6Y5AyS1N6FKKywiCVAbhwBQ1sEBemMfLQJlP+661NfEyFE2MtOiM
+	 dIwS1NdI/fC4dVfT70YM9VylG0l9ruQ7SAB5JAA/HSfd129xQazzRz9wqcyLiVJYZ14hS
+	 7434cbt7+pLwUkBc8rTHmF37NC8J8/UzN/bI6wGGU/I9/A1AMuY29I84+IYKkjoEZXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oiZSy8Ki;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=g0b+uXeg;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VddDBozv;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BF68606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:29:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BF68606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B9CB606A31D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:32:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B9CB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oiZSy8Ki
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3869f03af6aso2743863eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:29:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=g0b+uXeg;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VddDBozv
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCIaRPo3860070
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:32:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=1Q6RWyYNtAzL1y94CqfSLO
+	enR9DbB5XeRL00MOSv0d0=; b=g0b+uXeg7zqLwIUTY61H44doBY82t0YMjgWw5E
+	T+jsiCk4A1QpTRwUYkBHP5Iqm58cmmfU6QqJBmanAG5juV4oO/D3vKS+LJ4iTxq7
+	gHINsNmKLX1YvGY/Vw4rsyUmEw8oGCUncf8tmKFoAO8ELZu672b8C8TGOMgex/O4
+	zIGRlDzeoxL9pdp+B6197w6DXZO3/HHShYExf1XL3wU93sEIYa/58WGBwqv4bqq7
+	QD8E/Rix8BRSjv3mGuXhug0Ab0rnnaliNuXVYM8Ig99XZIuORR2irLTOxMIujHNq
+	vQbwSnKHipXLrUFf/cJxJc88k9SP1KV65istwYjYWjv6BaDA==
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgygdathh-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:32:03 +0000 (GMT)
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b6202bd4a2so3890354c88.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:32:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797172171; x=1797776971; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=U+pb+Nx8dCD5pecyyBqrMW+ftuyEMAI08HUe65XVDac=;
-        b=oiZSy8Kiokls4YZH3QXkU9ANjiGcwh9sfWTh/effDISNFmyH4hoyd4CWx4OJVvGfGI
-         p7JKlyKSKQgz1YMXZZ9xpjI+imF5h0Klv4/3p1No1Val3w2aBZU5dwHKRPVNBBeq/AdB
-         hC17a13XohTcY8kWPrfu+dD0KktjY8uzXlzIQYjAxHKTm/EX185JLXZmIoXDcClDjGEs
-         M4WhJ8UUJnxiYMASBQMuRhN/VzABq2312CYFOEKtsdlKVKJKJ8FpQhAqlJlOUZfpr8Yt
-         0kiqJ7899CFOYtUJTtpmIpFFCs9G0jAskkTCMP6kiObiJXCxJ6vzWudpArzB4XoKD04b
-         n6DA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797172171; x=1797776971;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797172322; x=1797777122; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=U+pb+Nx8dCD5pecyyBqrMW+ftuyEMAI08HUe65XVDac=;
-        b=KZfVfSsqvMK1y+F1IlxlMHYUcgMUAbCwZX6qHR41BBnj6yANy+ASospZCapUGCIErG
-         LidDURgdFDJXEQLMvPxAPRizVMGrM/B8ngXFSU3b4cKeTyPEyscRytwmS4GHEo4n08gU
-         PRaUSx5lUefBe4toq3JMDX8a3Apr0RwTUX7ida5Z/wgIt0cYiKLv5WswWnU5n7OhbU2T
-         Qb3YccYTi9V0krpD/saHhlhLPIubMIfLmjhTzYzF2zidZDe8N1yj33DU3b/YkdgF/oSJ
-         Ch6UFqZsDVEIUWMWf/PcFY/ZBPMi0CnO2OY9slCRLeB/NThNVnwXSU8b96oJ2fh/T2i4
-         fVOw==
-X-Forwarded-Encrypted: i=1; AL+hErEyy1osp8vJu956CwPEXuV1qRnOx09wpPnAY6GJnw7dQYG+2e9iSiw+y+ANr3ZojBXCPOE4USMqfZ4isIY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE4kBstBvCvDfpK16yWydf91IhpPGd/Ml8fJAQ+RgS7SVTVFnG0
-	xsaAHoDSv/mBUpTJ/tertvfmtDzRFjfcn1l7uGDBEKoSb08HaVaGlUBy
-X-Gm-Gg: AZFdTZclbIslK53SsX+cOa0Mj4uIQVXMIvT2l6lgCoRi/wXYwW+3raV5cBEZuo+JbVJ
-	M2Vk/u2fFHPw0cajDJF9gMq68R218412zPen376UyInS10NGZMOxypKRvqgr09hio9mf+uWJgh3
-	VFLefD3yfofgDkDIb3zfuDkRgmulf/WUQDK4dHYdD6qyuQ496huF35luHMVQGxqAeYc/pzlxXBG
-	/l5pyXxcsBJf7Vpzv99HClmZKRNt/JyJr30CzoawdzMxwzBQ6p2n9yAg413yQwdmlCFnoabtKcb
-	1Laytym/Whh5Gj81KbXMSW7a3I9gK95Hd5HXpAArj3x6EwnBAPV0GKmmfBubQNHWdGPQdV/CBdV
-	JqXQJLyVLP12oo0rEb9GR9d9atFDuFz4c1avrW+lj3LyfCOoBy0r1HVqFylBHP7pUKy9XZtbBUX
-	YOGtVaXdNAKaLSoZEXyOWZ7SnnLckn8btL0dXH2CaIvytGOiSqdxaMo09OJT7ZJUCE3xGPhPaJk
-	JAicfBmxOg3fqJbX+0QyIGGd9EF459fMi6c/8TtAkxNfCP5qzqeVcSkUCWohBeGxR1/1OopezaN
-	NJPN7AfnpVBCMURtOG2lyIAzoYiT9lHZnvNTouI4A9CnVt0SaWa1TLwr5oTprHa24wPDm7jmFRg
-	Gl8Ru9FsTr6STQNpMLNRbc6NzeNNIoKaKoLOwKfxN9rKmhhBTfbCrDLY6TTdACrMugfMOrsXm+A
-	/T6MgC8Q==
-X-Received: by 2002:a05:693c:2a18:b0:389:e08c:d4db with SMTP id 5a478bee46e88-389f493c297mr3871915eec.22.1797172170739;
-        Sun, 13 Dec 2026 06:29:30 -0800 (PST)
-Received: from lenovo (r186-48-169-199.dialup.adsl.anteldata.net.uy. [186.48.169.199])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm20535596eec.3.2026.12.13.06.29.26
+        bh=1Q6RWyYNtAzL1y94CqfSLOenR9DbB5XeRL00MOSv0d0=;
+        b=VddDBozvHZsShW+Bp+j2wrJuh/t/DW0Wac7TcPLUTZPETnck5udfHRaR4VpoDYljnG
+         Viyar/eLvg2n6PEonDagSyAHghe0D3NmVRItu/pIjH+1bt6j3nQ35eUubUQyOh/2sVMs
+         znf9qyuaVTLasIpAKgHc4emcmnYiRp7/VAaXy/Qc1PmomdcqVfcBR5Fs5Oq3mKyVTqcg
+         9UPZPTNf4jbfZEG/yoyvz7gw1fExXGhbm9pBRM8O1Z+T5/ctuNOOzdvc4EmhkEbF6Kdm
+         vInMfbWh4hx3i8iB+joMIwvdCpARqnbZnTFxknd9SP8moUOM2zMmZ3gPeG6u50jHgFVE
+         6DDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797172322; x=1797777122;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1Q6RWyYNtAzL1y94CqfSLOenR9DbB5XeRL00MOSv0d0=;
+        b=skd8v1CSVQ6jq2Sam7r//FuxjbjH6jnDnpiK14mN78+zT5xYzmAFFYHQEsi7BZPd1p
+         etWUhsTza/J9DXg1iP9DyuwWzGbSp9aLjkGZlpXUwpr9lCXivTyNHaJkkYAM9JtUnze4
+         /xqvj68o0X5cI2sNskR2xqPUIIBJesEHo+OBsI9Kuyh9EazUCTOSEAJSmm/kqgdB9Fsu
+         XSS2jkT+P0jwcOqh3Jc1AyhX4WftqV8/oUWmU1lL60RX6qi5wgRkRSNAwmHwjR25Y/H0
+         Q8SHqiRVNwB2bBIkUx/EHp8aH0Gfzlt4HnNzrsoOqUhP2qOSMCVU61peNn2Fc+3+s5rd
+         rkxQ==
+X-Forwarded-Encrypted: i=1; AL+hErEuuUYUOzk13ZANRdUKCaulwQB+zuSqzMB50giXImJJMbel+4J5MdMx4cjUP/wh2jOI+khVnEshe9Et+8M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/eObEr0nQAcPNhj3pcxcavKzfGxERegh//+nwModtGitJd21LH
+	/hLDgNPU2l2wI5Ap8zDmMirHQP2zqwCNcmNnhWI7sArTg3NWPlRH485qj+344IbxnNTXslL3QGY
+	bMtU6Q0B1dZQqv3Qwg4L0EIbG0ltWqKPmhs2YC8AVkV2p2mlR1D13DFkaKUZc3DSFnp4=
+X-Gm-Gg: AZFdTZehO54Gdy0ulBo1QELOdUx5V3rW1LzRfpNvV9AkjsuhfncXJNmiJ7BdeuP1EI9
+	SXKtFQZE6qN7N6DWX7lIsPtzBjzUGN2EuHNnk1tBtSCjrw9Ol9YhlMRNWHo87HoIGuqWkZtI6nK
+	c1ZUr0J1lSeUmXcppwfTzrzfgA8gLXhfc+QbOQ6bFDxdKGgTHik+ZwuVmQ7y/TkXh1qMPUOK3oB
+	XzYJ8/LIrETgVUmsGNB6OfNL4Hh4GlYiXBdKerh7GqVAY4T64boobLcYMlMmBrin/HdgAIrxecy
+	27QOPFxwF6rom8J9xSObIPuJNpS0cMS+f8qYga+MX2c/eYjur8Jl+8N9kL/sKBVPL3giqyj03Bk
+	hzZlDzjqNspX8ES2CGX6QaFrVszUmePyYmk9J9CNoa+1A6YDh6NC1zy+EV4loSm+4ge/Rl9ddLE
+	6CPmQV8i9/umH1k4wbx8hiLCqUL0mMYd5/eyOEKDJxnfg=
+X-Received: by 2002:a05:7022:b141:20b0:1b6:29be:c104 with SMTP id a92af1059eb24-1b629bec7aamr2288201c88.8.1797172322284;
+        Sun, 13 Dec 2026 06:32:02 -0800 (PST)
+X-Received: by 2002:a05:7022:b141:20b0:1b6:29be:c104 with SMTP id a92af1059eb24-1b629bec7aamr2288177c88.8.1797172321744;
+        Sun, 13 Dec 2026 06:32:01 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b621faf433sm14811979c88.0.2026.12.13.06.31.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 06:29:29 -0800 (PST)
-From: =?UTF-8?q?Luis=20Felipe=20Dom=C3=ADnguez=20Vega?= <ldominguezvega@gmail.com>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org
-Cc: Guenter Roeck <linux@roeck-us.net>,
-	linux-hwmon@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] platform/x86: bitland-ec: Add driver for Lenovo ThinkBook 16p Gen 2
-Date: Sun, 13 Dec 2026 11:29:24 -0300
-Message-ID: <20261213142924.1736593-1-ldominguezvega@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213014233.901273-1-ldominguezvega@gmail.com>
-References: <20261213014233.901273-1-ldominguezvega@gmail.com>
+        Sun, 13 Dec 2026 06:32:01 -0800 (PST)
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Ulf Hansson <ulfh@kernel.org>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>, Oleg Keri <okerixx@gmail.com>,
+        =?UTF-8?q?Lo=C3=AFc=20Minier?= <loic.minier@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Shawn Guo <shengchao.guo@oss.qualcomm.com>, stable@vger.kernel.org
+Subject: [PATCH] pmdomain: qcom: rpmhpd: Don't clamp nsp before sync_state
+Date: Sun, 13 Dec 2026 22:31:51 +0800
+Message-ID: <20261213143151.99447-1-shengchao.guo@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,907 +126,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDA1NiBTYWx0ZWRfX57KYlNbAvG/1
+ lKCdjcG680WlQEjwMFZW0GCIh2fB+H2Kq8AOucFkOCv0pnGFQ9FTWdeqLdHMDvREX86aO/jmzCh
+ rc6JikJ5zpWBRsSXam9nVMfUqotjwZ4Nt1sxwrJ7HqvoTGXRtiOxJcL8FZIXRP1WtO9aKtEZxlK
+ b3cHVj5poN3SPFdstugTSUoq2ZArfDRWkJ9nm9nPEuOvzaLjDq824ZUTgPzf6A1MLwY1MdoCPpL
+ yQF2fJ1Un/uDYFywFGI349BTnbQ4wpaorhf8jLihL7xVpP6mPE3WHST6XJLpaNJllReGlcefV10
+ R3vB+cvZa2xv7XyCdOaOys3qQza8JTlcQvt45r0OF/LG4SMpn410XHFme5bqIij5n3tfaXpEylK
+ PmtXUe/U/nr8Jy/dLftVB6RSKj5rAQTPvrPEYaM8dPTliY6ltUHq/YCsXwZybFWqnbEDyaiif1o
+ bafW0JopPQjsbF35xKw==
+X-Proofpoint-ORIG-GUID: iJDcXvPjlzBgNpDRsRMNpy82ngTKHfWX
+X-Proofpoint-GUID: iJDcXvPjlzBgNpDRsRMNpy82ngTKHfWX
+X-Authority-Analysis: v=2.4 cv=FYCiV5+6 c=1 sm=1 tr=0 ts=6b1eac63 cx=c_pps
+ a=SvEPeNj+VMjHSW//kvnxuw==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=NEAV23lmAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=BeaDG398AyGL3gxsSecA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=Kq8ClHjjuc5pcCNDwlU0:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDA1NiBTYWx0ZWRfX32e/+Dd5qHp3
+ 618Hqe2MO7C4gw2Z0yrknGlAjyaZMkZlCGh67YP1xWnE0ckO4R4iaYgNncra6d0bYIcVL42oqgM
+ zqzHpFph94q/yMbMpcetcb7ChLGrakI=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 adultscore=0 spamscore=0 lowpriorityscore=0 suspectscore=0
+ bulkscore=0 malwarescore=0 phishscore=0 clxscore=1015 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130056
 
-The Lenovo ThinkBook 16p Gen 2 (AMD) uses an ITE embedded controller
-running Bitland firmware. Its fan and battery charge control state lives
-in EC RAM outside the ACPI EC address space: ACPI only exposes a fixed
-60/55 conservation mode (through ideapad-laptop) and the platform
-profile, with no fan speed reporting and no way to choose a charge
-limit.
+Until rpmhpd's sync_state every vote is clamped to the highest corner,
+for both the active and the sleep set, so that hardware the bootloader
+left running keeps the rail level it needs until its driver takes over.
+Nothing the bootloader leaves behind runs on the NSP rail. Its only
+consumer is the CDSP, which Linux boots itself, so the clamp protects
+nothing there. Yet once the CDSP's proxy vote touches the rail, nsp.lvl
+is pinned at its top corner until sync_state.
 
-The EC firmware implements two vendor commands on the ACPI EC ports
-that read (0x92) and write (0x93) a byte of EC RAM. Use them, through
-ec_transaction(), to provide:
+On X1E80100 that breaks the CDSP whenever it is booted before sync_state.
+This happens either because a consumer of rpmhpd has no driver and
+sync_state never happens (e.g. CONFIG_VIDEO_QCOM_IRIS disabled, so
+aa00000.video-codec never probes), or because the CDSP is booted early
+from the initramfs. The CDSP reaches "running" and announces its glink
+channels, then stops servicing the apps side without raising a fatal or
+watchdog interrupt:
 
- - hwmon fan[1-2]_input (RPM) and pwm[1-2] (current duty),
- - hwmon pwm[1-2]_enable to switch each fan between the EC fan curve (2)
-   and full speed (0). A lower manual duty is deliberately not offered:
-   once the duty override is set, the EC firmware has no thermal
-   fallback and only sleep or power-off clears it. Suspend, shutdown and
-   unloading the driver return both fans to the EC curve.
- - the power supply charge_control_{start,end}_threshold properties on
-   the ACPI battery, through the EC command mailbox (group 0x10;
-   sub-command 0x0D sets a limit, 0x0F clears it), which the firmware
-   also uses for its own charge limit presets. Values are rounded into
-   what the EC supports (end 50-100, start 40 to end - 5, the gap the
-   firmware presets use); end 100 removes the limit. A limit set this
-   way takes precedence over the conservation mode while it is set, and
-   stays in the EC after the driver is unloaded. The driver clears the
-   mailbox status byte before each command and confirms the result by
-   reading back the stored thresholds and the limit flags.
+  qcom_q6v5_pas 32300000.remoteproc: timeout waiting for subsystem event response
+  qcom,fastrpc 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: failed to create endpoint
+  qcom,fastrpc 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: probe with driver qcom,fastrpc failed with error -12
 
-No ACPI table accesses the mailbox: AML reaches EC RAM only through the
-0xFE00D400 and 0xFE00DA00 memory windows (EC RAM 0x8400 and 0x8A00
-onwards), while the mailbox is at 0x8150-0x8154. SMM code was not
-analysed.
+The CDSP votes NSP through its own RSC, the same way the GMU votes the
+GPU rails. Commit 89625a08484d ("pmdomain: qcom: rpmhpd: don't clamp gfx
+and gmxc before sync_state") excluded those rails from the clamp for the
+same reason. Exclude nsp as well.
 
-The EC RAM addresses and the mailbox protocol were found by static
-analysis of the EC firmware contained in Lenovo's BIOS update GXCN50WW
-(the final BIOS release for this machine) and checked on hardware. The
-driver binds only to that BIOS and EC firmware release, and at probe
-checks read-only that the EC answers and reports plausible fan state.
+Tested on a Lenovo Yoga Slim 7x (X1E80100) running v7.4-rc6 with
+CONFIG_VIDEO_QCOM_IRIS disabled and the CDSP firmware in the initramfs.
+Without this change the CDSP wedges on every boot and /dev/fastrpc-cdsp
+never appears.
 
-Tested on a ThinkBook 16p G2 ACH (20YM) with BIOS GXCN50WW: switching a
-fan to full speed raises its duty to 255 and its reading to the
-firmware's 4000 RPM cap, and switching back returns it to the EC curve;
-an 80/75 limit starts charging from 60% and stops at 80%; threshold
-writes round into range, out-of-range values are rejected, and end 100
-clears the limit, after which conservation mode applies its 60/55
-again; unloading restores the EC fan curve. The suspend and shutdown
-fan reset was not tested on hardware. Built with W=1 and checked with
-sparse and checkpatch --strict.
-
-Tool use: the EC firmware analysis (radare2 disassembly of the 8051 EC
-image, cross-checked against the DSDT), the driver and this changelog
-were produced by an AI coding assistant, Claude Opus 5.5 through Claude
-Code, working interactively with the submitter, who directed the work,
-ran every hardware test above, reviewed the code and is responsible for
-it. The patch was then reviewed for correctness and for security by
-Claude Fable 5.2; its findings (a swallowed EC error in the mailbox
-poll, an unverified mailbox status, an unlocked threshold read-modify-
-write, threshold ABI range handling, missing suspend and shutdown
-handling, the EC firmware release match and the probe check) are
-addressed in this version, as are the valid findings of the Sashiko AI
-review of v1.
-
-Signed-off-by: Luis Felipe Domínguez Vega <ldominguezvega@gmail.com>
+Fixes: 3a39049f88e4 ("soc: qcom: rpmhpd: Use highest corner until sync_state")
+Cc: stable@vger.kernel.org
+Reported-by: Loïc Minier <loic.minier@oss.qualcomm.com>
+Link: https://github.com/qualcomm/fastrpc/issues/434
+Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 ---
+ drivers/pmdomain/qcom/rpmhpd.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Notes:
-    Changes in v2:
-    - Clear the mailbox status byte before each command and verify the limit
-      flags as well as the thresholds after setting a limit (Sashiko)
-    - Only clear a user limit, and verify the clear; writing only the start
-      threshold without an active limit no longer touches the EC (Sashiko)
-    - Clamp the end threshold to 50 before deriving the start threshold, so
-      end=49 gives 45/50 instead of 44/50 (Sashiko)
-    - Block pwm_enable writes from shutdown onwards under the hwmon lock, so
-      a racing write cannot leave a fan at full speed across a reboot (Sashiko)
-    - Move the Makefile entry out of the WMI drivers section (Sashiko)
-    
-    Not changed: devm_battery_hook_register() exists in
-    include/acpi/battery.h (pdx86 for-next) and is used by ayaneo-ec.c; the
-    v1 build was clean. The hwmon device stays in this driver, as in
-    ayaneo-ec, msi-ec and oxpec; happy to split it if the hwmon maintainers
-    prefer.
-    
-    v1: https://lore.kernel.org/all/20261213014233.901273-1-ldominguezvega@gmail.com/
-
- .../admin-guide/laptops/bitland-ec.rst        |  66 ++
- Documentation/admin-guide/laptops/index.rst   |   1 +
- MAINTAINERS                                   |   7 +
- drivers/platform/x86/Kconfig                  |  16 +
- drivers/platform/x86/Makefile                 |   3 +
- drivers/platform/x86/bitland-ec.c             | 656 ++++++++++++++++++
- 6 files changed, 749 insertions(+)
- create mode 100644 Documentation/admin-guide/laptops/bitland-ec.rst
- create mode 100644 drivers/platform/x86/bitland-ec.c
-
-diff --git a/Documentation/admin-guide/laptops/bitland-ec.rst b/Documentation/admin-guide/laptops/bitland-ec.rst
-new file mode 100644
-index 000000000..2b2510877
---- /dev/null
-+++ b/Documentation/admin-guide/laptops/bitland-ec.rst
-@@ -0,0 +1,66 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+Bitland embedded controller on the Lenovo ThinkBook 16p Gen 2
-+=============================================================
-+
-+The Lenovo ThinkBook 16p Gen 2 (AMD, "ThinkBook 16p G2 ACH") uses an
-+embedded controller running Bitland firmware. Its fan and charge control
-+state lives outside the ACPI EC address space, so neither ACPI nor the
-+``ideapad-laptop`` driver exposes it. The ``bitland-ec`` driver reaches it
-+through two vendor EC commands that read and write the controller's RAM.
-+
-+Module loading
-+--------------
-+
-+The driver loads automatically through a DMI table. It only binds to BIOS
-+version GXCN50WW (EC firmware release 1.50), the final BIOS release for
-+this machine, whose EC firmware was analysed. The EC firmware ships inside
-+the BIOS update and other BIOS versions were not analysed. At load the
-+driver also checks, read-only, that the EC answers and reports plausible
-+fan state, and refuses to bind otherwise.
-+
-+Fans
-+----
-+
-+The driver registers a hwmon device named ``bitland_ec`` with two fans:
-+
-+``fan[1-2]_input``
-+  Fan speed in RPM. The EC firmware clamps the reading at 4000 RPM, so
-+  any higher speed reads as 4000.
-+
-+``pwm[1-2]``
-+  Current PWM duty, 0-255 (read only).
-+
-+``pwm[1-2]_enable``
-+  ``2`` lets the EC fan curve drive the fan (default), ``0`` runs the fan
-+  at full speed. No other value is accepted: once a manual duty is set the
-+  EC has no thermal fallback, so a lower manual speed is deliberately not
-+  supported. After switching back to ``2`` the EC lowers the duty one step
-+  at a time, which takes about 40 seconds. Suspend, shutdown and unloading
-+  the driver return both fans to the EC curve; set ``0`` again after resume
-+  if needed.
-+
-+Battery charge limit
-+--------------------
-+
-+The driver adds the standard ``charge_control_start_threshold`` and
-+``charge_control_end_threshold`` attributes to the ACPI battery. The EC
-+stops charging at the end threshold and resumes below the start
-+threshold. Both attributes accept 0-100 and round into what the EC
-+supports: the end threshold to 50-100, the start threshold to 40 up to
-+end - 5. Writing only the end threshold keeps the current start threshold
-+when that leaves a 5 point gap, otherwise it sets start to end - 5. When
-+raising both, write the end threshold first.
-+
-+Writing 100 to the end threshold removes the limit. Without an active
-+limit the attributes read 0 and 100, and writing only the start threshold
-+changes nothing.
-+
-+A limit set here takes precedence over the conservation mode exposed by
-+``ideapad-laptop`` (the ``Long_Life`` charge type, a fixed 60/55 limit):
-+while it is set, conservation mode neither overrides nor clears it. After
-+removing the limit, conservation mode applies again if it is enabled, and
-+the attributes then show its 60/55 limit.
-+
-+The limit stays in the EC when the driver is unloaded. The EC may lose it
-+when it loses power completely, so userspace should set it at every boot.
-diff --git a/Documentation/admin-guide/laptops/index.rst b/Documentation/admin-guide/laptops/index.rst
-index c0b911d05..e6324db71 100644
---- a/Documentation/admin-guide/laptops/index.rst
-+++ b/Documentation/admin-guide/laptops/index.rst
-@@ -9,6 +9,7 @@ Laptop Drivers
+diff --git a/drivers/pmdomain/qcom/rpmhpd.c b/drivers/pmdomain/qcom/rpmhpd.c
+index 3f50e7d5dd10..ab0565bd1220 100644
+--- a/drivers/pmdomain/qcom/rpmhpd.c
++++ b/drivers/pmdomain/qcom/rpmhpd.c
+@@ -1006,7 +1006,7 @@ static int rpmhpd_aggregate_corner(struct rpmhpd *pd, unsigned int corner)
+ 	unsigned int peer_active_corner = 0, peer_sleep_corner = 0;
+ 	unsigned int peer_enabled_corner;
  
-    alienware-wmi
-    asus-laptop
-+   bitland-ec
-    disk-shock-protection
-    lg-laptop
-    samsung-galaxybook
-diff --git a/MAINTAINERS b/MAINTAINERS
-index ba7650cb8..6f11876ba 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -4781,6 +4781,13 @@ S:	Odd Fixes
- F:	Documentation/block/bfq-iosched.rst
- F:	block/bfq-*
- 
-+BITLAND EC DRIVER
-+M:	Luis Felipe Domínguez Vega <ldominguezvega@gmail.com>
-+L:	platform-driver-x86@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/admin-guide/laptops/bitland-ec.rst
-+F:	drivers/platform/x86/bitland-ec.c
-+
- BITMAP API
- M:	Yury Norov <yury.norov@gmail.com>
- R:	Rasmus Villemoes <linux@rasmusvillemoes.dk>
-diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-index 78e39cafe..6c68c3d2e 100644
---- a/drivers/platform/x86/Kconfig
-+++ b/drivers/platform/x86/Kconfig
-@@ -129,6 +129,22 @@ config BITLAND_MIFS_WMI
- 	  To compile this driver as a module, choose M here: the module will
-           be called bitland-mifs-wmi.
- 
-+config BITLAND_EC
-+	tristate "Bitland EC driver for Lenovo ThinkBook 16p Gen 2"
-+	depends on DMI
-+	depends on ACPI_EC
-+	depends on ACPI_BATTERY
-+	depends on HWMON
-+	help
-+	  This driver supports the Bitland embedded controller of the
-+	  Lenovo ThinkBook 16p Gen 2 (AMD). It reports the speed and duty
-+	  of both fans and allows switching each fan between full speed
-+	  and the EC fan curve via hwmon, and sets the battery charge
-+	  thresholds via the power supply class.
-+
-+	  To compile this driver as a module, choose M here: the module will
-+	  be called bitland-ec.
-+
- config ACERHDF
- 	tristate "Acer Aspire One temperature and fan driver"
- 	depends on ACPI_EC && THERMAL
-diff --git a/drivers/platform/x86/Makefile b/drivers/platform/x86/Makefile
-index 405e487a4..4ebbf581f 100644
---- a/drivers/platform/x86/Makefile
-+++ b/drivers/platform/x86/Makefile
-@@ -31,6 +31,9 @@ obj-$(CONFIG_APPLE_GMUX)	+= apple-gmux.o
- # Ayaneo
- obj-$(CONFIG_AYANEO_EC)		+= ayaneo-ec.o
- 
-+# Bitland
-+obj-$(CONFIG_BITLAND_EC)		+= bitland-ec.o
-+
- # Cisco/Meraki
- obj-$(CONFIG_MERAKI_MX100)	+= meraki-mx100.o
- 
-diff --git a/drivers/platform/x86/bitland-ec.c b/drivers/platform/x86/bitland-ec.c
-new file mode 100644
-index 000000000..5e475ea8f
---- /dev/null
-+++ b/drivers/platform/x86/bitland-ec.c
-@@ -0,0 +1,656 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Bitland embedded controller driver for the Lenovo ThinkBook 16p Gen 2
-+ *
-+ * The embedded controller (ITE, Bitland firmware) keeps its fan and charge
-+ * control state in internal RAM outside the ACPI EC address space. Its
-+ * ports 0x62/0x66 command handler implements two vendor commands:
-+ *
-+ *   0x92 hi lo       -> returns the EC RAM byte at hi:lo
-+ *   0x93 hi lo data  -> writes data to EC RAM hi:lo
-+ *
-+ * Fans:
-+ *   0x8830-31 / 0x8832-33  fan 1 / fan 2 speed in RPM, big-endian. The
-+ *                          firmware clamps the reading at 4000.
-+ *   0x883E / 0x883F        fan 1 / fan 2 duty override. 0 selects the EC
-+ *                          fan curve; any other value makes the EC drive
-+ *                          the PWM at min(value, cycle).
-+ *   0x1805 / 0x1804        fan 1 / fan 2 PWM duty, 0x1841 PWM cycle.
-+ *
-+ * Only full speed (0xFF) or the EC curve (0x00) is ever written to the
-+ * overrides. A lower manual duty is deliberately not supported: once an
-+ * override is set the EC firmware has no thermal fallback, and only sleep
-+ * or power-off clears it.
-+ *
-+ * Battery charge thresholds go through a command mailbox polled by the EC
-+ * main loop: group 0x8150, sub-command 0x8151, status 0x8152 (0x55 = done),
-+ * arguments 0x8153-0x8154. Group 0x10 sub-command 0x0D stores stop/start
-+ * percentages at 0x83A9/0x83AB and sets the "limit active" (0x83C0 bit 3)
-+ * and "user limit" (bit 6) flags; sub-command 0x0F clears the flags. While
-+ * the user limit flag is set, the fixed 60/55 Lenovo conservation mode does
-+ * not override it. No ACPI table accesses the mailbox: AML reaches EC RAM
-+ * only through the 0xFE00D400 and 0xFE00DA00 memory windows (EC RAM 0x8400
-+ * and 0x8A00 onwards).
-+ *
-+ * The addresses were found by static analysis of the EC firmware contained
-+ * in Lenovo's BIOS update GXCN50WW, the last release for this machine, and
-+ * verified on hardware. The driver only binds to that BIOS version.
-+ */
-+
-+#include <acpi/battery.h>
-+#include <linux/acpi.h>
-+#include <linux/array_size.h>
-+#include <linux/bits.h>
-+#include <linux/cleanup.h>
-+#include <linux/container_of.h>
-+#include <linux/device.h>
-+#include <linux/dmi.h>
-+#include <linux/err.h>
-+#include <linux/errno.h>
-+#include <linux/hwmon.h>
-+#include <linux/init.h>
-+#include <linux/iopoll.h>
-+#include <linux/lockdep.h>
-+#include <linux/minmax.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm.h>
-+#include <linux/power_supply.h>
-+#include <linux/types.h>
-+
-+#define BITLAND_EC_CMD_RAM_READ		0x92
-+#define BITLAND_EC_CMD_RAM_WRITE	0x93
-+
-+#define BITLAND_EC_FAN_OVERRIDE_FULL	0xFF
-+#define BITLAND_EC_FAN_OVERRIDE_AUTO	0x00
-+#define BITLAND_EC_PWM_ENABLE_FULL	0
-+#define BITLAND_EC_PWM_ENABLE_AUTO	2
-+#define BITLAND_EC_PWM_CYCLE		0x1841
-+
-+#define BITLAND_EC_MB_GROUP		0x8150
-+#define BITLAND_EC_MB_SUB		0x8151
-+#define BITLAND_EC_MB_STATUS		0x8152
-+#define BITLAND_EC_MB_ARG0		0x8153
-+#define BITLAND_EC_MB_ARG1		0x8154
-+#define BITLAND_EC_MB_GROUP_BATTERY	0x10
-+#define BITLAND_EC_MB_SUB_SET_LIMIT	0x0D
-+#define BITLAND_EC_MB_SUB_CLEAR_LIMIT	0x0F
-+#define BITLAND_EC_MB_STATUS_OK		0x55
-+#define BITLAND_EC_MB_POLL_US		20000
-+#define BITLAND_EC_MB_TIMEOUT_US	2000000
-+
-+#define BITLAND_EC_LIMIT_FLAGS		0x83C0
-+#define BITLAND_EC_LIMIT_ACTIVE		BIT(3)
-+#define BITLAND_EC_LIMIT_USER		BIT(6)
-+#define BITLAND_EC_LIMIT_STOP		0x83A9
-+#define BITLAND_EC_LIMIT_START		0x83AB
-+
-+#define BITLAND_EC_CHARGE_END_MIN	50
-+#define BITLAND_EC_CHARGE_START_MIN	40
-+#define BITLAND_EC_CHARGE_HYSTERESIS	5	/* as in the firmware's own presets */
-+
-+#define BITLAND_EC_RPM_MAX		4000
-+
-+static const u16 bitland_ec_fan_rpm[] = { 0x8830, 0x8832 };
-+static const u16 bitland_ec_fan_override[] = { 0x883E, 0x883F };
-+static const u16 bitland_ec_fan_duty[] = { 0x1805, 0x1804 };
-+
-+struct bitland_ec {
-+	struct device *dev;
-+	struct device *hwmon;
-+	bool shutdown;		/* set under the hwmon lock; no more fan writes */
-+	struct mutex mb_lock;	/* serializes the EC command mailbox */
-+	struct acpi_battery_hook hook;
-+};
-+
-+static int bitland_ec_read(u16 addr, u8 *val)
-+{
-+	const u8 wdata[] = { addr >> 8, addr & 0xff };
-+
-+	return ec_transaction(BITLAND_EC_CMD_RAM_READ, wdata, sizeof(wdata), val, 1);
-+}
-+
-+static int bitland_ec_write(u16 addr, u8 val)
-+{
-+	const u8 wdata[] = { addr >> 8, addr & 0xff, val };
-+
-+	return ec_transaction(BITLAND_EC_CMD_RAM_WRITE, wdata, sizeof(wdata), NULL, 0);
-+}
-+
-+static int bitland_ec_set_fan_override(int channel, u8 val)
-+{
-+	u16 addr = bitland_ec_fan_override[channel];
-+	u8 back;
-+	int ret;
-+
-+	ret = bitland_ec_write(addr, val);
-+	if (ret)
-+		return ret;
-+
-+	ret = bitland_ec_read(addr, &back);
-+	if (ret)
-+		return ret;
-+
-+	return back == val ? 0 : -EIO;
-+}
-+
-+/* The EC updates the two bytes separately; re-read until the high byte is stable. */
-+static int bitland_ec_read_rpm(int channel, long *val)
-+{
-+	u16 addr = bitland_ec_fan_rpm[channel];
-+	unsigned int tries = 3;
-+	u8 hi, lo, hi2;
-+	int ret;
-+
-+	do {
-+		ret = bitland_ec_read(addr, &hi);
-+		if (ret)
-+			return ret;
-+		ret = bitland_ec_read(addr + 1, &lo);
-+		if (ret)
-+			return ret;
-+		ret = bitland_ec_read(addr, &hi2);
-+		if (ret)
-+			return ret;
-+	} while (hi != hi2 && --tries);
-+
-+	if (hi != hi2)
-+		return -EIO;
-+
-+	*val = (hi2 << 8) | lo;
-+	return 0;
-+}
-+
-+/* Current PWM duty scaled to the hwmon 0-255 range. */
-+static int bitland_ec_read_pwm(int channel, long *val)
-+{
-+	u8 duty, cycle;
-+	int ret;
-+
-+	ret = bitland_ec_read(bitland_ec_fan_duty[channel], &duty);
-+	if (ret)
-+		return ret;
-+	ret = bitland_ec_read(BITLAND_EC_PWM_CYCLE, &cycle);
-+	if (ret)
-+		return ret;
-+
-+	*val = cycle ? min(255, duty * 255 / cycle) : 0;
-+	return 0;
-+}
-+
-+static umode_t bitland_ec_hwmon_is_visible(const void *drvdata,
-+					   enum hwmon_sensor_types type,
-+					   u32 attr, int channel)
-+{
-+	switch (type) {
-+	case hwmon_fan:
-+		return attr == hwmon_fan_input ? 0444 : 0;
-+	case hwmon_pwm:
-+		if (attr == hwmon_pwm_input)
-+			return 0444;
-+		if (attr == hwmon_pwm_enable)
-+			return 0644;
-+		return 0;
-+	default:
-+		return 0;
-+	}
-+}
-+
-+static int bitland_ec_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
-+				 u32 attr, int channel, long *val)
-+{
-+	u8 override;
-+	int ret;
-+
-+	switch (type) {
-+	case hwmon_fan:
-+		if (attr == hwmon_fan_input)
-+			return bitland_ec_read_rpm(channel, val);
-+		break;
-+	case hwmon_pwm:
-+		switch (attr) {
-+		case hwmon_pwm_input:
-+			return bitland_ec_read_pwm(channel, val);
-+		case hwmon_pwm_enable:
-+			/* Report the EC state: resume clears the override. */
-+			ret = bitland_ec_read(bitland_ec_fan_override[channel], &override);
-+			if (ret)
-+				return ret;
-+			*val = override ? BITLAND_EC_PWM_ENABLE_FULL : BITLAND_EC_PWM_ENABLE_AUTO;
-+			return 0;
-+		default:
-+			break;
-+		}
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	return -EOPNOTSUPP;
-+}
-+
-+static int bitland_ec_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
-+				  u32 attr, int channel, long val)
-+{
-+	struct bitland_ec *ec = dev_get_drvdata(dev);
-+
-+	if (type != hwmon_pwm || attr != hwmon_pwm_enable)
-+		return -EOPNOTSUPP;
-+
-+	/* The hwmon core holds the hwmon lock, which shutdown also takes. */
-+	if (ec->shutdown)
-+		return -ESHUTDOWN;
-+
-+	switch (val) {
-+	case BITLAND_EC_PWM_ENABLE_FULL:
-+		return bitland_ec_set_fan_override(channel, BITLAND_EC_FAN_OVERRIDE_FULL);
-+	case BITLAND_EC_PWM_ENABLE_AUTO:
-+		return bitland_ec_set_fan_override(channel, BITLAND_EC_FAN_OVERRIDE_AUTO);
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static const struct hwmon_ops bitland_ec_hwmon_ops = {
-+	.is_visible = bitland_ec_hwmon_is_visible,
-+	.read = bitland_ec_hwmon_read,
-+	.write = bitland_ec_hwmon_write,
-+};
-+
-+static const struct hwmon_channel_info *const bitland_ec_hwmon_info[] = {
-+	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT, HWMON_F_INPUT),
-+	HWMON_CHANNEL_INFO(pwm,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE),
-+	NULL
-+};
-+
-+static const struct hwmon_chip_info bitland_ec_chip_info = {
-+	.ops = &bitland_ec_hwmon_ops,
-+	.info = bitland_ec_hwmon_info,
-+};
-+
-+/* Run one EC mailbox command. Caller holds mb_lock. */
-+static int bitland_ec_mb_command(struct bitland_ec *ec, u8 sub, u8 arg0, u8 arg1)
-+{
-+	int ret, err;
-+	u8 val;
-+
-+	lockdep_assert_held(&ec->mb_lock);
-+
-+	ret = bitland_ec_read(BITLAND_EC_MB_GROUP, &val);
-+	if (ret)
-+		return ret;
-+	if (val)
-+		return -EBUSY;
-+
-+	/* The EC sets the status on completion; clear any earlier result. */
-+	ret = bitland_ec_write(BITLAND_EC_MB_STATUS, 0);
-+	if (ret)
-+		return ret;
-+	ret = bitland_ec_write(BITLAND_EC_MB_SUB, sub);
-+	if (ret)
-+		return ret;
-+	ret = bitland_ec_write(BITLAND_EC_MB_ARG0, arg0);
-+	if (ret)
-+		return ret;
-+	ret = bitland_ec_write(BITLAND_EC_MB_ARG1, arg1);
-+	if (ret)
-+		return ret;
-+	/* Written last: the EC acts on a non-zero group. */
-+	ret = bitland_ec_write(BITLAND_EC_MB_GROUP, BITLAND_EC_MB_GROUP_BATTERY);
-+	if (ret)
-+		return ret;
-+
-+	err = read_poll_timeout(bitland_ec_read, ret, ret || !val,
-+				BITLAND_EC_MB_POLL_US, BITLAND_EC_MB_TIMEOUT_US,
-+				true, BITLAND_EC_MB_GROUP, &val);
-+	if (ret)
-+		return ret;
-+	if (err) {
-+		dev_warn(ec->dev, "EC mailbox command %#x timed out\n", sub);
-+		return err;
-+	}
-+
-+	ret = bitland_ec_read(BITLAND_EC_MB_STATUS, &val);
-+	if (ret)
-+		return ret;
-+
-+	return val == BITLAND_EC_MB_STATUS_OK ? 0 : -EIO;
-+}
-+
-+/* Without an active limit the battery charges to 100%, reported as 0/100. */
-+static int bitland_ec_get_charge_limit(u8 *flags, int *start, int *end)
-+{
-+	u8 stop, resume;
-+	int ret;
-+
-+	ret = bitland_ec_read(BITLAND_EC_LIMIT_FLAGS, flags);
-+	if (ret)
-+		return ret;
-+	if (!(*flags & BITLAND_EC_LIMIT_ACTIVE)) {
-+		*start = 0;
-+		*end = 100;
-+		return 0;
-+	}
-+
-+	ret = bitland_ec_read(BITLAND_EC_LIMIT_START, &resume);
-+	if (ret)
-+		return ret;
-+	ret = bitland_ec_read(BITLAND_EC_LIMIT_STOP, &stop);
-+	if (ret)
-+		return ret;
-+
-+	*start = resume;
-+	*end = stop;
-+	return 0;
-+}
-+
-+/* Caller holds mb_lock and passes a validated pair. */
-+static int bitland_ec_set_charge_limit(struct bitland_ec *ec, int start, int end)
-+{
-+	const u8 want = BITLAND_EC_LIMIT_ACTIVE | BITLAND_EC_LIMIT_USER;
-+	u8 flags, stop, resume;
-+	int ret;
-+
-+	ret = bitland_ec_mb_command(ec, BITLAND_EC_MB_SUB_SET_LIMIT, end, start);
-+	if (ret)
-+		return ret;
-+
-+	/* Confirm the EC stored the pair and enabled the limit. */
-+	ret = bitland_ec_read(BITLAND_EC_LIMIT_FLAGS, &flags);
-+	if (ret)
-+		return ret;
-+	ret = bitland_ec_read(BITLAND_EC_LIMIT_STOP, &stop);
-+	if (ret)
-+		return ret;
-+	ret = bitland_ec_read(BITLAND_EC_LIMIT_START, &resume);
-+	if (ret)
-+		return ret;
-+
-+	if ((flags & want) != want || stop != end || resume != start)
-+		return -EIO;
-+
-+	return 0;
-+}
-+
-+/*
-+ * Caller holds mb_lock. Only a user limit is cleared; conservation mode,
-+ * when enabled, re-applies its own limit afterwards.
-+ */
-+static int bitland_ec_clear_charge_limit(struct bitland_ec *ec, u8 flags)
-+{
-+	int ret;
-+
-+	if (!(flags & BITLAND_EC_LIMIT_USER))
-+		return 0;
-+
-+	ret = bitland_ec_mb_command(ec, BITLAND_EC_MB_SUB_CLEAR_LIMIT, 0, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = bitland_ec_read(BITLAND_EC_LIMIT_FLAGS, &flags);
-+	if (ret)
-+		return ret;
-+
-+	return flags & BITLAND_EC_LIMIT_USER ? -EIO : 0;
-+}
-+
-+static const enum power_supply_property bitland_ec_battery_props[] = {
-+	POWER_SUPPLY_PROP_CHARGE_CONTROL_START_THRESHOLD,
-+	POWER_SUPPLY_PROP_CHARGE_CONTROL_END_THRESHOLD,
-+};
-+
-+static int bitland_ec_battery_get(struct power_supply *psy,
-+				  const struct power_supply_ext *ext,
-+				  void *data, enum power_supply_property psp,
-+				  union power_supply_propval *val)
-+{
-+	struct bitland_ec *ec = data;
-+	int start, end, ret;
-+	u8 flags;
-+
-+	guard(mutex)(&ec->mb_lock);
-+
-+	ret = bitland_ec_get_charge_limit(&flags, &start, &end);
-+	if (ret)
-+		return ret;
-+
-+	switch (psp) {
-+	case POWER_SUPPLY_PROP_CHARGE_CONTROL_START_THRESHOLD:
-+		val->intval = start;
-+		return 0;
-+	case POWER_SUPPLY_PROP_CHARGE_CONTROL_END_THRESHOLD:
-+		val->intval = end;
-+		return 0;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+/*
-+ * The EC takes both thresholds at once, so the other one is kept. Values are
-+ * rounded into what the EC supports: end 50-100, start 40 to end - 5. End 100
-+ * removes the limit; while no limit is active, start alone changes nothing.
-+ */
-+static int bitland_ec_battery_set(struct power_supply *psy,
-+				  const struct power_supply_ext *ext,
-+				  void *data, enum power_supply_property psp,
-+				  const union power_supply_propval *val)
-+{
-+	struct bitland_ec *ec = data;
-+	int start, end, ret;
-+	u8 flags;
-+
-+	if (val->intval < 0 || val->intval > 100)
-+		return -EINVAL;
-+
-+	guard(mutex)(&ec->mb_lock);
-+
-+	ret = bitland_ec_get_charge_limit(&flags, &start, &end);
-+	if (ret)
-+		return ret;
-+
-+	switch (psp) {
-+	case POWER_SUPPLY_PROP_CHARGE_CONTROL_START_THRESHOLD:
-+		if (end == 100)
-+			return 0;	/* no active limit: nothing to adjust */
-+		start = val->intval;
-+		break;
-+	case POWER_SUPPLY_PROP_CHARGE_CONTROL_END_THRESHOLD:
-+		if (val->intval == 100)
-+			return bitland_ec_clear_charge_limit(ec, flags);
-+		end = max(val->intval, BITLAND_EC_CHARGE_END_MIN);
-+		if (!start || start > end - BITLAND_EC_CHARGE_HYSTERESIS)
-+			start = end - BITLAND_EC_CHARGE_HYSTERESIS;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	start = clamp(start, BITLAND_EC_CHARGE_START_MIN,
-+		      end - BITLAND_EC_CHARGE_HYSTERESIS);
-+
-+	return bitland_ec_set_charge_limit(ec, start, end);
-+}
-+
-+static int bitland_ec_battery_writeable(struct power_supply *psy,
-+					const struct power_supply_ext *ext,
-+					void *data, enum power_supply_property psp)
-+{
-+	return true;
-+}
-+
-+static const struct power_supply_ext bitland_ec_battery_ext = {
-+	.name = "bitland_ec",
-+	.properties = bitland_ec_battery_props,
-+	.num_properties = ARRAY_SIZE(bitland_ec_battery_props),
-+	.get_property = bitland_ec_battery_get,
-+	.set_property = bitland_ec_battery_set,
-+	.property_is_writeable = bitland_ec_battery_writeable,
-+};
-+
-+static int bitland_ec_battery_add(struct power_supply *battery,
-+				  struct acpi_battery_hook *hook)
-+{
-+	struct bitland_ec *ec = container_of(hook, struct bitland_ec, hook);
-+
-+	return power_supply_register_extension(battery, &bitland_ec_battery_ext,
-+					       ec->dev, ec);
-+}
-+
-+static int bitland_ec_battery_remove(struct power_supply *battery,
-+				     struct acpi_battery_hook *hook)
-+{
-+	power_supply_unregister_extension(battery, &bitland_ec_battery_ext);
-+	return 0;
-+}
-+
-+static void bitland_ec_fans_auto(struct device *dev)
-+{
-+	unsigned int ch;
-+
-+	for (ch = 0; ch < ARRAY_SIZE(bitland_ec_fan_override); ch++)
-+		if (bitland_ec_set_fan_override(ch, BITLAND_EC_FAN_OVERRIDE_AUTO))
-+			dev_warn(dev, "fan %u left at full speed\n", ch + 1);
-+}
-+
-+static void bitland_ec_fans_auto_action(void *data)
-+{
-+	bitland_ec_fans_auto(data);
-+}
-+
-+/* Read-only check that the EC answers and its fan state looks as expected. */
-+static int __init bitland_ec_check(void)
-+{
-+	unsigned int ch;
-+	long rpm;
-+	u8 val;
-+	int ret;
-+
-+	ret = bitland_ec_read(BITLAND_EC_PWM_CYCLE, &val);
-+	if (ret)
-+		return ret;
-+	if (!val)
-+		return -ENODEV;
-+
-+	for (ch = 0; ch < ARRAY_SIZE(bitland_ec_fan_rpm); ch++) {
-+		ret = bitland_ec_read_rpm(ch, &rpm);
-+		if (ret)
-+			return ret;
-+		if (rpm > BITLAND_EC_RPM_MAX)
-+			return -ENODEV;
-+	}
-+
-+	return 0;
-+}
-+
-+static int __init bitland_ec_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct device *hwmon;
-+	struct bitland_ec *ec;
-+	int ret;
-+
-+	ret = bitland_ec_check();
-+	if (ret)
-+		return dev_err_probe(dev, ret, "unexpected EC state\n");
-+
-+	ec = devm_kzalloc_obj(dev, *ec);
-+	if (!ec)
-+		return -ENOMEM;
-+
-+	ec->dev = dev;
-+	ret = devm_mutex_init(dev, &ec->mb_lock);
-+	if (ret)
-+		return ret;
-+
-+	/* Registered first so it runs after the hwmon device is gone. */
-+	ret = devm_add_action_or_reset(dev, bitland_ec_fans_auto_action, dev);
-+	if (ret)
-+		return ret;
-+
-+	hwmon = devm_hwmon_device_register_with_info(dev, "bitland_ec", ec,
-+						     &bitland_ec_chip_info, NULL);
-+	if (IS_ERR(hwmon))
-+		return PTR_ERR(hwmon);
-+	ec->hwmon = hwmon;
-+	platform_set_drvdata(pdev, ec);
-+
-+	ec->hook.name = "bitland_ec";
-+	ec->hook.add_battery = bitland_ec_battery_add;
-+	ec->hook.remove_battery = bitland_ec_battery_remove;
-+
-+	return devm_battery_hook_register(dev, &ec->hook);
-+}
-+
-+/* The firmware clears the overrides on S3; do it for every sleep state. */
-+static int bitland_ec_suspend(struct device *dev)
-+{
-+	bitland_ec_fans_auto(dev);
-+	return 0;
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(bitland_ec_pm_ops, bitland_ec_suspend, NULL);
-+
-+/* Block further fan writes, then restore the EC curve, under the hwmon lock. */
-+static void bitland_ec_shutdown(struct platform_device *pdev)
-+{
-+	struct bitland_ec *ec = platform_get_drvdata(pdev);
-+
-+	guard(hwmon_lock)(ec->hwmon);
-+	ec->shutdown = true;
-+	bitland_ec_fans_auto(&pdev->dev);
-+}
-+
-+/*
-+ * Only the firmware whose EC was analysed; GXCN50WW is the final release.
-+ * The EC firmware ships inside the BIOS update and SMBIOS reports its
-+ * release separately.
-+ */
-+static const struct dmi_system_id bitland_ec_dmi_table[] __initconst = {
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
-+			DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, "ThinkBook 16p G2 ACH"),
-+			DMI_EXACT_MATCH(DMI_BIOS_VERSION, "GXCN50WW"),
-+			DMI_EXACT_MATCH(DMI_EC_FIRMWARE_RELEASE, "1.50"),
-+		},
-+	},
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(dmi, bitland_ec_dmi_table);
-+
-+static struct platform_driver bitland_ec_driver = {
-+	.driver = {
-+		.name = "bitland_ec",
-+		.pm = pm_sleep_ptr(&bitland_ec_pm_ops),
-+	},
-+	.shutdown = bitland_ec_shutdown,
-+};
-+
-+static struct platform_device *bitland_ec_pdev;
-+
-+static int __init bitland_ec_init(void)
-+{
-+	if (!dmi_check_system(bitland_ec_dmi_table))
-+		return -ENODEV;
-+
-+	bitland_ec_pdev = platform_create_bundle(&bitland_ec_driver, bitland_ec_probe,
-+						 NULL, 0, NULL, 0);
-+
-+	return PTR_ERR_OR_ZERO(bitland_ec_pdev);
-+}
-+module_init(bitland_ec_init);
-+
-+static void __exit bitland_ec_exit(void)
-+{
-+	platform_device_unregister(bitland_ec_pdev);
-+	platform_driver_unregister(&bitland_ec_driver);
-+}
-+module_exit(bitland_ec_exit);
-+
-+MODULE_AUTHOR("Luis Felipe Domínguez Vega <ldominguezvega@gmail.com>");
-+MODULE_DESCRIPTION("Bitland EC driver for the Lenovo ThinkBook 16p Gen 2");
-+MODULE_LICENSE("GPL");
+-	if (pd->state_synced || pd == &gfx || pd == &gmxc) {
++	if (pd->state_synced || pd == &gfx || pd == &gmxc || pd == &nsp) {
+ 		to_active_sleep(pd, corner, &this_active_corner, &this_sleep_corner);
+ 	} else {
+ 		/* Clamp to highest corner if sync_state hasn't happened */
 -- 
-2.56.1
+2.47.3
 
