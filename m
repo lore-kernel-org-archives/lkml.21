@@ -1,59 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797205728;
-	b=Kzg1LSDg1WnFSixEaUbXquj/JUDRl0CWaaZuroP9Od4IGKaMHSnLdc/s6NbjtmM/s7di
-	 AddyeUfcQgGDYpVLGviVQ+c9WblLvfOexfVY3PLI+oebwo5dbQAjK9aiZcsDQJZuToBaV
-	 JztO98tpLuaaw/L7tSZj0uhc/S1rX+w2nX6Jd2361MgJnqsnrGpnWVU6qtjL/xVY0ELRL
-	 KWQljDxatxxl23MyM2phuLQdM9COFkqEpSXhpXQTdAbyrhF1Ur2laKOuRnzxaxs+Dd2q1
-	 zkVzZ9LF7woe8FVAwIQN4s3ndFeBW849RfTcsxfmKvTLUXlqfNHRVaI/zqD15YUq/QA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797205728;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=iyertHdQ8lAghZB8wbfKTV+aR1HSozJ29q8JUVtsbug=;
-	b=FTjlq2NG1FpIrhWPSC/PUAz377e2SoZsDp35ejrfnDmYbXPyVYt8gEtuaCdgeYhLIeLE
-	 f27UqhqWkAoSgYvS20xi7zrTI/wMOHSbUMkgqgxhnnrS8dS8YSDoksxTVHmGKK3BO1Exm
-	 /EBbRENbJG+5zJvRR3+deYMX8cAtmLG7s80uu8qozRqF/qN6DWfgKQSE6bT2fnBTu78DB
-	 Pp+qAYKDdk1KSchcXZ4e1qiD8vWJyvNzm1cyHpiSHzVsX8NgOLSONcKxxuXo30Y226Rd+
-	 jF5yIvpARTPVryu0NTcaQnOBEIapSnztVrcsMzneh+6mWz2U+4swRWFkFljarNIbUvw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kfy1IGzi;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797205790;
+	b=0jABgQ1MVRaSrMRp/7zLBMH0UQhCUvlpDXArvseybsQi4ulXcaVn5+aHQgGbfiPXLdOP
+	 tAE0SbQ+Rm7jnwsFthY0N4CSMPGag4rwvIQ/mNoEAQdTaOkW78twwOWErfAQ0m1bGg9fv
+	 K080PmkdxxauntkwaM0ThirW3rn8nU7+gm97KISd4QrUXiwynIoPGDyHDoOzKtnmrRI3k
+	 Pn2OkKDtQtIcDBuH2SXMB2W1KoW1RbJiJGgdT606WoUi3apevk1hvolIjKBI9QzIuk375
+	 e7e9PPb8uNq0FJ0HTvstAOeTMvpJh0B/lcXRpE6mt0K+JikP90VVb7UwjCmOuOj6JFA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797205790;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NMssM12qDb0pdTNR04TOS0ZEXX987Y0qsaQo2GZsxpA=;
+	b=oS0HJHhhG9LmbMSZgGsVfd8GSRe9EqNYLYxc47X7OcEQGD9KLLvY0O4EDNftcuJZiUrF
+	 4ekz/1lF3gLmBqRKLf2Cd4my7hamoNx9z9rArRjvz9D6Urei+PXKdk7JUy+Cmar1GZcfT
+	 S17y1KdJx9Ra7OWSUTXLw+zyIBlkI8YAsoE8+Gep/+2uuKFyhbRXpmdP0nXCVV3uZ8dVz
+	 efjteHf7PEzdbBeKTOnjsPuTBsZp6FQA6TvtAzm+TSw1+v5dlQjxGnAzL5kXngIjaYJqQ
+	 xqthe8cwSALQdMOKMOxTGoJRPUdD7YHMLGbg6Wc8gYPYiLuRI1YffLnYgttgLM9bnVQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Na6JClMj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 077CD606A31D;
-	Sun, 13 Dec 2026 23:48:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD0DB606A31D;
+	Sun, 13 Dec 2026 23:49:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kfy1IGzi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FF0B1F01562;
-	Sun, 13 Dec 2026 23:48:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Na6JClMj
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797205790;
+	b=HPn1PN9Xp87PJlg3A4t978ODqAZjATozQERfWAw7aHUkAgQ8GakVER40hwGcEqcOpmql
+	 QqUO/M3hPvs/i9DUD4KnEaN8Dhdg0v+HDPK6IjjPeupHX6iKWFt7/AZPRqU2QkL5QG59r
+	 m0M7v08E8LXY2jupChG6G6lKzQlLEgxVBPdTRvT6uw2mAxyVWjF4qfJHltopMln7PUi8H
+	 wtHHqTpe2zUWCaFYN7Ze1oAoAAlSXU/IUxcNAi9QqMdOhdniMbVtJpLI1zc/9Mtx99UgO
+	 ghkuhIxpsAKCKvQ9UaBTgO0AhYRuHMvdngFGcnyfPIEnfPPoegz2gacCnE6K6ytuV+g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797205790;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NMssM12qDb0pdTNR04TOS0ZEXX987Y0qsaQo2GZsxpA=;
+	b=QeG6dszAZguSYCAsBDzeHtmaZp1U2jQ2gwL3LFsNwlPImGrpIGmO4uzIbJvonX1UTPQS
+	 3AKESX5x3lfycB2ZE2G4mw046p61tRbuS7KDA0OCuSzJD0z5DgAT0iAEnd6zIZZ2UdvBq
+	 iIU9tKpNhDFA3pTbHYaatmy7cP5SQ5Bn3/FGJ4OEE8OcbNP24oTPylLCf6Ln223v5b9lW
+	 tIDs24IOPbReh8MZqzrk0jVZNF0V54fve9dXA8oTPsw/YsIc5IftBVcfTZ1VgT4xZdMsH
+	 4ht0Ht4PzQSEts4lHzIBxxuqscRg/S74SDL4BNx5ZzGTTDmnsZUU7hkJIr168yKENBA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1B2111F00936;
+	Sun, 13 Dec 2026 23:49:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797205727;
-	bh=iyertHdQ8lAghZB8wbfKTV+aR1HSozJ29q8JUVtsbug=;
-	h=From:To:Cc:Subject:Date;
-	b=Kfy1IGziArBjzSsV0efFTfUBXuMlBkZmXMb/z9PMfWYUqCu0wqmN6+tHu35z1irQX
-	 XUfv+nuPHcImGYX3hklG8e5wGlXbnNXKHCva5aeaO6IlUfqb62UhKFpJr29X+KywLJ
-	 PXW+t+39rdVpCQdvnje8ngnH9S1dh2m8cGv5pEVzlOsIUjMfFq/bfF9gOiB6FpoVQ0
-	 RpxLwRqs/DumWx4735vOV9DlAUlSRYDUVQF0XEwDAdfQMwkG6WAozW2FRjAKDhe0iJ
-	 EXWOCVWDLaQwaqkJpn9jQj2kaahxGcss+iljZl8QJTXGUaoB+tbH1m7HiogBN5f6xQ
-	 50SBRQQIL6IrA==
-From: Namhyung Kim <namhyung@kernel.org>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>
-Cc: Ian Rogers <irogers@google.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>,
-	LKML <linux-kernel@vger.kernel.org>,
-	linux-perf-users@vger.kernel.org,
-	Tabby <nyanpasu256@gmail.com>
-Subject: [PATCH] perf script: Keep exited threads for off-cpu events
-Date: Sun, 13 Dec 2026 15:48:43 -0800
-Message-ID: <20261213234843.393443-1-namhyung@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+	s=k20260515; t=1797205790;
+	bh=NMssM12qDb0pdTNR04TOS0ZEXX987Y0qsaQo2GZsxpA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Na6JClMjI74MWAp6xFuq+baUTstlAfjlwcOwygRY8WYYqKikE2xVLmvqPqVk8kT8u
+	 trr1DFcTS7ZjeHsGdx0sakJsm8sU0ZS8x9qjSLyRqenFWkfUbQwgkRn6yQMOxNd7Yg
+	 6QmQz1eU2pbJrVI7J4pURzb80VWestG4/e1GvlVWMWVSI31OPJAWAb75E1bNQss7OF
+	 ARUMGEK9PmwO+taHdXC+HFpaLQ2X0rbJ9+WZYP3oix3CPsmmeeovAaeOvY9OgjZCgl
+	 ALyUWEwBcl2gIMnw31MWK8boeuj1U8MEQ89Nxp2E4YYAvVWyNFuozfGME3ICnx4Bby
+	 j51AR1RsT8PPg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9CBA453781;
+	Sun, 13 Dec 2026 23:49:49 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Sun, 13 Dec 2026 17:49:50 -0600
+Subject: [PATCH] efi: pstore: Skip variable names that do not fit the read
+ buffer
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,92 +83,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-kbug-l2405-v1-1-fc211ffdaace@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAB0vH2sC/yXMTQ5AMBBA4avIrDVp6yfiKmKhYzAI0qpIxN0Vy
+ 2/x3gWOLJODMrrA0sGO1yVAxRHg0Cw9CW6DQUudK60SMRnfi1mnMhNdkZEsMEdjEEKwWer4/GZ
+ V/dt5MxLu7wHu+wF9bYFcbgAAAA==
+X-Change-ID: 20261213-kbug-l2405-f85e08c6cbbc
+To: Ard Biesheuvel <ardb@kernel.org>
+Cc: Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>, 
+ "Guilherme G. Piccoli" <gpiccoli@igalia.com>, 
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>, linux-efi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797205789; l=2062;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=11gs5L2sfmlop7/0zL7yvKngb9Kc4cbU8NsGipxCUKY=;
+ b=qNvnOz5L61Djl1vT1IpuvSGEaBGWoNigheFW5is3wg9KGJPu2Vvvhb740FvU9wJ3O9wroJkgP
+ 076qyavVpiGDxtG7kz8H3h3ciRjwwQe25Xvbr2tLAf5ZvqsqOag2QHm
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
+Content-Transfer-Encoding: 7bit
 
-Off-cpu events collected in BPF maps are synthesized at the end of the
-session with a dummy timestamp (OFF_CPU_TIMESTAMP) after target tasks
-have already exited.  But perf script doesn't set symbol_conf.keep_
-exited_threads to true.  As a result, exited threads and their memory
-maps are removed before the at-the-end off-cpu samples are processed,
-causing perf script to print [unknown] for all stack frames.
+From: Weidong Wang <weidongw@illinois.edu>
 
-Check for off-cpu events when it opens a session and set the symbol_conf
-to true so all analysis commands exited threads and can symbolize
-at-the-end off-cpu samples properly.
+efi_pstore_read_func() converts an EFI variable name into a 66 byte
+stack buffer with ucs2_as_utf8(). For names that fill the buffer the
+result has no NUL terminator, so the sscanf() calls read past the
+buffer for names with a long numeric tail, and record->priv is left
+unterminated. Skip names that do not fit with their NUL. pstore never
+writes such names, so only variables created outside pstore are
+affected.
 
-Also extend the offcpu record test to verify that perf script resolves
-both comm and DSO for the at-the-end samples.
+Found by a static analysis tool.
 
-Fixes: 9ffa6c7512ca ("perf machine thread: Remove exited threads by default")
-Reported-by: Tabby <nyanpasu256@gmail.com>
-Closes: https://lore.kernel.org/linux-perf-users/CAL57YxYkFtsW7adC3WSi5pfLz2FWmsHH4newpmdQ5O-=hwbB9Q@mail.gmail.com/
-Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+Fixes: 5ee9c198a420 ("efi: Add support for using efivars as a pstore backend")
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
 ---
-This patch was generated with AI assistance (Gemini) based on the bug
-report in the thread above.  The root cause analysis, code change, and
-test addition were produced by the assistant, compile-checked with
-clang, and checked with checkpatch.pl.
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
- tools/perf/tests/shell/record_offcpu.sh | 13 +++++++++++++
- tools/perf/util/session.c               | 14 ++++++++++++++
- 2 files changed, 27 insertions(+)
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/firmware/efi/efi-pstore.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/firmware/efi/efi-pstore.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/tools/perf/tests/shell/record_offcpu.sh b/tools/perf/tests/shell/record_offcpu.sh
-index ee095df47358b386..cb011f6f86a03181 100755
---- a/tools/perf/tests/shell/record_offcpu.sh
-+++ b/tools/perf/tests/shell/record_offcpu.sh
-@@ -142,6 +142,19 @@ test_offcpu_below_thresh() {
-     err=1
-     return
-   fi
-+  if ! perf script --time "${dummy_timestamp}," -i ${perfdata} -F comm | grep -q 'sleep'
-+  then
-+    echo "${test_below_thresh} [Failed to resolve comm for at-the-end samples]"
-+    err=1
-+    return
-+  fi
-+  if ! perf script --time "${dummy_timestamp}," -i ${perfdata} -F dso | \
-+       grep -v '\[unknown\]' | grep -q '[[:graph:]]'
-+  then
-+    echo "${test_below_thresh} [Failed to resolve DSO for at-the-end samples]"
-+    err=1
-+    return
-+  fi
-   # plus there shouldn't be any direct samples
-   if perf script --time "0, ${dummy_timestamp}" -i ${perfdata} -F event | grep -q 'offcpu-time'
-   then
-diff --git a/tools/perf/util/session.c b/tools/perf/util/session.c
-index 4d9450ef5df8e9ce..3fda4946a7029359 100644
---- a/tools/perf/util/session.c
-+++ b/tools/perf/util/session.c
-@@ -56,6 +56,7 @@ static int perf_session__deliver_event(struct perf_session *session,
- static int perf_session__open(struct perf_session *session)
- {
- 	struct perf_data *data = session->data;
-+	struct evsel *evsel;
+diff --git a/drivers/firmware/efi/efi-pstore.c b/drivers/firmware/efi/efi-pstore.c
+index a5db3534f0a6..4928effc6b65 100644
+--- a/drivers/firmware/efi/efi-pstore.c
++++ b/drivers/firmware/efi/efi-pstore.c
+@@ -197,6 +197,17 @@ static ssize_t efi_pstore_read(struct pstore_record *record)
+ 		if (efi_guidcmp(guid, LINUX_EFI_CRASH_GUID))
+ 			continue;
  
- 	if (perf_session__read_header(session) < 0) {
- 		pr_err("incompatible file format (rerun with -v to learn more)\n");
-@@ -73,6 +74,19 @@ static int perf_session__open(struct perf_session *session)
- 	if (perf_header__has_feat(&session->header, HEADER_STAT))
- 		return 0;
- 
-+	if (session->evlist) {
-+		evlist__for_each_entry(session->evlist, evsel) {
-+			if (evsel__is_offcpu_event(evsel)) {
-+				/*
-+				 * Off-cpu events are synthesized at the end of
-+				 * the session and may reference exited threads.
-+				 */
-+				symbol_conf.keep_exited_threads = true;
-+				break;
-+			}
-+		}
-+	}
++		/*
++		 * efi_pstore_read_func() parses the name as a C string from a
++		 * DUMP_NAME_LEN byte buffer. Skip names that do not fit there
++		 * with their terminating NUL; efi_pstore_write() never creates
++		 * such names. The ucs2_strnlen() check bounds the walk of
++		 * ucs2_utf8size() to the first DUMP_NAME_LEN characters.
++		 */
++		if (ucs2_strnlen(varname, DUMP_NAME_LEN) == DUMP_NAME_LEN ||
++		    ucs2_utf8size(varname) >= DUMP_NAME_LEN)
++			continue;
 +
- 	if (!evlist__valid_sample_type(session->evlist)) {
- 		pr_err("non matching sample_type\n");
- 		return -1;
--- 
-2.56.1.987.g2ec0ab4260-goog
+ 		return efi_pstore_read_func(record, varname);
+ 	}
+ }
+
+---
+base-commit: 7c756181175d50200be487affa905e973f6cbaf5
+change-id: 20261213-kbug-l2405-f85e08c6cbbc
+
+Best regards,
+--  
+Weidong Wang <weidongw@illinois.edu>
+
 
