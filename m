@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797162760;
-	b=0MMQCE3KE4Y8CMOKVv7LIu7FImUTF4c6UJY+pIh6AXiUJP43+tUp7DWphaZj9ZFscWcR
-	 MzG2j8AXozzKSWZZWUly6qqrHK/wrivI3miC3Ri+qv/qpGNUA7DcnUmKh4askWgu/oCB6
-	 JPSFH9a5xppzRsjQqtEQMyi+On/MBaGU97bmeRW88dSq6DDnjQ7MH/joqpwSoCMwVmfqU
-	 C7aivbb9tame55FCii+Pv9YlAB0athYdgrAGTmOW+BFpNrY+QwHajtwmC+Sdo5ShsGw71
-	 K0X/UtXm6VphrgDpurtueUrdnTLEJ49qTT94H45ESsRdWb/EYWX6tDmvfGLoD/Z867g==
+	t=1797162762;
+	b=4IU/Ck6mOWMVd4PFwY+9+qhmOfZePn98VAXVLD6l9S+B3ybjIWhsm5pHabfkKGfJSyUe
+	 KdnISXD+lnRltiQnlZbviio43wT7qaj2XRGmWmXBwy30JKm589Bi8JoXyqNzlYGF9xxaY
+	 lwr/SU21mETCqL/SlUh+cYelJdToT8nc1lArXKHFYAp/crKLHudZrpxAdClrHJ+VY5VqF
+	 2lAXhqhJmvMQ2QzZ78cXY81bvh0ROp12KZRYiPSNWS1IXvpwo4owmyV69OFaGcAa6gPvo
+	 9fIYVQVldCPmoRxN3lMoqxWaZUs1QQ76O/bnkwxmNzZy+CZiT5LM5XfihJGa/aogutg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797162760;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797162762;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=jbW15Kz1ae0s+OSzwaEuePXB1/S8+BrOuovXwj5OE/w=;
-	b=dbW1Fh5J0c3EoyGYg5oXVuJZzPdNiapaxcKm0ZJ+qIStRzEVtmSmNSATazDIr2C6Z90z
-	 aS3joiJ0iv2OcBlnEOigu2BMxKS7YI9cCr5GE42iXt1QRff8stf/iNALNPvg4DDYBHtaB
-	 AQMW0coDVFxUZsDxEBPlv8z7mdwzVCsTC4xeBTWpoFtQMAHaEr5zbz8bfJ3ksUCXb6maa
-	 HmNuLiBWUVuU1FI8uqy3VlWYCc3xJR5ZgECsdCypQrZiu2n2Q6UdXEVFGB5ltunY0jPUu
-	 QHzDTu3Ls/YB6lRe7g39KusWSyHk+ME+j+xSWD8CvibMTgyBLkmQxKTxPIXnaAAY/9A==
+	bh=sXkq+vPKu9XkFmaLBERvy+tbcZgWTQs8C0RX0IClsH4=;
+	b=YLVXyx0MOYcGWQ6EbGt8m3ClbbcETrip4orytCo3azUoxpagmMYBHjk50JlIbOG2/2h1
+	 gW9Aprruf01DOGrSbhBMmRJhnHbpG8pfenbp99b+ackS0rFnq7JS6lClOZLlOjz12KfEE
+	 Ahi0YKZBm+msgqDXOd/F3AEVSkuZOkRluHRNxBSXFBK+rZ3euz7V7ZULFQwBRdnS+PyjS
+	 JIenp6kNsnewdyc4Ti7hTNFci/qHjJSycqopXRFX/HoyxPGFClCtKD3dnTNTPd3G+87X3
+	 4wALwMIDaPvt5BLgm1U5uMm6/y/U/6Yo+fNMQOwgb3sX6bvQWIyyneZ7SPfre1nSUmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYH2d0fV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WvbP/68z";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BC72606A31D;
-	Sun, 13 Dec 2026 11:52:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51062606A336;
+	Sun, 13 Dec 2026 11:52:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYH2d0fV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 689B61F01562;
-	Sun, 13 Dec 2026 11:52:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvbP/68z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F9881F01565;
+	Sun, 13 Dec 2026 11:52:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797162760;
-	bh=jbW15Kz1ae0s+OSzwaEuePXB1/S8+BrOuovXwj5OE/w=;
+	s=k20260515; t=1797162762;
+	bh=sXkq+vPKu9XkFmaLBERvy+tbcZgWTQs8C0RX0IClsH4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=JYH2d0fV9RRog03w/tXwHD5wYP12Jh4mbIZp9Dru4h2VSJ2KfbP7F/q5GoJ1II69g
-	 XM449lAqhMe0FzRfGabgKOSoN0I+U8Dv6G2aTRPWwT7tbpWkd9PdizbWAyEEiW288b
-	 vcpiL0RYBvV7IolUduQYXrLu1iVz7rFktmKZ5Cw5YXVbRoRcB4tgKPo2w2RmCaUQ62
-	 EvXH/rNXcVTbort0XBLskhsV9k/i4kmOC6y8yeZCWLbTE476jsUF5kgrRDIGtErW59
-	 bz4TgkjxYXdoO9HP6Q1x6hs71ugoiF0IrBBgWbRwhGxH1HviSCstY8kvZQ691yrjF6
-	 KisVGbXz9YnQA==
-Subject: Re: [PATCH net-next v23 04/15] net: dsa: realtek: rtl8365mb: set
- speed for family D
+	b=WvbP/68zqax4LY7t/7CiJ+mNaaayOQFcxq342miYfVHIPUiLAI8zc7DCb49+b4x99
+	 zFjK8Q9giZqB2S5yy4ByETzps6YemdqmBYy9+6Hec68COVITDCPDBtggpw4MSjCt72
+	 J1NwGIzzEEKPh46xdW/ieHH725z6ikeY3SxqVbfNzn26+1U8H1qu9E/jPAmFKBdRlN
+	 JSQ5KiudVIgaU/IK0NtyT82KdzeXB5R0dfahTid3lOA83JGxIzEMvQu5V4k2Yf8TUr
+	 v5yOhls+gItjnTQf3AsSTkzvXefUNxe+3vV7UpRR642Dcwb6grEyp0wdmUT3fLGgPU
+	 UfJhv5WGbhIdw==
+Subject: Re: [PATCH net-next v23 07/15] net: dsa: realtek: rtl8365mb: add VLAN
+ 4k/IVL for family D
 From: netdev-bot+sashiko@kernel.org
 To: namiltd@yahoo.com
 Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
@@ -51,10 +51,10 @@ Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
  alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
  fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
  o.rempel@pengutronix.de
-Date: Sun, 13 Dec 2026 11:52:38 +0000
-Message-ID: <179716275895.3136.14962612602911311570@kernel.org>
-In-Reply-To: <e73c39d2-c998-45b7-9f3b-787d9aba0a19@yahoo.com>
-References: <e73c39d2-c998-45b7-9f3b-787d9aba0a19@yahoo.com>
+Date: Sun, 13 Dec 2026 11:52:40 +0000
+Message-ID: <179716276058.3136.1306509013916003880@kernel.org>
+In-Reply-To: <09cd394f-d932-4abd-9a07-9308da24a283@yahoo.com>
+References: <09cd394f-d932-4abd-9a07-9308da24a283@yahoo.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -74,133 +74,97 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] net: dsa: realtek: rtl8365mb_d_ext_config_forcemode() duplicates
-  family C logic
+- [Low] This patch moves the kernel-doc block of the exported helper
+  rtl83xx_port_fast_age() onto the new rtl83xx_port_fast_age_checked()…
 
 --
 
-> diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
-> --- a/drivers/net/dsa/realtek/rtl8365mb_main.c
-> +++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
-> @@ -1729,6 +1751,92 @@ static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
->  	return 0;
->  }
+net: dsa: realtek: rtl8365mb: add VLAN 4k/IVL for family D
+
+This commit adds two-word CVLAN pack/unpack helpers for family D and a
+switch-wide IVL/SVL refresh. The refresh runs on vlan_filtering changes
+and walks only the VIDs tracked in a new vlan_4k_used bitmap. It also adds
+rtl83xx_port_fast_age_checked() so L2 flush errors during the transition
+can be seen, and it adds rollback of the old 4K entry when a write fails.
+
+> diff --git a/drivers/net/dsa/realtek/rtl83xx.c b/drivers/net/dsa/realtek/rtl83xx.c
+> index ad42c05d0a88d..b727628d72e2e 100644
+> --- a/drivers/net/dsa/realtek/rtl83xx.c
+> +++ b/drivers/net/dsa/realtek/rtl83xx.c
+> @@ -538,7 +538,7 @@ void rtl83xx_port_bridge_leave(struct dsa_switch *ds, int port,
+>  EXPORT_SYMBOL_NS_GPL(rtl83xx_port_bridge_leave, "REALTEK_DSA");
 >  
-> +int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
-> +				     bool link, int speed, int duplex,
-> +				     bool tx_pause, bool rx_pause)
+>  /**
+> - * rtl83xx_port_fast_age() - flush dynamic FDB entries learned on a port
+> + * rtl83xx_port_fast_age_checked() - flush dynamic FDB entries on a port
+>   * @ds: DSA switch instance
+>   * @port: port index
+>   *
+> @@ -546,23 +546,37 @@ EXPORT_SYMBOL_NS_GPL(rtl83xx_port_bridge_leave, "REALTEK_DSA");
+>   * @port.
+>   *
+>   * Context: Can sleep.
+> - * Return: Nothing.
+> + * Return: 0 on success, or a negative error code on failure.
+>   */
+> -void rtl83xx_port_fast_age(struct dsa_switch *ds, int port)
+> +int rtl83xx_port_fast_age_checked(struct dsa_switch *ds, int port)
+>  {
+>  	struct realtek_priv *priv = ds->priv;
+>  	int ret;
+>  
+> -	if (!priv->ops->l2_flush) {
+> -		dev_warn_once(priv->dev, "l2_flush op not defined\n");
+> -		return;
+> -	}
+> +	if (!priv->ops->l2_flush)
+> +		return -EOPNOTSUPP;
+>  
+>  	dev_dbg(priv->dev, "fast_age port %d\n", port);
+>  
+>  	mutex_lock(&priv->l2_lock);
+>  	ret = priv->ops->l2_flush(priv, port, 0);
+>  	mutex_unlock(&priv->l2_lock);
+> +
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_NS_GPL(rtl83xx_port_fast_age_checked, "REALTEK_DSA");
+> +
+> +void rtl83xx_port_fast_age(struct dsa_switch *ds, int port)
 > +{
-> +	u32 r_tx_pause;
-> +	u32 r_rx_pause;
-> +	u32 r_duplex;
-> +	u32 r_speed;
-> +	u32 r_link;
-> +	int val;
+> +	struct realtek_priv *priv = ds->priv;
 > +	int ret;
 > +
-> +	if (!rtl8365mb_get_port_extint(priv, port))
-> +		return -ENODEV;
-> +
-> +	if (link) {
-> +		/* Force the link up with the desired configuration */
-> +		r_link = 1;
-> +		r_rx_pause = rx_pause ? 1 : 0;
-> +		r_tx_pause = tx_pause ? 1 : 0;
-> +
-> +		if (speed == SPEED_2500) {
-> +			r_speed = RTL8365MB_D_PORT_SPEED_2500M;
-> +		} else if (speed == SPEED_1000) {
-> +			r_speed = RTL8365MB_PORT_SPEED_1000M;
-> +		} else if (speed == SPEED_100) {
-> +			r_speed = RTL8365MB_PORT_SPEED_100M;
-> +		} else if (speed == SPEED_10) {
-> +			r_speed = RTL8365MB_PORT_SPEED_10M;
-> +		} else {
-> +			dev_err(priv->dev, "unsupported port speed %s\n",
-> +				phy_speed_to_str(speed));
-> +			return -EINVAL;
-> +		}
-> +
-> +		if (duplex == DUPLEX_FULL) {
-> +			r_duplex = 1;
-> +		} else if (duplex == DUPLEX_HALF) {
-> +			r_duplex = 0;
-> +		} else {
-> +			dev_err(priv->dev, "unsupported duplex %s\n",
-> +				phy_duplex_to_str(duplex));
-> +			return -EINVAL;
-> +		}
-> +	} else {
-> +		/* Force the link down and reset any programmed configuration */
-> +		r_link = 0;
-> +		r_tx_pause = 0;
-> +		r_rx_pause = 0;
-> +		r_speed = 0;
-> +		r_duplex = 0;
+> +	ret = rtl83xx_port_fast_age_checked(ds, port);
+> +	if (ret == -EOPNOTSUPP) {
+> +		dev_warn_once(priv->dev, "l2_flush op not defined\n");
+> +		return;
 > +	}
-> +
-> +	val = FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_TXPAUSE_MASK,
-> +			 r_tx_pause) |
-> +	      FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_RXPAUSE_MASK,
-> +			 r_rx_pause) |
-> +	      FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_LINK_MASK, r_link) |
-> +	      FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_DUPLEX_MASK,
-> +			 r_duplex) |
-> +	      FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_SPEED_MASK,
-> +			 r_speed &
-> +			 RTL8365MB_DIGITAL_INTERFACE_FORCE_SPEED_MASK);
-> +
-> +	/* Speed is 3 bits on family D: bits[1:0] go into FORCE_SPEED,
-> +	 * bit[2] goes into FORCE_SPEED2 (register bit 12); only 2500M
-> +	 * sets it. Register bit 13 is reserved.
-> +	 */
-> +	val |= FIELD_PREP(RTL8365MB_D_DIGITAL_INTERFACE_FORCE_SPEED2_MASK,
-> +			  FIELD_GET(RTL8365MB_D_PORT_SPEED_MSB_MASK,
-> +				    r_speed));
-> +	ret = regmap_write(priv->map,
-> +			   RTL8365MB_D_DIGITAL_INTERFACE_FORCE_REG(port),
-> +			   val);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_write(priv->map,
-> +			   RTL8365MB_D_DIGITAL_INTERFACE_FORCE_REG_EN(port),
-> +			   RTL8365MB_D_DIGITAL_INTERFACE_FORCE_EN_ALL_MASK);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return 0;
-> +}
-> +
->  static void rtl8365mb_phylink_get_caps(struct dsa_switch *ds, int port,
->  				       struct phylink_config *config)
->  {
 
 [Severity: Low]
-Most of this function repeats rtl8365mb_c_ext_config_forcemode()
-right above it. The repeated parts are the rtl8365mb_get_port_extint()
-check, the link and pause translation, the SPEED_1000/100/10 and
-DUPLEX_FULL/HALF decoding with the same dev_err() messages, zeroing
-everything on link down, and the FIELD_PREP() packing of TXPAUSE,
-RXPAUSE, LINK, DUPLEX and the low speed bits.
+This isn't a bug, but the kernel-doc block moved from
+rtl83xx_port_fast_age() to rtl83xx_port_fast_age_checked().
 
-As far as I can tell, the two functions differ in only three ways:
+rtl83xx_port_fast_age() is still exported in the REALTEK_DSA namespace
+but now has no kernel-doc. Its exported rtl83xx_* neighbours, such as
+rtl83xx_port_bridge_leave() and rtl83xx_port_fdb_add(), all keep theirs.
+This is still the case at the end of the series.
 
-- SPEED_2500 encoding: 1000M on family C, value 5 on family D with
-  bit 2 routed to FORCE_SPEED2.
-- Force enable: FORCE_EN in bit 12 on family C, the separate
-  0x12c8 + port register on family D.
-- Force register index: extint->id on family C, port on family D.
+Should rtl83xx_port_fast_age() get its own kernel-doc block?
 
-Nothing is broken today. However, any future fix to the parameter
-handling will have to be made twice, and the two copies can easily
-drift apart.
+The new Return: line for rtl83xx_port_fast_age_checked() says only
+"0 on success, or a negative error code on failure". The wrapper above,
+though, reads -EOPNOTSUPP as meaning the l2_flush op is missing.
 
-Could the common validation and bitfield packing move into a shared
-static helper that returns the encoded speed and the common register
-value? The per-family callbacks would then keep only the register
-layout and the enable write. That would still dispatch through
-ext_config_forcemode without any rtl8365mb_is_d() checks.
+Could the Return: section say that -EOPNOTSUPP is returned when
+priv->ops->l2_flush is not defined?
+
+> +
+>  	if (ret)
+>  		dev_err(priv->dev, "failed to fast age on port %d: %d\n", port,
+>  			ret);
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/c445d2af-893b-4249-ae28-765837afb33f%40yahoo.com
