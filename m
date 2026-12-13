@@ -1,102 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797175373;
-	b=RUlf8mOqZjpx8V8yhwLLv/1fhVelP8Nm8Q4VFrZ1RzutE2JIzUBxmsry5LKdEfXVkTYg
-	 rJo5RbKwFiWI3xUD6XNOAAh6zxrWY2xd2Jv/J8ozqhZsOEsdxa/LRIjHVschGP7F/CxyR
-	 kN+NtuWZ3jTJGqfKDKpfOVsboqT+w9lKgjvn4Ef7CLWF5BsW5EvWf63rFwMczmHRCHP5K
-	 GlVXAsm+ghQOj18deSxMSrzpsaQOcadExdJ2t2/gFTYodeJLg9kNno+I15q5nTrk+Ub4U
-	 KiKEZqOQIaiDdRkrkRWQUSJq7cziFoc0C3qSojng3LdMSq2piAl/bT0efKKYlD8N2vw==
+	t=1797175586;
+	b=h6+3z9WIEaIF5Cpw4PGssA1RVYzakWQDqxjOM2w+55cQrjQRJACH1Etn8eGHL5AK7K1E
+	 L/BVXL01jXRK2Mp2X1UXK4WCbFcpRyNYEcPupYFdmK8aSjGHUpija+0CkPpY9oyJn2GyE
+	 I30QGorV/6I3z45pVxZqihaDoS7zpe2MlZz+e6KJ1z1VoXB/W8W5u0u0Z07qACYok2GOP
+	 GevI+JiL5goUvE7w1qwvHH5Fr1xVkzfZKMi7yKfwcSVxfDKKt+1X0DbWPtgVNQ0edsi+H
+	 qhk5m+QXx3vZadTfiNVOhjOr0N1maE4X+8z6SVUBFIfA8aGYQj5sc6YwHnjS2Kldm6g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797175373;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Gb/+m9FNqomouRkQIz3Mdq5968zJD6OFiqVWi/vZM4o=;
-	b=QxNJG0TgArvBPR8mkJUGfkrSw9jpzzbvGioVrC+wDLGAU5eorh6x+vKunl7ssBPQA2Os
-	 Em48mNQr+raVzMRBOWEBc/DxM9SGqvsWSVQg3gLoNST6QHagr2BAN8UoTWxjxikmuC21d
-	 1a0OaQC6/6IPA1sUsBVQCNRdvGLrOwOVkiyInErFjgR7ZO5GB3ZaVXgbYiqgWF7tt1jfr
-	 O70jwssCenWXg8AC7G4bAW87Kyl72cPwPyT6TOSDvhnq99rbkT3eE+pt0lZ0rpJWEfgEV
-	 Zl2CgN7jPUNqv1jQZAomH2XuH+ndpq1QNVB+E+Sz2upJ8HXu20+mgdrfOR3yniP6YLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797175586;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=8KCNmWJUaQKRhDqN9gKlWaeRCpV4hwwPwKBhV8NJXCE=;
+	b=0NGwzBU/XfcXD4N/I1aSOBr9nT5zoqRqB5xzngKfINl6cExc4YUsxOJTTAuO0turvRTW
+	 CCly+CNEmYdatAJB2hg6834Y/5s72YIUKiJmrZPXAVXwgOzT/Y2PFwumuFAxC8YTawgj7
+	 v3Qafn7N6ATj++aaS33ZQbnR6g1YAeAuq/6/INtm5nHpkpyGtTmdCM9s1EWAGJnuol0wO
+	 8OJj+jM7IbRwsRhwRuH9/prg5//g+DcczqIfoNdG6OhCwgjT+xakbZtoNH0nHcLk42XC6
+	 vA7lHPBIvuUHugW/lZ49JUZCIl7f8UIZ3wGgJf/1YkcZV4V6TnLzDCrhBdloM3cViuA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HLmDVy6M;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCjwiclS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E8A606A31D;
+	Sun, 13 Dec 2026 15:26:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCjwiclS
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797175585;
+	b=mml2c70o0jcQ6DvplGMVxd0RIpyjwvmkXBUIm8ksXPYPSvL2Bd6c+C0a7J9erpRpe6JS
+	 LR+K5Wdyty8J+52SLUsLkauhzlGD0m+0lOXS2mVRm67zFXm2hUeRK/wNWHxoncb9tT935
+	 ZTW7PgZvDqvTr9JMJ3MU/D/ScPqgV3fuBaen0HR79QqozxPtqgarePuSlk4eNWwZwY/CJ
+	 yHdN1bBNMOdUimUT8RROvM9BpkCjzl86HoNsXRtwipp+I8KQbyVs1JdWbOnDlAvi3P5I2
+	 0e5Tzm3aNOS+09BJbQPO5Kdx9qCLA9Ke4ggJmbF7wKLxNa75SRE2Inrrg3TGASNzxOA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797175585;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=8KCNmWJUaQKRhDqN9gKlWaeRCpV4hwwPwKBhV8NJXCE=;
+	b=ondMNArbR2BoTMyWJsIZX644bACYqSndGm6e4mMguunfq6BD98hCuohOJ7Ac3pZIsI4X
+	 7ZJOwYcfuIq1jjgahmJCHYrRDmdohbUl8kHv7PO7vzfhiUdW0LpK9TT3tVSxTavLlCoJh
+	 BHI5LyK2ryAFHSsuXqJnoFYSN6lBTf/WkQcXouF6VJiFaLEK0qBfpr6Gbn3Xx2bfedjxT
+	 zLpj1sdgaOc2xjwjkcJlYQ0//6Tsed308CAVzfeXJk5O5GTRrJBvJpm+x17ETIvyuv5G3
+	 sIa2tQWNvlV1htSFlRwF5y2i1Ozyp9uDgtg4JBUVLCgnjz7zminbWW013k6IKnW2dcw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA5FB606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 15:22:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA5FB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HLmDVy6M
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6c413d329e7so921221a12.2
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 07:22:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797175371; cv=none;
-        d=google.com; s=arc-20260327;
-        b=aVaif2ha+qB+DTGAlMtQFzYjy+0YXNrk6YfHhVQvidAnNKdcEtlOn9Ss+pb14QEtw8
-         5wWVLVD4TtbjY9hthTFj4DSp4cNGyXXJfA+megEqHCw4vw/QyYgnCtBLMFrpmLZYdc6v
-         UNAXXZL0jhWi8BkR9phNtsg4kWOTtkdPW3yqjEgoSiv6LGPD9EGow5cxlE9tLFGz+oz/
-         KZ5a6KekOD5W/HialfnmaPVehh4N7i5oKv9bi+gPd7HLExmfuy0wDXJFw6uyyolM+FwQ
-         Qd7REmd9SiSRrK9FYImFqCAAJwZ2vI1TCye2laAZkFDXDn62J8zDC7sDaHRhHF3lmRY7
-         56pw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Gb/+m9FNqomouRkQIz3Mdq5968zJD6OFiqVWi/vZM4o=;
-        fh=SbUfk6HfaN6+d9csUJ9fm/IYy5xP3xQtVjQyOLq1La0=;
-        b=O4gM/ws9ueX6HuV+GgsB6R2w996qUnTSNZ2ziAkIyYz/TvKwt30AWk+lXtqeKj+V+0
-         Y313fa35Z8LUKKx9RfFDtHkL9sHeSoshdHCfD/4u8SXA4xt4C0NwLa0TBvWzEaMdGhZV
-         0hk6IT3yb/o+ecDwcQvIvHU/RuU9lr3KME21DbE/3St6y2Tfg/NJZ9QxyDyTCUso4FOr
-         RK3Pw6w75+d6hfw/a3aIACO0syyaxDEIctSpwrhNNHD8X0f2BbCQYmGZqnCButRmaOcH
-         cFdAbn6+EtKZu539z8rd0jk928fuTRMaoiy6d/v0FTvFyysFLKOHRUFMNXgbTywmnUb3
-         dfyA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797175371; x=1797780171; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Gb/+m9FNqomouRkQIz3Mdq5968zJD6OFiqVWi/vZM4o=;
-        b=HLmDVy6Ms81sGcKtQLo2giSMKBYpmzlgbhkCuQn/wyrgJLrb04aAcsfGjbjpAGab/b
-         kuXmlSQjl7oHY6b0k1YcMtqiFYK2uX5rrm4rFZPb+hDJ77dpPOgc6U1g9a5sm69KmJ+7
-         Vh8gDU5JmruRpRirImOno9eN5G+WOQAVMZ4bvUUf6eXTLUgl6LM/Lt+/ZntGbrohgt2U
-         6WShvKwGmrqPMG+wqttWMu7ESCcbHS4GJSDIgqxUJnChVdbxkBUIydzN8ZJkpIMKHg0f
-         le4HvtqC9hZSthDMzyM2gKls9UAhcSelPPHTVPeiHZa4UrI6XbptbAGg2n/G7bVn7OYZ
-         HvXg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797175371; x=1797780171;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gb/+m9FNqomouRkQIz3Mdq5968zJD6OFiqVWi/vZM4o=;
-        b=Z+jOAUDzmnGSpK/tAzjS1NHN4uLty4tQtPwh+1frn0OJJiubBnUsw50Z3WJa11s64A
-         25CdxgvoHqEdydlEiuuFxpTjMHODinMbtgv2J24u+EXaUW2VGdot2tdD1B3MpkjV/Gzo
-         d9T8l8Z1WyMc6mcTTj7GggKVmmKTEGS6P1tueadNN/8EnHK60G6RBiu7yj+WSMjYRZi+
-         WSfkniwSlFyQ/4b7+cikJ2ADIbbrRZXRG2fiyI8RLB6ljLVHQoEzR4Z0q4QhM3EdaZhV
-         xeNAXOSi//E2TzL0fAMZhAmf8gOx0bycMSksXdvXXgj/KbeqD+fWwg7/k6JWDF3dPZ4A
-         aWXw==
-X-Forwarded-Encrypted: i=1; AL+hErGE4TEogOA+KNbDBsKiUiRKFoLeArOS+bHCSWi/ofQ/weN7kbXC4HPFAgGEktdZbqfUyNVjziXTLNqTYwE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEO3/qgeY3VeKNWrz05i8qhOjWHNTPIxjMib4Anf4aonDM18MEG
-	44/skLuvEmDwra+qkuhiax4fy7vAQRNcm+5379UFzQum3gf6OBC20IW8h+ep7lX6iddr9GFbwsh
-	Awermr2KfSu6O5DxWjiBFiE4s68LVQUs=
-X-Gm-Gg: AZFdTZd+Lr6L+4o6HjuU9apN6W/dJiNuotChPg7nnWzKh/fCh08VXHe31vUTM3Eo1lj
-	ksfH7paHa5XK9Ie5c4T/L4K/Z8bz7S1Tm4/bHAndviIip4wOe4WnQci7XIwJoUDXS77Mpcxjonz
-	OD2SMV8noU80xQfDiUowhTc8a0pL72jTwoIvrfwoJKniSqQNNJPLUlBSCgMjEgNg/PRi5u+vR5o
-	k6RA3cQu0ZqF44XwFgJmLjgd16NVY4CtcCw1YOvCScAoQ/hyOZeWyL1DouhC1yq+4wqoakyjFcF
-	SIlyqEXnGo1+Q176878tKVDDMmUmckNZtVVReoRf4DdC7KrY7oZcoZzDVwuZ2Sppt4Ev/pXqNoN
-	Dp5xNH4HZvtVPD1Sw8+JSCSLVnKRZu6IocfI+tV8rD1W514oA8nvkUfhtsofaBcehqa48Eda5u8
-	e+yz9+sqSpKZdKWyBibgNdPsst3KDVqApL/Yg+yQKlhVQ9whpuEr7DR3DzcuWERlYn05eHzAXym
-	lc=
-X-Received: by 2002:a17:907:d8d:b0:c52:4f39:534d with SMTP id
- a640c23a62f3a-c55f3971af5mr198001566b.21.1797175371117; Sun, 13 Dec 2026
- 07:22:51 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id D572A1F00936;
+	Sun, 13 Dec 2026 15:26:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797175585;
+	bh=8KCNmWJUaQKRhDqN9gKlWaeRCpV4hwwPwKBhV8NJXCE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=jCjwiclSlZv6XRC03UYMDS4+zgACYfM3Bcbm4+EFWnMKfzl4dxWTuX8VEQ6cwcczM
+	 pCez/9QW5xS43oNyLTIZ6vFBlqCp3nlP5kKwRfg4y+DxZj9NOL5ttpcWKr+P/iX6KM
+	 L83tGaJ9L2HIKofxSV69nPYNoufDbkuJygeSh5WUuh/s2JxcN6Rkflcob0Z742G7qF
+	 y/JFmO7fcFP1r9XRZdnRKWkydfwPdxAasIDznEbZZU8T80K4MEhNyB6K44YSrsH7es
+	 fHw6y6lVXkKHq6GZLMbi1hmzpAeTMi8WQsiaOY+7gCdfsK4JQMie4yXg1esAP+QnVQ
+	 7N5khtKBxbtWA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 342D45353F;
+	Sun, 13 Dec 2026 15:26:24 +0000 (UTC)
+From: Ben Grisdale via B4 Relay <devnull+bengris32.protonmail.ch@kernel.org>
+Subject: [PATCH 0/5] pmdomain: mediatek: Move MT6797 to the new power
+ domains driver
+Date: Sun, 13 Dec 2026 15:26:08 +0000
+Message-Id: <20261213-mt6797-power-domains-v1-0-2bb5854f6ed2@protonmail.ch>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,135 +84,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202-fix-lp5860-dotonoff-register-offset-calculation-v2-1-341a53c20e6a@gmail.com>
- <20261210101646.GC12361@kernel.org>
-In-Reply-To: <20261210101646.GC12361@kernel.org>
-From: Peter LaDow <pladow@gmail.com>
-Date: Sun, 13 Dec 2026 07:22:39 -0800
-X-Gm-Features: Aa3M54o-WGL0RRiC4rcsNBNIXKP8RRN_lgR9JfzLKMu7UfCubrelPGrmTZwMdVc
-Message-ID: <CAN8Q1EcPAPcQWTuau7a=J2kuR0dwGAGiywHnaN3iTgJ4=Dentg@mail.gmail.com>
-Subject: Re: [PATCH v2] leds: rgb: lp5860: Fix DOTONOFF register offsets
-To: Lee Jones <lee@kernel.org>
-Cc: Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
-	Steffen Trumtrar <s.trumtrar@pengutronix.de>, linux-leds@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywrCMBBG4Vcps3bAjCWlvoq4iOlfHaFJydQLl
+ L67UZff4pyVDEVhdGxWKniqaU4VbtdQvIV0BetQTbIX78QJT4vv+o7n/ELhIU9BkzHGKAit79u
+ Dp5rOBaO+f9vT+W97XO6Iy/dF2/YBT0UjyXgAAAA=
+X-Change-ID: 20261212-mt6797-power-domains-efc2ea469436
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Lee Jones <lee@kernel.org>, Ulf Hansson <ulfh@kernel.org>
+Cc: Matthias Brugger <mbrugger@suse.com>, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, mfd@lists.linux.dev, 
+ linux-pm@vger.kernel.org, Ben Grisdale <bengris32@protonmail.ch>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797175583; l=1839;
+ i=bengris32@protonmail.ch; s=20261018; h=from:subject:message-id;
+ bh=t/h98J5PnPX0oeh8AMOwLFRi0KyzmAaSWJEDkRVNVxk=;
+ b=Ejrka9D2YETrvC1+xQ6GKL1WxQo0SAj8v7mfefkcA4/iBqKxKv/3yB5XRHFcAh+a5Zbfk+iRj
+ aa+9tfgfTJoCzIOYlwdP8Ny03OGTaebL/fQR++hO9zY79JUg5TToqwq
+X-Developer-Key: i=bengris32@protonmail.ch; a=ed25519;
+ pk=4ewFRC2yNph/tXokHVzIDlgOA9Hxecf1AlBuD4eOnaU=
+X-Endpoint-Received: by B4 Relay for bengris32@protonmail.ch/20261018 with
+ auth_id=1233
+X-Original-From: Ben Grisdale <bengris32@protonmail.ch>
+Reply-To: bengris32@protonmail.ch
 
-I'm happy to clean things up.  Just quick question on making things cleaner=
-.
+This series moves MT6797 from the legacy mtk-scpsys driver to the
+mtk-pm-domains driver, and adds the MFG and MFG_COREx power domains,
+which the legacy mtk-scpsys driver did not support on this SoC.
 
-Perhaps move DIV_ROUND_UP into it's own macro?  Something like:
+Existing device trees will keep working as the mtk-scpsys driver
+still matches the mediatek,mt6797-scpsys compatible with the older
+single node definition. The binding now only documents the new syscon
+and power-controller definitions, as was previously done for MT8173.
 
-#define LP5860_REGS_PER_LINE DIV_ROUND_UP( LP5860_MAX_LED_CONSTANT,
-LP5860_MAX_DOT_ONOFF_GROUP_NUM)
+The MFG domains are kept off by default for now, as they need the
+VGPU and GPU SRAM supplies, which will be added in a later series
+together with their regulators.
 
-Then the code becomes:
+This series has been tested on a 96boards Helio X20 development board.
 
-+     unsigned int line =3D dot / LP5860_MAX_LED_CONSTANT;
-+     unsigned int channel =3D dot % LP5860_MAX_LED_CONSTANT;
-+     unsigned int offset =3D line * LP5860_REGS_PER_LINE +
-+                           channel / LP5860_MAX_DOT_ONOFF_GROUP_NUM;
-+     unsigned int mask =3D BIT(channel % LP5860_MAX_DOT_ONOFF_GROUP_NUM);
+Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
+---
+Ben Grisdale (5):
+      dt-bindings: power: Add MediaTek MT6797 power domain controller
+      dt-bindings: mfd: mediatek,mt8195-scpsys: Add mediatek,mt6797-scpsys
+      pmdomain: mediatek: Support separate SRAM control registers
+      pmdomain: mediatek: Add support for MT6797
+      arm64: dts: mediatek: mt6797: Switch to the new power domain binding
 
-Or perhaps push all this calculation into a local function to
-calculate the offset and mask?  But I don't think that makes it any
-easier to read.
+ .../bindings/mfd/mediatek,mt8195-scpsys.yaml       |   1 +
+ .../bindings/power/mediatek,mt2701-scpsys.yaml     |  17 ---
+ .../bindings/power/mediatek,power-controller.yaml  |   1 +
+ arch/arm64/boot/dts/mediatek/mt6797.dtsi           |  99 +++++++++++-
+ drivers/pmdomain/mediatek/mt6797-pm-domains.h      | 170 +++++++++++++++++++++
+ drivers/pmdomain/mediatek/mtk-pm-domains.c         |  21 ++-
+ drivers/pmdomain/mediatek/mtk-pm-domains.h         |   6 +
+ 7 files changed, 284 insertions(+), 31 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261212-mt6797-power-domains-efc2ea469436
 
-I tried to stay in the lanes already defined with the existing macros.
-Alternatively, I could rework the macros and get something like:
-
-#define LP5860_BITS_PER_LINE 24
-
-        unsigned int line =3D dot / LP5860_MAX_LED_CONSTANT;
-        unsigned int bit  =3D line * LP5860_BITS_PER_LINE +
-                            dot % LP5860_BITS_PER_LINE;
-        unsigned int offset =3D bit / BITS_PER_BYTE;
-        unsigned int mask =3D BIT(bit % BITS_PER_BYTE);
-
-Is this the cleaner?
-
-To love for the sake of being loved is human, but to love for the sake
-of loving is angelic. -- Alphonse de Lamartine.
-
-
-On Thu, Dec 10, 2026 at 2:16=E2=80=AFAM Lee Jones <lee@kernel.org> wrote:
->
-> On Wed, 02 Dec 2026, Peter LaDow via B4 Relay wrote:
->
-> > From: Peter LaDow <pladow@gmail.com>
-> >
-> > In the TI LP5860, the 18 current sinks for each scan line are spread
-> > across three 8-bit registers (Dot_onoff0..2 for L0, Dot_onoff3..5 for
-> > L1, and so on, with bits [7:2] reserved in the third register of each
-> > line). The current driver assumes the dot enable bits are tightly
-> > packed across consecutive registers without padding, resulting in
-> > incorrect register offsets and bitmasks for lines after L0.
-> >
-> > Calculate the target scan line first to determine the base register
-> > offset for that line, then compute the sub-register offset and bitmask
-> > for the current sink.
-> >
-> > Closes: https://bugzilla.kernel.org/show_bug.cgi?id=3D222303
-> > Fixes: f0a66563aa2d ("leds: Add support for TI LP5860 LED driver chip")
-> > Signed-off-by: Peter LaDow <pladow@gmail.com>
-> > ---
-> > Changes in v2:
-> > - Remove the long ASCII register table and inline comments
-> > - Wrap the register offset calculation to stay under 100 columns
-> > - Include <linux/math.h> for DIV_ROUND_UP
-> > - Add Closes: tag for Bugzilla #222303
-> > - Link to v1: https://lore.kernel.org/r/20261120-fix-lp5860-dotonoff-re=
-gister-offset-calculation-v1-1-ec1e78842380@gmail.com
-> > ---
-> >  drivers/leds/rgb/leds-lp5860-core.c | 10 ++++++++--
-> >  1 file changed, 8 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/drivers/leds/rgb/leds-lp5860-core.c b/drivers/leds/rgb/led=
-s-lp5860-core.c
-> > index e21d5f2302be..6310fb21894c 100644
-> > --- a/drivers/leds/rgb/leds-lp5860-core.c
-> > +++ b/drivers/leds/rgb/leds-lp5860-core.c
-> > @@ -8,6 +8,7 @@
-> >  #include <linux/led-class-multicolor.h>
-> >  #include <linux/module.h>
-> >  #include <linux/mutex.h>
-> > +#include <linux/math.h>
->
-> Nit: Alphabetical.
->
-> >  #include <linux/of_platform.h>
-> >  #include <linux/property.h>
-> >  #include <linux/regmap.h>
-> > @@ -21,8 +22,13 @@ static struct lp5860_led *mcled_cdev_to_led(struct l=
-ed_classdev_mc *mc_cdev)
-> >
-> >  static int lp5860_set_dot_onoff(struct lp5860_led *led, unsigned int d=
-ot, bool enable)
-> >  {
-> > -     unsigned int offset =3D dot / LP5860_MAX_DOT_ONOFF_GROUP_NUM;
-> > -     unsigned int mask =3D BIT(dot % LP5860_MAX_DOT_ONOFF_GROUP_NUM);
-> > +     unsigned int line =3D dot / LP5860_MAX_LED_CONSTANT;
-> > +     unsigned int channel =3D dot % LP5860_MAX_LED_CONSTANT;
-> > +     unsigned int reg_per_line =3D DIV_ROUND_UP(LP5860_MAX_LED_CONSTAN=
-T,
-> > +                                              LP5860_MAX_DOT_ONOFF_GRO=
-UP_NUM);
-> > +     unsigned int offset =3D line * reg_per_line +
-> > +                           channel / LP5860_MAX_DOT_ONOFF_GROUP_NUM;
-> > +     unsigned int mask =3D BIT(channel % LP5860_MAX_DOT_ONOFF_GROUP_NU=
-M);
-> >
-> >       if (dot > LP5860_MAX_LED)
-> >               return -EINVAL;
->
-> Rest looks fine, if a little messy / hard to read.
->
-> --
-> Lee Jones
+Best regards,
+--  
+Ben Grisdale <bengris32@protonmail.ch>
 
 
-
---=20
-To love for the sake of being loved is human, but to love for the sake
-of loving is angelic. -- Alphonse de Lamartine.
