@@ -1,58 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797184168;
-	b=mtQ1bpyPWtXsbHripnb64+XrtuSsW/28WneIK67WJtLeHiWGQn0DvFyDGXFNic+zKF6h
-	 Ty6gOsDM4BrFlvaqE5+wo0SITHfVsenXt20iC2gp9Gf7laLJmjvowhw9WHrfR+BycfvlV
-	 WoFJA4NH5TH9mHqs5vGtJ6BJZXvd9sZQZ3PfQKjLEWsBtHtNIk0SZRe8lhc9G343hzp0P
-	 ZZvNjWxkWznUuX9FdYhEV9KUO9w370y+bpVFGw/zb6hdO1DpgMrjCnYneKew3HIBxBw20
-	 59YFXkMgstfUT0N0XvrSbHKS15QaU5qsr9qw1/5KbyLIiej+Onek0ezy1oc6Peeq/XQ==
+	t=1797184216;
+	b=AqATFTqkTkkNWh9OPcWV20zub9rx7GDJd5Rar9DzG528uMf224514FP83xxUnHsPfQC1
+	 izo2+yWI/JRWG4+GIGLgya48ylWyqMP99eswtgU9TW5sHkt7dazBCI4NLyqyhiF8IOHPt
+	 I4YRK6TvqSCG08MvlM6hulNc0I4GJ/7EUVCeDK7wpvA69bKz9XXMvoGpwGxjqCeZxJAWb
+	 mWl4rwrcaewKpXhHaU8SE3ST63iy/QPXKchoOZzgz12HEuXT8WCOM9cgss3I4RVpZAame
+	 y8k4uPOoWZctlEoplGL8ehdsPJiNKITwqGWWsOyp3ViisIj7/6YUXVuYzP2F9L6IqWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797184168;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=lWZVV6HKo7WC1XTuPI/Kp2yZeamkqhJyNdq9KwZMwfs=;
-	b=WsKFwpn5D+j0p42ih8gYlhWiVLIIeprWSUOiLcWuxVhJiwE8KY68pq7WqqNUXrAG2TYk
-	 C7gSPipf5hY9ta6KjBQppEVL6PDEmsr1z1+Cej4wXWBHmdsxQlUpWt3+zxiMGr2orAC1y
-	 v8xbFv0d0YggNZScV+klNie0pZP3THekG8QlTnyV10XbQLpz/uzP76fFJm47me5zwbTqD
-	 GHn0fiZdp99JuH/pmOlr6x5U0K4ZVUBbJFFucKqxcElBuOlT6BOLBAifbhhRO+oKR2PZY
-	 RugkecXt/vOAkkFgHpdjKShwsj1uz1ZWPY9iQmclTPOz1KH8ePXukZFNMVeTugACAWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797184216;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=lpb2qvD9/fZ8l2ry7DENXwv3H8iRa4Tkbjl0cxff68w=;
+	b=DKTmH4LlTlY9HzoQaqzXypAKBRLbCGilaqkCKNz0OZm6foLeiij0KZHxRp0JpAFsfDM9
+	 yS9d7+HTUmsko1p2o0ZoyyAmsRc73baOikdRo9V+OwdolN+B9rBuNTTNBByiQKNIPLhub
+	 25sW+0C0BBr++ZwJ0WRGvWqBNpA7XQvh4VlVZnezFIpBwsnkIkHDQE8Z14J09jCs3YJUm
+	 iBI1xR1Rvh91Z78r07uuvvvUmre7MR9canG7Vm7NEybF+uGAI5RYQSxX4Dn+p/td2t6eV
+	 L7i7GBEXlHD3FEaamk2GlGB/pasELdchZ3ptv+Irwd7okvfC/XbeaUT6HBXCQdAkZ2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OX3OKMN6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="XvPjZo/l";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cev4j+4N;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AABF7606A327;
-	Sun, 13 Dec 2026 17:49:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59422606A32C
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:50:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59422606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OX3OKMN6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CACE71F00936;
-	Sun, 13 Dec 2026 17:49:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797184168;
-	bh=lWZVV6HKo7WC1XTuPI/Kp2yZeamkqhJyNdq9KwZMwfs=;
-	h=From:To:Cc:Subject:Date;
-	b=OX3OKMN60owPkkOwOoZaXxghZ0tbB3PqV2NU018Q6F0tvZwkGinBaL1OKAJ/KRLBM
-	 ulB5kKfvTRWdj1KVGh9JPZZcKn4IkSPxk+0xAlWaHwEeFvheDUtCgAN426v4EuXzBP
-	 6AAWbHNfnP+GzBlPFt+Izy9KnqU03nFMjWllb083P/REuTUmQaRaylhKFlris0FaRv
-	 FY9lv0pA5gxvDJTxoN/q2/tHtgHzZ35TpitvvKDNJ52Fzt8uW2NRxmA4UxLc8jCFwq
-	 yOWyicnjLm/5LoSRDbIF7BaEMJ5hjfIADxNBa8xuYlzFh5YJPoBV87HHSr8YP6cywL
-	 SRyb+TO9gHC6Q==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Alexey Charkov <alchark@flipper.net>,
-	Chen-Yu Tsai <wenst@chromium.org>,
-	Rajendra Nayak <rnayak@ti.com>,
-	Corentin Labbe <clabbe@baylibre.com>,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH v3] regulator: of: Guard against NULL device_node in of_regulator_bulk_get_all()
-Date: Sun, 13 Dec 2026 17:49:03 +0000
-Message-ID: <20261213174924.3599594-1-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XvPjZo/l;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cev4j+4N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797184215;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=lpb2qvD9/fZ8l2ry7DENXwv3H8iRa4Tkbjl0cxff68w=;
+	b=XvPjZo/lllWMe27VU177tjej3YpOFA2CCDBO32kNiD2QxRVOP9ayTAT/S/ZHDfPscXGqKQ
+	BPcjMY727qqdwjjvghEqoswtzfWt1+2TwVrvb9YkCrIkHgpCzQ6lOXx7C4wNhBpSZO87Eb
+	O1hRN7Tf3DojvmaJHtmEkvuscMvrBo8=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-401-1VYyIWlxOgCSjGZjNvZgrQ-1; Sun, 13 Dec 2026 17:50:13 +0000
+X-MC-Unique: 1VYyIWlxOgCSjGZjNvZgrQ-1
+X-Mimecast-MFC-AGG-ID: 1VYyIWlxOgCSjGZjNvZgrQ_1797184212
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bb69d84053so20594855e9.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 09:50:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797184212; x=1797789012; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lpb2qvD9/fZ8l2ry7DENXwv3H8iRa4Tkbjl0cxff68w=;
+        b=cev4j+4Nsw7xbGLShJ5Ne8NcH8ScaJn7y4AiwofNW2/ffproZAwn6LtEthD17HI6+h
+         IWRf1rtjqTtXFc3Lud18Ic4XAtMlCquexrEKHgA1o8SY2wFQ70cJLlFTd/DQJOaZFwxu
+         NLPMjgm5yTh6B27W6cZg2FJ1B/T1258a04h6bWBvszom0U+qmf/AEUlQNkLc8ym253Un
+         bjtFFjGVdV10zPOcFh43Gm0Y80JQjzcRyfAoywDcIuU14eOZlEHGf4Vqz4dqAmt9p0Cj
+         lAJs08oZOAy8mkFkb/8zOf1/vXEjQb3ta+ZlooZ+wX+E0laP7zPVO/TT8hOQ+VB0wp4s
+         l7lQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797184212; x=1797789012;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lpb2qvD9/fZ8l2ry7DENXwv3H8iRa4Tkbjl0cxff68w=;
+        b=TV6F0CuGnp3n15xn3gduDboVktC1NgkYyiy8oysb46MiGMt2AYZfH6JZXpFgOFIEtI
+         HeEUoF3oQct75lOkyA5D138QWG0c9urYJ5qWt9Edn3U1ztOig+UiqurOrIGvoLqoRpuQ
+         vUKSJgbKJdF2HulooWnnU2SnQGDDLIx3kEXpcOqvWqJh0UlSPYnkBfxn1eQJEj9MRume
+         c+4nSvWLO/5d45fBp/M0tri+GDengS4GseIhkrwySe/N0BthdhyMjoKBLdhYBFcjE8EE
+         UHGNalUTxUnPjFiEcfYmVYzGTFi2Mou6PGdrDzVSCC0VyghQywSypUnkA7ucji4PRT0J
+         XJiQ==
+X-Forwarded-Encrypted: i=1; AL+hErHGGqab0zFUV7971oBlAXQpYHqlW1DQF90kJFUI2lSccr+1UoeitNfbo7Cef9FlswZOYXc77CKgnyiAFH0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+P2nCJuKt8hWtMfRUx+xpDA8or/SmyieHxr+WsIQu1znCi4jvd
+	L+q75rJpHCLmCzzYEV1IPKiuLpV7bjiHkQDtsQCAvGoZ30vhzUUF+OaHIRCBJJTB4WsnhMxOaYX
+	HNL073a9gZczMtlOZfvKbxEyFdEf5tqk8kT9WH594S6Je8dD7k073XqeqzuVWYFmrxQ==
+X-Gm-Gg: AZFdTZemOrhO+jsB1Owb7aFhwaNAmsMSW7g/m6qzuUYnYz0invkUFN281SbRulDdVQk
+	wOycoLzRjF3/rul1CBkiBFNcDe+1GBbZLOoGHJHt+S4zs+boj22rRAALJO0VGP2Jrgkqkkvf5gA
+	p66bV+D//3d82QOzNqwVI0KsXwBuiUm5F5s7y9D0/U0VKMhdtDrdZL9jpWLF7fsFXmtTiLFgcA8
+	r87EIez1l9n6FBo7CHUlIvPOG/bUSVeVi+eEXQU2E/uqJsjx6dH8Z25dJ9RG/AvcNCge8mYJZNr
+	4271tMaOVLSpcxn7rOzCnIojOiTdB9JKyoQvUGHF9wcmUiE0LyEIjKSsEwKEcg+r38q55zu0fHf
+	9QHWFEXFp+J7lvHS5yxIGhKqJu/KC72AQ3o9TTuatu7tLQVdKORt/BgUyOn5Ptg/nXcPyeUcplA
+	pl4ZtD0DBeWXUN8yPAOFERkCpsBX247rUkALj5FU+3Ai4rB9jKLE7gtx8oMhrXJTSlhcjLsWV9U
+	6O0rwo4FZOSPovZ6BwF/O+/wWh/13H9wMcwx61zJ0sf6/uZazwTgFQo
+X-Received: by 2002:a05:600c:4f83:b0:4bc:1bc5:6d72 with SMTP id 5b1f17b1804b1-4bc3686d25emr67644215e9.11.1797184212303;
+        Sun, 13 Dec 2026 09:50:12 -0800 (PST)
+X-Received: by 2002:a05:600c:4f83:b0:4bc:1bc5:6d72 with SMTP id 5b1f17b1804b1-4bc3686d25emr67643765e9.11.1797184211948;
+        Sun, 13 Dec 2026 09:50:11 -0800 (PST)
+Received: from [192.168.1.99] ([67.218.232.103])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a496beesm209612775e9.9.2026.12.13.09.50.09
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 13 Dec 2026 09:50:11 -0800 (PST)
+Message-ID: <03623d72-1f56-4d32-b97b-23d0c8d2e2a5@redhat.com>
+Date: Sun, 13 Dec 2026 18:50:08 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,76 +113,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 1/3] dt-bindings: thermal: Add SpacemiT K3 temperature
+ sensor
+To: Jiayu Du <duge1256@gmail.com>, daniel.lezcano@kernel.org,
+ rafael@kernel.org
+Cc: me@ziyao.cc, linux-riscv@lists.infradead.org, robh@kernel.org,
+ alex@ghiti.fr, lukasz.luba@arm.com, dlan@kernel.org, rui.zhang@intel.com,
+ devicetree@vger.kernel.org, conor+dt@kernel.org, aou@eecs.berkeley.edu,
+ srini@kernel.org, linux-pm@vger.kernel.org, spacemit@lists.linux.dev,
+ krzk+dt@kernel.org, linux-kernel@vger.kernel.org, shuwei.wu@mailbox.org,
+ palmer@dabbelt.com, troy.mitchell@linux.spacemit.com,
+ p.zabel@pengutronix.de, pjw@kernel.org, aurelien@aurel32.net
+References: <20261204142313.137015-1-duge1256@gmail.com>
+ <20261204142313.137015-2-duge1256@gmail.com>
+Content-Language: en-GB
+From: Iker Pedrosa <ipedrosa@redhat.com>
+In-Reply-To: <20261204142313.137015-2-duge1256@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-of_regulator_bulk_get_all() passes np straight into
-for_each_property_of_node(), which dereferences np->properties without
-checking for NULL.  Callers passing dev_of_node(dev) on non-DT devices
-therefore crash with a NULL pointer dereference.  In addition, neither
-the empty-supply path nor the !CONFIG_OF stub initialises *consumers to
-NULL, leaving callers with an uninitialised pointer when 0 is returned.
+On 4/12/26 15:23, Jiayu Du wrote:
+> +required:
+> +  - compatible
+> +  - reg
+> +  - clocks
+> +  - clock-names
+> +  - interrupts
+> +  - resets
+> +  - nvmem-cells
+> +  - nvmem-cell-names
+> +  - "#thermal-sensor-cells"
 
-Return 0 immediately when np is NULL and set *consumers to NULL on all
-zero-regulator success paths (!np, num_consumers == 0, and the
-!CONFIG_OF stub), leaving *consumers untouched on error as documented.
+There is a bit of a mismatch across the series regarding interrupt
+handling: the binding marks "interrupts" as required and the dtsi wires
+up IRQ 61, yet the driver never requests an IRQ and the Kconfig help
+text explicitly notes that threshold interrupts are not supported.
 
-Fixes: 27b9ecc7a9ba ("regulator: Add of_regulator_bulk_get_all")
-Closes: https://sashiko.dev/#/bug/linux-626e95b1-6ae0-438b-95b4-b7a96b2fd27e
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+Could you clarify the intended approach here? If hardware threshold
+interrupts are only planned for the future (or not going to be used),
+"interrupts" should probably be dropped from the required list or left
+as an optional property if the hardware line is genuinely present and
+you want to describe the hardware completely in the DT.
 
-v2 => v3:
- - Initialise *consumers to NULL on all zero-regulator return paths
-   (!np, num_consumers == 0, and the !CONFIG_OF stub) while leaving
-   *consumers untouched on error, per Mark Brown
- - Submit individually per Mark Brown
-
- drivers/regulator/of_regulator.c   | 9 ++++++++-
- include/linux/regulator/consumer.h | 2 ++
- 2 files changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/regulator/of_regulator.c b/drivers/regulator/of_regulator.c
-index 81d4f8b6458b..3425fba2868e 100644
---- a/drivers/regulator/of_regulator.c
-+++ b/drivers/regulator/of_regulator.c
-@@ -947,6 +947,11 @@ int of_regulator_bulk_get_all(struct device *dev, struct device_node *np,
- 	char *names;
- 	int i, n = 0, ret;
- 
-+	if (!np) {
-+		*consumers = NULL;
-+		return 0;
-+	}
-+
- 	/*
- 	 * first pass: get numbers of xxx-supply and the room their names take
- 	 * second pass: fill consumers
-@@ -979,8 +984,10 @@ int of_regulator_bulk_get_all(struct device *dev, struct device_node *np,
- 		*consumers = _consumers;
- 		return num_consumers;
- 	}
--	if (num_consumers == 0)
-+	if (num_consumers == 0) {
-+		*consumers = NULL;
- 		return 0;
-+	}
- 	/*
- 	 * The supply names are kept in the same allocation as the array, so
- 	 * that they share its lifetime and the caller has nothing extra to
-diff --git a/include/linux/regulator/consumer.h b/include/linux/regulator/consumer.h
-index 0b83acc015d4..e67c66a8070b 100644
---- a/include/linux/regulator/consumer.h
-+++ b/include/linux/regulator/consumer.h
-@@ -718,6 +718,8 @@ static inline struct regulator *__must_check devm_of_regulator_get_optional(stru
- static inline int of_regulator_bulk_get_all(struct device *dev, struct device_node *np,
- 					    struct regulator_bulk_data **consumers)
- {
-+	*consumers = NULL;
-+
- 	return 0;
- }
- 
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+Best regards,
+Iker Pedrosa
