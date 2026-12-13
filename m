@@ -1,103 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797145613;
-	b=GvPKRcP6L4IrNH7z6UIkowcZMBUO8SoGDLQD029d8CbkqOJQ3IoQIDJL9GnArVgCMASN
-	 ZKYvCM5/slpAEKMj+/vrU28aDtgmw2iEYHNVuH2ol/5gnTVpOqK5s/MCFmK54kYHv+/Zk
-	 CZ+pzCnMgBlYDbBEu0vrJgA80YmygLCaqHfFSzvXuVKE3yj5ZqZihwPnfdhQhuN/csrew
-	 mE5JIMRKNLHCl4i6J8YqYnxVfUDQMST+zpSh3vXN3SYyVGYJflBZ4XlloKd352SKxTrsS
-	 877tc3HsFWl1E4A2MZDl6oFkkYekEsWVu+RwkHgLbObadiA8vnPPmJevizsjEGemFGg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797145613;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=NPw+uRe3oyIMviZvOX0Lk2EEIA9jR6G0O7cgJ7VHwJQ=;
-	b=oF5XZeypn1lxBQa+7LVEm7F514e5Yr5O5rFigZeFUri8TeBPLWBhfJu7jbAA1zFi30as
-	 0T7JKqK1J1r8djHphCvXZpCjJ6IAvXyIHpyDswLJnanWnbgBS5178xKkfEfzxu70yOHof
-	 ZT5IZtWZ6Gdq344OBxQKtfZhHBudHUiR6O0/HI/Tfhk/XIRQQVDjyg5JkO6p3Popo/6FK
-	 WfYEJzm69cUv7k8Jh3LB5qxq56FjdRuSRv8uNsQUrw3MeT9CNCjOm8QPxn5nHf5TYUgXA
-	 Q4gyITG6qrbFzvgV60PNFSwYyfpZG09O2aQYm8MM6YKg5BPovQRer/yrIz1pMRcyXPA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="AT+i/OVk";
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797145661;
+	b=uw0/T/g5S5lak+JdRBYDGxkE8BoYFhbvo1hk/qiCY9gF/7BilUbSbn4P+Ear0RQF9gQJ
+	 QTzLIHQurAB82miN/pIcUIidCq2+rn18bsTysN3KpYEw5FVpjpq1yNeFu5C93kLarTExj
+	 /enFsKhPanLf9cWMDVpop02Khpy+OwCLSEh0kgQfTSKQbtG/RFbqsCtrgXrgoZ2F6H3eB
+	 CkThMR6n1eWDzzgiubFY5eEab9GTWYwQxDtn8JntPTZHOZR/R+ksaSirBD7nj+RU5S5mg
+	 ZA64t+L3sxmiBkNyEK7mXiVF0+xZn60iOLrQ+k4VyTx58nabchLQJD4vwrGt0vE+w2A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797145661;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=dEBBGsFFPBPmBMNqJ1/IGZl5T5UVacz4Qux3Yt5e2LM=;
+	b=1LYCkKrTKyFvf9IDVNjtsVEiYp4dTL74OMUEFVacpLxDWGNiuaFK96xOM3zJ6kyKJH71
+	 ajlj9Xjp606ayc+C37zQG46fpKma7F3q4/Zien49QWgOMXSX5Ctn6iaIG3T8GKsqVFirQ
+	 +f8Mb5i3u7CD+e4bXNj1GCinSmDseTjJEAwfGp+1PG/qHEGoJnb9KUDHxpg/GOLbdV38J
+	 NzK7MvPt3UERVc2vk8d/sYNgY547x4FBtnRZXSar4femPqz8IVtFEdn7ibIbTu5g4OYHA
+	 Z6REr7f8zHFbdX5YuzufYP4mIHibEcmOBRI4FebTl4rr2qdjQ+BF42x5M7z/ZsDgihw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FDtamrWE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A251606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 07:06:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A251606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75625606A31D;
+	Sun, 13 Dec 2026 07:07:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75625606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AT+i/OVk
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b5e1644e2fso1077387a91.2
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 23:06:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797145613; x=1797750413; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NPw+uRe3oyIMviZvOX0Lk2EEIA9jR6G0O7cgJ7VHwJQ=;
-        b=AT+i/OVkj8hrRPcbVSI6BizDs5gwqXImfLsTAf9zOrZnIIP7YwWBOzwOr2mmtsqoQa
-         sganLwzSXjMfjKRKb9fA37UNIcZMxh3Kw+Ftj1GjzN6fbyaMgDfoC9ZXKRSCeENC3tuk
-         bTNJvFyQj46mlmKl5meCmeqfRfDiUHLtU8/rTYNwFoM6MEsYIdfyNwMWItFGYpezcMXK
-         ENe6HMidjvQLW0h56zKJZOKDyBkI/Fy+w6L87Cg2vSlU867s/5A9iWdFi5m9CrUU0Uyw
-         BlmzcYDMbv0zeYP6h342vB+ppIzEjIHjWHqTmuoV+RnIcPlAPiDgxfsJJBu2lBN81qFR
-         8qBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797145613; x=1797750413;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NPw+uRe3oyIMviZvOX0Lk2EEIA9jR6G0O7cgJ7VHwJQ=;
-        b=I4Gf9gDkthKwzY4XkP6orLrM4sjvXwmqKYo6449G0Lma+nQV8G1gqu6d2z25sQ8TUe
-         i83cCI8hVGRlU62jKZya2tbxl8RFeKsDqQHVtKxGOO6fGoiqL6G35gGMAAL3d5QUj+/U
-         ckaStcnJq75LorIoNmc7On2Is7UQpkYcq5SrkYOJhyC8arZ4StaNG+uiR5ozSLoqg2mD
-         6BPh07kf/qS+e6k9Nj44ZUOmCJllZ9mYxtuzx3pDhAlwQcA4tgtH+S5SJpU3/RXMGF8C
-         C3Mgi7VxT9NPGOrtvLc2dVH8jt23EmQ6ofmNCIRH0Lq8nLcbjExMBqcJYg/U4HmvtRUt
-         3H6g==
-X-Forwarded-Encrypted: i=1; AL+hErG7T4DX32kaGsVB0H45EDfwvwU5RYFhuLpzKFLTP+kbCy83/FgfVqPq9LlkZSkPbOxuJ+aELNtG3LQB/8c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH5xkvpkPTgs1Hlc6rzAXHaixOKKhWywxw8u3SmIivVewNdsHVG
-	PqnPmc3csspbCt+UZkdDkAZrCOF0dxaLDuHq8wPMwuffK95fqZRS0h7R
-X-Gm-Gg: AZFdTZcly3mvIhHG8ckpn5PbAFqtJUp/cjBMaBJUKOUDnj+V4KDmnofqG2rY1DoeBGl
-	Q985/XkfuZXu08O4ComfjgGs/ML84rgm/trgmFdpn7JyZmYbjinrlbiy5HHrqvcX/5rE2bg/W7v
-	B/6fQaRa/ZOPAj0HLcMcWmQrFFukHOL+tR7HmR5ZQFXMUgkQ3ZRyFyIOA31Wrmnh7ZbozHQHDSA
-	IsyCny/tBDj8sqQUBJfaGJhxd69TTNJQCDlecUf/DIAcN8xJ/+9ItM8qYESDIpoXT26dbiJHqNv
-	Ko9xJYhmM1TVXIgbrI/y0u5IxGzIw3GfHY0IAI89AkicNot0WqPHXlkp87YP9Qw8ncTx1Fqw5oy
-	QqnyuyPlPHkyk3uDO7GJAbHC0n/H8UDYlzzHZdovnpNAz1s8zc6HDk5cWPBcP+vd2uN9SIsSnwC
-	TXXDegb/9DDuseJT0EkvyiDTxe7ehhE28jL3k2+wW0/U4bzKTtMhK4lQQYuPjeHTIqLtx9vYCnj
-	/WR1/UnQoZv269O+3TVdGW/7iPcPkQgkDoSgwXDIlAe2nlXwC47QrPYoaSmcfkG6hw+dgYGZb3h
-	SYSxO9QgqZD1+soEhWtV9/utKSnU7KWsKDqmY0x/SKHEKuVSsEWvSow1sxvHJ6s2ugohId+ttn8
-	K+90qEpnrjuvV9fEVh7MG7nr2cYp7xuofffzdO5F7
-X-Received: by 2002:a17:90b:3c0b:b0:3b0:a3eb:759d with SMTP id 98e67ed59e1d1-3b8ea00f5c0mr1625153a91.10.1797145612913;
-        Sat, 12 Dec 2026 23:06:52 -0800 (PST)
-Received: from shan-YTG-XXX.. (ec2-16-106-84-210.ap-east-1.compute.amazonaws.com. [16.106.84.210])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8cba1f340sm9680092a91.2.2026.12.12.23.06.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 23:06:52 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Brian Masney <bmasney@redhat.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Joshua Henderson <joshua.henderson@microchip.com>,
-	Alan Cox <alan@linux.intel.com>,
-	Andrei Pistirica <andrei.pistirica@microchip.com>,
-	linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: [PATCH] serial: pic32: Allow RX and TX IRQ handlers to be threaded
-Date: Sun, 13 Dec 2026 15:06:43 +0800
-Message-ID: <20261213070643.144455-1-shanshanzhang711@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FDtamrWE
+Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::109])
+	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 375B3200B8F;
+	Sun, 13 Dec 2026 08:07:31 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797145651;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dEBBGsFFPBPmBMNqJ1/IGZl5T5UVacz4Qux3Yt5e2LM=;
+	b=FDtamrWE0q81lL0g+j3Mum8nX3KTnFcpmtmq+RIGj1ABFoOBdKUEA+/Vn1yPnrt3s1ZGsB
+	4D53/pOzPvpI4Ba11OBLkVMXRuRelOdQSwQXSqm58tcv/y05flacVhVWf4hWWNxcmHudRq
+	SEUXwZmnfxRZ/38KfRMdOZ4oRNBObrjLV7yxbAGE2Fn1u+Vx5DRaHzVJOHfB/F+ZhECJ9t
+	uIU0Y49rIhtgH/bvn/5gaFIe2I5LVvzShulaM+7cRf8IBQoL0d0DBgMRfhAKWZbpfigJiN
+	4/ZXGXhghdbLpvAvDWRDg6k3PeujgKUQld9VBfRn1U2hKSJnfT2m4ipUdfZMAQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797145651;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dEBBGsFFPBPmBMNqJ1/IGZl5T5UVacz4Qux3Yt5e2LM=;
+	b=JfAieybcNAjgqeZIn/7wv3bOIHg41LMNGIlpe5Dbn054X7gYDP18LzQO/DOJ8hzpsTY2Tx
+	qRo7LKnaUjQiSepw2rE8N8WsAYC5Vs03AePGaYi++vHrsUlgWNNH3x1pYla/bnTgO9RjwP
+	oRIsXUR6+Ke5+r4LwjUoyLgqGbDRfwQyx9Aq6mmwOyMwa7A0mwhMmaAWmHg/UfxaRK7KXx
+	XEI3Nvts7mrRjn3U9huvDaEE4wNXivLdcwHGmyc731CKmERlrk6fZY3CBbzVClUD7yvMTb
+	NE7t4NaRBmy13+ZGHWdRBRTQCC9LFo4vP0rDsjfTHiGUvnVvV/9cXFVtHGISCQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797145651; a=rsa-sha256;
+	cv=none;
+	b=TmsFBZ/jHUv6RJE8sghJ6wA7LSvObCAkVTe/snTQHSwipgoSLjLJA4RtHQ+s8solwW8NyW
+	noTCz7yEFB/dBiNSpV1zq3SkoSl9n3p7mC0qMMvOkD4eouaYYHRoat/EwLm3oS9y1jzdp/
+	PKAfaazb5B0omGdZ3Wy1ukVEVTSi7xqKQ/egnyO4lTZWXRK19coLGI0tqTBB3TeRdOBMzh
+	v/v2MNI63bGAjtoYWS/SNgdtNCXKRBvH++b3hV8iJD0SJyHrw6qy6Df7BbR0Ht1Elezb1+
+	ypYVTCZVhECFghlm4Eh0pPqkYpG33ys/UkdAgtWR7N91g4H27gjLXhClkX/JVA==
+Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
+	id 0AE8A1BF7F8; Sun, 13 Dec 2026 08:07:31 +0100 (CET)
+Date: Sun, 13 Dec 2026 08:07:30 +0100
+From: Oleksij Rempel <o.rempel@pengutronix.de>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, nic_swsd@realtek.com,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Dennis Piecha <d.piecha@ymail.com>, stable@vger.kernel.org,
+	kernel@pengutronix.de, linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net v1 1/1] r8169: disable EEE on RTL8168h/8111h
+Message-ID: <ax5EMlxjUsloEE2Y@pengutronix.de>
+References: <20260925071040.2137178-1-o.rempel@pengutronix.de>
+ <33b49886-7cfb-47af-9e71-3014ba1b39cc@bootlin.com>
+ <axU4o2GTunolflVr@pengutronix.de>
+ <74cf9936-010a-4522-9c7d-5383648b6650@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,66 +97,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <74cf9936-010a-4522-9c7d-5383648b6650@bootlin.com>
 
-On PREEMPT_RT, spinlock_t is sleeping and hardirq handlers may not
-acquire it. pic32 UART explicitly passes IRQF_NO_THREAD for its RX and
-TX interrupts, so both handlers remain in hardirq context.
+Hi,
 
-The RX path is:
+On Sat, Dec 12, 2026 at 11:39:21AM +0100, Maxime Chevallier wrote:
+> >> It's not very urgent on my side, I have enough i350 ports to run the stmmac CI and
+> >> the eee tests when they land, but TBH the realtek cards are cheaper, and if I could
+> >> use these in my setup to test EEE that'd be awesome :)
+> >>
+> >> In the meantime, I'll keep running long tests with this patch reverted, see if I can
+> >> reproduce that...
+> >
+> > Probably you will need to monitor link drop counts and any kind of
+> > packet drops (corruptions too).
+>
+> I've been running extensive tests over one full week now, 24/7 with traffic going
+> on with different shapes:
+>
+> 100Mbms, 1G, With different LPI values at both ends, and I haven't reproduced
+> any hang here.
+>
+> Could it be that the peer on the original report wasn't sending the wake word correctly,
+> or something like that ?
 
-  pic32_uart_rx_interrupt()
-    pic32_uart_do_rx()
-      uart_port_lock() / spin_lock(&uart_port.lock)
-      tty_insert_flip_char()
-    tty_flip_buffer_push()
+Hm, potentially one of sides may have wake time out of spec:
+- receiver needs more time to wake up
+- sender is not waiting long enough
 
-The TX path is:
+Wake times are link speed specific and documented in the IEEE 802.1.
+Some HW have per link speed configuration register for wake time. Some -
+only one register, so proper value should be written by the driver.
 
-  pic32_uart_tx_interrupt()
-    uart_port_lock_irqsave() / spin_lock_irqsave(&uart_port.lock)
-    pic32_uart_do_tx()
-    uart_port_unlock_irqrestore()
+Do affected system has external or internal PHY?
 
-uart_port.lock is spinlock_t. Sleeping while holding it can be woken in
-threaded context, so keeping the handlers in hardirq context is unsafe
-on PREEMPT_RT.
+> On my end, I do see a few rx align issues here and there, one such event every 5~6 hours,
+> but that's it, no full RX stall...
+>
+> Can we consider reverting this ?
 
-Drop IRQF_NO_THREAD for RX and TX so PREEMPT_RT can force-thread them.
-The fault interrupt is a no-op, so leave its hardirq registration
-unchanged. On non-RT kernels, behavior changes only when threadirqs is
-enabled. The handlers already serialize the port state with
-uart_port.lock, and the PIC32 EVIC implements mask and unmask operations
-for one-shot threaded interrupts.
+I have nothing against it.
 
-Fixes: 157b9394709e ("serial: pic32_uart: Add PIC32 UART driver")
-Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
----
- drivers/tty/serial/pic32_uart.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/tty/serial/pic32_uart.c b/drivers/tty/serial/pic32_uart.c
-index a645b646bf8d..069c5046815d 100644
---- a/drivers/tty/serial/pic32_uart.c
-+++ b/drivers/tty/serial/pic32_uart.c
-@@ -511,7 +511,7 @@ static int pic32_uart_startup(struct uart_port *port)
- 	}
- 	irq_set_status_flags(sport->irq_rx, IRQ_NOAUTOEN);
- 	ret = request_irq(sport->irq_rx, pic32_uart_rx_interrupt,
--			  IRQF_NO_THREAD, sport->irq_rx_name, port);
-+			  0, sport->irq_rx_name, port);
- 	if (ret) {
- 		dev_err(port->dev, "%s: request irq(%d) err! ret:%d name:%s\n",
- 			__func__, sport->irq_rx, ret,
-@@ -529,7 +529,7 @@ static int pic32_uart_startup(struct uart_port *port)
- 	}
- 	irq_set_status_flags(sport->irq_tx, IRQ_NOAUTOEN);
- 	ret = request_irq(sport->irq_tx, pic32_uart_tx_interrupt,
--			  IRQF_NO_THREAD, sport->irq_tx_name, port);
-+			  0, sport->irq_tx_name, port);
- 	if (ret) {
- 		dev_err(port->dev, "%s: request irq(%d) err! ret:%d name:%s\n",
- 			__func__, sport->irq_tx, ret,
--- 
-2.43.0
-
+Best Regards,
+Oleksij
