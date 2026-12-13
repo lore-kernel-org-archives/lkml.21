@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797165831;
-	b=G3TX1rtTo1OghvQtmXkgL3VOuirO5dIl3w4acE8HFy66ZiZnE+hW+NIaD/0RF3yIZ9wj
-	 b6d2IgBgjQJ9plcHSRmoW5fAt7Y7q9YSPqDwO2cOQZNBba8S1RGOmZQNwanaKWjkj1obu
-	 F+J7Nra0JJv+t8Ur51mV3FwR8GBEvcn1FNPGPgA0uW/BVASw6oj2S+SceEvxoBbr3nA4n
-	 e1h+AIinqEWRIWLoZD5fbgmXj6dKrTy+PwrYx/CyFcab3echCfIMdCZ860hsbKmQAibGo
-	 nCiAJ84W76l3BEx8uLjmevewUb37CHld9eZtlBO+U9jVoZWua9n4UBLdBOU6z5A08MA==
+	t=1797165924;
+	b=4+2/mKMW0XcwkHIk0waLR4Ho8VEcbnV2Juc/wxCNx+9Pyz7D3zA1QLT1tJC+jhRQmAZg
+	 OqEXKObnHInoP72/ywgU2C/G27yJY/vic5ZuKhUVcfDnLOltShPM5gUM7jHI+Awsb2j8K
+	 oIhvrmV94TaUNlGym9k6Ybs9BMeCesF8PSuPhJpmwLcXQtH+8THzK1KW3joSwlf7F4F8J
+	 0njf0VTZzYfidkHuk55Gdz6DJHqZ36H/PhMID9MeZ3PgdFWFLaQATKLpv2/mANdbQxq/A
+	 lt/yPf+JlXyFYV6I5cUr9ErzZn89a+e0BTwlOi1KlERUHr4oQngwDn5ndkAaM7V++ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797165831;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=SQCpDfOyz1iUaWegsOiJa7ENv16wMlDuFgGcBC1k/tY=;
-	b=rulSZwRY9lU1mHTpVHnFCWp40ayW4NQ+WjcBfRHtVdC/KiiqgiGguYG/lAODMddyangI
-	 q2q3WlP4MJazC0znMRLhSse+Smvk5IY92y5wylyUVf/mp/URyYC+UZBmeTNauc4Z1SR3Q
-	 v9/D1TQrmKu4xELhK8IFmKaU06yCOSOpn3tqCw5BuZpQAouJ7k4oiovDMW1o0J7akRDVF
-	 nakszMl2owSodJQl+KZ2sFuRsdow7MM3mss31iuJLFaN5QojCinPTUVdKQrkoWyv9TLSs
-	 nfr3YqcEvhokKQqf4VZ6jwdlImlrClH73hZx3JtkmLX/Ign8tlcTd64RNJm/wCM+nOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797165924;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=AOrmuzf4aizSCquDIQMbA5tJODMv14p1ib05z2ELsGQ=;
+	b=twdpsSTvfkSpOpEP2lqIB6ijk5D3kZzNl/uQwd6jwAC3LrHl2V6VFrmlihYx5OWjh2MV
+	 /yEfVbGuqTVhz1QiPxdn0jkT+FBJLUpFcFV8v1yUYLdcLrw2xuRlYfFMjOLHUasnhBsXY
+	 sMDFmj5d3V20KHy3J/Y/UCHl49ujewPGNH/hMJBpm89rHmDPbVY7QW88C4ju+SFyMQnZM
+	 FbvYkAaivdpB7Y8eeJE3vfPR8WtmRY5tjeeyrDyfqQH+08fc33WS+xJE5cILflmeCv5Uw
+	 hn+BS/fqDQHEEJi/bEhGF6SoftxW3LiZTKoLyBvG535M5htDNtu7QYYkTrjvhkE/eoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eemqjUo0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tm96nqIs;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5CE5606A31D;
-	Sun, 13 Dec 2026 12:43:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B738606A32C
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 12:45:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B738606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eemqjUo0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69BC91F01562;
-	Sun, 13 Dec 2026 12:43:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797165831;
-	bh=SQCpDfOyz1iUaWegsOiJa7ENv16wMlDuFgGcBC1k/tY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eemqjUo0CSpr+SRyyJHyVxvaYlGP3T7ZZ0ZfawVBIwrVyXG7SUn+2s0XTwnty2OHq
-	 BrCXPzZnhlTqWc42QSoryBgfiAnzxftDMa1fgObPgcgxn0MlLIykldM5ekti+gF5Uo
-	 0Oa+y+aQItAFQmbxvIcK2iiR4qRwZRvVfYmLCchNYSkmc4ICDFebbAE0YfBP9HcKeJ
-	 vc5POoRvGU/2O05gJAiku2St5bVJCkfoxSOJPMO9iW9doW+s5Uf5Y8SelQt345Uht8
-	 jg38RVVzzTKmFr+2q2aDemcJjN07oPJzcN8OQ7mM9wmS1EDP2L84W/M3WeSYCKCyok
-	 0dJp1LYEYXr1A==
-Message-ID: <sashiko-outbox-266780@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] mmc: meson-mx-sdio: Use raw locking for IRQ context
-Reply-To: sashiko-reviews@lists.linux.dev
-To: ShanShanZhang <shanshanzhang711@gmail.com>, linux-amlogic@lists.infradead.org
-Cc: linux-rt-devel@lists.linux.dev, neil.armstrong@linaro.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261213123222.218791-1-shanshanzhang711@gmail.com>
-References: <20261212055706.33695-1-shanshanzhang711@gmail.com>
- <CAFBinCAO+3t2DkNV8qXNybfcG-uQarLW=y32e_+a2jmg0AKCFw@mail.gmail.com>
- <20261213123222.218791-1-shanshanzhang711@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tm96nqIs
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-385d8a00598so3852823eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 04:45:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797165922; x=1797770722; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=AOrmuzf4aizSCquDIQMbA5tJODMv14p1ib05z2ELsGQ=;
+        b=Tm96nqIs9vAgsL+gkQckD1v+GYWeSZzmZ0FnU9rmPjHCsDvOGGbJ7MHsGR8bCNDaAo
+         ntFbJBSLaNF8f18RxUb+Jam3dq3FsKsHGVX5MesLF32f/2pL+8gCFYAf9pkY5ENFmusa
+         nc1hEXyc0SnhDkQxT9MShiNQk66sG0sBxM1h5HYZe0AoPU9XoEYifYEN+5ylY+BgjK1E
+         SkqQJr3SWwuin2Ze03fhd8LigJPuWGPZVB3BfXlJ1Wo3jFfrG/8Ttb/ofxqOaVcnrrCa
+         mjPX9fmYd3eC1vItcSiLJiYtSxaBw/+TKeXu+hEk/avQIG371tIzdlGFMJq+4+3jTWOD
+         KNYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797165922; x=1797770722;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AOrmuzf4aizSCquDIQMbA5tJODMv14p1ib05z2ELsGQ=;
+        b=JkVwSMY14uFP3uAOnSfbIH0p19SGmlh5AELQvL+vIEJBVFd3/tuzB2ofc4J00JUvgS
+         DImKcB1s/ZTn12ZtCiNmni2hhC3n8OcnaBw6GBOPxESMjLmhRgz84NSizlgZjyufPtEP
+         4YgHsLA2APd9nCrMyjS5vQHJFP6GtoQYG5fUPWCDlZtLO2unTuWHXC7IgurF49DMD3zb
+         PBNeNYFV5Sf8R5eyzCbOObuQIkSEZHNHiE08NClkc7+kTLjNi0rXpz5+8nDA1zQOESfc
+         eOinPphOkLSlnBqCmapxJ7E8DQz/SSyAQEdRvLzM8/z5eEAGqrZXmiA9UxkHf9bDrDBl
+         7F7Q==
+X-Forwarded-Encrypted: i=1; AL+hErHrRCyqJwNex+4KQkM1pwkgokhBtiLaC/njaJ+cvV8QsC+5u8E6iX4pf2+DQiV2DkvXzJZA0A1u8sF9198=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKam4ARFxwNIYvXpt8C6Nf7sPX5P0cMdtl7Z4JWvNQYkgExctf
+	8LPUJjf+7dcCCTOVndSQ8RXaie6yVyoFQlQvWfTSc0sDJqED4xmM97vE
+X-Gm-Gg: AZFdTZc1odJqQuasP5KJGu5qMRlx5S3QYVX37vG+L4WBpdA5L3hkdcF96nlJfZhG8y4
+	1VL+6ZaQOreHYKHWb1tYMSAkFgwEojSGrW24laxnj2GmZiY+25yrgAdEPWRUvX/+VdB8fsXxMNX
+	DmRn4+r6IVHUMlVNJL+E+VKrvoFvxOGGKhWCHYd+EqC4dAx6Jf5kJN4xF4B4gRQDP54shBE/n7r
+	HjyPe2Ox4rrd0n1WDUkbTBYMxQkyV0Mr07q1EKP0NKpjPQJ5mRn5dGyhER2ejJZIHWUCD84Z8Tf
+	3D3wMn48EtrgqbwnErB4HMuQt27oHpFNaOtsjYFho0tb3wWQ7ykQDCbU/7u1GNTF4I5+8nby9gR
+	69g+zUjS1rOn8+hbJ0FkRAOeiggbmohvKx1tqOapMYDZ2ddwerMwRf4mVejdSSmA7jwcEHxa+Yv
+	1zoeWVWSDED7sGvaaEYoowHZ2GiMeQjowC4MpjdPN/dRMXJm9ka2uaRisAdnSwRi5ejT1wUCgSq
+	7l0SFd31sgTUtckgA4zv9yPS/OSTgnFx4pj8KMKRPt6aoevRPVxnBHDNmYjy+1Q7qkZcjmJDbN5
+	V3Xil//KzSxPpspO39n/cVH5
+X-Received: by 2002:a05:7300:7496:b0:389:a992:beeb with SMTP id 5a478bee46e88-389fc948884mr4467758eec.14.1797165922298;
+        Sun, 13 Dec 2026 04:45:22 -0800 (PST)
+Received: from localhost ([2a13:edc0:18:16f::a])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f6fesm20753729eec.7.2026.12.13.04.45.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 04:45:21 -0800 (PST)
+Date: Sun, 13 Dec 2026 20:45:03 +0800
+From: Mingyou Chen <qby140326@gmail.com>
+To: tsubakui39@gmail.com
+Cc: Ilya Gladyshev <ilya.gladyshev@linux.dev>, 
+	Hans de Goede <hansg@kernel.org>, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
+	Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Armin Wolf <W_Armin@gmx.de>, platform-driver-x86@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH 2/4] platform/x86: bitland-mifs-wmi: Skip echoed hwmon
+ queries
+Message-ID: <ax6R8bxG5QbKydrw@qby-laptop>
+References: <20261213-huaqin-hqwi-tm2127-v1-0-1b315d8dd4db@gmail.com>
+ <20261213-huaqin-hqwi-tm2127-v1-2-1b315d8dd4db@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,61 +102,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 12:43:50 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213-huaqin-hqwi-tm2127-v1-2-1b315d8dd4db@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mmc: meson-mx-sdio: missing Fixes trailer for commit
-  ed80a13bb4c4
---
+On 26/12/13 07:30PM, tsubaki39 via B4 Relay wrote:
+> From: tsubaki39 <tsubakui39@gmail.com>
+> 
+> The same firmware also echoes GET requests for WMI_FN_FAN_SPEEDS
+> (0x0d00) and WMI_FN_CPU_THERMOMETER (0x1600), leaving all hwmon
+> attributes returning -EIO.
+> 
+> Check both functions during probe with bitland_mifs_query_echoed(),
+> only expose supported sensor types in laptop_hwmon_is_visible(), and
+> skip registering the hwmon device when neither is supported. Guard
+> hwmon_notify_event() when fan sensors are absent.
+> 
+> Signed-off-by: tsubaki39 <tsubakui39@gmail.com>
+> ---
+>  drivers/platform/x86/bitland-mifs-wmi.c | 46 +++++++++++++++++++++++++++------
+>  1 file changed, 38 insertions(+), 8 deletions(-)
+> 
+> diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
+> index a7d79925741..4aa05b8b45b 100644
+> --- a/drivers/platform/x86/bitland-mifs-wmi.c
+> +++ b/drivers/platform/x86/bitland-mifs-wmi.c
+> @@ -306,6 +306,8 @@ struct bitland_mifs_wmi_data {
+>  	const struct bitland_mifs_quirks *quirks;
+>  	enum platform_profile_option saved_profile;
+>  	bool profile_saved;
+> +	bool has_fans;
+> +	bool has_temp;
+>  };
+>  
+>  static int bitland_mifs_wmi_invoke(struct bitland_mifs_wmi_data *data,
+> @@ -630,6 +632,21 @@ static const char *const fan_labels[] = {
+>  	"SYS", /* 2 */
+>  };
+>  
+> +static umode_t laptop_hwmon_is_visible(const void *drvdata, enum hwmon_sensor_types type,
+> +				       u32 attr, int channel)
+> +{
+> +	const struct bitland_mifs_wmi_data *data = drvdata;
+> +
+> +	switch (type) {
+> +	case hwmon_temp:
+> +		return data->has_temp ? 0444 : 0;
+> +	case hwmon_fan:
+> +		return data->has_fans ? 0444 : 0;
+> +	default:
+> +		return 0;
+> +	}
+> +}
+> +
+>  static int laptop_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
+>  			     u32 attr, int channel, long *val)
+>  {
+> @@ -693,7 +710,7 @@ static const struct hwmon_channel_info *laptop_hwmon_info[] = {
+>  };
+>  
+>  static const struct hwmon_ops laptop_hwmon_ops = {
+> -	.visible = 0444,
+> +	.is_visible = laptop_hwmon_is_visible,
+>  	.read = laptop_hwmon_read,
+>  	.read_string = laptop_hwmon_read_string,
+>  };
+> @@ -703,6 +720,20 @@ static const struct hwmon_chip_info laptop_chip_info = {
+>  	.info = laptop_hwmon_info,
+>  };
+>  
+> +static int bitland_mifs_register_hwmon(struct bitland_mifs_wmi_data *data)
+> +{
+> +	struct device *dev = &data->wdev->dev;
+> +
+> +	data->has_fans = !bitland_mifs_query_echoed(data, WMI_FN_FAN_SPEEDS);
+> +	data->has_temp = !bitland_mifs_query_echoed(data, WMI_FN_CPU_THERMOMETER);
+> +	if (!data->has_fans && !data->has_temp)
+> +		return 0;
+> +
+> +	data->hwmon_dev = devm_hwmon_device_register_with_info(dev, "bitland_mifs", data,
+> +							       &laptop_chip_info, NULL);
+> +	return PTR_ERR_OR_ZERO(data->hwmon_dev);
+> +}
+> +
+>  static int laptop_kbd_led_set(struct led_classdev *led_cdev,
+>  			      enum led_brightness value)
+>  {
+> @@ -965,6 +996,9 @@ static int bitland_notifier_callback(struct notifier_block *nb,
+>  		platform_profile_cycle();
+>  		return NOTIFY_OK;
+>  	case BITLAND_NOTIFY_HWMON:
+> +		if (!data_ctx->has_fans)
+> +			return NOTIFY_DONE;
+> +
+>  		fan_info = data;
+>  
+>  		hwmon_notify_event(data_ctx->hwmon_dev, hwmon_fan,
+> @@ -1057,13 +1091,9 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+>  		return ret;
+>  
+>  	/* Register hwmon */
+> -	drv_data->hwmon_dev = devm_hwmon_device_register_with_info(&wdev->dev,
+> -								   "bitland_mifs",
+> -								   drv_data,
+> -								   &laptop_chip_info,
+> -								   NULL);
+> -	if (IS_ERR(drv_data->hwmon_dev))
+> -		return PTR_ERR(drv_data->hwmon_dev);
+> +	ret = bitland_mifs_register_hwmon(drv_data);
+> +	if (ret)
+> +		return ret;
+>  
+>  	/* Register keyboard LED */
+>  	drv_data->kbd_led.max_brightness = 3;
+> 
+> -- 
+> 2.56.1
+> 
+> 
+Hi,
 
-commit dc91887a76f54c05dee19a1a8dbf81b480030d41
-Author: ShanShanZhang <shanshanzhang711@gmail.com>
+The implementation looks clean and well-guarded. Once the Signed-off-by
+identity issue for the series is addressed in v2, feel free to include:
 
-> mmc: meson-mx-sdio: Use raw locking for IRQ context
->
-> meson_mx_mmc_irq() is the primary handler of a threaded IRQ, so it runs
-> in hardirq context.  It reads the IRQ status and command state, reads the
-> command response if a command has completed, and acks the pending
-> interrupts through the MMIO regmap.
->
-> On PREEMPT_RT the default regmap spinlock_t is sleeping, so those register
-> accesses can sleep in hardirq context.  Set .use_raw_spinlock in the
-> regmap config; the MMIO bus uses fast I/O, which makes regmap select the
-> raw_spinlock implementation.  The critical sections only perform short
-> register accesses.
->
-> host->irq_lock serializes the command register sequences between
-> meson_mx_mmc_start_cmd(), meson_mx_mmc_irq() and the timeout callback.
-> Since the hardirq path also takes it, convert the lock to a
-> raw_spinlock_t and use the raw lock variants.  Behavior on non-RT builds
-> is unchanged.
->
-> The threaded-only pattern cannot be copied from meson-mx-sdhc.  The SDHC
-> primary handler only records error bits before waking its thread, while
-> the SDIO primary handler captures the command response and ACKs IRQS
-> under irq_lock; the SDIO thread then starts the next command or completes
-> the request.  A threaded-only conversion would move response capture and
-> ACK into the thread and needs additional guarantees for ARGU lifetime,
-> ACK semantics, timeout ownership and ordering before the next SEND.  Keep
-> the current state machine and make its existing hardirq context safe
-> instead.
->
-> Fixes: 59472e8c2943 ("mmc: meson-mx-sdio: Switch to regmap for register a=
-ccess")
-> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
-
-[Severity: Low]
-This patch also fixes host->irq_lock being a sleeping spinlock_t in the
-IRQF_ONESHOT handler meson_mx_mmc_irq() on PREEMPT_RT, which predates
-59472e8c2943 ("mmc: meson-mx-sdio: Switch to regmap for register access").
-Without citing the original commit, older stable trees miss this fix.
-
-Should this also include:
-
-  Fixes: ed80a13bb4c4 ("mmc: meson-mx-sdio: Add a driver for the Amlogic Me=
-son8 and Meson8b SoCs")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213123222.2187=
-91-1-shanshanzhang711@gmail.com?part=3D1
+Reviewed-by: Mingyou Chen <qby140326@gmail.com>
