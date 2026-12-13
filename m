@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150827;
-	b=Lbn4pmkANGOh7d8+YuttaGE4DXrAE6EP+ooxmAWgm38Vy4fZp8+uc+NCF4Fp+kK/bhuP
-	 /SCHakCa7/Q/DJnd3KwLZyJ2NmyAgLd0c2Sr5QukV9EfZk39MyOrwjmmR3Mc6A78M5CKI
-	 gGrul3d5MQH2bBxPXkQaEMbrCzNzI2DfZWOIClkB7jSbcPkAbhTXNV/T3E1/y7Ba72pcl
-	 w+TrYpYy5dLZT/FuLrsvEbge2Cjbld8RRt+UewyHhSNS8JsF4Ox6GZwZ0F+ve1f43yc0o
-	 VCdkue3nU9Hj9Sv4BEjg+fr20nKk4+Aqf8q2zBKMk+k5evVncTvD9EomqEuEL9glpQQ==
+	t=1797150832;
+	b=TSDrMsCTCmjZEuUG54zUp81fphBYwtn5MlgYQK3MXwUBfpiDLRfYjbSflLAb4EvB0SGU
+	 /D9pv8HkBQymaYGkFkm2TFVyvqu6AOeVfquvnTQRHC8qw9OxQVTI7n5QkH55s/RCV/M9n
+	 fCxYBkLGvkKMdPXlIP72Gn/iJ5n8siOX/uvGMtARAJflicebAhhdErzKQn/oJsUrYKSFD
+	 fHABRkoMBR49jg+vdHpgaa7HavndOzvTWCMbaoIoQ5QzjK2yoRMMDhlkK3ZA6icP9zki0
+	 fMSW98210H0BavToMTbvz2kMVZ3pf8vW1ghePrkn192s4m29KoWQW8sOIAYGkhluqwA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150827;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150832;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lW3PJAaS2M6ym2geGEZxZoF64AgrNBTRw5dxhJy94Yo=;
-	b=vF00n2U2Xeo9edDGIYWlbLkebVoXYQ6ex8H5yOr0cfaNokBg/mlINuI8aoP5wromyfV1
-	 0DUQXDMVItmTCgQEKiEBqFk2A+ODfos8r67S5O9IvAMWYXg8C6O1wx+BRCPGD+dG+APsL
-	 MBUMHJxnShTTjsslBHmWHJW8COVAQ42D4jwqNAdRQgyGA3g9K6rG+zGs+FDZeRED5uMOn
-	 2fEZPOJhsn5TALXwLZpNJ7IeCgG1MEFHsiJYUKwG6hwPjnj0d5yWfWkbciXp1rsRHt9FM
-	 ovrHGzEWy0LaoKMWtaI9Kc5QyV0FVbUFMD2IQJpK+z/+D+xSKo9xdpFUpJIYkbl8ypg==
+	bh=+7lg34K8KZwYyFLmFxEMtsx9lx+yBWe4St+cTcajqoQ=;
+	b=2LonjqKkgLFnAG5yseKPC1BgsBIN7106z0GBNOA07UtbvXMgFVXt5qUuGWOaMDGBWLSA
+	 0KZatyy7h7aySttMFsFGvuYipff87K/+rKQrQqT2g/amrhQucO37zDlB5JbNYggcbWiNp
+	 WMIuwP6uY7ew//bGoio9f1vc3XROzl/VXap5flwSCVuhgTd6kooAnTrcnYLuYMCgvBxHp
+	 7xkebNrKkne/+HP4n5hgkOevXWu5c9mEf5mdVwBss0yu6U17GKMFVLUVTAEJWtxKqFOww
+	 PLok7vGR8nPVFNaKm9+A02aJL0+FJfOoApEGJp59zggaccoHmj06UpZ02PU04eRtUlw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThhEKdWM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axjI42kp;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AEAB606E40E;
-	Sun, 13 Dec 2026 08:33:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 744306070BD1;
+	Sun, 13 Dec 2026 08:33:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThhEKdWM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axjI42kp
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150827;
-	b=E0NXPHOHv+LO/5iOnBzLG5HSn7fSNe47np2hheW8I6RHVG9RqxJGRRYoEZ+8O1QfWcsM
-	 nA1lZ1/RsduqkKV0PGVav6b67KtYfsr+7RTg4vdBzszJUSb5DlRtm2lkrzgRZ07Mbj/Vf
-	 qH7dYMwAkRKHbA1x/u9GTNDTX9sURJNOnDUjFHxu6RR+kVcK2Yh4tJ4bW1+6tQ4ITqR4Q
-	 SROuXp9+8C656rE/FdCRGQM8fpSlzuYe65+LVrWASf2jUtEob58INp6a1zAreu83RRHUU
-	 oe3+edHDneaHcqAAiMSdfiNj+uCzoaQm4IeqWYHnnea+/7ETJXfuk9B6LrPlGvJHK8Q==
+	t=1797150832;
+	b=tGHk2olvYLNEOJj/NtZL8eRCBMzoKbqZaFQhIp4tvrb5OS1MXXZt2dnQEG/QgkwU2dgJ
+	 FsR02tgaKkemcu354+IXC/rXc0i4BJdke6UJrsitwjY5nvJwV2ND+Zqydb11xBarC86ES
+	 lsuw67ahvHl28q65ZWHI3BSp1wBYxYXwSzHjtjQwL6YcXDmu7vGhRupKtqwKgLNix46AV
+	 RTgRGojwnlyCOR7s53oW/fQHAC/MRubwSycBCfmB9FvlOnqkSTSqSHgxvNTmsGpHDi9LX
+	 JdWyfzJekZIKkEbsAKoVRjAJomyabjqv3HUo44SHesTlYQlX4vZYhu1ia/nyGigRpVQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150827;
+	c=relaxed/relaxed; t=1797150832;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lW3PJAaS2M6ym2geGEZxZoF64AgrNBTRw5dxhJy94Yo=;
-	b=3mSZ2uawDlEu/ctSHazeaziwjX4wBUpRKFZeHDvWgzVzOOcMUeLGl/SsHN5CI4ucQpyR
-	 BGhKTixt9FDSMQ4oY3aglyBH7H5SzYu0obsvRJS9pQrqZtuIZTvmCQBxFmXvrhD3euVBp
-	 p9WXxBNSw108gVIeQOWhMOWx1wz7y2VvG/nCSxCnoGuTb8O8azjwni+SRTwVu6a6927KM
-	 jMq5sNNwMPGDrHobluuOB0MzJCvJJzUw9UBabp8pnk0J8yBAFpFUcbr76dM9GdyMD4sy+
-	 QRkLzNEtIcaz/+5YtgoD2+Ls6BAsqxle9RMlKRuhL8gUz2UIhtIMeO32JcJOM5lzs9Q==
+	bh=+7lg34K8KZwYyFLmFxEMtsx9lx+yBWe4St+cTcajqoQ=;
+	b=xRLh9awyGRFcgR4DZwTGbyOyj9+YPMSsidS3++8gZpkWo7cd0g4ug/3MxZREkmDDOdMw
+	 zXOWTGA4LCPyUBdjYECESwPYAegIAZfrjrXWYiuYefaJvrFrskvAdlAAngt/VIg0F/Kke
+	 8C9YWj2THk1lT7vrVTEz2fDGUUKlHYb3+KWHy4qQ8YOZnn5i70MpB0l6qWgYdv5AEtoQC
+	 ArXlJsI/6FimiSAKpRM2RdnxkapmSBXXYlazp+D98zwyOKq8RPttWJRElI1DzrheVAv4K
+	 XNPm4aUdY98VIX7VF/2NqHl9IZpK/mOIV7q5zkmVCeVPQyGZWyP8wjoo9cAcrf8SKMw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0EEA41F01572;
-	Sun, 13 Dec 2026 08:33:46 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 63CF21F01565;
+	Sun, 13 Dec 2026 08:33:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150827;
-	bh=lW3PJAaS2M6ym2geGEZxZoF64AgrNBTRw5dxhJy94Yo=;
+	s=k20260515; t=1797150832;
+	bh=+7lg34K8KZwYyFLmFxEMtsx9lx+yBWe4St+cTcajqoQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ThhEKdWMAtTVly6VkswWTjyFMi0fd6FByDdrepNWf5L2Sx6yoBx5TG1hDKSl/RVLg
-	 1Kna6JEYEbfxa/9QpFTYRIAStoazwIEZZqVcbzPiLwnUdwZMBp8OsVSdAdMRwpyWrG
-	 9r6kjipL0Tf9YK/UBK5la9iwhyqp9zubcPDizqK7nYH+WkerLPSHTHA/iKd3CxU0VT
-	 IygQpplU+Bwop3uB0FRtFX+EdeK9BaWaj/zsO5hFQ//MoaCJevrDVB4sCuirvoL1i+
-	 KTGOzDFOCxBotYkP/OBkZkbfh5aBEyb+7bLwnk47NM9fY1++RbrQR9Q+CjrSzJVz2L
-	 OsIpREiBA5fXA==
+	b=axjI42kpJyPAzM5ysAprf1nWbxzRiKCX5SEqddxG1cGRLcYEAvJp1Zd8iU1RI/dFd
+	 GbznAy4J3OeMEjO/54dgeju/BXmss7pDyXjyhPjUqC5rI5SzSF4RQ7qoCG/Gf3Zoo5
+	 OFZnuvzbPhyHUxF/lJn28KQCiL4ADfNNvy1Clwo3MBluM0xETYDKCZN3pMFR63fsoE
+	 eRJEsGnHJh8p0dT9XbM2t+KNonw8W0XukI3bQdrEl6HeXpqAOmCJG0vG7gA8bZzqjv
+	 Fr0CZyu3WKgGcHKQLWq+oDZNcm8dxHyaDvzAqxMKXVL5cM7YddUv6mnl9cH24+PD9O
+	 +t1IWh1Lr2Ygg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6F7DD532ED;
-	Sun, 13 Dec 2026 08:33:45 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E56BF532FA;
+	Sun, 13 Dec 2026 08:33:50 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:03:47 +0530
-Subject: [PATCH 5/6] pmdomain: mediatek: Allow ten bus protection steps per
- domain
+Date: Sun, 13 Dec 2026 14:03:51 +0530
+Subject: [PATCH 3/3] spmi: mtk-pmif: Add MT6983 support
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,25 +83,26 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-pmdomain-v1-5-325880e0685d@yahoo.com>
-References: <20261213-aries-pmdomain-v1-0-325880e0685d@yahoo.com>
-In-Reply-To: <20261213-aries-pmdomain-v1-0-325880e0685d@yahoo.com>
-To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
+Message-Id: <20261213-aries-spmi-v1-3-1a034162f18d@yahoo.com>
+References: <20261213-aries-spmi-v1-0-1a034162f18d@yahoo.com>
+In-Reply-To: <20261213-aries-spmi-v1-0-1a034162f18d@yahoo.com>
+To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Ulf Hansson <ulfh@kernel.org>
-Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ =?utf-8?q?N=C3=ADcolas_F=2E_R=2E_A=2E_Prado?= <nfraprado@collabora.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Hsin-Hsiung Wang <hsin-hsiung.wang@mediatek.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, 
  phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150822; l=965;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150829; l=1326;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=t/rwD5NvDplo9flbBXHkHv5V9gE4ZGpLS8hz2wxO958=;
- b=9sqq7XJlBkcs1yvmrskpESSl7OCZL2WZ4Hv+yUnZpfiusdMYcMdZ2tgtd36Tw/VmR0CEvzxLZ
- MKKKe5iGLjpBk7dHr9YfRxhKQhqTGBATNlGq0QtLzYlt1QwuMbtZfQH
+ bh=0RNf5p+og8BnxFITFNaRHqIeiBfg2fzsVUtBiMckJvE=;
+ b=Bw95VRwhH9W5DN7obXGb2wqOiQPSjlthX31Tr3ixkOqJ9AnN2yYqjjA8CgphGmvJICNJbPK7Z
+ uUGhCJ6hF2mC8Zl72mO+e2t3hLgmKvZ0XWYsmPizD4MvQJywkmWEw3S
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -113,31 +113,44 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The MT6983 multimedia infrastructure domain needs ten bus protection
-steps, over the INFRACFG_AO multimedia, infrastructure and EMI banks,
-three more than SPM_MAX_BUS_PROT_DATA allows. Raise it to 10.
-
-The bus protection loops skip unused entries, so the domains of the
-other SoCs are not affected.
+The MT6983 SPMI controller uses the MT8195 register layout, with the
+SoC channel 2 for the application processor like the MT6873. It is a
+SPMI 2.0 controller with the Request Capable Slave interrupt, which the
+PMICs on the bus (MT6363, MT6373 and MT6685) use for their interrupts.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/pmdomain/mediatek/mtk-pm-domains.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/spmi/spmi-mtk-pmif.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.h b/drivers/pmdomain/mediatek/mtk-pm-domains.h
-index 1abc49a9bab5..ef321e3a9862 100644
---- a/drivers/pmdomain/mediatek/mtk-pm-domains.h
-+++ b/drivers/pmdomain/mediatek/mtk-pm-domains.h
-@@ -52,7 +52,7 @@
- #define PWR_STATUS_AUDIO		BIT(24)
- #define PWR_STATUS_USB			BIT(25)
+diff --git a/drivers/spmi/spmi-mtk-pmif.c b/drivers/spmi/spmi-mtk-pmif.c
+index 067dd468f8b5..697f505aaead 100644
+--- a/drivers/spmi/spmi-mtk-pmif.c
++++ b/drivers/spmi/spmi-mtk-pmif.c
+@@ -640,6 +640,13 @@ static const struct pmif_data mt6873_pmif_arb = {
+ 	.soc_chan = 2,
+ };
  
--#define SPM_MAX_BUS_PROT_DATA		7
-+#define SPM_MAX_BUS_PROT_DATA		10
- 
- enum scpsys_bus_prot_flags {
- 	BUS_PROT_REG_UPDATE = BIT(1),
++static const struct pmif_data mt6983_pmif_arb = {
++	.regs = mt8195_regs,
++	.spmimst_regs = mt8195_spmi_regs,
++	.soc_chan = 2,
++	.spmi_ver = 2,
++};
++
+ static const struct pmif_data mt8195_pmif_arb = {
+ 	.regs = mt8195_regs,
+ 	.spmimst_regs = mt8195_spmi_regs,
+@@ -859,6 +866,9 @@ static const struct of_device_id mtk_spmi_match_table[] = {
+ 	{
+ 		.compatible = "mediatek,mt6873-spmi",
+ 		.data = &mt6873_pmif_arb,
++	}, {
++		.compatible = "mediatek,mt6983-spmi",
++		.data = &mt6983_pmif_arb,
+ 	}, {
+ 		.compatible = "mediatek,mt8195-spmi",
+ 		.data = &mt8195_pmif_arb,
 
 -- 
 2.56.1
