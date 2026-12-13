@@ -1,89 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.134
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797139034;
-	b=Fk8mIAWS0jNnh5r5PYl/HUmgIuoZzPxEH4Hnt4rVjtLs6mVZ+yCMjs8X4TwjiivSIXdR
-	 QiHZtPg2YhpNpghbfCyLWA/08/RlDeewqMhSijTBCrmQ+T6Cbm5OWB8Le1NTBf4zT/CvJ
-	 HJrhMIAuDt0kHWeH4+yrKYeDqCBQSfLmm/tynqvxyyLlEtfhCMtUi/kxErMj8GDcK541j
-	 DFnAdZKxRNKDpWfFD1geNgON3R9azLUhqIn1d8S5TNH6nrySP2Pel+HajC5UOTxutskVY
-	 SGFie/S3rpo4scf6Ef+1bexRAXwIxpJPCSRDSLQ8FhXo9MU04SsTs3cMN7FmHLSgoRw==
+	t=1797139381;
+	b=u5kLTCOg6VU9A/3PGFWIAyobCzFgQUuiKVeKGuKB+nADjtR+zDuZC9vQ+3XMzcLlS6Ns
+	 Y2dTuvjTQKdQWTZezNIuVwZ+DxDiJCItspzQ9xnbLzxx4Z/E12bxBiFFFfH+lzY8Y7THN
+	 RyFkWfkrRL808Id/OigPBOxktuiYJ/oCO4StF8TfhtsROOJhYxGJ80Im9iA8Z6kCbZ97w
+	 XqsEFV7Fmq+DRVUVg5sL4hzAPPQrKbnfVIPB6Cmqi/5i7wfKnufZTK0B+69C9DnDqCgbC
+	 hIFNfQUGpvvV+Tuz4sQ+ukWERvxQw3/wmISiqm2cQQKAQ9e4YLTW2+4dpqq67l9b13Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797139034;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/QZAixaQ13zsQBvAXiQ1aO+ZUwZcJngxCBCQhhf3VbU=;
-	b=HIHhS/ZCP66myeQPW5UXH11U1QdkQr9jW+b0giF/a2ntY4cO8DDhujKotY/xEe1YL8Hu
-	 hgEpbooLyQr49sadxuXVk4/Z+J0TSRbpbX5ZCDmZONZsUBdwt8sIFJpZTIIFSRgugccPH
-	 cdNgO0aeFxom0NS+qvwxNNrR62gr1LX2Iu4wVa0O4aUhssQyvL1Apz+MCwrvTI2DVd79X
-	 Wr3Q8GXQu7RzYmXsipsQik307xBlsLikdM6W5Ttv4xmRKqHxw+ioa5LY0TtBJIkmO/CR/
-	 xqDyJiqgjsW9TVC1czgzfRZeqhOQhT++mwyyUV4FlXH+q71X1odiY3KTX0oxjc2Hj1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797139381;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=bVEneDaW/OpyFoUx/Lg1pHRIx0iLdtPOAL92M09Kzn8=;
+	b=IZ4x5pN8rPfQe9ZTgeh2k7/0Nv3FdkfC+J6rZir7Iy4j1G+veO93aED0KUa3MQqQ6zrG
+	 1iWXi0rt0kksOXLIWItEXShhkyGTC9UAzSlAyMi7TFX+LqXW4Y6R3PVWRZNgmo1DoXOd+
+	 /Nb2SR2UN4R99VN8qe6xNxsExGlfuJCGn6K16rIfCY3SoihOK4Jy6zeWKZjUBtKPast1S
+	 8l25yz5XF/dfRZht+fiQJn2ROyNXdgU8N385YMUBvF0C4Wl2diZcdP0P2TbvdajNH7tct
+	 UCWjfbNbfxW6rXknT/LROLqsuV9XKrtMx0+Cwb5LAneLitbq9NEPKgSs2MV7AMrJRFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="VJ6Q/XJl";
-	arc=none smtp.remote-ip=74.125.227.134
-Received: from mail-pj2-f6.google.com (mail-pj2-f6.google.com [74.125.227.134])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HQfBX+x2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81DE3606A32F
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 05:17:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81DE3606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B644606A31D;
+	Sun, 13 Dec 2026 05:23:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VJ6Q/XJl
-Received: by mail-pj2-f6.google.com with SMTP id d9443c01a7336-2f0a42f6d3aso10258585ad.0
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 21:17:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797139033; x=1797743833; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:references:cc:to
-         :subject:user-agent:mime-version:date:message-id:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=/QZAixaQ13zsQBvAXiQ1aO+ZUwZcJngxCBCQhhf3VbU=;
-        b=VJ6Q/XJlMg2ecZXCA6ldto+xe3K66ufKUu/Xvn+e3B/ajH+BHLR3SFbQIPoX7k4QfJ
-         yDpS9QKRTeWntSGD3mg1+5vqqA8L9GVehTXRyUaIHIK5nBR6Hv0pemx0ZzX8HSFz9sKD
-         BHvY4XLE/COOM8mktSbyflzKb1mCXVoOEXXYiF4f5u/xJB3ebyL9Kyre7AbRE3tHMubA
-         KHKUhjZUYndsQxB7Mz0noJHjaxHQyxA1QBe+n+hVsmi8p84IX4BF3V4WaSPGsF72v0Ry
-         Jo8IE6iDThk32EKfmoQhgczlUPW/6t+6DNqFSmiEKtRoI810igs/ahaoLPSrq/vyi+d7
-         aQIg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797139033; x=1797743833;
-        h=content-transfer-encoding:content-type:in-reply-to:references:cc:to
-         :subject:user-agent:mime-version:date:message-id:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/QZAixaQ13zsQBvAXiQ1aO+ZUwZcJngxCBCQhhf3VbU=;
-        b=eS7fP4Euj/bfwROTTK3iWSByNGPtb9KvK9O2zK/FvE4NkfInTiZVuoavRb+kFkxxAJ
-         NZ2nzrML611O2H0mML/Bm9qBbJRNXeoHkWzcoJEIk49uH/FUNgC5Gulb4G3iAbvjfphw
-         sCG7dq768u3DPSl8CHQwaKkpDRftDoBniRIl99BG/PcGNfdUe8Q5R3d4MHPuQNcVj1Xq
-         jyUO7Lont9cpsAM6GedllRnKRUcjJJo330qmTXB29Yb3ZTscnSneXTXNhs+TWIcaXlS5
-         7CjnBFi25Nu5vxA+dberZjKiRxN39lX5yF6JMtg2clzUUqyc7jI9a5Dmyt1N1NUWBPCz
-         QX3g==
-X-Forwarded-Encrypted: i=1; AL+hErESUTcPiCSMaylOQGF1l0cq8SaO/i/TTlLlqfRXnTMJXz1YUuOcWOmgVE+NN5cedPS5ZBWXF0qDvtM0cc4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFNo9Jwns9jZOnclu9gF+Ls2kz3nXYpKDzwljQokBD2REodC7w2
-	ePVSmXyGj+5LcEt7rewYZOBe7LqVXMeKtXfIPq6tu/xTpjpsbDChhV5q
-X-Gm-Gg: AZFdTZcVq+wTIe3FiiC/VUXnH09alicLHBnJFjXxK+ZyAgqveyBQLf915ICoDHkyuu+
-	yeFryRraQ2I4ilm4+1gfBiJUu7jCw7ZyIcdbLE+vzkyXc4TKtxlynt5dr3FHhLQusl8B4zJlyj3
-	DQGIApWP1VaH5CSqe/gh5jtZTpOj5jbNGBteIGtZtzbEqaSGBIuXPNTVolbq6j/Y/cV8P7x8io3
-	wVxexnHx2Ax3FNBAZL7ijFhGdBVBH7T5/CDsdaqWNZ2fhJrpqeAt8EhSIpXQFxLF2HzJfOSXYrU
-	ht0+PfOoBthRnH1TIBhKEcxpf9oCNRjmwDM+RZ45KQACLOgNXWsnmurFUh2PkZ+Re6UDJC3wC0o
-	WswlCvKKAIhIy8/nOsOCy9SAW08yz50r9rDIpTzezJwrjm2BfsrL24MNzTgB09lHwLvjRev+pEx
-	FCWNYE/OoKHBEbNdbSv7mmLNTSvYlHcWAsn5YX/P6eAJrfqMeEVbIWYRi8g5ixdcFmADY16H8kn
-	VIXUxZW5paaealO+nUU9cANqEjElWE9LVTTUjeq/BF72FxLhwea50a2ZonqRBOZmfBGx3fhMQ1N
-	opt1d7AAg2Ic/qCJLGXEYHbdE8+EFy70biyS7enq2Z8q/M9ZGg==
-X-Received: by 2002:a17:90b:54d0:b0:3b5:5c8a:985e with SMTP id 98e67ed59e1d1-3b8e07529b4mr2662108a91.63.1797139032827;
-        Sat, 12 Dec 2026 21:17:12 -0800 (PST)
-Received: from [10.5.66.199] ([139.177.225.246])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b910d6c7sm5759737a91.0.2026.12.12.21.17.03
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 12 Dec 2026 21:17:11 -0800 (PST)
-From: Qi Zheng <arch0.zheng@gmail.com>
-X-Google-Original-From: Qi Zheng <qi.zheng@linux.dev>
-Message-ID: <10f4fc7f-4a04-4ade-ad9d-d1d73fc2af48@linux.dev>
-Date: Sun, 13 Dec 2026 13:17:02 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HQfBX+x2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C2471F00936;
+	Sun, 13 Dec 2026 05:23:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797139380;
+	bh=bVEneDaW/OpyFoUx/Lg1pHRIx0iLdtPOAL92M09Kzn8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HQfBX+x2WTINRBWeAEqW8XdSK3g1chUgBhzaxvZ223IBnfcEOpRTNre6cf/nTDizM
+	 gjpam+eeu7bC8WOpeEUEAtOQjdlCkzHVlo/nI5Sd555dXimKkbJT6tDg2Z+gm8BNjh
+	 3dwwp1cL9/UKUdlBI0P70FDZMJ3yBNNjzORjRZyB9jNupQv4QZTPT5naxQiKC2gkZC
+	 OAqN9rNpTsQb5guSEE2LM6foz1Bu3iXISTmA7kCEJ7G0sAe4QlWW9i+/TvRog4xSFa
+	 vUBFy4+Ep1o1TgFFyIfjTm0sRwTNH7P5YInjWGG8kEREDAyIsd4Hg+WgKAqfB/IMoQ
+	 SxaJ8oESoXocw==
+Message-ID: <sashiko-outbox-266311@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] KVM: x86/xen: Don't use the fast path for timer
+ delivery on PREEMPT_RT
+Reply-To: sashiko-reviews@lists.linux.dev
+To: YuKun.Song <rkun422@gmail.com>
+Cc: kvm@vger.kernel.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261213050834.89030-1-rkun422@gmail.com>
+References: <20261213050834.89030-1-rkun422@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,54 +60,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 5/7] mm/hugetlb_vmemmap: add hooks for live kernel page
- table replacements
-To: Heiko Carstens <hca@linux.ibm.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>
-Cc: Luiz Capitulino <luizcap@redhat.com>, "Liam R. Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Arnd Bergmann <arnd@arndb.de>, kasan-dev@googlegroups.com,
- linux-mm@kvack.org, linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261210115613.2684136-1-hca@linux.ibm.com>
- <20261210115613.2684136-6-hca@linux.ibm.com>
-In-Reply-To: <20261210115613.2684136-6-hca@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261213051702.V7-J9MAcLYkjjKw5svO-tmY7Bt6ITlomjv1w9vlg-b0@z>
+Date: Sun, 13 Dec 2026 05:23:00 +0000
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] KVM: x86/xen: xen_timer_callback() still triggers lockdep on
+  non-RT kernels
+- [Medium] KVM: x86/xen: deferred timer dropped without INTERCEPT_HCALL
+  on PREEMPT_RT
+--
 
+commit f6c04559f37025c9007674ec038433d0e4b1a951
+Author: YuKun.Song <rkun422@gmail.com>
 
-On 12/10/26 7:56 PM, Heiko Carstens wrote:
-> The HVO code replaces live kernel (init_mm) page table entries when
-> splitting huge PMDs or remapping/restoring vmemmap PTEs.
-> 
-> Currently this is done via pmd_populate_kernel() and set_pte_at().
-> However, architectures that do not permit direct valid-to-valid page table
-> entry transitions need to perform the replacements differently, e.g. by
-> using special instructions.
-> 
-> Introduce overridable vmemmap_update_pmd() and vmemmap_update_pte()
-> helpers for this purpose. The default implementations preserve existing
-> behaviour.
-> 
-> Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
-> ---
->   mm/hugetlb_vmemmap.c | 34 ++++++++++++++++++++++++++++++----
->   1 file changed, 30 insertions(+), 4 deletions(-)
-> 
+KVM: x86/xen: Don't use the fast path for timer delivery on PREEMPT_RT
 
-LGTM, and there is no functional change at this point, so:
+This commit skips kvm_xen_set_evtchn_fast() in xen_timer_callback() on
+CONFIG_PREEMPT_RT builds, treating it as -EWOULDBLOCK so timer delivery
+falls back to the deferred vCPU path instead of taking gpc->lock in
+hardirq context.
 
-Acked-by: Qi Zheng <qi.zheng@linux.dev>
+> diff --git a/arch/x86/kvm/xen.c b/arch/x86/kvm/xen.c
+> index d113bd0f1c3d2..2cabb6f6129e5 100644
+> --- a/arch/x86/kvm/xen.c
+> +++ b/arch/x86/kvm/xen.c
+> @@ -136,7 +136,9 @@ static enum hrtimer_restart xen_timer_callback(struct=
+ hrtimer *timer)
+>  	e.port =3D vcpu->arch.xen.timer_virq;
+>  	e.priority =3D KVM_IRQ_ROUTING_XEN_EVTCHN_PRIO_2LEVEL;
+> =20
+> -	rc =3D kvm_xen_set_evtchn_fast(&e, vcpu->kvm);
+> +	/* gpc->lock is a sleeping lock on PREEMPT_RT; defer to the vCPU. */
+> +	rc =3D IS_ENABLED(CONFIG_PREEMPT_RT) ? -EWOULDBLOCK :
+> +	     kvm_xen_set_evtchn_fast(&e, vcpu->kvm);
+>  	if (rc !=3D -EWOULDBLOCK) {
+>  		vcpu->arch.xen.timer_expires =3D 0;
+>  		return HRTIMER_NORESTART;
 
-Thanks,
-Qi
+[Severity: Medium]
+Does xen_timer_callback() still trigger lockdep's invalid wait context
+warning on non-RT kernels with CONFIG_PROVE_LOCKING enabled?
 
+vcpu->arch.xen.timer is set up and armed with HRTIMER_MODE_ABS_HARD,
+which sets timer->is_hard so lockdep_hrtimer_enter() keeps the callback
+in LD_WAIT_SPIN context even when CONFIG_PREEMPT_RT is off.
+
+Because x86 selects ARCH_SUPPORTS_RT, CONFIG_PROVE_LOCKING enables
+CONFIG_PROVE_RAW_LOCK_NESTING, so acquiring rwlock_t gpc->lock
+(LD_WAIT_CONFIG) in kvm_xen_set_evtchn_fast() still reports an invalid
+wait context on non-RT builds.
+
+Switching vcpu->arch.xen.timer from HRTIMER_MODE_ABS_HARD to
+HRTIMER_MODE_ABS would keep hardirq expiry on non-RT kernels with
+timer->is_hard cleared, and move expiry to softirq on PREEMPT_RT so the
+fast path stays usable.
+
+[Severity: Medium]
+Can bypassing the fast path on PREEMPT_RT silently drop Xen vCPU timers
+when KVM_XEN_HVM_CONFIG_INTERCEPT_HCALL is not enabled?
+
+Userspace can arm a Xen timer via KVM_XEN_VCPU_SET_ATTR without enabling
+hypercall interception, for example when supplying hypercall blobs.
+Previously, kvm_xen_set_evtchn_fast() delivered these timers directly
+whenever shinfo_cache was valid.
+
+With PREEMPT_RT forcing -EWOULDBLOCK, delivery relies on the deferred
+path in vcpu_run() -> kvm_cpu_has_pending_timer() ->
+kvm_xen_has_pending_timer(), which returns 0 unless
+kvm_xen_hypercall_enabled() is true.
+
+As a result, vcpu_run() skips kvm_inject_pending_timer_irqs(), leaving
+timer_pending stuck at 1 and timer_expires non-zero while a halted vCPU
+returns to sleep without ever receiving the timer event.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213050834.8903=
+0-1-rkun422@gmail.com?part=3D1
