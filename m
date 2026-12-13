@@ -1,80 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797164488;
-	b=TLLskXZJD9gSWUatrBnLo9jVf5+BXttefK/jfqZJWMzGrmTcCYKHxQW1MmVLFNZMWCuK
-	 cNR6GmxdXBfyWpr6LHgTvK3eVRNM3RDjPW+fxFIyOdvp1KNT79fNHU8hbEXvs0mBlYEq6
-	 rHS/crG6Y4GdYH7OlKCyO7pd2WAYyUYNSAR6JFrXRyH22IBbhHfzprQOz1eIver8T32qw
-	 /u/vTOwEpbS6K6rmrMhXt6IIPeLH4sBbodtS/NK3qSJC0HZ6yipTVXQT0JagH19HsIKXP
-	 Z6asy4HgSbkjbxjAp46h8ezgkUQ7v82n9TwyU2HvUUy/M5dQOg7TfYmk8v6m5CLTSfg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797164488;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=w5NXwTFu6nscYfnz3t7/krlt8vsHhkmVcxsavCzTzrM=;
-	b=x01LD7XSpvWBvGyFdQ6o15EpWCGP8PAv0/DKB9V9djvvpbm8lnP6r/xHhLnb+p5xVzgZ
-	 DYdzYw852Pzwivr4Aro++8FCLRqkpl4xnQ3fW7KXuzz9LejPfiDI2TJU1ViC7WnuZfuZU
-	 LT363oCV1P2Bk6i8p1p6kuCZDVHx4jqxh1wbkRdl0n2pmKM6Ek6UbxUi1CF4206cuW9vy
-	 4mQOwAz+uwys4KQJ9JUhnZGr2HGfgGMBwhFG6h7QatTdltP4toMKZe/puaxLorNc9NE/D
-	 wR5rMDgi6xJ7dJvshbQF3c/LGOyE1VO7Sbqv+rcz6xmy86cJMTGm2dh4B1Tr+QC+lfQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWkt8jBw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BC71606A31D;
-	Sun, 13 Dec 2026 12:21:28 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWkt8jBw
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797164488;
-	b=ahe+h/ifb19Y2eNrnavrH08O7BqKALXbz6Vj/FHYk1nkkXoY8ZTbJIDKYvYvJnBB+Fe6
-	 WU0yrf1WmG3csNpt2ytujI9fXwcqv9J8Gwc9cJYg3/WPgMisp2fCDrokpFdVpaHJCTQDX
-	 cuHSg89I5c508wvvPhwwAgUbKzvsZnGVADJ3FtAXfyoFthDq5eS1NkonA/Idj2leyj1M6
-	 tKmgc26E5U9so6BNDwsgzKSTqZJV/iPD8HVUENFQUw921JqM6MEvCncRVRFK9Fr2i6nSJ
-	 ho3zpy5aRHszMj1ut9cCp9GimcGylxTijW/n+/eH3IYX5tLrY5sW5SPaw5QbvOR6PSA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797164488;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=w5NXwTFu6nscYfnz3t7/krlt8vsHhkmVcxsavCzTzrM=;
-	b=oMXhAZO6llWHvQ9hEAEIQM562iDWG1PqSdHb93BGRIiqNj8Lb2nHarN302VVDVfcUCKd
-	 XZtEwRtIOtAa5iU7cBq0K8twPce2WurLC5ZTMTgdkFW3C/7iDecdQsJDgBN+260XM3A99
-	 q+zRzUvbQMbDs+SF7S8GN/puLdEK3196IxjStrT4kOD5Camym3iWNQ7Tf62+uETOopTtc
-	 3Vz/FRU2EnWemRl3QHThcTsKvktoPJhuNJcx1O1I1eiW/q1Luyjb7HR5h3sFqLJXFoo3n
-	 wYharG9hvFUuWDoo6VtBN175y2ZRek1TfzG4J2I5tVSdtfC0t0NDq+8Sb4jsCf0PPlQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797164732;
+	b=iOJme0PIf0rjGqWxky0qZaazj/ZQbEXctEhhYydvayoxJUFlW0LsX9qX9SB0A3O1CGP5
+	 ebKw1Xpcd7pfkhVR4URFn2meeUVZEMZo0o0du/qUlXeVOCkVtcBxoUCUm1Zlywg7UcH/t
+	 9Pfa0aHqGLfILw6ajTN/7s4zE2ToyL4S6YBgZkkO2iwlT/XP27be3y6A/5+z6zG7f6EiC
+	 +TokwHtF6P28elE6tB0a7WQudP3WYFKUIiYV8EHwRkdVgLrPKm4iRQkAcX65+qbOQC+n1
+	 CpCdbRxB+CJjlKhfP1QdGp6bO9kSDZ3VHdZ6A+omcsdblq49DiQU1qDveANzM3c5LQg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797164732;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Pqx/FsNG0zZF8o1pIVc47tQQygBdbL4+2rfIooo9Y8o=;
+	b=h/PXCupuN1Q0KkMqAY7LiEdMDLIL4MKUDnGJzQF8s1V/KEY4bFibQZS9j6rEs4wXv9de
+	 5z3TKtZJU15PPUlMxgk9q2jJCLtoK16Ddk2QKCwRg+Amy0MToLIRfP3S9GX2ZFqcgwClU
+	 kbo8Dk1AkVYZf/oU2KKCKnECHJT9BgI0XrB78JMK5Vj86wv7K6P1pH5QbTD8JBPfIHoaT
+	 njDu+Vhw8YaZO0pNEYTnoScZRPxCUJ8Fl9bMnw/KcCqjISaSUtSPU3byF3fM39R0B/ZLa
+	 VGBHRIhq/r6h/brQAYQUOdgXOdInZcTXfJb/PxPQjWUCFrBCvIBl05llmvrrzi2xdIA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=i5bJ0ba9;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D631C1F00936;
-	Sun, 13 Dec 2026 12:21:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797164488;
-	bh=w5NXwTFu6nscYfnz3t7/krlt8vsHhkmVcxsavCzTzrM=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=gWkt8jBwThVLVGr//TORMpo61ePjIq0LK4CZKVD8kq8iYBxhBah97WHStBzOuxoaO
-	 DlYdh+fB3lUhJENcoWr7tpl5NVHnxt0pay4NaLOPod/9h2jlZ6ne6g+boSnkeYmwJl
-	 RN/7v5KQkoU5wUrf4YdPNCr+z72m1RFcvzI2Q4bHslpe1WONJP8jnaB3KUEqcstcXX
-	 KjEnXj+Q183qW3LLv+2nQSLXc2VNjpuomCM8VNrrnD1LkCm5LrLC/40Nrwo/l5OQt+
-	 lj84YrYIf2KeJSqrMlnl9zqGr+3M3uiM6CGYjVa0pM/3vekbLTdBeDTiJ+FiRFZeTP
-	 eopLtq73/uPTg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 69B7F53489;
-	Sun, 13 Dec 2026 12:21:27 +0000 (UTC)
-From: Felix Marti via B4 Relay <devnull+felixmarti.microsoft.com@kernel.org>
-Subject: [PATCH net-next v2 0/3] net: mctp: i3c: fix bus removal and driver
- unbind races
-Date: Sun, 13 Dec 2026 13:21:24 +0100
-Message-Id: <20261213-net-mctp-i3c-v2-0-f9e8ad8b04b0@microsoft.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDF48606A32D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 12:25:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDF48606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=i5bJ0ba9
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-491971ac844so1876616f8f.2
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 04:25:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797164729; x=1797769529; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Pqx/FsNG0zZF8o1pIVc47tQQygBdbL4+2rfIooo9Y8o=;
+        b=i5bJ0ba9mo05OX3Bc2A3Sa2D+WimefdCZi/OvG7d6cG48p90oHraJyNK8i5wUjVKqI
+         w08/85qy/vgud2iiVqO57zVdruzMQH3HhEbM/U4opzU99rB2cVR3TSIX2qGDnfrrCe9Y
+         BmPPZHdavobi2y6m7OVc76enWUaMvaoXFqVQ7X9avtJ4iqr12CKj8ovz/Mp/xAI8VvXJ
+         1Isqz/pFHjaTA7ngN7/QFlLpvR+1La56UFi+1PK7oEf68954xtYLc0ZCbOcPheJ+UTeD
+         J4zQN4jJcq8vPQpBTZh3of7M48kGmmYx2BA7A0PNTs7qF5veSBzZ5TJNoy3WUT2kOAHz
+         Bbbw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797164729; x=1797769529;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Pqx/FsNG0zZF8o1pIVc47tQQygBdbL4+2rfIooo9Y8o=;
+        b=wRfazOAdr2BTH4TkyB6fndBkA4KJfmdo8xv9EPLHWA+gLcynER7jGMyFWCEPnt0KNa
+         6ataVBKV/zMU5OaIKQn9UZscUd44Ta/l8CxNqdKd4tSR2nuMDGFtZqGu8pa2XutnnbiM
+         v6KJe11aXJPBE/pdEcxX5JkQv8CJ0jP7krIScKpAvLCWztyesPbrdCzqvbmPqKM8yM//
+         9l1vH3RFGEWfs5ta6UbVym3EHXJWwKjA1i1xEKZnexwuhVD7h55viqk6PSr4Gd41b0MS
+         ber+o/hnqMFiTvEIT1008tohSxGOM2k6cRXMpVPd5KEHlB77QdvDA+bim1AuZoBQMj2g
+         Vv5Q==
+X-Forwarded-Encrypted: i=1; AL+hErG1lSQt67JFN+raxDntiC60RLytoPuDDQwDHfQ2+UgeTnKC5kGu9LIckZw4buNsm4ehvzp7VzfUL1HSjwU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGHZ0LAeRK/7evc5SuqJN5ciZS49BKmdLG7eP0pHjigcI1ZbZi
+	NQG6EEdTK89etRhq+CUz86APzrq1QfyCmMJjwbXi54j56cDjEOTzdW9AbgJeQYLCR2E=
+X-Gm-Gg: AZFdTZemvdmlWYQ/rL4scs5tmjAT9LWWtnWOCiPpaOppnu4kYS4vj5Zytjmkr4K8XV2
+	g0bWciyrKdbfaL9PJ21k6uBNjrmNXkmH7f6dZHOeYymNo4F0HerSrmluLOGG3IcFoOOCXM1dXZh
+	Gx3bIIIsAw3SDH70m0ewf013P7tuKe9FBm3ezPzc/GqF5JkYwVL6aZKu+tOea0B9TTgCPTzV7ol
+	0rpHK9SwbQmy1wOEPtzCp1/N9+PmBWGZCMdakZjAemfX83iL8F18QxJGr6h7dEPDmqAxO7WwDN7
+	hA9Wpi7a4x8d0PLMKpZb2b1+Q2T8JQ+ynsgjTXLVIfydctFn4jbsfcDNLZwtdyFMj5EqxEO6dtu
+	hZByVocAstt2gHfxxLAGyYj0Wx5xq/OtGaLs4R3rxaGNkBmT/A+xghESR4C55OT6mKCmBvJIY3e
+	Elh3cSXTnQRd7jusGqj6BZwV/58X+x2f+IDSlqNf6Ry7zYqSkbE4FytaB+p9tCyREzTGOZBsQG6
+	9t83vShQ3N/gWxOlmIQELaCCe4xzPv16D0XltnqScVjt3XAKIOz9JfMLqeauvITp1ahjcIOQZt7
+	ffL1alRwboHL3Ao+jYYQnhg4Dsc0Buir3xvPWX0XODS9aG+nVcITnOnS
+X-Received: by 2002:a05:6000:1a8b:b0:48e:3697:708d with SMTP id ffacd0b85a97d-4e559c4f540mr5341044f8f.12.1797164728230;
+        Sun, 13 Dec 2026 04:25:28 -0800 (PST)
+Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64a1518d3sm3679425f8f.8.2026.12.13.04.25.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 04:25:27 -0800 (PST)
+Date: Sun, 13 Dec 2026 13:25:25 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Lucas Tanure <tanure@linux.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+	Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Lee Jones <lee@kernel.org>, Kevin Hilman <khilman@baylibre.com>, 
+	Vinod Koul <vkoul@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Xianwei Zhao <xianwei.zhao@amlogic.com>, Jian Hu <jian.hu@amlogic.com>, 
+	Jianxin Pan <jianxin.pan@amlogic.com>, linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, 
+	devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, mfd@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-pm@vger.kernel.org
+Subject: Re: [RFC PATCH 06/22] phy: amlogic: add the T7 HDMI TX PHY driver
+Message-ID: <ax6ONbmI5eRNSnGH@monoceros>
+References: <20261213100421.907799-1-tanure@linux.com>
+ <20261213100421.907799-7-tanure@linux.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,110 +109,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/22NSw6CQBBEr0J6bRt6VD6uvIdhgU0jbcIMmRkJh
- nB3AbcuK/Xq1QxBvEqAazKDl1GDOrsGc0iAu9o+BbVZM5jUZGTIoJWIPccB9cQoJEXOxSWjuoZ
- 1Mnhpddp1d9hIK1OE6teE9+MlHDfbxnYaovOf/XmkffH/ZCRMsS1Jzk1eZqaRW6/sXXBtPLLro
- VqW5QuXbN8KyAAAAA==
-X-Change-ID: 20261212-net-mctp-i3c-e1e87c8561aa
-To: Jeremy Kerr <jk@codeconstruct.com.au>, 
- Matt Johnston <matt@codeconstruct.com.au>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>, 
- Sam Agazaryan <samagazaryan@google.com>, Frank Li <Frank.Li@nxp.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- linux-i3c@lists.infradead.org, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Felix Marti <felixmarti@microsoft.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797164486; l=3459;
- i=felixmarti@microsoft.com; s=20261211; h=from:subject:message-id;
- bh=VtRmL6ZuS/8n90EEl6rjc6w0zfArHAUnn06sRskOqKU=;
- b=ynVFB4xLI1gBGsvfTKu3cUBeZVX1+SXmdA9ITBYHQM4f8Ou4VEPrCGxD7ikF8d6IXpddZD7KG
- Wmq+2cSlBZXC173hZb0Y4uBiQGbTG7AgRB7QFV3JeR18L+MWqhszn6f
-X-Developer-Key: i=felixmarti@microsoft.com; a=ed25519;
- pk=hM3A8+GJsEIu770/9ZWbWxHKcxd9MHxxBWFymiHoSWg=
-X-Endpoint-Received: by B4 Relay for felixmarti@microsoft.com/20261211 with
- auth_id=1850
-X-Original-From: Felix Marti <felixmarti@microsoft.com>
-Reply-To: felixmarti@microsoft.com
-
-Three fixes for mctp-i3c device and bus removal, on top of Sam
-Agazaryan's 9e50f59f80d8 ("net: mctp: i3c: fix deadlock on device
-removal") and Guangshuo Li's 5a3f240e32b2 ("mctp: i3c: Fix potential
-thread leak on registration failure") in net-next.
-
-This supersedes v1, which was posted for net and withdrawn (link
-below).
-
-Patch 1 reads the i3c drvdata in mctp_i3c_remove() under busdevs_lock,
-so a concurrent bus remove notify cannot free mi between the check and
-its use.
-
-Patch 2 fixes a hang between bus removal and the TX thread. Bus removal
-holds busdevs_lock while kthread_stop() waits for the TX thread, and
-the TX thread may be waiting for busdevs_lock in mctp_i3c_lookup(). The
-lookup now uses mutex_lock_interruptible(), which kthread_stop()
-interrupts.
-
-Patch 3 answers the point Sashiko raised on v1. On driver unbind,
-mctp_i3c_remove_device() waits for the TX thread by taking mi->lock and
-then frees mi, but the TX thread's mutex_unlock() may still be using the
-mutex. mi now has a reference count, and the TX thread drops its
-reference only after mutex_unlock() returns.
-
-A GitHub Copilot-assisted audit found the first two issues. Sashiko
-identified the third while reviewing v1. Copilot helped draft the
-patches and the mock-controller test module.
-
-Testing, on net-next:
-- QEMU (ast2600-evb, 2 CPUs, PROVE_LOCKING, DETECT_HUNG_TASK) with an
-  out-of-tree module that registers a mock I3C controller and binds
-  mctp-i3c to a mock endpoint.
-  - Patch 2: without the patch, the hung task dump shows the TX thread
-    waiting for busdevs_lock and the remover waiting in kthread_stop()
-    while holding that mutex and RTNL. With the patch, all removals
-    completed. The module does not count interrupted lookups.
-  - Patch 3: the module starts an endpoint unbind after a TX transfer
-    reaches the mock controller. With the full series and KASAN, across
-    five boots, 100 unbinds and 25 bus removals completed with no
-    hangs and no KASAN, lockdep or refcount reports. The test did not
-    determine which thread dropped the last reference and did not
-    reproduce the original use-after-free.
-  - Patch 1: not reproduced; checked by reading the code.
-- W=1 builds with GCC and Clang after each patch, plus x86_64
-  allyesconfig and allmodconfig W=1 builds of drivers/net/mctp and
-  net/mctp: no warnings.
-
----
-Changes in v2:
-- Rebased on net-next and retargeted there.
-- Dropped v1 patch 2, superseded by 9e50f59f80d8, and v1 patch 4,
-  superseded by 5a3f240e32b2.
-- Replaced v1 patch 1 (a per-bus device list lock) with the smaller
-  interruptible lookup in patch 2.
-- Patch 1 (v1 patch 3) no longer depends on the per-bus lock.
-- New patch 3, for the mutex_unlock() lifetime issue Sashiko raised on
-  v1.
-- Dropped Cc: stable.
-- Link to v1: https://patch.msgid.link/20261212-net-mctp-i3c-v1-0-f91e4d7962de@microsoft.com
-
----
-Felix Marti (3):
-      net: mctp: i3c: read drvdata under busdevs_lock in mctp_i3c_remove()
-      net: mctp: i3c: don't deadlock bus removal against a pending TX
-      net: mctp: i3c: don't free mi while the TX thread is still unlocking it
-
- drivers/net/mctp/mctp-i3c.c | 41 ++++++++++++++++++++++++++++++-----------
- 1 file changed, 30 insertions(+), 11 deletions(-)
----
-base-commit: 5d3c93171e62a9892679b0c19d591533521a24bc
-change-id: 20261212-net-mctp-i3c-e1e87c8561aa
-
-Best regards,
---  
-Felix Marti <felixmarti@microsoft.com>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="lbg3m7lby6zrtovo"
+Content-Disposition: inline
+In-Reply-To: <20261213100421.907799-7-tanure@linux.com>
 
 
+--lbg3m7lby6zrtovo
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [RFC PATCH 06/22] phy: amlogic: add the T7 HDMI TX PHY driver
+MIME-Version: 1.0
+
+On Sun, Dec 13, 2026 at 10:04:05AM +0000, Lucas Tanure wrote:
+> The T7 HDMI transmitter needs its PHY switched on before it sends TMDS
+> data, and there is no driver for it. The PHY registers sit in the
+> analog control block, next to the HDMI PLL registers.
+>=20
+> Add a PHY driver that switches the transmitter on and off. The register
+> values are the ones the Amlogic vendor U-Boot uses for TMDS output up
+> to 165 MHz.
+>=20
+> Signed-off-by: Lucas Tanure <tanure@linux.com>
+> ---
+>  drivers/phy/amlogic/Kconfig                |  14 +++
+>  drivers/phy/amlogic/Makefile               |   1 +
+>  drivers/phy/amlogic/phy-meson-t7-hdmi-tx.c | 132 +++++++++++++++++++++
+>  3 files changed, 147 insertions(+)
+>  create mode 100644 drivers/phy/amlogic/phy-meson-t7-hdmi-tx.c
+>=20
+> diff --git a/drivers/phy/amlogic/Kconfig b/drivers/phy/amlogic/Kconfig
+> index ce7ba3eb2a8e..a5bb4485d69c 100644
+> --- a/drivers/phy/amlogic/Kconfig
+> +++ b/drivers/phy/amlogic/Kconfig
+> @@ -12,6 +12,20 @@ config PHY_MESON8_HDMI_TX
+>  	  Meson8b and Meson8m2 SoCs.
+>  	  If unsure, say N.
+> =20
+> +config PHY_MESON_T7_HDMI_TX
+> +	tristate "Amlogic T7 HDMI TX PHY driver"
+> +	depends on ARCH_MESON || COMPILE_TEST
+> +	depends on OF
+> +	select GENERIC_PHY
+> +	select REGMAP_MMIO
+> +	help
+> +	  Enable this to support the HDMI TX PHY found in the Amlogic T7
+> +	  SoC. The PHY drives the TMDS lines of the HDMI output, and the
+> +	  T7 display driver needs it to send a picture.
+> +	  To compile this driver as a module, choose M here: the module
+> +	  will be called phy-meson-t7-hdmi-tx.
+> +	  If unsure, say N.
+> +
+>  config PHY_MESON8B_USB2
+>  	tristate "Meson8, Meson8b, Meson8m2 and GXBB USB2 PHY driver"
+>  	default ARCH_MESON
+> diff --git a/drivers/phy/amlogic/Makefile b/drivers/phy/amlogic/Makefile
+> index 91e3b9790c03..cade5cb44005 100644
+> --- a/drivers/phy/amlogic/Makefile
+> +++ b/drivers/phy/amlogic/Makefile
+> @@ -1,5 +1,6 @@
+>  # SPDX-License-Identifier: GPL-2.0-only
+>  obj-$(CONFIG_PHY_MESON8_HDMI_TX)		+=3D phy-meson8-hdmi-tx.o
+> +obj-$(CONFIG_PHY_MESON_T7_HDMI_TX)		+=3D phy-meson-t7-hdmi-tx.o
+>  obj-$(CONFIG_PHY_MESON8B_USB2)			+=3D phy-meson8b-usb2.o
+>  obj-$(CONFIG_PHY_MESON_GXL_USB2)		+=3D phy-meson-gxl-usb2.o
+>  obj-$(CONFIG_PHY_MESON_G12A_USB2)		+=3D phy-meson-g12a-usb2.o
+> diff --git a/drivers/phy/amlogic/phy-meson-t7-hdmi-tx.c b/drivers/phy/aml=
+ogic/phy-meson-t7-hdmi-tx.c
+> new file mode 100644
+> index 000000000000..687823adb97e
+> --- /dev/null
+> +++ b/drivers/phy/amlogic/phy-meson-t7-hdmi-tx.c
+> @@ -0,0 +1,132 @@
+> +// SPDX-License-Identifier: GPL-2.0-or-later
+> +
+> +#include <linux/bits.h>
+> +#include <linux/delay.h>
+> +#include <linux/mod_devicetable.h>
+
+Please don't include <linux/mod_devicetable.h>. I'm working on removing
+it and <linux/platform_device.h> already gives you of_device_id without
+introducing the unneeded build dependencies that
+<linux/mod_devicetable.h> gives you.
+
+Best regards
+Uwe
+
+--lbg3m7lby6zrtovo
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsejrEACgkQj4D7WH0S
+/k7RGwf9HBM8jPCMEFpsgdejkdCEcaXMk/oo42rcKWg8XFLK/QYUen/QR5Zz8LYe
+ha74Cu7d2ThLR2ttN36ZCnUHjE3DfIXK3aIOcWNKA3rtkIAvGdvMkhUwTGg5ugv3
+tV8+CWEOZawELoKP3cZqN/AkeRXs4L3ESs19IpwqcFiMwfxaGwK+a5VaW99bMbDO
+WA2uG03VoQhPWVXhHWUr35APretZA/fMkriTkjxUpzjxhzR0WSCYwzcIAmAzrBOD
+eE4z3F8k49KkGbj3J5ilBRDP+LYNfCrz9J/CbRSDEwB4Z+8opaHmUhbcmLyLkQTn
+WRMqzGpdst0rWd5R9zyp16Dp1JT85w==
+=NW6g
+-----END PGP SIGNATURE-----
+
+--lbg3m7lby6zrtovo--
