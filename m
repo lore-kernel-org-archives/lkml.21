@@ -1,96 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797172492;
-	b=bfc7NMCtaM+z3N7Egb5G3w4JPgvau3PN7LZBbNZdUB0Mr3DDwnUlhn2yr5VZ0aaNj70P
-	 i0W5u2a8yEN5V5Ib0K4+BBzAXQ69d8numtTs498wrNKRMx+Z7aDjP+RmBVE1jdXxcrfTH
-	 IuYmZsgHZwq3h6KSRhiSjXEmKbin8NvZ9OoneZeMz94lSrKQ6FTUUnn0fGiiN291MJw/2
-	 Y4o8szBM5gTGvrOxqyhFRewc+pB2NMIevs3N0Pinkn4NteHiATjxQMZnjWGyreQXS88jt
-	 Xim5qd8K9vejCI9TEctsUqdSiE3l8mDeEqXemhg2Vf4h0WXvpilTpMHCALgiVFtN0lQ==
+	t=1797172631;
+	b=A+V6ukDjFFLa+nf6GBoK34KS0k8rpNuCO0qSx0EQplfsplb3YS1dSZR2GemliQN3TFq5
+	 7nE4D7tMHoQF0evhg/rHFnCzv/mSCf78YdijuJVHnXhVc2xHISW6XhMgefvCo41Ykay07
+	 eAv3Eb6NhxDxfC5lwOW3nPiQyH+bS2xlgn/KNuTJWQcLut5kP5KtMpvBGTWTMjfhiEfRy
+	 x8zo/LB1LsLiQnJEk3GU5ashWxYVp+fXVREIaCcEvYAA9cnZIte86ABHC0Ps6KTbqGcCX
+	 gPUBIaqaZVcdJdZoPv1CWy7Y8dkT+VtlGfx6ILOIh9xxWsEEPeR/reROrQy/W+PWD2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797172492;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=e4urEPorQVdqQ5cCJooGYhdwEOVTSX8tK7EPP0Rvc5M=;
-	b=4Q5nnCzeXOCvyoaTMdWhialhawYv49IEAkODvAR89PDipbn9o9m4jmcSgcLPXwVtcYTa
-	 7lctUsAA/+zP5BnMwjWusElgwH1VZmOxSDHXRppedjKVx7tgR7ni1ATWknZshwOGHZaOw
-	 M8QErcep3v0Lc3P9PPTNIeO7p+gjarTJvjIdOjAvt+ZeF6yihXag0uH2YCJZZz955FV05
-	 qdU59jI8J87Lw+IBKZTdCviLNTcMTewrf+/UFZpq7G4raCtHuhfAOPOmKc+dT5dj3lC1B
-	 6MlqYKD/Fhx0xpVNlXbcQRnSN+NQyx0Q7oGlJ3NWEZN9fzaR/s89mC2WQNLdJ8sldCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797172631;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=wlBA+g4TFRaxNv5UsqePGEjlpONDf2/h41FEBHtpsrU=;
+	b=URdC3nA50LQ/I9cQg01Ajwza35F6bi9a89cv10HUjJJgfIH15+Tot8yNiKERpC8av2l0
+	 iLejNGIrnv99OIX+K1C2gSMdIodLN+iK8U89LHgvPl8c5ufCLHLbLNRsdJBIhrRJ0an71
+	 kZGMLdgt87vgIKdm6YPvJOXvm7m97qpm12crGNKLpJ+1KKJ+MFV6GfZVjs1rFanmsVHvC
+	 IJDpshQfwlwEGKpKdBQQUTTnzhs8sAndeRQhlywX0hOu/23d4GDsfqJ0Fvn13yBRSk1Xw
+	 G5A1Aap8qSe36jdlhjlZaZ0J3p3iWGR+MEGOZDGR+hkaunRATW0gAEBVqay4YmGXeTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N44LWjVg;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=LwIPqkKH;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C30F606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:34:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C30F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8263606A31D;
+	Sun, 13 Dec 2026 14:37:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8263606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N44LWjVg
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so18961655e9.3
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:34:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797172490; x=1797777290; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=e4urEPorQVdqQ5cCJooGYhdwEOVTSX8tK7EPP0Rvc5M=;
-        b=N44LWjVgRSKAGkQ7esHp1uoreK0LxLjM3pIxC7C/3zKX0ZO0DwTv4DdZ3vbc3J5Of2
-         kjZJEL7gj852ZGomoT+JwTqHgxodYyvso+tDH2LhR1usoApA6sc0aIqmtDKYZX7XXkWX
-         k53wG1OAkOkEntxEP3EcXmZLfuQC8U9Mekn3lWFgbFxlI/MpSszvCXEN76FD/IrhLPQg
-         WYiH00ikZqGvlYO+jrCVI+P7aWRrxRQ3tgqLU+3XTglKWpRikIwUZ40GlGZhRyMndEhO
-         CKFi7HGjQ5Lcye9sMMujS/MVcMu111ugxt8csrUpunFLP8Udj83GWlBWVWnLbSZJiJHG
-         Wmbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797172490; x=1797777290;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e4urEPorQVdqQ5cCJooGYhdwEOVTSX8tK7EPP0Rvc5M=;
-        b=K325+l4ug0TcEDnrFwvjyhcWOELtGhxJRbTQImXpCEohF87UBFiWamoBBs7SNQlzP2
-         1ddQMXkEX/i58HAwdAPD0r7HMtJ18JsMD/fJpsnyZf0dixxYIBIC2MxEPu1xSsjm1+Cj
-         nqbGpRDY0OTy49c2v38qYzoEVUYfZmW0L+mJCqdq7FngpvVDDKYL+M69mKsYga0f1bJA
-         gChefdhZPuFQoJz15RtUGkDuukDm/td7sYl69QSuXJNIn88/suvNUCYq/EPLXszL8PRf
-         hQcwa8Bf+tqUbY6WpDYKRZ3avz5J4uPeBPAr8s2R77b60aKmIOP98Q2MSv2STEuXpVMQ
-         Gzqw==
-X-Forwarded-Encrypted: i=1; AL+hErG+T3NrTiqsroJd7lZ7h+pTvMVnpVMhaJoSxZ3ADpWTTbIgSoZu6ukNQKEtDcEmCHIe8EA9S+WPEdYYAqw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9/tUv3mP1T56KiDdXTpnlh/8AKY0f00RqQDxpLxvQTh2jn4dKB
-	wPdPjxfkQUR2XRE47KjOoLxU6kRVdl08nE5BJOHB/AAfQEUM3tYsLPpm
-X-Gm-Gg: AZFdTZeO0DzwlcKTVNCN9TdvadlSMO0seQ3aBos4kFLHAqrG/XJHFWdHhzZz7G5oTZU
-	GvsNRX+YC86eNpapbOh9Xg7WUTj4g9CVf6XAfcl5BVTzh3g7Vz8g45kCOo5UDGTa2+VetcECDhS
-	U3sMU/qkxyfXOoNODW1axMtCp6wTolCTZ9PO8uSHPu1wIrzUV3gjbAcszsnlT+44oUztU8Uir6b
-	jx+EjhFHfh5KYh++ZZJ3RZXa5vhTLHpsobFnetauNgZzR78oBwIMRWy1YT3a6hZEuddMNfUs1FR
-	/xp4ZTt7RyUByWqQPNSCzkJ6d/FHi5GJ5qskszHLy7tjKqbiALiBTtAoiKuQOCqZzXGJQA5hVXM
-	k3F0bORI8103FWU71Zwre//5+IwO+5aQ9CRLWoK7n0OmCqE1jingK0ajRHE2X2oAuh8IhvyUUmn
-	GcG1su2nHkExJ/NqtKwbXh0Fw3PScyknp7zF5sY+z7R2nUgSqnwWgTt1w5Ut3cVhR9eG/3O31Wy
-	3DmaNkbSh7JWteDAlyYa+m6wpAebu0cDJNbwEIxzvdQO51TPflRSf0/wP/o6pjlKcA3sQIoi/o5
-	fzx3EURf3NLWEgHoOGBTXo0iW1dzxPDUHzfqGD1U8RqpbhHCc2VSoqF/DxBMK2fNqQ==
-X-Received: by 2002:a05:600c:8b86:b0:4bd:46dd:e66e with SMTP id 5b1f17b1804b1-4bd46dde7a4mr27408575e9.1.1797172490289;
-        Sun, 13 Dec 2026 06:34:50 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a47d8e8sm173954725e9.7.2026.12.13.06.34.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 06:34:50 -0800 (PST)
-Date: Sun, 13 Dec 2026 14:34:49 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: kernel test robot <lkp@intel.com>
-Cc: Florian Fuchs <fuchsfl@gmail.com>, oe-kbuild-all@lists.linux.dev,
- linux-kernel@vger.kernel.org, John Paul Adrian Glaubitz
- <glaubitz@physik.fu-berlin.de>
-Subject: Re: arch/sh/include/asm/uaccess_32.h:204:1: error: impossible
- constraint in 'asm'
-Message-ID: <20261213143449.48b91d53@pumpkin>
-In-Reply-To: <20261213142050.7oFDbKNU-lkp@intel.com>
-References: <20261213142050.7oFDbKNU-lkp@intel.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=LwIPqkKH
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70bb3fd2c;
+	Sun, 13 Dec 2026 22:37:01 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	linux-mtd@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] mtd: spear_smi: initialize the wait queue before requesting the IRQ
+Date: Sun, 13 Dec 2026 22:37:01 +0800
+Message-ID: <20261213143701.1154661-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,160 +56,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26fd5f1d703a1kunm019bc74315d431
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaH0hJVh8YTUNLQkodHUJDTVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=LwIPqkKHcMdEGWCdbcPgIwkEu0rotoSdXZ3ceYxSyo1z2OXiCbE8+qaszw7jAMRDGs2NN3qwDXqmXcZ2jNhaI55z76oWpqdtHYlDJpkqHkxkVDy6IhH0r6fDHmApvF8N1yic8osk2RvnEsEVveZ9ktavBPG1FBaAA/utFEHryEw=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=wlBA+g4TFRaxNv5UsqePGEjlpONDf2/h41FEBHtpsrU=;
+	h=date:mime-version:subject:message-id:from;
 
-On Sun, 13 Dec 2026 14:31:36 +0100
-kernel test robot <lkp@intel.com> wrote:
+devm_request_irq() starts the interrupt before cmd_complete is
+initialized, so a pending SMI interrupt left by the bootloader runs
+spear_smi_int_handler() and wakes an all-zero wait queue.  Initialize
+the mutex, wait queue and hardware before requesting the IRQ.
 
-> Hi Florian,
-> 
-> FYI, the error/warning still remains.
-> 
-> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-> head:   09a36f3815fa2b8b490d085bd52abe1817fe9b25
-> commit: 8b5dba9ea4a3f5ed994f03d6ca7686c49491b426 sh: uaccess: Require offsettable operands for 64-bit user access
-> date:   10 weeks ago
-> config: sh-randconfig-2002-20261213 (https://download.01.org/0day-ci/archive/20261213/20261213142050.7oFDbKNU-lkp@intel.com/config)
-> compiler: sh4-linux-gcc (GCC) 16.2.0
-> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213142050.7oFDbKNU-lkp@intel.com/reproduce)
-> 
-> If you fix the issue in a separate patch/commit (i.e. not just a new version of
-> the same patch/commit), kindly add following tags
-> | Fixes: 8b5dba9ea4a3 ("sh: uaccess: Require offsettable operands for 64-bit user access")
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: https://lore.kernel.org/oe-kbuild-all/20261213142050.7oFDbKNU-lkp@intel.com/
-> 
-> All errors (new ones prefixed by >>):
-> 
->    In file included from arch/sh/include/asm/uaccess.h:77,
->                     from include/linux/uaccess.h:13,
->                     from drivers/gpu/drm/drm_property.c:24:
->    drivers/gpu/drm/drm_property.c: In function 'drm_mode_getproperty_ioctl':
-> >> arch/sh/include/asm/uaccess_32.h:204:1: error: impossible constraint in 'asm'  
->      203 | ({ \
->          | ~~~~
->      204 | __asm__ __volatile__( \
->          | ^~~~~~~~~~~~~~~~~~~~~~~
->      205 |         "1:\n\t" \
->          |         ~~~~~~~~~~
->      206 |         "mov.l  %S1,%2\n\t" \
->          |         ~~~~~~~~~~~~~~~~~~~~~
->      207 |         "mov.l  %R1,%T2\n\t" \
->          |         ~~~~~~~~~~~~~~~~~~~~~~
->      208 |         "2:\n" \
->          |         ~~~~~~~~
->      209 |         ".section       .fixup,\"ax\"\n" \
->          |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
->      210 |         "3:\n\t" \
->          |         ~~~~~~~~~~
->      211 |         "mov.l  4f,%0\n\t" \
->          |         ~~~~~~~~~~~~~~~~~~~~
->      212 |         "jmp    @%0\n\t" \
->          |         ~~~~~~~~~~~~~~~~~~
->      213 |         " mov   %3,%0\n\t" \
->          |         ~~~~~~~~~~~~~~~~~~~~
->      214 |         ".balign        4\n" \
->          |         ~~~~~~~~~~~~~~~~~~~~~~
->      215 |         "4:     .long   2b\n\t" \
->          |         ~~~~~~~~~~~~~~~~~~~~~~~~~
->      216 |         ".previous\n" \
->          |         ~~~~~~~~~~~~~~~
->      217 |         ".section       __ex_table,\"a\"\n\t" \
->          |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
->      218 |         ".long  1b, 3b\n\t" \
->          |         ~~~~~~~~~~~~~~~~~~~~~
->      219 |         ".previous" \
->          |         ~~~~~~~~~~~~~
->      220 |         : "=r" (retval) \
->          |         ~~~~~~~~~~~~~~~~~
->      221 |         : "r" (val), "o" (__m(addr)), "i" (-EFAULT), "0" (retval) \
->          |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
->      222 |         : "memory"); })
->          |         ~~~~~~~~~~~~~~~
->    arch/sh/include/asm/uaccess_32.h:136:17: note: in expansion of macro '__put_user_u64'
->      136 |                 __put_user_u64(x, ptr, retval);         \
->          |                 ^~~~~~~~~~~~~~
->    arch/sh/include/asm/uaccess.h:72:17: note: in expansion of macro '__put_user_size'
->       72 |                 __put_user_size(__pu_val, __pu_addr, (size),    \
->          |                 ^~~~~~~~~~~~~~~
->    arch/sh/include/asm/uaccess.h:20:33: note: in expansion of macro '__put_user_check'
->       20 | #define put_user(x,ptr)         __put_user_check((x), (ptr), sizeof(*(ptr)))
->          |                                 ^~~~~~~~~~~~~~~~
->    drivers/gpu/drm/drm_property.c:485:21: note: in expansion of macro 'put_user'
->      485 |                     put_user(property->values[i], values_ptr + i)) {
->          |                     ^~~~~~~~
-> 
-> 
-> vim +/asm +204 arch/sh/include/asm/uaccess_32.h
-> 
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  178  
-> 0fb19dcb64ec4bd include/asm-sh/uaccess_32.h      Stuart Menefy 2007-11-30  179  #if defined(CONFIG_CPU_LITTLE_ENDIAN)
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  180  #define __put_user_u64(val,addr,retval) \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  181  ({ \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  182  __asm__ __volatile__( \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  183  	"1:\n\t" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  184  	"mov.l	%R1,%2\n\t" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  185  	"mov.l	%S1,%T2\n\t" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  186  	"2:\n" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  187  	".section	.fixup,\"ax\"\n" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  188  	"3:\n\t" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  189  	"mov.l	4f,%0\n\t" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  190  	"jmp	@%0\n\t" \
-> 0fb19dcb64ec4bd include/asm-sh/uaccess_32.h      Stuart Menefy 2007-11-30  191  	" mov	%3,%0\n\t" \
-> 0fb19dcb64ec4bd include/asm-sh/uaccess_32.h      Stuart Menefy 2007-11-30  192  	".balign	4\n" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  193  	"4:	.long	2b\n\t" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  194  	".previous\n" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  195  	".section	__ex_table,\"a\"\n\t" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  196  	".long	1b, 3b\n\t" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  197  	".previous" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  198  	: "=r" (retval) \
-> 8b5dba9ea4a3f5e arch/sh/include/asm/uaccess_32.h Florian Fuchs 2026-07-16  199  	: "r" (val), "o" (__m(addr)), "i" (-EFAULT), "0" (retval) \
+Fixes: f18dbbb1bfe0 ("mtd: ST SPEAr: Add SMI driver for serial NOR flash")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Tested on an x86_64 v7.3 KASAN+LOCKDEP guest with a synthetic SMI device
+(MMIO page + virtual IRQ) and the unmodified driver built out-of-tree:
+a pending SMI interrupt in the probe window crashed 3/3; this patch
+completed the same probe 2/2 with no report.
 
-That 'retval' is a label, badly named and I don't understand why it is both an
-output and input parameter.
-I'd guess it is historic.
+Crash signature observed in the window (full log in the private report):
 
-It might be enough to assign the pointer to a local.
+  BUG: KASAN: null-ptr-deref in __wake_up_common+0x62/0x110
+  Read of size 8 at addr 0000000000000000 by task swapper/1/0
+  __wake_up_common+0x62/0x110
+  __wake_up+0x36/0x60
+  spear_smi_int_handler+0x6e/0x80 [spear_smi]
+  Kernel panic - not syncing: Fatal exception in interrupt
+ drivers/mtd/devices/spear_smi.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-But I also think that the second user access can fault - the address might be
-n*PAGE_SIZE - 4 and the second page not mapped.
-
-You are also likely to get better code if you don't force the 64bit value
-into a register pair. Pass the high and low 32bit as separate arguments.
-
-David
-
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  200          : "memory"); })
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  201  #else
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  202  #define __put_user_u64(val,addr,retval) \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  203  ({ \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10 @204  __asm__ __volatile__( \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  205  	"1:\n\t" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  206  	"mov.l	%S1,%2\n\t" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  207  	"mov.l	%R1,%T2\n\t" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  208  	"2:\n" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  209  	".section	.fixup,\"ax\"\n" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  210  	"3:\n\t" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  211  	"mov.l	4f,%0\n\t" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  212  	"jmp	@%0\n\t" \
-> 0fb19dcb64ec4bd include/asm-sh/uaccess_32.h      Stuart Menefy 2007-11-30  213  	" mov	%3,%0\n\t" \
-> 0fb19dcb64ec4bd include/asm-sh/uaccess_32.h      Stuart Menefy 2007-11-30  214  	".balign	4\n" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  215  	"4:	.long	2b\n\t" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  216  	".previous\n" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  217  	".section	__ex_table,\"a\"\n\t" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  218  	".long	1b, 3b\n\t" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  219  	".previous" \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  220  	: "=r" (retval) \
-> 8b5dba9ea4a3f5e arch/sh/include/asm/uaccess_32.h Florian Fuchs 2026-07-16  221  	: "r" (val), "o" (__m(addr)), "i" (-EFAULT), "0" (retval) \
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  222          : "memory"); })
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  223  #endif
-> 9b01bd9ee640884 include/asm-sh/uaccess_32.h      Paul Mundt    2007-11-10  224  
-> 
-> :::::: The code at line 204 was first introduced by commit
-> :::::: 9b01bd9ee6408846c0553c03fb4b864353a845c9 sh: Split out uaccess.h in to _32 and _64 variants.
-> 
-> :::::: TO: Paul Mundt <lethal@linux-sh.org>
-> :::::: CC: Paul Mundt <lethal@linux-sh.org>
-> 
+diff --git a/drivers/mtd/devices/spear_smi.c b/drivers/mtd/devices/spear_smi.c
+index dc66ed852d80..2670679463a9 100644
+--- a/drivers/mtd/devices/spear_smi.c
++++ b/drivers/mtd/devices/spear_smi.c
+@@ -998,6 +998,10 @@ static int spear_smi_probe(struct platform_device *pdev)
+ 		goto err;
+ 	}
+ 
++	mutex_init(&dev->lock);
++	init_waitqueue_head(&dev->cmd_complete);
++	spear_smi_hw_init(dev);
++
+ 	ret = devm_request_irq(&pdev->dev, irq, spear_smi_int_handler, 0,
+ 			       pdev->name, dev);
+ 	if (ret) {
+@@ -1005,9 +1009,6 @@ static int spear_smi_probe(struct platform_device *pdev)
+ 		goto err;
+ 	}
+ 
+-	mutex_init(&dev->lock);
+-	init_waitqueue_head(&dev->cmd_complete);
+-	spear_smi_hw_init(dev);
+ 	platform_set_drvdata(pdev, dev);
+ 
+ 	/* loop for each serial nor-flash which is connected to smi */
+-- 
+2.43.0
 
