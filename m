@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797162566;
-	b=rtgMl8MVpwAocB+L8s6VbiZ4pFNYbpeq+VkPcvLG+nxQ68X7tL9yx+77Abs3PK/yGZ5c
-	 GE8c5xiElQhBLrn4mKzFbInpjTRvkMWg2znH9gaMuF2c6xo5AgqcnA3rINiBP939D8jzV
-	 iNk9nbz3YVvfZNmg2yAg6VcIiNYPli9Z29vsWYnro0CCf5Vpcy+KodZxqGZTdarv6Jc5c
-	 NEhossqpW/+/mUpK8W7CFF77sTBu31aO4nuFmW1xmBWdzSkzPYQsUXZEujQ7ZMOQ73wI1
-	 jOXHkZy6jCPnWUuYqy1cXQdsTQlOLNsVk5X4ILjSrMlFRo/jwepoOm8rb6JX4qIKuAQ==
+	t=1797162568;
+	b=lzXHKI27gEAJ9d+6YqqpK96mg6vPMbVNeS48hBN0WtjBsNGTDV3drfQwtWqoNDnDA6tN
+	 qGlJ8Px5qKfOF9pZHn6Tq7mtH0wJE6ED7DI8P+QsnZEruF/TsjTTa44NjDf0cJULu3Rwq
+	 hA2M96keO5XagaFTxY3yXL7J+eiUF28tNDuqNsCDGsGGgFxqQNd83aH4dv85iofltWHaT
+	 1LZErZ3SDQlFZi4IvwlLUEl5zSlaJf5slrw8ENsXMM4H3iD6qwyyS9ezFS8Pz6xaVGmEZ
+	 AhJ/qRxuRQQIAD1WRzyup2iphQ3xFf/U/sd/wCInQ2LA0yzYWu7xpJuqhuR9Rztsl5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797162566;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797162568;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=F4UTLSnU9P0wZZ6Vk4U/HDDV0yHYzE0MTwx13KHY0qA=;
-	b=b+Yfx1j3V2yY7mcOvtgRL6LZhzZ2q/cwMID6Ba8nwrRydT3gTsrEAmSq+df6vaF4/TyR
-	 pMoyIP1suEylJ7BDQ+0zdvq7B30EZhWY5tmxJjU0YDuNGghWgPf+isoUoy5l+KKjzlcQf
-	 UvechEMbH+oPwV2j+q0LvpjEIrxmeEw1XRBRU5nkxOHtkMnabMAu0KoI9eFJ1xssW4hob
-	 +wEQSPiDOizBis44eB/AomxDv1xbAWfiXZ1WWOqRl8sb+AKceCioHDrhEkKRH3IGX9Qz5
-	 TZze8sZPmq87cKZMNEcnvL/X4hmcGbkjExEyorUk8GNTNL8Yjshvi9q0fLxLWtvYI8Q==
+	bh=y/Ourt2EXWlyjovI+gmzIQeMA2AGpphqpADqAwzhkuw=;
+	b=S7/0ZkhRMivGuA+f81KkTSFwgz7KmMHaI/OSCpmHZHUSXdIG5kNFMgDtITDRt39ithFE
+	 2MuY3+0SHPjK4yjFKOFEEoZtTBVa1f/8op2EGbY4AtgsOrKz4xfqsn6fO/wK1CpcFa0y+
+	 R+ULSsdh+CAVEjFcJWuGWkH+TPz7a0bY5FlMywPxhDHGpypanmZeiuqqpNEgRW8Qq2P9M
+	 uhQ1GaQUCrSSg5zrof7RcAqFCCeJPku66FBefBBikAI+rkjUVgiQ0dT4zmkZodwVbm4So
+	 pLU2FPqHkW7XweBTZhhU1q/dJEdQtpx0MqrOpSo2/0YpKL24dXeKk8vgHQ3wBc1eERQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nX4IeXT0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mwAFeN3i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74AD6606A32C;
-	Sun, 13 Dec 2026 11:49:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A157606A681;
+	Sun, 13 Dec 2026 11:49:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nX4IeXT0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A24A1F00936;
-	Sun, 13 Dec 2026 11:49:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mwAFeN3i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E81011F01566;
+	Sun, 13 Dec 2026 11:49:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797162566;
-	bh=F4UTLSnU9P0wZZ6Vk4U/HDDV0yHYzE0MTwx13KHY0qA=;
+	s=k20260515; t=1797162568;
+	bh=y/Ourt2EXWlyjovI+gmzIQeMA2AGpphqpADqAwzhkuw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nX4IeXT0LQY9uApc6cOYomwihmDOXK94yKGjz/4jhm2vDdUqAqlS88+4XlwvjPR2U
-	 cL+l+glxrIqm9sIKHcpnFR0YL9AH14mdNcDhOIydiXiuNAtZoZsJnvaXSCdh5g7W+Q
-	 jgQkrlwrNX4CQ/xorMKorXSZ8QSKXqSQ/IF3S9tJVQDPEl0RfJgdtYKsXsMQ0S6e6d
-	 9yqIiYr2OW7wykQCu6LL5Bqi0X0ewboh3QTqoY9qCO08PSb3d48XsSnJCGu3HMpeFv
-	 CiECVVb39hBeBABOklM1V2fHNj8Xgwn1ruO0yME+7M+McBfYwlKoMCm0sYpkUa0nn2
-	 7RluWftrteHmQ==
-Subject: Re: [PATCH net-next v15 5/6] net: wwan: t9xx: Add FSM thread
+	b=mwAFeN3ipOzscnaDbR/PSBylHour1dk18/4ZkGmG963SVXO6AlH8QsoEcgpUMQl9G
+	 rCPnEmMKbWa3DOIGDLtuML+biFSmQLKsUy/feGUWzZSgZt6SFsjG4TMVpY21rXBpOy
+	 u8+6YKg296MyhWVw7bSeO56sVCLzf1EfTJP4gbGY1qaywELwUXsv9ixSiNWjY4KXsC
+	 Q6md+ONBMgUlaGvtD6U8qdAKYzZ0mIq6QBOQFCvITmtTR/O/C/rAA1kTcYkBcoK3/P
+	 /SYojKmrj4LGVbkREyWVtCdYSjrdAirvnsL6L6fbXfn6arlrL6WCzwTu6lDvia/2Vl
+	 DbGUT/rFLFuGg==
+Subject:
+ Re: [PATCH net-next v15 6/6] net: wwan: t9xx: Add AT & MBIM WWAN ports
 From: netdev-bot+sashiko@kernel.org
 To: jackbb_wu@compal.com
 Cc: loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
@@ -52,10 +53,10 @@ Cc: loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
  edumazet@kernel.org, linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
  linux-doc@vger.kernel.org
-Date: Sun, 13 Dec 2026 11:49:24 +0000
-Message-ID: <179716256474.3136.17620304443646719660@kernel.org>
-In-Reply-To: <20261209-t9xx_driver_v1-v15-5-14d1ca382e75@compal.com>
-References: <20261209-t9xx_driver_v1-v15-5-14d1ca382e75@compal.com>
+Date: Sun, 13 Dec 2026 11:49:26 +0000
+Message-ID: <179716256649.3136.10072426063613720663@kernel.org>
+In-Reply-To: <20261209-t9xx_driver_v1-v15-6-14d1ca382e75@compal.com>
+References: <20261209-t9xx_driver_v1-v15-6-14d1ca382e75@compal.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -80,213 +81,207 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The error-recovery paths unmask QUEUE_ERROR again without
-  clearing status latched while the source was masked.
-- [Low] mtk_fsm_startup_act() (drivers/net/wwan/t9xx/mtk_fsm.c) decides
-  READY from two fields that are not read as one snapshot.
-- [Low] Kept only because requires_validation is set; the baseline
-  decision is false.
+- [Medium] The blocking-write path can sleep with no time limit while the
+  WWAN core's ops_lock is held.
+- [Low] The comment on struct mtk_wwan_port
+  (drivers/net/wwan/t9xx/mtk_port.h) says w_lock "serialises ...…
+- [Low] This patch is the first to send modem RX payloads to userspace
+  (the AT and MBIM WWAN char devices), and the RX length comes from the…
 
 --
 
-net: wwan: t9xx: Add FSM thread
+net: wwan: t9xx: Add AT & MBIM WWAN ports
 
-This adds an FSM kthread that processes device and OS events for the t9xx
-WWAN driver in order. It also wires the HS1/HS2/HS3 runtime feature
-handshake into the FSM. CLDMA bring-up and teardown are now driven by FSM
-state transitions, and CLDMA interrupt handling with queue error recovery
-through err_work is added.
+This patch adds AT and MBIM WWAN ports to the t9xx port infrastructure.
+The ports are created on FSM_STATE_READY and implement the start, stop,
+tx and tx_blocking operations. TX back-pressure goes through
+wwan_port_txon()/txoff(). The port core also gains an optional ->exit
+op and a per-port tx_complete hook.
 
-> diff --git a/drivers/net/wwan/t9xx/mtk_fsm.c b/drivers/net/wwan/t9xx/mtk_fsm.c
-> new file mode 100644
-> index 0000000000000..0b4119ccb6e39
-> --- /dev/null
-> +++ b/drivers/net/wwan/t9xx/mtk_fsm.c
-> @@ -0,0 +1,1037 @@
+> diff --git a/drivers/net/wwan/t9xx/mtk_port_io.c b/drivers/net/wwan/t9xx/mtk_port_io.c
+> index 2e07db90a0c4c..e0383b2915b5b 100644
+> --- a/drivers/net/wwan/t9xx/mtk_port_io.c
+> +++ b/drivers/net/wwan/t9xx/mtk_port_io.c
 
 [ ... ]
 
-> +static void mtk_fsm_idle_evt_handler(struct mtk_md_dev *mdev,
-> +				     u32 dev_state, struct mtk_md_fsm *fsm)
+> @@ -20,6 +24,127 @@ static void mtk_port_struct_init(struct mtk_port *port)
+>  	init_waitqueue_head(&port->trb_wq);
+>  }
+>  
+
+[ ... ]
+
+> +static int mtk_port_wait_tx_space(struct mtk_port *port)
 > +{
-> +	u32 dev_cfg = dev_state >> DEVICE_CFG_SHIFT & DEVICE_CFG_REGION_MASK;
-> +	int hs_id;
+> +	union ctrl_hif_cmd_data hif_cmd = { .rx_ch = port->info.rx_ch };
+> +	struct mtk_md_dev *mdev = port->port_mngr->ctrl_blk->mdev;
+> +	DEFINE_WAIT_FUNC(wait, woken_wake_function);
+> +	int ret = 0;
 > +
-> +	if (dev_cfg == DEV_CFG_MD_ONLY)
-> +		WRITE_ONCE(fsm->hs_done_flag, FSM_F_MD_HS_START | FSM_F_MD_HS2_DONE);
-> +	else
-> +		WRITE_ONCE(fsm->hs_done_flag, FSM_HS_START_MASK | FSM_HS2_DONE_MASK);
-> +
-> +	/* Only an IDLE reached from an earlier stage starts a new boot's
-> +	 * handshake round; another report within IDLE queues nothing.
+> +	add_wait_queue(&port->trb_wq, &wait);
+> +	/* The check takes submit_lock, so it cannot be a wait_event()
+> +	 * condition.  An error from it is left to the submit to report.
 > +	 */
-> +	if ((fsm->last_dev_state & REGION_BITMASK) != DEV_STAGE_IDLE) {
-> +		WRITE_ONCE(fsm->boot_seq, fsm->boot_seq + 1);
-
-[ ... ]
-
-> +static int mtk_fsm_startup_act(struct mtk_md_fsm *fsm, struct mtk_fsm_evt *event)
-> +{
-
-[ ... ]
-
-> +	/* A side's HS2 counts only while the boot count recorded with its
-> +	 * last HS1 is the current one.  The count is read once: if READY
-> +	 * is entered below, a boot counted after this read is handled as
-> +	 * one that follows READY.
-> +	 */
-> +	boot_seq = READ_ONCE(fsm->boot_seq);
-> +	for (hs_id = 0; hs_id < HS_ID_MAX; hs_id++) {
-> +		if (fsm->hs_info[hs_id].boot_seq != boot_seq)
-> +			fsm->fsm_flag &= ~fsm->hs_info[hs_id].fsm_flag_hs2;
+> +	while (mtk_pcie_hif_cmd_func(mdev, HIF_CTRL_CMD_CHECK_TX_FULL, &hif_cmd) > 0 &&
+> +	       test_bit(PORT_S_WR, &port->status)) {
+> +		if (signal_pending(current)) {
+> +			ret = -ERESTARTSYS;
+> +			break;
+> +		}
+> +		wait_woken(&wait, TASK_INTERRUPTIBLE, MAX_SCHEDULE_TIMEOUT);
 > +	}
-> +	hs_done_flag = READ_ONCE(fsm->hs_done_flag);
-> +	if ((fsm->fsm_flag & hs_done_flag) == hs_done_flag) {
-> +		to_state = FSM_STATE_READY;
-> +		mtk_fsm_switch_state(fsm, to_state, NULL);
-> +	}
-
-[Severity: Low]
-Can READY be entered here with a boot_seq from one boot and an
-hs_done_flag from the next?
-
-mtk_fsm_idle_evt_handler() runs from mtk_mhccif_isr_work() on
-system_highpri_wq and holds only mhccif_lock. It stores hs_done_flag first
-and boot_seq second. mtk_fsm_startup_act() loads them in the opposite
-order, and no lock or barrier covers both.
-
-Suppose boot N needs both sides and MD's HS2 has just been handled:
-
-FSM thread                          MHCCIF work
-boot_seq = READ_ONCE(boot_seq)
-  /* N, no HS2 flag cleared */
-                                    /* IDLE of boot N+1, MD-only */
-                                    WRITE_ONCE(hs_done_flag, MD only)
-                                    WRITE_ONCE(boot_seq, N + 1)
-hs_done_flag = READ_ONCE(hs_done_flag)
-  /* MD-only mask */
--> FSM_STATE_READY
-
-At that point fsm_flag already holds FSM_F_MD_HS_START and
-FSM_F_MD_HS2_DONE. READY is entered even though the SAP handshake of
-boot N never finished.
-
-After that, the HS1 of boot N+1 is refused because the state is neither ON
-nor BOOTUP. The modem then stays down until the device is rebound.
-
-The commit message says READY is decided "against a count read once
-there". In this case the count belongs to boot N and the requirement mask
-belongs to boot N+1. Would updating and reading both fields under one lock,
-or packing them into one word, close this?
-
-> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_cldma.c b/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
-> index 9843c9776a0e7..8e6e9d22d6422 100644
-> --- a/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
-> +++ b/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
-
-[ ... ]
-
-> @@ -461,20 +660,28 @@ static void mtk_cldma_rearm_queues(struct cldma_drv_info *drv_info)
->  		if (txq) {
->  			spin_lock(&txq->ring_lock);
->  			req = txq->req_pool + mtk_cldma_tx_start_idx(txq);
-> -			mtk_cldma_setup_start_addr(drv_info, DIR_TX, i,
-> -						   req->gpd_dma_addr);
-> -			if (READ_ONCE(txq->tx_started)) {
-> -				/* An XFER_DONE may have been lost in the reset;
-> -				 * without this free_idx never advances.
-> +			if (txq->is_stopping) {
-> +				/* Its stop failed: it gets no start address
-> +				 * and is not started; its requests are kept.
->  				 */
-
-[Severity: Low]
-After an instance reset, does anything re-check a TX queue that a failed
-stop in mtk_cldma_err_tx_one() left with is_stopping set?
-
-The reset comes from mtk_cldma_txq_free()/mtk_cldma_rxq_free() timing out
-on another queue, or from mtk_cldma_hw_recovery(). In
-mtk_cldma_rearm_queues() such a queue gets no start address and is not
-started. is_stopping stays set, and its HWO descriptors are not flushed.
-
-An RX queue with stop_failed set behaves the same way.
-mtk_cldma_rx_done_work() skips the restart that mtk_cldma_rearm_queues()
-requests:
-
-	if (!rxq->need_exit && !rxq->stop_failed) {
-
-The channel keeps returning -EPIPE until it is closed. Close stops the
-queue again and releases the ring.
-
-This looks intentional. The commit message says a TX queue "keeps its
-requests and refuses new ones" and an RX queue is "neither restarted nor
-resumed until its channel is closed". mtk_cldma_dev_exit() also notes that
-the reset is "Not guaranteed to stop the engine".
-
-Could mtk_cldma_stop_queue() be retried on these queues after the reset so
-they can recover? Or is staying down until close the intended behavior?
-
-> +			} else {
-
-[ ... ]
-
-> @@ -957,15 +1326,100 @@ static void mtk_cldma_txq_flush(struct cldma_drv_info *drv_info,
-
-[ ... ]
-
-> +static void mtk_cldma_err_tx_one(struct cldma_drv_info *drv_info, u32 qno)
-> +{
-
-[ ... ]
-
-> +	spin_lock(&txq->ring_lock);
-> +	WRITE_ONCE(txq->tx_started, false);
-> +	spin_unlock(&txq->ring_lock);
-> +	mtk_cldma_txq_flush(drv_info, txq, -EPIPE);
-> +
-> +	spin_lock(&txq->ring_lock);
-> +	txq->is_stopping = false;
-> +	spin_unlock(&txq->ring_lock);
-> +	mutex_unlock(&drv_info->rearm_lock);
-> +	/* handled: re-arm what the ISR left masked */
-> +	mtk_cldma_unmask_intr(drv_info, DIR_TX, qno, QUEUE_ERROR);
-> +}
 
 [Severity: Medium]
-Can a QUEUE_ERROR that latched behind the mask fire as soon as it is
-unmasked here?
+Can this wait leave other users of the same port stuck in D state?
 
-mtk_cldma_isr() clears the queue's QUEUE_ERROR status and leaves it
-masked. Its comment says "a queue still in error would raise it again as
-soon as it is unmasked". The queue stays in error until the
-mtk_cldma_stop_queue() call in mtk_cldma_err_tx_one() returns. The comment
-in mtk_cldma_txq_alloc() states that "A masked source still latches its
-status".
+The call chain is:
 
-mtk_cldma_txq_alloc() checks and clears that status before it unmasks.
-This path does not, so an error latched during the stop would run
-mtk_cldma_err_tx_one() a second time.
+wwan_port_op_tx()                    /* mutex_lock(&port->ops_lock) */
+  mtk_port_wwan_write_blocking()
+    mtk_port_wwan_tx()
+      mtk_port_common_write()
+        mtk_port_wait_tx_space()     /* wait_woken(MAX_SCHEDULE_TIMEOUT) */
 
-By then is_stopping is clear and rearm_lock has been dropped. The trb
-thread may already have gone through mtk_cldma_submit_tx() and
-mtk_cldma_start_xfer() and restarted the queue.
+The loop ends only in three cases:
 
-The second pass stops the queue again. mtk_cldma_txq_flush(..., -EPIPE)
-then fails every new request still marked HWO, although the device
-reported no error for them.
+  - a TX completion
+  - a port disable that clears PORT_S_WR
+  - a signal to the writer
 
-mtk_cldma_rxq_restart() has the same pattern:
+The modem could stop draining CLDMA1 TXQ(2)/TXQ(5) without the FSM moving
+to FSM_STATE_OFF. In that case the writer sleeps here indefinitely and
+holds ops_lock the whole time.
 
-	mtk_cldma_start_queue(drv_info, DIR_RX, rxq->rxqno);
-	/* the ISR left it masked if an error is what asked for the restart */
-	mtk_cldma_unmask_intr(drv_info, DIR_RX, rxq->rxqno, QUEUE_ERROR);
+Meanwhile, poll() on the same port blocks in wwan_port_fops_poll() on
+mutex_lock(&port->ops_lock). A second writer blocks the same way in
+wwan_port_op_tx(). Both of those waits are uninterruptible, so the tasks
+ignore SIGKILL. They can also trigger hung task warnings until the first
+writer is signalled or the port is disabled.
 
-There a stale error would set need_restart, and a healthy queue would be
-stopped and restarted.
+The commit message says this is intentional:
 
-This depends on the hardware latch behavior described in the patch's own
-comments. Should both paths clear the latched QUEUE_ERROR status before
-unmasking, as the alloc paths do?
+  "Like the t7xx .tx path, this wait sleeps interruptibly under the WWAN
+  core's ops_lock, with no timeout."
+
+Would a bounded timeout be worth adding here? It would cap how long the
+other ops_lock users stay blocked.
+
+> +	remove_wait_queue(&port->trb_wq, &wait);
+> +
+> +	return ret;
+> +}
+
+[ ... ]
+
+> @@ -192,8 +317,309 @@ static const struct mtk_port_ops port_internal_ops = {
+
+[ ... ]
+
+> +static int mtk_port_wwan_open(struct wwan_port *w_port)
+> +{
+
+[ ... ]
+
+> +	mutex_lock(&port->w_priv.w_lock);
+> +	ret = mtk_port_common_open(port);
+> +	if (!ret)
+> +		port->w_priv.w_port = w_port;
+> +	mutex_unlock(&port->w_priv.w_lock);
+> +	if (ret) {
+> +		mtk_port_put_locked(port);
+> +		return ret;
+> +	}
+> +
+> +	/* WWAN_PORT_TX_OFF persists on the wwan_port across close/open
+> +	 * cycles; start every session writable.
+> +	 */
+> +	wwan_port_txon(w_port);
+
+[Severity: Low]
+Does the comment on struct mtk_wwan_port in mtk_port.h match this code?
+It says:
+
+	/* w_lock serialises w_port and PORT_S_OPEN against the receive path,
+	 * and txoff/txon against TX completion.  ...
+
+Here wwan_port_txon() runs after w_lock has been dropped. By contrast,
+mtk_port_wwan_tx_complete() and mtk_port_wwan_tx_pause() call
+wwan_port_txon() and wwan_port_txoff() with w_lock held.
+
+Nothing goes wrong today. The WWAN core's ops_lock keeps this txon
+ordered against the txoff in mtk_port_wwan_tx_pause(), because .start
+and .tx/.tx_blocking all run under ops_lock. A txon racing another txon
+is harmless.
+
+Even so, a future txoff added outside the ops_lock-serialised tx path
+could rely on the comment and miss this unlocked txon. Could the txon
+move inside the w_lock section? Alternatively, the comment could say
+that ops_lock orders the txon in open.
+
+[ ... ]
+
+> +static int mtk_port_wwan_recv(struct mtk_port *port, struct sk_buff *skb)
+> +{
+
+[ ... ]
+
+> +	mutex_lock(&port->w_priv.w_lock);
+> +	if (!test_bit(PORT_S_OPEN, &port->status) || !port->w_priv.w_port) {
+> +		mutex_unlock(&port->w_priv.w_lock);
+> +		dev_dbg_ratelimited(port->port_mngr->ctrl_blk->mdev->dev,
+> +				    "Drop RX for unopened port(%s)\n", port->info.name);
+> +		return -ENXIO;
+> +	}
+> +
+> +	wwan_port_rx(port->w_priv.w_port, skb);
+
+[Severity: Low]
+Can this pass stale kernel heap bytes to userspace?
+
+These are the first modem RX skbs that reach userspace, and their length
+comes from the device. The RX buffers are not zeroed:
+
+drivers/net/wwan/t9xx/pcie/mtk_cldma.c:mtk_cldma_reload_rx_skb() {
+    ...
+	req->skb = __dev_alloc_skb(req->mtu, GFP_KERNEL);
+    ...
+}
+
+mtk_cldma_rx_skb_adjust() only clamps the device-written length to
+req->mtu:
+
+	recv_len = le16_to_cpu(req->gpd->rx_gpd.data_recv_len);
+	if (recv_len > req->mtu) {
+		ret = -EPROTO;
+		recv_len = req->mtu;
+	}
+	...
+	skb_put(req->skb, recv_len);
+
+The rest of the path is:
+
+  - mtk_port_rx_dispatch() strips the CCCI header but never compares
+    skb->len with ccci_h->packet_len.
+  - mtk_port_wwan_recv() hands the skb unchanged to wwan_port_rx().
+  - wwan_port_fops_read() then copies skb->len bytes with copy_to_user().
+
+Suppose the modem reports a data_recv_len larger than what it actually
+wrote by DMA. That could come from a firmware bug, padding or a hostile
+device. Would the leftover bytes then be stale heap contents, up to
+about 3.5K per packet, readable by whoever has the AT or MBIM node open?
+
+An IOMMU does not prevent this, because the device needs no read access
+to cause it. Before this patch only the in-kernel MDCTRL/SAPCTRL ports
+consumed these skbs. The t7xx driver trusts the device in the same way.
+
+Could the skb be trimmed to the length in ccci_h->packet_len, with
+packets dropped when the two lengths disagree? Zeroing the RX buffers
+would also close this.
+
+> +	mutex_unlock(&port->w_priv.w_lock);
+> +	return 0;
+> +}
 
 [ ... ]
 
