@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.76.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797203663;
-	b=K5lY4T64p8lGyKUqRZHsIKXc+Q+O8dBM7uZwNjRLB/QqO61FBhutfXxK+OnV/QGXb044
-	 90dpTvpMEBuTEggZevCMIOXu3T7psmYZsYJaqICuXMzjv/TNRV+YofXCwJbwq294/m/R9
-	 TMiFZC2yYx+Upk/WsnZ0viWUsAiR1Ch9j5XvWGDhsRCQg+/y5vaCw3/zvcmmTaFKmuf/f
-	 xnkokp+9FXpfXRzH2vKaIPkCp9+DXWAIPVUPGgVTXmaFmIzZMOXBP7qo5yrg9DgO59YJL
-	 86yBAvnIANze3r+t7+BlojC3QsHNOLQ10be6Glfgaf4k8Km5NKXz6z+C0YlXrta0kzw==
+	t=1797203681;
+	b=rLUfI7E9sOiNAKQ2nfli36+aCxuG1zSJZ+8T542BywH6sfWuYoOZcKqTh9HNCcHzVBX5
+	 e6U8kKBxyoX8xPri4nR36oPseuB/2oQzeo32n5dRVG3qheAnYXXzUmmoAEwvpHCYeSfW9
+	 KVISfKvTGZRQ8EtYLkdSnIDMwBD+BizvMQrJkgN7WTcIyHJqu3JJTgu1MZyrJfCaRTCwJ
+	 77E+rdsQbFMED9qLlQG8LjnIRloNGb14U2DJpWPYJb2fGIIcUW+Pt96Chp+1o3OXycFmk
+	 kEvpVzCqGu2b/eSUZdpbi0plYieK72SIw+6wTHmvoFHVokdNwq3B9bbiM8zLPhQWjfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797203663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797203681;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=yNrxxACGu2f2Q6uTTzumA53TXlTK+fDkuA9EXd7Z1Z8=;
-	b=aCDaPfxILMvAc+hvzyZyCIFg7EhUIR1Y2ls5JWYl3/bhboJr9qlIAZQdUKJZvScu4fUe
-	 aP3zW/SpHh0fGILwbTv0F5HVwP4erWpLn00VwsrSYe9Li3+6qqnnAdaHouSowiOBMUXPy
-	 bcuEPGQfFoYv2s+Ad65Kp1VOemPHjltksJMBHwUUlux6poLEuxPAIuglZswtvd6jOXSaG
-	 bLiP/haH+1nwwVTLzQY7TpGOlAs/OWGrYkwHX7YpGYqPy9BhbRdSs0MUx4HsDPg7trD/N
-	 hm+JGl1Gd5kzqvwidsTcLG/vGl3lRmEJYH4u/8EBeb3+ZJWNomz7oLToDlpg5Z06KHw==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=gm2c2Zwo+rj5e8Dz+IFUA8fIwvBNUQHiTktrXxlfMdo=;
+	b=TtRldClTrzRKQ9qyXYP+wigO7mlFs4cdPc+ctTz3RXyrqU5YgKTPTEl9jb5VsiDLx2Pk
+	 W8RCy3iKI7TkmeV/k7o44s6iv4mUuXvmp8+yV53JOBpafIE0FsUpHp2/lx2Tg4pNgSuac
+	 KjHOEKyLuwi5FHnta2KwMFRzCxOs1Pi/R4rKxlAlTC/P/Bzwf4yn1uPnN1P6xGaLcimlA
+	 MrXE/qf+i86Z5bEQR1zprXyYBWwDaMTLSc6mtIt5AHq3ibANwExNerAxi9VWNXXBEG0Nz
+	 w/OwWRvpaQ95kT800wpDRnHB+1ED+Rqk7Rcwjn2YVFmuxhnC0xnsmjlpt3hq2O8rk+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=email.cz;
 	spf=pass smtp.mailfrom=email.cz;
-	dkim=pass header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=myWe3CIb;
+	dkim=pass header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b="T8y7Q/2N";
 	arc=none smtp.remote-ip=77.75.76.210
 Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.76.210])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4646606A31D;
-	Sun, 13 Dec 2026 23:14:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4646606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43C96606A32C;
+	Sun, 13 Dec 2026 23:14:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43C96606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=email.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=email.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=myWe3CIb
+	dkim=pass (2048-bit key, unprotected) header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=T8y7Q/2N
 Received: from email.seznam.cz
 	by smtpc-mxd-6df5d499bc-nvfvc
 	(smtpc-mxd-6df5d499bc-nvfvc [2a02:598:128:8a00::1000:a0f])
-	id 001ca927fee81b8d0092273f;
-	Mon, 14 Dec 2026 00:13:46 +0100 (CET)
+	id 2a6cfaf1d498485b2ae274e9;
+	Mon, 14 Dec 2026 00:14:25 +0100 (CET)
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=email.cz; s=szn1;
-	t=1797203626; bh=yNrxxACGu2f2Q6uTTzumA53TXlTK+fDkuA9EXd7Z1Z8=;
+	t=1797203665; bh=gm2c2Zwo+rj5e8Dz+IFUA8fIwvBNUQHiTktrXxlfMdo=;
 	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	b=myWe3CIbsNwt6nBtfUR/k5RFSOb6NE6up1/1E9qnnN3RVAXZIreVt8RuGK71aENQV
-	 ZDO1X50vionDiH72cM9vvLNvfNWqyoPTrGrASwZ0Th4mtBiHxau2DHFtKiaNuccaxf
-	 ojqcwohq6WJvLcpFz08wJqIS9T5x1c+JZmTNjBEwM5dLaXfotroHc/YpUDDU3UG4Wr
-	 g0Xq7lp4RaWK5Z7ttVo/6OfhBkQdJa0ZdEOo0fVeXp6/yRv2U6u7PueV0eagqQKuwH
-	 mRygvqnEgg+zUXIAVygAffZb2TXNF/e0ALEjBXJ67dXfMOCuB/zOAI4nMy7sNLXjHG
-	 KexOQ/5QV8gjg==
+	b=T8y7Q/2NrMvN7LKsEQRfPLBBa2YUfLZBQEsvTAq67EdmpNdHuyhzDpAeLdTTkrr2S
+	 nM9KKecYabOCeFpDUu/BdHWRUXXInM5CIu4icGJyVuhomVh8qFBrkbfsNlV1tY1aWc
+	 CtYcGzIPwXhm3ss8i0X4s9gnSfqU6AL8rn6mCJTGPoMO4vP67SWacwkp1H6wuALK/l
+	 RNQeQj0qCGXqgvW4i3b5CzB8fNsh0KricgFWgc8RgCUtmZVireAcLebEQw/Zmi/y3Q
+	 9ymjDGsUCIN3ntsOLM7OnZ0zazPSobaoPEjh6nEXhONWkhMl2FaJ0mb3AB4V4ag8GG
+	 8olTbajn1HeDQ==
 Received: from localhost.localdomain (184-143.ktuo.cz [82.144.143.184])
 	by smtpd-relay-d844dc688-h68zn (szn-email-smtpd/2.1.8) with ESMTPA
-	id 0cc36538-70d3-4e1e-ac87-13eb73b4858f;
-	Mon, 14 Dec 2026 00:13:34 +0100
+	id be174ab8-ba25-41c3-b79b-248a2016f5f3;
+	Mon, 14 Dec 2026 00:14:03 +0100
 From: Tomas Paukrt <tomaspaukrt@email.cz>
 To: Herbert Xu <herbert@gondor.apana.org.au>,
 	"David S. Miller" <davem@davemloft.net>
@@ -66,10 +67,12 @@ Cc: Tomas Paukrt <tomaspaukrt@email.cz>,
 	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/6] crypto: mxs-dcp - Fixes and faster request processing
-Date: Mon, 14 Dec 2026 00:11:26 +0100
-Message-ID: <20261213231310.397182-1-tomaspaukrt@email.cz>
+Subject: [PATCH 2/6] crypto: mxs-dcp - Register only the hashes with a software fallback
+Date: Mon, 14 Dec 2026 00:11:28 +0100
+Message-ID: <20261213231310.397182-3-tomaspaukrt@email.cz>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261213231310.397182-1-tomaspaukrt@email.cz>
+References: <20261213231310.397182-1-tomaspaukrt@email.cz>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,70 +84,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hello,
+The core allocates a synchronous fallback with the same algorithm name
+for every hash that is asynchronous or does not support requests with
+virtual addresses. Without CRYPTO_SHA1, the allocation of a sha1-dcp
+transform therefore fails with -ENOENT, and the same applies to
+sha256-dcp without CRYPTO_SHA256.
 
-this series fixes several bugs of the i.MX DCP driver and removes most
-of the overhead that the driver adds to each request.
+Register a hash only if its software implementation is available. The
+driver does not select it, so that a kernel can be built without SHA-1.
 
-Patch 1 fixes a wrong CBC output IV of requests whose length is a
-multiple of the bounce buffer size and whose data ends at the end of a
-scatterlist entry that is not the last one. Patch 2 stops registering
-the hashes that cannot be allocated, because their software fallback is
-not built. Both are independent of the rest of the series.
+Fixes: 04bfa4c7d511 ("crypto: hash - Add HASH_REQUEST_ON_STACK")
+Signed-off-by: Tomas Paukrt <tomaspaukrt@email.cz>
+---
+ drivers/crypto/mxs-dcp.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Patches 3 and 4 speed up the AES path. The buffers are no longer mapped
-and unmapped for each transfer, and the requests are started from the
-context of the caller and completed from a BH work item instead of the
-kernel thread of the channel.
-
-Patch 5 keeps the state of a hash in the request, using the context
-switching of the hardware. Currently the state is kept in the hardware
-and in the transform, so concurrent requests get wrong digests, update()
-takes a mutex in atomic context, and export() and import() do not carry
-the state of the hash, so the hmac template cannot be used on top of the
-driver. The patch is large, as it replaces the hash path as a whole and
-moves it to the request processing introduced by patch 4.
-
-Patch 6 resets the block after an error or a timeout, as a channel does
-not recover from an error without it.
-
-Results on i.MX6ULL (single Cortex-A7), current driver vs. the series:
-
-                                        current   series
-  cbc(aes), 1424 B requests [MB/s]         23.1     39.4
-  sha256, 1424 B requests [MB/s]           33.8     62.1
-  IPsec ESP, board sends [Mbit/s]          22.5     29.4
-  IPsec ESP, board receives [Mbit/s]       24.7     53.6
-
-The first two lines are measured by a kernel module with 8 requests in
-flight. The IPsec lines are iperf3 with one TCP stream over 100 Mbit/s
-Ethernet, transport mode, AES-128-CBC with HMAC-SHA256, where cbc(aes)
-is provided by the driver and the HMAC by the software implementation.
-With hmac(sha256-dcp), which can be instantiated since patch 5, the
-board sends 32.5 Mbit/s and receives 76.1 Mbit/s.
-
-The series was tested on an i.MX6ULL board with v7.4-rc1:
-
- - the crypto self-tests including the full tests,
- - a test module comparing random AES and hash requests with the
-   software implementations, after each patch,
- - IPsec traffic, also for one hour together with the test module,
- - injected errors and timeouts,
- - lockdep, DMA-API debugging and KFENCE.
-
-Tomas Paukrt (6):
-  crypto: mxs-dcp - Do not submit an empty bounce buffer
-  crypto: mxs-dcp - Register only the hashes with a software fallback
-  crypto: mxs-dcp - Do not map the bounce buffers for each transfer
-  crypto: mxs-dcp - Process AES requests without a kernel thread
-  crypto: mxs-dcp - Keep the state of a hash in the request
-  crypto: mxs-dcp - Reset the block after an error
-
- drivers/crypto/mxs-dcp.c | 1272 ++++++++++++++++++++------------------
- 1 file changed, 686 insertions(+), 586 deletions(-)
-
-
-base-commit: 33ef9b450225bf0e6d6578849a4491476db4c232
+diff --git a/drivers/crypto/mxs-dcp.c b/drivers/crypto/mxs-dcp.c
+index eb6170b90deb..0034be2be359 100644
+--- a/drivers/crypto/mxs-dcp.c
++++ b/drivers/crypto/mxs-dcp.c
+@@ -1178,6 +1178,12 @@ static int mxs_dcp_probe(struct platform_device *pdev)
+ 	/* Register the various crypto algorithms. */
+ 	sdcp->caps = readl(sdcp->base + MXS_DCP_CAPABILITY1);
+ 
++	/* The core needs a software fallback for each hash. */
++	if (!IS_REACHABLE(CONFIG_CRYPTO_SHA1))
++		sdcp->caps &= ~MXS_DCP_CAPABILITY1_SHA1;
++	if (!IS_REACHABLE(CONFIG_CRYPTO_SHA256))
++		sdcp->caps &= ~MXS_DCP_CAPABILITY1_SHA256;
++
+ 	if (sdcp->caps & MXS_DCP_CAPABILITY1_AES128) {
+ 		ret = crypto_register_skciphers(dcp_aes_algs,
+ 						ARRAY_SIZE(dcp_aes_algs));
 -- 
 2.43.0
 
