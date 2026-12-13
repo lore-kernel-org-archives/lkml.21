@@ -1,67 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.12.242.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797156263;
-	b=c0GQMNvE77NUXPBMM7UjeIeL7aNHMM8O4cSwqWTWUO/X3AM7IS0ecKpRIRUWvgund9B+
-	 nXCzGIHaDELnxj8FhZt/No6DQSXFoeO83IvMPAte2Pv0bHkzLPbvvtBKot445Z9ma3+cM
-	 /U1XmYhUmlw6NuLPq58cJN7nmp2SYoWZnGE7Hiwv9HJQAdd/+7BR4P4wNSz/1xtGv27Gl
-	 zwWwgDvJvjf+tICrZtcu70rOXZRIGM/8dnz7ASuLqAdufCkfUkqsxq2i9rB6Qc7JZ1my+
-	 uzdFPhneOF9lD57arKYaSHKnpZDtnccct+TrhWxyGofkirlLu8OA16LfTVmynEQdHYA==
+	t=1797156274;
+	b=LD0RonuN5y4+Vdr1yoRc7Ilf0Oh/XXLZTLJNSJyV8/r3ecpj5N3/crlhfSMKV6FNLYlJ
+	 tgpF9EbI/TUWEZKL9nT/j8gUptXp5FLxX3bSaZF2RjQ/qd3eNaLpjDTrDeooiy+OIgUTS
+	 njeGhbks/IDZTj7f+ydrhc6EhGA6xB2auzqjmND86RxTt97x950+RfHutqHqGDRHsgahY
+	 DCe+yH8HBriS8XKbFizRW/+M1kEcAP40Ewzd1aQsG8Nc4xHl7lGpi6Y33ekeDqepR77Hr
+	 9PGF4dSSPw92MZXgD96gTmJe9Gybw83h5NyfAdoNvHmxVH5wjW2l8VaCbW/pRhwWb+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797156263;
-	h=DMARC-Filter:Received:DKIM-Signature:X-ME-Helo:X-ME-Auth:X-ME-Date:
-	 X-ME-IP:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797156274;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=TwbE6PuAnLp/GJVaEK0s3gtAAC6HqPCysKDFP3TPfeY=;
-	b=xyGuE0enwvi5ciQzugGekMGEyr2OSlhMOUmRA1oGr8uSpIRa8j1E9+mk7j5o5zldBN5N
-	 tbANezTWES9BX+qLtjaYwbtb7PtSCOviWoC4R0yJq1slUSFEbaQLMO2zqu3Oxc06DW4Q+
-	 Gc9/lV3D3vwASBDeYI0dz6zgVCGSY0Pnd9MfgVEA5GWmFsbdMRA/NFOV8kfdbUFUwQYAI
-	 M5TavQe73qC5F3jnX3k4s7U3Pr0Uv9x1++7kXSv5ImBizpn6UaJpouwuHyUe9mnkU7IaP
-	 8oL2Ye5j7BFIEbi2JffxwuCzUSsU0S2ZD6WXieeRB3y+6k6AryQCtpNz9HzCOjXkjkg==
+	bh=fEHu3EFj+2vleo5GHy9pTj1R9ogVw6A9hEBZvSenS6Q=;
+	b=bUYBntwF/KrcY1E8IFbjAawLfYDF0uEQOYaOSTgvBX6Db4TF2LIFc8SxCSBm9gKEDxvK
+	 CMurdJiRzXr69xP5F5tDsF1CThYEtemQHqRx5NeYo/n0oUS540Kbz5QguHCtIDmFOIc3J
+	 CEXrTvEmU8bjsOPkS/p1ywDpe5hE1vJR8B6ljFmhlG2EVL2TBsT1w6Aoo/+Y2qUJxp4aN
+	 5iCmekTL08Yf1VDBgSNbsSq3rMvsxZ+6MoS35rp9Bn7H/vCHDcUiqprY+f88bMsBPJVix
+	 oFGdo0DrTgW4c5kbZsPr3MNaAXIaAEXOECGLOAraHnzfMd/GZwitRv3zPae0HsdLwEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wanadoo.fr;
-	spf=pass smtp.mailfrom=wanadoo.fr;
-	dkim=pass header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=NFZLvT3o;
-	arc=none smtp.remote-ip=80.12.242.72
-Received: from smtp.smtpout.orange.fr (smtp-72.smtpout.orange.fr [80.12.242.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D187D606A327;
-	Sun, 13 Dec 2026 10:04:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D187D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wanadoo.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wanadoo.fr
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=e5MDBRMr;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DDCBC60A2635
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 10:04:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDCBC60A2635
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=NFZLvT3o
-Received: from device-42.home ([IPv6:2a01:cb10:785:b00:9f13:a1ff:dc18:901b])
-	by smtp.orange.fr with ESMTPSA
-	id cgRBxxSzyx3ghcgRBx0U35; Sun, 13 Dec 2026 11:04:13 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wanadoo.fr;
-	s=t20230301; t=1797156253;
-	bh=TwbE6PuAnLp/GJVaEK0s3gtAAC6HqPCysKDFP3TPfeY=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=NFZLvT3oOWLKwljid1WrIf3CdKkWzDaxKxTlRzKSQpzRJXXWL87GEI78b34b075E7
-	 /0+H1heD6wkUZ0ombfcAnH/9RYve1dXCUvP3GjLb6xau1neFlKymDNUoUPHR0D7S/q
-	 1Cc0073fTxPbs5nfoPXFCbK83vTBqOSwzaLqzuMqiIQXVpEbVPKryHtUaHKgXpHifd
-	 hAcCGBORS4iV0jhc3oUdtGiSwg2N8/E4RL2ygRCU2/Zp7v0+5pM9XSM1tgWhqi+rJ8
-	 AvqUp16RCsinEz4SqS7jucWqBuJ/sI2pn49aTUd1T/q1gPJMcZOVRalE2nBknpD7rD
-	 ixNzle7EHTIWA==
-X-ME-Helo: device-42.home
-X-ME-Auth: Y2hyaXN0b3BoZS5qYWlsbGV0QHdhbmFkb28uZnI=
-X-ME-Date: Sun, 13 Dec 2026 11:04:13 +0100
-X-ME-IP: 2a01:cb10:785:b00:9f13:a1ff:dc18:901b
-From: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
-To: Ming Qian <ming.qian@nxp.com>,
-	Zhou Peng <eagle.zhou@nxp.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	kernel-janitors@vger.kernel.org,
-	Christophe JAILLET <christophe.jaillet@wanadoo.fr>,
-	linux-media@vger.kernel.org
-Subject: [PATCH v2] media: amphion: Constify struct vpu_inst_ops
-Date: Sun, 13 Dec 2026 11:03:59 +0100
-Message-ID: <afb720c9218bc79ddd8d964e6197c9909f24ea87.1797097197.git.christophe.jaillet@wanadoo.fr>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=e5MDBRMr
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BFD441650;
+	Sun, 13 Dec 2026 02:04:30 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 977B43F7B4;
+	Sun, 13 Dec 2026 02:04:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797156273; bh=7Y5lTbgOsdGINdTEHwjNROdpg9HD7x62DJfA2bNpku0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=e5MDBRMrw6k6knsGAvmiIgQQaHcggzZ0GLZc4MnaF9xXgAKXMqyxEOr2TnjL6fcrL
+	 alqZyImPZapb2Vlt9DJ9dGEu8SyX3aCPNaGSIFi7w9nnxBbp/fROfmDLKJMbI1g8/T
+	 dIdNrg3th8XdgBZVXdebHkMpGRXe1d5zplqMF/yo=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: nd@arm.com,
+	Jia He <justin.he@arm.com>,
+	Sascha Bischoff <sascha.bischoff@arm.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev
+Subject: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a separate lockdep class
+Date: Sun, 13 Dec 2026 10:00:41 +0000
+Message-Id: <20261213100043.741587-2-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261213100043.741587-1-justin.he@arm.com>
+References: <20261213100043.741587-1-justin.he@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,78 +76,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-'struct vpu_inst_ops' is not modified in these drivers.
+For a GICv5 guest, kvm_timer_vcpu_put() takes the host timer IRQ's
+descriptor lock under the runqueue lock. The descriptor shares a lockdep
+class with device IRQs. An affinity change on a bnxt IRQ can queue
+notifier work under its descriptor lock, closing this cycle in lockdep:
 
-Constifying these structures moves some data to a read-only section, so
-increases overall security, especially when the structure holds some
-function pointers.
+  rq->__lock -> desc->lock -> pool->lock -> p->pi_lock -> rq->__lock
 
-On a x86_64, with allmodconfig:
-Before:
-======
-   text	   data	    bss	    dec	    hex	filename
-  96168	  19184	     64	 115416	  1c2d8	.../media/platform/amphion/vdec.o
-  57253	  10056	    128	  67437	  1076d	.../media/platform/amphion/venc.o
+The timer PPIs have fixed affinity and no IRQ thread to wake. Give them
+their own lockdep class in kvm_irq_init().
 
-After:
-=====
-   text	   data	    bss	    dec	    hex	filename
-  96392	  18960	     64	 115416	  1c2d8	.../media/platform/amphion/vdec.o
-  57477	   9832	    128	  67437	  1076d	.../media/platform/amphion/venc.o
-
-Signed-off-by: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
+Fixes: 9491c63b6cd7 ("KVM: arm64: gic-v5: Enlighten arch timer for GICv5")
+Signed-off-by: Jia He <justin.he@arm.com>
 ---
-Compile tested only.
+ arch/arm64/kvm/arch_timer.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Changes in v2:
-  - Shorten paths in the 'size' output to please checkpatch and patchwork
-
-v1: https://lore.kernel.org/lkml/61bc20c9258bca9ddd8d964e6197c9939f21ea87.1797097197.git.christophe.jaillet@wanadoo.fr/
----
- drivers/media/platform/amphion/vdec.c | 2 +-
- drivers/media/platform/amphion/venc.c | 2 +-
- drivers/media/platform/amphion/vpu.h  | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/media/platform/amphion/vdec.c b/drivers/media/platform/amphion/vdec.c
-index 75808482d090..1d8c2da58c5d 100644
---- a/drivers/media/platform/amphion/vdec.c
-+++ b/drivers/media/platform/amphion/vdec.c
-@@ -1878,7 +1878,7 @@ static int vdec_get_debug_info(struct vpu_inst *inst, char *str, u32 size, u32 i
- 	return num;
- }
+diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
+index b2c5ba499aa5..6cd1f23f7017 100644
+--- a/arch/arm64/kvm/arch_timer.c
++++ b/arch/arm64/kvm/arch_timer.c
+@@ -1364,6 +1364,8 @@ static void kvm_irq_fixup_flags(unsigned int virq, u32 *flags)
  
--static struct vpu_inst_ops vdec_inst_ops = {
-+static const struct vpu_inst_ops vdec_inst_ops = {
- 	.ctrl_init = vdec_ctrl_init,
- 	.check_ready = vdec_check_ready,
- 	.buf_done = vdec_buf_done,
-diff --git a/drivers/media/platform/amphion/venc.c b/drivers/media/platform/amphion/venc.c
-index 2ba4ae20f829..8b89d1ff76e4 100644
---- a/drivers/media/platform/amphion/venc.c
-+++ b/drivers/media/platform/amphion/venc.c
-@@ -1242,7 +1242,7 @@ static int venc_get_debug_info(struct vpu_inst *inst, char *str, u32 size, u32 i
- 	return num;
- }
+ static int kvm_irq_init(struct arch_timer_kvm_info *info)
+ {
++	static struct lock_class_key kvm_timer_irq_lock_class;
++	static struct lock_class_key kvm_timer_irq_request_class;
+ 	struct irq_domain *domain = NULL;
  
--static struct vpu_inst_ops venc_inst_ops = {
-+static const struct vpu_inst_ops venc_inst_ops = {
- 	.ctrl_init = venc_ctrl_init,
- 	.check_ready = venc_check_ready,
- 	.input_done = venc_input_done,
-diff --git a/drivers/media/platform/amphion/vpu.h b/drivers/media/platform/amphion/vpu.h
-index bfd171a3ded4..780fe9251599 100644
---- a/drivers/media/platform/amphion/vpu.h
-+++ b/drivers/media/platform/amphion/vpu.h
-@@ -256,7 +256,7 @@ struct vpu_inst {
- 	unsigned long cmd_seq;
- 	atomic_long_t last_response_cmd;
+ 	if (info->virtual_irq <= 0) {
+@@ -1374,6 +1376,8 @@ static int kvm_irq_init(struct arch_timer_kvm_info *info)
  
--	struct vpu_inst_ops *ops;
-+	const struct vpu_inst_ops *ops;
- 	const struct vpu_format *formats;
- 	struct vpu_format out_format;
- 	struct vpu_format cap_format;
+ 	host_vtimer_irq = info->virtual_irq;
+ 	kvm_irq_fixup_flags(host_vtimer_irq, &host_vtimer_irq_flags);
++	irq_set_lockdep_class(host_vtimer_irq, &kvm_timer_irq_lock_class,
++			      &kvm_timer_irq_request_class);
+ 
+ 	if (kvm_vgic_global_state.no_hw_deactivation ||
+ 	    kvm_vgic_global_state.type == VGIC_V5) {
+@@ -1401,6 +1405,8 @@ static int kvm_irq_init(struct arch_timer_kvm_info *info)
+ 	if (info->physical_irq > 0) {
+ 		host_ptimer_irq = info->physical_irq;
+ 		kvm_irq_fixup_flags(host_ptimer_irq, &host_ptimer_irq_flags);
++		irq_set_lockdep_class(host_ptimer_irq, &kvm_timer_irq_lock_class,
++				      &kvm_timer_irq_request_class);
+ 
+ 		if (domain)
+ 			WARN_ON(irq_domain_push_irq(domain, host_ptimer_irq,
 -- 
-2.56.1
+2.34.1
 
