@@ -1,58 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797192370;
-	b=WhqFxcEZwJVYQ4TjdJqTCwFXyIO1jN2ObksWxTavWX26fsYTTfGglMPXxQB9cuOSzGIa
-	 rgCW3JzVxhxCrmHdOGjXT50pfD5AAhfnuUTPgrnbtPZqinvs4nfMicfUd3K+sqoK8/9i4
-	 no72A6gifQ16xx2Dvg0ZRpC98u0nbNvpAsCziLEkbAMN7vobtgHjkhRrUiEkNd6OjNEgN
-	 m21JyD6oV0gL4S/5P2k9BDGP3rKRGMyvGAdKNpc00QIG3GzzUY8b4r4DeCyXwrqCCxkLA
-	 5yXH/RGZ/jukxFOXX6cVNK0uIuL26m+mVUeM6vcyct43QEdLSKRoRbFPBL+yWy0iHlw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797192370;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=eGnlT3NSxJx4bbNP90aw0ACEiQ7Ubu2L4vZHdFrvKYM=;
-	b=iKeJ8GloTnyoq6qC59+3yKAujEMlJWc3ZvHQ922UuIs1piaHGW7U0zDnQ+WKQL8vBPQU
-	 2b5nFna48ILpZsDXjN7aSGZABjQB9zd7vC8SNNl/f2+Jb9HhqzcrBTsB7X/khCG6lxpPQ
-	 XHpidAUtUrkI6EXaRFljGCH1Oo3+Oy6Pd9MGsjot8Gtvat0wQFK1+7mGOvdke3SUO/xGV
-	 XSzyWCdttggeTrKSukmX0RJDiyYzxesaKCBRICu0w79+0i1O6CQdfRDyBk7go2X5B1qiY
-	 NEcue4XRPh2PizUOELS6m7UzPLXv9EpH5gU2MVPc11fMQjfIDQygIl/kpJuAY8uz6JQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfsoySzH;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797192485;
+	b=0KNeaQGPIkGmz+5bXbkPTZGGyeJUA44/sVu7QBpvJDjs6qSVwPfchqLcTRTbqv077GIb
+	 0LxFmxFyaVZznL03qdMAxSqfTJ2Pc2g0nMwzNziF7h4J3Av+hYMmEaJPZ1PX0Let8KyRe
+	 raQ9AWhSF52rry2+KipNtKyT3+QcvUr8aQnGZcG6nIht91VkqGdt/7isk9YcBLDhgvMVy
+	 23SVX1zunGUbsH9nmBvbBK7oV/t+FkrKwy/DOaOqzoCzHETtn8euL6/i072h075K5ebVK
+	 4KDF9nexGQlr2cHtvogGZHTDSiSOKAFe6th6Y2oQqszE+8jvImc3UNCLW02iHIrbJow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797192485;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=j+ZJi9V3Sq5KBVZOTjfldpHUisqeUtcOfYZpQTDhmuI=;
+	b=BN+zIbPuzAKjUrazUv/j6yCTEAnqEAckFvvZDPnrEydK0VDI5rr6VZES3/YUSxKWxQWW
+	 jyjWQUI3uX1pJumPv4Tf7cjwfJeADdSPO5pKqhNthnirmbvweG0AWpr45WzzkAck1IEud
+	 kXiNw9dRT6SdQsFj/bxTYDYjYZFspyz4bavQxnhVmpoZz9C5WHnoLAnXjTAC5Rb7orp3h
+	 Ox/tm3YsU5G3WtD1WRBMUaqDtDfgYN926yUJ7k+8pKIVBYypBLu6MR+B5fxc1Jy1OH5j6
+	 Zm2CUxSXFbDnde5zx/OgH4dwBFnLGaIgZJmkpadujn6Lj2jUInFkowGRBy1Wr52V/NQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6zCeTys;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3306606A31D;
-	Sun, 13 Dec 2026 20:06:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAAFB606A31D;
+	Sun, 13 Dec 2026 20:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfsoySzH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 270161F00936;
-	Sun, 13 Dec 2026 20:06:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6zCeTys
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797192485;
+	b=DDWjfbp7VTycY6Sbe1LZtSK9jll2t7U2NzGViy3sJb341QWTRisZrIkCPhUmrrttAuh9
+	 TX3xgnyMAF9ks5dENSuhg4iz8ht/3ijLeoymVCDeenTgyYWw5mF48RAYNeh9/DzJaoTvw
+	 KOpoGjKs9jS9rJIQAuuOofc+/+04tJIc8l7TFKenOsdY5jb7jMJDrgR9Cuqop97rWOhul
+	 vD1b5o6HkCaS2ijEZDsbAjGHlS1eBjP1rVxmv1YQVulbpE0AZFSOpdOoXwEljNTviTuon
+	 xuiySNUaAcy3PYj/reTNjpeAwgsMMVbb4oyYPHaRiSVcw/QhRoAiZX+JNJbh01wx8Yg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797192485;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=j+ZJi9V3Sq5KBVZOTjfldpHUisqeUtcOfYZpQTDhmuI=;
+	b=Wy6QCMKZmCQnCp3GxCfjOyZppc2UkiBMIVfNmGKUOTpwKFkXRoXWmBzAYe3j9kGFqcv2
+	 poH6C+5yirYZPsmpGlhod4zibFyabWRRoUsnI+BL4h+r5JvXkEKM2RG9qDZuvI11TgamU
+	 PGIZD1PqyEI9QIdCmBUYUNgOHgsyJJAkGUZrTS1Yz5RYVuoH0OgHQm+AGnjNW3PpUUF7a
+	 nb3B0jW5UDLQjt1zelPvfYAU822nVh/ODrcaWelVuFFZq5TNu/pRaN8UengTrzFO+5CDc
+	 LC7WGUbdJwlnUcpRVNrykE7nQUxYnEOQf3zP2hnDIP/f9xBxJ7ZxOPgkFjmEOjiYKDw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E292C1F00936;
+	Sun, 13 Dec 2026 20:08:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797192369;
-	bh=eGnlT3NSxJx4bbNP90aw0ACEiQ7Ubu2L4vZHdFrvKYM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=jfsoySzHlTJ46Wh0Odln/yZpNYSaHrwm9oSdp2SD54fmTdgUrqHoDcITvudy3FNmE
-	 5bk3WAnMz1ptp0P2oSqBYUqV/GBe5aG74FMExPPFthPhrsGhRxoazOzIcU+ZnIs41R
-	 lMCRACYT7IKNWcjOejpL4eAvZ5zTR6gnQdoItL5uDT5523PUDpd+c4IDss4qGyvWV/
-	 EZN0FDb/hiJiJAdyxqbXEP2ESeKKFIiyVrDh85ZTtilpfkbTl/lQSnLTX4P1dAtmL1
-	 lxVFRFldjTLvreXAEHl22kwkdlzZ5XUeeaPY64gdUv0tBN0ERAcfzgdUVcM0ntq47k
-	 6ZmwldVfvf9DQ==
-Date: Sun, 13 Dec 2026 20:04:56 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Jaakko Koivisto <jmatko@utu.fi>
-Cc: Andreas Klinger <ak@it-klinger.de>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, <linux-iio@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v3 0/6] iio: chemical: sgp40: add functions for serial
- number readback, self-test, and heater control
-Message-ID: <20261213200456.69f78940@jic23-hlaptop>
-In-Reply-To: <20261210133756.1122466-1-jmatko@utu.fi>
-References: <20261210133756.1122466-1-jmatko@utu.fi>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1797192485;
+	bh=j+ZJi9V3Sq5KBVZOTjfldpHUisqeUtcOfYZpQTDhmuI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=I6zCeTysjLCghyg/tcIVIYZVofeQ3OJ8/tZcoBzym78J5oQwIyWI14rxN8O0G3VcI
+	 0hAwsg5XJmR83xhXQ4EMIkoE9iEehlOj/ZA/ssxIX8fWGa6zfyuqXe/C7zxlwDcLsB
+	 YRSeycLOBpfCHpvQZ8EqDgtMSbTno6M52VAocYLJ/ueZHsNtOLJ11tZBTcr5EdXyZk
+	 J+7T8Zbs80FgTYZz8oSG2Y0x9oSjG9YLLPeQCZ788qJplj6XumAMR6/4pcotsaQdoL
+	 9UhaNReQsvSQkPdrrzZDmokmsy3DvJL2JPPJ/f3EYxukDcKGq1Vn6g6dUxMxsxeuee
+	 Ylv3ad0Dezn7w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 68A6553674;
+	Sun, 13 Dec 2026 20:08:04 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Date: Sun, 13 Dec 2026 20:08:00 +0000
+Subject: [PATCH] serial: meson: Restore the port after hibernation
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,66 +82,131 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-b4-meson-uart-pm-v1-1-af88955dc669@iav.lv>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MTQqAIBBA4avErBtI7f8q0SJrqlmooRWBdPek5
+ bd4L0IgzxSgzyJ4ujmwswkiz2DeJ7sR8pIMspC1kEKhLtFQcBavyZ94GNRtJTu1lFo0NaTs8LT
+ y8y+H8X0/DVjCjGIAAAA=
+X-Change-ID: 20261213-b4-meson-uart-pm-b85293d4b176
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ linux-serial@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3282; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=f3k/Sp+/7McplGhM5HUwts8YZ5e1nez6+fDbfN9ORxY=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNlyv5UNv/nYnkz6IJWUtbnAgvGmsuR1nn+WL4yV9UKrt
+ MtWM+Z2lLIwiHExyIopskw4pHErY8nVv/4e5g9g5rAygQxh4OIUgIl0+DAy9NzfOj+5suhZX2fS
+ /D1rIiI+eKpH9uZkvM3vNV3GnHJiOiPDlJJnTz7wvWapqyyqLVW6eGyffoO2pr6R1IFEwWLZ/QF
+ sAA==
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
+Reply-To: iav@iav.lv
 Content-Transfer-Encoding: 7bit
 
-On Thu, 10 Dec 2026 15:37:50 +0200
-Jaakko Koivisto <jmatko@utu.fi> wrote:
+From: Igor Velkov <iav@iav.lv>
 
-> Add commands for getting the Sensirion SGP40 VOC-sensor
-> serial number, controlling the device's internal heater,
-> and running the device self-test.
+meson_uart has no system sleep callbacks, so after resume from
+hibernation the UART registers stay as the kernel that loaded the
+image left them. On ODROID-HC4 that kernel does not open ttyAML0:
+AML_UART_CONTROL has RX_INT_EN and TX_INT_EN cleared, and
+AML_UART_MISC keeps an RX interrupt threshold of 15 bytes, which the
+driver never sets. The console prints, but input, SysRq included, is
+lost.
 
-> 
-> Replace the manual mutex_lock()/mutex_unlock() with guard()().
-> Simplifies the locking patterns, making it easier to add new mutex-guarded
-> variable 'heater_enabled' in patch 6. Extends the lock to cover i2c
-> communications with the device.
-> 
-> Include missing header files as per include what you use principle.
-> 
-> Fixes issue with converting all i2c errors to EIO in
-> sgp40_measure_resistance_raw(). Included in the patchset as it was found
-> due to reviewer flagging the same issue in the v1 patches.
-> 
-> Changes in v3:
-> - Included missing header files. Separate patch was added for header
->   files missing from the original driver, and headers missing from
->   patches 3,4, and 6 added into respective patches.
-> 
-> - Added Reviewed-by tag from v2 review to patch 1.
-> 
-> - Use local dev variable instead of data->dev in sgp40_get_serial_number(),
->   sgp40_turn_heater_off(), and sgp40_execute_self_test().
-> 
-> - Use reverse christmas tree order for local variable definitions.
-> 
-> - Changed back to use dev_err() instead of dev_err_probe() in functions
->   which are not called from sgp40_probe().
-> 
-> - Use scoped_guard() instead of guard()() in sgp40_calc_voc().
-> 
-> - Added blank lines around guard()() statements.
-> 
-> - Fixed missing newline in sgp40_turn_heater_off().
-> 
-> - Replaced unnecessary sysfs_emit_at(buf, 0, ...) with sysfs_emit(), and
->   'if (ret < 0)' with 'if (ret)' in serialnumber_show().
-> 
-> - Split several long lines (checkpatch warning lines over 100 chars).
-> 
-> - Link to v2: https://lore.kernel.org/linux-iio/20261102091258.247402-1-jmatko@utu.fi/
-> - Link to v1: https://lore.kernel.org/linux-iio/20260918134019.1101308-1-jmatko@utu.fi/
-> 
-> Jaakko Koivisto (6):
->   iio: chemical: sgp40: Do not convert I2C errors to EIO
->   iio: chemical: sgp40: Add missing header files
->   iio: chemical: sgp40: Replace manual locking with guard()
->   iio: chemical: sgp40: Implement get_serial_number-command
->   iio: chemical: sgp40: Implement execute_self_test-command
->   iio: chemical: sgp40: Implement turn_heater_off-command
-> 
->  drivers/iio/chemical/sgp40.c | 270 +++++++++++++++++++++++++++++++----
->  1 file changed, 245 insertions(+), 25 deletions(-)
-> 
+Suspend and resume the ports with uart_suspend_port() and
+uart_resume_port(). With no_console_suspend the serial core resumes
+the console with set_termios() and start_rx() only, so add a
+start_rx() that writes AML_UART_MISC as startup() does and enables
+the receiver and its interrupt.
+
+Tested on the ODROID-HC4 console: input works after 5 of 5
+hibernation cycles with no_console_suspend and 3 of 3 without it,
+0 of 4 before. s2idle and deep pass, 3 of 3 each.
+
+Signed-off-by: Igor Velkov <iav@iav.lv>
+---
+ drivers/tty/serial/meson_uart.c | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+
+diff --git a/drivers/tty/serial/meson_uart.c b/drivers/tty/serial/meson_uart.c
+index 03faa39de51a..7cfe8acbbbe2 100644
+--- a/drivers/tty/serial/meson_uart.c
++++ b/drivers/tty/serial/meson_uart.c
+@@ -122,6 +122,19 @@ static void meson_uart_stop_rx(struct uart_port *port)
+ 	writel(val, port->membase + AML_UART_CONTROL);
+ }
+ 
++static void meson_uart_start_rx(struct uart_port *port)
++{
++	u32 val;
++
++	/* A hibernation restore leaves these as the boot stages set them */
++	writel(AML_UART_RECV_IRQ(1) | AML_UART_XMIT_IRQ(port->fifosize / 2),
++	       port->membase + AML_UART_MISC);
++
++	val = readl(port->membase + AML_UART_CONTROL);
++	val |= AML_UART_RX_EN | AML_UART_RX_INT_EN;
++	writel(val, port->membase + AML_UART_CONTROL);
++}
++
+ static void meson_uart_shutdown(struct uart_port *port)
+ {
+ 	unsigned long flags;
+@@ -516,6 +529,7 @@ static const struct uart_ops meson_uart_ops = {
+ 	.start_tx	= meson_uart_start_tx,
+ 	.stop_tx	= meson_uart_stop_tx,
+ 	.stop_rx	= meson_uart_stop_rx,
++	.start_rx	= meson_uart_start_rx,
+ 	.startup	= meson_uart_startup,
+ 	.shutdown	= meson_uart_shutdown,
+ 	.set_termios	= meson_uart_set_termios,
+@@ -805,6 +819,23 @@ static void meson_uart_remove(struct platform_device *pdev)
+ 	uart_unregister_driver(uart_driver);
+ }
+ 
++static int meson_uart_suspend(struct device *dev)
++{
++	struct uart_port *port = dev_get_drvdata(dev);
++
++	return uart_suspend_port(meson_uart_current(port->private_data), port);
++}
++
++static int meson_uart_resume(struct device *dev)
++{
++	struct uart_port *port = dev_get_drvdata(dev);
++
++	return uart_resume_port(meson_uart_current(port->private_data), port);
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(meson_uart_pm_ops, meson_uart_suspend,
++				meson_uart_resume);
++
+ static struct meson_uart_data meson_g12a_uart_data = {
+ 	.has_xtal_div2 = true,
+ };
+@@ -846,6 +877,7 @@ static  struct platform_driver meson_uart_platform_driver = {
+ 	.driver		= {
+ 		.name		= "meson_uart",
+ 		.of_match_table	= meson_uart_dt_match,
++		.pm		= pm_sleep_ptr(&meson_uart_pm_ops),
+ 	},
+ };
+ 
+
+---
+base-commit: 9fad79584d4dfea535eb3c43a83d2ed639a6537f
+change-id: 20261213-b4-meson-uart-pm-b85293d4b176
+
+Best regards,
+-- 
+Igor Velkov <iav@iav.lv>
+
 
