@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150901;
-	b=LC/AhoelV+jQcUsEtgEQbbekseHlyVCTGR/faYSzAmcoLQJhsDryumoz4botTLmIVmya
-	 Q3jdUtNhJlGWn+xRCy97vmoURkvSnyTHgfJQsh+39FDxtcwvT5iB/JtI8Oi73tCJ9snfC
-	 CtCcyG3cAVBTpW53/W72McsCCrXxPrvGkwus+Ks4xe8EO/3qBNy9oMSmCnINocXz9exPf
-	 oBrd/Ed83Ly3j8ghAL78Guy8Bri7PfZxPw9Ataj+oz3ggBi4oGqyS18owL+80ak108cAf
-	 +Rc09hl/wS6JuZD8T2sPIwlCiGJdsE1LWPT8juxcxkVAEfVSFNl/0QqLpnJh+ilpLUw==
+	t=1797150882;
+	b=sLWRJIOCF6E8488H3XXVDDXrwIoJHCj9L13ng9zwA9pM29pdcgMoPKfT2Se1PT2yyceQ
+	 nNJNfabRKVLKAdaAX8SlHmihI3ZfL0eU3ryPUqJFEQqIV2WSTwsCnSLxM7a5W55v7QQkA
+	 H//4/4pkQqm2KhASHz+kXVPAjKqYsu9mazx/tNH11GzG3CUuzASdJ2wwgQnWsZg1oVDQA
+	 mjRjqJx0hyjUnURLhl0KLiW2G3OmYSt4EdDBMK6JpY/cL5B5LWnQRNGl85zq1MicvyY19
+	 gct1nkQ5/bmDQphvtOjji9fXGl/nIyFOJvKZBREuzjcRErW4ySII115bxmKjW21Pm+w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150882;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XIerNJSzUK4dgyAyopvmdtEhfoZdhQP54BtefgtzVxk=;
-	b=19NuHzGOGqyWMlY97xpHg1zAvkaR5aGB2TI9YbwJdBlvCF+nt6BBMUa8I6X1yTjOHlDJ
-	 1oKEm7HOYglnNqYzwKd8LFDHLrDIY6u0An8cog4HZlLisYjqUsc53cpS3+p4oLFeTWmz0
-	 onnYBXrcRZwqSM4S844Um8s4eF3lP0vXqCFuBSe6TZxGhKpN5F1Sz+kMDcj6cTwvjTiQ3
-	 7bfsC1+uFq6IsFp6NJKqhmcbCBIafMM9Plw3cD0HXlxvsVQOys7F3A1UDRt8FUFM/aloK
-	 V1v52PCfeEhZk9WYqAmXl/In/ri0gXHZa4twI8TsOKe1ZvO3OV/kMzFnd9KKeKn2evg==
+	bh=DOO6vQclsxt2SnOWFUCkishAUXXaoJxX68e/wpVE9xg=;
+	b=wLUL2hY2nOKe9sI9hpuU7ok+T/lrfMyYmJ6Ha4h+aXLlWH7d0kdMBedoy+eWMpHkG3yW
+	 UdD4IPbBWfHgnNDqEXe7y9LftCgdx49bCDNrZVxp5knfj2IE1P8nhBuzbuCObv8NHjg1P
+	 DVesitcv4XRrZFlamKkCzvQ+PjQotmZPXuVE7F0VJHNfBTO/JnFt4jGhpiWXwr1xEZgR3
+	 /p+XrIRcMGFWiDB+8wRKpUa8kH3RAO5FfQVt2DdCoNSAu0gw2TITRPnqkxv1Q/rZLVNO9
+	 6JFMQiki4QCxY07bFTBgsyJGsNXzFpU+1Xq2OPu56CJltzMkpxZiZ3AH6cwFPdqcUFw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oP8F6apz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGd6GAio;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADAEA607B557;
-	Sun, 13 Dec 2026 08:35:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B8A760A6F6D;
+	Sun, 13 Dec 2026 08:34:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oP8F6apz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGd6GAio
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150901;
-	b=XvEvHfhPMBew/XYLNaj0bBEW6NvkU8HKr9QUOgB4jI8QXIbB7EOG2NnFbzJJh3ydLZKi
-	 4pBkcP4m0tZOlaWs4jnMGOnrTOw7l0jfzD3ByjhqRwWt+64M0Y+Mr+EcioNsFTiHVSFe4
-	 8ynKSRIQe0AZDsim2ccxnxuHCs+wj+v10FUCJbJGq5NzIES23vJnYS/MkMwcnztw2mV72
-	 ZMSJ07xP24vrFotOpVq8dwBUZ6K+bXAf4Pi9XavH+cCO/dtaOSYb3Tvee9gY3tPc/fSdk
-	 lRFsv2lcTUdgKyOJ+0bazc3hY4hiIOyhZs+FHanZZ2h3BgLH1tOxfZFCxJUgwHLEOuw==
+	t=1797150882;
+	b=KWzUCnoOeqywC7F6VEf6KKSa9t7+sRjMJ9aripCgr1e96EbKfLja1MW/FmDKQnvmpxy2
+	 ZtzSEBJhJ++Boknn43CfwgNo8Hrz5+oseJ13QxPFyTxD/GKmpPQbj9tJ/ldHB1dJR+RYR
+	 Z7LoOGusR8ys8dn8BfRFQb+TXkiZJ5/d3y0D+gXVPm9KmGe3aphvf5EfQghSe2Pglqgcq
+	 3PKAcCbdD4UtFJWTyRe4Wy3FT51KpplMhgGSG2HBHDUZkMYG7JFKMW+LXnqn/WBmjoMrs
+	 sqYfkv6JXRA0bFpDESF4RhVaiLAt6xgcIEj2OTn8f/nkz61x2ZRbPTl8cH8aN42VvkA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150901;
+	c=relaxed/relaxed; t=1797150882;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XIerNJSzUK4dgyAyopvmdtEhfoZdhQP54BtefgtzVxk=;
-	b=NLpsVEWZuSDGxoanLboFW58eiB4lbZG7Sz5KElop2jPmbS2G3JinaKsTFjaG83zPP2vC
-	 grMVgIE4VzN8/Ssle1UY9F2u9UKMYMrg/C9Q2GfvOQoOr3jesiw6uj1asn1luoxmwWXO1
-	 wk0mFmqVB9SivaOFkK508PM5sRjfjhGli+wgWdCESBozUHiOcKhKBiViYrHcwZtDQ6lqV
-	 iNj0pHHg/TZwPXPSEtZohbXFr3U7VKXXK/lQ45MEcer4ev4rIirl0C5onIuRxFAHdu+bZ
-	 M246aN3XS63Sj+ERXT+/E6o5F8+GBJkXvyXy/XuHt3gtgjkk0m7x+Imcm6fKGGzMU8A==
+	bh=DOO6vQclsxt2SnOWFUCkishAUXXaoJxX68e/wpVE9xg=;
+	b=ja+pi3FNdHfahdTvLfdo1lsfXrgTf543EHGA0k4hqu0Lsd8E7HExYUVwmrblbBUdYlBF
+	 O/US+kzs8/m2ipbohIFlll6agFsXQpYe4ZQgQRNTlIFnREd03ApU2Niz42i5O/n1xY8cd
+	 bBKcsM2Ib+A2COM8EdAOU+WFzB8loEUvL5wj5wyWZWGEAM4w9WIuSLJMzpzfQ22x4TiyH
+	 0QrhJmLdHg5bn4V/t4BdohZ/7Mnilg/oCATUsV9cSJBaTtqbWACFX//YkMJDF10MAQoX/
+	 jypIEtPRh3Z/tVEnbCHrn6LyBH23I0IILChfV4fmHPqrxHiZOIwueMoJjqhYHRT9R0w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 258F31F0156F;
-	Sun, 13 Dec 2026 08:34:49 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id B32A31F01576;
+	Sun, 13 Dec 2026 08:34:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150901;
-	bh=XIerNJSzUK4dgyAyopvmdtEhfoZdhQP54BtefgtzVxk=;
+	s=k20260515; t=1797150882;
+	bh=DOO6vQclsxt2SnOWFUCkishAUXXaoJxX68e/wpVE9xg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=oP8F6apzrRjfQLzdtyrUFLIoEvqoyyMsoPfT9s82DsCo2ShG2dWolBHTe9fwnaJf/
-	 uaRH51nBr9p4z9e22X4ENk9kEGVXR/UjBsqtcTyKMgYJO1AOnMNGYoBhOWFaJyDCCM
-	 zK8X21dY/eWZ4GGLABUuvrs98ItObxeQ64nL/yj+ZyNC/HjR4m9qyCkpRLkHk/xEOE
-	 +XJZFRJX37BJGJl97pQ6pBYRrxUjhjzF9JRsI0DcBczt58L0JNJ4l9HfWULYOljinv
-	 019B60S+4cMsBmSDQTJpymwJ81LgEaHV3zwBLGud3CuMj8RWHDJEaAvGFipnOPO7wU
-	 3URcoCJJiG2ww==
+	b=gGd6GAiouP5YojvQQAXFHLd6wFPL3uZPMguAv7tmLep+E2EBF32267E80VjcBImj7
+	 dEHo5peyJY1xnv11tIkNTJMP/ey8K3GgLnIjdz1UbT70jeWRmug64eDaPOFpsSez1l
+	 sz18EtXD7heFzjaJo/6EMTq7UDplZb2m/s9yOIxpevzpRpcs24IRvCipOFSO5Whj0k
+	 mU73FPxDtZw+1fyTEjVOMBt8yQ5plqojaalSVV3IyauTIYdITR5nWBeXiZ3b0FhBJz
+	 rV5jBf5oHerV33o+6mM8Ua2bJUiGOjcBsmixlDC1lIilSnPQVwOtYePrMTMuE/Hms3
+	 +XjYGbcguMphA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A3E0E533C0;
-	Sun, 13 Dec 2026 08:34:48 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1B7AC5336B;
+	Sun, 13 Dec 2026 08:34:33 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:55 +0530
-Subject: [PATCH 11/11] ASoC: mediatek: Add MT6983 sound card
+Date: Sun, 13 Dec 2026 14:04:28 +0530
+Subject: [PATCH 05/11] mfd: Add MediaTek MT6375 SubPMIC
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,27 +83,33 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-audio-v1-11-686258d9d0d8@yahoo.com>
-References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
-In-Reply-To: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+Message-Id: <20261213-aries-mt6375-v1-5-ec9d2d66f980@yahoo.com>
+References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
+In-Reply-To: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
+To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Jiaxin Yu <jiaxin.yu@mediatek.com>, Shane Chien <shane.chien@mediatek.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ Chunfeng Yun <chunfeng.yun@mediatek.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, 
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Badhri Jagan Sridharan <badhri@google.com>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
+Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
+ linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org, 
+ mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150884; l=7985;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150863; l=10939;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=eTRAQnMYo+SHqHxbn1O0FEZKLL90YCVEla8xpR5/EK0=;
- b=ZqvlZ9XHE0FBkhHSoV/QI/lSNcqCaENe30F2E5tzbr5/rVxRZRPJb7UPYrAbHw7M6gMrTvIwZ
- AkvcbiRKu28B84iPr6ke1fgPN52KVIb3AFXf52sl7t8p+gqOgOvzQ14
+ bh=j1dz/wYmz9pbyyQlIwSDhL9LI9m0UK23mNJDUM9VUFs=;
+ b=Ina/Yptl/M0S6k8sL+3K0qN12c7gdIKkmiH8M/ivZlv0Ze1zzfBTCfSQNjnVI6a2jiKCXtG7K
+ YzXlke64dWpDbiaAISlonnB7yTkehPEEBF/j8YBToQb0cFWXIIscqnn
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -114,255 +120,343 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add a machine driver for MT6983 (Dimensity 9000) boards with speaker
-amplifiers on the enhanced TDM output, which expect four 32 bit slots at
-48 kHz, and analog microphones on an MT6338 codec.
+The MediaTek MT6375 SubPMIC answers on six I2C addresses, one per
+register bank. Register addresses are 16 bit for its function drivers:
+the high byte selects the bank and the low byte the register in it, and
+bank 0xf2 is the second page of the Type-C controller registers, which
+take a 16 bit address on the Type-C client.
 
-The capture links are only added when the board describes the ADDA_IN_BE
-link.
+Add the core driver, which provides that regmap, and the interrupt
+controller for the charger, ADC and Type-C interrupts, and registers the
+ADC, charger, fuel gauge and Type-C functions.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- sound/soc/mediatek/Kconfig               |  11 ++
- sound/soc/mediatek/mt8192/Makefile       |   1 +
- sound/soc/mediatek/mt8192/mt6983-sound.c | 199 +++++++++++++++++++++++++++++++
- 3 files changed, 211 insertions(+)
+ MAINTAINERS          |   9 ++
+ drivers/mfd/Kconfig  |  12 +++
+ drivers/mfd/Makefile |   1 +
+ drivers/mfd/mt6375.c | 259 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 281 insertions(+)
 
-diff --git a/sound/soc/mediatek/Kconfig b/sound/soc/mediatek/Kconfig
-index ff2869641a35..1d9310f6a9f3 100644
---- a/sound/soc/mediatek/Kconfig
-+++ b/sound/soc/mediatek/Kconfig
-@@ -322,6 +322,17 @@ config SND_SOC_MT8192
- 	  Select Y if you have such device.
- 	  If unsure select "N".
+diff --git a/MAINTAINERS b/MAINTAINERS
+index a6474e59d1e5..5b682bcd2b94 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -17361,6 +17361,15 @@ M:	Roman Vivchar <rva333@protonmail.com>
+ S:	Maintained
+ F:	drivers/nvmem/mt6323-efuse.c
  
-+config SND_SOC_MT6983_SOUND
-+	tristate "ASoC Audio driver for MT6983 boards with TDM speaker amplifiers"
-+	depends on SND_SOC_MT8192 && I2C
-+	select SND_SOC_MT6338
-+	select SND_SOC_TFA9873
-+	help
-+	  This adds the ASoC machine driver for MediaTek MT6983 boards
-+	  with speaker amplifiers on the enhanced TDM output.
-+	  Select Y if you have such device.
-+	  If unsure select "N".
++MEDIATEK MT6375 SUBPMIC DRIVERS
++M:	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml
++F:	Documentation/devicetree/bindings/power/supply/mediatek,mt6375-*.yaml
++F:	Documentation/devicetree/bindings/usb/mediatek,mt6375-tcpc.yaml
++F:	drivers/mfd/mt6375.c
++F:	include/dt-bindings/iio/adc/mediatek,mt6375-adc.h
 +
- config SND_SOC_MT8192_MT6359_RT1015_RT5682
- 	tristate "ASoC Audio driver for MT8192 with MT6359 RT1015 RT5682 codec"
- 	depends on I2C && GPIOLIB
-diff --git a/sound/soc/mediatek/mt8192/Makefile b/sound/soc/mediatek/mt8192/Makefile
-index 242fd7e5b580..98bb887433e4 100644
---- a/sound/soc/mediatek/mt8192/Makefile
-+++ b/sound/soc/mediatek/mt8192/Makefile
-@@ -15,3 +15,4 @@ snd-soc-mt8192-afe-y := \
- obj-$(CONFIG_SND_SOC_MT8192) += snd-soc-mt8192-afe.o
- obj-$(CONFIG_SND_SOC_MT8192_MT6359_RT1015_RT5682) += \
- 	mt8192-mt6359-rt1015-rt5682.o
-+obj-$(CONFIG_SND_SOC_MT6983_SOUND) += mt6983-sound.o
-diff --git a/sound/soc/mediatek/mt8192/mt6983-sound.c b/sound/soc/mediatek/mt8192/mt6983-sound.c
+ MEDIATEK MT6397 PMIC AUXADC DRIVER
+ M:	Ryan Brue <ryanbrue.dev@gmail.com>
+ L:	linux-iio@vger.kernel.org
+diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+index 86da51203dc1..483bee985734 100644
+--- a/drivers/mfd/Kconfig
++++ b/drivers/mfd/Kconfig
+@@ -1179,6 +1179,18 @@ config MFD_MT6360
+ 	  PMIC part includes 2-channel BUCKs and 2-channel LDOs
+ 	  LDO part includes 4-channel LDOs
+ 
++config MFD_MT6375
++	tristate "MediaTek MT6375 SubPMIC"
++	select MFD_CORE
++	select REGMAP
++	select REGMAP_IRQ
++	depends on I2C && OF
++	help
++	  Say Y or M here to support the MediaTek MT6375 SubPMIC, an I2C power
++	  management IC with a battery charger, a fuel gauge, a USB Type-C
++	  port controller and an ADC. This driver provides the register
++	  access and the interrupt controller shared by its function drivers.
++
+ config MFD_MT6370
+ 	tristate "MediaTek MT6370 SubPMIC"
+ 	select MFD_CORE
+diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+index 75c337797125..c2400245ee56 100644
+--- a/drivers/mfd/Makefile
++++ b/drivers/mfd/Makefile
+@@ -191,6 +191,7 @@ obj-$(CONFIG_MFD_MP2629)	+= mp2629.o
+ 
+ obj-$(CONFIG_MFD_MT6360)	+= mt6360-core.o
+ obj-$(CONFIG_MFD_MT6370)	+= mt6370.o
++obj-$(CONFIG_MFD_MT6375)	+= mt6375.o
+ mt6397-objs			:= mt6397-core.o mt6397-irq.o mt6358-irq.o
+ obj-$(CONFIG_MFD_MT6397)	+= mt6397.o
+ 
+diff --git a/drivers/mfd/mt6375.c b/drivers/mfd/mt6375.c
 new file mode 100644
-index 000000000000..acd01b209c33
+index 000000000000..067a65f67c36
 --- /dev/null
-+++ b/sound/soc/mediatek/mt8192/mt6983-sound.c
-@@ -0,0 +1,199 @@
-+// SPDX-License-Identifier: GPL-2.0
++++ b/drivers/mfd/mt6375.c
+@@ -0,0 +1,259 @@
++// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * MediaTek MT6983 ALSA SoC machine driver for ETDM speaker amplifiers
-+ * and MTKAIF microphone capture.
++ * MediaTek MT6375 SubPMIC: charger, Type-C port controller, ADC, fuel gauge
++ *
++ * The chip answers on several I2C addresses, one per register bank. Register
++ * addresses are 16 bit: the high byte selects the bank (I2C client), the low
++ * byte is the register in that bank. Bank 0xf2 is the second (16 bit
++ * addressed) page of the Type-C controller.
 + */
 +
++#include <linux/bitfield.h>
++#include <linux/i2c.h>
++#include <linux/interrupt.h>
++#include <linux/mfd/core.h>
 +#include <linux/module.h>
 +#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/sizes.h>
-+#include <sound/pcm_params.h>
-+#include <sound/soc.h>
++#include <linux/regmap.h>
 +
-+#include "../common/mtk-soc-card.h"
-+#include "../common/mtk-soundcard-driver.h"
-+
-+static int mt6983_etdm_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
-+				       struct snd_pcm_hw_params *params)
-+{
-+	/* the amplifiers expect four 32 bit slots at 48 kHz */
-+	hw_param_interval(params, SNDRV_PCM_HW_PARAM_RATE)->min = 48000;
-+	hw_param_interval(params, SNDRV_PCM_HW_PARAM_RATE)->max = 48000;
-+	hw_param_interval(params, SNDRV_PCM_HW_PARAM_CHANNELS)->min = 4;
-+	hw_param_interval(params, SNDRV_PCM_HW_PARAM_CHANNELS)->max = 4;
-+	snd_mask_reset_range(hw_param_mask(params, SNDRV_PCM_HW_PARAM_FORMAT),
-+			     0, (__force unsigned int)SNDRV_PCM_FORMAT_LAST);
-+	params_set_format(params, SNDRV_PCM_FORMAT_S32_LE);
-+
-+	return 0;
-+}
-+
-+static int mt6983_capture_startup(struct snd_pcm_substream *substream)
-+{
-+	int ret;
-+
-+	ret = snd_pcm_hw_constraint_single(substream->runtime, SNDRV_PCM_HW_PARAM_RATE, 48000);
-+	if (ret)
-+		return ret;
-+
-+	ret = snd_pcm_hw_constraint_single(substream->runtime, SNDRV_PCM_HW_PARAM_CHANNELS, 1);
-+	if (ret)
-+		return ret;
-+
-+	return snd_pcm_hw_constraint_minmax(substream->runtime, SNDRV_PCM_HW_PARAM_BUFFER_BYTES,
-+					    0, SZ_64K);
-+}
-+
-+static const struct snd_soc_ops mt6983_capture_ops = {
-+	.startup = mt6983_capture_startup,
-+};
-+
-+/* FE */
-+SND_SOC_DAILINK_DEFS(playback1,
-+		     DAILINK_COMP_ARRAY(COMP_CPU("DL1")),
-+		     DAILINK_COMP_ARRAY(COMP_DUMMY()),
-+		     DAILINK_COMP_ARRAY(COMP_EMPTY()));
-+
-+SND_SOC_DAILINK_DEFS(playback12,
-+		     DAILINK_COMP_ARRAY(COMP_CPU("DL12")),
-+		     DAILINK_COMP_ARRAY(COMP_DUMMY()),
-+		     DAILINK_COMP_ARRAY(COMP_EMPTY()));
-+
-+SND_SOC_DAILINK_DEFS(capture1,
-+		     DAILINK_COMP_ARRAY(COMP_CPU("UL1")),
-+		     DAILINK_COMP_ARRAY(COMP_DUMMY()),
-+		     DAILINK_COMP_ARRAY(COMP_EMPTY()));
-+
-+/* BE */
-+SND_SOC_DAILINK_DEFS(etdm_out,
-+		     DAILINK_COMP_ARRAY(COMP_CPU("ETDMOUT")),
-+		     DAILINK_COMP_ARRAY(COMP_DUMMY()),
-+		     DAILINK_COMP_ARRAY(COMP_EMPTY()));
-+
-+SND_SOC_DAILINK_DEFS(adda_in,
-+		     DAILINK_COMP_ARRAY(COMP_CPU("ADDA")),
-+		     DAILINK_COMP_ARRAY(COMP_DUMMY()),
-+		     DAILINK_COMP_ARRAY(COMP_EMPTY()));
++#define MT6375_REG_DEV_INFO	0x100
++#define MT6375_VENID_MASK	GENMASK(7, 4)
++#define MT6375_VENID		0x7
++#define MT6375_REG_CHG_IRQ0	0x1d0
++#define MT6375_REG_CHG_MSK0	0x1f0
++#define MT6375_NUM_IRQ_REGS	16
++#define MT6375_BANK_TCPC_RT2	0xf2
++#define MT6375_REG_MAX		0xf2ff
 +
 +enum {
-+	MT6983_PLAYBACK1,
-+	MT6983_PLAYBACK12,
-+	MT6983_ETDM_OUT,
-+	MT6983_CAPTURE1,
-+	MT6983_ADDA_IN,
++	MT6375_BANK_TCPC,
++	MT6375_BANK_PMU,
++	MT6375_BANK_BM,
++	MT6375_BANK_HK1,
++	MT6375_BANK_HK2,
++	MT6375_BANK_TM,
++	MT6375_NUM_BANKS,
 +};
 +
-+static struct snd_soc_dai_link mt6983_dai_links[] = {
-+	[MT6983_PLAYBACK1] = {
-+		.name = "Playback_1",
-+		.stream_name = "Playback_1",
-+		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
-+			    SND_SOC_DPCM_TRIGGER_PRE},
-+		.dynamic = 1,
-+		.playback_only = 1,
-+		SND_SOC_DAILINK_REG(playback1),
-+	},
-+	[MT6983_PLAYBACK12] = {
-+		.name = "Playback_12",
-+		.stream_name = "Playback_12",
-+		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
-+			    SND_SOC_DPCM_TRIGGER_PRE},
-+		.dynamic = 1,
-+		.playback_only = 1,
-+		SND_SOC_DAILINK_REG(playback12),
-+	},
-+	[MT6983_ETDM_OUT] = {
-+		.name = "ETDM_OUT_BE",
-+		.no_pcm = 1,
-+		.playback_only = 1,
-+		.ignore_suspend = 1,
-+		.be_hw_params_fixup = mt6983_etdm_hw_params_fixup,
-+		SND_SOC_DAILINK_REG(etdm_out),
-+	},
-+	[MT6983_CAPTURE1] = {
-+		.name = "Capture_1",
-+		.stream_name = "Capture_1",
-+		.trigger = {SND_SOC_DPCM_TRIGGER_PRE, SND_SOC_DPCM_TRIGGER_PRE},
-+		.dynamic = 1,
-+		.capture_only = 1,
-+		.ops = &mt6983_capture_ops,
-+		SND_SOC_DAILINK_REG(capture1),
-+	},
-+	[MT6983_ADDA_IN] = {
-+		.name = "ADDA_IN_BE",
-+		.no_pcm = 1,
-+		.capture_only = 1,
-+		SND_SOC_DAILINK_REG(adda_in),
-+	},
++static const u8 mt6375_bank_addr[MT6375_NUM_BANKS] = {
++	[MT6375_BANK_TCPC] = 0x4e,
++	[MT6375_BANK_PMU]  = 0x34,
++	[MT6375_BANK_BM]   = 0x1a,
++	[MT6375_BANK_HK1]  = 0x4a,
++	[MT6375_BANK_HK2]  = 0x64,
++	[MT6375_BANK_TM]   = 0x3f,
 +};
 +
-+static const struct snd_soc_dapm_widget mt6983_widgets[] = {
-+	SND_SOC_DAPM_SPK("Speakers", NULL),
-+	SND_SOC_DAPM_MIC("Internal Mic", NULL),
++struct mt6375_info {
++	struct i2c_client *i2c[MT6375_NUM_BANKS];
++	struct regmap_irq_chip_data *irq_data;
 +};
 +
-+static const struct snd_kcontrol_new mt6983_controls[] = {
-+	SOC_DAPM_PIN_SWITCH("Speakers"),
-+	SOC_DAPM_PIN_SWITCH("Internal Mic"),
++static struct i2c_client *mt6375_bank_client(struct mt6375_info *info, u8 bank)
++{
++	if (bank == MT6375_BANK_TCPC_RT2)
++		return info->i2c[MT6375_BANK_TCPC];
++	if (bank >= MT6375_NUM_BANKS)
++		return NULL;
++	return info->i2c[bank];
++}
++
++static int mt6375_regmap_read(void *context, const void *reg_buf,
++			      size_t reg_size, void *val_buf, size_t val_size)
++{
++	struct mt6375_info *info = context;
++	const u8 *reg = reg_buf;
++	struct i2c_client *client = mt6375_bank_client(info, reg[0]);
++	struct i2c_msg msgs[2];
++	int ret;
++
++	if (!client)
++		return -EINVAL;
++
++	if (reg[0] != MT6375_BANK_TCPC_RT2) {
++		ret = i2c_smbus_read_i2c_block_data(client, reg[1], val_size,
++						    val_buf);
++		if (ret < 0)
++			return ret;
++		return ret == val_size ? 0 : -EIO;
++	}
++
++	/* The second Type-C page takes the full 16 bit address */
++	msgs[0].addr = client->addr;
++	msgs[0].flags = 0;
++	msgs[0].len = 2;
++	msgs[0].buf = (u8 *)reg;
++	msgs[1].addr = client->addr;
++	msgs[1].flags = I2C_M_RD;
++	msgs[1].len = val_size;
++	msgs[1].buf = val_buf;
++
++	ret = i2c_transfer(client->adapter, msgs, ARRAY_SIZE(msgs));
++	if (ret < 0)
++		return ret;
++	return ret == ARRAY_SIZE(msgs) ? 0 : -EIO;
++}
++
++static int mt6375_regmap_write(void *context, const void *data, size_t count)
++{
++	struct mt6375_info *info = context;
++	const u8 *buf = data;
++	struct i2c_client *client = mt6375_bank_client(info, buf[0]);
++	int ret;
++
++	if (!client)
++		return -EINVAL;
++
++	if (buf[0] == MT6375_BANK_TCPC_RT2) {
++		ret = i2c_master_send(client, data, count);
++		if (ret < 0)
++			return ret;
++		return ret == count ? 0 : -EIO;
++	}
++
++	return i2c_smbus_write_i2c_block_data(client, buf[1], count - 2, buf + 2);
++}
++
++static const struct regmap_bus mt6375_regmap_bus = {
++	.read = mt6375_regmap_read,
++	.write = mt6375_regmap_write,
 +};
 +
-+static struct snd_soc_card mt6983_card = {
-+	.driver_name = "mt6983",
-+	.owner = THIS_MODULE,
-+	.dai_link = mt6983_dai_links,
-+	.num_links = ARRAY_SIZE(mt6983_dai_links),
-+	.dapm_widgets = mt6983_widgets,
-+	.num_dapm_widgets = ARRAY_SIZE(mt6983_widgets),
-+	.controls = mt6983_controls,
-+	.num_controls = ARRAY_SIZE(mt6983_controls),
++static const struct regmap_config mt6375_regmap_config = {
++	.reg_bits = 16,
++	.val_bits = 8,
++	.reg_format_endian = REGMAP_ENDIAN_BIG,
++	.max_register = MT6375_REG_MAX,
 +};
 +
-+static struct mtk_platform_card_data mt6983_card_data = {
-+	.card = &mt6983_card,
++#define MT6375_IRQ(_n)	REGMAP_IRQ_REG_LINE(_n, 8)
++
++/* hwirq = 8 * (register - 0x1d0) + bit */
++static const struct regmap_irq mt6375_irqs[MT6375_NUM_IRQ_REGS * 8] = {
++	MT6375_IRQ(0),   /* fl_pwr_rdy */
++	MT6375_IRQ(1),   /* fl_detach */
++	MT6375_IRQ(2),   /* fl_rechg */
++	MT6375_IRQ(3),   /* fl_chg_done */
++	MT6375_IRQ(4),   /* fl_bk_chg */
++	MT6375_IRQ(5),   /* fl_ieoc */
++	MT6375_IRQ(6),   /* fl_chg_rdy */
++	MT6375_IRQ(7),   /* fl_vbus_gd */
++	MT6375_IRQ(8),   /* fl_vbus_ov */
++	MT6375_IRQ(9),   /* fl_chg_batov */
++	MT6375_IRQ(10),  /* fl_chg_sysov */
++	MT6375_IRQ(11),  /* fl_chg_tout */
++	MT6375_IRQ(12),  /* fl_chg_busuv */
++	MT6375_IRQ(13),  /* fl_chg_threg */
++	MT6375_IRQ(14),  /* fl_chg_aicr */
++	MT6375_IRQ(15),  /* fl_chg_mivr */
++	MT6375_IRQ(16),  /* fl_sys_short */
++	MT6375_IRQ(17),  /* fl_sys_min */
++	MT6375_IRQ(18),  /* fl_aicc_done */
++	MT6375_IRQ(19),  /* fl_pe_done */
++	MT6375_IRQ(21),  /* pp_pgb_evt */
++	MT6375_IRQ(22),  /* ft_dig_thr */
++	MT6375_IRQ(23),  /* fl_wdt */
++	MT6375_IRQ(24),  /* fl_otg_fault */
++	MT6375_IRQ(25),  /* fl_otg_bat_lbp */
++	MT6375_IRQ(26),  /* fl_otg_cc */
++	MT6375_IRQ(27),  /* fl_batpro_done */
++	MT6375_IRQ(29),  /* fl_dcd_done */
++	MT6375_IRQ(30),  /* fl_bc12_hvdcp */
++	MT6375_IRQ(31),  /* fl_bc12_dn */
++	MT6375_IRQ(32),  /* int_chrdet_uv */
++	MT6375_IRQ(33),  /* int_chrdet_ov */
++	MT6375_IRQ(34),  /* int_chrdet_ext */
++	MT6375_IRQ(43),  /* adc_vbat_mon_ov */
++	MT6375_IRQ(44),  /* adc_donei */
++	MT6375_IRQ(64),  /* otp0 */
++	MT6375_IRQ(65),  /* otp1 */
++	MT6375_IRQ(67),  /* qonb_rst */
++	MT6375_IRQ(68),  /* mrstb */
++	MT6375_IRQ(70),  /* vddaov */
++	MT6375_IRQ(104), /* gm30 (fuel gauge) */
++	MT6375_IRQ(112), /* usbid */
++	MT6375_IRQ(120), /* pd (Type-C controller) */
 +};
 +
-+static const struct mtk_soundcard_pdata mt6983_pdata = {
-+	.card_name = "mt6983-sound",
-+	.card_data = &mt6983_card_data,
++static const struct regmap_irq_chip mt6375_irq_chip = {
++	.name = "mt6375-irqs",
++	.status_base = MT6375_REG_CHG_IRQ0,
++	.ack_base = MT6375_REG_CHG_IRQ0,
++	.mask_base = MT6375_REG_CHG_MSK0,
++	.num_regs = MT6375_NUM_IRQ_REGS,
++	.irqs = mt6375_irqs,
++	.num_irqs = MT6375_NUM_IRQ_REGS * 8,
 +};
 +
-+static const struct of_device_id mt6983_sound_dt_match[] = {
-+	{ .compatible = "mediatek,mt6983-sound", .data = &mt6983_pdata },
++static const struct mfd_cell mt6375_devices[] = {
++	MFD_CELL_OF("mt6375-adc", NULL, NULL, 0, 0, "mediatek,mt6375-adc"),
++	MFD_CELL_OF("mt6375-charger", NULL, NULL, 0, 0, "mediatek,mt6375-charger"),
++	MFD_CELL_OF("mt6375-tcpc", NULL, NULL, 0, 0, "mediatek,mt6375-tcpc"),
++	MFD_CELL_OF("mt6375-gauge", NULL, NULL, 0, 0, "mediatek,mt6375-gauge"),
++};
++
++static int mt6375_probe(struct i2c_client *i2c)
++{
++	struct device *dev = &i2c->dev;
++	struct mt6375_info *info;
++	struct regmap *regmap;
++	unsigned int devinfo;
++	int i, ret;
++
++	info = devm_kzalloc(dev, sizeof(*info), GFP_KERNEL);
++	if (!info)
++		return -ENOMEM;
++
++	for (i = 0; i < MT6375_NUM_BANKS; i++) {
++		if (i == MT6375_BANK_PMU) {
++			info->i2c[i] = i2c;
++			continue;
++		}
++		info->i2c[i] = devm_i2c_new_dummy_device(dev, i2c->adapter,
++							 mt6375_bank_addr[i]);
++		if (IS_ERR(info->i2c[i]))
++			return dev_err_probe(dev, PTR_ERR(info->i2c[i]),
++					     "Failed to add I2C client 0x%02x\n",
++					     mt6375_bank_addr[i]);
++	}
++
++	regmap = devm_regmap_init(dev, &mt6375_regmap_bus, info,
++				  &mt6375_regmap_config);
++	if (IS_ERR(regmap))
++		return dev_err_probe(dev, PTR_ERR(regmap), "Failed to init regmap\n");
++
++	ret = regmap_read(regmap, MT6375_REG_DEV_INFO, &devinfo);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to read device info\n");
++	if (FIELD_GET(MT6375_VENID_MASK, devinfo) != MT6375_VENID)
++		return dev_err_probe(dev, -ENODEV, "Unknown device 0x%02x\n", devinfo);
++
++	dev_info(dev, "MT6375 rev %u\n", devinfo & 0xf);
++
++	ret = devm_regmap_add_irq_chip(dev, regmap, i2c->irq, IRQF_ONESHOT, -1,
++				       &mt6375_irq_chip, &info->irq_data);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to add IRQ chip\n");
++
++	return devm_mfd_add_devices(dev, PLATFORM_DEVID_AUTO, mt6375_devices,
++				    ARRAY_SIZE(mt6375_devices), NULL, 0,
++				    regmap_irq_get_domain(info->irq_data));
++}
++
++static const struct of_device_id mt6375_of_match[] = {
++	{ .compatible = "mediatek,mt6375" },
 +	{ }
 +};
-+MODULE_DEVICE_TABLE(of, mt6983_sound_dt_match);
++MODULE_DEVICE_TABLE(of, mt6375_of_match);
 +
-+static bool mt6983_has_link(struct device_node *np, const char *name)
-+{
-+	const char *link;
-+
-+	for_each_child_of_node_scoped(np, child)
-+		if (!of_property_read_string(child, "link-name", &link) &&
-+		    !strcmp(link, name))
-+			return true;
-+
-+	return false;
-+}
-+
-+static int mt6983_sound_probe(struct platform_device *pdev)
-+{
-+	bool capture = mt6983_has_link(pdev->dev.of_node, "ADDA_IN_BE");
-+
-+	mt6983_card.num_links = capture ? ARRAY_SIZE(mt6983_dai_links) : MT6983_CAPTURE1;
-+	mt6983_card.num_controls = capture ? ARRAY_SIZE(mt6983_controls) : 1;
-+	return mtk_soundcard_common_probe(pdev);
-+}
-+
-+static struct platform_driver mt6983_sound_driver = {
++static struct i2c_driver mt6375_driver = {
 +	.driver = {
-+		.name = "mt6983-sound",
-+		.of_match_table = mt6983_sound_dt_match,
-+		.pm = &snd_soc_pm_ops,
++		.name = "mt6375",
++		.of_match_table = mt6375_of_match,
 +	},
-+	.probe = mt6983_sound_probe,
++	.probe = mt6375_probe,
 +};
-+module_platform_driver(mt6983_sound_driver);
++module_i2c_driver(mt6375_driver);
 +
-+MODULE_DESCRIPTION("MediaTek MT6983 ALSA SoC machine driver");
++MODULE_DESCRIPTION("MediaTek MT6375 SubPMIC driver");
 +MODULE_LICENSE("GPL");
 
 -- 
