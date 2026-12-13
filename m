@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797171015;
-	b=P/6WOAQldQMdfcsCanrbogxug9f77Sxf/06DZcenGo/S1pcmxFa8xziFBvjgI7kfxzer
-	 kpt47W6fqkayl/Md2gH3z/B58xaY6UPxhKkCo7vJMste952EVxq0M3bgUCFA7OXUEqPPB
-	 YNeRrqIYe3VvH0R69rn6gWYvXiAEYYcVZNvXx7IvSIR2IGEoRELv4yTfYUfLvlVd0AW2y
-	 MyGZ6c6J1Y9xgo/Yj7y16njV7gdY4EIFgAMIcYTa5G2sxVBagCU6LgOmeDIpf2TI/jeQ5
-	 K2yCi1cZ/Ks9oRaRxLygMeGBl089TAoAXCGqcPWRmwfq22Gji/i5Im76hgjUoE/QuPw==
+	t=1797171098;
+	b=IX+9AM1FLFLHa0T2yNq2rrfaAjMP5bMfGzsyhNx29ilXlN93uudhtC6n8Y0tZvRSS3Gf
+	 b38KVuCXEN9dv5RMKyg2Db9GcitnpgIR34CIt2SlxUvPhpeg6ndjCA7sg0yK8eUeTUTQm
+	 jVod4RqHYgVcajQQKyTOvkbEI4uEPNeNoSdh5Z/8+/QVRtpaDsJdc8xaKLP0uJh4nEivn
+	 h+R90YH6WgOMZRm2erhq8EBep93jhWO8P7sRl5+GCbslZD2qwEnegrKKp22cb/kGJPMLA
+	 uSjk8JnS8evvEf5UoGFGU+2zLlC+hKbiX507LZLlURFrdfOLoqSdHDNjhyRcYlybKAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797171015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171098;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=t83541zzjl7/O17u/knvJJkFPla63LdGTfaIhnkD3sc=;
-	b=NfsLukVQ6KhmSQdUFmXsqIL5/UMQlguHxembOE29tspWrKOHCK1XtP9Bu5CA9KxryA0q
-	 BBspi53E/hETZswyVzc9R3JRc+zKzyesrA3NlmP3YfzRfhdCHeaowC5tYg35H6dif6QEn
-	 omsgALyHoWliilQRUppR+iWUsCT/i23TPWp/vLzRzUvy/eKPtzHFA0+y2lYpgwxdBdmh3
-	 hIiAwCx9JdmpkZqWanRUQGpgttje6VYpDRjE/A7qMRyii8w5qmD3pxmV2KEmZ0CKqmkKm
-	 JgU7j/XTb8FAHb0IhWZxmGCKoC1QLUfFDe/HMUbvruI74sltlqiIVdUfp9OW9UwJQaQ==
+	bh=Kb4ZZ8XxhXm4qBwxTcUtra9comAM/CGQIuB+ehrdLzY=;
+	b=lGHTeWnmtTPo7/C9ULbjPHyzebajBWm+m81WN8lkhItN2HoML8A5nUSxOwxcxFpEr2L6
+	 EMTtLZL6q6i0VU2rVru0eDF2uy57jFPuc0H/zWsoFsqaB5POqDraUmZ/YY2rC3h5mKDtk
+	 GTYppqOy281FIvn5XnlctEkaNRhNBZvZyNXzrr0GrKSWwcCd7h74X4tpWqkFOHkTMnEWz
+	 fo5t9Y8SeDku94QxvcQA9hLk44EQ0cmJYYxkajtFhJ1SxzXc7y6yRH3p469IWKZLqYkjO
+	 c0RoK/XFfe4gcGMdP+IH6vJQCfRIm8nmpYoqhfkWiWvboVO2z9Ofgtq4CL/p1QU6BIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJcJcaJ3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AUjgXkEa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D2E606A31D;
-	Sun, 13 Dec 2026 14:10:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D076606A31D;
+	Sun, 13 Dec 2026 14:11:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJcJcaJ3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B05C1F01565;
-	Sun, 13 Dec 2026 14:10:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AUjgXkEa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FABF1F00936;
+	Sun, 13 Dec 2026 14:11:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797171014;
-	bh=t83541zzjl7/O17u/knvJJkFPla63LdGTfaIhnkD3sc=;
+	s=k20260515; t=1797171097;
+	bh=Kb4ZZ8XxhXm4qBwxTcUtra9comAM/CGQIuB+ehrdLzY=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=kJcJcaJ3GWGTnZDWDZUz7g5H41S+lGP3Wnpya2//a592m4Ggc4CS4dgOQLNUwiBVj
-	 wa/e01MqARjVf60RinQx9lpubrDIBuCWGfyZZzo1G2XdHhleTMtAnSU62ZoD3dTYQu
-	 ruFyVvs+3uIz5n7ur593CekP4GKjq4qswDO9NtmloAUpTk+45PbmH4xj2nLa1/l803
-	 zPOt0AJRSGwSgzeRr+lErciLCl7qfQLtVh1Ey7mEanWo3hO++eZcomBjinK/8qifnD
-	 GBnd/hLgEV9lgMKphs8dhWZNnapSUMg05t/bbwtbJQNyZzaUxWy9ZGBT3Bur7OBrKF
-	 2OyvZzGI48JyQ==
-Message-ID: <0098502f-8598-4d8e-a6bc-35441362c87e@kernel.org>
-Date: Sun, 13 Dec 2026 15:10:09 +0100
+	b=AUjgXkEau0SI2EiTuLUMhQGsXqMGEu5lWdiTcMeuxBIg4pyDQsXVgRjLSOdVi6A+3
+	 UPKbAbuhGqR8tn4RWuSb8pu25AJp4NSXk3edw2Y/lcNKVHy+7NAsUWVI4tjKrxiWjL
+	 ABekPUqOrX/ZBISmO2tgm8nYJSGTTQRpBXbL8amV+nNSG6JSvOE9eg+rWSAKLCOXrz
+	 IjfL015oymkav9LMfS4rsHkbaMNUh8hN7PhE9GzgCGtV4tTbjnFmYa2QHMZOtCVpw9
+	 KbTOSDCmviv+5pugGhHDmr6UZLqyFbTbZexIKt+gERJd8H8D0Qp8BuzzVAiAaepZZK
+	 FciEUFetm9ABA==
+Message-ID: <2d5d2372-356a-4aa9-af2a-512cb4a42cd2@kernel.org>
+Date: Sun, 13 Dec 2026 15:11:33 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,12 +52,12 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/5] ARM: apple: Add S5L8940X (A5) SoC and driver support
-To: shashwath.manjunath@gmail.com, krzk+dt@kernel.org, conor+dt@kernel.org,
- robh@kernel.org
+Subject: Re: [PATCH 3/4] ARM: apple: Add S5L8940X (A5) SoC and driver support
+To: shashwath.manjunath@gmail.com, conor+dt@kernel.org, robh@kernel.org,
+ krzk+dt@kernel.org
 Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-References: <20261211-b4-n94ap-dts-v1-0-01c7eb3459b1@gmail.com>
- <20261211-b4-n94ap-dts-v1-4-01c7eb3459b1@gmail.com>
+References: <20261212-b4-n94ap-dts-v1-0-4b9006995990@gmail.com>
+ <20261212-b4-n94ap-dts-v1-3-4b9006995990@gmail.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -103,31 +103,21 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261211-b4-n94ap-dts-v1-4-01c7eb3459b1@gmail.com>
+In-Reply-To: <20261212-b4-n94ap-dts-v1-3-4b9006995990@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/12/2026 07:53, Shashwath via B4 Relay wrote:
+On 12/12/2026 19:39, Shashwath via B4 Relay wrote:
 > From: Shashwath <shashwath.manjunath@gmail.com>
 > 
 > Signed-off-by: Shashwath <shashwath.manjunath@gmail.com>
+> ---
+>  arch/arm/Kconfig                                   |    2 +
+>  arch/arm/Makefile                                  |    1 +
+>  arch/arm/boot/dts/Makefile                         |    1 +
+>  arch/arm/include/asm/apple_boot.h                  |   50 +
 
-
-...
-
->  init/main.c                                        |   93 +-
->  kernel/fork.c                                      |   24 +
->  net/bluetooth/hci_event.c                          |   10 +-
->  sound/soc/apple/Kconfig                            |   14 +
->  sound/soc/apple/Makefile                           |    3 +
->  sound/soc/apple/s5l-audio.c                        | 1046 ++++++++
->  sound/soc/codecs/Kconfig                           |   17 +
->  sound/soc/codecs/Makefile                          |    4 +
->  sound/soc/codecs/cs35l19.c                         |  408 ++++
->  sound/soc/codecs/cs42l63-seq.h                     |  394 +++
->  sound/soc/codecs/cs42l63.c                         | 1220 ++++++++++
-
-Sorry, what?
+Can you stop sending the same incorrect junk patch over and over again?
 
 Best regards,
 Krzysztof
