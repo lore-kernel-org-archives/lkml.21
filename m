@@ -1,96 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797204268;
-	b=4swyaTilH2UmLEBh21jqoN4Pc/6+ndF2bF4pkxKpH//WoSFtG741yOsiO8VMaLMY6RzR
-	 3knN5eqSZx/fplXOkHi+w6DaAUCrDXeBVcBNr8g7WxHmeNhlj1oArIHPRwTLIwe6IUajP
-	 +r6Xu5UWFXd2HYrHaASBodWGb+7nEd5wES2IO5wgFNtSqnzCMgXGSTBwSoNFpAmKLL8lb
-	 WskMyVlRy515CHPzkZPlqJszBYrRyFoktkdczf/nse1NHiY2Btd9oovmT0oOB/8xorGN1
-	 EvSHPpYf81h+Iv7Z+KaIJqHOPd4LF1cHMYPSdO8lVeVyBc9cqW0ETCYfJzIMQJiaIQQ==
+	t=1797204414;
+	b=B0IUFb0E+PeSOFVuA+tcVnJx3ZED9bk4djpeQeUAyHz2MN5qtBG+QctZLvU5cYnE6iR3
+	 NKwC3c0qVdK8/sKp8p1c9PwOlQURpMkopsgvVIKfki2QC+DkX4gX2MWR4/tO4wqKmJquk
+	 fMzRnmlaNKmDMI2vl3cUiqBGLnf4lgM6Fwr3hrWA7s2dQrswLGGZut4cufs/yM70pYmSX
+	 Jq31cAdxU0D+lbT8j+K+z/y3vvSWvyztkqcr1eKRwv8sIR5164GTlF1htZ/sEF79dMCMv
+	 nASea0HVij5M8KzrUT1msLOjEr849TT5ZPX/H3156/6DKUZJLqVF1bLdL/g+CBxNh2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797204268;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=xDTIS++HscfWc6toIwXTrasaNWgLEhHDuC97e2OYWLI=;
-	b=HmfGIxinXQqh+JvAu05HngWh2anefvkT6WaJl3e+rqxse1LWsLqkrRXWhKgsjmn3W0Ym
-	 ynjYbUfSDEQR0DiJBtLqmGQP7FOTz829e6xF+NtcLYR4DSxVC0tgJ8jCmvFc0fk5x8wGK
-	 6KgBtQ1+1v7kVSkpFKNJ3w40+8q9ZP8xuobKwcUJPaclDWeXEU9Bprft4O8Ca+GU1fMDd
-	 5ec6BxxeuYJ0VJSxbeOmTWS6bw5ebwdGuDW0FX/Q5oVaO0anLxTP9+qDnbp1GqjggPNG8
-	 ZJFkgVI0/7qW2c9xebjViOYxEayEUiZFHy6Em0MtMBQyB4PiklhcL8bTln1hbzZIslA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797204414;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=+yu2E/dk0NHgmmD0khUng/i7SImjS582qvjGJ5ri4bQ=;
+	b=SeMcjx1T4SkXZYkOsWdu2R5Xt5W59zyfYm8lTmy1D7IwO1FH3zhnycc0EkOmA+q0moFK
+	 y9blvAD+qG3H5B/Rmn4GwaIWRzAPhKN/4TK9omEl4c1I/japQGZShwsYWOSNyMF7QWCtI
+	 C8sySy9X8UqD32QWCC7kCH3Z02yMaNHs+5KCoFAWQGnF5mPfcujgsBt+Z/OkaheJyBdvG
+	 u9sR64Bcd70u05AojtD7Jl4HED25YP3S+T1UtRjaAIx7uAzSk+xFAVfbcinZr66orZ8Fi
+	 1KrZbWYM9+8WeElzq7rtMJTbJ/XFdnsO24D3zq9vWllYt4Do+9k45VtvIVQwKJXCh0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=morsemicro.com;
-	spf=pass smtp.mailfrom=morsemicro.com;
-	dkim=pass header.d=morsemicro-com.20260707.gappssmtp.com header.i=@morsemicro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=gibCaRab;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Euzblyhg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D1C3606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 23:24:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D1C3606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=morsemicro.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morsemicro.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD640606A31D;
+	Sun, 13 Dec 2026 23:26:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=morsemicro-com.20260707.gappssmtp.com header.i=@morsemicro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=gibCaRab
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so930231a12.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 15:24:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=morsemicro-com.20260707.gappssmtp.com; s=20260707; t=1797204267; x=1797809067; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xDTIS++HscfWc6toIwXTrasaNWgLEhHDuC97e2OYWLI=;
-        b=gibCaRabDnIsK7XXsmKl2UNvL/q3flqkSPn6c6w4yeH1P8dhh7rsDbBMCg01CTnK7O
-         PsD8ErDpPX7jDpaafFc5PN+o484b1m71YeSn1NEy/nVRkLhEB6O3mIsSRi+Yskk56j3G
-         MiFtToQDU3TqlFQCrCoHir8NosONMeksi3R09j/cIjai6dZivBkSlAScnytqbg/rgT7b
-         FUUlTNSA0So8fsu5OZpAVf9zHaxtsuVbr0rcrPrqR2iO5vxO+9u6S5v4EK3S28WuCcvW
-         4mU/EVVdy3fnwZv5sSUhRsmXPPIELYRruhJr30cvZ569kkxt5ww4S8kiqnv8YEQZhUH6
-         kVxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797204267; x=1797809067;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xDTIS++HscfWc6toIwXTrasaNWgLEhHDuC97e2OYWLI=;
-        b=1Q0YkL1omdASxL4WfUv4lblMVkLdQv1FuG0T8V/SqKAZL6MjbTK69j5w+NKTqnB+cL
-         OJOd/mjgbQhfzuWMYOFgprNjt9RJmQThbSZ03RHQmV+SbrgPmJl9ygLwaHXypyKkojCp
-         gP1TvzgWjTzOJo/oaEy5s9dsrvCuvYRnYZ48zRpw5t2O3Y2RsWfDzlXtoQ2NCyDlz3wM
-         dwcK+tm/HgSSEALtDcQvcpBPr+zT5V7hl7cmi5sbx70aAkokpz7jJAIgUZ4POhEeTj3w
-         Gfap+2q7S98nQo51iM91aOaqCqiWGaJtNDl2hfv+PYHCrkTp21ojygSiCr//EjbXk8Lt
-         0knQ==
-X-Forwarded-Encrypted: i=1; AL+hErEyOkKRL8d5GaAO4x1iwh0puMAe81QuBH1gdzVM+KSkc5LEEgQ/FsY99gTGZEjWOq/Sjs1+P1MrRjR2nIM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z91BpcplwkCvpC9/xWKOKeXN0V/9sdH58zf5sTbuReP52m8+r03
-	9uPoXF/jEqfmyo6XKe0ZxeJkBWUaubfe2HvbeDKV47HTj2EvSuVAR1lh5ZgjiIu5hOJepOYkQ8H
-	zjZNh1DM=
-X-Gm-Gg: AZFdTZe2TBwhefrhDBY1GWqSXYEhN5wbEzhZChZ5pMzNAr1FcGdOfUUTUK2DxKlnVTO
-	BJSFVdjJeIHohlNTESblwcYx/9lhIUdv8FJns+O/GyQt/5OM7GRmGDFEyGrUOZFXF6hNlL5G7nx
-	XCyACaldH4KVyYCt75X9sV65d8XgO/cwhBHbRSOUi7XT66PvVG8jGQH0zUfu9JhRDnh0wDnQRio
-	tcriBCq10KwlbxwhnVzua8RoaU67ovYvaaKTWWp6nIJlwZwJTwqmKfCgo7hLe1IQdE/NAM+OZ62
-	v2ICizZZm2rWncYmVrrHrVBB/mGrdHr7hw9zpyVnU8niV9sOAUmfVDJh3/KXuOCzuUguma3elmh
-	YcErvPt8WdoHMULhs1HZYNAnCdMgQlfsnQKwLqfN1v/C/Jo+aiWkxaLzxa1LE95TvwlpQjgWUjE
-	302NVgzsNjBrenp6icjSaEJ+HhoMt4sX0Vc5uE+1u846z8HuzCze9MpNA2FJoqEABHFXzGxS95p
-	RIHhE4MIMa56x88G37sRTJBVLsnX+A5dDv1Q6Dl0cndturg4jA+irfVGHkhWzsrbNz6LS4BtvuH
-	9TfMfHAJQUGc22i2IJEx1Nlw/2LGLqMDH5zKNJVq1Rcp/AWxIoaEXH3O8WmoUm2dsFE/Mdv8nt6
-	9qx8EXjxMwj1w6w==
-X-Received: by 2002:a05:6a21:ed0d:b0:3de:7add:653f with SMTP id adf61e73a8af0-422f4677ecfmr3299225637.44.1797204266981;
-        Sun, 13 Dec 2026 15:24:26 -0800 (PST)
-Received: from localhost ([60.227.218.91])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbe37e2sm1620674a12.17.2026.12.13.15.24.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 15:24:26 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:24:23 +1100
-From: Lachlan Hodges <lachlan.hodges@morsemicro.com>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Dan Callaghan <dan.callaghan@morsemicro.com>, 
-	Arien Judge <arien.judge@morsemicro.com>, linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH] wifi: mm81x: init rate control before
- ieee80211_register_hw()
-Message-ID: <r4cr54ekpt7pgua57dtiiipk7n2tfhfea2n2c42h3hevchm4fc@wayk75z6caaw>
-References: <20261212150544.3853904-1-yuanfuxie@stu.pku.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Euzblyhg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C00D51F00936;
+	Sun, 13 Dec 2026 23:26:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797204414;
+	bh=+yu2E/dk0NHgmmD0khUng/i7SImjS582qvjGJ5ri4bQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=EuzblyhgxDaO+gQZU4X3h/Au/EpCq2DUXxZ9tJob0HruJwVE2wzZno6FmNu62I3vW
+	 +R9QF2bfH1RAlhaLgJCLO+MNS/UYZm9JmWb0si8sQ2ff4aeQ5WCSmBcuuTSbmGDNWf
+	 f0rKQDIzFUYw1vc+zHsCVcqoxCn5xQ/rXEpGY242jlEaIzt6q7HqrG/5NVDp0UV/AO
+	 H/xZ3aoleMxzo1dnwJyzHT/7XiissRxhlfPPuPNu1YsNfg190PDsM4R8LNlpsF4kRH
+	 kAt0xjXtpcTuFsS2AXkbuDT4XEPTRCvVSzTWD3+eiVc2Nn9cT8LPnMs76INgHKvSFE
+	 Ue/Np1G8SqHuA==
+Date: Sun, 13 Dec 2026 15:26:51 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: Tabby <nyanpasu256@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: Fwd: Inaccurate unwinding/symbol resolution in `perf
+ report/script`?
+Message-ID: <ax8pu90R-gKlIFhX@google.com>
+References: <CAL57YxZDQFH4cuv+dRbWwN5rv9K-45XbaznSQTQd9xBZLP9Dew@mail.gmail.com>
+ <CAL57YxZ5eVuKC6u0uRN96vx7Hr6Pa+2HgE2mLoj4H087ARoOEQ@mail.gmail.com>
+ <axPJa1vWTn0MDFPd@google.com>
+ <CAL57YxYkFtsW7adC3WSi5pfLz2FWmsHH4newpmdQ5O-=hwbB9Q@mail.gmail.com>
+ <axkBxY4hKwrm6-TQ@google.com>
+ <CAL57YxYsV+23Fw6vOZ+XXWv34z0c_pgqwGO4x4KD5V41Ma6KPQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,12 +64,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212150544.3853904-1-yuanfuxie@stu.pku.edu.cn>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAL57YxYsV+23Fw6vOZ+XXWv34z0c_pgqwGO4x4KD5V41Ma6KPQ@mail.gmail.com>
 
-> Cc: stable@vger.kernel.org
+On Wed, Dec 09, 2026 at 02:42:54PM -0800, Tabby wrote:
+> On Tue, Dec 8, 2026 at 11:22 PM Namhyung Kim <namhyung@kernel.org> wrote:
+> > I'm just curious why frame-based callchains which are already in the
+> > samples are different when you use Samply.  The inlined entries are
+> > added by perf report/script using binary's DWARF data.  But other
+> > entries should be identical.
+> >
+> > Can you run perf script with --no-inline option?
+> >
+> > Thanks,
+> > Namhyung
+> 
+> Hmm for simplicity I'll just paste the `perf script` text output for
+> the `sched:sched_switch` sample (others probably have different
+> properties):
+> 
+> (... kernel frames)
+> ffffffff8240012f entry_SYSCALL_64_after_hwframe+0x76 ([kernel.kallsyms])
+>    7fee6d511730 __poll+0x90 (/usr/lib/libc.so.6)
+>    7fee6d8f1da2 [unknown] (/usr/lib/libncursesw.so.6.6)
+>    7fee6d8f2a9f wgetch+0x3f (/usr/lib/libncursesw.so.6.6)
+>    55d48a475934 ScreenManager_run+0x264 (/usr/bin/htop)
+>    55d48a45dada CommandLine_run+0xa4a (/usr/bin/htop)
+>    7fee6d427781 __libc_start_call_main+0x81 (/usr/lib/libc.so.6)
+>    7fee6d4278b9 __libc_start_main@@GLIBC_2.34+0x89 (/usr/lib/libc.so.6)
+>    55d48a453075 _start+0x25 (/usr/bin/htop)
+> 
+> - _start -> __libc_start_main@@GLIBC_2.34 -> __libc_start_call_main is
+> unchanged. I suspect a system update added the symbol versioning?
+> 
+> - CommandLine_run -> ScreenManager_run no longer has stray inlined
+> frames in between (but this is just because perf no longer outputs
+> them?)
+> 
+> - wgetch -> [unknown] -> __poll is still retained, missing nc_wgetch
+> and similar (in libncursesw.so).
+> 
+> wgetch+0x3f is the return address from calling _nc_wgetch, but the
+> next frame is [unknown]:
+>    0x00007f536761ea9a <+58>:    call   0x7f536761dbc0 <_nc_wgetch>
+>    0x00007f536761ea9f <+63>:    cmp    $0xffffffff,%eax
 
-This is not critical, please don't Cc stable.
+Hmm.. I suspect it doesn't use the return address properly.  The return
+address points to the next instruction.  For inlining, it should use the
+address minus 1.
 
-lachlan
+> 
+> ----
+> 
+> I just tried `samply import` and Firefox Profiler, took a closer look
+> at the "Call Tree" tab instead of "Stack Chart", and found that Samply
+> resolves not only symbols, but *filenames* (eg.
+> `/usr/src/debug/ncurses/ncurses/ncurses/../ncurses/./base/lib_getch.c`,
+> including the rather messy path operators). I'm not sure how it
+> achieves this.
+
+You can use `perf script -F +srcline`.
+
+> 
+> ----
+> 
+> How does gdb resolve the tricky part of the stack?
+
+gdb uses DWARF to unwind the callstack so it's a completely different
+way.  You can use `perf record --call-graph dwarf` to enable DWARF
+unwinding.
+
+> 
+> #2  __GI___poll (fds=fds@entry=0x7fff704df1f0, nfds=1,
+> timeout=timeout@entry=1000) at ../sysdeps/unix/sysv/linux/poll.c:29
+> #3  0x00007f536764d366 in poll (__fds=0x7fff704df1f0,
+> __nfds=<optimized out>, __timeout=1000, __fds=<optimized out>,
+> __nfds=<optimized out>, __timeout=<optimized out>) at
+> /usr/include/bits/poll2.h:44
+> #4  _nc_timed_wait (sp=0x55dd948a31f0, mode=3, milliseconds=1000,
+> timeleft=0x0) at ../ncurses/./tty/lib_twait.c:276
+> #5  0x00007f536761dda2 in check_mouse_activity (sp=0x55dd948a31f0,
+> delay=<optimized out>) at ../ncurses/./base/lib_getch.c:171
+> #6  _nc_wgetch (win=0x55dd9492a6f0,
+> result=result@entry=0x7fff704df354, use_meta=1) at
+> ../ncurses/./base/lib_getch.c:510
+> #7  0x00007f536761ea9f in wgetch (win=0x55dd9492a6f0) at
+> ../ncurses/./base/lib_getch.c:670
+> 
+> - gdb resolves source files properly.
+> 
+> - gdb only prints instruction addresses for wgetch,
+> check_mouse_activity, and poll. In reality, the stack frames were
+> created by _nc_wgetch (with inlined check_mouse_activity) and
+> _nc_timed wait (with inlined poll), as typing `disas` on the inner
+> frames returns the outer frames.
+> 
+>   - poll is a wrapper function defined in poll2.h, which invokes
+> __glibc_fortify(poll, ...). gdb says the next frame is __GI___poll
+> with source code __poll.
+> 
+> - Samply resolves _nc_wgetch and the inlined check_mouse_activity, but
+> only resolves a `poll` frame even though it was inlined into
+> _nc_timed_wait.
+> 
+> - There are two compiled functions (and likely stack frames) between
+> wgetch and __poll: _nc_wgetch and _nc_timed_wait. `perf script` only
+> shows one [unknown].
+> 
+> Do I have any conclusions? Not really.
+
+I think we can try the retaddr - 1 for inlining.  Can you please test
+the below patch on top of the perf-tools-next?
+
+Thanks,
+Namhyung
+
+---
+diff --git a/tools/perf/util/machine.c b/tools/perf/util/machine.c
+index 25a80a2e721a0741..46b7caf1d2af2aa0 100644
+--- a/tools/perf/util/machine.c
++++ b/tools/perf/util/machine.c
+@@ -2215,7 +2215,7 @@ static int append_inlines(struct callchain_cursor *cursor, struct map_symbol *ms
+        if (!symbol_conf.inline_name || !map || !sym)
+                return ret;
+ 
+-       addr = map__dso_map_ip(map, ip);
++       addr = map__dso_map_ip(map, ip - 1);
+        addr = map__rip_2objdump(map, addr);
+        dso = map__dso(map);
+ 
+
