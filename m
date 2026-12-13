@@ -1,79 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.245
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797135097;
-	b=dHfapN+SZDb/1HBDkZVMzm4rNxL1mJghWiUmSqQ4KGFufPzmg1Y3Oa4RGbC/dlg65Tmz
-	 Ad0aoIIUDO54ZjSCy1ut/8srOTxOo1ZvsIj9pn/F+SSPL3jDDandGAlnJCJlJWgmSbNo/
-	 x8DODe4vLSZeyMHy+3Zn6krCYoFAu50u0wHj5UelCg0+ruHBhMY60KL5+w9MyEgfLTftI
-	 mDSTUqYsKpNcwmaCRV9q7zk5uC+NaOOlnxOPPcIWhkmhAYnEvF9m6LovkuhaBijHR+Zy0
-	 P48snctaMw7ToL7in7c1HJXmWkBYpRKODmgUrC/6tDq70JzzD8jV622bI7SnpgZA8BQ==
+	t=1797135233;
+	b=ByLz2GHP8/h3w7LAQvUR6QFuOktOD/1ah6cXFx1SOmSokbB/fFXwYIvd3VIShpyvdh5A
+	 jWWfdN9SYGKeu4dsz839H/4HYKuJP7f1ShMg60uvebEHyW0jnbZMNkPx7R35kNn8WYbZX
+	 L0d7e6l6F/NrtkA5k6eTumc/q2FXv1zodonJhlMlIPZ9ASmEMQdp/pMq+QnSO5wm6p5Yw
+	 jiMfCF54WQX2D8seqBhiNxvNzS6tEtU+il9iB+OxNhiHDv2dZEB7dQsq8mxLy4QUd4AQH
+	 PgqKwWqF4HURP+UmkelFEDRmvcSIsRJ5WznqM+pIwtjQ6vlwKUtW4csvOSsiZUaWmWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797135097;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=MLz2T4Yt8n1DfpmOhPC4rmdAUEfwzi8favQQDHAi3PY=;
-	b=IKq6MTwLHHOmzXfr0jdcr1nQUF4EBp8+6g+hOXyFhqw8fHWzMkWfcjGlTg79+EHzFnRH
-	 vnE+vrMyRfdRKWKlkaY+/xPbQt4zErM1+s9MaaO7pjimyGGHX/W/Ckubt+kHMHfKl4e9P
-	 60Kg9ndG2iqaSTmGe+vXVg90QjmExHrk4j4H5HmVkhO5QFjYFQYu9Cp7bH0umryKhxJ86
-	 cwQzXQyXiTPIfDzYGv1Dg9CsR1ijoqnZNLmjFDRSUTVCdX9EMYzoFxOij6vUPN89rPUDr
-	 iE6FVvdLymsW99NmQasmzHbx6jr0HResUEsYGye+bXfR8a8BVzD67hF6oUjhyisNTOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797135233;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=d2ChN5iQqivMoH3GH6tpki+fra/hGESNNQO3yyx2PkA=;
+	b=OcHCyteEOHgKKbKjlzv8s16CcTqVCGeM4TmsLABEtjoqxJtakgz+yHwBTfuPtdHlv1rT
+	 ruR2lPUFBgub2QCc3YhKsPbusir0vfcjcToo/+5Tk2gcpz+wY+zm7g4uwjQJINNkO2QQ9
+	 hujxEyQf/81WsHGewzk+lKzklcmGYwbf2W/XyMrELEZWkUygeQXq2M7h1z2oA4nZa7ncP
+	 b+QAdPBPtA0H2L8US99E9ctqSkpepEdl4xi6g6V+WSQtckiRueu1pEcnJ97NNXWL+XV2F
+	 47sD27fG1KvL0cGcMidk3QkaKPQuRxFEJTq0gDtVwZ8lC3snFdib/VGPUJONTT8M/Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=x+QW5lHr;
-	arc=none smtp.remote-ip=203.205.221.245
-Received: from out203-205-221-245.mail.qq.com (out203-205-221-245.mail.qq.com [203.205.221.245])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AE9TbXim;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3731A606A327;
-	Sun, 13 Dec 2026 04:11:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3731A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E414606A31D;
+	Sun, 13 Dec 2026 04:13:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=x+QW5lHr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797135094; bh=MLz2T4Yt8n1DfpmOhPC4rmdAUEfwzi8favQQDHAi3PY=;
-	h=From:To:Cc:Subject:Date;
-	b=x+QW5lHrUujXEkRy7sDwAtlgE+45A2k4yOeizrWX8vIJRpRsOHsL3t0favccOJl2V
-	 Mda44CxdBL5hLgH8Ty5YlYe2ImS+OPwzJRZKSJZvAnqHOw1n54lLylxpl2mo9c2qXG
-	 h7TP9+/tfTFVfPjdAWiN3KsiX5m9uSlhbDgJaTSs=
-Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id 2DA956E0; Sun, 13 Dec 2026 12:11:26 +0800
-X-QQ-mid: xmsmtpt1797135086t4j6h4uis
-Message-ID: <tencent_A72D97A733EE3ABA0715EB4214F007681B08@qq.com>
-X-QQ-XMAILINFO: OATpkVjS499uJtKCJaI577hsiUSXNgTtFa0OcXLYpArC93qMB6yMNVCU3/FLDt
-	 jH6/EtQo6ptldGw+t7EzljpjuGJH0U1C46AcYLoE/7GMiIccbSdr/Yw5XGAerGk+TvmgnXn61MEK
-	 jGfBvrPopYCe8vRaNWamT62KbPwR4MZxwlKBIg+fSe7KMUUhhlfc94CgpMsPtSti/SLGSCQCF6cs
-	 KfuMfs6C0887ktryD668iPgE9CdQhfjtTdpTkU7J20FQ5Gti2Ivk8xbRSkst2dFFM+NCwe33rUSD
-	 6mB24FCEBxExKyE3SemMFgFc6RaXr3u2qjUMXI8ejNv8/HLvexd0CbTlmchUJJU3x9faIdmaskTO
-	 xzofHl8H0zibrEGpPYCR7pIB26sxWwZVITP9NmKqjIA6NYISOIZzZwUmiJT2la860fx120F1hJDu
-	 bg4W9IdNrz0yUmAtG2/tgVa259ENAiYsm7DOJdUEtwpi2/yz3DKCwVpxdEIJiIIFWm/LQZ9ve//1
-	 Z5wOvjGBnqcZJfddxkywqkNrMkgNFk1AB8bDXwFPk2XuqHLWf0tmA87esYteD2lcTK2SS3jCgMwn
-	 e9fJ/wCpMXOnIJZoHOJY0FCZ3A4l066cTEQ5SbD+MUIjcPjkzA4hWQwU2R131txK47Txo7MgzNTT
-	 ZLA/1YzFUVIiUbahw1Dgb+MqnHNk1R465WtyNUOs7awk6l4aHqirrHnTZtsObD5VK4ukKQZv5zRI
-	 mcpfQc1uXDMPXuGOrwsR2VXalPY7qfT8IgbNgQsEjR+F8c+3NA3sdrvlFmCdzh7jJnqsBCq5SXKy
-	 QZ2ORuCCEqFpEbQmpETdFMiUUtiM2M4eKE8+W103P5X0hhwjSV4EHM5giHtzOyIg82w+lwJB1+GC
-	 CrbA4k6bm3ZLIIkDlX5lfU8QJmhkje1yXTG513R/h+jBOyhg+9//hsSMY2N4E3tiIf9P7cbYqx2M
-	 EmWL3Xu51I9knL55tnhn6qV5/IAm3SlJ4yuAgHtYCVPGaynutnj+PmJmH4kba6xbgs7oXss1bkMs
-	 6D7lEtzfLcFD2nficsKPEDU4tohf0lDrV4LiGOLSSOCqNTAUlxeVXjldRjvCA4uTYQZb9YiaHODL
-	 OaK0i7MVAQVzL17tduu24wwS6e5vY4rPAi29w4
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-From: Jingyi Sun <1045704958@qq.com>
-To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-	Ray Jui <ray.jui@broadcom.com>,
-	Scott Branden <scott.branden@broadcom.com>
-Cc: bcm-kernel-feedback-list@broadcom.com,
-	linux-pwm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Jingyi Sun <1045704958@qq.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] pwm: bcm-iproc: avoid 32-bit overflow when computing prescale factor
-Date: Sun, 13 Dec 2026 12:11:23 +0800
-X-OQ-MSGID: <20261213041123.29782-1-1045704958@qq.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AE9TbXim
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F6561F01562;
+	Sun, 13 Dec 2026 04:13:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797135232;
+	bh=d2ChN5iQqivMoH3GH6tpki+fra/hGESNNQO3yyx2PkA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=AE9TbXimp0bAM6D6HqrkNz8Eq6rwDt6DXDpNs0fIqy8vt7yY2E3vA9BsRpvgUCWc1
+	 xYS8xtSgfn/+06xmUWYtx09+hCmupWYE614XrXLgtRlyXVcKmKetj2Wf5kCXy4N9oA
+	 l+ijEo8B3s1vNxv+OT/dyDVnDjw7HpuC/hqmmwVF7Yc/Dv3Q6/QQZXAaBJ9+9gO8QY
+	 tfdcLP6gTzcKBnkw2THQd+t6QNVr8nWYkM17qsodcHChqFdFAOYt5uM/2bhrvV71ZJ
+	 d/QJe+HsiJXhC3+cPN0IZWb0iluzpzkc7smCRA29kJUXdGvwXxPhaP77zoIa+GeCp7
+	 tmsIglxaljRRg==
+Subject:
+ Re: [PATCH net] net: amd-xgbe: clear skb after freeing on RX error path
+From: netdev-bot+sashiko@kernel.org
+To: zihengw03@163.com
+Cc: Raju.Rangoju@amd.com, PrashanthKumar.K.R@amd.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sun, 13 Dec 2026 04:13:51 +0000
+Message-ID: <179713523164.3136.9337543110155201370@kernel.org>
+In-Reply-To: <20261212040149.44311-1-zihengw03@163.com>
+References: <20261212040149.44311-1-zihengw03@163.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,51 +63,163 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-In iproc_pwmc_get_state() and iproc_pwmc_apply(), prescale is an
-unsigned long bounded by IPROC_PWM_PRESCALE_MAX (0x3f = 63), and
-NSEC_PER_SEC is 1000000000L.  On 32-bit ARM SoCs, multiplying
-NSEC_PER_SEC by (prescale + 1) is evaluated in 32-bit arithmetic before
-being stored in the u64 variables multi and div.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-For any prescale >= 4 (60 out of 64 valid hardware prescaler settings),
-the product exceeds UINT_MAX and wraps modulo 2^32 (e.g. prescale = 5
-computes 1,705,032,704 instead of 6,000,000,000), producing wrong period
-and duty cycle values in both get_state() and apply().
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Cast NSEC_PER_SEC to u64 before multiplying by (prescale + 1).
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: daa5abc41c80 ("pwm: Add support for Broadcom iProc PWM controller")
-Cc: stable@vger.kernel.org
+- [Medium] The `skb &&` term added to the state-save condition in
+  xgbe_rx_poll() (drivers/net/ethernet/amd/xgbe/xgbe-drv.c:2446) is not…
+- [Low] net: amd-xgbe: Fixes trailer cites 7d9ca345b508 instead of
+  23e4eef7cf56
 
-Signed-off-by: Jingyi Sun <1045704958@qq.com>
----
- drivers/pwm/pwm-bcm-iproc.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+--
 
-diff --git a/drivers/pwm/pwm-bcm-iproc.c b/drivers/pwm/pwm-bcm-iproc.c
-index dc1e792b1e08..873e577afa84 100644
---- a/drivers/pwm/pwm-bcm-iproc.c
-+++ b/drivers/pwm/pwm-bcm-iproc.c
-@@ -97,7 +97,7 @@ static int iproc_pwmc_get_state(struct pwm_chip *chip, struct pwm_device *pwm,
- 	prescale = value >> IPROC_PWM_PRESCALE_SHIFT(pwm->hwpwm);
- 	prescale &= IPROC_PWM_PRESCALE_MAX;
- 
--	multi = NSEC_PER_SEC * (prescale + 1);
-+	multi = (u64)NSEC_PER_SEC * (prescale + 1);
- 
- 	value = readl(ip->base + IPROC_PWM_PERIOD_OFFSET(pwm->hwpwm));
- 	tmp = (value & IPROC_PWM_PERIOD_MAX) * multi;
-@@ -133,7 +133,7 @@ static int iproc_pwmc_apply(struct pwm_chip *chip, struct pwm_device *pwm,
- 	while (1) {
- 		u64 value, div;
- 
--		div = NSEC_PER_SEC * (prescale + 1);
-+		div = (u64)NSEC_PER_SEC * (prescale + 1);
- 		value = rate * state->period;
- 		period = div64_u64(value, div);
- 		value = rate * state->duty_cycle;
+net: amd-xgbe: clear skb after freeing on RX error path
+
+This patch fixes a double free in xgbe_rx_poll(). A freed skb could be
+saved into rdata->state.skb when an errored descriptor has CONTEXT_NEXT
+set and the NAPI budget runs out. The patch clears skb after
+dev_kfree_skb() on the error path and adds an skb check to the
+state-save condition.
+
+> diff --git a/drivers/net/ethernet/amd/xgbe/xgbe-drv.c b/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
+> index 2d6d00e3689ba..8be58cff79a9b 100644
+> --- a/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
+> +++ b/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
+> @@ -2333,6 +2333,7 @@ static int xgbe_rx_poll(struct xgbe_channel *channel, int budget)
+>  
+>  		if (error || packet->errors) {
+>  			dev_kfree_skb(skb);
+> +			skb = NULL;
+>  			goto next_packet;
+>  		}
+>  
+> @@ -2442,7 +2443,7 @@ static int xgbe_rx_poll(struct xgbe_channel *channel, int budget)
+>  	}
+>  
+>  	/* Check if we need to save state before leaving */
+> -	if (received && (!last || context_next)) {
+> +	if (received && skb && (!last || context_next)) {
+
+[Severity: Low]
+The Fixes tag looks like it points at the wrong commit.
+
+Commit 7d9ca345b508 ("amd-xgbe: Rework the Rx path SKB allocation")
+reworked xgbe_create_skb(). It also moved the incomplete and
+context_next initialization in front of the loop and dropped
+rdata->state.incomplete and rdata->state.context_next. It did not
+touch the if (error || packet->errors) block, and it did not add the
+state save after the loop.
+
+The parts that combine into this double free seem to come from
+23e4eef7cf56 ("amd-xgbe: Add hardware timestamp support"). That commit
+added context_next for CDA and rdata->state_saved. It also added the
+post-loop block that stores skb into rdata->state.skb when the budget
+runs out in the middle of a frame.
+
+The error branch already freed skb without clearing it at that point.
+The drain check before it tested only error and not packet->errors.
+So a stale skb could be saved across polls starting with 23e4eef7cf56.
+
+Stable uses this tag to decide how far back to apply the fix. Could you
+check whether the trailer should be:
+
+Fixes: 23e4eef7cf56 ("amd-xgbe: Add hardware timestamp support")
+
+[Severity: Medium]
+Is the extra skb check needed here? The skb = NULL assignment in the
+error path already keeps the freed pointer from being saved.
+
+The save block stores error and len as well as the skb. On restore,
+xgbe_rx_poll() also skips the memset of ring->packet_data:
+
+	if (!received && rdata->state_saved) {
+		skb = rdata->state.skb;
+		error = rdata->state.error;
+		len = rdata->state.len;
+	} else {
+		memset(packet, 0, sizeof(*packet));
+		...
+
+The restored error value drives the drain loop:
+
+	/* Earlier error, just drain the remaining data */
+	if ((!last || context_next) && error)
+		goto read_again;
+
+With the new gate, no state is saved when skb is NULL in the middle of a
+frame. The next poll then runs the memset, clears error and len, and
+parses the rest of a frame that is being dropped as if it were a new
+frame.
+
+Take the scenario from the commit message. The LD descriptor has
+packet->errors and CDA=1, and the budget runs out. With only the
+skb = NULL change, {skb=NULL, error=0} would be saved. The next poll
+would restore without the memset, so LAST and packet->errors would stay
+set and the context descriptor would be consumed as part of the errored
+frame.
+
+With the skb check, nothing is saved. After the memset, xgbe_dev_read()
+handles the CTXT descriptor like this:
+
+	if (XGMAC_GET_BITS_LE(rdesc->desc3, RX_NORMAL_DESC3, CTXT)) {
+		/* Timestamp Context Descriptor */
+		xgbe_get_rx_tstamp(packet, rdesc);
+
+		XGMAC_SET_BITS(packet->attributes, RX_PACKET_ATTRIBUTES,
+			       CONTEXT, 1);
+		XGMAC_SET_BITS(packet->attributes, RX_PACKET_ATTRIBUTES,
+			       CONTEXT_NEXT, 0);
+		return 0;
+
+LAST stays 0, so the descriptor is merged into the next frame through
+read_again. A normal descriptor never clears RX_TSTAMP.
+
+Could the next frame then be delivered with the dropped frame's hardware
+timestamp if it has no context descriptor of its own?
+
+Two other paths also leave skb NULL with error set.
+
+The first is when xgbe_create_skb() fails on the first descriptor of a
+multi-descriptor frame:
+
+	if (!skb) {
+		error = 1;
+		goto skip_data;
+	}
+
+If dev_read() then reaches a descriptor that hardware still owns, the
+loop breaks. Before this patch, {skb=NULL, error=1, len} was saved and
+the rest of the frame was drained.
+
+Now the continuation descriptors would be parsed as a new frame. That
+allocates another skb while memory is already short. The frame is then
+dropped only because the buf2_len > dma_len check trips at the LD, not
+by the intended drain.
+
+The second is the buf2_len > rdata->rx.buf.dma_len check. It can set
+error = 1 on a single-descriptor frame with CDA=1 before any skb exists.
+If the context descriptor is not ready yet, the drain state is lost in
+the same way.
+
+Saving state.skb = NULL looks safe. The restore path calls
+xgbe_create_skb() when skb is NULL, and dev_kfree_skb(NULL) does
+nothing.
+
+Would it be enough to drop this hunk and keep only the skb = NULL
+change?
+
+>  		rdata = XGBE_GET_DESC_DATA(ring, ring->cur);
+>  		rdata->state_saved = 1;
+>  		rdata->state.skb = skb;
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212040149.44311-1-zihengw03%40163.com
