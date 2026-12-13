@@ -1,105 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797159036;
-	b=JGufshB3buyMO5m7pPBV76CB4ZCAonml7EPHzo2T+R8efCsDlM+Alhr4JUQaxlFzX16X
-	 7oy6c8U7c5qtvmLBFaSBoFN+jR09yKwfCZhqqs5PADQpnmSlUvydFubRl64evMfjLD60j
-	 UejhLVmbifXFM7z1+bWyuCSHANRaStSG0caQ8XInoh7FDwFGdCe95jODgoeAog+mU3v1w
-	 xcWpTruaW/9yS5T9HcHU8xfP58SJUu3Yhlr8IPD/lGbVXQgCMJ4BioSSd7weud1O6+srG
-	 uZjre4HVnueHYFn1ZtheCYTD45EK/uBoXrhh5MH+actcUKm9ebWzH+4nuyjC0n2Imng==
+	t=1797159330;
+	b=mdDxqLm7vM7DSnD7GFt2ZRkpNlJPVPJbMhWWT/ee8LDSRKVS9rMo3ZDefzuSqB5dTyCg
+	 kDC+PThZwd5l1QEdPWK7n1LpElc8GEdr6vCO15u/VYq4tXRKcldQVGIwdKMGTC7t0wYDy
+	 CHom+4vA1CUtAZGaBoqcHujoMGbGPoQtR67tJIuor7FHWp3Me12M9zmTvxcW4kwQOxKul
+	 CeTW9MFojs016lgVqO6L8FIOYFxSJyDdVe+nLRuBO+0LvRhWn50+vjfHq1DoXcundTkzg
+	 bCL9vrC9c4S2mzZVn5NnEo2yG6cPkaotTgtL2vkA+qe7lw70HKzY76HsyMrn0PfrSBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797159036;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797159330;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ny1KoLWfngdABzaSRO6lOXdMInARs1w2YVowzN8rvYU=;
-	b=P1LSyTGeFh8effhknZzqE1qxzxHyId70MYlqgnYIgP/yU9M/Kig0Qcy7c3HemyMSizl0
-	 xaC1ohudAXI0z4YK878GN7q0yEWj4jnvbBxQOSt6NNw+3F9NRK64HXcGwMfJo0+JGszdq
-	 8a8Oob87rcRBaB784LpaSKyg08URxcD7UayF8h8QukYbEzeNXKMweNvfN58YMQt/ev/4+
-	 NwVaQfXs5UggPR2wuEgkg/epowi0KYa3E29zqm0PyjK4/sVWVnhC1RHpLoawGSqKdjOWK
-	 hPK/eoTelANkWYtfoaRttWqm52Pgb1v9n/rVwnv851F6Bqe6O8vEubQcLQpSm8yUplQ==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/Wm0QyRIEPjakic7mUN7sGizzmy3C4v/Uzhhlceu2gw=;
+	b=5nGt2vBxi5Kx5qEFd89XGhLeCsanOq7GAjnOVtSCO+R+QmorYxA5k1UgbCCu2HkQi89/
+	 6wSRkqu2/WiCEYJoR3f/sEZnwSmZ/MTFDRN/lJ+m0gHI1EozRNM2ClmhfP3D3ZbDm5J8T
+	 CA7GK5oXdfU3SbwWwElh3cYSwSFkpv6XIJ9D/gWJpWCP92SfBiTLIpqahpdz4kGrAlBLa
+	 kQozfdyltf7I0mT+oVEOWKFAIpviMy95I0APQdXxnT2vRibvoQJbkUX2aJLVvVNMiXaA0
+	 k8cUsFLnMbD9azB6aRhlHbZ3dMan66Zo2SevS/BnoQMRvicBZ3e+S3t/6U9KMPU8iJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O+LYn1lN;
-	arc=none smtp.remote-ip=209.85.215.178
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nMcz6I6v;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D7D3606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 10:50:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D7D3606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 695AB606A31D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 10:55:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 695AB606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O+LYn1lN
-Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cde0daf3a2aso700663a12.3
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 02:50:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nMcz6I6v
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc28257948so21059155e9.3
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 02:55:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797159036; x=1797763836; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ny1KoLWfngdABzaSRO6lOXdMInARs1w2YVowzN8rvYU=;
-        b=O+LYn1lNY65dMtUsB0naBxKEGgLa1uxCLmFPBECP0O9S729H7BivrUiDQYMweTj4DA
-         qgx1cr6FZSMyhKCQ20VIlvuGKYaoEo5Kyp+v8hQifqLZ1GxnAMP/BoNoJqEEghJMKgXr
-         raJXQMt1hZ3BkoR7UWwFb7sgKNOUHL20uPAbR4NkjBIMfRhrx84K1fmPO6hFdDKPQtWj
-         tLpKZj06El790HW5FjApJcy3KCXuz3qCuuAq996cw1q7OcMgup0bQ1NrizaEoa5FYnmz
-         1v0BImyqLDrt7CiCLKprENSyK+YBQAi6s0LahLLQ7+sWonUVaw9ubX4XrowW5vXUrm4N
-         /gsw==
+        d=gmail.com; s=20260707; t=1797159329; x=1797764129; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/Wm0QyRIEPjakic7mUN7sGizzmy3C4v/Uzhhlceu2gw=;
+        b=nMcz6I6vF6RitYU8jFRWftz2JdEs4LXaGeIahEqZY8zxe7usaUAwpRVOUVOZOWv2wA
+         tNVSO9+DnRkMs57fzEYTCx2hHL2kO+8DE7WaJ4HzkiKu2Kdt18BnsZycPAnFDD1D4K73
+         4Lvcc1pSWZVI5zzJul6C0H8MeDH+8xN+dzhO6tCXAJdl3k2dLNpYEQ3pJl/8pIGdvCnk
+         PHjxKtv7na0T9r9AAnR7ySsE2LVjEulUHfvsjqQGtJeCrkUrkfIDWgfaoCXBciy8SgvR
+         VAa45tpjyJJKN66mkmH5PBJxVs42PIq/DCA9uo4Md6wChnf22hdsE+o9lkvvpoJc2eFB
+         zSnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797159036; x=1797763836;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ny1KoLWfngdABzaSRO6lOXdMInARs1w2YVowzN8rvYU=;
-        b=iV8D/O8SnXFG/8CIVIGEeoZJ+z5nE7IaX+H6c2VNlt47XCx9ylPCLYU2mF7RGJFfPR
-         zszLN3q2Jxx+BS03BOVD+0YuUaYCblF6S96ZkFAFOWSQfM0HxFQ0qeX7Y25eAH7kJWtf
-         1140l42JZO5xeDhH2oHgZZj0wKKfHBajBxBU9uqF33Mf4TeLdVNTY++An9D4xtAh+wCg
-         //6X19kSQ0CV3rYuYwiam8Q0hqsvC6ozKG+a0mdl+KLuaNIoLRDYEkqwMB2HIiKm8pp8
-         rCZccLJHxtRfw/IzsyAToc4WI42nGtVow0TnW12FIwrSYt7GIXLzdeiFwbkTQp1VFH9X
-         clfA==
-X-Forwarded-Encrypted: i=1; AL+hErG2tT2gLJGn+Myt+XE1PMrx5ByPqOK9JpGCfm5RSe+Cotybu33OVIaT901KZ8Bj2G75l8NZ01OwgbASGHs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8RcAeAtmxM7iUUD6Cz/259umK3YvOfSTlBBaWnzNCdOj5gLYIJ
-	jg7bM7iUnqj0SFDVv5PU7M8IjGODnrMMfINJ4Z/QUXFhkimuVEaQnpfo
-X-Gm-Gg: AZFdTZfgVp5Xj4B5EPPYhARdhYQ9GWrNhg8FFrbQvCe8WqoyO+9ThiQdwNdM6ffE2L5
-	x2T+b6lnY+Bs6dPte28KxwzfDaCMqfFxBsuTZ6LuouNcfGZxcQT8+nW1G3EKXR/vfXJADNQXTND
-	KqPaLD3WaLDAIShHP9QILGwIVM5UYsOGdvI584gHNxH43/sUTwZcmnuZKSipc/ZbIRiosS/tXgo
-	VVqQWtAvHT9am4J/2Ij3/QyANhRrr4KqrA5NY/QqM2JYwpndGTTMj6TshYmm1Ko1gYDw578tXoB
-	6wPr+oQCCHY7cwfTmHy/OOcynT3xoLLNTCi6gWCQadqSxwYp98Y4UXZ6ghDccJqC5C73KFNfCB1
-	XNgkSIZy0nUXplLnaPEa0lp9hT6gtRvY9KqkYzDcJpgPudX6gHVIZKRPWCckLv6zM0dx5Eg3/8H
-	t1yH0TY7e1BqxpjFbzvO/vV7dVwrxgMjHMm0RCeBuy0vuFQLXP0uA2bacYDiTf3IfRdE6UIZnz/
-	RoR4UWZEyh4uUHR+N7y3Fe0nEHrzTbkb4cFf5aIbZqlgN84ccf0+Y32aKB8ms4VrrwiIXxsdJca
-	ujHFZnktW2m/y0r3LraJCkHZ9Gkz29Nltl//aIpcvW/7f0TMTXg=
-X-Received: by 2002:a05:6a20:e211:b0:40a:5649:4ec5 with SMTP id adf61e73a8af0-422f4c75a8dmr2996308637.57.1797159035637;
-        Sun, 13 Dec 2026 02:50:35 -0800 (PST)
-Received: from localhost ([118.150.29.205])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbc011e6sm858134a12.30.2026.12.13.02.50.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:50:35 -0800 (PST)
-From: Kurt Lin <lylin1023@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Mina Almasry <almasrymina@google.com>,
-	Sayali Patil <sayalip@linux.ibm.com>,
-	Zi Yan <ziy@nvidia.com>,
-	Song Hu <husong@kylinos.cn>,
-	Li Wang <li.wang@linux.dev>,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] selftests/mm: wait only for the signalled writers in charge_reserved_hugetlb.sh
-Date: Sun, 13 Dec 2026 18:50:29 +0800
-Message-ID: <20261213105029.4146866-1-lylin1023@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261205-hugetlb-charge-multi-cgroup-v1-2-e88105afc12a@gmail.com>
-References: <20261205-hugetlb-charge-multi-cgroup-v1-2-e88105afc12a@gmail.com>
+        d=1e100.net; s=20260707; t=1797159329; x=1797764129;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/Wm0QyRIEPjakic7mUN7sGizzmy3C4v/Uzhhlceu2gw=;
+        b=jrXE6iT0Ci6Do+MqxAH7v9QJjidB1PbDP4+tkdq5U6Q6Mw2XaN2I2uDh0seEQzaGAc
+         ntHkKEqAhKbJzqQymWibZbJKIOSXTCpqk6N3cTQ4eddmPJhFfT3fSIc7g4KVK9hLGNri
+         egHwi24gVvsD1z2xXh+VIyxse9UHdwnykQlGP5DTpxJJehLcgoDs3L3YRpGospSRl4Cc
+         TFwMNDQfZj2pkls2up4d0OuD18R41P7qX/qxhjo6QpG97zPWcotUjDSmip1Pm6+oQQuh
+         gi/m1h/hlH8xzeTAILvHW0JF6LehlTp/7Bkk6ygkZcjVcTYOhjXaqqwH4KmTASn0l2O8
+         zHQA==
+X-Forwarded-Encrypted: i=1; AL+hErHKpanItHvtDrIgD5qBN/3PGre9KDeStKa8y9DTpmHIgTLWOUDHOeAmODpOpWF/GtAj/x9GdUv6yfU1lSI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8b9KL3MHbpU7OzM7CPp8KCzugYOgtidsmkgyYRMbLgm8w/MFlJ
+	VUf+18XNPtzY1jjzlYTK7angBeXfNK1puBIqx+KCvdShVgcPmSEc1hJVntOk1VLx
+X-Gm-Gg: AZFdTZd04dpgukoRaVDCwJcyBcEt0w08XENz6iY24ab1ANj5tNaIWpi2TRmO0leUfB8
+	jmjOzQ7BnJsry3J1sreCuHohupbamy60K1VO2yUrQMuv9tEwe0lX60Qa6K2SbjtpBt1PwIQmS1k
+	tlucWvco1Nrm5bGVIeTJz0mK4aMYzYulFH+lX4o5qiab82/TjGcobaMX8NpEsanP7j+czKcoqW4
+	6e6XL0sOX6EutDsyoEqaO0anR4Joif+e+mFzMUUuFu7YcuWd8zuOb4jW9qIKO1MgecA56P/riLF
+	9mO0G8PpoUuuzYjBMrd3LrcPMsXQDsnbeDnLRmQh8AHyjVGYS3DOQyiFnQeiPeCH1EEB6okT/VL
+	Jox2H945DuTkMTRbmpvVD16fvnebWZgTqjnCnhU8o0RuaB3hsdWEuCuJPpaaOVmb82sEF/BdprW
+	Q+qXJMnXMHpgznxAqw33xLnYl9C+K17cJUClJ3DqkSPafFmaSvTEqNtkOJlhUN5qp5msHnLlnGW
+	tGhaCnIfaDdl3ZoyhgLnBeN5ZaaSMprL+PQ3aDctX3kZDDv6Npb3/zmDPpvKiOotYVKvKo/GiSe
+	NXBZNgtOyh5touGaYtel0506ZJbpe5BeS+qAVxEl0SSMCKFkFLuOfPjZ
+X-Received: by 2002:a05:600c:800e:b0:4bc:67b9:d1f2 with SMTP id 5b1f17b1804b1-4bc67b9d3a0mr30743365e9.1.1797159328587;
+        Sun, 13 Dec 2026 02:55:28 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9cdf9sm3187880f8f.39.2026.12.13.02.55.27
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 13 Dec 2026 02:55:28 -0800 (PST)
+Message-ID: <79f90f1a-7fd1-4720-b677-3f7fb09cbf47@gmail.com>
+Date: Sun, 13 Dec 2026 11:55:27 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,77 +92,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] userfaultfd: UFFDIO_MOVE fixes
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>
+Cc: Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ Sashiko <sashiko-bot@kernel.org>
+References: <20261213-fixes-uffd-move-v1-0-41bf8de56e45@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261213-fixes-uffd-move-v1-0-41bf8de56e45@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-pgrep -f matches any command line that contains "write_to_hugetlbfs",
-so cleanup_hugetlb_memory() now waits forever while, say,
-"less write_to_hugetlbfs.c" is running.  killall --wait only waited for
-the processes it had signalled.
+On 12/13/26 10:39 AM, Mike Rapoport (Microsoft) wrote:
+> These are fixes for two UFFDIO_MOVE bugs reported by sashiko.
+> 
+> The first patch stops marking moved THPs dirty, so a THP freed with
+> MADV_FREE stays lazyfree after the move.
+> 
+> The second makes UFFDIO_MOVE treat uffd-wp markers in empty PTEs as
+> holes, so moving a write-protected range with holes doesn't fail with
+> -EFAULT.
+> 
+> Both fall into the category of
+> 
+> - Doctor, it hurts when I do this
+> - Then don't do that
+> 
+> but since they fix something userspace could trigger and the fixes are
+> simple, I think it's worth taking them.
+> 
+> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-pgrep -f also stops matching a writer as soon as exit_mm() has cleared
-its mm, before the writer has closed its files in /mnt/huge, so the
-following umount can race with the exiting writer.
+LGTM:
 
-Take the writer pids with pidof once, signal them and poll them with
-kill -0 every 0.1 seconds, like killall --wait does once a second.
-killall is no longer used, so check for pidof instead.
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-Found and tested with the help of an AI coding assistant.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20261205-hugetlb-charge-multi-cgroup-v1-0-e88105afc12a@gmail.com?part=2
-Signed-off-by: Kurt Lin <lylin1023@gmail.com>
----
-Andrew, this fixes "selftests/mm: don't use killall --wait in
-charge_reserved_hugetlb.sh" in mm-new; please fold it in, or keep it
-separate if you prefer.
-
-Tested in a QEMU x86_64 guest on mm-new 1bfff9916632e:
-
- - With a process whose command line contains write_to_hugetlbfs
-   running, the current cleanup loop was still waiting after 10 s;
-   with this patch it returns in under a second.
- - The exit_mm() window is real: polling /proc/<pid>/cmdline, all 40
-   SIGINTed writers had an empty cmdline while still holding their
-   files open, for up to ~230 us with 5 huge pages.  I could not turn
-   it into an actual umount -EBUSY, though, even with the writer
-   starved on a busy CPU.
- - charge_reserved_hugetlb.sh still passes with cgroup v1 and v2
-   (84 PASS), in about 62 s as before.
-
- tools/testing/selftests/mm/charge_reserved_hugetlb.sh | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
-
-diff --git a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
-index ca84c353e28fe..913bf02e81027 100755
---- a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
-+++ b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
-@@ -11,8 +11,8 @@ if [[ $(id -u) -ne 0 ]]; then
-   exit $ksft_skip
- fi
- 
--if ! command -v killall >/dev/null 2>&1; then
--  echo "killall not available. Skipping..."
-+if ! command -v pidof >/dev/null 2>&1; then
-+  echo "pidof not available. Skipping..."
-   exit $ksft_skip
- fi
- 
-@@ -284,10 +284,11 @@ function write_hugetlbfs_and_get_usage() {
- function cleanup_hugetlb_memory() {
-   set +e
-   local cgroup
--  if [[ "$(pgrep -f write_to_hugetlbfs)" != "" ]]; then
-+  local pids=$(pidof write_to_hugetlbfs)
-+  if [[ "$pids" != "" ]]; then
-     echo killing write_to_hugetlbfs
--    killall -2 write_to_hugetlbfs
--    while pgrep -f write_to_hugetlbfs > /dev/null; do
-+    kill -2 $pids
-+    while kill -0 $pids 2> /dev/null; do
-       sleep 0.1
-     done
-     for cgroup in "$@"; do
 -- 
-2.56.1
-
+cheers,
+jose a. p-a
