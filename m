@@ -1,78 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797122052;
-	b=SSMve8ci2CQbFgU1EkVx2aIAaoBi94EmqH5YFI3fiZONDMwPcGxRHaFD7TFd6l/DddLa
-	 gEL4FbFpTpNpjAfPWiVJywhKorn+6rlP4/x8tXfBSRmeRRCEY38OS/P5EpBy1Pt8ITkTu
-	 XUTPRbaRhkRV5gj+hdvlAY3li6a7kr/3EXutXSbL9UcKt4ZQidWscjhIyxPxiONowHS4Q
-	 dmRX+XJpTpLIuo5OK1St8Cjkaly3dkbeONrW3mpmT/FGQMjKrBxU6wYHP1tLPPLjDyPS7
-	 rtfw3ycT8zfvP20LV5v3lBtMckJP5vzoFoZbLb6gYmRJtML3VbuqgASp+SCubYvUb9A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797122052;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=onEaNn6LdlbsWEE5Wr6sCOr+jvgBhUlDbRHB00vXjtw=;
-	b=1vtN7vbW+lTl3TOmTLo3OZk4O0dugxANcZb1EPHqZyX6MFrdExTCYQBv2VJVEQrf81Vm
-	 NUskPXWm5IWlAul8Hcwkh2exOUyKKFlikFGbun1PT2IUBpk2jvnNQVEQ5TPdR6ozu5PV8
-	 A1EoAc+bXMxuxvT4KB39QoKMqV4hdvSXp/hQ64c286emBRGHF/OUdJD7GewduMuYA3YXQ
-	 wJMRKvw0gPloP7j5u6dBpH502XHTv5KyfrBFHPKZfd/f2PLEHoMb5y1QkmaCv6cb1PRu0
-	 t20Wj2TOr5TMV4W0F34Xs5VaN+WiWSvKfkneoUfPx+8SUTchl8AMk3C9PcbhMNUQ8Xg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AMN1aObS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8117D606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 00:34:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AMN1aObS
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797122052;
-	b=VlK1axzV1Jm2nONdfeIbagZQ8VOylHHoeLqFMbv5XgP7seTpyhGQLt4Nga2+XnRxZihl
-	 HgBT+LMWir9t63+Iv5AZBWZ5MLs4WTBCOvWHmXW5rEzpE9R/8L/5L/aXbBocw+Ljjm2qw
-	 2J+DaWBcvFgUY1pZn19RNMwIaAd+KIli4TvBUza20VIo9rANePOOJKpefk7v8ZY0+CDRr
-	 r6r7ZCgb7rNV64Zcs9ugjx2AcejjGHrJVhSPBNq5PMfmDa+GCOlOJ0O0u2QeiHFT8dz4n
-	 n/mNZeXL2zVTCR6eyE62LUaftAa8aDTE+VQ5EXtt+/xmDOPwfutmJAfAQXQ1wRD77wA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797122052;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=onEaNn6LdlbsWEE5Wr6sCOr+jvgBhUlDbRHB00vXjtw=;
-	b=ii8JiB4yWvq8MIvH56nfStdcecKX+Cpd6VEDIcfrEwq/cazye4VyHlFNqiBNRnQEemeQ
-	 ffo1ozYmqLQalG4lQ0LMtLq/nhjF1BG36oCM3M2pQIsPzKfZH5uq8PSDP5fbpypxyyN44
-	 aBa3GPPp75Qs8M1t5y9P5d/ZV8cgmvYluWZ+LbTIL22BJuDyieFFxiyQUPL0qL7NKhZNx
-	 U5HIvxEKXGdxSPSvYDqi+wyMK1pVv5+4nym04XB6eEQYM0LMS8tkrxz2O3xEv8uZKBzHm
-	 OYfGdNs2UBbIVz/i3gt+BSzvXqMgbQ1XGsABkATsGm7p7GJ1WQusM2K8JPJUk4gtSEA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797122100;
+	b=Eqm09luUz2iac3NdHyg/6dBREf3BpKgkMwjAetHGwpLaR/olXTbSMn70LUT843ZNZWpI
+	 khUJuDXIwRVHLesiabS+tkgj48irK7fD0sIdH+1dwjL/7RhaM5yEK1onPVvlWnesrqdn+
+	 Az0F74HGFS6HuApQZXGnSpED9hreqzJexf/oM5aU8p54slXaelUsgpNHjGitxnRDgolqM
+	 NQB0EcSuXfQE2YGHLK1LFDDEJ07fkK42/zQN4Jv9PwXj3BA58x42PQEthLR5oIJDMogjx
+	 GXWTGj+vmGUWvp93DLzneHu1TxF5U4PbuRIm3GhXoVBT7yZIO20sYcfF1ror6TtBCVw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797122100;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:CC:Subject:User-Agent:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=PsluPg0AwoyfnWno5s0pHFJQz8Aq8G/Fa1go1jxdVUM=;
+	b=2+CeiuR5iIOaWCBVSD12P0hvsJu7CxYZOvFtXkOskUwfvopqY8jfTiZpnEEJ9D7HKhbj
+	 ucXBW60JslhTlynQIC+84Em/SPYpeP1KBNgm9XkkfUxc8I2hEVRJ0EEPzo6Bw2aTInWm/
+	 na2MiFWrYZ16v6csbiibIlh/YVThuZmYOHWRVs0M5ZYklmKzo7jvEKDT3bysZ8apds805
+	 vr8K0FvtZklUIpxO7d9+gEYtIU4qZ1Z0YCCgtzbS7xXQGZJ0KHyeu8ARhZ7khA0o/qIrT
+	 EzX0kHOTxpGl5UeY/0Ns0BLAqTNBHPFzE57HI7mWZW2pJA6aqmKUCwPQgdAB16nvlEA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="o9/FpeV4";
+	arc=none smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7D2DF1F00936;
-	Sun, 13 Dec 2026 00:34:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797122052;
-	bh=onEaNn6LdlbsWEE5Wr6sCOr+jvgBhUlDbRHB00vXjtw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=AMN1aObSFv78ItQ30oma1lrUNVk+5EC3Qb7gF63uZQLDYatdusyjOyW3vRyamB2bp
-	 vlrOE91VlEC9Ftpo94ra0WbZR5XrCNwHgOO1L/6rUi/wdfSN3Zuq38A5Y+YrkGir4s
-	 I5BJdoQy3OFKSwE49hfX4LM2q9X5kvN5P1dN1lVAuyRF4BbaY+Z5mv7vQ1uO7usa3w
-	 QsMZYCAzvZtKaZ0BdI5RIHzSr6tL/3aTLxfrUO0Ayii8U3Y9hAfvPehpRGiHDUTGNg
-	 7RUYVoybpFQvvxRoIa57YIbL3mn8tM6rL8hAQ+R0fjUgLPlKyHofzXwlrbmv/wt5ZD
-	 qGMPXkxs57V3w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D1B0153136;
-	Sun, 13 Dec 2026 00:34:10 +0000 (UTC)
-From: Joshua Horne via B4 Relay <devnull+hornejd.etsu.edu@kernel.org>
-Date: Sat, 12 Dec 2026 19:34:03 -0500
-Subject: [PATCH] drm/amd/display: fix XRGB16161616F scanout on DCE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29A3B606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 00:34:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29A3B606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o9/FpeV4
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6c30ea07359so1129277a12.2
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 16:34:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797122097; x=1797726897; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id
+         :references:in-reply-to:user-agent:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=PsluPg0AwoyfnWno5s0pHFJQz8Aq8G/Fa1go1jxdVUM=;
+        b=o9/FpeV4BfkKw1NUQE4kdZiBiMqJRkK+sjkGTGo5GIOyNW/elaidCejp8jo5g7thM6
+         zSk525U3G5XjHAa6xF09sLOHeIOTzK0u6yDydEns7jw1lwflrHFA74b7WOyu1FQzbH6c
+         mevII3zLt23GPe/TZOAJf4oR/byOWcfT7FMCQQnYtSlIFe3jjCbFvrkZh94AUujrT6RC
+         snEzRa49EWsvhBjDJ6q9IuYrRdTr0k1gzROEVDmDlLKI7I/sX8CQrkPLmrv3Mxb32WQL
+         igaGjqYHpC57Kdt4NVRMNXSKrZJQZfueuKcJ4kqVMvoYHjy2WN9UTKycEQhyUfWTby8D
+         gzug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797122097; x=1797726897;
+        h=content-transfer-encoding:content-type:mime-version:message-id
+         :references:in-reply-to:user-agent:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PsluPg0AwoyfnWno5s0pHFJQz8Aq8G/Fa1go1jxdVUM=;
+        b=hHOQaojF6UfpxfmKKaRebrtx4L5Nqv5vjNNJNdXRh2KkttvOXieLDLo8C08DQJY8UK
+         +zHSOvRAtTM5ceeK0kVRv1w/oG2sAklcR6S4he7sPiuyEH2jRQC69AKYe6eJi6sm9oBE
+         1ktSBpJ1sCXyhMqm62eZ/6m5QTvuPJZuRa2cMn+fPIvModW8u+6ocO+JDPnpvhg/rPav
+         U5D4LjgAtBLimUGFJnjJsagvIyRIlZ977tAi81BCJfL1icyOQmy5Tz8dQqrVYsL+uUjh
+         Vcdii6lyKRsf45XsIEZAXm/lzlsKa6+cvL3rZcggo74AuBo/meI5zMVDwVt9asWORBuv
+         +4Rw==
+X-Forwarded-Encrypted: i=1; AL+hErH99i0l0i/0PyjZUzxwfTe0WvSa7u40+DSD9+lvaZpAnYaMCUYJ0q8G3DPcyHkeV+dLALSzgNFLgWtqdk4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHQRBMPBf6mw0zgI8EmzJWr0dUbZaPOWAFXimOuj3K9fIWxz3U9
+	Fi3yO1xw1HgRZ8eAtZZWlaBKSo/Oq0SDH9EeJlTCJpPvqyljdzhxowUC
+X-Gm-Gg: AZFdTZfxm0fmAO3MNWQsGsNTMABjAryeRYbWTyvE1p3udFPXyjY9x2aiSO+P+uhYBh9
+	59iCr/pYKTGaKmhZGLdt+4W4T8ymfry37ZeLjeg30eeYyjOtbm+VER+6Sl93xzsvCn6xmuXy1l8
+	bbtXuKwoiksZMIIwaqsyGNPJGckzwHKxIfGvf0L9uXYfdgO3qY6Hu6R5lnGIL4znIgovzpVGy5x
+	yXJmPCNuXbVGZqXAIEMlv346WAAas6k9f/ffq4c8iYPRtNUh7Q1w4tpT9+nGEiRn0aMHc6iHK4y
+	eQGOEPZCwqNGUWJiKenqfS4w2PCjE9XjNvPhAHb/UNMB3GYzTX0ry9QiDI/bsdhkEBHZTIL6pP4
+	r0xQtSM47NJ9qoJzOzhIUETVLa2NTNfkeoE+Iiq3YMnmpLmw+cILTdf/ToeBIRFb3PiWaprJhv5
+	2IvvcjYWYolp3cTvyTJ5imBE4cO3L9Zv3jTVko1GHhewwDHhC5ix9gEcPs8E8HSzJx58X2Qhswl
+	0oYNzDdNGwz3UUtgLQ35/c/apSjwLIvZ11WGplKIC62MJqqHoVmEbkJnUZYwc+mlIazity2Bvw9
+	AUCA8kp94PY+dlQ4tQHBcrj0MHtI0Sogxo/pjOlejK0AgepDsoW8NZOHNBXYP+kIn7eIn6hEEhC
+	rTQ==
+X-Received: by 2002:a17:907:8511:b0:c4d:906:e979 with SMTP id a640c23a62f3a-c55ed8da033mr154697966b.3.1797122097355;
+        Sat, 12 Dec 2026 16:34:57 -0800 (PST)
+Received: from ehlo.thunderbird.net ([194.48.141.234])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017b68b5sm9799466b.51.2026.12.12.16.34.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 12 Dec 2026 16:34:56 -0800 (PST)
+Date: Sun, 13 Dec 2026 03:34:52 +0300
+From: test <svechnikovstanislav8@gmail.com>
+To: Zhan Xusheng <zhanxusheng1024@gmail.com>
+CC: almaz.alexandrovich@paragon-software.com, ntfs3@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ zhanxusheng@xiaomi.com, Jonathan Pitre <jakeld@gmail.com>
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH=5D_fs/ntfs3=3A_accept_=24BadCl?=
+ =?US-ASCII?Q?us=3A=24Bad_one_cluster_past_volume_end?=
+User-Agent: Thunderbird for Android
+In-Reply-To: <20261212120401.2070230-1-zhanxusheng1024@gmail.com>
+References: <20261210195757.9654-1-svechnikovstanislav8@gmail.com> <20261212120401.2070230-1-zhanxusheng1024@gmail.com>
+Message-ID: <E6A7D503-B7CD-491B-BBC8-ED3CF43CBB66@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,145 +101,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-dce-argb16161616f-v1-1-f52667a5f09c@etsu.edu>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDXRQROuIhbVDsYCaRFJ07sr8
- lbf4v0BPDkmD20WwNHFnrc1QeYZmFmvEwm2yYAFKokShTUktJsGqf6NQpWNNnWDVUka0m93NPL
- 9Nbv+tz+HhczxhiDGB55AlcN1AAAA
-X-Change-ID: 20261212-dce-argb16161616f-639ac59243ea
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
- Rodrigo Siqueira <siqueira@igalia.com>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>, 
- Mario Kleiner <mario.kleiner.de@gmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Joshua Horne <hornejd@etsu.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797122050; l=5244;
- i=hornejd@etsu.edu; s=20261109; h=from:subject:message-id;
- bh=bV8RF6+eW+tTrbKCgne0xckPMd7xvKCk/zH+H059zFA=;
- b=yfG6kltVhAS26PHXbMWN3XTMtlsZaKuKD6erGn8PJBErXsNo+h6SdN5Z2oBkS/eWl/QbPuBfx
- 9CxiDaPyGCOBn7AxHoGHHrB0e2dFJi6QYM0NQyX/siJGHVEvo1UzOfb
-X-Developer-Key: i=hornejd@etsu.edu; a=ed25519;
- pk=HNOtiwerBbrJhfhzLHLxj3GDsUH9udRXflqnaI8sQmQ=
-X-Endpoint-Received: by B4 Relay for hornejd@etsu.edu/20261109 with
- auth_id=1469
-X-Original-From: Joshua Horne <hornejd@etsu.edu>
-Reply-To: hornejd@etsu.edu
-Content-Transfer-Encoding: 7bit
-
-From: Joshua Horne <hornejd@etsu.edu>
-
-DRM_FORMAT_XRGB16161616F and DRM_FORMAT_ARGB16161616F map to
-SURFACE_PIXEL_FORMAT_GRPH_ARGB16161616F, which the DCE code handles only
-in part:
-
-- dce110_prescale_params() has no case for it, so the prescale scale
-  stays 0 while prescale is enabled, and every channel is multiplied by
-  0. On Carrizo (DCE 11.0) the screen stays black and the per-channel
-  CRTC CRCs are 0.
-- program_grph_pixel_format() selects float prescale and signed channels
-  only for ABGR16161616F, so ARGB16161616F is prescaled as unsigned
-  fixed point.
-- populate_initial_data() counts 4 bytes per pixel for it instead of 8,
-  so the bandwidth calculation of DCE 11 and 12 assumes half the memory
-  traffic of the plane.
-
-Handle ARGB16161616F as ABGR16161616F in all three places. The two
-formats differ only in channel order, which program_grph_pixel_format()
-sets through the crossbar.
-
-DC advertises the fp16 formats on every DCE version except DCE 6.
-
-Fixes: 4562236b3bc0 ("drm/amd/dc: Add dc display driver (v2)")
-Fixes: 492548dcb045 ("drm/amd/display: Support FP16 pixel format")
-Signed-off-by: Joshua Horne <hornejd@etsu.edu>
----
-Sashiko pointed out the missing prescale case [2] in its review of the
-DCE 11.0 64 bpp series [1]; the other two places came up while checking
-where DC handles ABGR16161616F but not ARGB16161616F.
-
-I could only test on Carrizo (DCE 11.0), where fp16 does not scan out
-correctly for any channel order, so the series in [1] stops advertising
-it there. On an A10-8700P (ASUS X555DA) with an eDP panel, on v7.4-rc3
-with only this patch applied, XRGB16161616F and ARGB16161616F now show
-the same kind of wrong colors as XBGR16161616F instead of a black
-screen (their per-channel CRTC CRCs go from 0 to the R and B values of
-XBGR16161616F), on display pipes 0 and 1, and XBGR16161616F and
-XRGB8888 give the same CRCs as before. The run had KASAN and lockdep
-enabled and showed no reports.
-
-fp16 scanout is reported to work on DCE 8 and DCE 11.2 (4b6b7437b19d,
-fa63ed81705a). I have no DCE 8, 10, 11.2 or 12 hardware, so a test of
-XRGB16161616F on one of them would be welcome.
-
-I used an AI coding assistant (Claude Code) for this patch. It wrote
-the code, the commit message and a draft of these notes, and wrote and
-ran the test scripts on my hardware. I reviewed the patch and the test
-results, and I am responsible for it.
-
-[1] https://lore.kernel.org/amd-gfx/20261212-dce11-64bpp-v1-0-ffb9ccb42dd4@etsu.edu/
-[2] https://lore.kernel.org/amd-gfx/sashiko-outbox-265804@kernel.org/
----
- drivers/gpu/drm/amd/display/dc/basics/dce_calcs.c         | 2 ++
- drivers/gpu/drm/amd/display/dc/dce/dce_mem_input.c        | 2 +-
- drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c | 1 +
- 3 files changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/amd/display/dc/basics/dce_calcs.c b/drivers/gpu/drm/amd/display/dc/basics/dce_calcs.c
-index 1ff1a6c23c65..0ae2a471eb5c 100644
---- a/drivers/gpu/drm/amd/display/dc/basics/dce_calcs.c
-+++ b/drivers/gpu/drm/amd/display/dc/basics/dce_calcs.c
-@@ -2863,6 +2863,7 @@ static void populate_initial_data(
- 			break;
- 		case SURFACE_PIXEL_FORMAT_GRPH_ARGB16161616:
- 		case SURFACE_PIXEL_FORMAT_GRPH_ABGR16161616:
-+		case SURFACE_PIXEL_FORMAT_GRPH_ARGB16161616F:
- 		case SURFACE_PIXEL_FORMAT_GRPH_ABGR16161616F:
- 			data->bytes_per_pixel[num_displays + 4] = 8;
- 			break;
-@@ -2968,6 +2969,7 @@ static void populate_initial_data(
- 				break;
- 			case SURFACE_PIXEL_FORMAT_GRPH_ARGB16161616:
- 			case SURFACE_PIXEL_FORMAT_GRPH_ABGR16161616:
-+			case SURFACE_PIXEL_FORMAT_GRPH_ARGB16161616F:
- 			case SURFACE_PIXEL_FORMAT_GRPH_ABGR16161616F:
- 				data->bytes_per_pixel[num_displays + 4] = 8;
- 				break;
-diff --git a/drivers/gpu/drm/amd/display/dc/dce/dce_mem_input.c b/drivers/gpu/drm/amd/display/dc/dce/dce_mem_input.c
-index 4f1b8b2750d9..290ffc8f0d37 100644
---- a/drivers/gpu/drm/amd/display/dc/dce/dce_mem_input.c
-+++ b/drivers/gpu/drm/amd/display/dc/dce/dce_mem_input.c
-@@ -618,11 +618,11 @@ static void program_grph_pixel_format(
- 		grph_depth = 2;
- 		grph_format = 1;
- 		break;
-+	case SURFACE_PIXEL_FORMAT_GRPH_ARGB16161616F:
- 	case SURFACE_PIXEL_FORMAT_GRPH_ABGR16161616F:
- 		sign = 1;
- 		floating = 1;
- 		fallthrough;
--	case SURFACE_PIXEL_FORMAT_GRPH_ARGB16161616F: /* shouldn't this get float too? */
- 	case SURFACE_PIXEL_FORMAT_GRPH_ARGB16161616:
- 	case SURFACE_PIXEL_FORMAT_GRPH_ABGR16161616:
- 		grph_depth = 3;
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c
-index 3db6a408129d..9d88aad44f81 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c
-@@ -280,6 +280,7 @@ static void dce110_prescale_params(struct ipp_prescale_params *prescale_params,
- 		break;
- 	case SURFACE_PIXEL_FORMAT_GRPH_ARGB16161616:
- 	case SURFACE_PIXEL_FORMAT_GRPH_ABGR16161616:
-+	case SURFACE_PIXEL_FORMAT_GRPH_ARGB16161616F:
- 	case SURFACE_PIXEL_FORMAT_GRPH_ABGR16161616F:
- 		prescale_params->scale = 0x2000;
- 		break;
-
----
-base-commit: 64181d5f84b51a3f80b7667ae468891de18a5eb9
-change-id: 20261212-dce-argb16161616f-639ac59243ea
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
 
+
+12 =D0=B4=D0=B5=D0=BA=D0=B0=D0=B1=D1=80=D1=8F 2026 =D0=B3=2E 15:04:01 GMT+=
+03:00, Zhan Xusheng <zhanxusheng1024@gmail=2Ecom> =D0=BF=D0=B8=D1=88=D0=B5=
+=D1=82:
+>Hi Stanislav,
+>
+>On Thu, Dec 10, 2026 at 10:57:57PM +0300, Svechnikov Stanislav wrote:
+>> Allow the one-cluster overshoot for the $BadClus:$Bad stream only=2E  A=
+ll
+>> other attributes keep the strict volume boundary checks=2E
+>
+>Jonathan Pitre reported this in [1], and I sent a fix in [2] that
+>relaxes the bound for all attributes=2E  Yours is narrower, so I would
+>rather see it applied than mine=2E  A v2 could carry:
+>
+>Reported-by: Jonathan Pitre <jakeld@gmail=2Ecom>
+>Closes: https://lore=2Ekernel=2Eorg/all/CADjMKxV2F-vgD6kVoo58j83p9Cc-xn1U=
+_L6T7V5Y+FNNHaGUNQ@mail=2Egmail=2Ecom/
+>
+>Tested on 6ad211033e3e with 64K-cluster images of 4095 whole clusters
+>and $Bad forged in $MFT and $MFTMirr:
+>
+>  $Bad covers      before     after
+>  4095 clusters    mounts     mounts
+>  4096 clusters    -EINVAL    mounts, write and remount work
+>  4097 clusters    -EINVAL    -EINVAL
+>
+>Tested-by: Zhan Xusheng <zhanxusheng@xiaomi=2Ecom>
+>
+>[1] https://lore=2Ekernel=2Eorg/all/CADjMKxV2F-vgD6kVoo58j83p9Cc-xn1U_L6T=
+7V5Y+FNNHaGUNQ@mail=2Egmail=2Ecom/
+>[2] https://lore=2Ekernel=2Eorg/all/20261119070319=2E3803611-1-zhanxushen=
+g1024@gmail=2Ecom/
+>
+>Thanks,
+>Zhan Xusheng
+
+
+
+
+
+
+Hi Zhan,
+
+Thanks for testing and for the pointers=2E I sent v2 with the
+Reported-by/Closes tags and your Tested-by, and kept the original
+bitmap-based limit for all attributes other than $BadClus:$Bad=2E
+
+v2: https://www=2Espinics=2Enet/lists/ntfs3/msg06043=2Ehtml
+
+Thanks,
+Stanislav
