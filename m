@@ -1,58 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.186
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797201243;
-	b=peDkDC+C3tzAxK7z793IBn0md4Rx3tqGclTCC0VgfIccm6zUX3cAn0G/9mWO3I/o3qEA
-	 XgP7RXXIA2jVTNNUrsAT6B9PuOSVIhjRhURMp9mzUtBLoJI1RDy/4XOBHWD7nGGvFl4eF
-	 KUQZtr+Dz+FkGWfYjm31hhTDCyDybbWcWCI3ELxPU+q+vCe4k329+k3YcFaWus3/nH6Vd
-	 z9XQ7amOWQ2SQkee7w/8eUsi2e46JUmLiZQZC1GIVBU334hFDgQpOJ08ZtsuiaTlBb2O+
-	 6CF3l5zJS69PIPwZfEIzFUYqCKE2qs970cacUlHh0nNESqC1YsXJziAFT43vr3ZKW+g==
+	t=1797201250;
+	b=ewx18HdAfoxTuCQnNfePFHkNYwLwscj2Myu0EOZGqmUakA6Y0gP0oR8kn1WcGOIVjMwQ
+	 3I773N69kL3+ONXkNg1FwnfqIqkuTa5S0rVNtYpSsS1Y5OUh5tz5yhxpJmz7PAleo40k2
+	 Iemh8sQHDMUc1314rqz7lQuuc78+Hiz5sf0a/Y83OiYmcwi95Ca9gxILgxRcsOX+91r+0
+	 X6jgVcoHYhqw6ftfpuzfHEazwEwYYRhc7Iz8qHunadfS8EJ6wJcpiauQVM9NHD+xIy3S8
+	 ZlRtOzUPvSJa3bbf1/xbquETxaQpzafoh5W5Mq/KRqEDNbTT9lJtUiBheJDevV9LZHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797201243;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=OOzlUET5DPsiloNJaXcwBSPVaJ76B5L7Ins+O5WbrHE=;
-	b=DwuuY7MyQBn81RD8xLot7DfkhLU/yAvxM16L8d5S7EiV8RdpV0pXDuhFBoGd4B7iu2Nu
-	 Ck0Q+pzvXL9Tm5z39usOiPLgSwC59iPU0ZJluy5Ab+emkbp1ODmjUi3/UCirYOb8qeR7K
-	 ASb6a2aP4IgEsIUBNJVZAbsTn9N1XJuwoOv8RgMcjqsty/FgH6btV/fbFr6hG0YyPe4Pa
-	 hUsS9zb1wiyVUnrjD8izhL7fAod7hyXPhlk5OVWbaTrEbWxbZmkUg/2B1peBche+iwbZ3
-	 +N7zQgOi3c1u6qDQ8GvcG2w2oPRqcXqtrWI8rpd068qL4wTsfjIYkNFAx2lBqAA73oA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797201250;
+	h=DMARC-Filter:X-KPN-MessageId:Received:DKIM-Signature:X-KPN-MID:
+	 X-KPN-VerifiedSender:X-CMASSUN:X-Originating-IP:Received:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id:X-Mailer;
+	bh=p0T7vL1GhR/PBDNMWTl73PAtB4FwvlGf/Iz+wC0IsWo=;
+	b=cEQEdgR4Wfm1g9FQQTDzgMjACpRHXX6ydwIVhgaxb/82AMBUu56RYVXLLEMtM78IZsRn
+	 BrSLXz1Fj13E9QKJzLgL/dW+CH6CCk5ALfr7Aza1WAQIZlzg0/HYtM5JOOOt0GVkHwJUp
+	 pDhJ7cfTrXlTA8uWqmUd5j9xaNsqHgGXAD/HsE6eWjnLiWmaCNMImPupLnU/rYgEcDQ0O
+	 1np/tfQGlVdK+NzISyj/vNQduXnZwdT73dJXOPunoLIpKeJZTF2/XoN+SzIfsl1V0jnja
+	 uT1J+tkk4y4LtLqF7vbGVhj46Cq7LnrxMbs83oukoiuSpVk30aMEOnj83RQvR1A+oTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=W279gVNG;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dmarc=pass header.from=xs4all.nl;
+	spf=pass smtp.mailfrom=xs4all.nl;
+	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=uQsi7zbY;
+	arc=none smtp.remote-ip=195.121.94.186
+Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.186])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BAAB606A31D;
-	Sun, 13 Dec 2026 22:33:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BAAB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D00FC606A32D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:34:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D00FC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=W279gVNG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=OO
-	zlUET5DPsiloNJaXcwBSPVaJ76B5L7Ins+O5WbrHE=; b=W279gVNGOjujgUk13h
-	3fhAxU7phf0G5BL9JCU5msg86Syfr7prAvhpDLpfYt82Gy1JPpPyuvykVeTcWdkB
-	7HYOqGxQdOsM+YbA7LHbsre+FGSXubpwLR2ljyov6kCDrXrQIZsN74z8tKQK8PZs
-	q5q9dPSk5TRfrXmEBLNP2vLcU=
-Received: from localhost (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgBn7+Y_HR9rIXnAKQ--.26946S2;
-	Mon, 14 Dec 2026 06:33:36 +0800 (CST)
-From: Yong Zhang <zy349931@163.com>
-To: sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com
-Cc: linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yong Zhang <zy349931@163.com>
-Subject: [PATCH v2] clk: skip used clocks before enabling their parents
-Date: Mon, 14 Dec 2026 06:33:34 +0800
-Message-ID: <20261213223335.10918-1-zy349931@163.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=uQsi7zbY
+X-KPN-MessageId: 4b2c8ee7-f745-11f1-b88d-00505699b430
+Received: from smtp.kpnmail.nl (unknown [10.31.155.7])
+	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
+	id 4b2c8ee7-f745-11f1-b88d-00505699b430;
+	Sun, 13 Dec 2026 23:34:01 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xs4all.nl; s=xs4all01;
+	h=message-id:date:to:from:subject:content-type:mime-version;
+	bh=p0T7vL1GhR/PBDNMWTl73PAtB4FwvlGf/Iz+wC0IsWo=;
+	b=uQsi7zbYc4EP51qJNDiY1Iw1XbJSm963aW4l8ESpj/h3C77zBjnXfHUkQvT/ssaY41Cmdhkbdczus
+	 WKpp6Pu5P28Jg9pHMKE+r6KzO5htmM7mNirq39c9J0TUScw1n4HUWGrgxs7rH6PYGsKNGCT4yBrQSm
+	 UhdT2Q08LKzjr4wbHQwtCD6uQMvTyvPu7nkS1KmMXwsxhsfCUytjbdMUX6Qvf9PAcZc/I3vyhGj+gX
+	 EsEyL1d2VQtSZrj3jubheMZRynUGmTWa5vpafZN56u+ngMiyHVEgnE4zy8byR1sOQN/M+aodraoJ7v
+	 qoeFNljebVBuuAyBwfWkLLl7tGGzWBg==
+X-KPN-MID: 33|RiRkTpASu0Ou2LNmqHjR9M+D1zQYXAXVUsu5QFDliDUvRP0dNE3M0wj3CUyny0E
+ cJ8YWD614r+fLJSIqPv8c5u90ukrk3ChFQ11XuU5SGeY=
+X-KPN-VerifiedSender: Yes
+X-CMASSUN: 33|+fY03toMG2mRQeXTqR72KKhocq9q2IpCuWaK/E4DXZyAsM9yMNwYK9XdDHjymZW
+ 6W7Z/JQrLi5jTP2xpDD9I0g==
+Received: from [192.168.122.1] (unknown [178.226.154.85])
+	by smtp.xs4all.nl (Halon) with ESMTPSA
+	id 4b0b20f4-f745-11f1-92e1-005056998788;
+	Sun, 13 Dec 2026 23:34:01 +0100 (CET)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,111 +66,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgBn7+Y_HR9rIXnAKQ--.26946S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGF1fAr1rXF17ZFyxWFW7urg_yoW5ZF43pr
-	s7trWrtr4UXFWS9FnxZ3WUtr1Fqw40gFy8WF93ua4rZw13JryxGw4xAa4jqFyDXrs2y34a
-	qF1DtFnrCryUJFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pixwI3UUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6QD5-msfHUDcIAAA37
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 7/9] vfs: don't return -ENODEV from
+ vfs_lookup_open()
+From: "Jori Koolstra (CIQ)" <jkoolstra@xs4all.nl>
+To: NeilBrown <neil@brown.name>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Christian Brauner <brauner@kernel.org>, Chuck Lever <cel@kernel.org>, 
+ Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
+ Jori Koolstra <jkoolstra@xs4all.nl>, Trond Myklebust <trondmy@kernel.org>, 
+ Miklos Szeredi <miklos@szeredi.hu>, Amir Goldstein <amir73il@gmail.com>, 
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261203035012.3171433-8-neilb@ownmail.net>
+References: <20261203035012.3171433-1-neilb@ownmail.net>
+ <20261203035012.3171433-8-neilb@ownmail.net>
+Date: Sun, 13 Dec 2026 23:33:51 +0100
+Message-Id: <179720123126.1596269.3817303597984520849.b4-review@b4>
+X-Mailer: b4 0.17-dev
 
-clk_disable_unused_subtree() enables the parent of every clock with
-CLK_OPS_PARENT_ENABLE before it looks at the clock itself, and disables
-it again afterwards.  That is wasted work for clocks that are in use, for
-clocks marked CLK_IGNORE_UNUSED, and for clocks that cannot report their
-state or cannot be gated at all, and it can fail for parents that are not
-available yet: a DSI PHY PLL that has not been powered up cannot be
-prepared, which leaves an unbalanced disable/unprepare behind.
+> -ENODEV is not generally an error meaning "the object is a device"
+> and nfsd - the only intended caller of vfs_lookup_open() - does not
+> benefit from knowing it was a device file.  So return -EFTYPE in
+> that case.
+> Also switch to testing the dentry type rather than dereferencing the
+> inode to get the type.  This requires d_is_negative_acquire() as no lock
+> is held.
+> 
+> -EISDIR is widely used to mean "the object is a directory which is
+>    not what is wanted".
+> -ELOOP is sometimes used elsewhere to mean "a symlink was found but
+>    cannot be handled".
+> 
+> Reviewed-by: Jeff Layton <jlayton@kernel.org>
+> Signed-off-by: NeilBrown <neil@brown.name>
+> ---
+>  fs/namei.c | 26 ++++++--------------------
+>  1 file changed, 6 insertions(+), 20 deletions(-)
+>
+> diff --git a/fs/namei.c b/fs/namei.c
+> index 2b5b275548da..e5f84988bff5 100644
+> --- a/fs/namei.c
+> +++ b/fs/namei.c
+> @@ -4758,9 +4758,7 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,
+>   * determine the type of file found from the error.
+>   * -EISDIR : a directory was found
+>   * -ELOOP  : a symlink was found
+> - * -ENODEV : a block or character device special file was found
+> - * -EFTYPE : any other non-regular file was found, such as FIFO or SOCK.
+> - *           or ->atomic_open responded to __O_REGULAR.
+> + * -EFTYPE : any other non-regular file was found, device-special, FIFO or SOCK
+>   *
+>   * Returns: the opened struct file, or an error.
+>   */
+> @@ -4804,28 +4802,16 @@ struct file *vfs_lookup_open(struct path *parent, struct qstr *last,
+>  	if (IS_ERR(dentry))
+>  		return ERR_CAST(dentry);
+>  
+> -	if (d_really_is_negative(dentry)) {
+> +	if (d_is_negative_acquire(dentry)) {
 
-Move the software checks before the parent handling so that only clocks
-that are really looked at bring their parents up, and leave a clock alone
-when its parent cannot be prepared.
+This may be a nit, and you may ignore it as far as I am concerned, but I
+feel this reads slightly less clear when the aquire you need for this
+case-distincion hides in a function in an if-statement.
 
-Fixes: a4b3518d146f ("clk: core: support clocks which requires parents enable (part 1)")
-Signed-off-by: Yong Zhang <zy349931@163.com>
----
- drivers/clk/clk.c | 48 ++++++++++++++++++++++++++++++++++-------------
- 1 file changed, 35 insertions(+), 13 deletions(-)
+In this specific case I'd prefer an explicit
 
-diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index 4d2cc86bf..65b554882 100644
---- a/drivers/clk/clk.c
-+++ b/drivers/clk/clk.c
-@@ -1542,29 +1542,51 @@ static void __init clk_disable_unused_subtree(struct clk_core *core)
- {
- 	struct clk_core *child;
- 	unsigned long flags;
-+	bool parent_on = false;
- 
- 	lockdep_assert_held(&prepare_lock);
- 
- 	hlist_for_each_entry(child, &core->children, child_node)
- 		clk_disable_unused_subtree(child);
- 
--	if (core->flags & CLK_OPS_PARENT_ENABLE)
--		clk_core_prepare_enable(core->parent);
--
- 	flags = clk_enable_lock();
- 
--	if (core->enable_count)
--		goto unlock_out;
-+	/*
-+	 * The parents are only needed for the gate operation below, so a
-+	 * clock that is still in use, or that is explicitly ignored, must
-+	 * not wake them up.
-+	 */
-+	if (core->enable_count || (core->flags & CLK_IGNORE_UNUSED)) {
-+		clk_enable_unlock(flags);
-+		return;
-+	}
- 
--	if (core->flags & CLK_IGNORE_UNUSED)
--		goto unlock_out;
-+	clk_enable_unlock(flags);
- 
- 	/*
--	 * some gate clocks have special needs during the disable-unused
--	 * sequence.  call .disable_unused if available, otherwise fall
--	 * back to .disable
-+	 * A clock that cannot report whether it is enabled, or that cannot be
-+	 * gated at all, has nothing to do in this pass; do not wake its
-+	 * parent up for it.
- 	 */
--	if (clk_core_is_enabled(core)) {
-+	if (!core->ops->is_enabled ||
-+	    (!core->ops->disable_unused && !core->ops->disable))
-+		return;
-+
-+	if (core->flags & CLK_OPS_PARENT_ENABLE) {
-+		if (clk_core_prepare_enable(core->parent))
-+			return;
-+
-+		parent_on = true;
-+	}
-+
-+	flags = clk_enable_lock();
-+
-+	if (!core->enable_count && clk_core_is_enabled(core)) {
-+		/*
-+		 * some gate clocks have special needs during the
-+		 * disable-unused sequence.  call .disable_unused if
-+		 * available, otherwise fall back to .disable
-+		 */
- 		trace_clk_disable(core);
- 		if (core->ops->disable_unused)
- 			core->ops->disable_unused(core->hw);
-@@ -1573,9 +1595,9 @@ static void __init clk_disable_unused_subtree(struct clk_core *core)
- 		trace_clk_disable_complete(core);
- 	}
- 
--unlock_out:
- 	clk_enable_unlock(flags);
--	if (core->flags & CLK_OPS_PARENT_ENABLE)
-+
-+	if (parent_on)
- 		clk_core_disable_unprepare(core->parent);
- }
- 
+smp_load_acquire(&dentry->d_flags)
+if (d_is_negative(dentry)) {
+    ...
+} else if (other dentry flag check) {
+   ...
+} ...
+
+Again, feel free to ignore this if you feel otherwise.
+
+Reviewed-by: Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
+
 -- 
-2.56.1
-
+Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
