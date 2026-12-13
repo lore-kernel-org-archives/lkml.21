@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178508;
-	b=MFXp9TujQeJ+DDAaf5YMHcsnCTYlQ6qv9Pl8R7s8J8H0l5FhxVs9ZS0Dp+E1zHAVy7M8
-	 1+nk2hNl0qOX8/iosZAQfU61t4ZkJwQEc5MDGS6YsVKxjqslsC7IxNmQdY2WErwKltnwN
-	 mUGuJJYG277KLsAvcLd+BbJzeEpc9QKAzAqN6QJE3kL2rpwmMQgek5QtGFZUy6OVtUARF
-	 ZQuvEahk9pBv7XH/rQcHD4UEZ8h8Y6fOvJc8foieYeEP6JDf9M7dv9OKHAokos10i/30S
-	 giKPbJ84IOR+jolpsf0M5klVkXA3F8gK1RGwyl6zPngby3Dy3ZbsZGSvxPsK/Hnly0g==
+	t=1797178510;
+	b=ZYMnl8uBjJW1HKu3ZU2SDSqtt/fV9CbnIGZwKSfMa7MC8lxWH06c7RQqZcOA/3VhXUOn
+	 NvjkNZWB0hzKSIX4QQaNjtTK/L+qIsvd8HbeXtIHxxwnIcf0NVd3Xpc5oXMJuhRUaEVGv
+	 4vO2Hy8j+qDOFrX0bEgTtbyHsB5u4dLSLKQaOYDUMVvbX4Wz9alCK35tITesUG1RR1rR0
+	 hoJIV4wsOJnf0ckrpfiVaYZOzp09Ggv1L7qA9ssgdzm6hR4wW2K9MokEavTIQxTaVdtxH
+	 ee8AYRoOaaNXEDuycpD99ODyzP1AeJ+SRHRAfidc0XytwaPprlMsFBlVJKB8mTkvRGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178510;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=F0dznAoEuuHWPsgYIWULmJd9RmBQIsZJ3teQ/EkX2QE=;
-	b=wfdKn9gwDk3J2TT/SbEAXBR7+iQBXdCelHjeLoF03UQkDnn/oPk2Y+kQrLf8pLX0EQKt
-	 eN+zpnHVpNXFFce/NgHg/AAKO7vhvGJk4jB/Mms1OhcsrylVPxLbOGb5jsHHnE0QE1dnC
-	 XOL66O7aDPzFNywQLwILnJ/VFYHPHGoH9WQxrf7R707khUQva1npt84gVEMo5vqOypXBw
-	 +vsHzpnf4LJZeh9m3M4SVdHa/HxHCTh3JfUR4rlNspAOxoq0Ht8luT2ATqqLfAobgEeVl
-	 RBE9u2d2kdTTEsNY+eKnIz/pIHgelInqdWjZSnaZ2H6Efr7YWzdAXtIUiTxuUEOSfsA==
+	bh=dsiOKp5Nj3vMkq5xRp2tokZt9SxifPuQnASAG/bigZ4=;
+	b=BfATj1sE1ery2unLDkTMufQOMFAj9Q8R/JpxrijQxZ9YUUnThPC//R1p3FT+bMYlCzep
+	 /jzI7SkHphPg+x6NXXuJhZ6rOyLFNBVOHUhVGlUmUYyTK3EKabfo2pnC2uVnfk2wEJwWS
+	 RT10PzgA8Ws3xIzPjTNkrSTCu20oAzZtC4RuagFVoyklAsXKYU9HuhhG8Tu9gfV9XeTqH
+	 XN3olRjSLoYu9/9+nZbw1pS9Wl8CH3Q5VQ8k7IQk4HTUOw8d0Kq2l5UyyCzsyw87ZjzV5
+	 hygCMQq8HM4B3x34Uc7cRmkdlOwcc5V1/vOP+upny4TGZ/oEBzbJ1qU8cNeuaVwA45g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUvXc3MD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUoH206v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C80D606A331;
-	Sun, 13 Dec 2026 16:15:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D779606A680;
+	Sun, 13 Dec 2026 16:15:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUvXc3MD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 410831F01805;
-	Sun, 13 Dec 2026 16:15:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUoH206v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D4191F01801;
+	Sun, 13 Dec 2026 16:15:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178508;
-	bh=F0dznAoEuuHWPsgYIWULmJd9RmBQIsZJ3teQ/EkX2QE=;
+	s=k20260515; t=1797178510;
+	bh=dsiOKp5Nj3vMkq5xRp2tokZt9SxifPuQnASAG/bigZ4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cUvXc3MDdvm9vxGMk0oldrGEy0F8SYA/oJiEbfwu3LNQNvLpYqF/B6kl64UnZagZm
-	 UJXw0pkwHp2HhjQo7rYP5j7yRNxiixkzzB/f3dYypaWreKP4W6PuBkORzTV0tciibB
-	 /FYBYonznn7L98J1tVxCQOddZxaPU8zDjKr9p+eyx5k0NmDLB7u2olaQZCl5coF5I8
-	 SsR836ZZ9E0b95QPIT8iv/1lfucFzRuygHtf2rCRRC+UG2O0So7II+LTa2ZdCs8ogT
-	 BdtvFpfLLI3H7tk0arP5R/d6Ac8QRxhyl+vTACcfVCA+q9Y7O795IX5rIxmAjV/84Y
-	 VPpwA1EMu/RFQ==
+	b=PUoH206vtMlZwi3AHFmvM6uHBoA+tgMeTLypHgfd/g3hq0bayl36EPjRWADmsARqD
+	 5g4qrkdG+WYyFozPIXyDYdO/elBIHWrJZ7Wq0NxtbtPuxif//3KW4MRNhPFfa7Hyl3
+	 fpD1/4cOuyy0/dnr8YoJCAgtp9mMF+CVWFdjexHDae42QeNNTADttauscPRM4uNLY+
+	 zQFbVuNDkpI1j7sNW+3YuIttXWrIt2WbG5aWkim4W4E2xG44Z2g9f+HWnC2jWbYaCd
+	 xIYsc7v5Ef3qirn889L66/3i19brKJ9Swjz7dLSqUI7cz7pIxgGTZI5rpMaDvGezk4
+	 RBOlrcpq4wNMA==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
+	=?UTF-8?q?Dawid=20Wr=C3=B3bel?= <me@dawidwrobel.com>
+Cc: Jianhua Lu <lujianhua000@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: shikra: Add OPP-table for ICE SDHC node
-Date: Sun, 13 Dec 2026 10:14:41 -0600
-Message-ID: <179717849257.1234987.14031226231801212222.b4-ty@b4>
+Subject: Re: [PATCH] arm64: dts: qcom: sm8250-xiaomi-elish: add BT swctrl-gpios to qca6390 PMU
+Date: Sun, 13 Dec 2026 10:14:43 -0600
+Message-ID: <179717849298.1234987.830062541882372444.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261113-shikra_ice_opp-v1-1-14c222a83d6a@oss.qualcomm.com>
-References: <20261113-shikra_ice_opp-v1-1-14c222a83d6a@oss.qualcomm.com>
+In-Reply-To: <20261210-sm8250-xiaomi-elish-pmu-swctrl-v1-1-09645897922e@dawidwrobel.com>
+References: <20261210-sm8250-xiaomi-elish-pmu-swctrl-v1-1-09645897922e@dawidwrobel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,21 +70,14 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 13 Nov 2026 14:31:57 +0530, Kuldeep Singh wrote:
-> ICE run on default 19.2Mhz(minimum) on Shikra whereas MMC controller can
-> run at higher frequency(example 384Mhz) too. With no clock scaling in
-> ICE, it will continue to run at lower frequency and thus degrading
-> overall MMC storage read/write performance.
-> 
-> Add opp-table for ice sdhc node to support higher frequencies and
-> eventually enhancing the performance.
-> 
-> [...]
+On Thu, 10 Dec 2026 14:11:48 +0100, Dawid Wróbel wrote:
+> Add the swctrl GPIO used by the qca6390 power management unit, following
+> the vendor device tree.
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: shikra: Add OPP-table for ICE SDHC node
-      commit: 446f9afbcdca3aa212a3a9d715b51b6ee447fef5
+[1/1] arm64: dts: qcom: sm8250-xiaomi-elish: add BT swctrl-gpios to qca6390 PMU
+      commit: 0c94ac2a1d70691e7ae1c815e8593712891d9186
 
 Best regards,
 -- 
