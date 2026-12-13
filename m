@@ -1,59 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178518;
-	b=CVHUTz+reW1Uoflhs6QYAP1viRgxh28iqh2QB8qbH9ze6HhC5nqnlMQ564sJuqWuTD5y
-	 5+ixEnxwGnJEPn1i1Q28JzAhPpRG9IMRZRIvEMvIoiAmMY/Ud3rGlVPBDFV4Z6JBtoLDk
-	 BYVwm2CckGxqBs6AZifEQC5J/H/8cq+5QQUFAhYwWSvkFAjRJ2U5hjI7Y1G4C9brXVPzw
-	 Diunnq8Y1cDtlXo+r1KVBgrQCOF5p44JHpz6cDIDjuqqaWx7eJOTuM7BcuiGeNrYBFMSh
-	 tSniDB+3xqpq3vpZKY5VrRUAoPeAsg/gMz0sxa4Z00nLU6MHBorm20Kmvb+56TeRczA==
+	t=1797178519;
+	b=5YKqC4cIvsI/pAIzjI0Tf5S6nmT35LgdlkJ3UpeFPgEXA6lhd7dmvei9eMPBorsUqXt3
+	 eTYF1n2rY21LgKfjuP2qYCCiOO2tv3nMuGiC/AKj479OaBPa9Q6IFAQ/4tpQeNwO++Gv2
+	 5VXuOo6loITDpVIVmKjIrCNFF2XziRhDg4NOcmBNr50sPdLYacT8j+j+b0RChMMpsoVeE
+	 H4/v2R6Xl1hVO4rXK0S8CEDX9D9W0LHiDK/rFKMxJ1cfcYLUfJUNwOh0fnkTfqWCbR82p
+	 djLQ7uC/323vDb0uzT5SPIcLimAXPMfQOQBTw0Tfp5AawHOAglRp4iS8R8MYjqOGxZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178518;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178519;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=fuvSScoaYGdZ+eqmPdb31FlhMBmnXKv3RwEMd5R5QQA=;
-	b=Zdh21ChYxPHKY4XzwxLRQQ0BNIteKhbwj9VdbWL8QwEBw2mTArvpoP61Gh96tEEnjwQl
-	 Vser0o1xYM/m4pHT8wn2eXLmPWMdUl3nuOMPLBkJrWnKN/hk7uLI1dHmV+4LffPkhIDn1
-	 1mnaxnN7bcD1nouXEOXOuMvsCpX/T/u2zwxfKy0ZTbOkOJ14spuImEEbNMgWz6kl1QPtP
-	 +BuBB3k90bOeuwnySRAXDarZfAqt40+0pF45I+w4hIzobQo3xcclJtFtBojkW/h6VpFkx
-	 YW3YKO42T/c0SaFe1MB+SKJA9XA1f6YZZnvTMzoHnkFP+1uy3bdqHQStTP9QjkV+9tw==
+	bh=jpcWSk0MKOeq9YI2u56isDhm9sZSoGoj5ZGZqXyq3r0=;
+	b=HMFxqhXxZninonrC0bXFblpVKHC0sFgM3NeXF6U5FERoaCZiWj6X2Z1UnstCsdtGo5tU
+	 iq6vL5cvuLySHglkKRwgmk1kvd/9WEFi1zeJK9ZVbpVY5mUM6j40ArnLoFybadpHzdJ0e
+	 eT8hGB6JxNvRG4e6dYccOnkghVHk0Tz/thuhqJeMTwCWs+N/WDxUhm03XLB8LGE/aiMHy
+	 JR4+AKZtxSALmyModsUPt5gGOVBQ6s+DePgeY5oYuaWV5l99xzYpdtimygX+HV7AMrPWb
+	 qq37zpAi+TSiGTcfjbp0dV24XxTvlM35fWqBH5JiFr4tU3ycKP08wc+TFSJvOfpxz9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HaBXifM4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C81Yf+fW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F647606A6A4;
-	Sun, 13 Dec 2026 16:15:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F9FB606A6A8;
+	Sun, 13 Dec 2026 16:15:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HaBXifM4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 851401F01565;
-	Sun, 13 Dec 2026 16:15:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C81Yf+fW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AD321F01568;
+	Sun, 13 Dec 2026 16:15:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178518;
-	bh=fuvSScoaYGdZ+eqmPdb31FlhMBmnXKv3RwEMd5R5QQA=;
+	s=k20260515; t=1797178519;
+	bh=jpcWSk0MKOeq9YI2u56isDhm9sZSoGoj5ZGZqXyq3r0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HaBXifM4w2THC3ce2hPFt6exq3ruWLiFC7Md7eBof3XAJXzb4ZzJoVtV24PKX/dGR
-	 E4l1efZ0gqqhoIQ+t7Gl9J6iRN9eRxjsdZHOmj2KE10rvEbBiRc6OhlMHDy1amc04T
-	 ngcalbfi0aCa6X4uVj5xXFfvSr7J+7pkpLNTmowzNeRC8xhIhyXas+hMYfr1D8nB7t
-	 Bt672VTO6VZ2EHim0EUTD96k8oFWAme431DvI+oqnKHAXhvY9JyzGatSe9620Zd2WI
-	 plLctNCEiewmz3MP0kQjN6gZQqEZRpYuoD+FdUvbao+G1xa+jNAXY4IjBfmCoKWCIx
-	 cyQgOjtiNTWYA==
+	b=C81Yf+fWn140mvQVxRIzrQ4Uw9HoTcqe4zLU+Dp/A0tqa9HpXM6oC5PDxuhIFnMdE
+	 Fbf92GgyExaCTXNmqbIO17D1DuGH3onfAbZXjztFTZMqrHLplEJ/r2T3MbxfNDcOXT
+	 zJIEPHXQDbHZdDHnlTbphaB85qKs2uDVlzdKcqdtYDBft1lKH2dx/Fhp4GX1ZZSgUz
+	 xqYiyaSmVg1YV9q1tiKligCKOFsvzLCRbXPPkkrs7HVEuYZEuz07YZYNdRhZ81m41H
+	 fKwKWseZpAN9Ypd8wEsb0M8IkFSmzAkSQg42b94vJBlP7Wiwfsf7iHoh/CDtYb8eZP
+	 eGsW+a0vsHbDA==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	=?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Cc: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
-	Kalle Valo <kvalo@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Deepti Jaggi <deepti.jaggi@oss.qualcomm.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
 	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] firmware: qcom: scm: Keep VMIDs >= 32 in qcom_scm_assign_mem()
-Date: Sun, 13 Dec 2026 10:14:49 -0600
-Message-ID: <179717849278.1234987.887748423470560183.b4-ty@b4>
+Subject: Re: [PATCH v2 0/2] soc: qcom: socinfo: Fix SA8797P and add IQ10800MD SoC IDs
+Date: Sun, 13 Dec 2026 10:14:50 -0600
+Message-ID: <179717849294.1234987.2318752855442362191.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211145753.4046323-1-ramonjesusmiranda@gmail.com>
-References: <20261211145753.4046323-1-ramonjesusmiranda@gmail.com>
+In-Reply-To: <20261210030358.754233-1-shengchao.guo@oss.qualcomm.com>
+References: <20261210030358.754233-1-shengchao.guo@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,21 +71,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 11 Dec 2026 14:57:53 +0000, Ramón Jesús Miranda wrote:
-> qcom_scm_assign_mem() collects the new owners in an int, so a destination
-> VMID of 32 or more is lost from the bitmap returned through *srcvm. The
-> next call then passes the wrong source VMs and the memory cannot be
-> assigned back.
+On Thu, 10 Dec 2026 11:03:56 +0800, Shawn Guo wrote:
+> The Qualcomm Nord (NordAU) SoC ships in several SKUs, each reporting
+> its own SoC ID through SMEM:
 > 
-> Seen on a Surface Pro 11 (X1E80100): assigning a region to VMID 0x39
-> returned *srcvm == 0.
+>   - SA8797P    648  default chip info variant of the family
+>   - QAM8x97P   690  Snapdragon Ride modules (QAM8797P/QAM8397P)
+>   - IQ10800MD  798  Dragonwing Robotics module, e.g. on IQ10 RRD
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] firmware: qcom: scm: Keep VMIDs >= 32 in qcom_scm_assign_mem()
-      commit: ad767897c007a980b91c9c36a1aafe9a66ddba35
+[1/2] soc: qcom: socinfo: Correct SoC ID for Nord SA8797P
+      commit: be21147c09f9cce8829c6cb411af345da69f75c0
+[2/2] soc: qcom: socinfo: Add SoC ID for IQ10800MD
+      commit: 3e52c22f16a55615369102fd385c98c5011d1a61
 
 Best regards,
 -- 
