@@ -1,72 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797192996;
-	b=RyUkqjj4Zlz2CDqYy2Posy0gVhXO8rKEFecPcO1XDorjd4vtLPKnZPTYLDS2smqQOlGo
-	 XV5LyXVqs0BCECIVbeBVEXW74HcLiF1oVGUxHvpfp9GdyN9UTFulgEtgseDgLOZlwWt9V
-	 i/25/3hUJUBttfZ/IGSfLHdzMJwGgtBUEP0TGOeon1zpSHUrTC2djtviWjM5hkY2iG+7f
-	 Rn0Bw/JKMqXx1K8u1Sb94wqtKaLQav+zjmYgFlbB8Qo35SffZAX1Qbnngvg1P8zm4hlsO
-	 kGLbI4QRngEQbkA0EhK+dLGTjz1H+MX86TAxVqswypf25exG/MipbVsJlrEtWP6EIKQ==
+	t=1797192997;
+	b=LfnrEY2mUAzwyMT59Na5/GlcZ2zOFqDrNSxG1tnZzM5wQDA7PmpuXzYf//Fmt0sPB6TQ
+	 aeJGKkQR5CQfZRt8yiInhFlyK7jkV6KcYTV+Y8IyRa/n3A+8/FN6bwFlhsbKYlzsRCara
+	 OKm3BY4mMbxxwV9JJgTbso69LqM7y+AE621cukwCkd/HsM9u3VB8xjy2YpqQvUOieiL4S
+	 vL3ydZ3GzJEu8nwFVWBoffaFHNbDCiDGDZ/NvRwczD3Dgd7dida8RKmiboAJCk6WiuEID
+	 4OhpzDkNH+bnkpRVu50N8uYREpCYjUvo8bt4npc/a64lnVB+Qma+IlFEfYsn6RqNqfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797192996;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797192997;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=OVjbZzM4F6HhYUJpZ1M2LSVReGucU9TrpVNewP2F93g=;
-	b=oIPsgmISszDTgVz2YQnokSth35NtB3HUsWBrefdArsk3K6ssipXQniIZwmnjwI5J76kr
-	 7tknHwPOgchJOEf/HlDN9nkm+3pP1qjqArR/FWCP5hw3XB6ODnvQnany25kA9Y93Oiqqu
-	 xfmz5oeNflny4zIGuaetPaDATutxTRHWdoC9bbenBdmTEhdmQsSuqE5ZKlCCVPZuuAOxL
-	 6OEzlcGsJe5tjSm7qH0HvulmlChLghf7AoWWOI5GlCnFx1Hhm0UFAnRXt/CN1tFwUSJ3y
-	 3XWtGLaQlkz20LYAP3JXlTbi+9wNWRIcQrTxDeEZJStJv4eSE/ceUwNeZQKoEEDEOmA==
+	bh=97qmU8e5hBy+4UqlzJAFdXidvQZSGo5ODvqgWRbYhR4=;
+	b=a6mSUc9D3bdnfS4N1rk6f+uV25wG57ojpcQxQHurc5Xm0A9hkbq4fF6Ss5fyLVLIAowP
+	 CxbxXz02YNYPEtqJQ3FtiOpH49JjOsWOelFl7ch31n/g34Bzm3F0m7rs5DvTT5QL3uE6x
+	 KWRaF2POOkjeghWEj2gYg4JbfIDgZcbkU+CurO3/853adI9Em1UAi/G0R9q8rIkJj1/Gh
+	 5OK67GeDGjGmTAi3BB9O5p3ekrQsa/Paa44zDsmSYXQZLISIDSu2nyI3rEHVWIUABU6+a
+	 ATDLTkyqSW200HbEt7HPmOp/JfIZLmaSnlrWFUvfjmR1m+5fn20fk9vK3lDcDT8+KpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ir4sfY9K;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hAxSgVB0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0BD5606A32F
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 20:16:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1B1A606A336
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 20:16:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ir4sfY9K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1B671F01566;
-	Sun, 13 Dec 2026 20:16:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hAxSgVB0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E71391F01562;
+	Sun, 13 Dec 2026 20:16:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797192995;
-	bh=OVjbZzM4F6HhYUJpZ1M2LSVReGucU9TrpVNewP2F93g=;
+	s=k20260515; t=1797192997;
+	bh=97qmU8e5hBy+4UqlzJAFdXidvQZSGo5ODvqgWRbYhR4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ir4sfY9KpQ4dLs9beurZ+kRfvONuUxaDcNxPvlfT7Xqh6v7tvoV6Jhhgwo/HpNyKt
-	 +E2CDSnRU7jcR3du3z9xabuTiyyVbb2dawTEJwe0o1ZzfO275jYAkBYtEMY8I4jfr+
-	 MXOiNH/yR+TBAF55xld9of8+0HOZpBys/CwGQ2QTYNkvnrgKMiZ8qPI5zbmD5JwzFK
-	 i2LiNmNlv1wqMvYP7RYUwrG3zv9m67CJRKNb/Ho3tZiGdKr6jeOv2PqGiDD9U8jLaV
-	 lC22Nvy0/zCXpT9E0UIKzRM+bat0gGxqp6+2rj9WZKaQ9YehtAWYEoNNKLrYGSRMa+
-	 KZOjngUOhopNA==
+	b=hAxSgVB08KyRGZVgEfEZqF71dsPVbbbMdw284Tt08NnBxXv2NhbuKr03OTh3Qbpvc
+	 SKZwi1WlzVopupnYhZD7zt7PMhyy7FIUgfF5RyGBGLPODKwVQLPJM3dyDmGvcb1cGB
+	 UVAXhjhVxPLAxqfprGsWCDbZGOwCjA1s/pVZoTMNf/idOrySVPNZGOJ2zLG6kANh+8
+	 zlZuJqEFbTcSxX/Y/jS6yF37hd0jB6vB+xiyLW0DPJCoHpT00+D+NdI+YsQ5KQVs5D
+	 C0wjkioTvVwpLYl/8oGUaPwMHx+b+Og6V18A9rnY3BkoDImXbypepD9nYi9bCRKohr
+	 es9plQm4NZNBA==
 From: Will Deacon <will@kernel.org>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	James Morse <james.morse@arm.com>,
-	"Kiryl Shutsemau (Meta)" <kas@kernel.org>
-Cc: kernel-team@android.com,
+To: catalin.marinas@arm.com,
+	Ping Li <leeonion.muyu@gmail.com>
+Cc: mark.rutland@arm.com,
+	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	Jinjie Ruan <ruanjinjie@huawei.com>,
-	Vladimir Murzin <vladimir.murzin@arm.com>,
-	Ada Couprie Diaz <ada.coupriediaz@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Liao Chang <liaochang1@huawei.com>,
-	Ashok Raj <ashok.raj@oss.qualcomm.com>,
-	Doug Anderson <dianders@chromium.org>,
-	Yin Fengwei <fengwei_yin@linux.alibaba.com>,
-	Pengjie Zhang <zhangpengjie2@huawei.com>,
-	Cong Wang <cwang@multikernel.io>,
-	kernel-team@meta.com,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] firmware: arm_sdei: Fix NMI backtrace lockups on idle CPUs
-Date: Sun, 13 Dec 2026 20:15:37 +0000
-Message-ID: <179717256420.1213599.7828754536228041342.b4-ty@kernel.org>
+Subject: Re: [PATCH] arm64: boot: handle all compressed image formats on install
+Date: Sun, 13 Dec 2026 20:15:38 +0000
+Message-ID: <179717940225.1330944.3732323018532656639.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261124194707.1030653-1-kas@kernel.org>
-References: <20261124194707.1030653-1-kas@kernel.org>
+In-Reply-To: <20261119041945.3624785-1-leeonion.muyu@gmail.com>
+References: <20261119041945.3624785-1-leeonion.muyu@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,24 +66,21 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Tue, 24 Nov 2026 19:47:03 +0000, Kiryl Shutsemau (Meta) wrote:
-> The SDEI NMI backtrace signals event 0 to every other CPU, including the
-> ones in a power-down idle state, where the kernel has SDEI masked. TF-A
-> acknowledges the SGI behind event 0 on a masked PE and never ends it,
-> and the PE takes no Non-secure interrupt again. Jinjie hit it on a
-> 384-CPU HIP12, where one sysrq-l locked up the machine.
+On Thu, 19 Nov 2026 12:19:45 +0800, Ping Li wrote:
+> "make install" installs the kernel as vmlinuz-<version> or
+> vmlinux-<version> depending on whether the image is compressed,
+> but install.sh only recognizes Image.gz and vmlinuz.efi as
+> compressed.  Any other compressed image that can be built and
+> selected via KBUILD_IMAGE, e.g.:
 > 
-> Patch 1 keeps event 0 away from masked PEs. Patch 2 sends the regular
-> backtrace IPI to the CPUs that SDEI refused, which wakes them.
+>   make KBUILD_IMAGE=arch/arm64/boot/Image.lz4 install
 > 
 > [...]
 
-Applied to arm64 (for-next/sdei), thanks!
+Applied to arm64 (for-next/boot), thanks!
 
-[1/2] firmware: arm_sdei: Do not signal event 0 to a masked PE
-      https://git.kernel.org/arm64/c/5d5d43296078
-[2/2] firmware: arm_sdei_nmi: Send the backtrace IPI to CPUs with SDEI masked
-      https://git.kernel.org/arm64/c/f9b4bfee3114
+[1/1] arm64: boot: handle all compressed image formats on install
+      https://git.kernel.org/arm64/c/8aea7ef6d6d6
 
 Cheers,
 -- 
