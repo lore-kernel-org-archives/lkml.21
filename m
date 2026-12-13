@@ -1,60 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.133.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797156953;
-	b=pqrEzXhbfp2YPY4DJ9FUS1muXcsjpjvVgTUIu+NXFPN9G9XiYv4X2YynT9ezeVEfBtj6
-	 JE5Wx1HcHa190zDrOVYUxvPH+aTnnWgv6Lunz/vi9ApDTEi8wK2vqj24Ul0p1G/HGGx9m
-	 cVOpoceqaG2tV5rWEVQNH1y3frxaTqDBGoD+/VtOCuZJc136a3hU1coIOVBQkw5CUr+2y
-	 xJEOHPyCsMaZ0whVjzJdwmDBa3gM0kD6dpPfdt3D7e9WJdp2G3DNWQfE1g/ZDfTLXc/eT
-	 VEIr8k+U+z7NPOvPOltWfDEq4b8FqcsNr6Rrm4m7Saywt9dsXdgPEhYPrtI9BIZzfKg==
+	t=1797157141;
+	b=RCTDmJkz4PJfZ6VBL1EGxVtEKx2mBw0CAKrNlgjbhI+TocCXCfriFN4VTrcTLq1xJSeK
+	 zKXsCzQR9VXbCLTWIdWRSoyC2jGKcZ2TdWxqOVBXzwWj9pRl8EeDY008ZUCAvmEBEoGgo
+	 kJ24nasB3BBZD+tsoWdwp5+b4uR8nSWcJ/fq+4VVjvVa6vg85dhR9Ig4tW3mFUHcOvY8D
+	 Nh6SJ0bSoUNwOCyaLFMVGg2PXhNZnBNhZDAUUWQoI66wBmnHvxUjTOsT/inVwlI74D1l1
+	 5eHyFk/Pg4uiUlq5NUjMSj9X9YEG/fbmgEqnKteuW2SNysbzuWILugvOToNm9cM8X6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797156953;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PJjIL6pHYMpxEkquC15as07Jb1EVmkXim0E9Ja6APi0=;
-	b=K+KTL4LUGFZy+8VETk/Fuep8Pn+YV+njyyiPCr2MGUOCUwiMxqZVywWv2wZPgOUfT2tl
-	 PqaBX/SHHJlcCAtXK4RHBxIWIU7TgaAMXWhjyrmGl2uhRwGOq7mB5ciw1iHxIUzAdgmMH
-	 HwsrkUt9w0t9C4ONg3N/qpixhC/RompjV1o+UWnu2kqgBRHS0V1Fs6pKUJRCFYoApD0v+
-	 3N/od1+U1NPzHXR+9hhwTMz5wDaeK4hjlF8UjiYpPgxfBWRgJSWAofyUDSao3zOLILOc7
-	 p1/IHYoOaLU7zYZmiRyYUQI1d7Hb8pcK9nfwO5K2EqDH74dfy8/N6p9ohNIk7Iycv5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797157141;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=IVy7JkuUem7qdGn/tLwe6UXl10PoiL41bAiAQFuVsUM=;
+	b=0t+61QXF84M8Q+0oqaAjLTl/MHpXy3zUXiBPk4SDc9iDLlGPEzOc3RgwR9n/YV+e4oMA
+	 RcL9r1e7fjGkxbYZ+EX2EI1qpjW7+GMr6CvmKS1RYBWoPmdx49GgjhxBJq+9zfECmkHRI
+	 qYx45r2moJHN4/Y8b5JyYH8PhUyaIQA4nigBqQf7EFtFUjOj4DjszfiaNGyf7JpYa7W6j
+	 iaKzXx+Q0Go9wHcdV2kLs+BVceWvXGC9QWGpwtsoRJJZrJDVgG9SCdQ1OnsIwBVtlC/am
+	 w+DCCYBtK/2mARM+YzuQQJnrrmWQwjZhOZ6WRGkbU/IPHNfMvWOctkg8xZEj00qzSyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=144.76.133.104
-Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hwrlQaiA;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F4DD606A68C;
-	Sun, 13 Dec 2026 10:15:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F4DD606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
-	by mailout3.hostsharing.net (Postfix) with ESMTPS id 7B9ABE97;
-	Sun, 13 Dec 2026 11:15:43 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 18DB76010EAE; Sun, 13 Dec 2026 11:15:43 +0100 (CET)
-Date: Sun, 13 Dec 2026 11:15:43 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
-	David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>, James Morris <jmorris@namei.org>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Paul Moore <paul@paul-moore.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Eric Biggers <ebiggers@kernel.org>
-Subject: Re: [PATCH v3] KEYS: keyctl: Introduce optional
- CONFIG_ASYMMETRIC_KEY_PKEY
-Message-ID: <ax5wT1ZmN5pjNR4C@wunner.de>
-References: <20261212232652.4115402-1-jarkko@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DD21606A684
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 10:19:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DD21606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hwrlQaiA
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd8156d20cso78605e9.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 02:19:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797157139; x=1797761939; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IVy7JkuUem7qdGn/tLwe6UXl10PoiL41bAiAQFuVsUM=;
+        b=hwrlQaiAp5VtvJ6zk+92YpnYt9fpLryUVclJAzP5+Rq56T0m3aV9SaBjHP8ek8loxK
+         lx7jc7vRAju7eGdV0zPIsHHoAPRpW7js4BLcq6Q7xYZOtwJC5K8fnYvcYnVNPDZG/kbg
+         ysyahSzYjY+eJYpY947CUENAsbIPjwN8qN4Y84EUIG3/GEeAVutiTllg4n9mmLeCIyh0
+         HF2ckJI6z0g8oWJey3lvujuVupEPMnEddelQ3ky5QHcEp6f4YiAMe9UyBHjdBT948+eg
+         0zteW7lPSYYR6RaVwBiofwN+RADQwYpfmoMhmnla6d7t9mQW0P+KCi7sygRIUKweR6sR
+         UzFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797157139; x=1797761939;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IVy7JkuUem7qdGn/tLwe6UXl10PoiL41bAiAQFuVsUM=;
+        b=tE0w79ampA21ea7vN580gPmDJ7CgSytkxbdNHuWoKFOnZNUz7Q6TPla8doyLU8XSwk
+         OA86HOwNe9F84QLZ0QMxQ35cXd/5oGr3v6qwKzzTkNhtervsxgVZkGp4sq4LAGyRGQU0
+         0ZftiJpiQAigpiAfF3SMhEGdYuf74UYuEAAR8JlIFwH85nYszza9QMqmVCQPLMTyMMfo
+         AMuSSj4dY8igGVpBUdLXdjZKANKQHFZNhpj1ZYkMDujCXrrqOuyz2ivWlyd+fwOaN1WL
+         TYM8hoABM8B2lqNEhb1xOXSWmrJooi9bpIdvTbtRiNDw11xX+0dpNlU2BbHge9dovX5w
+         LXug==
+X-Forwarded-Encrypted: i=1; AL+hErE5OSNLvlePA7lFA0tlD4CWJORe1XmLBb/SrDWgHS+HBPOMKXptQccmyDiV6uPyRWT6gH+SR3GJdy0W8F8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z81xF3wqIUPYkxnhcko0PdT3Gjy8MsJW7LXEdgdEbGKJ0Yjyikl
+	g+qWmUUAqFxUBA4ir3lutVu90ZcKXNDf60++yIxbcq+WVeTHqfw/t2wF
+X-Gm-Gg: AZFdTZcfv5X97Hl92dbmLZp1r6z8KSCjgSnzOxBU9AQUM3eOn/+DpzwrYiMEg55XB02
+	TxYYoBAaEdMFD47Ir2Y4WD/Ph0wE85CXHjWxay+HdHcppUdKoTwAIhCdcP6ddnQF/zDLmnFHbWF
+	bcZyD2E+zAbot+eOMB7I3Ee1ZZuDjSWff7HJUAIAHLDgpxbYfkrF72tW2LE+erih+s4ZiJimmdy
+	8mOYPBCghrotwqTcsq3udofKKeKaQbEml+AKNUMoB0wZWKPIZX289wvzSzo+5gyGal4EeRfNd2y
+	qgvRr37+RI4u3vEvC0LBfxYH+IVOJummGU+hew2hv9FKrlv+zVThWtQp4zlnHfro68UZLPi2TJK
+	aC8wlgoAMx7wxK7BHhd/qBTVAuFW9PxbmHO6g74klzdI5CGwjzrW9uDfaLbQszFiUcC3WdQZKhN
+	WWno34xfAGZUQVbwBoTgtNYQjB2h2DEQbN46v9C7+QhLqOMMXhXQDlbS62myXPGDthKqcAu+BsG
+	QVGRW+wrT5forpwexW3Vx1at/H0xkcoqxHFi55tuVVo2O4pF4zxYsiQwZBlqxR6xWNjaAg2LjGH
+	8B+xRI24dIl32n1lLmhJd9UQ0FmT2tE+yH7Y2aFu59smD/QHPVbidETtdTivEdcwuJP+aRsCqNy
+	8n2M=
+X-Received: by 2002:a05:600d:8641:20b0:4bc:3a46:f6f2 with SMTP id 5b1f17b1804b1-4bc3a46fa13mr21844455e9.1.1797157139437;
+        Sun, 13 Dec 2026 02:18:59 -0800 (PST)
+Received: from scheduler.schedules ([85.100.68.193])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4b80e4sm172577305e9.12.2026.12.13.02.18.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 02:18:58 -0800 (PST)
+Date: Sun, 13 Dec 2026 13:18:55 +0300
+From: Kayra Cizmeci <kayracizmeci@gmail.com>
+To: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
+	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, 
+	vschneid@redhat.com, kprateek.nayak@amd.com, linux-kernel@vger.kernel.org, 
+	lukasz.luba@arm.com, rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org, 
+	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, 
+	sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, 
+	pierre.gondois@arm.com, sshegde@linux.ibm.com, tim.c.chen@linux.intel.com, 
+	elif.topuz@arm.com, qiliang.yuan@linux.dev
+Subject: Re: [PATCH 00/20 v4] Improving latency of short slice tasks
+Message-ID: <ax5vASLVp2oLRar7@scheduler.schedules>
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,102 +103,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212232652.4115402-1-jarkko@kernel.org>
+In-Reply-To: <20261211141119.1442608-1-vincent.guittot@linaro.org>
 
-On Sun, Dec 13, 2026 at 01:26:52AM +0200, Jarkko Sakkinen wrote:
-> +++ b/crypto/asymmetric_keys/Kconfig
-> @@ -10,11 +10,28 @@ menuconfig ASYMMETRIC_KEY_TYPE
+
+Hi Vincent,
+
+On Fri, Dec 11, 2026 at 03:10:58PM +0100, Vincent Guittot wrote:
+> This is another round of scheduling latency improvements which fix
+> some remaining corner cases and start to fix somes cases when multi
+> short slice tasks are running simultaneously on the system.
 > 
->  if ASYMMETRIC_KEY_TYPE
+> This patchset gathers 5 different parts:
+> - Patch 1-2 are small cleanups
+> - Patch 3-5 implement reset of positive lag
+> - Patch 6-7 take into account slice when selecting CPU
+> - Patch 8-12 add push callback for fair
+> - Patch 13 pushes misplaced short slice tasks
+> - Patch 14-15 add active push of running task
+> - Patch 16 pushes misfit task alone on a CPU
+> - Patch 18-19 rework feec to take into more inputs when selecting CPU
+> - Patch 20 adds short slice support to EAS
 > 
-> +config ASYMMETRIC_KEY_PKEY
-> +	bool "Asymmetric key operations via keyctl()"
-> +	select KEYCTL_PKEY
-> +	help
-> +	  Allow unprivileged processes to query asymmetric keys and use them
-> +	  to encrypt, decrypt, sign and verify data through keyctl().
-> +
-> +	  Private-key operations are supported only with RSA and are not
-> +	  hardened against timing attacks. This interface is not suitable
-> +	  for security-critical use.
-> +
-> +	  Say Y if you use the iwd wireless daemon. In-kernel signature
-> +	  verification, such as module and kexec signature verification,
-> +	  does not require this option.
-> +
-> +	  If unsure, say N.
-> +
+> More details changes are available on the Change section below
+> 
 
-This feels backwards.  I suggest exposing KEYCTL_PKEY in the menu so that
-users can select that if they have a need for the keyctl API.  Then have
-KEYCTL_PKEY select or depend on ASYMMETRIC_PUBLIC_KEY_SUBTYPE.
+[snip...]
 
->  Config ASYMMETRIC_PUBLIC_KEY_SUBTYPE
->  	tristate "Asymmetric public-key crypto algorithm subtype"
->  	select MPILIB
->  	select CRYPTO_HASH_INFO
-> -	select CRYPTO_AKCIPHER
-> +	select CRYPTO_AKCIPHER if ASYMMETRIC_KEY_PKEY
->  	select CRYPTO_SIG
->  	select CRYPTO_HASH
->  	help
+> Changes since v3:
+> - Use the current cfs linked list instead of a dedicated plist for
+>   checking the tasks to be pushed.
+>   I haven't ordered this list as also suggested by Peter because the
+>   periodic load balance moves tasks in the list to try to not always check
+>   the same tasks. This might be considered later on if needs arose.
+>   I also use a max loop number to not overload sched_switch.
+> - Removed the decay which was applied only on local wakeup as it was
+>   creating an unfainess compared to task migrating at wakeup.
+>   It might be considered later when both can be decayed.
+> - Cleared not only positive but also negative lag at wakeup as a task w/ a
+>   negative lag at wakeup when it prev cpu has been idle means that it has
+>   been dequeued before the end of its delayed dequeue and its lag would
+>   have been cleared otherwise.
+> - Fixed some cases for taking into account slice in select_idle_sibling
+> - Fixed support with SCHED_PROXY_EXEC
 
-This would also become clearer if written as:
+Well the crash that I reported on hackbench is gone. I ran the same commands
+as on v3. I just wanted to check that first before running more tests.
+The series also applied smoothly so it's really easier for me to play around.
 
-	select CRYPTO_AKCIPHER if KEYCTL_PKEY
 
-... because it makes it obvious that encrypt/decrypt operations are
-currently only needed by the keyctl API, whereas any in-kernel usage
-is constrained to sign/verify operations.
+Cheers,
 
-> +++ b/crypto/asymmetric_keys/asymmetric_keys.h
-> @@ -12,6 +12,3 @@ extern struct asymmetric_key_id *asymmetric_key_hex_to_key_id(const char *id);
->  extern int __asymmetric_key_hex_to_key_id(const char *id,
->  					  struct asymmetric_key_id *match_id,
->  					  size_t hexlen);
-> -
-> -extern int asymmetric_key_eds_op(struct kernel_pkey_params *params,
-> -				 const void *in, void *out);
-
-Making this function static and removing the declaration from the header
-could be a patch of its own to avoid distractions in this patch.
-
-> -/**
-> - * query_asymmetric_key - Get information about an asymmetric key.
-> - * @params: Various parameters.
-> - * @info: Where to put the information.
-> - */
-> -int query_asymmetric_key(const struct kernel_pkey_params *params,
-> -			 struct kernel_pkey_query *info)
-> -{
-> -	const struct asymmetric_key_subtype *subtype;
-> -	struct key *key = params->key;
-> -	int ret;
-> -
-> -	pr_devel("==>%s()\n", __func__);
-> -
-> -	if (key->type != &key_type_asymmetric)
-> -		return -EINVAL;
-> -	subtype = asymmetric_key_subtype(key);
-> -	if (!subtype ||
-> -	    !key->payload.data[0])
-> -		return -EINVAL;
-> -	if (!subtype->query)
-> -		return -ENOTSUPP;
-> -
-> -	ret = subtype->query(params, info);
-> -
-> -	pr_devel("<==%s() = %d\n", __func__, ret);
-> -	return ret;
-> -}
-> -EXPORT_SYMBOL_GPL(query_asymmetric_key);
-
-Moving this function around and making it static is another distraction
-and also not mentioned or explained in the commit message.  All these
-cleanups could be put in a separate patch for clarity.
-
-Thanks,
-
-Lukas
+Kayra
