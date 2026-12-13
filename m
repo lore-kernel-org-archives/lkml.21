@@ -1,98 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797165924;
-	b=4+2/mKMW0XcwkHIk0waLR4Ho8VEcbnV2Juc/wxCNx+9Pyz7D3zA1QLT1tJC+jhRQmAZg
-	 OqEXKObnHInoP72/ywgU2C/G27yJY/vic5ZuKhUVcfDnLOltShPM5gUM7jHI+Awsb2j8K
-	 oIhvrmV94TaUNlGym9k6Ybs9BMeCesF8PSuPhJpmwLcXQtH+8THzK1KW3joSwlf7F4F8J
-	 0njf0VTZzYfidkHuk55Gdz6DJHqZ36H/PhMID9MeZ3PgdFWFLaQATKLpv2/mANdbQxq/A
-	 lt/yPf+JlXyFYV6I5cUr9ErzZn89a+e0BTwlOi1KlERUHr4oQngwDn5ndkAaM7V++ig==
+	t=1797165970;
+	b=YnTqFT7XunsrCLMt9eZsV4V5XAsyqfEwIVdqObPThsNVwF1x58+8uNEVFWltp6PzSx5V
+	 rR/831yFCDMELCxND/ibX4UUpFBMhW9yl2Vki5zl52GmEgdCfoVeU5xATpvP5nyFc20Rv
+	 71kA/1layVI0AXW4iHBMzEF7v101oU+DZmvjtWTIW+LOgZWQSRQmTu9VkixPkSP0t7SI0
+	 3q5sAHthrHQix2w00tANJ3DpAxUhZTw/kqwo6v6293r1XGvBrKUKdsrcPfuwR0bcP1Lml
+	 tMITx3R4bNacwuxst0OIEGi4tG3+J1kfctexlxHXcvOTMSEaj0KJqvL9aRtjy2a/HHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797165924;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797165970;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=AOrmuzf4aizSCquDIQMbA5tJODMv14p1ib05z2ELsGQ=;
-	b=twdpsSTvfkSpOpEP2lqIB6ijk5D3kZzNl/uQwd6jwAC3LrHl2V6VFrmlihYx5OWjh2MV
-	 /yEfVbGuqTVhz1QiPxdn0jkT+FBJLUpFcFV8v1yUYLdcLrw2xuRlYfFMjOLHUasnhBsXY
-	 sMDFmj5d3V20KHy3J/Y/UCHl49ujewPGNH/hMJBpm89rHmDPbVY7QW88C4ju+SFyMQnZM
-	 FbvYkAaivdpB7Y8eeJE3vfPR8WtmRY5tjeeyrDyfqQH+08fc33WS+xJE5cILflmeCv5Uw
-	 hn+BS/fqDQHEEJi/bEhGF6SoftxW3LiZTKoLyBvG535M5htDNtu7QYYkTrjvhkE/eoQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uLBRR7pa7VWC8fNrKO6UXFo21imzAW08WqrcWPZrmHo=;
+	b=4I9RFINdLgsOeLwkorcypgp0u8kNNhQjxYnC7Cuex8I7n0zupoV4GdaoLLyN78N/sjcC
+	 l4IX+uIpUBZ90wlOpYalDom5+tb8V6hvAIGPo5e4lFCTBz17Mk+qntAMq3n78nR8IZ+IM
+	 U4BtWm1DcpQONHup75siOY3BmhqOgRkNTf0vZihpsyGEtBhK5pgZkaflunwnGmalqX/AI
+	 d5QKyc0zYeoXx9MtN5XnUA/rqs3N3BI1tZL4jx9hjG8lDVyvklqnkHQdEytf9Z2OrnRXi
+	 vMDUT/nl/G/Ab9Cw1gg5ck/ZK7Zn4m69kLQMOzSxh4lYffKSHyPTH1xtgm3QBIwQIBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tm96nqIs;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sxsAHrrA;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B738606A32C
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 12:45:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B738606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C93C606A329
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 12:46:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C93C606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tm96nqIs
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-385d8a00598so3852823eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 04:45:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sxsAHrrA
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386d1859e1cso1951291eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 04:46:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797165922; x=1797770722; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AOrmuzf4aizSCquDIQMbA5tJODMv14p1ib05z2ELsGQ=;
-        b=Tm96nqIs9vAgsL+gkQckD1v+GYWeSZzmZ0FnU9rmPjHCsDvOGGbJ7MHsGR8bCNDaAo
-         ntFbJBSLaNF8f18RxUb+Jam3dq3FsKsHGVX5MesLF32f/2pL+8gCFYAf9pkY5ENFmusa
-         nc1hEXyc0SnhDkQxT9MShiNQk66sG0sBxM1h5HYZe0AoPU9XoEYifYEN+5ylY+BgjK1E
-         SkqQJr3SWwuin2Ze03fhd8LigJPuWGPZVB3BfXlJ1Wo3jFfrG/8Ttb/ofxqOaVcnrrCa
-         mjPX9fmYd3eC1vItcSiLJiYtSxaBw/+TKeXu+hEk/avQIG371tIzdlGFMJq+4+3jTWOD
-         KNYA==
+        d=gmail.com; s=20260707; t=1797165969; x=1797770769; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uLBRR7pa7VWC8fNrKO6UXFo21imzAW08WqrcWPZrmHo=;
+        b=sxsAHrrAj/L3hIs0vONUBbMi+h+xexwfSfkvtvfi9SzhAsXlXPPbipqlNX5XaLFdWa
+         GlTS037lcNVXTM/sLCPOUJQy2v2P2kz+3plqiaJTL+8Th1E+Do6Hru5BCzhn0DBRnYIV
+         EZgJN7P7NMgajRxvlw16OvRYOTuw/Kp7pF651Z1Vi45Pi8wDvlQJ90sWNZCgkc8j2dks
+         MbXkY+8mTU75xQK5wvSiLjY4NAR2RRkmHVHXoKVkEYIoY5BIGpxfNkqXwgmwX88sMqrc
+         iXxA4HXRBdWu/oerXpwQ+ggUnD2eue0EmCY+aEBFbZvE9j76Sh60yue1V81UGQCok07A
+         Y9jw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797165922; x=1797770722;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AOrmuzf4aizSCquDIQMbA5tJODMv14p1ib05z2ELsGQ=;
-        b=JkVwSMY14uFP3uAOnSfbIH0p19SGmlh5AELQvL+vIEJBVFd3/tuzB2ofc4J00JUvgS
-         DImKcB1s/ZTn12ZtCiNmni2hhC3n8OcnaBw6GBOPxESMjLmhRgz84NSizlgZjyufPtEP
-         4YgHsLA2APd9nCrMyjS5vQHJFP6GtoQYG5fUPWCDlZtLO2unTuWHXC7IgurF49DMD3zb
-         PBNeNYFV5Sf8R5eyzCbOObuQIkSEZHNHiE08NClkc7+kTLjNi0rXpz5+8nDA1zQOESfc
-         eOinPphOkLSlnBqCmapxJ7E8DQz/SSyAQEdRvLzM8/z5eEAGqrZXmiA9UxkHf9bDrDBl
-         7F7Q==
-X-Forwarded-Encrypted: i=1; AL+hErHrRCyqJwNex+4KQkM1pwkgokhBtiLaC/njaJ+cvV8QsC+5u8E6iX4pf2+DQiV2DkvXzJZA0A1u8sF9198=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEKam4ARFxwNIYvXpt8C6Nf7sPX5P0cMdtl7Z4JWvNQYkgExctf
-	8LPUJjf+7dcCCTOVndSQ8RXaie6yVyoFQlQvWfTSc0sDJqED4xmM97vE
-X-Gm-Gg: AZFdTZc1odJqQuasP5KJGu5qMRlx5S3QYVX37vG+L4WBpdA5L3hkdcF96nlJfZhG8y4
-	1VL+6ZaQOreHYKHWb1tYMSAkFgwEojSGrW24laxnj2GmZiY+25yrgAdEPWRUvX/+VdB8fsXxMNX
-	DmRn4+r6IVHUMlVNJL+E+VKrvoFvxOGGKhWCHYd+EqC4dAx6Jf5kJN4xF4B4gRQDP54shBE/n7r
-	HjyPe2Ox4rrd0n1WDUkbTBYMxQkyV0Mr07q1EKP0NKpjPQJ5mRn5dGyhER2ejJZIHWUCD84Z8Tf
-	3D3wMn48EtrgqbwnErB4HMuQt27oHpFNaOtsjYFho0tb3wWQ7ykQDCbU/7u1GNTF4I5+8nby9gR
-	69g+zUjS1rOn8+hbJ0FkRAOeiggbmohvKx1tqOapMYDZ2ddwerMwRf4mVejdSSmA7jwcEHxa+Yv
-	1zoeWVWSDED7sGvaaEYoowHZ2GiMeQjowC4MpjdPN/dRMXJm9ka2uaRisAdnSwRi5ejT1wUCgSq
-	7l0SFd31sgTUtckgA4zv9yPS/OSTgnFx4pj8KMKRPt6aoevRPVxnBHDNmYjy+1Q7qkZcjmJDbN5
-	V3Xil//KzSxPpspO39n/cVH5
-X-Received: by 2002:a05:7300:7496:b0:389:a992:beeb with SMTP id 5a478bee46e88-389fc948884mr4467758eec.14.1797165922298;
-        Sun, 13 Dec 2026 04:45:22 -0800 (PST)
-Received: from localhost ([2a13:edc0:18:16f::a])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f6fesm20753729eec.7.2026.12.13.04.45.21
+        d=1e100.net; s=20260707; t=1797165969; x=1797770769;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uLBRR7pa7VWC8fNrKO6UXFo21imzAW08WqrcWPZrmHo=;
+        b=yVqueLdWAD4e/fd+xQDpm6CyOVZVfBWAOhiI+WqW7u91325W6+9q1dw9PFixBzJL7O
+         e/+mOOZRKpZscv8ZYJjnzVuX0Ncbq8LWYW74zbP5bFt1yq2kBrQIYAfbX6vHiNsJdJNx
+         Ei/Gi227ua2jIHY2oO78FKUx6qoOZ9gOiNpFlNA821nFTo940L7QleHM0AeXT1GbUEzB
+         7Tz5bBqBQ46yTl5vyOqN1l5LLKYiZcyrskOQA1tzAYla7B3Fkg60xHL9Q2wnkkf9T8VL
+         B5PORoJYpkONi3sAwR5v9oyUwb4Q02y8P+aZ7FwseyPXUUKIuuNmA8C1N/quC9JUT6il
+         8JaA==
+X-Forwarded-Encrypted: i=1; AL+hErHyL+U8VFlkdBXncfEu8Ln7YDEX4ygn1VWpXEwfLpa1jM3J/ZhQKADNT8sQht8s2+kZJkwK2F73HYVp/28=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGHlsT34uOVW1bJGko/wqBoK/iVhhHqnXtjC5wehlI/Mq8y2ZoD
+	xjOuVtpPswFGfkTYiSB4YvyzFQhk2fCsGPe5IkVS3bhBDc69kR9yqC6DJ3ZUJg==
+X-Gm-Gg: AZFdTZeDv9EQhw1+Be0NcVqRZVduyhtrYjpfumBf6p4Of4Su9/8f7r2qOs2Qmvkep/u
+	2DP1VJ78KbgYkp3BqxNobsKeH89waCdjzCS6vP6WUm2kkoJrcd7hksiYtAaCrpIzsR15BidZaF7
+	9SPrgTMpLzufzTKEEiR1vUNi1nx01JNc8Ubk3K0Zwnsd5mSDrfXOg9rTL9lojQJwsfHJPfLgMWs
+	i7Tx7Em3oskw7SqHcr6ATFT9byM6ycnKIawFcbXIj0SD6C2r5l3C3EP77eQzXeqkYm8tuk4GL56
+	Duw/xiTXbW0lzbTwPvbvx1OvEyesZvjakqFFcDykqy6LEovqLp2/zOAFtT4sHiIb/LVR03+vjfn
+	mHRswFzAdVpNmGdxYDk8Br3VdxQe4YLloKjsy0aMbFK7nEthWQyDP+o4//B13Aa9pTxpVWRvaAD
+	GSwTk3CDStN6KsMMoZDXq4Sh5nDWV2PTu9cdHWsHHxHC+7gS9HnbndfbTLhqyr5mGl20HjTebv5
+	auNMWw/3J5I2+Err6Wcq0u7AdNruJffwIftd3x0KhMy4+NGJoqcUquZ+BWoqRoJ1Pjt9i/XsVHY
+	MOl1MirQIB+HnK8unf56kjQdJFfFmxoiZ/MTscuC2tRZxco=
+X-Received: by 2002:a05:7300:7307:b0:387:632e:ab64 with SMTP id 5a478bee46e88-389f4d9d7a5mr6324183eec.13.1797165968716;
+        Sun, 13 Dec 2026 04:46:08 -0800 (PST)
+Received: from debian.prasanth ([103.183.205.154])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770a967sm19881855eec.26.2026.12.13.04.46.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 04:45:21 -0800 (PST)
-Date: Sun, 13 Dec 2026 20:45:03 +0800
-From: Mingyou Chen <qby140326@gmail.com>
-To: tsubakui39@gmail.com
-Cc: Ilya Gladyshev <ilya.gladyshev@linux.dev>, 
-	Hans de Goede <hansg@kernel.org>, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
-	Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Armin Wolf <W_Armin@gmx.de>, platform-driver-x86@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH 2/4] platform/x86: bitland-mifs-wmi: Skip echoed hwmon
- queries
-Message-ID: <ax6R8bxG5QbKydrw@qby-laptop>
-References: <20261213-huaqin-hqwi-tm2127-v1-0-1b315d8dd4db@gmail.com>
- <20261213-huaqin-hqwi-tm2127-v1-2-1b315d8dd4db@gmail.com>
+        Sun, 13 Dec 2026 04:46:08 -0800 (PST)
+From: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+To: Rob Herring <robh@kernel.org>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	devicetree@vger.kernel.org (open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS),
+	linux-arm-kernel@lists.infradead.org (moderated list:ARM/ASPEED MACHINE SUPPORT),
+	linux-aspeed@lists.ozlabs.org (moderated list:ARM/ASPEED MACHINE SUPPORT),
+	linux-kernel@vger.kernel.org (open list),
+	Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+Subject: [PATCH v11 0/2] ARM: dts: aspeed: Add ASRock Rack B650D4U BMC
+Date: Sun, 13 Dec 2026 18:15:39 +0530
+Message-ID: <20261213124542.127482-1-prasanth.padarthi10@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,127 +103,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213-huaqin-hqwi-tm2127-v1-2-1b315d8dd4db@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On 26/12/13 07:30PM, tsubaki39 via B4 Relay wrote:
-> From: tsubaki39 <tsubakui39@gmail.com>
-> 
-> The same firmware also echoes GET requests for WMI_FN_FAN_SPEEDS
-> (0x0d00) and WMI_FN_CPU_THERMOMETER (0x1600), leaving all hwmon
-> attributes returning -EIO.
-> 
-> Check both functions during probe with bitland_mifs_query_echoed(),
-> only expose supported sensor types in laptop_hwmon_is_visible(), and
-> skip registering the hwmon device when neither is supported. Guard
-> hwmon_notify_event() when fan sensors are absent.
-> 
-> Signed-off-by: tsubaki39 <tsubakui39@gmail.com>
-> ---
->  drivers/platform/x86/bitland-mifs-wmi.c | 46 +++++++++++++++++++++++++++------
->  1 file changed, 38 insertions(+), 8 deletions(-)
-> 
-> diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
-> index a7d79925741..4aa05b8b45b 100644
-> --- a/drivers/platform/x86/bitland-mifs-wmi.c
-> +++ b/drivers/platform/x86/bitland-mifs-wmi.c
-> @@ -306,6 +306,8 @@ struct bitland_mifs_wmi_data {
->  	const struct bitland_mifs_quirks *quirks;
->  	enum platform_profile_option saved_profile;
->  	bool profile_saved;
-> +	bool has_fans;
-> +	bool has_temp;
->  };
->  
->  static int bitland_mifs_wmi_invoke(struct bitland_mifs_wmi_data *data,
-> @@ -630,6 +632,21 @@ static const char *const fan_labels[] = {
->  	"SYS", /* 2 */
->  };
->  
-> +static umode_t laptop_hwmon_is_visible(const void *drvdata, enum hwmon_sensor_types type,
-> +				       u32 attr, int channel)
-> +{
-> +	const struct bitland_mifs_wmi_data *data = drvdata;
-> +
-> +	switch (type) {
-> +	case hwmon_temp:
-> +		return data->has_temp ? 0444 : 0;
-> +	case hwmon_fan:
-> +		return data->has_fans ? 0444 : 0;
-> +	default:
-> +		return 0;
-> +	}
-> +}
-> +
->  static int laptop_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
->  			     u32 attr, int channel, long *val)
->  {
-> @@ -693,7 +710,7 @@ static const struct hwmon_channel_info *laptop_hwmon_info[] = {
->  };
->  
->  static const struct hwmon_ops laptop_hwmon_ops = {
-> -	.visible = 0444,
-> +	.is_visible = laptop_hwmon_is_visible,
->  	.read = laptop_hwmon_read,
->  	.read_string = laptop_hwmon_read_string,
->  };
-> @@ -703,6 +720,20 @@ static const struct hwmon_chip_info laptop_chip_info = {
->  	.info = laptop_hwmon_info,
->  };
->  
-> +static int bitland_mifs_register_hwmon(struct bitland_mifs_wmi_data *data)
-> +{
-> +	struct device *dev = &data->wdev->dev;
-> +
-> +	data->has_fans = !bitland_mifs_query_echoed(data, WMI_FN_FAN_SPEEDS);
-> +	data->has_temp = !bitland_mifs_query_echoed(data, WMI_FN_CPU_THERMOMETER);
-> +	if (!data->has_fans && !data->has_temp)
-> +		return 0;
-> +
-> +	data->hwmon_dev = devm_hwmon_device_register_with_info(dev, "bitland_mifs", data,
-> +							       &laptop_chip_info, NULL);
-> +	return PTR_ERR_OR_ZERO(data->hwmon_dev);
-> +}
-> +
->  static int laptop_kbd_led_set(struct led_classdev *led_cdev,
->  			      enum led_brightness value)
->  {
-> @@ -965,6 +996,9 @@ static int bitland_notifier_callback(struct notifier_block *nb,
->  		platform_profile_cycle();
->  		return NOTIFY_OK;
->  	case BITLAND_NOTIFY_HWMON:
-> +		if (!data_ctx->has_fans)
-> +			return NOTIFY_DONE;
-> +
->  		fan_info = data;
->  
->  		hwmon_notify_event(data_ctx->hwmon_dev, hwmon_fan,
-> @@ -1057,13 +1091,9 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
->  		return ret;
->  
->  	/* Register hwmon */
-> -	drv_data->hwmon_dev = devm_hwmon_device_register_with_info(&wdev->dev,
-> -								   "bitland_mifs",
-> -								   drv_data,
-> -								   &laptop_chip_info,
-> -								   NULL);
-> -	if (IS_ERR(drv_data->hwmon_dev))
-> -		return PTR_ERR(drv_data->hwmon_dev);
-> +	ret = bitland_mifs_register_hwmon(drv_data);
-> +	if (ret)
-> +		return ret;
->  
->  	/* Register keyboard LED */
->  	drv_data->kbd_led.max_brightness = 3;
-> 
-> -- 
-> 2.56.1
-> 
-> 
-Hi,
+The ASRock Rack B650D4U is an AMD EPYC 4004/4005 and Ryzen 7000/8000/
+9000 server motherboard with an AST2600 BMC for out-of-band management.
+This series adds upstream Linux device-tree support so Linux and OpenBMC
+can use the existing AST2600 drivers on the B650D4U.
 
-The implementation looks clean and well-guarded. Once the Signed-off-by
-identity issue for the series is addressed in v2, feel free to include:
+Link: https://www.asrockrack.com/general/productdetail.asp?Model=B650D4U
 
-Reviewed-by: Mingyou Chen <qby140326@gmail.com>
+Changes in v11:
+- Rewrite the cover letter and DTS commit message to explain the platform,
+  its use cases, and the motivation for upstream support, following review.
+- Keep the v10 device-tree content unchanged.
+
+Changes in v10:
+- Restore the binding Acked-by from Krzysztof's earlier review [R1].
+- Place asrock,b650d4u-bmc after the aspeed entries, as in v7/v8.
+- Use the inherited serial4/UART5 alias for stdout.
+- Consolidate the root node and address DTS-style feedback.
+
+Changes in v9 [9]:
+- Enable ADC0 and ADC1 with 2.5-V internal references and pin groups.
+- Add the sixteen-channel IIO-to-hwmon bridge.
+- Rebase onto the Aspeed ARM DT maintainer branch and normalize GPIO
+  comma spacing. The binding Acked-by and compatible ordering regressions
+  were corrected in v10.
+
+Changes in v8 [8]:
+- Correct the validation report to multi_v7_defconfig with ARCH_ASPEED
+  and MACH_ASPEED_G6 enabled; retain the DTS and scoped review trailer.
+
+Changes in v7 [7]:
+- Correct GPIOP reset/power/NMI button/control names and remove the
+  obsolete F5 reset name; leave the binding unchanged.
+- Subsequent review requested the validation correction and carrying
+  Andrew's review tag forward [R4].
+
+v6:
+- Prepared locally only; no public submission. The sent version number
+  moved from v5 to v7.
+
+Changes in v5 [5]:
+- Add I2C7 EEPROM/NVMEM for MAC0 and select rgmii-id.
+- Use the standard OpenBMC 64-MiB flash layout.
+- Add initial GPIO names and the reusable 16-MiB graphics pool.
+- Drop the previous RX-delay-only justification.
+- Follow-up review requested GPIO mapping/style and threading fixes
+  [R2, R3]. Andrew's Reviewed-by applies only to MAC0/MDIO.
+
+Changes in v4 [4]:
+- Correct memory size to 512 MiB and add explicit flash partitions.
+- Report RGMII traffic tests and select rgmii-rxid; that delay rationale
+  was challenged and superseded by the rgmii-id selection in v5.
+- Order peripheral nodes alphabetically by label.
+
+Earlier public submissions:
+- v3 [3]: board-compatible/DTS series. Krzysztof supplied the binding
+  Acked-by and requested preservation of review tags [R1].
+- v2 [2]: early board DTS, including UART5 via serial4. Its complete
+  per-version changelog was not recovered; the archived patch is linked
+  rather than inferring an unsupported change list.
+- Initial submission [1]: board binding/DTS, with QEMU console and
+  board-identification testing reported in the cover.
+
+Review tags:
+The binding carries Krzysztof's original Acked-by address. Andrew's
+Reviewed-by remains explicitly restricted to MAC0 and MDIO nodes;
+no complete-board review is claimed.
+
+Validation:
+- dt_binding_check passed for arm/aspeed/aspeed.yaml using dtschema 2026.12.
+- CHECK_DTBS=y built aspeed/aspeed-bmc-asrock-b650d4u.dtb successfully.
+  It reported unmatched schemas for inherited aspeed,ast2600-lhc and
+  aspeed,ast2600-i3c-global nodes; no B650D4U-specific error was reported.
+- Strict dt-check-style, whitespace, and checkpatch checks passed on v10.
+  These checks are not a complete kernel build or boot test.
+
+Both ADC engines, twelve configured voltage rails and recovery after BMC
+restart were tested in a custom Linux 6.18.24 OpenBMC image with the same
+ADC settings. That image has separate power-control changes, a different
+flash layout and ttyS0 console configuration. The complete upstream DTS,
+including v10's ttyS4 console selection, has not been boot-tested.
+Voltage scaling is userspace configuration outside this series.
+
+Base: 8db593481c8669eddb8b4e21ea44f3fa11d9f030, aspeed/arm/dt
+https://git.kernel.org/pub/scm/linux/kernel/git/bmc/linux.git
+
+Previous submissions and review discussions:
+[1] https://lore.kernel.org/all/20260512175019.47548-1-prasanth.padarthi10@gmail.com/
+[2] https://lists.infradead.org/pipermail/linux-arm-kernel/2026-May/1129461.html
+[3] https://lore.kernel.org/all/20260518033440.17569-1-prasanth.padarthi10@gmail.com/
+[4] https://lore.kernel.org/all/20260830182036.284736-1-prasanth.padarthi10@gmail.com/
+[5] https://lore.kernel.org/all/20260915013110.4780-1-prasanth.padarthi10@gmail.com/
+[7] https://lore.kernel.org/all/cover.1790079398.git.prasanth.padarthi10@gmail.com/
+[8] https://lore.kernel.org/all/20261002062933.26497-1-prasanth.padarthi10@gmail.com/
+[9] https://lore.kernel.org/all/20261027034911.99482-1-prasanth.padarthi10@gmail.com/
+[R1] https://lore.kernel.org/all/20260518-rustling-watchful-viper-b9c4b4@quoll/
+[R2] https://lkml.iu.edu/2609.2/00630.html
+[R3] https://lkml.iu.edu/2609.2/00642.html
+[R4] https://lists.openwall.net/linux-kernel/2026/09/22/1982
+
+Prasanth Kumar Padarthi (2):
+  dt-bindings: arm: aspeed: Add ASRock Rack B650D4U
+  ARM: dts: aspeed: Add ASRock Rack B650D4U BMC
+
+ .../bindings/arm/aspeed/aspeed.yaml           |   1 +
+ arch/arm/boot/dts/aspeed/Makefile             |   1 +
+ .../dts/aspeed/aspeed-bmc-asrock-b650d4u.dts  | 169 ++++++++++++++++++
+ 3 files changed, 171 insertions(+)
+ create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u.dts
+
+
+base-commit: 8db593481c8669eddb8b4e21ea44f3fa11d9f030
+-- 
+2.47.3
+
