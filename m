@@ -1,61 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182642;
-	b=MK628R5XGhduZ0sRO6yFUyEq4EpImN6CQw0HUC27RomtzJkqYXklArSVb2aXhRCzybbx
-	 si2HiHZ9T98lpyMRFv2Uui79QucD8DUz5HpApKXr9TpiQ4kVtYwDnTwgquicvAsXTO8/X
-	 9aYrJSzsfF8cLaNDO+uR5ZsBTZslW7pGh6xnho1/FYtRBq2FitRb9IgcvcNokVUTaLtSd
-	 2cF2cPI+tfSc9IrrDxP9wb88f2Cg2H/P2yk4uI5StuXVJkR0bAEKCohZjLvSD9oUoTGF+
-	 qy2UUxBEpLDb0cxtXr0qqyojMEN3IAAYXZuzcHbjjeeQbvEpKfsMqFgXkr9f1vc3vzw==
+	t=1797182699;
+	b=ZPl1p/JJqb16aVbI7CrJUZOlfmtKbUh87VYiCIFgX2CbQWC4Ge4tbsTRmcu5RLtGj+L6
+	 D6xQPX9/42RAh59RiFSDr2wCkxSSjYMbAMOUFKu6xDJSt4kc13PsC4D2MLUiWauBwsTJY
+	 CwnB7ob3mdaAkFsiV014ewpMK9Q4MFFiJeOutmwmONerSI/CCRThAJ7lzUu2avZ8jv/m9
+	 gyBca4iV0pBgj4VhxccISqZ+kXofHefF5Z6uM8eIcGgsnT8nwWXs51LYttS/Ow5Mxschq
+	 VGdaReoDcN5NXUntQ3WElcYEANQo0MwG0tZdJBp5hK+TfR0JR7VBUqIbUP4eDCrZeMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182642;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=7lQvrg7cc+twloJj43vsk54jqVNAMi52CL+ELGi5dEk=;
-	b=AOfm0Sk6ytoNpzz5osrE7XUA2QGdKEDJTV9UI2EUbPncDYkkcocSraGHLjsYRitmZZR5
-	 5edYEVd/ki6clq4c9U/kb7lZ32lDT+m8BDDIpNG9bg8uiM/NBXks/bUMFz74zTujQvcy/
-	 uSErhx3Rwz7Jc7QSYq4vvc8fFnqTHdNNBQB7mDZpEqW4susI2XuKr4LQT69oKyGjbV9gK
-	 wA3eMIP3i6b+cGI1TCLginMAei+VanuA+obPsPSrPGCHjdfLMfGs724XE16oS4OH1sBEa
-	 ev6iSgE4RPXhnqVXsaDI/BFnql4Li+1L8URLAGZLQ/RzZFfl5pmNNY/9+Y/f+lJitTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182699;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
+	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
+	bh=XqrYnZiwv+AJcjLLFn7ayCD1moi1GWIx5X/xvswXPXc=;
+	b=E9iJJ64THR8r8bJBReLVmzqwdEBGOqP1rdIDhUtJZDw6b01y5uEtMc1NOY8Ok07g+Uaw
+	 gRCDHTVQ8p44t71XqEk/Hn/QyodejTGCM3NKa9/a5J0iBIE40y4dC1SDd9kHmOkGFynPB
+	 i5wGWJMx++KroYb8Yy80JzI2h3IgL5ntEJf2iomMQsHAHhsi5UzRiQbt2TH8My3K6EBsn
+	 O99QwQIN2eZU0dsGkJGJsy/fPac8uN75vOTxcfd0D1TgYg9O/jPQuvMP3bfyUNKop8SHw
+	 32uatWk10MxosKaCFVbesTsELc+D9NpiTqc4eNllXYySIBt2q61bh9elksGYrOh/XDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxduZrdK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ys5a1IWj;
+	arc=none smtp.remote-ip=74.125.227.133
+Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AACE7606A327;
-	Sun, 13 Dec 2026 17:24:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB84606A329
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:24:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFB84606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxduZrdK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A21C71F01565;
-	Sun, 13 Dec 2026 17:24:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797182642;
-	bh=7lQvrg7cc+twloJj43vsk54jqVNAMi52CL+ELGi5dEk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CxduZrdKWGKFULiu9xBFO9U5wKULVZUVg6dooL6lXz3xFj0sr1MHC7m3GRrS9jKcj
-	 /5iYSf94NfEB9sdu673Y/Q5f3rul6Vg5dzONcN0lgL/jMcFhWeSO8/mFDBxu2JZYPi
-	 B3O6Kqg3HgRSVx7GXWJJRGIj+bw6vJUh65Bg0669pMKwmUlvVqSH8QuAkZpkQRO/Ar
-	 b8AT4xjZf8ShZ8pyMf7oIMtmUN+rf8UPq4GWvyF3DTprSawaowFMzFgDo2QgIPWchq
-	 s6DidUFRJEw1FgE1sBnnhy6aRSgBXQBbdtOg1mqIpJhx0mSnxToP4Lh620qRTvlcQW
-	 tlOmWHhRTBnJA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Sebastian Haas <haas@ems-wuensche.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Wolfgang Grandegger <wg@grandegger.com>,
-	linux-can@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 10/10] can: ems_usb: Call close_candev() before ems_usb_write_mode() on close
-Date: Sun, 13 Dec 2026 17:21:27 +0000
-Message-ID: <20261213172231.3533738-11-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261213172231.3533738-1-lee@kernel.org>
-References: <20261213172231.3533738-1-lee@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ys5a1IWj
+Received: by mail-pj2-f5.google.com with SMTP id d9443c01a7336-2f04158d3cbso11212315ad.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 09:24:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797182698; x=1797787498; darn=vger.kernel.org;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=XqrYnZiwv+AJcjLLFn7ayCD1moi1GWIx5X/xvswXPXc=;
+        b=ys5a1IWjrgbNN1pnCQnczjCmCuS2xlsfPH0NW5rrWXtLC8OfcDBrMiD5onWxAmH7o2
+         loFPm9+kaYywh6Jo/XjWW3LoIDnCkwIpEkBBhvsskRXAGx6t+1DFZpgyOXYhiSlsJoeP
+         dcDKxXyNFJrEQj/DgrB+obnPQWOOIIiXFq3Hp0PX5YeY+cDyH/H3du9hv9tFvenH/TY0
+         2/c3m1Ct3/z7mGiWeG2aP1N7evz9YFowjNaSo3weF7KQ24vqKRsjF12VRTvswae7ySet
+         9fBeW0EZYuv9HuLIQGSf23YVcb9qiTZgsxRMtbx7rT/riQBzXeb7VbKcqCXLkYlhdjzz
+         fbcg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797182698; x=1797787498;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XqrYnZiwv+AJcjLLFn7ayCD1moi1GWIx5X/xvswXPXc=;
+        b=Asjql8DkKiJ3QIA32yAjshdeRNbyLrElD8yGXUNEZgtMuek3xLYvSraAzJI5ytXMaE
+         KEC4kO3+y4QgTfhLJ2ND/KOeQmPvgI6CYf2vW7d9MEhRejqQh8N3rCUrCwKWQUWxqZb6
+         MruEMvRj2xYMkriBljuNsOXCVBWTwBwbp77wSLWAx9EgzL1TAH8gBDYJjn7WE1yn2JIX
+         fNS5lO/j5x2ljXs8UFwE8829JfWNK/jQmwBRszN7yiSbU2HLHI72R+5l4VG+LqDzU8N8
+         q82rGFhGVX0EMAR8XOBe1KXF6fWMFpDZX2iOgqANh5lkv94kyYxJZ6pxZ7uVELDaCx9a
+         YyYA==
+X-Forwarded-Encrypted: i=1; AL+hErGpvPlyYpK3pGFB4nMcp7jeU75bNQXVZCsLq+I28CED0tBvwJiDs371cV6lQAeGOdiK8o585EAlJWbnY1I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFyO+wgDI2Esiqfy68/swN9enPfGW2Uw0mQHo8wsnLkGH/c+8Qx
+	e04ewySVpTB64RWDny0gBFQtnDYy+pW0ChDfrUAemRaUjF/3Ye/KOpGF
+X-Gm-Gg: AZFdTZc36XVXc6MaYSSNSfDKkJ+D2HEc8rDjiWc8WrxnLrx3AQy/zKbgmvQr30bW3hC
+	UA9gU+lEJg/gPFii28hEozDqJQbOIZl6hZJHNNNPuh9xHw9JuRUoCOm6G8ZMbFmwU99ugOJiBxB
+	OSs2hxFZH6/MQEFJRIZ2BmusFJDIAinVXTUXa5vPzehGqoqT4OYuCNhhwmQYh+ZT+Lswv1P22V1
+	pS8RFItOFKJsHLdvCRYI4uOSBTBfAv+pKhD/vuT2SNDDfiQ6YFssjFdYAzAud4KT70UhyBWzzQd
+	A0yZvtmgURnBE3taZkrYzI/wdS8C/X/72ghuu7B0oH23G/UpMXfNjmliunuOH7rCmVWKu2dSwGP
+	ulOHoo1zTNWEs7MTaMyfHKBdgEL9ydapGlOgmIyAVS4cdtVSN09AWeyT3+N33DQxtDBzREdfgRi
+	tgyQ0vMimVQ88WY3rOwwVfLCloV805Eg9t6WbCsfeW1lQCDwqpMp8kQXuEEe955rEUJ1NmgrDM6
+	1+G3H7ktJ3wQ3k1Cyzjmd8SislahX/SB8HVSCe9p5IqHWfrbuMzXYyNz+WOgIl3uAswTtDppu6u
+	bOVeB0Svp5rkXhfdenhrj9LTy6ahqrvgsBn18CTQcOl0q1BeykrN4h0ADMj4G7UPeeKeKXvM2dI
+	44lIQuka0t5bBgj+zYVFs2jxSkWaiHlrFRGTGQh+RfiLApN3YbuVfeazCf31IhA==
+X-Received: by 2002:a17:903:3885:b0:2f0:3382:cf52 with SMTP id d9443c01a7336-2f4a9296853mr33947175ad.15.1797182697851;
+        Sun, 13 Dec 2026 09:24:57 -0800 (PST)
+Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3bba958sm20598525ad.76.2026.12.13.09.24.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 09:24:57 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,50 +89,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] mm/mglru: clear the idle flag on explicit folio
+ accesses
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Mon, 14 Dec 2026 04:22:32 +1100
+Message-Id: <179718255268.388778.6537896078957883212.b4-reply@b4>
+To: Lian Wang <lianux.mm@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Barry Song <baohua@kernel.org>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Brian Geffon <bgeffon@google.com>, 
+ damon@lists.linux.dev, "David Hildenbrand (Arm)" <david@kernel.org>, 
+ "Jan Alexander Steffens (heftig)" <heftig@archlinux.org>, 
+ Kairui Song <kasong@tencent.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ Michal Hocko <mhocko@suse.com>, 
+ Oleksandr Natalenko <oleksandr@natalenko.name>, 
+ Qi Zheng <qi.zheng@linux.dev>, Mike Rapoport <rppt@kernel.org>, 
+ Kairui Song <ryncsn@gmail.com>, sashiko-bot@kernel.org, 
+ sashiko-reviews@lists.linux.dev, Shakeel Butt <shakeel.butt@linux.dev>, 
+ SJ Park <sj@kernel.org>, Steven Barrett <steven@liquorix.net>, 
+ Suleiman Souhlal <suleiman@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+ Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Yu Zhao <yuzhao@google.com>
+In-Reply-To: <20261212092649.40485-2-lianux.mm@gmail.com>
+References: <20261211-mm-mglru-clear-idle-v1-1-935825d3a967@gmail.com>
+ <e1103b8e-e943-4b95-a223-b68447a24da3@kernel.org>
+ <CAMgjq7Cx0NRNQvqZ1jw-FuFnMbGLrUgKrTf_s6uwVPT8Vy=m6A@mail.gmail.com>
+ <20261212092649.40485-2-lianux.mm@gmail.com>
+X-Mailer: b4 0.16.0
 
-ems_usb_close() calls ems_usb_write_mode() before close_candev() cancels
-the CAN restart work.  A concurrent bus-off restart can invoke
-ems_usb_set_mode() -> ems_usb_write_mode() at the same time, racing on
-dev->tx_msg_buffer while a synchronous bulk URB is in flight and
-re-waking the netdev TX queue.
+Hi Lian,
 
-Move close_candev() before netif_stop_queue() and ems_usb_write_mode()
-so restart work is cancelled synchronously first.
+On Sat, 12 Dec 2026 17:26:50 +0800 Lian Wang wrote:
 
-Fixes: 702171adeed3 ("ems_usb: Added support for EMS CPC-USB/ARM7 CAN/USB interface")
-Closes: https://sashiko.dev/#/bug/linux-4a4b564c-5831-4ca4-ab7b-5bebfad960f4
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+> As a short-term fix, I tried clearing PG_idle in FG's existing
+> cmpxchg. The bitmap then picked up all 128 pages I read, without
+> a separate atomic clear. I can send a small follow-up patch for
+> the walker if that would help.
 
-v1 => v2:
- - Rebase onto latest linux-next (no functional change)
+Thanks for testing it. I think the same trick covers my patch too,
+since folio_mark_accessed() goes through folio_inc_lru_refs(), and so
+does the look-around when there's no walk context. Clearing PG_idle
+in the cmpxchg of both helpers would handle all of them in one place,
+with 32-bit still needing a separate clear.
 
- drivers/net/can/usb/ems_usb.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+If that sounds right, I'd do it as a v2 of my patch with your
+Suggested-by. Or we could make it a two-patch series if you'd rather
+send the walker part yourself.
 
-diff --git a/drivers/net/can/usb/ems_usb.c b/drivers/net/can/usb/ems_usb.c
-index fedec4efd645..ad09f75b9c89 100644
---- a/drivers/net/can/usb/ems_usb.c
-+++ b/drivers/net/can/usb/ems_usb.c
-@@ -928,14 +928,14 @@ static int ems_usb_close(struct net_device *netdev)
- 	/* Stop polling */
- 	unlink_all_urbs(dev);
- 
-+	close_candev(netdev);
-+
- 	netif_stop_queue(netdev);
- 
- 	/* Set CAN controller to reset mode */
- 	if (ems_usb_write_mode(dev, SJA1000_MOD_RM))
- 		netdev_warn(netdev, "couldn't stop device");
- 
--	close_candev(netdev);
--
- 	return 0;
- }
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+Thanks,
+Aveline Noir
