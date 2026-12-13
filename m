@@ -1,61 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178521;
-	b=pa1kSkWmWnsg6nX20y6SKVNCubAmPw2lIsaKkKNc/61xt8lZqffSh5Ol7s6fOirbFE/j
-	 +S99BkuNJiJ2iPTZvmKwxJcrxfdEVcOHcPcGThNB2Jhq6b6+olktnbTzo9xul5nDyb8Hx
-	 MWYAgfMI2IWjo865kjeGvlbRZeGl5yf6J6w7ua2mAOQ54mYWGnzwP29oSOM3h379m/0IQ
-	 9vEQMWnG3o8dLPL40UY96VyJjx2lvGqDb8TWk98cMwOUbxSHMNahfQ8QpBntJfV0oalNJ
-	 EhGU2wlyTJrS6wn8BpgRMKaGDZW4D2FlTVGFkhBEfhaw4vRfEoXyJjQk4bBkO4HufHg==
+	t=1797178517;
+	b=a+9yKFddKqx1UXTN7tw61/u5MnrPYL6sTGOTg7F7DthDvXZDR3S0JFG+5zwo+Gm8CypU
+	 z0XW1Bbqwv2Hol2vHGxADqDAgbq+jBiip+UsCE1mBd+fbbPeYm7U2bUgMtuXaPvzGZUp7
+	 hRWjqiJvtf+uhHZoskrIIqcYW8YXkQxhxpoBjYrs2p7l6HJXHBOyMSoBI+nEShpXjii/9
+	 +WQ1BeT7kQqkdAhRU0/rCC/Q26iRw/1NIG1aXsN2LAP0ersErvpS9s/UzamcvpdptX23J
+	 OADaXGEN2/m8B9+jUmpu9/lUYRs00w6Od9SU0AuiQYTtEReB+ksKcWxQMSHYHRvBsYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178521;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178517;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=8HkEO+4NC/IBo02VxukuwilEpX4gkGlr3jLzJjN7+GQ=;
-	b=VYJtZhNlqe/ufyYbyJeTXZj9RxWrKi9uvYKMD2juLgS5/ICMSidj8bSC1ZrQLN3+HvuD
-	 sXEeO3Law+6C6PlE4shUF+cTAAbzwzrMMsXhTkJViqKexLT4oGDFZ+1ZpqHh0fSrDGJBN
-	 N9V4ygnm0lk1XFpDOv/6USiGGSfbaCFjm+/PYvVZzOcnVxjPXxq8zO2jbTfQRhy5wNBh3
-	 PLB1jjh9ufnmDM8Kxw2GVVgLckfMEITpCO1d1qCyVnVBWDyzwNxiuHmOaPcHz7oRTVeFK
-	 Om4dIpMzkrpZZgqkVHkcZan9HoB1igHjPB3ETzlEgTN6bJ/QXpT8JwLMeMef1OFSBeQ==
+	bh=PecQ6L4SKzchw/a7jTomEir43qiCooS8frEB4dMZA0M=;
+	b=ntxxH///MPtdRIUHisO9T/wbNcnzDYHCcOqJ96KOQJYTc0o1rbJhIb9D5Y7iqPVhsQ86
+	 +7c7+HD5H89ki0fJBK2qB8NvvFNdti+8+Kjn0d+/xtit1qujlmJW9ik9Tmn14Tnbn0oi5
+	 FZusWQ9G1nudmMst9KAzLWF3/HhSdMsX5TQIVonNn0IjhenFCcitiXvz4F7yR6ii8dCb6
+	 yYFQE0a0y+YYAjH5uoJ4PPNSINbfaisaiJ5/PPRftR4n0W8BxLUXXcFhb/pmqWRv1Dk5o
+	 ZbxTZDqmOQv/9QCoXxedZ5lM6DLQpoCXMlG/lW22N9ZCYT7l3rj/7VxPURs5UJbx2MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBNCHiAv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FirWj2eC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC14C606A698;
-	Sun, 13 Dec 2026 16:15:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B875D606A69A;
+	Sun, 13 Dec 2026 16:15:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBNCHiAv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 914A21F01569;
-	Sun, 13 Dec 2026 16:15:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FirWj2eC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BB4B1F00936;
+	Sun, 13 Dec 2026 16:15:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178521;
-	bh=8HkEO+4NC/IBo02VxukuwilEpX4gkGlr3jLzJjN7+GQ=;
+	s=k20260515; t=1797178517;
+	bh=PecQ6L4SKzchw/a7jTomEir43qiCooS8frEB4dMZA0M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nBNCHiAvpv53rQMZLXaKuEZuUCmePwltP9g9a8kZYYizf7kbEhQpczhrmYDjbq0wW
-	 8eipCnm6gXU9qD2AVUFKEI87qjioEBM7fw6dGb5iMUyv7/mGitkxubMTSsj2KkZdnD
-	 JOXAvCZL5O+XVssAwUASRzdBaS/z7RY2taeZgi07UOlLFPjYm9KE61f8FNJkVd7hiQ
-	 q3RtyMZG34Oj6nJSVJParLmxENh7SAhHy8kg3+0TiD1MkY1fzHY84mXax/CBgqOgzt
-	 hXjqjuuWh8UE4Jd/MK9ADpPb9JcS2zooJrUYLIWRGB7TChNHDidtDb/hs7AKDc7bRd
-	 RHh1UYVuHrIkA==
+	b=FirWj2eCMR9UvJGXmaqWdmEXaDPhX4tKLfEe2b6tmgg4naQZ221M6WL72KAUnkGgI
+	 HfMcmsiKP4A4pbv5l3BkEO5UapQnSZ2kGMjl+KogGc7yv2ZpAzlwQ8zaByiKuxdjPj
+	 v8VsjBREm81OFV5kXsAaaUgzUKBe5pMJ3USiI/+8zSCzbsGH2Tb6JjHp9zre7vY1HP
+	 YBcWcFEd6/4jIup/XD87wUnQLqEDIpvILoReFLR5QC/x5bgXZ0PqE42180tBRyWUUG
+	 ByB87bMT/QzeDHrjGnhnqhxnrLYifAOECLr5Bh8OPVQid/rhTYqWScsXBM1nz8LAFR
+	 L9gQlpkIfYVSA==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Rob Herring <robh@kernel.org>,
+To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
-	Aaron Kling <webgeek1234@gmail.com>
+	Oleg Keri <okerixx@gmail.com>
 Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] arm64: dts: qcom: sm8750: add cpu OPP table with DDR and LLCC bandwidths
-Date: Sun, 13 Dec 2026 10:14:52 -0600
-Message-ID: <179717849293.1234987.11059694514161757511.b4-ty@b4>
+	linux-kernel@vger.kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org
+Subject: Re: (subset) [PATCH v6 0/3] platform/arm64: Lenovo Yoga Slim 7x Gen 11 embedded controller
+Date: Sun, 13 Dec 2026 10:14:48 -0600
+Message-ID: <179717849253.1234987.16791333777683901825.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209-sm8750-ddr-bw-scaling-v2-1-809197124146@gmail.com>
-References: <20261209-sm8750-ddr-bw-scaling-v2-1-809197124146@gmail.com>
+In-Reply-To: <20261014132315.4659-1-okerixx@gmail.com>
+References: <20261014132315.4659-1-okerixx@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,21 +75,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 09 Dec 2026 17:43:38 -0600, Aaron Kling wrote:
-> Add the OPP tables for each CPU cluster (cpu0-1-2-3-4-5 & cpu6-7) to
-> permit scaling the Last Level Cache Controller (LLCC) and DDR frequency
-> by aggregating bandwidth requests of all CPU core with reference to the
-> current OPP they are configured in by the hardware.
+On Wed, 14 Oct 2026 15:23:12 +0200, Oleg Keri wrote:
+> The Lenovo Yoga Slim 7x Gen 11 is a Qualcomm Snapdragon X2 Elite (glymur)
+> laptop. It carries a Compal EF06 embedded controller on I2C at address
+> 0x70, which is the only source on this machine for the board thermistors,
+> the fan tachometer, the keyboard backlight, Fn-lock, and the mic-mute
+> and airplane-mode keys.
 > 
-> The effect is proper caches & DDR frequency scaling when CPU cores
-> change frequency.
+> Patch 1 documents the binding, patch 2 adds the driver, patch 3 adds the
+> node to the board.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: sm8750: add cpu OPP table with DDR and LLCC bandwidths
-      commit: d3fca61fa36db3c085d7c6cce05c97245db23309
+[3/3] arm64: dts: qcom: glymur-lenovo-yoga-slim7x: add the embedded controller
+      commit: b58098d4bf1f69d40452113c1c4743d7b23676e6
 
 Best regards,
 -- 
