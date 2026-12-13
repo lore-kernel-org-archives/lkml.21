@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797150098;
-	b=LBfDhhbME+ZoYuAetiEUh78kIbnkzZz8yL+pV6ucdhEIBruccSSVKfB3ApFdjtMPs7tX
-	 68HqG5p3DR7XgI6KLwHa8O5srf+1CKv0NeaQzm7Vy58222zdEaVkQJfSO2mSIVAl7ZvYK
-	 LQZfOqsbyKtaSjzxTub6NSDWxmBXQWzbOo9N3AS/XGzaPGDteXUEXP8KgQsAREYmYiVXL
-	 xB/4Cz8IFrZtB/hY/6t8C6TMsd5xBUDPg3KhYdxI+WR9bSorbwDxDljCvqQtv3VPw6Stm
-	 lmFIOlVtleuziPyuTI+ItRcPsVV9bNciRS6REmcy47g/2nbCaVnBKxsy1RWFbdCJ1mQ==
+	t=1797150100;
+	b=JQUGq9ZAQRX48F7xux3Nyu2uUJwTqPhLWkrO2bpBue0lZ4tQayU9Af9vCj2K4R5iTXOf
+	 G/G+EPeJNOFDNG7vnXSZV7SBDcHZ+JvenSv3ALTyEtD6xrF/VVRTxkKw4Skx40d3MIVo7
+	 24WcGCGJC1TNqBNaHKg7rPJFKMWFKIo4SwLofsZK0QMOuTDYVXVcX7KfwhFpukmrzKgvm
+	 eP9Lt82/dOE6LhoaNyGHgTkblnO4jIzIAUvsxgoOJa66iOFhxc63YAbO4q3xKq52XPlja
+	 sjtnbOZPjl779wBLgrG7V0U4MdVDYN9vBD5W+OELd+XKT7T/jOuGX6XOlrJ3jUhWJ/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150098;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150100;
 	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
 	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=ewOyV3DkxTsw3D2GUf/7QL86Ebgnh5JSeI6MfAzyMmI=;
-	b=b9b/2VI1YSSl3B7yLNLp5uoqAcyrrr8RK0AAWpkrHGAUpBsFtcJ8DqFJvX9+2Xp3rLEy
-	 1ghwC1XK3sG4ufZVzRrSbN2dYYSmfO0lJtrcP44uEJYUZMhwo2FbD7uiyumSoW1Z0IwAm
-	 clcXLN3IBKBfvA8G7ax1Jrhpma0hsjFlMcCDtpSpxfRA0vl5bhZKiD8eZoqLiP3DOacW3
-	 Ouu/0oeNHnxqfkA2S9kYmz2F+6h9REZXTFKV2mldhLy8tnPwZXmmUl1n8uVwM/PBxOjcX
-	 IoGU3ei3roXTbZepF6XkIqDhp9Qr3W0a9arDaREAssU828CLVkX0nOBxPYCKJGx/9WA==
+	bh=HvENfCjxnAAwefZBF4sPTFkzH6LFa6I1Es0cqjjsQeM=;
+	b=dLCd8OuplJDb9LFrlCdsBTl/uVebDNpG+5GlIdALLR3RXZV+ZxTLREjRq1NFGVWqgYFh
+	 giLva9CkIotLD0KkNSAzc4+AoPFfxGu368HuyrEWKxswO0n4pRSEOfiw2qSviBF+hzddX
+	 Zkhn3cyRiSjQ3xEd3Aii3mFDJ+RHuGWwANQgswgUkpZawJI18QtRpONDVIhYhpND8Q3q4
+	 R3H+5ERvmun68Vt+ZWbUAp7RXPAmoRX9138gThIp7qXUrG9ChQasGIKvESXXq4XNzUJrR
+	 GbFgXU04BLLfxAutkU82dowTlrK1KN46hczRiiIhQR1lCYJ6LXM/t2VHsyNijyeiOlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="c4BlC3/E";
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=KzCkOjCx;
 	arc=none smtp.remote-ip=101.71.155.101
 Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E444606A687;
-	Sun, 13 Dec 2026 08:21:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E444606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AB31606A686;
+	Sun, 13 Dec 2026 08:21:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AB31606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=c4BlC3/E
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=KzCkOjCx
 Received: from [127.0.1.1] (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70b841635;
-	Sun, 13 Dec 2026 16:21:33 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b84063a;
+	Sun, 13 Dec 2026 16:21:35 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Date: Sun, 13 Dec 2026 16:21:34 +0800
-Subject: [PATCH v2] iio: adc: nxp-sar-adc: request the IRQ after clock
- enable
+Date: Sun, 13 Dec 2026 16:21:36 +0800
+Subject: [PATCH v3] iio: adc: vf610: fix completion initialization and
+ calibration race
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,83 +51,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-b187-v2-v2-1-95152df831e0@stu.pku.edu.cn>
-X-B4-Tracking: v=1; b=H4sIAI1VHmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHQUlJIzE
- vPSU3UzU4B8JSMDIzNDI0Nj3SRDC3PdMiNdIyPz1GTDpMQUU8NkJaDqgqLUtMwKsEnRsbW1AAc
- 0FHJZAAAA
-To: Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org
+Message-Id: <20261213-b188-v2-v3-1-1a1887f93b3e@stu.pku.edu.cn>
+X-B4-Tracking: v=1; b=H4sIAI9VHmsC/2WOQQqDMBBFryJZN8GZBJt01XuULqKONRS0JCYo4
+ t0bXQilMJv3+f8xKwvkHQV2K1bmKbngxiGDvBSs6e3wIu7azAxLrAABeQ1a84S8sbaSqpS2M8B
+ y++Opc/Nhejwz9y5Mo18OcYI9PR2lVEaiQK2VAuDAl2iHLs6O7mGK4vOOgtoomoHtooQ/4/OBf
+ MCNbC1UVzK6ln/jbdu+ZDvUdOAAAAA=
+To: Haibo Chen <haibo.chen@nxp.com>, Jonathan Cameron <jic23@kernel.org>, 
+ linux-iio@vger.kernel.org
 Cc: David Lechner <dlechner@baylibre.com>, 
  =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Daniel Lezcano <daniel.lezcano@kernel.org>
+ Andy Shevchenko <andy@kernel.org>, imx@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
 X-Mailer: b4 0.13.0
-X-HM-Tid: 0aa26e7e318203a1kunmbd5c850314b006
+X-HM-Tid: 0aa26e7e385a03a1kunm7b7da2d414b00f
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGh1KVh1LTkIZQkMeT09IT1YeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaT0pJVhhMHU1PHkMaHUsdSFYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=c4BlC3/EKemFzGjtSvngQpnCW6z/Xqqgnnz0yb9vOGnxZ4MEBzyXMh4HXcXhwATtwuYE4jjNGVtzm8QdCgQDOSAg92Be7uf3r8EZFBAwafnGOmEv99bSE83jYjwQsSVUBSD+Up0Q8nBj9kIzYu1E7xilWdDDrmJYAkFF2KMNflU=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=ewOyV3DkxTsw3D2GUf/7QL86Ebgnh5JSeI6MfAzyMmI=;
+	b=KzCkOjCxTv5YN5Mot2o9EusuLKoPqIktVaN4xV09TwVojrizPZJHIkCJe8IHj5rblD0cXuSz6/G/4gZIUy2oCJE1RT5HSTuWeV6fw+jpCpJmhFQqki3HfGxhDB6l3xpPa0bMPXDFbT1YtJmYHLKcYsHUgV6Sf8kfEC0f0GEv+/o=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=HvENfCjxnAAwefZBF4sPTFkzH6LFa6I1Es0cqjjsQeM=;
 	h=date:mime-version:subject:message-id:from;
 
-The IRQ is requested before the clock is enabled and before the
-completion is initialized, so the handler can read the ISR register
-with the clock off and complete an uninitialized completion.  Move the
-IRQ request after devm_clk_get_enabled() and init_completion() next to
-spin_lock_init().
+vf610_adc_probe() requests the interrupt before init_completion(), and
+vf610_adc_calibration() reinitializes the completion without quiescing
+the interrupt, so a stale interrupt can complete the calibration wait
+early.  Initialize the completion before request_irq(), and disable the
+interrupt, clear pending status and synchronize_irq() before
+reinitializing it.
 
-Fixes: 4434072a893e ("iio: adc: Add the NXP SAR ADC support for the s32g2/3 platforms")
+Fixes: a775427632fd ("iio:adc:imx: add Freescale Vybrid vf610 adc driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Request the IRQ after the clock is enabled and initialize the completion next to the spinlock.
+Initialize the completion before request_irq() and quiesce the interrupt before reinitializing it for calibration.
 ---
- drivers/iio/adc/nxp-sar-adc.c | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ drivers/iio/adc/vf610_adc.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/iio/adc/nxp-sar-adc.c b/drivers/iio/adc/nxp-sar-adc.c
-index 2f716a2f97b8..399b0cb3af4d 100644
---- a/drivers/iio/adc/nxp-sar-adc.c
-+++ b/drivers/iio/adc/nxp-sar-adc.c
-@@ -917,6 +917,7 @@ static int nxp_sar_adc_probe(struct platform_device *pdev)
- 	info = iio_priv(indio_dev);
- 	info->vref_mV = data->vref_mV;
- 	spin_lock_init(&info->lock);
-+	init_completion(&info->completion);
- 	info->regs = devm_platform_get_and_ioremap_resource(pdev, 0, &mem);
- 	if (IS_ERR(info->regs))
- 		return dev_err_probe(dev, PTR_ERR(info->regs),
-@@ -928,19 +929,17 @@ static int nxp_sar_adc_probe(struct platform_device *pdev)
+diff --git a/drivers/iio/adc/vf610_adc.c b/drivers/iio/adc/vf610_adc.c
+index bcbeb482e714..1249a8ecc1ed 100644
+--- a/drivers/iio/adc/vf610_adc.c
++++ b/drivers/iio/adc/vf610_adc.c
+@@ -153,6 +153,7 @@ struct vf610_adc {
+ 	struct device *dev;
+ 	void __iomem *regs;
+ 	struct clk *clk;
++	int irq;
+ 
+ 	/* lock to protect against multiple access to the device */
+ 	struct mutex lock;
+@@ -302,6 +303,16 @@ static void vf610_adc_calibration(struct vf610_adc *info)
+ 	if (!info->adc_feature.calibration)
+ 		return;
+ 
++	/*
++	 * Disable the interrupt and clear any pending conversion before
++	 * reinitializing the completion, so a stale interrupt cannot
++	 * complete the calibration wait early.
++	 */
++	writel(VF610_ADC_CONV_DISABLE, info->regs + VF610_REG_ADC_HC0);
++	readl(info->regs + VF610_REG_ADC_HS);
++	synchronize_irq(info->irq);
++	reinit_completion(&info->completion);
++
+ 	/* enable calibration interrupt */
+ 	hc_cfg = VF610_ADC_AIEN | VF610_ADC_CONV_DISABLE;
+ 	writel(hc_cfg, info->regs + VF610_REG_ADC_HC0);
+@@ -846,6 +857,9 @@ static int vf610_adc_probe(struct platform_device *pdev)
  	if (irq < 0)
  		return irq;
  
--	ret = devm_request_irq(dev, irq, nxp_sar_adc_isr, 0, dev_name(dev),
--			       indio_dev);
--	if (ret < 0)
--		return ret;
--
- 	info->clk = devm_clk_get_enabled(dev, NULL);
- 	if (IS_ERR(info->clk))
- 		return dev_err_probe(dev, PTR_ERR(info->clk),
- 				     "Failed to get the clock\n");
++	info->irq = irq;
++	init_completion(&info->completion);
++
+ 	ret = devm_request_irq(info->dev, irq,
+ 				vf610_adc_isr, 0,
+ 				dev_name(&pdev->dev), indio_dev);
+@@ -877,8 +891,6 @@ static int vf610_adc_probe(struct platform_device *pdev)
  
--	platform_set_drvdata(pdev, indio_dev);
-+	ret = devm_request_irq(dev, irq, nxp_sar_adc_isr, 0, dev_name(dev),
-+			       indio_dev);
-+	if (ret < 0)
-+		return ret;
+ 	platform_set_drvdata(pdev, indio_dev);
  
 -	init_completion(&info->completion);
-+	platform_set_drvdata(pdev, indio_dev);
- 
- 	indio_dev->name = data->model;
- 	indio_dev->info = &nxp_sar_adc_iio_info;
+-
+ 	indio_dev->name = dev_name(&pdev->dev);
+ 	indio_dev->info = &vf610_adc_iio_info;
+ 	indio_dev->modes = INDIO_DIRECT_MODE;
 
 ---
 base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261213-b187-v2-227ec1bad51c
+change-id: 20261212-b188-v2-caa63403af91
 
 Best regards,
 -- 
