@@ -1,111 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.242.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797154389;
-	b=pzr5tSTGLpvFgNlHyOk+7v24eNBYL2v2PTu3nLR9seM6W30eiFlU3lyeDFYUTV1VEECT
-	 MweAE/ghdbSDXEMpN2mxJESwexQalTp2E/XzSZgeEtDmacDBIqr2J+lhmQCm+SviHSkvZ
-	 tDC/KbrhiSQ+X7GKzpJV0nEljz3djqY609iAWVtJ365V4o2ZvhOZvo2j/i/SNVmjTtqW0
-	 0nTEj7sIePhkigRukYsTgPDrV9ubHOOKqIUI8K08amw/vnyecA71EnICeqdY0xoIwEAx1
-	 kfMKlkUMeYL6xFk2iJOMSz+zimZ0Zi2Hv9tUkX/0BAeDOfCJw/xZ/qC7AHlVTspF1cA==
+	t=1797154391;
+	b=iETr70th9kzCEZ4r9DcIzkVol2et5WSYWZbQUEINd34ryLZLqd45T50g2KzWOuXpm+79
+	 dEGJViyTqZ2wAL/QWAmwTbZhxex2AAeVQvZ269LgBA95giCoa5uXly5Z4ejVIVRIzDYgf
+	 Mnn0Yf0Fp2MZDTb+HO2TUFbgrLwmMXUS8D1zTyHJqL9Id/Whmdv8ay+RDkaM1qx3ihjGU
+	 gQFnjJjPjpvmfvuweWqGkP3c9dsfiEsOKd44j6UoH4L06uuH32/Qd5I5y9hAsPPmY8dGg
+	 DXQAfqIUUkHMV9kDE1v3wxnjZPZscJe3u+py7v8OtrUT+7x73epBQWGD7DtmpMaxSVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797154389;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ypBHclUMru8wiXJ79DMer/m8nJZ+LBu+b82GjL3WCfY=;
-	b=O/IRgnmuCGO7B55jPWsTm7UX+d/ssUTsbkYP17sYBJKIW6KqzooAKFJUwfxv6jYIlRTn
-	 iRYmfMp3b18lgS6UPswbK/Oucu2/3aSlijHp/Rc35bCHp9hmOnkrua/3SnKP3sAVUIBdV
-	 VoaHF7yInsofqMMdqCTtJIrjpT+YcANayCqZLglhrjwphwmkTerHRVjWl7AciJdCcgVyO
-	 TTJkJ79MKNrSdt31L3LKb94DUskxWmUeorujAbnG1Jl8DVM5cLTbGvGWX/d6mUdHrp84i
-	 8GTttyoYZd8W+R3jVQSmDdsJuezfJnjjnVbcrrWEjgDV8stuh4hEHJdnzmK+ieVfprw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797154391;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=GR7i/ZolOZF+dwD189zuEsMnN+aOBdIv29fXw4+ZQYs=;
+	b=3MfVYnwgFkwa8sYsOWBt/cBfYsP8ilJXd2uNWAmbvoaktIrIYmjDzRUayjjZf9UkVa1E
+	 Yj4hXUgw2yIBdXhpXicWHf7yFtHlxHCwg3WbNHHyGW5o+hk3rY7GioZ7N2vuSb1QVsoqN
+	 xU225mF43lY5VByZYPb2tlW3c4RkTZM2ChjUFvHl6EwSx1vP0FN8D6fYv/MIUorPhORFq
+	 zytJjaLXsV9vggP8fxb9DYYxr714lQq7b5RQjZIvW06D8F8mreN5X9jnLU5f63TsUAN0Q
+	 hnq11JKfaoufKhP+4gOXggh35PJeQtzGawrMrH0NdAeJ8IE9FtBW6HXE6juCVMUCLUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=Bf3g04qB;
-	arc=none smtp.remote-ip=106.10.242.37
-Received: from sonic303-20.consmr.mail.sg3.yahoo.com (sonic303-20.consmr.mail.sg3.yahoo.com [106.10.242.37])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dxjHMMEf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10198606A681
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 09:33:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10198606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E6E6606A327;
+	Sun, 13 Dec 2026 09:33:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=Bf3g04qB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797154387; bh=ypBHclUMru8wiXJ79DMer/m8nJZ+LBu+b82GjL3WCfY=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
- b=Bf3g04qBSkSyGPnmXy+WfxjUK3lEicDqlzCrj91XUtra/P6VJDRMw/6g0SpdqBItWL41JIUuDlS
- jYvVBGfzgOA5ii8FYXB3BaQcZpK971h8kFPx0Ip9exChvjbESKuxDdO8HjoCcGl/e1ZRpOhUTG/g6
- sqH3CvOxubkJ/s8B3uwNFXBLaRSzOiRoytylCiAxUiCgCZEWzEUSaW96Q24+gShj9MLpcaR3cl9jj
- +ZvyjwyYiD7F8mJWT/XzSwVt5dIAN9y7yGz8F0jTOSR1dHR6lz4VErvWiIYKQyqXl+UYWcDSr/c/S
- JkhIKfSnzI/YTTJKtb3VsktKHeSP3RUUu/WA==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797154387; bh=EM7Pjm/E6OLj8KRHNPSB4ihWctvcPK1HukiuXmjh6wy=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=WPNy74ZPcmB+U1whbwrb4EkWp6D
- lUUwC/9YMQ096Dmn19+YMOn5Et9rEiGht5YFdahyPEPxo3nBhRb+bKn9W8h/0o1+dri+p9iYm9j3d
- T3DgkseAgREops/RAzMoVyvZ3f9im49eHdW9f3Aw9cDfIL+pCzBWUuP4ZVNOK8LLYWLGrRfzzfSOu
- 78AkwBNiPbzRmWhnR5pyXnfKrkYUAEgvfORL8nk09VuWvujiOMv3xMMUVkrddmju9b1g8tlRS+K8d
- CtsO6iv6djQFb552ebUE/CorW/KLf7+ZMOUv/cIvHE0khnlIEJ8P4kcB7Puwl+tvCrcbPYNirmd+U
- RMA9qpw==
-X-YMail-OSG: .bVaiNUVM1mFR4C8DgZkTbjZuKuhvQh7O6p70UyaPSmn8WYe0bc5zBXn3WizuoF
- XGTUUOAP4EwoNexCWIRPD0ArYIBICbKRzOZCEZvZnHj5Ee0scDv4jfJlpdY2ymEiHs_wCl.wAYk8
- Dec5Z86C2MJDrOUTKhQcQEFGyuAvUqhtuQB0wyHwyFBEm0zYRsCb1KNtgTT7LlErG744I6_SAhyz
- xMXVKZmxrEI8oj50o8wYXX2kSJuNDs.lkyFv.PKKXPP7VoJipJonsjEebxV_VEe8YDKNtLozNq3x
- G88C64.Gp3U3AimdfEKHL0aBzVNHax8ln9EdreVzxvh.0VaFMEHK0DDZfkPKMyNKklm.rc4FgLzN
- K7EdgNMicgkVw03oSSYkSOd67lmYs.vw.ca1Td.AFAhhCMBk1lg.CUCCSDIOXIe2bycTMdVE31cq
- 7mLJ3yQTJqRRXM6bn1OCwdxYqmqYrHclac8U8hoAHQkKlQ.DxiWrIaOztNR6a2y3418QDb2CQhie
- IbMseR0vSOdbeH4xO89OcjNCxVXU9Mscz328jHEdiQIo8ekRf.Kvhm6Nyoq4wI7WHh0dpeARTqdl
- w.l3Xp9xCLwtMLA1K2BUAIfOfhr0QfNDGzdkSa9gG579T.YXJ4RLzKyMU5cn5CpRmgdC5yPxL5aZ
- zfEc_CgF0WaFAtpvOlLqSudBu7G5rhfMKFPsis9qleG.pt5F2VwH7L3r_wtcklqUDI7Wqk2NC7V0
- yJN819TjxLvqYTybONSS3gnnqOXFr1uzpSRDLNEGejA1pPIReE5m.dyyy3TwttiwQS9eLR9Q3DJq
- SiEFrsWAKo0HDZ6BZ4hjHTtMfJtzg0zWPlibl8KSfIw2cQwbh9gvpExNL_OgZYtEX0QpfFmSXFPL
- YAxDdZPDD_ehF..R0OfKPq1TZYjG2dpDrtFYKCYCLFE60hPIOqAMeAothj.Nro7OgfXC0cN1at1M
- h2Yppnov4PVhSZ.u0oB2j.KT9ZZLkQvEOJ79ojkFCCK0gs.fqjJjoCNqjEX0v0AbFi3WKZQ2oeal
- lKAx_tXu1OzCcSiG286YGXZ3tCRKwgpLAUl1qwV_BtloPp1gyObQF020oC2Dz2dh0zBBPahlZuvH
- gKiRE7ezI10Zkyb5WFGGtkwYRVtizhiImi6XKks5NjYvA.Bui01Wkvx0rMQgXiDiEBAetXvTZ52C
- 7hDgj1WubH9JAGnXInnydprO678jxi.2YvuILHNCjTTxqSBCsOy9J1PaeP7jvIyu_t97SKGdvzLu
- AEMH6gyqNF5v1d4iIwb_eodw8uSN9QxXMGMUf.DQ1jEG82a7_doaU3BgAE_lE3uYM2EwxeD0XxcO
- 3CajNvmXVxqurIbVyBmowCV27OwFkTDoK7s1iLNbsEZj3IXVneji7RMXSKVkx.OVXe7Ev9I.NcsX
- x_fHy8SKpwTcwLs2jnG0D6QlzE5GHuHWMzf2k_4bcHD4ig1qtC16Gql5w.VExcHLSia8iOv1bMtu
- AzgMwVQoJAh6vaGPbugM0vFi7XSkfI3Mrrv0VyPc0n.lGwmEcIbx7GO66dYxESQ0UXreHFa6zlg9
- e3D_YsNR.fLOmFptxe6XcX5zT_loiN_dF_mnhMp3j4mMrLfEiO95PLB6fCHzKvbgr27NvX.LLOGo
- 2DBk4t5lyhY4SEXpxvVGWImY_2dNnCnrU8aOgXEmWYv1p6vid3GUGYy5WwG9h7DQt4JC6B3._7kQ
- 5usMyLK2kntE1FiDvEjNCRyz25Hdl7lpUaGZtpadVwp9o5DO5ZhxrNKjzvBHF2BdRSazxN_CFnar
- oxPkxqpz_GSDmSTQPv1P44suCnDzbCCoacVvyPlkqS0cROeuhP4gGnbf8wXN6xkrxc7kfsb9Ioea
- c3mhBA3iDcrs5deVCwAkmRLwUJc7.qfiw25CShDzC.NQgQKp_xD4nsEUUE7keup7JdMb5Mba8ogb
- qNPdKBjxftAvrkvHF_BQpEBWX6D7Zr8OSXOsD9wl8pHkacwpiUrJ3I1mW7Vg_GaqATLFvUNYuNau
- AU19s.bty8RG0ZBhd.FDd7QCN9oB.6qkV5ieFMU3v6ZCVPDgEg7R7pyt43Q00GIurzwFdJIoHy7t
- Et0A_em8QM6_fbNu8zslzrd2vyjVKy45v62aKEChKJ7vaswirZ5T9_7DfrTlvw8Ch0hlIjRk5hXj
- y7mqJRxu3H4p_TzoDIvBO_fKhpahcdU5nmzW5cVQ7sKEgKSp_6qq5PGGxnVo4LKMSMcnTvWU4vug
- JPvQ_R_Jy5Og_cXWtSAjD5nN5fq68dNoD8E8TOZTPlXzp.gNA8LcCe1o9bAPk
-X-Sonic-MF: <venkat.yadlapati@yahoo.com>
-X-Sonic-ID: 35fdf977-9fe9-4675-baa3-3f58fd7b001a
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic303.consmr.mail.sg3.yahoo.com with HTTP; Sun, 13 Dec 2026 09:33:07 +0000
-Received: by hermes--production-sg3-5ff9d6888d-jg6lb (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 8f35185d2881a39eb3cfccb160d08896;
-          Sun, 13 Dec 2026 09:33:02 +0000 (UTC)
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>
-Cc: Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-watchdog@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: watchdog: mediatek,mtk-wdt: Add MT6983
-Date: Sun, 13 Dec 2026 15:02:57 +0530
-Message-ID: <20261213093259.1123480-1-venkat.yadlapati@yahoo.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <Ik3IdzcaKnmvcVPqOVWeAOv1s43Go6ayufUgTAe8mkjv_06-OsnETQ6gOeqJ8-UzhjNIUSke1XznZnOmJ8hFNRjbgC1hW36kDEjkIWTVkjs=@protonmail.com>
-References: <20261213-aries-wdt-v1-1-de94f8a6eba0@yahoo.com> <Ik3IdzcaKnmvcVPqOVWeAOv1s43Go6ayufUgTAe8mkjv_06-OsnETQ6gOeqJ8-UzhjNIUSke1XznZnOmJ8hFNRjbgC1hW36kDEjkIWTVkjs=@protonmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dxjHMMEf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D67D81F0156A;
+	Sun, 13 Dec 2026 09:33:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797154391;
+	bh=GR7i/ZolOZF+dwD189zuEsMnN+aOBdIv29fXw4+ZQYs=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=dxjHMMEf4N/j4c2ExXXh2jXGZlKT/J8E5kY3uGGYDz8xcm+Jmynco4Ld7+Q6zYmzi
+	 uPGbr197SD38ZM/TYHURFl9DfO6Q+IU8fwdJm6qxbs8UCllcEYaYyJPzRyyM8bVd0P
+	 wJ52co9QFkepvOxUzUdOXW7GUV7vwY5wCuGOKkdKi0tV+0dLYtP/rsLYP/4pe1KEgj
+	 7YdQES5erPAfO5CLsvnSRUQOCFEg2IKsdcc6pcahXlJGmQF/ELsRA7xC4qJpbGSSZZ
+	 aBDC0KmXnz79TVf8cHwrTTISDA4zJNGtwhQd2Kf7NNUaztBgvoXcf+zK4GLr4PdCTD
+	 vpj1fezGiaOLA==
+From: Chen-Yu Tsai <wens@kernel.org>
+To: linux-serial@vger.kernel.org, 
+ Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Cc: gregkh@linuxfoundation.org, jirislaby@kernel.org, robh@kernel.org, 
+ krzk+dt@kernel.org, conor+dt@kernel.org, andriy.shevchenko@linux.intel.com, 
+ ilpo.jarvinen@linux.intel.com, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev, 
+ Andre Przywara <andre.przywara@arm.com>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, 
+ Enzo Adriano <enzo.adriano.code@gmail.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Alastair D'Silva <alastair@d-silva.org>
+In-Reply-To: <20261201105034.19895-1-vinicius.eduardo.pedrosa@gmail.com>
+References: <20261201105034.19895-1-vinicius.eduardo.pedrosa@gmail.com>
+Subject: Re: [PATCH v3] dt-bindings: serial: snps-dw-apb-uart: Add
+ Allwinner A733
+Message-Id: <179715438763.448095.13950257552533071561.b4-ty@kernel.org>
+Date: Sun, 13 Dec 2026 17:33:07 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,22 +68,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.14.2
 
-Hi Roman,
+On Tue, 01 Dec 2026 07:50:34 -0300, Vinicius Pedrosa wrote:
+> The Allwinner A733 UART is a DesignWare APB UART, but it needs
+> SoC-specific handling so the driver can avoid stopping its clock during
+> termios changes.
+> 
+> Add an A733-specific compatible, with "snps,dw-apb-uart" as the
+> fallback.
+> 
+> [...]
 
-On Sun, Dec 13, 2026 at 08:52 UTC, Roman Vivchar wrote:
-> It's almost certainly not compatible with mt6589. Does mt6983 happen
-> to share exactly the same reset bits? If no, either add reset support
-> or at the very least make it a standalone compatible.
+Applied to sunxi/dt-for-7.5 in sunxi, thanks!
 
-You're right, I don't know that it does. I took the mt6589 fallback
-from the vendor device tree, which uses it too, but I have no
-documentation of the MT6983 TOPRGU reset bits, and nothing on this
-board uses them.
+[1/1] dt-bindings: serial: snps-dw-apb-uart: Add Allwinner A733
+      https://git.kernel.org/sunxi/linux/c/beb5c3add70d
 
-I'll make it a standalone compatible in v2, as was done for MT6895,
-with the matching entry in mtk_wdt.c without reset data.
+Best regards,
+-- 
+Chen-Yu Tsai <wens@kernel.org>
 
-Thanks,
-Venkat
