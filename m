@@ -1,115 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797151782;
-	b=ZVIUwcD+JyH/rU3UdqXMAlUDwqjbVqHRRfvYlLnZ53ofFxSA58nOme5st/pzLY+B5Egn
-	 mx5Nwybjvr+fD5QQO6uxpbubsjy44KbsuKY4CDw1g+Ui8GdhniT3a9Kdl3xQ3dczHiB+g
-	 s9snfxwrh1FgOGwAdIXZWHWQer612/eFgXbspqPCcLIw9M7d5BSvlJycGZcIKY9pJG+3L
-	 Y2QoQbBhRTcq3jSRDV75cydqJeXS+Tx3kVF0DQC2TZlfI5Nz5da/ETe9tZJRenhPIIeJK
-	 tmWNlQy4rMcLC/v/U9hJVIgeTcDUGjvm+aUFe5aoVovVIN/vYvbiHVfO6vkZkOaedpQ==
+	t=1797151965;
+	b=R/Iw5ExDnQ4HGI9JTGWz3rZGUkrECC+JWOTYsue830zN0HGTx6zW/lwI+HF3s7JQvI5I
+	 iVvzhLwuhGjSGetJoXKaMeBjW1tCDg7diXT1TzYbwSr99w3LAAg2aIb9jTFdvcwhF29Gl
+	 uPMpipJyf+FEsYsgriiF89gH9HhFtjsqqeX41ksOhSXbiiVXGgIj6i7bwUCOOwREzckLj
+	 AhaLHYy8yPj5qPBU3uW1W5YQmVu/h6WO4xTXBLBw6i9WmJl/QECgNfOCeSXMoNyfbmReR
+	 UZQ5ie+ZaOtQyFivPcmU2+35UG7TZGffRrNk/mDFI/UIdsFq+Rw2uCgj/MtgbEmb9jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797151782;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+AH4OtSbzhZ8gUm9IC/2rXQR/Uy5M1TaoPntlnLJfS0=;
-	b=uiWY/FsuyUTD6zLY2pVjDejDKk6+BW5aapo9PrLEumzVdyogxSboQIIDQHV8dpiuJ3Hf
-	 92eAiJgQ7CJoDoibDlwv0ibX22+dObbJHi6RLcLhCI3fdxPCB8kitwNy6DBT58zCxORdk
-	 mHgsibeRTbDMdMhXfsR6Co1ph1IEz2qmSmqh6ZXn/bq4RCohmQdDP4DzL0YBiK2obYga5
-	 jlWdHJKzSMfK2b+6YfCbXJ1ZPcr9VYem2w7J1ipEEWfU4/iM1XLeP6AVpd0uALu5c8uD2
-	 su2GaiI12gPdLdG4nuleC6rqr1qOKVVvUP3dYFTzL6NMm9c+06EeZ5yL/IifyaGGuVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797151965;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=DPZnmPAo4gDBTEK2s9AlVxYOCDVCaF+Fz8zVsa1jMIw=;
+	b=1DloKMaT/9m/+ocR1bzStq109bE49KCxGQ3OheoFrXOdoOrw0Aga3XOckncR/Iv/s3yQ
+	 Cl6z9pxmbEP4l98kYZ5v8qaeFl8OpqPPRQzM8bq6/fTnDBh2xbhNi5s6clxxg0fGnhfVC
+	 v5GXuqe3FNDPfBCOpOjN1h/qjHP4fEzHbjxTu68psP9ZIHySWmZFtB1KLbvnbo0vYXg72
+	 EmdJxM5oLHZUVX6Z5zOa5ITMXxo0SVnPB2AcIqL9xDgXJlce5dQAP//QNc81v1wR0mOKQ
+	 WzzinUvGmdezMZYyq7Z58UnoZSSfnZ4KP1JHJfUVLc4534IeThyVNrgg919jCwaEdLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=G9EFdNrJ;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zlBA45Xp;
-	arc=none smtp.remote-ip=202.12.124.157
-Received: from fhigh-b6-smtp.messagingengine.com (fhigh-b6-smtp.messagingengine.com [202.12.124.157])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kIljItmC;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2995E606A329
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 08:49:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2995E606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F5F2606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 08:52:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F5F2606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=G9EFdNrJ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zlBA45Xp
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id ABB5D7A01D4
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 03:49:41 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-06.internal (MEProxy); Sun, 13 Dec 2026 03:49:41 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797151781;
-	 x=1797238181; bh=+AH4OtSbzhZ8gUm9IC/2rXQR/Uy5M1TaoPntlnLJfS0=; b=
-	G9EFdNrJtoTNmzJzJy7YZmO1H4Cf84KBnjTnujb1wLvKm5KuO9SgxTfvib3ozQEA
-	Dj7SXIHAfE6Y8GMMNlvyTOtSmiteKsRQ2Ux20Z85wYUIHLy6H7OC/wm+602cdz0J
-	fe+39VP42UB/T9PF52nhtP9Z+Jex6oHRY1pcOszukuZqKPLfgnIE0o4dNoVSC/AX
-	C+TADmZ7RS0gTtmpP1buutOT8Ims3esyEt7zo61BQBipvsQZ5AvfDYfPCdEUwHCr
-	ST9pxpgLtirk1ysO006pSE0gdG6ogoRVcmjPYFhwf4wG6IP8gWPe43SbB+TLdClS
-	maqnXuKVOSi82mM+5Yzs0g==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797151781; x=
-	1797238181; bh=+AH4OtSbzhZ8gUm9IC/2rXQR/Uy5M1TaoPntlnLJfS0=; b=z
-	lBA45Xpf/QMqAwhwu/RwvhLcw1k2jh+4MKFzbNaJe8uDH9Yj0rzBowdja2Os78UT
-	HTVoJ4ixvql8FqxvL/ERhFGedpqJ6EPWewI4nov6wv3uHv7i94Opsas4fl8qCos7
-	tBb10XqDs9ZI0vt8P5aoGz6XJkwRKi9oaK1yc+nziMmqntt/OU1NRT6hMJNdg1Y9
-	NN+RDKFXzA9CD1ZN+kYF0q3OiLjnFoQbTBnkoSxK3cbugSH5iA2h54kO5NY5GF73
-	V1PBBzN2ujkEAnTX4H1HGyXAmMriN8/WbM+VPKlKtbrwi2ZHzCElQNLT6A6OEIT0
-	r2Ymx6Pl1pT3QpmH0n29A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797151781; d=pobox.com;
-	mf=PGJhcnJ5bkBwb2JveC5jb20+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:EvmU+bcFRocxmAlmJbbzX9vD4GQTNwxOhZbGDyjROK5Ds5Z
-	9L/BcBKayPUuCP1qD0CBFFP9tfpbww+1oU7sSGvihP6ecm5fbWKl2k8AsLyIP1z+
-	9Tj0nooWcTMQicUkb7QTKG8sMReLbORkrjtRi5fTITE8/EGaNu7sohMams20+fo+
-	svbRQYL+McqPAC+d46509PxXZcbL2dVQXyxnGEZLvIjL7tXsnTTEW9y21jh0V0FR
-	GdtPkwVX6UTSZYCtDxdXZLhgSQNyNGavMSJfsu5nQW+ZYNSsf/NVJ+huvw0MjF8J
-	dQCaM6GtphugI2UPVsWBxFnbIN9+ZEuF4xDKXdQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:DwkmCwMGZwRxEZKfaF80gi7s14hb2dVNEM6vOhudw6M=:cRvTk5Dw6bI/aKsAxj3Bp+0QkkW+blmv8jnbRw8qqyQ=;
-X-ME-Sender: <xms:JFwea5v4F1lBAlyBH2hLknJt70wyGZdow454QxJu61_ZxAt7HjmeRg>
-    <xme:JFwea-Vqd-3PXFd7E1xcyZNqLt_YFkO5KJt5vgABFRFy47ty62chGam4rafSAz11N
-    9Tv30HmEWIFbZIjHagQReqgoPujR5ZsezH-g1tvp1awSuMEXL8Qo_U_>
-X-ME-Received: <xmr:JFwea4QoEpCz5WFF4zcQTL1trr18QV68eukrLP2FjfjVnK7w8kXzkabEgPw4NQKSdHiTszLf-9jFEn--JWOiXhHQN38ItetU>
-X-ME-Proxy-Cause: dmFkZTEZpTpuY6cGrOIyhUGUsYU46REmuwzddEFU+TCMiimOGa0ynGg4S1gPzqH1kvAb2c
-    eE8gc5cCyklmk6I5Rv9FgZ8AKQSjOShaxwmfAZ3GLhcFXrq6D6oHxVD6H7GfIxgkGJ0kzz
-    mKIxJtrC+l2+p8ui3EXPFyPFQTmUJiEqilHvnqcPLYcrCtWz2JOcLy3nFg6y14BGHbI1My
-    eZeoaNffqKR7zgZsFO6+AP1QlyEes+kpMDscjCaZfCcaTlqov4HZjQyk7UfxuLVmGbx55t
-    u9CqTE7jd6lpyXqKrbh4RKdcgcP5g/WI9d/YxabBd5M3wVQva0P6Hns5qiuATflPAFOlpP
-    1acX2wLdNS0j63ttS2JywJ8YtxAy8a0D5nGr0ZQtQ5XUr+L/EGh9pJEkFngaxoew+pvpQ1
-    MoKeM2Xhf0WHiR2lQh3Rot6pJwnp6OMeF/ZX8AJr/cmftCEV7kUAbwSgMb9ltk20kXcym1
-    9XXqOVhbyghnbvqqqnPe8GVe3q2Mg8fmOqOyYJey7nT44exiDl7ZIMo34mIIw3ntSTLkLY
-    EK+0zasHCFvko7xv1raL6tG6RXNIv3DBZDHCA8REaLnnicWrSy1DokM9yCiwUjZcIbqavN
-    3wvTQUHexW82Zu5FovCAYeer8NqMM8Lix8k7ArruRvih6S7xf8ndYVfIxU1g
-X-ME-Proxy: <xmx:JFwea0LCRM2ZFvn95qgI5S1bliwhq_f5QlBqMKZh8swQpE2gcuQgVQ>
-    <xmx:JFweax27EflTWj7wTioix99vR2sl0q7NQmdBELoBb0CHmNgrDCT81g>
-    <xmx:JFwea_JPwF9xGVbCOasevaqI5VhE0853UL_KmfgPBlhBlD1zAKvfdw>
-    <xmx:JFwea5mXlyXDr5YscFzlBz6oCohvH7hiVW5yu0CvwY7iLLq4YU4SLA>
-    <xmx:JVwea0Ce4Pb8W22xg1jm7algCRbEvRkTdgKIPqKvd_gkfN5VQ-Xz47aW>
-Feedback-ID: i6289494f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 13 Dec 2026 03:49:38 -0500 (EST)
-Message-ID: <1f5090b2-05b2-4717-979e-be654b16045c@pobox.com>
-Date: Sun, 13 Dec 2026 00:49:36 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kIljItmC
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1b586179dso192027a12.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 00:52:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797151965; x=1797756765; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DPZnmPAo4gDBTEK2s9AlVxYOCDVCaF+Fz8zVsa1jMIw=;
+        b=kIljItmCJoKKLXR17aYn4ragU+5YoPn274skPbuiMSDHhfqFJQQBHRMwVQ87/EV43b
+         50DHyg88MkzDklWmGJTR3RyoQmKuqFiuxEy4tXG/8hYA8C4z0MSrU30w+BgZSWHALx1O
+         MkFyaeaWHWmwDKaZqyCRE1aOFy9P0nOlGBOQp7IchlkSSemy2gmcvnipqCRYb6UkmaGX
+         pqUVbZbpdtTWrMw9zIWjELtUp8zrpnhaMDnELMp70sxeA5vkG9S/6k3+koyW18m61Tny
+         XQnO4mvRrXo5EL+Utfr7UbY5Cmz/bzuaapNKijaV3tmjLl+vth+haGpY6C3KUilrrqxY
+         ET2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797151965; x=1797756765;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DPZnmPAo4gDBTEK2s9AlVxYOCDVCaF+Fz8zVsa1jMIw=;
+        b=sczKB3XwC+EQOoOSXyhqs84JocLYbydhRDEKOXwNIMDYJ/y6/0pAWjgosvDiamHkQ2
+         7aneEk6mMLfMS7LJaRyLmygQVdME6m+ZzLiPR9QZ87A2dtFh4JKAakE2kM1gYhk02dnm
+         i1/XY+il1BOUMOL64Ix/5S/yVi784O15LzMiPZY5x1xtTdM+LHPRnPji0AR0Z2KoIp0G
+         1Lwily7+HJ8LLGCnzWpOLRkY8NrrRQUpIsDLsIaXsCL0vHFIjMp9coBb6kXSt374DHgy
+         lAsvyJ53DGkN4TsIhpwc54XEyH9bUeK8QF4vkQ1bisbyLRMYuE/OF7yi9/TdCjxTt1n9
+         7kmQ==
+X-Forwarded-Encrypted: i=1; AL+hErFeLSLmYEbJxxznhKbW9uU35mPfHZBtQ8WzRxDLVc++rwTNl0jZsb12MyFL15TR9mEXMK6vyMk9tiwLUK4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFBZzYR57Y1ziN6w0Tr7Irti+ZcfAWJkaLljsN6RvovDvXmKLHy
+	cx7LymFOaEawfiMsW2Lvb0UPui1nowWhOVqb7H7WR4HbI6FM+TTaF+NW
+X-Gm-Gg: AZFdTZeZbHZ/LIaQ6/MFKBrjJlu8O3Sl5q0n/FMzsE6aEpbmFQ9We3FQJRSencJ1gVq
+	zhMcgaPh9mhuutgNxGhuQkiuFRT52Br3Bn7O9uqwaW4ZqMo/NUALVlTFo/+cQXaTXygL//J/9q5
+	fHqU54ElKBxFV/sfnLewaNFAq83Ixt0MeoCm0N72gWh5SnQUom738qKBqaDvrBX4bhrzCgRp6+H
+	DVKA8/P/03aKaMUONmkJA1icGnTVmdIRvA6SZR5IrmJ3IK8ajWVVmkFNOaykFn2bmc9tcVt6dkH
+	SjKEF31IzQRb4QpARr7R3NOozPOZ2LqJnZDqvMYYMIyH7OepLD0ySLOd8Widngci8z6tzRLHuy4
+	oVV9kjJ9xd0HbXHulTNvb+zaM1pB2JdVZxckMZ+U+UEHMZRX3cz7S4KO14b+OjMrzclPSzoVNGb
+	bZ0YeV8ZGMNYmb/OlKaiyiclLIhDBSoBMtv1xbWMpphXdOetxFgP2h7mmhWZDt6yDMTep4MGchd
+	xwsjWHYdaq798nJZTjBlE6H8A4M34XSMIPjEMorbyhzGRx5hmlUMMKP0go3MhiJHJHS7lBdkEv3
+	OXY6g1VZvU971HVPlCe9eFJjSmtrJ+dvnFpshOBLsRFrQHoznLID2rDqtA==
+X-Received: by 2002:a17:90b:1fc5:b0:3a4:b509:88bd with SMTP id 98e67ed59e1d1-3b8dd5e4486mr2190284a91.2.1797151964630;
+        Sun, 13 Dec 2026 00:52:44 -0800 (PST)
+Received: from [58.206.202.11] ([104.28.215.69])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90bc98bsm7591548a91.0.2026.12.13.00.52.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 00:52:44 -0800 (PST)
+From: Haoran Wang <haoranwangsec@gmail.com>
+To: Lee Jones <lee@kernel.org>
+Cc: mfd@lists.linux.dev, linux-kernel@vger.kernel.org, haoranwangsec@gmail.com
+Subject: [PATCH v4] mfd: stmpe: Disable regulators on probe failure
+Date: Sun, 13 Dec 2026 16:52:41 +0800
+Message-ID: <179715196167.11240.9292514264951889089@mail.zgclab.edu.cn>
+In-Reply-To: <179619572843.13140.11186460469603468044@mail.zgclab.edu.cn>
+References: <179619572843.13140.11186460469603468044@mail.zgclab.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,51 +96,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.18 000/583] 6.18.68-rc2 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261211105211.123655142@linuxfoundation.org>
-Content-Language: en-US
-From: "Barry K. Nathan" <barryn@pobox.com>
-In-Reply-To: <20261211105211.123655142@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On 12/11/26 3:06 AM, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.18.68 release.
-> There are 583 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Sun, 13 Dec 2026 10:51:03 +0000.
-> Anything received after that time might be too late.
-> 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.18.68-rc2.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.18.y
-> and the diffstat can be found below.
-> 
-> thanks,
-> 
-> greg k-h
+From: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+Date: Sun, 13 Dec 2026 10:00:00 +0800
+Subject: [PATCH v4] mfd: stmpe: Disable regulators on probe failure
 
-I tested 6.18.67 + stable-queue as of commit
-9b23eebc5a2dcc7b14acaec93002e5f32512064f ("Fixes for all trees"),
-the latest as of this writing. This includes the changes that
-have been made (so far) post-rc2.
+The VCC and VIO supplies are enabled in stmpe_probe() but were never
+disabled if probing failed later, leaking the enabled regulators.
 
-Tested on my Lenovo ThinkPad T14 Gen 1 and an arm64 virtual machine.
-Working well, no regressions observed.
+Register a devm action to disable each supply as soon as it has been
+successfully enabled, and drop the manual regulator_disable() calls
+from stmpe_remove() so the supplies are disabled exactly once via
+devres.
 
-Tested-by: Barry K. Nathan <barryn@pobox.com>
+Fixes: 9c9e321455fb ("mfd: stmpe: add optional regulators")
+Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+---
+Changes in v4:
+- Rebase onto linux-next. The patch previously conflicted with
+  c561dbffefb5 ("mfd: stmpe: Fix potential use-after-free during
+  removal"), which moved mfd_remove_devices() to the top of
+  stmpe_remove().
 
+Changes in v3:
+- Register a devm action per regulator as soon as it is enabled, using a
+  stmpe_disable_regulator() callback, instead of tracking the enabled
+  state in vcc_enabled/vio_enabled flags (suggested by Lee Jones).
+
+Changes in v2:
+- Track whether each supply was enabled in dedicated flags rather than
+  consulting regulator_is_enabled(), which reports hardware state.
+- Drop the manual regulator_disable() calls from stmpe_remove() so the
+  supplies are disabled exactly once.
+---
+ drivers/mfd/stmpe.c | 28 +++++++++++++++++++++-------
+ 1 file changed, 21 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/mfd/stmpe.c b/drivers/mfd/stmpe.c
+index 879124d..608372e 100644
+--- a/drivers/mfd/stmpe.c
++++ b/drivers/mfd/stmpe.c
+@@ -1362,6 +1362,11 @@ static void stmpe_of_probe(struct stmpe_platform_data *pdata,
+ 	}
+ }
+ 
++static void stmpe_disable_regulator(void *regulator)
++{
++	regulator_disable(regulator);
++}
++
+ /* Called from client specific probe routines */
+ int stmpe_probe(struct stmpe_client_info *ci, enum stmpe_partnum partnum)
+ {
+@@ -1408,14 +1413,28 @@ int stmpe_probe(struct stmpe_client_info *ci, enum stmpe_partnum partnum)
+ 	stmpe->vcc = devm_regulator_get_optional(ci->dev, "vcc");
+ 	if (!IS_ERR(stmpe->vcc)) {
+ 		ret = regulator_enable(stmpe->vcc);
+-		if (ret)
++		if (ret) {
+ 			dev_warn(ci->dev, "failed to enable VCC supply\n");
++		} else {
++			ret = devm_add_action_or_reset(ci->dev,
++						       stmpe_disable_regulator,
++						       stmpe->vcc);
++			if (ret)
++				return ret;
++		}
+ 	}
+ 	stmpe->vio = devm_regulator_get_optional(ci->dev, "vio");
+ 	if (!IS_ERR(stmpe->vio)) {
+ 		ret = regulator_enable(stmpe->vio);
+-		if (ret)
++		if (ret) {
+ 			dev_warn(ci->dev, "failed to enable VIO supply\n");
++		} else {
++			ret = devm_add_action_or_reset(ci->dev,
++						       stmpe_disable_regulator,
++						       stmpe->vio);
++			if (ret)
++				return ret;
++		}
+ 	}
+ 	dev_set_drvdata(stmpe->dev, stmpe);
+ 
+@@ -1491,11 +1510,6 @@ void stmpe_remove(struct stmpe *stmpe)
+ 	if (stmpe->domain)
+ 		irq_domain_remove(stmpe->domain);
+ 
+-	if (!IS_ERR(stmpe->vio) && regulator_is_enabled(stmpe->vio))
+-		regulator_disable(stmpe->vio);
+-	if (!IS_ERR(stmpe->vcc) && regulator_is_enabled(stmpe->vcc))
+-		regulator_disable(stmpe->vcc);
+-
+ 	__stmpe_disable(stmpe, STMPE_BLOCK_ADC);
+ }
+ EXPORT_SYMBOL_GPL(stmpe_remove);
 -- 
--Barry K. Nathan  <barryn@pobox.com>
+2.55.0.windows.4
+
