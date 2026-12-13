@@ -1,63 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797128997;
-	b=T7R7qtRl25akC3+F3k1HlRzrjakkrLxBDSd0TU6FPuwnM7uRLG0mb6sSbW0M2Wli75lG
-	 H3mQlXthhzFxtnqNo7A9bfXB1EZCqCKxYDkXK8F6jMcQFApmu09mnMVJJ5Uc1XO8G3qLR
-	 FFGdbnuTH2Kc0zTptfOhFmxsVTU5YdnjAKNYSGI0gMTEDYre3gLl9pASeqMF1Bewqi5iy
-	 lknvn3QKqOpr/q5yZuUPNQ6Kqdp/YONwq/yibH0piyWjlQnKA3s3lYEdXygdPjsANXzHl
-	 JfbMNdOdoMN3ri3FA2q1WQ4xZ7ED3dsLI9actgzLHtqsPzcm9uldrYCw7wJYksg7e9A==
+	t=1797129013;
+	b=HiGYxPchIoksJA1HR5mE+xKL59+bcrfWkb442JlMJ/Kicah0tqN8kUktPg4vabGuMRWX
+	 UbwmmjbubF+626wurxHaD5RLVmvRdKLlzeA/TUhnM11zNd/jtKrtfmxzIFKpk76K6fXIZ
+	 o1PS2LsYeV1P8swmkXb9UEpYd88MzqHqUGXmFM2DudqHlvMxqnrdHjJeS3vOB9IyJJaDb
+	 cg8wtc2VSSU5l/N1ZvAbohKCtofYJDwz4+Axp6R+MlY6bXinq1JvHOgXH2Yi6pMBu13eF
+	 mk+xHoUZkFk9yk6hiWycCk7k9vssQhp4ztyEVVYyyBljsYGCvWUrlrxk7rVzljiVG1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797128997;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=4amSUSOkAyUX09wzqyh6wwTnjguxeJMgD3wctCmn0PI=;
-	b=PEXdclEu687T6kx4t2VFYXqcV8uGrmdwoixYUto+IICKEhFRna614M2qG5ZAqtdr1jRh
-	 KiF4KhFcmmqz6Q4noeqEsaGS7aVyQ5pNNSs9xl9HPix0Py4PlG1qvhM/VW0CI3aS/QwVY
-	 dhetkYT7zbgxqMQBwhZV8ANF+fxWgRuTaIPq5i5d8ZdvoMN5irhbei16vNx1SZtOCJsu3
-	 RJczTjdOAwgHX1psCqDiyyTcOHqMTjw/2pzRKqjhR39s51K1Jfw8XFIBaMDYBhfEwrZjV
-	 +8PygoYx+/PSq5b3aLJDae5MPKc1DZyTxr60L7F2j9H4V5rbCFHfabjJo3hbIEloJeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797129013;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=IzTHunyuJ5zTl1kdI3IEmHytc0KETEIth0YvxArgzlA=;
+	b=H9bdnxCtXseB5ddpIguVDJf+4InYPue5GyWy4997iOrmg6Z5Ge52Nc1KXHPIIbtS3zYv
+	 4FM4DznYGrjINsiGGyJZIXznR3KD3xLmJXp9RWkidp7QS5SRalub8+PYsmo7g5H92NpDv
+	 bpe27Yj/6eAnddyayHf+I4MR+uVGJyt/428LMdjIRDPhrWdxZy2xTNB3DkJxZ2t3t/KdU
+	 2R3VU/8qdEBvc7SDzUD8zj/wATe+wvi06VdxfPqgvoBOMHUaIhw7/6c9dQInq/IaAGIvU
+	 PHqYgUnZXGTO+0mAAN+07FqPIzrJbETMn92HFWEjjJtxDNU7Wm9QYxpFSglinnXj2cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mEX1h1NP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LUo+Iqsy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4BBAE606A31D;
-	Sun, 13 Dec 2026 02:29:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D118F606A334;
+	Sun, 13 Dec 2026 02:30:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mEX1h1NP
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5BF841F00936;
-	Sun, 13 Dec 2026 02:29:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LUo+Iqsy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65E1C1F00936;
+	Sun, 13 Dec 2026 02:30:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797128996;
-	bh=4amSUSOkAyUX09wzqyh6wwTnjguxeJMgD3wctCmn0PI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mEX1h1NPMvrUbSMYp2UhwCCbR2Ct2B9lrRsssFECrQ0vfEUEZDYlw9Jfujb2CWWPM
-	 NtwYbNXGgDKuDh185IseTnF0aQAAsSL7G0EZeIovpu1jxsKnPgueeZfI6T3nDJulSs
-	 LcGM8VMB0Bo7vHw3NqyF7huzsIAfV0K7mi1mot9B526q8zgtf0nnUMaOXfpAJnfYUO
-	 XH+8xbX4Cw8PgdZAUwTx3ARSG/kvAKkicRMvmoP70z5+wH1kt/tkRMdo2Do4uFNzID
-	 FiuEmNPC/aHYDBNk2FQ+iwuOhqFe/o/yVpIRJ6GwCdP7tSIpsEoareOVN26sqLqX/E
-	 nGMvDy7i/enOQ==
-Date: Sun, 13 Dec 2026 04:27:17 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
-	David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>, James Morris <jmorris@namei.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Paul Moore <paul@paul-moore.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>
-Subject: Re: [PATCH v3] KEYS: keyctl: Introduce optional
- CONFIG_ASYMMETRIC_KEY_PKEY
-Message-ID: <ax4Chezrhm6mCvmL@kernel.org>
-References: <20261212232652.4115402-1-jarkko@kernel.org>
- <20261213022149.GA279094@quark>
+	s=k20260515; t=1797129013;
+	bh=IzTHunyuJ5zTl1kdI3IEmHytc0KETEIth0YvxArgzlA=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=LUo+IqsyFzK0JR0QqUM2AINb/h8SYS0xSTiK/BYzLN/8ckxr9WzrnOOZh+XEuOLdH
+	 gTCSqAWZ3L1tI8u26FvOQ6m4TcRzn/WoiwzeDGYKoRbZCoH6gTgTpzYlTckMZDie2c
+	 9LN3wxd2Dt6ZaWw3/9jocvIV3WyrDvI93o4F/Zx/hEqVq69EDRcS/dJ6wM5v3gb/QH
+	 rF9Xfp3Ab1p5yb/9pEpwRxaUChu7U31IP23oZK5lGqXYAU71x+OGkp8++V6AFAU6Xy
+	 3H0hjJnk7eUbvddHFTrxGFEx2ea4b/0nvKinEOx+D8+0Gk8L/OM/fDgEGdbjvDZRdU
+	 Ok/gLOHkrONmg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59BDF3808236;
+	Sun, 13 Dec 2026 02:30:13 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,52 +53,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261213022149.GA279094@quark>
+Subject: Re: [PATCH net v4 0/2] net/x25: don't call lock_sock() from softirq
+ in
+ x25_kill_by_neigh()
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179712901189.1592911.1786421362902284729.git-patchwork-notify@kernel.org>
+Date: Sun, 13 Dec 2026 02:30:11 +0000
+References: <20261207-x25-kill-by-neigh-v4-0-88eea241a0cb@dev.tdt.de>
+In-Reply-To: <20261207-x25-kill-by-neigh-v4-0-88eea241a0cb@dev.tdt.de>
+To: Martin Schiller <ms@dev.tdt.de>
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, linma@zju.edu.cn,
+ duoming@zju.edu.cn, xiyuyang19@fudan.edu.cn, tanxin.ctf@gmail.com,
+ bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org,
+ linux-x25@vger.kernel.org, netdev@vger.kernel.org,
+ ngocthang2710.1999@gmail.com, 847807867@qq.com, krystianmkaniewski@gmail.com,
+ syzbot+300375dfd44665f063a6@syzkaller.appspotmail.com,
+ syzbot+9faa82ae2e94c5c7d2ef@syzkaller.appspotmail.com,
+ linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
 
-On Sat, Dec 12, 2026 at 06:21:49PM -0800, Eric Biggers wrote:
-> On Sun, Dec 13, 2026 at 01:26:52AM +0200, Jarkko Sakkinen wrote:
-> > Many kernels need in-kernel signature verification but do not need to
-> > expose KEYCTL_PKEY_* operations on asymmetric keys to unprivileged
-> > processes. Enabling CONFIG_ASYMMETRIC_KEY_TYPE currently does both.
-> > 
-> > Make these operations opt-in through CONFIG_ASYMMETRIC_KEY_PKEY, which
-> > depends on CONFIG_ASYMMETRIC_KEY_TYPE and selects CONFIG_KEYCTL_PKEY.
-> > Require the new option for the PKCS#8 private key parser. When it is
-> > disabled, omit the keyctl() callbacks and stop selecting CRYPTO_AKCIPHER
-> > from the public key subtype. In-kernel verification uses CRYPTO_SIG.
-> > 
-> > The Turris Omnia and MOX drivers use their own signing key type. Let
-> > TURRIS_SIGNING_KEY select KEYCTL_PKEY so neither driver needs
-> > ASYMMETRIC_KEY_TYPE.
-> > 
-> > Cc: keyrings@vger.kernel.org
-> > Cc: linux-crypto@vger.kernel.org
-> > Cc: linux-kernel@vger.kernel.org
-> > Cc: linux-security-module@vger.kernel.org
-> > Cc: David Howells <dhowells@redhat.com>
-> > Cc: "David S. Miller" <davem@davemloft.net>
-> > Cc: Herbert Xu <herbert@gondor.apana.org.au>
-> > Cc: Ignat Korchagin <ignat@linux.win>
-> > Cc: James Morris <jmorris@namei.org>
-> > Cc: Jarkko Sakkinen <jarkko@kernel.org>
-> > Cc: Lukas Wunner <lukas@wunner.de>
-> > Cc: "Marek Behún" <kabel@kernel.org>
-> > Cc: Paul Moore <paul@paul-moore.com>
-> > Cc: "Serge E. Hallyn" <serge@hallyn.com>
-> > Suggested-by: Eric Biggers <ebiggers@kernel.org>
-> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Hello:
+
+This series was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
+
+On Mon, 7 Dec 2026 09:48:37 +0100 (CET) you wrote:
+> x25_kill_by_neigh() takes lock_sock() on all sockets of a neighbour,
+> but it also runs in softirq context when the link layer reports a
+> disconnect or the peer restarts the link. syzbot hits this on mainline,
+> net, net-next and the LTS trees. A plain "ip link set lapb0 down" with a
+> connected peer is enough: LAPB sends a DISC, and the peer clears its
+> calls from softirq.
 > 
-> Reviewed-by: Eric Biggers <ebiggers@kernel.org>
-> 
-> - Eric
+> [...]
 
-Thanks.
+Here is the summary with links:
+  - [net,v4,1/2] net/x25: re-check x25->neighbour after re-acquiring the socket lock
+    https://git.kernel.org/netdev/net-next/c/0d1ae3bc2881
+  - [net,v4,2/2] net/x25: don't call lock_sock() from softirq in x25_kill_by_neigh()
+    https://git.kernel.org/netdev/net-next/c/f984d2536148
 
-It's good to mention CRYPTO_SIG so that the commit message has a sort of
-"closure explanation" (or something like this I was thinking anyway),
-since it is possible...
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-Br, Jarkko
+
