@@ -1,101 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797174458;
-	b=5rbFFROtMmwfAE8nZ0VBvASfSut4YadmyDZDlLax4BegVZznmC2722UG/wyZZF/rDHx4
-	 340t2EB6eDrSgVK6l0nK2iGkdBXAJw8/RdvR9fD673NE+jd2Gx2wVRW2iGsaArgo7MHEj
-	 f/2PjzhpsmWa7KNq1oFNdyAfyg8r/jXx5iwmFolLQjFSxLndt612INewKvyBhPOpQVxjl
-	 m07qE6gA/DWIWRnadhdZDEBJqQ34OJpOpszMc6u03i/3oK5W1EyJetgb7JIfYtxu5JsI6
-	 pDn3JVXansJnQtmOkra9qk8FQZ6v/KjaZwifypsEZaFExUX0lzl0ltU3rO7USOV65lA==
+	t=1797174461;
+	b=U3P/yfSsNbwF2N21L8U7XitmbwlmJLy1jQjQ91f4zlDi0vr2QM8RPZagxNRfjHQ1cKKu
+	 Dvz/zuVZUBLJFcEIaflLLIHyz1dmzPD0oz8UJdrJlMNqKKyxnoNgd+omwBgvvJXukWoA4
+	 plPzmtBi4KtRqErI2hmemV6BsbruGuHrZjYUHVng0SEebSkrzNX0urSnKgnbkUevRTKXR
+	 vS7TTwDHLjJ+OBrWacmKvThMtyfTk5WMWtylQaU7L60BelCdJe6RztEnstJ6ROPbLh75B
+	 4W30kcdd5uliQDDvecFjBVOIrixL+zs6yM2v5D8K1rY0yN0vAilWG/gN18O/r44/jgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797174458;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797174461;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=04sgD5YdXBRGg8VtqzFrpU3Py794m6dVAjRErkkPKwk=;
-	b=AZcnhCMwEUeOJYbjH5zZX+i23WH/MpuF4VzA3ICQHxu8Zdxk7qRufr1z0GbT2pMXJsjY
-	 Z2wIE0VLnN7CrauMzPtBcq0u/5qEuxOogTJP4wKs8xHNXAYf6qZBXKDBUfOJCT1WyLQjH
-	 767lFMua2ayhWjMXd8Y7fh3Jn6TWTlrPw4ubkb2OHDieDnn24HBotcMxaBd1aps/ksh6G
-	 EBOGmPT+4hgC/gfYiMAlI6Lee/BEWPGnTgZwfOfc7TjGryAzxk/HVegOyYH56ep5fDVv4
-	 TDLTkCP8bLBD0Ao2fZvBnFmoQ+xNH/0pX6oYkUYL/VkY6CyqxvXtEvClNrfLODu6YHA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=IsFVy2VUBkX+aL+wfWEqGoE/J7PwxQo+7yGkp1i1YvA=;
+	b=exvvZBARePOeKzo+3R6PqIqtlbpTj+varnCwwyEzhZDvnsJm1J5v558QYzNO3pI0Gwvn
+	 yVgiABJ3AIV2AXP32fV1rEvgbJUrwyEgz2ixqmtnwa11BIB9K7SMe8xJXAwkirbudVIx3
+	 YltfJDh8phsLBcUYGdWAOw/tPX7FaSFLg/Xnu9t2NlZbXOQgjXkxNFm3+9HR9Oc+MGIyN
+	 UDZV2QdAsZqWJ+9TXktlJ360REZ/6FCFdhdvu1FrJNK+lcYW5jcArFniYXrDJQNl4TMXk
+	 QRzHPO0IgZv9OZklkNE6WQmoo3CnisIToeLQF7XkGsAMMjRWvRh+35TWFSnxLHFpt6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uipfXhjB;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Wxx+eB/Q";
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30FA6606A33B
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 15:07:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30FA6606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4117606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 15:07:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F4117606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uipfXhjB
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-3869f03af6aso2776950eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 07:07:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wxx+eB/Q
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso8036435e9.3
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 07:07:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797174456; x=1797779256; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=04sgD5YdXBRGg8VtqzFrpU3Py794m6dVAjRErkkPKwk=;
-        b=uipfXhjBniurDYnSbDEs44UJWXPBEPzeOyVJl7wMQvP1q4PXAi7UT4o9iRpxeUmsqg
-         M2U+E+tbIDdQH9QiogUZ+qtrEfLA4Qnrn89WdETYCNanwXcNlrjX3YUljFYhz0EsQHHK
-         KMy0wLfbq2zcGze2epM5w305RO2QAichTUT9DN0Dv92mJRHt6UmsGOMFhb0Nd1bZ5Ufk
-         X+btBRUnvgxZF8Sya1Hg5EN6ik/WzeDc5ayF8rA4cLyfZavbc3rfIooWing/JDex7ZjH
-         Hoh9nWPJ/8c72bG+fVb0ByvHWgaUHItyXbGdAeTy9ogecQLTPwKTD4aCwhpj3ZFmrXMF
-         Nojg==
+        d=gmail.com; s=20260707; t=1797174459; x=1797779259; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IsFVy2VUBkX+aL+wfWEqGoE/J7PwxQo+7yGkp1i1YvA=;
+        b=Wxx+eB/QxLBwldukRoiwiNLLLqjU6dx1Z7XwVZybe0Xf21P7RTo3NceF4fUqwvGXZv
+         vHJGAAHd3ropbAPn2DxRYbpcds67Od67vew3hUkLO1q67oe4CdmhypWUrOk2gigpJosZ
+         UrLwGes2JgN7IB1QrqyFeCl7H8F+YWlX3YtC4rtBPe4oqcpNwd+gM22UFSgSA/s/+Boi
+         yQR6Tm9EHp42BUnncXVdsVDdp9nPn+G4Hou3sEkxmPKme+OObxgbyJAvCsebRsDCGfce
+         qlKXk2qcfxI4zpX4H+LayVj/1Gc/Hglmb9Sty5JIbTWsxstKx4HbhET+GgU4m1mca/U2
+         W3Kw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797174456; x=1797779256;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=04sgD5YdXBRGg8VtqzFrpU3Py794m6dVAjRErkkPKwk=;
-        b=hUSehdw6pO8PtTum84zgWINfh+hB1xiIPtgcV+N50bmvkPslrrpiZZ61lx95cL8/cJ
-         iVwEPXS9IX2Mp13UnYx7e2zPDs3siMhA5Ue7TE93ZBJuz4O3zMs4K7gf4Sr2Kc9+cZDE
-         ZA0c7ft/l7F9xt1TDS7efh9W+V8BLgVXhbM0LdKHrsujaEHJdfTHN7BaJcOmbb8QP7wv
-         IGGhEP7M9GW3Lcb+XOioDBbrOA0xNNRqKHhcgW0fb/lehXtRc8DOfFXcupZJtmQlqtgQ
-         1cncEONBnb+JzSn+ElJWRJAHlQ7T4tAzr0O/YxQhY/f9pYvkqeHHsR+yky0hLX/mPos8
-         NYWQ==
-X-Forwarded-Encrypted: i=1; AL+hErGi74QviOU+VmBn2FynGm17W1wzsRjWr8hiOj1qrMvwvH+VCH1u6tYS6WpLFNPCqOhtDvyIYCJDVlzjo14=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+F4cVlOWmQe+pdZNAvAZQh/fYSBswSG85c5muaei+dLBsqbcO1
-	RR/f7g8D6yvdmncqmty2/TXfBmEzV1UzJQtBW1hCOoHsYMNOgkIbVz6y
-X-Gm-Gg: AZFdTZdleL7V7x3LDSTTVOBq7I8sHxEH3NoFy//T/tOUxPOjKbxvp9uUMQkmqFNfjBJ
-	p5mPAPzCk5UX7PFAdZWldVX+nTDuD8xLyfth6VlaWku72w0awVwWjI+s7M/XkTeJEwxRWZi+KQV
-	DP3D6dpxtvYH3ISniAfQeUvi8U9RsoqhZikCxaRW611SwxjHJ41piAc2wlCCnr0fV2d90j7fGTg
-	6na1IsuN6i23oHIn41S1onr4GzthbM0mE3pGJ6wc8M6gNaG4fylRtM3URxxQcDBV27euGaxnI9r
-	yDHq7NuSFVbHnka2BJPCBTlKw7ATUuNbF/U8UqmOILCcKbjVnLKLDwZ7lEyfNBi5CJuP0I/KR0a
-	E6g0HvldScsBm8ONzsbi7UTXo47OpJmciM7LjxbK68onVEraJjK/yAijJHtCL/vKIMEEKHe3ZFz
-	tNAnxcqcjiL3t2UFsJRzHoWSK7Dh3CVA8JNbpvvnFFdRKQ/6/zxbjsSbOj0XPZBBkSquBZcBMfb
-	Xit/dtbp2UyPovxw364ioWCYPlM2fvTychGGf7ag/OpqhgLs6WpORu5vBqgzBPcHUoSvIdxzsEq
-	i/ZLjY6B+6ogvBbwDvPqWdau940M7Dn6j8gIzjhWPrM4clOCKT9Em7Q=
-X-Received: by 2002:a05:7300:26a0:b0:386:a10b:f709 with SMTP id 5a478bee46e88-389f492b499mr4879314eec.21.1797174456180;
-        Sun, 13 Dec 2026 07:07:36 -0800 (PST)
-Received: from pve-server.rlab ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7702c4asm18536129eec.22.2026.12.13.07.07.32
+        d=1e100.net; s=20260707; t=1797174459; x=1797779259;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IsFVy2VUBkX+aL+wfWEqGoE/J7PwxQo+7yGkp1i1YvA=;
+        b=RNc+8m1gg3MHyUrq1hxmJzT9PLMiOtvpUmXfzJnLesGl4KHEShC6+LphMY8HMF8nTb
+         HgFcrRINPaSnbxAjjfVj/baanZv+S2YVBVbCSr90GEakmf/nN8Dm89DJoMiabzFG314s
+         k+JxiUdCGyr8R4bonvU+dFUlV2nVYjH5PaeZCLtSwlYCjftCaKwihzlhSzmI3aRcOuQn
+         VUuA/oDzEfsC2X31+2NffGCt5Tqa6jwfHc6ro87TDebEyY9rlB7cT1CyPo5n8wUYCpDn
+         7FEyDnb6xsZi2l8n8mzZZl+h83bwVF/POjElAewNMkgRObXCKz4J1PdzK/4MWpExTQJO
+         u2GA==
+X-Forwarded-Encrypted: i=1; AL+hErF5ztwB952e4ASl2BWMW4NDC9a5yj/iTJtsPxqmxvr7/TQ7us0J3yTH2SFszErzh1LERhimBqjIr8lL5qM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/73YP0RKY7+qf6cJUQrmkRu4++hd0Rz5w0Og8efOW/gOireoKA
+	euODfsBSITbkOUdNazN8c0GemWU8+oTS5Utwsjg/k3e0auJ8qUOf82QW
+X-Gm-Gg: AZFdTZcT8DQYn18dQa0eJIRHC0u0W5qU62GtBAxvLaYarjp+j919nvbcJgMImpy5N1r
+	053T0eH99YXlfL2iiWJdpqRiKmVVmtC2JWDhDlJvECXVxqDFJK41fwld/R7BLjgL7mi7eC8l9rT
+	jL8LecjINV4EVfAmptC4Mg7rQ9c54nih9k2xGiCM2pNo/B2h/XPcZF3XjIJf8oToXBe4d975QWh
+	E5UeXLZVfOLN0F1oHkPbO3uPpTKTlqcX0t4SlHBiYDkOLCUdqjU/ADjPixTzfn2II1Xm3J4vs1/
+	T85SBq9CQ/pHME+Wdm0Li2hwmHUxAnhoFBYjBsNy0gQPHec5yghEKEQ71zM22MfxAtD8IPy1yQe
+	Rx5i9W9IHoAQq4II3fGnQPwvRPibPn5zjKtJM3+5UJrGumzYOgI/727EOpft98HXg14yBO5eoQ7
+	yrAJFyOTX0EAweorM5lGXKlImBwxn5UyNaaD6xAPishK2xt7llwdtxndOhcnXwMdlrW+oCZBN+3
+	s3xIbE/A+BAh10UcuSMzVk+AONG1nvvLWvTobPJGHykIc0XiHRL/WpnE8JF9GBTuOed2HtgN+pN
+	kBo2NkEjTGgQ6ldQCnnrc7T0zjRCdfRUTbylMY7n/NG/3g==
+X-Received: by 2002:a05:600c:3e0f:b0:4a3:5991:718 with SMTP id 5b1f17b1804b1-4bc34d620dcmr76933465e9.16.1797174459442;
+        Sun, 13 Dec 2026 07:07:39 -0800 (PST)
+Received: from DESKTOP-7KDDCQ4 ([46.2.218.167])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4d8dacsm176242915e9.15.2026.12.13.07.07.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 07:07:35 -0800 (PST)
-From: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-To: nvdimm@lists.linux.dev
-Cc: linux-cxl@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Muchun Song <muchun.song@linux.dev>,
-	Pavithra Prakash <pavrampu@linux.ibm.com>,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-mm@kvack.org,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Subject: [PATCH 2/3] dax/bus: fix device name leak in __devm_create_dev_dax() error paths
-Date: Sun, 13 Dec 2026 20:37:16 +0530
-Message-Id: <e1980fb12d61ed42c35d427384240da068e20f7c.1797170921.git.ritesh.list@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <cover.1797170921.git.ritesh.list@gmail.com>
-References: <cover.1797170921.git.ritesh.list@gmail.com>
+        Sun, 13 Dec 2026 07:07:39 -0800 (PST)
+From: Kerem KIRMACI <kerem300yt@gmail.com>
+To: Richard Cochran <richardcochran@gmail.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] ptp: Create debugfs root before registering posix clock
+Date: Sun, 13 Dec 2026 18:07:36 +0300
+Message-ID: <20261213150736.1791-1-kerem300yt@gmail.com>
+X-Mailer: git-send-email 2.53.0.windows.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,92 +101,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__devm_create_dev_dax() calls device_initialize() and dev_set_name()
-before it allocates the initial range, the pgmap copy and the dax_device.
-When one of those three steps fails, the err_range, err_pgmap and
-err_alloc_dax exits free the dev_dax with kfree(). The name that
-dev_set_name() allocated belongs to the embedded kobject and is only
-freed when the last reference is dropped with put_device(), so it is
-leaked.
+ptp_clock_register() creates ptp->debugfs_root only after
+posix_clock_register() returns. Because posix_clock_register() exposes
+the character device via cdev_device_add() before returning, userspace
+can open /dev/ptpN before ptp->debugfs_root is initialized.
 
-While at it, let's improve the error handling and route every failure to
-err_put, after the device_initialize() is called.
+When that race happens, ptp_open() reads a NULL (or concurrently written)
+ptp->debugfs_root and creates the per-reader debugfs directory directly
+at the top level of debugfs instead of under /sys/kernel/debug/ptpN/.
 
-Fixes: c2f3011ee697 ("device-dax: add an allocation interface for device-dax instances")
-Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Create ptp->debugfs_root before calling posix_clock_register(). If
+posix_clock_register() fails, put_device(&ptp->dev) already invokes
+ptp_clock_release(), which removes ptp->debugfs_root.
+
+Fixes: 403376ddb422 ("ptp: add debugfs interface to see applied channel masks")
+Signed-off-by: Kerem KIRMACI <kerem300yt@gmail.com>
 ---
- drivers/dax/bus.c | 21 +++++++++------------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+Tested in QEMU/KVM on linux-next (7.4.0-rc6-next-20261211) with
+CONFIG_PROVE_LOCKING=y, CONFIG_FAILSLAB=y, and CONFIG_PTP_1588_CLOCK_KVM=y:
+verified per-reader debugfs entries appear under /sys/kernel/debug/ptpN/,
+zero top-level debugfs leaks occur on open/unregister, and failslab error
+injection on virtual clock registration leaves no leaked debugfs dirs.
+Also verified clean apply on net/main (035e85510185).
 
-diff --git a/drivers/dax/bus.c b/drivers/dax/bus.c
-index 83442430dc01..7c750665ae74 100644
---- a/drivers/dax/bus.c
-+++ b/drivers/dax/bus.c
-@@ -1486,11 +1486,12 @@ static struct dev_dax *__devm_create_dev_dax(struct dev_dax_data *data)
+ drivers/ptp/ptp_clock.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/ptp/ptp_clock.c b/drivers/ptp/ptp_clock.c
+index 67f53ab4d..d928654fe 100644
+--- a/drivers/ptp/ptp_clock.c
++++ b/drivers/ptp/ptp_clock.c
+@@ -448,6 +448,10 @@ struct ptp_clock *ptp_clock_register(struct ptp_clock_info *info,
+ 	dev_set_drvdata(&ptp->dev, ptp);
+ 	dev_set_name(&ptp->dev, "ptp%d", ptp->index);
  
- 	dev = &dev_dax->dev;
- 	device_initialize(dev);
-+	dev->type = &dev_dax_type;
- 	dev_set_name(dev, "dax%d.%d", dax_region->id, dev_dax->id);
- 
- 	rc = alloc_dev_dax_range(dev_dax, dax_region->res.start, data->size);
- 	if (rc)
--		goto err_range;
-+		goto err_put;
- 
- 	if (data->pgmap) {
- 		dev_WARN_ONCE(parent, !is_static(dax_region),
-@@ -1500,7 +1501,7 @@ static struct dev_dax *__devm_create_dev_dax(struct dev_dax_data *data)
- 				sizeof(struct dev_pagemap), GFP_KERNEL);
- 		if (!dev_dax->pgmap) {
- 			rc = -ENOMEM;
--			goto err_pgmap;
-+			goto err_put;
- 		}
++	/* Debugfs initialization */
++	snprintf(debugfsname, sizeof(debugfsname), "ptp%d", ptp->index);
++	ptp->debugfs_root = debugfs_create_dir(debugfsname, NULL);
++
+ 	/* Create a posix clock and link it to the device. */
+ 	err = posix_clock_register(&ptp->clock, &ptp->dev);
+ 	if (err) {
+@@ -463,9 +467,6 @@ struct ptp_clock *ptp_clock_register(struct ptp_clock_info *info,
+ 		return ERR_PTR(err);
  	}
  
-@@ -1511,7 +1512,7 @@ static struct dev_dax *__devm_create_dev_dax(struct dev_dax_data *data)
- 	dax_dev = alloc_dax(dev_dax, NULL);
- 	if (IS_ERR(dax_dev)) {
- 		rc = PTR_ERR(dax_dev);
--		goto err_alloc_dax;
-+		goto err_put;
- 	}
- 	set_dax_synchronous(dax_dev);
- 	set_dax_nocache(dax_dev);
-@@ -1531,14 +1532,11 @@ static struct dev_dax *__devm_create_dev_dax(struct dev_dax_data *data)
- 	dev->devt = inode->i_rdev;
- 	dev->bus = &dax_bus_type;
- 	dev->parent = parent;
--	dev->type = &dev_dax_type;
- 
- 	rc = device_add(dev);
- 	if (rc) {
- 		kill_dev_dax(dev_dax);
--		free_dev_dax_ranges(dev_dax);
--		put_device(dev);
--		return ERR_PTR(rc);
-+		goto err_put;
- 	}
- 
- 	rc = devm_add_action_or_reset(dax_region->dev, unregister_dev_dax, dev);
-@@ -1554,12 +1552,11 @@ static struct dev_dax *__devm_create_dev_dax(struct dev_dax_data *data)
- 
- 	return dev_dax;
- 
--err_alloc_dax:
--	kfree(dev_dax->pgmap);
--err_pgmap:
-+err_put:
-+	/* dev_dax_release() frees the name, the id, the pgmap and dev_dax */
- 	free_dev_dax_ranges(dev_dax);
--err_range:
--	free_dev_dax_id(dev_dax);
-+	put_device(dev);
-+	return ERR_PTR(rc);
- err_id:
- 	kfree(dev_dax);
- 
+-	/* Debugfs initialization */
+-	snprintf(debugfsname, sizeof(debugfsname), "ptp%d", ptp->index);
+-	ptp->debugfs_root = debugfs_create_dir(debugfsname, NULL);
+ 	if (info->n_per_lp > 0 && info->perout_loopback) {
+ 		debugfs_create_file("n_perout_loopback", 0400, ptp->debugfs_root,
+ 				    ptp, &ptp_n_perout_loopback_fops);
 -- 
-2.39.5
+2.53.0.windows.1
 
