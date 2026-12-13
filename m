@@ -1,94 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.185.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181169;
-	b=LrX7+nZFpx2eN29jOI3s1yStIxtZ2gBlQ2SMSNYw6phIz2YVqtick6pNJfB7l3jdN/eX
-	 98faUM3NAG4cdarXCrA8lRLyE/dOStVpga0MeNLG4WeFKuDz7bkycV5uFwbnBGBaoIv0L
-	 AjyBKBUHLJDo8QvUWoIZwongPMmJmnPtYZesCFhFjOrikxpIuIFghfYG8Fn2RD3ijwHZl
-	 BKB5mXeT0eVl5e5/UfPYAxJ89eo5SfnU66pwXPfF9wZqdq8WMz9CbS2I2h6K+q8Pa+TXB
-	 vrN6nFApRtAZPSrNSt7jbJFhR/3jOTn4s9ZsdfsE1WNW6qXIyrzWGjJRTMzy5IK36dA==
+	t=1797181198;
+	b=3FBe90C8tbqhe+QKETw56XAdYFKiFiVrDtmtIYRFD8wkzt8/WpHEN5WE2cfIQ8KUZxMZ
+	 rNahvko+G9a9aHVuXlsDyT75183f9EABUIvpSZv26xqhETLnQ7+3JjPO0+lPePcQegnic
+	 EBfkOEniATmFFaHfdSvHeObwoTREdNEjx7LtwC2b1AAJ/Rwt0XOPakvzj9982aRGvymIR
+	 Svo/r6LF8ex9x0vh2SEAOMzPYrMYNZYsVg9uAkgukGG0plgJkDQF1ErWQLrgfrqDIMXjT
+	 Gc+Xtjc220X03WV1nCu+kNIKlA8mi4MNTXchTyovFh0Mg067tMAL8fPflAXTq2FPIeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181169;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:In-Reply-To:From:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=/9Htx5XCFgQ26ySZNfEGtLKjgITq7IEXoYTOZDYh9po=;
-	b=L5zb+5v+eIZ+PYkk4roYrRus2VPcy4FniPGQf2jfBT+YyRgBwXTqqule4HRxmIxJhVJp
-	 3BvNRQ6qnqRqhiSqQM4tKvNKbwQpsZVth2p6L3DgwJ6GOkErPoobi4qUNVrGeHDergk8b
-	 9Otiix5dYtWO3r3TuPLuatnuSePOVUrKP4NaeXWMbYYVXdj3AKPn48TdpsNdpkf0gig14
-	 oNWRwReZCcYugRL5TBPvpt487k57ziLDS8cBC9s85L7TLruv/ysMug0nSQbGHL+DRquY/
-	 VQCIINJRbKLBoZIN6Tfm/sf6B9iUP5kHM7I2f4ReSrMTWKCTj38gaCVgsgeb6KXt8gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181198;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=CvIY6mUDLjo0qQLUBuyifKN1XpEqFKEPMnCYYvH4xwA=;
+	b=kQgWsTO37+NdhxG/yaImRhS5O11wofpGiRVGh4Eo/lvQwuXqL51YARUKrcoX0cP8djZb
+	 hUqzHetrrIUkJnge3UsWFCk5rqIqLUJD4BspCgYdPXSJqRtETQkOIdDcFbCGce0S+vQCE
+	 uhSjPU1O5NXot1rNoykKzfLamdHl+1EGk/ZsHW2/gJNiABVI/Zhw9C1Jlkuik93Srocot
+	 33wbfgTfqa687TmBUZ9n8vkR8UCF7qNppVzSEIjhl34khDmtNLaQ9cmg21fmik2wPcEUf
+	 h0lY4vXIl/6CwntZRjRxAsMkZEuprqRgoDdxY2UkXiZDzjdJ9KKA73XmNsw/WAdimJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=BzrgGpjU;
-	arc=none smtp.remote-ip=66.163.185.147
-Received: from sonic305-21.consmr.mail.ne1.yahoo.com (sonic305-21.consmr.mail.ne1.yahoo.com [66.163.185.147])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jco1tDTi;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8FC2606A32D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 16:59:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8FC2606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72040606A31D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 16:59:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72040606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=BzrgGpjU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797181168; bh=/9Htx5XCFgQ26ySZNfEGtLKjgITq7IEXoYTOZDYh9po=;
- h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type;
- b=BzrgGpjULtcsx5OiVki51EIXbSjZvn8cZkOk4NzZnthRZChF9R1U+DE5ljcY06pBgKz1JBjg2nG
- lVQsaRnycJHFcLJ91p+IbMhd4Df8QjzrGya2ou6lwP6Er0VyoGQNndKz0AWqKy/MHvsQ4kPulEPou
- 0xjopPpE3e9rlTqeRJZZpkjDXR8aLRAPf6E8ZzxHI5e9VlsG6e3zeoitXdhZiLaXQAc6yaZ13NdvG
- IsvEWo11FynU+RTFBg7of1zOC60gdQfL+xe9P87cP2+MK4bTJ4k5GBd6jnEdpyZRLN9cSTe2TzhSg
- MI5fhjHdQG1wFZO10UzYQyqM1v4CgYMNDNEw==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797181168; bh=196DkJS+2lEVM90THSxwqYaBOxezo5XUcMRXOP2N8X1=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=BYCiK+Byh3VA+KikNwWlo5tts/+
- nEY3bJ5OBsDf9hiAo+jzgZo+GGCnYzl0z5s2C7WG9RXCBH1JXuEuenA3xOxduTgEdQ/iWGYy3xovT
- DWCQPGkSJ+aUAqV9n1mnwoyz0H3xxvYZhQUr35GYdVj+Yakaf230gKVPEjWNgfcPH+QuYKTREUvss
- viCVDNDuMRhlqR8noVebKANxKD1cLomW99DvOZgVBEpPey7oA0rB2citgZRxtHv/zzQEY6CbhAaC1
- ZHAascg5kE+uvyGzdHo879sP74nKuEKM2e+rfysWTF77IczIZnSadZxjsMArW8kVJi1zS35sNXBGt
- Q9tUpLQ==
-X-YMail-OSG: haBn59EVM1lnLAe0GEhQ9LtYEg.7Va.xiLpHHb6hu_uMtwinYYqxNNCfzhukI6O
- iQFpWSukH73sHMsSlflU26pmJgCEXHOQP99olDdPF7UEgX3l.2.GXqeuRTnxPMDVn18BSjy3mSX8
- DxYfmSSC0NFyoot124GHuCO..H7YYrMCytRaAAcrp2dgLrSqD7x_Sx4TjCpzzKeQQXvJnrA8JYv5
- pqYMbV76eI61wjBaMQIQBc2UhvWrJJcHwQkiJ7yoBmVo6cL3.yA1b8dk7NkK33u8F9FCdwHagay6
- xCAw7sOLX2zIVe..m2DaSgDe8AuHhf_2fWurpub1gxdHKuBTy3xQ_W7w3NwhF9neOwPJTWa_GV3b
- sS0YPpR2npv7L..Vcxsw7MpPRcw804FjkRH56yAUhb7KmYG0DLjHTtICVaP8mCQ44oPa9I_lB_Mw
- Rj9z_oeHWBjFQBosoIWHRlKQ9oEnes85UfiUOsfigcrvzN8gLbWi3x4tagQgWyqJo71rA0NFNXN7
- cI2Zn6ZmwXY9KzhYMU5QFMRIhTBBAC5zsW8nmWb9r57Fdy9uAeEqpW1137FJfTvJVgZiXgUGfANl
- HOyj2ZEucMb2IgSI1yHRVf6nEat5zRvK_amgiyeC32XCS_G3jkdYx3grSFVa8uOnxPKkuHu0ZxND
- gmOHXUPd569Ez383jMz.XCHGWxNCnSPXwLz6GXS0k5PncPxBmIVMwExmtAcr_.rjspkVkTM3rjOo
- pLGMvgGwLee0VglKbKPWBtFEdT_cYUN476F6RuOuEB1wLwI4u33wr3JuKpuuh0LNsDWvlxBUTuv1
- uZsScGavCax3Piqo751Ik4Xe8x.6n5yLA9xCTR_oQxduCWMi4UvRMkJcKFPeP.uqNlfSks37TSFr
- LjsQ6r38wrc29S.KEvembDb5pdii4AMG.9B9.aPOfSAeo0pRKYNB7YBbGufRVoM4lDc71PpdXSI0
- ZMLkeJx3U3kbpkwoEWpznD4nhxLNXuzSc1UDbRBfZyzAFxf6n6edxEDKcMJvrVpehBSeHXkTvOsv
- l.LUIqzNUfGjdP1vozTuAz0u8s_dmHjQ4uOlcmsFjw65L5LWixq4h72QG9gxomALy1PVu9k7wgXX
- 1l0i9P1794NkATfTpbMo5bz7zXK9yOezl7Bbv64nXr6g.h4XFZXKPkgGrZBdueEqR6I3HfJCAH_z
- .Qp3bkRvFeVo6Knzx7lHQWKAKyJUWGCjbtbR3xREJ6AhR_.RHyHJIYLkCXPg3C9rzoKGxF_Xmgqe
- A8QbS6L.rmKzueWBmVnffT9Nxvn_5pWzySY5.yLHB8AH3dePxbRAG50zdABT5OdAduRpwve6SZO5
- rbpG3jy7DLaRKO7am5ocnZxY8Krp1ekF0ixn6ecmnX.4t0v3RfkKV_7HM9zBhYOxQWFQn2Dl4NoY
- 4W_OjimYLSLEwt9sOFZrxZkN5mWMyR7b.tkbzThv.evj.wsgA7129JpTS.O2TxSGOwty6asOy9Wh
- p.EyJKcqCh_dkhf7xL.iWMDR2U3pSbXjmduSNTa5Pm4Lye2Nro5cCFNUplL6x3p0vl4jyQtlzQze
- QbDEefbcXZtzbgnyoxPN.ZNN6S1VRZMeII4GA6L7CRL3I6tO1En4NcCwy7PFJBtDf6DUf7nrSPz3
- g_yfDNeMLMFbeYEDUfm7g2hEDPEMbI.hN.5FJQOG73fK3YqBhRAiebsZPwXOZ00JWz.aIFGBPpih
- iZ2HlyMkJKQ6Yxmh.KAc4cc6EmOnKqzVtp4SUm3G.UNejBuxhZCuY6w1H6dh5z6vfx.SxkbmHfBa
- hFAv2MTEzzMCESaj_b2hN9TrXLa_V0kdvAUGpAtKzoLHnBOzNzTxozN5b8kvLBblwwDOiCyL.zYo
- 9ER2IYlMyuC2VIkEQWawvoDqlPe_KcYCotFTydaF_.sKYv2RpLhE8uDskbMED48yAZas8GxNH8VN
- PMYCXBGRlF068xqGdd_GzA2MkSi5f4tSy4OpTryVxYJvTwjHAE91wdWtVlzrlsokj_UiL95.5J3.
- NcgQ0ILUnh7Yfm5.2.cYfXWn0bYcgKjtCxIWZs6QdW_EIcCVjPXvu3dhI7bHikM6zyLmxUzFXVpd
- FzbTifjekMf.NsSHrEL.TToZQE9GbauwKYfUpw3DPabzLd7DndrrfSxGbcXjMSEp2ecMb40C.Kr3
- TbOuxXUUGL3ODaqfVP0dm9R8q7.wYVclkCyw_NkMfUnvPH_hGS5DE4QFtIHXSIpeKx5mMbPe2pmH
- .W2MsCcTv3XmX5W5oPfXeTcMs0P_Ls6wPAAzAAkOmFxFYu5__XKvEKp3b63oz0Zp2HXMtlcN1eHm
- K4oOsIqd3XTSoJWMMbZqxU6SpvBL_a8vF2JV4MIDxo.rFAg--
-X-Sonic-MF: <namiltd@yahoo.com>
-X-Sonic-ID: e76a0f8a-979b-459c-888d-60fa94879c95
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic305.consmr.mail.ne1.yahoo.com with HTTP; Sun, 13 Dec 2026 16:59:28 +0000
-Received: by hermes--production-ir2-7c4859dc89-55s69 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 9966893878b08eaa43071d3c6e8b130d;
-          Sun, 13 Dec 2026 16:59:22 +0000 (UTC)
-Message-ID: <2fddb667-3e4e-4521-92c4-f246551f7643@yahoo.com>
-Date: Sun, 13 Dec 2026 17:59:19 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jco1tDTi
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-387486ad5abso4704774eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 08:59:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797181196; x=1797785996; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=CvIY6mUDLjo0qQLUBuyifKN1XpEqFKEPMnCYYvH4xwA=;
+        b=Jco1tDTiydTF5tfQx3RSWXMuzO8Wx0lt4vrA8T7gzKO9eg6VbAC9YCM52+dg1PP1WG
+         5e7TPPBgO4GBJvZ0xBU5osn1r8d3klxDUbZb2Wziu7TcN/aOH23TN9Q3XfS91BX0w/nU
+         WlvtZwWT9kdZIMRjj4RrTWUXCtwM08Q7A9Udh4k3Enm3bkQ+rk32e+yI45y0kmwwr9a8
+         hEZfn3ICFvLxtQZjGFnSGPfgLk3SvZeq1OSznZ9IStiM84gL5pjK4Ac1cwA2J4er9kib
+         zFERSCTnBkt0LonGrZ7FST4fTS8w0qc+OgXYPvLQttaMFLnkEBna9GtsbV5hNvGrTkgE
+         kn9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797181196; x=1797785996;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CvIY6mUDLjo0qQLUBuyifKN1XpEqFKEPMnCYYvH4xwA=;
+        b=LlVGFdYMRBZXGcfYy0rAGoZJTYQv9AdDfC90Vs5jhXSGlrT3tlAhF1S8ZN+jFBq9J9
+         tYMz7U+RsoWnqhbF/w2rSyvhkWqCK6gaHP9OMn73VS2LHRNPzhir/5HW+jQC4FFM8XiU
+         CCWc3f/9GXJ52J/dF4LJCD2+Cu1v3vVpSQwHN40siLNOrvXQbbHoMDDt2wEhd3OfWgSt
+         Qat2fcbVne/D8Y1hfXLxtrZ6H7HFpDhNAaEb5ChmcHuMxdD6KlMZWVY8+hyrEmRiEFLT
+         sJfsAqePq/k0jMKrcYnJ3JhxzhjKiw0mkvKOFGisEbOauYzkKf2gL0aO13cGnL2ZjAWP
+         YRJA==
+X-Forwarded-Encrypted: i=1; AL+hErHTNjoyrjUxGLXT15sav5vwi/qb/QTSpBikTfZZkb6LYuR18J6DIDaSlNIAEEGVr55+762x8m55cqd/U8s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uESWQRRQUdw9dumC0cp29fLDZ/c5Ek1xtEeGQTuBvKh9zMUpTUH
+	kpVDf5HeEd2f2+/b98HNUJ1Ir7b3KZZ8zHXaic/ao7ZLYSmWRD2CZDub
+X-Gm-Gg: AZFdTZcjFxbyAbmf/H9lsxAHCPEGrueM2tVsLdIXG5UBzZwDAsDsy/9Ub2xANS2a3S/
+	fzrdNLi5aRTwtAMxx8uX2XSOW5ZFa74zVAmFSPBVdUmRGa7SOI5OQjfQI3bF3OBKXai7gR+PWL9
+	QE0Ly27AK1M1LiNTPNRoRawNaXbSphj8zn6I9lAOAw6pOU3KJbkN6r+2yb7MjEDj8y5se6/CKDo
+	W2hKaxz5yRTKdPACVplUC0I/zxIdVu4JmKfm9Ojjf27uoExnw7Eh31Xjplu0gZn4mr11st+BUss
+	Jtk0ZTLytu1DzBBUHSSKnIalL2huOjx3QDa5zhRl92y2wX6xTjY23cpdXJ3Gf8O2YNNYud5Y8L5
+	K2Y6kQbGgJl/ySGDjGcUEsADvBlF9W5Rov4VllNaZWII4n76voWnsE3ek6bJOy9Ns5TccWmMoQ8
+	wZf6V/8pT5M8174p5GA3WG5d49fXvqWzgMqDnG0kWlNjuUAnDwI7Vg4006GW2lOR3NjTCyZR/qC
+	WMVKBrWhRiBZ2MO28kBKml3S8k0rtk9D1fgUwVlPKHQAv9945pn4EYi1WEZtaj1rdPybuOgGzUj
+	nsIp13Juea91zzoJjtzHcTsnmsFpymQSlv4KgTcYFEeUaTuSI00F0cqpuNMq4hRFcQnF5+ZEgiw
+	gPg6nLy94qK34
+X-Received: by 2002:a05:7300:80ce:b0:386:b7d0:adb3 with SMTP id 5a478bee46e88-389f6452f4dmr5666485eec.30.1797181196254;
+        Sun, 13 Dec 2026 08:59:56 -0800 (PST)
+Received: from debian-t480.netbird.cloud ([177.37.149.88])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f772f97asm21753016eec.28.2026.12.13.08.59.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 08:59:55 -0800 (PST)
+From: Gabriel Ribeiro <ic.gabrielribeiro@gmail.com>
+To: Daniel Pereira <danielmaraboo@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>
+Cc: Lucas Adryell Ramalho <lucasadramalho@gmail.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Gabriel Ribeiro <ic.gabrielribeiro@gmail.com>
+Subject: [PATCH v4] docs: translations: pt_BR: translate stable-kernel-rules.rst
+Date: Sun, 13 Dec 2026 13:59:27 -0300
+Message-ID: <20261213165927.1501550-1-ic.gabrielribeiro@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <CAMAsx6e=vMib3u7oRk5596wAx3+7YzPCO4sBwnteczFVGapRqw@mail.gmail.com>
+References: <CAMAsx6e=vMib3u7oRk5596wAx3+7YzPCO4sBwnteczFVGapRqw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,208 +104,310 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: [PATCH net-next v25 15/15] net: dsa: realtek: rtl8365mb: add support
- for RTL8367S-VB
-To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
- davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
- fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
- o.rempel@pengutronix.de
-References: <9d1c4cee-d768-44a5-8a5e-bdd666391f53@yahoo.com>
-Content-Language: pl
-In-Reply-To: <9d1c4cee-d768-44a5-8a5e-bdd666391f53@yahoo.com>
-From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+Content-Transfer-Encoding: 8bit
 
-Add the RTL8367S-VB (chip ID 0x6642, version 0x0010) to the chip table.
-It is the first chip of family D, whose handling was added in the
-preceding patches, so this is the patch that makes it reachable.
+From: Lucas Adryell Ramalho <lucasadramalho@gmail.com>
 
-The chip exposes seven ports, numbered 0-4, 6 and 7, which port_mask in
-its chip info describes, as for the other chips. The SGMII/HSGMII
-SerDes sits on port 6 and the MII/TMII/RMII/RGMII interface on port 7,
-as on family C, but the external interface indices are one lower (EXT0
-and EXT1 instead of EXT1 and EXT2). rtl8365mb_family_d selects the
-family D implementations added in the preceding patches: the force-mode
-configuration, the VLAN 4k accessors, the PVID handling, the L2 entry
-(de)serializers and the QoS priority numbering.
+Translate the stable kernel rules documentation into Brazilian Portuguese
+and add the page to the pt_BR process index.
 
-Unlike family C, rtl8365mb_family_d leaves jam_table unset (NULL), so no
-family C initialization jam sequence is run during switch setup; the
-subsystems touched by family D program their required registers
-explicitly. This matches the vendor RTL8367D API, where
-dal_rtl8367d_switch_init() returns without writing anything. Several
-addresses of the family C jam table are other registers on family D
-(0x1303-0x1305 and 0x13F9 port_macForceLinkExt, 0x13EB combo port
-media, 0x09DA mirror leaky/keep, 0x18E0 RLDP). Tests on an EX511 v2
-pass the same without the jam, although 20 of the 26 jam registers then
-read differently than on an image that still writes it.
-
-0x1200 and 0x0884, which the family C jam table sets, do not control
-the maximum frame length on family D (0x1200 is the egress threshold
-and IPG register there; 0x0884 does not exist in the vendor RTL8367D
-register map). The frame length limit is taken from 0x088C.
-
-The L2 learning limit is the same as on family C (2112 entries), as
-given by the Realtek rtl8367 common API (rtl8367_common V1.4.2), so
-RTL8365MB_LEARN_LIMIT_MAX needs no per-family handling; only its
-comment is updated.
-
-Tested on a TP-Link Archer AX55 v1 (RTL8367S-VB, CPU port over HSGMII
-(2500base-x) to an IPQ5018) with bridge VLAN filtering and per-port
-PVIDs, and on a TP-Link EX511 v2 (RTL8367S-VB, CPU port over 1G SGMII
-to an IPQ5018). On the EX511 v2, jumbo frames up to MTU 8992 pass at 1G
-with only 0x088C written (0x0883 = 0, 0x03FA = 0x0007 after reset). RGMII
-mode and throughput above 1 Gbps on the SerDes port have not been tested.
-See the cover letter for details.
-
-Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Tested-by: Gustavo Foletto Mora <gusfmora@gmail.com>
+Signed-off-by: Lucas Adryell Ramalho <lucasadramalho@gmail.com>
+Co-developed-by: Gabriel Ribeiro <ic.gabrielribeiro@gmail.com>
+Signed-off-by: Gabriel Ribeiro <ic.gabrielribeiro@gmail.com>
 ---
- drivers/net/dsa/realtek/Kconfig          |  3 +-
- drivers/net/dsa/realtek/rtl8365mb.h      |  4 --
- drivers/net/dsa/realtek/rtl8365mb_main.c | 59 +++++++++++++++++++++---
- 3 files changed, 55 insertions(+), 11 deletions(-)
+Changes in v4:
+- Rebase onto current docs-next and use the plain filename in the pt_BR
+  process index.
+- Keep Lucas Adryell Ramalho as author and add Gabriel Ribeiro as
+  co-developer.
+- No translation content changes.
 
-diff --git a/drivers/net/dsa/realtek/Kconfig b/drivers/net/dsa/realtek/Kconfig
-index f1530ba..e366632 100644
---- a/drivers/net/dsa/realtek/Kconfig
-+++ b/drivers/net/dsa/realtek/Kconfig
-@@ -35,7 +35,8 @@ config NET_DSA_REALTEK_RTL8365MB
- 	depends on NET_DSA_REALTEK_SMI || NET_DSA_REALTEK_MDIO
- 	select NET_DSA_TAG_RTL8_4
- 	help
--	  Select to enable support for Realtek RTL8365MB-VC and RTL8367S.
-+	  Select to enable support for Realtek RTL8365MB-VC, RTL8367S and
-+	  RTL8367S-VB.
- 
- config NET_DSA_REALTEK_RTL8366RB
- 	tristate "Realtek RTL8366RB switch driver"
-diff --git a/drivers/net/dsa/realtek/rtl8365mb.h b/drivers/net/dsa/realtek/rtl8365mb.h
-index 0ada87b..bdcd6c2 100644
---- a/drivers/net/dsa/realtek/rtl8365mb.h
-+++ b/drivers/net/dsa/realtek/rtl8365mb.h
-@@ -70,10 +70,6 @@ struct rtl8365mb_family_info {
- const struct rtl8365mb_family_info *
- rtl8365mb_get_family_info(struct realtek_priv *priv);
- 
--int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
--				     bool link, int speed, int duplex,
--				     bool tx_pause, bool rx_pause);
--
- static inline bool rtl8365mb_is_d(struct realtek_priv *priv)
- {
- 	return rtl8365mb_get_family_info(priv)->family == RTL8365MB_FAMILY_D;
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
-index 5425604..ddff052 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_main.c
-+++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
-@@ -89,6 +89,18 @@
-  * things will work out-of-the-box for other chips, and a careful review of the
-  * vendor driver may be needed to expand support. The RTL8365MB-VC seems to be
-  * one of the simpler chips.
-+ *
-+ * The RTL8367S-VB (chip ID 0x6642) is not part of the family listed above. It
-+ * belongs to a newer generation, which this driver calls family D. Its
-+ * registers differ in the VLAN table, the external interface speed and RGMII
-+ * configuration, the SerDes, the L2 lookup table (FDB/MDB entry layout, no
-+ * EFID, LUT configuration registers) and the table access control register,
-+ * so the code paths specific to it are selected with rtl8365mb_is_d() or
-+ * through struct rtl8365mb_family_info. Unlike family C, it does not use an
-+ * initialization jam table: the vendor RTL8367D driver leaves switch_init()
-+ * empty, the max packet length is taken from 0x088C (selected by default
-+ * through 0x0883; the alternate config at 0x088D is not used), and 0x03FA
-+ * is left at its reset default.
-  */
- 
- #include <linux/bitfield.h>
-@@ -119,9 +131,9 @@
- #define RTL8365MB_NUM_PHYREGS		32
- #define RTL8365MB_PHYREGMAX		(RTL8365MB_NUM_PHYREGS - 1)
- #define RTL8365MB_MAX_NUM_PORTS		11
--/* Valid for the whole family except RTL8370B, which has 4160 entries.
-- * RTL8370B is mentioned in vendor code but it might not even belong
-- * to the same RTL8367C family.
-+/* Valid for the whole RTL8367C family (and for family D, RTL8367S-VB)
-+ * except RTL8370B, which has 4160 entries. RTL8370B is mentioned in
-+ * vendor code but it might not even belong to the same RTL8367C family.
-  */
- #define RTL8365MB_LEARN_LIMIT_MAX	2112
- #define RTL8365MB_MAX_NUM_EXTINTS	3
-@@ -827,6 +839,10 @@ static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
- 					    bool link, int speed, int duplex,
- 					    bool tx_pause, bool rx_pause);
- 
-+static int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
-+					    bool link, int speed, int duplex,
-+					    bool tx_pause, bool rx_pause);
+Changes in v3:
+- Rebase onto current docs-next, dropping the rules removed by commit
+  202107dcc7 ("docs: stable-kernel-rules: drop rules the stable trees
+  do not apply").
+- Apply Daniel Pereira's wording fix to the regression example.
+
+Link to v3: https://lore.kernel.org/r/20261212001439.932415-1-ic.gabrielribeiro@gmail.com/
+Link to v2: https://lore.kernel.org/r/20261020041340.447727-4-lucasadramalho@gmail.com/
+
+ .../translations/pt_BR/process/index.rst      |   1 +
+ .../pt_BR/process/stable-kernel-rules.rst     | 251 ++++++++++++++++++
+ 2 files changed, 252 insertions(+)
+ create mode 100644 Documentation/translations/pt_BR/process/stable-kernel-rules.rst
+
+diff --git a/Documentation/translations/pt_BR/process/index.rst b/Documentation/translations/pt_BR/process/index.rst
+index 9e29548951..83ed578c62 100644
+--- a/Documentation/translations/pt_BR/process/index.rst
++++ b/Documentation/translations/pt_BR/process/index.rst
+@@ -65,6 +65,7 @@ Estas são as regras pelas quais tentamos viver na comunidade do kernel
+    kernel-enforcement-statement
+    kernel-driver-statement
+    stable-api-nonsense
++   stable-kernel-rules
+    management-style
+    researcher-guidelines
+    coding-assistants
+diff --git a/Documentation/translations/pt_BR/process/stable-kernel-rules.rst b/Documentation/translations/pt_BR/process/stable-kernel-rules.rst
+new file mode 100644
+index 0000000000..08e6f6898e
+--- /dev/null
++++ b/Documentation/translations/pt_BR/process/stable-kernel-rules.rst
+@@ -0,0 +1,251 @@
++.. SPDX-License-Identifier: GPL-2.0
 +
- static const struct rtl8365mb_family_info rtl8365mb_family_c = {
- 	.family = RTL8365MB_FAMILY_C,
- 	.jam_table = rtl8365mb_c_init_jam,
-@@ -848,6 +864,24 @@ static const struct rtl8365mb_family_info rtl8365mb_family_c = {
- 	.qos_set_untag_pcp = rtl8365mb_c_qos_set_untag_pcp,
- };
- 
-+static const struct rtl8365mb_family_info rtl8365mb_family_d = {
-+	.family = RTL8365MB_FAMILY_D,
-+	.ext_config_forcemode = rtl8365mb_d_ext_config_forcemode,
-+	.vlan_4k_read = rtl8365mb_d_vlan_4k_read,
-+	.vlan_4k_write = rtl8365mb_d_vlan_4k_write,
-+	.vlan_port_get_pvid = rtl8365mb_d_vlan_port_get_pvid,
-+	.vlan_port_reset_pvid = rtl8365mb_d_vlan_port_reset_pvid,
-+	.vlan_pvid_port_set = rtl8365mb_d_vlan_pvid_port_set,
-+	.vlan_pvid_port_clear = rtl8365mb_d_vlan_pvid_port_clear,
-+	.l2_entry_size = RTL8365MB_D_L2_ENTRY_SIZE,
-+	.l2_data_to_uc = rtl8365mb_d_l2_data_to_uc,
-+	.l2_uc_to_data = rtl8365mb_d_l2_uc_to_data,
-+	.l2_data_to_mc = rtl8365mb_d_l2_data_to_mc,
-+	.l2_mc_to_data = rtl8365mb_d_l2_mc_to_data,
-+	.qos_iprio_to_hw = rtl8365mb_d_qos_iprio_to_hw,
-+	.qos_hw_to_iprio = rtl8365mb_d_qos_hw_to_iprio,
-+};
++.. _pt_BR_stable_kernel_rules:
 +
- /**
-  * struct rtl8365mb_chip_info - static chip-specific info
-  * @name: human-readable chip name
-@@ -938,6 +972,19 @@ static const struct rtl8365mb_chip_info rtl8365mb_chip_infos[] = {
- 		},
- 		.num_tx_queues = 8,
- 	},
-+	{
-+		.name = "RTL8367S-VB",
-+		.chip_id = 0x6642,
-+		.chip_ver = 0x0010,
-+		.family_info = &rtl8365mb_family_d,
-+		.port_mask = PORT_MASK(GENMASK(4, 0) | BIT(6) | BIT(7)),
-+		.extints = {
-+			{ 6, 0, PHY_INTF(SGMII) | PHY_INTF(HSGMII) },
-+			{ 7, 1, PHY_INTF(MII) | PHY_INTF(TMII) |
-+				PHY_INTF(RMII) | PHY_INTF(RGMII) },
-+		},
-+		.num_tx_queues = 8,
-+	},
- };
- 
- enum rtl8365mb_stp_state {
-@@ -2043,9 +2090,9 @@ static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
- 	return 0;
- }
- 
--int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
--				     bool link, int speed, int duplex,
--				     bool tx_pause, bool rx_pause)
-+static int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
-+					    bool link, int speed, int duplex,
-+					    bool tx_pause, bool rx_pause)
- {
- 	u32 r_tx_pause;
- 	u32 r_rx_pause;
---
-2.53.0
++Tudo o que você sempre quis saber sobre as versões estáveis do Linux
++====================================================================
++
++Regras sobre quais tipos de patches são aceitos e quais não são na árvore
++"-stable":
++
++- A correção, ou uma correção equivalente, já deve existir na linha principal
++  do Linux (upstream).
++- Deve estar correta e ter sido testada.
++- Deve seguir as regras de
++  :ref:`Documentation/translations/pt_BR/process/submitting-patches.rst
++  <pt_BR_submittingpatches>`.
++- Deve corrigir um erro real que afete as pessoas ou apenas adicionar um ID
++  de dispositivo. Sobre o primeiro caso:
++
++  - Corrigir um problema como um oops, um travamento, corrupção de dados,
++    um problema real de segurança, uma peculiaridade de hardware, um erro
++    de compilação (exceto em itens marcados com CONFIG_BROKEN) ou algum
++    problema do tipo "isso não é nada bom".
++  - Problemas graves relatados por usuários de um kernel de distribuição
++    também devem ser considerados se as correções resolverem um problema
++    notável de desempenho ou interatividade. Como essas correções não são
++    tão óbvias e apresentam maior risco de causar uma regressão sutil, elas
++    só devem ser enviadas pelo mantenedor do kernel da distribuição e
++    devem incluir um adendo com um link para uma entrada no bugzilla, se
++    houver, e informações adicionais sobre o impacto visível para o usuário.
++  - Não são aceitas correções "triviais" sem benefício para os usuários
++    (alterações ortográficas, limpeza de espaços em branco etc.).
++
++
++Procedimento para enviar patches à árvore -stable
++-------------------------------------------------
++
++.. note::
++
++   Correções de segurança não devem ser tratadas (exclusivamente) pelo
++   processo de revisão -stable, mas devem seguir os procedimentos em
++   :ref:`Documentation/translations/pt_BR/process/security-bugs.rst
++   <pt_BR_securitybugs>`.
++
++Há três opções para enviar uma alteração às árvores -stable:
++
++1. Adicionar uma "stable tag" à descrição de um patch que será enviado para
++   inclusão na linha principal.
++2. Pedir à equipe stable que inclua um patch já integrado à linha principal.
++3. Enviar à equipe stable um patch equivalente a uma alteração já integrada
++   à linha principal.
++
++As seções abaixo descrevem cada opção em mais detalhes.
++
++A :ref:`pt_BR_option_1` é **fortemente** preferida; é a opção mais fácil e
++mais comum.
++A :ref:`pt_BR_option_2` destina-se principalmente a alterações para as
++quais o backport não foi considerado no momento do envio.
++A :ref:`pt_BR_option_3` é uma alternativa às opções anteriores quando um
++patch integrado à linha principal precisa de ajustes para ser aplicado a
++séries mais antigas (por exemplo, devido a alterações na API).
++
++Ao usar a opção 2 ou 3, você pode pedir que sua alteração seja incluída em
++séries -stable específicas. Nesse caso, certifique-se de que a correção ou
++uma equivalente seja aplicável, tenha sido enviada ou já esteja presente em
++todas as árvores -stable mais recentes que ainda têm suporte. Isso tem o
++objetivo de evitar regressões que os usuários poderiam encontrar ao
++atualizar caso, por exemplo, uma correção integrada no 5.19-rc1 fosse
++portada para o 5.10.y, mas não para o 5.15.y.
++
++.. _pt_BR_option_1:
++
++Opção 1
++*******
++
++Para que um patch enviado para inclusão na linha principal seja selecionado
++automaticamente mais tarde pelas árvores -stable, adicione esta etiqueta à
++seção de sign-off::
++
++  Cc: stable@vger.kernel.org
++
++Use ``Cc: stable@kernel.org`` em vez disso ao corrigir vulnerabilidades
++ainda não divulgadas: isso reduz a chance de expor acidentalmente a
++correção ao público por meio do 'git send-email', pois as mensagens
++enviadas a esse endereço não são entregues em lugar algum.
++
++Depois que o patch for integrado à linha principal, ele será aplicado à
++árvore -stable sem que o autor ou o mantenedor do subsistema precise fazer
++mais nada.
++
++Para enviar instruções adicionais à equipe stable, use um comentário em
++linha no estilo do shell para passar observações arbitrárias ou
++predefinidas:
++
++* Especifique pré-requisitos adicionais para a seleção por cherry-pick::
++
++    Cc: <stable@vger.kernel.org> # 3.3.x: a1f84a3: sched: Check for idle
++    Cc: <stable@vger.kernel.org> # 3.3.x: 1b9508f: sched: Rate-limit newidle
++    Cc: <stable@vger.kernel.org> # 3.3.x: fd21073: sched: Fix affinity logic
++    Cc: <stable@vger.kernel.org> # 3.3.x
++    Signed-off-by: Ingo Molnar <mingo@elte.hu>
++
++  A sequência de etiquetas indica que se deve executar::
++
++    git cherry-pick a1f84a3
++    git cherry-pick 1b9508f
++    git cherry-pick fd21073
++    git cherry-pick <this commit>
++
++  Observe que, em uma série de patches, não é necessário listar como
++  pré-requisitos os patches que fazem parte da própria série. Por exemplo,
++  nesta série::
++
++    patch1
++    patch2
++
++  patch2 depende de patch1, mas não é necessário listar patch1 como
++  pré-requisito de patch2 se você já tiver marcado patch1 para inclusão na
++  árvore -stable.
++
++* Indique os pré-requisitos de versão do kernel::
++
++    Cc: <stable@vger.kernel.org> # 3.3.x
++
++  A etiqueta indica que se deve executar::
++
++    git cherry-pick <this commit>
++
++  em cada árvore -stable a partir da versão especificada.
++
++  Observe que essa etiqueta é desnecessária se a equipe stable puder
++  deduzir as versões apropriadas a partir das etiquetas Fixes:.
++
++* Adie a inclusão de patches::
++
++    Cc: <stable@vger.kernel.org> # after -rc3
++
++* Aponte problemas conhecidos::
++
++    Cc: <stable@vger.kernel.org> # see patch description, needs adjustments for <= 6.3
++
++Também há uma variante da etiqueta stable que pode ser usada para fazer com
++que as ferramentas de backport da equipe stable (por exemplo, AUTOSEL ou
++scripts que procuram commits com uma etiqueta 'Fixes:') ignorem uma
++alteração::
++
++     Cc: <stable+noautosel@kernel.org> # reason goes here, and must be present
++
++.. _pt_BR_option_2:
++
++Opção 2
++*******
++
++Se o patch já tiver sido integrado à linha principal, envie um e-mail para
++stable@vger.kernel.org com o assunto do patch, o ID do commit, o motivo
++pelo qual você acredita que ele deve ser aplicado e as versões do kernel
++às quais deve ser aplicado.
++
++.. _pt_BR_option_3:
++
++Opção 3
++*******
++
++Depois de verificar que o patch segue as regras acima, envie-o para
++stable@vger.kernel.org e indique as versões do kernel às quais deseja que
++ele seja aplicado. Nesse caso, você deve indicar o ID do commit upstream
++no registro de alterações do envio, em uma linha separada acima do texto
++do commit, assim::
++
++  commit <sha1> upstream.
++
++Ou, alternativamente::
++
++  [ Upstream commit <sha1> ]
++
++Se o patch enviado diferir do patch upstream original (por exemplo,
++porque precisou ser adaptado à API mais antiga), isso deve ser documentado
++e justificado com muita clareza na descrição do patch.
++
++
++Acompanhamento do envio
++-----------------------
++
++O remetente receberá um ACK quando o patch for aceito na fila, ou um NAK
++se for rejeitado. Essa resposta pode levar alguns dias, conforme a agenda
++dos membros da equipe stable.
++
++Se for aceito, o patch será adicionado à fila -stable para revisão por
++outros desenvolvedores e pelo mantenedor do subsistema relevante.
++
++
++Ciclo de revisão
++----------------
++
++- Quando os mantenedores -stable decidirem iniciar um ciclo de revisão, os
++  patches serão enviados ao comitê de revisão, ao mantenedor da área
++  afetada pelo patch (a menos que o remetente seja o mantenedor dessa
++  área) e em cópia (CC:) para a lista de discussão linux-kernel.
++- O comitê de revisão tem 48 horas para aprovar (ACK) ou rejeitar (NAK) o
++  patch.
++- Se um membro do comitê rejeitar o patch ou membros da lista linux-kernel
++  apresentarem objeções levantando problemas que os mantenedores e os
++  membros não perceberam, o patch será removido da fila.
++- Os patches aprovados serão publicados novamente como parte de uma
++  versão candidata (-rc), para serem testados por desenvolvedores e
++  testadores.
++- Geralmente é publicada apenas uma versão -rc. No entanto, se houver
++  problemas pendentes, alguns patches poderão ser modificados ou
++  removidos, ou outros poderão ser adicionados à fila. Nesse caso, versões
++  -rc adicionais serão publicadas e testadas até que nenhum problema seja
++  encontrado.
++- É possível responder às versões -rc na lista de discussão enviando um
++  e-mail "Tested-by:" com as informações de teste desejadas. As etiquetas
++  "Tested-by:" serão reunidas e adicionadas ao commit de lançamento.
++- Ao final do ciclo de revisão, a nova versão -stable será lançada com
++  todos os patches enfileirados e testados.
++- Patches de segurança serão aceitos diretamente na árvore -stable pela
++  equipe de segurança do kernel e não passarão pelo ciclo normal de
++  revisão. Entre em contato com a equipe de segurança do kernel para saber
++  mais sobre esse procedimento.
++
++
++Árvores
++-------
++
++- As filas de patches, tanto das versões concluídas quanto das versões em
++  andamento, podem ser encontradas em:
++
++    https://git.kernel.org/pub/scm/linux/kernel/git/stable/stable-queue.git
++
++- As versões finalizadas e identificadas por tags de todos os kernels
++  -stable podem ser encontradas em ramificações separadas por versão em:
++
++    https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
++
++- As versões candidatas de todas as versões do kernel -stable podem ser
++  encontradas em:
++
++    https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git/
++
++  .. warning::
++     A árvore -stable-rc é um instantâneo da árvore stable-queue e muda com
++     frequência; por isso, é rebaseada frequentemente. Ela deve ser usada
++     apenas para testes (por exemplo, por sistemas de integração contínua).
++
++
++Comitê de revisão
++-----------------
++
++- É formado por vários desenvolvedores do kernel que se voluntariaram para
++  essa tarefa e por alguns que não se voluntariaram.
+
+base-commit: a0ead7121d71c55e27bf89e312f26903315c3864
+-- 
+2.47.3
 
