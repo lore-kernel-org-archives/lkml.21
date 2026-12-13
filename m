@@ -1,55 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797185350;
-	b=vImpn+YFbkDzchx6ysRnJS2OwKUWseP8bHjtl63jZg2rPPX2KFIPYnVyReFkbWwjH5ls
-	 q5KgVfT5o6RVA/1XONy0JTIn2hRC8ELTTc/xTiH6T0ltzf2O4T7oM6Eqfv7HWF3xgEEdC
-	 k8tCtrm2Z81ZvhNDkneA9QKnRhJNtfIG9EcwzTOvRotuusa6iBPnpN8UiIOzmB61lUNZe
-	 75aVAYFQlGDEAbfZUG9w+syZ82vPUonnNmHe8LgqxkDR0sFyb60UgKCvAPIQZy1Z27ocG
-	 pjlRTMXl1GC9ZH1J4lqmUVir2VBGCKWYzy6HWcLbU8LyImkJCBaKrGHXGS+xjJQmDvQ==
+	t=1797185461;
+	b=clWz/jf3OpJ2wQCuIyCRvLo6mBQIvdZEKZs0JbXVjXgOJPXcoBZa/x9wZLo7E2e4bCYI
+	 fmBqJZjcDbluSPJSBPwrOLh9gTl07T+7H49KcVp59KlGtV9bZ0nj23yXW6BmF7N0t9U3X
+	 677G0xJwlJACOPwmpsskm6z+4kMX/gYe1Aw7FygWml/HXFnOYhvERjR5GX1HwkA62M0z4
+	 EwIrK4DLSbNCi0jRvYnJSDWjDJIBwqRbJPImkxgy3K5U0UTydN+6gk82XpZ/7inMvT3aS
+	 8M96fV5CRrokdHyJ3i+kGX1p6fkqQH3he4YxnyPIZY2K5VmaAYgBjeA0eETCNt4StcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797185350;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Al9xXD0cj/L8Lvk8uPzRGGmpKWUqvd1lpOW7DPnRdAE=;
-	b=MfoYMnKlH8hzzdzq/VVeh8qADLnm2XfQlhBntuvU0lX96/Vl0nhKcTud827ocB4WeKOM
-	 GshavYxpb66e0xIDU6hk+Z7WWOqsVCup0JYRQc5Mtyvd3hXsjjKq1sxDynno1fAl0jZk9
-	 1Z3JbTNk9J2qT9Dhhl/Qox4APVJemoUDDAu7TVxNgfbg1ALvEL2w6yTvb6pOkTg0G3bZt
-	 iY6BfgDTgbhY3G1ePkPlhNdHVfflPDeTyE5a2qRjeHS25d77qmgPpd07TzHPOdJYcIr6b
-	 oVHea+ZQae3oeUE38jrSyiIBcpD0PhxqKnYpgm68tbIJWSklpz3ekpNtn2f6X+FknUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797185461;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=W5qOm+v9cP6Es51IcaPZRSJaz1P3jqsQ0kNakh7ys+E=;
+	b=ejGVxx98UfQfjJyPqtGfM5qCuKZfWuHj4smtWAhKC3sqR2iVOrDkWJr/Tj7qCIUJL0mn
+	 QcMpNkaAb4FGqH+y9VW+hvNZu01JeMu49iaGeXPtWrgJI1OvfJa8s35Au9l744IowREK9
+	 ai8/OQLTVS2sdGnDUOYtcHOWC8pBtyd4xLXPE0S/INA9aarkC3wjOtn5J/TaO8A3/Q5My
+	 yrI2n0x2RHO/MtdRLWI9MjadY8Qd5Ss9Vd86EsMEUNGk4mx2G9JKRXXOUWsYzcEs6HwxP
+	 slWbMjvhIfMrsZbHO0RxzQshSZIJIiv7dXcIajz4L4Lrl7iUYz61dbCswp2cysAykrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pojc85bw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ciHFNKSu;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 643D1606A32C
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 18:09:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 203DC606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 18:11:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 203DC606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pojc85bw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 172EF1F01571
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 18:09:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797185350;
-	bh=Al9xXD0cj/L8Lvk8uPzRGGmpKWUqvd1lpOW7DPnRdAE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Pojc85bwpmn05ZdKR2QYEt8h60XiFL5osOWuxqjYIWgcQiYiAdqF9ar6kPlF/h+5Z
-	 kkdHIBjXw11v4CLfBS1TTmykQKYskwBmYGJsUp6wmIPPSKmDt9oZmJf8R8VbYNauyF
-	 RL0mRPG3krSqzx/dnc4y3DX/51dt3JI33EVpnh0mWTdLgH/da+oYSMokreTlaB2NbC
-	 pX7YbkaMq9kS4lCb+kABMU5au1ZxxLiQa5U4nmF9YAUnNZ9r5qlZZijKKTgLeLIFzt
-	 M31bPBb1FeyGLXUBLOH8o/xlFQXeaKNy5DR4glS/0N9q5F0rP6fNm5QWHCosSl3wVM
-	 djzGl8zdjV6aA==
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c37939f91fso1983530e87.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 10:09:09 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHGeS6E/KBXRMVL5FMmKCAyIkWMEJHayNwUm2IGNscl2iSFahPVtlOk6H2W6C6ULNoj5mYhbgwnmLNHflU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG9harOAb2xYK5EzjqYzgjwztsILKd3GC/Do8GawzjEZQOG75vv
-	Vz4SW2LbRosBMjvOcc65NmlfdNIBdKIURV/6MfyXIyxlyZrj+LW466CPmL+YYIeltfJDHUEawGJ
-	lmhyq7kB6epLIX2aG5Lmig4fFvXMjL3U=
-X-Received: by 2002:a05:6512:159f:b0:5c3:9bae:199c with SMTP id
- 2adb3069b0e04-5c5129e651bmr996579e87.19.1797185348784; Sun, 13 Dec 2026
- 10:09:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ciHFNKSu
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-491971ac844so2002621f8f.2
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 10:11:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797185459; x=1797790259; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=W5qOm+v9cP6Es51IcaPZRSJaz1P3jqsQ0kNakh7ys+E=;
+        b=ciHFNKSuQ9GKmoLdSuvRAXuU2HGjMgtZHR4eSb7rVCHST7D/wuvX9qyNRJdKD4y1dw
+         3NSsRUVRvzNwZSPmsd3IS7wBKd7EMsIjv5M4VitaR82ZTWzHbtJSScjcRm45oB5BTpnq
+         dW52vvZrGfCkhv4GEvBiRqKd2ghwPL/aSZoWYzalX6dPna1xhigVL33k1B0G0dvh0gvo
+         L6u21QI5BA70+hgBOu743dKQ01FtsffdQe7K6oeHhYdClF1VUUp0siwF903+YqLZUEci
+         5XyP7VSD0Xa9XrpDHVn8T2zPo8ExwqYW2RW9JvPov98qIal3K0p57HhgwTsTVQGIE1Aa
+         nItg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797185459; x=1797790259;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=W5qOm+v9cP6Es51IcaPZRSJaz1P3jqsQ0kNakh7ys+E=;
+        b=sZE7T48zujJxmnLzXf9+KWMpzIsIFhSa3gr0L4YqR8r7pXjU17hrkMPFOH3mC+fTMz
+         9mxTBp6H+W24RrsdxELv+BfgdN+zaOvHPMoOJgIJKx2DW8F6WuO4x5UkLlXBqWKHIvwx
+         jBtTfN72+WvVQqcKfRhoStC+ufzKq4gDPPPGWcPwJEpCTYZ48sAcsT4m6uhVrtw/JZEv
+         d0O7Ey3DgUPyr4s7yeVK9eIkNaDBjzylNLUNpOVcsTIJqEzZX6a79rRJ+63cerickm5s
+         cAiA/PE3+yQdmkXpHGvjTxZRbvQpFqqV34KNBrIdyHXRY9nfCkIsLgBmuteETjzlJpYO
+         Ojdg==
+X-Forwarded-Encrypted: i=1; AL+hErFRHToVT2FOucLlmgCaBLLnCOIb+ml20Xk83u7P8jNEe+WZP3hsTpO7Tk3ifVfP5d+isWvtvDPOTBTV1v8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGjrC3EK3najW14YsvFdmDAel5aZpcdeYmAHev2eR31Qp5AZBxE
+	j9GxkgbSXiYitMWbAC4kWEmJQHdO96sXkxt3x5AF91zrUWCPzT+vBKfY
+X-Gm-Gg: AZFdTZej+uHRm1WjD5/57k8OPYgDAWIJ907B5K0xAJTAA7VDK3TKPE5EhIevwkx+sNw
+	I+fb1mfPE97APsYe2HLijKMAIVGQNZPf8WrSIrxdivEOqasI7vBJ4gU1KNN9Lji0XNeXe5BnY4w
+	b6Uv2ar7A6bgcbsO2RhE+Ts6L1pOOTj2kniFpeOXihE/9JQQ4U9bKqz66RXKVBgWuwAqXomj1uX
+	hyzfLxuHbLC045pvQQYAjRJFqG4+H9faPU8S6PNEYrF3w1kyXOQoF7ahKZMzzCoQ8FumbzDm9yn
+	XzSNcKJm+V03YRmVSqnbV4PqxQkHzCHvXYNq8sgvU1885LdnSjrS1lksx9PcEK72pUmQP4mrAYN
+	l/KysxExj9lEZKBzERZwIBfcl4+aR8TW3aJ9xCBWqlFwpgW6Jq7wk+HzmxMoEQ9tKfN737V+8XM
+	4CvZVlg31TMZzRhkJ2zBlnZNfUJ6awU13wiTFlGHd6Ha+yQh8RDB6pW7S1Una1VaucE8VAGn4dI
+	zC3LmQOGHdJLirMW1ZlAagMyPXtTtbxx7rfoCc9IgGwgcto5GoPsYLg44aq5sCp3SHRCrFJxP1D
+	p6tNCmZ6dE0N6mwjO9lf20q6txYBYrwcASQPLCRYOYXJXd8T3tE8FnWzAERPl4fXRSZF4Y+r6lq
+	eSBtfi3shF/7lK1SI5W18ed7PsD3M0Y27R/FRvCYZ29R8xDNmuSaw7C2ZPsQdLA==
+X-Received: by 2002:a5d:5d01:0:b0:4ce:f18a:4888 with SMTP id ffacd0b85a97d-4e55a7d97bdmr7698372f8f.40.1797185459364;
+        Sun, 13 Dec 2026 10:10:59 -0800 (PST)
+Received: from dev.tailad3858.ts.net ([158.47.184.26])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64a152790sm4941684f8f.5.2026.12.13.10.10.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 10:10:58 -0800 (PST)
+From: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+To: Rong Zhang <i@rong.moe>
+Cc: Mark Pearson <mpearson-lenovo@squebb.ca>,
+	"Derek J. Clark" <derekjohn.clark@gmail.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Armin Wolf <W_Armin@gmx.de>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Gabriele <rocchiagabriele@proton.me>,
+	platform-driver-x86@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/6] platform/x86: lenovo-wmi-other: Improve fan reporting and add simulated PWM control
+Date: Sun, 13 Dec 2026 19:10:57 +0100
+Message-ID: <20261213181057.652243-1-karpenkovladyslav227@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
+References: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,131 +108,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210074442.386124-1-shanshanzhang711@gmail.com> <20261211051729.542007-1-shanshanzhang711@gmail.com>
-In-Reply-To: <20261211051729.542007-1-shanshanzhang711@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Sun, 13 Dec 2026 19:08:55 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmMrot1mf9EQPeyZf7pzf40-taDz3eihsTs+gUgKhLCjQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pk0pusvaXYoJxDhUXf2vK0J6cRrghS3jKiUbKaKAJWUl4poKNuh_jHUrU
-Message-ID: <CAD++jLmMrot1mf9EQPeyZf7pzf40-taDz3eihsTs+gUgKhLCjQ@mail.gmail.com>
-Subject: Re: [PATCH v3] soc: airoha: Add EN7581 GPIO system controller provider
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Lee Jones <lee@kernel.org>, linux-kernel@vger.kernel.org, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
-	Steven Rostedt <rostedt@goodms.org>, Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>, 
-	Christian Marangi <ansuelsmth@gmail.com>, Lorenzo Bianconi <lorenzo@kernel.org>, 
-	Benjamin Larsson <benjamin.larsson@genexis.eu>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
-	stable@vger.kernel.org, mfd@lists.linux.dev, linux-gpio@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi ShanShah,
+Hi Rong,
 
-thanks for your patch!
+I tested the full series on my Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW)
+against 7.3.6 (with three small changes for 7.4 APIs), and compile-tested
+it with W=1 on review-ilpo-next.
 
-On Fri, Dec 11, 2026 at 6:17=E2=80=AFAM ShanShanZhang
-<shanshanzhang711@gmail.com> wrote:
+This laptop has no LENOVO_FAN_TEST_DATA and its fan SetFeatureValue() is
+a no-op, so I couldn't test the constraint checks in 2/6 or whether pwmX
+writes change the actual fan speed.
 
-> The EN7581 GPIO system controller is described as a generic syscon.
-> The pinctrl and PWM children fetch their shared regmap from the parent
-> DT node. Child probe order therefore determines which driver creates
-> the regmap.
->
-> The pinctrl driver calls device_node_to_regmap() on its parent node.
-> The IRQ core holds the raw interrupt descriptor lock and then calls
-> the GPIO irq_chip callbacks. Those callbacks use regmap update, clear
-> and write helpers, so the access path is:
->
->   raw desc->lock
->     -> airoha_irq_unmask()/airoha_irq_mask()/airoha_irq_ack()
->       -> regmap helpers
->         -> generic syscon regmap lock
->
-> The pinctrl GPIO IRQ callbacks run in atomic context, but the generic
-> syscon regmap uses a sleeping lock under PREEMPT_RT. Creating the raw
-> regmap only in the pinctrl probe is not robust: any child can create
-> the generic regmap first, in which case
-> of_syscon_register_regmap() fails with -EEXIST.
->
-> Add a dedicated SoC provider driver and register a raw-spinlock regmap
-> before the pinctrl and PWM platform drivers probe. Force its probe to
-> be synchronous and select it from the EN7581 pinctrl so disabling the
-> provider cannot silently restore the broken generic map. Restrict the
-> driver to ARM64 Airoha platforms to avoid enabling it for unrelated
-> 32-bit Airoha SoCs.
->
-> Keep the generic syscon DT ABI by accepting any reg window of at least
-> one 32-bit register and deriving max_register from its actual size
-> instead of requiring exactly 0xc0 bytes.
->
-> Cc: stable@vger.kernel.org
-> Fixes: 1c8ace2d0725 ("pinctrl: airoha: Add support for EN7581 SoC")
-> Suggested-by: Uwe Kleine-K=C3=B6nig <u.kleine-koenig@baylibre.com>
-> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+What worked on 82XW:
+- gpu_nv_cpu_boost is exposed (current 0, default 0, min 0, max 20).
+- With default parameters, relax_fan_constraint=1 alone, or
+  expose_all_fans=1 alone: fan{1,2}_div (100) and fan{1,2}_input (2200 RPM)
+  are exposed read-only; fanX_target, pwmX, and pwmX_enable stay hidden.
+- With expose_all_fans=1 relax_fan_constraint=1: fan{1,2}_target,
+  pwm{1,2} (21 at 2200 RPM), and pwm{1,2}_enable (2) appear; out-of-range
+  writes return -EINVAL, and writing pwm1_enable=2 succeeds.
+- Sysfs unbind and bind work without issues.
 
-Aha OK...
-
-> diff --git a/drivers/pinctrl/airoha/Kconfig b/drivers/pinctrl/airoha/Kcon=
-fig
-> index 0f0986c81219..172678e65d9f 100644
-> --- a/drivers/pinctrl/airoha/Kconfig
-> +++ b/drivers/pinctrl/airoha/Kconfig
-> @@ -33,7 +33,9 @@ config PINCTRL_AIROHA_AN7563
->  config PINCTRL_AIROHA_AN7581
->         tristate "AN7581 pinctrl"
->         depends on ARM64 || COMPILE_TEST
-> +       depends on HAS_IOMEM
->         depends on PINCTRL_AIROHA
-> +       select AIROHA_EN7581_SYSCTL
-
-So if we have pin control we select sys control?
-
-Why?
-
-> +config AIROHA_EN7581_SYSCTL
-> +       bool "Airoha EN7581 GPIO system controller"
-> +       depends on OF && HAS_IOMEM && ((ARM64 && ARCH_AIROHA) || COMPILE_=
-TEST)
-> +       select MFD_SYSCON
-> +       select REGMAP_MMIO
-> +       default ARM64 && ARCH_AIROHA
-
-Look this is selected for ARCH_AIROHA anyway,
-and I bet PINCTRL_AIROHA us default for ARCH_AIROHA
-right? Otherwise make it.
-
-
-> +static struct platform_driver airoha_en7581_gpio_sysctl_driver =3D {
-> +       .probe =3D airoha_en7581_gpio_sysctl_probe,
-> +       .driver =3D {
-> +               .name =3D "airoha-en7581-gpio-sysctl",
-> +               .probe_type =3D PROBE_FORCE_SYNCHRONOUS,
-> +               .of_match_table =3D airoha_en7581_gpio_sysctl_of_match,
-> +               .suppress_bind_attrs =3D true,
-> +       },
-> +};
-
-This never is removed?
-
-> +/*
-> + * Register before the pinctrl and PWM platform drivers probe. The force=
-d
-> + * synchronous probe type keeps the provider ahead of any child that can
-> + * create a generic regmap for the same node.
-> + */
-> +static int __init airoha_en7581_gpio_sysctl_init(void)
-> +{
-> +       return platform_driver_register(&airoha_en7581_gpio_sysctl_driver=
-);
-> +}
-> +subsys_initcall(airoha_en7581_gpio_sysctl_init);
-
-Use subsys_platform_driver().
-
-But can't you use just platform_driver()? Have you tested?
-
-Yours,
-Linus Walleij
+Thanks,
+Vladyslav
