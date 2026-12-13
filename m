@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150904;
-	b=V/Apl7KawX8ms04ATLgbWYyJrfvCoWo2rw5L/K1kc9o3ySiCxu66SXQDlfA8cKVxuK85
-	 mMLoBFlzrKmaUcSF+TZgZfgYucXbvoRSgj6jOKQKLheVZwoWoDhBC5p5uozfNs5j20EZe
-	 g6lqdlXvNMGYt0fjXJ1edpKRV3hVLVGQgy889/xEUh5fiTCT3kw14e0+i7DpDc0krO+nn
-	 pRlWfGkMztnisq2e7j27/BTfFCKRcBHGidto2tZhOOik8OiCfSti0g8F9oQikET/GM2Wg
-	 VD6LeQ6ZQ1puI8+4H4fuCqh4oER0KVpDa98q2TgzeuLajpZ7vjAAZfSsdhgjmDKP4BQ==
+	t=1797150891;
+	b=cJDoNfOTh/EbTnr6NXLuqBlGPuNrmdZ3uL6C2kmH5N4n5ODAD9LWLZ6ipgyxilDk5dTM
+	 bDxdz/6yi+TYa+6RpYmAqnfPzsSK7OVBAGGqD7CKPjSkvQZmSMyd4ohBEhuOzgS+lkxww
+	 pJV5Co3KCXrjfZ0fIVAMOhNFG3204HRRvMHVtH02aEu2I4uPvlGTscfsXy00CEKzdKrS5
+	 zwwhPWvk6SpEdD5v0L0A6O1oXwLFgXQ5SlYwcxSORD9ejWRJgmOYL5FOvtu/81wuyUKYp
+	 1UEKSUqbH8evplAZKhqoFXokvNiVJmlBxYXaZeidxatTDbqWldLZCt6xsdN26c2nVlQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150904;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150891;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Q/v8v1nHQmRIhlSS71W7ow7xp+9J7hmJpvTafP2gG1k=;
-	b=FGY5DCoh9Z5rnawpV5a3JKoQvaHAsE9MHnWeHToQcEfSurFKWgElFbKpZMab40P0Crpv
-	 ohtLsbof9MpDvbIcxeqUuLyazbchP9dKP5I0rhE6qZGHRC/CcaT8oI3+ZJKj6Fcr4rjf/
-	 b0IQMSduWnd91f7YUpoWrPqeMFbylZNsh2LXHV25orLL8XkwJGh9fB7DpK2c9iNC0RAIq
-	 OwtwfqAXRu5SXhgh4q0Au0HSVJSAwweV8aqGrVA00g9vF19PBf2GsoJaA5TKyDOpDteJJ
-	 8xNT/QNMO2yFBzkP8y5iHHA4mc23Ijp/Wz0QYXKN2XOcnOvR6eZnECCwy3L+4Cynu0w==
+	bh=KN2s4FTpfnoZT0XwtQpkrAOd+y1tEx/pADTAo2Nwm88=;
+	b=iAMaNfLTkalpjJamgjXhUaCwK1YGpFlV2M0Oa5QqS61ObwXnpkVDaLYY+/jIt4vgVpTN
+	 klZ57JSMC7EEqqS36amzQoHqchrGR9hXwuyUig+frusihCFnGWqpZYs5Tsa4DBvYDEAPn
+	 KYq/UDL6+RV0za+814PkkRMBMgnqJHOnVK8/ppMevt+BNtJ/Ub2Y2yBHTpg/Wxv8iYJin
+	 gmupB6og7H8hvI78DtjDGaLnpzQVera5SPZJ3cP5fffudAoi99DpoIcLpu7LjLBEdguyB
+	 aKJltd4Uj/Ds48iMVLKVpkvbbOIX2obig18CQiluKsTCO57bV50TFX/CX3K04luF7tg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lApdh+K6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ta18c48f;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 414C7607EE28;
-	Sun, 13 Dec 2026 08:35:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA03E606E40F;
+	Sun, 13 Dec 2026 08:34:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lApdh+K6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ta18c48f
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150904;
-	b=Odcva8hq7Eg4J9ORkHU/pb4nAjZUZQXbOqWwmYNnyEsBjr6e3epv7G+Lp9umpvOktyXs
-	 95UN84AAb+EG+K6XaLjg4Y99gc86/wCrjQUsswAVXubEwKMSU7AfqDSP/t5YCglSCGRI2
-	 DR/v26wsgkIJb/wWu5AOSVj1RtfjadyGYi9iCEq6tpQrUA6Kpoqi94UJwvjQaWWTHqR2J
-	 9E9AgLRWzVgcko2dKE1RzMv2onNQis0+sb8hINLY/tQSSJy90MGwbXwly4ahL2S4iqrMC
-	 rEfNnlGyAY933a3Nh/hwPjo6vgzVpLFcsa16DQ9Mw47eT4K1qsLube4oE9U9Sx2mFhA==
+	t=1797150891;
+	b=pzraZnaNWPOTDIWHqoYcB1k2l0zEirzzz5LNGG/xr8ZGXo7pZV0Q1wTNESjp3OUg6Ife
+	 tL44ymFUdLDermxYMYBHFISgAboe2BaK7IU8LbdoSkkMD0Hes8z4+n1ZluK9DCNkKh8Wg
+	 YFaxoOkFqTob/cnp/KAn8TLJeD4wPzTEdJf8VUziGvzReA7UFIIgFQpvJLdem5cKUWgum
+	 bDjxdFta6awP3VwCbNp+F2xq06j7g0MBAVfUL87WmseAYygb31wRViStMYFqUUZh45f/A
+	 r3R9MEmoIey7faP7giHTlCWEKtOAT5jJLwJsN9xwSX5zQ6Pz8txo5SKIAzoBYrZXwwg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150904;
+	c=relaxed/relaxed; t=1797150891;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Q/v8v1nHQmRIhlSS71W7ow7xp+9J7hmJpvTafP2gG1k=;
-	b=Jn8lxa69iQ6lATwFjLDL/rBE5w9fVuKTNLvUXa9urUmnC/04AmPFhrHRq826AFVuYozq
-	 k4+jmWmYrqqJmbOWWsMbvXrcGX1xoa14mT+Y0+18P6cYVTY/QxRtKBIYpWwBmFSSNci/v
-	 vqjsPPzFtRnVVtft2IG2LfeNfkioxomnVvyuOUgtR06N2M6+MhooA5ZaQHh0gHP/cKDSK
-	 IlKo77oyC/aWSWFU2A4rMtAg6HtPuoEGwjjP6ljeIM/7TmHw429XjGThniHnfyBvByYEg
-	 hd3pCAD/GaxkE2Hj+aTGH8DM5NU4/hXfc2ijIlxERNIl+wFqUaiv8c001DXbmLqpazA==
+	bh=KN2s4FTpfnoZT0XwtQpkrAOd+y1tEx/pADTAo2Nwm88=;
+	b=GpBDrqbgj0xn9uVXL91EpEH9QUpSVqI6osVVB5GgWKMsKA0UjvlYPUS/+qR6qBNyk1sC
+	 NsHzzCxO7Y+oXKbRclJ/am/lYa3r4Jts3TCszbx1FRXc2lPDp1f1qRXFhEPI6eXER4rI7
+	 yxhMiHdib+3Ui5RzHsTUpglEVFj9Ck6mUfT5Jkz30DWvouZ7OV2AExBC10mJ+2U9wWJDN
+	 asf1d+yFNuZh931ANCo43xv/HrtymSZMRypG7oMmdC4YP6XO0pQ8YYCkst+KVBAHYaDHW
+	 pX+tiv9bsVOZcfwxiOlKtxNWdrLbEgnG7wlnsqJr3eiSx2Q81giimCHwQYQWJuISaaw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EEBCF1F01563;
-	Sun, 13 Dec 2026 08:34:55 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 360341F0157A;
+	Sun, 13 Dec 2026 08:34:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150904;
-	bh=Q/v8v1nHQmRIhlSS71W7ow7xp+9J7hmJpvTafP2gG1k=;
+	s=k20260515; t=1797150891;
+	bh=KN2s4FTpfnoZT0XwtQpkrAOd+y1tEx/pADTAo2Nwm88=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=lApdh+K6dYJmqUr31pGnSS6IB6RMauslr8HrBMrO7E/J/Yk4cTmQN0lwrxxRbeKlo
-	 OHzkkfAcYz/mwNVtNYDVUwGgH9TgkzzMVtswXPQrgltg+JviLLYR1mph8lM1TQWDrO
-	 xIj97RDP4J6sbtKq3aRBOhJDYVLXT6qJ1VOcgzx8pyuyZLO3HvvFcEUH6Y1HAZz674
-	 12AHq3RFr09atdUt60X7yZfUVzIm9E+1Ks2+QZ430egulUu46TZR4+yaljSYSOhnqK
-	 uDwJ3oA0BgVMDHbOlqKWq8647xTpfIHz4Uxcv7lYi/xAXfI7WRjlZsXZ5qdyrrOhrX
-	 9PngeCSiK5Xng==
+	b=Ta18c48fwK+QNokckrpWuAEmoZEiY/Bqcif0wcr+d0AV3XmG4+h5P4SaPrveCan22
+	 +w601AcGF7XHW/Em+gWkX4DJKQmVc9vSwCE7XjPmQQfTA7iSbXVR3EbDXrUpfS1tRJ
+	 MSho02pSTb9S/+6HBtb0EDPD4gralPyfrAjP8tQYLDeqmXaOVspcDWXZ9xCZIFpVnW
+	 eO7vcaWTTAqlNTs+DK3SX1p7s4YkLVUMsMwtIudTW0oRSQUsreKmZ579fA7EbSqAAK
+	 WKjIBCm437dzhc23KDu2zLPUCej/gzxrlLnxrOCh5RT6MgnZod9+QlmiNCiJGhhsto
+	 vMCwssdOa3DRA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7F098533C9;
-	Sun, 13 Dec 2026 08:34:55 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A25AB53377;
+	Sun, 13 Dec 2026 08:34:33 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:55 +0530
-Subject: [PATCH 3/6] soc: mediatek: Add the MT6983 tinysys SCP driver
+Date: Sun, 13 Dec 2026 14:04:31 +0530
+Subject: [PATCH 08/11] power: supply: Add MediaTek MT6375 fuel gauge
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,28 +83,33 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-scp-v1-3-c971ecd4f07f@yahoo.com>
-References: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
-In-Reply-To: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
-To: Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
+Message-Id: <20261213-aries-mt6375-v1-8-ec9d2d66f980@yahoo.com>
+References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
+In-Reply-To: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
+To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Jjian Zhou <Jjian.Zhou@mediatek.com>, Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
+ Chunfeng Yun <chunfeng.yun@mediatek.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, 
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
  =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Badhri Jagan Sridharan <badhri@google.com>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
+Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org, 
+ mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150893; l=19040;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150863; l=21873;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=G9oF14rysJdO8SVYI0dK+/87oYK/d2smwKpXpsNjxJM=;
- b=SZhT0SH46L7O0s4gLsZ57iFIcrRuhqpxlWeVJ028T+n8PnbK/sy1gDBiqpNgSG2x/RTifSdSy
- FBpUYUIK8kVDngSFY7brzEE8wYenzU4ev+e2MoqfPJ8j8Jl8cGJ0qhb
+ bh=Hup5V+il+K901SQ2L0MIKd77V6SOIqA8wr4RRm+E9t8=;
+ b=XGL9/WgzCgQBRBqbRKw0O7onnflXZ0iZ4ShMrPcNqqPj8zTEgaVrUjJrixndwC0XpXzojorCD
+ xVQUEfG7MUvCtBfSHSjawSFt8c8VZllZ8rLApT6GUF5c4sF+q5DRxfj
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -115,618 +120,680 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add a driver for the System Companion Processor of the MT6983 (Dimensity
-9000). Its firmware is installed by the bootloader: release the core,
-and provide the IPI service of the firmware, over its mailboxes and
-shared SRAM, to the drivers of the child nodes.
+Add a driver for the GM30 fuel gauge of the MediaTek MT6375 SubPMIC.
 
-The SCP must be told to stay awake while the AP accesses it, through a
-request in infracfg that it acknowledges.
+The bootloader enables the gauge and sets its gain for a sense resistor;
+the driver scales the current and the coulomb counter from that resistor
+to the one of the board, with an optional calibration.
+
+The state of charge is estimated from the open circuit voltage at probe,
+or restored from an NVMEM cell when the board keeps it across reboots,
+then followed by coulomb counting, and set to full when the charger
+terminates. The battery temperature comes from the NTC, through the ADC
+and the resistance curve of the board.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/soc/mediatek/Kconfig                 |  11 +
- drivers/soc/mediatek/Makefile                |   1 +
- drivers/soc/mediatek/mtk-tinysys-scp.c       | 502 +++++++++++++++++++++++++++
- include/linux/soc/mediatek/mtk-tinysys-scp.h |  49 +++
- 4 files changed, 563 insertions(+)
+ MAINTAINERS                         |   1 +
+ drivers/power/supply/Kconfig        |   9 +
+ drivers/power/supply/Makefile       |   1 +
+ drivers/power/supply/mt6375-gauge.c | 604 ++++++++++++++++++++++++++++++++++++
+ 4 files changed, 615 insertions(+)
 
-diff --git a/drivers/soc/mediatek/Kconfig b/drivers/soc/mediatek/Kconfig
-index d7293977f06e..152f2fb65b8d 100644
---- a/drivers/soc/mediatek/Kconfig
-+++ b/drivers/soc/mediatek/Kconfig
-@@ -16,6 +16,17 @@ config MTK_CMDQ
- 	  driver. The CMDQ is used to help read/write registers with critical
- 	  time limitation, such as updating display configuration during the
- 	  vblank.
-+config MTK_TINYSYS_SCP
-+	tristate "MediaTek Tinysys SCP support"
-+	depends on ARM64
-+	select MAILBOX
-+	select MTK_VCP_MBOX
-+	help
-+	  Say yes here to support the System Companion Processor (SCP) of
-+	  the MediaTek MT6983. Its RISC-V cores run a firmware installed by
-+	  the bootloader: start them, and provide the IPI services of the
-+	  firmware to the drivers of its features, such as the sensor hub.
-+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 023c005daba2..8427679fdf20 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -17370,6 +17370,7 @@ F:	Documentation/devicetree/bindings/usb/mediatek,mt6375-tcpc.yaml
+ F:	drivers/iio/adc/mt6375-adc.c
+ F:	drivers/mfd/mt6375.c
+ F:	drivers/power/supply/mt6375-charger.*
++F:	drivers/power/supply/mt6375-gauge.c
+ F:	include/dt-bindings/iio/adc/mediatek,mt6375-adc.h
  
- config MTK_DEVAPC
- 	tristate "Mediatek Device APC Support"
-diff --git a/drivers/soc/mediatek/Makefile b/drivers/soc/mediatek/Makefile
-index 0665573e3c4b..a4d9ca5ad897 100644
---- a/drivers/soc/mediatek/Makefile
-+++ b/drivers/soc/mediatek/Makefile
-@@ -1,5 +1,6 @@
- # SPDX-License-Identifier: GPL-2.0-only
- obj-$(CONFIG_MTK_CMDQ) += mtk-cmdq-helper.o
-+obj-$(CONFIG_MTK_TINYSYS_SCP) += mtk-tinysys-scp.o
- obj-$(CONFIG_MTK_DEVAPC) += mtk-devapc.o
- obj-$(CONFIG_MTK_DVFSRC) += mtk-dvfsrc.o
- obj-$(CONFIG_MTK_INFRACFG) += mtk-infracfg.o
-diff --git a/drivers/soc/mediatek/mtk-tinysys-scp.c b/drivers/soc/mediatek/mtk-tinysys-scp.c
+ MEDIATEK MT6397 PMIC AUXADC DRIVER
+diff --git a/drivers/power/supply/Kconfig b/drivers/power/supply/Kconfig
+index c72f44e6d5b3..7642b55e7490 100644
+--- a/drivers/power/supply/Kconfig
++++ b/drivers/power/supply/Kconfig
+@@ -779,6 +779,15 @@ config CHARGER_MT6375
+ 	  current and voltage limits of the battery and the USB port, and
+ 	  provides the USB OTG VBUS boost regulator.
+ 
++config BATTERY_MT6375
++	tristate "MediaTek MT6375 battery"
++	depends on MFD_MT6375 && IIO
++	help
++	  Say Y or M here to support the fuel gauge of the MediaTek MT6375
++	  SubPMIC. It reports the battery voltage, current, temperature and
++	  state of charge, which it tracks by coulomb counting from a shunt
++	  resistor.
++
+ config CHARGER_MT6370
+ 	tristate "MediaTek MT6370 Charger Driver"
+ 	depends on MFD_MT6370
+diff --git a/drivers/power/supply/Makefile b/drivers/power/supply/Makefile
+index 00859ea40a6e..17e1c48aa8e7 100644
+--- a/drivers/power/supply/Makefile
++++ b/drivers/power/supply/Makefile
+@@ -100,6 +100,7 @@ obj-$(CONFIG_CHARGER_MAX8998)	+= max8998_charger.o
+ obj-$(CONFIG_CHARGER_MP2629)	+= mp2629_charger.o
+ obj-$(CONFIG_CHARGER_MT6360)	+= mt6360_charger.o
+ obj-$(CONFIG_CHARGER_MT6370)	+= mt6370-charger.o
++obj-$(CONFIG_BATTERY_MT6375)	+= mt6375-gauge.o
+ obj-$(CONFIG_CHARGER_MT6375)	+= mt6375-charger.o
+ obj-$(CONFIG_CHARGER_QCOM_SMBB)	+= qcom_smbb.o
+ obj-$(CONFIG_BATTERY_PM8916_BMS_VM)	+= pm8916_bms_vm.o
+diff --git a/drivers/power/supply/mt6375-gauge.c b/drivers/power/supply/mt6375-gauge.c
 new file mode 100644
-index 000000000000..655072d869c8
+index 000000000000..a6de9e2a8e52
 --- /dev/null
-+++ b/drivers/soc/mediatek/mtk-tinysys-scp.c
-@@ -0,0 +1,502 @@
++++ b/drivers/power/supply/mt6375-gauge.c
+@@ -0,0 +1,604 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * MediaTek Tinysys SCP driver.
++ * MediaTek MT6375 fuel gauge: GM30 current sense and coulomb counter
 + *
-+ * On these SoCs the bootloader (LK) loads the SCP firmware into a secure
-+ * carve-out; the kernel only asks the secure monitor to release the core from
-+ * reset.  Communication uses the tinysys mailboxes (mtk-vcp-mailbox): every
-+ * mailbox carries a fixed set of "pins", each with its own interrupt bit and
-+ * slot range, laid out by a table that must match the firmware.
++ * The bootloader turns the GM30 fuel gauge on and programs its gain for
++ * the board's sense resistor; this driver only reads it:
++ *  - current: FGADC_CUR (16 bit, signed, positive while charging)
++ *  - charge:  FGADC_CAR coulomb counter (32 bit, signed)
++ * Both are scaled from the resistor the gain is set for (FGADC_ANA_ELR4) to
++ * the board's resistor (shunt-resistor-micro-ohms, calibration included).
++ *
++ * Capacity: an initial estimate from the open circuit voltage (battery voltage
++ * minus I*R) at probe, then coulomb counting, resynced to 100% when the
++ * charger reports the end of charge.
 + */
 +
-+#include <linux/arm-smccc.h>
-+#include <linux/clk.h>
++#include <linux/bitfield.h>
 +#include <linux/delay.h>
-+#include <linux/io.h>
-+#include <linux/mailbox_client.h>
-+#include <linux/mailbox/mtk-vcp-mailbox.h>
-+#include <linux/mfd/syscon.h>
++#include <linux/iio/consumer.h>
++#include <linux/math64.h>
++#include <linux/minmax.h>
 +#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/of.h>
-+#include <linux/of_platform.h>
++#include <linux/nvmem-consumer.h>
 +#include <linux/platform_device.h>
++#include <linux/power_supply.h>
++#include <linux/property.h>
 +#include <linux/regmap.h>
-+#include <linux/soc/mediatek/mtk_sip_svc.h>
-+#include <linux/soc/mediatek/mtk-tinysys-scp.h>
-+#include <linux/workqueue.h>
++#include <linux/slab.h>
 +
-+#define MTK_SIP_TINYSYS_SCP_CONTROL	MTK_SIP_SMC_CMD(0x528)
-+#define SCP_KERNEL_OP_RESET_RELEASE	3
++#define MT6375_REG_CHG_STAT	0x134
++#define MT6375_IC_STAT_MASK	GENMASK(3, 0)
++#define MT6375_REG_CHG_STAT0	0x1e0
++#define MT6375_PWR_RDY_MASK	BIT(0)
 +
-+#define SCP_MAX_MBOX			5
-+#define SCP_SLOT_SIZE			4
++/* GM30 fuel gauge (BM bank) */
++#define MT6375_REG_FGADC_ANA_ELR4	0x263
++#define MT6375_FG_GAINERR_SEL		GENMASK(1, 0)
++#define MT6375_REG_FGADC_CON2	0x26f
++#define MT6375_FG_LATCHDATA_ST	BIT(7)
++#define MT6375_REG_FGADC_CON3	0x270
++#define MT6375_FG_SW_CLEAR	BIT(3)
++#define MT6375_FG_SW_READ_PRE	BIT(0)
++#define MT6375_REG_FGADC_CAR0	0x278
++#define MT6375_REG_FGADC_CUR0	0x2e7
 +
-+/* core0 monitor registers (scp_cfgreg_core0) */
-+#define R_CORE0_STATUS			0x70
-+#define R_CORE0_MON_PC			0x80
++/* Units at the resistor the gain is set for */
++#define MT6375_FG_CUR_NA_PER_LSB	610352
++#define MT6375_FG_CAR_NAH_PER_LSB	85
++/* Battery + path resistance for the OCV estimate if the battery has none */
++#define MT6375_DEFAULT_RBAT_UOHM	110000
++/* Largest gap between the stored capacity and the OCV estimate to trust it */
++#define MT6375_STORED_CAP_MAX_DIFF	15
 +
-+/* infracfg_ao: AP -> SCP awake request */
-+#define INFRA_IRQ_SET			0xb14
-+#define INFRA_IRQ_CLEAR			0xb18
-+#define AP_AWAKE_LOCK			BIT(0)
-+#define AP_AWAKE_UNLOCK			BIT(1)
-+#define AP_AWAKE_MAGIC			0xa0
++/* Sense resistor the gain error selection is calibrated for */
++static const u32 mt6375_fg_gain_uohm[] = { 5000, 2000, 1000, 500 };
 +
-+struct scp_pin_desc {
-+	u8 id;
-+	u8 mbox;
-+	u8 size;	/* 32-bit words */
-+	u8 resp;	/* receive pin is a response to a send pin */
++enum {
++	CHG_STAT_SLEEP,
++	CHG_STAT_VBUS_RDY,
++	CHG_STAT_TRICKLE,
++	CHG_STAT_PRE,
++	CHG_STAT_FAST,
++	CHG_STAT_EOC,
++	CHG_STAT_BKGND,
++	CHG_STAT_DONE,
++	CHG_STAT_FAULT,
++	CHG_STAT_OTG = 15,
 +};
 +
-+struct scp_pin {
-+	const struct scp_pin_desc *desc;
-+	u32 index;	/* interrupt bit in the mailbox */
-+	u32 offset;	/* slot offset in words */
++struct mt6375_ntc_point {
++	s32 temp;
++	u32 ohms;
 +};
 +
-+struct mtk_tinysys_scp_data {
-+	const struct scp_pin_desc *send;
-+	unsigned int num_send;
-+	const struct scp_pin_desc *recv;
-+	unsigned int num_recv;
-+	unsigned int num_mbox;
-+};
-+
-+struct scp_ipi_handler {
-+	mtk_tinysys_scp_ipi_handler_t fn;
-+	void *priv;
-+};
-+
-+struct mtk_tinysys_scp;
-+
-+struct scp_mbox {
-+	struct mtk_tinysys_scp *scp;
-+	unsigned int id;
-+	struct mbox_client cl;
-+	struct mbox_chan *chan;
-+	struct mutex lock;	/* one message in flight per mailbox */
-+};
-+
-+struct mtk_tinysys_scp {
++struct mt6375_gauge {
 +	struct device *dev;
-+	const struct mtk_tinysys_scp_data *data;
-+	void __iomem *core0;
-+	struct regmap *infracfg;
-+	struct scp_mbox mbox[SCP_MAX_MBOX];
-+	struct scp_pin *send;
-+	struct scp_pin *recv;
-+	struct scp_ipi_handler handler[MTK_SCP_IPI_COUNT];
-+	struct mutex handler_lock;	/* protects handler */
-+	struct mutex awake_lock;	/* protects awake_count and the AP awake request */
-+	int awake_count;
-+	bool ready;
-+	struct work_struct ready_work;
-+	struct blocking_notifier_head notifier;
-+	struct mutex notifier_lock;	/* serializes the ready notification and new notifiers */
++	struct regmap *regmap;
++	struct iio_channel *vbat;
++	struct iio_channel *baton;
++	struct iio_channel *bif_vref;
++	struct power_supply *psy;
++	struct power_supply_desc desc;
++	struct power_supply_battery_info *info;
++	struct mutex lock;	/* gauge latch + capacity state */
++	u32 gain_uohm;		/* resistor the GM30 gain is set for */
++	u32 shunt_uohm;		/* board sense resistor */
++	u32 cal_permille;	/* board calibration of current and charge */
++	struct mt6375_ntc_point *ntc_table;
++	unsigned int ntc_points;
++	u32 pullup_ohms;
++	u32 pulldown_ohms;
++	u32 thermistor_ground_uohms;
++	struct nvmem_cell *soc_cell;	/* battery backed capacity, optional */
++	int saved_capacity;	/* last capacity (%) written to it */
++	s64 ref_charge_uah;	/* coulomb counter at the reference point */
++	int ref_capacity_uah;	/* capacity at the reference point */
 +};
 +
-+static const struct scp_pin_desc mt6983_scp_send[] = {
-+	{ 0, 0, 9 }, { 14, 0, 1 }, { 15, 0, 2 }, { 16, 0, 1 },
-+	{ 17, 1, 6 }, { 18, 1, 2 },
-+	{ 4, 2, 1 }, { 5, 2, 2 }, { 6, 2, 1 }, { 33, 2, 16 },
-+	{ 3, 3, 2 }, { 37, 3, 1 }, { 26, 3, 9 }, { 35, 3, 2 },
-+	{ 29, 4, 16 }, { 31, 4, 7 },
-+};
-+
-+static const struct scp_pin_desc mt6983_scp_recv[] = {
-+	{ 1, 0, 2 }, { 2, 0, 26 }, { 36, 0, 1 }, { 15, 0, 1, 1 },
-+	{ 20, 1, 10 }, { 21, 1, 6 }, { 22, 1, 1 },
-+	{ 5, 2, 1, 1 }, { 8, 2, 10 }, { 34, 2, 16 },
-+	{ 7, 3, 2 }, { 38, 3, 1 }, { 28, 3, 5 }, { 27, 3, 2 },
-+	{ 35, 3, 4, 1 }, { 30, 4, 2 }, { 32, 4, 7 },
-+};
-+
-+static const struct mtk_tinysys_scp_data mt6983_scp_data = {
-+	.send = mt6983_scp_send,
-+	.num_send = ARRAY_SIZE(mt6983_scp_send),
-+	.recv = mt6983_scp_recv,
-+	.num_recv = ARRAY_SIZE(mt6983_scp_recv),
-+	.num_mbox = 5,
-+};
-+
-+/*
-+ * Pins of one mailbox are numbered send pins first, then receive pins.  With
-+ * 64-bit slots each pin takes DIV_ROUND_UP(size, 2) interrupt bits/slots.
-+ */
-+static void scp_setup_pins(struct mtk_tinysys_scp *scp)
++static s64 mt6375_gauge_scale(struct mt6375_gauge *gauge, s64 val)
 +{
-+	const struct mtk_tinysys_scp_data *d = scp->data;
-+	unsigned int mbox, i, idx;
-+
-+	for (mbox = 0; mbox < d->num_mbox; mbox++) {
-+		idx = 0;
-+		for (i = 0; i < d->num_send; i++) {
-+			if (d->send[i].mbox != mbox)
-+				continue;
-+			scp->send[i].desc = &d->send[i];
-+			scp->send[i].index = idx;
-+			scp->send[i].offset = idx * 2;
-+			idx += DIV_ROUND_UP(d->send[i].size, 2);
-+		}
-+		for (i = 0; i < d->num_recv; i++) {
-+			if (d->recv[i].mbox != mbox)
-+				continue;
-+			scp->recv[i].desc = &d->recv[i];
-+			scp->recv[i].index = idx;
-+			scp->recv[i].offset = idx * 2;
-+			idx += DIV_ROUND_UP(d->recv[i].size, 2);
-+		}
-+		WARN_ON(idx > 32);
-+	}
++	return div_s64(val * gauge->gain_uohm * gauge->cal_permille,
++		       (s64)gauge->shunt_uohm * 1000);
 +}
 +
-+static struct scp_pin *scp_find_send(struct mtk_tinysys_scp *scp,
-+				     unsigned int id)
++/* Latch and read the current (uA) and the coulomb counter (uAh) */
++static int mt6375_gauge_read(struct mt6375_gauge *gauge, int *ua, s64 *uah)
 +{
-+	unsigned int i;
++	unsigned int st;
++	__le32 car;
++	__le16 cur;
++	int ret, ret2;
 +
-+	for (i = 0; i < scp->data->num_send; i++)
-+		if (scp->send[i].desc->id == id)
-+			return &scp->send[i];
-+	return NULL;
-+}
++	lockdep_assert_held(&gauge->lock);
 +
-+static struct scp_pin *scp_find_recv(struct mtk_tinysys_scp *scp,
-+				     unsigned int id)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < scp->data->num_recv; i++)
-+		if (scp->recv[i].desc->id == id && !scp->recv[i].desc->resp)
-+			return &scp->recv[i];
-+	return NULL;
-+}
-+
-+/* Keep the SCP from entering its sleep state while the AP talks to it. */
-+static int scp_awake(struct mtk_tinysys_scp *scp, bool lock)
-+{
-+	u32 bit = lock ? AP_AWAKE_LOCK : AP_AWAKE_UNLOCK;
-+	u32 val = 0;
-+	int ret;
-+
-+	if (!scp->infracfg)
-+		return 0;
-+
-+	guard(mutex)(&scp->awake_lock);
-+	if (lock && scp->awake_count++ > 0)
-+		return 0;
-+	if (!lock && --scp->awake_count > 0)
-+		return 0;
-+
-+	/*
-+	 * The SCP clears the request bit once it has handled it, or the
-+	 * whole magic if it reset meanwhile, which is a failure too.
-+	 */
-+	regmap_write(scp->infracfg, INFRA_IRQ_SET, AP_AWAKE_MAGIC | bit);
-+	ret = regmap_read_poll_timeout(scp->infracfg, INFRA_IRQ_SET, val,
-+				       (val & AP_AWAKE_MAGIC) != AP_AWAKE_MAGIC ||
-+				       !(val & bit), 10, 20 * USEC_PER_MSEC);
-+	if (!ret && (val & AP_AWAKE_MAGIC) != AP_AWAKE_MAGIC)
-+		ret = -EIO;
-+	regmap_write(scp->infracfg, INFRA_IRQ_CLEAR, AP_AWAKE_MAGIC | bit);
++	ret = regmap_update_bits(gauge->regmap, MT6375_REG_FGADC_CON3,
++				 MT6375_FG_SW_READ_PRE | MT6375_FG_SW_CLEAR,
++				 MT6375_FG_SW_READ_PRE);
 +	if (ret)
-+		dev_err_ratelimited(scp->dev, "awake %s failed (%#x): %d\n",
-+				    lock ? "lock" : "unlock", val, ret);
-+	return ret;
++		return ret;
++
++	ret = regmap_read_poll_timeout(gauge->regmap, MT6375_REG_FGADC_CON2, st,
++				       st & MT6375_FG_LATCHDATA_ST, 50, 1000);
++	if (!ret)
++		ret = regmap_raw_read(gauge->regmap, MT6375_REG_FGADC_CUR0,
++				      &cur, sizeof(cur));
++	if (!ret)
++		ret = regmap_raw_read(gauge->regmap, MT6375_REG_FGADC_CAR0,
++				      &car, sizeof(car));
++
++	/* Release the latch */
++	ret2 = regmap_update_bits(gauge->regmap, MT6375_REG_FGADC_CON3,
++				  MT6375_FG_SW_READ_PRE | MT6375_FG_SW_CLEAR,
++				  MT6375_FG_SW_CLEAR);
++	if (!ret2)
++		ret2 = regmap_read_poll_timeout(gauge->regmap, MT6375_REG_FGADC_CON2,
++						st, !(st & MT6375_FG_LATCHDATA_ST),
++						50, 1000);
++	regmap_update_bits(gauge->regmap, MT6375_REG_FGADC_CON3,
++			   MT6375_FG_SW_CLEAR, 0);
++	if (ret)
++		return ret;
++
++	/* Both positive while charging */
++	if (ua)
++		*ua = mt6375_gauge_scale(gauge,
++					 div_s64((s64)(s16)le16_to_cpu(cur) *
++						 MT6375_FG_CUR_NA_PER_LSB, 1000));
++	if (uah)
++		*uah = mt6375_gauge_scale(gauge,
++					  div_s64((s64)(s32)le32_to_cpu(car) *
++						  MT6375_FG_CAR_NAH_PER_LSB, 1000));
++	return ret2;
 +}
 +
-+int mtk_tinysys_scp_ipi_send(struct mtk_tinysys_scp *scp, unsigned int id,
-+			     const void *data, unsigned int len)
++static int mt6375_gauge_status(struct mt6375_gauge *gauge, int *status)
 +{
-+	struct scp_pin *pin = scp_find_send(scp, id);
-+	u32 buf[MTK_VCP_MBOX_SLOT_MAX_SIZE / 4] = {};
-+	struct mtk_ipi_info info;
-+	struct scp_mbox *mb;
++	unsigned int stat0, stat;
 +	int ret;
 +
-+	if (!pin)
-+		return -ENOENT;
-+	if (len > pin->desc->size * SCP_SLOT_SIZE)
-+		return -EMSGSIZE;
-+	if (!READ_ONCE(scp->ready))
-+		return -ENODEV;
-+
-+	memcpy(buf, data, len);
-+	info.msg = buf;
-+	/* mtk-vcp-mailbox copies @len 32-bit words */
-+	info.len = pin->desc->size;
-+	info.id = id;
-+	info.index = pin->index;
-+	info.slot_ofs = pin->offset * SCP_SLOT_SIZE;
-+
-+	mb = &scp->mbox[pin->desc->mbox];
-+	mutex_lock(&mb->lock);
-+	scp_awake(scp, true);
-+	ret = mbox_send_message(mb->chan, &info);
-+	scp_awake(scp, false);
-+	mutex_unlock(&mb->lock);
-+
-+	return ret < 0 ? ret : 0;
-+}
-+EXPORT_SYMBOL_GPL(mtk_tinysys_scp_ipi_send);
-+
-+unsigned int mtk_tinysys_scp_ipi_size(struct mtk_tinysys_scp *scp,
-+				      unsigned int id)
-+{
-+	struct scp_pin *pin = scp_find_send(scp, id);
-+
-+	if (!pin)
-+		pin = scp_find_recv(scp, id);
-+	return pin ? pin->desc->size * SCP_SLOT_SIZE : 0;
-+}
-+EXPORT_SYMBOL_GPL(mtk_tinysys_scp_ipi_size);
-+
-+int mtk_tinysys_scp_ipi_register(struct mtk_tinysys_scp *scp, unsigned int id,
-+				 mtk_tinysys_scp_ipi_handler_t fn, void *priv)
-+{
-+	if (id >= MTK_SCP_IPI_COUNT || !scp_find_recv(scp, id))
-+		return -ENOENT;
-+
-+	mutex_lock(&scp->handler_lock);
-+	scp->handler[id].fn = fn;
-+	scp->handler[id].priv = priv;
-+	mutex_unlock(&scp->handler_lock);
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(mtk_tinysys_scp_ipi_register);
-+
-+void mtk_tinysys_scp_ipi_unregister(struct mtk_tinysys_scp *scp,
-+				    unsigned int id)
-+{
-+	mtk_tinysys_scp_ipi_register(scp, id, NULL, NULL);
-+}
-+EXPORT_SYMBOL_GPL(mtk_tinysys_scp_ipi_unregister);
-+
-+int mtk_tinysys_scp_register_notifier(struct mtk_tinysys_scp *scp,
-+				      struct notifier_block *nb)
-+{
-+	int ret;
-+
-+	mutex_lock(&scp->notifier_lock);
-+	ret = blocking_notifier_chain_register(&scp->notifier, nb);
-+	if (!ret && READ_ONCE(scp->ready))
-+		nb->notifier_call(nb, MTK_SCP_EVENT_READY, NULL);
-+	mutex_unlock(&scp->notifier_lock);
-+	return ret;
-+}
-+EXPORT_SYMBOL_GPL(mtk_tinysys_scp_register_notifier);
-+
-+void mtk_tinysys_scp_unregister_notifier(struct mtk_tinysys_scp *scp,
-+					 struct notifier_block *nb)
-+{
-+	blocking_notifier_chain_unregister(&scp->notifier, nb);
-+}
-+EXPORT_SYMBOL_GPL(mtk_tinysys_scp_unregister_notifier);
-+
-+struct mtk_tinysys_scp *mtk_tinysys_scp_get(struct device *dev)
-+{
-+	struct mtk_tinysys_scp *scp = NULL;
-+	struct platform_device *pdev;
-+	struct device_node *np;
-+
-+	np = of_parse_phandle(dev->of_node, "mediatek,scp", 0);
-+	if (!np)
-+		np = of_node_get(dev->parent ? dev->parent->of_node : NULL);
-+	if (!np)
-+		return ERR_PTR(-ENODEV);
-+
-+	pdev = of_find_device_by_node(np);
-+	of_node_put(np);
-+	if (!pdev)
-+		return ERR_PTR(-EPROBE_DEFER);
-+
-+	scp = platform_get_drvdata(pdev);
-+	put_device(&pdev->dev);
-+	return scp ?: ERR_PTR(-EPROBE_DEFER);
-+}
-+EXPORT_SYMBOL_GPL(mtk_tinysys_scp_get);
-+
-+static void scp_ready_work(struct work_struct *work)
-+{
-+	struct mtk_tinysys_scp *scp =
-+		container_of(work, struct mtk_tinysys_scp, ready_work);
-+
-+	mutex_lock(&scp->notifier_lock);
-+	blocking_notifier_call_chain(&scp->notifier, MTK_SCP_EVENT_READY, NULL);
-+	mutex_unlock(&scp->notifier_lock);
-+}
-+
-+static void scp_handle_ready(void *priv, const void *data, unsigned int len)
-+{
-+	struct mtk_tinysys_scp *scp = priv;
-+
-+	dev_dbg(scp->dev, "firmware ready (image size %#x)\n",
-+		*(const u32 *)data);
-+	if (!xchg(&scp->ready, true))
-+		schedule_work(&scp->ready_work);
-+}
-+
-+static void scp_handle_error(void *priv, const void *data, unsigned int len)
-+{
-+	struct mtk_tinysys_scp *scp = priv;
-+	const u32 *d = data;
-+
-+	dev_err(scp->dev, "firmware error info: case %u sensor %u\n",
-+		d[0], d[1]);
-+}
-+
-+static void scp_mbox_rx(struct mbox_client *cl, void *mssg)
-+{
-+	struct scp_mbox *mb = container_of(cl, struct scp_mbox, cl);
-+	struct mtk_tinysys_scp *scp = mb->scp;
-+	struct mtk_ipi_info *info = mssg;
-+	unsigned int i;
-+
-+	for (i = 0; i < scp->data->num_recv; i++) {
-+		struct scp_pin *pin = &scp->recv[i];
-+		unsigned int id = pin->desc->id;
-+		const struct scp_ipi_handler *h = &scp->handler[id];
-+
-+		if (pin->desc->mbox != mb->id || pin->desc->resp ||
-+		    !(info->irq_status & BIT(pin->index)))
-+			continue;
-+
-+		mutex_lock(&scp->handler_lock);
-+		if (h->fn)
-+			h->fn(h->priv, (u8 *)info->msg + pin->offset * SCP_SLOT_SIZE,
-+			      pin->desc->size * SCP_SLOT_SIZE);
-+		else
-+			dev_dbg(scp->dev, "mbox%u: unhandled ipi %u\n",
-+				mb->id, id);
-+		mutex_unlock(&scp->handler_lock);
-+	}
-+}
-+
-+static int scp_boot(struct mtk_tinysys_scp *scp)
-+{
-+	struct arm_smccc_res res;
-+
-+	if (readl(scp->core0 + R_CORE0_MON_PC)) {
-+		/* already released (e.g. driver rebind): assume running */
-+		dev_dbg(scp->dev, "core already running (pc %#x)\n",
-+			readl(scp->core0 + R_CORE0_MON_PC));
-+		if (!xchg(&scp->ready, true))
-+			schedule_work(&scp->ready_work);
++	ret = regmap_read(gauge->regmap, MT6375_REG_CHG_STAT0, &stat0);
++	if (ret)
++		return ret;
++	if (!(stat0 & MT6375_PWR_RDY_MASK)) {
++		*status = POWER_SUPPLY_STATUS_DISCHARGING;
 +		return 0;
 +	}
 +
-+	arm_smccc_smc(MTK_SIP_TINYSYS_SCP_CONTROL, SCP_KERNEL_OP_RESET_RELEASE,
-+		      0, 0, 0, 0, 0, 0, &res);
-+	if (res.a0) {
-+		dev_err(scp->dev, "reset release SMC failed: %#lx\n", res.a0);
-+		return -EIO;
++	ret = regmap_read(gauge->regmap, MT6375_REG_CHG_STAT, &stat);
++	if (ret)
++		return ret;
++
++	switch (FIELD_GET(MT6375_IC_STAT_MASK, stat)) {
++	case CHG_STAT_TRICKLE:
++	case CHG_STAT_PRE:
++	case CHG_STAT_FAST:
++	case CHG_STAT_EOC:
++	case CHG_STAT_BKGND:
++		*status = POWER_SUPPLY_STATUS_CHARGING;
++		break;
++	case CHG_STAT_DONE:
++		*status = POWER_SUPPLY_STATUS_FULL;
++		break;
++	case CHG_STAT_OTG:
++		*status = POWER_SUPPLY_STATUS_DISCHARGING;
++		break;
++	default:
++		*status = POWER_SUPPLY_STATUS_NOT_CHARGING;
++		break;
 +	}
++
 +	return 0;
 +}
 +
-+static void scp_release_channels(void *data)
++/* Open circuit voltage: battery voltage minus I*R (I positive while charging) */
++static int mt6375_gauge_ocv(struct mt6375_gauge *gauge, int ua, int *ocv_uv)
 +{
-+	struct mtk_tinysys_scp *scp = data;
-+	unsigned int i;
++	int uv, rbat, ret;
 +
-+	for (i = 0; i < scp->data->num_mbox; i++)
-+		if (!IS_ERR_OR_NULL(scp->mbox[i].chan))
-+			mbox_free_channel(scp->mbox[i].chan);
-+	cancel_work_sync(&scp->ready_work);
++	ret = iio_read_channel_processed_scale(gauge->vbat, &uv, 1000);
++	if (ret < 0)
++		return ret;
++
++	rbat = gauge->info->factory_internal_resistance_uohm;
++	if (rbat <= 0)
++		rbat = MT6375_DEFAULT_RBAT_UOHM;
++
++	*ocv_uv = uv - div_s64((s64)ua * rbat, 1000000);
++	return 0;
 +}
 +
-+static int mtk_tinysys_scp_probe(struct platform_device *pdev)
++/* Keep the capacity in the battery backed byte for the next boot */
++static void mt6375_gauge_save_capacity(struct mt6375_gauge *gauge, int cap)
++{
++	u8 val = cap;
++	int ret;
++
++	if (!gauge->soc_cell || cap == gauge->saved_capacity)
++		return;
++
++	ret = nvmem_cell_write(gauge->soc_cell, &val, sizeof(val));
++	if (ret < 0) {
++		dev_warn_once(gauge->dev, "Failed to store the capacity: %d\n", ret);
++		return;
++	}
++	gauge->saved_capacity = cap;
++}
++
++/* Remaining charge (uAh) from the coulomb counter since the reference */
++static int mt6375_gauge_charge_now(struct mt6375_gauge *gauge, int *uah)
++{
++	int full = gauge->info->charge_full_design_uah;
++	int status, ret;
++	s64 car, now;
++
++	guard(mutex)(&gauge->lock);
++
++	ret = mt6375_gauge_read(gauge, NULL, &car);
++	if (ret)
++		return ret;
++
++	/* End of charge: resync the reference to full */
++	ret = mt6375_gauge_status(gauge, &status);
++	if (!ret && status == POWER_SUPPLY_STATUS_FULL) {
++		gauge->ref_charge_uah = car;
++		gauge->ref_capacity_uah = full;
++	}
++
++	now = gauge->ref_capacity_uah + car - gauge->ref_charge_uah;
++	/* Clamp, and move the reference so it does not run away */
++	if (now > full || now < 0) {
++		now = clamp_t(s64, now, 0, full);
++		gauge->ref_charge_uah = car;
++		gauge->ref_capacity_uah = now;
++	}
++
++	*uah = now;
++	mt6375_gauge_save_capacity(gauge, DIV_ROUND_CLOSEST_ULL((u64)now * 100, full));
++	return 0;
++}
++
++static int mt6375_gauge_read_temp(struct mt6375_gauge *gauge, int *temp)
++{
++	const struct mt6375_ntc_point *table = gauge->ntc_table;
++	int baton_uv, ref_uv, current_ua = 0, ret;
++	s64 sense_uv;
++	u64 ohms;
++	unsigned int i;
++
++	if (!table)
++		return -ENODATA;
++
++	ret = iio_read_channel_processed_scale(gauge->baton, &baton_uv, 1000);
++	if (ret < 0)
++		return ret;
++	ret = iio_read_channel_processed_scale(gauge->bif_vref, &ref_uv, 1000);
++	if (ret < 0)
++		return ret;
++
++	if (gauge->thermistor_ground_uohms) {
++		scoped_guard(mutex, &gauge->lock)
++			ret = mt6375_gauge_read(gauge, &current_ua, NULL);
++		if (ret)
++			return ret;
++	}
++
++	/* The ground offset affects BATON and the measured reference equally. */
++	sense_uv = baton_uv - div_s64((s64)current_ua * gauge->thermistor_ground_uohms,
++				     1000000);
++	if (baton_uv <= 0 || baton_uv >= ref_uv ||
++	    sense_uv <= 0 || sense_uv > INT_MAX)
++		return -ENODATA;
++
++	ohms = div_u64((u64)sense_uv * gauge->pullup_ohms, ref_uv - baton_uv);
++	if (gauge->pulldown_ohms) {
++		if (ohms >= gauge->pulldown_ohms)
++			return -ENODATA;
++		ohms = div_u64(ohms * gauge->pulldown_ohms,
++			       gauge->pulldown_ohms - ohms);
++	}
++
++	if (ohms > table[0].ohms || ohms < table[gauge->ntc_points - 1].ohms)
++		return -ENODATA;
++
++	for (i = 1; ohms < table[i].ohms; i++)
++		;
++
++	*temp = table[i - 1].temp +
++		(s64)div_u64(((s64)table[i].temp - table[i - 1].temp) *
++			     (table[i - 1].ohms - ohms),
++			     table[i - 1].ohms - table[i].ohms);
++
++	return 0;
++}
++
++static int mt6375_gauge_get_property(struct power_supply *psy,
++				     enum power_supply_property psp,
++				     union power_supply_propval *val)
++{
++	struct mt6375_gauge *gauge = power_supply_get_drvdata(psy);
++	int ret, uv, ua, uah;
++	s64 car;
++
++	switch (psp) {
++	case POWER_SUPPLY_PROP_STATUS:
++		return mt6375_gauge_status(gauge, &val->intval);
++	case POWER_SUPPLY_PROP_PRESENT:
++		val->intval = 1;
++		return 0;
++	case POWER_SUPPLY_PROP_TECHNOLOGY:
++		val->intval = POWER_SUPPLY_TECHNOLOGY_LION;
++		return 0;
++	case POWER_SUPPLY_PROP_VOLTAGE_NOW:
++		ret = iio_read_channel_processed_scale(gauge->vbat, &uv, 1000);
++		if (ret < 0)
++			return ret;
++		val->intval = uv;
++		return 0;
++	case POWER_SUPPLY_PROP_VOLTAGE_OCV:
++		scoped_guard(mutex, &gauge->lock)
++			ret = mt6375_gauge_read(gauge, &ua, NULL);
++		if (ret)
++			return ret;
++		return mt6375_gauge_ocv(gauge, ua, &val->intval);
++	case POWER_SUPPLY_PROP_CURRENT_NOW:
++		scoped_guard(mutex, &gauge->lock)
++			ret = mt6375_gauge_read(gauge, &val->intval, NULL);
++		return ret;
++	case POWER_SUPPLY_PROP_CHARGE_COUNTER:
++		scoped_guard(mutex, &gauge->lock)
++			ret = mt6375_gauge_read(gauge, NULL, &car);
++		if (ret)
++			return ret;
++		val->intval = car;
++		return 0;
++	case POWER_SUPPLY_PROP_CHARGE_NOW:
++		return mt6375_gauge_charge_now(gauge, &val->intval);
++	case POWER_SUPPLY_PROP_CAPACITY:
++		ret = mt6375_gauge_charge_now(gauge, &uah);
++		if (ret)
++			return ret;
++		val->intval = DIV_ROUND_CLOSEST_ULL((u64)uah * 100,
++						    gauge->info->charge_full_design_uah);
++		return 0;
++	case POWER_SUPPLY_PROP_CHARGE_FULL:
++	case POWER_SUPPLY_PROP_CHARGE_FULL_DESIGN:
++		val->intval = gauge->info->charge_full_design_uah;
++		return 0;
++	case POWER_SUPPLY_PROP_VOLTAGE_MAX_DESIGN:
++		val->intval = gauge->info->voltage_max_design_uv;
++		return 0;
++	case POWER_SUPPLY_PROP_VOLTAGE_MIN_DESIGN:
++		val->intval = gauge->info->voltage_min_design_uv;
++		return 0;
++	case POWER_SUPPLY_PROP_TEMP:
++		return mt6375_gauge_read_temp(gauge, &val->intval);
++	default:
++		return -EINVAL;
++	}
++}
++
++static const enum power_supply_property mt6375_gauge_props[] = {
++	POWER_SUPPLY_PROP_STATUS,
++	POWER_SUPPLY_PROP_PRESENT,
++	POWER_SUPPLY_PROP_TECHNOLOGY,
++	POWER_SUPPLY_PROP_VOLTAGE_NOW,
++	POWER_SUPPLY_PROP_VOLTAGE_OCV,
++	POWER_SUPPLY_PROP_CURRENT_NOW,
++	POWER_SUPPLY_PROP_CHARGE_COUNTER,
++	POWER_SUPPLY_PROP_CHARGE_NOW,
++	POWER_SUPPLY_PROP_CHARGE_FULL,
++	POWER_SUPPLY_PROP_CHARGE_FULL_DESIGN,
++	POWER_SUPPLY_PROP_CAPACITY,
++	POWER_SUPPLY_PROP_VOLTAGE_MAX_DESIGN,
++	POWER_SUPPLY_PROP_VOLTAGE_MIN_DESIGN,
++	POWER_SUPPLY_PROP_TEMP,
++};
++
++static const struct power_supply_desc mt6375_gauge_desc = {
++	.name = "mt6375-battery",
++	.type = POWER_SUPPLY_TYPE_BATTERY,
++	.properties = mt6375_gauge_props,
++	.num_properties = ARRAY_SIZE(mt6375_gauge_props),
++	.get_property = mt6375_gauge_get_property,
++};
++
++/* Initial reference: capacity from the OCV, charge from the counter */
++static int mt6375_gauge_init_capacity(struct mt6375_gauge *gauge)
++{
++	int ua, ocv, cap, ret;
++	s64 car;
++
++	guard(mutex)(&gauge->lock);
++
++	ret = mt6375_gauge_read(gauge, &ua, &car);
++	if (ret)
++		return ret;
++
++	ret = mt6375_gauge_ocv(gauge, ua, &ocv);
++	if (ret)
++		return ret;
++
++	cap = power_supply_batinfo_ocv2cap(gauge->info, ocv, 25);
++	if (cap < 0)
++		return cap;
++
++	/* The capacity of the last boot, unless the battery changed meanwhile */
++	if (gauge->soc_cell) {
++		size_t len;
++		u8 *buf = nvmem_cell_read(gauge->soc_cell, &len);
++
++		if (!IS_ERR(buf)) {
++			int stored = len ? buf[0] : 0;
++
++			kfree(buf);
++			dev_dbg(gauge->dev, "stored capacity %d%%, OCV estimate %d%%\n",
++				stored, cap);
++			if (stored > 0 && stored <= 100 &&
++			    abs(stored - cap) <= MT6375_STORED_CAP_MAX_DIFF)
++				cap = stored;
++		}
++	}
++
++	gauge->ref_charge_uah = car;
++	gauge->ref_capacity_uah = div_u64((u64)gauge->info->charge_full_design_uah *
++					  cap, 100);
++	gauge->saved_capacity = -1;
++	mt6375_gauge_save_capacity(gauge, cap);
++	dev_dbg(gauge->dev, "initial capacity %d%% (OCV %d uV, I %d uA, gain %u uOhm, shunt %u uOhm, cal %u)\n",
++		cap, ocv, ua, gauge->gain_uohm, gauge->shunt_uohm,
++		gauge->cal_permille);
++	return 0;
++}
++
++static int mt6375_gauge_get_thermistor(struct mt6375_gauge *gauge)
++{
++	const char *table = "mediatek,thermistor-resistance-table";
++	struct device *dev = gauge->dev;
++	int count, i, ret;
++
++	if (!device_property_present(dev, table))
++		return 0;
++
++	count = device_property_count_u32(dev, table);
++	if (count < 4 || count % 2)
++		return -EINVAL;
++
++	gauge->ntc_points = count / 2;
++	gauge->ntc_table = devm_kcalloc(dev, gauge->ntc_points,
++					sizeof(*gauge->ntc_table), GFP_KERNEL);
++	if (!gauge->ntc_table)
++		return -ENOMEM;
++
++	ret = device_property_read_u32_array(dev, table, (u32 *)gauge->ntc_table,
++					     count);
++	if (ret)
++		return ret;
++
++	for (i = 1; i < gauge->ntc_points; i++) {
++		if (gauge->ntc_table[i].ohms >= gauge->ntc_table[i - 1].ohms ||
++		    gauge->ntc_table[i].temp <= gauge->ntc_table[i - 1].temp)
++			return -EINVAL;
++	}
++
++	ret = device_property_read_u32(dev, "pullup-ohm", &gauge->pullup_ohms);
++	if (ret || !gauge->pullup_ohms)
++		return ret ?: -EINVAL;
++	device_property_read_u32(dev, "pulldown-ohm", &gauge->pulldown_ohms);
++	device_property_read_u32(dev, "mediatek,thermistor-ground-micro-ohms",
++				 &gauge->thermistor_ground_uohms);
++
++	gauge->baton = devm_iio_channel_get(dev, "baton");
++	if (IS_ERR(gauge->baton))
++		return PTR_ERR(gauge->baton);
++	gauge->bif_vref = devm_iio_channel_get(dev, "bif-vref");
++	return PTR_ERR_OR_ZERO(gauge->bif_vref);
++}
++
++static int mt6375_gauge_probe(struct platform_device *pdev)
 +{
 +	struct device *dev = &pdev->dev;
-+	struct mtk_tinysys_scp *scp;
-+	struct clk *clk;
-+	unsigned int i;
++	struct power_supply_config cfg = {};
++	struct mt6375_gauge *gauge;
++	unsigned int sel;
 +	int ret;
 +
-+	scp = devm_kzalloc(dev, sizeof(*scp), GFP_KERNEL);
-+	if (!scp)
++	gauge = devm_kzalloc(dev, sizeof(*gauge), GFP_KERNEL);
++	if (!gauge)
 +		return -ENOMEM;
 +
-+	scp->dev = dev;
-+	scp->data = of_device_get_match_data(dev);
-+	mutex_init(&scp->handler_lock);
-+	mutex_init(&scp->awake_lock);
-+	mutex_init(&scp->notifier_lock);
-+	BLOCKING_INIT_NOTIFIER_HEAD(&scp->notifier);
-+	INIT_WORK(&scp->ready_work, scp_ready_work);
++	gauge->dev = dev;
++	gauge->regmap = dev_get_regmap(dev->parent, NULL);
++	if (!gauge->regmap)
++		return dev_err_probe(dev, -ENODEV, "No parent regmap\n");
 +
-+	clk = devm_clk_get_optional_enabled(dev, NULL);
-+	if (IS_ERR(clk))
-+		return dev_err_probe(dev, PTR_ERR(clk), "SCP clock\n");
-+
-+	scp->core0 = devm_platform_ioremap_resource_byname(pdev, "core0");
-+	if (IS_ERR(scp->core0))
-+		return PTR_ERR(scp->core0);
-+
-+	scp->infracfg = syscon_regmap_lookup_by_phandle(dev->of_node,
-+							"mediatek,infracfg");
-+	if (IS_ERR(scp->infracfg)) {
-+		dev_warn(dev, "no infracfg, no awake handshake\n");
-+		scp->infracfg = NULL;
-+	}
-+
-+	scp->send = devm_kcalloc(dev, scp->data->num_send, sizeof(*scp->send),
-+				 GFP_KERNEL);
-+	scp->recv = devm_kcalloc(dev, scp->data->num_recv, sizeof(*scp->recv),
-+				 GFP_KERNEL);
-+	if (!scp->send || !scp->recv)
-+		return -ENOMEM;
-+	scp_setup_pins(scp);
-+
-+	ret = devm_add_action_or_reset(dev, scp_release_channels, scp);
++	ret = devm_mutex_init(dev, &gauge->lock);
 +	if (ret)
 +		return ret;
 +
-+	mtk_tinysys_scp_ipi_register(scp, MTK_SCP_IPI_IN_SCP_READY_1,
-+				     scp_handle_ready, scp);
-+	mtk_tinysys_scp_ipi_register(scp, MTK_SCP_IPI_IN_SCP_ERROR_INFO_1,
-+				     scp_handle_error, scp);
++	gauge->vbat = devm_iio_channel_get(dev, "vbat");
++	if (IS_ERR(gauge->vbat))
++		return dev_err_probe(dev, PTR_ERR(gauge->vbat),
++				     "Failed to get the VBAT ADC channel\n");
 +
-+	for (i = 0; i < scp->data->num_mbox; i++) {
-+		struct scp_mbox *mb = &scp->mbox[i];
-+
-+		mb->scp = scp;
-+		mb->id = i;
-+		mutex_init(&mb->lock);
-+		mb->cl.dev = dev;
-+		mb->cl.rx_callback = scp_mbox_rx;
-+		mb->cl.tx_block = true;
-+		mb->cl.tx_tout = 100;
-+		mb->chan = mbox_request_channel(&mb->cl, i);
-+		if (IS_ERR(mb->chan))
-+			return dev_err_probe(dev, PTR_ERR(mb->chan), "mbox%u\n", i);
-+	}
-+
-+	platform_set_drvdata(pdev, scp);
-+
-+	ret = scp_boot(scp);
++	/* The bootloader sets the gain for the board's sense resistor */
++	ret = regmap_read(gauge->regmap, MT6375_REG_FGADC_ANA_ELR4, &sel);
 +	if (ret)
 +		return ret;
++	gauge->gain_uohm = mt6375_fg_gain_uohm[FIELD_GET(MT6375_FG_GAINERR_SEL, sel)];
++	gauge->shunt_uohm = gauge->gain_uohm;
++	device_property_read_u32(dev, "shunt-resistor-micro-ohms",
++				 &gauge->shunt_uohm);
++	if (!gauge->shunt_uohm)
++		return dev_err_probe(dev, -EINVAL, "Invalid sense resistor\n");
++	/*
++	 * 2 mOhm boards: the vendor driver takes the LSBs as they are whatever
++	 * the gain selection reads (aries reads the 5 mOhm one), and a charger
++	 * input step confirms it.
++	 */
++	if (gauge->shunt_uohm == 2000)
++		gauge->gain_uohm = 2000;
 +
-+	return devm_of_platform_populate(dev);
++	gauge->cal_permille = 1000;
++	device_property_read_u32(dev, "mediatek,current-calibration-permille",
++				 &gauge->cal_permille);
++	if (!gauge->cal_permille)
++		return dev_err_probe(dev, -EINVAL, "Invalid calibration\n");
++
++	ret = mt6375_gauge_get_thermistor(gauge);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to configure the battery thermistor\n");
++
++	gauge->soc_cell = devm_nvmem_cell_get(dev, "state-of-charge");
++	if (IS_ERR(gauge->soc_cell)) {
++		ret = PTR_ERR(gauge->soc_cell);
++		if (ret != -ENOENT)
++			return dev_err_probe(dev, ret, "Failed to get the capacity storage\n");
++		gauge->soc_cell = NULL;
++	}
++
++	cfg.drv_data = gauge;
++	cfg.fwnode = dev_fwnode(dev);
++
++	gauge->desc = mt6375_gauge_desc;
++	/* Temperature is the last property and requires the board's divider data. */
++	if (!gauge->ntc_table)
++		gauge->desc.num_properties--;
++
++	gauge->psy = devm_power_supply_register(dev, &gauge->desc, &cfg);
++	if (IS_ERR(gauge->psy))
++		return dev_err_probe(dev, PTR_ERR(gauge->psy),
++				     "Failed to register the battery\n");
++
++	ret = power_supply_get_battery_info(gauge->psy, &gauge->info);
++	if (ret)
++		return dev_err_probe(dev, ret, "No monitored-battery\n");
++	if (!gauge->info->ocv_table_size[0])
++		return dev_err_probe(dev, -EINVAL, "Battery has no OCV table\n");
++	if (gauge->info->charge_full_design_uah <= 0)
++		return dev_err_probe(dev, -EINVAL, "Battery has no design capacity\n");
++
++	ret = mt6375_gauge_init_capacity(gauge);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to estimate the capacity\n");
++
++	return 0;
 +}
 +
-+static const struct of_device_id mtk_tinysys_scp_of_match[] = {
-+	{ .compatible = "mediatek,mt6983-scp", .data = &mt6983_scp_data },
++static const struct of_device_id mt6375_gauge_of_match[] = {
++	{ .compatible = "mediatek,mt6375-gauge" },
 +	{ }
 +};
-+MODULE_DEVICE_TABLE(of, mtk_tinysys_scp_of_match);
++MODULE_DEVICE_TABLE(of, mt6375_gauge_of_match);
 +
-+static struct platform_driver mtk_tinysys_scp_driver = {
-+	.probe = mtk_tinysys_scp_probe,
++static struct platform_driver mt6375_gauge_driver = {
 +	.driver = {
-+		.name = "mtk-tinysys-scp",
-+		.of_match_table = mtk_tinysys_scp_of_match,
++		.name = "mt6375-gauge",
++		.of_match_table = mt6375_gauge_of_match,
 +	},
++	.probe = mt6375_gauge_probe,
 +};
-+module_platform_driver(mtk_tinysys_scp_driver);
++module_platform_driver(mt6375_gauge_driver);
 +
-+MODULE_DESCRIPTION("MediaTek tinysys SCP driver");
++MODULE_DESCRIPTION("MediaTek MT6375 fuel gauge driver");
 +MODULE_LICENSE("GPL");
-diff --git a/include/linux/soc/mediatek/mtk-tinysys-scp.h b/include/linux/soc/mediatek/mtk-tinysys-scp.h
-new file mode 100644
-index 000000000000..65eb076802df
---- /dev/null
-+++ b/include/linux/soc/mediatek/mtk-tinysys-scp.h
-@@ -0,0 +1,49 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * MediaTek "tinysys" SCP (RISC-V system companion processor) IPI interface.
-+ */
-+
-+#ifndef __SOC_MEDIATEK_MTK_TINYSYS_SCP_H
-+#define __SOC_MEDIATEK_MTK_TINYSYS_SCP_H
-+
-+#include <linux/notifier.h>
-+#include <linux/types.h>
-+
-+struct device;
-+struct mtk_tinysys_scp;
-+
-+/* IPI channel ids shared with the SCP firmware */
-+enum mtk_tinysys_scp_ipi_id {
-+	MTK_SCP_IPI_IN_SCP_ERROR_INFO_1	= 20,
-+	MTK_SCP_IPI_IN_LOGGER_CTRL	= 21,
-+	MTK_SCP_IPI_IN_SCP_READY_1	= 22,
-+	MTK_SCP_IPI_OUT_SENSOR_CTRL	= 29,
-+	MTK_SCP_IPI_IN_SENSOR_CTRL	= 30,
-+	MTK_SCP_IPI_OUT_SENSOR_NOTIFY	= 31,
-+	MTK_SCP_IPI_IN_SENSOR_NOTIFY	= 32,
-+	MTK_SCP_IPI_COUNT		= 52,
-+};
-+
-+/* notifier events */
-+#define MTK_SCP_EVENT_READY	0
-+#define MTK_SCP_EVENT_STOP	1
-+
-+typedef void (*mtk_tinysys_scp_ipi_handler_t)(void *priv, const void *data,
-+					       unsigned int len);
-+
-+struct mtk_tinysys_scp *mtk_tinysys_scp_get(struct device *dev);
-+int mtk_tinysys_scp_ipi_register(struct mtk_tinysys_scp *scp, unsigned int id,
-+				 mtk_tinysys_scp_ipi_handler_t handler,
-+				 void *priv);
-+void mtk_tinysys_scp_ipi_unregister(struct mtk_tinysys_scp *scp,
-+				    unsigned int id);
-+int mtk_tinysys_scp_ipi_send(struct mtk_tinysys_scp *scp, unsigned int id,
-+			     const void *data, unsigned int len);
-+unsigned int mtk_tinysys_scp_ipi_size(struct mtk_tinysys_scp *scp,
-+				      unsigned int id);
-+int mtk_tinysys_scp_register_notifier(struct mtk_tinysys_scp *scp,
-+				      struct notifier_block *nb);
-+void mtk_tinysys_scp_unregister_notifier(struct mtk_tinysys_scp *scp,
-+					 struct notifier_block *nb);
-+
-+#endif
 
 -- 
 2.56.1
