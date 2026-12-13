@@ -1,68 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178503;
-	b=N/vM99bsrzEi2w2795jFrZtT1mJLBAK3S0y9iZV2gX2n4UvwjcPyQXOBejx5Qx2CW3Gs
-	 zNBSl+0kMdqkWr7bD0N5KBFzWOVhs9q8+4qj4zKqxx8WThegw6+hKAQvUTdrBgH111M8s
-	 n2I1xbx2fV7hHXLoit5PPgOuxzfY9WISF1hK0Ceco0sd4KIoWatV0/u9boCPakPNkCgmO
-	 oDX/W1iu91K0G2UK67B3XCSVfcHQaJG679Fre6TAbthLNcbWFepHJwgsILMnpsDvhX2Gc
-	 H8HI7sxY1A+jeK0D2z6tgheqXlz9GAsU77HanXihd8A6e+PJro19/VZEhguzLjbHTEQ==
+	t=1797178508;
+	b=MFXp9TujQeJ+DDAaf5YMHcsnCTYlQ6qv9Pl8R7s8J8H0l5FhxVs9ZS0Dp+E1zHAVy7M8
+	 1+nk2hNl0qOX8/iosZAQfU61t4ZkJwQEc5MDGS6YsVKxjqslsC7IxNmQdY2WErwKltnwN
+	 mUGuJJYG277KLsAvcLd+BbJzeEpc9QKAzAqN6QJE3kL2rpwmMQgek5QtGFZUy6OVtUARF
+	 ZQuvEahk9pBv7XH/rQcHD4UEZ8h8Y6fOvJc8foieYeEP6JDf9M7dv9OKHAokos10i/30S
+	 giKPbJ84IOR+jolpsf0M5klVkXA3F8gK1RGwyl6zPngby3Dy3ZbsZGSvxPsK/Hnly0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178503;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178508;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=o8eiIfOCkcTp1vABJdIM2fp32JE2z5AIMJXOB2zCzLA=;
-	b=ymh1VQvFxpWfFSgUQA8vysisf6rQhbkmYVEqlqB1R1+lLea8ipQ5rLn0cq3D3/MJ3IFV
-	 AirRf2QWoaapA2ESxxHCYM6cF9J9fJVo7iS++T1v7g4gDAxGGUm3ZifgHQaOqqZANboiy
-	 hTzVtOb1dvj0kM9FOTDN6hSVZtx0Jv3rgMRa6FegQMg0wLHZVDx74T918j3MTkLzHOOVM
-	 KgYvYU279+R5RxB1VGqP/Hj8HRvRh80k9S/VctTpnZKzp67gybdYqJ1WidCQ/i6xm1neK
-	 IoAJw5lwrWxZZRpolilcg4VvHt7f2afXlqoJMl6yMyv2wKx9H68VdKvm10Zid7aGUkg==
+	bh=F0dznAoEuuHWPsgYIWULmJd9RmBQIsZJ3teQ/EkX2QE=;
+	b=wfdKn9gwDk3J2TT/SbEAXBR7+iQBXdCelHjeLoF03UQkDnn/oPk2Y+kQrLf8pLX0EQKt
+	 eN+zpnHVpNXFFce/NgHg/AAKO7vhvGJk4jB/Mms1OhcsrylVPxLbOGb5jsHHnE0QE1dnC
+	 XOL66O7aDPzFNywQLwILnJ/VFYHPHGoH9WQxrf7R707khUQva1npt84gVEMo5vqOypXBw
+	 +vsHzpnf4LJZeh9m3M4SVdHa/HxHCTh3JfUR4rlNspAOxoq0Ht8luT2ATqqLfAobgEeVl
+	 RBE9u2d2kdTTEsNY+eKnIz/pIHgelInqdWjZSnaZ2H6Efr7YWzdAXtIUiTxuUEOSfsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z34ezq/L";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUvXc3MD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA8BA606A696;
-	Sun, 13 Dec 2026 16:15:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C80D606A331;
+	Sun, 13 Dec 2026 16:15:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z34ezq/L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 440921F01566;
-	Sun, 13 Dec 2026 16:15:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUvXc3MD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 410831F01805;
+	Sun, 13 Dec 2026 16:15:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178503;
-	bh=o8eiIfOCkcTp1vABJdIM2fp32JE2z5AIMJXOB2zCzLA=;
+	s=k20260515; t=1797178508;
+	bh=F0dznAoEuuHWPsgYIWULmJd9RmBQIsZJ3teQ/EkX2QE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z34ezq/LNADlDUMamHoSW11zPx1AgYyPSqg8Ty4U1z949Bge0//ieZJ27JG/dXbMO
-	 aVAKTHJ+nTqFI30YX9C4Sfo/mDdonL7Y9BvuVPtkm8YEze99CD2VwVG3miyaeczODJ
-	 Rvp9274/KsbzmufxmyIw+IJOFCXGBfwQmgHCDprDDWZe679fsUh7WWa66s7weoLg3u
-	 a5GfelqIoxATaFQD2GItWBtkrMx2eTURhhEhyyqHQIYXIRhA/puzShEcyn6wVcrJm0
-	 0+891e+VL5zAwAbPeuB2leZ23YcthhPKkKtop8cWJXMC9qpmbMRBcjSY12DcV5Tgv8
-	 BNhIRP36HihmQ==
+	b=cUvXc3MDdvm9vxGMk0oldrGEy0F8SYA/oJiEbfwu3LNQNvLpYqF/B6kl64UnZagZm
+	 UJXw0pkwHp2HhjQo7rYP5j7yRNxiixkzzB/f3dYypaWreKP4W6PuBkORzTV0tciibB
+	 /FYBYonznn7L98J1tVxCQOddZxaPU8zDjKr9p+eyx5k0NmDLB7u2olaQZCl5coF5I8
+	 SsR836ZZ9E0b95QPIT8iv/1lfucFzRuygHtf2rCRRC+UG2O0So7II+LTa2ZdCs8ogT
+	 BdtvFpfLLI3H7tk0arP5R/d6Ac8QRxhyl+vTACcfVCA+q9Y7O795IX5rIxmAjV/84Y
+	 VPpwA1EMu/RFQ==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Arpit Saini <arpit.saini@oss.qualcomm.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
+	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mahadevan.p@oss.qualcomm.com,
-	rajeevny@qti.qualcomm.com,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Ayushi Makhija <ayushi.makhija@oss.qualcomm.com>
-Subject: Re: [PATCH v4] arm64: dts: qcom: sm8750-mtp: Set sufficient voltage for panel nt37801
-Date: Sun, 13 Dec 2026 10:14:37 -0600
-Message-ID: <179717849261.1234987.11550067062684835080.b4-ty@b4>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: shikra: Add OPP-table for ICE SDHC node
+Date: Sun, 13 Dec 2026 10:14:41 -0600
+Message-ID: <179717849257.1234987.14031226231801212222.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261117-resend-upstream-attention-v4-1-3f11ab312d2f@oss.qualcomm.com>
-References: <20261117-resend-upstream-attention-v4-1-3f11ab312d2f@oss.qualcomm.com>
+In-Reply-To: <20261113-shikra_ice_opp-v1-1-14c222a83d6a@oss.qualcomm.com>
+References: <20261113-shikra_ice_opp-v1-1-14c222a83d6a@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,20 +69,21 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Tue, 17 Nov 2026 11:24:44 +0530, Arpit Saini wrote:
-> The NT37801 Spec V1.0 chapter "5.7.1 Power On Sequence" states
-> VDDI=1.65V~1.95V, so set sufficient voltage for panel nt37801.
+On Fri, 13 Nov 2026 14:31:57 +0530, Kuldeep Singh wrote:
+> ICE run on default 19.2Mhz(minimum) on Shikra whereas MMC controller can
+> run at higher frequency(example 384Mhz) too. With no clock scaling in
+> ICE, it will continue to run at lower frequency and thus degrading
+> overall MMC storage read/write performance.
 > 
-> While 1.65V is within the range accepted by the panel, the power grid
-> documentation specifies L12B as a 1.8V rail, so set the minimum to 1.8V
-> to match what the hardware is expected to use.
+> Add opp-table for ice sdhc node to support higher frequencies and
+> eventually enhancing the performance.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: sm8750-mtp: Set sufficient voltage for panel nt37801
-      commit: bf48271e14a32b44a0c287a41a54264f583e0902
+[1/1] arm64: dts: qcom: shikra: Add OPP-table for ICE SDHC node
+      commit: 446f9afbcdca3aa212a3a9d715b51b6ee447fef5
 
 Best regards,
 -- 
