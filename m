@@ -1,85 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797124814;
-	b=tkIwe20zDPaflFcwyV3gvEwyBUg2zRzQIgy7b7fmBJ87/fxjT9Xmm2GZXts3Ts3eowar
-	 EQFzRYoZvrYi8Ru0rQzDpLLqSlcSdcVLrCL678jWIYvUY3pXw84hNS2je/4+0yEHmeLXK
-	 OQOutNNXQzn9ofZK5Vy/Udlzb5MtcYPFX9gqoMsOtt6YBcEMBpM29pehXCo8VKQJ2DExR
-	 6F/LgpxnWzyRy7L16eY0PbBqbrlSNEO1Qd7rzfaSVrPUQ0UWqgb8fCiLRKaNc4cZdTdov
-	 rATWXedaM6QmMV9tAFHE3nbaItvExlK1eSS+QqQ6AtqqR/UxjVYtEs92rkR4x4F+6Gg==
+	t=1797125384;
+	b=G/VUHAswHpLdwOtOQp+tbrsRtqErbrKyy1haTQKA8FYTluOBYlrN+t4ktRiGb3dtsS5T
+	 e22K/VpCeBt8Jmb+xVPpCX/XZHNVkPdn5HVpTTOOiZ0kuNptcIaTObItWVfnx7cLTYl+K
+	 7aSqkFFc2joLcaE3omofPX6IA2pjQeqyGiU4dALjQW9oWJZ1PdzmyqsO4J0erTSbqMc9F
+	 aAecEjRHaGGVaZuqWBjdB3Qfz1zmnnPJxk1GwRr9iE8KEjK2YBEnZlnzUdMS1H39Jq5rr
+	 E3/iaHX4zqSQPXZvRlxF27PtKntpzbNGizSJDMrSVrkiANfLKQmFNEXzODhJIlHyhhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797124814;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=GG233Nkm1nJbHuThUFwM/zWSL2diDk+AtPfbgqFGbrY=;
-	b=WDpyXJaqj+Bqiqkbe2XM1OylLN5L66QVDPol3aMjniLRGW1GOryve/3tKrpP4recppd+
-	 FikFasFKhRkpdM9s2DuV1f5gdbQSx4mHCepgk0Y7VpXU0ZlBpwnZE+w6fX+Ulm/95KukD
-	 1NdoyMJUC/ZykFO2lg0hsBIDeJJdIBEB4PwhDsQwcz6fVrR4LM+1Z50vSad75xM5aTjHU
-	 xSyoWwYn2NPhR2U6fzcdKQVkB67VTmvjTgVmvGM7kaQQpbk1CoEucsSyP8I3sBCiI+2FC
-	 8dpPJ9vLp0XFBMp5sbjN8hcvpkZSwOBU+XJiWEKPOcLYRJWUd0I86O3TObsTraMcSoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797125384;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=aaNV41XyELhyoQyAya2yik+Y7hsEuc0HTKoIwIM570o=;
+	b=P+gWWm9G5eOMEiWVQOFE7R59Yd5AmuUA9lNPp+6NdAQuGSYs6yqikDIy58FSPnGP/Q6M
+	 lASdK1I54TpC6p9AfmPePqWfktO3cWwv6WH8Q66mrydjLN+WMi23ImZp6+T0YX7ylXi0S
+	 x74jbZgj5LZOPO82RcA+CJXNhOlXSBaKgeBd8APBMSZLZciAuGouhGXFbl6WWzmElQCQc
+	 P03poZwq9N6H9HHTryvK8G2kUGe3Z7ot4HfRiR4aVgyMGNtGLXUGoft2t7GltJ4K2Re5G
+	 P4uE/JK6C9Znn9Sm7vHRcw8SMCHutdek2PnZy+dKzHlSdObFIB5j4/ST5JUl5Osbsew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=eeIA3n24;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hcS17tAS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52284606A31A;
-	Sun, 13 Dec 2026 01:20:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52284606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF48606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 01:29:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=eeIA3n24
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BD1K1Z901890834, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797124801; bh=GG233Nkm1nJbHuThUFwM/zWSL2diDk+AtPfbgqFGbrY=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=eeIA3n24MHKfaA1keL9Pnxg+NrrmY0IfBxddHo5gXg7HJDPYIgao9IxMh+2W2v8QL
-	 /4IS5qafOL9fbWeqYzlNR7bPYIVBgge3M5x9nswYOy61LielOCJd2wBC8IFs03c/Lx
-	 DwnUUHSP/oDQjvLVkAiwILwMwIVpyiivvuHJvfcFH9uapBYN3kPXHQd6e86ZT+xDaX
-	 UWsYaew9Z0Xa9aQ1IUFr7KB1vqECKTyuQ4VVMx7Ipf+zav0v9YempkmV5MQTmWIFYz
-	 7z0H0dV0kgJR/mZRrpec4RrSy/Qidj/a51gjgv8DNZW0ms/ZVqWzDS/jl+qRfECG31
-	 y59d1fmEW3F2g==
-Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BD1K1Z901890834
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Sun, 13 Dec 2026 09:20:01 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 13 Dec 2026 09:20:02 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 13 Dec 2026 09:20:02 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Sun, 13 Dec 2026 09:20:01 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: TilumaYoikua <1156520991@qq.com>, linux-wireless
-	<linux-wireless@vger.kernel.org>
-CC: regressions <regressions@lists.linux.dev>, linux-kernel
-	<linux-kernel@vger.kernel.org>
-Subject: RE: [REGRESSION] wifi: rtw89: RTL8852CE rate stuck at 6Mbps and
- firmware PS failure on 7.3.7
-Thread-Topic: [REGRESSION] wifi: rtw89: RTL8852CE rate stuck at 6Mbps and
- firmware PS failure on 7.3.7
-Thread-Index: AQHdiJMFN4GlrJ1C4Ui0LWjCQuasurdW+9AggABWQgCAAty44A==
-Date: Sun, 13 Dec 2026 01:20:01 +0000
-Message-ID: <c80978343bdc474fab9b9f62612480e1@realtek.com>
-References: <tencent_362295FA19684BCF565EEF6EE0596F6D3C05@qq.com>
-	<27e63000d7bd4a3381a3b116268a3cc7@realtek.com>
- <tencent_21EF069E25D68E23B8A93580C2F51AE53509@qq.com>
-In-Reply-To: <tencent_21EF069E25D68E23B8A93580C2F51AE53509@qq.com>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hcS17tAS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1C0E1F00936;
+	Sun, 13 Dec 2026 01:29:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797125383;
+	bh=aaNV41XyELhyoQyAya2yik+Y7hsEuc0HTKoIwIM570o=;
+	h=From:To:Cc:Subject:Date;
+	b=hcS17tASyCAOtKDICfLduEbUlTxN/TILV4O9hK0PrO1oMS4oGSpYC58rLU1K2V0OE
+	 EE9beM7P/M9yWrEZuEWFsoclJxKv7CZDXuyfLzMIQFPKyKVKoeDig6KnM9VlYlpduT
+	 Vi1CFBKG0fpCJwq/AoS+LGO49CasWXVkDsrLS5wHQWEAyaN3IYQ1siwY8XH6zD8WV6
+	 k2RYeCTEYHhYzOGvq0kSIoA83wEwm6GOMQXdOWmGuhCGC+GM/mnpw+6f4EiUp2dmqh
+	 PxHuvQBf+AKx2nfd98lv3kdTDO1IPZUMvjIjYdAmdfe1uHRJCbA7sKkP7YJ8YyUOuT
+	 HzJH4OzoCE7kA==
+From: "Harry Yoo (Meta)" <harry@kernel.org>
+To: David Hildenbrand <david@kernel.org>
+Cc: kernel-team@meta.com,
+	Harry Yoo <harry@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Hao Li <hao.li@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Breno Leitao <leitao@debian.org>,
+	Chris Mason <mason@kernel.org>,
+	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
+	Nickolai Zeldovich <nickolai@csail.mit.edu>,
+	Puranjay Mohan <puranjay@kernel.org>,
+	Sang-Heon Jeon <ekffu200098@gmail.com>,
+	Tiezhu Yang <yangtiezhu@loongson.cn>,
+	Xuewen Wang <wangxuewen@kylinos.cn>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: [GIT PULL] slab updates for 7.5
+Date: Sun, 13 Dec 2026 01:29:36 +0000
+Message-ID: <20261213012939.124500-1-harry@kernel.org>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,9 +69,159 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-VGlsdW1hWW9pa3VhIDwxMTU2NTIwOTkxQHFxLmNvbT4gd3JvdGU6DQo+IEhpIFBpbmctS2UsDQo+
-IA0KPiBUaGFua3MgZm9yIHRoZSBxdWljayBkaWFnbm9zaXMuIFRoYXQgZXhwbGFpbnMgaXQg4oCU
-IEknbGwgd2FpdCBmb3INCj4gdjAuMjcuMTM4LjMgdG8gbGFuZCBpbiBsaW51eC1maXJtd2FyZSBh
-bmQgdGhlbiByZS10ZXN0IG9uIDcuMy43Lg0KDQpGWUkuIFRoZSB2MC4yNy4xMzguMyBsYW5kZWQg
-aW4gbGludXgtZmlybXdhcmUuIA0KDQoNCg==
+From: Harry Yoo <harry@kernel.org>
+
+Hi David,
+
+please pull the latest slab updates from:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/mm/slab.git tags/slab-for-7.5
+
+
+Note that the kmalloc_nolock topic branch is based on d866d5bafc5e to
+avoid a conflict with e212c463eee9 ("mm/kasan: detect double-free
+involving kfree_rcu_sheaf()").
+
+Thanks,
+Harry
+
+======================================
+
+- Rework CONFIG_SLUB_TINY into a boot parameter (slab_tiny=) and
+  deprecate the Kconfig option. This allows trading SMP scalability for
+  a smaller memory footprint without building a separate kernel, e.g.
+  when kdump uses the same kernel as production. The new slab_debug=N
+  (No-Op) only disables percpu object caching, without any actual
+  debugging. (Vlastimil Babka)
+
+- Make kmemleak cheaper by allowing sheaves for its SLAB_NOLEAKTRACE
+  metadata cache, and stop kmemleak from reporting rcu sheaves as leaks.
+  (Breno Leitao, Nguyen Ngoc Thang)
+
+- Fixes for kmalloc_nolock() and kfree_nolock(): (Harry Yoo)
+  - Fix a deadlock on memcg charge failure.
+  - Fix a deadlock in obj_cgroup release.
+  - Fix a deadlock in the cpuset check.
+  - Fix a possible hang in deferred_work_barrier().
+
+- Stable fixes:
+  - Fix __GFP_NOFAIL handling when refilling sheaves. (Vlastimil Babka)
+  - Fix kmem_cache_prefill_sheaf() returning NULL for an OOM victim
+    despite __GFP_NOFAIL. (Chris Mason)
+  - Fix slab_debug=O creating duplicate ids in /sys/kernel/slab and
+    placing slabobj_ext out of bounds. (Chris Mason)
+  - Fix kvrealloc() with __GFP_ZERO leaving non-zero bytes beyond the
+    previously requested size with slab_debug=U. (Sang-Heon Jeon)
+  - Make kmem_buckets provide the kmalloc alignment. (Vlastimil Babka)
+  - Fix a duplicate trace_kmalloc() for large kmalloc. (Hao Li)
+
+- mempool fixes:
+  - Fix min_nr exceeding the elements array after concurrent resizes.
+    (Nickolai Zeldovich)
+  - Fix missing allocation tags in mempool_resize(). (Chris Mason)
+  - Account the element array to the caller instead of mm/mempool.c.
+    (David Hildenbrand)
+
+- Various misc fixes and cleanups. (Hao Li, Puranjay Mohan,
+  Sang-Heon Jeon, Tiezhu Yang, Xuewen Wang)
+
+----------------------------------------------------------------
+The following changes since commit d866d5bafc5e1417032255002e95f8ec3121754b:
+
+  Merge tag 'mm-hotfixes-stable-2026-11-17-19-55' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm (2026-11-18 09:01:16 -0800)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/mm/slab.git tags/slab-for-7.5
+
+for you to fetch changes up to 203c05046b917ccff1f9a702ec9ec7260be91c3f:
+
+  Merge branch 'slab/for-7.5/slab_tiny' into slab/for-next (2026-12-12 15:01:36 +0000)
+
+----------------------------------------------------------------
+slab changes for 7.5
+
+----------------------------------------------------------------
+Breno Leitao (1):
+      slab: allow sheaves for SLAB_NOLEAKTRACE caches
+
+Chris Mason (4):
+      mempool: fix missing alloc tagging in mempool_resize()
+      mm/slab: keep caches that drop debug flags unmergeable
+      mm/slab: clear stale layout values in calculate_sizes()
+      mm/slab: keep __GFP_NOFAIL in alloc_empty_sheaf()
+
+David Hildenbrand (Arm) (1):
+      mempool: account the element array to the caller
+
+Hao Li (2):
+      mm/slab: don't set SLAB_MAY_ACCOUNT for KMALLOC_PARTITION_CACHES
+      slub: avoid duplicate trace_kmalloc() in __do_kmalloc_node()
+
+Harry Yoo (Meta) (11):
+      mm/memcontrol: defer obj_cgroup_release() to irq_work
+      mm/slab: pass free_flags to slab_free_hook()
+      mm/slab: handle SLAB_FREE_NOLOCK in slab_free_hook() instead of open coding
+      mm/slab: fix a deadlock in memcg_alloc_abort_single()
+      mm/slab: serialize deferred_work_barrier()
+      mm/slab: refactor free_to_pcs()
+      mm/slab: call debug_locks and KCSAN checks in kfree_nolock()
+      mm/slab: do not check the cpuset if !allow_spin in get_from_any_partial()
+      Merge branch 'slab/for-7.5/slabinfo' into slab/for-next
+      Merge branch 'slab/for-7.5/kmalloc_nolock' into slab/for-next
+      Merge branch 'slab/for-7.5/slab_tiny' into slab/for-next
+
+Nguyen Ngoc Thang (1):
+      mm/slub: don't let kmemleak report rcu sheaves
+
+Nickolai Zeldovich (1):
+      mempool: fix min_nr exceeding the elements array after concurrent resizes
+
+Puranjay Mohan (1):
+      mm/slab: Call call_rcu() directly from __kfree_rcu_sheaf() in any context
+
+Sang-Heon Jeon (2):
+      mm/slab: remove outdated comment in create_kmalloc_caches()
+      mm/slub: copy only the requested size in kvrealloc()
+
+Tiezhu Yang (1):
+      mm/slub: Genericize x86-specific cmpxchg16b comment
+
+Vlastimil Babka (SUSE) (13):
+      slab, kunit: pin test slabs by an extra allocation
+      kasan, kunit: pin test slabs by an extra allocation
+      mm, slab: refactor slab_min/max_order handling
+      mm, slab: introduce slab_debug=N
+      mm, slab: rework KMALLOC_RECLAIM handling of SLUB_TINY
+      mm, slab: make SLUB_TINY handling dynamic for sizing decisions
+      mm, slab: convert CONFIG_SLUB_TINY checks to kmem_cache_debug()
+      mm, slab: remove remaining compile-time checks for CONFIG_SLUB_TINY
+      mm, slab: add slab_tiny boot param
+      mm, slab: deprecate CONFIG_SLUB_TINY and reduce its Kconfig effects
+      mm/slab: drop __GFP_NOFAIL when refilling sheaves
+      mm/slab: handle __GFP_NOFAIL better with prefilled sheaves
+      mm, slab: guarantee kmalloc alignment for kmem_buckets_alloc()
+
+Xuewen Wang (2):
+      tools/mm: slabinfo: fix inverted numeric sorting
+      tools/mm: slabinfo: preserve the average partial object count
+
+ Documentation/admin-guide/kernel-parameters.txt |   4 +
+ Documentation/admin-guide/mm/slab.rst           |  18 +-
+ include/linux/memcontrol.h                      |   2 +
+ include/linux/mempool.h                         |   7 +-
+ include/linux/slab.h                            |  17 +-
+ lib/Kconfig.kasan                               |   2 +-
+ lib/tests/slub_kunit.c                          |  36 +-
+ mm/Kconfig                                      |  16 +-
+ mm/Kconfig.debug                                |   2 +-
+ mm/kasan/kasan_test_c.c                         |  25 +-
+ mm/memcontrol.c                                 |  27 +-
+ mm/mempool.c                                    |  27 +-
+ mm/slab.h                                       |  47 +-
+ mm/slab_common.c                                |  80 +--
+ mm/slub.c                                       | 622 +++++++++++++-----------
+ tools/mm/slabinfo.c                             |   9 +-
+ 16 files changed, 561 insertions(+), 380 deletions(-)
