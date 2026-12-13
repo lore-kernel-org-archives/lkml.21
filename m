@@ -1,55 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.134
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797142074;
-	b=VJzGe++q/AbaZrXvv4PzbSPCrvf/nc+JAGqJtQPKauXOtKq3yEMZOJRNGs34NDd6ClO+
-	 ztwthFrf6F/onfgUH9BT0i7FRG2W44DHVNhJ+FErH6gB3w3FdsJan6mRiILNYI3dsYNY0
-	 eXAAT7igvePdtwFOV/03G8rwIntuICJWy4ZGL18vR2f3fLnj2uyPzQh3h9ykz4rIT9q2B
-	 qNlKctuhaKjZ7r9i/ZUMJzKhCPowtJiYN4q/Pikzsm2qHh+uVcD55mfDyw8srI+hwrIYV
-	 PXg3IjjJtxDJ0zbbtlbCUAzm/gJclf8rP9Ez/zUqtkPp14YpiyWGk/lp5OzdBV9GqHg==
+	t=1797142388;
+	b=dNYSQhmEKXIxSyrLMIaNShoodvDRp1CpUUPRb9oWKvmSpnYS+6Luy69S6NPfegofCJM0
+	 SQ7TlFf36NlB9KNRdFeZ6492Ne+FyqHTXdT9cduX2LCwS8GzWvlDIS9X0KmD+kVf3MRbt
+	 4+050E898CodSeEFNf3pGKBV94bdXeg5q2qxSzVqA962vJdWbB6+ZG+tViZ4/cp8pBLBo
+	 c0j/E3tbeSE83B+xa+vZBbAfOS0UDkf1GjNKn9qBVIRFR5N0mdu9R7FBJS+Y+IKOGyQV5
+	 Ds9HFx0P779XxI7M9LLZlHCLi+fqKyEAmP8KZ+4n7wsoiy+ZBKZqQVFdqTSnSzTJA0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797142074;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=3dcixRUCYCcrSeqwgnxTDr/R5nhoywSeMweSsmvxK1g=;
-	b=fmnQNIyock/5OZcp85fNIs+I4z8xyXjhNSSMQZaf70RRHvBfeg37yWMVS6QwT0Vjsj4W
-	 Rk9+1hqOtsFMH3H/Q1zeo3vFm1pMlx0TF5Jh7WUE0REkSF++u7uzxag3LculGcILxEUDW
-	 /2V3cSOqVXoDdkzwzMlSh5jRF680Eh3zEdPC5gAk1soqdJ1/rjLqRz5Z2ZFUo5kfLRFnA
-	 qFaGevFK36og7HCsO6Ruvz814kFURV/e4+QtnvUDzM225rfghFFU+dQ+il+LR8H2juSdA
-	 u7axcl023B29FrwwhMfCD7CnKw8yacMWreLXv3ZXPExbWKUQtRnhxWtF2zm8EuQ3tTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797142388;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=8xtBfZD/E1O2LWxBLOqUT8+3snghzYj0X099kg7OJyI=;
+	b=KAjEbGGP6yIhAQ+EHxdDGyX+vXpL9NnR+qf5gEuByJAZVzewOSesRKlBPSTN6PfMyIlh
+	 8vj6qfeHA72uWTsuWNQKvlrO1IIcSc83MFmBCqXhefq/2FzofXQvEzypVqM9sYTlXmBQp
+	 1TjfBJZ7/6QYUO6dlAT9ddP621owYW9vcIBPgitb0dxQY0/+j30DMLmd7iVgJ5qmNgSUM
+	 BuBK3eSVipt3R3RHli09XFVuHJ635nYHtBA2SMpSMutjCGa7XQfqhcm8VeBAoP4WjNsCt
+	 irrFmlEwZ0CQzdplHqIQ1ZZCAsdVNpSGjXU687tp+wLmsI2dsgP/yMW8kWVJ56i+xww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VbmoFtVY;
-	arc=none smtp.remote-ip=95.215.58.134
-Received: from mta1.migadu.com (out-134.mta1.migadu.com [95.215.58.134])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F6VKhtAV;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F07B4606A329
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:07:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F07B4606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 613D6606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:13:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 613D6606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VbmoFtVY
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=QC5aPXJqZ5s6OdSnu1lE3nlvJXxOMbxsdAkoUVXntCU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797142071; v=1; x=1797746871;
- b=VbmoFtVYxPdJxccLFM5bvwqJ6ZGQmQ4KzKLnDIiCVhSw0VzqWKf5DlVNwjoJeA7iL6miXUa7
- CUjd4bKLjFYfIcxpg55n69jIRz+o2NLE00vin85W7ln0fD9EIZJWtivmWx/j1iVC7oJrsUTjYc7
- wc1jC9V41eAeA16Jq2PCaifI=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b493d03ed0873ac2;
-	Sun, 13 Dec 2026 06:07:51 +0000
-X-Mizu-Trace-ID: b493d03ed0873ac2
-X-Migadu-Flow: FLOW_OUT
-From: Peng Fan <peng.fan@linux.dev>
-Date: Sun, 13 Dec 2026 14:07:37 +0800
-Subject: [PATCH 1/2] clk: Use guards for prepare and enable locking
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F6VKhtAV
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-15ea896ddc8so3086006c88.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 22:13:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797142386; x=1797747186; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8xtBfZD/E1O2LWxBLOqUT8+3snghzYj0X099kg7OJyI=;
+        b=F6VKhtAVj9pk7vFWTpfIrkf1V+wfavpD6+ZM0Mes1J/12V5EigOgJmrfUWTNlTV2pD
+         BkPfQFyLo9yPochANON1W8Low8rd+y6L+sF6RKy9k0k2P5rzyIPAWjrOPeRO3wtj4OCP
+         Eniesnzt3ZclmRWM/E6Cl2uC57d4hx5bsDP2hmgS/50D0L3qnk82/J+LkgoamQL8AUoC
+         4bUp/lnxp0CE1n0qM6fnHBzk368TsRS0WimN7vpTvp8OFH+Vl/41UbTt2bVIg6F677gP
+         SroBgPOQp/k1DGgJQFNX08e1a251X6yiY2wFyG5IULlPY6br5O3JptynGx6LhOkhnkbZ
+         KCHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797142386; x=1797747186;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8xtBfZD/E1O2LWxBLOqUT8+3snghzYj0X099kg7OJyI=;
+        b=JL+RObTlslMji+fYhBfmr3zur3S567xkGsHt0pru2PsK06SENC3FlAsJ1adVe+cXkT
+         8ZnjvsDFN/QB/hjvv97jM6T/KB6DiLomN4jqWOTa5wRCrFxQIoSCOKhSktICAoSTVX8+
+         cCnvoG0BY0+1dC23N7SYC6pOSVTvpoZVxAXMnC9T4ftw7haPfRhSpCvmDNbElXqu4117
+         dwfhhNsbeftM5Bm0Kt3x37/PmMmPoUl6JVIQbuuJpHa5Dha0+FoKCiUmkWiZbgP4ew4p
+         F6Ww7x1RAsDjchXY6CN9TsHiMZ4OBhklK/VUpWBCkM2uy2kWXwWZGpFBbXlkMFRNcYG3
+         NI7w==
+X-Forwarded-Encrypted: i=1; AL+hErE0dThsIsCsjeTPZ5hsFl988n70hgyQtj8Tv3LmfooptiaySFUIlLBhFhIa1eDwAZurHfaSuPf2pQ8G608=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFMMTm0CZzgwZiiaPFExgd2fEDiGk9qKLpb0UyxCpLrOpfTkKWi
+	1nFGkJv9I/yB+QHzGygG4pCswy+OpA9uLzFTsm38RGvNgxOgDsOjEuw9
+X-Gm-Gg: AZFdTZfVETaJJ0y4aTyba22vC0+iQge3VQ8YjwSdcZbl9Bdj9cd9kuFkeYoa5fPN1Vf
+	7YqvNE5RKeC1pfw6qXV4PhkD96uHvAk9wML/VIkCTQUUSVkQAgVKAzW3DNpJUrg+4ZXqje++Cl6
+	EERP1TK3peJS0KHl3c2ZAwHFmNYcp7n8K1Ykc5QzEFWYaaZMuQXVkL0nkY91TX1jilzxdpTzf2N
+	6/xV7eS4YpRWf4U0EcB9LOHRE3XV4XXj7nu5FG2q7CdHjV+T4WBNj/+LWdxGusuLzYqm9Y0CQj7
+	XtGZR58Afq1bZbPfyFMiYKH4ApI+DMjyswY+oflfFQGcekU22Ul3eg63YLrtB5wawYbfyu/wMxo
+	Sx+PcMNxi7jOIw+cFQlz7lXjTo2LXXspiiRV+k5FcjKGqG6OMQsXT69ziDUPrZXgBbMNH6OJVDN
+	ot3owxnS/pC6fBnMwa8JSKa8LLgFIz8VX8kCud7b2taluBVnYru39t5L4RSs7bEflvBPPPvaBgs
+	oy/DkocDSHQtIYJvF91M1bKIcRdoq8hpa2Prw7pGQ9x1wfv2Lhuy/t71McBnd1tEzcyHE6cGMXr
+	s5qFFw9lxtvWzsgQrrFIO2AcOsqC/mQzpOnQV8r/gZuH0mqYcu0K+14k52QWyMw9k2/CtALhcOj
+	Kmjg9pN1/JXLKy27rc87gmCI4IbxTzDiKl7VERIcjpJW+yszHYu4uVyTLUI3c7zBloSwHcJkKdU
+	73kQUouQ8=
+X-Received: by 2002:a05:7300:3b06:b0:386:d917:8d8a with SMTP id 5a478bee46e88-389fc9626eamr3008108eec.27.1797142386419;
+        Sat, 12 Dec 2026 22:13:06 -0800 (PST)
+Received: from nugod-NUC15CRHU5.tail9f095a.ts.net ([218.237.104.87])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76abdf4sm25990058eec.14.2026.12.12.22.13.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 22:13:05 -0800 (PST)
+From: HyeongJun An <sammiee5311@gmail.com>
+To: broonie@kernel.org,
+	lgirdwood@gmail.com
+Cc: ckeepax@opensource.cirrus.com,
+	mstrozek@opensource.cirrus.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	HyeongJun An <sammiee5311@gmail.com>
+Subject: [PATCH] ASoC: ops-test: Test snd_soc_limit_volume()
+Date: Sun, 13 Dec 2026 15:13:00 +0900
+Message-ID: <20261213061300.41505-1-sammiee5311@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,880 +102,178 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-clk-guard-v1-1-acd60d1ce09f@nxp.com>
-References: <20261213-clk-guard-v1-0-acd60d1ce09f@nxp.com>
-In-Reply-To: <20261213-clk-guard-v1-0-acd60d1ce09f@nxp.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Russell King <linux@armlinux.org.uk>
-Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Peng Fan <peng.fan@nxp.com>
-X-Mailer: b4 0.14.3
+Content-Transfer-Encoding: 8bit
 
-From: Peng Fan <peng.fan@nxp.com>
+Nothing tests snd_soc_limit_volume(), and three of its bugs were fixed
+without a test. Commit fb9ad2448508 ("ASoC: ops: add correct range
+check for limiting volume") let a control whose range starts below zero
+take a limit up to max - min. Commit 8ebc1c130e9e ("ASoC: ops: Fix
+volume limit for SX controls") made it check SX limits against max, the
+number of steps above min. Commit 223ec2a93bec ("ASoC: ops: Fix return
+value in snd_soc_limit_volume()") made it return 0 again after it lowers
+the value. The asoc_sdw_cs35l56_volume_limit() helper treats any
+non-zero return as an error.
 
-Introduce private guards for the prepare and enable locks to simplify
-locking and error handling in the clock core while preserving recursive
-locking semantics.
+Add two tests. Each sets a control above the limit, applies the limit
+and checks the return value, platform_max and the register. One uses a
+control with a negative min. The other uses an SX control with the
+range and the limit of the cs42l43 headphone volume on the ASUS
+UX5406AA. Reverting any of the three fixes makes at least one of them
+fail.
 
-Store IRQ flags per enable guard instance and preserve lockdep
-annotations. Use scoped_guard() where early unlocking is required.
-Keep explicit locking in __clk_core_init() and __clk_register() for
-complex error unwinding.
-
-No functional changes.
-
-Signed-off-by: Peng Fan <peng.fan@nxp.com>
+Signed-off-by: HyeongJun An <sammiee5311@gmail.com>
 ---
- drivers/clk/clk.c | 390 +++++++++++++++++++++---------------------------------
- 1 file changed, 153 insertions(+), 237 deletions(-)
+Run with kunit.py on UML: all 183 soc-ops tests pass. With any of the
+three fixes undone, only the tests that cover it fail.
 
-diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index 4f6396725057..c724e01ee5e9 100644
---- a/drivers/clk/clk.c
-+++ b/drivers/clk/clk.c
-@@ -6,6 +6,7 @@
-  * Standard functionality for the common clock API.  See Documentation/driver-api/clk.rst
-  */
- 
-+#include <linux/cleanup.h>
- #include <linux/clk/clk-conf.h>
- #include <linux/clkdev.h>
- #include <linux/clk.h>
-@@ -296,6 +297,8 @@ static void clk_prepare_unlock(void)
- 	mutex_unlock(&prepare_lock);
+Prepared with Claude Code (Claude Opus 5.5).
+
+ sound/soc/soc-ops-test.c | 125 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 125 insertions(+)
+
+diff --git a/sound/soc/soc-ops-test.c b/sound/soc/soc-ops-test.c
+index 664dea870fb84..37f79e022bc50 100644
+--- a/sound/soc/soc-ops-test.c
++++ b/sound/soc/soc-ops-test.c
+@@ -574,6 +574,129 @@ static void soc_ops_test_fields(struct kunit *test)
+ 	}
  }
  
-+DEFINE_LOCK_GUARD_0(clk_prepare_lock, clk_prepare_lock(), clk_prepare_unlock())
++KUNIT_DEFINE_ACTION_WRAPPER(soc_ops_test_card_free, snd_card_free,
++			    struct snd_card *);
 +
- static unsigned long clk_enable_lock(void)
- 	__acquires(enable_lock)
- {
-@@ -338,6 +341,13 @@ static void clk_enable_unlock(unsigned long flags)
- 	spin_unlock_irqrestore(&enable_lock, flags);
- }
- 
-+DEFINE_LOCK_GUARD_0(clk_enable_lock,
-+		    _T->flags = clk_enable_lock(),
-+		    clk_enable_unlock(_T->flags),
-+		    unsigned long flags)
-+DECLARE_LOCK_GUARD_0_ATTRS(clk_enable_lock,
-+			   __acquires(enable_lock), __releases(enable_lock))
-+
- static bool clk_core_rate_is_protected(struct clk_core *core)
- {
- 	return core->protect_count;
-@@ -1013,19 +1023,17 @@ void clk_rate_exclusive_put(struct clk *clk)
- 	if (!clk)
- 		return;
- 
--	clk_prepare_lock();
-+	guard(clk_prepare_lock)();
- 
- 	/*
- 	 * if there is something wrong with this consumer protect count, stop
- 	 * here before messing with the provider
- 	 */
- 	if (WARN_ON(clk->exclusive_count <= 0))
--		goto out;
-+		return;
- 
- 	clk_core_rate_unprotect(clk->core);
- 	clk->exclusive_count--;
--out:
--	clk_prepare_unlock();
- }
- EXPORT_SYMBOL_GPL(clk_rate_exclusive_put);
- 
-@@ -1079,10 +1087,9 @@ int clk_rate_exclusive_get(struct clk *clk)
- 	if (!clk)
- 		return 0;
- 
--	clk_prepare_lock();
-+	guard(clk_prepare_lock)();
- 	clk_core_rate_protect(clk->core);
- 	clk->exclusive_count++;
--	clk_prepare_unlock();
- 
- 	return 0;
- }
-@@ -1142,9 +1149,8 @@ static void clk_core_unprepare(struct clk_core *core)
- 
- static void clk_core_unprepare_lock(struct clk_core *core)
- {
--	clk_prepare_lock();
-+	guard(clk_prepare_lock)();
- 	clk_core_unprepare(core);
--	clk_prepare_unlock();
- }
- 
- /**
-@@ -1218,13 +1224,9 @@ static int clk_core_prepare(struct clk_core *core)
- 
- static int clk_core_prepare_lock(struct clk_core *core)
- {
--	int ret;
--
--	clk_prepare_lock();
--	ret = clk_core_prepare(core);
--	clk_prepare_unlock();
-+	guard(clk_prepare_lock)();
- 
--	return ret;
-+	return clk_core_prepare(core);
- }
- 
- /**
-@@ -1277,11 +1279,8 @@ static void clk_core_disable(struct clk_core *core)
- 
- static void clk_core_disable_lock(struct clk_core *core)
- {
--	unsigned long flags;
--
--	flags = clk_enable_lock();
-+	guard(clk_enable_lock)();
- 	clk_core_disable(core);
--	clk_enable_unlock(flags);
- }
- 
- /**
-@@ -1343,14 +1342,9 @@ static int clk_core_enable(struct clk_core *core)
- 
- static int clk_core_enable_lock(struct clk_core *core)
- {
--	unsigned long flags;
--	int ret;
-+	guard(clk_enable_lock)();
- 
--	flags = clk_enable_lock();
--	ret = clk_core_enable(core);
--	clk_enable_unlock(flags);
--
--	return ret;
-+	return clk_core_enable(core);
- }
- 
- /**
-@@ -1540,7 +1534,6 @@ static void __init clk_unprepare_unused_subtree(struct clk_core *core)
- static void __init clk_disable_unused_subtree(struct clk_core *core)
- {
- 	struct clk_core *child;
--	unsigned long flags;
- 
- 	lockdep_assert_held(&prepare_lock);
- 
-@@ -1550,30 +1543,23 @@ static void __init clk_disable_unused_subtree(struct clk_core *core)
- 	if (core->flags & CLK_OPS_PARENT_ENABLE)
- 		clk_core_prepare_enable(core->parent);
- 
--	flags = clk_enable_lock();
--
--	if (core->enable_count)
--		goto unlock_out;
--
--	if (core->flags & CLK_IGNORE_UNUSED)
--		goto unlock_out;
--
--	/*
--	 * some gate clocks have special needs during the disable-unused
--	 * sequence.  call .disable_unused if available, otherwise fall
--	 * back to .disable
--	 */
--	if (clk_core_is_enabled(core)) {
--		trace_clk_disable(core);
--		if (core->ops->disable_unused)
--			core->ops->disable_unused(core->hw);
--		else if (core->ops->disable)
--			core->ops->disable(core->hw);
--		trace_clk_disable_complete(core);
-+	scoped_guard(clk_enable_lock) {
-+		/*
-+		 * some gate clocks have special needs during the disable-unused
-+		 * sequence.  call .disable_unused if available, otherwise fall
-+		 * back to .disable
-+		 */
-+		if (!core->enable_count && !(core->flags & CLK_IGNORE_UNUSED) &&
-+		    clk_core_is_enabled(core)) {
-+			trace_clk_disable(core);
-+			if (core->ops->disable_unused)
-+				core->ops->disable_unused(core->hw);
-+			else if (core->ops->disable)
-+				core->ops->disable(core->hw);
-+			trace_clk_disable_complete(core);
-+		}
- 	}
- 
--unlock_out:
--	clk_enable_unlock(flags);
- 	if (core->flags & CLK_OPS_PARENT_ENABLE)
- 		clk_core_disable_unprepare(core->parent);
- }
-@@ -1605,21 +1591,19 @@ static int __init clk_disable_unused(void)
- 	 * Grab the prepare lock to keep the clk topology stable while iterating
- 	 * over clks.
- 	 */
--	clk_prepare_lock();
--
--	hlist_for_each_entry(core, &clk_root_list, child_node)
--		clk_disable_unused_subtree(core);
-+	scoped_guard(clk_prepare_lock) {
-+		hlist_for_each_entry(core, &clk_root_list, child_node)
-+			clk_disable_unused_subtree(core);
- 
--	hlist_for_each_entry(core, &clk_orphan_list, child_node)
--		clk_disable_unused_subtree(core);
-+		hlist_for_each_entry(core, &clk_orphan_list, child_node)
-+			clk_disable_unused_subtree(core);
- 
--	hlist_for_each_entry(core, &clk_root_list, child_node)
--		clk_unprepare_unused_subtree(core);
--
--	hlist_for_each_entry(core, &clk_orphan_list, child_node)
--		clk_unprepare_unused_subtree(core);
-+		hlist_for_each_entry(core, &clk_root_list, child_node)
-+			clk_unprepare_unused_subtree(core);
- 
--	clk_prepare_unlock();
-+		hlist_for_each_entry(core, &clk_orphan_list, child_node)
-+			clk_unprepare_unused_subtree(core);
-+	}
- 
- 	clk_pm_runtime_put_all();
- 
-@@ -1853,7 +1837,7 @@ long clk_round_rate(struct clk *clk, unsigned long rate)
- 	if (!clk)
- 		return 0;
- 
--	clk_prepare_lock();
-+	guard(clk_prepare_lock)();
- 
- 	if (clk->exclusive_count)
- 		clk_core_rate_unprotect(clk->core);
-@@ -1869,8 +1853,6 @@ long clk_round_rate(struct clk *clk, unsigned long rate)
- 	if (clk->exclusive_count)
- 		clk_core_rate_protect(clk->core);
- 
--	clk_prepare_unlock();
--
- 	if (ret)
- 		return ret;
- 
-@@ -1963,16 +1945,12 @@ static long clk_core_get_accuracy_recalc(struct clk_core *core)
-  */
- long clk_get_accuracy(struct clk *clk)
- {
--	long accuracy;
--
- 	if (!clk)
- 		return 0;
- 
--	clk_prepare_lock();
--	accuracy = clk_core_get_accuracy_recalc(clk->core);
--	clk_prepare_unlock();
-+	guard(clk_prepare_lock)();
- 
--	return accuracy;
-+	return clk_core_get_accuracy_recalc(clk->core);
- }
- EXPORT_SYMBOL_GPL(clk_get_accuracy);
- 
-@@ -2049,16 +2027,12 @@ static unsigned long clk_core_get_rate_recalc(struct clk_core *core)
-  */
- unsigned long clk_get_rate(struct clk *clk)
- {
--	unsigned long rate;
--
- 	if (!clk)
- 		return 0;
- 
--	clk_prepare_lock();
--	rate = clk_core_get_rate_recalc(clk->core);
--	clk_prepare_unlock();
-+	guard(clk_prepare_lock)();
- 
--	return rate;
-+	return clk_core_get_rate_recalc(clk->core);
- }
- EXPORT_SYMBOL_GPL(clk_get_rate);
- 
-@@ -2165,7 +2139,6 @@ static void clk_reparent(struct clk_core *core, struct clk_core *new_parent)
- static struct clk_core *__clk_set_parent_before(struct clk_core *core,
- 					   struct clk_core *parent)
- {
--	unsigned long flags;
- 	struct clk_core *old_parent = core->parent;
- 
- 	/*
-@@ -2201,9 +2174,8 @@ static struct clk_core *__clk_set_parent_before(struct clk_core *core,
- 	}
- 
- 	/* update the clk tree topology */
--	flags = clk_enable_lock();
-+	guard(clk_enable_lock)();
- 	clk_reparent(core, parent);
--	clk_enable_unlock(flags);
- 
- 	return old_parent;
- }
-@@ -2231,7 +2203,6 @@ static void __clk_set_parent_after(struct clk_core *core,
- static int __clk_set_parent(struct clk_core *core, struct clk_core *parent,
- 			    u8 p_index)
- {
--	unsigned long flags;
- 	int ret = 0;
- 	struct clk_core *old_parent;
- 
-@@ -2246,9 +2217,8 @@ static int __clk_set_parent(struct clk_core *core, struct clk_core *parent,
- 	trace_clk_set_parent_complete(core, parent);
- 
- 	if (ret) {
--		flags = clk_enable_lock();
--		clk_reparent(core, old_parent);
--		clk_enable_unlock(flags);
-+		scoped_guard(clk_enable_lock)
-+			clk_reparent(core, old_parent);
- 
- 		__clk_set_parent_after(core, old_parent, parent);
- 
-@@ -2651,7 +2621,7 @@ int clk_set_rate(struct clk *clk, unsigned long rate)
- 		return 0;
- 
- 	/* prevent racing with updates to the clock topology */
--	clk_prepare_lock();
-+	guard(clk_prepare_lock)();
- 
- 	if (clk->exclusive_count)
- 		clk_core_rate_unprotect(clk->core);
-@@ -2661,8 +2631,6 @@ int clk_set_rate(struct clk *clk, unsigned long rate)
- 	if (clk->exclusive_count)
- 		clk_core_rate_protect(clk->core);
- 
--	clk_prepare_unlock();
--
- 	return ret;
- }
- EXPORT_SYMBOL_GPL(clk_set_rate);
-@@ -2694,7 +2662,7 @@ int clk_set_rate_exclusive(struct clk *clk, unsigned long rate)
- 		return 0;
- 
- 	/* prevent racing with updates to the clock topology */
--	clk_prepare_lock();
-+	guard(clk_prepare_lock)();
- 
- 	/*
- 	 * The temporary protection removal is not here, on purpose
-@@ -2708,8 +2676,6 @@ int clk_set_rate_exclusive(struct clk *clk, unsigned long rate)
- 		clk->exclusive_count++;
- 	}
- 
--	clk_prepare_unlock();
--
- 	return ret;
- }
- EXPORT_SYMBOL_GPL(clk_set_rate_exclusive);
-@@ -2793,18 +2759,12 @@ static int clk_set_rate_range_nolock(struct clk *clk,
-  */
- int clk_set_rate_range(struct clk *clk, unsigned long min, unsigned long max)
- {
--	int ret;
--
- 	if (!clk)
- 		return 0;
- 
--	clk_prepare_lock();
--
--	ret = clk_set_rate_range_nolock(clk, min, max);
-+	guard(clk_prepare_lock)();
- 
--	clk_prepare_unlock();
--
--	return ret;
-+	return clk_set_rate_range_nolock(clk, min, max);
- }
- EXPORT_SYMBOL_GPL(clk_set_rate_range);
- 
-@@ -2868,19 +2828,17 @@ int clk_hw_set_spread_spectrum(struct clk_hw *hw, const struct clk_spread_spectr
- 
- 	core = hw->core;
- 
--	clk_prepare_lock();
-+	guard(clk_prepare_lock)();
- 
- 	ret = clk_pm_runtime_get(core);
- 	if (ret)
--		goto fail;
-+		return ret;
- 
- 	if (core->ops->set_spread_spectrum)
- 		ret = core->ops->set_spread_spectrum(hw, ss_conf);
- 
- 	clk_pm_runtime_put(core);
- 
--fail:
--	clk_prepare_unlock();
- 	return ret;
- }
- EXPORT_SYMBOL_GPL(clk_hw_set_spread_spectrum);
-@@ -2893,17 +2851,12 @@ EXPORT_SYMBOL_GPL(clk_hw_set_spread_spectrum);
-  */
- struct clk *clk_get_parent(struct clk *clk)
- {
--	struct clk *parent;
--
- 	if (!clk)
- 		return NULL;
- 
--	clk_prepare_lock();
-+	guard(clk_prepare_lock)();
- 	/* TODO: Create a per-user clk and change callers to call clk_put */
--	parent = !clk->core->parent ? NULL : clk->core->parent->hw->clk;
--	clk_prepare_unlock();
--
--	return parent;
-+	return !clk->core->parent ? NULL : clk->core->parent->hw->clk;
- }
- EXPORT_SYMBOL_GPL(clk_get_parent);
- 
-@@ -3048,7 +3001,7 @@ int clk_set_parent(struct clk *clk, struct clk *parent)
- 	if (!clk)
- 		return 0;
- 
--	clk_prepare_lock();
-+	guard(clk_prepare_lock)();
- 
- 	if (clk->exclusive_count)
- 		clk_core_rate_unprotect(clk->core);
-@@ -3059,8 +3012,6 @@ int clk_set_parent(struct clk *clk, struct clk *parent)
- 	if (clk->exclusive_count)
- 		clk_core_rate_protect(clk->core);
- 
--	clk_prepare_unlock();
--
- 	return ret;
- }
- EXPORT_SYMBOL_GPL(clk_set_parent);
-@@ -3122,7 +3073,7 @@ int clk_set_phase(struct clk *clk, int degrees)
- 	if (degrees < 0)
- 		degrees += 360;
- 
--	clk_prepare_lock();
-+	guard(clk_prepare_lock)();
- 
- 	if (clk->exclusive_count)
- 		clk_core_rate_unprotect(clk->core);
-@@ -3132,8 +3083,6 @@ int clk_set_phase(struct clk *clk, int degrees)
- 	if (clk->exclusive_count)
- 		clk_core_rate_protect(clk->core);
- 
--	clk_prepare_unlock();
--
- 	return ret;
- }
- EXPORT_SYMBOL_GPL(clk_set_phase);
-@@ -3163,16 +3112,12 @@ static int clk_core_get_phase(struct clk_core *core)
-  */
- int clk_get_phase(struct clk *clk)
- {
--	int ret;
--
- 	if (!clk)
- 		return 0;
- 
--	clk_prepare_lock();
--	ret = clk_core_get_phase(clk->core);
--	clk_prepare_unlock();
-+	guard(clk_prepare_lock)();
- 
--	return ret;
-+	return clk_core_get_phase(clk->core);
- }
- EXPORT_SYMBOL_GPL(clk_get_phase);
- 
-@@ -3292,7 +3237,7 @@ int clk_set_duty_cycle(struct clk *clk, unsigned int num, unsigned int den)
- 	duty.num = num;
- 	duty.den = den;
- 
--	clk_prepare_lock();
-+	guard(clk_prepare_lock)();
- 
- 	if (clk->exclusive_count)
- 		clk_core_rate_unprotect(clk->core);
-@@ -3302,8 +3247,6 @@ int clk_set_duty_cycle(struct clk *clk, unsigned int num, unsigned int den)
- 	if (clk->exclusive_count)
- 		clk_core_rate_protect(clk->core);
- 
--	clk_prepare_unlock();
--
- 	return ret;
- }
- EXPORT_SYMBOL_GPL(clk_set_duty_cycle);
-@@ -3314,14 +3257,12 @@ static int clk_core_get_scaled_duty_cycle(struct clk_core *core,
- 	struct clk_duty *duty = &core->duty;
- 	int ret;
- 
--	clk_prepare_lock();
-+	guard(clk_prepare_lock)();
- 
- 	ret = clk_core_update_duty_cycle_nolock(core);
- 	if (!ret)
- 		ret = mult_frac(scale, duty->num, duty->den);
- 
--	clk_prepare_unlock();
--
- 	return ret;
- }
- 
-@@ -3448,13 +3389,12 @@ static int clk_summary_show(struct seq_file *s, void *data)
- 	if (ret)
- 		return ret;
- 
--	clk_prepare_lock();
--
--	for (; *lists; lists++)
--		hlist_for_each_entry(c, *lists, child_node)
--			clk_summary_show_subtree(s, c, 0);
-+	scoped_guard(clk_prepare_lock) {
-+		for (; *lists; lists++)
-+			hlist_for_each_entry(c, *lists, child_node)
-+				clk_summary_show_subtree(s, c, 0);
-+	}
- 
--	clk_prepare_unlock();
- 	clk_pm_runtime_put_all();
- 
- 	return 0;
-@@ -3511,18 +3451,17 @@ static int clk_dump_show(struct seq_file *s, void *data)
- 
- 	seq_putc(s, '{');
- 
--	clk_prepare_lock();
--
--	for (; *lists; lists++) {
--		hlist_for_each_entry(c, *lists, child_node) {
--			if (!first_node)
--				seq_putc(s, ',');
--			first_node = false;
--			clk_dump_subtree(s, c, 0);
-+	scoped_guard(clk_prepare_lock) {
-+		for (; *lists; lists++) {
-+			hlist_for_each_entry(c, *lists, child_node) {
-+				if (!first_node)
-+					seq_putc(s, ',');
-+				first_node = false;
-+				clk_dump_subtree(s, c, 0);
-+			}
- 		}
- 	}
- 
--	clk_prepare_unlock();
- 	clk_pm_runtime_put_all();
- 
- 	seq_puts(s, "}\n");
-@@ -3540,13 +3479,10 @@ DEFINE_SHOW_ATTRIBUTE(clk_dump);
- static int clk_rate_set(void *data, u64 val)
- {
- 	struct clk_core *core = data;
--	int ret;
- 
--	clk_prepare_lock();
--	ret = clk_core_set_rate_nolock(core, val);
--	clk_prepare_unlock();
-+	guard(clk_prepare_lock)();
- 
--	return ret;
-+	return clk_core_set_rate_nolock(core, val);
- }
- 
- #define clk_rate_mode	0644
-@@ -3555,13 +3491,10 @@ static int clk_phase_set(void *data, u64 val)
- {
- 	struct clk_core *core = data;
- 	int degrees = do_div(val, 360);
--	int ret;
- 
--	clk_prepare_lock();
--	ret = clk_core_set_phase_nolock(core, degrees);
--	clk_prepare_unlock();
-+	guard(clk_prepare_lock)();
- 
--	return ret;
-+	return clk_core_set_phase_nolock(core, degrees);
- }
- 
- #define clk_phase_mode	0644
-@@ -3602,9 +3535,8 @@ static int clk_rate_get(void *data, u64 *val)
- {
- 	struct clk_core *core = data;
- 
--	clk_prepare_lock();
-+	guard(clk_prepare_lock)();
- 	*val = clk_core_get_rate_recalc(core);
--	clk_prepare_unlock();
- 
- 	return 0;
- }
-@@ -3742,9 +3674,8 @@ static ssize_t current_parent_write(struct file *file, const char __user *ubuf,
- 	if (!parent)
- 		return -ENOENT;
- 
--	clk_prepare_lock();
-+	guard(clk_prepare_lock)();
- 	err = clk_core_set_parent_nolock(core, parent);
--	clk_prepare_unlock();
- 	if (err)
- 		return err;
- 
-@@ -3776,9 +3707,8 @@ static int clk_min_rate_show(struct seq_file *s, void *data)
- 	struct clk_core *core = s->private;
- 	unsigned long min_rate, max_rate;
- 
--	clk_prepare_lock();
--	clk_core_get_boundaries(core, &min_rate, &max_rate);
--	clk_prepare_unlock();
-+	scoped_guard(clk_prepare_lock)
-+		clk_core_get_boundaries(core, &min_rate, &max_rate);
- 	seq_printf(s, "%lu\n", min_rate);
- 
- 	return 0;
-@@ -3790,9 +3720,8 @@ static int clk_max_rate_show(struct seq_file *s, void *data)
- 	struct clk_core *core = s->private;
- 	unsigned long min_rate, max_rate;
- 
--	clk_prepare_lock();
--	clk_core_get_boundaries(core, &min_rate, &max_rate);
--	clk_prepare_unlock();
-+	scoped_guard(clk_prepare_lock)
-+		clk_core_get_boundaries(core, &min_rate, &max_rate);
- 	seq_printf(s, "%lu\n", max_rate);
- 
- 	return 0;
-@@ -4192,9 +4121,8 @@ static int __clk_core_init(struct clk_core *core)
-  */
- static void clk_core_link_consumer(struct clk_core *core, struct clk *clk)
- {
--	clk_prepare_lock();
-+	guard(clk_prepare_lock)();
- 	hlist_add_head(&clk->clks_node, &core->clks);
--	clk_prepare_unlock();
- }
- 
- /**
-@@ -4648,57 +4576,52 @@ static void clk_core_evict_parent_cache(struct clk_core *core)
-  */
- void clk_unregister(struct clk *clk)
- {
--	unsigned long flags;
--	const struct clk_ops *ops;
--
- 	if (!clk || WARN_ON_ONCE(IS_ERR(clk)))
- 		return;
- 
- 	clk_debug_unregister(clk->core);
- 
--	clk_prepare_lock();
-+	scoped_guard(clk_prepare_lock) {
-+		const struct clk_ops *ops = clk->core->ops;
- 
--	ops = clk->core->ops;
--	if (ops == &clk_nodrv_ops) {
--		pr_err("%s: unregistered clock: %s\n", __func__,
--		       clk->core->name);
--		clk_prepare_unlock();
--		return;
--	}
--	/*
--	 * Assign empty clock ops for consumers that might still hold
--	 * a reference to this clock.
--	 */
--	flags = clk_enable_lock();
--	clk->core->ops = &clk_nodrv_ops;
--	clk_enable_unlock(flags);
-+		if (ops == &clk_nodrv_ops) {
-+			pr_err("%s: unregistered clock: %s\n", __func__,
-+			       clk->core->name);
-+			return;
-+		}
-+		/*
-+		 * Assign empty clock ops for consumers that might still hold
-+		 * a reference to this clock.
-+		 */
-+		scoped_guard(clk_enable_lock)
-+			clk->core->ops = &clk_nodrv_ops;
- 
--	if (ops->terminate)
--		ops->terminate(clk->core->hw);
-+		if (ops->terminate)
-+			ops->terminate(clk->core->hw);
- 
--	if (!hlist_empty(&clk->core->children)) {
--		struct clk_core *child;
--		struct hlist_node *t;
-+		if (!hlist_empty(&clk->core->children)) {
-+			struct clk_core *child;
-+			struct hlist_node *t;
- 
--		/* Reparent all children to the orphan list. */
--		hlist_for_each_entry_safe(child, t, &clk->core->children,
--					  child_node)
--			clk_core_set_parent_nolock(child, NULL);
--	}
-+			/* Reparent all children to the orphan list. */
-+			hlist_for_each_entry_safe(child, t, &clk->core->children,
-+						  child_node)
-+				clk_core_set_parent_nolock(child, NULL);
-+		}
- 
--	clk_core_evict_parent_cache(clk->core);
-+		clk_core_evict_parent_cache(clk->core);
- 
--	hash_del(&clk->core->hashtable_node);
--	hlist_del_init(&clk->core->child_node);
-+		hash_del(&clk->core->hashtable_node);
-+		hlist_del_init(&clk->core->child_node);
- 
--	if (clk->core->prepare_count)
--		pr_warn("%s: unregistering prepared clock: %s\n",
--					__func__, clk->core->name);
-+		if (clk->core->prepare_count)
-+			pr_warn("%s: unregistering prepared clock: %s\n",
-+				__func__, clk->core->name);
- 
--	if (clk->core->protect_count)
--		pr_warn("%s: unregistering protected clock: %s\n",
--					__func__, clk->core->name);
--	clk_prepare_unlock();
-+		if (clk->core->protect_count)
-+			pr_warn("%s: unregistering protected clock: %s\n",
-+				__func__, clk->core->name);
-+	}
- 
- 	kref_put(&clk->core->ref, __clk_release);
- 	free_clk(clk);
-@@ -4840,27 +4763,25 @@ void __clk_put(struct clk *clk)
- 	if (!clk || WARN_ON_ONCE(IS_ERR(clk)))
- 		return;
- 
--	clk_prepare_lock();
--
--	/*
--	 * Before calling clk_put, all calls to clk_rate_exclusive_get() from a
--	 * given user should be balanced with calls to clk_rate_exclusive_put()
--	 * and by that same consumer
--	 */
--	if (WARN_ON(clk->exclusive_count)) {
--		/* We voiced our concern, let's sanitize the situation */
--		clk->core->protect_count -= (clk->exclusive_count - 1);
--		clk_core_rate_unprotect(clk->core);
--		clk->exclusive_count = 0;
--	}
--
--	clk_core_unlink_consumer(clk);
-+	scoped_guard(clk_prepare_lock) {
-+		/*
-+		 * Before calling clk_put, all calls to clk_rate_exclusive_get() from a
-+		 * given user should be balanced with calls to clk_rate_exclusive_put()
-+		 * and by that same consumer
-+		 */
-+		if (WARN_ON(clk->exclusive_count)) {
-+			/* We voiced our concern, let's sanitize the situation */
-+			clk->core->protect_count -= (clk->exclusive_count - 1);
-+			clk_core_rate_unprotect(clk->core);
-+			clk->exclusive_count = 0;
-+		}
- 
--	/* If we had any boundaries on that clock, let's drop them. */
--	if (clk->min_rate > 0 || clk->max_rate < ULONG_MAX)
--		clk_set_rate_range_nolock(clk, 0, ULONG_MAX);
-+		clk_core_unlink_consumer(clk);
- 
--	clk_prepare_unlock();
-+		/* If we had any boundaries on that clock, let's drop them. */
-+		if (clk->min_rate > 0 || clk->max_rate < ULONG_MAX)
-+			clk_set_rate_range_nolock(clk, 0, ULONG_MAX);
-+	}
- 
- 	owner = clk->core->owner;
- 	kref_put(&clk->core->ref, __clk_release);
-@@ -4894,36 +4815,34 @@ void __clk_put(struct clk *clk)
- int clk_notifier_register(struct clk *clk, struct notifier_block *nb)
- {
- 	struct clk_notifier *cn;
--	int ret = -ENOMEM;
++/*
++ * Add the control to a card that is never registered, so userspace
++ * cannot reach it, and clear its register
++ */
++static struct snd_soc_card *soc_ops_test_limit_card(struct kunit *test,
++						    const struct snd_kcontrol_new *template)
++{
++	struct soc_ops_test_priv *priv = test->priv;
++	struct snd_soc_card *card;
++	struct device *dev;
 +	int ret;
++
++	dev = kunit_device_register(test, "soc_ops_test_card");
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, dev);
++	card = kunit_kzalloc(test, sizeof(*card), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, card);
++	card->dev = dev;
++
++	ret = snd_card_new(dev, -1, NULL, THIS_MODULE, 0, &card->snd_card);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	ret = kunit_add_action_or_reset(test, soc_ops_test_card_free, card->snd_card);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	ret = snd_ctl_add(card->snd_card,
++			  snd_soc_cnew(template, &priv->component, NULL, NULL));
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	ret = regmap_write(priv->component.regmap, 0x0, 0x0);
++	KUNIT_ASSERT_FALSE(test, ret);
++
++	return card;
++}
++
++/*
++ * Limit a control whose range starts below zero to a value above its
++ * max, while it is set higher than the limit
++ */
++static void soc_ops_test_limit_volume(struct kunit *test)
++{
++	struct soc_ops_test_priv *priv = test->priv;
++	struct snd_kcontrol_new template = {
++		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
++		.name = "Test Volume",
++		.info = snd_soc_info_volsw,
++		.get = snd_soc_get_volsw,
++		.put = snd_soc_put_volsw,
++	};
++	struct snd_ctl_elem_value *uctl;
++	struct soc_mixer_control *mc;
++	struct snd_kcontrol *kctl;
++	struct snd_soc_card *card;
++	unsigned int val;
++	int ret;
++
++	mc = kunit_kzalloc(test, sizeof(*mc), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, mc);
++	mc->min = -10;
++	mc->max = 10;
++	mc->sign_bit = 4;
++	template.private_value = (unsigned long)mc;
++
++	card = soc_ops_test_limit_card(test, &template);
++	kctl = snd_soc_card_get_kcontrol(card, "Test Volume");
++	KUNIT_ASSERT_NOT_NULL(test, kctl);
++
++	uctl = kunit_kzalloc(test, sizeof(*uctl), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, uctl);
++	uctl->value.integer.value[0] = 18;
++	ret = snd_soc_put_volsw(kctl, uctl);
++	KUNIT_ASSERT_EQ(test, ret, 1);
++
++	ret = snd_soc_limit_volume(card, "Test Volume", 15);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, mc->platform_max, 15);
++
++	/* 15 is 0x05 in the register, as the control starts at -10 */
++	ret = regmap_read(priv->component.regmap, 0x0, &val);
++	KUNIT_ASSERT_FALSE(test, ret);
++	KUNIT_EXPECT_EQ(test, val, 0x05);
++}
++
++/*
++ * Limit an SX control, whose max is a number of steps above min, while
++ * it is at its top step. The range and the limit are those of the
++ * cs42l43 headphone volume on the ASUS UX5406AA
++ */
++static void soc_ops_test_limit_volume_sx(struct kunit *test)
++{
++	struct soc_ops_test_priv *priv = test->priv;
++	struct snd_kcontrol_new template = {
++		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
++		.name = "Test Volume",
++		.info = snd_soc_info_volsw_sx,
++		.get = snd_soc_get_volsw_sx,
++		.put = snd_soc_put_volsw_sx,
++	};
++	struct soc_mixer_control *mc;
++	struct snd_soc_card *card;
++	unsigned int val;
++	int ret;
++
++	mc = kunit_kzalloc(test, sizeof(*mc), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, mc);
++	mc->min = 0x11B;
++	mc->max = 229;
++	template.private_value = (unsigned long)mc;
++
++	/* 0x11B + 229 wraps to 0x000 in 9 bits, so 0x000 is the top step */
++	card = soc_ops_test_limit_card(test, &template);
++
++	ret = snd_soc_limit_volume(card, "Test Volume", 224);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, mc->platform_max, 224);
++
++	/* Step 224 is 0x11B + 224 */
++	ret = regmap_read(priv->component.regmap, 0x0, &val);
++	KUNIT_ASSERT_FALSE(test, ret);
++	KUNIT_EXPECT_EQ(test, val, 0x1FB);
++}
++
+ KUNIT_ARRAY_PARAM(all_info_tests, all_info_test_params, info_test_desc);
+ KUNIT_ARRAY_PARAM(all_access_tests, all_access_test_params, access_test_desc);
  
- 	if (!clk || !nb)
- 		return -EINVAL;
+@@ -581,6 +704,8 @@ static struct kunit_case soc_ops_test_cases[] = {
+ 	KUNIT_CASE_PARAM(soc_ops_test_info, all_info_tests_gen_params),
+ 	KUNIT_CASE_PARAM(soc_ops_test_access, all_access_tests_gen_params),
+ 	KUNIT_CASE(soc_ops_test_fields),
++	KUNIT_CASE(soc_ops_test_limit_volume),
++	KUNIT_CASE(soc_ops_test_limit_volume_sx),
+ 	{}
+ };
  
--	clk_prepare_lock();
-+	guard(clk_prepare_lock)();
- 
- 	/* search the list of notifiers for this clk */
- 	list_for_each_entry(cn, &clk_notifier_list, node)
- 		if (cn->clk == clk)
--			goto found;
-+			break;
- 
- 	/* if clk wasn't in the notifier list, allocate new clk_notifier */
--	cn = kzalloc_obj(*cn);
--	if (!cn)
--		goto out;
-+	if (list_entry_is_head(cn, &clk_notifier_list, node)) {
-+		cn = kzalloc_obj(*cn);
-+		if (!cn)
-+			return -ENOMEM;
- 
--	cn->clk = clk;
--	srcu_init_notifier_head(&cn->notifier_head);
-+		cn->clk = clk;
-+		srcu_init_notifier_head(&cn->notifier_head);
- 
--	list_add(&cn->node, &clk_notifier_list);
-+		list_add(&cn->node, &clk_notifier_list);
-+	}
- 
--found:
- 	ret = srcu_notifier_chain_register(&cn->notifier_head, nb);
- 
- 	clk->core->notifier_count++;
- 
--out:
--	clk_prepare_unlock();
--
- 	return ret;
- }
- EXPORT_SYMBOL_GPL(clk_notifier_register);
-@@ -4947,7 +4866,7 @@ int clk_notifier_unregister(struct clk *clk, struct notifier_block *nb)
- 	if (!clk || !nb)
- 		return -EINVAL;
- 
--	clk_prepare_lock();
-+	guard(clk_prepare_lock)();
- 
- 	list_for_each_entry(cn, &clk_notifier_list, node) {
- 		if (cn->clk == clk) {
-@@ -4965,8 +4884,6 @@ int clk_notifier_unregister(struct clk *clk, struct notifier_block *nb)
- 		}
- 	}
- 
--	clk_prepare_unlock();
--
- 	return ret;
- }
- EXPORT_SYMBOL_GPL(clk_notifier_unregister);
-@@ -5011,9 +4928,8 @@ EXPORT_SYMBOL_GPL(devm_clk_notifier_register);
- #ifdef CONFIG_OF
- static void clk_core_reparent_orphans(void)
- {
--	clk_prepare_lock();
-+	guard(clk_prepare_lock)();
- 	clk_core_reparent_orphans_nolock();
--	clk_prepare_unlock();
- }
- 
- /**
-
 -- 
-2.56.0
+2.43.0
 
