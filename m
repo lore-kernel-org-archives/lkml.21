@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150897;
-	b=t3fN3zRSqpnTn+SBzfblW31sfpk0et2AMFUi6Gztzze2W7rQHOMQksf0RNlo97Ohu/W/
-	 G/MyRNETupnTy1CvYA7VAjfiXS0BKn3bBupP3E8TG94duncCyr6vQQJ4XOMAdnKCn2bqp
-	 UlEKgwz9ZD0g2GmPDlcqODEn1TUASsKaEK2nEIZP91r0JvQR97TtT6pgGXYKl+bBvMBmj
-	 xliXWArYnr8Ho69lBgbZ7jMB5ujO3xArWWwEtMxSo3pigVRgFjYoJsd52lmhXLTKNJ3IQ
-	 8mT4Neku11Qs2sNVonGREvR9bOGT5w4HNNTCvS6gRbPe8dhpyxVXjEJRHSuSxFydT8w==
+	t=1797150907;
+	b=iKXWrCg6+DctDvmw1fm4s+MQQKGlm2CAc3mv3G5CMBgjiQglYIk9WseUHf9Gzv63OcqF
+	 MP3ak+Ok54m1aRrB8U/E21KisWwutaQmijM8ByccHK3IdUJ0hyuCDcnVwSOseD2cDykhH
+	 8M11rRUj2KIVk6drKEuNFK3vKPSxtGhdcKAVSaW0edxWvmjuP6pZCPJGDgHQs1qx+UL6T
+	 0uTs4V5aWZZiFIoRxERxjvoNwhTxonT24xWYyyp5Ey6ROsuUSnF8SEzLKZ8QvC2+WE8jU
+	 xdjYBw+jj3T/iCCyHXnFA2cM6lqIhjXF3bKx8+8msn+bx9H/ZFDTqlFzPWE6AKsSoVQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150897;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xCTdpqqu7IlfVKPnylA/kxT4h+4590njRNEbQTTHFmE=;
-	b=wWjXXHRoXTPy2MR5fQ4n3vnXfax5YMqs/8LGI75aOlkqj/NuWx0o7VW8dKBqyrprdBqn
-	 1xtkzx7xZfYG0RybWsXekncU8lj2FL4kqa3Ictxv+glieZ+fbcdWPnI/X39vY7VHJsEnp
-	 vjk2IuKORV9LNbT1f8VNMfV+I/A7TmQ80uo6Piv/4BrFOOaXCaqwGrJ1jzlStp0QEhDXo
-	 +FEWbYV1JuGZHQVW9YQkty1vsU/9fw2E+1q3b2BxF67jBjP+FF/2THDvO+0p8BhQkKaJD
-	 5R1Ap7kaiBIn16gKvPcx/JLUsZcd+fy+YCiUwI7M7sgQVnPyvbpdAwS1Zs6M079O5Jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150907;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=b/jXFueLp6/iEmhISRjhS2w+dJhPsZIlMdFVkl2dqGc=;
+	b=wpcTTNgtSLEhz4ekpV18GEd2FXXJYHAWZAZVJ3dCPIKDUseSg2Y/hwLmbkiKapzj0Jee
+	 SFZtj0Uq6yZ6UrzTCgT1/SK6v3so8+SaYLoEuDc8+z6jjFzaQpdZI2gGubAbF3oTmblIS
+	 eAP1cM7hoxUai63wfE0tWwK8MyTEY/+9UF4kQyHUtkula99z4oi5odq23s75Inhosogeh
+	 EWza5o2Sflz2oBkdjjDVQ7zSg9neRK1VRRg5MTFDtE5ZOU2psAvbPB/Lw+niO72RuEcDK
+	 h7BpOSw0HiK6+rPJDSfO9W7KJAVB/7Jcw9QavYAqgDjhVfVHo0taW3f0/G4cFS9HaPw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V1iY6bo0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LIESdciN;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE776606F191;
-	Sun, 13 Dec 2026 08:34:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3688A606FB0E;
+	Sun, 13 Dec 2026 08:35:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V1iY6bo0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LIESdciN
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150897;
-	b=gIWRQuWoyLEga3cO9Rfacb9DzoPTRz1Z0AgIve3fkDavs7ceKIlZ/3zoaBo5SgDy/u+X
-	 jJjx/0H0xzDxxVsVcOz5KZ+8u9qVipHfz3JVqQHix5bYz+aH8zFi9NrUEEk7puMx9pdWr
-	 vRkTSXhDGfbh3uKm5Oj5mSAW4g7Xf1PzQ6RI2/C7UY6GlPhhK3h2WkcZro2ZZanP+Mhbp
-	 Q8xJvAdqYenzuyfe0jIQQIRrAb/pP9C79gNzYQ/QDBNICbXKtjRltmf5+DVQNW7h2FIIw
-	 IdCLj7iMW792YkAX9ZDGppA27/wZ/VCquaQaKJyoR8uUEakc8EHnSVHG5XiTKx2iK/A==
+	t=1797150907;
+	b=Zgvatr2tEZk9MyckoaGkrjds6huy/RaecxkSbs843xHJg7VsamU+tqUYbeMYldyaOZEX
+	 6fIk6ubQBqXaAN1dLLzKMIHsjGFBk9LAENAT25kHgLaVgLeosoZHpyWWjys9ET3DEqgJV
+	 EZsBCogk5ED9Gd5HX2A6eEesoSNY/5XOHZkQcG74NvLu3Zi4KoyDqM+aNPa3E79zE6YL2
+	 c71eRmGS8lNQfmECHNbu+76V8/TadP1hwiX3wx+KyAWGZRc2N9lKcX2Jrsb2u9YfL3u20
+	 +XEhDBI7p3RBeO7EleEACrkYtrGjDSMyG28vAfWMri4F0F3yiziSlOx/4bxbLlzEWcQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150897;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xCTdpqqu7IlfVKPnylA/kxT4h+4590njRNEbQTTHFmE=;
-	b=nMwcBTiondZ1ecUEqXI9eRaIMSp9taDVwdMFgF6rzoNrfq0USA2n2slkLQvP5j3qgHts
-	 zbGSP30BwPqnv5rW+u5gTvdFjCKt9ieLmKrh4t4AHWm0/2ZuCaz1jT/FJ0rF3s+a/OJry
-	 09JPou1YssptHEtSwnP+NRXyhA1fV4WyA0CRks5r3jeNnavNDYuBUz6EamZM6d1BPSK2M
-	 AaNUCbVD2cKnpnruYJ56pUhNa+bVhNrM+cGBMMqpec1YwfNs3lAwglc7KF2GZqmr/Gdwt
-	 uUH/p7/ai+DC1nAZZhmO5WFN3gnZkbmIR0dnt2W9lP6ezTx2E2V3vE27+lDmB01VPOA==
+	c=relaxed/relaxed; t=1797150907;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=b/jXFueLp6/iEmhISRjhS2w+dJhPsZIlMdFVkl2dqGc=;
+	b=I+aXxplH1IAJAGNezeYrav8QB1VkPstPnncWDi0prIrxF4ScnxOM4EfIQ9VU3XhRZduf
+	 6S3susGYivgMamL5eur4qHfxWmwCnfj/xDBLyfKHp9VkH4Sp+rW5HPhxab0KtO9nQ+DAU
+	 Yykpuf/Z70jegu/UzVGHin7p4cyhBDYeChJLp51EOaJUUhy5fi5uRLY+onKSoULsbdQkO
+	 DSIRNK9DibholUqAd9AJkxc+gy/eTWBNhF95JDcq6DtWQX3/kGkpao1KphcfUblrxSNhQ
+	 kd/nSxwuz4WtSEchMZW+jjqgfhYA/NrC8oOy0PmsIfaxkUtwva/tOtWSlckU1HyX+1A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A81B81F01801;
-	Sun, 13 Dec 2026 08:34:47 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 76E411F01803;
+	Sun, 13 Dec 2026 08:35:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150897;
-	bh=xCTdpqqu7IlfVKPnylA/kxT4h+4590njRNEbQTTHFmE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=V1iY6bo02psGAITGj44Ol/tTrKMiOku+UgT/ILgj2i++8L+oT4MPgoUqFF7eaqM/F
-	 zWyue98AU+AmUpt6aa/U45EM3dDMBqAVQahWNNpLuR6npRl0eQ/v72FQu3fPqQMmv6
-	 l1jyYsH5/dgp+OdSCD2rpQJT1CZjqKO8D5dukMg5PG7t51azF26JJcA/YcOipvrmqa
-	 uLpXXaUfYDUGSjXMXHmhVSJ6TMr+tzoWU1Ol9Skbhaqi4Nd9N/BszxHF6btP2sOTNX
-	 odesncmwpBScxpE3BVD4Fs77nsIVvOu02AYztYw6IlxLp/211lC7SD4E4tGwKAGfY3
-	 FfRzcydr54aTg==
+	s=k20260515; t=1797150907;
+	bh=b/jXFueLp6/iEmhISRjhS2w+dJhPsZIlMdFVkl2dqGc=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=LIESdciNWM5lzT71AxFUnNM1ixpLCoJwj0tehLyCcJDHWh/q7yEs2tEon2W2QJHQf
+	 X0UJjfOhQ4zSGoKlqIj4eFEP35PJUxmrHc8aBKmdIDZeZ++kxnypz9BH4568VzyRVP
+	 Eju1lknwZqKZ+n6iBrp9j2HgF1et1WyLHJdNEqGACFuRwMaayfdQpHl/yRruuENpWT
+	 r73qCPbqNAx2b3xR3ohYmBlV1y7ath1iEjzAY4vnpLRGBIvS9pTUAR5/05veJp5MuI
+	 8YQlel34ve5iGSqX/AxJY+kQhDuo29k8CyoRB0xeZWBQZnCCcGUQNSf/yUflOWZ7Ak
+	 jj9JfZuok0PUQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 34EE5533A5;
-	Sun, 13 Dec 2026 08:34:47 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0576D53279;
+	Sun, 13 Dec 2026 08:35:01 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:48 +0530
-Subject: [PATCH 04/11] dt-bindings: sound: Add MediaTek MT6983 sound card
+Subject: [PATCH 0/6] Add raw camera capture for the MediaTek MT6983
+Date: Sun, 13 Dec 2026 14:04:58 +0530
+Message-Id: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,162 +84,79 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-audio-v1-4-686258d9d0d8@yahoo.com>
-References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
-In-Reply-To: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSQqAMBBE0atIrw1kAAleRVy0sdUWHEhUhJC7G
+ 3X5oOpHCOSZAtRFBE8XB97WDFUW4CZcRxLcZ4OWulJaGYHvXDhcyKOQaE2nejtIspAvu6eB7y/
+ XtL/D2c3kjrcBKT37o9xpcAAAAA==
+X-Change-ID: 20261213-aries-camera-0a83b1d8f0e8
+To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Sakari Ailus <sakari.ailus@linux.intel.com>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Jiaxin Yu <jiaxin.yu@mediatek.com>, Shane Chien <shane.chien@mediatek.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
- Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150884; l=3388;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150899; l=2196;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=Gf4AkNsJXHM/L2Gws66iPYJLT1zyoF6jb1XzUoH5SzA=;
- b=/IypeN2TKp7qthOyfZwzA7PHsz3cF1AAMa2dzPh7ROz4Qhv+sSmi5FY0xFWcN8k9RAgdrethd
- FiIA4tzb8dxBQHierADiMvThUm06aoRM/VAXDzAy0hgC0XDNJOABHxA
+ bh=GK6KiUGUiihhX4rwcy6F9NN9jc8BxDvEYkW1ljgLJ4c=;
+ b=7AaOQghcYZhVyIoDccC+KjF8hhFyMGRa3KaYe2am/sIyObH3YC7sHta3gmC4FsMO8Wxoo3qIb
+ 38KZ2Eia8CtA1YGNSvhMoO8+sLGS7NAi+M0/WyNKJs6XtLVPoy4eYsR
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
  with auth_id=1303
 X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 Reply-To: venkat.yadlapati@yahoo.com
-Content-Transfer-Encoding: 7bit
 
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Raw capture through the SENINF CSI-2 receivers and CAMSV DMA engines of
+the MT6983 (Dimensity 9000), the HI1336 rear sensor and the AW36515
+flash of the OnePlus Pad. The image signal processor isn't used.
 
-Add the sound card of MT6983 (Dimensity 9000) boards with speaker
-amplifiers on the enhanced TDM output and analog microphones on an
-MT6338 codec.
+I used an LLM-based coding assistant to help write and split these
+patches. I reviewed every change and tested them on the OnePlus Pad.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- .../bindings/sound/mediatek,mt6983-sound.yaml      | 108 +++++++++++++++++++++
- 1 file changed, 108 insertions(+)
+Venkat Yadlapati (6):
+      dt-bindings: leds: Add Awinic AW36515
+      leds: flash: Add Awinic AW36515
+      dt-bindings: media: i2c: Add SK Hynix HI1336
+      media: i2c: Add SK Hynix HI1336
+      dt-bindings: media: Add the MediaTek MT6983 SENINF and CAMSV
+      media: mediatek: Add MT6983 raw camera capture
 
-diff --git a/Documentation/devicetree/bindings/sound/mediatek,mt6983-sound.yaml b/Documentation/devicetree/bindings/sound/mediatek,mt6983-sound.yaml
-new file mode 100644
-index 000000000000..f0451496d1a4
---- /dev/null
-+++ b/Documentation/devicetree/bindings/sound/mediatek,mt6983-sound.yaml
-@@ -0,0 +1,108 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/sound/mediatek,mt6983-sound.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: MediaTek MT6983 ASoC sound card
-+
-+maintainers:
-+  - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-+
-+description:
-+  Sound card of MediaTek Dimensity 9000 (MT6983) boards with speaker
-+  amplifiers on the enhanced TDM output, and analog microphones on an
-+  MT6338 codec.
-+
-+allOf:
-+  - $ref: sound-card-common.yaml#
-+
-+properties:
-+  compatible:
-+    const: mediatek,mt6983-sound
-+
-+  mediatek,platform:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description: The phandle of the MT6983 AFE.
-+
-+patternProperties:
-+  "^dai-link-[0-9]+$":
-+    type: object
-+    description:
-+      Container for dai-link level properties and CODEC sub-nodes.
-+
-+    properties:
-+      link-name:
-+        description:
-+          Name of the back end dai-link whose parameters this node updates.
-+        enum:
-+          - ADDA_IN_BE
-+          - ETDM_OUT_BE
-+
-+      codec:
-+        description: Holds the codec DAIs of the link.
-+        type: object
-+        additionalProperties: false
-+        properties:
-+          sound-dai:
-+            minItems: 1
-+            maxItems: 4
-+        required:
-+          - sound-dai
-+
-+      dai-format:
-+        description: Audio format.
-+        enum:
-+          - i2s
-+          - right_j
-+          - left_j
-+          - dsp_a
-+          - dsp_b
-+
-+      mediatek,clk-provider:
-+        $ref: /schemas/types.yaml#/definitions/string
-+        description: Indicates the dai-link clock master.
-+        enum:
-+          - cpu
-+          - codec
-+
-+    additionalProperties: false
-+
-+    required:
-+      - link-name
-+      - codec
-+
-+required:
-+  - compatible
-+  - mediatek,platform
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    sound {
-+        compatible = "mediatek,mt6983-sound";
-+        model = "OnePlus-Pad";
-+        mediatek,platform = <&afe>;
-+        audio-routing = "Speakers", "Speaker 34 Speaker",
-+                        "Speakers", "Speaker 35 Speaker",
-+                        "AIN0", "Internal Mic";
-+
-+        dai-link-0 {
-+            link-name = "ETDM_OUT_BE";
-+            dai-format = "dsp_a";
-+            mediatek,clk-provider = "cpu";
-+
-+            codec {
-+                sound-dai = <&speaker_amp_34>, <&speaker_amp_35>;
-+            };
-+        };
-+
-+        dai-link-1 {
-+            link-name = "ADDA_IN_BE";
-+
-+            codec {
-+                sound-dai = <&audio_codec>;
-+            };
-+        };
-+    };
+ .../devicetree/bindings/leds/awinic,aw36515.yaml   |   72 ++
+ .../bindings/media/i2c/hynix,hi1336.yaml           |   73 ++
+ .../bindings/media/mediatek,mt6983-camsv.yaml      |   68 ++
+ .../bindings/media/mediatek,mt6983-seninf.yaml     |   85 ++
+ MAINTAINERS                                        |   22 +
+ drivers/leds/flash/Kconfig                         |   14 +
+ drivers/leds/flash/Makefile                        |    1 +
+ drivers/leds/flash/leds-aw36515.c                  |  392 ++++++++
+ drivers/media/i2c/Kconfig                          |   11 +
+ drivers/media/i2c/Makefile                         |    1 +
+ drivers/media/i2c/hi1336-regs.h                    | 1026 +++++++++++++++++++
+ drivers/media/i2c/hi1336.c                         |  470 +++++++++
+ drivers/media/platform/mediatek/Kconfig            |    1 +
+ drivers/media/platform/mediatek/Makefile           |    1 +
+ drivers/media/platform/mediatek/isp7/Kconfig       |   14 +
+ drivers/media/platform/mediatek/isp7/Makefile      |    3 +
+ .../media/platform/mediatek/isp7/mtk-isp7-camsv.c  | 1036 ++++++++++++++++++++
+ .../media/platform/mediatek/isp7/mtk-isp7-seninf.c |  395 ++++++++
+ drivers/media/platform/mediatek/isp7/mtk-isp7.h    |   21 +
+ 19 files changed, 3706 insertions(+)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261213-aries-camera-0a83b1d8f0e8
 
--- 
-2.56.1
+Best regards,
+--  
+Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
 
