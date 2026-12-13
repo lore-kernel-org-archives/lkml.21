@@ -1,88 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797159330;
-	b=mdDxqLm7vM7DSnD7GFt2ZRkpNlJPVPJbMhWWT/ee8LDSRKVS9rMo3ZDefzuSqB5dTyCg
-	 kDC+PThZwd5l1QEdPWK7n1LpElc8GEdr6vCO15u/VYq4tXRKcldQVGIwdKMGTC7t0wYDy
-	 CHom+4vA1CUtAZGaBoqcHujoMGbGPoQtR67tJIuor7FHWp3Me12M9zmTvxcW4kwQOxKul
-	 CeTW9MFojs016lgVqO6L8FIOYFxSJyDdVe+nLRuBO+0LvRhWn50+vjfHq1DoXcundTkzg
-	 bCL9vrC9c4S2mzZVn5NnEo2yG6cPkaotTgtL2vkA+qe7lw70HKzY76HsyMrn0PfrSBQ==
+	t=1797159626;
+	b=0kK/Dyh5UqTsK7avUOIXaWguofGTk03+RZpf/47nY3GhSxlVuQ0HRZB9NQ2R1e+0sx08
+	 gnYnfquxxllyI+u9roXkXC8iJ+b5fo6ToZnNiEBueXEVPCkrivOoKrAvzzO5sJhyOJt5x
+	 UfXQG3SW8DgudCRmoo4kXdCo9tyNwBEW54u5FWa+CMIQL4b+/0fA6+ueVHA4ASOTNCLEL
+	 /5+jjMOxLU4Yq2wBhuLEvP1VZq+wH3VTE2U3e8E6GK6iXG9JsLY2RzNFQnM0o+6cKBUmn
+	 upLNLePNZiz8lgSjxMkgG+1WL0EVAISA1Jbs4PEQsRB22hMIDD8TA0rsWPdAGjR0fAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797159330;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/Wm0QyRIEPjakic7mUN7sGizzmy3C4v/Uzhhlceu2gw=;
-	b=5nGt2vBxi5Kx5qEFd89XGhLeCsanOq7GAjnOVtSCO+R+QmorYxA5k1UgbCCu2HkQi89/
-	 6wSRkqu2/WiCEYJoR3f/sEZnwSmZ/MTFDRN/lJ+m0gHI1EozRNM2ClmhfP3D3ZbDm5J8T
-	 CA7GK5oXdfU3SbwWwElh3cYSwSFkpv6XIJ9D/gWJpWCP92SfBiTLIpqahpdz4kGrAlBLa
-	 kQozfdyltf7I0mT+oVEOWKFAIpviMy95I0APQdXxnT2vRibvoQJbkUX2aJLVvVNMiXaA0
-	 k8cUsFLnMbD9azB6aRhlHbZ3dMan66Zo2SevS/BnoQMRvicBZ3e+S3t/6U9KMPU8iJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797159626;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=GHvdu3ESV7K+1Nfu/mkv+1Viu5aJ00IaudOtWJ9iNyc=;
+	b=hNr6uOYfKZh9u9a3FUydjbDNO8E7ZbtcbUyQ9WFIaP8o8EYdrXCGgiJixkTKgWgsbA62
+	 SmCgvAL1vGvjUESYpkX1cyNFWiWERkdlmBmc7BL+aoYdLQdzi7OlXLLxYIsnm+jg7IcUq
+	 zShKwIvFjodoICrJhBZTjm6sKj7wKLTb1nmmwdqom1ET7QbyZ/OSvXMzJRYIJ7oq/VldL
+	 FOVaT04wc3JhUoNzU7BApSclPcM91yMMrhfqQUON9pi3aCE28eQVP7CSV/Xr9N6PEpqSs
+	 UPro/Evh0y0ee+LSXpq7kJmLDQW6IYn/XAan1QdmJKO2Rgq4qU6QxDgVFS5jUzk4SEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nMcz6I6v;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="KtYz/ZRo";
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 695AB606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 10:55:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 695AB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C761F606A327;
+	Sun, 13 Dec 2026 11:00:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C761F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nMcz6I6v
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc28257948so21059155e9.3
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 02:55:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KtYz/ZRo
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797159329; x=1797764129; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/Wm0QyRIEPjakic7mUN7sGizzmy3C4v/Uzhhlceu2gw=;
-        b=nMcz6I6vF6RitYU8jFRWftz2JdEs4LXaGeIahEqZY8zxe7usaUAwpRVOUVOZOWv2wA
-         tNVSO9+DnRkMs57fzEYTCx2hHL2kO+8DE7WaJ4HzkiKu2Kdt18BnsZycPAnFDD1D4K73
-         4Lvcc1pSWZVI5zzJul6C0H8MeDH+8xN+dzhO6tCXAJdl3k2dLNpYEQ3pJl/8pIGdvCnk
-         PHjxKtv7na0T9r9AAnR7ySsE2LVjEulUHfvsjqQGtJeCrkUrkfIDWgfaoCXBciy8SgvR
-         VAa45tpjyJJKN66mkmH5PBJxVs42PIq/DCA9uo4Md6wChnf22hdsE+o9lkvvpoJc2eFB
-         zSnQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797159329; x=1797764129;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/Wm0QyRIEPjakic7mUN7sGizzmy3C4v/Uzhhlceu2gw=;
-        b=jrXE6iT0Ci6Do+MqxAH7v9QJjidB1PbDP4+tkdq5U6Q6Mw2XaN2I2uDh0seEQzaGAc
-         ntHkKEqAhKbJzqQymWibZbJKIOSXTCpqk6N3cTQ4eddmPJhFfT3fSIc7g4KVK9hLGNri
-         egHwi24gVvsD1z2xXh+VIyxse9UHdwnykQlGP5DTpxJJehLcgoDs3L3YRpGospSRl4Cc
-         TFwMNDQfZj2pkls2up4d0OuD18R41P7qX/qxhjo6QpG97zPWcotUjDSmip1Pm6+oQQuh
-         gi/m1h/hlH8xzeTAILvHW0JF6LehlTp/7Bkk6ygkZcjVcTYOhjXaqqwH4KmTASn0l2O8
-         zHQA==
-X-Forwarded-Encrypted: i=1; AL+hErHKpanItHvtDrIgD5qBN/3PGre9KDeStKa8y9DTpmHIgTLWOUDHOeAmODpOpWF/GtAj/x9GdUv6yfU1lSI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8b9KL3MHbpU7OzM7CPp8KCzugYOgtidsmkgyYRMbLgm8w/MFlJ
-	VUf+18XNPtzY1jjzlYTK7angBeXfNK1puBIqx+KCvdShVgcPmSEc1hJVntOk1VLx
-X-Gm-Gg: AZFdTZd04dpgukoRaVDCwJcyBcEt0w08XENz6iY24ab1ANj5tNaIWpi2TRmO0leUfB8
-	jmjOzQ7BnJsry3J1sreCuHohupbamy60K1VO2yUrQMuv9tEwe0lX60Qa6K2SbjtpBt1PwIQmS1k
-	tlucWvco1Nrm5bGVIeTJz0mK4aMYzYulFH+lX4o5qiab82/TjGcobaMX8NpEsanP7j+czKcoqW4
-	6e6XL0sOX6EutDsyoEqaO0anR4Joif+e+mFzMUUuFu7YcuWd8zuOb4jW9qIKO1MgecA56P/riLF
-	9mO0G8PpoUuuzYjBMrd3LrcPMsXQDsnbeDnLRmQh8AHyjVGYS3DOQyiFnQeiPeCH1EEB6okT/VL
-	Jox2H945DuTkMTRbmpvVD16fvnebWZgTqjnCnhU8o0RuaB3hsdWEuCuJPpaaOVmb82sEF/BdprW
-	Q+qXJMnXMHpgznxAqw33xLnYl9C+K17cJUClJ3DqkSPafFmaSvTEqNtkOJlhUN5qp5msHnLlnGW
-	tGhaCnIfaDdl3ZoyhgLnBeN5ZaaSMprL+PQ3aDctX3kZDDv6Npb3/zmDPpvKiOotYVKvKo/GiSe
-	NXBZNgtOyh5touGaYtel0506ZJbpe5BeS+qAVxEl0SSMCKFkFLuOfPjZ
-X-Received: by 2002:a05:600c:800e:b0:4bc:67b9:d1f2 with SMTP id 5b1f17b1804b1-4bc67b9d3a0mr30743365e9.1.1797159328587;
-        Sun, 13 Dec 2026 02:55:28 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9cdf9sm3187880f8f.39.2026.12.13.02.55.27
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 02:55:28 -0800 (PST)
-Message-ID: <79f90f1a-7fd1-4720-b677-3f7fb09cbf47@gmail.com>
-Date: Sun, 13 Dec 2026 11:55:27 +0100
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797159626; x=1828695626;
+  h=from:date:subject:mime-version:content-transfer-encoding:
+   message-id:to:cc;
+  bh=GHvdu3ESV7K+1Nfu/mkv+1Viu5aJ00IaudOtWJ9iNyc=;
+  b=KtYz/ZRoUcx3kZ/gP+QsRhrQrNvRdiRbom/CmFM0YyYct+OH8CE2hkTM
+   vPNJ+tAOylpLwKgrTs2clRxWg2i9GVxrPtgvcxULhUym2SK5JKYYWiXhH
+   m8ke49AlW/jMbJrmbZpzpOyPuQ3n5B6Qg+5hxRgLx5I4MOrK0oguNqSj2
+   0/zg2xWMvLAE0TmJkqDbBX56+0Y7qffyR3FuBEy17qw4LSsGoy5AxtUZR
+   0jGTT8NMzxAqkOaQOt8CQf6ixQblt/9uIbhUNnix+PFtAa/CM8hy1LaHT
+   hKhyA7dhfUJVo1RGIsWIMIUKEDYIqnmCKwSa9SPp1rjihH2QWHhWDOmVR
+   Q==;
+X-CSE-ConnectionGUID: 5nj0wR58QY+Oc9/lbIa/6Q==
+X-CSE-MsgGUID: 8Zz4nmCJTruPz6Kvw2BZtA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6208188"
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="6208188"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 03:00:25 -0800
+X-CSE-ConnectionGUID: bw7w0qHnQ4yo/gvG53XGnw==
+X-CSE-MsgGUID: T/h+iN2XRN61lNJ0unv8bg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="16497772"
+Received: from sannilnx-dsk.jer.intel.com (HELO [127.0.1.1]) ([10.12.231.107])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 03:00:24 -0800
+From: Alexander Usyskin <alexander.usyskin@intel.com>
+Date: Sun, 13 Dec 2026 13:00:00 +0200
+Subject: [PATCH RESEND char-misc v2] mei: me: Revert "mei: me: add adler
+ lake point LP DID"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,45 +74,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] userfaultfd: UFFDIO_MOVE fixes
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>
-Cc: Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- Sashiko <sashiko-bot@kernel.org>
-References: <20261213-fixes-uffd-move-v1-0-41bf8de56e45@kernel.org>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261213-fixes-uffd-move-v1-0-41bf8de56e45@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-remove_adl_lp-v2-1-2f7f9e137b3f@intel.com>
+To: Arnd Bergmann <arnd@arndb.de>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-kernel@vger.kernel.org, Menachem Adin <menachem.adin@intel.com>, 
+ stable@vger.kernel.org, Joe Finzel <joe@sudmix.de>, 
+ Alexander Usyskin <alexander.usyskin@intel.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797159623; l=2018;
+ i=alexander.usyskin@intel.com; s=20260315; h=from:subject:message-id;
+ bh=cWdqPRQBdkfG4TSFZFmnSdgEmJk0Ks+sECMOuffNi6U=;
+ b=ZqexF+bwSXKEgiB/+cEaU9VYMAKG16g7Uhz7YG/vDSAwx9LsnivQRIp7I0Zx9rS2NwZnfT6Dm
+ +4S5//nz5h2Da4Zu1xh7vKLkoGwmjoSqFWbSw37y+S3EoNYhRBKcIlM
+X-Developer-Key: i=alexander.usyskin@intel.com; a=ed25519;
+ pk=X+qoF/nFCdDOV04IForWSxnkyoCAbUE10egZi6PSfcU=
 
-On 12/13/26 10:39 AM, Mike Rapoport (Microsoft) wrote:
-> These are fixes for two UFFDIO_MOVE bugs reported by sashiko.
-> 
-> The first patch stops marking moved THPs dirty, so a THP freed with
-> MADV_FREE stays lazyfree after the move.
-> 
-> The second makes UFFDIO_MOVE treat uffd-wp markers in empty PTEs as
-> holes, so moving a write-protected range with holes doesn't fail with
-> -EFAULT.
-> 
-> Both fall into the category of
-> 
-> - Doctor, it hurts when I do this
-> - Then don't do that
-> 
-> but since they fix something userspace could trigger and the fixes are
-> simple, I think it's worth taking them.
-> 
-> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+This reverts commit 930c922a987a02936000f15ea62988b7a39c27f5.
 
-LGTM:
+This device ID does not belong to HECI and was added by mistake.
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Cc: stable@vger.kernel.org
+Fixes: 930c922a987a ("mei: me: add adler lake point LP DID")
+Reported-by: Joe Finzel <joe@sudmix.de>
+Link: https://lore.kernel.org/lkml/20261011-mei-xhci-v1-1-38c28b5f3f99@sudmix.de/
+Signed-off-by: Alexander Usyskin <alexander.usyskin@intel.com>
+---
+Changes in v2:
+- fix commit wording (Greg KH)
+- Link to v1: https://lore.kernel.org/r/20261011-remove_adl_lp-v1-1-177758bd617a@intel.com
+---
+ drivers/misc/mei/hw-me-regs.h | 1 -
+ drivers/misc/mei/pci-me.c     | 1 -
+ 2 files changed, 2 deletions(-)
 
+diff --git a/drivers/misc/mei/hw-me-regs.h b/drivers/misc/mei/hw-me-regs.h
+index b9a67629496b..35af82ad1713 100644
+--- a/drivers/misc/mei/hw-me-regs.h
++++ b/drivers/misc/mei/hw-me-regs.h
+@@ -107,7 +107,6 @@
+ #define PCI_DEVICE_ID_INTEL_MEI_EBG        0x1BE0  /* Emmitsburg WS */
+ 
+ #define PCI_DEVICE_ID_INTEL_MEI_ADP_S      0x7AE8  /* Alder Lake Point S */
+-#define PCI_DEVICE_ID_INTEL_MEI_ADP_LP     0x7A60  /* Alder Lake Point LP */
+ #define PCI_DEVICE_ID_INTEL_MEI_ADP_P      0x51E0  /* Alder Lake Point P */
+ #define PCI_DEVICE_ID_INTEL_MEI_ADP_N      0x54E0  /* Alder Lake Point N */
+ 
+diff --git a/drivers/misc/mei/pci-me.c b/drivers/misc/mei/pci-me.c
+index 790a4647811b..a25f2ed5db0c 100644
+--- a/drivers/misc/mei/pci-me.c
++++ b/drivers/misc/mei/pci-me.c
+@@ -113,7 +113,6 @@ static const struct pci_device_id mei_me_pci_tbl[] = {
+ 	{ PCI_DEVICE_DATA(INTEL, MEI_EBG, MEI_ME_PCH15_SPS_CFG) },
+ 
+ 	{ PCI_DEVICE_DATA(INTEL, MEI_ADP_S, MEI_ME_PCH15_CFG) },
+-	{ PCI_DEVICE_DATA(INTEL, MEI_ADP_LP, MEI_ME_PCH15_CFG) },
+ 	{ PCI_DEVICE_DATA(INTEL, MEI_ADP_P, MEI_ME_PCH15_CFG) },
+ 	{ PCI_DEVICE_DATA(INTEL, MEI_ADP_N, MEI_ME_PCH15_CFG) },
+ 
+
+---
+base-commit: cee9395acd8043be0644b25c34bfa86623f2b935
+change-id: 20261011-remove_adl_lp-4c80a4a93b52
+
+Best regards,
 -- 
-cheers,
-jose a. p-a
+Alexander Usyskin <alexander.usyskin@intel.com>
+
