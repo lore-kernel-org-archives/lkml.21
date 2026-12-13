@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150918;
-	b=mLlejzp0vvTeNap0MZbQyRJvmjV2IUlrKIjb3XsRSabvggCQvV+1qOEN+7STSbXcrIOr
-	 bpm6EEE+Oec2yXmjLwmbPaW4YyuDaZ8IGUQws+WPAJuGQqvwfVZJf+NVuoPi4lT177X42
-	 aJtTp0IOsO+ip5Jx3qKYFRssbG8Tn3veJPT9BizEzXNf4EAtUZDY7pAHT/S8W9kX9Fkt5
-	 TPDverWiaxM0DNMScx5QtQyuRP2or479GQCUvlyosxWvKK98fotWO5/pVGYPS8ywiS9OT
-	 DZ9SR5Zy9h2PXuw6Y2LOkRLocSsD5h3o//sgkUuQYnE2R4xDt/7bIXW6zSM6fA0AlTw==
+	t=1797150914;
+	b=PeTgG7PC5mw5neFBTZusqibnf54IktJhvxVqeWvqKMzzUkHZvwiGzM3FAabvxr51/3qL
+	 7oImQcQRuE38y6tLYOj+Bll/r/RsihrcjUynO+RK3yPcvfxFRisYiDkSh6axaqQ90zrs+
+	 1espz5B0A1Z7Qem4hnKA+uTL3zzvkK2oHXVACQlhTpLAIt49GKIhki17ciqRCHc9eDdiO
+	 yNrZB5FgXzw9zBwtpdpjH0to1x0gyuhZfhIUX5CPCKl+y9JSOw+2cyuBUTd0INTQiK4Ek
+	 w4tPv9x2bwqFG7igEECE40rueZVwt+ZzK2rXL2Guug9loU/ViyBGzPX0SjcuW4pityA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150918;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150914;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yKjuL9rBn6+fiS4N5uzQdrcSt/PuEHdKRB0ceOyctfI=;
-	b=k1f45slUhcFYr5cW8muZ2K5/Aw1CxEk8Zvmump2iW8jRPhKHfQeA9XidoWK4+0my/TIo
-	 6DWcfSSikgsfpl0v3SYjIj+uYWe8tEPABFk28vNKD2cfHMZbPEFJT3qfW6/NnBVtB+re9
-	 m2XDumSL3WIGrX+K3jmOp6Y0Zxd45/veuL8i8kfP7ZKh9VsOqcB+ezWozmbHnTXQ1Ax7A
-	 TctYJXaI5e37bs3kNR1TbZthDct37T8NJGdCdNCOBw5z+IKCL65IobPCuTT0mn+OK2QkK
-	 qR9peYc7KwCy95mTZNdZMZmXi8bgIfXkdssuK1WAFnh4p7WTGyV9YesaATtQfKDtDpQ==
+	bh=ebuEIWcbDq/WaFbDQEaxO2eOPIYU0sx0GdXAOLLfsVU=;
+	b=LJAY9gO0/wUjsvZK+HZupGCuZ/JRnuCEsWhUGgbdjz/4TZ1oKFHRYufW73vWdc+uyhIf
+	 CqoIvs95Cp0cc2VZUMhY2OoFmBTshXJo0qoBsHp71vZ8ek6//NRCL6Xpm/Igu6awCN/Zm
+	 HKOmI1gLieENROvqdZBOvQE1DC06opxVFQ1N9hRB/AbEJS59PLVbtmeOqz96soQ34TFPN
+	 3+8c9BTqUWNu6mzqiAn8UzTrPXHU1yvOKJWz7uAT4EMlRNmivSHUs1b17ro+h1A/AJW5Y
+	 UGzXoPSMj2MkQP75sGGgS2vt6biYd/xb8JBuIbo4zAmQUVlOTD5cIbal2XrPRHFmryA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhHwbUhJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mn5UG6/a";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73725608290F;
-	Sun, 13 Dec 2026 08:35:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1F1860819C4;
+	Sun, 13 Dec 2026 08:35:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhHwbUhJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mn5UG6/a
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150918;
-	b=z/mmccBBelF6OT9WiGXUa/Xh+mCQkNH6HidX1AIz5hyoceOsLGyHhpjkutsVcvWQ3su7
-	 ++vWzaNpxKgkwl/WLdzOrNB3zTtH5hhK0z/CjnmczeGpDZrT8RNQ3y1ploNQCplaU5j0x
-	 RZpMiI/nD0iwZeh6Xn90o/BFEQUoZ18YAzj/zDTcx63BDswcRDkuLdqPkbNxglMRgkOlm
-	 KryH1B98WFdWqRyxIGOigdrTePiDm+SGI6HG7BZGGt9vbFdhdJVy8q5Y/5iS59+FPZypr
-	 666Lv/5wR6+fAWtb36+zcuNNmaJYz1hkZnHJDsFuEfiTckhaRM/BHzsWvL+z19f+auQ==
+	t=1797150914;
+	b=fFa3Y5Quaowdm8wmO3SXjK17RomVvu9yyDMbb2eYxM/blNdweWlMcgTXIWFdVrsLZr2N
+	 6ZaD4YpCH8KatrNBWWUSq1W5ShbsEIzGp6a3KGsyUEcY0Uqv/QmbJRD57KGJxchFcWkLS
+	 zUWPBZLMdFdxOF69RUFiW+Wdq9MQo6i2P0wX2QWKrSTEkZnNijPth/c/BwTgR+YL7i2qp
+	 KuGW8K25YH1wwt6DSk9/GHKb5CsJGJQX8V2miFYxpem7WZ6uWHRCFdsIu07sCRkryPHea
+	 hjzFq8+B9hJ1/FaGXvWuvVMKmD2q7kpMWLC4I/+g3Vx8bh4DHkRgihQu+7KdZ40iOng==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150918;
+	c=relaxed/relaxed; t=1797150914;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yKjuL9rBn6+fiS4N5uzQdrcSt/PuEHdKRB0ceOyctfI=;
-	b=PWEsS8gOPMdfxcxYMrSBuf0VhiyHg3Ks0cvvyvYokQhMBxnD7Qkw1OLsyI2bAxskI7lI
-	 HN/7n2Pyd0JutkSvZhkYPpzNn4VIVpqCFANP/DQOdHlyQnVN3p9eeN45CLt9ldyvFevzl
-	 RzjJ2WUdXJ63RS3k+zUgwziTLNn+O2ZVSLrDkl5wXcFnr2fq0XDy/gkxspKNlxvFhkDJ4
-	 jkeAKskvSAdwPE+Hff/LEheEPr537oJy4HJbXsyOLVfgJMtf/IGGwGclzdJRsEllT69FB
-	 s7dIyxAr7WLE930m2gh81eWJGRXUMiKrULPukUSZGO3eq/xKlIjkx5QPBymj9RHCrjQ==
+	bh=ebuEIWcbDq/WaFbDQEaxO2eOPIYU0sx0GdXAOLLfsVU=;
+	b=P+Pb3ROhbWX5T2vNhE2mlR3JKdm/1T45LWYB7918+d9tM3s76/ej1tvi76/Bv3cUxG2h
+	 gfvowItYuCbj4h4wwL6sLPa6ZgN6k/gWrZGQ1HYErhkFQp/U0Uv04qQ8GoTkv3vCqcHSi
+	 034YQXtNzIq520PPBIb/5TWaB52s8YSsv4zHeFeUOlm+UF6NeBDod40HwsHSfBmpR4qsi
+	 Pe90NKLjOUQSHV58oXolucwEdCRHJH1qU2ojx+7A5VDjFPMPnIei739gtShzAw9+w4q2O
+	 fcTLGJ0KEAxQ8jlm3xL4NUJEPeeTBXyZ1Go5AZT4nI6duHYKxyQ6/1QOE8oVAE1lHag==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B2D421F0180B;
-	Sun, 13 Dec 2026 08:35:02 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A10091F01823;
+	Sun, 13 Dec 2026 08:34:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150918;
-	bh=yKjuL9rBn6+fiS4N5uzQdrcSt/PuEHdKRB0ceOyctfI=;
+	s=k20260515; t=1797150914;
+	bh=ebuEIWcbDq/WaFbDQEaxO2eOPIYU0sx0GdXAOLLfsVU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=XhHwbUhJuW7b1YF+pxjLjj9ewqeEebYJ5lnUfSYvdPdpsgvUoEzCuBbk3YKBmBGyD
-	 cNbzHrq0PrV13ZgnUdaFyY5ZWbZtfY4Uw/0F3AYiGpzEtLUgPXCZuPRKRsFgSq1bA+
-	 5bjydgeSWHq2Z3zI66l0t0xHxbCAvDFpy4SP9gF+xZFG5EyRJYGwQJMIzs3cbRx7ka
-	 eHZJ6pzmT/Jp8mZBztENAapR78UblBDI6yZZwWbkucJFAjCMC27pOiuBwa7DMmciOb
-	 vtURT/Z9KIFIH4ZOGZ7z3ijNS4gBxJNw27IS4ON3s5gNxNkr1glnghM0Nf0GmxDZ53
-	 AGF9CzCUnHZ2A==
+	b=mn5UG6/aYckacJHkiwRKmc3tv+iaYR1avePgWuLDY3isg2Zp7K/Rlu2cnr0SKgrzt
+	 PsjKjfZV08Ab8qWg6H/spoqSoS923TSg5jF85zmhaoKQr0YPBSEu2jcDZVaoU/y8pc
+	 qEqM9Oswxz59YE5yjjgK7TKHtR+SxswXee4KQ/1YJsfXgZKr4xX3UlIwk+r3M5fPzf
+	 bMA7RD8g4+sbDTiZoOraDZ4Wdw0kH4Dz2Sp2KwWd8p0QNnbMX5D+FWY/rPHn1XLC0x
+	 RqFOGi7HqTD6DvDT0ZVRrwmw+8LbEQZQPS7kfexnWu5uj2QW9MUwzX1vMKMRs3yqHw
+	 /KXyiMa2jRGxA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 43385533E7;
-	Sun, 13 Dec 2026 08:35:02 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2DA3D533D3;
+	Sun, 13 Dec 2026 08:34:56 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:05:04 +0530
-Subject: [PATCH 6/6] media: mediatek: Add MT6983 raw camera capture
+Date: Sun, 13 Dec 2026 14:04:58 +0530
+Subject: [PATCH 6/6] iio: common: Add the MediaTek SCP sensor hub
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,27 +83,28 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-camera-v1-6-88d84cb310dc@yahoo.com>
-References: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
-In-Reply-To: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
-To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
+Message-Id: <20261213-aries-scp-v1-6-c971ecd4f07f@yahoo.com>
+References: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
+In-Reply-To: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
+To: Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Sakari Ailus <sakari.ailus@linux.intel.com>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Jjian Zhou <Jjian.Zhou@mediatek.com>, Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+ linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150899; l=51904;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150893; l=32572;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=Rhk0kcGciKO8oT2h6jPWCxYe39saqofv/P6tv80tvlo=;
- b=IEIwzdPFEt5m+rqstBtrvm6+UqxoXJZaPVrNeUZg1OkONB74H0V25CGDVGoeN+JxOz47lpBxd
- V6eRxfbq11rCj9S75rOvPNvYwFodVqoeI/EzVTWR7yssVj5HtW3IREM
+ bh=ml61eYJwfZXvTZVSqELVE0YZfwR26LWhYU2KUIe6ilQ=;
+ b=ioM77W/XkHrkF6DtcJ/XMYQWSgpqOi/2H1t++8avqYqKTKDArL2R9mjWLbyUSTX8g9a90+AZ2
+ nYJOiylamz7BcHjONhPeKI9LthbOyWBM4YbrmEPSviP/esodl4gZE09
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -114,1562 +115,1148 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add a driver for raw capture on the MT6983 (Dimensity 9000): a SENINF
-CSI-2 receiver feeds a CAMSV DMA engine, which writes the Bayer frames
-of the sensor to memory. The image signal processor isn't used.
+On MediaTek phone SoCs such as the MT6983 (Dimensity 9000), the sensors
+are connected to the SCP, and its firmware reads them. The samples come
+through rings in memory shared with the AP, and the sensors are
+configured with IPI messages.
+
+Add an IIO driver for the accelerometer, gyroscope, magnetometer, light,
+pressure, proximity and color sensors the firmware reports, with their
+mount matrices from the device tree.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- MAINTAINERS                                        |    8 +
- drivers/media/platform/mediatek/Kconfig            |    1 +
- drivers/media/platform/mediatek/Makefile           |    1 +
- drivers/media/platform/mediatek/isp7/Kconfig       |   14 +
- drivers/media/platform/mediatek/isp7/Makefile      |    3 +
- .../media/platform/mediatek/isp7/mtk-isp7-camsv.c  | 1036 ++++++++++++++++++++
- .../media/platform/mediatek/isp7/mtk-isp7-seninf.c |  395 ++++++++
- drivers/media/platform/mediatek/isp7/mtk-isp7.h    |   21 +
- 8 files changed, 1479 insertions(+)
+ MAINTAINERS                                        |    6 +
+ drivers/iio/common/Kconfig                         |    1 +
+ drivers/iio/common/Makefile                        |    1 +
+ drivers/iio/common/mtk_scp_sensorhub/Kconfig       |   15 +
+ drivers/iio/common/mtk_scp_sensorhub/Makefile      |    1 +
+ .../common/mtk_scp_sensorhub/mtk_scp_sensorhub.c   | 1048 ++++++++++++++++++++
+ 6 files changed, 1072 insertions(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 5e6e796b2cf0..ba4dd9ce383b 100644
+index 66693527f57c..250033b07168 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -17408,6 +17408,14 @@ F:	include/dt-bindings/reset/mediatek,mt6735-mfgcfg.h
- F:	include/dt-bindings/reset/mediatek,mt6735-pericfg.h
- F:	include/dt-bindings/reset/mediatek,mt6735-vdecsys.h
+@@ -17462,6 +17462,12 @@ M:	Sean Wang <sean.wang@mediatek.com>
+ S:	Maintained
+ F:	drivers/char/hw_random/mtk-rng.c
  
-+MEDIATEK MT6983 CAMERA CAPTURE DRIVER
++MEDIATEK SCP SENSOR HUB DRIVER
 +M:	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-+L:	linux-media@vger.kernel.org
++L:	linux-iio@vger.kernel.org
 +S:	Maintained
-+F:	Documentation/devicetree/bindings/media/mediatek,mt6983-camsv.yaml
-+F:	Documentation/devicetree/bindings/media/mediatek,mt6983-seninf.yaml
-+F:	drivers/media/platform/mediatek/isp7/
++F:	drivers/iio/common/mtk_scp_sensorhub/
 +
- MEDIATEK MT76 WIRELESS LAN DRIVER
- M:	Felix Fietkau <nbd@nbd.name>
- M:	Lorenzo Bianconi <lorenzo@kernel.org>
-diff --git a/drivers/media/platform/mediatek/Kconfig b/drivers/media/platform/mediatek/Kconfig
-index 84104e2cd024..4ecc42f1ab46 100644
---- a/drivers/media/platform/mediatek/Kconfig
-+++ b/drivers/media/platform/mediatek/Kconfig
-@@ -2,6 +2,7 @@
- 
- comment "Mediatek media platform drivers"
- 
-+source "drivers/media/platform/mediatek/isp7/Kconfig"
- source "drivers/media/platform/mediatek/jpeg/Kconfig"
- source "drivers/media/platform/mediatek/mdp/Kconfig"
- source "drivers/media/platform/mediatek/vcodec/Kconfig"
-diff --git a/drivers/media/platform/mediatek/Makefile b/drivers/media/platform/mediatek/Makefile
-index 38e6ba917fe5..54e4306a466b 100644
---- a/drivers/media/platform/mediatek/Makefile
-+++ b/drivers/media/platform/mediatek/Makefile
-@@ -1,4 +1,5 @@
- # SPDX-License-Identifier: GPL-2.0-only
-+obj-y += isp7/
- obj-y += jpeg/
- obj-y += mdp/
- obj-y += vcodec/
-diff --git a/drivers/media/platform/mediatek/isp7/Kconfig b/drivers/media/platform/mediatek/isp7/Kconfig
+ MEDIATEK SMI DRIVER
+ M:	Yong Wu <yong.wu@mediatek.com>
+ L:	linux-mediatek@lists.infradead.org (moderated for non-subscribers)
+diff --git a/drivers/iio/common/Kconfig b/drivers/iio/common/Kconfig
+index 1ccb5ccf3706..73ea55309452 100644
+--- a/drivers/iio/common/Kconfig
++++ b/drivers/iio/common/Kconfig
+@@ -7,6 +7,7 @@ source "drivers/iio/common/cros_ec_sensors/Kconfig"
+ source "drivers/iio/common/hid-sensors/Kconfig"
+ source "drivers/iio/common/inv_sensors/Kconfig"
+ source "drivers/iio/common/ms_sensors/Kconfig"
++source "drivers/iio/common/mtk_scp_sensorhub/Kconfig"
+ source "drivers/iio/common/scmi_sensors/Kconfig"
+ source "drivers/iio/common/ssp_sensors/Kconfig"
+ source "drivers/iio/common/st_sensors/Kconfig"
+diff --git a/drivers/iio/common/Makefile b/drivers/iio/common/Makefile
+index d3e952239a62..13f6de1ba1f4 100644
+--- a/drivers/iio/common/Makefile
++++ b/drivers/iio/common/Makefile
+@@ -12,6 +12,7 @@ obj-y += cros_ec_sensors/
+ obj-y += hid-sensors/
+ obj-y += inv_sensors/
+ obj-y += ms_sensors/
++obj-y += mtk_scp_sensorhub/
+ obj-y += scmi_sensors/
+ obj-y += ssp_sensors/
+ obj-y += st_sensors/
+diff --git a/drivers/iio/common/mtk_scp_sensorhub/Kconfig b/drivers/iio/common/mtk_scp_sensorhub/Kconfig
 new file mode 100644
-index 000000000000..f8c8670ae415
+index 000000000000..05534866c162
 --- /dev/null
-+++ b/drivers/media/platform/mediatek/isp7/Kconfig
-@@ -0,0 +1,14 @@
++++ b/drivers/iio/common/mtk_scp_sensorhub/Kconfig
+@@ -0,0 +1,15 @@
 +# SPDX-License-Identifier: GPL-2.0-only
-+config VIDEO_MEDIATEK_ISP7
-+	tristate "MediaTek ISP7 camera capture"
-+	depends on VIDEO_DEV && MEDIA_CONTROLLER && OF && PM
-+	depends on ARCH_MEDIATEK || COMPILE_TEST
-+	select V4L2_FWNODE
-+	select VIDEOBUF2_DMA_CONTIG
-+	select VIDEOBUF2_V4L2
++config MTK_SCP_SENSORHUB
++	tristate "MediaTek SCP sensor hub"
++	depends on MTK_TINYSYS_SCP
++	select IIO_BUFFER
++	select IIO_KFIFO_BUF
 +	help
-+	  This driver supports raw camera capture through the MediaTek MT6983
-+	  SENINF CSI-2 receiver and the CAMSV DMA capture engine, which write
-+	  the raw Bayer frames of a sensor to memory without processing them.
++	  Say Y here to support the sensors (accelerometer, gyroscope, light,
++	  proximity, ...) that MediaTek phone SoCs connect to the SCP
++	  co-processor and expose through its "sensorhub" firmware protocol.
++	  The sensor samples are read from rings in memory shared with the
++	  SCP, and are made available as IIO buffers.
 +
-+	  To compile this driver as a module, choose M here.
-diff --git a/drivers/media/platform/mediatek/isp7/Makefile b/drivers/media/platform/mediatek/isp7/Makefile
++	  To compile this driver as a module, choose M here: the module will
++	  be called mtk_scp_sensorhub.
+diff --git a/drivers/iio/common/mtk_scp_sensorhub/Makefile b/drivers/iio/common/mtk_scp_sensorhub/Makefile
 new file mode 100644
-index 000000000000..13371a5a0cff
+index 000000000000..be96667f6ebf
 --- /dev/null
-+++ b/drivers/media/platform/mediatek/isp7/Makefile
-@@ -0,0 +1,3 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+obj-$(CONFIG_VIDEO_MEDIATEK_ISP7) += mtk-isp7.o
-+mtk-isp7-y := mtk-isp7-camsv.o mtk-isp7-seninf.o
-diff --git a/drivers/media/platform/mediatek/isp7/mtk-isp7-camsv.c b/drivers/media/platform/mediatek/isp7/mtk-isp7-camsv.c
++++ b/drivers/iio/common/mtk_scp_sensorhub/Makefile
+@@ -0,0 +1 @@
++obj-$(CONFIG_MTK_SCP_SENSORHUB) += mtk_scp_sensorhub.o
+diff --git a/drivers/iio/common/mtk_scp_sensorhub/mtk_scp_sensorhub.c b/drivers/iio/common/mtk_scp_sensorhub/mtk_scp_sensorhub.c
 new file mode 100644
-index 000000000000..41c258c5ecfe
+index 000000000000..c5814a6b1af5
 --- /dev/null
-+++ b/drivers/media/platform/mediatek/isp7/mtk-isp7-camsv.c
-@@ -0,0 +1,1036 @@
++++ b/drivers/iio/common/mtk_scp_sensorhub/mtk_scp_sensorhub.c
+@@ -0,0 +1,1048 @@
 +// SPDX-License-Identifier: GPL-2.0-only
-+/* MT6983 ISP7.1 CAMSV capture, based on MediaTek's CAMSV register definitions. */
++/*
++ * MediaTek SCP sensor hub (vendor "sensorhub 2.0" protocol).
++ *
++ * The physical sensors are owned by the SCP firmware.  The AP talks to it over
++ * two IPI channel pairs: control commands (acked) and notifications.  Sample
++ * data, the sensor list and other payloads go through ring buffers in a
++ * shared DRAM carve-out whose addresses the AP hands to the firmware.
++ */
 +
-+#include <linux/bitfield.h>
-+#include <linux/clk.h>
++#include <linux/completion.h>
 +#include <linux/delay.h>
-+#include <linux/dma-mapping.h>
-+#include <linux/interrupt.h>
++#include <linux/iio/buffer.h>
++#include <linux/iio/iio.h>
++#include <linux/iio/kfifo_buf.h>
 +#include <linux/io.h>
-+#include <linux/iopoll.h>
++#include <linux/kfifo.h>
 +#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/of.h>
++#include <linux/of_reserved_mem.h>
 +#include <linux/platform_device.h>
-+#include <linux/pm_runtime.h>
-+#include <media/media-device.h>
-+#include <media/v4l2-async.h>
-+#include <media/v4l2-common.h>
-+#include <media/v4l2-device.h>
-+#include <media/v4l2-fh.h>
-+#include <media/v4l2-fwnode.h>
-+#include <media/v4l2-ioctl.h>
-+#include <media/videobuf2-dma-contig.h>
-+#include <media/videobuf2-v4l2.h>
++#include <linux/property.h>
++#include <linux/soc/mediatek/mtk-tinysys-scp.h>
++#include <linux/workqueue.h>
 +
-+#include "mtk-isp7.h"
-+
-+#define CAMSV_FBC_ENQUEUE		0x0014
-+#define CAMSV_FBC_INCREMENT		BIT(0)
-+#define CAMSV_MODULE_EN			0x0040
-+#define CAMSV_TG_ENABLE			BIT(0)
-+#define CAMSV_PACK_ENABLE		BIT(2)
-+#define CAMSV_IMGO_ENABLE		BIT(4)
-+#define CAMSV_DB_LOAD_SRC		GENMASK(29, 28)
-+#define CAMSV_DB_LOAD_SUB_SOF		2
-+#define CAMSV_DB_ENABLE			BIT(30)
-+#define CAMSV_FORMAT			0x0044
-+#define CAMSV_FORMAT_RAW10		1
-+#define CAMSV_INT_ENABLE		0x0048
-+#define CAMSV_INT_STATUS		0x004c
-+#define CAMSV_INT_TG_ERROR		(BIT(4) | BIT(5))
-+#define CAMSV_INT_DMA_ERROR		(BIT(16) | BIT(17))
-+#define CAMSV_INT_IMGO_DONE		BIT(20)
-+#define CAMSV_INT_MASK			(CAMSV_INT_TG_ERROR | CAMSV_INT_DMA_ERROR | \
-+					 CAMSV_INT_IMGO_DONE)
-+#define CAMSV_SW_CTL			0x0050
-+#define CAMSV_SW_RESET			BIT(0)
-+#define CAMSV_RESET_ACK			BIT(1)
-+#define CAMSV_HW_RESET			BIT(2)
-+#define CAMSV_CLK_ENABLE		0x0060
-+#define CAMSV_PIPE_CLOCKS		(BIT(0) | BIT(1) | BIT(2) | BIT(15))
-+#define CAMSV_DCIF_SET			0x0074
-+#define CAMSV_PACK			0x007c
-+#define CAMSV_PACK_RAW10_CSI2		143
-+#define CAMSV_PACK_PIX_MODE		GENMASK(9, 8)
-+#define CAMSV_TG_SEN_MODE		0x0100
-+#define CAMSV_TG_CMOS_ENABLE		BIT(0)
-+#define CAMSV_TG_PIX_MODE		GENMASK(5, 4)
-+#define CAMSV_TG_TIMESTAMP		BIT(16)
-+#define CAMSV_TG_VF_CON			0x0104
-+#define CAMSV_TG_VFDATA_ENABLE		BIT(0)
-+#define CAMSV_TG_GRAB_WIDTH		0x0108
-+#define CAMSV_TG_GRAB_HEIGHT		0x010c
-+#define CAMSV_TG_PATH_CFG		0x0110
-+#define CAMSV_TG_DB_LOAD_DISABLE	BIT(8)
-+#define CAMSV_TG_FRAME_SIZE		0x0138
-+#define CAMSV_TG_STATUS			0x013c
-+#define CAMSV_TG_STATE			GENMASK(13, 8)
-+#define CAMSV_TG_IDLE			BIT(8)
-+#define CAMSV_PACK_CON			0x01c0
-+#define CAMSV_PACK_INPUT_BITS		GENMASK(20, 16)
-+#define CAMSV_IMGO_FBC_CTL		0x0240
-+#define CAMSV_IMGO_FBC_ENABLE		BIT(15)
-+#define CAMSV_IMGO_FBC_STATUS		0x0244
-+#define CAMSV_DMA_FUNCTION		0x0600
-+#define CAMSV_DMA_DCM			BIT(26)
-+#define CAMSV_IMGO_ADDR			0x0700
-+#define CAMSV_IMGO_ADDR_HIGH		0x0704
-+#define CAMSV_IMGO_OFFSET		0x0708
-+#define CAMSV_IMGO_OFFSET_HIGH		0x070c
-+#define CAMSV_IMGO_WIDTH		0x0710
-+#define CAMSV_IMGO_HEIGHT		0x0714
-+#define CAMSV_IMGO_STRIDE		0x0718
-+#define CAMSV_IMGO_CON0			0x0720
-+#define CAMSV_IMGO_CON1			0x0724
-+#define CAMSV_IMGO_CON2			0x0728
-+#define CAMSV_IMGO_CON3			0x072c
-+#define CAMSV_IMGO_CON4			0x0730
-+#define CAMSV_IMGO_ERR			0x0734
-+#define CAMSV_IMGO_CROP			0x074c
-+#define CAMSV_FRAME_SEQ			0x075c
-+
-+#define CAMSV_A_MUX			3
-+#define CAMSV_PIXEL_MODE		1 /* Two pixels per clock cycle */
-+#define CAMSV_STRIDE_ALIGN		4
-+#define CAMSV_MAX_STRIDE		round_down(U16_MAX, CAMSV_STRIDE_ALIGN)
-+
-+struct camsv_input {
-+	struct v4l2_subdev *sensor;
-+	struct media_link *link;
-+	unsigned int port;
-+	unsigned int pad;
++/* control commands */
++enum {
++	SHUB_CTRL_DISABLE,
++	SHUB_CTRL_ENABLE,
++	SHUB_CTRL_FLUSH,
++	SHUB_CTRL_CALI,
++	SHUB_CTRL_CONFIG,
++	SHUB_CTRL_SELF_TEST,
++	SHUB_CTRL_ENABLE_RAW,
++	SHUB_CTRL_DISABLE_RAW,
++	SHUB_CTRL_MASK_NOTIFY,
++	SHUB_CTRL_UNMASK_NOTIFY,
++	SHUB_CTRL_TIMESYNC,
++	SHUB_CTRL_SHARE_MEMORY,
++	SHUB_CTRL_DEBUG,
++	SHUB_CTRL_SET_ALS_PARAM,	/* vendor: display brightness + colour */
 +};
 +
-+struct camsv_connection {
-+	struct v4l2_async_connection asc;
-+	unsigned int index;
++/* notification commands */
++enum {
++	SHUB_NOTIFY_DATA,
++	SHUB_NOTIFY_FULL,
++	SHUB_NOTIFY_SUPER_DATA,
++	SHUB_NOTIFY_SUPER_FULL,
++	SHUB_NOTIFY_READY,
++	SHUB_NOTIFY_LIST,
++	SHUB_NOTIFY_DEBUG,
++	SHUB_NOTIFY_CUSTOM,
++	SHUB_NOTIFY_FAST_CUST,
 +};
 +
-+struct camsv_buffer {
-+	struct vb2_v4l2_buffer vb;
-+	struct list_head queue;
++/* shared memory payload types */
++enum {
++	SHUB_SHM_DATA,
++	SHUB_SHM_SUPER_DATA,
++	SHUB_SHM_LIST,
++	SHUB_SHM_DEBUG,
++	SHUB_SHM_CUSTOM_W,
++	SHUB_SHM_CUSTOM_R,
++	SHUB_SHM_NUM,
 +};
 +
-+struct mtk_camsv {
++/* sample actions */
++enum {
++	SHUB_ACTION_DATA,
++	SHUB_ACTION_FLUSH,
++};
++
++/* Android sensor types */
++#define SHUB_TYPE_ACCEL		1
++#define SHUB_TYPE_MAGN		2
++#define SHUB_TYPE_GYRO		4
++#define SHUB_TYPE_LIGHT		5
++#define SHUB_TYPE_PRESSURE	6
++#define SHUB_TYPE_PROXIMITY	8
++#define SHUB_TYPE_FRONT_CCT	95
++#define SHUB_TYPE_COUNT		(U8_MAX + 1)
++
++struct shub_ctrl {
++	u8 sequence;
++	u8 sensor_type;
++	u8 command;
++	u8 length;
++	u8 crc8;
++	u8 pad[3];
++	u8 data[56];
++} __packed;
++
++struct shub_ack {
++	u8 sequence;
++	u8 sensor_type;
++	u8 command;
++	s8 ret_val;
++	u8 crc8;
++	u8 pad[3];
++} __packed;
++
++struct shub_notify {
++	u8 sequence;
++	u8 sensor_type;
++	u8 command;
++	u8 length;
++	u8 crc8;
++	u8 pad[3];
++	s32 value[5];
++} __packed;
++
++struct shub_batch {
++	s64 delay;
++	s64 latency;
++} __packed;
++
++/* the firmware places base_info[] right after available_num (offset 1) */
++struct shub_shm_cfg {
++	u8 available_num;
++	struct {
++		u8 payload_type;
++		u8 pad[3];
++		u32 payload_base;
++	} __packed base_info[4];
++} __packed __aligned(4);	/* 36 bytes, checked by the firmware */
++
++struct shub_shm_base {
++	u32 rp;
++	u32 wp;
++	u32 buffer_size;
++	u32 item_size;
++	u8 data[];
++} __packed;
++
++struct shub_data {
++	u8 sensor_type;
++	u8 action;
++	u8 accuracy;
++	u8 pad;
++	s64 timestamp;
++	s32 value[6];
++} __packed;
++
++struct shub_super_data {
++	struct shub_data data;
++	s32 extra[10];
++} __packed;
++
++struct shub_info {
++	u8 sensor_type;
++	u8 pad[3];
++	u32 gain;
++	char name[16];
++	char vendor[16];
++} __packed;
++
++struct shub_debug {
++	u8 sensor_type;
++	u8 pad[3];
++	u32 written;
++	u8 buffer[4032];
++} __packed;
++
++struct shub_cmd {
++	u8 command;
++	u8 tx_len;
++	u8 rx_len;
++	u8 pad;
++	s32 data[15];
++} __packed;
++
++struct shub_ring {
++	struct shub_shm_base *base;
++	phys_addr_t phys;
++	u32 size;
++	u32 item_size;
++	u32 wp;		/* last write position reported by the SCP */
++};
++
++struct shub_data_pos {
++	u32 wp;
++	u8 ring;
++};
++
++/* Placement of the shared buffers inside the scp_share carve-out */
++struct shub_layout {
++	u32 ofs[SHUB_SHM_NUM];
++	u32 size[SHUB_SHM_NUM];
++};
++
++static const struct shub_layout mt6983_layout = {
++	.ofs  = { 0x44a700, 0x706700, 0x716700, 0x717700, 0x719700, 0x719800 },
++	.size = { 0x100000, 0x10000,  0x1000,   0x2000,   0x100,    0x100 },
++};
++
++static const u32 shub_item_size[SHUB_SHM_NUM] = {
++	sizeof(struct shub_data), sizeof(struct shub_super_data),
++	sizeof(struct shub_info), sizeof(struct shub_debug),
++	sizeof(struct shub_cmd), sizeof(struct shub_cmd),
++};
++
++struct shub;
++
++struct shub_sensor {
++	struct shub *hub;
++	struct iio_dev *indio;
++	u8 type;
++	u32 gain;
++	char name[17];
++	char vendor[17];
++	struct mutex lock;	/* enable state */
++	bool buffer_on;
++	bool raw_on;
++	u32 period_us;
++	s32 last[6];
++	bool have_sample;
++	struct completion sample;
++	struct delayed_work idle_work;
++	struct iio_mount_matrix mount;
++};
++
++struct shub {
++	const struct shub_layout *layout;
 +	struct device *dev;
-+	void __iomem *base;
-+	struct mtk_seninf *seninf;
-+	struct clk_bulk_data *clks;
-+	unsigned int num_clks;
-+	int irq;
++	struct mtk_tinysys_scp *scp;
++	void *shm;
++	phys_addr_t shm_phys;
++	resource_size_t shm_size;
++	struct shub_ring ring[SHUB_SHM_NUM];
 +
-+	struct media_device mdev;
-+	struct media_pad pad;
-+	struct v4l2_device v4l2_dev;
-+	struct video_device vdev;
-+	struct v4l2_async_notifier notifier;
-+	struct vb2_queue queue;
-+	struct mutex lock; /* ioctls, queue ownership and sensor binding */
-+	struct camsv_input inputs[SENINF_NUM_PORTS];
-+	unsigned int num_inputs;
-+	unsigned int input;
-+	struct v4l2_pix_format format;
-+	bool switching_input; /* protected by mdev.graph_mutex */
++	struct mutex comm_lock;	/* one control transaction at a time */
++	u8 seq;
++	struct completion ack_done;
++	struct shub_ack ack;
++	struct completion ready_done;
++	struct completion list_done;
++	u32 list_wp;
 +
-+	/* Serialize FBC buffer submission and completion with the ISP IRQ. */
-+	spinlock_t dma_lock;
-+	struct list_head pending;
-+	struct camsv_buffer *active;
-+	u32 sequence;
-+	bool running;
-+	bool frame_error;
++	struct notifier_block nb;
++	struct work_struct boot_work;
++	struct work_struct data_work;
++	DECLARE_KFIFO(wp_fifo, struct shub_data_pos, 64);
++	spinlock_t fifo_lock;	/* WP FIFO and data_ready */
++	bool data_ready;
++	bool booted;
++
++	struct shub_sensor *sensor[SHUB_TYPE_COUNT];
 +};
 +
-+static u32 camsv_fourcc(u32 mbus_code)
++static u8 shub_crc8(const u8 *p, unsigned int len)
 +{
-+	switch (mbus_code) {
-+	case MEDIA_BUS_FMT_SBGGR10_1X10:
-+		return V4L2_PIX_FMT_SBGGR10P;
-+	case MEDIA_BUS_FMT_SGBRG10_1X10:
-+		return V4L2_PIX_FMT_SGBRG10P;
-+	case MEDIA_BUS_FMT_SGRBG10_1X10:
-+		return V4L2_PIX_FMT_SGRBG10P;
-+	case MEDIA_BUS_FMT_SRGGB10_1X10:
-+		return V4L2_PIX_FMT_SRGGB10P;
-+	default:
-+		return 0;
-+	}
-+}
-+
-+static unsigned int camsv_raw10_line_bytes(unsigned int width)
-+{
-+	return ALIGN(width * 5 / 4, CAMSV_STRIDE_ALIGN);
-+}
-+
-+static int camsv_fill_pix(struct v4l2_pix_format *pix,
-+			  const struct v4l2_mbus_framefmt *mbus, unsigned int stride)
-+{
-+	u32 fourcc = camsv_fourcc(mbus->code);
-+	unsigned int min_stride;
-+
-+	if (!fourcc || mbus->width > 8192 || mbus->height > 8192 ||
-+	    !mbus->width || !mbus->height || mbus->width % 4)
-+		return -EINVAL;
-+
-+	min_stride = camsv_raw10_line_bytes(mbus->width);
-+	stride = clamp_t(unsigned int, stride, min_stride, CAMSV_MAX_STRIDE);
-+	*pix = (struct v4l2_pix_format) {
-+		.width = mbus->width,
-+		.height = mbus->height,
-+		.pixelformat = fourcc,
-+		.field = V4L2_FIELD_NONE,
-+		.bytesperline = ALIGN(stride, CAMSV_STRIDE_ALIGN),
-+		.colorspace = V4L2_COLORSPACE_RAW,
-+		.xfer_func = V4L2_XFER_FUNC_NONE,
-+		.quantization = V4L2_QUANTIZATION_FULL_RANGE,
++	static const u8 tbl[32] = {
++		0x00, 0x5e, 0xbc, 0xe2, 0x61, 0x3f, 0xdd, 0x83,
++		0xc2, 0x9c, 0x7e, 0x20, 0xa3, 0xfd, 0x1f, 0x41,
++		0x00, 0x9d, 0x23, 0xbe, 0x46, 0xdb, 0x65, 0xf8,
++		0x8c, 0x11, 0xaf, 0x32, 0xca, 0x57, 0xe9, 0x74,
 +	};
-+	pix->sizeimage = pix->bytesperline * pix->height;
-+	return 0;
++	u8 crc = 0;
++
++	while (len--) {
++		crc ^= *p++;
++		crc = tbl[crc & 0xf] ^ tbl[16 + (crc >> 4)];
++	}
++	return crc;
 +}
 +
-+static int camsv_sensor_format(const struct camsv_input *input,
-+			       struct v4l2_pix_format *pix)
++static int shub_notify(struct shub *hub, u8 type, u8 cmd, s32 value,
++		       u8 length)
 +{
-+	struct v4l2_subdev_format fmt = {
-+		.which = V4L2_SUBDEV_FORMAT_ACTIVE,
-+		.pad = input->pad,
++	struct shub_notify n = {
++		.sensor_type = type,
++		.command = cmd,
++		.length = length,
++		.value[0] = value,
 +	};
 +	int ret;
 +
-+	if (!input->sensor)
-+		return -ENOLINK;
-+	ret = v4l2_subdev_call_state_active(input->sensor, pad, get_fmt, &fmt);
-+	return ret ? ret : camsv_fill_pix(pix, &fmt.format, 0);
-+}
-+
-+static int camsv_reset(struct mtk_camsv *cam)
-+{
-+	void __iomem *base = cam->base;
-+	u32 val;
-+	int ret;
-+
-+	writel(0, base + CAMSV_SW_CTL);
-+	writel(CAMSV_SW_RESET, base + CAMSV_SW_CTL);
-+	ret = readl_poll_timeout(base + CAMSV_SW_CTL, val,
-+				 val & CAMSV_RESET_ACK, 10, 100000);
-+	writel(CAMSV_HW_RESET, base + CAMSV_SW_CTL);
-+	writel(0, base + CAMSV_SW_CTL);
-+	return ret;
-+}
-+
-+static int camsv_config(struct mtk_camsv *cam)
-+{
-+	void __iomem *base = cam->base;
-+	const struct v4l2_pix_format *pix = &cam->format;
-+	u32 sen_mode = CAMSV_TG_TIMESTAMP | FIELD_PREP(CAMSV_TG_PIX_MODE, CAMSV_PIXEL_MODE);
-+	u32 modules = CAMSV_TG_ENABLE | CAMSV_PACK_ENABLE | CAMSV_IMGO_ENABLE |
-+		      FIELD_PREP(CAMSV_DB_LOAD_SRC, CAMSV_DB_LOAD_SUB_SOF);
-+	int ret;
-+
-+	writel(CAMSV_PIPE_CLOCKS, base + CAMSV_CLK_ENABLE);
-+	ret = camsv_reset(cam);
-+	if (ret)
-+		return ret;
-+
-+	writel(0, base + CAMSV_INT_ENABLE);
-+	readl(base + CAMSV_INT_STATUS);
-+	writel(CAMSV_PIPE_CLOCKS, base + CAMSV_CLK_ENABLE);
-+	writel(modules, base + CAMSV_MODULE_EN);
-+	writel(CAMSV_FORMAT_RAW10, base + CAMSV_FORMAT);
-+	writel(0, base + CAMSV_DCIF_SET);
-+	writel(CAMSV_PACK_RAW10_CSI2 |
-+	       FIELD_PREP(CAMSV_PACK_PIX_MODE, CAMSV_PIXEL_MODE), base + CAMSV_PACK);
-+	writel(FIELD_PREP(CAMSV_PACK_INPUT_BITS, 14), base + CAMSV_PACK_CON);
-+	writel(sen_mode, base + CAMSV_TG_SEN_MODE);
-+	writel(pix->width << 16, base + CAMSV_TG_GRAB_WIDTH);
-+	writel(pix->height << 16, base + CAMSV_TG_GRAB_HEIGHT);
-+	writel(CAMSV_TG_DB_LOAD_DISABLE, base + CAMSV_TG_PATH_CFG);
-+	writel(CAMSV_DMA_DCM, base + CAMSV_DMA_FUNCTION);
-+	writel(0, base + CAMSV_IMGO_CROP);
-+	writel(0, base + CAMSV_IMGO_OFFSET);
-+	writel(0, base + CAMSV_IMGO_OFFSET_HIGH);
-+	writel(camsv_raw10_line_bytes(pix->width) - 1, base + CAMSV_IMGO_WIDTH);
-+	writel(pix->height - 1, base + CAMSV_IMGO_HEIGHT);
-+	writel(pix->bytesperline, base + CAMSV_IMGO_STRIDE);
-+
-+	/* FIFO size and thresholds for the large CAMSV A DMA channel. */
-+	writel(0x10000300, base + CAMSV_IMGO_CON0);
-+	writel(0x00c00060, base + CAMSV_IMGO_CON1);
-+	writel(0x01800120, base + CAMSV_IMGO_CON2);
-+	writel(0x820001a0, base + CAMSV_IMGO_CON3);
-+	writel(0x812000c0, base + CAMSV_IMGO_CON4);
-+
-+	writel(CAMSV_IMGO_FBC_ENABLE, base + CAMSV_IMGO_FBC_CTL);
-+	writel(modules | CAMSV_DB_ENABLE, base + CAMSV_MODULE_EN);
-+	writel(sen_mode | CAMSV_TG_CMOS_ENABLE, base + CAMSV_TG_SEN_MODE);
-+	return 0;
-+}
-+
-+static void camsv_disable(struct mtk_camsv *cam)
-+{
-+	void __iomem *base = cam->base;
-+	u32 status;
-+	int ret;
-+
-+	writel(0, base + CAMSV_TG_VF_CON);
-+	ret = readl_poll_timeout(base + CAMSV_TG_STATUS, status,
-+				 (status & CAMSV_TG_STATE) == CAMSV_TG_IDLE,
-+				 10, 100000);
-+	if (ret)
-+		dev_warn(cam->dev, "timing generator did not go idle: %#x\n", status);
-+	dev_dbg(cam->dev, "stream stopped: IRQ %08x, TG %08x, frame %08x, FBC %08x, DMA %08x\n",
-+		readl(base + CAMSV_INT_STATUS), status, readl(base + CAMSV_TG_FRAME_SIZE),
-+		readl(base + CAMSV_IMGO_FBC_STATUS), readl(base + CAMSV_IMGO_ERR));
-+	ret = camsv_reset(cam);
-+	if (ret)
-+		dev_warn(cam->dev, "DMA reset timed out\n");
-+	writel(0, base + CAMSV_MODULE_EN);
-+	writel(0, base + CAMSV_IMGO_FBC_CTL);
-+	writel(0, base + CAMSV_TG_SEN_MODE);
-+	writel(0, base + CAMSV_CLK_ENABLE);
-+}
-+
-+static void camsv_submit_locked(struct mtk_camsv *cam)
-+{
-+	void __iomem *base = cam->base;
-+	struct camsv_buffer *buf;
-+	dma_addr_t addr;
-+
-+	if (!cam->running || cam->active || list_empty(&cam->pending))
-+		return;
-+	buf = list_first_entry(&cam->pending, struct camsv_buffer, queue);
-+	list_del(&buf->queue);
-+	cam->active = buf;
-+	cam->frame_error = false;
-+	addr = vb2_dma_contig_plane_dma_addr(&buf->vb.vb2_buf, 0);
-+	writel(cam->sequence + 1, base + CAMSV_FRAME_SEQ);
-+	writel(lower_32_bits(addr), base + CAMSV_IMGO_ADDR);
-+	writel(upper_32_bits(addr), base + CAMSV_IMGO_ADDR_HIGH);
-+	writel(CAMSV_FBC_INCREMENT, base + CAMSV_FBC_ENQUEUE);
-+}
-+
-+static irqreturn_t camsv_irq(int irq, void *data)
-+{
-+	struct mtk_camsv *cam = data;
-+	struct camsv_buffer *done = NULL;
-+	enum vb2_buffer_state result = VB2_BUF_STATE_DONE;
-+	u32 status = readl(cam->base + CAMSV_INT_STATUS);
-+
-+	if (!status)
-+		return IRQ_NONE;
-+
-+	spin_lock(&cam->dma_lock);
-+	if (status & (CAMSV_INT_DMA_ERROR | CAMSV_INT_TG_ERROR)) {
-+		cam->frame_error = true;
-+		dev_dbg_ratelimited(cam->dev, "status %08x, frame %08x, FBC %08x, DMA %08x\n",
-+				    status, readl(cam->base + CAMSV_TG_FRAME_SIZE),
-+				    readl(cam->base + CAMSV_IMGO_FBC_STATUS),
-+				    readl(cam->base + CAMSV_IMGO_ERR));
-+	}
-+	if (cam->running && cam->active && status & CAMSV_INT_IMGO_DONE) {
-+		done = cam->active;
-+		cam->active = NULL;
-+		done->vb.sequence = cam->sequence++;
-+		done->vb.field = V4L2_FIELD_NONE;
-+		done->vb.vb2_buf.timestamp = ktime_get_ns();
-+		if (cam->frame_error)
-+			result = VB2_BUF_STATE_ERROR;
-+		camsv_submit_locked(cam);
-+	}
-+	spin_unlock(&cam->dma_lock);
-+
-+	if (done)
-+		vb2_buffer_done(&done->vb.vb2_buf, result);
-+	return IRQ_HANDLED;
-+}
-+
-+static int camsv_queue_setup(struct vb2_queue *q, unsigned int *buffers,
-+			     unsigned int *planes, unsigned int sizes[],
-+			     struct device *alloc_devs[])
-+{
-+	struct mtk_camsv *cam = vb2_get_drv_priv(q);
-+	unsigned int size = cam->format.sizeimage;
-+
-+	if (!size)
-+		return -ENOLINK;
-+	if (*planes)
-+		return *planes == 1 && sizes[0] >= size ? 0 : -EINVAL;
-+	*planes = 1;
-+	sizes[0] = size;
-+	return 0;
-+}
-+
-+static int camsv_buffer_prepare(struct vb2_buffer *vb)
-+{
-+	struct mtk_camsv *cam = vb2_get_drv_priv(vb->vb2_queue);
-+	unsigned int size = cam->format.sizeimage;
-+
-+	if (vb2_plane_size(vb, 0) < size)
-+		return -EINVAL;
-+	vb2_set_plane_payload(vb, 0, size);
-+	return 0;
-+}
-+
-+static void camsv_buffer_queue(struct vb2_buffer *vb)
-+{
-+	struct mtk_camsv *cam = vb2_get_drv_priv(vb->vb2_queue);
-+	struct camsv_buffer *buf = container_of(to_vb2_v4l2_buffer(vb),
-+					      struct camsv_buffer, vb);
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&cam->dma_lock, flags);
-+	list_add_tail(&buf->queue, &cam->pending);
-+	camsv_submit_locked(cam);
-+	spin_unlock_irqrestore(&cam->dma_lock, flags);
-+}
-+
-+static void camsv_return_buffers(struct mtk_camsv *cam, enum vb2_buffer_state state)
-+{
-+	struct camsv_buffer *buf, *next;
-+	unsigned long flags;
-+	LIST_HEAD(pending);
-+
-+	spin_lock_irqsave(&cam->dma_lock, flags);
-+	cam->running = false;
-+	if (cam->active) {
-+		list_add(&cam->active->queue, &cam->pending);
-+		cam->active = NULL;
-+	}
-+	list_splice_init(&cam->pending, &pending);
-+	spin_unlock_irqrestore(&cam->dma_lock, flags);
-+
-+	list_for_each_entry_safe(buf, next, &pending, queue) {
-+		list_del(&buf->queue);
-+		vb2_buffer_done(&buf->vb.vb2_buf, state);
-+	}
-+}
-+
-+static int camsv_start_streaming(struct vb2_queue *q, unsigned int count)
-+{
-+	struct mtk_camsv *cam = vb2_get_drv_priv(q);
-+	struct camsv_input *input = &cam->inputs[cam->input];
-+	struct v4l2_subdev *sensor = input->sensor;
-+	unsigned long flags;
-+	s64 freq;
-+	int ret;
-+
-+	if (!sensor || !(input->link->flags & MEDIA_LNK_FL_ENABLED)) {
-+		ret = -ENOLINK;
-+		goto return_buffers;
-+	}
-+	freq = v4l2_get_link_freq(&sensor->entity.pads[input->pad], 10, 8);
-+	if (freq <= 0) {
-+		ret = freq ? freq : -EINVAL;
-+		dev_err(cam->dev, "%s link frequency unavailable: %d\n", sensor->name, ret);
-+		goto return_buffers;
-+	}
-+
-+	ret = pm_runtime_resume_and_get(cam->dev);
-+	if (ret < 0)
-+		goto return_buffers;
-+	ret = clk_bulk_prepare_enable(cam->num_clks, cam->clks);
-+	if (ret)
-+		goto suspend;
-+	ret = camsv_config(cam);
-+	if (ret)
-+		goto disable_clocks;
-+	ret = mtk_seninf_start(cam->seninf, input->port, cam->format.width,
-+			       cam->format.height, CAMSV_PIXEL_MODE, CAMSV_A_MUX, freq);
-+	if (ret)
-+		goto disable_camsv;
-+
-+	spin_lock_irqsave(&cam->dma_lock, flags);
-+	cam->sequence = 0;
-+	cam->running = true;
-+	camsv_submit_locked(cam);
-+	spin_unlock_irqrestore(&cam->dma_lock, flags);
-+	writel(CAMSV_INT_MASK, cam->base + CAMSV_INT_ENABLE);
-+	enable_irq(cam->irq);
-+	writel(CAMSV_TG_VFDATA_ENABLE, cam->base + CAMSV_TG_VF_CON);
-+	writel(0, cam->base + CAMSV_TG_PATH_CFG);
-+	ret = v4l2_subdev_enable_streams(sensor, input->pad, BIT_ULL(0));
++	mutex_lock(&hub->comm_lock);
++	n.sequence = hub->seq;
++	n.crc8 = shub_crc8((u8 *)&n, 4);
++	ret = mtk_tinysys_scp_ipi_send(hub->scp, MTK_SCP_IPI_OUT_SENSOR_NOTIFY,
++				       &n, sizeof(n));
 +	if (!ret)
-+		return 0;
-+	dev_err(cam->dev, "%s stream start failed: %d\n", sensor->name, ret);
-+
-+	disable_irq(cam->irq);
-+	writel(0, cam->base + CAMSV_INT_ENABLE);
-+	spin_lock_irqsave(&cam->dma_lock, flags);
-+	cam->running = false;
-+	spin_unlock_irqrestore(&cam->dma_lock, flags);
-+	camsv_disable(cam);
-+	mtk_seninf_stop(cam->seninf, input->port, CAMSV_A_MUX);
-+	goto disable_clocks;
-+
-+disable_camsv:
-+	camsv_disable(cam);
-+disable_clocks:
-+	clk_bulk_disable_unprepare(cam->num_clks, cam->clks);
-+suspend:
-+	pm_runtime_put(cam->dev);
-+return_buffers:
-+	camsv_return_buffers(cam, VB2_BUF_STATE_QUEUED);
++		hub->seq++;
++	mutex_unlock(&hub->comm_lock);
 +	return ret;
 +}
 +
-+static void camsv_stop_streaming(struct vb2_queue *q)
++static int shub_ctrl(struct shub *hub, u8 type, u8 cmd, const void *data,
++		     u8 length)
 +{
-+	struct mtk_camsv *cam = vb2_get_drv_priv(q);
-+	struct camsv_input *input = &cam->inputs[cam->input];
-+	unsigned long flags;
++	struct shub_ctrl c = {
++		.sensor_type = type,
++		.command = cmd,
++		.length = length,
++	};
++	int ret, retry;
 +
-+	disable_irq(cam->irq);
-+	writel(0, cam->base + CAMSV_INT_ENABLE);
-+	spin_lock_irqsave(&cam->dma_lock, flags);
-+	cam->running = false;
-+	spin_unlock_irqrestore(&cam->dma_lock, flags);
-+	camsv_disable(cam);
-+	v4l2_subdev_disable_streams(input->sensor, input->pad, BIT_ULL(0));
-+	mtk_seninf_stop(cam->seninf, input->port, CAMSV_A_MUX);
-+	clk_bulk_disable_unprepare(cam->num_clks, cam->clks);
-+	pm_runtime_put(cam->dev);
-+	camsv_return_buffers(cam, VB2_BUF_STATE_ERROR);
-+}
-+
-+static const struct vb2_ops camsv_queue_ops = {
-+	.queue_setup = camsv_queue_setup,
-+	.buf_prepare = camsv_buffer_prepare,
-+	.buf_queue = camsv_buffer_queue,
-+	.start_streaming = camsv_start_streaming,
-+	.stop_streaming = camsv_stop_streaming,
-+};
-+
-+static int camsv_querycap(struct file *file, void *priv, struct v4l2_capability *cap)
-+{
-+	strscpy(cap->driver, "mtk-isp7", sizeof(cap->driver));
-+	strscpy(cap->card, "MT6983 CAMSV", sizeof(cap->card));
-+	return 0;
-+}
-+
-+static int camsv_enum_input(struct file *file, void *priv, struct v4l2_input *info)
-+{
-+	struct mtk_camsv *cam = video_drvdata(file);
-+	const struct camsv_input *input;
-+
-+	if (info->index >= cam->num_inputs)
++	if (length > sizeof(c.data))
 +		return -EINVAL;
-+	input = &cam->inputs[info->index];
-+	info->type = V4L2_INPUT_TYPE_CAMERA;
-+	if (input->sensor) {
-+		strscpy(info->name, input->sensor->name, sizeof(info->name));
-+	} else {
-+		snprintf(info->name, sizeof(info->name), "CSI-%u", input->port);
-+		info->status = V4L2_IN_ST_NO_SIGNAL;
-+	}
-+	return 0;
-+}
++	memcpy(c.data, data, length);
 +
-+static int camsv_g_input(struct file *file, void *priv, unsigned int *index)
-+{
-+	struct mtk_camsv *cam = video_drvdata(file);
-+
-+	*index = cam->input;
-+	return 0;
-+}
-+
-+static int camsv_s_input(struct file *file, void *priv, unsigned int index)
-+{
-+	struct mtk_camsv *cam = video_drvdata(file);
-+	struct media_link *previous = cam->inputs[cam->input].link;
-+	struct media_link *next;
-+	int ret;
-+
-+	if (index >= cam->num_inputs)
-+		return -EINVAL;
-+	next = cam->inputs[index].link;
-+	if (!next)
-+		return -ENOLINK;
-+	if (next->flags & MEDIA_LNK_FL_ENABLED)
-+		return 0;
-+	if (vb2_is_busy(&cam->queue))
-+		return -EBUSY;
-+
-+	mutex_lock(&cam->mdev.graph_mutex);
-+	cam->switching_input = true;
-+	if (previous && previous->flags & MEDIA_LNK_FL_ENABLED) {
-+		ret = __media_entity_setup_link(previous, previous->flags & ~MEDIA_LNK_FL_ENABLED);
++	mutex_lock(&hub->comm_lock);
++	for (retry = 0; retry < 3; retry++) {
++		c.sequence = hub->seq++;
++		c.crc8 = shub_crc8((u8 *)&c, 4);
++		reinit_completion(&hub->ack_done);
++		ret = mtk_tinysys_scp_ipi_send(hub->scp,
++					       MTK_SCP_IPI_OUT_SENSOR_CTRL,
++					       &c, 8 + length);
 +		if (ret)
-+			goto unlock;
-+	} else {
-+		previous = NULL;
++			continue;
++		if (!wait_for_completion_timeout(&hub->ack_done,
++						 msecs_to_jiffies(200))) {
++			ret = -ETIMEDOUT;
++			continue;
++		}
++		if (hub->ack.sequence != c.sequence ||
++		    hub->ack.sensor_type != type || hub->ack.command != cmd) {
++			ret = -EPROTO;
++			continue;
++		}
++		ret = hub->ack.ret_val < 0 ? -EREMOTEIO : 0;
++		break;
 +	}
++	mutex_unlock(&hub->comm_lock);
 +
-+	ret = __media_entity_setup_link(next, next->flags | MEDIA_LNK_FL_ENABLED);
-+	if (ret && previous)
-+		__media_entity_setup_link(previous, previous->flags | MEDIA_LNK_FL_ENABLED);
-+
-+unlock:
-+	cam->switching_input = false;
-+	mutex_unlock(&cam->mdev.graph_mutex);
++	if (ret)
++		dev_err(hub->dev, "ctrl type %u cmd %u failed: %d\n",
++			type, cmd, ret);
 +	return ret;
 +}
 +
-+static int camsv_enum_fmt(struct file *file, void *priv, struct v4l2_fmtdesc *fmt)
++static void shub_ring_init(struct shub *hub, struct shub_ring *r, u32 ofs,
++			   u32 size, u32 item_size)
 +{
-+	struct mtk_camsv *cam = video_drvdata(file);
-+
-+	if (fmt->index || !cam->format.pixelformat)
-+		return -EINVAL;
-+	fmt->pixelformat = cam->format.pixelformat;
-+	return 0;
++	r->base = hub->shm + ofs;
++	r->phys = hub->shm_phys + ofs;
++	r->size = size;
++	r->item_size = item_size;
++	r->wp = 0;
++	WRITE_ONCE(r->base->wp, 0);
++	WRITE_ONCE(r->base->rp, 0);
++	WRITE_ONCE(r->base->item_size, item_size);
++	WRITE_ONCE(r->base->buffer_size,
++		   (size - sizeof(*r->base)) / item_size * item_size);
++	/* Publish the empty ring before the SCP is told where it is */
++	wmb();
 +}
 +
-+static int camsv_g_fmt(struct file *file, void *priv, struct v4l2_format *fmt)
++static bool shub_rings_configured(struct shub *hub)
 +{
-+	struct mtk_camsv *cam = video_drvdata(file);
++	const struct shub_layout *layout = hub->layout;
++	unsigned int i;
 +
-+	if (!cam->format.sizeimage)
-+		return -ENOLINK;
-+	fmt->fmt.pix = cam->format;
-+	return 0;
-+}
++	for (i = 0; i < SHUB_SHM_NUM; i++) {
++		struct shub_shm_base *base = hub->shm + layout->ofs[i];
++		u32 item_size = shub_item_size[i];
++		u32 capacity = rounddown(layout->size[i] - sizeof(*base), item_size);
 +
-+static int camsv_set_fmt(struct mtk_camsv *cam, struct v4l2_pix_format *pix, bool active)
-+{
-+	struct camsv_input *input = &cam->inputs[cam->input];
-+	static struct lock_class_key key;
-+	struct v4l2_subdev_state *state;
-+	struct v4l2_subdev_format fmt = {
-+		.which = V4L2_SUBDEV_FORMAT_ACTIVE,
-+		.pad = input->pad,
-+	};
-+	int ret;
-+
-+	if (!input->sensor)
-+		return -ENOLINK;
-+	ret = v4l2_subdev_call_state_active(input->sensor, pad, get_fmt, &fmt);
-+	if (ret)
-+		return ret;
-+	fmt.which = active ? V4L2_SUBDEV_FORMAT_ACTIVE : V4L2_SUBDEV_FORMAT_TRY;
-+	fmt.format.width = pix->width;
-+	fmt.format.height = pix->height;
-+	if (active) {
-+		state = v4l2_subdev_get_unlocked_active_state(input->sensor);
-+	} else {
-+		state = __v4l2_subdev_state_alloc(input->sensor, "mtk-camsv:try", &key);
-+		if (IS_ERR(state))
-+			return PTR_ERR(state);
++		if (READ_ONCE(base->item_size) != item_size ||
++		    READ_ONCE(base->buffer_size) != capacity)
++			return false;
 +	}
-+	if (state)
-+		v4l2_subdev_lock_state(state);
-+	ret = v4l2_subdev_call(input->sensor, pad, set_fmt, NULL, state, &fmt);
-+	if (state)
-+		v4l2_subdev_unlock_state(state);
-+	if (!active)
-+		__v4l2_subdev_state_free(state);
-+	return ret ? ret : camsv_fill_pix(pix, &fmt.format, pix->bytesperline);
++	return true;
 +}
 +
-+static int camsv_try_fmt(struct file *file, void *priv, struct v4l2_format *fmt)
++/* Read up to @count bytes of whole items between rp and the reported wp. */
++static int shub_ring_read(struct shub_ring *r, void *buf, u32 count)
 +{
-+	return camsv_set_fmt(video_drvdata(file), &fmt->fmt.pix, false);
-+}
++	u32 rp = READ_ONCE(r->base->rp);
++	u32 size = READ_ONCE(r->base->buffer_size);
++	u32 wp = r->wp, first, second;
 +
-+static int camsv_s_fmt(struct file *file, void *priv, struct v4l2_format *fmt)
-+{
-+	struct mtk_camsv *cam = video_drvdata(file);
-+	int ret;
-+
-+	if (vb2_is_busy(&cam->queue))
-+		return -EBUSY;
-+	ret = camsv_set_fmt(cam, &fmt->fmt.pix, true);
-+	if (!ret)
-+		cam->format = fmt->fmt.pix;
-+	return ret;
-+}
-+
-+static int camsv_enum_framesizes(struct file *file, void *priv,
-+				 struct v4l2_frmsizeenum *fsize)
-+{
-+	struct mtk_camsv *cam = video_drvdata(file);
-+	struct camsv_input *input = &cam->inputs[cam->input];
-+	struct v4l2_subdev_format fmt = { .which = V4L2_SUBDEV_FORMAT_ACTIVE };
-+	struct v4l2_subdev_frame_size_enum size = {
-+		.index = fsize->index,
-+		.pad = input->pad,
-+		.which = V4L2_SUBDEV_FORMAT_ACTIVE,
-+	};
-+	int ret;
-+
-+	if (!input->sensor || fsize->pixel_format != cam->format.pixelformat)
-+		return -EINVAL;
-+	fmt.pad = input->pad;
-+	ret = v4l2_subdev_call_state_active(input->sensor, pad, get_fmt, &fmt);
-+	if (ret)
-+		return ret;
-+	size.code = fmt.format.code;
-+	ret = v4l2_subdev_call_state_active(input->sensor, pad, enum_frame_size, &size);
-+	if (ret)
-+		return ret;
-+	fsize->type = V4L2_FRMSIZE_TYPE_DISCRETE;
-+	fsize->discrete.width = size.max_width;
-+	fsize->discrete.height = size.max_height;
-+	return 0;
-+}
-+
-+static const struct v4l2_ioctl_ops camsv_ioctl_ops = {
-+	.vidioc_querycap = camsv_querycap,
-+	.vidioc_enum_input = camsv_enum_input,
-+	.vidioc_g_input = camsv_g_input,
-+	.vidioc_s_input = camsv_s_input,
-+	.vidioc_enum_fmt_vid_cap = camsv_enum_fmt,
-+	.vidioc_g_fmt_vid_cap = camsv_g_fmt,
-+	.vidioc_s_fmt_vid_cap = camsv_s_fmt,
-+	.vidioc_try_fmt_vid_cap = camsv_try_fmt,
-+	.vidioc_enum_framesizes = camsv_enum_framesizes,
-+	.vidioc_reqbufs = vb2_ioctl_reqbufs,
-+	.vidioc_create_bufs = vb2_ioctl_create_bufs,
-+	.vidioc_prepare_buf = vb2_ioctl_prepare_buf,
-+	.vidioc_querybuf = vb2_ioctl_querybuf,
-+	.vidioc_qbuf = vb2_ioctl_qbuf,
-+	.vidioc_dqbuf = vb2_ioctl_dqbuf,
-+	.vidioc_expbuf = vb2_ioctl_expbuf,
-+	.vidioc_streamon = vb2_ioctl_streamon,
-+	.vidioc_streamoff = vb2_ioctl_streamoff,
-+};
-+
-+static const struct v4l2_file_operations camsv_fops = {
-+	.owner = THIS_MODULE,
-+	.open = v4l2_fh_open,
-+	.release = vb2_fop_release,
-+	.poll = vb2_fop_poll,
-+	.mmap = vb2_fop_mmap,
-+	.unlocked_ioctl = video_ioctl2,
-+};
-+
-+static int camsv_link_notify(struct media_link *link, u32 flags, unsigned int notification)
-+{
-+	struct mtk_camsv *cam = container_of(link->graph_obj.mdev, struct mtk_camsv, mdev);
-+
-+	/* VIDIOC_S_INPUT already holds the video lock. */
-+	if (cam->switching_input)
++	if (wp == rp || size > r->size - sizeof(*r->base) ||
++	    rp >= size || wp >= size ||
++	    rp % r->item_size || wp % r->item_size)
 +		return 0;
++	/* Read the items only after the write pointer that covers them */
++	rmb();
++	if (wp > rp) {
++		first = wp - rp;
++		second = 0;
++	} else {
++		first = size - rp;
++		second = wp;
++	}
++	first = min(first, count);
++	second = min(count - first, second);
++	memcpy(buf, r->base->data + rp, first);
++	memcpy(buf + first, r->base->data, second);
++	/* Finish reading the items before the SCP may overwrite them */
++	mb();
++	WRITE_ONCE(r->base->rp, (rp + first + second) % size);
++	return first + second;
++}
++
++static void shub_handle_ack(void *priv, const void *data, unsigned int len)
++{
++	struct shub *hub = priv;
++	const struct shub_ack *ack = data;
++
++	if (ack->crc8 != shub_crc8(data, 4)) {
++		dev_err(hub->dev, "bad ack crc\n");
++		return;
++	}
++	hub->ack = *ack;
++	complete(&hub->ack_done);
++}
++
++static void shub_handle_notify(void *priv, const void *data, unsigned int len)
++{
++	struct shub *hub = priv;
++	const struct shub_notify *n = data;
++	struct shub_data_pos pos;
++	unsigned long flags;
++
++	if (n->crc8 != shub_crc8(data, 4)) {
++		dev_err_ratelimited(hub->dev, "bad notify crc\n");
++		return;
++	}
++
++	switch (n->command) {
++	case SHUB_NOTIFY_READY:
++		complete(&hub->ready_done);
++		break;
++	case SHUB_NOTIFY_LIST:
++		hub->list_wp = n->value[0];
++		complete(&hub->list_done);
++		break;
++	case SHUB_NOTIFY_DATA:
++	case SHUB_NOTIFY_FULL:
++	case SHUB_NOTIFY_SUPER_DATA:
++	case SHUB_NOTIFY_SUPER_FULL:
++		pos.wp = n->value[0];
++		pos.ring = n->command >= SHUB_NOTIFY_SUPER_DATA ?
++			   SHUB_SHM_SUPER_DATA : SHUB_SHM_DATA;
++		spin_lock_irqsave(&hub->fifo_lock, flags);
++		if (hub->data_ready && kfifo_put(&hub->wp_fifo, pos))
++			schedule_work(&hub->data_work);
++		spin_unlock_irqrestore(&hub->fifo_lock, flags);
++		break;
++	default:
++		dev_dbg(hub->dev, "notify cmd %u type %u\n", n->command,
++			n->sensor_type);
++		break;
++	}
++}
++
++static void shub_report(struct shub *hub, const struct shub_data *d)
++{
++	struct shub_sensor *s;
++	struct {
++		s32 v[ARRAY_SIZE(d->value)];
++		aligned_s64 ts;
++	} scan = {};
++	int n;
++
++	if (d->action != SHUB_ACTION_DATA)
++		return;
++	s = hub->sensor[d->sensor_type];
++	if (!s)
++		return;
++
++	memcpy(s->last, d->value, sizeof(s->last));
++	WRITE_ONCE(s->have_sample, true);
++	complete_all(&s->sample);
++
++	if (READ_ONCE(s->buffer_on)) {
++		n = s->indio->num_channels - 1;
++		memcpy(scan.v, d->value, n * sizeof(s32));
++		iio_push_to_buffers_with_ts(s->indio, &scan, sizeof(scan),
++					    iio_get_time_ns(s->indio));
++	}
++}
++
++static void shub_data_work(struct work_struct *work)
++{
++	struct shub *hub = container_of(work, struct shub, data_work);
++	u8 buf[16 * sizeof(struct shub_data)] __aligned(4);
++	struct shub_data_pos pos;
++	struct shub_ring *ring;
++	unsigned int batch;
++	unsigned long flags;
++	int ret, i;
++
++	for (;;) {
++		spin_lock_irqsave(&hub->fifo_lock, flags);
++		ret = kfifo_get(&hub->wp_fifo, &pos);
++		spin_unlock_irqrestore(&hub->fifo_lock, flags);
++		if (!ret)
++			break;
++		ring = &hub->ring[pos.ring];
++		ring->wp = pos.wp;
++		batch = rounddown(sizeof(buf), ring->item_size);
++		/* Extended samples begin with the same data as ordinary samples. */
++		while ((ret = shub_ring_read(ring, buf, batch)) > 0)
++			for (i = 0; i < ret; i += ring->item_size)
++				shub_report(hub, (struct shub_data *)(buf + i));
++	}
++}
++
++static int shub_sensor_set(struct shub_sensor *s, bool on)
++{
++	struct shub_batch b = {
++		.delay = (s64)s->period_us * NSEC_PER_USEC,
++		.latency = 0,
++	};
++
++	if (!on)
++		return shub_ctrl(s->hub, s->type, SHUB_CTRL_DISABLE, NULL, 0);
++	reinit_completion(&s->sample);
++	return shub_ctrl(s->hub, s->type, SHUB_CTRL_ENABLE, &b, sizeof(b));
++}
++
++static void shub_idle_work(struct work_struct *work)
++{
++	struct shub_sensor *s = container_of(to_delayed_work(work),
++					     struct shub_sensor, idle_work);
++
++	mutex_lock(&s->lock);
++	if (s->raw_on && !s->buffer_on)
++		shub_sensor_set(s, false);
++	s->raw_on = false;
++	mutex_unlock(&s->lock);
++}
++
++static int shub_read_sample(struct shub_sensor *s, int index, int *val)
++{
++	int ret = 0;
++
++	mutex_lock(&s->lock);
++	if (!s->raw_on && !s->buffer_on) {
++		WRITE_ONCE(s->have_sample, false);
++		ret = shub_sensor_set(s, true);
++		if (ret)
++			goto out;
++		s->raw_on = true;
++	}
++	s->raw_on = true;
++	mod_delayed_work(system_dfl_wq, &s->idle_work, msecs_to_jiffies(5000));
++	mutex_unlock(&s->lock);
++
++	if (!READ_ONCE(s->have_sample) &&
++	    !wait_for_completion_timeout(&s->sample, msecs_to_jiffies(1500)))
++		return -ETIMEDOUT;
++	*val = s->last[index];
++	return IIO_VAL_INT;
++out:
++	mutex_unlock(&s->lock);
++	return ret;
++}
++
++static int shub_read_raw(struct iio_dev *indio, struct iio_chan_spec const *ch,
++			 int *val, int *val2, long mask)
++{
++	struct shub_sensor *s = iio_priv(indio);
++
++	switch (mask) {
++	case IIO_CHAN_INFO_RAW:
++		return shub_read_sample(s, ch->scan_index, val);
++	case IIO_CHAN_INFO_SCALE:
++		*val = 1;
++		*val2 = s->gain;
++		switch (s->type) {
++		case SHUB_TYPE_MAGN:		/* uT -> Gauss */
++			*val2 *= 100;
++			break;
++		case SHUB_TYPE_PRESSURE:	/* hPa -> kPa */
++			*val2 *= 10;
++			break;
++		}
++		return IIO_VAL_FRACTIONAL;
++	case IIO_CHAN_INFO_SAMP_FREQ:
++		*val = USEC_PER_SEC / s->period_us;
++		*val2 = 0;
++		return IIO_VAL_INT;
++	default:
++		return -EINVAL;
++	}
++}
++
++static int shub_write_raw(struct iio_dev *indio, struct iio_chan_spec const *ch,
++			  int val, int val2, long mask)
++{
++	struct shub_sensor *s = iio_priv(indio);
++	int ret = 0;
++
++	if (mask != IIO_CHAN_INFO_SAMP_FREQ || val <= 0 || val > 500)
++		return -EINVAL;
++
++	mutex_lock(&s->lock);
++	s->period_us = USEC_PER_SEC / val;
++	if (s->raw_on || s->buffer_on)
++		ret = shub_sensor_set(s, true);
++	mutex_unlock(&s->lock);
++	return ret;
++}
++
++static const struct iio_info shub_iio_info = {
++	.read_raw = shub_read_raw,
++	.write_raw = shub_write_raw,
++};
++
++static int shub_buffer_postenable(struct iio_dev *indio)
++{
++	struct shub_sensor *s = iio_priv(indio);
++	int ret = 0;
++
++	mutex_lock(&s->lock);
++	if (!s->raw_on)
++		ret = shub_sensor_set(s, true);
++	if (!ret)
++		WRITE_ONCE(s->buffer_on, true);
++	mutex_unlock(&s->lock);
++	return ret;
++}
++
++static int shub_buffer_predisable(struct iio_dev *indio)
++{
++	struct shub_sensor *s = iio_priv(indio);
++	int ret = 0;
++
++	mutex_lock(&s->lock);
++	WRITE_ONCE(s->buffer_on, false);
++	if (!s->raw_on)
++		ret = shub_sensor_set(s, false);
++	mutex_unlock(&s->lock);
++	return ret;
++}
++
++static const struct iio_buffer_setup_ops shub_buffer_ops = {
++	.postenable = shub_buffer_postenable,
++	.predisable = shub_buffer_predisable,
++};
++
++static const struct iio_mount_matrix *
++shub_get_mount_matrix(const struct iio_dev *indio,
++		      const struct iio_chan_spec *chan)
++{
++	struct shub_sensor *s = iio_priv(indio);
++
++	return &s->mount;
++}
++
++static const struct iio_chan_spec_ext_info shub_ext_info[] = {
++	IIO_MOUNT_MATRIX(IIO_SHARED_BY_TYPE, shub_get_mount_matrix),
++	{ }
++};
++
++/*
++ * Under-display light sensor: the firmware subtracts the panel's own light
++ * given the backlight level and the colour of the pixels above the sensor
++ * (vendor kernel: every 440 ms). Write "<brightness> <r> <g> <b>".
++ */
++struct shub_als_param {
++	s16 brightness;
++	u8 pad[2];
++	s16 rgb[3];
++	u8 pad2[2];
++} __packed;
++
++static ssize_t shub_write_display(struct iio_dev *indio, uintptr_t priv,
++				  const struct iio_chan_spec *chan,
++				  const char *buf, size_t len)
++{
++	struct shub_sensor *s = iio_priv(indio);
++	struct shub_als_param p = {};
++	int b, r, g, bl, ret;
++
++	if (sscanf(buf, "%d %d %d %d", &bl, &r, &g, &b) != 4)
++		return -EINVAL;
++	p.brightness = bl;
++	p.rgb[0] = r;
++	p.rgb[1] = g;
++	p.rgb[2] = b;
++	ret = shub_ctrl(s->hub, s->type, SHUB_CTRL_SET_ALS_PARAM, &p,
++			sizeof(p));
++	return ret ?: len;
++}
++
++static const struct iio_chan_spec_ext_info shub_light_ext_info[] = {
++	{
++		.name = "display",
++		.shared = IIO_SEPARATE,
++		.write = shub_write_display,
++	},
++	{ }
++};
++
++#define SHUB_CHAN(_type, _mod, _idx) {					\
++	.type = _type,							\
++	.modified = (_mod) != 0,					\
++	.channel2 = _mod,						\
++	.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),			\
++	.info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SCALE),		\
++	.info_mask_shared_by_all = BIT(IIO_CHAN_INFO_SAMP_FREQ),	\
++	.scan_index = _idx,						\
++	.ext_info = (_mod) ? shub_ext_info :				\
++		    (_type) == IIO_LIGHT ? shub_light_ext_info : NULL,	\
++	.scan_type = {							\
++		.sign = 's',						\
++		.realbits = 32,						\
++		.storagebits = 32,					\
++		.endianness = IIO_CPU,					\
++	},								\
++}
++
++#define SHUB_XYZ(_type) {						\
++	SHUB_CHAN(_type, IIO_MOD_X, 0),					\
++	SHUB_CHAN(_type, IIO_MOD_Y, 1),					\
++	SHUB_CHAN(_type, IIO_MOD_Z, 2),					\
++	IIO_CHAN_SOFT_TIMESTAMP(3),					\
++}
++
++static const struct iio_chan_spec shub_accel_chans[] = SHUB_XYZ(IIO_ACCEL);
++static const struct iio_chan_spec shub_gyro_chans[] = SHUB_XYZ(IIO_ANGL_VEL);
++static const struct iio_chan_spec shub_magn_chans[] = SHUB_XYZ(IIO_MAGN);
++static const struct iio_chan_spec shub_light_chans[] = {
++	SHUB_CHAN(IIO_LIGHT, 0, 0), IIO_CHAN_SOFT_TIMESTAMP(1),
++};
++
++static const struct iio_chan_spec shub_pressure_chans[] = {
++	SHUB_CHAN(IIO_PRESSURE, 0, 0), IIO_CHAN_SOFT_TIMESTAMP(1),
++};
++
++static const struct iio_chan_spec shub_prox_chans[] = {
++	SHUB_CHAN(IIO_PROXIMITY, 0, 0), IIO_CHAN_SOFT_TIMESTAMP(1),
++};
++
++/* The TCS3408 color data contains red, green, blue, clear and wideband counts. */
++static const struct iio_chan_spec shub_color_chans[] = {
++	SHUB_CHAN(IIO_INTENSITY, IIO_MOD_LIGHT_RED, 0),
++	SHUB_CHAN(IIO_INTENSITY, IIO_MOD_LIGHT_GREEN, 1),
++	SHUB_CHAN(IIO_INTENSITY, IIO_MOD_LIGHT_BLUE, 2),
++	SHUB_CHAN(IIO_INTENSITY, IIO_MOD_LIGHT_CLEAR, 3),
++	SHUB_CHAN(IIO_INTENSITY, IIO_MOD_LIGHT_BOTH, 4),
++	IIO_CHAN_SOFT_TIMESTAMP(5),
++};
++
++/* The SCP always reports all channels in a sample. */
++static const unsigned long shub_scan_masks[][2] = {
++	[1] = { BIT(0), 0 },
++	[3] = { GENMASK(2, 0), 0 },
++	[5] = { GENMASK(4, 0), 0 },
++};
++
++static const struct {
++	u8 type;
++	const struct iio_chan_spec *chans;
++	unsigned int num;
++	u32 period_us;
++	const char *suffix;
++} shub_types[] = {
++	{ SHUB_TYPE_ACCEL, shub_accel_chans, ARRAY_SIZE(shub_accel_chans), 20000, "accel" },
++	{ SHUB_TYPE_GYRO, shub_gyro_chans, ARRAY_SIZE(shub_gyro_chans), 20000, "gyro" },
++	{ SHUB_TYPE_MAGN, shub_magn_chans, ARRAY_SIZE(shub_magn_chans), 20000, "magn" },
++	{ SHUB_TYPE_LIGHT, shub_light_chans, ARRAY_SIZE(shub_light_chans), 200000, "light" },
++	{ SHUB_TYPE_PRESSURE, shub_pressure_chans, ARRAY_SIZE(shub_pressure_chans), 200000,
++	  "pressure" },
++	{ SHUB_TYPE_PROXIMITY, shub_prox_chans, ARRAY_SIZE(shub_prox_chans), 200000, "proximity" },
++	{ SHUB_TYPE_FRONT_CCT, shub_color_chans, ARRAY_SIZE(shub_color_chans), 200000, "color" },
++};
++
++static int shub_add_sensor(struct shub *hub, const struct shub_info *info)
++{
++	struct iio_dev *indio;
++	struct shub_sensor *s;
++	unsigned int i;
++	int ret;
++
++	for (i = 0; i < ARRAY_SIZE(shub_types); i++)
++		if (shub_types[i].type == info->sensor_type)
++			break;
++	if (i == ARRAY_SIZE(shub_types) || hub->sensor[info->sensor_type])
++		return 0;
++
++	indio = devm_iio_device_alloc(hub->dev, sizeof(*s));
++	if (!indio)
++		return -ENOMEM;
++
++	s = iio_priv(indio);
++	s->hub = hub;
++	s->indio = indio;
++	s->type = info->sensor_type;
++	s->gain = info->gain ?: 1;
++	s->period_us = shub_types[i].period_us;
++	strscpy(s->name, info->name, sizeof(s->name));
++	strscpy(s->vendor, info->vendor, sizeof(s->vendor));
++	mutex_init(&s->lock);
++	init_completion(&s->sample);
++	INIT_DELAYED_WORK(&s->idle_work, shub_idle_work);
 +
 +	/*
-+	 * V4L2 ioctls can take the graph mutex under the video lock.
-+	 * An MC link change holds the graph mutex first.
++	 * "<suffix>-mount-matrix" on the sensor hub node; the firmware reports
++	 * in the Android frame, which needs a rotation for Linux userspace.
 +	 */
-+	if (notification == MEDIA_DEV_NOTIFY_PRE_LINK_CH)
-+		return mutex_trylock(&cam->lock) ? 0 : -EBUSY;
++	{
++		char prop[32];
 +
-+	mutex_unlock(&cam->lock);
++		snprintf(prop, sizeof(prop), "%s-mount-matrix",
++			 shub_types[i].suffix);
++		ret = device_property_read_string_array(hub->dev, prop,
++							s->mount.rotation,
++							ARRAY_SIZE(s->mount.rotation));
++		if (ret != ARRAY_SIZE(s->mount.rotation)) {
++			static const char * const id[] = {
++				"1", "0", "0", "0", "1", "0", "0", "0", "1" };
++
++			memcpy(s->mount.rotation, id, sizeof(id));
++		}
++	}
++
++	indio->name = devm_kasprintf(hub->dev, GFP_KERNEL, "scp-%s",
++				     shub_types[i].suffix);
++	indio->label = devm_kasprintf(hub->dev, GFP_KERNEL, "%s %s",
++				      s->vendor, s->name);
++	indio->info = &shub_iio_info;
++	indio->channels = shub_types[i].chans;
++	indio->num_channels = shub_types[i].num;
++	indio->modes = INDIO_DIRECT_MODE;
++	indio->available_scan_masks = shub_scan_masks[indio->num_channels - 1];
++
++	ret = devm_iio_kfifo_buffer_setup(hub->dev, indio, &shub_buffer_ops);
++	if (ret)
++		return ret;
++
++	ret = devm_iio_device_register(hub->dev, indio);
++	if (ret)
++		return ret;
++
++	hub->sensor[s->type] = s;
 +	return 0;
 +}
 +
-+static const struct media_device_ops camsv_media_ops = {
-+	.link_notify = camsv_link_notify,
-+};
-+
-+static int camsv_link_setup(struct media_entity *entity, const struct media_pad *local,
-+			    const struct media_pad *remote, u32 flags)
++static int shub_get_list(struct shub *hub)
 +{
-+	struct mtk_camsv *cam = video_get_drvdata(media_entity_to_video_device(entity));
++	struct shub_info info;
++	int ret, n = 0;
++
++	WRITE_ONCE(hub->ring[SHUB_SHM_LIST].base->rp, 0);
++	reinit_completion(&hub->list_done);
++	ret = shub_notify(hub, 0, SHUB_NOTIFY_LIST, 0, 0);
++	if (ret)
++		return ret;
++	if (!wait_for_completion_timeout(&hub->list_done,
++					 msecs_to_jiffies(500)))
++		return -ETIMEDOUT;
++
++	hub->ring[SHUB_SHM_LIST].wp = hub->list_wp;
++	while (shub_ring_read(&hub->ring[SHUB_SHM_LIST], &info, sizeof(info)) == sizeof(info)) {
++		if (!info.sensor_type || !info.gain)
++			continue;
++		info.name[15] = 0;
++		info.vendor[15] = 0;
++		dev_dbg(hub->dev, "sensor type %u: %s %s gain %u\n",
++			info.sensor_type, info.vendor, info.name, info.gain);
++		ret = shub_add_sensor(hub, &info);
++		if (ret)
++			dev_err(hub->dev, "type %u: %d\n", info.sensor_type, ret);
++		n++;
++	}
++	return n;
++}
++
++/* like the vendor driver: up to 4 payloads per message, in type order */
++static int shub_send_shm_config(struct shub *hub)
++{
++	struct shub_shm_cfg cfg = {};
 +	unsigned int i;
 +	int ret;
 +
-+	lockdep_assert_held(&cam->lock);
-+	lockdep_assert_held(&cam->mdev.graph_mutex);
-+
-+	if (vb2_is_busy(&cam->queue))
-+		return -EBUSY;
-+	if (!(flags & MEDIA_LNK_FL_ENABLED))
-+		return 0;
-+	if (media_pad_remote_pad_first(local))
-+		return -EBUSY;
-+
-+	for (i = 0; i < cam->num_inputs; i++) {
-+		struct camsv_input *input = &cam->inputs[i];
-+
-+		if (!input->sensor || remote != &input->sensor->entity.pads[input->pad])
-+			continue;
-+		ret = camsv_sensor_format(input, &cam->format);
-+		if (!ret)
-+			cam->input = i;
-+		return ret;
-+	}
-+
-+	return -ENOLINK;
-+}
-+
-+static const struct media_entity_operations camsv_entity_ops = {
-+	.link_setup = camsv_link_setup,
-+};
-+
-+static int camsv_bound(struct v4l2_async_notifier *notifier,
-+		       struct v4l2_subdev *sd, struct v4l2_async_connection *asc)
-+{
-+	struct mtk_camsv *cam = container_of(notifier, struct mtk_camsv, notifier);
-+	struct camsv_connection *conn = container_of(asc, struct camsv_connection, asc);
-+	struct camsv_input *input = &cam->inputs[conn->index];
-+	u32 flags = 0;
-+	int pad, ret = 0;
-+
-+	pad = media_entity_get_fwnode_pad(&sd->entity, asc->match.fwnode, MEDIA_PAD_FL_SOURCE);
-+	if (pad < 0)
-+		return pad;
-+	mutex_lock(&cam->lock);
-+	mutex_lock(&cam->mdev.graph_mutex);
-+	input->sensor = sd;
-+	input->pad = pad;
-+	if (conn->index == cam->input && !vb2_is_busy(&cam->queue)) {
-+		ret = camsv_sensor_format(input, &cam->format);
-+		flags = MEDIA_LNK_FL_ENABLED;
-+	}
-+	if (!ret)
-+		ret = media_create_pad_link(&sd->entity, pad, &cam->vdev.entity, 0, flags);
-+	if (ret)
-+		input->sensor = NULL;
-+	else
-+		input->link = media_entity_find_link(&sd->entity.pads[pad], &cam->pad);
-+	mutex_unlock(&cam->mdev.graph_mutex);
-+	mutex_unlock(&cam->lock);
-+	return ret;
-+}
-+
-+static void camsv_unbind(struct v4l2_async_notifier *notifier,
-+			 struct v4l2_subdev *sd, struct v4l2_async_connection *asc)
-+{
-+	struct mtk_camsv *cam = container_of(notifier, struct mtk_camsv, notifier);
-+	struct camsv_connection *conn = container_of(asc, struct camsv_connection, asc);
-+	struct camsv_input *input = &cam->inputs[conn->index];
-+
-+	mutex_lock(&cam->lock);
-+	if (conn->index == cam->input && vb2_is_streaming(&cam->queue))
-+		vb2_streamoff(&cam->queue, cam->queue.type);
-+	input->sensor = NULL;
-+	input->link = NULL;
-+	mutex_unlock(&cam->lock);
-+}
-+
-+static int camsv_complete(struct v4l2_async_notifier *notifier)
-+{
-+	struct mtk_camsv *cam = container_of(notifier, struct mtk_camsv, notifier);
-+	int ret;
-+
-+	ret = v4l2_device_register_subdev_nodes(&cam->v4l2_dev);
-+	if (ret || cam->mdev.devnode)
-+		return ret;
-+
-+	return media_device_register(&cam->mdev);
-+}
-+
-+static const struct v4l2_async_notifier_operations camsv_notify_ops = {
-+	.bound = camsv_bound,
-+	.unbind = camsv_unbind,
-+	.complete = camsv_complete,
-+};
-+
-+static int camsv_add_sensors(struct mtk_camsv *cam)
-+{
-+	struct device *seninf = mtk_seninf_dev(cam->seninf);
-+	struct fwnode_handle *endpoint;
-+	unsigned int port;
-+
-+	/* Enumerate CSI inputs in port order regardless of DT source order. */
-+	for (port = 0; port < SENINF_NUM_PORTS; port++) {
-+		struct v4l2_fwnode_endpoint local = { .bus_type = V4L2_MBUS_CSI2_DPHY };
-+		struct camsv_connection *conn;
-+		int ret;
-+
-+		endpoint = fwnode_graph_get_endpoint_by_id(dev_fwnode(seninf), port, 0, 0);
-+		if (!endpoint)
-+			continue;
-+		ret = v4l2_fwnode_endpoint_parse(endpoint, &local);
-+		if (ret || local.bus.mipi_csi2.num_data_lanes != 4) {
-+			fwnode_handle_put(endpoint);
-+			return ret ? ret : -EINVAL;
++	for (i = 0; i < SHUB_SHM_NUM; i++) {
++		cfg.base_info[cfg.available_num].payload_type = i;
++		cfg.base_info[cfg.available_num].payload_base =
++			hub->ring[i].phys;
++		cfg.available_num++;
++		if (cfg.available_num == ARRAY_SIZE(cfg.base_info) ||
++		    i == SHUB_SHM_NUM - 1) {
++			ret = shub_ctrl(hub, 0, SHUB_CTRL_SHARE_MEMORY, &cfg,
++					sizeof(cfg));
++			if (ret)
++				return ret;
++			memset(&cfg, 0, sizeof(cfg));
 +		}
-+		conn = v4l2_async_nf_add_fwnode_remote(&cam->notifier, endpoint,
-+						       struct camsv_connection);
-+		fwnode_handle_put(endpoint);
-+		if (IS_ERR(conn))
-+			return PTR_ERR(conn);
-+		conn->index = cam->num_inputs;
-+		cam->inputs[cam->num_inputs++].port = port;
 +	}
-+	return cam->num_inputs ? 0 : -ENODEV;
-+}
-+
-+static void camsv_release(struct v4l2_device *v4l2_dev)
-+{
-+	struct mtk_camsv *cam = container_of(v4l2_dev, struct mtk_camsv, v4l2_dev);
-+
-+	media_entity_cleanup(&cam->vdev.entity);
-+	media_device_cleanup(&cam->mdev);
-+	mutex_destroy(&cam->lock);
-+	kfree(cam);
-+}
-+
-+static int camsv_register(struct mtk_camsv *cam)
-+{
-+	int ret;
-+
-+	v4l2_async_nf_init(&cam->notifier, &cam->v4l2_dev);
-+	cam->notifier.ops = &camsv_notify_ops;
-+	ret = camsv_add_sensors(cam);
-+	if (ret)
-+		goto cleanup_notifier;
-+	cam->queue = (struct vb2_queue) {
-+		.type = V4L2_BUF_TYPE_VIDEO_CAPTURE,
-+		.io_modes = VB2_MMAP | VB2_DMABUF,
-+		.drv_priv = cam,
-+		.buf_struct_size = sizeof(struct camsv_buffer),
-+		.ops = &camsv_queue_ops,
-+		.mem_ops = &vb2_dma_contig_memops,
-+		.timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_MONOTONIC,
-+		.lock = &cam->lock,
-+		.min_queued_buffers = 1,
-+		.dev = cam->dev,
-+	};
-+	ret = vb2_queue_init(&cam->queue);
-+	if (ret)
-+		goto cleanup_notifier;
-+	cam->vdev = (struct video_device) {
-+		.name = "mtk-camsv",
-+		.v4l2_dev = &cam->v4l2_dev,
-+		.fops = &camsv_fops,
-+		.ioctl_ops = &camsv_ioctl_ops,
-+		.release = video_device_release_empty,
-+		.lock = &cam->lock,
-+		.queue = &cam->queue,
-+		.device_caps = V4L2_CAP_VIDEO_CAPTURE | V4L2_CAP_STREAMING,
-+	};
-+	cam->vdev.entity.ops = &camsv_entity_ops;
-+	cam->pad.flags = MEDIA_PAD_FL_SINK | MEDIA_PAD_FL_MUST_CONNECT;
-+	ret = media_entity_pads_init(&cam->vdev.entity, 1, &cam->pad);
-+	if (ret)
-+		goto release_queue;
-+
-+	video_set_drvdata(&cam->vdev, cam);
-+	ret = video_register_device(&cam->vdev, VFL_TYPE_VIDEO, -1);
-+	if (ret)
-+		goto release_queue;
-+
-+	ret = v4l2_async_nf_register(&cam->notifier);
-+	if (!ret)
-+		return 0;
-+
-+	vb2_video_unregister_device(&cam->vdev);
-+	goto cleanup_notifier;
-+release_queue:
-+	vb2_queue_release(&cam->queue);
-+cleanup_notifier:
-+	v4l2_async_nf_cleanup(&cam->notifier);
-+	return ret;
-+}
-+
-+static int camsv_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct mtk_camsv *cam;
-+	int ret;
-+
-+	cam = kzalloc_obj(*cam);
-+	if (!cam)
-+		return -ENOMEM;
-+	cam->dev = dev;
-+	cam->v4l2_dev.release = camsv_release;
-+	cam->v4l2_dev.mdev = &cam->mdev;
-+	cam->mdev.dev = dev;
-+	cam->mdev.ops = &camsv_media_ops;
-+	strscpy(cam->mdev.driver_name, "mtk-isp7", sizeof(cam->mdev.driver_name));
-+	strscpy(cam->mdev.model, "MT6983 CAMSV", sizeof(cam->mdev.model));
-+	media_device_init(&cam->mdev);
-+	mutex_init(&cam->lock);
-+	spin_lock_init(&cam->dma_lock);
-+	INIT_LIST_HEAD(&cam->pending);
-+	cam->seninf = mtk_seninf_get(dev);
-+	if (IS_ERR(cam->seninf)) {
-+		ret = PTR_ERR(cam->seninf);
-+		goto free_cam;
-+	}
-+	cam->base = devm_platform_ioremap_resource_byname(pdev, "camsv");
-+	if (IS_ERR(cam->base)) {
-+		ret = PTR_ERR(cam->base);
-+		goto free_cam;
-+	}
-+	ret = devm_clk_bulk_get_all(dev, &cam->clks);
-+	if (ret < 0)
-+		goto free_cam;
-+	cam->num_clks = ret;
-+	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(34));
-+	if (ret)
-+		goto free_cam;
-+	cam->irq = platform_get_irq(pdev, 0);
-+	if (cam->irq < 0) {
-+		ret = cam->irq;
-+		goto free_cam;
-+	}
-+	ret = devm_request_irq(dev, cam->irq, camsv_irq, IRQF_NO_AUTOEN, dev_name(dev), cam);
-+	if (ret)
-+		goto free_cam;
-+	ret = devm_pm_runtime_enable(dev);
-+	if (ret)
-+		goto free_cam;
-+	ret = v4l2_device_register(dev, &cam->v4l2_dev);
-+	if (ret)
-+		goto free_cam;
-+	ret = camsv_register(cam);
-+	if (ret) {
-+		v4l2_device_unregister(&cam->v4l2_dev);
-+		v4l2_device_put(&cam->v4l2_dev);
-+		return dev_err_probe(dev, ret, "failed to register CAMSV\n");
-+	}
-+	platform_set_drvdata(pdev, cam);
 +	return 0;
-+
-+free_cam:
-+	camsv_release(&cam->v4l2_dev);
-+	return dev_err_probe(dev, ret, "failed to register CAMSV\n");
 +}
 +
-+static void camsv_remove(struct platform_device *pdev)
++static void shub_boot_work(struct work_struct *work)
 +{
-+	struct mtk_camsv *cam = platform_get_drvdata(pdev);
++	struct shub *hub = container_of(work, struct shub, boot_work);
++	const struct shub_layout *l = hub->layout;
++	unsigned long flags;
++	unsigned int i;
++	int ret, try;
 +
-+	vb2_video_unregister_device(&cam->vdev);
-+	v4l2_async_nf_unregister(&cam->notifier);
-+	v4l2_async_nf_cleanup(&cam->notifier);
-+	media_device_unregister(&cam->mdev);
-+	v4l2_device_unregister(&cam->v4l2_dev);
-+	v4l2_device_put(&cam->v4l2_dev);
-+}
++	/* The SCP can still send data notifications while the AP rebinds. */
++	spin_lock_irqsave(&hub->fifo_lock, flags);
++	hub->data_ready = false;
++	kfifo_reset(&hub->wp_fifo);
++	spin_unlock_irqrestore(&hub->fifo_lock, flags);
++	cancel_work_sync(&hub->data_work);
 +
-+static const struct of_device_id camsv_of_match[] = {
-+	{ .compatible = "mediatek,mt6983-camsv" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, camsv_of_match);
++	for (try = 0; try < 10; try++) {
++		reinit_completion(&hub->ready_done);
++		ret = shub_notify(hub, 0, SHUB_NOTIFY_READY, 0, 0);
++		if (!ret && wait_for_completion_timeout(&hub->ready_done,
++							msecs_to_jiffies(500)))
++			break;
++		ret = ret ?: -ETIMEDOUT;
++	}
++	if (ret && !(ret == -ETIMEDOUT && shub_rings_configured(hub))) {
++		dev_err(hub->dev, "no ready reply from sensor hub: %d\n", ret);
++		return;
++	}
++	if (ret)
++		dev_dbg(hub->dev, "reconnecting to the running sensor hub\n");
 +
-+static struct platform_driver mtk_camsv_driver = {
-+	.probe = camsv_probe,
-+	.remove = camsv_remove,
-+	.driver = {
-+		.name = "mtk-isp7-camsv",
-+		.of_match_table = camsv_of_match,
-+	},
-+};
++	for (i = 0; i < SHUB_SHM_NUM; i++)
++		shub_ring_init(hub, &hub->ring[i], l->ofs[i], l->size[i],
++			       shub_item_size[i]);
 +
-+static struct platform_driver * const mtk_isp7_drivers[] = {
-+	&mtk_seninf_driver,
-+	&mtk_camsv_driver,
-+};
-+
-+static int __init mtk_isp7_init(void)
-+{
-+	return platform_register_drivers(mtk_isp7_drivers, ARRAY_SIZE(mtk_isp7_drivers));
-+}
-+module_init(mtk_isp7_init);
-+
-+static void __exit mtk_isp7_exit(void)
-+{
-+	platform_unregister_drivers(mtk_isp7_drivers, ARRAY_SIZE(mtk_isp7_drivers));
-+}
-+module_exit(mtk_isp7_exit);
-+
-+MODULE_DESCRIPTION("MediaTek MT6983 SENINF and CAMSV camera capture");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/media/platform/mediatek/isp7/mtk-isp7-seninf.c b/drivers/media/platform/mediatek/isp7/mtk-isp7-seninf.c
-new file mode 100644
-index 000000000000..d007cc37b586
---- /dev/null
-+++ b/drivers/media/platform/mediatek/isp7/mtk-isp7-seninf.c
-@@ -0,0 +1,395 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/* MT6983 SENINF 3.0 receiver, based on MediaTek's ISP7.1 SENINF driver. */
-+
-+#include <linux/bitfield.h>
-+#include <linux/clk.h>
-+#include <linux/delay.h>
-+#include <linux/device.h>
-+#include <linux/io.h>
-+#include <linux/math64.h>
-+#include <linux/of.h>
-+#include <linux/of_graph.h>
-+#include <linux/of_platform.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm_runtime.h>
-+#include <media/mipi-csi2.h>
-+
-+#include "mtk-isp7.h"
-+
-+#define SENINF_TOP_MUX			0x0010
-+#define SENINF_TOP_MUX_INPUT		GENMASK(4, 0)
-+#define SENINF_TOP_PHY(p)		(0x0040 + (p) * 4)
-+#define SENINF_TOP_DPHY_EN		BIT(0)
-+#define SENINF_TOP_CPHY_EN		BIT(1)
-+#define SENINF_TOP_SPLIT_MODE		GENMASK(9, 8)
-+#define SENINF_CTRL(i)			(0x0200 + (i) * 0x1000)
-+#define SENINF_EN			BIT(0)
-+#define SENINF_CSI2_CTRL(i)		(0x0210 + (i) * 0x1000)
-+#define SENINF_CSI2_ENABLE		BIT(0)
-+#define SENINF_CSI2_RESET		BIT(4)
-+
-+#define SENINF_CSI2(i)			(0x0a00 + (i) * 0x1000)
-+#define CSI2_EN				0x0000
-+#define CSI2_OPT			0x0004
-+#define CSI2_OPT_ECC_ENABLE		BIT(1)
-+#define CSI2_OPT_BYTE_TO_PIXEL		BIT(2)
-+#define CSI2_OPT_IMAGE_ENABLE		BIT(4)
-+#define CSI2_OPT_FIFO_PUSH_ENABLE	GENMASK(21, 16)
-+#define CSI2_HDR			0x0008
-+#define CSI2_RESYNC			0x0010
-+#define CSI2_RESYNC_DMY_CNT		GENMASK(31, 28)
-+#define CSI2_RESYNC_DMY_CYCLE		GENMASK(27, 16)
-+#define CSI2_RESYNC_DMY_EN		GENMASK(15, 12)
-+#define CSI2_DI0			0x0020
-+#define CSI2_DI_DT			GENMASK(21, 16)
-+#define CSI2_DI_DT_INTERLEAVE		BIT(4)
-+#define CSI2_DI_VC_INTERLEAVE		BIT(0)
-+#define CSI2_CH0			0x0060
-+#define CSI2_DI0_ENABLE			BIT(8)
-+#define CSI2_IRQ_STATUS			0x00c8
-+#define CSI2_LINE_FRAME			0x00d0
-+#define CSI2_LAST_PACKET		0x00d4
-+#define CSI2_PACKET_COUNT		0x00dc
-+#define CSI2_DEBUG			0x00e0
-+#define CSI2_DEBUG_PACKET_COUNT		BIT(17)
-+
-+#define SENINF_MUX1_CTRL		0x0d00
-+#define SENINF_MUX1_ENABLE		BIT(0)
-+#define SENINF_MUX1_RESET		GENMASK(2, 1)
-+#define SENINF_MUX1_SOURCE		0x0d04
-+#define SENINF_MUX_PIX_MODE		GENMASK(9, 8)
-+#define SENINF_MUX_FIFO_ENABLE		GENMASK(20, 16)
-+#define SENINF_MUX_CHAN0		8
-+#define SENINF_MUX1_IRQ_STATUS		0x0d18
-+#define SENINF_CAMMUX(i)		(0x0400 + (i) * 0x20)
-+#define CAMMUX_CTRL			0x00
-+#define CAMMUX_PIX_MODE			GENMASK(9, 8)
-+#define CAMMUX_ENABLE			BIT(7)
-+#define CAMMUX_CHECK			BIT(15)
-+#define CAMMUX_OPT			0x04
-+#define CAMMUX_DT			GENMASK(13, 8)
-+#define CAMMUX_DT_ENABLE		BIT(15)
-+#define CAMMUX_VC_ENABLE		BIT(7)
-+#define CAMMUX_IRQ_STATUS		0x0c
-+#define CAMMUX_EXPECTED			0x14
-+#define CAMMUX_MEASURED			0x18
-+
-+#define RX_ANA0				0x0000
-+#define RX_BG_CORE_EN			BIT(0)
-+#define RX_BG_LPF_EN			BIT(1)
-+#define RX_HS_MODE			GENMASK(7, 6)
-+#define RX_CLOCK_SEL			GENMASK(10, 8)
-+#define RX_CLOCK_MODE			GENMASK(14, 12)
-+#define RX_CPHY_EN			BIT(20)
-+#define RX_THRESHOLD			0x0004
-+#define RX_THRESHOLD_MASK		0x00070f77
-+#define RX_THRESHOLD_DEFAULT		0x00020844
-+#define RX_TERM_MASK			0x00001f1f
-+#define RX_TERM_50_OHM			0x00001010
-+#define RX_TERM0			0x0008
-+#define RX_TERM0_ALP_MASK		0x77000000
-+#define RX_TERM0_ALP_DEFAULT		0x44000000
-+#define RX_TERM1			0x000c
-+#define RX_TERM2			0x0010
-+#define RX_EQUALIZER			0x0014
-+#define RX_EQ_MASK			GENMASK(10, 0)
-+#define RX_EQ_LOW_RATE			(BIT(6) | BIT(2))
-+#define RX_CALIBRATION			0x0020
-+#define RX_EQ_OFFSET_CAL_EN		GENMASK(21, 16)
-+#define RX_ASYNC_FIFO			0x00f4
-+#define RX_DUMMY_ENABLE			BIT(2)
-+#define RX_ASYNC_MODE			GENMASK(7, 4)
-+#define RX_DUMMY_PREPARE		GENMASK(19, 16)
-+#define RX_DUMMY_COUNT			GENMASK(23, 20)
-+
-+#define DPHY_LANE_ENABLE		0x0000
-+#define DPHY_CLOCK0_ENABLE		BIT(0)
-+#define DPHY_DATA_ENABLE		GENMASK(11, 8)
-+#define DPHY_LANE_ROUTE			0x0004
-+#define DPHY_ROUTE_MUX_ENABLE		BIT(31)
-+#define DPHY_ROUTE_CLK0			GENMASK(2, 0)
-+#define DPHY_ROUTE_D0			GENMASK(10, 8)
-+#define DPHY_ROUTE_D1			GENMASK(14, 12)
-+#define DPHY_ROUTE_D2			GENMASK(18, 16)
-+#define DPHY_ROUTE_D3			GENMASK(22, 20)
-+#define DPHY_CLOCK0_HS			0x0010
-+#define DPHY_CLOCK1_HS			0x0014
-+#define DPHY_DATA_HS(lane)		(0x0020 + (lane) * 4)
-+#define DPHY_SETTLE			GENMASK(23, 16)
-+#define DPHY_TRAIL			GENMASK(15, 8)
-+#define DPHY_TRAIL_EN			BIT(29)
-+#define DPHY_RX_SPARE			0x00f0
-+
-+struct mtk_seninf {
-+	struct device *dev;
-+	void __iomem *base;
-+	void __iomem *rx;
-+	struct clk *core;
-+	struct clk *timing;
-+	struct clk_bulk_data port_clks[SENINF_NUM_PORTS];
-+};
-+
-+static const unsigned int rx_offsets[SENINF_NUM_PORTS] = {
-+	0, 0x10000, 0x4000, 0x14000, 0x8000, 0xc000,
-+};
-+
-+static void seninf_update(void __iomem *reg, u32 mask, u32 value)
-+{
-+	writel((readl(reg) & ~mask) | value, reg);
-+}
-+
-+static void seninf_rx_power(void __iomem *rx, bool on)
-+{
-+	seninf_update(rx + RX_CALIBRATION, RX_EQ_OFFSET_CAL_EN, 0);
-+	seninf_update(rx + RX_ANA0, RX_BG_LPF_EN | RX_BG_CORE_EN, 0);
-+	fsleep(200);
-+	if (!on)
++	ret = shub_send_shm_config(hub);
++	if (ret)
 +		return;
 +
-+	seninf_update(rx + RX_ANA0, RX_BG_CORE_EN, RX_BG_CORE_EN);
-+	fsleep(30);
-+	seninf_update(rx + RX_ANA0, RX_BG_LPF_EN, RX_BG_LPF_EN);
-+	udelay(1);
-+	seninf_update(rx + RX_CALIBRATION, RX_EQ_OFFSET_CAL_EN, RX_EQ_OFFSET_CAL_EN);
-+}
-+
-+static void seninf_rx_config(void __iomem *rx, bool clock_lane)
-+{
-+	u32 conf = RX_CLOCK_SEL | RX_HS_MODE;
-+
-+	if (clock_lane)
-+		conf |= BIT(14);
-+	seninf_update(rx + RX_ANA0, RX_CPHY_EN | RX_CLOCK_SEL | RX_CLOCK_MODE |
-+		      RX_HS_MODE, conf);
-+	seninf_update(rx + RX_THRESHOLD, RX_THRESHOLD_MASK, RX_THRESHOLD_DEFAULT);
-+	seninf_update(rx + RX_TERM0, RX_TERM_MASK | RX_TERM0_ALP_MASK,
-+		      RX_TERM_50_OHM | RX_TERM0_ALP_DEFAULT);
-+	seninf_update(rx + RX_TERM1, RX_TERM_MASK, RX_TERM_50_OHM);
-+	seninf_update(rx + RX_TERM2, RX_TERM_MASK, RX_TERM_50_OHM);
-+	seninf_update(rx + RX_EQUALIZER, RX_EQ_MASK, RX_EQ_LOW_RATE);
-+}
-+
-+static void seninf_dphy_config(void __iomem *rx, unsigned long clock, u64 rate)
-+{
-+	void __iomem *dphy = rx + 0x2000;
-+	unsigned int settle, trail, lane;
-+	u64 max_trail_ns = div64_u64(224ULL * NSEC_PER_SEC, rate);
-+	u32 hs;
-+
-+	/* Use a 100 ns settle time and the stock sensors' ~75 ns TX trail. */
-+	settle = DIV_ROUND_UP_ULL((u64)clock * 100, NSEC_PER_SEC);
-+	hs = FIELD_PREP(DPHY_SETTLE, settle);
-+	if (max_trail_ns > 75) {
-+		trail = DIV_ROUND_UP_ULL(clock * (max_trail_ns - 75), NSEC_PER_SEC);
-+		hs |= FIELD_PREP(DPHY_TRAIL, min(trail, 255U)) | DPHY_TRAIL_EN;
++	if (!hub->booted) {
++		ret = shub_get_list(hub);
++		if (ret < 0) {
++			dev_err(hub->dev, "sensor list: %d\n", ret);
++			return;
++		}
++		dev_dbg(hub->dev, "%d sensors\n", ret);
++		hub->booted = true;
 +	}
 +
-+	for (lane = 0; lane < 4; lane++)
-+		writel(hs, dphy + DPHY_DATA_HS(lane));
-+	writel(0, dphy + DPHY_CLOCK0_HS);
-+	writel(0, dphy + DPHY_CLOCK1_HS);
-+	writel(DPHY_ROUTE_MUX_ENABLE | FIELD_PREP(DPHY_ROUTE_CLK0, 2) |
-+	       FIELD_PREP(DPHY_ROUTE_D0, 1) | FIELD_PREP(DPHY_ROUTE_D1, 3) |
-+	       FIELD_PREP(DPHY_ROUTE_D2, 0) | FIELD_PREP(DPHY_ROUTE_D3, 4),
-+	       dphy + DPHY_LANE_ROUTE);
-+	writel(DPHY_CLOCK0_ENABLE | DPHY_DATA_ENABLE, dphy + DPHY_LANE_ENABLE);
-+	writel(0xf1, dphy + DPHY_RX_SPARE);
-+
-+	seninf_rx_config(rx, true);
-+	seninf_rx_config(rx + 0x1000, false);
-+	writel(RX_DUMMY_ENABLE | FIELD_PREP(RX_ASYNC_MODE, 5) |
-+	       FIELD_PREP(RX_DUMMY_PREPARE, 4) | FIELD_PREP(RX_DUMMY_COUNT, 1),
-+	       rx + RX_ASYNC_FIFO);
-+	seninf_rx_power(rx, true);
-+	seninf_rx_power(rx + 0x1000, true);
++	spin_lock_irqsave(&hub->fifo_lock, flags);
++	hub->data_ready = true;
++	spin_unlock_irqrestore(&hub->fifo_lock, flags);
 +}
 +
-+int mtk_seninf_start(struct mtk_seninf *seninf, unsigned int port,
-+		     unsigned int width, unsigned int height,
-+		     unsigned int pixel_mode, unsigned int cammux, u64 link_freq)
++static int shub_scp_event(struct notifier_block *nb, unsigned long event,
++			  void *data)
 +{
-+	void __iomem *base = seninf->base;
-+	void __iomem *mux = base + SENINF_CAMMUX(cammux);
-+	unsigned int input = port * 2;
-+	void __iomem *csi = base + SENINF_CSI2(input);
-+	u64 rate = link_freq * 2;
-+	unsigned long clock;
-+	u32 cycles;
++	struct shub *hub = container_of(nb, struct shub, nb);
++
++	if (event == MTK_SCP_EVENT_READY)
++		schedule_work(&hub->boot_work);
++	return NOTIFY_DONE;
++}
++
++static int shub_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	const struct shub_layout *l = device_get_match_data(dev);
++	struct resource res;
++	struct shub *hub;
 +	int ret;
 +
-+	if (port >= SENINF_NUM_PORTS || !link_freq || rate >= 2500000000ULL)
-+		return -EINVAL;
++	hub = devm_kzalloc(dev, sizeof(*hub), GFP_KERNEL);
++	if (!hub)
++		return -ENOMEM;
++	hub->dev = dev;
++	hub->layout = l;
 +
-+	ret = pm_runtime_resume_and_get(seninf->dev);
-+	if (ret < 0)
++	hub->scp = mtk_tinysys_scp_get(dev);
++	if (IS_ERR(hub->scp))
++		return dev_err_probe(dev, PTR_ERR(hub->scp), "no SCP\n");
++
++	ret = of_reserved_mem_region_to_resource(dev->of_node, 0, &res);
++	if (ret)
++		return dev_err_probe(dev, ret, "no memory-region\n");
++	hub->shm_phys = res.start;
++	hub->shm_size = resource_size(&res);
++	if (hub->shm_size < l->ofs[SHUB_SHM_NUM - 1] + l->size[SHUB_SHM_NUM - 1])
++		return dev_err_probe(dev, -EINVAL, "memory-region too small\n");
++	hub->shm = devm_memremap(dev, res.start, hub->shm_size, MEMREMAP_WC);
++	if (IS_ERR(hub->shm))
++		return PTR_ERR(hub->shm);
++
++	mutex_init(&hub->comm_lock);
++	init_completion(&hub->ack_done);
++	init_completion(&hub->ready_done);
++	init_completion(&hub->list_done);
++	spin_lock_init(&hub->fifo_lock);
++	INIT_KFIFO(hub->wp_fifo);
++	INIT_WORK(&hub->boot_work, shub_boot_work);
++	INIT_WORK(&hub->data_work, shub_data_work);
++	platform_set_drvdata(pdev, hub);
++
++	ret = mtk_tinysys_scp_ipi_register(hub->scp, MTK_SCP_IPI_IN_SENSOR_CTRL,
++					   shub_handle_ack, hub);
++	if (ret)
 +		return ret;
-+	ret = clk_prepare_enable(seninf->core);
++	ret = mtk_tinysys_scp_ipi_register(hub->scp,
++					   MTK_SCP_IPI_IN_SENSOR_NOTIFY,
++					   shub_handle_notify, hub);
 +	if (ret)
-+		goto suspend;
-+	ret = clk_prepare_enable(seninf->timing);
-+	if (ret)
-+		goto disable_core;
-+	ret = clk_prepare_enable(seninf->port_clks[port].clk);
-+	if (ret)
-+		goto disable_timing;
++		goto unregister_ctrl;
 +
-+	clock = clk_get_rate(seninf->port_clks[port].clk);
-+	cycles = div64_u64(64ULL * clock, rate) + 1;
-+	seninf_update(base + SENINF_CSI2_CTRL(input), SENINF_CSI2_RESET,
-+		      SENINF_CSI2_RESET);
-+	udelay(1);
-+	seninf_update(base + SENINF_CSI2_CTRL(input), SENINF_CSI2_RESET, 0);
-+	writel(0, csi + CSI2_EN);
-+	writel(CSI2_OPT_ECC_ENABLE | CSI2_OPT_BYTE_TO_PIXEL |
-+	       CSI2_OPT_IMAGE_ENABLE | CSI2_OPT_FIFO_PUSH_ENABLE, csi + CSI2_OPT);
-+	writel(0, csi + CSI2_HDR);
-+	writel(FIELD_PREP(CSI2_RESYNC_DMY_CNT, 3) |
-+	       FIELD_PREP(CSI2_RESYNC_DMY_CYCLE, cycles) |
-+	       FIELD_PREP(CSI2_RESYNC_DMY_EN, 15) | 0x106, csi + CSI2_RESYNC);
-+	writel(FIELD_PREP(CSI2_DI_DT, MIPI_CSI2_DT_RAW10) |
-+	       CSI2_DI_DT_INTERLEAVE | CSI2_DI_VC_INTERLEAVE, csi + CSI2_DI0);
-+	writel(CSI2_DI0_ENABLE, csi + CSI2_CH0);
-+	writel(CSI2_DEBUG_PACKET_COUNT, csi + CSI2_DEBUG);
-+	writel(U32_MAX, csi + CSI2_IRQ_STATUS);
-+	seninf_update(base + SENINF_TOP_PHY(port),
-+		      SENINF_TOP_DPHY_EN | SENINF_TOP_CPHY_EN | SENINF_TOP_SPLIT_MODE,
-+		      SENINF_TOP_DPHY_EN);
-+	seninf_dphy_config(seninf->rx + rx_offsets[port], clock, rate);
-+	writel(0xf, csi + CSI2_EN);
-+	seninf_update(base + SENINF_CSI2_CTRL(input), SENINF_CSI2_ENABLE,
-+		      SENINF_CSI2_ENABLE);
-+	writel(SENINF_EN, base + SENINF_CTRL(input));
++	hub->nb.notifier_call = shub_scp_event;
++	ret = mtk_tinysys_scp_register_notifier(hub->scp, &hub->nb);
++	if (!ret)
++		return 0;
 +
-+	writel(SENINF_MUX1_ENABLE, base + SENINF_MUX1_CTRL);
-+	writel(SENINF_MUX_FIFO_ENABLE | FIELD_PREP(SENINF_MUX_PIX_MODE, pixel_mode) |
-+	       SENINF_MUX_CHAN0, base + SENINF_MUX1_SOURCE);
-+	writel(SENINF_MUX1_ENABLE | SENINF_MUX1_RESET, base + SENINF_MUX1_CTRL);
-+	udelay(1);
-+	writel(SENINF_MUX1_ENABLE, base + SENINF_MUX1_CTRL);
-+	seninf_update(base + SENINF_TOP_MUX, SENINF_TOP_MUX_INPUT,
-+		      FIELD_PREP(SENINF_TOP_MUX_INPUT, input));
-+	writel(FIELD_PREP(CAMMUX_DT, MIPI_CSI2_DT_RAW10) |
-+	       CAMMUX_DT_ENABLE | CAMMUX_VC_ENABLE, mux + CAMMUX_OPT);
-+	writel(height << 16 | width, mux + CAMMUX_EXPECTED);
-+	writel(CAMMUX_CHECK | CAMMUX_ENABLE |
-+	       FIELD_PREP(CAMMUX_PIX_MODE, pixel_mode), mux + CAMMUX_CTRL);
-+	return 0;
-+
-+disable_timing:
-+	clk_disable_unprepare(seninf->timing);
-+disable_core:
-+	clk_disable_unprepare(seninf->core);
-+suspend:
-+	pm_runtime_put(seninf->dev);
++	mtk_tinysys_scp_ipi_unregister(hub->scp, MTK_SCP_IPI_IN_SENSOR_NOTIFY);
++unregister_ctrl:
++	mtk_tinysys_scp_ipi_unregister(hub->scp, MTK_SCP_IPI_IN_SENSOR_CTRL);
++	cancel_work_sync(&hub->data_work);
 +	return ret;
 +}
 +
-+void mtk_seninf_stop(struct mtk_seninf *seninf, unsigned int port,
-+		     unsigned int cammux)
++static void shub_remove(struct platform_device *pdev)
 +{
-+	void __iomem *base = seninf->base;
-+	void __iomem *rx = seninf->rx + rx_offsets[port];
-+	void __iomem *csi = base + SENINF_CSI2(port * 2);
-+	void __iomem *mux = base + SENINF_CAMMUX(cammux);
-+
-+	dev_dbg(seninf->dev,
-+		"CSI%u packets %08x status %08x opt %08x last %08x line/frame %08x, cammux %08x size %08x\n",
-+		port, readl(csi + CSI2_PACKET_COUNT), readl(csi + CSI2_IRQ_STATUS),
-+		readl(csi + CSI2_OPT), readl(csi + CSI2_LAST_PACKET),
-+		readl(csi + CSI2_LINE_FRAME),
-+		readl(mux + CAMMUX_IRQ_STATUS), readl(mux + CAMMUX_MEASURED));
-+	dev_dbg(seninf->dev, "mux top %08x, control %08x, source %08x, status %08x, cammux control %08x option %08x\n",
-+		readl(base + SENINF_TOP_MUX), readl(base + SENINF_MUX1_CTRL),
-+		readl(base + SENINF_MUX1_SOURCE), readl(base + SENINF_MUX1_IRQ_STATUS),
-+		readl(mux + CAMMUX_CTRL), readl(mux + CAMMUX_OPT));
-+	writel(0, mux + CAMMUX_CTRL);
-+	writel(0, base + SENINF_MUX1_CTRL);
-+	writel(0, base + SENINF_CTRL(port * 2));
-+	seninf_update(base + SENINF_CSI2_CTRL(port * 2), SENINF_CSI2_ENABLE, 0);
-+	writel(0, csi + CSI2_EN);
-+	writel(0, rx + 0x2000 + DPHY_LANE_ENABLE);
-+	seninf_rx_power(rx, false);
-+	seninf_rx_power(rx + 0x1000, false);
-+	clk_disable_unprepare(seninf->port_clks[port].clk);
-+	clk_disable_unprepare(seninf->timing);
-+	clk_disable_unprepare(seninf->core);
-+	pm_runtime_put(seninf->dev);
-+}
-+
-+struct mtk_seninf *mtk_seninf_get(struct device *consumer)
-+{
-+	struct device_node *of_node;
-+	struct platform_device *pdev;
-+	struct mtk_seninf *seninf;
-+
-+	of_node = of_graph_get_remote_node(consumer->of_node, 0, 0);
-+	if (!of_node)
-+		return ERR_PTR(-ENODEV);
-+	pdev = of_find_device_by_node(of_node);
-+	of_node_put(of_node);
-+	if (!pdev)
-+		return ERR_PTR(-EPROBE_DEFER);
-+
-+	seninf = platform_get_drvdata(pdev);
-+	if (!seninf || !device_link_add(consumer, &pdev->dev, DL_FLAG_AUTOREMOVE_CONSUMER))
-+		seninf = ERR_PTR(-EPROBE_DEFER);
-+	put_device(&pdev->dev);
-+	return seninf;
-+}
-+
-+struct device *mtk_seninf_dev(struct mtk_seninf *seninf)
-+{
-+	return seninf->dev;
-+}
-+
-+static int mtk_seninf_probe(struct platform_device *pdev)
-+{
-+	static const char * const port_names[SENINF_NUM_PORTS] = {
-+		"csi0", "csi1", "csi2", "csi3", "csi4", "csi5",
-+	};
-+	struct device *dev = &pdev->dev;
-+	struct mtk_seninf *seninf;
++	struct shub *hub = platform_get_drvdata(pdev);
 +	unsigned int i;
-+	int ret;
 +
-+	seninf = devm_kzalloc(dev, sizeof(*seninf), GFP_KERNEL);
-+	if (!seninf)
-+		return -ENOMEM;
-+	seninf->dev = dev;
-+	seninf->base = devm_platform_ioremap_resource_byname(pdev, "seninf");
-+	if (IS_ERR(seninf->base))
-+		return PTR_ERR(seninf->base);
-+	seninf->rx = devm_platform_ioremap_resource_byname(pdev, "rx");
-+	if (IS_ERR(seninf->rx))
-+		return PTR_ERR(seninf->rx);
-+	seninf->core = devm_clk_get(dev, "seninf");
-+	if (IS_ERR(seninf->core))
-+		return dev_err_probe(dev, PTR_ERR(seninf->core), "failed to get core clock\n");
-+	seninf->timing = devm_clk_get(dev, "camtm");
-+	if (IS_ERR(seninf->timing))
-+		return dev_err_probe(dev, PTR_ERR(seninf->timing), "failed to get timing clock\n");
-+	for (i = 0; i < SENINF_NUM_PORTS; i++)
-+		seninf->port_clks[i].id = port_names[i];
-+	ret = devm_clk_bulk_get(dev, SENINF_NUM_PORTS, seninf->port_clks);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to get CSI clocks\n");
-+	ret = devm_pm_runtime_enable(dev);
-+	if (ret)
-+		return ret;
-+	platform_set_drvdata(pdev, seninf);
-+	return 0;
++	mtk_tinysys_scp_unregister_notifier(hub->scp, &hub->nb);
++	mtk_tinysys_scp_ipi_unregister(hub->scp, MTK_SCP_IPI_IN_SENSOR_NOTIFY);
++	mtk_tinysys_scp_ipi_unregister(hub->scp, MTK_SCP_IPI_IN_SENSOR_CTRL);
++	cancel_work_sync(&hub->boot_work);
++	cancel_work_sync(&hub->data_work);
++	for (i = 0; i < SHUB_TYPE_COUNT; i++)
++		if (hub->sensor[i])
++			cancel_delayed_work_sync(&hub->sensor[i]->idle_work);
 +}
 +
-+static const struct of_device_id mtk_seninf_of_match[] = {
-+	{ .compatible = "mediatek,mt6983-seninf" },
++static const struct of_device_id shub_of_match[] = {
++	{ .compatible = "mediatek,mt6983-scp-sensorhub", .data = &mt6983_layout },
 +	{ }
 +};
-+MODULE_DEVICE_TABLE(of, mtk_seninf_of_match);
++MODULE_DEVICE_TABLE(of, shub_of_match);
 +
-+struct platform_driver mtk_seninf_driver = {
-+	.probe = mtk_seninf_probe,
++static struct platform_driver shub_driver = {
++	.probe = shub_probe,
++	.remove = shub_remove,
 +	.driver = {
-+		.name = "mtk-isp7-seninf",
-+		.of_match_table = mtk_seninf_of_match,
++		.name = "mtk-scp-sensorhub",
++		.of_match_table = shub_of_match,
 +	},
 +};
-diff --git a/drivers/media/platform/mediatek/isp7/mtk-isp7.h b/drivers/media/platform/mediatek/isp7/mtk-isp7.h
-new file mode 100644
-index 000000000000..9f4c36581b84
---- /dev/null
-+++ b/drivers/media/platform/mediatek/isp7/mtk-isp7.h
-@@ -0,0 +1,21 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+#ifndef __MTK_ISP7_H__
-+#define __MTK_ISP7_H__
++module_platform_driver(shub_driver);
 +
-+struct device;
-+struct mtk_seninf;
-+struct platform_driver;
-+
-+#define SENINF_NUM_PORTS 6
-+
-+extern struct platform_driver mtk_seninf_driver;
-+
-+struct mtk_seninf *mtk_seninf_get(struct device *consumer);
-+struct device *mtk_seninf_dev(struct mtk_seninf *seninf);
-+int mtk_seninf_start(struct mtk_seninf *seninf, unsigned int port,
-+		     unsigned int width, unsigned int height,
-+		     unsigned int pixel_mode, unsigned int cammux, u64 link_freq);
-+void mtk_seninf_stop(struct mtk_seninf *seninf, unsigned int port,
-+		     unsigned int cammux);
-+
-+#endif
++MODULE_DESCRIPTION("MediaTek SCP sensor hub IIO driver");
++MODULE_LICENSE("GPL");
 
 -- 
 2.56.1
