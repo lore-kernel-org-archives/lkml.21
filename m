@@ -1,80 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797201468;
-	b=xvsZjixzsoqSH+9PTWHHAExT/PS0VBgLATKKcseNqidaSKN2leWSkxKu0ceQz2dBoeWA
-	 MVjEHzpP1TS7gFFmQCGyC1cnXX3khQF9+bHtTxXF8J5JdI0jNxKx15UoDMkNGtdrqGYSh
-	 oME/UZ8oiln1aMouA7dqcEpNuVb4QpNOdDaFnHhTNQDJ13jl5yEtYprSAtAj1tvh2RfEv
-	 iPb/ir+5xxR3QkhxQQ+gsGyHaWCg5ycU7+4oKjGHo7hYVof2aXDVtgUgbg8LzbanZ1XhS
-	 Bt3zJUAXoEmAkwUOiKiaokrLL7lSCzTp1PUrn23NdQvUGeV/8Kr+WHAa7GY5+cSs86A==
+	t=1797201610;
+	b=t8LND8OkF4cZFqG3pfAQdgNZVDksdRfXvx+YSq454bgf1lIqimI38A555ifCY8mL6w3L
+	 dzVDf8Rkrrmkwnv9EvWpTEoruoc8rC+sanmNmZDHv+8KkwbYXe6YtjbXRV+X6Bi5ssB/s
+	 U5nxUoMjdqHi5Zftk3U1Bibp2/uiGHYBvZ5eq0T947zo7CaN4qsZIwDkPxUbKMCTaxUVB
+	 /ISwS5Js6mrwa0KYvLnWWRFre1eJmL9NJ5otU4GKX+e8NilxqxdEC8v5yZDFYU3U5yKBs
+	 uKyxkSRxwoV5xZc9ijQwkrggNyncx8NIAmzFx18mUWA9hhPRP9k6mXqlzJldfPYzvIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797201468;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=Hsq/Eqabfua7WKOZjKc1lDuX2znpN/kvygseYa6PjV0=;
-	b=4lgH2MyACixDN3Q0BEQSXAyJZYpcJQbcu81v2Jsd56wgDuGx+sRR23TBwVKn+M9YP0C0
-	 bfM9I/rsXQTiL5ARYG5lRm/H3X8+rzO4hsCib8sEtuHjvy6ESyb6m9TuQLSmfrQr33vUK
-	 +RJsG1uAVO1f0ED4S8yZHp5VtYUsOdJWi5gJRrd/XVuKXukcm9+R5UW7FyUxTZtxl5pz/
-	 kQw5bBwrKLqdHLvMLaE0srEt7iOXHVZs9QdtpLI34EPng5qFfxZTC/yoCnk9pI1Vt4zjZ
-	 anENBtDOovzM+PtIc0RXv/sLUGQxzLG2aiNym4ysjrAO3c3CXWeTPPaO+j0d+/HHutQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797201610;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=U+0sP0lcrG86jdNg+ENWRxn872e9Z2ZnN1l2CYLqc3k=;
+	b=fjvaaT1h8BspMBXcZ1+WDmr1hTRPB1ennsURqcfL85CW3RYPOFrDT0fBPdjff6sixUn3
+	 tbWf/O3yXrjhWrdk1G4lUfp4x5+zE4Qi8yqx/QP2dH5yZKOc5gmUdpy4annj0/PaXHqHw
+	 4S5bnOSZDutqyJBMPkIm4BQecgSk5HRE9SyLYSngagmcMuTzp2O9HUSZKIn1h8bWTcB8f
+	 Kc5c4rBCqdiys2IeWHA7OILFOp0llW4y1MvxAqj8KkZvKjIBixkjb0CwOquSdq0GeymoV
+	 wN7ZboOvP09IJgqxfNgRa6YYvQAzjQqyuTVDUMqmGrQmfawt7R4mHny4OAbVrCgi96w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qBGBs3MI;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=F7cdbxHo;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B630606A31D;
-	Sun, 13 Dec 2026 22:37:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B630606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8D87606A31D;
+	Sun, 13 Dec 2026 22:40:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8D87606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qBGBs3MI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Hs
-	q/Eqabfua7WKOZjKc1lDuX2znpN/kvygseYa6PjV0=; b=qBGBs3MIpVkTLkm/RY
-	wPbdTxJg7OiIHfH8fCOGp5KU1UVhPDVHVpeFLUGAbFTU07pVL0h8fyc11DFgUXXw
-	6ANuUx/Ef3uN+u7W8qObvl5V5fcuvPkJXBzZ3wBMKnko9ujucxfU8JXbjU+Lgntw
-	Y6jBV6Dn24O2DANtzxGJk4IME=
-Received: from localhost (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3v9X8HR9rE49_Pg--.65338S4;
-	Mon, 14 Dec 2026 06:36:47 +0800 (CST)
-From: Yong Zhang <zy349931@163.com>
-To: robin.clark@oss.qualcomm.com,
-	lumag@kernel.org,
-	andersson@kernel.org,
-	konradybcio@kernel.org,
-	sboyd@kernel.org
-Cc: dmitry.baryshkov@oss.qualcomm.com,
-	abhinav.kumar@linux.dev,
-	jesszhan0024@gmail.com,
-	sean@poorly.run,
-	marijn.suijten@somainline.org,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	abelvesa@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yong Zhang <zy349931@163.com>
-Subject: [PATCH v4 2/3] arm64: dts: qcom: reparent the DSI link clocks at runtime
-Date: Mon, 14 Dec 2026 06:36:42 +0800
-Message-ID: <20261213223643.15250-3-zy349931@163.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213223643.15250-1-zy349931@163.com>
-References: <20261213223643.15250-1-zy349931@163.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=F7cdbxHo
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 145BF1A1A8A;
+	Sun, 13 Dec 2026 22:40:07 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id CBD3E60887;
+	Sun, 13 Dec 2026 22:40:06 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 85C0211ED2ACB;
+	Sun, 13 Dec 2026 23:39:58 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797201605; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=U+0sP0lcrG86jdNg+ENWRxn872e9Z2ZnN1l2CYLqc3k=;
+	b=F7cdbxHozzX+jNY0cDhhoV/FH6Tu0mcTh/VQEuxP/tAPDZjm7f92mDN2kRjCv5dJELzLjW
+	fcDXwixUT/eljwRqkYJB8iCEjRJtaGlSsVMkOISI++vzmjw7eFzrNWCE+CjG4qgGuPcd8J
+	rSGxwRIAvqIrSUhX7gzfGoYwpzNld4WoiZZyl+piZ+BBC/1DlZlUfXXr4ufUAF0Obi1N5r
+	t7UXMVTSsdN0I2cZcGt+VgxTErgBGQY0X6A3cVR9JbREokuCIPvuzwzTTOU4y22NfT14uS
+	BBqxVWXI5VJDS2bfXUJhatO2QcfdcWIpzEVJfquPrNS+PWx0HNpxvXii4JZbJg==
+Date: Sun, 13 Dec 2026 23:39:58 +0100
+From: Alexandre Belloni <alexandre.belloni@bootlin.com>
+To: venkat.yadlapati@yahoo.com
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Eddie Huang <eddie.huang@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>, Lee Jones <lee@kernel.org>,
+	linux-rtc@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, mfd@lists.linux.dev,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH 3/4] rtc: mt6397: Add a year offset and alarm quirks
+Message-ID: <20261213223958f0b42b34@mail.local>
+References: <20261213-aries-rtc-v1-0-f47b95696e4f@yahoo.com>
+ <20261213-aries-rtc-v1-3-f47b95696e4f@yahoo.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,256 +75,186 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3v9X8HR9rE49_Pg--.65338S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Ary5ArykZFW5ZFWxJF43ZFb_yoW3CF45pF
-	y7Ca1agws2va4Ygry2yrnrJry8X3s7Ka48Jasrury8AayDAFykWrZrKFn2ga4qkr1kZ3y7
-	XFy5JF1xJrWrZ3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zi-eOAUUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6QAqL2sfHgDuMAAA3Y
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213-aries-rtc-v1-3-f47b95696e4f@yahoo.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-The DISPCC byte and pixel RCGs are reparented at runtime now, after the
-DSI PHY PLLs have been enabled, because the mux update cannot complete
-while the PLLs are off.  Drop the assigned-clock-parents from the DSI
-nodes of sm8550, sm8650 and sar2130p and pass the PHY PLL clocks and the
-RCG clocks to the DSI host instead.
+On 13/12/2026 14:04:17+0530, Venkat Yadlapati via B4 Relay wrote:
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> 
+> The MT6685 RTC differs from the MT6397 family in a few ways:
+> - its year counter starts in 1968, as set by the vendor software that may
+>   share it, instead of 1900;
+> - the alarm status in BBPU must be reset before the next alarm can fire;
+> - in one-shot mode, the alarm enable is cleared before the alarm
+>   interrupt status latches, so the alarm never raises an interrupt.
+> 
+> Add SoC data for these.
+> 
+> No functional change for the existing PMICs.
+> 
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> ---
+>  drivers/rtc/rtc-mt6397.c       | 49 ++++++++++++++++++++++++++++++++++--------
+>  include/linux/mfd/mt6397/rtc.h | 11 ++++++++++
+>  2 files changed, 51 insertions(+), 9 deletions(-)
+> 
+> diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
+> index 5bac0836f4fe..840617635640 100644
+> --- a/drivers/rtc/rtc-mt6397.c
+> +++ b/drivers/rtc/rtc-mt6397.c
+> @@ -38,6 +38,21 @@ static int mtk_rtc_write_trigger(struct mt6397_rtc *rtc)
+>  	return ret;
+>  }
+>  
+> +static int mtk_rtc_reset_alarm_status(struct mt6397_rtc *rtc)
+> +{
+> +	int ret;
+> +
+> +	if (!rtc->data->reset_alarm_status)
+> +		return 0;
+> +
+> +	ret = regmap_write(rtc->regmap, rtc->addr_base + RTC_BBPU,
+> +			   RTC_BBPU_KEY | RTC_BBPU_PWREN | RTC_BBPU_RESET_AL);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return mtk_rtc_write_trigger(rtc);
+> +}
+> +
+>  static irqreturn_t mtk_rtc_irq_handler_thread(int irq, void *data)
+>  {
+>  	struct mt6397_rtc *rtc = data;
+> @@ -52,6 +67,7 @@ static irqreturn_t mtk_rtc_irq_handler_thread(int irq, void *data)
+>  		if (regmap_write(rtc->regmap, rtc->addr_base + RTC_IRQ_EN,
+>  				 irqen) == 0)
+>  			mtk_rtc_write_trigger(rtc);
+> +		mtk_rtc_reset_alarm_status(rtc);
+>  		mutex_unlock(&rtc->lock);
+>  
+>  		return IRQ_HANDLED;
+> @@ -78,7 +94,7 @@ static int __mtk_rtc_read_time(struct mt6397_rtc *rtc,
+>  	tm->tm_mday = data[RTC_OFFSET_DOM];
+>  	tm->tm_wday = data[RTC_OFFSET_DOW];
+>  	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_TC_MTH_MASK;
+> -	tm->tm_year = data[RTC_OFFSET_YEAR];
+> +	tm->tm_year = data[RTC_OFFSET_YEAR] + rtc->data->year_offset;
 
-The bonded dual-DSI board that pointed the slave's link clocks at the
-master PHY (sm8650-ayaneo-pocket-s2) provides the master PHY PLL clocks
-for its slave host now, which the DSI driver picks up through the
-per-host clocks.
+No, use start-year in your device tree.
 
-Tested on the Xiaomi Pad 6S Pro (sm8550): the display and its clocks
-work as before.
+>  
+>  	ret = regmap_read(rtc->regmap, rtc->addr_base + RTC_TC_SEC, sec);
+>  exit:
+> @@ -120,7 +136,7 @@ static int mtk_rtc_set_time(struct device *dev, struct rtc_time *tm)
+>  	data[RTC_OFFSET_DOM] = tm->tm_mday;
+>  	data[RTC_OFFSET_DOW] = tm->tm_wday;
+>  	data[RTC_OFFSET_MTH] = tm->tm_mon;
+> -	data[RTC_OFFSET_YEAR] = tm->tm_year;
+> +	data[RTC_OFFSET_YEAR] = tm->tm_year - rtc->data->year_offset;
+>  
+>  	mutex_lock(&rtc->lock);
+>  	ret = regmap_bulk_write(rtc->regmap, rtc->addr_base + RTC_TC_SEC,
+> @@ -166,7 +182,8 @@ static int mtk_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *alm)
+>  	tm->tm_hour = data[RTC_OFFSET_HOUR] & RTC_AL_HOU_MASK;
+>  	tm->tm_mday = data[RTC_OFFSET_DOM] & RTC_AL_DOM_MASK;
+>  	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_AL_MTH_MASK;
+> -	tm->tm_year = data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK;
+> +	tm->tm_year = (data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK) +
+> +		      rtc->data->year_offset;
+>  
+>  	tm->tm_mon--;
+>  
+> @@ -202,7 +219,8 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
+>  	data[RTC_OFFSET_MTH] = ((data[RTC_OFFSET_MTH] & ~(RTC_AL_MTH_MASK)) |
+>  				(tm->tm_mon & RTC_AL_MTH_MASK));
+>  	data[RTC_OFFSET_YEAR] = ((data[RTC_OFFSET_YEAR] & ~(RTC_AL_YEA_MASK)) |
+> -				(tm->tm_year & RTC_AL_YEA_MASK));
+> +				((tm->tm_year - rtc->data->year_offset) &
+> +				 RTC_AL_YEA_MASK));
+>  
+>  	if (alm->enabled) {
+>  		ret = regmap_bulk_write(rtc->regmap,
+> @@ -217,7 +235,8 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
+>  		ret = regmap_update_bits(rtc->regmap,
+>  					 rtc->addr_base + RTC_IRQ_EN,
+>  					 RTC_IRQ_EN_ONESHOT_AL,
+> -					 RTC_IRQ_EN_ONESHOT_AL);
+> +					 rtc->data->alarm_no_oneshot ?
+> +					 RTC_IRQ_EN_AL : RTC_IRQ_EN_ONESHOT_AL);
+>  		if (ret < 0)
+>  			goto exit;
+>  	} else {
+> @@ -385,6 +404,10 @@ static int mtk_rtc_probe(struct platform_device *pdev)
+>  	rtc->regmap = mt6397_chip->regmap;
+>  	mutex_init(&rtc->lock);
+>  
+> +	ret = mtk_rtc_reset_alarm_status(rtc);
+> +	if (ret)
+> +		return dev_err_probe(&pdev->dev, ret, "Failed to reset the alarm status\n");
+> +
+>  	platform_set_drvdata(pdev, rtc);
+>  
+>  	rtc->rtc_dev = devm_rtc_allocate_device(&pdev->dev);
+> @@ -405,10 +428,18 @@ static int mtk_rtc_probe(struct platform_device *pdev)
+>  	device_init_wakeup(&pdev->dev, true);
+>  
+>  	rtc->rtc_dev->ops = &mtk_rtc_ops;
+> -	rtc->rtc_dev->range_min = RTC_TIMESTAMP_BEGIN_1900;
+> -	rtc->rtc_dev->range_max = mktime64(2027, 12, 31, 23, 59, 59);
+> -	rtc->rtc_dev->start_secs = mktime64(1968, 1, 2, 0, 0, 0);
+> -	rtc->rtc_dev->set_start_time = true;
+> +	if (rtc->data->year_offset) {
+> +		/* 7 bit year counter starting in 1900 + year_offset */
+> +		rtc->rtc_dev->range_min = mktime64(1900 + rtc->data->year_offset,
+> +						   1, 1, 0, 0, 0);
+> +		rtc->rtc_dev->range_max = mktime64(1900 + rtc->data->year_offset + 127,
+> +						   12, 31, 23, 59, 59);
+> +	} else {
+> +		rtc->rtc_dev->range_min = RTC_TIMESTAMP_BEGIN_1900;
+> +		rtc->rtc_dev->range_max = mktime64(2027, 12, 31, 23, 59, 59);
+> +		rtc->rtc_dev->start_secs = mktime64(1968, 1, 2, 0, 0, 0);
+> +		rtc->rtc_dev->set_start_time = true;
+> +	}
+>  
+>  	ret = devm_rtc_register_device(rtc->rtc_dev);
+>  	if (ret)
+> diff --git a/include/linux/mfd/mt6397/rtc.h b/include/linux/mfd/mt6397/rtc.h
+> index 0f43ae61af52..019e473d6b09 100644
+> --- a/include/linux/mfd/mt6397/rtc.h
+> +++ b/include/linux/mfd/mt6397/rtc.h
+> @@ -15,6 +15,8 @@
+>  #include <linux/rtc.h>
+>  
+>  #define RTC_BBPU               0x0000
+> +#define RTC_BBPU_PWREN         BIT(0)
+> +#define RTC_BBPU_RESET_AL      BIT(3)
+>  #define RTC_BBPU_CBUSY         BIT(6)
+>  #define RTC_BBPU_KEY            (0x43 << 8)
+>  
+> @@ -80,6 +82,15 @@ struct mtk_rtc_spare {
+>  
+>  struct mtk_rtc_data {
+>  	u32                     wrtgr;
+> +	/* Years between 1900 and the year 0 of the hardware, if not handled by the core */
+> +	int                     year_offset;
+> +	/* The alarm status in BBPU must be reset before the next alarm */
+> +	bool                    reset_alarm_status;
+> +	/*
+> +	 * In one-shot mode the alarm enable is cleared before the alarm
+> +	 * interrupt status is latched, so no interrupt is ever raised
+> +	 */
+> +	bool                    alarm_no_oneshot;
+>  	/* Spare bytes, if not the ones of the alarm registers */
+>  	const struct mtk_rtc_spare *spares;
+>  	unsigned int            num_spares;
+> 
+> -- 
+> 2.56.1
+> 
+> 
 
-Signed-off-by: Yong Zhang <zy349931@163.com>
----
- arch/arm64/boot/dts/qcom/sar2130p.dtsi        | 32 ++++++++++++-------
- arch/arm64/boot/dts/qcom/sm8550.dtsi          | 32 ++++++++++++-------
- .../boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts | 15 +++++++--
- arch/arm64/boot/dts/qcom/sm8650.dtsi          | 32 ++++++++++++-------
- 4 files changed, 73 insertions(+), 38 deletions(-)
-
-diff --git a/arch/arm64/boot/dts/qcom/sar2130p.dtsi b/arch/arm64/boot/dts/qcom/sar2130p.dtsi
-index cc4077005..60f99ae21 100644
---- a/arch/arm64/boot/dts/qcom/sar2130p.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sar2130p.dtsi
-@@ -2228,20 +2228,24 @@ mdss_dsi0: dsi@ae94000 {
- 					 <&dispcc DISP_CC_MDSS_PCLK0_CLK>,
- 					 <&dispcc DISP_CC_MDSS_ESC0_CLK>,
- 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
--					 <&gcc GCC_DISP_HF_AXI_CLK>;
-+					 <&gcc GCC_DISP_HF_AXI_CLK>,
-+					 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
-+					 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
-+					 <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
-+					 <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
- 				clock-names = "byte",
- 					      "byte_intf",
- 					      "pixel",
- 					      "core",
- 					      "iface",
--					      "bus";
-+					      "bus",
-+					      "dsi_pll_pixel",
-+					      "dsi_pll_byte",
-+					      "byte_src",
-+					      "pixel_src";
- 
- 				power-domains = <&rpmhpd RPMHPD_MMCX>;
- 
--				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
--						  <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
--				assigned-clock-parents = <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
--							 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
- 
- 				operating-points-v2 = <&mdss_dsi_opp_table>;
- 
-@@ -2324,20 +2328,24 @@ mdss_dsi1: dsi@ae96000 {
- 					 <&dispcc DISP_CC_MDSS_PCLK1_CLK>,
- 					 <&dispcc DISP_CC_MDSS_ESC1_CLK>,
- 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
--					 <&gcc GCC_DISP_HF_AXI_CLK>;
-+					 <&gcc GCC_DISP_HF_AXI_CLK>,
-+					 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>,
-+					 <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
-+					 <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
-+					 <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
- 				clock-names = "byte",
- 					      "byte_intf",
- 					      "pixel",
- 					      "core",
- 					      "iface",
--					      "bus";
-+					      "bus",
-+					      "dsi_pll_pixel",
-+					      "dsi_pll_byte",
-+					      "byte_src",
-+					      "pixel_src";
- 
- 				power-domains = <&rpmhpd RPMHPD_MMCX>;
- 
--				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
--						  <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
--				assigned-clock-parents = <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
--							 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>;
- 
- 				operating-points-v2 = <&mdss_dsi_opp_table>;
- 
-diff --git a/arch/arm64/boot/dts/qcom/sm8550.dtsi b/arch/arm64/boot/dts/qcom/sm8550.dtsi
-index 03f6d40ed..0b4d3abd6 100644
---- a/arch/arm64/boot/dts/qcom/sm8550.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm8550.dtsi
-@@ -4294,20 +4294,24 @@ mdss_dsi0: dsi@ae94000 {
- 					 <&dispcc DISP_CC_MDSS_PCLK0_CLK>,
- 					 <&dispcc DISP_CC_MDSS_ESC0_CLK>,
- 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
--					 <&gcc GCC_DISP_HF_AXI_CLK>;
-+					 <&gcc GCC_DISP_HF_AXI_CLK>,
-+					 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
-+					 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
-+					 <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
-+					 <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
- 				clock-names = "byte",
- 					      "byte_intf",
- 					      "pixel",
- 					      "core",
- 					      "iface",
--					      "bus";
-+					      "bus",
-+					      "dsi_pll_pixel",
-+					      "dsi_pll_byte",
-+					      "byte_src",
-+					      "pixel_src";
- 
- 				power-domains = <&rpmhpd RPMHPD_MMCX>;
- 
--				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
--						  <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
--				assigned-clock-parents = <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
--							 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
- 
- 				operating-points-v2 = <&mdss_dsi_opp_table>;
- 
-@@ -4389,20 +4393,24 @@ mdss_dsi1: dsi@ae96000 {
- 					 <&dispcc DISP_CC_MDSS_PCLK1_CLK>,
- 					 <&dispcc DISP_CC_MDSS_ESC1_CLK>,
- 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
--					 <&gcc GCC_DISP_HF_AXI_CLK>;
-+					 <&gcc GCC_DISP_HF_AXI_CLK>,
-+					 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>,
-+					 <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
-+					 <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
-+					 <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
- 				clock-names = "byte",
- 					      "byte_intf",
- 					      "pixel",
- 					      "core",
- 					      "iface",
--					      "bus";
-+					      "bus",
-+					      "dsi_pll_pixel",
-+					      "dsi_pll_byte",
-+					      "byte_src",
-+					      "pixel_src";
- 
- 				power-domains = <&rpmhpd RPMHPD_MMCX>;
- 
--				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
--						  <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
--				assigned-clock-parents = <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
--							 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>;
- 
- 				operating-points-v2 = <&mdss_dsi_opp_table>;
- 
-diff --git a/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts b/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts
-index 48fbf0650..cb4de399d 100644
---- a/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts
-@@ -1229,8 +1229,19 @@ &mdss_dsi0_phy {
- &mdss_dsi1 {
- 	vdda-supply = <&vreg_l3i_1p2>;
- 
--	assigned-clock-parents = <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
--				 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
-+	/*
-+	 * DSI1 is the slave, its link is clocked by the PHY PLLs of DSI0.
-+	 */
-+	clocks = <&dispcc DISP_CC_MDSS_BYTE1_CLK>,
-+		 <&dispcc DISP_CC_MDSS_BYTE1_INTF_CLK>,
-+		 <&dispcc DISP_CC_MDSS_PCLK1_CLK>,
-+		 <&dispcc DISP_CC_MDSS_ESC1_CLK>,
-+		 <&dispcc DISP_CC_MDSS_AHB_CLK>,
-+		 <&gcc GCC_DISP_HF_AXI_CLK>,
-+		 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
-+		 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
-+		 <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
-+		 <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
- 
- 	qcom,dual-dsi-mode;
- 	qcom,sync-dual-dsi;
-diff --git a/arch/arm64/boot/dts/qcom/sm8650.dtsi b/arch/arm64/boot/dts/qcom/sm8650.dtsi
-index 86fbb0fd6..c3af670d3 100644
---- a/arch/arm64/boot/dts/qcom/sm8650.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm8650.dtsi
-@@ -5771,18 +5771,22 @@ mdss_dsi0: dsi@ae94000 {
- 					 <&dispcc DISP_CC_MDSS_PCLK0_CLK>,
- 					 <&dispcc DISP_CC_MDSS_ESC0_CLK>,
- 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
--					 <&gcc GCC_DISP_HF_AXI_CLK>;
-+					 <&gcc GCC_DISP_HF_AXI_CLK>,
-+					 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
-+					 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
-+					 <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
-+					 <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
- 				clock-names = "byte",
- 					      "byte_intf",
- 					      "pixel",
- 					      "core",
- 					      "iface",
--					      "bus";
-+					      "bus",
-+					      "dsi_pll_pixel",
-+					      "dsi_pll_byte",
-+					      "byte_src",
-+					      "pixel_src";
- 
--				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
--						  <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
--				assigned-clock-parents = <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
--							 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
- 
- 				operating-points-v2 = <&mdss_dsi_opp_table>;
- 
-@@ -5868,18 +5872,22 @@ mdss_dsi1: dsi@ae96000 {
- 					 <&dispcc DISP_CC_MDSS_PCLK1_CLK>,
- 					 <&dispcc DISP_CC_MDSS_ESC1_CLK>,
- 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
--					 <&gcc GCC_DISP_HF_AXI_CLK>;
-+					 <&gcc GCC_DISP_HF_AXI_CLK>,
-+					 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>,
-+					 <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
-+					 <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
-+					 <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
- 				clock-names = "byte",
- 					      "byte_intf",
- 					      "pixel",
- 					      "core",
- 					      "iface",
--					      "bus";
-+					      "bus",
-+					      "dsi_pll_pixel",
-+					      "dsi_pll_byte",
-+					      "byte_src",
-+					      "pixel_src";
- 
--				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
--						  <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
--				assigned-clock-parents = <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
--							 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>;
- 
- 				operating-points-v2 = <&mdss_dsi_opp_table>;
- 
 -- 
-2.56.1
-
+Alexandre Belloni, co-owner and COO, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
