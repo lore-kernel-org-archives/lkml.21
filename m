@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797161120;
-	b=fLmL3l6gxrlFhiOM6hOnCxtc16tCpJJtqFgpxepw0QmU/6LhtsGPTtBAyTQyaAylcCHX
-	 yFgK8aX+bJ3P3CUaSKGgs6yAKuZHHzYAg0bZ6gn+KFshaa2v8IVPeOeo+y1o5p46+3NEK
-	 bSUcXhulFlVqXzc2OwNiqGl3F97FvXOpJReeUDyu/2ih4/sp+xmIL54kmeFPUa6jFdAiq
-	 XJlm8Q2+MGP28JVNE5Wz7M0EaiZj2ztZHaQ2yXBst6hNRHUwcy93HV2Aak7voB3w3IOGM
-	 QcoAg/qmv/GhLVJMccgZRe0sBR5LiD9is8VuVoSQdxXbPPbppR0pVlrkcwBTYGowg3w==
+	t=1797161116;
+	b=zMURb37WUtWYJU8w31BlY4ldUTa4+6UUyABFlF/7U8biH0bdql/dYFc3WnGkx9Jq/cC0
+	 csZm4xDaRviLG9kFRtSj3mCnj9xAQQUt2AqwKLc/SI3Obkk91SaZq/af7UQ/CfPMJz72g
+	 T1kNu561DSv90VjaSta5YKgH1PXfRGXXDAdVUkKpz2AAww3YtCyXBOkPuWQkkEBa62qTF
+	 97LNVfc1ztNsSmqa2Iatl2sPYfJAv93DKfeNV/2FSHRIPdG8rBV2+XxT8iisxg5gWmpbk
+	 8Snqg1G0S31AFTrlgsUBSfV70Rxo/P0GiYFZeRtopeuzW1Ayx+4WUnKKvRu9UsJzfNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797161120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797161116;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=QejjYcu5OHLFF9Kd3g5XtIaMErZGUBVF7h/gqY0ikCE=;
-	b=RX/vgmQ0YAo2e0cfefPTFuoKcMLLBlA30HFY7yZzw0KKLLGpvVwKYbDujpmQzNTHv9ZL
-	 1wM83pEdqWMNriU9P+LQnEu2vpDjkp6l8lZtpP2rlXEgc/BIDAJVlUjrf4A6mb6ytxHXI
-	 J1C2ZXa4sbCwitN85riMefGGzqyrxyNRVx085J18/HEjug4iwZ0hxVOrchClD1MZK7a2M
-	 +97PfliDzI7jZCX/ajF0E1L8kvaKFBTbd4kIqZ910iM2wp4yNdz0C6lwZkzLPEJbo2IAl
-	 mUFAx17tewAMe6UMLI6o8bCU4aRL8teakumxJWEKCd8IKN5ISJl7aKS8KJcBFllcqZQ==
+	bh=ALcQfPiaXPawRznZ9vx2KsLahZBCqxeLAD9BzjGVXok=;
+	b=wiLYr+mwcM+RYy55DB0pfKAX1aRSfC1XSoTbbzNvEz1j9t0Csr7wwnCDeofc3cesahEq
+	 nHCRI9V+qZV15iVY6ctE5t2XAKqv0sf1biGhQPDCW7CAKtI+9xbDYHJEXjSdFJbAdfkWf
+	 bWMatraP7Pnwly263F7JDcjzRBcFLezjsAmLMrjTVybwkJJUez2vIVWfr3cJlOBJDrK69
+	 VFpfyr934zPhpo6oXomFkDOoQNodV8lyCFD3B7mN1Qndecxm/Sn0YTO2L4D6LB733GC5D
+	 czF8olsn6+b1KlA84DQd6Y795vj6mOfhuWhtTDIXvkOdDJQPAmMal7zuLxO9gqFZltA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8805560A380E
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 11:25:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8805560A380E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1994B606A6B6
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 11:25:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1994B606A6B6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-491846221ffso1570393f8f.3
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 03:25:20 -0800 (PST)
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4aa5833c263so1808316f8f.2
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 03:25:16 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797161119; x=1797765919;
+        d=1e100.net; s=20260707; t=1797161115; x=1797765915;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QejjYcu5OHLFF9Kd3g5XtIaMErZGUBVF7h/gqY0ikCE=;
-        b=2LblmITyW+DwK8E6fqyA7cTsapI+ANsZRqAWfT4prPmzL9c3Eh3j4diBJFYvBoTSy7
-         NQbn8XxOd1xaiCrzwVFIpiGKNnCLhSDyWAH3OHLLyMtS8WZbFKnLDx0TwdNu2xTHenSL
-         jOTcQLS1pNEPPnrARQx+go4VFoOCMGJG1nXolUOb+X00lLP/6/utDwJOd0Gg0dcVX4ls
-         tUKaa+wlq05jDZv2ti+sUdKmKFJtL7I+uHzb4HKdR6hKsKbe400OGO7HpnRMy1AadxAP
-         HBLnjOlBGqn/Fu0qP1wVoj4+WPYdDWYIMxf2d2mBu02bfKP6sHQVRzR6cDDqmsRcPT4j
-         9xUg==
-X-Forwarded-Encrypted: i=1; AL+hErGczI8NeANY2yyuVyH6E+Ow0MWJ6q2ktdonQnTR00s98PzdMiSEmTP3XV0LJJJECedUBxwBo8y7GfMhVlY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFu25ycD6WS6ZgVMDGyfrPEJccYYcmRGxGNpHa0OZzToXop1AEU
-	V74qCpbibAcrBb+nonXRoHGLet75pLF3SDrS69zbswj6YoFoqP3A5e7i
-X-Gm-Gg: AZFdTZf2Bx64sPBwEsOb90bk1QCPrsaxILqjN3RJtp0Ld8pO3W27wFPk2mk8Hu2XIAw
-	RUmtHfIhxwPs6MXd3JPcG6Zp51xJGyIqYB/gZIuz5G2UA2f63XPHqiUDvrWmjapUVI3+TrwfD77
-	5ZZH0M+L86jMRBJI/LgAGzX4qAQ4OPL6PXttSToVcOZSYJApxktyQzmQFyeznTT9uyZUO/fdz5T
-	7OyhzET+CKaoegxC/21J0sCHd2RO8TmWUgbFI2CJj9eAeD98/h6vv3q3xbBdYl0fqOhwMgO2HCK
-	HUpEQktQl+3pfOmPddgaMckxKUFhGOMuBKoNHk0up1HW2xHZKQyrnd3YY8TZdUfyLWnFqrYs13c
-	7OdoPGAlnKtyavFk1jcmJg5f2aOrEgLAdxLUtogiFwGguQU/vrJvjm09/XAzApywe9t8V/mehEc
-	2+EJuTOjeYiMT8loFWxF3UDP8yqTbIQsZjfqoLuIWdKCblVgsDokjosKIi6g93SuHa7ZFl76Vle
-	XWtchoLYWGZ85nthPVgG2AVUoMEOB1t2kUiwHt5b3qy0tXnA+z5bDzYNWZCUUcM7Okec+bE6nxy
-	irfn5QN19NDaPKT8bxtTqzXZcibtGZQpGk1X5iTTkLB5plxfwHkYOJO4mQNDY41E2gXyN2VkwUo
-	ClfW5ZEzsp8KxNO2VrIdBv4Jx
-X-Received: by 2002:a05:6000:2506:b0:48d:ff71:dd87 with SMTP id ffacd0b85a97d-4e4e54927a9mr7485079f8f.17.1797161118869;
-        Sun, 13 Dec 2026 03:25:18 -0800 (PST)
+        bh=ALcQfPiaXPawRznZ9vx2KsLahZBCqxeLAD9BzjGVXok=;
+        b=JwjkkeKska31kKXkNEsUAc6Nvc0QFfw+zbMqB6WdBSfclLDf+6cmgfcfUndnGoXiet
+         f8mOBRod3FSqStGt38lOy5GjJMpzLywy1TCNYoYCBWHEX1gobPsmeAUCCicX3yH9i14o
+         N7UI0w2DzjmenC4AsdmthFad4ct9HCJI5i7oEwpaFbSsqCvxTqFXfUBQGrhKyPQoWTBH
+         e6QW6AAR1Ln/U5SInSgudQgf5JJ2M+Qca2U3Tq2mJbo8i9FeIFgLs12fQCxBOrhWunqP
+         B7HlvxOkgeK0w4V8mnv4CA0J/c3fcTzfPW3uU2wC1juDmgwiqlS2UzJ24uA+xID/FKQU
+         L2XA==
+X-Forwarded-Encrypted: i=1; AL+hErHjKkHhRMuRuTX/dfrpf7klxKk0X8MREYfyMsE/2VJUpuyz5cgPQKDCJRkXPXKLQ6QrCjXjE5UTagfPUak=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGzb1eSAzwbsdcTscopf+h+/MamlWKJ2K+z9ChZ8sJ5QGS7OVc3
+	pGsD56dBzUm8cfUihpib0NGXMUJVzbOX2ij/Debnk1D2MNiAiuOJhged
+X-Gm-Gg: AZFdTZcebOiayXNBTCoBfKARM5WmcIqnrh1WhIgzkg/Ww7z/ZJnKV6XxylzhyBkVIiE
+	HQgOBmbggMZtxrjA8f4sX4RVz3pSeSj5gYsvL3BQS/NnkyrPB6TBdcHJzCWiftmlMOxQTlPcvX3
+	GsLu1ZM10ymb+UrZLKVmI+ZfSndwB5WSWGQzny1fSWMi2nQ2TJZq8XP7yQ8DVj0edqJE01kjlSE
+	UOPFTLFGeyaAdyKQWNckhAVd0HwUIxqkOTks51Ep2+sBCdbJiFFghW2hV6coOzoqfl+uzUq120V
+	CDUVAKwAR+n+ThW/36BzK5Ld/Gjh+eiezq1TP5ZmwmHXAHxosd2msJbRyKcgwvK2uvJ3CIfa/of
+	R+WsufZzcRG/bPxxPgmGF1xmyOfI5kDzgRbDnauCr7IshL8l1x9EHo99iGZ53444/d1M+IEKXRl
+	BHa7qegQ+YGQRQtbYeJoKeL99hciCIw+LpiD3vd1OSf45xn2RCXEtZvF0k8+5urjjyd1plSYQvp
+	z8x/hAPFxnxa0m+AA/sMljiuns192MxP/ZIk9+q2cYJSTirbFtPtNCRLDspLBH62IOFTUdTO6w7
+	KH65aN0V9XaVaSjxDEY+pLQOpVYmcqQN1ggqPnj6XsCHIXUuYMNiilVFT7kb+ezFm6fXUS1OkT/
+	8S6kc0HGCeWCr2Yhpgc737/YC
+X-Received: by 2002:a05:6000:240a:b0:48b:9d2:1a6a with SMTP id ffacd0b85a97d-4e55532f2a1mr5186740f8f.1.1797161114622;
+        Sun, 13 Dec 2026 03:25:14 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c2093d2sm3651464f8f.14.2026.12.13.03.25.18
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c2093d2sm3651464f8f.14.2026.12.13.03.25.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 03:25:18 -0800 (PST)
+        Sun, 13 Dec 2026 03:25:14 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Kevin Hilman <khilman@baylibre.com>,
@@ -85,9 +85,9 @@ Cc: Jerome Brunet <jbrunet@baylibre.com>,
 	linux-usb@vger.kernel.org,
 	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 09/10] clk: meson: t7: add a rate table to the PCIe PLL
-Date: Sun, 13 Dec 2026 11:25:08 +0000
-Message-ID: <20261213112510.961141-10-tanure@linux.com>
+Subject: [PATCH v3 04/10] usb: host: xhci-plat: add Amlogic T7 support
+Date: Sun, 13 Dec 2026 11:25:03 +0000
+Message-ID: <20261213112510.961141-5-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213112510.961141-1-tanure@linux.com>
 References: <20261213112510.961141-1-tanure@linux.com>
@@ -102,46 +102,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The PCIe PLL of the Amlogic T7 has no list of the rates it supports,
-so every request to set its rate, or the rate of a clock below it,
-fails. A device tree that asks for the 100MHz PCIe reference clock
-with assigned-clock-rates gets an error in the boot log when the
-bootloader left the PLL at another rate. When the PLL is off at boot,
-the request is ignored without a message.
+The USB controller of the Amlogic T7 reports 64-bit addressing but uses
+only the lower 32 bits of each address. On a board with more than 4GB
+of RAM the command and event rings can be placed above 4GB. The
+controller then reads from the wrong place and never answers. A plugged
+device is not detected, and the only message is "Error while assigning
+device slot ID: Command Aborted".
 
-The PLL runs at a single setting, written when it is enabled.
-Describe that setting, as the G12A PCIe PLL does.
+Only the host role of the controller is supported.
 
+The power domain of the controller can be switched off in system
+suspend, so the controller state is lost. Reset the controller on
+resume instead of trying to restore that state.
+
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- drivers/clk/meson/t7-pll.c | 7 +++++++
+ drivers/usb/host/xhci-plat.c | 7 +++++++
  1 file changed, 7 insertions(+)
 
-diff --git a/drivers/clk/meson/t7-pll.c b/drivers/clk/meson/t7-pll.c
-index 0a622f45fa36..029bde5d13ee 100644
---- a/drivers/clk/meson/t7-pll.c
-+++ b/drivers/clk/meson/t7-pll.c
-@@ -312,6 +312,12 @@ static const struct reg_sequence t7_pcie_pll_init_regs[] = {
- 	{ .reg = PCIEPLL_CTRL2,	.def = 0x00001000 }
+diff --git a/drivers/usb/host/xhci-plat.c b/drivers/usb/host/xhci-plat.c
+index 94ab45c10c16..15725e5e8322 100644
+--- a/drivers/usb/host/xhci-plat.c
++++ b/drivers/usb/host/xhci-plat.c
+@@ -121,6 +121,10 @@ static const struct xhci_plat_priv xhci_plat_marvell_armada3700 = {
+ 	.quirks = XHCI_RESET_ON_RESUME,
  };
  
-+/* Keep a single entry table for recalc/round_rate() ops */
-+static const struct pll_params_table t7_pcie_pll_table[] = {
-+	PLL_PARAMS(200, 1),
-+	{0, 0},
++static const struct xhci_plat_priv xhci_plat_amlogic_t7 = {
++	.quirks = XHCI_NO_64BIT_SUPPORT | XHCI_RESET_ON_RESUME,
 +};
 +
- static struct clk_regmap t7_pcie_pll_dco = {
- 	.data = &(struct meson_clk_pll_data){
- 		.en = {
-@@ -339,6 +345,7 @@ static struct clk_regmap t7_pcie_pll_dco = {
- 			.shift   = 29,
- 			.width   = 1,
- 		},
-+		.table = t7_pcie_pll_table,
- 		.init_regs = t7_pcie_pll_init_regs,
- 		.init_count = ARRAY_SIZE(t7_pcie_pll_init_regs),
+ static const struct xhci_plat_priv xhci_plat_brcm = {
+ 	.quirks = XHCI_RESET_ON_RESUME | XHCI_SUSPEND_RESUME_CLKS,
+ };
+@@ -148,6 +152,9 @@ static const struct of_device_id usb_xhci_of_match[] = {
+ 	}, {
+ 		.compatible = "brcm,bcm7445-xhci",
+ 		.data = &xhci_plat_brcm,
++	}, {
++		.compatible = "amlogic,t7-usb",
++		.data = &xhci_plat_amlogic_t7,
  	},
+ 	{},
+ };
 -- 
 2.56.1
 
