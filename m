@@ -1,90 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797163514;
-	b=HCzPcajl8jzw/n1TUyP/A7SkGFjTTMCnkP9Jc30+9U3eWbg8AI2HyptcFKs4Zwgr4R4d
-	 y0CKJxU0fdxnV6WMS0ma4NxdKzE/+19DpE8MAt2k7PRrG0rJVW44pSyCshfX8MR5shsSQ
-	 hyYsC01AS89JLRxD9eD0POapYckf8akCuqt5n3AwXT38cmI4XUQyt3xq7CKuNRHZa6Cqt
-	 MUby8Hbk2+XJRuV6A92fQXTBRbZMwF+QsvUxuJNBtemiUpLXyZJw8lkCBAMonBIukfxmj
-	 0pSfFTUOx5KoMNsiMjevIBloN/OoRMNbYlEFGrlcoqPqSugSBVfjO/6zEN9XE+sUTkA==
+	t=1797163737;
+	b=RDqq5/nxqgErRRTppkU+aDIkhY/P6JVrJg4CH273HGv7v15sxn9JG5Ige5qqpXYTb6Ex
+	 RMLkcfKUDkiTbJajN0OmvXTsHTZSUNK2k79ECLzZFeRs+nuTi4RnZLAgq1QauqayHUA/U
+	 McClYyhzX5OGFQ7jA0kWwUSB3Auv+E1UCUOje85wVmrQNiwzn9yG3xgXUJJYnDX/8eQYZ
+	 ud6luBPICpQGfdKZqa0ZJDw7wCUrhcZa1twT0N0Uc5d+jOum7zW30QkjndiiqZH0rHkF0
+	 L4fow7euErBCTzH6qP0TBzfj2s/HVj+lfEaxLPgPY6samqgrn7Ym9uWBaJ3Uli3xHwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797163514;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5+JBphGql5UARZ0tHF4itDLcIy4SK7cUZWv8pP9+yQ8=;
-	b=XzOF0pmifE/7nxnOuvqKfoFOy/KsjH+emQC0xIutQU3uZjDSN3QBpIl1l1CREYnK12AG
-	 3Q2HG3kmITbLUSsJdSg4I1prnyhMheE+M9d2Qn0xOotrHccQ91HqQnAarawizDx/KK3hy
-	 OosUdl4xDkGLc7fvcg45ZHJG7iOETlLN5bwrvuRyDuv/McVBI4ycK6zrdtZU3vUUsSTcD
-	 RzEwvvBtR1AN4YSczI7s7IbmbVo0aXJSXcN7dMb+u6LI2N4j0ZJ8We8/yaQfSqVXLuycv
-	 8Mrwx3wvzg2Ug5BxOASEAazHFZHQcsemcMZ3ycc/aD/9R20m6xDo2fYkeWt0RErJV4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797163737;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=h1A1HFZuSV63mJFQuumYOI8jocox+Zz2amo6VFPyQno=;
+	b=QO8wZ3OMItLVsrLa6Nc3BXy9WJXS6ygfSPeTdW+JF7i+T7TKSBiltlbNo2lyJgaUOJWo
+	 ZmmNNC9s0Xt2wA5WjDbX5StAfinko4MAe+W7FLYncAdStLW/5aV/V+YQ/yWZOlsjAq114
+	 CMrUZ/I1fNgoAmHL98ILQos1SkXCEh6iWqjShsOz4tI9Z69PXaGGgmW2beLJ2U4o6C9bA
+	 Dkp7vzVmxs5xWla6SEnqy545+am87VPRcLeqIBaEcd44E/DJ65JYX8bqrPEx8QjkYIyb5
+	 GEi+TRurVCu1/22jX3fAfDtSkaxwQ37JFswbOG7ICnAAXFj0FPiqYPD3D4lds6/A1Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pardini.net;
-	spf=pass smtp.mailfrom=pardini.net;
-	dkim=pass header.d=pardini.net header.i=@pardini.net header.a=rsa-sha256 header.s=google header.b=CqJovvZa;
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=UlXhRlXF;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCCC5606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 12:05:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCCC5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pardini.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pardini.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61259606A31D;
+	Sun, 13 Dec 2026 12:08:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61259606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pardini.net header.i=@pardini.net header.a=rsa-sha256 header.s=google header.b=CqJovvZa
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c55435ba668so378937466b.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 04:05:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pardini.net; s=google; t=1797163511; x=1797768311; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5+JBphGql5UARZ0tHF4itDLcIy4SK7cUZWv8pP9+yQ8=;
-        b=CqJovvZaNFkAtBLWVgm4Bz/3Hkr3q3VhFZTVgIQplw45u6GJf2a7Eso79bSqKzESJs
-         ryVKsJXgXIQvZumx+DAWFcF1CeU+J9dlp0vn5FOSc+vgYQ2yDXKmTzwnAi61AqXHDXYZ
-         IoL2/uPmNjD44QV7+bSwYBww4bJGNSnzbqe0twGG3hrrqhdwr3EQae/DgeZzveyC73HA
-         jmTP5G9kGVTUc6OBC4yRpfUf9xw2P20ukevxN5r2yfRd+kBXbzsvDNZcyDAASCput+eD
-         iN2M6BicJUW8Z6U1Z77VbNc33MQMw1jriXQ2CPur+vZrDpuM3n/gjQAcgYE5+oDcldeO
-         9dEA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797163511; x=1797768311;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5+JBphGql5UARZ0tHF4itDLcIy4SK7cUZWv8pP9+yQ8=;
-        b=klNnvFqSfyzIhl3Gp13ejk96HAxLJl1srvI5pV1/+nm/N0PinjPuL4UX+H5tj0d6I8
-         iJI3mF5s/oiNhFKsX5DW1Y/Nht/cqDW/o+pc9oGAgXyQ62dfJIUBUgGRDF5TFzu5gpqZ
-         BMYW708zMx8gPJ3u9lr/M3XgwpRvYpSx0hj3ksv1Zo5h3OZZFZukS5cVb8TjDIG1oT/K
-         5djOOOF29yQbu97jYLKzy1Gvz6sReGrB2924cgEHruSHVRQ49wbDItWoC3taes8zwohq
-         hV07cRhaixMYumW/enIZALrJvhKHzBTJN7LLWfNAS0VVm+4nNBSlQlAzlkkLunlXZpgA
-         GmAw==
-X-Forwarded-Encrypted: i=1; AL+hErExnObwkn11EjRGDD2kDen+1thMEMm002HAljeBQFbREHtKCNA4Yqx3dO1ugh81BeRY+lhHvlmnEK8MOWw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGQN5V25Xvv3X+p9NfJsfEBPxYXx+lHFHQKXiqFtmK50kHBstW8
-	3FUzJ75TjuSIudSI8bm8vTs1ihHd2O7eN4Z0SGQrHuCtrqcTO0gPdIlqgjrZ1s3z7A==
-X-Gm-Gg: AZFdTZe+6l6lvOsGuaZU04S2QYtDdl5xeGgt7eTsok4CzNkifjkJRkYLqtFC3S3RtZd
-	4lp9KL4rkKHH76y+96/fjldXpE6yLu+V0Kw6CiAaPczbvGW83cq0dX9TMD4E8FG82YZgAdauTGz
-	6Oyv93QYAtOtUM1ilTrH6vHrLcCsWPX0b9pa5hzEJxXt2N9a7OrBL6mE01GWpoqLmT6SOS/XcJZ
-	HsNltTcJQ4oWXllCtUh8J8JyyPDc9HEJ3pmaq0i6Vygkwxc32JUsgqFrQuL6EUJI0xQEG3ndpYr
-	Py97feElwn5ssgScNaowlQBNVRz+h31eT7BxNeGCPuspXuDQF7JeTp4czvEbtIWaLOG1BuAGXjA
-	R0hdcVqjlOpYmr+oR6oEvT8G8BjIqulvL9Vzo2jD33gDjqXcojAs+xTbFGonpas1dktkH1qSG0B
-	Mi+hoW9jaWPPNYbq3+JkU1w3FVkL6v7wauP3KgIKAdgnoaIZPzkAFP35pPIXGLuOY7bJY/arz8B
-	1DhAgbawmkjn9KG+61j73v4iXD/a/aBZ6W9SahTXcalDFmMWOoZxu1LgMD7KUobgEdALJvByaux
-	IleNdZ+635BdVAlrInmedV1HL15HPxhx0IbU6BV+mCZntQbDLj1d03VxHSwNoZzlNWdNCAIgXU8
-	20ztDVitKM5k8JAg1CsX5kMshV0wfx5fBk8y4sQXfIF64rounjPCJe8lmHYIy6i3cE3emOtEv7Y
-	qBhA==
-X-Received: by 2002:a17:907:d0a:b0:c42:2f4e:522a with SMTP id a640c23a62f3a-c55edd8a1b8mr228248466b.25.1797163511169;
-        Sun, 13 Dec 2026 04:05:11 -0800 (PST)
-Received: from ?IPV6:2a02:a466:4d7a:0:30a4:f750:3818:f3c5? (2a02-a466-4d7a-0-30a4-f750-3818-f3c5.fixed6.kpn.net. [2a02:a466:4d7a:0:30a4:f750:3818:f3c5])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c560168150asm58700866b.11.2026.12.13.04.05.10
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 04:05:10 -0800 (PST)
-Message-ID: <9905e3f5-0600-4b08-90c3-cb01ea43bb9c@pardini.net>
-Date: Sun, 13 Dec 2026 13:05:09 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=UlXhRlXF
+Received: from LSSP.. (unknown [IPV6:2001:da8:7001:22:fccc:93e3:ece6:15e4])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ba26736;
+	Sun, 13 Dec 2026 20:08:49 +0800 (GMT+08:00)
+From: Guanxin Li <202635561@mail.sdu.edu.cn>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Colin Ian King <colin.i.king@gmail.com>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Guanxin Li <202635561@mail.sdu.edu.cn>
+Subject: [PATCH] perf/x86/intel/uncore: Fix use-after-free in uncore_type_exit()
+Date: Sun, 13 Dec 2026 20:08:26 +0800
+Message-ID: <20261213120826.2466008-1-202635561@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,41 +69,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/amd/pm: use the VBIOS trained UCLK levels on the
- MacBookPro16,1
-To: Andre Eikmeyer <dev@deq.rocks>, amd-gfx@lists.freedesktop.org,
- Alex Deucher <alexander.deucher@amd.com>, Kenneth Feng <kenneth.feng@amd.com>
-Cc: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Jesse Zhang <Jesse.Zhang@amd.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261024162109.307247-1-dev@deq.rocks>
-Content-Language: en-US
-From: Ricardo Pardini <ricardo@pardini.net>
-In-Reply-To: <20261024162109.307247-1-dev@deq.rocks>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26f4e42b803a1kunmb3bfed9a1564fa
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQk0ZVhpCHk0ZQkJPSxoYT1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJS0tKQR8aQ0FMS0tKQUlJQR0YGBhBQkgeSEEeGB5NQUpOHk
+	9ZV1kWGg8SFR0UWUFZT0tIVUpLSUhOQ0NVSktLVUtZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=UlXhRlXFxQcbTIT4O/SSgsjm+GdBERNGTbrnSbaXV3Lb8UcOkPv0BqiL/XpquelnLJ3e/U7aPE4wWVj5z5Kduy6a3kS7jmeE7aKXbkQCySQQq3GdAr48QnAiKyZ5jVAJg9ab7i8q3qh/H95M8RHIuIlXnEbdVewByyqeItbS+78=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=h1A1HFZuSV63mJFQuumYOI8jocox+Zz2amo6VFPyQno=;
+	h=date:mime-version:subject:message-id:from;
 
-On 24/10/2026 18:21, Andre Eikmeyer wrote:
-> The Radeon Pro 5300M and 5500M of the MacBookPro16,1 (Navi 14 boards
-> 1002:7340/106b:0210 and 1002:7340/106b:020f) stop answering SMU messages
-> as soon as UCLK switches into its third level.
+uncore_type_init() stores the PMU array in type->pmus before allocating
+the events attribute group. If that allocation fails, the error path
+frees the array and its boxes. The caller then runs uncore_types_exit()
+on the whole list, so uncore_type_exit() accesses the freed array through
+type->pmus.
 
-Tested on a MacBookPro16,1 with the Radeon Pro 5500M (1002:7340 rev
-0x40, 106b:020f, VBIOS 113-D32206U1-020). That's the other board ID;
-the tests so far were on the 5300M. Fedora 45, kernel 7.3.8-300.fc45,
-with this patch applied to amdgpu.
+Assign type->pmus after the last allocation succeeds. This leaves the
+pointer NULL on failure and makes the array available to set_mapping()
+on success.
 
-The patch corrects the levels at boot and again after S3 resume:
+Fixes: 629eb703d3e4 ("perf/x86/intel/uncore: Fix memory leaks on allocation failures")
+Signed-off-by: Guanxin Li <202635561@mail.sdu.edu.cn>
+---
+ arch/x86/events/intel/uncore.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-  amdgpu 0000:03:00.0: UCLK level 2: 736 MHz -> 598 MHz, as trained by the VBIOS
-  amdgpu 0000:03:00.0: UCLK level 3: 750 MHz -> 736 MHz, as trained by the VBIOS
+diff --git a/arch/x86/events/intel/uncore.c b/arch/x86/events/intel/uncore.c
+index b2109b37ea7f..79299cb8d4d5 100644
+--- a/arch/x86/events/intel/uncore.c
++++ b/arch/x86/events/intel/uncore.c
+@@ -1026,7 +1026,6 @@ static int __init uncore_type_init(struct intel_uncore_type *type)
+ 			goto err;
+ 	}
+ 
+-	type->pmus = pmus;
+ 	type->unconstrainted = (struct event_constraint)
+ 		__EVENT_CONSTRAINT(0, (1ULL << type->num_counters) - 1,
+ 				0, type->num_counters, 0, 0);
+@@ -1051,6 +1050,7 @@ static int __init uncore_type_init(struct intel_uncore_type *type)
+ 		type->events_group = &attr_group->group;
+ 	}
+ 
++	type->pmus = pmus;
+ 	type->pmu_group = &uncore_pmu_attr_group;
+ 
+ 	if (type->set_mapping)
+-- 
+2.43.0
 
-With it, the desktop is stable. After years of trying, this is the
-first time Linux has run properly on this machine. Thanks!
-
-Tested-by: Ricardo Pardini <ricardo@pardini.net> # MacBookPro16,1, Pro 5500M (106b:020f)
-
-Thanks again,
-Ricardo
