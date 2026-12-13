@@ -1,59 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797183408;
-	b=sxPXC7S6vjIkoGru1xe8hdryB/lJv8Yjb6shaqNtFVX537VvURienNClgBn0Pr3Ut3/N
-	 26JU9IJhbNCE9gsHItp2oaP8GjvKpX6he/5qZYzkID4IuaQG8fZ0PTrNzxKGLkFQtfy9D
-	 icv5FnKlQJEDZ35HennZyErb9x1sFmVBG2sT3CeAVchiEZBBixXUi0SDjFlj3wB2BYRS4
-	 HvEYJQTLnP7UAPaEG75IdPI6yv2C0Fr7XPjgZyyaqsRBhhudK8r7do02P9v6VU1HtfsXD
-	 v2FK1ntBGeWCGsiinxRuY8EN1EG4N0PWW+DLjVQP10mV/GlmFfJqQg1knPTpG6nHMTA==
+	t=1797183561;
+	b=GKlgr0bdyd5+ygtPHmxUBj3puPrF3Wx7BVZI7yBVpE8nbOhztJY4BY9CG5AApG5RM/DN
+	 iQ/UwppttR3JKTVkXdTmygNQmWEfVjLjIKzUhQRvrpYa+fh9riA7lMzmzG5fDsfqXdUux
+	 bOjEqnVyD/3+zk1dyrGQ6pfOXhO6TDy2IkZBhtR99LfUNZYpAHI9GBhOsU/dTbIrBTXMb
+	 NY+NNxQi7+pUsQvnZObg9yI/HKdBSIRQzkFJSKEUe+pkP3ejhvw2VEwOg860kdyjabsYP
+	 pggKDyTGtA0yIy6n0qC16rPsT9VrZApGG7DVcgss4OLILSUCZb8M1MghWsYHRGUOynw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797183408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797183561;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WWH19LmuT1ApnK7W+MAwoQg1tQ9w1UwtlZ/RB3Q6W4A=;
-	b=oa9op8mZ7GQO8YBIxJuZCqQxGC6Io+NzAwnt8ihw27UVRJi+y+UBLlgEhKG8sEeev48f
-	 54qFgP1h8m0SNuxQUqh2/QwthMlSIsGBS4Rfyeyv0lLduNszXgLiMbShltzUJbdzw5l7z
-	 mL+kkpI7DUo7r4/BcIEUFdgwoW8SEgDdfe+vA0xPmZ/dDFQZT/gFCzSPMEuDhAMUKB1VM
-	 zr4Dx+IeaadKDAAeZjz9KwZY1OqHxb98OEbq7+HRl59dLPaUQiA1q2CxwOl46Z+72/LTv
-	 cN3JBkq6S0qL0zI7qmAbKPeVuJmgwNgkmLoeWEFnCgtnFXiuoc0HxeWMmLkMDYoyENQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Yho7YDFGIcsO4eMbB6nUHN/844PinyvA5WTyIjnNfDU=;
+	b=dAwFk3/PjOcOFlAohKu1Wr1MEZnQdVBe+yEGQeiZihjMHN14dVsrUosmyPx+E1ztXyZv
+	 g2d5KA5kcQZ5YZ8sRITZpjVGWlSSL+hrvOXN7Mj+nCTVcm1BAEiVaGgmB9b92gZjbsFuP
+	 ntLXQCLOteqVn5FS4CkB9wRPAtVGQ3/7h8YTvPnyLCzncBfdha09RRG/HZSwbobICcZ21
+	 DQDmdQgsmuDPzNsYkbh5vN49s5w1JJmm05xiyJZfpoMonwxnuXmX020c994CrIXbL1+kS
+	 dtoRczDTmYXAKIxUxXpHf7nEgp3S1S96fczhg6/wsaMuQruM7PiGEp2PfZ7EnnYiLzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nTgRK0wd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgQt9hGv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69422606A327;
-	Sun, 13 Dec 2026 17:36:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28F96606A31D;
+	Sun, 13 Dec 2026 17:39:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nTgRK0wd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 999A71F01565;
-	Sun, 13 Dec 2026 17:36:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgQt9hGv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 195131F00936;
+	Sun, 13 Dec 2026 17:39:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797183408;
-	bh=WWH19LmuT1ApnK7W+MAwoQg1tQ9w1UwtlZ/RB3Q6W4A=;
+	s=k20260515; t=1797183561;
+	bh=Yho7YDFGIcsO4eMbB6nUHN/844PinyvA5WTyIjnNfDU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nTgRK0wdqq8b+vdcGYnAMOUjDhPpotg7au/aUHq1A/ldvYEqx0JhRdqHdXAEZwZqR
-	 oIlRKF0Kf3nmyc4Z9uedWtlUjw1ClpcGO6GKpCCuu5Rq1P0XCgBSiEqoTF7rb2rRaY
-	 BEJUfPFcdtngNp20qJFdaOvs6TqAC8BnQoj83jNm1twnb2nYt4m31SNArQRpyGpMW3
-	 jauZRafitnDX4JGFd6o1sMdnFAyNola5noTBeZm4k9Mr/6bHjSEHzZiq7X1L7GGEX/
-	 5beOE2NfvrCmEO8RcHqZGuX0eOU9epEzvxhNqG+pshCUUMIOkopRpjjDPfeQl0gfpZ
-	 BJIogMfOrO+LQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Liam Girdwood <lgirdwood@gmail.com>,
+	b=QgQt9hGvuf1ogUiwsJGCRSq973knG53+v56lvKAfbQIZIdi9m7h4v0dJuqpk8pt9d
+	 HHFEWUjVvm1ZRazfOkZ7rKpcSeUEr24z+u8vZKxy4FeSbdQ1PbSF/r/12jM2XvCuGo
+	 3y5gdlSrz3t0OkSNUnvLOZRP1P7z14SkythUPM2nFhX1mrKToGluOI59QNKrK2/g6U
+	 0W18RE5hWuMOCwBgKJHPalCL1ZyIEaFwyOvsxVpdgPsEnGoy7JcjZtAakEXhQi0fyV
+	 9k7ml8NNzWRehaJelYmMv51NhtEMlGrZdUYJllHwPghlekNmADREOJgQ1gIQ/nPIzW
+	 JtIJDPYTcBPZg==
+From: Sasha Levin <sashal@kernel.org>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>,
+	Pablo Mazzini <pmazzini@gmail.com>,
+	Han Gao <gaohan@iscas.ac.cn>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Alastair D'Silva <alastair@d-silva.org>,
+	Norman Herms <dockseed@proton.me>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
 	Mark Brown <broonie@kernel.org>,
-	Jerome Neanne <jneanne@baylibre.com>,
-	Mal Nadar <m.nirmaladevi@ltts.com>,
-	Esteban Blanc <eblanc@baylibre.com>,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH v3 2/2] regulator: tps6594-regulator: Bind IRQ resources to child platform device
-Date: Sun, 13 Dec 2026 17:36:19 +0000
-Message-ID: <20261213173630.3569645-3-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261213173630.3569645-1-lee@kernel.org>
-References: <20261213173630.3569645-1-lee@kernel.org>
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-sunxi@lists.linux.dev,
+	linux-next@vger.kernel.org
+Subject: Re: [PATCH RESEND v5 0/3] pinctrl: sunxi: number the IRQ banks from the first one that has IRQs
+Date: Sun, 13 Dec 2026 12:39:17 -0500
+Message-ID: <20261213173918.1574091-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com>
+References: <20261210182619.377618-1-pmazzini@gmail.com> <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,72 +76,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tps6594_regulator_probe() and tps6594_request_reg_irqs() allocate IRQ
-data and request threaded IRQs using devres attached to the parent MFD
-device tps->dev, while registering the regulators with &pdev->dev.  If
-probe fails partway through or the regulator platform device is unbound,
-the regulators are unregistered and freed while the threaded IRQs remain
-active with dangling rdev pointers and block subsequent probes.
+On Fri, Dec 11, 2026 at 02:03:45PM +0100, Linus Walleij wrote:
+> This v5 version applied for fixes!
 
-Attach the devm_kmalloc_objs() allocations and devm_request_threaded_irq()
-handlers to &pdev->dev so LIFO devres teardown frees the IRQs before
-unregistering the regulators and freeing the IRQ data.
+88af039582e5 ("Merge branch 'devel' into for-next") resolves the
+conflict between this and 42d8300b7057 ("pinctrl: sunxi: allow a
+per-controller IRQ register base") in sunxi_irq_base_reg() like this:
 
-Fixes: f17ccc5deb4d ("regulator: tps6594-regulator: Add driver for TI TPS6594 regulators")
-Closes: https://sashiko.dev/#/bug/linux-5557312d-1058-44ee-a8e4-cb48dab3566f
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+	return (pctl->desc->irq_reg_base ?: IRQ_REGS_OFFSET) +
+		IRQ_REGS_OFFSET + hw_bank * IRQ_MEM_SIZE;
 
-v2 => v3:
- - Rebase onto latest linux-next and split out from the earlier batch 2
-   series (no functional change)
+That adds IRQ_REGS_OFFSET twice, so on everything but the A733 layout
+the IRQ registers end up 0x200 too high. It should be:
 
- drivers/regulator/tps6594-regulator.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+	return (pctl->desc->irq_reg_base ?: IRQ_REGS_OFFSET) +
+	       hw_bank * IRQ_MEM_SIZE;
 
-diff --git a/drivers/regulator/tps6594-regulator.c b/drivers/regulator/tps6594-regulator.c
-index 82afb85d99b3..7453ac8702dc 100644
---- a/drivers/regulator/tps6594-regulator.c
-+++ b/drivers/regulator/tps6594-regulator.c
-@@ -543,7 +543,7 @@ static int tps6594_request_reg_irqs(struct platform_device *pdev,
- 		irq_data[*irq_idx].type = irq_type;
- 		irq_data[*irq_idx].rdev = rdev;
- 
--		error = devm_request_threaded_irq(tps->dev, irq, NULL,
-+		error = devm_request_threaded_irq(&pdev->dev, irq, NULL,
- 						  tps6594_regulator_irq_handler, IRQF_ONESHOT,
- 						  irq_type->irq_name, &irq_data[*irq_idx]);
- 		if (error) {
-@@ -732,7 +732,7 @@ static int tps6594_regulator_probe(struct platform_device *pdev)
- 
- 	reg_irq_nb = desc->num_irq_types * (desc->num_buck_regs + desc->num_ldo_regs);
- 
--	irq_data = devm_kmalloc_objs(tps->dev,
-+	irq_data = devm_kmalloc_objs(&pdev->dev,
- 				     struct tps6594_regulator_irq_data,
- 				     reg_irq_nb);
- 	if (!irq_data)
-@@ -822,7 +822,7 @@ static int tps6594_regulator_probe(struct platform_device *pdev)
- 			return error;
- 	}
- 
--	irq_ext_reg_data = devm_kmalloc_objs(tps->dev,
-+	irq_ext_reg_data = devm_kmalloc_objs(&pdev->dev,
- 					     struct tps6594_ext_regulator_irq_data,
- 					     desc->num_ext_irqs);
- 	if (!irq_ext_reg_data)
-@@ -837,7 +837,7 @@ static int tps6594_regulator_probe(struct platform_device *pdev)
- 		irq_ext_reg_data[i].dev = tps->dev;
- 		irq_ext_reg_data[i].type = irq_type;
- 
--		error = devm_request_threaded_irq(tps->dev, irq, NULL,
-+		error = devm_request_threaded_irq(&pdev->dev, irq, NULL,
- 						  tps6594_ext_regulator_irq_handler,
- 						  IRQF_ONESHOT,
- 						  irq_type->irq_name,
+R_PIO on the H3, H5 and A64 has a 0x400 mapping at 0x1f02c00, so there
+the write that masks the IRQs in the probe lands on the next page.
+sun8i-h3-orangepi-pc in qemu with earlycon:
+
+  sun8i-h3-pinctrl 1c20800.pinctrl: initialized sunXi PIO driver
+  Unable to handle kernel paging request at virtual address f09ae010 when write
+  PC is at sunxi_pinctrl_init_with_flags+0xba8/0xbe4
+
+With the second form it probes both controllers and gets as far as
+mounting root.
+
+On real boards this is before the serial console is up. KernelCI has
+sun50i-a64-pine64-plus and sun50i-h5-libretech-all-h3-cc booting a tree
+that merges your for-next, and since Saturday both print nothing after
+"Starting kernel ...":
+
+https://files.kernelci.org/baseline-arm64-broonie-6b1de39d1849c4b872093cf9/log.txt.gz
+https://files.kernelci.org/baseline-arm64-broonie-6b1de3a61849c4b872093d00/log.txt.gz
+
+next-20261211 still has the older for-next, so linux-next gets this on
+Monday.
+
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+Thanks,
+Sasha
