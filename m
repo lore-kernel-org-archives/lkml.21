@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797161683;
-	b=W1YozBMIsJy0F1UpPGqgVzxU91IrvV9g7i5a1j8PQkyj+cSOc2vmXCG3wfDflTZ0g9ZP
-	 s0Nh7hzfAW6Oeh5p+5zRMzFwxVBY97VfHND90S8jBuKGbfWGuLwJ8Ih5BsmAMiidNU83c
-	 lLxoudccyoFP0YVYTkk6UVFkafvqn4YfnL8S6HXb7iilOQpGUSQ8PUKnxWK7TdPg97wUy
-	 TfSzFzoy4xx8OpZ9aWPiCTGMCwmshMZnOn0dytPTr9Z4c3fk85sYo1sIbgcxCgLHxP3++
-	 t3YLREUb9f9ORZ3sa2HaC9roaLUxBVgnGisI8Ie+/L6w6T2lxTxlBETDTSNnI3DOM/Q==
+	t=1797161684;
+	b=oHIYC8uuwZ+fYO7CkWgFJZZ02y+5CmugJ5u9DzEtwlyuqINGvC5q861UGuGFu5A5gHPW
+	 vnA9uOb8tjNdVHc0zBAd0+9lcU/bu2fsFL9sIvGPSxjCZBjI5/UFjBO+x/VpJkmblzFJG
+	 /U1loT6VLBFBlb0Jv6A1KtzipVfX5YvfnJVoq112VcFde4SmtbP8DPelUovoQvQkVe8KV
+	 ZRiDcVgHdBFhBDfNK7DsjnzJdznCInQolKCJVDxDbliLlFCLorOCFU8NMnS1/tXgTPJAw
+	 HyTHZ4otkKnpWWJXKdc0SpUYxu7g1irtHhj7kZ8gfNbh/wUCYULaan9IlwoOzGfsfJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797161683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797161684;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VkFt4IJYwdszqweHpcGMPNjeTNifTGDLdQRHCnJSml0=;
-	b=wOlVAwufDypLZ5ad4BY4pLhlsHLKjwLmf63ee7phRoZMvObyKW6Hn6MqQIj/7c0utRn4
-	 PgwToBFySfWekJoWj2VsZqbPbtiUN5fV5S2ivB5T5r+9W468JMxsaaeAoE/W60+5dMkJW
-	 1ne5F2IPBvitEX4+ABAPhJteIvWLizWw+q97bmc+whvf7LD0St7FF9LZBnKP/y0GuTnKR
-	 +8AzLnNfnoLw7khjQVcHghFP2Rne1GryHuOBnwMJ42Vpf8D/pzGxgsgnjH9DnwqWI4vBF
-	 LVA6mvJXLNsaJFTvfkcSYZWc1syGGUOa+OBmGpQgukcAwLHKhEehAAzAOmDqbex+LhA==
+	bh=Rm2vUZYUbbDq0xIdEa9a5cZPLdakHwk1IPtw8k63DHw=;
+	b=ePp79VHa0hvtweYoDRRi61b052CaMxVwqCII3ruviBrnlCDoFF25fQA9Twt6xT1W7Yjd
+	 2gPndhc4Dnxx1VzZGFDK8+wGmabpBjTq98RQNkXVixylfxKg3yXKeUs2baW2N81An2lSF
+	 6FYJgxNqQmH+wVp4oi6ca3j/fqsr59V9WwfWqis+823gjvOSA1Nk4VKyTGThEnAdPhvS4
+	 PBgPShQoFNrBd0InaqTUMO9i3EPD23QjZBtCDUQ/xpP07b15WJB9wVJGv38tka1voC1ww
+	 hbnshgc7LGtk1IGCz7cDxZozRXXDXbr+quFMD9sTr6kICaBXl0TLruWPt48YKtTzQdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kKLiO0Wo;
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UV2s3YS4;
+	arc=none smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF489606A68B
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 11:34:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF489606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38DCB606A69E
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 11:34:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38DCB606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kKLiO0Wo
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c554563b826so401558366b.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 03:34:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UV2s3YS4
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6bc48670259so2584062a12.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 03:34:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797161680; x=1797766480; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797161683; x=1797766483; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VkFt4IJYwdszqweHpcGMPNjeTNifTGDLdQRHCnJSml0=;
-        b=kKLiO0WoEVDpegcmS9IWBVV9D42DKn4MAfH/fHp1MJSVPf6aT0UY/lP+RSljgNA+1l
-         9p2H0PIBFwQEF8WL64eR6dcwytgynp6BPzAMimxUi+ErK054OJ44HXCXi/wuiQSZQoSt
-         D4D+7DXy7bYPaZYuLgQ7RjtNHBEIL3CJPYSYt311+YngBvLD/Q9suWOtzDUg5V3j8t86
-         K//itl5wZEIL6DGg7Zp4TEux1fVmW1Tm5Cg1Re9i0m9QfFZfMXL15OLQQKrVD1y3rIWZ
-         wn4KjxN7CpJWe2ZYrxRJFwn31dQ7xx/TKd2vL9ywioHQ4zjOAq9PzvWR5Ia9pb2MLk+m
-         24ow==
+        bh=Rm2vUZYUbbDq0xIdEa9a5cZPLdakHwk1IPtw8k63DHw=;
+        b=UV2s3YS4LhU1pFv2O/t+9Yze3kE+VcuiO/ypcWsZgTs9sj3rcQNp05nNSXVllgJ5OE
+         AhZGzyGr8f+klqmnwkJx7nNWHh+XdiDzEvHXMvC6+M4Fxo6GiRIDRvcCqzBbku+4n93Z
+         y0QjLQWZhtG8KgQP5UK4h8paPD3K555+PYqN8PmAFc27PEw5/rxtObnYrb35s1FmAH4B
+         xdR5dgZ1QgXdnIL1QJCD8N6mPESqJ+dR3ft3ghW2KSCthniW7scwuxcWof4bQGBX/lSw
+         gBnusD3akLOuZzogCFZvTpwrBNn6LmJ0mchR9pCRnG9oSOyQylM3SFAkVZoBJxUV9rf4
+         Q9Vg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797161680; x=1797766480;
+        d=1e100.net; s=20260707; t=1797161683; x=1797766483;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VkFt4IJYwdszqweHpcGMPNjeTNifTGDLdQRHCnJSml0=;
-        b=XyU8R/jPv+b0BfuHl9a+gmcj7BRrcuoGlGzBs/S3hLRvJucKwStRv5lN0xCBtyV3zg
-         bInis3mJqhdFZQgxjV1xainEzisF7vB/WorpFzB1XYhAMKIw11Kmfx7n4HQgE+xlDErQ
-         Cs8IUKh2ClKMEzYd2jqK0KhlzgMJdRUI10mGGpOuX0tbbIf63pqcKdWlAa63or+YKCG9
-         cslzkr2IIytDFtstojyLqQl1ObB8tyqbAlln/xhonOiqBJIVUHVXQYOv57zLYK8CpinJ
-         l+JewWfWhJqSuxb8nKUJlhtUAzUgeokgqGxyYaJuSvpLfMdeL8kfg8gDeWybXE80qppX
-         FHsg==
-X-Forwarded-Encrypted: i=1; AL+hErGGFr06eAmFUDcXiFZreRZ9ek/TxR/FYMXa0ityfpTmqD8xqQ8evtEvw+csnTkALIvITxHyDR98nJeZvOs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEARL8BSKdMODfKSKJvAXxY+bWyc9KNVxLTiC6PXhNBrGcABrWl
-	Q5jJEF11oPhMfB9A9Yivw0shUw+taBBHK6KQbWZ20zTOKGFd+pWhPMLq
-X-Gm-Gg: AZFdTZfNpt2SahIvtznd5aXozPzD5sRoiqfOGeO8O0TVB5xSQOAtjWmAGL1sbp3YoDH
-	aa08I5Cmx8x0Ib7lfKCftpiXgjq4p05V1txfigK6Vyf0u/OvCbv1PeaKC3cNRgxtbGAXkpjK3ij
-	DP3uWShFGDCMpjYnKJ2c3+GkpruGipqrdnGz/SvS9hSJX3iH2a/ANlqKVZZYQOCzymEbF4wzshH
-	xxZPtqyU9997Bj/osYuS/s+KItf7NA3hDrGrw4MvVNb3MzibjEUKOSGXquiqLSbvlstRMngudI+
-	PsDFFjsKj2aPQpGByi1VntWlOFry/EyS406C9HasnH/zkWOBc5mUvzLbAHPx/j0GtZuRynYkovU
-	WFbUmocRNHOcs+zxnSUXwZB6MFQlDTpfyWur9AG2JuusxP38HrbV694wRYpt9ZazeIs3srjGLaH
-	ScslFajPRpotuwb6X4Mt63IZfM/XWCwxLBEvxhy+GjCn5obtQEcUOOUXL1eaLeMQQt90rFKSLVm
-	nJApeoDrO1U6mOll1tfslci/ETk8j1bT9VdzCLgOK0Ux6PDUUkQxAzKy/wVVKPpkFR+qshUCzsv
-	wnZ4P1cyxd2fk6jXbD4W9J0S/0k=
-X-Received: by 2002:a17:907:5c7:b0:c55:64aa:921a with SMTP id a640c23a62f3a-c55e936c158mr301583866b.3.1797161680159;
-        Sun, 13 Dec 2026 03:34:40 -0800 (PST)
+        bh=Rm2vUZYUbbDq0xIdEa9a5cZPLdakHwk1IPtw8k63DHw=;
+        b=bXOCwZzSIeN05DYEW7qZk2r/JS4h2YnzfrXQJkd2WCzkS2Cj0m5lHQQ6P6YjtuCCr3
+         /cdOn+ffh/FNArUPWYHQccC7Hez9/ZfTSkFOj7ItDMvn5hNxxdHbOW2B9N7OqWRuBcy6
+         8AB8GrUPZ+TQtqARqhnjbQBH/JHul5V16Sj7K78GYOskDsgmlrKMnznH95euyQTxxoxf
+         ZcKhHMnZdANnod5SFo4OkU+dhAR8z/OLwTqxhrlZMIe1FHR70aA4AaF/Brl240UpCsXg
+         2u4tGbekh6PGfs0BfNXAZSMDwUMMNzmCQPLmyqYqwmlljgXaupcwQSTyFH21FIQgTKlu
+         VZ/g==
+X-Forwarded-Encrypted: i=1; AL+hErEo1o0n8zOr4+jQ+X3UI1u7mq8jxIdjM+dhaZraAadDhkoHB/qQI1bwaBrRq2yndqDvWc3WGCreZ/0qBW4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8ZMT5EludGe50h2ERLfwBjOcIryNt0qpLxQQrutS1Edftp4uv
+	SeTj/aUaGbQeJ0x8bdb+NwD5+oztAsh1onJk16wX4WrqCX+F8AOqywg0
+X-Gm-Gg: AZFdTZfrt7ZVIw+t6FSfHNIvL+Wkh1CCnS1o7ryDwMhKZGK6lLRHLiS59SXvQ2jKDeg
+	8uyDycQc+NiBaoVZcghIsqJfCNWSLZxGHo2lYFqr/JbB5WR25ybS+OpFyCgzFsM5iNrvi4QSOwG
+	gIhiX2kEmEfkeM8Z7fa93bXFeVYZy/hc0uhsenpU45ZSrF4aIsrN2ApxQUqgSjwAQq+6sOv2f5d
+	qKp5F2B2Sf/se94hC1qDQaqKrJI3/x74jA1YQa8KAG8VRxKhNyhD23k1CyWL6UO6/Vleu2KWZC6
+	a5AyCult5ywAZKqhA/w5j/f0QQRiqBCkHN3RYSeIXPkZFBg4aWqwhi1iLoNc7l/qddF6N/hm7S9
+	O4fgcFoUfF7O+D3RY401p3Z6DrQJVkmrc2jyzLm9hMNcbP44b1oYm3WL/nIl1/mAZJwfpvgY2g7
+	+NK77JL4+mFJyz82k1DxOkp3mHXM7v4poyaP93kGkCYjuOkfgpV7fFXRl4D+UrG9dTyq7FLZFfy
+	RK7J6x0g13bQVIA8Il17ODk6yU8pnfomLof2+Fiw7Y9pe4VZe9GT50kKDSy81p11XAsPVqfdz2w
+	eZ8X2hTy5+Ou5TBMi5Yi3+yUSpKaTGAgCT3aQzkDHZx0dok=
+X-Received: by 2002:a05:6402:4596:b0:6bc:5423:2976 with SMTP id 4fb4d7f45d1cf-6c36887845amr1723780a12.2.1797161682496;
+        Sun, 13 Dec 2026 03:34:42 -0800 (PST)
 Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40db0ef8fsm947498a12.21.2026.12.13.03.34.39
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40d5331cesm1036535a12.19.2026.12.13.03.34.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 03:34:39 -0800 (PST)
+        Sun, 13 Dec 2026 03:34:41 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
 To: linux-wireless@vger.kernel.org,
 	Arend van Spriel <arend.vanspriel@broadcom.com>,
@@ -99,9 +99,9 @@ Cc: Ulf Hansson <ulfh@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Wadim Mueller <wafgo01@gmail.com>
-Subject: [RFC PATCH 12/25] bcma: core: Pulse FGC after reset on d11 rev 128 to 132
-Date: Sun, 13 Dec 2026 12:33:47 +0100
-Message-ID: <20261213113411.2139181-13-wafgo01@gmail.com>
+Subject: [RFC PATCH 14/25] ARM: dts: broadcom: bcm47622: Add #address-cells to the GIC
+Date: Sun, 13 Dec 2026 12:33:49 +0100
+Message-ID: <20261213113411.2139181-15-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213113411.2139181-1-wafgo01@gmail.com>
 References: <20261213113411.2139181-1-wafgo01@gmail.com>
@@ -116,61 +116,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The vendor ai_core_reset() calls _ai_core_reset() for both master
-wrappers. For d11 cores rev 128 to 132 it clears force gated clock
-right after setting it, and pulses it again after the reset is
-released. Do the same on both wrappers.
+An interrupt-map that points to the GIC needs #address-cells in the
+GIC node. Set it to 0, as the other GIC nodes do. A following patch
+adds the first interrupt-map on this SoC.
 
 Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
 ---
- drivers/bcma/core.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ arch/arm/boot/dts/broadcom/bcm47622.dtsi | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/bcma/core.c b/drivers/bcma/core.c
-index 1cda615a5a21..438a771f5bd3 100644
---- a/drivers/bcma/core.c
-+++ b/drivers/bcma/core.c
-@@ -80,19 +80,40 @@ void bcma_core_disable(struct bcma_device *core, u32 flags)
- }
- EXPORT_SYMBOL_GPL(bcma_core_disable);
- 
-+/* d11 rev 128 to 132 need a short FGC pulse around the reset release */
-+static bool bcma_core_needs_fgc_pulse(struct bcma_device *core)
-+{
-+	return core->id.id == BCMA_CORE_80211 &&
-+	       core->id.rev >= 128 && core->id.rev <= 132;
-+}
-+
- static void bcma_core_enable_wrap(struct bcma_device *core, bool second,
- 				  u32 flags)
- {
-+	bool fgc_pulse = bcma_core_needs_fgc_pulse(core);
-+
- 	bcma_core_disable_wrap(core, second, flags);
- 
- 	bcma_wrap_write32(core, second, BCMA_IOCTL,
- 			  BCMA_IOCTL_CLK | BCMA_IOCTL_FGC | flags);
- 	bcma_wrap_read32(core, second, BCMA_IOCTL);
-+	if (fgc_pulse) {
-+		udelay(1);
-+		bcma_wrap_write32(core, second, BCMA_IOCTL,
-+				  BCMA_IOCTL_CLK | flags);
-+	}
- 
- 	bcma_wrap_write32(core, second, BCMA_RESET_CTL, 0);
- 	bcma_wrap_read32(core, second, BCMA_RESET_CTL);
- 	udelay(1);
- 
-+	if (fgc_pulse) {
-+		bcma_wrap_write32(core, second, BCMA_IOCTL,
-+				  BCMA_IOCTL_CLK | BCMA_IOCTL_FGC | flags);
-+		bcma_wrap_read32(core, second, BCMA_IOCTL);
-+		udelay(1);
-+	}
-+
- 	bcma_wrap_write32(core, second, BCMA_IOCTL, BCMA_IOCTL_CLK | flags);
- 	bcma_wrap_read32(core, second, BCMA_IOCTL);
- 	udelay(1);
+diff --git a/arch/arm/boot/dts/broadcom/bcm47622.dtsi b/arch/arm/boot/dts/broadcom/bcm47622.dtsi
+index acaa19bc858d..4e9fc2a85b26 100644
+--- a/arch/arm/boot/dts/broadcom/bcm47622.dtsi
++++ b/arch/arm/boot/dts/broadcom/bcm47622.dtsi
+@@ -119,6 +119,7 @@ axi@81000000 {
+ 		gic: interrupt-controller@1000 {
+ 			compatible = "arm,cortex-a7-gic";
+ 			#interrupt-cells = <3>;
++			#address-cells = <0>;
+ 			interrupt-controller;
+ 			interrupts = <GIC_PPI 9 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_HIGH)>;
+ 			reg = <0x1000 0x1000>,
 -- 
 2.56.1
 
