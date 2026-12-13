@@ -1,101 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797200954;
-	b=WH8dCni2bd+U/Ns/CvtZdn34yVL4NNUjIxfqQOPas3Ai+3xekgKSeyVSzzdUdC729Ldi
-	 mHCMbP4SXyWBjdz+6HOKz5TIY267EUcL37b6XS3F+Avw+nf8ADfl0cgfUUxwgB5lW0efo
-	 scV1QELPxNAAOf9gD38Wtjbnbw0b/fxjsyb+5F5irNJ+KQp7cr8M+B1joLNqCP5BPF77J
-	 5u5ddXMUmMXJ6JwPU4be/CC5oVnuNSFy+s/aWE+vQ0gODlekZIrfZkT8i0lqKGwpnrc2N
-	 vZMUBm1ew8d9TD8b7p7HL1tWulithzpgExO1SxJ1AbVA/4xODvF+kh0fPKqlwZqJh+w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797200954;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797200983;
+	b=kMB0+zmz87X3aW0Z3BK4TybKrdKONz51hdSx0BmhZ8DYs2VxV47cNL4AIyp9I6a06CKs
+	 gkfvF5DUD9BCoOqxG3FDWLZPctMiuxvf9Axwaroc3c1VaBEZkYBbmY9rz7fZtxGr9dh/N
+	 GX5V08JvxZqhf6WRelVhgoYPN3VyTZc6F8cqTMOjj5OuoB2/Z+F/XcK4gaC7uwboupfK+
+	 epFl9oH5l8wMgPIvRyYLsgWV25tdZyJUOG8nUFqCtFniR94+HcHX2F9pRdhxJaG5/RVyr
+	 oI8qNioaxJRe59cz3YUmLgGkY0N5KdXTLFWYfV2ISM7lugCMc5CqcvZiEmJE0E9LG8Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797200983;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=4uRiOugD06gW5p1CUwJCDY9XYI0FGjRooHgVugr3Jtk=;
-	b=2X0bGLYsOjyVVkhjwBUgddLdMG9l1KPIz8yCfXaP/9zcGjznc9rO3xVGsb0Sg3x9sOw+
-	 UjXNR37oDhjjPUB05QLMB1wT5R2v+VHMrQIG2Q0hbTP25D8TbyZnWrIHpqdm+4MCe3121
-	 k1tsaw9taKQ5BtMrAfqNe4XAijDn1cD7FxzeoA/xCN5MqzgnLxOMOKA8BGCGnqfA4t+zS
-	 cOhNEZdCNAeoH5+urzeN56deIjX9sPYYgHcarn9WbznEPwU4gDRGd6YJJN5WHP8eLHtWe
-	 qHwAaIBU9ib5ghj+hCYomPK1YgJn87VA8sBZ3q20kPN+edhcEcjv1pz3Fgow7StDE8A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LKefsMAK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:X-Received:
+	 MIME-Version:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Content-Type:Content-Transfer-Encoding;
+	bh=Zh/tRz0opnPj+6tUYUA8AA395PKkbNeTsf3PW44MJVE=;
+	b=3OhghMH34dDqIp6DnWA1Ne10KacA6VRuPgfPw/JvLKlAC75ZyT6Gndft8TSyupP5WjQl
+	 ukSbS9MbX8i4lSjjseWA3W3EQUHUcM/1XQyetWLgRHd0VioRCqNYHirvnGSPZV2b2wxmM
+	 z5YApsigQKkiGBtjTbhsEIxB188pWWKvHusMrFOCbC/oSh2C0bp5rPs1FQRRvieACRjjc
+	 sn+07VDQM5jL1PK/oqF3ndaznYG26jPuRraQw3ZzRL6mnvbwO13j3IOKV+McQiNwFkXjH
+	 HcS4RW3/4zByMl0moP+2FkwC/sNqYJtmIl4jPQ5evWG7qMPuSowIu+rGX6dwroYqECg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=QLCxsjX0;
+	arc=none smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94AF9606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:29:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94AF9606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 075EE606A31D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:29:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 075EE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LKefsMAK
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c55725f83eeso381703166b.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:29:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797200952; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mlC/oAf/66xsObOsDKDc9bztE0ID8fynWEJ7jRPpQ9GsMHbHA/6SRFzNBkLggE47xU
-         TQLrNaJPYdAus3yfPi2BR/NLYxAuoOEf/HsQhF+L9vjMxtM1VHxInAgnpM4UaPFsL4t1
-         yBYR4bEmHM2WvJhOx43wfiNduWSzb0bt0mGb9hC6LfxhvnHV6IiabhXgIUWoq9zfO+a9
-         G7n+8I6fg9ooDrMUem3c5ifQy0yphZ9QNDpRklV9h6hkjHVGHGYGN+6iguedCTAiGw9h
-         S8GvVUHXUZpGfKUbfh6/OIpaP7VRqTWG8A4kyxTJbcj8WTsFaKWOPcs/v+klZJdmhgTY
-         p3jw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=4uRiOugD06gW5p1CUwJCDY9XYI0FGjRooHgVugr3Jtk=;
-        fh=BZPt/mZ98gc3g44C8rk8Pb/TS86HIvNtzB0XNrOpV0s=;
-        b=tDLUIIxH3lBrSXq7ZZIIsZnLEaRbPoHFbzeBn9nboyBx6W6uZEodJ75f4Wi6EMt0cO
-         OIhyuMXafO8+0bpSynUmmYTW++ODHkNk+77QiABaWnZS2aVwQPpYmdkhoc3lyO7qd11e
-         NUWm9RTx1zHunbQ64X0XHWOdxM6EeftxQxCr8P0bfzXHBRbHRQQg2cVsxxH8P+jh6ob+
-         w3JmVvBsEKD4jvg7aRT7a52yN1K/BImbngneTH/FQJJPs8uMMFOZpOewleacDOk8QR/j
-         FfYSJNnhA/B6KyZB/hIk4Dsin2AcidLUZR0iZTg7Y39y8YBkjk+7spWpNaDqAVo1QIau
-         D6xw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=QLCxsjX0
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6c30ea07359so1745931a12.2
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:29:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797200952; x=1797805752; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4uRiOugD06gW5p1CUwJCDY9XYI0FGjRooHgVugr3Jtk=;
-        b=LKefsMAK4rEiuK6tcrTqWCmorozrUWt+/Sp9eCqHmqQEI7F+DW770RKG7k0TXUU8Da
-         L0DoxbttPQiinQLbIvuNJ7toBQTTWgplAK7xmP8lfZY4+3KnDRke7GsIpc6MHu07WR1F
-         x6fhl2teXT+X4eO6ULU16W4A/i27Sokcn+QKgvJ3YNvzB0RXiN3ZYUr3/FmSKNkNtLAr
-         /iopPQ+lyBkjIvg6V2cCu8LMdDQ6BdL1DTMsFVBRTkxyPPZYkGKReXtV5vqPhsCOFtpW
-         SLreik+1PO/7NeNly7ol2N5/azKwjXVy8hIcY6gxiyR9a+/e9SfNgWyrDtZV8Q4UvHul
-         jHtA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797200952; x=1797805752;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=linux-foundation.org; s=google; t=1797200980; x=1797805780; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:to:subject:message-id:date
+         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4uRiOugD06gW5p1CUwJCDY9XYI0FGjRooHgVugr3Jtk=;
-        b=SKz24OvVA7weCVmcQhM6LoYB8JalfMwtkcHFVYrZFsk9XsxijW2XtqpDcq7QFlewrF
-         21YZqPIFFW7JWgv19giD5rlY6nqit0R7+yd0dEAGl9H8tddtvzSu81kiGtds7EghDBIl
-         BMa6ST1025Cj/tzvSlxYFVIKUStjLJd218gBc9SeXDKp6NTEgh9Mfwt0XPX8FxHc3/Ee
-         CLgRzPq20djzuA7OvWoonMZtc9VquWZxzcYt37Q64aZ0DAVyoc4WASc3S/QCN7Ss2e42
-         fTo9XqupKztzWNNK7Ivo4ALZG6bzhW50b/oSgt0hto2a2WJvzwZ0mN/e0zjd/AS9UfPn
-         65Mw==
-X-Forwarded-Encrypted: i=1; AL+hErFJh+aQhIY5F/qBcYx/2IZCnWRu2xkjxiadu5U2KITB1Cfh715M/MmcIxiVOOXGKLnvI82iCx8gp0cUWM4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8X68xtIf8ehSnCVxvFV6/sBcUbTtmFli1fXQlNSnH/zQeCL3/q
-	dgyyAuOsb8SOtnBNKMiZh2DZcWhPPpYNdWGiXMT7wnfReHOY5zc4VJ9QANyxAkoRgscyp/fyPNK
-	nXtRDX3GMZlWGbGFBkeJhN1/sZIfqYcg=
-X-Gm-Gg: AZFdTZePyW4HO+wDwolMC2VxwrMqYNEUHHV2nLUcmYbWWP+E1LKoGOAS1SaYFePwwCr
-	0Vzi4hRHV93adWafQrjPNWQc9wScV0ns9U1Psrgy02qr5MKt+Nk/K1c+tz5tbXuT9MFm5zfjFcx
-	A1tP2g1c3AamHNelMCfXbmkWJQx1ZlMakcTEdhWQNWnE5q93SN7X46kBbpczG5mLkw+J4Lvb9To
-	mbhi0yUsWmYIcc9DyJvzAPLV4UGTftI7cz+h0HB46VVpdxJNwsFoGk2EwDiaOXeprj/N9b7P1rx
-	ZfX7VoEoB/sCT9un2nCXRlehISitf0pyrH4gtpdKgGL229kyhM9jAjmJNkCLYwnm5e4BYxvBluJ
-	oZ236RPrRDJcjWp9S2r7WU5VRFFmv99MNXiezcuh68+qQBMsU/kAT7eqj9Ej8ZNN+h2gFwvDdPk
-	i+H/A5YnZ1NxqtEz+7acamLj7nvalgskOqj7B6fKCt8TI=
-X-Received: by 2002:a17:907:c387:b0:c3f:153a:865f with SMTP id
- a640c23a62f3a-c55ede12edemr278877766b.40.1797200951510; Sun, 13 Dec 2026
- 14:29:11 -0800 (PST)
+        bh=Zh/tRz0opnPj+6tUYUA8AA395PKkbNeTsf3PW44MJVE=;
+        b=QLCxsjX0RbXjEN45r4ZQeXJIw1lUb188/cI+omjM81j0AT0qwOsXGCqLYPdaZCvdyl
+         WJCY1qSgyXLv6U9TvBrdqZUqKZ+akqaa5c3cmxTy74ClGJbEuS5d/gs6PX5U+4AiYQh3
+         FyK/j/bOALROsqmwPhr90+11rv9rCnDHwt+jY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797200980; x=1797805780;
+        h=content-transfer-encoding:content-type:to:subject:message-id:date
+         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Zh/tRz0opnPj+6tUYUA8AA395PKkbNeTsf3PW44MJVE=;
+        b=D8Gk2Hi5g+q8JnNNFuwM3kOvweVDuGIW+hEUMkwQew//hencFH7f9oorvj2ohmgDza
+         482K6FomVLy54ZWag7ZjHImxlweQw18Zc4gtmkxyig9mv0Lu9/1jkHXHpM3ayEh+sYl7
+         HeiMkJSvJw3dCvVm8XsvatxJWOrGp6uuerSX31BUzl+4PYmdwvvMho/VkX8qStifoLVv
+         O2o+fnzkk6E2VO/pqpCa64JnODzCVp/r/VmDiotEIorfnPEdp/grjU6e/dj/6Xbd/MTu
+         8jgcKhfhUKQnufHHo3UC7b6ZGIpCvxK6ss8c5BFWGkf4j4DZIzz1Mpwav3YXCvMepGZp
+         chcQ==
+X-Gm-Message-State: AB4q+uGGeNhiiZbghJ1FibpyZUcRW/dxY9mZOw7AhzaSR+SdnVG5UMBN
+	XumJzvt2XE0xd0oMAZjk/E3+cIYUTmVhorz7Hixi+XOb4aX/2/JEjlG00hY/nHetS2OBx5ynk69
+	dMpi7LeI=
+X-Gm-Gg: AZFdTZdtK954q8id60DOhWUNFvGjmKQoGYUnD47YdYnfNNPEVTUcQgR8R4ENlCgm1ju
+	cgkfbOjmHEKGegUbBY9abTMu1smx3NMQZLHljDkKnxIedlLiGtJwDKQ8C+0zt0OR3E7tAdcp7o1
+	vW7n29lswLM9gqdW9GucmTlE3m+lIRMu8hpBfwcn0SWYxObj+8KKHCvGcut3XOrSnGs+Mtc8rOr
+	wkUYBZfOen3DGlT6g6FzX+AgWogUrPEi+HwxBevmm/1PP1SKpVe+YH9+0LMlm70RdYGw+Toot3Z
+	j8GKLux2Fhh50YtUq6nzZO/9j9qTPknU4MVzEja4/zcZj+Zv6Mg3Iq9Jrd52dNzeHeh8HwukNtz
+	4TeI522LYjfVDnr61AWvTjb8C28xpfxmnU/6suTCo3qDa9QJorxHf8c5IVYT418qnQvGTQGY7cW
+	ld6mK2E+xKPs8SryOFYgyPfrA0elPyP0GjVoasqxVmvos8cqizUTT0zPRI0tgYduFAYSbYVmjue
+	QBdSUMeBTau6Jfp1cimWf3mlpevwEDN0YaDYCE05qIUPoNW8bwkifs/knMlh9J0sWzrFtjvD861
+	bW82FAZ78m7qsbgw0nKnizyjKt8a1e/9soGeYWS11DAnWpQ41RVbY1H2Pd65uF88+hCj/VLUx/v
+	QcvepCoUkhXL/X8dOPPjEGoU6
+X-Received: by 2002:a05:6402:548a:b0:6b8:7dd3:b587 with SMTP id 4fb4d7f45d1cf-6c36c478a53mr2316476a12.19.1797200979752;
+        Sun, 13 Dec 2026 14:29:39 -0800 (PST)
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com. [209.85.208.48])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40db0fdfcsm1373023a12.23.2026.12.13.14.29.39
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 13 Dec 2026 14:29:39 -0800 (PST)
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b8977f2785so3480559a12.3
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:29:39 -0800 (PST)
+X-Received: by 2002:a05:6402:e99:b0:6b4:583b:daf5 with SMTP id
+ 4fb4d7f45d1cf-6c36d5eb4f0mr2624338a12.43.1797200978413; Sun, 13 Dec 2026
+ 14:29:38 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,377 +91,1320 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213-marvel-pal-rendezvous-fix-v1-0-7e27a2c183f5@gmail.com>
-In-Reply-To: <20261213-marvel-pal-rendezvous-fix-v1-0-7e27a2c183f5@gmail.com>
-From: Magnus Lindholm <linmag7@gmail.com>
-Date: Sun, 13 Dec 2026 23:29:00 +0100
-X-Gm-Features: Aa3M54p-cD62k0O82XrrkFEjkWGcGIu8rf1sFob_xpgIHEehuO6p_9jMB27x550
-Message-ID: <CA+=Fv5R=Tr0tS5rY=nB1uk=MrR9Y3WBgeTmd17jUANi609f-Nw@mail.gmail.com>
-Subject: Re: [PATCH 0/2] alpha: marvel: stop the console from parking
- secondary CPUs
-To: Matt Turner <mattst88@gmail.com>
-Cc: Richard Henderson <richard.henderson@linaro.org>, linux-alpha@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Sun, 13 Dec 2026 14:29:21 -0800
+X-Gmail-Original-Message-ID: <CAHk-=wg+YoaaypJr9FubZPmc2mfMyXKQ3jd1hxu28ZQsH9M5QA@mail.gmail.com>
+X-Gm-Features: Aa3M54oJybTHSrIyfI4fDd0ROlgX_0CTaTlklcFAUrrMHfVv53s_86wmRsXaBfs
+Message-ID: <CAHk-=wg+YoaaypJr9FubZPmc2mfMyXKQ3jd1hxu28ZQsH9M5QA@mail.gmail.com>
+Subject: Linux 7.4-rc7
+To: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Matt
+So there's nothing particularly surprising here. And that obviously
+includes the "it's not surprising at all that it's a big rc7".
 
-On Sun, Dec 13, 2026 at 8:02=E2=80=AFPM Matt Turner <mattst88@gmail.com> wr=
-ote:
->
-> My AlphaServer ES47 has never been stable under Linux. I bought it in
-> 2010 and did not start using it until 2013. Under load it hangs with no
-> oops, no panic and nothing on the console. I have just found out why,
-> and this series fixes it.
->
-> The SRM console leaves a CPU rendezvous flag set at physical address
-> 0x140 when it boots the OS. While the flag is set, the UNIX PALcode
-> parks every secondary CPU, at an arbitrary instruction, from its own
-> 128th interval-timer tick until the primary's. On my ES47 that is about
-> 1 ms out of every 129 ms. If the primary CPU is spinning with interrupts
-> disabled on something the parked CPU holds, the primary never takes the
-> tick that would release the secondary, and both CPUs are stuck for good.
->
-> Patch 1 clears the flag early in boot, before the interval timer starts,
-> when no CPU can be parked yet. Patch 2 keeps the one other thing the
-> PALcode does only while the flag is set, a periodic read of POx_SCRATCH
-> on each IO7. Nothing I found says why the PALcode does those reads, so
-> patch 2 repeats them from a timer, with a parameter to turn them off.
-> Patch 1 stands without patch 2, and if you would rather not carry a
-> timer for an unexplained workaround, I will drop it.
->
-> The history below is long. The result is under "Testing".
->
-> How the hang looked
-> -------------------
->
-> The machine freezes silently. Serial console and netconsole go quiet and
-> no kernel detector fires: no RCU stall, no softlockup, no hung-task
-> report, even with all of them enabled. Alpha's sched_clock is
-> jiffies-based, so a time-based detector cannot fire once the timer stops
-> ticking.
->
-> The management console (CMM) eventually notices, and prints for each CPU
->
->   ~CMM-E-(srom_poll) DUO 0, cab 0, drw 0, EV7 <n> in hp: 0 sp: 0 needs to=
- be reset
->
-> The order in which the CPUs are reported differed from hang to hang, but
-> EV7 1 came first more often than not. The first message could take up to
-> a few minutes to appear after the machine actually stopped, and there
-> was sometimes another few minutes between the messages for the two CPUs.
-> The CMM's HALT, which it pulses before giving up, does nothing to a hung
-> CPU. No machine check logout frame is written for this class of hang.
->
-> The most reliable trigger I found over the years was the git test suite.
-> It could take anywhere from minutes to several hours.
->
-> I replaced a lot of hardware looking for a fault: the CPUs, the DUO
-> board, all the RAM, the VRMs and finally the management board. I ran on
-> each power supply alone. None of it changed anything. A second ES47
-> owner reproduced the hang with Linux 7.0, and Linux v2.6.32 from 2009
-> wedges the same way, so it is not one bad machine and not a recent
-> kernel regression.
->
-> What is going on
-> ----------------
->
-> All offsets below are in the UNIX PALcode V2.08-19 shipped with SRM
-> V7.3-11, which is the PALcode Linux runs on.
->
-> The interval timer interrupt is handled in PALcode before Linux sees it.
-> The handler acknowledges the interrupt, increments a per-CPU tick
-> counter, and every 128th tick falls through to a rendezvous check. The
-> check reads the doubleword at physical 0x140. If it is zero the handler
-> returns normally. If it is not, the CPU whose ID matches the doubleword
-> at 0x100 (the primary) sends RBOX_INT<23> to every other CPU named in
-> the console's CPU mask, using RBOX_IREQ. Every other CPU acknowledges
-> its own RBOX_INT<23> and then spins in PALcode, polling RBOX_INT for
-> <22> (HALT) or <23> to be set again. That loop has no timeout and stores
-> nothing, and the CPU is already in PALcode, so it takes no interrupts.
-> The CMM's HALT does not set <22>, which is why it is ignored.
->
-> The flag is written by the console's show_version(), at power-on
-> initialization, as
->
->   !!(vg_controllers || mc_controllers || datafire_found)
->
-> that is, it is set when the console found a graphics controller, a
-> Memory Channel adapter or a Digi DataFire SYNC 2000 card. There is no
-> test of the OS type, and a machine with none of those devices never has
-> the flag set. My ES47 has a Radeon 7500 on AGP, which the console's
-> probe table counts as a graphics controller. The console only computes
-> the flag at power-on: once it has been cleared, halting to SRM and
-> booting again starts both CPUs with it still clear.
->
-> The deadlock then needs two things within the 1 ms between CPU1's 128th
-> tick and CPU0's:
->
->   1. CPU1 takes its 128th tick and parks while it holds tasklist_lock
->      for reading, which wait4() does while it walks its children.
->   2. CPU0 enters write_lock_irq(&tasklist_lock) from release_task(),
->      exit_notify() or copy_process(), and spins at IPL 7 for that
->      reader.
->
-> CPU0 now takes no interrupts, so its 128th tick never comes, so it never
-> sends <23>, so CPU1 never leaves PALcode and never drops the read lock.
-> Nothing machine checks, and the CMM's liveness poll times out.
->
-> Anything that reaps children with wait4() on both CPUs at once gets
-> there, and git's test suite does that constantly. Threads, context
-> switches, page faults, waitn() and pgid() loops, and pure lock or wakeup
-> traffic do not. A single CPU in the OS never wedges, because the only
-> CPU is the primary and never parks. Time to hang ranged from about a
-> second to hours because each reap is a chance event. The spinning CPU is
-> Linux's, so backtraces always pointed at tasklist_lock, but the CPU
-> holding it was not running Linux code.
->
-> Debugging history
-> -----------------
->
-> Dates are 2026 unless noted. Most of this turned out to be wrong, and
-> the wrong parts are still visible in my local branches.
->
-> 2010 to May: the machine deadlocked "after random amounts of time"
-> whenever it was loaded. The earliest CMM messages I have logged are from
-> August and September 2025. From February I reverse engineered the CMM
-> and SM protocol, which produced the tooling I used for everything below.
->
-> May and June, IPI theory. I suspected a lost edge-triggered IPI leaving
-> two CPUs stuck in csd_lock_wait(). I wrote patches to serialize
-> synchronous IPIs, to poll for pending IPI bits in do_entInt(), and to
-> defer the boot CPU's IRQ disable in common_shutdown_1(). Some of what I
-> found on the way was real and went upstream (the Marvel IO7
-> irq_set_status_flags and lock-ordering fixes, the RTC access through
-> work_on_cpu(), lockdep support for Alpha), but none of it fixed the
-> hang. In August I added a probe that sampled RBOX_INT<19> whenever a
-> software IPI was pending: zero lost IPIs in 1.07 million. EV7 IPIs are
-> level-held. The IPI theory was dead.
->
-> June, the CMM. Reverse engineering the CMM firmware showed the "needs to
-> be reset" message comes from a HALT watchdog (srom_poll) polling a
-> hardware status bit for each CPU, and that this path writes no logout
-> frame. That is why every capture I tried found nothing: for this hang
-> there is nothing to find in the error logs. I found the MBM setting that
-> keeps a wedged partition parked instead of resetting it, which every
-> later live capture depended on.
->
-> June, "maxcpus=3D1 reproduces it". A git loop hung after 73 minutes with
-> maxcpus=3D1, which I took to kill the SMP theory. In September the same
-> configuration ran 5 hours clean. I never explained the June result.
->
-> June to October, WTINT. Runs with CONFIG_ALPHA_WTINT=3Dn and idle=3Dpoll
-> survived, so I concluded that an idle CPU lost its wakeup. I analyzed a
-> race in the WTINT path, built a 75-byte PAL patch for it and flashed it.
-> In August I measured WTINT as a no-op: RPCC kept running at full rate
-> while the CPU was supposedly idle. The analysis had been done on the VMS
-> PALcode at the start of the firmware image, not the UNIX PALcode at
-> 0x10000 that Linux runs. In October I found that in the UNIX PALcode
-> call_pal 0x3e goes to OPCDEC, and Linux patches it to a nop on first
-> use. The WTINT theory was wrong.
->
-> June to August, hardware. With CPU1 removed from the partition in
-> software I got 6 clean reboots and a 69-hour soak, and declared it a
-> faulty EV7. The hang came back when I assigned it back, with EV7 0
-> flagged first, and then came back on a new board. I armed the on-chip
-> logic analyzers and captured scan dumps of both CPUs from five hangs.
-> There is no bit-to-register map, so all I could say was that 95% of
-> latches were identical from one hang to the next, which I read as a
-> deterministic fault that Linux could not cause. The first half was
-> right. I also ran a power supply A/B (5 runs each, not significant). A
-> scandump of a running CPU crashed the machine.
->
-> Over 4000 machine check frames drained from the MBM log showed
-> RBOX_N_ERR set in every CPU1 frame and RBOX_S_ERR in every CPU0 frame. I
-> spent a long time on that link, and it led nowhere. Many of those frames
-> were taken while a CPU sat in the console, and the UNIX PALcode handler
-> never decodes those registers anyway.
->
-> September, the reproducer. A fork/exec storm wedged the machine in
-> minutes. On September 28 I wrote a small program, churn, with a mode per
-> syscall pattern, one pinned copy per CPU. Its clonenosig mode, in which
-> each CPU's parent creates CLONE_VM children without an exit signal and
-> reaps them with wait4(), wedged the machine in 3 to 40 seconds. Reaping
-> children with wait4() on both CPUs wedges; threads, page faults and
-> plain lock traffic survive for minutes. The same test is clean on
-> x86_64. The program is public:
-> https://github.com/alphalinux/alpha-reap-churn
->
-> September to October, locks. A bounded lock-wait debug option panicked
-> in _raw_write_lock_irq() on tasklist_lock from release_task() on its
-> first try. That was the right place and I read it wrongly, as an LL/SC
-> livelock. I tried ticket spinlocks, generic qrwlock, and a delay on
-> every LL/SC retry loop: spinlocks, rwlocks, cmpxchg, xchg, atomics and
-> bitops. All still wedged, one within a second. On September 29 I
-> believed the June SMP patches fixed clonenosig, with a 300 second and a
-> 3600 second run to show it. They did not: each patch alone wedges, and
-> all four on a clean tree wedge. Separately, the crashes I blamed on the
-> hang while running my tickwatch tool were the tool starving itself with
-> SCHED_FIFO.
->
-> October and November, wrong PALcode, more ruled out. After finding I had
-> analyzed the VMS PALcode, I redid the static analysis on the UNIX one. I
-> replaced the management board. I tried a kernel with no wh64
-> instructions, SRM 7.2 against 7.3 (the PALcode region is byte-
-> identical), a non-striped memory configuration, and every old kernel
-> that would boot. Another owner's ES45 ran the test for 300 seconds
-> clean.
->
-> Tru64. I imported a Tru64 5.1B-4 kernel into Ghidra and enumerated every
-> EV7 CSR write it makes. Two differences showed up: it writes RBOX_IMASK,
-> and it sets RBOX_NSVC<20> (DWR) on every CPU. I replayed Tru64's exact
-> per-CPU sequence under Linux. It was stable, and clonenosig still wedged
-> in 5 seconds. A poller of every RBOX error and config register saw no
-> change at all before a freeze. So it was not an EV7 configuration
-> difference either.
->
-> November 12. A kernel that bounded every lock slow path by cycles and
-> reported straight to the SRM console showed CPU0 spinning on
-> tasklist_lock with exactly one reader. Per-CPU lock trails showed the
-> reader was CPU1, that it had taken the read lock and never released it,
-> and that its event count had frozen. A stack scan of CPU1 from CPU0
-> showed sys_wait4 -> do_wait -> wait_consider_task -> wait_task_zombie,
-> no interrupt frames. A quiet probe, with CPU0 not touching shared memory
-> for two seconds, still did not release it. A sweep that took every
-> relevant cache line exclusive from CPU0 did not release it. So coherence
-> and starvation were out. A snapshot of RBOX_INT on CPU1 at the wedge
-> read 0x8000: the interval timer interrupt pending and never taken.
->
-> I stopped CPU1's on-chip logic analyzer from CPU0 at the wedge and read
-> its trace: five distinct instruction words, period six. Running a
-> call_pal rduniq loop pinned to CPU1 produced the same five words. A user
-> loop gave 1895 distinct words and a getpid loop 1967. CPU1 was looping
-> inside PALcode.
->
-> I then listed every backward polling loop that has no stores in the UNIX
-> PALcode. One matched: 0x6aec, right beside the timer handler's 128-tick
-> branch, which led to the flag at 0x140.
->
-> To prove it I wrote zero to physical 0x140 through /dev/mem on a
-> running machine. A 300 second clonenosig run finished for the first
-> time since I got the machine, 1.9 million processes. I wrote one back
-> on the same boot and it wedged about 30 seconds into the next run.
->
-> The patch followed. My first version cleared the flag from a late
-> initcall, and it stalled during boot: a secondary parked at the instant
-> of the clear stayed parked, because the primary no longer sends the
-> release. I added a release, sent through RBOX_IREQ three times, 1 ms
-> apart, because a CPU that read the flag just before it was cleared
-> acknowledges <23> before it starts polling. Then I cleared the flag from
-> marvel_init_arch() instead, before the interval timer runs, and the
-> release was no longer needed.
->
-> What I do not know
-> ------------------
->
-> Why this is not a problem for every Marvel user under Tru64 or OpenVMS.
-> I do not know whether Tru64 sets, clears or reads the flag. I found no
-> access to physical 0x140 or 0x100 in its kernel image by constant
-> address, and neither PALcode writes 0x140, but a search for constants
-> cannot see an access through a base pointer plus a displacement, so I
-> cannot say that Tru64 never touches it. The VMS PALcode contains the
-> same rendezvous. Whether Tru64 runs with the flag set is therefore an
-> inference, and I have not seen it run.
->
-> My first guess was how their locks work, and the little I could check
-> does not support it. Their source is closed, so all of this comes from
-> the Tru64 kernel binary. Its simple_lock and read/write lock routines
-> never change the IPL, so a waiter spins at whatever IPL its caller had.
-> Its clock interrupt is at IPL 5 (SPLCLOCK in its headers). exit() takes
-> its process locks at the caller's IPL and raises it only to 4, around
-> the process group work. wait4() raises it not at all. I found no process
-> or process group lock taken by hardclock or its direct callees, but I
-> did not follow indirect calls, so I have not shown that Tru64 cannot hit
-> this. The locks do have timeouts. simple_lock gives up after about 15
-> seconds, and rws_write_lock panics with "rws_write_lock: wait timeout",
-> so a long wait there ends in a panic and not in a silent hang. What I
-> expected for OpenVMS, that taking a spinlock raises the CPU to the
-> lock's IPL, I have not checked at all.
->
-> Linux is different by design. tasklist_lock can be read from interrupt
-> context, so its readers (wait4(), /proc walks) run with interrupts
-> enabled, and its writers spin in write_lock_irq(), which on Alpha is IPL
-> 7 and masks the clock. Linux's rules allow waiting with interrupts off
-> for another CPU, on the assumption that the other CPU makes progress by
-> itself. The console rendezvous breaks that assumption, because it makes
-> the secondary's progress depend on the primary taking an interrupt. I
-> think that is a fault of the platform code, not of the core locking,
-> which is why the fix is here and not in kernel/fork.c.
->
-> I also suspect the rendezvous exists to deal with a timing problem in
-> large GS1280 systems, and is not needed on an ES47 with two CPUs. That
-> is a guess. I do not know what the periodic POx_SCRATCH reads that patch
-> 2 repeats are for either, and I could not find a note on them in the
-> console, the PALcode or the Tru64 kernel.
->
-> The Marvel code in the kernel refers to the "Marvel / EV7 System
-> Programmer's Manual", and I have never found a copy. If anyone has one,
-> I would be grateful for a copy; I doubt HP will mind. On November 16 I
-> asked Jeff Wiedemeier, who wrote the original Marvel support, whether he
-> remembered anything about this. Facebook was the only way I could find
-> to reach him, and I have not heard back.
->
-> My guess about why nobody found this earlier is that support for Linux
-> on Alpha had ended at the vendors before Marvel support reached the
-> kernel, so very few people ever ran Linux on a Marvel machine, and Tru64
-> and OpenVMS users never saw it. Neither of those is something I can
-> show.
->
-> While I was chasing this, Magnus and I added a number of Kconfig options
-> to Alpha that I hoped would catch it, LOCKDEP among them. They did not
-> find the bug, but they ruled out a lot of other possibilities.
->
-> Testing
-> -------
->
-> On a two-CPU ES47 (SRM V7.3-11, UNIX PALcode V2.08-19), with a cold
-> power-on so that the console set the flag:
->
->   - The flag reads 1 at boot, marvel_init_arch() clears it, and both
->     CPUs come up. No warnings, no machine checks.
->   - 30 minutes of the wait4() workload on both CPUs, with the reads from
->     patch 2 enabled (the default), ran clean.
->   - A cold boot with maxcpus=3D1 comes up with one CPU and clears the
->     flag.
->   - Earlier versions of patch 1 cleared the flag from a late initcall
->     and sent the release by hand. With those, the workload ran clean for
->     an hour with the reads off, and for 3 hours from both a cold
->     power-on and a warm boot with the reads on.
->   - Before the series the same test wedged within 3 to 40 seconds.
->   - shutdown -h returns to a working SRM prompt, and booting again from
->     there without a power cycle starts both CPUs with the flag clear.
->
-> I have not tested a machine without a graphics controller, where the
-> flag is never set and the series should do nothing, or one with CPU1
-> deassigned in the management console.
->
-> Based on lindholm/for-next at 799016fa1ad9.
->
-> Signed-off-by: Matt Turner <mattst88@gmail.com>
-> ---
-> Matt Turner (2):
->       alpha: marvel: clear the console CPU rendezvous flag
->       alpha: marvel: keep the console's periodic IO7 reads
->
->  Documentation/admin-guide/kernel-parameters.txt |  9 +++
->  arch/alpha/kernel/core_marvel.c                 | 95 +++++++++++++++++++=
-++++++
->  2 files changed, 104 insertions(+)
-> ---
-> base-commit: 799016fa1ad960b24f438bc6716aa5ac204617d2
-> change-id: 20261212-marvel-pal-rendezvous-fix-112feac94c46
->
-> Best regards,
-> --
-> Matt Turner <mattst88@gmail.com>
->
+There's various small random fixes everywhere, and I suspect that the
+vast majority of them were for things that were pointed out by various
+AI tooling. Not like I tried to do the stats, so take that with a
+grain of salt, but I don't think I'm stating anything controversial
+here. Lots of random small edge cases, often in setup/teardown
+ordering etc.
 
-Very impressive work and thanks for the detailed history in this cover-lett=
-er.
-The cover-letter stands on its own for good reading and some very useful
-insights on the Marvel platform and how it interacts with the Linux kernel.
-Thanks for sharing the details.
+Full shortlog appended, but it's mostly drivers, with some filesystems
+(smb and fuse, but small noise elsewhere too), and some core kernel
+and networking. With the usual selftest and documentation updates.
 
-Thanks again,
-Magnus
+So we're still on track, and I'd once again like to point out the
+obvious: the holiday season is approaching, and everybody should get
+their ducks in a row *before* the holiday season starts, and just take
+the season off. If you don't have stuff ready for when the merge
+window opens up, just admit it, and then let it go.
+
+If it didn't happen before the holidays, it sure as hell shouldn't
+happen *during* the holidays.
+
+In fact, just ignore that LLM noise for the season - just delete it.
+No need to feel guilty about ignoring it.  The machines will happily
+repeat it endlessly later anyway, you're not missing anything
+important.
+
+[ And for all my US peeps - the holidays is not "two days around
+Christmas day". It's two _weeks_, for chrissake! Take some lessons
+from Europeans for a change. "August" does not exist in the work
+calendar, and nobody should get anything done late December and the
+first few days of January ]
+
+              Linus
+
+---
+
+Aaradhana Sahu (2):
+      wifi: mac80211: Handle AP_VLAN in station link changes
+      wifi: mac80211: fix MLO sband lookup in sta_set_rate_info_tx()
+
+Aaron Conole (1):
+      MAINTAINERS: Update Eelco Chaudron's and Aaron Conole's email address=
+es.
+
+Adriana Kobylak (1):
+      tools/bootconfig: Makefile: Create destination directory
+
+Aibing Chen (1):
+      Input: ili210x - widen the firmware address types
+
+Aleksei Berezin (1):
+      usb: typec: ucsi: acpi: Add quirk for ASUS ROG Zephyrus Duo 16 GX650P=
+I
+
+Alex Kononov (1):
+      usb: xhci: Demote isoch buffer overrun message to debug level
+
+Alexander Egorenkov (3):
+      s390/sclp: Bail out on invalid GDS entry
+      s390/sclp_tty: Bail out on invalid GDS entry
+      s390/sclp_ocf: Fix calculation GDS values length
+
+Alice Ryhl (8):
+      rust_binder: report EINVAL for unknown handles
+      rust_binder: treat ESRCH as BR_DEAD_REPLY instead of BR_FAILED_REPLY
+      rust_binder: validate handle in get_node_info_from_ref()
+      rust_binder: read u64 pointer in BC_FREE_BUFFER
+      rust_binder: clamp write_read buffer sizes to usize::MAX
+      rust_binder: reject transaction sizes exceeding usize::MAX
+      rust_binder: align scatter-gather buffers to u64
+      rust_binder: use u64 for node and handle reference counts
+
+Amaan Cheval (2):
+      gve: do not verify the XDP configuration on program or pool removal
+      xsk: initialize the struct netdev_bpf passed to ndo_bpf
+
+Amir Goldstein (1):
+      fuse: refuse kernel-internal files as passthrough backing files
+
+Amir Hosseini (1):
+      tcp: avoid table_perturb overflow on single node hosts
+
+Amirreza Zarrabi (1):
+      tee: optee: allocate a bitmap for all valid notification keys
+
+Anandu Krishnan E (3):
+      misc: fastrpc: remove dead context drain in fastrpc_user_free()
+      misc: fastrpc: drop the DSP-response reference on channel removal
+      misc: fastrpc: fix context leak and hang on signal-interrupted invoke
+
+Andrea Mayer (2):
+      ipv6: rpl: fix skb->csum updates in ipv6_rpl_srh_rcv()
+      ipv6: rpl: unclone the skb before modifying the packet
+
+Andrea Parri (1):
+      tracepoint: Defer static call switching for faultable tracepoints
+
+Andrey Starostin (1):
+      ASoC: amd: yc: Add DMI entry for Acer Extensa 215-23
+
+Andr=C3=A9 Draszik (1):
+      power: supply: core: fix use-after-free of supplier names
+
+Andy Taylor (1):
+      Input: atkbd - skip deactivate on IdeaPad Slim 3 (14IWC11)
+
+Anh Nguyen Hoang (1):
+      devlink: fix bus name copy size in notify filter set
+
+Antoine Tenart (1):
+      tracing/probes: Fix race between probe execution and event file remov=
+al
+
+Antoni Marzec (1):
+      Input: xpad - add 8BitDo Ultimate 3-mode PID 201b
+
+Ard Biesheuvel (1):
+      kallsyms: Omit unnamed local symbols from System.map and kallsyms
+
+Armin Wolf (1):
+      drm/nouveau: Fix Kconfig issue with CONFIG_ACPI_WMI
+
+Artem Shimko (2):
+      watchdog: dw_wdt: use devm_reset_control_get_optional_shared_deassert=
+ed
+      watchdog: dw_wdt: manage reset line during system suspend/resume
+
+Artur Kowalski (1):
+      soc/tegra: pmc: Fix NULL pointer dereference in powergate debugfs fil=
+e
+
+Avi Weiss (1):
+      uprobes: avoid postponing return-probe SRCU lease expiration
+
+Bart Van Assche (2):
+      locking/rwlock: Pass rwlock to __acquire*() and __release*()
+      locking/rwlock: Report lock acquisition in non-debug do_raw_*_trylock=
+()
+
+Benjamin Kelenyi (1):
+      arm64: dts: qcom: agatti: Make the ADSP remote heap no-map
+
+Beomseok Kim (1):
+      drm/nouveau: Clear fence channel in no-signaling path
+
+Bharat Dev Burman (1):
+      ALSA: hda/realtek: Enable mute LED on HP Pavilion Gaming 15 dk-2xxx
+
+Bin Luo (1):
+      tracing: Sync and disable fsnotify_work before removing trace instanc=
+e
+
+Binye Qi (weearc) (3):
+      ASoC: amd: Add ACP ACPI flag override for MECHREVO WUJIE
+      ASoC: amd: Add ES9356 SoundWire support for ACP70
+      ASoC: es9356: Fix jack detection on MECHREVO WUJIE
+
+Bj=C3=B6rn T=C3=B6pel (2):
+      MAINTAINERS: Add Bj=C3=B6rn T=C3=B6pel as an AF_XDP reviewer
+      bnxt_en: Acknowledge the NQ before completing NAPI
+
+Bobby Eshleman (2):
+      MAINTAINERS: add Bobby Eshleman as vsock co-maintainer
+      vsock: only undo SS_CONNECTING when connect() fails
+
+Bram van den Heuvel (1):
+      USB: quirks: add NO_LPM for Kingston DataTraveler Duo
+
+Changyul Lee (2):
+      slimbus: messaging: hold lock until transaction is completed
+      drm/amdkfd: lock event_mutex while counting events for CRIU
+
+Chen Yu (1):
+      sched/fair: Expand SIS_UTIL scan depth for small LLC system
+
+Chien Kun Niu (1):
+      xhci: Give back URB under lock in xhci_urb_dequeue()
+
+Chris Bannister (2):
+      rtnetlink: look the device up under RTNL in full rtnl_getlink() reque=
+sts
+      rtnetlink: queue the rtnl_getlink() reply before releasing RTNL
+
+Chris Mason (5):
+      mptcp: reclaim forward memory after coalescing skbs
+      mptcp: don't charge a shared page twice at accept()
+      mptcp: don't charge the backlog twice at accept()
+      fprobe: Use unique IDs to tell fprobes apart
+      fprobe: Remove asm/fprobe.h
+
+Chris Sutherland (1):
+      Input: atkbd - skip deactivate for Lenovo IdeaPad Slim 3 17IWC11
+
+Christian Brauner (2):
+      fuse: make readdir requests big enough for the largest dirent
+      selftests/fuse: test listing directories with long names
+
+Christian G=C3=B6ttsche (5):
+      selinux: zero-initialize permission name array in masked av dump
+      selinux: restore the context string on -ESTALE retry
+      selinux: prevent stale AVC insertions after policy changes
+      selinux: keep pending boolean values across policy loads
+      selinux: do not cache permissive grants after enabling enforcing mode
+
+Christian K=C3=B6nig (1):
+      drm/amdgpu: switch vm->tlb_seq to dma_fence_chain handling v4
+
+Christian Loehle (1):
+      power: supply: max77759: initialize registration, configurations
+
+Chuyi Zhou (1):
+      sched/fair: Use the task's cfs_rq for PELT on delayed wakeup
+
+Claudio Forain (1):
+      drm/amd/display: Disallow idle on cursor update during ISM hysteresis
+
+Cosmin Tanislav (3):
+      tty: serial: sh-sci: set the RSCI RX FIFO trigger to half the FIFO on=
+ T2H
+      tty: serial: sh-sci: set the RSCI RX FIFO trigger to half the FIFO on=
+ G3E
+      tty: serial: sh-sci: set the RSCI RX FIFO trigger to half the FIFO on=
+ G3L
+
+Cryolitia PukNgae (3):
+      hwmon: (gpd-fan) Allow forcing the Duo board quirk
+      Documentation: hwmon: (gpd-fan) Update Duo and Win 5 documentation
+      Input: atkbd - skip deactivate for all HONOR laptops
+
+Cunhao Lu (1):
+      usb: core: hcd: Skip PHY rollback on failed autoresume
+
+Curtis McBurney (1):
+      net: keep txq->trans_start on repeated netif_tx_stop_queue()
+
+Daniel Machon (1):
+      net: sparx5/lan969x: don't report host FDB entries to the bridge
+
+Daniel Palmer (1):
+      Input: amimouse - fix the buttons
+
+Daniel Quolke (1):
+      USB: core: Add RESET_RESUME quirk for Keychron Ultra-Link 8K receiver
+
+Daniel Wade (1):
+      scsi: target: iscsi: Queue login_work under sk_callback_lock
+
+Daniele Ceraolo Spurio (2):
+      drm/i915/pxp: access the component data under lock when sending
+IO messages
+      drm/i915/pxp: access the component data under lock when sending
+stream messages
+
+Danny Zimmer (1):
+      USB: quirks: add DEVICE_QUALIFIER quirk for Mobapad C2 Lite gamepad
+
+Dario Binacchi (1):
+      drm/stm: ltdc: create blend mode property
+
+David Carlier (1):
+      tracing: Do not cache the event across trace_pipe splice calls
+
+David Hildenbrand (Arm) (1):
+      mm/rmap: avoid reusing batched TLB flush generations
+
+David Pieters (1):
+      USB: quirks: add USB_QUIRK_NO_LPM for ELECOM DEFT Pro TrackBall
+
+David Westen (1):
+      net: wwan: iosm: return the callback result of synchronous tasks
+
+Derin Eryilmaz (1):
+      ALSA: hda/realtek: Enable mic-mute LED on HP OmniBook X 16-bg0xxx
+
+Diangang Li (1):
+      io_uring/dma-buf: release the I/O context before the target file
+
+Dickson Wu (1):
+      tls: avoid recursion in tls_rx_rec_wait()
+
+Dmitriy Chumachenko (1):
+      drm/amd/display: guard NULL secondary pipe in dcn_validate_bandwidth(=
+)
+
+Dmitry Torokhov (6):
+      gpio: arizona: Fix firmware node reference count underflow
+      gpio: tps6586x: Fix firmware node reference count underflow
+      gpio: tps65910: Fix firmware node reference count underflow
+      gpio: twl6040: Fix firmware node reference count underflow
+      gpio: wm831x: Fix firmware node reference count underflow
+      gpio: cros-ec: Fix firmware node reference count underflow
+
+Dragos Tatulea (1):
+      net/mlx5: Fix RoCE steering use-after-free on eswitch mode change
+
+Drif Abdelmalek Mohamed Said (1):
+      lsm: don't call d_path() when current->fs is NULL
+
+Eason (1):
+      Input: atkbd - skip deactivate for Xiaomi Redmi Book Pro 14 2026
+
+Eduard Zateev (1):
+      wifi: mac80211: use owner vif for AP VLAN station TXQs
+
+Eduardo Mucelli Rezende Oliveira (3):
+      tools/bootconfig: Preserve arrays starting with an empty value
+      tools/bootconfig: Reject extra positional operands
+      Documentation: bootconfig: Document the current config limits
+
+Ekansh Gupta (1):
+      arm64: dts: qcom: glymur: Fix fastrpc compute-cb reg values for cdsp
+
+Elkin Cruz (1):
+      wifi: nxpwifi: fix UAF after skb_realloc_headroom() in bridged RX
+
+Eric Biggers (2):
+      crypto: aes - Flush dcache in CBC-CTS and XTS linear fast paths
+      lib/crypto: gf128hash: Link libgf128hash before libaes
+
+Ethan Nelson-Moore (1):
+      watchdog: it87_wdt: remove documentation references to removed
+module parameters
+
+Felix Fietkau (4):
+      wifi: mac80211: keep the monitor chanreq empty without a channel
+      wifi: mac80211: release monitor channels on suspend
+      wifi: mac80211: remove real monitors from the driver on suspend
+      wifi: mac80211: reject a monitor channel without a running interface
+
+Felix Kuehling (1):
+      drm/amdkfd: Check ownership of device pages for DMA mapping
+
+Fil Dunsky (2):
+      Input: sx8654 - use the SX8650 soft-reset register
+      Input: sx8654 - check SX8650 status read errors
+
+Filipe Manana (4):
+      btrfs: wait for async dio before dirtying folio in btrfs_truncate_blo=
+ck()
+      btrfs: fix zeroing tail of copied inline extent when reflinking
+      btrfs: avoid copying too much memory in the logical to ino ioctl
+      btrfs: return -EIO when attempting to start/join transaction
+after shutdown
+
+Francesco Dolcini (2):
+      arm64: dts: ti: k3-am69-aquila-dev: Keep DP_PWR always enabled
+      arm64: dts: ti: k3-am69-aquila-clover: Keep DP_PWR always enabled
+
+Francesco Valla (2):
+      spi: virtio: fix mode bits propagation from device to driver
+      spi: virtio: fix DMA alignment
+
+Frederick Lawler (1):
+      ice: Fix page fault on XDP_PASS skb allocation failure
+
+Fr=C3=A9d=C3=A9ric Mah=C3=A9 (1):
+      drm/nouveau/disp/nv50-: don't divide by zero when the DP link is
+not trained
+
+Fuad Tabba (1):
+      arm64: barrier: Hide the ternary nospec helpers from the compat vDSO
+
+Georgiy Osokin (1):
+      tee: shm: don't warn on an oversized page array in register_shm_helpe=
+r()
+
+Gou Hao (1):
+      erofs: reject turning inode_share on during remount
+
+Greg Kroah-Hartman (1):
+      Documentation: embargoed-hardware-issues: remove Konrad from the docu=
+ment
+
+Grzegorz Nitka (1):
+      ice: remove redundant cross-timestamp PTP command
+
+Guangshuo Li (2):
+      slimbus: qcom-ngd-ctrl: Fix potential DMA buffer leaks on teardown
+      drm/amdgpu: Fix potential stale ACP domain on initialization failure
+
+Guenter Roeck (8):
+      watchdog: starfive-wdt: Drop runtime PM reference if starting
+watchdog fails
+      watchdog: starfive-wdt: Balance pm_runtime_enable() on probe error pa=
+ths
+      watchdog: starfive-wdt: Avoid unclocked register access in
+remove and PM paths
+      watchdog: starfive-wdt: Fix runtime PM usage count leaks in
+probe and remove
+      watchdog: starfive-wdt: Drop runtime PM reference before
+registering watchdog
+      watchdog: starfive-wdt: Stop ping worker on system suspend
+      watchdog: starfive-wdt: Avoid unclocked MMIO access in
+starfive_wdt_set_timeout()
+      watchdog: dw_wdt: Stop ping worker on system suspend
+
+Guo Zihao (1):
+      Input: xen-kbdfront - bound the backend-supplied keycode
+
+Haishuang Yan (2):
+      net: update RX queue kobjects during device unregistration
+      fou: unclone skb before changing the outer header on receive
+
+Hang Zhengyang (2):
+      sched_ext: Don't enable or disable a task being forked on class chang=
+es
+      sched_ext: Don't enable a task twice when it migrates during fork
+
+Hanson Wang (1):
+      drm/i915/display: Refresh global state after non-atomic sanitization
+
+Haocheng Yu (1):
+      gpio: cdev: fix memory leak in lineinfo_changed_notify
+
+Heikki Krogerus (1):
+      MAINTAINERS: Add entry for the TI USB PD controller driver
+
+Heiko Carstens (1):
+      s390/mm: Skip holes in identity mapping in set_memory()
+
+Hiroki Nakajima (1):
+      gpio: cadence: Restore irqsave locking for the generic chip lock
+
+Hongyan Xu (1):
+      tee: avoid accessing dma-buf shared memory after put
+
+Hongyu Guo (1):
+      scsi: leapraid: Bound the phy index used to update card links
+
+HyeongJun An (1):
+      tee: qcomtee: user: check the parameter count from the supplicant
+
+Ian Rogers (2):
+      wifi: mac80211: Return 0 from ieee80211_reconfig_nan_offload_de()
+      wifi: mac80211: Return NEG_TTLM_RES_REJECT when sdata is not in drive=
+r
+
+Icenowy Zheng (4):
+      drm/verisilicon: disable the output before enabling it
+      drm/verisilicon: nuke planes' atomic_enable hooks
+      drm/verisilicon: check old state CRTC in plane atomic_disable
+      drm/verisilicon: nuke planes' atomic_disable hooks
+
+Ido Schimmel (1):
+      ipv6: Do not insert a route whose nexthop device left the netns
+
+Igor Sousa (1):
+      Input: atkbd - skip deactivate for Lenovo IdeaPad Slim 3 15IWC11 (83W=
+A)
+
+Isma=C3=AFl Bahloul (1):
+      ALSA: usb-audio: Babyface Pro: keep the mixer value out of the index =
+bits
+
+J Sangster (1):
+      ALSA: usb-audio: Skip controls of UAC2/3 mixer units with short bitma=
+p
+
+Jack Yu (1):
+      ASoC: rt712-sdca: extend settling time in PLL2 clock patch
+
+Jacob Keller (1):
+      ice: fix computation of ETF timestamps for E830
+
+Jaeyeong Lee (1):
+      wifi: cfg80211: initialize BSS nodes after failed rehash
+
+Jamal Hadi Salim (1):
+      net/sched: act_gate: bound the cycle time and start time arithmetic
+
+James Buck (2):
+      watchdog: sbsa_gwdt: restore WOR on resume
+      hwmon: (scmi) Keep sensors the platform cannot configure
+
+James Clark (4):
+      net: phy: broadcom: fix two-step P2P timestamping
+      net: phy: broadcom: fix one-step P2P timestamping
+      net: stmmac: xgmac: fix disabling flexible PPS output
+      Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64 platforms"
+
+James Hilliard (6):
+      nvmem: layouts: onie-tlv: check both field header and value bounds
+      nvmem: core: validate DT cell bits before allocating the name
+      nvmem: retain the provider node until device release
+      nvmem: drain keepout and cell post-processing accesses
+      nvmem: exclude disconnected providers from callback admission
+      nvmem: release write protection when the provider disconnects
+
+James Sawyer (1):
+      ipv4: do not trust ICMP-locked PMTU while forwarding
+
+Jason Xing (2):
+      net: reset the mac header in __dev_direct_xmit()
+      xsk: fill in header offsets for TX checksum offload
+
+Jens Axboe (3):
+      io_uring/bpf-ops: only let the registering link unregister
+      io_uring/sqpoll: report an RCU Tasks quiescent state from the SQPOLL =
+loop
+      io_uring/rsrc: don't coalesce folios that don't fit in a bvec
+
+Jerome Brunet (1):
+      drm/etnaviv: hold the core in reset while runtime suspended
+
+Jerome Mohm (1):
+      vsock/bpf: do not count psock->ingress_skb as data to read
+
+Jianbo Liu (10):
+      net/mlx5e: Initialize IPsec XArrays with XA_FLAGS_LOCK_BH
+      net/mlx5e: Stop counting packets dropped by IPsec RX SA rules
+      net/mlx5e: Fix IPsec SA modify/stats update race
+      net/mlx5e: Drain pending hardware event work before freeing IPsec SA
+      net/mlx5e: Drop IPsec tunnel traffic if the neigh cannot be created
+      net/mlx5e: Fix IPv6 neighbour fallback for IPsec tunnels
+      net/mlx5e: Copy back only replay_esn after an IPsec ESN update
+      net/mlx5e: Validate neighbour events before updating IPsec SAs
+      net/mlx5e: Serialize IPsec netevent MAC snapshots
+      net/mlx5e: Create IPsec flow counters once per SA
+
+Jianping Li (6):
+      arm64: dts: qcom: talos: Make the ADSP remote heap no-map
+      arm64: dts: qcom: kodiak: Make the ADSP remote heap no-map
+      arm64: dts: qcom: glymur: Make the ADSP remote heap no-map
+      arm64: dts: qcom: sm8250: Make the ADSP remote heap no-map
+      arm64: dts: qcom: sm8750: Make the ADSP remote heap no-map
+      misc: fastrpc: avoid duplicate DMA mappings in fastrpc_create_maps()
+
+Jiayi Zhang (1):
+      selinux: read the inode SID once in selinux_inode_permission()
+
+Jingxuan Xie (1):
+      af_packet: prepare the virtio header before reserving an RX frame
+
+Jingyi Sun (2):
+      perf: Avoid 32-bit truncation of pgoff_start in perf_mmap_aux()
+      sched/pelt: Avoid 32-bit overflow in accumulate_sum()
+
+Jinke Han (1):
+      x86/kprobes: Fix boundary check in insn_jump_into_range()
+
+Jiri Slaby (SUSE) (1):
+      serial: rp2: remove ports on IRQ request failure in probe
+
+Jiwoo Kim (2):
+      xen-netback: serialise multicast filter list updates across queues
+      xen-netback: reset the hash configuration when the control ring goes =
+away
+
+Joe Damato (4):
+      bnxt_en: return the RING_FREE status to callers
+      bnxt_en: check HWRM response if completion never arrives
+      bnxt_en: stop DMA before releasing rings the firmware did not free
+      bnxt_en: refuse to open a device with stopped DMA
+
+Joey Lu (1):
+      drm/verisilicon: fix DC8200 primary plane disable clearing FB_EN
+
+Johan Hovold (1):
+      tty: reset ldisc to N_TTY on reopen after hangup
+
+Johannes Thumshirn (1):
+      btrfs: zoned: fix possible race for reserved_active_zones
+
+John Garry (1):
+      scsi: core: Clear cmd->flags for terminal queuing error
+
+Jon Hunter (4):
+      arm64: tegra: Add regulator for Jetson AGX Thor thermal sensor
+      arm64: tegra: Add regulator for Jetson AGX Thor system EEPROM
+      arm64: tegra: Add regulator for Jetson AGX Thor module EEPROM
+      usb: xhci: tegra: Fix missing semi-colon
+
+Joonhoe Kim (1):
+      usb: typec: ucsi: Leave the mux to the altmode driver for alt
+mode partners
+
+Jorge Ramirez-Ortiz (1):
+      firmware: qcom: pas_tee: handle a NULL resource table
+
+Josef Bacik (1):
+      usb: gadget: uvc: fix oops on a premature STREAMON
+
+Juan Agustin Niccolini (3):
+      seg6: check segments_left in the pulled SRH to fix an out-of-bounds r=
+ead
+      tun: clear the socket file pointer on release to fix a struct file UA=
+F
+      tap: clear the socket file pointer on release to fix a struct file UA=
+F
+
+Juergen Gross (3):
+      xen/events: take xenbus device reference for events
+      xen/blkback: avoid freeing xenbus-device before end of use
+      xen/pciback: fix config space access validation
+
+Junyoung Jang (1):
+      netfilter: nfnetlink_queue: drain cleanup work on netns exit
+
+K Prateek Nayak (1):
+      sched/core: Use root cfs_rq to track zero_vruntime_fi for core-wide p=
+ick
+
+Keisuke Tsukuda (1):
+      net: fec: fix TSO DMA mapping failure handling
+
+Keith Busch (1):
+      MAINTAINERS: remove bounced email from nvme-fc
+
+Kevin Wang (1):
+      drm/amdgpu: preserve userqueue WPTR BO relative offset
+
+Kory Maincent (AddSecure) (1):
+      net: pse-pd: tps23881: Fix FOLDBACK register access width
+
+Krzysztof Kozlowski (2):
+      firmware: stratix10-svc: Use proper atomic to fix possible double fre=
+e
+      arm64: dts: ti: k3-am625-var-som: Correct missing space
+
+Krzysztof Wilczy=C5=84ski (1):
+      PCI/sysfs: Fix pci_write_legacy_io() lockdown checking
+
+Kuniyuki Iwashima (10):
+      tcp: Don't use inner IP TTL for IP_MINTTL in tcp_v4_err().
+      tcp: Don't bypass GTSM check for reqsk in tcp_v[46]_err().
+      tcp: Don't bypass GTSM check for reqsk in tcp_v[46]_rcv().
+      tcp: Fix reqsk abort condition on ICMP errors.
+      tcp: Check ip_sk_accept_pmtu() in tcp_v4_err().
+      tcp: Pass inet_sdif() to __inet_lookup_established() in tcp_v4_err().
+      tcp: Pass inet6_iif() to __inet6_lookup_established() in tcp_v6_err()=
+.
+      tcp: Skip active TFO blackhole detection for passive sockets.
+      tcp: Correct wscale mismatch in tcp_acceptable_seq().
+      tcp: Don't queue skb to listener's backlog.
+
+Kwonyong Lee (Null2Root) (1):
+      perf: Fix use-after-free read of ctx->task in event_function_call()
+
+Kyuwon Cho (8):
+      wifi: cfg80211: unlink hidden SSID members of the merged BSS on CSA
+      wifi: mac80211: clear the MBSSID options when starting an AP fails
+      ip_gre: clear the optional GRE fields in ipgre_header()
+      ip6_gre: clear the optional GRE fields in ip6gre_header()
+      ip6_gre: return the full header length from ip6gre_header()
+      gtp: don't account echo responses to the ingress device
+      tipc: check the monitor record length before reading it
+      sctp: use GFP_ATOMIC for ASCONF primitives
+
+Lai Jiangshan (1):
+      userfaultfd: remove the unused waken flag
+
+Lee Jones (20):
+      Input: stinger - zero-initialise driver state in stinger_connect()
+      Input: axp20x-pek - skip IRQ handling during sleep without input devi=
+ce
+      Input: mt6779-keypad - enable keypad clock before programming registe=
+rs
+      Input: pinephone-keyboard - request IRQ before registering input devi=
+ce
+      Input: wacom_w8001 - use reinit_completion() in w8001_command()
+      Input: cyapa - validate firmware image size in cyapa_pip_check_fw()
+      Input: synaptics-rmi4 - check for NULL drvdata in rmi_set_attn_data()
+      Input: stmfts - fix i2c_smbus_read_i2c_block_data() check in status s=
+ysfs
+      Input: matrix_keypad - only stop and start active device across sleep
+      Input: applespi - disable touchpad registration work on removal
+      Input: xen-kbdfront - check info->ptr and info->kbd before dereferenc=
+ing
+      thermal: intel: hfi: Pass byte size to alloc_pages_exact() and
+free_pages_exact()
+      thermal: int3400: Clean up ODVP attributes after unregistering
+thermal zone
+      watchdog: da9063: Stop ping worker on system suspend
+      watchdog: octeon-wdt: Serialise countdown and IRQ state with
+per-CPU raw spinlock
+      thermal: intel: hfi: Guard against uninitialised hfi_instance on
+allocation failure
+      i2c: imx-lpi2c: Clear rx_cmd_buf pointer after freeing in
+lpi2c_imx_dma_xfer()
+      i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
+      i2c: cgbc: Propagate hardware errors when polling read status
+      watchdog: dw_wdt: Guard shared IRQ handler during system suspend
+and resume
+
+Lee Mann (2):
+      ASoC: tas2783-sdw: restore the stereo split when no SDCA function dat=
+a
+      ASoC: tas2783-sdw: only split the stereo stream when the amps share a=
+ link
+
+Lee Shawn C (1):
+      drm/i915/alpm: Fix tCDS multiplier in AUX-less wake time
+
+Lennard Kittner (1):
+      usb: core: Add quirk for HyperX Cloud III S Wireless dongle
+
+Li RongQing (1):
+      ice: Fix uninitialized ndlist in ice_lag_rebuild()
+
+Li Wang (2):
+      virtiofs: fix potential unmount or device removal hang due to
+stuck FORGETs
+      Documentation: note that fuse request timeouts do not apply to virtio=
+fs
+
+Lin Tzu Yang (1):
+      Documentation: gpio: virtuser: list the accepted direction values
+
+Linus Torvalds (9):
+      ath10: set 'hw_restart_disconnect' for qca6174 hw3.2
+      myri10ge: fix arm64 build error
+      nospec: add ternary_nospec() and ternary_nospec_eq()
+      x86/nospec: implement ternary_nospec() and ternary_nospec_eq() with c=
+mov
+      arm64/nospec: implement __ternary_nospec() and __ternary_nospec_eq()
+      net: use the new ternary_nospec_eq() helper in sock_from_file()
+      fs: don't speculate past fd type checks
+      fsnotify: don't speculate past inotify/fanotify fd type checks
+      Linux 7.4-rc7
+
+Liu Chao (2):
+      watchdog: aspeed: bound the pretimeout before scaling it
+      watchdog: aspeed: bound the timeout before programming the reload val=
+ue
+
+Liyin Zhang (1):
+      spi: spi-zynqmp-gqspi: Initialize padding in partial TX FIFO words
+
+Logatharshan Thothiralingam (1):
+      drm/amdgpu: wait for queued user submissions at suspend
+
+Long Zhao (1):
+      dt-bindings: gpio: pl061: add Ambarella CV75 variant
+
+Lorenzo Golluscio (1):
+      ASoC: qcom: audioreach: Fix payload_size in
+audioreach_shmem_set_media_format()
+
+Luca Leonardo Scorcia (1):
+      Input: goodix - sync the irq controller while starting firmware
+
+Lud=C4=9Bk Habarta (1):
+      drm/nouveau: fix 64-bit divisor truncation in DP SST calculation
+
+Lukas Herbolt (1):
+      scsi: target: core: Keep Block Limits VPD page 64 bytes without
+atomic writes
+
+Luo Yifan (1):
+      wifi: nxpwifi: validate TID in ADDBA and DELBA command responses
+
+Lyude Paul (4):
+      usb: core: Add quirk for Gigabyte Aorus Waterforce X II AIO coolers
+      Revert "drm/nouveau/intr: do not unmask hardware interrupts while una=
+rmed"
+      drm/nouveau: Update my email in MAINTAINERS
+      rust: Update my email in MAINTAINERS
+
+MD Danish Anwar (1):
+      arm64: dts: ti: k3-j722s-evm: Fix USB2.0_MUX_SEL hog polarity for Typ=
+e-C
+
+Maciek Machnikowski (1):
+      ice: ptp: serialize E825 PHY timer start with PTP lock and incval
+
+Mahdi Yari (1):
+      usbnet: don't lose rx mode updates that arrive during set_rx_mode()
+
+Mani Tofigh (1):
+      btrfs: fix loss of fsynced file after link into new dir and unlink
+
+Manik Bajpai (1):
+      media: intel/ipu6: serialize vma_list accesses in the DMA ops
+
+Mario Limonciello (2):
+      drm/amd: Apply the suspend state guard to dGPUs
+      drm/amdgpu: run prepare-phase eviction for hibernation on APUs
+
+Markus Haberlander (1):
+      i2c: cgbc: Fetch the status of a write transfer
+
+Markus Klotzbuecher (1):
+      spi: omap2-mcspi: lock the DMA request bit updates
+
+Masami Hiramatsu (Google) (6):
+      uprobes: Add missing read memory barrier in prepare_uprobe()
+      uprobes: Skip remove_breakpoint() if UPROBE_COPY_INSN is not set
+      tracing/probes: Guard kprobe and fprobe dispatchers with tracepoint_s=
+rcu
+      kprobes: Cool optprobe when dequeuing from optimizing_list
+      kprobes: Fix reuse_unused_kprobe() and unoptimization when disarmed
+      kprobes: Clear KPROBE_FLAG_DISABLED in enable_kprobe() when disarmed
+
+Mathias Nyman (6):
+      xhci: check for halted host before accessing virt devices in
+xhci_check_args()
+      xhci: Fix reporting incorrect supported speeds in roothub BOS descrip=
+tor
+      xhci: sideband: avoid use-after-free of stale virt device pointer
+      xhci: sideband: check virt device under xhci lock when stopping endpo=
+ints
+      xhci: fix use-after-free for errors mid TD on empty halted rings
+      xhci: fix NULL pointer dereference of rhub_port in xhci_urb_enqueue()
+
+Matthieu Baerts (NGI0) (6):
+      mptcp: pm: kernel: c-flag: keep local_addr_used in sync
+      mptcp: keep an orphan while it can send its data
+      mptcp: limit an orphan probing a zero window
+      mptcp: count orphans as TCP does
+      mptcp: return EOF after a DATA_FIN, as TCP does
+      mptcp: wake up blocked senders when no sf left
+
+Maulik Shah (1):
+      soc: qcom: rpmh-rsc: Update CMD_MSGID_LEN to 4 bytes for read request
+
+Maxin B. John (1):
+      gpiolib: fix kfree() of an error pointer in for_each_hwgpio_in_range(=
+)
+
+Mehmet Ilhan Bayoglu (1):
+      usb: quirks: add WINDOWS_CONFIG_REQ_SIZE for Razer BlackShark V3
+
+Melissa Wen (1):
+      drm/atomic: reject colorop property changes in async flips
+
+Michal Pecio (2):
+      usb: xhci: Fix ep0 maxpacket update on enabled slots
+      usb: hcd: Cancel BH giveback works on removal
+
+Mike Rapoport (Microsoft) (1):
+      s390/kdump: Write protect the crash kernel memory by its virtual addr=
+ess
+
+Mikko Perttunen (3):
+      soc/tegra: pmc: Support nested PMC power domains
+      arm64: tegra: Make the NVDEC power domain a subdomain of NVJPG on Teg=
+ra210
+      arm64: tegra: Override ethernet FIFO sizes on Tegra194
+
+Miklos Szeredi (19):
+      fuse: fix fuse_create_open() error path
+      fuse: allow O_DIRECT opens of dax inodes
+      fuse: don't invalidate page cache of dax inodes on create
+      fuse: don't truncate under a shared inode lock in fuse_direct_IO()
+      fuse: fix readdir cache size overflow on 32-bit
+      fuse: reject FUSE_NOTIFY_STORE on a DAX inode
+      virtiofs: fix DAX range leak on unmount
+      virtiofs: don't abort DAX removemapping on allocation failure
+      virtiofs: retry request submission from the worker on -ENOMEM
+      fuse: don't take a lookup count on the root inode
+      virtiofs: fix forget leak on submount unmount
+      fuse: add FUSE_IS_EXTMAP_DAX() helper
+      fuse: don't clear the rhashtable key of a removed backing
+      fuse: reject zero backing ID in FUSE_NOTIFY_BACKING_MAP
+      fuse: check for zero 64 bit backing ID on open
+      fuse: don't allow changing the size of a DAX inode
+      fuse: don't allow server side copy into a DAX inode
+      fuse: don't allow FOPEN_DIRECT_IO on a DAX inode
+      Documentation: fuse: document extent map passthrough
+
+Mohammad Shahid (1):
+      tcp: fix division by zero in tcp_cong_avoid_ai()
+
+Mukul Joshi (2):
+      drm/amdgpu: allow sparse UALink accelerator IDs in pPod validation
+      drm/amdgpu: reject errored peers in UALink local vPod integrity check
+
+Nguyen Le Duy (1):
+      rust_binder: make work items of a deleted node a no-op
+
+Nguyen Minh Tien (2):
+      ASoC: dt-bindings: sun4i-i2s: Add Allwinner A733 compatible
+      ASoC: dt-bindings: sun50i-h6-dmic: Add Allwinner A733 compatible
+
+Nguyen Ngoc Thang (1):
+      rds: free zerocopy cookies when the socket is destroyed
+
+Niklas Cassel (2):
+      ata: libata-core: Quirk INTEL SSDSC2KB480G8 max_sectors
+      PCI: dw-rockchip: Clear stale link down interrupt before unmasking it
+
+Nilay Vaish (1):
+      erofs: use page_private() in z_erofs_is_shortlived_page()
+
+Nilesh Javali (1):
+      scsi: qla2xxx: Take the port from ISP control/status
+
+Omar Alzand (1):
+      nvme-pci: add NVME_QUIRK_DMAPOOL_ALIGN_512 for Micron 2200
+
+Pablo Neira Ayuso (2):
+      netfilter: nf_conntrack_reasm: Implement limits on extension
+header parsing
+      netfilter: nf_conntrack_reasm: do not set transport header to
+fragment header
+
+Paul Moses (1):
+      tcp: Skip congestion control updates for the same instance
+
+Paulneja (1):
+      wifi: nxpwifi: bound the pairwise-cipher OUI walk to the IE length
+
+Peder Bergan (1):
+      rust: bindgen: Preserve sched_statistics alignment
+
+Pengfei Zhang (1):
+      workqueue: Fix stall on pending pwq with no inactive work items
+
+Pengpeng Hou (1):
+      drm/stm: select REGMAP_MMIO
+
+Perry Yuan (2):
+      drm/amdgpu: keep PTL disable requests across GPU reset and resume
+      drm/amdkfd: Fix leaked PTL disable request on process exit
+
+Peter Chen (2):
+      MAINTAINERS: Make Xu Yang the ChipIdea USB maintainer
+      MAINTAINERS: Move myself to reviewer for Cadence USB3 DRD driver
+
+Peter Zijlstra (1):
+      perf: Fix refcount_t underflow / UAF in detach_task_ctx_data()
+
+Petr Krac=C3=ADk (1):
+      usb: cdc-acm: Restore CAP_BRK functionality to CH9102
+
+Petr Oros (2):
+      ice: fix DPLL registration on boards without the SMA clock mux
+      ice: skip the SW pin description on boards with generic DPLL pins
+
+Petr Vaganov (1):
+      selinux: fix uninit-value in selinux_socket_connect_helper()
+
+Pierpaolo Iannelli (1):
+      net: dpaa2-eth: recycle the UMEM frame on XDP_PASS in zero-copy
+
+Piotr Pi=C3=B3rkowski (1):
+      drm/xe/guc: Don't send the multi-queue disable KLV to the media GT
+
+Pooyan Azad (1):
+      Input: raydium_i2c_ts - validate report parameters
+
+Priyanka Mani (1):
+      zloop: fix NULL pointer dereference when restoring a device
+
+Przemek Kitszel (1):
+      ice: lock VF config while changing its MSI-X vector count
+
+Pufan Jin (1):
+      drm/nouveau/intr: do not unmask hardware interrupts while unarmed
+
+Qihang (1):
+      virtiofs: fix lost wakeup on a full virtqueue
+
+Qing Wang (1):
+      perf/core: Preserve parent lost counts in inherited group reads
+
+Ramesh Shanmugasundaram (2):
+      i2c: riic: Fix the bus busy poll timeout units
+      i2c: riic: Wait for bus free after bus recovery
+
+Randy Dunlap (1):
+      vt: modify a constant prefix that looks like a ReST target
+
+Risto Pajula (1):
+      drm/nouveau/fifo: use global nonstall event on legacy FIFO
+
+Rob Herring (Arm) (1):
+      arm64: dts: qcom: ipq6018: Drop undocumented 'qcom,ipq6018-wcss-pil'
+
+Roman Popov (1):
+      ALSA: hda/realtek: Add quirk for HP ProBook 455 G8 mute LED
+
+Rongguang Wei (2):
+      tun: keep the socket filter on the device
+      selftests: net: add TAP socket filter attach tests
+
+Rosen Penev (7):
+      gpio: mvebu: use a raw-locked regmap on Armada 7K/8K too
+      gpio: mvebu: restore suspend-time irq masks under gc->lock
+      gpio: mvebu: don't re-mask irqs unmasked during early resume
+      gpio: mvebu: don't request the PWM GPIO under a spinlock
+      gpio: mvebu: report the PWM line's own enable bit
+      hwmon: (it87) Clamp limit values before converting them
+      hwmon: (it87) Fix the pwm4 to pwm6 automatic fan control attributes
+
+Rui Cao (1):
+      power: supply: mt6360_charger: Set the input voltage limit in CHG_CTR=
+L6
+
+Ruide Cao (3):
+      l2tp: revalidate IPv6 flowlabel after ancillary data
+      ipv6: udp: revalidate flowlabel after ancillary data
+      ipv6: raw: revalidate flowlabel after ancillary data
+
+Ryan Brue (1):
+      power: supply: core: give each supply's epc_sem its own lockdep class
+
+Sandeep Haemoon (1):
+      net: ethernet: mtk_eth_soc: reset dma_addr for every RX
+
+Sanman Pradhan (2):
+      nvmem: core: reject reads and writes beyond the device size
+      nvmem: sprd: fix out-of-bounds read in sprd_efuse_read()
+
+Seyediman Seyedarab (1):
+      ALSA: usb-audio: Add QUIRK_FLAG_GET_SAMPLE_RATE for Razer Kiyo X
+
+Shahyan Soltani (1):
+      Revert "drm/amdgpu: get rid of amdgpu_drm_ioctl"
+
+Shakeel Butt (3):
+      cgroup: don't lose a task in css_task_iter when a migration fails
+      cgroup/freezer: check own tasks and descendants for the frozen state
+      cgroup/freezer: test the freeze trap bit under siglock
+
+Shenghao Ding (1):
+      ASoC: tas2781: Fix wrong config count used in fw header parsing
+
+Shirong Zhao (1):
+      wifi: brcmfmac: drop glom superframe on header parse failure
+
+Shiva kumar Martalu Gachanti (1):
+      usb: core: quirks: add quirks for Kinesis Advantage keyboard and hub
+
+Shukai Ni (1):
+      tee: fix page count in register_shm_helper() error path
+
+Shuo Qin (1):
+      watchdog: hpwdt: Set parent before initializing the timeout
+
+Stefan Ghetu (1):
+      nvmem: imx-ocotp-scu: assign nvmem_cell_info::raw_len
+
+Stefan Metzmacher (20):
+      smb: smbdirect: don't register MRs on a torn-down connection
+      smb: smbdirect: don't post sends on a torn-down connection
+      smb: smbdirect: handle errors from smbdirect_iter_to_sgt()
+      smb: smbdirect: give back the send credit if waiting for a recv
+credit fails
+      smb: smbdirect: don't post a partial PDU after a send error
+      smb: smbdirect: introduce smbdirect_connection_invalidate_rkey()
+and its logic
+      smb: smbdirect: use separate cqes for MR registration and invalidatio=
+n
+      smb: smbdirect: don't let INIT_[DELAYED_]WORK() undo a disable
+from the teardown
+      smb: smbdirect: don't warn about a status changed by a concurrent tea=
+rdown
+      smb: smbdirect: don't expose DMA addresses as iova of our MRs
+      smb: smbdirect: don't let MR work requests miss the QP drain
+      smb: smbdirect: wake up the credit waiters after a failed send
+      smb: smbdirect: give back granted receive credits if a send fails
+      smb: smbdirect: don't let the connection setup overwrite a teardown s=
+tatus
+      smb: smbdirect: use the socket argument in __SMBDIRECT_CHECK_STATUS_W=
+ARN()
+      smb: smbdirect: don't accept new connections on a listener being torn=
+ down
+      smb: smbdirect: don't deregister an MR before its registration comple=
+ted
+      smb: smbdirect: set the listen backlog before calling rdma_listen()
+      smb: smbdirect: don't let concurrent teardowns move the status backwa=
+rds
+      smb: smbdirect: don't warn if a teardown races with the connection se=
+tup
+
+Stephen Smalley (2):
+      selinux: check FILE__MAP when rechecking remapped backing files
+      selinux: do not include the creator sid as part of the
+superblock context comparison
+
+Sung Byeongchan (1):
+      safesetid: use real GID for GID policy lookup
+
+Sungwoo Kim (1):
+      ALSA: hda/realtek: Fix incorrect fixup definitions in alc269
+
+Suraj Kandpal (1):
+      drm/i915/backlight: Convert GOP PWM level to nits for VESA luminance
+
+Suyuan Wang (1):
+      i2c: sh_mobile: Disable runtime PM on probe failure
+
+Sven Eckelmann (1):
+      batman-adv: clear skbuff timestamp on send
+
+Takashi Iwai (1):
+      ALSA: core: seq: Fix race at SNDRV_SEQ_IOCTL_SET_QUEUE_TIMER ioctl
+
+Tanmay Jagdale (1):
+      i2c: octeon: Fix infinite loop in clock divisor calculation
+
+Tao Zou (1):
+      scsi: target: tcmu: Fix inode use-after-free in global data block poo=
+l
+
+Tariq Toukan (2):
+      net/mlx5e: RX, Drop ICOSQ padding NOPs on UMR allocation failure
+      net/mlx5e: Fix channel stall after NAPI moves to another CPU
+
+Thadeu Lima de Souza Cascardo (1):
+      drm/amdgpu: pass job id as part of amdgpu_vm_update_params
+
+Thierry Reding (3):
+      arm64: tegra: Fix address translation on Tegra264
+      arm64: tegra: Fix memory size unit in comment
+      arm64: tegra: Remove PCI ranges from VISION chiplet
+
+Thomas Wei=C3=9Fschuh (1):
+      x86/rust: avoid duplication of RETPOLINE_RUSTFLAGS in recursive kbuil=
+d
+
+Tian Xuechen (1):
+      gpio: mxs: Fix potential stale handler on probe failure
+
+Todd Freed (9):
+      net/mlx5e: ring the tx doorbell when an accel offload drops a packet
+      psp: don't encapsulate ipv6 packets with extension headers
+      net: don't fragment decrypted skbs
+      ipv4: icmp: don't quote decrypted payload in icmp errors
+      ipv6: icmpv6: don't quote decrypted payload in icmpv6 errors
+      ipv6: don't send redirects for decrypted skbs
+      selftests: drv-net: psp: test ipv6 tcp socket with extension headers
+      selftests: drv-net: psp: test that ipv4 psp packets aren't fragmented
+      net/mlx5e: psp: tso: replace only the length in checksum seed
+
+Tomasz Figa (2):
+      media: videobuf2: Attach deduplicated DMA-buf using maximum plane len=
+gth
+      media: videobuf2: Fix dma_buf reference leak on
+__prepare_dmabuf() error path
+
+Tomasz Lis (1):
+      drm/xe: Delay preempt fence retries during VF migration recovery
+
+Tom=C3=A1s Senart (1):
+      io_uring/net: recheck buffer exhaustion after bundled receives
+
+Tristan Madani (3):
+      wifi: brcmfmac: zero-pad SDIO write to 4-byte boundary
+      wifi: nxpwifi: validate ext_scan buf_size against event buffer length
+      wifi: nxpwifi: validate command response size against buffer length
+
+Tung Nguyen (3):
+      tipc: fix memory leak on error path in tipc_mcast_xmit()
+      tipc: reject implicit connection using service-range sent from
+connection-oriented socket
+      tipc: reject SYN sent from a connection-oriented socket to a
+datagram server
+
+Tvrtko Ursulin (3):
+      drm/msm: Check drm_sched_entity_init() return value
+      drm/etnaviv: Release context id on failure
+      drm/etnaviv: Check drm_sched_entity_init() return value
+
+Tyler Baker (1):
+      tee: shm: sync DMA memory for the device before it is lent
+
+Umesh Nerlige Ramappa (4):
+      drm/i915/guc: Use a delayed wakeref put in guc_engine_busyness()
+      drm/i915/pmu: Use a delayed wakeref put in get_rc6()
+      drm/i915/guc: Range check GuC-provided engine class and instance
+      drm/i915/guc: Reject unsolicited deregister-done G2H
+
+Uri Dar (1):
+      net/mlx5: Enter error state on surprise removal
+
+Viktor Korsnes (2):
+      wifi: nxpwifi: fix hex parsing in nxpwifi_parse_cal_cfg()
+      wifi: nxpwifi: add missing header to HOST_CMD_CFG_DATA
+
+Vinayak Katoch (3):
+      misc: fastrpc: fix NULL rpdev dereference when session alloc fails
+      misc: fastrpc: fix init ordering race in rpmsg probe
+      misc: fastrpc: make put_work scheduling lock-free
+
+Vincent Donnefort (2):
+      ring-buffer: Let the reader spin on head page update
+      tracing: Mark TRACE_SYSTEM_STRING as __maybe_unused
+
+Vinod Govindapillai (2):
+      drm/xe/pm: update pme flag on GT C6 state poll failure on runtime sus=
+pend
+      drm/xe/pm: update the platforms supported for PM PME
+
+Vishal Gupta (1):
+      wifi: nxpwifi: fix race on scan_processing in nxpwifi_scan_networks()
+
+Vitor Soares (1):
+      wifi: brcmfmac: skip bus_reset cancel when the work was never initial=
+ized
+
+Vladimir Zapolskiy (1):
+      scsi: core: Resume the device before an SG_SCSI_RESET reset
+
+Waqar Hameed (7):
+      docs: ABI: power: rt9471: Fix invalid inline emphasis
+      docs: ABI: power: rt9471: Add newline for paragraphs
+      docs: ABI: power: rt9471: Fix mismatched quote
+      docs: ABI: power: rt9467: Fix invalid inline emphasis
+      docs: ABI: power: rt9467: Add newline for paragraphs
+      docs: ABI: power: rt9467: Fix mismatched quote
+      docs: ABI: power: rt9756: Fix invalid inline emphasis
+
+Weidong Wang (2):
+      hwmon: (aspeed-g6-pwm-tach) Clamp duty cycle before scaling by clk_ra=
+te
+      net/rds: tcp: bound the memory held for an incoming message
+
+Weihong Guan (1):
+      USB: cdc-acm: Add MISSING_CAP_BRK quirk for the CH347F
+
+Weiming Shi (1):
+      perf: Robustify perf_ctx_{dis,en}able() vs EVENT_FLAGS
+
+Weiqin Zhu (1):
+      usb: core: quirks: Skip device qualifier for BEITONG BTP-PG01A
+
+Wentao Liang (2):
+      Input: pinephone-keyboard - fix firmware node reference leak
+      net/x25: release the route on a nonblocking connect
+
+Xiang Mei (3):
+      wifi: nl80211: reject ADD_LINK for an already valid link ID
+      wifi: cfg80211: don't parse the SNAP header of a too-short A-MSDU sub=
+frame
+      udp: unlink GSO segments before per-segment receive
+
+Xiangwu Lai (1):
+      scsi: ufs: ufs-sprd: Fix vdd-mphy regulator leak on probe
+failure and remove
+
+YanXin Li (1):
+      erofs: validate fsoffset alignment and fix metadata reads
+
+Yaohan Li (2):
+      scsi: ufs: core: Disable exception work before removing hwmon
+      drm/amdkfd: invalidate destroyed events and track all active waiters
+
+Yew, Chang Ching (1):
+      media: ipu6: Fix CSI-2 port count for IPU7.5 and IPU8
+
+Yifan Feng (3):
+      erofs: keep the current mount options on remount
+      llist: add __llist_add_local()
+      rethook: link the node before replacing the return address
+
+Yifan Zhang (1):
+      drm/amdgpu: skip PCI slot reset and resume if the device was not prep=
+ared
+
+Yifei Sun (1):
+      ipv4: keep scanning the leaf when a nexthop object is unusable
+
+YuanZhe Liu (2):
+      wifi: mac80211: handle failure to re-add interface on address change
+      gpio: mpsse: return -ENODEV when the USB interface is gone
+
+Yuanfu Xie (1):
+      watchdog: imx2_wdt: request the pretimeout IRQ with the clock enabled
+
+Zakaria Belkadi (1):
+      scsi: target: core: Reject emulated data-in commands with a
+data-out buffer
+
+Zhan Xusheng (1):
+      nfsd: don't block on a file lease while holding the parent lock
+
+Zhang Heng (1):
+      ALSA: hda/realtek: Fix mute LEDs on HP 255 G10 Notebook PC
+
+Zhao Li (5):
+      wifi: nxpwifi: cancel channel switch work on teardown
+      wifi: nxpwifi: stop AP TX after preparing channel switch
+      wifi: nxpwifi: own beacon data used by channel switch work
+      wifi: nxpwifi: stop AP when delayed channel switch fails
+      wifi: mac80211: parse wrapper TPE elements without an extension offse=
+t
+
+Zhengping Zhang (1):
+      nvmem: airoha-smc-efuses: Fix the SMC function ID for eFuse read
+
+Zhenwen Liang (1):
+      tracing: Order var_set against the variable value in tracing_map
+
+Zhiguo Niu (1):
+      erofs: print error code in erofs_err() of erofs_readdir
+
+Zhu Lingshan (1):
+      drm/amdkfd: don't give a GPU access to SVM ranges when no VM
+
+Zinan Zhou (1):
+      drm/meson: constrain the DW-HDMI regmap range
+
+Ziyang Guo (1):
+      selinux: recheck backing files on remap_file_pages()
+
+Zxyan Zhu (1):
+      net: stmmac: remove STMMAC_DOWN
+
+bob (1):
+      fuse: fix stale @dax kernel-doc for struct fuse_conn::vdax
+
+guohongyu (1):
+      wifi: nxpwifi: validate tid in the RX reorder-table lookup
