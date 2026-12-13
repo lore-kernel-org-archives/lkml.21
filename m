@@ -1,60 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797160692;
-	b=X3HBq7q9fj1S+TImpKw/LgBvC9g+xfUoGpn11+3K5FlcmlfAw820I40Tj1hyqgX7ULaR
-	 c5dwP360Obf/PMXn5R0+0lTo4Wo5aGCS/KHx5fl6c3EqKcJZ/fx34h9XPJzAYcYoRLwR0
-	 xgKlv75DToNX6StFgZSN6KZxH9HRxF6kJ3JptvJzVBVPuv4bVgm7/wluYOuv5fDxzwStK
-	 zJxnhdSOyvCWgvAUW+C85nlF/UfCKmyA7If22g9a9N2jlzN0LU0DMI9t3S3fCX8Jb3mpM
-	 zJ6CJG6SRhF3vLpGbBH/cT+LQm9gIfV9SPFf7hQrrgPRcXonXOj4EJB9X5SStlqdq7A==
+	t=1797160912;
+	b=zZN9GMlVDzkuIBtBs/4/gjyX39C9U/DaF+MW5CwVeI09cZ3QEMjjDp1LiPEEUtaFYxSw
+	 QCaD+jgiazfeVXPXizL170SYFXp6zTRgSHhHIBfoNyh4lbXii+tMpVWDOnH5NJKrzjYTa
+	 FIStskNM1MItjxh4oaerVtUC2Tc6OGbeJOTlNStRS+DDr7HhbgZNvUAok2z674kry+NNt
+	 fY8qLjQj1A5/qpNAlRSHw1Zrrwq6FKr8qlBs6sAIqeUfF8tSLI16ymG3mGYWjiG3z66H3
+	 HxVu2GJvLv1iR7UnO9yDN4oX1JnOm8yrBsnPla8tJAXJchre32v42lvRE429+b/rsDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797160692;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=433TJxq9IbuXxY4cd/7XT+Tg8EiQoNuELTrCV3gp+Lo=;
-	b=qDVePL1RVPa5s2Kk8wlGfuCYILna/QpNuffJfJPSVwIoTmfPdxSe+OWZqssJAZti5ykR
-	 F6BBJbZjpp20W6wtngDZ334vF9zGxrbItAnkKGR2ZwtnIJLRSc+7F4BwopQlWXyFCo7Rg
-	 RWU7FZifTKv3TrWkgzKeqGX810w/pBsoiY58s/FiaTyWsNUzKmMdRuOK+QElGRQJxqW2r
-	 XCLpjsrwd8gyBvjMO9yiDHFI383RgI/0UuQGoPz0m9qD010UByatKrBG1tI02XHpLeRcl
-	 r10JPO91R9kvZA/EExqfEz+MTOuPAQ2ZaZ+Wzpiizl1EL/L/h3q14eD+4Xz2BzaQgRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797160912;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=diH08UdsH/tKoGNE7ru3lef1i3ExiAJTcJUMYNoxSCI=;
+	b=aL1YH7WaK8rIIGQS9DJJlQFTg+9yoRgT8DdwkKsBFCMFuEFOr+bcGhi+ESoLaNQjCwxT
+	 SIeWqsjvZp0WBzl8hZwKRj1vaLaxb5lU/1Z7p7GccSxqHD50tTFW+O5hLfkH9fd+aUlOA
+	 gzJhnLbCISpsVpSahf+QwOF88SEfz5KxvxziQqNzjC50ochB63E/BQ6BXa0MFm0gYhBgp
+	 Pnz8AeYBuAYmCiXf86F14CggbTgL8jHe3BvX6ql2qMTF1b0ASZxfG0+z6neTbktbucO7b
+	 UA+bmUR2lsuw8yteENu1BDfOkel9vWhqQNEY/cn8YCkwWkqdX+oxpzGhJISgt4CEtTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjnbLusc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i/ZkL5Gd";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2AE4606A31D;
-	Sun, 13 Dec 2026 11:18:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D837606A31D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 11:21:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjnbLusc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E7F41F01562;
-	Sun, 13 Dec 2026 11:18:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/ZkL5Gd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F34D61F0156B
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 11:21:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797160692;
-	bh=433TJxq9IbuXxY4cd/7XT+Tg8EiQoNuELTrCV3gp+Lo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hjnbLuscaCOsufgKgZcfFUn+ercKFOzePLrvbR+qYRmpi9Nyr8cFASY1mNUsgcJB2
-	 L8YGJCEdX8387LqPow/qPely807AxPJbGP9rM/505RdTCLzkm9xUgguwAOSkSr83L/
-	 VSjzwsMUFr6GbEA+kcuNIwbAzqYFMZje037KH2nHbIC0xkQsibp6u1TOM6dThHFlYF
-	 XKywYBP0vz7LHVMTG+VO0dUrA3IOkYiPdrEUeMJDGbqu1rp4bJCzRYEryZ0manLTsD
-	 4lp23wHaEjk0lmwMIvRo5QwkajH+8sAAEG89V9yYk/2+n5N0pVWiYvbVa6rWNBDnW2
-	 nyJKEGtG9NmQg==
-Date: Sun, 13 Dec 2026 13:18:05 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Heiko Carstens <hca@linux.ibm.com>
-Cc: Alexander Gordeev <agordeev@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
-Subject: Re: [PATCH v3 07/19] s390/vmem: Use generic page table allocators
- for vmem page tables
-Message-ID: <ax5-7Xrok9Iq7WnD@kernel.org>
-References: <20261207150127.1701117-1-hca@linux.ibm.com>
- <20261207150127.1701117-8-hca@linux.ibm.com>
- <179692144863.4191794.15200932864109670458.b4-review@b4>
- <20261211145847.9023B0e-hca@linux.ibm.com>
+	s=k20260515; t=1797160912;
+	bh=diH08UdsH/tKoGNE7ru3lef1i3ExiAJTcJUMYNoxSCI=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=i/ZkL5GdYUYKscbPX/YFhXtFTmZiu/yKuIv/3aEtHhfHwX+57U6I2jh9SXVlxD6Mn
+	 yvHoqHny2ZsSSsGVVjHl+FdnUWY4jIg7Yvj44lLyoGihntbrUA9WzgBFiNdD5OTUpJ
+	 1gvWiokqsXEbF17QKb1HVPlJnda1bKfIvxR0797SOFJ9DiXwowfnbw+6ETFHoLBNg1
+	 cSwjsqGCKvN8pvnHvFdExzaUIeWd4UtCeXcnpGmyDv+ZVyH79iCsUbHpgbvPKOxURL
+	 CDGP6UmCM2ZKKv8KpgP87w1RG6FjvYAYz/l1fKUg2ADN4U94uLgQVeoTf8Pw2sd5Yc
+	 SkxOChHj7IuVw==
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b0323f5ac2so19211821fa.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 03:21:51 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF0jTubgEylwP+6jR1+EkJ7b9aMd2N+egJbthpklgPVvsewSjidtMaKp+kBUdd69T8NfN+l6v72b2GUAsg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uER3pAAitgxrn+AUn+ubjBgtCujTn+lyu3p6BuuWKJlSsAOAjKD
+	NCqHrzIE2Eqh0Fyg4KpqJXdpUPqydSBuqBeuJt4KENkHSmbjjUEjbEcEAkpGPyprhcvTug6JIBn
+	kTMI38J94+5z+3/poiHWDjwfufER+Af0=
+X-Received: by 2002:a05:651c:1549:b0:3ae:2975:a195 with SMTP id
+ 38308e7fff4ca-3b417f8f194mr9737611fa.23.1797160910244; Sun, 13 Dec 2026
+ 03:21:50 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,61 +59,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211145847.9023B0e-hca@linux.ibm.com>
+References: <20261112-a733-clk-v7-0-db7c5451ffa2@pigmoral.tech>
+ <20261112-a733-clk-v7-7-db7c5451ffa2@pigmoral.tech> <20261125115320.3692954-1-alastair@d-silva.org>
+ <awroPiqKWB6Wl7yE@makrotopia.org>
+In-Reply-To: <awroPiqKWB6Wl7yE@makrotopia.org>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Sun, 13 Dec 2026 19:21:34 +0800
+X-Gmail-Original-Message-ID: <CAGb2v64W76T0EiHYe8Gr1geJUF7qVb--f2c+66pukPLoWHeiWg@mail.gmail.com>
+X-Gm-Features: Aa3M54r69IF2vEpJQzsSt_v_SaZP66_hPbTbQ_vnRVBX55TobvEawdOnXZYn_rY
+Message-ID: <CAGb2v64W76T0EiHYe8Gr1geJUF7qVb--f2c+66pukPLoWHeiWg@mail.gmail.com>
+Subject: Re: [PATCH v7 7/8] clk: sunxi-ng: a733: Add bus clock gates
+To: Daniel Golle <daniel@makrotopia.org>
+Cc: "Alastair D'Silva" <alastair@d-silva.org>, Junhui Liu <junhui.liu@pigmoral.tech>, 
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Richard Cochran <richardcochran@gmail.com>, linux-clk@vger.kernel.org, 
+	linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, Andre Przywara <andre.przywara@arm.com>, 
+	netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, Jerome Brunet <jbrunet@baylibre.com>, 
+	Enzo Adriano <enzo.adriano.code@gmail.com>, Norman Herms <dockseed@proton.me>, 
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 03:58:47PM +0100, Heiko Carstens wrote:
-> Hi Mike,
-> 
-> > > +static void __ref vmem_crst_free(unsigned long *table)
-> > > +{
-> > > +	if (slab_is_available())
-> > > +		crst_table_free(&init_mm, table);
-> > > +	else
-> > > +		memblock_free(table, PAGE_SIZE << CRST_ALLOC_ORDER);
-> > > +}
-> > 
-> > My bot found this:
-> > 
-> >   The slab path here is missing pagetable_dtor(). Every table freed through it
-> >   leaks CRST_ALLOC_ORDER pages of NR_PAGETABLE accounting. This happens when
-> >   try_free_pmd/pud/p4d_table() run during memory hot-remove or DCSS unload, and
-> >   after patch 15 also on every collapse_pud_page().
-> >   
-> >   crst_table_free() can also receive a reserved boot-time table that was never
-> >   constructed, so the destructor must run only on the non-reserved path. For
-> >   example:
-> >   
-> >   	if (!slab_is_available()) {
-> >   		memblock_free(table, PAGE_SIZE << CRST_ALLOC_ORDER);
-> >   		return;
-> >   	}
-> >   	ptdesc = virt_to_ptdesc(table);
-> >   	if (pagetable_is_reserved(ptdesc))
-> >   		free_reserved_pages(ptdesc_page(ptdesc), CRST_ALLOC_ORDER);
-> >   	else
-> >   		pagetable_dtor_free(ptdesc);
-> > 
-> > and I think it's right.
-> 
-> Any chance you applied this series on a tree without:
-> 
-> commit fb1f52bca3cc18ab9b78c3d2144e59eb964c1ae1
-> Author:     Muchun Song <muchun.song@linux.dev>
-> AuthorDate: Fri Oct 30 16:37:59 2026 +0800
-> Commit:     Andrew Morton <akpm@linux-foundation.org>
-> CommitDate: Tue Dec 1 20:10:48 2026 -0800
-> 
->     mm: remove pagetable_dtor_free()
-> 
-> With that patch your bot should be wrong. I was looking for
-> pagetable_dtor_free(), and couldn't find it, that's why I ask :)
+On Sat, Nov 28, 2026 at 10:42=E2=80=AFPM Daniel Golle <daniel@makrotopia.or=
+g> wrote:
 >
-> This series is based on linux-next 20261204.
+> Hi Alastair,
+>
+> On Wed, Nov 25, 2026 at 10:53:20PM +1100, Alastair D'Silva wrote:
+> > While bringing up GMAC0 on the OrangePi 4 Pro with this v7 CCU series,
+> > link-up and DMA broke as soon as clk_disable_unused() ran.
+> >
+> > ahb-msi-lite0 (0x5c0, BIT(16)) and mbus-msi-lite0 (0x5e0, BIT(29)) gate
+> > the shared MSI-Lite0 bus fabric used by GMAC0 and other masters, wherea=
+s
+> > bus-msi-lite0 is only its register configuration clock. Referencing
+> > ahb-msi-lite0 and mbus-msi-lite0 only in gmac0 does not model the
+> > shared fabric, and gating them off breaks GMAC0 DMA.
+> >
+> > Could you please mark ahb_msi_lite0_clk and mbus_msi_lite0_clk with
+> > CLK_IS_CRITICAL, matching ahb_store_clk and mbus_store_clk in this
+> > driver?
+>
+> I see the same on the Orange Pi 4 Pro, but I would rather not make
+> these two gates critical.
+>
+> A gate in front of a shared fabric is still a gate that each master
+> behind it depends on, and the clock framework already handles sharing:
+> every master that needs the fabric lists the gates, and they stay
+> enabled as long as one of them is in use. The A733 USB hosts are in the
+> same position with mbus-msi-lite2, which both EHCI/OHCI pairs and the
+> DWC3 controller need, and listing it in those nodes is enough there.
+>
+> Which masters other than GMAC0 sit behind MSI-Lite0 is not documented.
+> The vendor CCU marks both gates CLK_IGNORE_UNUSED, and no node in the
+> vendor device tree names them, so the BSP does not tell us either.
+> CLK_IS_CRITICAL would keep the fabric clocked on every A733 system,
+> including those without Ethernet, and the next master that turns out
+> to need it would work by accident, with nothing in its node saying so.
 
-For me b4 applied it on an earlier tree that didn't have Muchun's commit.
+As Norman mentioned, the user manual does have a diagram showing how
+things are organized.
 
--- 
-Sincerely yours,
-Mike.
+For the AHB clocks, it would make sense to change the parents of the
+individual peripheral bus gates to match the diagram.
+
+For the MBUS clocks, if the peripheral doesn't have an individual mbus
+gate, we might have to model the MSI-LITEx block as a clock (power)
+domain provider, or as an interconnect? But then we'd also need the NSI.
+
+
+ChenYu
+
+> So I would suggest letting the A733 GMAC binding take ahb-msi-lite0 and
+> mbus-msi-lite0 as two additional clocks, with GMAC0 in the dtsi
+> referencing them and the glue driver enabling them, in place of a CCU
+> change. Any other master found to depend on MSI-Lite0 can then list
+> the same gates. As you plan to rebase the Orange Pi 4 Pro Ethernet
+> support on Jerome's GMAC210 series, I will raise the binding side in
+> that thread.
+>
+> For transparency: an LLM coding assistant helped with the analysis and
+> with drafting this reply.
+>
+> Cheers,
+> Daniel
