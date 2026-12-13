@@ -1,66 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797141025;
-	b=1ZN1o2cd+ShDO7JUdbhWboTKitvBigpsRnpLgoUFJDNHH6K7UciREmf08W5RarJl15CE
-	 uiPJA3mBFnoroW5E2dMe62vAzNtA8YjPmN6RsyVsDkpHu57SqrhBHYOY8+EpYs9/OSYgR
-	 xVivrgQ1TPj7vIxIGVKxKipAJq13HeX4UOlZWXcnY3JXLzjAAocj4Zy048QnnMTWUZluX
-	 QFk5D9fTgMZv2RNoLgvwhlZuGd9FZQ4tqQMSPHwVA+iLpeoI5lZ5OYEmbzcPc3cm6U6YT
-	 4+Pqruyr5c4xFAGsMSl1dyF2f3A37IZjOkZ4HGli+/T18oINvUih9rxtLJ1dMcMfOcg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797141025;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Debian-User;
-	bh=VKWrC9fFfwwlZ9sBAGd7PVZIhIzm+yqMtH0Y1coudHg=;
-	b=PDT+GrwiRN7w7HvN02bWrxw11O8Qzz5danDsrS+ER63IiYYybqL7Urvd91scML93qCyT
-	 ZtICd5Qb35Nz/5lji5+cJ8Imf6lpJbTX/TqwFaa7S5jDg2VkNC+eM/IrQJgE9cFLkRVwS
-	 Uqodtj9U9orkueLVFjCxuVWUPm3Qm7/s6jPcHVwnrtFa3xguE+Mahzejy5aPJg16+uw/+
-	 nhJ6Rd5LE+oVs7lamG8RYJaVsWq7MP2cMvVrpB9HPcz6r+9QcRPN+tMFujUqPcPNEJRmP
-	 Ti1XSeKWm37tJOZewii2DMDBuuuHGkYY0WDNPtg3YVXFJLc7/Zv+c7GuiHVQRcPh2Xw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=A1VaiHZN;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797141102;
+	b=VDu/qam6lWmwAnFxluPeR2+Znsk1reADvYJrV7RJzKnBFL27Osch+KpEStb7jDvD+Kzb
+	 R/7tAisXMcCmcUbeWCxkpr3qFIisSfotQPk42KEPhradN1uQk/cYsXzz6hz41I4moXgV3
+	 80sM+dVwnRHe46Mx7yzYwP8wX9WtQ2eOnUcRbRtVHgZotsmI0i8nGsWU/SbYHuAotS0si
+	 Ae0Rvbf3ORHVbED2T94vHmlNr+DskSjGKreVhJfAngQ2e5JlNFgOmYkNq8g6/Md8chKUs
+	 s6JsdcaQNzL9FrPP6S0rMnCTvCb2WVYCqoTB2ZqMZwmK6dZCUAnmKArqSukrRxpMpiw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797141102;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
+	 X-ZohoMailClient;
+	bh=rHdGbNqTH2h2SMtfxvuqeZ54p0OxCmx8zMIz2bj6SvA=;
+	b=Kd5u44tyyHI7y7dvPrqhHKg0cRaMMhl5HycxEKSl1J6Qe+tavqorwevsoKCiCvUbL6Z6
+	 rmgeb8spQxPBRzaytOqkavEkIjBHtmrGAGLIJ3Jzr+jxQay94XvsE8sgp25p0697sDyXD
+	 RZonCbeuuxQwU/xc65lCXwV/tHJyG7MPumRcz6bE0oAAofDPhq1iR3VbGXZdu6rxHi+gS
+	 NuOdNZfUkx3DIWop9mBACmd0ZHE1U8S+WTXBH3hijJz9N7tILlihC7TGgYCcknKESqT9v
+	 +ls0bR3wcryVLWSlYLR/54wcYl+Sjrd74756faQM1Ij14BZNKMScdVuWhUK2G1yNGKA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=TPHbNQ6H;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24488606A31D;
-	Sun, 13 Dec 2026 05:50:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24488606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F6CA606A327;
+	Sun, 13 Dec 2026 05:51:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F6CA606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=A1VaiHZN
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=VKWrC9fFfwwlZ9sBAGd7PVZIhIzm+yqMtH0Y1coudHg=; b=A1VaiHZNwkmQSgylfHAtDpWLfJ
-	EHIXwt2aWmaRao/0P9xMPUa1bHk9USASn7IVik9C+oBp+y9XQCtA7TYbMAseNnuHGRmKczzs0/qGL
-	y6E9yLaBRtCQmqBVAXQ4d5ltxsUOoFnUGbu0fqyDfTLcf6RovQAEyZ4paztK5goQb6wxRdgLzaVfI
-	qmwCf9yZIbtPfQEBVPkLAEdGZGs+IqwFCXAb7XVOsvoDpKLn9O3adsdH/j8o2ukszQ2V3OGREEl8b
-	IpAufbkpL5NYSZzAwuALROsZHYxiJQy+OvDe88RETAhrKuoQs13+DNaSDY2NGlrKnOpM4v0KM8+Bf
-	cUtlZm1g==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <emfox@debian.org>)
-	id 1xccTR-002fEy-0E;
-	Sun, 13 Dec 2026 05:50:17 +0000
-From: Emfox Zhou <emfox@debian.org>
-To: Maximilian Luz <luzmaximilian@gmail.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=TPHbNQ6H
+ARC-Seal: i=1; a=rsa-sha256; t=1797141088; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=Yajv4+WthMKrmw17UVj2YuGtoqIYp85EpftPbg56qHlwrejuUUpr9cuhzRAjDCdM+XT5ukQC0u66MxPdP0V+JfUiKuvTqITfT2hczaQOai2BmP0eITdLLVs3EIPBmDY1fCigNaK3kI/sg9jgkX5Tn5LhcgyZlGQRk5WB9HJ9JKw=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797141088; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=rHdGbNqTH2h2SMtfxvuqeZ54p0OxCmx8zMIz2bj6SvA=; 
+	b=kbVVnjsWQySjZbsbQeyoSVfzoB8Uacm+BjG0n6fj9GuUvQjgUH93Qxi4Rur34O+xnCgBPhSjom7+TtybyRCKE7/HY4m73Qsot/A3fhi94dOPwNKHuUtw4XIKMWqQVNpXJhZrKmV8ighAIoF5nMaNFDa4ffse1BhoWx/DXnkC580=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=TPHbNQ6HzT/G1V9Cy1QkMobNpTKGiibYLQ9OD/3++6BiD7VHEQaqPyx4PIhBbSqStD2bQqIxkr/nK4exLe6lVNXOEVI/eoD5nnchOkWdIRMVqEcr77sKsKR4HmeB5PeRAyCKlT1qbw9qsXIlynawPEQJwHY3FYJKl9yGzFdZYV4=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=rHdGbNqTH2h2SMtfxvuqeZ54p0OxCmx8zMIz2bj6SvA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797141085675700.5663189275591;
+	Sat, 12 Dec 2026 21:51:25 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id C685BDBA308; Sun, 13 Dec 2026 02:40:15 +0100 (CET)
+Date: Sun, 13 Dec 2026 02:40:15 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Vladyslav Tymoshchuk <tvlad744@gmail.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Abel Vesa <abel.vesa@oss.qualcomm.com>, 
+	Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>, Joonhoe Kim <26rote@gmail.com>, Zhendong Liu <yzddmr6@gmail.com>, 
+	Jameson Thies <jthies@google.com>, Ivan Ezequiel Rodriguez <ivanrwcm25@gmail.com>, 
+	linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, linux-usb@vger.kernel.org, 
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] platform/surface: aggregator_registry: Add has_fan_min property
-Date: Sun, 13 Dec 2026 13:50:06 +0800
-Message-ID: <20261213055006.1963587-1-emfox@debian.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261213025840.2041964-1-emfox@debian.org>
-References: <20261213025840.2041964-1-emfox@debian.org>
+Subject: Re: [PATCH v3 7/7] power: supply: qcom_battmgr: Allow charger
+ changes to wake up the system
+Message-ID: <ax31mmrJkgbiZXJL@saturn>
+References: <20261211161608.1773-1-tvlad744@gmail.com>
+ <20261211161608.1773-8-tvlad744@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,83 +75,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Debian-User: emfox
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="upcqv3wuobqdld2l"
+Content-Disposition: inline
+In-Reply-To: <20261211161608.1773-8-tvlad744@gmail.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.121.42
+X-ZohoMailClient: External
 
-Add a fan speed function node variant with a "has_fan_min" property so
-that surface_fan can expose fan1_min only where the EC FAN 0x0b
-(minimum fan speed) command is supported.
 
-Set it for the Surface Pro 8 (locally tested), the Surface Pro 9/10/11
-(Intel/x86, user reports for the Pro 9 and Pro 11 Intel), which share
-ssam_node_group_sp9, and the Surface Pro 11 (ARM/QCOM, assumed).  The
-Surface Pro 12 (Intel) also uses ssam_node_group_sp9 in current
-pdx86/for-next; it is covered but has no report yet.
+--upcqv3wuobqdld2l
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH v3 7/7] power: supply: qcom_battmgr: Allow charger
+ changes to wake up the system
+MIME-Version: 1.0
 
-SP7/SP7+ and the Surface Pro 9 5G (ARM/QCOM) do not instantiate
-ssam_node_fan_speed, so surface_fan does not bind there.  The Surface
-Laptop 5/6/7 and Laptop Studio 2 groups keep the original node and do
-not get fan1_min.
+Hi,
 
-This depends on "platform/surface: aggregator_registry: Enable fan
-profile on Surface Pro 8" (Message-ID:
-<20261213025840.2041964-1-emfox@debian.org>).
+On Fri, Dec 11, 2026 at 06:16:08PM +0200, Vladyslav Tymoshchuk wrote:
+> Do not do this for the SC8280XP and X1E80100 variants, as their
+> firmware sends no notification when a charger changes.
 
-Signed-off-by: Emfox Zhou <emfox@debian.org>
----
- .../surface/surface_aggregator_registry.c      | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+Is that verified/confirmed or just an assumption?
 
-diff --git a/drivers/platform/surface/surface_aggregator_registry.c b/drivers/platform/surface/surface_aggregator_registry.c
-index b3bbf0ca9..71ed610ae 100644
---- a/drivers/platform/surface/surface_aggregator_registry.c
-+++ b/drivers/platform/surface/surface_aggregator_registry.c
-@@ -101,6 +101,18 @@ static const struct software_node ssam_node_fan_speed = {
- 	.parent = &ssam_node_root,
- };
- 
-+/* Fan speed function with the FAN 0x0b minimum-speed command. */
-+static const struct property_entry ssam_node_fan_speed_has_min[] = {
-+	PROPERTY_ENTRY_BOOL("has_fan_min"),
-+	{ }
-+};
-+
-+static const struct software_node ssam_node_fan_speed_with_min = {
-+	.name = "ssam:01:05:01:01:01",
-+	.parent = &ssam_node_root,
-+	.properties = ssam_node_fan_speed_has_min,
-+};
-+
- /* Tablet-mode switch via KIP subsystem. */
- static const struct software_node ssam_node_kip_tablet_switch = {
- 	.name = "ssam:01:0e:01:00:01",
-@@ -360,7 +372,7 @@ static const struct software_node *ssam_node_group_sp8[] = {
- 	&ssam_node_bat_main,
- 	&ssam_node_tmp_perf_profile_with_fan,
- 	&ssam_node_tmp_sensors,
--	&ssam_node_fan_speed,
-+	&ssam_node_fan_speed_with_min,
- 	&ssam_node_kip_tablet_switch,
- 	&ssam_node_hid_kip_keyboard,
- 	&ssam_node_hid_kip_penstash,
-@@ -379,7 +391,7 @@ static const struct software_node *ssam_node_group_sp9[] = {
- 	&ssam_node_bat_main,
- 	&ssam_node_tmp_perf_profile_with_fan,
- 	&ssam_node_tmp_sensors,
--	&ssam_node_fan_speed,
-+	&ssam_node_fan_speed_with_min,
- 	&ssam_node_pos_tablet_switch,
- 	&ssam_node_hid_kip_keyboard,
- 	&ssam_node_hid_kip_penstash,
-@@ -414,7 +426,7 @@ static const struct software_node *ssam_node_group_sp11[] = {
- 	&ssam_node_bat_main,
- 	&ssam_node_tmp_perf_profile_with_fan,
- 	&ssam_node_tmp_sensors,
--	&ssam_node_fan_speed,
-+	&ssam_node_fan_speed_with_min,
- 	&ssam_node_hid_kip_keyboard,
- 	&ssam_node_hid_kip_penstash,
- 	&ssam_node_hid_kip_touchpad,
+Greetings,
 
-base-commit: 3c2ca14d29af3ecfb7ba8df5ad5874211b2bc827
-prerequisite-patch-id: 84365cb437f9df217ad62ddf922555cfc285bf8b
+-- Sebastian
+
+--upcqv3wuobqdld2l
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsd93sACgkQ2O7X88g7
++pqJgw//bbn5fUOj8UY105Bs6MOtcM9zaSqSAUOErK10/27mdxdX5EqPKwjEYDS1
+1UY527fdlV/Gpv0t/NF1uLEgRH5q/i/OyMqpZvc/5xDgFxo7uCk1xOuIIWbpbh5c
+omobH13uZkw7HPGaGwOY9/LG4XeJXpK47nEcBnh/MS8Xoh7vLAsMPJOZJjU0/Y4d
+0ivwd8yI6fvds/h0hoCICXjmdLUMNpnrguC6QvNGvjhepA4a16XIQL+iF5Ckjo0r
+8nQihmMxYAkR/P82j1nYIp7HYt8Qf0WO6X51GAFHoCi4VN+zStAhg5ZP2jlp6QaR
+g5jlpfNiGFAEfyntrCt1A8xR+fUPq814cCoh0P2hAm0/+E85uBbBo1nyq3ARfbvH
+8Ayif/Ys/CtCDlt5JRPHtVIqBHsmfy/SLX86xZ3s6xakb51zJHP0dpd8gBSosSZ/
+ZNIgjOO0KQkIatCuHbhvL9qdgCETSIIx/nFojKNuZlzJnkuaXqdI6NlMG1pAZT/H
+vrL5wU8EhAcDjIMr0naQ+//23qCZzUpODEAkFR3d9WLBVzgnek8v61l0qAxBAXtQ
+ADCbzzffrp2d9j+e+FqOymzmYYaaT5xZ0z83YvGSgHHJdiZDEQBEUAuRFuYYBtkC
+g6kY9gi/Z1/mJmPvww4RyDmzNdgA/yeV1LPhe8ZHsoNvEss94Ys=
+=cZAd
+-----END PGP SIGNATURE-----
+
+--upcqv3wuobqdld2l--
