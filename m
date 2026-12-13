@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797178510;
-	b=ZYMnl8uBjJW1HKu3ZU2SDSqtt/fV9CbnIGZwKSfMa7MC8lxWH06c7RQqZcOA/3VhXUOn
-	 NvjkNZWB0hzKSIX4QQaNjtTK/L+qIsvd8HbeXtIHxxwnIcf0NVd3Xpc5oXMJuhRUaEVGv
-	 4vO2Hy8j+qDOFrX0bEgTtbyHsB5u4dLSLKQaOYDUMVvbX4Wz9alCK35tITesUG1RR1rR0
-	 hoJIV4wsOJnf0ckrpfiVaYZOzp09Ggv1L7qA9ssgdzm6hR4wW2K9MokEavTIQxTaVdtxH
-	 ee8AYRoOaaNXEDuycpD99ODyzP1AeJ+SRHRAfidc0XytwaPprlMsFBlVJKB8mTkvRGA==
+	b=OTBMG2iIsCKwGyZO3RWgbfbO/Rxnfho+MDH1Ffd83uRC8z3sK5T18IYtiQBwtki+N53w
+	 ppsfCz29t8j2NL46K6ndIueg7tghom15kJZO7I9S8bRAO5O+xRmRqAnNt8k1kxfk29m4w
+	 Rpw3AFgG5UGykvDbe6uyYS0u8V4Y/xIqsjwMYd6H+Xi9ExcMpMAtroK8jZwEFSEnMMUpw
+	 7blTd2m58daIE28SYZsDhI47kLPWMo7tFfQ4R+6c7tG3YPUk6MszvJriNPb2CB8mSRWca
+	 LyVLJ9T/FbBfxW1fo/D4q+9+FUDbARJ4V3OPQtb0paBTMFoDA/IpjqwodoV9NNM4FBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797178510;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=dsiOKp5Nj3vMkq5xRp2tokZt9SxifPuQnASAG/bigZ4=;
-	b=BfATj1sE1ery2unLDkTMufQOMFAj9Q8R/JpxrijQxZ9YUUnThPC//R1p3FT+bMYlCzep
-	 /jzI7SkHphPg+x6NXXuJhZ6rOyLFNBVOHUhVGlUmUYyTK3EKabfo2pnC2uVnfk2wEJwWS
-	 RT10PzgA8Ws3xIzPjTNkrSTCu20oAzZtC4RuagFVoyklAsXKYU9HuhhG8Tu9gfV9XeTqH
-	 XN3olRjSLoYu9/9+nZbw1pS9Wl8CH3Q5VQ8k7IQk4HTUOw8d0Kq2l5UyyCzsyw87ZjzV5
-	 hygCMQq8HM4B3x34Uc7cRmkdlOwcc5V1/vOP+upny4TGZ/oEBzbJ1qU8cNeuaVwA45g==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=DrQprGWILwCUQV8IAWKN/eww5S+Ku7ss0RTZFomPATE=;
+	b=BsoODINW2P2q9qQpwNzSzL1q7NzKrXcZZSzuSJPuG2kw/nKMxV1vHPXdKxAkJZ9wFohB
+	 ufBKXmQ3F9A6/FqE6FQksXKh1Us6LUiTgFR08W96uUrvNY4BpJD0JYAyVEWxyHdUBUDDH
+	 DRrXancGQ6rTLtE7MOxTwuqvuEK7XQzDpwbTw1o8/cnHzyPr5nNblmjoyHe6/q+qwlUht
+	 ns+MLtd/i8QoRstdA/kgS0HUuBsWdvbWmtfx9l5Lz1lvD/Gzb5XLe/QBV9BrHS7V3+6Nz
+	 C/MPam0ITbTOSTW+IBMGNPpKOChDnXJA/aPCzTeu4RNEcCALB1b/wqFBggOH2TloLPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUoH206v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgC80BpU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D779606A680;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C39E60A2603;
 	Sun, 13 Dec 2026 16:15:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUoH206v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D4191F01801;
-	Sun, 13 Dec 2026 16:15:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgC80BpU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 042841F01809;
+	Sun, 13 Dec 2026 16:15:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797178510;
-	bh=dsiOKp5Nj3vMkq5xRp2tokZt9SxifPuQnASAG/bigZ4=;
+	bh=DrQprGWILwCUQV8IAWKN/eww5S+Ku7ss0RTZFomPATE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PUoH206vtMlZwi3AHFmvM6uHBoA+tgMeTLypHgfd/g3hq0bayl36EPjRWADmsARqD
-	 5g4qrkdG+WYyFozPIXyDYdO/elBIHWrJZ7Wq0NxtbtPuxif//3KW4MRNhPFfa7Hyl3
-	 fpD1/4cOuyy0/dnr8YoJCAgtp9mMF+CVWFdjexHDae42QeNNTADttauscPRM4uNLY+
-	 zQFbVuNDkpI1j7sNW+3YuIttXWrIt2WbG5aWkim4W4E2xG44Z2g9f+HWnC2jWbYaCd
-	 xIYsc7v5Ef3qirn889L66/3i19brKJ9Swjz7dLSqUI7cz7pIxgGTZI5rpMaDvGezk4
-	 RBOlrcpq4wNMA==
-From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	=?UTF-8?q?Dawid=20Wr=C3=B3bel?= <me@dawidwrobel.com>
-Cc: Jianhua Lu <lujianhua000@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: sm8250-xiaomi-elish: add BT swctrl-gpios to qca6390 PMU
-Date: Sun, 13 Dec 2026 10:14:43 -0600
-Message-ID: <179717849298.1234987.830062541882372444.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210-sm8250-xiaomi-elish-pmu-swctrl-v1-1-09645897922e@dawidwrobel.com>
-References: <20261210-sm8250-xiaomi-elish-pmu-swctrl-v1-1-09645897922e@dawidwrobel.com>
+	b=DgC80BpUoKYi64Gl+FB/rXvz29IEaXDl0Lxm8UJDroPd7ry+cH3bIKl9SXou2rCDt
+	 3znEJ0sbcXq23qIeN4nd+SxM2WrNKDVpMWHghx00d5PUgKW4dlqcy3IZgiZbBkpdD9
+	 9OV5wyacNJuULnDpjn14576J559E6SiUQgo2M6VEh3TBuYpEdxBfs03Po0Tl9cZW0l
+	 2tbg42E5pCAYgn6a3mz4luA0RdSCK1qWt7SmxxMEN0gJZq7j6U9uhwEzbia0juFmEC
+	 JNAzX4CmDy7S414neEncuc1MLwtqkPaqbS9o4+cF7pqznIzpatS22SxeoQ9gZKaPfV
+	 XiJdbvzEYDe1Q==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	platform-driver-x86@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 02/10] platform/x86/amd: pmc: Check SMU command errors when fetching DRAM address
+Date: Sun, 13 Dec 2026 16:13:20 +0000
+Message-ID: <20261213161447.3225155-3-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261213161447.3225155-1-lee@kernel.org>
+References: <20261213161447.3225155-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,19 +62,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
+amd_pmc_setup_smu_logging() ignores the return values of
+amd_pmc_send_cmd() when querying SMU_MSG_LOG_GETDRAM_ADDR_LO and
+SMU_MSG_LOG_GETDRAM_ADDR_HI.  If either command fails, phys_addr_low or
+phys_addr_hi remains uninitialised stack data, causing devm_ioremap()
+and memset_io() to zero arbitrary physical memory.
 
-On Thu, 10 Dec 2026 14:11:48 +0100, Dawid Wróbel wrote:
-> Add the swctrl GPIO used by the qca6390 power management unit, following
-> the vendor device tree.
+Check the return value of both amd_pmc_send_cmd() calls and abort on
+error.
 
-Applied, thanks!
+Fixes: 766205674962 ("platform/x86: amd-pmc: Add support for logging SMU metrics")
+Closes: https://sashiko.dev/#/bug/linux-cfe7dea0-bc1a-433c-82ef-375312d66622
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
-[1/1] arm64: dts: qcom: sm8250-xiaomi-elish: add BT swctrl-gpios to qca6390 PMU
-      commit: 0c94ac2a1d70691e7ae1c815e8593712891d9186
+v1 => v2:
+ - Rebase onto latest linux-next (no functional change)
 
-Best regards,
+ drivers/platform/x86/amd/pmc/pmc.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/platform/x86/amd/pmc/pmc.c b/drivers/platform/x86/amd/pmc/pmc.c
+index 67731cd7c02b..de1256fa5db6 100644
+--- a/drivers/platform/x86/amd/pmc/pmc.c
++++ b/drivers/platform/x86/amd/pmc/pmc.c
+@@ -275,9 +275,16 @@ static int amd_pmc_setup_smu_logging(struct amd_pmc_dev *dev)
+ 	if (!dev->smu_virt_addr) {
+ 		u32 phys_addr_low, phys_addr_hi;
+ 		u64 smu_phys_addr;
++		int rc;
++
++		rc = amd_pmc_send_cmd(dev, 0, &phys_addr_low, SMU_MSG_LOG_GETDRAM_ADDR_LO, true);
++		if (rc)
++			return rc;
++
++		rc = amd_pmc_send_cmd(dev, 0, &phys_addr_hi, SMU_MSG_LOG_GETDRAM_ADDR_HI, true);
++		if (rc)
++			return rc;
+ 
+-		amd_pmc_send_cmd(dev, 0, &phys_addr_low, SMU_MSG_LOG_GETDRAM_ADDR_LO, true);
+-		amd_pmc_send_cmd(dev, 0, &phys_addr_hi, SMU_MSG_LOG_GETDRAM_ADDR_HI, true);
+ 		smu_phys_addr = ((u64)phys_addr_hi << 32 | phys_addr_low);
+ 
+ 		dev->smu_virt_addr = devm_ioremap(dev->dev, smu_phys_addr,
 -- 
-Bjorn Andersson <andersson@kernel.org>
+2.56.1.987.g2ec0ab4260-goog
+
