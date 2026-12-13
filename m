@@ -1,89 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797189498;
-	b=Xw8wfN7//u9tLMckmWTQf+yRA1Bh2m5zbcHSXPMDOyldcVzDo5IlIPf1rInCqzkIy0mn
-	 P+YgWrCWHZYmzy5t9BetfLW8jTB5zT3UMbnhDoYUuGcoNZIbL3qFyXd98WLvujwGk/lkT
-	 z3whiAssr3vTUiANApELBy2ooSNtQVQe3c+3+mVqeKRjfHRDPZurJoHheGHU44c7ARAuJ
-	 CPEK4i1lrp+n9P1z3goAaXoI6O9xfGpcEB8ZFWH1zcZszz5L89Fn+keHpIxnjh51/nHy2
-	 K1Ikdxh88fI0BIhPcHATfINkO8+8PpP83k0umOkIvA92KYvlsWNY7VOduRRhhLnwjXA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797189498;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=gsaAFBd3c7pwPnoRLxp6tHydOmsWOR7hhvgMMQXhxbM=;
-	b=P/JnkrdTiBTSYKCGWTGyacc1FrH7pZbAzTsNh6PstSAPsM9v2JYx+adIfKBkUnR/TgpT
-	 AEnfj6feC/ckg2yOaO1LdXUsfP2fOfPOOp1lOV2mLRf14ayGydQ6n+FyAywDSdasN+r0F
-	 61GWBGrRXet+yVt3BGynR52UpGRY2Bp9pcgr+IWsM340bDi85yiee/3bsNw4B3zJ/YfGK
-	 1pdZhDTNbJLxjiybaAdrtZePY/ztarUR9/Pp6I7+j9EduFYzMUlZJrR8THw5bde5l3xix
-	 q4LuoP2S4kpRhHjDEABjHMNQA8t2ILstGyXj3g9dK6UYiUHf4t40DIl9SGd4lo09fNA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TUnv0OL4;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797189695;
+	b=m8e4Sra8Wdube9R9uJhuiM4UCudclWi9Cf3N76o8YtSdU4ADq+k8PuVZlU167t8Z5mrx
+	 JwZ1HKFaV4xr4gfKcY3QNpxxmHx77Kh41+ylGj+XMNhS8xowDCFxAZKhAcPCKUePnqAik
+	 To+fq3UMqZpxHdu4uo4qFyhO7doijPYOQYhML5pRxwwqn0W/Sw2FHqkSlfjOI9EwR2dRF
+	 5nvmxeIDfuL9iHZY4hy7DU0KvRcsHKTR7Zei6v9IWti+joN+vAFoLzuzoeZL/1b2LLbbX
+	 OYg1Tc5wzA5doqgZ/MRhmchPH/r9vQNpTjDsVWIRdZQ4nLiJ37Bs6IwO34JxOQyPVPg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797189695;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=+hbK9HVqyEAMak6K56aWFSdM+smJU3JQzpI10siBnUY=;
+	b=dI6RfNKgpcdrdkOIulPVetI1zZyzkL01tVEeeUvoRkl8TT0qto9rc/+eFv6Qf0tNEdrG
+	 eepX+u6X4Az7Y37bGg+te17596hsKnpIknfSCgVOy2UlglMzvLfbTmTLqGBg2QEZ0q1Gv
+	 xE8gnT4ERasi5BIn8LYYHTilVWT8b+es6Y8MsBi2iQHkX9rsu7pK1M7O0mkylHsnyITMP
+	 lY46kpu9y+JBcmtec15m8IjQKK0zj7Jttu5U5qWCf977z+EKyBA45ipgBlx0JWTaVTsPt
+	 ltx3POA/DwYjN7kZ56Ak4OKZY5RgAQjSCBUAZr9xRU0DgH1EuPKK+bK9dfEDGZ3KS6A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=XpmzvUNS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19314606A329
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 19:18:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19314606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D27CB606A31D;
+	Sun, 13 Dec 2026 19:21:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D27CB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TUnv0OL4
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386b921f2a5so235344eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 11:18:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797189497; x=1797794297; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gsaAFBd3c7pwPnoRLxp6tHydOmsWOR7hhvgMMQXhxbM=;
-        b=TUnv0OL4nx4HRmt1untpEz0KB49dAjUTQWBuv+we7KbVpF1dzw4i24dbX6twk3N972
-         6kXSWEQHlOGXAT4orchTs2eVR6oUWno+3EOJbcHzm8ycatv+YY1+O3r7gtEwDf31NNTH
-         Koh6CDMYjcPmYN6k6n/97eZRrGhFmALRPXlmrjCykF4nCvTS30Sn+wIFuWRwDPuMy52d
-         kOll7fd0OCE0R5Bk78efH0zqaYyeDceMHH5QXG4LIlVe8ZGj5sNRXFMvb3rITZOFNPUX
-         qMkiXWt2mRRzjqtwKeGRQ6xBhxrweOrV74UDDnYTYwaMvUKDqj/sDQWZW7bK4qucdjhl
-         Z/Yw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797189497; x=1797794297;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gsaAFBd3c7pwPnoRLxp6tHydOmsWOR7hhvgMMQXhxbM=;
-        b=B/OYRZ+Dlen2jQfAG8VV3gAUQFdEfSuKA0RtR6DSbc08GMlz+zF4y5xHNoZgKaLNbj
-         FLF98eQQ68gLXwHsM6bPzq9FCq12ncKamEUxW+Nizy1bJB/bzy/m87NA/vgVxnZY8UPb
-         cit1GUEP3b5Sxe3UqMFOT7EaKExRQihlcmRbhvaqwUmcSOvHKNiqt//ZN21/f37OK/iM
-         gdkEqxD2reXgbBLyv3EGkbxJrcV4oS38/M0dKEsaRUIy9Q2Bl8Wb3Jc+PhXajw8tj+jE
-         okdeKpNuHrUgrlgyXXMgDUMXjywvazmjYV0+1nykEIrEPSX+p6jWrKEEuk2kYu0oSVQR
-         bufA==
-X-Forwarded-Encrypted: i=1; AL+hErEyZadO6ct801EjNPxOMDPYwywI5IaXW76Z9sE9Ss31P4dNSlb1QNlmsvomwcjw4bV4QofgOMJXSsyMpqI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEZoaAsPGph7DNuS8XP6enUjdcbGI8jVnY9Y9HB3UwWVJlwvX1x
-	62dMM/4jOUKAjTFBWAbqtPYgOs2n11JZyWvNoNeKdqgSpB9w3JgtabCk
-X-Gm-Gg: AZFdTZcHLGqHmlEB6GRXymedJP+keNEWsTL67IRTp4cI8DfziB6HK8iAO+9aThr1WYP
-	7sHfVHwSdUUk9MFM2I0Ov3Zm8S3VlGHOd8suHVDfoEHR1aHtI3chwIBAW4Jmp2hhHKXay546Hrs
-	i4OjbJmUQeLOdJoBYf9zafqtQ+7i1aI1+YOPrT9ccinwf/ipMZq8hswOcW3xGkgCqszy5wNgYGZ
-	aAMPcGUTMw9vW4uK6aRE7dAPeH8xukq5yU01KGSsmE9l+bxDa5w1U0zDY+BtZ0bwvKZJ5a5nZrR
-	QMUMWxExRzjfbfVL16mCy+5U/Jd/jwrJzLZptK8ln3uf8pAjHD5PIRlIwo8/t75bPqHFDf5rm5H
-	hSC5iM/6mNV2NVfaQl8XeecOmfcr3WonH4757KwsJkNxLBrWjKNDE3x8ZJU1etuhrC36T6088iA
-	N4f+NIIwAFowDFFK9/2VMK8OFzahhGAMPsNfoJ8i68JHCG6J0HVjzyw7TK195Uj0pQYlSmTthXD
-	ZZspHow5FLmDLGEAxgJCT5GjsRk05NMztjHdIr1oEM9gwoyVXWlmNBM+cdbKG56g1LdOO2/2Dp+
-	SsoZWVGmO7HomHf//660BwBDsGiCreXyFBo5MdnkVg==
-X-Received: by 2002:a05:693c:a7d6:10b0:38a:3c9:cd18 with SMTP id 5a478bee46e88-38a03c9d106mr4695216eec.1.1797189497178;
-        Sun, 13 Dec 2026 11:18:17 -0800 (PST)
-Received: from [10.192.232.252] ([2409:40c2:5047:a832:160b:ae75:f668:e740])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f772f97asm22589134eec.28.2026.12.13.11.18.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 11:18:16 -0800 (PST)
-From: Bhargav Joshi <j.bhargav.u@gmail.com>
-Date: Mon, 14 Dec 2026 00:45:50 +0530
-Subject: [PATCH v3 9/9] ARM: dts: ti: omap: omap3: drop redundant
- ti,omap34xx compatible
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=XpmzvUNS
+ARC-Seal: i=1; a=rsa-sha256; t=1797189674; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=Xga91R+FEK06Z8DO2zN1wf1SFjZrKVAEEE+o/aW2O56Iz+rbEO0qtffC+y+sTixBqz4+AIhG0DOYTdxzSsCpOIOTKzG/xiD3oY9+3lVwdSUTuG4ta7qS+TZYLaMHpB/126NgXM2GQCr1qGG6TndQn052OHfDZXuCJ2A603M3FLQ=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797189674; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=+hbK9HVqyEAMak6K56aWFSdM+smJU3JQzpI10siBnUY=; 
+	b=TUXsqAufjX216+9fHbaQHBUW1dvM4hy/hn+SSj/AwjG4k76YL+pl7T1u4uQlIYqwBNmMeSgT+7mDATX6xvw+Cw7D0zuk8ofua11kKYqXkv6eOeSYEEpJKHQPqR+t2j8m8kTnHI2hhbvVU2p9tkSMFo8SNzLKCz1gcK7ZWzEyP/0=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=XpmzvUNSdtq9Gf7hpZRTE7MNOUaa9wSp8rE4hS3VL+vmoBqTOPxt4Z/rWMPvkmtwnVUizdIY68ViuK2zLlgfVB9yD/DVqWgBaHvYluD2KTGQJJgQmi6bSJeNRc7ZezrjFHItkDMXv9a/Qt92qSAyXN0Evav7mw8Mh7RnfUZNDrGnonJJ0FLQGoFt2EosdBXhMCM72giLE9uSEW53SkYPkR7xJoucyX6bNIkCRNs+wybbQ9KDOaNKaFrmQ0X7456ysfpKCzG+hguJFQIVbA8a2XLAO6AZhSrj8fHFtBRA7ydJVSCywJ03ihLYCZmgSn2Cya6EWJwoHPHF4hZXHjrFew==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=+hbK9HVqyEAMak6K56aWFSdM+smJU3JQzpI10siBnUY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797189672338355.27210996313715;
+	Sun, 13 Dec 2026 11:21:12 -0800 (PST)
+Message-ID: <071db323b22febc8f47119dca345a8400e1d2ddd.camel@rong.moe>
+Subject: Re: On the hid-lamparray design
+From: Rong Zhang <i@rong.moe>
+To: Cristian Mazzotta <cmmazzo@icloud.com>
+Cc: aczubak@google.com, bentiss@kernel.org, dmitry.torokhov@gmail.com, 
+	aer@tuxedocomputers.com, jikos@kernel.org, linux-input@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, rydberg@bitmath.org, "ciro.pedrini"
+	 <ciro.pedrini@gmail.com>
+In-Reply-To: <20261213043455.24946-1-cmmazzo@icloud.com>
+References: <585f579f-7bd8-455d-a5a0-d0a800ca298a@tuxedocomputers.com>
+	 <20261213043455.24946-1-cmmazzo@icloud.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 14 Dec 2026 03:20:46 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,110 +70,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-ti-omap-dts-fix-v3-9-9d26a909f619@gmail.com>
-References: <20261214-ti-omap-dts-fix-v3-0-9d26a909f619@gmail.com>
-In-Reply-To: <20261214-ti-omap-dts-fix-v3-0-9d26a909f619@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Aaro Koskinen <aaro.koskinen@iki.fi>, 
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
- Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
- Mark Jackson <mpfj@newflow.co.uk>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-omap@vger.kernel.org, Bhargav Joshi <j.bhargav.u@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797189380; l=3535;
- i=j.bhargav.u@gmail.com; h=from:subject:message-id;
- bh=jri6nBzGvo7WR0hrKsV9CTp3NHp+rQpMzDIfCM+mcUU=;
- b=1lS7PEFCOio5pZtVeK4cloYF1GMA4+9PVFgFZQCXlhz27euxBVf+Ll3rva6cY1BrWiXAnVKPX
- hcsoLH6KL86A2IwjK2UIgYdyJ8Ns5xKe6RtT2ccl4seOqbcIBFeydDT
-X-Developer-Key: i=j.bhargav.u@gmail.com; a=ed25519;
- pk=IqNDwUZKECEA+n8wXctFLBbYL9NhFstZNbOznm/nX1k=
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-Commit 6ddf6c91e6f8 ("ARM: dts: omap3: bulk convert compatible to be
-explicitly ti,omap3430 or ti,omap3630 or ti,am3517") added "ti,omap3430"
-to but left "ti,omap34xx" behind. Drop the redundant "ti,omap34xx".
+Hi all,
 
-Signed-off-by: Bhargav Joshi <j.bhargav.u@gmail.com>
----
- arch/arm/boot/dts/ti/omap/omap3-cm-t3530.dts  | 2 +-
- arch/arm/boot/dts/ti/omap/omap3-ha-lcd.dts    | 3 ++-
- arch/arm/boot/dts/ti/omap/omap3-ha.dts        | 3 ++-
- arch/arm/boot/dts/ti/omap/omap3-sbc-t3530.dts | 3 ++-
- arch/arm/boot/dts/ti/omap/omap3-thunder.dts   | 3 ++-
- 5 files changed, 9 insertions(+), 5 deletions(-)
+On Sat, 2026-12-12 at 22:34 -0600, Cristian Mazzotta wrote:
+> Hi Rong,
+>=20
+> In Aaron's series, I initially said I'd look at the concerns regarding
+> my work, and I did briefly. However I think I should bring some input
+> on your series too.
+>=20
+> I believe the overall setup with your series is superior, though I'm
+> not a maintainer and have very little experience with HID. When looking
+> at this however, I don't think this approach for LampArray devices will
+> work on all devices. To be specific, if the plugin discovers LampArray
+> reports with hid-input, it will fail to find my ENE controller because it
+> doesn't have an input application; hidinput_connect() returns at
+> IS_INPUT_APPLICATION before report_features() runs, and the plugin never
+> sees it.
 
-diff --git a/arch/arm/boot/dts/ti/omap/omap3-cm-t3530.dts b/arch/arm/boot/dts/ti/omap/omap3-cm-t3530.dts
-index 0c6f14963e5ea..0a32ccc84e932 100644
---- a/arch/arm/boot/dts/ti/omap/omap3-cm-t3530.dts
-+++ b/arch/arm/boot/dts/ti/omap/omap3-cm-t3530.dts
-@@ -9,7 +9,7 @@
- 
- / {
- 	model = "CompuLab CM-T3530";
--	compatible = "compulab,omap3-cm-t3530", "ti,omap3430", "ti,omap34xx", "ti,omap3";
-+	compatible = "compulab,omap3-cm-t3530", "ti,omap3430", "ti,omap3";
- 
- 	/* Regulator to trigger the reset signal of the Wifi module */
- 	mmc2_sdio_reset: regulator-mmc2-sdio-reset {
-diff --git a/arch/arm/boot/dts/ti/omap/omap3-ha-lcd.dts b/arch/arm/boot/dts/ti/omap/omap3-ha-lcd.dts
-index 94f6b7931e333..e231209be3a15 100644
---- a/arch/arm/boot/dts/ti/omap/omap3-ha-lcd.dts
-+++ b/arch/arm/boot/dts/ti/omap/omap3-ha-lcd.dts
-@@ -8,7 +8,8 @@
- 
- / {
- 	model = "TI OMAP3 HEAD acoustics LCD-baseboard with TAO3530 SOM";
--	compatible = "headacoustics,omap3-ha-lcd", "technexion,omap3-tao3530", "ti,omap3430", "ti,omap34xx", "ti,omap3";
-+	compatible = "headacoustics,omap3-ha-lcd", "technexion,omap3-tao3530",
-+		     "ti,omap3430", "ti,omap3";
- };
- 
- &omap3_pmx_core {
-diff --git a/arch/arm/boot/dts/ti/omap/omap3-ha.dts b/arch/arm/boot/dts/ti/omap/omap3-ha.dts
-index 19e471eb3b4e1..d4d883f588eca 100644
---- a/arch/arm/boot/dts/ti/omap/omap3-ha.dts
-+++ b/arch/arm/boot/dts/ti/omap/omap3-ha.dts
-@@ -8,7 +8,8 @@
- 
- / {
- 	model = "TI OMAP3 HEAD acoustics baseboard with TAO3530 SOM";
--	compatible = "headacoustics,omap3-ha", "technexion,omap3-tao3530", "ti,omap3430", "ti,omap34xx", "ti,omap3";
-+	compatible = "headacoustics,omap3-ha", "technexion,omap3-tao3530",
-+		     "ti,omap3430", "ti,omap3";
- };
- 
- &omap3_pmx_core {
-diff --git a/arch/arm/boot/dts/ti/omap/omap3-sbc-t3530.dts b/arch/arm/boot/dts/ti/omap/omap3-sbc-t3530.dts
-index 1beefc3194224..c2b4c707cd9e0 100644
---- a/arch/arm/boot/dts/ti/omap/omap3-sbc-t3530.dts
-+++ b/arch/arm/boot/dts/ti/omap/omap3-sbc-t3530.dts
-@@ -8,7 +8,8 @@
- 
- / {
- 	model = "CompuLab SBC-T3530 with CM-T3530";
--	compatible = "compulab,omap3-sbc-t3530", "compulab,omap3-cm-t3530", "ti,omap3430", "ti,omap34xx", "ti,omap3";
-+	compatible = "compulab,omap3-sbc-t3530", "compulab,omap3-cm-t3530",
-+		     "ti,omap3430", "ti,omap3";
- 
- 	aliases {
- 		display0 = &dvi0;
-diff --git a/arch/arm/boot/dts/ti/omap/omap3-thunder.dts b/arch/arm/boot/dts/ti/omap/omap3-thunder.dts
-index c87956c59b083..a0cd06d4e39ac 100644
---- a/arch/arm/boot/dts/ti/omap/omap3-thunder.dts
-+++ b/arch/arm/boot/dts/ti/omap/omap3-thunder.dts
-@@ -8,7 +8,8 @@
- 
- / {
- 	model = "TI OMAP3 Thunder baseboard with TAO3530 SOM";
--	compatible = "technexion,omap3-thunder", "technexion,omap3-tao3530", "ti,omap3430", "ti,omap34xx", "ti,omap3";
-+	compatible = "technexion,omap3-thunder", "technexion,omap3-tao3530",
-+		     "ti,omap3430", "ti,omap3";
- };
- 
- &omap3_pmx_core {
+It's not a big deal, as we can extend IS_INPUT_APPLICATION() ;-)
 
--- 
-2.56.1
+>=20
+> Here's my dmesg log for my ENE controller (on Aaron's v7)
+>=20
+>     [    5.405682] hid-generic 0018:0CF2:5130.0008: hidraw7: I2C HID v1.0=
+0 Device [ENEK5130:00 0CF2:5130] on i2c-ENEK5130:00
+>     [    5.410468] hid-generic 0018:0CF2:5130.0008: LampArray device regi=
+stered
+>=20
+> When compared to my keyboard:
+>=20
+>     [    1.360788] input: ACER Keyboard as /devices/pci0000:00/0000:00:14=
+.0/usb3/3-6/3-6:1.0/0003:05AF:767A.0001/input/input3
+>     [    1.427518] hid-generic 0003:05AF:767A.0001: input,hiddev96,hidraw=
+0: USB HID v1.10 Keyboard [ACER Keyboard] on usb-0000:00:14.0-6/input0
+>     [    1.428889] hid-generic 0003:05AF:767A.0001: LampArray device regi=
+stered
+>=20
+> This isn't a one-off case either. I'd assume it'd be the same with
+> motherboard RGB headers, I2C controllers, and alike -- the ASUS Prime
+> B650-Plus that was reported to work on Aaron's v6 might be affected
+> by this too. My ENE controller also has 2 zones on it, which is likely
+> similar to many of these affected devices, and I have a local fork of
+> Tim's v4 with support for multi-zone devices so I can help add support
+> for that.
+>=20
+> If we build off of this framework, I think we should figure out how the
+> plugin should attach to a device with no input applications. I'd be very
+> happy to work on it once we decide on the best path, or otherwise test
+> if you already have something. I believe this framework would also make
+> it natural to add multi-zone support, and maybe other advanced features
+> in the future, so I'd be really excited to work on this.
 
+Thanks. Currently I am too busy because Sashiko had pushed me down
+several rabbit holes when reviewing my hid-plugin series.
+
+I've rebased my hid-lamparray implementation on top of my hid-plugin v8
+series and put it here:
+https://github.com/Rongronggg9/linux/commits/b4/hid-lamparray
+
+I haven't seriously tested or polished the code, or extended
+IS_INPUT_APPLICATION(). It may or may not work properly.
+
+Thanks,
+Rong
+
+>=20
+> Best,
+> Cristian Mazzotta
