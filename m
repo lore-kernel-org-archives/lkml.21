@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797198268;
-	b=ZsPBMW51SMOxXAFkr+FdgsanSEKSoSdKBQgtLaNrWfyoasSkOGvE8CcIlq9th9bHM7OC
-	 EgkcGR1ZnGmw8IhJ6873KydzFMaRylFa5T3bLB8K2dhNHH/KLTgGVCAOyuNPhOPBKWyGO
-	 BSl25RJCSGEBH4jmETaPyZ8n1IADQu/iLZH26M8xnBPSJOqNBYW9yKQranIIDD92KwhLk
-	 beL3bd7BYyVzgjbuIrGyUml5FYy1LepmI40a0Eu7h1bS19QKMoE4LfT3fG2235PfapAn/
-	 EPbahPDlD6zlXaXdYs53nXTou6Fx382ZzBq3ZlHFIekRGytcG/eB+WWG1RrzbQZzseg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797198268;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MYpv5TGgyOsFDeWiuTDaGaZOqEo0DUrH2L7jzN01wh0=;
-	b=nywlFsBFnXDeZcQzgH+w7mJHMYYJaMJYFx0+zxDSfBGQbIQYQ/HaKg3F0P73Q8xg4DCZ
-	 KCM7q85LN/8sdofxXgMbCwnbcJ3G9BngBI8tN5jqtUsB0NSDeV7fqh98rsDWVzN2RsMNn
-	 nDYXSjEKRNn2I97PtgJgCfIhjssAEklezfunaFXUXTRuSSMB/3MSFkOLqqtyV+ZREWYxr
-	 OlNmJYTGtJvI7pywhNg6vct9zii3lWVgr0/YpBtHgox8rQ+edzzxKWTd+VOWrdJHoWJ+e
-	 me2CC6Ya6MR+PYbfVYaOOc2mforRLZ0zo3Sz/S657W0GvxTUUZrwwZUsE0t1BlyXikA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nMHDB6fi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1E3D606A680;
-	Sun, 13 Dec 2026 21:44:28 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nMHDB6fi
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797198268;
-	b=oyTWEScJLmk4PTruTm0JEziZVDiGPcS9YcVoc1ZuXTUym8YS2WRQC4W9spLy88N527S7
-	 v3sACPeQfTyrFbIy2ATExRbBe62NlUJ4ZHe2xsQyEOCChbMWF2Sga08yT9SxX7ymGWIdD
-	 6o47xl3kZ93YmktMLyF5hMtdmS9uScEzQCVr2UicEz3gfeJ5FOE9HKvY8lS/J62JJ8DzB
-	 WbuQs05JwzmQiFGuHEf0JhcYkTU6TRs1MKRI/rvMh8bTrEKAb4PBY633pXrY+KQdYUjBX
-	 thOqzvtUUSJb1TbyjKW+E3s8JHBxhRU7XWRMdTtQuuLKLBgAAFl4T8mfhnX6zJfFwog==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797198268;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MYpv5TGgyOsFDeWiuTDaGaZOqEo0DUrH2L7jzN01wh0=;
-	b=WM/Jv912IJfFJgflb8PjNdqHF/oN0DAO84gDwPvpD2oIpiQ7mP+v8j/DFnCaa0l2Vs3v
-	 jqAcoLommyK4uQtYmCQTRpd6j4gbAIerz5GQ3fTanKPb79F6UJeGD6bbaBUPOUKFVTX/c
-	 M0y+yWIt8fmeqFqoO1iUaMI4/sAW3+wGSTkLKjG5HO74a0yN8ObgDMjn8cUaY5xMqQlJU
-	 YjQQ1jQ6cvND/Ap/emNEaI3PvU+FPAKwCVzc5P2szk9w/2TF/XfNc5T7wN3quNqBX1a2K
-	 4BXoHa/lQ6xqJElEGWR9Z64SzE5phJBc0bS1jlzv4ijT+MT3+GlJS4o1gGqmGLGbS2g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797198256;
+	b=nbu+1Nj8Up+iFYoo70LVzQF8Gh4muVxnKnkcyo5uZClTiPA8f1fN7Ovnsqe+yymZzPza
+	 VXa9VMTxCB/WFrYB3UF93dxCWDELpa6df1aLThOzO+XgtUJB39eiu1XRxhUH8sxKdBL2E
+	 isVCGCMJwZw953RaiiqkLmpy5TeYQugAwK/xY8/Z1NHIGuK5kYzNp4rB564C5iiwj9ULy
+	 BBqjwqO0KK+dVjN1q1CYGdujuarGsJOhbXk9cfCwkzk71zYWmkm7w0eBvjCFOMubjAjL1
+	 oLpWcJa89V+jRHx9GTl/uzGkx8w8pA9J0OjBjYtDImjVsNuRUhIYmd2wD+78kfSH0Iw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797198256;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=l0HlZD86lbQoRfA55JXuEJsImXB5CO658SzaX+qTMnQ=;
+	b=o7SOcnRU47TJi3UYUdrV9pyVqQVb0DbBiA5bWUyuM7h6jBsA2yxQyA4Av3Zh485K3yaV
+	 ppRiiEXgEp7SqCHFnB16gZz/dVXl+gnFn148AFBKjhEDEbaBf+TiZLZ/3qDZeEST2Og3b
+	 RgjC+Uf3CLczmgtXD7A3K9293GlgHqe3UMkIZQ6E92vTbk094uMPjFV0nEM6pKtwNsFt9
+	 lGkEX2dPctQe7Qee1tiAfTv0X0jGy2TD1PwMDdJOvxS1l2xenrkRMksqWEIBlIDvmgpyi
+	 PMbVh9t1/F7hiu3MFd5RJIVlZXQqhSklmnnMYO6G12sXUcn+qeI4UPH0OUX2RbmVXaQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VyOdMijA;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CB85D1F01570;
-	Sun, 13 Dec 2026 21:44:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797198268;
-	bh=MYpv5TGgyOsFDeWiuTDaGaZOqEo0DUrH2L7jzN01wh0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=nMHDB6fiFPbz4TS6ORuOHirul3erpA01tJhDkX4Nxya6OUARH2mFRSs2fZ8jA/FMJ
-	 HN3qw1yjovfNr4J9BDCfNgRx5ILS8WAiD5oOGLOCdde5r2v/vjJSZ5CdTt/FEUiB/S
-	 UmPu5JHbYZoGliGVPSqjGFULj6S6QWPJwItJ0KIPJ0iRa0aqXZv/TJ3lMWXlo++hgu
-	 EPlJpYezn+B0qMZLSD5o+yTo31FlFhx3R22RU0t5Loe8BcMrm3xhW11g7d+cWdjPg0
-	 Ajc5D/sS6ifSmLSA6dFpyvY42uzQtQjCc9ICbe+aEeNaVaw2yz6aMYDP6mJEi41Ah5
-	 Z3g7p46wbhmrQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 560B953700;
-	Sun, 13 Dec 2026 21:44:27 +0000 (UTC)
-From: Rajan Yadav via B4 Relay <devnull+rajanyadav0307.gmail.com@kernel.org>
-Date: Sun, 13 Dec 2026 15:44:27 -0600
-Subject: [PATCH v4 2/4] dt-bindings: arm: sunxi: Add KickPi K5C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9DEA606A31D;
+	Sun, 13 Dec 2026 21:44:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9DEA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VyOdMijA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=l0
+	HlZD86lbQoRfA55JXuEJsImXB5CO658SzaX+qTMnQ=; b=VyOdMijAMHYUWL7MDz
+	voWHwUvP/yPEGzeylHzg8EbIleIMopOgJwT1X+2lQV+7Vu5Va2GILAm+OkJAvaLk
+	IriFAlWjEzmxJtiCrGUuHzgHIpjbNDidiTr9ksVJRnBbCSW7Ha1KDtnXMZtO/CVy
+	taEpuvuf+6uvcpHO0sl/9wTb0=
+Received: from localhost (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgBnDyaiER9ru2QjLw--.48944S2;
+	Mon, 14 Dec 2026 05:44:02 +0800 (CST)
+From: Yong Zhang <zy349931@163.com>
+To: andersson@kernel.org
+Cc: linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yong Zhang <zy349931@163.com>
+Subject: [PATCH v3] soc: qcom: apr: install the callback before probing
+Date: Mon, 14 Dec 2026 05:44:01 +0800
+Message-ID: <20261213214401.18336-1-zy349931@163.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,72 +60,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-k5c-dt-v1-v4-2-9405dbdd8940@gmail.com>
-References: <20261213-k5c-dt-v1-v4-0-9405dbdd8940@gmail.com>
-In-Reply-To: <20261213-k5c-dt-v1-v4-0-9405dbdd8940@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
- Andre Przywara <andre.przywara@arm.com>, 
- Paul Kocialkowski <paulk@sys-base.io>, 
- Rajan Yadav <rajanyadav0307@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797198265; l=1256;
- i=rajanyadav0307@gmail.com; s=20261103; h=from:subject:message-id;
- bh=8+i000xKkmdHuhoV6powKHt85MIZMKnSCljp1kPyoWg=;
- b=FaDJy0PWjWKKfkb77u/emWQfcAA6r4RIvNHLWw4+4V6VXU6DR2zPnkt1l4UyCI0vV6am753Op
- +NdLS8GTK7QCpykLmpvxvMkVqK0/B1rL3LxR9vapWQb4mHhwNOj23d/
-X-Developer-Key: i=rajanyadav0307@gmail.com; a=ed25519;
- pk=4ZPeiP5qrv2b44q/Obxi2koUS70Q6npbttJnpUoTlgg=
-X-Endpoint-Received: by B4 Relay for rajanyadav0307@gmail.com/20261103 with
- auth_id=1391
-X-Original-From: Rajan Yadav <rajanyadav0307@gmail.com>
-Reply-To: rajanyadav0307@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgBnDyaiER9ru2QjLw--.48944S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCF1fAr43Gw4kuw1DuFWkCrg_yoW5CF1xpa
+	y3uFy5CrykJr43AwsxAw4UCFy5trZ3tFWUJrZ7Wa4Yv3W5GFy5Jry7tFyj9r4UA3s5AF9F
+	y393tFy7Ga4DuaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pReRR_UUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6QMPFGsfEaOKxgAA37
 
-From: Rajan Yadav <rajanyadav0307@gmail.com>
+apr_device_probe() sets the driver's callback only after probe()
+returns.  A driver that sends a command from its probe and waits for the
+reply therefore never gets it: the reply arrives while the service has
+no callback and is dropped.  q6apm does exactly that with
+APM_CMD_GET_SPF_STATE at every boot, which makes it wait for the full
+five second timeout.
 
-KickPi K5C is a Single Board Computer with Allwinner A133 SoC.
-Add its compatible.
+Install the callback before calling probe().  A callback that arrives
+before the driver has published its data is ignored by the drivers,
+which check the driver data before using it, and the send path orders
+the publication against the packet transmission.  If probe fails, clear
+the callback and drain the receive workqueue before devres frees the
+driver data.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-Signed-off-by: Rajan Yadav <rajanyadav0307@gmail.com>
+Read the callback once, with READ_ONCE(), so that a concurrent clear
+cannot turn the indirect call into a NULL dereference, and clear the
+driver data before returning so that a later probe attempt cannot read
+a stale pointer.  The drivers publish their data with release semantics,
+which pairs with the acquire load in their callback.
+
+Tested on the Xiaomi Pad 6S Pro (sm8550): the reply is now delivered
+while the driver is probing, so most boots no longer wait for the
+timeout.  A query that races with a DSP that is still booting can still
+time out; that is a separate problem.
+
+Fixes: ec1471a898cc ("soc: qcom: apr: Add GPR support")
+Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
-Changes in v2:
-- rebased on next-20261127
-- moved AI note from commit message below "---" line
+ drivers/soc/qcom/apr.c | 24 ++++++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
-Anthropic's Claude Code (Opus 5.5) added the 5 YAML lines in v1.
-For v2 it rebased the patch onto next-20261127 and ran checkpatch,
-dt_binding_check and dtbs_check.
-I reviewed the code line by line, ensuring correctness and purpose
-of change.
----
- Documentation/devicetree/bindings/arm/sunxi.yaml | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/Documentation/devicetree/bindings/arm/sunxi.yaml b/Documentation/devicetree/bindings/arm/sunxi.yaml
-index 28437c47ac01..01a21df69b6e 100644
---- a/Documentation/devicetree/bindings/arm/sunxi.yaml
-+++ b/Documentation/devicetree/bindings/arm/sunxi.yaml
-@@ -405,6 +405,11 @@ properties:
-           - const: jesurun,q5
-           - const: allwinner,sun4i-a10
+diff --git a/drivers/soc/qcom/apr.c b/drivers/soc/qcom/apr.c
+index 028e57bfa..82f2a256c 100644
+--- a/drivers/soc/qcom/apr.c
++++ b/drivers/soc/qcom/apr.c
+@@ -263,6 +263,7 @@ static int gpr_do_rx_callback(struct packet_router *gpr, struct apr_rx_buf *abuf
+ {
+ 	uint16_t hdr_size, ver;
+ 	struct pkt_router_svc *svc = NULL;
++	gpr_port_cb callback;
+ 	struct gpr_resp_pkt resp;
+ 	struct gpr_hdr *hdr;
+ 	unsigned long flags;
+@@ -306,8 +307,9 @@ static int gpr_do_rx_callback(struct packet_router *gpr, struct apr_rx_buf *abuf
+ 		return -EINVAL;
+ 	}
  
-+      - description: KickPi K5C
-+        items:
-+          - const: kickpi,k5c
-+          - const: allwinner,sun50i-a133
+-	if (svc->callback)
+-		svc->callback(&resp, svc->priv, 0);
++	callback = READ_ONCE(svc->callback);
++	if (callback)
++		callback(&resp, svc->priv, 0);
+ 
+ 	return 0;
+ }
+@@ -342,11 +344,25 @@ static int apr_device_probe(struct device *dev)
+ {
+ 	struct apr_device *adev = to_apr_device(dev);
+ 	struct apr_driver *adrv = to_apr_driver(dev->driver);
++	struct packet_router *apr = dev_get_drvdata(dev->parent);
+ 	int ret;
+ 
++	/*
++	 * Install the callback before probing: a driver may send a command
++	 * and wait for its response from its probe, and that response is
++	 * dropped while the service has no callback.
++	 */
++	WRITE_ONCE(adev->svc.callback, adrv->gpr_callback);
 +
-       - description: Lamobo R1
-         items:
-           - const: lamobo,lamobo-r1
-
+ 	ret = adrv->probe(adev);
+-	if (!ret)
+-		adev->svc.callback = adrv->gpr_callback;
++	if (ret) {
++		WRITE_ONCE(adev->svc.callback, NULL);
++		/*
++		 * A callback may already be running on the receive
++		 * workqueue, drain it before devres frees the driver data.
++		 */
++		flush_workqueue(apr->rxwq);
++	}
+ 
+ 	return ret;
+ }
 -- 
-2.34.1
-
+2.56.1
 
