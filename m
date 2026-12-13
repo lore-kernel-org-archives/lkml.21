@@ -1,58 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797157143;
-	b=iWpBg47wkJaP9U9vQMiVL4mEcCZzAyj6qQePQUB5/Cn+leMkgVEtOJmK+HL1/2s0IZam
-	 35a5lEoUTcwdUAKdyQb9Rh+AZ53+jZOilC0nW5lH5Z8u6Hhin22xryxClAlMUj3kL7DHo
-	 py53hZdY3fa4acPgpXzW92gE2L+azhh7e3PDw1+M19NHD2XGi1+wGL0B61aWEPeDV3YNI
-	 mWZCi3kQKKvV3DLBtL4ifFKvKgb29WSWLK2zpnp82UXg/yYc318xiaedTaxltGTeKzuGT
-	 qyoR85RRbxLwUSrlkQpTJp3na+88i/G+oblsdXe3BtTGPDMQ+NU+wPTXa8P4PUhVVoA==
+	t=1797157400;
+	b=RunMK31eeK9wlaegqVFaKSm8FAio5YYkddqwPlYgJ7y/c1XWID/wt7sRGfRywL/1h5Yw
+	 TR/66EplvF4V3hVug93Phiiuk46gALvAf3/b5t7VyBuvmjOxQ5KRSn8G47IBD/3anKhiI
+	 Nu/21Tnq9MO/QnGkbD7l346aCJUgRDUYpG5mQ8hEMmMol7VC0jEtQ62jyTZsCVclGuM9I
+	 wQ81gEO8NqJy3pXWRItV9hzRuE5+yc0f3n5MkqUh0EOM89YOZuUPsak+S6plP82H/DbT0
+	 36whJhgI2DU71hLEWNGCYnjKmmgHRhY3YoEwsNsy6Gp8KvsHC7tKVMORYhnMiEA7sCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797157143;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=av2/fgItIrbYczAaHQoJ2SIx0fm2wMfAeEJIu6qg+DI=;
-	b=gfArgXAA1F4V3Y34jSTa7KQeyZ2PgwP8mgY5arm+hohgxdZF2HSVIgFWt2NmSWcDO2GC
-	 buE2XrxbR5fOR+2FYhcPQCkqGQnPO1apNUGOKkG1+XSZ2kzijUIDi2mF13qMrni3gOjFK
-	 IKrIamcVFpws8xpNQfM3YgT+58+oLtQHIa9GgTlbQFo9+/YdXeG1HXT4NgJRsTSP82j/8
-	 4D9R4GgTsrzUVOp6CCyWmVuVW4c4WmXnKLeH9OS8UI6CR7LfVF/z/1QYPqU/TRhqF17MV
-	 5YDEKKJmgw/VioopPum7NkM4kBMdZOZAi4IYKw5B57pOXrarGTL5vDJPwHj4W/rkHsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797157400;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=/mVcAe+1Wrqtvm51nINUOaip6Dldv+T4lpC0ILvOt2w=;
+	b=yo2VSTZ6778WYweaKhjq1PWDQdDL17dsUh3X/xD8utWEA36s/T1U3OoPiiaNXY8vzu+o
+	 HgQ2xLbe+MmL24qXkMbGCHj8oT78BQLHISCx3P100mulu7q+td7o77MhXAZ+BVtKplNXl
+	 hW9IlZImnbyTtq3MTWMGdFeFPSewQg+rbbeqvDcmMXdvV7tPY4M+Kc79h3DDq/tLEMOzn
+	 hN0sGIep87T5wFwDG3RffXqBjqjZZVXhkLlziea/6XGOftQM/7iIuGK2Q5yhbkxwQOX5m
+	 foQOpwn0YuLXy93Wa0rkmRmc309L6wLPgEFdolftrLCkmiT0J04qgb6bp6Z2adwVyhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUssRdrF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="cTbqX+/S";
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61CD9606A695;
-	Sun, 13 Dec 2026 10:19:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48AAA606A688
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 10:23:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48AAA606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUssRdrF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0BC71F00936;
-	Sun, 13 Dec 2026 10:19:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797157143;
-	bh=av2/fgItIrbYczAaHQoJ2SIx0fm2wMfAeEJIu6qg+DI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dUssRdrFWB+xmnVrdwOZpUsBjZ3UCb1RIRzxuRWDgR7uNyBGOd9gDyRgiV+y5gF7v
-	 z9zNQAwbPYuKD9gjnpdkIJwSKkqjTHjZ7hlg9Oz+7kTYIQrpIo1xLGltulKQjhQ8aA
-	 x8gUE1bLX/IBsFCXk6nBePGnwJ0FJjgv9zH3miWiL/DJYtuhaDBBvT6CPj7UPifThQ
-	 0yzYxzuzKGfwolgQoOwVp+LmKxd4CO2I8PCwAabIhdulBReRP3e90qMIlb2reOB8hs
-	 IQAAH9sPwWWZtAmE/VSeg00V8BLfrWd85HSpjufgNTnJOyrhhcswV8KHAWSPL3jO20
-	 wPk9U4p8tN2Og==
-Message-ID: <sashiko-outbox-266625@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload
- request
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jia He" <justin.he@arm.com>
-Cc: kvmarm@lists.linux.dev, linux-rt-devel@lists.linux.dev, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>, linux-kernel@vger.kernel.org
-In-Reply-To: <20261213100043.741587-3-justin.he@arm.com>
-References: <20261213100043.741587-1-justin.he@arm.com>
- <20261213100043.741587-3-justin.he@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cTbqX+/S
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4c84abcb549so1637281f8f.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 02:23:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797157397; x=1797762197; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/mVcAe+1Wrqtvm51nINUOaip6Dldv+T4lpC0ILvOt2w=;
+        b=cTbqX+/SpmGd2LOsbeY3hf/JhA1PpPJuyHfpQybuaSdQcxHS5mxBK8eD8gXb720dfO
+         /zIoem0Hbu5XKXoQVrX7+Of27hqMJC9w2oTNg86UZ1nlFg35yOLiAqQETjANff+2ajFg
+         PXf/z4jIpuX0goQhjaIhXWl8E4kOHOgX3MYXDT0PWlnmwgSH7vECeCKU94DVSKa0p+Gb
+         7os/AAZqRjopWiNpkZeivwqDYPF8ZOa81ix2L4/2+dr8xPz8bukoElMcaRuRRqZsI+6D
+         QgHirX6JGznuVUR4fkB/nFBfn5VpdCWnc05rZfeXqGyY3v4SsUPsWxbKptFXZh0vAhF/
+         UUOw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797157397; x=1797762197;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/mVcAe+1Wrqtvm51nINUOaip6Dldv+T4lpC0ILvOt2w=;
+        b=r/E2qxjjSQI7z91ZaQwvERrx63+SYYNv4GRFhWkKmAad/4vHukE/k1z8yNJjv04dco
+         6NDssMwcWyd2IM0qpu1r6d4nFOBkXGSbcvKi3Zv42O/5SyG7IrHfRSlYN0A3IGqeLYw6
+         SccxLCl4MAmKYxet/23bIj8GXnDsFEPWLiWNiThjNu7BE/xu4KVhFiVcc7mJsUOOrVp1
+         0XUIlnF8J/Nhl0JPaD+vPK1DIt7XhQyfLdG2qCbB/P55P+svYHfemIrH1+XGxDIX/1on
+         83ofseYnvjtLAlC4yb/xbUuC60v/vgQeGXY4IfD6ZDg1UAIIyHHsHSZQit9TPFAeq0nm
+         Iiag==
+X-Forwarded-Encrypted: i=1; AL+hErF2Uw9uXwFTJyN3Am12ize72VMyvyw0huJ23U88RxPO/2Xxf9g4C5CdqZIACGsRdgyVRGlgCiZFG4H4wGk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGLYRn5cYvRSVc3VzVQInEUW60A/yH4K6QRPP7cysqccVQtPOI/
+	wImG5+IxmoPMe9qjjDI19mqs1rkZYDson5F8znmeG6/0bLSYGeVSGQn7
+X-Gm-Gg: AZFdTZf0wQt1Y1RqkBxw7amcZbiZNB7kpKl0BJXWpwTFKtwUJoZFwTRw+4QB/rUZq7s
+	sbWnBVeZ1iKn7OEKlMc7uKPFJoTM71tQ5CQLe8492Y8S5W6fEoBMrA6FaeduvPL4eBqY9GnFTix
+	rSWWtoJSGMnWftgujciDK8FkX6Vx9NOMsl44yNzpEXKjDfQAbKaSHFubwmQGycb1bgDrjPr4GPC
+	EyN4sM9NN+n+jP+GsI9PhXvEcn+0enSfKWzzB1nbTIY9AZb1qYwXfhOroAlyDxur/Mhh3WmKbHC
+	xwQ3kx+4ONsW0iJ3YHTjt7eYzBNiTkYail0HsGbFmPlRZbbInLugkIi66hokjhtY8EDz/SHiPw4
+	qK+mXeMb5qDr58XAbtUxXgRFAaCJZ1mX5udva/0XUmbjPMwueRL1t7Jii7YOH1bpcggFDvLlfIN
+	8Nk3APznlV+qUzQH+vHu+lFIiSGuDuuR0Vx+sXTvhq+A+GwYnlUaWsLBszFpBnE4LC7FGfiDVEJ
+	IZBJgNLmIilxC6aDfGsnLlj5bXMiBmkCQBwQLyPSR6tbbr1UgnDhn83H95ooF76iErlmsDdBMEQ
+	csQ+u9MNm8EwVAPOidqsfBFMuyTbIDNwvoPPsel5sfObktKCIOoDaft7nJu637sTlP9efjTFLmj
+	J4VMhcGJHnR0=
+X-Received: by 2002:a05:6000:1a86:b0:4a6:9f2f:4153 with SMTP id ffacd0b85a97d-4e4e23bf784mr6033916f8f.1.1797157397285;
+        Sun, 13 Dec 2026 02:23:17 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261738sm3016075f8f.52.2026.12.13.02.23.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 02:23:16 -0800 (PST)
+Date: Sun, 13 Dec 2026 10:23:15 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Zhengyi Zhang via B4 Relay
+ <devnull+zhang.zhengyi.b1.s.mail.nagoya-u.ac.jp@kernel.org>
+Cc: zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp, Masami Hiramatsu
+ <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Peter Zijlstra
+ <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
+ <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
+ <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin"
+ <hpa@zytor.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
+ <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard
+ Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil
+ Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
+ Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH 0/2] uprobes/x86: Emulate ENDBR as NOP
+Message-ID: <20261213102315.73cf36b3@pumpkin>
+In-Reply-To: <20261213-uprobe-endbr-v1-0-fc7927b91c41@s.mail.nagoya-u.ac.jp>
+References: <20261213-uprobe-endbr-v1-0-fc7927b91c41@s.mail.nagoya-u.ac.jp>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,67 +112,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 10:19:02 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] KVM: arm64: data race on v->arch.sflags via
-  kvm_arch_vcpu_runnable()
---
+On Sun, 13 Dec 2026 08:02:18 +0900
+Zhengyi Zhang via B4 Relay <devnull+zhang.zhengyi.b1.s.mail.nagoya-u.ac.jp@kernel.org> wrote:
 
-commit d919487c10405a8a6f8913641a3818b40479a3a1
-Author: Jia He <justin.he@arm.com>
+> On distributions that build user space with -fcf-protection (Fedora,
+> Ubuntu), almost every function starts with ENDBR64, so a uprobe on a
+> function entry single-steps ENDBR64 out of line on every hit. Commit
+> e7ed9d9bd037 ("uprobes/x86: Emulate push insns for uprobe on x86")
+> emulated push because it was the typical first instruction of a
+> function; with ENDBR64 in front, that emulation no longer applies at
+> function entries. The uprobe trigger benchmarks do not show the cost,
+> because their targets are built with __nocf_check since commit
+> af8d27bf15c8 ("selftests/bpf: Mark uprobe trigger functions with
+> nocf_check attribute").
 
-KVM: arm64: gic-v5: Leave WFI on an IRS reload request
+Did you consider detecting the ENDBR when adding the uprobe itself?
+If there put the actual trap on the following instruction.
+That ought to be a lot simpler and will work if/when the kernel supports
+user space IBT.
 
-This patch updates kvm_arch_vcpu_runnable() to return runnable when a
-vCPU in WFI has KVM_REQ_RELOAD_GICv5 pending, allowing it to exit the
-block loop and reload the vPE.
+I guess Fedora wants anything it builds to still work if/when the kernel
+supports userspace IBT.
 
-> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-> index a148e80d0aef7..6b5587330ae79 100644
-> --- a/arch/arm64/kvm/arm.c
-> +++ b/arch/arm64/kvm/arm.c
-> @@ -966,6 +966,10 @@ int kvm_arch_vcpu_runnable(struct kvm_vcpu *v)
->  {
->  	bool irq_lines =3D *vcpu_hcr(v) & (HCR_EL2_VI | HCR_EL2_VF | HCR_EL2_VS=
-E);
-> =20
-> +	/* Leave WFI to reload the vPE after an IRS enable change. */
-> +	if (vcpu_get_flag(v, IN_WFI) && kvm_test_request(KVM_REQ_RELOAD_GICv5, =
-v))
-> +		return vcpu_can_run(v);
+David
 
-[Severity: Low]
-Can this vcpu_get_flag() call introduce a data race on v->arch.sflags?
+> 
+> Patch 1 emulates ENDBR64 and ENDBR32 like a NOP. This is valid as long
+> as the kernel does not support indirect branch tracking for user space;
+> the comment in the patch says what has to change if it ever does.
+> 
+> Patch 2 adds uprobe-endbr and uretprobe-endbr to the trigger benchmarks.
+> Patch 1 does not depend on it and can be applied on its own.
+> 
+> In a KVM guest on an i5-1240P host, uprobe-endbr goes from 0.38 to
+> 3.15 M/s and uretprobe-endbr from 0.34 to 2.03 M/s, the same as the
+> -nop targets; patch 1 has the table and a bare-metal comparison.
+> 
+> Other testing, in the same guest:
+> - The uprobe-related BPF selftests (attach_probe, uprobe,
+>   uprobe_autoattach, uprobe_multi_test, uprobe_syscall, uretprobe_stack,
+>   usdt) pass on a lockdep kernel; uretprobe_shadow_stack is skipped
+>   because the guest has no CET.
+> - A tracefs uprobe on a function starting with ENDBR32 in a 32-bit task,
+>   and on one starting with ENDBR64 in a 64-bit task: 2.9-4.6 and
+>   2.7-4.5 us per probed call before, 0.42-0.64 and 0.38-0.40 us after.
+>   Every hit is counted, and every call, direct or through a function
+>   pointer, returns the right value.
+> Not tested: the patched kernel on bare metal.
+> 
+> Of the FUNC symbols in the Ubuntu 24.04 and Fedora 42 base images, 100%
+> and 98.6% start with ENDBR64.
+> 
+> An AI assistant (Claude Opus 5.5) drafted the patches and changelogs and
+> ran the tests; I reviewed and revised everything.
+> 
+> Based on tip/perf/core (9ab83cacdf).
+> 
+> ---
+> Zhengyi Zhang (2):
+>       uprobes/x86: Emulate ENDBR as NOP
+>       selftests/bpf: Add uprobe trigger benchmarks on ENDBR64
+> 
+>  arch/x86/kernel/uprobes.c                          | 30 +++++++++++++++++++++-
+>  tools/testing/selftests/bpf/bench.c                |  4 +++
+>  tools/testing/selftests/bpf/benchs/bench_trigger.c | 30 ++++++++++++++++++++++
+>  .../selftests/bpf/benchs/run_bench_uprobes.sh      |  3 ++-
+>  4 files changed, 65 insertions(+), 2 deletions(-)
+> ---
+> base-commit: 9ab83cacdf4ce4e00c2240dd2e748166f6132b89
+> change-id: 20261213-uprobe-endbr-6232f24e0596
+> 
+> Best regards,
 
-arm64 uses the weak kvm_arch_dy_runnable(), which calls
-kvm_arch_vcpu_runnable() without locks from kvm_vcpu_on_spin() when a
-peer vCPU traps on WFE.  While the target vCPU is blocking, it can
-concurrently update v->arch.sflags:
-
-CPU0 (target vCPU)                CPU1 (spinning vCPU)
-kvm_vcpu_block()
-  kvm_sched_out()
-    WRITE_ONCE(vcpu->ready, true)
-                                  kvm_handle_wfx() -> kvm_vcpu_on_spin()
-                                    vcpu_dy_runnable(vcpu)
-                                      kvm_arch_vcpu_runnable(vcpu)
-                                        vcpu_get_flag(v, IN_WFI)
-                                          READ_ONCE(v->arch.sflags)
-    kvm_arch_vcpu_put()
-      __vcpu_clear_flag(...)
-        *fset &=3D ~(m)  <-- data race
-
-Unlike __vcpu_copy_flag(), __vcpu_set_flag() and __vcpu_clear_flag()
-perform plain read-modify-writes (*fset |=3D (f) and *fset &=3D ~(m))
-without WRITE_ONCE().  Racing with READ_ONCE(v->arch.sflags) here
-triggers a KCSAN data-race report.
-
-Updating __vcpu_set_flag() and __vcpu_clear_flag() to use
-READ_ONCE()/WRITE_ONCE() to match __vcpu_copy_flag() would resolve the
-race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213100043.7415=
-87-1-justin.he@arm.com?part=3D2
