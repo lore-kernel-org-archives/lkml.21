@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797161663;
-	b=tB4N8IMBiGLjpFRwFzOxidmeXHhHSPoI387tnjuouH7tPiSJKGZ52lcREKZyblBbsKSS
-	 7VtUbwtAflF4p0C3hMNFlwDP8g5OLtqRxxZmAPAqs6Og1W+S7Mtlfwb5lPnrz/EJn/taF
-	 +YMMfHDdTTHhHUHyRZ5kDNiwXRK5qi6vNBgK0cDhvMJgTBpNRd+qteEo6HPrwYy9eDIS1
-	 anueFmm5/wqdiEoJs0rEGq1XzEc7cFY4sHggnFblaKmdV2zPZFsempS9p913n6TfNGP6F
-	 KUIHSJ7AXyfoZCMiwuwBRuvXjLvR74wYMIOIPqc+b2OuwFIbKt0qfOkLMs/Hfkq/jGg==
+	t=1797161669;
+	b=3bvm4vBAG1D3s2w1bLk1IBOnOtkI8Pe0HZiXQJuZyzrp4jRf8VlNZeTf2G4Qfa2RsNp+
+	 dK/LVjobkLWZwrLPFGY/JylGfAvc5fTwwxO678P451VeYkCotcDWzAIwwPogaOSBng3Hz
+	 0tOzRoTdePwUw5uIOjl4NWg1RMntgtLq7m/OJoshLwvk7CFMhW9r6AvxJGu7Yc3Wk7dQp
+	 rSZ+mCZsNYlfkSkZ0tAIbu4dfZ66N/uVda+4l7yrOnzEH8kmhZoWTVq8BvmDy0FJuq2+D
+	 +iz5sRr7batKj5c0bhk87XqH78VX93x9IAh5By+HqZB6nzHTdlYDRvc2we4wO8jXoYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797161663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797161669;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nBq/3+69ZRwN1mfpBodNrjpIu7vzTwwXR7ZVw5jCMrY=;
-	b=utlbiADfzuqYCMEKBtvnKzoMvzMWovaheeRHpZ7UmESBrE2kH4bSBeN+tpxNpCrdTU+X
-	 1cQmIdGoIzdSkMzINmIRZxcMJeQwBXpQtU0OAZX8SQKXn6/xinaWvXbIgUJM6bMrHniXV
-	 4PLxeayf3TJLLWKeXtBjvZC6MTS/lwNEaQFlGHbwb2GHdMITXg7+Jvudu7QVNwTzpOZxA
-	 DiQSU1+bDL7VFI5oWFBSFVolYFmIikmfktTTZw0/juzAAwYsqtS1HgOTIBby6rmEfvf8f
-	 onNjTTW0s9WRaBddwW4ssQBo+A1JwzmUbc3h4nf8iW9BnEeje/DdpAabqTEp2MQ1yAA==
+	bh=vhX2McOTHpm471iuuhE06e17Hw1/6CbE/0d/P50Tr2w=;
+	b=wtDuYrlLZJCzl1v713CcbO/SSKfwPIDBCGhQuXHseCVtEPH3HO7Xg/EXZ5W6fqI9v8Nr
+	 xPkEBzQvWfAcA+BXfgrJmhNBrCiBb+boKboApBkQHJRmkgJMoX5AzXjSDV//wYdlYtTZO
+	 UI5hyeizavX2tVr6KRM+K6HLscduQhGNN+t8LFNUiLaOQLw/dRLi5NcdUxG9htGSyftR6
+	 EPQrVANFNbk7dcWTRjAUHqNPGwo5xOWkvfd3wSxhtO6NvOwkoEIqeWykHDPAXLQ2VV/oF
+	 lpmb9+wAaLm/rBhW0jSlooKRWMa8xUUBiIVIIgelMIO2Vr0jQRjE3Eqj/z/MlxCYrEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bRffmCRK;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bFdcLwk4;
+	arc=none smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE93606A688
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 11:34:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DE93606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A87B60A2615
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 11:34:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A87B60A2615
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bRffmCRK
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c530a7692bcso325649266b.2
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 03:34:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bFdcLwk4
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b547d6c07bso2869698a12.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 03:34:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797161661; x=1797766461; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797161667; x=1797766467; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nBq/3+69ZRwN1mfpBodNrjpIu7vzTwwXR7ZVw5jCMrY=;
-        b=bRffmCRK0jwoxBu+uA11r0g5M4Doh73T3vwSVo+dR0/JLRAGOeXIIxqeKrY3cSvYNn
-         UcALVgCkvVtGgeHBwIFTidT14ec6050U51KDo1cJKFL+mZzKx/DjVdjrSAWS5hfqea7W
-         ojKx0xKpZcDQDeu7/Um81Z/LnyWxXdn5OvA3TSOow7HYSRbCID69hdFlUbpE4aYZ5jBQ
-         0ooACuMnvE9Q+Lz3TnQX8KbTkeAerXmw3f6wbOmmwvOeKIRmcmSqGAMfxJc0iVn9qqET
-         5ZWJ9r4llwWuJut9ek1st2/GZyfmOriAVQse9ycSD6Y8URTXDnX+FHWCyDicD7wCjcnI
-         QfaQ==
+        bh=vhX2McOTHpm471iuuhE06e17Hw1/6CbE/0d/P50Tr2w=;
+        b=bFdcLwk4a1wXWLJlowvMxe4SfPr8D0alay4quJaIuwHhOFxWldXtVIc/c7d/dXc4p5
+         43dtNnpX35906NRWeLrOBGadgRbCXqhAgDtI41Bp6VZQdByiglPG9ASEbIjyhFoHu2vN
+         Qt/wy2NmjxRaI1tkSfonvrYgtKKTZOQrjiteenEbrLl/W6bXMJQvKxLCVL/TLxJi1t5R
+         yxzwEcXQcEV+shP8FuLNTBtL4kL8YMph3I1mk5qPc7bXcxl44yw6tAOkCHfDn5CSbWLR
+         ajcTLSvvSnXHloWC3d3tj8yTv3pSDwMvv+TqgQvK4xaalbDxkPCIREZSTkgLQ8+9VGru
+         Dxkw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797161661; x=1797766461;
+        d=1e100.net; s=20260707; t=1797161667; x=1797766467;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nBq/3+69ZRwN1mfpBodNrjpIu7vzTwwXR7ZVw5jCMrY=;
-        b=ALbLTsn19dsPY6QkciQHuRq5scei0PsDOTFouHcUkcnwXK8+zNA8ZaQYo8kHCQFvW/
-         xxTbHPCXXq4WoLfGzPlslP+14dGifzFnLrZPBpdncspRMOmwbcBOe0AEbLuBhiRa7WoW
-         bhblNAUIFk08v9pYAykva10dcZbY2DotLw2kbYetgBm0q3lJrSv5ccqKmUyvNDOuNNzO
-         sFb8iJYpnsory/PJPbEsHtogOC+UMUqyO+Tl93az6d06iAZE8TawYPYpz+67Z+W0G7KV
-         Lp27vwPZhFQwn5kwubcEygjXg3kn90XxEJpEY7w431T7vRcZa6018mQ6TqvvbO+rM1lB
-         hewQ==
-X-Forwarded-Encrypted: i=1; AL+hErFEpypTsDh+BNwjOvF/bBI95OnXtAIGIAGN4gJyk7+aLZd6VmAHF8o7LRjCVc3izjoWtOgx4GOle3a/7XY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEU3V2TsE10L7vjO2vCDZLc+lMFvG2aAFqcdannsVUXcE0WSfOr
-	FlZ4K4iKwZwOBwpBykOAae4CIxiNwKZDQicdIvzwmS83OoNwaE8VOZPi
-X-Gm-Gg: AZFdTZdnw8BzhMWMgbS9ZbmBiYKSGCdhhnjZz0E9zxAJl0/Zrm6Ho9IhHhNSGyQnpq0
-	diJWzhJTzJNLNFBMZ76GYZrfpM2nO12SbV7WPrE1dJ9j5ewkR9nmZ6bFaq3Mqiyzo/kz0joRU69
-	N5wcVSQnXzVT4vk+08BwOS8g094yYAiM9L7ocjsqw8CAHfxKgHUFhIh2yqBVTodP3p8CLVPjn5r
-	oKG3L6tHQ5ECqgsoK5plnp29XimQ78pTp+wjEkyarPAkjH6/mCLib/uyCH2HGj+GfYIg+dTsA6h
-	rUZTbU85wOTVoSgJPD9B7msEhjo1Udsu+t/S1piaKUUTjXv4fQjMICUTaJ5Qaq4/0PK34pYPvqZ
-	jyhGTrU98w7P6QNcGJMtgldKuNwV1Rh/bXk9g1f4YdyyR7ZppH7dwqcDrZDB2X24go2vAxwHGRL
-	hg8xt6F/X7bi9ARW1TlIRpoOnNlSFK6SN7K26aqMmJnKEeAG6JWTNhpWs96+DbHUGXlujzLzNN5
-	3vc8uwNZCfR7kayx8xGruAaPpzD6FvLNjsYb9yHtsD8tU+Uy0pPihWlPjC+fJtKdAINbvI/pwjV
-	oDlIhwTidM01LshKzp3vTngnw59u
-X-Received: by 2002:a17:906:ef0b:b0:c3f:dce3:20c5 with SMTP id a640c23a62f3a-c55f3c00073mr197011966b.44.1797161661371;
-        Sun, 13 Dec 2026 03:34:21 -0800 (PST)
+        bh=vhX2McOTHpm471iuuhE06e17Hw1/6CbE/0d/P50Tr2w=;
+        b=hHfcpwp4EChibOSoMyThQo9wSPvQqXIaz9asc2fOHi1tA3YNJpjYd7PWS/MuPffcuM
+         kM7bCRm0/sSd8PZQFGEaeWzdWkDzqebTq8ssEeGwi0r7Di3z4WJMEt5aGF7jFD/LFPZm
+         lGBk5J0q18zDwuxOH99ZbfFY7iN2ErhZuONtWQcr70B9yA4vBAaMiSU2++nQVSs3ZUEM
+         +fLVycxhGiASQeBNRLjhDyOXl88aXk8g3Ow2AvZx6ZdcYbYuVMOzRvFBNiawdqp+N3uD
+         JZn7vjy67zUVaVpztGeXQRfY4g5qtWWimUUSFlM2ZU8d36LFgJ0HA4gjBdsuCCIyhlIk
+         OVwg==
+X-Forwarded-Encrypted: i=1; AL+hErEKftItirqND0Z+Ouho1a2LgsNPTwIBEpREFPSdqfmDj+i67GGS45Oy3AdYA1Qh9OA3qPCIErRkoVvaoJw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCpQ5zUAk7iKTt9Cqa20qhEYWSPg57IB17YaV7SPNpA7ehPObW
+	M4DO2Rk2gjU1O7SX8QMA4UumI6AE46akkLepcd00m6qwbK5y99WrpNAS
+X-Gm-Gg: AZFdTZcAsZOihcrmquh4UfjjkY7otkB+JxjhbIkTjkfnEXaQ0YEILcvh/rGIh8VFagp
+	LQkoqifJWvk//ovD4GPsbC6QQXZLOPO1soPfRKKupHBLjsKQW4iuh/vI9xCI1IK24fCtPgQsE1S
+	JpgHbzrnKwwKxAEXrcItAPbL8enup5y/Ajf77EwmOXXWI4BNqsjx86qGIg18Wdly3XB0O57dl7c
+	Wn/wSK84/5bFi0BGUBjeDhsx8h11rGWk8yyYucDfoD/NB2/zZJdP74QHdHZ7P2BaFKsPCF0EkTf
+	9GRGG8No59w7eL88OSdNqdB6o5bIY6ZwVW/iyMk5SMx8maE3Glmxa3dvLyx7VQ4F6uql3NPGoVQ
+	kM9qPo2VZ/pA4HWmoUa+KeDmQMu2Vs/cyBzQJ2TthhlNfoY+aYbglJ9hY7b4IWZxtK2PNiLtGkA
+	o7+K8VGq+19ior0zd998dYuvVqUMzX2nDVRkKCXd1E4Q8zHl+fGpAAlI6lgrX1mZmud5QuI2Bhc
+	8qCLH38gvLFE6H1SVdUqyFFrEq1eSH+WWprQ4sbcmdkXwLId6WtI+DNrcXSFuuIzw9dNuHTkx+B
+	K7hNJEMN9aiT23mJPKlRwMbjAw==
+X-Received: by 2002:a05:6402:2351:b0:6c3:a4be:d6f1 with SMTP id 4fb4d7f45d1cf-6c3c78ed8ebmr1429305a12.26.1797161667073;
+        Sun, 13 Dec 2026 03:34:27 -0800 (PST)
 Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017a3d83sm58355066b.35.2026.12.13.03.34.20
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40d04b1dcsm992329a12.7.2026.12.13.03.34.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 03:34:21 -0800 (PST)
+        Sun, 13 Dec 2026 03:34:26 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
 To: linux-wireless@vger.kernel.org,
 	Arend van Spriel <arend.vanspriel@broadcom.com>,
@@ -99,9 +99,9 @@ Cc: Ulf Hansson <ulfh@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Wadim Mueller <wafgo01@gmail.com>
-Subject: [RFC PATCH 01/25] pmdomain: bcm: bcm-pmb: Move SoC specific data into a struct
-Date: Sun, 13 Dec 2026 12:33:36 +0100
-Message-ID: <20261213113411.2139181-2-wafgo01@gmail.com>
+Subject: [RFC PATCH 05/25] dt-bindings: bus: brcm,bus-axi: Add BCM47622 WLAN subsystem
+Date: Sun, 13 Dec 2026 12:33:40 +0100
+Message-ID: <20261213113411.2139181-6-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213113411.2139181-1-wafgo01@gmail.com>
 References: <20261213113411.2139181-1-wafgo01@gmail.com>
@@ -116,232 +116,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Newer SoCs like the BCM47622 use a different PMB access path and a
-different BPCM register layout. Put the domain table, the access
-functions and the layout offsets into one match data struct, so a
-second backend can be added.
-
-No functional change.
+The BCM47622 has two WLAN slices. Each one is a small AXI bus with
+its own ChipCommon, enumeration ROM and power domain. The ROM uses
+internal bus addresses, so ranges is needed to map them.
 
 Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
 ---
- drivers/pmdomain/bcm/bcm-pmb.c | 98 ++++++++++++++++++++++++----------
- 1 file changed, 70 insertions(+), 28 deletions(-)
+ .../devicetree/bindings/bus/brcm,bus-axi.yaml | 61 ++++++++++++++++++-
+ 1 file changed, 60 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/pmdomain/bcm/bcm-pmb.c b/drivers/pmdomain/bcm/bcm-pmb.c
-index a72ba26ecf9d..7d6b73e7514b 100644
---- a/drivers/pmdomain/bcm/bcm-pmb.c
-+++ b/drivers/pmdomain/bcm/bcm-pmb.c
-@@ -66,13 +66,7 @@
- #define  BPCM_ZONE_FREQ_SCALAR_CONTROL			0x0c
- #define  BPCM_ZONE_SIZE					0x10
+diff --git a/Documentation/devicetree/bindings/bus/brcm,bus-axi.yaml b/Documentation/devicetree/bindings/bus/brcm,bus-axi.yaml
+index 14a59b4828b6..6aea7898e817 100644
+--- a/Documentation/devicetree/bindings/bus/brcm,bus-axi.yaml
++++ b/Documentation/devicetree/bindings/bus/brcm,bus-axi.yaml
+@@ -26,7 +26,9 @@ description: |
  
--struct bcm_pmb {
--	struct device *dev;
--	void __iomem *base;
--	spinlock_t lock;
--	bool little_endian;
--	struct genpd_onecell_data genpd_onecell_data;
--};
-+struct bcm_pmb;
+ properties:
+   compatible:
+-    const: brcm,bus-axi
++    enum:
++      - brcm,bus-axi
++      - brcm,bcm47622-wlan-axi
  
- struct bcm_pmb_pd_data {
- 	const char * const name;
-@@ -81,40 +75,71 @@ struct bcm_pmb_pd_data {
- 	u8 device;
- };
+   reg:
+     description: ChipCommon core registers
+@@ -47,6 +49,9 @@ properties:
  
-+struct bcm_pmb_data {
-+	const struct bcm_pmb_pd_data *domains;
-+	int (*read)(struct bcm_pmb *pmb, int bus, u8 device, int offset, u32 *val);
-+	int (*write)(struct bcm_pmb *pmb, int bus, u8 device, int offset, u32 val);
-+	u16 zone0;		/* byte offset of zone 0 control */
-+	u16 zone_size;		/* bytes per zone */
-+	u16 sr_control;		/* byte offset of SR control */
-+};
+   interrupt-map-mask: true
+ 
++  power-domains:
++    maxItems: 1
 +
-+struct bcm_pmb {
-+	struct device *dev;
-+	void __iomem *base;
-+	spinlock_t lock;
-+	bool little_endian;
-+	const struct bcm_pmb_data *data;
-+	struct genpd_onecell_data genpd_onecell_data;
-+};
+ patternProperties:
+   "@[0-9a-f]+$":
+     type: object
+@@ -57,6 +62,30 @@ required:
+   - "#address-cells"
+   - "#size-cells"
+ 
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: brcm,bcm47622-wlan-axi
++    then:
++      description:
++        WLAN subsystem inside the BCM47622 SoC. The enumeration ROM uses
++        addresses of the internal bus. The first entry of ranges maps
++        them into the CPU address space.
++      properties:
++        ranges:
++          maxItems: 1
++      required:
++        - ranges
++        - power-domains
++        - "#interrupt-cells"
++        - interrupt-map
++        - interrupt-map-mask
++    else:
++      properties:
++        power-domains: false
 +
- struct bcm_pmb_pm_domain {
- 	struct bcm_pmb *pmb;
- 	const struct bcm_pmb_pd_data *data;
- 	struct generic_pm_domain genpd;
- };
+ additionalProperties: false
  
-+static int bcm_pmb_legacy_read(struct bcm_pmb *pmb, int bus, u8 device,
-+			       int offset, u32 *val)
-+{
-+	int err;
+ examples:
+@@ -100,3 +129,33 @@ examples:
+             #gpio-cells = <2>;
+         };
+     };
 +
-+	err = bpcm_rd(pmb->base + bus * 0x20, device, offset, val);
-+	if (!err)
-+		*val = pmb->little_endian ? le32_to_cpu(*val) : be32_to_cpu(*val);
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++    #include <dt-bindings/soc/bcm-pmb.h>
 +
-+	return err;
-+}
++    gic1: interrupt-controller {
++        compatible = "arm,cortex-a9-gic";
++        #interrupt-cells = <3>;
++        #address-cells = <0>;
++        interrupt-controller;
++    };
 +
-+static int bcm_pmb_legacy_write(struct bcm_pmb *pmb, int bus, u8 device,
-+				int offset, u32 val)
-+{
-+	val = pmb->little_endian ? cpu_to_le32(val) : cpu_to_be32(val);
++    pmb: power-controller@80320100 {
++        compatible = "brcm,bcm47622-pmb";
++        reg = <0x80320100 0x20>;
++        #power-domain-cells = <1>;
++    };
 +
-+	return bpcm_wr(pmb->base + bus * 0x20, device, offset, val);
-+}
-+
- static int bcm_pmb_bpcm_read(struct bcm_pmb *pmb, int bus, u8 device,
- 			     int offset, u32 *val)
- {
--	void __iomem *base = pmb->base + bus * 0x20;
- 	unsigned long flags;
- 	int err;
- 
- 	spin_lock_irqsave(&pmb->lock, flags);
--	err = bpcm_rd(base, device, offset, val);
-+	err = pmb->data->read(pmb, bus, device, offset, val);
- 	spin_unlock_irqrestore(&pmb->lock, flags);
- 
--	if (!err)
--		*val = pmb->little_endian ? le32_to_cpu(*val) : be32_to_cpu(*val);
--
- 	return err;
- }
- 
- static int bcm_pmb_bpcm_write(struct bcm_pmb *pmb, int bus, u8 device,
- 			      int offset, u32 val)
- {
--	void __iomem *base = pmb->base + bus * 0x20;
- 	unsigned long flags;
- 	int err;
- 
--	val = pmb->little_endian ? cpu_to_le32(val) : cpu_to_be32(val);
--
- 	spin_lock_irqsave(&pmb->lock, flags);
--	err = bpcm_wr(base, device, offset, val);
-+	err = pmb->data->write(pmb, bus, device, offset, val);
- 	spin_unlock_irqrestore(&pmb->lock, flags);
- 
- 	return err;
-@@ -127,7 +152,7 @@ static int bcm_pmb_power_off_zone(struct bcm_pmb *pmb, int bus, u8 device,
- 	u32 val;
- 	int err;
- 
--	offset = BPCM_ZONE0 + zone * BPCM_ZONE_SIZE + BPCM_ZONE_CONTROL;
-+	offset = pmb->data->zone0 + zone * pmb->data->zone_size + BPCM_ZONE_CONTROL;
- 
- 	err = bcm_pmb_bpcm_read(pmb, bus, device, offset, &val);
- 	if (err)
-@@ -148,7 +173,7 @@ static int bcm_pmb_power_on_zone(struct bcm_pmb *pmb, int bus, u8 device,
- 	u32 val;
- 	int err;
- 
--	offset = BPCM_ZONE0 + zone * BPCM_ZONE_SIZE + BPCM_ZONE_CONTROL;
-+	offset = pmb->data->zone0 + zone * pmb->data->zone_size + BPCM_ZONE_CONTROL;
- 
- 	err = bcm_pmb_bpcm_read(pmb, bus, device, offset, &val);
- 	if (err)
-@@ -174,7 +199,7 @@ static int bcm_pmb_power_off_device(struct bcm_pmb *pmb, int bus, u8 device)
- 	int err;
- 
- 	/* Entire device can be powered off by powering off the 0th zone */
--	offset = BPCM_ZONE0 + BPCM_ZONE_CONTROL;
-+	offset = pmb->data->zone0 + BPCM_ZONE_CONTROL;
- 
- 	err = bcm_pmb_bpcm_read(pmb, bus, device, offset, &val);
- 	if (err)
-@@ -221,11 +246,11 @@ static int bcm_pmb_power_on_sata(struct bcm_pmb *pmb, int bus, u8 device)
- 	if (err)
- 		return err;
- 
--	err = bcm_pmb_bpcm_write(pmb, bus, device, BPCM_SR_CONTROL, 0xffffffff);
-+	err = bcm_pmb_bpcm_write(pmb, bus, device, pmb->data->sr_control, 0xffffffff);
- 	if (err)
- 		return err;
- 
--	err = bcm_pmb_bpcm_write(pmb, bus, device, BPCM_SR_CONTROL, 0);
-+	err = bcm_pmb_bpcm_write(pmb, bus, device, pmb->data->sr_control, 0);
- 
- 	return err;
- }
-@@ -273,7 +298,6 @@ static int bcm_pmb_power_off(struct generic_pm_domain *genpd)
- static int bcm_pmb_probe(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
--	const struct bcm_pmb_pd_data *table;
- 	const struct bcm_pmb_pd_data *e;
- 	struct bcm_pmb *pmb;
- 	int max_id;
-@@ -293,12 +317,12 @@ static int bcm_pmb_probe(struct platform_device *pdev)
- 
- 	pmb->little_endian = !of_device_is_big_endian(dev->of_node);
- 
--	table = of_device_get_match_data(dev);
--	if (!table)
-+	pmb->data = of_device_get_match_data(dev);
-+	if (!pmb->data)
- 		return -EINVAL;
- 
- 	max_id = 0;
--	for (e = table; e->name; e++)
-+	for (e = pmb->data->domains; e->name; e++)
- 		max_id = max(max_id, e->id);
- 
- 	pmb->genpd_onecell_data.num_domains = max_id + 1;
-@@ -308,7 +332,7 @@ static int bcm_pmb_probe(struct platform_device *pdev)
- 	if (!pmb->genpd_onecell_data.domains)
- 		return -ENOMEM;
- 
--	for (e = table; e->name; e++) {
-+	for (e = pmb->data->domains; e->name; e++) {
- 		struct bcm_pmb_pm_domain *pd = devm_kzalloc(dev, sizeof(*pd), GFP_KERNEL);
- 
- 		if (!pd)
-@@ -333,7 +357,7 @@ static int bcm_pmb_probe(struct platform_device *pdev)
- 	return 0;
- }
- 
--static const struct bcm_pmb_pd_data bcm_pmb_bcm4908_data[] = {
-+static const struct bcm_pmb_pd_data bcm_pmb_bcm4908_domains[] = {
- 	{ .name = "pcie2", .id = BCM_PMB_PCIE2, .bus = 0, .device = 2, },
- 	{ .name = "pcie0", .id = BCM_PMB_PCIE0, .bus = 1, .device = 14, },
- 	{ .name = "pcie1", .id = BCM_PMB_PCIE1, .bus = 1, .device = 15, },
-@@ -341,11 +365,29 @@ static const struct bcm_pmb_pd_data bcm_pmb_bcm4908_data[] = {
- 	{ },
- };
- 
--static const struct bcm_pmb_pd_data bcm_pmb_bcm63138_data[] = {
-+static const struct bcm_pmb_pd_data bcm_pmb_bcm63138_domains[] = {
- 	{ .name = "sata", .id = BCM_PMB_SATA, .bus = 0, .device = 3, },
- 	{ },
- };
- 
-+static const struct bcm_pmb_data bcm_pmb_bcm4908_data = {
-+	.domains = bcm_pmb_bcm4908_domains,
-+	.read = bcm_pmb_legacy_read,
-+	.write = bcm_pmb_legacy_write,
-+	.zone0 = BPCM_ZONE0,
-+	.zone_size = BPCM_ZONE_SIZE,
-+	.sr_control = BPCM_SR_CONTROL,
-+};
-+
-+static const struct bcm_pmb_data bcm_pmb_bcm63138_data = {
-+	.domains = bcm_pmb_bcm63138_domains,
-+	.read = bcm_pmb_legacy_read,
-+	.write = bcm_pmb_legacy_write,
-+	.zone0 = BPCM_ZONE0,
-+	.zone_size = BPCM_ZONE_SIZE,
-+	.sr_control = BPCM_SR_CONTROL,
-+};
-+
- static const struct of_device_id bcm_pmb_of_match[] = {
- 	{ .compatible = "brcm,bcm4908-pmb", .data = &bcm_pmb_bcm4908_data, },
- 	{ .compatible = "brcm,bcm63138-pmb", .data = &bcm_pmb_bcm63138_data, },
++    axi@85000000 {
++        compatible = "brcm,bcm47622-wlan-axi";
++        reg = <0x85000000 0x1000>;
++        ranges = <0x84000000 0x85000000 0x1000000>;
++        #address-cells = <1>;
++        #size-cells = <1>;
++        #interrupt-cells = <1>;
++        interrupt-map-mask = <0x00ffffff 0>;
++        interrupt-map = <0x00001000 0 &gic1 GIC_SPI 47 IRQ_TYPE_LEVEL_HIGH>;
++        power-domains = <&pmb BCM_PMB_WLAN0>;
++    };
 -- 
 2.56.1
 
