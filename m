@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797183394;
-	b=uSCyNX+WN7hUOSv9C7ChurEC+1hy7A7vNRjSE7Cl3E3VvgKrqaMKiwypIF7eFtPqUKNW
-	 aZ1DbmTHgZPNTGKHvu44yYSaN1Xtzd/hR8xMvUJp9QmZrZS9FiGh6DKG1AcxDLixzIbAF
-	 Mxahb8zYpbtHfGIJCgH+awzyzpLD9FPmK7DAdGpN7AW9oBIHi4Rieg0gCvbdSBF6C0ODc
-	 ZFrm6HatXedJhIh80Jw77Xv+Kj/mxjKFN6fkoMEG9D1qyCVzKRAcY0OgWmEuSz/m5sIkk
-	 Bcm29u9K5/FCO5Jx1PN8qmkcjisOlcNmnSoCg8Oe1X/0ktBSkccTUA2s0Y3XiFSozqA==
+	t=1797183401;
+	b=0fvj3uoEHsNDRhStNC9DpFpovl/6aimsg+C1ecTXk8I0W09MohnETIUXn671RaX5NUi4
+	 Fzru2Cf2r/KJyeklmBkcSwu6OakmPRpub4yZs2KKTL/vtk1bx2pwOgvsw4Eb3fV+wmRB0
+	 vyf52/+akksnk8VzXpb/A9DxBIReygPiikW6W1TyJhNfX/kM6xmj+/Wh0OI3db5z3KL1R
+	 /hpytr/4oylHAY+Kk1ovcEtAhCKNhTkvZYMBzaySRKDCiz3uxMilfDuQ9nuXkcyS3vt2f
+	 LKr4Xnn1GRK5m4NzEdV6bIRoKAdZlfimQCr8oMr2MbFdqsgikzCsdxUvSd6LuK4k+zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797183394;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797183401;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=HTAqGPbTqFY1oxx5CFmF2e0lSBg3RbnV4Gq6nL7qwD0=;
-	b=WIhg2/2txECi/n0OlRSfGdAlRRJVy5z+HbZEb3w9sEl7jQQLcrilIz75Q5kY9cb/VIhF
-	 0e0xj8Da7/MYVgO1ruBS6PfXwDK0nahRa3KoVTAnk8CeP2uo72HGNfsWqs2SxjNtTPrXl
-	 hrjZ3DpgZG0E3IKMqBo3++7zT0li94hqsJ5LStLYQiepVF3NMvrVeqsAeJe3sHiovvu7v
-	 OkTqySeG342qKngHKFUcrUwADg0Zl9x8f/4vc/hyzs6KfPawYsi9zJ0Ac8OKzZkMaIRfE
-	 pg844bgZguQU3DERbIfqmPml+cZhJYKAQSQiquHXMPCVolCzXb3ou9uwpwNTYRG3MmQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=ugIvNAl4tXSzfpYiF+H+aoAdH0FOgRGCZtiYU6iO+mA=;
+	b=BJTp82j+4woRh6w02QvJ2yWIu4r+BvxEXZQpHAeM6f0OuAqiJp3R0oFGK8H3/JxsNtpO
+	 vJOAPU0oURI4I7vvG2f2MnMOrCGqiWMf9Pp7CWIfEhinAe2qGIQnMTHG4IQJ/XHGKeqWc
+	 ZlYL6mjh0LR90GYfDfRPv0O2B9x8ZX9ooYWwvY2bFERnGDvs54G3dadHY65IbwLJjQIuQ
+	 5A5klFYuNHFsAjyPB8vkmIX8l051dygVw0jd5Y5T9YNiH0itILSOKTS2WmoEMZJ3ytzrU
+	 eGYZ0JQG6LyxB8lsJkcD6E86p6R1dxvhwh0X9MVu46AO3ApMkqM85Fse7c9pckABppg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gfxM2oj2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RkeLWSzY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AE4B606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:36:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23A92606A329;
+	Sun, 13 Dec 2026 17:36:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gfxM2oj2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BADBA1F00936;
-	Sun, 13 Dec 2026 17:36:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RkeLWSzY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D6971F01562;
+	Sun, 13 Dec 2026 17:36:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797183394;
-	bh=HTAqGPbTqFY1oxx5CFmF2e0lSBg3RbnV4Gq6nL7qwD0=;
-	h=From:To:Cc:Subject:Date;
-	b=gfxM2oj2BxY7q5aXxJvtXaz5/+rOI0JYMwnROhq3MUqQQQFftRij2vUujT+jisjh4
-	 8ohsLNc06Rtznw8iS/R5LlVQN5MEt+1NXkLGa8fZrhPmNaf66NobFsYFzrc7qNCMO0
-	 tfqgzlJVjlStq81JcEEaCtmheDWaWHl6wIR+sU4aDI0JAhUxwWdiOoCZ0ZEx4GNzqX
-	 NIZ1Jz8JT1AxnVjv/NIsBrQf075QKw34G8hXUm/4Qvn8dMUz5mhMYp0rEPuFpBpTbR
-	 8ihIymZVzJRP12QhJD/YImjEEVySiocpdpGFMQCmJjo/CQkcxPwTdPYwqPCZn4WhuD
-	 uQvUKAVpIoQ3w==
+	s=k20260515; t=1797183401;
+	bh=ugIvNAl4tXSzfpYiF+H+aoAdH0FOgRGCZtiYU6iO+mA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RkeLWSzYNx0GZaLJmI4n40IPiuEBwUXI0OvWg05Pk4NWMmG4XO2AMFRl/Sk6LpwSd
+	 v/2m+L0Yq4vaZc/I4v09yHSO2f2JLuoCCP6APb623xsCAqnhQJ4DWZBillzQqSZxAw
+	 taYHmSv+mxwp4E9gQB7NdKmenGZKrj1HVlvXYYbXyc2AHA78wGE8Av+BWo7rsO1r5w
+	 EhjiZai+mf48V9WjepCgA7P5thaSPgzh/jWgCjct6LWsi0WV1ucLSTUeVjoWD7ZPmx
+	 gHmM/OEROIJO0yVJ4xoWSuL4r7WeGVvbCCuw5gCNCzgfHE+jcpROWi/t7uEGUFs5i7
+	 fXJBDDwogBN9g==
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	Esteban Blanc <eblanc@baylibre.com>,
-	Jerome Neanne <jneanne@baylibre.com>,
+To: lee@kernel.org,
 	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jerome Neanne <jneanne@baylibre.com>,
 	Mal Nadar <m.nirmaladevi@ltts.com>,
-	Mark Brown <broonie@kernel.org>
-Subject: [PATCH v3 0/2] regulator: tps6594-regulator: Fix external IRQ handler and devres binding
-Date: Sun, 13 Dec 2026 17:36:17 +0000
-Message-ID: <20261213173630.3569645-1-lee@kernel.org>
+	Esteban Blanc <eblanc@baylibre.com>,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH v3 1/2] regulator: tps6594-regulator: Use dedicated handler for external regulator IRQs
+Date: Sun, 13 Dec 2026 17:36:18 +0000
+Message-ID: <20261213173630.3569645-2-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261213173630.3569645-1-lee@kernel.org>
+References: <20261213173630.3569645-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,37 +63,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+External regulator and VMON interrupts are registered with a pointer to
+struct tps6594_ext_regulator_irq_data, which has no rdev member, yet
+they reuse tps6594_regulator_irq_handler().  That handler casts the
+pointer to struct tps6594_regulator_irq_data and reads irq_data->rdev
+out of bounds before passing it to regulator_notifier_call_chain().
 
-This 2-patch series fixes external regulator IRQ handler type confusion
-and child platform device devres lifetime in tps6594-regulator, split
-out from the earlier batch 2 series into a per-driver submission as
-requested.
+Add a dedicated tps6594_ext_regulator_irq_handler() that operates on
+struct tps6594_ext_regulator_irq_data and logs the trap without calling
+regulator_notifier_call_chain().
+
+Fixes: f17ccc5deb4d ("regulator: tps6594-regulator: Add driver for TI TPS6594 regulators")
+Closes: https://sashiko.dev/#/bug/linux-e6806c5e-76ed-41e2-924e-7110aa9f7d58
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
 v2 => v3:
- - Rebase onto latest linux-next and split out as a standalone 2-patch
-   series per Mark Brown
- - Patch 1: drop the dead empty event_name check in
-   tps6594_ext_regulator_irq_handler() as pointed out by Mark Brown
+ - Drop the unreachable event_name[0] == '\0' check per Mark Brown
+ - Split out from the earlier batch 2 series into a tps6594-regulator
+   series
 
-Cc: Esteban Blanc <eblanc@baylibre.com>
-Cc: Jerome Neanne <jneanne@baylibre.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>
-Cc: Mal Nadar <m.nirmaladevi@ltts.com>
-Cc: Mark Brown <broonie@kernel.org>
+ drivers/regulator/tps6594-regulator.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-Lee Jones (2):
-  regulator: tps6594-regulator: Use dedicated handler for external
-    regulator IRQs
-  regulator: tps6594-regulator: Bind IRQ resources to child platform
-    device
-
- drivers/regulator/tps6594-regulator.c | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
-
+diff --git a/drivers/regulator/tps6594-regulator.c b/drivers/regulator/tps6594-regulator.c
+index fb61a63c77b1..82afb85d99b3 100644
+--- a/drivers/regulator/tps6594-regulator.c
++++ b/drivers/regulator/tps6594-regulator.c
+@@ -510,6 +510,16 @@ static irqreturn_t tps6594_regulator_irq_handler(int irq, void *data)
+ 	return IRQ_HANDLED;
+ }
+ 
++static irqreturn_t tps6594_ext_regulator_irq_handler(int irq, void *data)
++{
++	struct tps6594_ext_regulator_irq_data *irq_data = data;
++
++	dev_err(irq_data->dev, "Error IRQ trap %s for %s\n",
++		irq_data->type->event_name, irq_data->type->regulator_name);
++
++	return IRQ_HANDLED;
++}
++
+ static int tps6594_request_reg_irqs(struct platform_device *pdev,
+ 				    struct regulator_dev *rdev,
+ 				    struct tps6594_regulator_irq_data *irq_data,
+@@ -828,7 +838,7 @@ static int tps6594_regulator_probe(struct platform_device *pdev)
+ 		irq_ext_reg_data[i].type = irq_type;
+ 
+ 		error = devm_request_threaded_irq(tps->dev, irq, NULL,
+-						  tps6594_regulator_irq_handler,
++						  tps6594_ext_regulator_irq_handler,
+ 						  IRQF_ONESHOT,
+ 						  irq_type->irq_name,
+ 						  &irq_ext_reg_data[i]);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
