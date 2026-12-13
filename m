@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797157923;
-	b=Yc2ro1S08PVwbk0IgQ/s19QGxR6BmEKCOeiOT9qF03HNobbos++Qg/pnfJ1uruO2+sXQ
-	 B7E0ZL140ObaLil3x4EcL24VJpWAOapU6chwt6Np+8m+cKFIuf6VIM6YCdBdyM4JrQKp/
-	 Ztg2shhl5/+dH50WPjSDGiKHrdTJeP5eVTK8MderrsqtooOCJOG1U1qBF70U7YcNJOFCC
-	 0I652Q3NI+7XM6zNFsyF+Di8S6kPC+qWnpSeZtFm+WKAl1oWXsKKZXiXcA/AmE29NmVyr
-	 VCoeq+9qx/PiuE0D06nfjeh8Yl0oLHi5U/d6PTovSl133850E3VYweV6zKmshmG4w/A==
+	b=XSQSLxELdMx+0XADgAFCw86L8lkxZx0zah9qn+/POktQvQgYicULSst56wgaH49CzCgt
+	 WFsLzSaab4j2XuZ3lagOj+UX+m+GCTYJpbFL4FQ2+tWZNNmJW52PXSbgYLecEOqcvu3AR
+	 l/K/pbYoPwhBuvNTF/wyGaloF4oQuAWdLG0etWi8G7xR95mfd3wD+Cez0FOuPpQP78ERA
+	 ObZHFvufUAMtPHQ6EPPrAxAZlluWm9+W1Aem/6cPTGbuzTU8pbril2wC46q0cWsFAQEbp
+	 YH69L8MXFaMIJkM8wRfrqlQRrGRtOUZS+m1uI9d2OF2BREXiWQ+no6wnQzTAQ2jKPoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797157923;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=0ebvaDzbFuvla5gzUtMxx8z6IItHn60Y5RUV7bhTUtQ=;
-	b=JkHWjKDzycXVN0oymehfuouOoZz8xOua6yyLWsvI3kPv0uru/HDVGFkTDHn6y1KTqlcw
-	 HXw7dRKzTjqfofd9Ln9TC9zGeN11uFkOHqyS7HkMWk4dnOKfgTlO7vRZEFljExSmNAO3K
-	 UPZ7O65FU/bHJJmVt3sig957R0iQvmI98ac6K7tdn+l5uBKrDneqhTQC80TIRJTYwN1LB
-	 N++m9Gm12tRk8/KR5Nq2BbFdPFDh/ur0ICxyR0J6mBYXolCF3vFxq/9TPVwh9iKwxt3bt
-	 wMQKG2arxW1YsdW2H95aNUchyCudsLlmrON3+b+vAY6iyVGb1FAHpoBUtucjvb1wSwg==
+	bh=B6sIVQgoECTEc1kt1csTJe46yCq2/CKCXPH2cGK7d+c=;
+	b=1rsBv6Ctyvg8E3iXLI3NG6eFv58WFkCcZeTYtyhVboaFW2MdZLz32vpfb+POnTT1IlTX
+	 tgSINrwfk9Q21460VnqfdNkL8w3PWsdLxF0dctJvbSuRBXMXK++DkZdQZCDX5RGXSY9NN
+	 6GstqmfzC399yJTPZuqM6LdhhQdx5zvmhScwXUh/7T/SAWgPfqh/npsgWI1OJ2LWn3lDx
+	 yIRgiDj1ROhBrLgsxWSL77ZZd1JuQectmlfh5uw/3qY4bulspnYQO+Ye4YsCbMxiJ0vDD
+	 2+wTFLxabKSgj8eMvqsYfNkpRJfsa1Y0NbtQk4h2ToaCyIWPeOz+y6/hgsdjQkefKSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=tu-dortmund.de;
 	spf=pass smtp.mailfrom=tu-dortmund.de;
@@ -25,16 +25,16 @@ Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51]
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30707606A32C;
-	Sun, 13 Dec 2026 10:32:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30707606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C56E2606A327;
+	Sun, 13 Dec 2026 10:32:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C56E2606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
 Received: from simon-Latitude-5450.cni.e-technik.tu-dortmund.de ([129.217.186.60])
 	(authenticated bits=0)
-	by unimail.uni-dortmund.de (8.19.0.13/8.19.0.13) with ESMTPSA id 6BDAUwpl017176
+	by unimail.uni-dortmund.de (8.19.0.13/8.19.0.13) with ESMTPSA id 6BDAUwpp017176
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Sun, 13 Dec 2026 11:31:09 +0100 (CET)
+	Sun, 13 Dec 2026 11:31:13 +0100 (CET)
 From: Simon Schippers <simon.schippers@tu-dortmund.de>
 To: netdev@vger.kernel.org
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -47,9 +47,9 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
         david.laight.linux@gmail.com, linux-kernel@vger.kernel.org,
         linux-doc@vger.kernel.org, bpf@vger.kernel.org,
         Simon Schippers <simon.schippers@tu-dortmund.de>
-Subject: [PATCH net-next v9 2/4] net: add dev->bql flag to allow BQL sysfs for IFF_NO_QUEUE/lltx devices
-Date: Sun, 13 Dec 2026 11:30:49 +0100
-Message-ID: <20261213103051.48342-3-simon.schippers@tu-dortmund.de>
+Subject: [PATCH net-next v9 4/4] veth: implement Byte Queue Limits (BQL) for latency reduction
+Date: Sun, 13 Dec 2026 11:30:51 +0100
+Message-ID: <20261213103051.48342-5-simon.schippers@tu-dortmund.de>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261213103051.48342-1-simon.schippers@tu-dortmund.de>
 References: <20261213103051.48342-1-simon.schippers@tu-dortmund.de>
@@ -65,87 +65,323 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jesper Dangaard Brouer <hawk@kernel.org>
+Since commit dc82a33297fc ("veth: apply qdisc backpressure on full
+ptr_ring to reduce TX drops") a qdisc on veth gets backpressure, but only
+once the 256-entry ptr_ring is full. Until then the ring is a dark buffer
+in front of the qdisc. Add BQL so the qdisc gets feedback much earlier.
 
-Virtual devices with IFF_NO_QUEUE or lltx are excluded from BQL sysfs
-by netdev_uses_bql(), since they traditionally lack real hardware
-queues. However, some virtual devices like veth implement a real
-ptr_ring FIFO with NAPI processing and benefit from BQL to limit
-in-flight data and reduce latency.
+BQL charges one unit per packet instead of skb->len, as veth takes about
+the same time per packet regardless of its size. On veth, the limit,
+limit_min, limit_max and inflight files in byte_queue_limits therefore
+count packets. Qdisc bulk dequeue subtracts skb->len from the units BQL
+leaves, so it takes fewer packets than the limit allows, never more.
 
-Add a per-device 'bql' bitfield boolean in the priv_flags_slow section
-of struct net_device. When set, it overrides the IFF_NO_QUEUE/lltx
-exclusion and exposes BQL sysfs entries (/sys/class/net/<dev>/queues/
-tx-<n>/byte_queue_limits/). The flag is still gated on CONFIG_BQL.
+veth_xdp_rx() charges under the producer_lock, after the ring-full check
+and before the produce, as the peer NAPI can complete the skb as soon as it
+is visible. The lock also serializes dql_queued(), as each txq feeds one
+peer rq. The smp_wmb() in __ptr_ring_produce() orders the charge before the
+entry and pairs with the smp_rmb() in __dql_completed_batched(). Charged
+skbs carry VETH_BQL_FLAG in the ring entry, so a qdisc replaced while they
+are in flight does not change how they are completed. BQL is only used
+with NAPI and a real qdisc. veth_xmit() now only looks up a txq below
+real_num_tx_queues, so an skb still mapped beyond it after a TX channel
+shrink is dropped on a full ring instead of being requeued.
 
-This allows drivers that use BQL despite being IFF_NO_QUEUE or lltx to
-opt in to sysfs visibility for monitoring and debugging. veth is the
-first user, later in this series.
+veth_xdp_rcv() completes each consumed skb through
+netdev_tx_completed_queue_batched(), with a coalescing window of 100 us by
+default.
 
+At teardown, veth_napi_del_range() drains the ring once NAPI is gone and
+reports the charges of the drained skbs before it wakes the peer txq.
+Coalescing may hold them back, but only while at most limit are pending,
+so BQL cannot have stopped the txq. They then stay in inflight until a
+later poll applies them. This avoids netdev_tx_reset_queue(), whose
+dql_reset() would race with a producer.
+
+The table compares BQL with the unpatched kernel, with fq_codel and
+threaded NAPI, in a VM on isolated host CPUs at a fixed frequency, over
+20 alternating boots per kernel. iptables rules in the peer's netns slow
+down the consumer, and ping measures the RTT through the same qdisc:
+
+                                   unpatched           BQL
+                                   RTT avg  RTT p99    RTT avg  RTT p99
+  one 64 byte UDP stream,
+  3500 rules                       13.1 ms  13.5 ms    0.79 ms  1.02 ms
+  pktgen, 1000 rules               3.26 ms  3.72 ms    0.24 ms  0.29 ms
+  pktgen, 100 rules                0.38 ms  0.44 ms    0.19 ms  0.25 ms
+  two UDP streams, 100 rules       0.61 ms  0.69 ms    0.30 ms  0.68 ms
+
+pktgen and the two streams lose at most 1.7% throughput with rules. With
+softirq NAPI the consumer runs on the producer's CPU, and BQL lowers the
+RTT avg at 1000 rules from 6.0 to 3.7 ms.
+
+Without rules the limit grows beyond the 256 ring entries, so the txq
+is mostly stopped by a full ring rather than by BQL, and the queue does
+not get shorter. pktgen then loses 2.1 +-0.4% packets/s with threaded
+and 1.6 +-0.3% with softirq NAPI (95% confidence intervals), about as
+much as with a limit_min so high that BQL only counts. So this is the
+cost of the accounting. iperf3 throughput with one or two streams drops
+by at most 2.7%, and noqueue, which does not use BQL, changes by up to
+1.6%.
+
+The benchmark and the commands for these runs are at
+https://github.com/simoschip2000/veth-txq-wake-bench/tree/main/veth-bql
+
+Co-developed-by: Jesper Dangaard Brouer <hawk@kernel.org>
 Signed-off-by: Jesper Dangaard Brouer <hawk@kernel.org>
-Tested-by: Jonas Köppeler <j.koeppeler@tu-berlin.de>
+Co-developed-by: Jonas Köppeler <j.koeppeler@tu-berlin.de>
+Signed-off-by: Jonas Köppeler <j.koeppeler@tu-berlin.de>
 Signed-off-by: Simon Schippers <simon.schippers@tu-dortmund.de>
 ---
- Documentation/networking/net_cachelines/net_device.rst | 1 +
- include/linux/netdevice.h                              | 3 +++
- net/core/net-sysfs.c                                   | 8 +++++++-
- 3 files changed, 11 insertions(+), 1 deletion(-)
+ .../ABI/testing/sysfs-class-net-queues        |   4 +-
+ drivers/net/veth.c                            | 104 +++++++++++++++---
+ 2 files changed, 90 insertions(+), 18 deletions(-)
 
-diff --git a/Documentation/networking/net_cachelines/net_device.rst b/Documentation/networking/net_cachelines/net_device.rst
-index 7620d3fcb8dce..f11a78d95e326 100644
---- a/Documentation/networking/net_cachelines/net_device.rst
-+++ b/Documentation/networking/net_cachelines/net_device.rst
-@@ -170,6 +170,7 @@ unsigned_long:1                     change_proto_down
- unsigned_long:1                     netns_immutable
- unsigned_long:1                     fcoe_mtu
- unsigned_long:1                     xdp_from_upper
-+unsigned_long:1                     bql                                                                 netdev_uses_bql(net-sysfs.c)
- struct list_head                    net_notifier_list
- struct macsec_ops*                  macsec_ops
- struct udp_tunnel_nic_info*         udp_tunnel_nic_info
-diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index d2d1371abe31d..0121e389dee39 100644
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -2119,6 +2119,8 @@ enum netdev_reg_state {
-  *	@change_proto_down: device supports setting carrier via IFLA_PROTO_DOWN
-  *	@netns_immutable: interface can't change network namespaces
-  *	@fcoe_mtu:	device supports maximum FCoE MTU, 2158 bytes
-+ *	@bql:		expose BQL sysfs although the device is IFF_NO_QUEUE or
-+ *			lltx, must be set before register_netdevice()
-  *
-  *	@net_notifier_list:	List of per-net netdev notifier block
-  *				that follow this device when it is moved
-@@ -2546,6 +2548,7 @@ struct net_device {
- 	 *	upper and can't be replaced or removed through this device.
- 	 */
- 	unsigned long		xdp_from_upper:1;
-+	unsigned long		bql:1;
+diff --git a/Documentation/ABI/testing/sysfs-class-net-queues b/Documentation/ABI/testing/sysfs-class-net-queues
+index de0732fd9102f..e72f77baa731c 100644
+--- a/Documentation/ABI/testing/sysfs-class-net-queues
++++ b/Documentation/ABI/testing/sysfs-class-net-queues
+@@ -79,7 +79,9 @@ Description:
+ 		on this network device transmit queue. This value is clamped
+ 		to be within the bounds defined by limit_max and limit_min.
+ 		Read-only if the driver supports completion coalescing, see
+-		coal_usecs.
++		coal_usecs. veth counts packets instead of bytes, here and in
++		inflight, limit_max and limit_min, as it takes about the same
++		time per packet regardless of its size.
  
- 	struct list_head	net_notifier_list;
+ What:		/sys/class/net/<iface>/queues/tx-<queue>/byte_queue_limits/limit_max
+ Date:		November 2011
+diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+index 601019ea1e824..ecbfe6ca8f59d 100644
+--- a/drivers/net/veth.c
++++ b/drivers/net/veth.c
+@@ -34,9 +34,12 @@
+ #define DRV_VERSION	"1.0"
  
-diff --git a/net/core/net-sysfs.c b/net/core/net-sysfs.c
-index 69e9966069b1f..5a64f83aac7b2 100644
---- a/net/core/net-sysfs.c
-+++ b/net/core/net-sysfs.c
-@@ -1985,10 +1985,16 @@ static const struct kobj_type netdev_queue_ktype = {
+ #define VETH_XDP_FLAG		BIT(0)
++#define VETH_BQL_FLAG		BIT(1)
+ #define VETH_RING_SIZE		256
+ #define VETH_XDP_HEADROOM	(XDP_PACKET_HEADROOM + NET_IP_ALIGN)
  
- static bool netdev_uses_bql(const struct net_device *dev)
- {
-+	if (!IS_ENABLED(CONFIG_BQL))
-+		return false;
++#define VETH_BQL_COAL_USECS	100
 +
-+	if (dev->bql)
-+		return true;
-+
- 	if (dev->lltx || (dev->priv_flags & IFF_NO_QUEUE))
- 		return false;
+ #define VETH_XDP_TX_BULK_SIZE	16
+ #define VETH_XDP_BATCH		16
  
--	return IS_ENABLED(CONFIG_BQL);
-+	return true;
+@@ -286,6 +289,21 @@ static bool veth_is_xdp_frame(void *ptr)
+ 	return (unsigned long)ptr & VETH_XDP_FLAG;
  }
  
- static int netdev_queue_add_kobject(struct net_device *dev, int index)
++static bool veth_ptr_is_bql(void *ptr)
++{
++	return (unsigned long)ptr & VETH_BQL_FLAG;
++}
++
++static struct sk_buff *veth_ptr_to_skb(void *ptr)
++{
++	return (void *)((unsigned long)ptr & ~VETH_BQL_FLAG);
++}
++
++static void *veth_skb_to_ptr(struct sk_buff *skb, bool bql)
++{
++	return bql ? (void *)((unsigned long)skb | VETH_BQL_FLAG) : skb;
++}
++
+ static struct xdp_frame *veth_ptr_to_xdp(void *ptr)
+ {
+ 	return (void *)((unsigned long)ptr & ~VETH_XDP_FLAG);
+@@ -301,7 +319,21 @@ static void veth_ptr_free(void *ptr)
+ 	if (veth_is_xdp_frame(ptr))
+ 		xdp_return_frame(veth_ptr_to_xdp(ptr));
+ 	else
+-		kfree_skb(ptr);
++		kfree_skb(veth_ptr_to_skb(ptr));
++}
++
++static unsigned int veth_ptr_ring_drain(struct ptr_ring *ring)
++{
++	unsigned int n_bql = 0;
++	void *ptr;
++
++	while ((ptr = ptr_ring_consume(ring))) {
++		if (!veth_is_xdp_frame(ptr) && veth_ptr_is_bql(ptr))
++			n_bql++;
++		veth_ptr_free(ptr);
++	}
++
++	return n_bql;
+ }
+ 
+ static void __veth_xdp_flush(struct veth_rq *rq)
+@@ -322,15 +354,28 @@ static void __veth_xdp_flush(struct veth_rq *rq)
+ 	preempt_enable_nested();
+ }
+ 
+-static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb)
++static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb, bool do_bql,
++		       struct netdev_queue *txq)
+ {
+ 	struct ptr_ring *ring = &rq->xdp_ring;
+ 	int ret = NET_RX_SUCCESS; /* same as NETDEV_TX_OK */
+ 
+ 	spin_lock(&ring->producer_lock);
+-	if (__ptr_ring_produce(ring, skb))
+-		ret = NETDEV_TX_BUSY; /* signal qdisc layer */
+-	else if (__ptr_ring_check_produce(ring) == -ENOSPC)
++	if (__ptr_ring_check_produce(ring)) {
++		spin_unlock(&ring->producer_lock);
++		return NETDEV_TX_BUSY; /* signal qdisc layer */
++	}
++
++	if (do_bql)
++		netdev_tx_sent_queue(txq, 1); /* one unit per packet */
++
++	/* __ptr_ring_produce() cannot fail here, as the slot was checked
++	 * above under the lock. Its smp_wmb() orders the BQL charge ahead of
++	 * the entry, so the peer NAPI cannot see the skb without its charge.
++	 * Pairs with the smp_rmb() in __dql_completed_batched().
++	 */
++	__ptr_ring_produce(ring, veth_skb_to_ptr(skb, do_bql));
++	if (__ptr_ring_check_produce(ring) == -ENOSPC)
+ 		ret = VETH_RING_FULL;
+ 	spin_unlock(&ring->producer_lock);
+ 
+@@ -338,10 +383,11 @@ static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb)
+ }
+ 
+ static int veth_forward_skb(struct net_device *dev, struct sk_buff *skb,
+-			    struct veth_rq *rq, bool xdp)
++			    struct veth_rq *rq, bool xdp, bool do_bql,
++			    struct netdev_queue *txq)
+ {
+ 	return __dev_forward_skb(dev, skb) ?: xdp ?
+-		veth_xdp_rx(rq, skb) :
++		veth_xdp_rx(rq, skb, do_bql, txq) :
+ 		__netif_rx(skb);
+ }
+ 
+@@ -367,11 +413,12 @@ static bool veth_skb_is_eligible_for_gro(const struct net_device *dev,
+ static netdev_tx_t veth_xmit(struct sk_buff *skb, struct net_device *dev)
+ {
+ 	struct veth_priv *rcv_priv, *priv = netdev_priv(dev);
++	struct netdev_queue *txq = NULL;
+ 	struct veth_rq *rq = NULL;
+-	struct netdev_queue *txq;
+ 	struct net_device *rcv;
+ 	int length = skb->len;
+ 	bool use_napi = false;
++	bool do_bql = false;
+ 	int ret, rxq;
+ 
+ 	rcu_read_lock();
+@@ -396,10 +443,15 @@ static netdev_tx_t veth_xmit(struct sk_buff *skb, struct net_device *dev)
+ 
+ 	skb_tx_timestamp(skb);
+ 
++	if (rxq < dev->real_num_tx_queues) {
++		txq = netdev_get_tx_queue(dev, rxq);
++		do_bql = use_napi && !qdisc_txq_has_no_queue(txq);
++	}
++
+ 	/* tx queue index of this device, meaningless as rx queue of the peer */
+ 	skb_set_queue_mapping(skb, 0);
+ 
+-	ret = veth_forward_skb(rcv, skb, rq, use_napi);
++	ret = veth_forward_skb(rcv, skb, rq, use_napi, do_bql, txq);
+ 	switch (ret) {
+ 	case NET_RX_SUCCESS: /* same as NETDEV_TX_OK */
+ 		if (!use_napi)
+@@ -408,8 +460,7 @@ static netdev_tx_t veth_xmit(struct sk_buff *skb, struct net_device *dev)
+ 			__veth_xdp_flush(rq);
+ 		break;
+ 	case VETH_RING_FULL:
+-		txq = netdev_get_tx_queue(dev, rxq);
+-		if (!qdisc_txq_has_no_queue(txq))
++		if (txq && !qdisc_txq_has_no_queue(txq))
+ 			netif_tx_stop_queue(txq);
+ 		__veth_xdp_flush(rq);
+ 		ret = NETDEV_TX_OK;
+@@ -418,9 +469,7 @@ static netdev_tx_t veth_xmit(struct sk_buff *skb, struct net_device *dev)
+ 		/* If a qdisc is attached to our virtual device, returning
+ 		 * NETDEV_TX_BUSY is allowed.
+ 		 */
+-		txq = netdev_get_tx_queue(dev, rxq);
+-
+-		if (qdisc_txq_has_no_queue(txq)) {
++		if (!txq || qdisc_txq_has_no_queue(txq)) {
+ 			dev_kfree_skb_any(skb);
+ 			goto drop;
+ 		}
+@@ -974,9 +1023,14 @@ static int veth_xdp_rcv(struct veth_rq *rq, int budget,
+ 			}
+ 		} else {
+ 			/* ndo_start_xmit */
+-			struct sk_buff *skb = ptr;
++			struct sk_buff *skb = veth_ptr_to_skb(ptr);
++			bool bql_charged = veth_ptr_is_bql(ptr);
+ 
+ 			stats->xdp_bytes += skb->len;
++			if (peer_txq && bql_charged)
++				netdev_tx_completed_queue_batched(peer_txq,
++								  1, 1);
++
+ 			skb = veth_xdp_rcv_skb(rq, skb, bq, stats);
+ 			if (skb) {
+ 				if (skb_shared(skb) || skb_unclone(skb, GFP_ATOMIC))
+@@ -1153,13 +1207,24 @@ static void veth_napi_del_range(struct net_device *dev, int start, int end)
+ 
+ 	for (i = start; i < end; i++) {
+ 		struct veth_rq *rq = &priv->rq[i];
++		struct netdev_queue *txq;
++		unsigned int n_bql;
+ 
+ 		rq->rx_notify_masked = false;
++
++		/* Drain leftover frames, counting the BQL-charged skbs */
++		n_bql = veth_ptr_ring_drain(&rq->xdp_ring);
+ 		ptr_ring_cleanup(&rq->xdp_ring, veth_ptr_free);
+ 
++		if (!peer || i >= peer->num_tx_queues)
++			continue;
++
++		txq = netdev_get_tx_queue(peer, i);
++		if (n_bql)
++			netdev_tx_completed_queue_batched(txq, n_bql, n_bql);
++
+ 		/* veth_poll() can no longer wake a txq stopped on a full ring */
+-		if (peer && i < peer->num_tx_queues)
+-			netif_wake_subqueue(peer, i);
++		netif_wake_subqueue(peer, i);
+ 	}
+ 
+ 	for (i = start; i < end; i++) {
+@@ -1769,6 +1834,7 @@ static void veth_setup(struct net_device *dev)
+ 	dev->priv_flags |= IFF_PHONY_HEADROOM;
+ 	dev->priv_flags |= IFF_DISABLE_NETPOLL;
+ 	dev->lltx = true;
++	dev->bql = true;
+ 
+ 	dev->netdev_ops = &veth_netdev_ops;
+ 	dev->xdp_metadata_ops = &veth_xdp_metadata_ops;
+@@ -1890,6 +1956,8 @@ static int veth_newlink(struct net_device *dev,
+ 	if (err)
+ 		goto err_register_peer;
+ 
++	netif_set_bql_coalesce_usecs(peer, VETH_BQL_COAL_USECS);
++
+ 	err = register_netdevice(peer);
+ 	if (err < 0)
+ 		goto err_register_peer;
+@@ -1923,6 +1991,8 @@ static int veth_newlink(struct net_device *dev,
+ 	if (err)
+ 		goto err_register_dev;
+ 
++	netif_set_bql_coalesce_usecs(dev, VETH_BQL_COAL_USECS);
++
+ 	err = register_netdevice(dev);
+ 	if (err < 0)
+ 		goto err_register_dev;
 -- 
 2.43.0
 
