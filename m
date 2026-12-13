@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797205495;
-	b=d1Kl2xd1Y2zBa0x1PRbA79wd9igeJWh7aQFnKILBRz7pEK1+Eb1A1Y4gzIZFNkFB87Sf
-	 xkFVpTugtIyqevC8gqI8QOkohvckeeV/ByLDSDGyKerIlx4+lz6zzKvZbDseO/j5EXYvV
-	 oUXzQEMwBnCfGAjfWmdsbfmyRnnCyy4ODxe1jGibe3gvxc3KGhXPngeUBpR7/HWzNOv3N
-	 CZRW0Ij0gswOncqDrvPP2tfF+KwWMdMW8mGMouR7mQR0OKNGQJ4Og4waAOMmn9+G4MvMp
-	 5YVl84y5pG+UtTmPv70fgU673Bzlxozx5aDtCBuGcz1Ok0WwQ4u+HMFeQAkjisq9ELQ==
+	t=1797205496;
+	b=4FSWThaflJ4Ly1v5Bq1zMKbX3GyCfbc1pCTk2y+AtcBOjmFU1Q1Sw/9lXGMolPlxWdrS
+	 wk3GhZXVqvx4bB+NfFlJwMRPWjB3HKjlOnKXvl2+mRisrWTiIA/RPrT8Z+9bE5ABfO3ry
+	 JO0/ZQgM9TzSXNwzkHdCaVQHvA4BzAjE6LY2toUzYRefQpvrKM9cshDZg6GCBpcOjYyB9
+	 /hfa2sct6EU4HGz/WqAJ2H8f+Ht0kiYbstvZlgtq6/CJqASeMEV1C8wd8wjbsT3ndoNEM
+	 DQnxADAYx9dS2hkkm2O9TU5BEWylQg7dDg9HDl6yEZT67OHpYaMmhGo3HWq8YHaJ4SA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797205495;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797205496;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7qAY6E4I7p0mScnql4JwaIoXj032fxkJtItxiwFiJjU=;
-	b=z5dcMdoKZTLYA1WyZvXjF2tIIta+hqNDswiitIXH+UPTf0SI4k5yFMoQtRjgN/jSLTc7
-	 qBykxsGZdNiR5fddwSS+L75AedQu9Sm3VJronbVyBEFIxzpzfCRP1nAj7WJqM1tVwaRPB
-	 +xeYm9b8vZIz3FjFv3KYXTkSMcBKhBlipCcvhYDsoA7UOLX7i7andpm/+qPLY5BmFIJ7r
-	 hNc16nAaXrAi4qXdWzichJgME17XADFIAghbhj3wjQdp0sUgJbbpXyPz67ocgcaNbeK7A
-	 gq0xkBMBrERbKkEdHx13WPAXPwoyicHMkAA2fYk0dexfnmtVJi35ciFVRC85ALvcyUg==
+	bh=IHy0Sy1zQchTMhm7zDOLX5UKG4CVusdGQXlk8QtbYj4=;
+	b=aXflSmoYKH7XyDrh51M6pAepSCA3wtQ006rrVbphftg1zVDZd6UbNRFFT8jIrvksJLrv
+	 6tjLtVyDFWCliM3ccusI/EFeA+dv9VVClEwRe8zd0BX1pwRljaYSQclQy+WODSV+D4G3L
+	 Bft9eNkCBBx4TDvJMgWb9KVxSk7wXfdHSLNs470gjVcUYgNvJDMx+ZeU2UNervBHRwrBO
+	 6KMjWiCSMQr8jeolUrY+aaA75a+ZdBrp//eabCnhH/no5v23alJ3WxZIgTkKsl/J7a1lu
+	 aK4GIQ/jfkAgIc1gU5gJLJyj4jrKgP+vAhOGGB1APmcOW8csceKNnLb1t2BKUSWHT/g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+gRisUN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hekEsqHR;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7487B606A686;
-	Sun, 13 Dec 2026 23:44:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B5A606A682;
+	Sun, 13 Dec 2026 23:44:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+gRisUN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hekEsqHR
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797205495;
-	b=V9rh1II2ILYHdBTTust1s0jgMWVfhr97JKDsbekot+wQavg8IBk9mvffX1TRN01Iqmq5
-	 D8cXzeoI45xO6LpptrMKIXqnSjS76wylgilamDgx55wx7D5HZwbwAO5b0JAYLPj4XCSXK
-	 m3L8YOFqVAZ2MSF350DvmWOMnDcbLpyxfShXGnjXyH0JLQGnd0ST4AiHfYcEmjrbeeRnc
-	 dQW0+LIFYN5YLXeiPBWjDl71ktLiUtQdD2gMIWZe/ONDCoN6Bd0UnKoOiVYOJ+OhCKzXc
-	 c+XX5zjEXIW3rpSa1hZXwfqAx67UP9vFUwp2yrgRurk2dGugkk0PddYeIQHmisILeOA==
+	t=1797205496;
+	b=lSKxg0NfBFJoPuSfCbsd28AufmJnU5Ncpe2cSb90SRVPgK/1ZpPrLtPK3s8f7g7t/Ap0
+	 Q3aYETaiG2OMpaHrhJm5YJfPRuLDh9iehDzgSBBmAKSmFOP6ylohPvqGmGk8XHWXf6SiF
+	 SXMp89ZUtZ3NZVU5KKz1sITkuWKievEg6Gun4B/KVEvdfD5jZQLDjAT1/QtcwhyJw3X3c
+	 /0zqf9leCfGaKQo333vG9iaQtz/dXACzivsqGgMQ95B7dAD3ZRUOfvmG7CXfSWgU168ir
+	 2ygRFJCfW324q+dUKdqEtnDiHyjU930rZoGle8NAsiIUxowluuHiohnZ8PXAANUWZXA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797205495;
+	c=relaxed/relaxed; t=1797205496;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7qAY6E4I7p0mScnql4JwaIoXj032fxkJtItxiwFiJjU=;
-	b=S3r0Sjuhnjm0L6sIHGBxJyklfSrF7UcAwF1pOiEgPDxIVvCgt8vFS1C18g1AU8LEXn+f
-	 yurBToQuxq52S91ZOJ76sbYKQ1PRKia/+HzKPgL5yXnngM/lHHYuEKk4ZoHmyMXdDxDEN
-	 aWIKxldI+xtP+GUlw+6MgzNJMa7WwbJc/PgSbpus0NKVrINKNKbq8SuOKZ54wXvC88e0i
-	 mifB3ao3WUx1eekuj0+p67JtnBIk0wYz2yJq0KeVSsQqyNJNyMYwDW7Ij43kw5l69b5AU
-	 iYIUpVls4m+Wf9vuhUSgWmSB1EdTqYu6cBLndTJIsZo79KpGfTHK3m//qjnaN63WyXg==
+	bh=IHy0Sy1zQchTMhm7zDOLX5UKG4CVusdGQXlk8QtbYj4=;
+	b=2omLsL0LzNYKhOo6DOrhO5B+cdK8bX33U1Y4RFRagMOMP5VYNQNSHV8s0DUI3Tigj+om
+	 JN0zxdEhjBt8VUB6yDRzvduNbCFc5ENerqkqmyLi8wLBfGrWoa7nxUIqo6Rx2Qe32eDIL
+	 YdjUEQuaF/J5AqiKrWc10mH8aieBuCi5ZQoF8DOTuesiOOO9ZDnn8Nqvykukxo+HL7a+d
+	 GgVRvwZUzXBLl9ulJOBqXq/ffc3lVpzos8I8kgiKTtrrXrTMYEceqpvM4eZeiiJ5gNm8F
+	 a84Rm8Sfbp/w4Ks87gculCzWD391fv2y3o214QrtImYj2yprkRuwo6Gk8GOjuBvpxIA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A2DAB1F00936;
-	Sun, 13 Dec 2026 23:44:53 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9C2421F01569;
+	Sun, 13 Dec 2026 23:44:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797205495;
-	bh=7qAY6E4I7p0mScnql4JwaIoXj032fxkJtItxiwFiJjU=;
+	s=k20260515; t=1797205496;
+	bh=IHy0Sy1zQchTMhm7zDOLX5UKG4CVusdGQXlk8QtbYj4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=i+gRisUNXb0T3kWOcpWYQbbzJ/xt7bv4c5APMCBZAIbfDoXxDjWq8j4EJ/cylAGFe
-	 LxBL8MS4Mvm1XQ6HxHcwr16QOrpQlxc6RuuJmWTxH5iWnSyCpJ2icZGF2NEfn4Qa+Q
-	 rSj25ShgF6INB84K8xhWT+ZBE9h/FI5fvJ96bi17LpBBjlKf/Te5ZkAeKmGjJcpxds
-	 C1vhTOI5jsnYbqUMtZ69nMoRdEDPV+jpHZFkafNG9FrUEJQ5jaZH8eCEucSdmCIEGB
-	 fITYUCp3a+Kqxot87XNnxYMbTgY8/rig4O0xjUCk9qsk2jWekGp4G3qwCnwnZ/7O/S
-	 gkZ6WTsEvJX9w==
+	b=hekEsqHRE7RLqAJczY2/kv1ZN41ou/pvzo3d6SMCRsMwIPwovKp6fgi5NrdVDekRd
+	 Zgl4i5DI4Kf3/qHTbMQ09nRR+O0IWSSMiqH+iut39NNlJszF2o1MpA1rBY7qr7y4PM
+	 EssGc3dPdKHB77teu1zL79f3XzdAQ6oBxr5DgJls2y4HR9sI831mkTC/zRiqj/p7bH
+	 QI4GJtx34vx8baPNZeieSOipGf7bOKQ8ktW5x80sWaqOBPdSiyW5nX4MhUd+jhEDzM
+	 CMFR3dhDpZZVrHU65QV4k/xJdUk/q18ruWTL7bf09Ke9YhGjUdfWGKj9XJzdr5vqaE
+	 sTNNiQ9a+nRzg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2EACE5378A;
-	Sun, 13 Dec 2026 23:44:53 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0BF985379A;
+	Sun, 13 Dec 2026 23:44:54 +0000 (UTC)
 From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Sun, 13 Dec 2026 23:44:51 +0000
-Subject: [PATCH RFC net-next v5 2/8] net: dsa: add a tagger for MediaTek
- DMA descriptor metadata
+Date: Sun, 13 Dec 2026 23:44:55 +0000
+Subject: [PATCH RFC net-next v5 6/8] net: dsa: mt7530: select MAC, MDIO and
+ TC operations from chip data
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-mt7620-dsa-rfc-draft-20261208-v5-2-04f79bebed10@gmail.com>
+Message-Id: <20261213-mt7620-dsa-rfc-draft-20261208-v5-6-04f79bebed10@gmail.com>
 References: <20261213-mt7620-dsa-rfc-draft-20261208-v5-0-04f79bebed10@gmail.com>
 In-Reply-To: <20261213-mt7620-dsa-rfc-draft-20261208-v5-0-04f79bebed10@gmail.com>
 To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
@@ -108,11 +108,11 @@ Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  devicetree@vger.kernel.org, Gleb Pesin <dormancygrace@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797205491; l=6890;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797205491; l=6661;
  i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=pDtdPOhFsd+ph/f9eouBx8mPbigFyGX5eSb48JedrPQ=;
- b=meePYd7ubTnUHDXz5k7KEdVM2Oe0rRbvpUkKMcbanBieP23PJN+9YlvD4e7TmVP2zj4RRDfGN
- lRu7VRuMXsHBYXc8SmCnE9S2GHNj87moa4BbSK6FWNeQHHarfL09fzo
+ bh=l5+N+To5doEtOU+ZFA6T0KLbrL6o7aIxnA68h2IaV7Y=;
+ b=Om0dkYXeibblZ0+0C4TBQqKxlTrtttLSxcBulZNReC6gUmah/W8TchMgvdXWbQeHkLinKkYy8
+ jcKrHcsjljqBqipOJSaXcndzY8VOAf0ZzcA9QoOHjFRwSXJl8BgCV62
 X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
  pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
 X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
@@ -123,216 +123,200 @@ Content-Transfer-Encoding: 7bit
 
 From: Gleb Pesin <dormancygrace@gmail.com>
 
-The MT7620 frame engine does not carry the switch port in the frame.
-The destination port map is written to the TX DMA descriptor and the
-source port is reported in the RX descriptor.
+Let each chip entry name its phylink MAC operations, the function that
+sets up the internal MDIO bus together with its interrupt source, and
+its traffic control handler, instead of wiring the common ones in
+unconditionally.
 
-Represent this as a tag protocol without an in-band header and without
-frame size overhead. On transmit the tagger attaches a per-port
-METADATA_HW_PORT_MUX destination, which the conduit driver translates
-into the descriptor field. On receive the conduit attaches the same
-kind of metadata and the DSA core dispatches on it before the tagger
-is consulted, so the tagger's receive hook only sees frames that
-arrived without metadata and drops them.
+mt7530_setup_mdio() now sets up the interrupt controller before it
+registers the bus, as mt753x_setup() did, and all existing switches
+use it.
 
-On TX, record the fixed conduit alongside the port index and unshare
-the skb header before replacing its destination. On RX, the DSA core
-resolves the port on switch 0.
-
-The per-port destinations are allocated when the tagger is connected
-to a switch and released when it is disconnected. Each transmitted skb
-holds a reference, because netpoll can keep an skb beyond the RCU
-section it was tagged in.
-
-OpenAI Codex (GPT-6) assisted with the implementation, tests and
-changelog in response to Sashiko review.
+No functional change intended.
 
 Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
- MAINTAINERS           |   1 +
- include/net/dsa.h     |   2 +
- net/dsa/Kconfig       |  11 ++++++
- net/dsa/Makefile      |   1 +
- net/dsa/tag_mtk_oob.c | 105 ++++++++++++++++++++++++++++++++++++++++++++++++++
- 5 files changed, 120 insertions(+)
+ drivers/net/dsa/mt7530.c | 52 ++++++++++++++++++++++++++++++++++++++++--------
+ drivers/net/dsa/mt7530.h |  7 +++++++
+ 2 files changed, 51 insertions(+), 8 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 1ac12680208d..29df6178c644 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17246,6 +17246,7 @@ F:	drivers/net/dsa/mt7530-mdio.c
- F:	drivers/net/dsa/mt7530-mmio.c
- F:	drivers/net/dsa/mt7530.*
- F:	net/dsa/tag_mtk.c
-+F:	net/dsa/tag_mtk_oob.c
+diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
+index f7f799ee2dc9..c175e00326f3 100644
+--- a/drivers/net/dsa/mt7530.c
++++ b/drivers/net/dsa/mt7530.c
+@@ -2330,7 +2330,7 @@ mt7530_free_mdio_irq(struct mt7530_priv *priv)
+ }
  
- MEDIATEK T7XX 5G WWAN MODEM DRIVER
- M:	Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
-diff --git a/include/net/dsa.h b/include/net/dsa.h
-index a81fe7ae4d18..f24dd2eed2d1 100644
---- a/include/net/dsa.h
-+++ b/include/net/dsa.h
-@@ -64,6 +64,7 @@ struct tc_action;
- #define DSA_TAG_PROTO_KS8995_VALUE		36
- #define DSA_TAG_PROTO_LAN9645X_VALUE		37
- #define DSA_TAG_PROTO_RZT2H_ETHSW_VALUE		38
-+#define DSA_TAG_PROTO_MTK_OOB_VALUE		39
+ static int
+-mt7530_setup_mdio(struct mt7530_priv *priv)
++mt7530_register_mdio(struct mt7530_priv *priv)
+ {
+ 	struct device_node *mnp, *np = priv->dev->of_node;
+ 	struct dsa_switch *ds = priv->ds;
+@@ -2378,6 +2378,17 @@ mt7530_setup_mdio(struct mt7530_priv *priv)
+ 	return ret;
+ }
  
- enum dsa_tag_protocol {
- 	DSA_TAG_PROTO_NONE		= DSA_TAG_PROTO_NONE_VALUE,
-@@ -105,6 +106,7 @@ enum dsa_tag_protocol {
- 	DSA_TAG_PROTO_KS8995		= DSA_TAG_PROTO_KS8995_VALUE,
- 	DSA_TAG_PROTO_LAN9645X		= DSA_TAG_PROTO_LAN9645X_VALUE,
- 	DSA_TAG_PROTO_RZT2H_ETHSW	= DSA_TAG_PROTO_RZT2H_ETHSW_VALUE,
-+	DSA_TAG_PROTO_MTK_OOB		= DSA_TAG_PROTO_MTK_OOB_VALUE,
- };
- 
- struct dsa_switch;
-diff --git a/net/dsa/Kconfig b/net/dsa/Kconfig
-index 3c18314aee95..41a87ceb876c 100644
---- a/net/dsa/Kconfig
-+++ b/net/dsa/Kconfig
-@@ -185,6 +185,17 @@ config NET_DSA_TAG_QCA
- 	  Say Y or M if you want to enable support for tagging frames for
- 	  the Qualcomm Atheros QCA8K switches.
- 
-+config NET_DSA_TAG_MTK_OOB
-+	tristate "Tag driver for MediaTek descriptor metadata"
-+	help
-+	  Say Y or M if you want to enable support for MediaTek switches
-+	  whose frame engine selects the destination port in the transmit
-+	  descriptor and reports the source port in the receive descriptor.
-+
-+	  The Ethernet conduit driver must exchange DSA hardware-port
-+	  metadata with the DMA descriptors in both directions. The metadata
-+	  identifies a user port on switch 0 and carries no switch index.
-+
- config NET_DSA_TAG_RTL4_A
- 	tristate "Tag driver for Realtek 4 byte protocol A tags"
- 	help
-diff --git a/net/dsa/Makefile b/net/dsa/Makefile
-index 3cd53124448d..2ffd41adc937 100644
---- a/net/dsa/Makefile
-+++ b/net/dsa/Makefile
-@@ -31,6 +31,7 @@ obj-$(CONFIG_NET_DSA_TAG_LAN9303) += tag_lan9303.o
- obj-$(CONFIG_NET_DSA_TAG_LAN9645X) += tag_lan9645x.o
- obj-$(CONFIG_NET_DSA_TAG_MT7628) += tag_mt7628.o
- obj-$(CONFIG_NET_DSA_TAG_MTK) += tag_mtk.o
-+obj-$(CONFIG_NET_DSA_TAG_MTK_OOB) += tag_mtk_oob.o
- obj-$(CONFIG_NET_DSA_TAG_MXL_862XX) += tag_mxl862xx.o
- obj-$(CONFIG_NET_DSA_TAG_MXL_GSW1XX) += tag_mxl-gsw1xx.o
- obj-$(CONFIG_NET_DSA_TAG_NETC) += tag_netc.o
-diff --git a/net/dsa/tag_mtk_oob.c b/net/dsa/tag_mtk_oob.c
-new file mode 100644
-index 000000000000..8e18c3e840a4
---- /dev/null
-+++ b/net/dsa/tag_mtk_oob.c
-@@ -0,0 +1,105 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/* MediaTek DMA descriptor metadata DSA tag support */
-+
-+#include <net/dst_metadata.h>
-+
-+#include "tag.h"
-+
-+#define MTK_OOB_NAME	"mtk-oob"
-+
-+struct mtk_oob_tagger_data {
-+	unsigned int num_ports;
-+	struct metadata_dst *meta[];
-+};
-+
-+static struct sk_buff *mtk_oob_xmit(struct sk_buff *skb,
-+				    struct net_device *dev)
++static int mt7530_setup_mdio(struct mt7530_priv *priv)
 +{
-+	struct dsa_port *dp = dsa_user_to_port(dev);
-+	struct mtk_oob_tagger_data *data = dp->ds->tagger_data;
++	int ret;
 +
-+	skb = skb_share_check(skb, GFP_ATOMIC);
-+	if (!skb)
-+		return NULL;
++	ret = mt7530_setup_irq(priv);
++	if (ret)
++		return ret;
 +
-+	skb_dst_drop(skb);
-+	/* Take a reference: netpoll may hold the skb beyond the RCU section. */
-+	dst_hold(&data->meta[dp->index]->dst);
-+	skb_dst_set(skb, &data->meta[dp->index]->dst);
-+
-+	return skb;
++	return mt7530_register_mdio(priv);
 +}
 +
-+static struct sk_buff *mtk_oob_rcv(struct sk_buff *skb,
-+				   struct net_device *dev)
+ static int
+ mt7530_setup(struct dsa_switch *ds)
+ {
+@@ -3204,11 +3215,7 @@ mt753x_setup(struct dsa_switch *ds)
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = mt7530_setup_irq(priv);
+-	if (ret)
+-		return ret;
+-
+-	ret = mt7530_setup_mdio(priv);
++	ret = priv->info->setup_mdio(priv);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -3362,7 +3369,7 @@ static int mt753x_tc_setup_qdisc_tbf(struct dsa_switch *ds, int port,
+ 	return 0;
+ }
+ 
+-static int mt753x_setup_tc(struct dsa_switch *ds, int port,
++static int mt7530_setup_tc(struct dsa_switch *ds, int port,
+ 			   enum tc_setup_type type, void *type_data)
+ {
+ 	switch (type) {
+@@ -3373,6 +3380,14 @@ static int mt753x_setup_tc(struct dsa_switch *ds, int port,
+ 	}
+ }
+ 
++static int mt753x_setup_tc(struct dsa_switch *ds, int port,
++			   enum tc_setup_type type, void *type_data)
 +{
-+	dev_err_ratelimited(&dev->dev,
-+			    "RX frame arrived without hardware-port metadata\n");
-+	kfree_skb(skb);
-+	return NULL;
++	struct mt7530_priv *priv = ds->priv;
++
++	return priv->info->setup_tc(ds, port, type, type_data);
 +}
 +
-+static int mtk_oob_connect(struct dsa_switch *ds)
-+{
-+	struct mtk_oob_tagger_data *data;
-+	struct metadata_dst *md_dst;
-+	struct dsa_port *dp;
-+	int port;
-+
-+	data = kzalloc(struct_size(data, meta, ds->num_ports), GFP_KERNEL);
-+	if (!data)
-+		return -ENOMEM;
-+
-+	data->num_ports = ds->num_ports;
-+	for (port = 0; port < ds->num_ports; port++) {
-+		md_dst = metadata_dst_alloc(0, METADATA_HW_PORT_MUX,
-+					    GFP_KERNEL);
-+		if (!md_dst)
-+			goto err_free;
-+
-+		md_dst->u.port_info.port_id = port;
-+		data->meta[port] = md_dst;
-+	}
-+
-+	dsa_switch_for_each_user_port(dp, ds)
-+		data->meta[dp->index]->u.port_info.lower_dev =
-+			dsa_port_to_conduit(dp);
-+
-+	ds->tagger_data = data;
-+
-+	return 0;
-+
-+err_free:
-+	while (port--)
-+		dst_release(&data->meta[port]->dst);
-+	kfree(data);
-+
-+	return -ENOMEM;
-+}
-+
-+static void mtk_oob_disconnect(struct dsa_switch *ds)
-+{
-+	struct mtk_oob_tagger_data *data = ds->tagger_data;
-+	int port;
-+
-+	for (port = 0; port < data->num_ports; port++)
-+		dst_release(&data->meta[port]->dst);
-+
-+	kfree(data);
-+	ds->tagger_data = NULL;
-+}
-+
-+static const struct dsa_device_ops mtk_oob_ops = {
-+	.name		= MTK_OOB_NAME,
-+	.proto		= DSA_TAG_PROTO_MTK_OOB,
-+	.connect	= mtk_oob_connect,
-+	.disconnect	= mtk_oob_disconnect,
-+	.xmit		= mtk_oob_xmit,
-+	.rcv		= mtk_oob_rcv,
-+};
-+
-+MODULE_DESCRIPTION("MediaTek DMA descriptor metadata DSA tag driver");
-+MODULE_LICENSE("GPL");
-+MODULE_ALIAS_DSA_TAG_DRIVER(DSA_TAG_PROTO_MTK_OOB, MTK_OOB_NAME);
-+
-+module_dsa_tag_driver(mtk_oob_ops);
+ static int mt7988_setup(struct dsa_switch *ds)
+ {
+ 	struct mt7530_priv *priv = ds->priv;
+@@ -3454,6 +3469,9 @@ static const struct phylink_mac_ops mt753x_phylink_mac_ops = {
+ const struct mt753x_info mt753x_table[] = {
+ 	[ID_MT7621] = {
+ 		.id = ID_MT7621,
++		.setup_tc = mt7530_setup_tc,
++		.setup_mdio = mt7530_setup_mdio,
++		.phylink_mac_ops = &mt753x_phylink_mac_ops,
+ 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
+ 		.gmaccr = MT7530_GMACCR,
+ 		.max_mtu = MT7530_MAX_MTU,
+@@ -3472,6 +3490,9 @@ const struct mt753x_info mt753x_table[] = {
+ 	},
+ 	[ID_MT7530] = {
+ 		.id = ID_MT7530,
++		.setup_tc = mt7530_setup_tc,
++		.setup_mdio = mt7530_setup_mdio,
++		.phylink_mac_ops = &mt753x_phylink_mac_ops,
+ 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
+ 		.gmaccr = MT7530_GMACCR,
+ 		.max_mtu = MT7530_MAX_MTU,
+@@ -3490,6 +3511,9 @@ const struct mt753x_info mt753x_table[] = {
+ 	},
+ 	[ID_MT7531] = {
+ 		.id = ID_MT7531,
++		.setup_tc = mt7530_setup_tc,
++		.setup_mdio = mt7530_setup_mdio,
++		.phylink_mac_ops = &mt753x_phylink_mac_ops,
+ 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
+ 		.phy_iac = MT7531_PHY_IAC,
+ 		.gmaccr = MT7530_GMACCR,
+@@ -3509,6 +3533,9 @@ const struct mt753x_info mt753x_table[] = {
+ 	},
+ 	[ID_MT7988] = {
+ 		.id = ID_MT7988,
++		.setup_tc = mt7530_setup_tc,
++		.setup_mdio = mt7530_setup_mdio,
++		.phylink_mac_ops = &mt753x_phylink_mac_ops,
+ 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
+ 		.phy_iac = MT7531_PHY_IAC,
+ 		.gmaccr = MT7530_GMACCR,
+@@ -3527,6 +3554,9 @@ const struct mt753x_info mt753x_table[] = {
+ 	},
+ 	[ID_EN7581] = {
+ 		.id = ID_EN7581,
++		.setup_tc = mt7530_setup_tc,
++		.setup_mdio = mt7530_setup_mdio,
++		.phylink_mac_ops = &mt753x_phylink_mac_ops,
+ 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
+ 		.phy_iac = MT7531_PHY_IAC,
+ 		.gmaccr = MT7530_GMACCR,
+@@ -3545,6 +3575,9 @@ const struct mt753x_info mt753x_table[] = {
+ 	},
+ 	[ID_AN7583] = {
+ 		.id = ID_AN7583,
++		.setup_tc = mt7530_setup_tc,
++		.setup_mdio = mt7530_setup_mdio,
++		.phylink_mac_ops = &mt753x_phylink_mac_ops,
+ 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
+ 		.phy_iac = MT7531_PHY_IAC,
+ 		.gmaccr = MT7530_GMACCR,
+@@ -3563,6 +3596,9 @@ const struct mt753x_info mt753x_table[] = {
+ 	},
+ 	[ID_EN7528] = {
+ 		.id = ID_EN7528,
++		.setup_tc = mt7530_setup_tc,
++		.setup_mdio = mt7530_setup_mdio,
++		.phylink_mac_ops = &mt753x_phylink_mac_ops,
+ 		.phy_iac = MT7531_PHY_IAC,
+ 		.gmaccr = MT7530_GMACCR,
+ 		.max_mtu = MT7530_MAX_MTU,
+@@ -3604,7 +3640,7 @@ mt7530_probe_common(struct mt7530_priv *priv)
+ 	priv->dev = dev;
+ 	priv->ds->priv = priv;
+ 	priv->ds->ops = &mt7530_switch_ops;
+-	priv->ds->phylink_mac_ops = &mt753x_phylink_mac_ops;
++	priv->ds->phylink_mac_ops = priv->info->phylink_mac_ops;
+ 	mutex_init(&priv->reg_mutex);
+ 	spin_lock_init(&priv->stats_lock);
+ 	INIT_DELAYED_WORK(&priv->stats_work, mt7530_stats_poll);
+diff --git a/drivers/net/dsa/mt7530.h b/drivers/net/dsa/mt7530.h
+index f326ca936f24..2c7fe588ebb6 100644
+--- a/drivers/net/dsa/mt7530.h
++++ b/drivers/net/dsa/mt7530.h
+@@ -858,8 +858,11 @@ struct mt753x_pcs {
+  * @tag_protocol:	CPU port tagging protocol
+  * @tag_len:		In-band CPU port tag length
+  * @cpu_vlan_egress:	VLAN egress mode of the CPU port
++ * @phylink_mac_ops:	MAC link management operations
+  * @lpi_capabilities:	Speeds with supported transmit LPI
+  * @pcs_ops:		Holding the pointer to the MAC PCS operations structure
++ * @setup_tc:		Optional hardware traffic control operations
++ * @setup_mdio:		Register the internal MDIO bus and its interrupt source
+  * @sw_setup:		Holding the handler to a device initialization
+  * @phy_read_c22:	Holding the way reading PHY port using C22
+  * @phy_write_c22:	Holding the way writing PHY port using C22
+@@ -879,9 +882,13 @@ struct mt753x_info {
+ 	u8 tag_len;
+ 	u8 cpu_vlan_egress;
+ 
++	const struct phylink_mac_ops *phylink_mac_ops;
+ 	unsigned long lpi_capabilities;
+ 	const struct phylink_pcs_ops *pcs_ops;
+ 
++	int (*setup_tc)(struct dsa_switch *ds, int port,
++			enum tc_setup_type type, void *type_data);
++	int (*setup_mdio)(struct mt7530_priv *priv);
+ 	int (*sw_setup)(struct dsa_switch *ds);
+ 	int (*phy_read_c22)(struct mt7530_priv *priv, int port, int regnum);
+ 	int (*phy_write_c22)(struct mt7530_priv *priv, int port, int regnum,
 
 -- 
 2.53.0
