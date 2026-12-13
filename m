@@ -1,45 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797150082;
-	b=yuoL2kUT2Pc73OcnaQAIyxltqJapiGgqieIKK5jMI/mMwL/6jldqBU29STDhYBzvC7vl
-	 nR58wo2Y0ww1VVu9zZsFVPtmQ5dDjnYZNC23CsxNcIRh0F/AZ5pic4NLZDkj3KRBrC1Pk
-	 LHEqhMmWcC1pzZ6bYcTJgCa4jPP9Mw1nAVmkr6rm0gTLkIRik0lkt+PXqhwC9pzA9iuLu
-	 BSoFku82GFTH0fPKpAv235s3eOtbkZ6u1sDg3zAUXPACUwG4XCtjoK/yplDCoNiB2uPhf
-	 p8fUvRhPwdlBbvAYcZIDl0eJ+WZQ/1tEVkVTdieHq14vRTrwvXrDmUwXoSn+gLInxXQ==
+	t=1797150090;
+	b=kIMijzR26exRCpubYabVGui07JFghrQWm4mFWyVWmohFFaam+Fn753EKIqgYvOpuDSUG
+	 f/dJvYLZ5Ugvuye92q6MaR2xIQFSPbSplIBIcpETgY00RfV6aZGyZNKC1kdRIVhZSTo5s
+	 kSQgx+2mkIaiyYm29iXI8UgcbsCUksxZJp3xX7xDROBBqMwPWqObu8CfWn9AIJSiQYaHZ
+	 QoJ3Z+BfMnPJlJtSxRBL2eBDcgenR8tgI/Zmeg1GkKIGnk87r3ZQeJSBAj/Rmw5SeML2/
+	 p8egHMaQA5n8yDmjGJ7xhHb+jCBtQrX2TUcHbkeP8cjYKD9ug/XK/t7lid7rOYgS53w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150090;
 	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
 	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=yN+26uDX+CxtEPOfEqq+NG7ifeJKmLcOMrPDa5sQJKc=;
-	b=LylDdBq0ihWIpDtuP+pWM1TUhhlADFYzAGXaZ62Ub61p8akB/wgldsKOBVRY0F4ltSQi
-	 QAQbLaMOkmIJPXZnOGLqEyXMl+4MjttkJAWeeMlYo/pU9+F5oowK66fR3eZbOCnSHm98M
-	 ZEzAi8SW7x6U/Kh+UEGs5SFDZb6iviSl0t5Tz6lr1IRmTsV1SldkTpe86vh4CTWhXxIZG
-	 VvJQBQtXGHQRJ+BF7g43LHqQLhqlRDWx8XGLXFNhKJNEuWSctKCJy67QUHye19+cGOIU1
-	 rbsi+ekqwpy2LrS0TMDyx2bIonZTmBY5yCHRVtkuZv6r7OtRMEY7IJM9A2d9VXluf5w==
+	bh=3vPLyZyhuXjXFu44j4P7n9DsPBri4L2cBSzrbfSZeC8=;
+	b=3HCvr0r7oORT3ivEDGg52zVopiqgq5iCdOooOKHDuEIbQvGB+yEX7uRXHJt6eHmcxW0g
+	 QC0DCIT3JiLAgDrCLIsOxThfs6PqlTtL7I3nUzFXF0Px88pow2O+HnP6opwxPcNL3FJ0d
+	 IbuCI1ZGLHFUTBD/a1t4HAmOcPLwrtw9v8Oy4cq39DIPpfqfJ0ItB1IsUQu0bAfEobW4J
+	 KrzSpA04DLGsGbkX95WmYn8Fxh+FAH1Y8fxisugoVzDr8zY4bUmHnij96dgYO3cYw0iFc
+	 naSKTBybe8234CKA2ArgMTvpLn7UqshSzz+DLV0A2/J7D3qZUaim5gaExYWydSfbuDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NTeghKcg;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="H4MkI6/J";
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F3E606A329;
-	Sun, 13 Dec 2026 08:21:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9F3E606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 158DB606A33C;
+	Sun, 13 Dec 2026 08:21:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 158DB606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NTeghKcg
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=H4MkI6/J
 Received: from [127.0.1.1] (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70b84214d;
-	Sun, 13 Dec 2026 16:21:16 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b842b57;
+	Sun, 13 Dec 2026 16:21:25 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Date: Sun, 13 Dec 2026 16:21:17 +0800
-Subject: [PATCH v2] serial: xilinx_uartps: register clk notifier after port
- setup
+Date: Sun, 13 Dec 2026 16:21:25 +0800
+Subject: [PATCH v2] i2c: cpm: request the IRQ after mapping the registers
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,109 +50,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-b118-v2-v2-1-d9883f7f5d4b@stu.pku.edu.cn>
-X-B4-Tracking: v=1; b=H4sIAHxVHmsC/zXMQQqDMBCF4avIrJvgJBpbV71HcaFmrEMhSmJEE
- e/eVOjyfzy+AwJ5pgB1doCnlQNPLoW6ZdCPrXuTYJsaVK4MKlSiQ7yLVQkskTqqyD5sDuk9exp
- 4u6RXk3rksEx+v+AVf+vfQCxKXWiJRlcGjUCxx9YNcWN6hiXK+RMl2Sh7B815nl/7uv5lowAAA
+Message-Id: <20261213-b182-v2-v2-1-3567d531b3d9@stu.pku.edu.cn>
+X-B4-Tracking: v=1; b=H4sIAIRVHmsC/z3MQQqDMBCF4avIrJvgTKTarnqP4iLVsQ6FKIkRR
+ XL3pi66/B+P74DAXjjAvTjA8ypBJpeDLgV0o3VvVtLnBirpioSkXtiQWknxcOtrtIyGLOT37Hm
+ Q7ZSebe5RwjL5/YRX/K1/ozRVTUZT01BtKoVqj9YNcRN+hCXq+RM191F3DtqU0hcT5DoZowAAA
  A==
-To: gregkh@linuxfoundation.org, jirislaby@kernel.org, michal.simek@amd.com, 
- linux-serial@vger.kernel.org
-Cc: kees+treewide@kernel.org, andriy.shevchenko@linux.intel.com, 
- soren.brinkmann@xilinx.com, jakub.turek@elsta.tech, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- stable@vger.kernel.org
+To: Jochen Friedrich <jochen@scram.de>, Andi Shyti <andi.shyti@kernel.org>, 
+ linuxppc-dev@lists.ozlabs.org, linux-i2c@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
 X-Mailer: b4 0.13.0
-X-HM-Tid: 0aa26e7defb603a1kunm7d519f5314afba
+X-HM-Tid: 0aa26e7e10b303a1kunm32395bba14afe6
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHh1LVk5JTxhPSkJNSRhLSlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQ08fVkIdSENOGRhJSUwYT1YeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=NTeghKcgSM95vnljtT5KG8nF5isGfq6f95epdWIQve2B9FQYwEl2VtakIn4U3/NQF4TfkpdY/o1+ZNDF0YIY53IvN1rI2VI68OsKT5mfd9WKWugBrbr08zK3q1DqvX6tdAROuCyUm9SBQA0T06M6AtXXCEJhFUZuppt/6XfdNnc=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=yN+26uDX+CxtEPOfEqq+NG7ifeJKmLcOMrPDa5sQJKc=;
+	b=H4MkI6/J34pgq7DKwQ+dwEL1LUvZ4svSDTKTg0wrIgRXm6jw2tqOC4xl9/5ifjYqnRjtjZk8vfl7V1d3vwa4f5b+mCiWH6dS9LAjOQaaPOyoyNprqEVfZoDBV9WGCofIkORlokFAYx7fNAgTTaIZ+ZLeggYZLjAzyECpZ2HiqGE=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=3vPLyZyhuXjXFu44j4P7n9DsPBri4L2cBSzrbfSZeC8=;
 	h=date:mime-version:subject:message-id:from;
 
-clk_notifier_register() can run the rate-change callback before
-cdns_uart->port is assigned, so a clock change in that window
-dereferences NULL in cdns_uart_clk_notifier_cb().  Register the notifier
-after the port is set up.
+cpm_i2c_setup() enables the interrupt before cpm->i2c_reg is assigned,
+and the handler dereferences that pointer.  Move request_irq() after
+the register setup.
 
-Fixes: c4b0510cc157 ("tty: xuartps: Dynamically adjust to input frequency changes")
+Fixes: 61045dbe9d8d ("i2c: Add support for I2C bus on Freescale CPM1/CPM2 controllers")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Register the clock notifier only after the uart_port is set up.
+Request the I2C interrupt after the register mappings are initialized.
 ---
- drivers/tty/serial/xilinx_uartps.c | 24 ++++++++++--------------
- 1 file changed, 10 insertions(+), 14 deletions(-)
+ drivers/i2c/busses/i2c-cpm.c | 23 +++++++++--------------
+ 1 file changed, 9 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/tty/serial/xilinx_uartps.c b/drivers/tty/serial/xilinx_uartps.c
-index e8c4b1fa7658..420d784edb58 100644
---- a/drivers/tty/serial/xilinx_uartps.c
-+++ b/drivers/tty/serial/xilinx_uartps.c
-@@ -1748,13 +1748,6 @@ static int cdns_uart_probe(struct platform_device *pdev)
- 		goto err_out_clk_disable;
+diff --git a/drivers/i2c/busses/i2c-cpm.c b/drivers/i2c/busses/i2c-cpm.c
+index 2cb6a233d313..4ccc5dd79ef2 100644
+--- a/drivers/i2c/busses/i2c-cpm.c
++++ b/drivers/i2c/busses/i2c-cpm.c
+@@ -438,18 +438,10 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
+ 	if (!cpm->irq)
+ 		return -EINVAL;
+ 
+-	/* Install interrupt handler. */
+-	ret = request_irq(cpm->irq, cpm_i2c_interrupt, 0, "cpm_i2c",
+-			  &cpm->adap);
+-	if (ret)
+-		return ret;
+-
+ 	/* I2C parameter RAM */
+ 	i2c_base = of_iomap(ofdev->dev.of_node, 1);
+-	if (i2c_base == NULL) {
+-		ret = -EINVAL;
+-		goto out_irq;
+-	}
++	if (!i2c_base)
++		return -EINVAL;
+ 
+ 	if (of_device_is_compatible(ofdev->dev.of_node, "fsl,cpm1-i2c")) {
+ 
+@@ -478,8 +470,7 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
+ 
+ 	} else {
+ 		iounmap(i2c_base);
+-		ret = -EINVAL;
+-		goto out_irq;
++		return -EINVAL;
  	}
  
--#ifdef CONFIG_COMMON_CLK
--	cdns_uart_data->clk_rate_change_nb.notifier_call =
--			cdns_uart_clk_notifier_cb;
--	if (clk_notifier_register(cdns_uart_data->uartclk,
--				&cdns_uart_data->clk_rate_change_nb))
--		dev_warn(&pdev->dev, "Unable to register clock notifier.\n");
--#endif
+ 	/* I2C control/status registers */
+@@ -576,6 +567,12 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
+ 	out_8(&cpm->i2c_reg->i2cmr, 0);
+ 	out_8(&cpm->i2c_reg->i2cer, 0xff);
  
- 	/* At this point, we've got an empty uart_port struct, initialize it */
- 	spin_lock_init(&port->lock);
-@@ -1786,14 +1779,14 @@ static int cdns_uart_probe(struct platform_device *pdev)
- 
- 	rc = uart_get_rs485_mode(port);
- 	if (rc)
--		goto err_out_clk_notifier;
-+		goto err_out_clk_disable;
- 
- 	cdns_uart_data->gpiod_rts = devm_gpiod_get_optional(&pdev->dev, "rts",
- 							    GPIOD_OUT_LOW);
- 	if (IS_ERR(cdns_uart_data->gpiod_rts)) {
- 		rc = PTR_ERR(cdns_uart_data->gpiod_rts);
- 		dev_err(port->dev, "xuartps: devm_gpiod_get_optional failed\n");
--		goto err_out_clk_notifier;
-+		goto err_out_clk_disable;
- 	}
- 
- 	pm_runtime_use_autosuspend(&pdev->dev);
-@@ -1824,6 +1817,14 @@ static int cdns_uart_probe(struct platform_device *pdev)
- 		goto err_out_pm_disable;
- 	}
- 
-+#ifdef CONFIG_COMMON_CLK
-+	cdns_uart_data->clk_rate_change_nb.notifier_call =
-+			cdns_uart_clk_notifier_cb;
-+	if (clk_notifier_register(cdns_uart_data->uartclk,
-+				  &cdns_uart_data->clk_rate_change_nb))
-+		dev_warn(&pdev->dev, "Unable to register clock notifier.\n");
-+#endif
++	/* Install interrupt handler. */
++	ret = request_irq(cpm->irq, cpm_i2c_interrupt, 0, "cpm_i2c",
++			  &cpm->adap);
++	if (ret)
++		goto out_muram;
 +
- #ifdef CONFIG_SERIAL_XILINX_PS_UART_CONSOLE
- 	/* This is not port which is used for console that's why clean it up */
- 	if (console_port == port &&
-@@ -1844,11 +1845,6 @@ static int cdns_uart_probe(struct platform_device *pdev)
- 	pm_runtime_disable(&pdev->dev);
- 	pm_runtime_set_suspended(&pdev->dev);
- 	pm_runtime_dont_use_autosuspend(&pdev->dev);
--err_out_clk_notifier:
--#ifdef CONFIG_COMMON_CLK
--	clk_notifier_unregister(cdns_uart_data->uartclk,
--			&cdns_uart_data->clk_rate_change_nb);
--#endif
- err_out_clk_disable:
- 	clk_disable_unprepare(cdns_uart_data->uartclk);
- err_out_clk_dis_pclk:
+ 	return 0;
+ 
+ out_muram:
+@@ -595,8 +592,6 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
+ 		iounmap(cpm->i2c_ram);
+ 	if (cpm->version == 2)
+ 		cpm_muram_free(cpm->i2c_addr);
+-out_irq:
+-	free_irq(cpm->irq, &cpm->adap);
+ 	return ret;
+ }
+ 
 
 ---
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261212-b118-v2-151ebe7ed9d0
+base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
+change-id: 20261212-b182-v2-ef9d71ae132a
 
 Best regards,
 -- 
