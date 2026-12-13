@@ -1,108 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797157400;
-	b=RunMK31eeK9wlaegqVFaKSm8FAio5YYkddqwPlYgJ7y/c1XWID/wt7sRGfRywL/1h5Yw
-	 TR/66EplvF4V3hVug93Phiiuk46gALvAf3/b5t7VyBuvmjOxQ5KRSn8G47IBD/3anKhiI
-	 Nu/21Tnq9MO/QnGkbD7l346aCJUgRDUYpG5mQ8hEMmMol7VC0jEtQ62jyTZsCVclGuM9I
-	 wQ81gEO8NqJy3pXWRItV9hzRuE5+yc0f3n5MkqUh0EOM89YOZuUPsak+S6plP82H/DbT0
-	 36whJhgI2DU71hLEWNGCYnjKmmgHRhY3YoEwsNsy6Gp8KvsHC7tKVMORYhnMiEA7sCQ==
+	t=1797157509;
+	b=ulSHFymidSdr6UT/TBfKkrdKydnbf+Z48zeHotBHOnnYYD8/x6cmWKMEsYU4g3lKAemQ
+	 Ps42LtKCZRlH6Q8W8xCNoFyQrdQiZaV/e5fdLrBd6rYVqDz3IojibqpAgd51JNFWCzZGK
+	 lVoIXOkuEgjc3h9BTM6nlr3C87lOsrmhkbVXcl3gIC1bKpVkwITCDaMc04/QphUUCzq8S
+	 7gW2qEaQDpt9XTBLOWRVZxwuU8HuwM4fO6Zs/FlIDY8qGiwCP6NlM1RATr3GoxGvlIG6A
+	 qF0GHEFWHYTEihrLZdQ78F+2OFCFpdAfZMAleQQKv7jKAIeXYvNEurNEzCZHCEjiKWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797157400;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/mVcAe+1Wrqtvm51nINUOaip6Dldv+T4lpC0ILvOt2w=;
-	b=yo2VSTZ6778WYweaKhjq1PWDQdDL17dsUh3X/xD8utWEA36s/T1U3OoPiiaNXY8vzu+o
-	 HgQ2xLbe+MmL24qXkMbGCHj8oT78BQLHISCx3P100mulu7q+td7o77MhXAZ+BVtKplNXl
-	 hW9IlZImnbyTtq3MTWMGdFeFPSewQg+rbbeqvDcmMXdvV7tPY4M+Kc79h3DDq/tLEMOzn
-	 hN0sGIep87T5wFwDG3RffXqBjqjZZVXhkLlziea/6XGOftQM/7iIuGK2Q5yhbkxwQOX5m
-	 foQOpwn0YuLXy93Wa0rkmRmc309L6wLPgEFdolftrLCkmiT0J04qgb6bp6Z2adwVyhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797157509;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=XbZoeHZocDpOMax5x2HgfdQdSryRPRq8nDyyMmkizXc=;
+	b=PzTxGHu78PsP64Iu8aOx2N+k9DVsyGG8IcFLi0CRuSl/8YmGO2dE/u0qpEiA2dtofysO
+	 7y7XWyCW/oCIW88O24+ft7fxjy16DKPHrOBkM0BygZpujKCXtPT653CO0RlUsjNerzLtl
+	 Ygph5yN3Fn+xt25S6wu0h4ZLr72Y/jVFHLJaI7QsyWvPXfSC6RRdU+JwNLlJ8gFZK34W9
+	 UCNnOaM8bpVxQ+0EhhZYY7wNdD7n6HtCJpxe2H5mVPvRPXvxJU2aQUFnwhSk4GijhXA+/
+	 kyJ4s4n6GeVRdwLVnW4HlM9lteg3xQpqwph6jrT+TkGK5ayKHX0P9QVxcgR7X9qrXHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="cTbqX+/S";
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HqKwOOIs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48AAA606A688
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 10:23:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48AAA606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60982606A31D;
+	Sun, 13 Dec 2026 10:25:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cTbqX+/S
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4c84abcb549so1637281f8f.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 02:23:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797157397; x=1797762197; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/mVcAe+1Wrqtvm51nINUOaip6Dldv+T4lpC0ILvOt2w=;
-        b=cTbqX+/SpmGd2LOsbeY3hf/JhA1PpPJuyHfpQybuaSdQcxHS5mxBK8eD8gXb720dfO
-         /zIoem0Hbu5XKXoQVrX7+Of27hqMJC9w2oTNg86UZ1nlFg35yOLiAqQETjANff+2ajFg
-         PXf/z4jIpuX0goQhjaIhXWl8E4kOHOgX3MYXDT0PWlnmwgSH7vECeCKU94DVSKa0p+Gb
-         7os/AAZqRjopWiNpkZeivwqDYPF8ZOa81ix2L4/2+dr8xPz8bukoElMcaRuRRqZsI+6D
-         QgHirX6JGznuVUR4fkB/nFBfn5VpdCWnc05rZfeXqGyY3v4SsUPsWxbKptFXZh0vAhF/
-         UUOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797157397; x=1797762197;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/mVcAe+1Wrqtvm51nINUOaip6Dldv+T4lpC0ILvOt2w=;
-        b=r/E2qxjjSQI7z91ZaQwvERrx63+SYYNv4GRFhWkKmAad/4vHukE/k1z8yNJjv04dco
-         6NDssMwcWyd2IM0qpu1r6d4nFOBkXGSbcvKi3Zv42O/5SyG7IrHfRSlYN0A3IGqeLYw6
-         SccxLCl4MAmKYxet/23bIj8GXnDsFEPWLiWNiThjNu7BE/xu4KVhFiVcc7mJsUOOrVp1
-         0XUIlnF8J/Nhl0JPaD+vPK1DIt7XhQyfLdG2qCbB/P55P+svYHfemIrH1+XGxDIX/1on
-         83ofseYnvjtLAlC4yb/xbUuC60v/vgQeGXY4IfD6ZDg1UAIIyHHsHSZQit9TPFAeq0nm
-         Iiag==
-X-Forwarded-Encrypted: i=1; AL+hErF2Uw9uXwFTJyN3Am12ize72VMyvyw0huJ23U88RxPO/2Xxf9g4C5CdqZIACGsRdgyVRGlgCiZFG4H4wGk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLYRn5cYvRSVc3VzVQInEUW60A/yH4K6QRPP7cysqccVQtPOI/
-	wImG5+IxmoPMe9qjjDI19mqs1rkZYDson5F8znmeG6/0bLSYGeVSGQn7
-X-Gm-Gg: AZFdTZf0wQt1Y1RqkBxw7amcZbiZNB7kpKl0BJXWpwTFKtwUJoZFwTRw+4QB/rUZq7s
-	sbWnBVeZ1iKn7OEKlMc7uKPFJoTM71tQ5CQLe8492Y8S5W6fEoBMrA6FaeduvPL4eBqY9GnFTix
-	rSWWtoJSGMnWftgujciDK8FkX6Vx9NOMsl44yNzpEXKjDfQAbKaSHFubwmQGycb1bgDrjPr4GPC
-	EyN4sM9NN+n+jP+GsI9PhXvEcn+0enSfKWzzB1nbTIY9AZb1qYwXfhOroAlyDxur/Mhh3WmKbHC
-	xwQ3kx+4ONsW0iJ3YHTjt7eYzBNiTkYail0HsGbFmPlRZbbInLugkIi66hokjhtY8EDz/SHiPw4
-	qK+mXeMb5qDr58XAbtUxXgRFAaCJZ1mX5udva/0XUmbjPMwueRL1t7Jii7YOH1bpcggFDvLlfIN
-	8Nk3APznlV+qUzQH+vHu+lFIiSGuDuuR0Vx+sXTvhq+A+GwYnlUaWsLBszFpBnE4LC7FGfiDVEJ
-	IZBJgNLmIilxC6aDfGsnLlj5bXMiBmkCQBwQLyPSR6tbbr1UgnDhn83H95ooF76iErlmsDdBMEQ
-	csQ+u9MNm8EwVAPOidqsfBFMuyTbIDNwvoPPsel5sfObktKCIOoDaft7nJu637sTlP9efjTFLmj
-	J4VMhcGJHnR0=
-X-Received: by 2002:a05:6000:1a86:b0:4a6:9f2f:4153 with SMTP id ffacd0b85a97d-4e4e23bf784mr6033916f8f.1.1797157397285;
-        Sun, 13 Dec 2026 02:23:17 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261738sm3016075f8f.52.2026.12.13.02.23.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:23:16 -0800 (PST)
-Date: Sun, 13 Dec 2026 10:23:15 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Zhengyi Zhang via B4 Relay
- <devnull+zhang.zhengyi.b1.s.mail.nagoya-u.ac.jp@kernel.org>
-Cc: zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp, Masami Hiramatsu
- <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Peter Zijlstra
- <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
- <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
- <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin"
- <hpa@zytor.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
- <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard
- Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil
- Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
- Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH 0/2] uprobes/x86: Emulate ENDBR as NOP
-Message-ID: <20261213102315.73cf36b3@pumpkin>
-In-Reply-To: <20261213-uprobe-endbr-v1-0-fc7927b91c41@s.mail.nagoya-u.ac.jp>
-References: <20261213-uprobe-endbr-v1-0-fc7927b91c41@s.mail.nagoya-u.ac.jp>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HqKwOOIs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D9521F00936;
+	Sun, 13 Dec 2026 10:25:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797157509;
+	bh=XbZoeHZocDpOMax5x2HgfdQdSryRPRq8nDyyMmkizXc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=HqKwOOIsAjRzD+V/RYSFP5RyaJAe98ldqGOo0RZe3Qgwv0Blw/a8lZQNicG9Ll4Fw
+	 7RYMbtpSIiM3bIO8nWpAZwwsguwBRIyxypTld5ZNKHLgyU+q75j2l5xvAxk9WxQxkJ
+	 ggfdthGIOKs7/w1YfRux38x6HE9RpxVtcP3z089BfNk+S0JOx0cLOZytC75q8bKPLu
+	 q4zPKwXOJIDDkkZQo26GbsqPw3BMlwekvMi1K5+mBgz9FwNkPr/DFz48Pg5MgJe7gz
+	 YVbsV8U+XwEXJrGkMQVdKS3aq3MXUm6hTmLmlHO/Ac6ZvdyMYBJtI4HhJ/42jsxnxf
+	 Fb+pgJeg2YKHQ==
+Subject: Re: [PATCH net v2] octeontx2-af: mcs: validate ctrlpktrule index,
+ type, and ownership
+From: netdev-bot+sashiko@kernel.org
+To: zihengw03@163.com
+Cc: sgoutham@marvell.com, rkannoth@marvell.com, gakula@marvell.com,
+ sbhatta@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Sun, 13 Dec 2026 10:25:07 +0000
+Message-ID: <179715750780.3136.4916792940106043374@kernel.org>
+In-Reply-To: <20261209100339.2310082-1-zihengw03@163.com>
+References: <20261209100339.2310082-1-zihengw03@163.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,78 +64,170 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Sun, 13 Dec 2026 08:02:18 +0900
-Zhengyi Zhang via B4 Relay <devnull+zhang.zhengyi.b1.s.mail.nagoya-u.ac.jp@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-> On distributions that build user space with -fcf-protection (Fedora,
-> Ubuntu), almost every function starts with ENDBR64, so a uprobe on a
-> function entry single-steps ENDBR64 out of line on every hit. Commit
-> e7ed9d9bd037 ("uprobes/x86: Emulate push insns for uprobe on x86")
-> emulated push because it was the typical first instruction of a
-> function; with ENDBR64 in front, that emulation no longer applies at
-> function entries. The uprobe trigger benchmarks do not show the cost,
-> because their targets are built with __nocf_check since commit
-> af8d27bf15c8 ("selftests/bpf: Mark uprobe trigger functions with
-> nocf_check attribute").
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
 
-Did you consider detecting the ENDBR when adding the uprobe itself?
-If there put the actual trap on the following instruction.
-That ought to be a lot simpler and will work if/when the kernel supports
-user space IBT.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-I guess Fedora wants anything it builds to still work if/when the kernel
-supports userspace IBT.
+- [High] The ownership and per-type range checks this patch adds to
+  mcs_ctrlpktrule_write() do not stop one function from overwriting…
 
-David
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but it is the same
+  bug the patch fixes in mcs_free_ctrlpktrule(), sitting in the general…
 
-> 
-> Patch 1 emulates ENDBR64 and ENDBR32 like a NOP. This is valid as long
-> as the kernel does not support indirect branch tracking for user space;
-> the comment in the patch says what has to change if it ever does.
-> 
-> Patch 2 adds uprobe-endbr and uretprobe-endbr to the trigger benchmarks.
-> Patch 1 does not depend on it and can be applied on its own.
-> 
-> In a KVM guest on an i5-1240P host, uprobe-endbr goes from 0.38 to
-> 3.15 M/s and uretprobe-endbr from 0.34 to 2.03 M/s, the same as the
-> -nop targets; patch 1 has the table and a bare-metal comparison.
-> 
-> Other testing, in the same guest:
-> - The uprobe-related BPF selftests (attach_probe, uprobe,
->   uprobe_autoattach, uprobe_multi_test, uprobe_syscall, uretprobe_stack,
->   usdt) pass on a lockdep kernel; uretprobe_shadow_stack is skipped
->   because the guest has no CET.
-> - A tracefs uprobe on a function starting with ENDBR32 in a 32-bit task,
->   and on one starting with ENDBR64 in a 64-bit task: 2.9-4.6 and
->   2.7-4.5 us per probed call before, 0.42-0.64 and 0.38-0.40 us after.
->   Every hit is counted, and every call, direct or through a function
->   pointer, returns the right value.
-> Not tested: the patched kernel on bare metal.
-> 
-> Of the FUNC symbols in the Ubuntu 24.04 and Fedora 42 base images, 100%
-> and 98.6% start with ENDBR64.
-> 
-> An AI assistant (Claude Opus 5.5) drafted the patches and changelogs and
-> ran the tests; I reviewed and revised everything.
-> 
-> Based on tip/perf/core (9ab83cacdf).
-> 
-> ---
-> Zhengyi Zhang (2):
->       uprobes/x86: Emulate ENDBR as NOP
->       selftests/bpf: Add uprobe trigger benchmarks on ENDBR64
-> 
->  arch/x86/kernel/uprobes.c                          | 30 +++++++++++++++++++++-
->  tools/testing/selftests/bpf/bench.c                |  4 +++
->  tools/testing/selftests/bpf/benchs/bench_trigger.c | 30 ++++++++++++++++++++++
->  .../selftests/bpf/benchs/run_bench_uprobes.sh      |  3 ++-
->  4 files changed, 65 insertions(+), 2 deletions(-)
-> ---
-> base-commit: 9ab83cacdf4ce4e00c2240dd2e748166f6132b89
-> change-id: 20261213-uprobe-endbr-6232f24e0596
-> 
-> Best regards,
+--
 
+octeontx2-af: mcs: validate ctrlpktrule index, type, and ownership
+
+This patch hardens the MCS control packet rule mailbox handlers. It
+snapshots request fields with READ_ONCE(), rejects unknown rule types and
+limits allocations to the per-type slot range. It also adds bounds and
+ownership checks to the free and write paths, and the write path now
+takes rvu->rsrc_lock.
+
+> diff --git a/drivers/net/ethernet/marvell/octeontx2/af/mcs.c b/drivers/net/ethernet/marvell/octeontx2/af/mcs.c
+> index 6784c0a6be547..c0086fc5a955b 100644
+> --- a/drivers/net/ethernet/marvell/octeontx2/af/mcs.c
+> +++ b/drivers/net/ethernet/marvell/octeontx2/af/mcs.c
+
+[ ... ]
+
+> @@ -601,97 +606,133 @@ int mcs_free_ctrlpktrule(struct mcs *mcs, struct mcs_free_ctrl_pkt_rule_req *req
+>  		return 0;
+>  	}
+>  
+> -	rc = mcs_free_rsrc(&map->ctrlpktrule, map->ctrlpktrule2pf_map, req->rule_idx, pcifunc);
+> +	if (rule_idx >= map->ctrlpktrule.max)
+> +		return -EINVAL;
+> +
+> +	rc = mcs_free_rsrc(&map->ctrlpktrule, map->ctrlpktrule2pf_map, rule_idx, pcifunc);
+> +	if (rc)
+> +		return rc;
+> +
+>  	dis = mcs_reg_read(mcs, reg);
+> -	dis &= ~BIT_ULL(req->rule_idx);
+> +	dis &= ~BIT_ULL(rule_idx);
+>  	mcs_reg_write(mcs, reg, dis);
+>  
+> -	return rc;
+> +	return 0;
+>  }
+
+[Severity: High]
+This isn't a bug introduced by this patch, but the pattern fixed here
+still exists in rvu_mbox_handler_mcs_free_resources() in mcs_rvu_if.c:
+
+drivers/net/ethernet/marvell/octeontx2/af/mcs_rvu_if.c:rvu_mbox_handler_mcs_free_resources() {
+    ...
+	case MCS_RSRC_TYPE_FLOWID:
+		rc = mcs_free_rsrc(&map->flow_ids, map->flowid2pf_map, req->rsrc_id, pcifunc);
+		mcs_ena_dis_flowid_entry(mcs, req->rsrc_id, req->dir, false);
+		break;
+	case MCS_RSRC_TYPE_SECY:
+		rc =  mcs_free_rsrc(&map->secy, map->secy2pf_map, req->rsrc_id, pcifunc);
+		mcs_clear_secy_plcy(mcs, req->rsrc_id, req->dir);
+		break;
+    ...
+}
+
+req->rsrc_id is a u8 taken from the mailbox. mcs_free_rsrc() uses it to
+index pf_map[rsrc_id] without a bounds check. flowid2pf_map, secy2pf_map
+and sc2pf_map have 128 entries on CN10K-B and 64 on CNF10K-B.
+
+Can an rsrc_id above the table size read past the end of the *2pf_map
+array? If the out-of-bounds u16 happens to equal pcifunc, mcs_free_rsrc()
+would also clear a bit past the end of the bitmap and store zero to
+pf_map[rsrc_id].
+
+rc is never checked, so the hardware teardown runs even when
+mcs_free_rsrc() returns -EINVAL. Could a PF or VF pass another function's
+rsrc_id and disable its TCAM flow entry, clear its SecY policy, or
+disable its RX SC CAM entry?
+
+The other write handlers in the same file have no bounds or ownership
+checks either. rvu_mbox_handler_mcs_flowid_entry_write() still has:
+
+	/* TODO validate the flowid */
+	mcs_flowid_entry_write(mcs, req->data, req->mask,
+			       req->flow_id, req->dir);
+
+The same goes for the mcs_flowid_ena_entry, mcs_sa_plcy_write,
+mcs_secy_plcy_write, mcs_rx_sc_cam_write and mcs_tx_sc_sa_map_write
+handlers. The last one writes mcs->tx_sa_active[req->sc_id] with an
+unchecked index.
+
+Since this patch is tagged for stable as MCS mailbox hardening, should
+these paths be covered too?
+
+[ ... ]
+
+>  	case MCS_CTRL_PKT_RULE_TYPE_RANGE:
+> -		if (!(req->data0 & BIT_ULL(40)) || !(req->data1 & BIT_ULL(40)))
+> +		if (rule_idx < MCS_CTRLPKT_DA_RANGE_RULE_OFFSET ||
+> +		    rule_idx >= MCS_CTRLPKT_DA_RANGE_RULE_OFFSET +
+> +				MCS_CTRLPKT_DA_RANGE_RULE_MAX)
+> +			return -EINVAL;
+> +		if (!(data0 & BIT_ULL(40)) || !(data1 & BIT_ULL(40)))
+>  			return -EINVAL;
+>  
+> -		idx = req->rule_idx - MCS_CTRLPKT_DA_RANGE_RULE_OFFSET;
+> -		if (req->dir == MCS_RX) {
+> +		idx = rule_idx - MCS_CTRLPKT_DA_RANGE_RULE_OFFSET;
+> +		if (dir == MCS_RX) {
+>  			reg = MCSX_PEX_RX_SLAVE_RULE_DA_RANGE_MINX(idx);
+> -			mcs_reg_write(mcs, reg, req->data0 & GENMASK_ULL(47, 0));
+> +			mcs_reg_write(mcs, reg, data0 & GENMASK_ULL(47, 0));
+>  			reg = MCSX_PEX_RX_SLAVE_RULE_DA_RANGE_MAXX(idx);
+> -			mcs_reg_write(mcs, reg, req->data1 & GENMASK_ULL(47, 0));
+> +			mcs_reg_write(mcs, reg, data1 & GENMASK_ULL(47, 0));
+
+[Severity: High]
+Do the new ownership and range checks stop one function from writing
+another rule's registers here? In mcs_reg.h the DA_RANGE macros step 8
+bytes per rule, but the MAX base is only 8 bytes after the MIN base:
+
+#define MCSX_PEX_RX_SLAVE_RULE_DA_RANGE_MINX(a) ({	\
+	...
+	offset = 0x4040ull;				\
+	...
+	offset += (a) * 0x8ull;				\
+
+#define MCSX_PEX_RX_SLAVE_RULE_DA_RANGE_MAXX(a) ({	\
+	...
+	offset = 0x4048ull;				\
+	...
+	offset += (a) * 0x8ull;				\
+
+This makes DA_RANGE_MINX(1) the same address as DA_RANGE_MAXX(0).
+
+The COMBO macros (MIN 0x4080, MAX 0x4088, ET 0x4090) overlap in the same
+way:
+
+  COMBO_MINX(1) == COMBO_MAXX(0)
+  COMBO_MINX(2) == COMBO_ETX(0)
+
+The CNF10K-B offsets and the TX macros use the same layout.
+
+Say PF A owns RANGE rule 16 and PF B owns RANGE rule 17, which is just the
+second allocation from offset 16. A write from PF B passes the new checks.
+Its DA_RANGE_MINX(1) write would then land on rule 16's MAX register.
+Would that overwrite PF A's upper bound while rule 16 is still enabled?
+
+The real registers for RANGE rules 17-19 and COMBO rules 21-23 also seem
+to never get programmed, but their enable bits still get set.
+
+The commit message says the old code allowed "overwriting another rule's
+registers". For that to be fixed, does the per-rule stride also need to
+change (for example 0x10 for DA_RANGE and 0x18 for COMBO, checked against
+the hardware manual)?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209100339.2310082-1-zihengw03%40163.com
