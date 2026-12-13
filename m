@@ -1,116 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797160949;
-	b=T7BmkBx+KR4hkfNwiFsO7bjnIcaUHA9z2llgcgO9brxZxq5TzFjFDUygeL9Dy+o/mnN6
-	 BcxCFoxI5BGyFRWuk5LpydqGqTFyyrjHhDfPC8ON1YbWaDVssbxezC4z50TnMza2NayB8
-	 7g9zF+IGZiCt4VS7XPKxV+0a6pNKZga8hs+XNUcxiHAe8UGn2EmysOVnuiyETjPUXf7nh
-	 fbysK2QKhAJIOzEM0zrEKtr1/xEqbq9HLFyyxF9wNKv2n93WLC4cJ+WycWT9R/ZA8FDN7
-	 4e5CzAyjed7ukfg0Ncrjf4XJtogz5rrYWG/NJKY5jyLqO1iMytZzWIi8niCf6wyNB0w==
+	t=1797161010;
+	b=BcovJDYo2Vjdy4Exn3moUvgDUT4jKc2jD66C1wgYyXbejDONMCbTONdJLVG9ISN7UCSA
+	 keR9PmqCflAmOQ4Wvz8ewKCQmctlYhvTKaqsmtAfHwc26VHiLKZt1uySiz7uDM/iD5S0b
+	 Qi/hGGaT0lq89QjIg2Cd5wi34jc02s9TKTyaDKUaun3u7BFMxkLk1Zh0bFXo2ytAa9flD
+	 /R+bWO8GozDrvt6E1hx2i/5yp6lNk0B5C+8rP9goN7yAEEpYSmf4jf55PpQBPDPL4UDtl
+	 xYZoZRhcYzBdc2bQozBJXtmomz7d5W4nudaLzivsj8/t2BcfB8FhDO7gzJRn5CSH0+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797160949;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hdpbk6zm4Yx7KSuSCQ6CHQKwROGm43G0r4dUM/KvUPU=;
-	b=JqVojrUOREz9opdGFCo4YNqsFMegy1VobCxO+t8d/DSUNUAG0p40bVNmv9218qZ/tVLo
-	 G1vqdgyBJzNjl8yt1YR2bl9f6Yhp1zREklSp3V5oxKEQWV3G6x7TRssrvWvutu1qwg/uU
-	 D4yijt4h5jtKeIvOctxm3jREYJR97vrQH00P3mEUtZjUIjcV9C/OUiFXw6QWOqe/LRwhD
-	 AY0wmeWMgyHrvQgEVKIVsAZ0r/h+8RDiVj2h/efBmvPIhigI4EW6wrwEAxe1oM95jxdlX
-	 JRVPJ6tkFxfmJDnvLO51NLW8Pu/C3/OIJPY0pQywpNnXZWHcyalU3SOiWf3odz6kMaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797161010;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7LpSRl6l2ZhDxdIQBk6oWtuFvS9oW/Go8K7WeddqCcM=;
+	b=dXUU5FMjQtKm8ADRZ+yc0lReyImO56Y/HH2s8jIbvw+BDqYeBs0ouKtVaMr9Zv2Dv5Jf
+	 Zb2Wc26JpnGsC0wVoOK4MlE+E/BU/YMU26ff0JkQdqYmhftHDrcmllHI+J8CSCytUfXC/
+	 Cia5GHdq+zi9I3KkqwWnHLBITxevlKKrGIvH9TJ0OjFB1VkgxpakCUcuTCeWAkFYk+jDQ
+	 Jvmyl9/reC8z9FD4wHBM5SlwOSBuzd8dQNGzQIMUKrQEph0kSlaQShQWrkH49P6WWmGqf
+	 vxmrDHE9aRHm8N8oAyvaK7NGVVsI1Xp0pRcKHjgkoALSxSFYQ8rMa+RI9U725p4d2tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="J/Wubo/y";
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9Kor7yN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A445E606A329
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 11:22:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A445E606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 421CC606A31D;
+	Sun, 13 Dec 2026 11:23:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J/Wubo/y
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-170135e43c7so4481816c88.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 03:22:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797160948; x=1797765748; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hdpbk6zm4Yx7KSuSCQ6CHQKwROGm43G0r4dUM/KvUPU=;
-        b=J/Wubo/yG2+h5WOcu0RURbCH+T9dnfcI5clBkhid4zowFRlJfiLXmDsHSKT6NM0DUJ
-         Ewx+oO8Ru/LWKyKVDvidutEQI39Wn+ONYHPv3U3zWR2dD0tw0otzyxVVT6RjUsm3ojdi
-         J1DL+z65t6fuGvRP4zqT/ipf7w5Ee0LysnFTgz+3Y7i2aSuwmxmJW4yO+iIWCcZuxwXZ
-         0F42Ss+LZjIUEJfBV9vSOfCxD3JZuUO1s+Z6qGhcoYLvOZUnv2aKwlLqQnYyzTMooo+Y
-         jKgQwGK0tcHPhNr9xy2d1VE/PUkqVjVjtmHo2ow2MRk0iLAdlyKJi5Mcuhb6uKUh3mAa
-         FEsg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797160948; x=1797765748;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hdpbk6zm4Yx7KSuSCQ6CHQKwROGm43G0r4dUM/KvUPU=;
-        b=EnujqhP07+gmSCfRs3yQjtDIY4sVFiTvpbwau/OQFHRwpqGhzPqhTlV9tYMLroE5SC
-         lPr5l0Fch75It6IM30jWUwjHyEFZHNCExwM7zBS0DU4qV221Y+rwr3VEvCdV70lg/pEW
-         5u9apyerFZQP8b353nalqMj8i2l3GsKJhVMGg8GGvc3TPx530QqR3S8fbQNWHV2Ajtxy
-         iMxgq1PTfkPL3n8xmNVjxwQm5cfo8B3z/iPjw7vENuKiMdYzaPronwcCRAgibJ3LVbxD
-         Hvmo0wj1p49TPCheaZRZZeeBlAD4nAJJvOibpJdqq6nmMo4QnZKEzNIvbkHC5PoHC62+
-         ThYw==
-X-Forwarded-Encrypted: i=1; AL+hErHsGtj1XCZ/n3fwxaH+E53Hyk4isVPwFLMxUShoscBPQOhmO8s9SJVrpcSbxOtufRxiY3Vn8RJaoitx+Rk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+2f2z/50UaRlJXzd4ilJ3Q8LWQzi+IyoTNNLbhV/QV7tCw5fsk
-	ff0zC1OiZcGYpzb77QX2NnyfqOSCap1YSt6X2DfPB+8DqqEKl0BBDjw+
-X-Gm-Gg: AZFdTZfVAgo+mKEqvyKLSD43SPj53I5qYorpNc+J/k7Ax4r05v5tmHGSpdSdm11Sm6u
-	W8drCGzNmMSQzdNAfHGo9Uh3RtbR0h0XQasVolAxV/mJeEmsWNL2YJ9ORlh9NtnMZaL8PedOiSN
-	W21OCYE+atbeDQ+DFlZKY32juCrlZanw7biU67L1eSRnCM/VLlMcB/jishpzuDB+Hf9/CJZ6JKf
-	IHef9DO6cZWVDihrF6G4Fy2rb3nxv+aiUeAj5QwsGqDWB1G84OwHvkPxrh4tbEQwY8FHyapCWUJ
-	Rua4HdrkpLahVklgqTFbvcjgClOqedNCTNyNk8NCgNtJL3tcQxxC0U07wwWNiuzJz3sq3uOlBom
-	SHmQ2C/TgxpfdX2hlHohLTlg7FRX6jhcSLNdDTvSpD1ZGejloCSAGe1L6AfM88s4wJVTWjKl83q
-	pvbDh+bXxAFpEByddLl6Z1sd4wlBTtfoz6fceckAhlXqMa59Tj+FyiRhhDeZQlUnvv24GqQAKII
-	aKkQgRTTcGlB4o6mIvgSlIA7BJhi0Qnpz0t45Bkiv8mhLK+8QavWr8ob9SbJap8m1w9EumDfQLY
-	vKDhuL170hUVLFtrm0ApXcei0Gf1vYHXf0Q0SJJhPnL/FizPsgch4A==
-X-Received: by 2002:a05:7023:c9da:20b0:1b3:b8a2:825d with SMTP id a92af1059eb24-1b6250e57admr2596606c88.3.1797160947629;
-        Sun, 13 Dec 2026 03:22:27 -0800 (PST)
-Received: from ubuntu24.lan ([2a10:8744:55b8:8f4a:ff78:50cb:64f7:daa9])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622170382sm13976327c88.15.2026.12.13.03.22.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 03:22:27 -0800 (PST)
-From: Yiyang Chen <cyyzero16@gmail.com>
-To: zxyan0222@gmail.com
-Cc: alexandre.torgue@foss.st.com,
-	andrew+netdev@lunn.ch,
-	chenhuacai@kernel.org,
-	corbet@lwn.net,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	jstultz@google.com,
-	kuba@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	maxime.chevallier@bootlin.com,
-	mcoquelin.stm32@gmail.com,
-	mlichvar@redhat.com,
-	mohd.anwar@oss.qualcomm.com,
-	netdev@vger.kernel.org,
-	pabeni@redhat.com,
-	rdunlap@infradead.org,
-	richardcochran@gmail.com,
-	rmk+kernel@armlinux.org.uk,
-	sboyd@kernel.org,
-	skhan@linuxfoundation.org,
-	tglx@kernel.org
-Subject: Re: [RFC net-next 0/3] ptp: zero-syscall PHC time read via shared-memory mmap
-Date: Sun, 13 Dec 2026 19:22:20 +0800
-Message-ID: <20261213112220.533100-1-cyyzero16@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210123421.2340826-1-zxyan0222@gmail.com>
-References: <20261210123421.2340826-1-zxyan0222@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9Kor7yN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C7C41F00936;
+	Sun, 13 Dec 2026 11:23:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797161009;
+	bh=7LpSRl6l2ZhDxdIQBk6oWtuFvS9oW/Go8K7WeddqCcM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=h9Kor7yNbE4LD6pORIpqvnzczzbXFiAMVeWLbwlaqKbKT+1iZlNzy3bdfZrz9zqq8
+	 m/syE9V3LdV2AB0YKb7QQ3tlUyC7TG9C9Kk+qJgcc1CF3ffNAIZaUbC/uqHAk5MfeI
+	 fI1rtRu62dGNj2NjvfrXCRZJLXOLDmgBAXf83rMccVRQXAew5MismLmv2TINITfarg
+	 to6dqH8SjaNFhHUwX8wFhHVcbFICQoDY/5bJ7nqoXfXKBDloBQ9TQptoYGoSS9K1+w
+	 EhIByc15cEJwDJwWTD1ugVv2DMEz8wJmiO0crhNPCnBzqzimwV0xreD1vlZxLa5Yaf
+	 5cMIKXuNn7YsA==
+Date: Sun, 13 Dec 2026 13:23:23 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Heiko Carstens <hca@linux.ibm.com>
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
+Subject: Re: [PATCH v3 17/19] s390/execmem: Add EXECMEM_KPROBES range
+Message-ID: <ax6AK8wQqwdvdpSl@kernel.org>
+References: <20261207150127.1701117-1-hca@linux.ibm.com>
+ <20261207150127.1701117-18-hca@linux.ibm.com>
+ <179692144863.4191794.1669971877083894381.b4-review@b4>
+ <20261211192848.17564Ac0-hca@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,47 +63,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211192848.17564Ac0-hca@linux.ibm.com>
 
-Hi Zxyan,
+On Fri, Dec 11, 2026 at 08:28:48PM +0100, Heiko Carstens wrote:
+> On Thu, Dec 10, 2026 at 06:50:48PM +0200, Mike Rapoport wrote:
+> > Hi Heiko,
+> > 
+> > > Add an EXECMEM_KPROBES range with PAGE_KERNEL_ROX protection, so that
+> > > execmem_alloc(EXECMEM_KPROBES, ...) returns ROX memory. This makes the
+> > > s390 specific alloc_insn_page(), which calls set_memory_rox(),
+> > > obsolete. Remove it in favor of the generic implementation.
+> > > 
+> > > All supported machines support EDAT1. For hypervisors which do not
+> > > pass through EDAT1, EXECMEM_ROX_CACHE is disabled, and the direct-map
+> > > alias is left writable for the sake of simplicity.
+> > > 
+> > > This needs to be addressed probably in common code execmem.
+> > 
+> > I'm not sure I follow what exactly needs to be addressed in the common
+> > code.
+> ...
+> > > -void *alloc_insn_page(void)
+> > > -{
+> > > -	void *page;
+> > > -
+> > > -	page = execmem_alloc(EXECMEM_KPROBES, PAGE_SIZE);
+> > > -	if (!page)
+> > > -		return NULL;
+> > > -	if (set_memory_rox((unsigned long)page, 1)) {
+> > > -		execmem_free(page);
+> > > -		return NULL;
+> > > -	}
+> > > -	return page;
+> > > -}
+> ...
+> > > +			[EXECMEM_KPROBES] = {
+> > > +				.pgprot	= PAGE_KERNEL_ROX,
+> 
+> The "problem" is that with EXECMEM_ROX_CACHE disabled, a call to
+> execmem_alloc(EXECMEM_KPROBES, ...) does not result in an implicit
+> set_memory_rox() call in execmem core code.
+> 
+> That set_memory_rox() call would change the direct map alias as a side
+> effect. Now the alias stays writable and non-executable. With
+> set_memory_rox() the alias would be read-only and non-executable.
+> 
+> Reason is that execmem_alloc() calls execmem_vmalloc() and then
+> __vmalloc_node_range(), which creates the PTEs with the requested pgprot.
+> But there is no set_memory_rox() call, so the direct map stays unchanged.
+> 
+> With EXECMEM_ROX_CACHE enabled however there is such a call in
+> execmem_vmalloc_rox(), which makes the alias read-only.
+> 
+> Just trying to say that there is an additional non-obvious change with this
+> patch, which I think should/could be addressed in commmon code. It probably
+> doesn't matter at all for s390, since all machines / hypervisors support
+> large mappings, and therefore EXECMEM_ROX_CACHE is enabled.
+> 
+> Hope that makes sense (and wasn't obvious anyway).
 
-Interestingly, I have been exploring a very similar approach at
-work and ended up implementing a shared-memory-based solution
-for fast PHC reads.
+Yeah, this makes sense. 
 
-> - Is the fixed 10 ms default refresh period sensible, or should it be
->   derived from the PHC/counter drift?
+I'll take a look how to deal with the direct map alias in the generic code,
+as this is also relevant for other architectures.
+ 
+> > Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+> 
+> Thank you for taking the time to look at this series!
 
-One of the challenges I encountered was the relative frequency
-offset between the PHC and the system counter. While periodically
-refreshing the base timestamp helps limit the extrapolation error,
-it does not compensate for the frequency offset itself.
-
-This may introduce time discontinuities when the base timestamp
-is refreshed, resulting in either forward or backward jumps even
-when the PHC itself advances continuously.
-
-Similar to the current proposal, my implementation does not
-compensate for the relative frequency offset either, as the small
-discontinuities introduced by each refresh are acceptable for our
-internal use case. However, for a general-purpose interface in the
-Linux kernel, I think this is an issue that needs to be addressed.
-
-I suspect that addressing this properly would require some form of
-frequency estimation and clock discipline, which might introduce
-considerable complexity if implemented in the kernel.
-
-This made me wonder whether the existing auxiliary POSIX clock
-infrastructure in mainline could be a good fit for this use case.
-
-Auxiliary clocks provide independently adjustable software clocks
-with vDSO support for fast userspace reads. With the auxiliary clock
-support in phc2sys, an auxiliary clock could be synchronized to the
-PHC through both phase and frequency adjustments, while applications
-could read the synchronized clock without a syscall.
-
-It seems that this approach could achieve similar goals by reusing
-the existing timekeeping and clock synchronization infrastructure.
-
-Thanks,
-Yiyang
+-- 
+Sincerely yours,
+Mike.
