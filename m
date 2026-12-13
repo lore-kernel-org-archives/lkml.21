@@ -1,45 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797150107;
-	b=mCTl3pxEaXo5MxLwb8nYGich2QzpRWjesvUpxKpPIBf79iGz5YvtlVrMhAriVb8KGjLx
-	 ZCOlXJkn/kN8Kh2yyOVvIorbWbwEPq4De35p7mhuAVNbqXUyL8uURJkSYXcmLpEgcxQC5
-	 ahoS7UfhwYUQiWrc5Je+EmGaaEZBhbHv+3c6GvvpLfxXE4+jU3LXxR5NP6WWK9JbUpXMH
-	 ltUPP+Wx5BoY8+H3H5eO6YwyTuR05Oe7KILUxXnrIQusQnv88ql2zIK1Rp77immv2Fvhq
-	 OHuIZZt8Gto6wO5m9NHDRKCRMAgO6BTbGV14q5QfGz9XnZd7zvM71Prk4dMMmthB6Yg==
+	t=1797150451;
+	b=xWyAAa9lH2OzDL/ebPPPlSv4yToeLXGrXN1BlU4xQA1VzrB5nKIrI8i71rINnj53XS1D
+	 jaq7YG/vaZgUBP6ekkPdW2g+Zeyytumut/6o3eh4jTFnc7+UdGrcVIOAIZDdxQo8+dGK3
+	 8WAarQqE2xYcJkHJpowKtRygeYcAxUVwJK3mfseUsfIUYWmGQjtKaph4xwF0aS55Qj3wi
+	 ZMcp3o1m0aB6VhLMvvdnBuSil6bvdPIzAJBqcaq922md8mle1x9gjt3m3abCc/szMCWEv
+	 fXRYUWOswOKIAaADD0TJQ5xhKzhhIdS9BnlWLb9TgJ8RLCexBf5dxKokc4nwU07UL2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150107;
-	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=NgYBam4gb1MTIOaTZsVq8EdcrTP10C6wPjzy4fkrtnM=;
-	b=ckU1kdK1z0nQwStTdskgOZAm2FrKpMHhRNyyPlCfmo6bG5omdJIMh/Zioa8890hy0o2W
-	 2B5wyUbFVhIgiMH9P4ZPgNSsFqFgoluaHWhm7hnT7GJVuY2XKQtPjn2kiH/uX4d3mHV98
-	 O9fVdzxO3ZmDoahCoAQAHOeleWdepYw8a90oaMRnfAkeYFJo3KxqWixWB2Ig4UbANTLCt
-	 DVH1U9NpH20xhL/AqetTeFqJtQVEDAHSmfXYMPLoIRg4SlmZQS2SfNF6C3+ieoxeV+aRi
-	 XkTUpwV3ZWUNUVdlUnomZyTw+SbWh4NgGZZsbwMfLQchWXjfXNx13cF6OtuniCSruEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150451;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=VNM+qkgclERkkewkJVLLZAa2zXSZxWEUd8x7wx0wSuo=;
+	b=pf5/aNddPfWn1GtfXs/QF+GPImo9d2wQYDQJZQAAGW0D4qW5EpQYDlWPXg6z6K5qZsw0
+	 2ahadJfifgx8unjey2FUwvs7sEbJ/iEuSSgOxsyPDePnD5YnHZshA3R+b5IryiItar6Ds
+	 qvbj5JO4qlTehpJO35okP1scL1JU5UJqBVIK21pzWv17yZyUBzd1WF3BYOQmYUmTrTvI9
+	 ATpkzNP++Ow49iY4SaCzRD8qQ/uZww4Y5bQRYDy7PzIR6U7T93A6HLe70roMycJehLMpj
+	 PNnYP0wt6pYu5kTRB2DySH7jX1bU448VSXJjzDgSN6EYt3u1dMv2ffpFVyZg3Ah+U3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=AaWyG5r8;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L0n/d33c";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 262D1606A69B;
-	Sun, 13 Dec 2026 08:21:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 262D1606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1CE6606A31D;
+	Sun, 13 Dec 2026 08:27:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=AaWyG5r8
-Received: from [127.0.1.1] (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70b844673;
-	Sun, 13 Dec 2026 16:21:43 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Date: Sun, 13 Dec 2026 16:21:43 +0800
-Subject: [PATCH v2] iio: light: vl6180: init completion before requesting
- IRQ
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0n/d33c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02FBD1F00936;
+	Sun, 13 Dec 2026 08:27:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797150451;
+	bh=VNM+qkgclERkkewkJVLLZAa2zXSZxWEUd8x7wx0wSuo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=L0n/d33cojtBfGh6Vnmyn2KKClfSN7BAuIID3yqejs5lV3p+SVx3LjBwphO2UTaAS
+	 uv+9ooWJLRDv55TnAYv7ZF3LZ6Qph/H6tc0Goq8awr2R2mDEuLrotCRIdIPEYQxYaf
+	 EUc6aZ8RP6Gxfk2UGW/tcxg8Y+a+kI6v9/kL9aJBoPSIyPoZSpHkk26+aBWfwDYgHd
+	 r1i6u10ZKojojqMCBeNk3SxzB66tZ6kECPrk0T76wsG06lZyu6/GLYmSIdmyaQiRWl
+	 BFobD0VCFR4ga2rR4vmV16CNilbt3W198zqbB4zxCsaHhzjHdsEUicqWxDP32f8eyc
+	 XAUJBh2hx1t7g==
+Date: Sun, 13 Dec 2026 10:27:24 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Heiko Carstens <hca@linux.ibm.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
+Subject: Re: [PATCH] mm/vmalloc: Acquire init_mm write lock in vread_iter()
+Message-ID: <ax5W7LOWYK4qoN-K@kernel.org>
+References: <20261207103311.3071224-1-hca@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,69 +62,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-b192-v2-v2-1-8aa4fa9f95c3@stu.pku.edu.cn>
-X-B4-Tracking: v=1; b=H4sIAJZVHmsC/zXMTQqDMBCG4avIrJvgTNM/V71HcWGTsQ6FKIkRR
- bx7o1Bm9Q4fzwqRg3CEqlgh8CRRep+DTgXYrvEfVuJyA5V0RUJSb3yQmkjZcr/SGscMeT0EbmU
- +pFedu5M49mE54An379/ALFzORhOZO91QoVpS49s0Cz/jmPTwTZpd0tZDvW3bDywGgD2jAAAA
-To: Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org
-Cc: David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-X-Mailer: b4 0.13.0
-X-HM-Tid: 0aa26e7e56bc03a1kunmf1f5506f14b036
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGB5IVktKT0MYTk8eGUJCT1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=AaWyG5r8s7H6RV/EHjTPpsn9E8q5FxvK5nhfSlB7F9oNTS9wK4hKrA/1Tq64nQ+Ec1iGyabMayHPcqH6YIumw9oTYhMnDwZZY1SoAHzBnvfRenXH6JoAXvGjZRzbyW5y0rXjbCjvMVzaB6gPqjSlPcZdOqa6Cv+vpmcyGfC9uHI=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=NgYBam4gb1MTIOaTZsVq8EdcrTP10C6wPjzy4fkrtnM=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207103311.3071224-1-hca@linux.ibm.com>
 
-The threaded handler can run before devm_request_threaded_irq() returns
-and complete() an uninitialized completion.  Initialize it first.
+On Mon, Dec 07, 2026 at 11:33:11AM +0100, Heiko Carstens wrote:
+> Reading /proc/kcore calls vread_iter(), which walks kernel page tables
+> via vmalloc_to_page() -> __vmalloc_to_page() without holding any lock.
+> 
+> Concurrent page table modifications, e.g. via set_memory(), can lead to
+> use-after-free races when page tables are collapsed / freed.
+> 
+> This was reported by Sashiko [1] on a patch series which enables large
+> vmalloc mappings for s390:
+> 
+> "
+> __set_memory() holds only init_mm.mmap_lock, while /proc/kcore reads
+> live vmalloc and module areas through read_kcore_iter() -> vread_iter()
+> -> aligned_vread_iter() -> vmalloc_to_page() without taking
+> init_mm.mmap_lock.  Live initialized areas such as BPF program packs
+> (alloc_new_pack()) call set_memory_rox() while visible to vread_iter().
+> 
+> CPU0 (set_memory_rox)              CPU1 (/proc/kcore)
+> __set_memory()                     read_kcore_iter() -> vread_iter()
+>   mmap_write_lock(&init_mm)          aligned_vread_iter()
+>   ...                                  __vmalloc_to_page()
+>   collapse_pmd_page()                    pmd = pmd_offset(pud, addr)
+>                                          ptep = pte_offset_kernel(pmd, addr)
+>     pmdp_replace_kernel(pmdp, ...)
+>     vmem_pte_free(pmd_deref(old))
+>                                          pte = ptep_get(ptep)
+>                                            <-- use-after-free
+> "
+> 
+> Address this by acquiring a write mm_lock of init_mm in vread_iter().
+> This is similar to a recent fix in mm/ptdump [2].
+> 
+> The "Fixes" commit introduced acquiring init_mm lock on huge vmap.
+> Therefore select that commit to make it more complete.
 
-Fixes: 3a545861716b ("iio: light: vl6180: Added Interrupt support for single shot access")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Initialize the completion before requesting the threaded IRQ.
----
- drivers/iio/light/vl6180.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Maybe use 41d88484c71cd ("x86/mm/pat: restore large ROX pages after
+fragmentation") for Fixes: so this fix gets into v6.18.y?
 
-diff --git a/drivers/iio/light/vl6180.c b/drivers/iio/light/vl6180.c
-index aef8a5333442..219345866a9a 100644
---- a/drivers/iio/light/vl6180.c
-+++ b/drivers/iio/light/vl6180.c
-@@ -716,6 +716,8 @@ static int vl6180_probe(struct i2c_client *client)
- 		return ret;
  
- 	if (client->irq) {
-+		init_completion(&data->completion);
-+
- 		ret = devm_request_threaded_irq(&client->dev, client->irq,
- 						NULL, vl6180_threaded_irq,
- 						IRQF_ONESHOT,
-@@ -723,8 +725,6 @@ static int vl6180_probe(struct i2c_client *client)
- 		if (ret)
- 			return ret;
- 
--		init_completion(&data->completion);
--
- 		data->trig = devm_iio_trigger_alloc(&client->dev, "%s-dev%d",
- 						indio_dev->name, iio_device_id(indio_dev));
- 		if (!data->trig)
+> [1] https://lore.kernel.org/all/sashiko-outbox-252751@kernel.org/
+> [2] commit 27c32e553834 ("mm/ptdump: always stabilise against page table freeing using init_mm")
+> 
+> Fixes: 26444eb71465 ("mm/vmalloc: acquire init_mm lock on huge vmap to avoid ptdump UAF")
+> Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
 
----
-base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
-change-id: 20261212-b192-v2-c0c0c00c4dee
+Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-Best regards,
 -- 
-Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-
+Sincerely yours,
+Mike.
