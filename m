@@ -1,93 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797171168;
-	b=WXbZrDj+CeHYZ+h1WC1OW33WePnvZFO7zIYIYOjaVo3NOUkFHFUSCzBjn/OutK5Mn28H
-	 qrMN7P/XjkLUoAgSqNH4NvQnTFsghVpYLYMLyDnkjgZoedmFw/ND++MO9zrzA1YkGPuVk
-	 Hlr0mKbjY2YzvuXawrTo1knPcnYOCRTe5Fg438AYv2oaRlOIKrjSnT+Nt2xsWrJsGhkDi
-	 bmaqsMSe3xp5xwXHksHAHWA5gQbwkwV8u4Oyw2/PJaqJCAldlfjmh+XSa3DaVc27WgFH+
-	 yUZ/1JjHLn7yGeOxwj3ocHeTZh5yHe4yvvH2oHWCoFUovN28nkQYnAIIGAZh1ySiSIw==
+	t=1797171204;
+	b=EVMKzm6fInbBpW4g/t+Z3uM8WMVFaFTMHct7yuu2zXLwIjQ+TAjZ4rX92Wj9Y0AGMRg8
+	 OEHz0fx2z9s2brjqgL3sD9NE0Is+a+WSkT7zqU05mfJDPlkCnTlCN5PpSq4CTu5CYnItK
+	 cwp9sbHDtK0DLiMAw1nykujnwAEq36nSdOO6WlNVXmJ864JhbekmCTJ2aS6P4hTEQmWwy
+	 +WVu0KBncYZpSAWERxURidAIFnLb9jJiZnv1K/XmON3BtV1PtH7Bj/569iSOc3n9T/Q6q
+	 E5NSFlTMHw7ClkFP9I761W64KV4CF104ecaFNca1/QPqB2xLq97HgeLJbJkwaAxhhcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797171168;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=3QjokmJGYzBClkH/JPSF2ZWFPT4vhxwOR5rstZEIWk0=;
-	b=FpH/MI2XHUKFsokjC/NOqFP6XUu3Ai8g3PdGFsrnIywmP60GVSvViH52KcvRnl0+0Dla
-	 yu9JwhS087sGRZy08IRCWQWtseELZlzvr/aMJJaJXbpDqPMB+Cc9rGqPxOj5N/6DDWcda
-	 CSQNsGxmf5FYLrJlyS5nBqV/j2q5Drmhkc6g7kCBe4477XIaM3okwpLmO8IPALI0JQmwT
-	 1IiLDrEw2jUt+ifS0rMfPpCJ8UA2YgbLoLUYwnu04Ls2a6Xdn9pQOvavpvYfR6kq/Iobe
-	 zumGNUUxAYY+NVmS6aLKP5Z/Qn7wInqZzPbJ8clpzD7hZ9CNSkicDJG2ks1cfs2+hrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171204;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=KjF/iYjGVbYZXLJBYdLW1nJ7+luXB6Da5YZv/h6m1NE=;
+	b=Tkv1DLgIuwi81wfdEP70yut+EXLPwuOMxxPD/J3qyLH2ghLjI5tNX8JESo9AuX2VmBfm
+	 PHrcbEXcD8I2v6GYw2zBohjYRjbrj2O4vTMgWGdaQKLTnrtn3jYLtazQowrypBxDH6Ncy
+	 X08oozqA0T3nlC4muvfoW2pufZDoXPLCkPhiqDwxBePpiWNfePqgReibC8JTQW+By93vN
+	 2gDBRvKxsMHawml3Vm6tZr47/yfrB70HvQIS042Jj+vh1ez4i/wmCscOuugIHL7sP6rdx
+	 mB+N2UPkl1mHvo8NFDQrrkmRyLKHgAEUIKoHkmdJ2xclT2USJhFlyg+ktauqtvrj+OQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mALlSU6T;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lcniYZWK;
+	arc=none smtp.remote-ip=209.85.219.47
+Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0785A606A31D;
-	Sun, 13 Dec 2026 14:12:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0785A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F33E7606A31D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:13:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F33E7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mALlSU6T
+	dkim=pass (2048-bit key, unprotected) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lcniYZWK
+Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-921df8ee95bso27406246d6.3
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:13:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797171169; x=1828707169;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=3QjokmJGYzBClkH/JPSF2ZWFPT4vhxwOR5rstZEIWk0=;
-  b=mALlSU6TarNDnWxTqEiYGAAQtgwRG/m15oLrAO9HbmyNRzd+R+PUE9hT
-   v5IPDdsLiYwj4hGXBxOhXMujPIvExk8CeRYAYkfRPMprSzzw7ksD49kNW
-   GOTZUWDcP/VCI67pNi4bKamljhk4CYDfizXOpogmM++aMc+QlmtaMc0y7
-   Zalm012PBv38qrKP/YwLJnn2muW1liSySjwGk6exWzo1f5KT67zjJEOZQ
-   2LzRcymE45Ug/weTrSWSilyy1/2NIlE1aMvFDlkP/QAbQmNCD1AVXukeI
-   XzsWBsSTUgKgCuD4CgfXFnUNeBpswJR/sQ+vvpeHpnCcIeQlzeneNcZJc
-   w==;
-X-CSE-ConnectionGUID: ceEe9fW8RGCD0U8vI9swzQ==
-X-CSE-MsgGUID: JLnb8u/QSciNhDO5IHB+gg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6218607"
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="6218607"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:12:48 -0800
-X-CSE-ConnectionGUID: 1XMdm4EuR3u4kOvSF8rHHg==
-X-CSE-MsgGUID: WBebZDAzR++VFbkzoSjhHw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="16271649"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:12:41 -0800
-Date: Sun, 13 Dec 2026 16:12:39 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: venkat.yadlapati@yahoo.com
-Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Chunfeng Yun <chunfeng.yun@mediatek.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Badhri Jagan Sridharan <badhri@google.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>, linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org,
-	mfd@lists.linux.dev, linux-iio@vger.kernel.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 05/11] mfd: Add MediaTek MT6375 SubPMIC
-Message-ID: <ax6n1xr5QT8N3IYC@ashevche-desk.local>
-References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
- <20261213-aries-mt6375-v1-5-ec9d2d66f980@yahoo.com>
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797171203; x=1797776003; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KjF/iYjGVbYZXLJBYdLW1nJ7+luXB6Da5YZv/h6m1NE=;
+        b=lcniYZWKAh0k17qAUxaqYPzXG8bjTBjrXlJWrdm7JuPWg3jwL/HmztnG9hr2cyhvlA
+         r4XDAb34+lgpFSjLT5YqfyRB8F7Nc6II0APifVWkUEIWdRdpYid4XB1yQ36+z940A4c7
+         pkqfNHpjyR0eNUTNgNo+q996pTMMvX267rvXqebBtzgRR6K+tPyDxqHq3fFkd3b8/Mm6
+         Xk3CSGCU+nC7Vb84ZSlEywWxhKcrDtRLZMB8EU84PVvmT1iAkvTP4bI9t/H4ATjjhD7X
+         aZwB1b8l4XYVYlgGVPpRwnBlKHJ6mD8gmWi8oVRtVntdks8k3vLsSYoljeLP4XPoO4kd
+         wdOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797171203; x=1797776003;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KjF/iYjGVbYZXLJBYdLW1nJ7+luXB6Da5YZv/h6m1NE=;
+        b=ADZG9nxyC0r/KuUAUzITzYfCqn2Tbc16nOLtMrIYm4DTo5CTf/NXAo0lrMQnFIHPEm
+         XdSHWtiJRSl6MJheXVWwo5aEbvR3gyVe/F9AXE8mXtPcgytzE2/NtxhEQggNJi79g7FS
+         nxosf2n/s6YV+sLiA7J/zTvagxYv/4YASOrvE2BXFI7inYLPbYi66fZPJye6E2uQ+IH7
+         221BslILB6OZp2j3L07uBne5XwdCLo4KXYUjJtQPVE1D1utyl7JMvg667Y86Yg3klKEu
+         5aEuo4kv7JMAh3Dpw16vlPsNKj5py9B24pSHCVEZY9DH+34w9313nNTW8G5ECEreEYvv
+         fchA==
+X-Forwarded-Encrypted: i=1; AL+hErGupJXipGnT6OcFMGHDYQcKcs6Td6BA9C3fh/huWcDdmwtgRFmkGEOG43bEmu97wbi1YHtx1t6IzdhgaxE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH8Uw3XbFecrGsKbgvqvKRBieHTh1Zz+l/W04atgMvFdPspnTP1
+	1WmfiG7MnbEKwMOpBmRc55u0wWtsssXh5RqFRt29nqx4J9Lf3fyPLdp9wa7xdWeprVs=
+X-Gm-Gg: AZFdTZebZUOGnaKaXi1fgDyPBeEMjnw5+84CN3oADARj5p1ilvaIPpb5jrkMhXuTzeq
+	bG6oIOgsmdeAkKEsJtyWCwWG2aOi9GSFMJqZ34zvfg+7NkOoXrWSgZc/vkntj12xen0A8q40WN9
+	7h2IkjJ0LKtqcRQAsDMDdyX04jMXfdH0rO4XHpkqfMp6gSU8TaEnrZQz0opNUJ9C9IbpDkUYQ/3
+	jvcPRgULm3iVY/lPdc0CRAAHk9SYA1bJHk4i8rxkipKv+8rDwV0FwuMpxee7MImO2jI6qbGU1uC
+	VeuIj6sPM58ZYiccsSFDHqEIGlUXGqU8YaaJfzUJEoAEPFTu5CG3aJMsou07wmXv6rrOg3lhlQp
+	qX+9UIKXmVA5HSlXFz8qVWCEnuiOh2L8j55QETynIEsEVFiOBlH0NaZwxPN5OdMy3GNTZTbtYx0
+	dDO8bYNGhI2dgcCEfWJbOpNfS05erj6VR/tOwOKa5WPBA0Boy0dJ43RwAtPC+Ci+rDWoahb6x7x
+	lvm+8gtAke1vxHu6mHXujMmvJFHxFRDjTLkjHNAZRKpxj9ilczxCZrbY6jafaOsayF8PzunGwZb
+	LSLiklon7TPBd+lLdYLLIq5KLf4eOEVZsTfvm9CePR/vEwCApvo7gwVcyW8SgVBcKw82rjeRhPi
+	unjwVLL4Z1FKs5/Kxwl2TEhU=
+X-Received: by 2002:a05:6214:2a4c:b0:923:e24f:44de with SMTP id 6a1803df08f44-923fc1b7cb6mr70970926d6.31.1797171202877;
+        Sun, 13 Dec 2026 06:13:22 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:296d:bead:b9ad:301b])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92407c20773sm14203616d6.24.2026.12.13.06.13.21
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 13 Dec 2026 06:13:22 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>
+Cc: NeilBrown <neil@brown.name>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <Dai.Ngo@oracle.com>,
+	Tom Talpey <tom@talpey.com>,
+	linux-nfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>
+Subject: [PATCH nfsd-next] SUNRPC: Consume the integrity header on deferred GSS Calls
+Date: Sun, 13 Dec 2026 09:13:21 -0500
+Message-ID: <20261213141321.97279-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,153 +102,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213-aries-mt6375-v1-5-ec9d2d66f980@yahoo.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 13, 2026 at 02:04:28PM +0530, Venkat Yadlapati via B4 Relay wrote:
-> 
-> The MediaTek MT6375 SubPMIC answers on six I2C addresses, one per
-> register bank. Register addresses are 16 bit for its function drivers:
-> the high byte selects the bank and the low byte the register in it, and
-> bank 0xf2 is the second page of the Type-C controller registers, which
-> take a 16 bit address on the Type-C client.
-> 
-> Add the core driver, which provides that regmap, and the interrupt
-> controller for the charger, ADC and Type-C interrupts, and registers the
-> ADC, charger, fuel gauge and Type-C functions.
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-...
+Commit 2192a56b0686 ("SUNRPC: Copy the deferred RPC Call from the head
+buffer") changed deferred RPC Calls to replay from the beginning of the
+Call. When svcauth_gss_unwrap_integ() returns early on replay, it leaves
+the integrity length and sequence number undecoded, so the NFS argument
+decoder starts at the length word. Decode both words on replay and fail
+the Call if the sequence number doesn't match.
 
-> +config MFD_MT6375
-> +	tristate "MediaTek MT6375 SubPMIC"
-> +	select MFD_CORE
-> +	select REGMAP
-> +	select REGMAP_IRQ
-> +	depends on I2C && OF
+The issue was found by Claude Opus 5.5 running Quality Playbook, an
+LLM-driven code review tool:
+https://github.com/andrewstellman/quality-playbook
+The fix was drafted with OpenAI GPT-6 (Codex); I wrote this changelog.
 
-Is OF used anyhow? Then why not in conjunction with COMPILE_TEST?
+Fixes: 4c190e2f913f ("sunrpc: trim off trailing checksum before returning decrypted or integrity authenticated buffer")
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+---
+Tested on nfsd-next 73e7992fe523, deferred krb5i ACCESS: decoder at
+offset 92 before the fix, 100 after (test-only trace).
 
-> +	help
-> +	  Say Y or M here to support the MediaTek MT6375 SubPMIC, an I2C power
-> +	  management IC with a battery charger, a fuel gauge, a USB Type-C
-> +	  port controller and an ADC. This driver provides the register
-> +	  access and the interrupt controller shared by its function drivers.
+A reproducer is available on request.
 
-...
+ net/sunrpc/auth_gss/svcauth_gss.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-> +#include <linux/bitfield.h>
-> +#include <linux/i2c.h>
-> +#include <linux/interrupt.h>
-> +#include <linux/mfd/core.h>
-> +#include <linux/module.h>
-
-> +#include <linux/of.h>
-
-Not used?
-
-> +#include <linux/regmap.h>
-
-The above doesn't follow IWYU principle. The code uses bits.g
-
-...
-
-> +enum {
-> +	MT6375_BANK_TCPC,
-> +	MT6375_BANK_PMU,
-> +	MT6375_BANK_BM,
-> +	MT6375_BANK_HK1,
-> +	MT6375_BANK_HK2,
-> +	MT6375_BANK_TM,
-
-> +	MT6375_NUM_BANKS,
-
-No trailing comma for a terminator.
-
-> +};
-
-...
-
-> +static int mt6375_regmap_read(void *context, const void *reg_buf,
-> +			      size_t reg_size, void *val_buf, size_t val_size)
-
-Wrap logically
-
-static int mt6375_regmap_read(void *context, const void *reg_buf, size_t reg_size,
-			      void *val_buf, size_t val_size)
-
-> +{
-> +	struct mt6375_info *info = context;
-> +	const u8 *reg = reg_buf;
-> +	struct i2c_client *client = mt6375_bank_client(info, reg[0]);
-
-Split assignment. This type is hard to maintain. Always split assignments that
-are validated later on.
-
-> +	struct i2c_msg msgs[2];
-
-Reversed xmas tree order?
-
-> +	int ret;
-> +
-> +	if (!client)
-> +		return -EINVAL;
-> +
-> +	if (reg[0] != MT6375_BANK_TCPC_RT2) {
-> +		ret = i2c_smbus_read_i2c_block_data(client, reg[1], val_size,
-> +						    val_buf);
-
-Make it a single line, it's fine.
-
-> +		if (ret < 0)
-> +			return ret;
-> +		return ret == val_size ? 0 : -EIO;
-
-Unroll this ternary.
-
-> +	}
-> +
-> +	/* The second Type-C page takes the full 16 bit address */
-> +	msgs[0].addr = client->addr;
-> +	msgs[0].flags = 0;
-> +	msgs[0].len = 2;
-> +	msgs[0].buf = (u8 *)reg;
-> +	msgs[1].addr = client->addr;
-> +	msgs[1].flags = I2C_M_RD;
-> +	msgs[1].len = val_size;
-> +	msgs[1].buf = val_buf;
-> +
-> +	ret = i2c_transfer(client->adapter, msgs, ARRAY_SIZE(msgs));
-> +	if (ret < 0)
-> +		return ret;
-> +	return ret == ARRAY_SIZE(msgs) ? 0 : -EIO;
-
-Ditto.
-
-> +}
-
-...
-
-> +static int mt6375_regmap_write(void *context, const void *data, size_t count)
-
-Same comments as per above.
-
-...
-
-> +static const struct regmap_config mt6375_regmap_config = {
-> +	.reg_bits = 16,
-> +	.val_bits = 8,
-> +	.reg_format_endian = REGMAP_ENDIAN_BIG,
-> +	.max_register = MT6375_REG_MAX,
-
-No cache? Why?
-
-> +};
-
+diff --git a/net/sunrpc/auth_gss/svcauth_gss.c b/net/sunrpc/auth_gss/svcauth_gss.c
+index aa4fff803843..691115feee03 100644
+--- a/net/sunrpc/auth_gss/svcauth_gss.c
++++ b/net/sunrpc/auth_gss/svcauth_gss.c
+@@ -872,12 +872,16 @@ svcauth_gss_unwrap_integ(struct svc_rqst *rqstp, u32 seq, struct gss_ctx *ctx)
+ 	struct xdr_buf databody_integ;
+ 	struct xdr_netobj checksum;
+ 
+-	/* Did we already verify the signature on the original pass through? */
+-	if (rqstp->rq_deferred)
+-		return 0;
+-
+ 	if (xdr_stream_decode_u32(xdr, &len) < 0)
+ 		goto unwrap_failed;
++	if (rqstp->rq_deferred) {
++		/* The original pass verified and trimmed the checksum. */
++		if (xdr_stream_decode_u32(xdr, &seq_num) < 0)
++			goto unwrap_failed;
++		if (seq_num != seq)
++			goto bad_seqno;
++		return 0;
++	}
+ 	if (len & 3)
+ 		goto unwrap_failed;
+ 	offset = xdr_stream_pos(xdr);
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.53.0
 
