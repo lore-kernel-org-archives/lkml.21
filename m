@@ -1,97 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=63.250.43.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797174309;
-	b=NlTE6HbqMGJzRXb7uSInW9u9k+/dz+kzljj66KNM+zKugsdOm3PA9Ag6E/STJkgEzqO0
-	 PJ0++QmB1PcB2w/9UzQ41m4Pqwfqh4dzRIDbIlnGSANEm5lyvAdCQT2gWXJ+Kpq6k7Bsm
-	 mOtXyQIAcVJK7vMh1WJv/4sYJRWkLGacNJC4ffmLADlMc0jeZGctspDrALrQ1g3Pjhdbw
-	 mBhTk/H1BaAEqaL9mmcLbi50SPdCmtxGr/ubF7zunMWNxQDXVOeR9TDFLeDjG3eN4VF62
-	 MR70vvUmV+yTF/Onmtu5rvtoM7ksmExRc7vXZmUcUMNdY5MB3BGzyLn07MdPI9gPDWA==
+	t=1797174436;
+	b=fcWu7WL7BiQGxkbW4JRq8BqlSlqkQ+Z8S7koNRZ1a4AJhQ+tDuK953CYAgzPef1qGtt5
+	 6CUDFp59XYusvl5bEBhDrqKRrmMFvT+pybqxt5Ii9YXoCS4KQtEyqtCtOi1QEXRC9Y+Rq
+	 qmcdlTb5tpqnz1S3VGB/wgSAgwIHQIjMG+N5j6tOK0KPUFpXYP2Z/vG/jJbbtVAhPQcpF
+	 43NU46vpHGottqd6k3s/2OX86Ux4J9K74UFwgVRtFa52VIzymrmpVjx4hyt3TGs/MMfHE
+	 zXJk7LJsjGlHpBUL1MMg2hG6ptvW+Pbq/AwiBzYM1CGT5zVRE3SZzMkEp9YYqPGve2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797174309;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=qeydwywymwsm79gprZwKF63atlqXOTvPE5A5ASVaoRE=;
-	b=J9eZHI5+8F+zcjO0608gae+BAxQN5kjyMIILEBGavNF+kek9scskRz6iRAduGuCbk/RO
-	 b50SEDQ3dUWpOfDDvzVc5QajbFWTsh81js8UeK/Hlrhq41F5D/HcgCZyhxzpeXcGQPxqs
-	 vIYmSPdwlZl9VsHA7vXc+7tDMF8rTokzDQHTuHxfXM6EVybMysmlhGeKKFy0/uaVqE/cA
-	 u6ydT91bwySdj2O/gAsEDt8EG+SmobZa0Y8UDk3PoD5xASTZYuShapVRvOV7PktXQcQA4
-	 MHAyy8XEMOeRCNMpwtlBy6jgVJf9Ipy2cUZnbrwORnJz+sn8fAlVd2qcTj2795yANIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797174436;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Envelope-From;
+	bh=MAPSUbQXQqjevGViQ6Djq/x5PG4sfbxqAZG8cg5Qe9I=;
+	b=hXdCNevAkaLaaH6DhDuFAShZX6zVGPkBT/926SKMTeLIThigOT4XJlbnwquqcKmBo3NH
+	 hg+TqxG4kwvWr1gICT2P58ea3b8e0f0iC1/DECXhf3sfiH7hbmAQWm+svuneb9baoD4iZ
+	 VZxzYfI3tfasYLzN4wmdAsNhDfhVRO6pRxJj9j1v7qZYrf0OIBB//pexxJufza8YvY2Kt
+	 ZMibkbhhliVyWeUHHyrmsCY4+ODLa1IdehhoPFFTRN6SSmkJsMDigIVXGc8sIUbY872Nj
+	 6CR71BHzENBaLfddejivOCD2ie8ZvzUs7WHePC7T/WFYUzTvQjhuKDxRYZMByL/7Dww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wLwGaz46;
-	arc=none smtp.remote-ip=209.85.167.173
-Received: from mail-oi1-f173.google.com (mail-oi1-f173.google.com [209.85.167.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=eltavine.com;
+	spf=pass smtp.mailfrom=eltavine.com;
+	arc=none smtp.remote-ip=63.250.43.97
+Received: from out-2uec-a97.jellyfish.systems (out-2uec-a97.jellyfish.systems [63.250.43.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C8E606A32D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 15:05:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58C8E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wLwGaz46
-Received: by mail-oi1-f173.google.com with SMTP id 5614622812f47-4ab8cb2a6e4so1546975b6e.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 07:05:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797174308; x=1797779108; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qeydwywymwsm79gprZwKF63atlqXOTvPE5A5ASVaoRE=;
-        b=wLwGaz46OOM6iL1Quf8+oN+BMekXcRUZsNhnEZ3H0GLTUKskW0ssSh2zG9+f3bgyOq
-         UtHJJOIcz9b3lkZ7Brx4U0UgQGr2PpXhxuuvz7mGQlrQfS8bOEysCSoxnq2ii1Mnqavy
-         q5SSilEU6JxotvjxEr9/vmO51BaeoxF4mPi6deDOY5OFs/pH/GoMHL0tTiJn03VPPXDM
-         82EuEFb/vtKuq96n8A3W55qu6DkDDIm2jsbo1VLeqYLB6JvN+7Mg3bMp32p4eIXtCxHp
-         uiI7vtrHjfqSMXsprmhYNcTg8eqLrnwuhWSGdNZ0wP//NKLHQOS0zEDqxDg3X04Ps2Hs
-         6qiw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797174308; x=1797779108;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qeydwywymwsm79gprZwKF63atlqXOTvPE5A5ASVaoRE=;
-        b=jH7Uwe64uq83QYN45QMiHar1A/eBISpJ2PTGKmzGHUqmIeLdL5CnZ0Olbz5uAxsadV
-         JZ7E5dfbK/co2r/Y74rTcQa0FXfU6X4evHoZ3pPXHEbBHgT/q2fn+AbEEf4kRSbymCwn
-         LAN+3NQ3pnR/zeCc8Zdo+ByejahDOcCqmcXfTUjNWoR9D8Eb6zcqKBEzbfjxNHqYaCiA
-         OcnC6hRzu9J63Jskk/lcJL4KwjKb1danrvU1NgOqgdG+X9AiGko9V3Zvy8CA5L/wv4Jn
-         KuDMUyBIKi5QrGbHTY4HDgafn+//nYuLGeZ3bvYEiKjOYRg+KbEBZEoiY1RCQt7TlvPB
-         Do0Q==
-X-Forwarded-Encrypted: i=1; AL+hErEPjeeywjWlxgIhJa7EFnjtWVdk2kl4wSW8l0TkoK84hWPvqZDYsIGPHwK50oAFUzEEjaSiK0Z/T5+0dDk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9zTzVh0bstP5PTs073kvzpqpAKYtWdpMT2mKD41LKjfPPmvHW4
-	Osebew8/aIoIKik59fRDanC0WUlInntAG7kLFI78yLF8DYiVc6wHJxSC
-X-Gm-Gg: AZFdTZcyp+g8UESZxHD10skfZUPQph9ZKKESw0G6clzM7gJILdRnPUelc69qyOh2Wp3
-	mWcLL8i+WQlqM6jA+vBq/mix8S9Nb2s1/MRpXrgOepPgib7suqaqUtoml2lI7EvtAuLTZOCi4+q
-	fkJMB8jW7HjdCAQkrWffPfvstGmiuKNg9THg58eL3cZPZsd/LkeuOx2SmY1Q6UqTGh22hlKE4Qv
-	8VMOh/yq1CoGdotlsC7Rhi3kJso4fAwN80rL3AZ8zWv6YQ6Nu+Pc9xltE+wGNWQ/QCWdMwLpzNp
-	2sWE+0ZGNeiEVQS87c7dP9pHVROBXs+CuRm56m4HzDXX+QLb80upFbpZ6beHcE9LCwhA1pHYnu3
-	1RO+4ks6MpgnQ0fSmf44qOw9j8t8g+d/XKFhyuJpx4fWHBtliQow0lraSer5TgBhQ/dBZpUoxnJ
-	KK32URaTcASchvgStqqJDBeAImIXhi97IPIuizEFikfiEXuFjI/1nEDlvM46/zhhY+l3Wjd96Wn
-	A0Po0Gm58JMlmK6AubJ7U0gwLhCZMTOlEzUbIQPiBTdk8m1R91ONWyx1TNd0baRT7qOzkDv7fsY
-	AqZtaI4+ShlCX9OTi0ImQ8uhTU/GcdJFNtfj1LREYyVqCTvPXE65H6palOLVUzpQ7fDAifmWaog
-	fzMsPz/L/vq3/ukejNCzMtKnvuTyk1jwSVj32R5J2L2as/RpNPJl5e/0=
-X-Received: by 2002:a05:6808:c234:b0:57f:a59:3db5 with SMTP id 5614622812f47-57fe9a6e78amr5818269b6e.14.1797174308200;
-        Sun, 13 Dec 2026 07:05:08 -0800 (PST)
-Received: from fedora-laptop ([172.245.82.59])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57fe6e2ff26sm4013333b6e.1.2026.12.13.07.04.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 07:05:07 -0800 (PST)
-Date: Sun, 13 Dec 2026 16:04:40 +0100
-From: Ming Lei <tom.leiming@gmail.com>
-To: Peter Graham <petegeeg@gmail.com>
-Cc: Jens Axboe <axboe@kernel.dk>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
-	linux-block@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] selftests: ublk: test shmem zero copy with
- NEED_GET_DATA
-Message-ID: <ax60CIIRVeiMUukT@fedora-laptop>
-References: <20261213140524.2c30e5e4cc5ee07f@gmail.com>
- <20261213140605.955215aed5d442f4@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BFE9606A329
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 15:07:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BFE9606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eltavine.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eltavine.com
+Received: from localhost.localdomain (unknown [64.118.140.61])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA512)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jnRVW4rt1z8sWQ;
+	Sun, 13 Dec 2026 15:06:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eltavine.com;
+	s=spacemail; t=1797174423;
+	bh=MAPSUbQXQqjevGViQ6Djq/x5PG4sfbxqAZG8cg5Qe9I=;
+	h=From:To:Cc:Subject:Date:From;
+	b=jG0d/7JoXBZl5O+q2eDFSBWPZDVpWOKwy+h4DquZarwdMjWb7SS4zO438jodq06wD
+	 NFcxBrajLZ07L/BjQb+tBZOg+ycUhnaKQCo+KPlqt5czWy9JcLxCE/RPKGzeYeVlkb
+	 iwbdNdA3vCCrmbZ+ZEC049n2VftgUG5OrZTGET31XaLCEOiEQ+pNuHPN980DZpM0jr
+	 sOl3Ff+zzlUugXuQbDhspxQCl84KBqxR/26hPQt0YtNHZK4JH06YrM1kKOgAwOmvYr
+	 7GaIY+hhf65STtfyW0YhiTJ5/KORArvRxvOCo9mZyEKiAG8fNgcaVu5wB5GttovLhi
+	 Mg7NgKdnLRO9A==
+From: eltavine <me@eltavine.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>
+Cc: Robin Murphy <robin.murphy@arm.com>,
+	Yi Liu <yi.l.liu@intel.com>,
+	Nicolin Chen <nicolinc@nvidia.com>,
+	iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] iommufd: Validate per-area alignment in iopt_insert_area()
+Date: Sun, 13 Dec 2026 23:06:56 +0800
+Message-ID: <20261213150656.13514-1-me@eltavine.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,34 +70,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213140605.955215aed5d442f4@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-Envelope-From: me@eltavine.com
 
-On Sun, Dec 13, 2026 at 09:06:05AM -0500, Peter Graham wrote:
-> +if ! _have_program fio; then
-> +	echo "SKIP: fio not available"
-> +	_cleanup_test
-> +	_show_result "$TID" "$UBLK_SKIP_CODE"
-> +fi
+Copying a contiguous range composed of multiple sub-page areas from an
+IOAS with iova_alignment == 1 into an IOAS with disable_large_pages set
+(iova_alignment == PAGE_SIZE) can pass a sub-PAGE_SIZE length to
+batch_iommu_map_small():
 
-The EXIT trap cleans up everything, so the skip branches can just
-'exit "$UBLK_SKIP_CODE"' after the echo, as test_shmemzc_01.sh does.
+  WARNING: drivers/iommu/iommufd/pages.c:487 at batch_to_domain+0x248/0x4c8
+  Call trace:
+   batch_to_domain+0x248/0x4c8
+   iopt_area_fill_domains+0x2a8/0x728
+   iopt_map_pages+0x3fc/0x7b8
 
-> +	flags=$("${UBLK_PROG}" list -n "${dev_id}" | awk '/flags 0x/ {
-> +		for (i = 1; i <= NF; i++)
-> +			if ($i == "flags") { print $(i + 1); exit }
-> +	}')
+When size < PAGE_SIZE, the size -= PAGE_SIZE subtraction in
+batch_iommu_map_small() underflows and the loop continues calling
+iommu_map() past the end of the area.
 
-Please make it a helper in test_common.sh, next to
-_get_ublk_dev_state():
+iopt_alloc_area_pages() validates the aggregate length and starting IOVA
+against iopt->iova_alignment, but iopt_insert_area() only checks
+area->page_offset and does not check each individual area's iova and
+length. In addition, batch_iommu_map_small() only warns under
+CONFIG_IOMMUFD_TEST and does not return an error on unaligned arguments.
 
-	_get_ublk_dev_flags() {
-		${UBLK_PROG} list -n "$1" | grep "flags" | awk '{print $9}'
-	}
+Validate that length is non-zero and that iova, length, and
+area->page_offset are aligned to iopt->iova_alignment in
+iopt_insert_area(), matching iopt_check_iova_alignment(). Also return
+-EINVAL on WARN_ON() in batch_iommu_map_small() so the mapping loop
+cannot underflow size.
 
-Otherwise looks fine. The test fails without patch 1 and passes with it
-here.
+Fixes: 51fe6141f0f6 ("iommufd: Data structure to provide IOVA to PFN mapping")
+Fixes: f394576eb11d ("iommufd: PFN handling for iopt_pages")
+Cc: stable@vger.kernel.org
+Signed-off-by: eltavine <me@eltavine.com>
+---
+ drivers/iommu/iommufd/io_pagetable.c | 3 ++-
+ drivers/iommu/iommufd/pages.c        | 5 ++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Thanks,
-Ming
+diff --git a/drivers/iommu/iommufd/io_pagetable.c b/drivers/iommu/iommufd/io_pagetable.c
+index 6118f1d100..c2435202a1 100644
+--- a/drivers/iommu/iommufd/io_pagetable.c
++++ b/drivers/iommu/iommufd/io_pagetable.c
+@@ -218,7 +218,8 @@ static int iopt_insert_area(struct io_pagetable *iopt, struct iopt_area *area,
+ 
+ 	area->iommu_prot = iommu_prot;
+ 	area->page_offset = start_byte % PAGE_SIZE;
+-	if (area->page_offset & (iopt->iova_alignment - 1))
++	if (!length ||
++	    ((iova | length | area->page_offset) & (iopt->iova_alignment - 1)))
+ 		return -EINVAL;
+ 
+ 	area->node.start = iova;
+diff --git a/drivers/iommu/iommufd/pages.c b/drivers/iommu/iommufd/pages.c
+index 7187a3fbf4..fcb0243fa5 100644
+--- a/drivers/iommu/iommufd/pages.c
++++ b/drivers/iommu/iommufd/pages.c
+@@ -483,9 +483,8 @@ static int batch_iommu_map_small(struct iommu_domain *domain,
+ 	unsigned long start_iova = iova;
+ 	int rc;
+ 
+-	if (IS_ENABLED(CONFIG_IOMMUFD_TEST))
+-		WARN_ON(paddr % PAGE_SIZE || iova % PAGE_SIZE ||
+-			size % PAGE_SIZE);
++	if (WARN_ON(paddr % PAGE_SIZE || iova % PAGE_SIZE || size % PAGE_SIZE))
++		return -EINVAL;
+ 
+ 	while (size) {
+ 		rc = iommu_map(domain, iova, paddr, PAGE_SIZE, prot,
+-- 
+2.43.0
+
