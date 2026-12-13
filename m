@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797162767;
-	b=XDrR3bGAncgL6XM+AEZN6cK59oON4tvH1x6KvY2pLd341RoBDwUnDptquT7cu1nhS1oJ
-	 fFMc7C+8DPBCBuDA1Wcgc+69LSSAoDQe17/o7qINfQdeLbpptf1JRGFZ3TT2/HJh2hoMG
-	 ktMT8rhpVvYrmHzo0FqwFSkpxV5eA9tF5LTNKNu4WQj8qu86sgpJbcMg0YEK7VOUK1JTL
-	 Y8aogQ3i16f6jUwZ6qEaTi0XeSGIoafiNW6/DV2TVaFGYPpz7VexmzgIoGPtezHCyonKb
-	 qCWFyasIWSGU9kSvHIA/wPh6SjU2VJBSHoxpljcYJnuIP56Q/KC5QNSVFe6u/Idwzbg==
+	t=1797162764;
+	b=YsYEMAUR1cfPPxMk20D6MZtMkNJPRO/vZ2NCmMdyCWr55aYTz7wLXKfI7Lb3khNqko5G
+	 IvOFZ+96aMhSNa9p50b8wBCS8EFmUczKeK4mX9VI3ExWfTsJkWWZheAGmcYhoVR5vbGXn
+	 DdyBLVhRG/75kkSYisM1cPP4jTBWQl/YWUtYs/1Pk/fvcWankDWu7roH0SbJ+k1ye+kEX
+	 lpBiDLdMLW5FIRvXPAev92l63TgJIihGt+lEMXmb1wF4X7IDyXn4lrSqB4/Pg8V142Cg3
+	 BDemdTdwMY+rJ0FvtzA4IF3Is7LQfpTpqQLZrRxdmqiw1jmiDS9yp3+qhf85SMeWjqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797162767;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797162764;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=AQGe1ZjOX0FSl/hnvA6J+hgwIH4MOghJJNBqZo1+CH4=;
-	b=pOKpwgJvdcgY78whNHPDujgBbxmS9wPp+AyQ9irugDyfLFMdslwA4+cfpnoZMYTOlqG6
-	 QiT5U66SKAs/iP2p/Xr0wRDLvIoi1E7bt+AZyya6mxeAHSA3kidn3qAiOzJNDuYaiN0hx
-	 A0VmZOm7hTjdLIzjSfqLer2L2aanT2RJlwN/wCJgioJPZqrHmtjSI5BGfvAA+8KwsXnZg
-	 zVR8U8m6KkhaHUlNU3KGxVxbJCdMGIls5ekVmhEkyKbzdMsmoW3lwjHAln18jSWEu6CiU
-	 OtAxWz8KGcOO9Cp1ONldqe8BEBVKOUXliHGspdPZ/L2Ikq8w3scAcFe4WH4gWwsx41g==
+	bh=5ggLnRAwps0BmLwnMiqqPaCD+dBIUiKRR6rt8aLizx4=;
+	b=1OHzcFN0HpjqGayqPfOOLzRdTMLvehEqlcnwMk2zoag5+JutUmgbwAetPsrIKihi/f8k
+	 pC7JQ1Ze9gByUbCjo5q/7qxlZjykpAhBYrInJ9bx1Sqlhc25iMmQLBs2KhY53gpaWf5p+
+	 WRTV480pR/zz66opPqPYFv/Cpq9Y49D4hVBLm271DOXN87ObAOABh30cyJcA64hQ5UM5z
+	 B2jrsM0UXNkk053RpFyKKvITLntofYoVVokGlEIfxVJ7NHdBFHQirmuj3664+gaocqIGG
+	 8/ob2VErPLqwZKNCLHWy39XenSjGUG9OVlenN8Bjx3kwWjsNKUYSsT6XCn6vRwh/Tsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="V/+0c29E";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bfnGPxXq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC466606A6AC;
-	Sun, 13 Dec 2026 11:52:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5727C606A32C;
+	Sun, 13 Dec 2026 11:52:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V/+0c29E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DA781F0156C;
-	Sun, 13 Dec 2026 11:52:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bfnGPxXq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D45F91F01566;
+	Sun, 13 Dec 2026 11:52:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797162767;
-	bh=AQGe1ZjOX0FSl/hnvA6J+hgwIH4MOghJJNBqZo1+CH4=;
+	s=k20260515; t=1797162764;
+	bh=5ggLnRAwps0BmLwnMiqqPaCD+dBIUiKRR6rt8aLizx4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=V/+0c29E6fI+LUav6Kjx9t4BcY8pcoaFEx/DFuhk41TFZHAWLND+ufZHC640Y7wnI
-	 v/0SIvaG2kSXmo5+jL40npDY1UmasosNBfIqQiD2QQ72fB+JoE8XnTiR0bqeYID+re
-	 /6pG6mXhM7821108B87NOPU0rFbkPF6lF/ypVw65Lo4p0wLLvlzQRFlpgO7IaYP8yD
-	 U4EqPWBNwgl+GvUV0ewTii+6eYXTfwhdtl0zKbBDa6c86itdPBDrkXFhI83guqf8Bt
-	 cLqfNEQc8gOLbK4/+uG8OYFbBUWYuxAEfRvI84pC0tDuD1HdyawlNrWflUMrxbcCgm
-	 nkNRR6KyL+gyw==
-Subject: Re: [PATCH net-next v23 12/15] net: dsa: realtek: rtl8365mb: make
- L2/LUT access work on family D
+	b=bfnGPxXq20Cqx1yLgLu149uAYpp5XVdHybRGmvpuuIa61HTS+EfgPUhIvxB2w7z8N
+	 DhTfr5zlxrhdPHnaQKA8W6nDeAadUUd9dKw44iapNFsXVsDDw6Vrd2k1e1Ak3Wa3sT
+	 C77pTfGA80nXEsiTvt+kQEGuw5DJYkfiqtq2xLkxF4G2QO7m7ERPY0gLK4JR9C8S3k
+	 P6h+ReRArvx2osVfpOWCDdKZsYum7tPkL5AyZkdZvnjn+vk5bZh5H6ntH1lshs4cqp
+	 F8cCPz5s1aga+2fRaPfLApKEtC/Ulj6uIhgEC4yJ+EhS8GHVFMMfHeuH0DhLqTYDMO
+	 vdwKWTrKX5UjQ==
+Subject: Re: [PATCH net-next v23 09/15] net: dsa: realtek: rtl8365mb: use raw
+ VID for PVID on family D
 From: netdev-bot+sashiko@kernel.org
 To: namiltd@yahoo.com
 Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
@@ -51,11 +51,11 @@ Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
  alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
  fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
  o.rempel@pengutronix.de
-Date: Sun, 13 Dec 2026 11:52:45 +0000
-Message-ID: <179716276580.3136.15236247732812764307@kernel.org>
-In-Reply-To: <e94d8f85-6fa1-485a-9b8d-6daf3fd78f1e@yahoo.com>
-References: <e94d8f85-6fa1-485a-9b8d-6daf3fd78f1e@yahoo.com>
-X-sashiko-severity: Medium
+Date: Sun, 13 Dec 2026 11:52:42 +0000
+Message-ID: <179716276236.3136.9898729738289141530@kernel.org>
+In-Reply-To: <8137f0a8-1a36-4d20-b5aa-64c9d8551150@yahoo.com>
+References: <8137f0a8-1a36-4d20-b5aa-64c9d8551150@yahoo.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -68,153 +68,125 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The commit message says the patch will "Treat every reported
-  register write failure as potentially committed" so that "bridge…
-- [Low] The subject says "make L2/LUT access work on family D", but none
-  of the family D code can run at this commit.
+- [Low] The patch is titled and mostly described as dormant family D
+  support ('use raw VID for PVID on family D', 'Nothing points to the…
 
 --
 
-net: dsa: realtek: rtl8365mb: make L2/LUT access work on family D
+net: dsa: realtek: rtl8365mb: use raw VID for PVID on family D
 
-This adds family D (RTL8367S-VB) L2 entry (de)serializers, table access
-differences, port-based FID isolation for an offloaded VLAN-unaware
-bridge and a LUT init step. It also reworks the rollback paths in
-rtl83xx_port_bridge_join(), rtl8365mb_port_vlan_filtering() and the
-isolation mask helpers, so that any register write that reports an error
-is treated as possibly committed.
+This adds family D versions of the PVID get/reset/set/clear helpers. They
+write a raw 12-bit VID into a per-port register instead of using the
+VLANMC table. The patch also changes shared code in
+rtl8365mb_port_vlan_add(), rtl8365mb_port_vlan_del() and
+rtl8365mb_vlan_setup(). Those paths now report rollback failures, restore
+the PVID after a failed VLAN 4K deletion, and reset the PVID at setup
+through a new per-family hook.
 
-> diff --git a/drivers/net/dsa/realtek/rtl83xx.c b/drivers/net/dsa/realtek/rtl83xx.c
-> index b727628d72e2e..93bf785681b0c 100644
-> --- a/drivers/net/dsa/realtek/rtl83xx.c
-> +++ b/drivers/net/dsa/realtek/rtl83xx.c
+> diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
+> index a15aa1738ed44..f176726e92826 100644
+> --- a/drivers/net/dsa/realtek/rtl8365mb_main.c
+> +++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
 
 [ ... ]
 
-> @@ -411,11 +413,13 @@ int rtl83xx_port_bridge_join(struct dsa_switch *ds, int port,
->  		if (!dsa_port_offloads_bridge(dp, &bridge))
->  			continue;
+> @@ -2461,15 +2470,41 @@ static int rtl8365mb_port_vlan_del(struct dsa_switch *ds, int port,
+>  		return -EOPNOTSUPP;
 >  
-> +		/* Track the current port before writing because an error does not
-> +		 * guarantee that the update did not reach the chip.
+>  	mutex_lock(&priv->vlan_lock);
+> -	ret = rtl8365mb_vlan_pvid_port_clear(ds, port, vlan->vid);
+> +	ret = rtl8365mb_vlan_port_get_pvid(priv, port, &pvid_vid);
+>  	if (ret)
+>  		goto out_unlock;
+>  
+> +	if (pvid_vid == vlan->vid) {
+> +		ret = rtl8365mb_vlan_pvid_port_clear(ds, port, vlan->vid);
+> +		if (ret)
+> +			goto out_unlock;
+> +	}
+> +
+>  	ret = rtl8365mb_vlan_4k_port_del(ds, port, vlan);
+> -	/* There is little incentive to try to undo the removal of PVID (if it
+> -	 * was really in use) as an error here might indicate the ASIC stopped
+> -	 * to answer.
+> -	 */
+> +	if (ret && pvid_vid == vlan->vid) {
+> +		bool member;
+> +
+> +		/* vlan_4k_port_del() attempts a full-entry rollback. Verify
+> +		 * membership before restoring the PVID; the deletion flags
+> +		 * do not describe the previous untag state.
 > +		 */
-> +		mask |= BIT(dp->index);
->  		ret = priv->ops->port_add_isolation(priv, dp->index, BIT(port));
->  		if (ret)
->  			goto undo_isolation;
-> -
-> -		mask |= BIT(dp->index);
->  	}
->  
->  	/* If we support cascade switches, it should also include the
+> +		rollback_ret = rtl8365mb_vlan_4k_port_is_member(priv, port,
+> +								vlan->vid,
+> +								&member);
+> +		if (rollback_ret) {
+> +			dev_err(priv->dev,
+> +				"VID %u: failed to verify VLAN membership: %pe\n",
+> +				vlan->vid, ERR_PTR(rollback_ret));
+> +		} else if (member) {
+> +			rollback_ret =
+> +				rtl8365mb_vlan_pvid_port_set(ds, port, pvid_vid,
+> +							     NULL);
 
 [Severity: Low]
-This isn't a bug, but could the error path hardening go in its own
-patch?
+This isn't a bug, but this hunk changes behavior on family C hardware as
+of this patch. The subject and most of the commit message describe
+family D support that nothing uses yet. The commit message says:
 
-At this commit rtl8365mb_main.c has only the family C family_info, so
-rtl8365mb_is_d() always returns false. None of the family D code can run
-until "net: dsa: realtek: rtl8365mb: add support for RTL8367S-VB" later
-in the series.
+  Nothing points to the new functions until the family D info is added
+  together with the chip table entry in the last patch.
 
-The changes that do affect hardware supported today are generic:
+But rtl8365mb_vlan_4k_port_is_member() is also new in this patch, and
+rtl8365mb_port_vlan_del() calls it on family C right away.
 
-  - rtl83xx_port_bridge_join(): mask is now updated before
-    port_add_isolation(), a failed self-isolation write now goes to
-    undo_self_isolation, and rollback failures are logged
-  - rtl8365mb_port_vlan_filtering(): the rollback is reordered, and the
-    frame filter and egress mode are restored when their own writes fail
-  - the new read-back-and-retry in rtl8365mb_port_update_isolation()
+When rtl8365mb_vlan_4k_port_del() fails, family C now also runs
+rtl8365mb_vlan_pvid_port_set()->rtl8365mb_c_vlan_pvid_port_set(). That
+call finds or allocates a VLANMC entry again and rewrites the frame
+filter.
 
-rtl83xx_port_bridge_join() is also the .port_bridge_join of rtl8366rb,
-so this changes rtl8366rb's error handling too. The commit message only
-mentions "the shared family C error paths" and does not name rtl8366rb.
+The rollback reporting in rtl8365mb_port_vlan_add() is shared code that
+runs on all families. The same goes for the new fi->vlan_port_reset_pvid()
+call in rtl8365mb_vlan_setup().
 
-Would a separate patch that names rtl8366rb make bisection and stable
-backports easier?
+These changes are only explained in the last few paragraphs of the
+commit message, which read like revision notes:
 
-> @@ -425,9 +429,12 @@ int rtl83xx_port_bridge_join(struct dsa_switch *ds, int port,
->  	/* Add those ports to the isolation group of this port */
->  	ret = priv->ops->port_add_isolation(priv, port, mask);
->  	if (ret)
-> -		goto undo_isolation;
-> +		goto undo_self_isolation;
+  Apply the same best-effort recovery while clearing a PVID: ...
+  Remember whether the deleted VLAN was the port PVID. ...
+  Also report a rollback failure if port_vlan_add() cannot restore the
+  previous PVID ...
+
+The successful family C path does look unchanged. The new early PVID
+check matches the early returns already in
+rtl8365mb_c_vlan_pvid_port_clear(), and rtl8365mb_c_vlan_port_reset_pvid()
+just returns 0.
+
+Could the shared error-path changes in rtl8365mb_port_vlan_add() and
+rtl8365mb_port_vlan_del() go into a separate patch? That way they could
+be bisected and backported apart from the family D additions.
+
+If they stay here, could the commit message say up front that the
+family C error paths change too, and correct the "Nothing points to the
+new functions" sentence?
+
+> +			if (rollback_ret)
+> +				dev_err(priv->dev,
+> +					"VID %u: failed to restore port PVID: %pe\n",
+> +					vlan->vid, ERR_PTR(rollback_ret));
+> +		}
+> +	}
 >  
-> -	/* Use the bridge number as the EFID for this port */
-> +	/* Use the bridge number as the EFID for this port. Chips without an
-> +	 * EFID (RTL8367S-VB) set up port-based FID in this hook instead and
-> +	 * reject bridge numbers other than 1 with -EOPNOTSUPP.
-> +	 */
->  	if (priv->ops->port_set_efid) {
->  		ret = priv->ops->port_set_efid(priv, port, bridge.num);
->  		if (ret)
+>  out_unlock:
+>  	mutex_unlock(&priv->vlan_lock);
 
-[Severity: Medium]
-The commit message says:
-
-  Treat every reported register write failure as potentially committed:
-  ...
-  This keeps bridge join/leave fail-closed as far as a responsive
-  management bus allows
-
-Does this hold for the EFID and learning writes in
-rtl83xx_port_bridge_join()? This patch does not change the code that
-follows:
-
-	if (priv->ops->port_set_efid) {
-		ret = priv->ops->port_set_efid(priv, port, bridge.num);
-		if (ret)
-			goto undo_self_isolation;
-	}
-
-	if (priv->ops->port_set_learning) {
-		ret = priv->ops->port_set_learning(priv, port, true);
-		if (ret)
-			goto undo_efid;
-	}
-
-A failed port_set_efid() skips undo_efid, which is the only place that
-calls port_set_efid(priv, port, 0).
-
-The family D branch of rtl8365mb_port_set_efid() falls back to the
-standalone state itself. The family C path has no such fallback; it is
-a single write:
-
-	return regmap_update_bits(priv->map, RTL8365MB_PORT_EFID_REG(port),
-				  RTL8365MB_PORT_EFID_MASK(port),
-				  efid << RTL8365MB_PORT_EFID_OFFSET(port));
-
-Suppose that write reports an error after the new EFID has reached the
-chip. Could the port then be standalone as far as DSA knows, while the
-hardware EFID is still bridge.num?
-
-Lookups from that port could then hit bridge entries that resolve to
-ports outside its CPU-only isolation mask. Family C has no lookup-hit
-isolation fallback, so those frames would be dropped.
-
-The learning write has the same gap. If port_set_learning(priv, port,
-true) returns an error but the write committed, no rollback label calls
-port_set_learning(priv, port, false).
-
-Would the port then keep learning enabled after the failed join? That
-would affect both rtl8365mb families and rtl8366rb, even though
-rtl8365mb_setup() explicitly disables learning on standalone ports.
-
-Could the port_set_efid() failure jump to undo_efid instead, since
-port_set_efid(priv, port, 0) looks idempotent? A learning-disable step
-could also be added to the rollback. Otherwise, the "every" claim in the
-commit message could be narrowed.
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/c445d2af-893b-4249-ae28-765837afb33f%40yahoo.com
