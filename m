@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797180558;
-	b=l+/3FvpilGMXAhRlPoA9eDf6abfrz2yMogSpYPFIi5QczTlMHb5OAv4O1C+0jPqbnOyH
-	 k8n/rcrmU9FYzzOvgU1KLTgFvsNE2K0J/88diCN+93m8Ho6lnm0oyp2G693KbpcuC7v7S
-	 gc3EBqjQAE+yCTH0ZSMU2o3Ar7Fxd2DhJ6f3WwNVogkGhcN/v1rsd+M5OmOkmlH5aAkDe
-	 hTyNHE+slaChXqBr30VSOnBoNjI2VThM7oP+d2o1K0OPcItl5lCIRVe0kD1yRQuTFtT6e
-	 PNeNXmTNxCH1s+3/CiaHCO3rRyRcSLg6x5owO3gkmcHKINmLlIn5FHnkdkRRpXQzMyQ==
+	t=1797180557;
+	b=c8c+KcoKhLnOLxmn+lRuNeY1pc705XE4CmFQeM1xdaxZSULCwqcaY8awbJ40cludrgoG
+	 WU156XjB+wDQgXWBlwgqWd1XTeo/XrvpREN/7Y7HlAsCoM9/Pdq+3dkXZiXrrn91tXOxW
+	 nyyXWGYeqQIAZZwXWEP7CydvluzHDk5XEqrHTsQJefLPYwukdCqPgjtzm1IyiIryTOS5J
+	 91nlBXdJXXw2+K4f4UO28rOcYdW0yDanqIV1iyNxqx7OcI4NtFiZM03egTNXVMAwtJyp/
+	 ltIfvXA0+dZ8GXTjUQ3CGpimjwJQwhQEFkFJF/Pus24MSftCbMhYmhOF9dpPbmHizjg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797180558;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nj0zLZ7Gv0Q+9/TowlNY21ePBGyRybUhI70wZoQglRs=;
-	b=oo+JY7mWdc+w5EtgsUt4ceO669Zr2MIdYVEMXkKOUEQXOLFH+SzeiFKIJFa80Fyyb4Vt
-	 O9RYJUOELQgcRHfPmfw5vrzR3u4y4wFogv71ghVGIOOS4za4kflmbemJ6UflE9xVMPKwx
-	 YGg+NSdAjmL2Byk5E3zOsQA/AG7HTJUfdverY4sS/zJAHe8kzajNTbJgb7jkXXJtTErOQ
-	 b1lsEgEjtvMxxy4lA14UMCl0ANLk8wF3e1rxzfexjfkTBxSDemk3tBLV8WVuU6/Fdtldt
-	 yXVw1AlHc4S6RSMnBxi4XOYhC4ueqUM4haqh3XHz4BWcS64rK8STIf1+izKAhXlFbNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797180557;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=gZlvNrvxlcUfSez1DAuxgHirHL0f0zPxhZYrU6ngNhE=;
+	b=oF046t3PZpBfBxbpjImMOIr6WFBL/TNcEibM4ZTYdSe4ZX6lwEj8jy8DaxQdqHsOjwLH
+	 UsRDoPzK2jJ9IH8hw0of0aGnhynb8Ce4b4xh1vPVH9lTzIDlrpUF3aBjxCTY4F9zjlP+6
+	 Y9+i8+gBneHa/PR3rhk26d6StgJJAtgUZnkVCHBwHNjmcUXI+vheymvVIDUeITEqdjFPp
+	 bQRUzSAEbaX3otthBzzbOIltknIpiiZr7Y+JxFQxd9DLeWFTe1ZUU9h8F+0P1+YzMSU+O
+	 0h+fZhq51nrfXB/JH8a9se0UX7arDQTRZ5M4Nu2JxJK46lb53XyE+d2SiGyr1thISRg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YTX+E/it";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HpbENFl+;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36250606A331;
-	Sun, 13 Dec 2026 16:49:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88BEF606A31D;
+	Sun, 13 Dec 2026 16:49:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTX+E/it
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HpbENFl+
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797180557;
-	b=X0GPaofIkixIzS/lc++frzyhD5z5w+91wWcmYq1TXalJ4jusDPybN0cea0RG4N//YVCL
-	 kGOIF0Ugto586lFBGovCaNYNbI9O7i3VoyE74AEaX5fxy74ZlJHl0+oELU9RDFTrX57mg
-	 XZSRnHPsvENzAW++svuD4Pzdk5QtxJopMcnmkOBeBUrgypy2o+FswWTGSoLFn9V27qNYu
-	 1q684COEtBhYsl/w44LYJx5InA1CZRf8/Nhcg1NyXy3r0FzbYbKJLGz0LdRbSvgWm9AKi
-	 wa+3l+7IohSzUq0pYwEEEwyJ47HA97OkfF+NZaRSS1xDxSbD9zua15xcEWlsrZvpIsg==
+	b=A5L4ScyUk369Qt5F6DMRgbVnlgXLD9JQr+oseP5/+VcOOhrcIDscPFGIlLGiCqtr9Ut3
+	 JgqifnUDcI1sJcEYdd3UHc24yFX3mpct49mpZRp4cr3E9Zyjm7gASTNl1+/3gY1LckyyU
+	 Dkp2QKSb0JJqOtIDHjVjf7B8zamSEcppzcfI8Js+l85oOTfoGhMNCormJI5Y3LzwhJD+h
+	 E53Kb8D8vOUF0Ob31QSKo/F0uVLlt5JauKaemAsAYXnzu5UUkkeGPPUBqNV6ihSDvWi0e
+	 bH+Fk6uXLkw8dLa3a0YNT/bZHa8jTVon7L7UC4ajhPgEtLSa7FMzzKtH7Yd4Pz2z0uA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797180557;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nj0zLZ7Gv0Q+9/TowlNY21ePBGyRybUhI70wZoQglRs=;
-	b=i9WCpQ6T8nzoDy1z+D+DMAHj3CmseteRvYGIlJTN6arJw9hykTPtQGsCVFV9azesPeaX
-	 1vCrwOgZJdzen3e1shTVUYA4LRMMqn/epSFn45B4JDzK60p0q7c+fuqLdIWc4EIEvigmV
-	 8LpHtaPrTIFTK7tbQ7JQ8unJIp+sw4KfiAiUU+isRixgXt99ixG2DrJIK3w5xI1GdPtuN
-	 zlkkb8K3+n0C8Rjran04ywRn60rUp8SQz/+Xcf9R9TDEFjXrYoDYb2TFGiqqUULHPkw1f
-	 nruvVN+FsVj/PcSOXNUm/e7SaPRalDf5ofuhLUYAQNsVudFctO2DbE0oRqYcA1C3MSg==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=gZlvNrvxlcUfSez1DAuxgHirHL0f0zPxhZYrU6ngNhE=;
+	b=TrOzYhMf15NxvSJARD3bUZnsx8EC9T6RqzbaEMciwNfWLTif9orxHK5QC075FgEmQFSa
+	 3KkTGUdH9ITzSDTxAIgKir0qqSVUUjtCBFhD/xiD7lCdtB/+T8Ev1TfBDeo5l0cI9cBjR
+	 9Qf9Hx47GiYed1FbRtlXNwCxdTPnb3E342QArkCeTNbsnVU96l6z1hGccMh1vhdZgHoKT
+	 UKlLf5f2ZK9B9P/Y2XIJ0M4p4hs6B7VZ0u3HyeMVfMmwiuGf1VaX/P9Tiw1izCGHjQW1r
+	 bnVYfvP8odClqwLcMziH9uxdITKH5YDsHFSlIoYMsohDgJk+ewyLFhFNy5zkVNxG+ng==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A9DFE1F01562;
+	by smtp.kernel.org (Postfix) with ESMTPS id 9B9431F00936;
 	Sun, 13 Dec 2026 16:49:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797180557;
-	bh=nj0zLZ7Gv0Q+9/TowlNY21ePBGyRybUhI70wZoQglRs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=YTX+E/itAHjkBuKWxLpVe342JqnQ4lp5GrOEyTSHKBoWs7YVZedbMaArWW5w/Pasv
-	 aKz9u4T1j/C41vpZHNdKG2ejtcUmOaGvVpf594iS2+bF7kGRtW8G/2qicX8Fv/9Q9K
-	 jB3lOdHiT/xJwFOJxMEIk8+uD6ZJObnA6OO+9uelekdLkFmK4MzBmxm8uMEGQKGsnT
-	 SAQ8QZybB3aNl9nETRpSWZYvXAN1J4OK50/ZLxJ0kwUR0A1hDVk0mGc40/OWM/x5ht
-	 NBhyqoaWSqrEoi5fG3kq2t/YlKXAreDj2dpLnmLv6h+8SQWNrgGAZ0iJY28IYsmYVc
-	 2hLwYmeX1Eq5g==
+	bh=gZlvNrvxlcUfSez1DAuxgHirHL0f0zPxhZYrU6ngNhE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=HpbENFl+f1x2cyQqDMmvKyiH+hN9zge8W1PY2la+SSLzuGwezWBGhnmQrP6OskGXS
+	 B7VdahzsBdZvbHVdI5/ovQK6CCxcprBPehk3pfsj8N1+EmumsgLJQeG+f6FhafvDT5
+	 PeBX5VDk+OAaNc9f7fGY2FqdkRNgoslwNwh+2K1GhuRvGewEikyZTDrGnrJMB43wdO
+	 kf6Z19tw4epNM/mfa9RFhVeES/z+rdQUuEQN2QfdIBLocrPQ7JHEgLBGcsqGsEEgoa
+	 +jhc5DBpoX9zRHaJjAUAG82R1d5BxCOIiRzldB/YmfHTpdqdIg4YLhHrmagTIUr0fl
+	 EjeT0GLr0/WSg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 387CD5357E;
-	Sun, 13 Dec 2026 16:49:16 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E4DCF53580;
+	Sun, 13 Dec 2026 16:49:15 +0000 (UTC)
 From: Slava Birin via B4 Relay <devnull+slavabirin1.yandex.ru@kernel.org>
-Date: Sun, 13 Dec 2026 17:49:16 +0100
-Subject: [PATCH v2 1/2] platform/asus: asus-wmi: Rename asus_hotk_* PM
- callbacks to asus_wmi_*
+Subject: [PATCH v2 0/2] platform/asus: asus-wmi: Rename PM callbacks and
+ restore battery charge threshold
+Date: Sun, 13 Dec 2026 17:49:15 +0100
+Message-Id: <20261213-asus-wmi-restore-charge-threshold-v2-0-0d87da032862@yandex.ru>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,101 +85,63 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-asus-wmi-restore-charge-threshold-v2-1-0d87da032862@yandex.ru>
-References: <20261213-asus-wmi-restore-charge-threshold-v2-0-0d87da032862@yandex.ru>
-In-Reply-To: <20261213-asus-wmi-restore-charge-threshold-v2-0-0d87da032862@yandex.ru>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WOTQ6CMBBGr0Jm7RhaiYIr72FY9Ge0Y5SaFhBCu
+ LstnsDlm7y8bxaIFJginIsFAo0c2XcJ5K4A41R3J2SbGGQpj0KKA6o4RPy8GAPF3gfCpIWk9S4
+ dnH9aVNKW2pha2EZD6rwD3XjaNq7tj+OgH2T6HM6G45yatydGkb1/9kaBApuTqjRJVdumusyqs
+ zTtwwDtuq5fW+pGK+QAAAA=
+X-Change-ID: 20261213-asus-wmi-restore-charge-threshold-a2d0bcc81d9b
 To: Corentin Chary <corentin.chary@gmail.com>, 
  "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>
 Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Slava Birin <slavabirin1@yandex.ru>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180555; l=2599;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180555; l=1488;
  i=slavabirin1@yandex.ru; s=20261208; h=from:subject:message-id;
- bh=0/GpA9Nxpq2Ejac8J7kjBOk+FbRFnRIDkMfwrgtf0kM=;
- b=sphERhAlUWPG9+gI2KbQQ4tAcpx6+MQDLQ4LO/Cuu9rQSeXoCNFsHQOUbQSq+ENtGZCFFEydA
- 2VbpyJmb+w7DlNZLzL7nIpkJ0/cXJ4fEgorLNntcz6tToO/YlyDcHnL
+ bh=THEE014nAZgpNGoDbe/TkXjvFizltNun8rcQJ395wF8=;
+ b=3jFpArm3BNtzdP5qCQGswfglfZDju5eUofRvX7soDz9IEApMgJ9gF1pAwtCc209XDMJIKAmnL
+ fN34WmnsejjB6pyN3r+VjJmYWEk6AFLqWYFoIf1q56zHtZZxHf+qZHD
 X-Developer-Key: i=slavabirin1@yandex.ru; a=ed25519;
  pk=lCMJTKIqpFN0JekBqI0LyzjdOZEYZxVJ4VIx403ESMA=
 X-Endpoint-Received: by B4 Relay for slavabirin1@yandex.ru/20261208 with
  auth_id=1794
 X-Original-From: Slava Birin <slavabirin1@yandex.ru>
 Reply-To: slavabirin1@yandex.ru
-Content-Transfer-Encoding: 7bit
 
-From: Slava Birin <slavabirin1@yandex.ru>
+Rename the legacy asus_hotk_* dev_pm_ops callbacks in asus-wmi to
+asus_wmi_* (as they manage power management for the entire driver, not
+just hotkeys), and restore the cached battery charge control threshold
+(ASUS_WMI_DEVID_RSOC) in asus_wmi_restore() after hibernation.
 
-The dev_pm_ops callbacks in asus-wmi (asus_hotk_thaw(), asus_hotk_resume(),
-asus_hotk_restore(), and asus_hotk_prepare()) still carry the legacy
-"hotk" prefix, even though they manage power management for the entire
-asus-wmi platform driver (rfkill devices, keyboard backlight, OOBE state,
-tablet mode, Ally MCU hack, etc.) and have little to do with hotkeys.
-
-Rename them to asus_wmi_{thaw,resume,restore,prepare}() to match the rest
-of the driver. No functional change intended.
-
-Suggested-by: Denis Benato <denis.benato@linux.dev>
 Signed-off-by: Slava Birin <slavabirin1@yandex.ru>
 ---
- drivers/platform/asus/asus-wmi.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Changes in v2:
+- Add patch 1/2 renaming asus_hotk_{thaw,resume,restore,prepare}() to
+  asus_wmi_{thaw,resume,restore,prepare}() (suggested by Denis Benato).
+- Update patch 2/2 to apply on top of asus_wmi_restore() and clarify in
+  the commit message that normal suspend and poweroff retain the
+  threshold while hibernation (S4) resets it.
+- Link to v1: https://patch.msgid.link/20261213-asus-wmi-restore-charge-threshold-v1-1-97a4be2a8d94@yandex.ru
 
-diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asus-wmi.c
-index c57908e6c..f5b6d4927 100644
---- a/drivers/platform/asus/asus-wmi.c
-+++ b/drivers/platform/asus/asus-wmi.c
-@@ -5405,7 +5405,7 @@ static void asus_wmi_remove(struct platform_device *device)
- 
- /* Platform driver - hibernate/resume callbacks *******************************/
- 
--static int asus_hotk_thaw(struct device *device)
-+static int asus_wmi_thaw(struct device *device)
- {
- 	struct asus_wmi *asus = dev_get_drvdata(device);
- 
-@@ -5424,7 +5424,7 @@ static int asus_hotk_thaw(struct device *device)
- 	return 0;
- }
- 
--static int asus_hotk_resume(struct device *device)
-+static int asus_wmi_resume(struct device *device)
- {
- 	struct asus_wmi *asus = dev_get_drvdata(device);
- 
-@@ -5439,7 +5439,7 @@ static int asus_hotk_resume(struct device *device)
- 	return 0;
- }
- 
--static int asus_hotk_restore(struct device *device)
-+static int asus_wmi_restore(struct device *device)
- {
- 	struct asus_wmi *asus = dev_get_drvdata(device);
- 	int bl;
-@@ -5486,7 +5486,7 @@ static int asus_hotk_restore(struct device *device)
- 	return 0;
- }
- 
--static int asus_hotk_prepare(struct device *device)
-+static int asus_wmi_prepare(struct device *device)
- {
- 	if (use_ally_mcu_hack == ASUS_WMI_ALLY_MCU_HACK_ENABLED) {
- 		acpi_execute_simple_method(NULL, ASUS_USB0_PWR_EC0_CSEE,
-@@ -5530,10 +5530,10 @@ static void asus_s2idle_check_unregister(void) {}
- #endif /* CONFIG_SUSPEND */
- 
- static const struct dev_pm_ops asus_pm_ops = {
--	.thaw = asus_hotk_thaw,
--	.restore = asus_hotk_restore,
--	.resume = asus_hotk_resume,
--	.prepare = asus_hotk_prepare,
-+	.thaw = asus_wmi_thaw,
-+	.restore = asus_wmi_restore,
-+	.resume = asus_wmi_resume,
-+	.prepare = asus_wmi_prepare,
- };
- 
- /* Registration ***************************************************************/
+To: Corentin Chary <corentin.chary@gmail.com>
+To: "Luke D. Jones" <luke@ljones.dev>
+To: Denis Benato <denis.benato@linux.dev>
+Cc: platform-driver-x86@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
 
--- 
-2.56.1
+---
+Slava Birin (2):
+      platform/asus: asus-wmi: Rename asus_hotk_* PM callbacks to asus_wmi_*
+      platform/asus: asus-wmi: Restore battery charge threshold after hibernation
+
+ drivers/platform/asus/asus-wmi.c | 23 ++++++++++++++---------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
+---
+base-commit: efc310878106a5fa976603093814b63d6ac26fb9
+change-id: 20261213-asus-wmi-restore-charge-threshold-a2d0bcc81d9b
+
+Best regards,
+--  
+Slava Birin <slavabirin1@yandex.ru>
 
 
