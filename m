@@ -1,97 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797138424;
-	b=1oJFJnqwt20Bw1qcWwc0e/KSwb7gmC6abPT3gPYPZ7mZjJ4027jWFNVmUgoix4XfMqhY
-	 qz1ZiqDIKBiPv+l/u+HaaQQ57ONrxeXPKPG+8+gsL+1M52DsIVtLFY9FpxA+IhovcBANs
-	 kqEzEWvw2tveGw6cpvpBRbgUPMWjpcuLzgsQsUkrWHhsHEpkMIx6yHxuJWMGsXaD+muyG
-	 stuf5mGjiNJoVK8GWggzpT7kGtu2nP914q7fJHefQshr3E5FPDAIx5tug030eHbkXN+//
-	 sIrejTv7YkFwQvXH+hzMKaszCyExOu38VnCaLAQ0YpQ/JWcXCLk7mfLWB8kIekhaToA==
+	t=1797138541;
+	b=XWON9Nb93D7azxpLl8ZrM2z24Jt4smy+Ona8fnlJQMmawF8R8EwDpFebxeS55yuNjbuS
+	 9dPL1ZQBv88RvvcBPf6PMsRlDGgcYxw7UpSj+p1CHxFyTsW16rIUYQizIUiqcvRxxjAjl
+	 x++9/d6dTMMD/TO+jaqMX7h5IjSiXG++wYV5SGc4/mQWqNOs89kb/Y34gVrrH7qlwAo02
+	 3FdtNyVlReoFFJVx3A7W006qPdrRLT2uB3DZDgZUtNwTGUFWZVhGZbuPNkKJ+K1jhwMKu
+	 SbhJZKlnUAlISF1T+A1g2sNxBrzSssG0830qxpXY9hFJ8hfS0602Jba/9pGHWtUsQrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797138424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797138541;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=yxEtAUGHHYYogFzHdPxQqEEGS1tjn2OuJRsE8U/dvVM=;
-	b=00GBu7w24RZefdB0Q0OUoLm5vyiXMsyF5R+56jWR3yn84xA1C7vFGQfcq7HvF6XhkkJz
-	 ZrThUHuavx4QvsDZuxeQ9f3RTPbu9rn/wANxpkSsV2AYRme/OM6UhHPreSM7AKktRXV/r
-	 BZCt2aA8yk+KYt9Y67k1bE4ugjBpM0wvZSKSnsFijFOM9WIxvS4BJ4WSIHTe/G7dkOESB
-	 j0fLu+QIYtOtIjukWrhaGzAkOfRnsLcUhA6uH3zsuT+osIyXTgGoDtat7+wMz9V6tynF0
-	 871v49NxpFLQ5uCVm9JDWXLTBblIVB+OelSnOeKaqC80YxGTwaMKWyCYKzVa9IaeT8g==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/tazlx8tQ2gWY+8E+RMNcswrCzDfjGYFcPSwTxHDkTM=;
+	b=P5FDjrs6zyDbgT2CM/wV6YY9OGg1HtVdef0Wv5SiNi7KxSjpWr2cVvK3lHUyViDvdefD
+	 pFZTn8yyAJnqku7VJV/Tm9GZhrDe5FFga1RrGdrrrK3Gq/7AHn8ouqnLNNlIVoC7mDqK6
+	 6XhvsuxjvWDQ++C1uQzoSMRWDbhzMQbti/hx/IWjzzyNQZJ5Lofb9EPR5FFVuRPO5jrh6
+	 l33q5w0To0Mx+1ylknpBBzqwmjGVkKbG/TYzShnDdI0JfOrCDAci7CliAIbVkA8YGWarr
+	 Dr//6E9omB2Jq3JxMxmX3PpndgmcR5lnUUgDgCuf23WZ1JRGjqn00ans1/TZEKSSjJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TvFscR08;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pfJqm54f;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD1FA606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 05:07:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD1FA606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8D0F606A32C
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 05:09:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8D0F606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TvFscR08
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8e44359a6c7so900162b3a.0
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 21:07:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pfJqm54f
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f03920c477so19288385ad.2
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 21:09:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797138423; x=1797743223; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yxEtAUGHHYYogFzHdPxQqEEGS1tjn2OuJRsE8U/dvVM=;
-        b=TvFscR080HZH7NsHb1XK7qYLx6ytz5BhiCt1akvTTUDwb2YqiVsQMfHTtwVwFd1WQq
-         NZFkPDbkOltqkZsTf+LZ2PGJ3+zizMnerX82N7JeJboEzZkhutmIKqdgUbt6VbhtYkjW
-         eQwGBsHhl0SaSs10wyfmukGf7KDjaywpBgIF06vn1VUibzMBVPPlSQz000cuLzt/ss6H
-         msqAYIxLySyN6bukfeJHvHiC9rqG/aSGao8YAvspJyMdc+joC+pnYcq/Et2wFnAEMw+a
-         l61lv8zmUeJqAPEqmameAET7/Ug/zdQL6q5pjNV4CfWeTGnJTTS23UeJSQiKMymwUjcb
-         8BjA==
+        d=gmail.com; s=20260707; t=1797138540; x=1797743340; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/tazlx8tQ2gWY+8E+RMNcswrCzDfjGYFcPSwTxHDkTM=;
+        b=pfJqm54fAYT6zWPQkL3+pIS4L74ulfbRh7FbZYBKTwSxu/VNSf27VuDylmNevv55/K
+         GpzZ4KYrx6z6WorCRu0A6d2BPuAJeb1hInOz7WeKSo8paDtrBRFbQbRzo3TAZakj9LXi
+         pKcqtfmP5agnVlgped3IhzAKpJ8aFIitljM/frhNXSAE0tPaC77O1T68yXA5JXHHFKij
+         WBnfSzIModhomOkewHTtAstYThu0znVftaJiZSXPXJQ0MohYrM7JeuUmQ51CUXSBSRQd
+         bkpwsL3DyXcXZkkGwdNU0CvGJTZI+U18G0iTPrgDpjZkBMtxguHAMHKASq5F/P5WPL//
+         5irQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797138423; x=1797743223;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yxEtAUGHHYYogFzHdPxQqEEGS1tjn2OuJRsE8U/dvVM=;
-        b=EJm4/7XY+pzJOOONkT2+mZG7HSzWQ0KVLOqfsISLHQnVgUi7CvujIlS+2Owg0o5nb7
-         WC+NV78jJcMqi/ogoI0u0dzmenRCfEFKuyfEKthGeUrpZkONccPC3u3X9mLsPcIjAxyt
-         zxzdk+m2j2YLqWrmvRVa0KibGjWaJXoHrjG4X64UYdDSLo4Vy7wXBiEstLzr0L4qHqGm
-         cyFHwcccSEIH9pgZbYgrDW298VJS7vCC7NUfBwWf8EEqagxxcS7fQ0ytThUPsqGjbfi8
-         EPT5IMh/DFka8s9RATyZtQVfEdaxJq//dc7jjUXW4P9eDSdWjZ8c+khzKcxTXzGm9Mu+
-         q5pg==
-X-Forwarded-Encrypted: i=1; AL+hErHz6ulkZwhgPlxClS7uxhutizD/tfPx/vOApNAhZcbvU72Pq3kTv7yoG2vhDTlwTVklKiih4E3s26V1Qpo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFnxhIs7W65+idj81HL6ikvRuHAryo9QIonFQXAvqvuoX2T/b4D
-	GNWbx6TliqW9nQUE8lmJL89o2S/uQ5tqtQRLMZQl2O70wdRCca0VlgjH
-X-Gm-Gg: AZFdTZejusCvuu5avmMrtv3RNp3WdqT/DiatvJao54FVH42Gbki3ZFPK4yqu7tcJQOx
-	R7fan5zyCaqXYrgJj9Z3m99X7xN63uw3oE22ZSJ5MAasPuS77SEIbFFW5q5kbr4yWutMhpGZbWz
-	1dXmiU/HR59n0ZGAapQxpEhTD2j8D50iYStJwyZmKoOntkbe4+M8owt1tbCgu5tLgi5XdpfxFZo
-	UsOrRfDDuVdfZDQgBGI3gEkissvh7f+j/V9+ExRtBbNVHSBKcmwf+8MRA3RXo73ro5sJaQFa06F
-	N93TTa9Tcb8gDj2CjyGKub2mFNgjrnYxKb58rAcXRYFyG9d9kCq01vVdp6Ye94MWc54pCWAZNSh
-	FFXQIriUAZWJAm+VM99RCChEKHAxUtGHHqhNosXOHrsN1KD+W6rkt0hBTrZotsJQMvrfep0yh9a
-	A2sFB2OEOX+LPGQOXuZrALvn/RktY/wqD3vlDPsKArESWK5jFiUnSgEwVTdYeYa3t4heiVQcAGk
-	/bIp5yHpnRWKx0M7Ka7A0ZxqwnreZqrjWDmW3GP8Z31oiukReSPqFIRvj5ysbmbhBMT88Nafp70
-	MVk/o+OB70MYluejmKBp9AWlFmtJa/9Rbw==
-X-Received: by 2002:a05:6a00:3cd1:b0:88d:20ff:15c9 with SMTP id d2e1a72fcca58-8e983576d07mr2380626b3a.17.1797138422977;
-        Sat, 12 Dec 2026 21:07:02 -0800 (PST)
-Received: from arm-a100.. ([140.112.28.118])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea4535dff6sm965755b3a.38.2026.12.12.21.07.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 21:07:02 -0800 (PST)
-From: Tzu-Ching Yang <shingekinocore@gmail.com>
-To: Max Filippov <jcmvbkbc@gmail.com>
-Cc: Chris Zankel <chris@zankel.net>,
-	Yury Norov <yury.norov@gmail.com>,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	Arnd Bergmann <arnd@arndb.de>,
-	linux-arch@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] xtensa: bitops: use the builtins for __ffs(), ffs(), ffz() and __fls()
-Date: Sun, 13 Dec 2026 13:06:54 +0800
-Message-Id: <20261213050654.2617916-1-shingekinocore@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <CAMo8Bf+EU9G6For20ekOX+qYMAU_3R_m06UAsm0BhaeOV1W+fg@mail.gmail.com>
-References: <20261201142253.1986402-1-shingekinocore@gmail.com> <CAMo8Bf+EU9G6For20ekOX+qYMAU_3R_m06UAsm0BhaeOV1W+fg@mail.gmail.com>
+        d=1e100.net; s=20260707; t=1797138540; x=1797743340;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/tazlx8tQ2gWY+8E+RMNcswrCzDfjGYFcPSwTxHDkTM=;
+        b=y/on68vcocJGwjkElewMlP5BlbCZHIWCe3WoWIUryCR/XvjEYtIDhTmHx9g5VyGGMP
+         UbKxSCcj7Wirr5lnuHQj+8Tx0ldkKrSOP4uPAsrM495IVgv8WWOEQzWCm2ttUOkeabsy
+         WktJnhiY11SxKL8SiOXdQz8ducUzi+cmuY5nTTA1ylNKu1uGZK0fKa+yOxLeKBKWv19i
+         AV0Py5R0KdoMBQWZj8bFcKiNyxlx1uto52HSiivAXbyPCbHYRIQd+VFp4KPvSvU/gwt8
+         lczZkVZs0e59qRfeWQGYKVTxz9DrLLo1RJ7L4AkYp1UVnDXnGiwuzBsVcyaB5HDqvnib
+         hMNg==
+X-Forwarded-Encrypted: i=1; AL+hErGVtJMrI1vZWS2IvEHfSRNo68CdJnCaW7kluzlmbZhAy2mbPW1+TbMRrMniwP2b6j33giGD095/I3sHJjA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHW+ALn7hJUs/ymHo7iYqiUUNEjBAUP8KrtbwaQKz6RS0Wi0RLK
+	1acF304JM9z5VJiUmSHcR7BRHJav77VwDYJiWeioYXh0+1mSnHtZ9X17
+X-Gm-Gg: AZFdTZePnM4aYPpshE0uiFcyCIIHQabox3wq2e/WKUFCsZ7p/ZG0n/4XL9RMjbjZGwG
+	orlMqvmWEK6z7ZRYC9bze/V2UBA1YE6iIlHOzxmk3Ho0uLb5FcSb0JGTov2LlFO+RDB6fuKlp3o
+	e9/UAuPLHyByiJ1EIOPn01vy1JblTZLkG2gY2k8mGqbdwlZ8UE6IGPEF68GbeVcjlboFQf9LXsx
+	3IV4YBV3L5thbeTUieaCChhYXOb3rpcZ/rY9vgCOVP5YlobVT6ee61hTgNLycUjvcroOzdeFswb
+	PgI8f/xo5okZDffkTfDbHnxup6gjyCiIHO37k8tnZdHPVM3qQ9IxGfM8fxd7pZxDixt0MCHsek8
+	e0+UuV7K8f8qfZfYOP8FcFxP9wtw/rvRXFqPFNMOS919BxsE7idRZna92yc6ZFAqZItv62cMCbp
+	wl3OMnTA2QXtmeshOF3/TKg6RbFhRw6dboHsKWmfLy0IUdP0ecK7X6Tn9GrTWlFpKTuUqwIZD1P
+	396dXbZW++fmouitztnjJm4f/khrzeXL6wX6vD+WljpAttmHGQGS5d0OKBSiA4I8v72mVHfOEJy
+	BiU3hAqHwJQdB51bq3aoXidPkavVgSlAx/4ckjs=
+X-Received: by 2002:a17:902:e88a:b0:2f0:7ba2:e9ed with SMTP id d9443c01a7336-2f4a92d843bmr22698745ad.44.1797138539749;
+        Sat, 12 Dec 2026 21:08:59 -0800 (PST)
+Received: from localhost ([143.92.127.226])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b71a0esm12383715ad.51.2026.12.12.21.08.52
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 12 Dec 2026 21:08:59 -0800 (PST)
+From: "YuKun.Song" <rkun422@gmail.com>
+To: Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Paul Durrant <paul@xen.org>
+Cc: Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	kvm@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	syzbot+e42793f1299e53beb2ee@syzkaller.appspotmail.com,
+	"YuKun.Song" <rkun422@gmail.com>
+Subject: [PATCH] KVM: x86/xen: Don't use the fast path for timer delivery on PREEMPT_RT
+Date: Sun, 13 Dec 2026 13:08:34 +0800
+Message-ID: <20261213050834.89030-1-rkun422@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,47 +112,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, 12 Dec 2026, Max Filippov wrote:
-> > The builtins need a GCC built for a core with NSA, as the rest of
-> > such a kernel already does (entry.S uses nsau);
->
-> This statement is not correct, currently the kernel builds
-> successfully for cores without nsa/nsau. All uses of nsa/nsau in
-> assembly code are under the #if XCHAL_HAVE_NSA.
+The Xen timer is a hard hrtimer (HRTIMER_MODE_ABS_HARD), so
+xen_timer_callback() runs in hardirq context even on PREEMPT_RT. Since
+commit 77c9b9dea4fb ("KVM: x86/xen: Use fast path for Xen timer
+delivery") the callback calls kvm_xen_set_evtchn_fast(), which takes
+gpc->lock with read_lock_irqsave(). gpc->lock is an rwlock_t, which is a
+sleeping lock on PREEMPT_RT, so arming a Xen vCPU timer is enough to
+trigger:
 
-You are right, I worded it badly: by "such a kernel" I meant a kernel
-configured for a core with NSA. For a core without NSA the patch
-changes nothing: the builtins are only used under #if XCHAL_HAVE_NSA,
-and the generated code is the same with and without the patch.
+  BUG: sleeping function called from invalid context at kernel/locking/spinlock_rt.c:248
+  ...
+  [ BUG: Invalid wait context ]
+  swapper/0/0 is trying to lock:
+   (&gpc->lock){....}-{3:3}, at: kvm_xen_set_evtchn_fast
+  context-{2:2}
+  Call Trace:
+   <IRQ>
+   rt_read_lock
+   kvm_xen_set_evtchn_fast
+   xen_timer_callback
+   __hrtimer_run_queues
+   hrtimer_interrupt
 
-> > with a GCC built
-> > without NSA, this patch fails to link (undefined __ffssi2).
->
-> This would be a regression. Implementation of __ffssi2 can be ported
-> from libgcc.
+On PREEMPT_RT, treat the fast path as having returned -EWOULDBLOCK, so
+the callback takes the existing deferred path: it bumps timer_pending
+and kicks the vCPU, which delivers the event from
+kvm_xen_inject_timer_irqs() in process context. This is what the
+callback did before the commit above. The timer still expires at the
+same time; only the delivery moves to the vCPU. Non-RT kernels are not
+affected.
 
-It is not a regression, and I should not have put that sentence in
-the notes. Sorry for the confusion. It comes from a test of one worry:
-with a GCC that has no NSA, __builtin_ctzl() becomes a call to
-__ctzsi2(), which lib/clz_ctz.c implements with __ffs(), so it would
-call itself. I checked that the patch cannot produce an image that
-does that. With generic_kc705_defconfig and GCC 16.2:
+Fixes: 77c9b9dea4fb ("KVM: x86/xen: Use fast path for Xen timer delivery")
+Cc: stable@vger.kernel.org
+Reported-by: syzbot+e42793f1299e53beb2ee@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=e42793f1299e53beb2ee
+Signed-off-by: YuKun.Song <rkun422@gmail.com>
+---
+Tested on mainline 007722b8211f with the syzbot PREEMPT_RT config and
+the syzbot C reproducer, in QEMU/KVM with nested VMX and
+"-cpu host,+invtsc" (KVM refuses to load on PREEMPT_RT without a
+constant TSC). Without the patch, 3 of 4 VMs hit the splat about one
+second after the reproducer starts. With the patch, 4 VMs ran the
+reproducer for 15 minutes each (about 22,700 runs per VM) with no splat.
 
-  kernel  GCC     assembler  before  with the patch
-  NSA     NSA     NSA        builds  builds
-  no NSA  no NSA  no NSA     builds  builds, same code
-  no NSA  NSA     NSA        builds  builds, same code
-  NSA     no NSA  no NSA     fails   fails (unknown opcode nsau)
-  NSA     no NSA  NSA        builds  fails to link
+ arch/x86/kvm/xen.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-A toolchain without NSA cannot build a kernel for a core with NSA,
-with or without the patch (fourth row). Only the last row changes. To
-get it I turned NSA off for GCC only in the dc233c configuration, so
-that GCC and the assembler disagree about the core. There the link
-fails, so no such image is produced.
+diff --git a/arch/x86/kvm/xen.c b/arch/x86/kvm/xen.c
+index 6aa00f746c..a623f961af 100644
+--- a/arch/x86/kvm/xen.c
++++ b/arch/x86/kvm/xen.c
+@@ -136,7 +136,9 @@ static enum hrtimer_restart xen_timer_callback(struct hrtimer *timer)
+ 	e.port = vcpu->arch.xen.timer_virq;
+ 	e.priority = KVM_IRQ_ROUTING_XEN_EVTCHN_PRIO_2LEVEL;
+ 
+-	rc = kvm_xen_set_evtchn_fast(&e, vcpu->kvm);
++	/* gpc->lock is a sleeping lock on PREEMPT_RT; defer to the vCPU. */
++	rc = IS_ENABLED(CONFIG_PREEMPT_RT) ? -EWOULDBLOCK :
++	     kvm_xen_set_evtchn_fast(&e, vcpu->kvm);
+ 	if (rc != -EWOULDBLOCK) {
+ 		vcpu->arch.xen.timer_expires = 0;
+ 		return HRTIMER_NORESTART;
+-- 
+2.31.1
 
-With __ffssi2 added, the kernel of the last row would link and then
-recurse.
-
-Thanks,
-Tzu-Ching
