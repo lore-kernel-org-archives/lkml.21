@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150817;
-	b=43BYD+4u+gjheO6UwxSFtggrcgpQtCickgbntmc6bp5ZEwkDiYrlLOSsbenGQH0AvvW5
-	 4HPxHwAb2KiFcZKQ2htSOMMNbeY+7DNHRBfERK3jd3wSZ0diiyv3MMJmBubWX0xtTGyji
-	 vTtLY/rq+/p3utdHpotmtjIbXICaLWKkyiHZxor/cAZgsFHK8gEfvGtEDNLZ9El7aTsNH
-	 9jk9u4/P3gwsNFVI3jJqEyGvw+1ot1L+UuqCeoqCft2+AV02HP8OFkyQdQjwRJTuiEO1Q
-	 ETKChCe3zPbZe3EkxprO8rczklBihHPLnIV6Zw1iifbHf85gxU3HYkFgEOZD7ZTUr3w==
+	t=1797150822;
+	b=egEl0ZyHsc0lPYBtoLB0hj+GMqUqbVWwpdDAteja/KtKMEs3i7OfMsTunefzDO1rqQip
+	 fLtZRTbhLYE0uTZzUSwz856wlS8ft+QHjDE74sdRDXkts+vKyR+nIi83ZPFxXGO2E1p9b
+	 yFSU5gVqZT2kdbJLL+NZdxiJejVlErhCCKtrUG5L1HaptBt3ZH6vxMSlqIpiEiX9623Gh
+	 gSJPwRj90vG6v8enw0c8/A5lXqKswXohX6JJxhxIOoPytUekrvdGBqDh/6aDUZjw3J0eE
+	 wm7by+VsR7ldNJyNWDqCWYpqi3iS54kzMNyu17jYdjANG7tpqX65h2dLMxKIlPAVbzQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150817;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150822;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MPbSHAAvRZjGLQMV7UfdavGgVXCSdesPQ7TSnvBaeQU=;
-	b=1oF7qYNaihxf0CRioI8okq7Nb8jozVRqlRMwU9IlID9yJevn1Pz8r8m28mmI6diZQNBk
-	 i75zql78nGiTLaXaGBloIaEbGx83P/5AquWAUatD94kH4vn3sEwmcRqjIuTGLWLt03eeN
-	 MZGKUqDyr/jAs+/XdX3dv8mhghy+NJ4WykM3YfqIujkMEmLeBnhAhEjDvG1oreUk4YS0q
-	 5eg1X5u9id2qqMrgCgfSuzid0X2JgW5uV56bPAnpv6Lx77cwjXLzUF4OxdyQYeh0MjRus
-	 WfmidlTdx93Mrw2u+E28hWH+IBogMpPU0ocYVPad4L2H9A7Y6tCi5VHIiaIfA8/Q2Fg==
+	bh=gqmABz1TxaNQoL6tQKmqWEkQTxw/XL2dMSfo40bT0ro=;
+	b=JYfeV75I3ImX6lhYCIpLNUapGv9sD8e1k8kbFJFaiW1ZuBKgKEqMnbl9wZWWSQpJ9eBv
+	 UNKKkuKNeuwuojcBD+WAmGw0wUHW5u7dgFGQNMgDShSgF1rOGh6piCQf23oo2x3Haafz+
+	 7TOsqI81tjdWU6v3ohi+FsF6DUSqnYGDce8x29t1lW+MpwFZgQNbIDZdSkBr5DydEMciH
+	 6pDULGD8aX34BK70xxv4qN4P+eHaI4Gb8ivAipaSstxiN/ffD2iBi/hA1kCoy6giaIG1a
+	 jxtrbQT3DEUMMjIzcmV05PgrV8I4OfJOGSL6p8p83r6G0CybM6BDb4Z9auI3YL06NLQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ojy2MuEI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMdFwcIf;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F944606A68A;
-	Sun, 13 Dec 2026 08:33:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77FDD60A3819;
+	Sun, 13 Dec 2026 08:33:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ojy2MuEI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMdFwcIf
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150816;
-	b=2E3ikt85ozYttDZU/+7YPYp3SeylAFigGpKVBpq4hsFcypw+icPpSTJePNXR1zfrO3sO
-	 YQh87+T86eQOWFyclqWN7GXMZ3xXxqwUXfwkl1yzGF+Z5qdPRKixWhb9Qa9iYQvpCsYGK
-	 Rac26PjvC0LbZ9dCGXyf+oVVzMg/nxmv+oJ5O5TsPsion066G6BPpl5yHfbDsxn9/n7z2
-	 bdR/YeJ40CiAjdxynRxdxRKmJOVBneZ3eKX5mlH136zqOnreVYeyfo4VsrSP6OoOI1qEd
-	 r1AGWeHXeYb1h+u9OQheKymVBDMzxaiR+uCh7JDjBe8Uwd7qe62e7yw6/mHAxFeNOLw==
+	t=1797150822;
+	b=Vu6GrKZmx0d46jv0ZSPExbC6bu/plmQKf5T7xAlWHDfe2wIlg2M6wr2NEfrVjAwtGG9m
+	 Q7MCZ4VYRhfMuWs8wbggPfEbr6z0m+ukHisKX/DM2bWb8JF+f3Uf3jI1eJZ041D4Me7mh
+	 e+EIZ7x4/p+zTdXOlKROAEcNPXPse5eye+JS9+lvhjv1ko9ttShKOFRC6Nx804ltEsqFT
+	 pADVS8TlA9cXZcICrqYS6cINsH3vUU5zJOD8W5llTDN0zPzldyYCJ08Qg9YkPiLNX+Dn/
+	 wffynRM12a0VGW64CP7wFUEt3Ir1WVDwj0iFrwUWTlJFRv2X9c1KquQuejS5FMoZe8w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150816;
+	c=relaxed/relaxed; t=1797150822;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MPbSHAAvRZjGLQMV7UfdavGgVXCSdesPQ7TSnvBaeQU=;
-	b=BG/XIh5LRWozP42L+OEQxTkt+D81mJp6t4MkvXPhTwMB09z0lzTTKRI5G/WwhwH7asad
-	 mkFsgkO1Lv5usFUchdQQX6bWwFr2dSzXXu3jHZTJIoS9CrhCq0Zd0aSZdkaVcgD0BU0M5
-	 ktEmHYa7Kz4HAOwUjYbpGimrCXUqBA6ZG3V/d78BmSM2x1Xk3DMxERm01sgrxBdXVuJBl
-	 +L0xnxtxG+QcdgeYq4D472QoxcZxy+7Tx3wFN85CdP+JIFI0FxZsVIQAN8QpYZBzJQyAy
-	 HdEzwVYOvXcyXaFiZTc1K+MGh5QMCeWCh/Zv0VD8/lNW9Ms2QebWtYhTDkLp4dDcHjg==
+	bh=gqmABz1TxaNQoL6tQKmqWEkQTxw/XL2dMSfo40bT0ro=;
+	b=Hkat7DKqgKEEtjae6fR/32xj1ZbLl5rFwN8wguJcC/gMa5oKOWMYibf/va39ncV54GN/
+	 fG0VN5RelNrbm8MdoOwSvxU1a8uKiAKc3dk02/ElcZ2w2S8cqL9iF4S4/UQp1mi9nMYZB
+	 l5c+1qWvgL8in+kAEeNb2Xg2S6gcjMukk5elZL7EJAOsLy7xRVKQs0zSkzmNExJnaSuR+
+	 1AI9x7L+nYmiVuHLKpdFDUF2CoDQui/2tnniidj+7NsKPolp50vpgiV8K/A3tphD9NNX1
+	 /PV7kiAhXn2jJsFe2lj8HpBLOiODCqi0nz+6ECLGAF4Ycm/cFcqVDqQONDnigqvsbYA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DAC931F01577;
-	Sun, 13 Dec 2026 08:33:34 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5057B1F01565;
+	Sun, 13 Dec 2026 08:33:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150816;
-	bh=MPbSHAAvRZjGLQMV7UfdavGgVXCSdesPQ7TSnvBaeQU=;
+	s=k20260515; t=1797150822;
+	bh=gqmABz1TxaNQoL6tQKmqWEkQTxw/XL2dMSfo40bT0ro=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ojy2MuEIjAWIMpopLrM7LJUxJld2ggeZiloafeYfgI7BJuvO52JH+DJt7dSs6ivza
-	 KlCt4d2RIjhO/ECeQXGb2AxDIpgvHxXepOyyoA6yIKK2kuofbSoO8qxXPkwCx5tYX0
-	 +mg9GUC/qqcAPyWldtDda7kadakNqY7PkTI1vCVeSgWkD6kwEIWh9GSnYEuBNBXbbO
-	 rw740UWU3lCbdBp08Zuhn7kvMpg3ZaenIpDFPcDfLVMnlJxWxn1lTZk3RqRItMScvV
-	 zTaaIwE63GqNG6X3gT2HXjOt0D1gNlc4zinYzr0W7h1SNL8wxBvxdUuz9B1gpsVKIf
-	 +SJsHjQPa26kw==
+	b=hMdFwcIf0kKHX72mct28SMgak3apsxYYRuP9szwrsM7oVVHu46Fk+g8bqxwfxT/XM
+	 SC8EmJHG5dddaEPx+T43qAGNC75q+EitS3b9PLhAWOq+w7Ir/IAZMTA21uflp6mDcG
+	 bbGjjny1hCtDY7dt42AFaxHm77E7BAHgxlfrWWzEOB/OkNOjNaL1lI1j7BwG7vbmgm
+	 OVhexW4tLiyhZcjtpDYWvwjRtFtETOgJstGdy41vnUvdM9b2tsWeRRxkYTI3ZF8S/d
+	 WAIKvPZ4CJL/KoOB/OZjDOfLP5qYk1t9gRfX/RCxzzOvWeASG+Pqvi+sR0WhvNNqo7
+	 BMsH4qtsB157g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 65440532C2;
-	Sun, 13 Dec 2026 08:33:34 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id CF78C532D6;
+	Sun, 13 Dec 2026 08:33:39 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:03:32 +0530
-Subject: [PATCH 1/3] dt-bindings: pinctrl: mediatek,mt6895-pinctrl: Add
- MT6983
+Date: Sun, 13 Dec 2026 14:03:40 +0530
+Subject: [PATCH 3/4] clk: mediatek: Add MT6983 I2C, UFS and audio clock
+ controllers
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,25 +84,27 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-pinctrl-v1-1-1fa6a7131699@yahoo.com>
-References: <20261213-aries-pinctrl-v1-0-1fa6a7131699@yahoo.com>
-In-Reply-To: <20261213-aries-pinctrl-v1-0-1fa6a7131699@yahoo.com>
-To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+Message-Id: <20261213-aries-clk-v1-3-040b3aa93f07@yahoo.com>
+References: <20261213-aries-clk-v1-0-040b3aa93f07@yahoo.com>
+In-Reply-To: <20261213-aries-clk-v1-0-040b3aa93f07@yahoo.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Alexander Letuchiy <asalde.le1@gmail.com>, Sean Wang <sean.wang@kernel.org>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Eugen Hristev <ehristev@kernel.org>, 
+ Chun-Jie Chen <chun-jie.chen@mediatek.com>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
+ linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150811; l=1990;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150817; l=13816;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=LGnIiD+ebmzTo6bDDJc9Aob+F0LeF6JO8302iD6W100=;
- b=dy86lyTBNK+32Z3ZzOFl4cy8sxFD+ArCqk7GiUM2SMIVDL6k3N9TqSkVNJeVym50FiLsU+lge
- Wo20FkZJbFmAysnSrJGNttrUeLafLqi/VaVn37RbYCBChz1flluvyPO
+ bh=Oy1wNqudiIRWws0a/XxQvjPs/gPHAYsXpfhD7VR4SeQ=;
+ b=nZMbpjMB6CLAxbNenILKArTKAAslKTsq1mPgnf2fnpT3KXB6bciC0LUv+M4oRac7PqN1iELYl
+ EJN14dv5jWoCAaiVlEmi0uHID7rIkC1xPkh2AbxHQJNw79/R5EDTZrX
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -113,55 +115,380 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The MT6983 (Dimensity 9000) pin controller has the same register layout
-as the MT6895 one: the same thirteen IO configuration groups and five
-EINT blocks, with the same names, and the same pin configuration
-properties.
-
-Add its compatible to the MT6895 binding.
+Add the clock drivers for the MT6983 imp_iic_wrap I2C controller gates,
+the ufscfg_ao and ufscfg_pdn UFS host controller gates and resets, and the
+audsys audio front end gates.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- .../devicetree/bindings/pinctrl/mediatek,mt6895-pinctrl.yaml  | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ drivers/clk/mediatek/Kconfig                   |  30 ++++++
+ drivers/clk/mediatek/Makefile                  |   3 +
+ drivers/clk/mediatek/clk-mt6983-aud.c          | 131 +++++++++++++++++++++++++
+ drivers/clk/mediatek/clk-mt6983-imp_iic_wrap.c |  84 ++++++++++++++++
+ drivers/clk/mediatek/clk-mt6983-ufs.c          |  73 ++++++++++++++
+ 5 files changed, 321 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/pinctrl/mediatek,mt6895-pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/mediatek,mt6895-pinctrl.yaml
-index e3ecfffc084e..ba8b5da1f318 100644
---- a/Documentation/devicetree/bindings/pinctrl/mediatek,mt6895-pinctrl.yaml
-+++ b/Documentation/devicetree/bindings/pinctrl/mediatek,mt6895-pinctrl.yaml
-@@ -4,17 +4,19 @@
- $id: http://devicetree.org/schemas/pinctrl/mediatek,mt6895-pinctrl.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/clk/mediatek/Kconfig b/drivers/clk/mediatek/Kconfig
+index eddc44ea2765..504672e6c51b 100644
+--- a/drivers/clk/mediatek/Kconfig
++++ b/drivers/clk/mediatek/Kconfig
+@@ -384,6 +384,36 @@ config COMMON_CLK_MT6983
+ 	  They are needed by nearly every peripheral of the SoC, so say Y
+ 	  here when building a kernel for an MT6983 based device.
  
--title: MediaTek MT6895 Pin Controller
-+title: MediaTek MT6895 and MT6983 Pin Controller
++config COMMON_CLK_MT6983_AUDSYS
++	tristate "Clock driver for MediaTek MT6983 audsys"
++	depends on COMMON_CLK_MT6983
++	default COMMON_CLK_MT6983
++	help
++	  This driver supports the clock gates of the MediaTek MT6983
++	  audio subsystem, which feed the audio front end, its interfaces
++	  and the audio codec connection.
++	  Say Y or M here if you want audio on an MT6983 based device.
++
++config COMMON_CLK_MT6983_IMP_IIC_WRAP
++	tristate "Clock driver for MediaTek MT6983 imp_iic_wrap"
++	depends on COMMON_CLK_MT6983
++	default COMMON_CLK_MT6983
++	help
++	  This driver supports the clock gates of the MediaTek MT6983
++	  IMP IIC wrappers, which feed the I2C controllers of the SoC.
++	  Most boards have their PMIC companions, sensors and touch
++	  controllers on I2C, so say Y or M here.
++
++config COMMON_CLK_MT6983_UFS
++	tristate "Clock driver for MediaTek MT6983 ufscfg"
++	depends on COMMON_CLK_MT6983
++	default COMMON_CLK_MT6983 && SCSI_UFS_MEDIATEK
++	help
++	  This driver supports the clock gates and resets of the
++	  MediaTek MT6983 UFS host controller and its M-PHY, in the
++	  UFSCFG_AO and UFSCFG_PDN blocks.
++	  Say Y or M here if the device boots from UFS storage.
++
  
- maintainers:
-   - Alexander Letuchiy <asalde.le1@gmail.com>
- 
- description:
--  The MediaTek MT6895 Pin controller is used to control SoC pins.
-+  The MediaTek MT6895 and MT6983 Pin controllers are used to control SoC pins.
- 
- properties:
-   compatible:
--    const: mediatek,mt6895-pinctrl
-+    enum:
-+      - mediatek,mt6895-pinctrl
-+      - mediatek,mt6983-pinctrl
- 
-   reg:
-     items:
-@@ -108,7 +110,8 @@ patternProperties:
-             description:
-               Integer array, represents gpio pin number and mux setting.
-               Supported pin number and mux are defined as macros in
--              arch/arm64/boot/dts/mediatek/mt6895-pinfunc.h for this SoC.
-+              arch/arm64/boot/dts/mediatek/mt6895-pinfunc.h and
-+              arch/arm64/boot/dts/mediatek/mt6983-pinfunc.h.
- 
-           drive-strength:
-             enum: [2, 4, 6, 8, 10, 12, 14, 16]
+ config COMMON_CLK_MT7622
+ 	tristate "Clock driver for MediaTek MT7622"
+diff --git a/drivers/clk/mediatek/Makefile b/drivers/clk/mediatek/Makefile
+index 502f644d737a..47b5cb2ddb97 100644
+--- a/drivers/clk/mediatek/Makefile
++++ b/drivers/clk/mediatek/Makefile
+@@ -54,6 +54,9 @@ obj-$(CONFIG_COMMON_CLK_MT2712_VENCSYS) += clk-mt2712-venc.o
+ obj-$(CONFIG_COMMON_CLK_MT6983) += clk-mt6983-apmixedsys.o clk-mt6983-topckgen.o \
+ 				   clk-mt6983-vlpckgen.o clk-mt6983-infra_ao.o \
+ 				   clk-mt6983-peri_ao.o
++obj-$(CONFIG_COMMON_CLK_MT6983_AUDSYS) += clk-mt6983-aud.o
++obj-$(CONFIG_COMMON_CLK_MT6983_IMP_IIC_WRAP) += clk-mt6983-imp_iic_wrap.o
++obj-$(CONFIG_COMMON_CLK_MT6983_UFS) += clk-mt6983-ufs.o
+ obj-$(CONFIG_COMMON_CLK_MT7622) += clk-mt7622-apmixedsys.o clk-mt7622.o \
+ 				   clk-mt7622-infracfg.o
+ obj-$(CONFIG_COMMON_CLK_MT7622_ETHSYS) += clk-mt7622-eth.o
+diff --git a/drivers/clk/mediatek/clk-mt6983-aud.c b/drivers/clk/mediatek/clk-mt6983-aud.c
+new file mode 100644
+index 000000000000..ea2b83adbcac
+--- /dev/null
++++ b/drivers/clk/mediatek/clk-mt6983-aud.c
+@@ -0,0 +1,131 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * MediaTek MT6983 audio subsystem clocks
++ *
++ * Based on clk-mt8192-aud.c
++ */
++
++#include <linux/clk-provider.h>
++#include <linux/mod_devicetable.h>
++#include <linux/module.h>
++#include <linux/of_platform.h>
++#include <linux/platform_device.h>
++
++#include "clk-mtk.h"
++#include "clk-gate.h"
++
++#include <dt-bindings/clock/mediatek,mt6983-clk.h>
++
++static const struct mtk_gate_regs aud0_cg_regs = {
++	.set_ofs = 0x0,
++	.clr_ofs = 0x0,
++	.sta_ofs = 0x0,
++};
++
++static const struct mtk_gate_regs aud1_cg_regs = {
++	.set_ofs = 0x4,
++	.clr_ofs = 0x4,
++	.sta_ofs = 0x4,
++};
++
++static const struct mtk_gate_regs aud2_cg_regs = {
++	.set_ofs = 0x8,
++	.clr_ofs = 0x8,
++	.sta_ofs = 0x8,
++};
++
++#define GATE_AUD0(_id, _name, _parent, _shift)	\
++	GATE_MTK(_id, _name, _parent, &aud0_cg_regs, _shift, &mtk_clk_gate_ops_no_setclr)
++
++#define GATE_AUD1(_id, _name, _parent, _shift)	\
++	GATE_MTK(_id, _name, _parent, &aud1_cg_regs, _shift, &mtk_clk_gate_ops_no_setclr)
++
++#define GATE_AUD2(_id, _name, _parent, _shift)	\
++	GATE_MTK(_id, _name, _parent, &aud2_cg_regs, _shift, &mtk_clk_gate_ops_no_setclr)
++
++static const struct mtk_gate aud_clks[] = {
++	GATE_AUD0(CLK_AUD_AFE, "aud_afe", "audio_sel", 2),
++	GATE_AUD0(CLK_AUD_22M, "aud_22m", "aud_engen1_sel", 8),
++	GATE_AUD0(CLK_AUD_24M, "aud_24m", "aud_engen2_sel", 9),
++	GATE_AUD0(CLK_AUD_APLL2_TUNER, "aud_apll2_tuner", "aud_engen2_sel", 18),
++	GATE_AUD0(CLK_AUD_APLL_TUNER, "aud_apll_tuner", "aud_engen1_sel", 19),
++	GATE_AUD0(CLK_AUD_TDM, "aud_tdm", "aud_1_sel", 20),
++	GATE_AUD0(CLK_AUD_ADC, "aud_adc", "audio_sel", 24),
++	GATE_AUD0(CLK_AUD_DAC, "aud_dac", "audio_sel", 25),
++	GATE_AUD0(CLK_AUD_DAC_PREDIS, "aud_dac_predis", "audio_sel", 26),
++	GATE_AUD0(CLK_AUD_TML, "aud_tml", "audio_sel", 27),
++	GATE_AUD0(CLK_AUD_NLE, "aud_nle", "audio_sel", 28),
++	GATE_AUD1(CLK_AUD_GENERAL3_ASRC, "aud_general3_asrc", "audio_sel", 11),
++	GATE_AUD1(CLK_AUD_CONNSYS_I2S_ASRC, "aud_connsys_i2s_asrc", "audio_sel", 12),
++	GATE_AUD1(CLK_AUD_GENERAL1_ASRC, "aud_general1_asrc", "audio_sel", 13),
++	GATE_AUD1(CLK_AUD_GENERAL2_ASRC, "aud_general2_asrc", "audio_sel", 14),
++	GATE_AUD1(CLK_AUD_DAC_HIRES, "aud_dac_hires", "audio_h_sel", 15),
++	GATE_AUD1(CLK_AUD_ADC_HIRES, "aud_adc_hires", "audio_h_sel", 16),
++	GATE_AUD1(CLK_AUD_ADC_HIRES_TML, "aud_adc_hires_tml", "audio_h_sel", 17),
++	GATE_AUD1(CLK_AUD_ADDA6_ADC, "aud_adda6_adc", "audio_sel", 20),
++	GATE_AUD1(CLK_AUD_ADDA6_ADC_HIRES, "aud_adda6_adc_hires", "audio_h_sel", 21),
++	GATE_AUD1(CLK_AUD_ADDA7_ADC, "aud_adda7_adc", "audio_sel", 22),
++	GATE_AUD1(CLK_AUD_ADDA7_ADC_HIRES, "aud_adda7_adc_hires", "audio_h_sel", 23),
++	GATE_AUD1(CLK_AUD_3RD_DAC, "aud_3rd_dac", "audio_sel", 28),
++	GATE_AUD1(CLK_AUD_3RD_DAC_PREDIS, "aud_3rd_dac_predis", "audio_sel", 29),
++	GATE_AUD1(CLK_AUD_3RD_DAC_TML, "aud_3rd_dac_tml", "audio_sel", 30),
++	GATE_AUD1(CLK_AUD_3RD_DAC_HIRES, "aud_3rd_dac_hires", "audio_h_sel", 31),
++	GATE_AUD2(CLK_AUD_I2S5_B, "aud_i2s5_b", "audio_sel", 0),
++	GATE_AUD2(CLK_AUD_I2S6_B, "aud_i2s6_b", "audio_sel", 1),
++	GATE_AUD2(CLK_AUD_I2S7_B, "aud_i2s7_b", "audio_sel", 2),
++	GATE_AUD2(CLK_AUD_I2S8_B, "aud_i2s8_b", "audio_sel", 3),
++	GATE_AUD2(CLK_AUD_I2S9_B, "aud_i2s9_b", "audio_sel", 4),
++	GATE_AUD2(CLK_AUD_ETDM_IN0_B, "aud_etdm_in0_b", "audio_sel", 5),
++	GATE_AUD2(CLK_AUD_ETDM_OUT0_B, "aud_etdm_out0_b", "audio_sel", 6),
++	GATE_AUD2(CLK_AUD_I2S1_B, "aud_i2s1_b", "audio_sel", 7),
++	GATE_AUD2(CLK_AUD_I2S2_B, "aud_i2s2_b", "audio_sel", 8),
++	GATE_AUD2(CLK_AUD_I2S3_B, "aud_i2s3_b", "audio_sel", 9),
++	GATE_AUD2(CLK_AUD_I2S4_B, "aud_i2s4_b", "audio_sel", 10),
++	GATE_AUD2(CLK_AUD_ETDM_IN1_B, "aud_etdm_in1_b", "audio_sel", 23),
++	GATE_AUD2(CLK_AUD_ETDM_OUT1_B, "aud_etdm_out1_b", "audio_sel", 24),
++};
++
++static const struct mtk_clk_desc aud_desc = {
++	.clks = aud_clks,
++	.num_clks = ARRAY_SIZE(aud_clks),
++};
++
++static int clk_mt6983_aud_probe(struct platform_device *pdev)
++{
++	int ret;
++
++	ret = mtk_clk_simple_probe(pdev);
++	if (ret)
++		return ret;
++
++	ret = devm_of_platform_populate(&pdev->dev);
++	if (ret)
++		mtk_clk_simple_remove(pdev);
++
++	return ret;
++}
++
++static void clk_mt6983_aud_remove(struct platform_device *pdev)
++{
++	of_platform_depopulate(&pdev->dev);
++	mtk_clk_simple_remove(pdev);
++}
++
++static const struct of_device_id of_match_clk_mt6983_aud[] = {
++	{ .compatible = "mediatek,mt6983-audsys", .data = &aud_desc },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, of_match_clk_mt6983_aud);
++
++static struct platform_driver clk_mt6983_aud_drv = {
++	.probe = clk_mt6983_aud_probe,
++	.remove = clk_mt6983_aud_remove,
++	.driver = {
++		.name = "clk-mt6983-aud",
++		.of_match_table = of_match_clk_mt6983_aud,
++	},
++};
++module_platform_driver(clk_mt6983_aud_drv);
++
++MODULE_DESCRIPTION("MediaTek MT6983 audio clocks driver");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/clk/mediatek/clk-mt6983-imp_iic_wrap.c b/drivers/clk/mediatek/clk-mt6983-imp_iic_wrap.c
+new file mode 100644
+index 000000000000..4222a97b1fe6
+--- /dev/null
++++ b/drivers/clk/mediatek/clk-mt6983-imp_iic_wrap.c
+@@ -0,0 +1,84 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) 2026 Venkat Yadlapati <venkat.yadlapati@yahoo.com>
++ *
++ * Register layout from the MediaTek MT6983 vendor clock driver.
++ */
++
++#include <dt-bindings/clock/mediatek,mt6983-clk.h>
++#include <linux/clk-provider.h>
++#include <linux/mod_devicetable.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++
++#include "clk-gate.h"
++#include "clk-mtk.h"
++
++static const struct mtk_gate_regs imp_cg_regs = {
++	.set_ofs = 0xe08,
++	.clr_ofs = 0xe04,
++	.sta_ofs = 0xe00,
++};
++
++#define GATE_IMP(_id, _name, _parent, _shift)			\
++	GATE_MTK_FLAGS(_id, _name, _parent, &imp_cg_regs, _shift,	\
++		       &mtk_clk_gate_ops_setclr, CLK_OPS_PARENT_ENABLE)
++
++static const struct mtk_gate imp0_clks[] = {
++	GATE_IMP(CLK_IMPC_I2C10, "imp_i2c10", "i2c_sel", 0),
++	GATE_IMP(CLK_IMPC_I2C11, "imp_i2c11", "i2c_sel", 1),
++	GATE_IMP(CLK_IMPC_I2C12, "imp_i2c12", "i2c_sel", 2),
++	GATE_IMP(CLK_IMPC_I2C13, "imp_i2c13", "i2c_sel", 3),
++};
++
++static const struct mtk_clk_desc imp0_desc = {
++	.clks = imp0_clks,
++	.num_clks = ARRAY_SIZE(imp0_clks),
++};
++
++static const struct mtk_gate imp1_clks[] = {
++	GATE_IMP(CLK_IMPS_I2C1, "imp_i2c1", "i2c_sel", 0),
++	GATE_IMP(CLK_IMPS_I2C2, "imp_i2c2", "i2c_sel", 1),
++	GATE_IMP(CLK_IMPS_I2C3, "imp_i2c3", "i2c_sel", 2),
++	GATE_IMP(CLK_IMPS_I2C4, "imp_i2c4", "i2c_sel", 3),
++	GATE_IMP(CLK_IMPS_I2C7, "imp_i2c7", "i2c_sel", 4),
++	GATE_IMP(CLK_IMPS_I2C8, "imp_i2c8", "i2c_sel", 5),
++	GATE_IMP(CLK_IMPS_I2C9, "imp_i2c9", "i2c_sel", 6),
++};
++
++static const struct mtk_clk_desc imp1_desc = {
++	.clks = imp1_clks,
++	.num_clks = ARRAY_SIZE(imp1_clks),
++};
++
++static const struct mtk_gate imp2_clks[] = {
++	GATE_IMP(CLK_IMPW_I2C0, "imp_i2c0", "i2c_sel", 0),
++	GATE_IMP(CLK_IMPW_I2C5, "imp_i2c5", "i2c_sel", 1),
++	GATE_IMP(CLK_IMPW_I2C6, "imp_i2c6", "i2c_sel", 2),
++};
++
++static const struct mtk_clk_desc imp2_desc = {
++	.clks = imp2_clks,
++	.num_clks = ARRAY_SIZE(imp2_clks),
++};
++
++static const struct of_device_id of_match_clk_mt6983_imp_iic_wrap[] = {
++	{ .compatible = "mediatek,mt6983-imp-iic-wrap-c", .data = &imp0_desc },
++	{ .compatible = "mediatek,mt6983-imp-iic-wrap-s", .data = &imp1_desc },
++	{ .compatible = "mediatek,mt6983-imp-iic-wrap-w", .data = &imp2_desc },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, of_match_clk_mt6983_imp_iic_wrap);
++
++static struct platform_driver clk_mt6983_imp_iic_wrap_drv = {
++	.probe = mtk_clk_simple_probe,
++	.remove = mtk_clk_simple_remove,
++	.driver = {
++		.name = "clk-mt6983-imp-iic-wrap",
++		.of_match_table = of_match_clk_mt6983_imp_iic_wrap,
++	},
++};
++module_platform_driver(clk_mt6983_imp_iic_wrap_drv);
++
++MODULE_DESCRIPTION("MediaTek MT6983 imp_iic_wrap clocks driver");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/clk/mediatek/clk-mt6983-ufs.c b/drivers/clk/mediatek/clk-mt6983-ufs.c
+new file mode 100644
+index 000000000000..7307cf1d1579
+--- /dev/null
++++ b/drivers/clk/mediatek/clk-mt6983-ufs.c
+@@ -0,0 +1,73 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) 2026 Venkat Yadlapati <venkat.yadlapati@yahoo.com>
++ *
++ * The UFS configuration blocks of the MT6983 hold the resets of the UFS
++ * host controller. Their clock gates are left alone: the MediaTek
++ * kernel does not describe them on this SoC.
++ */
++
++#include <dt-bindings/reset/mediatek,mt6983-resets.h>
++#include <linux/mod_devicetable.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++
++#include "clk-mtk.h"
++
++/* Writing a 1 asserts a reset at UFSCFG_RST_SET, deasserts it at +0x4 */
++#define UFSCFG_RST_SET		0x44
++
++static u16 ufscfg_rst_ofs[] = { UFSCFG_RST_SET };
++
++static u16 ufsao_rst_idx_map[] = {
++	[MT6983_UFSAO_RST_UNIPRO] = 1,
++};
++
++static u16 ufspdn_rst_idx_map[] = {
++	[MT6983_UFSPDN_RST_CRYPTO] = 0,
++	[MT6983_UFSPDN_RST_UFSHCI] = 1,
++};
++
++static const struct mtk_clk_rst_desc ufsao_rst_desc = {
++	.version = MTK_RST_SET_CLR,
++	.rst_bank_ofs = ufscfg_rst_ofs,
++	.rst_bank_nr = ARRAY_SIZE(ufscfg_rst_ofs),
++	.rst_idx_map = ufsao_rst_idx_map,
++	.rst_idx_map_nr = ARRAY_SIZE(ufsao_rst_idx_map),
++};
++
++static const struct mtk_clk_rst_desc ufspdn_rst_desc = {
++	.version = MTK_RST_SET_CLR,
++	.rst_bank_ofs = ufscfg_rst_ofs,
++	.rst_bank_nr = ARRAY_SIZE(ufscfg_rst_ofs),
++	.rst_idx_map = ufspdn_rst_idx_map,
++	.rst_idx_map_nr = ARRAY_SIZE(ufspdn_rst_idx_map),
++};
++
++static const struct mtk_clk_desc ufsao_desc = {
++	.rst_desc = &ufsao_rst_desc,
++};
++
++static const struct mtk_clk_desc ufspdn_desc = {
++	.rst_desc = &ufspdn_rst_desc,
++};
++
++static const struct of_device_id of_match_clk_mt6983_ufs[] = {
++	{ .compatible = "mediatek,mt6983-ufscfg-ao", .data = &ufsao_desc },
++	{ .compatible = "mediatek,mt6983-ufscfg-pdn", .data = &ufspdn_desc },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, of_match_clk_mt6983_ufs);
++
++static struct platform_driver clk_mt6983_ufs_drv = {
++	.probe = mtk_clk_simple_probe,
++	.remove = mtk_clk_simple_remove,
++	.driver = {
++		.name = "clk-mt6983-ufs",
++		.of_match_table = of_match_clk_mt6983_ufs,
++	},
++};
++module_platform_driver(clk_mt6983_ufs_drv);
++
++MODULE_DESCRIPTION("MediaTek MT6983 UFS configuration resets driver");
++MODULE_LICENSE("GPL");
 
 -- 
 2.56.1
