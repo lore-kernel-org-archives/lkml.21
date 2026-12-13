@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797205133;
-	b=AlLjGwsqgsm1if2O3G41R6Jqyx/eN2MEFXoV8cvMmPjsLUf1oETJYT+DGzWtZUO0PW3f
-	 KJKmUfwB8QICFyTU3QK/t0xRlND9/75TFXgIKbypVVF5shTN7Xrbly2vKF2ABGY2dmT6S
-	 bwdBluOUXhMUcDBAHE2lna/CYQebDYkXKzjKkv8Z1fRzwaKRKeMPKUv4ca1k4N9D1uTSr
-	 iEoNwFhybHzT03Zi9V2GE5NU2uMRLiV48+LUS4hw3vXUh783lWKr+sL6+ub8W3k0Qi3OS
-	 a5ueIv4klRbN1HDpVtXmSqwcrTwAFyIg5QwYVNHUbQtIzPpzDitN7xGI0zgByFnDInA==
+	t=1797205126;
+	b=d8OKyb9McxpxGHc7WiIap3NvAJJ9/3BjfSSVDvFHedX2dJQt3LDlF+OHwtvpBfEuJkeR
+	 32hH3XkGZKTqe01pVemH+FxMV79c4daYl5PZicDywKs39t+W585pwGBHBBYx+7wqUzRZx
+	 4dWcCZNgsTrg5sKiTl/ZAAVtci2+WX4rvNBp7+Rcihtah69IA7pMZl9tbnMagBWVSNMQC
+	 Qy+oox9nyK7blg5cC4664PmTIWcb08pkxh7h0tLRbHohXi8JHXK4JkEE6C1bKhiB5o53D
+	 1ZdgjG4MAdEpCUtiutGbBi3ppttuk+5pTSiTrSJ4agXGYBbKobhQ8I5d5t1BPXxfyAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797205133;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797205126;
 	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fculM0NEkCWdkZm8rEjKBOUZoeL4yb7bx8oebnjVvtY=;
-	b=C4+iHUqJLBCAKK+IVX5GE3o+CfCsS5ZMTEqHACFRz+MDt5wKoMy6mxJNuePYUNrGNLH5
-	 B5i87j+x/Iz84ztAxFlR+1CHriejT1Tshz1320fpzAE9+L1i1VS8elBZMbi5r4IZDbGma
-	 j9wVoKfMsTfcsSzg1d4sK/1iU7B2Vt3r4cshT+/JzCaR5Hn8FJctVdT1nbjngixo5q7FZ
-	 OtVeli+W69A3MGqDnj14Fg8Pu8fllR4pBILmCuyKStYjY1TzntQzjvyb6tI0CmxKRnPX2
-	 GnWEcfQsEDThwtjxAygjtf6omwGb7U5fCqqdPpu0TDgnS1TsmHI0IjUL0Rf9/rXM8bw==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=0U0JG4GxL6c3RVVsjkhvE52RbjdvVECHuQXox7U4/MA=;
+	b=H7wf9zFE4rSE6sVDcTzkd46fwWzgAn8sbi34Z1+KBQ2hrrLUiGSnTdkc5kFVMZ86wlNH
+	 6e6n1Bcq55WZ2/p5PldnYXekzWXq9bo4J3pHpgy/inh7DIkbwEpS7jbxGQ8yrLPVLK0UF
+	 juGaq7Su91gFFcIuVhdIMl3qDCa6WN6vaDvCA5oeVYtezOaNe9VE4Qp5AA/IocEcmBlUh
+	 jVJ/4CTvf0eeI+gfdnzCMstJ9Rkk9k8aoBBnCyVHHcbvXxP3s6Pao7NjryvjVNjnCqIJr
+	 3l9CA0UDOtEMMIgEOl6hrxBbsqLPCFI+g8znbNEjRMt8Jq/eLyYBCX7POq/YczOToiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=raidlab.org;
 	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=dYpCeeaM;
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=Gd2WeJrq;
 	arc=none smtp.remote-ip=185.70.43.171
 Received: from mail-43171.protonmail.ch (mail-43171.protonmail.ch [185.70.43.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3002D606A32F
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 23:38:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3002D606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C5D3606A31D;
+	Sun, 13 Dec 2026 23:38:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C5D3606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=dYpCeeaM
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=Gd2WeJrq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1797205130; x=1797464330;
-	bh=fculM0NEkCWdkZm8rEjKBOUZoeL4yb7bx8oebnjVvtY=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=dYpCeeaM4UUGZ/TYXg3QylS42r060nNo2u4sf/rwCMJ9H2v2E1hujz3ujhvJIFJB8
-	 NbrgVEXfE0t2lnBODgw6SnQDqpOzb+h9Yk176IeVoAkaH4BlVNX+tuBhfBaBy5wWYY
-	 ZAdeXskrd3Z+2nU8+8oc5HRU/CS8ucTP70DE36sW8Qlh2pV118UI4BBH/qSYc3FkjO
-	 J94aOWD6qny039f/ZuWLFAyxdj28uJlMHzVfyohbb6mzl91VnVtUu+ArjpjAuMQ8TE
-	 WTsLQQatbJ7UsSoR/2M/9RYKw7+FHJR/Oe4fWK3Ii+U8NiB8hTPoSNbUs/2aWPsZgB
-	 LCCrmL6aaoCrw==
-X-Pm-Submission-Id: 4jnfs33blJz2ScNl
+	s=protonmail; t=1797205123; x=1797464323;
+	bh=0U0JG4GxL6c3RVVsjkhvE52RbjdvVECHuQXox7U4/MA=;
+	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
+	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=Gd2WeJrq3TsJHnijjbty+NsJIvlEW5hs1Tlr5/MI3r+vkWiSm/sdL1h6SlOYexV17
+	 AF9vOadmqbmz91ap/rhp686hyPZV/QvC+x0w/SK7g3Dkmdl/AVvlsJTaRMwicAs+0D
+	 wUgkGwKglGDyUkHbMbvnn6brnsHa/aXrHrLCwj8a0Xgak003QVvWiGRqFSQS/RsO4M
+	 BUoVg4RDrCaVa1g0SWrFIMLMlVGiPzwG5+uqLPkt775DvebRPmAoWIH7803KcPyeWi
+	 KhV/GEWk2LH/1H1LYk0cWe1tal9Dn0SeOtSHBthqKrv52nEhOusXdizB445M0LrBh7
+	 SEzvCs6cPQWng==
+X-Pm-Submission-Id: 4jnfrv6LQ7z2ScNl
 From: Miroslav Cimerman <mc@raidlab.org>
 To: Song Liu <song@kernel.org>,
 	Yu Kuai <yukuai@fygo.io>
@@ -54,12 +53,10 @@ Cc: Li Nan <magiclinan@didiglobal.com>,
 	Shaohua Li <shli@kernel.org>,
 	linux-raid@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 3/3] md/raid10: mark a row bad on a recovering member when no copy is valid
-Date: Sun, 13 Dec 2026 23:38:35 +0000
-Message-ID: <20261213233835.1407453-4-mc@raidlab.org>
+Subject: [PATCH v2 0/3] md: keep a recovering member's old data out of a resync
+Date: Sun, 13 Dec 2026 23:38:32 +0000
+Message-ID: <20261213233835.1407453-1-mc@raidlab.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261213233835.1407453-1-mc@raidlab.org>
-References: <20261213233835.1407453-1-mc@raidlab.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,74 +68,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When the only valid copy of a row fails to read during a resync,
-sync_request_write() finds no source and skips the row. The recovery
-that follows can skip the row too. Without a bitmap it skips every row,
-because the completed resync cleared conf->fullsync. The recovering
-member then becomes In_sync with its old content in the row, and reads
-of the row return that content without an error.
+2/3 is v2 of my raid10 patch from 5 December [1]. A resync no longer
+takes a recovering member as the source of a row past its
+recovery_offset.
 
-Mark the row bad on each recovering member that was read and holds no
-valid copy, like fix_recovery_read_error() does. A read of the row then
-goes to the valid copy, and fails if that copy still does not read.
+That rule relies on recovery_offset. 1/3 stops md_update_sb() from
+raising it during a resync. Test: RAID10 near=2 with 4 members,
+assembled for a resync while one member was still recovering. That
+member holds the first copy of its pair. A member of the other pair
+failed at 38% of the resync. Blocks of 64 KiB that read back the
+recovering member's old content after the resync, one run each:
 
-Found while analyzing a FuzzyRAID finding.
+  md-7.5      942
+  1/3 only    942
+  2/3 only    382
+  1/3 + 2/3     0
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org # 6.12+
-Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
----
-v2: new patch.
+A check reported mismatch_cnt 0 in all four, so a check does not find
+these blocks. Neither patch alone gives 0, so stable kernels need both.
 
-Reproduced on md-7.5 with 1/3 and 2/3: RAID10 near=2 over 4 members, a
-power-off during the recovery of a spare as in 2/3, and a read error on
-the surviving copy of one 64 KiB row. After the assembly the row read
-back zeros without an error, and no bad block was recorded. md-7.5 alone
-also read zeros in the row, within the 86 MiB that 2/3 fixes. With this
-patch, the spare has a bad block on the row, and a read of the row fails
-with EIO. The tests of 1/3 and 2/3 give the same results with this
-patch.
+3/3 handles a row whose only valid copy fails to read during the resync.
+It marks the row bad on the recovering member, so a read of the row no
+longer returns the member's old content.
 
-rdev_set_badblocks() fails the member when it cannot record the bad
-block. fd4d44c14ff6 ("md: mark rdev Faulty when badblocks setting
-fails") added that. A backport to a kernel without that commit needs an
-md_error() call on failure.
+Changes in v2:
+- 1/3: new.
+- 2/3: don't overwrite a Faulty member by the new rule (Sashiko).
+- 3/3 is new (Kuai's question on v1).
 
- drivers/md/raid10.c | 20 +++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
+Prepared with help from an LLM.
 
-diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index fc5378a8e850..c07cfa55dcc0 100644
---- a/drivers/md/raid10.c
-+++ b/drivers/md/raid10.c
-@@ -2337,8 +2337,26 @@ static void sync_request_write(struct mddev *mddev, struct r10bio *r10_bio)
- 		    sync_copy_valid(conf, r10_bio, i))
- 			break;
- 
--	if (i == conf->copies)
-+	if (i == conf->copies) {
-+		/*
-+		 * No valid copy could be read. Mark the row bad on a member
-+		 * that is not Faulty and not recovered here, like
-+		 * fix_recovery_read_error().
-+		 */
-+		for (i = 0; i < conf->copies; i++) {
-+			struct md_rdev *rdev;
-+
-+			if (r10_bio->devs[i].bio->bi_end_io != end_sync_read)
-+				continue;
-+			rdev = conf->mirrors[r10_bio->devs[i].devnum].rdev;
-+			if (test_bit(Faulty, &rdev->flags) ||
-+			    sync_copy_valid(conf, r10_bio, i))
-+				continue;
-+			rdev_set_badblocks(rdev, r10_bio->devs[i].addr,
-+					   r10_bio->sectors, 0);
-+		}
- 		goto done;
-+	}
- 
- 	first = i;
- 	fbio = r10_bio->devs[i].bio;
+[1] https://lore.kernel.org/linux-raid/20261205190740.1519480-1-mc@raidlab.org/
+
+Miroslav Cimerman (3):
+  md: don't take a resync position as a recovery offset
+  md/raid10: don't take a recovering member as the resync source
+  md/raid10: mark a row bad on a recovering member when no copy is valid
+
+ drivers/md/md.c     |  4 +++-
+ drivers/md/raid10.c | 47 ++++++++++++++++++++++++++++++++++++++++++---
+ 2 files changed, 47 insertions(+), 4 deletions(-)
+
+
+base-commit: c526b7cd32f75fea6021ffdab287b81cf38ddeb7
 -- 
 2.53.0
 
