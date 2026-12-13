@@ -1,55 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.133.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178103;
-	b=DygNNzLYOs4OZCd+6FIOH1REpnoSKE6wqh3nmTJdrNO3e8FA8AZZ9WmB+6h0yE9KNjig
-	 q7/vy+W8QweqT7/GluvHvUJgbdVDljWtJEWyjh0IjKk1Thx7zhJJLmCyBTRzzmZVyThWO
-	 gf+jcd/vP+UBBkVykpYNVf8C3Vb/KmpPsaio9cAZBwDqGBSY48XxNEMZk6K+FrXx0Uipd
-	 HM4wDrYr+89MLlt+g5aL/h5AAOx0lYWOYAsTNS9Tys9l5rl+AZ0/j0g5PBy8z03cu/VTw
-	 041QwIBD+ZgzBpnLyJ8Np7UULcdqNb6OTaZFOnGNJKoGbC/yalpLDfSUv6tKML/CN9w==
+	t=1797178151;
+	b=uYsgSqabA4Glo1dtrMOFVwnTW94HRWoQmrfLX4AxGeG7L7Ev8QE/N70Kmk1qXpSRxZuJ
+	 /V0cV2eQAIT1taUPF0XZxMSt8RMVQeeOAttl9+t3+ooMkpAYVfexiQYHWl33teRZ0ZJNH
+	 sCyIctGoo3GUlWUgWoVvzfUC9rHaCx46tGRCPfgilhEW/+D29x+K9KLbowKT4EnLWRP+j
+	 voLN1EiICL5OQQGY9RyIHdwVVaZGr3JdDv5abyLfqrh7L3cc+IMtj3gqzb2NuaEkOa+by
+	 qDTMCZXX+lUJOEl0lUjEY8g+viWr5L9vWzycZBQtdBgyrbSa59B994GyoBb0s9Z4bTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178103;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=tDSaGOMaeqJKfzLIlC9GNXBjSzK86F4jjPeoy9jwUck=;
-	b=3u/o61XSw4t+Qu4q6J3GfQ6zutfMo7fkuiJEYoXbsQU+8k0DYaooUAQnfxKEx36P4GP1
-	 i8dlWuc+Giij/VNZuMiXGMwTxanKKkb9lL3221M0IztWX87FdD2qFawzaOUQrr5qWpiE3
-	 zhowfCXXzLs5V18Bq6yqG8Q/fPeOjWjvN1iq/ZBMGPEc2J2aEkVVzYt5yo0Gp4PAxg+zK
-	 b29NgyyvD4tlJRwHSzcDdsKHpxF9vgUbl38vRK1OFkQ+hg8tzxQwlVlLvApkpZQpn3WAQ
-	 mRuCdJWNkSq8pudkUUI8G03e7zryhqYDgiEEzq2zdqBJ5ih9uhHzu72D//OTEb1inTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178151;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=CSw9mMvycyjnSrbdgq7fYjR3NxMK6SG6ACUvKgn7GY8=;
+	b=a3nIZ1xuxcLwBM6lxqZXRPFPQsimwTxte63CQGg7ounjDz2m6bhfHy2EJvZN7MEgZQq3
+	 xUmvxmuyjeUCK9az6rkOaOCBl1xKb9olwFuJgGGYavZ+N5X1Pz1pelugOlmp3Zzv/Q/MD
+	 QD3U89rcBHS7pFauuavV3eA5hy8uCnXUO/XRabazxYP+vYmd+dFx+VAFI/E0T7gNkKMVi
+	 epJPeWG7oSMcXH8vIGg8ySToxzO4VCQgdK/HxbcHhVwaY1WAW5A1AiI6GjXq0O15YKZrP
+	 c5pYcrofXvosYR5GYSmrv4GweOyJ+XeZ5+StoznoBMASKgvlcLm4JL/V97dQiRFQ9TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ILb914hE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=144.76.133.104
+Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB20B606A329
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 16:08:22 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ILb914hE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87D501F01566
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 16:08:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178102;
-	bh=tDSaGOMaeqJKfzLIlC9GNXBjSzK86F4jjPeoy9jwUck=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=ILb914hEbvddodEBgnjyFSEzWMTX5OsMIOuiqb5RwDZ52vu3XBUPk+w9ZdUrhYJdm
-	 8m8yU/gUG878vs9wiuMDX0VOeVPZ65LIsqz7U4p8H70UWouPSRLbbFb74ZF4qQiDYG
-	 imauKgB10R2Qbp28L/9LcH4Di8CmfvUXUFSURnmYltfzIUbAg524EOR+y7fO/3nvC/
-	 Kk/HzRK7RT4xMmCS1LVeRlz8Hg5XNhvFXzSt07ve9b4MDfHdYO+79NPcV6LKJ5Ntxx
-	 ckf5jRvmKMPxf1JYGZA6JHmZ6fT+KLJcXzqgTuR6NfIbShdCw1M7H6yadzM4RcENjZ
-	 Tf0+GL7DXQwXg==
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3b01cbdd3c5so16434441fa.2
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 08:08:22 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHN3sbRD1rFrbdSN/06bYUrAnnnEDb3Jx1vFxIv0LBgcAAbZZJTUrtvlYsfGSqpR44yWd5LP7PhMcEXmB4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZ1M6olrwFg5Oox7i0Pgw2f6fbX6zHKpJVrdCQRqVkqolsCrsH
-	2nuoOBcMYtg3je6wDihga4loIOt9/WDAlwm5UV1h4/cu1tfv03jhHtYnxEAplsALS5bVAOOxlKo
-	nzHel0DXSZlQlmIZsMIGeKaf3Cay/C0E=
-X-Received: by 2002:a2e:a917:0:b0:3a6:636b:63c5 with SMTP id
- 38308e7fff4ca-3b4c265f563mr7938261fa.16.1797178101006; Sun, 13 Dec 2026
- 08:08:21 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99486606A32C;
+	Sun, 13 Dec 2026 16:09:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99486606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
+	by mailout3.hostsharing.net (Postfix) with ESMTPS id 540B2174F;
+	Sun, 13 Dec 2026 17:09:08 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id 1E4A8603BE03; Sun, 13 Dec 2026 17:09:08 +0100 (CET)
+Date: Sun, 13 Dec 2026 17:09:08 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
+	David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>, James Morris <jmorris@namei.org>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Paul Moore <paul@paul-moore.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: Re: [PATCH v3] KEYS: keyctl: Introduce optional
+ CONFIG_ASYMMETRIC_KEY_PKEY
+Message-ID: <ax7DJEk1q5PCFMwl@wunner.de>
+References: <20261212232652.4115402-1-jarkko@kernel.org>
+ <ax5wT1ZmN5pjNR4C@wunner.de>
+ <ax7AKgNVpIftW1u1@kernel.org>
+ <ax7BLEG3Y20E9Xbd@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,54 +67,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213160241.3094679-1-lee@kernel.org> <20261213160241.3094679-7-lee@kernel.org>
-In-Reply-To: <20261213160241.3094679-7-lee@kernel.org>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Mon, 14 Dec 2026 00:08:06 +0800
-X-Gmail-Original-Message-ID: <CAGb2v67L0RiNyUoq2C07skY3UPDzV=xfmf-XEQvc+pnW1anp2w@mail.gmail.com>
-X-Gm-Features: Aa3M54pg2eh07SBK2KrSDnNiNGIO1yILc4g74n717QeERXu3f-uooQ5cPxYTRro
-Message-ID: <CAGb2v67L0RiNyUoq2C07skY3UPDzV=xfmf-XEQvc+pnW1anp2w@mail.gmail.com>
-Subject: Re: [PATCH v3 6/9] mailbox: sun6i-msgbox: Use devm for clock and
- controller registration
-To: Lee Jones <lee@kernel.org>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Samuel Holland <samuel@sholland.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ax7BLEG3Y20E9Xbd@kernel.org>
 
-On Mon, Dec 14, 2026 at 12:04=E2=80=AFAM Lee Jones <lee@kernel.org> wrote:
->
-> sun6i_msgbox_probe() requests the interrupt using devm_request_irq()
-> before initialising mbox->controller and mbox->lock, while
-> sun6i_msgbox_remove() manually calls mbox_controller_unregister() and
-> clk_disable_unprepare() before devres frees the IRQ.  An interrupt
-> arriving during probe failure or device removal can access unclocked
-> MMIO registers or freed controller data in sun6i_msgbox_irq().
->
-> Switch to devm_clk_get_enabled() and devm_mbox_controller_register(),
-> retrieve the IRQ with platform_get_irq() and register it with
-> devm_request_irq() after initialising mbox->controller and mbox->lock,
-> and drop sun6i_msgbox_remove().  Devres LIFO teardown then unregisters
-> the controller, frees the IRQ, unmaps MMIO, and disables the clock in
-> the proper order.
->
-> Fixes: 25831c44b0b7 ("mailbox: sun6i-msgbox: Add a new mailbox driver")
-> Closes: https://sashiko.dev/#/bug/linux-b10c9846-995f-40c3-a18c-97b9cb0d0=
-611
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+On Sun, Dec 13, 2026 at 06:00:44PM +0200, Jarkko Sakkinen wrote:
+> Lukas, would it make sense for you if I split this into debatable and
+> less debatable patches?
 
-Reviewed-by: Chen-Yu Tsai <wens@kernel.org>
+Sure, the cleanups are uncontroversial from my point of view.
 
-> ---
->
-> v2 =3D> v3:
->  - Switch to devm_clk_get_enabled() and devm_mbox_controller_register(),
->    and drop sun6i_msgbox_remove() as suggested by Chen-Yu Tsai
+My point was just that for anyone reading your patch, it's easier
+to see the "meat" of the patch if the distracting / unrelated changes
+are separate.
 
-Paul suggested it, not me. :)
+Thanks,
 
->  - Drop Chen-Yu Tsai's v1 Reviewed-by following the rework
+Lukas
