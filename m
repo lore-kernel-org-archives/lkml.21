@@ -1,79 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797123291;
-	b=jS8FIPyAjl36Lr5pXeF5uX8Yqmu+ZLTr22dUeqG+1uS7+tgp10/XWUyqz6cm4KuTgHfd
-	 cdvkgaB0qlbxv90bUbOi2ou2XoSXcPhd3pMNqytPGLf/+w7uDMWtGWqX3+QMSCdJXu9Ha
-	 n9uMSy+HUDO8jVJd+JsXhvUXnPOK2UXHRD76kmUrP+C1U5bEeeMoNcQIopAlpEirU99ZX
-	 g6v5OTm8Wxee9VpX4rt3j0UfNbowAKQ4LERV+mCGbMkb0qWW97PYvqA2yge3+fdDASjS5
-	 8bJzyYjAqwlPrdlA+0f3pLlqBchyM0OvZMArSCN6oTX/mWFRRs+HWoY6di7CIOIlh1w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797123291;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eppQRZPCj5b2xy/DCI3OvGODCtpXM29l6obxPfthJQk=;
-	b=vM7XVT0/CaGP+GVlaAQpRtxRYLOMNuNM4lI94qiMyY4v2Fn88WpxhmmIta35mIEZJ990
-	 p0Q8eGDV8yLBHP2x93c0X85Cle54e52QPC4XFtEOOUB6bF4uqfF6Z5F89qjO0bQJU+KNL
-	 ouMudeNdqDiw+4QWr5mQF2qW7rxS9vouzM+fo9lnk1oWyKPjLEsG3TU19SeVBAvivMmgq
-	 YqggMs9jcODOx/rmMCTgBJ4TQRDycc8EQTXhqcNdgmM53dbYNNAKS8VwuQk7+4MuAvMXS
-	 xJ/VKJ3vrY50sKF7iqR69xUqInwxTFW4sxxveSsUZUpUCeOt6Ju/MW8mKLVY4w85K7Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4fTTN4o;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B0F3606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 00:54:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4fTTN4o
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797123290;
-	b=Xl1u8pzTwTGbhqxsgdIzyYYg9uf7lh0IvaLZ0v11hOI3QjGj9HzkBToX6oU1LJlf0E2M
-	 9lxK35w8zRtTdplBzrdYGZGpFQaQ3cg2l61Ktw3V5Xmj2OzM2efb72JcqVlEyW/sQX7kh
-	 dfZfl6feOaGIAHE92WFSLpo61WenjcfLCN52rFBXiMrLvLXQ171BeXBz49IQdCfdgP5op
-	 iV33WJN/U7MlPwKJ0An7ymkm4Z05kggB9AYuMsNYmU7lZrb6TdaNpeyjJHiA3oMO/IIgl
-	 cIXd2RdL7jf83qoh7KzJO1GPjrAi4YFKMJnfhdamItMuc4LJ5O5Su2OIc0zKOAd4v9A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797123290;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eppQRZPCj5b2xy/DCI3OvGODCtpXM29l6obxPfthJQk=;
-	b=fhe7mvdlKV3zQ+rUfuoN92q/r252CL+O3BN2VyCucNxKbQuUfC3apPVQaX6LcLrmmvaF
-	 PzzQxMjIQdwXUtccGA1tn6DLC+HQ7/Z83piRJ3JsGtmK+9k1Pqdy0ADNYt6HuPNz5VJAi
-	 3WRyXhqYlXIlLOEd8SiKPQRKJgtx0JgS7cwtOuuUJSkRHGXImyz0S2TCPLLqAFu8Rxv61
-	 SkJDuQc16hhRfy6gGGmoPOO96dS52kU9rQnSxM31xtHFQ0U9lXu8WC/mfkp4M5KxIhnsa
-	 bNk4vREnf3j8OHcaJ3IuW75BrhBiHF9hN6lPh62r6+rMo6LjyVJ5nEieusIiMht5AqA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797123348;
+	b=X8zMbdxO9xGhEuzYKEYxxINLa5Dc8vgQeEFhZkwR4C2hW360b9IwIuOzilK+KwVeTeFW
+	 xxQjX/3CoeCEbmoT5g/h/cAcWVYXsioA1yMQ8lyFOLAQh3sDVciO1ei7vZ2I3CSJ9B6a0
+	 vEB8onA7t5dL5VpYY0Vlew77gv++R3NNgF4D4N759I3Xe7jifppIXI4Xbl83WZoeaP7UP
+	 4iolushOOzimd2k/8uKuckJvOL/6EK/QXciEMy9CI4T5UUYSIMzQBIeCpq8tJ8ksazKlY
+	 GOTx7sywHYpc8P2MDiHMt9zxQ+tfvgt9kZzSqx8K8ZQe41Q6XJKom2D7C1iNoWxnShw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797123348;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=NAyuBqtUMzNG98RzmrKo0cc5aNw1cU5EAZLzdCNHYV8=;
+	b=DGxhU6w+sOBnNzrfBHupq+1xSS1sXpofGf4hu/wf9goVZNI+RfQvqkZOWhoezFr173NH
+	 NBY0w+k0cci4Wg58fNfuyx3QgPqknBENQzLbDE14Rh1KLWMOReWbsuJR7yHHkcUE+8a6a
+	 VBpfmhqr/yQW8mPzLwNIoE74YPctEagzfpnii/ZGraODk6KpctBOZn5hQl649CEhaWY+C
+	 kEnHPUiSSVFgr9GjeNnFW26mzByCR5OozhzvGJsDoyXQKOvGfAaqdfTWI7u+UrmlxHh35
+	 NIPsBok9b6Szh0SHqC55GpoVPAfvCuk4p8XLfJiE12pTUoCL8AaRk/qEdR9Inqnak/A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0IykgPkn;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 438F21F00936;
-	Sun, 13 Dec 2026 00:54:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797123290;
-	bh=eppQRZPCj5b2xy/DCI3OvGODCtpXM29l6obxPfthJQk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=S4fTTN4oE/YK+1LqJLwm6Bog7uQSRc8mK49/VT5/MbKZkyI3J3s+FUtcoeDy7gmHH
-	 s+2g2/xy6xbC2t947yvwoxrJysAcroQXeEy41mPMLLulV3V+UR9Z2yN2qAZJcVMMfB
-	 niCjOM73v8Y+7HX5oTw7zv140IQoLwNXrVs/BjJVQkSrVUm03/0okBScQdORSBmV+D
-	 yiK/baT00GY7imxeVOThui+jhxdXJZaUEgp5ru7xukM6+nfB5MsM5Uou5Y/UoiuDt3
-	 wMnoTEQxzAXsvv0WjxuHpBi6Mp8xIxED4XrHSReCPF7CMN1Aa8qHr2/RR74AsPGjg1
-	 FxJ0WbP8hcnMA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 95EBD53160;
-	Sun, 13 Dec 2026 00:54:49 +0000 (UTC)
-From: Slava Birin via B4 Relay <devnull+slavabirin1.yandex.ru@kernel.org>
-Date: Sun, 13 Dec 2026 01:54:49 +0100
-Subject: [PATCH] jfs: validate nextindex and stbl[0] bounds for internal
- dtree nodes
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67D1B606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 00:55:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67D1B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0IykgPkn
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so1019828a91.1
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 16:55:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797123348; x=1797728148; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NAyuBqtUMzNG98RzmrKo0cc5aNw1cU5EAZLzdCNHYV8=;
+        b=0IykgPkn6A/pfX4y3o7KCJ05/0ZGiVIyU5AsdUDn57YqcZ6y5NJq/37/wNK5j2ENrB
+         BQm6uUs0XY0pAW0pv9hs+gquGwzP87e/Ez79Nm2AQeNEmmzKvgpxrch88CdQkh94/v+Y
+         DAg5FesaVezbKGlqsMyzVpREvuzGqIa52Uee8bOAGtlPdNiV+uDCea2mBgTGd5pOZatU
+         1aL4Y2Jhr5c6w2UBK76XAzVPPN/nLCGCmQIbHasLgAt004vkRX4NBTAi7z0dMNJEJ95k
+         wxt7qa7OpKW2dYpeAnjIdyJbNIGfhtBMWQF9DJqQiK3M7OZgiMq144hT26tjYlojvpeZ
+         6bSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797123348; x=1797728148;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NAyuBqtUMzNG98RzmrKo0cc5aNw1cU5EAZLzdCNHYV8=;
+        b=JdoPZ76fMnqx13f92awoyU3lrJpP0sxENlkeLBATxxtQHCQhlst/tLmRmeDrvv6cdp
+         wwpqi2qrvc7TgGQxBLG6BWyAx/wIYXqt94IXUuI+a3tR0kIHtGcO2NRZ2KYbpAisxPdR
+         lLPaaDw/panJN9MHe3rIOx0Vs/4CAZKeGOgCNmapnsZWICmgofNpoe0dD8mZ5iAhKASE
+         O9f+mCqeSjoCe7Uyk6jSMDNnYdJCIwN4V4PplQ2g7louavFhmTo3pG7MbRrOHWDh/1h4
+         aq2D11rKXFPJB9T4kllmzRbf4w1p+CZjf59dNUPhTKurPYnSgNR4icPN2XNg3jClHJ1l
+         1KNg==
+X-Forwarded-Encrypted: i=1; AL+hErETWQM/DWt1eGVu5LmUfJ6svcwVJVgPFc9yzlHUog6SyewB1XMuV1YHVlY89XpuYtfoiRfduWzv2GF+rjs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEMSgGbDZvYxFW+zhoG9ryauAP07jHJehhTwRUvtnnPKh0/wZBb
+	KSFc3oh9nzkZwRnKVq2pP+shbFlthq0JN11WXKVK/ORIlt+NtP4j/fZv
+X-Gm-Gg: AZFdTZd3K9nC8Nh5vsMvEK1BDvYYHMGWfNvbBW5+WhNhgdMcRxyDLR5uWmHbceU7pLZ
+	ZZLqZ7hx+6bn1CpUYZnrp5nsBQiDUq4q2H6ZgPPNPwdcJFA6mwXH2si7crRSGLqJ4GYSn1fu3iD
+	WG28IC5xjc+qJRlVDDv2H+H+hmdSQi2miB4vdjoV5uS7w2NSFxtKFjO6tVlM/XQEwN+2fUYKJEo
+	lqKmFzX90LiV/Xw7liIJcwKIjndPPTkn0Hn2K813P8QnPoh7o7Vv/ziX2cwUPCkQ4r8yHWl2u4S
+	L+jtrYCOw0si7BffQ+Tas3XBgL5AMfSD9Bwdg+6yQ60Dso0bGuIwhcxkpilC3FUs6rpOKA3MnoW
+	iuC5I69U7VCRoin0iKwEcqJ3Gy/cJnsoGpcJ1cRe+CkgBfBIX+CXVKsqER1bCV8KpZNypf/egfj
+	BE+rxc3t6EnkrfnYitzxr1mtCqdz+/lJhlwGOOsksyzFSwYglD2M66DmUeRYMyrXSD8+kUxkjab
+	jzW+Xptoi9enyDj1FQ7ILp1wYrm2mfkDSJDsdCZjrkwwNggJVE9+BRbxLMb358nasSSLnPeQV6U
+	euzTaMfcOUtKkVf8ijUYNEuFPI+0eB3Pnnqulw7wEUxPKVSaqA==
+X-Received: by 2002:a17:90b:2809:b0:3b0:a970:caad with SMTP id 98e67ed59e1d1-3b8e9fed126mr1479380a91.28.1797123347655;
+        Sat, 12 Dec 2026 16:55:47 -0800 (PST)
+Received: from localhost.localdomain ([2a09:bac5:55f0:18be::277:27])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3cabc9sm5672652a91.2.2026.12.12.16.55.43
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 12 Dec 2026 16:55:47 -0800 (PST)
+From: Ding Feng <dingf3ng@gmail.com>
+To: Jarkko Sakkinen <jarkko@kernel.org>,
+	David Howells <dhowells@redhat.com>
+Cc: Chen Ridong <chenridong@huawei.com>,
+	Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E . Hallyn" <serge@hallyn.com>,
+	keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] KEYS: don't stop at a shortcut when looking for nested keyrings
+Date: Sun, 13 Dec 2026 08:55:34 +0800
+Message-ID: <20261213005534.9426-1-dingf3ng@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,101 +100,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-jfs-check-internal-node-nextindex-v1-1-d79662f1961e@yandex.ru>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNQQ7CIBBG4as0s3aSUtSFVzEuKPzYqWZqgBqSp
- ncXdflt3tsoIwkyXbqNEt6SZdEGc+jIT07vYAnNNPTD2QzG8hwz+wn+waIFSd2TdQlgRS2iAZW
- t70/ROTvGeKTWeSVEqb/H9fZ3XscZvnzDtO8fE2yLJIUAAAA=
-X-Change-ID: 20261213-jfs-check-internal-node-nextindex-3c05faa3bff4
-To: Dave Kleikamp <shaggy@kernel.org>
-Cc: jfs-discussion@lists.sourceforge.net, linux-kernel@vger.kernel.org, 
- syzbot+2de68371153f0da8af8c@syzkaller.appspotmail.com, 
- Slava Birin <slavabirin1@yandex.ru>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797123289; l=2526;
- i=slavabirin1@yandex.ru; s=20261208; h=from:subject:message-id;
- bh=zZvGJ0EfYwEemGr0lqFWD0hfZlOb/HRFLrxiQ2Comuo=;
- b=KxiotWwc3xC6nNbcI/s+HePk+yLnoC5GyC5T867OFgotKZPhOdods02CEnjWsVB9qjqW+trm6
- +EiQS7OTlJKAZ3wd2xbABbatASpxv7JKWSmAPN2jt8w9oDkL+QDP3cV
-X-Developer-Key: i=slavabirin1@yandex.ru; a=ed25519;
- pk=lCMJTKIqpFN0JekBqI0LyzjdOZEYZxVJ4VIx403ESMA=
-X-Endpoint-Received: by B4 Relay for slavabirin1@yandex.ru/20261208 with
- auth_id=1794
-X-Original-From: Slava Birin <slavabirin1@yandex.ru>
-Reply-To: slavabirin1@yandex.ru
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Slava Birin <slavabirin1@yandex.ru>
+search_nested_keyrings() goes through the slots of a keyring's root node to
+find the keyrings linked there. If a slot holds a shortcut, it descends. When
+it comes back up to the root, it assumes that it was below slot 0 and that
+there is nothing left to look at, so it ignores the slots after the shortcut.
+A nested keyring in one of them is missed, and so are the keys in it.
 
-check_dtroot() and check_dtpage() only validate stbl[0..nextindex-1].
-When a corrupted non-leaf directory node has nextindex == 0, stbl[0] is
-never checked. dtReadFirst() then checks only stbl[0] < 0 and indexes
-p->slot[stbl[0]] out of bounds (e.g. past the 9-slot dtroot_t in
-jfs_inode_info), triggering a KASAN slab-out-of-bounds read.
+It takes about 17 links to keys whose index hashes are similar to get such a
+shortcut. From then on KEYCTL_SEARCH does not find the key in the nested
+keyring, and operations that need possession of it can fail with EACCES.
 
-Reject non-leaf directory nodes with nextindex == 0 in check_dtroot()
-and check_dtpage(), and check both nextindex and the upper bound of
-stbl[0] in dtReadFirst().
+Keyrings are either in the root node itself or below its slot 0, and slot 0
+is followed before this loop starts. Anything else that the root points to
+holds no keyrings, so skip it.
 
-Reported-by: syzbot+2de68371153f0da8af8c@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=2de68371153f0da8af8c
-Signed-off-by: Slava Birin <slavabirin1@yandex.ru>
+The loop descends since commit 4a74da044ec9 ("security/keys: fix
+slab-out-of-bounds in key_task_permission"), because it used to mistake a
+shortcut for a key. Skipping the shortcut avoids that as well.
+
+Found with the help of our verification tool and the AI coding assistant
+Claude. Claude was also used to write the patch, the test and this text.
+
+Fixes: 4a74da044ec9 ("security/keys: fix slab-out-of-bounds in key_task_permission")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ding Feng <dingf3ng@gmail.com>
 ---
- fs/jfs/jfs_dtree.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+linux-next no longer has this loop. Commit 75b037b3eb6d ("KEYS: Replace
+assoc_array with rhashtable"), which is in the pull request for v7.5,
+replaces it with a list walk that looks at every nested keyring. So this
+patch is only for v7.4 and stable, and there is no upstream commit to
+backport instead. If v7.4 is too late for it, I can send it to stable only.
 
-diff --git a/fs/jfs/jfs_dtree.c b/fs/jfs/jfs_dtree.c
-index 8ce6e4458..7dc6a2e82 100644
---- a/fs/jfs/jfs_dtree.c
-+++ b/fs/jfs/jfs_dtree.c
-@@ -3061,6 +3061,7 @@ static int dtReadFirst(struct inode *ip, struct btstack * btstack)
- 	int psize = 288;	/* initial in-line directory */
- 	struct metapage *mp;
- 	dtpage_t *p;
-+	int maxslot;
- 	s8 *stbl;
- 	struct btframe *btsp;
- 	pxd_t *xd;
-@@ -3104,8 +3105,9 @@ static int dtReadFirst(struct inode *ip, struct btstack * btstack)
- 
- 		/* get the leftmost entry */
- 		stbl = DT_GETSTBL(p);
-+		maxslot = bn ? DTPAGEMAXSLOT : DTROOTMAXSLOT;
- 
--		if (stbl[0] < 0) {
-+		if (!p->header.nextindex || stbl[0] < 0 || stbl[0] >= maxslot) {
- 			DT_PUTPAGE(mp);
- 			jfs_error(ip->i_sb, "stbl[0] out of bound\n");
- 			return -EIO;
-@@ -4358,6 +4360,10 @@ bool check_dtroot(dtroot_t *p)
- 		jfs_err("Bad nextindex:%d in dtroot\n", p->header.nextindex);
- 		return false;
- 	}
-+	if (unlikely(!(p->header.flag & BT_LEAF) && !p->header.nextindex)) {
-+		jfs_err("Empty internal dtroot\n");
-+		return false;
-+	}
- 
- 	/* Validate index validity of stbl array (8 elements)
- 	 * Each entry in stbl is a slot index, with valid range: -1 (invalid)
-@@ -4456,6 +4462,10 @@ bool check_dtpage(dtpage_t *p)
- 				p->header.nextindex, stblsize);
- 		return false;
- 	}
-+	if (unlikely(!(p->header.flag & BT_LEAF) && !p->header.nextindex)) {
-+		jfs_err("Empty internal dtpage\n");
-+		return false;
-+	}
- 
- 	/* Validate stbl entries
- 	 * Each entry is a slot index, valid range: -1 (invalid) or
+Tested on v7.4-rc6 in QEMU. The test makes 200 keyrings, each with a nested
+keyring, links 17 such keys to each and then searches for the key in the
+nested one. In three runs the key was lost in 8, 3 and 13 of the 200
+keyrings without the patch, and in none with it.
 
----
-base-commit: 651456dcd86b1c066076ab895490e8557e2dcf9e
-change-id: 20261213-jfs-check-internal-node-nextindex-3c05faa3bff4
+With randomly named keys I did not see the problem in 24000 searches, so I
+don't expect many people to run into it. I can send the test to the
+maintainers. I have not run the keyutils test suite.
 
-Best regards,
---  
-Slava Birin <slavabirin1@yandex.ru>
+ security/keys/keyring.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
+diff --git a/security/keys/keyring.c b/security/keys/keyring.c
+index 357f563..7ed2016 100644
+--- a/security/keys/keyring.c
++++ b/security/keys/keyring.c
+@@ -785,9 +785,10 @@ ascend_to_node:
+ 		ptr = READ_ONCE(node->slots[slot]);
+ 
+ 		if (assoc_array_ptr_is_meta(ptr)) {
+-			if (node->back_pointer ||
+-			    assoc_array_ptr_is_shortcut(ptr))
++			if (node->back_pointer)
+ 				goto descend_to_node;
++			/* Only root slot 0 can lead to keyrings. */
++			continue;
+ 		}
+ 
+ 		if (!keyring_ptr_is_keyring(ptr))
+-- 
+2.56.1
 
