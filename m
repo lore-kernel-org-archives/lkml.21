@@ -1,60 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797148065;
-	b=HInRRHTPPenA8PVb+Aq2J6/i9lAgZHpWrF97WSU5EacJKe9Tlgl0/ArzORXLOQaCeMXQ
-	 PwleHO9jHsciyQoIT0UPnokEuN2NqL6Su8+FbCUkv6C+Cx23iqh8B4BYzV3vU/l/gS9TO
-	 zjgfCROPSe1Ek3lIwcMrQqF8XBu9061UFzTVpjyxSOnonHF3G2kM4zhYFOnlviO3BiQGT
-	 bAS8J5eMxIrTeqPrGWkBh2S2m+hOx3A/wcxfeULy1++JCpBLELsCCaAI/q26HkBxqQVRR
-	 6Bq1hLXHLADpD+WvrUP1pjzSYHCE9OJNjucUCmiVKuQ8pBOZutDGDIVC63hNAV8wulw==
+	t=1797148067;
+	b=lg5a5jhRMzKAd4e7p/+q+0LJRz/5YDGHyPJkr44h0DRJdva4j8fNWDSKz9avsO1tDZW2
+	 vSp3e44zbI2ixqmtsAZBubroIIQgPjCnvLMnQYb2as1k1DOxgj5EStw0EzH95suHV1IoE
+	 VvPQXlPfNmEZVuP529KDtY1TntRZFAHiOySXUZvIdDdao3xYqtjDZehaNhDlHVMTEfUPi
+	 2wOd8wxJjVPQi2qu2hASw5u8QKP5dTYpCodbMps6zCkhz6fo5iVV/m2IWEHaT3fMECntv
+	 0MSlnfU60mPfAml0w4/WKeQIVFf+DaY5hOKSHXJeL8dZHpjEu+ECAIxRBDkNyW+h8fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797148065;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797148067;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=cwZOvdG25XgOTSKo1eK9TXyzwWnybVFlOdFsw+4lwPM=;
-	b=tSSCE7FvvhH4/hw0iV96EV4o0jpH5U1zN4IVUPhrc+6VkVQlVux8K7sCJVk80SVyyG4O
-	 8Q6oWFihJQ5qY/i7CR9beLrBogB8SVebfQuer1nWu9p1we4HAs5bkPqBnWYIxHVyoRa/T
-	 lzNJLeICPNLbuFeOEWwL1vSEqXJ6m00QkxlCiYbogWLpoiGlt0jFqKjx4LL8SaoHJvkik
-	 2AuretzWNzKpO6EayKhPxNETqMR1Lel81lZmQbwciXPy7cwYYJk+eePYE6caR8IWoiWwD
-	 iEQc0DS+qV28yD9+czfp7YwBeFeMPuMPdXQxGl6+g7sN+DcNA4dIhIvB8Dh/mjCFXqw==
+	bh=2VSwukR/s/eoPVctNncyc396QW86iUGWuv6QG4zt9I4=;
+	b=Q9mNZ5moUHlHsDs7AQw91NYOF8tGim8k5EA6LY0gpmON0Vdya7KYx+gRpkm+c6rdV084
+	 PBZWbYpCl9k4IGA4a8c5zAPK/k2ss/H1IPIEfIkjWX54GpuMfGPMJ0dbydn/6esc1XIz2
+	 sOlgbxtEmUXSW8kHKg3S+jyGA/QbG1kGt/6X4DCsqZwLKR1/dc464qSWEiZB/GgQz9UTB
+	 NFclfI7NQ9V08OFGUgPX2ktY7vgTIfcDyH9BikFGsUZsxHIxIIrrpUNRsfuRCG4FSdU70
+	 m28Ccvy4Ut8/WBhmLh62tqXkLTTGXz2Tmj9d7oHTDhnf4GdERzrGwfb1NpY6dmJr28g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p8LNe4Y8;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=itm1Yk2I;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65258606A31D;
-	Sun, 13 Dec 2026 07:47:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65258606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33B75606A32F;
+	Sun, 13 Dec 2026 07:47:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33B75606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p8LNe4Y8
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=itm1Yk2I
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=cw
-	ZOvdG25XgOTSKo1eK9TXyzwWnybVFlOdFsw+4lwPM=; b=p8LNe4Y8u/xy+qs4dY
-	kHUT9r99mb/YECcQw8r521A9knIjeLzFiGAf+U5x3nK6cDkMEl16kYejRAuSFOz0
-	/a5hxBVB/sQKhQ9o7re3jgPopLFpebZ1L+OMSu+xnVITxKEwxnnevBlp2xDUv/bD
-	ADjeQuBCytyJuokvuBy6accJs=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=2V
+	SwukR/s/eoPVctNncyc396QW86iUGWuv6QG4zt9I4=; b=itm1Yk2IAZ6A/1q6Pl
+	7qLAk+3xYvtd0MPXLdvsXl0a9tp9WCx58Ftm/5xYarESJfDtYqR6n6Wj+eMoPXmb
+	YInomIW3PjzbOenA5V+riGfCcbr0mclyV6ah8dpL5TRo+/nkBqLXjQl6BQPCAnqd
+	r75Zold4azxHKqf8iF42XH3lU=
 Received: from DESKTOP-8BCJEBG.localdomain (unknown [])
-	by gzsmtp2 (Coremail) with SMTP id PSgvCgD3Xyx9TR5rwOl7Kw--.3456S2;
-	Sun, 13 Dec 2026 15:47:10 +0800 (CST)
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD335FsTR5rbj+SOg--.63110S2;
+	Sun, 13 Dec 2026 15:46:52 +0800 (CST)
 From: Yi Lu <cod2643377464@163.com>
-To: Daniel Scally <dan.scally@ideasonboard.com>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
 Cc: Yi Lu <amatri@whu.edu.cn>,
 	Jing Chen <chenjing@whu.edu.cn>,
 	Cong Wu <cnacwu@whu.edu.cn>,
 	Ruichao Liang <ruichao.liang@ntu.edu.sg>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	linux-pwm@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: i2c: dw9719: Disable regulator when power-up fails
-Date: Sun, 13 Dec 2026 15:47:10 +0800
-Message-ID: <20261213074710.437-1-cod2643377464@163.com>
+Subject: [PATCH] pwm: mxs: Disable clock on invalid period divider
+Date: Sun, 13 Dec 2026 15:46:52 +0800
+Message-ID: <20261213074652.408-1-cod2643377464@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -66,78 +70,75 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PSgvCgD3Xyx9TR5rwOl7Kw--.3456S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Zw47Ar18ArWkWFyUCry5XFb_yoW8KFW8pF
-	W2gF9xArW8t34xZFZrW342vF95AF48Z3y2kr97Gw13Zw15J3Z3ArW0y3WYqF10gryfCr12
-	qrs8try8A3Wq9w7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jzlksUUUUU=
-X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC9B7UwmseTX7VEwAA38
+X-CM-TRANSID:_____wD335FsTR5rbj+SOg--.63110S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJr4rtF43Cw45JF4UAw1UZFb_yoW8tr1fpF
+	WUGrWIvFWDXryI9anrZrZY9FnYv3yIvFWak3yrK3WYv3WayFyDWryrK3s2vFWSyF97Cr1x
+	Ar4IyFyUA3WUCw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jrdb8UUUUU=
+X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC9AzQvmseTWzUSQAA3f
 
 From: Yi Lu <amatri@whu.edu.cn>
 
-dw9719_power_up() enables the vdd regulator at entry and, when @detect
-is set during dw9719_probe(), reads DW9719_INFO via cci_read() to
-identify DW9719 and DW9761 devices.
+When a PWM channel is currently disabled, mxs_pwm_apply() calls
+clk_prepare_enable(mxs->clk) so that it can query the clock rate and
+program the hardware registers.
 
-Commit 2a1551665a85 ("media: dw9719: Add DW9761 support") folded
-dw9719_detect() into dw9719_power_up() and removed the err_powerdown
-cleanup label from dw9719_probe(), but left two direct early returns
-inside the detection block (when cci_read() fails or reports an unknown
-chip ID) that do not disable dw9719->regulator. Consequently, a failed
-probe leaves the regulator enabled with an unbalanced enable count.
+If the requested state->period is too large for the maximum divider
+(PERIOD_CDIV_MAX), reachable for example via the PWM sysfs interface,
+the divider search loop returns -EINVAL without disabling mxs->clk,
+leaking a clock enable reference on every failed call.
 
-Route both detection failure paths through an err_disable_regulator
-label that calls regulator_disable(dw9719->regulator) directly rather
-than dw9719_power_down(), avoiding an unnecessary shutdown register
-write to an unresponsive or unidentified I2C device.
+Track whether mxs_pwm_apply() enabled the clock and call
+clk_disable_unprepare(mxs->clk) before returning -EINVAL, while leaving
+the clock running if the PWM channel was already enabled prior to the
+call.
 
-Found by static analysis and compile-tested on x86_64 with
-CONFIG_MEDIA_SUPPORT=m, CONFIG_VIDEO_DEV=m, and CONFIG_VIDEO_DW9719=m.
+Found by static analysis and compile-tested with CONFIG_COMPILE_TEST=y,
+CONFIG_OF=y, CONFIG_PWM=y, and CONFIG_PWM_MXS=m.
 
-Fixes: 2a1551665a85 ("media: dw9719: Add DW9761 support")
+Fixes: bf29c2ff82fd ("pwm: mxs: Implement ->apply()")
 Cc: stable@vger.kernel.org
 Reported-by: Jing Chen <chenjing@whu.edu.cn>
 Reported-by: Cong Wu <cnacwu@whu.edu.cn>
 Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
 Signed-off-by: Yi Lu <amatri@whu.edu.cn>
 ---
- drivers/media/i2c/dw9719.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ drivers/pwm/pwm-mxs.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/media/i2c/dw9719.c b/drivers/media/i2c/dw9719.c
-index 5d5da04..dca4862 100644
---- a/drivers/media/i2c/dw9719.c
-+++ b/drivers/media/i2c/dw9719.c
-@@ -150,7 +150,7 @@ static int dw9719_power_up(struct dw9719_device *dw9719, bool detect)
+diff --git a/drivers/pwm/pwm-mxs.c b/drivers/pwm/pwm-mxs.c
+index e1a3df6..a84ce79 100644
+--- a/drivers/pwm/pwm-mxs.c
++++ b/drivers/pwm/pwm-mxs.c
+@@ -50,6 +50,7 @@ static int mxs_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
+ 			 const struct pwm_state *state)
+ {
+ 	struct mxs_pwm_chip *mxs = to_mxs_pwm_chip(chip);
++	bool clk_enabled = false;
+ 	int ret, div = 0;
+ 	unsigned int period_cycles, duty_cycles;
+ 	unsigned long rate;
+@@ -65,6 +66,7 @@ static int mxs_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
+ 		ret = clk_prepare_enable(mxs->clk);
+ 		if (ret)
+ 			return ret;
++		clk_enabled = true;
+ 	}
  
- 		ret = cci_read(dw9719->regmap, DW9719_INFO, &val, NULL);
- 		if (ret < 0)
--			return ret;
-+			goto err_disable_regulator;
+ 	if (!state->enabled && pwm_is_enabled(pwm))
+@@ -78,8 +80,11 @@ static int mxs_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
+ 		if (c < PERIOD_PERIOD_MAX)
+ 			break;
+ 		div++;
+-		if (div >= PERIOD_CDIV_MAX)
++		if (div >= PERIOD_CDIV_MAX) {
++			if (clk_enabled)
++				clk_disable_unprepare(mxs->clk);
+ 			return -EINVAL;
++		}
+ 	}
  
- 		switch (val) {
- 		case DW9719_ID:
-@@ -168,7 +168,8 @@ static int dw9719_power_up(struct dw9719_device *dw9719, bool detect)
- 		default:
- 			dev_err(dw9719->dev,
- 				"Error unknown device id 0x%02llx\n", val);
--			return -ENXIO;
-+			ret = -ENXIO;
-+			goto err_disable_regulator;
- 		}
- 
- props:
-@@ -222,6 +223,10 @@ props:
- 		dw9719_power_down(dw9719);
- 
- 	return ret;
-+
-+err_disable_regulator:
-+	regulator_disable(dw9719->regulator);
-+	return ret;
- }
- 
- static int dw9719_t_focus_abs(struct dw9719_device *dw9719, s32 value)
+ 	period_cycles = c;
 -- 
 2.43.0
 
