@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150893;
-	b=S8x/g83PVkczmAmjQ+9xaLROqgdgLc0dkhsVICF/bcffOn9SNkYC+gXcQqeW6YvH7oPN
-	 fVP4x45R9uXEEADlUMuUWH+r4WugE6BWzNYkaEd+g0ljxYECC99JSteeLV90pkBCx/jh+
-	 cFUcE2DKOqO08RHNSVv8Y1ICZ672/w676MZ3sPF17EAukz87k2dpV4RN5vSaxNnjdLTh4
-	 UwESKzzS0ZJ3F57QvGfSwTe4jQLzaXevmzeag+GjFhOgQnaSgBQ614KfTDQ7HRfhf5ZgS
-	 /KslaQjxs9m+/mGbarmB8SpeBW6gM7xm5cEh8fJ30OYjkhTztBJ44lwjapu5rt+anHg==
+	t=1797150895;
+	b=Ei0BsnfIeKcGb69qNq22PcDdAfoacr3i4Qogd1SAenD83hXc04wX0EXLoo6nuM7SfA+r
+	 WdWBV6QXah/aG/d4WKGfitnEqC02MuBjP1gnSN9kJjCiRhiR8DSSX5lcFBzoA45cpTIHz
+	 /fZHNMgEnZxFBSEBiOADHa+aRDsUL/KHPGjaHuW7kHcImOSQG6s2l08kOJ536bp1GAnU9
+	 0HgHSbqR7g9WQ2X+N1H9LSxsCRtMTvh1P5EVVJU1zTgFYycyTZwmV4q/jO3kRS4rQOiRw
+	 17oihcaQ3YSnQ2ADJ36M26jgbGLx8oz+cXXqST0SCz6uujShtLwZHVQnkdrHizZln2g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150893;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150895;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=l54LRnU7MEHMTiiB/eRtk+h2X32uWMh6/TCA0oBlkn4=;
-	b=P9Wj8h3Nfr42WzjrAZTFN2PBAc8SaYatGfnf2zGXXR3rDwmAw/NhU+Qo8mStYs6KwLUs
-	 J+lZo9Y5M6Qk3cwebh7x1MDiZBuTwHFo0sxDphq3NR6SSE0fN0HHGE3QibV5DH2/Cu/4C
-	 QuQBeMwltlHLDyMwFhS8GKmwuYHfNxL3PyQOJtzagA1L91pnHZ/Ykyg5OweXZOjTG0UhK
-	 dONVLnDYBHQFdEQyKxzJZd3ihvoRV6Qw1xKcjhn9b1hNT0MnLQ0g4SMXZPL7mrneQQwYV
-	 V6/AhkYHk7SXhKJJy2Icy/Ai8VxwLp4umjClOC3F+1VYS0mmCFfxyhOcfIsQddQgyXQ==
+	bh=tvk7j6lr11ROtEaONnLqtqHKY6QGQBkK9dV3lsinQ/k=;
+	b=1iEN1Nn+9UkINWOUqPk5j60G5Cb4TgLkCJnYTnXOazau1l8bIGs0QOPsjfInOU7M1Vo9
+	 TXh4AL4kiwZMM24k2ilrxGph/PSc+EFuCkovyusW4I2bgII9rqM+L53JvkkTf719qc67a
+	 2zU28mp4ni+XBi49ZeY0lBLoGsdM+P635L8WPIwyPuyVpGmX2muvH8L01vx7PgclSJOgf
+	 gEJ/b0EeCW5RYJyM3ehni9uwjg1B0kLGq7vRVdkpmw14gIS9ldkii/gQ5SbhzPv7HXeq4
+	 v3NgUnoJE8CWatCymtknkV1hF4U1FDfTu20tAtRSpeRn00zZIvEsPbGFeaSmiePvbBw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DK/yzJwn";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQ8zVncg;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8273860A5BC8;
-	Sun, 13 Dec 2026 08:34:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67218607B543;
+	Sun, 13 Dec 2026 08:34:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DK/yzJwn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQ8zVncg
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150893;
-	b=S6AvrEux/DTaGekw3NCS6RiyinQIksqOmT/9X8LWmKCodJwG14FMR+DaFvx3ftD5uHgH
-	 EDN3v7ESA59ntHk2GDDOsYvOOWzbqChusDZvO0MI+HBnGexPcazBfNZmra45UwQQPHmMp
-	 q/i/yyeOmoFPfGtuIhYBfGZn6X5dRkf41lSaq+LCBTBGQir/hkku6M8gTqKpBI/Kpjbyh
-	 fO6Cs9yOa9VPe+gfx2jPRuSx+cDclB1QGHxy/u3LyKg5lwHh7O2rbvSQeDInbFBFGfes6
-	 PC9Wwf+bvHtkJO/nRuloEPC2i8wlgr/2qLqlvIrVH3pQh4gRyZtL9cVyM2RrdAUrISQ==
+	t=1797150895;
+	b=WCyUVIky//+dv0wOh3BsQ2zUyIpa640F7zeBGqmxnTiCbvadApmKbyyHdmjIRmJnhlfT
+	 tkgEpiYHSnIOkU8t1HyiVeT4lDCARkQvmfQS0pGbHxzCoboWUnOxgPzFX/9xgbq0y6Jiq
+	 cpvwAjE5eNgejLvgpE20DGWNCqclkLEtoJ37TV+SSvVOy6aIzEtGCvYTOoDMJGY/jgMA/
+	 yDS8lM6vSlb1zTbb1IgIkKhuYpm7WIQyIpECBc69KR5TwxQCB6wxp1Lqej5QXTVhactxD
+	 rJ2Djqp4Pz0dap4WNxSB4N/zgDLosM69EWcrmjTRc2EdndsNfZHSGIGeN9yAxpV96iw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150893;
+	c=relaxed/relaxed; t=1797150895;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=l54LRnU7MEHMTiiB/eRtk+h2X32uWMh6/TCA0oBlkn4=;
-	b=n5uwB05SBjbLeQTYuVxb078Rco3W90lsYfKR56U554zG2Z/3/YtZY0OIeM6GJG1SL6a1
-	 5gWG3s/Awm0Y1X6cCmCoE6SM7l0OMrAOG6sBn6cEfNOoChZTvYvHGs8CMTUK+Jb8sEzoN
-	 rbeZdz3+stdC6NrMTg7IpnaCjhzOD9FalY81BOhErRtKrWh1RTK9TPKH3joEWCRWfmXCU
-	 vi5ZPXAYaUMbRhCem/Ayq97rnd/oNllxC5RbtfzUE11C+eHJ7TMXbCy8azFPMKQDN/lWA
-	 i5mxXb6l3b3g9gNN4Nde7O0AUMhuCXsT0Pdg3iovI3F9PGYBaWzQQ6U22dYR0hKyxsA==
+	bh=tvk7j6lr11ROtEaONnLqtqHKY6QGQBkK9dV3lsinQ/k=;
+	b=X21OtS82Jwf1snyO/5tEudkfD7uruFoDJ1fZzJPoPP+/L9E5ADpLvT/togz0TMAJolAF
+	 neiZHtS3/OlNxDXvTsn/X+U3gzKwOfZTCGtNYPz6GPPmWaAFQwTEHXp2IAXUcX64lDhFE
+	 j33Cn1skvlhPsSU+PpsSnANZSzl3cAucm+ijnVmn5mBalipN7ZLTPlPq+6EHlyPJ8wL0v
+	 /L59EJlyaCuBtHA3F100w0PR9Glx268adjjQ94VnLRBp+XGXxiBeLW/0MNINTGi/OVWCc
+	 x5xrFTz1UPe+csn7bK/EB1s6yaVGAVaHx6XvduXL18JoLs/vWfISI2FNnPPX9RSK/cg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A68351F01811;
-	Sun, 13 Dec 2026 08:34:42 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7E6591F01808;
+	Sun, 13 Dec 2026 08:34:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150893;
-	bh=l54LRnU7MEHMTiiB/eRtk+h2X32uWMh6/TCA0oBlkn4=;
+	s=k20260515; t=1797150895;
+	bh=tvk7j6lr11ROtEaONnLqtqHKY6QGQBkK9dV3lsinQ/k=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=DK/yzJwnAOvTAfeQ9/bSxtGOYjbz2vfZfR9j2ZX5OcMZ066mmwybuuosNqydrYQgl
-	 S64Z74nu679YYmKNogJIuL9FdcVZAdC0SQpOt3slsw01RrHnC7+LXZjP5w8zhCxXNq
-	 EkqXT4zBgX+b5C/+UdqU99arVvUceOYHxq6t2LSUzowH6YFJw3N0/qHfFlbtljm4Xd
-	 w3GfP8gNTHTEt/gH1DXB6+NcsPuV/1q3PHGUlLBtbfEYH86IMunHaoQYOMRwY4oyAP
-	 3uWmdRfTr/pulgaAGAitCEf9qWi+AQ4lcaFh2bhutQ+TdlkQHJpWetNasY5LymHNjq
-	 ooLBInnQ6CdUw==
+	b=MQ8zVncg2Aa7wRLWC0SZ7GzHVsuQZ3ZP/t4us7Tugglv5pczniX5ZY0TPb67+RDCe
+	 578Zq6LUE4U9P631fVzIOw83dGea5kd/rFVzXKTbJsQowZYb7kJ+yTLRz1YD66T9z6
+	 MpzeZENxk2EqSLuJXuGSnLdlWtnVNUKhaq7XkRB99daERTc6hTK9r+sZuOMScz11zE
+	 27WdBX6kg7rt6bG9JF46k8B502Zp+hLUHDdsuJ6dS3NFSaT86rqgRXImKuusF3YeAx
+	 Enqs6UJG4D9bmMjdIB2Gs3hvY4/ZeW2pHrIAxck+dldDPC/vP/QyhhTyQYC7jP6f1N
+	 eMGtgkW2PTtrQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9176253396;
-	Sun, 13 Dec 2026 08:34:40 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0BEB9533B5;
+	Sun, 13 Dec 2026 08:34:48 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:42 +0530
-Subject: [PATCH 5/6] pmdomain: mediatek: mtk-mfg: Move the firmware ABI to
- the variant
+Date: Sun, 13 Dec 2026 14:04:52 +0530
+Subject: [PATCH 08/11] ASoC: mediatek: mt8192: Add MT6983
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,37 +83,27 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-gpu-v1-5-dce6149d3a96@yahoo.com>
-References: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
-In-Reply-To: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
-To: Daniel Almeida <daniel.almeida@collabora.com>, 
- Alice Ryhl <aliceryhl@google.com>, 
- Boris Brezillon <boris.brezillon@collabora.com>, 
- Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, 
- Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, 
- Lukas Zapolskas <lukas.zapolskas@arm.com>, 
- Chris Diamand <chris.diamand@arm.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+Message-Id: <20261213-aries-audio-v1-8-686258d9d0d8@yahoo.com>
+References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
+In-Reply-To: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Jassi Brar <jassisinghbrar@gmail.com>, 
- Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
- Ulf Hansson <ulfh@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-pm@vger.kernel.org, phone-devel@vger.kernel.org, 
+ Jiaxin Yu <jiaxin.yu@mediatek.com>, Shane Chien <shane.chien@mediatek.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150878; l=6373;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150884; l=8559;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=V03GPXKV98FeMt5/6pnTU7iJGMZvZ6TKsSmCZ+LvwUw=;
- b=2B72ytGLcJlieIUVIZGHPwvfwcgj/ZwB1Jdc5XUg2DlzLXDhjhTGJL/2Hgg6Ggue2D0r6TXtk
- Z7o6xYc8b3nAfVAzZKoU7M/kawwhZjLexALk48akWxsmETvpQp1hRle
+ bh=7R1l59nyFTYZt42Jg0+7Fq1DAIlOPhW60/gvd2lJGQQ=;
+ b=HjXuo+vnRp7oeBmaDq5wT0H8xSV1F6IjUhLPpxXVMgTUPQWxfkinBJCfGmeSGdmyTbcsur3AV
+ wvEAi/82U+wA4fY6TRuil4DuREGhaZ4yZw2RAzxUGtSbIlmfxMs/sOL
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -125,179 +114,229 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Older GPUEB firmware, as on the MT6983, has a different IPI message
-format and command set, and a different shared memory layout.
+Add the AFE of the MT6983 (Dimensity 9000), with its own regmap and its
+enhanced TDM output.
 
-Move the IPI commands and the shared memory offsets to the variant data,
-and factor out sending an IPI and waiting for its reply. Also clear a
-reply that arrived after its request timed out before sending the next
-request, so that it isn't taken for the reply to that one.
+The ADDA uplink of the MT6983 takes the MTKAIF v4 receiver rather than
+the MT8192 one: configure it for protocol 3, 48 kHz and four channels,
+and don't sync on the second data line, which boards may not connect.
 
-No functional change otherwise.
+DDR capture doesn't work yet on this SoC: give VUL12 its buffer from the
+audio SRAM when the board provides one.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 72 +++++++++++++++++++++-------
- 1 file changed, 56 insertions(+), 16 deletions(-)
+ sound/soc/mediatek/mt8192/mt8192-afe-common.h |  2 ++
+ sound/soc/mediatek/mt8192/mt8192-afe-pcm.c    | 44 ++++++++++++++++++++++++++-
+ sound/soc/mediatek/mt8192/mt8192-dai-adda.c   | 34 +++++++++++++++++++++
+ sound/soc/mediatek/mt8192/mt8192-reg.h        |  4 +++
+ 4 files changed, 83 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-index a52e71b3912a..8607da69caf4 100644
---- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-+++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-@@ -284,7 +284,19 @@ struct mtk_mfg_variant {
- 	unsigned int num_regulators;
- 	/** @turbo_below: opp indices below this value are considered turbo */
- 	unsigned int turbo_below;
-+	/** @ipi_timeout_ms: how long to wait for a GPUEB reply */
-+	unsigned int ipi_timeout_ms;
-+	/** @reg_freq_gpu: shared memory offset of current GPU freq in kHz */
-+	u16 reg_freq_gpu;
-+	/** @reg_freq_stack: shared memory offset of current stack freq in kHz */
-+	u16 reg_freq_stack;
-+	/** @reg_shader_present: shared memory offset of the shader core mask */
-+	u16 reg_shader_present;
- 	int (*init)(struct mtk_mfg *mfg);
-+	int (*init_shared_mem)(struct mtk_mfg *mfg);
-+	int (*read_opp_tables)(struct mtk_mfg *mfg);
-+	int (*power_control)(struct mtk_mfg *mfg, bool enabled);
-+	int (*set_oppidx)(struct mtk_mfg *mfg, unsigned int opp_idx);
+diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-common.h b/sound/soc/mediatek/mt8192/mt8192-afe-common.h
+index 5d1fdba2f776..5ba28048bee7 100644
+--- a/sound/soc/mediatek/mt8192/mt8192-afe-common.h
++++ b/sound/soc/mediatek/mt8192/mt8192-afe-common.h
+@@ -135,6 +135,7 @@ struct clk;
+  * @has_audiosys_reset: the AFE has an "audiosys" reset
+  * @has_infra_dcm: the bus DCM of the AFE is controlled in infracfg
+  * @has_etdm: the AFE has the enhanced TDM interfaces (MT6983)
++ * @mtkaif_v4: the ADDA uplink takes the MTKAIF v4 receiver (MT6983)
+  * @own_regmap: the AFE has its own MMIO regmap, not the one of its parent
+  */
+ struct mt8192_afe_data {
+@@ -143,6 +144,7 @@ struct mt8192_afe_data {
+ 	bool has_audiosys_reset;
+ 	bool has_infra_dcm;
+ 	bool has_etdm;
++	bool mtkaif_v4;
+ 	bool own_regmap;
  };
  
- static inline struct mtk_mfg *mtk_mfg_from_genpd(struct generic_pm_domain *pd)
-@@ -307,7 +319,7 @@ static unsigned long mtk_mfg_recalc_rate_gpu(struct clk_hw *hw,
- {
- 	struct mtk_mfg *mfg = container_of(hw, struct mtk_mfg, clk_core_hw);
+diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
+index 98805beeae74..08f9d1e03fda 100644
+--- a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
++++ b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
+@@ -8,6 +8,7 @@
  
--	return readl(mfg->shared_mem + GF_REG_FREQ_OUT_GPU) * HZ_PER_KHZ;
-+	return readl(mfg->shared_mem + mfg->variant->reg_freq_gpu) * HZ_PER_KHZ;
+ #include <linux/delay.h>
+ #include <linux/dma-mapping.h>
++#include <linux/genalloc.h>
+ #include <linux/module.h>
+ #include <linux/mfd/syscon.h>
+ #include <linux/of.h>
+@@ -16,6 +17,7 @@
+ #include <linux/pm_runtime.h>
+ #include <linux/property.h>
+ #include <linux/reset.h>
++#include <linux/sizes.h>
+ #include <sound/soc.h>
+ 
+ #include "../common/mtk-afe-fe-dai.h"
+@@ -1984,6 +1986,9 @@ static bool mt8192_is_volatile_reg(struct device *dev, unsigned int reg)
+ 	case AFE_APLL1_TUNER_CFG:	/* [20:31] is monitor */
+ 	case AFE_APLL2_TUNER_CFG:	/* [20:31] is monitor */
+ 	case AFE_DAC_CON0:
++	case AFE_AGENT_ON:
++	case AFE_AGENT_ON_SET:
++	case AFE_AGENT_ON_CLR:
+ 	case AFE_IRQ_MCU_CON0:
+ 	case AFE_IRQ_MCU_EN:
+ 		return true;
+@@ -2161,6 +2166,14 @@ static const dai_register_cb dai_register_cbs[] = {
+ 	mt8192_dai_memif_register,
+ };
+ 
++static const struct mt8192_afe_data mt6983_afe_data = {
++	.memif_enable_reg = AFE_AGENT_ON,
++	.max_register = AFE_AGENT_ON_CLR,
++	.has_etdm = true,
++	.mtkaif_v4 = true,
++	.own_regmap = true,
++};
++
+ static const struct mt8192_afe_data mt8192_afe_data = {
+ 	.memif_enable_reg = AFE_DAC_CON0,
+ 	.max_register = AFE_MAX_REGISTER,
+@@ -2173,11 +2186,26 @@ static void mt8192_afe_iounmap(void *base)
+ 	iounmap(base);
  }
  
- static unsigned long mtk_mfg_recalc_rate_stack(struct clk_hw *hw,
-@@ -315,7 +327,7 @@ static unsigned long mtk_mfg_recalc_rate_stack(struct clk_hw *hw,
- {
- 	struct mtk_mfg *mfg = container_of(hw, struct mtk_mfg, clk_stack_hw);
- 
--	return readl(mfg->shared_mem + GF_REG_FREQ_OUT_STK) * HZ_PER_KHZ;
-+	return readl(mfg->shared_mem + mfg->variant->reg_freq_stack) * HZ_PER_KHZ;
- }
- 
- static const struct clk_ops mtk_mfg_clk_gpu_ops = {
-@@ -420,6 +432,33 @@ static int mtk_mfg_eb_off(struct mtk_mfg *mfg)
- 	return 0;
- }
- 
-+/* Send @msg on the gpufreq channel and wait for the reply to land in rx_data */
-+static int mtk_mfg_ipi_xfer(struct mtk_mfg *mfg, void *msg)
++static int mt6983_afe_pcm_new(struct snd_soc_component *component,
++			      struct snd_soc_pcm_runtime *rtd)
 +{
-+	struct device *dev = &mfg->pdev->dev;
-+	unsigned long wait;
-+	int ret;
++	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
++	struct snd_pcm_substream *capture = rtd->pcm->streams[SNDRV_PCM_STREAM_CAPTURE].substream;
 +
-+	/*
-+	 * A reply that arrived after a previous request timed out has already
-+	 * completed rx_done: don't take it for the reply to this one.
-+	 */
-+	reinit_completion(&mfg->gf_mbox->rx_done);
++	/* VUL12 needs audio SRAM until DDR capture is available. */
++	if (capture && snd_soc_rtd_to_cpu(rtd, 0)->id == MT8192_MEMIF_VUL12)
++		return snd_pcm_set_managed_buffer(capture, SNDRV_DMA_TYPE_DEV_IRAM,
++						  afe->dev, SZ_32K, SZ_64K);
 +
-+	ret = mbox_send_message(mfg->gf_mbox->ch, msg);
-+	if (ret < 0) {
-+		dev_err(dev, "Cannot send GPUFreq IPI command: %pe\n", ERR_PTR(ret));
-+		return ret;
-+	}
-+
-+	wait = wait_for_completion_timeout(&mfg->gf_mbox->rx_done,
-+					   msecs_to_jiffies(mfg->variant->ipi_timeout_ms));
-+	if (!wait)
-+		return -ETIMEDOUT;
-+
-+	return 0;
++	return mtk_afe_pcm_new(component, rtd);
 +}
 +
- /**
-  * mtk_mfg_send_ipi - synchronously send an IPI message on the gpufreq channel
-  * @mfg: pointer to this driver instance's private &struct mtk_mfg
-@@ -434,20 +473,13 @@ static int mtk_mfg_eb_off(struct mtk_mfg *mfg)
- static int mtk_mfg_send_ipi(struct mtk_mfg *mfg, struct mtk_mfg_ipi_msg *msg)
+ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
  {
- 	struct device *dev = &mfg->pdev->dev;
--	unsigned long wait;
- 	int ret;
+ 	struct mtk_base_afe *afe;
+ 	struct mt8192_afe_private *afe_priv;
+ 	struct mtk_base_memif_data *memifs;
++	const struct snd_soc_component_driver *platform = &mtk_afe_pcm_platform;
+ 	struct regmap_config regmap_config;
+ 	struct device *dev = &pdev->dev;
+ 	struct reset_control *rstc;
+@@ -2357,9 +2385,22 @@ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
+ 	afe->runtime_resume = mt8192_afe_runtime_resume;
+ 	afe->runtime_suspend = mt8192_afe_runtime_suspend;
  
- 	msg->magic = mfg->ipi_magic;
- 
--	ret = mbox_send_message(mfg->gf_mbox->ch, msg);
--	if (ret < 0) {
--		dev_err(dev, "Cannot send GPUFreq IPI command: %pe\n", ERR_PTR(ret));
-+	ret = mtk_mfg_ipi_xfer(mfg, msg);
-+	if (ret)
- 		return ret;
--	}
--
--	wait = wait_for_completion_timeout(&mfg->gf_mbox->rx_done, msecs_to_jiffies(500));
--	if (!wait)
--		return -ETIMEDOUT;
- 
- 	msg = mfg->gf_mbox->rx_data;
- 
-@@ -624,7 +656,15 @@ static const struct mtk_mfg_variant mtk_mfg_mt8196_variant = {
- 	.regulator_names = mtk_mfg_mt8196_regulators,
- 	.num_regulators = ARRAY_SIZE(mtk_mfg_mt8196_regulators),
- 	.turbo_below = 7,
-+	.ipi_timeout_ms = 500,
-+	.reg_freq_gpu = GF_REG_FREQ_OUT_GPU,
-+	.reg_freq_stack = GF_REG_FREQ_OUT_STK,
-+	.reg_shader_present = GF_REG_SHADER_PRESENT,
- 	.init = mtk_mfg_mt8196_init,
-+	.init_shared_mem = mtk_mfg_init_shared_mem,
-+	.read_opp_tables = mtk_mfg_read_opp_tables,
-+	.power_control = mtk_mfg_power_control,
-+	.set_oppidx = mtk_mfg_set_oppidx,
- };
- 
- static void mtk_mfg_mbox_rx_callback(struct mbox_client *cl, void *mssg)
-@@ -724,7 +764,7 @@ static int mtk_mfg_power_on(struct generic_pm_domain *pd)
- 
- 	mfg->ipi_magic = readl(mfg->gpr + GPR_IPI_MAGIC);
- 
--	ret = mtk_mfg_power_control(mfg, true);
-+	ret = mfg->variant->power_control(mfg, true);
++	if (afe_priv->data->has_etdm && of_property_present(dev->of_node, "iram")) {
++		struct snd_soc_component_driver *iram_platform;
++
++		if (!of_gen_pool_get(dev->of_node, "iram", 0))
++			return -EPROBE_DEFER;
++
++		iram_platform = devm_kmemdup(dev, platform, sizeof(*platform), GFP_KERNEL);
++		if (!iram_platform)
++			return -ENOMEM;
++		iram_platform->pcm_new = mt6983_afe_pcm_new;
++		platform = iram_platform;
++	}
++
+ 	/* register platform */
+ 	ret = devm_snd_soc_register_component(dev,
+-					      &mtk_afe_pcm_platform,
++					      platform,
+ 					      afe->dai_drivers,
+ 					      afe->num_dai_drivers);
  	if (ret)
- 		goto err_eb_off;
+@@ -2381,6 +2422,7 @@ static void mt8192_afe_pcm_dev_remove(struct platform_device *pdev)
+ }
  
-@@ -756,7 +796,7 @@ static int mtk_mfg_power_off(struct generic_pm_domain *pd)
- 	struct device *dev = &mfg->pdev->dev;
+ static const struct of_device_id mt8192_afe_pcm_dt_match[] = {
++	{ .compatible = "mediatek,mt6983-audio", .data = &mt6983_afe_data },
+ 	{ .compatible = "mediatek,mt8192-audio", .data = &mt8192_afe_data },
+ 	{},
+ };
+diff --git a/sound/soc/mediatek/mt8192/mt8192-dai-adda.c b/sound/soc/mediatek/mt8192/mt8192-dai-adda.c
+index d4074e9142b5..12dd531eb99a 100644
+--- a/sound/soc/mediatek/mt8192/mt8192-dai-adda.c
++++ b/sound/soc/mediatek/mt8192/mt8192-dai-adda.c
+@@ -38,6 +38,15 @@ enum {
+ 
+ #define SDM_AUTO_RESET_THRESHOLD 0x190000
+ 
++#define MT6983_AFE_ADDA_MTKAIFV4_RX_CFG0		0x07c4
++#define MT6983_AFE_ADDA_MTKAIF_SYNCWORD_CFG	0x0e14
++#define MT6983_MTKAIF_RX_ADDA_EN			BIT(9)
++#define MT6983_MTKAIF_RX_PROTOCOL3		BIT(11)
++#define MT6983_MTKAIF_RX_48KHZ			(5 << 4)
++#define MT6983_MTKAIF_RX_FOUR_CHANNELS		BIT(1)
++#define MT6983_MTKAIF_RX_EN			BIT(0)
++#define MT6983_MTKAIF_MISO1_SYNC_DISABLE		BIT(15)
++
+ /* dai component */
+ static const struct snd_kcontrol_new mtk_adda_dl_ch1_mix[] = {
+ 	SOC_DAPM_SINGLE_AUTODISABLE("DL1_CH1", AFE_CONN3, I_DL1_CH1, 1, 0),
+@@ -220,6 +229,14 @@ static int mtk_adda_ul_event(struct snd_soc_dapm_widget *w,
+ 	int mtkaif_dmic = afe_priv->mtkaif_dmic;
  	int ret;
  
--	ret = mtk_mfg_power_control(mfg, false);
-+	ret = mfg->variant->power_control(mfg, false);
- 	if (ret) {
- 		dev_err(dev, "power_control failed: %pe\n", ERR_PTR(ret));
- 		return ret;
-@@ -896,7 +936,7 @@ static int mtk_mfg_init_nvmem_provider(struct mtk_mfg *mfg)
- 		return dev_err_probe(dev, PTR_ERR(nvdev), "Couldn't register nvmem provider\n");
++	if (afe_priv->data->mtkaif_v4) {
++		if (event == SND_SOC_DAPM_POST_PMD)
++			return regmap_clear_bits(afe->regmap,
++						 MT6983_AFE_ADDA_MTKAIFV4_RX_CFG0,
++						 MT6983_MTKAIF_RX_EN);
++		return 0;
++	}
++
+ 	switch (event) {
+ 	case SND_SOC_DAPM_PRE_PMU:
+ 		ret = mt8192_afe_gpio_request(afe->dev, true, MT8192_DAI_ADDA, 1);
+@@ -330,6 +347,8 @@ static int mtk_adda_pad_top_event(struct snd_soc_dapm_widget *w,
  
- 	cell.name = "shader-present";
--	cell.offset = GF_REG_SHADER_PRESENT;
-+	cell.offset = mfg->variant->reg_shader_present;
- 	cell.bytes = 4;
- 	cell.np = of_get_child_by_name(dev->of_node, cell.name);
+ 	switch (event) {
+ 	case SND_SOC_DAPM_PRE_PMU:
++		if (afe_priv->data->mtkaif_v4)
++			return regmap_write(afe->regmap, AFE_AUD_PAD_TOP, 0xb8);
+ 		if (afe_priv->mtkaif_protocol == MTKAIF_PROTOCOL_2_CLK_P2)
+ 			regmap_write(afe->regmap, AFE_AUD_PAD_TOP, 0x38);
+ 		else
+@@ -352,6 +371,21 @@ static int mtk_adda_mtkaif_cfg_event(struct snd_soc_dapm_widget *w,
+ 	int delay_data;
+ 	int delay_cycle;
  
-@@ -1006,13 +1046,13 @@ static int mtk_mfg_probe(struct platform_device *pdev)
- 		goto err_free_mbox;
- 	}
++	if (event == SND_SOC_DAPM_PRE_PMU &&
++	    afe_priv->data->mtkaif_v4) {
++		unsigned int rx = MT6983_MTKAIF_RX_ADDA_EN | MT6983_MTKAIF_RX_PROTOCOL3 |
++				  MT6983_MTKAIF_RX_48KHZ | MT6983_MTKAIF_RX_FOUR_CHANNELS |
++				  MT6983_MTKAIF_RX_EN;
++		int ret;
++
++		/* Only the first MTKAIF data line is used: don't sync on the second */
++		ret = regmap_set_bits(afe->regmap, MT6983_AFE_ADDA_MTKAIF_SYNCWORD_CFG,
++				      MT6983_MTKAIF_MISO1_SYNC_DISABLE);
++		if (ret)
++			return ret;
++		return regmap_write(afe->regmap, MT6983_AFE_ADDA_MTKAIFV4_RX_CFG0, rx);
++	}
++
+ 	switch (event) {
+ 	case SND_SOC_DAPM_PRE_PMU:
+ 		if (afe_priv->mtkaif_protocol == MTKAIF_PROTOCOL_2_CLK_P2) {
+diff --git a/sound/soc/mediatek/mt8192/mt8192-reg.h b/sound/soc/mediatek/mt8192/mt8192-reg.h
+index f01fcbb4fd7e..56ffd5cfe065 100644
+--- a/sound/soc/mediatek/mt8192/mt8192-reg.h
++++ b/sound/soc/mediatek/mt8192/mt8192-reg.h
+@@ -3127,6 +3127,10 @@ enum {
+ #define AFE_MAX_REGISTER AFE_SECURE_MASK_TINY_CONN7
  
--	ret = mtk_mfg_init_shared_mem(mfg);
-+	ret = data->init_shared_mem(mfg);
- 	if (ret) {
- 		dev_err_probe(dev, ret, "Couldn't initialize EB shared memory\n");
- 		goto err_power_off;
- 	}
- 
--	ret = mtk_mfg_read_opp_tables(mfg);
-+	ret = data->read_opp_tables(mfg);
- 	if (ret) {
- 		dev_err_probe(dev, ret, "Error reading OPP tables from EB\n");
- 		goto err_power_off;
+ /* MT6983 */
++#define AFE_AGENT_ON                                   0x1b00
++#define AFE_AGENT_ON_SET                               0x1b04
++#define AFE_AGENT_ON_CLR                               0x1b08
++
+ #define AFE_CONN62                                     0x1410
+ #define AFE_CONN63                                     0x1414
+ #define AFE_CONN64                                     0x1418
 
 -- 
 2.56.1
