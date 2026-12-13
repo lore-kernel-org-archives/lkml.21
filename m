@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797185300;
-	b=SD/I9ciee3PEYqSVFKlowzRMiY5JQ45Lo6Hife3tgkMaf845Qg13i1wZSYcDMHBkiLxp
-	 4r1QANl5OWXnOWsVdu/7MyeUSppbMd+ZNAZOKg8f6YNcUexMmWkQzG1uTJGm8gQbtmYUQ
-	 4L5AoDaQISNnJrmhsfBz7DQtg9OMWFLd3CPUv15XokFpRb3g3iEPIZkgh2IyrsbQEZfOE
-	 FImGVY7AVIVPJW8zDhq2S/nyw99Cm7TIDqnv32NPAOnzlImfbTUIwLBptI3edy3+Sf2Ie
-	 SeFF6XedfHXy/Qa6ZEXRmJVrY83XPvcBA3iln86szCjfJHuf7riBi0asTzDfyFtcjgw==
+	t=1797185305;
+	b=erWdq+Ga75je3LYVnDnmjND9cQ29wXgyew4Hk2v321mGp6x8zgBqHhu/sI1IxsNcWY6j
+	 gBSjbH+L8s3DRCv311BEK8RlpWYqKG4aI6PTr/CxY7b9QYJLBwYAvzn4KG8/XzyRNpzm6
+	 8BdNIFhXAIA7LXSUbx9SGVqg4awBM/2unii0LUlkeBFABn483zxIc74lmjVlhtoZ9kEU0
+	 3aLnq4C16GZLTo9uPu0/NycPuNxzXI0bNOXJ30fywtxXz9R+MJADNKEltoQeqYRzf1fbG
+	 5KxRJe0OElQ5cSOSMg8HYPpqquUFb6Bb9ACD/+27tOpLDtY95stL9kgNaMf+P+U4ltA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797185300;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797185305;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=cCIS4lrXTT2QB//Zz283Ho8Xi4t2pboB3B8/PAvjACo=;
-	b=5AhfwKioOOuYR397iOCSRrKt9Nd1d01Lsf0nqCKBTiVPyD1Ew8/KavLprbKaFVZhmGSL
-	 S5fp1TFGzdKA6OwV/bqEvs8ROZYk2r+EQs4Mpy09+7SyhKHXyZD1N+erg4HySG1Rz165G
-	 QalknvZLGzMe6RVj3WZKPJsb+fj9dLRkOLInsSat805lYdJJvNxr2Q+AmZ9W+qXfEdwIi
-	 hTCIaJihVPBB1unq6/jwjbERD4EHQR46SA87dNX4OQfi3fMW+0sJ5S6cLIPrj7SL3zQVo
-	 dRLz+nVfLgFEFgyAylSYVWeBMCY4V9gIP5ts7PEQ8V6CyFrmqhtMlzlJFhIhG2Y2QYw==
+	bh=g3FBTgLhkuSMhcIvdkUp9YT/4T49c5uJkSL51fY3VVY=;
+	b=5LZgU2g0rY1WBPaP1LVcWvvEY2Q7ZqLyfRtSWyzJhFAMVVFi1bfL7h/r1EVued9ZTnnV
+	 IPJPT6GgSZMDh6E0FH4igG4/XXkwcqqAdOiD0ItkpyPDanKG6B9EV1soH9TcaYLKxRvd8
+	 +gpOJFhEUSNaxKFTNX3PmAH8O8+iAhwkgmkoEOdYC6VQtU/PdByd8HLUyIqtH7FTm/Hdh
+	 twUf5DO/SSF7YMe0NuASqWd4wC70cLpih7B3lJ/2i0cuXn7gZgWUZfXv3kI7NrVdFxMBv
+	 zknF7vN6WkK1UYS9zLKRfpzio+ttmZglecEz1bMU9IpZSyZTdP+hNJCHBvKSRM2p90Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ti1hzDyT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GCoY0/p6";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53310606A6AD;
-	Sun, 13 Dec 2026 18:08:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4281606A6A0;
+	Sun, 13 Dec 2026 18:08:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ti1hzDyT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9347D1F00936;
-	Sun, 13 Dec 2026 18:08:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GCoY0/p6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F38D61F01563;
+	Sun, 13 Dec 2026 18:08:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797185300;
-	bh=cCIS4lrXTT2QB//Zz283Ho8Xi4t2pboB3B8/PAvjACo=;
+	s=k20260515; t=1797185305;
+	bh=g3FBTgLhkuSMhcIvdkUp9YT/4T49c5uJkSL51fY3VVY=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Ti1hzDyTkr9R2dFW6qSW31Lc4waVs94WCefMM/OoikWCes4nZ1jE1G86GtXplqoRD
-	 hZKqJJ3vNaCg0oHxFw2ab3cqqH5TjVwpfR9iCHq4+noZil7OK88nyB9ngEtlrp9DG/
-	 qCPxTAVmLYYGhGaE8UY13MhJ+Jl7hxiZVJVDEJYvCxaR2amOiB9QFq0lRW3aKpIv9h
-	 3AuFEiid220bgo4nHaXy8C4cvqbPMXgoKnOXYWpvxJ4nZg2CWkw0IgoC7codhxpn1E
-	 +BSijt6ukCNEFXOWCCM81e0UKIPTqhxsQWVhL+0/NRERE2VUctJWzw5jfk3uzV2OeB
-	 53JuNJEaZ5vHg==
+	b=GCoY0/p6HhJ4SA47gh0B+a6I5wdH0vVb24HNkVnq9ZrulONXxHI8yyDY7+lZfJezG
+	 c9bwYtSJWovO46lLAQD4Y5IExBMSsbeoTJR4wqWMV28r5IDj4curFmrtEw41POroM9
+	 QT28WzIcBSNo161yTTdkud5Mxrzyeo0zdGRJTey+po5WBpnXiQuW1e/H/cyK0Qkh3b
+	 4E4QxZInZlMxpAlnzK+jvgjrkNZ3ISS1V/ZDaptRMoHP/KfSRBK6a13v+KCqcWSSbw
+	 1H4zxrQyyYlRlDbCyILRRDdv/hEdVbjBbUzJu/CzwmCSDSSpCJwmmLbczN8wc19+tm
+	 Z/eldwFIXaCsg==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,8 +51,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 07/18] selftests/liveupdate: Support kernel modules in
- vmtest.sh
+Subject: Re: [PATCH 10/18] selftests/liveupdate: Add a test driver for PCI
+ Live Update
 From: Pasha Tatashin <tatashin@kernel.org>
 To: David Matlack <dmatlack@google.com>
 Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
@@ -68,39 +68,43 @@ Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
  Pratyush Yadav <pratyush@kernel.org>, 
  Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
  Vipin Sharma <vipinsh@google.com>, Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261202003955.3607156-8-dmatlack@google.com>
+In-Reply-To: <20261202003955.3607156-11-dmatlack@google.com>
 References: <20261202003955.3607156-1-dmatlack@google.com>
- <20261202003955.3607156-8-dmatlack@google.com>
+ <20261202003955.3607156-11-dmatlack@google.com>
 Date: Sun, 13 Dec 2026 13:07:54 -0500
-Message-Id: <179718527475.320979.7908088563585361013.b4-review@b4>
+Message-Id: <179718527478.320979.4027780462094121392.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=548; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=ZnYvP3m41uZrZGizc6M1eywXxRrKfbQ0u7aFHgj1LJ4=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrHt8AfkigpKiHBY7fARitnkiYftDCzUU6FzXFe
- eM4WRLkGO6JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax7fAAAKCRC7dyhM23N6
- 3qYyEACa5MZB4G54WknQfp0GUGYgid7yJJANLSDrilRo0N3RYR9Jw2GuzHPcp7zo4cALF9PcHgs
- BDmWgZsAQo3heia5zCsnn1sZFKyej2DlES5pK/BMbS77q8oJiWT93b3FaBxaYwT4kZRbR/I9JsP
- STf2TI7OSBMRqC/M1GKzH+qa58sZyS3fFcBJq2P/Xxv7fm7daxBPEcz2fUnE9yFqhD9c0P2fAvJ
- cqTGCONIXxF9iyqSHVW0CrHyOv3g/en1CHMoB+Rd0EEqpaH8nwv6WhH0Wt7hudQug6LwUYKrdIH
- YE5RvmDplpAuQb9voAzKm4cQkrFW0bRaAZ8mGPnM/bCyQr49nsRj7QJqyoQbXWEhFODL1zmbh2U
- CYsn5Wed302/k8SPKDE7CekFbqsbILwKnAsfV9NZZC7aWUCfq4xV9/1c/ydUsDl1WCRf1rQOefV
- iVMUGnFngR5pqO3EmyKjRcUSL3OHPEPdXF5rkhI6YQpjAb7muxRvtHqAdTceYWGVbFoyzormRny
- USh2ozzWOKEWKwTPClgTI+EwmkP+yLD1b0LZNYOtItIzjIvrBcw6xoGz1CasltJitJgDseyKIfd
- vr82bYWyiySdvqHmXISF/DLn0gx1Rchti/+GOV79qmlWx1Wd8OcdmTKdYM1zTJHZ8FvHynNrIH5
- 64pGqlOrjsKlmTQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=787; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=TXAiJb/itA1RjxPddrZBFe2WgVftaC/FeYc8O5TgxG4=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrHt8BK9qhvZRBbH2QviJRn531GxtWk9OFMwcvy
+ vrgS5OI8CeJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax7fAQAKCRC7dyhM23N6
+ 3iliD/4r9V22L5f4Oa+Mt/jmEsaW0uuKurKeEjN1Jfw7C1mJ6shr+pUg9BOAJWKlTlv3QvSih/h
+ lbX1lLNoPH+oCzfTEwx9Z5tgM3tnVqfOiMm8yrf0U3fibeJphVqTz1pqewkGfGGbnWGeQQD4DrC
+ vqi9SU7eQ5i5mVxnBAMbwaE+G2sZPFzC8gr5HHPG7FQIWSPTsO4IuAWgfeQxBW/s7K95hTz8omN
+ gFPisVto/qTw5S3xgawaz6xvO76+38oDROXn+9NQmRTR/IDt2fV6PQuTge7/llgetrdKTz4/hxN
+ oBuGK/TXto7DctwMB8oU5WZFCgyYXlWahwy+ErODY2VWrcR18wsX/goqQpfjkoWS2YnleMZLggp
+ u1vmRRGR0K7BkVcWlcHMcrhoku+1oYcvn5VC3t5eLCsFsaWfsh++ZnAghVHm6m6i3qV3S+JIIHq
+ alFULweY7RadUGaaIBEsLVNjk6TPcF0Nff31WUdo7Bjgf7c8JTGbLCcq5IroG+RxQe2xNEf7shA
+ jiAuMd86vD9NlGUbSpszhubGXNrjh1NdfX3TVxhXG06e7i2cgaJibHk+b82HMZ2VYZWZ4DeR9zC
+ QbODeioo0cWxKqZmwn2F/gebCepvON7gDET1RZuK8rWCS9n0nag3gAO9xsJuccw4aWWYs84pziN
+ 7jcZs8X5AbEaqdg==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-> Add TEST_MODULES to vmtest.sh test definitions. vmtest.sh builds the
-> modules in the Makefile's TEST_GEN_MODS_DIR against the test kernel,
-> and places the listed modules at the root of both kernels' initrds,
-> where the test binary can load them.
+On Wed, 02 Dec 2026 00:39:47 +0000, David Matlack <dmatlack@google.com> wrote:
+> Add luo_pci_test_driver.ko, a test-only PCI driver that the PCI Live
+> Update selftests use to preserve PCI devices. The driver binds to Intel
+> 82576 (IGB) devices, such as QEMU's igb device, and hands out a file for
+> each of its devices through /dev/luo_pci_test_driver. Userspace can
+> preserve these files in a Live Update session, and the driver's Live
+> Update file handler then preserves, unpreserves, retrieves and finishes
+> the device with the PCI Live Update APIs. Other than enabling the device
+> and bus mastering, the driver leaves the device alone, so that tests can
+> check how the PCI core treats it.
 > 
-> The modules are built with MO= so that their build output goes into the
-> workspace rather than the source tree. The kernel's own modules are
-> built too, since external modules need Module.symvers.
+> [...]
 
-Oh, I see why patch 1 is needed, let's just keep it in this series.
+Acked-by: Pasha Tatashin <tatashin@kernel.org>
 
 -- 
 Pasha
