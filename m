@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797162762;
-	b=4IU/Ck6mOWMVd4PFwY+9+qhmOfZePn98VAXVLD6l9S+B3ybjIWhsm5pHabfkKGfJSyUe
-	 KdnISXD+lnRltiQnlZbviio43wT7qaj2XRGmWmXBwy30JKm589Bi8JoXyqNzlYGF9xxaY
-	 lwr/SU21mETCqL/SlUh+cYelJdToT8nc1lArXKHFYAp/crKLHudZrpxAdClrHJ+VY5VqF
-	 2lAXhqhJmvMQ2QzZ78cXY81bvh0ROp12KZRYiPSNWS1IXvpwo4owmyV69OFaGcAa6gPvo
-	 9fIYVQVldCPmoRxN3lMoqxWaZUs1QQ76O/bnkwxmNzZy+CZiT5LM5XfihJGa/aogutg==
+	t=1797162765;
+	b=NzXgne4KS66R53dqnkLlPLRHY8wJM8j5R0gDcWUZzbDpUOTcFeoGrHIIUDML/2VGoad6
+	 09m0mtvxJNzIpQtOkHf3LmOVj1JKYQ+bDdP9+aWJIUg05D5+zlvczVWNnSv7f+ARhKjl/
+	 SRPPy7YMqxGa2lnxKN5TWUpXTY9oRxU0gMyl1slJw6sLxBWAMkEh1NANuDXIDnvh0wleo
+	 T6UyhPC+WRQqCH9f0/9dK2sUhvWuOd3ZM57gRUnJWtHMxhFTQuujLSHQZRjEZ6oWzlrFa
+	 PIPotuX6J+jKtdJGMwypAEXXj47CTzwfHrf5svoQNwa8qM8+4DKLkets/h/sJJ1ATxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797162762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797162765;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=sXkq+vPKu9XkFmaLBERvy+tbcZgWTQs8C0RX0IClsH4=;
-	b=YLVXyx0MOYcGWQ6EbGt8m3ClbbcETrip4orytCo3azUoxpagmMYBHjk50JlIbOG2/2h1
-	 gW9Aprruf01DOGrSbhBMmRJhnHbpG8pfenbp99b+ackS0rFnq7JS6lClOZLlOjz12KfEE
-	 Ahi0YKZBm+msgqDXOd/F3AEVSkuZOkRluHRNxBSXFBK+rZ3euz7V7ZULFQwBRdnS+PyjS
-	 JIenp6kNsnewdyc4Ti7hTNFci/qHjJSycqopXRFX/HoyxPGFClCtKD3dnTNTPd3G+87X3
-	 4wALwMIDaPvt5BLgm1U5uMm6/y/U/6Yo+fNMQOwgb3sX6bvQWIyyneZ7SPfre1nSUmA==
+	bh=yP5iKKLivSgSoc7AXsyz8BOPcUywSqNr1owh92olMFI=;
+	b=RtMqV5G/luzwNJMDMhzosnFPbXwHQbN6n8Reeyf1ffLbvyW7WCPYkWSAf1RglsR9vSb7
+	 XS9NB4fX+lfMu2DxgXHNcsAcs/kY02IWxcjXRCIpbRhc7E0nvtKSZ/biNCi4Dk+nDPDTz
+	 MgTsB3DIx0mql3b6G+T1wIbuf95FAmLdcKJ/gz2D+AYdJGBry2dai3dc0v8/2CBmwA+/Q
+	 EFc/Pf1oDTBtRP55mZTiWr1TbxE8w6vlGkMhJZfmC31y4GQ/1MxzH6R0f0aQ9x4gl+UDB
+	 3AiRQyyyGltmPo4tounQO7g9Yo0WXQ20mqT1dqYFaHz6rcFWOJ87B66I09z7cTmoAsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WvbP/68z";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWd76aPl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51062606A336;
-	Sun, 13 Dec 2026 11:52:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB68606A33A;
+	Sun, 13 Dec 2026 11:52:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvbP/68z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F9881F01565;
-	Sun, 13 Dec 2026 11:52:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWd76aPl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1D2D1F01568;
+	Sun, 13 Dec 2026 11:52:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797162762;
-	bh=sXkq+vPKu9XkFmaLBERvy+tbcZgWTQs8C0RX0IClsH4=;
+	s=k20260515; t=1797162765;
+	bh=yP5iKKLivSgSoc7AXsyz8BOPcUywSqNr1owh92olMFI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=WvbP/68zqax4LY7t/7CiJ+mNaaayOQFcxq342miYfVHIPUiLAI8zc7DCb49+b4x99
-	 zFjK8Q9giZqB2S5yy4ByETzps6YemdqmBYy9+6Hec68COVITDCPDBtggpw4MSjCt72
-	 J1NwGIzzEEKPh46xdW/ieHH725z6ikeY3SxqVbfNzn26+1U8H1qu9E/jPAmFKBdRlN
-	 JSQ5KiudVIgaU/IK0NtyT82KdzeXB5R0dfahTid3lOA83JGxIzEMvQu5V4k2Yf8TUr
-	 v5yOhls+gItjnTQf3AsSTkzvXefUNxe+3vV7UpRR642Dcwb6grEyp0wdmUT3fLGgPU
-	 UfJhv5WGbhIdw==
-Subject: Re: [PATCH net-next v23 07/15] net: dsa: realtek: rtl8365mb: add VLAN
- 4k/IVL for family D
+	b=WWd76aPl5HtyK1isVlDzTrro7PAiizLk0213hl0N5IsfZlk0unYwqKacUybZt//Lx
+	 HzF5yvqTA2zdow+HtoH11Q9DMcByaBgPeqdlklbSv/rVLU+gtWj6H9ZbreZs8Bn6Hy
+	 R2dlJzV4Sv5jr938C7kkGDYK7zD6Gmk/XEFS5Xw+bkD74GkYlqD3QfL1u87Qh+t9ob
+	 dnzTsgf0mVqw44dYCyTMDfDiAQQxIzbBC4jKnM6Dw7lDbsMnUw2N+eogm1Tv5RgtDk
+	 K6UlrQckTj8c4C/CPwBZsa+y7lAb226W4Aarr0pvwAHaYpgoN5h775+m6DDldD9ADx
+	 AVTcBTA3DQ08Q==
+Subject: Re: [PATCH net-next v23 10/15] net: dsa: realtek: rtl8365mb: add
+ family D SDS13 PCS support
 From: netdev-bot+sashiko@kernel.org
 To: namiltd@yahoo.com
 Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
@@ -51,10 +51,10 @@ Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
  alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
  fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
  o.rempel@pengutronix.de
-Date: Sun, 13 Dec 2026 11:52:40 +0000
-Message-ID: <179716276058.3136.1306509013916003880@kernel.org>
-In-Reply-To: <09cd394f-d932-4abd-9a07-9308da24a283@yahoo.com>
-References: <09cd394f-d932-4abd-9a07-9308da24a283@yahoo.com>
+Date: Sun, 13 Dec 2026 11:52:44 +0000
+Message-ID: <179716276423.3136.1213986937342442082@kernel.org>
+In-Reply-To: <8f8eefc0-c6af-4c16-bea9-76b761933f2e@yahoo.com>
+References: <8f8eefc0-c6af-4c16-bea9-76b761933f2e@yahoo.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -74,97 +74,95 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] This patch moves the kernel-doc block of the exported helper
-  rtl83xx_port_fast_age() onto the new rtl83xx_port_fast_age_checked()…
+- [Low] The commit message says "Keep the existing family C path
+  unchanged", but the patch also changes the SerDes indirect-access…
 
 --
 
-net: dsa: realtek: rtl8365mb: add VLAN 4k/IVL for family D
+net: dsa: realtek: rtl8365mb: add family D SDS13 PCS support
 
-This commit adds two-word CVLAN pack/unpack helpers for family D and a
-switch-wide IVL/SVL refresh. The refresh runs on vlan_filtering changes
-and walks only the VIDs tracked in a new vlan_4k_used bitmap. It also adds
-rtl83xx_port_fast_age_checked() so L2 flush errors during the transition
-can be seen, and it adds rollback of the old 4K entry when a write fails.
+This commit extends the RTL8367S SGMII/HSGMII PCS code to family D
+switches, whose CPU SerDes is reached through the indexed SDS13 window.
+It adds the family D tuning tables and the family D SDS_MISC programming.
+It also serializes each SDS_INDACS indirect transaction with map_lock.
 
-> diff --git a/drivers/net/dsa/realtek/rtl83xx.c b/drivers/net/dsa/realtek/rtl83xx.c
-> index ad42c05d0a88d..b727628d72e2e 100644
-> --- a/drivers/net/dsa/realtek/rtl83xx.c
-> +++ b/drivers/net/dsa/realtek/rtl83xx.c
-> @@ -538,7 +538,7 @@ void rtl83xx_port_bridge_leave(struct dsa_switch *ds, int port,
->  EXPORT_SYMBOL_NS_GPL(rtl83xx_port_bridge_leave, "REALTEK_DSA");
->  
->  /**
-> - * rtl83xx_port_fast_age() - flush dynamic FDB entries learned on a port
-> + * rtl83xx_port_fast_age_checked() - flush dynamic FDB entries on a port
->   * @ds: DSA switch instance
->   * @port: port index
->   *
-> @@ -546,23 +546,37 @@ EXPORT_SYMBOL_NS_GPL(rtl83xx_port_bridge_leave, "REALTEK_DSA");
->   * @port.
->   *
->   * Context: Can sleep.
-> - * Return: Nothing.
-> + * Return: 0 on success, or a negative error code on failure.
->   */
-> -void rtl83xx_port_fast_age(struct dsa_switch *ds, int port)
-> +int rtl83xx_port_fast_age_checked(struct dsa_switch *ds, int port)
->  {
->  	struct realtek_priv *priv = ds->priv;
->  	int ret;
->  
-> -	if (!priv->ops->l2_flush) {
-> -		dev_warn_once(priv->dev, "l2_flush op not defined\n");
-> -		return;
-> -	}
-> +	if (!priv->ops->l2_flush)
-> +		return -EOPNOTSUPP;
->  
->  	dev_dbg(priv->dev, "fast_age port %d\n", port);
->  
->  	mutex_lock(&priv->l2_lock);
->  	ret = priv->ops->l2_flush(priv, port, 0);
->  	mutex_unlock(&priv->l2_lock);
-> +
-> +	return ret;
-> +}
-> +EXPORT_SYMBOL_NS_GPL(rtl83xx_port_fast_age_checked, "REALTEK_DSA");
-> +
-> +void rtl83xx_port_fast_age(struct dsa_switch *ds, int port)
-> +{
-> +	struct realtek_priv *priv = ds->priv;
-> +	int ret;
-> +
-> +	ret = rtl83xx_port_fast_age_checked(ds, port);
-> +	if (ret == -EOPNOTSUPP) {
-> +		dev_warn_once(priv->dev, "l2_flush op not defined\n");
-> +		return;
-> +	}
-
-[Severity: Low]
-This isn't a bug, but the kernel-doc block moved from
-rtl83xx_port_fast_age() to rtl83xx_port_fast_age_checked().
-
-rtl83xx_port_fast_age() is still exported in the REALTEK_DSA namespace
-but now has no kernel-doc. Its exported rtl83xx_* neighbours, such as
-rtl83xx_port_bridge_leave() and rtl83xx_port_fdb_add(), all keep theirs.
-This is still the case at the end of the series.
-
-Should rtl83xx_port_fast_age() get its own kernel-doc block?
-
-The new Return: line for rtl83xx_port_fast_age_checked() says only
-"0 on success, or a negative error code on failure". The wrapper above,
-though, reads -EOPNOTSUPP as meaning the l2_flush op is missing.
-
-Could the Return: section say that -EOPNOTSUPP is returned when
-priv->ops->l2_flush is not defined?
-
-> +
->  	if (ret)
->  		dev_err(priv->dev, "failed to fast age on port %d: %d\n", port,
->  			ret);
+> Realtek RTL8367D port API distributed in the TP-Link ER7212PC v2 GPL
+> release 2.2.3 (dal_rtl8367d_port.c: SGCfg[] and HSGCfg[]). Keep the
+> existing family C path unchanged and select the new behavior from the
+> driver's chip-family metadata, making the implementation reusable by other
+> family D boards.
 
 [ ... ]
+
+> Serialize each complete SDS_INDACS transaction with map_lock and use the
+> non-locking regmap while it is held. The data, address and command
+> registers form one shared indirect-access window and must not be
+> interleaved with another read or write.
+
+> diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
+> index f176726e92826..1987e4dda782a 100644
+> --- a/drivers/net/dsa/realtek/rtl8365mb_main.c
+> +++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
+
+[ ... ]
+
+> @@ -1380,68 +1421,97 @@ static int rtl8365mb_ext_config_rgmii(struct realtek_priv *priv, int port,
+>  	return 0;
+>  }
+>  
+> -static int rtl8365mb_sds_write(struct realtek_priv *priv, u16 addr, u16 data)
+> +static int rtl8365mb_sds_write(struct realtek_priv *priv, u8 index,
+> +			       u16 addr, u16 data)
+>  {
+>  	int ret;
+>  
+> -	ret = regmap_write(priv->map, RTL8365MB_SDS_INDACS_DATA_REG, data);
+> +	/* SDS_INDACS is a shared indirect-access window. Keep DATA, address and
+> +	 * command together so another access cannot retarget this transaction.
+> +	 */
+> +	mutex_lock(&priv->map_lock);
+> +
+> +	ret = regmap_write(priv->map_nolock, RTL8365MB_SDS_INDACS_DATA_REG,
+> +			   data);
+
+[ ... ]
+
+> -static int rtl8365mb_sds_read(struct realtek_priv *priv, u16 addr, u16 *data)
+> +static int rtl8365mb_sds_read(struct realtek_priv *priv, u8 index,
+> +			      u16 addr, u16 *data)
+>  {
+>  	u32 val;
+>  	int ret;
+>  
+> -	ret = regmap_write(priv->map, RTL8365MB_SDS_INDACS_ADR_REG, addr);
+> +	/* Serialize the complete indirect transaction, as in sds_write(). */
+> +	mutex_lock(&priv->map_lock);
+> +
+> +	ret = regmap_write(priv->map_nolock, RTL8365MB_SDS_INDACS_ADR_REG,
+> +			   addr);
+
+[Severity: Low]
+Is "Keep the existing family C path unchanged" in the commit message
+accurate?
+
+Both families use rtl8365mb_sds_write() and rtl8365mb_sds_read(), and
+neither helper checks rtl8365mb_is_d(). On RTL8367S and RTL8367SB, the
+helpers now hold priv->map_lock for the whole DATA/ADR/CMD sequence (and
+for the BUSY poll and DATA read), and they use priv->map_nolock. Before
+this patch, each access went through priv->map on its own.
+
+This affects every SerDes access from rtl8365mb_pcs_config() and
+rtl8365mb_pcs_get_state() on family C. The CMD word also gains
+FIELD_PREP(RTL8365MB_SDS_INDACS_CMD_INDEX_MASK, index). Family C passes
+index 0, so the value written there does not change.
+
+The last paragraph of the message presents the serialization as a
+requirement of the shared window. It does not mention that this also
+changes locking on family C.
+
+Could the message say so? Could it also say whether this fixes a family C
+problem that was actually seen, which would need its own patch with a
+Fixes: tag, or whether it is only hardening?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/c445d2af-893b-4249-ae28-765837afb33f%40yahoo.com
