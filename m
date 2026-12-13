@@ -1,95 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797177169;
-	b=wE7qGsrFCFV1ihtJMo5ksc4MSGWUjiso0I+8YL0IDk5GxinPHF4KZQL89ptBNMGtDSVx
-	 CzJHC8vHwh75XZrnRofW56dS59Txg3/JMqHmfgOhvOHvj8t9to65dqg0vg+z4KP5l5v1X
-	 FopCmDonS/6NF6+GxaluMk4HJCOL2UP+N+39Agezw7o8p4g/2kYRbZjvrvYX5mDw7UY6d
-	 gtBkL13Mlx5wSBHCAlP9egI4Wy6Q+zXFao6nxj9X10B4AQCGJLHxRQ4FZv396I7OGm9i4
-	 Mtf2tomuOKY2QUcgP0W7Busj/HQfirnUu2axp2wTfoILwSxTfVyhF2BQ37+letv9SIg==
+	t=1797177270;
+	b=xpfJkEiJXybppyd3U4PyAivU9Q5S+eKow9XJfnyHNhdNypIhQkkYYM9P3NsEgDE/qHcR
+	 qXPs2IRW9pvCZGhUpV2JvxKPJLsVQ0ncXzqwicUYNvzLbpuwrj4vbg8AYHeatB6IV92go
+	 wqRG9Tb2wEkafS0YEhdm7MA6+WIKwYzQioxnWDsaySLZebDMC/a2yqoeC707h6lXCvI25
+	 F86WZEc+LwKdJuwYVrBG3XeiniVgiLUztAdLA+6VMrjGMiWurAqub9xy95nNZL/cqdWkq
+	 QsVtJnOqyUvOpEFVtYmGOzwXRCQxus6ln2iOrJ81ocTkiqcwC1f+5H8iTBFAKkuceDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797177169;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797177270;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=OTyh81AMlmBUmk6oicKIE+1EyGjeds9mwTF0IruWmVI=;
-	b=Xz++/fkJu7waQqeJ4oNWR8JWED81jPos0/4oVO90sG0A8GZcbdeBAKkyCmBc7R3uNbpt
-	 wtriMDOe37CqjwqtBiBpX2g/dMSK+2H0SztrhoLuSwItvlQS8cZf5zAlP3+TMXpKyB9Ki
-	 e4GRo8Ja2kWc8BwZ453+3Dh58PyKy6NUzMXawsEPHqpqL23Sme3qcUOM+LI4PRrWwqxgn
-	 pi4d3wDTdKLWTAoqK9BtuMEAVVUKHwONpLu7DyO3p+Bk3449eh5jdMHIg2W2rVDu6UekF
-	 E4RFXP+JvJtj2c/wLwZP0YTTH8ZmJMlHLjZrRJZLBAAez1QhoPl5iuz4OtOqw0OQ5ZA==
+	bh=94Cpx8Mva7RPLWuwNhsShZOHhjDwFfmqK2im+6LLziA=;
+	b=PsBuTzxELKcXtZH2wg2Rei2qoW0SvwGpx0LhLW8zD3EoHoUnTCf9X2E9xfw9Q1zYz380
+	 MLjENP6HLAYwu4YZ/DRXw3UC5YvwfvxEiBoT/h9IN9HppUUIyLqp8eBftyR0H7bHodaF3
+	 dygKqz5EYTnTuFVuhOIXHmpIb60sQLHhWHUwWv14GZuN6ImJPd+XnMASF+Kqx4vOML4FI
+	 Yt1hoymqK5eNdnnR8Vft3Xgbt29FW/nr/F5X90j+iCzVSumkZ5cHf01cQLsTUGaQ4k+GX
+	 7tawaLxjvCZjIH6mA7/IPRYdncaRCOoWiOn43dSDVyHl3lrhH+1D9vG8KseyFLUHFhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=If7mWORw;
-	arc=none smtp.remote-ip=209.85.219.46
-Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b0raHT5e;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0294D606A68B
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 15:52:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0294D606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8040606A31D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 15:54:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=If7mWORw
-Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-921d253bb28so23902766d6.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 07:52:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797177167; x=1797781967; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=OTyh81AMlmBUmk6oicKIE+1EyGjeds9mwTF0IruWmVI=;
-        b=If7mWORwcSQDOC92PnxT8SWEUTU2J634HzmB/okL7k3SNl39lsrpxQSZiWjW8tUyDV
-         gqupUhyd4S8PpGhyRwFwQfYjX1g2yS2WtxeD7RJPz+ZY8AWcIM9eXjEE4rXoM/MbLMFj
-         TnU30uHj54Vusz0fLO4hggjFwwaJnUZkt+bKW1Xtu7ndmbxbb3HqFR/K/ywb00532IHM
-         hycCJ7pAPTQHCxRnMYomZQtrkCfRwB7WpnESUFLRvJijtIOIs0ziqNTnEehS9OvW4OIb
-         SZwrvbH4YZx+/fFK/xjFHidy15IVsQtTR0CgIQZYnr5HHj8yZee7LhQY8vv4rZxfJ5sh
-         y4DQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797177167; x=1797781967;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OTyh81AMlmBUmk6oicKIE+1EyGjeds9mwTF0IruWmVI=;
-        b=bHBSWoTEORRLG572QQ6Lzz9Lg+z7+W6wP7YQTe3lDve3Fuwu+kV8VZqoaXMhLbfHw4
-         do9l6n6Yp4r0gZpwJOn1vW+y/bp7RUJ9XETgQPI3By0DLs5kWAfSHNGhWz24b2SZG547
-         VwBiq5dvP3ORSO3Mx7kRN1Ph1Pt47CByFyhx5LFqlbKrfHTqJQxLmwN73MF3pnwZ6qM9
-         OCbizossu3YQrChLVDKP6YMHEKHhYkW0LzQu3Lcnv8ZaDXyxJwiGUYYb9N4Muw8TaM8z
-         UWiEDI8JTuuMoJ6t+J1VDjzfpQ7ZcsXBPVqIsMv364Yz19kXa3PvE8c4e7VFvi+ySmI4
-         Szpw==
-X-Forwarded-Encrypted: i=1; AL+hErEDiJXTlzSeIrPNaRM7pTRXAxNmL/+Qp//EsiMkSZRO0WcqbXv0T59C5U2vW1n0mducXuJjBZZrtyd63JU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGPM3BYLOeG/BVqzPy947XkAwa1hoc7Fd3UylrDLObS4KqweCsB
-	muDReW504HfbGL1lYrHeUcmgEkL9KLvIvNNgPMqLqeeYsA1Lvn0yFb9o
-X-Gm-Gg: AZFdTZfHZlGUGOwWAroXtlv/RkLcFjQ254ZAbU6+ztdOdXYyBMH3Flzz65NIIkpDNA1
-	/w/KE0hoOhSEcDbjJgiUD1wx4PFS7gPuX2HAr3mqfXGtpxxOkjpCjDoorbx1K1b7h2ZVPchI67P
-	E0mFrBqClltJENrdexwd74jfGZIrjm6RsL4wceDxdJhyq0cPJK2zmR61IXHY0o1DHsOdvJrfAG3
-	mcJnZfmupGF8uGkNFTzWBQ+8SNTwgPGea0bUKp5PkYWaZG0infTwPiOGVEbyAV/Py4mjhmhI0oQ
-	MGnSSwe40gDXbzh3saFLIMBrg3zXzCFpAwqyapZP/ggGEkr2ZxqJPNfhnCAawwu/LNrTvzwUFY6
-	QqarmO2/HILMaHnWomEYIiVbwVxJrieETMJihbzVciBjMMrSAK18oY9u763br6+1ALyGykfChxw
-	wPvUsmLQQ6iQ4xyOXWbufJesHhU+xRpWy85q9Nk5aqxYSC5UPUFdB1huZiHtocNTSYDiz4LkjuV
-	gwFrVG6C/gZ8CFFqW/hetwwzviC+5RMb/ItuZWTxPoxxUJV8DQQBhvcjZ3F6nfLoclRAxnrfAI7
-	RjV0Z8Tl1CMiyx9jAJWaJSrqnnpAag3zBcg=
-X-Received: by 2002:a05:6214:194e:b0:921:cac9:9962 with SMTP id 6a1803df08f44-923fc1b7bc1mr77452226d6.27.1797177166960;
-        Sun, 13 Dec 2026 07:52:46 -0800 (PST)
-Received: from localhost ([70.8.223.26])
-        by smtp.gmail.com with UTF8SMTPSA id 6a1803df08f44-92407b9543dsm16019936d6.14.2026.12.13.07.52.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 07:52:46 -0800 (PST)
-From: "Peter Graham" <petegeeg@gmail.com>
-To: "Ming Lei" <tom.leiming@gmail.com>, "Jens Axboe" <axboe@kernel.dk>
-Cc: "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan" <shuah@kernel.org>,
- "Randy Dunlap" <rdunlap@infradead.org>, <linux-block@vger.kernel.org>,
- <linux-doc@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-Subject: [PATCH v3 2/2] selftests: ublk: test shmem zero copy with NEED_GET_DATA
-Date: Sun, 13 Dec 2026 10:40:52 -0500
-Message-ID: <20261213154052.78d1bf854ca3bbe7@gmail.com>
-In-Reply-To: <20261213154052.eebd759fb7418dfc@gmail.com>
-References: <20261213154052.eebd759fb7418dfc@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b0raHT5e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F8AF1F00936;
+	Sun, 13 Dec 2026 15:54:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797177269;
+	bh=94Cpx8Mva7RPLWuwNhsShZOHhjDwFfmqK2im+6LLziA=;
+	h=From:To:Cc:Subject:Date;
+	b=b0raHT5e+C/hHVD4oXKBOpkGGrqR/XLY9boBQK72+uIFQrZm7NJQFKRpbN7AT7Gu8
+	 b7k+tOHjOd4YcGr/4lQVO9ze6lq2WtsXjNyNrvxs9+sXlnDKof3HJ4vZcjwzW3EJ5v
+	 YQNs8fKNpSOh5buZKT6Gh8Zw+vL3NdbDz7LyM3EsakmGiy+hFX1uIdIaDXHAy5NTC1
+	 qHslzbOJAEzvwwt4IdLXaQ5NxG6bQhmwsmIQmDC8HfB2gwt5JIQdPTModTPBvGeu21
+	 MI4fnqHo1xzxoZ88w2o7EgrBLg8ATRSEy0JOp8N7CUom5mAFCxWLQK2lmMtl1k0uII
+	 y9qHfXOPU8Utw==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Adriana Kobylak <anoo@us.ibm.com>, Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>, Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-kernel@vger.kernel.org
+Subject: [GIT PULL] bootconfig: Fixes for v7.4-rc7
+Date: Mon, 14 Dec 2026 00:54:26 +0900
+Message-ID: <undine-1797177266299032021-43148fccc298611e@undined.local>
+X-Mailer: UndineD 0.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,193 +55,177 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Add test_shmemzc_05.sh on the loop target with --shmem_zc, --htlb, and
--g (UBLK_F_NEED_GET_DATA). Run fio CRC32C verification first from the
-registered hugetlbfs buffer (zero-copy path) and then from anonymous
-memory (fallback copy path using the FETCH_REQ / COMMIT_AND_FETCH_REQ
-buffer), and verify that UBLK_F_NEED_GET_DATA is cleared in the
-negotiated device flags.
+Hi Linus,
 
-Assisted-by: Gemini:gemini-4-neon
-Signed-off-by: Peter Graham <petegeeg@gmail.com>
----
-Changes in v3:
-- Simplify skip branches to exit "$UBLK_SKIP_CODE" (EXIT trap cleans up).
-- Move flags lookup to _get_ublk_dev_flags() in test_common.sh.
+Bootconfig fixes for v7.4-rc7:
 
- tools/testing/selftests/ublk/Makefile         |   1 +
- tools/testing/selftests/ublk/test_common.sh   |   4 +
- .../testing/selftests/ublk/test_shmemzc_05.sh | 132 ++++++++++++++++++
- 3 files changed, 137 insertions(+)
- create mode 100755 tools/testing/selftests/ublk/test_shmemzc_05.sh
+- tools/bootconfig: Fix bootconfig tool list, operand, and install rules
+  * Check for child value nodes in bootconfig -l so arrays starting with
+    an empty string preserve subsequent entries instead of dropping them.
+  * Reject surplus positional operands in the bootconfig tool rather than
+    silently ignoring extra paths and exiting zero.
+  * Create $(DESTDIR)$(bindir) with install -d before installing the
+    bootconfig binary so install never creates a file named after bindir.
 
-diff --git a/tools/testing/selftests/ublk/Makefile b/tools/testing/selftests/ublk/Makefile
-index 2021ef6431..730dcc0fb4 100644
---- a/tools/testing/selftests/ublk/Makefile
-+++ b/tools/testing/selftests/ublk/Makefile
-@@ -64,6 +64,7 @@ TEST_PROGS += test_shmemzc_01.sh
- TEST_PROGS += test_shmemzc_02.sh
- TEST_PROGS += test_shmemzc_03.sh
- TEST_PROGS += test_shmemzc_04.sh
-+TEST_PROGS += test_shmemzc_05.sh
+- Documentation: bootconfig: Document the current config limits
+  Update the admin guide to reflect the current 8192-node budget and the
+  32767-byte initrd attachment limit (including NUL, excluding padding).
+
+Please pull the latest bootconfig-fixes-v7.4-rc7 tree, which can be found at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace.git
+bootconfig-fixes-v7.4-rc7
+
+Tag SHA1: 451e36b0483e85c0a2150835d40aa314a7c102c1
+Head SHA1: 8a0224da5f808694b1fd0d00e26f0c8dcad179b5
+
+
+Adriana Kobylak (1):
+      tools/bootconfig: Makefile: Create destination directory
+
+Eduardo Mucelli Rezende Oliveira (3):
+      tools/bootconfig: Preserve arrays starting with an empty value
+      tools/bootconfig: Reject extra positional operands
+      Documentation: bootconfig: Document the current config limits
+
+----
+ Documentation/admin-guide/bootconfig.rst | 19 +++++++------------
+ tools/bootconfig/Makefile                |  1 +
+ tools/bootconfig/main.c                  |  7 ++++++-
+ tools/bootconfig/test-bootconfig.sh      | 32 +++++++++++++++++++++++++++++++-
+ 4 files changed, 45 insertions(+), 14 deletions(-)
+---------------------------
+diff --git a/Documentation/admin-guide/bootconfig.rst b/Documentation/admin-guide/bootconfig.rst
+index 3d6412458c8b..30bf89cf0f67 100644
+--- a/Documentation/admin-guide/bootconfig.rst
++++ b/Documentation/admin-guide/bootconfig.rst
+@@ -354,18 +354,13 @@ The final kernel cmdline will be the following::
+ Config File Limitation
+ ======================
  
- TEST_PROGS += test_stress_01.sh
- TEST_PROGS += test_stress_02.sh
-diff --git a/tools/testing/selftests/ublk/test_common.sh b/tools/testing/selftests/ublk/test_common.sh
-index be99f4618..cec20fac9 100755
---- a/tools/testing/selftests/ublk/test_common.sh
-+++ b/tools/testing/selftests/ublk/test_common.sh
-@@ -126,6 +126,10 @@ _get_ublk_dev_state() {
- 	${UBLK_PROG} list -n "$1" | grep "state" | awk '{print $11}'
+-Currently the maximum config size is 32KB and the total key-words (not
+-key-value entries) must be under 1024 nodes.
+-Note: this is not the number of entries but nodes, an entry must consume
+-more than 2 nodes (a key-word and a value). So theoretically, it will be
+-up to 512 key-value pairs. If keys contains 3 words in average, it can
+-contain 256 key-value pairs. In most cases, the number of config items
+-will be under 100 entries and smaller than 8KB, so it would be enough.
+-If the node number exceeds 1024, parser returns an error even if the file
+-size is smaller than 32KB. (Note that this maximum size is not including
+-the padding null characters.)
+-Anyway, since bootconfig command verifies it when appending a boot config
+-to initrd image, user can notice it before boot.
++A bootconfig can contain up to 8192 nodes. Each component of a key and
++each value, including each element of an array, consumes one node. Keys
++with a common prefix share the nodes for that prefix.
++
++The data is limited to 32767 bytes, independently of the node count.
++For a bootconfig attached to an initrd, the limit includes the
++terminating NUL byte. Alignment padding is excluded.
+ 
+ 
+ Bootconfig APIs
+diff --git a/tools/bootconfig/Makefile b/tools/bootconfig/Makefile
+index 3cb8066d5141..c147ec6bbcb5 100644
+--- a/tools/bootconfig/Makefile
++++ b/tools/bootconfig/Makefile
+@@ -24,6 +24,7 @@ test: $(ALL_PROGRAMS) test-bootconfig.sh
+ 	./test-bootconfig.sh $(OUTPUT)
+ 
+ install: $(ALL_PROGRAMS)
++	install -d $(DESTDIR)$(bindir)
+ 	install $(OUTPUT)bootconfig $(DESTDIR)$(bindir)
+ 
+ clean:
+diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
+index c85e58fcb6b0..62d245c5c6f1 100644
+--- a/tools/bootconfig/main.c
++++ b/tools/bootconfig/main.c
+@@ -170,7 +170,7 @@ static void xbc_show_list(void)
+ 			break;
+ 		}
+ 		printf("%s = ", key);
+-		if (!val || val[0] == '\0') {
++		if (!val || !xbc_node_get_child(leaf)) {
+ 			printf("\"\"\n");
+ 			continue;
+ 		}
+@@ -592,6 +592,11 @@ int main(int argc, char **argv)
+ 		return usage();
+ 	}
+ 
++	if (argc - optind > 1) {
++		pr_err("Error: Specify only one input path.\n");
++		return usage();
++	}
++
+ 	path = argv[optind];
+ 
+ 	if (apply)
+diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
+index a93a40d11d27..7e131b567998 100755
+--- a/tools/bootconfig/test-bootconfig.sh
++++ b/tools/bootconfig/test-bootconfig.sh
+@@ -14,10 +14,11 @@ ALIGN=4
+ INITRD=`mktemp ${TESTDIR}/initrd-XXXX`
+ TEMPCONF=`mktemp ${TESTDIR}/temp-XXXX.bconf`
+ OUTFILE=`mktemp ${TESTDIR}/tempout-XXXX`
++EXPECTED=`mktemp ${TESTDIR}/expected-XXXX`
+ NG=0
+ 
+ cleanup() {
+-  rm -f $INITRD $TEMPCONF $OUTFILE
++  rm -f $INITRD $TEMPCONF $OUTFILE $EXPECTED
+   exit $NG
  }
  
-+_get_ublk_dev_flags() {
-+	${UBLK_PROG} list -n "$1" | grep "flags" | awk '{print $9}'
-+}
+@@ -71,6 +72,11 @@ xpass $BOOTCONF -a $TEMPCONF $INITRD
+ echo "File size check"
+ xpass test $new_size -eq $(wc -c < $INITRD)
+ 
++echo "Reject an extra positional path"
++xfail $BOOTCONF -l $INITRD $OUTFILE
++xfail $BOOTCONF -a $TEMPCONF $INITRD $OUTFILE
++xfail $BOOTCONF -d $INITRD $OUTFILE
 +
- _get_ublk_daemon_pid() {
- 	${UBLK_PROG} list -n "$1" | grep "pid" | awk '{print $7}'
- }
-diff --git a/tools/testing/selftests/ublk/test_shmemzc_05.sh b/tools/testing/selftests/ublk/test_shmemzc_05.sh
-new file mode 100755
-index 0000000000..4311510647
---- /dev/null
-+++ b/tools/testing/selftests/ublk/test_shmemzc_05.sh
-@@ -0,0 +1,132 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Test: shmem_zc with -g (UBLK_F_NEED_GET_DATA) on loop target
-+#
-+# UBLK_F_NEED_GET_DATA is cleared when UBLK_F_SHMEM_ZC is set, so
-+# zero-copy writes from the registered hugetlbfs buffer keep iod->addr
-+# intact and non-matching writes fall back to the buffer passed by
-+# FETCH_REQ / COMMIT_AND_FETCH_REQ.
+ echo "Delete command check"
+ xpass $BOOTCONF -d $INITRD
+ 
+@@ -169,6 +175,30 @@ $BOOTCONF $INITRD > $TEMPCONF
+ cat $TEMPCONF
+ xpass grep \'\"string\"\' $TEMPCONF
+ 
++echo "List output preserves arrays starting with an empty value"
++cat > $TEMPCONF << EOF
++flag
++empty = ""
++array = "", "value", ""
++append = ""
++append += "value"
++nested.array = "", "value"
++EOF
++$BOOTCONF -l $TEMPCONF > $OUTFILE
++cat > $EXPECTED << EOF
++flag = ""
++empty = ""
++array = "", "value", ""
++append = "", "value"
++nested.array = "", "value"
++EOF
++xpass diff -u $EXPECTED $OUTFILE
 +
-+. "$(cd "$(dirname "$0")" && pwd)"/test_common.sh
++echo "List output preserves empty array values in an initrd"
++xpass $BOOTCONF -a $TEMPCONF $INITRD
++$BOOTCONF -l $INITRD > $OUTFILE
++xpass diff -u $EXPECTED $OUTFILE
 +
-+ERR_CODE=0
-+HTLB_MNT=
-+OLD_NR_HP=
-+
-+_cleanup_htlb() {
-+	if [ -n "$HTLB_MNT" ]; then
-+		rm -f "$HTLB_MNT"/ublk_buf
-+		umount "$HTLB_MNT"
-+		rmdir "$HTLB_MNT"
-+		HTLB_MNT=
-+	fi
-+	if [ -n "$OLD_NR_HP" ]; then
-+		echo "$OLD_NR_HP" > /proc/sys/vm/nr_hugepages
-+		OLD_NR_HP=
-+	fi
-+}
-+
-+_exit_cleanup() {
-+	local devs=()
-+	local dev_id
-+
-+	[ -f "${UBLK_TEST_DIR}/.ublk_devs" ] &&
-+		mapfile -t devs < "${UBLK_TEST_DIR}/.ublk_devs"
-+	for dev_id in "${devs[@]}"; do
-+		_ublk_del_dev "$dev_id"
-+	done
-+	rm -f "${UBLK_TEST_DIR}/.ublk_devs"
-+	_cleanup_htlb
-+	_remove_files
-+	[ -n "${UBLK_TEST_DIR:-}" ] && [ -d "${UBLK_TEST_DIR}" ] &&
-+		rmdir "${UBLK_TEST_DIR}" 2>/dev/null || true
-+}
-+
-+_prep_test "shmem_zc" "loop target shmem zero-copy with -g test"
-+
-+trap _exit_cleanup EXIT
-+trap 'exit 1' INT TERM
-+
-+if ! _have_program fio; then
-+	echo "SKIP: fio not available"
-+	exit "$UBLK_SKIP_CODE"
-+fi
-+
-+if ! _have_feature "SHMEM_ZC"; then
-+	echo "SKIP: SHMEM_ZC not supported"
-+	exit "$UBLK_SKIP_CODE"
-+fi
-+
-+if ! grep -q hugetlbfs /proc/filesystems; then
-+	echo "SKIP: hugetlbfs not supported"
-+	exit "$UBLK_SKIP_CODE"
-+fi
-+
-+HP_SIZE=$(awk '/^Hugepagesize:/ { print $2 * 1024 }' /proc/meminfo)
-+if [ -z "$HP_SIZE" ] || [ "$HP_SIZE" -lt 8192 ] ||
-+   [ "$HP_SIZE" -gt $((64 << 20)) ]; then
-+	echo "SKIP: unsupported hugepage size"
-+	exit "$UBLK_SKIP_CODE"
-+fi
-+
-+HTLB_SIZE=$((HP_SIZE < (4 << 20) ? 4 << 20 : HP_SIZE))
-+NR_NEED=$((HTLB_SIZE / HP_SIZE + 2))
-+
-+OLD_NR_HP=$(cat /proc/sys/vm/nr_hugepages)
-+echo $((OLD_NR_HP + NR_NEED)) > /proc/sys/vm/nr_hugepages
-+NR_HP=$(cat /proc/sys/vm/nr_hugepages)
-+if [ "$NR_HP" -lt $((OLD_NR_HP + HTLB_SIZE / HP_SIZE)) ]; then
-+	echo "SKIP: cannot allocate hugepages"
-+	exit "$UBLK_SKIP_CODE"
-+fi
-+
-+HTLB_MNT=$(mktemp -d "${UBLK_TEST_DIR}/htlb_mnt_XXXXXX")
-+if ! mount -t hugetlbfs none "$HTLB_MNT"; then
-+	echo "SKIP: cannot mount hugetlbfs"
-+	rmdir "$HTLB_MNT"
-+	HTLB_MNT=
-+	exit "$UBLK_SKIP_CODE"
-+fi
-+
-+HTLB_FILE="$HTLB_MNT/ublk_buf"
-+if ! fallocate -l "$HTLB_SIZE" "$HTLB_FILE"; then
-+	echo "SKIP: cannot allocate hugetlbfs buffer"
-+	exit "$UBLK_SKIP_CODE"
-+fi
-+
-+_create_backfile 0 16M
-+BACKFILE="${UBLK_BACKFILES[0]}"
-+
-+dev_id=$(_add_ublk_dev -t loop --shmem_zc --htlb "$HTLB_FILE" -g "$BACKFILE")
-+_check_add_dev "$TID" $?
-+
-+# Zero-copy writes and reads using the registered hugetlbfs buffer
-+_run_fio_verify_io --filename=/dev/ublkb"${dev_id}" \
-+	--size=16M \
-+	--mem=mmaphuge:"$HTLB_FILE" \
-+	--hugepage-size="$HP_SIZE"
-+ERR_CODE=$?
-+
-+# Non-matching anonymous buffers fall back to the FETCH_REQ copy buffer
-+if [ "$ERR_CODE" -eq 0 ]; then
-+	_run_fio_verify_io --filename=/dev/ublkb"${dev_id}" \
-+		--size=16M
-+	ERR_CODE=$?
-+fi
-+
-+# Verify UBLK_F_NEED_GET_DATA (0x4) was cleared during ADD_DEV
-+if [ "$ERR_CODE" -eq 0 ]; then
-+	flags=$(_get_ublk_dev_flags "${dev_id}")
-+	if [ -z "$flags" ] || [ $((flags & 4)) -ne 0 ]; then
-+		echo "UBLK_F_NEED_GET_DATA not cleared (flags=$flags)"
-+		ERR_CODE=255
-+	fi
-+fi
-+
-+# Delete device first so daemon releases the htlb mmap
-+_ublk_del_dev "${dev_id}"
-+_cleanup_htlb
-+
-+_cleanup_test
-+
-+_show_result "$TID" "$ERR_CODE"
+ echo "Repeat same-key tree"
+ cat > $TEMPCONF << EOF
+ foo
+
 -- 
-2.53.0
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
+
