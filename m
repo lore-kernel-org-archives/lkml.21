@@ -1,61 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797177780;
-	b=ieXzg3NdxvAC5qoeif4acqo/BFITovCSmIeB55Eh0E5rY1/oarICkEg9lOAa9tRUI4r6
-	 GWT/9ZyMhixfp30/Y/EJF7WQQvn+YaJsgwg7T1JgDfo4Hw8f/kuPmLUHAqG1Zkbk/wZtE
-	 NqTvsxeBN2i3lTCUCw7PWDAkV05QLlxeBUlMDLKUF5eUsynBjaeZqf7Bee3mk4d8kFAGp
-	 3KUM0u/K/O2wwysKl3GJFnPzcbkJT2vmMFCf1jzosqpiPT6MCXNLt1OD1vzcsImwn/set
-	 PWt0YLvGOkKhW/4iMGCMyl2D4u/Jt0lnevnU4U/Y6PTzOpqi7i/zT8QXVtq4oGXt1Ww==
+	b=B94AjmY3cDAs5zkg4PwDTyB75Bb9fiWImUwkiRqbj+5musr81pN9VVBytfZTIOKhVPBX
+	 QrUOVVWKzTWf4CMJdNujll/S0ypNzqp0wD23kwAdGF2PurPHGNWAD3y+fknr3Rh0Roirh
+	 yVOm2K7TlMS2yUktG+cnfIlXJZ25tNu6dtvDmCe8TpbhOn1uN4JwwGDfvCAn51sipDj/V
+	 2rZjyo8dzG+13dXBqhPIUQ7cZvP+/acTf/+48HrChsyCxuONgMxJxDiPnOkICwCR7vfQR
+	 t7RoIOuySoyKKFD9mK909PELDYTrcD1DFVysa6pEzcd1w/A/CPFVaDkIk3lW0hUhiZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797177780;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=qr1Tdfo54aY0WVDOvD4kz4R2LYO1+aLddOB3UreOXkU=;
-	b=304+XBmhjnR1f0jsxuRfkc6pkFPGzBBIGtuUAsttn1sUFx49wnQ9SlYMgMlwx2FSu7rM
-	 PJgBtdSLWDLhlEoyKC0yZromAjVa9ojeb8rgXxEIpe5hN+6vSfCGh5ILBp4kENHnIvpow
-	 AkvCTL/0o2xxBIdLFWd67tC8caKLk17J0pea465M1B930Nr0LStMVDwcjGMNbr4p6VJfV
-	 oSvEUfpOyqU3kJhIrT+g+6L6I3CjfDH0fZKJNVoBn06UWqE9o3mhQkDcU77a4b629rfG+
-	 6EKzcUOT5tSAmEbo2HQ5UtUNDjaZEQDprWIPjLHR68rzgF6EiKvs4TXKQMiYvEK+5Zg==
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Tsaa33QoGpqNX3av4pBaKMLjHPGEWUqQwQAwBzSX5bs=;
+	b=c/G2RMGkEtaPqINZkn2ekYraZcNS/4EWlXeU8eeteMqllQUnR2NFrF2qa2SGdsTXAawu
+	 W9nJas/5XBKFC3QqoIBohWfR5p63+lfWZpXlggG0vixak9uZD3fA2c8k97sw6E7mmr7s3
+	 TgH0oGy/eLWvXVnMzadiGFmwyFfo92rZHTWm+HCrJ22Eu+TqtBnGC/Rb2AbnmXXY0m5g1
+	 6es9tQPyBu1lryxsVbhEXUqFDPcS93WZMYicwjQ8fWJH9KdDf8PR7cQwKNOaxrXh6yDy3
+	 uw0RQuQ3cEJC/QoB4mb/RrtepQH8VgSHMkjru6xdt8/afKOLlAP/PmhVPt0Eeic6gkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j2EOF0tA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUnNP4wM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1FAA606A32E;
-	Sun, 13 Dec 2026 16:03:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 25455606A31D;
+	Sun, 13 Dec 2026 16:02:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j2EOF0tA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0CC81F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUnNP4wM
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 061C81F01563;
 	Sun, 13 Dec 2026 16:02:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797177780;
-	bh=qr1Tdfo54aY0WVDOvD4kz4R2LYO1+aLddOB3UreOXkU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j2EOF0tAiLGQ2l6Zc8nXCJc7sJwc+zs8jSOx2gwkStiq1o58wdS0NPjITcz0wIqsI
-	 6wKCEp7KqOzJcPnOJmUdCgDWfVXhQbY7tz/rDLpsdepxXAqPK/c66HffxPA4ll4bwY
-	 MoJVtejOemboX3BT4r9LGlmQJlDhjcFeYH/Ubg6ja5dWLN+39zzsQGwTOXJKwu/9IK
-	 mZrooL7w612lbojUdXEHSvZ0HON0ZQcDR1Mfg6pQ0TT7X9Bd+J9ihEqQJ61HT66uPt
-	 pOhEJf8IEQTP50GWVORpYXuoa9HXxD4TgGtwzWwssmkXFDQF3zLRv8YL5u+Ka7XZw1
-	 5+6tcqgg9Lwlg==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Jassi Brar <jassisinghbrar@gmail.com>,
-	Anup Vishwakarma <anup.vishwakarma@oss.qualcomm.com>,
-	Kumar Gutta <vnkgutta@codeaurora.org>,
-	Huang Yiwei <quic_hyiwei@quicinc.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: [PATCH v3 1/9] mailbox: qcom-ipcc: Skip of_node_put() on phandle parse failure
-Date: Sun, 13 Dec 2026 16:01:11 +0000
-Message-ID: <20261213160241.3094679-2-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261213160241.3094679-1-lee@kernel.org>
-References: <20261213160241.3094679-1-lee@kernel.org>
+	s=k20260515; t=1797177779;
+	bh=Tsaa33QoGpqNX3av4pBaKMLjHPGEWUqQwQAwBzSX5bs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eUnNP4wM0F0zxf3VkPEBj12L3zQhKKnfsPfQw89iaqVlh5FRRR3f+KoQ8xhSplkuO
+	 NgVb1T8h5pISNkLQq3+GsHWKCX5qxATC7A44DXzsh5WveXm6J7FQpoYqlvngp0FfdG
+	 O56Kt7PET6dCQTiFCGv3Rv+fdoBz2iJ6ciAJQVRnvhrTqT/zcdI70Fi2FfZW8h3nFF
+	 fbQVxbWznxoEgQUcV32DShFrMs3s/DALsRBsOBIbKImy7IhBliRaRNyZieK1U/1yoJ
+	 EBOW+ZJks0TiafYEm3x0ZH9nqCskgMIHRNwOXszBA13cFQB0QyW7oDWO4Cxe5451ee
+	 w7XEKuxNymraQ==
+Date: Sun, 13 Dec 2026 18:00:44 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Lukas Wunner <lukas@wunner.de>
+Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
+	David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>, James Morris <jmorris@namei.org>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Paul Moore <paul@paul-moore.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: Re: [PATCH v3] KEYS: keyctl: Introduce optional
+ CONFIG_ASYMMETRIC_KEY_PKEY
+Message-ID: <ax7BLEG3Y20E9Xbd@kernel.org>
+References: <20261212232652.4115402-1-jarkko@kernel.org>
+ <ax5wT1ZmN5pjNR4C@wunner.de>
+ <ax7AKgNVpIftW1u1@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,52 +67,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ax7AKgNVpIftW1u1@kernel.org>
 
-qcom_ipcc_setup_mbox() declares curr_ph on the stack without
-initialising it and unconditionally calls of_node_put(curr_ph.np)
-immediately after of_parse_phandle_with_args(), before checking whether
-the call succeeded.  If of_parse_phandle_with_args() fails on the first
-iteration, of_node_put() dereferences an uninitialised stack pointer;
-on subsequent iterations it drops the reference to the previous node a
-second time.
+On Sun, Dec 13, 2026 at 05:56:30PM +0200, Jarkko Sakkinen wrote:
+> On Sun, Dec 13, 2026 at 11:15:43AM +0100, Lukas Wunner wrote:
+> > On Sun, Dec 13, 2026 at 01:26:52AM +0200, Jarkko Sakkinen wrote:
+> > > +++ b/crypto/asymmetric_keys/Kconfig
+> > > @@ -10,11 +10,28 @@ menuconfig ASYMMETRIC_KEY_TYPE
+> > > 
+> > >  if ASYMMETRIC_KEY_TYPE
+> > > 
+> > > +config ASYMMETRIC_KEY_PKEY
+> > > +	bool "Asymmetric key operations via keyctl()"
+> > > +	select KEYCTL_PKEY
+> > > +	help
+> > > +	  Allow unprivileged processes to query asymmetric keys and use them
+> > > +	  to encrypt, decrypt, sign and verify data through keyctl().
+> > > +
+> > > +	  Private-key operations are supported only with RSA and are not
+> > > +	  hardened against timing attacks. This interface is not suitable
+> > > +	  for security-critical use.
+> > > +
+> > > +	  Say Y if you use the iwd wireless daemon. In-kernel signature
+> > > +	  verification, such as module and kexec signature verification,
+> > > +	  does not require this option.
+> > > +
+> > > +	  If unsure, say N.
+> > > +
+> > 
+> > This feels backwards.  I suggest exposing KEYCTL_PKEY in the menu so that
+> > users can select that if they have a need for the keyctl API.  Then have
+> > KEYCTL_PKEY select or depend on ASYMMETRIC_PUBLIC_KEY_SUBTYPE.
+> > 
+> > >  Config ASYMMETRIC_PUBLIC_KEY_SUBTYPE
+> > >  	tristate "Asymmetric public-key crypto algorithm subtype"
+> > >  	select MPILIB
+> > >  	select CRYPTO_HASH_INFO
+> > > -	select CRYPTO_AKCIPHER
+> > > +	select CRYPTO_AKCIPHER if ASYMMETRIC_KEY_PKEY
+> > >  	select CRYPTO_SIG
+> > >  	select CRYPTO_HASH
+> > >  	help
+> > 
+> > This would also become clearer if written as:
+> > 
+> > 	select CRYPTO_AKCIPHER if KEYCTL_PKEY
+> > 
+> > ... because it makes it obvious that encrypt/decrypt operations are
+> > currently only needed by the keyctl API, whereas any in-kernel usage
+> > is constrained to sign/verify operations.
+> > 
+> > > +++ b/crypto/asymmetric_keys/asymmetric_keys.h
+> > > @@ -12,6 +12,3 @@ extern struct asymmetric_key_id *asymmetric_key_hex_to_key_id(const char *id);
+> > >  extern int __asymmetric_key_hex_to_key_id(const char *id,
+> > >  					  struct asymmetric_key_id *match_id,
+> > >  					  size_t hexlen);
+> > > -
+> > > -extern int asymmetric_key_eds_op(struct kernel_pkey_params *params,
+> > > -				 const void *in, void *out);
+> > 
+> > Making this function static and removing the declaration from the header
+> > could be a patch of its own to avoid distractions in this patch.
+> > 
+> > > -/**
+> > > - * query_asymmetric_key - Get information about an asymmetric key.
+> > > - * @params: Various parameters.
+> > > - * @info: Where to put the information.
+> > > - */
+> > > -int query_asymmetric_key(const struct kernel_pkey_params *params,
+> > > -			 struct kernel_pkey_query *info)
+> > > -{
+> > > -	const struct asymmetric_key_subtype *subtype;
+> > > -	struct key *key = params->key;
+> > > -	int ret;
+> > > -
+> > > -	pr_devel("==>%s()\n", __func__);
+> > > -
+> > > -	if (key->type != &key_type_asymmetric)
+> > > -		return -EINVAL;
+> > > -	subtype = asymmetric_key_subtype(key);
+> > > -	if (!subtype ||
+> > > -	    !key->payload.data[0])
+> > > -		return -EINVAL;
+> > > -	if (!subtype->query)
+> > > -		return -ENOTSUPP;
+> > > -
+> > > -	ret = subtype->query(params, info);
+> > > -
+> > > -	pr_devel("<==%s() = %d\n", __func__, ret);
+> > > -	return ret;
+> > > -}
+> > > -EXPORT_SYMBOL_GPL(query_asymmetric_key);
+> > 
+> > Moving this function around and making it static is another distraction
+> > and also not mentioned or explained in the commit message.  All these
+> > cleanups could be put in a separate patch for clarity.
+> > 
+> > Thanks,
+> > 
+> > Lukas
+> 
+> Open for discussion. No rush with this. I'm pretty unopionated when it
+> comes to this patch.
 
-Skip the remainder of the loop iteration when
-of_parse_phandle_with_args() returns an error, and only release
-curr_ph.np on success.
+Not 100% true actually, my "lowest common denominator" opinion would be
+split pkey operations but that is of course all there is to this patch.
 
-Fixes: e9d50e4b4d04 ("mailbox: qcom-ipcc: Dynamic alloc for channel arrangement")
-Closes: https://sashiko.dev/#/bug/linux-2052db5b-c6e1-4da3-aab4-7612dc67c78b
-Cc: stable@vger.kernel.org
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+Lukas, would it make sense for you if I split this into debatable and
+less debatable patches?
 
-v2 => v3:
- - Rebase onto latest linux-next (no functional change)
 
- drivers/mailbox/qcom-ipcc.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/mailbox/qcom-ipcc.c b/drivers/mailbox/qcom-ipcc.c
-index d986d4500026..34c7eaa3a192 100644
---- a/drivers/mailbox/qcom-ipcc.c
-+++ b/drivers/mailbox/qcom-ipcc.c
-@@ -239,9 +239,12 @@ static int qcom_ipcc_setup_mbox(struct qcom_ipcc *ipcc,
- 		for (j = 0; j < i; j++) {
- 			ret = of_parse_phandle_with_args(client_dn, "mboxes",
- 						"#mbox-cells", j, &curr_ph);
--			of_node_put(curr_ph.np);
--			if (!ret && curr_ph.np == controller_dn)
-+			if (ret)
-+				continue;
-+
-+			if (curr_ph.np == controller_dn)
- 				ipcc->num_chans++;
-+			of_node_put(curr_ph.np);
- 		}
- 	}
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+Br, Jarkko
