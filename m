@@ -1,92 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.134
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797160663;
-	b=ljbqaOo+bfUJQvlsMenQakcBwaR3mxO17RpnG7UDvZSzboaHzESkc0mjC9bfw38gWaZo
-	 37e6GmUYIIp9k+CYLmj9smGW2cnyJyaIPeWcRTZKOCy6dP/Jrc/Q7RgO7wQ6IeMqrCEXQ
-	 I5sf7EJr21dF+Ebkv6lfkUq1ju7DC2VsRNZJu8irLpQAClVoYlUCssVTa/OoP/xzhNR3l
-	 APc67vXYAO3qrakJlhrZEvGCvY02WlM/U9u93b8kIRUyZMG1N+/Uk3mv+4hbImrAXafo3
-	 KlXy7Z2JcSqVRFKARSP0qkOt/v/C6o0lRk8YMV/wZ+7pxRI6Qaei4WotutqVAJuqAIA==
+	t=1797160692;
+	b=X3HBq7q9fj1S+TImpKw/LgBvC9g+xfUoGpn11+3K5FlcmlfAw820I40Tj1hyqgX7ULaR
+	 c5dwP360Obf/PMXn5R0+0lTo4Wo5aGCS/KHx5fl6c3EqKcJZ/fx34h9XPJzAYcYoRLwR0
+	 xgKlv75DToNX6StFgZSN6KZxH9HRxF6kJ3JptvJzVBVPuv4bVgm7/wluYOuv5fDxzwStK
+	 zJxnhdSOyvCWgvAUW+C85nlF/UfCKmyA7If22g9a9N2jlzN0LU0DMI9t3S3fCX8Jb3mpM
+	 zJ6CJG6SRhF3vLpGbBH/cT+LQm9gIfV9SPFf7hQrrgPRcXonXOj4EJB9X5SStlqdq7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797160663;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=uI9DWwgrSdbNTZZroMZXsdm9FcktUYGL1bdLXO/IpLU=;
-	b=ks8NtHMb+21iw7oBZ8QWNeCk69TchhOTo4a7CfcRlyeR8xcCQsPg8uHd8a8AHr7lhhev
-	 u34M38cwEBddtreQs913kRlpxYoDjn4jAv5trJKNIbM4XP+6GPEDSjnZOEVGLAD+grM9A
-	 QwgCZbjK5qLtEAgVPYLNOdZ17JFsdzg/M5WFXY2mAeOb1dKxcAm/GaYN0Wzf2CNh1beYJ
-	 SAM9Nzh5wssHWaO7Xp00R7dGO1OsP7UXXnq5RAYTFD5Lxn7SUCOOweVoW35Jh6pztBFLv
-	 p1Hz35VA6opAaEemtqoKfy0++Bg2VJ0ykyaO12DHEA9HgjW1oHvf9kYmVuaov36s/IQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797160692;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=433TJxq9IbuXxY4cd/7XT+Tg8EiQoNuELTrCV3gp+Lo=;
+	b=qDVePL1RVPa5s2Kk8wlGfuCYILna/QpNuffJfJPSVwIoTmfPdxSe+OWZqssJAZti5ykR
+	 F6BBJbZjpp20W6wtngDZ334vF9zGxrbItAnkKGR2ZwtnIJLRSc+7F4BwopQlWXyFCo7Rg
+	 RWU7FZifTKv3TrWkgzKeqGX810w/pBsoiY58s/FiaTyWsNUzKmMdRuOK+QElGRQJxqW2r
+	 XCLpjsrwd8gyBvjMO9yiDHFI383RgI/0UuQGoPz0m9qD010UByatKrBG1tI02XHpLeRcl
+	 r10JPO91R9kvZA/EExqfEz+MTOuPAQ2ZaZ+Wzpiizl1EL/L/h3q14eD+4Xz2BzaQgRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="hWs6/BkQ";
-	arc=none smtp.remote-ip=74.125.227.134
-Received: from mail-pj2-f6.google.com (mail-pj2-f6.google.com [74.125.227.134])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjnbLusc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CB95606A329
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 11:17:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CB95606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2AE4606A31D;
+	Sun, 13 Dec 2026 11:18:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hWs6/BkQ
-Received: by mail-pj2-f6.google.com with SMTP id d9443c01a7336-2f0a42f6d3aso10974155ad.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 03:17:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797160662; x=1797765462; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uI9DWwgrSdbNTZZroMZXsdm9FcktUYGL1bdLXO/IpLU=;
-        b=hWs6/BkQdgqegiXarkfucaOozX9N58OOs52oJTtf4HP39uas5UdzoO0Mo0LjeenviN
-         0Vim4yDlG6+AA5CYt9YAR1cRkKFNnfQ8Xiu1ckDYBVvrMvZq5YO9fV8iZ36niLxTti2Y
-         XZdGXA8sVCulMyu/FnXuV302adI83b71ov4/AhJcg+3I1FHCS3D7K9ZF5v5UaqNO6COE
-         0XaeSwv2v3nAqBi4RMxQquHfAbNuS6e84mkAx613hOglS2M/KysPHXCPTsib88qzQj6i
-         3e7Wd9AivURFOh8gZc1/6CWElacQTWyXPtXkzfkMceD1IYiiVK1Z5RqKiz82snt8fVez
-         xJzg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797160662; x=1797765462;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uI9DWwgrSdbNTZZroMZXsdm9FcktUYGL1bdLXO/IpLU=;
-        b=c56Bv0V8Po7su/J/7q0XSl/lKYGe8XdGksu/hR39Y4uK/06B0R3dif54phIe/L2hrc
-         NU8XNdafTmxs+atDHoRjkJdOjprR0TGn+nj9vad8uzmDMI3xHQtdDj3zk95xmVneGOsM
-         8OBSHS3v7c9+3G3zVEfpYXPhrRm9dqUIxWcFsd9FvhYMwsyvJpEUF1EQCcgsy4dKPHOU
-         Yne5dWFy/94gxB3diiygBp8KireoVytLsPLLqZDno6cQ5Myu7LfAbrLDqXeLuRa3n/sw
-         h1Ca2aYYqbOBixC+f3wolKYX259YxbZgANAl5ZkN4LHcDn7nh3641CBP2tcDbSy62qwe
-         NOnQ==
-X-Forwarded-Encrypted: i=1; AL+hErGxXO0/4WloCT/qKCSDSQgD+JV+hjd5SySUryb1A7uobb7uUIFzwyTndrst25z+skzbf37LUMjHliQ5IWg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHrjqNgYL2tQIGhgNBNe+OIPm7Dbky9J3EuyppEkgkaBH/x+6UF
-	7ky06l2vcYJ3LzIIODu1nl1D8lagYorKB5JZrvSlVQw4F25AKogn49VM
-X-Gm-Gg: AZFdTZd/IrTnfy1NWgSPtMUsvvnD8YwkN04wtAwZjUZ8WizuyvXxGbPIqigkfHnPUTs
-	x2iSOOeapFUymvJ43XQA4uPM2lSBsSHxviwCBJ+hakC3GBe5hXFb6Yv95Zk7OJJ6oPPY2iYVJhU
-	Zd+9E00mf7SR+RwUobTTS0TW1GjTCK+sXHsXg3RdW2BmQ6mvhQWwW9FzKPeEwD/GwKtbKKZL84M
-	KQx7Zv7mSa6QptXluByOiLB59FFHNkmVASR3f6ab1PAcG53seavsLtRWuJosWO0GtL8yqoOp2gV
-	IfB/oOF/7vuJVVZzEZ93U/e1alOaS3LsHp9t5zSQurp6ASR8tdLG8CTf2ahMAxVOrYneiStQBHr
-	umewRGHR3In8NKQU/nTTUPq7ThfNXj37wCq5kKc+2f+eyJyfQamAoosSg7UlNt04MQlOSK0Os4j
-	W21I8uXlg6MQaxBZYK306zQA5HjoPcJb88cIw5ClfteKwWsEgssltBbeVY8ZLGx8YVx7JLJb9X5
-	lzETeYYGKpYOs7phMTTBFf5mWvRg40hFfCiBA9t4hev1uI757Ug037Wy6O3ainSRhDJk8pyNd2O
-	LonPSDqyVHo8W7dC9MGOKfazf86c2DhHhAw5m6mTZRQ=
-X-Received: by 2002:a17:903:2c05:b0:2ed:948:b68 with SMTP id d9443c01a7336-2f49f579ac8mr27679155ad.9.1797160662259;
-        Sun, 13 Dec 2026 03:17:42 -0800 (PST)
-Received: from mac ([117.185.177.57])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b9c058sm16429025ad.63.2026.12.13.03.17.35
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 13 Dec 2026 03:17:40 -0800 (PST)
-From: mahuixin <enjoyyourlife615@gmail.com>
-To: nathan@kernel.org,
-	nsc@kernel.org
-Cc: julianbraha@gmail.com,
-	linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] scripts/config: match unset options as complete lines
-Date: Sun, 13 Dec 2026 19:17:22 +0800
-Message-ID: <20261213111722.41732-1-enjoyyourlife615@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjnbLusc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E7F41F01562;
+	Sun, 13 Dec 2026 11:18:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797160692;
+	bh=433TJxq9IbuXxY4cd/7XT+Tg8EiQoNuELTrCV3gp+Lo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hjnbLuscaCOsufgKgZcfFUn+ercKFOzePLrvbR+qYRmpi9Nyr8cFASY1mNUsgcJB2
+	 L8YGJCEdX8387LqPow/qPely807AxPJbGP9rM/505RdTCLzkm9xUgguwAOSkSr83L/
+	 VSjzwsMUFr6GbEA+kcuNIwbAzqYFMZje037KH2nHbIC0xkQsibp6u1TOM6dThHFlYF
+	 XKywYBP0vz7LHVMTG+VO0dUrA3IOkYiPdrEUeMJDGbqu1rp4bJCzRYEryZ0manLTsD
+	 4lp23wHaEjk0lmwMIvRo5QwkajH+8sAAEG89V9yYk/2+n5N0pVWiYvbVa6rWNBDnW2
+	 nyJKEGtG9NmQg==
+Date: Sun, 13 Dec 2026 13:18:05 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Heiko Carstens <hca@linux.ibm.com>
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
+Subject: Re: [PATCH v3 07/19] s390/vmem: Use generic page table allocators
+ for vmem page tables
+Message-ID: <ax5-7Xrok9Iq7WnD@kernel.org>
+References: <20261207150127.1701117-1-hca@linux.ibm.com>
+ <20261207150127.1701117-8-hca@linux.ibm.com>
+ <179692144863.4191794.15200932864109670458.b4-review@b4>
+ <20261211145847.9023B0e-hca@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,48 +64,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211145847.9023B0e-hca@linux.ibm.com>
 
-scripts/config --state searches for an unset marker anywhere in .config.
-With the following entries, querying EXPERT prints n because the marker
-inside CMDLINE matches:
+On Fri, Dec 11, 2026 at 03:58:47PM +0100, Heiko Carstens wrote:
+> Hi Mike,
+> 
+> > > +static void __ref vmem_crst_free(unsigned long *table)
+> > > +{
+> > > +	if (slab_is_available())
+> > > +		crst_table_free(&init_mm, table);
+> > > +	else
+> > > +		memblock_free(table, PAGE_SIZE << CRST_ALLOC_ORDER);
+> > > +}
+> > 
+> > My bot found this:
+> > 
+> >   The slab path here is missing pagetable_dtor(). Every table freed through it
+> >   leaks CRST_ALLOC_ORDER pages of NR_PAGETABLE accounting. This happens when
+> >   try_free_pmd/pud/p4d_table() run during memory hot-remove or DCSS unload, and
+> >   after patch 15 also on every collapse_pud_page().
+> >   
+> >   crst_table_free() can also receive a reserved boot-time table that was never
+> >   constructed, so the destructor must run only on the non-reserved path. For
+> >   example:
+> >   
+> >   	if (!slab_is_available()) {
+> >   		memblock_free(table, PAGE_SIZE << CRST_ALLOC_ORDER);
+> >   		return;
+> >   	}
+> >   	ptdesc = virt_to_ptdesc(table);
+> >   	if (pagetable_is_reserved(ptdesc))
+> >   		free_reserved_pages(ptdesc_page(ptdesc), CRST_ALLOC_ORDER);
+> >   	else
+> >   		pagetable_dtor_free(ptdesc);
+> > 
+> > and I think it's right.
+> 
+> Any chance you applied this series on a tree without:
+> 
+> commit fb1f52bca3cc18ab9b78c3d2144e59eb964c1ae1
+> Author:     Muchun Song <muchun.song@linux.dev>
+> AuthorDate: Fri Oct 30 16:37:59 2026 +0800
+> Commit:     Andrew Morton <akpm@linux-foundation.org>
+> CommitDate: Tue Dec 1 20:10:48 2026 -0800
+> 
+>     mm: remove pagetable_dtor_free()
+> 
+> With that patch your bot should be wrong. I was looking for
+> pagetable_dtor_free(), and couldn't find it, that's why I ask :)
+>
+> This series is based on linux-next 20261204.
 
-    CONFIG_EXPERT=y
-    CONFIG_CMDLINE="tag=# CONFIG_EXPERT is not set"
+For me b4 applied it on an earlier tree that didn't have Muchun's commit.
 
-This also masks the m or undef state if the queried option is modular or
-absent.
-
-Use a fixed-string whole-line match for the unset marker.
-
-Tested 15 cases on macOS and arm64 Alpine Linux, including a config
-rewritten by Kconfig's olddefconfig. Seven cases fail before the fix
-and all 15 pass after it.
-
-AI assistance: OpenAI Codex identified the bug, prepared the fix and
-changelog, and wrote and ran the regression checks.
-
-Fixes: 8e54701ea85b ("kconfig: add script to manipulate .config files on the command line")
-Signed-off-by: mahuixin <enjoyyourlife615@gmail.com>
----
- scripts/config | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/scripts/config b/scripts/config
-index 13b87b7f3..281a0a5e8 100755
---- a/scripts/config
-+++ b/scripts/config
-@@ -216,7 +216,7 @@ while [ "$1" != "" ] ; do
- 		;;
- 
- 	--state|-s)
--		if grep -q "# ${CONFIG_}$ARG is not set" "$FN" ; then
-+		if grep -Fqx "# ${CONFIG_}$ARG is not set" "$FN" ; then
- 			echo n
- 		else
- 			V="$(grep "^${CONFIG_}$ARG=" "$FN")"
-
-base-commit: 1fe824029e30e5192eeeee71c4259ad2d8d64b00
 -- 
-2.50.1 (Apple Git-155)
-
+Sincerely yours,
+Mike.
