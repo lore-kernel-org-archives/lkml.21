@@ -1,73 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797192975;
-	b=MvQxo6y3h+kygGVhQFZDhiHjxyv5nKWhuCBSLJjPGYUBm84/nJI/D8zMM8S34IWIGw6O
-	 +M3W+uuNRpYckvseBKGKnkomgOAVFW+Slx69pI7Krl1ayKd0af1zk0QuHLnkjWPoBeUJW
-	 IUyp9tGkkK2OgOspoFzJ18RmRjpxBkwVq69fZ+gLtCPSenrPqMWT1QJtN60bun6ewnDDb
-	 KdslBVOcVMbsFz9zGqwRWlrRWncAXsWkN3FsrKk9vbCQu+A4nZ4j4WH8klzsQeGNY3oaS
-	 unkXttGvR1lDgI4c6nyeiXe0VTWEipUBwECrcieztpNiSEcXXYY6AaXH26lDX4ofB2Q==
+	t=1797192978;
+	b=IE6MKc+jjGXhMLahJYI393Ls3eDBDK9x4RxBPfFyLNgOx33bkfWWGsDeM6rVnamuyW69
+	 UXrlRbT5CK1udRJWISnxULfMWJ+XngDYBrYNmuNQAPO2HiIpHKV29PF6BLmDY7LqkcOgl
+	 wCICE2CbWDYa1bvnfqf9TEZ6EEd0risA4gfhU/MmeJpVG1EAEz8qTCu/vyO84Y78DX0wS
+	 iUy/0D0qUblVFzUagqP+Y2YXlqfVMKpwnc8wPmNten+NlL96kiN9SXPCHPKgszdsl87qJ
+	 deex73GCQKWBkYvt3uRw02Ka/35R7bYxcsVaz2uNyi9B3YjOMXExn6PTzPCq0CnYbGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797192975;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797192978;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=oEbvTadVb+ZDHU/slT5Oxxqscth7Speed7JQM9/YJ/8=;
-	b=ffQaFEpo3ETfzhP5Pem8GLjrlAeF4nDbhQ9nb+2+NNgl7z9sZ7NOAvujYDChygyBdr79
-	 vSP6My3PZqMRY447Wi3ZyHiWmNyQdykFUaZnhw4E3Gy903bmyfhv+32ss7fC2CioFozxG
-	 wC/0mUKXshMAHbEUVYlY5b7SyBgcJl6aUJVjY3loy1b/c4Hi/voCmSUKEuaI6BfWUeTmL
-	 2Fjy4U0wkNi2quAeUaQVwHTEPLCAK5KkRaIUvGVmlxyKb+NTQDlfn4OFhBc4LTljZO8zx
-	 npwhowvCYyH5Mj1oR8gf88VoGgABaJjFSVsooeiCZRde/lPU3XytvrzBZjUVfP6ixVA==
+	bh=KYl8XK/BsPpXmqY7lr09Qle8kIP1x5dXrkgtM0PrRac=;
+	b=kD8gjbWfI0RQIDqKrlVjX9L0MTlzqnsyMUBm1F5o9x6isvoqHo8DZz/soN0lcMHJfyz7
+	 e6rS8JeHDd21NvEJFaFJmhJNfA8ljbnO4m49f8qc/25N4bmEIvtzeQQtAt5r92omF+D6b
+	 FigxOst/m2ziLQKVaRY56XJN8XxihiuYSg3DKU8pgwO9IJFy66jz6IH57AJlw63C45Rrz
+	 WEC05Z6pDuq0xcupNA2ATxIiJ+FrzQsIGwy/NvCsx2fLOJOzBrDaOp5U2m2CfmaOH1GO6
+	 mKenXwNUon7MFBU6H/ulEIL7qaEm9tIIF1lqoAnd6uqLoZVfbegCgKmjP/6WEYSzb3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iOJYFc2u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Pu5H/LB+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A276606A339;
-	Sun, 13 Dec 2026 20:16:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A7F606A68C
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 20:16:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iOJYFc2u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50BA41F01562;
-	Sun, 13 Dec 2026 20:16:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pu5H/LB+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95B371F00936;
+	Sun, 13 Dec 2026 20:16:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797192975;
-	bh=oEbvTadVb+ZDHU/slT5Oxxqscth7Speed7JQM9/YJ/8=;
+	s=k20260515; t=1797192978;
+	bh=KYl8XK/BsPpXmqY7lr09Qle8kIP1x5dXrkgtM0PrRac=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iOJYFc2uMomrIMqG/htsk8+yKIKfdk/P8/9uxgUtKxnAHz419Q4NMj37WjWbxY3EB
-	 tpASgeWrGLs0bVEntB91I2G+bd/qxq9Mf7OjFwCr0etSR7xJjOmQJ0VbGddlr/vr9m
-	 ycnFYUsT0W68CTuNZUqjBfGbVpAbo79fjexyY2bw8PVRsCSPBEecn0n66mlGe6hMFk
-	 mdf7tqNlnP87ZLa3loyOl7iR7mIEWDOmhe80GeWkcNsXbvkQ5vAZxx6lP3rhLoAt3m
-	 77UUowwvsAhYjZHMsvZoNSJnEZVPdyjCJrJmhA++JQgOq+GOMZ8jeV8bYxE5w499OA
-	 YwIrT65HZ0OqQ==
+	b=Pu5H/LB+bSWYmll8Nsn+8OccKJ6lhSWXKcYjROjx89r+Hg8c5j9TC0iArvTRnn9ME
+	 HvHbiYWI4PMzkLxi9JqKSSK8F2kebZKZkdeh3LH1tD8RQ0WMaLPt23Kyllc+65WYBD
+	 jSzkVgDpf0nVvyf+20kgB7vkipwynB3WbRj3/6TwoceJW9pOxy8VMMWlSEz1abCV53
+	 SNwDwAb52fvUwOXCE3VeDWaPRgmWpKFu28tRAaT7LGyyAnXLnXsdKzdPfWAbIFclhJ
+	 PX3nHOxhyoXVN2+lMTUSjBX6Iy4QviR36UV3JJTZLaay+LKM8xKgIxU7znifnR3Aua
+	 KFr28tehZorEQ==
 From: Will Deacon <will@kernel.org>
-To: linux-kernel@vger.kernel.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: catalin.marinas@arm.com,
-	mark.rutland@arm.com,
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>
+Cc: mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	Hauke Mehrtens <hauke@hauke-m.de>,
-	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <zajec5@gmail.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Besar Wicaksono <bwicaksono@nvidia.com>,
-	Ilkka Koskinen <ilkka@os.amperecomputing.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	Vladimir Murzin <vladimir.murzin@arm.com>,
+	Carl Worth <carl@os.amperecomputing.com>,
+	Linu Cherian <linu.cherian@arm.com>,
+	Yeoreum Yun <yeoreum.yun@arm.com>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] Support for BCM5301X AXI trace PMUs
-Date: Sun, 13 Dec 2026 20:15:30 +0000
-Message-ID: <179717813087.1315691.7510570354150056155.b4-ty@kernel.org>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] arm64: mm: Fix a TLBI operand and a TTBR1 write in the KPTI nG rewrite
+Date: Sun, 13 Dec 2026 20:15:31 +0000
+Message-ID: <179717974971.1335841.16003101612599210423.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261027175124.3518239-1-florian.fainelli@broadcom.com>
-References: <20261027175124.3518239-1-florian.fainelli@broadcom.com>
+In-Reply-To: <20261203132517.428942-1-fuad.tabba@linux.dev>
+References: <20261203132517.428942-1-fuad.tabba@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,23 +74,26 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Tue, 27 Oct 2026 10:51:21 -0700, Florian Fainelli wrote:
-> This patch series adds support for the BCM5301x PMUs which are AXI trace
-> engines present in the chip.
+On Thu, 03 Dec 2026 13:25:15 +0000, Fuad Tabba wrote:
+> This series fixes a TLBI operand and a TTBR1_EL1 write in
+> idmap_kpti_install_ng_mappings(). Both came up while I was working on
+> the ISB fix to the same code [1].
 > 
-> Changes in v2:
-> 
-> - addressed Sashiko's review by adding the appropriate title length and
->   group validation
+> The first masks the TLBI operand in kpti_map_pgtbl(). Its upper bits
+> hold a wrong TTL hint on 4K and 16K kernels, which can leave kernel
+> mappings global. I couldn't find a CPU with FEAT_TTL that requires
+> KPTI, so hitting this takes kpti=on. The Falkor workaround in
+> tramp_map_kernel has the same unmasked operand. I left it alone, as
+> AFAICT the CPUs with that erratum predate FEAT_TTL.
 > 
 > [...]
 
-Applied bindings and driver to arm64 (for-next/perf), thanks!
+Applied to arm64 (for-next/mm), thanks!
 
-[1/3] dt-bindings: perf: Describe the Broadcom BCM5301X AXI PMU
-      https://git.kernel.org/arm64/c/246e76ff5257
-[2/3] perf: Add Broadcom BCM5301X AXI Trace Module counters
-      https://git.kernel.org/arm64/c/0cfc11c6c689
+[1/2] arm64: mm: Mask the TLBI operand in kpti_map_pgtbl()
+      https://git.kernel.org/arm64/c/2c38d0b69572
+[2/2] arm64: mm: Convert the temporary KPTI pgd address for TTBR1_EL1
+      https://git.kernel.org/arm64/c/e43072d656fa
 
 Cheers,
 -- 
