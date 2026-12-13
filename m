@@ -1,45 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797171903;
-	b=OiXhMBB4PKWROx4Pl3nqMhOxJ2KTY9mZE3lzSEyntSYDLdg94f9knGu3zIIJQamHPJkY
-	 +0u8MDgNk9m6Wr4ZXgmPxUD+/ffwWElwMD7qDcZhmPw14M8TxaKIq85njhSip/uANUof7
-	 kYd0yKnrRKYpu3V0Tx5r7XXa07d+HQiJwwiuuhhzAhmJI+AP5eX2JtI2fKh0vo3OehWE4
-	 Cu94O87Dd/OdDr3dqz/nkHtDiQ6bB86gRr+VLuBkF7+IRmOa3L/xfVRJ/jyXP/ZBVsY/v
-	 m18aoQ086epGUobJQ0tRQVFujHncv7zaeBU/X/SdSruqaBVfAkYXArumTWbm3nQTVJA==
+	t=1797171910;
+	b=B2w1PV5reyJVTNFphtr4mdbsOfwD0KnBbTfSEz54QDC+VqJ4YA7g//SxF7BKoH/+iTsG
+	 aGBLzcmwSZgJFhgmFQijGDm5vT8tAInrYUZRiuIcyqH+D/IuA+ZxiX+xESnvH9DRTTND8
+	 Nry3Vg8lTfUnGtsQ0J6ziSqNFsZXJ6D04anclSuOw7adwnsyiAk+ZEn5RS0CU5BwXKpsr
+	 4wcjiuSCTItofv53atk8OiUTr03Ee3Y60usk7E/NjQWiAOfXbxHSiytHbubYTlCf32o3a
+	 K21FXmlf2MTlMyEesw4ehnKZ2E0yxSi+XAPn0Nuaos5trT0ekYpIcP70XWS9e6EfRkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797171903;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=kCwkfbnekfZDn0CIdNb/dRjCfaVblnqSeXIjF7V8Yqc=;
-	b=eixRdN62iRQGnezP1pwWzbHwPWUyTkUWXVHxeASylaYDOtcPzIRDBbFSnofdCH6YJCYz
-	 NY/tEc3eEEe8xcUtHh/WfTPBeNgt0aql8UBIamUtZzcEJxTbC2Leh17T0TNompSAMU3vc
-	 TqbrjK5aLG60C07Nc71YqAozdKo/ow4BhGymnT/iHQQX8zCTJhzk/KU6l8GXFAmJ67wJY
-	 We9i20EUVNE90rZhh0eA3JMAfPuuDwqy7x6hZXCJS2EKC0+btrJBQ8PaqEPStQ/1KDBYr
-	 v3/X2vWirmYbKPYJNwTLn5Ldswoo0jyMsT7MlhIls8Vbzkv+uUslZUGgBbJfl0hWMlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171910;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=fw98ZiOF6ddNgQjgpCQvzJsCBEtdIGJ78O67zw6qYK0=;
+	b=CM2i2g4ggHKh68+vFlFU5cIJUWzUcoYt0fS7B7/b5lGJ/n70We7eHdxJqagrN6wbRxr9
+	 zORtv6WYcdeEfBKK4D4DmWsmTwWVM0RPK2IXikyDxUsGd9wSPr2Fufm+jGBFn5aw4KJb7
+	 9WL/liXXYV5M/iJgMekcmWwFFuKXJ02q+2+i0BY76iR2X7lrGhTSnrdA5P5lypZDZMoEt
+	 uEtRysyizAkRJGcrhu1Go/KHlmDGomsP8Gjys0g+QJ4dIwig4hUQqLz+GZ5hbJImTcw2s
+	 6KPpf/YSp2wWDu9CHryM3f/IFgB67ol0kSaH07GJsalEzr5fYC0xXamrY5snyc4Kupw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBedIzhu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KvUN6TGu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C52EE606A31D;
-	Sun, 13 Dec 2026 14:25:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57234606A338;
+	Sun, 13 Dec 2026 14:25:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBedIzhu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15DBD1F00936;
-	Sun, 13 Dec 2026 14:24:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KvUN6TGu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E45F1F01573;
+	Sun, 13 Dec 2026 14:25:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797171903;
-	bh=kCwkfbnekfZDn0CIdNb/dRjCfaVblnqSeXIjF7V8Yqc=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=BBedIzhuDHf/5xX3Cxpe4r0UjRwBTnS+aHQ1J3jhZszVpBNgs1TvuSwkEwu0tsldI
-	 HqwsUekx/dk3zF8dm5Gh+o39xal8X1R+eDeczJhO7GMtSpjRyj01EOVLaIGXiD+NOp
-	 A74IcRVmqywSZaHOpyhmB7lSm80N2ApfBgekEGkSV3+DVP7MptCII1B+hMrqNwWCZM
-	 GeZx/hl5f6iw/QKxV1tYZRht2rpoepnEG0D9hw+RVBPDvnauQfmFUQUEXHvm7J4vqb
-	 W5n+vGf91GI8FXhmxVQbiotKfJcMr5F6g8VyF8VBbQSck+HycaMfxMEdEnYK1RwEno
-	 LLkAR3rvsr8kA==
+	s=k20260515; t=1797171909;
+	bh=fw98ZiOF6ddNgQjgpCQvzJsCBEtdIGJ78O67zw6qYK0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KvUN6TGuTMkBZPjVN3ULKrFrJdYOUG4CwzYIk5YJDYB6h2t4tsWz4Kyk/nvr4lTrx
+	 PZtTRXWlwlzcwu5HUy8SyVS1gYPYKRc6UgSMbtPvQ4cHfPzJ/nqyrETUi5QpM3Ak8V
+	 4Nye/lwSTetWd96U8JiLpDetPNz4slOn4N760HpI3Stf1s33//YKUFBPatPK3pUTZz
+	 yUIvQEbHgqnz0Y5+TpqcUquH5eJEWGDMsu1OHUqerEpKfJGfsGXZEgM0NjpkYFtqQW
+	 kYZEJe0UuXnjMhrhkAt4PCe94eS2Y4YWk/ll1tBdegQmPMrh4V2jT1ZBFigHmwpVCa
+	 y2IwnFsLaeSLg==
+Date: Sun, 13 Dec 2026 14:25:00 +0000
+From: Lee Jones <lee@kernel.org>
+To: Mark Brown <broonie@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Alexey Charkov <alchark@flipper.net>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Corentin Labbe <clabbe@baylibre.com>,
+	Douglas Anderson <dianders@chromium.org>,
+	Eduardo Candelaria <jedu@slimlogic.co.uk>,
+	Esteban Blanc <eblanc@baylibre.com>,
+	Graeme Gregory <gg@slimlogic.co.uk>,
+	Gyungoh Yoo <jack.yoo@maxim-ic.com>,
+	Jerome Neanne <jneanne@baylibre.com>,
+	Jin Park <jinyoungp@nvidia.com>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Laxman Dewangan <ldewangan@nvidia.com>,
+	Liam Girdwood <lgirdwood@gmail.com>, linux-omap@vger.kernel.org,
+	Mal Nadar <m.nirmaladevi@ltts.com>,
+	Markus Schneider-Pargmann <msp@baylibre.com>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Rajendra Nayak <rnayak@ti.com>, Roger Quadros <rogerq@kernel.org>,
+	Samuel Ortiz <sameo@linux.intel.com>,
+	Stephen Warren <swarren@nvidia.com>,
+	Tony Lindgren <tony@atomide.com>
+Subject: Re: [PATCH v2 0/9] regulator: Fix locking, OOB read, lifetime, and
+ global state bugs (batch 2)
+Message-ID: <20261213142500.GB4353@kernel.org>
+References: <20261210145513.2606807-1-lee@kernel.org>
+ <179692712516.176092.5077743597174008568.b4-review@b4>
+ <20261211090029.GG49569@kernel.org>
+ <80926393-bd1e-4ec8-9989-ba9ab1411099@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,79 +81,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v9 00/11] kexec: Rework segment loading and fix CMA
- retries
-From: Mike Rapoport <rppt@kernel.org>
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
- chenhuacai@kernel.org, kernel@xen0n.name, maddy@linux.ibm.com, 
- mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, 
- ritesh.list@gmail.com, sshegde@linux.ibm.com, pjw@kernel.org, 
- palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, tglx@kernel.org, 
- mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, 
- robh@kernel.org, saravanak@kernel.org, akpm@linux-foundation.org, 
- baoquan.he@linux.dev, rppt@kernel.org, pasha.tatashin@soleen.com, 
- pratyush@kernel.org, ben@cressey.dev, leitao@debian.org, 
- mpilaniy@redhat.com, yeoreum.yun@arm.com, coiby.xu@gmail.com, 
- Yeking@Red54.com, prudo@redhat.com, bradley.morgan@linux.dev, 
- sourabhjain@linux.ibm.com, blum@kernel.org, hbathini@linux.ibm.com, 
- qirui.001@bytedance.com, hui.wang@canonical.com, sohammetha01@gmail.com, 
- guoren@kernel.org, gaohan@iscas.ac.cn, ionut.nechita@windriver.com, 
- vishal.l.verma@intel.com, seanjc@google.com, ardb@kernel.org, arnd@arndb.de, 
- tzimmermann@suse.de, kas@kernel.org, rick.p.edgecombe@intel.com, 
- mhklinux@outlook.com, piliu@redhat.com, shradhagupta@linux.microsoft.com, 
- thuth@redhat.com, ebiggers@kernel.org, me@linux.beauty, 
- mclapinski@google.com, graf@amazon.com, tangyouling@kylinos.cn, 
- x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
- loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
- linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, kexec@lists.infradead.org
-In-Reply-To: <20261127100925.3019877-1-ruanjinjie@huawei.com>
-References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
-Date: Sun, 13 Dec 2026 16:24:44 +0200
-Message-Id: <179717188470.3624414.12619726060857444333.b4-review@b4>
-X-Mailer: b4 0.16.1-dev
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <80926393-bd1e-4ec8-9989-ba9ab1411099@sirena.org.uk>
 
-Hi Jinjie,
+On Fri, 11 Dec 2026, Mark Brown wrote:
 
-> ARM64, LoongArch, RISC-V, x86 and Powerpc build the elf core header
-> and place it together with the initrd and the DTB with almost identical
-> code.
+> On Fri, Dec 11, 2026 at 09:00:29AM +0000, Lee Jones wrote:
 > 
-> This series reworks that path into common helpers that the architectures
-> reuse, and fixes the CMA page and elf core header leaks in the arm64
-> and LoongArch placement retry loops.
+> > Sorry Mark, but I very much disagree with this.  I just complained at a
+> > contributor for doing exactly this.  Sending 10s of individual patches
+> > would be all kinds of chaotic.
 > 
-> The patch organization is as follows:
+> Not on my end, I'm working with the series as a unit here and "whatever
+> Lee sent today" isn't really a useful unit, nor is most of the series
+> at all relevant to most of the people you've CCed here.
 > 
-> - Patch 1 moves the release of the elf core header into the generic
->   post-load cleanup, so that the architectures no longer free it
->   themselves.
+> > If you prefer applying patches individually, please apply the ones you
+> > like and I'll respin the ones with suggestions.  Then patches can be
+> > grouped and applied as a set if applicable, and no one gets unnecessary
+> > "no functional change" / [RESEND]s.
 > 
-> - Patch 2 adds the common helpers for reuse.
-> 
-> - Patches 3-7 convert arm64, LoongArch, RISC-V, X86 and Powerpc to
->   reuse the common helpers
-> 
-> - Patches 8-11 fix the CMA pages leaked by the retry loops and
->   the loop that makes no progress
-> 
-> Tested with kexec_file_load() on arm64, LoongArch, RISC-V, X86 and
-> Powerpc under QEMU, including the CMA retry paths, loading a crash
-> kernel and booting the second kernel, with the agent help.
-> 
-> This series is also available at:
->         https://github.com/ruanjinjie-eng/linux/tree/kexec_rework_cma_bugfx_v9
+> This causes annoyances due to special casing which for this sort of
+> minor stuff is at least as annoying as having to read everything again,
+> and like I say look at the CC list.
 
-I didn't dig into all the details yet, but the approach seems good to
-me.
+FTR, I think it's odd and I definitely don't want people submitting like
+this to me.
 
-There are a few nits in some patches and they are still missing acks
-from arch maintainers.
+However, since this is your preference, I will do this for your
+subsystems going forward.
 
 -- 
-Sincerely yours,
-Mike.
-
+Lee Jones
