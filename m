@@ -1,101 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797152741;
-	b=uX2UJ2iEJFpmzsXQwGfPj+dXB7UIfsAwI4KXtba7S9F93p0GXtZz5ZeQJiBKje3QwMg6
-	 1884vzh2btpTcxq7L5f0s42Jao1dbKyw1NX2LrloCe8xXaiUx9v0uYtVZpTKFCLt0d476
-	 /ZZmtPKItuIhF0xSbgaJbItiiRTuwpF6CMYtC4aeSQUAKNdqZipORyUWq4ba/nyBm7HGT
-	 XpRhoVBttUk95DcdeIIWOVuL9N5ic2pr/dpIeJL6HT41jOHrvY13uKhnUlDn45gVwIRgN
-	 0a4vBMKkMP/Rc7SUB2mWLIcoxXivtYQURer2pt5li6+jEiYJs6Gs1JI1vIbLWIv0QrQ==
+	t=1797153260;
+	b=jg22GxykuoQR0jqFLJ1Y6zKakSYRy283uRsXBWh0FuJ7Q6FC6bHqnyd5rpczEP91f4Ph
+	 wABywPS9MOqauMiD75cWHDi5ieV7EeNC+KbB0+G5cQlAzHgZ0tm2BrK7DKNXaQab/gz8Y
+	 SCwGvv3t/AHQY2Qa0IgfRRoa6SucnNVGLqDUQR9xo7Pf02w8tSfAaCLJ+JqVCsgDInJAL
+	 hn4xBSjqEBZMOaMwOTJLVf0SlJCrWexeBdOrNJd653yUK+lNxeVUaabzIp/p5aLQsUCVH
+	 gfmM7ps656KQBb79H1R6NVIgy/PcVK8F9TTI7EV00Fl8adwg5POBZaMfjj7qkTyvPhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797152741;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797153260;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=hFGaryj/8DMo4qVJ3ojlzndLBMGjqFPpHGFCIpu/geE=;
-	b=fg8UpN2rfI6Fo5lvVn6ObEtjqhLzmL21hs0pFjy3puxKttfv7ZiYONa4HlW9d1jqi2n1
-	 j6K6yDnm4Khu/wiJXt8YGziLR8I8zoYg9VIo1YLqma10vEYIp8jXUdspgW+v4hZAQTKoI
-	 fWtCNTG0M77UaRI4aRpRw+oiEXocf+P6GuDpWQhHovrUdFGFNgLsobLYofQIYP29TZ7DY
-	 Ubq7n8Ti/grFlAkjIshwxJeqfEwvT622Gdxpv9VxEqJmBOetO9qxx6l82HFbu5hqrZbkH
-	 PPW7lJun6lU46ePdLy885Kt81dPDh1Dk+k8y9wqyA7YM8+xk+MVpddKf6eOc53jQneQ==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=tG3ZPZpdYtgZlQ7NKxeZDZQ1hqOOUNn9gVCnNAWD6Sc=;
+	b=w8x/qp6VHAOnFoWEjTBWWNHGsM0zS7bvug9F+kpasJxIkfYwgW+FyFknpbimmSsjnMw4
+	 yEvbW/y3r9kmNkc7cAEFQzk8gPt7TNT7aEqt4L+xjWbLJz7f1zDm4Rm9NwCrqmatuRNkf
+	 PY7Ajhg80iUHUHbl2wujen2I4ub69bbKh0tkNjY/+AUpRKPNwm5utlutlWbZ3Cy0PN+AU
+	 eYoJyKS7OsZbS/c8bBpw0rVksuRwurLdvEu3xjKdXoAWeZYAWCRuP2Y87tuquLnEFzyaO
+	 uV9wn7f+88ArS2fKs/2ZDxI2k2z+aYQ03ewLDKVPCRFaYH8ids8cSp0hhFY5+Tvi4tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HO8aJbvs;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NHgiOthx;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C25F4606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 09:05:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C25F4606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB2CD606A32F
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 09:14:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB2CD606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HO8aJbvs
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f045b921caso13777155ad.3
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 01:05:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NHgiOthx
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo1523670f8f.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 01:14:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797152740; x=1797757540; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hFGaryj/8DMo4qVJ3ojlzndLBMGjqFPpHGFCIpu/geE=;
-        b=HO8aJbvsuvBCXDc9bD8kNW/SaQdbsG7x0veVDBLtnecO92plGf3mSl1eAGxP2w9P06
-         uh3YpOvyOBfbwU+8tRhJA1ytYwuyNTjw3Tn4lS5wI3v9P7Ftx6uzsqXeBcer7yf1evqc
-         ZGmwxAdutUe4RgffM1VHsjd4Ewr9tPnHDN01wta/J6VTW43NoxNE6bKhIYudvIoPChv/
-         BRBFfYlI5dlh0vG1C7H3UZvtoFgIW5hK6KKis4DmSkLJ7ixvJ+JcMPlQVBTptNuI248L
-         H4Wa8iS7gywFExvq3bGNJ+DsiHKedkkIsNQ3/1DBSYlJGCpnuga3CfenWvpldM6zAQ9J
-         Rjrw==
+        d=gmail.com; s=20260707; t=1797153258; x=1797758058; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tG3ZPZpdYtgZlQ7NKxeZDZQ1hqOOUNn9gVCnNAWD6Sc=;
+        b=NHgiOthxL7Zmj4iGubNq6US3OiMdYQM97hOEYfAUG5tz9eRVFNPnmdupedE4K7SRa6
+         kCxu+ZHkZlfxxYiCVB1ojR80sFUWIOCSb8RAbXHNN9QuDQWWHCf+1IJkJQyEL1+z8pF8
+         CCrMj/h5Xri++EBnxpWGHzNyow9N5nZ/OhuXJfPT2JrK4mgMBPxXQ/3WUICMF76eITME
+         SP7adLU7zPXTpRPs+Kqn+n7DhImvx6bYaLo4lbzghZ8o83x4z4h5jjrqwuGXBmopQ0lD
+         4FkTnXVMFky6CedIJgVoq782oSGfG4jy1nCo0/huSDdJU2OVeWtV6rJaQ8cxU8AwDkid
+         p2/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797152740; x=1797757540;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hFGaryj/8DMo4qVJ3ojlzndLBMGjqFPpHGFCIpu/geE=;
-        b=eVXmRs68P6fOdk4yU+pvln6MdaEu28z8PiqoGWGBphSSjSyTLELBLTkIVQIsRrdtR9
-         Amd7qrAXnRYzA/sPqzu1dn41Co48A6UzzdLM6/Sfs2WczCclfvTuF92rpyCNnyiC7Req
-         uDKWF9PlfLAihqMfW93pdJKs2aWHKgWidF38qKGPrzJWdaD0bPGjqE2ApRSTEJH/auYn
-         x7HO3tv7UUVphpQeQXC1hqbLrupGPRCCxXBztT7qk7iy+WwMwqth8HFz3l2BUQysyb/y
-         OCx/aa/FPaG0b1LFspzOpLZBCU+wzqn1sESgbtR99gPFOCTuSioxwCtzWLCRxJl0HQmF
-         ChyQ==
-X-Forwarded-Encrypted: i=1; AL+hErH4sxs5yrU4XLB5JRE5fWM5w9UrtG0SBTgr1c6aMhVRt3N4JJIqj68GWqbJ0TcjC1ni0vpAONUifKZMV9Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYtAHgcrnJdfz3HEoT12djA1atMNcqCbTP9wVhwSpDIcSDzGaU
-	bo9F/z3t/rLLGPfpXwswzsLmPHMRjVD4pZWIcZFN4FdGH2oA2pWstwKY
-X-Gm-Gg: AZFdTZeh2CAQG9gAVyhfPwINpXcT0cezZTmdh9ngKRaSJrziozsVsgI+X91LIPkC/SX
-	pFmgXvEwQn0C9GwrbsOnZXCPN0Rs0kIFzBFpSTREUy1kw54sMJ2JZfLU6Fwdp5MiAsv6LHDGA/x
-	rFsg4V7zYHm5MaMBeN0YJEbF+Z1QjOMPTMeFU4OSiFWt9FQwJ88iEDlAAzxozmreOZO2f7mo6Ud
-	WIbd6/XbYws+RJu5XY+EwzGednhEWTonLTk7fPqAD+AOXWhQb1Kf3tK8KnjPpyxMjOhCOKwI2+E
-	qafNXcBe1KOF2X8XSsOXc3+r0PGSNf1mnRunS07fUE1N29lxcBcjRgkfrY0/JHU5V111KBgCR/t
-	0j6lDxzjodSQKAtoDi/lnsM4PzwjALY4n5oCO0/FSWHtnvQwQ0XbAGSQHUcVRa7GRAsnzbH0j+i
-	CTR87VAE6GkLy5cHVNdCNxZqQHW85ElwvCmOcBJUphmYMti10cOvPJpIsargVeUmUajJ0ujCX/G
-	w6ydhTS/IfujoHtNOKG5XMmDZEbRTUU1JIsY8TV+bzarVVJ5OE5ldEQkQP4zauPTkOnSnZJ0r+l
-	d5seJeUTHLv7e5izKYE7JQMnYU5vDAPy4xkDTR2f
-X-Received: by 2002:a17:903:196d:b0:2e9:3ec9:5ad7 with SMTP id d9443c01a7336-2f4a92d6975mr24798765ad.39.1797152739997;
-        Sun, 13 Dec 2026 01:05:39 -0800 (PST)
-Received: from shan-YTG-XXX.. ([64.118.131.27])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3079f6esm15604385ad.24.2026.12.13.01.05.28
+        d=1e100.net; s=20260707; t=1797153258; x=1797758058;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tG3ZPZpdYtgZlQ7NKxeZDZQ1hqOOUNn9gVCnNAWD6Sc=;
+        b=IoL5s66WPXLr9gdMkOAHb3lvk0ivWX+uC/loiALoJM5o1T0kq/5u9I++ipG2JPA6x/
+         TIU22DTH8BiCHOo9WIe1FfKdyIjnHt+xpqPeqs6FlFeUNT/ySZhdVi0618Gh6sH9T3yt
+         rwNuQwOIjWco/19I89H03P0LLUoQ8LXTAL/uA20KO434hbOV+hQXLx09pnxpo7OaXGON
+         foqp1upowcTUQON8gDJh19/D/NPcITFtXlk0lw3Z00O/rkvvSGqbSl8v8rwBVuFRoAMp
+         QtzwMqUJ7aZFfiiQX9taXXtHo5DxdzdzjBU0tTMVuoJuGglkupdGNce78OKjxxVAq+Qr
+         zFTg==
+X-Forwarded-Encrypted: i=1; AL+hErHYNHeoWgFZYmOqlOPMGpGUAJlzNXC2hHPIYlklWkBVHEPLESNUWo+LJ1h+LIdQuo9h3qNdVLBzB1IjKDk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpE/ey6rKg/41/Q5lBtJKGbBI/ZUH6MxVnYIMED3CTyvb4ZoL9
+	d0f/p3PSF7Mf0UHDTUHBGlkXxLAf08wOZDa9u6KfMItYRBYYSajIXYs=
+X-Gm-Gg: AZFdTZf3B5zzur6tzMopgKMMpthIfLoultLkAx8MOQ7Dnvn2A3bUkeKqibjKm+7PiHd
+	Vj1BRcKzmp69oNYXHVZ3qTqy4Le4J9QaNRUsglHNWZ/DvPss9O+pcBs/LAgtn/6BUJPnJ6Wgk70
+	Xftpz6Jv5/m7Or6iODPxefigKHH2o919Zh4aMk/2DIhHerKZzqR23RmTJP78rW8ewn+yJN6mS+S
+	jIQi1/36U7AIpRAROyN3Dws9JrkfBLB8bLZgY4gMwsCaOfosSh/5BYPIihnng98rdH5KzPWXzT/
+	I8hgQ4QEI6Aiy0e0nZF2CU+jrQeq50Yg2DwoVAWmvD+uaPKwg8vEiVwkOuRBEj1qXoL54aPgEyV
+	O70mt9Xhia7gDv/zq0ZXhJTRnD45/178Yx4PALTEcxTdWN8mgwiCwQ5Fi0g3SLdf7OBeE8ffKY2
+	U+EeYJNMCgZ0rcBIONLTkfVIOvPZxzb6sV7rC3tWGLAHTHY3QlOkKtoD/lNEH21QQoV2N98r9OV
+	ar/tfkr434z0VHiXT2LO3cva7YOjoNwCUyXS8glCHEzdPOqHpsAVL30JdCQoWe4sdWG95ReWk/e
+	sEkjm9AoRI+TeKrhjA==
+X-Received: by 2002:a05:6000:200c:b0:4b7:6dcb:e909 with SMTP id ffacd0b85a97d-4e4b71019b9mr7694394f8f.8.1797153258151;
+        Sun, 13 Dec 2026 01:14:18 -0800 (PST)
+Received: from p183 ([178.172.147.205])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9cdf9sm2767757f8f.39.2026.12.13.01.14.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 01:05:39 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: Thomas Gleixner <tglx@kernel.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Kunihiko Hayashi <hayashi.kunihiko@socionext.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Cc: Radu Rendec <radu@rendec.net>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Rob Herring <robh@kernel.org>,
-	Masahiro Yamada <yamada.masahiro@socionext.com>,
-	linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: [PATCH] irqchip/uniphier-aidet: Use raw spinlock for register update
-Date: Sun, 13 Dec 2026 17:05:20 +0800
-Message-ID: <20261213090520.163639-1-shanshanzhang711@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        Sun, 13 Dec 2026 01:14:17 -0800 (PST)
+Date: Sun, 13 Dec 2026 12:14:15 +0300
+From: Alexey Dobriyan <adobriyan@gmail.com>
+To: Hungyu Lin <dennylin0707@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Jann Horn <jannh@google.com>, Oleg Nesterov <oleg@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Jan Kara <jack@suse.cz>,
+	Paul Moore <paul@paul-moore.com>, Chen Linxuan <me@black-desk.cn>,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] proc: stop the timers file at a privileged execve()
+Message-ID: <825ff0e6-d2c0-4209-a2f7-43394650a298@p183>
+References: <20261210233538.29552-1-dennylin0707@gmail.com>
+ <20261210233538.29552-3-dennylin0707@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,66 +101,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261210233538.29552-3-dennylin0707@gmail.com>
 
-The AIDET interrupt chip implements .irq_set_type(). The callback is
-reached from irq_set_irq_type() via __irq_set_trigger(), or from
-__setup_irq() while configuring IRQF_TRIGGER_* flags. In both cases the
-IRQ core holds the raw desc->lock while calling the chip callback.
+On Thu, Dec 10, 2026 at 11:35:38PM +0000, Hungyu Lin wrote:
+>  static int proc_timers_open(struct inode *inode, struct file *file)
+>  {
+> +	u64 *exec_id __free(kfree) = NULL;
+>  	struct timers_private *tp;
+>  
+> +	exec_id = proc_exec_id_open(inode, file);
+> +	if (IS_ERR(exec_id))
+> +		return PTR_ERR(exec_id);
 
-uniphier_aidet_irq_set_type() -> uniphier_aidet_detconf_update() ->
-uniphier_aidet_reg_update() then acquires priv->lock with
-spin_lock_irqsave(). On PREEMPT_RT, spinlock_t is a sleeping lock, so
-this is an invalid wait context.
+This can (and should!) be merged into
 
-Protect the DETCONF register update with a raw spinlock. The critical
-section only performs relaxed MMIO accesses, so it is safe to keep it
-in atomic context.
-
-Fixes: 5ed34d3a4387 ("irqchip: Add UniPhier AIDET irqchip driver")
-
-Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
----
- drivers/irqchip/irq-uniphier-aidet.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/irqchip/irq-uniphier-aidet.c b/drivers/irqchip/irq-uniphier-aidet.c
-index dca3c6003539..a96221a0f23b 100644
---- a/drivers/irqchip/irq-uniphier-aidet.c
-+++ b/drivers/irqchip/irq-uniphier-aidet.c
-@@ -23,7 +23,7 @@
- struct uniphier_aidet_priv {
- 	struct irq_domain *domain;
- 	void __iomem *reg_base;
--	spinlock_t lock;
-+	raw_spinlock_t lock;
- 	u32 saved_vals[UNIPHIER_AIDET_NR_IRQS / 32];
- };
- 
-@@ -33,12 +33,12 @@ static void uniphier_aidet_reg_update(struct uniphier_aidet_priv *priv,
- 	unsigned long flags;
- 	u32 tmp;
- 
--	spin_lock_irqsave(&priv->lock, flags);
-+	raw_spin_lock_irqsave(&priv->lock, flags);
- 	tmp = readl_relaxed(priv->reg_base + reg);
- 	tmp &= ~mask;
- 	tmp |= mask & val;
- 	writel_relaxed(tmp, priv->reg_base + reg);
--	spin_unlock_irqrestore(&priv->lock, flags);
-+	raw_spin_unlock_irqrestore(&priv->lock, flags);
- }
- 
- static void uniphier_aidet_detconf_update(struct uniphier_aidet_priv *priv,
-@@ -183,7 +183,7 @@ static int uniphier_aidet_probe(struct platform_device *pdev)
- 	if (IS_ERR(priv->reg_base))
- 		return PTR_ERR(priv->reg_base);
- 
--	spin_lock_init(&priv->lock);
-+	raw_spin_lock_init(&priv->lock);
- 
- 	priv->domain = irq_domain_create_hierarchy(
- 					parent_domain, 0,
--- 
-2.43.0
-
+	u64 *exec_it __free(kfree) = proc_exec_id_open();
