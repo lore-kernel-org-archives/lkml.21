@@ -1,59 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797135233;
-	b=ByLz2GHP8/h3w7LAQvUR6QFuOktOD/1ah6cXFx1SOmSokbB/fFXwYIvd3VIShpyvdh5A
-	 jWWfdN9SYGKeu4dsz839H/4HYKuJP7f1ShMg60uvebEHyW0jnbZMNkPx7R35kNn8WYbZX
-	 L0d7e6l6F/NrtkA5k6eTumc/q2FXv1zodonJhlMlIPZ9ASmEMQdp/pMq+QnSO5wm6p5Yw
-	 jiMfCF54WQX2D8seqBhiNxvNzS6tEtU+il9iB+OxNhiHDv2dZEB7dQsq8mxLy4QUd4AQH
-	 PgqKwWqF4HURP+UmkelFEDRmvcSIsRJ5WznqM+pIwtjQ6vlwKUtW4csvOSsiZUaWmWQ==
+	t=1797135272;
+	b=W1tKXnZj+Pl0H7fDcxeSpRGrruUAR7IAcUZ8dNvMTaB3uf1iL61ZJsr6Tx7A61VKDeqZ
+	 gxHPivIXQxsYtOSLbDPWquoeUydVGjjNA3AFIf4tI9WRnPPHaYTkZ306GOPso9dKGT6wX
+	 tddW3GeXVnDg5sZgLKTyItji2//a4d6c5XBOEHTX97dTbFMRV5BsAAYEJUdp6HlqqqyKd
+	 NPMCvlZY7vx7pZkFMQh5+AZJgHT2RrM3K8MskavJO34AcE5li65U5Z4cCOE/JKpEPYzsD
+	 v2mw2kU1TyCGm3CWR4Wc0o+pmJPt8UB9IzXcIVkt87c4JccDWMDAzzHDcs9FG+ZSN9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797135233;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=d2ChN5iQqivMoH3GH6tpki+fra/hGESNNQO3yyx2PkA=;
-	b=OcHCyteEOHgKKbKjlzv8s16CcTqVCGeM4TmsLABEtjoqxJtakgz+yHwBTfuPtdHlv1rT
-	 ruR2lPUFBgub2QCc3YhKsPbusir0vfcjcToo/+5Tk2gcpz+wY+zm7g4uwjQJINNkO2QQ9
-	 hujxEyQf/81WsHGewzk+lKzklcmGYwbf2W/XyMrELEZWkUygeQXq2M7h1z2oA4nZa7ncP
-	 b+QAdPBPtA0H2L8US99E9ctqSkpepEdl4xi6g6V+WSQtckiRueu1pEcnJ97NNXWL+XV2F
-	 47sD27fG1KvL0cGcMidk3QkaKPQuRxFEJTq0gDtVwZ8lC3snFdib/VGPUJONTT8M/Gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797135272;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=YPlwkSWdbA2cKCQeDnPvXVp99dlTvZe0A9H5rKPdvig=;
+	b=VsWE3RlgrYlU9Ujwfkpr6MrH/VHHjTvacGXpD6ELsMmDmACvgeZNJmteq9dJG7PWSlTC
+	 /UaEZ+gwM/mG+o+1pcSlYZcEuMmzpJOIDROAFkoePB9tbnhZea+H98sJ+IQNiyFluFwnV
+	 f7ExucdW5i1J+OIujUXhbV0zMWAjspFrkJdc23+0yk1VBDh8+AAtltIlBjvKyXKStHxT8
+	 Jvm26f8W3QwoEwcB2moCAAfLHLOJTqzPPnuVR9/xERI/PZz2gT2Y8KNPYZx9H9OiBeAk2
+	 Ns/2CD+QIEicqfW/a4mRzm5MS9zL1Hc9DCBlrugWgAk1l+9IC8ru67543YvyTxM5Xmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AE9TbXim;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z5W70fOY;
+	arc=none smtp.remote-ip=74.125.227.132
+Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E414606A31D;
-	Sun, 13 Dec 2026 04:13:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D90EC606A31D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 04:14:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D90EC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AE9TbXim
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F6561F01562;
-	Sun, 13 Dec 2026 04:13:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797135232;
-	bh=d2ChN5iQqivMoH3GH6tpki+fra/hGESNNQO3yyx2PkA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=AE9TbXimp0bAM6D6HqrkNz8Eq6rwDt6DXDpNs0fIqy8vt7yY2E3vA9BsRpvgUCWc1
-	 xYS8xtSgfn/+06xmUWYtx09+hCmupWYE614XrXLgtRlyXVcKmKetj2Wf5kCXy4N9oA
-	 l+ijEo8B3s1vNxv+OT/dyDVnDjw7HpuC/hqmmwVF7Yc/Dv3Q6/QQZXAaBJ9+9gO8QY
-	 tfdcLP6gTzcKBnkw2THQd+t6QNVr8nWYkM17qsodcHChqFdFAOYt5uM/2bhrvV71ZJ
-	 d/QJe+HsiJXhC3+cPN0IZWb0iluzpzkc7smCRA29kJUXdGvwXxPhaP77zoIa+GeCp7
-	 tmsIglxaljRRg==
-Subject:
- Re: [PATCH net] net: amd-xgbe: clear skb after freeing on RX error path
-From: netdev-bot+sashiko@kernel.org
-To: zihengw03@163.com
-Cc: Raju.Rangoju@amd.com, PrashanthKumar.K.R@amd.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sun, 13 Dec 2026 04:13:51 +0000
-Message-ID: <179713523164.3136.9337543110155201370@kernel.org>
-In-Reply-To: <20261212040149.44311-1-zihengw03@163.com>
-References: <20261212040149.44311-1-zihengw03@163.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z5W70fOY
+Received: by mail-pj2-f4.google.com with SMTP id d9443c01a7336-2f066a193bbso24428755ad.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 20:14:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797135271; x=1797740071; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YPlwkSWdbA2cKCQeDnPvXVp99dlTvZe0A9H5rKPdvig=;
+        b=Z5W70fOYTEiTSuQ6P+M4eZ+vm6FreBO7JJjotFneoYfluIk6/BSUM86xIblhiYwBVp
+         ficNd/q+3+KMLvAG68nOleCXBdHW2mVNK8JnvbQYDLxjF59sGftoUyR7JdNMj9VWGnvb
+         15+h4p3cpflQJ8/d8Npe5Gvhn0cNxQF1P511VzXTNPfpn6HX4qNwbrh1np/FfgcrTp1f
+         tqeB4Cj8C+Um0UXhrtd1CQnHr61/vNlol/RZ52XwA1sp/3rpf2ZhetEAaKATmB1nmRRT
+         JASZCexdTZgL3S5nznpr9mrpNcCm10NA4qZT3XZMHr/B0qN/l52PZheQBbdcWWEZ9H/F
+         iKCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797135271; x=1797740071;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YPlwkSWdbA2cKCQeDnPvXVp99dlTvZe0A9H5rKPdvig=;
+        b=QsXlD1sN29y1rY1tuNgq0EYHXdYV913rJdaarmO20UQ5HaYrxCXU0IiTckBaLwuLfm
+         OjuKNcXWPaPSscseoEsb5QcCYNlSbPslvR1lbF2vs+D66sS/rzDp1LCuyteDAltESXQM
+         ScQLAARkwYOOoWpbwfjO5XsHhzAXPoFUhNjVXb8ZgTULN2CV4ABx0V273vPQa50SUADN
+         aWongYiKFLHevF0u2P24oV80XsasEO6Gti5cAOKpZ5BA6mVSOb8vDPtiDRz9WLhYPJHf
+         CZSERtC3YduPxMit4zMH6+abDInnG5Cz2U4zWTBLEkzJ4000UXhymN5ObXlZiGXdPbIZ
+         en6A==
+X-Forwarded-Encrypted: i=1; AL+hErEfxLIePUJfY1EAhBld2AGQ6ns83wWL8K1lzK2E/5j7WIlbUSixBOfrrfrq4YyOHIS4SZnGf5J85rf8Heo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8S/KYpGcCKTo2YJde9YOCa0tkbSkS5rLvFbMddIn+iKxE1KV2
+	lrMRo5UVNoW43gHy30LdDrY9fWUS86UuO0vH5lu/wkz9HrYO/7hAdnKR
+X-Gm-Gg: AZFdTZeqkwz/Ahjzl0lXFF7JH2evxrrJ0JsOwGI2BreqsLg+RDRm3ic14ZjbfqATvlG
+	NNu3336wXuiVSbbcpDdY2qOJekReNWrgo9WXFMZkNQuxOhXfBY+AOU+HMTJqjDlwCX7fjGXTaOR
+	IM7VPv+kB2ok5jC/XJ6mJnx9VNZ0idH7RNPO3J+mhUqzFnqnx1eEZgmXMofAKBK70admyr0bKSD
+	90RXxWHYB0mkOBLSZG3JZadV/RN7lkasV7/98rW2cuqs5rR3m8n0GmjH9o/fLOh8H8/Dch7H4VI
+	mFtkwuPj20WyF8brM9iqOAhgUPX33bgQZDGJb0eYlhkkhoro/mMxq6FtEG8i2bS+LU1ofXXIYA2
+	Dqvo0d+/t0ba0GTyO2Ou32EM0gP/v3Ir0k1D0Grf9K4jDzhPsRSAxB4i815BFtEpiDxcI5DXL+0
+	rVvNg2aOfrScg6PZG//1hcSYZo48UEDZzLfua+P7VsgGgehUq0GoD81GaOKK2X1rOWIkVz514Wr
+	/a2n/IAsdXjDCzea82urao7yRfDliy0DAkevTOl/cJZfWiRxqipvjBrg38zkNy8gGUFA9uxXYIA
+	j/tvW38FzPeEDYmBaoSMj9395fJNHZ+p3eJoq24ocg==
+X-Received: by 2002:a17:902:ec82:b0:2f0:41c7:9a3c with SMTP id d9443c01a7336-2f49f389176mr26769395ad.8.1797135271074;
+        Sat, 12 Dec 2026 20:14:31 -0800 (PST)
+Received: from localhost.localdomain ([61.149.15.167])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b9d175sm11120935ad.68.2026.12.12.20.14.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 20:14:30 -0800 (PST)
+From: Yifei Chu <yifeichu24@gmail.com>
+To: linux-f2fs-devel@lists.sourceforge.net
+Cc: Jaegeuk Kim <jaegeuk@kernel.org>,
+	Chao Yu <chao@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	Yifei Chu <yifeichu24@gmail.com>
+Subject: [PATCH v3] f2fs: log a failed symlink rollback
+Date: Sun, 13 Dec 2026 04:14:26 +0000
+Message-Id: <20261213041426.918348-1-yifeichu24@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261211124813.719943-1-yifeichu24@gmail.com>
+References: <20261211124813.719943-1-yifeichu24@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,163 +99,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+When page_symlink() or fscrypt_encrypt_symlink() fails, f2fs_symlink()
+takes the name back with __do_unlink().  When that fails -- cp_error,
+quota, or no orphan inode slot -- the code keeps the dentry consistent
+and deliberately leaves a broken symlink behind, but the failure itself
+is not recorded anywhere: the branch has a comment and no log.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Add an f2fs_warn() with the error, so a rollback that failed is visible
+in dmesg.  No behaviour change.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Signed-off-by: Yifei Chu <yifeichu24@gmail.com>
+---
+ fs/f2fs/namei.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-- [Medium] The `skb &&` term added to the state-save condition in
-  xgbe_rx_poll() (drivers/net/ethernet/amd/xgbe/xgbe-drv.c:2446) is not…
-- [Low] net: amd-xgbe: Fixes trailer cites 7d9ca345b508 instead of
-  23e4eef7cf56
-
---
-
-net: amd-xgbe: clear skb after freeing on RX error path
-
-This patch fixes a double free in xgbe_rx_poll(). A freed skb could be
-saved into rdata->state.skb when an errored descriptor has CONTEXT_NEXT
-set and the NAPI budget runs out. The patch clears skb after
-dev_kfree_skb() on the error path and adds an skb check to the
-state-save condition.
-
-> diff --git a/drivers/net/ethernet/amd/xgbe/xgbe-drv.c b/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
-> index 2d6d00e3689ba..8be58cff79a9b 100644
-> --- a/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
-> +++ b/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
-> @@ -2333,6 +2333,7 @@ static int xgbe_rx_poll(struct xgbe_channel *channel, int budget)
->  
->  		if (error || packet->errors) {
->  			dev_kfree_skb(skb);
-> +			skb = NULL;
->  			goto next_packet;
->  		}
->  
-> @@ -2442,7 +2443,7 @@ static int xgbe_rx_poll(struct xgbe_channel *channel, int budget)
->  	}
->  
->  	/* Check if we need to save state before leaving */
-> -	if (received && (!last || context_next)) {
-> +	if (received && skb && (!last || context_next)) {
-
-[Severity: Low]
-The Fixes tag looks like it points at the wrong commit.
-
-Commit 7d9ca345b508 ("amd-xgbe: Rework the Rx path SKB allocation")
-reworked xgbe_create_skb(). It also moved the incomplete and
-context_next initialization in front of the loop and dropped
-rdata->state.incomplete and rdata->state.context_next. It did not
-touch the if (error || packet->errors) block, and it did not add the
-state save after the loop.
-
-The parts that combine into this double free seem to come from
-23e4eef7cf56 ("amd-xgbe: Add hardware timestamp support"). That commit
-added context_next for CDA and rdata->state_saved. It also added the
-post-loop block that stores skb into rdata->state.skb when the budget
-runs out in the middle of a frame.
-
-The error branch already freed skb without clearing it at that point.
-The drain check before it tested only error and not packet->errors.
-So a stale skb could be saved across polls starting with 23e4eef7cf56.
-
-Stable uses this tag to decide how far back to apply the fix. Could you
-check whether the trailer should be:
-
-Fixes: 23e4eef7cf56 ("amd-xgbe: Add hardware timestamp support")
-
-[Severity: Medium]
-Is the extra skb check needed here? The skb = NULL assignment in the
-error path already keeps the freed pointer from being saved.
-
-The save block stores error and len as well as the skb. On restore,
-xgbe_rx_poll() also skips the memset of ring->packet_data:
-
-	if (!received && rdata->state_saved) {
-		skb = rdata->state.skb;
-		error = rdata->state.error;
-		len = rdata->state.len;
-	} else {
-		memset(packet, 0, sizeof(*packet));
-		...
-
-The restored error value drives the drain loop:
-
-	/* Earlier error, just drain the remaining data */
-	if ((!last || context_next) && error)
-		goto read_again;
-
-With the new gate, no state is saved when skb is NULL in the middle of a
-frame. The next poll then runs the memset, clears error and len, and
-parses the rest of a frame that is being dropped as if it were a new
-frame.
-
-Take the scenario from the commit message. The LD descriptor has
-packet->errors and CDA=1, and the budget runs out. With only the
-skb = NULL change, {skb=NULL, error=0} would be saved. The next poll
-would restore without the memset, so LAST and packet->errors would stay
-set and the context descriptor would be consumed as part of the errored
-frame.
-
-With the skb check, nothing is saved. After the memset, xgbe_dev_read()
-handles the CTXT descriptor like this:
-
-	if (XGMAC_GET_BITS_LE(rdesc->desc3, RX_NORMAL_DESC3, CTXT)) {
-		/* Timestamp Context Descriptor */
-		xgbe_get_rx_tstamp(packet, rdesc);
-
-		XGMAC_SET_BITS(packet->attributes, RX_PACKET_ATTRIBUTES,
-			       CONTEXT, 1);
-		XGMAC_SET_BITS(packet->attributes, RX_PACKET_ATTRIBUTES,
-			       CONTEXT_NEXT, 0);
-		return 0;
-
-LAST stays 0, so the descriptor is merged into the next frame through
-read_again. A normal descriptor never clears RX_TSTAMP.
-
-Could the next frame then be delivered with the dropped frame's hardware
-timestamp if it has no context descriptor of its own?
-
-Two other paths also leave skb NULL with error set.
-
-The first is when xgbe_create_skb() fails on the first descriptor of a
-multi-descriptor frame:
-
-	if (!skb) {
-		error = 1;
-		goto skip_data;
-	}
-
-If dev_read() then reaches a descriptor that hardware still owns, the
-loop breaks. Before this patch, {skb=NULL, error=1, len} was saved and
-the rest of the frame was drained.
-
-Now the continuation descriptors would be parsed as a new frame. That
-allocates another skb while memory is already short. The frame is then
-dropped only because the buf2_len > dma_len check trips at the LD, not
-by the intended drain.
-
-The second is the buf2_len > rdata->rx.buf.dma_len check. It can set
-error = 1 on a single-descriptor frame with CDA=1 before any skb exists.
-If the context descriptor is not ready yet, the drain state is lost in
-the same way.
-
-Saving state.skb = NULL looks safe. The restore path calls
-xgbe_create_skb() when skb is NULL, and dev_kfree_skb(NULL) does
-nothing.
-
-Would it be enough to drop this hunk and keep only the skb = NULL
-change?
-
->  		rdata = XGBE_GET_DESC_DATA(ring, ring->cur);
->  		rdata->state_saved = 1;
->  		rdata->state.skb = skb;
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212040149.44311-1-zihengw03%40163.com
+diff --git a/fs/f2fs/namei.c b/fs/f2fs/namei.c
+index aaf5d98..1c0911f 100644
+--- a/fs/f2fs/namei.c
++++ b/fs/f2fs/namei.c
+@@ -742,6 +742,8 @@ out:
+ unlink_free_inode:
+ 	ret = __do_unlink(dir, inode, &dentry->d_name);
+ 	if (ret) {
++		f2fs_warn(sbi, "%s: failed to roll back symlink (ino=%llx, err=%d)",
++			  __func__, inode->i_ino, ret);
+ 		/* Give up and leave a broken symlink. */
+ 		d_instantiate_new(dentry, inode);
+ 		goto out;
