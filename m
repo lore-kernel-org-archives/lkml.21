@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797183568;
-	b=5QWsm8XRf01kNLAWC5LC9oE9WQn1qe1totpHv07p1G5JOHuZglbBbiv1DfKxByMe6WSy
-	 dhcWidOTmmpTtadfzjmwwmP584PKN8ttzOfvpoym5zYUcsZfuvukH1mbyTiqzrXv0OjCw
-	 4ZAbwv4ciiCM6ww6KVEoW7tr8pC13X0I+O43jrrGHimlo0mOdEt/8lT+x/OZIS7TxhaAf
-	 LDXFPAyuQecuxKX0ChKzChY9QmyfwuO2vz3oSSU71ve4MKvihoIHJo67anxtvcv3Fx5LE
-	 6VQu/7k6eUjjVx/zV1FeOyfjrXUBU7qz06j9KW4R/UarJO2Nfhu3KEr5JieAm0cyVNA==
+	t=1797183584;
+	b=WDu4SS/oH80lnhxSFjdMC/TfJ2TmWq9NRsIrLS7Ag3brnCPr60h6LNUwe0ss9Pfyr5NV
+	 4GpbG0BWFU7HO3GLeg6dRWRTZ5E9s2A5C0tZMaELVrWqELpdsDm1UN/ckDb0gXhuSKvUm
+	 B5OqiltpPAHSP1cp2uQbC0Y0oDRFJmMhV2ReixgD1Nh4KeHrng83A80KurZnIZKMM8HwG
+	 vVKBxBOE68JDsH/xwWOEwPA6kGWgxsEboD12PZux06d16uUeV5SCyCkK/++dvDJhlmb/z
+	 kr64dW1dVwV1sVif0jGCXkRGtXsZdnS9TgA1ji5SlghkW33ivewcVdcxqhmzykhJpzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797183568;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797183584;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=DknK8f78U26SN9A3F95DFrzclue0SmAP7sjqOX/1gHg=;
-	b=UBVYuQRWOLtVUdMZrkdg8GoCRE/Se7zbDG19P8g0XLxmNkqB20fRm9yT36iRoqm+Ubm8
-	 Ve4RzJygO8OoZGkB0TeJDfoyMl1LFpllmnofroJ0sOQcupZjlTJ6MIhEbMOntImcBNNnF
-	 Aj+S7R4dCQj9pcpcbJuH94ENUudp+qkB0ic4TdDIHwsOekFpbFcV7e8FzNy9xnvg4ZBUY
-	 L62ZA0LYUlnrVqrXRknQWYkBbvt5ajIJqD8+EjrBwRm6/yQmAEyvHu8uOA7ZFGq2G2zXG
-	 Tsc0csHjy5MXCJ1H9SJPCMaKdFGO3JQ5pAbk4IKMUUxfqbzoTi90webqv3Wtjo1F/OA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=M2xBF9ZuO4QNSgd/7+9Viaszi5BMrJ2AMojeZ0RQPWE=;
+	b=yED0Dzfigap2lzkWiLP18y6GfV97dIQS1Oo8E1LPuPyRZG64YCghP/D9qVj9J+C4+pyH
+	 Z7geeNpHq1hoHyMZQQJAEtJofL9/+UMXLHmM/WTfi9SGM2vv52Zik7mbQk6AXZoft7xwM
+	 jsbyCOI2tF8XDwqRmQVH8Sh68jIggu4g3FIVqfgq/RRAEpqkQ5Kpziv3Sg6Q6Q5mdfdro
+	 8p8TkJof6jZAtaGTEcTzAmLeeFZH20yMe/qVGkYAV1ks+UhSkoW6pu5lJVHpP7M6i8bEx
+	 BnsZcAZR+kFnG+7QWiEqmv5MX+RZFwDt41H+pIqApWl6sRxH4NB8nQQD8ONJwOjYPeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JsRlyzNa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lp0RoWbr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17188606A327;
-	Sun, 13 Dec 2026 17:39:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF65D606A31D;
+	Sun, 13 Dec 2026 17:39:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JsRlyzNa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D2CC1F00936;
-	Sun, 13 Dec 2026 17:39:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lp0RoWbr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E1351F01562;
+	Sun, 13 Dec 2026 17:39:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797183567;
-	bh=DknK8f78U26SN9A3F95DFrzclue0SmAP7sjqOX/1gHg=;
+	s=k20260515; t=1797183583;
+	bh=M2xBF9ZuO4QNSgd/7+9Viaszi5BMrJ2AMojeZ0RQPWE=;
 	h=From:To:Cc:Subject:Date;
-	b=JsRlyzNaKZjquE7dZCORGZYrWDj51vBqhYP9stzUXUCybIYoogM/4HbqiS/Qn+62L
-	 mDY/a5VEZcu/d5dQIqqCAa5aj9jNCIZ2xRHBMyUCKRtt/rXKIEGtasH+mmVtaz/DDv
-	 8B5jjoGToq8l+PXKJ1VNzpYBUB1nwSNPl1DngDJZyxSfl/Li34BxR2ehcK956wbqll
-	 8eopbfqEG7itb6cjGpUPOF6yHfsMlDxoQBFmUmP1k86BsjhiddeKREXspsiwCLb9wd
-	 WjqD13gYll1/KmKuFjqgx8OcoNuomr7R4XFGU+/Tw1dVWKIe1DigQ1LROdFU4pClj1
-	 2xwcRwh4tB91g==
-From: Sasha Levin <sashal@kernel.org>
-To: Cristian Marussi <cristian.marussi@arm.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Lucas Tanure <tanure@linux.com>,
-	arm-scmi@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: [REGRESSION] linux-next: SCMI clocks missing on RK3576 and RK3568 since next-20261126
-Date: Sun, 13 Dec 2026 12:39:25 -0500
-Message-ID: <20261213173925.1577264-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	b=Lp0RoWbrobSHWapTBB3jDqyo2b//T17KwUZEMl9f2UEQgyZ4Nyj80mh03uOWr9Dej
+	 Bh5AgPfYoVceN7AA8B+5vP5xqJFxjPjpcKsrojRJK31J5E39ms+yTT3vl2eW5jUSzh
+	 NI+Nrk5tLrn4A+6EPuExLONb6+1JBSIBg6VqfR4E+MKpLp/fGlQi62qU/m2SbXT271
+	 mIr6TdwducK0HFwyxX3QOy65n4rzYDufLAH9QXIowQw9VHPwE8tg5LnFRM4i4zG/bq
+	 G7LVjgI9+ryfSpMVryW6K8i65lu6JM8+q33Vw1lxbJp+nKu/1wL8z+B8oRrv6fXKIA
+	 Lj+x4upoaktGg==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Peng Fan <peng.fan@nxp.com>,
+	Gyungoh Yoo <jack.yoo@maxim-ic.com>,
+	Graeme Gregory <gg@slimlogic.co.uk>,
+	Eduardo Candelaria <jedu@slimlogic.co.uk>,
+	Stephen Warren <swarren@nvidia.com>,
+	Laxman Dewangan <ldewangan@nvidia.com>,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH v3] regulator: max8907: Duplicate of_regulator_match table per device
+Date: Sun, 13 Dec 2026 17:39:28 +0000
+Message-ID: <20261213173939.3576603-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,64 +64,148 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Cristian, Sudeep,
+max8907_regulator_parse_dt() passes the static global max8907_matches
+array directly to of_regulator_match(), which populates init_data and
+of_node in place and registers a devres callback holding a pointer to
+that array.  With multiple MAX8907 instances, a second probe overwrites
+the first instance's entries and subsequent unbinds invoke of_node_put()
+twice on the same device nodes, causing reference count underflow and
+use-after-free.
 
-Since next-20261126 cpufreq does not register on two of the Rockchip
-boards in KernelCI, rk3576-rock-4d (BL31 v2.12.0) and rk3568-rock3a:
+Mark max8907_matches const and duplicate it per device with
+devm_kmemdup() before calling of_regulator_match().
 
-  cpufreq: cpufreq_policy_online: ->get() failed
-  [once per CPU]
-  cpufreq-dt cpufreq-dt: failed register driver: -19
+Fixes: ffee19091a4e ("regulator: add MAX8907 driver")
+Closes: https://sashiko.dev/#/bug/linux-295d0600-9849-4e47-802c-7e7a883167aa
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
-On the rk3568 panfrost also reports "clock rate = 0" for its SCMI clock,
-it was 594000000. next-20261125 and mainline are fine on both boards,
-and so is rk3588-rock-5b, which runs BL31 v2.15.0.
+v2 => v3:
+ - Rebase onto latest linux-next and submit individually per Mark Brown
+   (no functional change)
 
-This looks like the Amlogic report [1] again. TF-A's drivers/scmi-msg
-reports clock protocol 2.0 up to v2.13, but its CLOCK_ATTRIBUTES reply
-has no clock_enable_latency:
+ drivers/regulator/max8907-regulator.c | 57 +++++++++++----------------
+ 1 file changed, 24 insertions(+), 33 deletions(-)
 
-  #define SCMI_PROTOCOL_VERSION_CLOCK	0x20000U
-
-  struct scmi_clock_attributes_p2a {
-  	int32_t status;
-  	uint32_t attributes;
-  	char clock_name[SCMI_CLOCK_NAME_LENGTH_MAX];
-  };
-
-v2.14 reports 3.0 and has the field. With 5b07c36129e7 ("firmware: arm:
-scmi: Add centralized detection of truncated replies") a 20 byte reply
-to the 24 byte request is an error, so CLOCK_ATTRIBUTES fails for every
-clock, clk-scmi registers none of them and the consumers get a NULL clk.
-37032253839a ("firmware: arm: scmi: quirk: Allow CLOCK_ATTRIBUTES with
-missing latency") only matches "AMLOGIC", and the vendor here is:
-
-  arm-scmi arm-scmi.0.auto: SCMI Protocol v2.0 'rockchip:' Firmware version 0x0
-
-I don't have the boards, so I have not seen the "Truncated reply" line
-itself, and I can't tell what the rk3568 firmware is built from. This is
-from the KernelCI logs and the TF-A source.
-
-Without cpufreq the rock-4d takes 23 seconds instead of 7 from /init to
-the first module probes.
-
-As this is the upstream scmi-msg code, other firmware built on TF-A
-v2.13 or older should reply the same way, whatever vendor string it has.
-
-next-20261211, rk3576-rock-4d:
-https://files.kernelci.org/baseline-nfs-arm64-6b1c66d61849c4b872ff69a2/log.txt.gz
-mainline, rk3576-rock-4d:
-https://files.kernelci.org/baseline-nfs-arm64-6b1e1c961849c4b8720b1282/log.txt.gz
-next-20261211, rk3568-rock3a:
-https://files.kernelci.org/baseline-arm64-pengutronix-6b1c67381849c4b872ff6c6f/log.txt.gz
-next-20261211, rk3588-rock-5b:
-https://files.kernelci.org/baseline-nfs-arm64-6b1c66d71849c4b872ff69a5/log.txt.gz
-
-[1] https://lore.kernel.org/arm-scmi/CAJX_Q+21a1UVE1CCXEGQc4-pdgu_fu32ohxspg5h=Sw7zPdKdQ@mail.gmail.com/
-
+diff --git a/drivers/regulator/max8907-regulator.c b/drivers/regulator/max8907-regulator.c
+index fd227fd13612..7781901ed115 100644
+--- a/drivers/regulator/max8907-regulator.c
++++ b/drivers/regulator/max8907-regulator.c
+@@ -186,7 +186,7 @@ static const struct regulator_desc max8907_regulators[] = {
+ 		.driver_data = (void *)&max8907_regulators[MAX8907_##_id], \
+ 	}
+ 
+-static struct of_regulator_match max8907_matches[] = {
++static const struct of_regulator_match max8907_matches[] = {
+ 	MATCH(mbatt, MBATT),
+ 	MATCH(sd1, SD1),
+ 	MATCH(sd2, SD2),
+@@ -218,54 +218,44 @@ static struct of_regulator_match max8907_matches[] = {
+ 	MATCH(vrtc, VRTC),
+ };
+ 
+-static int max8907_regulator_parse_dt(struct platform_device *pdev)
++static struct of_regulator_match *
++max8907_regulator_parse_dt(struct platform_device *pdev)
+ {
++	struct of_regulator_match *matches;
+ 	struct device_node *np, *regulators;
+ 	int ret;
+ 
+ 	np = pdev->dev.parent->of_node;
+ 	if (!np)
+-		return 0;
++		return NULL;
+ 
+ 	regulators = of_get_child_by_name(np, "regulators");
+ 	if (!regulators) {
+ 		dev_err(&pdev->dev, "regulators node not found\n");
+-		return -EINVAL;
++		return ERR_PTR(-EINVAL);
+ 	}
+ 
+-	ret = of_regulator_match(&pdev->dev, regulators, max8907_matches,
++	matches = devm_kmemdup(&pdev->dev, max8907_matches,
++			       sizeof(max8907_matches), GFP_KERNEL);
++	if (!matches) {
++		of_node_put(regulators);
++		return ERR_PTR(-ENOMEM);
++	}
++
++	ret = of_regulator_match(&pdev->dev, regulators, matches,
+ 				 ARRAY_SIZE(max8907_matches));
+ 	of_node_put(regulators);
+ 	if (ret < 0) {
+ 		dev_err(&pdev->dev, "Error parsing regulator init data: %d\n",
+ 			ret);
+-		return ret;
++		return ERR_PTR(ret);
+ 	}
+ 
+-	return 0;
+-}
+-
+-static inline struct regulator_init_data *match_init_data(int index)
+-{
+-	return max8907_matches[index].init_data;
+-}
+-
+-static inline struct device_node *match_of_node(int index)
+-{
+-	return max8907_matches[index].of_node;
++	return matches;
+ }
+ #else
+-static int max8907_regulator_parse_dt(struct platform_device *pdev)
+-{
+-	return 0;
+-}
+-
+-static inline struct regulator_init_data *match_init_data(int index)
+-{
+-	return NULL;
+-}
+-
+-static inline struct device_node *match_of_node(int index)
++static struct of_regulator_match *
++max8907_regulator_parse_dt(struct platform_device *pdev)
+ {
+ 	return NULL;
+ }
+@@ -280,12 +270,13 @@ static int max8907_regulator_probe(struct platform_device *pdev)
+ 	unsigned int val;
+ 	int i;
+ 	struct regulator_config config = {};
++	struct of_regulator_match *matches;
+ 	struct regulator_init_data *idata;
+ 	const char *mbatt_rail_name = NULL;
+ 
+-	ret = max8907_regulator_parse_dt(pdev);
+-	if (ret)
+-		return ret;
++	matches = max8907_regulator_parse_dt(pdev);
++	if (IS_ERR(matches))
++		return PTR_ERR(matches);
+ 
+ 	pmic = devm_kzalloc_obj(&pdev->dev, *pmic);
+ 	if (!pmic)
+@@ -315,11 +306,11 @@ static int max8907_regulator_probe(struct platform_device *pdev)
+ 		if (pdata)
+ 			idata = pdata->init_data[i];
+ 		else
+-			idata = match_init_data(i);
++			idata = matches ? matches[i].init_data : NULL;
+ 		config.init_data = idata;
+ 		config.driver_data = pmic;
+ 		config.regmap = max8907->regmap_gen;
+-		config.of_node = match_of_node(i);
++		config.of_node = matches ? matches[i].of_node : NULL;
+ 
+ 		switch (pmic->desc[i].id) {
+ 		case MAX8907_MBATT:
 -- 
-Thanks,
-Sasha
+2.56.1.987.g2ec0ab4260-goog
+
