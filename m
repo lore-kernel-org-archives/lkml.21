@@ -1,74 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797200292;
-	b=JaHDrKNi424xA4YoocMqMuXcyFgc1/DFZLOUW9iA7lv2gXk0zmt9HwNhfsh6r/xHRzii
-	 neTGEEGNP3O5INpri7//UpC8sQlhSWSvaXB06CNBuvZzSiZOnnvoilXWFpJCfl7g4+ArE
-	 JJtHx+eF+z9u51vI4/FbeTV/kUik9TqxwDW+ZkOVAIkR3NfCGdBvpCnMz52b5n68W96Ke
-	 WDFf2oUYy7xZYShi+cgM6RdrXBzA+EedA29hrSgf6rZoWJ+ob28O8c9pdQ2jUNKtm1S21
-	 m299eYtmOffg5gpdIBEAOT5TzXAesS3OEjsokaDPrqq/Gr2jkiLRmKAhas9dUi7UIRA==
+	t=1797200321;
+	b=MuHwoPvSSLtXe7wOaVoaOLNbQxt5d/HoyONaqXJk+c4dK4uLYtn6uMjk8hHn8FO38XLa
+	 1EurfULQyob0XOvHQ+z/sPnytsl+KIko1RRi64Fqymz47PzqsZKVtcD+IiDf5I1NUZ6mZ
+	 +FU5N+Sg4xBSZrSFz5zcOJ5s5tLbnv/rJxQ2CwRjGJM6jBiIVzlPmmjShtq05QAf96y3E
+	 0t/0meFPHDr1NCWwCaSMQY54c9i48ugkh6OibJqUDlvxgNn41z1EIqzDEdGHI6AH4PEIN
+	 j1L/Yeho2Qh2vr4ZqvCh8zMBUS+mt5+kbpO0uZ0RZx38eNHP6uDEzLii8w9LD/Nlp0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797200292;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:CC:
-	 Subject:In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=GhWXoX+UPZD0FkgzQB/FI3HgjDJNA6BET1a2dHft5k4=;
-	b=tTPwNqb6T41e/1DplErcFQf5IN7KeNfo0xravt9Jf/vOwEn3k34Nk0gMEgqXAaYmN52y
-	 gW79REihBFW3hm5oMzuVKlnq/jy33ho2OwQoNfzjfEN5Xm2seD7fgk1BzVwmub5vkRe1Q
-	 zOxhQwl1u1Q/y1G2BQjCZ9j65A0gMEROMkvYp7+lUxknURYUcRp2ukp8mGZkI5kQKNTdF
-	 CKVJXw5bvbpZDcvCvXNvz+YPibw58XU2L8PfKQJ/f/gO3VxuF6aJOGulVRw2mMyq3qWT/
-	 /OwbLYmZEqXREFFpOkeogMJv6IDEAizHOeXQXA4FoD5FNewhcabSwVT2mgl4GFLuEgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797200321;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=9VpHa2HR+Au9Hpb6BfpYMp1rgkOvvNIoPET52Py6l7E=;
+	b=gKidDBGVbXMa1GXEiZOgN7LubA38pfVSBlxj2BLcY1xgUP82RSIhGQdfHQ5MpWnyBfpL
+	 xy+iuFHmiduVL0HyXcCR/mWeZaR5E+rwTu2w+6GZAhFDhdGyjSOXo/3Mqsz+sa2feKGEl
+	 Wv16y+7vwmbGpLlAaE4ymaM0KBMzx+7TZ8ogtyDWEuJKOGfYQ6D/mZU8OR8yfnbNHDJHA
+	 Q0uFuNQfQdSOvtiY1tsTM4x8Se45rvGhzj8c661Gx/NLljoXB2B21SWa9bf3r/e8RXjBe
+	 TwVWVlHrtLuo3zccL2mZ5R7ixt15Sn7R66zv45RxVgBQEpt8tXzOqcCCqonoFfPKuIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=eesu2Elp;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.161.71
+Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24880606A329
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:18:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24880606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=eesu2Elp
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id D2F78240101
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 23:18:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1797200282;
-	bh=GhWXoX+UPZD0FkgzQB/FI3HgjDJNA6BET1a2dHft5k4=;
-	h=Date:From:To:CC:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:From;
-	b=eesu2ElpfOMaL1SIJ3aeIGwVaTzyNzNyMnfAueEDdSnCwfXohHJZRjQALkIgvIzqn
-	 ONCIDwJ4NaVjCy42i6tiNorArlOnvKxcaamBA7gS3hkbDCJihf77e4JfRjhMcKQ0Jz
-	 f5VkHXkcUH3I78pfl12BJdeScB0LM1QfoWOgIg0CzVYCtWeJ7dX0JTijINXb5s5f7u
-	 3Wl6V01nLjMkZnlXQb/1uJ8HTWnP1T8BRg8ahMQmLLsr58H91Vy/ij2t7XDeUcAbXm
-	 jci9ILwrVwMNmBSE+d6q1ytVUtJXwIsS/WIdQVXi4xjH4fnr2Uxv/j9iPHpJOORU+U
-	 p5BOXtSaCV8qA==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jnd3q59Ltz6v4D;
-	Sun, 13 Dec 2026 23:17:59 +0100 (CET)
-Date: Sun, 13 Dec 2026 22:18:01 +0000
-From: Tobias Laas <tobias.laas@posteo.de>
-To: David Laight <david.laight.linux@gmail.com>
-CC: Baolu Lu <baolu.lu@linux.intel.com>, Laurence Oberman <loberman@redhat.com>,
- linux-block@vger.kernel.org, linux-ide@vger.kernel.org,
- iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
- sashiko-reviews@lists.linux.dev, Johnathan Chan <johnathanc@novasilicon.dev>,
- =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?= <70sp@protonmail.com>,
- Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu <baolu.lu@linux.dev>,
- Bart Van Assche <bvanassche@acm.org>, Jason Gunthorpe <jgg@ziepe.ca>,
- Joerg Roedel <joro@8bytes.org>, Damien Le Moal <dlemoal@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, David Woodhouse <dwmw2@infradead.org>,
- Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>,
- Aigeus <info@aigeus.net>, regressions@lists.linux.dev
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v4=5D_iommu/vt-d=3A_Disable_superpages_?=
- =?US-ASCII?Q?on_Haswell_when_integrated_graphics_is_enabled?=
-In-Reply-To: <20261213103130.4117b1ae@pumpkin>
-References: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de> <sashiko-outbox-256317@kernel.org> <E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de> <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com> <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de> <c42933be-35b5-4621-9981-a32dcb544230@linux.intel.com> <20261213103130.4117b1ae@pumpkin>
-Message-ID: <0F1E398F-1347-4554-B354-768F696F8FA3@posteo.de>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ED14606A31D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:18:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ED14606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-6f4d828b9eeso1665060eaf.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:18:41 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797200320; x=1797805120;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9VpHa2HR+Au9Hpb6BfpYMp1rgkOvvNIoPET52Py6l7E=;
+        b=hVUvy0P0fv8Azfi+iP0gLNierz7WQrBVCaqwWuOJYhV6zbZxk+e0EOUM7N3Q7z4gq3
+         5sGT7/1q3YyUmsSAQ0+damIp/XVjuX/L8/vib+2KW7MN39I5nXyVHHl7FCbgnenLh2A0
+         THmunmpZxCW6nj1bSeJARcJfBBS+tiG8f66vHQLWt3LOF+hEzpdRPQ3unIr/ahbSKCPy
+         NS2nP+tFBsDsMQ9+A1XrsA369iVGu3FB59Lu+NIxJLPqweNqJTgvbz/mkbcrXQVIiQZS
+         INfr9kfUUipkfa/AlUWy9bOWBc7jND8blF76KwzFP6IkifYkQNI8Os62Bek7HwZV3l15
+         YtXg==
+X-Forwarded-Encrypted: i=1; AL+hErESHLuZTpgaUmoeuYfd9lhoN0Qa8TL/66OBUkcjaJLFT5k6rB5H4pC2BjgBFjOZUUde2psPiPvTCO/wSow=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+3QS/jogVp9058gNO8zgQnl/v5D8hGP+QtzLGjvZ71ZQOD1GAv
+	AL/tqY70r4LoimkDfmYSpLEpZ2hJ8cUqmvQjFlpPWWj6tqh0l43hHMc86ByyMNbK9cAiX5DdDRe
+	5q+z+0/vFF893bbZ8L7TMIhOOgidaIjWSJe8y/JbvrTVW2JqiT9brl85qJvE=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,278 +58,301 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+X-Received: by 2002:a05:6820:1386:b0:71b:cf3b:b029 with SMTP id
+ 006d021491bc7-71c5fbf0a46mr5311466eaf.33.1797200320397; Sun, 13 Dec 2026
+ 14:18:40 -0800 (PST)
+Date: Sun, 13 Dec 2026 14:18:40 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b1f19c0.77af066b.f53e0.01ba.GAE@google.com>
+Subject: [syzbot] [usb?] KASAN: slab-use-after-free Read in composite_setup
+From: syzbot <syzbot+87802e8946bb3ca6c325@syzkaller.appspotmail.com>
+To: balbi@ti.com, bigeasy@linutronix.de, gregkh@linuxfoundation.org, 
+	igor.skalkin@oss.qualcomm.com, linux-kernel@vger.kernel.org, 
+	linux-usb@vger.kernel.org, misha.zubenko.01@yandex.ru, nkapron@google.com, 
+	stern@rowland.harvard.edu, syzkaller-bugs@googlegroups.com, 
+	wangjinchao600@gmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-Am 13=2E12=2E2026 11:31 schrieb David Laight:
-> On Sun, 13 Dec 2026 16:20:47 +0800
-> Baolu Lu <baolu=2Elu@linux=2Eintel=2Ecom> wrote:
->=20
->> On 12/10/2026 4:00 PM, Tobias Laas wrote:
->> > Intel Haswell client processors have two DMAR units, one for the
->> > integrated graphics (dmar0) and one for all other devices (dmar1)=2E =
-While
->> > the latter supports superpages, they must be disabled when the integr=
-ated
->> > graphics is enabled to avoid DMAR faults=2E According to section 3=2E=
-1 of
->> > volume 1 of the Intel Haswell client datasheets (328897-010, 328901-0=
-06
->> > and 329001-007), the BIOS is required to disable superpages in this c=
-ase,
->> > but unfortunately some implementations fail to do so=2E
->> >
->> > This can result in DMAR faults such as:
->> > DMAR: DRHD: handling fault status reg 3
->> > DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f=2E2] fault add=
-r
->> > 0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
->> >
->> > Before v6=2E13-rc1, the superpage level used was the smallest common
->> > denominator across all DMAR units=2E Since the Haswell graphics DMAR =
-unit
->> > reports SLLPS =3D 0, superpages were not used when the integrated gra=
-phics
->> > was enabled=2E In this case, the BIOS exposes two DMAR units; it only
->> > exposes one DMAR unit when integrated graphics is disabled=2E
->> >
->> > Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
->> > changed this by determining the supported superpage level independent=
-ly
->> > for each DMAR unit=2E So the non-graphics DMAR unit can now use super=
-page
->> > mappings even though the graphics DMAR unit does not support them,
->> > resulting in the faults described above=2E
->> >
->> > Various non-graphics devices can trigger these when intel_iommu=3Don,
->> > including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM gues=
-t,
->> > an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f=2E=
-2)=2E
->> >
->> > The issue is more easily triggered with commit 9b8b84879d4a ("block:
->> > Increase BLK_DEF_MAX_SECTORS_CAP") 6=2E17-rc1, which increased the de=
-fault
->> > max_sectors limit from 2560 to 8192=2E Since a superpage mapping can =
-be used
->> > for I/O requests when max_sectors =E2=89=A5 4089, this change uncover=
-s the problem
->> > on my system: the kernel fails to mount the rootfs (XFS) on a SATA SS=
-D
->> > connected to the Intel AHCI controller due to DMAR faults=2E
->> >
->> > The issue can also be reproduced with the following commands:
->> > echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
->> >                                                  # v6=2E17-rc1
->> > echo 64 > /proc/sys/vm/nr_hugepages
->> > fio --name=3Dsp --filename=3D/dev/sda --direct=3D1 --readonly \
->> >      --rw=3Dread --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 --ioengin=
-e=3Dlibaio \
->> >      --runtime=3D30 --time_based
->> >
->> > Since booting with intel_iommu=3Don,sp_off avoids the problem, disabl=
-e
->> > superpages early during boot with a PCI class fixup when a Haswell
->> > integrated graphics device is present (using INTEL_HSW_IDS from
->> > include/drm/intel/pciids=2Eh )=2E
->> >
->> > The issue appears to be limited to Haswell client processors: earlier
->> > Intel Core generations do not support superpages in their IOMMUs, whi=
-le
->> > both DMAR units support superpages starting with Broadwell=2E
->> >
->> > Tested on an ASRock H97M Pro4 mainboard (BIOS P2=2E30) with an Intel =
-Core
->> > i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q)=2E
->> >
->> > Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
->> > Reported-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
->> > Closes: https://lore=2Ekernel=2Eorg/20260929151832=2E80069-1-johnatha=
-nc@novasilicon=2Edev
->> > Reported-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
->> > Reported-by: Aigeus <info@aigeus=2Enet>
->> > Closes: https://lore=2Ekernel=2Eorg/56ce85d5-e0b9-407c-9a86-708111a8a=
-509@linux=2Eintel=2Ecom
->> > Reported-by: Tobias Laas <tobias=2Elaas@posteo=2Ede>
->> > Closes: https://lore=2Ekernel=2Eorg/5ad27a97aafbc08a8702d5b90d09cd59@=
-posteo=2Ede
->> > Suggested-by: Bart Van Assche <bvanassche@acm=2Eorg>
->> > Suggested-by: Laurence Oberman <loberman@redhat=2Ecom>
->> > Link: https://askubuntu=2Ecom/q/1565093
->> > Link: https://bugzilla=2Ekernel=2Eorg/show_bug=2Ecgi?id=3D220693
->> > Link: https://bugzilla=2Ekernel=2Eorg/show_bug=2Ecgi?id=3D221545
->> > Link: https://bugs=2Edebian=2Eorg/1112627
->> > Link: https://github=2Ecom/omacom/omarchy/issues/12550
->> > Assisted-by: LLM
->> > Signed-off-by: Tobias Laas <tobias=2Elaas@posteo=2Ede>
->> > Co-developed-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
->> > Signed-off-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
->> > Co-developed-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
->> > Signed-off-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
->> > Reviewed-by: Laurence Oberman <loberman@redhat=2Ecom>
->> > Cc: stable@vger=2Ekernel=2Eorg
->>=20
->> I would like to express my sincere thanks to everyone who helped report=
-,
->> test, root-cause, and ultimately put together this fix=2E Great team
->> effort across the community!
->>=20
->> > ---
->> > Changes in v4:
->> > - Resending because my email client broke the lines incorrectly
->> > Changes in v3:
->> > - Minor update of the loop to only call risky_device when there is a =
-match
->> >    to avoid warnings for devices where the quirk does not apply
->> >    (identified by Sashiko AI review)
->> > Changes in v2:
->> > - Fixed a logical error in the description identified by Sashiko AI r=
-eview
->> > - Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
->> >    DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
->> >    include/drm/intel/pciids=2Eh as suggested by Sashiko AI review
->> > ---
->> >   drivers/iommu/intel/iommu=2Ec | 29 +++++++++++++++++++++++++++++
->> >   1 file changed, 29 insertions(+)
->> >
->> > diff --git a/drivers/iommu/intel/iommu=2Ec b/drivers/iommu/intel/iomm=
-u=2Ec
->> > index 5a2e705a2f2e=2E=2E4121656cb269 100644
->> > --- a/drivers/iommu/intel/iommu=2Ec
->> > +++ b/drivers/iommu/intel/iommu=2Ec
->> > @@ -23,6 +23,7 @@
->> >   #include <linux/syscore_ops=2Eh>
->> >   #include <linux/tboot=2Eh>
->> >   #include <uapi/linux/iommufd=2Eh>
->> > +#include <drm/intel/pciids=2Eh>
->> >
->> >   #include "iommu=2Eh"
->> >   #include "=2E=2E/dma-iommu=2Eh"
->> > @@ -4143,6 +4144,34 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, =
-0x2e30, quirk_iommu_rwbf);
->> >   DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40, quirk_iommu_r=
-wbf);
->> >   DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90, quirk_iommu_r=
-wbf);
->> >
->> > +#define INTEL_DEV_ID(_id, =2E=2E=2E) (_id)
->> > +static const unsigned short intel_haswell_igfx_dev_ids[] =3D {
->> > +	INTEL_HSW_IDS(INTEL_DEV_ID)
->> > +};
->> > +
->> > +static void quirk_iommu_no_superpage(struct pci_dev *dev)
->> > +{
->> > +	int i;
->> > +	/*
->> > +	 * Haswell requires superpages to be disabled when integrated
->> > +	 * graphics is enabled
->> > +	 */
->> > +	for (i =3D 0; (i < ARRAY_SIZE(intel_haswell_igfx_dev_ids))
->> > +		    && (intel_iommu_superpage !=3D 0); i++) {
->> > +		if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
->> > +			if (risky_device(dev))
->> > +				return;
->> > +
->> > +			pci_info(dev, "Disabling IOMMU superpages\n");
->> > +			intel_iommu_superpage =3D 0;
->> > +			break;
->> > +		}
->> > +	}
->>=20
->> One minor suggestion: could we return early if
->> "intel_iommu_superpage =3D=3D 0"? For example:
->>=20
->> diff --git a/drivers/iommu/intel/iommu=2Ec b/drivers/iommu/intel/iommu=
-=2Ec
->> index 4121656cb269=2E=2E2b9e6351d56f 100644
->> --- a/drivers/iommu/intel/iommu=2Ec
->> +++ b/drivers/iommu/intel/iommu=2Ec
->> @@ -4152,12 +4152,15 @@ static const unsigned short
->> intel_haswell_igfx_dev_ids[] =3D {
->>   static void quirk_iommu_no_superpage(struct pci_dev *dev)
->>   {
->>          int i;
->> +
->> +       if (!intel_iommu_superpage)
->> +               return;
->> +
->>          /*
->>           * Haswell requires superpages to be disabled when integrated
->>           * graphics is enabled
->>           */
->> -       for (i =3D 0; (i < ARRAY_SIZE(intel_haswell_igfx_dev_ids))
->> -                   && (intel_iommu_superpage !=3D 0); i++) {
->> +       for (i =3D 0; i < ARRAY_SIZE(intel_haswell_igfx_dev_ids); i++) =
-{
->>                  if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) =
-{
-> 	&&
->>                          if (risky_device(dev))
->>                                  return;
->>=20
->> > +}
->> > +
->> > +DECLARE_PCI_FIXUP_CLASS_HEADER(PCI_VENDOR_ID_INTEL,
->> > +	PCI_ANY_ID, PCI_BASE_CLASS_DISPLAY, 16, quirk_iommu_no_superpage);
->> > +
->> >   #define GGC 0x52
->> >   #define GGC_MEMORY_SIZE_MASK	(0xf << 8)
->> >   #define GGC_MEMORY_SIZE_NONE	(0x0 << 8)
-Hi David, hi Baolu,
+Hello,
 
-of course I can move the early return for intel_iommu_superpage =3D=3D 0 f=
-rom the for-loop condition to a separate if statement before the loop for b=
-etter readability=2E
+syzbot found the following issue on:
 
-But before sending out a v5, I would like to understand David's comment: w=
-hat is the motivation for merging both if statements? To be honest, I don't=
- see how this improves the code, because I would still need an extra if sta=
-tement to set intel_iommu_superpage =3D 0 when dev->device =3D=3D intel_has=
-well_igfx_dev_ids[i] && !risky_device(dev) =2E
+HEAD commit:    c7e6e95444f8 Merge tag 'ksmbd-for-7.4-rc7' of git://git.ke..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=120f0bea580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=7bf37511ce654f4a
+dashboard link: https://syzkaller.appspot.com/bug?extid=87802e8946bb3ca6c325
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=15045e23580000
 
-For comparison, the suggested approach would look like this:
-for (i =3D 0; i < ARRAY_SIZE(intel_haswell_igfx_dev_ids); i++) {
-        if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i] && risky_devi=
-ce(dev))
-                return;
+The issue was bisected by AI to:
 
-        if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
-                pci_info(dev, "Disabling IOMMU superpages\n");
-                intel_iommu_superpage =3D 0;
-                break;
-        }
-}
+commit 88af8bbe4ef781031ad3370847553f3b42ba0076
+Author: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Date:   Sun Dec 23 20:10:24 2012 +0000
 
-compared to the original approach
+    usb: gadget: the start of the configfs interface
 
-for (i =3D 0; i < ARRAY_SIZE(intel_haswell_igfx_dev_ids); i++) {
-        if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
-                if (risky_device(dev))
-                        return;
+reasoning:      https://syzkaller.appspot.com/ai_job?id=43554a52-8786-49c2-8d21-a1466de47fca
 
-                pci_info(dev, "Disabling IOMMU superpages\n");
-                intel_iommu_superpage =3D 0;
-                break;
-        }
-}
+AI-generated root cause summary:
+In the USB gadget configfs driver, usb_string_copy() allocates 127-byte
+(kmalloc-128) buffers for language/configuration strings (manufacturer, product,
+serialnumber, configuration), and configfs_composite_bind() attaches them via
+usb_gstrings_attach(), which stores raw char * pointers in cdev->gstrings
+without copying the string data or taking configfs item references. Because
+gadget_language_drop() and gadget_config_name_strings_drop() allow userspace to
+remove these configfs directories while the gadget is bound,
+gadget_language_attr_release() and gadget_config_name_attr_release() kfree() the
+string buffers without synchronizing with or detaching them from cdev->gstrings.
+Subsequent USB string descriptor requests via configfs_composite_setup() ->
+composite_setup() -> get_string() -> usb_gadget_get_string() pass the dangling
+s->s pointer to strlen(), causing a slab-use-after-free.
 
->> If you respin this as v5, could you also address the findings from
->> "=2E/scripts/checkpatch=2Epl --strict"?
-Okay, if I understand correctly I should remove "Assisted-by: LLM"=2E
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=87802e8946bb3ca6c325
 
-Regarding the checkpatch=2Epl warning about a too long line in the commit =
-description: I believe this is a false positive=2E The following line is 74=
- columns long, which is within the 75 column limit documented at https://do=
-cs=2Ekernel=2Eorg/process/submitting-patches=2Ehtml :
-for I/O requests when max_sectors =E2=89=A5 4089, this change uncovers the=
- problem
-However, checkpatch=2Epl seems to count =E2=89=A5 as 3 columns, presumably=
- because it is 3 bytes long in UTF-8 encoding=2E
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+87802e8946bb3ca6c325@syzkaller.appspotmail.com
 
-Best regards,
-Tobias Laas
->>=20
->> Thanks,
->> baolu
->> 
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 88af8bbe4ef7 ("usb: gadget: the start of the configfs interface")
+
+==================================================================
+BUG: KASAN: slab-use-after-free in strlen+0x85/0xa0 lib/string.c:402
+Read of size 1 at addr ffff888022bfc200 by task syz-executor335/6033
+
+CPU: 1 UID: 0 PID: 6033 Comm: syz-executor335 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
+Call Trace:
+ <IRQ>
+ __dump_stack lib/dump_stack.c:94 [inline]
+ dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
+ print_address_description mm/kasan/report.c:378 [inline]
+ print_report+0x13d/0x4b0 mm/kasan/report.c:482
+ kasan_report+0xdf/0x1c0 mm/kasan/report.c:595
+ strlen+0x85/0xa0 lib/string.c:402
+ __fortify_strlen include/linux/fortify-string.h:218 [inline]
+ usb_gadget_get_string+0x10c/0x380 drivers/usb/gadget/usbstring.c:58
+ lookup_string drivers/usb/gadget/composite.c:1238 [inline]
+ get_string drivers/usb/gadget/composite.c:1315 [inline]
+ composite_setup+0x5f90/0x9290 drivers/usb/gadget/composite.c:1846
+ configfs_composite_setup+0xfb/0x130 drivers/usb/gadget/configfs.c:1878
+ dummy_timer+0x20a0/0x3840 drivers/usb/gadget/udc/dummy_hcd.c:1983
+ __run_hrtimer kernel/time/hrtimer.c:2079 [inline]
+ __hrtimer_run_queues+0x448/0x9a0 kernel/time/hrtimer.c:2136
+ hrtimer_run_softirq+0x1ca/0x360 kernel/time/hrtimer.c:2153
+ handle_softirqs+0x216/0xa20 kernel/softirq.c:669
+ __do_softirq kernel/softirq.c:703 [inline]
+ invoke_softirq kernel/softirq.c:542 [inline]
+ __irq_exit_rcu+0x178/0x220 kernel/softirq.c:786
+ irq_exit_rcu+0x9/0x30 kernel/softirq.c:809
+ instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1062 [inline]
+ sysvec_apic_timer_interrupt+0xa3/0xc0 arch/x86/kernel/apic/apic.c:1062
+ </IRQ>
+ <TASK>
+ asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
+RIP: 0010:__raw_spin_unlock_irqrestore include/linux/spinlock_api_smp.h:211 [inline]
+RIP: 0010:_raw_spin_unlock_irqrestore+0x31/0x80 kernel/locking/spinlock.c:221
+Code: f5 53 48 8b 74 24 10 48 89 fb 48 83 c7 18 e8 a6 c7 f0 f5 48 89 df e8 2e 1e f1 f5 f7 c5 00 02 00 00 75 23 9c 58 f6 c4 02 75 37 <bf> 01 00 00 00 e8 45 d1 df f5 65 48 83 3d e4 38 c4 09 00 74 16 5b
+RSP: 0018:ffffc9000387f8f0 EFLAGS: 00000246
+RAX: 0000000000000002 RBX: ffff88802a5f0000 RCX: 0000000000000000
+RDX: 0000000000000001 RSI: ffffffff8e630d78 RDI: ffffffff8c836b80
+RBP: 0000000000000246 R08: 0000000000000001 R09: 0000000000000000
+R10: 0000000000000001 R11: 0000000000000000 R12: 0000000080000000
+R13: ffff88802b650480 R14: 0000000000000000 R15: ffff88802b650400
+ spin_unlock_irqrestore include/linux/spinlock.h:425 [inline]
+ dummy_urb_enqueue+0x56c/0x8b0 drivers/usb/gadget/udc/dummy_hcd.c:1369
+ usb_hcd_submit_urb+0x268/0x2140 drivers/usb/core/hcd.c:1542
+ usb_submit_urb+0x827/0x19b0 drivers/usb/core/urb.c:594
+ usbfs_start_wait_urb+0x127/0x3d0 drivers/usb/core/devio.c:1149
+ do_proc_control+0xa66/0xe50 drivers/usb/core/devio.c:1223
+ proc_control drivers/usb/core/devio.c:1280 [inline]
+ usbdev_do_ioctl drivers/usb/core/devio.c:2648 [inline]
+ usbdev_ioctl+0x2941/0x3b40 drivers/usb/core/devio.c:2829
+ vfs_ioctl fs/ioctl.c:52 [inline]
+ __do_sys_ioctl fs/ioctl.c:598 [inline]
+ __se_sys_ioctl fs/ioctl.c:584 [inline]
+ __x64_sys_ioctl+0x18e/0x210 fs/ioctl.c:584
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7fd8149f7aab
+Code: 00 48 89 44 24 18 31 c0 48 8d 44 24 60 c7 04 24 10 00 00 00 48 89 44 24 08 48 8d 44 24 20 48 89 44 24 10 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1c 48 8b 44 24 18 64 48 2b 04 25 28 00 00
+RSP: 002b:00007fff057b6420 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+RAX: ffffffffffffffda RBX: 0000000000000003 RCX: 00007fd8149f7aab
+RDX: 00007fff057b6690 RSI: 00000000c0185500 RDI: 0000000000000003
+RBP: 00000000c0185500 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 00007fff057b6690
+R13: 00007fff057b66d0 R14: 0000000000000003 R15: 0000000000000003
+ </TASK>
+
+Allocated by task 6033:
+ kasan_save_stack+0x30/0x50 mm/kasan/common.c:57
+ kasan_save_track+0x14/0x40 mm/kasan/common.c:79
+ poison_kmalloc_redzone mm/kasan/common.c:412 [inline]
+ __kasan_kmalloc+0xaa/0xb0 mm/kasan/common.c:429
+ kasan_kmalloc include/linux/kasan.h:267 [inline]
+ __kmalloc_cache_noprof+0x2f8/0x6d0 mm/slub.c:5680
+ _kmalloc_noprof include/linux/slab.h:991 [inline]
+ _kzalloc_noprof include/linux/slab.h:1312 [inline]
+ usb_string_copy+0x14b/0x1b0 drivers/usb/gadget/configfs.c:128
+ gadget_language_manufacturer_store+0x22/0x60 drivers/usb/gadget/configfs.c:779
+ flush_write_buffer fs/configfs/file.c:207 [inline]
+ configfs_write_iter+0x302/0x4e0 fs/configfs/file.c:229
+ new_sync_write fs/read_write.c:575 [inline]
+ vfs_write+0x6af/0x1040 fs/read_write.c:667
+ ksys_write+0x12a/0x250 fs/read_write.c:719
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Freed by task 6033:
+ kasan_save_stack+0x30/0x50 mm/kasan/common.c:57
+ kasan_save_track+0x14/0x40 mm/kasan/common.c:79
+ kasan_save_free_info+0x3b/0x60 mm/kasan/generic.c:599
+ poison_slab_object mm/kasan/common.c:267 [inline]
+ __kasan_slab_free+0x73/0x90 mm/kasan/common.c:299
+ kasan_slab_free include/linux/kasan.h:239 [inline]
+ slab_free_hook mm/slub.c:2780 [inline]
+ slab_free mm/slub.c:6637 [inline]
+ kfree+0x22d/0x6d0 mm/slub.c:6930
+ gadget_language_attr_release+0x42/0x220 drivers/usb/gadget/configfs.c:794
+ config_item_cleanup+0x146/0x240 fs/configfs/item.c:128
+ config_item_release fs/configfs/item.c:137 [inline]
+ kref_put include/linux/kref.h:65 [inline]
+ config_item_put fs/configfs/item.c:149 [inline]
+ config_item_put+0x93/0xb0 fs/configfs/item.c:146
+ configfs_rmdir+0x5e3/0x950 fs/configfs/dir.c:1580
+ vfs_rmdir fs/namei.c:5533 [inline]
+ vfs_rmdir+0x328/0x8e0 fs/namei.c:5506
+ filename_rmdir+0x31a/0x610 fs/namei.c:5590
+ __do_sys_rmdir fs/namei.c:5613 [inline]
+ __se_sys_rmdir fs/namei.c:5610 [inline]
+ __x64_sys_rmdir+0x46/0x70 fs/namei.c:5610
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+The buggy address belongs to the object at ffff888022bfc200
+ which belongs to the cache kmalloc-128 of size 128
+The buggy address is located 0 bytes inside of
+ freed 128-byte region [ffff888022bfc200, ffff888022bfc280)
+
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x22bfc
+flags: 0xfff00000000000(node=0|zone=1|lastcpupid=0x7ff)
+page_type: f5(slab)
+raw: 00fff00000000000 ffff88813ff11a00 dead000000000100 dead000000000122
+raw: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
+page dumped because: kasan: bad access detected
+page_owner tracks the page as allocated
+page last allocated via order 0, migratetype Unmovable, gfp_mask 0xd2cc0(GFP_KERNEL|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 65, tgid 65 (kworker/u8:4), ts 4199934943
+ set_page_owner include/linux/page_owner.h:33 [inline]
+ post_alloc_hook+0xfd/0x120 mm/page_alloc.c:1873
+ prep_new_page mm/page_alloc.c:1881 [inline]
+ get_page_from_freelist+0xdae/0x2c80 mm/page_alloc.c:3963
+ __alloc_frozen_pages_noprof+0x2ad/0x31e0 mm/page_alloc.c:5505
+ alloc_slab_page mm/slub.c:3384 [inline]
+ allocate_slab mm/slub.c:3499 [inline]
+ new_slab+0xb1/0x6d0 mm/slub.c:3550
+ refill_objects+0xe3/0x410 mm/slub.c:7554
+ refill_sheaf mm/slub.c:2917 [inline]
+ __pcs_replace_empty_main+0x35e/0x650 mm/slub.c:4811
+ alloc_from_pcs mm/slub.c:4887 [inline]
+ slab_alloc_node mm/slub.c:5021 [inline]
+ __do_kmalloc_node mm/slub.c:5530 [inline]
+ __kmalloc_noprof+0x677/0x840 mm/slub.c:5556
+ _kmalloc_noprof include/linux/slab.h:995 [inline]
+ _kzalloc_noprof include/linux/slab.h:1312 [inline]
+ lsm_blob_alloc+0x68/0x90 security/security.c:219
+ lsm_task_alloc security/security.c:271 [inline]
+ security_task_alloc+0x2a/0x260 security/security.c:2815
+ copy_process+0x2cdf/0x8700 kernel/fork.c:2296
+ kernel_clone+0x176/0x9d0 kernel/fork.c:2801
+ user_mode_thread+0xd1/0x120 kernel/fork.c:2878
+ call_usermodehelper_exec_work kernel/umh.c:169 [inline]
+ call_usermodehelper_exec_work+0xcb/0x180 kernel/umh.c:155
+ process_one_work+0xaeb/0x1b40 kernel/workqueue.c:3512
+ process_scheduled_works kernel/workqueue.c:3595 [inline]
+ worker_thread+0x5ef/0xe50 kernel/workqueue.c:3676
+ kthread+0x373/0x450 kernel/kthread.c:436
+page last free pid 65 tgid 65 ts 4199849395 stack trace:
+ reset_page_owner include/linux/page_owner.h:26 [inline]
+ __free_pages_prepare mm/page_alloc.c:1415 [inline]
+ __free_frozen_pages+0x7b1/0x10f0 mm/page_alloc.c:2971
+ __kasan_populate_vmalloc_do mm/kasan/shadow.c:393 [inline]
+ __kasan_populate_vmalloc+0x1ea/0x210 mm/kasan/shadow.c:424
+ kasan_populate_vmalloc include/linux/kasan.h:587 [inline]
+ alloc_vmap_area+0x963/0x2bc0 mm/vmalloc.c:2154
+ __get_vm_area_node+0x1ed/0x350 mm/vmalloc.c:3289
+ __vmalloc_node_range_noprof+0x2ad/0x1440 mm/vmalloc.c:4120
+ __vmalloc_node_noprof+0xad/0xf0 mm/vmalloc.c:4221
+ alloc_thread_stack_node kernel/fork.c:359 [inline]
+ dup_task_struct kernel/fork.c:915 [inline]
+ copy_process+0x80b/0x8700 kernel/fork.c:2134
+ kernel_clone+0x176/0x9d0 kernel/fork.c:2801
+ user_mode_thread+0xd1/0x120 kernel/fork.c:2878
+ call_usermodehelper_exec_work kernel/umh.c:169 [inline]
+ call_usermodehelper_exec_work+0xcb/0x180 kernel/umh.c:155
+ process_one_work+0xaeb/0x1b40 kernel/workqueue.c:3512
+ process_scheduled_works kernel/workqueue.c:3595 [inline]
+ worker_thread+0x5ef/0xe50 kernel/workqueue.c:3676
+ kthread+0x373/0x450 kernel/kthread.c:436
+ ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+Memory state around the buggy address:
+ ffff888022bfc100: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+ ffff888022bfc180: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+>ffff888022bfc200: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+                   ^
+ ffff888022bfc280: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff888022bfc300: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+==================================================================
+----------------
+Code disassembly (best guess):
+   0:	f5                   	cmc
+   1:	53                   	push   %rbx
+   2:	48 8b 74 24 10       	mov    0x10(%rsp),%rsi
+   7:	48 89 fb             	mov    %rdi,%rbx
+   a:	48 83 c7 18          	add    $0x18,%rdi
+   e:	e8 a6 c7 f0 f5       	call   0xf5f0c7b9
+  13:	48 89 df             	mov    %rbx,%rdi
+  16:	e8 2e 1e f1 f5       	call   0xf5f11e49
+  1b:	f7 c5 00 02 00 00    	test   $0x200,%ebp
+  21:	75 23                	jne    0x46
+  23:	9c                   	pushf
+  24:	58                   	pop    %rax
+  25:	f6 c4 02             	test   $0x2,%ah
+  28:	75 37                	jne    0x61
+* 2a:	bf 01 00 00 00       	mov    $0x1,%edi <-- trapping instruction
+  2f:	e8 45 d1 df f5       	call   0xf5dfd179
+  34:	65 48 83 3d e4 38 c4 	cmpq   $0x0,%gs:0x9c438e4(%rip)        # 0x9c43921
+  3b:	09 00
+  3d:	74 16                	je     0x55
+  3f:	5b                   	pop    %rbx
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
