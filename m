@@ -1,58 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797176024;
-	b=lamhGlgzdsJbHaxu/3n0fiE3BxQtpqERTt8WWW3sn15/DeDw99qWnty4jbw1XJgexDtI
-	 dyWTxw1W9GmSFIMAgR8fFjyTiuTcu9FQZD1u0Fke6ossbsRo13BM2s5kQxFuAhQEkr4LZ
-	 LARkc4/Nsf4fPqgWRd5vMgRc214MWlkz6EcRtxjCEiNJZR19Jg8T1I/WcU/o8Jk1xrfYP
-	 ve7NcBxpFV9Pag7wrRI3DT5FK6Q5grMIs2mKKzveoWAAz9txR3DVj8Qeb/Hds1q8RjLwz
-	 77oPNvYmCUY+BlohyUw1zToSOkXgk7nR8h7GtnAtLFCvODH7F6DC9nSKw0diGc4BItA==
+	t=1797176033;
+	b=mX7ars4BUMxdVR3+RHEcg5Mzouq67VrBG712E56+q+cDJSfpUGq/LBmjvqtNuSJ5ZmWw
+	 4SKwjzIt5zUEEi7QQivPCxVNtnuZsZ+IrdYHuI2EVaBoiOp6g/2H73zPIqxP0IEHwb5NC
+	 S9In/p+46tyIr3RV8i1QaclviCDKd/lWAutSsFyOxbps+KujnWYqT4TC8rFV+BhjwV9uq
+	 PRucGBgBFqywq2sZ2eEz1KtfUNl7iXrKw/axfKj2dZj8EtgyXJIcEmFak8Yid0PVF3/Gw
+	 QFt5LUQBsNR8N65dfsfQxHcqJQQKAJLqYV4Q6/h3ob3fLHEsfbNUKi/hEX000l1wjTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797176024;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-AI-Review-Draft;
-	bh=q/NaNIobQoF/xpSMIEx1lf0q6jYi9rD5f3dXtBJ8rCI=;
-	b=VIzQQ+8d8WY1E9/KYKPrGRhetBTwlWkOztkaleYfLzA/itVv9EsUTrxD1Y+4YivExA73
-	 Vpw+qbS68QVV7h9csqRxoALtreOYogeXTNY4BqacCmKedookMBlpuPmv/YoYRbnRqOVER
-	 581iF9RtK1iQ8QqJZuERgAVwXYqKfQ9YIY/BwdSq9S0HFGUhOasl4J777npuFf+KWbUqt
-	 eH9vXkbn5OQAodJLqYBWXx+LM6o3Lr23Ugbcm0tl/XVuSwTl023TWJ3kGpyCBWYEOPzyq
-	 r6ybTiIFv0+bPIFrsHEaI2C8izGB3+n5XRuypbL/AtRWtBhpDMlUmVcRgqGUJGBjflQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797176033;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=NnFsCy+/RJif0/1TW3S++2HKRzKvU6/L/9esGb7AnEA=;
+	b=vganO2IhDFXlrd8xOtslpCNXzsRSJGx1hdFmEoUAIYEfGt8i2fy8xO8635V3DLwCC+d7
+	 KU3Sxuy0UmLQIZCL8ghQ4HN1ELJD8vPOfGKzWIEhrI6WoHOKq7rVapL5C8dAkEJrJ3px3
+	 3B9yv+Ya4Be8H9I+gXOzx3bpTlAibNCUnP3LKSG4HdWivuiNDmp8K+wsO+yUAHxXsBEb9
+	 0k74kjKs0s3swIAdnH7EgehUMkCs/Jll6fjELtkBZteZrX2TaOo7ssL9gLhbUcCbR455S
+	 IyM3eULd8tpuX51cP95K07rbe2YUOSwNDdDgqsqXeLM4bAa/uKtV0cWwREtSXNbmKrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmr4JxmM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opK3mySr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73CB3606A327;
-	Sun, 13 Dec 2026 15:33:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D91F1606A327;
+	Sun, 13 Dec 2026 15:33:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmr4JxmM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55DB71F01563;
-	Sun, 13 Dec 2026 15:33:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opK3mySr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 718FE1F00936;
+	Sun, 13 Dec 2026 15:33:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797176024;
-	bh=q/NaNIobQoF/xpSMIEx1lf0q6jYi9rD5f3dXtBJ8rCI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nmr4JxmME0Qb2zw/0dihAse2DmcWjSosAUZq1sqsSQQpzXqSl/iwSyFtLFr4F/J4B
-	 CuwFa1cCcVACSvvHSlMxq0RPtzgper4c/vQ63yixeMaMkXjWPdn3B69REvGTeMMRYp
-	 GUek8QOEpEIyfC5IYFLe5w3IT1il0fixGf3qysNlizDJVhPWjpJ6U/bEh5i4xJOdXp
-	 lBuq2QjbAKvfZ2GwUwpfnBTVviBthXRAsVkNfD5OiHFhBLtcFxdVrghAKyInIm7xlM
-	 mfdyACfz2nPB05kfgev4l5CMgWiborUMoU835z/t2zop8OaE25f6F3uD3CR4vb/O7T
-	 LaytQ23sForBw==
-Date: Sun, 13 Dec 2026 15:33:34 +0000
-From: Lee Jones <lee@kernel.org>
-To: Tobias Johansson <tobias.johansson@axis.com>
-Cc: Pavel Machek <pavel@kernel.org>,
-	Jacek Anaszewski <jacek.anaszewski@gmail.com>,
-	Johan Adolfsson <johan.adolfsson@axis.com>,
-	Dan Murphy <dmurphy@ti.com>, linux-leds@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Pavel Machek <pavel@ucw.cz>,
-	kernel@axis.com, Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v2 2/3] leds: lp50xx: Reject excessive component counts
-Message-ID: <179689864361.50849.2802021343644219439@kernel.org>
-References: <20261202-b4-leds-lp50xx-default-intensity-v2-0-786f9b0e39e8@axis.com>
- <20261202-b4-leds-lp50xx-default-intensity-v2-2-786f9b0e39e8@axis.com>
+	s=k20260515; t=1797176033;
+	bh=NnFsCy+/RJif0/1TW3S++2HKRzKvU6/L/9esGb7AnEA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=opK3mySrNr7nkPzEgNGjmFd1B3kHhxYP1PCHfVSriLccYVMWIDM5QDW4GS0qn3MLJ
+	 s9ll3A5Xqd3OF33lMJT21lCEEIMA6E2fG6gTNrI95m0mkozXXXzAULz/LoPFsRF94i
+	 FoIYOMnQFiXr8OkbZiEWcSBwHv+drZ3unbjUGWOlnY1rw6H8sHV2PF50KnZ0M0W7a4
+	 9ZIOLBOGUtmjZJTdFdOlWjdoxbcn3dlDY/3beVE8WpBZqzVUpdmlHBdXSgWPzqIuLD
+	 p7UsD51jD2hAzNoApnE5z1GxYKsbxLNEc/lhfh5UxMjHULwLcxS4+na8KlKR+murO8
+	 P2xCLK2ScgD3g==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xclaA-0000000ApMs-47HO;
+	Sun, 13 Dec 2026 15:33:51 +0000
+Date: Sun, 13 Dec 2026 15:37:46 +0000
+Message-ID: <878q1tnqd1.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Jia He <justin.he@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	nd@arm.com,
+	Sascha Bischoff <sascha.bischoff@arm.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a separate lockdep class
+In-Reply-To: <20261213100043.741587-2-justin.he@arm.com>
+References: <20261213100043.741587-1-justin.he@arm.com>
+	<20261213100043.741587-2-justin.he@arm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,58 +80,41 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202-b4-leds-lp50xx-default-intensity-v2-2-786f9b0e39e8@axis.com>
-X-AI-Review-Draft: <20261202-b4-leds-lp50xx-default-intensity-v2-2-786f9b0e39e8@axis.com>
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, nd@arm.com, sascha.bischoff@arm.com, lpieralisi@kernel.org, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, fuad.tabba@linux.dev, seiden@linux.ibm.com, bigeasy@linutronix.de, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Wed, 02 Dec 2026, Tobias Johansson wrote:
+On Sun, 13 Dec 2026 10:00:41 +0000,
+Jia He <justin.he@arm.com> wrote:
+> 
+> For a GICv5 guest, kvm_timer_vcpu_put() takes the host timer IRQ's
+> descriptor lock under the runqueue lock. The descriptor shares a lockdep
+> class with device IRQs. An affinity change on a bnxt IRQ can queue
 
-> Each multicolor LED has storage for LP50XX_LEDS_PER_MODULE components,
-> but num_colors is incremented for every component child node. More than
-> three children with repeated valid reg values therefore produce a count
-> larger than the subled_info allocation.
->
-> The brightness and multicolor sysfs paths trust this count, resulting in
-> out-of-bounds reads and writes.
->
-> Reject firmware nodes containing more components than the allocation can
-> hold before parsing them. This bounds num_colors without changing the
-> handling of configurations with up to three components.
->
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Link: https://lore.kernel.org/all/sashiko-outbox-204991@kernel.org/
-> Fixes: 242b81170fb8 ("leds: lp50xx: Add the LP50XX family of the RGB LED driver")
-> Signed-off-by: Tobias Johansson <tobias.johansson@axis.com>
-> ---
->  drivers/leds/leds-lp50xx.c | 5 +++++
->  1 file changed, 5 insertions(+)
->
-> diff --git a/drivers/leds/leds-lp50xx.c b/drivers/leds/leds-lp50xx.c
-> index 4d4ad0db96af..4da78e6ad0aa 100644
-> --- a/drivers/leds/leds-lp50xx.c
-> +++ b/drivers/leds/leds-lp50xx.c
-> @@ -496,6 +496,11 @@ static int lp50xx_probe_dt(struct lp50xx *priv)
->  		init_data.fwnode = child;
->  		num_colors = 0;
->
-> +		if (fwnode_get_child_node_count(child) > LP50XX_LEDS_PER_MODULE) {
-> +			dev_err(priv->dev, "Too many sub-LEDs\n");
-> +			return -EINVAL;
-> +		}
+What is a "bnxt IRQ"?
 
-Shouldn't we be using dev_err_probe() here?
+> notifier work under its descriptor lock, closing this cycle in lockdep:
+> 
+>   rq->__lock -> desc->lock -> pool->lock -> p->pi_lock -> rq->__lock
+> 
+> The timer PPIs have fixed affinity and no IRQ thread to wake. Give them
+> their own lockdep class in kvm_irq_init().
 
-> +
->  		/*
->  		 * There are only 3 LEDs per module otherwise they should be
->  		 * banked which also is presented as 3 LEDs.
->
-> -- 
-> 2.43.0
->
->
+Honestly, this commit message makes no sense. What is the relationship
+between taking the PPI desc_lock to clear the active state and some
+random device IRQ changing affinity? Why is it something that needs to
+change in the KVM subsystem? Why aren't other GIC implementations
+affected?
+
+This is the sort of discussion I expect to see in a commit message. It
+has to justify the change you are making, and I see none of that.
+
+Thanks,
+
+	M.
 
 -- 
-Lee Jones
+Jazz isn't dead. It just smells funny.
