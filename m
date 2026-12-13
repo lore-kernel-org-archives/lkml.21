@@ -1,68 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178506;
-	b=NpfIn2tYzNA/PiuCK37zf+9/T7qrVhnbzP+gbarfQ5/tBcxHAgMwHanXlfHP3c3rDdoh
-	 5whIiGq0kUBXIvBUk/68AzMSBUloKgWez7PkY0cAZArti3U1p/YiGh5w2/hVsmkM9LQ9w
-	 18uGsWrH3Z31yPSnpcxuMVyDoOcQOzEri+vczHKqMX2XQWurE5a02Q/GxIQN0GT0pv7Ff
-	 6+ia3aFXj3L2NL/PtJnGvvw5Hpwp2kIQzGzCaAJPUtTfWwDZvjRkyDrnomMJjHnfj3LgZ
-	 q+0pKQRl02eyPo41mwwQUJ2PemDFurYItgcJR/rsIEi5YnrVEOwzS6wmv/vqjmvv8Vg==
+	t=1797178515;
+	b=eQ59H64DOpQAnZTOoIvlJAN0CWWpLoTW7enPstT9kLORx4/TPIaUOswxhTu/lq6u5j7W
+	 2fvKpwU/ZI5iJdV5QpsOoA3t+gZHzRwjRGNEkYczFWXv4i+JpXDouPqgPQz8+u8T9B7vc
+	 hu3mKHpG1Wdd9ta5af/2H6jXVlwwTXAxtMVuejkWM6wydXunTfCeXm0tOmoww74UiRCpT
+	 ZwjUVLbJfpvDqxj41nRrWTyJxwOgbZCmGSNRa1b7yMdNfqtAhB3h4MZKX1uXkZztvjtcs
+	 PXM5HYKPBuVo6h6aqGYvBQxPxCggMBc91ai02Hnzt52cx+rGE0DUI91PJD7+LF9LOWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178515;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=9NYEIIZksBY+vASggaaE6eWesjeNvAmasde9H1dRZy4=;
-	b=K1ll6p1AFjOrwNW1QiH6DUpTNpJvH1xS/GMfws2jmpWkqlQQ/6fsmOBvdsIqQl6LHV3i
-	 3BJGAjOUoMwGITkSDkbdMZHhOZt5PtmC0JXvwB831Zxw5YD4Of24MYK7zkXVHsHA6S+ch
-	 4QBpu/NMrla3qLxtn0wGhOnRf3PoWjmE3vBd+36gr19I/2722arbI0lx4Df2pReYxkpj7
-	 9iED//FlClu01lSxVrvADGvpphif9v4DY6sF0C9Mlr1+TDGRh39GAnBsWmj+j1cdkAuSQ
-	 yXyEOkvvXYJknYYf6UwMNh953MW91BvdUGJ9P3u15gi8feOZTVrMZisuWRDjGU7Sgug==
+	bh=N/U+c4Hv1/0yJR2C2PxZoAtRyvn0Jo0QAklJNNC16nQ=;
+	b=VEcUpcEfVkvWTJYe6otzEiLBKu7suCdA4E98p0C4IY5lX29iIwkDAuv8b6JRmJefyrod
+	 nNhauk9qeO3u2KcHjs+mUxi/IL1iTz+oEvX+tO/OlBNlpb6pVb9Q6XAwBaqqAuw0VhXh6
+	 I9v7BslbJv8UX0FFV7y5aZmCTpuRX93ARcy+e2iEiyRnv6aIhh/9fTpuY2RYWpjyGLsF6
+	 Kzee6zbAjQ4MevlocM204KTsghE2/Y4qK1DvFwaoA9HiAROwNu86EGuXqBEu4IQuwBioQ
+	 5XJ6CJ4XZ20e9VxJuRXxrOAY3N2xasocCzxwpurio/VBWHGwnDNGG+V5hro2SrrX9QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiiabIR+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAPI0EJe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6162D606A681;
-	Sun, 13 Dec 2026 16:15:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 336E260A2633;
+	Sun, 13 Dec 2026 16:15:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiiabIR+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B71D21F0157F;
-	Sun, 13 Dec 2026 16:15:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAPI0EJe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41F711F01D63;
+	Sun, 13 Dec 2026 16:15:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178505;
-	bh=9NYEIIZksBY+vASggaaE6eWesjeNvAmasde9H1dRZy4=;
+	s=k20260515; t=1797178515;
+	bh=N/U+c4Hv1/0yJR2C2PxZoAtRyvn0Jo0QAklJNNC16nQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NiiabIR+NRnSSJHcjK2Isstjm34EEGu0P18Xy7+um1S/suv4sZQJXtMEvI4gbVa1D
-	 wXB0iJuZv4Hq3d9GINltRUf6Y4YX0n6n2Rf1dhwQyfBGGNfXXnZj/Lmvy9mtZH3vok
-	 UhjDJcPvVxQq3kgnxs/4Uk/UgxpNcecApL9ArnfJAeVVXKvmBe10WbXIW76ZC1ztE5
-	 chQjf5qJs/lxFuxZika3wF4r5Sx4LhCn7G8b5H4/2s2Yz/TbWSxlaLGaCLCLCflSXJ
-	 iBk9DY6w9puttQ2F5a4CMfPF4k6W/KqOnURacOYByrS7ZiGlZEzFOsZvJW/XY3TQGw
-	 alKTxuJ+ODrLg==
+	b=dAPI0EJe5NIbmMc0Ywrlw+SdGtbFl+d8qXxqEygwmT6VysAcwSUcLAjr4TJvmKNbG
+	 fQqk0vhFI0/mHZyDn6UmUaLuNCEG52gi/pdlSyPxEWTUQY5Z15UrNS3c5oBGDDPLDc
+	 g0ENs1uWpQ33oTm5pSH8eg2833TcgYdDp6ONGSaL2FGBCESymPpMyB8wFjbbdxTelS
+	 Ycxip0wy1Bu/Pv05WTGVGp5lfBEplkeEtrrfO4ThQ0V28a3GokKKdou3CIVAxwC/Tc
+	 ia1IpiHytfZ8l8sRJm8n9jMKV+rhVVJpzzhjE9XV5xPBDmnmRtw/UWRLY++NMlxxN4
+	 FxlM0nbvMa+rg==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Sebastian Reichel <sre@kernel.org>,
-	Dimitri Fedrau <dimitri.fedrau@liebherr.com>,
-	Dimitri Fedrau <dima.fedrau@gmail.com>,
-	Thomas Antoine <t.antoine@uclouvain.be>,
-	Konrad Dybcio <konradybcio@kernel.org>,
+To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	David Heidelberg <david@ixit.cz>
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
-	linux-pm@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
+	Nizat Mikayilli <nacht@dxdmail.cc>
+Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	phone-devel@vger.kernel.org
-Subject: Re: (subset) [PATCH 0/2] power: Enable MAX17201 fuel gauge for Pixel 3 / 3 XL
-Date: Sun, 13 Dec 2026 10:14:39 -0600
-Message-ID: <179717849275.1234987.6109720993460020504.b4-ty@b4>
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH v2 0/6] arm64: dts: qcom: sm8550-samsung-gts9wifi: Enable more peripherals
+Date: Sun, 13 Dec 2026 10:14:46 -0600
+Message-ID: <179717849289.1234987.8244746368093222143.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208-pixel3-max1720x-v1-0-827edcc51ca5@ixit.cz>
-References: <20261208-pixel3-max1720x-v1-0-827edcc51ca5@ixit.cz>
+In-Reply-To: <20261209-b4-gts9wifi-followups-v2-0-c40f0d970149@dxdmail.cc>
+References: <20261209-b4-gts9wifi-followups-v2-0-c40f0d970149@dxdmail.cc>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,13 +70,32 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Tue, 08 Dec 2026 17:44:32 +0100, David Heidelberg wrote:
-> Pixel has two fuel gauge drivers, this one is used as the primary one.
+On Wed, 09 Dec 2026 20:34:31 +0100, Nizat Mikayilli wrote:
+> Add the CDSP, the vibration motor, the rear flash LED, four board
+> thermistors, PM8550VS-C and the battery fuel gauge.
+> 
+> Patch 6 needs the fuel gauge binding, which is in power-supply for-next:
+> https://lore.kernel.org/r/20261108-b4-sm5714-fuel-gauge-v1-0-c659b6c0884a@dxdmail.cc
+> 
+> Tested on the tablet. The LED was only tested as a torch, not as a
+> flash.
+> 
+> [...]
 
 Applied, thanks!
 
-[2/2] arm64: defconfig: Enable Maxim MAX1720x fuel gauge
-      commit: 45afa0f4341538f9b434d29cd6a6acb4d9f41872
+[1/6] arm64: dts: qcom: sm8550-samsung-gts9wifi: Enable CDSP
+      commit: 7851090cd10c1206892700c14722a887fd4cbd59
+[2/6] arm64: dts: qcom: sm8550-samsung-gts9wifi: Add GPIO vibrator
+      commit: 7779b97fe7cd5cfb817fd4c64da217499bc6b333
+[3/6] arm64: dts: qcom: sm8550-samsung-gts9wifi: Add rear flash LED
+      commit: 0b32aec48489f25d051921ae9d269e385cb42d3e
+[4/6] arm64: dts: qcom: sm8550-samsung-gts9wifi: Add board thermistors
+      commit: de7ca9aac861a23e3ba78e84295edd99b1657a3b
+[5/6] arm64: dts: qcom: sm8550-samsung-gts9wifi: Enable PM8550VS-C
+      commit: 871c4593eb4aa6d1e421dfc2bb02097eb882e727
+[6/6] arm64: dts: qcom: sm8550-samsung-gts9wifi: Add battery fuel gauge
+      commit: 26e3b237e06196ad0b089ffd0c48cf1cba4ce2c8
 
 Best regards,
 -- 
