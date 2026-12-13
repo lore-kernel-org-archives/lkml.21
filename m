@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797173225;
-	b=sFJnnJOHWwNk0ixv/RIEkYlsQ4R0gmUBO7tvqmiq2aFhn7lhZCCUXi4iwP20GlGhyT6A
-	 vfPLSPKP3c3b2Xzra/EdtMIWqnV4sXMKBq+sZjxfaxww6KvwkchtZ+Ra0QPboshUYgYqD
-	 01A+LdyT9hJ131J/WroqB/35ViL7SpVmhipFexkx7Nguc2OUZtzNVusIivY38tjJoszR/
-	 AUA+twmGbU4NVhUkqmsEQFe1zteBMlemMvBGovA0C8cpkwKCXeyDv2c9aWwTSvYMX6GOn
-	 g+FKd6nJM4zreXm+jwpRVG1tKYYPjG6ZHynXDWrluVT38ZvEWtc6SqXguE7L1njnQjQ==
+	t=1797173223;
+	b=X4i1sE3z+8C1yRjTHBNC1m9AUDwCbBxJVqD+8sEUsYDvV1txnRT5KWY64NR8OSrNS6y1
+	 wJFyl9HU8+vFnOU0qPMhPR+KmBSf0gvYgfF7JTTfk0rMTtN3kMs5JnrHZfSNx5SCTUGOH
+	 2SeCPV/FYPTjXQzgzItRO5M+VzAySsybw3PNj/bkIp36jDDkyqEb14ZmwaUnGx3ewvj5K
+	 Fo4TLdPkSOFyt76c6lSohbI8v81aydB+832b1fLAvuQOF6q0tlyAh2XKSyh4d+HK0Kezq
+	 GS86d86kcq5eAgsJoIrLbmigtvhTMMLZn0+7Qzvy0Ljv0iQboAIquh5/Apr9blUjzsg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797173225;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797173223;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=P99O4fF+A2iYMNrVRDK9hbRbOgXmUXcMvyoebIl5U9w=;
-	b=GRr7uFwhdqxhP0u7ImwXBG0P/GatFMAkiekbju5ZGht32hg2tvVG6oroeIZu7T4pvDVC
-	 dAlLv1ehcZBdrhI/UBHEiHTI0+fcbJH5gmkw1Qx9Z8tlra5hYue9gghM9isMp2whupS7h
-	 QuA/GUKYu2Gfc1vL+aM/nIE1GKPSmPLzfvrZjuUHF2pIjb8iLKDqcP985Y/iEgvyY9O7G
-	 xau1Nc/g8Piwm8hc+H07UHpmb/KwzODRp69FBdgMqDhloqVHJSITepuw6e7PhOZhGRGPl
-	 jqLzby/EZPppz4rGj0erw+xK/1xQMblUbH5BdEQKcjyTexvBLCTLlLq+TOBEnl9uHrA==
+	bh=sot+vZWSDM24Y3U1WYrLg8mMuvMFjAyYu+eyWxUSDX0=;
+	b=2v4qZ6X6PgaPxq8B7XIySSU7t8DBlis3pnHC5Q36nMEYjkqwf1PWTJfV7Y28QziqPgoX
+	 Olwn+HpI4XEB7SNmfE5J9x1j41bocBOCKWn6BPrs5IVC9HHEBPH/GPCOHIKO6NSWvbcNP
+	 oFE3wecOSfarODPntOjU8l7u3mojj+ISXc8VAFesxj/kHhb/JP3BvOpet35n6/+2c00o7
+	 16wV61mvvk6ZKj6c5PaFk/lRJpe8qGE4jDKbKJKC9B902JrH1c9Jol3UxV1ivbG1abIb8
+	 ggNKUMlUkXzukLYFDGOTZE9TKfYW5CGw+XxZiXHz2L/8TxY7rJGrivVzOU0Aq0zoGXA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gUL4iCbC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BuANLvrh;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E25A1606A6B2;
-	Sun, 13 Dec 2026 14:47:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAD22606A68A;
+	Sun, 13 Dec 2026 14:47:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gUL4iCbC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BuANLvrh
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797173224;
-	b=FEy5Nlbkw6G/ZtslT1bW1dAR2eF/qOp/PlS0o21Ed0q27y4mwgm+S3Y32p6i/p5noRW1
-	 9dRDbetGB3lkhogOBfMxjToQuaFaXm0Lb/9aXvn+gP8twlqY+nvFLVXzWsQleGlqnjJP6
-	 ZTXJ4l1/3Dyh7b9GhXfIJTDExgg0YqPMBtPWnJAXsoHzFWwm0XvZsLG0jbV2g9NUMw/P4
-	 aRmt7W4ZPENV+PMxfW96IwCN0vpehTU+iOlcgV5rrH4//yFzgh/UCJNHTeO+k5H5hOasJ
-	 E6Re5hZm+Fh8pjkLJvLp7z1PGiVBwPbWFT3hMDvLYJbrfAqpBtebzqCmznti/e2DVTQ==
+	t=1797173223;
+	b=jE9T6VoVFapGe9/Z6X1aNJveLgzbSQqOZsMgg7KUQICmlobxIdr+qdtPpZ5Gf0omJ+5s
+	 ek/OJ7OA/8XgfGy2HySBhmajAnBjKLzL+w7WcKOC9+se2TsvDg+58WrcseAD/pM6MXNvH
+	 sTStRVDMF9O1FDCZBHSz/RBEaq5iDLA1MXtdScsV5mUwrtSAzpmcPJ/ch51hFBf5EISzm
+	 CRJSS5/ThTD+yUI/TVkrd6N8aI3IdykJaJgRGgP+VoEsnO8evBwpQ8mVBuNiJPD4PHpPz
+	 mkSxetw6/zHbiTMj7DBKf7yw1CFJ9KcYjKsxBJuwSXPkWA07X2WWiE6djiMiYLm6jiQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797173224;
+	c=relaxed/relaxed; t=1797173223;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=P99O4fF+A2iYMNrVRDK9hbRbOgXmUXcMvyoebIl5U9w=;
-	b=YDNOzokUpFAwuL1LB37QNATZhRfrBXkUE3w26VwZ2WWEbiLmc/+LB0hCuYP9nfXhqEBj
-	 HGyYmhGaxDvk4wnGbQF7y+PnVgS2sXM4mR56fzbC3iRvZqPchnW3D6UI8qG/ixtNSveU3
-	 OHhG4BIvRvvU2NAG3cbWks/6XhQCa2hKbmoMjVx869KVkswzSjSEj7g+o6cfl4mcIEiMx
-	 8BB+heXbo72OVae+l8WqXOM7CWJ0EkruRiu36NB+UfEjctuAGULr8g05/up+qZAa0aaOo
-	 nmMd49OKRgkXnmm//0q0H++N3aQVg5lzAfKScEtZGfLrP8WKX+2oXFWYNCdSzgVnuyQ==
+	bh=sot+vZWSDM24Y3U1WYrLg8mMuvMFjAyYu+eyWxUSDX0=;
+	b=qmTC9ltJhyLtVEyofJOQhBEIr1Z0qRDT0fy3IKCnYg7ZcYuknENrmfVJv+EMjmEU+h/N
+	 3p20Agz30Sh6X/ZQx3br9fUx73M70HRkanjG4WjQVeQxioD7PgeLHFBZ1RDWjOfTWsj3l
+	 EGWiOAnuNtqXMBtmhwIYsSdMgyzaEldzHycysrcBD8cajs1MjSe9RV/ZzVaKg6KFgSnDH
+	 Gm2NnFNCmT2ZwlSgtCxRSInpSfsCOU3k5Rk0XGpmMzSdq6SyJy6szCFPypX9l4pwd+r8y
+	 ABQM59s0zTL9okLLJzCmgW4t/GsaOY42h7jARHh6vepyqra9VYOcB9wsN9h0g7rIKeg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3E9D91F00936;
-	Sun, 13 Dec 2026 14:47:02 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A63DE1F01565;
+	Sun, 13 Dec 2026 14:47:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797173224;
-	bh=P99O4fF+A2iYMNrVRDK9hbRbOgXmUXcMvyoebIl5U9w=;
+	s=k20260515; t=1797173223;
+	bh=sot+vZWSDM24Y3U1WYrLg8mMuvMFjAyYu+eyWxUSDX0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gUL4iCbCg/32AvzvEzDUFNsp9Ph4771zAvvGjO1ESLxoSvpnug4R1Wm5eQohyzNTI
-	 SZBcv5zflKv7jc/Oy4eq3KUrwR5ymWr8PKYC2SKKUGZUmfyggUK/nWqcgyEb2nIJCc
-	 rWv6Jp0NyecHXDPMjvoj4vJjVs2X7x2prF+7ppWJ10ym3i7Hu+nX13KgUSXmY6z3e3
-	 8Pg8W2r7/wRCotzyIJjpMrKo1FYfjoFEYfc5mERQiZRaVFm2SjdsVXoXqD63ZesImN
-	 I1v86eLXmzFIy1zy+RT4jSkkXxf12282Yhc7BakY40JYmNw6+m0X/ZBZp4FtHdTLq3
-	 5pekPGTv7S2tA==
+	b=BuANLvrhluoiAkwqS9XiE9oW5QtQ1rciZFElQrW00l2CpsVCZjE0Zse9PGHRx2u0k
+	 QF7ZLqCTc6PyqxdA3MHYdJ/BjHpOzJLcs9OJevwPSNYA9UE1pjYOZPFXKIa2RhMJe1
+	 OxFtl9DVF+0oIHcQtgWI6DjyQBG60vAGCqjjV+FSkrEUNFRZP5MDfuGEm4aATgMNqS
+	 CHv4KdRnRQuzSfno1KXsOpe08P/07u5HpC3DZWl0BlBpA1HtZz+aUt3DYQanSvPhds
+	 o6XrACvmgqbzdyrDU+dVaIwpgUohgo/CQme3LLiSMfpZreXwG8hIjvlsDxdftG7NGZ
+	 pZ1aH4ZtPt+1Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8B2C553515;
+	by lkml.kernel.org (Postfix) with ESMTP id 3308D5350D;
 	Sun, 13 Dec 2026 14:47:01 +0000 (UTC)
 From: Vincent Jardin via B4 Relay <devnull+vjardin.free.fr@kernel.org>
-Date: Sun, 13 Dec 2026 15:46:54 +0100
-Subject: [PATCH net-next v5 5/5] selftests: net: add a scale test for LISP
+Date: Sun, 13 Dec 2026 15:46:52 +0100
+Subject: [PATCH net-next v5 3/5] docs: net: document the LISP devices
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-for-upstream-lisp-v1-v5-5-901b187a1d18@free.fr>
+Message-Id: <20261213-for-upstream-lisp-v1-v5-3-901b187a1d18@free.fr>
 References: <20261213-for-upstream-lisp-v1-v5-0-901b187a1d18@free.fr>
 In-Reply-To: <20261213-for-upstream-lisp-v1-v5-0-901b187a1d18@free.fr>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -100,11 +100,11 @@ Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
  Danielle Ratson <danieller@nvidia.com>, 
  Willem de Bruijn <willemb@google.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797173219; l=17294;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797173219; l=11088;
  i=vjardin@free.fr; s=20260525; h=from:subject:message-id;
- bh=qxcJQkzPP+wDNFfE3L/E3LkMPfRjxQ5H+70+DM2Tt7g=;
- b=tYf8G53TOJCunHT9D38As4CO8XGWlHaqRVcLvjDzEnZxjFvw4udocnvzlZHbGP7wWXhme2SHk
- vhyAhwVznviDMMLH/bQIc5nvrt/693I91LE8sBvWKeqqkiTJeFbaOzE
+ bh=bGjd2J2XKPiHubZYdvQ5FHRt+NP3zhufNO5LnJI52Ek=;
+ b=/GeBdO+4anIiV39liuwPz+ndSIVTVhDnb/dULR1gpZyv7abw61pCV2dTW4RYuwzjjOQF4Wyzi
+ Akj02JSE1bzDdXY01fCdnoKroYfK48PHdUD9khFiAk6RRWljJsDtxGV
 X-Developer-Key: i=vjardin@free.fr; a=ed25519;
  pk=hppgLeFpGpKOi7LNwGEZ4jOYofJCoGd4Jf1ltAabiLw=
 X-Endpoint-Received: by B4 Relay for vjardin@free.fr/20260525 with
@@ -115,613 +115,251 @@ Content-Transfer-Encoding: 7bit
 
 From: Vincent Jardin <vjardin@free.fr>
 
-Scenario: an xTR with the mappings of many remote sites on one LISP
-device.
-1 nexthop per site, half of them with an IPv4 RLOC and half with an
-IPv6 one, and 4 routes per site, 2 IPv4 and 2 IPv6 EID prefixes.
-
-Another xTR stands for all the sites.
-
-The CI of netdev ran it in 18 s, with its 40000 sites, and in 55 s on
-its debug kernel, with 8000 sites.
+Describe the LISP devices, how the routes and the nexthops
+give the RLOCs and what checks the sources of the packets that a
+device decapsulates.
 
 Signed-off-by: Vincent Jardin <vjardin@free.fr>
 ---
- tools/testing/selftests/net/Makefile      |   1 +
- tools/testing/selftests/net/lisp_scale.sh | 573 ++++++++++++++++++++++++++++++
- 2 files changed, 574 insertions(+)
+ Documentation/networking/index.rst |   1 +
+ Documentation/networking/lisp.rst  | 189 +++++++++++++++++++++++++++++++++++++
+ MAINTAINERS                        |   1 +
+ drivers/net/Kconfig                |   3 +-
+ 4 files changed, 193 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index d76c0fa415fb..9c604d75968d 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -65,6 +65,7 @@ TEST_PROGS := \
- 	l2tp.sh \
- 	link_netns.py \
- 	lisp.sh \
-+	lisp_scale.sh \
- 	lwt_dst_cache_ref_loop.sh \
- 	macvlan_mcast_shared_mac.sh \
- 	msg_zerocopy.sh \
-diff --git a/tools/testing/selftests/net/lisp_scale.sh b/tools/testing/selftests/net/lisp_scale.sh
-new file mode 100755
-index 000000000000..229d5b242ee1
+diff --git a/Documentation/networking/index.rst b/Documentation/networking/index.rst
+index 44a422ad3b05..f2bc062f80d8 100644
+--- a/Documentation/networking/index.rst
++++ b/Documentation/networking/index.rst
+@@ -69,6 +69,7 @@ Contents:
+    kcm
+    l2tp
+    lapb-module
++   lisp
+    mac80211-injection
+    mctp
+    mpls-sysctl
+diff --git a/Documentation/networking/lisp.rst b/Documentation/networking/lisp.rst
+new file mode 100644
+index 000000000000..300b00f62407
 --- /dev/null
-+++ b/tools/testing/selftests/net/lisp_scale.sh
-@@ -0,0 +1,573 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Vincent Jardin <vjardin@free.fr>, Free Mobile
-+#
-+# Scale of the LISP data plane of drivers/net/lisp.c: the mappings of many
-+# remote sites on one device of an xTR. A site is an RLOC, which is a nexthop,
-+# and EID prefixes, which are routes to it. The sites with an even number have
-+# an IPv4 RLOC, the others an IPv6 one. Each site has two IPv4 and two IPv6 EID
-+# prefixes.
-+#
-+# x2 stands for all the remote sites: their RLOCs and their EIDs are local to
-+# it, and it answers to the EIDs of x1.
-+#
-+#   x1 (VRF "site")                                    x2
-+#   172.16.0.1, fd01::1    lisp101 ...... lisp101      10.0.0.0/8, fd00::/16
-+#   192.0.2.1, 2001:db8:1::1  veth        veth         198.18.0.0/15,
-+#                                                      2001:db8:ffff::/48
-+#
-+# LISP_SITES is the number of sites: 40000 by default, 8000 on a slow machine,
-+# which is also the least: the tests change sites of their own, below 8000.
-+# setup() installs them, so that a test can run without the others.
-+
-+# shellcheck disable=SC2154 # variables assigned by setup_ns
-+source lib.sh
-+
-+if [[ $KSFT_MACHINE_SLOW == yes ]]; then
-+	: "${LISP_SITES:=8000}"
-+else
-+	: "${LISP_SITES:=40000}"
-+fi
-+
-+ALL_TESTS="
-+	install_test
-+	stats_test
-+	move_test
-+	replace_test
-+	withdraw_test
-+	churn_test
-+	down_test
-+"
-+
-+X1_RLOC4=192.0.2.1
-+X1_RLOC6=2001:db8:1::1
-+
-+# The nexthop of a site has its number plus 1 as ID. Those of the sites that
-+# move are above the others, and the groups above them.
-+NH_MOVED=1000000
-+NH_GROUP=2000000
-+
-+################################################################################
-+# Helpers
-+
-+site_addr()
-+{
-+	local site=$1; shift
-+	local format=$1; shift
-+
-+	awk -v i="$site" "BEGIN { printf \"$format\", $* }"
-+}
-+
-+site_rloc()
-+{
-+	local site=$1; shift
-+
-+	if (( site % 2 )); then
-+		site_addr "$site" "2001:db8:ffff:%x::1" i
-+	else
-+		site_addr "$site" "198.18.%d.%d" "int(i / 256), i % 256"
-+	fi
-+}
-+
-+# The IPv4 RLOC that a site gets when a test moves it.
-+site_moved_rloc()
-+{
-+	site_addr "$1" "198.19.%d.%d" "int(i / 256), i % 256"
-+}
-+
-+site_eid4()
-+{
-+	site_addr "$1" "10.%d.%d.129" "int(i / 256), i % 256"
-+}
-+
-+site_eid6()
-+{
-+	site_addr "$1" "fd00:%x:1::1" i
-+}
-+
-+sites_batch()
-+{
-+	local family=$1; shift
-+	local first=$1; shift
-+	local last=$1; shift
-+	local program=$1; shift
-+
-+	awk -v first="$first" -v last="$last" -v moved="$NH_MOVED" \
-+	    -v group="$NH_GROUP" "
-+	BEGIN {
-+		for (i = first; i < last; i++) {
-+			nh = i + 1
-+			hi = int(i / 256)
-+			lo = i % 256
-+			if (i % 2) {
-+				encap = \"ip6\"
-+				rloc = sprintf(\"2001:db8:ffff:%x::1\", i)
-+			} else {
-+				encap = \"ip\"
-+				rloc = sprintf(\"198.18.%d.%d\", hi, lo)
-+			}
-+			$program
-+		}
-+	}" | ip -n "$x1" ${family:+-$family} -batch -
-+}
-+
-+SITE_ROUTES='
-+	printf "route %s 10.%d.%d.0/25 vrf site nhid %d\n", cmd, hi, lo, to
-+	printf "route %s 10.%d.%d.128/25 vrf site nhid %d\n", cmd, hi, lo, to
-+	printf "route %s fd00:%x:0::/64 vrf site nhid %d\n", cmd, i, to
-+	printf "route %s fd00:%x:1::/64 vrf site nhid %d\n", cmd, i, to
-+'
-+
-+sites_add()
-+{
-+	local first=$1; shift
-+	local last=$1; shift
-+
-+	sites_batch 6 "$first" "$last" '
-+		printf "nexthop add id %d encap %s dst %s dev lisp101\n", \
-+			nh, encap, rloc
-+	' && sites_batch "" "$first" "$last" \
-+		"cmd = \"add\"; to = nh; $SITE_ROUTES"
-+}
-+
-+count_nexthops()
-+{
-+	ip -n "$x1" nexthop show dev lisp101 | wc -l
-+}
-+
-+count_routes()
-+{
-+	local family=$1; shift
-+
-+	ip -n "$x1" "-$family" route show vrf site | grep -c " nhid "
-+}
-+
-+eid_ping()
-+{
-+	local eid=$1; shift
-+
-+	ip netns exec "$x1" ping -q -c 1 -W 2 -I site "$eid" > /dev/null 2>&1
-+}
-+
-+site_ping()
-+{
-+	local site=$1; shift
-+
-+	eid_ping "$(site_eid4 "$site")" && eid_ping "$(site_eid6 "$site")"
-+}
-+
-+rloc_filter()
-+{
-+	local rloc=$1; shift
-+	local protocol=ip
-+
-+	[[ $rloc == *:* ]] && protocol=ipv6
-+	tc -n "$x2" filter add dev eth0 ingress protocol "$protocol" pref 1 \
-+		flower dst_ip "$rloc" action pass
-+}
-+
-+rloc_packets()
-+{
-+	tc -n "$x2" -j -s filter show dev eth0 ingress pref 1 |
-+		jq '[.[] | select(.options.actions) |
-+		     .options.actions[0].stats.packets] | add'
-+	tc -n "$x2" filter del dev eth0 ingress pref 1
-+}
-+
-+site_check()
-+{
-+	local site=$1; shift
-+	local rloc=$1; shift
-+
-+	rloc_filter "$rloc"
-+	site_ping "$site"
-+	check_err $? "no answer from the site $site"
-+	(( $(rloc_packets) == 2 ))
-+	check_err $? "the site $site is not reached through $rloc"
-+}
-+
-+elapsed()
-+{
-+	local start=$1; shift
-+
-+	echo "$(( $(timestamp_ms) - start )) ms"
-+}
-+
-+################################################################################
-+# Setup
-+
-+setup()
-+{
-+	local start
-+	local ns
-+
-+	setup_ns x1 x2 || return
-+
-+	ip link add eth0 netns "$x1" type veth peer name eth0 netns "$x2"
-+	for ns in "$x1" "$x2"; do
-+		ip netns exec "$ns" sysctl -wq net.ipv4.ip_forward=1
-+		ip netns exec "$ns" sysctl -wq net.ipv6.conf.all.forwarding=1
-+		ip -n "$ns" link set eth0 up
-+	done
-+
-+	ip -n "$x1" addr add $X1_RLOC4/30 dev eth0
-+	ip -n "$x1" addr add $X1_RLOC6/64 dev eth0 nodad
-+	ip -n "$x1" route add 198.18.0.0/15 via 192.0.2.2
-+	ip -n "$x1" -6 route add 2001:db8:ffff::/48 via 2001:db8:1::2
-+	ip -n "$x1" link add site type vrf table 10
-+	ip -n "$x1" link set site up
-+	ip -n "$x1" link add lisp101 type lisp id 101 \
-+		local $X1_RLOC4 local $X1_RLOC6 || return
-+	ip -n "$x1" link set lisp101 master site up
-+	ip -n "$x1" addr add 172.16.0.1/32 dev lisp101
-+	ip -n "$x1" addr add fd01::1/128 dev lisp101 nodad
-+
-+	ip -n "$x2" addr add 192.0.2.2/30 dev eth0
-+	ip -n "$x2" addr add 2001:db8:1::2/64 dev eth0 nodad
-+	ip -n "$x2" route add local 198.18.0.0/15 dev lo
-+	ip -n "$x2" -6 route add local 2001:db8:ffff::/48 dev lo
-+	ip -n "$x2" route add local 10.0.0.0/8 dev lo
-+	ip -n "$x2" -6 route add local fd00::/16 dev lo
-+	ip -n "$x2" link add lisp101 type lisp id 101
-+	ip -n "$x2" link set lisp101 up
-+	ip -n "$x2" route add 172.16.0.1/32 encap ip dst $X1_RLOC4 dev lisp101
-+	ip -n "$x2" -6 route add fd01::1/128 encap ip6 dst $X1_RLOC6 \
-+		dev lisp101
-+	tc -n "$x2" qdisc add dev eth0 clsact
-+
-+	start=$(timestamp_ms)
-+	sites_add 0 "$LISP_SITES" || return
-+	INSTALL_TIME=$(elapsed "$start")
-+	INSTALL_COUNTS="$(count_nexthops) $(count_routes 4) $(count_routes 6)"
-+}
-+
-+cleanup()
-+{
-+	defer_scopes_cleanup
-+	cleanup_all_ns
-+}
-+
-+################################################################################
-+# Tests
-+
-+install_test()
-+{
-+	local routes=$((4 * LISP_SITES))
-+	local site
-+
-+	RET=0
-+
-+	log_info "$LISP_SITES sites installed in $INSTALL_TIME"
-+
-+	[[ $INSTALL_COUNTS == \
-+	   "$LISP_SITES $((2 * LISP_SITES)) $((2 * LISP_SITES))" ]]
-+	check_err $? "unexpected counts of nexthops and routes: $INSTALL_COUNTS"
-+
-+	for site in 0 1 4500 4501 $((LISP_SITES - 2)) $((LISP_SITES - 1)); do
-+		site_check "$site" "$(site_rloc "$site")"
-+	done
-+
-+	log_test "$LISP_SITES sites: $LISP_SITES nexthops, $routes routes"
-+}
-+
-+tx_packets()
-+{
-+	ip -n "$x1" -j -s link show dev lisp101 |
-+		jq '.[0].stats64.tx.packets'
-+}
-+
-+stats_test()
-+{
-+	local rx_before
-+	local tx_before
-+	local packets
-+	local i
-+
-+	RET=0
-+
-+	ip -n "$x1" nexthop add id "$NH_GROUP" group 6001/6002
-+	sites_batch "" 6000 6064 "cmd = \"replace\"; to = group; $SITE_ROUTES"
-+
-+	tx_before=$(ip -n "$x1" -j -s link show dev lisp101 |
-+		    jq '.[0].stats64.tx.packets')
-+	rx_before=$(ip -n "$x1" -j -s link show dev lisp101 |
-+		    jq '.[0].stats64.rx.packets')
-+	for i in $(seq 6000 6063); do
-+		site_ping "$i"
-+		check_err $? "no answer from the site $i"
-+	done
-+
-+	(( $(ip -n "$x1" -j -s link show dev lisp101 |
-+	     jq '.[0].stats64.tx.packets') == tx_before + 128 ))
-+	check_err $? "unexpected count of sent packets"
-+	(( $(ip -n "$x1" -j -s link show dev lisp101 |
-+	     jq '.[0].stats64.rx.packets') == rx_before + 128 ))
-+	check_err $? "unexpected count of received packets"
-+
-+	packets=$(ip -n "$x1" -j -s nexthop show id "$NH_GROUP" |
-+		  jq -c '[.[0].group_stats[].packets]')
-+	(( $(jq 'add' <<< "$packets") >= 128 ))
-+	check_err $? "unexpected count of the packets of the group: $packets"
-+	[[ $(jq 'min' <<< "$packets") != 0 ]]
-+	check_err $? "an RLOC of the group is not used: $packets"
-+
-+	sites_batch "" 6000 6064 "cmd = \"replace\"; to = nh; $SITE_ROUTES"
-+	ip -n "$x1" nexthop del id "$NH_GROUP"
-+	log_test "Counters of the device and of a group"
-+}
-+
-+move_test()
-+{
-+	local nexthops
-+	local start
-+
-+	RET=0
-+
-+	nexthops=$(count_nexthops)
-+	start=$(timestamp_ms)
-+	sites_batch 6 1000 2000 '
-+		printf "nexthop add id %d encap ip dst 198.19.%d.%d" \
-+			" dev lisp101\n", moved + i, hi, lo
-+	' && sites_batch "" 1000 2000 \
-+		"cmd = \"replace\"; to = moved + i; $SITE_ROUTES" &&
-+	sites_batch "" 1000 2000 'printf "nexthop del id %d\n", nh'
-+	check_err $? "the sites are not moved"
-+	log_info "1000 sites moved to new nexthops in $(elapsed "$start")"
-+
-+	(( $(count_nexthops) == nexthops ))
-+	check_err $? "unexpected count of nexthops"
-+	site_check 999 "$(site_rloc 999)"
-+	site_check 1000 "$(site_moved_rloc 1000)"
-+	site_check 1999 "$(site_moved_rloc 1999)"
-+
-+	log_test "RLOC changed with new nexthops"
-+}
-+
-+replace_test()
-+{
-+	local start
-+
-+	RET=0
-+
-+	start=$(timestamp_ms)
-+	sites_batch 6 2000 2100 '
-+		printf "nexthop replace id %d encap ip dst 198.19.%d.%d" \
-+			" dev lisp101\n", nh, hi, lo
-+	'
-+	check_err $? "the nexthops are not replaced"
-+	log_info "100 nexthops replaced in $(elapsed "$start")"
-+
-+	site_check 2000 "$(site_moved_rloc 2000)"
-+	site_check 2099 "$(site_moved_rloc 2099)"
-+	site_check 2100 "$(site_rloc 2100)"
-+
-+	log_test "RLOC changed in place"
-+}
-+
-+withdraw_test()
-+{
-+	local nexthops
-+	local routes4
-+	local routes6
-+	local start
-+
-+	RET=0
-+
-+	nexthops=$(count_nexthops)
-+	routes4=$(count_routes 4)
-+	routes6=$(count_routes 6)
-+	start=$(timestamp_ms)
-+	sites_batch "" 3000 4000 '
-+		printf "route del 10.%d.%d.0/25 vrf site\n", hi, lo
-+		printf "route del 10.%d.%d.128/25 vrf site\n", hi, lo
-+		printf "route del fd00:%x:0::/64 vrf site\n", i
-+		printf "route del fd00:%x:1::/64 vrf site\n", i
-+	' && sites_batch "" 3000 4000 'printf "nexthop del id %d\n", nh'
-+	check_err $? "the sites are not withdrawn"
-+	log_info "1000 sites withdrawn in $(elapsed "$start")"
-+
-+	start=$(timestamp_ms)
-+	sites_batch "" 4000 4100 'printf "nexthop del id %d\n", nh'
-+	check_err $? "the nexthops are not removed"
-+	log_info "100 nexthops removed with their routes in $(elapsed "$start")"
-+
-+	(( $(count_nexthops) == nexthops - 1100 ))
-+	check_err $? "unexpected count of nexthops"
-+	(( $(count_routes 4) == routes4 - 2200 ))
-+	check_err $? "unexpected count of IPv4 routes"
-+	(( $(count_routes 6) == routes6 - 2200 ))
-+	check_err $? "unexpected count of IPv6 routes"
-+
-+	eid_ping "$(site_eid4 3500)"
-+	check_fail $? "an IPv4 answer from a site that left"
-+	eid_ping "$(site_eid6 3500)"
-+	check_fail $? "an IPv6 answer from a site that left"
-+	eid_ping "$(site_eid4 4050)"
-+	check_fail $? "an IPv4 answer from a site whose nexthop was removed"
-+	eid_ping "$(site_eid6 4050)"
-+	check_fail $? "an IPv6 answer from a site whose nexthop was removed"
-+	site_check 4100 "$(site_rloc 4100)"
-+
-+	log_test "Sites withdrawn"
-+}
-+
-+churn_test()
-+{
-+	local nexthops
-+	local loops=()
-+	local pids=()
-+	local rounds=0
-+	local site
-+	local out
-+	local pid
-+
-+	RET=0
-+
-+	nexthops=$(count_nexthops)
-+	if ! out=$(mktemp -d); then
-+		log_test_skip "Mappings changed under traffic" \
-+			"no temporary directory"
-+		return
-+	fi
-+	defer rm -rf "$out"
-+	for site in 5500 5501; do
-+		ip netns exec "$x1" ping -q -f -w 10 -I site \
-+			"$(site_eid4 "$site")" > "$out/$site.4" 2>&1 &
-+		pids+=($!)
-+		ip netns exec "$x1" ping -q -f -w 10 -I site \
-+			"$(site_eid6 "$site")" > "$out/$site.6" 2>&1 &
-+		pids+=($!)
-+	done
-+
-+	# The loops end with the first ping.
-+	for site in 5000 5001; do
-+		while kill -0 "${pids[0]}" 2> /dev/null; do
-+			ip netns exec "$x1" ping -q -f -w 1 -I site \
-+				"$(site_eid4 "$site")"
-+			ip netns exec "$x1" ping -q -f -w 1 -I site \
-+				"$(site_eid6 "$site")"
-+		done > /dev/null 2>&1 &
-+		loops+=($!)
-+	done
-+
-+	while kill -0 "${pids[0]}" 2> /dev/null; do
-+		sites_batch "" 5000 5200 'printf "nexthop del id %d\n", nh'
-+		check_err $? "the sites are not removed"
-+		sites_add 5000 5200
-+		check_err $? "the sites are not installed again"
-+		sites_batch 6 5000 5016 '
-+			printf "nexthop replace id %d encap ip" \
-+				" dst 198.19.%d.%d dev lisp101\n", nh, hi, lo
-+		'
-+		check_err $? "the RLOCs of sites are not replaced"
-+		sites_batch 6 5000 5016 '
-+			printf "nexthop replace id %d encap %s dst %s" \
-+				" dev lisp101\n", nh, encap, rloc
-+		'
-+		check_err $? "the RLOCs of sites are not restored"
-+		rounds=$((rounds + 1))
-+	done
-+	log_info "$rounds rounds of changes under traffic"
-+
-+	wait "${loops[@]}"
-+	for pid in "${pids[@]}"; do
-+		wait "$pid"
-+		check_err $? "no answer from a site that did not change"
-+	done
-+
-+	# The changes of the other sites cost them less than half their packets.
-+	for site in 5500 5501; do
-+		awk '/packets transmitted/ { n++; if ($4 * 2 < $1) lost = 1 }
-+		     END { exit lost || n != 2 }' "$out/$site.4" "$out/$site.6"
-+		check_err $? \
-+			"most packets of a site that did not change are lost"
-+	done
-+
-+	(( $(count_nexthops) == nexthops ))
-+	check_err $? "unexpected count of nexthops"
-+	site_check 5002 "$(site_rloc 5002)"
-+	site_check 5199 "$(site_rloc 5199)"
-+	site_check 5500 "$(site_rloc 5500)"
-+
-+	log_test "Mappings changed under traffic"
-+}
-+
-+down_test()
-+{
-+	local start
-+	local duration
-+	local pid
-+
-+	RET=0
-+
-+	ip netns exec "$x1" ping -q -f -w 4 -I site "$(site_eid4 7500)" \
-+		> /dev/null 2>&1 &
-+	pid=$!
-+
-+	busywait_for_counter "$BUSYWAIT_TIMEOUT" 1 tx_packets > /dev/null
-+	check_err $? "no packet before the device goes down"
-+
-+	start=$(timestamp_ms)
-+	ip -n "$x1" link set lisp101 down
-+	duration=$(elapsed "$start")
-+	log_info "device down with its nexthops and routes in $duration"
-+	(( $(count_nexthops) == 0 ))
-+	check_err $? "nexthops outlive the device"
-+	(( $(count_routes 4) == 0 && $(count_routes 6) == 0 ))
-+	check_err $? "routes outlive the device"
-+
-+	ip -n "$x1" link set lisp101 up
-+	ip -n "$x1" addr add fd01::1/128 dev lisp101 nodad
-+	sites_add 7000 7100
-+	check_err $? "no site can be installed again"
-+	site_check 7000 "$(site_rloc 7000)"
-+	site_check 7099 "$(site_rloc 7099)"
-+
-+	start=$(timestamp_ms)
-+	ip -n "$x1" link del lisp101
-+	log_info "device deleted in $(elapsed "$start")"
-+	(( $(ip -n "$x1" nexthop | wc -l) == 0 ))
-+	check_err $? "nexthops outlive the device"
-+	wait "$pid"
-+
-+	log_test "Device down and deleted"
-+}
-+
-+################################################################################
-+# Main
-+
-+require_command jq
-+require_command tc
-+
-+if ! ip link help lisp 2>&1 | grep -q "^Usage: ... lisp"; then
-+	echo "SKIP: iproute2 does not know the lisp devices"
-+	exit "$ksft_skip"
-+fi
-+
-+if (( LISP_SITES < 8000 || LISP_SITES > 65536 )); then
-+	echo "SKIP: LISP_SITES must be between 8000 and 65536"
-+	exit "$ksft_skip"
-+fi
-+
-+trap cleanup EXIT
-+
-+setup_ns probe || exit "$ksft_skip"
-+out=$(ip -n "$probe" link add lisp0 type lisp id 1 2>&1)
-+if [[ $out == *"Unknown device type"* ]]; then
-+	echo "SKIP: the kernel does not have the lisp devices (CONFIG_LISP)"
-+	exit "$ksft_skip"
-+fi
-+cleanup_ns "$probe"
-+
-+setup
-+ret=$?
-+if (( ret == ksft_skip )); then
-+	exit "$ksft_skip"
-+elif (( ret )); then
-+	echo "FAIL: the setup of the test failed"
-+	exit "$ksft_fail"
-+fi
-+
-+tests_run
-+
-+exit "$EXIT_STATUS"
++++ b/Documentation/networking/lisp.rst
+@@ -0,0 +1,189 @@
++.. SPDX-License-Identifier: GPL-2.0
++.. Copyright (c) 2026 Vincent Jardin <vjardin@free.fr>, Free Mobile
++
++=============================================
++Locator/ID Separation Protocol (LISP) devices
++=============================================
++
++LISP separates the addresses of the hosts, the endpoint identifiers (EIDs),
++from the addresses of the routers that the hosts are reachable through, the
++routing locators (RLOCs). A LISP router, an xTR, carries the packets that are
++sent to a remote EID over UDP to an RLOC of the site of that EID (:rfc:`9300`).
++
++A LISP device is the data plane of an xTR. It encapsulates IPv4 and IPv6
++packets in a LISP header, UDP port 4341, and an IPv4 or IPv6 header, and it
++decapsulates what it receives. The family of the RLOCs is independent from the
++family of the EIDs.
++
++The kernel has no LISP control plane and no map-cache: the association of an
++EID prefix with its RLOCs, a mapping, is a route. Its nexthop gives the RLOC as
++a lightweight tunnel encapsulation, ``encap ip`` for an IPv4 RLOC and ``encap
++ip6`` for an IPv6 one, and has the LISP device as output device. The routes are
++configured, or installed by a LISP control plane in user space (:rfc:`9301`)
++as any routing daemon does. A packet whose destination has no route with an
++RLOC is not resolved by the kernel.
++
++Devices
++=======
++
++There are two kinds of LISP devices.
++
++A device (1) with an instance ID sends and receives the packets of that instance::
++
++  ip link add site type vrf table 10
++  ip link set site up
++  ip link add lisp101 type lisp id 101
++  ip link set lisp101 master site up
++
++It is meant to be in the VRF of the EIDs of the instance: what it receives is
++routed in that VRF, and the routes of that VRF send to it. A site has one
++device per instance, whatever the number of remote sites.
++
++A device (2) that collects metadata receives the packets of all the instance
++IDs that have no device of their own::
++
++  ip link add lisp0 type lisp external
++  ip link set lisp0 up
++
++The instance ID then comes with the RLOC, as the ``id`` of the encapsulation
++of the nexthop. The packets that the device receives have it in their tunnel
++metadata, where a routing rule (``ip rule add tun_id``), a traffic control
++filter or a BPF program finds it.
++
++The device sends with the ``id`` of the encapsulation, from 0 to 16777215,
++even when another device has that instance ID: what comes back is then
++received by that other device. A packet with a larger ``id`` is dropped and
++counted as a transmit error.
++
++A device with an instance ID takes the packets of its instance only while it
++is up: while it is down, they go to the device that collects metadata, if
++there is one.
++
++Both kinds take the RLOC from the tunnel metadata of the packet. A packet
++without metadata, sent by a route that has no encapsulation, is dropped and
++counted as a transmit error.
++
++The sender of a packet that does not fit the path to the RLOC is told the
++size that fits (:rfc:`9300`, section 7.2), unless the metadata come from a
++traffic control action or from a BPF program: such a packet has no route that
++an error can take, it is dropped and counted as a transmit error.
++
++``id IID``
++  The instance ID, from 0 to 16777215. The header of the packets of the
++  instance 0 has no instance ID, and a packet without instance ID is received
++  by the instance 0.
++
++``external``
++  The device collects metadata.
++
++``local ADDR``
++  The source address of the packets that are sent to an RLOC of the same
++  family, a local RLOC. It can be given once per family, and it is a unicast
++  address of global scope: a loopback or a link-local address is refused. A
++  source address in the encapsulation of the nexthop is used instead. Without
++  either, the route to the RLOC gives the source address.
++
++``link DEVICE``
++  A generic option of ``ip link add``, before ``type lisp``. The packets are
++  sent to the RLOCs through ``DEVICE``: by the routes of a VRF when it is a
++  VRF device, by its own routes otherwise. The LISP device receives what
++  comes from the VRF that ``DEVICE`` is, or is in. Without link, or with a
++  link that is in no VRF, the RLOCs are in the main table. That VRF is read
++  when the LISP device is set up: after ``DEVICE`` moves to another VRF, set
++  the LISP device down and up. The LISP device is removed with ``DEVICE``::
++
++    ip link add link wan name lisp101 type lisp id 101 local 192.0.2.1
++
++The devices that have the same VRF of RLOCs share their UDP sockets, one per
++address family. The sockets are in the network namespace of ``DEVICE``: the
++one that the LISP device is created from, unless ``link-netns`` names another
++one, which the LISP device is then removed with. Per VRF of RLOCs, one device
++has a given instance ID and one device collects metadata: the VRF that a
++device was set up with while it is up, the one of ``DEVICE`` otherwise. The
++sockets of a VRF and those of the main table cannot coexist: the RLOCs of a
++network namespace are either in VRFs or in the main table.
++
++Mappings
++========
++
++The RLOC of an EID prefix is a nexthop, shared by the prefixes of the same
++site, or a group of nexthops for the RLOCs that share the traffic::
++
++  ip -6 nexthop add id 1 encap ip dst 198.51.100.1 dev lisp101
++  ip -6 nexthop add id 2 encap ip6 dst 2001:db8::1 dev lisp101
++  ip nexthop add id 3 group 1,3/2,1
++
++  ip route add 10.1.0.0/16 vrf site nhid 1
++  ip -6 route add 2001:db8:1::/48 vrf site nhid 3
++
++An IPv6 nexthop is used by IPv4 and IPv6 routes. With the device that
++collects metadata, the nexthop gives the instance ID too::
++
++  ip -6 nexthop add id 4 encap ip id 102 dst 198.51.100.1 dev lisp0
++
++A route can carry the encapsulation itself, without nexthop object. This does
++not scale with the number of RLOCs: the IPv4 routes that only differ by their
++encapsulation are compared with each other when one is added.
++
++A group counts the packets that it forwards to each of its nexthops
++(``ip -s nexthop``).
++
++A nexthop is removed with its routes when the device goes down.
++
++Checking the IP sources
++=======================
++
++The device decapsulates what comes for its instance ID, from any RLOC: it
++does not check the source of a packet. What the kernel has for any device
++applies to it.
++
++The reverse path filter of IPv4 checks the source EID. With ``rp_filter`` set
++to 1 for a device with an instance ID, a packet is dropped unless the route to
++its source sends to that device, that is, unless its source has a mapping in
++that instance. The packets that it drops are counted as
++``IPReversePathFilter``::
++
++  sysctl -w net.ipv4.conf.lisp101.rp_filter=1
++
++The kernel uses the larger of the value of the device and of ``all``. The
++value 2, the loose check that some distributions set for ``all``, differs only
++for a device that has an IPv4 address: without one, as in these examples, it
++is the same check.
++
++IPv6 has no ``rp_filter``: the ``rpfilter`` match of ip6tables, or the ``fib``
++expression of nftables, makes the same check::
++
++  ip6tables -t raw -A PREROUTING -i lisp101 -m rpfilter --invert -j DROP
++
++These checks do not look at the RLOC that a packet comes from. With mappings
++that user space installs when packets need them, they drop what a site sends
++until the mapping of that site is there.
++
++They do not look at the instance ID either: their lookup has no tunnel
++metadata, which a routing rule with ``tun_id`` needs. With a device that
++collects metadata, the source is checked in the tables that the other rules
++give, not in the table of the instance of the packet.
++
++The packets that a device that collects metadata receives have the RLOC that
++they come from and their instance ID in their tunnel metadata, which a traffic
++control filter matches with the source EID. These filters accept an EID
++prefix from the RLOC of its site and drop what else the device receives,
++which the last one counts::
++
++  tc qdisc add dev lisp0 clsact
++  tc filter add dev lisp0 ingress protocol ip pref 10 flower \
++      enc_key_id 102 enc_src_ip 198.51.100.1 src_ip 10.1.0.0/16 action pass
++  tc filter add dev lisp0 ingress pref 100 matchall action drop
++
++A device with an instance ID gives its packets no tunnel metadata: nothing
++checks the RLOC that they come from.
++
++LISP does not authenticate the RLOC that a packet comes from: any host that
++reaches the UDP port 4341 of the xTR, at any of its addresses in the VRF of
++the RLOCs, can send to an instance, with a source EID that these checks
++accept. Where the RLOCs of the sites are known, filter that port to them, with
++netfilter or in the network of the RLOCs.
++
++With the RLOCs in the main table and ``net.ipv4.udp_l3mdev_accept`` set to 1,
++the sockets also receive what comes to that port in any VRF, the VRFs of the
++EIDs included: leave it at 0, or filter the port in these VRFs.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2f3f48cacded..4fd5dc8737a8 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -15509,6 +15509,7 @@ LISP DATA PLANE DRIVER
+ M:	Vincent Jardin <vjardin@free.fr>
+ L:	netdev@vger.kernel.org
+ S:	Maintained
++F:	Documentation/networking/lisp.rst
+ F:	drivers/net/lisp.c
+ 
+ LIST KUNIT TEST
+diff --git a/drivers/net/Kconfig b/drivers/net/Kconfig
+index 16f398a7a87f..c18fdb9817ee 100644
+--- a/drivers/net/Kconfig
++++ b/drivers/net/Kconfig
+@@ -280,7 +280,8 @@ config LISP
+ 	  (LISP, RFC 9300): a tunnel device that carries the IPv4 and IPv6
+ 	  packets of an instance ID over UDP, to the routing locator (RLOC)
+ 	  that the route or the nexthop of their destination gives as a
+-	  lightweight tunnel encapsulation.
++	  lightweight tunnel encapsulation. See
++	  Documentation/networking/lisp.rst.
+ 
+ 	  The mappings of the destinations to the RLOCs come from user space,
+ 	  from a LISP control plane or from the configuration.
 
 -- 
 2.43.0
