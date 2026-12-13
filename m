@@ -1,77 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.133.4.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797192101;
-	b=ocJI7OLcuYAyYPs5Nz+jmvLU6ZQXXIeV47+mQia/hsUtROZOsQuPWRrodLKWGRfiKJpa
-	 aXC0SqdGT8Kl7V3LY74PdiTEeSGVhnkX2kow/o9YnUXFqPMdUbqq30A07c83R/+4Q0F26
-	 QdCjhr7z4P31hscxJGz/J8CincrOhl8WF0FqPLduKk1PDJehW+39/L7fRzP05hGi8iqG0
-	 +qdu6xCskfNw76CiucGHm0isk6wGj7X83sP6jlfP1gylFxi1mE7DH2NJs7yzCp4Wc5AAA
-	 B4WN8QgYJWJNWnTIamwacjq0wPEbYH8XIBg7kWsd59BJAVmqLABmRfLiZ9/4tASkZbQ==
+	t=1797192370;
+	b=WhqFxcEZwJVYQ4TjdJqTCwFXyIO1jN2ObksWxTavWX26fsYTTfGglMPXxQB9cuOSzGIa
+	 rgCW3JzVxhxCrmHdOGjXT50pfD5AAhfnuUTPgrnbtPZqinvs4nfMicfUd3K+sqoK8/9i4
+	 no72A6gifQ16xx2Dvg0ZRpC98u0nbNvpAsCziLEkbAMN7vobtgHjkhRrUiEkNd6OjNEgN
+	 m21JyD6oV0gL4S/5P2k9BDGP3rKRGMyvGAdKNpc00QIG3GzzUY8b4r4DeCyXwrqCCxkLA
+	 5yXH/RGZ/jukxFOXX6cVNK0uIuL26m+mVUeM6vcyct43QEdLSKRoRbFPBL+yWy0iHlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797192101;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-Original-Sender:
-	 X-Originating-IP:X-ZEDAT-Hint;
-	bh=hcW99BZO66+fVz1yLut6/6kFj6mDMZQ2ezlILwLVxgY=;
-	b=VvEF5gIdma/Q1x9zMiVsTUwNTTZbcC9y4J3X64bkqqMzhBrZoohBv7htr8Z2vyv9+Nsm
-	 NcnEoyjakBSFzjRLHxqGC+Z/u9oeBOID6Rwm6zKUIpzskg87UayhwpwJfLW92QvRgDsul
-	 HqfYmxPfoPENfflkcB2TAHiyNlQS2xK5kWMUTVjzokEum20gGX0FoK4PCR/6UTbFTAJ2R
-	 Q9MiNEFYCiY96hTw608KsTQSuKg8IVUJww1eeE+RD2+7W0mg4f44KLc4dWOriS9cmH3LA
-	 lsmM9nHpurkmlsMaL9WAKZIXpL5NFvQWo70YWqR+ye93TSAdTVQITelPhZYA1veK7mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797192370;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=eGnlT3NSxJx4bbNP90aw0ACEiQ7Ubu2L4vZHdFrvKYM=;
+	b=iKeJ8GloTnyoq6qC59+3yKAujEMlJWc3ZvHQ922UuIs1piaHGW7U0zDnQ+WKQL8vBPQU
+	 2b5nFna48ILpZsDXjN7aSGZABjQB9zd7vC8SNNl/f2+Jb9HhqzcrBTsB7X/khCG6lxpPQ
+	 XHpidAUtUrkI6EXaRFljGCH1Oo3+Oy6Pd9MGsjot8Gtvat0wQFK1+7mGOvdke3SUO/xGV
+	 XSzyWCdttggeTrKSukmX0RJDiyYzxesaKCBRICu0w79+0i1O6CQdfRDyBk7go2X5B1qiY
+	 NEcue4XRPh2PizUOELS6m7UzPLXv9EpH5gU2MVPc11fMQjfIDQygIl/kpJuAY8uz6JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=physik.fu-berlin.de;
-	spf=pass smtp.mailfrom=zedat.fu-berlin.de;
-	dkim=pass header.d=fu-berlin.de header.i=@fu-berlin.de header.a=rsa-sha256 header.s=fub01 header.b="Yh/+FxP8";
-	arc=none smtp.remote-ip=130.133.4.66
-Received: from outpost1.zedat.fu-berlin.de (outpost1.zedat.fu-berlin.de [130.133.4.66])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfsoySzH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B19F6606A31D;
-	Sun, 13 Dec 2026 20:01:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B19F6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=physik.fu-berlin.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zedat.fu-berlin.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3306606A31D;
+	Sun, 13 Dec 2026 20:06:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fu-berlin.de header.i=@fu-berlin.de header.a=rsa-sha256 header.s=fub01 header.b=Yh/+FxP8
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=fu-berlin.de; s=fub01; h=MIME-Version:Content-Transfer-Encoding:
-	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:From:
-	Reply-To:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description:In-Reply-To:
-	References; bh=hcW99BZO66+fVz1yLut6/6kFj6mDMZQ2ezlILwLVxgY=; t=1797192099;
-	x=1797796899; b=Yh/+FxP8R0AYtadQAW8Fcjx0ivzQ1Y8OTzSJfKuXAsreXfBavJ1T1Vn5VmFuk
-	sGJ2j96Qni6D4sIJvkXEdtnHkaoYIFyAcqnPtB/wEcZFRDgpUBoMYvprazVB0JrwoWORIXayvLJ3f
-	MKlC+hNnm/i4FJheAHTsEJdqBkg1odqfudQhqUFDh4CpjRfdDROGy0rOM6UVVFobov1ICHO9nUGzU
-	bg+926Ug2Wj4ZzP394S9tQljwgLkxmP+oFHaeie4s3Np1gUgj75c8utXC/CYw5AypApBQlU6Pe5NY
-	ZwayywwyQcwPV7CEL3tpN34Sb0Z7rltqM4MtWD8u3mqbNRZYjw==;
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
-          by outpost.zedat.fu-berlin.de (Exim 4.100)
-          with esmtps (TLS1.3)
-          tls TLS_AES_256_GCM_SHA384
-          (envelope-from <glaubitz@zedat.fu-berlin.de>)
-          id 1xcplD-00000002rFu-0PwN; Sun, 13 Dec 2026 21:01:31 +0100
-Received: from p57bd95b5.dip0.t-ipconnect.de ([87.189.149.181] helo=suse-laptop.fritz.box)
-          by inpost2.zedat.fu-berlin.de (Exim 4.100)
-          with esmtpsa (TLS1.3)
-          tls TLS_AES_256_GCM_SHA384
-          (envelope-from <glaubitz@physik.fu-berlin.de>)
-          id 1xcplC-00000003Owx-3b69; Sun, 13 Dec 2026 21:01:31 +0100
-Message-ID: <d91239d7b9ed692607dc38408c4b16338c00be86.camel@physik.fu-berlin.de>
-Subject: Re: arch/sh/include/asm/uaccess_32.h:204:1: error: impossible
- constraint in 'asm'
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-To: David Laight <david.laight.linux@gmail.com>, kernel test robot
-	 <lkp@intel.com>
-Cc: Florian Fuchs <fuchsfl@gmail.com>, oe-kbuild-all@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Date: Sun, 13 Dec 2026 21:01:30 +0100
-In-Reply-To: <20261213143449.48b91d53@pumpkin>
-References: <20261213142050.7oFDbKNU-lkp@intel.com>
-	 <20261213143449.48b91d53@pumpkin>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.2 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfsoySzH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 270161F00936;
+	Sun, 13 Dec 2026 20:06:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797192369;
+	bh=eGnlT3NSxJx4bbNP90aw0ACEiQ7Ubu2L4vZHdFrvKYM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=jfsoySzHlTJ46Wh0Odln/yZpNYSaHrwm9oSdp2SD54fmTdgUrqHoDcITvudy3FNmE
+	 5bk3WAnMz1ptp0P2oSqBYUqV/GBe5aG74FMExPPFthPhrsGhRxoazOzIcU+ZnIs41R
+	 lMCRACYT7IKNWcjOejpL4eAvZ5zTR6gnQdoItL5uDT5523PUDpd+c4IDss4qGyvWV/
+	 EZN0FDb/hiJiJAdyxqbXEP2ESeKKFIiyVrDh85ZTtilpfkbTl/lQSnLTX4P1dAtmL1
+	 lxVFRFldjTLvreXAEHl22kwkdlzZ5XUeeaPY64gdUv0tBN0ERAcfzgdUVcM0ntq47k
+	 6ZmwldVfvf9DQ==
+Date: Sun, 13 Dec 2026 20:04:56 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Jaakko Koivisto <jmatko@utu.fi>
+Cc: Andreas Klinger <ak@it-klinger.de>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, <linux-iio@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v3 0/6] iio: chemical: sgp40: add functions for serial
+ number readback, self-test, and heater control
+Message-ID: <20261213200456.69f78940@jic23-hlaptop>
+In-Reply-To: <20261210133756.1122466-1-jmatko@utu.fi>
+References: <20261210133756.1122466-1-jmatko@utu.fi>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,34 +62,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Original-Sender: glaubitz@physik.fu-berlin.de
-X-ZEDAT-Hint: PO
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi David,
+On Thu, 10 Dec 2026 15:37:50 +0200
+Jaakko Koivisto <jmatko@utu.fi> wrote:
 
-On Sun, 2026-12-13 at 14:34 +0000, David Laight wrote:
-> That 'retval' is a label, badly named and I don't understand why it is bo=
-th an
-> output and input parameter.
-> I'd guess it is historic.
->=20
-> It might be enough to assign the pointer to a local.
->=20
-> But I also think that the second user access can fault - the address migh=
-t be
-> n*PAGE_SIZE - 4 and the second page not mapped.
->=20
-> You are also likely to get better code if you don't force the 64bit value
-> into a register pair. Pass the high and low 32bit as separate arguments.
+> Add commands for getting the Sensirion SGP40 VOC-sensor
+> serial number, controlling the device's internal heater,
+> and running the device self-test.
 
-I did the implementation of the 64-bit variants back then based on the
-32-bit variants, but the code is certainly not optimal. I'm open to
-patches if you would like to suggest a better implementation.
+> 
+> Replace the manual mutex_lock()/mutex_unlock() with guard()().
+> Simplifies the locking patterns, making it easier to add new mutex-guarded
+> variable 'heater_enabled' in patch 6. Extends the lock to cover i2c
+> communications with the device.
+> 
+> Include missing header files as per include what you use principle.
+> 
+> Fixes issue with converting all i2c errors to EIO in
+> sgp40_measure_resistance_raw(). Included in the patchset as it was found
+> due to reviewer flagging the same issue in the v1 patches.
+> 
+> Changes in v3:
+> - Included missing header files. Separate patch was added for header
+>   files missing from the original driver, and headers missing from
+>   patches 3,4, and 6 added into respective patches.
+> 
+> - Added Reviewed-by tag from v2 review to patch 1.
+> 
+> - Use local dev variable instead of data->dev in sgp40_get_serial_number(),
+>   sgp40_turn_heater_off(), and sgp40_execute_self_test().
+> 
+> - Use reverse christmas tree order for local variable definitions.
+> 
+> - Changed back to use dev_err() instead of dev_err_probe() in functions
+>   which are not called from sgp40_probe().
+> 
+> - Use scoped_guard() instead of guard()() in sgp40_calc_voc().
+> 
+> - Added blank lines around guard()() statements.
+> 
+> - Fixed missing newline in sgp40_turn_heater_off().
+> 
+> - Replaced unnecessary sysfs_emit_at(buf, 0, ...) with sysfs_emit(), and
+>   'if (ret < 0)' with 'if (ret)' in serialnumber_show().
+> 
+> - Split several long lines (checkpatch warning lines over 100 chars).
+> 
+> - Link to v2: https://lore.kernel.org/linux-iio/20261102091258.247402-1-jmatko@utu.fi/
+> - Link to v1: https://lore.kernel.org/linux-iio/20260918134019.1101308-1-jmatko@utu.fi/
+> 
+> Jaakko Koivisto (6):
+>   iio: chemical: sgp40: Do not convert I2C errors to EIO
+>   iio: chemical: sgp40: Add missing header files
+>   iio: chemical: sgp40: Replace manual locking with guard()
+>   iio: chemical: sgp40: Implement get_serial_number-command
+>   iio: chemical: sgp40: Implement execute_self_test-command
+>   iio: chemical: sgp40: Implement turn_heater_off-command
+> 
+>  drivers/iio/chemical/sgp40.c | 270 +++++++++++++++++++++++++++++++----
+>  1 file changed, 245 insertions(+), 25 deletions(-)
+> 
 
-Adrian
-
---=20
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer
-`. `'   Physicist
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
