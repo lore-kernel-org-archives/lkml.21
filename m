@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797132015;
-	b=o9f+Z7tMCv1ERSkU93sqx5LIqVKj5SjhzuTGbcSFybFlBA2Z2UtJsN1KmF/rYN4JZiJ6
-	 M1eYqazeSQjHqoyEsroA2AmW4iXHoDHH6bxLNblj8F2AY9xdK22omERdasH9jldynkqII
-	 f2hTg4l0QEvxMsYyepfYyaJHRxL4IqXoAcSSD80le57G5IVDmSkEMuOhPslNtW9Gj4LrS
-	 7Nq/TFVWFKR5zRC68s130xgp4fFGRtxWEAwLCrIlbm4AdqJSEFGNtIkZK2WSnRwOsc4Db
-	 NKfse4sPFPM6TwkXCws+5snmMbpcqIi3Hfxkj/2BYaedqykJCvr4KaVbNsne1caiB1A==
+	t=1797132178;
+	b=3pcpMCv2Y6SFUJRYIkzf8szAGX29KVbtFPiFi4FiCk5wEW47tpBAZamvoB4w4uU3D3tu
+	 sLdqum1EOO+1+ueip8lirEp4rDh7oNpEHc1yTDElMu8f2Y6pTYg0IT7OZS37pe8xs58le
+	 fQ60RZjmeWjgWjXescE1M2kj7SgmKBEDgiF8TPql7NlJWnW0Rs+Ydrh8Jwc0FqSyYkvpr
+	 ZjT9j3iAkDO50162IbHMyG1ZGKse14P0w15Kb1jkUGykD3gL4gqidZCIQs3HECoc9WIbn
+	 6PYBg6ZJgMK3mLp3PRbE1sFADLVbA9m2agQ2MWEMufoeM4dH5oB0J0nk9911c0s1S3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797132015;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=sooceDE/TwBqJ8h3FgJPH0JMF+71NJF/QNGsR2gWwVA=;
-	b=vMGB21FL4TV8NVZXHxdPFn8cHO/LthzlqsJSd88Pb1OXtrV/b8qOteg3GUov63MSX3q9
-	 hJNeQPuDbvhFUfPzCQ+lmly2LUhcaGnCpqG2X5K8MsR7k1sAt9WRsQXTdunhNRO822zx7
-	 eQ6oW+l/NftWKRWMSBXYPBM0kzQDQm3XWGgPlz1r1ku/IE5P6S/oWbcjLd9dFBFK5CtXH
-	 Lxbk/CyD+G6q4hO7UXQVvn11zzUDIOJfucfL+6U0cuK1j18NIHUxVRR4btO2mwGywqBr8
-	 Rbbs9BUj4in6gGrOAzTuJC/xPPw8lVRl+1qPXsxWEchKoAv9BnKgNTqizgkRHTUIoog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797132178;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=j7u3aq+244B4OB7I7YUu8jAnMPcsoJde7tjyx3yPkQE=;
+	b=ETQhjtJIR/sDpa+nYyfceKgDom0nmL2eJB8OwfzON/g91YEgRHpBdEAgknHt9Vm/Opmp
+	 LFkdg0TXu/4XPyCZujlx4lTAAkN2KUX4tTqs5VgrPumws2iuZJft8jSXgtYwpff3IdTU6
+	 JpF4MIMWPWqS9KspmGRhJgt9RnOGNBF1MnoXQds83JzMDBtnr4w2KZSRKrE1lyX0Vu+a5
+	 h5+R0pez5ktA43HRlR/dQn/XvdCqDH3MdpVXU5lpPws056uaSFoW/7JkBeD/klidNQsIn
+	 SL+AMM6qDPpSapGgmYy4q38jHCdqLYCeyLlcIF8WjK+vsuXYvwmNS1nugGJXxE6fnAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EaG9DDH6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DURIhiMa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26123606A31D;
-	Sun, 13 Dec 2026 03:20:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AC88606A31D;
+	Sun, 13 Dec 2026 03:22:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EaG9DDH6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 688F31F00936;
-	Sun, 13 Dec 2026 03:20:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DURIhiMa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6D251F00936;
+	Sun, 13 Dec 2026 03:22:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797132014;
-	bh=sooceDE/TwBqJ8h3FgJPH0JMF+71NJF/QNGsR2gWwVA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EaG9DDH6tNDvsXas3gw3swqdNmUPaYDLsFSyhH39R/v2bPM1DAA6n+qsDGs+1wbJ7
-	 hm9SphX30Ts3H1qmiElZ9g+iXERWvtCJh3DVji4xOtgWI3P9vAPcCUQkWCHjHZMS9H
-	 ubmlfiMMmsu0nCkaLPKL18HFZ7gFsxkDLtdg873acSenkXvFTXOhRTv5i0MHKRx32E
-	 k4WxqFnA2FQj/1bhvIk76cR6lVCbWxmgMjRkBFjcE5C4kA8gO0RzdatJvZ5TqvckXu
-	 OZxMZ1PV/Pc8G8D2beTJIGSQsrHdJfQ5MsFP8beziOQr7PneHRFLYDh5oz8HoVhmmm
-	 Hb9GajnXtWhJg==
-Message-ID: <sashiko-outbox-266250@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] serial: 8250: Fix RS485 timer cancellation deadlock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: ShanShanZhang <shanshanzhang711@gmail.com>, linux-serial@vger.kernel.org, linux-rt-devel@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org
-In-Reply-To: <20261213030458.123667-1-shanshanzhang711@gmail.com>
-References: <20261213030458.123667-1-shanshanzhang711@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797132177;
+	bh=j7u3aq+244B4OB7I7YUu8jAnMPcsoJde7tjyx3yPkQE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=DURIhiMaW9XYKh39r03Y2S7HEjRHMl2lLr3EsAOUmfGuyVfgYH2vWB43ahgKjwuqr
+	 0dLjj69ifINuanGe02onyzvbdc01OMmDTJG983uDRJxDjxPsRVDZEVMalQ7QMABK6D
+	 tczRqyRaze2gwLGQwjoqBtqAOPfFANgFbTpA103+qVCpYzNd4w6Y6oT9zR7ZKYPgyP
+	 y8LiEwCSYlq/9mS5oonlc6r75bCUizKrueoxBEtDXK7mxEM9/w/NSG1nFbWxVX0xik
+	 GLhmTAOT++wFcD4plQ/KnUsKYxXYvFzOaPa+GeZwGVLahOe3jSq3KJA+hQHzcDZ7EB
+	 vnnhi2Lg/EZhw==
+Date: Sun, 13 Dec 2026 03:22:53 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Archit Anant <architanant5@gmail.com>
+Cc: dlechner@baylibre.com, andy@kernel.org, nuno.sa@analog.com,
+ u.kleine-koenig@baylibre.com, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, joshua.crofts1@gmail.com
+Subject: Re: [PATCH v7 06/11] iio: adc: ti-ads1015: Remove
+ ads1015_set_power_state()
+Message-ID: <20261213032253.12b02f82@jic23-hlaptop>
+In-Reply-To: <20261211060715.22557-7-architanant5@gmail.com>
+References: <20261211060715.22557-1-architanant5@gmail.com>
+	<20261211060715.22557-7-architanant5@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,252 +62,182 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 03:20:14 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] serial: 8250: missing EXPORT_SYMBOL_GPL for
-  serial8250_em485_destroy_flush()
-- [High] serial: 8250: unregister flushes em485 before
-  uart_remove_one_port()
-- [High] serial: 8250: stale stop_tx_timer calls serial8250_rpm_get()
-  before check
-- [Medium] serial: 8250: port re-registration does not destroy or flush
-  em485
-- [Medium] serial: 8250: serial8250_em485_init() returns spurious -EBUSY
-  on re-enable
-- [Medium] serial: 8250: serial8250_suspend_port() omits
-  em485_destroy_work flush
-- [Low] serial: 8250: Fixes trailer cites e490c9144cfa instead of
-  6e0a5de2136b
---
+On Fri, 11 Dec 2026 11:37:10 +0530
+Archit Anant <architanant5@gmail.com> wrote:
 
-commit f27fec6a471b4c71459c0bfa1f996123fa3d24d7
-Author: ShanShanZhang <shanshanzhang711@gmail.com>
+> Remove the unnecessary ads1015_set_power_state() helper and
+> use runtime PM helpers directly at the call sites.
+> 
+> Use PM_RUNTIME_ACQUIRE_IF_ENABLED_AUTOSUSPEND() to manage the
+> runtime PM reference in __ads1015_read_info_raw(), ensuring
+> it is automatically released on function exit, including
+> error paths.
 
-> serial: 8250: Fix RS485 timer cancellation deadlock
->
-> serial8250_em485_destroy() can be called from ->rs485_config() while the
-> UART port lock is held.  It calls hrtimer_cancel(), which waits for a
-> running hrtimer callback to finish.  Both em485 hrtimer callbacks take
-> the same UART port lock, so the following lock cycle is possible:
->
->     CPU A: ->rs485_config()
->            hold uart port lock
->            hrtimer_cancel() waits for callback
->
->     CPU B: hrtimer callback
->            waits for uart port lock
->
-> The wait path can sleep on PREEMPT_RT and busy-waits otherwise, so it is
-> not valid under the interrupt-disabled port lock.  Simply changing to
-> hrtimer_try_to_cancel() is also insufficient because a callback that is
-> already running may still dereference the em485 instance if it is freed.
->
-> Detach the em485 state under the port lock and mark its timers stale.
-> Queue a work item to cancel and free it after dropping the lock.  The
-> callbacks ignore detached instances, so a still pending timer can fire
-> safely while waiting for cleanup.  Re-enabling software RS485 returns
-> -EBUSY until the old instance has been released.
->
-> serial8250_unregister_port() flushes the cleanup work before the port is
-> removed or potentially reinitialized.
->
-> Fixes: e490c9144cfa ("tty: Add software emulated RS485 support for 8250")
-> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+Why is the IF_ENABLED variant appropriate rather than
+the more commonly used one without that?
 
-[Severity: Low]
-The Fixes: tag cites e490c9144cfa ("tty: Add software emulated RS485 support
-for 8250"), which used non-waiting del_timer() calls in
-serial8250_em485_destroy().  The hrtimer_cancel() calls that introduce this
-deadlock were added in 6e0a5de2136b ("serial: 8250: Use hrtimers for rs485
-delays").  Should this be:
+If runtime PM is turned off we normally want to carry on
+anyway as the power is normally turned on under those
+circumstances.  It is a subtle corner case so needs a 'why'
+in the cover letter.
 
-  Fixes: 6e0a5de2136b ("serial: 8250: Use hrtimers for rs485 delays")
+Also wrap closer to 75 chars.
 
-[ ... ]
-
-> diff --git a/drivers/tty/serial/8250/8250_core.c b/drivers/tty/serial/825=
-0/8250_core.c
-> index 42319843cb5b0..685ce7b0fcf7f 100644
-> --- a/drivers/tty/serial/8250/8250_core.c
-> +++ b/drivers/tty/serial/8250/8250_core.c
-> @@ -951,6 +951,7 @@ void serial8250_unregister_port(struct uart_8250_port=
- *uart)
->  		guard(uart_port_lock_irqsave)(&uart->port);
->  		serial8250_em485_destroy(uart);
->  	}
-> +	serial8250_em485_destroy_flush(uart);
-> =20
->  	uart_remove_one_port(&serial8250_reg, &uart->port);
->  	if (serial8250_isa_devs) {
-
-[Severity: High]
-Can a concurrent TIOCSRS485 ioctl race with serial8250_unregister_port()
-because em485 is destroyed and flushed before uart_remove_one_port()?
-
-uart_ioctl(TIOCSRS485) -> uart_set_rs485_config() does not take serial_mutex
-and remains reachable until uart_remove_one_port() hangs up the tty and
-drains state->refcount:
-
-CPU0                              CPU1
-serial8250_unregister_port()
-  if (uart->em485) ...
-  serial8250_em485_destroy_flush()
-                                  uart_ioctl(TIOCSRS485)
-                                    serial8250_em485_init()
-                                    serial8250_em485_destroy()
-                                      queue_work(..., em485_destroy_work)
-  uart_remove_one_port()
-  serial8250_init_port()
-    INIT_WORK(&up->em485_destroy_work, ...)  <-- corrupts queued work
-
-In addition, the unlocked if (uart->em485) check can observe NULL after a
-concurrent serial8250_em485_destroy() clears p->em485 but before it calls
-queue_work(), causing flush_work() to return before the work is queued.
-When serial8250_isa_devs is NULL, subdrivers such as
-of_platform_serial_remove() also assert reset and disable runtime PM right
-after serial8250_unregister_port() returns.
-
-Destroying and flushing em485 after uart_remove_one_port() completes, and
-before serial8250_init_port() or clearing uart->port.dev, would close both
-races.
-
-[Severity: Medium]
-Does __serial8250_register_8250_port() also need to destroy and flush em485
-when reusing an existing port slot?
-
-When serial8250_register_8250_port() replaces a matching slot,
-__serial8250_register_8250_port() calls uart_remove_one_port() and then
-overwrites uart->capabilities, uart->port.dev, and the RS485 callbacks
-without holding uart->port.lock (and clears uart->port.dev on error).
-Unflushed detached timers from the previous port can still run against those
-fields, and a non-NULL uart->em485_zombie causes uart_rs485_config() on the
-new port to receive -EBUSY and wipe port->rs485 and its GPIOs.
-
-[Severity: Medium]
-Should serial8250_suspend_port() (and serial8250_suspend() in
-8250_platform.c) also flush em485_destroy_work before uart_suspend_port()?
-
-Because serial8250_em485_destroy() now defers hrtimer_cancel() to system_wq,
-disabling RS485 shortly before system suspend can leave a detached
-stop_tx_timer armed after uart_suspend_port() powers down the port, allowing
-its callback to call serial8250_rpm_get() on a suspending or suspended
-device.
-
-> diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/825=
-0/8250_port.c
-> index 36b2b0a2c05cd..ec331ebaa1240 100644
-> --- a/drivers/tty/serial/8250/8250_port.c
-> +++ b/drivers/tty/serial/8250/8250_port.c
-
-[ ... ]
-
-> @@ -571,6 +573,10 @@ static int serial8250_em485_init(struct uart_8250_po=
-rt *p)
->  	/* Port locked to synchronize UART_IER access against the console. */
->  	lockdep_assert_held_once(&p->port.lock);
-> =20
-> +	/* A previous instance is still being released by em485_destroy_work. */
-> +	if (READ_ONCE(p->em485_zombie))
-> +		return -EBUSY;
-> +
->  	if (p->em485)
->  		goto deassert_rts;
-> =20
-> @@ -604,21 +610,41 @@ static int serial8250_em485_init(struct uart_8250_p=
-ort *p)
->   *	The function is supposed to be called from .rs485_config callback
->   *	or from any other callback protected with p->port.lock spinlock.
->   *
-> + *	hrtimer_cancel() may wait for a callback which takes p->port.lock, so
-> + *	the timers cannot be waited for while holding that lock.  Detach the
-> + *	instance and release it from em485_destroy_work() instead.  A later
-> + *	serial8250_em485_init() returns -EBUSY until the instance is freed.
-> + *
->   *	See also serial8250_em485_init()
->   */
->  void serial8250_em485_destroy(struct uart_8250_port *p)
+> 
+> For event configuration and buffer operations, retain
+> explicit reference management as the runtime PM reference
+> must remain held beyond the lifetime of the respective
+> function.
+> 
+> Mark the device as last busy before putting it into
+> autosuspend.
+> 
+> Suggested-by: Jonathan Cameron <jic23@kernel.org>
+> Signed-off-by: Archit Anant <architanant5@gmail.com>
+> ---
+>  drivers/iio/adc/ti-ads1015.c | 56 ++++++++++++++----------------------
+>  1 file changed, 21 insertions(+), 35 deletions(-)
+> 
+> diff --git a/drivers/iio/adc/ti-ads1015.c b/drivers/iio/adc/ti-ads1015.c
+> index 9fd07ee21ede8..2190a2cbf027c 100644
+> --- a/drivers/iio/adc/ti-ads1015.c
+> +++ b/drivers/iio/adc/ti-ads1015.c
+> @@ -366,30 +366,6 @@ static const struct iio_chan_spec tla2024_channels[] = {
+>  	IIO_CHAN_SOFT_TIMESTAMP(ADS1015_TIMESTAMP),
+>  };
+>  
+> -
+> -#ifdef CONFIG_PM
+> -static int ads1015_set_power_state(struct ads1015_data *data, bool on)
+> -{
+> -	int ret;
+> -	struct device *dev = regmap_get_device(data->regmap);
+> -
+> -	if (on)
+> -		ret = pm_runtime_resume_and_get(dev);
+> -	else
+> -		ret = pm_runtime_put_autosuspend(dev);
+> -
+> -	return ret < 0 ? ret : 0;
+> -}
+> -
+> -#else /* !CONFIG_PM */
+> -
+> -static int ads1015_set_power_state(struct ads1015_data *data, bool on)
+> -{
+> -	return 0;
+> -}
+> -
+> -#endif /* !CONFIG_PM */
+> -
+>  static
+>  int ads1015_get_adc_result(struct ads1015_data *data, int chan, int *val)
 >  {
-> -	if (!p->em485)
-> +	struct uart_8250_em485 *em485 =3D p->em485;
-> +
-> +	if (!em485)
->  		return;
-> =20
-> -	hrtimer_cancel(&p->em485->start_tx_timer);
-> -	hrtimer_cancel(&p->em485->stop_tx_timer);
-> +	em485->active_timer =3D NULL;
-> +	em485->tx_stopped =3D true;
-> =20
-> -	kfree(p->em485);
-> +	WRITE_ONCE(p->em485_zombie, em485);
->  	p->em485 =3D NULL;
-> +
-> +	queue_work(system_wq, &p->em485_destroy_work);
+> @@ -532,26 +508,26 @@ static int ads1015_read_avail(struct iio_dev *indio_dev,
+>  static int __ads1015_read_info_raw(struct ads1015_data *data,
+>  				   struct iio_chan_spec const *chan, int *val)
+>  {
+> +	struct device *dev = regmap_get_device(data->regmap);
+>  	int ret;
+>  
+>  	if (ads1015_event_channel_enabled(data) &&
+>  	    data->event_channel != chan->address)
+>  		return -EBUSY;
+>  
+> -	ret = ads1015_set_power_state(data, true);
+> -	if (ret < 0)
+> +	PM_RUNTIME_ACQUIRE_IF_ENABLED_AUTOSUSPEND(dev, guard);
+> +	ret = PM_RUNTIME_ACQUIRE_ERR(&guard);
+> +	if (ret)
+>  		return ret;
+>  
+>  	ret = ads1015_get_adc_result(data, chan->address, val);
+> -	if (ret < 0) {
+> -		ads1015_set_power_state(data, false);
+> +	if (ret < 0)
+>  		return ret;
+> -	}
+>  
+>  	*val = sign_extend32(*val >> chan->scan_type.shift,
+>  			     chan->scan_type.realbits - 1);
+>  
+> -	return ads1015_set_power_state(data, false);
+> +	return 0;
 >  }
->  EXPORT_SYMBOL_GPL(serial8250_em485_destroy);
-
-[Severity: Medium]
-Will back-to-back TIOCSRS485 disable and re-enable calls now fail with
-spurious -EBUSY?
-
-serial8250_em485_destroy() unconditionally defers release to system_wq even
-when neither timer is armed or running, and serial8250_em485_init() returns
--EBUSY until em485_destroy_work clears p->em485_zombie.  Previously
-serial8250_em485_destroy() completed synchronously, so this is a
-timing-dependent UAPI regression for userspace callers.  Trying
-hrtimer_try_to_cancel() on the fast path, or keeping struct uart_8250_em485
-allocated for the port lifetime, would avoid the spurious -EBUSY.
-
-> +/**
-> + * serial8250_em485_destroy_flush() - wait for detached em485 instances
-> + * @p:	uart_8250_port port instance
-> + *
-> + * This function may sleep and must not be called with p->port.lock held.
-> + */
-> +void serial8250_em485_destroy_flush(struct uart_8250_port *p)
-> +{
-> +	flush_work(&p->em485_destroy_work);
-> +}
-
-[Severity: High]
-Is EXPORT_SYMBOL_GPL(serial8250_em485_destroy_flush) missing here?
-
-When CONFIG_SERIAL_8250=3Dm, 8250_port.o is linked into 8250_base.ko while
-8250_core.o is linked into 8250.ko, so the call from
-serial8250_unregister_port() fails modpost with an undefined symbol error.
-
-[ ... ]
-
-> @@ -1360,6 +1386,9 @@ static enum hrtimer_restart serial8250_em485_handle=
-_stop_tx(struct hrtimer *t)
->  	guard(serial8250_rpm)(p);
->  	guard(uart_port_lock_irqsave)(&p->port);
-> =20
-> +	if (p->em485 !=3D em485)
-> +		return HRTIMER_NORESTART;
+>  
+>  static int ads1015_read_raw(struct iio_dev *indio_dev,
+> @@ -709,6 +685,7 @@ static int ads1015_enable_event_config(struct ads1015_data *data,
+>  {
+>  	int low_thresh = data->thresh_data[chan->address].low_thresh;
+>  	int high_thresh = data->thresh_data[chan->address].high_thresh;
+> +	struct device *dev = regmap_get_device(data->regmap);
+>  	int ret;
+>  	unsigned int val;
+>  
+> @@ -735,7 +712,7 @@ static int ads1015_enable_event_config(struct ads1015_data *data,
+>  	if (ret)
+>  		return ret;
+>  
+> -	ret = ads1015_set_power_state(data, true);
+> +	ret = pm_runtime_resume_and_get(dev);
+>  	if (ret < 0)
+>  		return ret;
+>  
+> @@ -744,7 +721,7 @@ static int ads1015_enable_event_config(struct ads1015_data *data,
+>  	ret = ads1015_get_adc_result(data, chan->address, &val);
+>  	if (ret) {
+>  		ads1015_event_channel_disable(data, chan->address);
+> -		ads1015_set_power_state(data, false);
+> +		pm_runtime_put_autosuspend(dev);
+>  	}
+>  
+>  	return ret;
+> @@ -753,6 +730,7 @@ static int ads1015_enable_event_config(struct ads1015_data *data,
+>  static int ads1015_disable_event_config(struct ads1015_data *data,
+>  	const struct iio_chan_spec *chan, int comp_mode)
+>  {
+> +	struct device *dev = regmap_get_device(data->regmap);
+>  	int ret;
+>  
+>  	if (!ads1015_event_channel_enabled(data))
+> @@ -774,7 +752,9 @@ static int ads1015_disable_event_config(struct ads1015_data *data,
+>  
+>  	ads1015_event_channel_disable(data, chan->address);
+>  
+> -	return ads1015_set_power_state(data, false);
+> +	pm_runtime_put_autosuspend(dev);
 > +
->  	if (em485->active_timer =3D=3D &em485->stop_tx_timer) {
->  		p->rs485_stop_tx(p, true);
->  		em485->active_timer =3D NULL;
+> +	return 0;
+>  }
+>  
+>  static int ads1015_write_event_config(struct iio_dev *indio_dev,
+> @@ -830,17 +810,23 @@ static irqreturn_t ads1015_event_handler(int irq, void *priv)
+>  static int ads1015_buffer_preenable(struct iio_dev *indio_dev)
+>  {
+>  	struct ads1015_data *data = iio_priv(indio_dev);
+> +	struct device *dev = regmap_get_device(data->regmap);
+>  
+>  	/* Prevent from enabling both buffer and event at a time */
+>  	if (ads1015_event_channel_enabled(data))
+>  		return -EBUSY;
+>  
+> -	return ads1015_set_power_state(iio_priv(indio_dev), true);
+> +	return pm_runtime_resume_and_get(dev);
+>  }
+>  
+>  static int ads1015_buffer_postdisable(struct iio_dev *indio_dev)
+>  {
+> -	return ads1015_set_power_state(iio_priv(indio_dev), false);
+> +	struct ads1015_data *data = iio_priv(indio_dev);
+> +	struct device *dev = regmap_get_device(data->regmap);
+> +
+> +	pm_runtime_put_autosuspend(dev);
+> +
+> +	return 0;
+>  }
+>  
+>  static const struct iio_buffer_setup_ops ads1015_buffer_setup_ops = {
 
-[Severity: High]
-Can a stale stop_tx_timer callback still invoke pm_runtime_get_sync() in
-hardirq context before checking p->em485 !=3D em485?
-
-guard(serial8250_rpm)(p) runs before acquiring p->port.lock and checking
-whether em485 was detached, contradicting the comment in
-serial8250_em485_destroy_work() that stale callbacks do not touch the
-hardware.  Because serial8250_em485_destroy() leaves stop_tx_timer armed
-asynchronously, a UART_CAP_RPM driver that does not call
-pm_runtime_irq_safe() (such as 8250_omap) can autosuspend after RS485 is
-disabled.  When the detached timer fires, __pm_runtime_resume() hits
-might_sleep_if() in hardirq context and calls omap8250_runtime_resume(),
-which restores UART registers and takes guard(uart_port_lock_irq)(&up->port=
-),
-re-enabling interrupts inside hardirq.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213030458.1236=
-67-1-shanshanzhang711@gmail.com?part=3D1
