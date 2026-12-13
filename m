@@ -1,45 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797176016;
-	b=lSZS3F/NmUnc2Myac+jpJ/FhZ+LYWrJqGnXOSnfmV/hDvajXSmeLVWvg7uVmiAZZhwZG
-	 Kbp8Bn+xRScw3tIjjBOetkuD7ItsGbeMExWyWZPniCKXfyvmgc1oeL/tP9jhJMDKjps9d
-	 U2seIcy25ucBsEkpYj837xI5Ddt7GFcSMnZo8LabESQFUNZOwuxXWeoAsI8jMcdi6aKL5
-	 4iVkWfsoo+IoyyFHiquPDCc32ps215U2rIqmdCNaSbRykM8QYnD9YhitvEWI0MjG7bE8W
-	 WRV8cyIENqQNvEfLFihSAQHVod1cgTcCH4WcdZoRSaAxlHPGX3cE73ubq6ztDHGyZOw==
+	t=1797176024;
+	b=lamhGlgzdsJbHaxu/3n0fiE3BxQtpqERTt8WWW3sn15/DeDw99qWnty4jbw1XJgexDtI
+	 dyWTxw1W9GmSFIMAgR8fFjyTiuTcu9FQZD1u0Fke6ossbsRo13BM2s5kQxFuAhQEkr4LZ
+	 LARkc4/Nsf4fPqgWRd5vMgRc214MWlkz6EcRtxjCEiNJZR19Jg8T1I/WcU/o8Jk1xrfYP
+	 ve7NcBxpFV9Pag7wrRI3DT5FK6Q5grMIs2mKKzveoWAAz9txR3DVj8Qeb/Hds1q8RjLwz
+	 77oPNvYmCUY+BlohyUw1zToSOkXgk7nR8h7GtnAtLFCvODH7F6DC9nSKw0diGc4BItA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797176016;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
-	 In-Reply-To;
-	bh=mIegH19pVshOd6K/t7pPwXPd+OrmCJGlddFg1XEBDGg=;
-	b=U6iw1Zc2D2648b1exarOHP7MRk6O/DxNi9Zy79uS64RcLhGuEUMq7sUiqtXUhTqWxtQE
-	 iHFJ1RbS/R7TsHnBd1svmVoE9NBLZ+XTD+TJ197p3hkVCqlQOqttMjg1gfPT1BP86bcRT
-	 8gAESuDzjnCXZRyA2z/DKGQVXSPQcuY8bafJGagfd2YHAMvg2dx/srVKsApEqnt+xoXKH
-	 DgUkirjlHGgjN0CVObMxCk6exS/RknWmWRYIdhaC4ZCtGRdXyhjz310njeYZ2shGj+bWK
-	 B+LSgk66McKJ8UhoCUlCXlwHufFyiiskIa5yMnjCLy3neNjHs225I78TSLs1IveEf1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797176024;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-AI-Review-Draft;
+	bh=q/NaNIobQoF/xpSMIEx1lf0q6jYi9rD5f3dXtBJ8rCI=;
+	b=VIzQQ+8d8WY1E9/KYKPrGRhetBTwlWkOztkaleYfLzA/itVv9EsUTrxD1Y+4YivExA73
+	 Vpw+qbS68QVV7h9csqRxoALtreOYogeXTNY4BqacCmKedookMBlpuPmv/YoYRbnRqOVER
+	 581iF9RtK1iQ8QqJZuERgAVwXYqKfQ9YIY/BwdSq9S0HFGUhOasl4J777npuFf+KWbUqt
+	 eH9vXkbn5OQAodJLqYBWXx+LM6o3Lr23Ugbcm0tl/XVuSwTl023TWJ3kGpyCBWYEOPzyq
+	 r6ybTiIFv0+bPIFrsHEaI2C8izGB3+n5XRuypbL/AtRWtBhpDMlUmVcRgqGUJGBjflQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMwivaaR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmr4JxmM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99BC4606A31D;
-	Sun, 13 Dec 2026 15:33:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73CB3606A327;
+	Sun, 13 Dec 2026 15:33:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMwivaaR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97F531F01562;
-	Sun, 13 Dec 2026 15:33:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmr4JxmM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55DB71F01563;
+	Sun, 13 Dec 2026 15:33:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797176016;
-	bh=mIegH19pVshOd6K/t7pPwXPd+OrmCJGlddFg1XEBDGg=;
-	h=Date:Cc:Subject:From:To:References:In-Reply-To;
-	b=mMwivaaRCs0PDPAZUzXJuuDfp10vw1egeNZMsHLNNB1c1X/8qP+lVhSVyahBOSLin
-	 ZM07BoQpRaqUr3OBo08Plgy603zL6IxjmUFDKzO4KytrELvihV7TurNwTVBpUHX52U
-	 vz8uVk45EacrxsIH6KEjpZlVrm/3wnunwpNpjSkaYfIEc6EAWf50bGo1dP2z7gurHz
-	 q3mKG4E+rWv6z8An3wKdiuS1jdmeHvtXEYlhAgUASDkEVdE3EPnbSL5w7WSXiR1giI
-	 hIZjHKNhuhW+VlFRKfyY7xvZHKOwE+tJykniRwiNozXYmh9SAFQUqO9MZtB8xs26xe
-	 RaTZJsm8DIWmg==
+	s=k20260515; t=1797176024;
+	bh=q/NaNIobQoF/xpSMIEx1lf0q6jYi9rD5f3dXtBJ8rCI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nmr4JxmME0Qb2zw/0dihAse2DmcWjSosAUZq1sqsSQQpzXqSl/iwSyFtLFr4F/J4B
+	 CuwFa1cCcVACSvvHSlMxq0RPtzgper4c/vQ63yixeMaMkXjWPdn3B69REvGTeMMRYp
+	 GUek8QOEpEIyfC5IYFLe5w3IT1il0fixGf3qysNlizDJVhPWjpJ6U/bEh5i4xJOdXp
+	 lBuq2QjbAKvfZ2GwUwpfnBTVviBthXRAsVkNfD5OiHFhBLtcFxdVrghAKyInIm7xlM
+	 mfdyACfz2nPB05kfgev4l5CMgWiborUMoU835z/t2zop8OaE25f6F3uD3CR4vb/O7T
+	 LaytQ23sForBw==
+Date: Sun, 13 Dec 2026 15:33:34 +0000
+From: Lee Jones <lee@kernel.org>
+To: Tobias Johansson <tobias.johansson@axis.com>
+Cc: Pavel Machek <pavel@kernel.org>,
+	Jacek Anaszewski <jacek.anaszewski@gmail.com>,
+	Johan Adolfsson <johan.adolfsson@axis.com>,
+	Dan Murphy <dmurphy@ti.com>, linux-leds@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Pavel Machek <pavel@ucw.cz>,
+	kernel@axis.com, Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH v2 2/3] leds: lp50xx: Reject excessive component counts
+Message-ID: <179689864361.50849.2802021343644219439@kernel.org>
+References: <20261202-b4-leds-lp50xx-default-intensity-v2-0-786f9b0e39e8@axis.com>
+ <20261202-b4-leds-lp50xx-default-intensity-v2-2-786f9b0e39e8@axis.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,80 +61,58 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sun, 13 Dec 2026 10:33:33 -0500
-Message-Id: <DNJPQ74VOIOM.3VGBB69O3MLUS@kernel.org>
-Cc: "David Matlack" <dmatlack@google.com>, <kexec@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
- <linux-pci@vger.kernel.org>, <linux-riscv@lists.infradead.org>, "Albert Ou"
- <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, "Alex
- Williamson" <alex@shazbot.org>, "Bjorn Helgaas" <bhelgaas@google.com>,
- "Jacob Pan" <jacob.pan@linux.microsoft.com>, "Jason Gunthorpe"
- <jgg@nvidia.com>, "Josh Hilke" <jrhilke@google.com>, "Lukas Wunner"
- <lukas@wunner.de>, "Mike Rapoport" <rppt@kernel.org>, "Palmer Dabbelt"
- <palmer@dabbelt.com>, "Parav Pandit" <parav@nvidia.com>, "Pasha Tatashin"
- <pasha.tatashin@soleen.com>, "Paul Walmsley" <pjw@kernel.org>, "Pranjal
- Shrivastava" <praan@google.com>, "Samiullah Khawaja" <skhawaja@google.com>,
- "Shuah Khan" <shuah@kernel.org>, "Vipin Sharma" <vipinsh@google.com>,
- "kexec" <kexec-bounces@lists.infradead.org>
-Subject: Re: [PATCH 01/18] liveupdate: Export symbols needed by modules
-From: "Pasha Tatashin" <tatashin@kernel.org>
-To: "Christoph Hellwig" <hch@infradead.org>, "Pratyush Yadav"
- <pratyush@kernel.org>
-X-Mailer: aerc 0.22.0-39-g5d7784875be2
-References: <20261202003955.3607156-1-dmatlack@google.com>
- <20261202003955.3607156-2-dmatlack@google.com>
- <aw_GRSQ9qoLhShG4@infradead.org> <DNAF5ARP5PDX.U9IPGTUI5XB0@google.com>
- <axEgAvVcYmO606II@infradead.org> <2vxzzeumtyul.fsf@kernel.org>
- <axwgO_o0CmKt5Tiu@infradead.org>
-In-Reply-To: <axwgO_o0CmKt5Tiu@infradead.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202-b4-leds-lp50xx-default-intensity-v2-2-786f9b0e39e8@axis.com>
+X-AI-Review-Draft: <20261202-b4-leds-lp50xx-default-intensity-v2-2-786f9b0e39e8@axis.com>
 
-On Fri Dec 11, 2026 at 11:09 AM EST, Christoph Hellwig wrote:
-> On Thu, Dec 03, 2026 at 10:58:26AM +0000, Pratyush Yadav wrote:
->> >> it, since that's how drivers like vfio-pci are expected to preserve
->> >
->> > The main concert is adding it without a real user, which is a complete
->> > no-go.  But even with a user like vfio-pci (which should have been par=
-t
->> > of the series) this looks dangerous enough to not be exported globally=
-.
->>=20
->> Why do you say it is dangerous? What's so bad with modules being able to
->> register with live update?
+On Wed, 02 Dec 2026, Tobias Johansson wrote:
+
+> Each multicolor LED has storage for LP50XX_LEDS_PER_MODULE components,
+> but num_colors is incremented for every component child node. More than
+> three children with repeated valid reg values therefore produce a count
+> larger than the subled_info allocation.
 >
-> That you can now persist arbitrary state for every piece of loadable
-> code.  This includes every bit of malware.
+> The brightness and multicolor sysfs paths trust this count, resulting in
+> out-of-bounds reads and writes.
+>
+> Reject firmware nodes containing more components than the allocation can
+> hold before parsing them. This bounds num_colors without changing the
+> handling of configurations with up to three components.
+>
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Link: https://lore.kernel.org/all/sashiko-outbox-204991@kernel.org/
+> Fixes: 242b81170fb8 ("leds: lp50xx: Add the LP50XX family of the RGB LED driver")
+> Signed-off-by: Tobias Johansson <tobias.johansson@axis.com>
+> ---
+>  drivers/leds/leds-lp50xx.c | 5 +++++
+>  1 file changed, 5 insertions(+)
+>
+> diff --git a/drivers/leds/leds-lp50xx.c b/drivers/leds/leds-lp50xx.c
+> index 4d4ad0db96af..4da78e6ad0aa 100644
+> --- a/drivers/leds/leds-lp50xx.c
+> +++ b/drivers/leds/leds-lp50xx.c
+> @@ -496,6 +496,11 @@ static int lp50xx_probe_dt(struct lp50xx *priv)
+>  		init_data.fwnode = child;
+>  		num_colors = 0;
+>
+> +		if (fwnode_get_child_node_count(child) > LP50XX_LEDS_PER_MODULE) {
+> +			dev_err(priv->dev, "Too many sub-LEDs\n");
+> +			return -EINVAL;
+> +		}
 
-As David said, dropping this export from this selftest series and=20
-landing it together with users vfio-pci or iommufd makes sense to me.
+Shouldn't we be using dev_err_probe() here?
 
-On the security model, however, exporting these symbols does not weaken=20
-the kernel in any way, symbol export visibility is not a security=20
-boundary:
+> +
+>  		/*
+>  		 * There are only 3 LEDs per module otherwise they should be
+>  		 * banked which also is presented as 3 LEDs.
+>
+> -- 
+> 2.43.0
+>
+>
 
-1. In kexec (with or without Live Update), there is a chain of trust=20
-where the outgoing kernel acts as the bootloader for the next kernel.=20
-Once malicious code is running in ring 0 of the outgoing kernel, it can=20
-already subvert the next kernel directly. For example, by tampering with=20
-the image loaded via kexec_load()/kexec_file_load() regardless of=20
-whether LUO symbols are exported. Keeping untrusted modules out must be=20
-enforced at module-load time (module signing / lockdown), not via symbol=20
-exports.
-
-2. Registering a LUO file handler does not allow a module to=20
-persist itself or arbitrary state across kexec. LUO does=20
-not preserve or load kernel modules; it only passes serialized state for=20
-specific file descriptors when a process holding a LUO session fd=20
-explicitly requests preservation, where only a privileged agent with=20
-access to /dev/liveupdate can create sessions and decide which processes=20
-to delegate a session fd to. On the incoming kernel,=20
-nothing is restored unless the new kernel independently loads a handler=20
-for the matching compatible string and userspace explicitly retrieves=20
-the session and its file descriptors.
-
-Buttom line: don't load untrusted code into ring 0.
-
---=20
-Pasha
+-- 
+Lee Jones
