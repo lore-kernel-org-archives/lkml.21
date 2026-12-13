@@ -1,89 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797147898;
-	b=wMd1xlsu7Zzxv1tEYwKNq9lpyTMxa9OLQhqsD5uAtCuWPdL6yGp0aiSblkQh/mzvrisB
-	 eYq+DgG0gTC9i30b8dPri8bcixgF4ne7BtUCcoCg56PHohGTMN+OHdrrJ8it4tSe0Mdrx
-	 PWsmV9Wi0fmRfxAQ2lHIrjQAUeLDRxMVOliZSRbMXninCD9fVYelNmp7AO5JiE3quykGm
-	 4pXz21vPVflAnamxoToZmT16KK8lOiA+/0sg4TqxvJlGHruDxLtDKBJCQaW3ZwaTXywUL
-	 qht9AAXFdEIUcC3w/YIJnQzY7gOkGaY/gbMhCoi2UdkLPb9OSnelIjdo6EwsHhN2F+g==
+	t=1797148015;
+	b=ocnRWHz5hqPRSvsa1Pwj2arjhThz52FM4YPW9uao5knyhVkQhA2oVSi9LeamcXuY+99/
+	 dsEHf+UdBzs+vXnHUxMqg5qiEnfJuQ6NUqZebn1cqSNER3jbIyhMqyZ/6Z9otJFVoAZTD
+	 k56xHwrbaZN/EIm0ORXn0DS2B9CpnNPuRUCE1e4gEIzFqlbkqDbvVBEyFWJmSKa43ThW5
+	 nQOQ4HJeGRBIkuGfVEN6an17wp1u8Swu041J1aNPMrQMLVZn4K8MidaTP+r34bqnVj0Bc
+	 ZoyCj3q1BQAfGWwxmHWAnOfVN34Iikc2mkpRuJ6Cm05lFHtncB2xHKw94YKdy+ma7iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797147898;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=vKnZ28KF/3Wla6cNeekDvcG4Q819/X8gw8drzNQHJDw=;
-	b=PbGgVHXPLEnHgw6899wESjPojul8QnN859thWknFquNnq1QUxpiaRUwTL3q4jTaSGnGr
-	 LqZQu96zBDVbwVbWbrBZ3nN9s8XH4KedGAnpPZrv1le32UBSI1VGWu2eFrPy3Y0QryK6j
-	 3dPgCCYAls7nK6dRo62DYhHHes+OOtzbCrFhU32ZZFUpLOhrkl1l8gRsBSvAHooRrAFxy
-	 B7jaT+ccJfwDZBddQhNX1kmT74pn/Av9liHjgDp/rsSteDZg8sIeWy0+77+ShJCF+mJp+
-	 vxj9J1bNOSP/q+GIdgTOaukHcrFQ7BC2WhHYUDJM1upV8K6h/92StU1053QSiZYb8/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797148015;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=lK1dw2309H90DqpQ6qb7DuKxNCi3qppmUiCN+4WSF0o=;
+	b=aleH6Y74QA+gyhkrD41CmLfnb0YrIk4S7gQKuo3jzSUwT/7KWjenzq+DDaSVzASll2qY
+	 tkDZYEqu0gYyD0hXa6TmWPpIcDbOaNqCWCMABybVWBxDxsb3lS1STjYzh64/1Ynk+dPUF
+	 hVnVi1rya2pEPzVNh6wAjkjeXWEC8fXhBLs30hpTf5P2eCuSML6fvTAGrTRRzpTPX5bnJ
+	 zXq0hVSxR1muYkJvKeEw7kKuk/v9TdR5op/+dHfEEeiRSo1BRlT/hB3pP84+i+0notVmg
+	 f8UC3ND4pZnhHJlcB+h7U7O4pkaNfOjKC3aSEfVyespWJ/H9xKTYvaUvqgln5Er0uzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wkennington.com;
-	spf=pass smtp.mailfrom=wkennington.com;
-	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=fEj2rbii;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jL2eNpF0;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 495CD606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 07:44:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 495CD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 023C5606A31D;
+	Sun, 13 Dec 2026 07:46:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 023C5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=fEj2rbii
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38699cf08dfso3398302eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 23:44:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797147897; x=1797752697; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vKnZ28KF/3Wla6cNeekDvcG4Q819/X8gw8drzNQHJDw=;
-        b=fEj2rbiiC1eGgK1m/3TA0SwJKqwt3g3nDVnsob0dBp/vLbNMGOQ6ZfzgIbYSOp7S0E
-         itNjnNnMZ+Rc/u4qgoBmxD7ktkIJlHQqHNCR1V5xBXJPlvh/mMudLZxk8xxFYXKRnxrs
-         Vn5jV/BnnPqFuj2o5SVZWbynd3MakghF6XlLD8JHdfnLGwudGp6dJsPgmbGd5KFhNJru
-         TNKnHPdPpnSjnvmhyQPlmjLZVJUyLRjLw6pGUoGQin3FcdVAeO9nd9Bwq8qsPOnGX7Yy
-         IwFZfgZkm0Rv4PSmOa3mrutTmyQ67D6ZUBGO3azm240BO3gRaOW5SzAMUMvIF928oGCy
-         n9Kw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797147897; x=1797752697;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vKnZ28KF/3Wla6cNeekDvcG4Q819/X8gw8drzNQHJDw=;
-        b=BMvaGeBLUBXrfxGER+pZ9ijtKEYA0JLn2JFxZ+aCa8+oa+xn9vbCPsKVA+XczzhTZD
-         MMa2TsubhKROdM/Fhkb8ie1ytNxxW1PkhVaabZVd4cDsyKcWAEwaB1VyfAgwEQRMa7to
-         l0SCaXBvIi2Y+76oT/4aYhvSY2x4WEckYt14lrsCbZVSweb3vYI1d4sIiG+3L6RfOtr7
-         PH/VTsAxTSXNpPPGrzL1jwAbjVZ5C9YrmusDK+3K+lE2+mcIzDYouJRO3q8sylxEr2ye
-         bXbADDUZxtCnjlRnFaBoO6i1J4UmXIvGt4dY6wt+n/eQWx3H4RXqiQk6fUQKDbkMI5Ml
-         Kk7A==
-X-Forwarded-Encrypted: i=1; AL+hErHsxU7OCN5MJn3T0pO40kfi/RbFsj0YO5HnX1VFPx1dJZW7UKfScRvzzfYIjNj3n2oun1qZIwGo03rkGXM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGEiLXVvsaAKC70BLDmtGMd6uGgc0OsRLFa7VkN28D0++H0Yqbq
-	obcuZHZbluq902ceqwbb+mLEmBki8kUEI6GDZ/i/tcb2b0i/GZ8mKuSUgfDTFv7+pqQ=
-X-Gm-Gg: AZFdTZfZaMBxizP6tHchkyYjpx8BGSCXhxJAg1DYJU5VnTMHenxxjzmsH4DhJJ8iQ6Z
-	mcaBvfEPFduhR4nZo2jbhXvg8XdF8whlbz3sD4IrXzO6es9m5Rw/TamVqmu2Quli8pFw622Loof
-	nFQkwEMXTnmOGX1rEkRHTRItdWFKVYPMlcgzVJzRyHzSCNkWZzfYPYfAlhONIA5lJVxTn9x00Rm
-	cUv0+VR9mwgI4Q+UOQYRNPwQ73HUjDePH7jFKAxDPYnXozJKO8GJhYEfaw1BXD9bcnTRpUsM1Rl
-	qcWkMQc5gYVcRnqtoLDTRS4MDPdWbuBntGrIRpLdTr3y9z/XXLKTkRETlNzTNkWoIfLsQiN1BWk
-	09hanmQuZzyvz54O7dlcHdmXH/o37Z201dPr4iky40m+j97hbQXkviSIKq9rifOaFpMm8FeTjDg
-	8gzza1ZFLzfsOsYl78v4fFJKfDYtCfOuvac+7sjD44sueoKTbX6I+e4U44TkJzeUctNF0fXc5Vi
-	/af8GLhczNGkpyAp/8fwXaEJavWiWKrPdJci285gAETcVJQNVoG10aomhhRmOZCqc0GRfbeFfqT
-	C+jK+nPsX/Yxe6niuIv9wrcvII3vwXvYPzvRqEzf9pEEdt4DM7rhSl6fOBMl5IYgrUXQoBJ4mPY
-	OOU6QNUI=
-X-Received: by 2002:a05:7301:1f15:b0:386:a0d1:1b41 with SMTP id 5a478bee46e88-389fc97a737mr3413435eec.34.1797147897252;
-        Sat, 12 Dec 2026 23:44:57 -0800 (PST)
-Received: from ?IPV6:2600:1700:5ae0:228d:e58:7bff:fe94:34ed? ([2600:1700:5ae0:228d:e58:7bff:fe94:34ed])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76ad6d9sm23268682eec.15.2026.12.12.23.44.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 12 Dec 2026 23:44:56 -0800 (PST)
-Message-ID: <007498b3-9da2-4b2f-86b1-ba164f15651b@wkennington.com>
-Date: Sat, 12 Dec 2026 23:44:55 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jL2eNpF0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=lK
+	1dw2309H90DqpQ6qb7DuKxNCi3qppmUiCN+4WSF0o=; b=jL2eNpF0rTpqT+6p2f
+	7j39btilRJ+/iaznmZxicE3ydj8DCvrJ2Y9uOvHxW+nusXjvPSBO+BsK4w48ek2p
+	JdHjEe+NYHl4BMenK2iVH0E4K6OK5hF+64/SfsaFaQREnaTn4l4z5mOJmsXgrEnJ
+	ORyXx7r8DV60lYNt/2GfefaEw=
+Received: from DESKTOP-8BCJEBG.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3nyhaTR5r+qO3OQ--.62259S2;
+	Sun, 13 Dec 2026 15:46:35 +0800 (CST)
+From: Yi Lu <cod2643377464@163.com>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: Yi Lu <amatri@whu.edu.cn>,
+	Jing Chen <chenjing@whu.edu.cn>,
+	Cong Wu <cnacwu@whu.edu.cn>,
+	Ruichao Liang <ruichao.liang@ntu.edu.sg>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] wifi: rtlwifi: pci: free ring buffers that are not 0xFF aligned
+Date: Sun, 13 Dec 2026 15:46:34 +0800
+Message-ID: <20261213074634.379-1-cod2643377464@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,58 +63,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] clk: npcm7xx: Mark the dividers read-only
-To: Jerome Brunet <jbrunet@baylibre.com>, Tomer Maimon <tmaimon77@gmail.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Andrew Jeffery <andrew@codeconstruct.com.au>,
- Avi Fishman <avifishman70@gmail.com>, Tali Perry <tali.perry1@gmail.com>,
- Patrick Venture <venture@google.com>, Nancy Yuen <yuenn@google.com>,
- Benjamin Fair <benjaminfair@google.com>, linux-clk@vger.kernel.org,
- openbmc@lists.ozlabs.org, linux-kernel@vger.kernel.org
-References: <20261130090802.714600-1-william@wkennington.com>
- <179603344431.3767986.8615044740354238245.b4-reply@b4>
- <20261130214633.4152707-1-william@wkennington.com>
- <CAP6Zq1iMg4H6+dWg2OXZ-8XXxOT9V_2tpsu089yPpouVeFqWwA@mail.gmail.com>
- <179631255656.3767986.10531041529023754732.b4-reply@b4>
-Content-Language: en-US
-From: "William A. Kennington III" <william@wkennington.com>
-In-Reply-To: <179631255656.3767986.10531041529023754732.b4-reply@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3nyhaTR5r+qO3OQ--.62259S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZw17ZFW8ury5ZF15Gr4fGrg_yoWrXF18pF
+	WYg3yqkF95Ary7Ar4qyF1rAF1rAFWxJFyxWryay34rCrW3JF1FqF9Fkry2qFyrCrWkWryY
+	vw409anrGF15WFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jVg4fUUUUU=
+X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC0hvLuWseTVs+XgAA34
 
-On 12/3/26 07:42, Jerome Brunet wrote:
+From: Yi Lu <amatri@whu.edu.cn>
 
-> On 2026-12-03 11:54:37+02:00, Tomer Maimon wrote:
->> Hi Jerome and William.
->>
->>
->> On Mon, 30 Nov 2026 at 23:46, William A. Kennington III
->> <william@wkennington.com> wrote:
->>
->>> On Mon, Nov 30, 2026 at 11:10:44AM +0100, Jerome Brunet wrote:
->>>
->>> My bad, we have been carrying this a while and when I first glanced at it
->>> I thought it would be a good idea to just send as-is. You are right, I
->>> don't see a good reason to keep it.
->>>
->>> Unless Tomer knows of a hardware constraint I missed, let's drop this
->>> patch. Thanks for the review.
->>>
->>> William
->> This is a platform design decision, not a hardware limitation.
->> On NPCM7xx, BootBlock is intended to own clock configuration,
->> including the SPI clocks that feed the FIU.
->> BootBlock selects rates that meet the board and flash requirements,
->> and Linux reads and uses those rates without reprogramming the
->> dividers.
-> Are you sure it applies to *ALL* the clocks in this series ?
->
-> I mean AHB I understand but SD, EMMC, SPI or even GFX are all stuff
-> that tend to change rate at runtime. That is not ever needed on your platform ?
-Agree, it's actually annoying on our current systems that the upstream 
-drivers do not respect the clock divisors and silently discard the 
-frequency settings that we set in the device tree. Technically we are 
-able to set them in u-boot or the bootblock, but it's surprising for new 
-developers that linux does not set them.
+Both _rtl_pci_init_tx_ring() and _rtl_pci_init_rx_ring() check the
+address returned by dma_alloc_coherent() against a 0xFF alignment mask
+and return -ENOMEM when it is misaligned, across both the legacy
+descriptor ring (desc) and the new TRX flow buffer descriptor ring
+(buffer_desc).
+
+When dma_alloc_coherent() succeeds with a misaligned address,
+_rtl_pci_init_tx_ring() returns -ENOMEM before recording the buffer in
+rtlpci->tx_ring[prio], so the caller's error unwind cannot release it.
+In _rtl_pci_init_rx_ring(), the pointer is stored in
+rtlpci->rx_ring[rxring_idx], but _rtl_pci_init_trx_ring() returns
+directly on RX ring init failure without calling
+_rtl_pci_free_rx_ring(), and rtl_pci_probe() jumps to fail4 (skipping
+rtl_pci_deinit()). As a result, all four misaligned error paths leak the
+coherent DMA allocation.
+
+Free the buffer with dma_free_coherent() when the allocation succeeded
+but failed the alignment check, and clear the stored rx_ring pointer in
+_rtl_pci_init_rx_ring() so no dangling pointer is left behind.
+
+Found by static analysis and compile-tested on x86_64 with
+CONFIG_RTLWIFI=m, CONFIG_RTLWIFI_PCI=m, and CONFIG_RTL8192CE=m.
+
+Fixes: 0c8173385e54 ("rtl8192ce: Add new driver")
+Fixes: 38506ecefab9 ("rtlwifi: rtl_pci: Start modification for new drivers")
+Cc: stable@vger.kernel.org
+Reported-by: Jing Chen <chenjing@whu.edu.cn>
+Reported-by: Cong Wu <cnacwu@whu.edu.cn>
+Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
+Signed-off-by: Yi Lu <amatri@whu.edu.cn>
+---
+ drivers/net/wireless/realtek/rtlwifi/pci.c | 24 ++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
+diff --git a/drivers/net/wireless/realtek/rtlwifi/pci.c b/drivers/net/wireless/realtek/rtlwifi/pci.c
+index d3b79d0..1230287 100644
+--- a/drivers/net/wireless/realtek/rtlwifi/pci.c
++++ b/drivers/net/wireless/realtek/rtlwifi/pci.c
+@@ -1174,6 +1174,11 @@ static int _rtl_pci_init_tx_ring(struct ieee80211_hw *hw,
+ 		if (!buffer_desc || (unsigned long)buffer_desc & 0xFF) {
+ 			pr_err("Cannot allocate TX ring (prio = %d)\n",
+ 			       prio);
++			if (buffer_desc)
++				dma_free_coherent(&rtlpci->pdev->dev,
++						  sizeof(*buffer_desc) *
++						  entries, buffer_desc,
++						  buffer_desc_dma);
+ 			return -ENOMEM;
+ 		}
+ 
+@@ -1190,6 +1195,10 @@ static int _rtl_pci_init_tx_ring(struct ieee80211_hw *hw,
+ 
+ 	if (!desc || (unsigned long)desc & 0xFF) {
+ 		pr_err("Cannot allocate TX ring (prio = %d)\n", prio);
++		if (desc)
++			dma_free_coherent(&rtlpci->pdev->dev,
++					  sizeof(*desc) * entries, desc,
++					  desc_dma);
+ 		return -ENOMEM;
+ 	}
+ 
+@@ -1223,6 +1232,7 @@ static int _rtl_pci_init_rx_ring(struct ieee80211_hw *hw, int rxring_idx)
+ {
+ 	struct rtl_pci *rtlpci = rtl_pcidev(rtl_pcipriv(hw));
+ 	struct rtl_priv *rtlpriv = rtl_priv(hw);
++	struct rtl8192_rx_ring *ring = &rtlpci->rx_ring[rxring_idx];
+ 	int i;
+ 
+ 	if (rtlpriv->use_new_trx_flow) {
+@@ -1236,6 +1246,13 @@ static int _rtl_pci_init_rx_ring(struct ieee80211_hw *hw, int rxring_idx)
+ 		if (!rtlpci->rx_ring[rxring_idx].buffer_desc ||
+ 		    (ulong)rtlpci->rx_ring[rxring_idx].buffer_desc & 0xFF) {
+ 			pr_err("Cannot allocate RX ring\n");
++			if (ring->buffer_desc) {
++				dma_free_coherent(&rtlpci->pdev->dev,
++						  sizeof(*ring->buffer_desc) *
++						  rtlpci->rxringcount,
++						  ring->buffer_desc, ring->dma);
++				ring->buffer_desc = NULL;
++			}
+ 			return -ENOMEM;
+ 		}
+ 
+@@ -1259,6 +1276,13 @@ static int _rtl_pci_init_rx_ring(struct ieee80211_hw *hw, int rxring_idx)
+ 		if (!rtlpci->rx_ring[rxring_idx].desc ||
+ 		    (unsigned long)rtlpci->rx_ring[rxring_idx].desc & 0xFF) {
+ 			pr_err("Cannot allocate RX ring\n");
++			if (ring->desc) {
++				dma_free_coherent(&rtlpci->pdev->dev,
++						  sizeof(*ring->desc) *
++						  rtlpci->rxringcount,
++						  ring->desc, ring->dma);
++				ring->desc = NULL;
++			}
+ 			return -ENOMEM;
+ 		}
+ 
+-- 
+2.43.0
+
