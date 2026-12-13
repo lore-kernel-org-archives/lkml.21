@@ -1,64 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797192981;
-	b=AOu+uzRtpUnxCECxtnAVhv4D7ormZoepIdZCwA6rWSuNGkmDAxBiB/WjLMkZVt5aKvVq
-	 MFX9rfYLt4aBquBmwbosnM92DVAU0mswsQhFnY+MLAhQa/Im5u0Ttd/4EQSrtn+QXV/6f
-	 DuDliaz4G64ADK+dIEqldP4DBI1O4yJXhR+VGb9f2k5mDFPPJkR/LT7+8JG56/uyjb+JZ
-	 +O5LW4BsQkggi+xELUGQM0AVuuZ4YXhen1oUoyL475ZE4D1yYWgVHwOo4oQpzmERW2fTP
-	 MRntsMosUH3C2cEDeUU5XZLzhq3/WXVGH0D3ogaaYacng0kRo2iua07qWEiOHUEMR0A==
+	t=1797192984;
+	b=dJFhxZdu++23ceWSCD7iSAoEzeDeTBtjmDdWGTT17hEh/SMwKpLxHQhAEJPgmFYuINd/
+	 t50Qji8pL/lHhfXUcnaTGY5YehE51jey6OltwRSWSYurYs7Ib2Eut7McbwXO/pHNU1xN6
+	 NUZJP3x2Y2td6dA/RZjqjH3EdIguOoa8kexTgQ+z5fL3FUj428rqng/7m0YVPNeugD6Lw
+	 wH9vah8ahEDGxF0j2rUwn+9A48gAMKtgFZg8JisT9fxw5PKxe4ArcmLvm9ltyrGwiEdES
+	 HrXl2+8JgQNk6Io5+/XIVoW57MImNzyV4DPELtKH/NsI+3ltVh6xzK9eq2U6GWy+TNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797192981;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797192984;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=JPt8UpLauNLHk37iq99hoxOoIVMa9sRtfIz/sS9OBOA=;
-	b=2mll1/8TYPgWpz31mLLap4awPwGAkFGl9UhKaEdBeFdWnIK7zW+LYGbSMGxT4fVrEdNS
-	 nlKtFS6bQgC1lzPznPf4hJ7YS+r8fkziYMRbt+Y0FvyOOdkzdyOAIBkA9rd+oQ+8x4sKN
-	 JJDrIjUkw41UmUf6/mcEJ8oKWGON7osQPRNB/APzVzy8WmAjzpnDfrxsx1MJBmwpM9Etk
-	 O9yh0oGYkDwY+8Y7X+l+x6MY3lxw0tkaWHaGwdsqFkwBktHu3Mf8Bp5iGDg61ruQWsYs3
-	 tCeuN8K2rwgeUxtDZVNBGchYdCTxfuw6QIM8GlKHDbA8q6+67Ow7T3Va7xvzvDmwovg==
+	bh=W573m/Qr/od5ZnEPoFcSCmRhV2byaQqU8FClp6RJQ0U=;
+	b=Kkv3iEBiB7gk/qvLmZ77B6b4eUlt8NRoj6T18l3qVfwwhH6H2/4YDzUTgqtHnGefx2Bm
+	 QRBqw4Ca/s7L+4VoBJZknCN59QXPw3x0dA9My8TAb37JFqriQm2n4f7dB/0LUBup6pwuK
+	 3cOtLC2Xw0EApzGds/RC1vSUu0n6ZkA6SULx6Xk1NtWOhxNnUFyx0aqjwSXoJ71vtw/Rk
+	 8theaTIjfGCmhlKYRB5QEmQh/Ifp3D+WX81TJdMF5hhaM4NEKtSoolXfsdEKXPlcRuMCv
+	 QeXpfFz8X420cIa36sgOh06uZigdrEFeY4QjiwqDOOG4hXuHmv7FqCBcce++0RXfc4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGIQEK9c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MZxITZ6A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C477606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 20:16:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C03606A327;
+	Sun, 13 Dec 2026 20:16:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGIQEK9c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC7851F01562;
-	Sun, 13 Dec 2026 20:16:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MZxITZ6A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E1B91F01562;
+	Sun, 13 Dec 2026 20:16:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797192981;
-	bh=JPt8UpLauNLHk37iq99hoxOoIVMa9sRtfIz/sS9OBOA=;
+	s=k20260515; t=1797192984;
+	bh=W573m/Qr/od5ZnEPoFcSCmRhV2byaQqU8FClp6RJQ0U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IGIQEK9cuaXiwUah2USfgEYlypWyjGxfcqOggxXNUg3+4dHGATsPOqG3yrlPSgSVC
-	 wTp9LvhqeG/Ayt0e66NC3iSQAlbupGwTTUbrCfZtDtbXuUnFRc6koqtbHpBAAgY/cu
-	 L8Ah+nyq6v1icJzDucJWNVjREnkD6Fv+J8xdEml4PcFXmEZInZpzTarfg2KE1eb/5E
-	 Xqs0qzUpwCnDUnJSaTldWev5BxINKJWozr870XRQgLZ/RkXXg0dC1k8ybhedejGVcq
-	 Vcvj5JEQBDSFMgRo/q6bp+Ys59uTphA+o+2wtk5iGccCUosU3cC/fIAdVkCTPL2kjt
-	 k5PoDzOM3L2EQ==
+	b=MZxITZ6AMWUqX5wLGV8TUNKswJRLECCyY1dAwd8QiE2xz/DuneQXS83FSlVTz9FIb
+	 pHba6iEZzj+hIsK6XA1TzW4RoisHxgVxTicBT9SMQ39Gzkw4xv4ISJErt0yTn+AqOK
+	 v5AwLGnOjoe17x3W6YodeF+pGgBiG9msmwBk8StW/e3Qt63OtDVoU3nRPxfCEGzfHH
+	 nVvtLZSZfWEkb5a77wXvcMeJ+ip0Y8omOlfSRftdbvJD5yuv/zF5neq58Ol+x8dWVv
+	 wOD8QT1HMeMRwH7/307bnh6lJ2vwZnBJ6cvqje8wZ24Gm23+WHea5pJiw4sG+XkkKZ
+	 wyJIXk47vZ1WQ==
 From: Will Deacon <will@kernel.org>
-To: Catalin Marinas <catalin.marinas@arm.com>,
+To: catalin.marinas@arm.com,
 	Fuad Tabba <fuad.tabba@linux.dev>
 Cc: mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Mark Brown <broonie@kernel.org>,
-	Sascha Bischoff <Sascha.Bischoff@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
+	maz@kernel.org,
+	oupton@kernel.org,
+	joey.gouly@arm.com,
+	suzuki.poulose@arm.com,
+	yuzenghui@huawei.com,
+	anshuman.khandual@arm.com,
 	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 00/10] arm64: sysreg: More input checks in the sysreg generator
-Date: Sun, 13 Dec 2026 20:15:32 +0000
-Message-ID: <179717376914.1227120.16369356227326222715.b4-ty@kernel.org>
+Subject: Re: [PATCH v2] arm64: Use symbolic constants for the ccmp NZCV immediates
+Date: Sun, 13 Dec 2026 20:15:33 +0000
+Message-ID: <179717356342.1224812.15581201049677870613.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261127074426.50739-1-fuad.tabba@linux.dev>
-References: <20261127074426.50739-1-fuad.tabba@linux.dev>
+In-Reply-To: <20261127084101.295792-1-fuad.tabba@linux.dev>
+References: <20261127084101.295792-1-fuad.tabba@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,39 +73,21 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Fri, 27 Nov 2026 07:44:16 +0000, Fuad Tabba wrote:
-> Changes since v1 [1]:
->   - Split the TRFCR_ELx.TS change into its own patch. (Steffen)
->   - Reworded the leading-zero error message. (Steffen)
->   - Collected tags from Steffen and Mark Brown. (thanks!)
+On Fri, 27 Nov 2026 08:41:01 +0000, Fuad Tabba wrote:
+> The ccmp instructions in the EL2 setup code, reset_pmuserenr_el0 and
+> the hyp vectors give the flags to set when their condition fails as a
+> raw NZCV immediate, #4 or #8. Which condition that leaves true for the
+> branch that follows has to be worked out from the pseudocode each time.
 > 
-> After finding yet another bug in the sysreg file, I think it's time to
-> stop filling potholes and have the generator reject them instead.
+> Define CCMP_NZCV_EQ and CCMP_NZCV_LT from the PSR bits, named for the
+> condition each leaves true, and pass those instead.
 > 
 > [...]
 
-Applied to arm64 (for-next/sysregs), thanks!
+Applied to arm64 (for-next/insn), thanks!
 
-[01/10] arm64: sysreg: Map MPAM1_EL12 to MPAM1_EL1
-        https://git.kernel.org/arm64/c/b9d1a90058c3
-[02/10] arm64: sysreg: Remove the dead range check from parse_bitdef()
-        https://git.kernel.org/arm64/c/90aaea0ef0f5
-[03/10] arm64: sysreg: Reject a Sysreg and a SysregFields with the same name
-        https://git.kernel.org/arm64/c/9fdfea7c3c1d
-[04/10] arm64: sysreg: Don't run the end-of-file checks after an error
-        https://git.kernel.org/arm64/c/315e94512d65
-[05/10] arm64: sysreg: Reject a Fields or Mapping line with an undefined target
-        https://git.kernel.org/arm64/c/fdf0725f8cc4
-[06/10] arm64: sysreg: Drop the leading zeros from the TRFCR_ELx.TS values
-        https://git.kernel.org/arm64/c/fec77beed8e7
-[07/10] arm64: sysreg: Reject an enum value not written at its field's width
-        https://git.kernel.org/arm64/c/905c2ebe7fc8
-[08/10] arm64: sysreg: Reject a macro name defined twice
-        https://git.kernel.org/arm64/c/34d0b0812280
-[09/10] arm64: sysreg: Reject an out-of-range register encoding
-        https://git.kernel.org/arm64/c/2d111e6cf995
-[10/10] arm64: sysreg: Reject a bit position written with a leading zero
-        https://git.kernel.org/arm64/c/e7d1f8c9ea5f
+[1/1] arm64: Use symbolic constants for the ccmp NZCV immediates
+      https://git.kernel.org/arm64/c/6e01c589890a
 
 Cheers,
 -- 
