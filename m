@@ -1,59 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797129275;
-	b=r2Hu8eDJjqTfNmp9MSd1asU5XgP+VFW51PnmULAj1YrpTkcRrRC3BW0PhnGP4Eg7I6TX
-	 EEj7+4ZIvy12SRrrNDzmo+tZ6VzDeaxHbxDukQl/sZbo3kklLKw/iv6hBsUIeuGEQXJzP
-	 OYPonBB6IUT+BMbi0lWwN6QZBNqKD1zF+maeynKi1jSyw9VULN7jrt0HtJ+DSh/rddf3f
-	 U1qtLiIvF5FdYJq0A6T/J259lUoB1AjrgO3RS+o4W4e9IbO52Mel1FDL9zUN0m+OQMsn8
-	 wL1xqZg9hev6QNuNZdF2dfCG+MMb1HHo/VwMeE4inh+eU6F2zKjiL3aLxnTvVL7/4Bg==
+	t=1797129423;
+	b=QF1FyhfHwctdDP5fWiXd+8QPbdI8fSRzvznUe17K6Wz//b/N8tkNiNrC9eRcbriTDs4W
+	 v4K5cO9vC8MkGDWduEcLuRH2JpOFfsYdiqswUzLhVmKV+pFOPcR+kuoCaNVIuf4DezYVZ
+	 dXJ/C9OXebAiPqPikRVgS4ATFK6OUYHuk/UJXmNUClqptXhAHKGKISAZfz+udTdnUOgW1
+	 uLWwL44oWneTUSPNNaskVUwLIMhg9/jPLZVQlISVBEppSYuGzvBtmq3eKnqit5O3C4t/d
+	 lrlDhGC9PwuUH2wHcm06CrtiIjAG+CKRvBJSHLaWMtCTCyGX9fvzdMwRZ6+g3Ky0g9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797129275;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=Hj11DRvsFCsiGyYN3zJc0BZ/PUqbyK9BVdqEeFzSHko=;
-	b=nW2a4GZm2iywuGnPXl8t1oRHn6czpL2xJNpZx8tqtmlIPKepqIp4+3xrcKaSdltTWUL0
-	 A+uTvtck0tsTjv6uMiyuYpPkRJf9geVgXJJi8zjxi/NtAJ9elBE3Vyj2j3xepxV43JGIJ
-	 djRh0GixTLVoIcVIdxlXbIK8TOJWmkjPEQM1vFm5ZnBF+fWM9G+n43PqYig3YNv6zKVLy
-	 A8DSqJMlXpQqgrt6xl31IoqlNyE1K9MC44xFZlhkfrWXodJW8gEegQun5AALHS5wixfaw
-	 /ruRvOpNyMIHpn52ihwDlCpdj4FcRuy4iZ96YxpChUEZvk7fDzDHvZcfJsFyf8cXpoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797129423;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=6fbYiGCYHtRm+Gc5Qoqy/vZg7FiPwN+79Vkz2OPttYw=;
+	b=ifTnFLl4cxCe1L50UsDlIeSPctAOW135QOmcFIIK8qHsd9FdDtwx3ksSXz4Pgs0/NNd5
+	 y6YSgTzxJXk1d1ee3SKqxDplrPcBlrGp2crpVfByCIsE7IwoppRfS0r2FFsyVSg7F+kcF
+	 BS6OZiycyeeArdcNt+24pDgwOrlgmezVPM6+FytT1qUOrDD4Ni5TRS9+XdrgtETn/Hs0Q
+	 E3nR4nEsAE4OZwWHddVHc5ATxiwZslqe2Hpxy71++wRsuTF/FS1RDO9qBMyZCCye2vThU
+	 FPUDgdJWKQ/zDhz8l43tItVvbLGfcx4wDZuzxiMppfAY8uavBbayjEmZUEzP4u7lKpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=listout.xyz;
-	spf=pass smtp.mailfrom=listout.xyz;
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="E//06VJ2";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9335606A31D;
-	Sun, 13 Dec 2026 02:34:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9335606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=listout.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=listout.xyz
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jn6p75rCbzKmHQ;
-	Sun, 13 Dec 2026 03:34:23 +0100 (CET)
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of listout@listout.xyz designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=listout@listout.xyz
-From: Brahmajit Das <listout@listout.xyz>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+2001d5c1c7b202318c13@syzkaller.appspotmail.com,
-	syzkaller-bugs@googlegroups.com,
-	Brahmajit Das <bdas@suse.de>
-Subject: [PATCH v2] tracefs: Avoid racy redundant owner updates in permission checks
-Date: Sun, 13 Dec 2026 08:04:10 +0530
-Message-ID: <20261213023410.3191200-1-listout@listout.xyz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <6b1db2b0.77af066b.f53e0.00f6.GAE@google.com>
-References: <6b1db2b0.77af066b.f53e0.00f6.GAE@google.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E4DD606A31D;
+	Sun, 13 Dec 2026 02:37:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E//06VJ2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DE521F00936;
+	Sun, 13 Dec 2026 02:37:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797129422;
+	bh=6fbYiGCYHtRm+Gc5Qoqy/vZg7FiPwN+79Vkz2OPttYw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=E//06VJ2saICfjiUUn4mnKX+/WZ+Ghr4DqHJJQdU/7gjZFJShICnZLPL84bYyHs8d
+	 8qhkfLrQkEPUQXvRnKWptGNq4nJlcL+Poyx35Nx6Ogqji8uamjRwtAmPmmxkeArgGA
+	 Fkf92kbb3VlnZBsQdhmyVMDwf08g2H7hVOWf7CDiJwnDDQVPzRhcHHxGkE8ZMx5I9y
+	 oTJiodTr5pXxVocVfqIQDHWi7RbujdJ2ZmyUMUjzqflM29A73OeQoUwUqPeq5O+oIH
+	 l4vhCppZMCh3IJBeImdtBuOJaRWJ47ocvnzkgDkBeOuvHpEqpIg91QviT6xszTauqs
+	 evTGH87YCJJJA==
+Message-ID: <sashiko-outbox-266232@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] serial: 8250: Pin runtime PM across RS485 stop delay
+Reply-To: sashiko-reviews@lists.linux.dev
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: linux-serial@vger.kernel.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261213022423.117892-1-shanshanzhang711@gmail.com>
+References: <20261213022423.117892-1-shanshanzhang711@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,125 +59,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jn6p75rCbzKmHQ
+Date: Sun, 13 Dec 2026 02:37:02 +0000
 
-From: Brahmajit Das <bdas@suse.de>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] serial: 8250: runtime PM ref leak when start_tx_rs485()
+  cancels stop_tx_timer
+--
 
-set_tracefs_inode_owner() is called from tracefs_permission() and
-tracefs_getattr() without any lock. On every call it unconditionally
-stores inode->i_uid and inode->i_gid for inodes whose ownership was
-not explicitly set, even when the value is unchanged. These stores
-race with each other and with lockless readers in the VFS such as
-inode_permission() and may_delete_dentry(). With
-CONFIG_KCSAN_REPORT_VALUE_CHANGE_ONLY=n, as used by syzbot, KCSAN
-reports these same-value stores:
+commit 580295a66495dbf68c300036767abcedf0365f33
+Author: ShanShanZhang <shanshanzhang711@gmail.com>
 
-  BUG: KCSAN: data-race in HAS_UNMAPPED_ID / tracefs_permission
+serial: 8250: Pin runtime PM across RS485 stop delay
 
-  write to 0xffff88811bc3d534 of 4 bytes by task 11605 on cpu 1:
-   set_tracefs_inode_owner fs/tracefs/inode.c:189 [inline]
-   tracefs_permission+0x158/0x190 fs/tracefs/inode.c:195
-   inode_permission+0x2b4/0x3c0 fs/namei.c:653
-   may_open+0x25b/0x350 fs/namei.c:4275
+This commit takes a noresume runtime PM reference when arming the RS485
+stop-delay hrtimer and tracks it with a new rpm_held flag.  The stop-timer
+callback and serial8250_em485_destroy() release it asynchronously so the
+hrtimer callback no longer calls pm_runtime_get_sync() in hard IRQ context.
 
-  read to 0xffff88811bc3d534 of 4 bytes by task 11309 on cpu 0:
-   i_gid_into_vfsgid include/linux/fs.h:1502 [inline]
-   HAS_UNMAPPED_ID+0x90/0xd0 include/linux/fs.h:2191
-   may_delete_dentry+0x389/0x4b0 fs/namei.c:3711
-   vfs_unlink+0x43/0x4c0 fs/namei.c:5645
+> diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/825=
+0/8250_port.c
+> index 462441237a90b..a927524391e2c 100644
+> --- a/drivers/tty/serial/8250/8250_port.c
+> +++ b/drivers/tty/serial/8250/8250_port.c
 
-The owner only actually changes after a remount with uid=/gid= or a
-chown of the root of a tracefs instance. Only store the new owner when
-it differs from the current one, so the common path is reduced to
-reads, and annotate the remaining accesses with READ_ONCE() and
-WRITE_ONCE(). Access the scalar .val members rather than the kuid_t
-and kgid_t structs, as READ_ONCE() on a struct makes sparse warn on
-SMP Alpha.
+[ ... ]
 
-When the owner does change, the marked store can still race with the
-unmarked reads in the VFS. That window is the same as for a chown
-racing a path lookup on any filesystem and is not addressed here.
+> @@ -1362,6 +1387,18 @@ static void __stop_tx_rs485(struct uart_8250_port =
+*p, u64 stop_delay)
+>  	 * AND flush RX FIFO if required.
+>  	 */
+>  	if (stop_delay > 0) {
+> +		/*
+> +		 * The hardware is active here: serial8250_start_tx() has the
+> +		 * TX runtime PM reference, or serial8250_stop_tx() has a
+> +		 * synchronous reference.  serial8250_rpm_put_tx() may drop the
+> +		 * TX reference before the stop delay expires, so keep another
+> +		 * reference until the timer has deasserted RTS.
+> +		 */
+> +		if ((p->capabilities & UART_CAP_RPM) && !em485->rpm_held) {
+> +			pm_runtime_get_noresume(p->port.dev);
+> +			em485->rpm_held =3D true;
+> +		}
+> +
+>  		em485->active_timer =3D &em485->stop_tx_timer;
+>  		hrtimer_start(&em485->stop_tx_timer, ns_to_ktime(stop_delay), HRTIMER_=
+MODE_REL);
+>  	} else {
 
-This patch was developed with assistance from Claude (claude-opus-5-5).
+[Severity: Medium]
+Can this leak the runtime PM reference when start_tx_rs485() cancels
+stop_tx_timer?
 
-Fixes: 8186fff7ab64 ("tracefs/eventfs: Use root and instance inodes as default ownership")
-Reported-by: syzbot+2001d5c1c7b202318c13@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=2001d5c1c7b202318c13
-Signed-off-by: Brahmajit Das <bdas@suse.de>
----
+When new TX begins before stop_tx_timer expires, start_tx_rs485() calls
+hrtimer_try_to_cancel(&em485->stop_tx_timer) and clears em485->active_timer
+without clearing em485->rpm_held or calling pm_runtime_put_autosuspend().
+If hrtimer_try_to_cancel() returns 1, serial8250_em485_handle_stop_tx()
+never runs and rpm_held remains set with no timer armed.
 
-Notes:
-    Changes in v2:
-    - Use READ_ONCE()/WRITE_ONCE() on the .val members to avoid sparse
-      warnings on SMP Alpha (Sashiko)
-    - Fix changelog: eventfs directories never reach
-      set_tracefs_inode_owner() (Sashiko)
-    - Note that syzbot runs with KCSAN_REPORT_VALUE_CHANGE_ONLY=n and
-      that a genuine owner change can still race with VFS readers
-    - Not addressed: pre-existing unmarked accesses to ti->flags and in
-      tracefs_apply_options()/creation paths, which are outside this report
-    - Checked with sparse (git, x86_64) and W=1: no new warnings.
-      Not tested on Alpha or at runtime; no reproducer available.
-    - v1: https://lore.kernel.org/all/20261213015441.3072547-1-listout@listout.xyz/
+If userspace then sets delay_rts_after_send to 0 via TIOCSRS485,
+serial8250_em485_init() reuses p->em485 and the next stop enters the else
+branch here without releasing em485->rpm_held, keeping the UART pinned out
+of runtime autosuspend until RS485 is disabled or the port is unregistered.
 
- fs/tracefs/inode.c | 26 +++++++++++++++++---------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+Clearing rpm_held and dropping the reference when hrtimer_try_to_cancel()
+returns 1 in start_tx_rs485() (not -1, since the callback is already
+running) and in the stop_delay =3D=3D 0 branch of __stop_tx_rs485() would a=
+void
+the leak.
 
-diff --git a/fs/tracefs/inode.c b/fs/tracefs/inode.c
-index 5020365ca704..82e55334cdbf 100644
---- a/fs/tracefs/inode.c
-+++ b/fs/tracefs/inode.c
-@@ -157,8 +157,13 @@ static void set_tracefs_inode_owner(struct inode *inode)
- 	kuid_t uid;
- 	kgid_t gid;
- 
--	uid = root_inode->i_uid;
--	gid = root_inode->i_gid;
-+	/*
-+	 * This runs from ->permission() and ->getattr() without any lock,
-+	 * so the owner of any of these inodes can be read and updated
-+	 * concurrently by other callers and by the VFS.
-+	 */
-+	uid = KUIDT_INIT(READ_ONCE(root_inode->i_uid.val));
-+	gid = KGIDT_INIT(READ_ONCE(root_inode->i_gid.val));
- 
- 	/*
- 	 * If the root is not the mount point, then check the root's
-@@ -172,21 +177,24 @@ static void set_tracefs_inode_owner(struct inode *inode)
- 		root_inode = d_inode(root_inode->i_sb->s_root);
- 
- 		if (!(rti->flags & TRACEFS_UID_PERM_SET))
--			uid = root_inode->i_uid;
-+			uid = KUIDT_INIT(READ_ONCE(root_inode->i_uid.val));
- 
- 		if (!(rti->flags & TRACEFS_GID_PERM_SET))
--			gid = root_inode->i_gid;
-+			gid = KGIDT_INIT(READ_ONCE(root_inode->i_gid.val));
- 	}
- 
- 	/*
- 	 * If this inode has never been referenced, then update
--	 * the permissions to the superblock.
-+	 * the permissions to the superblock. Only store when the
-+	 * owner actually changes.
- 	 */
--	if (!(ti->flags & TRACEFS_UID_PERM_SET))
--		inode->i_uid = uid;
-+	if (!(ti->flags & TRACEFS_UID_PERM_SET) &&
-+	    !uid_eq(KUIDT_INIT(READ_ONCE(inode->i_uid.val)), uid))
-+		WRITE_ONCE(inode->i_uid.val, __kuid_val(uid));
- 
--	if (!(ti->flags & TRACEFS_GID_PERM_SET))
--		inode->i_gid = gid;
-+	if (!(ti->flags & TRACEFS_GID_PERM_SET) &&
-+	    !gid_eq(KGIDT_INIT(READ_ONCE(inode->i_gid.val)), gid))
-+		WRITE_ONCE(inode->i_gid.val, __kgid_val(gid));
- }
- 
- static int tracefs_permission(const struct mnt_idmap *idmap,
-
-base-commit: 239844758791b9204d574c61f67b87e9a08c6b43
--- 
-2.56.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213022423.1178=
+92-1-shanshanzhang711@gmail.com?part=3D1
