@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150832;
-	b=TSDrMsCTCmjZEuUG54zUp81fphBYwtn5MlgYQK3MXwUBfpiDLRfYjbSflLAb4EvB0SGU
-	 /D9pv8HkBQymaYGkFkm2TFVyvqu6AOeVfquvnTQRHC8qw9OxQVTI7n5QkH55s/RCV/M9n
-	 fCxYBkLGvkKMdPXlIP72Gn/iJ5n8siOX/uvGMtARAJflicebAhhdErzKQn/oJsUrYKSFD
-	 fHABRkoMBR49jg+vdHpgaa7HavndOzvTWCMbaoIoQ5QzjK2yoRMMDhlkK3ZA6icP9zki0
-	 fMSW98210H0BavToMTbvz2kMVZ3pf8vW1ghePrkn192s4m29KoWQW8sOIAYGkhluqwA==
+	t=1797150825;
+	b=EuqDW+i5i9WKImGG5SjEkecKV3S/zX7TnO5fV3bBlClZlm3EFmpNaFSiyfv4w6plJ6el
+	 LL/iEo+1kS09Z0hVtjZDgbMd7MCwsfXN8qwTnBJv9Yd0WAxEXfN4ryhAx3F3f0XCxbHVu
+	 KeW5Jt244IQoJZWnnYMFyfEoO7CavChRz2w+2yndBl9O+pbffPBHqi/oJ/2M5H+LCz6oV
+	 g4rG7DfYMKr9WBmIWcQIRfVt5yxxvg9FrfUWVtMRlwf9q6vklRvxQzgqW7Si8wY0JPOAb
+	 7y/CyJE1Ob4BCYqtbhyVexZpN/iXH4jmGC3wuz9AMPf6h3UjPRy/zBMMCaRR6KXrWnA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150832;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+7lg34K8KZwYyFLmFxEMtsx9lx+yBWe4St+cTcajqoQ=;
-	b=2LonjqKkgLFnAG5yseKPC1BgsBIN7106z0GBNOA07UtbvXMgFVXt5qUuGWOaMDGBWLSA
-	 0KZatyy7h7aySttMFsFGvuYipff87K/+rKQrQqT2g/amrhQucO37zDlB5JbNYggcbWiNp
-	 WMIuwP6uY7ew//bGoio9f1vc3XROzl/VXap5flwSCVuhgTd6kooAnTrcnYLuYMCgvBxHp
-	 7xkebNrKkne/+HP4n5hgkOevXWu5c9mEf5mdVwBss0yu6U17GKMFVLUVTAEJWtxKqFOww
-	 PLok7vGR8nPVFNaKm9+A02aJL0+FJfOoApEGJp59zggaccoHmj06UpZ02PU04eRtUlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150825;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=TubIs8RJYMOQ0kJzYwGY8zqJqFFpnQ7vbzq+4dl79o8=;
+	b=sQFlFWyAycvN4ZXWzTFJvVEwR6XBm1E6FLf8ix9pdOPA1/gaMgStwFZ4WSzwIrB2TZwS
+	 aHKI+QaONYV+/MXESpQjpy85/i6XtuNvgJ6Q8SYxSHEBjYKbEbug+ozu7pwibsn514bdu
+	 GuxDKLGo+w5OkKxybHAbqFN1pZjAqZIR+lhO1q70cU6IVg0W0yg5jo2evCByhryIsTjMu
+	 AFD/BKKNGUuSDLbM6fTs7dUObkbBh1EjVKfsjAxJXEWvTfq9iq4K7kZvyv4JWBB7elxzK
+	 fjiB3clblFHRHj49Bx7bjDqHWZpGPe+iR/N98l3pLPTZvgIfoJsVtQpoLRp2R+x9GKw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axjI42kp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBNYz32z;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 744306070BD1;
-	Sun, 13 Dec 2026 08:33:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9C38606B571;
+	Sun, 13 Dec 2026 08:33:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axjI42kp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBNYz32z
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150832;
-	b=tGHk2olvYLNEOJj/NtZL8eRCBMzoKbqZaFQhIp4tvrb5OS1MXXZt2dnQEG/QgkwU2dgJ
-	 FsR02tgaKkemcu354+IXC/rXc0i4BJdke6UJrsitwjY5nvJwV2ND+Zqydb11xBarC86ES
-	 lsuw67ahvHl28q65ZWHI3BSp1wBYxYXwSzHjtjQwL6YcXDmu7vGhRupKtqwKgLNix46AV
-	 RTgRGojwnlyCOR7s53oW/fQHAC/MRubwSycBCfmB9FvlOnqkSTSqSHgxvNTmsGpHDi9LX
-	 JdWyfzJekZIKkEbsAKoVRjAJomyabjqv3HUo44SHesTlYQlX4vZYhu1ia/nyGigRpVQ==
+	t=1797150825;
+	b=O+9Fe/knEJq3GVSEvj7LRzFPjvX3FfaN4odxCXq8NjFkmXRX4CvczX4aNoaONZFmzQv4
+	 OXiXARjC2gLNQGHGFt7gpI25BSnDEhPr6l+KyHZr3B41nGQHn5xHuSZMokm8+kQQ4xn8W
+	 +eKBWjoKG+RHt93kKNZCPngoHbiBZhqMbTqHE7tVED/6j/KvE/tCRq+am/7HDjwpY7ng5
+	 qvvB5zxrDDo8Vm3VfSZxwR7hX9WhttNUHJ2CCGT5e9sEt+kFBU117VkUOQmGY3nCQEcEY
+	 xwHKBNuqKVR8scskk6LR4Da08lG4ABK+x4xORcIL48ElliQDamxuPFaM0rAlRRDW6fQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150832;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+7lg34K8KZwYyFLmFxEMtsx9lx+yBWe4St+cTcajqoQ=;
-	b=xRLh9awyGRFcgR4DZwTGbyOyj9+YPMSsidS3++8gZpkWo7cd0g4ug/3MxZREkmDDOdMw
-	 zXOWTGA4LCPyUBdjYECESwPYAegIAZfrjrXWYiuYefaJvrFrskvAdlAAngt/VIg0F/Kke
-	 8C9YWj2THk1lT7vrVTEz2fDGUUKlHYb3+KWHy4qQ8YOZnn5i70MpB0l6qWgYdv5AEtoQC
-	 ArXlJsI/6FimiSAKpRM2RdnxkapmSBXXYlazp+D98zwyOKq8RPttWJRElI1DzrheVAv4K
-	 XNPm4aUdY98VIX7VF/2NqHl9IZpK/mOIV7q5zkmVCeVPQyGZWyP8wjoo9cAcrf8SKMw==
+	c=relaxed/relaxed; t=1797150825;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=TubIs8RJYMOQ0kJzYwGY8zqJqFFpnQ7vbzq+4dl79o8=;
+	b=hK4XgtY71Kz/HW3a1gjShEAKNk7mm2Q8PHqSRDA8jCTOB0LPTX9Ie+Bo6CPfKtq0r5Ct
+	 NrZMMdpOiim5O+cApU7RIXCQXuI7qVOFqx+1IsYlzK2OTfRotv5D6AJ51Plq9wUt+u7Zt
+	 0xweBDmJt7eXxz1ND6GKMER0Cuq60LSOlBOd+nVQx+hlb2eFA0AyCVHHV0hiTYISl9H9E
+	 DlLredIByp5Do63TETKLnUKoEFZHY+X+mfAB0OinztJlxhUWtB4YFd3D+MaDKEQqahZ9Y
+	 lvVQ3U4e0DB2drxL34FyaQgZw/xknirACLZiGNsFL0hJLwdtOr7ZG79x0JjoM/DwNQg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 63CF21F01565;
-	Sun, 13 Dec 2026 08:33:51 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DF08F1F01572;
+	Sun, 13 Dec 2026 08:33:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150832;
-	bh=+7lg34K8KZwYyFLmFxEMtsx9lx+yBWe4St+cTcajqoQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=axjI42kpJyPAzM5ysAprf1nWbxzRiKCX5SEqddxG1cGRLcYEAvJp1Zd8iU1RI/dFd
-	 GbznAy4J3OeMEjO/54dgeju/BXmss7pDyXjyhPjUqC5rI5SzSF4RQ7qoCG/Gf3Zoo5
-	 OFZnuvzbPhyHUxF/lJn28KQCiL4ADfNNvy1Clwo3MBluM0xETYDKCZN3pMFR63fsoE
-	 eRJEsGnHJh8p0dT9XbM2t+KNonw8W0XukI3bQdrEl6HeXpqAOmCJG0vG7gA8bZzqjv
-	 Fr0CZyu3WKgGcHKQLWq+oDZNcm8dxHyaDvzAqxMKXVL5cM7YddUv6mnl9cH24+PD9O
-	 +t1IWh1Lr2Ygg==
+	s=k20260515; t=1797150825;
+	bh=TubIs8RJYMOQ0kJzYwGY8zqJqFFpnQ7vbzq+4dl79o8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=hBNYz32zOb7ZrqyPLT5FJJMvueNRAnclQetFX7lyMD9Ga5bLy5si93x2SdJ4uFKjR
+	 Q5CyNfk8JhV753p4yXak03qaPqG6Ck/OEccH248CAzGPkTaEekddZ0Ue7oLtO710Yk
+	 1+gwcPS1dHMemnOftb6F2inp3SaTUcadGqDbiwW/IFG+2GR3ZVkgn06fBkciKcCSu/
+	 plQ27z7S/+PzByfs93ioNbd6Cx/RTQiQXVktFd5pUDwjk//8nDzgMSZaupSdy5VEyx
+	 e5s04unyHLwGd/wisAzoOHCI3Jq43pBDaY+f/ACHUOQSr7UGXRdiOIeVOzqXK2HPjG
+	 N+xbk5ZCNCMfw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E56BF532FA;
-	Sun, 13 Dec 2026 08:33:50 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6CDEA532BF;
+	Sun, 13 Dec 2026 08:33:44 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:03:51 +0530
-Subject: [PATCH 3/3] spmi: mtk-pmif: Add MT6983 support
+Subject: [PATCH 0/6] pmdomain: mediatek: Add MT6983
+Date: Sun, 13 Dec 2026 14:03:42 +0530
+Message-Id: <20261213-aries-pmdomain-v1-0-325880e0685d@yahoo.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,76 +84,82 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-spmi-v1-3-1a034162f18d@yahoo.com>
-References: <20261213-aries-spmi-v1-0-1a034162f18d@yahoo.com>
-In-Reply-To: <20261213-aries-spmi-v1-0-1a034162f18d@yahoo.com>
-To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw5AMBCF4VeRWWui07i+iliUDkaipEUk4t0Vy
+ y8557/Ak2PyUEUXODrY82IDZBxBN2o7kGATDJhgJlEqod+5WGezzJqtyFUqMStKNKggnFZHPZ9
+ fsG5++72dqNveCtz3A0ndWRdyAAAA
+X-Change-ID: 20261213-aries-pmdomain-735126892d23
+To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- =?utf-8?q?N=C3=ADcolas_F=2E_R=2E_A=2E_Prado?= <nfraprado@collabora.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Hsin-Hsiung Wang <hsin-hsiung.wang@mediatek.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, 
+ Ulf Hansson <ulfh@kernel.org>
+Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org, 
  phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150829; l=1326;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150822; l=2418;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=0RNf5p+og8BnxFITFNaRHqIeiBfg2fzsVUtBiMckJvE=;
- b=Bw95VRwhH9W5DN7obXGb2wqOiQPSjlthX31Tr3ixkOqJ9AnN2yYqjjA8CgphGmvJICNJbPK7Z
- uUGhCJ6hF2mC8Zl72mO+e2t3hLgmKvZ0XWYsmPizD4MvQJywkmWEw3S
+ bh=FLIY/rKDjETsIbMJszSH29HEe8muXRLJHo+Sb4h5P58=;
+ b=7k+MdbdcvlsyIZsyNaXj8GJA3RgBjCwhkZ2jEJXxjGszV1zioUGxG24+qhjHBjLWlN1FujquE
+ pfCPFtiz/F7AULrmxqMD4x2Nik4clzIxR+1nIoE3DB9UQy0IdO4AUTm
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
  with auth_id=1303
 X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 Reply-To: venkat.yadlapati@yahoo.com
-Content-Transfer-Encoding: 7bit
 
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Add the power domains of the MediaTek MT6983 (Dimensity 9000), as found
+on the OnePlus Pad: modem, connectivity, the multimedia infrastructure,
+the two display domains, the audio DSP infrastructure and audio, the VCP
+multimedia processor, camera, and the video decoder and encoder domains.
 
-The MT6983 SPMI controller uses the MT8195 register layout, with the
-SoC channel 2 for the application processor like the MT6873. It is a
-SPMI 2.0 controller with the Request Capable Slave interrupt, which the
-PMICs on the bus (MT6363, MT6373 and MT6685) use for their interrupts.
+The common driver needs three things for it: an extra SRAM bank enable
+bit on some domains, bus protection blocks that are optional per domain
+(the VLPCFG ones are only used by a few domains), and room for the ten
+bus protection steps of the multimedia infrastructure domain.
+
+Patch 3 is a fix: when a bus protection step fails during power off, the
+steps already enabled were left on, isolating part of the bus of a
+domain that stays on. This happened with the VDE1 video decoder domain.
+
+The multimedia infrastructure and display domains are kept on for now:
+the SMI, IOMMU and display routing state isn't restored after a power
+cycle yet. With the display domain turned off in s2idle, the CRTC timed
+out waiting for a vblank on resume.
+
+Tested on the OnePlus Pad: s2idle, the video decoder and encoder,
+cameras, and the audio domains turning off when idle.
+
+I used an LLM-based coding assistant to help write and split these
+patches. I reviewed every change and tested them on the OnePlus Pad.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/spmi/spmi-mtk-pmif.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Venkat Yadlapati (6):
+      dt-bindings: power: mediatek: Add MT6983 power controller
+      pmdomain: mediatek: Support extra SRAM bank enable bits
+      pmdomain: mediatek: Undo the bus protection of a failed power off
+      pmdomain: mediatek: Allow optional bus protection blocks
+      pmdomain: mediatek: Allow ten bus protection steps per domain
+      pmdomain: mediatek: Add MT6983 power domains
 
-diff --git a/drivers/spmi/spmi-mtk-pmif.c b/drivers/spmi/spmi-mtk-pmif.c
-index 067dd468f8b5..697f505aaead 100644
---- a/drivers/spmi/spmi-mtk-pmif.c
-+++ b/drivers/spmi/spmi-mtk-pmif.c
-@@ -640,6 +640,13 @@ static const struct pmif_data mt6873_pmif_arb = {
- 	.soc_chan = 2,
- };
- 
-+static const struct pmif_data mt6983_pmif_arb = {
-+	.regs = mt8195_regs,
-+	.spmimst_regs = mt8195_spmi_regs,
-+	.soc_chan = 2,
-+	.spmi_ver = 2,
-+};
-+
- static const struct pmif_data mt8195_pmif_arb = {
- 	.regs = mt8195_regs,
- 	.spmimst_regs = mt8195_spmi_regs,
-@@ -859,6 +866,9 @@ static const struct of_device_id mtk_spmi_match_table[] = {
- 	{
- 		.compatible = "mediatek,mt6873-spmi",
- 		.data = &mt6873_pmif_arb,
-+	}, {
-+		.compatible = "mediatek,mt6983-spmi",
-+		.data = &mt6983_pmif_arb,
- 	}, {
- 		.compatible = "mediatek,mt8195-spmi",
- 		.data = &mt8195_pmif_arb,
+ .../bindings/mfd/mediatek,mt8195-scpsys.yaml       |   1 +
+ .../bindings/power/mediatek,power-controller.yaml  |  22 ++
+ drivers/pmdomain/mediatek/mt6983-pm-domains.h      | 346 +++++++++++++++++++++
+ drivers/pmdomain/mediatek/mtk-pm-domains.c         |  85 ++++-
+ drivers/pmdomain/mediatek/mtk-pm-domains.h         |   7 +-
+ include/dt-bindings/power/mediatek,mt6983-power.h  |  22 ++
+ 6 files changed, 466 insertions(+), 17 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261213-aries-pmdomain-735126892d23
 
--- 
-2.56.1
+Best regards,
+--  
+Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
 
