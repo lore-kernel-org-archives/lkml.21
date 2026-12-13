@@ -1,77 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797173255;
-	b=DD73DexpWu1sP1F+BcoGeGG65LIGGkxsMgXAVixDnhyHFIfEw/cM9a5fwoAaQChtOgCG
-	 07z7fjYP7OVvAtR27HeIHHngNjLoH6QVjfEuTLZZ6cCCiLIYEhAKUt+Hf2Z7OnrCJERte
-	 5HyzGbLoxmNAeG+EOgOtihy+XOAePEU+R2JHgTiGT88D5EzFU9MKRmARjTd3poRXgrWyZ
-	 Y3wLlowgh6qe0nIGAGpeADhPc1aYUZfnrUFGYL1WojIOJR9zpmaw3X/asbRBP/RlTLODf
-	 arGGtO+4a75A3a8LQu4mn57G+O6b3VEMrLmWkMnhTzaHb8jvuyqYHw0wxqeRIuN9b/A==
+	t=1797173696;
+	b=1jTYxtVlLJafjgspxyZ09o9QcyLVoOyRzPxL26KaJRdQTuMBw2MDtpFFv20aaGXOkvAR
+	 0BbRagNMvWtOyG6MYY3w65K3Cc55eccvMPn7NF8KBpCvq9rZvBJH5PJT0V/AW6GmYj0N+
+	 ByuMFmGm2Nqn2+skx0Lu7y64qjrd3BwK+ONb+Qbkj+VISnHR78i83SYGh37Ag9TauD0yp
+	 7bwKDK4Nf4S0p2oTbXsfhmARCJaTqZUJJFfc6eTLNBKUs0hu/LNVUlVxnAv+Bi85d7cEF
+	 fmQWhT5VDiJMrReTMKg5oiEpy6OBYyEgVWve9OARWNZWOsG2QTpqq4K0y51QO1TfqGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797173255;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=hD9pCM987/GP3fx7KrSklWT73+6HJBsT/hXAMdJH1v4=;
-	b=l+1QRk5+Y7WjtYtJOGOqr+ow/gcan0qbVhCVIuFTyUynKvc9jabUwDj/tZtphY1efJeS
-	 WaSlmadbiTzX7cl3fYn1z7lwHRD2PGrMUH0mlxU2BPd42iNKL5gG/fNgMyNj+5jiTNtqG
-	 S6w30tsnVV1wf/izHeBAVdbTBDUy8XT822XGubEgw16JPKykIA8WHmFhlr7b0Ermwq9N5
-	 JvoPALpKpyRkbwes5M0mix+qnTmOO4aBCaEs2Xc0CCEQr11e6bNdYCzCHXWFsL2/aihKt
-	 zU+cEIGD4te5aHrgS2xPEhjaDW68C1DCigiamE/4nwZmfyGp80EPcgVTCUjo1LhH+Pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797173696;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=1KvzgebFeFOi/FvIfPsZYLB5DoaBabJCzQNlsa3fsIQ=;
+	b=dmKNoWh8XSNQhtUZ7XqWe28K0LAOrpNSB8jN2JMury9mePpk0KCOVWdcs5jO6vHwrC2u
+	 Y18YvDxLPYth0LKGBbBWa3BKkTGfCLjG99V9fwvo59ohmt9XB7BvlqrOFK8qKnRO28my6
+	 s2RUaSC+04QmICDe7k+PS/gernqT5OssHMB1TOro11ouxTa0uf+vagfd9dpnNCnWGRqDo
+	 K49InICoCjZvkr3dEgROSIzlEvACLbu6XsD9SyMJOEoe4CTrrNQbWXSysdcsZRylIZFRR
+	 7m/EEgz64e0d0BkCRUgm+hFTr3n12K2+A/uu+MPAycqzipcs3saFu5/zBP6Gc1v96VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fO3NBofZ;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m2lfcEIm;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45221606A32C;
-	Sun, 13 Dec 2026 14:47:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45221606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38485606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:54:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38485606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fO3NBofZ
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 21ED3C0A2A5;
-	Sun, 13 Dec 2026 14:47:49 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 45C9660887;
-	Sun, 13 Dec 2026 14:47:33 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0507511ED0448;
-	Sun, 13 Dec 2026 15:47:26 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797173252; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=hD9pCM987/GP3fx7KrSklWT73+6HJBsT/hXAMdJH1v4=;
-	b=fO3NBofZTMKXzdcPx9jRdHJOVkeRrb6lgBaF3ToKKlBTxhY5lk8EpVSCgIXJNlQmTBnmhf
-	eQ9Fq7Eg9MnFZ7+CuT2gVjJKtl4TZCY5uGzgBsutIddOmA4xthrCv9ciHHMtmtNk5fNYqs
-	CkvRaHHoc7LkL4W8x67+8q6s7dqjKoevP+fIRVKRAssai9C/TY6uUvDYIfmq+PfE3oSGRN
-	s9rhhnJ9/vaO77jZlw58SnQFuDw5JP1xrkghqzXbd/uMxPFsSnAHOit0MZVQkx+w9b5dUQ
-	EmDtc//h3IkYNTNhVnEVZ/E296dD7Xp7YSlrPTUdGIxCUVdcxn03b+O/02JEZw==
-Date: Sun, 13 Dec 2026 15:47:25 +0100
-From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
-	Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Diogo Ivo <diogo.ivo.sx@renesas.com>
-Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org,
-	stable@vger.kernel.org,
-	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v4 0/6] i3c: renesas: Add RZ/G3L support
-Message-ID: <179717319993.226480.13456053664651974909.b4-ty@b4>
-References: <20261209-divo-ssgrlpcsrc-2966-i3c-v4-0-6e3098ede5b7@renesas.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m2lfcEIm
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c527383d51eso370522966b.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:54:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797173694; x=1797778494; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:sender:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1KvzgebFeFOi/FvIfPsZYLB5DoaBabJCzQNlsa3fsIQ=;
+        b=m2lfcEImuskqBol2241hKPpDQ9I8CLNAhlT29OSqH2+tvNorlLMVz4D2Fy3j3DMaBp
+         vM+rG4WPWFiOdqL3Hm61HCYssTv1dyZuveGjBz/W9E+BFEM/fdyrf5Qa/MbYqeQoI546
+         HUKO4o5L3fwLfsDqHxf0yc2ZhtgO6KGRb+wasf7qh4c1fLYVx432yagVr/NkcyFiHr4X
+         h6VLMUvTKNe97nbxAY2O9HFc2uZlDozOxILJmgHQXQ8CkDFM2oAzIds60+CUQ9RAVEts
+         DgzQyOnkfvBo8BWVKjKtLZAjuUtKSt6xlE4Jk/Ze+lLE2Ffiq0jfNOQlalzdF9X1PAlQ
+         ujNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797173694; x=1797778494;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1KvzgebFeFOi/FvIfPsZYLB5DoaBabJCzQNlsa3fsIQ=;
+        b=DVGzDTHD8qBMP0XFuhynWegoNaPDMjGWv7hza0959rv2yG6IEQf78K9Y13CF6VCHcx
+         Sup+VLMIQVj11fAgcTJmYsAh+ttF1uiXuit57bCdLt0/Z7KrTh721vHFS2fUTwy10tie
+         09QlV/rhuIuJfoJpqbnXB3w0qLUjxTbKwebQT4LLNeFku2Fy2LhDg/JWzLCWoygI9xbP
+         m9dIghMjqSQTT15qt6u6lRo+nWsqawEaCD54orSsPRgiWfkpnpKd19og9W9lpL6T7y1O
+         ZK+pTSFt6A0Ph9++AHuzTsXUHfUZtlo2BEmR1LMgyuCDLcMVGQeNirIsCBODdziQ2EaR
+         KWAQ==
+X-Forwarded-Encrypted: i=1; AL+hErFm8XCSeg4dn3+YJJrSfycs/Ginl5WLUuKHB176yU/oITmoWO2VvZAYz4H7C2lY6Jz+Xhad38UdID4gNr4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF18y3amGxENlNDIedS642yApTAmee108UV8SxsZ/AeKa7KzFP8
+	2+uZUUiGwPC2fc5t6EvldUn98ZDQPB/DgClZhNbJQ0sHANDdZjPr/MeJ
+X-Gm-Gg: AZFdTZeOG3OhfNZgj5GkKGmY7XA2O7DJSbMYTWRhjtQ69PgldO5RX9ouTHl4NipBAZY
+	odpth5Is0nNaRlYGlsTC4HkYdA+T5MclMSsHET525s1TkKEZMUo0EYgQ4n/xSzHkJy4xhsAqf7Y
+	NERQ2lcrFhnIFqM6VAqQBbYUlCcgM1C7GiD5dayEGWz2bI3DR+q9+A6z+Wp7AxKdcZhBfihuXIZ
+	psS3+MRU6QaAM7rUol3gFyIndxctU8x9JazDNVHMQvuJ+x914q81xowyzK9slYEHyfjQD3Xs0FN
+	BpN6cp5/7CIngQJNPxRYJukVqQxoqgAkKKuvVM31WgDfH8Unli6/h4pGU62/cEeRvv6akUJz50S
+	6zd6z63FKOGEh5Sk7YyVz/re+oJ4d2gK4iZi5b9YnNfYt8o5vaCdeY67QBw6PD7SZFnXhU9Sy5B
+	0q6B9fufRJH2x8UxLdMV4U/KuXXZbyee91hDs83dlsEnJJMoPVTuk2mdjsX7nwNZ2JI8yXH6AmE
+	OjmqrnbV8tUsROc0X7eFrEojcX1hNbiOvkXgjJ7VKBRRmi8tCzYl2JnDmRBhuitRqS7cuF7XqT4
+	M3urUn1LwIVCTR3KRegpBkFux410Rg1knyxTHVfnb8IQdxrh+agAUSaw
+X-Received: by 2002:a17:907:3ea0:b0:c55:4a9e:a88f with SMTP id a640c23a62f3a-c55e936c18cmr312330166b.2.1797173694331;
+        Sun, 13 Dec 2026 06:54:54 -0800 (PST)
+Received: from torstein-desktop.internal ([2a01:799:3a1:9700:1ac5:9242:19d2:5bae])
+        by smtp.googlemail.com with ESMTPSA id a640c23a62f3a-c56017892c4sm70413766b.23.2026.12.13.06.54.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 06:54:53 -0800 (PST)
+Sender: Torstein Eide <torsteine@gmail.com>
+From: Torstein Eide <torsteine+linux@gmail.com>
+To: Miroslav Cimerman <mc@raidlab.org>
+Cc: linux-btrfs@vger.kernel.org,
+	David Sterba <dsterba@suse.com>,
+	Chris Mason <mason@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	Qu Wenruo <wqu@suse.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] btrfs: fix NULL end_io call when submitting a repair read fails
+Date: Sun, 13 Dec 2026 15:54:42 +0100
+Message-ID: <20261213145449.1104512-1-torsteine+linux@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261123175633.2058431-1-mc@raidlab.org>
+References: <20261123175633.2058431-1-mc@raidlab.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,36 +104,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-divo-ssgrlpcsrc-2966-i3c-v4-0-6e3098ede5b7@renesas.com>
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-On Wed, 09 Dec 2026 11:36:58 +0000, Diogo Ivo wrote:
-> this series adds I3C support for the Renesas RZ/G3L (R9A08G046) SoC and
-> enables the controller on the RZ/G3L SMARC EVK.
-> 
-> It starts with a driver fix, which is independently applicable and
-> marked for stable: on a pure I3C bus, the I3C core leaves the I2C SCL
-> rate at zero, and the driver used to derive a zero-width open-drain SCL
-> from it. It now falls back to min(1 MHz FM+, scl_rate.i3c) limit instead.
-> There is also a small cosmetic patch removing a comma after the sentinel
-> in the compatible table, for consistency.
-> 
-> [...]
+Tested on v7.4-rc6 (13781efe819f) with generic/475 and
+MKFS_OPTIONS="-d dup -m dup", 3 iterations: no oops, hang or warning.
+This is the btrfs_lookup_bio_sums() failure path in a repair read.
+Without the patch, the same test oopses at address 0 in the first
+iteration.
 
-Applied, thanks!
-
-[1/6] i3c: renesas: Fix zero I2C SCL rate on pure I3C buses
-      https://git.kernel.org/i3c/c/545e1e531bab
-[2/6] i3c: renesas: Drop comma after OF match table sentinel
-      https://git.kernel.org/i3c/c/a4e742e0dfd1
-[3/6] dt-bindings: i3c: renesas,i3c: Add RZ/G3L support
-      https://git.kernel.org/i3c/c/4fdd9e7d0050
-
-Best regards,
-
--- 
-Alexandre Belloni, co-owner and COO, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Tested-by: Torstein Eide <torsteine+linux@gmail.com>
