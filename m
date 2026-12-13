@@ -1,98 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797165430;
-	b=lGqRqE/TLrih/O6cISkPmEIBqX3PpqkA51GJ5g5JvPuVQv7kbKp1GXZGGvOQZ3b+tUWA
-	 I+q3bHrbm1Y2zQpKYH2HOUtXbHel9eW/+Ldr+1dEGLInWJsm1AfR2zXh8A77K2excFupm
-	 NeaD+5mhRGKfR9uYEuM8zGgE1OwECt4REwq5h+afxH7uBVqYe5R/98k3BaAZELw0tMEBE
-	 3O7gGasXySxb1pTKoWUuNXEDlP8isdRaPkQT1US4tymW3vjyBSBsw2J5tmJlGWvM0AIlR
-	 Qt6b2nos4eCEVBacW6RQH++eYNVHfhvHzAZfZvPUwB/5LRLoYscbvpzXKrZGTUCx4rw==
+	t=1797165534;
+	b=F1vTNuzZRj6nhV8HRAZRuzMfexCYUNcuTBUVsrcrsxzppSNCON9syhueoTd/tFX2ETLc
+	 zrU1VGkv1I3RkHOsDqv5XgPXBdbjP9s/eYua9fD8KQ8rEABLiqEELUHV/A2ukRak/Nmnq
+	 rZ2ZxNN3YO/39GbKydxltaKrjNP4F+k9YqeWwq/Oi78TQF684eJxfH2o2VEe4kbmH5w7l
+	 SCPjXzus1ILJRjDipviXD0XCkI80scpJr2Eq5ubBHcfSFBKnUqUUjS/5k7PO4roYvizU2
+	 XLbJM/rRsn+V+64FZElV6THDFpsJLgTCS6BUHxmhDWzEzHICm8IuJlwl+H1acedVhfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797165430;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797165534;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=ohuHR2xcMfzP5jPUJ67p+tzY0mkA/Sk9GSSramPjh94=;
-	b=xz9MhRoFTYlWRxPlgakRFXr46ZmyJw6/8C4t8cXadpPEimUlPwu22HsmlSArG6I8UsdT
-	 AYDl3PqF7+zDnAP3blybwjsxGJyphpO+8BgHtlZSsEy9Ao0fJSafVW3SHaF0zVELFlkcL
-	 YbVzf05Nmvc4D/s6kBTvYo/ROjA6ELqI8R+7vYmyOKXnXXXitNBDul4nn7V94M5quElaV
-	 QdQU5Xk1icUT3iUh7C0SD9FwYQ8wpq25cveRVvwsEQXRioINXLmZ4i3Tx42n/6WTBt1sC
-	 r4CW/XIFfy20ETQ5x8uPDiRfaK+y2KjQDzTT5m3enePElGgSny8QQg86zgwx0cHc9qQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ZsNvgMQhaHAfv9m11WRS6z238iPHgip/MRcjcO7Ugmc=;
+	b=M9uD80obRscUzw8KpX4IJYxbM3FR8O0RCBcnMVeMVNFg/t/SPNs/y/v5iSavWqIievd1
+	 R52+7HTrKR2p3EjmQC4e8HzJYUm48UuTFB0aLg5NNfHbeU0NAFz1pl6kUaTxVHYEMNgib
+	 3Msz4zIkyGrDVZVjOOCiBCa2rWl+k+a8enCN7wcoTY5XtQhU/X5ziGxKnLSr50deD8s3C
+	 rq2mRNoOG+twaY36WOPMk6MXPAnh+xK6aSfnryEAmzqAwf5d9yuEX3e5WZKRKDSwQTs4L
+	 GXJoxR/o+2IjKA2oEt0FChBtVmExZBIEYxVb16B8zoiQ/5ej6UutjA95dnQqDE3hlwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JuTM2q7z;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TgbR46iG;
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 231A2606A32C
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 12:37:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 231A2606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B48CB606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 12:38:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B48CB606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JuTM2q7z
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so1637051a91.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 04:37:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TgbR46iG
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c55435ba668so381010166b.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 04:38:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797165428; x=1797770228; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ohuHR2xcMfzP5jPUJ67p+tzY0mkA/Sk9GSSramPjh94=;
-        b=JuTM2q7zA33BdaeBkwLzlM2GNOByXUJeE6m2CGbHWhFkfK4+VsI459soj0cDPMNUGH
-         sOxQT+4cU0GfTsdNxtAnkPSOfzMk8ZnVPSC0zCfQpTL1NTA5cJTKYhmlfA217iHVF2Rw
-         /Qt7J5MxEJSGP+TQtD9lc0TQnByK88JcLWITnyN0PieWyCIYt1FlQ9DE2MLcqyVDBmo1
-         bAgpW6GUN9er+ncABl+MC30TF42XV9bpqnqByKr3/4pZmz+y0BGf89MZMV6LZHzppEW1
-         W85oEhdp/5pMS9cGUjrzN2Fv5tHGQ0pexIjtYk3HQO7DpoHigG+o8nzWB4jMy84jVq1c
-         vCBQ==
+        d=gmail.com; s=20260707; t=1797165532; x=1797770332; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZsNvgMQhaHAfv9m11WRS6z238iPHgip/MRcjcO7Ugmc=;
+        b=TgbR46iGUbyttr/Ws5gBeaVU+3/4tKb+XKkDlAcfBXi4rrTBtSN4KlwcQb+Y9F7yes
+         962LZNtAIqHtyb58Kj5omFnC56Ql+4ZHw/Ff2zj+tW+eXMnjHto8lgqMyu+zYix2CZTb
+         g7+ccV4mQipBlxD8ntFapo2yPZV+mJZmK0cZ3xkP0Nj0FDVuPS/1IfiiBWNfEoebhCoN
+         GkECYX7XyGUj5+6U9VWm1lUbfrBiZxr4phqjI1FPxwCYphOmpguRrhhehPWFOXipEuGt
+         oLkrmQcWxLqIbJBX8Y47SjWY8vhrmcZ0ftm6CROjyoKRH0A2X3PslsRA5SLvgWbLngbv
+         23rA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797165428; x=1797770228;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ohuHR2xcMfzP5jPUJ67p+tzY0mkA/Sk9GSSramPjh94=;
-        b=hoNhaCr2R9JQmdejJhy1BrhpLl0nTyG66jbEUTSpmQ4RgYW1OSAjXPXLgVU8KCBfR7
-         VIQY7ST3MoKTBII0TkC0x4cHMZZWftVkaBrwB8qcqRasqD0sNDJoHy6tmfvEw64pEANX
-         RyjsPMSP7BGYbohkv4YU68Njdnvcq3SJpWuJz59cUAm1dcBh3oFgU39I1OUxwwxvVaxZ
-         vh6/x7t5U8yWhgjS1B7Wja0Hdq7CAyHbiwVsjVGO2d+Tsf74b5nHK8JGw8YV0JVbbG/L
-         /qJ0w8BVRnA6jx5O8OJiI7jgOcNSlKbAHeHo/CvN+F2S9ZTACAReCXNKLUHlyRYLDvz5
-         RgaQ==
-X-Forwarded-Encrypted: i=1; AL+hErF4jA31wm7VSLAcawWM9pe6YBIrVPfjsI+OnWByEArK4Rlq5cHlTwK34c6UU6Ud9IJBQ0/0OE8z7gQ+zno=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGrS2Ay4+E18lxNL08l8+qkTtfDaY19830Q9J0OTFhsjDzbBLkL
-	0a1I5SeICQpfLxXk5xvnDsx1uxEtHmgBDxM2X7Ko3vcZDxZJXyRk4AFY
-X-Gm-Gg: AZFdTZez0IMCmfVl5DLNHstu5ewg/r2l55xDWQnwWOBeNzZAyr2zflA0+DtJ5Yl6T+8
-	iDxD55lfNGkrlhuOAxN80ZcCMbi7/P3KN6DgkQcCayDlxn/sWm6ZZBtKs80OnRw4WfOufWmTkMk
-	4vKItDB3FXBTGV+u7NB9LSmtGocdZ/MeWypYCopy79tkruXyinNuvKHRIhaDG+oGoh7G8R8THCO
-	Eagg653ONL91XYurtYZWBp4NnD9cMwK2XMxzUET4Tii42cTmJ4JSczOu2HmYSeNQ0xEnGdGXce3
-	TXaRMV5aqWBbbVrTggkGIS+giJ5GZiWaoSxQ7HYGvYzhFEvFNoL1ZJxdwT0bZR4mFwRNStDKsJy
-	KNp6bTqlOCitmhvBvnWbI6/AaPofi32P8tzSjpcoIZ0r5cVM9/C8Kmzyd3lrAkyCteVZ+pY2/rn
-	drhhLogAMuvlkq/kj+iLtgWfVf4+dpi2GDZpSMbLU7SyqOhcHW+hG7+I4jL+k11hJ7I3dAA6Sds
-	z26sL+YM32vVwaVptBtMEIZ5DIpcWorfAKKZMQRAob9xQmEcuPZUOsXkX3WXOUCwhEwuIAf/19S
-	LyPvOU97jZJcsD9HhCNzaeg=
-X-Received: by 2002:a17:90b:5583:b0:3b8:d7ee:8fbf with SMTP id 98e67ed59e1d1-3b8e9ff53c9mr2418561a91.32.1797165428223;
-        Sun, 13 Dec 2026 04:37:08 -0800 (PST)
-Received: from localhost ([2a13:edc0:18:16f::a])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90e89a9sm7289139a91.0.2026.12.13.04.37.01
+        d=1e100.net; s=20260707; t=1797165532; x=1797770332;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZsNvgMQhaHAfv9m11WRS6z238iPHgip/MRcjcO7Ugmc=;
+        b=w1qkq7t8g3hhuPtsnQXtTMvkmKIGIw4ItxJTD9X5y7pGhhRef5UXy3lt/AEMgTs9I7
+         2sjwMlbVspAot4SGMI47CLYti25fAOS3XndF0w2cYh58V8K+pSXxqx966GG9WAKbl63P
+         4fRW4DrdenvE8er9ZuFf9tOpb7t910s3nPRNzmxC5YFVxI/7gE+zkwoDW9loXkVx6eCe
+         e0VKJZ9vmaoqlwOmqDdxSrvfx0enrgDFkeK7/0Py6Ih9sVoez4kRdlyUir+iADnKo0Fi
+         AyHlXwbnlEJ+/A9StgZKn62B4RzLzir8CveWRXZaW762fzpwY9uUbQ6FLBX8v1BufakG
+         Kv6Q==
+X-Forwarded-Encrypted: i=1; AL+hErHPO7oZhKSCpDUXG9nczW5ANVT1FJlwwtNn8VYqNeFzE/Dfcyo6KByTJa2wLVU4cEG5/2gFCQRYl1WbYbc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+UoyRgu6i8a38gbXrM+qCwuKm7s33qnXgpKBr1xRROJKUUkV/L
+	O0VbyhMblYanv8KDRvvcOouA/gPTjD2CCQ+L5PgLBz1EIre/dBZ9DR8G
+X-Gm-Gg: AZFdTZeCxflDwNiZtj/G+ZGdcIG4p3Va5S/qMyfC0rh+aKxLKCno4tPuOcCuRDnb+ML
+	2eV2QOgE7vRa/CuOlNZ/WcGbaCVHQyJEqvX7ygSJroiBDnTvNvcljnznZdRrDuMXp2EJWxpcEpZ
+	Rw2j5O7eWieSaw6vlyUAkHGKD6NpqHuBdpBQXskuUUQo5Jfz6PLMauppGrQ8Zzm2Yg9v6BSxoW8
+	VdQBBSf0+QiD1okLxOpkcHDG6/TbjmVKUMvZlTGRArPiJMZdNBGf5WrppUVF1wvJiRk3sTX904T
+	IVWHXgBIjgpue+NYTuC9ZkEOBzr74ZU3+twsGV9PYktg0CGxL39K4zIfp08Tb3RigzXs84jgn2/
+	47M9RoXEVZabPoxIDzqmbU9s4TStImL9g/Zy5529cdpAkUGALZJwSMBHLIWK3wBrPD2ISsyQeU7
+	kvTsvOJWNBD1g7xF5I3+e4VXkzHj+gnKW+5s3H0OrrBZfJ1C0H8DhERGCQNez8ovsTbhDglRv8g
+	MZclwejxR1FWTYxKi8e0AeklUeC+JHwP/jCvgbH/AwZbmPJl5IOVJMWydLMGimS5K4XnSI3xqVU
+	PgQD7L757skz/j+iVfFnd5npCMTXRThOIvXymbim4ylZ1BVjzlG0MtEVd+SQkPPEU7wodBVc+Oy
+	A6OasD5VPAajX1nPs
+X-Received: by 2002:a17:907:3e1a:b0:c55:8a3a:6410 with SMTP id a640c23a62f3a-c55edd68d93mr214924666b.12.1797165531890;
+        Sun, 13 Dec 2026 04:38:51 -0800 (PST)
+Received: from buildhost.darklands.se ([2001:9b1:ff:d701:51eb:176f:63d9:53f8])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017be6cdsm60076366b.62.2026.12.13.04.38.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 04:37:07 -0800 (PST)
-Date: Sun, 13 Dec 2026 20:36:57 +0800
-From: Mingyou Chen <qby140326@gmail.com>
-To: tsubakui39@gmail.com
-Cc: Ilya Gladyshev <ilya.gladyshev@linux.dev>, 
-	Hans de Goede <hansg@kernel.org>, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
-	Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Armin Wolf <W_Armin@gmx.de>, platform-driver-x86@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH 3/4] platform/x86: bitland-mifs-wmi: Split out MIFS WMI
- events driver
-Message-ID: <ax6QhSft77kAzGXu@qby-laptop>
-References: <20261213-huaqin-hqwi-tm2127-v1-0-1b315d8dd4db@gmail.com>
- <20261213-huaqin-hqwi-tm2127-v1-3-1b315d8dd4db@gmail.com>
+        Sun, 13 Dec 2026 04:38:51 -0800 (PST)
+From: Magnus Lindholm <linmag7@gmail.com>
+To: davem@davemloft.net,
+	andreas@gaisler.com
+Cc: sam@ravnborg.org,
+	sparclinux@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linmag7@gmail.com
+Subject: [RFC PATCH] sparc32: run interrupt handlers on per-CPU stacks
+Date: Sun, 13 Dec 2026 13:38:19 +0100
+Message-ID: <20261213123841.2744997-1-linmag7@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,856 +98,320 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213-huaqin-hqwi-tm2127-v1-3-1b315d8dd4db@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On 26/12/13 07:30PM, tsubaki39 via B4 Relay wrote:
-> From: tsubaki39 <tsubakui39@gmail.com>
-> 
-> The MIFS WMI event GUID (46C93E13-EE9B-4262-8488-563BCA757FEF) is also
-> present on laptops that control platform profiles through a different
-> WMI interface.
-> 
-> Move the event device, sparse keymap, and notifier chain out of
-> bitland-mifs-wmi into a shared mifs-wmi-events module exporting
-> devm_mifs_wmi_register_notifier() under the MIFS_WMI_EVENTS namespace.
-> Keep the "Bitland MIFS WMI hotkeys" input device name to avoid
-> breaking existing userspace rules, and update the WMI device
-> documentation accordingly.
-> 
-> Signed-off-by: tsubaki39 <tsubakui39@gmail.com>
-> ---
->  Documentation/wmi/devices/bitland-mifs-wmi.rst |   7 +-
->  MAINTAINERS                                    |   1 +
->  drivers/platform/x86/Kconfig                   |   8 +-
->  drivers/platform/x86/Makefile                  |   1 +
->  drivers/platform/x86/bitland-mifs-wmi.c        | 276 +---------------------
->  drivers/platform/x86/mifs-wmi-events.c         | 303 +++++++++++++++++++++++++
->  drivers/platform/x86/mifs-wmi-events.h         |  24 ++
->  7 files changed, 349 insertions(+), 271 deletions(-)
-> 
-> diff --git a/Documentation/wmi/devices/bitland-mifs-wmi.rst b/Documentation/wmi/devices/bitland-mifs-wmi.rst
-> index 27c3fd24827..39b4e98d0e6 100644
-> --- a/Documentation/wmi/devices/bitland-mifs-wmi.rst
-> +++ b/Documentation/wmi/devices/bitland-mifs-wmi.rst
-> @@ -154,9 +154,10 @@ The following Command IDs know to be used on some models:
->  WMI Events (HID_EVENT20)
->  ========================
->  
-> -The driver listens for events from the ``HID_EVENT20`` class
-> -(GUID: ``{46c93e13-ee9b-4262-8488-563bca757fef}``). These events are triggered
-> -by hotkeys or system state changes (e.g., plugging in AC power).
-> +The ``mifs-wmi-events`` driver listens for events from the ``HID_EVENT20`` class
-> +(GUID: ``{46c93e13-ee9b-4262-8488-563bca757fef}``) and forwards notifications to
-> +subscribed control drivers such as ``bitland-mifs-wmi``. These events are
-> +triggered by hotkeys or system state changes (e.g., plugging in AC power).
->  
->  Event Structure
->  ---------------
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index ba7650cb86b..4aa6e8e2114 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -23698,6 +23698,7 @@ M:	Ilya Gladyshev <ilya.gladyshev@linux.dev>
->  L:	platform-driver-x86@vger.kernel.org
->  S:	Maintained
->  F:	drivers/platform/x86/bitland-mifs-wmi.c
-> +F:	drivers/platform/x86/mifs-wmi-events.[ch]
->  
->  REDPINE WIRELESS DRIVER
->  L:	linux-wireless@vger.kernel.org
-> diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-> index 78e39cafea9..c65f7f448b1 100644
-> --- a/drivers/platform/x86/Kconfig
-> +++ b/drivers/platform/x86/Kconfig
-> @@ -109,6 +109,12 @@ config GIGABYTE_WMI
->  	  To compile this driver as a module, choose M here: the module will
->  	  be called gigabyte-wmi.
->  
-> +config MIFS_WMI_EVENTS
-> +	tristate
-> +	depends on ACPI_WMI
-> +	depends on INPUT
-> +	select INPUT_SPARSEKMAP
-> +
->  config BITLAND_MIFS_WMI
->  	tristate "Bitland MIFS (MiInterface) WMI driver"
->  	depends on ACPI_WMI
-> @@ -118,7 +124,7 @@ config BITLAND_MIFS_WMI
->  	depends on POWER_SUPPLY
->  	default REDMI_WMI if REDMI_WMI
->  	select ACPI_PLATFORM_PROFILE
-> -	select INPUT_SPARSEKMAP
-> +	select MIFS_WMI_EVENTS
->  	help
->  	  This is a driver for Bitland MiInterface based laptops.
->  
-> diff --git a/drivers/platform/x86/Makefile b/drivers/platform/x86/Makefile
-> index 405e487a458..072a35c55e0 100644
-> --- a/drivers/platform/x86/Makefile
-> +++ b/drivers/platform/x86/Makefile
-> @@ -11,6 +11,7 @@ obj-$(CONFIG_NVIDIA_WMI_EC_BACKLIGHT)	+= nvidia-wmi-ec-backlight.o
->  obj-$(CONFIG_XIAOMI_WMI)		+= xiaomi-wmi.o
->  obj-$(CONFIG_XIAOMI_WMI_KEYS)		+= xiaomi-wmi-keys.o
->  obj-$(CONFIG_GIGABYTE_WMI)		+= gigabyte-wmi.o
-> +obj-$(CONFIG_MIFS_WMI_EVENTS)		+= mifs-wmi-events.o
->  obj-$(CONFIG_BITLAND_MIFS_WMI)		+= bitland-mifs-wmi.o
->  
->  # Acer
-> diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
-> index 4aa05b8b45b..182df866031 100644
-> --- a/drivers/platform/x86/bitland-mifs-wmi.c
-> +++ b/drivers/platform/x86/bitland-mifs-wmi.c
-> @@ -9,7 +9,6 @@
->  
->  #include <linux/acpi.h>
->  #include <linux/array_size.h>
-> -#include <linux/bits.h>
->  #include <linux/cleanup.h>
->  #include <linux/container_of.h>
->  #include <linux/dev_printk.h>
-> @@ -19,9 +18,6 @@
->  #include <linux/err.h>
->  #include <linux/hwmon.h>
->  #include <linux/init.h>
-> -#include <linux/input-event-codes.h>
-> -#include <linux/input.h>
-> -#include <linux/input/sparse-keymap.h>
->  #include <linux/kernel.h>
->  #include <linux/leds.h>
->  #include <linux/module.h>
-> @@ -39,14 +35,10 @@
->  #include <linux/units.h>
->  #include <linux/wmi.h>
->  
-> -#define BI_HOTKEY_CODE(id, low, high) \
-> -	(((u32)(high) << 24) | ((u32)(low) << 16) | ((u32)(id) << 8) | WMI_EVENT_TYPE_HOTKEY)
-> -
-> -#define AI_KEY_VALUE_MASK    BIT(8)
-> +#include "mifs-wmi-events.h"
->  
->  #define DRV_NAME		"bitland-mifs-wmi"
->  #define BITLAND_MIFS_GUID	"B60BFB48-3E5B-49E4-A0E9-8CFFE1B3434B"
-> -#define BITLAND_EVENT_GUID	"46C93E13-EE9B-4262-8488-563BCA757FEF"
->  
->  enum bitland_mifs_operation {
->  	WMI_METHOD_GET	= 0xFA00,
-> @@ -205,48 +197,6 @@ static const struct dmi_system_id bitland_mifs_dmi_table[] = {
->  	{}
->  };
->  
-> -enum bitland_mifs_event_id {
-> -	WMI_EVENT_SWITCHVIDEOMODE	= 1,
-> -	WMI_EVENT_SELECTIVE_SCREENSHOT	= 2,
-> -	WMI_EVENT_ALL_APPLICATIONS	= 3,
-> -	WMI_EVENT_AIRPLANE_MODE		= 4,
-> -	WMI_EVENT_KBD_BRIGHTNESS	= 5,
-> -	WMI_EVENT_TOUCHPAD_STATE	= 6,
-> -	WMI_EVENT_FNLOCK_STATE		= 7,
-> -	WMI_EVENT_KBD_MODE		= 8,
-> -	WMI_EVENT_CAPSLOCK_STATE	= 9,
-> -	WMI_EVENT_CALCULATOR_START	= 11,
-> -	WMI_EVENT_BROWSER_START		= 12,
-> -	WMI_EVENT_NUMLOCK_STATE		= 13,
-> -	WMI_EVENT_SCROLLLOCK_STATE	= 14,
-> -	WMI_EVENT_PERFORMANCE_PLAN	= 15,
-> -	WMI_EVENT_FN_J			= 16,
-> -	WMI_EVENT_FN_F			= 17,
-> -	WMI_EVENT_FN_0			= 18,
-> -	WMI_EVENT_FN_1			= 19,
-> -	WMI_EVENT_FN_2			= 20,
-> -	WMI_EVENT_FN_3			= 21,
-> -	WMI_EVENT_PERFORMANCE_PLAN_ALT	= 22,
-> -	WMI_EVENT_FN_5			= 24,
-> -	WMI_EVENT_REFRESH_RATE		= 25,
-> -	WMI_EVENT_CPU_FAN_SPEED		= 26,
-> -	WMI_EVENT_CONFIG		= 27,
-> -	WMI_EVENT_GPU_FAN_SPEED		= 32,
-> -	WMI_EVENT_MIC_MUTE		= 33,
-> -	WMI_EVENT_RESERVED_23		= 34,
-> -	WMI_EVENT_OPEN_APP		= 35,
-> -	WMI_EVENT_PERFORMANCE_CYCLE	= 40,
-> -};
-> -
-> -enum bitland_mifs_event_type {
-> -	WMI_EVENT_TYPE_HOTKEY	= 1,
-> -};
-> -
-> -enum bitland_wmi_device_type {
-> -	BITLAND_WMI_CONTROL	= 0,
-> -	BITLAND_WMI_EVENT	= 1,
-> -};
-> -
->  struct bitland_mifs_input {
->  	__le16 operation;
->  	__le16 function;
-> @@ -271,28 +221,6 @@ union bitland_mifs_output_buf {
->  	u8 raw[32];
->  };
->  
-> -struct bitland_mifs_event {
-> -	u8 event_type;
-> -	u8 event_id;
-> -	u8 value_low;	/* For most events, this is the value */
-> -	u8 value_high;	/* For fan speed events, combined with value_low */
-> -	u8 reserved[4];
-> -} __packed;
-> -
-> -static BLOCKING_NOTIFIER_HEAD(bitland_notifier_list);
-> -
-> -enum bitland_notifier_actions {
-> -	BITLAND_NOTIFY_KBD_BRIGHTNESS,
-> -	BITLAND_NOTIFY_PLATFORM_PROFILE,
-> -	BITLAND_NOTIFY_PLATFORM_PROFILE_CYCLE,
-> -	BITLAND_NOTIFY_HWMON,
-> -};
-> -
-> -struct bitland_fan_notify_data {
-> -	int channel; /* 0 = CPU, 1 = GPU */
-> -	u16 speed;
-> -};
-> -
->  struct bitland_mifs_wmi_data {
->  	struct wmi_device *wdev;
->  	struct mutex lock;		/* Protects WMI calls */
-> @@ -300,7 +228,6 @@ struct bitland_mifs_wmi_data {
->  	struct led_classdev kbd_led;
->  	struct notifier_block notifier;
->  	struct notifier_block ac_notifier;
-> -	struct input_dev *input_dev;
->  	struct device *hwmon_dev;
->  	struct device *pp_dev;
->  	const struct bitland_mifs_quirks *quirks;
-> @@ -572,7 +499,6 @@ static int bitland_mifs_wmi_suspend(struct device *dev)
->  	enum platform_profile_option profile;
->  	int ret;
->  
-> -	/* Skip event device */
->  	if (!data->pp_dev)
->  		return 0;
->  
-> @@ -593,7 +519,6 @@ static int bitland_mifs_wmi_resume(struct device *dev)
->  	struct bitland_mifs_wmi_data *data = dev_get_drvdata(dev);
->  	int ret;
->  
-> -	/* Skip event device, or nothing was saved on suspend */
->  	if (!data->pp_dev || !data->profile_saved)
->  		return 0;
->  
-> @@ -914,88 +839,33 @@ static const struct attribute *const laptop_attrs[] = {
->  };
->  ATTRIBUTE_GROUPS(laptop);
->  
-> -static const struct key_entry bitland_mifs_wmi_keymap[] = {
-> -	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_OPEN_APP, 1, 0), { KEY_PROG1 } },
-> -
-> -	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_CALCULATOR_START, 1, 0), { KEY_CALC } },
-> -
-> -	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_BROWSER_START, 1, 0), { KEY_WWW } },
-> -
-> -	{ KE_IGNORE, BI_HOTKEY_CODE(WMI_EVENT_FN_J, 0, 0), {} },
-> -	{ KE_IGNORE, BI_HOTKEY_CODE(WMI_EVENT_FN_F, 0, 0), {} },
-> -	{ KE_IGNORE, BI_HOTKEY_CODE(WMI_EVENT_FN_0, 0, 0), {} },
-> -	{ KE_IGNORE, BI_HOTKEY_CODE(WMI_EVENT_FN_1, 0, 0), {} },
-> -	{ KE_IGNORE, BI_HOTKEY_CODE(WMI_EVENT_FN_2, 0, 0), {} },
-> -	{ KE_IGNORE, BI_HOTKEY_CODE(WMI_EVENT_FN_3, 0, 0), {} },
-> -	{ KE_IGNORE, BI_HOTKEY_CODE(WMI_EVENT_FN_5, 0, 0), {} },
-> -
-> -	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_SELECTIVE_SCREENSHOT, 0, 0),
-> -		{ KEY_SELECTIVE_SCREENSHOT } },
-> -	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_ALL_APPLICATIONS, 0, 0), { KEY_ALL_APPLICATIONS } },
-> -	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_CONFIG, 0, 0), { KEY_CONFIG } },
-> -	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_CONFIG, 1, 0), { KEY_CONFIG } },
-> -	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_SWITCHVIDEOMODE, 1, 0), { KEY_SWITCHVIDEOMODE } },
-> -	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_SWITCHVIDEOMODE, 0, 0), { KEY_SWITCHVIDEOMODE } },
-> -	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_REFRESH_RATE, 0, 0), { KEY_REFRESH_RATE_TOGGLE } },
-> -
-> -	/* Mic-mute key */
-> -	{ KE_KEY,    BI_HOTKEY_CODE(WMI_EVENT_MIC_MUTE, 0, 0), { KEY_MICMUTE } },
-> -	{ KE_KEY,    BI_HOTKEY_CODE(WMI_EVENT_MIC_MUTE, 1, 0), { KEY_MICMUTE } },
-> -
-> -	/* AI button has code for each position */
-> -	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_FN_5, 1, 0), { KEY_ASSISTANT } },
-> -
-> -	{ KE_KEY, BI_HOTKEY_CODE(0x19, 1, 0), { KEY_ASSISTANT } },
-> -
-> -	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_KBD_BRIGHTNESS, 0, 0), {KEY_KBDILLUMTOGGLE} },
-> -	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_KBD_BRIGHTNESS, 0x80, 0), {KEY_KBDILLUMTOGGLE} },
-> -	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_KBD_BRIGHTNESS, 5, 0), {KEY_KBDILLUMTOGGLE} },
-> -	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_KBD_BRIGHTNESS, 0x0a, 0), {KEY_KBDILLUMTOGGLE} },
-> -
-> -	/* Xiaomi G Command Center */
-> -	{ KE_KEY, BI_HOTKEY_CODE(0x0a, 1, 0), { KEY_VENDOR } },
-> -
-> -	/* Fn Lock state */
-> -	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_FNLOCK_STATE, 0, 0), { KEY_FN_ESC } },
-> -	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_FNLOCK_STATE, 1, 0), { KEY_FN_ESC } },
-> -
-> -	/* Fn+`/1/2/3/4 */
-> -	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_FN_F, 1, 0), { KEY_F13 } },
-> -	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_FN_0, 1, 0), { KEY_F14 } },
-> -	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_FN_1, 1, 0), { KEY_F15 } },
-> -	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_FN_2, 1, 0), { KEY_F16 } },
-> -	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_FN_3, 1, 0), { KEY_F17 } },
-> -
-> -	{ KE_END }
-> -};
-> -
->  static int bitland_notifier_callback(struct notifier_block *nb,
->  				     unsigned long action, void *data)
->  {
->  	struct bitland_mifs_wmi_data *data_ctx =
->  		container_of(nb, struct bitland_mifs_wmi_data, notifier);
-> -	struct bitland_fan_notify_data *fan_info;
-> +	struct mifs_wmi_fan_data *fan_info;
->  	u8 *brightness;
->  
->  	switch (action) {
-> -	case BITLAND_NOTIFY_KBD_BRIGHTNESS:
-> +	case MIFS_WMI_KBD_BRIGHTNESS:
->  		brightness = data;
->  		led_classdev_notify_brightness_hw_changed(&data_ctx->kbd_led,
->  							  *brightness);
->  		return NOTIFY_OK;
-> -	case BITLAND_NOTIFY_PLATFORM_PROFILE:
-> +	case MIFS_WMI_PROFILE_CHANGED:
->  		if (!data_ctx->pp_dev)
->  			return NOTIFY_DONE;
->  
->  		platform_profile_notify(data_ctx->pp_dev);
->  		return NOTIFY_OK;
-> -	case BITLAND_NOTIFY_PLATFORM_PROFILE_CYCLE:
-> +	case MIFS_WMI_PROFILE_CYCLE:
->  		if (!data_ctx->pp_dev)
->  			return NOTIFY_DONE;
->  
->  		platform_profile_cycle();
->  		return NOTIFY_OK;
-> -	case BITLAND_NOTIFY_HWMON:
-> +	case MIFS_WMI_FAN_SPEED:
->  		if (!data_ctx->has_fans)
->  			return NOTIFY_DONE;
->  
-> @@ -1035,8 +905,6 @@ static int bitland_mifs_register_profile(struct bitland_mifs_wmi_data *data)
->  static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
->  {
->  	struct bitland_mifs_wmi_data *drv_data;
-> -	enum bitland_wmi_device_type dev_type =
-> -		(enum bitland_wmi_device_type)(unsigned long)context;
->  	struct led_init_data init_data = {
->  		.devicename = DRV_NAME,
->  		.default_label = ":" LED_FUNCTION_KBD_BACKLIGHT,
-> @@ -1066,25 +934,6 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
->  	if (dmi_id)
->  		drv_data->quirks = dmi_id->driver_data;
->  
-> -	if (dev_type == BITLAND_WMI_EVENT) {
-> -		/* Register input device for hotkeys */
-> -		drv_data->input_dev = devm_input_allocate_device(&wdev->dev);
-> -		if (!drv_data->input_dev)
-> -			return -ENOMEM;
-> -
-> -		drv_data->input_dev->name = "Bitland MIFS WMI hotkeys";
-> -		drv_data->input_dev->phys = "wmi/input0";
-> -		drv_data->input_dev->id.bustype = BUS_HOST;
-> -		drv_data->input_dev->dev.parent = &wdev->dev;
-> -
-> -		ret = sparse_keymap_setup(drv_data->input_dev,
-> -					  bitland_mifs_wmi_keymap, NULL);
-> -		if (ret)
-> -			return ret;
-> -
-> -		return input_register_device(drv_data->input_dev);
-> -	}
-> -
->  	/* Register platform profile */
->  	ret = bitland_mifs_register_profile(drv_data);
->  	if (ret)
-> @@ -1108,117 +957,11 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
->  		return ret;
->  
->  	drv_data->notifier.notifier_call = bitland_notifier_callback;
-> -	return devm_blocking_notifier_chain_register(&wdev->dev,
-> -						     &bitland_notifier_list,
-> -						     &drv_data->notifier);
-> -}
-> -
-> -static bool bitland_is_ai_key_scancode(unsigned int code)
-> -{
-> -	return code == BI_HOTKEY_CODE(WMI_EVENT_FN_5, 1, 0) ||
-> -		code == BI_HOTKEY_CODE(0x19, 1, 0);
-> -}
-> -
-> -static void bitland_mifs_wmi_report_key(struct wmi_device *wdev, u32 payload)
-> -{
-> -	struct bitland_mifs_wmi_data *data = dev_get_drvdata(&wdev->dev);
-> -	struct key_entry *entry;
-> -	bool autorelease = true;
-> -	int value = 1;
-> -
-> -	entry = sparse_keymap_entry_from_scancode(data->input_dev, payload);
-> -	if (!entry) {
-> -		dev_dbg(&wdev->dev, "Unknown WMI hotkey with payload 0x%08x\n", payload);
-> -		return;
-> -	}
-> -
-> -	/* AI key quirk */
-> -	if (bitland_is_ai_key_scancode(entry->code)) {
-> -		value = !(payload & AI_KEY_VALUE_MASK);
-> -		autorelease = false;
-> -	}
-> -
-> -	guard(mutex)(&data->lock);
-> -	sparse_keymap_report_entry(data->input_dev, entry, value, autorelease);
-> -}
-> -
-> -static void bitland_mifs_wmi_notify(struct wmi_device *wdev,
-> -				    const struct wmi_buffer *buffer)
-> -{
-> -	const struct bitland_mifs_event *event = buffer->data;
-> -	struct bitland_fan_notify_data fan_data;
-> -	u8 brightness;
-> -	u32 payload;
-> -
-> -	/* Validate event type */
-> -	if (event->event_type != WMI_EVENT_TYPE_HOTKEY)
-> -		return;
-> -
-> -	dev_dbg(&wdev->dev,
-> -		"WMI event: id=0x%02x value_low=0x%02x value_high=0x%02x\n",
-> -		event->event_id, event->value_low, event->value_high);
-> -
-> -	switch (event->event_id) {
-> -	case WMI_EVENT_KBD_BRIGHTNESS:
-> -		brightness = event->value_low;
-> -		blocking_notifier_call_chain(&bitland_notifier_list,
-> -					     BITLAND_NOTIFY_KBD_BRIGHTNESS,
-> -					     &brightness);
-> -		return;
-> -
-> -	case WMI_EVENT_PERFORMANCE_PLAN:
-> -	case WMI_EVENT_PERFORMANCE_PLAN_ALT:
-> -		blocking_notifier_call_chain(&bitland_notifier_list,
-> -					     BITLAND_NOTIFY_PLATFORM_PROFILE,
-> -					     NULL);
-> -		return;
-> -
-> -	case WMI_EVENT_PERFORMANCE_CYCLE:
-> -		blocking_notifier_call_chain(&bitland_notifier_list,
-> -					     BITLAND_NOTIFY_PLATFORM_PROFILE_CYCLE,
-> -					     NULL);
-> -		return;
-> -
-> -	/*
-> -	 * The device has 3 fans (CPU, GPU, SYS),
-> -	 * but there are only the CPU and GPU fan has events
-> -	 */
-> -	case WMI_EVENT_CPU_FAN_SPEED:
-> -	case WMI_EVENT_GPU_FAN_SPEED:
-> -		/* Redmi refresh rate toggle quirk */
-> -		if (event->event_id == WMI_EVENT_CPU_FAN_SPEED &&
-> -		    event->value_low == 0 && event->value_high == 0) {
-> -			payload = BI_HOTKEY_CODE(WMI_EVENT_REFRESH_RATE, 0, 0);
-> -			bitland_mifs_wmi_report_key(wdev, payload);
-> -			return;
-> -		}
-> -
-> -		if (event->event_id == WMI_EVENT_CPU_FAN_SPEED)
-> -			fan_data.channel = 0;
-> -		else
-> -			fan_data.channel = 1;
-> -
-> -		/* Fan speed is 16-bit value (value_low is LSB, value_high is MSB) */
-> -		fan_data.speed = (event->value_high << 8) | event->value_low;
-> -		blocking_notifier_call_chain(&bitland_notifier_list,
-> -					     BITLAND_NOTIFY_HWMON,
-> -					     &fan_data);
-> -		return;
-> -
-> -	default:
-> -		dev_dbg(&wdev->dev,
-> -			"Unknown WMI event: id=0x%02x value_low=0x%02x value_high=0x%02x\n",
-> -			event->event_id, event->value_low, event->value_high);
-> -		break;
-> -	}
-> -
-> -	payload = get_unaligned_le32(buffer->data);
-> -	bitland_mifs_wmi_report_key(wdev, payload);
-> +	return devm_mifs_wmi_register_notifier(&wdev->dev, &drv_data->notifier);
->  }
->  
->  static const struct wmi_device_id bitland_mifs_wmi_id_table[] = {
-> -	{ BITLAND_MIFS_GUID, (void *)BITLAND_WMI_CONTROL },
-> -	{ BITLAND_EVENT_GUID, (void *)BITLAND_WMI_EVENT },
-> +	{ BITLAND_MIFS_GUID },
->  	{}
->  };
->  MODULE_DEVICE_TABLE(wmi, bitland_mifs_wmi_id_table);
-> @@ -1231,9 +974,7 @@ static struct wmi_driver bitland_mifs_wmi_driver = {
->  		.pm = pm_sleep_ptr(&bitland_mifs_wmi_pm_ops),
->  	},
->  	.id_table = bitland_mifs_wmi_id_table,
-> -	.min_event_size = sizeof(struct bitland_mifs_event),
->  	.probe = bitland_mifs_wmi_probe,
-> -	.notify_new = bitland_mifs_wmi_notify,
->  };
->  
->  module_wmi_driver(bitland_mifs_wmi_driver);
-> @@ -1241,3 +982,4 @@ module_wmi_driver(bitland_mifs_wmi_driver);
->  MODULE_AUTHOR("Mingyou Chen <qby140326@gmail.com>");
->  MODULE_DESCRIPTION("Bitland MIFS (MiInterface) WMI driver");
->  MODULE_LICENSE("GPL");
-> +MODULE_IMPORT_NS("MIFS_WMI_EVENTS");
-> diff --git a/drivers/platform/x86/mifs-wmi-events.c b/drivers/platform/x86/mifs-wmi-events.c
-> new file mode 100644
-> index 00000000000..bd416abfa1d
-> --- /dev/null
-> +++ b/drivers/platform/x86/mifs-wmi-events.c
-> @@ -0,0 +1,303 @@
-> +// SPDX-License-Identifier: GPL-2.0-or-later
-> +/*
-> + * MIFS WMI events
-> + *
-> + * Copyright (C) 2026 Mingyou Chen <qby140326@gmail.com>
-> + */
-> +
-> +#include <linux/bits.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/dev_printk.h>
-> +#include <linux/device.h>
-> +#include <linux/device/devres.h>
-> +#include <linux/errno.h>
-> +#include <linux/export.h>
-> +#include <linux/input-event-codes.h>
-> +#include <linux/input.h>
-> +#include <linux/input/sparse-keymap.h>
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/notifier.h>
-> +#include <linux/types.h>
-> +#include <linux/unaligned.h>
-> +#include <linux/wmi.h>
-> +
-> +#include "mifs-wmi-events.h"
-> +
-> +#define MIFS_WMI_EVENT_GUID	"46C93E13-EE9B-4262-8488-563BCA757FEF"
-> +#define AI_KEY_VALUE_MASK	BIT(8)
-> +
-> +enum mifs_wmi_event_id {
-> +	WMI_EVENT_SWITCHVIDEOMODE	= 1,
-> +	WMI_EVENT_SELECTIVE_SCREENSHOT	= 2,
-> +	WMI_EVENT_ALL_APPLICATIONS	= 3,
-> +	WMI_EVENT_AIRPLANE_MODE		= 4,
-> +	WMI_EVENT_KBD_BRIGHTNESS	= 5,
-> +	WMI_EVENT_TOUCHPAD_STATE	= 6,
-> +	WMI_EVENT_FNLOCK_STATE		= 7,
-> +	WMI_EVENT_KBD_MODE		= 8,
-> +	WMI_EVENT_CAPSLOCK_STATE	= 9,
-> +	WMI_EVENT_CALCULATOR_START	= 11,
-> +	WMI_EVENT_BROWSER_START		= 12,
-> +	WMI_EVENT_NUMLOCK_STATE		= 13,
-> +	WMI_EVENT_SCROLLLOCK_STATE	= 14,
-> +	WMI_EVENT_PERFORMANCE_PLAN	= 15,
-> +	WMI_EVENT_FN_J			= 16,
-> +	WMI_EVENT_FN_F			= 17,
-> +	WMI_EVENT_FN_0			= 18,
-> +	WMI_EVENT_FN_1			= 19,
-> +	WMI_EVENT_FN_2			= 20,
-> +	WMI_EVENT_FN_3			= 21,
-> +	WMI_EVENT_PERFORMANCE_PLAN_ALT	= 22,
-> +	WMI_EVENT_FN_5			= 24,
-> +	WMI_EVENT_REFRESH_RATE		= 25,
-> +	WMI_EVENT_CPU_FAN_SPEED		= 26,
-> +	WMI_EVENT_CONFIG		= 27,
-> +	WMI_EVENT_GPU_FAN_SPEED		= 32,
-> +	WMI_EVENT_MIC_MUTE		= 33,
-> +	WMI_EVENT_RESERVED_23		= 34,
-> +	WMI_EVENT_OPEN_APP		= 35,
-> +	WMI_EVENT_PERFORMANCE_CYCLE	= 40,
-> +};
-> +
-> +enum mifs_wmi_event_type {
-> +	WMI_EVENT_TYPE_HOTKEY	= 1,
-> +};
-> +
-> +#define MIFS_HOTKEY_CODE(id, low, high) \
-> +	(((u32)(high) << 24) | ((u32)(low) << 16) | ((u32)(id) << 8) | WMI_EVENT_TYPE_HOTKEY)
-> +
-> +struct mifs_wmi_data {
-> +	struct input_dev *input_dev;
-> +	struct mutex lock;	/* Serializes key reports */
-> +};
-> +
-> +struct mifs_wmi_event {
-> +	u8 event_type;
-> +	u8 event_id;
-> +	u8 value_low;	/* For most events, this is the value */
-> +	u8 value_high;	/* For fan speed events, combined with value_low */
-> +	u8 reserved[4];
-> +} __packed;
-> +
-> +static BLOCKING_NOTIFIER_HEAD(mifs_wmi_chain);
-> +
-> +/**
-> + * devm_mifs_wmi_register_notifier() - Subscribe to MIFS WMI events
-> + * @dev: Device whose lifetime bounds the subscription
-> + * @nb: Notifier block for the events
-> + *
-> + * Return: 0 on success or a negative error code on failure.
-> + */
-> +int devm_mifs_wmi_register_notifier(struct device *dev, struct notifier_block *nb)
-> +{
-> +	return devm_blocking_notifier_chain_register(dev, &mifs_wmi_chain, nb);
-> +}
-> +EXPORT_SYMBOL_NS_GPL(devm_mifs_wmi_register_notifier, "MIFS_WMI_EVENTS");
-> +
-> +static const struct key_entry mifs_wmi_keymap[] = {
-> +	{ KE_KEY, MIFS_HOTKEY_CODE(WMI_EVENT_OPEN_APP, 1, 0), { KEY_PROG1 } },
-> +
-> +	{ KE_KEY, MIFS_HOTKEY_CODE(WMI_EVENT_CALCULATOR_START, 1, 0), { KEY_CALC } },
-> +
-> +	{ KE_KEY, MIFS_HOTKEY_CODE(WMI_EVENT_BROWSER_START, 1, 0), { KEY_WWW } },
-> +
-> +	{ KE_IGNORE, MIFS_HOTKEY_CODE(WMI_EVENT_FN_J, 0, 0), {} },
-> +	{ KE_IGNORE, MIFS_HOTKEY_CODE(WMI_EVENT_FN_F, 0, 0), {} },
-> +	{ KE_IGNORE, MIFS_HOTKEY_CODE(WMI_EVENT_FN_0, 0, 0), {} },
-> +	{ KE_IGNORE, MIFS_HOTKEY_CODE(WMI_EVENT_FN_1, 0, 0), {} },
-> +	{ KE_IGNORE, MIFS_HOTKEY_CODE(WMI_EVENT_FN_2, 0, 0), {} },
-> +	{ KE_IGNORE, MIFS_HOTKEY_CODE(WMI_EVENT_FN_3, 0, 0), {} },
-> +	{ KE_IGNORE, MIFS_HOTKEY_CODE(WMI_EVENT_FN_5, 0, 0), {} },
-> +
-> +	{ KE_KEY, MIFS_HOTKEY_CODE(WMI_EVENT_SELECTIVE_SCREENSHOT, 0, 0),
-> +		{ KEY_SELECTIVE_SCREENSHOT } },
-> +	{ KE_KEY, MIFS_HOTKEY_CODE(WMI_EVENT_ALL_APPLICATIONS, 0, 0), { KEY_ALL_APPLICATIONS } },
-> +	{ KE_KEY, MIFS_HOTKEY_CODE(WMI_EVENT_CONFIG, 0, 0), { KEY_CONFIG } },
-> +	{ KE_KEY, MIFS_HOTKEY_CODE(WMI_EVENT_CONFIG, 1, 0), { KEY_CONFIG } },
-> +	{ KE_KEY, MIFS_HOTKEY_CODE(WMI_EVENT_SWITCHVIDEOMODE, 1, 0), { KEY_SWITCHVIDEOMODE } },
-> +	{ KE_KEY, MIFS_HOTKEY_CODE(WMI_EVENT_SWITCHVIDEOMODE, 0, 0), { KEY_SWITCHVIDEOMODE } },
-> +	{ KE_KEY, MIFS_HOTKEY_CODE(WMI_EVENT_REFRESH_RATE, 0, 0), { KEY_REFRESH_RATE_TOGGLE } },
-> +
-> +	/* Mic-mute key */
-> +	{ KE_KEY,    MIFS_HOTKEY_CODE(WMI_EVENT_MIC_MUTE, 0, 0), { KEY_MICMUTE } },
-> +	{ KE_KEY,    MIFS_HOTKEY_CODE(WMI_EVENT_MIC_MUTE, 1, 0), { KEY_MICMUTE } },
-> +
-> +	/* AI button has code for each position */
-> +	{ KE_KEY, MIFS_HOTKEY_CODE(WMI_EVENT_FN_5, 1, 0), { KEY_ASSISTANT } },
-> +
-> +	{ KE_KEY, MIFS_HOTKEY_CODE(0x19, 1, 0), { KEY_ASSISTANT } },
-> +
-> +	{ KE_KEY, MIFS_HOTKEY_CODE(WMI_EVENT_KBD_BRIGHTNESS, 0, 0), { KEY_KBDILLUMTOGGLE } },
-> +	{ KE_KEY, MIFS_HOTKEY_CODE(WMI_EVENT_KBD_BRIGHTNESS, 0x80, 0), { KEY_KBDILLUMTOGGLE } },
-> +	{ KE_KEY, MIFS_HOTKEY_CODE(WMI_EVENT_KBD_BRIGHTNESS, 5, 0), { KEY_KBDILLUMTOGGLE } },
-> +	{ KE_KEY, MIFS_HOTKEY_CODE(WMI_EVENT_KBD_BRIGHTNESS, 0x0a, 0), { KEY_KBDILLUMTOGGLE } },
-> +
-> +	/* Xiaomi G Command Center */
-> +	{ KE_KEY, MIFS_HOTKEY_CODE(0x0a, 1, 0), { KEY_VENDOR } },
-> +
-> +	/* Fn Lock state */
-> +	{ KE_KEY, MIFS_HOTKEY_CODE(WMI_EVENT_FNLOCK_STATE, 0, 0), { KEY_FN_ESC } },
-> +	{ KE_KEY, MIFS_HOTKEY_CODE(WMI_EVENT_FNLOCK_STATE, 1, 0), { KEY_FN_ESC } },
-> +
-> +	/* Fn+`/1/2/3/4 */
-> +	{ KE_KEY, MIFS_HOTKEY_CODE(WMI_EVENT_FN_F, 1, 0), { KEY_F13 } },
-> +	{ KE_KEY, MIFS_HOTKEY_CODE(WMI_EVENT_FN_0, 1, 0), { KEY_F14 } },
-> +	{ KE_KEY, MIFS_HOTKEY_CODE(WMI_EVENT_FN_1, 1, 0), { KEY_F15 } },
-> +	{ KE_KEY, MIFS_HOTKEY_CODE(WMI_EVENT_FN_2, 1, 0), { KEY_F16 } },
-> +	{ KE_KEY, MIFS_HOTKEY_CODE(WMI_EVENT_FN_3, 1, 0), { KEY_F17 } },
-> +
-> +	{ KE_END }
-> +};
-> +
-> +static bool mifs_wmi_is_ai_key_scancode(unsigned int code)
-> +{
-> +	return code == MIFS_HOTKEY_CODE(WMI_EVENT_FN_5, 1, 0) ||
-> +		code == MIFS_HOTKEY_CODE(0x19, 1, 0);
-> +}
-> +
-> +static void mifs_wmi_report_key(struct wmi_device *wdev, u32 payload)
-> +{
-> +	struct mifs_wmi_data *data = dev_get_drvdata(&wdev->dev);
-> +	struct key_entry *entry;
-> +	bool autorelease = true;
-> +	int value = 1;
-> +
-> +	entry = sparse_keymap_entry_from_scancode(data->input_dev, payload);
-> +	if (!entry) {
-> +		dev_dbg(&wdev->dev, "Unknown WMI hotkey with payload 0x%08x\n", payload);
-> +		return;
-> +	}
-> +
-> +	/* AI key quirk */
-> +	if (mifs_wmi_is_ai_key_scancode(entry->code)) {
-> +		value = !(payload & AI_KEY_VALUE_MASK);
-> +		autorelease = false;
-> +	}
-> +
-> +	guard(mutex)(&data->lock);
-> +	sparse_keymap_report_entry(data->input_dev, entry, value, autorelease);
-> +}
-> +
-> +static void mifs_wmi_notify(struct wmi_device *wdev, const struct wmi_buffer *buffer)
-> +{
-> +	const struct mifs_wmi_event *event = buffer->data;
-> +	struct mifs_wmi_fan_data fan_data;
-> +	u8 brightness;
-> +	u32 payload;
-> +
-> +	/* Validate event type */
-> +	if (event->event_type != WMI_EVENT_TYPE_HOTKEY)
-> +		return;
-> +
-> +	dev_dbg(&wdev->dev,
-> +		"WMI event: id=0x%02x value_low=0x%02x value_high=0x%02x\n",
-> +		event->event_id, event->value_low, event->value_high);
-> +
-> +	switch (event->event_id) {
-> +	case WMI_EVENT_KBD_BRIGHTNESS:
-> +		brightness = event->value_low;
-> +		blocking_notifier_call_chain(&mifs_wmi_chain,
-> +					     MIFS_WMI_KBD_BRIGHTNESS,
-> +					     &brightness);
-> +		return;
-> +
-> +	case WMI_EVENT_PERFORMANCE_PLAN:
-> +	case WMI_EVENT_PERFORMANCE_PLAN_ALT:
-> +		blocking_notifier_call_chain(&mifs_wmi_chain,
-> +					     MIFS_WMI_PROFILE_CHANGED,
-> +					     NULL);
-> +		return;
-> +
-> +	case WMI_EVENT_PERFORMANCE_CYCLE:
-> +		blocking_notifier_call_chain(&mifs_wmi_chain,
-> +					     MIFS_WMI_PROFILE_CYCLE,
-> +					     NULL);
-> +		return;
-> +
-> +	/*
-> +	 * The device has 3 fans (CPU, GPU, SYS),
-> +	 * but there are only the CPU and GPU fan has events
-> +	 */
-> +	case WMI_EVENT_CPU_FAN_SPEED:
-> +	case WMI_EVENT_GPU_FAN_SPEED:
-> +		/* Redmi refresh rate toggle quirk */
-> +		if (event->event_id == WMI_EVENT_CPU_FAN_SPEED &&
-> +		    event->value_low == 0 && event->value_high == 0) {
-> +			payload = MIFS_HOTKEY_CODE(WMI_EVENT_REFRESH_RATE, 0, 0);
-> +			break;
-> +		}
-> +
-> +		if (event->event_id == WMI_EVENT_CPU_FAN_SPEED)
-> +			fan_data.channel = 0;
-> +		else
-> +			fan_data.channel = 1;
-> +
-> +		/* Fan speed is 16-bit value (value_low is LSB, value_high is MSB) */
-> +		fan_data.speed = (event->value_high << 8) | event->value_low;
-> +		blocking_notifier_call_chain(&mifs_wmi_chain,
-> +					     MIFS_WMI_FAN_SPEED,
-> +					     &fan_data);
-> +		return;
-> +
-> +	default:
-> +		payload = get_unaligned_le32(buffer->data);
-> +		break;
-> +	}
-> +
-> +	mifs_wmi_report_key(wdev, payload);
-> +}
-> +
-> +static int mifs_wmi_events_probe(struct wmi_device *wdev, const void *context)
-> +{
-> +	struct device *dev = &wdev->dev;
-> +	struct mifs_wmi_data *data;
-> +	int ret;
-> +
-> +	data = devm_kzalloc_obj(dev, *data);
-> +	if (!data)
-> +		return -ENOMEM;
-> +
-> +	ret = devm_mutex_init(dev, &data->lock);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Register input device for hotkeys */
-> +	data->input_dev = devm_input_allocate_device(dev);
-> +	if (!data->input_dev)
-> +		return -ENOMEM;
-> +
-> +	data->input_dev->name = "Bitland MIFS WMI hotkeys";
-> +	data->input_dev->phys = "wmi/input0";
-> +	data->input_dev->id.bustype = BUS_HOST;
-> +
-> +	ret = sparse_keymap_setup(data->input_dev, mifs_wmi_keymap, NULL);
-> +	if (ret)
-> +		return ret;
-> +
-> +	dev_set_drvdata(dev, data);
-> +	return input_register_device(data->input_dev);
-> +}
-> +
-> +static const struct wmi_device_id mifs_wmi_events_id_table[] = {
-> +	{ MIFS_WMI_EVENT_GUID },
-> +	{}
-> +};
-> +MODULE_DEVICE_TABLE(wmi, mifs_wmi_events_id_table);
-> +
-> +static struct wmi_driver mifs_wmi_events_driver = {
-> +	.no_singleton = true,
-> +	.driver = {
-> +		.name = "mifs-wmi-events",
-> +		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
-> +	},
-> +	.id_table = mifs_wmi_events_id_table,
-> +	.min_event_size = sizeof(struct mifs_wmi_event),
-> +	.probe = mifs_wmi_events_probe,
-> +	.notify_new = mifs_wmi_notify,
-> +};
-> +module_wmi_driver(mifs_wmi_events_driver);
-> +
-> +MODULE_AUTHOR("Mingyou Chen <qby140326@gmail.com>");
-> +MODULE_DESCRIPTION("MIFS WMI events and hotkeys");
-> +MODULE_LICENSE("GPL");
-> diff --git a/drivers/platform/x86/mifs-wmi-events.h b/drivers/platform/x86/mifs-wmi-events.h
-> new file mode 100644
-> index 00000000000..b5a50c74795
-> --- /dev/null
-> +++ b/drivers/platform/x86/mifs-wmi-events.h
-> @@ -0,0 +1,24 @@
-> +/* SPDX-License-Identifier: GPL-2.0-or-later */
-> +#ifndef _MIFS_WMI_EVENTS_H_
-> +#define _MIFS_WMI_EVENTS_H_
-> +
-> +#include <linux/types.h>
-> +
-> +struct device;
-> +struct notifier_block;
-> +
-> +enum mifs_wmi_action {
-> +	MIFS_WMI_KBD_BRIGHTNESS,
-> +	MIFS_WMI_PROFILE_CHANGED,
-> +	MIFS_WMI_PROFILE_CYCLE,
-> +	MIFS_WMI_FAN_SPEED,
-> +};
-> +
-> +struct mifs_wmi_fan_data {
-> +	int channel; /* 0 = CPU, 1 = GPU */
-> +	u16 speed;
-> +};
-> +
-> +int devm_mifs_wmi_register_notifier(struct device *dev, struct notifier_block *nb);
-> +
-> +#endif
-> 
-> -- 
-> 2.56.1
-> 
-> 
-Hi,
+A nested SCSI interrupt overran the 8 KiB task stack during direct
+reclaim on a dual LEON4 and overwrote thread_info.
 
-bitland-mifs-wmi already handles the event device independently even if
-the control interface is not present.
+Give hard IRQs and softirqs run from do_softirq() or irq_exit() one
+16 KiB stack per configured CPU (512 KiB at NR_CPUS=32). Nested IRQs
+use the live stack pointer and ksoftirqd keeps its task stack.
 
-Could we export devm_bitland_mifs_register_notifier() directly from
-bitland-mifs-wmi instead? That would avoid adding a new module and keep
-the changes minimal.
+Keep pt_regs on the interrupted stack and link back to its frame
+through the saved register window. Let show_stack() accept aligned,
+complete windows on the current CPU's IRQ stack when tracing current.
+
+Leave the PCIC NMI entry on the interrupted stack. Its recovery path
+only records the failed access and advances the saved PC and nPC.
+
+Signed-off-by: Magnus Lindholm <linmag7@gmail.com>
+---
+This RFC applies on top of "sparc32: pass the trap registers to
+sun4m_nmi()" [1]. That fix stands alone and supplies the missing pt_regs
+argument in the call's delay slot. This RFC changes the same call site
+to compute the pointer from the interrupted stack before call_irq
+switches stacks.
+
+[1] https://lore.kernel.org/sparclinux/20261213122129.2744904-1-linmag7@gmail.com/
+
+Would allocating stacks at boot for possible CPUs be
+preferable to reserving 16 KiB per configured CPU?
+
+On the dual GR-LEON4-ITX, v7.4-rc1 with the LEON fixes and CASA/futex
+emulation booted Gentoo from SCSI. EDCL showed both CPUs online and
+both IRQ stacks in use. On a four-CPU QEMU SS-20, breakpoint samples
+placed the timer, generic IRQ and softirq handlers on the IRQ stack.
+
+On an earlier v7.3-rc1 LEON4 build with the same stack switch, GDB was
+still compiling at 14.4 hours of uptime. In another run, both CPUs
+stalled on a dentry lock at about 37 hours. The task stacks unwound
+cleanly. The lock owner and cause remain unknown. A five-minute run
+with DEBUG_SPINLOCK did not reproduce the stall.
+
+ arch/sparc/Kconfig                      |  1 +
+ arch/sparc/include/asm/thread_info_32.h |  8 ++
+ arch/sparc/kernel/entry.S               | 98 +++++++++++++++++++------
+ arch/sparc/kernel/irq_32.c              |  2 +
+ arch/sparc/kernel/process_32.c          | 11 ++-
+ 5 files changed, 93 insertions(+), 27 deletions(-)
+
+diff --git a/arch/sparc/Kconfig b/arch/sparc/Kconfig
+index 29efac409a1a..5e4bfa1841b2 100644
+--- a/arch/sparc/Kconfig
++++ b/arch/sparc/Kconfig
+@@ -61,6 +61,7 @@ config SPARC32
+ 	select GENERIC_ATOMIC64
+ 	select GENERIC_LIB_CMPDI2
+ 	select GENERIC_LIB_UCMPDI2
++	select HAVE_SOFTIRQ_ON_OWN_STACK
+ 	select HAVE_UID16
+ 	select HAVE_PAGE_SIZE_4KB
+ 	select LOCK_MM_AND_FIND_VMA
+diff --git a/arch/sparc/include/asm/thread_info_32.h b/arch/sparc/include/asm/thread_info_32.h
+index b51b080f1810..0fa98a8c2c0c 100644
+--- a/arch/sparc/include/asm/thread_info_32.h
++++ b/arch/sparc/include/asm/thread_info_32.h
+@@ -74,6 +74,14 @@ register struct thread_info *current_thread_info_reg asm("g6");
+ 
+ #endif /* __ASSEMBLER__ */
+ 
++/* Hard IRQs and synchronous softirqs share one aligned stack per CPU. */
++#define IRQ_STACK_SHIFT		(PAGE_SHIFT + 2)
++#define IRQ_STACK_SIZE		(1 << IRQ_STACK_SHIFT)
++
++#ifndef __ASSEMBLER__
++extern unsigned char sparc32_irq_stack[][IRQ_STACK_SIZE];
++#endif
++
+ /* Size of kernel stack for each process */
+ #define THREAD_SIZE		(2 * PAGE_SIZE)
+ 
+diff --git a/arch/sparc/kernel/entry.S b/arch/sparc/kernel/entry.S
+index 5844e1093ce6..02f49917042c 100644
+--- a/arch/sparc/kernel/entry.S
++++ b/arch/sparc/kernel/entry.S
+@@ -44,6 +44,64 @@
+ 
+ 	.text
+ 
++/*
++ * This macro requires traps enabled and local IRQs masked and clobbers
++ * %o4, %o5 and the condition codes before save.
++ */
++	.macro irq_stack_save
++	set	sparc32_irq_stack, %o4
++#ifdef CONFIG_SMP
++	ld	[%g6 + TI_CPU], %o5
++	sll	%o5, IRQ_STACK_SHIFT, %o5
++	add	%o4, %o5, %o4
++#endif
++	xor	%sp, %o4, %o5
++	srl	%o5, IRQ_STACK_SHIFT, %o5
++	tst	%o5
++	be,a	1f
++	 mov	%sp, %o4
++	sethi	%hi(IRQ_STACK_SIZE), %o5
++	add	%o4, %o5, %o4
++1:	save	%o4, -STACKFRAME_SZ, %sp
++	.endm
++
++	.type	sparc32_handle_irq, #function
++sparc32_handle_irq:
++	irq_stack_save
++	mov	%i0, %o0
++patch_handler_irq:			! sun4d patches this call at boot
++	call	handler_irq
++	 mov	%i1, %o1
++	ret
++	 restore
++	.size	sparc32_handle_irq, .-sparc32_handle_irq
++
++/* %o3 carries the handler address into the bridge window. */
++	.macro call_irq handler
++	sethi	%hi(\handler), %o3
++	call	sparc32_call_irq
++	 or	%o3, %lo(\handler), %o3
++	.endm
++
++	.type	sparc32_call_irq, #function
++sparc32_call_irq:
++	irq_stack_save
++	mov	%i0, %o0
++	mov	%i1, %o1
++	jmpl	%i3, %o7
++	 mov	%i2, %o2
++	ret
++	 restore
++	.size	sparc32_call_irq, .-sparc32_call_irq
++
++#ifdef CONFIG_SOFTIRQ_ON_OWN_STACK
++ENTRY(do_softirq_own_stack)
++	sethi	%hi(__do_softirq), %o3
++	ba	sparc32_call_irq
++	 or	%o3, %lo(__do_softirq), %o3
++ENDPROC(do_softirq_own_stack)
++#endif
++
+ #ifdef CONFIG_KGDB
+ 	.align	4
+ 	.globl		arch_kgdb_breakpoint
+@@ -185,8 +243,8 @@ floppy_dosoftint:
+ 
+ 	mov	11, %o0			! floppy irq level (unused anyway)
+ 	mov	%g0, %o1		! devid is not used in fast interrupts
+-	call	sparc_floppy_irq
+-	 add	%sp, STACKFRAME_SZ, %o2	! struct pt_regs *regs
++	add	%sp, STACKFRAME_SZ, %o2
++	call_irq sparc_floppy_irq
+ 
+ 	RESTORE_ALL
+ 	
+@@ -232,8 +290,7 @@ real_irq_continue:
+ 	wr	%g2, PSR_ET, %psr
+ 	WRITE_PAUSE
+ 	mov	%l7, %o0		! irq level
+-patch_handler_irq:
+-	call	handler_irq
++	call	sparc32_handle_irq
+ 	 add	%sp, STACKFRAME_SZ, %o1	! pt_regs ptr
+ 	or	%l0, PSR_PIL, %g2	! restore PIL after handler_irq
+ 	wr	%g2, PSR_ET, %psr	! keep ET up
+@@ -250,8 +307,8 @@ smp4m_ticker:
+ 	WRITE_PAUSE
+ 	wr	%g2, PSR_ET, %psr
+ 	WRITE_PAUSE
+-	call	smp4m_percpu_timer_interrupt
+-	 add	%sp, STACKFRAME_SZ, %o0
++	add	%sp, STACKFRAME_SZ, %o0
++	call_irq smp4m_percpu_timer_interrupt
+ 	or	%l0, PSR_PIL, %g2	! keep PIL raised until rett
+ 	wr	%g2, PSR_ET, %psr
+ 	WRITE_PAUSE
+@@ -294,21 +351,18 @@ maybe_smp4m_msg_check_single:
+ 	andcc	%o2, 0x1, %g0
+ 	beq,a	maybe_smp4m_msg_check_mask
+ 	 andcc	%o2, 0x2, %g0
+-	call	smp_call_function_single_interrupt
+-	 nop
++	call_irq smp_call_function_single_interrupt
+ 	andcc	%o2, 0x2, %g0
+ maybe_smp4m_msg_check_mask:
+ 	beq,a	maybe_smp4m_msg_check_resched
+ 	 andcc	%o2, 0x4, %g0
+-	call	smp_call_function_interrupt
+-	 nop
++	call_irq smp_call_function_interrupt
+ 	andcc	%o2, 0x4, %g0
+ maybe_smp4m_msg_check_resched:
+ 	/* rescheduling is done in RESTORE_ALL regardless, but incr stats */
+ 	beq,a	maybe_smp4m_msg_out
+ 	 nop
+-	call	smp_resched_interrupt
+-	 nop
++	call_irq smp_resched_interrupt
+ maybe_smp4m_msg_out:
+ 	RESTORE_ALL
+ 
+@@ -334,8 +388,7 @@ linux_trap_ipi15_sun4m:
+ 	WRITE_PAUSE
+ 	wr	%l4, PSR_ET, %psr
+ 	WRITE_PAUSE
+-	call	smp4m_cross_call_irq
+-	 nop
++	call_irq smp4m_cross_call_irq
+ 	b	ret_trap_lockless_ipi
+ 	 clr	%l6
+ 
+@@ -352,8 +405,8 @@ smp4d_ticker:
+ 	WRITE_PAUSE
+ 	wr	%g2, PSR_ET, %psr
+ 	WRITE_PAUSE
+-	call	smp4d_percpu_timer_interrupt
+-	 add	%sp, STACKFRAME_SZ, %o0
++	add	%sp, STACKFRAME_SZ, %o0
++	call_irq smp4d_percpu_timer_interrupt
+ 	or	%l0, PSR_PIL, %g2	! keep PIL raised until rett
+ 	wr	%g2, PSR_ET, %psr
+ 	WRITE_PAUSE
+@@ -381,8 +434,7 @@ linux_trap_ipi15_sun4d:
+ 	WRITE_PAUSE
+ 	wr	%l4, PSR_ET, %psr
+ 	WRITE_PAUSE
+-	call	smp4d_cross_call_irq
+-	 nop
++	call_irq smp4d_cross_call_irq
+ 	b	ret_trap_lockless_ipi
+ 	 clr	%l6
+ 
+@@ -407,8 +459,7 @@ smpleon_ipi:
+ 	WRITE_PAUSE
+ 	wr	%g2, PSR_ET, %psr
+ 	WRITE_PAUSE
+-	call	leonsmp_ipi_interrupt
+-	 add	%sp, STACKFRAME_SZ, %o1 ! pt_regs
++	call_irq leonsmp_ipi_interrupt
+ 	or	%l0, PSR_PIL, %g2	! keep PIL raised until rett
+ 	wr	%g2, PSR_ET, %psr
+ 	WRITE_PAUSE
+@@ -423,8 +474,7 @@ linux_trap_ipi15_leon:
+ 	WRITE_PAUSE
+ 	wr	%l4, PSR_ET, %psr
+ 	WRITE_PAUSE
+-	call	leon_cross_call_irq
+-	 nop
++	call_irq leon_cross_call_irq
+ 	b	ret_trap_lockless_ipi
+ 	 clr	%l6
+ 
+@@ -748,8 +798,8 @@ sun4m_nmi_error:
+ 	WRITE_PAUSE
+ 	wr	%l4, PSR_ET, %psr
+ 	WRITE_PAUSE
+-	call	sun4m_nmi
+-	 add	%sp, STACKFRAME_SZ, %o0
++	add	%sp, STACKFRAME_SZ, %o0
++	call_irq sun4m_nmi
+ 	st	%l4, [%l5 + 0x08]	! sun4m_irq_global->mask_clear=0x80000000
+ 	WRITE_PAUSE
+ 	ld	[%l5 + 0x00], %g0	! sun4m_irq_global->pending
+diff --git a/arch/sparc/kernel/irq_32.c b/arch/sparc/kernel/irq_32.c
+index 22db727652ba..fcec8a8f688f 100644
+--- a/arch/sparc/kernel/irq_32.c
++++ b/arch/sparc/kernel/irq_32.c
+@@ -25,6 +25,8 @@
+ #include "kernel.h"
+ #include "irq.h"
+ 
++unsigned char sparc32_irq_stack[NR_CPUS][IRQ_STACK_SIZE] __aligned(IRQ_STACK_SIZE);
++
+ /* platform specific irq setup */
+ struct sparc_config sparc_config;
+ 
+diff --git a/arch/sparc/kernel/process_32.c b/arch/sparc/kernel/process_32.c
+index dd8c6c02b0f1..540e507cb2c6 100644
+--- a/arch/sparc/kernel/process_32.c
++++ b/arch/sparc/kernel/process_32.c
+@@ -145,7 +145,7 @@ void show_regs(struct pt_regs *r)
+ void show_stack(struct task_struct *tsk, unsigned long *_ksp, const char *loglvl)
+ {
+ 	unsigned long pc, fp;
+-	unsigned long task_base;
++	unsigned long task_base, irq_base;
+ 	struct reg_window32 *rw;
+ 	int count = 0;
+ 
+@@ -156,11 +156,16 @@ void show_stack(struct task_struct *tsk, unsigned long *_ksp, const char *loglvl
+ 		__asm__ __volatile__("mov	%%fp, %0" : "=r" (_ksp));
+ 
+ 	task_base = (unsigned long) task_stack_page(tsk);
++	irq_base = (unsigned long)sparc32_irq_stack[task_thread_info(tsk)->cpu];
+ 	fp = (unsigned long) _ksp;
+ 	do {
+ 		/* Bogus frame pointer? */
+-		if (fp < (task_base + sizeof(struct thread_info)) ||
+-		    fp >= (task_base + (PAGE_SIZE << 1)))
++		if (fp & 7)
++			break;
++		if ((fp < task_base + sizeof(struct thread_info) ||
++		     fp > task_base + THREAD_SIZE - sizeof(*rw)) &&
++		    (tsk != current || fp < irq_base ||
++		     fp > irq_base + IRQ_STACK_SIZE - sizeof(*rw)))
+ 			break;
+ 		rw = (struct reg_window32 *) fp;
+ 		pc = rw->ins[7];
+
+base-commit: c95443b98771a74c6689f5e7bbc56794fe95f550
+prerequisite-patch-id: a8374b61cc0527efeb4784422058e5e1e13cd869
+-- 
+2.43.0
+
