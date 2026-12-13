@@ -1,79 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.190.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178947;
-	b=zpu+jgv42SOMGN8cwLHb5afaCfIuLB6Rjvleok/JWtjUeeTXxXHjf+csjeftnejoAv96
-	 sWGonZj1ab49C3N6q3+kONP4vTzSPW3nIrGh2xBAl9a3j9tvuwryDq4F4KxXzwGOzGPwZ
-	 AqsMOPnbIciEMuJIj/o/g+UCmRmF4vmU3CiTStfy451Yuyk0CoRyXbBKRi5ibCKZtXcXy
-	 kqPVjzRSvt+bzVwIGdMRuPqV5o6f/yDpEcM1R1vkvGnr6HdbQRgPRm3NlIyafjxpOyrz5
-	 JhrISHIN0cFJlR1/tZKR9c80idyHbwRxuYFGqWWT2oLazHZ3MozH8WRgLDwjX6xDCsg==
+	t=1797178991;
+	b=Dlq2p5Y40R2UyU3wa/LTTuV8AbT3iAWE+kP5QshKDuL/jqZwhjW21YcmAWNvCRy2HkDP
+	 s3FDlElhYjrWH2CNcxt0809+muaDf4JmpidhlefPKN6C1XdkTK0Ms7UddnnoU0q/LjwzB
+	 j1aQ73E1VJZgm4vOkXT0ADGEOdnn3nHBCQ8ckiDQ5Sdk/4G6tdPCWLpO7P2tUDek+OJA1
+	 OkH3PNdLzSPSNt/cjNBgejb5QlOzwhG1hxOYJsIjEnqyzDASjFyLs6hxFcXXqYetrxCkZ
+	 EgNXmcd/YQx485vkKwJFtTnbrtK/GDU+weV1ygDSz/koQb3+CAuqzd++IxNE/jUuC8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178947;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=wJsZVQGV5JbCQSp9HZ9l9OfaXmxK83Deav/O0HhM9p0=;
-	b=cjddBVy5TwV4bW4w2RbxK4G2Ux6Fr6fH3AMsoDJvrPhWg8ZqieOd93yYIzUvQ+g7O/t2
-	 VdCdJPch26YudkYLeCLkE73Yhn03Ay1cx8ixY+nvleQ1yimHheMtDJFzRsYTw4pH3dXRD
-	 BLJlgoXYzu/ESrIUtWBTvV/1366+3xVRruTzoePbw5I0k2fCSB+s069FXrjToSpBtlFzk
-	 lI1lSO/XoxbD+fHfY9LmVgzynUsFWYKTRLfQtjf4eV/uKMrgksNzLtRFSsPbS4/lCTVnY
-	 7rQ6LqafGQPTLBzO+1c9LKyeTTCx0O6Yp+tsC2/UjMRowklQ1ijzAG7YxNIpLFq3Keg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178991;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:Content-Language:In-Reply-To:From:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=HO43C3iEXRa6J85xNlHDELJDyLp/RMlGT8/nfr+lOp0=;
+	b=IJ2MQmduzfrZzYdOhENY3+4zQHGTWVX5u8LozOwyuWf319B7+ryrjzIxs3iCJKDnuP20
+	 yJcTv4Wd4JgJNykyP21uxfvwduZIUSBW37A4T9da39NG7aWatAq6n5oNqZrsZvfFv4CIF
+	 Ee23OLsRRkmHgYwKgKfqQIRV3KAxbY+yyqmrN783zptoxSLBGBklTI8mGCMYnd4tLo6rp
+	 Y602okOpLqtrhKLxdfZ7bbWPYJmdUrjWkIAM+qpkzIW7rVm/0OSzs9UvGLdWIH/03xzft
+	 +hFniRsBahAbowNGRMQgUR1Q5MRnBi3z34CZanmge4Eb7FedhBmuL2H7PPYQcvucfow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Cd88K1Ix;
-	arc=none smtp.remote-ip=35.89.44.37
-Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=qZrQPOiZ;
+	arc=none smtp.remote-ip=66.163.190.32
+Received: from sonic307-9.consmr.mail.ne1.yahoo.com (sonic307-9.consmr.mail.ne1.yahoo.com [66.163.190.32])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80DBF606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 16:22:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80DBF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A14F606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 16:23:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A14F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Cd88K1Ix
-Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
-	by cmsmtp with ESMTPS
-	id clzXxhDpzVK9UcmLCxfVLv; Sun, 13 Dec 2026 16:22:26 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id cmLBxvXn44QrncmLBxN5s5; Sun, 13 Dec 2026 16:22:25 +0000
-X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b1ec641
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=UqCG9HQmAAAA:8
- a=D2aswLyc9TLcukDIKfUA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=wJsZVQGV5JbCQSp9HZ9l9OfaXmxK83Deav/O0HhM9p0=; b=Cd88K1IxGx8q343IRdNuKq7Wi4
-	cTVfm/btkU5qCVUvNiI0OcNDrhzayAKCtMzSeGF+HGHm60vXq+D7dONomSWrng3u7a4Rs09b6cC9m
-	DELqcMgA0N+6ZVuQQgJgcwzY7E1GH3zLubl4hRsgXXTCIQH8K2ToS4tJgz1XF461nW2HyeP/cOIS3
-	QXPVRmw/u7GyDE+h6pyxgyRzhhefW+WF06JGOrMVlgKDR/yjwFUN20x9PoTSdC/dSGwi/V0i2nvYu
-	VdpKH74kD5CiRmr9cgg6XvvGjs0GjY8zssHX0+wQEoGthw63rqvJaLH1e0gm4m1FXEiyCmzvMIa7y
-	+mW73NyQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:34636 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xcmLB-00000003eyD-098F;
-	Sun, 13 Dec 2026 21:52:25 +0530
-Date: Sun, 13 Dec 2026 08:22:24 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Victor Chernyakin <chernyakin.victor.j@outlook.com>
-Cc: Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7] hwmon: Add Razer PWM PC Fan Controller driver
-Message-ID: <8d60d8fe-1390-4e5f-8e02-0ae7ff4c719a@roeck-us.net>
-References: <SN1PR12MB25285BEAE784C35DE6B4CBBBA5512@SN1PR12MB2528.namprd12.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=qZrQPOiZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797178990; bh=HO43C3iEXRa6J85xNlHDELJDyLp/RMlGT8/nfr+lOp0=;
+ h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type;
+ b=qZrQPOiZxlZ2yZwpf12AZdKaA2RpvCJD3KymhrnQsog6gqiRMoeLSgrLvnknjALS0fECQVhG7We
+ qw9pXgcUOjTAoo5tMO5Q8JYHMW1xDPnkovM/KReXizSuNJRdnkHgc5MPUfMLwImJ4WrFZYzPJAdA1
+ 2LzrHUOqczvP7f/kM9KR+rDrBSIfRVdeWY3EAlJcB+Q0J6zqg/YOwvmURWe/fBGyG3EAm+s0qZ6SK
+ 9LjFjcR/KcKXyynGe+gZXRrbTIhXsML5QzViFyz1ioWeGIky1mK96kmWwtNApiqCJVasKm+0JIjFE
+ czWHIJhBsrYWCUk0yG49v/RfEauZUj3X/jSQ==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797178990; bh=lkUoXi2DARxxWskY6A0p+6ddFeuzvpbMyoXztwrp5eu=;
+ h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=cM9vSQdoJ5eXXekHktkHrPFfDF+
+ JYwmStqt5pA23KNu5jjTl0Ml0JAZ+8XxPs2wGug3u1BaiH8OCB0/bVJ5Yuak4H1nQnrC+gqqNSUas
+ 0omXicfvzDRKmG2c1Ue88QveYOdXxjqAz0lT8Mxckh1fM+j7bUZFDtSpc7R92bcWKVdlxHVH4RDju
+ UUOzVL2chxyxG5uUadDPkZCHlXSTZnZR8jEEWkQgsUml//aIMcCM7T6z7G03cNPHd20XyFtyo0Icw
+ txe8d/CNubC3egizM9scncyIVestmYg1L6FcFkskgLIPnpGxTaNUDkLCRjVC3CN93V31sK1cNsDBb
+ beJ7r7w==
+X-YMail-OSG: QU9d3SQVM1lj4GwzsTOsbjHKIbucnAvWfRW3nm1IHYZbK80KXXc_5fIaJSjwEAp
+ f7XM9eruRrWYD3F8y7OER2mgDaQNpA4Hfrhz5jSdIGZHxjeiSEXcC3vXzSOutfhD657iRgHEDFo2
+ GBdbIada0g92NpRYkaKFL599aLueWIFzji1CbR_ich3PC_xcNNyKZd7mZxeO.dHBRf23QT3gTRLD
+ QNXpweBdMzRf1E6aa6PNgBkbjBLoX4Efsj_Af2N_00tX5ArRtSBlvyl0vXAbIQ1eXgiC1ZX_5A1B
+ nuC7WGuKixUA88LnxBMNpdB8qGZTZUSrxol05WHHD_J0I6oVUKSoV9wgdaAEtgMjPTtoo3W3.OnL
+ 4kuZXVFKfuQq.PbI8aC_UdMTuF9vMGSV5SD6xIRp9zMLZKSgtL4NdMKFt5gYqqxhftcpG1od7f4K
+ EZ1H4.bOLfogtz4kVRDrYSgMtXCQz4EblBla1gO6sL0FTkLQHU1usb079uxQ2JGmW2dYjhXcHAMf
+ j7Xku0FxM2XUFodTXxgfWl.1IkyLOkcg9DAwp1BkfyGklpNwcWZ3G.MHFjY.RcxXrYWd4fq5Xl_i
+ HnfWGnoQrP.fodh7npwoa74Lx0nyURrSGl5NzjYoRYyhAVbjMJAHZZi9nJnQ6Cuuj9gR.JFLuatu
+ 9CcKN5qDT5cMv8ogLe_ATF5k57zRasLMe2lWI.UfR8xAltjVbxMTMVt_udDY33VDzNPZiC2DU8ue
+ dpn3kis73kwJY1fX4nmE8H6eB1V2.uqzsqirk.f12YPG2fwQHpxCtYiVOw9cZL1MARZCCKQ.tySm
+ oUOrbB4FY4R2KIZ82wSWqNcLqlPDoPgMFDreHXR6DguZklFd01jsgIxgH.5EJgmgtbdqTWUfF_SG
+ N_1nj3rAMXF0QfRHLiB9UZpE2S7iKV.r9te6TXoOU3aUOtzCfrX3NJUuCswaKuVFvajX_YilWsDw
+ xHxOZBFQqcHFZ2mtp34psvBAHOwpZEzraOqjY4ZNUvJbskBSVz7YDSwRs61kdmt.olnyWGYOncEK
+ gC8PWijuMiUsacq2OQymZV4KfsJ2dAmUanuppECnqdUDtXEwxqE6rGSv..k68GjBHrIrcxpz0M6M
+ YyDGuZzsrY6HWiTzxiWoWzn24cfnQ8b_ele.RlT4Ll3rzIZvTlPzpb4T3.v97KkWj0upF0kJ82Vo
+ 5SDgrRg98vPFnTiyCHi_8CcTNn5phGuo1_n3WF8b8GX.MRw8Fip3kitIgH.SnhSpI6.cinZcze37
+ Mcb_JcrqMd6vv31A9yDLgSEjA1_tIo1dG603ugK18cAYz2uOd7xIGBq5afOMiWCkFenASvFQUaR7
+ RiWtKfRqKLiZScuuV74Y9E6mR9Pr.Tmt_n2L8epzgYIcEJWuAB.wrgB9n5Uom7wFvEJhMa0k9e0E
+ piZKYpv4jHexk_MAPlb04f4w5EwgG6illmZKS41FIeasEWAsCiG25OnQDEFz4hehTUBqgN.JvXLS
+ dWDDBdqHbXrL_f8g.YyZSeX74XRhFsNd9GcL2RvxrPs_snGJ1JeAGac6LF428IB1_2TJRr.zL_Px
+ fRfYODmwtH9N16BIvcxoZ.P9FybeDeH2KO5RhA4V12sxavhlUleaTh.v8TFSlfPf7vLEqwblFoCP
+ bOiHcchT1hq1VmMavcodFYbuB3FjjmjvXCpSBmuXLcrhpCkLjCqmQdJmfzPCjLrghjs9bwlsr2i8
+ tWudQkqi7tt0MBNFHAi_LJ2gKJwuBggGPhqlNkfQ9Yy4Y.ahoyPNexPJYSsbbD90qFABQYo2JjgK
+ UxtGmwcXpWTZFPKp4P9.cngDKG80IJzAHhZMhAcFRt6DYZQv2pr7nrr4BbTDnpvnej17wQRdqmOu
+ zvx2rCqPcXI1cLy3gt9GuQZsNBh3FqXA6AXFw5jWPeUIQR_g422opZuOoIiqx.Qx2H1nG_m7Lv9F
+ NJe5.RL5Yco11Mm_LgfIP335Hqj2IgbQjo4wyuNhNpc8qt21BSXCUlviqokorvm6sYh8mcmIoU7q
+ aQCo9LCxxZCBz5q6Dtoblj9KKIPNWfT0LYW66LJJKg7hd5W6Xwist39s4M5pHa9UQ73LPYu4QURQ
+ jVAoixZAY3XLp0UW1KaRox9POwrvsx48rluX9lxMuWnbPsF1Nechkyeis.S4SvJsKC5i426WPSz0
+ R2c5xWHhx_MkF1Pd3hbxMA.0lLHU5yBy4K.1rOUpznUg09w6lOQzyPOic4cx2AElPHQmC2TqMGob
+ zpi.60x7y.n5n0BoPhALnImm2XwliTAhe7AkfQB43IFkFK6.Egqo3PyWPzTBk816sS2Tq0gU.CgX
+ _XHZnyvG9ugWDkVTkMk15.YYU7FxjXqacvECmIYEN1RIZ59Q3myI-
+X-Sonic-MF: <namiltd@yahoo.com>
+X-Sonic-ID: 7afcc54c-df07-4d44-b2e1-905e5fd6bb71
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic307.consmr.mail.ne1.yahoo.com with HTTP; Sun, 13 Dec 2026 16:23:10 +0000
+Received: by hermes--production-ir2-7c4859dc89-jz229 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 7266be8ca227ba113abdfd34ea72fa0c;
+          Sun, 13 Dec 2026 16:23:04 +0000 (UTC)
+Message-ID: <4116d3c6-4555-4d9d-9c09-3bb87f06d785@yahoo.com>
+Date: Sun, 13 Dec 2026 17:23:00 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,192 +98,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <SN1PR12MB25285BEAE784C35DE6B4CBBBA5512@SN1PR12MB2528.namprd12.prod.outlook.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xcmLB-00000003eyD-098F
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:34636
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 17
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfDdApyL7zVOM/hShI4Jv4twx9OrwLx/QyR/RQT6fE82F1FePA1Ul+sFRuaEpc0WZUp7cNVbLezFtWDqEvM4ukCGhPusZbrhu0Qtuw2R/76j1gjdB0Vlt
- OafQj3qOCZblLxRiyxCI8gg9A/xu80T8PBb6HLGhuCn/FNT+8PJ3PJkECBd+bKz4bpmnykOLAMbn6UPO4QOnY2L4qKWOia0nekyD4p3r3iSuYP40ANN2dTt2
+User-Agent: Mozilla Thunderbird
+Subject: [PATCH net-next v25 01/15] dt-bindings: net: dsa: realtek: add
+ RTL8367S-VB
+To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
+ davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
+ linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
+ fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
+ o.rempel@pengutronix.de
+References: <9d1c4cee-d768-44a5-8a5e-bdd666391f53@yahoo.com>
+Content-Language: pl
+In-Reply-To: <9d1c4cee-d768-44a5-8a5e-bdd666391f53@yahoo.com>
+From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
 
-On Sun, Dec 13, 2026 at 09:04:26AM -0600, Victor Chernyakin wrote:
-> This is a USB fan controller (VID 0x1532, PID 0x0F3C) that supports
-> up to 8 connected fans. The driver exposes their RPM readings and allows
-> setting their PWM duty cycles.
-> 
-> The controller can report which of its ports actually have fans connected,
-> and whether those fans are 3-wire or 4-wire. The driver uses this
-> information to limit the exposed sysfs attributes to meaningful ones.
-> 
-> Although the controller supports hotplugging fans (it can generate an event
-> when this happens), I've chosen to not implement this in the driver,
-> because it seems like a big headache (manually tracking and dynamically
-> adding/removing all those sysfs files) for little gain (is anyone actually
-> hotplugging their fans?). Instead the driver just queries which fans are
-> present once at startup and goes with that.
-> 
-> Signed-off-by: Victor Chernyakin <chernyakin.victor.j@outlook.com>
-> --
+The RTL8367S-VB (chip ID 0x6642) is supported by the rtl8365mb driver
+with the changes that follow in this series. It is identified by its
+chip ID register, so it does not need a compatible string of its own.
+List it under realtek,rtl8365mb.
 
-AI round 2 below. Passed local Sashiko (again). Let's see what public Sashiko
-has to say.
-
-Thanks,
-Guenter
-
-----
-Subject: [PATCH] hwmon: (razer_pwm_pc_fan_controller) Use HID PM ops and
- devm_kzalloc_obj
-
-Fix two issues in the Razer PWM PC Fan Controller driver:
-
-1. Replace the private struct hid_driver .driver.pm hook and
-   DEFINE_SIMPLE_DEV_PM_OPS() with struct hid_driver's public .resume
-   and .reset_resume callbacks wrapped in pm_ptr().
-
-   Hooking .driver.pm bypasses usbhid's hid_resume() and
-   hid_reset_resume() / hid_post_reset() gating. If the controller is
-   disconnected while suspended, usb_resume() turns -ENODEV/-ESHUTDOWN
-   into 0, so device_resume() still invokes razer_pwm_resume() and sends
-   HID feature reports to a disconnected device. It also relies on
-   hid_bus_type.pm remaining NULL, since device_resume() only falls back
-   to dev->driver->pm when the bus provides no PM callback.
-
-   Because __hid_device_probe() sets hdev->driver before calling
-   .probe(), hid_hw_power(hdev, PM_HINT_FULLON) (or a concurrent resume
-   triggered by another interface) can invoke razer_pwm_resume() before
-   hwmon_dev is registered, and hid_hw_power(hdev, PM_HINT_NORMAL) in
-   .remove() (or the window before hid_device_remove() clears
-   hdev->driver) can invoke it after hwmon_dev or driver data is torn
-   down. Defer hid_set_drvdata() until after
-   hwmon_device_register_with_info() succeeds, clear it at the start of
-   razer_pwm_remove(), and return early in razer_pwm_resume() if
-   hid_get_drvdata(hdev) is NULL.
-
-2. Use devm_kzalloc_obj(&hdev->dev, *d) instead of
-   devm_kzalloc(&hdev->dev, sizeof(*d), GFP_KERNEL) in razer_pwm_probe()
-   for consistency with the treewide devm_kmalloc_obj() conversion in
-   commit 4dd10fbbeb9c ("treewide: Convert devm_kmalloc() family to the
-   devm_kmalloc_obj() family").
-
-Fixes: 35a449a8a038 ("hwmon: Add Razer PWM PC Fan Controller driver")
+Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Reviewed-by: Luiz Angelo Daros de Luca <luizluca@gmail.com>
 ---
- drivers/hwmon/razer_pwm_pc_fan_controller.c | 40 ++++++++++++---------
- 1 file changed, 24 insertions(+), 16 deletions(-)
+ Documentation/devicetree/bindings/net/dsa/realtek.yaml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/hwmon/razer_pwm_pc_fan_controller.c b/drivers/hwmon/razer_pwm_pc_fan_controller.c
-index 502c3b9a3da8..0eca6948aa0c 100644
---- a/drivers/hwmon/razer_pwm_pc_fan_controller.c
-+++ b/drivers/hwmon/razer_pwm_pc_fan_controller.c
-@@ -429,9 +429,16 @@ static void __razer_pwm_resume(struct razer_pwm_dev *d)
- 	}
- }
+diff --git a/Documentation/devicetree/bindings/net/dsa/realtek.yaml b/Documentation/devicetree/bindings/net/dsa/realtek.yaml
+index 473facd..ca775f6 100644
+--- a/Documentation/devicetree/bindings/net/dsa/realtek.yaml
++++ b/Documentation/devicetree/bindings/net/dsa/realtek.yaml
+@@ -43,7 +43,7 @@ properties:
+       realtek,rtl8365mb:
+         Use with models RTL8363NB, RTL8363NB-VB, RTL8363SC, RTL8363SC-VB,
+         RTL8364NB, RTL8364NB-VB, RTL8365MB, RTL8366SC, RTL8367RB-VB, RTL8367S,
+-        RTL8367SB, RTL8370MB, RTL8310SR
++        RTL8367S-VB, RTL8367SB, RTL8370MB, RTL8310SR
+       realtek,rtl8366rb:
+         Use with models RTL8366RB, RTL8366S
  
--static int razer_pwm_resume(struct device *dev)
-+static int razer_pwm_resume(struct hid_device *hdev)
- {
--	struct razer_pwm_dev *d = dev_get_drvdata(dev);
-+	struct razer_pwm_dev *d = hid_get_drvdata(hdev);
-+
-+	/*
-+	 * hid_hw_power() can trigger a resume before probe finishes
-+	 * registering hwmon_dev or while remove is tearing down the device.
-+	 */
-+	if (!d)
-+		return 0;
- 
- 	guard(hwmon_lock)(d->hwmon_dev);
- 
-@@ -440,11 +447,10 @@ static int razer_pwm_resume(struct device *dev)
- 	return 0;
- }
- 
--static DEFINE_SIMPLE_DEV_PM_OPS(razer_pwm_pm_ops, NULL, razer_pwm_resume);
--
- static int razer_pwm_probe(struct hid_device *hdev, const struct hid_device_id *id)
- {
- 	struct usb_interface *intf;
-+	struct device *hwmon_dev;
- 	struct razer_pwm_dev *d;
- 	int ret;
- 
-@@ -455,12 +461,11 @@ static int razer_pwm_probe(struct hid_device *hdev, const struct hid_device_id *
- 	if (intf->cur_altsetting->desc.bInterfaceNumber != 0)
- 		return -ENODEV;
- 
--	d = devm_kzalloc(&hdev->dev, sizeof(*d), GFP_KERNEL);
-+	d = devm_kzalloc_obj(&hdev->dev, *d);
- 	if (!d)
- 		return -ENOMEM;
- 
- 	d->hdev = hdev;
--	hid_set_drvdata(hdev, d);
- 
- 	ret = hid_parse(hdev);
- 	if (ret)
-@@ -494,16 +499,19 @@ static int razer_pwm_probe(struct hid_device *hdev, const struct hid_device_id *
- 
- 	razer_pwm_debugfs_init(d);
- 
--	d->hwmon_dev = hwmon_device_register_with_info(&hdev->dev,
--						       "razer_pwm_pc_fan_controller",
--						       d,
--						       &razer_pwm_chip_info,
--						       NULL);
--	if (IS_ERR(d->hwmon_dev)) {
--		ret = PTR_ERR(d->hwmon_dev);
-+	hwmon_dev = hwmon_device_register_with_info(&hdev->dev,
-+						    "razer_pwm_pc_fan_controller",
-+						    d,
-+						    &razer_pwm_chip_info,
-+						    NULL);
-+	if (IS_ERR(hwmon_dev)) {
-+		ret = PTR_ERR(hwmon_dev);
- 		goto err_remove_debugfs;
- 	}
- 
-+	d->hwmon_dev = hwmon_dev;
-+	hid_set_drvdata(hdev, d);
-+
- 	return 0;
- 
- err_remove_debugfs:
-@@ -519,6 +527,7 @@ static void razer_pwm_remove(struct hid_device *hdev)
- {
- 	struct razer_pwm_dev *d = hid_get_drvdata(hdev);
- 
-+	hid_set_drvdata(hdev, NULL);
- 	hwmon_device_unregister(d->hwmon_dev);
- 	debugfs_remove_recursive(d->debugfs);
- 	hid_hw_stop(hdev);
-@@ -536,9 +545,8 @@ static struct hid_driver razer_pwm_driver = {
- 	.id_table = razer_pwm_table,
- 	.probe = razer_pwm_probe,
- 	.remove = razer_pwm_remove,
--	.driver = {
--		.pm = pm_sleep_ptr(&razer_pwm_pm_ops),
--	},
-+	.resume = pm_ptr(razer_pwm_resume),
-+	.reset_resume = pm_ptr(razer_pwm_resume),
- };
- 
- static int __init razer_pwm_init(void)
--- 
-2.56.1.987.g2ec0ab4260-goog
+--
+2.53.0
 
