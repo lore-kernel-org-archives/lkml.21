@@ -1,64 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797183783;
-	b=xXeH3XowfJ/VOOOZoa6ZaZpv8ANhbp/FSwO+ol2zuVcO5G7hOITdplNfjLhFJQT6glzt
-	 /PjxItOU8rKJV2fwWzdUBoVTo32YfK+2wmlB+g4YKYiatXJX/JEYKXBTwBZgsXpPsBxmL
-	 8xEoIJ8JKqBG+LsIm2GJ1S8JIIGlvLeOdICCwIOWGTxfqvCsI7LVlP/OS08WCmPBfJiDG
-	 0xoypoZ/fiI17JDZzu/J2HZM+Zt9L7ShBc1wacmtY8e+/59ztLYaEUNM0Yd19sTwVvnaz
-	 3uniIVNVugHwHt8n+fsMv/F+kwTIqRVUDwRHfyKkQ11/KoLoum22eCBuS32koeRkbIg==
+	t=1797183887;
+	b=ExR+sV3In/PI/vi++q1qmLy+q+8J/TbHGpxhvlEPJKYN3IxOkWTyvGaDDaTimddeUK+s
+	 kpEajCKiKuGVWhfKxqXMXCOqi0RrvROYWb5bEyZR/Ua3jfPTmkuWtXzixRLytxIA50ZR6
+	 gqr1cT2hEA7tr2z4R1gY7j+N+dCByuJVkY2ze6vVS0DrtGCUpPttKpGJTCcApr5Wi47gm
+	 WRxcTLQpO0nG5OczD1IfKKI/KSNqWcfHsrvZLDrzPNVjdpbe0YaMVyYL6MlVIM8ESRQFj
+	 SOetwkuuXM1c1yPcOFDW+RGbyJ0wSi6XS6o25PUzd18W2BPoBHzmQ4Aspppd0zrerZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797183783;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=V7RW22JUZSxMHPlV6dTz4CcjYcCsBZUsp0dVQpMZRR0=;
-	b=bHfZS48Hf7qnDn5tg5VDJRd3bT8VqAGmwsTl+dTGuyGfDbPoemkO1LiiGBvMTqT9TYiZ
-	 drAGDB5uCjnt4cqYJq6nS25cxO1MQSjXO80damQOEbvRlPXmUwOXyE45my1Zhd5BZ3HQw
-	 yD2FCt9jvyeqZrah0u+H+JLF89b/hDtJnWtNBSkzecjWKy3C9IkGaHvdTh9CQzg4t884R
-	 +Cg0DhWTI5ZDF0HIk7hXgS6s9cEbXwxxm8j5NvDS5Ft0hhazVJ1Ai3k4xHcCfg5gCwWVx
-	 hM05m1qwcQ/SbG8OLbnrRhnhM1DjqPJJ/r+k7yxPi8RG58En+f1r/1QrndT+AJWAJJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797183887;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=E+Zt9ns55KtDbJtGlMgg4qnGz9CkIRI6lbCn6Wlfbys=;
+	b=NU5HLTt4oTLMrHNdBOhp5asBJofKvqfV+a/FiHjvx1CDoBcx7YG+VZTNsdjVHOCa8a6J
+	 /t1dkXuLKwK0k3q0zAkQ4Py0teOHv6jrft/ljzaHSLRwj8fWeUFHMKO68DxLYI8rbMHbU
+	 LMoAPp3Cskpl3HXi0xAICX81oEdRrCCfdECh5xZPYs5R4SxuQjEvhrraOmadllNG/ti44
+	 vMtR6iIc69fsZ5pijowFVECBykDmhXiRqipDh6OOIDQtItixVv2FaXDz/fpqXbKp5lujz
+	 I+LJ7r6TWl7rocxd3bpKgXJfLIsf7rHoSlDmMJqEnG9yHI9UiN6WC31c9cZumUItajw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KjW3eurV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="SmASjER/";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=h1GMHyB5;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73088606A31D;
-	Sun, 13 Dec 2026 17:43:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2519606A32D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:44:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2519606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KjW3eurV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF6D91F01562;
-	Sun, 13 Dec 2026 17:43:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797183783;
-	bh=V7RW22JUZSxMHPlV6dTz4CcjYcCsBZUsp0dVQpMZRR0=;
-	h=From:To:Cc:Subject:Date;
-	b=KjW3eurVSy6Ns0VBUBPtIMNZMVXXqTSmSMwvH8PD3Qi5QQQ96Q/qwevh5bsO9vqyC
-	 6ndNTJnmAFlgHLRbviTTRryADJr7O36sBP6wCRFcv8u3upwaT/0N7HZkH+nnFvIiGf
-	 Ws2eJS/wafgGv3td5vwOsdlX03z6BBnEceQ410UKeifC5w2KG//rYm4BiNJ9W/aGxu
-	 lN7asellH8PivTokeF0KPSFOz/VwS7s6nNd80pO8eH30YOpqFk5LkN3T/H+F0SUHx5
-	 OhBbjwlYbXGn3TuGFn8RkIQVxXDSvek42kIAtU0CatdltNRpOhT5hPzY38GmfyjCrI
-	 l8jaMQA8fvFyQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Roger Quadros <rogerq@kernel.org>,
-	Tony Lindgren <tony@atomide.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Graeme Gregory <gg@slimlogic.co.uk>,
-	Eduardo Candelaria <jedu@slimlogic.co.uk>,
-	Markus Schneider-Pargmann <msp@baylibre.com>,
-	Laxman Dewangan <ldewangan@nvidia.com>,
-	linux-omap@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH v3] regulator: tps65910: Fix OOB read and bit shift in external sleep config
-Date: Sun, 13 Dec 2026 17:42:47 +0000
-Message-ID: <20261213174258.3583965-1-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SmASjER/;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=h1GMHyB5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797183886;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=E+Zt9ns55KtDbJtGlMgg4qnGz9CkIRI6lbCn6Wlfbys=;
+	b=SmASjER/QKicxSlvebKgZJCPPh0zrTvMJKVr5YsC86XBoWNe6eW3AeQi1RGfSVjVuhww1k
+	Fcmr/1kxetPwTzWveRl+F5K3lf5CYGeXszOK628vXawlAWMEumRTRXCiArcmivw1ow9d8l
+	IOq4f8e52B/UTIddhdvna5um05fkaTw=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-611-q2zDC4raPX-O-wh_MaxA6Q-1; Sun, 13 Dec 2026 17:44:43 +0000
+X-MC-Unique: q2zDC4raPX-O-wh_MaxA6Q-1
+X-Mimecast-MFC-AGG-ID: q2zDC4raPX-O-wh_MaxA6Q_1797183882
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bc1e8d04b0so12212645e9.3
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 09:44:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797183882; x=1797788682; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=E+Zt9ns55KtDbJtGlMgg4qnGz9CkIRI6lbCn6Wlfbys=;
+        b=h1GMHyB5KkR4+AmBSEIAS39zmgHeE4xVybFNKty7Qi53rxWzzvOtVAj1VxOlxFsIwP
+         bK77dVtbOQ71/gVP2MwLGRtWO02wclc1AgO0OQGnfThcSo3t81BV+knS1uFolTMkWjZj
+         AErEcUUh5sMCZNTu1ZZ7wytzj/Bt3w/qnL5b2MXrno2m8uK+J6nQ8l1pc0pZRi4/Xeen
+         zyFtUzIUfznqhYbXV98/26jjMgfWZMgfpDx4gJbJRSJXUG3bDAByYEWDA49if305oDJP
+         8QmNn7OKGkNymc6UHNN5eQ22B0PLwfmXldTdGN/tyl9Fwe9CKWxsCBiL3ki3GSioOkL6
+         LuIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797183882; x=1797788682;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=E+Zt9ns55KtDbJtGlMgg4qnGz9CkIRI6lbCn6Wlfbys=;
+        b=0G+oCIME3nOYSWFbxCSgNYIVaOj7GxCk3KOphID/b0gR4FPkj+m1Anrr65UmP7I5T/
+         nTNEsItsjygeaDMLpNku5TIQeneDFbYQ9T+ICwLdpT1qy67ZK5mmmjc5E7tqfZMje+YG
+         85pn2hBEX0ci3hBHvaZ5xA8rEwVjWFdRCTMXi+xHkXQ2ePtLNqtaMRnGv6IsV2e9TM7f
+         3sWtXBrpOqVYtPcJjFD77pFTEJGCigXL9zydTiBELGOI36KMoYDtcfgRYgZrNL3WVx+e
+         9LV5Xuoj6Wb9+qMq8/Mlgcwao/UVVL8bxY2kj9GS9CCaumPmQ12nLWvdBCXw0zVenoZb
+         DhQg==
+X-Forwarded-Encrypted: i=1; AL+hErFRaJY/Q5uLim7n3r3vMXyQOeZxBhynzMwq+kGAkSceAUqyOOmVeI+F6Aw2p5Hg/F84rJXYYmUU/39UKCw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ebjJ722encb+rVhcNfgruu6l1uqL65K/KduzyBfkoKq7fvzga
+	cuaXC4qburZRpnZY6j7J0xRdtiuxaRax8izpi9/Ie1SElYY04tXXjw8Obd1S3KkjWiR6sfGeCRF
+	sO58DxMlGgLTydg6fHK35+5NwDV8WgG8+TISPvVRhV7BIY6mossxQsaKlMg932F0/uA==
+X-Gm-Gg: AZFdTZfK9VRVfDGYxFQAYLDvYkMt04iqK0mjs86If82W74YeMC1/IP6Tn9tm1RSbLnv
+	jFflMJVJvdR1VCT5fFPA8bR7s+UU/mbHXIE/OCxzdV4jGtUo/gWiyOpfkpcmyqUb6xGSMSj5I64
+	G8QxNGB1XXSi6aMwhZL4jQLGbHZGDR7m79/SvBc2fpt11S/Ad1OHy2mfV6gljENhBRxqcUlHMhz
+	SCkCzRmTOmCOUrrS7TiPu/IVOitOCpR3QNRuGgyJ1/yxpdRAP4pltQftQ1+DiB7RD8iJ0ssrFOX
+	hiU+C82FCkcvoEwlOpYN/wPEIPv6BTkSntXAp5LszOhct4jcsJ8ajD105uVx6Hbadni9I5M726Z
+	vXCNubpJCb8NkHmbPx642S0u2FL5zvozOBK++IsQ4UnwLcreala0j/vfPbWAWptNC4gMA5lNFSQ
+	M8h3hNdgpM8pl72NA6+wC7xLPxm1jZuuWF6ad9G7aMZVwBLMRmjm9Z3cuFOE2dBOV6CrK1bU3OF
+	+s2nreevld7DXSHgpET216eXymFxjv2SJSPgicCJLssfUn2WC2nGghm
+X-Received: by 2002:a05:600c:548d:b0:4a1:d459:db4b with SMTP id 5b1f17b1804b1-4bc368c4184mr73794775e9.24.1797183882153;
+        Sun, 13 Dec 2026 09:44:42 -0800 (PST)
+X-Received: by 2002:a05:600c:548d:b0:4a1:d459:db4b with SMTP id 5b1f17b1804b1-4bc368c4184mr73794435e9.24.1797183881746;
+        Sun, 13 Dec 2026 09:44:41 -0800 (PST)
+Received: from [192.168.1.99] ([67.218.232.103])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a3f92aasm206700215e9.2.2026.12.13.09.44.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 13 Dec 2026 09:44:41 -0800 (PST)
+Message-ID: <b34e7630-412b-4242-8f85-ca32b3074157@redhat.com>
+Date: Sun, 13 Dec 2026 18:44:38 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,114 +113,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 0/3] Add polling temperature monitoring for SpacemiT
+ K3
+To: Jiayu Du <duge1256@gmail.com>, daniel.lezcano@kernel.org,
+ rafael@kernel.org
+Cc: rui.zhang@intel.com, lukasz.luba@arm.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, dlan@kernel.org,
+ troy.mitchell@linux.spacemit.com, pjw@kernel.org, palmer@dabbelt.com,
+ aou@eecs.berkeley.edu, alex@ghiti.fr, p.zabel@pengutronix.de, me@ziyao.cc,
+ linux.amoon@gmail.com, shuwei.wu@mailbox.org, linux-pm@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
+ spacemit@lists.linux.dev, linux-kernel@vger.kernel.org,
+ aurelien@aurel32.net, srini@kernel.org
+References: <20261204142313.137015-1-duge1256@gmail.com>
+Content-Language: en-GB
+From: Iker Pedrosa <ipedrosa@redhat.com>
+In-Reply-To: <20261204142313.137015-1-duge1256@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tps65910_regs contains 14 regulators including VBB at index 13, whereas
-tps65910_ext_sleep_control has only 13 elements.  Both tps65910_probe()
-and tps65910_shutdown() iterate up to pmic->num_regulators and index
-pmic->ext_sleep_control[id] out of bounds for VBB.
+On 4/12/26 15:23, Jiayu Du wrote:
+> This series adds polling temperature monitoring for the SpacemiT K3 SoC.
+> It exposes seven on-die sensors for the SoC, VPU, GPU and four CPU
+> clusters through the thermal and hwmon interfaces. It does not add
+> thermal trips, cooling maps or interrupt-driven updates.
+> 
+> This series depends on the K3 eFuse v4 series [1], which provides the
+> NVMEM driver and the primary and backup voltage reference calibration
+> cells.
+> 
+> Tested on a SpacemiT K3 COM260 Kit after a cold boot. All seven channels
+> reported temperatures through both the thermal and hwmon interfaces.
+> The test kernel also included the separate SoC information patches,
+> which are not required by this series.
+> 
+> TSEN CFG bits 25/26 still need clarification. After enabling the sensors,
+> the downstream driver [2] sets both bits, reads back CFG, clears both
+> bits and reads it back again. This RFC leaves those bits unchanged.
+> I have asked SpacemiT what these bits control, whether this sequence is
+> required, and whether there are any timing or readback requirements.
+> I am waiting for their reply.
 
-In addition, unsupported rails such as VRTC use 0, which collides with
-VMMC and LDO6 (offset 0, bit 0), and computing
-(1 << pmic->ext_sleep_control[id] & 0xFF) shifts by more than 31 bits
-whenever regs_offs is non-zero because << binds tighter than &.
+Hi Jiayu,
 
-Introduce EXT_CONTROL_REG_NONE as a distinct sentinel for rails without
-external sleep control (VRTC and VBB), add BUILD_BUG_ON() array-size
-checks, reject non-zero external sleep configurations on unsupported
-rails with -EINVAL while returning 0 when unset, and use
-BIT(pmic->ext_sleep_control[id] & 0xFF) for bit_pos.
+I have tested this series on a SpacemiT K3 Pico-ITX board with the eFuse
+v4 series applied and can share the following observations:
 
-Fixes: 03746dcbde75 ("regulator: tps65910: Add backup battery regulator")
-Fixes: 1e0c66f49762 ("regulator: tps65910: Sleep control through external inputs")
-Closes: https://sashiko.dev/#/bug/linux-ed3bcc60-149e-497b-93aa-50138953c49a
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+- Both drivers probe cleanly. The eFuse banks holding the trim cells
+read back all-zero on this unit (which I have confirmed to be unfused),
+so the driver takes the default-calibration path and logs "Using default
+temperature calibration" as expected.
+- All seven zones appear through both the thermal and hwmon interfaces.
+- Idle temperatures sit at 34–38 °C across the seven channels. Under an
+8-CPU stress load, all zones climb to 41–48 °C and decay back to
+baseline once the load stops. Repeated reads show no drift between channels.
+- Regarding the initialisation sequence: with CFG bits 25/26 left at
+their reset defaults, the sensors sample and track load properly on this
+board. That is one data point suggesting the downstream sequence is not
+strictly required for basic polling, though it says nothing about sensor
+accuracy on fused production units. I am also curious to hear what
+SpacemiT say about those bits, as understanding their purpose would help
+settle whether the sequence is needed.
 
-v2 => v3:
- - Return -EINVAL with an error message when a non-zero external sleep
-   configuration is requested for an unsupported rail, returning 0 only
-   when unset (matching shutdown), per Mark Brown
- - Add Fixes tag for the earlier external sleep control commit
- - Submit individually per Mark Brown
+Tested-by: Iker Pedrosa <ipedrosa@redhat.com>
 
- drivers/regulator/tps65910-regulator.c | 27 ++++++++++++++++++++++----
- 1 file changed, 23 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/regulator/tps65910-regulator.c b/drivers/regulator/tps65910-regulator.c
-index ed9628548e3c..6ae58dbace7e 100644
---- a/drivers/regulator/tps65910-regulator.c
-+++ b/drivers/regulator/tps65910-regulator.c
-@@ -271,9 +271,10 @@ static struct tps_info tps65911_regs[] = {
- 	},
- };
- 
-+#define EXT_CONTROL_REG_NONE			(~0U)
- #define EXT_CONTROL_REG_BITS(id, regs_offs, bits) (((regs_offs) << 8) | (bits))
- static unsigned int tps65910_ext_sleep_control[] = {
--	0,
-+	EXT_CONTROL_REG_NONE,
- 	EXT_CONTROL_REG_BITS(VIO,    1, 0),
- 	EXT_CONTROL_REG_BITS(VDD1,   1, 1),
- 	EXT_CONTROL_REG_BITS(VDD2,   1, 2),
-@@ -286,10 +287,11 @@ static unsigned int tps65910_ext_sleep_control[] = {
- 	EXT_CONTROL_REG_BITS(VAUX2,  0, 4),
- 	EXT_CONTROL_REG_BITS(VAUX33, 0, 5),
- 	EXT_CONTROL_REG_BITS(VMMC,   0, 0),
-+	EXT_CONTROL_REG_NONE,
- };
- 
- static unsigned int tps65911_ext_sleep_control[] = {
--	0,
-+	EXT_CONTROL_REG_NONE,
- 	EXT_CONTROL_REG_BITS(VIO,     1, 0),
- 	EXT_CONTROL_REG_BITS(VDD1,    1, 1),
- 	EXT_CONTROL_REG_BITS(VDD2,    1, 2),
-@@ -822,10 +824,23 @@ static int tps65910_set_ext_sleep_config(struct tps65910_reg *pmic,
- 		int id, int ext_sleep_config)
- {
- 	struct tps65910 *mfd = pmic->mfd;
--	u8 regoffs = (pmic->ext_sleep_control[id] >> 8) & 0xFF;
--	u8 bit_pos = (1 << pmic->ext_sleep_control[id] & 0xFF);
-+	u8 regoffs;
-+	u8 bit_pos;
- 	int ret;
- 
-+	if (pmic->ext_sleep_control[id] == EXT_CONTROL_REG_NONE) {
-+		if (!ext_sleep_config)
-+			return 0;
-+
-+		dev_err(mfd->dev,
-+			"External sleep control not supported for regulator %s\n",
-+			pmic->info[id]->name);
-+		return -EINVAL;
-+	}
-+
-+	regoffs = (pmic->ext_sleep_control[id] >> 8) & 0xFF;
-+	bit_pos = BIT(pmic->ext_sleep_control[id] & 0xFF);
-+
- 	/*
- 	 * Regulator can not be control from multiple external input EN1, EN2
- 	 * and EN3 together.
-@@ -1104,6 +1119,8 @@ static int tps65910_probe(struct platform_device *pdev)
- 	switch (tps65910_chip_id(tps65910)) {
- 	case TPS65910:
- 		BUILD_BUG_ON(TPS65910_NUM_REGS < ARRAY_SIZE(tps65910_regs));
-+		BUILD_BUG_ON(ARRAY_SIZE(tps65910_regs) !=
-+			     ARRAY_SIZE(tps65910_ext_sleep_control));
- 		pmic->get_ctrl_reg = &tps65910_get_ctrl_register;
- 		pmic->num_regulators = ARRAY_SIZE(tps65910_regs);
- 		pmic->ext_sleep_control = tps65910_ext_sleep_control;
-@@ -1117,6 +1134,8 @@ static int tps65910_probe(struct platform_device *pdev)
- 		break;
- 	case TPS65911:
- 		BUILD_BUG_ON(TPS65910_NUM_REGS < ARRAY_SIZE(tps65911_regs));
-+		BUILD_BUG_ON(ARRAY_SIZE(tps65911_regs) !=
-+			     ARRAY_SIZE(tps65911_ext_sleep_control));
- 		pmic->get_ctrl_reg = &tps65911_get_ctrl_register;
- 		pmic->num_regulators = ARRAY_SIZE(tps65911_regs);
- 		pmic->ext_sleep_control = tps65911_ext_sleep_control;
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+Best regards,
+Iker Pedrosa
