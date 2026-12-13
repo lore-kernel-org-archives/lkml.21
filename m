@@ -1,66 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797175087;
-	b=fB5e5oiVhoHA5IaDs+oUUqq6blKPT0c0mSqd88muU+jGWibZ23bKMNhFU6rsVdZ4JUei
-	 deu/jQh2hGNWaRMgylNMDK3IT83K9FlNL2J4FnG5bX9Uo6jHrGnGDFccEI6wrAheC1hn6
-	 o/MM1Li4pOn7HZyZQN/ywjMnjmlf7vFOflm3XRM2l9W6H9YmR6oMbtEclCzs5iwagxbdX
-	 Zcb57VMVswIWEZbcTXqAMdPzc1llfVJ1FFFsjppIc4PmuLxyulR6NaDdDl2G9gUWB9CV/
-	 lbytIphx9xzHcYffLcxgHZiQbiycdSAyh32l0c7ie/2M2fM5vBX6Ydu2UMMJkhFDm/Q==
+	t=1797175236;
+	b=XKpvvY0OgLc2otIJ/G6GNDFgN+5n4QZ5aly88fePAH+OI4cu3UqOdkJMn2Pa+TTBWXRb
+	 UfC0retX5aScSii50UNm/X0m4e4Ff9ZGh+p15foOE8gjIEYlJszFsAB92IJ80WbCYPKm0
+	 uC3bajP0d5Q57AztLLo4WDucRdVcmOiIKnt/CPXvyH+as1NWiYjU7AH7/0TqYV3ryRwoy
+	 +DiWRKNfwFX4Mq/MTUVfzSWLpYdT7owIk0RyvsjbPiCYBRiCsFeitimtPph97n/1p1OFT
+	 diEyVu0jx21QDYqqJEWjWlnStoyKOPeu6YZ2p/yUEAIICDOOZs+BKiixu6UDZfX9nIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797175087;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=tM8gshtGiG0h29bKuOecvFvHRIAFb1bINBwqWJjyOhQ=;
-	b=Cy7KUS90I1hiITQC3a2qKUurHAo3v1GMGsjFAP0wb7JREUNBO+MJPnQgO8gi2rRkpCEu
-	 dPQbWZpPxINGkstvw88w7A6BJB0vcyuMaDkBeh5mM58Z+ecBKU4DfaBr3P9tHG/fJjwtW
-	 HeYEcObMiy259skaeyxh5uns/7ngM0BJG8DqYhiWRtr5MQbgZor8P8hcwKHfmk0sQxuxy
-	 KABZkewosY0s16jO/DjEdGQGI3JEigUkJWfSi4cRPGwb5bF3jlF2W4T4ewYjbBFM2nqEZ
-	 ndEnyvSiY6dJToP5+QjOSX1hJ7zYXy62U2XqaRN0WqY1en7TD9dKFQTOf0gONdPAjig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797175236;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=zEB6IX4FK8R9FylHOiE2ffrSiBFMpMUe/rQaX9w+wxg=;
+	b=XKv6sU7kTDoZIRcjnnNTtar3pYOpQtBDjDuAZweATYyN3YXnqtadV7+zDW6iBi4TMqpD
+	 1E7GTeLE06pVfGdGvA2DHOyietDKiwXlgXm2k72nHoCDbsHZ94ieqwZ1d+vvnoeb0dm21
+	 hYfoSFU5cXPNMlhIQYoVKVZyuiq8D3eWeZVAiQg9uNk3pavG4ERD++XXBgP2aQn/zGHTN
+	 FH19tx2CjQIwGeuWAiyNBcULRhvtRz5fij/qljUUp4Bf6jbmtFEqK70pASV+QyJI0qfiQ
+	 Ril63bs7Q66diTT7O7HH7TIZPgK/ky3pmAU2FqZ9M5PSUbPo0fq7CbQd9kuuYbnuFyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QDfpguYv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=docker.com;
+	spf=pass smtp.mailfrom=docker.com;
+	dkim=pass header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=0ovj7AhV;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 450C5606A6A5;
-	Sun, 13 Dec 2026 15:18:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF6D2606A31D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 15:20:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF6D2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=docker.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=docker.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QDfpguYv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 882271F0156F;
-	Sun, 13 Dec 2026 15:18:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797175087;
-	bh=tM8gshtGiG0h29bKuOecvFvHRIAFb1bINBwqWJjyOhQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QDfpguYvDF1x8m4laPFKlKfbAHHEiZsNbxRO0hMcMfOUc/QY0PIDP6raE/augpQ0h
-	 f9rXGpQ/g/3mDzZK2MDcMPSxdTuVgHU0+FZ5EjW1ExCSEr3sIiWNAwsWmDReylK/wa
-	 i2YI2fEdR+lsERKX0szUJj+w7VAw13V1JerSqLxSjmh60jETW34VcFNcbzBDHA36KF
-	 EKpBrbHtOBvCbAVv9T1jV8HGm2WNiAkeyUlDZ+uRh3HFkpo8q2aLkw9Ot0b6VSZraH
-	 tCLfiu+UjF4QTcZ3oiUjFLcPTT5poV5/7cxiG2RHuTbat0hz4GSkbp5m50qf4jx9+t
-	 BGIChimLh8dHA==
-Subject: Re: [PATCH net v3 10/10] ice: fix unsigned stat widths
-From: netdev-bot+sashiko@kernel.org
-To: poros@redhat.com
-Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com,
- przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- aleksander.lobakin@intel.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
- henry.w.tieman@intel.com, anirudh.venkataramanan@intel.com,
- michal.swiatkowski@linux.intel.com, jbrandeb@kernel.org,
- preethi.banala@intel.com, kiran.patil@intel.com, dan.nowlin@intel.com,
- stephen@networkplumber.org, intel-wired-lan@lists.osuosl.org,
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org, alexander.nowlin@intel.com,
- ivecera@redhat.com, aleksandr.loktionov@intel.com
-Date: Sun, 13 Dec 2026 15:18:05 +0000
-Message-ID: <179717508513.3136.17980250204393524564@kernel.org>
-In-Reply-To: <20261209143152.1367868-11-poros@redhat.com>
-References: <20261209143152.1367868-11-poros@redhat.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=0ovj7AhV
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c554563b826so419736466b.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 07:20:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=docker.com; s=google; t=1797175234; x=1797780034; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zEB6IX4FK8R9FylHOiE2ffrSiBFMpMUe/rQaX9w+wxg=;
+        b=0ovj7AhVKinUy6Wk+6jSh0LQFIRkDQGlktCRL2tiSde9N4xeqqyT9s50+rYOmft0Ig
+         EbWYQEQyku09qvy66Ngycpa8qst1XH0L0mPr0c6NgNzgpzdX9AkZ3wwDsChL5U7PhmUD
+         L1dBj2JO27DzRg1ogTXXNXUSF19oUymtqrIZelUeWuBbBg84nTxjfkjqyyYWQVw5z2bs
+         jHx5trQvRiuaokdjfNtnV6CJonszRNjT0R0XRT7a5CteIggWNZ0YEfvo7lUj+9aIL0s2
+         Wp7aUPAuQPgBevwWtAfHayrJ8v9PGsfJPETPFq+pI1Lqs9Tn0Qa4g1/0rIAjNY3RCmEk
+         IRnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797175234; x=1797780034;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zEB6IX4FK8R9FylHOiE2ffrSiBFMpMUe/rQaX9w+wxg=;
+        b=2hPJxE5gsnkzNeUec46uOoT8wRY2uMqhKolzvxo+s/IinBxQZEK57Eu1n5AhjThmSX
+         115NrMcDR708Fgc23kHYZwNsO+1A1R0a14NqnxLzpqBU3Bdnlt4r5GcSgWHeS1GXXwtx
+         Dpt6Wg1Zpekiz0FHXrPxBpba9Knq1H3AWqxcbLUSHi8OxnMuQ2O+yZQt1XlwnqvBtkhv
+         DcBvKwBGR7Tfx6O24HZubqrafMMaZhBmB+yE7AhmNuX2jfCpTPY/+mInQQaq+m/zLfsg
+         tfoQf+qEGMwFvGisiiBnBewAd7FLZOP+nMWyZ5KAizAzIVTcMrKu9GS5JOXTae8xV8eF
+         Lrow==
+X-Gm-Message-State: AB4q+uGuGkVZt2y1rD1kv2o2UQrgjSfDanlg6YxTeJwrjzsdmh9DOIyu
+	jpNmTpBpxPYYmSW5uG48DhVybGU/CNY9iBRrhufAld6Y9nX2tuFZeVjJgt5LVXGpojA=
+X-Gm-Gg: AZFdTZcjJpWrk5aDW9vFJCDHC1ldLIWBtyESL32tO29gCll7IM7+bB5/5QQNy29Q85K
+	WsHvZrQl7tu9G/s6+3M4+4D1MISdaaGm15dKei/n/Tte15XjnYS/vl3mKthlK5NWbeEGFqoZdab
+	tB8Hi/8OsQTEkZW/z3pG2V0Yjrxva9VuLfIYT4iGimQXbcnik7TIVQPjuq1TWwOmJl45ayvb10t
+	abv2dn68E8iQ+sv8FrlvyjkmXaU99AXbpi56aAZpg5ViEcjTeBLrVPuIaq7V1X7LaPqlMEtLtJa
+	OTAE9nPHcpQ8N2RDSNRunUi1zViALv9GTHKLern2Nl3Ymd2dBfzHbIk8WTHFRCdRYI+/dYq94HW
+	+AV+kQbQyX4fBhfx0oXOFN6TjMoVRRUkecrvJCLYCD8J6wvH1R0PU2y+ZxaMi0N984YoBhO4NGO
+	9/y9FwMGaMNEPVIRM0EN4KUbgZ5tdRRtuN0py124wB23Qj+ZlFbmQetGaWz2weJRk0gKEv9qT2m
+	Mw3QJd7ncuODkeiN3EPJBmbCxeROI1CwD7r97juUru2RRXlzzwy5Yb3f8Sz/t3lyOBwc1CWiqUW
+	PINKG80DScakwkClT0n+Km+tRS9tGZ3Nmyk9Jywr
+X-Received: by 2002:a17:907:60c9:b0:c2e:62af:b6fe with SMTP id a640c23a62f3a-c55e9da17e9mr353578166b.8.1797175234220;
+        Sun, 13 Dec 2026 07:20:34 -0800 (PST)
+Received: from F7R9GP321C ([77.241.232.4])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5601788edfsm73948466b.13.2026.12.13.07.20.33
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 13 Dec 2026 07:20:33 -0800 (PST)
+From: Gao Xiang <xiang.gao@docker.com>
+To: linux-erofs@lists.ozlabs.org
+Cc: LKML <linux-kernel@vger.kernel.org>,
+	Gao Xiang <xiang.gao@docker.com>,
+	Chao Yu <chao@kernel.org>
+Subject: [PATCH] erofs: update module description and authorship
+Date: Sun, 13 Dec 2026 16:20:30 +0100
+Message-ID: <20261213152030.11475-1-xiang.gao@docker.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,100 +93,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Use the formal filesystem name in the module description. Credit
+the EROFS Development Team to reflect that the global open source
+community now leads EROFS development.
 
-Low priority / nit picks for your consideration:
+Cc: Chao Yu <chao@kernel.org>
+Signed-off-by: Gao Xiang <xiang.gao@docker.com>
+---
+ fs/erofs/super.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-- [Low] This patch widens four fields in struct ice_vsi from u32 to u64:
-  tx_restart, tx_busy, rx_buf_failed and rx_page_failed.
-
---
-
-ice: fix unsigned stat widths
-
-This commit changes four struct ice_vsi fields (tx_restart, tx_busy,
-rx_buf_failed and rx_page_failed) from u32 to u64. They are filled from
-sums of the 64-bit per-ring counters, and as u32 they were truncated.
-It mirrors the i40e fix in commit 3b8428b84539.
-
-> diff --git a/drivers/net/ethernet/intel/ice/ice.h b/drivers/net/ethernet/intel/ice/ice.h
-> index 432da05c48c08..a14e290ef27af 100644
-> --- a/drivers/net/ethernet/intel/ice/ice.h
-> +++ b/drivers/net/ethernet/intel/ice/ice.h
-> @@ -345,10 +345,10 @@ struct ice_vsi {
->  	u64 tx_linearize;
->  	DECLARE_BITMAP(state, ICE_VSI_STATE_NBITS);
->  	unsigned int current_netdev_flags;
-> -	u32 tx_restart;
-> -	u32 tx_busy;
-> -	u32 rx_buf_failed;
-> -	u32 rx_page_failed;
-> +	u64 tx_restart;
-> +	u64 tx_busy;
-> +	u64 rx_buf_failed;
-> +	u64 rx_page_failed;
-
-[Severity: Low]
-Can these widened counters tear on 32-bit kernels?
-
-ice_update_vsi_ring_stats() in ice_main.c writes them with plain stores
-after rcu_read_unlock(). No lock or u64_stats_sync is held:
-
-drivers/net/ethernet/intel/ice/ice_main.c:ice_update_vsi_ring_stats() {
-    ...
-	rcu_read_unlock();
-
-	/* Save non-netdev (extended) stats */
-	vsi->tx_restart = tx_stats.tx_restart_q;
-	vsi->tx_busy = tx_stats.tx_busy;
-	vsi->tx_linearize = tx_stats.tx_linearize;
-	vsi->rx_buf_failed = rx_stats.rx_buf_failed;
-	vsi->rx_page_failed = rx_stats.rx_page_failed;
-    ...
-}
-
-ICE_STAT() uses sizeof_field(). Because of that, this change also switches
-the reader in __ice_get_ethtool_stats() in ice_ethtool.c to a plain 64-bit
-load, with no fetch/retry loop:
-
-drivers/net/ethernet/intel/ice/ice_ethtool.c:__ice_get_ethtool_stats() {
-    ...
-	for (j = 0; j < ICE_VSI_STATS_LEN; j++) {
-		p = (char *)vsi + ice_gstrings_vsi_stats[j].stat_offset;
-		data[i++] = (ice_gstrings_vsi_stats[j].sizeof_stat ==
-			     sizeof(u64)) ? *(u64 *)p : *(u32 *)p;
-	}
-    ...
-}
-
-Several paths can write these fields at the same time:
-
-  ice_watchdog_subtask()->ice_update_vsi_stats()->ice_update_vsi_ring_stats()
-    (service task, no rtnl)
-  __ice_get_ethtool_stats()->ice_update_vsi_stats()
-    (under rtnl)
-  ice_get_stats64()->ice_update_vsi_ring_stats()
-    (from dev_get_stats(), e.g. /proc/net/dev, under RCU only)
-
-On a 32-bit build, a u64 store or load is done as two 32-bit accesses. An
-ethtool -S read can land between the two halves of a store, or two writers
-can interleave their halves. If the low word is carrying at that moment,
-the reported value would be off by about 2^32 until the next service task
-update.
-
-The ice Kconfig has no 64BIT dependency, so 32-bit builds are possible.
-As u32, each of these fields was a single-word access and could not tear.
-
-tx_linearize and vsi->net_stats already use the same unprotected pattern.
-Should these counters be covered by u64_stats_sync, as the networking
-driver guidelines suggest for 64-bit stats?
-
->  	u16 num_q_vectors;
->  	/* tell if only dynamic irq allocation is allowed */
->  	bool irq_dyn_alloc;
-
+diff --git a/fs/erofs/super.c b/fs/erofs/super.c
+index 8ab5b6fbe826..b0c2464fdc11 100644
+--- a/fs/erofs/super.c
++++ b/fs/erofs/super.c
+@@ -1204,6 +1204,6 @@ const struct super_operations erofs_sops = {
+ module_init(erofs_module_init);
+ module_exit(erofs_module_exit);
+ 
+-MODULE_DESCRIPTION("Enhanced ROM File System");
+-MODULE_AUTHOR("Gao Xiang, Chao Yu, Miao Xie, CONSUMER BG, HUAWEI Inc.");
++MODULE_DESCRIPTION("Enhanced Read-Only File System");
++MODULE_AUTHOR("EROFS Development Team");
+ MODULE_LICENSE("GPL");
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209143152.1367868-1-poros%40redhat.com
+2.54.0 (Apple Git-157)
+
