@@ -1,83 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797196375;
-	b=qjcdVF0HlHbUlX1RUwKJ0lJI653bS4JknWzSc49FRAjb5KJD1NPJoXjTTBtSUeNv28G7
-	 N/q4XEsQieIwyI7KHcH39tSNA8fzj3OtRIFByZ9J+H42Re3UNhUVNH+QY142ZcYxuZS8T
-	 NysxT7y0RFR5GoCh0xvdPqZzrrz8871hM0R2bzGT1g4L1UPM2ahHGqTY+ZREM+sva7O1Q
-	 XD2NtCy6q+AtjOxwdkpz4JHKZSXQr2hFNsJ9LsejY5qbR9tO0RJAHlPlvqRZQ/7mwgt1O
-	 CZDUWn1hbO1Y7zyrwhT/5rKsDM6YZBBvOdc9Txz1KvN2XvL65wRkB7368x75LZn3RnQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797196375;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
-	bh=TTUe2QqLJvVAzwAL+ZRXPnWKYi0FUlfWIYZ60Sc7EuY=;
-	b=jDlzDQOdi0UAqiGGGGdKIcrLImDvThB8b2QuV8APR4cgruO316OyY6BpCeuzNseCyU2e
-	 9VDEGvRJZel+ZY/7N7g6a74zQ5z5bXKfg+y9HrijKfFAf816D3gk/GDaWqG+C8wdPH77N
-	 n1FyIQiZKOr48aSy2dyN7yoGTBTMJw1aBAGYlgodVgbTeZKVzrOnWBRXfpssiWptGUrNB
-	 nFYTsL/MLbtT66ZjEEGrv/e+woIqEqet0+b3q3pOvzfwOh/RbxJfG2m/zGkTPPv1/xRVw
-	 bGd7GCX9Tt1KUtviYALYCbsK1wwVqZblDQ7cBA4YatpHeXp4w7FZlMqS1ORM/YNMK8A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="I/9XLx9T";
-	arc=none smtp.remote-ip=80.241.56.172
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.19
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797196427;
+	b=rEW7/OTqO//FNNE3WATtEznKzA70p6zkTum+ZSaQvnvmSldvV4m+os5wMNPK+5A6+liW
+	 O/W0vx3a98C6sPV7ihyEAmtj3jvvosyfoHJ+cfb/UtSAfy6uqcy//cuMPSf29U0AbDLBt
+	 8Li9I26WLgdKzAXhUsuAKHYxWpvRojB6w+KaUeMglYuRtNRc3z13HS5joSmS5IDSLvTUd
+	 Xu4mStkPmIQhANV39AcC4O6eiBFiL++NyL+JEh6LmvVyK/OmpwfdOW+u7iz5Oed3EJ35M
+	 /w7fn8t+P2mMrLlXQpbIelioFfpcOczJKpSPIUbOYJ4bX+ZDV8xRyo0sD8Pp7mR8YUw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797196427;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Q8pLVtMtZN7UI/b+QxXL00/A4V+KdZWyd4JrO0s+cys=;
+	b=1dUE2GGtnP0ED7R6HNqwYkDORzl9FBtvHcB/bXyQk6avygBjSE8Ls79Ik0ORgnkAh94W
+	 apwNmrFJLYm9Ynq1yxSXbd19H1lDqCQlw6lBOqdwY9EPoN6UUbQ4TQ10srVph7wcL10hY
+	 qdfs0+elmixPm8IuulRvR6QmhVVYe92JX50Sd898B/uGDABWTZTc9H5y9gnhwWtW7PiX9
+	 5kb2xrOkLrIQzodpoPyXyGAMC8W2IxT2F14ySjYGfc38Qpv6l7CBl3TOHaeOpdzdlDwx2
+	 DVtMxQUtICEgSZcecGjJTQiXZmvLbUX86d/Qt3EEe2iE/W9CNeFQWvXXdIWjEjfhZTQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redaril.me;
+	spf=pass smtp.mailfrom=redaril.me;
+	dkim=pass header.d=redaril.me header.i=@redaril.me header.a=rsa-sha256 header.s=zmail header.b=Un1pCxl9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.19
+Received: from sender-op-o19.zoho.eu (sender-op-o19.zoho.eu [136.143.169.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7383F606A31D;
-	Sun, 13 Dec 2026 21:12:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7383F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87D85606A31D;
+	Sun, 13 Dec 2026 21:13:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87D85606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redaril.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redaril.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=I/9XLx9T
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jnbcX30tlzMkyq;
-	Sun, 13 Dec 2026 22:12:44 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797196364;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TTUe2QqLJvVAzwAL+ZRXPnWKYi0FUlfWIYZ60Sc7EuY=;
-	b=I/9XLx9TDBjGdXpks7mMi1XAk/PBj4KepF3mvKt3C729FEE1gEL4ML9EgJUOnG4ZMihHVt
-	+XE84hDDLzzRaNoMo0q4CwyL5xMIi3TP5L1O2X1ke4hzDFCJ2Lb3HuE47Ckrf05R56p2zC
-	IMpiSNpecgLLqyjJrRmF5DZAVxu5cPeUzJibw3HBZ3HUMmJTFc1QYMnd5puD+ouQ8ZwWiE
-	zcu73rNHilRl+zPCEAJ/mXZhSx2EFb69pUrMLc5Q77KxXVH8x6ZETmOB0p8SvX8R7Xrwa0
-	lWm2vmCCUQbtCMDL0MMeGanXfp7hkr7lhiO38YzcV+DVB8FS6xfVfsmqt4UoUA==
-From: Oancea Catalin <john3@mailbox.org>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>
-Cc: Kan Liang <kan.liang@linux.intel.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ravi Bangoria <ravi.bangoria@amd.com>,
-	Dapeng Mi <dapeng1.mi@linux.intel.com>
-Subject: Re: [PATCH v6 0/5] perf/core: Throttle a group outside the PMU interrupt handler
-Date: Sun, 13 Dec 2026 23:12:41 +0200
-Message-ID: <20261213211241.67712-1-john3@mailbox.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208231707.58243-1-john3@mailbox.org>
-References: <20261208231707.58243-1-john3@mailbox.org>
+	dkim=pass (1024-bit key, unprotected) header.d=redaril.me header.i=@redaril.me header.a=rsa-sha256 header.s=zmail header.b=Un1pCxl9
+ARC-Seal: i=1; a=rsa-sha256; t=1797196397; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=FRQbiMioTZZm/LmX96fm1UZ0lIvo7Ta15rTI+9qLDi0hFuRXFZn98c0DaMntujhK2BQ55AnVzSoXHcIvgfiZwonkqxQcuI1tKhBVfd1YaEOZ1kHkXgZk/+YEq0PXUzoYFRJBzj7dMAvLkEyCKnX94NPfMvrgNYspN1SWe5mwEYQ=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1797196397; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=Q8pLVtMtZN7UI/b+QxXL00/A4V+KdZWyd4JrO0s+cys=; 
+	b=Z011tVb/v8V+ogArv1I64Od3Ko0wTheeR8Qq+Eqm2WQg+BUGvwfYRw3JKovZwf99DdMt2lJBzBwsz8NqoOmaHjno8BoNWZRVshHCgFuQK4UxpME/w5E69YKdLzM128diQYff3ewaPxakqA0CHH0gP3g8gY75WKARdl5c5d2UWb0=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=redaril.me;
+	spf=pass  smtp.mailfrom=fabio@redaril.me;
+	dmarc=pass header.from=<fabio@redaril.me>
+DKIM-Signature: a=rsa-sha256; b=Un1pCxl9IitP7TEClgcGTBJk34oaL/fivtVDNGcBjdfs7E3JLfOTXuqGxfnM5OlvyYtlELBbgd8+P9m3pqbDXmep6aNFSpkph+On7yizAWNlGJKnZU5Mh5ENkKiO31+vYKv/jc/C0aMcxuq6ZRfmx4Sp5ieBvFNrbQzYrruM++s=; c=relaxed/relaxed; s=zmail; d=redaril.me; v=1; bh=Q8pLVtMtZN7UI/b+QxXL00/A4V+KdZWyd4JrO0s+cys=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1797196395764596.739131831169;
+	Sun, 13 Dec 2026 22:13:15 +0100 (CET)
+Message-ID: <d157dd38-a3de-449d-9ee7-44f5f3aef597@redaril.me>
+Date: Sun, 13 Dec 2026 22:13:14 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,25 +58,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 0/3] Migrate the multiplexer subsystem to fwnode
+To: =?UTF-8?Q?Alvin_=C5=A0ipraga?= <alvin.sipraga@analog.com>,
+ Fabio Forni <development@redaril.me>
+Cc: Peter Rosin <peda@lysator.liu.se>, Linus Walleij <linusw@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jonathan Cameron <jic23@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+ linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org, xu.yang_2@nxp.com
+References: <20261128-mux_fwnode-v5-0-6689b52f3800@redaril.me>
+ <ax7mnet6cQsOLw0v@analog.com>
+Content-Language: en-US
+From: Fabio <fabio@redaril.me>
+In-Reply-To: <ax7mnet6cQsOLw0v@analog.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-MBO-RS-META: guudognmx4rosgh6osgts1eq9jyf1sys
-X-MBO-RS-ID: e7038625cc1969f099b
 
-On Wed, 9 Dec 2026 01:17:02 +0200, Oancea Catalin wrote:
-> Patch 5 is for the event which patch 2 stops at once. Stopped ahead
-> of its group, it counts less than its siblings, which is again what
-> Dapeng objected to. With a kernel cycles leader at a period of 2000
-> and one sample per tick, a counting cycles sibling counted 26.2
-> million in 10 seconds in the guest below and its leader 19.5 million.
+Hi Alvin!
 
-I will drop patch 5 in v7. It relies on the PMU restarting an event
-from inside its own overflow handler, and the review [1] questions
-that for the AMD handler without PerfMonV2 and for P6. So an event
-which overflows a second time before the irq_work has run will be
-stopped ahead of its group again, until the irq_work stops the rest.
+> Hi Fabio,
+> 
+> Sorry for ignoring your patches but I thought I had already reviewed
+> it. Checking again now I see that I didn't reply. But I think this is
+> good. You might need to resubmit if it doesn't apply though.
+> 
+> I sent another patch which could be better based on top of your changes,
+> as Linus points out:
+> 
+> https://lore.kernel.org/all/20261212-stub-devm_mux_state_get_from_np-v1-1-3e85df1e4b49@analog.com/
 
-v7 will also address the points raised on patch 2 [2].
+No worries, and thanks for mentioning my patch series.
 
-[1] https://lore.kernel.org/all/sashiko-outbox-257676@kernel.org/
-[2] https://lore.kernel.org/all/sashiko-outbox-257684@kernel.org/
+> On Sat, Nov 28, 2026 at 11:43:09AM +0100, Fabio Forni wrote:
+>> This patch migrates the multiplexer subsystem from using the of_*
+>> family of functions and structs, to the more generic fwnode framework.
+>>                                                                             
+>> It is a rebase of a single commit[1] contained in a old patch series[2]
+>> submitted by Xu Yang. The original commit plus follow-up comments were
+>> tested on kernel v6.12 on an arm64-based board, but this current rebase
+>> isn't tested yet.
+>>
+>> While at it, a use-after-free bug was fixed in mux_get(), as suggested by
+>> Alvin Šipraga.
+>>
+>> v5 is a rebase against most recent master branch, plus a resend, as v4 was
+>> neither acked not nacked.
+>>                                                                             
+>> Link: https://lore.kernel.org/all/20220823195429.1243516-3-xu.yang_2@nxp.com [1]
+>> Link: https://lore.kernel.org/all/20220823195429.1243516-1-xu.yang_2@nxp.com [2]
+>>
+>> Signed-off-by: Fabio Forni <development@redaril.me>
+> 
+> For the series:
+> 
+> Reviewed-by: Alvin Šipraga <alvin.sipraga@analog.com>
+
+Thank you for your review! I applied this patch series onto
+e1a93c191830 ("Merge tag 'bootconfig-fixes-v7.4-rc7' of git://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace")
+successfully, so I won't submit another revision for now.
+
+Fabio.
