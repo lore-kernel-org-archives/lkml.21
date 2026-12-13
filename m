@@ -1,54 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797200321;
-	b=MuHwoPvSSLtXe7wOaVoaOLNbQxt5d/HoyONaqXJk+c4dK4uLYtn6uMjk8hHn8FO38XLa
-	 1EurfULQyob0XOvHQ+z/sPnytsl+KIko1RRi64Fqymz47PzqsZKVtcD+IiDf5I1NUZ6mZ
-	 +FU5N+Sg4xBSZrSFz5zcOJ5s5tLbnv/rJxQ2CwRjGJM6jBiIVzlPmmjShtq05QAf96y3E
-	 0t/0meFPHDr1NCWwCaSMQY54c9i48ugkh6OibJqUDlvxgNn41z1EIqzDEdGHI6AH4PEIN
-	 j1L/Yeho2Qh2vr4ZqvCh8zMBUS+mt5+kbpO0uZ0RZx38eNHP6uDEzLii8w9LD/Nlp0A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797200321;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=9VpHa2HR+Au9Hpb6BfpYMp1rgkOvvNIoPET52Py6l7E=;
-	b=gKidDBGVbXMa1GXEiZOgN7LubA38pfVSBlxj2BLcY1xgUP82RSIhGQdfHQ5MpWnyBfpL
-	 xy+iuFHmiduVL0HyXcCR/mWeZaR5E+rwTu2w+6GZAhFDhdGyjSOXo/3Mqsz+sa2feKGEl
-	 Wv16y+7vwmbGpLlAaE4ymaM0KBMzx+7TZ8ogtyDWEuJKOGfYQ6D/mZU8OR8yfnbNHDJHA
-	 Q0uFuNQfQdSOvtiY1tsTM4x8Se45rvGhzj8c661Gx/NLljoXB2B21SWa9bf3r/e8RXjBe
-	 TwVWVlHrtLuo3zccL2mZ5R7ixt15Sn7R66zv45RxVgBQEpt8tXzOqcCCqonoFfPKuIQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.161.71
-Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797200484;
+	b=s3mkNkrlw/WDR3rlEfx9K9zJyuqRBZ+vxrv1Of8jeqbMUR8XeIaZiNdyWU5JPIVQH8mE
+	 n1UAGg/qJGlwTSYodULLo0IkWxu/as2Mtz9nk/dt/uBBSuVxCrfi3FdxxurrRJhrfU1Zj
+	 04vKtA0SWxXg7Do/bt4ltvYjBd1OB8JK56SuP/JmL7whCqEAQT4akL1u1obp4FoITkuid
+	 mZDR3PEryNb64zWTP1XoQwEQTshB17hcw7jeGcBdXbHVfeLQsg3y2UJa5sTaIs83CoITn
+	 cZTGlpdh5q/aZLWXYZznkhL7m/BMkVBWzm+2j7zq7bPovXBA8Sh7NZfr344tgO/JZkw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797200484;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=W2yZ4DYYj4dBxyXwnTYnOYZd0eX1SBkZ3j0ic8r60GI=;
+	b=YHmAcoUopSTLjnHoCVomiQYxwb9q/AC8+oNW1hNg6DURIPnh0Z4WCJpEmDhvjT7zGzuV
+	 a90qbNOSf2l0eB4vpK46Ggmvtv+CWht0ZQ5jcLKeI4OuFCSL+nBk+grO+kAluzMvGiNLw
+	 vIqtDXJrYYCg7MBH4hV0U0U8PzLAnJLPsnVYg7GnBib8oXCHY5JqgExKBGH9YxVr4n0a9
+	 kYTl3GO0t7xnAP3JwaYqI02g2r9tlmeCpa/VUD1ZX8UEJhyk98bKB1XnS0VXY5rPc+GcY
+	 kMdpUlkDixxubrl/nxc97AllpNipAZVzNd3IZubfwyduzFUr77ESpzF81diCl4ujEXQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BLizT1N6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8998606A338;
+	Sun, 13 Dec 2026 22:21:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BLizT1N6
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797200484;
+	b=PVEi/IMpUQjDA/nRBr5NiyY/M73UD80uORmsyesekLDJ8r5hx1qNYcibf0BxHaB72+zn
+	 tEnzL+tnOSnLvMfIleQZDxQhBlyLYkzM1KHLgKwIrfLATfqOZNHjapDuG3cPjrlUaK3KG
+	 gwd0oXfZS1435NLM7aO6PizQ4HByNJurjM1AUVf1Jop2U3CZ1jbK/EPAIoJbNNbAAXG1f
+	 JF1LSscWCNKq8Id4R1xAf22f3aTBLBDIMdDsHmM6fQhKxlYR7pxxwZq1DFGik33GS830i
+	 Tuw5AQq8nj0V7PQPUgX75v4BBp+AXLu5WkFvWu41uVIoHqaHH+IndjMbCFfK+/nNuyg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797200484;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=W2yZ4DYYj4dBxyXwnTYnOYZd0eX1SBkZ3j0ic8r60GI=;
+	b=DlWoB+ROpI8L6sUCYHf4QQWRvtmJlnkao2q3IQmeLfGq1FqF5Wf9orRQemnXZtYOK84n
+	 lwUtW5RpItISsHTJl1RCmY3mFn3oGPemvD1f9zhS0CHpY3dsR+Ko4YNMl6o53hWsrz8bx
+	 qUQ3K0kOCxdNyVHo3x3gO4+drjbsTDDvBeJ8o/SoI21cOKPwMfkZU3SpmG9J17COCe7rB
+	 7pllyXOJ4/rdbVZj+qTE8Lx0yrIyIoy5LhdUALtNxFcxTmYJxOPsXkrVc07k8XV8WEzOG
+	 GoMMzY5sKB/wz/I92F0UqXqD554ff+Slx0LxTFulrvdEqY9hhnSqyGV4yrj7z1ymKjw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ED14606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:18:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ED14606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-6f4d828b9eeso1665060eaf.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:18:41 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797200320; x=1797805120;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9VpHa2HR+Au9Hpb6BfpYMp1rgkOvvNIoPET52Py6l7E=;
-        b=hVUvy0P0fv8Azfi+iP0gLNierz7WQrBVCaqwWuOJYhV6zbZxk+e0EOUM7N3Q7z4gq3
-         5sGT7/1q3YyUmsSAQ0+damIp/XVjuX/L8/vib+2KW7MN39I5nXyVHHl7FCbgnenLh2A0
-         THmunmpZxCW6nj1bSeJARcJfBBS+tiG8f66vHQLWt3LOF+hEzpdRPQ3unIr/ahbSKCPy
-         NS2nP+tFBsDsMQ9+A1XrsA369iVGu3FB59Lu+NIxJLPqweNqJTgvbz/mkbcrXQVIiQZS
-         INfr9kfUUipkfa/AlUWy9bOWBc7jND8blF76KwzFP6IkifYkQNI8Os62Bek7HwZV3l15
-         YtXg==
-X-Forwarded-Encrypted: i=1; AL+hErESHLuZTpgaUmoeuYfd9lhoN0Qa8TL/66OBUkcjaJLFT5k6rB5H4pC2BjgBFjOZUUde2psPiPvTCO/wSow=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+3QS/jogVp9058gNO8zgQnl/v5D8hGP+QtzLGjvZ71ZQOD1GAv
-	AL/tqY70r4LoimkDfmYSpLEpZ2hJ8cUqmvQjFlpPWWj6tqh0l43hHMc86ByyMNbK9cAiX5DdDRe
-	5q+z+0/vFF893bbZ8L7TMIhOOgidaIjWSJe8y/JbvrTVW2JqiT9brl85qJvE=
+	by smtp.kernel.org (Postfix) with ESMTPS id C26ED1F00936;
+	Sun, 13 Dec 2026 22:21:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797200484;
+	bh=W2yZ4DYYj4dBxyXwnTYnOYZd0eX1SBkZ3j0ic8r60GI=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=BLizT1N6UZPn9V0nWqJ0Tdj3Pluh5FajNbr6H1AqZ6gDQNcXjhwAH2B8yJniB6uL3
+	 Zf6KKLL6/HLu6yWsMU04OnqxdF7oqic8FLTXzrrfKzC7ADNeQYBun7DoZ+ZFaSARJk
+	 FbIaYYDiXcfnstYILAFvJTzzzdCCI7KlIe7fbZD85tJEveYxTFzP3cnMhDZ/ynsWTe
+	 Xd1j88giZOSb7arXnlbu7z8L9ycIGspPr6oLJQAXApnhrThO3PiVlOJNIUuUQnxKkM
+	 zeQM13n6kNMjUkQh/9uKujH3sYOAa6+BoHqv7tG2IneHRz6TQx/JdkxgdB2g/A0tz5
+	 jMfgu5K9T5G7A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 236BE5371C;
+	Sun, 13 Dec 2026 22:21:22 +0000 (UTC)
+From: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>
+Subject: [PATCH v8 0/7] clk: Add the Siflower SF19A2890 clock manager and
+ peripheral clock and reset managers
+Date: Sun, 13 Dec 2026 17:21:17 -0500
+Message-Id: <20261213-sf19a2890-sysm-v8-0-7a111a28557f@telaak.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,301 +84,275 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:1386:b0:71b:cf3b:b029 with SMTP id
- 006d021491bc7-71c5fbf0a46mr5311466eaf.33.1797200320397; Sun, 13 Dec 2026
- 14:18:40 -0800 (PST)
-Date: Sun, 13 Dec 2026 14:18:40 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b1f19c0.77af066b.f53e0.01ba.GAE@google.com>
-Subject: [syzbot] [usb?] KASAN: slab-use-after-free Read in composite_setup
-From: syzbot <syzbot+87802e8946bb3ca6c325@syzkaller.appspotmail.com>
-To: balbi@ti.com, bigeasy@linutronix.de, gregkh@linuxfoundation.org, 
-	igor.skalkin@oss.qualcomm.com, linux-kernel@vger.kernel.org, 
-	linux-usb@vger.kernel.org, misha.zubenko.01@yandex.ru, nkapron@google.com, 
-	stern@rowland.harvard.edu, syzkaller-bugs@googlegroups.com, 
-	wangjinchao600@gmail.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/2XQSU4DMRAF0KtEXmPkKo/NinsgFh7KpBkSaHcso
+ ih3xx1AafDyW/V+WXVihaaRCrvbnNhEdSzjfteCu9mwuPW7J+JjapmhQAMgkJcMg0c3CF6O5Y3
+ 7CDnEgJCSZg29T5THz0vhw+N3LofwTHFeWn4mJvo4tE3zdWw7lnk/HS/fqLC8/m5U/zdW4IJ7l
+ X0UNmWH8n6mV+9fbhNVtnRVXHmAzmPzCXMMFiWpDJ2Xa286L5sPwoZonZTe2c6rlcfuYlUtPmS
+ CqAZNSJ3Xay87r5tXwSvlRQpgU+fN2uvOm+bBgbM6gjAOO2+vHkF03javvTQiJe/E8Pd+5/P5C
+ 0mtiptUAgAA
+X-Change-ID: 20261102-sf19a2890-sysm-ac1fbcb21dd5
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ Chuanhong Guo <gch981213@gmail.com>, Yao Zi <me@ziyao.cc>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ linux-mips@vger.kernel.org, linux-clk@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Brian Masney <masneyb@kernel.org>, Joseph Telaak <joseph@telaak.dev>, 
+ Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797200481; l=12863;
+ i=joseph@telaak.dev; s=20261104; h=from:subject:message-id;
+ bh=9N5ogX6qTF6lsPOW50RVzuCE+u54uNTt/FV2Zu8SSFs=;
+ b=fiFmDIUj69Ug2ytq1ONYHbSl2KThhaOkSuedos2O7FHuq+jJ/lrQVafpfsLBazzmYZ246evBB
+ HWo7HqUYdxuBzvSnNg15rGlorehIS+orj5KP6dfxjIGySR8hFTSjrSL
+X-Developer-Key: i=joseph@telaak.dev; a=ed25519;
+ pk=oQI+UfddlZ0wK2ac4WKOGNjUl1ZEN8j9ZVFSqEDoNP0=
+X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
+ auth_id=1404
+X-Original-From: Joseph Telaak <joseph@telaak.dev>
+Reply-To: joseph@telaak.dev
 
-Hello,
+The Siflower SF19A2890, a MIPS SoC for home routers, has a clock manager
+with its PLLs and the muxes and dividers that feed the CPU, the buses
+and the peripherals, and for each peripheral block a small clock and
+reset manager with its gates, its resets and a bus output enable. This
+series adds bindings and drivers for both. The peripheral managers'
+resets have a reset driver of their own, which binds to an auxiliary
+device that their clock driver creates.
 
-syzbot found the following issue on:
+The drivers are based on Chuanhong Guo's, from his SF19A2890 branch [1].
+The peripheral managers' binding is rewritten: Chuanhong's described
+every block with one compatible and its bit layout in properties
+(siflower,valid-gates, siflower,reset-masks and so on); here each block
+has its own compatible and the layouts are tables in the drivers. Clock
+N of a block is its input clock N, gated.
 
-HEAD commit:    c7e6e95444f8 Merge tag 'ksmbd-for-7.4-rc7' of git://git.ke..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=120f0bea580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=7bf37511ce654f4a
-dashboard link: https://syzkaller.appspot.com/bug?extid=87802e8946bb3ca6c325
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=15045e23580000
+Following Conor's review of Chuanhong's SF21 clock binding, the header
+has no count at its end.
 
-The issue was bisected by AI to:
+The GIC timer runs from the CPU clock and probes before the platform
+bus, so the clock manager registers that clock and its PLLs from
+CLK_OF_DECLARE_DRIVER and the other clocks from a platform driver.
 
-commit 88af8bbe4ef781031ad3370847553f3b42ba0076
-Author: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Date:   Sun Dec 23 20:10:24 2012 +0000
+Patch 1 is Brian's clk core change for that split, carried as he posted
+it: a consumer that finds a clk_hw before its registration has finished
+now gets -EPROBE_DEFER instead of a NULL clk_core, and
+of_clk_hw_onecell_get() reads the table with READ_ONCE(), which patch 4
+pairs with WRITE_ONCE(). Patch 2 makes a clk_hw forget its clk_core when
+it is unregistered, so that such a consumer gets -EPROBE_DEFER then too,
+instead of a freed clk_core.
 
-    usb: gadget: the start of the configfs interface
+The drivers depend on MACH_SIFLOWER_MIPS, which is in mips-next [2].
+Until it reaches mainline they build with COMPILE_TEST.
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=43554a52-8786-49c2-8d21-a1466de47fca
+Tested on a GL.iNet GL-SFT1200: the rates in clk_summary match the
+vendor firmware's (CMN PLL 1.5 GHz, buses 300, 300 and 375 MHz, PBUS
+100 MHz, UART 125 MHz, GMAC reference 125 MHz, USB PHY reference
+50 MHz), and the CPU clock reads 800 MHz, the rate the GIC timer was
+checked at against a reference clock with the MIPS series; the console,
+DDR and buses survive the unused clock sweep; the UART, SPI NAND, I2C,
+GPIO, GMAC, USB and watchdog drivers probe with these clocks and resets;
+and the I2C controller works again after an unbind and bind, which
+cycles its reset. v4 was booted again on the same board: the GIC timer
+runs from the early CPU clock (0.02 s off the host over 292 s), the
+other clocks come from the platform driver at the same rates, with no
+orphans or deferred devices, and the same drivers probe.
+v5 was booted on the same board too: each of the twelve peripheral
+clock and reset managers binds and gets a reset device of its own, which
+the new reset driver serves, at the same rates and with no orphans or
+deferred devices, and an I2C unbind and bind asserts and releases its
+reset bit.
+v7 was booted on the same board with the other SF19A2890 series: no
+orphans or deferred devices, and the GMAC, the switch, the USB
+controller with a device enumerated and the USB PHY probe and come out
+of reset through the shared regmap. None of the 18 muxdivs has
+MUXDIV_USE_NCO set. Gating usb_axim while the USB device re-enumerates
+stalls the CPUs and hangs the SoC, which is why it stays critical.
+v8 was booted on the same board too, with the same rates and no orphans
+or deferred devices; all twelve reset devices bind, and the I2C reset
+cycles through regmap_assign_bits(). Read at the U-Boot prompt, the
+reset register of every peripheral manager is 0, so no reset is left
+partly asserted at boot.
 
-AI-generated root cause summary:
-In the USB gadget configfs driver, usb_string_copy() allocates 127-byte
-(kmalloc-128) buffers for language/configuration strings (manufacturer, product,
-serialnumber, configuration), and configfs_composite_bind() attaches them via
-usb_gstrings_attach(), which stores raw char * pointers in cdev->gstrings
-without copying the string data or taking configfs item references. Because
-gadget_language_drop() and gadget_config_name_strings_drop() allow userspace to
-remove these configfs directories while the gadget is bound,
-gadget_language_attr_release() and gadget_config_name_attr_release() kfree() the
-string buffers without synchronizing with or detaching them from cdev->gstrings.
-Subsequent USB string descriptor requests via configfs_composite_setup() ->
-composite_setup() -> get_string() -> usb_gadget_get_string() pass the dangling
-s->s pointer to strlen(), causing a slab-use-after-free.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=87802e8946bb3ca6c325
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+87802e8946bb3ca6c325@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 88af8bbe4ef7 ("usb: gadget: the start of the configfs interface")
-
-==================================================================
-BUG: KASAN: slab-use-after-free in strlen+0x85/0xa0 lib/string.c:402
-Read of size 1 at addr ffff888022bfc200 by task syz-executor335/6033
-
-CPU: 1 UID: 0 PID: 6033 Comm: syz-executor335 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <IRQ>
- __dump_stack lib/dump_stack.c:94 [inline]
- dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
- print_address_description mm/kasan/report.c:378 [inline]
- print_report+0x13d/0x4b0 mm/kasan/report.c:482
- kasan_report+0xdf/0x1c0 mm/kasan/report.c:595
- strlen+0x85/0xa0 lib/string.c:402
- __fortify_strlen include/linux/fortify-string.h:218 [inline]
- usb_gadget_get_string+0x10c/0x380 drivers/usb/gadget/usbstring.c:58
- lookup_string drivers/usb/gadget/composite.c:1238 [inline]
- get_string drivers/usb/gadget/composite.c:1315 [inline]
- composite_setup+0x5f90/0x9290 drivers/usb/gadget/composite.c:1846
- configfs_composite_setup+0xfb/0x130 drivers/usb/gadget/configfs.c:1878
- dummy_timer+0x20a0/0x3840 drivers/usb/gadget/udc/dummy_hcd.c:1983
- __run_hrtimer kernel/time/hrtimer.c:2079 [inline]
- __hrtimer_run_queues+0x448/0x9a0 kernel/time/hrtimer.c:2136
- hrtimer_run_softirq+0x1ca/0x360 kernel/time/hrtimer.c:2153
- handle_softirqs+0x216/0xa20 kernel/softirq.c:669
- __do_softirq kernel/softirq.c:703 [inline]
- invoke_softirq kernel/softirq.c:542 [inline]
- __irq_exit_rcu+0x178/0x220 kernel/softirq.c:786
- irq_exit_rcu+0x9/0x30 kernel/softirq.c:809
- instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1062 [inline]
- sysvec_apic_timer_interrupt+0xa3/0xc0 arch/x86/kernel/apic/apic.c:1062
- </IRQ>
- <TASK>
- asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
-RIP: 0010:__raw_spin_unlock_irqrestore include/linux/spinlock_api_smp.h:211 [inline]
-RIP: 0010:_raw_spin_unlock_irqrestore+0x31/0x80 kernel/locking/spinlock.c:221
-Code: f5 53 48 8b 74 24 10 48 89 fb 48 83 c7 18 e8 a6 c7 f0 f5 48 89 df e8 2e 1e f1 f5 f7 c5 00 02 00 00 75 23 9c 58 f6 c4 02 75 37 <bf> 01 00 00 00 e8 45 d1 df f5 65 48 83 3d e4 38 c4 09 00 74 16 5b
-RSP: 0018:ffffc9000387f8f0 EFLAGS: 00000246
-RAX: 0000000000000002 RBX: ffff88802a5f0000 RCX: 0000000000000000
-RDX: 0000000000000001 RSI: ffffffff8e630d78 RDI: ffffffff8c836b80
-RBP: 0000000000000246 R08: 0000000000000001 R09: 0000000000000000
-R10: 0000000000000001 R11: 0000000000000000 R12: 0000000080000000
-R13: ffff88802b650480 R14: 0000000000000000 R15: ffff88802b650400
- spin_unlock_irqrestore include/linux/spinlock.h:425 [inline]
- dummy_urb_enqueue+0x56c/0x8b0 drivers/usb/gadget/udc/dummy_hcd.c:1369
- usb_hcd_submit_urb+0x268/0x2140 drivers/usb/core/hcd.c:1542
- usb_submit_urb+0x827/0x19b0 drivers/usb/core/urb.c:594
- usbfs_start_wait_urb+0x127/0x3d0 drivers/usb/core/devio.c:1149
- do_proc_control+0xa66/0xe50 drivers/usb/core/devio.c:1223
- proc_control drivers/usb/core/devio.c:1280 [inline]
- usbdev_do_ioctl drivers/usb/core/devio.c:2648 [inline]
- usbdev_ioctl+0x2941/0x3b40 drivers/usb/core/devio.c:2829
- vfs_ioctl fs/ioctl.c:52 [inline]
- __do_sys_ioctl fs/ioctl.c:598 [inline]
- __se_sys_ioctl fs/ioctl.c:584 [inline]
- __x64_sys_ioctl+0x18e/0x210 fs/ioctl.c:584
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7fd8149f7aab
-Code: 00 48 89 44 24 18 31 c0 48 8d 44 24 60 c7 04 24 10 00 00 00 48 89 44 24 08 48 8d 44 24 20 48 89 44 24 10 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1c 48 8b 44 24 18 64 48 2b 04 25 28 00 00
-RSP: 002b:00007fff057b6420 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
-RAX: ffffffffffffffda RBX: 0000000000000003 RCX: 00007fd8149f7aab
-RDX: 00007fff057b6690 RSI: 00000000c0185500 RDI: 0000000000000003
-RBP: 00000000c0185500 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 00007fff057b6690
-R13: 00007fff057b66d0 R14: 0000000000000003 R15: 0000000000000003
- </TASK>
-
-Allocated by task 6033:
- kasan_save_stack+0x30/0x50 mm/kasan/common.c:57
- kasan_save_track+0x14/0x40 mm/kasan/common.c:79
- poison_kmalloc_redzone mm/kasan/common.c:412 [inline]
- __kasan_kmalloc+0xaa/0xb0 mm/kasan/common.c:429
- kasan_kmalloc include/linux/kasan.h:267 [inline]
- __kmalloc_cache_noprof+0x2f8/0x6d0 mm/slub.c:5680
- _kmalloc_noprof include/linux/slab.h:991 [inline]
- _kzalloc_noprof include/linux/slab.h:1312 [inline]
- usb_string_copy+0x14b/0x1b0 drivers/usb/gadget/configfs.c:128
- gadget_language_manufacturer_store+0x22/0x60 drivers/usb/gadget/configfs.c:779
- flush_write_buffer fs/configfs/file.c:207 [inline]
- configfs_write_iter+0x302/0x4e0 fs/configfs/file.c:229
- new_sync_write fs/read_write.c:575 [inline]
- vfs_write+0x6af/0x1040 fs/read_write.c:667
- ksys_write+0x12a/0x250 fs/read_write.c:719
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Freed by task 6033:
- kasan_save_stack+0x30/0x50 mm/kasan/common.c:57
- kasan_save_track+0x14/0x40 mm/kasan/common.c:79
- kasan_save_free_info+0x3b/0x60 mm/kasan/generic.c:599
- poison_slab_object mm/kasan/common.c:267 [inline]
- __kasan_slab_free+0x73/0x90 mm/kasan/common.c:299
- kasan_slab_free include/linux/kasan.h:239 [inline]
- slab_free_hook mm/slub.c:2780 [inline]
- slab_free mm/slub.c:6637 [inline]
- kfree+0x22d/0x6d0 mm/slub.c:6930
- gadget_language_attr_release+0x42/0x220 drivers/usb/gadget/configfs.c:794
- config_item_cleanup+0x146/0x240 fs/configfs/item.c:128
- config_item_release fs/configfs/item.c:137 [inline]
- kref_put include/linux/kref.h:65 [inline]
- config_item_put fs/configfs/item.c:149 [inline]
- config_item_put+0x93/0xb0 fs/configfs/item.c:146
- configfs_rmdir+0x5e3/0x950 fs/configfs/dir.c:1580
- vfs_rmdir fs/namei.c:5533 [inline]
- vfs_rmdir+0x328/0x8e0 fs/namei.c:5506
- filename_rmdir+0x31a/0x610 fs/namei.c:5590
- __do_sys_rmdir fs/namei.c:5613 [inline]
- __se_sys_rmdir fs/namei.c:5610 [inline]
- __x64_sys_rmdir+0x46/0x70 fs/namei.c:5610
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-The buggy address belongs to the object at ffff888022bfc200
- which belongs to the cache kmalloc-128 of size 128
-The buggy address is located 0 bytes inside of
- freed 128-byte region [ffff888022bfc200, ffff888022bfc280)
-
-The buggy address belongs to the physical page:
-page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x22bfc
-flags: 0xfff00000000000(node=0|zone=1|lastcpupid=0x7ff)
-page_type: f5(slab)
-raw: 00fff00000000000 ffff88813ff11a00 dead000000000100 dead000000000122
-raw: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
-page dumped because: kasan: bad access detected
-page_owner tracks the page as allocated
-page last allocated via order 0, migratetype Unmovable, gfp_mask 0xd2cc0(GFP_KERNEL|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 65, tgid 65 (kworker/u8:4), ts 4199934943
- set_page_owner include/linux/page_owner.h:33 [inline]
- post_alloc_hook+0xfd/0x120 mm/page_alloc.c:1873
- prep_new_page mm/page_alloc.c:1881 [inline]
- get_page_from_freelist+0xdae/0x2c80 mm/page_alloc.c:3963
- __alloc_frozen_pages_noprof+0x2ad/0x31e0 mm/page_alloc.c:5505
- alloc_slab_page mm/slub.c:3384 [inline]
- allocate_slab mm/slub.c:3499 [inline]
- new_slab+0xb1/0x6d0 mm/slub.c:3550
- refill_objects+0xe3/0x410 mm/slub.c:7554
- refill_sheaf mm/slub.c:2917 [inline]
- __pcs_replace_empty_main+0x35e/0x650 mm/slub.c:4811
- alloc_from_pcs mm/slub.c:4887 [inline]
- slab_alloc_node mm/slub.c:5021 [inline]
- __do_kmalloc_node mm/slub.c:5530 [inline]
- __kmalloc_noprof+0x677/0x840 mm/slub.c:5556
- _kmalloc_noprof include/linux/slab.h:995 [inline]
- _kzalloc_noprof include/linux/slab.h:1312 [inline]
- lsm_blob_alloc+0x68/0x90 security/security.c:219
- lsm_task_alloc security/security.c:271 [inline]
- security_task_alloc+0x2a/0x260 security/security.c:2815
- copy_process+0x2cdf/0x8700 kernel/fork.c:2296
- kernel_clone+0x176/0x9d0 kernel/fork.c:2801
- user_mode_thread+0xd1/0x120 kernel/fork.c:2878
- call_usermodehelper_exec_work kernel/umh.c:169 [inline]
- call_usermodehelper_exec_work+0xcb/0x180 kernel/umh.c:155
- process_one_work+0xaeb/0x1b40 kernel/workqueue.c:3512
- process_scheduled_works kernel/workqueue.c:3595 [inline]
- worker_thread+0x5ef/0xe50 kernel/workqueue.c:3676
- kthread+0x373/0x450 kernel/kthread.c:436
-page last free pid 65 tgid 65 ts 4199849395 stack trace:
- reset_page_owner include/linux/page_owner.h:26 [inline]
- __free_pages_prepare mm/page_alloc.c:1415 [inline]
- __free_frozen_pages+0x7b1/0x10f0 mm/page_alloc.c:2971
- __kasan_populate_vmalloc_do mm/kasan/shadow.c:393 [inline]
- __kasan_populate_vmalloc+0x1ea/0x210 mm/kasan/shadow.c:424
- kasan_populate_vmalloc include/linux/kasan.h:587 [inline]
- alloc_vmap_area+0x963/0x2bc0 mm/vmalloc.c:2154
- __get_vm_area_node+0x1ed/0x350 mm/vmalloc.c:3289
- __vmalloc_node_range_noprof+0x2ad/0x1440 mm/vmalloc.c:4120
- __vmalloc_node_noprof+0xad/0xf0 mm/vmalloc.c:4221
- alloc_thread_stack_node kernel/fork.c:359 [inline]
- dup_task_struct kernel/fork.c:915 [inline]
- copy_process+0x80b/0x8700 kernel/fork.c:2134
- kernel_clone+0x176/0x9d0 kernel/fork.c:2801
- user_mode_thread+0xd1/0x120 kernel/fork.c:2878
- call_usermodehelper_exec_work kernel/umh.c:169 [inline]
- call_usermodehelper_exec_work+0xcb/0x180 kernel/umh.c:155
- process_one_work+0xaeb/0x1b40 kernel/workqueue.c:3512
- process_scheduled_works kernel/workqueue.c:3595 [inline]
- worker_thread+0x5ef/0xe50 kernel/workqueue.c:3676
- kthread+0x373/0x450 kernel/kthread.c:436
- ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
-Memory state around the buggy address:
- ffff888022bfc100: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
- ffff888022bfc180: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
->ffff888022bfc200: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-                   ^
- ffff888022bfc280: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
- ffff888022bfc300: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-==================================================================
-----------------
-Code disassembly (best guess):
-   0:	f5                   	cmc
-   1:	53                   	push   %rbx
-   2:	48 8b 74 24 10       	mov    0x10(%rsp),%rsi
-   7:	48 89 fb             	mov    %rdi,%rbx
-   a:	48 83 c7 18          	add    $0x18,%rdi
-   e:	e8 a6 c7 f0 f5       	call   0xf5f0c7b9
-  13:	48 89 df             	mov    %rbx,%rdi
-  16:	e8 2e 1e f1 f5       	call   0xf5f11e49
-  1b:	f7 c5 00 02 00 00    	test   $0x200,%ebp
-  21:	75 23                	jne    0x46
-  23:	9c                   	pushf
-  24:	58                   	pop    %rax
-  25:	f6 c4 02             	test   $0x2,%ah
-  28:	75 37                	jne    0x61
-* 2a:	bf 01 00 00 00       	mov    $0x1,%edi <-- trapping instruction
-  2f:	e8 45 d1 df f5       	call   0xf5dfd179
-  34:	65 48 83 3d e4 38 c4 	cmpq   $0x0,%gs:0x9c438e4(%rip)        # 0x9c43921
-  3b:	09 00
-  3d:	74 16                	je     0x55
-  3f:	5b                   	pop    %rbx
-
+[1] https://github.com/981213/linux/commits/siflower-7.1
+[2] https://git.kernel.org/pub/scm/linux/kernel/git/mips/linux.git/commit/?h=mips-next&id=efd967006189
 
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+Changes in v8:
+- Patches 3 to 7 were patches 2 to 6 in v7.
+- Patch 2 (new): clear hw->core when a clock is unregistered, under
+  clk_prepare_lock(), where patch 1 reads it (Sashiko).
+- Patch 4: make the CPU clock critical (Sashiko).
+- Patch 4: pick a muxdiv's divider within the request's min_rate and
+  max_rate, and the one whose rate is closest to the request (Sashiko).
+- Patch 4: register the clocks at probe with clk_hw_register() instead
+  of devm_clk_hw_register(), so that a failed probe leaves the clocks
+  already registered in place instead of unregistering clocks that are
+  critical or in use (Sashiko).
+- Patch 7: update the reset bits with regmap_assign_bits(), and report a
+  reset as asserted only when all of its bits are set, with
+  regmap_test_bits() (Philipp).
+- Say MACH_SIFLOWER_MIPS is in mips-next.
+- Link to v7: https://patch.msgid.link/20261210-sf19a2890-sysm-v7-0-5a360dda8091@telaak.dev
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+Changes in v7:
+- Drop v6's patch 1, MACH_SIFLOWER_MIPS, so that only the MIPS series
+  carries it (Thomas).
+- Patch 1 (new): Brian's "clk: Allow handing out a clk_hw before
+  registration is complete", tested on the board with this series and
+  carried as he posted it, except that it no longer sets clk->dev, which
+  clk-next has since removed.
+- Patch 3: put the clocks registered at probe in the provider data and
+  take them out again with WRITE_ONCE(), paired with patch 1's
+  READ_ONCE() (Brian).
+- Patch 3: say why the bus and DDR PHY clocks are critical, that a rate
+  request keeps a muxdiv's parent and only picks a divider, and why
+  set_parent leaves MUXDIV_USE_NCO alone: no muxdiv of the board uses
+  it, and the driver supports only the ratio divider (Brian).
+- Patch 3: drop CLK_SET_RATE_NO_REPARENT from the CPU clock, which had
+  no effect (Brian).
+- Patch 3: keep the muxdivs' own ops rather than
+  clk_hw_register_composite_pdata(). A composite clock is allocated and
+  registered in one call, so it cannot be put in the provider data
+  before it registers, which its orphans in the peripheral managers need
+  (Brian).
+- Patch 5: say why usb_axim is critical, measured on the board, and that
+  it can stop being critical once the dwc2 binding takes the clock
+  (Brian).
+- Patch 5: keep the mask of the block's gates and test it when the bus
+  output goes off, instead of clearing other bits at probe (Brian).
+- Patches 5 and 6: the clock driver creates an MMIO regmap, and the
+  reset driver gets it with dev_get_regmap() instead of the mapped
+  registers as platform data (Brian). Philipp's Reviewed-by on v6's
+  reset driver is not added, since the driver changed.
+- Link to v6: https://patch.msgid.link/20261125-sf19a2890-sysm-v6-0-181875c10682@telaak.dev
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+Changes in v6:
+- Patch 1: move the kmalloc.h override to the MIPS series, as a patch of
+  its own, and say in the help what the kernel leaves out (Brian).
+- Patch 3: put each clock registered at probe in the provider data
+  before registering it, so that its orphans find it as it registers
+  (Brian, Sashiko).
+- Patches 3, 5 and 6: add blank lines before returns (Brian).
+- Patch 5: prefix the gate names with gate_, so that names like gpio and
+  wdt cannot collide with another provider's clocks (Brian).
+- Patch 5: order the declarations in probe longest first, put each gate
+  in the provider data before registering it, and suppress the bind
+  attributes, as patch 3 does (Brian).
+- Patches 5 and 6: allocate with devm_kzalloc_flex(), devm_kzalloc_objs()
+  and devm_kzalloc_obj() (Philipp).
+- Patch 6: move the comment on the reset masks that cover several bits
+  to the masks field (Philipp).
+- Patch 6: depend on OF, since the driver only matches by its parent's
+  OF node (Sashiko, kernel test robot).
+- Link to v5: https://patch.msgid.link/20261123-sf19a2890-sysm-v5-0-4ba44a0db17d@telaak.dev
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+Changes in v5:
+- Patches 2 to 5 were patches 1 to 4 in v4.
+- Patch 1 (new): add MACH_SIFLOWER_MIPS, patch 2 of the MIPS series
+  without its MAINTAINERS line, for an immutable branch between the clk
+  and MIPS trees (Brian, Sashiko).
+- Patches 3 and 5: make myself the author, with Chuanhong's
+  Co-developed-by and Signed-off-by and a Link to his commit, in place of
+  the lists of my changes (Brian).
+- Patch 3: hand out each clock registered at probe as soon as it is
+  registered, and leave the orphans to the clock framework (Brian,
+  Sashiko).
+- Patch 5: describe the driver at a higher level in the commit message
+  (Brian).
+- Patch 5: move the resets to a reset driver, patch 6, which binds to an
+  auxiliary device that the clock driver creates; drop Philipp's
+  Reviewed-by, since the reset code moved (Brian).
+- Link to v4: https://patch.msgid.link/20261122-sf19a2890-sysm-v4-0-bbfe1c495e2e@telaak.dev
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
+Changes in v4:
+- Patch 2: register only the CPU clock and the PLLs it may run from
+  early, from CLK_OF_DECLARE_DRIVER, and the other clocks from a
+  platform driver (Brian).
+- Patch 2: compute the PLL rate with div_u64() on the parent rate,
+  without first dividing it by refdiv (Brian).
+- Patch 2: map the mux values with a table and clk_mux_val_to_index()
+  and clk_mux_index_to_val(); a value outside the table now leaves the
+  clock an orphan instead of reading as the 40 MHz oscillator (Brian).
+- Patch 2: change only the source field when setting a mux parent,
+  keeping MUXDIV_USE_NCO (Brian).
+- Patch 2: drop CLK_SET_RATE_PARENT from the CPU clock, which had no
+  effect: the PLLs cannot change rate (Brian).
+- Patch 2: join lines that fit and add blank lines (Brian).
+- Link to v3: https://patch.msgid.link/20261116-sf19a2890-sysm-v3-0-b07bc7833a87@telaak.dev
 
-If you want to undo deduplication, reply with:
-#syz undup
+Changes in v3:
+- Patches 1 and 2: name the NPU clock CLK_MUXDIV_NPU_PE, without the _CLK
+  suffix that no other clock has (Brian).
+- Patch 3: add Conor's Ack.
+- Patch 4: take the spinlock with guard(spinlock_irqsave) (Philipp).
+- Patch 4: explain each multi-bit reset group in the commit message, not
+  just the GMAC's (Philipp).
+- Patch 4: add Philipp's Reviewed-by.
+- Link to v2: https://patch.msgid.link/20261111-sf19a2890-sysm-v2-0-d2fcb723e4f1@telaak.dev
+
+Changes in v2:
+- Write my notes on Chuanhong's patches as lists, with Co-developed-by.
+- Use GPL-2.0-only, not the deprecated GPL-2.0 identifier, in the clock
+  header's SPDX line.
+- Add a MAINTAINERS entry for the drivers, their bindings and the
+  headers, with an F: line per driver, since drivers/clk/siflower/ will
+  also hold the SF21 drivers.
+- Include <linux/device-id/of.h> instead of <linux/mod_devicetable.h>
+  (Uwe).
+- Word the error messages the same way, and use the current SPDX
+  identifiers in the new files.
+- Explain in the commit message why some resets cover more than one bit
+  (Philipp, Chuanhong).
+- Patch 1: add Conor's Ack.
+- Patch 2: with the PLL's fractional modulator on, scale the fraction by
+  the reference rate, not by the integer VCO rate; and reject a rate of 0
+  in the mux dividers instead of dividing by it.
+- Patch 3: add include/dt-bindings/clock/siflower,sf19a2890-periph-crm.h,
+  naming the clocks and resets of each manager, instead of listing the
+  resets in the description; patch 4 indexes its tables by it (Conor).
+- Patch 4: no comma after the match table's sentinel (Uwe).
+- Link to v1: https://patch.msgid.link/20261104-sf19a2890-sysm-v1-0-a4fac07df823@telaak.dev
+
+---
+Brian Masney (1):
+      clk: Allow handing out a clk_hw before registration is complete
+
+Joseph Telaak (6):
+      clk: Forget the clk_core of an unregistered clk_hw
+      dt-bindings: clock: Add Siflower SF19A2890 clock manager
+      clk: siflower: Add SF19A2890 clock manager driver
+      dt-bindings: clock: Add Siflower SF19A2890 peripheral clock/reset managers
+      clk: siflower: Add SF19A2890 peripheral clock driver
+      reset: Add Siflower SF19A2890 peripheral reset driver
+
+ .../bindings/clock/siflower,sf19a2890-clk.yaml     |  57 +++
+ .../clock/siflower,sf19a2890-periph-crm.yaml       | 166 +++++++
+ MAINTAINERS                                        |  12 +
+ drivers/clk/Kconfig                                |   1 +
+ drivers/clk/Makefile                               |   1 +
+ drivers/clk/clk.c                                  |  34 +-
+ drivers/clk/siflower/Kconfig                       |  24 +
+ drivers/clk/siflower/Makefile                      |   3 +
+ drivers/clk/siflower/clk-sf19a2890-periphcrm.c     | 321 +++++++++++++
+ drivers/clk/siflower/clk-sf19a2890.c               | 525 +++++++++++++++++++++
+ drivers/reset/Kconfig                              |  13 +
+ drivers/reset/Makefile                             |   1 +
+ drivers/reset/reset-sf19a2890-periphcrm.c          | 184 ++++++++
+ include/dt-bindings/clock/siflower,sf19a2890-clk.h |  27 ++
+ .../clock/siflower,sf19a2890-periph-crm.h          |  87 ++++
+ 15 files changed, 1452 insertions(+), 4 deletions(-)
+---
+base-commit: c3c3f8335c27dbba9bdd330ff30250380f67fac1
+change-id: 20261102-sf19a2890-sysm-ac1fbcb21dd5
+
+Best regards,
+--  
+Joseph Telaak <joseph@telaak.dev>
+
+
