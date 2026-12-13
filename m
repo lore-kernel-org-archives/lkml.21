@@ -1,96 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797134960;
-	b=0DVgBDo1ZePOMxk4gcanPQC7k0zJRZNTnu9rnwxzrjm7i8a6Muu9fRVvCIBG7DkCbZS+
-	 FdQyecOoQYraITGdK+wGMNwYP1+eQkhAzHDhMvggxm1vTBbibq34nnuP+kEVhWPokWMO7
-	 uhda4t8RWknAeCvoMm7cGC8vdIZjjJpg4cJitEHx2fBQj4DVWPDWW3IQKlwc1+wJs7hMr
-	 hl56wvTtB1YwC9mPFCQUpSTAqG7wTfsaRQzQKCfth+t4NE6kvkla0p2f8hXrnYtC9XoFd
-	 aqUWpm7p60fWyluAaVGXKFye/2rATV5TWVXyzg3KMocWikTaJkEhXVEJ/SFlecgYtLQ==
+	t=1797134983;
+	b=ZulUG8j0+wpHEfLhjaZ38ifQv/pXBFpDCJsyKSswABKZ02vPwzBezr3ZAYEdw727VKh5
+	 brsEHmaHW1jOhEKG8VLBZA9cl1vyOeRYheleHTmRG1O3Xedrecnq+NizFknu5BOcPXeYy
+	 X1TrH4NzycqRTO6gXQoc6xkQLsnA9vqpIqF0tBJ+OS0NMbyLo/8K823VUKTSoQGlMmSM5
+	 53QUPjM5qZ7iM0ObEFspQ5e42XVnhTkeVFXhDOJZ6sir0xHA8hMkBXG3W0lA69qMJIPZ6
+	 b+Njfq6KQ6l0F3gW0StKWRn6MG2WHBEsZYn+0jxKIw+qtDBNXFDp0wY42myVW/lyEng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797134960;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=SJHLtEK3tZTOgdRhpLCq1YlBnipduATKMV97uMDoIbs=;
-	b=k1Ck0ftQn7A2/7FBC0/3cAltbnZZkrp3t0dgxNXndIMMnHDUiKPlCZMUSA/xpmgO1SQU
-	 G7tVkcAjSrX15NHkkyptUYoC7O9+1G5KUTW51AEpv5UM0zAZUse4URM43DOiNZ8KHk3VN
-	 VMrySgyJGyn43/QMF4De/7oZeO+pOCqWtKbQG7LlmMdT5C78smDc/nDJX6eYGwzOW3RG4
-	 8x/fYSb7iFTZQoq751oSy9tjGAWtbzOn60HzjN0a3kC2Ecg3m9dO/qdCq2Yn7IG+ea1KB
-	 NBfmFqdu4y8heKTBQv3TM3aMwKCg3p1bWSq75ZdS1vBBBbmAHiO6xyL07UjR5/oakWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797134983;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=NaJ6xzv/zVH0ytivwzah3YZvZlOmutt36g/zUoSerjc=;
+	b=3pMVGX9t8laiDqn3T5L+5YrI8GwDdfraPGiB/HE/KG3u76BPbxcTw1I8IOF6WIrD3rI2
+	 +O+4FzErsTwddvpKpnnh2grO8Xo/tPYHEOkwd9Aihzc6w1UyO7/eLk+yxDzFlswKQw1zE
+	 Io8TVeG1n1fOS4hBm3DuRc2c2aHyEnVMb92aDL4jOi/Nh66bafn+lBorMwlb3CpZjnA1A
+	 58oBSUaEVGLQvIe03YFV4XS3jNxjNqOxN3dcOf3D9VwzxORKn7AkacZ5gukyUoEy0DgSv
+	 nOG6Zk/3lJ0f8eZo0aECnEAfIpGOUe1CaRCHYCxaeyMR8eCJJ+5BBaQe/dRAEVxzLrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F4AfRizq;
-	arc=none smtp.remote-ip=209.85.161.43
-Received: from mail-oo1-f43.google.com (mail-oo1-f43.google.com [209.85.161.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=V1eIaSaf;
+	arc=none smtp.remote-ip=203.205.221.221
+Received: from out203-205-221-221.mail.qq.com (out203-205-221-221.mail.qq.com [203.205.221.221])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D10606A329
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 04:09:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89D10606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE62606A329;
+	Sun, 13 Dec 2026 04:09:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFE62606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F4AfRizq
-Received: by mail-oo1-f43.google.com with SMTP id 006d021491bc7-716d052dc23so956489eaf.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 20:09:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797134959; x=1797739759; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SJHLtEK3tZTOgdRhpLCq1YlBnipduATKMV97uMDoIbs=;
-        b=F4AfRizqOl1qiaX3iF2otFtHov/Zk+9yWpHIC7VEz4SukZCH0i6xdtxuELsUs/ItDC
-         ESsMA1OOWOoMBItCtFsNlvBXLNFWHjDpeuGknOJvekQqQuzkEY/Ui/66z0vYbg8agBhe
-         u335e+EQFHnXRr6HKrf0u7M+ECbd9QrERBb94i5SW85xJggJnitovD5WcXkNUHUJC/ay
-         QT7B4M4seXZhOih4jRx0LpB+0ioxmk2iqvbq7/dD2neUC5eg2JFodM2XyDbqkiDkAfRo
-         1GlcPsh3dWj2Z6MZBgL231T+wqh3Hx322tNGn63bkTBM9YIIwcAviZYJFhtTFAs6Tvk9
-         KIMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797134959; x=1797739759;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SJHLtEK3tZTOgdRhpLCq1YlBnipduATKMV97uMDoIbs=;
-        b=GN/St6VsRdF36Kw4RitAVo0XmlpQ5JbZkD6cwqlOZx666S5h8dpXprGqjXkL8nkUyW
-         9+E53GiK9TyRKZawllvGiidEXdqoJN/mmy598g3vMPYF0dpwutTOOya27+BzBLR3VMj/
-         wOOypYOq5SrDTNo0GnLzC9ihRdZy9dwgyQZ8r0LbtUA0HXz3yBc8Jf7lHN2PJzffHgaA
-         fcZFBZrtkvOF44DY2SGMDDHkuWQHWWVDkqxICugNbnO+4+7p0IbY4e5z1zaFoqZkVNxc
-         olIkFqIsKEHrezPncT24p+YsT8+FiQWXboeA+MG3hgIPvgSmVdiZaOVaAE1Pv4TVXQv+
-         GOqw==
-X-Forwarded-Encrypted: i=1; AL+hErG4+Zgd7caTvesePuRrm/OQgfo1Q9UeI2W5xTf+xHyooayK2JbO0uh6mVZTWSXmmn9kd13RAGS0uAK14e4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z93D3eMbUV13wg+a9HDTdfIrFVkKLumzD0o5rMQgDRulnJP6fs/
-	Lw7GWgjDwoLSz1Vr6mw3clwAHzgQG3g6FJSHQzeEBOPofchHlFZo9rFG
-X-Gm-Gg: AZFdTZfiWhP5GzZhDL4eKWkT3AvRdD51O7x0X4/DaZKbpZLAHwVGh3syrcpc34x1VEd
-	kh+YD4oqaziJBX0Jb01RLPBqK0EGuUYzxt+IllH+LJM/KOPHp4L/G+9DtZWLMW2EgmyKWzCJ2Mn
-	9l47TNWzowvcB+k82q1F5SpYRuDurx+I5zQBd+aZb2yuqc0a+iEfrcHI/p8fEKC5ozBjslF30qK
-	otm7Oi5fXIBtnTRg5UjH/OQanAq5aIGlkOcZLYvAUJErEGJbYqGi9V1gJXcWNCEfHxVUkYSTP4Q
-	KdJ7i1KerFNakEJmLA9kaD0LO1hOAM7rI4b7F7QQBqmmj6EOhhmtf32KXTPKTvALIYiA1qkCGyH
-	TheYCZYMgxmavR4Cl9N8rn/76WmNESS8vg4a+ENaR6xMX0HSTfRXFUeLOxtVe+YyTg/mW5NwxIq
-	yFlCWib0O2ElFIxAaN+UnaemQDomUD2U7WrnaGsSAStGKb7OOacHRn77xxop0IdOZcvrQhdoBEw
-	Tn1HvQpYYKfElPdsjlBUDvW/vSbwnK4OafhXfcqqk+mVYrJ202kAeLTBh0rFUoSN5mjoriRGeXd
-	piu31tcjsZiBb2wn/3CXMWX7Nga0n8s7i2OtVP0Ll/GZ68jdNdWULNcYIr5u89sJG0PpMqPANnr
-	KFkbrtY09qqLDXp6+9G8kuZkaBOWzQRG4/IccR2uu0LFkhiZ9cw5X2vlnwVQ8/AjC1U0=
-X-Received: by 2002:a05:6820:2915:b0:71a:e932:8688 with SMTP id 006d021491bc7-71c5fc03ea2mr3095329eaf.41.1797134959440;
-        Sat, 12 Dec 2026 20:09:19 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff5acca6a5sm2010895fac.8.2026.12.12.20.09.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 20:09:18 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: Wei Liu <wei.liu@kernel.org>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Dexuan Cui <decui@microsoft.com>,
-	Hamza Mahfooz <hamza@kernel.org>
-Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
-	linux-hyperv@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=V1eIaSaf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797134979; bh=NaJ6xzv/zVH0ytivwzah3YZvZlOmutt36g/zUoSerjc=;
+	h=From:To:Cc:Subject:Date;
+	b=V1eIaSaf5lZbjEiwnkl1XqxtCF6k14uDk8dObkAy9JkUS7VAJxz/ZwLS/tvi3Yfew
+	 Dz3fgnm5aciLNN46w8mTY0/73RVMYU0r9B5EVT5swZ7YXiRrGsMroW5j2wtXyyvcQR
+	 /oU4OTCNCHObx4C2v1QYoPtAyUUXal0+nrCUvbsw=
+Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id 2603BCF4; Sun, 13 Dec 2026 12:09:32 +0800
+X-QQ-mid: xmsmtpt1797134972tuvgzvnv6
+Message-ID: <tencent_7B50D7A58241681DBE0CCDBF45EEF4C4BD05@qq.com>
+X-QQ-XMAILINFO: NC4p7XQIBeahSi4kL5Z5UoeTDqPW0TO0CAX80Sc3SoRGfHYxMbG/mkhcZ4yN0V
+	 KS55QVn+4VtK3ExANlKrpVIivk/7+Xzfq/e+QNGzab7Uk5YIw5IKXCpW8iwJObp+9YH2ZtOJLhLX
+	 0+jdM0rhZh3uYYIA1umvbmqBCoXZ01sGgycBlSOFOYbNxB6z+DFMNMq0TJeOjFahieALiqv6hKTz
+	 3/GK5I7N6koEludzh4gxuZFmdFk+3A9y0h2xMwF6jAEQGnsxuTWQqcxuUEXwVljmkBuRwxJf6LfR
+	 ou5XffxP50U7h8HXeKNwBwsHgdXCYp+yXLA4ktUklymPC0GdbXNfnu7hlPhzWA0Y+s3HTF73ux4Z
+	 pmkt63qbCiSHHAHU9LoqnrgRxYBTO3pXvHxVdzsKEnnUXxetBMyTvWdT85m85FMHsSUVv4DmTny8
+	 RroD+XtUm6HeY8ribQ++HFJRFWPQJuz+V2y2nNbgNrQnEAwd1U1C5pxRvPOBhv1VN3Lnj+NSxq/A
+	 mlq7F1XdU20pqI5rZ1KtT060/3B+FmIOmNVty1PPeycxNk6Ta5YLJ0bdITMQJhaIAHqm3YSX1DxB
+	 wZyr7mbMDlx1/2/xiWhDbARdRVTkmk9Pklm56OWvc4oM2LKUi8cJqzQbs4t6WyNJ/b5Y8BDURMDL
+	 3xeUNdgjqU5ogSVGR/ZZB5H2P19NAhQ+YZiJY4E949Z79iQbEV85THvcOEVeiOQVgv/EqXNhgvlW
+	 S8E69acgctURW3FzXjDwuDyv7Mdf9mQ/XpY8dQUcUiBuKdkEAEAI8b1LCHlSQZGMq1ooZ8xkrJjK
+	 q/p3HjVb4d6X87O8X+J7wqFofte1AL9zQaW7uxg4hKS4NQy6kprBngVSyiYNab0zOWnKmqUquJq0
+	 mM9uhuGSqv/If1BaFnkUCQ2owmxOhlTpYKlaC/fEEfbyyBkZr29epGNt3JAAPixzU4i+5QZlK/iA
+	 PqV7kK+6IlRPqv4Xgb6OWg4/VzuSBGYL170gUESsev621J6jrkh/EdAx4taJUVpZOljYgtvC128z
+	 g+lDDlK/q6pt83WImNheg0z+k4VKfq3jc+hofp3Lfv55ujBspLP+vwSIV07/8to6dNWrQGUw2jHN
+	 pWoCNZRMYfm++SYEE=
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+From: Jingyi Sun <1045704958@qq.com>
+To: Ulf Hansson <ulfh@kernel.org>
+Cc: "Rafael J . Wysocki" <rafael@kernel.org>,
+	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH] Drivers: hv: util: Deregister the misc device if cn_add_callback() fails
-Date: Sun, 13 Dec 2026 04:09:13 +0000
-Message-ID: <20261213040916.1352999-2-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	Jingyi Sun <1045704958@qq.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] pmdomain: governor: avoid 32-bit overflow in cpu_system_power_down_ok()
+Date: Sun, 13 Dec 2026 12:09:28 +0800
+X-OQ-MSGID: <20261213040928.29707-1-1045704958@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,59 +82,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-hvutil_transport_init() registers the misc device embedded in hvt and
-then adds the connector callback. If cn_add_callback() fails, hvt is
-freed while the misc device is still registered. The freed device stays
-on the misc list, and the next misc_open() that walks the list, such as
-hv_kvp_daemon opening /dev/vmbus/hv_kvp, reads freed memory.
+In cpu_system_power_down_ok(), cpu_wakeup_latency_qos_limit() returns an
+s32 microsecond value and NSEC_PER_USEC is 1000L.  On 32-bit
+architectures where long is 32 bits, the multiplication is performed in
+signed 32-bit arithmetic before widening to s64.
 
-Deregister the misc device on that error path.
+With the default PM QoS limit (PM_QOS_CPU_LATENCY_DEFAULT_VALUE =
+2000 * USEC_PER_SEC = 2,000,000,000 us), the product overflows 32-bit
+signed long to -1,454,759,936 ns (< 0).  As a result, the check
+"latency_ns <= constraint_ns" fails for every power state and
+cpu_system_power_down_ok() always returns false on 32-bit systems under
+the default QoS setting.
 
-Fixes: 14b50f80c32d ("Drivers: hv: util: introduce hv_utils_transport abstraction")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+Cast the return value of cpu_wakeup_latency_qos_limit() to s64 before
+multiplying by NSEC_PER_USEC, matching min_dev_latency_ns just below in
+the same function.
+
+Fixes: 8e7de6dc4209 ("pmdomain: Respect the CPU system wakeup QoS limit for s2idle")
+Cc: stable@vger.kernel.org
+
+Signed-off-by: Jingyi Sun <1045704958@qq.com>
 ---
-An LLM helped write and run the reproduction test.
+ drivers/pmdomain/governor.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Tested in QEMU/KVM (x86_64 defconfig + kvm_guest.config + KASAN,
-HYPERV_UTILS=y) on hyperv-fixes 35c5d5ba4410. QEMU has no Hyper-V util
-devices, so a test-only initcall registers the KVP connector id first and
-then calls hvutil_transport_init() with the arguments hv_kvp_init() uses,
-which makes cn_add_callback() fail with -EINVAL. Opening /dev/vmbus/hv_kvp
-afterwards gives, without this patch:
-
-  BUG: KASAN: slab-use-after-free in misc_open+0x266/0x2c0
-  Read of size 4 at addr ffff888003c24520 by task busybox/73
-  ...
-  Freed by task 1:
-   kfree+0x127/0x3b0
-   hvutil_transport_init+0x53d/0x680
-
-With this patch, /dev/vmbus/hv_kvp is removed on the failure, other misc
-devices open normally, and there is no KASAN report.
-
- drivers/hv/hv_utils_transport.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/hv/hv_utils_transport.c b/drivers/hv/hv_utils_transport.c
-index c3be5c570263..6804f5e302da 100644
---- a/drivers/hv/hv_utils_transport.c
-+++ b/drivers/hv/hv_utils_transport.c
-@@ -310,10 +310,12 @@ struct hvutil_transport *hvutil_transport_init(const char *name,
- 	/* Use cn_id.idx/cn_id.val to determine if we need to setup netlink */
- 	if (hvt->cn_id.idx > 0 && hvt->cn_id.val > 0 &&
- 	    cn_add_callback(&hvt->cn_id, name, hvt_cn_callback))
--		goto err_free_hvt;
-+		goto err_misc_deregister;
+diff --git a/drivers/pmdomain/governor.c b/drivers/pmdomain/governor.c
+index 38bba24ec26e..4172f2016ae6 100644
+--- a/drivers/pmdomain/governor.c
++++ b/drivers/pmdomain/governor.c
+@@ -460,7 +460,7 @@ static int check_device_qos_latency(struct device *dev, void *data)
  
- 	return hvt;
- 
-+err_misc_deregister:
-+	misc_deregister(&hvt->mdev);
- err_free_hvt:
- 	spin_lock(&hvt_list_lock);
- 	list_del(&hvt->list);
-
-base-commit: 35c5d5ba4410fcd61abc05df2103451822a79800
+ static bool cpu_system_power_down_ok(struct dev_pm_domain *pd)
+ {
+-	s64 constraint_ns = cpu_wakeup_latency_qos_limit() * NSEC_PER_USEC;
++	s64 constraint_ns = (s64)cpu_wakeup_latency_qos_limit() * NSEC_PER_USEC;
+ 	struct generic_pm_domain *genpd = pd_to_genpd(pd);
+ 	int state_idx = genpd->state_count - 1;
+ 	s32 min_dev_latency = PM_QOS_RESUME_LATENCY_NO_CONSTRAINT;
 -- 
-2.56.1
+2.43.0
 
