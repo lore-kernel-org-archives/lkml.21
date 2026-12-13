@@ -1,99 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797197667;
-	b=H9jURetQZbv9idx/g219mMUaGgyHjZPKAY5J8gqv1qkO8+c0+r+69x74vjd5N9m/Ru7q
-	 CzQncwq1iiWddxTITnLT6MqreoZhqMBzuW5WDxe/pTI1hTFKH20QYLJLZaORPaK6qLJ59
-	 uwz7v1pW2M850LspcBsWdgTeSjTGR7kbKYPwyBwHAGii2G1tdYAqdxlJINEyVpF8Z/dS5
-	 dABcN0Cyb6CiOsCJj8rDpIJ1dLIhQh4Lh1gMxVxuMyHACIPr14Q6PwjIcfgSxRE/YulUb
-	 mg8KZXAHKFIahXkw2jMwylxfPJgmpVK2QP3h8oem6/maXipJtRau26C0mb4oUnbNngA==
+	t=1797197699;
+	b=hUngwhkM6/EsIiOJkzHf5ayc2ZFx4WfBy9XLzrj7mumHDSnuk9F26U3tI/mcu8SHVO8s
+	 vHSbEhctDWCZV+4SztvE4ruNcL486SIw19kgIXM7Hfxf/AwfupeQRihqh1dE1bVyv1+QT
+	 ObhMIOcTft00IVwKF13sN4pgQCqer4lzexVh9qDg7xMUMQ3jYc6GzPx8rpXuBGarxev2x
+	 KkDcU/+seEn9jmblD2Pzv/suW7DWucnKVFe57xBcuYRxiloA1MYysv9DE8UtGGtviGBqW
+	 OaRXGlaq5OUXMkeX5R9JX/xskYxtxWX/qIldXy1/aBuUDZbpYR3h2tZ6vQ1SO6wVFQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797197667;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3ROW33TH/PUuQADX2Fq0JV3Rc+qX7aLxVPmUJy1waWs=;
-	b=nxSScUk8tjLPrl7Jd53AV2vbCbgnWb8Zf1YhyDzsO07DTqs4pq3zM74VfCRj3nIzimJ4
-	 ZGIEW5YwtdDBiePPYgNqOkNz16Ya1ssnhz5Uy6yydTihcRmmsVfvfQPWLEgO2bUZlXGws
-	 xgcRVUfJi4a/7XIBWWTMKHyZLSJNjyGItraCOzC+sNRiWSRskQXq2kxBOeUh9WdikW6PP
-	 7NeCD6p5ugLYzxtjzZSD7WPVvfyE211bHaNBWNF5vJP7KRhZh778egXLkuYducLA8xRKL
-	 2CgbS+tVN494Y6WKnx1M3uf68wRP8q0eOmb/BIPA0KDQ/RzkJhamCy4BNSK/OOfRQkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797197699;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=CiVEdTT4P/KSKuraWLlYIW2eNyk7HdXk4icLs0y+diE=;
+	b=Qh48cS03CrUCGbnpG8IXgdu6IvCbSwjYxYrJcN9Ec72OwnALdWWAfztJmGw44yZj2mTd
+	 X4bt1N2RyIVDTGAj5eoSrOgf+MaKTmHL+AhiaePs0XzSmsM+bDJOnSPIur87FGxKJWCGs
+	 aYKIDDg2Hi5O0X5z+So7ZtJO6gwQFKkJVCSvnW30T5AfMQQnSAT91CqUIaIHjYLghNZXb
+	 F5m1O7jMEAcDa1wpQSqZje4HofFEe3oZeghSAfIPA8KRhlu1obvTkvC88fEfE5o3gxj0p
+	 oG52cOOJv5l/KZ5DRVs9sMU6GFlquSbnNP5icK1soQKPCKOHDTrO87IaT9LOAFi6kDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OSwq4WF7;
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=empyreal.works;
+	spf=pass smtp.mailfrom=empyreal.works;
+	dkim=pass header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=KRWCKATX;
+	arc=none smtp.remote-ip=185.70.43.99
+Received: from mail-4399.protonmail.ch (mail-4399.protonmail.ch [185.70.43.99])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94584606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 21:34:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94584606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 940B0606A31D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 21:34:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 940B0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=empyreal.works
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=empyreal.works
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OSwq4WF7
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c5198302d38so386885466b.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:34:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797197665; x=1797802465; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3ROW33TH/PUuQADX2Fq0JV3Rc+qX7aLxVPmUJy1waWs=;
-        b=OSwq4WF7T8KbD4cAraf0IZTw7yYD8BOcAICsbflPdQjZQbb0ZeSdEep/G4fbvIv3C/
-         /7fYvxLgKb68vqBNmSuQs514AFrEWK/dwynbpbaGlwLKdQArhi1Fl0XmAIcl6fqvctI2
-         GyCJN6LD73cvdOeu5vWXG54+VjsQgj71rEwf5uPsfc9JeG88xbGDwtHd2SiumOfmnils
-         hS2OV2q7Yt1mWVquaIJAuMhHHz4q/J62QJvTZf7FtwrW+BI3/LwZNmrwTzxszl2Vwtwm
-         SIGkd0l1ZvK/3Cr8BiqnzaGciBPzNQlqFZ5mNkfQYa4xfCK8+TcPnGrtYV3u6pe1Epg3
-         0Zww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797197665; x=1797802465;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3ROW33TH/PUuQADX2Fq0JV3Rc+qX7aLxVPmUJy1waWs=;
-        b=Kvr3CtkpkIDauPv6S+F3mp+qeuiY3CEGPZM3MLaJ9oWvO6v0gAl/QGwDqWA7wU1wZS
-         Q9jnOIzPu/TyvMAZ37EuzyEBDnIPayCxcm3TeN4kce36mc89cvFw7WBvWsvNXLW2Rqeg
-         twZ/lNYp5mmeZNU6ItbEMlzH6SE6AZDv6ZbvVIyolz2TznKh4aGucqctVtNCRV9LCJ0w
-         fGTfbsPsUu0xmSsmn7VBKI0Po5sUNG56ONFk3F4k2OjmkbvcORri14bRaw4o8MRntsQ+
-         5v4fBMpep2IvvWu1TNAYW1ABs8ZIYWu7w3HyViHFsyZwf4eaVaokRaPhudsWJKZ2dTCb
-         WVTw==
-X-Forwarded-Encrypted: i=1; AL+hErH4XXq6flJvLYNZTLFZGPkaAf9EdLzT/hf0V7lxws0nbk4FD0VsCGpwBLbMo6PjE6VD0+yntfQhy2g3xdY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEbr75FZvUyoy/nHrlt6COKlxU6n9NLydu8c333Z52iQXd9Q0aG
-	+XYTYzO3CnnxwmrhrDAC77ENHcR9yVLmLDEIW/zDi4SaCWIR9jc/KOpM/tv6X3/g9w==
-X-Gm-Gg: AZFdTZdZ0/SlrDyvXoDEbiicQOdchq/quRiQjIAzFP11IjhDEoKCl5lJv+V/ThhI06L
-	ArxkvA6/o+NJWG1vzfpQAOI9v+gRZLb5ETmoHTcKJq4izqsnJkUQX9eaVtVl8+hABH7DOhL2jfm
-	m8BeL3UPQcRGWnbGOQSjNliefRx82+hJVocKBg10HgLYwKo9Zca/RvXmG4wc7qnFOgoRG5HOenx
-	6shfH97hFyuot7IJif4OiRCWazC/Ym+RskeFe/hwojx2hevjMLQx+vlzMCWC9+o+7bwn+07rwYB
-	drWqyBPEqf3qcxyUegxjFNw/Wz0a26dNZl0wkm/R8R3eZIAbzWcVKUAHwmWxVRHzErR0e80FutZ
-	TdWaNCDiS9sMjhICSOsTeGqesIfAdJwynpMNXVANi/7/4TPhaFDEjH890KJVKl1AT6xtwV+8PGn
-	onEN6AarGgAW6frdOegkm+RW8VVmYF5YiNdVtZQojBmD3/JBXOIYO4wfKyJaHdwSbwOIVkkYAHh
-	ASPZyVcqgfDYLKzgCuj/Y53WaABCo1oIHvSOnytooEWLCnKzMVCp9XO7mPqrftrsKCUkv5bev7Q
-	9VT4z/bAd15u+/JUr+of3W0m1dg9qZtTG9X4GbLjg+jgJlMm9dmva9rExB08dCIqmLNscqOWXpR
-	Dcx6Wb1t5hOz8u4xjt5zu+CplslLtK9ihn41HSy15oZ6PwldZzaj/Kwt7lw==
-X-Received: by 2002:a17:906:f51e:b0:c55:e655:2b4 with SMTP id a640c23a62f3a-c55edb11f90mr275720466b.21.1797197664736;
-        Sun, 13 Dec 2026 13:34:24 -0800 (PST)
-Received: from sohrab-omarchy.taila18b31.ts.net (2a02-a44e-4ae7-1-c0e-6d5a-8ae2-915.fixed6.kpn.net. [2a02:a44e:4ae7:1:c0e:6d5a:8ae2:915])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56011595a2sm102867766b.0.2026.12.13.13.34.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 13:34:23 -0800 (PST)
-From: Majid Hajiheidari <majidhhdri@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	=?UTF-8?q?Barnab=C3=A1s=20Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] arm64: dts: qcom: sm6125: Enable Bluetooth on Xiaomi Mi A3
-Date: Sun, 13 Dec 2026 22:34:20 +0100
-Message-ID: <20261213213422.81366-1-majidhhdri@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=KRWCKATX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=empyreal.works;
+	s=protonmail2; t=1797197695; x=1797456895;
+	bh=CiVEdTT4P/KSKuraWLlYIW2eNyk7HdXk4icLs0y+diE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=KRWCKATX0znDI+SmIz5Xw3JkjDMf2FKgvV7D/Z0LsUhq5ma0SNtGFvo8nSQI0I9bc
+	 m4NcWAp8iqj1rn2pWr/KIaZQNRpmkM1UeaP0MN4WkFeSdpWDF1hBToHrVyh3OLuz68
+	 BGqGXC2bvnYO3VF6NEomcek61WpVWNSwqiBjWJ4OUEcriGZz/vXqzP5RmCiShH7x19
+	 KIIr6RMglWLal2KsYBwk9Nu2ba51PT6Rtt+pFgAXuqoQkKYu+1T0rUPU5s+azA5lXa
+	 HffwCFZJNSiC2WY06CfK64yPvS/T0PrMplImrqh05Cl/H3mNroXS2lZst3oQTb4aGG
+	 pwrcuem7y5LfQ==
+Date: Sun, 13 Dec 2026 21:34:51 +0000
+To: Lizhi Hou <lizhi.hou@amd.com>
+From: Andrei Rusu de Castro <arc@empyreal.works>
+Cc: Min Ma <mamin506@gmail.com>, Scott Boudreaux <scott@elyanlabs.ai>, Oded Gabbay <ogabbay@kernel.org>, "Mario Limonciello (AMD)" <superm1@kernel.org>, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [BUG] accel/amdxdna: Phoenix NPU unusable after a TDR, and unbinding it then deadlocks on dev_lock
+Message-ID: <20261213-amdxdna-drm-misc-next-retest-7f4c91a2@empyreal.works>
+In-Reply-To: <de5658ab-a8e4-5ef3-26a0-b7e56058f785@amd.com>
+References: <20261125-amdxdna-tdr-dev-lock-report-3b8e51c2@empyreal.works> <de5658ab-a8e4-5ef3-26a0-b7e56058f785@amd.com>
+Feedback-ID: 182420409:user:proton
+X-Pm-Message-ID: 4731ed68cde94b1104b9a45c2adb2eb8221018c5
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,42 +64,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Add the QUPv3 UART9 node (0x4c90000) to sm6125.dtsi and enable the
-WCN3950 Bluetooth controller on the Xiaomi Mi A3 (laurel_sprout).
+On Mon, Nov 30, 2026 at 11:37:35AM -0800, Lizhi Hou wrote:
+> We tried to resolve the similar issue on Phoenix recently. The fixes
+> were merged to drm-misc-next (Not in upstream linux yet).
+>
+> Could you get the latest drm-misc-next and see if it works?
 
-Checked with CHECK_DTBS=y W=1 on all four SM6125 boards (no new warnings)
-and tested on a Mi A3 running a 7.3.3-based kernel: hci0 probes, loads
-qca/cmbtfw12.tlv + cmnv12.bin, powers on, and scans nearby devices.
+Hi Lizhi,
 
-Testing notes (outside DT):
-- WCN3950 firmware download intermittently fails with "QCA TLV response
-  size mismatch" (5/33 setups unpatched; 0/100 with Timo Könnecke's fix
-  [1]).
-- No Bluetooth address is provided by the board, so hci0 starts
-  unconfigured until userspace sets one.
-- Wakeup from suspend via GPIO 13 was not verified.
+I tested unmodified drivers/accel/amdxdna from drm-misc-next at
+a7adef83e9f8 (driver 1.0.0, including a8aa0954a2f7, 42d1787a575d,
+fac7a5f16230, 8e2afcd2b579 and 41b5458595c6) on the same Ryzen 7 PRO
+7840U (1022:1502 at 0000:65:00.1, Linux 7.4.0-rc3, firmware
+amdnpu/1502_00/npu_7.sbin version 1.5.5.391, XRT 2.27.0,
+tdr_timeout_ms=3D2000).
 
-Supplies are placed directly on the bluetooth node since WiFi is not
-enabled yet; happy to switch to qcom,wcn3950-pmu in v2 if preferred.
+Whether the NPU recovers depends on where in the transaction the shim
+DMA stalls:
 
-Prepared with AI assistance (Claude, Gemini) from the downstream DT and
-QRB4210 RB2 / QRB2210 RB1 references, and verified on hardware.
+- If shim S2MM_0 is armed on an empty stream FIFO (1 to 5 BDs pushed to
+  S2MM_0_START_QUEUE 0x1d204: 1 active plus up to 4 in the 4-deep start
+  queue) and the transaction reaches XAIE_IO_CUSTOM_OP_TCT (0x80), 4 out
+  of 4 forced TDRs recovered cleanly. Each returned ERT_CMD_STATE_TIMEOUT
+  after ~2.05 s, logged only "aie2_tdr_detect: TDR timeout detected",
+  runtime-suspended and resumed without SMU errors, and subsequent jobs
+  passed.
 
-[1] https://lore.kernel.org/all/20261212220803.571116-1-mo@mowerk.net/
+- If the transaction pushes more than 5 BDs onto S2MM_0_START_QUEUE
+  (0x1d204) while S2MM_0 is waiting on an empty stream FIFO (with
+  XAIE_IO_MASKPOLL 0x04 polling S2MM_0_STATUS 0x1d220 mask 0x400000
+  before each push past 4, which was the bug in my test stream from the
+  original report), pushes 0..4 fill the active channel and the 4-deep
+  queue without setting Task_Queue_Overflow (0x400000), and the 6th push
+  stalls mid-transaction before reaching TCT.
 
-Majid Hajiheidari (2):
-  arm64: dts: qcom: sm6125: Add UART9 node
-  arm64: dts: qcom: sm6125-xiaomi-laurel-sprout: Enable Bluetooth
+  In that case fac7a5f16230 now aborts queued jobs on that hwctx with
+  ERT_CMD_STATE_ABORT, while MSG_OP_DESTROY_CONTEXT still times out
+  after 5 s and leaves the NPU wedged on SMU power-off until reboot:
 
- .../dts/qcom/sm6125-xiaomi-laurel-sprout.dts  | 23 ++++++
- arch/arm64/boot/dts/qcom/sm6125.dtsi          | 72 +++++++++++++++++++
- 2 files changed, 95 insertions(+)
+  [214455.979367] amdxdna 0000:65:00.1: [drm] *ERROR* aie2_tdr_detect: TDR =
+timeout detected
+  [214461.291307] amdxdna 0000:65:00.1: [drm] *ERROR* xdna_send_msg_wait: W=
+ait for completion timeout
+  [214461.291515] amdxdna 0000:65:00.1: [drm] aie2_destroy_context_req: Des=
+troy context failed, ret -62
+  [214461.291586] amdxdna 0000:65:00.1: [drm] *ERROR* aie2_hwctx_restart: C=
+reate hwctx failed, ret -19
+  [214467.541822] amdxdna 0000:65:00.1: [drm] *ERROR* aie2_set_runtime_cfg:=
+ Failed to set runtime config, ret -19
+  [214467.541833] amdxdna 0000:65:00.1: [drm] *ERROR* aie2_runtime_cfg: Set=
+ type 1 value 1 failed
+  [214467.541836] amdxdna 0000:65:00.1: [drm] *ERROR* aie2_suspend_fw: Fail=
+ed to suspend fw, ret -19
+  [214467.541838] amdxdna 0000:65:00.1: [drm] *ERROR* aie2_mgmt_fw_fini: Su=
+spend_fw failed
+  [214467.611442] amdxdna 0000:65:00.1: [drm] *ERROR* smu cmd 4 failed, 0xf=
+f
+  [214467.611456] amdxdna 0000:65:00.1: [drm] *ERROR* Power off failed, ret=
+ -22
+  [214468.028519] amdxdna 0000:65:00.1: [drm] *ERROR* smu cmd 4 failed, 0xf=
+f
+  [214468.028528] amdxdna 0000:65:00.1: [drm] *ERROR* Access power failed, =
+ret -22
+  [214468.028530] amdxdna 0000:65:00.1: [drm] *ERROR* aie2_hw_start: failed=
+ to init smu, ret -22
+  [214468.028611] amdxdna 0000:65:00.1: [drm] *ERROR* aie2_hw_resume: Start=
+ hardware failed, -22
+  [214468.028622] amdxdna 0000:65:00.1: [drm] *ERROR* amdxdna_pm_resume_get=
+: Resume failed: -22
 
+I avoided modprobe -r in that wedged state since amdxdna_remove() still
+holds dev_lock across pm_runtime_forbid(), and a normal reboot recovered
+the NPU cleanly.
 
-base-commit: 1f50819aee742e41d88a5fe7e4e3f87108e0eb40
--- 
-2.56.1
+Thanks,
+Andrei
 
