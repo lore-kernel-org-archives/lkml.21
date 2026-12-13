@@ -1,98 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797164049;
-	b=Ylaq863FOMNSJuGWetbFxOJv7ldOTCvD0/mvrZ04U9Di6qkH7TkjY9iMZUu98Rn9u9NS
-	 72vlbO6ZiAO5KdYVPFe1gZzpi4uK+8++UFPAQ2mSKpo1N4VB5X+oELcS5qGVW5Et8yHPL
-	 rB7PuX9MGuufcVtBArT4eVQh/sAHOQcQxoIq52l5vZ0I1RG6juJ6Q0RfS25v+5xFly4jc
-	 uzc3cH6dIMq0cT4eokVy//nGPELT7FtRw+WbOz8vMoADaDMg2MN6oxYLk8kw7bWpwOsNO
-	 1h+wEFXdtwhV0x85cibqRyzH+heu/f+os1L0svaLSph+iorQIPpz4dqE1RssnaT9iEw==
+	t=1797164084;
+	b=fEtb1qT1sC0JcFqArpjRBomNpOWhB2w4IYJTax7f6MFhbn3ssVKqfX1ChDTopgrkftZD
+	 L3tHIrUzsniegQp+9UQ33ulGp/21pATjgfgjveA9pj+WTYr9hJ4u+sbtSElQRuUyaLE3S
+	 /Fxo3ZH1LdzaL6B8KG3mKU8W7JkwadoQMgAOhujcd79oXWJcqrjkx85MsRjyH/awVl4VQ
+	 kGjfbu1FHqS9cWFr0KgiJ5jVgnPXgM5dI+ut0FMC5gfZCfowuaWjfTkASy6Lm1YejNdr7
+	 XZkGL4sWLgtKRqQ6BMBy9qnbjLTNkPK2u6BnzOMbuNRwWSmE/0aUTtbCnAUXYfiULrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797164049;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=PxaoK2/adpUB0fgOvDcH6PnQnIBKzA3F9hmg67aG7+Q=;
-	b=JUEKbzfnr9cZlQ5E14slQoRkmOqZPjx3PkE3aSwz7coEkb17ravUC/4DlysrVeY4FREe
-	 vQacix3Ghq2EDKctc43qOMqAIEy/5K+6E/GIV6uol1/EDu3TpAfjlEWU6ei1Ch4VvOYKa
-	 Qwhjm6m8rscZtpmmJgiwN2FO9tg6+gWMsD8VaCcOS0DDo/5ITVvkI8z4z4qHzTfN7u8IO
-	 acoqy9oeU3svONDnT66PUwN2KrdxDAMaQ5zCGwEnuOGZAJHUW05tZK4IGMzRu9UgOLAmy
-	 PjwGOpF2BIEwWEQAHwZzgzvTYVJMbEq6w6gfU0t5G02wras19TIpNeyGOCrawp73aVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797164084;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=6bd9Zffvd8EKY50RThozQ9KAmw2HFp2z6G50/uamGhs=;
+	b=lRm4QCFblCkoCAK4hkL90WFvjZLkGkgs50F+SK/bx9tMg4tmgIXZFH3DdOto9rVR0A9d
+	 7nwk5Gh5KiWTuG5oagaZLYlRUcTJFNX0YhgS6wGzdvvOyHBs/ac0o14JHBL8HzIWRDHbX
+	 P5fXRQRFKFTSVPDsv8O0Mx3WvWa5jqZ2tLI2J/HDPNH+ISceX7CTaYAgQzgQKWRfO/0nL
+	 UcBECbYBnzG+2H1+BoOVDQbpkcc8/EwyulLLTpSUdJ8Or0MsskDYYBCeQfTgp25s/EtqP
+	 0zPyszfTkv536i+zrPUL6JWvRCzzR2kcNrfGzrlfN48v4JiK4oHRa8aTgg4ltrd17WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F2RP8iHY;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dm4ilveT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31932606A329
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 12:14:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31932606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE5C9606A31D;
+	Sun, 13 Dec 2026 12:14:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F2RP8iHY
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f06ff94acfso11692685ad.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 04:14:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797164047; x=1797768847; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=PxaoK2/adpUB0fgOvDcH6PnQnIBKzA3F9hmg67aG7+Q=;
-        b=F2RP8iHY8Tnac/nZ/di10z0Yv0WD+JURyxOZe0ZJILQ90PPB85rzzgIScKuc+1EfQF
-         Idpt9+9TjFOqPibpajfeCV2ukFEGeFBgNfwVJQPLixw+js1VLEOJA2ApQSInbKUY9Ziy
-         Gcnyz2QZhN1UQnBYhVmGG4EsUaReym3IRc//4O7gUATg74UgU0ZmMQj3WI83PPbh3XtV
-         RIXWjOGP0Pxa9b5MEo9rk1wUtaferTcHEUwIde4AG9etI/iQ5+ORo6/uoBxC7azj629Y
-         lTixkFrTa3Ww6LRWQbUdgjIqrUY1ClsWLJ8cmBuaJyh3fGkRnUpCcWh34Rx4vZwN9Mzf
-         Ki6A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797164047; x=1797768847;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PxaoK2/adpUB0fgOvDcH6PnQnIBKzA3F9hmg67aG7+Q=;
-        b=yDLZhKP0RaduBEUqrXNdxuIt/faRtuw1dRZlR3QEzTa6R+AHdy1xhJyw5M0+ERTKRO
-         LQ8RhZCzcvJie8xX0iP9UlNphGyvU8+6WondZWBc1FRGggK8FdWS6eKA13HbfUSN8SqQ
-         GjzuaTfOR5r0smzvUnOOu+vFdquG+z/cgcDffY58nASj3jIuQZCTaGIjs6sA1GgiTt4k
-         Xo9rnD0ZQLLEki0tahu/+3ODh9qAzvnxbb34rIMsHrhH+qbzncGU3k4mBxDIn8kxW5Q/
-         gvBOtTNrPcOznLvJGTrywIJ5pXe4l5D/BMKuNg5REH7IIeRTjegsrza/qvoon1IimYs7
-         7+hg==
-X-Forwarded-Encrypted: i=1; AL+hErH3unnnroaGqbjW585d7h1jaAV4a9ZNiHkAHddVs/LKcQ+DSNGDy5+y7sONrdUP1v9fQUucxv31ivnRI3U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGyTR5lQ370pfyqW1iCvSHEqGSL+vCjSccFfhB1U53Q9l5FoJAr
-	Zh/FU1PR6loCuGbPSzuNtU/sDceuPBBdQHw/s9klgXQYUJ6u0tMF8kfv
-X-Gm-Gg: AZFdTZfvvHFaXm1jQFqXTPP1gtAlIWKXJTfp+ZG2ebHkcoKBSZ32O4yV1zRMXgq6Otq
-	7eVkFIcSpuV/QPSvsTiL4ZowrBHdaGFGkiZ4lGqE5+tJQ88EAEhjyuUp1q2Xixcojf1seTTY7wj
-	plH45mjxR1XhwK+oxbEIfdgIzZuV6eGy+MVeJuNs251+lwB67EYWS8QJwyvixCJ88u49or3Z+Qx
-	igrWLUSZDZdIEON4zqjHgJwlYF7cci3FMr85E4uCpw4kD7BZQ46bwe2H5tg/JE/JZKxI0ylZPHN
-	BHZ6RrlQ2W+zKLsfmTWJjZmHvbyjOHBzQy2WBt5I6hdgPSbw2nY8SBdquCWvNmJ7hSVZNTareZN
-	ea7I8DaCSCnjjZqbY6lF7apaHgp8O9LSHaPdmA4vp3Q5BzBhgElBsD4ufUjWMX1qOi8nIqIuKAV
-	4K+Sa/r5s6/IHeazRz3njBFTFyRV5yrM5KdWxoXZJ/GBtUXXvCkxam6ClbpWfU6O2dLpjhkLgzZ
-	mSVmahKDWCB14u0fiG0SfV3zqRlrfKM9EPlKiLG3/f2gHCiZ4ci/8foVyBFoTkv40w4Lr9msmYu
-	y9E/qUuN+4VSKDgaYl1mMaI=
-X-Received: by 2002:a17:903:fae:b0:2f0:21d5:7cc0 with SMTP id d9443c01a7336-2f49f54f931mr30834375ad.41.1797164047417;
-        Sun, 13 Dec 2026 04:14:07 -0800 (PST)
-Received: from localhost ([2a13:edc0:18:16f::a])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307b65fsm17552055ad.20.2026.12.13.04.14.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 04:14:06 -0800 (PST)
-Date: Sun, 13 Dec 2026 20:14:02 +0800
-From: Mingyou Chen <qby140326@gmail.com>
-To: tsubakui39@gmail.com
-Cc: Ilya Gladyshev <ilya.gladyshev@linux.dev>, 
-	Hans de Goede <hansg@kernel.org>, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
-	Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Armin Wolf <W_Armin@gmx.de>, platform-driver-x86@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH 1/4] platform/x86: bitland-mifs-wmi: Skip platform
- profile on echoed GET
-Message-ID: <ax6LQPkMqt4zK7uH@qby-laptop>
-References: <20261213-huaqin-hqwi-tm2127-v1-0-1b315d8dd4db@gmail.com>
- <20261213-huaqin-hqwi-tm2127-v1-1-1b315d8dd4db@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dm4ilveT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8397D1F00936;
+	Sun, 13 Dec 2026 12:14:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797164084;
+	bh=6bd9Zffvd8EKY50RThozQ9KAmw2HFp2z6G50/uamGhs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=dm4ilveTiOkP40P6p4vF7Wo75WgfP/dzphuYg3QwiVEU62SQYmFTLc//9gFVtl0nE
+	 UQKWA8z31q7cViX/EAE6ifV2pptoS0a7ws0L58SZrgwJGKDDDOYooUiWonBVFstyu+
+	 ThLvVpP75eNBoxqo3lDj4WQR75FHW73p2/INdTqPodSZ0c6QW61A96d+fL6zQs+jzS
+	 kbcHq/kf+p5ragjApgkrDIIGmmkRjXGy6kzDVHX+IGkVnwmRiQIwPBkm/UPVEwrcQb
+	 ciop7LAQkALdosc2unqlb8oolg4TSpwC0hsOtwav+51Of/6LhPbmpnpey3CgNvfmij
+	 x2R4w8u3dv6aw==
+Subject: Re: [PATCH net-next v12 1/3] dt-bindings: net: Add Cortina CS7542
+ network engine
+From: netdev-bot+sashiko@kernel.org
+To: filipp.dunsky@gmail.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, linusw@kernel.org, p.zabel@pengutronix.de,
+ ulli.kroll@googlemail.com, linux@armlinux.org.uk, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, willemb@google.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sun, 13 Dec 2026 12:14:43 +0000
+Message-ID: <179716408304.3136.11223150786393503883@kernel.org>
+In-Reply-To: <20261209-b4-cs7542-ethernet-v12-1-388c22942101@gmail.com>
+References: <20261209-b4-cs7542-ethernet-v12-1-388c22942101@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,211 +66,210 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213-huaqin-hqwi-tm2127-v1-1-1b315d8dd4db@gmail.com>
 
-On 26/12/13 07:30PM, tsubaki39 via B4 Relay wrote:
-> From: tsubaki39 <tsubakui39@gmail.com>
-> 
-> On some laptops exposing the Bitland MIFS control GUID, such as the
-> TIMI A29R (TM2127), GET for WMI_FN_SYSTEM_PER_MODE (0x0800) is not
-> implemented and WMAA returns the 32-byte request buffer untouched.
-> Because bitland-mifs-wmi registers a platform_profile handler anyway,
-> reading the profile returns -EIO and gets in the way of another driver
-> providing platform profiles.
-> 
-> Factor out bitland_mifs_wmi_invoke() and check at probe time whether
-> GET 0x0800 is echoed back verbatim. If so, skip registering the
-> platform_profile device and AC notifier, and guard the profile
-> notifier callbacks when pp_dev is NULL. Also return NOTIFY_DONE from
-> bitland_notifier_callback() for events it does not handle.
-> 
-> Signed-off-by: tsubaki39 <tsubakui39@gmail.com>
-> ---
->  drivers/platform/x86/bitland-mifs-wmi.c | 102 ++++++++++++++++++++++----------
->  1 file changed, 72 insertions(+), 30 deletions(-)
-> 
-> diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
-> index e0f7911faad..a7d79925741 100644
-> --- a/drivers/platform/x86/bitland-mifs-wmi.c
-> +++ b/drivers/platform/x86/bitland-mifs-wmi.c
-> @@ -10,6 +10,7 @@
->  #include <linux/acpi.h>
->  #include <linux/array_size.h>
->  #include <linux/bits.h>
-> +#include <linux/cleanup.h>
->  #include <linux/container_of.h>
->  #include <linux/dev_printk.h>
->  #include <linux/dmi.h>
-> @@ -24,10 +25,12 @@
->  #include <linux/kernel.h>
->  #include <linux/leds.h>
->  #include <linux/module.h>
-> +#include <linux/mutex.h>
->  #include <linux/notifier.h>
->  #include <linux/platform_profile.h>
->  #include <linux/pm.h>
->  #include <linux/power_supply.h>
-> +#include <linux/slab.h>
->  #include <linux/stddef.h>
->  #include <linux/string.h>
->  #include <linux/sysfs.h>
-> @@ -305,21 +308,28 @@ struct bitland_mifs_wmi_data {
->  	bool profile_saved;
->  };
->  
-> +static int bitland_mifs_wmi_invoke(struct bitland_mifs_wmi_data *data,
-> +				   const struct bitland_mifs_input *input,
-> +				   struct wmi_buffer *out)
-> +{
-> +	struct wmi_buffer in_buf = { .length = sizeof(*input), .data = (void *)input };
-> +
-> +	guard(mutex)(&data->lock);
-> +	return wmidev_invoke_method(data->wdev, 0, 1, &in_buf, out,
-> +				    sizeof(union bitland_mifs_output_buf));
-> +}
-> +
->  static int bitland_mifs_wmi_call(struct bitland_mifs_wmi_data *data,
->  				 const struct bitland_mifs_input *input,
->  				 struct bitland_mifs_output_head_rc *output)
->  {
-> -	struct wmi_buffer in_buf = { .length = sizeof(*input), .data = (void *)input };
-> -	struct wmi_buffer out_buf = { 0 };
-> +	struct wmi_buffer out_buf;
->  	const u8 *payload_data;
->  	__le16 return_code;
->  	__le16 function;
->  	int ret;
->  
-> -	guard(mutex)(&data->lock);
-> -
-> -	ret = wmidev_invoke_method(data->wdev, 0, 1, &in_buf, &out_buf,
-> -				   sizeof(union bitland_mifs_output_buf));
-> +	ret = bitland_mifs_wmi_invoke(data, input, &out_buf);
->  	if (ret)
->  		return ret;
->  
-> @@ -361,6 +371,24 @@ static int bitland_mifs_wmi_call(struct bitland_mifs_wmi_data *data,
->  	return 0;
->  }
->  
-> +/* Some firmware leaves the request buffer unchanged for unsupported queries. */
-> +static bool bitland_mifs_query_echoed(struct bitland_mifs_wmi_data *data,
-> +				      enum bitland_mifs_function function)
-> +{
-> +	struct bitland_mifs_input input = {
-> +		.operation = cpu_to_le16(WMI_METHOD_GET),
-> +		.function = cpu_to_le16(function),
-> +	};
-> +	struct wmi_buffer out;
-> +
-> +	if (bitland_mifs_wmi_invoke(data, &input, &out))
-> +		return false;
-> +
-> +	void *reply __free(kfree) = out.data;
-> +
-> +	return out.length == sizeof(input) && !memcmp(reply, &input, sizeof(input));
-> +}
-> +
->  static int laptop_profile_get(struct device *dev,
->  			      enum platform_profile_option *profile)
->  {
-> @@ -923,23 +951,51 @@ static int bitland_notifier_callback(struct notifier_block *nb,
->  		brightness = data;
->  		led_classdev_notify_brightness_hw_changed(&data_ctx->kbd_led,
->  							  *brightness);
-> -		break;
-> +		return NOTIFY_OK;
->  	case BITLAND_NOTIFY_PLATFORM_PROFILE:
-> +		if (!data_ctx->pp_dev)
-> +			return NOTIFY_DONE;
-> +
->  		platform_profile_notify(data_ctx->pp_dev);
-> -		break;
-> +		return NOTIFY_OK;
->  	case BITLAND_NOTIFY_PLATFORM_PROFILE_CYCLE:
-> -		if (data_ctx->pp_dev)
-> -			platform_profile_cycle();
-> -		break;
-> +		if (!data_ctx->pp_dev)
-> +			return NOTIFY_DONE;
-> +
-> +		platform_profile_cycle();
-> +		return NOTIFY_OK;
->  	case BITLAND_NOTIFY_HWMON:
->  		fan_info = data;
->  
->  		hwmon_notify_event(data_ctx->hwmon_dev, hwmon_fan,
->  				   hwmon_fan_input, fan_info->channel);
-> -		break;
-> +		return NOTIFY_OK;
-> +	default:
-> +		return NOTIFY_DONE;
->  	}
-> +}
-> +
-> +static int bitland_mifs_register_profile(struct bitland_mifs_wmi_data *data)
-> +{
-> +	struct device *dev = &data->wdev->dev;
-> +	int ret;
-> +
-> +	if (bitland_mifs_query_echoed(data, WMI_FN_SYSTEM_PER_MODE))
-> +		return 0;
-> +
-> +	data->pp_dev = devm_platform_profile_register(dev, DRV_NAME, data, &laptop_profile_ops);
-> +	if (IS_ERR(data->pp_dev))
-> +		return PTR_ERR(data->pp_dev);
-> +
-> +	if (!bitland_has_battery_entries(data->quirks))
-> +		return 0;
->  
-> -	return NOTIFY_OK;
-> +	data->ac_notifier.notifier_call = bitland_ac_notify;
-> +	ret = register_acpi_notifier(&data->ac_notifier);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return devm_add_action_or_reset(dev, bitland_ac_notifier_unregister, &data->ac_notifier);
->  }
->  
->  static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
-> @@ -996,23 +1052,9 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
->  	}
->  
->  	/* Register platform profile */
-> -	drv_data->pp_dev = devm_platform_profile_register(&wdev->dev, DRV_NAME, drv_data,
-> -							  &laptop_profile_ops);
-> -	if (IS_ERR(drv_data->pp_dev))
-> -		return PTR_ERR(drv_data->pp_dev);
-> -
-> -	if (bitland_has_battery_entries(drv_data->quirks)) {
-> -		drv_data->ac_notifier.notifier_call = bitland_ac_notify;
-> -		ret = register_acpi_notifier(&drv_data->ac_notifier);
-> -		if (ret)
-> -			return ret;
-> -
-> -		ret = devm_add_action_or_reset(&wdev->dev,
-> -					       bitland_ac_notifier_unregister,
-> -					       &drv_data->ac_notifier);
-> -		if (ret)
-> -			return ret;
-> -	}
-> +	ret = bitland_mifs_register_profile(drv_data);
-> +	if (ret)
-> +		return ret;
->  
->  	/* Register hwmon */
->  	drv_data->hwmon_dev = devm_hwmon_device_register_with_info(&wdev->dev,
-> 
-> -- 
-> 2.56.1
-> 
-> 
-Hi, the code looks good overall.
-Just one problem: Please use your known identity for your contribution
-https://docs.kernel.org/process/submitting-patches.html#sign-your-work-the-developer-s-certificate-of-origin
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
 
-With that updated in v2, feel free to include the tag:
+Critical: 0 · High: 0 · Medium: 1 · Low: 5
 
-Reviewed-by: Mingyou Chen <qby140326@gmail.com>
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The binding example in
+  Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml…
+- [Low] The comment in the ethernet-port@1 example justifies `phy-mode =
+  "rgmii-id"` by which side adds the delays: '/* Fixed MAC-to-switch…
+- [Low] The memory-region description puts driver and board policy into
+  the hardware binding: 'Initial support uses the upper 64 MiB of the…
+- [Low] In the `^ethernet-port@[0-2]$` subnode schema, the pattern only
+  restricts the unit address in the node name.
+- [Low] The binding describes seven MMIO windows (NI, DMA-LSO/SSP, FE,
+  QM, TM, SCH, XRAM), three RGMII GMACs and a packet DMA engine, but has…
+- [Low] The binding lists only three interrupts, one CPU receive-queue
+  interrupt per GMAC (eth0..eth2).
+
+--
+
+dt-bindings: net: Add Cortina CS7542 network engine
+
+This adds a YAML binding for the Cortina CS7542 network engine. It
+describes seven register windows, three per-GMAC receive interrupts, seven
+resets from a global syscon provider, a reserved queue-manager memory
+region and up to three ethernet-port subnodes.
+
+> diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
+> new file mode 100644
+> index 0000000000000..c5ba9b30e2154
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
+> @@ -0,0 +1,162 @@
+
+[ ... ]
+
+> +  interrupts:
+> +    items:
+> +      - description: GMAC0 CPU receive queue interrupt
+> +      - description: GMAC1 CPU receive queue interrupt
+> +      - description: GMAC2 CPU receive queue interrupt
+
+[Severity: Low]
+Are these the only interrupt outputs of the engine? The driver later in
+this series has interrupt enable registers for the DMA-LSO block and its
+TX queues, and a global network engine enable. It clears all of them:
+
+drivers/net/ethernet/cortina/cs752x_ne.c:
+	writel(0, ne->dma + DMA_LSO_INTENABLE_0);
+	writel(0, ne->dma + DMA_LSO_TXQ_INTENABLE(0));
+	...
+	ret = regmap_write(ne->global, GLOBAL_NETWORK_ENGINE_INTENABLE_0, 0);
+
+TX descriptors are reclaimed from an hrtimer (cs_ne_tx_timer) instead.
+
+writing-bindings.rst asks for interrupts to be described even when the
+driver only polls. If the DMA-LSO or global NE sources have their own GIC
+lines, should they be listed here now instead of being added later as
+optional entries? The tree doesn't show whether they are separate SPIs or
+are folded into the eth0..eth2 lines.
+
+[ ... ]
+
+> +  memory-region:
+> +    maxItems: 1
+> +    description: |
+> +      Reserved no-map DDR region used by the packet queue manager. Initial
+> +      support uses the upper 64 MiB of the 512 MiB DDR layout at 0x1c000000.
+
+[Severity: Low]
+Does the second sentence describe the hardware or the current driver? It
+matches the layout that cs_ne_check_reserved_memory() hard-codes:
+
+drivers/net/ethernet/cortina/cs752x_ne.c:cs_ne_check_reserved_memory() {
+    ...
+	if (!rmem || !no_map || rmem->base != 0x1c000000 || rmem->size != SZ_64M)
+    ...
+}
+
+The binding doesn't state what the queue manager itself needs: minimum
+size, alignment, or which addresses its buffer pointers can reach (the
+driver sets a 32-bit DMA mask). A board with a different DDR size can't
+tell from this text where the region may go, and the sentence will be out
+of date once the driver restriction is lifted.
+
+There is also a wording issue. The commit message says:
+
+  "Require exclusive ownership of the seven NI/FE/TM/SCH/QM/DMA/NI-XRAM
+  reset controls from the global provider."
+
+The top-level description also says the reset domain "must be exclusively
+owned by this device". The schema can't enforce that. Only the driver's
+devm_reset_control_bulk_get_exclusive() enforces it at runtime. Could the
+wording be changed so it doesn't suggest that the binding validates this?
+
+[ ... ]
+
+> +patternProperties:
+> +  "^ethernet-port@[0-2]$":
+> +    type: object
+> +    $ref: ethernet-controller.yaml#
+> +    unevaluatedProperties: false
+> +    properties:
+> +      reg:
+> +        maxItems: 1
+
+[Severity: Low]
+Should reg have "maximum: 2" here? The node name pattern limits the unit
+address to 0-2, but nothing limits the reg value. For example, this passes
+dt_binding_check:
+
+    ethernet-port@1 {
+        reg = <7>;
+        ...
+    };
+
+The driver rejects it only at probe time, through the id >= CS_NE_PORTS
+check in cs_ne_probe_port(). marvell,pp2.yaml also has three ports and
+uses "reg: maximum: 2" for this.
+
+[ ... ]
+
+> +additionalProperties: false
+
+[Severity: Low]
+Does this block really have no clock or power domain inputs? The binding
+has no clocks, clock-names or power-domains property, and
+additionalProperties: false stops a DTS from adding them.
+
+The engine has seven register windows, three RGMII GMACs and a packet DMA.
+If the SoC or global controller can gate any of their clocks, the driver
+has to assume firmware left the clocks running before it deasserts the
+resets and touches registers.
+
+writing-bindings.rst asks for bindings to be complete even when the driver
+doesn't use a feature. If the clocks are free running, could the
+description say so? There is no SoC dtsi or clock-controller binding in
+the tree to confirm either way.
+
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/reset/cortina,cs7542-reset.h>
+
+[Severity: Medium]
+Where does this header come from? It isn't in the tree or in this series.
+The only Cortina headers under include/dt-bindings are
+cortina,gemini-reset.h and cortina,gemini-clock.h.
+
+When dt_binding_check preprocesses the example, cpp stops with "No such
+file or directory", so make dt_binding_check fails.
+
+The reset indices used further down (CS7542_RESET_NI, CS7542_RESET_FE,
+CS7542_RESET_TM, CS7542_RESET_SCH, CS7542_RESET_QM, CS7542_RESET_DMA and
+CS7542_RESET_NI_XRAM) are not defined anywhere either.
+
+The binding also requires cortina,global-syscon and seven resets from the
+CS7542 global syscon/reset provider. No binding exists for that provider,
+so its compatible, #reset-cells and reset index ABI are undocumented. The
+commit message refers to "the global provider" as if it already exists.
+The MAINTAINERS patch in this series only says the provider is
+"maintained separately".
+
+Should the provider binding and header be added first, or the dependency
+on another series be stated?
+
+[ ... ]
+
+> +        ethernet-port@1 {
+> +            reg = <1>;
+> +            /* Fixed MAC-to-switch link; peer inserts RX/TX clock delays. */
+> +            phy-mode = "rgmii-id";
+
+[Severity: Low]
+The value is fine, but does the reason in this comment match
+ethernet-controller.yaml? The commit message gives the same reason:
+
+  "Use rgmii-id for the example switch peer which inserts RX and TX clock
+  delays."
+
+ethernet-controller.yaml, which the port nodes reference, defines
+phy-mode in terms of the PCB:
+
+  # Device Tree describes hardware, and in this case, it describes the
+  # PCB between the MAC and the PHY, if the PCB implements delays or
+  # not.
+
+It also says:
+
+  "When the PCB does not implement the delays, the MAC or PHY must. As
+  such, this is software configuration, and so not described in Device
+  Tree."
+
+Could the comment and the commit message say that rgmii-id is used because
+the PCB doesn't add the delays? As written, the example teaches choosing
+phy-mode by which device inserts them.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-b4-cs7542-ethernet-v12-0-388c22942101%40gmail.com
