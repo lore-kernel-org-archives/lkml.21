@@ -1,62 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797191302;
-	b=B/C0Ei6TwyQLCAYvbf11bPb1KsBIENLAdFlBp4BdQDkk3qvE+dyxAqk4buioj7LNp1Sq
-	 RBF2cceTHKar660rdVYms/XVxwUPDEvwr2C5ADWzwrPd+ApvAZY7tcK3Fb5jAWXZxOi6p
-	 Uv+4LJBU6YGsv8ZG40YOVKpnMICIPXUj/KqI2PAbxInmKu49z7cZA/7ABaGJRAum+kD4D
-	 7qbLXoMRz7hpMSFKxbnP8mn89E1Lv2q+i5U0VvpGIWZ64b5xw2btVbxswFwX9P/3i1Uzp
-	 kszj6Ac148o8lX8lvD/ET5Mi02//PQ2w0xi1WM+CBWkWYh43T00IQc8RHi+HQTl07yw==
+	t=1797191423;
+	b=swN1bW5RGcTZ6SfTiCoa6JLtaTJuXDv8bv02uGPhCl2leD77UxmX/x1trSamfUtFTPyA
+	 EIlRZYMyCTOUfcAA85q94hIWwZX7WBoHNUCwWujxmQ9Qz8jYHDSGqFkhD0+VyOvfxy4tE
+	 OxDwAUjqCEasDs0eRhEKMrdC3XZvDhIafCE6RzoEXKJfQ3oYqmlNv/SN+PEiF7d2CdL6J
+	 4JEo/vd1A+J4Ki9vHeamlQH9KAI73RWZI7rajXkvs+HoBx8i8AQqEkkzUdqdlYTVmKqkG
+	 gAWLwnw81Bhqj0oWv0pg7n/hqrhO21c8U3r7QksVcBaWPInl3+HGpjNQND1aMl+O37w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797191302;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=6M21k3zUSCHBYmUAVm3hKBIiFcNpjZe4wPbcexVOJng=;
-	b=gDMqevz3hMFWS+k1ewMlj560DRQQ3HT2kE7SycRTxxL+v3yB0zCpN4dVCIWNjXZfS5Xt
-	 W1ecOFVy3a6aqae3mLEcRvkJeBrZa91x9HhDoYJZMdiIFrdJj8vaQXRLlDPWYYPpGk9U1
-	 1snt0j5yRk8bYWO9ozGBvIxZDnDWy0Dw88A83Ifa0uewFisMBNHG7NcYikvOGQtiCFewD
-	 i+m0/cFZ0H5kMXqGdgvIB307/yQLvAkKzqI6fIhrGfTPRkyBRtOxY8aUr4cImoGiymv9Y
-	 SNA+czd3bmpXnv6k4W9eTxdlJYwVfIGiONHBACcoKl5kBv9IQEDeb1hHcAweK22K+iQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797191423;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=5fi/GgNOZSxtqlEAllFA7IL2NhSl6wQaUImKIWZu05Y=;
+	b=JibaneDyiuKCC7Hce4s2TJodqV8WQrKCHsFY0O6RC+99O8YgieVnra2AFg0pfJwXod+5
+	 RhZFIdR4+ejPj1H7MoHRoqHgtytUGCBTv4GBdvIYqAqKQQmkz83nEEI3oG5WaMQvxXkkv
+	 9tKcUkWfzN55CTDqM6DDkeuyrwvddDnwtN7iTZldIxpd/GRYMnc86kKztUqdGzSTQLBuE
+	 dSU3xtgXzl4bYHHvL9Y00VnQq2dbLLhY8hhpaAEvQ8/bBBlWTwhhfyTkgipRxE0c7xT3i
+	 YBuZNU70h8gh/X9UGq4v7dUqLA5s6BdF+/2wWx4mtonpXgloxITtXFDBbpx5Rz+FoXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kLgTizLe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=jX22i1p3;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D40606A31D;
-	Sun, 13 Dec 2026 19:48:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9247D606A31D;
+	Sun, 13 Dec 2026 19:50:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9247D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kLgTizLe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C97861F00936;
-	Sun, 13 Dec 2026 19:48:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797191302;
-	bh=6M21k3zUSCHBYmUAVm3hKBIiFcNpjZe4wPbcexVOJng=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=kLgTizLeQyqo8wg+DbyCE4bSuE/c6ae9mRIAEfCmDb7ZQDbKKxh9TVn1K9tNRs1ny
-	 Ys8I2LJX6Um0TjgC5p1H7MMB/yZGT3qdM3FoQw/zMiIhpfBShR5rNcZpj33ASbTZ/F
-	 Yq9l3hd38nIEk2Pk3BSYLOtqFCmb+D9YdgTx/kq2OzSxiUtV42jRpK3JhEZECgfEmj
-	 ygRM5qylDoxbQ1czr9PkQNpZYQfMLkGCPDtdeOFW1CZkwgMcKbn0GwE6yphjldyeek
-	 BiJxzXJqpiNwHTfQ9lrnOmLzvnQ/HXBTxVL8kqIwegToqiaqvTuj2bNGx3XQ1K231E
-	 xFHBl25xbmhQQ==
-Date: Sun, 13 Dec 2026 19:48:10 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Ariana Lazar <ariana.lazar@microchip.com>
-Cc: Guenter Roeck <linux@roeck-us.net>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- <linux-iio@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-hwmon@vger.kernel.org>, Neil
- Armstrong <neil.armstrong@linaro.org>, Marius Cristea
- <marius.cristea@microchip.com>
-Subject: Re: [PATCH v6 3/4] dt-bindings: iio: adc: add support for PAC1711
-Message-ID: <20261213194810.721e9108@jic23-hlaptop>
-In-Reply-To: <20261210-pac1711-v6-3-2be708c1376d@microchip.com>
-References: <20261210-pac1711-v6-0-2be708c1376d@microchip.com>
-	<20261210-pac1711-v6-3-2be708c1376d@microchip.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=jX22i1p3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1797191422; x=1828727422;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=9GXx+c4Qv/o4jtS7vBNHftkWycj8IZwVwsnCMKogAVo=;
+  b=jX22i1p31M+aVLRTFbjTG9vzlGu0DuYk/80L6G5UfYwMKxTpZqYHbdi+
+   4JgCloJoznwR7FHLHjRaJSRIpfpr42p1kZgJ+bvYc5rVigJac69S613de
+   RRi/bGg4/GakmNrIhPesRop7sEcKBJV8xMk9XsvGL7ee/SoI3GjF8xIkO
+   qx4FoAGbgEBCL6UDraEkZ1brMZXtRzLoR8UPwd2h/bUP8sKUpaU8TZm7/
+   9ahnqo9WloHCb2+yctWo/ILkgHOH9o8AhHrhC/H2iaHxTZb86E0Cgq2Oo
+   g/vd637u8shUoXopcifx89QAVKfH660n9yAweLeszCb+0i09wMDBSCGxA
+   w==;
+X-CSE-ConnectionGUID: 3XiaB6ibQe+FDz3NsH4TnQ==
+X-CSE-MsgGUID: evY6FzzyQ2eyfZOjYYgeXw==
+X-IronPort-AV: E=Sophos;i="6.29,98,1794898800"; 
+   d="scan'208";a="68048642"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 12:50:15 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
+ chn-vm-ex2.mchp-main.com (10.10.87.31) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Sun, 13 Dec 2026 12:50:14 -0700
+Received: from DEN-DL-M70577 (10.10.85.11) by chn-vm-ex04.mchp-main.com
+ (10.10.85.152) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
+ Transport; Sun, 13 Dec 2026 12:50:12 -0700
+Date: Sun, 13 Dec 2026 20:50:11 +0100
+From: Daniel Machon <daniel.machon@microchip.com>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+CC: Horatiu Vultur <horatiu.vultur@microchip.com>,
+	<UNGLinuxDriver@microchip.com>, <netdev@vger.kernel.org>, "David S. Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Andrew Lunn
+	<andrew+netdev@lunn.ch>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>
+Subject: Re: [PATCH net] net: lan966x: set phc->lan966x before
+ ptp_clock_register()
+Message-ID: <20261213195011.oc3woxkt4jh4rnrs@DEN-DL-M70577>
+References: <D896ED83-6D04-406F-A51A-3073B7FF0504@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,60 +83,129 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <D896ED83-6D04-406F-A51A-3073B7FF0504@stu.pku.edu.cn>
 
-On Thu, 10 Dec 2026 16:34:07 +0200
-Ariana Lazar <ariana.lazar@microchip.com> wrote:
-
-> This is the device tree schema for Microchip PAC1711, PAC1721, PAC1811 and
-> PAC1821 single-channel power monitor with accumulator. The PAC1711 and
-> PAC1721 devices use 12-bit resolution for voltage and current measurements
-> and 24 bits for power calculations, while PAC1811 and PAC1821 have 16-bit
-> resolution and use 32 bits for power calculations. The 56-bit accumulator
-> register accumulates power (energy) or current (Coulomb counter).
+> lan966x_ptp_phc_init() registers the PTP clock before it stores the back
+> pointer: ptp_clock_register() is at
+> drivers/net/ethernet/microchip/lan966x/lan966x_ptp.c:1027 and phc->index
+> = index / phc->lan966x = lan966x follow at :1031-1032 (master
+> 292ac9b693fa).  The caller lan966x_ptp_init() (:1037, reached from
+> lan966x_probe()) also runs spin_lock_init(&lan966x->ptp_clock_lock) and
+> the other lock initializers only after its registration loop
+> (:1046-1050, initializers at :1052-1054).
 > 
-> PAC1711 and PAC1811 measure up to 42V Full-Scale Range, respectively 9V for
-> PAC1721 and PAC1821.
+> Once ptp_clock_register() has returned, the new /dev/ptpN node can be
+> opened and clock_gettime() on it reaches lan966x_ptp_gettime64() with
+> phc->lan966x still NULL: the container object comes from zeroed devm
+> allocation in lan966x_probe() and nothing writes the field in between.
+> The callback takes lan966x = phc->lan966x (:717) and then locks
+> lan966x->ptp_clock_lock (:722), a dereference of the NULL pointer.
 > 
-> The accumulation-source property aims to specify what kind of hardware is
-> intended to be used/available for the user. There are two main cases here:
-> - the user wants to measure also the current/power consumed before the
-> driver insertion (e.g. from the boot to user control) and if this is a
-> runtime setting, the hardware accumulator will be reset by the default
-> configuration the driver starts with.
-> - the driver does not know what type of hardware it's dealing with. In
-> case the part is monitoring the charge/discharge current it does not
-> make sense in user-space to change the accumulator to calculate energy.
-> Same if the hardware is intended to calculate energy it does not make
-> sense in user-space to change to Coulomb counter. Changing the setting
-> from one mode to another will reset the hardware accumulator inside the
-> chip.
+> Trace from a v7.3 KASAN test kernel with an unmodified lan966x driver
+> module.  The clock_gettime() came from a second CPU while the probe
+> thread was held for 1 s right after ptp_clock_register() by a kretprobe
+> test module:
 > 
-> Signed-off-by: Ariana Lazar <ariana.lazar@microchip.com>
-> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 3a19da74d00c9dfb48e900df71a86d4686d3ec2c..ebba9b0b3f834576b422b96283f9a3cc79405c3a 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -17889,6 +17889,12 @@ F:	Documentation/devicetree/bindings/nvmem/microchip,sama7g5-otpc.yaml
->  F:	drivers/nvmem/microchip-otpc.c
->  F:	include/dt-bindings/nvmem/microchip,sama7g5-otpc.h
+>  CPU: 1 UID: 0 PID: 249 Comm: trigger Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>  Oops: general protection fault, probably for non-canonical address 0xdffffc000000062c: 0000 [#1] SMP KASAN NOPTI
+>  KASAN: probably user-memory-access in range [0x0000000000003160-0x0000000000003167]
+>  RIP: 0010:kasan_byte_accessible+0x15/0x30
+>  Call Trace:
+>   <TASK>
+>   __kasan_check_byte+0x14/0x50
+>   lock_acquire+0x106/0x2f0
+>   _raw_spin_lock_irqsave+0x40/0x60
+>   lan966x_ptp_gettime64+0x39/0x110 [lan966x_switch]
+>   pc_clock_gettime+0x99/0xf0
+>   __x64_sys_clock_gettime+0xda/0x160
+>   do_syscall_64+0x116/0x5f0
+>   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+>   </TASK>
+> 
+> The faulting address 0xdffffc000000062c is the KASAN shadow address of
+> 0x3160, which kasan_byte_accessible() computes as (0x3160 >> 3) +
+> 0xdffffc0000000000 and cannot read, because the shadow of an address
+> that low is not mapped; KASAN therefore flags 0x3160 as probably
+> user-memory-access.  0x3160 is the address of the lockdep map of
+> lan966x->ptp_clock_lock with lan966x == NULL.  On a kernel without KASAN
+> the same NULL dereference in spin_lock_irqsave() kills the calling task
+> with an Oops.
+> 
+> Found by a static analysis of probe() ordering in network drivers.
+> 
+> Set phc->index and phc->lan966x before ptp_clock_register(), so that the
+> callbacks of the published clock always find the back pointer, and run
+> the spin_lock_init()/mutex_init() calls before the registration loop in
+> lan966x_ptp_init(), so that the callbacks also find initialized locks.
+> When ptp_clock_register() fails, the clock is never published, so the
+> fields written before it stay unreachable and the error path is
+> unchanged.
+> 
+> Fixes: d096459494a8 ("net: lan966x: Add support for ptp clocks")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+>  drivers/net/ethernet/microchip...66x/lan966x_ptp.c | 13 ++++++-------
+>  1 file changed, 6 insertions(+), 7 deletions(-)
+> 
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+> lan966x-switch module built from an unmodified v7.3 driver source
+> (switchdev stubs are linked into the same out-of-tree module, the test
+> kernel has no CONFIG_NET_SWITCHDEV): a clock_gettime() on the new
+> /dev/ptp1 from a second CPU, inside a 1 s hold right after
+> ptp_clock_register() by a kretprobe test module, produced the report
+> above in 3/3 runs; with this patch applied, no report in 1/1 run and
+> clock_gettime() returned normally inside the window.  checkpatch
+> --strict is clean.  The order in lan966x_ptp_phc_init() is the same on
+> master 292ac9b693fa, where the patch applies.
+> 
+> A reproducer is available privately on request.
+> 
+> diff --git a/drivers/net/ethernet/microchip/lan966x/lan966x_ptp.c b/drivers/net/ethernet/microchip/lan966x/lan966x_ptp.c
+> index 8c40db90ee8f..7d0285aa036c 100644
+> --- a/drivers/net/ethernet/microchip/lan966x/lan966x_ptp.c
+> +++ b/drivers/net/ethernet/microchip/lan966x/lan966x_ptp.c
+> @@ -1018,13 +1018,12 @@ static int lan966x_ptp_phc_init(struct lan966x
 >  
-> +MICROCHIP PAC1711 POWER/CURRENT MONITOR DRIVER
-> +M:	Ariana Lazar <ariana.lazar@microchip.com>
-> +L:	linux-iio@vger.kernel.org
-
-We are dropping the L entrees across the tree. The top level IIO one will
-provide that assuming anyone is using standard scripts or generally awake
-if they are gathering addresses by hand.
-
-> +S:	Supported
-> +F:	Documentation/devicetree/bindings/iio/adc/microchip,pac1711.yaml
+>  	phc->info = *clock_info;
+>  	phc->info.pin_config = &phc->pins[0];
+> +	phc->index = index;
+> +	phc->lan966x = lan966x;
+>  	phc->clock = ptp_clock_register(&phc->info, lan966x->dev);
+>  	if (IS_ERR(phc->clock))
+>  		return PTR_ERR(phc->clock);
+>  
+> -	phc->index = index;
+> -	phc->lan966x = lan966x;
+> -
+>  	return 0;
+>  }
+>  
+> @@ -1037,16 +1036,16 @@ int lan966x_ptp_init(struct lan966x *lan966x)
+>  	if (!lan966x->ptp)
+>  		return 0;
+>  
+> +	spin_lock_init(&lan966x->ptp_clock_lock);
+> +	spin_lock_init(&lan966x->ptp_ts_id_lock);
+> +	mutex_init(&lan966x->ptp_lock);
 > +
->  MICROCHIP PAC1921 POWER/CURRENT MONITOR DRIVER
->  M:	Matteo Martelli <matteomartelli3@gmail.com>
->  L:	linux-iio@vger.kernel.org
-> 
+>  	for (i = 0; i < LAN966X_PHC_COUNT; ++i) {
+>  		err = lan966x_ptp_phc_init(lan966x, i, &lan966x_ptp_clock_info);
+>  		if (err)
+>  			return err;
+>  	}
+>  
+> -	spin_lock_init(&lan966x->ptp_clock_lock);
+> -	spin_lock_init(&lan966x->ptp_ts_id_lock);
+> -	mutex_init(&lan966x->ptp_lock);
+> -
+>  	/* Disable master counters */
+>  	lan_wr(PTP_DOM_CFG_ENA_SET(0), lan966x, PTP_DOM_CFG);
+>  
+>
 
+Bug is real, but sashiko flags a few high severity issues on this fix.
+
+pw-bot: cr
