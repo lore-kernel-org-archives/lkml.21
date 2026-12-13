@@ -1,79 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797164489;
-	b=hlSbkcG5QWlqKhW9qSL/vixFgH/6LllpX4wTIx7C5koEMurxVX+mwvZR2T2sPfu5plQ9
-	 DpPccGnE7d8MqjrPlPNzkq/cZICRrmjwV0iudgaZvsCeqXu9Ly/PfXehLmluHnytiyrwk
-	 3fR2N5kM0zBI8oJOdteT5uO5yt3RqIcbR5J+ljC4kysBBTuZKxJQsQbh0KinEaxEIqngy
-	 nmuIhKVbAefruU51pz1fgufDtF647m/XCaC6uMs7aMGGeqkpOf7XEIIzh34Ooq2zzL/o4
-	 8CU6Rv7578h+NIAb9L/PT9zZqo7L3BiMH9w4atyrrACvbxgqxw4Y3l2gnnb/Xjxf1Ug==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797164489;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YxUi2Sg+4v53lbK0H/a5uuXj0qCDPuXp+4zjZAEIByo=;
-	b=yLNZp1JV+28OsTivtclUe0xWek62lhSSxERvr9DQsvjEzmPb2SGzroeJEnVd/mO9acT6
-	 k5vJy6yZ3U1Nxoa2XOfjrq3irQsBPveuckCUfgY4WhSAf4J5pOdi7SciRsTUI1U44oYkJ
-	 245RLw2gsx6/w53Y38m3evs7k47oP5SZi2rMk7KHtAV3WACOAvOnFiD15tQvvidEkL9xP
-	 xOoNoayxd4mFFmDCWS7sKOjM7gK1onp/R3Z3uQ8BDJpRTR9+kMomFJ0oWsRy36diW5Xa+
-	 GYsSYk+S7x5QqTfrlfrPa9qxkDSy1otDf3uEDzfAQ/wC/5RHWi9g14ZYQPYnkUfOp9A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LirpVIKb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50AFF606A339;
-	Sun, 13 Dec 2026 12:21:29 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LirpVIKb
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797164489;
-	b=AjBRo6FQK4QNmsSmclKldIX/WNFCo0oGfrsYUxy5b4mOdgbYLL2OOfSeLFJeHZUFREUq
-	 qoMpTq7qBvNY9iYl9qWp4+MdUJh8ZXOt4TEgR9LlvFGE6zvJ4Pp7pNIA49rj6UIJFJrZA
-	 SSLwQbeW9g+FnJpAf93JUP219NehVCNOsPNAjh/YKnV7Ubxg6o4AaGqk0heXYMysfp76Y
-	 HVFkniJgUyS+4l3kYnl3fqBCdf0xI6UGOdzHBYux2xzYy8h3rn7Ij8CS11KiXBw5IlU/R
-	 COYWVRRNrRiIh90TRsJYjf+m4FE9CtzOjXtt34Wy9pMIUOBtkItk0FUz5SmRqgviXdA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797164489;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YxUi2Sg+4v53lbK0H/a5uuXj0qCDPuXp+4zjZAEIByo=;
-	b=AN8ykO+1lt2fWRnAs/7uGtwiahSRbEEug8ukflrlRHNhs3qgP765Z8DTza2ORsXgS+M4
-	 dllS8tLfDYf8NGlkCeNXLLDG0zz7a81l5GfaRai3hJ9tZc7pnghBjbNjsu2XOBkcuXpvj
-	 92A1n9+QTpTvNFNKintVcEn3Kq3uC1KZ7pvD8qMhu4rrjeOeSc4GVFC99u0bGQU27+KQN
-	 X8A/idti7xwIQaJkzGYCcHUAbDHid0OvIj8zXVNmuLeystbh2IDjxgO5tK2RxaPfRLXAA
-	 m9rBIsKIKEutySLVx4QWk2gXovA0B9mXmEvEUdEdOy32JD0epQYO4ytyKlenyfkaU5Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797164496;
+	b=xOHMHOgYz2bVPGlblml2ZCKptyv9iTrMqnuL1LpriJurD1agY3nP9TeE0kIIFB4bMqIv
+	 fP3gt5/2L7b2YFMNu0N+heZxNix2kHbtALqqKpHmh37u79SQQGj5GZfbAGvX26zvUCHJj
+	 C7ZRpoIwQVd99IWAABpgE0GEHAPGbrY1J31g8E9pN7WzEFrsp5fu5mugz9PGHU5A1eVYp
+	 6hR5GS+uAdaYD6rma7nD1pY9QLDaTN1m8h5Nae+RIHKmujG5q/OUpmCYoS7X2Uag6h2k2
+	 07f6vRSY4FgG9nw81RLdW7TGzPpJ0UKVNc8ocskYNK3GZBvfTmUoDljJudlsW1XkChQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797164496;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yCFXGEuhsI+I+FEr/fE3vtFXwLZ7N/WA+h6TbxkOgOw=;
+	b=qpZ9REWr2Y2tS28xUzGIqlXAt3uyD8opFAy2WTv7OTsuHT1Nks8LZPLjLGTs7Gd03VX6
+	 n3WN+YvHw8MlkaoPWYWv1q+jJMMofO3aVb77mz/nkY1qyBcsSn6ndab+8x7NWkPHN/E8J
+	 AaqSdpR3vC3Tyf9BaGaXXLaYtICsukKn2dK0RNdft/f9NG/kVvbK1Jag9Y/78jU/8PDHv
+	 kAlctneeMiY+tzEjE2Dr2mUUHuxpOBN08AMyzZgttfvnjxV6+znK70yHHFDHhMZ/cyyIw
+	 9QUzeeklh/+xha4P+1QTd5QyC7nQLns5FWUORl5YneMo9rQ9gh+zIseAbTHox5bC1Ww==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k6fMoGSW;
+	arc=none smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7D3D91F01565;
-	Sun, 13 Dec 2026 12:21:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797164489;
-	bh=YxUi2Sg+4v53lbK0H/a5uuXj0qCDPuXp+4zjZAEIByo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=LirpVIKbEhHd43FhWNrvJrUSlUphClnYyv6/knpQeZSwXjtQtgG+wgGj0Ej+PJDQy
-	 FxCBEWSDXEPmMXKSGneJCodIqh2W39TtaW3qbbqfNsSMIOs18dcym0o9dA7zA1Kwgy
-	 fyL5Qj1jApMphYs60lx6+3iUNa0VqeFW953WFGAWjuZbAn0xbz7Hid09N8tgWYeKLK
-	 CWpJOUZ9gLmClK7lLVHikExIG6iN/JwA05n7HZY+hTcHpARHOGnanG/AInzCMyhQdg
-	 5bpDnHBY4qVNmthh5q7qQ0hoFUYuqMvAAnxjFn5FIOGmsP3erOE8pCm2LDe25Go2tw
-	 HcLKMkwDtC7jg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0A3FA5349C;
-	Sun, 13 Dec 2026 12:21:28 +0000 (UTC)
-From: Felix Marti via B4 Relay <devnull+felixmarti.microsoft.com@kernel.org>
-Date: Sun, 13 Dec 2026 13:21:27 +0100
-Subject: [PATCH net-next v2 3/3] net: mctp: i3c: don't free mi while the TX
- thread is still unlocking it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD417606A697
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 12:21:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD417606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k6fMoGSW
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b88d143160so2485997a12.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 04:21:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797164494; x=1797769294; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yCFXGEuhsI+I+FEr/fE3vtFXwLZ7N/WA+h6TbxkOgOw=;
+        b=k6fMoGSW01UcLhOUXNvVC9fxtTAUZhhyvJWvHkKbE8dg2D9tMr9JMpIs+he8xpZpIv
+         gcyhZa5hzhGLmmnVnGWctmScKty6ECIx9M3Qb4W/TtslWdYrc6PTlNcLSuNIBt+rbn4/
+         PAefM1rrgSC6UKippDatgvZ+d0UuP8Mw0Xncnjtfn2l+uXxD8lQZEpp+pf8R6lOLCfpC
+         bU6Ce4BL1WOHd7DPbwwd0IYrFULCWunyf2TMVbj3ONMlw93Cku4mqn2ATnWIFjDpDQKO
+         qw/L8IejLBu2L7iylWUBxyqz32za2DgGzG5WyyyWEuHIUQDMIGrECjCK4Q25r45PCyX+
+         qoYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797164494; x=1797769294;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yCFXGEuhsI+I+FEr/fE3vtFXwLZ7N/WA+h6TbxkOgOw=;
+        b=0pgIouvP8hA8Y4ybFyzMhFu4XX8nUVm4V8vu2qI+eT+0XUGfp8STwGY0plDysJol/z
+         +ctxAd1685G9InF9xf2Xmps7ydXMmdmjhcG7aJmQ5pRqB7y8mUkSkw7OddP2Kz32sx66
+         IJdq8iNmgL4tL9yvCDHGwKh/wlIU+ax5N7Rj8c1kDQjWmT43pU6uZKMjZDSjXmX7k6ly
+         2DsI0lEfVr9Nr1HIzL/AtuGmm6ff024nYpRkINnoT89YZBs5l5ngwuzfYBahxORcVU3m
+         zwLjm4UJ79DylHXr9aJE7+DNkBsy9z0hMnrv0WxlzDx6ngmzH8P0DuQN12W0TYcw8K1D
+         uzqA==
+X-Forwarded-Encrypted: i=1; AL+hErHbWf2V6L98GyBK5K1GZOfEUiF7gUWP3oE8eXOvW6XsyFNpCluVObrHRUe4ltfvKtNqsVo/kphOmYYZFTg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGiRV5+Di1bmFhRirGCqYGpPzdR0oWfiXnpezuziVg0QKO/p+wr
+	W5SXQstCcIRorGeDETN6gvndAHUe0WYRCA1NMS9rQ0ij94h/RrhvI+gipY56ChYS
+X-Gm-Gg: AZFdTZdR+1MfBEidcF7RPma6fXuOZYoZrLxycNQ9hcinFG44hTcwKB36PmdEMMoQqFv
+	eA2hcIJwl6rnXfSajcMKx6ME6KktcOyX46udvGxT9Dnui9Owo8HvyAyVti8XixvVqIrblVLAhfg
+	YfEmlNj28mZqdO9F//Xril89UlZqjAGCaB41oV/LidaHcb81vlF+P9YCRGD5d9ohfeMypE/XsmL
+	ESlkQhIqWcveUZfvFdpWpUNCGN6zSINZ6U0i5qQPUAqlk+jhwSSqqo6FRBQYCYdqrRLhu1IvGQ6
+	o5MYT0EuWW1ri7y4yPd4gpLsm+Rp9/PnPq/XT7y0AV93udIwbWvXNzNzqAdHy2U56hCG14Yn/T8
+	9V2qi1zalfFhd6aO6rkKHlXUROXeb1AJvks3a8Z2v5s1COqLnupNmmXtLU/KO39MLg5xNxsL7sz
+	Noj79UGFRRnRQAlIPue+qVAP/krnq29l2xKHjGknZdqVLGKyiS9x5GXrWIReRrbeuhGXA/xemIv
+	JssMBhODVXEUM5lzSKYFK2P+ssZRRxRoFDNgqIdOWnEwS7T2FQxsAZtr/EZlNwRjRH0d3rNGb3x
+	udbM/2Dd38fadjpR41K2QDyiMbZ90Rn48l76mCNj2DYNxJZUlTrxFqnm5f7SDBksqXJJAYm1AI0
+	R5ZfwWTUSxxkfIYBGUg==
+X-Received: by 2002:a05:6402:274c:b0:6bc:ab23:9866 with SMTP id 4fb4d7f45d1cf-6c3c75110e9mr1756670a12.41.1797164494039;
+        Sun, 13 Dec 2026 04:21:34 -0800 (PST)
+Received: from buildhost.darklands.se ([2001:9b1:ff:d701:51eb:176f:63d9:53f8])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40db0f6d5sm958279a12.24.2026.12.13.04.21.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 04:21:33 -0800 (PST)
+From: Magnus Lindholm <linmag7@gmail.com>
+To: davem@davemloft.net,
+	andreas@gaisler.com
+Cc: sam@ravnborg.org,
+	sparclinux@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linmag7@gmail.com
+Subject: [PATCH] sparc32: pass the trap registers to sun4m_nmi()
+Date: Sun, 13 Dec 2026 13:21:23 +0100
+Message-ID: <20261213122129.2744904-1-linmag7@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,158 +98,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-net-mctp-i3c-v2-3-f9e8ad8b04b0@microsoft.com>
-References: <20261213-net-mctp-i3c-v2-0-f9e8ad8b04b0@microsoft.com>
-In-Reply-To: <20261213-net-mctp-i3c-v2-0-f9e8ad8b04b0@microsoft.com>
-To: Jeremy Kerr <jk@codeconstruct.com.au>, 
- Matt Johnston <matt@codeconstruct.com.au>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>, 
- Sam Agazaryan <samagazaryan@google.com>, Frank Li <Frank.Li@nxp.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- linux-i3c@lists.infradead.org, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Felix Marti <felixmarti@microsoft.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797164486; l=4483;
- i=felixmarti@microsoft.com; s=20261211; h=from:subject:message-id;
- bh=NKIX6tF18XUclyPqxamFmTwYQcripZSs2l56uByaSRA=;
- b=m3X9nKS7r1HTxBXxa0AIsVoZrFlICved5FWwQndHtylT+mkS84YEXWGq8lL82bLCi7yP35Hds
- SfIZ8vkSxnKCUbCvwQCvMhUPo8As2Cr79uIa6tGKPHPm9vQqxcufEo4
-X-Developer-Key: i=felixmarti@microsoft.com; a=ed25519;
- pk=hM3A8+GJsEIu770/9ZWbWxHKcxd9MHxxBWFymiHoSWg=
-X-Endpoint-Received: by B4 Relay for felixmarti@microsoft.com/20261211 with
- auth_id=1850
-X-Original-From: Felix Marti <felixmarti@microsoft.com>
-Reply-To: felixmarti@microsoft.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Felix Marti <felixmarti@microsoft.com>
+The trap entry calls sun4m_nmi() with a stale %o0 on UP and the CPU
+number times four on SMP. Pass the saved pt_regs in the call's delay
+slot so show_regs() can report the original asynchronous memory error.
 
-mctp_i3c_remove_device() waits for the TX thread by taking and
-releasing mi->lock, and then frees mi. That is not enough. In the
-contended, non-handoff case, the unlocking TX thread clears the owner
-and then still uses the mutex: it takes lock->wait_lock to wake the
-waiter. Disabling preemption on the unlocking CPU does not stop a
-remover on another CPU from acquiring the mutex and freeing mi in that
-window. Documentation/locking/mutex-design.rst says that callers of
-mutex_unlock() must keep the mutex alive until mutex_unlock() has
-returned.
-
-Bus removal is not affected, since mctp_i3c_bus_free() stops the TX
-thread before it removes the devices. Driver unbind is affected:
-mctp_i3c_remove() runs while the TX thread is still active, both for
-an unbind of one device and for module unload, which unregisters the
-driver before it removes the buses.
-
-Give mctp_i3c_device a reference count. The bus device list owns one
-reference. mctp_i3c_lookup() takes another under busdevs_lock, and
-mctp_i3c_xmit() drops it after mutex_unlock() has returned.
-mctp_i3c_remove_device() keeps the lock handshake that waits for an
-in-flight transfer, but drops the list reference instead of freeing mi
-directly.
-
-Sashiko pointed this out on v1 of this series. The fix was drafted with
-GitHub Copilot and reviewed by me. I tested it in QEMU (ast2600-evb, not
-physical hardware) with an out-of-tree module that starts an endpoint
-unbind after a TX transfer has reached a mock I3C controller. Across
-five boots, 100 unbinds and 25 bus removals completed with KASAN and
-lockdep enabled and no errors reported. The test did not determine
-which thread dropped the last reference, and the original
-use-after-free was not reproduced.
-
-Fixes: c8755b29b58e ("mctp i3c: MCTP I3C driver")
-Signed-off-by: Felix Marti <felixmarti@microsoft.com>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Magnus Lindholm <linmag7@gmail.com>
 ---
- drivers/net/mctp/mctp-i3c.c | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+Build-tested on sun4m UP and SMP and on LEON SMP. On sun4m, the
+disassembly shows the trap-frame address being passed in the delay
+slot on both UP and SMP. I have not triggered a sun4m memory-error NMI.
 
-diff --git a/drivers/net/mctp/mctp-i3c.c b/drivers/net/mctp/mctp-i3c.c
-index f2ba4217c877..ee05117d51f2 100644
---- a/drivers/net/mctp/mctp-i3c.c
-+++ b/drivers/net/mctp/mctp-i3c.c
-@@ -10,6 +10,7 @@
- 
- #include <linux/module.h>
- #include <linux/netdevice.h>
-+#include <linux/refcount.h>
- #include <linux/i3c/device.h>
- #include <linux/i3c/master.h>
- #include <linux/if_arp.h>
-@@ -76,6 +77,8 @@ struct mctp_i3c_device {
- 
- 	/* Held while tx_thread is using this device */
- 	struct mutex lock;
-+	/* One ref for the list, one held by TX until mutex_unlock() returns */
-+	refcount_t refs;
- 
- 	/* Whether BCR indicates MDB is present in IBI */
- 	bool have_mdb;
-@@ -266,6 +269,7 @@ __must_hold(&busdevs_lock)
- 	mi->mbus = mbus;
- 	mi->i3c = i3c;
- 	mutex_init(&mi->lock);
-+	refcount_set(&mi->refs, 1);
- 	list_add(&mi->list, &mbus->devs);
- 
- 	i3cdev_set_drvdata(i3c, mi);
-@@ -308,6 +312,12 @@ static int mctp_i3c_probe(struct i3c_device *i3c)
- 	return rc;
- }
- 
-+static void mctp_i3c_device_put(struct mctp_i3c_device *mi)
-+{
-+	if (refcount_dec_and_test(&mi->refs))
-+		kfree(mi);
-+}
-+
- static void mctp_i3c_remove_device(struct mctp_i3c_device *mi)
- __must_hold(&busdevs_lock)
- {
-@@ -327,7 +337,8 @@ __must_hold(&busdevs_lock)
- 
- 	/* Safe to unlock after removing from the list */
- 	mutex_unlock(&mi->lock);
--	kfree(mi);
-+	/* tx_thread may still be returning from mutex_unlock(&mi->lock) */
-+	mctp_i3c_device_put(mi);
- }
- 
- static void mctp_i3c_remove(struct i3c_device *i3c)
-@@ -344,7 +355,8 @@ static void mctp_i3c_remove(struct i3c_device *i3c)
- 	mutex_unlock(&busdevs_lock);
- }
- 
--/* Returns the device for an address, with mi->lock held.
-+/* Returns the device for an address, with mi->lock held and a reference
-+ * that the caller drops with mctp_i3c_device_put() after unlocking.
-  * Returns NULL if no device matches, or if kthread_stop() interrupts the
-  * wait for busdevs_lock. The bus removal path holds busdevs_lock while it
-  * stops this thread.
-@@ -359,6 +371,7 @@ mctp_i3c_lookup(struct mctp_i3c_bus *mbus, u64 pid)
- 	list_for_each_entry(mi, &mbus->devs, list)
- 		if (mi->pid == pid) {
- 			ret = mi;
-+			refcount_inc(&mi->refs);
- 			mutex_lock(&mi->lock);
- 			break;
- 		}
-@@ -427,8 +440,10 @@ static void mctp_i3c_xmit(struct mctp_i3c_bus *mbus, struct sk_buff *skb)
- 	}
- 
- out:
--	if (mi)
-+	if (mi) {
- 		mutex_unlock(&mi->lock);
-+		mctp_i3c_device_put(mi);
-+	}
- }
- 
- static int mctp_i3c_tx_thread(void *data)
+ arch/sparc/kernel/entry.S | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/arch/sparc/kernel/entry.S b/arch/sparc/kernel/entry.S
+index a0c444ea1107..5844e1093ce6 100644
+--- a/arch/sparc/kernel/entry.S
++++ b/arch/sparc/kernel/entry.S
+@@ -749,7 +749,7 @@ sun4m_nmi_error:
+ 	wr	%l4, PSR_ET, %psr
+ 	WRITE_PAUSE
+ 	call	sun4m_nmi
+-	 nop
++	 add	%sp, STACKFRAME_SZ, %o0
+ 	st	%l4, [%l5 + 0x08]	! sun4m_irq_global->mask_clear=0x80000000
+ 	WRITE_PAUSE
+ 	ld	[%l5 + 0x00], %g0	! sun4m_irq_global->pending
+
+base-commit: c95443b98771a74c6689f5e7bbc56794fe95f550
 -- 
-Git-157)
-
+2.43.0
 
