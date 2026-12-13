@@ -1,78 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797192485;
-	b=0KNeaQGPIkGmz+5bXbkPTZGGyeJUA44/sVu7QBpvJDjs6qSVwPfchqLcTRTbqv077GIb
-	 0LxFmxFyaVZznL03qdMAxSqfTJ2Pc2g0nMwzNziF7h4J3Av+hYMmEaJPZ1PX0Let8KyRe
-	 raQ9AWhSF52rry2+KipNtKyT3+QcvUr8aQnGZcG6nIht91VkqGdt/7isk9YcBLDhgvMVy
-	 23SVX1zunGUbsH9nmBvbBK7oV/t+FkrKwy/DOaOqzoCzHETtn8euL6/i072h075K5ebVK
-	 4KDF9nexGQlr2cHtvogGZHTDSiSOKAFe6th6Y2oQqszE+8jvImc3UNCLW02iHIrbJow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797192485;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=j+ZJi9V3Sq5KBVZOTjfldpHUisqeUtcOfYZpQTDhmuI=;
-	b=BN+zIbPuzAKjUrazUv/j6yCTEAnqEAckFvvZDPnrEydK0VDI5rr6VZES3/YUSxKWxQWW
-	 jyjWQUI3uX1pJumPv4Tf7cjwfJeADdSPO5pKqhNthnirmbvweG0AWpr45WzzkAck1IEud
-	 kXiNw9dRT6SdQsFj/bxTYDYjYZFspyz4bavQxnhVmpoZz9C5WHnoLAnXjTAC5Rb7orp3h
-	 Ox/tm3YsU5G3WtD1WRBMUaqDtDfgYN926yUJ7k+8pKIVBYypBLu6MR+B5fxc1Jy1OH5j6
-	 Zm2CUxSXFbDnde5zx/OgH4dwBFnLGaIgZJmkpadujn6Lj2jUInFkowGRBy1Wr52V/NQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6zCeTys;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAAFB606A31D;
-	Sun, 13 Dec 2026 20:08:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6zCeTys
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797192485;
-	b=DDWjfbp7VTycY6Sbe1LZtSK9jll2t7U2NzGViy3sJb341QWTRisZrIkCPhUmrrttAuh9
-	 TX3xgnyMAF9ks5dENSuhg4iz8ht/3ijLeoymVCDeenTgyYWw5mF48RAYNeh9/DzJaoTvw
-	 KOpoGjKs9jS9rJIQAuuOofc+/+04tJIc8l7TFKenOsdY5jb7jMJDrgR9Cuqop97rWOhul
-	 vD1b5o6HkCaS2ijEZDsbAjGHlS1eBjP1rVxmv1YQVulbpE0AZFSOpdOoXwEljNTviTuon
-	 xuiySNUaAcy3PYj/reTNjpeAwgsMMVbb4oyYPHaRiSVcw/QhRoAiZX+JNJbh01wx8Yg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797192485;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=j+ZJi9V3Sq5KBVZOTjfldpHUisqeUtcOfYZpQTDhmuI=;
-	b=Wy6QCMKZmCQnCp3GxCfjOyZppc2UkiBMIVfNmGKUOTpwKFkXRoXWmBzAYe3j9kGFqcv2
-	 poH6C+5yirYZPsmpGlhod4zibFyabWRRoUsnI+BL4h+r5JvXkEKM2RG9qDZuvI11TgamU
-	 PGIZD1PqyEI9QIdCmBUYUNgOHgsyJJAkGUZrTS1Yz5RYVuoH0OgHQm+AGnjNW3PpUUF7a
-	 nb3B0jW5UDLQjt1zelPvfYAU822nVh/ODrcaWelVuFFZq5TNu/pRaN8UengTrzFO+5CDc
-	 LC7WGUbdJwlnUcpRVNrykE7nQUxYnEOQf3zP2hnDIP/f9xBxJ7ZxOPgkFjmEOjiYKDw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797192584;
+	b=0sdMN7NnEee4JmQDEc25a7hKhOQyse0R4tUjEolSP+9Ege4B0dE3K0+4WASH6AAIteYK
+	 o/dTOXracpbvm5lptd2Rd57VJTKeaPnLgajvPc9KVXF2OrJhaUosQpzJcHbwiPUmMqzIE
+	 PJIYOL91yiu7U3Q0Tn4wUHaEFK8u+sZtwGxttyce/RyzROfNuZWPsNhd9HGn4thAS8bGN
+	 YV8aE3y2XQGBadOYgg6OuQ7XycoB2NogY+ye/ptXx8J6IErbxfX4ICqlcwspa5IUVEYVD
+	 6MZYq0CkJQCiqbnkWrO48BrgphrmzKyYdowehY41bUxqgNJecbE7BtOhLAwANEdJXjA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797192584;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=o7PyjoJyhU6SyLI9cNGpn/P9H4EGoPUzMuA8XuZd2jE=;
+	b=q6PZ5tCElW3I1pXJ7n+kfskj2luc9OKR6cE4vEtp1XGOR+3wYlzVWOBQ/CWhk1qcvrAt
+	 yG62aYbbT0jSLpAhohs7T560BbTTsbfMKadh997EVvkJQc4umiEnGggshkF7uQj0V7QPM
+	 U2IHR3eItIB+CCNoNhgM19ryAbEaL9tnvwHbyRvElx3JOKje67VaKxW6YduYgOyXz1O/K
+	 GQY1sC7IoQ8EhJFMyPSNpPSG1lxXiwHsz77irU1YxzWyNJ5r0JHOs/SnLeZxSIQVPd3IK
+	 wNsrg9wDW8ELEwOP7IWXu8VQqU85NcHWnF5iDS3kmzFPbRuT2gPBBK65TqJIC6wc5ug==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=gZHg9VJR;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E292C1F00936;
-	Sun, 13 Dec 2026 20:08:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797192485;
-	bh=j+ZJi9V3Sq5KBVZOTjfldpHUisqeUtcOfYZpQTDhmuI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=I6zCeTysjLCghyg/tcIVIYZVofeQ3OJ8/tZcoBzym78J5oQwIyWI14rxN8O0G3VcI
-	 0hAwsg5XJmR83xhXQ4EMIkoE9iEehlOj/ZA/ssxIX8fWGa6zfyuqXe/C7zxlwDcLsB
-	 YRSeycLOBpfCHpvQZ8EqDgtMSbTno6M52VAocYLJ/ueZHsNtOLJ11tZBTcr5EdXyZk
-	 J+7T8Zbs80FgTYZz8oSG2Y0x9oSjG9YLLPeQCZ788qJplj6XumAMR6/4pcotsaQdoL
-	 9UhaNReQsvSQkPdrrzZDmokmsy3DvJL2JPPJ/f3EYxukDcKGq1Vn6g6dUxMxsxeuee
-	 Ylv3ad0Dezn7w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 68A6553674;
-	Sun, 13 Dec 2026 20:08:04 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Sun, 13 Dec 2026 20:08:00 +0000
-Subject: [PATCH] serial: meson: Restore the port after hibernation
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3313606A329
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 20:09:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3313606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=gZHg9VJR
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c559930c761so363624966b.2
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 12:09:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797192582; x=1797797382; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=o7PyjoJyhU6SyLI9cNGpn/P9H4EGoPUzMuA8XuZd2jE=;
+        b=gZHg9VJRqPNTSE22XekA9GPyl7umCTe1oPAA1Nfcdfd2IKqQnk5+fvkoM8ydrVb10Q
+         dkMFVRWbDpEq8t0X18ieeup0WBpjEc6R+FGcnMP5t368JIP7gsXfOT3RQ2c9NIR5uM3k
+         +PL+Gr2Fv/5VHkfFXUEe2pjPCq82CrVpdzP12S1lUhiqn+bB25GR138Io2++eDVeuhDw
+         40aWStgzRMf08HyollN7/kyHdRakHgFjvj9yNNH3Nn5/tcdQSyMUwZU2isWL+esA8feg
+         8XfbdEGl8nrnjFcTpwW3YpWxkZ4enE1nHuX0Fqd6skbNMoUR2G63DAGcvHnFYFv1o91G
+         GynQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797192582; x=1797797382;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=o7PyjoJyhU6SyLI9cNGpn/P9H4EGoPUzMuA8XuZd2jE=;
+        b=YprCftRDTk5l5cflSrvg7CWF0ijd05JxdWKNxQtH9RLVeqXFHNAdOl+hlkMxvjPujz
+         uyRpg+sHprFkaOBiJi/tRr1jiX37SAdaAThgczzM5C2094Mxaci/uf3spiwWoiNFWbna
+         RdmvB+Lb1tGNRp2LELiiEwEeslFd2eHFKbr4HTdSSG4VG7l6dFFHvJW6V/4O1kXfzPWJ
+         Et5TWoCl8Z7K8vcAlWfQKitHj3zGoQ0A1FXHV8/aPgFuN1z661HGPvp46jcE5IDdHegH
+         t3Ss7q8PY8JguoQEA4QS+S9yVVno8hQh8NIKZrQW1X3lNTftKmnl7ai2BlNr72W9O9g+
+         Flvw==
+X-Forwarded-Encrypted: i=1; AL+hErELoNP6Fhb/zmj9/KP74zsqV/kxxKRx5VKlbsPf3Ss044DF3npy2OSrl6WFlVftFco6vmGM9PUeFsM0mdA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGEgaDMk1aofNmv+QgPVeX3yNMOxUai5Dy9IqgqnrqdzPicKYwY
+	+Q71KokghL8kx/schL4ZZocph7fyEdhJOCzPzcJh9cCyFifjKoxhAh+QuWL9O3Vc9ME=
+X-Gm-Gg: AZFdTZdUxjG3C14UQUq8e2eQ9yUX2gY/uNYzr2Le/WHll1EZQSZjMy+1fcHGtHy57yf
+	QImBOXUz6G2cUZGDjlTbglPWmm4iblaRRaQX3A6GDWouJWjW7lANMk+vG9CkFl2m0T0aanb91+R
+	c9tIMGofhG9K5dw2EGhsaL2lQLI2MtoWZ9lp53XpfKKf5cXyJzvTNS5Rx5IxAcPAxsfkwm6veH6
+	JMqEhowYkb1iUcGE5haivdhrNdNsCgmB6IoDG7Nv4RGSyehuJ03p1i8DEgf5OE6bweTZwm6EX/y
+	NC4pSvUzwXqEZpXFzaL8pf6UNpo3AmfqPX7zg6dGpmqyFOUjpcghNR1KWlUi37mVI0MGRsHZS2a
+	eYUTdRQBsIlNO59/sBexO4MTsg6s4DP6YwHdfru3UPRx/7rXKNB1TA3ZCvNJ7FhTINdcr1kHYaW
+	PUtSPRPkyc8k269912cfbMTtKADWMbxkqdMFZxP9KrKF1e0MEEdLfeSDEFXzCuJylTHnInhk+NS
+	/iv+NQmjEZA30Nuufoa9iuWKRXpSv7uVLrE8CCT2XM/RXBMqMDDVTtm989l6NsVxG1Jw6yaHYtZ
+	KNoIEGkFOYQgM/Tr2TQd6Dc=
+X-Received: by 2002:a17:907:940a:b0:c55:92a2:9136 with SMTP id a640c23a62f3a-c55f398184dmr225948666b.37.1797192581875;
+        Sun, 13 Dec 2026 12:09:41 -0800 (PST)
+Received: from [172.16.0.229] ([159.196.52.54])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b30b2e7asm22453705ad.28.2026.12.13.12.09.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 13 Dec 2026 12:09:39 -0800 (PST)
+Message-ID: <991b69e6-1b43-4ba0-addc-640610fc2c04@suse.com>
+Date: Mon, 14 Dec 2026 06:39:34 +1030
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,131 +92,171 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-b4-meson-uart-pm-v1-1-af88955dc669@iav.lv>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MTQqAIBBA4avErBtI7f8q0SJrqlmooRWBdPek5
- bd4L0IgzxSgzyJ4ujmwswkiz2DeJ7sR8pIMspC1kEKhLtFQcBavyZ94GNRtJTu1lFo0NaTs8LT
- y8y+H8X0/DVjCjGIAAAA=
-X-Change-ID: 20261213-b4-meson-uart-pm-b85293d4b176
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- linux-serial@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3282; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=f3k/Sp+/7McplGhM5HUwts8YZ5e1nez6+fDbfN9ORxY=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNlyv5UNv/nYnkz6IJWUtbnAgvGmsuR1nn+WL4yV9UKrt
- MtWM+Z2lLIwiHExyIopskw4pHErY8nVv/4e5g9g5rAygQxh4OIUgIl0+DAy9NzfOj+5suhZX2fS
- /D1rIiI+eKpH9uZkvM3vNV3GnHJiOiPDlJJnTz7wvWapqyyqLVW6eGyffoO2pr6R1IFEwWLZ/QF
- sAA==
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
-Reply-To: iav@iav.lv
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] btrfs: fix NULL end_io call when submitting a repair read
+ fails
+To: Miroslav Cimerman <mc@raidlab.org>, linux-btrfs@vger.kernel.org
+Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
+ Josef Bacik <josef@toxicpanda.com>,
+ Johannes Thumshirn <johannes.thumshirn@wdc.com>, linux-kernel@vger.kernel.org
+References: <20261123175633.2058431-1-mc@raidlab.org>
+Content-Language: en-US
+From: Qu Wenruo <wqu@suse.com>
+Autocrypt: addr=wqu@suse.com; keydata=
+ xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
+ 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
+ 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
+ 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
+ gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
+ AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
+ FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
+ Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
+ +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
+ WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
+ /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
+ qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
+ rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
+ Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
+ E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
+ vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
+ g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
+ AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
+ SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
+ Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
+ 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
+ os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
+ UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
+In-Reply-To: <20261123175633.2058431-1-mc@raidlab.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-From: Igor Velkov <iav@iav.lv>
 
-meson_uart has no system sleep callbacks, so after resume from
-hibernation the UART registers stay as the kernel that loaded the
-image left them. On ODROID-HC4 that kernel does not open ttyAML0:
-AML_UART_CONTROL has RX_INT_EN and TX_INT_EN cleared, and
-AML_UART_MISC keeps an RX interrupt threshold of 15 bytes, which the
-driver never sets. The console prints, but input, SysRq included, is
-lost.
 
-Suspend and resume the ports with uart_suspend_port() and
-uart_resume_port(). With no_console_suspend the serial core resumes
-the console with set_termios() and start_rx() only, so add a
-start_rx() that writes AML_UART_MISC as startup() does and enables
-the receiver and its interrupt.
+在 2026/11/24 04:26, Miroslav Cimerman 写道:
+> repair_one_sector() sets up the repair bio without an end_io callback.
+> Its completion does not need one. btrfs_check_read_bio() recognizes a
+> repair bio by its bio_set and hands it to btrfs_end_repair_bio().
+> 
+> btrfs_submit_chunk() can fail before the bio reaches a device, when
+> btrfs_map_block() or btrfs_lookup_bio_sums() returns an error. It then
+> ends the bio with btrfs_bio_end_io(), which calls bbio->end_io. For a
+> repair bio, that is a NULL pointer:
+> 
+>    BUG: kernel NULL pointer dereference, address: 0000000000000000
+>    Workqueue: btrfs-endio simple_end_io_work
+>    RIP: 0010:0x0
+>    Call Trace:
+>     btrfs_submit_bbio+0xf1a/0x20f0
+>     btrfs_check_read_bio+0x758/0x12e0
+>     process_one_work+0x68d/0xf30
+> 
+> btrfs_bio_end_io(), btrfs_submit_chunk() and repair_one_sector() have
+> no frame of their own in the trace.
+> 
+> This can happen on the first submission in repair_one_sector() and on
+> the submission to the next mirror in btrfs_end_repair_bio(). On the raid
+> stripe tree, the mapping can fail for one mirror only.
+> btrfs_get_raid_extent_offset() returns -ENODATA when the stripe extent
+> does not list the device of that mirror.
+> 
+> Complete a repair bio that fails in btrfs_submit_chunk() like a failed
+> read of its mirror, from the end I/O workqueue. A read to a missing
+> device completes the same way. The repair code then tries the next
+> mirror, or fails the read when no mirror is left.
+> btrfs_end_repair_bio() needs the mirror number and the saved iterator.
+> A submission that fails in btrfs_map_block() sets neither, so set both.
+> Each retry runs as a new work item, so the retries do not nest.
+> 
+> A mirror whose submission failed counts as a bad mirror. When a later
+> mirror returns good data, btrfs_repair_bbio_failure() runs for that
+> mirror too. On a zoned file system, it starts a relocation of the block
+> group. Otherwise, it writes the good data to that mirror. This write
+> does not use the raid stripe tree, so it does not add a missing stripe.
+> After a transient error like -ENOMEM, it rewrites a good mirror.
+> 
+> Fixes: 7609afac6775 ("btrfs: handle checksum validation and repair at the storage layer")
+> CC: stable@vger.kernel.org # 6.6+
+> Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
 
-Tested on the ODROID-HC4 console: input works after 5 of 5
-hibernation cycles with no_console_suspend and 3 of 3 without it,
-0 of 4 before. s2idle and deep pass, 3 of 3 each.
+Reviewed-by: Qu Wenruo <wqu@suse.com>
 
-Signed-off-by: Igor Velkov <iav@iav.lv>
----
- drivers/tty/serial/meson_uart.c | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+Personally speaking I'm not a fan of allowing NULL end_io() for repair 
+bio and completely rely on the btrfs_check_read_bio() to handle it.
 
-diff --git a/drivers/tty/serial/meson_uart.c b/drivers/tty/serial/meson_uart.c
-index 03faa39de51a..7cfe8acbbbe2 100644
---- a/drivers/tty/serial/meson_uart.c
-+++ b/drivers/tty/serial/meson_uart.c
-@@ -122,6 +122,19 @@ static void meson_uart_stop_rx(struct uart_port *port)
- 	writel(val, port->membase + AML_UART_CONTROL);
- }
- 
-+static void meson_uart_start_rx(struct uart_port *port)
-+{
-+	u32 val;
-+
-+	/* A hibernation restore leaves these as the boot stages set them */
-+	writel(AML_UART_RECV_IRQ(1) | AML_UART_XMIT_IRQ(port->fifosize / 2),
-+	       port->membase + AML_UART_MISC);
-+
-+	val = readl(port->membase + AML_UART_CONTROL);
-+	val |= AML_UART_RX_EN | AML_UART_RX_INT_EN;
-+	writel(val, port->membase + AML_UART_CONTROL);
-+}
-+
- static void meson_uart_shutdown(struct uart_port *port)
- {
- 	unsigned long flags;
-@@ -516,6 +529,7 @@ static const struct uart_ops meson_uart_ops = {
- 	.start_tx	= meson_uart_start_tx,
- 	.stop_tx	= meson_uart_stop_tx,
- 	.stop_rx	= meson_uart_stop_rx,
-+	.start_rx	= meson_uart_start_rx,
- 	.startup	= meson_uart_startup,
- 	.shutdown	= meson_uart_shutdown,
- 	.set_termios	= meson_uart_set_termios,
-@@ -805,6 +819,23 @@ static void meson_uart_remove(struct platform_device *pdev)
- 	uart_unregister_driver(uart_driver);
- }
- 
-+static int meson_uart_suspend(struct device *dev)
-+{
-+	struct uart_port *port = dev_get_drvdata(dev);
-+
-+	return uart_suspend_port(meson_uart_current(port->private_data), port);
-+}
-+
-+static int meson_uart_resume(struct device *dev)
-+{
-+	struct uart_port *port = dev_get_drvdata(dev);
-+
-+	return uart_resume_port(meson_uart_current(port->private_data), port);
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(meson_uart_pm_ops, meson_uart_suspend,
-+				meson_uart_resume);
-+
- static struct meson_uart_data meson_g12a_uart_data = {
- 	.has_xtal_div2 = true,
- };
-@@ -846,6 +877,7 @@ static  struct platform_driver meson_uart_platform_driver = {
- 	.driver		= {
- 		.name		= "meson_uart",
- 		.of_match_table	= meson_uart_dt_match,
-+		.pm		= pm_sleep_ptr(&meson_uart_pm_ops),
- 	},
- };
- 
+But that will require a much larger change, and the current one is good 
+enough.
 
----
-base-commit: 9fad79584d4dfea535eb3c43a83d2ed639a6537f
-change-id: 20261213-b4-meson-uart-pm-b85293d4b176
+I think we may want to rethink how we organize all those endio call 
+chain in the future.
 
-Best regards,
--- 
-Igor Velkov <iav@iav.lv>
+Thanks,
+Qu
 
+> ---
+> Found with FuzzyRAID, a fault-injection tester for RAID that is not
+> public at the moment: a repair read whose mapping failed, on zoned
+> RAID1.
+> 
+> The tests use a test-only injection that fails the mapping of repair
+> reads in btrfs_submit_chunk(). The file systems had bad blocks on the
+> data of one device, and reads went to that device. Without this patch,
+> the first failed repair read crashed the kernel in 5 of 5 runs: 3 on
+> RAID1C3, 1 on RAID10 and 1 on RAID6.
+> 
+> With this patch and the mapping failing for the first mirror each repair
+> read tries, RAID1C3 and RAID6 read all data from another mirror, in
+> 2 of 2 runs each. RAID1 has no third copy, and its reads returned -EIO
+> (1 run). With the mapping failing for every mirror, RAID1C3 and RAID6
+> returned -EIO too (1 run each). None of the 13 runs with this patch and
+> the injection switched on crashed or hung. 4 of them also had Josef's
+> patch below. Without the injection, both kernels read all data from
+> another copy. The btrfs_lookup_bio_sums() failure path is not tested.
+> 
+> RAID10 needs "btrfs: don't drop the error of the last split bio" from
+> Josef's data integrity series for the -EIO. Without it, a read that
+> spans both mirror pairs can return wrong data without an error. In
+> the 2 RAID10 runs with this patch alone, sha1sum read 7 of 8 files
+> without an error and got wrong data. That also happens without this
+> patch when both copies are bad: in 2 of 2 runs, 522241 and 522210 of the
+> 1048576 bytes of a file came back wrong. With both patches, the RAID10
+> reads returned -EIO in both runs, one with the first mirror failing and
+> one with every mirror failing.
+> https://lore.kernel.org/linux-btrfs/20261120-b4-btrfs-data-integrity-v3-1-4de4b91b826e@toxicpanda.com/
+> 
+> Kernels before 6.19 need a backport: simple_end_io_work() is
+> btrfs_end_bio_work() there, and 6.6 and 6.12 have no end_bbio label.
+> Backports can follow if needed.
+> 
+> The analysis, the fix and the tests were done with the help of an LLM. I
+> reviewed everything.
+> 
+>   fs/btrfs/bio.c | 13 +++++++++++++
+>   1 file changed, 13 insertions(+)
+> 
+> diff --git a/fs/btrfs/bio.c b/fs/btrfs/bio.c
+> index efbce4d549ff..46df424e9667 100644
+> --- a/fs/btrfs/bio.c
+> +++ b/fs/btrfs/bio.c
+> @@ -840,6 +840,19 @@ static bool btrfs_submit_chunk(struct btrfs_bio *bbio, int mirror_num)
+>   		btrfs_bio_end_io(remaining, status);
+>   	}
+>   end_bbio:
+> +	/*
+> +	 * A repair bio has no end_io callback. Complete it like a failed read
+> +	 * of its mirror, from the end I/O workqueue. The repair code then tries
+> +	 * the next mirror. A direct call would nest once per mirror.
+> +	 */
+> +	if (bbio->bio.bi_pool == &btrfs_repair_bioset) {
+> +		bbio->mirror_num = mirror_num;
+> +		bbio->saved_iter = bbio->bio.bi_iter;
+> +		bbio->bio.bi_status = status;
+> +		INIT_WORK(&bbio->end_io_work, simple_end_io_work);
+> +		queue_work(btrfs_end_io_wq(fs_info, bio), &bbio->end_io_work);
+> +		return true;
+> +	}
+>   	btrfs_bio_end_io(bbio, status);
+>   	/* Do not submit another chunk */
+>   	return true;
+> 
+> base-commit: 65101fe10b3008186b813b628ee3a611b0e70ce6
 
