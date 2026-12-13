@@ -1,58 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797158931;
-	b=do2oGFjW1DB7CICbc4Xt+A9rrsKgcBr300eGLYMzdj+yPTATpNM15FrJqFKOCr/wh/sY
-	 Nr9BIQl4owOZquyb3+UYmAhK4+/XE1/WjHCtCFo8ZTteUNKKeb7aZCqiuD6tIOa69RPHf
-	 bCuzwxs1ONOHmrRXHe/1R7qg4ux5TGnn5AOBxBWOoh8KM0qLexqHjv2Pnne7yPC43EuLQ
-	 W2SjrQk1CdQEcWYwoZCoy2mKgd6d6/6NN0U5094Gtx96sBpktB3MgKSUDIBQR73C6X50e
-	 qlP/Ugqpp45x99/DmslSv6zTFczr4buXkaruzM3m4tu6siUka0xK2fSTWntGcu3Qh9A==
+	t=1797159036;
+	b=JGufshB3buyMO5m7pPBV76CB4ZCAonml7EPHzo2T+R8efCsDlM+Alhr4JUQaxlFzX16X
+	 7oy6c8U7c5qtvmLBFaSBoFN+jR09yKwfCZhqqs5PADQpnmSlUvydFubRl64evMfjLD60j
+	 UejhLVmbifXFM7z1+bWyuCSHANRaStSG0caQ8XInoh7FDwFGdCe95jODgoeAog+mU3v1w
+	 xcWpTruaW/9yS5T9HcHU8xfP58SJUu3Yhlr8IPD/lGbVXQgCMJ4BioSSd7weud1O6+srG
+	 uZjre4HVnueHYFn1ZtheCYTD45EK/uBoXrhh5MH+actcUKm9ebWzH+4nuyjC0n2Imng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797158931;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=A2jRzbGlwHKvuJx0MeTKVD8BAgY5st8jG5J6LoOWnTA=;
-	b=AmyTk39c5G8T7AlDdYpZryXoMzcJx+VAjIV4f+Y0PXspj5ItNQhJPpH8tkmZij3HMNgr
-	 WAPemTimjs+TUF+ieuLiFsAp4Jx8O60IMcFiQwHr34GyV1G+oM5tbW8JVKojaVm02FagA
-	 aR9NPP/UQnOCT0UoKfjCLSjTm8aoglOEkZvcFtyQXESmc7EAOJ4jP+afAX9xfGKE+JpQL
-	 yMc4GshzA8y5qh6IROQwEw7NHNQeH0/J+Bz8lwKrmgIB/zULKFGojiR1L6smwk9UJuOWy
-	 yyY/Eb7SJfYtf0hzB3OCfVpSRcRLdZsD0BUVFkEJBvZ2cxbz5UcxXhK2TVjXuE1K0tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797159036;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Ny1KoLWfngdABzaSRO6lOXdMInARs1w2YVowzN8rvYU=;
+	b=P1LSyTGeFh8effhknZzqE1qxzxHyId70MYlqgnYIgP/yU9M/Kig0Qcy7c3HemyMSizl0
+	 xaC1ohudAXI0z4YK878GN7q0yEWj4jnvbBxQOSt6NNw+3F9NRK64HXcGwMfJo0+JGszdq
+	 8a8Oob87rcRBaB784LpaSKyg08URxcD7UayF8h8QukYbEzeNXKMweNvfN58YMQt/ev/4+
+	 NwVaQfXs5UggPR2wuEgkg/epowi0KYa3E29zqm0PyjK4/sVWVnhC1RHpLoawGSqKdjOWK
+	 hPK/eoTelANkWYtfoaRttWqm52Pgb1v9n/rVwnv851F6Bqe6O8vEubQcLQpSm8yUplQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLJXaxAl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O+LYn1lN;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3756606A32C;
-	Sun, 13 Dec 2026 10:48:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D7D3606A31D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 10:50:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D7D3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLJXaxAl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F77C1F00936;
-	Sun, 13 Dec 2026 10:48:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797158931;
-	bh=A2jRzbGlwHKvuJx0MeTKVD8BAgY5st8jG5J6LoOWnTA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nLJXaxAl9v5qTv7APEtNBAPSy61mT7buSIbFiuWI26XD0y7fUWhcUaVtSAyIwp46H
-	 qcWuz7vzze8ws1fsG+ZwM63VQCCtDi3MjI1HS921QjowxLXojdtn8hEh0C1V1MaVxg
-	 BpghjyuGcAwxmydt6zxX6E0eeq9Fpf5Omj8KkJfJY+H28tU47lnHeWT80tKHvDAo6q
-	 CXSX5xL3izXMVSgcqH9TFzO+eVSN/07aDMPCtLo99JMYJxsaWiFPdAfn7neQQvIXJJ
-	 eOgZAqO4MVKCnDxR/0TpEU1dryJFwkvoEFNRZAj8wFoUOfaDGMULoAbY/Cc17TwaO9
-	 4yJBaihsarGDQ==
-Message-ID: <sashiko-outbox-266645@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] serial: 8250: Fix RS485 stop-delay runtime PM and
- cleanup
-Reply-To: sashiko-reviews@lists.linux.dev
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: linux-serial@vger.kernel.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261213102746.202567-1-shanshanzhang711@gmail.com>
-References: <20261213022423.117892-1-shanshanzhang711@gmail.com>
- <20261213030458.123667-1-shanshanzhang711@gmail.com>
- <20261213102746.202567-1-shanshanzhang711@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O+LYn1lN
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cde0daf3a2aso700663a12.3
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 02:50:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797159036; x=1797763836; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ny1KoLWfngdABzaSRO6lOXdMInARs1w2YVowzN8rvYU=;
+        b=O+LYn1lNY65dMtUsB0naBxKEGgLa1uxCLmFPBECP0O9S729H7BivrUiDQYMweTj4DA
+         qgx1cr6FZSMyhKCQ20VIlvuGKYaoEo5Kyp+v8hQifqLZ1GxnAMP/BoNoJqEEghJMKgXr
+         raJXQMt1hZ3BkoR7UWwFb7sgKNOUHL20uPAbR4NkjBIMfRhrx84K1fmPO6hFdDKPQtWj
+         tLpKZj06El790HW5FjApJcy3KCXuz3qCuuAq996cw1q7OcMgup0bQ1NrizaEoa5FYnmz
+         1v0BImyqLDrt7CiCLKprENSyK+YBQAi6s0LahLLQ7+sWonUVaw9ubX4XrowW5vXUrm4N
+         /gsw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797159036; x=1797763836;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ny1KoLWfngdABzaSRO6lOXdMInARs1w2YVowzN8rvYU=;
+        b=iV8D/O8SnXFG/8CIVIGEeoZJ+z5nE7IaX+H6c2VNlt47XCx9ylPCLYU2mF7RGJFfPR
+         zszLN3q2Jxx+BS03BOVD+0YuUaYCblF6S96ZkFAFOWSQfM0HxFQ0qeX7Y25eAH7kJWtf
+         1140l42JZO5xeDhH2oHgZZj0wKKfHBajBxBU9uqF33Mf4TeLdVNTY++An9D4xtAh+wCg
+         //6X19kSQ0CV3rYuYwiam8Q0hqsvC6ozKG+a0mdl+KLuaNIoLRDYEkqwMB2HIiKm8pp8
+         rCZccLJHxtRfw/IzsyAToc4WI42nGtVow0TnW12FIwrSYt7GIXLzdeiFwbkTQp1VFH9X
+         clfA==
+X-Forwarded-Encrypted: i=1; AL+hErG2tT2gLJGn+Myt+XE1PMrx5ByPqOK9JpGCfm5RSe+Cotybu33OVIaT901KZ8Bj2G75l8NZ01OwgbASGHs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8RcAeAtmxM7iUUD6Cz/259umK3YvOfSTlBBaWnzNCdOj5gLYIJ
+	jg7bM7iUnqj0SFDVv5PU7M8IjGODnrMMfINJ4Z/QUXFhkimuVEaQnpfo
+X-Gm-Gg: AZFdTZfgVp5Xj4B5EPPYhARdhYQ9GWrNhg8FFrbQvCe8WqoyO+9ThiQdwNdM6ffE2L5
+	x2T+b6lnY+Bs6dPte28KxwzfDaCMqfFxBsuTZ6LuouNcfGZxcQT8+nW1G3EKXR/vfXJADNQXTND
+	KqPaLD3WaLDAIShHP9QILGwIVM5UYsOGdvI584gHNxH43/sUTwZcmnuZKSipc/ZbIRiosS/tXgo
+	VVqQWtAvHT9am4J/2Ij3/QyANhRrr4KqrA5NY/QqM2JYwpndGTTMj6TshYmm1Ko1gYDw578tXoB
+	6wPr+oQCCHY7cwfTmHy/OOcynT3xoLLNTCi6gWCQadqSxwYp98Y4UXZ6ghDccJqC5C73KFNfCB1
+	XNgkSIZy0nUXplLnaPEa0lp9hT6gtRvY9KqkYzDcJpgPudX6gHVIZKRPWCckLv6zM0dx5Eg3/8H
+	t1yH0TY7e1BqxpjFbzvO/vV7dVwrxgMjHMm0RCeBuy0vuFQLXP0uA2bacYDiTf3IfRdE6UIZnz/
+	RoR4UWZEyh4uUHR+N7y3Fe0nEHrzTbkb4cFf5aIbZqlgN84ccf0+Y32aKB8ms4VrrwiIXxsdJca
+	ujHFZnktW2m/y0r3LraJCkHZ9Gkz29Nltl//aIpcvW/7f0TMTXg=
+X-Received: by 2002:a05:6a20:e211:b0:40a:5649:4ec5 with SMTP id adf61e73a8af0-422f4c75a8dmr2996308637.57.1797159035637;
+        Sun, 13 Dec 2026 02:50:35 -0800 (PST)
+Received: from localhost ([118.150.29.205])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbc011e6sm858134a12.30.2026.12.13.02.50.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 02:50:35 -0800 (PST)
+From: Kurt Lin <lylin1023@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: David Hildenbrand <david@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Mina Almasry <almasrymina@google.com>,
+	Sayali Patil <sayalip@linux.ibm.com>,
+	Zi Yan <ziy@nvidia.com>,
+	Song Hu <husong@kylinos.cn>,
+	Li Wang <li.wang@linux.dev>,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] selftests/mm: wait only for the signalled writers in charge_reserved_hugetlb.sh
+Date: Sun, 13 Dec 2026 18:50:29 +0800
+Message-ID: <20261213105029.4146866-1-lylin1023@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261205-hugetlb-charge-multi-cgroup-v1-2-e88105afc12a@gmail.com>
+References: <20261205-hugetlb-charge-multi-cgroup-v1-2-e88105afc12a@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,200 +109,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 10:48:51 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] serial: 8250: __stop_tx_rs485() leaks em485->rpm_refs on timer
-  re-arm
-- [Medium] serial: 8250: missing em485 destroy/flush on slot reuse
-  during register
-- [Medium] serial: 8250: serial8250_em485_init() returns spurious -EBUSY
-  on zombie
-- [Low] serial: 8250: serial8250_em485_destroy() queues on deprecated
-  system_wq
---
+pgrep -f matches any command line that contains "write_to_hugetlbfs",
+so cleanup_hugetlb_memory() now waits forever while, say,
+"less write_to_hugetlbfs.c" is running.  killall --wait only waited for
+the processes it had signalled.
 
-commit b61cb5a0589647d685b73f71e8228b15f3f88cca
-Author: ShanShanZhang <shanshanzhang711@gmail.com>
+pgrep -f also stops matching a writer as soon as exit_mm() has cleared
+its mm, before the writer has closed its files in /mnt/huge, so the
+following umount can race with the exiting writer.
 
-serial: 8250: Fix RS485 stop-delay runtime PM and cleanup
+Take the writer pids with pidof once, signal them and poll them with
+kill -0 every 0.1 seconds, like killall --wait does once a second.
+killall is no longer used, so check for pidof instead.
 
-This commit replaces the synchronous runtime PM get in the RS485 stop-delay
-hrtimer callback with a noresume reference taken while arming the timer, and
-defers hrtimer cancellation and freeing in serial8250_em485_destroy() to a
-work item when a callback is already running.
+Found and tested with the help of an AI coding assistant.
 
-Link: https://lore.kernel.org/all/20261213022423.117892-1-shanshanzhang711@=
-gmail.com/
-Link: https://lore.kernel.org/all/20261213030458.123667-1-shanshanzhang711@=
-gmail.com/
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20261205-hugetlb-charge-multi-cgroup-v1-0-e88105afc12a@gmail.com?part=2
+Signed-off-by: Kurt Lin <lylin1023@gmail.com>
+---
+Andrew, this fixes "selftests/mm: don't use killall --wait in
+charge_reserved_hugetlb.sh" in mm-new; please fold it in, or keep it
+separate if you prefer.
 
-> diff --git a/drivers/tty/serial/8250/8250_core.c b/drivers/tty/serial/825=
-0/8250_core.c
-> index 42319843cb5b0..9931f235c4ec8 100644
-> --- a/drivers/tty/serial/8250/8250_core.c
-> +++ b/drivers/tty/serial/8250/8250_core.c
+Tested in a QEMU x86_64 guest on mm-new 1bfff9916632e:
 
-[ ... ]
+ - With a process whose command line contains write_to_hugetlbfs
+   running, the current cleanup loop was still waiting after 10 s;
+   with this patch it returns in under a second.
+ - The exit_mm() window is real: polling /proc/<pid>/cmdline, all 40
+   SIGINTed writers had an empty cmdline while still holding their
+   files open, for up to ~230 us with 5 huge pages.  I could not turn
+   it into an actual umount -EBUSY, though, even with the writer
+   starved on a busy CPU.
+ - charge_reserved_hugetlb.sh still passes with cgroup v1 and v2
+   (84 PASS), in about 62 s as before.
 
-> @@ -947,12 +949,12 @@ void serial8250_unregister_port(struct uart_8250_po=
-rt *uart)
->  {
->  	guard(mutex)(&serial_mutex);
-> =20
-> -	if (uart->em485) {
-> -		guard(uart_port_lock_irqsave)(&uart->port);
-> +	scoped_guard(uart_port_lock_irqsave, &uart->port)
->  		serial8250_em485_destroy(uart);
-> -	}
-> =20
->  	uart_remove_one_port(&serial8250_reg, &uart->port);
-> +	serial8250_em485_destroy_flush(uart);
-> +
->  	if (serial8250_isa_devs) {
->  		uart->port.flags &=3D ~UPF_BOOT_AUTOCONF;
->  		uart->port.type =3D PORT_UNKNOWN;
+ tools/testing/selftests/mm/charge_reserved_hugetlb.sh | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-[Severity: Medium]
-Does __serial8250_register_8250_port() also need to destroy and flush em485
-when reusing an existing slot?
+diff --git a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
+index ca84c353e28fe..913bf02e81027 100755
+--- a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
++++ b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
+@@ -11,8 +11,8 @@ if [[ $(id -u) -ne 0 ]]; then
+   exit $ksft_skip
+ fi
+ 
+-if ! command -v killall >/dev/null 2>&1; then
+-  echo "killall not available. Skipping..."
++if ! command -v pidof >/dev/null 2>&1; then
++  echo "pidof not available. Skipping..."
+   exit $ksft_skip
+ fi
+ 
+@@ -284,10 +284,11 @@ function write_hugetlbfs_and_get_usage() {
+ function cleanup_hugetlb_memory() {
+   set +e
+   local cgroup
+-  if [[ "$(pgrep -f write_to_hugetlbfs)" != "" ]]; then
++  local pids=$(pidof write_to_hugetlbfs)
++  if [[ "$pids" != "" ]]; then
+     echo killing write_to_hugetlbfs
+-    killall -2 write_to_hugetlbfs
+-    while pgrep -f write_to_hugetlbfs > /dev/null; do
++    kill -2 $pids
++    while kill -0 $pids 2> /dev/null; do
+       sleep 0.1
+     done
+     for cgroup in "$@"; do
+-- 
+2.56.1
 
-When serial8250_find_match_or_unused() matches a populated slot,
-__serial8250_register_8250_port() calls uart_remove_one_port() directly,
-bypassing serial8250_unregister_port().  If em485_destroy_work is still in
-flight, it reads p->port.dev without serial_mutex while registration
-overwrites or clears uart->port.dev:
-
-CPU0                                  kworker
-serial8250_register_8250_port()
-  __serial8250_register_8250_port()
-    uart_remove_one_port()
-    uart->port.dev =3D up->port.dev
-    ... (registration fails)
-  uart->port.dev =3D NULL
-                                      serial8250_em485_destroy_work()
-                                        serial8250_em485_put_rpm_refs()
-                                          pm_runtime_put_autosuspend(NULL)
-                                            <-- NULL pointer dereference
-
-Even when registration succeeds, pm_runtime_put_autosuspend() can run again=
-st
-the new device (leaking a reference on the old device and underflowing the
-new one), or a pending em485_zombie can cause uart_rs485_config() to fail
-with -EBUSY and wipe port->rs485.
-
-> diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/825=
-0/8250_port.c
-> index 36b2b0a2c05cd..a6dc989fee93f 100644
-> --- a/drivers/tty/serial/8250/8250_port.c
-> +++ b/drivers/tty/serial/8250/8250_port.c
-
-[ ... ]
-
-> @@ -571,6 +573,10 @@ static int serial8250_em485_init(struct uart_8250_po=
-rt *p)
->  	/* Port locked to synchronize UART_IER access against the console. */
->  	lockdep_assert_held_once(&p->port.lock);
-> =20
-> +	/* A previous instance is still being released by destroy_work. */
-> +	if (READ_ONCE(p->em485_zombie))
-> +		return -EBUSY;
-> +
->  	if (p->em485)
->  		goto deassert_rts;
-
-[Severity: Medium]
-Can returning -EBUSY when p->em485_zombie is set regress back-to-back
-TIOCSRS485 ioctls?
-
-If userspace disables RS485 while an em485 hrtimer callback is running,
-serial8250_em485_destroy() queues em485_destroy_work and returns 0.  A
-subsequent TIOCSRS485 to re-enable RS485 before that work finishes now fails
-with -EBUSY, which was not possible when teardown was synchronous.
-
-On 8250_omap, omap8250_rs485_config() also clears UART_OMAP_MDR3_DIR_EN and
-overwrites port->rs485_config before calling serial8250_em485_config(),
-leaving the port partially mutated when -EBUSY is returned.
-
-Embedding a work_struct or list_head in struct uart_8250_em485 would avoid
-the single-zombie limit and eliminate the -EBUSY failure.
-
-[ ... ]
-
-> +	WRITE_ONCE(p->em485_zombie, em485);
->  	p->em485 =3D NULL;
-> +	queue_work(system_wq, &p->em485_destroy_work);
->  }
->  EXPORT_SYMBOL_GPL(serial8250_em485_destroy);
-
-[Severity: Low]
-Should this use system_dfl_wq instead of the deprecated system_wq?
-
-system_wq is marked __WQ_DEPRECATED and causes __queue_work() to emit a
-pr_warn_once() warning the first time deferred RS485 cleanup runs.
-
-[ ... ]
-
-> @@ -1388,9 +1461,31 @@ static void __stop_tx_rs485(struct uart_8250_port =
-*p, u64 stop_delay)
->  	 * AND flush RX FIFO if required.
->  	 */
->  	if (stop_delay > 0) {
-> +		/*
-> +		 * The hardware is active here because normal TX or stop_tx holds
-> +		 * the device.  serial8250_rpm_put_tx() may drop the TX reference
-> +		 * before the stop delay expires, so add a noresume reference that
-> +		 * is consumed by the callback.  This also keeps a stale callback
-> +		 * from having to synchronously resume the device in hardirq.
-> +		 */
-> +		if (p->capabilities & UART_CAP_RPM) {
-> +			pm_runtime_get_noresume(p->port.dev);
-> +			em485->rpm_refs++;
-> +		}
-> +
->  		em485->active_timer =3D &em485->stop_tx_timer;
->  		hrtimer_start(&em485->stop_tx_timer, ns_to_ktime(stop_delay), HRTIMER_=
-MODE_REL);
->  	} else {
-> +		/*
-> +		 * A previous stop-delay pin is no longer needed if its timer was
-> +		 * not running.  If try_to_cancel() reports that the callback is
-> +		 * already running, leave the pin for that callback.
-> +		 */
-> +		if (em485->rpm_refs &&
-> +		    (em485->active_timer !=3D &em485->stop_tx_timer ||
-> +		     hrtimer_try_to_cancel(&em485->stop_tx_timer) >=3D 0))
-> +			serial8250_em485_put_rpm_refs(p, em485);
-> +
->  		p->rs485_stop_tx(p, true);
->  		em485->active_timer =3D NULL;
->  		em485->tx_stopped =3D true;
-
-[Severity: High]
-Does __stop_tx_rs485() leak em485->rpm_refs when stop_tx_timer is already
-pending?
-
-Each call takes a new pm_runtime_get_noresume() reference and increments
-em485->rpm_refs, but hrtimer_start() only re-arms the single timer.
-serial8250_em485_handle_stop_tx() then consumes just one reference and clea=
-rs
-active_timer, leaving extra references stranded and blocking autosuspend.
-
-On an idle UART_CAP_RPM port with delay_rts_after_send > 0, an unprivileged
-user with tty access can repeat TCXONC TCOOFF/TCOON ioctls to grow
-em485->rpm_refs unboundedly, since serial8250_start_tx() returns early on an
-empty xmit_fifo without cancelling the timer.
-
-When a later write or RS485 disable calls serial8250_em485_put_rpm_refs(),
-its while (refs--) loop runs under uart_port_lock_irqsave(), causing a CPU
-hard lockup and, past INT_MAX, a dev->power.usage_count overflow.
-
-Also, in the stop_delay =3D=3D 0 branch, checking
-em485->active_timer !=3D &em485->stop_tx_timer short-circuits if
-start_tx_rs485() already cleared active_timer, dropping rpm_refs early even
-when the callback is still running.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213102746.2025=
-67-1-shanshanzhang711@gmail.com?part=3D1
