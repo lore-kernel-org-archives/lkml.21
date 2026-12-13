@@ -1,56 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797126956;
-	b=pcdb9QtAPR+OXkM0g6hwxRh7w3Z27HvG5PVy5sh2SPheSfZoSlmKMqoEsRHB+cZe5cR5
-	 lZaYTSGvT/Zda3MBiL+ZUta/kQc2oGXAHLJw71D7KOs6P4UQN5pCh8h7mqdctxcKFj02V
-	 dAfSLCGDdTaba/k08cwrlSu79GLDgOCm5kWBhfbCrnXgh4MeZmzM+NrF9Px/xQYQ6MIWt
-	 F6yEM1g4gRWHogbxI/hrQPLqiNi3dZuUS3you0vg2sqVsejfZwP4Ck5p2jbcQhtBjf7uR
-	 /PMCgCliny01fYpqHPAQ7nP4TiuPP9LPvbX6pgs/6bM1ztmybSZX/qlsYvuhbBGIxjg==
+	t=1797127008;
+	b=mLrao06nY3Bdxn1sJRWe4KJb37FxqySR8avvkg5OEEGuGHagHEvrhmTwg5pSGFlgLuOg
+	 iEhy3ukXXBaqQOBgD6qQSEp8QO6jM4l+UrzzN246gP2ZBZrbd/Nj85b2yjkTdPu+iFiU7
+	 znshC67vTQ4uDe6M8FxtU0aa7IAvs+tyVojpeRTpoYD0wcJy+dir1XwR+okCRfGYUC+/0
+	 wsR24Jx872S9xnvg+OYgh34MGVEcZgVrn3x3EZs/YYbTYI0izOQp5O5BhwBeGJ6rqiS4B
+	 itZBXNyV+gqnb9jBPuvfu6YRB2ytXX15AKQGgJc9jDCf9u6agRluBiV/rjEFV/dSDqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797126956;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LJS1zv4XX7g2SoWewzk2ckeotQnLyewQxBVCwxn/tmg=;
-	b=Kco1PrZvkRmSCSR4bETQI0sZQiEu/c2SoJJcSKMY4bqdAo6jdnh7LLx1FmspFjEoYIAu
-	 44w1qLVK6BbKgNSmQEXXceb3AAkBoFnVw9Ge1u6ROD35uBeGYL7z5lw4vAmtzzFXqRwQ/
-	 XIyDJDNgCfZXQL/W66aqvm9KVY7Emhecj4CDHof6Q7hvQLkGH2hP3/8XY2GO7Nb1DNwuC
-	 7wWAfw/s/CkfEo6llZCtWuztOiHcPglx8VpHnbIhd+OUKx4Hp4+9Rn2VFJED8kK3rj5lM
-	 hJV1PbI3ygOlhPeXiAIM+H6X2VczMqMjQ3Hfjv5QeH6UkeGne7R6YR3MTZrPbhE0omA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797127008;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=jvR2ax/HNmM7mvUM+euwhnw8ZgY+BtbW0oAz2h3wbd8=;
+	b=a1UOQGvdHmyDNMpanOEIhkuOeDlJ15WGWgVt1WcOWwrI3X7qKAOp/H2qDJ9Bw3HMAjsn
+	 9/5C+Abb4uuqTaIAbWPmp43x2YTXtwdRZrh9W5NHNaL2zPLc9yFF0OQBKim/fxJ7Je7XZ
+	 Ne874hzG6FOEf2UPEEiWm3xT4aVHy7pf0wR53sKKvCnVZ1TUsy9FLSXLPRsDrc9zcuod7
+	 oDeZcKrb/fknwcR/pxJxcftNPs7eSRjb/7qtweZjuT23muywu7v8oz9mo7CvCfKL0Tpam
+	 Fq3X/3iqGEIU1hB63fFkDQ3VNOrXWh2OUX9wcpRfyvo8W2waWMYCzInFqdDC6tDzf4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fukJ3Uum;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hkZNinEF;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0D77606A31A;
-	Sun, 13 Dec 2026 01:55:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2511A606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 01:56:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2511A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fukJ3Uum
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 246491F00936;
-	Sun, 13 Dec 2026 01:55:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797126955;
-	bh=LJS1zv4XX7g2SoWewzk2ckeotQnLyewQxBVCwxn/tmg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fukJ3UumNpILWzUlI90t4JQUZR2jqjY7LArEw0EYOLHCSneAFdhrdRpPlGUivJCW2
-	 wCeIBqKxrx0MdE92BEtZhla0RZStJzD3a4QBR7eQrL4tD4XTQqtwqU2iqp24lk7r8K
-	 OVQm4u1TrCWnz3krvXwLo0YWYzLKR0JnetU8dV7/ENrLnnB1rUeOk5sFhGp2+C8wjW
-	 Fr/c1QecGDPD2WKdIOMZNGlCgZq1DNX4peBxzmnrw3JPxucr472Y+V8aMWTc/4Yap6
-	 X3BQVTMxbXUWDdoTPRYS7Pkts86dGuE10+vOFYZF6pIKzaUYIYRWZcWJgYhdlrwxMI
-	 lSTw8UFuo7WZA==
-Date: Sat, 12 Dec 2026 17:55:53 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Xiubo Li <xiubli@kernel.org>
-Cc: linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
-	ceph-devel@vger.kernel.org, Ard Biesheuvel <ardb@kernel.org>,
-	"Jason A . Donenfeld" <Jason@zx2c4.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ryan Appel <ryan.appel.333@gmail.com>,
-	Chris Leech <cleech@redhat.com>, Ilya Dryomov <idryomov@gmail.com>
-Subject: Re: [PATCH 0/5] ML-KEM and X-Wing support
-Message-ID: <20261213015553.GD114276@quark>
-References: <CAOuZWzyunL4L8zO0vd+ELBshg9fSEWx5ke6AAwWmc9JhzqZz4w@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hkZNinEF
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-33713e5e6daso2805248eec.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 17:56:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797127007; x=1797731807; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jvR2ax/HNmM7mvUM+euwhnw8ZgY+BtbW0oAz2h3wbd8=;
+        b=hkZNinEFAgAnMkG5OEqY2EKkaLQGSqpFu5c4aa7yTzRrkA3ULL+zFd3Q1jjpTSmurM
+         UnsPm87dp8YkglBCLKhKfVpUuaWssEs48BfLUUxBS0KP6VGl3jpYeRv6vwBD+weW3Rqv
+         IarLcTOn7A2Vd1PkZjcS97oPeVHiMiqqS9GrZYp+kPhLsJKzFZvDt6t5CADPbc71n4mh
+         rpqXeGaUuCbeFT7hrUygLXZioHJ5StZacMhN0Jwf0ZroRsjVwwItTOirKC2x8vRpgnEU
+         Z3VQlarY+cOIu2tYoREdO/VKZ2yR0zhpB+CVhp0ckjIepoIb4ydQT+Ar3hojOv1OpozC
+         /utw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797127007; x=1797731807;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jvR2ax/HNmM7mvUM+euwhnw8ZgY+BtbW0oAz2h3wbd8=;
+        b=xp1f1kmr3woJDSFyWEJO69ulYXJh4F9Mj0KURyQw9lHONgPx3Ztdp+iglaqYBKHkNZ
+         mVpIiRRiKXCxKnrz/3ZroVkPffq/etZJU0jLTaNoPo1Tr+YZOh9YTqeATb33dwqjrSfq
+         gbHPkZnWLGb65U++FkliCGW1dT8T3EOx8dyWvlafJdaO2nFQsPlWJVVRGoevpDMeQrAN
+         Vxf2D3r+nkhMcC4hpjxk/ul/76+kCa3msBQ7uoDTJ5xPfsnyW/PKJ6WQhrsnH2y5yex9
+         iJXZcxqCInMynkw0qbYQJ/7tNxBpKqMkj1rp0yD6H2Hv5wGEp4ioroxTi6ki/621I6Cb
+         1oyw==
+X-Forwarded-Encrypted: i=1; AL+hErGD1gy/YOXZYLLKhx2uUh1TR1+ZQTcsBFEU9l0bSjylxhsPuV7+GrLvDW0h4MBTm+YjDXqORdNXNWQ0708=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEHO7TtuS2NReeAIYOYi0vNq1z0vZzkTAV+Z4s+WiVkIy/gLvAk
+	qPv/cYoW5Wms2PPP077RPwluAYjZL7ej9KZfKmunBg79nnyRsbONn4gg0qWbgyc0Gq2shn3N8Ho
+	XJJbPUWEht7EoaNG82xSoZ3VH1R6waA==
+X-Received: from dyvs23.prod.google.com ([2002:a05:693c:42d7:b0:387:30ef:f784])
+ (user=samagazaryan job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7300:6c20:b0:387:43db:4d9 with SMTP id 5a478bee46e88-389f63c7a6emr3870293eec.16.1797127006778;
+ Sat, 12 Dec 2026 17:56:46 -0800 (PST)
+Date: Sun, 13 Dec 2026 01:56:43 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,148 +75,101 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAOuZWzyunL4L8zO0vd+ELBshg9fSEWx5ke6AAwWmc9JhzqZz4w@mail.gmail.com>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261213015643.3390400-1-samagazaryan@google.com>
+Subject: [PATCH] i3c: mipi-i3c-hci: Fix PIO IBI slot recycling
+From: Sam Agazaryan <samagazaryan@google.com>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org
+Cc: Frank Li <Frank.Li@nxp.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	Nicolas Pitre <npitre@baylibre.com>, Bart Van Assche <bvanassche@acm.org>, linux-kernel@vger.kernel.org, 
+	Sam Agazaryan <samagazaryan@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Sun, Dec 13, 2026 at 12:53:57AM +0100, Xiubo Li wrote:
-> Hi Eric,
-> 
-> The Ceph kernel client (libceph, used by CephFS and krbd) would be such
-> a user.  We have a libceph series, built on this one, that adds a
-> forward-secret and post-quantum key exchange to the msgr2 "secure"
-> connection modes.  The userspace side is under review in Ceph:
-> 
->   https://github.com/ceph/ceph/pull/74488
-> 
-> The kernel patches are not posted yet; they depend on this series.
-> 
-> What libceph does with it:
-> 
-> - Every secure msgr2 connection (CephX authenticated, AES-GCM) gets an
->   ephemeral key exchange inside the auth handshake.  The client sends
->   one key share per group it offers, the server picks one group and
->   answers with its share (a ciphertext for the KEMs), and the shared
->   secret is mixed into the connection secret with the CatKDF of ETSI
->   TS 103 744.  The key shares are covered by the existing pre-auth
->   signature, so a peer that strips or replaces them is refused.
-> 
-> - Groups: X25519, X-Wing, SecP256r1MLKEM768 and SecP384r1MLKEM1024
->   (the draft-ietf-tls-ecdhe-mlkem hybrids), and ML-KEM-1024 alone.
->   X-Wing is the default, as you suggest.  The others are there because
->   of the compliance rules our users have to follow: BSI TR-02102 lists
->   only the two NIST-curve hybrids for TLS (neither X25519 nor X-Wing),
->   and CNSA 2.0 asks for ML-KEM-1024.
-> 
-> - The kernel is only ever the client, so it calls xwing_keygen(),
->   xwing_decaps(), mlkem{768,1024}_keygen() and mlkem{768,1024}_decaps().
->   The server side is the Ceph daemons, which use OpenSSL 3.5's ML-KEM,
->   so every handshake is also an interop check against an independent
->   implementation.
-> 
-> Two things we ran into with the API, and one small thing:
-> 
-> 1. The ML-KEM functions are in the CRYPTO_INTERNAL namespace.  The two
->    NIST-curve hybrids and ML-KEM-1024 alone are built by the caller,
->    from ML-KEM and the ecdh-nist-p256/p384 kpp algorithms, so libceph
->    has to import that namespace.  Would you consider exporting the
->    ML-KEM functions for general use, or adding the two TLS hybrids next
->    to X-Wing?  Other users that follow the TLS group list will likely
->    need the same.
-> 
-> 2. keygen/encaps/decaps allocate their workspace with GFP_KERNEL.
->    libceph sets up connections on the writeback path of krbd and CephFS,
->    so we call them under memalloc_noio_save(), which works fine.  It
->    may be worth saying in the kerneldoc that they allocate with
->    GFP_KERNEL, not only that they might sleep.
-> 
-> 3. Minor: when the public key is malformed, mlkem{768,1024}_encaps()
->    return -EBADMSG and zero the ciphertext but leave @ss as it was,
->    while mlkem_decaps() and xwing_encaps() fill @ss with random bytes
->    on failure, as a "safer default".  I checked this with a small KUnit
->    case (a public key whose first coefficient is 0xfff).  It does not
->    matter for callers that check the return value, but the same
->    behaviour everywhere would be nicer.
-> 
-> I found nothing else wrong when reading the code against FIPS 203 and
-> draft-connolly-cfrg-xwing-kem-10.
-> 
-> Testing, with this series on top of the ceph-client testing branch
-> (v7.4-rc2), KASAN and lockdep enabled:
-> 
-> - The mlkem and xwing KUnit suites pass (not tested with fips=1).
-> 
-> - The kernel client against Ceph daemons using OpenSSL 3.5, with each
->   of the five groups, in secure (AES-128-GCM) or secure-aes256
->   (AES-256-GCM) mode: CephFS and krbd I/O with the data verified, and
->   the daemons see the expected group on every connection.
-> 
-> - CephFS and krbd with SecP384r1MLKEM1024: fio with crc32c verify,
->   OSD and MDS restarts under I/O, 30 minutes of socket failure
->   injection on every daemon (each reconnect runs the key exchange
->   again), 20 clients with 74 connections set up at once, and 300
->   mount/umount plus 100 rbd map/unmap cycles that switch between
->   SecP384r1MLKEM1024, SecP256r1MLKEM768, X-Wing and crc.  No data
->   corruption.  A bpftrace trace of the libceph allocations over the
->   churn run found nothing leaked, and an earlier run counted ~150k key
->   share allocations, all freed.
-> 
-> - xfstests -g quick and 30 minutes of fsstress on CephFS over
->   secure-aes256 + SecP384r1MLKEM1024: the same results as with an
->   unencrypted mount.  An earlier round did the same with X-Wing.
-> 
-> - A man-in-the-middle proxy that strips the key exchange feature bit
->   from the banner, drops all key shares or drops only the ML-KEM one
->   is refused every time.
-> 
-> dmesg stayed clean throughout: no KASAN report, lockdep splat, WARN or
-> hung task.
-> 
+When a PIO IBI has to be dropped part way through, because the target
+address changed between segments or the payload grew past the maximum
+length, hci_pio_free_ibi_slot() returns the slot to its pool. It looks
+the pool up through ibi->slot->dev->common.master_priv, which holds the
+device's struct i3c_hci_dev_data, but reads it as a struct
+hci_pio_dev_ibi_data. The "pool" it passes to
+i3c_generic_ibi_recycle_slot() is really the device's DAT index, so the
+interrupt handler dereferences a near-NULL pointer when it takes the
+pool lock.
 
-Thanks for trying it and testing it!  I can address (2) and (3) the next
-time I send the ML-KEM patches.  (Also, if the memory allocations turn
-out to be a problem, we could add support for preallocation.)
+Correcting the cast is not enough. The slot is taken when the first
+segment arrives and dropped while a later one is handled, possibly in a
+later interrupt. In between, the device's IBI can be freed, or freed
+and requested again with a new pool, and a DAA that re-adds the device
+frees the descriptor the slot points to. A lookup through the device at
+that point can find no pool, the wrong pool, or freed memory.
 
-So you're asking for 5 different key exchange algorithms: X25519,
-X-Wing, SecP256r1MLKEM768, SecP384r1MLKEM1024, and ML-KEM-1024.
+Remember the pool when the slot is taken, and return the slot to that
+pool.
 
-That's a lot!  Having to implement so many different algorithms is
-always something that's really problematic from a maintenance and
-interoperability perspective.
+Fixes: 9ad9a52cce28 ("i3c/master: introduce the mipi-i3c-hci driver")
+Signed-off-by: Sam Agazaryan <samagazaryan@google.com>
+---
 
-But I'm afraid you might need to check the news, as well.  Everyone is
-currently working to urgently migrate away from 256-bit elliptic curves
-due to upcoming cryptanalytic results from Anthropic and OpenAI.  See
-e.g. https://www.anthropic.com/news/joint-statement-cryptography
+Notes:
+    i3c_generic_ibi_free_pool() can still free the pool while the slot is
+    out. That is fixed separately by "i3c: master: Drain IBI slot pool
+    before freeing":
+    https://lore.kernel.org/all/20261205065552.2594113-4-samagazaryan@google.com/
+    
+    Tested on an AST2700 BMC running a 6.18-based kernel with this patch
+    backported and one controller forced into PIO mode. The targets there
+    only send one-byte, single-segment IBIs, so a test hook dropped complete
+    IBIs through hci_pio_free_ibi_slot(). With the old lookup, the first
+    drop oopsed on "pool" 0xa, the device's DAT index:
+    
+      Unable to handle kernel NULL pointer dereference at virtual address 000000000000000a
+      pc : _raw_spin_lock_irqsave+0x2c/0x80
+      lr : i3c_generic_ibi_recycle_slot.part.0+0x2c/0xe8
+      Call trace:
+       _raw_spin_lock_irqsave+0x2c/0x80 (P)
+       i3c_generic_ibi_recycle_slot+0x18/0x30
+       hci_pio_free_ibi_slot+0x50/0x78
+       hci_pio_irq_handler+0x6f0/0x848
+    
+    With this patch, 60 drops against an 8-slot pool returned every slot,
+    and IBIs and MCTP traffic kept flowing.
 
-Unfortunately, that means that new designs should not use X-Wing or
-SecP256r1MLKEM768.  Nor should they use X25519 alone, for that matter
-(that was already the case, as it's classical-only).  The patches in
-this series that add X-Wing support do not make much sense anymore.
+ drivers/i3c/master/mipi-i3c-hci/pio.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-ML-KEM-1024 alone is not a hybrid, so it should not be considered.  The
-push for non-hybrids has been from the NSA, who has now started
-accepting hybrids when interoperability calls for it.  I do not think it
-would be appropriate, wise, or necessary to support a non-hybrid.  Users
-who think they need ML-KEM-1024 alone for CNSA 2.0 should treat it as a
-policy issue, and solve the problem by working to get hybrid use
-approved for the use case as an interoperability exception.
+diff --git a/drivers/i3c/master/mipi-i3c-hci/pio.c b/drivers/i3c/master/mipi-i3c-hci/pio.c
+index 439578a6eb54..94760f99958e 100644
+--- a/drivers/i3c/master/mipi-i3c-hci/pio.c
++++ b/drivers/i3c/master/mipi-i3c-hci/pio.c
+@@ -125,6 +125,7 @@ struct hci_pio_dev_ibi_data {
+ 
+ struct hci_pio_ibi_data {
+ 	struct i3c_ibi_slot *slot;
++	struct i3c_generic_ibi_pool *pool;
+ 	void *data_ptr;
+ 	unsigned int addr;
+ 	unsigned int seg_len, seg_cnt;
+@@ -953,6 +954,7 @@ static bool hci_pio_prep_new_ibi(struct i3c_hci *hci, struct hci_pio_data *pio)
+ 	if (!ibi->slot) {
+ 		dev_err(&hci->master.dev, "no free slot for IBI\n");
+ 	} else {
++		ibi->pool = dev_ibi->pool;
+ 		ibi->slot->len = 0;
+ 		ibi->data_ptr = ibi->slot->data;
+ 	}
+@@ -962,11 +964,9 @@ static bool hci_pio_prep_new_ibi(struct i3c_hci *hci, struct hci_pio_data *pio)
+ static void hci_pio_free_ibi_slot(struct i3c_hci *hci, struct hci_pio_data *pio)
+ {
+ 	struct hci_pio_ibi_data *ibi = &pio->ibi;
+-	struct hci_pio_dev_ibi_data *dev_ibi;
+ 
+ 	if (ibi->slot) {
+-		dev_ibi = ibi->slot->dev->common.master_priv;
+-		i3c_generic_ibi_recycle_slot(dev_ibi->pool, ibi->slot);
++		i3c_generic_ibi_recycle_slot(ibi->pool, ibi->slot);
+ 		ibi->slot = NULL;
+ 	}
+ }
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
-So, the only one of the 5 that actually makes sense is
-SecP384r1MLKEM1024.  I would strongly suggest just supporting that.
-
-Of course, from an implementation perspective, the kernel will have a
-clean ML-KEM library with the first three patches of this patchset,
-whereas the implementations of the much older NIST ECC algorithms are
-ironically quite far behind: they're available only through crypto_kpp,
-and they need a bit of work and proper tests to get them up to spec.
-
-So yes, getting high-quality implementations of the NIST ECC algorithms
-into lib/crypto/ and offering library APIs for the hybrids with them is
-definitely something that needs to be done.  I would like to move pretty
-soon on that, as it seems other people will need that too (though
-there's a lot else going on, of course).  I hope we can skip the
-temporary step of a public ML-KEM API + crypto_kpp as a workaround.
-
-- Eric
