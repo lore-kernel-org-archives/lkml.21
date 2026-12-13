@@ -1,95 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797166227;
-	b=s8oqd/PeJUnhZ9bYK5OhllK8R096x/SMP2fNlL9XGFwimrSoVKYdER2mN2fD7UlRx3Mi
-	 yRb77tb5+RSW65bsV2cRTwMiJHWCxrMAq++YrAb38kDzuvtJA+L612d3c8kF14aVXlNdg
-	 ACfACxq3XCV7YFlxlZl+c6C7sKra5XR/VqTOfnK0QY5zzWP9jOY2UtCyarxCSYAEK1i61
-	 YlQDA63icmXUArBJHcrZo2JCrXC01ElKR/I3zr8lFDbqq9nWmvGL5LUHOqJegNNY5/qP4
-	 C638qVAXJ33FVmigEFgv5X8+5d8eSyj6cTubxgXU/aORibHYbi3wbDaFoYcjc1O3c3w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797166227;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797166370;
+	b=zuQALwVUsY+4YOg7Bb3Z4KX49PBOY7GXZHMyUyj3hB6GPLUNb6OFbBg9BQ9w3o+TGKTV
+	 iofhrYPbMCvmvw3NUHyoRDiFkYwPcM/t+l+HGqE3fEzpQHcRP4NgqRvirHQgnjUtL++w0
+	 1GI/oASO45suV7axtBmtQuxMybYKeQqaU9MSUNhfeJkXvSlQYX5nfTsFGjieKOgx2WBUY
+	 hue2pgqJzf9WMdqEaqR2I9SOwqazNrmP2pFIiBlyMMp4C7yxCa958pJoA2k28X0j0FdTJ
+	 Nzy3j+8Ke3RW1tjgDXRit27Pts5UTVIjmHCQQ4KAeBNY2BQeLoifMJDMaIPlaS0CBpQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797166370;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=DAD/7gSoh4H0vOLzYvpGw8hrvuZQk57dgaPNmwu/xqA=;
-	b=kspZsbKulzoxCzEkY6bmVKLVAnYU50Tnqw78U1s64NTQTy8euMFaHwaVMH+z0JWcrX+r
-	 VaIMAexL0HZ3HQw63GFtEbIDACUPLYXhoTj06din8ssi1UaMWwodcFBPlCjBjuJM3obcb
-	 FW7ZM074Fy5Q6f7L1Q/tIokDg0UCL/Z8ea+CzypNT8bEXeyK0J7ZivJzhb29Q97GPKDhI
-	 EI+HS/gQxNrHjtksdwbOgxeUIoidtwPZmFzZ03NJe3lkSSOfvgYTumCv9+f7VCjGaihsz
-	 2h2hU6Al7Y0IiohDjCxEPADB3cPPEehjj+10u6RzZ0SyqspuFCkHdwCJ5zD0wQZzYWQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=rRaYlQ6L;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=tRcaHbmLHmqENz0GHCPX0ZGp0w+1BYW+bCkyflGaZuU=;
+	b=Tgm6qyyWqJcStl8JsFudsOvXEy8wH75YyYfjELlZNquoBisoBgY2urCotM8qJvVUJyex
+	 b931uTt8IFXn8FVlnKPKyebsfkqVXFFFkoXCP2x7G/RBhbjFX6qfJbnxDvsUvk1KK1Uab
+	 TVlMdgTmNUB/EjNVbJ3zUAb+bYlN0CggXAyTWupUSr+2zvGQSmvkVGtW5E4NloRMqiAZb
+	 gZ6b1il6nzfhMCFASI1OMqz5GAB/q32wpeMB39TiaR4Aec8dXduQya46TABLUITah10WN
+	 rHPAEQNokks5FUyBh1hkdSjwB29/TgcqMhujgbHtaaRbow8bSbut3vc5xxTBZ4vnIGA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f0JBVL4O;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51191606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 12:50:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51191606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EE82606A329
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 12:52:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EE82606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=rRaYlQ6L
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3869f03af6aso2673444eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 04:50:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f0JBVL4O
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b5f67966adso20041597b3.3
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 04:52:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797166369; cv=none;
+        d=google.com; s=arc-20260327;
+        b=b/dbuXIJ0hMrRujoyrPdck+QbHqjF0CsugPrJRUd2eUVJoY2lUrB7tTpNh8yVE5otx
+         rCxe1eykR1tTRK7vIWw4oSV34Ne48ASrpfBZXz1vD3QOTrWjhzhWQtSxdi1ndcfD503h
+         dcqOWr+BMxCORjGqWQVG9a9fGBF+UfiUOP+5+5Fb7JKcstBhwQZc+jMgQfJYCuKa16aW
+         CplaQAhW6nO2qzxf4kvSKcnGTq6HIKByg9eNoVRwQZtArSshYM6H54R8jk7MQv6DL0c4
+         MMCdvsMWCUU8BeSX1v863SOxhhb6WWMvhw1tTYb1daL4I2LZEH4uieL1gR8StibYSPvO
+         Flcg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=tRcaHbmLHmqENz0GHCPX0ZGp0w+1BYW+bCkyflGaZuU=;
+        fh=mKyyMss6tOdBpK3BqAym+4SWmtmlyjk2eUhvBWnVa20=;
+        b=GFosLNpvTvrPFJ6ABkyAY6AEYr2x4mg9fRLh/vajODx3lRRbmFtjxKjF0yxkUABAMT
+         ujxaHG5UOVv0+PSTKNba8i4wxkHgTkmoivfEi1LgGp03DeSoSie51psfWlpBc1kigIU7
+         vJxuee6+m+WaLC6VBKamIGiFBRknMp9xZn8dmpInH2hSt//bNWszqLTUkPaksQF3sqKr
+         BBGz2sBhUK2ci9IAvY0s4240oiobAUUYC+Mf2Fbe7LXc6XPoZGSxsTAobnDL7Rx+Z0E5
+         wbEX8lRiiWCVfFPJsY1uwwe4JEB0UbrVFOH5euOqmBsK6kKm1kIUWVBY3ZJztb0OUZOv
+         W3sw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797166225; x=1797771025; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DAD/7gSoh4H0vOLzYvpGw8hrvuZQk57dgaPNmwu/xqA=;
-        b=rRaYlQ6Lsg/UUyJKuaznvJYPorCJ24h0wkPKfei6L3vE6nN6ff+SA3vhb4doDkahAr
-         sDjj3+GXfoP8t2A5pZAnsMRxrMfCs5ICkBm0z6n+4ikWAG8+hsEbFBqVf+ZqLWP0fYbM
-         t8COSWHtiRYxvgmvZuHugxs+ErugFMKYdl7ZB8S8JNYEY0o45n0tL7ZY8w3i/EvaKAQz
-         uBxxkH29TEWMtBjmMuHybtsd3xnwrTCdd2qQiNupt+ZTViDx9vY/jkMZnZEzSBLqWIB6
-         yiUG5dRfVnVeHnd7YHTHVJlMX2mOlYRNoXCiT9Fr4PaQwrTnEThhtVW6YrPFSGz1B/Al
-         CJAw==
+        d=gmail.com; s=20260707; t=1797166369; x=1797771169; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tRcaHbmLHmqENz0GHCPX0ZGp0w+1BYW+bCkyflGaZuU=;
+        b=f0JBVL4OMxpwj+Y0SYcn8bdZpChfFkRcaYk3dGHcB48dusbYPKCZdx1F+ok7ZXuaQw
+         ExJVrpNj8b7rttwl1PCtppekLcDBxOB8iIlS83iXq5rp1+HgNoGiWY7xGsrYLjgmQ/+G
+         MYMLgjnFWzokQJf0LQh7v182kdlAjOrDA5DRB4QE2DPQhMblmDRPjalWf5mLXrFVrfxQ
+         U3xN4aEK1mQe3+swRmCgm//RWSLI3oofihSoP1lef8XFdPxfKIMvXHvj0hSB1e6Yxoft
+         5kQSmK594CNf7LB2nFZlykvhzfF6KQs/F99zfJifUO8KNxX6rFCHeUBHVSbypvVRyKvg
+         o2pg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797166225; x=1797771025;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797166369; x=1797771169;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DAD/7gSoh4H0vOLzYvpGw8hrvuZQk57dgaPNmwu/xqA=;
-        b=gZ/XpuqXSM70MPzZX7E6fhd3nq4VrtF0cwXiwdOOWhzFoQu25E07pzWULH+YqZGngG
-         ZDUDUELqpjsBCoI9myoB3O4LAIQJT4tcAlmbXJL26AW9h0h6qlZaGdw6EC71AcCSNrO2
-         rt0uhWZpumpVuL9nDdRhcU8UJTVE4cBTdqSmPXjVrePmTH2QFJMBoIXaIIYsTOx8jW8E
-         9F21x48+CVxJRPjSG2MfcZaBd5CVYHZ34AUnXJV560AReeYOKOYUKQtU6gXOxYjeRnMU
-         66r0mfCy2oUtt1uPu0yhWl5l7W+bGra49S7qfY4tmwla5fiDuYDHsaLRivvXeZ6/jxAo
-         mQOQ==
-X-Forwarded-Encrypted: i=1; AL+hErFdcAkcNjj6RECdPwndFuEn9xlxEvgyKCze/n+7lMuIlr/rQvfwcvzW4aZOeoEXLDvNvBWtlO126rN76AY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHcXhZPG4EcJ+R4VXgOYC1pR1CBbr0HqDpK3AB9m5HMdAkjLs3x
-	IoapIbbeTIb13VTgQ2stzWfSKjYmjgPm8P4cHzheCmSWxrWrmuWtXVqhJPGQrboUPYQ=
-X-Gm-Gg: AZFdTZd5FSsQmE3RMw5yiZhh+hHC0lYvjG1/vINWIPR/zsKJyA45MqH6q4kvFq/1sM7
-	bXF0VmlWxR4kmE5TeW5OfOf8mq3mNIiXpkrz2AKd9s9ZEIsm3/shXBZlca3glVSanPjsW6f+ZUH
-	IaF4EsQxSIdLLhsPXV8ap4sxPoYk1/lOGHAnQXmtbP9sPcDOhMns+2EnlvL8FkWIbpYmcwWYiET
-	fCNtEuTJo0/O2zpewULiG2aADz0Yf7E2tZd/uD+VLLpT+PqqD382yum6ZjK7k31JRibSmySKgWz
-	lB5QZNagc9dwtLz0ALiho905h4fE9dR4wXcSLbXzFgAZJISLx5e3bP77M5Utw8FUk/NlWs7cYUz
-	3JzhwmcnGkBQLeYnPh5pKgJEATmYxJYkobebh2koIutXoS5BX4FNyNRYwCm3iH25W53GJOuakkB
-	yuGDzADQUAPYImHt/BYWGN8M8V8yvnuOZo5yMJu9u+VGGxUDstOGITIloKqLz9TNoxBiJAP6EjG
-	X75TmAb01aG3dYXfMQ/mZ9HIHGb0IiL4sQ5CeCL2kYRfq3sCWGo3qQtJCo+FZnzWYbKoWNEN127
-	XRF6kXCZvnP81atEtywXjpgfU21ChXYfi5X5FU1HHsne945ApaQqVqOdhIQ/YcXNRSUcyECiHPb
-	f8/ex1RCWrTtl+j/IlqaoEKChf/3UsDMj9bhQY01FFAkHCqUr
-X-Received: by 2002:a05:7300:b507:b0:36d:be15:2dd6 with SMTP id 5a478bee46e88-389f4c7d6f2mr5899575eec.11.1797166224902;
-        Sun, 13 Dec 2026 04:50:24 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm19708155eec.3.2026.12.13.04.50.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 04:50:24 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Jingyi Sun <1045704958@qq.com>
-Cc: Pavel Begunkov <asml.silence@gmail.com>, io-uring@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <tencent_7BF8BA57151B424BF0CC689D2D57A7E7EE08@qq.com>
-References: <tencent_7BF8BA57151B424BF0CC689D2D57A7E7EE08@qq.com>
-Subject: Re: [PATCH] io_uring: avoid 32-bit overflow of min_wait_usec in
- io_get_ext_arg()
-Message-Id: <179716622377.225594.17008682763273897189.b4-ty@b4>
-Date: Sun, 13 Dec 2026 05:50:23 -0700
+        bh=tRcaHbmLHmqENz0GHCPX0ZGp0w+1BYW+bCkyflGaZuU=;
+        b=aYEL/YEEfdEIpWJw6SZGgBch8/SRciDoGYrGapc501whjD84CBwJTqvWgDu3hPA2gV
+         Q2XYEySHoyw3doHwLmfSIJHtFAk/8fNkymkYA3LKagJFsZyETlvDuNzAiFFkRo0X3IIC
+         xOHz7fWmkUNM0qEoSzthQ+ZWGwJ78QMSDozsR1WEgwGqDwb1oKHOwmQBXcxB6AQianHn
+         Rj+IBL0zNc0JHX6awNgRy142pppbkRLTt8pNa+WayBrWlEr1stEAuSnz3pQv/bI4T/Hi
+         7BSRXC9JpVnW6vIEcIfMgTrUJOPXWFPZUAG0E0BqWSrtWpdmm2kaccXAd9ivmwAjQqqV
+         gglw==
+X-Forwarded-Encrypted: i=1; AL+hErGsVR3PP1KJA1Abcl202UJFq5FcxbPD4AN7rayjVWROLHi3/uIY1X2CXIkGNbVVLAiokCKjS7bCigpiE+I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0ydO+ZQT1CokOLX3zzpHMgpp/o5U/Cn6shrYJK9QC/sqMhF4O
+	dbw9tZW6j7Jt1sxjfrXrerJucbUHXjW7gfengb69SL9sg/AKykkOY4dk0FSmYm0WhYAk1N0k9TW
+	mn+6xEyDDmvvYugTGtOg6Dugmor7QFX0=
+X-Gm-Gg: AZFdTZfw4EGhOA4rVuk3yRW1jj3KV25OwpvfIulyB0EaFz8cC3PQccaO1ugmkm5lrz+
+	ePFtQihdB43rSfgsyPMfwHyA0Sh51U4fmpvbybkFtNZ5uEYhEWIJHvAxmvTlg4bnMzZf/erIDp9
+	pUd7uWBLFQe4h+OFRS1KakG3AfX3VA3WVAK6Dx+bRddn5gIF8vi/bMOb9OZFxtjWkDQnDV+HyEZ
+	LjPHL1K2lSUwxWdAOjmbFP8ZR8eRQEJgHI/ZD/Z+Iw9TF2nKkBQpixVpedNle1dKpiRi+N84YSi
+	EsM5pVtLY3HrGHGiwkfMcJbP9B6lhROFkbF0X+Qsj1284LYQsNWlJAV8ULiMXYbhLe8Xq1Hph7j
+	0lB/KpmlO8MPxV28NkzZ1Yhoh+0UTpgbyu2ivuho=
+X-Received: by 2002:a05:690c:6e83:b0:8b1:7346:f1a2 with SMTP id
+ 00721157ae682-8b7777fdce3mr13846567b3.28.1797166369171; Sun, 13 Dec 2026
+ 04:52:49 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,33 +104,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+References: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
+ <20261206182304.105150-4-prasanth.padarthi10@gmail.com> <20261207-tweed-excretion-df315bcd8634@spud>
+In-Reply-To: <20261207-tweed-excretion-df315bcd8634@spud>
+From: Prasanth <prasanth.padarthi10@gmail.com>
+Date: Sun, 13 Dec 2026 18:22:37 +0530
+X-Gm-Features: Aa3M54qsDsivLKZ0R-xL-YVMVH7-0PZvOcxsbCxCLVIlRlIdGLMngsm90yZaQ6c
+Message-ID: <CAMFFDGi3TQcu_hVQ14oGzUjPEU4JUwvaz25jfQLXvvHeT=_2zw@mail.gmail.com>
+Subject: Re: [RFC PATCH v1 3/6] dt-bindings: remoteproc: Add ASPEED AST2600 SSP
+To: Conor Dooley <conor@kernel.org>
+Cc: linux-remoteproc@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>, 
+	Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>, 
+	Andrew Jeffery <andrew@codeconstruct.com.au>, Ryan Chen <ryan_chen@aspeedtech.com>, 
+	Billy Tsai <billy_tsai@aspeedtech.com>, Shuah Khan <shuah@kernel.org>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org, 
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+You're right. The RFC driver doesn't use aspeed,scu to control the
+SSP. I included it for the planned reset and DDR-window setup, which
+is still gated on confirming when outstanding SSP DDR transactions
+have completed or been canceled. I'll defer the required property
+until the driver uses it for that sequence.
 
-On Sun, 13 Dec 2026 12:08:14 +0800, Jingyi Sun wrote:
-> In io_get_ext_arg(), min_wait_usec is a __u32 value supplied from user
-> space and NSEC_PER_USEC is 1000L.  On 32-bit architectures where long is
-> 32 bits, multiplying min_wait_usec by NSEC_PER_USEC is evaluated in
-> 32-bit arithmetic before widening to ktime_t (s64).
-> 
-> For any min_wait_usec >= 4294968 (~4.295 seconds), the product silently
-> wraps modulo 2^32.  For example, passing min_wait_usec = 4295000 with
-> ts = NULL on an unmodified 32-bit ARM kernel wraps min_time to 32704 ns
-> and causes io_uring_enter() to return -ETIME after ~1 ms instead of
-> waiting ~4295 ms (verified on QEMU arm vs arm64: 1 ms vs 4298 ms).
-> 
-> [...]
-
-Applied, thanks!
-
-[1/1] io_uring: avoid 32-bit overflow of min_wait_usec in io_get_ext_arg()
-      commit: 6b1e08b9a4be08fcdf014844193469a12eabbac9
-
-Best regards,
--- 
-Jens Axboe
-
-
-
+On Tue, Dec 8, 2026 at 12:27=E2=80=AFAM Conor Dooley <conor@kernel.org> wro=
+te:
+>
+> On Sun, Dec 06, 2026 at 11:53:01PM +0530, Prasanth Kumar Padarthi wrote:
+> > Describe the SCU and reserved DDR resources required by the AST2600
+> > Secondary Service Processor. Keep the lab firmware layout and window
+> > size policy out of the binding.
+> >
+> > Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+> > ---
+> >  .../remoteproc/aspeed,ast2600-ssp.yaml        | 35 +++++++++++++++++++
+> >  1 file changed, 35 insertions(+)
+> >  create mode 100644 Documentation/devicetree/bindings/remoteproc/aspeed=
+,ast2600-ssp.yaml
+> >
+> > diff --git a/Documentation/devicetree/bindings/remoteproc/aspeed,ast260=
+0-ssp.yaml b/Documentation/devicetree/bindings/remoteproc/aspeed,ast2600-ss=
+p.yaml
+> > new file mode 100644
+> > index 000000000000..abc9496f022e
+> > --- /dev/null
+> > +++ b/Documentation/devicetree/bindings/remoteproc/aspeed,ast2600-ssp.y=
+aml
+> > @@ -0,0 +1,35 @@
+> > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> > +%YAML 1.2
+> > +---
+> > +$id: http://devicetree.org/schemas/remoteproc/aspeed,ast2600-ssp.yaml#
+> > +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> > +
+> > +title: ASPEED AST2600 Secondary Service Processor
+> > +
+> > +maintainers:
+> > +  - Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+> > +
+> > +description:
+> > +  The AST2600 Secondary Service Processor is a Cortex-M3 core. The
+> > +  system control unit controls the core and configures its DDR window.
+> > +
+> > +properties:
+> > +  compatible:
+> > +    const: aspeed,ast2600-ssp
+> > +
+> > +  aspeed,scu:
+> > +    $ref: /schemas/types.yaml#/definitions/phandle
+> > +    description: Phandle to the AST2600 system control unit.
+>
+> This is listed as required, but has no user? Something is off there.
+>
+> > +
+> > +  memory-region:
+> > +    maxItems: 1
+> > +    description:
+> > +      Dedicated no-map DDR reservation for firmware and data. The DDR
+> > +      base must be aligned to 1 MiB.
+> > +
+> > +required:
+> > +  - compatible
+> > +  - aspeed,scu
+> > +  - memory-region
+> > +
+> > +additionalProperties: false
+> > --
+> > 2.47.3
+> >
