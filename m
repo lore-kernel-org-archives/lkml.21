@@ -1,88 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797202676;
-	b=bc0d/6rp1I62Ub0/eZ3UKJ3hzpWZm6Jh3UYIrq/ck9vOhnHEHO+LpaMdsp2Qc00jm4IX
-	 HEXsu39i4o9w4jPI6tCZhu9iPrw5f6nR3W9SHlxwFc07hSR4MeN3FE9e1K1rWZVLgHlX8
-	 meu571uuT14PG2RjaeFuwRNqBjRdhFeTwWuzbVOX5cIXzTNTAg0gMr63TQZymN1sns0tM
-	 y6HaDv/w2dy/2pdW45mfGGXaUoRI3Bs1z4HumOnXdGsaYWu2pSKACR5DLCKV6JZs80ylo
-	 GSZVVPp6eS6F09GEpSN7k4HDShAeaeh+O/r08PNGnpryDe5zmzDxi05vW7+LDIejxXQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797202676;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=lgzfVTpAr8qCGfhmY/fvZvAHXYJFg8g3RdzORTb18uc=;
-	b=22QTcXobEHx95nqHMoDmCEQ4L2u9vbsi36OixsdofVeYEHEo2oKx5KIYiLadD9qk18qg
-	 TRwR1bwDXZAz1J2unpsm8b8o+BzSqFYv9pz8D/8hKD/mkWt2iq6Ix8MgeENPAHh3HAXoi
-	 73RAr55rKpEMEhQa+vFmmlmruzEzEDYQzv2PWTr2w6IYAkdzCI43u9Q99CfeNoCWp028M
-	 fWniixtHD1NbTbSwh+hNkqjYsoW4h9hXPr4I1GdAin1jDB0LklHVHFEW8bB7YtgDeWANo
-	 jmmpFwMvyeLLyHta8uPfxo3Bb17gTcGp21cLLKkcymvdkdSYAKLKyOZ8SXpC6A1UMDw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=PmQSa1yx;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797202768;
+	b=BnoS8TlB2D4ygsv7Cj2UekLfb7fi3O2LdFJJE5EvXHYbrItMgSTYPT+K5har8oCMcusu
+	 nbz0MBwW9vxSQBqr71eOn1eKhBHLcCXMtqtysT3H7N6SYDGRCVzuSU+5CH4p7oqYtWOl7
+	 gMXdx/+TxDGbD8k5eHg7gD9XY+xDTdXNmTg4P9gC8WygnmllleTLWMOr8kUjWB8FndSSp
+	 dU6KZpEwG6PJaiqGup4X3KF5BitLpx/xFrTw6dWOW3/Yd4T3T+RdA8wLn9h38AdIqiZuv
+	 s98VZ0ax430fAmdV7v/CR4r0t2YxzSwUJ/HqGmlfSKhzkc5eImKtqM3XJzoPm1a0V8Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797202768;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=5QDrUDt46ZyrNqi22T8sJnWnFPFgVmxdat56rjVYna0=;
+	b=4Nb1K/wysZBKnp8Mb2c7+CsLPeKXxv32fwShar4PmD2QY3TWJ/y44VDtZK30EibN69QD
+	 Q9AOxMpUUVdVrJCkbiVtVHb+mBDj4uNSTHvcxeh8rfjlPJ3QSOmab1wZ3XZoQzfpfVMKK
+	 y/eBc9ht6vx/eudt5UletTxqVXYWN+AGumjrxvcW8IkqZ11JIYTi0xIpnVbi0mhuLTwbe
+	 DmCoXFLAheoGVnhfnwEyFCet9vU/uZWlfILWdj6/AfZ9DDnOWa6suo+Xpp1lQXsUx6GNV
+	 l3537fTYV6Nz33fAL+wnTsATNlhYmS8Y2QPb9QIq0WWflW3VZKf9wLA598nUprwgN9A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ENp/a4CN";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C400606A698;
+	Sun, 13 Dec 2026 22:59:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ENp/a4CN
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797202768;
+	b=CQezJm3BftlfJkQUWrIN5LBK/ivG/yQVMbT8Mkv0N0WDkeWv8fi8zss4g73H2eqd94xS
+	 A9vKy4AeFj/5hrCza37XsMyx0Ftr8oXyvnf63Z9L4jqrXaARMRg3SlmndnjVjObxldjsg
+	 YUyOMFWkmoNh2k82+5ZY3uzeC/wYdqVjSQY0ON/x9TDOoqvQe/FBIzS8u6Ak/cpXmX9oN
+	 au/sgdpm6t5+FTS8ye46ZnRmoEMUi8sH+zGQ+Kx7vdmlUEfJpDJIriTfFrTNTjHVcIQuV
+	 9livKuFQOOCG7GR6B905eZOW7fhnFyWgfnIq0uCc2GoQWwCprAsMov4I4L0i8BMz20A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797202768;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=5QDrUDt46ZyrNqi22T8sJnWnFPFgVmxdat56rjVYna0=;
+	b=oZjgEJKbw8qJjSAAONc5E/JGTJy4O/Jm1aIa4eSLXovdPIFKLx1r3YeOC43rxVPpEghJ
+	 KTw+ZC7GiowY2uwU/d62kOO0e7xKS1S18WBZ8Pen4whVTBTOzdkm6A/N88JGLev6AgoJn
+	 +RZr5hm5rMyQ8Vhfo9sFvfKLqqc0mNgCCwwn1yv75CqD0uP+LO1TAbSZXGbf6uqauDmTQ
+	 H+hatIV/g6IyN8UvEhkX2JBFzpp5lEG9bJz9cZAEHXRofphQ0umrcbx2QlZgAvq2kswbn
+	 81v9DEgU9GjDqmme0ftPD2jwP3Gwee+ZELSVe45sGH+PXNaaVEjsz7vAyGnDdAhat+A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C1C4606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:57:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C1C4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=PmQSa1yx
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd8494aa62so981705e9.2
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:57:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797202674; x=1797807474; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lgzfVTpAr8qCGfhmY/fvZvAHXYJFg8g3RdzORTb18uc=;
-        b=PmQSa1yxXwxRQxqqdEs3jWtdqo3GrjndrZIqD4RI1nbkhw9ROApxmq+Y68qrCggA4F
-         Od16uv0BEZeDId5Z2AKn66KerXS786KPi6GiXXb59XH6Lo8fzmP89s1oj25DHRu+9coY
-         4puPstBTv7cQZev1nPmWx4fvG7Y/PhGWlvmRd8OTDH6OA1oIUl/VmIlmDiM8bNfb3yIS
-         KrXjj4lZzb871u1WrMreec31G0Z0/q8xSFEaZm0Eb1ZVgoUCHw/X5Pa5oWoAgBYwW/KG
-         GaxQu8fsZxwT05W5bV0WE/3g8RHMMEzEH3cqNZZ5YxrZw6eW2Q+vYvN0k4kfX50GrgwE
-         UcUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797202674; x=1797807474;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lgzfVTpAr8qCGfhmY/fvZvAHXYJFg8g3RdzORTb18uc=;
-        b=nta/q65S+HT5EaQYT7dC6PmN68TwVMJ7oXOSj6ThiGMbkokRM2BBI6u7o1QgbHfGgF
-         1pQzbJ4WGTNW9R+uBaEymFzoHIFk8zYc6RRJbsIFnDx85n5Gu41FaszY83ckYa3hUiH2
-         IMSrcU3yH3ISlLGQqhOQLjGHmpWAUT+WIJ5Lor4gkpXERvz21BLUlZfQ3AYuLYiI4D4D
-         07jBurLBt3g5MH+xsSrDTlg/20PBwnJxJWoG6pWKpHVRBTJT5SuVkkDnszETQAH1qL/C
-         OitA9U+qnaO9hVS6M0EaUsi8ou70DMgv9rkaROilZ0MAz7OV30giP0Nl40yLS51qeGe4
-         WxlQ==
-X-Forwarded-Encrypted: i=1; AL+hErEUZ4UsKUhPOiDJo0XNdK5a0vBCI19B8pNwFobAAcJtBZvbZPGQ1oSXFwjplDwVhHdtMD51dL5N0Uu4XXk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/5GWd6tX7PfGGyr4jifCdtePi5aq+G6NVHc5ib1f7D9xjqpFFz
-	mAUwQx+w7W3oCuqWhS/80m71bokuOiou9PvVzhfRY9OGjIUWpeNjY0v7oS7695ReQj0=
-X-Gm-Gg: AZFdTZc9bkTqyhLogRxQHgy4JW2Oj0LyBQdpRTTu3Z6b57UTX7EjEhmYIGWcO8XdvLg
-	wn5BrH6NzYGX2FhwhxAfPStRy+kKiFB04QP1mUIvOiEphlaINrNbKFcvJD8xEEZIc87ctRrn3rr
-	J7fcpsZ2VSeyLFKkDKYp968rEZ0rcYb0vTNsqsgtL4vS1FpaOSq7bQC+P2EQcX+1X/B5Rb1yv4E
-	KqqNeNN1TQb5V42+4wSRzgOI/VjAJrIvT8GywTz9R1dO9X8svvpWyYEqMJcpCHwvUY2afSprT0y
-	ZlNVxZvd7AWBy8a4FQ3YCJZwRBWBINHWLsh/iZjkbau43FoglDHVx9a5UtAvadiPIXNr1FArevS
-	P24AfbWpSbeNgco5fWPbv1JRd97lo/lRcgModoqnhOs3sXVviCEfLwM/xx6ogpfmrSUv/XqehbB
-	ndqNJoxcZ4RSWITYOGgHWO6cFqcr8nr8kkBpbkkpAKnq32UPjU6Z9ZWSm9FV5gnGVVltvT9wBLb
-	qC8Jc8kDRzKtqjhAKpMZpVkc0nasQXpf7s2FZVmyHPlkJ3gF3fPrXjcIA1c6GVIHgF07Dpcwxza
-	Smw0gxUh4Sgj0n+G9UBF9A==
-X-Received: by 2002:a05:600c:6387:b0:4bd:84ee:f6c7 with SMTP id 5b1f17b1804b1-4bd84eef79fmr2098225e9.29.1797202673883;
-        Sun, 13 Dec 2026 14:57:53 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770a967sm24017415eec.26.2026.12.13.14.57.44
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 14:57:52 -0800 (PST)
-Message-ID: <3c0baf19-ad11-475e-9883-df09dd9da3ad@suse.com>
-Date: Mon, 14 Dec 2026 09:27:41 +1030
+	by smtp.kernel.org (Postfix) with ESMTPS id A5FA21F01572;
+	Sun, 13 Dec 2026 22:59:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797202768;
+	bh=5QDrUDt46ZyrNqi22T8sJnWnFPFgVmxdat56rjVYna0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ENp/a4CNjSSWJE1aFW5KX/onD2M/WQiCZOT5U9+zXt4E4i0TdC7Z8E+iaIzJ7KmgC
+	 kNDVnYXy37eSRKQIKA5k9/VFXdzA/FuaJk/k8q8jXvrTtauYSpaMB48UfmMjkQfooz
+	 H8mObQqdUoYyv4DZuYKr0xhAadSLAaBLZ4QXOf1gx6TI3gJ7RnF4oWKL01weuLcbWK
+	 VVg2HHBMwHitntdff1jg7Uz3Qno14ICnt1Z1y2WzZMj24hntOv0w4DafdWCg+yZeF5
+	 ngPMQu0uWy7wv5hwrNyvyP2VqDZ7ggv4CE/jN+unjf0IB/awsBmgBcdK9yFrmK+r33
+	 sJZqZfDNPZXmQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 353465375F;
+	Sun, 13 Dec 2026 22:59:27 +0000 (UTC)
+From: Lorenzo Golluscio via B4 Relay <devnull+gollusciolorenzo.gmail.com@kernel.org>
+Date: Sun, 13 Dec 2026 23:59:29 +0100
+Subject: [PATCH 4/4] media: qcom: iris: Fix DCI-P3 color primaries mapping
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,92 +82,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [GIT PULL] fuse fixes for 7.4-rc7
-To: davispuh@gmail.com, miklos@szeredi.hu
-Cc: fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, linux-btrfs@vger.kernel.org
-References: <CAJfpeguQh+SULGR+6UxsTPmr2Q9R7HDjZS59xo8_0=e8mpj-UQ@mail.gmail.com>
- <20261213212553.43715-1-davispuh@gmail.com>
-Content-Language: en-US
-From: Qu Wenruo <wqu@suse.com>
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <20261213212553.43715-1-davispuh@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-iris-pm-irq-fixes-v1-4-f056af12509f@gmail.com>
+References: <20261213-iris-pm-irq-fixes-v1-0-f056af12509f@gmail.com>
+In-Reply-To: <20261213-iris-pm-irq-fixes-v1-0-f056af12509f@gmail.com>
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, 
+ Dmitry Baryshkov <lumag@kernel.org>, Hungyu Lin <dennylin0707@gmail.com>, 
+ linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Lorenzo Golluscio <gollusciolorenzo@gmail.com>, stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797202765; l=1251;
+ i=gollusciolorenzo@gmail.com; s=default; h=from:subject:message-id;
+ bh=wIFVn1jJaUBcCoynLaLBJdRKxnwQu6/bKd9HgzprTrM=;
+ b=oKQp4j+d0jt27i4m6/jHbeDh+JY14ZFu7jM7ewB6SZlMJn2Spwq7/JRiTCrUv8n9tJlg9zK9i
+ nCtlJR/Q5AxAT35RWPH8bClg15+lWXJrvp/M5ukTYJDxQ4UKXg+smTh
+X-Developer-Key: i=gollusciolorenzo@gmail.com; a=ed25519;
+ pk=vjvEHm9EM/iCs/65F4jmg3XrFaZZvYGvZQRkjy5izFE=
+X-Endpoint-Received: by B4 Relay for gollusciolorenzo@gmail.com/default
+ with auth_id=1767
+X-Original-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Reply-To: gollusciolorenzo@gmail.com
+Content-Transfer-Encoding: 7bit
 
+From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 
+iris_hfi_get_v4l2_color_primaries() maps HFI primary values to V4L2
+colorspace constants, but the DCI-P3 branch swapped the case and return
+values, matching V4L2_COLORSPACE_DCI_P3 and returning
+HFI_PRIMARIES_SMPTE_RP431_2.
 
-在 2026/12/14 07:55, davispuh@gmail.com 写道:
-> Hi,
-> 
-> On Fri, 11 Dec 2026 09:31, Linus Torvalds <torvalds@linux-foundation.org> wrote:
->>
->> Now, there's one subtle reason why we might accept more than 255
->> characters: Windows.
->>
->> Apparently windows also has a 255 character limit, but when they did
->> their (completely broken garbage) UCS-2 thing, they made it be 255
->> UCS-2 characters.
->>
->> That's not the same thing as 255 full unicode characters, but if you
->> translate it to a sane format (ie UTF-8), it can become 765 bytes.
->>
->> Put another way: I think we at the VFS layer should limit path
->> components to that. And because 765 bytes is such an odd limit, let's
->> just make it be 1kB with the terminating zero byte.
-> 
-> Yes, please don't enforce filename limit smaller than 765 bytes.
-> My use case is that I have a lot of Unicode filenames/paths on NTFS
-> filesystem and I haven't been able to copy them to BTRFS filesystem due
-> to `BTRFS_NAME_LEN`. This is why I have been planning on submitting a
-> patch to increase it but never got to actually doing it...
-> I don't remember if there also were issues with path length limit.
+Match HFI_PRIMARIES_SMPTE_RP431_2 and return V4L2_COLORSPACE_DCI_P3.
 
-I don't think btrfs has extra problems accepting 1K filename length, but 
-simply increase that BTRFS_NAME_LEN to 1K will easily cause 
-compatibility problems.
+Fixes: 84e17adae3e3 ("media: iris: add support for dynamic resolution change")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+---
+ drivers/media/platform/qcom/iris/iris_hfi_common.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-As tree-checker will reject any filename larger than BTRFS_NAME_LEN.
-So if newer kernels generate a filename larger than 255 bytes, older 
-kernel will refuse to read such tree blocks in the first place.
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_common.c b/drivers/media/platform/qcom/iris/iris_hfi_common.c
+index 8c8f5c34a..36a66335c 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_common.c
++++ b/drivers/media/platform/qcom/iris/iris_hfi_common.c
+@@ -27,8 +27,8 @@ u32 iris_hfi_get_v4l2_color_primaries(u32 hfi_primaries)
+ 		return V4L2_COLORSPACE_SMPTE240M;
+ 	case HFI_PRIMARIES_BT2020:
+ 		return V4L2_COLORSPACE_BT2020;
+-	case V4L2_COLORSPACE_DCI_P3:
+-		return HFI_PRIMARIES_SMPTE_RP431_2;
++	case HFI_PRIMARIES_SMPTE_RP431_2:
++		return V4L2_COLORSPACE_DCI_P3;
+ 	default:
+ 		return V4L2_COLORSPACE_DEFAULT;
+ 	}
 
-So even if you want to enlarge that, you have to introduce a new 
-compatibility flag.
+-- 
+2.56.1
 
-I know this strict checks can be problematic, but that tree-checker also 
-helped us finding a lot of hardware memory bitflip.
-So that tree-checker will definitely stay.
-
-Thanks,
-Qu
-> 
-> PS. This is only reason why I still have this NTFS filesystem and I
-> would rather copy files and delete it.
-> 
-> Best regards,
-> Dāvis Mosāns
 
