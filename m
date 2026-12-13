@@ -1,98 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797143459;
-	b=thKS+h79BDHfQxYkc0bgTVPVZgLVLVpUrU1Jpjdg3J3q5yWi+fFu5RyAtvm5rTeONAUw
-	 aOSnYqwdPKACLxhwi5QG0VVPQFoLXgJua4DqrtJxHfaLa9OSjqUjzdyuX5WcXOGq9jSzY
-	 JmffsrC4dwag99VOaYKiJ3lKepyvWwPVpU4huzqZp87i1PWArR/m6z+tmsu2JK5DlUZn/
-	 0pY3pRxWFAZFogcimdJt33+N9qy9Kuw4utvAIRW0xviZN4TxC4W2fnnEZSIIYXV1ahx9F
-	 KfBAixAl6TjdoXY7cQmm/5yePiUei4/avmHdji6Oy+loWLXgwcEJDzv5EOYAE7OrEZw==
+	t=1797143478;
+	b=NmdlZ3sY1DgeOkVrtSUDBqQK1IYTIa9ntKWCFldBVUrJfDcEl7R6jIsfF8kgqRQWVXHf
+	 eGBJdiGc1Yl2TQCbgj+7wuhaQ1nDn862+DEXF9leTVJNR6+3908rKO7ZBmbZkuF+ydx6B
+	 dMeKt+NiiHbshbeQH55D54ryh+hOyFIRXFYRvY4pECEPag+tPFxOnGQzpEcxT3XxgGOYd
+	 VssVf8AeCX2KGjFtWwTFGvV/zuHG56RuO7cn+jHlr03C/C4588o+7NTzNq6Dk1mu0LF1n
+	 n9VumgX86juGwGR+ZtRqCNNM/MtwvJVJorXU1gwVdvhDOwQv1YYiNYI6LxgT8wPeJLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797143459;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797143478;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=V1c0Xy2DwR0PS2L1/nhIzWSNzf73g+RYdNSG472fF/A=;
-	b=uLMgM4cVbq98fIM7nS2nHjnpiR/Ggt8Rb6j/IRtWiMVkUv2vkdREFLiFH9ae/YgiRv6K
-	 bJgLZBQrtJlgWtqtFEQwU1GS44yu87MMi6NBFwzqwBzN1CckjiwaCNTrHDQPh0oQQNOAd
-	 xdMHmo+lu7lTwN3v5jfGOulKEFz7isRn38KfukST5BN6qcRw5g6fIHkhfkf06DUjSsNkG
-	 IHN7AGnNXNkSS3GLPl5/LeASqiBBebxuFQD9X4nZc1bkC+a1HvODGAKgnCjEQ1hvYs0P3
-	 reL/hzxTXf8Q8nnFZ25AXzRrj/ZJlbCNAK0hI3Kbvv48fBLRCIx4asiSjEvMzwKgCEg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=8MLrEHFBU58UnF+3MNOfvf+Ej4yORahafY64ncuRRCE=;
+	b=k4a6j/sDnChOTmd9mysjCUPHPsAaOswSnTZ91TQWhbLCqG6uN3qOwcTpkZ99Xyb6c9W7
+	 QYDhq4rjOIMtGa5LStUU7kX3zVJ0Np8tiuBjBDBO590D82WiQXVdm9WdTFvVUixZWI34P
+	 uef9dUER9glLAmq0REEUMLg4Nulv1Fc+CGGQ0qicpevfSTbG+x/me/mwNJW79Mpwn5oT1
+	 pcAAVQ0ozrEaXGBkALu790Kf1NHmAxbjKxA2p3Gz72KrbMqs4QH71b+otoGsD98QqoCd0
+	 ZJqlf4WW9nmy7aRsgdLdX4u47ZpDqCzxQ4QetFD/3ipdswN5hrdUzV0U0fWYF91Y5xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Xa6kYa1a;
-	arc=none smtp.remote-ip=209.85.222.180
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v2AClZnx;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0AE2606A33A
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:30:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0AE2606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F9A606A329
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:31:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34F9A606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Xa6kYa1a
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94959217274so282909785a.0
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 22:30:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v2AClZnx
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38699cf08dfso3355239eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 22:31:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797143457; x=1797748257; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=V1c0Xy2DwR0PS2L1/nhIzWSNzf73g+RYdNSG472fF/A=;
-        b=Xa6kYa1aoFSLripOImkEBKCSFe2nIEvBIVkda+t2PcdBG8I92oJ0+emxZMQEo9XmgS
-         5qopmj7kumlrQv0cMGRY7YmsXmhTD5VoC0vSONIQTR4oIuJTTlM5V40AHhmu9X9XGf64
-         WQ3/E6975WVB95NcYbLhS29hnrzB28OBrIfri7xcYduNtzWicrNtVyoWIBvho7khMXZn
-         pQDVXZ+3udvLTTrGd4NFr2+tB7xrIJbyqje2R1PYGN++0ZOvVt74AHIynwVdkYHGglJm
-         Sk25UT+CKALPRT3UCIhGOzXosYWQ9a3IwHaRW/PGsiSXTreMt9XfTNKvCUEuRLxpr2rd
-         OfZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797143457; x=1797748257;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797143477; x=1797748277; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=V1c0Xy2DwR0PS2L1/nhIzWSNzf73g+RYdNSG472fF/A=;
-        b=duA11w9b+nGpEz1ORw0jjmnZu1I8X6i6XmAnb9S6GVrL7ERMZO9yLk+qahgbzxawym
-         HUyHTs/mkHEHHzIJAi1Z2zBiCX3M17tuVLqAVlLyQteuHcyGv3McqwejHOcqwjtPUXjp
-         UxZfx+4fveznv1jAtN2Wl6oJDKNHPZXkOABd+1OX1FYZe914OwVw7JwGCaW1nksejzCH
-         RQJ6YMhOIexaxP4RKM0N0aZ28S/iMhkOEP9OFvtSM7+1K9vx9vea7eaJDfTOJZqGnYwA
-         ab2rkKzEq2WSCOqKAFgf/sJ0XLk5TQyvfi5bsxJeBTTLWIb5ixumVftC1NV7KS3NW1Oo
-         cqag==
-X-Forwarded-Encrypted: i=1; AL+hErGALzNy1uC15EWDHXsUDWakaCE3WDuuvnjpfHaVk8pDSz4qoO2kty2nRM6YV2+3gniBYtu/8B0wxeGofOM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9/CYruoP4DMtwkz4JvXc5ePIRpdWbg2W2Nu80U3bIpbZm5MgUl
-	BniURt9VHOLDosKR62IavRaAsys16vBdNej0xVcIguBDshFlC4E+KJLlXnH+6cv027Y=
-X-Gm-Gg: AZFdTZcHwShMtXrKn2WNgh9OuSEk/j/cSExLJ2HQxJH1nGz3rxHZwLD+60Nl1z5pj0i
-	7W4g7CNl7Au02ItXyvjbWIjLXWhCqMgWvnvdpOcr4Bt03nq2+dzoXIkMiF65oAOo2zP1L1KzyM8
-	/AWfLnhBjWMJvL5q0nE+7ktwxQbiKS7/4XC9lsvUbh6mR0BScg+opjDmkwa73hItfeWjO3OyLui
-	/0yMJn0Aj5kMijYGgHAfeifauWBqItQQxyFeN343hF+RbQi0R8rtOWh1O4vcqc/FWal8ogk2SaX
-	+aRx8ShGFnItL0woLhBA/3cI04UjYEDcO79XEj5GIzIaJq3OxUYW2S/fXz62CkYsvANX+VnpqZV
-	8LepIArwrxtAqYvdHMcrJM1PjK5c3GRlZke/CqgG7fryKN/TgsyUEX49zHGMeb8VkUs6vvFHfae
-	kQpDBXGtcOTmRinXRkzITMYpetBfHZR8F8lUjcuABiiaBKGWbtR0zrTJ39PhIHUR6QEAVnS8qHw
-	Xq8R9rtZW/rGy0pt29QCJOh8sdvt2sftL9WWmLcp0v5uIM6yVpvUAmivRNNSf7PT2KYkw5f2Auk
-	U4e/8baDQopbml+ldvZiDmXp2H6b7dVYZ1q2JZuCRS1mfyMf895h8VChvGkxs29Vmt4C1ZOiKCK
-	YhB38mkPPkpWvzCsTYn7ua38=
-X-Received: by 2002:a05:620a:3181:b0:93e:fa30:f1da with SMTP id af79cd13be357-94b0035c132mr585509985a.45.1797143457512;
-        Sat, 12 Dec 2026 22:30:57 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:296d:bead:b9ad:301b])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92407c1efb8sm7384386d6.26.2026.12.12.22.30.56
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 12 Dec 2026 22:30:57 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>
-Cc: NeilBrown <neil@brown.name>,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Dai Ngo <Dai.Ngo@oracle.com>,
-	Tom Talpey <tom@talpey.com>,
-	linux-nfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>
-Subject: [PATCH] SUNRPC: Advance cache readers past oversized upcalls
-Date: Sun, 13 Dec 2026 01:30:56 -0500
-Message-ID: <20261213063056.29646-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
+        bh=8MLrEHFBU58UnF+3MNOfvf+Ej4yORahafY64ncuRRCE=;
+        b=v2AClZnxf/ZW961iJrYinCbe3elqGQ164zLVfIHjdKpJDDk/1f90N9JQRZk2qQwmj9
+         MNKZDkErrcto38Ci33b7JWCaJ4qXzwAVPwADYM1frbNzhUrVHnv8Fn1vAhut6ALnGdGR
+         kzhdE5/MWOeo+w+nOf6RXA9VnjSp8T0/5aPwtf6xe4/9pIh60IXyG611Qm8q0j6aP4er
+         9FMXmtGz7fCC5iJAynWOZe1XDSnK093oJcw12NHzG7Ecnj82YVy8W1KP0AtwtReFeQCH
+         pI+rj5a2Ko9ExyYLctVuGXVBSem7voeb8HbtbFtYGTQJSOPjr6AetNbV6whsTKHhePKn
+         DrGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797143477; x=1797748277;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8MLrEHFBU58UnF+3MNOfvf+Ej4yORahafY64ncuRRCE=;
+        b=RiX9tuOeYkzoCUwQedc+/zpE07X9LFwk+n06BwImeEdlDW5DQVrKB6e/7XOOKhKjzc
+         2UbBght2B2wzOht+RKML+eV4NOnvt121saLCwnCcXje9qYhb2nSiHbn66+48oVZKwTGt
+         9jNHnTEV21839ozFIAvSZ0SLyQD9JVmG+aAbZRuDtBkwG7sFyiCLEX4bzhPujqvR4919
+         HfRMEvaSamRcsQppEa/V7wRvmlbCCS1qX7Ne3o3+6D7eBY2jGD9zg8PtCaWIWoX8N022
+         WBTwG1NGKoT9ZJwqeYwbqNOoWkPqL4WUW73RaH4gTXT/QrX7xWgRBqW+jLkNRTVik3Py
+         B+QA==
+X-Forwarded-Encrypted: i=1; AL+hErE7V0Pv+MitMcNmqcy0m/umwtjgYvWkwF2PQC5s45UI3tcC2yT8+23lcd/4FMtUQcmM5f5BA+ojCfKlBoo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5VpPSM5Ga1YebSEiO4Gt+tCfTHKl2qySgBHgSNfsNYxCkrBqw
+	NU4OvOTwlzDYlC+CzdW+57sUaWOcvqaj4ZanAomVJfdL9BKYVXZoJwn3
+X-Gm-Gg: AZFdTZcgrWUPncBtp7loi2Qz43Q9TXOLf7/Ys5rLQkyO6jmqq8dpUgslNyXJ17JTsLn
+	d/QrWtjzJbrA7OruYX0u+nIZMDPpmBPIiVhygk3+a7XfTDNyyfhQ9oQ1cZxRC7ClfnFeEnv1UBI
+	EXHs2yv8tD0rBSlLeUWgpfUEAvC6zKZamnAYJgC+VkGjC86L0enfjRx6DymXaaB67G2PtVqQ278
+	dVeZ3L+N4FiTArRkd0vzUCY1UPhZu59eWbuFl+seLSiW15GzmvYyv5uSseSL5+2dA2wn2YGFXXz
+	en1WLiMlkaIdWLRhfvvDCGo6tw2BtZZ1F+sDRMTwRAYQWU+7zfgiZqRMuu5+HPurk82ZXCwqlqu
+	1KSRCkhsdR6h2Bu2ELYDmc5K6K0VHka2cpVt+eRJ6GeGKSbK+N7czvqS0FAmzxMPpe8FX78Z9Hq
+	i35n6/aFz3zRICnTecmFpSkMhOR5SinbYmkvJhRb/3B2FWxZDfxqEPoilg8n1t7f6cdxPljNlED
+	iO70VAzjOEuDSZigP9K47WCGfIka0C9lktnBOIvPrA8Za0FvhKAMz8H0l50zWAe+gSCEiEbVIts
+	a+9L+NWO7IKbLT4KT8E3+Ej9yxk/R1/8vIeYDFxjGJfEY57jcxFwH4wPTrmJpOvw5lpdkmdIrzC
+	HXgPkSiZo7pt4BHnkGALP
+X-Received: by 2002:a05:7301:6787:b0:389:b843:d67d with SMTP id 5a478bee46e88-389fc804e23mr2865546eec.4.1797143477157;
+        Sat, 12 Dec 2026 22:31:17 -0800 (PST)
+Received: from localhost.localdomain ([96.44.128.241])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f7aesm25165238eec.6.2026.12.12.22.31.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 22:31:16 -0800 (PST)
+From: Weihong Guan <weihong.guan@gmail.com>
+To: Jun Yan <jerrysteve1101@gmail.com>
+Cc: Weihong Guan <weihong.guan@gmail.com>,
+	Lee Jones <lee@kernel.org>,
+	Sebastian Reichel <sre@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	mfd@lists.linux.dev,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 6/8] mfd: bq257xx: Add support for Southchip SC8886S
+Date: Sun, 13 Dec 2026 06:31:00 +0000
+Message-ID: <20261213063102.1815983-1-weihong.guan@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <CADOC9A9oS45dPRraMxDZWtPi=DeH70de+cMdAhCSRQ2dc+usVA@mail.gmail.com>
+References: <20261210150003.853955-1-jerrysteve1101@gmail.com> <20261210150003.853955-7-jerrysteve1101@gmail.com> <20261210163450.1573095-1-weihong.guan@gmail.com> <CADOC9A9oS45dPRraMxDZWtPi=DeH70de+cMdAhCSRQ2dc+usVA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,47 +110,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+Hi Jun,
 
-When cache_request() returns -E2BIG for an oversized RPCSEC_GSS INIT
-token, cache_read() returns the error without advancing rp->next_seqno.
-Subsequent reads keep returning the same error even if there are other
-upcalls waiting on the channel. Advance rp->next_seqno before returning
--E2BIG, as cache_read() already does for -EAGAIN.
+On Sunday, 13 December 2026, Jun Yan wrote:
+> I'm happy to add support for sc8886. Based on the datasheet,
+> this should only require adding the chip definition and
+> updating the dt-bindings on top of the existing sc8886s code.
 
-The issue was found by Claude Opus 5.5 running Quality Playbook, an
-LLM-driven code review tool:
-https://github.com/andrewstellman/quality-playbook
-The fix was drafted with OpenAI GPT-6 (Codex); I wrote this changelog.
+Thanks for the datasheets and for going through the differences.
 
-Fixes: 0c217d5066c8 ("SUNRPC: improve error response to over-size gss credential")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
----
-Tested on nfsd-next 73e7992fe523 in arm64 QEMU with KASAN: after a
-2300-byte token, the next read returned E2BIG before the fix and the
-queued upcall after it.
+That explains why charging has been fine with "ti,bq25703a" here. This
+laptop doesn't use the OTG output: no regulators node,
+REGULATOR_BQ257XX isn't built, and EN_OTG (0x34 bit 12) reads clear.
+So the OTG register mismatch doesn't bite us today, but a proper SC8886
+entry would let us drop the bq25703a compatible.
 
-A reproducer is available on request.
+I'll test it on the laptop when you post it.
 
- net/sunrpc/cache.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/net/sunrpc/cache.c b/net/sunrpc/cache.c
-index 871ba9562684..f51eb8485045 100644
---- a/net/sunrpc/cache.c
-+++ b/net/sunrpc/cache.c
-@@ -867,8 +867,10 @@ static ssize_t cache_read(struct file *filp, char __user *buf, size_t count,
- 
- 	if (rq->len == 0) {
- 		err = cache_request(cd, rq);
--		if (err < 0)
-+		if (err < 0) {
-+			rp->next_seqno = rq->seqno + 1;
- 			goto out;
-+		}
- 		rq->len = err;
- 	}
- 
--- 
-2.53.0
-
+Thanks,
+Weihong
