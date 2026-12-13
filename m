@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797145165;
-	b=VR9nf9Wg7vHKs3Nbp6ATW/tG4eSa4R6E+B7S7e+8YrrcX4/FnFJxw3cfYk26SW+VKKlt
-	 uqyhe1nzTgVG4iJHxNbyZsqnpCjtVjY0QGJEhyIZMx1sNTHJOCSHi98dmS6gMStrrV4tF
-	 qNPdNKXKNnWa/T6nRjPzGNeakAbztq8RJiuVtgQDniJnDmdUIhcrlCElRwxHnyD6z1RBL
-	 YISJy74Ft9wJgzyEsKL2ikOkzUcAuPtsXhNqRFCXkPTIrL2LpBlVvqwZpv5TqfvzsC8J2
-	 Z21Ca6qkBGojZHoXksN4nG8Wv8jm8d7hBkRQj6Ux/Rb5Fy8+jZ5ND7az4ewWDkKXWNw==
+	t=1797145169;
+	b=ZzIDpqLdh6Us9uE635TW+dsz8bFe1yRqPdFB1dACYSFgsnd/Q1pQjVNTd3Wv5yz8ulEU
+	 Jpa8fzBxc0yOgqy11DDhzYBvBxyDHR45RIhBBUjL8+O7lYZ0aDqfpkd4VF3aoy512pz8a
+	 YPA5aUhONL9cDGd3nekOyr0fzqzrFfHBXzDyKUCtyr2i24aKNH5pryXUMvJUvXQfyAdGo
+	 +v6I2iRgu6AnrVHgD/naYFD+lbQIYUjZbufCYo96ikmVIQWjQ0aUr2LgwtlSNxP42TYZi
+	 g8sVO7IjpxwgiDy+YwRnGdCpbbOKt+fGmqcBbqqGHu+EBNbvNhtswu4nK+9uPpqnyjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797145165;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797145169;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=pCB0DPtB7BbrW0btriRb4KKPSDCZ/SyzukMnyMVavl4=;
-	b=THq2NH90K7TjTD1UAu1xR5Q/vk+mYrCvgmM5+8abueMlugCvUBqcb945m2yNRCQyQA5M
-	 HkwfEzDDgwQ4ddSROo5sYmmGCfUF/UmxQUS7A4Xg41Hl1Y/O/kGuh/O0oAg48ER5g2WYm
-	 Er5dI2Iygl+2u1ID23zfxvE1Nk4Vd9iu5K+GL1W8HTJBWGvGf62iUCTKBJYPCFDRkq7K5
-	 KJswSWin2Mkmj+alZCZiq0MhFiycG6dUfNv2apcHtbeOfjDooA2AuwDQUDh0kPFyNTnBj
-	 T1YUut9VLhf2zwwrRjLn0jCy7fiPdo9SP5undWKYcl9/za/zJUwm4Tv7JT2r6DTfVdw==
+	bh=OdP+wcNmm+AZrRb41qclxjip7+gDnXkzvdnRQPjDf3U=;
+	b=o0ffEKz7OxBv0lnSVTySiIAHTO0OnwaM6O2rF8ZgS1gXnAA5EfboXXm/vEyl2W8YOeDK
+	 IFTUf8uONMQ/B9fzdP2g3IDjGi+Y3VQL7LdZPFGAD6AVhIdtwJofJmOh8FueNJC91UJD5
+	 Q0chvCB6/jv23YA8G2uo/ze71b7vz2z9b1BXSAwu9ejvvZvYK55PDFpkaCPZtCEd+IRKJ
+	 bkoBt1rAx4v72PLtNDmZJVOw1Fb/WhIV3dblF3Hgf2q2xgAhFf0j6T2s3NUGqQ6dAzQlx
+	 +JRU9YIllhe76ljOJSs4Ze1eu32moIsncFeGfcUnXEeMjWsCyfZV7xcL1O+RSk1mGUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LyZ1eYo1;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zaJZPm6K;
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9C89606A330
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:59:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9C89606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC741606A33B
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:59:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC741606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LyZ1eYo1
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386ab9ab619so3668380eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 22:59:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zaJZPm6K
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so4228145c88.1
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 22:59:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797145164; x=1797749964; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797145168; x=1797749968; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pCB0DPtB7BbrW0btriRb4KKPSDCZ/SyzukMnyMVavl4=;
-        b=LyZ1eYo1MSGbpDp5jqWZg2pRjv0nLs+FyL0nFYOLvlffMVDYABJfWl8XZlYv2XjXF2
-         pJI5MO8nHsvPcroGROoW8vym62FstJgvXU+bGm10aQMNczntW/GLDxjyYwxvy4ZTCOiP
-         gCaWfrmzlgYfl8bNVem1KLGyV4K8ntfIuK84lS+LDRbPXiHvybBv8y5AbFmrVh/b6Of9
-         hpgHi3hEsHKe9OfcNMLdKzKOHtRVw88iClXoO136LRKduiX+2r0zvGQJ+xGXq1rHgVHG
-         Gkgk9Yg6yA7mzU1rwz3+j1Hul1gZST5LcusFr8AsGX8SnU8tSjC6kMhwQo1QM5UD44PZ
-         gHHg==
+        bh=OdP+wcNmm+AZrRb41qclxjip7+gDnXkzvdnRQPjDf3U=;
+        b=zaJZPm6KqK+X0yBoBsxJeIO4DZkoVFDhF5PlNskkSmvTPFBt5zw57fZsrM+RvbKaT3
+         Hc1lUbtXhLoDX+YrkwjbfITZ97tHHzRjaK1lT/PqbeE+xmTZHz6arpDeeLYCgrEkhTVd
+         LkqjozfwbTO/k+pqv/n0PJt4wsSREYbBomyVyvAO0MQMXWeNKXNifMVhgJlIHp61Vagm
+         rS1em51mzp8n8ibN+EZCcrjk30BoIWlgConGXnqQHW7+V4X5S3sxghQrZ5Xw9ldXRb32
+         9drHMg2rE2rpoalMWj03VHUPEHD6mhwcsB0i7IJpxHXR9IxZa71l3RQ/sCDUVjqbWLjK
+         CSOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797145164; x=1797749964;
+        d=1e100.net; s=20260707; t=1797145168; x=1797749968;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pCB0DPtB7BbrW0btriRb4KKPSDCZ/SyzukMnyMVavl4=;
-        b=J5l9jFpihKmaNvVdtVpZq0YhZtbryxC/0QI73Zc6mDHDXtYdxEH9j6tk1JvROQQcez
-         bmclIQ0FRWKQGTagNvx7Qa42KyEwe8JVpBxWVIrUCQXQO/MfYQZYJ17LLUlsfHIeG8n/
-         ZkUZq1PaZChWxtfBc8YOhI78t64ZzanAtXjXyVjS/Y5Pb6EU2Q2G7LEKP52riSMY4Axg
-         Jy34B5J7eAVm8AI+k5Ug55OQcpNCyqzzMb4ITffCQzr+DmIWeBye0HNxeBgJKBWgfWW/
-         lCHYF7c+rzMP0hPrJL0g6goZ7QiaM2LKye1jrayqS+R5iGtUGbFfsePdkxBW26PWOGcz
-         6lvg==
-X-Forwarded-Encrypted: i=1; AL+hErFHPhP0Z3JHkGkp/nJ6VcF6guUBI/QL68eCKjV4jK/Em/VzcRFA2RGy6MmeVzR01rGQQI8BEeZUlZtKvJ4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE9TgoVDxlOHSnjIETxZLEwuqV69a6YKyHNWh1G8cPuO+a70br1
-	QlMhMCuI93nIczHkZt/zf+AxpO3aps+hgzmkizMqtcdaumlQ9a19+Gea
-X-Gm-Gg: AZFdTZc6kV5ylvO1ai1UV1mo92uYonTL+hGEQDkifcXelCK0D5NZsohLnd5p4NBIk46
-	FvoMKfRR8P5A2qJm4eQ2IXbO8/C6Q1dU8ZMyI+a6g4WVaIlxJI5m3SHg7n4Gq53Ugktjp4u3Eyj
-	AeA6a3NO4FaRl3D5/NNfRSv+JjC/EyubJfWFENhk6zHFxK3P4ZMapsgZ5Fqsf/hzsfo3dH/5zh+
-	ASDFGtYuI0rRVqUCyP0rbEGf9kPSy/5Ylyl3PR9aF3cBBYVXTy6MlX65a/IjLuvrzaG/wIiKzBZ
-	60jmzKTBE3Vcaeg+FFc/+tqsOK0PDn7wK7+GnyadOu/aFzH2sSp3giOVy6vg185aUyCqfh9ggI0
-	/Uo3kMdGPEvA1C5K0csUqxL7xeRYaGHAywtJYbRxGg/dcHIBR2KwvDqvjLJA4wb/LWe6IINNY+A
-	EQiLIiL3X3hI7enqe4y1brEERFAzuCYtWD14JIwYm6C8cCftS6Y5K3/0G4M7Nh5/qHNb103pGkj
-	wGePLEbFr6ExS5SjeUt3SvuHieUTjgn5atpVdz5Jdeh7h/7+iIsR9zLZ+nsQ+3GOFIWg8TQ+JZy
-	CqiuyaOvmguEJxvLqLyO73Fovy4mtWmITC3VI7Nllx1YK3Wf6vHC0RB/hVj6B/NIGwB/U2sWk5w
-	Jf7yzJrAGDlo8CUpaEw==
-X-Received: by 2002:a05:7300:30cb:b0:386:548e:e533 with SMTP id 5a478bee46e88-389f634911bmr4511059eec.18.1797145163797;
-        Sat, 12 Dec 2026 22:59:23 -0800 (PST)
+        bh=OdP+wcNmm+AZrRb41qclxjip7+gDnXkzvdnRQPjDf3U=;
+        b=AomKbGhT6WMWX5U0ydTmSGpNw4lYr4n3CFgvNOtrPVVNQI4TNVu2OUZ+QDgHyr97Xq
+         JqxtO5QdFNxz/YC7kXS+U8G9XlKn4zxAAB8Xgc43b9SREKWtY29lk5J+rNJvogGbjLP3
+         Zmp6MZ/o1jWG7hrU5zPca9XzaumLj148VGpEfc2o1T12wjbisNduxasDpuk266+bUz+Z
+         KtkZmYHX62uyf+CtfDP/rVl+qoUbpA6PCskbcgKKm/G+RWZEUWKXbbGUlVq0wJkVqyyN
+         T9ThD5Kyp2GEuUlxSWWLqh0NotfccXm+Y4uYGndKY8kp6kTX8dk0kOrDIMOoW2FTF+5o
+         9SEg==
+X-Forwarded-Encrypted: i=1; AL+hErFQ8f+eCWbRA2M/SOA0LI/jSmJ4ISOc231P5GGW8estjY0G8e+CLX/loHsc+pQ47OIndkqZDcejyrkV22s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHqJOIBlugAMLs9Hl06UGGTvV7avBAqca/TVoIubDK5LeW4binn
+	PSVXbB4DXBAUHZVzfNaIWEYrFSJLs3SA6sFn10k7R5K1IHJJU4AsYTyj
+X-Gm-Gg: AZFdTZcNx8linSSBUINVlIG0IvLcjQiHfw+ejNh6sa9An0tvv2Sgj1GuLOPBxampdVd
+	m/JsS7HC+SR8Tuw+EQ5jY3LvKlZhjbcnxZXxy554B2NwkkUJbsGzdfvEY6Nxh5xr6yRac3vLn/u
+	ceGemjmOmizaMhpcCf8QOMv/VqkqJVXrTbHdWBJOkRV4rmQwFDUWfoPz5V8VRfr3WtsHeGBhnNw
+	Er6+qtL3A2JzNAwO3LzwY2DsTCl1nekRugw4vpzq5xc4f2tzgDFrmz3WU3kn0BY0GMA4rbe6EYb
+	z5Vxui+oiAsO0zMw0kG6AEvu4bgrz8QDE2YjKWd6a8Xyv4evUul8aWGwwyNsemKyycxGu3uMKAD
+	9+bRMaa5oKN8riARY+YCsWSTjoO4LDxQ2KEwz8flOJ20Y/wJsDudP2jFpltUuuhBN4QIs/OsJni
+	0hS7yiTxHiNCUaL1gfIYXqmYC7yd2l+XoDAwHyl3LiGJcJi+AjK5mJsosSTqlQO5lJgT3RPAvEJ
+	bP9fD3Gu1YnycYVvQ9/6ck7luXDL3r1Dz+906PmIYQKD96P4UUQqa+j/GyZGFiMQF9ykwDY+a4F
+	t28CAECJovTx1gZGXTXzQTYiB53xTzRE8OWlxDELmg42LkisfZQCu8EGtn0s0jHkCPe92i9e/Qa
+	yN5rIOAGBDXAPh/aLzMw=
+X-Received: by 2002:a05:7300:7f9f:b0:386:ac97:f661 with SMTP id 5a478bee46e88-389fc9245dfmr3086485eec.9.1797145167986;
+        Sat, 12 Dec 2026 22:59:27 -0800 (PST)
 Received: from dtor-ws.sjc.corp.google.com ([2a00:79e0:2ebe:8:97f2:a752:4e34:f621])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770a967sm16782333eec.26.2026.12.12.22.59.22
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770a967sm16782333eec.26.2026.12.12.22.59.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 22:59:23 -0800 (PST)
+        Sat, 12 Dec 2026 22:59:27 -0800 (PST)
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Date: Sat, 12 Dec 2026 22:59:07 -0800
-Subject: [PATCH v3 1/9] pinctrl: da9062: Fix firmware node reference count
+Date: Sat, 12 Dec 2026 22:59:10 -0800
+Subject: [PATCH v3 4/9] pinctrl: madera: Fix firmware node reference count
  underflow
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-pinctrl-fwnode-fix-v3-1-17b2f02d030a@gmail.com>
+Message-Id: <20261212-pinctrl-fwnode-fix-v3-4-17b2f02d030a@gmail.com>
 References: <20261212-pinctrl-fwnode-fix-v3-0-17b2f02d030a@gmail.com>
 In-Reply-To: <20261212-pinctrl-fwnode-fix-v3-0-17b2f02d030a@gmail.com>
 To: Support Opensource <support.opensource@diasemi.com>, 
@@ -116,50 +116,85 @@ Cc: Bartosz Golaszewski <brgl@kernel.org>,
  linux-kernel@vger.kernel.org
 X-Mailer: b4 0.17-dev
 
-da9062_pctl_probe() attaches the parent MFD device's firmware node to
-the child platform device using device_set_node() without taking a
-reference. On teardown, platform_device_release() drops a firmware node
-reference and removes any attached software node, underflowing the
+madera_pin_probe() attaches the parent MFD device's firmware node to the
+child platform device using device_set_node() without taking a
+reference. On teardown, platform_device_release() calls
+device_remove_software_node() and fwnode_handle_put(), underflowing the
 parent's reference count and prematurely tearing down a parent software
-node. When MFD matches a "dlg,da9062-gpio" child DT node via
-MFD_CELL_OF, overwriting the platform device's node also leaks that
-child node's reference because mfd-core relies on
-platform_device_release() to release it.
+node.
 
-Since this driver only registers a GPIO chip and not a pin controller,
-drop device_set_node() and pass the parent device's firmware node
-directly via gpio_chip.fwnode while keeping the platform device as the
-GPIO chip parent. Using gpio_chip.fwnode avoids mutating the registered
-platform device during probe, preventing re-probe leaks and
-platform_device_set_fwnode() warnings on software or secondary nodes.
+Drop device_set_node() and pass the parent device's firmware node
+directly via a per-instance pinctrl_desc embedded in madera_pin_private
+(avoiding concurrent mutation of a shared static pinctrl_desc template
+across probes) instead of mutating the registered platform device.
 
+Fixes: 218d72a77b0b ("pinctrl: madera: Add driver for Cirrus Logic Madera codecs")
 Fixes: ce852837335a ("pinctrl: Propagate firmware node from a parent device")
+Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 ---
- drivers/pinctrl/pinctrl-da9062.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/pinctrl/cirrus/pinctrl-madera-core.c | 10 +++++-----
+ drivers/pinctrl/cirrus/pinctrl-madera.h      |  3 +++
+ 2 files changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/pinctrl/pinctrl-da9062.c b/drivers/pinctrl/pinctrl-da9062.c
-index 53298cbcc5cf..587378d4bc72 100644
---- a/drivers/pinctrl/pinctrl-da9062.c
-+++ b/drivers/pinctrl/pinctrl-da9062.c
-@@ -250,8 +250,6 @@ static int da9062_pctl_probe(struct platform_device *pdev)
- 	struct da9062_pctl *pctl;
- 	int i;
+diff --git a/drivers/pinctrl/cirrus/pinctrl-madera-core.c b/drivers/pinctrl/cirrus/pinctrl-madera-core.c
+index 1d9481b17091..a161afff15ab 100644
+--- a/drivers/pinctrl/cirrus/pinctrl-madera-core.c
++++ b/drivers/pinctrl/cirrus/pinctrl-madera-core.c
+@@ -986,7 +986,7 @@ static const struct pinconf_ops madera_pin_conf_ops = {
+ 	.pin_config_group_set = madera_pin_conf_group_set,
+ };
+ 
+-static struct pinctrl_desc madera_pin_desc = {
++static const struct pinctrl_desc madera_pin_desc = {
+ 	.name = "madera-pinctrl",
+ 	.pins = madera_pins,
+ 	.pctlops = &madera_pin_group_ops,
+@@ -1007,8 +1007,6 @@ static int madera_pin_probe(struct platform_device *pdev)
+ 
+ 	dev_dbg(&pdev->dev, "%s\n", __func__);
  
 -	device_set_node(&pdev->dev, dev_fwnode(pdev->dev.parent));
 -
- 	pctl = devm_kzalloc(&pdev->dev, sizeof(*pctl), GFP_KERNEL);
- 	if (!pctl)
+ 	priv = devm_kzalloc(&pdev->dev, sizeof(*priv), GFP_KERNEL);
+ 	if (!priv)
  		return -ENOMEM;
-@@ -273,6 +271,7 @@ static int da9062_pctl_probe(struct platform_device *pdev)
- 	pctl->gc = reference_gc;
- 	pctl->gc.label = dev_name(&pdev->dev);
- 	pctl->gc.parent = &pdev->dev;
-+	pctl->gc.fwnode = dev_fwnode(parent);
+@@ -1048,10 +1046,12 @@ static int madera_pin_probe(struct platform_device *pdev)
+ 	if (!priv->chip)
+ 		return -ENODEV;
  
- 	platform_set_drvdata(pdev, pctl);
+-	madera_pin_desc.npins = priv->chip->n_pins;
++	priv->pctl_desc = madera_pin_desc;
++	priv->pctl_desc.npins = priv->chip->n_pins;
++	priv->pctl_desc.fwnode = dev_fwnode(pdev->dev.parent);
  
+ 	ret = devm_pinctrl_register_and_init(&pdev->dev,
+-					     &madera_pin_desc,
++					     &priv->pctl_desc,
+ 					     priv,
+ 					     &priv->pctl);
+ 	if (ret) {
+diff --git a/drivers/pinctrl/cirrus/pinctrl-madera.h b/drivers/pinctrl/cirrus/pinctrl-madera.h
+index c16a4dc19a2a..ce5e2f0aae51 100644
+--- a/drivers/pinctrl/cirrus/pinctrl-madera.h
++++ b/drivers/pinctrl/cirrus/pinctrl-madera.h
+@@ -8,6 +8,8 @@
+ #ifndef PINCTRL_MADERA_H
+ #define PINCTRL_MADERA_H
+ 
++#include <linux/pinctrl/pinctrl.h>
++
+ struct madera_pin_groups {
+ 	const char *name;
+ 	const unsigned int *pins;
+@@ -28,6 +30,7 @@ struct madera_pin_private {
+ 
+ 	struct device *dev;
+ 	struct pinctrl_dev *pctl;
++	struct pinctrl_desc pctl_desc;
+ };
+ 
+ extern const struct madera_pin_chip cs47l15_pin_chip;
 
 -- 
 2.56.1.987.g2ec0ab4260-goog
