@@ -1,89 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.39
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797163432;
-	b=47Z5KU9NKMXyA3Y2/P6xf8ei9r9CmH1XYvUe4oGL1wUGUc9TXEMyTjfsrjN6bOa0YDwD
-	 GzqP4U2Shb/g1xPspZhSghfEZ53S+SStpK3DIq+zqnDfCX9Qt2SVgUw2fE15mOT/qxocq
-	 kbYlGoqs99zg0uzKHcJ02j8aFbd2DdqTQ8wkS+oJKJdpnhfjlua9A/z/owNm2OZufzw/T
-	 QNn4BsCmgjJ8XHAMwZDARjWY1toh2oapALBkOcBqptnMtCsAc4UiviFmgNPOy2F9aMQuy
-	 gv+nH85I62KgQ5bKyQcdtphHWXLIJj1gktRzkUr6kK/Wem7v1NKd9Cxbz6omWDiO/Gg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797163432;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=M5qoyM9zLpbqZhzC2XiW200upj//DGEpEq9wyXIQ43k=;
-	b=VG3M7tHDW+3N3NMB5Uz+eVXGqq9jZ0MuUkVDtskiQ0P6LSjRTTsULbJwSaAexuCbwEfC
-	 PyvLrER/0LxNjkQ5urovXTM0jmr0vRR2PH2mH4xcDrKkn8GGoUhU8dA/lnlpA6auKz8HV
-	 CAcbhEkSEERSwE/2CuHwxtk1b3c8+cDoAfCtN/aiUE/57uGQDQ1/EznzmY85xmGjf3rmi
-	 SLo1o3IqVwVhYFzzyGtkq/+7sPgdW9Xr8cJfBH2TwkRqfS3wbaz5tI2FkKd89PzGp+aoW
-	 CX9cFoKarco6TusGSuD/CsgzsVHj8XId4w/zd8smtnbiVuj5z/E1VnSSRZpv9OQ57dQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=UYGzi9fm;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=TctV8KaV;
-	arc=none smtp.remote-ip=125.209.209.39
-Received: from cvsmtppost101.wmail.worksmobile.com (cvsmtppost101.wmail.worksmobile.com [125.209.209.39])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797163447;
+	b=G0dqEsRiSC+yxO9Oa9UrZjiZKVOKwjpR/+jtP7PkzQf9adZeEdA+5DGspfUAXbEyF4pm
+	 fRRbRKFiKV3lma8b2QlWgwtJOKpT6vFOdZ19aYPe+KJFiRxj8Myo7xbxaPVvVpJsx1A/f
+	 hL36CSgUbXhxPuKgnKT5siBluEelvIWK1ItOOYCj1r1BwwQ26hUZYFFdiqZ041G6k+OHJ
+	 9Xtch5b5/TO3xvd/as5rk0WAzPslfOeAiZDK394CBBJNNY1duYrqwOOxgDhzz6SNDIE6L
+	 u9wP2K7hg/tbzE9twnlbqeAa0pQBDkVjW0LvUljRIrDzZK+CsUi9vlMKSHdrHKA0scg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797163447;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ZFIGI0xwev848xE88DjhCkl/4x4eAWpTbN0Vk5BQMqM=;
+	b=Sh9I4BbN1YmPUryC4/b2vdH0PssiyI1eII51CAPqS+nNZHuvitBhsViPuySeYFvyqaIl
+	 kh26iRS/YKLACHd1+vnO8WnWdp72wi801wGd9VPTL3Owpz6cVmXcSzNVMJ6IbWkuIxAOV
+	 YUyfwgnB2ckpsF1dNYifdimp/1S9CtWmRyyvnkZEFJGa05IYU1NPSdELAvybGED0RIzT0
+	 6A8ju+F/GsJZMdBMSYNeN2YrNpCcz5FBqTeHaeGiafAP1vqBHwQFdT/ZBmJQCJRLT4nuh
+	 3iGhx251TELea0uHSGaRwGKbfz0HBygTbWvBJM1co88qZ0/3CFBhlfkK3lVut534y6Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVlqSTtF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1AA0606A696;
+	Sun, 13 Dec 2026 12:04:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVlqSTtF
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797163447;
+	b=qlJZd8YXQwNpIBPMmzmyVEW5MFgqkh0Y7UH1cKI6zx5iozpiNAlb6E+AvGfWP/qmhPCX
+	 9OXGqRV3QWPwW7EdIzfPJMohBFGM2ny1Mjb9X8qtDDdHDrn6C7FvxlwuCBl/h7I2tGMHa
+	 iBBLhNgZt9CXmhae5k/LirpgXmPtktv6yvHv3HAjkR7Ao95IstjmgZWShsBwU6ZoNkzgH
+	 XFwSofl1lc/2hYrSpBAWBMbntQy3iR6x7f5CZjaYdY84e1L8oXU4n1KeyBm4gBeDP7wIE
+	 3QiXhKXEqYTS3NQRRJKjIcIRzfAelMWaBNe3w/7NFZ2n8g9vEddf51P7fVU6eunTF5Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797163447;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ZFIGI0xwev848xE88DjhCkl/4x4eAWpTbN0Vk5BQMqM=;
+	b=GX9HP/X4PEYDGJ3vH1Etc1ULbhjq/J3gum+JLS467gNUwNsQOHRTZ0Gxgx9YRNYubLJv
+	 F+m0Bl/1QbJ3lyqrl6T82B4v/2qb+imM4OneIj67dTqt7BjrWzqYxbvp6TfUZ2O5VX6ef
+	 oxLpSgsIgipzV2YqkrGOO6JZ5k+AYwzz64aXYuFrn8nMmibnMgIBb5PjBkMYq1EvLfYF2
+	 BvLwj6Fqeq6Uvm4BHfUPxXKC9XluKt5LWXB2CYTyaVW/eHc42eLj5WbbRO0sB+20HgGgW
+	 2TZigaSaa1pFAsnnjSfwFeGQIT6Wx+Cl5ise3r7KjA+Eb+J2N8YwKsqjxuI8bhMtVFA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98013606A32D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 12:03:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98013606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=UYGzi9fm;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=TctV8KaV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1797163424;
-	bh=WwIn6VpVTEZMw2mnonDv4i7d2bsHkjSgahoqZhLqUKo=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=UYGzi9fmOdAur8DdSs2nuIKLqskpG8fZvd8OWQ7lHRRMkapVtm512Z17t8ObV6ffM
-	 Q8Y+60rVW/HZg9CDfU4cDTF6GHlBfpd/zKyHKDw/lUpSz1Pf8JYy6N+ZvA2VsUBWAX
-	 /TR/HdAtalm9XocHq14N0bUf2eInbAbJ2mwqg1pPXGFlemJtxDoPNf9tpOs9sKEmn+
-	 SSz8iq4QdsPoROQFtUwY23BRWlLBhiEPKw13ZHPy+0+LDYEBx8Yfydn7zCQP0ljANT
-	 YwJt70Z56n87Q+2Q6zx8QX1ZAmPfrmrCEHfHMiSaVP1QiAKYqibK7rsCh740Q6i41P
-	 vrXxSmsea+1Ew==
-Received: from kr1-hmac-real-5 ([10.174.201.129])
-  by cvsmtppost101.wmail.worksmobile.com with ESMTP id nKF2PBrDS42Oyg4Ah8p0rg
-  for <linux-kernel@vger.kernel.org>;
-  Sun, 13 Dec 2026 12:03:44 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1797163424; bh=WwIn6VpVTEZMw2mnonDv4i7d2bsHkjSgahoqZhLqUKo=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=TctV8KaVm2w6pTwAcMXCdskD9hs2BqkmE9NTcED/RyzVbXYGU93Qj/LxSeNflQ1RE
-	 R/GlV9IZEFs+xt1vDQiZYtxsT24WP8pTR4NJC4FG5TQWbWWEVrh6usvsiBJPBNiSRC
-	 lp7aLiZb/V+9czkGJm7r8ugoQ7uNUXkO3+iWG1/ew+ACpOJfhm0kgj+6q0v6yCOnTp
-	 d9OKAgsdJdaDz3jGe7XdSX9mWIvyBVZlWNmqnz0OSOFG0Y++xckhPceBnaL4wPssFQ
-	 cMDobKGNQfFGktaxvtIfXV6DYcDUTKTgEpCV5EH1UGTYuP+H6NUIeSQwcM4ttq63Db
-	 ISpxkD0R6k1qQ==
-X-Session-ID: nTO91V-8QGi0CkqraiDM0Q
-X-Works-Send-Opt: wlnXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA0YKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: YmnqKxblFqJZ+HmqKogw+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp102.wmail.worksmobile.com with ESMTP id nTO91V-8QGi0CkqraiDM0Q
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Sun, 13 Dec 2026 12:03:43 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Fengguang Wu <fengguang.wu@intel.com>,
-	Tom Zanussi <tom.zanussi@linux.intel.com>,
-	Tom Zanussi <zanussi@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org
-Subject: [PATCH v6 2/2] tracing: Compare named histogram expressions recursively
-Date: Sun, 13 Dec 2026 21:03:41 +0900
-Message-ID: <9f1532b12d7349033922691e16dc87772b9fc190.1797148495.git.kyuwon.cho@skku.edu>
-In-Reply-To: <cover.1797148495.git.kyuwon.cho@skku.edu>
-References: <cover.1797148495.git.kyuwon.cho@skku.edu>
+	by smtp.kernel.org (Postfix) with ESMTPS id B723C1F01563;
+	Sun, 13 Dec 2026 12:04:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797163447;
+	bh=ZFIGI0xwev848xE88DjhCkl/4x4eAWpTbN0Vk5BQMqM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=RVlqSTtFCy351R8z0MnH3tDwEfdnzTZ9Lh5muBAwNLqVPWBu12zXQ1kriZRvQPp+u
+	 6LVeQZStxCvfu2CviAJ+6JzeEmdgOffuoPKERZp/pL/HxYJ2XAwRNN9vNw9OnjT2z0
+	 ISp4MfU1YIPmaui4+IyWzwjzwVXSPVNY/ltjccaDaH87DNKK9BQV7WKFs8Jpxqotj9
+	 llMMnN08PNqt36/wD3zeeptYI8ZO6GtaLx+bsl4j04rGrnD+6yIBKWrq1vNF68am9y
+	 lAGJLGDF3VaqtLq8+5NPphX6UccUQg5w0N2jD/UaEteqrckFu27+li+A50KlXQWw9G
+	 ZuTccZxsrZzOQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 464355347D;
+	Sun, 13 Dec 2026 12:04:05 +0000 (UTC)
+From: Ramon Nogueira via B4 Relay <devnull+ramon.echophase.com@kernel.org>
+Date: Sun, 13 Dec 2026 07:04:05 -0500
+Subject: [PATCH v5 2/3] fs/dax: revert CoW entry on fault failure
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,164 +82,248 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-dax-shared-read-v2-v5-2-07b735608522@echophase.com>
+References: <20261213-dax-shared-read-v2-v5-0-07b735608522@echophase.com>
+In-Reply-To: <20261213-dax-shared-read-v2-v5-0-07b735608522@echophase.com>
+To: Dan Williams <djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, 
+ Jan Kara <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Christian Brauner <brauner@kernel.org>, 
+ Alistair Popple <apopple@nvidia.com>, 
+ Ritesh Harjani <ritesh.list@gmail.com>, 
+ Goldwyn Rodrigues <rgoldwyn@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Alison Schofield <alison.schofield@intel.com>, 
+ Shiyang Ruan <ruansy.fnst@fujitsu.com>, 
+ "Darrick J. Wong" <djwong@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+ linux-fsdevel@vger.kernel.org, nvdimm@lists.linux.dev, 
+ linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Ramon Nogueira <ramon@echophase.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797163444; l=8403;
+ i=ramon@echophase.com; s=20261211; h=from:subject:message-id;
+ bh=/ZRdgcFAD4wirOAcTUTWqK8JVJ1UyApW/lBANeo9M7Y=;
+ b=leJi3MOuC6EIQw0hNBztn+ycbkywRqha4v2XLfnwUNmXP/YIAlHq7hGnotSRVJvtiLAXC+lJ0
+ xSBJAFQXhsIA9K3Dv2mri4TyclAe7fIw5Cxq1nXZXdYZMUsvTn/vERe
+X-Developer-Key: i=ramon@echophase.com; a=ed25519;
+ pk=tmzoYO1G402Qps9rZlcG4vaSDp0y0tqBrj+iSsGq93s=
+X-Endpoint-Received: by B4 Relay for ramon@echophase.com/20261211 with
+ auth_id=1837
+X-Original-From: Ramon Nogueira <ramon@echophase.com>
+Reply-To: ramon@echophase.com
+Content-Transfer-Encoding: 7bit
 
-hist_trigger_match() compares only the top-level hist_field of each key
-and value. An expression field keeps its subexpressions in operands[],
-so two named histogram triggers whose expressions differ below the top
-level, for example in the event fields they read, still share the
-histogram data. The second trigger then evaluates the first trigger's
-expression tree on the records of its own event, which can read beyond
-the end of those records.
+From: Ramon Nogueira <ramon@echophase.com>
 
-Move the per-field checks of hist_trigger_match() into a new helper,
-compatible_hist_field(), and have it compare the operands of each field
-recursively. Bound the recursion to the depth the expression parser
-allows: three parsed subexpressions plus one modifier or alias wrapper.
+In dax_fault_iter(), dax_insert_entry() installs the newly allocated CoW
+PFN into mapping->i_pages (associating its folio and marking it
+PAGECACHE_TAG_DIRTY / PAGECACHE_TAG_TOWRITE) before
+dax_iomap_copy_around(), dax_fault_synchronous_pfnp(), and
+vmf_insert_page_mkwrite() / vmf_insert_folio_pmd() run.
 
-Fixes: 100719dcef44 ("tracing: Add simple expression support to hist triggers")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+If any of those steps fail on a PTE CoW write fault (for example
+dax_iomap_copy_around() returning -EIO, or vmf_insert_page_mkwrite() ->
+insert_page() -> get_locked_pte() returning NULL, yielding -ENOMEM /
+VM_FAULT_OOM), dax_iomap_pte_fault() skips iomap_iter_advance(), so on
+the next iomap_iter() call xfs_dax_write_iomap_end() sees written == 0
+and calls xfs_reflink_cancel_cow_range(), freeing the CoW block before
+dax_iomap_pte_fault() unlocks the stale CoW entry in mapping->i_pages.
+
+Similarly, in dax_iomap_pmd_fault(), advancing the iterator only checked
+ret != VM_FAULT_FALLBACK rather than !(ret & VM_FAULT_ERROR). When
+dax_iomap_copy_around() fails with -EIO (VM_FAULT_SIGBUS) or
+vmf_insert_folio_pmd() returns VM_FAULT_OOM, dax_iomap_pmd_fault() still
+called iomap_iter_advance(&iter, PMD_SIZE), causing
+xfs_dax_write_iomap_end() to commit an uncopied or failed CoW PMD extent.
+
+Leaving a freed CoW PFN in mapping->i_pages risks corrupting folio
+metadata if the filesystem reallocates the block to another file, and
+once shared read faults stop replacing existing entries (in the next
+patch), subsequent shared read faults on that offset fail persistently
+with VM_FAULT_SIGBUS because dax_fault_iter() increments the stale CoW
+folio's refcount while passing the data-fork page to
+vmf_insert_page_mkwrite().
+
+Add dax_revert_cow_entry() and call it from dax_fault_iter() whenever a
+CoW write fault returns VM_FAULT_ERROR after dax_insert_entry(). If the
+replaced pre-insert entry was a real entry marked PAGECACHE_TAG_DIRTY or
+PAGECACHE_TAG_TOWRITE (for example under cowextsize preallocation or
+always_cow), flush it with dax_flush() under dax_read_lock() (if
+dax_alive(dax_dev)) before clearing dirty marks so unflushed stores on
+the original block (which remains the file's data after CoW
+cancellation) are not lost; clean entries are not flushed so an -EIO
+from a poisoned source block does not touch an unmapped direct-map page.
+Then under the i_pages lock, disassociate the CoW folio (if
+dax_alive(dax_dev)), replace the locked entry in place with a locked
+DAX_EMPTY entry of the same order (requiring no allocations), and clear
+PAGECACHE_TAG_DIRTY and PAGECACHE_TAG_TOWRITE, leaving mapping->nrpages
+balanced and letting the caller's dax_unlock_entry() unlock a clean
+empty entry.
+
+Also tighten the advance check in dax_iomap_pmd_fault() to
+!(ret & VM_FAULT_ERROR) (which already includes VM_FAULT_FALLBACK),
+matching dax_iomap_pte_fault(), and change ret in dax_fault_iter() from
+int to vm_fault_t to match its return type and callers.
+
+Note for stable backports: this patch touches iomap_iter_advance()
+(introduced in v6.15) and needs adjustments for <= 6.14.
+
+Fixes: e5d6df73302c ("fsdax: replace mmap entry in case of CoW")
+Cc: <stable@vger.kernel.org> # see patch description, needs adjustments for <= 6.14
+Signed-off-by: Ramon Nogueira <ramon@echophase.com>
 ---
- kernel/trace/trace_events_hist.c | 105 +++++++++++++++++++------------
- 1 file changed, 65 insertions(+), 40 deletions(-)
+Changes in v5:
+- New patch addressing the failed-CoW-fault stale entry bug reported by
+  Sashiko review of v4.
+---
+ fs/dax.c | 88 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 79 insertions(+), 9 deletions(-)
 
-diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
-index 7fd65fabfc68..7e7aa567ab8c 100644
---- a/kernel/trace/trace_events_hist.c
-+++ b/kernel/trace/trace_events_hist.c
-@@ -92,6 +92,7 @@ typedef u64 (*hist_field_fn_t) (struct hist_field *field,
- 				void *event);
- 
- #define HIST_FIELD_OPERANDS_MAX	2
-+#define HIST_FIELD_DEPTH_MAX	4
- #define HIST_FIELDS_MAX		(TRACING_MAP_FIELDS_MAX + TRACING_MAP_VARS_MAX)
- #define HIST_ACTIONS_MAX	8
- #define HIST_DIV_SHIFT		20  /* For optimizing division by constants */
-@@ -6482,6 +6483,68 @@ static bool compatible_optional_string(const char *str, const char *test_str)
- 	return strcmp(str, test_str) == 0;
+diff --git a/fs/dax.c b/fs/dax.c
+index 954828311376..a7c4ab097ede 100644
+--- a/fs/dax.c
++++ b/fs/dax.c
+@@ -1258,6 +1258,55 @@ static void *dax_insert_entry(struct xa_state *xas, struct vm_fault *vmf,
+ 	return entry;
  }
  
-+static bool compatible_hist_field(struct hist_field *key_field,
-+				  struct hist_field *key_field_test,
-+				  unsigned int level)
++/*
++ * Roll back a newly inserted locked CoW entry to a locked DAX_EMPTY entry
++ * of the same order when the fault fails before advancing the iomap
++ * iterator.  Because the filesystem's iomap_end callback may cancel and
++ * free the CoW block when written == 0, leaving the CoW PFN in
++ * mapping->i_pages would expose a freed PFN to subsequent faults,
++ * writeback, or eviction.
++ *
++ * If @dirty_entry is non-NULL, it is the real pre-insert entry that carried
++ * PAGECACHE_TAG_DIRTY or PAGECACHE_TAG_TOWRITE; flush its cache lines before
++ * clearing dirty marks so unflushed stores on the original block (which
++ * remains the file's data after CoW cancellation) are not lost.
++ *
++ * The caller holds the DAX entry lock on *@entryp and still holds the
++ * entry lock (now on the replacement DAX_EMPTY entry) on return, so it
++ * must still call dax_unlock_entry().
++ */
++static void dax_revert_cow_entry(struct xa_state *xas,
++				 struct address_space *mapping,
++				 struct dax_device *dax_dev, void **entryp,
++				 void *dirty_entry)
 +{
-+	unsigned int i;
++	void *entry = *entryp;
++	bool pmd = dax_is_pmd_entry(entry);
++	void *empty = dax_make_entry(0, DAX_EMPTY | (pmd ? DAX_PMD : 0));
++	bool alive;
++	void *old;
++	int id;
 +
-+	/* Three parsed subexpressions plus one modifier or alias wrapper */
-+	if (level > HIST_FIELD_DEPTH_MAX)
-+		return false;
++	id = dax_read_lock();
++	alive = dax_alive(dax_dev);
++	if (alive && dirty_entry)
++		dax_flush(dax_dev,
++			  page_address(pfn_to_page(dax_to_pfn(dirty_entry))),
++			  pmd ? PMD_SIZE : PAGE_SIZE);
++	xas_reset(xas);
++	xas_lock_irq(xas);
++	if (alive)
++		dax_disassociate_entry(entry, mapping, false);
++	old = dax_lock_entry(xas, empty);
++	WARN_ON_ONCE(old != xa_mk_value(xa_to_value(entry) | DAX_LOCKED));
++	xas_clear_mark(xas, PAGECACHE_TAG_DIRTY);
++	xas_clear_mark(xas, PAGECACHE_TAG_TOWRITE);
++	xas_unlock_irq(xas);
++	dax_read_unlock(id);
 +
-+	if (key_field->flags != key_field_test->flags)
-+		return false;
-+	if (!compatible_field(key_field->field, key_field_test->field))
-+		return false;
-+	if (key_field->offset != key_field_test->offset)
-+		return false;
-+	if (key_field->size != key_field_test->size)
-+		return false;
-+	if (key_field->is_signed != key_field_test->is_signed)
-+		return false;
-+	if (!!key_field->var.name != !!key_field_test->var.name)
-+		return false;
-+	if (key_field->var.name &&
-+	    strcmp(key_field->var.name, key_field_test->var.name) != 0)
-+		return false;
-+	if (key_field->fn_num != key_field_test->fn_num)
-+		return false;
-+	if (key_field->buckets != key_field_test->buckets)
-+		return false;
-+	if (key_field->operator != key_field_test->operator)
-+		return false;
-+	if ((key_field->flags & HIST_FIELD_FL_CONST) &&
-+	    key_field->constant != key_field_test->constant)
-+		return false;
-+	if (!compatible_optional_string(key_field->type,
-+					key_field_test->type))
-+		return false;
-+	if (!(key_field->flags & HIST_FIELD_FL_CONST) &&
-+	    !compatible_optional_string(key_field->name,
-+					key_field_test->name))
-+		return false;
-+	if (!compatible_optional_string(key_field->system,
-+					key_field_test->system))
-+		return false;
-+	if (!compatible_optional_string(key_field->event_name,
-+					key_field_test->event_name))
-+		return false;
-+
-+	for (i = 0; i < HIST_FIELD_OPERANDS_MAX; i++) {
-+		struct hist_field *operand = key_field->operands[i];
-+		struct hist_field *operand_test = key_field_test->operands[i];
-+
-+		if (!operand && !operand_test)
-+			continue;
-+		if (!operand || !operand_test ||
-+		    !compatible_hist_field(operand, operand_test, level + 1))
-+			return false;
-+	}
-+
-+	return true;
++	*entryp = empty;
 +}
 +
- static bool hist_trigger_match(struct event_trigger_data *data,
- 			       struct event_trigger_data *data_test,
- 			       struct event_trigger_data *named_data,
-@@ -6489,7 +6552,6 @@ static bool hist_trigger_match(struct event_trigger_data *data,
+ static int dax_writeback_one(struct xa_state *xas, struct dax_device *dax_dev,
+ 		struct address_space *mapping, void *entry)
  {
- 	struct tracing_map_sort_key *sort_key, *sort_key_test;
- 	struct hist_trigger_data *hist_data, *hist_data_test;
--	struct hist_field *key_field, *key_field_test;
- 	unsigned int i;
+@@ -1973,10 +2022,13 @@ static vm_fault_t dax_fault_iter(struct vm_fault *vmf,
+ 	size_t size = pmd ? PMD_SIZE : PAGE_SIZE;
+ 	loff_t pos = (loff_t)xas->xa_index << PAGE_SHIFT;
+ 	bool write = iter->flags & IOMAP_WRITE;
++	bool cow = write && (iomap->flags & IOMAP_F_SHARED);
+ 	unsigned long entry_flags = pmd ? DAX_PMD : 0;
+ 	struct folio *folio;
+-	int ret, err = 0;
++	vm_fault_t ret;
++	int err = 0;
+ 	unsigned long pfn;
++	void *dirty_entry = NULL;
+ 	void *kaddr;
  
- 	if (named_data && (named_data != data_test) &&
-@@ -6514,45 +6576,8 @@ static bool hist_trigger_match(struct event_trigger_data *data,
+ 	if (!pmd && vmf->cow_page)
+@@ -1999,8 +2051,7 @@ static vm_fault_t dax_fault_iter(struct vm_fault *vmf,
+ 	if (err)
+ 		return pmd ? VM_FAULT_FALLBACK : dax_fault_return(err);
+ 
+-	if (!pmd && write && (iomap->flags & IOMAP_F_SHARED) &&
+-	    dax_is_pmd_entry(*entry)) {
++	if (!pmd && cow && dax_is_pmd_entry(*entry)) {
+ 		err = dax_downgrade_pmd_entry(xas,
+ 					      vmf->vma->vm_file->f_mapping,
+ 					      iomap->dax_dev, entry);
+@@ -2008,17 +2059,31 @@ static vm_fault_t dax_fault_iter(struct vm_fault *vmf,
+ 			return dax_fault_return(err);
  	}
  
- 	for_each_hist_field(i, hist_data) {
--		key_field = hist_data->fields[i];
--		key_field_test = hist_data_test->fields[i];
--
--		if (key_field->flags != key_field_test->flags)
--			return false;
--		if (!compatible_field(key_field->field, key_field_test->field))
--			return false;
--		if (key_field->offset != key_field_test->offset)
--			return false;
--		if (key_field->size != key_field_test->size)
--			return false;
--		if (key_field->is_signed != key_field_test->is_signed)
--			return false;
--		if (!!key_field->var.name != !!key_field_test->var.name)
--			return false;
--		if (key_field->var.name &&
--		    strcmp(key_field->var.name, key_field_test->var.name) != 0)
--			return false;
--		if (key_field->fn_num != key_field_test->fn_num)
--			return false;
--		if (key_field->buckets != key_field_test->buckets)
--			return false;
--		if (key_field->operator != key_field_test->operator)
--			return false;
--		if ((key_field->flags & HIST_FIELD_FL_CONST) &&
--		    key_field->constant != key_field_test->constant)
--			return false;
--		if (!compatible_optional_string(key_field->type,
--						key_field_test->type))
--			return false;
--		if (!(key_field->flags & HIST_FIELD_FL_CONST) &&
--		    !compatible_optional_string(key_field->name,
--						key_field_test->name))
--			return false;
--		if (!compatible_optional_string(key_field->system,
--						key_field_test->system))
--			return false;
--		if (!compatible_optional_string(key_field->event_name,
--						key_field_test->event_name))
-+		if (!compatible_hist_field(hist_data->fields[i],
-+					   hist_data_test->fields[i], 0))
- 			return false;
++	if (cow && !dax_is_empty_entry(*entry) && !dax_is_zero_entry(*entry)) {
++		xas_reset(xas);
++		xas_lock_irq(xas);
++		xas_load(xas);	/* Walk the xa_state */
++		if (xas_get_mark(xas, PAGECACHE_TAG_DIRTY) ||
++		    xas_get_mark(xas, PAGECACHE_TAG_TOWRITE))
++			dirty_entry = *entry;
++		xas_unlock_irq(xas);
++	}
++
+ 	*entry = dax_insert_entry(xas, vmf, iter, *entry, pfn, entry_flags);
+ 
+-	if (write && iomap->flags & IOMAP_F_SHARED) {
++	if (cow) {
+ 		err = dax_iomap_copy_around(pos, size, size, srcmap, kaddr);
+-		if (err)
+-			return dax_fault_return(err);
++		if (err) {
++			ret = dax_fault_return(err);
++			goto out;
++		}
  	}
  
+ 	folio = dax_to_folio(*entry);
+-	if (dax_fault_is_synchronous(iter, vmf->vma))
+-		return dax_fault_synchronous_pfnp(pfnp, pfn);
++	if (dax_fault_is_synchronous(iter, vmf->vma)) {
++		ret = dax_fault_synchronous_pfnp(pfnp, pfn);
++		goto out;
++	}
+ 
+ 	folio_ref_inc(folio);
+ 	if (pmd)
+@@ -2027,6 +2092,11 @@ static vm_fault_t dax_fault_iter(struct vm_fault *vmf,
+ 		ret = vmf_insert_page_mkwrite(vmf, pfn_to_page(pfn), write);
+ 	folio_put(folio);
+ 
++out:
++	if (cow && (ret & VM_FAULT_ERROR))
++		dax_revert_cow_entry(xas, vmf->vma->vm_file->f_mapping,
++				     iomap->dax_dev, entry, dirty_entry);
++
+ 	return ret;
+ }
+ 
+@@ -2203,7 +2273,7 @@ static vm_fault_t dax_iomap_pmd_fault(struct vm_fault *vmf, unsigned long *pfnp,
+ 			continue; /* actually breaks out of the loop */
+ 
+ 		ret = dax_fault_iter(vmf, &iter, pfnp, &xas, &entry, true);
+-		if (ret != VM_FAULT_FALLBACK)
++		if (!(ret & VM_FAULT_ERROR))
+ 			iter.status = iomap_iter_advance(&iter, PMD_SIZE);
+ 	}
+ 
+
 -- 
-2.43.0
+Git-157)
+
 
