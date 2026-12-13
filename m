@@ -1,45 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797160390;
-	b=aioNVomDJf/r+DDf/07/sJdym/pESuXVRfBQ7VUaFUmlBLWAjFZ5XYnkdZKnN1HNwFgf
-	 qOvMGKexo0vIO1pnUm8ydV2QW+GdsJ4KbL5w4AHXhypxUkfsS5idH9DJ2cwLysqV9m5Rn
-	 UAql8XNbRfJVwEDb0QtClENV4789rm0Kf2QG1Od95ZBBmxKmcN2G5TWZl2yE9OE8PBMbF
-	 q7o9SrsV53zIuwLNDzS0FUDArlbFFemtguKkCwrGRrBBoIrZWyMlLegLeQqI2qxJyvjBk
-	 aB56iIzMEeQ5P3ZCeVqK52n2VS4jLJaJhw4W0H1M4VWFFm2vIewOnzF8xe6tT2Noq2Q==
+	t=1797160521;
+	b=HCspg8CWP8dQtNux008d8s4yZBYepuWlTVlZHfbItNQ6HgBVgMz0m6/DMoQVwVhVrXF6
+	 9fMkfovdlHoegK979hyitrd+7PvUlAd4ezrGFEYa+DhoTD0y6HyPolqQkN7DG7ped2R3G
+	 CQuZKLUszPyFQdXDblZgaoIM/+OsxUaX/hkOHDNm8I3z6PWAF6oGuaK64fqKGanlO02uo
+	 wArmUveRciqA+NeEyvBTDSKjDpvN1fIeMAyYsbGXUAB8a7k2/PS17o6no2cKrgaoZrrR2
+	 pxjbkNICVipJ377LEi03Z728msboiBtpffaWk2tyXGjgkVAGI9sFp1BBjSHp4Ir5hbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797160390;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=/z6Qq8VORUWkobvNXwR5w6XIS1R1RNE8zkb5cgqd92c=;
-	b=kqGeNoDoai94rzrzRCnHA27miMMy4dzEIlHceYfGCcuVbYwfY938ncWsGtM+z1VOZWkN
-	 yMg0IynhUxTJWQvPccLSL4lrU3VJ1YsJc0/BVMvQGon5vgwp478w7Lv78pwAYOnxmE91d
-	 HSweJ+Jpq/gZUVne4KjqnjRShPQnbkJQAJkPlh+OOivIhOp80XyEjqDhjfvLCRMuUBAv0
-	 P4pD60o2Te8wIULjIeuEsqRi2dtaF+ghsYKMRs310oPAYeA3Gmp9mkQs3ugofHjGgzgLE
-	 WPk2X1P5W01iEHP2z+6lccZaRPiUWftmfc5KoEyQpxFGuzSoct8aV+R9/4ZmM4P9Zbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797160521;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=AaNKCGnDjPalEAXPirdk0QzZOXzY3D3OdQbE0SRnaLo=;
+	b=rYlVCI9w6op8z0wIzx3iHd6uBHl+ykyT6KAJawWxbqKaje69e6Z0T1bHIBJF7wyjXrtG
+	 9MnSLZmvOgvjTFt00VISLPZsRTJ9nxZOwiN51C3zLpYbI8NOClCFpKQi6zxy0e2Za+zJq
+	 oYDQr/ee7Wd4mfTA0ojeN7hKCUMgAozQsJBplMANmrW3AHRbPaRDIF3jcIeXz+HWN6g3b
+	 3MFv61TkXE89M+aCAUppxtdluKKrQpx6dyo1SDIxQxnflH7l2/TQTYcgFMAMOFtjnC1Al
+	 npk2Ol9Uc5eyl+L06g29Rkv1kFgJgoHjpMI+dDD0XbY/jsG98J1K+xs+mnOEwMaHeXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ALwA30Fg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=O+SKfVws;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O7KgYDcN;
+	arc=none smtp.remote-ip=202.12.124.142
+Received: from flow-b7-smtp.messagingengine.com (flow-b7-smtp.messagingengine.com [202.12.124.142])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9368606A32E;
-	Sun, 13 Dec 2026 11:13:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5F67606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 11:15:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5F67606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ALwA30Fg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B25B1F01562;
-	Sun, 13 Dec 2026 11:13:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797160390;
-	bh=/z6Qq8VORUWkobvNXwR5w6XIS1R1RNE8zkb5cgqd92c=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=ALwA30FgqqD0NBOI4TvY91nM/9biltCqQCL1FWJ2+QJiuWe34rvKfE/RZTKVgESxQ
-	 uIJ3QNUSzFcYmFGw9YBpLXJM8sz6QF3YW1Kom3/on0WlkeurZdSCqGhdg+tFWtUFHl
-	 SD2CJ5xP0KUiUvziReqhelcP43mInIeW6ye4pxr2a68ey4BGJ3l7x+sDC2ikA2teFo
-	 WK0S3R1Hiuk09JsiR2nonO7LgYjvfsvaM/LxUVYV1OS8G57u/YNnq0N9Ikv9HF3Yq+
-	 Rild83rYFrzPeQs/GlvfgHO8T3gKTQn0uGz1VXv2fZdeVfS52HKo8lFzCY/DKnTvKr
-	 oJXhSC8qH/d4w==
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=O+SKfVws;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O7KgYDcN
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.stl.internal (Postfix) with ESMTP id 0C11B1306718
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:15:19 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Sun, 13 Dec 2026 06:15:20 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797160514;
+	 x=1797164114; bh=AaNKCGnDjPalEAXPirdk0QzZOXzY3D3OdQbE0SRnaLo=; b=
+	O+SKfVwsJAZhrQV+xINnYeuHaD9rgUZ5qZjPntpXm7BehxtSEKED2SdEV10us6Mt
+	DtPVMnuzE/I2LrHaUmy02ctHna0Ayfugs2urHWXhKBmw8nna+nEj88auEgixXNuU
+	YXG968MjHBXJ9/LqOMo9HPJ10Let4Bf1g8nw2KIBRxmppyxgIAfE6ftmUzVycDrA
+	zQV6ZW5TNSGXdI94zBsbKHKcf8WiFTJBESxzV0p8WIUFL3itWf3p59+FU4xcEoke
+	r7PzOOODRq9aVIbadZK2VvSHTMdLDnp8ViSAqNT9YswYvhel+Mk8gnRFh21LZDQI
+	0Z7iSsTrxCPBHHg+7bArSQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797160514; x=
+	1797164114; bh=AaNKCGnDjPalEAXPirdk0QzZOXzY3D3OdQbE0SRnaLo=; b=O
+	7KgYDcNQQ6Q8htKPaUuuwEHiqltnnA1DwvhELX4aIpH5+1bRrofLGXYyC0CYvwoa
+	Y9Um8sJWCjJFj4cAsaKJtBSF2DnBK4U4zQmVQ9SynyZFj55GGAZQuPGBbByp9XJ6
+	StITPp9wIAVdHGvfJV3cUGBKeIydDo5s2RCJVQFiGaQcyNne5MeHKXAxPY7XTfZU
+	+TflSfveiA06tGeEyVz+SOqpwAgPsVfG8+Yniy3mm/u3Ob1jn/lscGjsiTNAkVR8
+	fQt84FToKc841IpvaLXMVC3UOQwxg6jg8soatEWeekn3WwCY5zLw8FXWBzeUX1WA
+	tiBvnlQbGHNLPg2J+RWyw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797160514; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:DgK0V437vn+7YZs3hz1MGozxx+k/Mc9R0Th2lpuueWnnd4s
+	SlMR38CjV54gsu0Rjd5ce3EqzMtYjpit1QvkoLNVQh6e5OV6n9DSDExkQeL8wEn9
+	P+jcaCImKKPCmxVNXn4jsetkpwaYWPUPhEKm1GYy/iODVhojz/a2DnOEGWrLj8E0
+	J4+6K6oT0zKYPPMlAriOD+EjsmRg+MOt59rJJi7Pjhf20Xv38N2HmL2clllE/6+X
+	hhH/yReNzsTikpHZTV/TlLXPZEi7AWForbG2pCTy+hFTScDrIAtAvlo9G0amyEa5
+	vU7NsvS9Bf+34B9wJxeu6N3iX4JG2sH0nW3K0sA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:Mfdn2d+6Kf3MKLDDDupgisPzy0E31Fn/CAYHfE+yF60=:9wV2LeDvO4bET0eunS2Rw/46PDQc6VxQ8N/+ZiF+NmA=;
+X-ME-Sender: <xms:Pn4eawyxEYXE-wNOlGcYwL7CK7asBhag9LXd875oK_x_9XafGFBldA>
+    <xme:Pn4ea_H9Nwi6RGagAQ78ZseRHMKOWxwq8f2Ps1XzEbjlJnR-6DyQcJ6fcYFynIiRO
+    Q1w1Y_wsVOsnnxNpeClMtg-dLXJVhCF0BF1pO8GYzEyH6csnz60m9GT>
+X-ME-Proxy-Cause: dmFkZTGTQNR6GHFngLihbOcRYM0A5ILlT12vKCl0o8WVv50wuLtT9y7WIdCdbQAxzfdTk0
+    fM7GKC40ykWV/QobltfSiEJZ8e1/6TB5s1msVQOtEHtwEI7tbblIxzIy0rKqYokp2pj/vl
+    vtOyJwzVp5rsNWpKoDdWAkJt/ACw6V5plqs6pMUeoI+V1mv3rSmnMGCrRypmOmZSWt/BC1
+    alZig4WidS8mF+Pgb2sEmAKCth4UJZ41mbYUcUKnMj5RnsP+Ypa9e2/f6tIBPLizjsPhsz
+    gKZgyDEDcQn1MMQorf549MousS7/jsiupop7aj1ZZYdXM1domCYADTVlTCJAnwLuU0j+X4
+    r/ebbu7IIWbixfbZFokZ7GJ6dmVmtk8vqFdfmM1nz1LwNXWJPWi8wbELoiCPQasbeBQd2e
+    bNgVhLSb4DpmD2Nt3TjQitI8tCAwttjERuPx+N1Uo6NhKjyPIfzyySpOQ+a8LVe5QGNWEf
+    WRe8ocAztNRo7l68CjVvSxz3fzAeXPV0HOTmIQvtvrgjA42pNZFKnGKMv3IjWkxcgffkMC
+    SSWUCGQHC5pPJ7HO3OhKUPAUZuvloajsTK6yySjDnE7SVYYnF6lzdU85HGeMcLj3nbAq3H
+    Kp8J7Eb/qgz4vi2U0v1YqLOTBNOIugHykwyukGT/WoKxed/ktzX84VZQiKmw
+X-ME-Proxy: <xmx:QH4ea_8iNcf4M2cqoXCLAcXqGbprZzucpYW8kIf9H5z4sSMx1a_rhg>
+    <xmx:QH4ea5-GnVZHD8mnh-UxBsan9IJqye9YGnNDo-lHctFoorCL5dypFw>
+    <xmx:QH4ea2Vv51sK6OTyEKss6UZwjFSM0_vsQ1Wn2rcCsMd_RWikqNbwcg>
+    <xmx:QH4ea-f-n03Dw7I6YCFuSahb7wy77FrBTatjGN-HqzgMK9njSzXMvA>
+    <xmx:Qn4ea3Ld0Wgmx-OhzIcKLXw8_3xq1qBNitCXH6cdwCHGj5uGY0TsJfCq>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 6FCC2F800A1; Sun, 13 Dec 2026 06:15:10 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,121 +115,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+X-ThreadId: A-EUj5bwVk_-
+Date: Sun, 13 Dec 2026 12:14:50 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Marek Vasut" <marek.vasut+renesas@mailbox.org>
+Cc: "Rob Herring" <robh@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Thinh Nguyen" <Thinh.Nguyen@synopsys.com>, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ linux-usb@vger.kernel.org
+Message-Id: <6bea35a4-280d-4bd9-942c-ef87fb578590@app.fastmail.com>
+In-Reply-To: <20261212174244.158893-1-marek.vasut+renesas@mailbox.org>
+References: <20261212174244.158893-1-marek.vasut+renesas@mailbox.org>
+Subject: Re: [PATCH v9 1/2] dt-bindings: usb: dwc3: Document Renesas R-Car Gen5 DWC3
+ xHCI USB controller
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 2/2] selftests/liveupdate: add seal-after-preserve
- kexec test
-From: Mike Rapoport <rppt@kernel.org>
-To: Long Wei <longwei27@huawei.com>
-Cc: rppt@kernel.org, pasha.tatashin@soleen.com, pratyush@kernel.org, 
- shuah@kernel.org, akpm@linux-foundation.org, linux-mm@kvack.org, 
- kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, hewenliang4@huawei.com
-In-Reply-To: <20261130023247.2728481-3-longwei27@huawei.com>
-References: <20261130023247.2728481-1-longwei27@huawei.com>
- <20261130023247.2728481-3-longwei27@huawei.com>
-Date: Sun, 13 Dec 2026 13:13:01 +0200
-Message-Id: <179716038182.3624414.15183538167807587048.b4-review@b4>
-X-Mailer: b4 0.16.1-dev
 
-Hi,
+Hi Marek,
 
-> Add luo_seal_after_preserve, a kexec test that preserves an unsealed
-> memfd, adds F_SEAL_GROW *after* the preserve (which used to be silently
-> lost across the handover), and verifies after the kexec reboot that
-> both the data and the seal survived.
-> 
-> The test creates its own memfd instead of using the
-> create_and_preserve_memfd() helper because the helper creates the memfd
-> without MFD_ALLOW_SEALING, which makes it unsealable forever.  It is
-> registered in TEST_GEN_PROGS_EXTENDED and TEST_NAMES so it runs in the
-> vmtest CI.
-> 
-> Signed-off-by: Long Wei <longwei27@huawei.com>
-> ---
->  tools/testing/selftests/liveupdate/Makefile   |   1 +
->  .../liveupdate/luo_seal_after_preserve.c      | 170 ++++++++++++++++++
->  .../selftests/liveupdate/run-vmtests.sh       |   1 +
->  3 files changed, 172 insertions(+)
->  create mode 100644 tools/testing/selftests/liveupdate/luo_seal_after_preserve.c
+On Sat, Dec 12, 2026, at 18:42, Marek Vasut wrote:
+> The Renesas R-Car Gen5 SoC contains multiple instances of DWC3 USB
+> controller with glue logic wrapper around them. Document the glue
+> logic and DWC3 controller.
 >
-> diff --git a/tools/testing/selftests/liveupdate/Makefile b/tools/testing/selftests/liveupdate/Makefile
-> index 634211c666521..03bb09bb98674 100644
-> --- a/tools/testing/selftests/liveupdate/Makefile
-> +++ b/tools/testing/selftests/liveupdate/Makefile
-> @@ -6,6 +6,7 @@ TEST_GEN_PROGS_EXTENDED += luo_kexec_simple
->  TEST_GEN_PROGS_EXTENDED += luo_multi_session
->  TEST_GEN_PROGS_EXTENDED += luo_stress_sessions
->  TEST_GEN_PROGS_EXTENDED += luo_stress_files
-> +TEST_GEN_PROGS_EXTENDED += luo_seal_after_preserve
->  
->  TEST_FILES += do_kexec.sh
->  
-> diff --git a/tools/testing/selftests/liveupdate/luo_seal_after_preserve.c b/tools/testing/selftests/liveupdate/luo_seal_after_preserve.c
-> new file mode 100644
-> index 0000000000000..19239a55ca371
+> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+> Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+
+Thanks for your patch!
+
 > --- /dev/null
-> +++ b/tools/testing/selftests/liveupdate/luo_seal_after_preserve.c
-> @@ -0,0 +1,170 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
+> +++ b/Documentation/devicetree/bindings/usb/renesas,rcar-gen5-dwc3.yaml
+> @@ -0,0 +1,76 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/usb/renesas,rcar-gen5-dwc3.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
 > +
-> +/*
-> + * Copyright (c) 2026, Huawei.
-> + * Long Wei <longwei27@huawei.com>
-> + *
-> + * A selftest to validate that a seal added to a memfd with F_ADD_SEALS
-> + * after the memfd is preserved is transferred across a kexec reboot.
-> + *
-> + * Note: the create_and_preserve_memfd() helper cannot be used here because
-> + * it creates the memfd without MFD_ALLOW_SEALING, which makes the memfd
-> + * unsealable forever.
-> + */
+> +title: Renesas R-Car Gen5 DWC3 xHCI USB controller
 > +
-> +#include <errno.h>
-> +#include <fcntl.h>
-> +#include <stdio.h>
-> +#include <string.h>
-> +#include <sys/mman.h>
-> +#include <sys/syscall.h>
-> +#include <unistd.h>
+> +maintainers:
+> +  - Marek Vasut <marek.vasut+renesas@mailbox.org>
 > +
-> +#include <libliveupdate.h>
+> +allOf:
+> +  - $ref: snps,dwc3-common.yaml#
 > +
-> +#ifndef F_ADD_SEALS
-> +#define F_ADD_SEALS 1033
-> +#endif
-> +#ifndef F_GET_SEALS
-> +#define F_GET_SEALS 1034
-> +#endif
-> +#ifndef F_SEAL_GROW
-> +#define F_SEAL_GROW 0x0004
-> +#endif
-> +#ifndef MFD_ALLOW_SEALING
-> +#define MFD_ALLOW_SEALING 0x0002U
-> +#endif
+> +properties:
+> +  compatible:
+> +    items:
+> +      - const: renesas,r8a78000-dwc3
+> +      - const: renesas,rcar-gen5-dwc3
 > +
-> +/*
-> + * 32-bit architectures using the generic syscall table only have
-> + * __NR_fcntl64; 64-bit ones only have __NR_fcntl.
-> + */
-> +#ifdef __NR_fcntl64
-> +#define LUO_FCNTL_NR __NR_fcntl64
-> +#else
-> +#define LUO_FCNTL_NR __NR_fcntl
-> +#endif
+> +  reg:
+> +    maxItems: 2
+> +
+> +  reg-names:
+> +    items:
+> +      - const: dwc3
+> +      - const: glue
+> +
+> +  clocks:
+> +    maxItems: 1
 
-None of these fallbacks are needed. lib.mk builds selftests with
--D_GNU_SOURCE, so <fcntl.h> already provides fcntl(), F_ADD_SEALS,
-F_GET_SEALS and F_SEAL_GROW, and <sys/mman.h> provides
-MFD_ALLOW_SEALING. Other selftests, such as drivers/dma-buf/udmabuf.c,
-just call fcntl(memfd, F_ADD_SEALS, ...).
+According to the documentation, there are four clock inputs: two bus
+clocks (which are always-on, so can be ignored?), the programmable
+USB suspend clock, and the external reference clock input.
 
-Please use the libc fcntl() wrapper and drop the #ifndef block and
-LUO_FCNTL_NR together with <sys/syscall.h>. libc already picks fcntl or
-fcntl64 as needed on 32-bit architectures, so the problem that v2 fixed
-goes away too.
+Missing clock-names: "usbssp" and "usbrefclk"?
 
--- 
-Sincerely yours,
-Mike.
+> +  power-domains:
+> +    maxItems: 1
 
+There are actually 4 power domains (one for each interface?).
+
+Missing power-domain-names.
+
+> +  resets:
+> +    maxItems: 1
+
+There are actually 4 resets (one for each interface?).
+
+Missing reset-names.
+
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +
+> +    usb@c8800000 {
+> +        compatible = "renesas,r8a78000-dwc3", "renesas,rcar-gen5-dwc3";
+> +        reg = <0xc8800000 0x100000>, <0xc9c54000 0x2000>;
+> +        reg-names = "dwc3", "glue";
+> +        clocks = <&scmi_clk 336>;
+> +        interrupts = <GIC_SPI 795 IRQ_TYPE_LEVEL_HIGH>;
+> +        phys = <&usb30_phy>, <&mp_phy 2>;
+> +        phy-names = "usb2-phy", "usb3-phy";
+> +        power-domains = <&scmi_devpd 16>;
+> +        resets = <&scmi_reset 336>;
+
+The SCMI clocks, power-domains, and resets do not match the hardware.
+FTR, current SCMI implementations do not provide the USBSSPCLK_HSCN_USB
+clock :-(
+
+> +    };
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
