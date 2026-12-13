@@ -1,54 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.22
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797180629;
+	b=h4WHKhF6kwvN1uaWrYKvf/4+LPI6Q2IvY1BtJJbqH/yvh80Z1/jzPnEqDf8cFCHudd8f
+	 neSJpLAkGL6tak7F1DMgiQpiluqZIivUA3tIwBzJwDTtQCi5ISSUQp/1x6wVv2xqczQ03
+	 vdhqJiOQ+qgxWFzpfbx6jPZ5SOVHpBFDoSstpB2fhirFNATBzB9U60dQKSuZ+uxsflqv6
+	 aOqysiSvAvFvlUGsJ0Ity1DAoeKwIFgvu8r0hM9/LMxogTPOa0PJ3T3F9X617n0VzRwR4
+	 jCqyk9EfD2PT4HBasBRq7MTvYXLQHha25AVbGS+mz7GVcSvmhUFwcp/QmT0paykFmDA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797180629;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=HjC32Z39W4DVYo657yXnoSTer8mrxO+Gb+QPA2zXZvY=;
+	b=TRhRaj4sDSgLfk/WAbnxTQpDmzvZSdCQrjdahJ8LEh+Lwnijo57I9XXAhGoeivg1pVDn
+	 Jon9lshGxO1AAJfIfbDXZJ3pOIZllcR58QQ3njHf4u+lbfI6aJ9tNVjkKiUhgC2n8dO4b
+	 0nf9OgLaGlSyPYelI3rHx8n9onfLuRC0TMdsijHJCwJo+lAElJTzn20T1N2CWO2HUS3/L
+	 9TidRRuczbhaY1veRlzmMVk6vnzVdsdi9MIG7/5r8lmk5hrwi+jbHDMdUyC9bHg+LziEo
+	 WYNIyCJuTMW41r+olFs0Jartv9UNvVdyvVH3J4CHtRAZ8kjN/Bk/H33btYobnz7TGIA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYi027UY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2382606A32E;
+	Sun, 13 Dec 2026 16:50:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYi027UY
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797180628;
-	b=xRAOFj97Yrqakq18baFN+t0l70E+C/P3tmDj3WyCHFRAdb2gBP9gcnnaICeagaVpVtn1
-	 1252HrbEsGr+oPT0xDP/P+Zg8dIn/nD6hopg0SsJ1pGbdtE6fR4/tZdnMvy2cdnf7pSIf
-	 3xahNsxvPtl2sLSHnSAp2U7nS9TMw6T2GUj/O8nykCKFjBqEPnxMYPb0xk9nPqRzL/AGi
-	 qIQF7Fb9KzJ2oeJfnWvUi+7xofpSkvAZNqiJysPusumNl1hyLBV9TRdRMAyZ6OnJwyPW/
-	 I/M7omoyc+nH4nlxQuVM0TUrrZXB46kv7QQNISm4ZzPaf1rWCf7d1GMj+oZhW7JNQIg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797180628;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=4hGrBaYfQf1HchY/cMpAL1UJz+iKvXsVoFc2AVfBgDQ=;
-	b=4p4CAyGgj763NXXgZjkgTb5dwZD4LbL49Hyd7B3FzbRjd0qB2MPnDH+ElBaQR12bKKr7
-	 xEj7PYg6c/5L5Oe8DU8bwwAa/Ih2fRgCuAJp/jqtk+UU6y2QaK6HuVJa5cqliNSQiDWz6
-	 u/hgEbz40I2zP/FMSnGkqhNr9wTy0hKqoTYgu+0t9Ob2DMoBJQ9YFwQIQaV9jRJQ53Gqw
-	 7qh40OO/eWV0MZvRNJOxqwOdUzumzD/+ig0coK1wokJ/ZZDbNqwpAd/rrKkcqs/7OhbZR
-	 oXdMCebP3Mxoe/kV0NNLU+y0NOy4oxqjiDCyvs3AB/IPrOcS466bPFCaw2MwttTbVxQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Of65eIJM;
-	arc=none smtp.remote-ip=95.215.58.22
-Received: from mta1.migadu.com (out-22.mta1.migadu.com [95.215.58.22])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	b=gXf3Bs/UxukWYfsBkxc2e+DWluLKmm+TEiTLyjp/R9ZlyCCKDp+pVHbdA7qBSaw0fp7i
+	 VOTKMsCqNCsO+IN17KlUgK+aaDs6OhtvbJJv0O/xJxM7GD4tfRkrDWjVnANkiaRtLVkFi
+	 xkyGMnCeXJQPcGnSpsJrfXqTnrlB0x212LLTD80lJOGqLF2RpUS6zb8EcoUf1tnlXBW5C
+	 7TkkV25NQz2kaHz4azRoc1TF6ai8MK8h3TyScLX8+wtuZF7sLmclJicHo6J4Q3aN9Ukdt
+	 pF5WpdEWu58VwjaMVZkHZOMGPLgIH1/Jtyizd2pxzaz6ztWoAZv21kUgRA/nHLwcC9Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797180628;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=HjC32Z39W4DVYo657yXnoSTer8mrxO+Gb+QPA2zXZvY=;
+	b=SRLDnRA+JNufQZxUjKmEKFZuXbvHXOcPM6WXU35rBO/2N5FIk3hV4PqJy98wY/3kNcVi
+	 e9S32O56xQJYpFENZNRv9WP7/08WKiG7CbXiAAoNfT16kzBCxzgasiQrV33SpEAV+h1gq
+	 V9UytF1SPrUbKt8e4a8mPslJAUbpJb5a3g83JGHG++ZvW6kKdi/asS8VQ4ev1BhrQUDsG
+	 VnFf8o2lLPUMdIKFQLEeuxOxb5fcoxJQFvvDbSG2b6YEKe1H705xO9HpSxoWgLVKqOifB
+	 XpJSvIA2UBm3bLbeNz2p0m+kNWVBcpEDG+NU/XOKqhweLhK61GGwPMotAscxM7Fb77Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC3A5606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 16:50:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC3A5606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Of65eIJM
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=TCEmY9WBhFRSKWoy7QGA06IZcQi9AK1+G0vCzgeVR1A=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797180624; v=1; x=1797785424;
- b=Of65eIJM4YPDZS957rdsQuny/+ztHWDha95o96CV8lr5tbN0ZnC3yLi6GCet7r9T5jkFyCh5
- RBjgXcUxuLP1Dh513p752BV+xNH5PkGzV+lvsafp86lSW0+HnMZ5eXIlS+5ycAHn0AOJ0Nccpoj
- /qdTWurr/Ey8zf1JHtRqq4/Y=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c229b699ba206a1e;
-	Sun, 13 Dec 2026 16:50:23 +0000
-X-Mizu-Trace-ID: c229b699ba206a1e
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <22f92e99-b4a1-4d15-88ab-cc9557784a44@linux.dev>
-Date: Sun, 13 Dec 2026 17:50:23 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 22F791F00936;
+	Sun, 13 Dec 2026 16:50:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797180628;
+	bh=HjC32Z39W4DVYo657yXnoSTer8mrxO+Gb+QPA2zXZvY=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=JYi027UYbMUG74aaaa83cGJh6gE/zR3VxqUcVYvHLlKCZVpLxtzlNHR2jemowFIIv
+	 awD7ztBt/ze1SyZ5wnyyFKwp9w5RnV9mvpY7rjQX0a1VE9Cf5gRkIiEFKE+axo/Xgr
+	 2Pngij+z0dx+AE/6H+cB+lC3sqm00+mfNAULDcGzLpOwNIxZzLkSRtjcnmvMe85ADb
+	 /sL1bGUDNV0TgU9ER2fV2u905xx7pPYVLWnO3q+pLDQ3sMBZmt2mcgV6TtudZZe28E
+	 lZTzzgI6/DPVDAHgn+PkxOwdMDQgvmnyendZePQO3IRQoheB4HHYn+b5ZjnXHJQrQW
+	 WdTkgQxtOFdZg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A175053576;
+	Sun, 13 Dec 2026 16:50:27 +0000 (UTC)
+From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
+Subject: [PATCH v2 0/2] watchdog: mtk_wdt: Add MT6983
+Date: Sun, 13 Dec 2026 22:20:26 +0530
+Message-Id: <20261213-aries-wdt-v2-0-8c7bb9d40275@yahoo.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,94 +83,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] platform/asus: asus-wmi: Rename asus_hotk_* PM
- callbacks to asus_wmi_*
-To: slavabirin1@yandex.ru, Corentin Chary <corentin.chary@gmail.com>,
- "Luke D. Jones" <luke@ljones.dev>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261213-asus-wmi-restore-charge-threshold-v2-0-0d87da032862@yandex.ru>
- <20261213-asus-wmi-restore-charge-threshold-v2-1-0d87da032862@yandex.ru>
-Content-Language: en-US
-From: Denis Benato <denis.benato@linux.dev>
-In-Reply-To: <20261213-asus-wmi-restore-charge-threshold-v2-1-0d87da032862@yandex.ru>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NSw7CIBQAr9K8tRjA2rSuvIfpgs+rYGJpANGm4
+ e5C3bqcZDKzQUBvMcCl2cBjssG6uQA/NKCMmO9IrC4MnPKOcXYiourkrSNhtJdIEdvzQKH4i8f
+ JfvbWbfxxeMkHqlgD1TA2ROfXfZZY9f51EyOMaBzaqRcdSkGvqzDOHZV7wphz/gLfN5sStAAAA
+ A==
+X-Change-ID: 20261213-aries-wdt-108be0ee4590
+To: Wim Van Sebroeck <wim@linux-watchdog.org>, 
+ Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180626; l=1303;
+ i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
+ bh=e+oqNRuWxPAIgXjuEu/Ob5e1E5DpaE6ljDv63Cft2Mk=;
+ b=RVi0yU385lpBsZRyedLy8eVbzox2uBlbrSxNwRlVnpzfsVjvLluWWvWrazU7r5WiQe3bG10It
+ te9VvBQmcqlBlfZ534cYvTwy5Zbtm+xRqj3BV/rajwz+/qWynmF5Ssv
+X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
+ pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
+X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
+ with auth_id=1303
+X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Reply-To: venkat.yadlapati@yahoo.com
+
+Add the watchdog of the MediaTek MT6983 (Dimensity 9000), as found on
+the OnePlus Pad. v1 only added a compatible with the MT6589 fallback,
+but the TOPRGU reset layout of the MT6983 isn't known to match the
+MT6589 one, so it is now a standalone compatible like the MT6895 one,
+with a driver match and no reset controller.
+
+I used an LLM-based coding assistant to help write and split these
+patches. I reviewed every change and tested them on the OnePlus Pad.
+
+Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+---
+Changes in v2:
+- Standalone compatible instead of the mediatek,mt6589-wdt fallback,
+  like MT6895 (Roman).
+- New patch 2/2: driver match for mediatek,mt6983-wdt, without reset
+  data.
+- Link to v1: https://patch.msgid.link/20261213-aries-wdt-v1-1-de94f8a6eba0@yahoo.com
+
+---
+Venkat Yadlapati (2):
+      dt-bindings: watchdog: mediatek,mtk-wdt: Add MT6983
+      watchdog: mtk_wdt: Add MT6983 support
+
+ Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml | 1 +
+ drivers/watchdog/mtk_wdt.c                                       | 1 +
+ 2 files changed, 2 insertions(+)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261213-aries-wdt-108be0ee4590
+
+Best regards,
+--  
+Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
 
-On 12/13/26 17:49, Slava Birin via B4 Relay wrote:
-> From: Slava Birin <slavabirin1@yandex.ru>
->
-> The dev_pm_ops callbacks in asus-wmi (asus_hotk_thaw(), asus_hotk_resume(),
-> asus_hotk_restore(), and asus_hotk_prepare()) still carry the legacy
-> "hotk" prefix, even though they manage power management for the entire
-> asus-wmi platform driver (rfkill devices, keyboard backlight, OOBE state,
-> tablet mode, Ally MCU hack, etc.) and have little to do with hotkeys.
->
-> Rename them to asus_wmi_{thaw,resume,restore,prepare}() to match the rest
-> of the driver. No functional change intended.
-
-Reviewed-by: Denis Benato <denis.benato@linux.dev>
-
-> Suggested-by: Denis Benato <denis.benato@linux.dev>
-> Signed-off-by: Slava Birin <slavabirin1@yandex.ru>
-> ---
->  drivers/platform/asus/asus-wmi.c | 16 ++++++++--------
->  1 file changed, 8 insertions(+), 8 deletions(-)
->
-> diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asus-wmi.c
-> index c57908e6c..f5b6d4927 100644
-> --- a/drivers/platform/asus/asus-wmi.c
-> +++ b/drivers/platform/asus/asus-wmi.c
-> @@ -5405,7 +5405,7 @@ static void asus_wmi_remove(struct platform_device *device)
->  
->  /* Platform driver - hibernate/resume callbacks *******************************/
->  
-> -static int asus_hotk_thaw(struct device *device)
-> +static int asus_wmi_thaw(struct device *device)
->  {
->  	struct asus_wmi *asus = dev_get_drvdata(device);
->  
-> @@ -5424,7 +5424,7 @@ static int asus_hotk_thaw(struct device *device)
->  	return 0;
->  }
->  
-> -static int asus_hotk_resume(struct device *device)
-> +static int asus_wmi_resume(struct device *device)
->  {
->  	struct asus_wmi *asus = dev_get_drvdata(device);
->  
-> @@ -5439,7 +5439,7 @@ static int asus_hotk_resume(struct device *device)
->  	return 0;
->  }
->  
-> -static int asus_hotk_restore(struct device *device)
-> +static int asus_wmi_restore(struct device *device)
->  {
->  	struct asus_wmi *asus = dev_get_drvdata(device);
->  	int bl;
-> @@ -5486,7 +5486,7 @@ static int asus_hotk_restore(struct device *device)
->  	return 0;
->  }
->  
-> -static int asus_hotk_prepare(struct device *device)
-> +static int asus_wmi_prepare(struct device *device)
->  {
->  	if (use_ally_mcu_hack == ASUS_WMI_ALLY_MCU_HACK_ENABLED) {
->  		acpi_execute_simple_method(NULL, ASUS_USB0_PWR_EC0_CSEE,
-> @@ -5530,10 +5530,10 @@ static void asus_s2idle_check_unregister(void) {}
->  #endif /* CONFIG_SUSPEND */
->  
->  static const struct dev_pm_ops asus_pm_ops = {
-> -	.thaw = asus_hotk_thaw,
-> -	.restore = asus_hotk_restore,
-> -	.resume = asus_hotk_resume,
-> -	.prepare = asus_hotk_prepare,
-> +	.thaw = asus_wmi_thaw,
-> +	.restore = asus_wmi_restore,
-> +	.resume = asus_wmi_resume,
-> +	.prepare = asus_wmi_prepare,
->  };
->  
->  /* Registration ***************************************************************/
->
