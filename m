@@ -1,101 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797171991;
-	b=xV8HnmsQ33+iH0QNH9SxtpFkeS6xcaZrtzdmiKZJVZeMZ3ewdwp97/dd8bEkXE4bwV8m
-	 YyEd8pepfv5mE1QdRo/XZ5dU7bUZ28x/hJguRmMd3yzqVD/WYZlx7ciP97dmqLKmN/dTh
-	 5Tje8hwYUIXxKgpWPVetqydwSTXdHRYL0quqP5VQS9DNCTalx4V4N52ehwMt7m1lO8vhT
-	 c3kY2RuG+qFb5APNsNHQUGpyTsD4hd9tKAic1AOkF7b8u0ygt5HFht/UmBrGxwo4nGuyL
-	 NDgvQbEEjmECGuU50/3tNU3i5wqoDJIs7pwR3FsxP724mVOIDJLk+ur9pk/gw8XrcBQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797171991;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=E1dDf48PNsIDkrJ3nxDfwU1uSWwjqoBPzPyAMINv4hU=;
-	b=duujoHduyMO3Ov0nqCfOH5umLodCIxOFZ5t0/yN3ODuZBZLH7Mt+NIxdZkPyq4sCog4F
-	 Ho8XHs0+zBssuNyedffOV4KexT0Bll9mvFmy9l88F3TbTWmHaNncnEOH9sSdO1BYzoYxL
-	 EsAoNx4CMAeuk2JePSuzSs50hHr1h33iyALgbwOhac0DXCaaIiR5SYqADfV8cDpLMBshh
-	 qj1YoqJIQg3Za5O8FoUcnWXZYaGPqYj1fhlcNnJpVCa5FRQef0Qqf2Odosf1ULpaL/OIS
-	 CrzUMbQpu6er7n4HZpN+9a+EUIeRDg9RzxWy8Q4b1oLQHb6mGwGppB8h5AIdVqhGM+Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="tR/usjQP";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797172119;
+	b=oKPYCyVDRJHQbK2SSAajvvaKq2LXFOuzzQX0HZbl9tEHczZtjPS55Cl4Gh8ffnRsbCZ9
+	 dKrVABtm0KzQza+Sw9Af06UZyNYdrOhNkpOa4ReOTYZzb852Zc5U6qcbergd40CB+aPuO
+	 Ryi9RBHM4FTkuNL6S6QrBTDDheV+LdfZtax9+Fekm9HCuVAepKQuTCKGx+9LABK49+9Aq
+	 p3d7qBCQjpX+WyC1jxjLkFIXeAWndr7aVVI7gIh8tnGP1AuRiIyG8hUOWfNu1mFRo9W7b
+	 mDL3L7SOt8lEMMXXa/VCtRGH+HgAU8Lx80fCT6xLvh9g4nDFhW1q+JSaLVxbt56AW7A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797172119;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer;
+	bh=3GPq8FMV8ujGMwbLcWJN0oNjAH7VDviHg+OzMwGM588=;
+	b=MHklQB08C8mWzjZWY9j6cu56EBwT3J8rD42kLF4R7W8RDYTFfuihRdOE5qDt8T5Z5CH3
+	 Iz86k3c70DXmF4kRN4l5qoEyCOYKdlUNVKp5egaQZC0XnuTihoGikEOWAw3uAaLUUDzeB
+	 2OAHa9L8wGnTlTTj+MoCgsRhlaQwZSeRItW/E+f0M5MY+EZr7GHkOW/rhOANGcfeieanB
+	 EC9e6Bbhi8sfO1ix0sX+d+hmyVUMXnvH8vaoE8TKJxgJ/fVxx7WaAzmtcPwLlJsqkWSIp
+	 030uHP9xxRyeezbofq/83orUv/KyFBEjfWHBT07+cdu/AuSPmNt8ojg7Z3NHOliFiPA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8juADDs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CE58606A331
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:26:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CE58606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EA1B606A31D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:28:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tR/usjQP
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so1772710f8f.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:26:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797171989; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EsM/zIezKnwOp5wOX31aFEDA1/Vs5nxqJemnVuDu17db8JhMqbb77Z7vCpA2O13yz3
-         RRg3MtsMFIFj6plosrsOAnLo+FwA3NNdwHKNABYKP4ByJrfx//ldGEfHWvXsRtqSH5ci
-         ZRLy05yAiia/37Lc9TF2nhGdrf9aI9FuRZbqs94akLndu1cwUQkVV9JW19PEL/Pr1YwE
-         BsD2J2tQYXHxifcmF568IDD4C7DqGQoumIE+g1fVbXY6eRtZPOKXtJ5pE9FkpFPPBtEO
-         Z2RNawqz/PktEC9eYZs69t1iIy9QBMhOnbc6JRxBR+kfETmPzKjvW7p1zZj7I+7x90g6
-         zSmA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=E1dDf48PNsIDkrJ3nxDfwU1uSWwjqoBPzPyAMINv4hU=;
-        fh=WtgKdKHR/trlUEGTq3+p/cTcCQNZyse64rJotvrpGbE=;
-        b=Jo8x+1BzQjB/OA/YYJWB8N4/TuR5aw1wHQ1saxRuD/4r/7TwT3zemmJmnjN7LKEtuR
-         F5hjicIGEVLJh4OxPzycGvzcOY9JcgWxnhXYCZyDqj58SahpaBz5M3r1eWzelMKfKgKA
-         vJ/DIFCBJzi9s8pgDkbTRaT4cLZJafIPP03tEDrUz8E8gg/5e6zcrftIq47mUEMSMwCH
-         e1eTMbTHnbQ43JczQYIL3yu62KGLIIlkyjNdejxUrJ8EuQG46iyIy5HQjY/Y/zLlLOZC
-         5av3bAdMhhVUrardl/c1ew7szjbjclvHngBiOcGbdEzjuGxNbUYovGHpvxSZlkQHfKJG
-         KXLQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797171989; x=1797776789; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=E1dDf48PNsIDkrJ3nxDfwU1uSWwjqoBPzPyAMINv4hU=;
-        b=tR/usjQPc2AsatafnV+oU3gMq8bdrg/QXp4jmjtoWFrcJQAdUfQyYzXf1h0qLWO4+m
-         cMd+FQHUx4wHrpEEVs1jGz/fV88DM4+ZIsmlhV/kGbKclpKZulv3ibUy7ga3YYwS+fRP
-         9dx+5GrI6uqNBO09tbVW/fpfKXHC53XYWVPVYRcawYG/op8xn/XHjfUUY9xEpZ5ehXNX
-         um9/9B162TTajdmfn2XzvkdPJDymV3Z9TOH8Bd/B3a5lSO1A5Ok3FVGCBJFEV67Keovd
-         RtOFIrYx4Wse34tRypCA1N6mr986ud6AQdJzBrFc7x+reokB/gPjuGAAHU/7swEEMzgV
-         fIOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797171989; x=1797776789;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=E1dDf48PNsIDkrJ3nxDfwU1uSWwjqoBPzPyAMINv4hU=;
-        b=vyyqiCSNr0DakAawoKi3GvEUpALAeHRMkt1Gkjd36H6uLRCZMGyeyFie701q0mbryA
-         o3BPtS2Dywcy+IQmi8oWhqCrnUP4BXL27KCaS3CfaXszC6l0p4rI5ksz3FyMG07jfJbk
-         AZ6gJRrMem9j/zuW6mnkrCdIuu3DRKmTcZXETIZQmVHm9ZiTCsWbd9XMM6cz4ej0WlOb
-         R7bDxbqcmc7BNnF9bhQcb6DsvRPFWZ0ZcOR99F6MXmzEr/QedWaaw34lJmVaTLc5JjKl
-         C/s3qkz9jAJtCRnaYub278UuhJu8afP6yTkqmjIddS0wxHv9WCMCuhYHdi/V1VkxUrwX
-         AAdQ==
-X-Forwarded-Encrypted: i=1; AL+hErEs5lRGF13rRz3Gd7MIljRfLIo18dyoFnA7eVh1mLBgkq2krNTUbbxAMEqEsaiMM4FXwMau3d0T/zy994U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfCMPxMuOuit0wXKwOGE3QgLCsMO6QaD5ix8S+WhcyP/LB1azP
-	zMEDzmPT4i7RJngvdnwlhUiPFW2SdgIzdf0gjPvU83g97kHlfyk+v3fBj6uPwj4NKoxmVDt6Ckp
-	bwia7+zYhg1ssh/vC5uPGdwuJ3AEA/6Y=
-X-Gm-Gg: AZFdTZcSdh31lBpPz+yhXVWsD+SYxdZWSZxheo48fqPN3QUoIz+YhsjjNhcd6j8YslT
-	xkIR9eP90zW0NAlnbR6VAcPd3BAzw0cgPA+aPFMRjY/0xoma4+zIjXv4ErTrLE+/6m33qN50fi7
-	mvc+2yL6OYcsUI0cc8bM3fN9TahafPr83t2i1YvZOsuxhzkdkrPkD9AnkoV8lmv5eP5CWE2HgVX
-	6mHWN38snlXd8onK9/EEnwLGtxNcOtCnenHJxAU/m8WZ+6DFA5mEuxb/z3z+X8ghuFiMpLvwuzM
-	MxFFuD308sBZue2m8zpJqiYwVLzxxHvOyDAiySSsDTJiFrsswFXg+CYNiV4s0K5PKxutArdGv8E
-	dBBh0k7jh59LEEJhBz1enwHiEkKGSqASn0HRdLTvdzOCEg6VbHM7Eb7pKrImp1HZcEhPUOkUoVp
-	NgE5zDYN7qolfBFvs=
-X-Received: by 2002:a05:6000:2409:b0:4a5:33ad:8724 with SMTP id
- ffacd0b85a97d-4e5543b96c1mr6139891f8f.0.1797171989011; Sun, 13 Dec 2026
- 06:26:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8juADDs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0BD61F01562;
+	Sun, 13 Dec 2026 14:28:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797172119;
+	bh=3GPq8FMV8ujGMwbLcWJN0oNjAH7VDviHg+OzMwGM588=;
+	h=From:Date:Subject:To:Cc;
+	b=S8juADDsZVPTbi0NHV17nvxz45TppDvsD60av8zAtjqdfsFTupbzQvp6tX5qCe1Ts
+	 3Dr1hvy/lVJ0RdkjAcE/2O9QMFhLgAWBYyE5CIV0gljo01dXY2BKPqMJmrwrHHk4d2
+	 2lMVwl+JHsesAmK1JUhEirR7mQHhe90/d9kTywl2VTmo4DTK4WiHqC/4nnGSI8w+Ei
+	 bc3uhGljzc2orw3ahHuaQn4zIgjBWaPbHB1YCLLbi/9hCkqrH/z76oZWw0scpxvoRp
+	 sxcXOl/0FraKaU6rMbvAHUsTTHLCYOjOPjjB1PL1KAb5835JcJVxDf+PI0GJXmqMSW
+	 R/K4QFBgBTN/w==
+From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Date: Sun, 13 Dec 2026 16:28:34 +0200
+Subject: [PATCH RFC] userfaultfd: drop the temporary hugetlb folio from
+ UFFDIO_COPY
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,81 +53,324 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213-apds9960-v1-1-969115b7febf@gmail.com> <ax6mAljFY9q-g094@ashevche-desk.local>
-In-Reply-To: <ax6mAljFY9q-g094@ashevche-desk.local>
-From: Wong Steve <shyckless@gmail.com>
-Date: Sun, 13 Dec 2026 22:26:17 +0800
-X-Gm-Features: Aa3M54qMUI9NsYyfpYc8Jusja4wghSwqPYAYx8RMNrpY24iqr57YVKEl8G7_MWY
-Message-ID: <CA+X8SdgN5gnR+106S9gspW-285TGEZEhRoOSOge4orFOdsnY3w@mail.gmail.com>
-Subject: Re: [PATCH] iio: light: apds9960: Disable runtime PM on probe failure
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: jic23@kernel.org, sozdayvek@gmail.com, nuno.sa@analog.com, 
-	dlechner@baylibre.com, linux-kernel@vger.kernel.org, andy@kernel.org, 
-	linux-iio@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-uffd-hugetlb-fault-in-v1-1-11c2f8393dff@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCMBBFf6XM2kGTQLBuBT/ArbhI0kkTaVLJQ
+ 4XSfzfV5TncexbIlDxlOHULJHr57OfYgO06ME7FkdAPjYEfuGSccazWDujqSGXSaFWdCvqIkgs
+ hj5b1otfQvs9E1n9+3RtcL2e4/2Wu+kGmbMVtplUm1ElF4zYVwlzCPgSM9IZ1/QLPXUBCnQAAA
+ A==
+X-Change-ID: 20261212-uffd-hugetlb-fault-in-623368f1939b
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ David Hildenbrand <david@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
+ Oscar Salvador <osalvador@suse.de>, Peter Xu <peterx@redhat.com>, 
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ Sashiko <sashiko-bot@kernel.org>
+X-Mailer: b4 0.16.1-dev
 
-  Hi Andy,
+When UFFDIO_COPY into hugetlb can't copy the source with page faults
+disabled, hugetlb_mfill_atomic_pte() frees the destination folio and
+allocates a temporary one. mfill_atomic_hugetlb() then drops the locks and
+copies the source into the temporary folio with page faults enabled.
 
-  Thanks for the review.
+The temporary folio is not accounted anywhere. It bypasses the subpool,
+hugetlb cgroup and memcg limits. When the pool has no unreserved pages, it
+comes from the buddy allocator and ignores nr_overcommit_hugepages. A
+thread holds it for as long as the fault on the source takes, and the
+source can be a FUSE file or a range registered with another userfaultfd.
 
-  I will move that line below the "---" if I need to send a v2, and I
-  will do the same in future IIO patches. Jonathan, if you take this
-  version, please feel free to drop the line when applying.
+For example, with nr_hugepages=1 and no overcommit, 16 threads that copy
+into the same huge page from a source with a blocked fault take 16 huge
+pages on top of the pool.
 
-  Best regards,
-  Suyuan
+Gigantic pages have the opposite problem. They can't come from the buddy
+allocator, so when all free pages are reserved the temporary folio can't be
+allocated and UFFDIO_COPY fails with -ENOMEM.
 
-Andy Shevchenko <andriy.shevchenko@intel.com> =E4=BA=8E2026=E5=B9=B412=E6=
-=9C=8813=E6=97=A5=E5=91=A8=E6=97=A5 22:04=E5=86=99=E9=81=93=EF=BC=9A
->
-> On Sun, Dec 13, 2026 at 10:41:28AM +0000, Suyuan Wang via B4 Relay wrote:
-> >
-> > apds9960_probe() enables runtime PM and takes a usage reference in
-> > apds9960_power_on(). If a later step fails, for example because there
-> > is no valid IRQ, the error path only calls pm_runtime_put_autosuspend()=
-.
-> > Runtime PM stays enabled for a device that has no driver.
-> >
-> > If the probe is tried again, pm_runtime_set_active() returns -EAGAIN
-> > because runtime PM is still enabled. The error path then drops a usage
-> > reference that this probe never took:
-> >
-> >   apds9960 0-0039: no valid irq defined
-> >   apds9960 0-0039: probe with driver apds9960 failed with error -22
-> >   apds9960 0-0039: Runtime PM usage count underflow!
-> >   apds9960 0-0039: probe with driver apds9960 failed with error -11
-> >
-> > Undo the runtime PM setup in the error path and power the chip off, as
-> > apds9960_remove() does. Return directly if pm_runtime_set_active()
-> > fails, because there is nothing to undo at that point.
->
-> > Found with a static analysis tool and checked by hand.
->
-> This may be moved to the comment block below.
->
-> > Fixes: aff268cd532e ("iio: light: add APDS9960 ALS + promixity driver")
-> > Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> > Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> > Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-> > ---
-> > Tested in QEMU with i2c-stub and no IRQ, binding the driver three times=
-.
-> > Before the patch, the second and third probe fail with -11 as shown
-> > above. With the patch, every probe fails with -22 and there is no
-> > underflow message. I don't have the hardware.
-> >
-> > Stepan Ionichev sent a devm version of this fix in May [1]. The review
-> > asked not to mix devm with the goto cleanup, so this patch unwinds by
-> > hand.
-> >
-> > [1] https://lore.kernel.org/linux-iio/abf95e4e9a43c08ce429578ea067155ff=
-5178d73.1780051096.git.sozdayvek@gmail.com/
->
-> Code wise looks okay,
->
-> --
-> With Best Regards,
-> Andy Shevchenko
->
->
+The temporary folio was added because a folio that holds a reservation
+can't be kept while the locks are dropped.
+
+Instead of copying into a temporary folio, fault in the source with
+fault_in_readable() and retry the copy with page faults disabled.
+
+Unlike the copy into the temporary folio, which faults in the source a page
+at a time, the retry may never succeed: it needs the whole source of a huge
+page to be present at once, which is not possible, for example, for a 1G
+source in a memcg that can't hold all of it. Limit the number of retries
+and fail with -ENOMEM when they run out, like UFFDIO_COPY did for gigantic
+pages when it couldn't allocate the temporary folio.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/bug/linux-0c323c88-9e95-4ab2-a993-4753fcce30a4
+Fixes: 8cc5fcbb5be8 ("mm, hugetlb: fix racy resv_huge_pages underflow on UFFDIO_COPY")
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+---
+This is an RFC because it changes user-visible behaviour.
+
+Faulting in the source and retrying the copy works as long as the source
+of a huge page fits in memory. When it doesn't, e.g. for a 1G page with
+the source in a memcg that can't hold all of it, UFFDIO_COPY now fails
+with -ENOMEM after a few retries. Before, such a copy succeeded if the
+pool had a spare page to use as the temporary folio.
+
+Pinning the source with GUP instead of faulting it in would avoid the
+retries, but it needs a separate copy from the pinned pages, and a source
+that doesn't fit can't be pinned either.
+
+Pinning also limits where the source pages can reside because GUP
+refuses VM_IO and VM_PFNMAP mappings.
+
+Generally, anon and shmem can also use fault_in_readable() instead of
+copying with the locks dropped. This would allow dropping
+mfill_retry_state and its checks at the expense of an extra page
+allocation.
+---
+ include/linux/hugetlb.h |  6 ++---
+ mm/hugetlb.c            | 72 +++----------------------------------------------
+ mm/userfaultfd.c        | 33 ++++++++++++++---------
+ 3 files changed, 25 insertions(+), 86 deletions(-)
+
+diff --git a/include/linux/hugetlb.h b/include/linux/hugetlb.h
+index 2d06d648b2f66..7e1f7e1afae52 100644
+--- a/include/linux/hugetlb.h
++++ b/include/linux/hugetlb.h
+@@ -144,8 +144,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
+ 			     struct vm_area_struct *dst_vma,
+ 			     unsigned long dst_addr,
+ 			     unsigned long src_addr,
+-			     uffd_flags_t flags,
+-			     struct folio **foliop);
++			     uffd_flags_t flags);
+ #endif /* CONFIG_USERFAULTFD */
+ long hugetlb_reserve_pages(struct inode *inode, long from, long to,
+ 			   struct vm_area_struct *vma, vma_flags_t vma_flags);
+@@ -395,8 +394,7 @@ static inline int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
+ 					   struct vm_area_struct *dst_vma,
+ 					   unsigned long dst_addr,
+ 					   unsigned long src_addr,
+-					   uffd_flags_t flags,
+-					   struct folio **foliop)
++					   uffd_flags_t flags)
+ {
+ 	BUG();
+ 	return 0;
+diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+index 1247da08a90fb..b0c81b6ba275c 100644
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -6559,29 +6559,6 @@ vm_fault_t hugetlb_fault(struct mm_struct *mm, struct vm_area_struct *vma,
+ /*
+  * Can probably be eliminated, but still used by hugetlb_mfill_atomic_pte().
+  */
+-static struct folio *alloc_hugetlb_folio_vma(struct hstate *h,
+-		struct vm_area_struct *vma, unsigned long address)
+-{
+-	struct mempolicy *mpol;
+-	nodemask_t *nodemask;
+-	struct folio *folio;
+-	gfp_t gfp_mask;
+-	int node;
+-
+-	gfp_mask = htlb_alloc_mask(h);
+-	node = huge_node(vma, address, gfp_mask, &mpol, &nodemask);
+-	/*
+-	 * This is used to allocate a temporary hugetlb to hold the copied
+-	 * content, which will then be copied again to the final hugetlb
+-	 * consuming a reservation. Set the alloc_fallback to false to indicate
+-	 * that breaking the per-node hugetlb pool is not allowed in this case.
+-	 */
+-	folio = alloc_hugetlb_folio_nodemask(h, node, nodemask, gfp_mask, false);
+-	mpol_cond_put(mpol);
+-
+-	return folio;
+-}
+-
+ /*
+  * Used by userfaultfd UFFDIO_* ioctls. Based on userfaultfd's mfill_atomic_pte
+  * with modifications for hugetlb pages.
+@@ -6590,8 +6567,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
+ 			     struct vm_area_struct *dst_vma,
+ 			     unsigned long dst_addr,
+ 			     unsigned long src_addr,
+-			     uffd_flags_t flags,
+-			     struct folio **foliop)
++			     uffd_flags_t flags)
+ {
+ 	const int vm_shared = dst_vma->vm_flags & VM_SHARED;
+ 	const bool is_continue = uffd_flags_mode_is(flags, MFILL_ATOMIC_CONTINUE);
+@@ -6617,10 +6593,6 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
+ 	if (!is_continue) {
+ 		filemap_invalidate_lock_shared(mapping);
+ 		if (!hugetlb_pgoff_valid(mapping, idx, /* partial= */ false)) {
+-			if (*foliop) {
+-				folio_put(*foliop);
+-				*foliop = NULL;
+-			}
+ 			ret = -EFAULT;
+ 			goto out;
+ 		}
+@@ -6654,7 +6626,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
+ 		if (IS_ERR(folio))
+ 			goto out;
+ 		folio_in_pagecache = true;
+-	} else if (!*foliop) {
++	} else {
+ 		/* If a folio already exists, then it's UFFDIO_COPY for
+ 		 * a non-missing case. Return -EEXIST.
+ 		 */
+@@ -6670,7 +6642,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
+ 			goto out;
+ 		}
+ 
+-		/* fallback to copy_from_user outside mmap_lock */
++		/* Let the caller fault in the source outside mmap_lock */
+ 		if (unlikely(copy_folio_from_user(folio, (const void __user *)src_addr, false))) {
+ 			ret = -ENOENT;
+ 			/* Free the allocated folio which may have
+@@ -6678,44 +6650,6 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
+ 			 */
+ 			restore_reserve_on_error(h, dst_vma, dst_addr, folio);
+ 			folio_put(folio);
+-
+-			/* Allocate a temporary folio to hold the copied
+-			 * contents.
+-			 */
+-			folio = alloc_hugetlb_folio_vma(h, dst_vma, dst_addr);
+-			if (!folio) {
+-				ret = -ENOMEM;
+-				goto out;
+-			}
+-			*foliop = folio;
+-			/* Set the outparam foliop and return to the caller to
+-			 * copy the contents outside the lock. Don't free the
+-			 * folio.
+-			 */
+-			goto out;
+-		}
+-	} else {
+-		if (vm_shared &&
+-		    hugetlbfs_pagecache_present(h, dst_vma, dst_addr)) {
+-			folio_put(*foliop);
+-			ret = -EEXIST;
+-			*foliop = NULL;
+-			goto out;
+-		}
+-
+-		folio = alloc_hugetlb_folio(dst_vma, dst_addr, false);
+-		if (IS_ERR(folio)) {
+-			folio_put(*foliop);
+-			ret = -ENOMEM;
+-			*foliop = NULL;
+-			goto out;
+-		}
+-		ret = copy_user_large_folio(folio, *foliop, dst_addr, dst_vma);
+-		folio_put(*foliop);
+-		*foliop = NULL;
+-		if (ret) {
+-			restore_reserve_on_error(h, dst_vma, dst_addr, folio);
+-			folio_put(folio);
+ 			goto out;
+ 		}
+ 	}
+diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
+index d445749f97430..604ca09617aec 100644
+--- a/mm/userfaultfd.c
++++ b/mm/userfaultfd.c
+@@ -731,6 +731,12 @@ static int mfill_atomic_pte_poison(struct mfill_state *state)
+ }
+ 
+ #ifdef CONFIG_HUGETLB_PAGE
++/*
++ * A huge page is copied with page faults disabled, so its whole source must
++ * be present at once, and that may never happen.
++ */
++#define MFILL_HUGETLB_MAX_RETRIES	3
++
+ /*
+  * mfill_atomic processing for HUGETLB vmas.  Note that this routine is
+  * called with either vma-lock or mmap_lock held, it will release the lock
+@@ -745,11 +751,11 @@ static __always_inline ssize_t mfill_atomic_hugetlb(
+ 					      uffd_flags_t flags)
+ {
+ 	struct mm_struct *dst_mm = dst_vma->vm_mm;
++	unsigned int retries = 0;
+ 	ssize_t err;
+ 	pte_t *dst_pte;
+ 	unsigned long src_addr, dst_addr;
+ 	long copied;
+-	struct folio *folio;
+ 	unsigned long vma_hpagesize;
+ 	pgoff_t idx;
+ 	u32 hash;
+@@ -770,7 +776,6 @@ static __always_inline ssize_t mfill_atomic_hugetlb(
+ 	src_addr = src_start;
+ 	dst_addr = dst_start;
+ 	copied = 0;
+-	folio = NULL;
+ 	vma_hpagesize = vma_kernel_pagesize(dst_vma);
+ 
+ 	/*
+@@ -850,7 +855,7 @@ static __always_inline ssize_t mfill_atomic_hugetlb(
+ 		}
+ 
+ 		err = hugetlb_mfill_atomic_pte(dst_pte, dst_vma, dst_addr,
+-					       src_addr, flags, &folio);
++					       src_addr, flags);
+ 
+ 		hugetlb_vma_unlock_read(dst_vma);
+ 		mutex_unlock(&hugetlb_fault_mutex_table[hash]);
+@@ -858,23 +863,27 @@ static __always_inline ssize_t mfill_atomic_hugetlb(
+ 		cond_resched();
+ 
+ 		if (unlikely(err == -ENOENT)) {
++			size_t left;
++
+ 			up_read(&ctx->map_changing_lock);
+ 			uffd_mfill_unlock(dst_vma);
+-			VM_WARN_ON_ONCE(!folio);
+ 
+-			err = copy_folio_from_user(folio,
+-						   (const void __user *)src_addr, true);
+-			if (unlikely(err)) {
+-				err = -EFAULT;
++			err = -ENOMEM;
++			if (++retries > MFILL_HUGETLB_MAX_RETRIES)
++				goto out;
++
++			err = -EFAULT;
++			left = fault_in_readable((const char __user *)src_addr,
++						 vma_hpagesize);
++			if (left)
+ 				goto out;
+-			}
+ 
+ 			dst_vma = NULL;
+ 			goto retry;
+-		} else
+-			VM_WARN_ON_ONCE(folio);
++		}
+ 
+ 		if (!err) {
++			retries = 0;
+ 			dst_addr += vma_hpagesize;
+ 			src_addr += vma_hpagesize;
+ 			copied += vma_hpagesize;
+@@ -891,8 +900,6 @@ static __always_inline ssize_t mfill_atomic_hugetlb(
+ out_unlock_vma:
+ 	uffd_mfill_unlock(dst_vma);
+ out:
+-	if (folio)
+-		folio_put(folio);
+ 	VM_WARN_ON_ONCE(copied < 0);
+ 	VM_WARN_ON_ONCE(err > 0);
+ 	VM_WARN_ON_ONCE(!copied && !err);
+
+---
+base-commit: 1bfff9916632e78274678a161cd701e73af2957a
+change-id: 20261212-uffd-hugetlb-fault-in-623368f1939b
+
+--
+Sincerely yours,
+Mike.
+
