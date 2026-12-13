@@ -1,101 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797139025;
-	b=pfgVTs28EgmcILns7003ZWj3sNB+NB3dPAGhEbJy1DybxfZEwI9qH0jJnGQMGBYyNbJC
-	 DBRr5OA00y0YNZqIsmfWotYssAAPb8lb3y4bOQUQtEPAuY4u0FckXKdc4/9ZcJ3VLCK7o
-	 xiv1EHVBn93PukXS+X08G8Sxvx0Gr/LI2BDYmM9ek2YAwDa/3ZpelRO1z1lMIHnO4RNKy
-	 Gpe/+xgFoMg8HxOtdhngTNY/tQQr7clWVJ7+TInzZkesX0hg3cT5pU0bfAa5y8ZAnklkK
-	 UHvfrrajtw86kOwuYq2htWDTKcEmK1vrQ5KqctwU+DiAb1b3wSyCe9FxiTKuDkcPBBQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797139025;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nC5rQxm/edCqKptpclXfTAuIpHf91T8TTcy9JRC62YU=;
-	b=jy+j5DhMArtUsoqh6ZwGNyxzYogQ4KoaHia8pQRclH1auLteWSnpYDjVorcntp9BxT5X
-	 JYAqp1HvQqjHDwIQkHTpdPrmZDizyVyxgp9yGlEMVMeaXpO8qIVJM+uAtVFt8GlaoeoEp
-	 wwkVyKABBBtv5Lkn518VVXjd2ET/RH/43hZBmy+abL7ZwX6J+sAUMCCHLsm75lSj7UN9F
-	 HZwHjm8P/9bpR1CwEOA2ve2CJ9CZtI7OIGzh8i0tnMx2aEY37NZUBc6QISGy/1kp2MKsl
-	 z2/ROVw7WDLk90nYZxKAEf9Md02tbcu/mlO3oiV6Uu2kSyNJW/QMzrr7u4faF723WNg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jaqqia+I;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.170
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797139033;
+	b=GlYjhfb+SDHMjHnVvpVuRbl9v33e7J2flWbiRZ43Yfm3ZKegeFsqJMkPrOSFJAuCYC2/
+	 DtPfPkP5uwHLlHNcvEg22RIvpjd8yY44LU+VjqGcVXnqVxito+BDE4FuKuSDkdTQRssL0
+	 t2DIEHOMN0U7gm2cwjg+4jotyMnnQWGr7l4PUxiPoWvW9JUWhGkktj1vnt+hmrQwXfC/b
+	 JD4LOwB6L/CeNfFXNXS3/HDsOSYMbR5BxzGUsdcW2x/1/tI9EcgDJi3OxTFhRIkyT0VbP
+	 WcXz30jSMI6oudzLdguy8Rsb2l7mTiQ5aYl8Q9Rsx4o1CW2t0VNyiBb0zZV1FcCBydw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797139033;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/QZAixaQ13zsQBvAXiQ1aO+ZUwZcJngxCBCQhhf3VbU=;
+	b=020joM/SVDxHezV8H2meuJ1THPuPlNC6PBDkIRq8M0UZLzPpBwAVoSXrz1wNfouS9ppf
+	 eb93cRlsfOck8Lk9PRmFqUA8VMawvGRAf9ofPBMfJmLQJO+JYhmmhnYPYSSBdMnz+LT+S
+	 wL22T4iknE+KbJGYzVKeQsnzakz2tzMXvEZwGPjsGA13DBT4dtQGHL7Pl4w4bGlApUm1K
+	 tFfOYmh1J/hQi05XetKGMZbbXj/hnWFkCxIhiJHLnzf1ZPlJ/V2Ofl7vt8HAA3MljyQ7A
+	 D3S6oPEiPquU/9rRF2VFB3UqUDX1TV4UEF8s2MEm9F3RqPngcWulu4bwZWrfunkTOqQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iHkRPjuY;
+	arc=none smtp.remote-ip=95.215.58.170
+Received: from mta1.migadu.com (out-170.mta1.migadu.com [95.215.58.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A013606A32C
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 05:17:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A013606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F2E8606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 05:17:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F2E8606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jaqqia+I
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6c2fa8129ccso1630042a12.3
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 21:17:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797139023; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TXAtmSxv84OejEzbTY0LqDoBSkaL5qzyANXypvqAqD5i+JxuiOP4REFVNk8kw/IxZy
-         FlHHLjmTkrqHcak2bPcIP6MxWOvx+82BNdnDlvwBYhjz3TtSovh3aU2LdOIjn24UAOUz
-         +Cg35roeDpubKtLkCI6r6USVQIPAdIN0PihmV/36wvVcj6eBg61otkpPlzquOqe1vn4S
-         YTQ0E3u6nt/crw6PjmOExm2pRvOtxhTShIYQcQaXnVReAJtPpUmXCz1Hw2aWQCNfHDa5
-         7UIotq3q8BrazlA3/P+CrTmEMe3cJTPh1mnoEtP1jLzjvGLbARDL1XasoIVAi0+a09kA
-         SoRA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=nC5rQxm/edCqKptpclXfTAuIpHf91T8TTcy9JRC62YU=;
-        fh=P3CMTEMk8tvhWORMcQuvYKDtfpuUF0X30dYy4eBMO7c=;
-        b=mV51jyVAghTOQDV2bMLZkwbhodrqwzhlpW904PQc2E32+0HDjYMne+h40SjsN6csh+
-         3PltS7eqqDjjZKoH6FWjWBuLJSSDznd8w45LSBlqUWRuUtVio2Sjc+Oq4gXurfzpiKlX
-         kHTDcd2HpEzfqKfjUaWxlc9APOf2HGoSKeUsR/M5/lEfmIEhKVPPg8jN9WHlN+tf63Wq
-         Mr1ivcP7+/2J1quiT6ZuJuh27XYH+0gZqOHEtqf7wJCF0330IoCe7rURfQ4Iw4V2jsBW
-         k6ww1AhahOFUE8dFVmYmtd1QjRWXfsGewfMIeWrTrl5b2FN/uVHVxJzhHJ8dmedkghmV
-         +/3A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797139023; x=1797743823; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nC5rQxm/edCqKptpclXfTAuIpHf91T8TTcy9JRC62YU=;
-        b=jaqqia+InYHFzdzkokkbGvPA9lv360f0KzCKOZ1XW8BbC7hYZUI83JdVimrKxsyBth
-         5F+ZGQrzwseY6EUtBQY32l13luItpJwRkSB1cfUacXfV+98HvpqOLkFcTNPhQNryoJnZ
-         fsloaoKCNNvdCGXR8ChY0z7qKxRiiDzViNg5EtUqKsApEFZ/rm69RpAbxHwsh2kJR2TW
-         m8LmGmkSUPwRPXkET7ubxa0gmh6VhlTrhZ6IPTbjpXEjX9KzAVa1uKu7sArDEf29a1hs
-         fTCLvVCFzkWeQCReBwjgK/RLtTdXJbPSN7gbyJ6n/P4iqJQNEvbySbhHgoPviTm0RtkJ
-         4ptQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797139023; x=1797743823;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nC5rQxm/edCqKptpclXfTAuIpHf91T8TTcy9JRC62YU=;
-        b=LjxdG9Krj0wKCovP3C3x2YTx8/CRxwb6Ovjsb+3Y8NHv/P8TTdoXhZdUaTkZeFz9of
-         Zcm7egQvW3a3GhddRaF80IEzFnatah8M068EZmwO8H2El6QoO1VxvUY5she1PTNMmRwU
-         aGxXV7TaXjUrCH5/MF+ky7YR4eWlKcuUe29EKMsPaF67ZWtnpj9I9FjOm4lzsYpQCvbZ
-         G3vSYd+9XSWbsDeQ719An4UMrzhVfuJGcglVjHwKBvNkT0gK1xnDBqHy8GTLPuqtg2dc
-         dmAs/fOLlakZpY2zMWA+gD/9YdD3s0H7n45QMr6HKnek1VjG3o4tUJ+KJCe/BvRoKHxK
-         auWQ==
-X-Forwarded-Encrypted: i=1; AL+hErESsXX0oib/Sz7UU1Xjm1JOSvBR7pcBLmLaD2DdG0qEQxsYbEHAZnDxnT8gUJ5PqshBI2ztIjQz4ta4r8g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHqG8fKquwVDOjZtPDVWT694PA6Jjw5x3ya/5PIQ24F60AQJsjt
-	G89CIYmNOged3uhcDt/+eqhgL1U2xPNI08yot2PxJMnbSgob9Uc33/wapgY7+/4KVLqxZX9QHse
-	uMRqRuIVBqdnPm8VKkB2Cht749uWxjKA=
-X-Gm-Gg: AZFdTZd+bLyxIYxV38PwOsc7hFXt2d6akB77MEPv8bAbtaSAP15Q3xMLjXMT5bY7vt2
-	g4E9EqasD/uRjcC7WYfeKN5oi2nzzlqs6rp+JV3TlxuoYiMzszk4IvwLO1slsqcXuCLWjFdSwke
-	9bjbMK7f6DgcYsWUCQMgQO3AxYXluXTGvbzGmCTg2BrDCxYGFWXFOAaLbJ98RQO4DFGsaGt4VIk
-	MU6X9ZtUOPcEq1gU9yPse2FC4fNAsRdxkgdsme4XwtdkH/KgCKa+GSrT2dkZBRFQpBwgzsz7qat
-	vIx61nhNQsWYHe0Q6SnLj0CN6o7GeT386lv46/gWJodelzl6ojv83oPl7SQGcTzg9YHqWIpT39i
-	9WMxO7Wtb8xFxgrwUzHLgu1pCHpQnzVBtQBEqrgVdkKul0GXFEGSZuaXHYbj2BkEQUqkBWjlmiw
-	==
-X-Received: by 2002:a05:6402:13d2:b0:6b6:e6a9:bf45 with SMTP id
- 4fb4d7f45d1cf-6c368877c91mr1582414a12.5.1797139023251; Sat, 12 Dec 2026
- 21:17:03 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iHkRPjuY
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Nioj5sV1WynR4ljb7kD0U+yzmy7lVPFg2kO9bX9Fj1k=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797139029; v=1; x=1797743829;
+ b=iHkRPjuYQdH+7zefmY0VurLO6tSIWbA1xRuSWQaFOj4dc8OH1x2tCaC8M5zrPozv0pA8ZxOU
+ JCWIXHUHnQDidd78IcZdP4mUsMaAxsmg6Sg6jNjZyyOAzMAlC9VpwhbxWPUNwEfLwgFlRFEjxUt
+ 4G1+ih4U+/fC9j1fWF6GiahY=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 45779b68f3390f9d;
+	Sun, 13 Dec 2026 05:17:09 +0000
+X-Mizu-Trace-ID: 45779b68f3390f9d
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <10f4fc7f-4a04-4ade-ad9d-d1d73fc2af48@linux.dev>
+Date: Sun, 13 Dec 2026 13:17:02 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,92 +58,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210150003.853955-1-jerrysteve1101@gmail.com>
- <20261210150003.853955-7-jerrysteve1101@gmail.com> <20261210163450.1573095-1-weihong.guan@gmail.com>
-In-Reply-To: <20261210163450.1573095-1-weihong.guan@gmail.com>
-From: yjun <jerrysteve1101@gmail.com>
-Date: Sun, 13 Dec 2026 13:16:51 +0800
-X-Gm-Features: Aa3M54q-fiuK5cTbRnxoqKpN66o0cQzjZ8rdhR0z4aXN3s69QJzwC3cJkwK_4RI
-Message-ID: <CADOC9A9oS45dPRraMxDZWtPi=DeH70de+cMdAhCSRQ2dc+usVA@mail.gmail.com>
-Subject: Re: [PATCH v2 6/8] mfd: bq257xx: Add support for Southchip SC8886S
-To: Weihong Guan <weihong.guan@gmail.com>
-Cc: Lee Jones <lee@kernel.org>, Sebastian Reichel <sre@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, mfd@lists.linux.dev, 
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 5/7] mm/hugetlb_vmemmap: add hooks for live kernel page
+ table replacements
+To: Heiko Carstens <hca@linux.ibm.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ David Hildenbrand <david@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>
+Cc: Luiz Capitulino <luizcap@redhat.com>, "Liam R. Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Arnd Bergmann <arnd@arndb.de>, kasan-dev@googlegroups.com,
+ linux-mm@kvack.org, linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261210115613.2684136-1-hca@linux.ibm.com>
+ <20261210115613.2684136-6-hca@linux.ibm.com>
+From: Qi Zheng <qi.zheng@linux.dev>
+In-Reply-To: <20261210115613.2684136-6-hca@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi, Weihong,
 
-Weihong Guan <weihong.guan@gmail.com> =E4=BA=8E2026=E5=B9=B412=E6=9C=8811=
-=E6=97=A5=E5=91=A8=E4=BA=94 00:35=E5=86=99=E9=81=93=EF=BC=9A
->
-> Hi Jun,
->
-> On Thursday, 10 December 2026, Jun Yan wrote:
-> > +     if (manufact_id !=3D SC8886S_MANUFACT_ID)
-> > +             return dev_err_probe(dev, -ENODEV,
-> > +                                  "Unexpected manufacturer ID 0x%02x (=
-expected 0x%02x)\n",
-> > +                                  manufact_id, SC8886S_MANUFACT_ID);
->
-> A data point from a related part: the YourLand CodeBook, an RK3588
-> laptop, has a charger at 0x6b that its vendor kernel describes as a
-> Southchip SC8886 ("southchip,sc8886", "ti,bq25703"). Registers 0x2e and
-> 0x2f read 0x01 and 0x66: the SC8886S's device ID, but manufacturer ID
-> 0x01, not 0x03.
->
 
-I've uploaded the datasheets for sc8886 and sc8886s [1].
-Also, there are a few inconsistencies in them. Some sections
-in the sc8886s document appear to be leftover text carried over
-from sc8886 and need careful cross-checking.
+On 12/10/26 7:56 PM, Heiko Carstens wrote:
+> The HVO code replaces live kernel (init_mm) page table entries when
+> splitting huge PMDs or remapping/restoring vmemmap PTEs.
+> 
+> Currently this is done via pmd_populate_kernel() and set_pte_at().
+> However, architectures that do not permit direct valid-to-valid page table
+> entry transitions need to perform the replacements differently, e.g. by
+> using special instructions.
+> 
+> Introduce overridable vmemmap_update_pmd() and vmemmap_update_pte()
+> helpers for this purpose. The default implementations preserve existing
+> behaviour.
+> 
+> Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+> ---
+>   mm/hugetlb_vmemmap.c | 34 ++++++++++++++++++++++++++++++----
+>   1 file changed, 30 insertions(+), 4 deletions(-)
+> 
 
-According to the sc8886 datasheet, register 0x2E (Manufacturer ID) is liste=
-d
-as 0x00 (POR default). I think we should rely on the hardware-read value
-of 0x01 instead. The Device ID is 0x66, which matches your observation.
+LGTM, and there is no functional change at this point, so:
 
-> With your series on 7.4-rc6 (this patch's id-table lines added by hand,
-> as our base still has the older table style) and the node switched to
-> "southchip,sc8886s", the probe stops here:
->
->   bq257xx 2-006b: error -ENODEV: Unexpected manufacturer ID 0x01 (expecte=
-d 0x03)
->
-> We have been driving it as "ti,bq25703a": it charges, and its charge
-> voltage register reads 0x21f0 (8688 mV), which decodes the same at
-> 16 mV or at 8 mV per step. I don't have an SC8886 datasheet, so I can't
-> tell whether it has the SC8886S's 12-bit charge voltage DAC and OTG
-> range. Do you know whether the two differ beyond the ID? If they don't,
-> a "southchip,sc8886" compatible (with "southchip,sc8886s" as its
-> fallback) would cover this laptop; I can test it.
->
+Acked-by: Qi Zheng <qi.zheng@linux.dev>
 
-The charge voltage registers (0x04 / 0x05) for bq25703a, sc8886 and
-sc8886s are almost identical. The difference is the voltage resolution:
-bq25703a uses an 11-bit layout (`0x05[6:0] + 0x04[7:4]`), while the
-SC parts use a 12-bit layout (`0x05[6:0] + 0x04[7:3]`). Therefore,
-the existing bq25703a logic works fine for sc8886 / sc8886s.
+Thanks,
+Qi
 
-The main mismatch is OTG voltage configuration: the register bitfields are
-entirely incompatible between bq25703a and the SC chips, and their supporte=
-d
-voltage ranges also differ. sc8886 and sc8886s share the same bitfields for
-these registers, but have different upper OTG limits: BQ is 4.48=E2=80=9320=
-.8 V,
-sc8886 is 3.0=E2=80=9320.8 V, and sc8886s is 3.0=E2=80=9324 V.
-
-I'm happy to add support for sc8886. Based on the datasheet,
-this should only require adding the chip definition and
-updating the dt-bindings on top of the existing sc8886s code.
-
-> Thanks,
-> Weihong
-
-[1]: https://archive.org/details/sc-8886-s-datasheet-v-1.2.0-en
-
-Regards,
-Jun
