@@ -1,93 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797144627;
-	b=Kn7P9Zx2iI1IELH8baI3iTrokhIAdAJtxR70fWMvpUhPaXsBJ1ZDGZCAI6gLO5KYuR4s
-	 KneL87uN0uI4S0UfRHnMVnMy6ac+8xoRtyvYrAgdhc4N3eNy9JyKOI7YrM64+bozL48gA
-	 3TO9FceoQKxEQVOgEpcghJr46H/W3YtCZ1vk9Gtv/Z1FNd8HKYoTfnnBgL4uFOnfmLUkQ
-	 pyGPvX+E4iKKpU/R/CrW4Sek4PoHnDGGjC026MXMD3LeYFQxIy8L4gtSjt0gUgk32i5Ni
-	 eoVSZGa/kag8TK0cVbTX1bXboeSqYYliFHPJRedwD98470m9W0G0tRhwOaHllwf0IwA==
+	t=1797144685;
+	b=OX1ZNjHRLHoCv6vAKrEiJwb7+BLBJ1r9d6jQYWC0K1PbTwZIaYBzDr/vgPOfCdmcSJIN
+	 YSXeOqkkOuLNn2ypgrUZM+jyYZety1EablAdUmmra7dis5Kd3uZiwCoOk1yqS8xOjBrov
+	 6r23xRixIiBv+25Ep+QWyZNimcz5gwwGNuCaEbzy806wcUjyT7itmAB8pEzw5nbzaqSg5
+	 /xSg0LzQnYsUD5WrydWTZZHeiwW3GK8lGGMJ05lNlF8nioPT8PJOO4brNq0klHSea6MAl
+	 PDXsbbHSXDOSHL129CmiknbHJSP9nxczf6TzC+AKrt2p6lU90iTuotzP5rfOtIc+u/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797144627;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
-	 Content-Type;
-	bh=tD4sftNBO4CHWSOGBTzC3N3sT+VYxvcvvEAOFGWahSE=;
-	b=acpWUPQtbugZDfIKyy9GeDTwwyxFwpjj27U2iDaI0W0MW6oORXI5I4cW3X07Xf5CToy2
-	 +EB5wCP11ze/bpGiVaWLGU0DslkRYnKe6LbzJsPWCf18Z/HdVXxSnF/f5IZBb34wXQBBm
-	 wavsbvbrHmi5+YXPSB3glbazFPKq7U2ErAOn0qi7JLMK+VtlgrNZ0N9lQ315lr3e4Y17J
-	 5+mCUYOU3V5Zdo88/ZkbHyKPN5f38mH83pYJ90lvGxjHmHq25MSoZku8+/XC4fnoMcCnE
-	 XPgT14+oita/t6sv9GRGUEtu/3dcqimGV9sG5XE3alE00TMWQQ0kwXRgI3gXWrQedXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797144685;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=KB0PqWm1O0wrQGR5NpqN4xFKZ6xVszem7b3z7jE5k84=;
+	b=tJuX0XHPxTpxj8gzPyQqqyUujUBIU7mbQyGSKFZol+sbKGcAvUFJuACjOyyNHayC9iz5
+	 mVzOoObXGJrsnjVEZAZGthlc/rd81OhblH2R+g2ByWfGbFjP5YOdnWcZ5N9F09bhIGUNt
+	 HdLJ+edsdQ+z5fPwkwHdv1vWGTv6o9GyVUJ/nD06kK/d6wIbjstfDogX5Px1bkHdZluTY
+	 +0Lz0BH5Q88uLDmTJ7pqRKvL6Y6EdlG+UeztWyLuFNrO1zROBoVIdOZFK1yoc4cAJ8XhN
+	 0QSBmf3DYTM+juScTVsk7IZAYJuRtv95HJ0LbL2UxuQFp8Plh6xxxAUS8R1MDO52ZqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=FyUzdlcQ;
-	arc=none smtp.remote-ip=209.85.215.228
-Received: from mail-pg1-f228.google.com (mail-pg1-f228.google.com [209.85.215.228])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PKnBXoHv;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5321A606A329
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:50:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5321A606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B38DF606A31D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:51:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B38DF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=FyUzdlcQ
-Received: by mail-pg1-f228.google.com with SMTP id 41be03b00d2f7-ce1b324c772so110025a12.2
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 22:50:27 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797144627; x=1797749427;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tD4sftNBO4CHWSOGBTzC3N3sT+VYxvcvvEAOFGWahSE=;
-        b=Ddn6ldJuUnoufxUVXD+T5s0CTHQvx2ZrEHyGClZnxclVZeSZa5z2kwcqw2SxxtORvb
-         2/cmQ+R7UDSEGPwQpKA/ySMFVanU3d2UNJEjK1mf4IXGA5aLawd52GQf28JBe4cN2qls
-         /6/tP8DjuPZ3ldiQL6/ttXbDkBwYS1Hs0xRg0d9vEo4WrT2E18vatO+R/n/A8vqC4Uoq
-         rDIkGo94nYFgM91CF1/+0+wI7ys+bM3xAnFuPokADPNvDJjxlSbPYr8d8e3VzMuRh8bH
-         JR5ZUzRVX5KoEeNzMeEDtEco8w8cRnlN7LRH3KYO++V4/GYPLvuE1Be0Js+22skpvCa/
-         TR6A==
-X-Forwarded-Encrypted: i=1; AL+hErHpBCOjocqQsrOrbmJ6R4WwFH0axgV9w7100gBvOJosUF/OY0ESqYSQNBN8fDEfZbnHGZZy/oIbNaPSyng=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG5COZdQIvEwKdGrybAhW0HfLd0aPuV0l0WZRgzRRh4km8MQcHT
-	vZTqOTN5uHTl5BoddUEggCPxK4gMrrvIcpKJIlylkX9k1NI8Y9It79N4lZjYwhwfRAqMtn7HEHG
-	ChS+MRNGQHzi6J+U/cjc61jdb5kDfXqNU9+nzTpWWjrjeGWRua3m2bnYuscKUAXMSkfXbYCQwrC
-	us53A8GsRE4GmoFBeJiXJBFncBXtXCNhiLBpDYwKzjobwWVux0LXXWVKUhnOdOYkEYDDMExaew8
-	WKLytsd+wW4wcZzSaIb
-X-Gm-Gg: AZFdTZf6vOQCEVjFFG55pQsi1vZ7GcuhWK0sJhQ7wDJVPswArq9B1VzN1g/CzrvWIXr
-	gAvSC1FS/6YqSHicZGEQvfCnHbUcNtT80lbdn323JfQxz03ZITZog+qoBe5oBYOE9ULPDg9A0NS
-	7pKwcbgLfk/6n+OdQy3uGPtVpblo0GNtxeEHgPARCq5O6hSszLAwx/TCisygqitjRMdG70fmWkZ
-	C7bqG8fyAqX5/HpnhmOPnev0GQCRvKIu+xP86zXv620s5dQmqNR8uRxGxZWhVrDDiiVA93IPp7f
-	0mga2m6NOAqS22L+W3l+ofRVPt34lrP9XU9dlWwqlkSd5LQJPXqvwmmPdZwFvlqvxPVEw58rXCK
-	8rIimIm43buSMED8V+HZ1RFi/4A7WeP8MB3PzVmnQZbknLDsZtM4pqDiNN/zF
-X-Received: by 2002:a17:90b:4ac5:b0:3aa:548f:eb77 with SMTP id 98e67ed59e1d1-3b8ea025797mr2081450a91.56.1797144626468;
-        Sat, 12 Dec 2026 22:50:26 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com ([144.49.247.127])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8b92ba8ebsm2400497a91.1.2026.12.12.22.50.26
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sat, 12 Dec 2026 22:50:26 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b4ed72293aso31511547b3.2
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 22:50:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PKnBXoHv
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc1c1fd5bfso19177485e9.1
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 22:51:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797144625; x=1797749425; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tD4sftNBO4CHWSOGBTzC3N3sT+VYxvcvvEAOFGWahSE=;
-        b=FyUzdlcQECpwrOIwYb+zdwFH+fIK6MczioN+EwnYuzQ7cJkviQnuoBm1lcKcdcF5UJ
-         7WxVCiTQi45YEvJQlFLnVUzcFA2eCyqhibgFE5JtGy0hWOjssRJ/C2L1z8u/IAsofRJH
-         VXJfvVlZWe0FAIGGfMaJ+MrVQ1FkIo5WqHOys=
-X-Forwarded-Encrypted: i=1; AL+hErEHzZtEWrCAmfD7Y92fP1yl47Xy4/85I5Wep6BjVLTgCJ4Hqic8OQBwzdUzhOwREPrKbNMRvWpudtH5+FU=@vger.kernel.org
-X-Received: by 2002:a05:690c:698b:b0:8b7:84cb:c0c5 with SMTP id 00721157ae682-8b784cbcc66mr1586537b3.110.1797144625240;
-        Sat, 12 Dec 2026 22:50:25 -0800 (PST)
-X-Received: by 2002:a05:690c:698b:b0:8b7:84cb:c0c5 with SMTP id
- 00721157ae682-8b784cbcc66mr1586487b3.110.1797144624942; Sat, 12 Dec 2026
- 22:50:24 -0800 (PST)
+        d=gmail.com; s=20260707; t=1797144683; x=1797749483; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KB0PqWm1O0wrQGR5NpqN4xFKZ6xVszem7b3z7jE5k84=;
+        b=PKnBXoHvyL6CJzW9Ce7BWQdfR4zTwoPRX4QZGvdCfhi46Mm24kcD/nRzm76K4tWBIs
+         pmJC8Ccc6cUlLnDIyD2XE7OK3jv3LkHO3ZPXpK53IPUtIy5qXTFElhGCAPkZdUDzW1TD
+         BEonqv+HawKz4WYsjJwf7HBEuYDGyc2tTyJ9PUOI2RM/xB7ESXm73gVCk9Rj1UCz+8x/
+         ndBQMcOXm47pWRoFHPbri5/i6HkoxyI8jmCfWLqVK8VbtYibh1GBy79dOoIztXEOR01T
+         T6K1vrEKCpq1KSaJKHYQHeuJPNpyDVt59Ya1tNBNgJpVekGf6Ax6BJQFvUjxay2Ru3cH
+         x1uQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797144683; x=1797749483;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KB0PqWm1O0wrQGR5NpqN4xFKZ6xVszem7b3z7jE5k84=;
+        b=WzB+SFyAaSBrgmHpeZ9ptcKYIpLO+3sRrL1iWPAB1i7eI+1dVIyblqIU+rUdbZZY3R
+         zUQphCEuWSG/zVjvt4WlXz1pWwL4NfzgsckH/nxBljAERe7CuBsskM3QuxC+SfI+xpEr
+         xcJ5KOfFbXrYkRwZK4743eN/9V/9CQMuY+3u0W2XWIASpmJII5fqmi2dj9YsJZ/WS5kJ
+         RnJ+U+mzplvMLo71OoeUHAlGMH27qN19xhBLH7em29jZX+MSE33P4wJbHMhSvp2qPY1O
+         29QbCB9BGjMjj+4gqmmuvDF5rMTFOnUpN5r7PDP/xse3CdrkUaBxGru8+47HvrsdWBAt
+         0IPA==
+X-Forwarded-Encrypted: i=1; AL+hErGCXGizlyFypbtvLl3Nwx3M2d8CqmyEGlRfojwaoiSsJhAYVdOVQoWPIzu85HAEkQyEPhSFcjbplBqlQn0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ZprtIrFOCHmo9g+9oPtAjf7dKpkHAHIPstrl2Qy1g4UXZA80G
+	ObVitlwERQVI25Db+wJSi/kTxTQV/VdQ5z9PlVWr7sXnV3e26SKij3Li
+X-Gm-Gg: AZFdTZf8rJy4PCLL6enGNqbHyM1OxQWs5lhOyrJaFi50up5r2JRxDLnCZOwNfcv2XXK
+	T+0DLrOOE6R/AqvYAy4kEIDE/5vor7SiUlx13YBMiCZ5hLkKhdjRG6Ltm3ZbRfcVcgJT/9bkguR
+	zULZ1D23DtOJly+5JBhkK9PddPJdQvYUe4sQjrQkAowLS8BC4H6AmCImaHrY5igvXfF4rHTggJ6
+	hqbs3PXmGiiLuN677x+WJ2tNSTZ62uA3ZCVwhYwniVYJ0m0owj+xyIaJ4czrVO9ueQJ9Ade5aM0
+	2TVrLHx3FxHZGUoTeNryVIBv29nfW34RjnlfYhzYarkz/qQUWRxIyZ1z9Jh1xrHxuGb7AJwPskA
+	qOn+XTWqacX07dKvN2O1V4kQryOqbLjlkliDmt1lwuiebF13lk2HXuEzjO3x2SoFKxhUxIHClut
+	wYi6kJ3L0t6/34y8Emr3KHihUB3l361bVBuCk7HhgJM2Zagd0bvrclgoMoakoHlByClAqM9h8b+
+	PXN4fNioJyFdMBIi+r3Pq6ufx/A0SlSTYvBGNRJfO7Ho9CWeIgTRZT7AIGBokKSR/GmNwktMrSq
+	x5pEjDim5nzA1R4fCrBbZoZBTm2wTBEUd29Lha4XS+5GL2KI7dLaaMQCmWjlG8CWfO2DIP/0Cib
+	avpenqdd/vg8=
+X-Received: by 2002:a05:600d:82c7:b0:4bc:8888:bef1 with SMTP id 5b1f17b1804b1-4bc88d50af8mr19656565e9.17.1797144682830;
+        Sat, 12 Dec 2026 22:51:22 -0800 (PST)
+Received: from box (078132001202.public.t-mobile.at. [78.132.1.202])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a469adasm184146745e9.4.2026.12.12.22.51.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 22:51:22 -0800 (PST)
+From: Martin Leitner-Ankerl <martin.ankerl@gmail.com>
+To: x86@kernel.org,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com
+Cc: hpa@zytor.com,
+	peterz@infradead.org,
+	ak@linux.intel.com,
+	nathan@kernel.org,
+	ndesaulniers@google.com,
+	morbo@google.com,
+	justinstitt@google.com,
+	joe@dama.to,
+	youling.tang@linux.dev,
+	llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Martin Leitner-Ankerl <martin.ankerl@gmail.com>,
+	Youling Tang <tangyouling@kylinos.cn>,
+	Nikolay Borisov <nik.borisov@suse.com>
+Subject: [PATCH v2] x86/cpu: Use prefetcht0 for prefetch() on 64-bit
+Date: Sun, 13 Dec 2026 07:50:42 +0100
+Message-ID: <20261213065042.1586041-1-martin.ankerl@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,181 +111,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212125311.1494299-1-wafgo01@gmail.com> <20261212125311.1494299-3-wafgo01@gmail.com>
-In-Reply-To: <20261212125311.1494299-3-wafgo01@gmail.com>
-From: William Zhang <william.zhang@broadcom.com>
-Date: Sat, 12 Dec 2026 22:50:12 -0800
-X-Gm-Features: Aa3M54rvctBgPPt9zA94NuAdp2GP8CTAOB3HtD8CFyEB8Y0ew49baVETZJuJUE0
-Message-ID: <CAHi4H7GFw3UPk4EG=WtQJLHbFpSzBb_s-EJkn2QO=sopLKb9Ww@mail.gmail.com>
-Subject: Re: [PATCH v4 2/3] ARM: dts: broadcom: bcm47622: Add watchdog and MDIO
-To: Wadim Mueller <wafgo01@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, Anand Gore <anand.gore@broadcom.com>, 
-	Kursad Oney <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
-	Linus Walleij <linusw@kernel.org>, Jie Feng <hjf3108@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
-	Ray Jui <ray.jui@broadcom.com>, Scott Branden <scott.branden@broadcom.com>, 
-	Russell King <linux@armlinux.org.uk>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org, 
-	mfd@lists.linux.dev, linux-kernel@vger.kernel.org
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="00000000000002f9ef06627e5735"
+Content-Transfer-Encoding: 8bit
 
---00000000000002f9ef06627e5735
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+x86-64 does not define ARCH_HAS_PREFETCH, so prefetch() from
+<linux/prefetch.h> is just __builtin_prefetch(). The kernel builds with
+-mno-sse, and clang before 24 then drops __builtin_prefetch() without a
+warning, while gcc emits prefetcht0. An x86-64 defconfig vmlinux has 8
+prefetcht0 with clang 23.1.6, all from inline assembly, and 62 with gcc
+16.2.1. LLVM 24 fixes this with "[X86] Use prefetcht0/1/2/nta in 64-bit
+mode without SSE" [1]. Also prefetch_range() is empty on x86-64 with any
+compiler, it needs ARCH_HAS_PREFETCH.
 
-On Sat, Dec 12, 2026 at 4:53=E2=80=AFAM Wadim Mueller <wafgo01@gmail.com> w=
-rote:
->
-> Add the watchdog and the MDIO controller. The watchdog is a separate
-> block at 0x480, like on the other BCMBCA SoCs. Reboot is done by the
-> watchdog.
->
-> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
-> ---
->  arch/arm/boot/dts/broadcom/bcm47622.dtsi | 13 +++++++++++++
->  1 file changed, 13 insertions(+)
->
-> diff --git a/arch/arm/boot/dts/broadcom/bcm47622.dtsi b/arch/arm/boot/dts=
-/broadcom/bcm47622.dtsi
-> index 485863f9c420..acaa19bc858d 100644
-> --- a/arch/arm/boot/dts/broadcom/bcm47622.dtsi
-> +++ b/arch/arm/boot/dts/broadcom/bcm47622.dtsi
-> @@ -102,6 +102,14 @@ psci {
->                 method =3D "smc";
->         };
->
-> +       mdio: mdio@80411300 {
-> +               compatible =3D "brcm,unimac-mdio";
-> +               reg =3D <0x80411300 0x10>;
-> +               #address-cells =3D <1>;
-> +               #size-cells =3D <0>;
-> +               status =3D "disabled";
-> +       };
-> +
->         axi@81000000 {
->                 compatible =3D "simple-bus";
->                 #address-cells =3D <1>;
-> @@ -126,6 +134,11 @@ bus@ff800000 {
->                 #size-cells =3D <1>;
->                 ranges =3D <0 0xff800000 0x800000>;
->
-> +               watchdog@480 {
-> +                       compatible =3D "brcm,bcm6345-wdt";
-> +                       reg =3D <0x480 0x10>;
-> +               };
-> +
->                 hsspi: spi@1000 {
->                         #address-cells =3D <1>;
->                         #size-cells =3D <0>;
-> --
-> 2.56.1
->
-Reviewed-by: William Zhang <william.zhang@broadcom.com>
+For clang before 24, give x86-64 its own prefetch(), a prefetcht0 in
+inline assembly, which every x86-64 CPU has. gcc and newer clang keep
+__builtin_prefetch(). Define ARCH_HAS_PREFETCH for 64-bit too. Not the
+32-bit alternative: it becomes prefetchnta on CPUs with SSE, a
+non-temporal prefetch, which would change what gcc builds emit today.
 
---00000000000002f9ef06627e5735
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
+Afterwards clang's vmlinux has 55 prefetcht0, the new ones in 32
+functions, e.g. __blk_mq_alloc_requests(), prepend_path(), __alloc_skb(),
+tcp_ack() and the receive paths of e1000, tg3, sky2, r8169 and forcedeth.
+gcc's code is the same as before, object by object. With gcc,
+prefetch_range() adds 16 prefetcht0 to hfi1's receive functions and 8 to
+scsi_debug, which a defconfig does not build. Youling Tang proposed to
+define ARCH_HAS_PREFETCH in <linux/prefetch.h> instead [2].
 
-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
-PRi27wH/XHTDMdyL0Org+kxniXue6MSNJvcQwaLO/UQrmgTygBlVGa+Qg9ZFfS00xvuqeYH7tImO
-48WiXeu9rgn5KTH0IWP1+R74KIgxJQ+65la+caZvxwC9V3ik5p/LOGA2qS4GEjGuaYF8QKhRTR4h
-/QBSktqZLbzVxpjJXrqFTA2BLlYRp9hPhqNxbn46WuLufpMWhFtjUoQi/8fRRWRsMAY0o1J0f+kB
-6EI8FoxPTOpvuLRonqHIWMHk5YRnDdqJ3G5Oc8zmV+UCAwEAAaOCAd4wggHaMA4GA1UdDwEB/wQE
-AwIFoDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDov
-L3NlY3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5Bggr
-BgEFBQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUG
-A1UdIAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUF
-BwIBFiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDag
-NKAyhjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwJQYD
-VR0RBB4wHIEad2lsbGlhbS56aGFuZ0Bicm9hZGNvbS5jb20wEwYDVR0lBAwwCgYIKwYBBQUHAwQw
-HwYDVR0jBBgwFoAUACk2nlx6ug+vLVAt26AjhRiwoJIwHQYDVR0OBBYEFHjI7pbQZurVKsSRE/a9
-7gUEyVCkMA0GCSqGSIb3DQEBCwUAA4ICAQCFA4fU1GnG8sY7kyUXp5tle+VeWveoWb272jPauU5R
-w+udkhVXmnR0Kg7RgkCD00PLTKHNRyegXXDMArs3N9NhO3s9eSp9KjDh+h3WuQWCJH3QBHLGW0qE
-fyV87wUtBIy/QsHwO4S8OlOZiXECR7V1EGIF6t3s0W+3UzgYeHL+Ttuhda+2wIVY0EbS0eNH9Vob
-4YG17VTBBe7hyobXFpd9d1JGENFzIWncPUshOE0Wv7KlkrRc6aBOpL4p5xO1pHi9h9w8utyHkMoV
-nefXixkn5YVHnuV/jbSF/IM4Mlqt0E+n/TRp2c0eR+1AauZKENV2syNBo4aMa0BkmikBjLSnDjt/
-TYQdwHNWdV495n71idvueWwTFUhUsnudYcnh42eZENopBOYjVu2WhsffyrNz0hsuR85LriqSuBbf
-drd9DMo3DgtfJ7hh4sEAhSw/x/Br86rfLBftZMU02htlnkOI9Tp1QuDsr9+MsqY6AjKeXAy67m7H
-TVAZ9uyO9N20yU0p7igESOWKR1ccL1TPA1jrSHK18Y75ot5199FNWeE/UKoDKSML39iPZho9XPh/
-/RlsfRFiVOPrI5Gwi4YfIfi0jjEWf310/CYEmA5jrp5gUQSdo/+FgfXLKDFiEHCf5b3B1l70r6bR
-WkDCNNacYJWZtSp87i6jmw+l5xx7OkEJ9DGCAlcwggJTAgEBMGIwUjELMAkGA1UEBhMCQkUxGTAX
-BgNVBAoTEEdsb2JhbFNpZ24gbnYtc2ExKDAmBgNVBAMTH0dsb2JhbFNpZ24gR0NDIFI2IFNNSU1F
-IENBIDIwMjMCDD2ooFIye/WiO3KgZTANBglghkgBZQMEAgEFAKCBxzAvBgkqhkiG9w0BCQQxIgQg
-YeuG57P/d5js3otqqWj3dpG4Xo0IaGtbFXMePX4+4pAwGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEH
-ATAcBgkqhkiG9w0BCQUxDxcNMjYxMjEzMDY1MDI1WjBcBgkqhkiG9w0BCQ8xTzBNMAsGCWCGSAFl
-AwQBKjALBglghkgBZQMEARYwCwYJYIZIAWUDBAECMAoGCCqGSIb3DQMHMAsGCSqGSIb3DQEBBzAL
-BglghkgBZQMEAgEwDQYJKoZIhvcNAQEBBQAEggEADjmUMTHq4eDQEWCD/La8LfNNg7sa3QFS18rF
-HzABssGDD6ksust801LC2Tbi9VxRcrs7FQHG89aOxjA5F0VExhh+FEGlxTucNHlCKY0ZC3RF8c6v
-SC73bMLLY5pWCd88jMybQV5slrg6boA1STPD97t7DHCFA60wrD6pBaU0UE1wsSoqg/q3yb7zN3ec
-W0/6JQzy7yxkz74QJVAPfipenYpwepRRIJqwZ+vJazRfTwE/RJVvCFQW0okMrmNKvRp6qL+1MIO3
-G3++UaUbjGChalKxkQucyVxvoZ7EQejO9NaH7CF/Ny5W4kqRYLjH9FF1q6loJw8Ub07LH3Ut7uhn
-OQ==
---00000000000002f9ef06627e5735--
+Joe Damato measured an mlx5 receive path with this patch on 6.16 and
+clang 21.1.7 [3]: Xeon Gold 6548N, ConnectX-7 at 200G, 24 queues, XDP_TX
+at 18 Mpps of 678 B packets. The two prefetcht0 per packet are the
+existing net_prefetch() in mlx5e_skb_from_cqe_mpwrq_linear():
+
+                           before  after
+  cycles/packet              2423   2046  -16%
+  L3 misses/packet           2.12   0.57
+  softirq, % of 24 cores     47.3   38.4
+
+In a KVM guest with one CPU on a Ryzen 9 7950X at a fixed 4.5 GHz,
+clang 22.1.8, 6 boots per kernel, io_uring IOPOLL reads from null_blk
+take 2.3% less time per call and getcwd() 40 directories deep 1.3%
+less.
+
+Fixes: ab483570a13b ("x86 & generic: change to __builtin_prefetch()")
+Link: https://github.com/llvm/llvm-project/commit/9682f1ea33e3f15c40b0405d03c7571465505ac1 # [1]
+Link: https://lore.kernel.org/20240529032059.899347-2-youling.tang@linux.dev/ # [2]
+Link: https://lore.kernel.org/axnRUyNyQNMUXgh2@devvm20253.cco0.facebook.com/ # [3]
+Cc: Youling Tang <tangyouling@kylinos.cn>
+Cc: Nikolay Borisov <nik.borisov@suse.com>
+Signed-off-by: Martin Leitner-Ankerl <martin.ankerl@gmail.com>
+Acked-by: Nick Desaulniers <ndesaulniers@google.com>
+Tested-by: Joe Damato <joe@dama.to>
+---
+
+Notes:
+    v2:
+    - Inline assembly only for clang before 24, as Nathan suggested. gcc
+      keeps __builtin_prefetch(), and its code is the same as without the
+      patch, object by object, which answers Andi's question.
+    - Joe's mlx5 numbers in the changelog, with his Tested-by.
+    - Kept Nick's Acked-by: the inline assembly is the same, only the #if
+      around it is new.
+    - Rebased on tip/master f7cdaaac0596.
+    v1: https://lore.kernel.org/20261103060658.696994-1-martin.ankerl@gmail.com/
+    
+    Code generation, testing, compiling, analysis, measurements, etc. were
+    all driven by an AI agent (Claude Code). I have reviewed the results and
+    supervised the process.
+
+ arch/x86/include/asm/processor.h | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/arch/x86/include/asm/processor.h b/arch/x86/include/asm/processor.h
+index ba2e8b71a39a..8e915133a69b 100644
+--- a/arch/x86/include/asm/processor.h
++++ b/arch/x86/include/asm/processor.h
+@@ -620,15 +620,29 @@ extern int			bootloader_version;
+ extern char			ignore_fpu_irq;
+ 
+ #define HAVE_ARCH_PICK_MMAP_LAYOUT 1
++#define ARCH_HAS_PREFETCH
+ #define ARCH_HAS_PREFETCHW
+ 
+ #ifdef CONFIG_X86_32
+ # define BASE_PREFETCH		""
+-# define ARCH_HAS_PREFETCH
+ #else
+ # define BASE_PREFETCH		"prefetcht0 %1"
+ #endif
+ 
++#ifdef CONFIG_X86_64
++#if defined(CONFIG_CC_IS_CLANG) && CONFIG_CLANG_VERSION < 240000
++/*
++ * The kernel builds with -mno-sse, and clang before 24 then drops
++ * __builtin_prefetch() without a warning. Every x86-64 CPU has prefetcht0.
++ */
++static inline void prefetch(const void *x)
++{
++	asm("prefetcht0 %0" : : "m" (*(const char *)x));
++}
++#else
++#define prefetch(x) __builtin_prefetch(x)
++#endif
++#else
+ /*
+  * Prefetch instructions for Pentium III (+) and AMD Athlon (+)
+  *
+@@ -641,6 +655,7 @@ static inline void prefetch(const void *x)
+ 			  X86_FEATURE_XMM,
+ 			  "m" (*(const char *)x));
+ }
++#endif /* CONFIG_X86_64 */
+ 
+ /*
+  * 3dnow prefetch to get an exclusive cache line.
+
+base-commit: f7cdaaac05969a8ac81f83d6c54fb01b0ac69c62
+-- 
+2.56.1
+
