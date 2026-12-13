@@ -1,65 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797204005;
-	b=p3pkpuCg1z9VaihIRHjCe6+wswtGB4Pwt+21HKOLigeGJKx/fhE9arGixCHxj+RK1FX9
-	 tTdro1BgwyT2sooeuK6h87wXRIJWhhG97BJrI99N7C+rdSG00rkvPHrLV8j/TrluygAi5
-	 ym9UBMbcV/T2e+ytYkzr82CkmSwXi/5bQ9bccyXVAx3+3QgkZTDOgNheAxeoMnGXnju4Z
-	 6tLxJWHmGdbZOL150cpM6J3jf19NnDWCD2i6OJLzOsgm8PAezL8B+mJK4Fd2mYw2pd+L5
-	 LW6GrdJMkVp+Bp83+dGXKGm+B8b66BIxDv54Uw6qhWM4+DXfCjTLnSRS0N+eYTEP42A==
+	t=1797204101;
+	b=MvK4CeslAwLOIC6dIhoFddL+DB15EtuJqOssc3DQ0da+jZyq8UeMQDyAv8Md/zp0WEUe
+	 WfSBV8TvmknxwBp9QBmR8X3JS4qcqNKwXONWu6Qpd+4auOV2ITJngZmhZrDBV5Rr01UrQ
+	 TuOXpQvFO84TBh9SxxD47YW1FEVWEFJvuxoUjWeBBWiTZqj6asdIrx/6MyZoQxQYdCLqc
+	 NtPhQWs957/hpoH89oQLSVANQ1kbsvOEyqJ7aqFDMPf/ohbkbMM9EEJWe9Jovd9s4OEAu
+	 liXjw2vON9/hIvddToXtcfDf8pCwNCUFMOXZRvPHxSX104JXo/mpPSOm7n6EIoO2Dag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797204005;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797204101;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=oncOVhlLQc8G40o20lhcpspekc4wtUwFZmGaBhDmx8M=;
-	b=x96wO2MyxYXFM5rnCvuLtMK3yCf+BQyuhHCF+Vmz+dYmu9nl9urx+wmnLhuM30RsvvKX
-	 H94wvemkGrx7qaVp/QcpWNDWV0wBCzLdtPgXj29NFNccyg8qR7lSxBfYk3GJXCi6rMEDW
-	 iaAFH7jTsjNFzjuiospRG1CGCkYLqBpAH3hMVOA9xTpXUpUoqrdQ4GsoyMXucXfEqNBhf
-	 DB5JXtDbBgS7FLfisduLl4hIhFHax93EIrZA/8UFwkm0NVolUFXo+iZZUfkNDwdc3yQdH
-	 HVN0z3UFe+KuyhMbXwbQUjfVAvn2atBdbEzcWsjxu74I1gB54yeCfZToou1Cx/C0oUA==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=W/Mwivggm4qipgPW/byPcMgU1GeKVixScuO3VAY5OfY=;
+	b=VyXdqB+NndbcxX10/rMV/moi/7ZvkcRuwY3Z12QnYYrOBl3Nrxrs0ldrfhpnh8XFZ01U
+	 Cipxn0DisjpDnlmPxJEJ46EhXuC3iNXWHnLh8PfdT0Uwiof7eklS4rmszCxPZWLvYAlKU
+	 MyEcG1ag+jg3kJAkfMAeWthSMT3f/mT4oTv2xCGEItKZFJ32tF/EdDpYpMNCdmzT+oWew
+	 wled2wiEe6BMrnmVGCiNRgAol50+hXGAeHs0ApQPpsuVmvN99DV6TX45Be0uGFiXpNfmm
+	 NO2DyYLNGFavfKX6Fe3Buevvb0VYb1WMUylX3tid4ZogJZRYG3pxeCMNDSalC73RcSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EE2DXBkB;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pBi+jNAu;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 712E3606A327;
-	Sun, 13 Dec 2026 23:20:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 712E3606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 611D5606A327;
+	Sun, 13 Dec 2026 23:21:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 611D5606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EE2DXBkB
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pBi+jNAu
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=on
-	cOVhlLQc8G40o20lhcpspekc4wtUwFZmGaBhDmx8M=; b=EE2DXBkBJcDvgClvhF
-	bBkKysHNR3UlBer34pOSe91wJ++JPfQ78teixEhaJzvQ9gm0n5yXfE29G5U1GhmJ
-	hKVD3RHn2HWuf6+zlUYG0bZIjkovmQdO70hRCXAjt7L4ogEmcetGO9Xg6+tg1Ob3
-	2fhgGpmzfsJQx0IOh0FVyysmY=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=W/
+	Mwivggm4qipgPW/byPcMgU1GeKVixScuO3VAY5OfY=; b=pBi+jNAuEivdIYOXKa
+	aND0+YA1DjnL/bpt9RbNgqUGhxvPss6qmr5CDDxY5CPu6Qr/z1jWPo6exhuMpY1P
+	bScK9RkmFBg27BXhRYK7zc1eADvkEONPCgl7O2KtXnhyv+/Mi4RrcBxUXc1c54kk
+	D9pC5zCghY6DdTJf/rfFed8oo=
 Received: from localhost (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgA3SCcKKB9r5tAvLw--.53320S3;
-	Mon, 14 Dec 2026 07:19:39 +0800 (CST)
+	by gzsmtp3 (Coremail) with SMTP id PigvCgCXDkJMKB9rSfcvLw--.49229S2;
+	Mon, 14 Dec 2026 07:20:45 +0800 (CST)
 From: Yong Zhang <zy349931@163.com>
-To: andersson@kernel.org,
-	broonie@kernel.org,
-	srini@kernel.org
-Cc: lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
+To: robin.clark@oss.qualcomm.com,
+	lumag@kernel.org,
+	andersson@kernel.org,
+	konradybcio@kernel.org
+Cc: dmitry.baryshkov@oss.qualcomm.com,
+	abhinav.kumar@linux.dev,
+	jesszhan0024@gmail.com,
+	sean@poorly.run,
+	marijn.suijten@somainline.org,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
 	linux-arm-msm@vger.kernel.org,
-	linux-sound@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Yong Zhang <zy349931@163.com>
-Subject: [PATCH v5 1/2] soc: qcom: apr: add a helper to publish the service callback
-Date: Mon, 14 Dec 2026 07:19:36 +0800
-Message-ID: <20261213231937.8635-2-zy349931@163.com>
+Subject: [PATCH v5 0/2] drm/msm/dsi: reparent the DISPCC link clocks at runtime
+Date: Mon, 14 Dec 2026 07:20:41 +0800
+Message-ID: <20261213232043.9933-1-zy349931@163.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213231937.8635-1-zy349931@163.com>
-References: <20261213231937.8635-1-zy349931@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,137 +77,48 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgA3SCcKKB9r5tAvLw--.53320S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZF1fJFW8Gw1rJr4Uur43GFg_yoWruF17pF
-	45uFW3KrykXFW7ArsxJr4Uu3W5trs3JayUJrs7G3WY9345GFy8tr9FyFyj9rWUZ395JF4q
-	y393tF9rCF9rGw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zug4D8UUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6Quus2sfKAsJ2wAA36
+X-CM-TRANSID:PigvCgCXDkJMKB9rSfcvLw--.49229S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7KFWxCw1rtw4DJF48XFW7XFb_yoW8WF4Upr
+	W3ZFyayrs2kryaqw17Wr4vkwn5Z3WrJFWrCF1kJa4kA3Z8Xa48tF15J3Z2gFyDJF93Xw4Y
+	vFs3Xw1kGF4vvrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zij-e5UUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6Q2-xGsfKE0RJAAA37
 
-The service callback is installed only after the driver's probe returns,
-so a driver that sends a command from its probe and waits for the reply
-never gets it: the reply is dropped while the service has no callback.
-q6apm does exactly that with APM_CMD_GET_SPF_STATE at every boot and
-waits for the full five second timeout.
+This series makes the DISPCC byte and pixel RCGs reparent to the DSI PHY
+PLLs at runtime instead of through assigned-clock-parents, which are
+applied at probe time while the PLLs are not running.
 
-Let drivers install their callback once their data is in place.  Add
-gpr_set_callback(), which publishes the callback with release semantics,
-and pair it with an acquire load in gpr_do_rx_callback().
+Patch 1 moves the reparenting into the DSI driver, after the PHY has been
+enabled.  The link clocks are not enabled yet at that point, so the
+driver prepares the PLLs around the mux update and the rate changes and
+drops the reference afterwards; the link clock enable takes its own
+reference.  Patch 2 drops assigned-clock-parents from the DTS and passes
+the PLL and RCG clocks to the DSI hosts; a bonded slave takes the master
+PHY PLL clocks.
 
-Drivers that do not need an early callback keep the existing behaviour:
-after a successful probe the core installs the driver's callback if the
-driver has not done so already.  On probe failure and on remove the core
-removes the callback, and gpr_set_callback() drains the receive workqueue
-when the callback is removed, so a reply cannot run after the driver data
-is gone.  The driver core clears the driver data itself once devres has
-been released.
+The clocks are fetched optionally, so platforms that still assign the
+parents in DT are not affected.  The new DT requires a kernel with the
+runtime reparenting; the DTB and the kernel are shipped together.
 
-Tested on the Xiaomi Pad 6S Pro (sm8550): the reply is delivered while
-the driver is probing, so most boots no longer wait for the timeout.
+The dsi-controller binding update that allows the additional clocks was
+posted separately.
 
-Fixes: ec1471a898cc ("soc: qcom: apr: Add GPR support")
-Signed-off-by: Yong Zhang <zy349931@163.com>
----
- drivers/soc/qcom/apr.c       | 47 +++++++++++++++++++++++++++++++++---
- include/linux/soc/qcom/apr.h |  2 ++
- 2 files changed, 45 insertions(+), 4 deletions(-)
+Tested on the Xiaomi Pad 6S Pro (sm8550): the display and its clock tree
+work, and no RCG update or PLL lock failure is logged.
 
-diff --git a/drivers/soc/qcom/apr.c b/drivers/soc/qcom/apr.c
-index 028e57bfa..d2b1dd791 100644
---- a/drivers/soc/qcom/apr.c
-+++ b/drivers/soc/qcom/apr.c
-@@ -259,10 +259,33 @@ static int apr_do_rx_callback(struct packet_router *apr, struct apr_rx_buf *abuf
- 	return 0;
- }
- 
-+/**
-+ * gpr_set_callback() - install or remove the service callback
-+ * @gdev: the GPR device
-+ * @cb: the callback, or NULL to remove it
-+ *
-+ * The callback is published with release semantics, so everything the
-+ * driver set up before this call is visible to it.  Passing NULL also
-+ * drains the receive workqueue, so no callback is in flight when the
-+ * function returns.  It must not be called from the callback itself.
-+ */
-+void gpr_set_callback(gpr_device_t *gdev, gpr_port_cb cb)
-+{
-+	struct packet_router *pr = dev_get_drvdata(gdev->dev.parent);
-+
-+	/* Pairs with the acquire load in gpr_do_rx_callback(). */
-+	smp_store_release(&gdev->svc.callback, cb);
-+
-+	if (!cb)
-+		flush_workqueue(pr->rxwq);
-+}
-+EXPORT_SYMBOL_GPL(gpr_set_callback);
-+
- static int gpr_do_rx_callback(struct packet_router *gpr, struct apr_rx_buf *abuf)
- {
- 	uint16_t hdr_size, ver;
- 	struct pkt_router_svc *svc = NULL;
-+	gpr_port_cb callback;
- 	struct gpr_resp_pkt resp;
- 	struct gpr_hdr *hdr;
- 	unsigned long flags;
-@@ -306,8 +329,10 @@ static int gpr_do_rx_callback(struct packet_router *gpr, struct apr_rx_buf *abuf
- 		return -EINVAL;
- 	}
- 
--	if (svc->callback)
--		svc->callback(&resp, svc->priv, 0);
-+	/* Pairs with the release store in gpr_set_callback(). */
-+	callback = smp_load_acquire(&svc->callback);
-+	if (callback)
-+		callback(&resp, svc->priv, 0);
- 
- 	return 0;
- }
-@@ -345,8 +370,18 @@ static int apr_device_probe(struct device *dev)
- 	int ret;
- 
- 	ret = adrv->probe(adev);
--	if (!ret)
--		adev->svc.callback = adrv->gpr_callback;
-+	if (ret) {
-+		/*
-+		 * The driver may have installed its callback before it failed.
-+		 * Remove it and drain the receive workqueue before devres
-+		 * frees the driver data.  The driver core clears the driver
-+		 * data after devres_release_all().
-+		 */
-+		gpr_set_callback(adev, NULL);
-+	} else if (!READ_ONCE(adev->svc.callback)) {
-+		/* Drivers that need replies while probing install it earlier. */
-+		gpr_set_callback(adev, adrv->gpr_callback);
-+	}
- 
- 	return ret;
- }
-@@ -359,6 +394,10 @@ static void apr_device_remove(struct device *dev)
- 
- 	if (adrv->remove)
- 		adrv->remove(adev);
-+
-+	/* No callback may run after the driver data is gone. */
-+	gpr_set_callback(adev, NULL);
-+
- 	spin_lock(&apr->svcs_lock);
- 	idr_remove(&apr->svcs_idr, adev->svc.id);
- 	spin_unlock(&apr->svcs_lock);
-diff --git a/include/linux/soc/qcom/apr.h b/include/linux/soc/qcom/apr.h
-index 2e4231092..d956bb31e 100644
---- a/include/linux/soc/qcom/apr.h
-+++ b/include/linux/soc/qcom/apr.h
-@@ -149,6 +149,8 @@ struct apr_device {
- 
- typedef struct apr_device gpr_device_t;
- 
-+void gpr_set_callback(gpr_device_t *gdev, gpr_port_cb cb);
-+
- #define to_apr_device(d) container_of(d, struct apr_device, dev)
- #define svc_to_apr_device(d) container_of(d, struct apr_device, svc)
- 
+Yong Zhang (2):
+  drm/msm/dsi: reparent the DISPCC link clocks at runtime
+  arm64: dts: qcom: reparent the DSI link clocks at runtime
+
+ arch/arm64/boot/dts/qcom/sar2130p.dtsi        |  32 +++--
+ arch/arm64/boot/dts/qcom/sm8550.dtsi          |  32 +++--
+ .../boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts |  15 +-
+ arch/arm64/boot/dts/qcom/sm8650.dtsi          |  32 +++--
+ drivers/gpu/drm/msm/dsi/dsi.h                 |   1 -
+ drivers/gpu/drm/msm/dsi/dsi_cfg.c             |   2 +-
+ drivers/gpu/drm/msm/dsi/dsi_host.c            | 134 ++++++++++++------
+ 7 files changed, 163 insertions(+), 85 deletions(-)
+
 -- 
 2.56.1
 
