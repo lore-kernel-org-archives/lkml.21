@@ -1,109 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797184553;
-	b=PcFxAsUlypknQaNUFDTUaIJEHKcxFJUbJ5bImXbLsA6iLNR81J7h2DrgR0xL/JkJllz/
-	 fG0wXWNTD8qofoA2jdatGiRDNhOk0ugMGC6MxL4udx8sujS0gVreCejU+zyddBJYmXziy
-	 ykMUw+BjxKQ7ou8FadyU6M/fGf73u/cgK+vmkuzQamEJAhKpniZyrKsdhcwQEtND0yQPT
-	 44iYju4LP3ouC9arolhVCy3OoLWlJ+S+JGp1Qur4N3H5fgNeJI/qfvw26B/0lta0zxvTN
-	 3DUXmJCLhblb27qhUL61B+S8HFVofE44/TfcnzsgJXvYSJjvwRxFj02yo9c8huceaRA==
+	t=1797184590;
+	b=uw0YUlnaBVjSIP8LiSGQdzGL72Qjo9etk4IeC+UwcTb3MC4HdNIcWoxUO9/HGwQzirDw
+	 zC8NVbW8b/jPL1TVSee2RpJnFwaV+c+QsgfgvOH5NOn0LLHxU9woD7iw+jMBln96ePcT3
+	 116wSxSYuJ3yh7zzU/scsE+CutyM5dRhIPVah7N50dKEciMkSxL7juwD0ZIVayzo5ObdS
+	 vW+oNew8xvImOYS5qMCGUWsK10XnaNuc/GgXLxOmaOBz2cA9+ejnDeaoF1SzOFoWqp96Q
+	 Fon+d7ev/OxqtOGvNWdEwT55svohg8L0+2hjO8V24yQUIHAZiQYhIXlzzJhjbNvh1sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797184553;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797184590;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=jC112n4FmOT88SIZCEqs305KA0Vpzzcq+4aa3Xnesc4=;
-	b=30EohHywcb/PYvGw0aLiXRo9LtChrStqIcKG4jad1LZ/UqwfUmvSJRAeVMRd+n17BcWq
-	 J1GeGVLaAtbc46YAw1McFUgLVCLD5wSOTQQpTDbiJeOHkGW9xnpJ4SwS5N8bOjLlh2P84
-	 eIWAdhkxmiUWeQQ5HE2aTDRsY7WMRo21SE1JZcmq/FKzILpKTBRQGonZrKq4wz28WVX7y
-	 +VfSmjAQ+vWe9JCQW3cLzMJJOyeKFa3W8WI/kzpmoGd0IZS8KgCMvOiEaHzJaEqGQl2kB
-	 hLvalZvEqMWkwV9OJyefJWoZ30XZV5RkWWrZScXrBCgXdSOFQZHERST8BvLecncIypw==
+	bh=yFck8QbUEVM0p/euOAKIfFoA4y2ELa15tDZ2WjXrYzQ=;
+	b=5JZ50bo6B8AXdMovqSjXIDouJ5MCMTKj7LLjeXhcltgx1WRgreRScaJUbJHSv5Tw2hNk
+	 I2Rf8b+WSOQRn5iDPTYCuBCgz6jYhriTDC1vJHgylLVZ7aoonTtSIoVDJMfJAlGFPePXB
+	 8JQTEc26rzi29raARPDCYszazivKfvNWwy28AVLcNB8WppSGDrPPQq5IqF1VhGLcdKwph
+	 3Uov8spvlkDdzIZobyTeaEt91IFJZe38msfVKphb6IBi/zf65L7t2rYqPrseWH5UNCBhj
+	 RdH4Sw2mydc1NZAevFhn8r1GOBB2Gy+1QdoweVa5A4e7wVRntadFLAoKfohxC3IM3kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fWMGK80P;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=OtU4AQXC;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=wichering.eu;
+	spf=pass smtp.mailfrom=wichering.eu;
+	dkim=pass header.d=wichering.eu header.i=@wichering.eu header.a=rsa-sha256 header.s=fm3 header.b=cGXvzblE;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DVIRtz8Q;
+	arc=none smtp.remote-ip=202.12.124.151
+Received: from fout-b8-smtp.messagingengine.com (fout-b8-smtp.messagingengine.com [202.12.124.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4DA5606A32C
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:55:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4DA5606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43CC9606A336
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:56:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43CC9606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wichering.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wichering.eu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fWMGK80P;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=OtU4AQXC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797184551;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=jC112n4FmOT88SIZCEqs305KA0Vpzzcq+4aa3Xnesc4=;
-	b=fWMGK80P6A/43vDAU3tT1VsN4D6ggoY8djAHOGyWXMjGjlQhDu3AfpIAdw12e229foPboy
-	RY6TMHm5Fkf9VrroBVw25Yck+lRxpCntufxK9HWK69NpZzt0OMmjymHapMhcrziy/41t2e
-	HYUWYvgWnOm3EiKV3V1UlnNqYXhI1WY=
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-303-HZ1Q2_hUNkm9-5AwSQCG_Q-1; Sun, 13 Dec 2026 17:55:49 +0000
-X-MC-Unique: HZ1Q2_hUNkm9-5AwSQCG_Q-1
-X-Mimecast-MFC-AGG-ID: HZ1Q2_hUNkm9-5AwSQCG_Q_1797184548
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bca7de6f4dso4592445e9.3
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 09:55:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797184548; x=1797789348; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jC112n4FmOT88SIZCEqs305KA0Vpzzcq+4aa3Xnesc4=;
-        b=OtU4AQXCbVN/x74DwgGKPITIAnEa79ghJo9526oqzYcOUZYL1Y6kTM70wZJBeL4gBB
-         n0rSY+Dtev1MT/zRvFv4KpjbVyENTtyutPBOzK61eDWZw6thoivWAjAonc2VRRQS756x
-         /CmUIAZVSwvFYAhZQ7hXRl2Av7xC4Fgz1NvTjFzVkBrrBRPYazwIpEs1L5a/WhtAPq1w
-         bvSnb7gkkOvalsBxce4m4JeJOgl5FyKsFPuuTvenqiXFm4zp4zYHbnCiGAq+jBdpe+i/
-         hU8O02OrceOPW46CzuDyl5mghQu9jqBuFKzMHBCCCRz8+ebGtf0H1w8H3aB2OQXA0oAf
-         l9tQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797184548; x=1797789348;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jC112n4FmOT88SIZCEqs305KA0Vpzzcq+4aa3Xnesc4=;
-        b=j1FXJo6gmYt/6JtLYzqhUBnjuxKrD9hB1PIV9hgvxsvtB+fJJ0k+CQ3Eg96ywF4jYL
-         ex5N6g+mcuqt2Y3OWRDOfBtZVExkHddUYERcBlwj3iyOwq8NUkk9e7B9/j/wJvj3yYu/
-         eaJrgTpTx7wCkOoGivWamSPT9Mr+YjZH5CGZlWjO2/Dn8hWzqo9INJEou4jqWluZ3ecv
-         J5n5i247Rl2ACDSR+XG+JbxcGsqFkG/pTdYaBiOMZdT1T8JexCKZ321qrwtjEurhQItb
-         nfkWGmi4mx+NHqi0YqnY378GkCVKJ837tLiyhmYMxJqJmPDFxiiQPAql6A6pJQtBRrDl
-         wO6Q==
-X-Forwarded-Encrypted: i=1; AL+hErFaO8zGVHFU+luI9il7RR0zgIfG4IKnNzYV8Fc4WoEs7jikJYnBG6unnaEr/n5y1ytneMOHxzraLEqfFOw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Etw7VNvXuJLC5qsqvtYgT/AM2nvxXoVsxa6ZI5WG0Uza/33Tj
-	kMFmArSLYS8hBTbIWNaPWRKomi3eJ6txwL4ge9sCdOAR/01RpSxgcpQcJYsbygwQZLlmxVFGQgL
-	tIg+cyYjXrh57J4oYJ5/MhYjLZA3/HHKuRbnX9v/AHKUN1spluMW8BESpYbcVNxAtww==
-X-Gm-Gg: AZFdTZddB/3r/YX9RXnIC5AN+SGA2YzyZ3GLcmIZUcYQcXehDFUPHDbRsqpueWIY5F+
-	geXB4tq80arsoH3jqp+hAJ+ctLeQ0K2URcYJU98I/0aRpGdhkUKd41ZQemfgciTjv0sAnRhQ8Lg
-	hqGLOPnpu+5Q+AtYd6glgqJDZ6tYrStmFZ6nYHSh7ApvL4OT0zQQ+zBzDnFJBsGSq0bgTH7Tg+T
-	LzUwjRc9CeO+rw0hKBIeKToF0TjLZTxTk9dRsvq7waAh+yDlhTx3RQbVrXDQ+/KmgGoEBFwIuV+
-	/jwR5Av4SzZum1OeWVuoqMUJum6lmmodLLga/NAka0Vm2A1zamVgnIIvfrGC0t49M4b12ZZYhOj
-	ARQdOjT18C9ITgNBOrwx6oIuNnN0ZZ41N6k6Fa35854SXvfuw9ChjhdxU8zQrP3sYywNtQ77nbi
-	6gm/mUmsfia3GavFn673ZTCN/UvZinL/0rv5o8VzqW2tr0CIOE30d9DQ77GI0bHbVHe3EqVTLj/
-	/ZQvztj19ICgG/pfw0IJk++fmnyVouYXhH6lGCKWOoDJpyzhNS9CUU=
-X-Received: by 2002:a05:600c:6383:b0:4bc:245f:67ab with SMTP id 5b1f17b1804b1-4bc368cc017mr74978405e9.35.1797184548314;
-        Sun, 13 Dec 2026 09:55:48 -0800 (PST)
-X-Received: by 2002:a05:600c:6383:b0:4bc:245f:67ab with SMTP id 5b1f17b1804b1-4bc368cc017mr74978255e9.35.1797184548035;
-        Sun, 13 Dec 2026 09:55:48 -0800 (PST)
-Received: from [192.168.1.99] ([67.218.232.103])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a70e0a7sm214723255e9.1.2026.12.13.09.55.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 09:55:47 -0800 (PST)
-Message-ID: <197f7871-8021-41dd-92c2-24840455e52c@redhat.com>
-Date: Sun, 13 Dec 2026 18:55:45 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=wichering.eu header.i=@wichering.eu header.a=rsa-sha256 header.s=fm3 header.b=cGXvzblE;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DVIRtz8Q
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.stl.internal (Postfix) with ESMTP id 2E14C1D00233
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 12:56:29 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Sun, 13 Dec 2026 12:56:29 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wichering.eu; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm3; t=1797184587; x=1797270987; bh=yFck8QbUEVM0p/euOAKIf
+	FoA4y2ELa15tDZ2WjXrYzQ=; b=cGXvzblE0FOa+zAZ5eHXEDXnn/Brz+EiJsx6q
+	bC6UjpDd+j+8gWWUkL4fS7JIoeyigIkWa646rCPqmVX+gTPoFngZmf8B+ywG1xI6
+	anvOtO8E7lX9qqIxnnrtLmgtYX2bfCR6/kHU6J2FM+mGYlQb0cYhgIi6XqkmMGRm
+	Qbmgww7IEl8PUNSY9mmH1myMHEuJA8UxaC5TGk0hONZwsAavRoUt9FNGqZ2T2dX5
+	GvCv4h3mFFyMi2bMhwng4iTC2ySVS5rPSIZ0iO5OACqXOLJyDw6NKyLayMshjDxp
+	x1GJgEDzfcVgL19tue8qj5AsPJumFFiLKNR+5oM4MMj8gpKVA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797184587; x=1797270987; bh=yFck8QbUEVM0p/euOAKIfFoA4y2ELa15tDZ
+	2WjXrYzQ=; b=DVIRtz8QEmwLcGA1nfFJmJAAL5UNR+K2/Z4x93ozPbqZ/sOr9/U
+	UeyBpnGsr1G4qcDaSi0m3hi6aJM2g4Va0Wqcd/M5xJrVKSnY8oId7CzPtzbFsQaZ
+	M5p921yH/TW+jwkONsplsRIx5puQE9X60LspbQbuHzELI7D/tFW+k91crgL/jdAT
+	543K0T7RW2eTLhPD+wcdLQmhd0vLx3I29/N/yNOPAuxuGZ8QwF4bHNYHkfMv+SEW
+	xpDEGhvP98xva5SAHtbwAoMSEQfMvZy+id53/HTSbghaDcYkiRs0mL/2ygrBZGO2
+	efWehlNdFsd353aoFInhLGqg3080cwmf7Yw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=wichering.eu a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797184587; d=wichering.eu;
+	mf=PGNvcm5lbGl1c0B3aWNoZXJpbmcuZXU+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:reih8jpKt50jIc1gYID0yhs7ibR9535agZHavBM7aoPcQpe
+	QLJRPFlIVXUTZT1kiYXgvvL0yKoklLy6XUalbtkXlhLxEh9K0WlL98ppqXnVayqz
+	cRkI2kE5bUK0diBY5oEfxzBbO/LZpDyT5Hh3piuenwhj9B47WqqwLPHZRyV3jn+3
+	TslYga1rOfEVlhWTJoQxper0dzHxHmIMx7tR5qHOBnlifS+3DOR1MZdv9n6a0jh/
+	SSE5wbf4YBYsp3LXNjB9Ckb2Haecls6h4QwLp+EG/NIrttY93rhVxUX9+PO83HXz
+	/B52PHX3qiE3PqM6XR1b6J8GnCJLThSyaZAIhiw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:TmGdDNU0IB9orvoH8Fjo+I9260/PLpYGfJnjSgNWT8Y=:T1P0AtvAcQ9eJr+c8SKbDLtSEv9qUrfrzptw28BFGbY=;
+X-ME-Sender: <xms:Stwea-3crU5Ke15P-v-FY3DCoIr9Qx47vzmd6V1f0-C7YU_rlG_wsw>
+    <xme:Stwea7cTNWyorBMtZBsPgz4mHsZWuINsGFaDbtIJGiom22uGyn5Am_XJJ7xPYT1Tp
+    HH284fHH9ne5ost7TRw2gMX-Vj4NMApRC8zLIaxl6iC9_EfBU0N4XY>
+X-ME-Received: <xmr:Stwea9Buyk0UtBMALF5vw5O3wLK0O9d3W0ydMhmuFrCkrpdWpL8USpzSHU3jnAbCfI7lvAkxT594xCdMuQwQAriW>
+X-ME-Proxy-Cause: dmFkZTEWIyXmrP7Fuu57IYhJYRhZmJi5+DeX0xQQ3aeUNfwsxNlVdvSHOh5jPcFdLfC++E
+    R0Zfly2c0nYt0iYYvPBiVivBMDnxNruLsS4lBimaWPBiTDzBqboigbLdheTHILCueXBvVB
+    2SWFJ2WiVkSVXnrUyakHWNp+HsyQMrG/mLUhKu3f5ZlGrz91P75/ZSMGYb8nvbbs3Se7Tx
+    PaBg+Eu99O54eemFmPUsP4Q854eFTCjVR/1Ue6BPKPyA0WN3CK8lkRXW6VgnMS/A3knbvz
+    AqXTopymS0Ew3DO9K8KnKtiRFRWfCNUE/0ecXCYen6Tb+1fVvHEDvkobtkE6XJcbQr7iWW
+    weO68YQ59mjClI6cq7juVzoqiQSg7lA/uGznmKDc4wx1V096gPtmCesJ8jYEbSL3r58loi
+    blIkA9YdJY6HZgLUbRgc+Q/JAO4BZ1s8T232fN2bhdoCCXCvtutMAIKAFXdyomD5uUCMDG
+    mSRDumDmZwnxbW22pkgxSi2X3nlmYvstvZuXf220D0WhzDKrhj8VzMm/6xDHAIzh9I7SNp
+    xWnUHJgssoeUMKklk5H2NB42Zgqu3Wnc4huGfVAxGjejHfynrMxCe92kmpPESBiVBUSPw2
+    Ej42MBnlO6HWHpPrYHWM/8/q0FwGCgrXAdDVNbGxBhZN1pG+fVCqhUKKVZXg
+X-ME-Proxy: <xmx:Stwea68y56GomqGup_imlJWdF63wRvCT-cJti5no9QjDRMAhcNGZHg>
+    <xmx:Stwea5rTeLaTIE1JScZLJMtIQBvIcSD5_buufAAcSO6lVPEeCGe9uw>
+    <xmx:Stwea8HnMBFgdZ7V6RDFOeijLwtZY18fCWEg2Sa3K-8LKSigKqOYhQ>
+    <xmx:Stwea1-D2aaHuzgLJaLaLA5UTeVWDr8K7vk78TB11L_w2FZFPHNBLg>
+    <xmx:S9wea_ReyyEUNIehRAgDApEAjStHd7IdjPwn1lrr8xbNuzdupiqWp4WA>
+Feedback-ID: ib5f648d1:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 13 Dec 2026 12:56:23 -0500 (EST)
+From: Cornelius Wichering <cornelius@wichering.eu>
+To: netdev@vger.kernel.org
+Cc: me@ziyao.cc,
+	g.nespolino@gmail.com,
+	maxime.chevallier@bootlin.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] net: stmmac: dwmac-motorcomm: reset the controller on resume
+Date: Sun, 13 Dec 2026 18:56:22 +0100
+Message-ID: <20261213175622.307949-1-cornelius@wichering.eu>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,44 +132,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 2/3] thermal/drivers/spacemit/k3: Add temperature
- sensor support
-To: Jiayu Du <duge1256@gmail.com>, daniel.lezcano@kernel.org,
- rafael@kernel.org
-Cc: rui.zhang@intel.com, lukasz.luba@arm.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, dlan@kernel.org,
- troy.mitchell@linux.spacemit.com, pjw@kernel.org, palmer@dabbelt.com,
- aou@eecs.berkeley.edu, alex@ghiti.fr, p.zabel@pengutronix.de, me@ziyao.cc,
- linux.amoon@gmail.com, shuwei.wu@mailbox.org, linux-pm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
- spacemit@lists.linux.dev, linux-kernel@vger.kernel.org,
- aurelien@aurel32.net, srini@kernel.org
-References: <20261204142313.137015-1-duge1256@gmail.com>
- <20261204142313.137015-3-duge1256@gmail.com>
-Content-Language: en-GB
-From: Iker Pedrosa <ipedrosa@redhat.com>
-In-Reply-To: <20261204142313.137015-3-duge1256@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 4/12/26 15:23, Jiayu Du wrote:
-> +static void k3_tsensor_init(struct k3_tsensor *ts, u8 trim)
-> +{
-> +	u32 val;
-> +
-> +	writel(K3_TSENSOR_INT_MASK_ALL, ts->base + K3_TSENSOR_INT_EN_REG);
-> +	writel(K3_TSENSOR_INT_MASK_ALL, ts->base + K3_TSENSOR_INT_CLR_REG);
+On a TUXEDO InfinityBook Pro AMD Gen10 with a YT6801, the controller
+sometimes comes back from s2idle with a link (1Gbps/Full) but receives
+nothing, so DHCP fails. About 95 to 115 seconds after such a resume, one
+CPU gets stuck in stmmac_mac_interrupt() (NMI backtraces in
+dwmac4_irq_status(), dwmac4_irq_mtl_status() and timestamp_interrupt()),
+followed by RCU stalls and soft lockups until the machine is hard reset.
 
-Writing all-ones to K3_TSENSOR_INT_EN_REG looks a bit ambiguous at first
-glance, as it reads like enabling all 32 interrupt sources rather than
-masking them.
+The dead RX path was reported before, and only a system reset of the
+controller was found to recover it (see the report linked below).
+motorcomm_probe() performs that reset, but motorcomm_resume() does not:
+it only deasserts the PHY reset and calls motorcomm_init(). Unloading
+the driver before suspend and loading it again after resume avoids the
+problem, because that goes through probe.
 
-Could you clarify the intended behaviour of this register, or perhaps
-add a brief comment explaining its polarity? If the hardware behaviour
-is not fully confirmed yet, it might also be worth checking alongside
-CFG bits 25/26 with SpacemiT.
+Reset the controller in motorcomm_resume() as well. The stmmac core
+reprograms the MAC and DMA afterwards. Move the delay needed by the
+eFuse controller into motorcomm_reset() so both callers get it.
 
+The failure reproduces with a loop of
+
+  rtcwake -m no -s 60 && systemctl suspend
+
+that checks whether the interface gets a DHCP lease after each resume.
+On v7.3.6 this failed in 2 of 15 cycles without this change, and in
+0 of 30 cycles with it.
+
+Why the dead RX path ends in an interrupt storm on the MAC vector is
+not understood. It has not been seen with this change.
+
+Fixes: 02ff155ea281 ("net: stmmac: Add glue driver for Motorcomm YT6801 ethernet controller")
+Reported-by: Giuseppe Nespolino <g.nespolino@gmail.com>
+Closes: https://lore.kernel.org/netdev/CAKx9m6PywVwkirvkAtz144c-yg71c2+OcNYOTM4Bjtd8dF2PaA@mail.gmail.com/
+Assisted-by: Claude:claude-fable-5-2
+Signed-off-by: Cornelius Wichering <cornelius@wichering.eu>
+---
+ .../ethernet/stmicro/stmmac/dwmac-motorcomm.c | 23 +++++++++++--------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
+index 42f0b11a7..6621c0ccb 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
+@@ -167,6 +167,13 @@ static void motorcomm_reset(struct dwmac_motorcomm_priv *priv)
+ 	reg |= SYS_RESET_RESET;
+ 	writel(reg, priv->base + SYS_RESET);
+ 
++	/*
++	 * After system reset, the eFuse controller needs time to load
++	 * its internal data. Without this delay, eFuse reads return
++	 * all zeros, causing MAC address detection to fail.
++	 */
++	usleep_range(2000, 5000);
++
+ 	motorcomm_deassert_mdio_phy_reset(priv);
+ }
+ 
+@@ -195,10 +202,13 @@ static int motorcomm_resume(struct device *dev, void *bsp_priv)
+ 		return ret;
+ 
+ 	/*
+-	 * When recovering from D3hot, EPHY_MDIO_PHY_RESET is automatically
+-	 * asserted, and must be deasserted for normal operation.
++	 * The controller may come back from suspend with its OOB WOL logic
++	 * still armed, which blocks DMA interrupts: the link comes up but
++	 * nothing is received. Writing OOB_WOL_CTRL_DIS does not reliably
++	 * disarm it, only a system reset does. The reset also deasserts
++	 * EPHY_MDIO_PHY_RESET, which is asserted when recovering from D3hot.
+ 	 */
+-	motorcomm_deassert_mdio_phy_reset(priv);
++	motorcomm_reset(priv);
+ 	motorcomm_init(priv);
+ 
+ 	return 0;
+@@ -329,13 +339,6 @@ static int motorcomm_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 
+ 	motorcomm_reset(priv);
+ 
+-	/*
+-	 * After system reset, the eFuse controller needs time to load
+-	 * its internal data. Without this delay, eFuse reads return
+-	 * all zeros, causing MAC address detection to fail.
+-	 */
+-	usleep_range(2000, 5000);
+-
+ 	ret = motorcomm_efuse_read_mac(&pdev->dev, priv, res.mac);
+ 	if (ret == -ENOENT) {
+ 		dev_warn(&pdev->dev, "eFuse contains no valid MAC address\n");
 -- 
-Best regards,
-Iker Pedrosa
+2.53.0
+
