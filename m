@@ -1,62 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797179151;
-	b=GMFj1pYcWSf2018nbZAfudUuKY79tXA3HlGEKAva5PwnIxPxMMWEadrFDLcb55Ot2IYW
-	 a7z5hb3hboog5orXoO7Kv760h2WtfNaMH3P94z2JRRmaal2fUSQKUg8pSJ7cXARmuRBxp
-	 mSuNaVCYGUmhz9csKCZ2Xgj+HrDYP3DSASlSYwIC/alEr2D7dkNQmUNVe/6b5R8X/8gse
-	 izNJ5bA/jNLD8v9wR9pgG8s5wAGJiuYIHhpBBZvlYc6O/i4DGC6RL91xlnwFNQ0KtldEM
-	 JVLEwYsnRzmHFqPWY9AJXo2DxykemUxeAyqWlfErHejjwuVmS6tRFYTmLj5adAKUaZw==
+	t=1797179152;
+	b=IAkdUoecvTKXd3WtMHIfZzuerxfaLrOjB5uGBWm9neDwLjH5/rtxCAGkgDdx0KmQoCuV
+	 /EL7twHUvrH9J6cJKs28Q4uPmsppJwrgS/2S8f/xrcWZJvOxznLMhXGhRV8q3Y7o/gaZR
+	 8+15FjWwrVmI46K3h6UpHIIsjW1giNDXTP8QVXfX17/iWSHNTO4Ox8lisbCdpVpGV3gT9
+	 3ONgyOaH82XSiDWzH59VBzgXdmq2pZCSf4DGwg3vO0AqDCYfDrc4grRI398V3e6Th2spi
+	 pLMzhusTsVeOG3JOxY9/cKwcMxsATRa1p3UyDCOfxHcNKSex6dZjdPbiBD6E76bu7FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797179151;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797179152;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=w7Y0qV6G6FoK7Pza++8UfT6biMzpm2Vj/CYOis90/TA=;
-	b=LmSh3JavHRsuJ9vZ+YOqG786ocT8iepRxBbdnZr3x0NaXz2eo957EOyFJk0WdHro0vbs
-	 Uy/MiM4d9ikaz9/Gp0cpfaTAgwPU81Q74ayTUNsHf1aIzE+k86uWo0NMVQI5IUbBsZ44g
-	 FF+vAJF6RrnLyuldkJtleFMUFQ8J/5Q+H7ZcQjOeqHcJHhqhJpK5OOhyWs2iyCuRhD6Mj
-	 ue+3c4qvXGdL1Kmm0dJh15ldwQcxKA8OmrIdFJE9p3Mri+opa7K/4kBz5FlCAAXhPNnTL
-	 sspIWxa8vJErnNFtPTwS/8IEP3ZQu4tXbxUN8QRFYLU/Yxe7KUF2wFLM+sq2rMxgY4w==
+	bh=bKsY2mBbQyZSHBM/TRzcXpxobfI+Miz3JyBB1YJMvCM=;
+	b=RCNY47cPxnn/XKBzjXs+8sRFfzN3Ae5SzDP89Vlm0TVPw8rysH/Oer7YwtTQPfzuOTPQ
+	 WE4D6KHr/0eQL2lObogHTXdqhcC+C5YRbdqs6DfXwVUhptSALLW2mawsoI4LXy8hPvA1/
+	 ADfI8Fww/OvCMgwHTHOhD/lfq+qbO5exbauYTaCMKiCoxDcThAUwxq0UZDwRJVexlA+BV
+	 UWMsnOCIDr9xjnadjl15k5qc/maJfUmldrGFQwitoeijUIPWcBtVnEu0oK/48PTB11pdF
+	 u24rhlupzdesUCqZbIMY+H1WH+ERG3SxojW3fyKNiH1xEVtjwFrmQ5R9kZnR6Odx2vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nE5Z36kL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ucj5CiD2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5943C606A31D;
-	Sun, 13 Dec 2026 16:25:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 692BF606A33B;
+	Sun, 13 Dec 2026 16:25:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nE5Z36kL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24C901F00936;
-	Sun, 13 Dec 2026 16:25:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ucj5CiD2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20EE41F01562;
+	Sun, 13 Dec 2026 16:25:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797179150;
-	bh=w7Y0qV6G6FoK7Pza++8UfT6biMzpm2Vj/CYOis90/TA=;
+	s=k20260515; t=1797179152;
+	bh=bKsY2mBbQyZSHBM/TRzcXpxobfI+Miz3JyBB1YJMvCM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nE5Z36kLNJLwzYE3ij2sCAUj+nMUDVTgcizBngViKvwj3McyZ1dzDPTsaBWvKci6c
-	 opFzp8lDLq0XyCWY5EE5z99AQ5zhsVDghuLkQ5OgOZC8I8YhWtMOC+nxv68fAoTkn0
-	 MrQ2jTf6Ass5lGLlQjrZaj4ceGKy1r8Tcj25QgA9dpVbnG9hobhrRZ8tfaHGAjtudL
-	 XyATokk7rS/QMjm7EwpYBuJ6nJmzPNtorquAs5vTLjHVcNGF7b5DI0RnHUKBz/xVkJ
-	 WC72eh82gUORvbS6nNRDdFlxROddKgqS7eHf/tFbxEG50lF9v1Osiw+/nOqBfw0Qze
-	 HvOygyc1md77w==
+	b=Ucj5CiD2KEYgvxhk3LT+fZI4Z3Vh7u3P0N5DPojl7ZXH1s/3xnj8t+Z8Kvf39p5k5
+	 qDFQ6OpGUFpWX93Hat0HGZYLv67FGK+otqf0Rf74IUK2PBGCryeVC9iDPWXcFLOTZx
+	 RrPLbG+OEHncPXKD09BFCmyFrlnJrR07LVb3/9b9VErHvvIBbFGvIRLsDb3h4MPhO6
+	 nM0JxB0v2E7/6T/lQUXSEthTp/Tx05kXJZ0X/n7ytHSfQFMmfOKcoXryC8J2D2Q7yj
+	 iM47QMlHviyegDM/F2UrBAT3aBS+PYz7PSLUE4Vk5rQCYhI+f8Mtu5sKmUSkZ2aNI0
+	 WYu0hmLG/6QRQ==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	David Heidelberg <david@ixit.cz>
-Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	phone-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] Link fuel gauge to a charger and resolve default defconfig dependencies
-Date: Sun, 13 Dec 2026 10:25:43 -0600
-Message-ID: <179717914061.1271300.4549955562358613833.b4-ty@b4>
+	Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Cc: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Mohit Sharma <mohit.sharma@oss.qualcomm.com>,
+	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 0/2] soc: qcom: apr: Fix GPR probe callback race and teardown UAF
+Date: Sun, 13 Dec 2026 10:25:44 -0600
+Message-ID: <179717914065.1271300.5724399707524960217.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213-oneplus-link-bq-fg-v2-0-971328fc8f8e@ixit.cz>
-References: <20261213-oneplus-link-bq-fg-v2-0-971328fc8f8e@ixit.cz>
+In-Reply-To: <20261213-apr-gpr-callback-races-v1-0-64cd546c3a65@gmail.com>
+References: <20261213-apr-gpr-callback-races-v1-0-64cd546c3a65@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,19 +71,23 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Sun, 13 Dec 2026 14:23:35 +0100, David Heidelberg wrote:
-> This patchset will leave us with fuel gauge, charger and RRADC properly
-> loaded at the boot time, without need of custom (downstream)
-> sdm845.config.
+On Sun, 13 Dec 2026 14:22:08 +0100, Lorenzo Golluscio wrote:
+> This two-patch series fixes two RX callback lifetime bugs in the Qualcomm
+> APR/GPR bus driver:
+> 
+> 1. Install adev->svc.callback under apr->svcs_lock before invoking
+>    adrv->probe(), and snapshot svc->callback and svc->priv under
+>    gpr->svcs_lock in gpr_do_rx_callback(). On probe failure, clear the
+>    callback and flush apr->rxwq before devres unwinds driver state.
+> 
+> [...]
 
 Applied, thanks!
 
-[1/3] arm64: defconfig: Move bq27xxx into a module
-      commit: b0dac17963930306a441d3897710bf0646516c6a
-[2/3] arm64: defconfig: Add modules for Qualcomm charger and RRADC
-      commit: 03074d04ddebcff4b0f2a78f8b135dbfbcc54bcf
-[3/3] arm64: dts: qcom: sdm845-oneplus: Link fuel gauge to charger
-      commit: a662544ec8fa4f40f98d1702a5b2443c1bb37ac2
+[1/2] soc: qcom: apr: Install GPR callback before client probe
+      commit: c12be8fcd6ca53fa923d514a3c88aa69e66be540
+[2/2] soc: qcom: apr: Flush RX workqueue on device removal
+      commit: d585740aaf1049fdd2ff033a5f259e41abb2947b
 
 Best regards,
 -- 
