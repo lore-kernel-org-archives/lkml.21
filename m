@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797136820;
-	b=W2xjDK1bzyUgK8IycR2ughKDIXTaK1xHZH+rE1UYhbOBhh4PEV3ZtcVR/L0QdOelyMav
-	 JgkuCkGyIi/joV+XSYA2Qnb8z4+nfRhQcssYO24TA+RTj+Lja3m7o0CKo0KPn3IgKagD1
-	 TjodI9MxEDxRWhFvZVZTDWqdLgFvAdsHEc92o1ZpwDJZ9dXf1Mdo9Gx7dn6OYQp5CYFXU
-	 QrH+9aEJbsJcpmtPvfa1Uph1vPQDTeffbjkttZqIZxMfv7hwIaXSzKN+E9Dqou5lTDUPX
-	 XzhM0I21l1cvXUEKF441wotEVyYO9Tmej9J86v2nhhYmZsBKIz+BWIBy2/I+K+p/Ctg==
+	t=1797136822;
+	b=Nm9RfYFPXdaUSnqjjpfoC9/Wn6SIyj1lDt0EwLA5mb9UOOxrZyBENedsgrm8DyzG/M8L
+	 psZO7Mqj2nmLJd5EazLmPVmuPid2PIsJVxxvEPuAmreI6mdFrc3obC+ONivoqQIEwWVPp
+	 PB8fI79Y0ym5zJrPBj0f6n44c6Gz6DDtwBTeEvthmi+Se37fLDB4v7szI6El7J4pWrvmD
+	 wULOgtgTDUHY8A1clrLTnapIFY7sEw6pdzFC8QWM32ghM7t9dG86k2T4eoXawFvp1K7qL
+	 7PUaCvrjtQx4qQr3uK1RzV1UTBrfXi5pzXmxaJ1vi2hzixBjifuERr8kQd9yoKSGT3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797136820;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797136822;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=FBgpvfoM/VDd7sDDdT5B3eTOHf1/KxPbkizNm9dQK1I=;
-	b=dMbm2I7+Plx1lqoBITR5cPd4OIE3iRwF7+gVHtZ0IUxnS+NxXcY5lRqqZyS5Z596NJF+
-	 330MlPErBGTn17J6c1OciM5qz1dL02ZGM9JJ8O5W5+2EweAk8xnsuV8XhtEVcLMus77pO
-	 +BMruYibMVmb4O0yQgU9epX5C/KRW1ovflu/POEMXyRSiCHwESapWlEaHj8Ec8L91i08R
-	 Ax13/lBcSS1fnpvnvPLov2CY0Oo58OJ9N71wLybvPDo0q3tkv4Y56IkVt4l/34TgOLGkt
-	 Rtok6uKV0WASAv5Wy2u6TefgzwjutZE4D/IF9+zE6MjScnvsKYV+65BoMYHS/wW96Mg==
+	bh=wQJrwIZgE/lHn5/LerEdiqP+OUEQ+L6tYQOBeWKu07Y=;
+	b=KuHBtdmxJmo4Pc2T247dvDOMM2Iq1/ILHnWwy+YYVFdPcYk2JSkg0MMqKRFJE6foxEeG
+	 XH+D8GW5xudUfZO+shBW/wggI67GrH303e1GiHuE5TRmdEShPLJ/tKKyj6PfaauQ0GKUO
+	 HyNxTrPlxniP9sMy2m86eVGoetaGA23FZ6xbHa2uIhdXV+CFeeMJ4rowogTtZtiE+iQ9l
+	 fY0cfa9tM59ZdDLYHmmWhVhSZysIh4mNMhFrFvosxZVOWnxO4CZIBV52BgEj4uBbr/z0k
+	 w2yo0dhXSZOUFkD8N0nmljSLv26U+O65BKoMjAMtSAIofKU2zzmevC8T39CKtRpYDfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xuqg0ecz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dJkvI4ic;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C987A606A33A;
-	Sun, 13 Dec 2026 04:40:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A0D6606A690;
+	Sun, 13 Dec 2026 04:40:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xuqg0ecz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2DDA1F00936;
-	Sun, 13 Dec 2026 04:40:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dJkvI4ic
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 271001F01562;
+	Sun, 13 Dec 2026 04:40:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797136820;
-	bh=FBgpvfoM/VDd7sDDdT5B3eTOHf1/KxPbkizNm9dQK1I=;
+	s=k20260515; t=1797136822;
+	bh=wQJrwIZgE/lHn5/LerEdiqP+OUEQ+L6tYQOBeWKu07Y=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Xuqg0eczlm9kLHbKM+RvTg1DAp8m9NH0jVB5F40oTgxO58jmc8gRfbr1jjQYu6Q7+
-	 ea7WZL3qj22ta7uuN7m8Gjq/7EThNk5mMkBCUHpPxf5+GSjBXyayDgXMV72Nd64/uW
-	 B07Rtx50kQkM4jl8Y6s90GdTPUzo16CMSYOvuAUJ4CENQ+E+qNu8emsDjsZA48gDgL
-	 ywYNDjY7tWCJE7yORVyhErdNdbCd9tAxs91uU/svP47niYBQ+DRSlYsyhw95ZT+j3S
-	 DBw5c4FnX2ooz/0B6+/7hulzrdu6do7ZqTwGB1qLLt3RJeTctxsbmT3k1Lypt0D9xJ
-	 qN3DefT4r0/lg==
+	b=dJkvI4ic1wfCIkAl4loCA2bjTn9mF9Ux2gkmf29t6HPcfHGnrN0QinYGJjw4SOr07
+	 1m2KAMKatNdPHPbT7iepGd2w4142OmWYn63AY9fv7sjn2y/NtZNdxkYej6/8FNyUaS
+	 SfYyeWmbc0NwiJ91iaLAck85mffJa/qxwpl9IqboU4wiHHfrdBbjs27GUUC8sMQKzg
+	 AcEujZbnE+Q1CtMZwA4c2TpSG/P+JC9ld8ITxNzFqV04HcNPJSR/lyx6QkWKoWu0Ft
+	 4nDxJwA7CDwyijEpA/eqLx4pBa3lcTEYzlYJzwZi7Jkavl7JUQjQa9VmMCcZFyRM+d
+	 HZljyHHLpe+vw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96BA53808236;
-	Sun, 13 Dec 2026 04:40:20 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA193808236;
+	Sun, 13 Dec 2026 04:40:22 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,46 +54,40 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v6] net: stmmac: preserve RX checksum capability when
- offload is disabled
+Subject: Re: [PATCH net] net: phy: motorcomm: Take the MDIO bus lock in the
+ YT8521
+ LED callbacks
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179713681914.1630761.14642702391011228606.git-patchwork-notify@kernel.org>
-Date: Sun, 13 Dec 2026 04:40:19 +0000
-References: 
- <20261207-submit-stmmac-rx-checksum-capability-v1-v6-1-92458d03b9c9@gmail.com>
-In-Reply-To: 
- <20261207-submit-stmmac-rx-checksum-capability-v1-v6-1-92458d03b9c9@gmail.com>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: netdev@vger.kernel.org, maxime.chevallier@bootlin.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, mcoquelin.stm32@gmail.com,
- alexandre.torgue@foss.st.com, peppe.cavallaro@st.com, wens@kernel.org,
- jernej.skrabec@gmail.com, samuel@sholland.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-sunxi@lists.linux.dev
+ <179713682065.1630761.16946397150803777959.git-patchwork-notify@kernel.org>
+Date: Sun, 13 Dec 2026 04:40:20 +0000
+References: <20261204184945.1687040-1-praneethb2002@gmail.com>
+In-Reply-To: <20261204184945.1687040-1-praneethb2002@gmail.com>
+To: Praneeth Balasubramanian <praneethb2002@gmail.com>
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ Frank.Sae@motor-comm.com, shaojijie@huawei.com, amadeus@jmu.edu.cn,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon, 07 Dec 2026 12:35:37 -0700 you wrote:
-> The GMAC, GMAC4 and XGMAC rx_ipc callbacks return whether checksum offload
-> is enabled after programming the requested state. A zero return is
-> therefore expected when hw->rx_csum is zero.
-> 
-> stmmac_hw_setup() treats every zero return as a lack of hardware support
-> and clears plat->rx_coe. Disabling RX checksum offload with ethtool and
-> then reopening the interface loses the saved capability. Subsequent
-> attempts to enable offload are rejected by stmmac_fix_features(), which
-> uses plat->rx_coe to filter NETIF_F_RXCSUM.
+On Fri,  4 Dec 2026 10:49:45 -0800 you wrote:
+> ytphy_read_ext() and ytphy_write_ext() access an extended register by
+> writing its number to YTPHY_PAGE_SELECT and then reading or writing
+> YTPHY_PAGE_DATA. Their comments say that the caller must hold the MDIO
+> bus lock, so that no other access to the PHY lands between the two
+> steps. yt8521_led_hw_control_set() and yt8521_led_hw_control_get() call
+> them without it: phy_led_hw_control_set() and phy_led_hw_control_get()
+> only hold phydev->lock.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v6] net: stmmac: preserve RX checksum capability when offload is disabled
-    https://git.kernel.org/netdev/net-next/c/3c559a33bc33
+  - [net] net: phy: motorcomm: Take the MDIO bus lock in the YT8521 LED callbacks
+    https://git.kernel.org/netdev/net-next/c/070d6fa73041
 
 You are awesome, thank you!
 -- 
