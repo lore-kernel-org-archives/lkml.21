@@ -1,63 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797199080;
-	b=YCzt/pD5kfyT4GoyH3GszBX+OVGTBDcnZ0vfhL/xJr4zgtzdAcHXN9TqKEwOhN92juic
-	 KWSItgEo3VvzySIp7IT/V4pnZHNTVhqAhVnovdY3b8XCIrQKNv//mPk/vrJHU3Whb71l8
-	 3pxbrZ8hP/W3zGXXxoQb6sRNasqa8rlAE9miaxzoXnLqgMhpXBl0xiaZQu7HQ3LQ+XYyr
-	 Qj/N9ApPypWlK/8J9uTy8io6RV3FhSVApQC4dTruOODw0DHtSAU9PsojlI3q86rqMhddS
-	 Xa4rl0JfJ7sScYqHkDWLL8Ap42acxwyJn2XbJxvcdeQIQRJ1rl+gBoauhrgH4hqcQHA==
+	t=1797199312;
+	b=LHMZCqUEsLMIsbXtgASaSsBKebG2twjPMkYB0IvWQ/9Udn1Svd++2J4bU6OgqhKYL9B9
+	 p6jzlWOOlUNTdeVL5B1MD5nD+RhhYeF5GAJqqvbjv68CjIZbE+O/zEkKrFhp0L2hJSKht
+	 abDzWMbklQ+lYtUg3WJymM7MC3QUfC8GZq9ollR0TY8q1QsuMBP7+vy4J+f7H0v2zer9/
+	 TNtci7foLQiGknZVFqrUpSj8TpRjC5OqGZzNRjykJsl0/KfC5A53YqRzHfCVP++OGrPSB
+	 9XmNEovWFdxP2fD9zyW4U4lRDhMV7LYJ3H/WT+S92EUEj17tRtuEQY9BkZyp3sZGuew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797199080;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=xUvrkTSEladMZpgllogwd/ZzyvVpXzHdP9ta6IghtG0=;
-	b=EWygkM65mBEUCNfbAA9v7t3KM/y5oY9+28xAWbLMwv01mNNIajSyOiGInOAcM4yjYyHJ
-	 A6ywvhyf5gclrILgSREFczH87eXpbD1UuPsXXyJZKnbngcAo1u4nMnkUf8YITZyHsKkVa
-	 EdhyrKeK/e36Oi67z17N3ej02JgKFVMnTce2x4I5yq6xDZW2gzeI0H1xc+U2WDMXNF3u2
-	 zbVspUzRT35+SRM37sS0+VQpAET2DmN8tAtJKDiBBU27U4O2nGv8sTgimQSVIolenM/Cs
-	 1zC9J2sIj0lsVcdLQhNj6KSCqiy7ksrLkuEA/cSpEj/AG16n3LJ7ln59LN3f4uTAgaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797199312;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=XM6rxCFN+TckbMjkjjY6ViVlFU86P6p4J0XzKYcgfE8=;
+	b=2uU6pK4Kwrx9VtKYKPC8jm2B8+zWUvuPsfB6kiHMVMi5c8Iz9h4lMZ2cN/d2FdfgrFex
+	 hN2/6GgFUBkRDwd87+6zhUVAVTChsIUQlwe3YYv1dgFqJpFF51wQqll7/cdOEaWpam5QF
+	 SIZFPW+JJLNQOFDwnxVSfn/4k+90ezfEyZz0pf9O0cDMnFAKEOw8cmeDailQ/cKr2U2dy
+	 gSBtpJHh9mKtGQB7c0VKAeCEIsSjQd5WYRSii9kkQWT5DSbp/s/qgBW0odpev8eQoLHaG
+	 wMzwT1V9d19y6pE8t7g7AHXBoHiC83hyFMJ4KDqhrXtYfdagmq85vmsBinxA/l+PnBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mPKoAYxN;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fLuyE1/9";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D3CF606A327;
-	Sun, 13 Dec 2026 21:57:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D3CF606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 471F0606A31D;
+	Sun, 13 Dec 2026 22:01:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mPKoAYxN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=xU
-	vrkTSEladMZpgllogwd/ZzyvVpXzHdP9ta6IghtG0=; b=mPKoAYxNv59VJGuhvQ
-	R0cPOCLpz94qqo05wOxp/2v6C+gFoulqKR5qi0Yg5RnmlHuCgp7vwtuF/O4Of16E
-	GlBYrhfNx2Gyo/bxvfqI9JWqkVMQ0j5H6jHl2zy7XkehisG6rcIq9td/wh7EMXK1
-	IwxMPRdeKGplP0/nG5NG+bPts=
-Received: from localhost (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wAnBBDLFB9rej73OQ--.39815S2;
-	Mon, 14 Dec 2026 05:57:32 +0800 (CST)
-From: Yong Zhang <zy349931@163.com>
-To: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	robin.clark@oss.qualcomm.com,
-	lumag@kernel.org
-Cc: dmitry.baryshkov@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLuyE1/9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7196A1F00936;
+	Sun, 13 Dec 2026 22:01:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797199311;
+	bh=XM6rxCFN+TckbMjkjjY6ViVlFU86P6p4J0XzKYcgfE8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=fLuyE1/9U1mORwLrLTXzsf9rhEk49vagFCQYZbQgUxnOUtUuylkSjB+OVZXA6S6hB
+	 vSuxs9mMZ5lkC2E7NwikRzrahnNr+Hq00x7lXcY6FUrTVT61x9VkARMbvwBjN+L8lz
+	 QYPJ97g9y+C3qXBH2iK80pIv3O5dbc1LcNUY3LL6RweTAS8X8celB4KxOZF0VQWE0b
+	 RV9auiBXnL6tKnDTNiq884rf4M4JRjFwsaCHCPiwC87jUJ8K1JLPYaAIn5/gRXFL3R
+	 rzJbyTI8DNuJeAP1CWy5HzsbBKGl4JO87J+e1/qkY2Z8KZ16v7Z05x8MyeAsP1wa5L
+	 DyGC2Jv36UVRA==
+From: SJ Park <sj@kernel.org>
+To: stable@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>
+Cc: SJ Park <sj@kernel.org>,
+	"Liam R. Howlett" <Liam.Howlett@oracle.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Lorenzo Stoakes <lorenzo.stoakes@oracle.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Vlastimil Babka <vbabka@suse.cz>,
 	linux-kernel@vger.kernel.org,
-	Yong Zhang <zy349931@163.com>
-Subject: [PATCH v4] dt-bindings: display/msm: dsi-controller: allow runtime reparenting
-Date: Mon, 14 Dec 2026 05:57:30 +0800
-Message-ID: <20261213215730.31385-1-zy349931@163.com>
-X-Mailer: git-send-email 2.56.1
+	linux-mm@kvack.org
+Subject: [PATCH 6.18.y v2] mm/internal: define mmdrop_async() out of CONFIG_MMU guard
+Date: Sun, 13 Dec 2026 14:01:41 -0800
+Message-ID: <20261213220142.7760-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261212202418.664587-1-sj@kernel.org>
+References: <20261212202418.664587-1-sj@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,101 +68,42 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wAnBBDLFB9rej73OQ--.39815S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Kw18tw1xZr4UKFW7uF4rXwb_yoW8Kr1Upa
-	nxJFyrJw4Utr13Z3s5t3WkAw4Skrn5tF12yr17X3y3XanYy3W8Xa4ak3s5Way3JFWIvayf
-	WF13Wr9FgF97ZrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JU1wZwUUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6Qza32sfFMzTqQAA32
 
-The DSI hosts on sm8550, sm8650 and sar2130p can take the DISPCC byte and
-pixel source clocks plus the PHY PLL clocks, and reparent the source
-clocks once the PHY has been enabled.  Add those clocks as optional
-clocks for these compatibles.
+Commit 05ba2b7861c2 ("mm/vma: drop mm asynchronously in
+vma_start_read()") on linux-stable-rc.git fails build when CONFIG_MMU is
+unset, like below:
 
-Both forms stay valid: the legacy six-clock form with
-assigned-clock-parents, and the new ten-clock form which does not need
-them.  The clocks property accepts exactly one of the two counts, so a
-partial list is rejected.
+    kernel/fork.o: In function `__put_task_struct':
+    fork.c:(.text+0x7e2): undefined reference to `mmdrop_async'
 
-The assigned-clocks description still applies to the legacy form, so it
-is left unchanged.
+Fix by putting the definition out of the CONFIG_MMU ifdef scope.
 
-Signed-off-by: Yong Zhang <zy349931@163.com>
+Signed-off-by: SJ Park <sj@kernel.org>
 ---
- .../display/msm/dsi-controller-main.yaml      | 45 +++++++++++++++++--
- 1 file changed, 42 insertions(+), 3 deletions(-)
+ mm/mmap_lock.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml b/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
-index e4fd1cbbd..ab39e4c51 100644
---- a/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
-+++ b/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
-@@ -347,7 +347,6 @@ allOf:
-               - qcom,milos-dsi-ctrl
-               - qcom,msm8998-dsi-ctrl
-               - qcom,sa8775p-dsi-ctrl
--              - qcom,sar2130p-dsi-ctrl
-               - qcom,sc7180-dsi-ctrl
-               - qcom,sc7280-dsi-ctrl
-               - qcom,sc8180x-dsi-ctrl
-@@ -362,8 +361,6 @@ allOf:
-               - qcom,sm8250-dsi-ctrl
-               - qcom,sm8350-dsi-ctrl
-               - qcom,sm8450-dsi-ctrl
--              - qcom,sm8550-dsi-ctrl
--              - qcom,sm8650-dsi-ctrl
-     then:
-       properties:
-         clocks:
-@@ -381,6 +378,48 @@ allOf:
-         - assigned-clocks
-         - assigned-clock-parents
+diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
+index 2b2ea9507a63e..347380a2f835e 100644
+--- a/mm/mmap_lock.c
++++ b/mm/mmap_lock.c
+@@ -454,6 +454,7 @@ void __mm_reset_vma_seqcounts(struct mm_struct *mm)
+ EXPORT_SYMBOL(__mm_reset_vma_seqcounts);
+ #endif /* CONFIG_PER_VMA_LOCK */
  
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - qcom,sar2130p-dsi-ctrl
-+              - qcom,sm8550-dsi-ctrl
-+              - qcom,sm8650-dsi-ctrl
-+    then:
-+      oneOf:
-+        - properties:
-+            clocks:
-+              minItems: 6
-+              maxItems: 6
-+            clock-names:
-+              items:
-+                - const: byte
-+                - const: byte_intf
-+                - const: pixel
-+                - const: core
-+                - const: iface
-+                - const: bus
-+          required:
-+            - assigned-clocks
-+            - assigned-clock-parents
-+        - properties:
-+            clocks:
-+              minItems: 10
-+              maxItems: 10
-+            clock-names:
-+              items:
-+                - const: byte
-+                - const: byte_intf
-+                - const: pixel
-+                - const: core
-+                - const: iface
-+                - const: bus
-+                - const: dsi_pll_pixel
-+                - const: dsi_pll_byte
-+                - const: byte_src
-+                - const: pixel_src
-+
-   - if:
-       properties:
-         compatible:
--- 
-2.56.1
++#endif /* CONFIG_MMU */
+ static void mmdrop_async_fn(struct work_struct *work)
+ {
+ 	struct mm_struct *mm;
+@@ -469,6 +470,7 @@ void mmdrop_async(struct mm_struct *mm)
+ 		schedule_work(&mm->async_put_work);
+ 	}
+ }
++#ifdef CONFIG_MMU
+ 
+ #ifdef CONFIG_LOCK_MM_AND_FIND_VMA
+ #include <linux/extable.h>
 
+base-commit: 7493f3943d0d2200c16c8bb0f74be2463dc094fd
+-- 
+2.47.3
