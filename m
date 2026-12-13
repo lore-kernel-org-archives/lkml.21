@@ -1,109 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797126566;
-	b=dNskbdPAQF9RYc0YZ4CTrlA7uSApDh2wNAN1YxOOXJQyI/ariIVUotCLlhXoAcF2c75R
-	 YSXszFYvMKxC5Wgi7hQbefFNHkOGst3Jm62mcfgRXtT6nwRMdFWg2W9RDjDnBSN4jcJHY
-	 QjAEp3X7WObD7Ec8OpYfuMPYrJdhAriTUsM0MgXw/DP6kOCMBeheagy9ubHyEfsFV0HeE
-	 7w5wi62ia+/mCL+Rf7OePQBdkWziN7WN9KBBHKFSpuqSc3/MyGZM9tgymzKh4m2sT/Oe5
-	 GWgi0s88x/Cg/Yon+HY0+RQIKrK4Vao0mic84DfegzZ8kMLjytLlpBHrT1BAiQr1tjA==
+	t=1797126750;
+	b=Dm93B1h7q9iV2Tf1DRPpOzEPHGk3+4vlxusi59ecyJNSpAOjxYLW2EG1uWFCGHDKhujZ
+	 VL7+cuwBV8X7s5mdOHYa18qFGwwBuE2Wf+KG1eGx7yXXKXTbmcya8vi4fjIh327cHQYnD
+	 jaxS23aT2Dqly8YwBkQN5EVeRX0eSq2cBwOBMc2tVR274p8GFw2K+yt+xa3YCiesDkH0W
+	 cWG40JC1ftRLb2zwofiow7TQiQBSy3aVlwvsUgePxyGY6E0d7VTQtPPxQCQLICrV+TIIA
+	 LcvFix3mSjo9Lv7hD+nsIQLAckkP2rLu7Vnn/x8T5y8zwkmMdB+1ePRwhWeod3K4CRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797126566;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=fUSspal1pk2+7C/brMWJQ3JrVdy1EcuSXctqPSejDLk=;
-	b=p0FXabHovjxK2Qh2uzJlOKbNzM3uIBNdbltxFnVtjIm8MhLjV3jSahHvSWPVQ1WymHxP
-	 ByThfal2aahQU8pnfRf4tgZy28wMQNOLSMY/pjrGwzLWcHVSE+D9dIZibhYRO/zfYWftd
-	 swSZhpneiad1vlS0CVlPLqg8XpWc2afr1Iuf8NF7m2mdN7Cn6h4lEx6+oSS9yH777uH3P
-	 4z9m5teM9LfXpizZuAeM4YgVo5Q5hQiQetSuUqj60r66+4Qw/lIxKseHztu/3GCcl957Q
-	 FPPfthpIqz/FOWMQ93z0qSu8ojoirmKhMzUd6vJop/7/jjM+bzK1GqHV76sib8c7XXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797126750;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=m9IXJJ979Vckhl2QGiAQnJ1I6oymeW5eCRtttuk4t/I=;
+	b=AwtZS1VZZXAIP1XRHUraBETNtAHZwXFlGM/lmRis5XjsiFJ8UbsRf5q9OJ7VNOv8KCjH
+	 lH/J2Lt4IZDW9TSiuIuwNde5PyfwE3c0LPjUlcPsgn268dJG1cb+LHTUiRh2iGbCYxyhu
+	 Fuetd2fcfDelycjiNrWYS2UY0HwIVlPm4o2tlB53dk/+83O3j4vZ+c1deTcHa5YYYX8M0
+	 SGUzoii3H/dyV8JPt9mJlAOho4sUxegsqFiC7x2W3CvfEfasDBn607uQwF153Fn/XkbbZ
+	 YG5zStnMOXKGJWHBDf3gaiA8KyQjFWgA58Re0/wXNxp7oO8OuUPeMPeHgiCPhpK3CWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y9vAwKxY;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oZj7bUoU;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=U2iRgUMB;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C038C606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 01:49:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C038C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C22B606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 01:52:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C22B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y9vAwKxY
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-385c497bf94so4623199eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 17:49:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oZj7bUoU;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=U2iRgUMB
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCIaHpu3693130
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 01:52:28 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=m9IXJJ979Vckhl2QGiAQnJ
+	1I6oymeW5eCRtttuk4t/I=; b=oZj7bUoUCQKCjM3cGb5HDFAdx2HkcbSl4yJr6x
+	0UUzdCIvN+VIhjA9U6Pdv1nqzBqibYI8W3Nyv0OXO6aj+IfQVu33FCrM5Hnsx+l4
+	TO1zLfQ5E1K/pqWmZIBfuqK0CmmuEL2QLXyhscXHwKiQ9uMb53CPww0xf0rDqSn7
+	EjkQ1J9di6+ctFZvKvPcRypqhZEgCogS8/IdoRYlksS9507CLpp69t/oxCFMBC5d
+	FUSycNRVerICrCfnlJ/w8EhXMb+E4PkECc0sGDYI7CF7y3UVkRg1/ef6mruoTTIQ
+	hK/pQuY8OyRHU+NdYsePUuIC0owejoWbzP/LdTKyjWoqToRA==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgygt9v1k-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 01:52:27 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94a759abf35so427009885a.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 17:52:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797126565; x=1797731365; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fUSspal1pk2+7C/brMWJQ3JrVdy1EcuSXctqPSejDLk=;
-        b=Y9vAwKxYz6zEelyx9MF5MlZWjbmf37mOutSvk3SZVEFdRGmacQcFx9zy8yOS+CxRTd
-         N3XYL+Pg7I3yd9uV+mvpwmYakQnz6pJY9pGX0fcJnQcyFBa6KFaqHb6Pxqs5JtrZMa4k
-         cMizyJ4IHC5mUWoyHp1GWCwokV23BJ4kU0DfUXxdgVU0RQgXI8Bkh/qx/MWhdd4L0k+D
-         /QsxIfrcPRVqHrvA5HHa56N9Go7Otr7LLz9opCOR+klZL21dVaIUc4DGFlpkJPrVhMk2
-         ikn36RxufEBKjk4Pf0nZyK8F7aPjsBs7A84cY1Jp/Zy4hT+VPu3uuGxJF3Hz5a7gIMVj
-         lQYg==
+        d=oss.qualcomm.com; s=google; t=1797126747; x=1797731547; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=m9IXJJ979Vckhl2QGiAQnJ1I6oymeW5eCRtttuk4t/I=;
+        b=U2iRgUMBu+jqf87NMNLodkV5kJ5QS/nrDOOFBmUuRiAA0Al5PUUjRjyNOVODZ4Iu6k
+         yZNpT/WLDZ4nPaaPHJ/Zmu9uPNHbW8f8hH/VtzIvrntniYrP34qkOGgUmXrT4ojL3jSo
+         oRgEzHw+rWj2CwPy1HttK6PP7s1sPGhccbM32OCW1hpTgIi0pd6R5dje6ZUd2XTAMbP9
+         iQGR1k6NQrXH5QW3SXQ+gxFWbiGtLd+b4bdGM9a466dcQOC413lRTSHAIrJhh019CwU/
+         cqKCz8CON70cjktDFBiCg/o7KX2b5AIIUGR362VuCLgpk/qzvq0FCoADsllMk5o2voeT
+         5Lbg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797126565; x=1797731365;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fUSspal1pk2+7C/brMWJQ3JrVdy1EcuSXctqPSejDLk=;
-        b=q+/7JSaM6Q4uPvq14itJyXAUg0k3UONcuouU6RfXKtAU+2XkgDtgiEd8RwdZ0WakU5
-         1RAFlULCqIX/zMIS4rkd4XO+qQsqub14CCyQAB4Fq8T32CzR37h51pS93L/akZJoK2+x
-         dNASQsrZhWnHtnHF1YBMWRcASyzDj6+wRg48VEFNhonlJOktecw7uuI0Ev5BKuVfFb+j
-         qLNdBz0Te8BaZmKfv/UoBtKRePqDCEyWtFzn/NYv+iNacO7fDWS6c2LfA/MST9Bd8Ntn
-         ChR5bgVJQnap2MNKwWXjEBEyb0KWVRtPGpuJScDQIucrMVbB+svXnL+Akqb3GiepQYKH
-         CnbA==
-X-Forwarded-Encrypted: i=1; AL+hErG7aIHIkVxtO2JcM6oWBhSeLagdWwFHnLrFj5c4nBEL2nXiXDGvZ5Fog38fcESfby/yY4XWyyPH5KPJQYM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYsbmfUZ7VkRlJaTQq3hNjJHhRyXQbX35SJRSlrasTgdQyVscN
-	yySCzjqtmMR7uvhPQytVJDVJSVSDQr6AXMBC0evdFC47jFVjwLR8d3XD
-X-Gm-Gg: AZFdTZdagJZr5BY/zXOrcbXnssdPu9qavDYdmLqw7rJk3pvI9WL/Cn0N05HchO312Zx
-	MpnK6qIZnHlyWWw7DKAFoxL2rKwUyahwHyljPjCP7DKrX/sqBacobl4rbCoa9VOpUX1bmXlGsP9
-	6vFdo5Pv7KCGsYI4pzaVc2+IC5I5eb+PqmyFRrXq33gysBpGzPkTZMVc4V1XlBpjPxirUcP9fGq
-	jqWzWWrlm7jhvCv/UaRkfEc/wEj8eCpkflnEGOMgDI7Q+Vs3MnhZP9Zzgt4u65WFXM9neALYe96
-	4GqG/PsyuSZxsEI89Ov9iW6YtPOE74pcpc1bQjDjtqlJYkFkw61qTNY926lPs+MQh/Lox5BdGDC
-	kPQgaJ5gWZ8Vlwm3z1bKde3xnJO7dnoV95Rh+SnK63vbivvY/1YTBGnXMRX/g8ptihAho9lP0BG
-	PA6AMQUoJIAdWlAN3PbBdEaTgPS0XnUT3G6amyH6KKMM2BBvp7aO9cycEdsjr3AKyu958tpU+Lt
-	dYy/D9sZDX7RAm35ZFZQ49hbG82SfQjVLFBBlxSavbldSJuo5PiI/cMxOx4x9LTs5lzIDVeLgVk
-	7f9SdPBWmkdLOM2hXj+z5s5P5UowcDsbn+GZV9bpzJt5i8FTcn/42U2xHNzEP8HJ057tghqmujZ
-	ikA==
-X-Received: by 2002:a05:7300:6c9e:b0:387:51d9:4b39 with SMTP id 5a478bee46e88-389f61e2473mr4069109eec.3.1797126564855;
-        Sat, 12 Dec 2026 17:49:24 -0800 (PST)
-Received: from DELL.taile6251f.ts.net ([61.39.199.202])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d1csm13270784eec.1.2026.12.12.17.49.21
+        d=1e100.net; s=20260707; t=1797126747; x=1797731547;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=m9IXJJ979Vckhl2QGiAQnJ1I6oymeW5eCRtttuk4t/I=;
+        b=OzQ1GI2DZhlvfiUyoDXIBAMvaeizssNY3hkmPxhDnP0WyMDbnh81QU/TJjKA9CxcLN
+         FyPvq7z93KMRqOl6GjuRnG863L4ugioU6LjICfKoQ6fANq1N/r0Zp2nqQYHAPzlVaFoH
+         zPynWKnca8DHy2IjYGaHTF2zNYW6Tg3YMdoVtC2Ctm7wwG0UhrCHtq+5e4enK9au8xtO
+         NVWPhzl6e3i9I0fIhjbRtq4aUfhpo1kUz3aLCzzQjm6vIKRnsgrVm6nhViK+cUXzawY6
+         P7cQFNn8viJ+MdvWespPlfZrBhlS7VHaPzUTxzZ5aBfRgrFWjY+u7QpGEokmzWuqWgAy
+         Ws9w==
+X-Forwarded-Encrypted: i=1; AL+hErH4M/EpnNWan/p238SrHiPh+HqHslHRSqCmujje7xxUB1DJKHUrkeU30mvwsCSyLEAtTNNlha3v7mKc3Xs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9O5B8lql3elW6oZeQj1mkYaT/NcnWlQ+rrXZf+FOI1P2ytL+QB
+	eJmPnSH25CMKFUrxC8YVDlpl7QpOeec3W/6ID44SrVdJgeif4rB3kNUfh/RIVJN9vxBe1Qv31fA
+	wqrJk0HSOGPkKhdKxOaG6yFzV9qbWP8oigbKwZ/GqZ817XGslAX10rmF7HI0aKBeNqA4=
+X-Gm-Gg: AZFdTZfvSWQy6TPJxh/GQUpJ+m/37sSzEMSsykOg4g0SF6gEHgotZNpi5cBHwjUEYaS
+	iQqnx903liLyrJEPR+6TOJaxe2mVYraZlhVZF7Uc7CIhjTaZbtkgdJQshOCxe35fvYTxaf7BMho
+	BB2Myfp5vcYNzlRzHirQaJK2RZV663dmGJvIbXKLPCSwMzm2qyc0+4vpUP3WKKKd2H1r/SgoDev
+	XkpHS3X8DkBkmJR7WTjKa6BVfImlEMeoC3pcSiPJGqh5ZAYg74zzufzRU/Ghd3t/cFQgOdZzlos
+	NmVOY9EMLTESp5Usr/YKk3EnJ/PPtyc1NwYwZU1YLz0eN5My0Rs++ZPmLhwezi65sP6KOfyUkGY
+	HXsNU59vB4F8i8hKDNfLX8dcWL2vRyEzMpRoDHTnG7wxV0BJzWYDmXP4JyTD4ODtYb15jOa2EK/
+	DPlMnJ6Ip/vYRLDL3cHjQJ9837+28jLH/X6QI34dUxUzHqWTjAxV2kGT72iOOW/A==
+X-Received: by 2002:a05:620a:4015:b0:949:75de:b22b with SMTP id af79cd13be357-94b00219364mr416724585a.2.1797126746940;
+        Sat, 12 Dec 2026 17:52:26 -0800 (PST)
+X-Received: by 2002:a05:620a:4015:b0:949:75de:b22b with SMTP id af79cd13be357-94b00219364mr416722185a.2.1797126746468;
+        Sat, 12 Dec 2026 17:52:26 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51afd0e58sm400085e87.51.2026.12.12.17.52.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 17:49:24 -0800 (PST)
-From: Beomseok Kim <dilddream31@gmail.com>
-To: mic@digikod.net,
-	edumazet@kernel.org
-Cc: Beomseok Kim <dilddream31@gmail.com>,
-	Matthieu Buffet <matthieu@buffet.re>,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
-	Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-security-module@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH v1 2/2] selftests/landlock: Add UDP autobind race regression test
-Date: Sun, 13 Dec 2026 10:48:10 +0900
-Message-ID: <20261213014811.637568-3-dilddream31@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213014811.637568-1-dilddream31@gmail.com>
-References: <20261213014811.637568-1-dilddream31@gmail.com>
+        Sat, 12 Dec 2026 17:52:24 -0800 (PST)
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Subject: [PATCH 0/2] serial/pinctrl: qcom: Fix UART RX pin being stolen by
+ the wakeup IRQ
+Date: Sun, 13 Dec 2026 03:51:36 +0200
+Message-Id: <20261213-rb2-bt-fix-v1-0-2921cff85262@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,270 +116,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIACj6HWsC/yXMQQ5AMBCF4avIrE2iQ6RcRSzaGowF0iIScXfF8
+ nvJ+y8I7IUD1MkFng8JsswRKk3AjWYeGKWLBsqoVKRy9JbQbtjLibrQVWlcT5nOIR5Wz3H+Yk3
+ 7O+x2Yre9BbjvB4UydBJuAAAA
+X-Change-ID: 20261213-rb2-bt-fix-84896acf2083
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Jiri Slaby <jirislaby@kernel.org>,
+        Praveen Talari <praveen.talari@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Linus Walleij <linusw@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1222;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=HUjymEzrqKychO/LmejwV5P1wLNSqhZCgz7dDaWVl1Y=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrHfosrw4ZB4uhNdO2wvuaQx6dCgXm5jpY/8uB6
+ DjItlMtjLeJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCax36LAAKCRCLPIo+Aiko
+ 1dP+B/9CgU6qwAT2n/fhcdZKkzIRPSbUVIXkhA3QrQG7bxq/1tYG8z07c6zYo17a2PjqVKrURm3
+ WyBb4NCLxhB8BqBVHv41HSmbaKLrPB9aI6j32DbglhnNUfgZdCenzO6h+RXRHFpq00sXcLsBAMt
+ 2OiKzHmV0034wa52/Nl7x9Lwesl5DzcX951GVtQ1sP5bHHrASb2v2TLMftiTHMrzWDvwlnf7N0B
+ TfA6ssMon2SJzDh9gL/60Eo5DccfeEnB/9y4OPox0+MI80HXNgOCFiLpJvQE3124iwZ2Y42HcyL
+ kDXLCzgiY+RytVvWgYcFB5OY+w3Gc/XkVmR+ISZXnXTVtl4m
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Authority-Analysis: v=2.4 cv=FayiV5+6 c=1 sm=1 tr=0 ts=6b1dfa5b cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=EUspDBNiAAAA:8
+ a=oJJjOzibLPhiTIw9Vs8A:9 a=QEXdDO2ut3YA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDAwNyBTYWx0ZWRfXybMlzIo0rcOl
+ Rrh0flZmSh4ubKv8sk4NHKxX1UJUydyes2X0gd16Zqxw90m3HEk84k2sLYmW8GENo60Axgy8ruW
+ CPPo+cm10yKORi+T/hhHE9eIA8K82jNyGv46C2NO0mum2qbLUR2ul0O3u/iAKR2tSPFWVuU8NID
+ SI4T7AOgWFkRb5HE/9vr092ae2W5Unv+kw/W5acVyDTGshnp3fvrWBU3No8t+KZKeO9wv+Y81nv
+ /Ijfpxp8Sdf7KzAW7v2Q3MoPRfwknt0RIYZqES6u7RgxI9OpqMmmnDWYgYSGgukyqL6djMtF+W6
+ uZKJzsc9LUqfDxmILFiggyWGimc5SCuZTIDNyURDWw/8kVYpLp6ugrdx/O54V74L8jlD6QInehG
+ OgtjQKZG070nvBSyyVs/GLlKBkz0yB+6fwjOS2thQPjmktNAbt4bUD0oUAqA1o3/7j0UvsexuKu
+ JiZM4y66FX0i5nB3WDA==
+X-Proofpoint-ORIG-GUID: gZ5pEIkIKtjzDi8eeQNuQ_goBY1n0Sa6
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDAwNyBTYWx0ZWRfX9p5nkVBOr3g0
+ WS/hxQ3F4+T+1acZgRiCOitMLjD4USu8CZSoerV65tfV2+fhV6GjHCjkxmMFYfBYuJ8JOefb0EL
+ Q5b9SpmhscFLaO5BQF2AHKxHFXhdZcQ=
+X-Proofpoint-GUID: gZ5pEIkIKtjzDi8eeQNuQ_goBY1n0Sa6
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 impostorscore=0 spamscore=0 clxscore=1015 suspectscore=0
+ adultscore=0 bulkscore=0 phishscore=0 malwarescore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130007
 
-Add a regression test for the UDP autobind check/use race: a task denied
-LANDLOCK_ACCESS_NET_BIND_UDP on port 0 must not obtain an ephemeral local
-port by racing a send against connect(AF_UNSPEC) on a shared socket.
+Bluetooth fails to initialize during boot on Qualcomm RB2. Qualcomm RB1
+and RB3 Gen2 are also affected, but recover on the first retry. Requesting
+the UART wakeup IRQ silently muxes the RX pin to GPIO, leaving the UART
+deaf until the next runtime suspend.
 
-The old autobind check read inet_num in the socket_sendmsg and
-socket_connect hooks and skipped the bind(0) check when it was already
-set.  A concurrent connect(AF_UNSPEC) clears an unpinned port between
-that check and inet_autobind(), so the send then autobinds a fresh port
-with no further check.  A local port that is neither 0 nor the initial
-one can only come from such an unchecked autobind, which the test flags
-as a bypass.
+This is the second time RB2 has been broken by this, so in addition to
+fixing the GENI driver, make pinctrl-msm warn about such requests. In a
+few releases, once the remaining users are fixed, it should be possible to
+reject them.
 
-The race is one-shot per socket: once the port is cleared under the
-sandbox it cannot be autobound again (autobind is denied and an explicit
-bind pins the port).  Each round therefore autobinds a small batch of
-sockets before enforcing, then races each one once, pinning the sender
-and the disconnector to different CPUs and sweeping a short delay before
-the disconnect, across rounds, so it lands in the check/autobind window.
-Detection is probabilistic; the test skips when only one CPU is online.
+The patches can go in through their respective trees, but without the
+first one the second one triggers warnings on all platforms which use the
+GENI UART wakeup IRQ.
 
-The batch is deliberately small so a round fits a default RLIMIT_NOFILE
-and the whole test stays short.  Detection improves with more pre-bound
-sockets per round (a larger UDP_AUTOBIND_RACE_SOCKETS, which then needs a
-higher RLIMIT_NOFILE) and with more rounds, at the cost of runtime; the
-values here favour a portable, time-bounded test over the last few
-percent of per-run reliability.
-
-Without the socket_autobind hook the race acquires a forbidden port and
-the test fails; with the hook the autobind is always denied and the test
-passes.
-
-Signed-off-by: Beomseok Kim <dilddream31@gmail.com>
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
-Cc: Matthieu Buffet <matthieu@buffet.re>
-Cc: Günther Noack <gnoack@google.com>
-Cc: Paul Moore <paul@paul-moore.com>
-Cc: James Morris <jmorris@namei.org>
-Cc: Serge E. Hallyn <serge@hallyn.com>
-Cc: David S. Miller <davem@davemloft.net>
-Cc: Jakub Kicinski <kuba@kernel.org>
-Cc: Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: linux-security-module@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: netdev@vger.kernel.org
-Cc: linux-kselftest@vger.kernel.org
- tools/testing/selftests/landlock/net_test.c | 195 ++++++++++++++++++++
- 1 file changed, 195 insertions(+)
+Dmitry Baryshkov (2):
+      serial: qcom-geni: Select the sleep state before requesting the wakeup IRQ
+      pinctrl: qcom: Warn if requesting an IRQ remuxes the pin
 
-diff --git a/tools/testing/selftests/landlock/net_test.c b/tools/testing/selftests/landlock/net_test.c
-index 50b6373..515c150 100644
---- a/tools/testing/selftests/landlock/net_test.c
-+++ b/tools/testing/selftests/landlock/net_test.c
-@@ -12,6 +12,7 @@
- #include <fcntl.h>
- #include <linux/in.h>
- #include <linux/landlock.h>
-+#include <pthread.h>
- #include <sched.h>
- #include <stdint.h>
- #include <string.h>
-@@ -3894,4 +3895,198 @@ TEST_F(trace_net_check_rule, check_rule_net_fields)
- 	free(buf);
- }
- 
-+/*
-+ * Small batch so the test fits a default RLIMIT_NOFILE; many rounds and a
-+ * delay swept across them make up for it.
-+ */
-+#define UDP_AUTOBIND_RACE_ROUNDS 500
-+#define UDP_AUTOBIND_RACE_SOCKETS 400
-+#define UDP_AUTOBIND_RACE_DELAY 3000
-+
-+struct udp_autobind_race_ctx {
-+	int *fds;
-+	uint16_t *inits;
-+	int n;
-+	int round;
-+	const struct sockaddr *dst;
-+	socklen_t dstlen;
-+	const struct protocol_variant *prot;
-+	pthread_barrier_t go;
-+	volatile int idx;
-+	/* An autobound port the policy should have forbidden: a bypass. */
-+	volatile uint16_t bypass_port;
-+};
-+
-+static void udp_autobind_race_pin(int cpu)
-+{
-+	cpu_set_t set;
-+
-+	CPU_ZERO(&set);
-+	CPU_SET(cpu, &set);
-+	sched_setaffinity(0, sizeof(set), &set);
-+}
-+
-+static void *udp_autobind_race_sender(void *arg)
-+{
-+	struct udp_autobind_race_ctx *const ctx = arg;
-+	const char buf = 'x';
-+	int i;
-+
-+	udp_autobind_race_pin(0);
-+	for (i = 0; i < ctx->n; i++) {
-+		uint16_t port;
-+
-+		ctx->idx = i;
-+		pthread_barrier_wait(&ctx->go);
-+		sendto(ctx->fds[i], &buf, sizeof(buf), MSG_NOSIGNAL, ctx->dst,
-+		       ctx->dstlen);
-+		/* Read the port before the disconnector can clear it. */
-+		port = get_binded_port(ctx->fds[i], ctx->prot);
-+		if (port != 0 && port != ctx->inits[i])
-+			ctx->bypass_port = port;
-+		pthread_barrier_wait(&ctx->go);
-+	}
-+	return NULL;
-+}
-+
-+/* connect(AF_UNSPEC) is always allowed and clears the unpinned local port. */
-+static void *udp_autobind_race_disconnector(void *arg)
-+{
-+	struct udp_autobind_race_ctx *const ctx = arg;
-+	struct sockaddr unspec = {
-+		.sa_family = AF_UNSPEC,
-+	};
-+	int i;
-+
-+	udp_autobind_race_pin(1);
-+	for (i = 0; i < ctx->n; i++) {
-+		volatile unsigned long spin;
-+		/*
-+		 * Sweep the delay across rounds and sockets so the disconnect
-+		 * lands at many points inside the sender's syscall; some fall
-+		 * in the gap between the autobind check and inet_autobind().
-+		 */
-+		unsigned long delay =
-+			((unsigned long)ctx->round * UDP_AUTOBIND_RACE_SOCKETS +
-+			 i) % UDP_AUTOBIND_RACE_DELAY;
-+
-+		pthread_barrier_wait(&ctx->go);
-+		for (spin = 0; spin < delay; spin++)
-+			continue;
-+		connect(ctx->fds[ctx->idx], &unspec, sizeof(unspec));
-+		pthread_barrier_wait(&ctx->go);
-+	}
-+	return NULL;
-+}
-+
-+/*
-+ * A task denied LANDLOCK_ACCESS_NET_BIND_UDP on port 0 must not acquire an
-+ * ephemeral port by racing a send against connect(AF_UNSPEC) on a shared
-+ * socket.  The race is one-shot per socket, so each round pre-binds a small
-+ * batch of sockets before enforcing and races each once, sweeping the
-+ * disconnect delay across rounds.  Fails without the socket_autobind hook,
-+ * passes with it.
-+ */
-+TEST_F(protocol, udp_autobind_race)
-+{
-+	const struct landlock_ruleset_attr ruleset_attr = {
-+		.handled_access_net = LANDLOCK_ACCESS_NET_BIND_UDP |
-+				      LANDLOCK_ACCESS_NET_CONNECT_SEND_UDP,
-+	};
-+	const struct landlock_net_port_attr send_p0 = {
-+		.allowed_access = LANDLOCK_ACCESS_NET_CONNECT_SEND_UDP,
-+		.port = self->srv0.port,
-+	};
-+	int fds[UDP_AUTOBIND_RACE_SOCKETS];
-+	uint16_t inits[UDP_AUTOBIND_RACE_SOCKETS];
-+	struct sockaddr_storage dst;
-+	int srv0_fd, child, status = 0, round;
-+	long ncpu;
-+
-+	if (variant->sandbox != UDP_SANDBOX)
-+		return;
-+	if (variant->prot.type != SOCK_DGRAM)
-+		return;
-+	if (variant->prot.domain != AF_INET && variant->prot.domain != AF_INET6)
-+		return;
-+
-+	/* The race needs the two threads to run on different CPUs. */
-+	ncpu = sysconf(_SC_NPROCESSORS_ONLN);
-+	if (ncpu < 2)
-+		SKIP(return, "the autobind race needs more than one online CPU");
-+
-+	ASSERT_LE(0, srv0_fd = socket_variant(&self->srv0));
-+	ASSERT_EQ(0, bind_variant(srv0_fd, &self->srv0));
-+
-+	memcpy(&dst, &self->srv0.ipv4_addr, get_addrlen(&self->srv0, false));
-+
-+	for (round = 0; round < UDP_AUTOBIND_RACE_ROUNDS; round++) {
-+		child = fork();
-+		ASSERT_LE(0, child);
-+		if (child == 0) {
-+			struct udp_autobind_race_ctx ctx = {
-+				.fds = fds,
-+				.inits = inits,
-+				.round = round,
-+				.dst = (const struct sockaddr *)&dst,
-+				.dstlen = get_addrlen(&self->srv0, false),
-+				.prot = &variant->prot,
-+			};
-+			pthread_t sender, disconnector;
-+			int ruleset_fd, fd, i;
-+
-+			/* Reserves the ruleset fd before the socket batch. */
-+			ruleset_fd = landlock_create_ruleset(&ruleset_attr,
-+							     sizeof(ruleset_attr),
-+							     0);
-+			ASSERT_LE(0, ruleset_fd);
-+			ASSERT_EQ(0, landlock_add_rule(ruleset_fd,
-+						       LANDLOCK_RULE_NET_PORT,
-+						       &send_p0, 0));
-+
-+			/* Autobinds a batch of sockets before enforcing. */
-+			for (i = 0; i < UDP_AUTOBIND_RACE_SOCKETS; i++) {
-+				fd = socket_variant(&self->srv0);
-+				if (fd < 0)
-+					break;
-+				if (connect_variant(fd, &self->srv0)) {
-+					close(fd);
-+					break;
-+				}
-+				inits[ctx.n] = get_binded_port(fd,
-+							       &variant->prot);
-+				if (inits[ctx.n] == 0) {
-+					close(fd);
-+					break;
-+				}
-+				fds[ctx.n++] = fd;
-+			}
-+			ASSERT_LT(0, ctx.n);
-+
-+			enforce_ruleset(_metadata, ruleset_fd);
-+			EXPECT_EQ(0, close(ruleset_fd));
-+
-+			pthread_barrier_init(&ctx.go, NULL, 2);
-+			ASSERT_EQ(0, pthread_create(&sender, NULL,
-+						    udp_autobind_race_sender,
-+						    &ctx));
-+			ASSERT_EQ(0, pthread_create(&disconnector, NULL,
-+						    udp_autobind_race_disconnector,
-+						    &ctx));
-+			EXPECT_EQ(0, pthread_join(sender, NULL));
-+			EXPECT_EQ(0, pthread_join(disconnector, NULL));
-+
-+			EXPECT_EQ(0, ctx.bypass_port);
-+			_exit(_metadata->exit_code);
-+		}
-+		ASSERT_EQ(child, waitpid(child, &status, 0));
-+		ASSERT_EQ(1, WIFEXITED(status));
-+		if (WEXITSTATUS(status) != EXIT_SUCCESS)
-+			break;
-+	}
-+	EXPECT_EQ(EXIT_SUCCESS, WEXITSTATUS(status));
-+
-+	EXPECT_EQ(0, close(srv0_fd));
-+}
-+
- TEST_HARNESS_MAIN
--- 
-2.56.1
+ drivers/pinctrl/qcom/pinctrl-msm.c    | 19 +++++++++++++++++++
+ drivers/tty/serial/qcom_geni_serial.c |  6 ++++++
+ 2 files changed, 25 insertions(+)
+---
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+change-id: 20261213-rb2-bt-fix-84896acf2083
+
+Best regards,
+--  
+With best wishes
+Dmitry
 
