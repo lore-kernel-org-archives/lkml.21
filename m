@@ -1,60 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.26
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797179994;
-	b=huwreA0u12iwUeFyY0/pOhYqR9qQWYNAaaBN1iTbgAz/Yj2QFIwoDFAXLK55OdRTU3G+
-	 KsetJcHWohrlUOEk9+i1AYzQ3ylKLBKHi1+AZlIhi9Afj2RbcFrLrWyvyhVPQnDxoGBAe
-	 XCHAbeGr8ie8iWh2N4tGm9a0HZHrRAOwAhs4fTGOPoDWCA4RdsY/+G8JhykoLYe3WaG+r
-	 ub8DMEvLS1k7fyj0yKh/aKB/QEz34n1XaJFfRELT/LOqK9WtcpfjlGNr0udxLA/i1vBL0
-	 0oNJh72YKe+TxspCrKPoxChmvaKgHM/nu8L8Cyad3O1AS2sbcynCkg+N6xF0heJfzIg==
+	t=1797180102;
+	b=ANoWz+MTFCKqZGnzdcMWqDBv/s5syguNRo1qQQJwuruzNI1G47YH788tvgsuyxIlE0aH
+	 U3jifDG288otFhiGox0+eT14p9713cZXQUpM8KxkZVRn9P5Sp8BssmezttSTBmJzI+v2h
+	 kUvOUfFlKNpYggd32qdol4JBNgfzNtBloKlR4OLNp18F99tUIya1PaKIwR02vnt3S+GG2
+	 zgPSFeg0+lXUGnm7oc25BhYirKx4IwKC2U+OyJrGFK9oVTfwBn0WWBEMUTPlIJd5yzK4C
+	 0wwerKVgemWCKo6FP7XsreDLHM7Y6Dq3qTmZy1gvil1KxjH/iPI4A6WH2OmvGE2MGeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797179994;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=txjk+j79AoC0R1ABlaD8PI7VX+/sp7LObjeL75UQi0E=;
-	b=MsxblOk/7sJwiudUu4kf0AlgeJyrNeMCauqQu8eRGmZhzNt7ad/bLOAI38W+Akw0IAGQ
-	 uy2dFATUzydOop/pHrAQPw6hZOIBKzqwJyD8ay0skoepCKitH1aAVYiV1s+JZQtA8gBvc
-	 9TBXzA8zm9gDrm42Mssa9i/fifg8yTUEKZsql6XgRpQbst9MqcKp4NDEYXYWlMQknaRJT
-	 K1lJJZrox5OotVd+rsTwR14mFsm4+DCPJMsRxr97slsbl8bHrp9N+9eplkeT3U4WSqb1a
-	 ifhNtOYBAf+haTss53u7GCJP1r8b5ckwNmLc4s+fAxH13B4RAeQ6UlrDqua+RFxYJgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797180102;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=mTmNb33MZXzYGskwlPWTr2V//g+uHosgcNKmCLEXz7w=;
+	b=JL5x7yV63/5GwaY68EHvV7DsS6GlOjzl6/qVEJjvTDTJ+YBs/VpFxOUWmB03FcrBmEnC
+	 pEdJVljLcE78WfhIAGrqCkbagcy7yc/tfHL3EN6dy/UZEPeaxjeUwXWFL+Rdu/vCgrPCa
+	 Bq8BlWt+W1kQsfi3oMKo4y7nMIqefttbj/52SCVGuXnMD7r9tEWvEGs96wmFpkXQIBPrl
+	 T5usuxIUe7Y5/FSh+DCuE0H2mqBaRXDM530w9zHfOWoZik5zkMZ7Vgezq8XlImptXRGXt
+	 jubyfxV59jj9jsOB0BIG9wTFTDrVU+qXvhsgIia3Ae78ftsQSR8oeC4qRKastb2muhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dawidwrobel.com;
-	spf=pass smtp.mailfrom=dawidwrobel.com;
-	dkim=pass header.d=dawidwrobel.com header.i=@dawidwrobel.com header.a=rsa-sha256 header.s=protonmail2 header.b=BIvTDfi+;
-	arc=none smtp.remote-ip=79.135.106.26
-Received: from mail-10626.protonmail.ch (mail-10626.protonmail.ch [79.135.106.26])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hflk9G6K;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5546606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 16:39:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5546606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dawidwrobel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dawidwrobel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87BB9606A31D;
+	Sun, 13 Dec 2026 16:41:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dawidwrobel.com header.i=@dawidwrobel.com header.a=rsa-sha256 header.s=protonmail2 header.b=BIvTDfi+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dawidwrobel.com;
-	s=protonmail2; t=1797179989; x=1797439189;
-	bh=txjk+j79AoC0R1ABlaD8PI7VX+/sp7LObjeL75UQi0E=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=BIvTDfi+97WyCmLi/oz0DckyUYmrLVKaOrtICRCz7ZDXrSBG+C4Q3N0gxrxRqA+43
-	 pCeV3rYfauh0eMBQQhsUaF/9yVjH9juefpyx+9++tQJqhCNBo1V1eEkO1sgkVd3Epl
-	 wMBojXVSDkNENOCdq+7FByPOCwE3e60ZGeWhQIM3rveOLL0OX3aU+nNMWiDyiVtClx
-	 N4JwX3VpsWfsGEIiDhpP7/yrn4XWV6Oqjf0c+sGBP6driO99hCT+hietFw1Gn/odjU
-	 TuEaPAKR2OU+w1dHVvYefmrzJxIZB2Nn8KHREmn46E83+IqyJQfL8QbE0tqiZb5GA4
-	 MXlb/zdY7qYDA==
-Date: Sun, 13 Dec 2026 16:39:41 +0000
-To: Bjorn Andersson <andersson@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>
-From: Dawid Wrobel <me@dawidwrobel.com>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Jianhua Lu <lujianhua000@gmail.com>, Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v5 1/3] dt-bindings: display: panel: novatek,nt36523: add the Mi Pad 5 Pro 5G panel
-Message-ID: <d27d430a-5de7-4250-a93b-a37d79d9c2db@dawidwrobel.com>
-In-Reply-To: <20261207-sm8250-xiaomi-enuma-v5-1-6cac04b7cb58@dawidwrobel.com>
-References: <20261207-sm8250-xiaomi-enuma-v5-0-6cac04b7cb58@dawidwrobel.com> <20261207-sm8250-xiaomi-enuma-v5-1-6cac04b7cb58@dawidwrobel.com>
-Feedback-ID: 173987960:user:proton
-X-Pm-Message-ID: bd84875db6317a1a16950af0e5fa12f989ec4e73
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hflk9G6K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A47A1F00936;
+	Sun, 13 Dec 2026 16:41:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797180102;
+	bh=mTmNb33MZXzYGskwlPWTr2V//g+uHosgcNKmCLEXz7w=;
+	h=From:To:Cc:Subject:Date;
+	b=hflk9G6K2zFfaY2T0/kFN2AHL2uba4g8ygx0z/NDw6J8uacWw5pD9lHsrhvlN9KUc
+	 uPJzXJugVgzaztONYAY0bPALvkG57aUgrJ2xLapghuiZN5AXdaOGYebLagXp0Kovg4
+	 nR4hXQSGG8S3z46/XHC9Bfba0zwCP2ioS5VLHP1JJAuWUTuSPA/gH/UQRtwbRTwisf
+	 tViF8yQC4c57Za5lvdRunn68YQ9GD7BEbN4qCwbkLh/ySdybYtgOCsnUT9nFCUSqgt
+	 RhsHjuxkU7s97lVIIy4TQN8u3tMpXxgylTlwjuJSWsD47rB7A3lFEwUCiRn3uRRPyA
+	 rKM/YsX4lUzNQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	"Software, Inc" <source@mvista.com>,
+	Alex Marginean <alexandru.marginean@nxp.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Asmaa Mnebhi <asmaa@nvidia.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Breathitt Gray <vilhelm.gray@gmail.com>,
+	Grygorii Strashko <grygorii.strashko@ti.com>,
+	Jan Kotas <jank@cadence.com>,
+	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
+	Jason Cooper <jason@lakedaemon.net>,
+	Jianqun Xu <jay.xu@rock-chips.com>,
+	Keerthy <j-keerthy@ti.com>,
+	Laurentiu Tudor <Laurentiu.Tudor@nxp.com>,
+	Linus Walleij <linusw@kernel.org>,
+	linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	Mary Strodl <mstrodl@csh.rit.edu>,
+	Mathias Nyman <mathias.nyman@linux.intel.com>,
+	Michael Walle <michael@walle.cc>,
+	Mika Westerberg <westeri@kernel.org>,
+	Peter Korsgaard <jacmet@sunsite.dk>,
+	Rosen Penev <rosenp@gmail.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Song Hui <hui.song_1@nxp.com>,
+	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
+	William Breathitt Gray <wbg@kernel.org>
+Subject: [PATCH v3 0/9] gpio: Fix lifetime, bounds, DMA buffer, and IRQ teardown bugs
+Date: Sun, 13 Dec 2026 16:40:27 +0000
+Message-ID: <20261213164134.3360665-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,34 +86,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On 7.12.2026 15:16, Dawid Wr=C3=B3bel via B4 Relay wrote:
-> From: Dawid Wr=C3=B3bel <me@dawidwrobel.com>
->=20
-> The Xiaomi Mi Pad 5 Pro 5G (enuma) ships the same CSOT panel as the Mi
-> Pad 5 Pro (elish), so it falls back to the elish compatible. Give it a
-> device-specific one in front, so a later difference does not need a
-> device tree change.
->=20
-> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> Signed-off-by: Dawid Wr=C3=B3bel <me@dawidwrobel.com>
+These issues were reported by Sashiko.
 
+This series addresses nine Critical and High severity reports across
+gpiolib and GPIO drivers, rebased onto linux-next.  The fixes cover
+bank-count validation in davinci, gpio_device refcounting in
+gpiolib-acpi, chained IRQ teardown in mvebu, pin-range error unwind in
+rockchip, fastpath bitmap sizing in gpiolib, suspend context embedding
+in mlxbf2, IRQ masking on remove in mpc8xxx, DMA-safe write buffers in
+mpsse, and COS_ENABLE_RISING bit definition in pcie-idio-24.
 
-Hi Neil
+v2 => v3:
+ - Rebase onto latest linux-next
+ - Fold Reviewed-by tags from Linus Walleij on rockchip (patch 4),
+   mlxbf2 (patch 6), and mpsse (patch 8)
+ - gpiolib (patch 5): extract the five fastpath checks into a shared
+   gpio_array_fastpath_valid() helper used by both get and set array
+   paths, as suggested by Bartosz Golaszewski
 
-This binding change has been on the list unchanged since v1 on July 30
-and has had Krzysztof's Acked-by since August 4, but it hasn't been
-picked up. It is the only remaining dependency of the DTS in patch 3/3,
-which Konrad and Dmitry had already reviewed as well.
+v1 => v2:
+ - Rebase onto latest linux-next
+ - Address v1 review feedback across mvebu, gpiolib-acpi, and mpc8xxx
 
-Is anything blocking it on your side? If you'd rather it went together
-with the DTS, an Acked-by would let Bjorn take it through the qcom tree.
+Cc: "Software, Inc" <source@mvista.com>
+Cc: Alex Marginean <alexandru.marginean@nxp.com>
+Cc: Andrew Lunn <andrew@lunn.ch>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Asmaa Mnebhi <asmaa@nvidia.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Breathitt Gray <vilhelm.gray@gmail.com>
+Cc: Grygorii Strashko <grygorii.strashko@ti.com>
+Cc: Heiko Stuebner <heiko@sntech.de>
+Cc: Jan Kotas <jank@cadence.com>
+Cc: Janusz Krzysztofik <jmkrzyszt@gmail.com>
+Cc: Jason Cooper <jason@lakedaemon.net>
+Cc: Jianqun Xu <jay.xu@rock-chips.com>
+Cc: Keerthy <j-keerthy@ti.com>
+Cc: Laurentiu Tudor <Laurentiu.Tudor@nxp.com>
+Cc: Linus Walleij <linusw@kernel.org>
+Cc: linux-acpi@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-gpio@vger.kernel.org
+Cc: linux-rockchip@lists.infradead.org
+Cc: Mary Strodl <mstrodl@csh.rit.edu>
+Cc: Mathias Nyman <mathias.nyman@linux.intel.com>
+Cc: Michael Walle <michael@walle.cc>
+Cc: Mika Westerberg <westeri@kernel.org>
+Cc: Peter Korsgaard <jacmet@sunsite.dk>
+Cc: Rosen Penev <rosenp@gmail.com>
+Cc: Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
+Cc: Song Hui <hui.song_1@nxp.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
+Cc: William Breathitt Gray <wbg@kernel.org>
 
-I will much appreciate your help here.
+Lee Jones (9):
+  gpio: davinci: Validate ngpio against MAX_REGS_BANKS in
+    davinci_gpio_probe()
+  gpiolib: acpi: Hold gpio_device reference in
+    acpi_dev_gpio_irq_wake_get_by()
+  gpio: mvebu: Clear and synchronise chained IRQ handlers on unbind
+  gpio: rockchip: Unregister gpiochip on pin-range lookup errors
+  gpiolib: Avoid undersized array bitmap in set fastpath
+  gpio: mlxbf2: Embed context save registers to prevent suspend NULL
+    dereference
+  gpio: mpc8xxx: Drop stale remove callback and mask IRQs before
+    free_irq()
+  gpio: mpsse: Allocate DMA-safe buffer in mpsse_write()
+  gpio: pcie-idio-24: Fix COS_ENABLE_RISING bit definition
 
---=20
-With Kind Regards,
-Dawid Wrobel
+ drivers/gpio/gpio-davinci.c      |   6 +-
+ drivers/gpio/gpio-mlxbf2.c       |  14 ++--
+ drivers/gpio/gpio-mpc8xxx.c      |  54 ++++++++++------
+ drivers/gpio/gpio-mpsse.c        |  12 ++--
+ drivers/gpio/gpio-mvebu.c        | 108 ++++++++++++++++++++-----------
+ drivers/gpio/gpio-pcie-idio-24.c |   2 +-
+ drivers/gpio/gpio-rockchip.c     |  12 ++--
+ drivers/gpio/gpiolib-acpi-core.c |  15 +++--
+ drivers/gpio/gpiolib.c           |  48 ++++++++------
+ drivers/gpio/gpiolib.h           |   2 +
+ 10 files changed, 174 insertions(+), 99 deletions(-)
+
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
