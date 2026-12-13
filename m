@@ -1,64 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168189;
-	b=vnAJD+KGopaSppzrMyQhr5IFL1A2f74uGhcGYVGhJQsKXi1qaaRZ7YauwrYvUe1NEM8d
-	 9hNg+pEjUePEdy254qhF5v/4TDBZucdh/XGRXS3+bwhVZVpEakS7AEN7j5sTrPBVgLKkU
-	 jk4JXRHPFsITtF8IVXnDZXDssgUZ5G6Ilu20mH5Z+E2G2ymMZEedHUw2yGX/DgD8+pZ5c
-	 pqU1Maf6lmJ6H4OGvBAHibkhR6nLw2X2z3tdoJ340erTKjs0Os5oV78ZRV4trOlSaN2R+
-	 RK4yiak99EOp1GI7TpL639RCSBgHn/8cWo+7cdjbv0Zla2Rrb+/HmkLXP9apKxmoRoA==
+	t=1797168192;
+	b=C0E8D4haXgt6EpdWdYK6UBSx7Y9oYxGamqBTqbjlCGE3kKFwBdbaR7o+v/XymyPimXgO
+	 xGxUy8lOr3NmwZnkaKiZN6MyS1tiK7OoTRXPNiSWVZOuxnzzt/j3CN4f7U7G6FZl+ss2U
+	 8pH/IxGBTP2i0XlXWzXCcKfHkIMn21HGeEqEvFpPTeaClIXr3/ZH0pjsv8Km12HSa6r5y
+	 myUfH5Z29/FyH6qvXyXzLPbCCUrf/kbkanTYz9TcQOMMOmnv7/ysioPsW8ySEKSK+Rp80
+	 qI31Y3SpF4RFCGtL5hCCDB8k8p45VHWaUZyv/CNge45Xt+IxHtZbf/8/ITNK+ZZzZoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168189;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797168192;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=9+g2Z+7lGUlLB8wCgXilAZ6roXC/GuR53B/TlYZAkuc=;
-	b=xc2OSRW1EWvKkRcbk9qV4hiT+CnEswUKNSfzBe8XH8oFcmzgLZ+Yq+sdIZcGoHhl8iHw
-	 fgJtDugSI0bvkK3gkYXOLM2MdhuBM9glSgOlLgeDzr6hgLVqoMFtXOmqCuYwmgcGzzV2S
-	 DJcfArWFROy89giYp2yDNgVGfcDa6qFUNXohOcSKGV8bxH4X87xkg88vV3vfXMIxowCsv
-	 RTd6xUXQ+Iz3EjFybEOGi1lIYK9bfMpvKCnyU2HN8W4ULRnAtz4PdnVPRmOpyxIsC9iyw
-	 q4lDQDCWOEKAsTPWIv5KRHS7MgLUuk8igJiDjLWwc3E7WEJePYu3SkR8Rb0bJHAeq7w==
+	bh=vUyDZcM0sK42vlMf0rKjglyLqTW5MvOcMDyZkEP/xso=;
+	b=ZmVxXzUhphfDOZ4cSq7kX2SLFVHWijXx9Xp8GlTpg1p+Qr5ftV4JOAopJ2WoUBm3eE+z
+	 QxYKJYUsCxlQsXF3e1jDzatwVZEqmvIzlk2hz7NZJE0jgKkA53aqEhttDC3FMAVE8in3A
+	 iQ1Gy1E5yUgoBomeN9lRLN2lWlKX7uusYn9o/V6MKbcHavfCgLl9aBBsCzuKEDXsYOft0
+	 uFVpi7ywS2GAw9SDgCoipLsp/fnxn1rc3GATHjgzGcSYYIOp3szWp4VQR6dCli3JihNVN
+	 MsocZPCPg56vNKrEMik8F1oCzgSBXryLMf5MQ9IRbzLLgkRtl2y28RwCdHnsmxZ9Etw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViK6afL9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Df3plT2m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 732E2606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:23:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A6B6606A31D;
+	Sun, 13 Dec 2026 13:23:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViK6afL9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FB9A1F00936;
-	Sun, 13 Dec 2026 13:23:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Df3plT2m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 912E21F01562;
+	Sun, 13 Dec 2026 13:23:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797168189;
-	bh=9+g2Z+7lGUlLB8wCgXilAZ6roXC/GuR53B/TlYZAkuc=;
+	s=k20260515; t=1797168192;
+	bh=vUyDZcM0sK42vlMf0rKjglyLqTW5MvOcMDyZkEP/xso=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ViK6afL9cC9DMlRfc1uegzE/QimP+/dTaSQf6PR8ntoWhqEXBhYe1MgrxnA737GWu
-	 8Hvt0pZs84l7UB7kK/uLQHqE7f2tWVbqCEfBYzuZXPDdQnrLIfKMgLFRQjtdG/P2OE
-	 Oztbt0z44wEbXqach75vRa2+JF+FpBFmlr/Q12kB+2XRwoSVXCtRtt18CI8hXIv2L9
-	 kWl3ZxXG8ENc+TyLQ4wglru7T9sUpUvpvsblVJo6CBxjPBE7vuASYTmDOamPmYLrDJ
-	 myBFolXa/IykV0l/VS2XqVisqtd2rC7vZyxlip3x42Ues6peLlUpDF76xXi7kP3ILm
-	 IIo5U8Ftg/nwQ==
+	b=Df3plT2mpIovhm/gsjL0fpgNpcwpBBk0qwXqzwWdIzUjAQR5Ok32LHUtk0UzOrTW8
+	 N0oKFsjRB89ha5R+AGWYkemuntKg4uXaj3rjVPgZgic5KwI+iV7A7NYssDtsj2pLfQ
+	 8hp/l1Cyv/1eWRbokgDj6nBpv3g4a9YHS9REKopMmA3knfDUk4Xs5GQ+CmtvjeDPZK
+	 eDm9t/piztl/8bzxdva7neZamU3b066hAOlfMU/uDXx1zASt5QbWcFvQOek/x+71bm
+	 dMR36rK17fPfLywaE6jEqBl5l4yQkuE/lDKYi6Q25CqABkASpqIdMEZ8Q/muEWI8uV
+	 lAJVK+VgGJ0mg==
 From: Will Deacon <will@kernel.org>
-To: Catalin Marinas <catalin.marinas@arm.com>,
+To: Juergen Gross <jgross@suse.com>,
+	Ajay Kaher <ajay.kaher@broadcom.com>,
+	Alexey Makhalov <alexey.makhalov@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
 	Mark Rutland <mark.rutland@arm.com>,
-	shechenglong <shechenglong@xfusion.com>,
-	Jonathan Marek <jonathan@marek.ca>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Jinqian Yang <yangjinqian1@huawei.com>,
 	Thorsten Blum <blum@kernel.org>
 Cc: kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	Zenghui Yu <zenghui.yu@linux.dev>,
+	virtualization@lists.linux.dev,
+	x86@kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: proton-pack: Remove redundant fallthrough statements
-Date: Sun, 13 Dec 2026 13:22:34 +0000
-Message-ID: <179710141548.2798471.12305244637060104822.b4-ty@kernel.org>
+Subject: Re: [PATCH RESEND] arm64: paravirt: Mark steal_acc as __initdata
+Date: Sun, 13 Dec 2026 13:22:35 +0000
+Message-ID: <179711413515.3210660.17033175022576803815.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261106005952.1369-3-blum@kernel.org>
-References: <20261106005952.1369-3-blum@kernel.org>
+In-Reply-To: <20261112193513.2655-2-blum@kernel.org>
+References: <20261112193513.2655-2-blum@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,16 +72,16 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Fri, 06 Nov 2026 01:59:52 +0100, Thorsten Blum wrote:
-> Consecutive switch labels do not need fallthrough statements. Remove the
-> redundant statements.
+On Thu, 12 Nov 2026 20:35:14 +0100, Thorsten Blum wrote:
+> steal_acc is only written by parse_no_stealacc() and read by
+> pv_time_init(), both of which are __init functions.
 > 
 > 
 
 Applied to arm64 (for-next/misc), thanks!
 
-[1/1] arm64: proton-pack: Remove redundant fallthrough statements
-      https://git.kernel.org/arm64/c/296a279b0867
+[1/1] arm64: paravirt: Mark steal_acc as __initdata
+      https://git.kernel.org/arm64/c/9b5774b0ac11
 
 Cheers,
 -- 
