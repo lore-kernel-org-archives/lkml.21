@@ -1,112 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.122
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797185541;
-	b=u3tE7XgFcEMpXtKuTmM4AzQUtj8wd9T/RnycUON5G1F47CZG2jZleSgAjxjNFjOqPGQM
-	 xQAl+SRtFxhdB+4P/D/83tSUKqw5W6vkO/Clt7fl9vgV3ITTG4KScAjl1Jcj/e9bQPjSL
-	 TccR49OT2XLYuIf/YFBaWHEVt91jW50hYzjwRbaaaOhddbC3mMzKqkw1ldSerIZHDoEkl
-	 ZqdMi05X5ItK3CL+0eEecIAQd2/URO77QOlE/q8sDo6gu/Mtb+n8zq3RzS4pN4Pqiovp2
-	 NFdRiaLY3E6QCfqN0SdJ8faxBKLCiS/7g+cq+zLmjIzh8Dqpc9K/nYWXUjOGrhMhagg==
+	t=1797185800;
+	b=p3t70LEzHIkxP8iDRkkNbSvxxeZ41vUooTfBm0qRMdHJ5Y44WBVHzAAWnUbylE40+ouX
+	 oeeBYSBBOTOe1pd5Ind4r1wkARhRJ48c3rG9oiZCuWP8ufNkHGSkBPOsEwunBhPTNIZ0U
+	 CZDr67bnQTegEtdrQlMq0yECum75xku6hcb8LtqKD4cwdkdYD8upLZgiWifrrpGxXOUVJ
+	 mgsunYXMy5ttWmjrByo2KCvc5mNIPJVb9KpwM8mipZcJza+Ig92p2V9TWfcm64LQY3p88
+	 jxmfSblV3s1uErYL/ZGvyn+LzM90nivE3OaSCOlBWrgmaDFuIIB5IpFaW/2MWMBHMlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797185541;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=it2RV9kK8Q9JPnFPbl5chcbwodZ4muU0RiU9JJMzuqM=;
-	b=IIh4x2TRmttmm+RH9JdNM2u31xFV1R1Ldhh/aYNwTUlc7O7rpeCPP+TKgD6O23JlwmKo
-	 mJ7RquERYDuWYqkeTbmj6B9UJAm48Ihd4aNXzl3s5MHzlGBX4ru0Yypthb0xJEuNR6zGe
-	 AAqSzIt8r5RtQGjBwQDU8gk/f7r2VYSiz9hJbqmqeP5Yj38jytsWL0N4wQ4MMPptE2+YB
-	 ufxaDaYqvN0P9DJzPgKOMsty0iXdOlVlHwBIwLDe7oZyyAqObdDRXM0AJj1qiZ+OgiqG3
-	 pGp21CtrCznLokub3uSWuwKTfYxrRpYOUFlPk1j/jh4oyyi0vPjUuFt7l8BBM54bbww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797185800;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Qr+ndVRWUN650SlZ2lJj02SHj8a1Ur5JjM/0Jj+G/do=;
+	b=RUKoDlax05mMJFoWGb3tRvYwRy9s0/k5VMa9ypwk4rGEOyQxsVPJ+ni02UpE8TyJuFbb
+	 JA0KVU1+AmCI0KgDpc0RwxqA0JHck4aUEw/Wzk4Kkg5UUX+jmCeJSA4QBAwWAhxrU+ty9
+	 +Pb3KCtFmoPHYAJWQZlUmqL7rk/NUGQ7/OPuPnlUN+Bh52JxbB98H6S+wKB6cRcJmg05p
+	 Rby6qjqVFbmHOxd7dixcVpwr43TqFT+qHIjLhYqdT+/kTfv2i1dxBUh4fG6rl3oPIQmg1
+	 Y871p9GRMgbHIuh/iRxaHJOGp7niIzYBTiB6pDNRB06CaiYZcGdk+WSK6Ktpq7Ysi8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=canonical.com;
-	spf=pass smtp.mailfrom=canonical.com;
-	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=GuSvm+nP;
-	arc=none smtp.remote-ip=185.125.188.122
-Received: from smtp-relay-internal-0.canonical.com (smtp-relay-internal-0.canonical.com [185.125.188.122])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nVKRoIEs;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53EAE606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 18:12:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53EAE606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F4C4606A31D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 18:16:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F4C4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=GuSvm+nP
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 4244B3F2D2
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 18:12:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
-	s=20251003; t=1797185538;
-	bh=it2RV9kK8Q9JPnFPbl5chcbwodZ4muU0RiU9JJMzuqM=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version;
-	b=GuSvm+nP3qwYO/bf1EZ/rdaBKWCyvC/UP9LxmgiWcPwJC1WXiZ9w+u4G0r05GvxpL
-	 1Ox6Tjw1lCRKoE0F2d5aA56wnkVlrEeRpBHSsBMLniLF8wM+teYURCd66ITgevW11X
-	 mEViHRYbQi/9PtuzvGhXDQBpzvPE+R7WwSAw102FHyN2ObvErsTYqUFP3OFKvCDnUr
-	 ncSCpPe6rpBn/86iC/7mc7r4sfDbsSPHJ+LaFjCEr4wlBvCglzm2/qnifmb2goz45e
-	 h2lZ9Dhmt3CfN7DbICTtJ/BTlORQjutWupsOwu9xmXabGYoA9kF5+2vTvH3TRhXqEI
-	 jnLBYaGk1UD89otpBjNe5oYAhhgGaHr3ALvy5cO5KuIgVo6zMamJ16OvT3RYyriQeW
-	 0qSaMShZ9B+Bq+gUqzkvb2e77O2bmPd6d6XsPSOydyGDV9u6TWUMXJDVkGogYdNpBL
-	 V9dlkr2g6i+FKw0SWBIaY/ykCw0ZFMZ1+bh6H6XEKRU2UXhPx4XH+IqKjkjRr6QnUU
-	 qraYXyaqxRtgW4uNn+8c1iCwcr05uwBcp1WkudOuiqABorPtM1MgefACks5ZOTJsOV
-	 UaULd9m1rVCqgliO32M3KyXyXUSoLIFYgB0TixpmqL4oePsxPSaNfJXlJTc0/BGT0N
-	 4AwjWkGwDBiN5k5dISvfT+Zg=
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bd82aa052aso1100875e9.3
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 10:12:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nVKRoIEs
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c521de65d01so424132066b.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 10:16:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797185798; x=1797790598; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Qr+ndVRWUN650SlZ2lJj02SHj8a1Ur5JjM/0Jj+G/do=;
+        b=nVKRoIEsxtyTLVZZMbIZHVPKpGJe9FOvUG3J1lIBt8Y0JROCUo6M5pJsYrFDer/Dvm
+         kU4jJ4k9eToD4QfLAjVFgxedH8prqKH60XFa+mkOYV0mFHF/Gp4pMborHBD6C5eBHFH4
+         J+VlbXNo1SwDMLvqN6Lf79UFWY6W3Hjdq82h9UFHKsnLTjTaKn9h0LX3ByzWguPvMo2t
+         gUtThSW/OsgIUIkrKS9hCZz6fF4L4MzMobL79WV8tbtPVmRTcASEmQQgi6C5tK3kARKO
+         DjQn6arIPzzgzyVcqiZwNEjyTHB9Ajos9UzuNYaPb7UJA2N1YcIV5GfSjTwFEDo7+j27
+         bIeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797185538; x=1797790338;
+        d=1e100.net; s=20260707; t=1797185798; x=1797790598;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=it2RV9kK8Q9JPnFPbl5chcbwodZ4muU0RiU9JJMzuqM=;
-        b=V1omjObXYQr3oz8KCRFxcAR13aipCHHnMVCGzEB0dxvN9umqpVrf+M+GveXhBjhudY
-         SUcPHe3MS14sCPh1kntHoF7XoQ+4uM+8VrHPn0B8bkFJ9Imh1hDgvmiKPEWzzSq945lU
-         R0dgNpw3SNK5wm4qdynjTTiJJvNbEIeih/cIg049IADQWaOACeTKxHGL/E2N0LrL/rRV
-         SC1l+CF5gX/9Q5Rt0eOl4ZXh1E0KTgdNRubL0NSpfK7lJ+m6T+IaGda+ri7WR3L7I5Pp
-         a0tYHWWSBTJkSDq0072DuKZRapbAClwn4ZCbeiAI16F1ihH9SmObBLH3QqOIkN9TNU2P
-         PEUg==
-X-Forwarded-Encrypted: i=1; AL+hErHbzYPkK/b/qicAHnx75MOxddzQSdqEaTkUxx+HZUFhJW86OiOeKoNGlB9MEEXpeNw52JL3GAm6vbedC1M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/UbwWO63hE3qvuGRbcc9gezVa0b2tnZf+PYto/NAXzCmUEGJ2+
-	BFu6jX4PuOuR4Kpmft9+2eg/b457gJ8ktjZMDObEI2gqLsZ+YYhS8IrUeYngLkSiVcJ4+eEXaKX
-	aRohsbn/SLCJXggK7f12xzkGDFUiE7jL1E39PwCxJwescQAz7bZnY6CQCZCO9G5Wz1Fysb2or4L
-	sVj/ocog==
-X-Gm-Gg: AZFdTZcDlCuAqAC9qdmvMesPWoWhP7Gg1yhq6+nVmfRXZXUhWppuP5oyT5odZRATJIK
-	2iBozyGLqlTkfnggP4M6fOhktLjbqj3/zB24l3ZuZmPXpKRviapDKJXujxO9ngl7OgyP+q1uanX
-	nPFaP2YxugmkOKllAnQWAjL1OqupiN7Fa0bmiPrtoraGDxGhEtzySiOrkCdhR4X3PPqhZ0E/Jv3
-	s8+ktDS4Ri+HzziHum162wdFf1alihbs7l1SGYC3s4hME/azEHPIpCHCJcOBYTIOIiOEvlrd3cY
-	9iay6urtEeaXqsuozkXhRWoknv/sqpfRGe0nw4TWaGaokEfE7qbAoqAI5P80m80899v58ZxnYdd
-	QJCuYiEGv51aeBD6d5qnIhkQPwICqpFD4neK9OA1Uov/qWLRJIsp5amvV4PkqcRjl6obhcVK9kJ
-	9nNAGBvmn27+h2f3KC3v0Ga8TN45ZKjCKd049+6cuXZXWh60p/JkMObFMKq5Q/YNFa7fHLtMOZx
-	S+BPzMwac0=
-X-Received: by 2002:a05:600c:620a:b0:4bc:549a:d50 with SMTP id 5b1f17b1804b1-4bc549a0ec0mr42304735e9.17.1797185537801;
-        Sun, 13 Dec 2026 10:12:17 -0800 (PST)
-X-Received: by 2002:a05:600c:620a:b0:4bc:549a:d50 with SMTP id 5b1f17b1804b1-4bc549a0ec0mr42304405e9.17.1797185537253;
-        Sun, 13 Dec 2026 10:12:17 -0800 (PST)
-Received: from t-14 (2a01cb040dd62200acd87ec2fba55acc.ipv6.abo.wanadoo.fr. [2a01:cb04:dd6:2200:acd8:7ec2:fba5:5acc])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28b118dasm152014155e9.2.2026.12.13.10.12.16
+        bh=Qr+ndVRWUN650SlZ2lJj02SHj8a1Ur5JjM/0Jj+G/do=;
+        b=mFegWoWc+jREe7chfC0SinSdbcMXrbXIVvDOwicLg/snMgbLI8dbTDWY8WAWPWM6DK
+         dD19hlGInIIzWx+StZDxOZYMppc0FrG5y2PPRfWObebl04spe+VVeggFaohkJncDdNnw
+         qycc7N051SVDzJ3RJQf2JrlewhKM0fQhQEICiB+ey+5OS40ilV/XWbPPC+9iY3/6ro6a
+         LgcZdH4YEGM51+GDVq4ogyGonbKnRwAYzDPKKA0/UzlBX3H3weBvHq6UhVpDIi27r3O7
+         NdhuRc5IXfJkexE1EmfM8jszvOEFY8U6I42mFttJ5N83dn3sMjcpYIAwyQdtFMSaE6Q9
+         TH+w==
+X-Forwarded-Encrypted: i=1; AL+hErE/sqltKboW+WkXy2wVxeNEhBMeDHhNat/T9uVCTEEFHZhD0pzVQiW/yQlgM+etlECCf26H9yMTb/A38K8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+8VPgcA8oo7mu8Qv92n2h5m50B108O45XAAklJnOD2OEkmwOA
+	/joVmrdCR2kGWBnC5YOfwK8g8P9YyHSmX7r/+SHB/XZkV4LtZoh3hQC/
+X-Gm-Gg: AZFdTZdjLcK0yw7RSAIU16UC3YdHRUcpPrVgUrmIPnwueweh/+2vsM5fJllAmATWYYl
+	wWeqeILCouzck2cyPzq1qd/D2XgFR5uSc55k1uJEZkmwo7lU3/RJiVd+jR3WvpnuW/lzS+ylFDe
+	jXvjMtvT8zLucv5PjY2ZevR196xiR5fsZh9vfS9MNuN88obYyOqFutc5T1PNAD3caf5yrCQD+sV
+	uSXdzprPN7g+yfVTnTQgicG6pt9H8mQv5Xpexczio4aXyubujnyYL9GCYpIA39qljPgTUoyyhWY
+	ipei/II5huiuAEXrbnezUPu+Bx02BOmt8dHwKbDsem9RMECtfPlDg0tnDti/VtDG5hZqDgINNbw
+	mTJjD3vkPqNZAHz/kK0XRfJk+wf0qkbUbfGp9TUR2Y/nZEpQFA7d2GqT9GyiXcKbZonuSjXidWh
+	r50yAi8WSugqTtGwPQgjkv/T7PTmGdHcO+Xvg1dS7iF+4FQOOI2GAr2nIoFtPulvOazsoJnFrPT
+	obEhbsPXNPw1i+R/M9BUotsGCT8mxUNqD3s3rl9rJVv1DHXXUMtjmyRHdrzOGhgRnsHSlCTBUej
+	aA3UcC+BUxLfS2L4Q0gfpd1IntElwqBjI0XTcvp84w==
+X-Received: by 2002:a17:907:3d8c:b0:c46:7645:861 with SMTP id a640c23a62f3a-c55ed9572b8mr281463466b.7.1797185798485;
+        Sun, 13 Dec 2026 10:16:38 -0800 (PST)
+Received: from localhost.localdomain ([2001:9b1:d5a0:a500::24b])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5601788f6csm87358866b.26.2026.12.13.10.16.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 10:12:16 -0800 (PST)
-From: Fabrice Derepas <fabrice.derepas@canonical.com>
-To: John Johansen <john.johansen@canonical.com>,
-	John Johansen <john@apparmor.net>,
-	Georgia Garcia <georgia.garcia@canonical.com>
-Cc: Fabrice Derepas <fabrice.derepas@canonical.com>,
-	Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Maxime Belair <maxime.belair@canonical.com>,
-	apparmor@lists.ubuntu.com,
-	linux-security-module@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] apparmor: check admin rights on the parent ns in ns mkdir/rmdir
-Date: Sun, 13 Dec 2026 19:11:58 +0100
-Message-ID: <20261213181201.1545866-1-fabrice.derepas@canonical.com>
-X-Mailer: git-send-email 2.53.0
+        Sun, 13 Dec 2026 10:16:37 -0800 (PST)
+From: "Uladzislau Rezki (Sony)" <urezki@gmail.com>
+To: linux-mm@kvack.org,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Baoquan He <baoquan.he@linux.dev>,
+	LKML <linux-kernel@vger.kernel.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	David Hildenbrand <david@kernel.org>
+Subject: [PATCH] mm/vmalloc: Fix __GFP_NOFAIL retry after mapping failure
+Date: Sun, 13 Dec 2026 19:16:35 +0100
+Message-ID: <20261213181635.2596444-1-urezki@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,178 +99,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ns_mkdir_op() and ns_rmdir_op() create and remove a policy namespace
-under the namespace that owns the "namespaces" directory being
-modified (dir->i_private), but they call aa_may_manage_policy() with
-ns == NULL. aa_policy_view_capable() then substitutes the caller's
-view namespace, so its aa_ns_visible() check compares that namespace
-with itself and always succeeds. The namespace that is actually
-modified is never checked.
+__vmap_pages_range() may fail during installing PTEs. When
+__GFP_NOFAIL is specified, the attempt is retried without
+clearing the PTEs left in the previous attempt.
 
-The .load, .replace and .remove handlers pass the namespace that owns
-the file, so a task whose label is in a child policy namespace cannot
-load policy into its parent. The namespace directories do not apply the
-same rule. A task that is confined in a child namespace and otherwise
-passes aa_policy_admin_capable() can reach the parent's "namespaces"
-directory through the "policy" symlink. It can then create namespaces
-under the parent and remove sibling namespaces together with all of the
-policy loaded in them.
+The problem is that, next attempt will trigger a kernel splat
+if PTEs have been partially installed within the mapping range,
+the __vmap_pages_range() fails and the retry loop never makes
+progress.
 
-It can also remove its own namespace. destroy_ns() redirects the removed
-namespace's unconfined label to the parent's unconfined label, and each
-removed profile is redirected to the removed namespace's unconfined
-label. A task confined only by profiles of the removed namespace
-therefore ends up unconfined in the parent namespace. A task whose label
-is a stack, "<outer>//&:<ns>:..." with the outer profile in the parent
-namespace, keeps its outer profile, but its label then resolves to
-"<outer>//&unconfined". This happens immediately when the namespace
-component is that namespace's unconfined label, and after the next exec
-when it is a profile. Its view is then the parent namespace. If the
-outer profile allows mac_admin, the task passes the parent's
-policy-admin check and can remove its own outer profile (or, through the
-same check, replace it).
+This can be reproduced with a map fault injection:
 
-In practice the caller must be root in the initial user namespace,
-with CAP_MAC_ADMIN allowed by its profile and policy not locked. Root
-in a child user namespace can pass aa_policy_admin_capable(), but it
-is normally refused write access to the "namespaces" directory, which
-is owned by the global root with mode 0755.
+<snip>
+...
+WARNING: mm/vmalloc.c:586 at vmap_pages_range_noflush_walk
+CPU: 33 PID: 2091 Comm: vmalloc_test/36
+...
+<snip>
 
-Privileged LXD and Incus containers can meet these conditions. From
-their sources (not tested here): when the host supports stacking and the
-daemon runs unconfined, a privileged container keeps CAP_MAC_ADMIN and
-runs under the stacked label "<profile>//&:<ns>:", whose namespace part
-is that namespace's unconfined label. Its generated profile allows all
-capabilities and mounting securityfs, and does not deny writes under
-/sys/kernel/security/apparmor/. Root in such a container can therefore
-remove the policy namespaces of other containers, discarding the policy
-loaded in them. It can also remove its own namespace and, as described
-above, then remove its outer profile. The kernel side of this was
-observed under qemu with an equivalent stacked label. LXD and Incus
-document privileged containers as not root-safe.
+Fix this by calling vunmap_range() to clear the mapping, flush
+the caches and TLB before retrying.
 
-The behaviour above was reproduced on v7.4-rc6 under qemu, with a task
-confined in a child namespace and with stacked labels. With this patch
-the namespace mkdir/rmdir requests from such a task fail with EACCES
-("not policy admin"). Namespace mkdir/rmdir by a root namespace
-administrator, or below the caller's own namespace, is not affected.
-
-Take the parent namespace reference before the permission check and
-pass it to aa_may_manage_policy(), so the request is allowed only
-when the parent is the caller's namespace or one of its descendants,
-as for the policy load files. Drop the TODO comments that flagged the
-check.
-
-Found with AWP (https://github.com/canonical/awp) using the
-Common Criteria driver (--driver cc).
-AWP drives the Frama-C analyzer; the analysis, the fix and this
-changelog were prepared with AI assistance (Claude Opus 5.5).
-
-Fixes: 4ae47f33354a ("apparmor: add mkdir/rmdir interface to manage policy namespaces")
-Cc: stable@vger.kernel.org # v4.13+
-Signed-off-by: Fabrice Derepas <fabrice.derepas@canonical.com>
+Cc: David Hildenbrand <david@kernel.org>
+Fixes: 9376130c390a ("mm/vmalloc: add support for __GFP_NOFAIL")
+Signed-off-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
 ---
+ mm/vmalloc.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Notes:
-    How this was found and tested: found with AWP, as stated in the commit
-    message, while looking at the policy-load write paths. Tested on
-    v7.4-rc6 under qemu (TCG) with a busybox initramfs and apparmor_parser.
-    The behaviour described in the commit message was run before and after
-    the patch, with must-deny controls and a root namespace administrator as
-    a positive control. Not tested on hardware, with a distribution policy,
-    or with LXD/Incus. Build-tested with W=1 (no new warnings). A reproducer
-    will follow privately to the AppArmor maintainers.
-    
-    Affected range: the check has been made against the caller's own
-    namespace since 4ae47f33354a, first released in v4.13.
-    
-    The LXD/Incus paragraph is from source reading only (lxd 45b1aef, incus
-    767b9a0). A privileged container keeps CAP_MAC_ADMIN only when the host
-    supports stacking and the daemon is not stacked (lxd
-    lxd/instance/drivers/driver_lxc.go:668-673, incus
-    internal/server/instance/drivers/driver_lxc.go:853-858). The stacked
-    label is set at lxd driver_lxc.go:942-943 and incus
-    driver_lxc.go:1086-1087, only when the daemon is unconfined. Both
-    conditions hold when the daemon runs unconfined on a stacking host, the
-    case described in the commit message. LXD and Incus both accept an
-    existing namespace (EEXIST) when a container starts
-    (lxd/apparmor/apparmor.go:171-191, incus
-    internal/server/apparmor/apparmor.go:80-96), so a namespace created in
-    advance under the expected name would be reused. It stays empty, because
-    the caller cannot load policy into it. LXC itself creates a namespace
-    only with lxc.apparmor.profile=generated, and its default configuration
-    drops mac_admin.
-    
-    Maxime Belair's series "apparmor: mediate the policyns permission
-    rule" (not merged) adds aa_policyns_create_perm() in __aa_create_ns()
-    and an aa_policyns_perm(..., AA_POLICYNS_REMOVE) check in
-    ns_rmdir_op():
-    https://lists.ubuntu.com/archives/apparmor/2026-July/014862.html
-    https://lists.ubuntu.com/archives/apparmor/2026-July/014863.html
-    It keeps the NULL namespace argument to aa_may_manage_policy(), so the
-    admin check is still made against the caller's own namespace. The two
-    patches change the same lines in ns_mkdir_op() and ns_rmdir_op() and
-    will conflict textually.
-
- security/apparmor/apparmorfs.c | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
-
-diff --git a/security/apparmor/apparmorfs.c b/security/apparmor/apparmorfs.c
-index a99366467..f2c1ef4be 100644
---- a/security/apparmor/apparmorfs.c
-+++ b/security/apparmor/apparmorfs.c
-@@ -2086,19 +2086,20 @@ static struct dentry *ns_mkdir_op(const struct mnt_idmap *idmap, struct inode *d
- 				  struct dentry *dentry, umode_t mode)
- {
- 	struct aa_ns *ns, *parent;
--	/* TODO: improve permission check */
- 	struct aa_label *label;
- 	int error;
- 	bool needput;
+diff --git a/mm/vmalloc.c b/mm/vmalloc.c
+index aeb1cd4a5385..ff04b4581dc4 100644
+--- a/mm/vmalloc.c
++++ b/mm/vmalloc.c
+@@ -4153,8 +4153,11 @@ static void *__vmalloc_area_node(struct vm_struct *area, gfp_t gfp_mask,
+ 	do {
+ 		ret = __vmap_pages_range(addr, addr + size, prot, area->pages,
+ 				page_shift, nested_gfp);
+-		if (nofail && (ret < 0))
++		if (nofail && (ret < 0)) {
++			/* Remove PTEs before next repeat. */
++			vunmap_range(addr, addr + size);
+ 			schedule_timeout_uninterruptible(1);
++		}
+ 	} while (nofail && (ret < 0));
+ 	memalloc_restore_scope(flags);
  
-+	parent = get_ns_common_ref(dir->i_private);
- 	label = begin_current_label_crit_section(&needput);
--	error = aa_may_manage_policy(current_cred(), label, NULL, NULL,
-+	error = aa_may_manage_policy(current_cred(), label, parent, NULL,
- 				     AA_MAY_LOAD_POLICY);
- 	end_current_label_crit_section(label, needput);
--	if (error)
-+	if (error) {
-+		aa_put_ns(parent);
- 		return ERR_PTR(error);
-+	}
- 
--	parent = get_ns_common_ref(dir->i_private);
- 	AA_BUG(d_inode(ns_subns_dir(parent)) != dir);
- 
- 	/* we have to unlock and then relock to get locking order right
-@@ -2137,19 +2138,20 @@ static struct dentry *ns_mkdir_op(const struct mnt_idmap *idmap, struct inode *d
- static int ns_rmdir_op(struct inode *dir, struct dentry *dentry)
- {
- 	struct aa_ns *ns, *parent;
--	/* TODO: improve permission check */
- 	struct aa_label *label;
- 	bool needput;
- 	int error;
- 
-+	parent = get_ns_common_ref(dir->i_private);
- 	label = begin_current_label_crit_section(&needput);
--	error = aa_may_manage_policy(current_cred(), label, NULL, NULL,
-+	error = aa_may_manage_policy(current_cred(), label, parent, NULL,
- 				     AA_MAY_LOAD_POLICY);
- 	end_current_label_crit_section(label, needput);
--	if (error)
-+	if (error) {
-+		aa_put_ns(parent);
- 		return error;
-+	}
- 
--	parent = get_ns_common_ref(dir->i_private);
- 	/* rmdir calls the generic securityfs functions to remove files
- 	 * from the apparmor dir. It is up to the apparmor ns locking
- 	 * to avoid races.
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 -- 
-2.53.0
+2.47.3
 
