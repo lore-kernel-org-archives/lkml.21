@@ -1,109 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.154.21.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797184756;
-	b=B5ST8F3HDWNt/1UtVsl4k4DJumpuBzH9vRJkGpoWNQY9Jsx232i9bjpo0CiEGyicEYgU
-	 r2HpBWSPuIiNInfAk44mjwI3ZeQ5VDqVO332Yd8FZLnDSd0RXnl0t7BTukw3CA7/5Igb9
-	 sGzpcrfN42UB33uVLAByONNTc4APQoPUKI47Hw0UgJxQINBI6O3y7qiBmp67//lGN8uCF
-	 xqVgA4uLbA5WNN9vYVT2Rn7wgwG4JF93U4UL3krqXkm3HEJ3F/9xv9pw98ZcGAOWlEjhF
-	 Zoi4CffM2bA2SuOJFNA7b3qicBv1tHzvXS56HVJKf+sKvC1ys8N3tgo+87u8v3wPipw==
+	t=1797184801;
+	b=1LVdSgiwizzD2Erm1Y2CP9QghoPyp8YR70g8ZS1WXq2CqHuKxFq9siUW62VhjIRNces4
+	 uZV6By+OWMKk6qbWNCgllDifsIwpah6Nh7Tlm7oph7mrsATeTn1SWWNZIm9i9QZDmgI4D
+	 DU3Jt1dvjN5LUhM3BF5lSPNzN9fRnrPM8DBs2Fi5wy7XOqWzE3WVW90kKLnp8zyjY3cRJ
+	 D3tHOmbSbJcMfnyhMk62CqQw8pAUvpSCYcV/+SGvsoYo8ruP/gniFN8XS6CmsEQ0A06xa
+	 4m1f/m50zd6uwd5EzXTa2ULx0tKfLmG2OyqFQ/19OttxmvRi5ugswnCTrgpihIyDzWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797184756;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=11Hb/NyL4rcdX/VPfG50QwM8BlyNrjHaUHmO/Ft7mPg=;
-	b=qM6A6XAMNZd0JcyijNl9KwqTpm0Sfu9hGLbzMuS0kXj5azzUPRT28C2qJl/ZMzszwQ3y
-	 veAfZ98LvddGLKhbom8k8BMArxkMqH43RFnlNRTOPvcB8z5HwXWJfm2ZCsNXpaQpXnv92
-	 CWiKCVu6M3w2CVXcXTqXKJacMp765iejlAoZsaJF//+bvj/1ntKz9WivYjwp47DTtkTqO
-	 qHGTS6tf8byPeAFWBxIcH008qBSXmEoWdQAz9Orqq3bz+tiwB455R42UDGZ4LxlSpbW3h
-	 9KQUc7wM5ToW1hJM8fLel4J8QJPNqkF4U9Cib6ZCQ5pzfjUiFeuhzoegybSSwNfTFGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797184801;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:CC:References:Content-Language:From:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy:X-KSE-ServerInfo:X-KSE-AntiSpam-Interceptor-Info:
+	 X-KSE-AntiSpam-Version:X-KSE-AntiSpam-Status:X-KSE-AntiSpam-Method:
+	 X-KSE-AntiSpam-Rate:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
+	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
+	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
+	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
+	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
+	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
+	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
+	 X-KSE-AntiSpam-Info:X-KSE-Antiphishing-Info:
+	 X-KSE-Antiphishing-ScanningType:X-KSE-Antiphishing-Method:
+	 X-KSE-Antiphishing-Bases:X-KSE-Antivirus-Interceptor-Info:
+	 X-KSE-Antivirus-Info:X-KSE-Attachment-Filter-Triggered-Rules:
+	 X-KSE-Attachment-Filter-Triggered-Filters:
+	 X-KSE-BulkMessagesFiltering-Scan-Result;
+	bh=ByK3IRKJIridCBw3XWHcC2Ejg39sPmWFB9v2xx77yrY=;
+	b=zqu2GzAKvc9UqU42vOUaauq+mzFho4/ekpEhu8hOOiZrvLk/CXWQs8PFxWKUz/xRgFrI
+	 ob7JIuQEwUq5vORJPUxR3FVzawhXftucsWhkA+RvcAO3Et2mAKuTveRl0v+4VI2QGbDbp
+	 WRXfQyK6UpvEo2tLtt2ti+BKgBhjr6GKBiqL5GDNqi67G/he38hPdht5WJX6SjQzj7oXH
+	 6RllgYyPayCiV2pof4nEqUNE9dljFr4d3itNNrS4RFm0XgYRkbb+p3Ib2CWt32BJSQ8A2
+	 j1CVT9UvSiywcye6looSeiQp4BvIUcwjchx2uxQDjUh7xwY8wvX7FT/0pasXocb2z+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IfU4hiA5;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=sRxVRCCp;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=omp.ru;
+	spf=pass smtp.mailfrom=omp.ru;
+	arc=none smtp.remote-ip=90.154.21.10
+Received: from mx01.omp.ru (mx01.omp.ru [90.154.21.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1312A606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:59:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1312A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IfU4hiA5;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=sRxVRCCp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797184755;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=11Hb/NyL4rcdX/VPfG50QwM8BlyNrjHaUHmO/Ft7mPg=;
-	b=IfU4hiA5MEwk4ZDlUTS738bGrbJt0p5OxdMDLw9l4/sLzJT5g4tn45aT9C41ann7P7pcVi
-	+yxOtdq9nr8788g3y5YaG04JADMfz6eFqYPAHhJQPROU22aoIWntbP94iSrJSKGdvRgFC8
-	VTj673oYMeZQe3tBEHJh/gABJ9x0dRQ=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-451-zc57brrpOh6I9OZ7v0ASqA-1; Sun, 13 Dec 2026 17:59:13 +0000
-X-MC-Unique: zc57brrpOh6I9OZ7v0ASqA-1
-X-Mimecast-MFC-AGG-ID: zc57brrpOh6I9OZ7v0ASqA_1797184752
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4a589b28bddso1339181f8f.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 09:59:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797184752; x=1797789552; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=11Hb/NyL4rcdX/VPfG50QwM8BlyNrjHaUHmO/Ft7mPg=;
-        b=sRxVRCCpyI+a+WKTIuYi8wpYBCqbHNxixbu84JvOAFriV0JgQITG1zgHFg3h5/VHKX
-         TgNHsNn5ZwO8xRahV1I6SQcCYT8VRHYhy7eeiUFUVQD+LPvTehykkun1qp317zDEhUpW
-         BLskWebQMtYuAOXgdpdTVVqm4irw3/eD92VA09tGHq1Z5GiH4oTYmjGKeJf3Ua+oBX1u
-         7lg1Q39aBPxQFuddXVH5uSqEe98iGoOM0enzkb2e7b6nCOjxfHVuXI5FuRcP/Ax4OXz1
-         FdNpeFrOmCsJ4z2Uqa/bsEpXKDMZ23bsjg/IFaoI5D9yD1k9h0g2O7sd8rL0C3a99qy5
-         ww8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797184752; x=1797789552;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=11Hb/NyL4rcdX/VPfG50QwM8BlyNrjHaUHmO/Ft7mPg=;
-        b=mee/ilpj46l8/zq4GHZBS7CdmT2vIfpX1MzMXMAO+M9iycMfwXm6InMoE0OVRb1WLT
-         BIBUjSsuh1PI0zyepOzSyJ8qy3sf/3SY4DVUWc7vzi8XVQ53Y63d+q0Jx1/3RjD7L5sX
-         A+LuIsMKaIDVVI+qXXFP3I1W1vGeSYgAOf9kHNo9bRZS8GerdYKOp3e9fG6ZFAgcVYac
-         XYOQKqcRXXCFZq7ThX5uqEdKWuaVjr7py/UbDMpqDdSFqPivD5LkpkMlOIUIU5vVhOpL
-         bbscnpKqh62CiMwEVu77wajHOCnlWDdgdEfa5rJWVyoN0x1Ps3QkNwo0NWGUTkQMDCCX
-         rOVg==
-X-Forwarded-Encrypted: i=1; AL+hErFLbaSefsRIx7BaqSkXbwrZUvvnPxsuiKG3ApIAv7lVZs8UpVlRVTbL67nYMFDWFrGY2HU2KTfFIP+mb0Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjkAjRg8/mxWvv96lEeOXZf1GAXT77tSA9gt/SsQeAFpUCrjh0
-	zwxxb8jcWLnY+WLJobPOn9F0CyYkcF6FOGwksysQEa+hJc44fPclN0kzFmDbr5t4hId0EEfWf0o
-	wJZSlIqRwG6oFe0wrlOfRzqQtB2Tamd1jLGP00ShLdRs6CaeL9nJciFzMoFeIfCV0jw==
-X-Gm-Gg: AZFdTZfYPYjlZEXEtf6DsnAI6sGQUx0O68n0Aq6SProwHxBZl0djbF8IbHg3ckZs5m/
-	GTCAFMd/dJ0gxKqPAzc55cx1s2sSGhxdzs3npvf3o8qEuXWdLOfHfyIkYZAGQmVwkcwkQcGZBdS
-	XTyud4fXR5XJI8WaIm1MOaNxrABV43vstUTpmolj+dpFhsfqzwx5jZWg77i/iipfdpwJrpDPBIC
-	kFquLOWXGKRkBsNZJP+taWIr3Keum9LRH1GI1j+BSE6bLd4Zd7Yd2xwPI72DueR42aRgOdesPGI
-	/ShC+GRrU8hRpItCrMgKMnG2s1ioimOj9d6YEBkueUAlCz090fyB738deP3AfvhUgFNWQDN9iMH
-	eyzBE5YmfNUxnF1RtDTUk0+D3ph0MyvccE61pcd6B5MVW25T3iomU5unAeXDALfqHG4FkRiLcDj
-	Uf5UYtdXRjNSCRs0GTisTEj/qzRLtsC7OQOmtvU3F2+pDyji6dOQ809k7UlIl6i6EjjXXDwpzr4
-	WaKEvzeMTUnxr3JmBcBG2dSRsZtFF8eHORQNOKIkqD1IOdhh2y/g0Ud
-X-Received: by 2002:a05:6000:2dc9:b0:4e3:f3d6:8e9b with SMTP id ffacd0b85a97d-4e5587fc6d6mr6274874f8f.37.1797184752260;
-        Sun, 13 Dec 2026 09:59:12 -0800 (PST)
-X-Received: by 2002:a05:6000:2dc9:b0:4e3:f3d6:8e9b with SMTP id ffacd0b85a97d-4e5587fc6d6mr6274841f8f.37.1797184751888;
-        Sun, 13 Dec 2026 09:59:11 -0800 (PST)
-Received: from [192.168.1.99] ([67.218.232.103])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64a15279csm3916838f8f.7.2026.12.13.09.59.09
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 09:59:11 -0800 (PST)
-Message-ID: <01e113f5-0746-4818-bd43-733d6f1486b5@redhat.com>
-Date: Sun, 13 Dec 2026 18:59:09 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C1F5606A32C;
+	Sun, 13 Dec 2026 17:59:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C1F5606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=omp.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=omp.ru
+Received: from [192.168.2.104] (91.78.22.199) by msexch01.omp.ru (10.188.4.12)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384) id 15.2.1258.12; Sun, 13 Dec
+ 2026 20:59:48 +0300
+Message-ID: <3c048c87-58cf-4338-8885-8f9d84502b9a@omp.ru>
+Date: Sun, 13 Dec 2026 20:59:47 +0300
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,40 +60,137 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 3/3] riscv: dts: spacemit: Describe K3 temperature
- monitoring
-To: Jiayu Du <duge1256@gmail.com>, daniel.lezcano@kernel.org,
- rafael@kernel.org
-Cc: rui.zhang@intel.com, lukasz.luba@arm.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, dlan@kernel.org,
- troy.mitchell@linux.spacemit.com, pjw@kernel.org, palmer@dabbelt.com,
- aou@eecs.berkeley.edu, alex@ghiti.fr, p.zabel@pengutronix.de, me@ziyao.cc,
- linux.amoon@gmail.com, shuwei.wu@mailbox.org, linux-pm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
- spacemit@lists.linux.dev, linux-kernel@vger.kernel.org,
- aurelien@aurel32.net, srini@kernel.org
-References: <20261204142313.137015-1-duge1256@gmail.com>
- <20261204142313.137015-4-duge1256@gmail.com>
-Content-Language: en-GB
-From: Iker Pedrosa <ipedrosa@redhat.com>
-In-Reply-To: <20261204142313.137015-4-duge1256@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH net v2] net: ravb: request the IRQ after driver state is
+ ready
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, =?UTF-8?Q?Niklas_S=C3=B6derlund?=
+	<niklas.soderlund@ragnatech.se>, <netdev@vger.kernel.org>,
+	<linux-renesas-soc@vger.kernel.org>
+CC: Paul Barker <paul@pbarker.dev>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Claudiu
+ Beznea <claudiu.beznea.uj@bp.renesas.com>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>
+References: <20261213-b160-v2-v2-1-fc74efef1115@stu.pku.edu.cn>
+Content-Language: en-US
+From: Sergey Shtylyov <s.shtylyov@omp.ru>
+Organization: Open Mobile Platform
+In-Reply-To: <20261213-b160-v2-v2-1-fc74efef1115@stu.pku.edu.cn>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: msexch01.omp.ru (10.188.4.12) To msexch01.omp.ru
+ (10.188.4.12)
+X-KSE-ServerInfo: msexch01.omp.ru, 9
+X-KSE-AntiSpam-Interceptor-Info: scan successful
+X-KSE-AntiSpam-Version: 6.1.1, Database issued on: 12/13/2026 17:49:50
+X-KSE-AntiSpam-Status: KAS_STATUS_NOT_DETECTED
+X-KSE-AntiSpam-Method: none
+X-KSE-AntiSpam-Rate: 19
+X-KSE-AntiSpam-Info: Lua profiles 208376 [Dec 12 2026]
+X-KSE-AntiSpam-Info: Version: 6.1.1.29
+X-KSE-AntiSpam-Info: Envelope from: s.shtylyov@omp.ru
+X-KSE-AntiSpam-Info: LuaCore: 138 0.3.138
+ 1cb7477389d6c54661f6462440612b22bd165dc4
+X-KSE-AntiSpam-Info: {rep_avail}
+X-KSE-AntiSpam-Info: {Tracking_from_domain_doesnt_match_to}
+X-KSE-AntiSpam-Info: {SMTP from is not routable}
+X-KSE-AntiSpam-Info: {Found in DNSBL: 91.78.22.199 in (user)
+ b.barracudacentral.org}
+X-KSE-AntiSpam-Info: {Found in DNSBL: 91.78.22.199 in (user) dbl.spamhaus.org}
+X-KSE-AntiSpam-Info:
+	omp.ru:7.1.1;91.78.22.199:7.1.3,7.1.4;d41d8cd98f00b204e9800998ecf8427e.com:7.1.1;127.0.0.199:7.1.2
+X-KSE-AntiSpam-Info: {Tracking_ip_hunter}
+X-KSE-AntiSpam-Info: {Tracking_test_not_seen_ips}
+X-KSE-AntiSpam-Info: {Tracking_test_seen_ips_negative}
+X-KSE-AntiSpam-Info: {Tracking_test_seen_urls_domains_negative}
+X-KSE-AntiSpam-Info: FromAlignment: s
+X-KSE-AntiSpam-Info: ApMailHostAddress: 91.78.22.199
+X-KSE-AntiSpam-Info: {DNS response errors}
+X-KSE-AntiSpam-Info: Rate: 19
+X-KSE-AntiSpam-Info: Status: not_detected
+X-KSE-AntiSpam-Info: Method: none
+X-KSE-AntiSpam-Info: Auth:dmarc=temperror header.from=omp.ru;spf=temperror
+ smtp.mailfrom=omp.ru;dkim=none
+X-KSE-Antiphishing-Info: Clean
+X-KSE-Antiphishing-ScanningType: Heuristic
+X-KSE-Antiphishing-Method: None
+X-KSE-Antiphishing-Bases: 12/13/2026 17:52:00
+X-KSE-Antivirus-Interceptor-Info: scan successful
+X-KSE-Antivirus-Info: Clean, bases: 12/13/2026 2:01:00 PM
+X-KSE-Attachment-Filter-Triggered-Rules: Clean
+X-KSE-Attachment-Filter-Triggered-Filters: Clean
+X-KSE-BulkMessagesFiltering-Scan-Result: InTheLimit
 
-On 4/12/26 15:23, Jiayu Du wrote:
-> +		thermal: thermal@d4018000 {
-> +			compatible = "spacemit,k3-tsensor";
-> +			reg = <0x0 0xd4018000 0x0 0x100>;
-> +			interrupt-parent = <&saplic>;
-> +			interrupts = <61 IRQ_TYPE_LEVEL_HIGH>;
-> +			clocks = <&syscon_apbc CLK_APBC_TSEN>,
-> +				 <&syscon_apbc CLK_APBC_TSEN_BUS>;
-> +			clock-names = "core", "bus";
+On 12/13/26 11:21 AM, Yuanfu Xie wrote:
 
-Cosmetic: the binding lists "interrupts" after the clocks, whereas the
-dtsi places it before them. Aligning the property order would make
-review easier.
+> ravb_setup_irqs() starts the shared interrupt before priv->addr,
+> priv->lock and priv->ts_skb_list are initialized, so a spurious
+> interrupt can dereference NULL.  Request the IRQs after that state is
+> ready.
 
--- 
-Best regards,
-Iker Pedrosa
+   The new description seems too terse -- I think you should keep the BUG
+messages at least...
+
+> Fixes: 32f012b8c01c ("net: ravb: Move getting/requesting IRQs in the probe() method")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+> Request the shared IRQs only after the driver state and NAPI are ready.
+
+  Why this passage after tearline?
+
+> ---
+>  drivers/net/ethernet/renesas/ravb_main.c | 12 +++++-------
+>  1 file changed, 5 insertions(+), 7 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
+> index 5a07cc0180d8..ddbf6004bdc7 100644
+> --- a/drivers/net/ethernet/renesas/ravb_main.c
+> +++ b/drivers/net/ethernet/renesas/ravb_main.c
+> @@ -3057,10 +3057,6 @@ static int ravb_probe(struct platform_device *pdev)
+>                 priv->num_rx_ring[RAVB_NC] = NC_RX_RING_SIZE;
+>         }
+> 
+> -       error = ravb_setup_irqs(priv);
+> -       if (error)
+> -               goto out_reset_assert;
+> -
+>         priv->clk = devm_clk_get(&pdev->dev, NULL);
+>         if (IS_ERR(priv->clk)) {
+>                 error = PTR_ERR(priv->clk);
+> @@ -3099,6 +3095,7 @@ static int ravb_probe(struct platform_device *pdev)
+> 
+>         spin_lock_init(&priv->lock);
+>         INIT_WORK(&priv->work, ravb_tx_timeout_work);
+> +       INIT_LIST_HEAD(&priv->ts_skb_list);
+> 
+>         error = of_get_phy_mode(np, &priv->phy_interface);
+>         if (error && error != -ENODEV)
+> @@ -3139,9 +3136,6 @@ static int ravb_probe(struct platform_device *pdev)
+>         for (q = RAVB_BE; q < info->dbat_entry_num; q++)
+>                 priv->desc_bat[q].die_dt = DT_EOS;
+> 
+> -       /* Initialise HW timestamp list */
+> -       INIT_LIST_HEAD(&priv->ts_skb_list);
+> -
+>         /* Debug message level */
+>         priv->msg_enable = RAVB_DEF_MSG_ENABLE;
+> 
+
+   I fail to understand why you kept the hunks I asked you to drop...
+   What does moving INIT_LIST_HEAD() invocation buy us? It gets executed
+before the (moved) ravb_setup_irqs() call anyway...
+
+> @@ -3180,6 +3174,10 @@ static int ravb_probe(struct platform_device *pdev)
+>                         netif_threaded_enable(ndev);
+>         }
+> 
+> +       error = ravb_setup_irqs(priv);
+> +       if (error)
+> +               goto out_napi_del;
+> +
+>         /* Network device register */
+>         error = register_netdev(ndev);
+>         if (error)
+> 
+MBR, Sergey
+
