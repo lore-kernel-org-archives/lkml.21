@@ -1,109 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797184216;
-	b=AqATFTqkTkkNWh9OPcWV20zub9rx7GDJd5Rar9DzG528uMf224514FP83xxUnHsPfQC1
-	 izo2+yWI/JRWG4+GIGLgya48ylWyqMP99eswtgU9TW5sHkt7dazBCI4NLyqyhiF8IOHPt
-	 I4YRK6TvqSCG08MvlM6hulNc0I4GJ/7EUVCeDK7wpvA69bKz9XXMvoGpwGxjqCeZxJAWb
-	 mWl4rwrcaewKpXhHaU8SE3ST63iy/QPXKchoOZzgz12HEuXT8WCOM9cgss3I4RVpZAame
-	 y8k4uPOoWZctlEoplGL8ehdsPJiNKITwqGWWsOyp3ViisIj7/6YUXVuYzP2F9L6IqWA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797184216;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=lpb2qvD9/fZ8l2ry7DENXwv3H8iRa4Tkbjl0cxff68w=;
-	b=DKTmH4LlTlY9HzoQaqzXypAKBRLbCGilaqkCKNz0OZm6foLeiij0KZHxRp0JpAFsfDM9
-	 yS9d7+HTUmsko1p2o0ZoyyAmsRc73baOikdRo9V+OwdolN+B9rBuNTTNBByiQKNIPLhub
-	 25sW+0C0BBr++ZwJ0WRGvWqBNpA7XQvh4VlVZnezFIpBwsnkIkHDQE8Z14J09jCs3YJUm
-	 iBI1xR1Rvh91Z78r07uuvvvUmre7MR9canG7Vm7NEybF+uGAI5RYQSxX4Dn+p/td2t6eV
-	 L7i7GBEXlHD3FEaamk2GlGB/pasELdchZ3ptv+Irwd7okvfC/XbeaUT6HBXCQdAkZ2Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="XvPjZo/l";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cev4j+4N;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797184230;
+	b=xB7ocZIscGnJX4DNbTI+VjcshANgTOqBK5F/wmPUY5w9YP9XVmcltKUy9xMOPCzRMPQa
+	 h7r/ifhsYVfXzy8Ew4x026P+ug3oQIqZ7sOV2WJSmKTIGdHrwEOy8/UeQEW1N6cD3bPYW
+	 czK5QpXU0ObpyaOHGULblUegTsBUs/tAPygl3rB+bwNSwuj4rkl7hf8cwZaoUMhYGdX8O
+	 JFoVs32NEFLyTMgxfTk5eaQrsk8tD815ipCQSuDZuicM9YyfecWRupWGhLsYk0W41Ocxq
+	 opaskvksbJQNtD8899Zo7BbjjzLlssjVBivGbxCWAf5n2EX6kIbwQNDysCWMDmVFZcA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797184230;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=bRNA7NA3UxWTptr2aQS3fBkqJxHz4OwqGlKESUzAw58=;
+	b=qE5QnuqLQLpPhkGm6LFkz0WTJLBWK07eidguEsTBbwgMkv9eqBRiKJhVZ6PJAk8eVvOC
+	 uVqQoys7S7/53mUy/nmSi/w2I2oww0rnavAkmGLY53wQ9yd2Gbj7ZooVCHrRsSaDMbA8x
+	 hz90jEb/rhfKUxYfhM77InAO9TAunF/zLNH+SorviYJP+XWlCffSl92wb7NbkzGpnHCbc
+	 EgLRLjnS2ml51D13PlgzPbxjl+o2LSozUiA3RNJd6AOL1pFkNXU7u9kV3AbyaO1ystW98
+	 nKHjW+MtYeiRSMFcym66tH/a69vpn1eyAQYzLA+ecNBCeHkJQDa2D3NCyCPBrUjbUnA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhkQWdUX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B24D606A31D;
+	Sun, 13 Dec 2026 17:50:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhkQWdUX
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797184230;
+	b=VpCA0lV2/klmrNm4tlLbVkkWEgF5kRMvwSK545giQ9vWrIgfUtqK2MPBnZr1SGZV9wZo
+	 ceYxL2pyPrPABU3Z8Fcj1Uo5B/A+tvOaaHgeeSSBqOOM6/TivInWs8uaf4myUPVDThH+I
+	 Km+HHGqKxfUJrNM4eRJ/JuoZvfwKOThK9BrYBmOTRGcwteTCw9GkUSTl2VRNCAohx4EnA
+	 XxLhoijq5VWzE/D7GfgEK94u/z7pMAMaUF9mLc4YRLzSDtyJqp+EcZQwb/9eyeuu4DmDW
+	 Cpy562a2VHnoVNxeG3uTD5RqV7SDYV4U6MnJbVyhJkfggaMGKkh4pahRCFMr27kNB4w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797184230;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=bRNA7NA3UxWTptr2aQS3fBkqJxHz4OwqGlKESUzAw58=;
+	b=AsyTPRRLdZnKgTu5rEZrL+vqJOAb0r61efoOIlufhfhDkSRqrXm5vCzEJaJxlQQwWgN7
+	 sw6Ex+avdKF710r8vbxjkX22YIxWW47t45bqyRGfghbm5fvyMI8pLQxIvQnUny5Fpj7ZH
+	 tgVqG6viCSDeSF358x53Fc2rTWGe9Tq5HPsfNlNspGEr/rPh9mLAUSni3I5Kk3sLfK0c7
+	 V2aGPS3cajQvuhighOmMhCNuTjLLaKGxurNshEWEqHzJbDMFNQqFojLBeU51iaC+UpBgw
+	 nlJh9PzH77Jy04/8gexylIOqTUWqMKlKiDr4EjeylX5IATAtMjdimm56yuREUgtePyg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59422606A32C
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:50:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59422606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XvPjZo/l;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cev4j+4N
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797184215;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=lpb2qvD9/fZ8l2ry7DENXwv3H8iRa4Tkbjl0cxff68w=;
-	b=XvPjZo/lllWMe27VU177tjej3YpOFA2CCDBO32kNiD2QxRVOP9ayTAT/S/ZHDfPscXGqKQ
-	BPcjMY727qqdwjjvghEqoswtzfWt1+2TwVrvb9YkCrIkHgpCzQ6lOXx7C4wNhBpSZO87Eb
-	O1hRN7Tf3DojvmaJHtmEkvuscMvrBo8=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-401-1VYyIWlxOgCSjGZjNvZgrQ-1; Sun, 13 Dec 2026 17:50:13 +0000
-X-MC-Unique: 1VYyIWlxOgCSjGZjNvZgrQ-1
-X-Mimecast-MFC-AGG-ID: 1VYyIWlxOgCSjGZjNvZgrQ_1797184212
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bb69d84053so20594855e9.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 09:50:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797184212; x=1797789012; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lpb2qvD9/fZ8l2ry7DENXwv3H8iRa4Tkbjl0cxff68w=;
-        b=cev4j+4Nsw7xbGLShJ5Ne8NcH8ScaJn7y4AiwofNW2/ffproZAwn6LtEthD17HI6+h
-         IWRf1rtjqTtXFc3Lud18Ic4XAtMlCquexrEKHgA1o8SY2wFQ70cJLlFTd/DQJOaZFwxu
-         NLPMjgm5yTh6B27W6cZg2FJ1B/T1258a04h6bWBvszom0U+qmf/AEUlQNkLc8ym253Un
-         bjtFFjGVdV10zPOcFh43Gm0Y80JQjzcRyfAoywDcIuU14eOZlEHGf4Vqz4dqAmt9p0Cj
-         lAJs08oZOAy8mkFkb/8zOf1/vXEjQb3ta+ZlooZ+wX+E0laP7zPVO/TT8hOQ+VB0wp4s
-         l7lQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797184212; x=1797789012;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lpb2qvD9/fZ8l2ry7DENXwv3H8iRa4Tkbjl0cxff68w=;
-        b=TV6F0CuGnp3n15xn3gduDboVktC1NgkYyiy8oysb46MiGMt2AYZfH6JZXpFgOFIEtI
-         HeEUoF3oQct75lOkyA5D138QWG0c9urYJ5qWt9Edn3U1ztOig+UiqurOrIGvoLqoRpuQ
-         vUKSJgbKJdF2HulooWnnU2SnQGDDLIx3kEXpcOqvWqJh0UlSPYnkBfxn1eQJEj9MRume
-         c+4nSvWLO/5d45fBp/M0tri+GDengS4GseIhkrwySe/N0BthdhyMjoKBLdhYBFcjE8EE
-         UHGNalUTxUnPjFiEcfYmVYzGTFi2Mou6PGdrDzVSCC0VyghQywSypUnkA7ucji4PRT0J
-         XJiQ==
-X-Forwarded-Encrypted: i=1; AL+hErHGGqab0zFUV7971oBlAXQpYHqlW1DQF90kJFUI2lSccr+1UoeitNfbo7Cef9FlswZOYXc77CKgnyiAFH0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+P2nCJuKt8hWtMfRUx+xpDA8or/SmyieHxr+WsIQu1znCi4jvd
-	L+q75rJpHCLmCzzYEV1IPKiuLpV7bjiHkQDtsQCAvGoZ30vhzUUF+OaHIRCBJJTB4WsnhMxOaYX
-	HNL073a9gZczMtlOZfvKbxEyFdEf5tqk8kT9WH594S6Je8dD7k073XqeqzuVWYFmrxQ==
-X-Gm-Gg: AZFdTZemOrhO+jsB1Owb7aFhwaNAmsMSW7g/m6qzuUYnYz0invkUFN281SbRulDdVQk
-	wOycoLzRjF3/rul1CBkiBFNcDe+1GBbZLOoGHJHt+S4zs+boj22rRAALJO0VGP2Jrgkqkkvf5gA
-	p66bV+D//3d82QOzNqwVI0KsXwBuiUm5F5s7y9D0/U0VKMhdtDrdZL9jpWLF7fsFXmtTiLFgcA8
-	r87EIez1l9n6FBo7CHUlIvPOG/bUSVeVi+eEXQU2E/uqJsjx6dH8Z25dJ9RG/AvcNCge8mYJZNr
-	4271tMaOVLSpcxn7rOzCnIojOiTdB9JKyoQvUGHF9wcmUiE0LyEIjKSsEwKEcg+r38q55zu0fHf
-	9QHWFEXFp+J7lvHS5yxIGhKqJu/KC72AQ3o9TTuatu7tLQVdKORt/BgUyOn5Ptg/nXcPyeUcplA
-	pl4ZtD0DBeWXUN8yPAOFERkCpsBX247rUkALj5FU+3Ai4rB9jKLE7gtx8oMhrXJTSlhcjLsWV9U
-	6O0rwo4FZOSPovZ6BwF/O+/wWh/13H9wMcwx61zJ0sf6/uZazwTgFQo
-X-Received: by 2002:a05:600c:4f83:b0:4bc:1bc5:6d72 with SMTP id 5b1f17b1804b1-4bc3686d25emr67644215e9.11.1797184212303;
-        Sun, 13 Dec 2026 09:50:12 -0800 (PST)
-X-Received: by 2002:a05:600c:4f83:b0:4bc:1bc5:6d72 with SMTP id 5b1f17b1804b1-4bc3686d25emr67643765e9.11.1797184211948;
-        Sun, 13 Dec 2026 09:50:11 -0800 (PST)
-Received: from [192.168.1.99] ([67.218.232.103])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a496beesm209612775e9.9.2026.12.13.09.50.09
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 09:50:11 -0800 (PST)
-Message-ID: <03623d72-1f56-4d32-b97b-23d0c8d2e2a5@redhat.com>
-Date: Sun, 13 Dec 2026 18:50:08 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id C6A0B1F00936;
+	Sun, 13 Dec 2026 17:50:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797184230;
+	bh=bRNA7NA3UxWTptr2aQS3fBkqJxHz4OwqGlKESUzAw58=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=LhkQWdUXXLrObiyKYPx0v3iGxqXXsZBKYK2QFBH9hMPxwPRT2icB+q4EETWnok1B1
+	 H9OqZ9fbiFbQa7YMpdodeh+1qT/WMTgcHLUfzTGoZU9KQaqVPIq9wFacCmWf9bf6nx
+	 e/COnUMdwp9S+VCqLp26d9TJN/Zd3zOSV6TlhqkXxO4+v/YmDcZF+kj39+YFadc4U0
+	 1p4dnKtr31wwJ0U0ufUpzPuui/xkJL5nuSgqmq3A12DUeUMUTTMGRcnA71v89ywH04
+	 AlWk0iYreHs/ZbhvXbWAps8aFoDrOh23oUxm7ac+drNYsIr16Qt6QrHTjXb9GQZVAu
+	 Nqv4kzBBp64og==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 555B353613;
+	Sun, 13 Dec 2026 17:50:29 +0000 (UTC)
+From: Sourajyoti Basak via B4 Relay <devnull+wiz28.protonmail.com@kernel.org>
+Subject: [PATCH 0/2] platform/x86: ideapad-laptop: Add battery temperature
+ and manufacture date
+Date: Sun, 13 Dec 2026 23:20:23 +0530
+Message-Id: <20261213-ideapad-battery-temp-v1-0-af629d1e50ba@protonmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,49 +84,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 1/3] dt-bindings: thermal: Add SpacemiT K3 temperature
- sensor
-To: Jiayu Du <duge1256@gmail.com>, daniel.lezcano@kernel.org,
- rafael@kernel.org
-Cc: me@ziyao.cc, linux-riscv@lists.infradead.org, robh@kernel.org,
- alex@ghiti.fr, lukasz.luba@arm.com, dlan@kernel.org, rui.zhang@intel.com,
- devicetree@vger.kernel.org, conor+dt@kernel.org, aou@eecs.berkeley.edu,
- srini@kernel.org, linux-pm@vger.kernel.org, spacemit@lists.linux.dev,
- krzk+dt@kernel.org, linux-kernel@vger.kernel.org, shuwei.wu@mailbox.org,
- palmer@dabbelt.com, troy.mitchell@linux.spacemit.com,
- p.zabel@pengutronix.de, pjw@kernel.org, aurelien@aurel32.net
-References: <20261204142313.137015-1-duge1256@gmail.com>
- <20261204142313.137015-2-duge1256@gmail.com>
-Content-Language: en-GB
-From: Iker Pedrosa <ipedrosa@redhat.com>
-In-Reply-To: <20261204142313.137015-2-duge1256@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBG4avIrA04kSr0KuIiJr91BDUkaVHEu
+ 5u2y2/x3kkRQRDpWZwU8JEo25rBZUF2MusLSlw26Uo3rLnOhPHGqcGkhHCohMUrtO1oH8xcWUc
+ 59QGj7L9t1/8d38MMm74vuq4b9spqPngAAAA=
+X-Change-ID: 20261213-ideapad-battery-temp-e77fc51110cd
+To: Mark Pearson <mpearson-lenovo@squebb.ca>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
+ Ike Panhc <ikepanhc@gmail.com>, Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Sourajyoti Basak <wiz28@protonmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1025;
+ i=wiz28@protonmail.com; h=from:subject:message-id;
+ bh=4u25OlVwT6qvZsIGC8VviRTfJv2EeYmUsw7SF1qVaw4=;
+ b=owEBbQKS/ZANAwAKAVFIHiywO/RaAcsmYgBrHtrk23JTTGXLOZ/S3XXiEW62P/m/96ib+2iBI
+ mQa2DHboG+JAjMEAAEKAB0WIQQgHAwNVCJBw6uKChlRSB4ssDv0WgUCax7a5AAKCRBRSB4ssDv0
+ Wo7cD/9mvc1M+xaH5aLuwbZt5GT2TMKWxJu+T07BDbWzfS6WZVgf50/TcbnMyitoIn4xsctLrmC
+ JZyNw2kmfVbha9FAVRk0waVFhYYHuXJZuozvXktJOdkGEN2V4mriUQyCbAMkhK3p6F8FYKo2y6r
+ oesVK1SRsETPIf85HZWXCQC8a0CYcrGQrfDgSKUUVCavsJNnnBXGo3fFJFfee46SW6zjGM4jsGF
+ IdIOBWHLsvlptDBxW+AEDrALfjYOxS7BUX/mlmiQ8GzF9u2lcXbT7YFx7LVwHLZMv/mjkYxTl2B
+ W0Tf15qwJjd3DPxHRMc16h4ZRnb506f40vxB5P0fEPFeVAbAcbt8W8MT//n/L2XZtTiFozbqzA/
+ 1Dtt+rDWb4e6kKsmEFEZnvO7h9Qfh+fw1piaSEpcdTaDl2L9P29I982DLREA5SXpDTFtlgARUiX
+ uJKWDO+0EYw1aho69SRQiNg8FNRhyLF8us+amCPSdWTmdInRcsa4RUfXOSaIAfaHJAK8G/M00k0
+ QQNAcWkm+lS9/p/q2jPdCCB8CxqcxGU/h8JspRq6G+vaU3VWsflJcsYXbKBvdY4JMNm156YTByf
+ lYnFBgxW6Sf4no7zS36jV/0b6Pr7ieDMpbEnpKnWQ/znUNeXVifX6mSFo5q0FjTARTflKwuwXTN
+ tqKF15a122clC0A==
+X-Developer-Key: i=wiz28@protonmail.com; a=openpgp;
+ fpr=201C0C0D542241C3AB8A0A1951481E2CB03BF45A
+X-Endpoint-Received: by B4 Relay for wiz28@protonmail.com/default with
+ auth_id=1862
+X-Original-From: Sourajyoti Basak <wiz28@protonmail.com>
+Reply-To: wiz28@protonmail.com
 
-On 4/12/26 15:23, Jiayu Du wrote:
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - clock-names
-> +  - interrupts
-> +  - resets
-> +  - nvmem-cells
-> +  - nvmem-cell-names
-> +  - "#thermal-sensor-cells"
+The GSBI ACPI method on some IdeaPads reports battery details which the
+ACPI battery driver does not show. This series exposes the temperature
+and the manufacture date through a power supply extension.
 
-There is a bit of a mismatch across the series regarding interrupt
-handling: the binding marks "interrupts" as required and the dtsi wires
-up IRQ 61, yet the driver never requests an IRQ and the Kconfig help
-text explicitly notes that threshold interrupts are not supported.
+I added a second extension instead of adding variants of the existing
+charge_types ones because the two depend on different ACPI methods. I am
+happy to change this if you prefer a single extension.
 
-Could you clarify the intended approach here? If hardware threshold
-interrupts are only planned for the future (or not going to be used),
-"interrupts" should probably be dropped from the required list or left
-as an optional property if the hardware line is genuinely present and
-you want to describe the hardware completely in the DT.
+Tested on a Lenovo IdeaPad 3 15ALC6 (82KU) with the pdx86 for-next
+branch.
 
--- 
+Signed-off-by: Sourajyoti Basak <wiz28@protonmail.com>
+---
+Sourajyoti Basak (2):
+      platform/x86: ideapad-laptop: Add battery temperature reporting
+      platform/x86: ideapad-laptop: Add battery manufacture date
+
+ drivers/platform/x86/lenovo/ideapad-laptop.c | 179 +++++++++++++++++++++++++--
+ 1 file changed, 168 insertions(+), 11 deletions(-)
+---
+base-commit: 651456dcd86b1c066076ab895490e8557e2dcf9e
+change-id: 20261213-ideapad-battery-temp-e77fc51110cd
+
 Best regards,
-Iker Pedrosa
+--  
+Sourajyoti Basak <wiz28@protonmail.com>
+
+
