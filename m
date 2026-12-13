@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150826;
-	b=F0hLRw+y8yjkwgZYSa/Si7rhFgReR+0P+lt4SSvtWwIRQJYX4eI9bW9I6NCT+IMI7epO
-	 JShu1Ko7i7M76sP1fZmFpsTruzgHqvM+rJKnoG7fsSb08yuLiIClm4OUEmCUFVYRrhuKy
-	 fgU6DYVkV2sAcSV2JwhKZpaZUN1AsNtr5/KYIjIiK5pCbMpryvkzggnMv2C7fVmkTgnnL
-	 MxxMv5wAhCSmzrK90TuIxdfhaPzGUVbA9Gv0W8tGMlsIvVrdi746JSQjeY1ao7mCYmOV2
-	 BB4BqwUXJ1zaCwlcOgKXICTQey6VU92fEPLJVp+EAYRO/F5r/OGUjgiC/qvI/mdjRBg==
+	t=1797150816;
+	b=uipUH16/a9AH+/tomqqgt5M0IN502Q8ZhmdzyITz07wE2mXVVcHYGWF9g6NVpbJrpiTZ
+	 xRBNeRntVkI8Onl6AEQ+z8rmprWPP+qO0QcHKL4diWTJMJZ4Oyr8mxUQsgoo5J8T2XLyI
+	 qTfd5hk8rC+GAm4T1i6IvgYAkJMrrxMHxiAJ6B4NdkPA5Tzdhz5b5/RUgxnj+wxS1V2bU
+	 t+pUbq1Jl1fOOS7IWzQp9QHie99GyYMYM0Nq6Jv6HWdfH2gNZPm7tIUUWe3UA2tLJftQA
+	 et9JEe9xZzjKcXBbCFWhwyhVOuGu5Q2fDaJOeJijVRmOsO8G6f/E0B4bclBPfXw5+dw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150826;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150816;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3T1rlYLf0J3i4z5wk+F5mc04jtpuhvFt1w/lpIUR8TE=;
-	b=IEI7+Y1Y3lGqdGQGN3HnnWTjJiU2CTRRNcJ0hQAmZFPdV0+0uI/gNfBwe4z+3MjLilBe
-	 vJ3+oJVmDjxIpN0d0Fbjq/yyihyCfA6ALKYTgNvMBXgDwLsZwFegB6k7/qGcUXJ3vLKXl
-	 8BWIQTXsMDzMWbens3NLXjit0Ou0G0GLFfSmnVK2scq5yBZoD9/Z9hoOUug373zU4WstZ
-	 BQTHKbqu5syOWOhc98TA/6tDNpKeWYHleVMGGys1pOhkTRF+7q5b2QdC5YMTvzh+04NvD
-	 sV+SpFje2XBpQyC6XgzspwMgRPdsTBEjmy9oggXah+DgEPsserWfvKlZOPM8JODA7xw==
+	bh=HxopceCNjhJoOg/YoXs9hwoTiXxz0zqG1HhPwM66mVI=;
+	b=zmvx4sAA9wOxwLiFAi7OTpVf48JLsOQbQD+6+1WnkmQkbFVRZ10hpZcFG7IdaUt8n0O8
+	 NX+49XEWkBIdR7qOCUB5/S7aL31wQ3ElMayBtEdODD0K/lboGm9HNiT3MvK4Lhk9WzRt+
+	 xW8EB3MqKUXrzJmDj2wq3+GBr1HJugZmPz/pvYVnwA81hj4PRtiTKHKHrrWkKUm5ignbk
+	 YjuYjwQEK/wrNZRP95zNHouP88U4fC70E9oIc7WyMhx40PuRbh7cRa7wnRPD4AOg7uhjd
+	 ZqqVdqfOaa1jOUx7rwNZZ+ItNj9+BMxg5Cr70xnzvq4nSnCseGjRpKjl42eC7gGHpFw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hcx2Rq7C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWMDD2w9;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B065606B57C;
-	Sun, 13 Dec 2026 08:33:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A94606A680;
+	Sun, 13 Dec 2026 08:33:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hcx2Rq7C
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWMDD2w9
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150825;
-	b=YPgLmproV3vyPGuyUDpkFhp1c5Vg3OA+p+X5cDLoMqMjkmuy+NFih6OCsgKmAw4953Oc
-	 ji3aHTP/Y+VRF7DT1OmztELOBA/TFqaBfJ81Nf7jCGhpccQl5uHkNVvKlJizDW7CiSyaN
-	 N23wRHHCrgdQcbfbnBx/Ow3PoExvwfOu3sGMSPdUm7pFewkdyADTe33NjUH29oTUTvEKk
-	 bgFbJ7oYplcGCryVu4Css8DIYMZE6YCcbGX6igDjEm1NmPx8fNdSNGKNFLUAtS1u9PUuj
-	 ZV0Tvdhz67AbGhyuG+95lQWrncFzhewmoRB0OrOVLaNcdNhs+OmH2gn0CMMQV3FA95A==
+	t=1797150816;
+	b=xt9JrXnlXGOAH79FewFpca8uNGvFKznZL5MjB9edYsRJ21qxU73eGNr2aswv+1bmyCYR
+	 O3vpduV9nhkuGkyscnPTFXCy6l4ydOzQfeVb/FZTnEHfGEwec2qNbbOwLWg9v4D5dnTpQ
+	 RjTJd6LXdPQL+Hm12bMxvOFd/YBAky6Ls00OeUEwf8E/4hDJU4cd+0eyj/jCtT7VChiXA
+	 Rp1koonZDzRpiDGnygSyXrLZDc9BUGdgJz9OXjE5wETl21jmpo3Ml9c8W7ZzrhBz6q/V/
+	 kWju+EZjU5kB4qe+lV0RJMXiF9QB2KlbyxPmvU0XgJUVJIQZvw+wwRHR8LV+dSim9ug==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150825;
+	c=relaxed/relaxed; t=1797150816;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3T1rlYLf0J3i4z5wk+F5mc04jtpuhvFt1w/lpIUR8TE=;
-	b=nw8XFLEwVUd434YzVj3O+SCxpp8DDDdzcHmg1G24A1V03TvyUUeaH/CkSK5gzAiy9WPz
-	 aHMfNxj63+/Ma3G5VucfU7pWyI21zwkvDwPkFL/pevgytMINJ+Oo8LTvjsePmNDppsnGp
-	 +J6BPLPhDyG0l7qi3B0ZiUDrljyeZvwc8RY3r6S7cUlbvxkq8jehgrvZrkn+zm/8yewVM
-	 UbLdf0/UKjlL6lCDcG5lPL9eYfSozgupAaN+/CJii67RnJcsibQzvO4mkyk2GRQRi9ctA
-	 F0U1c1DF8fqCs+pjgVl1IvhvinRXyNy+hAu700S2leZF6SwqJqTivwmPSXwVlXImwgw==
+	bh=HxopceCNjhJoOg/YoXs9hwoTiXxz0zqG1HhPwM66mVI=;
+	b=RVMZTc1Y9zpjEdkucHdMjKbgNtI3YjXnyQu8BODAtgX0vKWvjzFtarzjghEgqxyJQBLr
+	 PmZNu81JY2CBh1gwzGURu/A/ZoTv4/xc5RMbZnacN6zgl3QaX12Cs7NlSPefMPwtS0T+8
+	 VIybl1B+s7TiBEeTszmwBx8eAUkW++FqUeW8GrhthoBhKU/oRPfV5+sIs4V5+98viJpqc
+	 VEcY0AGi0cUbenkRsMbWi+Zp1VVihGBiPYXHoIOcX0i5VPPp0u+Qm/HtFbW6sKDaJXUGa
+	 abBs8V4WeselSjmZ9C4XblVXmxvcG9qjYJkKhgyqosrge+Il02Ec88YlscKAVyMIKdA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1DEB01F01573;
-	Sun, 13 Dec 2026 08:33:45 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1731B1F0157F;
+	Sun, 13 Dec 2026 08:33:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150825;
-	bh=3T1rlYLf0J3i4z5wk+F5mc04jtpuhvFt1w/lpIUR8TE=;
+	s=k20260515; t=1797150816;
+	bh=HxopceCNjhJoOg/YoXs9hwoTiXxz0zqG1HhPwM66mVI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Hcx2Rq7CWXp4jSfJAtJYXaj9aT0g4hp2n4goNKFM3L4jNV0I8KjgyC5iPvWgrOdjU
-	 O5iS3K1Kdd+brI7ljpu7E22egQ14Pn+CPy9hdThy2SNGbehXdKRy8+Y82iiwYkRTMP
-	 4AHbjxkx2YFNXze2rfSDjZsbuLeCYNWHwHK29IqzCy2DSx8/0ZAwjVRMFge0MJ57tT
-	 c0vUQRk4v0RtUAhIDYhFOzBuB9HMZMZqxVch/Ij7RQzeNkl8otWQXrU7vJvI1RBNfq
-	 JG7UA/Es/K7cvXHIO1ru58wuc31L5ggj34R6M6BlJIFqgnawAatXC5WLwXvCN+s5PF
-	 SCv9jxHWnO+5g==
+	b=CWMDD2w9lbXoavwSME7H0phpVTMcR2wWsbQZ9O7W9bB6prL/S9Sl5nXGItfgQGyZe
+	 xHN2IL3qAooBkiHms4gf+1lUrnfG01BNuzgRSByJhOmO49sUgnia4BdhJFJjiIlMEc
+	 8Xnylknb5pPGAjQjE3kHVIaEnZPL+07O51Q+CvgpmQOmaVC1OX8/qDLmlVNkcVWmG6
+	 9GHU4I5a2BMOvz2GvPnHTbSzCWF8LdruHbgR12aRoDH9qcXFZVynL+W4RMXghJWbc+
+	 cPuKJooIxykt69vo89Zzitp/asuNFhf7CIZq4571R9T9Sh50bNQIulanolA1Sq2/SP
+	 FPdOrMtyRcRmA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9F08B532DE;
-	Sun, 13 Dec 2026 08:33:44 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 982DC532C6;
+	Sun, 13 Dec 2026 08:33:34 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:03:43 +0530
-Subject: [PATCH 1/6] dt-bindings: power: mediatek: Add MT6983 power
- controller
+Date: Sun, 13 Dec 2026 14:03:33 +0530
+Subject: [PATCH 2/3] pinctrl: mediatek: eint: Size the instance tables by
+ the highest index
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,25 +84,25 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-pmdomain-v1-1-325880e0685d@yahoo.com>
-References: <20261213-aries-pmdomain-v1-0-325880e0685d@yahoo.com>
-In-Reply-To: <20261213-aries-pmdomain-v1-0-325880e0685d@yahoo.com>
-To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+Message-Id: <20261213-aries-pinctrl-v1-2-1fa6a7131699@yahoo.com>
+References: <20261213-aries-pinctrl-v1-0-1fa6a7131699@yahoo.com>
+In-Reply-To: <20261213-aries-pinctrl-v1-0-1fa6a7131699@yahoo.com>
+To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Ulf Hansson <ulfh@kernel.org>
-Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, 
+ Alexander Letuchiy <asalde.le1@gmail.com>, Sean Wang <sean.wang@kernel.org>
+Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org, 
- phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+ linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150822; l=4470;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150811; l=1418;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=iPVNUyt2QFrZnHlKFL83VyHUBHx2Z4NcyJ7QanYlHOM=;
- b=V4IuC54psCIn+IhEBHNQcpQREFObGaQ3kTXgVI/gxv5WtLH0fr0yusWlqBlUfuS+eefgDsRs8
- FkMBIrP142EA6hAvLMEz6IiHXR/82I0wlRH4d55QUrRPh/MV8TQwtMZ
+ bh=c6ovbZRRW+/AAYDjfkDsw03l1pZ1t67hPZDfsDQa06g=;
+ b=NNCpo73lsjl1okP+eOYeHVcLitL6xYmx9hO3qkUkvWZjfni8qAgcForL0EqiAsLvtaQaa8X/m
+ k3ZolKETLBnCP8KdQlQrNanlpzhgc0UeVYxCfxHSVk4FqnP1Lg6ap6g
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -113,114 +113,39 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add the MT6983 (Dimensity 9000) SCPSYS syscon and its power controller,
-and the indices of the power domains currently described: modem,
-connectivity, the multimedia infrastructure, the two display domains,
-the audio DSP infrastructure and audio, the VCP multimedia processor,
-camera, and the two video decoder and two video encoder domains.
+mtk_eint_do_init() sizes the per-instance pin tables by counting the pins
+of each EINT instance. That assumes the indices within an instance are
+contiguous, which they are not on the MT6983: its instance 4 has eleven
+pins, with indices up to 17. The pin_list entries of the highest indices
+are then written past the end of their table.
 
-The power controller uses the bus protection registers of INFRACFG_AO,
-and those of VLPCFG for the VCP, audio DSP infrastructure and audio
-domains. VLPCFG is a plain syscon
-without a driver, so referencing it from access-controllers makes
-fw_devlink defer the power controller, and with it every consumer of a
-power domain, until the deferred probe timeout. Take it through a
-separate mediatek,vlpcfg phandle instead, which only MT6983 allows.
+Size each table by the highest index used in the instance instead. Nothing
+changes on the SoCs whose indices are contiguous.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- .../bindings/mfd/mediatek,mt8195-scpsys.yaml       |  1 +
- .../bindings/power/mediatek,power-controller.yaml  | 22 ++++++++++++++++++++++
- include/dt-bindings/power/mediatek,mt6983-power.h  | 22 ++++++++++++++++++++++
- 3 files changed, 45 insertions(+)
+ drivers/pinctrl/mediatek/mtk-eint.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml b/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml
-index 9f073d0c28ef..8bb8ffc4ecee 100644
---- a/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml
-+++ b/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml
-@@ -21,6 +21,7 @@ properties:
-       - enum:
-           - mediatek,mt6795-scpsys
-           - mediatek,mt6893-scpsys
-+          - mediatek,mt6983-scpsys
-           - mediatek,mt8167-scpsys
-           - mediatek,mt8173-scpsys
-           - mediatek,mt8183-scpsys
-diff --git a/Documentation/devicetree/bindings/power/mediatek,power-controller.yaml b/Documentation/devicetree/bindings/power/mediatek,power-controller.yaml
-index d03e4a925163..cc07d6ad4e1f 100644
---- a/Documentation/devicetree/bindings/power/mediatek,power-controller.yaml
-+++ b/Documentation/devicetree/bindings/power/mediatek,power-controller.yaml
-@@ -27,6 +27,7 @@ properties:
-       - mediatek,mt6795-power-controller
-       - mediatek,mt6858-power-controller
-       - mediatek,mt6893-power-controller
-+      - mediatek,mt6983-power-controller
-       - mediatek,mt8167-power-controller
-       - mediatek,mt8173-power-controller
-       - mediatek,mt8183-power-controller
-@@ -59,6 +60,10 @@ properties:
-     minItems: 1
-     maxItems: 6
- 
-+  mediatek,vlpcfg:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description: The passive VLPCFG syscon contains the VCP bus protection registers.
-+
- patternProperties:
-   "^power-domain@[0-9a-f]+$":
-     $ref: "#/$defs/power-domain-node"
-@@ -175,6 +180,23 @@ allOf:
-             - description: handle to IPE_SUB0 register block
-             - description: handle to VLPCFG register block
- 
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - mediatek,mt6983-power-controller
-+    then:
-+      properties:
-+        access-controllers:
-+          minItems: 1
-+          items:
-+            - description: handle to INFRACFG_AO register block
-+            - description: handle to VLPCFG register block
-+    else:
-+      properties:
-+        mediatek,vlpcfg: false
-+
-   - if:
-       properties:
-         compatible:
-diff --git a/include/dt-bindings/power/mediatek,mt6983-power.h b/include/dt-bindings/power/mediatek,mt6983-power.h
-new file mode 100644
-index 000000000000..4c4b39303cc2
---- /dev/null
-+++ b/include/dt-bindings/power/mediatek,mt6983-power.h
-@@ -0,0 +1,22 @@
-+/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
-+
-+#ifndef _DT_BINDINGS_POWER_MT6983_POWER_H
-+#define _DT_BINDINGS_POWER_MT6983_POWER_H
-+
-+/* SPM */
-+#define MT6983_POWER_DOMAIN_MD1			0
-+#define MT6983_POWER_DOMAIN_CONN		1
-+#define MT6983_POWER_DOMAIN_MM_INFRA		3
-+#define MT6983_POWER_DOMAIN_ADSP_INFRA		5
-+#define MT6983_POWER_DOMAIN_MM_PROC_DORMANT	6
-+#define MT6983_POWER_DOMAIN_DIS0		8
-+#define MT6983_POWER_DOMAIN_DIS1		9
-+#define MT6983_POWER_DOMAIN_CAM_VCORE		10
-+#define MT6983_POWER_DOMAIN_AUDIO		13
-+#define MT6983_POWER_DOMAIN_VDE0		15
-+#define MT6983_POWER_DOMAIN_VEN0		16
-+#define MT6983_POWER_DOMAIN_VDE1		18
-+#define MT6983_POWER_DOMAIN_VEN1		19
-+#define MT6983_POWER_DOMAIN_CAM_MAIN		21
-+
-+#endif /* _DT_BINDINGS_POWER_MT6983_POWER_H */
+diff --git a/drivers/pinctrl/mediatek/mtk-eint.c b/drivers/pinctrl/mediatek/mtk-eint.c
+index 1ee1ec309f38..18a9f3796ae9 100644
+--- a/drivers/pinctrl/mediatek/mtk-eint.c
++++ b/drivers/pinctrl/mediatek/mtk-eint.c
+@@ -557,7 +557,13 @@ int mtk_eint_do_init(struct mtk_eint *eint, struct mtk_eint_pin *eint_pin)
+ 			inst = eint->pins[i].instance;
+ 			if (inst >= eint->nbase)
+ 				continue;
+-			eint->base_pin_num[inst]++;
++			/*
++			 * The indices within an instance are not necessarily
++			 * contiguous, size the per-instance tables by the
++			 * highest one.
++			 */
++			eint->base_pin_num[inst] = max_t(u16, eint->base_pin_num[inst],
++							 eint->pins[i].index + 1);
+ 		}
+ 	} else {
+ 		size = eint->hw->ap_num * sizeof(struct mtk_eint_pin);
 
 -- 
 2.56.1
