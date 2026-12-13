@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797154795;
-	b=L4I8Rdfs1uj1V/qJl/yO0J292MgqkgGrPs9D1YMazonK/VyEu2KfSsbzHDgAyQR5foVM
-	 iTsbsE4GVnN/z0M6LDDteHxUqw918VOVclqs58otpn6ZpI7HdL0fC1Uwm50vUtvDC9gll
-	 QZHcCsgvR1yzA3SSJatiyI0GWlT8RFCXIDurWH6fqX74ktxhB/gVYy5n3HTvyewhBMX1X
-	 JNiyXSp7EtmVpG2v9mSgLH0MVlTQiWfrzPOPE+TiyHb3ZS5HiuSRrsszCuR8Tr1RgLGGg
-	 pyto+Nq4jY7ggK4vanmigsjOEuUaysqlF49s89IY2gDz91sHVCzOJb7nixCMmAyYjIw==
+	t=1797154797;
+	b=Cn2Inx+TSx4148zH+CCUXCucUGMfn6Wl1whwCz+7VZ3zP5Xh21fSDSF6/8oGJ8AplbrH
+	 jA2ZTEv1lmd4YsIKB0RcXl7NIAarchNKWrtntnqm6AgSwoAbFdIRAPdyCv5eG1WkF+97a
+	 o5jnoF4evJ0nIcridDGqV+xhQBME75652sgkzlhcKRdt76nB0BZ5npXlVF1pQkoXMznW2
+	 7q8uFWJV6bgfericztRonxinIzfVRvUJ1PZtUBYDMOk8/agcf+CEsgBfNzslSYIooY/nU
+	 tOg5RqKPuh5SzIdjXbVhk77mzWXJweIMOSlSmkRfBDzNz61j2xplRquwmSAa1MKBFOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797154795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797154797;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=i2z6WRgqDcjULDsMHX2gBnCagAK5iBwneBA3OzhdKfE=;
-	b=SuKQQEGMjcm5VrqybonnMknMIg6iSQU2LA83eZNmXl/UscEFW8XHF5MxoMsFeXXt4Zy4
-	 jPu/LJWlF00zR8PqhhNPIq+uAKFCD8AdUG/tKGfHZiBfw88U0tFajMrVRW0GX2SMkjYoc
-	 m7NKQWMP0rBC1XGLsw5hdNS/YMhdHUX/V5Se6Q5FDa6+RbARI18g4rkFqV4PGJWcrb7oR
-	 lP0wSx5EZ7osrKwIYmoHjrfKEFPrJpWtPUSJWUYmUjF+nuz4VvX4RuANAgKT3ETdY2Obg
-	 qM3XidzH/YlB2RJaTcafEFhzW7MHCVcsRRbRChx573C7MpzOZ3rAGDRyO87bB/IliBA==
+	bh=X30M6XtIb+Xzym/YYHNZ5T1sh1sQ9Fc+9fSgO/CoBCI=;
+	b=aeE3BZYCb6OLnKIJXNq6UXCmdTrq6PZXbh1Qqrqt6xa9HW4IsFLWcFMR1QYj3xisWTJc
+	 eZ1HkLGfTYpABhQJt80LoxaqgLLRysZDhiCRL3e6laTkhXOvyS0FpBURGNTh4QsWQPBD9
+	 Y6dVruwnMJOa2KnsK54pZUJHzGAB5K5E2pwFT2HopRMrkKPanYkKDNBPr5ZzmSKbKVwZC
+	 OX+/t78+Vujmex4rrZpO3lpx+a0cOZwyuURfzFUEcePSB0sQzgI6zv/m+ZDAZ1lhQMA4r
+	 btjgG//DoCUpWsWx7CttWC2bLyVmjOi5w+T3c9G5uaqmi86/5PvC/7Os79A/v83TvHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MIDAT2YZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JIl3YjEg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACB56606A32E
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 09:39:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEEB5606A32F
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 09:39:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MIDAT2YZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 594D41F01563;
-	Sun, 13 Dec 2026 09:39:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JIl3YjEg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2D951F01569;
+	Sun, 13 Dec 2026 09:39:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797154795;
-	bh=i2z6WRgqDcjULDsMHX2gBnCagAK5iBwneBA3OzhdKfE=;
+	s=k20260515; t=1797154797;
+	bh=X30M6XtIb+Xzym/YYHNZ5T1sh1sQ9Fc+9fSgO/CoBCI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=MIDAT2YZY1gto09LCYpmDcVprmACJ1j82f5OnTbL0HSSU30ZI9KLH6L8ktSmhoQVn
-	 3WvbZ5/9gXYlOqFKuniK69NZhdy3f6F1X5jUBFn+sJABc+QB+8eSBm6SqlxQIbltQY
-	 5XUBxdNGcTW8qpazEOFNq0ORrJzIeRbXaGc7fixr8wSu5cdWfj1B3T2UOWTwFKJMhh
-	 tSseFOSCCl/Ej0Ge7FwApECXsWzYiAjc0r0QK893iLXqUjN2bXl4KpJp8h1nwKg+gF
-	 opdNfHggue17gipClgdJ5Azq5Qx7y4RcXZKcO2DiA0PuLl8l1BkZKOEiv9xNWh06mt
-	 h8keOTUgEX+/g==
+	b=JIl3YjEgMa/yGgOLoXgfdd/Al6nU9TtYLnfBk70/GEjumOoAaJbTutbVxrTQwXWQa
+	 JI7jHHpi+009h+dKdUEI9pg9zlPEq6ieh+5Z254QWQN/iZYVNftdJDJ7DkvKdk1jVw
+	 L141Lo2VJia7rpl8otNY1qsXmSK31xuWZZDW/95xg+mbwteZPPooa0TnmoA3EqoHhO
+	 DKpBkcpv1FdQBmuTB7nazWy/4E/XYsC2Q5dwyTgAty+DAMDAKMMbDa9JyMafjrdIvR
+	 SOP8LImis+ma7mGqG8wIjQFLmvl0rxwTesqY2mLciL2+/sj3jZ89SMBJYPa9NW6fP7
+	 ANLB8Y0X3hgzg==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Sun, 13 Dec 2026 11:39:48 +0200
-Subject: [PATCH 1/2] userfaultfd: keep clean THPs clean in UFFDIO_MOVE
+Date: Sun, 13 Dec 2026 11:39:49 +0200
+Subject: [PATCH 2/2] userfaultfd: move write-protected holes like holes in
+ UFFDIO_MOVE
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-fixes-uffd-move-v1-1-41bf8de56e45@kernel.org>
+Message-Id: <20261213-fixes-uffd-move-v1-2-41bf8de56e45@kernel.org>
 References: <20261213-fixes-uffd-move-v1-0-41bf8de56e45@kernel.org>
 In-Reply-To: <20261213-fixes-uffd-move-v1-0-41bf8de56e45@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>, 
@@ -64,45 +65,41 @@ Cc: Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
  linux-mm@kvack.org, Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.16.1-dev
 
-Since commit 75cb1cca2c88 ("mm: userfaultfd: correct dirty flags set for
-both present and swap pte") UFFDIO_MOVE keeps the dirty bit of moved PTEs,
-but move_pages_huge_pmd() still marks every moved THP dirty. It follows a
-comment about mremap() that is not true: move_huge_pmd() keeps the PMD as
-is.
+With UFFD_FEATURE_WP_UNPOPULATED, UFFDIO_WRITEPROTECT puts uffd-wp markers
+into empty PTEs, and so does PAGEMAP_SCAN with WP_ASYNC.
 
-A THP is clean after MADV_FREE. If it is moved before anybody writes to it,
-the destination PMD becomes dirty and the THP is no longer lazyfree.
+move_pages_ptes() treats only pte_none() as a hole and fails on any other
+non-present entry that is not swap with -EFAULT.
 
-Reclaim then swaps the THP out or keeps it instead of discarding it, and
-smaps shows it as Private_Dirty rather than LazyFree.
+For example, moving a range that was write-protected while partly
+unpopulated fails with -EFAULT at the first unpopulated page, even with
+UFFDIO_MOVE_MODE_ALLOW_SRC_HOLES.
 
-Keep the dirty bit of the source PMD, like move_present_ptes() does for
-PTEs.
+A uffd-wp marker in an empty PTE has no data to move. Treat it like an
+empty PTE: skip it with UFFDIO_MOVE_MODE_ALLOW_SRC_HOLES and fail with
+-ENOENT without it.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/bug/linux-de372846-99e0-49f6-856e-afb1e25d81df
+Closes: https://sashiko.dev/bug/linux-5f33b673-0c7c-4b59-b85e-71d45e428896
 Fixes: adef440691ba ("userfaultfd: UFFDIO_MOVE uABI")
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- mm/huge_memory.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ mm/userfaultfd.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 15acb509d3e46..5c5201d590188 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -2983,8 +2983,9 @@ int move_pages_huge_pmd(struct mm_struct *mm, pmd_t *dst_pmd, pmd_t *src_pmd, pm
- 		src_folio->index = linear_anon_page_index(dst_vma, dst_addr);
- 
- 		_dst_pmd = folio_mk_pmd(src_folio, dst_vma->vm_page_prot);
--		/* Follow mremap() behavior and treat the entry dirty after the move */
--		_dst_pmd = pmd_mkwrite(pmd_mkdirty(_dst_pmd), dst_vma);
-+		if (pmd_dirty(src_pmdval))
-+			_dst_pmd = pmd_mkdirty(_dst_pmd);
-+		_dst_pmd = pmd_mkwrite(_dst_pmd, dst_vma);
- 		_dst_pmd = move_soft_dirty_pmd(_dst_pmd);
- 	} else {
- 		pmdp_huge_clear_flush(src_vma, src_addr, src_pmd);
+diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
+index d445749f97430..2a43d03371d09 100644
+--- a/mm/userfaultfd.c
++++ b/mm/userfaultfd.c
+@@ -1522,7 +1522,7 @@ static long move_pages_ptes(struct mm_struct *mm, pmd_t *dst_pmd, pmd_t *src_pmd
+ 	spin_lock(src_ptl);
+ 	orig_src_pte = ptep_get(src_pte);
+ 	spin_unlock(src_ptl);
+-	if (pte_none(orig_src_pte)) {
++	if (pte_none(orig_src_pte) || pte_is_uffd_wp_marker(orig_src_pte)) {
+ 		if (!(mode & UFFDIO_MOVE_MODE_ALLOW_SRC_HOLES))
+ 			ret = -ENOENT;
+ 		else /* nothing to do to move a hole */
 
 -- 
 2.53.0
