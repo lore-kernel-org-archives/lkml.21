@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797189452;
-	b=yfbIJjsGE785kw/FcZf4d66RYkbK5z6fbj9qCDnEyGTTocrTlovwq4rrKiTElyzkgU7B
-	 qY+wnV8ng2f4Rk3VUjm7bK/fUDhsKUsmpEyqgiKyQkxouLfax0JQ7PrRmre/l2ZhkPdV4
-	 L6CM4ckOqwWd/CH0PXa3dG8fTtKxYaKnkqtx5O8wdjufIg7eLx2LbIoZSaU18qIpmffLa
-	 393KeSNyYNW/8jEX3TKapcO48O0vpVFSrjCKwbBH91Wx9eJlAUlsOvnLOxzCysasjaHud
-	 nhGCeE0UBqKOYtLfRdAg2cP0jKxvjtHXdbh94TIrz+QrBpxoxHbTj1uv3ki3Supt/uw==
+	t=1797189464;
+	b=MjRfWQ4ftngiIRTlSGE1uiJFyj38IrvaALHeb5LrW5Gzs9TEYv94z8XcXccQzUJmmtf0
+	 XLF2qaU08cBjEH+8BjDn54h0Gc1l1bbEvuMB2QzT6BtDpo0SeMJnylAqggo5Bdsyf+QGY
+	 OjgHIBBkF0EEP3MvOAvShtr+GS5F/eI9cU94Es4O0MN9v8okk/BSxT/4iKouMk6ozaeBo
+	 TkP5rAEjbRNhysRv4ewI8H2BMGi9oZZBJCkeFT9VYsHjZWWndPs70C/kaC+pYwavvXKGn
+	 n7ohl9VgpJXIJZx5iwvn85kfOUbqaHCIv3ZLB6fIwABqOIOuho7mR6UbpmlRIqg16Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797189452;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797189464;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=fNYq7A+Py9jkWeJ1C9mc/LVaURPyx8tnwAocksxhI2k=;
-	b=S+aKEMh/oDEscmx/MUaooSYmNSm19ygb28mSgyrBYwG0dURNTGsQZlJGUccHNx8rAAGk
-	 iaWfr5odOjfAHPMtJ75DiwpyqdgEICybw2+BNEt8woRnAdpY9+MwReigZiDES6gva/MSO
-	 IxA66XOKvAUUadfSJlgP+aipSa10qo0P+J+j8B/1BplLNQVbJgnLhrqpgIZ9l+4eC/AEX
-	 ETMIyxP6LgsJ1Sy2xWhC1+tVKslqWBx7+oMOnEMgXfCbdZx7cLANOto1BLgBvj+Gi08vO
-	 D8PukFTdzNsJnu+C4gqaAoJJhKTEWQ/sty/QayO5WGrZECgtYWY4mxuLECGro6HlYXA==
+	bh=rICDKqhIv8o1CeF060U3KxkSf4Rfbtpq5vFTFt7j6qE=;
+	b=Rs8Fr+UZXoAhbHIyhVEEK43HUQkzzoO6sT2UvWhv/PvoVIKADDRtt520qXaKstsn+8jz
+	 wnNZu/2xdmYaTbZ4lmCIGYrAiNa8RgYZiwjDgqIn/0YBQdEoDVmrM92SK+rXMhFx2vd+E
+	 CmcWjwwnA6J/K6WnWjPdgUZ07jZsE5t6590ozLSZyn7ZgRzYY6WVptcCSyP/LghKaiBOo
+	 O/Nu9evdvev0leaZWumvGT0FwOtbjqa0v2vLhB9oRCaizR7pGxU/suhy6kkJE1xoWg+Lc
+	 2DR0T6gllapjKJBtNSbNisYiNbkcDFr2YkGrgKCXDxPxS0pl0ZUKWJ7yG3OWRlNnVUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jt1c7kp7;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TedRS8hM;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E8E1606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 19:17:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E8E1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEE2C606A32C
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 19:17:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEE2C606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jt1c7kp7
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5d5ea60f6so22480c88.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 11:17:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TedRS8hM
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3875618ad88so191106eec.3
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 11:17:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797189451; x=1797794251; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797189463; x=1797794263; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fNYq7A+Py9jkWeJ1C9mc/LVaURPyx8tnwAocksxhI2k=;
-        b=Jt1c7kp7XARrPndUNgxOr4tTp76KDcK2Hno0gEe5wsxCgXZ0Anq85QGpuPcNhtCiHd
-         +MvDZp6/YqdDyEJ4+BPWPU4tPoXT3BBOzNfo3j4Nftw15kqJL74Nz0O9+QNfZw4TTQX/
-         mpM5LHiU+SFfP2sLQ9WudApqoWJhPEGLw2/goWKaYVzneQVNyoP6Sb59/eYx3HtMBTuD
-         69gWNEYyGxkNi1kLKJcjEMogKjdul7xovgINaZOZRpbENk1vpcOY81JsDtoeQ8Ko2QHo
-         8GBFjXu03S6p/VGz4lhEGRLpq87+bBJdE6CHeCA0/d6xKWMCi+dlILTECSL2Bwmurrli
-         UNJg==
+        bh=rICDKqhIv8o1CeF060U3KxkSf4Rfbtpq5vFTFt7j6qE=;
+        b=TedRS8hMQTlBkiw8+kFBMT9sngQIB5R4Vh9OsVhUoO95kMY2OiEK9XYeutzt753B9h
+         iBf1NGYDTAKro9wDStKDY5hw6R+DZMNOdjSshpYmt4Ys7JbfAKPSZ7vN7RImS6Q0WkeB
+         SYcRSmE4rLr0B/vlFCdJU6S339I1yzSxQNqcjf224Xu2meUXpBQnBwR8kyqiipvIf+PN
+         mtHm2LEy9UW0lNgmkaApZvoHXfpO5DUDdRDEp21xWo37wv6IAUStpTKz8KCJEfdaRKvq
+         TezVxzw/QbOPAieXNTqATL1vyJ2B4kmP2nYO69ALcCJ0kRYK8Ra7GTSaKd/yNsLIqc60
+         v/xw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797189451; x=1797794251;
+        d=1e100.net; s=20260707; t=1797189463; x=1797794263;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fNYq7A+Py9jkWeJ1C9mc/LVaURPyx8tnwAocksxhI2k=;
-        b=xECQB7rEQSJM7lf++OdgwzQ6Q1hmo3jnCqXmL0EzSWrss+wrg6bkMPBFgrKj9amasu
-         MST/ZnPzEZ2vxKqYmyC7I3MAufrIPo1BjsGvSEJntafNeYsEjv3Q52v5DqCW+/Wraw8C
-         Z0VBvzg22Th0h/Wk1nrq6ZLVXMUD0joHTim8JVifnxKwiqS1Hb747dx5vwzJss8MgKZB
-         NxEWRiUeYGKuMPzhogvpa2Bnjo/o9MXwMdxbbHtq2TkusBWy3pfbY36tUdxFTWM3qyv4
-         XyHiZ+jKNBm+lryrKZiFAavlygOEMgmV3u7NNFToc+++jbk9I3obJJHTV5EhkPgxsABI
-         W4PA==
-X-Forwarded-Encrypted: i=1; AL+hErF2ER7bwHEnERmwM1gUl7P5iembKUbekzL3dj39xQIUce7XpBF9c+meJOy6Pnt1mragq/groNL+rCMPHyg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+G0p0bm5XI4C4VqXXYHVQ/u/oMaFcKQpHPJAZjQslI9OQleALZ
-	YnoHKaQbfiDVYZ40PtzhXCaQGOuVBmZirmLr1zM8/3Nd+7WMNikTMkCe
-X-Gm-Gg: AZFdTZcoE6ACufWfZMxRgdraXBr/Y0rSEfSg25PMnvWiQo3TcGD0BfEbQ6iqMu71xhn
-	nt2CLvg6SWZOtEyzo7MDF7iilYAhh3/5LNbWsUDyYu1T/2CnrtJbcqXWqYL8GV0oD0uJkHZ1kW1
-	d8VNyxAshnWVtZYLYttOcClMzW6pEq1obDyxblmzBGG8r0KvRBssB7skv7OIJ3esVXK+Q/c05mz
-	7wpReACgd4wOyFb5fqMjgVfVLMND/vKkaAkJt4AbagiJED1enZ4jYzhbfGozJqsBqADgpnHjauN
-	DM4J6KRB7n5ttXH1CnTSInQ2h+bjAUZqCHGttYKnAqO9FwARoTyb1T9zdqSeyz01zPnL1qmA3B2
-	sEgunf663Z3AS6LoD12lfiNOl6W+m56Mq3Kn2W2HxWbqaeaT2SKdXefp9KuZthxZjIwgmG65ZI8
-	6ObZ2cHPucIs5XIZ8r7TXek+ncvkVm+qW/yQQp/T7uW49O0grLlBVuD9Ho6UFi8Xds6+ik6pu87
-	dMlQ3EoMa2I5iUtuZujvaxtVflp69r6iB2FOHtS0KmRYZ0wP9dGMeAO8IC5PPLbkuxJTlnfxKOc
-	cMzyODzaEbiGEgybLc6dkOI6NvW7FOX52mBIUUN7Qw==
-X-Received: by 2002:a05:701a:cc90:20b0:1b6:2ee6:b65a with SMTP id a92af1059eb24-1b62ee6bc05mr3886166c88.1.1797189450494;
-        Sun, 13 Dec 2026 11:17:30 -0800 (PST)
+        bh=rICDKqhIv8o1CeF060U3KxkSf4Rfbtpq5vFTFt7j6qE=;
+        b=VsnI9Eiz0mlAEkIIJYTKe9elOG+iAcvP+SxSyNNmE2Iie8QD2SjWoE7szohA2E+G8I
+         YuKuCU94jSCWXryWEVG1VbEUbyS3kpYd52ZufJm1eEAujr4ewNbOiei+vYyrZxQe98X6
+         +f3P7zjaIUD2qmJ1wljr+NMFohtCyEoAtCVKsEJ0tcgfi7TR2DnVYzR5d/C6OnoCSr9c
+         SBuxRCxc6fEYiBSVqj5BG47HQaPMUXcx26i3RbvPFIHkgb4VUwHiyXBn8P0kvrFYvTgl
+         z8UtHE2/VVJsmdJHXOpWsOj1fkdrr5osZ5ppcTn5HXSIxhVVdu0VXZa+EMwWlbWRL0kJ
+         5NQA==
+X-Forwarded-Encrypted: i=1; AL+hErHX46N3nHLokg08hSLjoccQKWeySJXiCaR6qkGWYbu8vjQP1t+ZwBHCfsgAPxHREX++TzfwLCHrHci3qHE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEk3YdHicpLNa2xucoV/9NJDu/E/DkMfqt94nObvK3IkUxXVgL/
+	H9WZc/bxk9Ic04YNgmyTMzEd0XvCZVBbEgSD/+uL6wUxZGbrgHOOU4Ic
+X-Gm-Gg: AZFdTZe6nKi4t3bPCA2cvQm+l11CzckUhXj6OCyXl0WYMZ1iAKm3/ivKlcDaN0K8YNy
+	ga/RUOpmURJDLwYnDhK1KeLpQ/lhQLNImhP8ANTQHM+W+xEC6nY7RRqNfuxwMo2M0zhmf4fDbqh
+	yMq7ZJWMLAXsWA3jTYy8iCb7euGfobLxwNPZaX7fR1aYVZ8GfcQjjVqta/M+pltecz3yjEcUaKO
+	EfQDQ7HL8tUH1+ctkkpxJTM1SMNk6N0/jJAus6xhl4TJZ2NxlzjaH09WJ0q44ZL5QR0UesMdXaL
+	2TQXtIujLlHK/IpF7eFfOKCa8goU5b3JX8nUynGuCxlQdIG7yyA9rrpupGngLaWASCNro7nJG+4
+	7tdY+l6D45ltYq5uQ4hdH0cpUrcajSsgaQgcG83Wut0zVFX3BV/sDrU8a7IYiS85m0c6jCsMj7G
+	veX6I8epOCYxSHHLpyikgD/KHtiFiGALc55rp+xiThpoXFYyS3AuwWyTmCttX2i3PEAsuXMzQMp
+	zDc2X8LyjuWVIuRwU1GmThmpd7yy5E6hG33w1Z69AkGb99ZYLd7gQBrRZnLJRJgrmWl3vgacgAe
+	CiJzB1Dryf0LBcboP6/0OkmTt2qNXmHqXLKOu+UcbQ==
+X-Received: by 2002:a05:693c:a7d6:10b0:38a:3c9:cd18 with SMTP id 5a478bee46e88-38a03c9d106mr4693981eec.1.1797189462945;
+        Sun, 13 Dec 2026 11:17:42 -0800 (PST)
 Received: from [10.192.232.252] ([2409:40c2:5047:a832:160b:ae75:f668:e740])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f772f97asm22589134eec.28.2026.12.13.11.17.18
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f772f97asm22589134eec.28.2026.12.13.11.17.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 11:17:28 -0800 (PST)
+        Sun, 13 Dec 2026 11:17:42 -0800 (PST)
 From: Bhargav Joshi <j.bhargav.u@gmail.com>
-Date: Mon, 14 Dec 2026 00:45:46 +0530
-Subject: [PATCH v3 5/9] dt-bindings: arm: omap: document missing OMAP3,
- AM35, and OMAP5 boards
+Date: Mon, 14 Dec 2026 00:45:47 +0530
+Subject: [PATCH v3 6/9] dt-bindings: arm: omap: fix CompuLab SBC-T3517
+ compatible
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-ti-omap-dts-fix-v3-5-9d26a909f619@gmail.com>
+Message-Id: <20261214-ti-omap-dts-fix-v3-6-9d26a909f619@gmail.com>
 References: <20261214-ti-omap-dts-fix-v3-0-9d26a909f619@gmail.com>
 In-Reply-To: <20261214-ti-omap-dts-fix-v3-0-9d26a909f619@gmail.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -106,117 +106,54 @@ To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
 Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-omap@vger.kernel.org, Bhargav Joshi <j.bhargav.u@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797189380; l=3934;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797189380; l=1587;
  i=j.bhargav.u@gmail.com; h=from:subject:message-id;
- bh=3AY37YeKolp1nPARx7Cghnn1PtzAcL6f27+BgJrvLbM=;
- b=gZKt+QlH3CsGQcHGqRS2gScz+fxQgWDZxKHTRNvtFZ24ER3W3CyMWzsquvUl1n120WZCS0vKk
- hmgcSsdqu9BCaqFtCb/kQObSU96BU8mkUs3SFTAYVdzjQ9bTImsYs40
+ bh=d1LeYgrjn7SCfYbMlaXxAGzkjmtkWfJPrN+/8ordZVI=;
+ b=J1vv2OMHN4tUaSHjy8yS5FWsEY/kuPpTKhJvsBH7HtMIhmCd41azVzUUs2q+RmuWpdQZj0mR7
+ IthmnFpy4avDpQ6UYrRHWSVWmmft2tJ9gY6jXwPxbZVLnEERnuZHd7c
 X-Developer-Key: i=j.bhargav.u@gmail.com; a=ed25519;
  pk=IqNDwUZKECEA+n8wXctFLBbYL9NhFstZNbOznm/nX1k=
 
-Several in-tree OMAP3, AM3517, and OMAP5 devicetrees fail dtbs_check
-root node validation because their compatible tuples are missing or
-incomplete in omap.yaml.
-- Add missing "ti,omap3" const to the Gumstix Overo block.
-- Document the IGEP OMAP3630 boards.
-- Document CompuLab (SBC-T3530, SBC-T3730, CM-T3517, SBC-T54),
-  TechNexion TAO3530 and Incostartec LILLY-A83X based platforms.
+omap.yaml lists "compulab,omap3-sbc-t3517" as a plain AM35 board, but
+omap3-sbc-t3517.dts uses "compulab,omap3-sbc-t3517",
+"compulab,omap3-cm-t3517", "ti,am3517", "ti,omap3", so dtbs_check
+fails on it.
+
+Drop it from the AM35 list and give it its own entry with the CM-T3517
+fallback, like the existing SBC-T335 entry.
 
 Signed-off-by: Bhargav Joshi <j.bhargav.u@gmail.com>
 ---
- Documentation/devicetree/bindings/arm/ti/omap.yaml | 47 ++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
+ Documentation/devicetree/bindings/arm/ti/omap.yaml | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/Documentation/devicetree/bindings/arm/ti/omap.yaml b/Documentation/devicetree/bindings/arm/ti/omap.yaml
-index e0af554388669..0a6047f1f85b9 100644
+index 0a6047f1f85b9..86c68f118c5a8 100644
 --- a/Documentation/devicetree/bindings/arm/ti/omap.yaml
 +++ b/Documentation/devicetree/bindings/arm/ti/omap.yaml
-@@ -50,6 +50,24 @@ properties:
-           - const: ti,omap3430
-           - const: ti,omap3
- 
-+      - description: Compulab board variants based on TI OMAP3430
-+        items:
-+          - enum:
-+              - compulab,omap3-sbc-t3530
-+          - const: compulab,omap3-cm-t3530
-+          - const: ti,omap3430
-+          - const: ti,omap3
-+
-+      - description: TechNexion TAO3530 boards based on TI OMAP3430
-+        items:
-+          - enum:
-+              - headacoustics,omap3-ha
-+              - headacoustics,omap3-ha-lcd
-+              - technexion,omap3-thunder
-+          - const: technexion,omap3-tao3530
-+          - const: ti,omap3430
-+          - const: ti,omap3
-+
-       - description: Early BeagleBoard revisions A to B4 with a timer quirk
-         items:
-           - const: ti,omap3-beagle-ab4
-@@ -72,6 +90,7 @@ properties:
-           - enum:
-               - ti,omap3430
-               - ti,omap3630
-+          - const: ti,omap3
- 
-       - description: TI OMAP3630 SoC based platforms
-         items:
-@@ -79,6 +98,10 @@ properties:
-               - amazon,omap3-echo             # Amazon Echo (first generation)
-               - compulab,omap3-cm-t3730
-               - goldelico,gta04
-+              - isee,omap3-igep0020
-+              - isee,omap3-igep0020-rev-f
-+              - isee,omap3-igep0030
-+              - isee,omap3-igep0030-rev-g
-               - lg,omap3-sniper               # LG Optimus Black
-               - logicpd,dm3730-som-lv-devkit  # LogicPD Zoom DM3730 SOM-LV Development Kit
-               - logicpd,dm3730-torpedo-devkit # LogicPD Zoom DM3730 Torpedo + Wireless Development Kit
-@@ -91,10 +114,27 @@ properties:
-           - const: ti,omap3630
-           - const: ti,omap3
- 
-+      - description: Compulab board variants based on TI OMAP3630
-+        items:
-+          - enum:
-+              - compulab,omap3-sbc-t3730
-+          - const: compulab,omap3-cm-t3730
-+          - const: ti,omap3630
-+          - const: ti,omap3
-+
-+      - description: Incostartec board variants based on TI OMAP3630
-+        items:
-+          - enum:
-+              - incostartec,omap3-lilly-dbb056
-+          - const: incostartec,omap3-lilly-a83x
-+          - const: ti,omap3630
-+          - const: ti,omap3
-+
+@@ -133,7 +133,6 @@ properties:
        - description: TI AM35 SoC based platforms
          items:
            - enum:
-               - compulab,omap3-sbc-t3517 # CompuLab SBC-T3517 with CM-T3517
-+              - compulab,omap3-cm-t3517
+-              - compulab,omap3-sbc-t3517 # CompuLab SBC-T3517 with CM-T3517
+               - compulab,omap3-cm-t3517
                - teejet,mt_ventoux
                - ti,am3517-craneboard     # TI AM3517 CraneBoard (TMDSEVM3517)
-               - ti,am3517-evm            # TI AM3517 EVM (AM3517/05 TMDSEVM3517)
-@@ -241,6 +281,13 @@ properties:
-               - ti,omap5-uevm
-           - const: ti,omap5
+@@ -141,6 +140,14 @@ properties:
+           - const: ti,am3517
+           - const: ti,omap3
  
-+      - description: Compulab board variants based on TI OMAP5
++      - description: Compulab board variants based on TI AM35
 +        items:
 +          - enum:
-+              - compulab,omap5-sbc-t54
-+          - const: compulab,omap5-cm-t54
-+          - const: ti,omap5
++              - compulab,omap3-sbc-t3517
++          - const: compulab,omap3-cm-t3517
++          - const: ti,am3517
++          - const: ti,omap3
 +
- additionalProperties: true
- 
- ...
+       - description: TI AM33 based platform
+         items:
+           - enum:
 
 -- 
 2.56.1
