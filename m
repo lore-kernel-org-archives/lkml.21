@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797156282;
-	b=BrCb/6/hK4tEenZ84w969mkdc+cAJPZjfHEwxZsz2IIQpFvvEmxvrFpW/9LncJOTVe79
-	 nyPYTqPe2dhWdKfisvbxCDSrrHP/kqDNimgHsfB3bc6Nuk9ja5qcN+ivG65ZFVbVo4rsk
-	 WCM1hxxe//8LW42HBRXO59KJ/Fvcf+SHESWUqTy4EKufDGyrynmaq4i5AvmE79hC73DPP
-	 SY2BMix3AaJaWJmT+wuUqWJaZhf1lyoQS+uLxF4QIY59SrCSPg1eZtoh/N60r7oafr4ou
-	 K3JxOogkL/omw1noVYLdGUS0y1/bZPc4JWCLm7qg6GtdSNUnL6/B0ykbQdNn0NcHNhw==
+	t=1797156273;
+	b=yVhHopW2H/z4ZXyKgDdn09TfCTwrIua5+AQDtzaVT5e8G4AC8jM5tM7vQe1pX82zd9fq
+	 mfyK2VH3Yex4ybjb8bUBky7vaMOgH7uCHXZROOFREE9lCZeFi/r4ko9u7BCJmc0PraLjK
+	 khu5EKMo3DjQEh9rvJdgcgp59xd3pEOAvkI9idSzufc2kO34Hpy4yyzqrJaSsmiHOVc0h
+	 2MVCmKOv/RgdvlalNCVagX8hXzDfG3lSwpqAsQS+SUYgUcUIJ2yjFfEbxy/h5zipw2HuD
+	 uUcH/ldZ/srfg1F2ze3Ikk/oDnCsGXAIrvphhZZ+Hf3wkb5/KylN/o7hL4Y4MTfad3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797156282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797156273;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qMDpnnqRF+ht50YxV22f3zS0QiOXejjSt22GQIJcDZA=;
-	b=4Dzrux/+QjnR0YufIFwgJidSY30Jit4Q+ZOlzemmMjdaTNVNltKGh5U/QWJkbOXJxhxx
-	 Oq/ysDSSxqnn3rHQ7RScokDxaOztkJnH1o6PAO/PiE1yUr6/GiOm8aKg6sOaPH0e8vdRh
-	 z5n7HjR3mv6zPmTIXJGwDtQFl4lqu00r9jhq7u0YJ4YIMamnOMubdSm5ojw3LAhYUPcQH
-	 BzOBgowL6PGAurv6ymvl1vxYkUkaC72ilyh7g8f2iIMHJ9l3nz0I5Ypd/KJWjYs8rIXhA
-	 CYsbOwjGFMZth5gBdhpXxiLMJm9/jziIm3PEPav2wy3+WSbJLZWU2Atmj4Tc6kSTGSw==
+	bh=ySr+XkMUw9Rc4RC1DrO+6nXQAtEXJ3HjeUgD0tsjOfE=;
+	b=sSPrwUo1YK95lxVaXsIP4vxa2pQLeeCXYBQZi9K3K4KA3N2Hc7dmNouPqKu/j4iS420U
+	 4g3gzsJFx4mCHQ4+dlBhHmE1iJcXqkDCb2jWiNx7XzYbTuqDYG4kNPmJN8qL7FuBlsPQS
+	 27wrNc/HxVUjbtfxca4bTRrWUmp2b7mO+a0hXkX2q+JP33gpCIMyvl5zNbk8u49qJFfhL
+	 XFtlIAPyvL0RNeYzJs4F5lK3WZdrk40oZ7eWTaV4hGWhzT3r/478TYVH2rh5BpS0h2yza
+	 S3A4O4XnzzuvcCbWfGH752LzPG/V8fpe3ADM+O5tDYVDR/+WJOOJbvkEi5nY3h2Rf4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6782C60A2611
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 10:04:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6782C60A2611
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7781F606A684
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 10:04:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7781F606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so27726365e9.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 02:04:41 -0800 (PST)
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so1598351f8f.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 02:04:33 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797156280; x=1797761080;
+        d=1e100.net; s=20260707; t=1797156272; x=1797761072;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qMDpnnqRF+ht50YxV22f3zS0QiOXejjSt22GQIJcDZA=;
-        b=PlEzdj0h5tnkZR6cpJk6TLhB5WJRPdEqnawNgmQJ7Ar2kFbGPZZADEJET8oYpinmCx
-         R2SjiMKdeKlMA4OsiPr5n46wuEkKWktwvJ32c0JQhgxkkRftaahZmPe8+WxC1HdVJCA4
-         HJSBuIrbF23LkBnRHL7cOtR2oi0iVF7M7kLQz8Werd4OB3YNPbL/tSvkGRAKyiSfo9ai
-         jdsrpy63tVkfTFFYvsohGtAUdRigeUKAS1Vv+efnfgv3rR59xXmm+MV91cPHAmrTpfgc
-         IzyFDi/zfjedbaktLEqWHPCJoJxrlljWo5ccACBRAAbFdWjvmyxcKhVxEuq8boGL4xtb
-         b93A==
-X-Forwarded-Encrypted: i=1; AL+hErE2H4FbYQswVkFWFB3dz4dTZuW8aN2+j15hX0Wt5WL1VN5JaDRYbL0nU//BVaFvrI/MvQW+znDtTNdvp2I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z++r+psY9Ah3RreKX9BNjvxMb3zrfm5TAXEY2X7e+uJULfUhQjV
-	57yQiIq5VQcxqDQoAeebo+y2mBystcuxI+8+sCYuG/xZv7gv4LBLhEIj
-X-Gm-Gg: AZFdTZf/TA7+nDn2OkvL07b+QeEruNRYz94n/J7noAUlxX4hAna7JVtzlkJCeARQWTY
-	hnHPRjSfYXHY9qEdDV7lp4q2SMLyShY9pOrCmcEKke0Rjrsa8srgEo5UIvh4JHk4D6gtsCyon9Z
-	9xM+WfeswGNZMIxQxM5fHFQ92GI0emeql1qn9YgrSFbj3n5ydikM2tnaRgnZPDQho5hzNE23rzT
-	fSQ+JVgNKJUBo9juvGrb189Hvrqe7/wAlqzSUacF2DBEjamLISMfR26wFMBupkl0YRdX3cEzM15
-	ZoyC0uKmTHOTnYuQYGk9BXP++gnk5Uq9k47MUCGCw6x7J32FbnX6QzdUvU/0LitjItoYZZtwjDk
-	a0Yp3mGn7VmHcHn+2/qvHTD3h72qo0RRNjZe4YGA3H8KeMpe2IaxNFkiWqcPgJJ4Hx6Nn1BY9NA
-	beqr8A5gUyYyjCpJ+oAeDjSkVpJVB7MYrdWcr7Gr0Oq8fyhQK0JP800TT5tcwDPg4lQCcODyC+h
-	xA+8Zg+7vYhaf/Ae+cSGVYosPXDhnLu/cYzyh0rIIuYvp+ygnq0Skb2lHznRT8zjlSzpgyZKKSn
-	5haOFdwgMs1jMCNl12TlEttGXPOccuu483cE81RLbi5hsIstCrE1JdkHeQOxNYalKa2cHR91Je2
-	q0S5RTboG+520Yf91LphWRIeM27YUvVl3HgmWZd5H7EE/Cw==
-X-Received: by 2002:a05:600c:8b21:b0:4bb:6f41:39be with SMTP id 5b1f17b1804b1-4bc3688acf9mr63675855e9.15.1797156279743;
-        Sun, 13 Dec 2026 02:04:39 -0800 (PST)
+        bh=ySr+XkMUw9Rc4RC1DrO+6nXQAtEXJ3HjeUgD0tsjOfE=;
+        b=xMSjYtfBAKdUYN0Clc4VC5cXTH3PV/YXf5nE9KeoSy6F+rhqQVJ7m7R0psD8pJXbNI
+         KX77QTBkFPnQI8KUDkz2U4nMTQDG5gQ4Av0YGsxl7nj+7rH8bk4OxKj6JRsShRmEgWXD
+         SFPV1ezHRS4zZUAZx/v7sq+uvX0mwH9Qw58/sT+AjazfBoGQUSmrLCMpRhq5o8bhQ+Va
+         BPQgSrVxHxtN+QPvWKa7LmZCu02pMJO6B0VZsQSB3enfPGlj93ZEqF9tziJUnPXPLzg+
+         EmlbMVxh22pgJXYzUAwErS7gJkgXdcXSVKGV4tLeN27sHCAaP2xucKkk/mcBxu0u8lHr
+         fVXQ==
+X-Forwarded-Encrypted: i=1; AL+hErHzyDj1gC6ShcH7BrqgzFtR5zU1GIQp6iE84zHBesRYdwEqEZ7n1xwO25RDGzOCrDLC5OE+TFbL1EX6n8Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+D4z3k8WodqTxce6GWUhzsUfmVLBUWC39Q8b5D7DwNJ5H8SaWZ
+	D80zIcBrw5Qs4Vcfk1Uu4pf7QRts9btKWY86kJW/9NLMT3yuKCcAQgvp
+X-Gm-Gg: AZFdTZfXxTCnRWPxZdUNPpWPb6W1p0hGR2dyT0eyKr7+PYMt3uqB6Ixq2sQeuR+t9sb
+	3En7n0VRxR0LP65AFEAqeeaMmhhp3UKb2/oZ3vRrUArim7aeUMm+H8VUYfF5+kTPSAtT7woul6I
+	vg9tVybpXggEC/n6orvNFiWXKlQiMgCeif4sy73FPCZsLd890cgpEuJ71faCnwH8FfKLAJ83sHl
+	2odPTdcqpzHirTUQi4fVKZosLZYf8C7ngSmG3fGPqUmYUXl7yiHp09n1X+EPyWKfKlfCfyHZGgR
+	r0fz4sEvTkZkw7cnLP9joGWAx0Fg6G0UZ8nnz3TKP8EgX3mIJmdV3tE4YfNuD/OanWIkDs2EWNZ
+	g3zI9F3YhZfRkI836P6fN8oj8VA5rMOvHUfZk5eDdGcZ+kGvPsff5ZTYAA2CQwv7JidFn0nf3hl
+	eQ1nhD9qBXM8Hha2hLzdORLFjUyyiS1fzrruB2xTkOW8HFSAeOSvVu72Mjre/P3KjPVj0aIPGga
+	JhJL+toaKKg8oanD00hNrbTvZuWgRdrg4/bZoMxF9ChciydLx1QdPzhVlTqR/ACsPsUe6zRYfZT
+	qJdj0QW4nW1in6N7n1EW5FeUgTMRTHPOf9mspOV9IjaLlUyI09/i5KqAAA3ghIEeUbF1k5HIqoW
+	Fw5FpOEUSaVcu+HHEsgcVRaTSA3RRKOGUyMlO/UI6MpJa3A==
+X-Received: by 2002:a05:600c:1f8c:b0:4bc:155d:bf55 with SMTP id 5b1f17b1804b1-4bc368b7d77mr58768865e9.26.1797156271821;
+        Sun, 13 Dec 2026 02:04:31 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.38
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:04:39 -0800 (PST)
+        Sun, 13 Dec 2026 02:04:31 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Jerome Brunet <jbrunet@baylibre.com>,
@@ -95,9 +95,9 @@ Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org
-Subject: [RFC PATCH 13/22] dt-bindings: display: amlogic: add the T7 VPU and HDMI TX
-Date: Sun, 13 Dec 2026 10:04:12 +0000
-Message-ID: <20261213100421.907799-14-tanure@linux.com>
+Subject: [RFC PATCH 06/22] phy: amlogic: add the T7 HDMI TX PHY driver
+Date: Sun, 13 Dec 2026 10:04:05 +0000
+Message-ID: <20261213100421.907799-7-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
 References: <20261213100421.907799-1-tanure@linux.com>
@@ -112,223 +112,196 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The display of the Amlogic T7 has no binding. The existing
-amlogic,meson-vpu binding does not fit: the T7 HDMI transmitter is not
-the Synopsys one of the G12A, and the clocks, power domains and encoder
-routing differ.
+The T7 HDMI transmitter needs its PHY switched on before it sends TMDS
+data, and there is no driver for it. The PHY registers sit in the
+analog control block, next to the HDMI PLL registers.
 
-Document the VPU and the HDMI transmitter in one node. The transmitter
-has its own register blocks, so it could instead be a separate node
-linked by a graph port; this is still open.
-
-The secure firmware selects the video encoder that feeds the
-transmitter, so the node has a phandle to the secure monitor. The VPU
-secure bit is in the system controller.
+Add a PHY driver that switches the transmitter on and off. The register
+values are the ones the Amlogic vendor U-Boot uses for TMDS output up
+to 165 MHz.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- .../bindings/display/amlogic,t7-vpu-hdmi.yaml | 179 ++++++++++++++++++
- MAINTAINERS                                   |   1 +
- 2 files changed, 180 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/display/amlogic,t7-vpu-hdmi.yaml
+ drivers/phy/amlogic/Kconfig                |  14 +++
+ drivers/phy/amlogic/Makefile               |   1 +
+ drivers/phy/amlogic/phy-meson-t7-hdmi-tx.c | 132 +++++++++++++++++++++
+ 3 files changed, 147 insertions(+)
+ create mode 100644 drivers/phy/amlogic/phy-meson-t7-hdmi-tx.c
 
-diff --git a/Documentation/devicetree/bindings/display/amlogic,t7-vpu-hdmi.yaml b/Documentation/devicetree/bindings/display/amlogic,t7-vpu-hdmi.yaml
+diff --git a/drivers/phy/amlogic/Kconfig b/drivers/phy/amlogic/Kconfig
+index ce7ba3eb2a8e..a5bb4485d69c 100644
+--- a/drivers/phy/amlogic/Kconfig
++++ b/drivers/phy/amlogic/Kconfig
+@@ -12,6 +12,20 @@ config PHY_MESON8_HDMI_TX
+ 	  Meson8b and Meson8m2 SoCs.
+ 	  If unsure, say N.
+ 
++config PHY_MESON_T7_HDMI_TX
++	tristate "Amlogic T7 HDMI TX PHY driver"
++	depends on ARCH_MESON || COMPILE_TEST
++	depends on OF
++	select GENERIC_PHY
++	select REGMAP_MMIO
++	help
++	  Enable this to support the HDMI TX PHY found in the Amlogic T7
++	  SoC. The PHY drives the TMDS lines of the HDMI output, and the
++	  T7 display driver needs it to send a picture.
++	  To compile this driver as a module, choose M here: the module
++	  will be called phy-meson-t7-hdmi-tx.
++	  If unsure, say N.
++
+ config PHY_MESON8B_USB2
+ 	tristate "Meson8, Meson8b, Meson8m2 and GXBB USB2 PHY driver"
+ 	default ARCH_MESON
+diff --git a/drivers/phy/amlogic/Makefile b/drivers/phy/amlogic/Makefile
+index 91e3b9790c03..cade5cb44005 100644
+--- a/drivers/phy/amlogic/Makefile
++++ b/drivers/phy/amlogic/Makefile
+@@ -1,5 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ obj-$(CONFIG_PHY_MESON8_HDMI_TX)		+= phy-meson8-hdmi-tx.o
++obj-$(CONFIG_PHY_MESON_T7_HDMI_TX)		+= phy-meson-t7-hdmi-tx.o
+ obj-$(CONFIG_PHY_MESON8B_USB2)			+= phy-meson8b-usb2.o
+ obj-$(CONFIG_PHY_MESON_GXL_USB2)		+= phy-meson-gxl-usb2.o
+ obj-$(CONFIG_PHY_MESON_G12A_USB2)		+= phy-meson-g12a-usb2.o
+diff --git a/drivers/phy/amlogic/phy-meson-t7-hdmi-tx.c b/drivers/phy/amlogic/phy-meson-t7-hdmi-tx.c
 new file mode 100644
-index 000000000000..748614e7fa2a
+index 000000000000..687823adb97e
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/display/amlogic,t7-vpu-hdmi.yaml
-@@ -0,0 +1,179 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/display/amlogic,t7-vpu-hdmi.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/drivers/phy/amlogic/phy-meson-t7-hdmi-tx.c
+@@ -0,0 +1,132 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
 +
-+title: Amlogic T7 Video Processing Unit and HDMI transmitter
++#include <linux/bits.h>
++#include <linux/delay.h>
++#include <linux/mod_devicetable.h>
++#include <linux/module.h>
++#include <linux/phy/phy.h>
++#include <linux/platform_device.h>
++#include <linux/regmap.h>
 +
-+maintainers:
-+  - Lucas Tanure <tanure@linux.com>
++#define T7_HDMI_PHY_CTRL0		0x00
++#define T7_HDMI_PHY_CTRL0_ON		0x33eb4252
 +
-+description:
-+  The display path of the Amlogic T7 (A311D2) SoC. The Video Processing
-+  Unit (VPU) reads the OSD planes from memory, blends them and sends the
-+  picture through the ENCP video encoder to the HDMI transmitter. The
-+  secure firmware selects the video encoder that feeds the HDMI
-+  transmitter.
++#define T7_HDMI_PHY_CTRL1		0x04
++#define T7_HDMI_PHY_CTRL1_CFG		GENMASK(31, 16)
++#define T7_HDMI_PHY_CTRL1_CFG_ON	(0x0390 << 16)
++#define T7_HDMI_PHY_CTRL1_ENABLE	GENMASK(3, 1)
++#define T7_HDMI_PHY_CTRL1_SOFT_RESET	BIT(0)
 +
-+properties:
-+  compatible:
-+    const: amlogic,t7-vpu-hdmi
++#define T7_HDMI_PHY_CTRL3		0x0c
++#define T7_HDMI_PHY_CTRL3_ON		0x2ab0ff3b
 +
-+  reg:
-+    items:
-+      - description: VPU registers
-+      - description: HDMI transmitter top registers
-+      - description: HDMI transmitter core registers
++#define T7_HDMI_PHY_CTRL5		0x14
++#define T7_HDMI_PHY_CTRL5_ON		0x3
 +
-+  reg-names:
-+    items:
-+      - const: vpu
-+      - const: hdmitx_top
-+      - const: hdmitx_cor
++#define T7_HDMI_PHY_RESET_CYCLES	2
 +
-+  interrupts:
-+    items:
-+      - description: ENCP vsync
-+      - description: HDMI transmitter hot plug
++struct phy_meson_t7_hdmi_tx {
++	struct regmap *regmap;
++};
 +
-+  interrupt-names:
-+    items:
-+      - const: vsync
-+      - const: hpd
++static int phy_meson_t7_hdmi_tx_power_on(struct phy *phy)
++{
++	struct phy_meson_t7_hdmi_tx *priv = phy_get_drvdata(phy);
++	unsigned int i;
 +
-+  clocks:
-+    items:
-+      - description: VPU interrupt bus clock
-+      - description: HDMI transmitter APB clock
-+      - description: HDMI PLL, five times the pixel clock
-+      - description: VPU clock
-+      - description: VPU APB bus clock
-+      - description: HDMI transmitter system clock
-+      - description: HDMI transmitter PRIF clock
-+      - description: HDMI transmitter 200 MHz clock
-+      - description: HDMI transmitter audio clock
-+      - description: video clock, the pixel clock
-+      - description: ENCP video encoder clock
-+      - description: ENCL video encoder clock, which drives the encoder timing
-+      - description: HDMI transmitter pixel clock
-+      - description: HDMI transmitter front end clock
-+      - description: HDMI transmitter PNX clock
++	regmap_write(priv->regmap, T7_HDMI_PHY_CTRL0, 0);
++	regmap_write(priv->regmap, T7_HDMI_PHY_CTRL1, T7_HDMI_PHY_CTRL1_CFG_ON);
 +
-+  clock-names:
-+    items:
-+      - const: vpu_intr
-+      - const: hdmitx_apb
-+      - const: hdmi_pll
-+      - const: vpu
-+      - const: vapb
-+      - const: hdmitx_sys
-+      - const: hdmitx_prif
-+      - const: hdmitx_200m
-+      - const: hdmitx_aud
-+      - const: vclk
-+      - const: cts_encp
-+      - const: cts_encl
-+      - const: hdmi_tx
-+      - const: hdmi_tx_fe
-+      - const: hdmi_tx_pnx
++	for (i = 0; i < T7_HDMI_PHY_RESET_CYCLES; i++) {
++		regmap_write(priv->regmap, T7_HDMI_PHY_CTRL1,
++			     T7_HDMI_PHY_CTRL1_CFG_ON |
++			     T7_HDMI_PHY_CTRL1_ENABLE |
++			     T7_HDMI_PHY_CTRL1_SOFT_RESET);
++		usleep_range(2000, 2500);
++		regmap_write(priv->regmap, T7_HDMI_PHY_CTRL1,
++			     T7_HDMI_PHY_CTRL1_CFG_ON |
++			     T7_HDMI_PHY_CTRL1_ENABLE);
++		usleep_range(2000, 2500);
++	}
 +
-+  power-domains:
-+    items:
-+      - description: VPU and HDMI power domain
-+      - description: video input clock domain 1
-+      - description: video input clock domain 2
++	regmap_write(priv->regmap, T7_HDMI_PHY_CTRL5, T7_HDMI_PHY_CTRL5_ON);
++	regmap_write(priv->regmap, T7_HDMI_PHY_CTRL0, T7_HDMI_PHY_CTRL0_ON);
++	regmap_write(priv->regmap, T7_HDMI_PHY_CTRL3, T7_HDMI_PHY_CTRL3_ON);
 +
-+  power-domain-names:
-+    items:
-+      - const: vpu
-+      - const: vi_clk1
-+      - const: vi_clk2
++	return 0;
++}
 +
-+  phys:
-+    maxItems: 1
++static int phy_meson_t7_hdmi_tx_power_off(struct phy *phy)
++{
++	struct phy_meson_t7_hdmi_tx *priv = phy_get_drvdata(phy);
 +
-+  amlogic,secure-monitor:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description:
-+      Secure monitor that selects the video encoder of the HDMI
-+      transmitter.
++	regmap_write(priv->regmap, T7_HDMI_PHY_CTRL0, 0);
++	regmap_write(priv->regmap, T7_HDMI_PHY_CTRL3, 0);
++	regmap_write(priv->regmap, T7_HDMI_PHY_CTRL5, 0);
 +
-+  amlogic,sysctrl:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description:
-+      System controller, which holds the secure enable of the VPU video
-+      encoders.
++	return 0;
++}
 +
-+  "#sound-dai-cells":
-+    const: 0
++static const struct phy_ops phy_meson_t7_hdmi_tx_ops = {
++	.power_on	= phy_meson_t7_hdmi_tx_power_on,
++	.power_off	= phy_meson_t7_hdmi_tx_power_off,
++	.owner		= THIS_MODULE,
++};
 +
-+required:
-+  - compatible
-+  - reg
-+  - reg-names
-+  - interrupts
-+  - interrupt-names
-+  - clocks
-+  - clock-names
-+  - power-domains
-+  - power-domain-names
-+  - phys
-+  - amlogic,secure-monitor
-+  - amlogic,sysctrl
++static const struct regmap_config phy_meson_t7_hdmi_tx_regmap_config = {
++	.reg_bits = 32,
++	.val_bits = 32,
++	.reg_stride = 4,
++	.max_register = T7_HDMI_PHY_CTRL5,
++};
 +
-+allOf:
-+  - $ref: /schemas/sound/dai-common.yaml#
++static int phy_meson_t7_hdmi_tx_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct phy_meson_t7_hdmi_tx *priv;
++	struct phy_provider *provider;
++	void __iomem *base;
++	struct phy *phy;
 +
-+unevaluatedProperties: false
++	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
++	if (!priv)
++		return -ENOMEM;
 +
-+examples:
-+  - |
-+    #include <dt-bindings/clock/amlogic,t7-peripherals-clkc.h>
-+    #include <dt-bindings/clock/amlogic,t7-pll-clkc.h>
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/power/amlogic,t7-pwrc.h>
++	base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(base))
++		return PTR_ERR(base);
 +
-+    soc {
-+        #address-cells = <2>;
-+        #size-cells = <2>;
++	priv->regmap = devm_regmap_init_mmio(dev, base,
++					     &phy_meson_t7_hdmi_tx_regmap_config);
++	if (IS_ERR(priv->regmap))
++		return PTR_ERR(priv->regmap);
 +
-+        display@ff000000 {
-+            compatible = "amlogic,t7-vpu-hdmi";
-+            reg = <0x0 0xff000000 0x0 0x40000>,
-+                  <0x0 0xfe300000 0x0 0x100>,
-+                  <0x0 0xfe380000 0x0 0x1000>;
-+            reg-names = "vpu", "hdmitx_top", "hdmitx_cor";
-+            interrupts = <GIC_SPI 197 IRQ_TYPE_EDGE_RISING>,
-+                         <GIC_SPI 204 IRQ_TYPE_LEVEL_HIGH>;
-+            interrupt-names = "vsync", "hpd";
-+            clocks = <&clkc_periphs CLKID_SYS_VPU_INTR>,
-+                     <&clkc_periphs CLKID_SYS_HDMITX_APB>,
-+                     <&hdmi CLKID_HDMI_PLL>,
-+                     <&clkc_periphs CLKID_VPU>,
-+                     <&clkc_periphs CLKID_VAPB>,
-+                     <&clkc_periphs CLKID_HDMITX_SYS>,
-+                     <&clkc_periphs CLKID_HDMITX_PRIF>,
-+                     <&clkc_periphs CLKID_HDMITX_200M>,
-+                     <&clkc_periphs CLKID_HDMITX_AUD>,
-+                     <&clkc_periphs CLKID_VCLK>,
-+                     <&clkc_periphs CLKID_CTS_ENCP>,
-+                     <&clkc_periphs CLKID_CTS_ENCL>,
-+                     <&clkc_periphs CLKID_HDMITX_PIXEL>,
-+                     <&clkc_periphs CLKID_HDMITX_FE>,
-+                     <&clkc_periphs CLKID_HDMITX_PNX>;
-+            clock-names = "vpu_intr", "hdmitx_apb", "hdmi_pll", "vpu",
-+                          "vapb", "hdmitx_sys", "hdmitx_prif",
-+                          "hdmitx_200m", "hdmitx_aud", "vclk",
-+                          "cts_encp", "cts_encl", "hdmi_tx",
-+                          "hdmi_tx_fe", "hdmi_tx_pnx";
-+            power-domains = <&pwrc PWRC_T7_VPU_HDMI_ID>,
-+                            <&pwrc PWRC_T7_VI_CLK1_ID>,
-+                            <&pwrc PWRC_T7_VI_CLK2_ID>;
-+            power-domain-names = "vpu", "vi_clk1", "vi_clk2";
-+            phys = <&hdmi_tx_phy>;
-+            amlogic,secure-monitor = <&sm>;
-+            amlogic,sysctrl = <&sysctrl>;
-+            #sound-dai-cells = <0>;
-+        };
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index a6474e59d1e5..2e1279dc9eaf 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -9086,6 +9086,7 @@ W:	http://linux-meson.com/
- T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
- F:	Documentation/devicetree/bindings/display/amlogic,meson-dw-hdmi.yaml
- F:	Documentation/devicetree/bindings/display/amlogic,meson-vpu.yaml
-+F:	Documentation/devicetree/bindings/display/amlogic,t7-vpu-hdmi.yaml
- F:	Documentation/gpu/meson.rst
- F:	drivers/gpu/drm/ci/xfails/meson*
- F:	drivers/gpu/drm/meson/
++	phy = devm_phy_create(dev, dev->of_node, &phy_meson_t7_hdmi_tx_ops);
++	if (IS_ERR(phy))
++		return dev_err_probe(dev, PTR_ERR(phy), "failed to create PHY\n");
++
++	phy_set_drvdata(phy, priv);
++
++	provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
++
++	return PTR_ERR_OR_ZERO(provider);
++}
++
++static const struct of_device_id phy_meson_t7_hdmi_tx_of_match[] = {
++	{ .compatible = "amlogic,t7-hdmi-tx-phy" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, phy_meson_t7_hdmi_tx_of_match);
++
++static struct platform_driver phy_meson_t7_hdmi_tx_driver = {
++	.probe	= phy_meson_t7_hdmi_tx_probe,
++	.driver	= {
++		.name		= "phy-meson-t7-hdmi-tx",
++		.of_match_table	= phy_meson_t7_hdmi_tx_of_match,
++	},
++};
++module_platform_driver(phy_meson_t7_hdmi_tx_driver);
++
++MODULE_AUTHOR("Lucas Tanure <tanure@linux.com>");
++MODULE_DESCRIPTION("Amlogic T7 HDMI TX PHY driver");
++MODULE_LICENSE("GPL");
 -- 
 2.56.1
 
