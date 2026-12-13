@@ -1,78 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797167804;
-	b=ye2kGPQHEf5WS4xnGPcJN02WxDALzRlhGBK12O7YJFJEayM71HUfq5j5IfWGpOKNRvw5
-	 oSsKaHDN+jVz0rll6hvzbmarXUnqNolQHSDNi+8TT7rhd2c4OaSOX3P5xZlWI7LkEN7m7
-	 jV8qhx8aSDVq++/Grvaq4MwciDHGjNmYffNRxOC6k1w8/+LdyIKZmPWLzxzM3e/f+rkU7
-	 +o8HQb6ewCQfIxb0sixUV8Q2DYb9XKKORkpj/LCxyhAv9A87ySEO1fPeuDdGs96fD054j
-	 kTge57kT3TRYffPxDhJZ8AeN4S0ZnvsgRZXtTxHeX9WrkfumVDtg4hevt31KVryqDiQ==
+	t=1797168022;
+	b=0YFORUOZLI95TxKe0UaL7uksd9pE3GzHucGH8BjT5s1bfPfgscMhF721inh2bHFe07zX
+	 S2P/o3DTGpuNrpkWfFEqrcuQb35VWBChoW4KFdJJQ2V7f0FvMdkDneyJxLxndxkFSoQJF
+	 KZ+Ck4p5dK7IfO9F9/ikYOQDFTNGiUSxvYKZ7RMN3j3J1uOKj5A5mapSgccyRxa7uCX/G
+	 Z29rwlYnERuJDqNk4QWN2CsVan4c9/rgBXebABMciqadQ7d14O+UodistkZSEIJmG8f94
+	 nHf8/FURfTuHhUEg1QhXecC0mkvhqgPnQf6trQbvSI24dv7jTFhjn2AUI7S0zTwasqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797167804;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=+I/ng0tNl/TTmT5ze9M/zvqalIHoRkTuqB7ukFvD7ak=;
-	b=hiX7qe1nHOH74IJOLniyDPel8y8p3DZvlzsPKChUPblRqbhUQ/ta2wQYYueEwo0zMnix
-	 /CkYYV7qxpv3CTC6gE97axM3IbhG/1zHdZ+nj5QmMFlCOhxA8sdWHGgjkQHLzUAA4FD9Q
-	 HFrneI42rXxwT9Fu5ig4IQgQtP8rv1Z4Jq5oK3qHofVUogHJPt1OILkqR0k04BKI2FSAs
-	 GIMIw1za9wY2EEGqh6NESored3DNlE9IeoJ6TNYw8bcSQZtAOWG6pA8Bj5SW3UCvv0L+i
-	 vqYqiPBHmiT19IFJls972WrCpA8r8QYHWU9vZgM77wohci80Cn7lFQc5B+6VR40FsXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797168022;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=U3yjnk59WXGj2p07VzV09Tq9aL12Rw4QCG34TjiTcY4=;
+	b=fsxhnRYkG0yAPP9ZeYZXJp3S2uMERdUZFHEdfZMM9EvSby7aQFFgWi2rtAV+LWnyGTYf
+	 nVDQw9nhzdJi1x3g6OolKa1HyrxVLg88VHFKWi5HC4yHnWSYCFg7SwyoW29SIr2vN1JHS
+	 UQ/YMsgtAawmYwvXepe+YwUtho3lxP/dpDVJXOu+gh5VHY3DQ9jx5JgWbmH9xBrQsR6fs
+	 0oa4SmnY9gqLD1ZhAWcSCCWd/uUD83L2hUMIlFFsem5/Rw2BPTKpM+RkUvKpCQwxD/eqd
+	 VV9g+gXCEZiQOFIhbJgKCI7s8eQO0tZi8+IYTcqWFzOZFFCjVfoO+YRrW9Gpamyh2/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CFUAj8+x;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmzmrZ3I;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51E40606A327;
-	Sun, 13 Dec 2026 13:16:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51E40606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C935A606A31D;
+	Sun, 13 Dec 2026 13:20:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CFUAj8+x
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797167804; x=1828703804;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=+I/ng0tNl/TTmT5ze9M/zvqalIHoRkTuqB7ukFvD7ak=;
-  b=CFUAj8+xMu8aa9XJf4Vp9UWOiUze3hGWHQapzXs8pCzd3qvpjZZMzMG5
-   Oyp/pGUUTBboK6TRkGVKC5V9jbp5ZM2jmRnZzcK1Wi2J6GLl7Sws0sE9L
-   WadUqcIcZ82FlXTfiQE5anBEXmbOf/5UTWHGJxiOv5SWU8WCEhSimLwKv
-   QEqf/shjoofwCxbCWcYUff1XTK03ddnvafdwS3ju+m+R1D+9Vd7W4L+WC
-   Wz1EJcXfd09YqFPajzmLAHYdxIyrsaWhkUHeES2mw9e7LsEoo26wJ7mk6
-   92eFbaOoECJBgGgUbGZH+RNm7FpgVXe8C0RYVT7K9cyttLTo2B3OIGWC5
-   A==;
-X-CSE-ConnectionGUID: l8e1Hzx8SCy7Q09X9TIerA==
-X-CSE-MsgGUID: /f37YU9/RemZBVS2mGstKw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6117350"
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="6117350"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:16:43 -0800
-X-CSE-ConnectionGUID: naF5zZRyQoGdzs3bZCWIig==
-X-CSE-MsgGUID: YpzwwbaqQ++/lFONc44yiw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="16182546"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:16:39 -0800
-Date: Sun, 13 Dec 2026 15:16:37 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: gregkh@linuxfoundation.org, jirislaby@kernel.org, michal.simek@amd.com,
-	linux-serial@vger.kernel.org, kees+treewide@kernel.org,
-	soren.brinkmann@xilinx.com, jakub.turek@elsta.tech,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] serial: xilinx_uartps: register clk notifier after
- port setup
-Message-ID: <ax6atQ9dN2QESZ4h@ashevche-desk.local>
-References: <20261213-b118-v2-v2-1-d9883f7f5d4b@stu.pku.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmzmrZ3I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30FC21F01562;
+	Sun, 13 Dec 2026 13:20:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797168022;
+	bh=U3yjnk59WXGj2p07VzV09Tq9aL12Rw4QCG34TjiTcY4=;
+	h=From:To:Cc:Subject:Date;
+	b=TmzmrZ3Ix5VqbHHPyPRWYliYuDcPDwzoIKzgXzDsXgrdxB0xRpbJ2yJ/mP2Dtd738
+	 BG5azK7076x5hxscKvy4sJGkpd6G3XzvPQijINJ903fLS4HhIfk0BGRTcawLaXTVnx
+	 ySEjvnFJu1lV7dun7rtrPikOkGBqc+tVjhZanisoVSkMWEp3d9qiXQfdFxcgh22opa
+	 6+Z8j7hVz1Zn6GLl+5VnXsdslhahDuFJJHTsN18loZNfGREmRWnlmK9cuva41GqcLG
+	 bV++d2HNSQJbFdamTFNUyjg+2r4gAeyFRvc5miGDDkZSjJiqiGlxRqAnHOMyu30Mq4
+	 9amLKJqSnh1Kg==
+From: Miguel Ojeda <ojeda@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Miguel Ojeda <ojeda@kernel.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [GIT PULL] Rust fixes for 7.4 (5th)
+Date: Sun, 13 Dec 2026 14:20:11 +0100
+Message-ID: <20261213132011.11721-1-ojeda@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,34 +68,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213-b118-v2-v2-1-d9883f7f5d4b@stu.pku.edu.cn>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 13, 2026 at 04:21:17PM +0800, Yuanfu Xie wrote:
-> clk_notifier_register() can run the rate-change callback before
-> cdns_uart->port is assigned, so a clock change in that window
-> dereferences NULL in cdns_uart_clk_notifier_cb().  Register the notifier
-> after the port is set up.
+Hi Linus,
 
-...
+Please pull these fixes for Rust.
 
-> +#ifdef CONFIG_COMMON_CLK
-> +	cdns_uart_data->clk_rate_change_nb.notifier_call =
-> +			cdns_uart_clk_notifier_cb;
-> +	if (clk_notifier_register(cdns_uart_data->uartclk,
-> +				  &cdns_uart_data->clk_rate_change_nb))
-> +		dev_warn(&pdev->dev, "Unable to register clock notifier.\n");
-> +#endif
+They have been in linux-next for four rounds or more.
 
-Now this is done after uart_add_one_port(). It means that the user which
-changes the baud rate during this window may not get the correct baud rate
-settings. Please, test on HW this change before continuing.
+No conflicts expected.
 
--- 
-With Best Regards,
-Andy Shevchenko
+Thanks!
 
+Cheers,
+Miguel
 
+The following changes since commit fe6ff8d5d675c01793b9f051d16055dd4aa75244:
+
+  Linux 7.4-rc5 (2026-11-29 14:20:14 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/ojeda/linux.git tags/rust-fixes-7.4-5
+
+for you to fetch changes up to b37698770845296feb5be65ddf26fa002d4df0cf:
+
+  rust: Update my email in MAINTAINERS (2026-12-08 11:47:12 +0100)
+
+----------------------------------------------------------------
+Rust fixes for v7.4 (5th)
+
+Toolchain and infrastructure:
+
+ - Fix wrong field offsets in 'struct task_struct' with 'bindgen' 0.73.2
+   and 'CONFIG_SCHEDSTATS=n' by making 'struct sched_statistics' opaque.
+
+ - x86: fix build error in recursive Kbuild invocations (e.g. 'make
+   pacman-pkg') for RETPOLINE builds with Rust < 1.91.0 and the
+   experimental 'CONFIG_RUST_INLINE_HELPERS'. This also avoids
+   unnecessary rebuilds.
+
+'MAINTAINERS':
+
+ - Update Lyude's email address.
+
+----------------------------------------------------------------
+Lyude Paul (1):
+      rust: Update my email in MAINTAINERS
+
+Peder Bergan (1):
+      rust: bindgen: Preserve sched_statistics alignment
+
+Thomas Weißschuh (1):
+      x86/rust: avoid duplication of RETPOLINE_RUSTFLAGS in recursive kbuild
+
+ MAINTAINERS             | 4 ++--
+ arch/x86/Makefile       | 2 +-
+ rust/bindgen_parameters | 6 ++++++
+ 3 files changed, 9 insertions(+), 3 deletions(-)
