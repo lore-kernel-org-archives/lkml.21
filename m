@@ -1,80 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797170211;
-	b=e/3OAPBOWUgtTzmOJDzItjT/z91hgQS26VlGTOlkfUQVaNWqjjserXLJznIYmTznpRX8
-	 7GFzFvRSRMaYpbWOWsHspsMuJbJPNExWWLz11W3txW4GnUmk0aYFrAuGXElXFmhhOX/Qe
-	 P8NWsiqs5msEDXueFHUtKGuAsZOTIZQslf98ptSDMU+EgoJ4sWEv1Tf+RF9sdI6HoI26A
-	 ew+o4ThwUI8usfzxGZFN04adm2vofa9+AFNGUqIKmdQw6Yz0J/sqMIhmbzJywksiLb9Mt
-	 sMngSXym9oZiSfFtCM7c7P7WpEUSAbofmQ2Yp8TcHtCeYsRgvJxsJyhQJjwmflHsrzQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797170211;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=wm9tMLkCH6ovy7W+TLfcJ9jQ+ku1aG/z98dfBsC5liw=;
-	b=Wy0gng++gucTVMr3B3LsgMfGIwY6HG73rL/uvLhL3byKqXGV7Dy7FwFPKTZNC96P9g7N
-	 EvJJV/U9g2EgGHxZjhzAGD4Yjm2c+4f4mWqpmGYIMA3cW1esTbhJoUMYOKsR368x5aTCN
-	 WZeW+hyeNIllr2GhhDSkVLZVjwp+fc0jWP/8wJp1V5PXgO1q+JzrpU4xXMf5cET2NUDLO
-	 pK7vNkZmTfT95KY+U/abLr06IlfhavOZgVC3vh+ThquIgvTxNlGFb/gciriJoZzNwsQr3
-	 TYcoVlXFDVTpDBZwvl42A606SGWSZaUAJWkHTLkCFwZQj3qSY6EAL4iaa4+2pjAVuyQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dceOTM8c;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.218.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797170522;
+	b=yJRjQs8YJsFYN/SET7nEAttCO3oCBQqmDzV0GMEe/QSnx1t8d3GvcKNLlTnPJ6+nBPV8
+	 V5b59q0/tVDUUBvL7D+bE1OuTg/6IkdPE2VwWKkSOXQSKFenXVgwW6Elz82eIW8GwF7+I
+	 mLO1r1/eJ/oMl/XaONxb83lGUPfhijLpQSU76n/ibGUscaoiUqZeMZeABlOl7YnL42phF
+	 cg+H4p3yWLQJiEIgeX79YdVS0rfor0YvLnIr7zBqnrpMaxFaFIMfzrlb5J6GodFw3Cedp
+	 h54HTZ4qXs//3csNxluvHl/sxsCS/jLmOkOu5Da1z2abxnytMlL1yt4zBSw9TEzsrzw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797170522;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=bFmgZfcSUOhxi7AnlubhOKuSXidFVQrv0KUguXZ2vVM=;
+	b=vTwxr/0mOmBaeyuXynFYBmuZIQzdwCEV0Ftnr3fC3JLeelPeXW3L/4kR5NUSju4ukAyX
+	 Q23TPpMV4udPJf3cw8TjGTd1lSS6KvDWaMkSKzBTlCq3TvOQQLfi1DWVpQ0NMm1IyHu6a
+	 Bifufn1MCsggZ+AT27iM5pQwjzB+/08Oc7V1msczeDvRJYYm6j9ayOJoOIwqoI+5gAZ/F
+	 aAUab9sjsXuGoMHq93Crjt1H/1y/X9LHIrhwidKHRCe/IMI4/4Dh2o4WKSF685WBF9j2A
+	 GlFJ8blUVu3u5prHNKDCyx/eXShHuO8pwfrOjfYGV29YCmQC9si40FWys59u5eWHyJQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bTSuHnUF;
+	arc=fail smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4B2D606A327;
-	Sun, 13 Dec 2026 13:56:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4B2D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53518606A329
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:02:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53518606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dceOTM8c
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bTSuHnUF
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5198302d38so351845666b.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:02:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797170521; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fId9ticrzgqTDBG0P8t1z44pvrOPOJ0LUpD90JRSl7RKdhCfh72Wl3kh/l69w7d1z4
+         ciqhtbmx+Wa+CV/p2el1vNS/oUnCWeV5OHanR8b7L9bOrn210OV43DN2oDaKM4DN1N6c
+         tf0hZNJM+JgUW5ayBisMhuE8V1c8Omdva62DNiTkPmpJhPwVwNFpD7exGQ/PQ8N43AEZ
+         taur+1BRXTy2jOFd1mjhvvgTLhlbieBBCHas2IBVyK2fBobnP/gBh3y5vDuygsKiMnFx
+         9UKyn5YBd6qeyTKpGc+B0aojKS4NyMIXlofKqlKVWbe2Y/wYC+k8QmEeo9lWcFkclUjA
+         KYYQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=bFmgZfcSUOhxi7AnlubhOKuSXidFVQrv0KUguXZ2vVM=;
+        fh=FX/GglhTAmzPTJTe+uNBdvI8a2YOLT1RvivHYVbbSMk=;
+        b=HrxgWfVkwtpD7TkEz9hD9ZZwewm4foAxTB2IDOJeWq4l6S2r3WXhc5ADX0q/hkwP5y
+         x+jdsXNXWwGaZnwEkVwFXJ3EH+pyRJ67XsBHlB/0kqvCtbnx/wlkCGAG0lMhntaHMn5i
+         umhQS18dLG+jzsfMZtfYpONLr/Gfziynow6t7RUvLemSHWacUNSaN4I/WzONsC0O/96l
+         /RRgCTsFj7s6ZNVZbUpb7qeA4UaU2ZECdjdm+jTnNdxADUls5hJq128gAqg+/YJIKvxZ
+         YTvJ3QU0s7DifK0mxVKd/xUmYPRQBr0yqPM1SWAdT+NKK/bNxK0YTe0zyI83/kHmEafC
+         wflg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797170211; x=1828706211;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=wm9tMLkCH6ovy7W+TLfcJ9jQ+ku1aG/z98dfBsC5liw=;
-  b=dceOTM8cLZHJE8yljctyfMRhzdtntbaylBSwjnj1xmLj5unIN49Hso4E
-   SF8gIO47mNrdMXSnd7G/mb30EIDa+B51YClgGmxUiyWEHCixlGWZun9lK
-   fs/+HtBdtMn4krPWblGJ4/pLKY5COHfOZOC4usSZEm5S0rC7FRCtv75il
-   qFeJfXRrisISgahpXjKMihJpMqkffHZifthtxRgdxKZnkOkBGScWgd5cu
-   pDj3laFQqfCkedFtPG55qW1EQ2lVkE1QmHz00dhTvnqs4VrHumhJGorOr
-   eLu3WvwfywVEiGafq3koWlY1DRfXjzix2DHmCgD99XNr3w7vzgRUKcbLl
-   A==;
-X-CSE-ConnectionGUID: 1x6dlkNDQkuSGuV4TQF5vw==
-X-CSE-MsgGUID: cxRKtyRKQOOzGc5jF8mxPw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6319419"
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="6319419"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:56:50 -0800
-X-CSE-ConnectionGUID: kGqzHLqdRe+1q0bFcxMHMQ==
-X-CSE-MsgGUID: aLv6Sk81TGeO1ffiE9b0+g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="18354869"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:56:47 -0800
-Date: Sun, 13 Dec 2026 15:56:45 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Guanxin Li <202635561@mail.sdu.edu.cn>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-staging@lists.linux.dev
-Subject: Re: [PATCH] media: atomisp: Fix scaler descriptor leaks on setup
- failure
-Message-ID: <ax6kHUr8x8tZf4Be@ashevche-desk.local>
-References: <20261213082129.1503588-1-202635561@mail.sdu.edu.cn>
+        d=gmail.com; s=20260707; t=1797170521; x=1797775321; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=bFmgZfcSUOhxi7AnlubhOKuSXidFVQrv0KUguXZ2vVM=;
+        b=bTSuHnUFL2Y8Np1BlB2i6940YZZl/Q+VzRRfbxlDXrx5djfB5Rm/0VwVM27745rCe4
+         90Qq0TwCnjt/2P8zL2FsY5cuPFddEk2cckdfQ4cv2cyNlI8YeqxqUIynj9niPh+QnYnu
+         PZFV+Tb95+C+k3DyvUn7oQwTd150/4Hr0d69QrJWvRhC2NhNs2kZ7DogY/ONbFStj13N
+         E+DiiOmGo/88N1Ng+x6Ru8wXyPMjWurcfZ34DdZlIKWvBFu4geC7nd2ydPfPt9xiIJaq
+         Ump/P+/HGF6kseE+lGw4knOX9QhFpMWIgdoxt7nUZUF7r74CZkLC5eAclaYD7XTNT2zK
+         a3Hw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797170521; x=1797775321;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bFmgZfcSUOhxi7AnlubhOKuSXidFVQrv0KUguXZ2vVM=;
+        b=RaBPLjHZhr1l+wonAgDyZy+CAjhj6UxQBjyjokeE5aNLdB9x4LCP9MDeUI5msVE6XC
+         4/mYA2mFpQAc/NIrO23O+KoeQLzkiBUL+2E9N3eW+bYHrdcQQQOlU0yu5myOSzWxspdz
+         jPTTT5Jp13xA4g8EwPDlh52qpuEQMxkxQ9FRONEBK5X3OKhqftcu4D+Z9IkNd4Ygq3yT
+         jo60EbwERMMPd4wneFoTjlg95WgFRti5Rlm+DdfKMgLOXrMcpEMxLBHr8o2UAyjh5/pL
+         LUBgzno4r5viJkhGkjpLFX5vmmi2OcaQLGnkx960STDgRDaEdMVx+AVqMQgbQGm4zlT7
+         atEQ==
+X-Forwarded-Encrypted: i=1; AL+hErElBsxmirReSGcKyHGvQ5FaJy5s2eeV/RZjYrTFOugFF745pOECWzEv19Y+Q9SmLgtiBDfDngnOhO/2qpo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+0Vmq0Y//7L04kNL9dZDLExYBitEGdqHoqrCdSLNS0/mgdfMQn
+	tZ5WRwxui6beDrf/RiudXIdPvpaivJcCj2Q+NvoZHfRZomSutU+MRa2g6Va2S2AJduZAwZG2EnA
+	zvU8pVJXX0R1au5S3yXWfSo8ZaFm92FA=
+X-Gm-Gg: AZFdTZcUUj/bz4JiNewPslrOIrdr6N6g1A8LYmjsvXwB4fz+xuProBi+lN2AD/+r2v3
+	2rWbo4MYjVcCCFfWyK2+lC2Pe0TZaoljQjPkJhejhGzYfy95Ho+Xu4PS62LwPMQrkjEc0fNWcSx
+	Wv0gb7zd2sDvxFy5B66fO3EXod8nYu5WDtnKFPyXwZYCnOVAx1VrdR67pXGniAm6JD64sIj6fgE
+	enrEghLpS01iCmLhxM78xADs8V1H+U8nOYJAcxA6ReNGXnYg/K4PWnGZ6q8FpRSoWpJ0mBGKDRt
+	evOgdYFvhE2jVI03SerN70fmXiGjWBTCE7+0K7N+ZDNxVArr32nZd9Eue7F3p+bEa1cPO/lpsuZ
+	dTFPOKtOPU1vmNPxwaaBAnIyonXD0v9mmVnkHciieGkBEvjuEUkgTSycj5EO0xMa2zOzWZORFIc
+	7ZAaGA1Rbh/v/A5ZE=
+X-Received: by 2002:a17:907:96a7:b0:c40:231:6eab with SMTP id
+ a640c23a62f3a-c55ed9e576cmr225699066b.16.1797170520389; Sun, 13 Dec 2026
+ 06:02:00 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,41 +105,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213082129.1503588-1-202635561@mail.sdu.edu.cn>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+References: <20261213133433.19460-1-dracen1111@gmail.com> <IaRGx4JbHFzzc-YZXGghiUhxxDQRcHKL-l3be51AZ8JQFEM59WAOoF0tmFKodGvYwPRxzd7kRlNPM-vybm8Lz_TdEdfI6HwFkbm1HQAJ9cg=@protonmail.com>
+In-Reply-To: <IaRGx4JbHFzzc-YZXGghiUhxxDQRcHKL-l3be51AZ8JQFEM59WAOoF0tmFKodGvYwPRxzd7kRlNPM-vybm8Lz_TdEdfI6HwFkbm1HQAJ9cg=@protonmail.com>
+From: Dracen <dracen1111@gmail.com>
+Date: Sun, 13 Dec 2026 22:01:47 +0800
+X-Gm-Features: Aa3M54o22Ruaf6SP-HV8wEPCabKnTkdU48UqV5KB_mCF2FM1b5_yv7wZ9MhLMqA
+Message-ID: <CABZ_COkLx73YuRe0hqfkbGxj4vGSA2VEZZ6C5HN-QRdV0+a+1g@mail.gmail.com>
+Subject: Re: [PATCH] Input: mtk-pmic-keys - fix MT6358 TOP_RST_MISC bit definitions
+To: Roman Vivchar <rva333@protonmail.com>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Mattijs Korpershoek <mkorpershoek@baylibre.com>, linux-input@vger.kernel.org, 
+	linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 13, 2026 at 04:21:29PM +0800, Guanxin Li wrote:
-> The single-output scaler descriptor owns five arrays. If an allocation
-> fails, the constructor leaks the arrays it has already allocated. After
-> successful construction, load_video_binaries() and load_primary_binaries()
-> also leak the descriptor's arrays if a scaler allocation or binary lookup
-> fails.
+Hi Roman,
 
-How did you found this?
+On Sun, Dec 13, 2026 at 9:39 PM, Roman Vivchar wrote:
+> The same patch already exists [1] (correct me if I'm wrong). Please
+> make sure to check mailing list before sending patches.
+>
+> [1] https://lore.kernel.org/linux-input/20261126000706.15649-2-iasnezhkov=
+@gmail.com/
 
-> Destroy the partial descriptor on construction failure and the complete
-> descriptor on the affected error paths in both callers. Clear
-> num_yuv_scaler when the capture scaler binary array allocation fails so
-> that unload_capture_binaries() does not index a NULL array.
+Good catch=E2=80=94sorry for the duplicate, I'll make sure to check lore.ke=
+rnel.org
+more carefully next time. Dropping this patch and I'll add my Tested-by on
+the earlier thread instead.
 
-...
-
-> Fixes: ad85094b293e ("Revert "media: staging: atomisp: Remove driver"")
-
-Have you read the title of it? Doesn't sound right?
-
-...
-
->  ERR:
-
-Can you fix the rest of the cases using a common goto label (say ERR for the
-consistency) and add free-kind calls there?
-
--- 
-With Best Regards,
-Andy Shevchenko
+Best regards,
+Dracen
 
 
+On Sun, Dec 13, 2026 at 9:39=E2=80=AFPM Roman Vivchar <rva333@protonmail.co=
+m> wrote:
+>
+> Hi,
+>
+> On Sunday, December 13th, 2026 at 3:34 PM, Dracen W <dracen1111@gmail.com=
+> wrote:
+>
+> > On MT6358, the long-press reset control bits in MT6358_TOP_RST_MISC (0x=
+14c)
+> > differ from MT6397:
+> >   - RG_HOMEKEY_RST_EN is BIT(8)
+> >   - RG_PWRKEY_RST_EN  is BIT(9)
+> >   - RG_PWRKEY_RST_TD  is GENMASK(13, 12)
+> >
+> > mt6358_regs mistakenly reused the MT6397 bit definitions (BIT(5), BIT(6=
+),
+> > GENMASK(9, 8)). As a result, programming the default timeout (0) into
+> > GENMASK(9, 8) inadvertently cleared the real RG_PWRKEY_RST_EN (BIT(9))
+> > and RG_HOMEKEY_RST_EN (BIT(8)) bits on every boot, disabling hardware
+> > long-press reset even when mediatek,long-press-mode was enabled.
+> >
+> > Define and use the proper MT6358 TOP_RST_MISC bitmasks in mt6358_regs.
+> >
+> > Fixes: 994673dc6657 ("Input: mtk-pmic-keys - add support for MT6358")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Dracen W <dracen1111@gmail.com>
+>
+> The same patch already exists [1] (correct me if I'm wrong). Please
+> make sure to check mailing list before sending patches.
+>
+> [1] https://lore.kernel.org/linux-input/20261126000706.15649-2-iasnezhkov=
+@gmail.com/
+>
+> Best regards,
+> Roman
