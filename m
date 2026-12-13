@@ -1,45 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797171966;
-	b=lOuSfN9wkeC69xVSJrSXtEnjCkJfU77Jeus5rRQ5YhQEQTXPUKDxg7t3aehVu/Kq2emu
-	 01nw4GxKsTxgMyjzRRL72szPWGxX+1QHAzAxTGC9ogFgdPzyK8QuQtSwmiZCtayazAjfs
-	 NJswue7bmTur6o3YyPL6Bxm/kZ7amXo7Vbw2WRGWJp0qqJfFUvyIV0ky7pejYtP49rXZQ
-	 r+xz6iRumF4gKucy/QAfcKg95ibGTnH3VUXCnD6qEGG7dqKPdhmM6ye3QULUeH3w1WIZH
-	 /HkLfRWFTH4ZJQ0CkN1JD+/WrTgZ+WYNr+vzVhM/9rBMA3vsxwL7kDTroGS2zHzHsTA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797171966;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=UZL4Oih+lIQhbvFQe0A3leasKYm4LYExWehpUzWz8Os=;
-	b=IXciq1b6r1yDRPKrnNhWY6VWf29OdTAe/sqefMDyHBUNXWKqbzuO8+eFLb3YnSf9OlDj
-	 4NEq/+6RQUEA1kHn8B2S5fjAhevOu+4PIoGEjvp7BdUUfBDUeYd5EJfEcC8MUmLdKXWZe
-	 u235d036hqqrKHJCSz5gyJMdok3mO880+GrZzzebZ5nwH6Lp//GkyaJ7CtXtyY+qmoiMC
-	 /cCFJQqLDt+Tj2PpoxBFsxQPsTCQMDbf2f+Ba5uYG8voOWAoSHlORplUOctwvLP93ZQSZ
-	 7WBvfsZgdBbaYxrFWwsd4Ak/W6+eRGJ5/b8F2hasQM+QZ14s0vED5f8q5MW29fdVFpA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpUVk93d;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797171991;
+	b=xV8HnmsQ33+iH0QNH9SxtpFkeS6xcaZrtzdmiKZJVZeMZ3ewdwp97/dd8bEkXE4bwV8m
+	 YyEd8pepfv5mE1QdRo/XZ5dU7bUZ28x/hJguRmMd3yzqVD/WYZlx7ciP97dmqLKmN/dTh
+	 5Tje8hwYUIXxKgpWPVetqydwSTXdHRYL0quqP5VQS9DNCTalx4V4N52ehwMt7m1lO8vhT
+	 c3kY2RuG+qFb5APNsNHQUGpyTsD4hd9tKAic1AOkF7b8u0ygt5HFht/UmBrGxwo4nGuyL
+	 NDgvQbEEjmECGuU50/3tNU3i5wqoDJIs7pwR3FsxP724mVOIDJLk+ur9pk/gw8XrcBQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171991;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=E1dDf48PNsIDkrJ3nxDfwU1uSWwjqoBPzPyAMINv4hU=;
+	b=duujoHduyMO3Ov0nqCfOH5umLodCIxOFZ5t0/yN3ODuZBZLH7Mt+NIxdZkPyq4sCog4F
+	 Ho8XHs0+zBssuNyedffOV4KexT0Bll9mvFmy9l88F3TbTWmHaNncnEOH9sSdO1BYzoYxL
+	 EsAoNx4CMAeuk2JePSuzSs50hHr1h33iyALgbwOhac0DXCaaIiR5SYqADfV8cDpLMBshh
+	 qj1YoqJIQg3Za5O8FoUcnWXZYaGPqYj1fhlcNnJpVCa5FRQef0Qqf2Odosf1ULpaL/OIS
+	 CrzUMbQpu6er7n4HZpN+9a+EUIeRDg9RzxWy8Q4b1oLQHb6mGwGppB8h5AIdVqhGM+Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="tR/usjQP";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B15606A329;
-	Sun, 13 Dec 2026 14:26:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CE58606A331
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:26:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CE58606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpUVk93d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F73B1F0156D;
-	Sun, 13 Dec 2026 14:25:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797171965;
-	bh=UZL4Oih+lIQhbvFQe0A3leasKYm4LYExWehpUzWz8Os=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=DpUVk93dZ/7VCqteBQSmB+dHs71nVgYcCOmtqdXPiKglG1+c0GaUIlL0cej/PM+hU
-	 nqxD3oNtkqF4JXASqoK9aLGIEjw7jbSIxFxYUOYLBKU/Fbrsz74AJiSEbNNZBw/MGL
-	 tdEPsQTCaW1xVSX3vL0WOsTJNMiGoFOvtlBJQrF3LnmgwrrT2a0gSeoaeHdLNppb6K
-	 /IOkCuEEA3JRrA6uwIQ53gfVZyJwE4pw54DAEaJtx7S/x8qGgidpQP8cCMxy1YCXWi
-	 AlC0B1TCHkqRGaGUYYczKGl6BQo4Q/RxcaZHDgSEOI5/s1wkCJqtBPG+BZJ/nXC2oq
-	 xza/3QEjsq1tw==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tR/usjQP
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so1772710f8f.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:26:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797171989; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EsM/zIezKnwOp5wOX31aFEDA1/Vs5nxqJemnVuDu17db8JhMqbb77Z7vCpA2O13yz3
+         RRg3MtsMFIFj6plosrsOAnLo+FwA3NNdwHKNABYKP4ByJrfx//ldGEfHWvXsRtqSH5ci
+         ZRLy05yAiia/37Lc9TF2nhGdrf9aI9FuRZbqs94akLndu1cwUQkVV9JW19PEL/Pr1YwE
+         BsD2J2tQYXHxifcmF568IDD4C7DqGQoumIE+g1fVbXY6eRtZPOKXtJ5pE9FkpFPPBtEO
+         Z2RNawqz/PktEC9eYZs69t1iIy9QBMhOnbc6JRxBR+kfETmPzKjvW7p1zZj7I+7x90g6
+         zSmA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=E1dDf48PNsIDkrJ3nxDfwU1uSWwjqoBPzPyAMINv4hU=;
+        fh=WtgKdKHR/trlUEGTq3+p/cTcCQNZyse64rJotvrpGbE=;
+        b=Jo8x+1BzQjB/OA/YYJWB8N4/TuR5aw1wHQ1saxRuD/4r/7TwT3zemmJmnjN7LKEtuR
+         F5hjicIGEVLJh4OxPzycGvzcOY9JcgWxnhXYCZyDqj58SahpaBz5M3r1eWzelMKfKgKA
+         vJ/DIFCBJzi9s8pgDkbTRaT4cLZJafIPP03tEDrUz8E8gg/5e6zcrftIq47mUEMSMwCH
+         e1eTMbTHnbQ43JczQYIL3yu62KGLIIlkyjNdejxUrJ8EuQG46iyIy5HQjY/Y/zLlLOZC
+         5av3bAdMhhVUrardl/c1ew7szjbjclvHngBiOcGbdEzjuGxNbUYovGHpvxSZlkQHfKJG
+         KXLQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797171989; x=1797776789; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=E1dDf48PNsIDkrJ3nxDfwU1uSWwjqoBPzPyAMINv4hU=;
+        b=tR/usjQPc2AsatafnV+oU3gMq8bdrg/QXp4jmjtoWFrcJQAdUfQyYzXf1h0qLWO4+m
+         cMd+FQHUx4wHrpEEVs1jGz/fV88DM4+ZIsmlhV/kGbKclpKZulv3ibUy7ga3YYwS+fRP
+         9dx+5GrI6uqNBO09tbVW/fpfKXHC53XYWVPVYRcawYG/op8xn/XHjfUUY9xEpZ5ehXNX
+         um9/9B162TTajdmfn2XzvkdPJDymV3Z9TOH8Bd/B3a5lSO1A5Ok3FVGCBJFEV67Keovd
+         RtOFIrYx4Wse34tRypCA1N6mr986ud6AQdJzBrFc7x+reokB/gPjuGAAHU/7swEEMzgV
+         fIOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797171989; x=1797776789;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=E1dDf48PNsIDkrJ3nxDfwU1uSWwjqoBPzPyAMINv4hU=;
+        b=vyyqiCSNr0DakAawoKi3GvEUpALAeHRMkt1Gkjd36H6uLRCZMGyeyFie701q0mbryA
+         o3BPtS2Dywcy+IQmi8oWhqCrnUP4BXL27KCaS3CfaXszC6l0p4rI5ksz3FyMG07jfJbk
+         AZ6gJRrMem9j/zuW6mnkrCdIuu3DRKmTcZXETIZQmVHm9ZiTCsWbd9XMM6cz4ej0WlOb
+         R7bDxbqcmc7BNnF9bhQcb6DsvRPFWZ0ZcOR99F6MXmzEr/QedWaaw34lJmVaTLc5JjKl
+         C/s3qkz9jAJtCRnaYub278UuhJu8afP6yTkqmjIddS0wxHv9WCMCuhYHdi/V1VkxUrwX
+         AAdQ==
+X-Forwarded-Encrypted: i=1; AL+hErEs5lRGF13rRz3Gd7MIljRfLIo18dyoFnA7eVh1mLBgkq2krNTUbbxAMEqEsaiMM4FXwMau3d0T/zy994U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHfCMPxMuOuit0wXKwOGE3QgLCsMO6QaD5ix8S+WhcyP/LB1azP
+	zMEDzmPT4i7RJngvdnwlhUiPFW2SdgIzdf0gjPvU83g97kHlfyk+v3fBj6uPwj4NKoxmVDt6Ckp
+	bwia7+zYhg1ssh/vC5uPGdwuJ3AEA/6Y=
+X-Gm-Gg: AZFdTZcSdh31lBpPz+yhXVWsD+SYxdZWSZxheo48fqPN3QUoIz+YhsjjNhcd6j8YslT
+	xkIR9eP90zW0NAlnbR6VAcPd3BAzw0cgPA+aPFMRjY/0xoma4+zIjXv4ErTrLE+/6m33qN50fi7
+	mvc+2yL6OYcsUI0cc8bM3fN9TahafPr83t2i1YvZOsuxhzkdkrPkD9AnkoV8lmv5eP5CWE2HgVX
+	6mHWN38snlXd8onK9/EEnwLGtxNcOtCnenHJxAU/m8WZ+6DFA5mEuxb/z3z+X8ghuFiMpLvwuzM
+	MxFFuD308sBZue2m8zpJqiYwVLzxxHvOyDAiySSsDTJiFrsswFXg+CYNiV4s0K5PKxutArdGv8E
+	dBBh0k7jh59LEEJhBz1enwHiEkKGSqASn0HRdLTvdzOCEg6VbHM7Eb7pKrImp1HZcEhPUOkUoVp
+	NgE5zDYN7qolfBFvs=
+X-Received: by 2002:a05:6000:2409:b0:4a5:33ad:8724 with SMTP id
+ ffacd0b85a97d-4e5543b96c1mr6139891f8f.0.1797171989011; Sun, 13 Dec 2026
+ 06:26:29 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,111 +105,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v9 11/11] LoongArch: kexec_file: Fix CMA segment
- placement retries
-From: Mike Rapoport <rppt@kernel.org>
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
- chenhuacai@kernel.org, kernel@xen0n.name, maddy@linux.ibm.com, 
- mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, 
- ritesh.list@gmail.com, sshegde@linux.ibm.com, pjw@kernel.org, 
- palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, tglx@kernel.org, 
- mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, 
- robh@kernel.org, saravanak@kernel.org, akpm@linux-foundation.org, 
- baoquan.he@linux.dev, rppt@kernel.org, pasha.tatashin@soleen.com, 
- pratyush@kernel.org, ben@cressey.dev, leitao@debian.org, 
- mpilaniy@redhat.com, yeoreum.yun@arm.com, coiby.xu@gmail.com, 
- Yeking@Red54.com, prudo@redhat.com, bradley.morgan@linux.dev, 
- sourabhjain@linux.ibm.com, blum@kernel.org, hbathini@linux.ibm.com, 
- qirui.001@bytedance.com, hui.wang@canonical.com, sohammetha01@gmail.com, 
- guoren@kernel.org, gaohan@iscas.ac.cn, ionut.nechita@windriver.com, 
- vishal.l.verma@intel.com, seanjc@google.com, ardb@kernel.org, arnd@arndb.de, 
- tzimmermann@suse.de, kas@kernel.org, rick.p.edgecombe@intel.com, 
- mhklinux@outlook.com, piliu@redhat.com, shradhagupta@linux.microsoft.com, 
- thuth@redhat.com, ebiggers@kernel.org, me@linux.beauty, 
- mclapinski@google.com, graf@amazon.com, tangyouling@kylinos.cn, 
- x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
- loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
- linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, kexec@lists.infradead.org
-In-Reply-To: <20261127100925.3019877-12-ruanjinjie@huawei.com>
-References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <20261127100925.3019877-12-ruanjinjie@huawei.com>
-Date: Sun, 13 Dec 2026 16:24:44 +0200
-Message-Id: <179717188471.3624414.6781832429749562516.b4-review@b4>
-X-Mailer: b4 0.16.1-dev
+References: <20261213-apds9960-v1-1-969115b7febf@gmail.com> <ax6mAljFY9q-g094@ashevche-desk.local>
+In-Reply-To: <ax6mAljFY9q-g094@ashevche-desk.local>
+From: Wong Steve <shyckless@gmail.com>
+Date: Sun, 13 Dec 2026 22:26:17 +0800
+X-Gm-Features: Aa3M54qMUI9NsYyfpYc8Jusja4wghSwqPYAYx8RMNrpY24iqr57YVKEl8G7_MWY
+Message-ID: <CA+X8SdgN5gnR+106S9gspW-285TGEZEhRoOSOge4orFOdsnY3w@mail.gmail.com>
+Subject: Re: [PATCH] iio: light: apds9960: Disable runtime PM on probe failure
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: jic23@kernel.org, sozdayvek@gmail.com, nuno.sa@analog.com, 
+	dlechner@baylibre.com, linux-kernel@vger.kernel.org, andy@kernel.org, 
+	linux-iio@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Jinjie,
+  Hi Andy,
 
-> The file-based kexec system call places segments with kexec_add_buffer(),
-> which takes them from CMA when kexec_alloc_contig() succeeds, to avoid
-> copying the payload at kexec time.
-> 
-> When load_other_segments() cannot place the initrd, the segments of the
-> attempt are dropped but their CMA pages are leaked.  Release them with
-> kexec_rollback_segments() in the retry loop and in the error path of
-> load_other_segments().
-> 
-> The loop makes progress by advancing buf_min past a segment placed by the
-> walk.  kexec_alloc_contig() ignores buf_min, so once the pages of a CMA
-> segment are released, the next attempt can get the same region again and
-> the retry makes no progress.  Disable CMA for the retry.
-> 
-> A CMA segment can be anywhere in RAM, so moving buf_min to its end can
-> raise the walk's lower bound close to the top of memory and leave the
-> retry with too little space for the initrd, failing with -EADDRNOTAVAIL.
-> Only advance buf_min for segments found by the walk.
-> 
-> Tested with a non-crash kexec_file_load() on QEMU virt, 2 GiB RAM and
-> cma=64M@0xe8000000, which leaves only 64 MiB above the CMA area.
-> 
-> Before the fix:
-> 	The retry leaks the CMA pages and kexec_file_load() returns
-> 	-EADDRNOTAVAIL even though RAM below CMA is free.
-> 
-> After the fix:
-> 	The kernel and initrd are placed below CMA and the second
-> 	kernel boots.
-> 
-> Fixes: 55d990f0084c ("LoongArch: Add EFI binary support for kexec_file")
-> Cc: Huacai Chen <chenhuacai@kernel.org>
-> Cc: WANG Xuerui <kernel@xen0n.name>
-> Cc: Youling Tang <tangyouling@kylinos.cn>
-> Cc: Mike Rapoport (Microsoft) <rppt@kernel.org>
-> Cc: Sourabh Jain <sourabhjain@linux.ibm.com>
-> Cc: Kees Cook <kees@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> Link: https://sashiko.dev/#/patchset/20260729031235.2840255-1-ruanjinjie%40huawei.com
-> ---
->  arch/loongarch/kernel/kexec_efi.c          | 12 ++++++++----
->  arch/loongarch/kernel/machine_kexec_file.c |  2 +-
->  2 files changed, 9 insertions(+), 5 deletions(-)
+  Thanks for the review.
+
+  I will move that line below the "---" if I need to send a v2, and I
+  will do the same in future IIO patches. Jonathan, if you take this
+  version, please feel free to drop the line when applying.
+
+  Best regards,
+  Suyuan
+
+Andy Shevchenko <andriy.shevchenko@intel.com> =E4=BA=8E2026=E5=B9=B412=E6=
+=9C=8813=E6=97=A5=E5=91=A8=E6=97=A5 22:04=E5=86=99=E9=81=93=EF=BC=9A
 >
-> diff --git a/arch/loongarch/kernel/kexec_efi.c b/arch/loongarch/kernel/kexec_efi.c
-> index 4824c47907ac1..1fbd0ee1deb61 100644
-> --- a/arch/loongarch/kernel/kexec_efi.c
-> +++ b/arch/loongarch/kernel/kexec_efi.c
-> @@ -82,11 +82,15 @@ static void *efi_kexec_load(struct kimage *image,
->  			break;
->  
->  		/*
-> -		 * We couldn't find space for the other segments; erase the
-> -		 * kernel segment and try the next available hole.
-> +		 * kexec_alloc_contig() ignores buf_min and always returns
-> +		 * CMA memory, so disable it and keep buf_min.
->  		 */
-> -		image->nr_segments -= 1;
-> -		kbuf.buf_min = kernel_segment->mem + kernel_segment->memsz;
-> +		if (image->segment_cma[kernel_segment_number])
-> +			image->no_cma = true;
-
-Same as arm64: please fix the comment wording and note that no_cma
-stays set for the rest of the load.
-
--- 
-Sincerely yours,
-Mike.
-
+> On Sun, Dec 13, 2026 at 10:41:28AM +0000, Suyuan Wang via B4 Relay wrote:
+> >
+> > apds9960_probe() enables runtime PM and takes a usage reference in
+> > apds9960_power_on(). If a later step fails, for example because there
+> > is no valid IRQ, the error path only calls pm_runtime_put_autosuspend()=
+.
+> > Runtime PM stays enabled for a device that has no driver.
+> >
+> > If the probe is tried again, pm_runtime_set_active() returns -EAGAIN
+> > because runtime PM is still enabled. The error path then drops a usage
+> > reference that this probe never took:
+> >
+> >   apds9960 0-0039: no valid irq defined
+> >   apds9960 0-0039: probe with driver apds9960 failed with error -22
+> >   apds9960 0-0039: Runtime PM usage count underflow!
+> >   apds9960 0-0039: probe with driver apds9960 failed with error -11
+> >
+> > Undo the runtime PM setup in the error path and power the chip off, as
+> > apds9960_remove() does. Return directly if pm_runtime_set_active()
+> > fails, because there is nothing to undo at that point.
+>
+> > Found with a static analysis tool and checked by hand.
+>
+> This may be moved to the comment block below.
+>
+> > Fixes: aff268cd532e ("iio: light: add APDS9960 ALS + promixity driver")
+> > Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> > Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> > Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+> > ---
+> > Tested in QEMU with i2c-stub and no IRQ, binding the driver three times=
+.
+> > Before the patch, the second and third probe fail with -11 as shown
+> > above. With the patch, every probe fails with -22 and there is no
+> > underflow message. I don't have the hardware.
+> >
+> > Stepan Ionichev sent a devm version of this fix in May [1]. The review
+> > asked not to mix devm with the goto cleanup, so this patch unwinds by
+> > hand.
+> >
+> > [1] https://lore.kernel.org/linux-iio/abf95e4e9a43c08ce429578ea067155ff=
+5178d73.1780051096.git.sozdayvek@gmail.com/
+>
+> Code wise looks okay,
+>
+> --
+> With Best Regards,
+> Andy Shevchenko
+>
+>
