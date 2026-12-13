@@ -1,112 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.240.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797154393;
-	b=fflE6Ri8akKxD2B4Ibyk4c3Oq+CS9/Q5kehRuovCtPUj9S0yl6dlZR5LJGC44nMijkop
-	 TqSSeu9ibjZOCph2jz6TWCEfSBMrmSfcjaeDE6w3KNmtw45pefJChNki0in7YDa5xNRGQ
-	 HoMOjgPgg01dUicFIhywIjL0ZzK7cPYyjx6iNZk2KxoaHLkPyCuBq19FjOm0j0IrByWqW
-	 VmdNg1Sw0XqLplmrCoPDE/1Y/kfLVyJWzCZKYiLEflXkWO6TBzGO0FgEnHxAA7h4Zljlm
-	 nncaJBPg/35vfF200CzH2INFPxm/3euRiXqNbS1ocjdnsM4bvEayCEVbbzBfeKbSXbg==
+	t=1797154395;
+	b=meQai6A7hL9j2SaCKveHKdkUFUtQAXxHXI/51xVC+p/6d2rez1KL54klvdfyruP5fhpr
+	 BjN4doyFTVylRGY2MclBJoKJoF48oO9Nx7494hWDX0k/zE8V4vs7DzM8g3DNa8FQwTnA/
+	 zoPugJPnASo4NeuCi9RJntEs0Wyl/Az6IODFg3Y/asHKRR0EIQY2JrX+rS8fqfRBYeYwS
+	 +qGu7LEiD9LCXPgZL22cyZ5RSuF59oNWDv0k2bLaDPLxLIeWAgFj7OkCOCYiGNiQ1orr+
+	 yGWPL3ILPb+Q5aXw0Ts+oHO4+9e/NCaYVL7ilgpH/E0i8p7ipp2csyrJHMOjTdWX+4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797154393;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=cm9AL7NuKECKMauqaj/Q1fP0KIz6xhA/0fKN5KgqNxg=;
-	b=zwBjV+IyTysWnYLx8fxksOnqqKdzUwQHLE/m/qIumTR1OyDRxOtMRriuHuDXLd8WYBl1
-	 r3yHng1PJhzyYJlu2vaEjxLa8CEdg5+9modWXIthyNP2i0rtDGemK7G1wP0QNdTabaI1R
-	 DkOWu7wXMKL4L2oxTnRGnQ7lqfmySrWo8t4erZrnlTvHCw4KfMEHphVHphf8Dde7/FEQJ
-	 KNLs31F+JRggzVqMViqx5fvdCXFaRtOXOS+Z/VYWy6oTdjT1VYeji7GNQ1XDYLuskDyXJ
-	 DwysZ2ags8iRQgfgWro7i1BnEAmanLEoZ4I1G2qlwNqHpUEt+w30E1kTuOTIphWqWOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797154395;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=IdK948JNX6O6SwNlmysipQ2vgEUApSbdTMR5IOqfjbw=;
+	b=YKrkiCPQsenP/IZcdWDp7aaY32spRBN9uGY7KqYcDN9amWtkEVdt9tdxyTrkmNcMBiCT
+	 MBsy4Rv8WHoEB4mkIvkAIs9y/Mr+s9SWU2qYnsuAMBkiKjHN1z20ug5Swl1Vr9cK5QlDq
+	 zQl7Hj7M6IgzjShWlSlzYtgxP8MFkVqaRq5ZJ7Dgoz2BxXL9TtprjVb9ezNpbwOUAxVAV
+	 qdoavrRI+uPgzvSX3cfXTJjDjeWuqx2hg5tE6aD/XMixhUZYti5vVs58DfWXLF40HQN2i
+	 77LqPfowsffeJPP2ehHxJ/Kkdo5+Ug1rgtAqHOijSBUJ58p8qXDGPZZEVCUHFqmigzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b="QGXDq/4b";
-	arc=none smtp.remote-ip=106.10.240.145
-Received: from sonic314-21.consmr.mail.sg3.yahoo.com (sonic314-21.consmr.mail.sg3.yahoo.com [106.10.240.145])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kmw13EjP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FD5E606A684
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 09:33:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FD5E606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5E58606A32D;
+	Sun, 13 Dec 2026 09:33:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=QGXDq/4b
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797154390; bh=cm9AL7NuKECKMauqaj/Q1fP0KIz6xhA/0fKN5KgqNxg=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
- b=QGXDq/4b2g4WIFc41Mr54pg2NYnIIdei19p4tYG4TF6RHdi1OOQ+R4z2hQWqihD7kVguvLtYNrz
- a402Xqa1rJCjYvdh2SyGOnmRXNXzBZS+bC4N6iblmJPMI9sIrmhQqCX9cxL/bTbfZlFF04RO2tWqT
- aq8rekdsGcU+DjGCrdtmNN0AowmH9UzIS/PZsagt10EKb5i0iMNCRRQWiOIIiNHSC82E2vg6OOB1K
- jpqmxfXyJ3WNh7fii/Cu7InJ+Sxg3WBfdSIW9MN8aS0KwfZHiVe9eZFGeIObQ0i05MRfcTP7hgeCE
- 1gLkvQDfBW/Qcma1euv73AAKVg/LZ70lt/yg==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797154390; bh=jwggohjzecODWzpk73ooVoBdw3kYZ10syf47NYcRAOX=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=jkrLYuXGyE1+/xcIp4to5/NySmb
- DCXk8rCVhvrb/IKpwi9aVnE9LZlKprXocLdjXab1leN63ReNIIIZQOes/mvkdjJjMjpNCeArfoB/P
- XGx2VSVJ1sQSqBCzmpbxwYCWwbi4LTUeVtpepKVtBdr6rDJzZ5nRb476FEeWyZN00kX1wRtLG7KDC
- eL1pQ/bfLp1vNlAym6z4k6tv+bx0gUkyXVZOv8+6ZL2c5bJpjCt3jN6fsYpKkp8ih3ojUf6jO6mtx
- 5w5whiwmZ3tNcCY/U5txBV4AlqUjI2j+XBhDxvJpwtE0YyXtMNdmz8fopXF3kRqpmNVKKW7W+3FHW
- 0ogN00A==
-X-YMail-OSG: stVW9EoVM1mHGs1pHDcuacc0MDQK_C9DlqoxrzMc5uix5jGvaCqY2N4b1sDsaYS
- FxDSInaZw4_kxHC_ks4U4f1tXICadEwU843I.ef.8ioarULnDhv1u_QnkHUCc0iWAKytaLjYd4zR
- LPwSZpZa11wNBDMHqJhtHsp1INGoD7yp8loFcxJgh9M9TVFWlI8ysM1JJaobLmi1HgvLbqCj2j39
- 45gVyn3GG4KOZU2NtVVPnpP.biKQJnHZYahbhXhazwkQoZBgUWsS2UltKugtitvAEX_LxHa7pn16
- xpc6YPpGwZ0GKC7oWFGtJ0Vgbd411568ICXsQDri9y_YX2Gs93D_LwjcKYzjC8BBqYQkLTL45Acy
- 3tsHrKxSeT5uE_KkycvD2S9Yrddd.iTkJEk_AMdUYa6KertkC6iBabLJnEDqIxT714XeuDvbQtKI
- x_qf3JG5ltu6AGx5TERnrAa8ugR9McgNBCIyZ.njCyJWWMfHmHEqV8KgRLyL4SRc5RuP2bPnBKi3
- x8CInsY6eBLwxtLOJMP59ibDCtDtnnt5gWC4IvI7i2ZI6cCIBzUCWrUA1Y44QCw73lE8XkUPW0fE
- mRIEfFGu5on_othCvvICcNQySaDQp32K_IoY5oRoQ4NAIDhC8pNUaHoujxQuLnK2uQ9bTYzeJjjV
- oJhViI2uoKStNnyAjX2KXZ529vq8LDviPgpxKs.QnYjgy9NXJO652nUMnU2gyyYCW8JcP0nf7U1j
- wu6icoJWsqprojxJLkB9LiItPJSWhcUBq5HBWi8h287eLwbwdhvvHEL2dBgFr4mJ0y7gqJhW54Na
- eg2tB6mkbCPTq0uOAeEFS1f2Ws4YDa7J_R83wpIpN1NAUTh5frmK6sHF6M5gC38Ug6XlGsz74ySv
- RLZbZy1bC6XgkOmyXUuCZMqOMmrib8gfrJw8LOSLDCxHoRMQNVBLUN1ZmebB2yT7nUfs0SvtSNVz
- uUl6ynVUxI0gtaZz36qBQSlCs7LTqpAppwjumiC96wl2rBf3FmWmu29W5SAX8UMU3j2.1Yh3FiTf
- bnCW3OY9tTeen.JaHfkUSJDvQGffIlV62NjFfcGjkhmLfEFBvSOSNNMC6ai8O6TduRsMHPH_8QO2
- C4Ago4iNKBaFCM264VxSet.TVGAWFdohHGjXXFzosKtB4LHiXWuUA.axfQsD7iYnBku8_n.RjBbC
- .ixJzFnccp1G9sBp2Ym7Sc27.HY7SDiKBwTMVOh1kwVoiqMmZBJ4jbVMQ43KHFtz0T1XwYezvAzD
- sY4Y1YTMTKeuodykOhYJbJ4Z82erRdSojru0vXZb_KRdMxED2KUOxVBBk3BUTXMJYwDoHbDsbPum
- kgaFJOysodUno7Pfqe41ojUT41ifQTRI2NJpvn._ITo7BmRQ2aRCIJLhqO70xLnVJk8kmBHlQ9ym
- dlGTwfk7AM05RDd2G4jlwfgGpr3C6UImYkG5eliuZTmZhwawikJtlF3NYxozvJmsDhqJhIpZwAsY
- fJVogxENGI33txvmihVTQ_l88uIoO1YVy_noepnZ7J0OFylwuEZrD3gYWdHYHqTUVG8XDalPxNd6
- 9i54AuGUi8pxjYWArvOw3DuiWZq7IF.jHgfpuIVaJKS3DstRDSDazzezYqmZWhRxw4Zry1HS2_B_
- LRDw8VpO5OL8Le2ALCA6D3DxgFNOt9aonbTJO99SWirKOZWYtkmN2GaHk1wwo7StZ7O2r5_DREJC
- fFWDbIdSWduXPC1jkpjtDCDqrwDeM8ASBYfvf0uDOdlCAkWXta_nH5epzTgPBkRN.98xRtxu888J
- cTMtjGYfmfeGttqDpT1yNCMukfSBGwPYo_EIpacrnwEbIjD7R8QtCbfvVdCuyVuoXitL3FeerDs2
- nmWrtpLsVLI7cl4lhvmKQC_JSE.u0svpx16IGqkc4uCKlCJoC0PM3l47lNLCsLNnJD_HF2nE5GeH
- LHSOQeqZDz6hAakIqIJ5UMWwAZ1vX0ne134rCIiyY3EZVSDnvZwGoyEKkPVIAHnpVZ5LCuSUxAoN
- SSaJKL_3_mHddrbRw7zihZ3D1_ciNzJCTycGM5yDS91D4xV.m7GbRM_2iwqdzt5X8mHILlkjDNY1
- xLw1WwEK7ZmStFcyj_wZRp1QMHnxxW6TjpUtWSKXqdZNMGqM0GULH3fRlvvl58B1PPvoTI1VyPgm
- J9esuT3.cc1pwwfDuYvLgqVwFISRob0nAqv1rS7hd0q3U8T2ILHZq148hktoZGO2LeKjiMxCtTd1
- IJnLJR0QZoDumB0g2CKypT4FcYyomaDuYLgr9fdZOJu.Jhp1ejczfqdsSndh0zUc-
-X-Sonic-MF: <venkat.yadlapati@yahoo.com>
-X-Sonic-ID: 6fd5b30a-9bd6-403b-94d9-cae8f9e244e0
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic314.consmr.mail.sg3.yahoo.com with HTTP; Sun, 13 Dec 2026 09:33:10 +0000
-Received: by hermes--production-sg3-5ff9d6888d-cf5wf (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID efc9050a4d651135436c58886ab7d880;
-          Sun, 13 Dec 2026 09:33:08 +0000 (UTC)
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-To: Linus Walleij <linusw@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Alexander Letuchiy <asalde.le1@gmail.com>,
-	Sean Wang <sean.wang@kernel.org>,
-	linux-gpio@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 3/3] pinctrl: mediatek: Add MT6983 pin controller driver
-Date: Sun, 13 Dec 2026 15:03:02 +0530
-Message-ID: <20261213093305.1123493-1-venkat.yadlapati@yahoo.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <DPr0baoT_dxupIABb9rM33mA4kCWRHUej7-HB30A1cXO9eltkuCwyHPPpED4T3stogsDjVxjudAxpYpq0jciLKjzrm0WSxtwX3StBJ7UfnU=@protonmail.com>
-References: <20261213-aries-pinctrl-v1-0-1fa6a7131699@yahoo.com> <20261213-aries-pinctrl-v1-3-1fa6a7131699@yahoo.com> <DPr0baoT_dxupIABb9rM33mA4kCWRHUej7-HB30A1cXO9eltkuCwyHPPpED4T3stogsDjVxjudAxpYpq0jciLKjzrm0WSxtwX3StBJ7UfnU=@protonmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kmw13EjP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AD8E1F01562;
+	Sun, 13 Dec 2026 09:33:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797154395;
+	bh=IdK948JNX6O6SwNlmysipQ2vgEUApSbdTMR5IOqfjbw=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=kmw13EjPBt4+NIRNxyhFMwAR56hKkovNGCf9fLRgoYQch//E+XjvmBNL2AVX7AWyu
+	 gHIqSlDaIwcva1DhVXfisagrOTVx7IIr8IPhUDvDSkiCrN3t1aL/8FsmuG49KDp/za
+	 BwmiopiSRSpEWRECuO1yNjp31C/6XtGxxStSeyzll9T8JZlJKyTqP7IG36rRQhIXpj
+	 P5Nc+jRqTm9CeeznTd0g+0+EpCukeftHspKRMQkWRGLxv4rXKdjVKnMHUwxhICSALc
+	 k8ARvW6+epkuqrN74lgCbFrJieVvCsBJjepbEu934FuRfnvXb/7DRgfw3enSrI/eO2
+	 ZwJpeflHW1SNw==
+From: Chen-Yu Tsai <wens@kernel.org>
+To: andre.przywara@arm.com, robh@kernel.org, krzk+dt@kernel.org, 
+ conor+dt@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org, 
+ Enzo Adriano <enzo.adriano.code@gmail.com>
+Cc: Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>, 
+ Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>, 
+ Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, 
+ Alexander Sverdlin <alex@sverdlin.org>, Jun Yan <jerrysteve1101@gmail.com>, 
+ Lukas Schmid <lukas.schmid@netcube.li>, 
+ Cristian Filipescu <filipescu.cristian@gmail.com>, 
+ Norman Herms <dockseed@proton.me>, Daniel Golle <daniel@makrotopia.org>, 
+ Alastair D'Silva <alastair@d-silva.org>
+In-Reply-To: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com>
+References: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com>
+Subject: Re: [PATCH v7 0/5] arm64: dts: allwinner: add A733 and Radxa Cubie
+ A7 support
+Message-Id: <179715439119.448095.3496145853804964874.b4-ty@kernel.org>
+Date: Sun, 13 Dec 2026 17:33:11 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,33 +69,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.14.2
 
-Hi Roman,
+On Thu, 03 Dec 2026 11:24:50 -0500, Enzo Adriano wrote:
+> Add the common Allwinner A733 device tree and initial Radxa Cubie A7A,
+> A7S and A7Z support. V7 collects the v6 review, including the LPDDR5
+> VDD2L (ELDO1) range, the eMMC PC0/PC1 pins and the DTS coding style.
+> 
+> Base: sunxi/for-next (e100b2aed274024be7608900fafdc59a386edb3e).
+> V6: https://lore.kernel.org/r/20261126-a733-cubie-a7s-dt-v6-0@gmail.com
+> 
+> [...]
 
-On Sun, Dec 13, 2026 at 09:02 UTC, Roman Vivchar wrote:
->> +	PIN_FIELD_BASE(0, 7, 0, 0x0300, 0x10, 0, 4),
->> +	PIN_FIELD_BASE(8, 15, 0, 0x0310, 0x10, 0, 4),
-> Why it can't be PIN_FIELD_BASE(0, 233, 0, 0x300, 0x10, 0, 4)?
+Applied to sunxi/dt-for-7.5 in sunxi, thanks!
 
-No reason, it can. The mode, dir, di and do registers are contiguous,
-so in v2 each becomes a single PIN_FIELD() entry, as in mt6895 and
-mt6878.
+[1/5] dt-bindings: arm: sunxi: document Radxa Cubie A7A, A7S and A7Z
+      https://git.kernel.org/sunxi/linux/c/0c98115d5393
+[2/5] arm64: dts: allwinner: add A733 SoC description
+      https://git.kernel.org/sunxi/linux/c/87267954416b
+[3/5] arm64: dts: allwinner: add Radxa Cubie A7S board
+      https://git.kernel.org/sunxi/linux/c/fcb1d7216142
+[4/5] arm64: dts: allwinner: add Radxa Cubie A7Z board
+      https://git.kernel.org/sunxi/linux/c/bfe1c1a87372
+[5/5] arm64: dts: allwinner: add Radxa Cubie A7A board
+      https://git.kernel.org/sunxi/linux/c/05186677bce8
 
-> Is this a downstream driver? Please make sure to review downstream
-> drivers if you're sending them.
+Best regards,
+-- 
+Chen-Yu Tsai <wens@kernel.org>
 
-Yes, the pin, function and EINT tables were converted from the
-MediaTek downstream driver, and I left them in the downstream layout.
-For v2 I'll go through the whole file rather than just converting it:
-merge the per-pin entries where the layout allows, and drop anything
-the upstream core doesn't use.
-
-> Take a look at mt6797 pinctrl (with recently merged changes). It has
-> more readable table.
-
-Thanks, I'll use that style: range initializers for the pull type
-table and pin-name comments on the IOCFG entries.
-
-Thanks,
-Venkat
