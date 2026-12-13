@@ -1,79 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797179640;
-	b=pUwNxHc/iiizMxSNBjr6f4Yn33QJTVQXGf9gaDg7DhyACqNKDVFtgUn/2NjdApz0F7tZ
-	 z5YXpDRdllr6IiTpx9vbwfAtiZ4V2B4Y7l0EBhtkLdRRH2DmAuJIBrUAJt4N38o3Dwn06
-	 rD3VU6SAxn7i0v8QCVUn5g5s6/7Y9UL2mGKbE1UgLuPMPvezMkej7sTSrg4Yos0+2ZvDF
-	 g3FLZU84sRV2nPRl/zw24018CYV7ryEgD0cS0lTe/WTkfFc5+v0iv6hs08cEkKyN19mEQ
-	 g5JIP6nEqzzXe1CUHsvu8/hoifqjiv7U7WF5oTlwZPOs+ABqR34sJpiZT7ByqQaMChQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797179640;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=E8FM47/QaVBbmSXTfvEO1JWBRB81TYDIhOWfd1ipmj4=;
-	b=dKL+IpyGR0P3p6U3BP/D4EkqldmEzeg4oUYVZK47DdFNdgHYXtIuJKXOtO0Q1E/Q+GEi
-	 DaMdT3wilJkyOB0Wh5dEYIdbRVuHP56fypJ9GozyX5SXJXWTjLGguHiEHZR4lWZx4cOZm
-	 625LFrL1ep44+C0LT7HBOCxxPsIViGy4dAZAJyWX/V7XZdYEoeZKbWoGrXt4G80yyg3aL
-	 db1CE6btA/6mcPuO0ZsdhlpbvQULaqpgJw/MIvaEY5TD+5FkumFEGYX1bRyiz/TK1w8+V
-	 7VC4Hzqu3QjAL6t7rUv136QuwkPDgqVYlt9D+iA1YDrphpO2n2DtE8heb6SEWckMXzg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="m/dD2450";
-	arc=fail smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797179669;
+	b=ye7l6s0oO5FA1OY+ujpv2KjPQV/Lj5r/nLhi61pm/4P7eTGQxsiikkuR+Y/31McMP2L0
+	 P3yIAseaJFHzEUY9H4ojxenbSlP86kViwbZWYVN45XvybrUs6m/MkFDDbPS1o4pwhTQYq
+	 vDALVcWWgnfrb3pkHyPeWoL4/o34GZZsTH/G8HwI5Lx7M3s5q450rydW/cya89TZeWtcw
+	 n2m3Bm0j9d81/7A2HHA6pvPzVKUc8fqWxhSmcuNwVrbwQkGvaHXtMffGVo9MYZ7XhlUDZ
+	 k745G09xgi24UlQhTv0QrcUc+Kzo7jinN1MdDlVcoM9l68xCeab6ezriZazgYeewtyg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797179669;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=B0xwmGc0qGt1Lb2LTmI5NPfixwjEmdKBRO/pcNTOJr0=;
+	b=VYfiZxIlTcr3LAFB1TGvcsmYOh/Wm0vTwzpQNr/Uc2IlvlyLxktFHKSphz/HCJ47mPQs
+	 mAOnfZsvfo2wECdLGRsfZLRWuWOmAEn/l74NPe68JGR0K/qfnJVYFGxEEQG1Dpt7jyeFE
+	 hv/dOoEYfenNTkzICtasCr5naxcDzPe+pFOe6TLTA0YMQt+bdfirT5f0hEGsBKTWuLPf3
+	 WHWvbrf3RRKEwx1EFmuRi8KLZFTM+1otjsNS9wyeZewXvukm7jLAXjTWsJnG8/bESungQ
+	 TmtLB22f59RYohZhGjeDlhncqrzZZMIll2LtH8SM6ik6Q3+NnRKobGP0tp4nqr7PeBA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KVMXJmit;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB18F606A327;
-	Sun, 13 Dec 2026 16:34:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBEDE606A31D;
+	Sun, 13 Dec 2026 16:34:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m/dD2450
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797179640;
-	b=iGNRz8xF0NVjRDq+R88ht5/eW0XHb/AksWSaOqMlnWUuwXtpsbe21smf6ilKDr6AlzRI
-	 lLOxtjeJXsp6KTG6+a+C34Ok8qQBHbaYblcUeor0S2VGf5XX/fA9bK7MGfrHev3WV1Z0A
-	 1emXjjzyCEnPfPyIbcK/xY0cKMFPG1izelQCAT1ShzG0odisH/U4erifSEaXSdIJHVQ6j
-	 4VKmIL94xHKJsMDhBcCfzLBQJuTdR9RTaQ9KoYxLOgx/5w/LMc4vn+i+FQABu6nh+JsME
-	 2XqpiGDWg4qmzDvtywFU5/mCRipPDaHRt99XcXeCSkQA9383Zg1IOvsGS10SXK2WYww==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797179640;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=E8FM47/QaVBbmSXTfvEO1JWBRB81TYDIhOWfd1ipmj4=;
-	b=0vzL6lL1OU3HW3Ohtfks8JSR6MLzgyKERLbsob3eKZbASLibDL8F5vEFP590PO6Z0fkv
-	 ISq87nUsAtBMQwvqS5pfcdYFB/T150HuUmZvTSRMOOPyDJCiweiSdIZrmSOTkuPoDj0yZ
-	 fTQuR4sPeaORinovdRkVbik9At7a0fBuTKWOzb/71Yfm0oko6FvuEIDzw+wAaqrgktQS5
-	 q8KY7OqKS3itT0oxFv8wnWIOAqPIb+Ypng8KK+BadMRqPTQMFJaXuaOpeiBipQrhi7Q/2
-	 UwQubm6rWJk2vjWYMRWVdJDra4MoDmLQVlL5HjKBtMmrh3jiltGmYsNefd2XqcEWMRw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9DF061F01562;
-	Sun, 13 Dec 2026 16:33:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KVMXJmit
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C51A1F00936;
+	Sun, 13 Dec 2026 16:34:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797179640;
-	bh=E8FM47/QaVBbmSXTfvEO1JWBRB81TYDIhOWfd1ipmj4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=m/dD2450sH6UguFrQiXigIV2Dr+mF6wwT1t3ULj95gS3ewT4dvkf/cYYmlXK38Tvt
-	 FA5B5Q2gSFzIDDHtWcU7XgKT7jNczhXUCH9i0JEYuZRroSZG3kJWJwQ3kGMUlBt3zP
-	 hozgN+vVlHMGpKg0uUS/pynAT3l5Qxy8HOcYl8FjlMoho8K017+SmaQ5HbsrMKMNrf
-	 CVQSHhhwyj9xquPhxrbXBupJkK28olFV3cAWG8WNgbvbe6vqF5oSh+kkWyC/BsnImS
-	 tvapeJ7qHFHeUoF5vvo7j8lbeP1+Op3IhEmP97Xo+SLH78B1IYSYYtBN6w0Mr7HjfK
-	 TJMkWL0ZcNKWg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2C8F95356E;
-	Sun, 13 Dec 2026 16:33:59 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Sun, 13 Dec 2026 16:33:57 +0000
-Subject: [PATCH v2 1/2] ASoC: Intel: sof_es8336: Unregister the card before
- putting the GPIOs
+	s=k20260515; t=1797179669;
+	bh=B0xwmGc0qGt1Lb2LTmI5NPfixwjEmdKBRO/pcNTOJr0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=KVMXJmitH5ONeqJwIn1G7GqY7tE0gZMCp925YLkFMTl6lo83d28DxGvUe1zmwwu8u
+	 d0gAcAAleGvisggBI9jnGB5b4F1g3Lclyra8C9TgEQmFNnXpJQ1SyVAPJDpy/fDYVE
+	 Q0+9Qf0osVlS9e612WJYpSUmHqOykrkPHrt/oXGPbCQsFX2waFvtICWRPhij20E4DX
+	 XszNBfv7xfT2AxpkSemTveSL+Qrshi22DkLCb9nh56TbqFmpFAXJmSj/9wORHbmRm2
+	 ubV3jYH0tIxvQKQ4ETnXOXTrN1btw90cq5wuAvPg2Y1A/Ad+tVNmKVHCzScvyIBEmp
+	 mwmoNm4KJdB9Q==
+From: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Xilin Wu <sophon@radxa.com>
+Cc: linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Shigeaki Asai <asai.6265@gmail.com>,
+	Kel Modderman <kelvmod@gmail.com>,
+	dragon@radxa.com,
+	Stephen Chen <stephen@radxa.com>
+Subject: Re: (subset) [PATCH v3 00/10] arm64: dts: qcom: qcs6490: Radxa Dragon Q6A feature enablement and fixes
+Date: Sun, 13 Dec 2026 10:34:20 -0600
+Message-ID: <179717965810.1278047.16618580165410203912.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261213-dragon-q6a-feat-fixes-v3-0-d8bd3ca545bf@radxa.com>
+References: <20261213-dragon-q6a-feat-fixes-v3-0-d8bd3ca545bf@radxa.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,82 +72,44 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-sof-es8336-v2-1-fb49e8b15276@gmail.com>
-References: <20261213-sof-es8336-v2-0-fb49e8b15276@gmail.com>
-In-Reply-To: <20261213-sof-es8336-v2-0-fb49e8b15276@gmail.com>
-To: broonie@kernel.org, kai.vehmanen@linux.intel.com, 
- peter.ujfalusi@linux.intel.com, yung-chuan.liao@linux.intel.com, 
- cezary.rojewski@intel.com, liam.r.girdwood@linux.intel.com
-Cc: pierre-louis.bossart@linux.dev, mchehab@kernel.org, perex@perex.cz, 
- linux-sound@vger.kernel.org, tgaraev653@gmail.com, 
- linux-kernel@vger.kernel.org, tiwai@suse.com
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797179637; l=2229;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=hFD/wfS963anRfdjrZkNMoHuttzaPcI1CCnrhk6GoqM=;
- b=7aBoeVdndLyAsIlo4FInHjr3WxhZ9BNXp60uifA+J9tG27301LYDpy0zNiUUypbkvSi7UNmHN
- 5GfuOHX9IxLCP+iUeErrsWa0MyMSF+LFQRmsfn+vn2m6GkE3J20oarm
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
-Reply-To: shyckless@gmail.com
+Content-Transfer-Encoding: 8bit
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
 
-The card is registered with devm_snd_soc_register_card(), so on unbind
-it is only unregistered after sof_es8336_remove() has returned.
-remove() cancels pcm_pop_work and puts the speakers GPIO before that.
+On Sun, 13 Dec 2026 17:48:58 +0800, Xilin Wu wrote:
+> This series brings the Radxa Dragon Q6A (QCS6490) board support up to
+> date with the latest official firmware and enables additional hardware.
+> 
+> Fixes and alignment with latest firmware:
+> 
+> - Allow QSEECOM for UEFI/efivars support
+> - Align reserved-memory with the latest firmware memory map
+> - Drop QSPI node now restricted by TrustZone
+> - Switch to board-specific CDSP firmware matching new WP boot firmware
+> - Correct GPIO_27 label
+> 
+> [...]
 
-Unregistering the card runs snd_soc_dapm_shutdown(). If the speakers
-were on, the PRE_PMD event of the "Speaker Power" widget calls
-sof_es8316_speaker_power_event(), which queues pcm_pop_work again.
-The work runs 70 ms later and sets the GPIOs that were already put.
-By then devres may also have freed priv, which the work uses.
+Applied, thanks!
 
-Register the card with snd_soc_register_card() and unregister it at
-the start of remove(). Then flush pcm_pop_work instead of cancelling
-it, so that the work queued by the DAPM shutdown still switches the
-speakers off, and put the GPIOs after that.
+[02/10] arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Enable UFS controller
+        commit: c8f2f271aacebaf498ff321038649e8f70c9b8f2
+[03/10] arm64: dts: qcom: kodiak: Add sound DAI prefix for DP
+        commit: 1f7dc8e13205ca79999bb01d4b15c267a87cdaa2
+[04/10] arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Enable USB 3.0 and HDMI ports
+        commit: bef49a275ce737ead007f2829f2e28b2115d57db
+[05/10] arm64: dts: qcom: kodiak: Add I2C aliases for CCI
+        commit: 958015d54e2dfb991f8842b38cd274e74b1705c6
+[06/10] arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Use board-specific CDSP firmware
+        commit: 38354e1e3a25d2adada131e76689eddd56a7922f
+[07/10] arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Drop QSPI node and reserve its pins
+        commit: c0407944fc761e7518d1baaeeaf7c87d8e774cb5
+[08/10] arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Correct GPIO_27 label
+        commit: 6f6f6dd4e8d882e53974d186d860679c9bd394b9
+[09/10] arm64: dts: qcom: kodiak: Mark secondary USB controller as wakeup source
+        commit: 2dc6e9dd32353907f79f8641a1ab0d7f50516bd1
+[10/10] arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Align reserved-memory with latest firmware map
+        commit: 1f50819aee742e41d88a5fe7e4e3f87108e0eb40
 
-Found with a static analysis tool and checked by hand.
-
-Fixes: a164137ce91a ("ASoC: Intel: add machine driver for SOF+ES8336")
-Cc: stable@vger.kernel.org
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
----
- sound/soc/intel/boards/sof_es8336.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/sound/soc/intel/boards/sof_es8336.c b/sound/soc/intel/boards/sof_es8336.c
-index d86e4aa940ec..5b580e0eb304 100644
---- a/sound/soc/intel/boards/sof_es8336.c
-+++ b/sound/soc/intel/boards/sof_es8336.c
-@@ -775,7 +775,7 @@ static int sof_es8336_probe(struct platform_device *pdev)
- 		card->components = soc_components;
- 	}
- 
--	ret = devm_snd_soc_register_card(dev, card);
-+	ret = snd_soc_register_card(card);
- 	if (ret) {
- 		gpiod_put(priv->gpio_speakers);
- 		dev_err(dev, "snd_soc_register_card failed: %d\n", ret);
-@@ -795,7 +795,8 @@ static void sof_es8336_remove(struct platform_device *pdev)
- 	struct snd_soc_card *card = platform_get_drvdata(pdev);
- 	struct sof_es8336_private *priv = snd_soc_card_get_drvdata(card);
- 
--	cancel_delayed_work_sync(&priv->pcm_pop_work);
-+	snd_soc_unregister_card(card);
-+	flush_delayed_work(&priv->pcm_pop_work);
- 	gpiod_put(priv->gpio_speakers);
- 	device_remove_software_node(priv->codec_dev);
- 	put_device(priv->codec_dev);
-
+Best regards,
 -- 
-2.34.1
-
-
+Bjorn Andersson <andersson@kernel.org>
