@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797175080;
-	b=sCWeIUHPW85To8BMkdGqkiVfmosO2uwQF4aRgfpaNRivFXzuTLjycRuTzM6QT0StCdZZ
-	 OPclK83EoEDsC1JWirp5QZm8lVYdCPgviLaenmwE81Ld+Dgm5gZFCS4f7VXw8JxVwsRxe
-	 mnUKpTqyYHlaDjfsBHr4SOEEIItEZYdVo3lCsx61ao6JHeo7Zsbd9VWwsZFfjNa2sUf1B
-	 CiGcPVqAGzafb2KeJtu09hpT1RtIDK/ZAPAYAGXVvQUhqIGFKQ8JqFPjCqGP2NDmUpqhT
-	 7lpsqHnf4pwiXblsHTR3qI1H+a/2hilQ88pPiL7nWW96H/U6ObfUWoUfFJrUvBrNFww==
+	t=1797175085;
+	b=anjChHv1HZchLs9XgAPhjOohMyGLwL92mOmTyYt1krlBlOZa9MXtRI7upLGAJQUSSwnw
+	 ZEyw2mcUWAOeT1rdPdAIPpZI03cB5jZbeub0uLU+NLzNG+LFlOuY8FXL1eLIB8rQaavsE
+	 UcA3LXCe6qTtYZ3YnrJ4a3pVeYxOGa/5OzaI9fSJ9Ycu5H7l8vY1PzDmi3s275cLAaVSz
+	 gii4er5wOWOAnn5b9KwY3xjy0hOjf+EehD/tnyto1PnEnCNNj39Ni0hrFIHGwE6ZSi54c
+	 6VhrE1Hxfp0OSV0RlIcvqQGgogtoE6aBXG6En7vhsPAgD8OqdtTja01GD6s1Y1Gw8tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797175080;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797175085;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=dkQ23XxkPvgFau+DZCX4Nh7bcJvi7A+eLl8Yn208F1c=;
-	b=ESvrcH5ewrTBiNO6tkVfgj+HHzMw8/iI32h5qhjavMy7DFdk2EierNqnMyo3uM96jEb5
-	 2oYQlmVfU6y/nFQFwltPUntCy8oBjkK7OSLGSdIm77TC7IMMuTPI+cilHP/pSz5CKNZeb
-	 o00Q8x6sKi1O1oXk0y0JieA7HPmzNBYq/IjbNONGMq9QQ3CBOYfoXU2zp6QBxP0HVinwO
-	 OvKIBQs1HJHAeEcbSx0nEYWRZ3G3qwRwQeQ1qsAhpkeSIJOqIXXOkKWpFE2VMBi/d1NfW
-	 UdpDJ+0qsf7xg0E9u98xcxN5AaIcEmnNUXnuWqk2oVcdOC+2PT7t5Wxc3L55SbszRwg==
+	bh=C/ZzHLKTghBazyiNkHXUcpSKq5xx1OFTk7AnyZcihVw=;
+	b=VDaO9O5aDV650q32vEgaG8m+RvPewdTwPQvpnbcn7PIuGzDW8OmhZGBF17DKrLoR+Dlu
+	 zhMrjAMhiLVvxCUNQJRCZwElI3EMYx66uFXP9HylzS4XLPL7efEqSjWanOVmdyENBwXKP
+	 v8uQwKVJEKy/G4J4FyBhH7YQRhSnsUsHOI5jq+r76FA71bQrLkdN49RJioC1z5tlnNQ2D
+	 wGpATmC1s1mLfwnWWgfHNpNjBUIAu2JNjabXwS+Cw7lSALvIdov1ri4hWsFbzv5xMOf8X
+	 F9CiwcOdARpyA+q8OHZPepzEagJqoO6yvhrlTtgLKKfW+XxMi/dn/TLk0PHeawv7pSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TPJAQ5D4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxlYJgC4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B77E0606A32E;
-	Sun, 13 Dec 2026 15:18:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 586EF606A6B4;
+	Sun, 13 Dec 2026 15:18:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TPJAQ5D4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D60D71F01567;
-	Sun, 13 Dec 2026 15:17:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxlYJgC4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EB901F01562;
+	Sun, 13 Dec 2026 15:18:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797175080;
-	bh=dkQ23XxkPvgFau+DZCX4Nh7bcJvi7A+eLl8Yn208F1c=;
+	s=k20260515; t=1797175085;
+	bh=C/ZzHLKTghBazyiNkHXUcpSKq5xx1OFTk7AnyZcihVw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TPJAQ5D4A6Gg8eluXVQjPobU4VagHM8ySBPApv8dTkfq0pM9VjYYxgW7wwL+/F991
-	 yA84GDU1MWQroiLZr1Y7pOmujYkACmFNROb7noSQM98XhTS9mjVSqBWF2OQ4XVL6+u
-	 K4OfVrJnF1VJWB033ctrCoEzmqOe6Ycfo4toA7ae+BlC/RNjhLeKiw+6EKcODugLy5
-	 ZPFHOyrNnBtRhWZ+QLAiJScJhSh7aCGFfRpfCQTOl4rBLfGQx0y6Gsi+Nwz1nAg4L3
-	 77yy46yMm3tR6RIDbWiLRUGvJ/Rn9P6/KYlJ2xNAWFc1YEvAbe057daXmq8PpK+KrY
-	 yhnM/NmP1MCfw==
-Subject: Re: [PATCH net v3 04/10] ice: restore the default XPS map after a
- netdev TC change
+	b=CxlYJgC4B1Q9LV7aLac+yaQPV535WeqM0T0QGR4l3gg9tIukFKyECLBPJ73ZiuPZN
+	 Ob3aYY/2uqAAasbyoSvRyENWIjReysgc/WbdWPhnCJi/o4cvdvzKV3/0vt8IfU8ZD1
+	 ge/R/Cyemc5kiXf/0hiQm5WqYnwAGqBxnx3dSiDj+YOpuip2oqPXN5QNJdAh+uVAjI
+	 i65jSb1+VMEKBIX1qIbTIuqDJgUGX5nPCX+Gh4jPiW2Dx+tAOzrUyjCk1P/WmhdskJ
+	 QlqETwcZTI2gE/4UXReaQ/ACDScxd6l9dmUgXcFc8AxFLilfb/J9TncoGszi5SeMv2
+	 fwkmLkzOrMqcQ==
+Subject: Re: [PATCH net v3 09/10] ice: program multicast magic wake before
+ tearing down the main VSI
 From: netdev-bot+sashiko@kernel.org
 To: poros@redhat.com
 Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com,
@@ -55,11 +55,11 @@ Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com,
  stephen@networkplumber.org, intel-wired-lan@lists.osuosl.org,
  linux-kernel@vger.kernel.org, bpf@vger.kernel.org, alexander.nowlin@intel.com,
  ivecera@redhat.com, aleksandr.loktionov@intel.com
-Date: Sun, 13 Dec 2026 15:17:58 +0000
-Message-ID: <179717507845.3136.2157289841928081527@kernel.org>
-In-Reply-To: <20261209143152.1367868-5-poros@redhat.com>
-References: <20261209143152.1367868-5-poros@redhat.com>
-X-sashiko-severity: High
+Date: Sun, 13 Dec 2026 15:18:02 +0000
+Message-ID: <179717508293.3136.13109358955133917705@kernel.org>
+In-Reply-To: <20261209143152.1367868-10-poros@redhat.com>
+References: <20261209143152.1367868-10-poros@redhat.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -72,10 +72,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -83,121 +83,103 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The fix is incomplete.
-- [Low] The comment in ice_cfg_xps_tx_ring()
-  (drivers/net/ethernet/intel/ice/ice_base.c:275) still says "We only…
+- [Medium] On bonded or teamed ice ports, the WoL setup that this patch
+  now programs early in ice_remove() can be overwritten before the PF…
 
 --
 
-ice: restore the default XPS map after a netdev TC change
+ice: program multicast magic wake before tearing down the main VSI
 
-This commit clears ICE_TX_XPS_INIT_DONE on every Tx ring in
-ice_vsi_cfg_netdev_tc(). It also moves the ice_vsi_cfg_netdev_tc() call
-in ice_vsi_open() ahead of ice_vsi_cfg_lan(). The default XPS map is then
-programmed after netdev_reset_tc()/netdev_set_num_tc() have dropped it.
+This patch moves the ice_setup_mc_magic_wake() call in ice_remove() so it
+runs before the devlink, netdev and VSI teardown. Before the patch it ran
+after ice_deinit() had freed pf->vsi, so the Manage MAC Write command was
+never sent on shutdown with WoL enabled.
 
-> diff --git a/drivers/net/ethernet/intel/ice/ice_lib.c b/drivers/net/ethernet/intel/ice/ice_lib.c
-> index 910951a179502..c54b87e2ce470 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_lib.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_lib.c
-> @@ -3267,6 +3267,12 @@ void ice_vsi_cfg_netdev_tc(struct ice_vsi *vsi, u8 ena_tc)
->  	if (vsi->type == ICE_VSI_CHNL)
->  		return;
->  
-> +	if (vsi->tx_rings)
-> +		ice_for_each_txq(vsi, i)
-> +			if (vsi->tx_rings[i])
-> +				clear_bit(ICE_TX_XPS_INIT_DONE,
-> +					  vsi->tx_rings[i]->xps_state);
-> +
-
-[Severity: Low]
-
-This isn't a bug, but the comment in ice_cfg_xps_tx_ring() in
-drivers/net/ethernet/intel/ice/ice_base.c still describes a one-time
-initialization:
-
-	/* We only initialize XPS once, so as not to overwrite user settings */
-	if (test_and_set_bit(ICE_TX_XPS_INIT_DONE, ring->xps_state))
-		return;
-
-With this clear_bit(), the bit is reset on every ice_vsi_open() and on
-every TC/DCB change through ice_vsi_cfg_tc(). The default map is written
-again each time the netdev TC/XPS state is reset, not once. A user-set
-xps_cpus map is also replaced by the driver default after ifdown/ifup.
-
-Could the comment be updated to say the bit is reset whenever the netdev
-TC/XPS state is reset?
-
->  	if (!ena_tc) {
->  		netdev_reset_tc(netdev);
->  		return;
 > diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-> index 3824823a499cd..5a4afb2667020 100644
+> index ea2bac7df4ac7..c698d8bfa79f1 100644
 > --- a/drivers/net/ethernet/intel/ice/ice_main.c
 > +++ b/drivers/net/ethernet/intel/ice/ice_main.c
-> @@ -7499,6 +7499,9 @@ int ice_vsi_open(struct ice_vsi *vsi)
->  	if (err)
->  		goto err_setup_rx;
+> @@ -5394,6 +5394,8 @@ static void ice_remove(struct pci_dev *pdev)
+>  	if (!ice_is_safe_mode(pf))
+>  		ice_remove_arfs(pf);
 >  
-> +	if (bitmap_empty(pf->txtime_txqs, pf->max_pf_txqs))
-> +		ice_vsi_cfg_netdev_tc(vsi, vsi->tc_cfg.ena_tc);
+> +	ice_setup_mc_magic_wake(pf);
 > +
->  	err = ice_vsi_cfg_lan(vsi);
->  	if (err)
->  		goto stop_tx;
 
-[Severity: High]
+[Severity: Medium]
 
-This fix relies on ice_vsi_cfg_lan()->ice_vsi_cfg_txq()->
-ice_cfg_xps_tx_ring() running after ice_vsi_cfg_netdev_tc(). Does that
-hold on the PF reset path when ADQ (tc mqprio in channel mode) is active?
+On a bonded or teamed port, can the Manage MAC Write sent here be
+overwritten before the PF reset?
 
-ice_rebuild() reopens the PF VSI first and rebuilds the channels after
-that:
+At this point the netdev is still registered and ICE_DOWN is still
+clear. ICE_DOWN is only set later, in ice_deinit():
 
-ice_rebuild()
-  ice_vsi_rebuild_by_type(pf, ICE_VSI_PF)
-    ice_ena_vsi(vsi, false)
-      ice_open_internal()
-        ice_vsi_open()
-          ice_vsi_cfg_netdev_tc()    <- clears ICE_TX_XPS_INIT_DONE
-          ice_vsi_cfg_lan()          <- default XPS map written, bit set
-  ice_rebuild_channels(pf)           <- ICE_RESET_PFR only
-    ice_vsi_cfg_tc(main_vsi, main_vsi->old_ena_tc)
-      ice_vsi_cfg_netdev_tc()
-        clear_bit(ICE_TX_XPS_INIT_DONE, ...)
-        netdev_set_num_tc()
-          netif_reset_xps_queues_gt(dev, 0)   <- all XPS maps dropped
+ice_deinit() {
+	set_bit(ICE_SERVICE_DIS, pf->state);
+	set_bit(ICE_DOWN, pf->state);
+	...
+}
 
-ice_rebuild_channels() reaches ice_vsi_cfg_tc() when ICE_FLAG_TC_MQPRIO
-is set and old_numtc != 1. ice_vsi_cfg_tc() does not return early,
-because mqprio_qopt.mode is TC_MQPRIO_MODE_CHANNEL.
+If the ice netdev is a bond slave, the ice_unload() call that follows
+leads to a MAC restore:
 
-Nothing after that in ice_rebuild_channels() or the rest of ice_rebuild()
-calls ice_vsi_cfg_txq() for the main VSI. That covers the CHNL VSI
-rebuild, ice_replay_vsi(), ice_cfg_chnl_all_res(), ice_set_bw_limit() and
-ice_vsi_cfg_rss_lut_key().
+ice_unload()
+  ice_unregister_netdev()
+    unregister_netdev()
+      NETDEV_UNREGISTER
+        bond_slave_netdev_event()
+          __bond_release_one(bond_dev, slave_dev, false, true)
+            dev_set_mac_address(slave_dev, &ss, NULL)
+              ice_set_mac_address()
 
-After a PF reset (for example Tx timeout recovery requesting
-ICE_PFR_REQ), would xps_cpus then read all zeros on every Tx queue until
-the next ifdown/ifup?
+__bond_release_one() restores the permanent MAC in every case except
+active-backup with fail_over_mac=active. netif_set_mac_address() calls
+the ndo whenever dev_addr differs from the permanent address. That is
+true for every slave except the one whose MAC the bond took, and for all
+slaves if the bond MAC was set by hand. The team driver restores the MAC
+the same way when a port is removed.
 
-The other ice_vsi_cfg_tc() callers look fine:
+ice_set_mac_address() only refuses the change when ICE_DOWN is set or a
+reset is in progress:
 
-- ice_setup_tc_mqprio_qdisc() ends with ice_ena_vsi(vsi, true).
-- The DCB path sits between ice_dis_vsi() and ice_ena_vsi().
+	if (test_bit(ICE_DOWN, pf->state) ||
+	    ice_is_reset_in_progress(pf->state)) {
+		...
+		return -EBUSY;
+	}
 
-ice_rebuild_channels() seems to be the only caller that changes the
-netdev TCs after the VSI is already open. The kernel-doc for
-ice_vsi_cfg_tc() also expects the queues to be quiesced when it is
-called.
+Neither is true here, so it goes on to send a second 0x0108 command. That
+command carries the permanent MAC and only UPDATE_LAA_WOL:
 
-The subject says the default XPS map is restored after a netdev TC
-change, and the commit message names the ice_vsi_cfg_tc() path. Could the
-default map be reprogrammed after ice_rebuild_channels()? Alternatively,
-could the channels be rebuilt before the PF VSI is re-enabled? No later
-patch in the series appears to touch this path.
+	flags = ICE_AQC_MAN_MAC_UPDATE_LAA_WOL;
+	err = ice_aq_manage_mac_write(hw, mac, flags, NULL);
+
+This write comes after ice_setup_mc_magic_wake() and before
+ice_reset(&pf->hw, ICE_RESET_PFR) in ice_deinit_dev().
+
+The driver code doesn't show whether the firmware clears MC_MAG_EN and
+WOL_LAA_PFR_KEEP when a later write leaves them out. Either way, the WoL
+LAA ends up set back to the permanent MAC after the setup.
+
+The commit message says:
+
+  "Program it before the netdev and the VSIs are torn down, as it was
+  done before that commit, so the current netdev address is used again."
+
+Before 5b246e533d01, ice_remove() set ICE_DOWN before calling
+ice_setup_mc_magic_wake() and before unregistering the netdev. The MAC
+restore during unregister then failed with -EBUSY and could not overwrite
+the setup. This patch moves the call but not the ICE_DOWN ordering, and
+ice_main.c is not changed later in the series either.
+
+Should ICE_DOWN, or another flag that ice_set_mac_address() checks, be
+set before this call? Another option is to call ice_setup_mc_magic_wake()
+after ice_unregister_netdev() but before ice_decfg_netdev() and the VSI
+teardown.
+
+>  	devl_lock(priv_to_devlink(pf));
+>  	ice_dealloc_all_dynamic_ports(pf);
+>  	ice_deinit_devlink(pf);
 
 [ ... ]
 
