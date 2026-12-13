@@ -1,61 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797155250;
-	b=IZDb6t/G+GOY5OHHUnhZp+E3d4UzGNLmpcIUWciwuAmxv7cCBKHLeMrepUqtpiWra3Gg
-	 M/i99nQybUwfp8tAQplxtvqsdHT9QVoeMNdocMRAe9jzi2qqR90YqsG7TRYAv73TkUWr5
-	 LJHylJ5aRgB8SZptn5YqR8JlRjJLJhT9Z3uW7a/sDgYSAbV9K702hZ8YMGnhIEiulR3he
-	 n97nEZqxJ+LtUna/9eCQkk5SdvntTjUuYO+IjU6ak2P4pBe/S66IFQQicJM8bwrdGLPFs
-	 IPGB0/INR0yaFI8IzEW2tMOYAEZlbFK8cBzNljAalX8+vyKgKwR8hlfsoYQinNl/jyw==
+	t=1797155381;
+	b=mZuxgFXDJAxfeoMgiRlyQW8hRe39ASZQMU+MOtDuLBi7QSITPj5giaNjtrQFtVK2XxKO
+	 SN4nBUpDSMLeMrTy33tewDiLGXf8ET1uxas7uRP/BizSlQf7M1jAITb+wUTbKiiPV3Koc
+	 g70z51fYvJ2o0MnLFTdxndse4XFlU5igA7PkeiYFIuQqs3fKL8dxp0cdV3cQNiiDvbiB4
+	 ZgnOdgA6y02N0SShhT3hdof0/ppfa7z0utmfWEmDvuwAa8DL3TE6WrzryjF/mPu1ULDvQ
+	 Xy7Bb3OE4cD2fO6f4uf+ZVenx+XT8PbZM3zBD6xRpZ4tmWl9QgtapFumakQaGcj+w5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797155250;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=77pzvoc9HrJcum97nw6KHn0Zi17RUl9kL1hSwQsqSj4=;
-	b=CCt7l5HYQaL2IMTkbdDEE9bcTNA7DNz7OtfzIcNqJ5KiHpNqIzRhWJR8/iyfuafOPIGC
-	 cjITEs2JOJ7fPlxjDgWFjqvCUSLlu8SRHz2yJQvCEDF3D6rz8dMt2Um15CNKh6HSOa+kn
-	 CiLgS1/r+Z36a+cG9BA+wLk55Zc3wdJio7b0M/0wQhyum4zG0j9tWou8Fg+zFTmg4Ay3o
-	 m8goLl6bfPKGVW6ajWlVBEIcYGM+bMu03ABGxsb2IoJqsyz1/jq8Ajr3n8rqYFQfx3sRB
-	 Dhu4nUEhcEaRC3yLQr9Dd1XKVVMUxXwTynnQg2vLans2kQ8gSwaHJvpB4e42srtP6CA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797155381;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=qEmIqU1Wn0EX9VQWxgoCwWsQbCEb3kybBcTh9ypQy/4=;
+	b=ZvWCxkQB5JnZhzxQXoD4dD3mn3L+5Y6GU3FraJcKB1gUNJhrPT9Tjg5Dj3dsl/4K6aYY
+	 x3uGKc7CAWooLFVJ0r9rYocDE5ygWjbjwaFcHU/5ufL/wE35Ug/Ck2ftB5JZMtKmsavTj
+	 UH1JwGIcT2VBzILryxHHnP41uNuQ8qRJu1RaUbaP+jgyzBG+LPKw9PU22UkiJ+9lOfrCj
+	 Njc+0mbYoWJ/6/LM47NCzR/OqLHkWYx9PowqfdaQJYwo5ulFf5/qCH2Gfg8n8tlI4FM9f
+	 jj+fuZGmTVgog+pcmQ1mbpPh+cGGSJaVxqtikubkrm997OWs2RarS9JEM660ouRX4Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iiuh7mQ7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=radxa.com;
+	spf=pass smtp.mailfrom=radxa.com;
+	arc=none smtp.remote-ip=54.254.200.92
+Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F2B606A68E;
-	Sun, 13 Dec 2026 09:47:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iiuh7mQ7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 087CC1F01562;
-	Sun, 13 Dec 2026 09:47:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797155249;
-	bh=77pzvoc9HrJcum97nw6KHn0Zi17RUl9kL1hSwQsqSj4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Iiuh7mQ7SX2FbCpEbIT4MxFEPKJDCDrnVt6Bv1HZPAp8xcJP1IX+eSqIdDWmKDJbz
-	 bRq9lo/o1/jgRfLp/EDjAzsbkXOEMoHguM+th/k3uDMN1R5TbL7DD39OWvtMJskTSo
-	 i351iWM2B4DIlk7ywpedMADjz5kEIWW3lB6TzU819xwtJYf+5imrWNgCy5pNZ9i+qj
-	 Bnkj7jcDUe0Z9IQQvb0A5FhPSiCfRcAiNs0tfr7fTrif0R2Q0/uhWCCypvwSki8YRy
-	 bm8k14G4Vf2BJSQ1X0M53rS7F/e9HNcUXWNPkvZIGdS+6op2CRQbvessDx5ZEpueNE
-	 rF3VgzfIv9AxA==
-Subject: Re: [PATCH net-next 3/5] bnge: keep NQs across open and close
-From: netdev-bot+sashiko@kernel.org
-To: vikas.gupta@broadcom.com
-Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
- pabeni@redhat.com, andrew+netdev@lunn.ch, horms@kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- bhargava.marreddy@broadcom.com, rahul-rg.gupta@broadcom.com,
- vsrama-krishna.nemani@broadcom.com, rajashekar.hudumula@broadcom.com,
- dharmender.garg@broadcom.com, ajit.khaparde@broadcom.com
-Date: Sun, 13 Dec 2026 09:47:28 +0000
-Message-ID: <179715524858.3136.17904768301143393923@kernel.org>
-In-Reply-To: <20261212085541.500764-4-vikas.gupta@broadcom.com>
-References: <20261212085541.500764-4-vikas.gupta@broadcom.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9273606A32F;
+	Sun, 13 Dec 2026 09:49:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9273606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
+X-QQ-mid: zesmtpip2t1797155371t4cddc3bf
+X-QQ-Originating-IP: XYT3Y7t6Pl1cM2ErT6wSq66+BvJKprBOTIYUJzTBiP8=
+Received: from [192.168.30.32] ( [localhost])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Sun, 13 Dec 2026 17:49:30 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 15283384457810900714
+EX-QQ-RecipientCnt: 15
+From: Xilin Wu <sophon@radxa.com>
+Date: Sun, 13 Dec 2026 17:49:01 +0800
+Subject: [PATCH v3 03/10] arm64: dts: qcom: kodiak: Add sound DAI prefix
+ for DP
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,145 +54,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-dragon-q6a-feat-fixes-v3-3-d8bd3ca545bf@radxa.com>
+References: <20261213-dragon-q6a-feat-fixes-v3-0-d8bd3ca545bf@radxa.com>
+In-Reply-To: <20261213-dragon-q6a-feat-fixes-v3-0-d8bd3ca545bf@radxa.com>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Shigeaki Asai <asai.6265@gmail.com>, Kel Modderman <kelvmod@gmail.com>, 
+ dragon@radxa.com, Xilin Wu <sophon@radxa.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=991; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=5OMKqCF75b14IO2b7H+WtmmG98fax4L/ZsXQ1x88dWs=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlyWQqR+t089un85g9EfueqaCkIu+0/Ou3Ck11Se0PL2
+ w9eXmLeUcrCIMbFICumyKIQzzCXvTL32lOxUj2YOaxMIEMYuDgFYCL5txl+s7orbte9MoP14eGg
+ 0JhlSlpzfnAwrXO5oHv7gKDn9J3CjAz/c5y/L/hXMctj34ubH1xbO+XKOD4+vOB8qolTu9ai+AY
+ nCwA=
+X-Developer-Key: i=sophon@radxa.com; a=openpgp;
+ fpr=205F009D07796DD6E516752E32C31567AD9E324E
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: No/oIRePo2U4fiumW9tnMr2IbXezEucX/6Sx2P0se8NzWl7hE7BwAZcj
+	FivcvJfXnY10nLyVgk0rYDZcZ+OVj2EOlsFYToYo0cY+ETa2Jj0R14EeyCYs/oZouPTnCKf
+	q1QXcwdDXZ0XxfCYFxoCHsyBkJ9q8iz0WkYtL26BKM9cnitrObEJqIPu/cE+pQgbWYf+5vm
+	T2OIjqL+ulc/RkbPGR9Fv2TxC1AmyuXyY7evzq6oRqHJibKjtlQ2IAO9ikkNMwE6n5TFmPC
+	Co8GdVXUYwdeoCrD0QY5khBG5IPrUo9ElUi39P4m1jR1cW6GTyC4wx+DFs3LtY2ttdB2EzV
+	oLjkkJD0nP50WMK9GQYcyq35oA3NcRpGqrOMqjNGyAePktjLVsMQ1nhJu4LvoCSwrnOCgmu
+	1SZZQ2NlPeqqCE7Oq2BTdkld6SJWU7Q0ZGGxI71av49EJ/vfuZAOgVBruC+fc2N14sPaavz
+	oF77Sjh96ykHuWHMS+rYco5a6XCo/lwgATBeA8u1yU5dJd3MDVaPK7H8fcFL3vI/NjurXUs
+	cRMAipudsdSW09jUJkLZAO0NUXZYBkn37a8adfWuAXG1QYFbqYLvLI2pV6VlEVkrA0rvecV
+	j3jYEF3AqhHLgrfOJUY4N1dTR4X3KCx1HbyEdcWS8bX22gdt1OYP7cACwuoVMa5ZPYPdcjy
+	TRONTt0v7+YbWKfS4ee5my8XgGYaflBp/jgVZYHgcBYPBJWabRMiSZjOj7OvU2TxCPMXF3N
+	82Ohz4VmA5ZOTV/HohtfMss7vxLfAqL8RHsnPPzVVwtXc5Mh0HWmB6uZYITde4/egZr8LLp
+	VFbi1NEbm8A6T8VCQ0LwNv0b//D/OdyQh5K9VWfEdOUbdymLxdmmz/AryRHc/1gv24NZFt8
+	FKQSTcHqN3A4LvpGXtHh6HZzrkbq1jlJNyXlvrxILBtm26YbpQdLVhfbN6V4t1mFBTGvkKX
+	5LpZQKzM7r1oHbMTWv4PQAankHIG1vvjAiIuABTVwi6ESFCduhrI55F7MrE3Ag3xwoJILOL
+	+kys/r1hR8X4xn1jr6NAhN1A5dmXiQQa1xK93W1EXqmQO1uwSsTkpboaUYvva/ye98OTZnK
+	bRcJy76UoyZ
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+X-QQ-RECHKSPAM: 0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Sound DAI devices exposing the same set of mixers, e.g. each DisplayPort
+controller, need a dedicated prefix for these mixers to avoid conflicts
+and to allow ALSA to properly configure a given instance.
 
-Low priority / nit picks for your consideration:
+Add the "DisplayPort0" prefix to the DP controller, as done on SM8650 and
+X1E80100. No Kodiak board references the DP DAPM widgets in its audio
+routing, so the existing sound cards are not affected.
 
-- [Low] This patch renames every bnge IRQ shown in /proc/interrupts, and
-  the commit message never says that existing names change.
-- [Low] The new comment above bnge_nq_request_irq() in
-  drivers/net/ethernet/broadcom/bnge/bnge_netdev.c (line 2595) says "Its…
+Signed-off-by: Xilin Wu <sophon@radxa.com>
+---
+ arch/arm64/boot/dts/qcom/kodiak.dtsi | 1 +
+ 1 file changed, 1 insertion(+)
 
---
-
-bnge: keep NQs across open and close
-
-This patch creates the NQ structures once at probe and frees them at
-remove, instead of on every open/close cycle. It adds struct bnge_dev_mem
-so that all ring memory for a layout is built before it is published into
-struct bnge_net, and it gives every NQ a fixed size of 4096 entries. Data
-NQ IRQs are now requested at open and freed at close, each with its NQ as
-dev_id, and the IRQs get new names.
-
-> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-> index 264f29a0ce059..9845b294a53b7 100644
-> --- a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-
-[ ... ]
-
-> @@ -2709,68 +2555,73 @@ static void bnge_nq0_seed_cpu_rmap(struct bnge_net *bn)
-
-[ ... ]
-
-> +/* Register the handler of @bnq on the IRQ reserved for it. The NQ is its own
-> + * dev_id. Its structure exists and its NAPI context is added before this runs.
-> + */
-
-[Severity: Low]
-Is the second sentence of this comment true for NQ0?
-
-NQ0 reaches this function at probe:
-
-bnge_netdev_alloc()->bnge_nq0_init()->bnge_nq_request_irq(bn, bn->nq0)
-
-The only place any NQ gets a NAPI instance, NQ0 included, is the
-netif_napi_add_config_locked() loop in bnge_init_napi(). That loop runs
-only at open, and bnge_del_napi() removes the NAPI again at close. So the
-NQ0 handler is registered before NQ0 has a NAPI context, and NQ0 has no
-NAPI context while the interface is down.
-
-This is safe today only because bnge_nq0_msix() checks the state bit
-before it reaches napi_schedule():
-
-	if (test_bit(BNGE_STATE_NQ0_NAPI, &bn->state))
-		return bnge_msix(irq, dev_instance);
-
-Could the comment say that NQ0 is the exception and that
-BNGE_STATE_NQ0_NAPI is what protects it? The final patch of the series
-still has the same comment.
-
->  static int bnge_nq_request_irq(struct bnge_net *bn, struct bnge_nq_info *bnq)
->  {
->  	int map_idx = bnq->nq_ring.ring_struct.map_idx;
->  	struct bnge_dev *bd = bn->bd;
-> +	irq_handler_t handler;
->  	struct bnge_irq *irq;
->  	int rc;
->  
->  	irq = &bd->irq_tbl[map_idx];
-> -
-> -	rc = request_irq(irq->vector, irq->handler, 0, irq->name, bnq);
-> -	if (rc)
-> +	handler = bnq == bn->nq0 ? bnge_nq0_msix : bnge_msix;
-> +	bnge_irq_set_nq_name(bd, irq, bnq->index);
-> +	rc = request_irq(irq->vector, handler, 0, irq->name, bnq);
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
-> index 48863fad0662a..f3bcb4c7e906d 100644
-> --- a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
-> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
-
-[ ... ]
-
-> @@ -367,6 +389,31 @@ int bnge_alloc_irqs(struct bnge_dev *bd)
-
-[ ... ]
-
-> +/* Name shown in /proc/interrupts for NQ @nq_id. Data NQs are requested at
-> + * open and carry the netdev name. NQ0 is requested at probe, before the
-> + * netdev has a name, so the PCI name tells the functions apart.
-> + */
-> +void bnge_irq_set_nq_name(struct bnge_dev *bd, struct bnge_irq *irq, int nq_id)
-> +{
-> +	if (!nq_id)
-> +		snprintf(irq->name, sizeof(irq->name), "bnge-%s-nq0",
-> +			 pci_name(bd->pdev));
-> +	else
-> +		snprintf(irq->name, sizeof(irq->name), "%s-%d",
-> +			 bd->netdev->name, nq_id);
-> +}
-
-[Severity: Low]
-Is renaming every bnge IRQ meant to be part of this patch?
-
-Before this patch, bnge_setup_msix() in bnge_netdev.c named the data
-vectors like this, with attr set to "TxRx", "rx" or "tx":
-
-	snprintf(bd->irq_tbl[map_idx].name, len, "%s-%s-%d", dev->name,
-		 attr, i);
-
-bnge_nq0_init() named NQ0 "%s-nq0" from pci_name(). With
-bnge_irq_set_nq_name(), the data vectors become "<ifname>-<n>" and NQ0
-becomes "bnge-<pci>-nq0".
-
-The commit message says:
-
-  "Data IRQs are named <ifname>-<id> when they are requested at open. NQ0
-  is requested at probe, before the netdev has a name, so it is named
-  bnge-<pci>-nq0."
-
-It gives only the new names. It doesn't say the old names go away, why
-the TxRx/rx/tx role tag was dropped, or why NQ0 gained the "bnge-" prefix.
-
-The probe-time reason only explains why NQ0 uses the PCI name, which it
-already did. The data IRQs were already named at open.
-
-Scripts that match on "<ifname>-TxRx-" would quietly stop matching. In
-non-shared mode the name also no longer shows whether a vector serves RX
-or TX.
-
-Could the rename be split into its own patch, or at least be described in
-the commit message? The final patch of the series still uses these names.
-
->  void bnge_free_irqs(struct bnge_dev *bd)
->  {
->  	pci_free_irq_vectors(bd->pdev);
+diff --git a/arch/arm64/boot/dts/qcom/kodiak.dtsi b/arch/arm64/boot/dts/qcom/kodiak.dtsi
+index 10e9a5279ed6..b1d56f0b04bc 100644
+--- a/arch/arm64/boot/dts/qcom/kodiak.dtsi
++++ b/arch/arm64/boot/dts/qcom/kodiak.dtsi
+@@ -5738,6 +5738,7 @@ mdss_dp: displayport-controller@ae90000 {
+ 				power-domains = <&rpmhpd SC7280_CX>;
+ 
+ 				#sound-dai-cells = <0>;
++				sound-name-prefix = "DisplayPort0";
+ 
+ 				status = "disabled";
+ 
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212085541.500764-1-vikas.gupta%40broadcom.com
+2.56.1
+
