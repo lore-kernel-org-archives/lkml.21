@@ -1,78 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797123562;
-	b=IgHf0J1jh9Kc+6wlNXIG1OKtdC50SfZ1Pp8uLsIu3nqAhsHedixgBQsJew+yoWJsauS2
-	 U5ix9A5OjotlaV/D4g0B2vwLsjigyacVoftlXw2VhChmNwjYB8ahSgetvCqWFzg4sNbbY
-	 bEvj2clEAN6HAs4FLbGMWs1zoFL9XIdLMVrC1E+RCOOWKKlUFGROBpyl03MzEfurVHTCI
-	 YNvOC4lYn52dQCXmVZAB65wnxRfMWozvBv/sFFJzj486Iz7QpulpugRBqeere/9l2WytP
-	 8s+QDtEbJ7v1tjyOhLrh7Ljn0TN1lQ+FROwc8E+qELwABLYmg32L1xxcOupL7mS0tng==
+	t=1797123589;
+	b=ZswX/2gPr4rlWFFNwWTfS3j5UWomyYCF+4vmB0zOZrYrcFUwgCum9foqIQ7jOef/4SZa
+	 g8F2EaUVevRzEJeL/2EA3olWUJn20bN1WOYLDxkndWG5TS+CD6pbTPKHrpGUjAnehYOLg
+	 MC9C/b5EYqu4sHLdDIDSsTH066qmxaFrhSd2BLMrxAn0L81Ak4RQhBd3G2C2Brd4q5TYr
+	 uCl6nR9y+JqkygFSmf6VNHjVr2Gwc8G/NGmJdnokUUW4Y0ig5JjHhLrsciqd7M1jvCDxO
+	 PlhmjPi83XDbulBQUU8f2wc4CjmCndoY3FzouleOH8HY4LhIODIyC2GjJckHKwFJ+dg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797123562;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Xlucvxodg/URCyfOBYq/2EFOl9ETpwlGpZjhipWiniE=;
-	b=Y9M3hzlO0KU4R/rwoI04ymp4DDKzIkDrW/HqdrarcLm65J5iVIEAPUkhY30Eb8qvRe2Y
-	 R9e1InckI1MiwHaIyvjwvJby7hEmoDGOjPIQCI9/cXCbgxWq6FLSdRopgwdVKv5/u4E+K
-	 G4yQEk0xDgmVmGEibfmP8g9KS2bgJ7CFpxaOThUu1yan7vFaS6zfAU45z27UQqqTilLPS
-	 Lo3JjemG7qPncTS7QN54GaKGgQQozEk/RnSx+l610Sl8JEQ4e90Dwl+W6oesxpt6vnl1o
-	 aUZ06aFOnDMdvGKIUlvyeEG6cegRp1pC5aQi5gn/Z1klLDv1OokX17TstifMEFX9o4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797123589;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=HFBYDA8u5EJTBc3ljKspG8dJvYfSDgsDAq6JTQog0/I=;
+	b=x/8YCpwztjXgRWmeQK4kIpIUPmSGaDNFWgLqbaONCw78zNMCqrAte8KALXsL/BwyasCn
+	 qwc7Q/3kkY3fW9+xM1F072RufKXQCIsoA7xKo0CLBneB/y7eg1kNl8EKcrGjiSI8WarkT
+	 5gW6D1+FJIe8a5DuYgjOC3btPedZi5sF/J1CLF8rpSZALleMvLbwrQLO3CVQGADSpF7j5
+	 2EMd2wkynTHh1LX1zIPur2YDh0oJXs3WmMwwqXvYhzRGQLuxfeISW4BJ/k6aZICMnJEtc
+	 YKhsAyS6LT/afyFlSbRAQcH4BHqhIi/6fBR7Esxiy+vK/c386cyj7cPgedCMihBq/Bg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=othJ4lSS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E22B606A31A;
-	Sun, 13 Dec 2026 00:59:22 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=othJ4lSS
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797123561;
-	b=R7hJGGDuivUls0EYjy8UEA0wlB3zbRE7hMCZ/5HMeA0artK/wsnH7AmSnBZrvRfp/0Xd
-	 CqT5LvSuYCA/lS8MQPXLNwz7ltv2Kiyrxj1XK+MRcX9e2aebHAjwKIt8QV5PdnfSbBKXY
-	 JdLC7D9prA+a+RhfwpUeMxzUMpK5nVnG90dHQ/+Fo0OAFgn0PKxUrY1uDkeVx5zDBJofn
-	 yTWIc2o21qBLSo3HxZjIgg8QmOWC6i3G/1aWrf5GmlIehPZ3ObvmF1gu1tYcSJXba9a49
-	 0V2TPdpOqha3iWHIHHY7ASdp1Lz3FNdvyGl38RRsyIpHFkYpMPYwaqMsb4nvi53zGcw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797123561;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Xlucvxodg/URCyfOBYq/2EFOl9ETpwlGpZjhipWiniE=;
-	b=Mn0WI5PJyQwgMuKdSxCz/XjLkpQHi6+CC6pm5yrQvRIdZgqVoD8z5C2ytIOFfK2o072n
-	 cUliQPvuUSaQN38s+iGC3GBPOgf9KLUCRJ3B7I3DDX1DQRZHDD7c6zeP2itYaA5YPsZDt
-	 JQT3tCd5D3rHMHbRCtChS1kKFL/Q7qJr972d55Hr9A6H9AW+uzfhxleynT6Qczb3khUBS
-	 /+37VkcYI7u3PDZ0Qdy2ySi4Oe+xJHBKsezu7PvkS5V9uBnYQnq53PB3hCpVj+1fiEqRF
-	 cMzXj6xYzN0sa1ZgVk+e4o2Fsq1NU5Ym4DK3a2VVGjsV6xuiMIUuMzR1F+vIusIVhbw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=zx2c4.com;
+	spf=pass smtp.mailfrom=zx2c4.com;
+	dkim=pass header.d=zx2c4.com header.i=@zx2c4.com header.a=rsa-sha256 header.s=20261015.g header.b=krCJUNgc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 61B581F01562;
-	Sun, 13 Dec 2026 00:59:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797123561;
-	bh=Xlucvxodg/URCyfOBYq/2EFOl9ETpwlGpZjhipWiniE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=othJ4lSSYHsw69jTLmyAXeVCjgdxj4upHaE0NaFkYyGslf5jH5PHiARrazS44qRG+
-	 1RTpJANuMtLH4LQBG6bgDkrhqGOCKuXjjCT2QjoTM1ExCdgU6YPP0l/VgWX/E+FGDU
-	 mR1ZNL+SFumOYuuTqcwCfGHAtydmArF4JUlcl4sUksIQQNtq9U4O2d3ZnVn3jU7hgY
-	 LBk8KniseZWTcwdztj18VZWXHB9SkpMqw6ZUVUiFP4TefEs6CX/MnJLI8SXJwcpScZ
-	 0ijIhvAYlnCQcKs63S6gImUSUj2pM2cSvWplX2taWhcW2hef7n6x4vfxdHYYMmAKh2
-	 1QERT1JmlfIwg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B3FF3417E8;
-	Sun, 13 Dec 2026 00:59:20 +0000 (UTC)
-From: Slava Birin via B4 Relay <devnull+slavabirin1.yandex.ru@kernel.org>
-Date: Sun, 13 Dec 2026 01:59:20 +0100
-Subject: [PATCH] KVM: x86/xen: Use HRTIMER_MODE_ABS for Xen timer
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A30F606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 00:59:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A30F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=zx2c4.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zx2c4.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=zx2c4.com header.i=@zx2c4.com header.a=rsa-sha256 header.s=20261015.g header.b=krCJUNgc
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5235be7be9so286740266b.2
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 16:59:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797123586; cv=none;
+        d=google.com; s=arc-20260327;
+        b=THAwuZvHUId9ClawWu/78VO7wIpLPWVCv6/rJl3uIOKLVzQI/Wj5l8xaBppeEDr3qr
+         LcL+gpNIIIjFlYkIWfuygPaBgNYeHFTg9Yvo2ETsCYVuBDyqy5K0+LApuqF/Ppde3y4N
+         vnLbo2qBMSVckeMwFIwoCVXTpG9RKMxbKKb0TbeF5yCwqYa6xPqcIz6qdwfrerNCvRfT
+         ovRLlKMIWVejfOMVH5fmmZI1GYfol6OqUkkU11Do8ZVYRaK7Uaa4jiWPYvdyTNshFoUM
+         gaBSTwYmnJUUQ4HI4vJEBBaNaaJiQ0Xo45ZP9S/krzuYg3qP/0JmVudkAjSM23zqdf50
+         qZ+w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=HFBYDA8u5EJTBc3ljKspG8dJvYfSDgsDAq6JTQog0/I=;
+        fh=35Yr+LJR9c0pD4CJ/oEUTm9mrEqFuHBg7NnYhUNIsj4=;
+        b=mJx3Un5DUfGY1tUpdaySAISM+UZG3/8gZ1lzPv9mE7SpujGiVCZfrRH8mN1/zbkF+l
+         S1v2rSiJEkVPSJJGiuZ0cxJ0EauC7dULMvGP7lVc55h/6xzh9bq4MosC/amSRRDqzdb/
+         Q5UceZTHTorFMCwbI/sqz7Wt+sf/2NdEOkC/Fdmr6ern4jCH5n/E9GOyQmRZvk3OarUm
+         dUoboroII+HvPthee3nvVQ8bC+iD/Y9pGsKtStfJjkXOGzD9A/Kp8y57n5aMgJOvz5el
+         xjImcj/R5MK8B034vMwhVIC99/BOGZq6PJo2pIaQVN0qqpNnxmo77xNoBCdboTjOFmdB
+         m6RA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=zx2c4.com; s=20261015.g; t=1797123586; x=1797728386; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HFBYDA8u5EJTBc3ljKspG8dJvYfSDgsDAq6JTQog0/I=;
+        b=krCJUNgcPVXnB+4ZHfAODdUBkqNbz+8nTKdAUsULS37TATt8JyPoOHUtcxPDcKSnIt
+         n/zE3w+ZE9BX4/o4AD3oxfCu277+Tds4PnmlvdvrnQnomXzy/892mln8H+8bsvKzqnfN
+         RWvGzER7NrnMC2Jv51eg8EXZA1lXNRn0mALsGvScucrBUe39U1QVmYbqi5sCaPyEfe1C
+         kerHz1EZD6nZ52DS/zV/7qUhw2Ym0bvhAX/UlwDLj+M7opMhkbbFmlVXS54og/cwvIB7
+         UEkmjgUNjrPBs+m/9MblMeJfKsI9XnF2m/EuSq5rS+PlwEIpUeMxJ0ju82DBYIXxDGOB
+         YgQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797123586; x=1797728386;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HFBYDA8u5EJTBc3ljKspG8dJvYfSDgsDAq6JTQog0/I=;
+        b=fnGn4JlwemPsyMUR5ZVKAPjD8F1MDECIoD+oGciVgwwb+6Rx5k6c7yHdCkt22wq4fl
+         N8QooqdI2FFs14WJ/j8p7Lr8GUDJYUra7WXu+p4dnyLAaXWiNwc6oL9Q3hVBJliWu0q/
+         139ETM57EgxTCyuNn82pRItJ3UK0vPJHO6Rlb+3Qt1mfbFBLRN4nJx/llujlcliL4y3v
+         Xxcj4Y7nCpQX3aPOwnB8s/Z9lTY5pdukxqdA1B3sPzQoFhc2IBytoU6Vt49oWFmtNmiu
+         MTfRZWoEsSNtH8nv9rG5Lx5wbsXnyXv65hHeCiluTtJwZOa2KlEjw60X4EWimgQMRZLN
+         /kAA==
+X-Forwarded-Encrypted: i=1; AL+hErEYhYA3SUij6Dob5n5yrjPtDJSzkZiCjT1mZF//qf/c2Qx7kHXEop6hUstxDuxMFVV6WdvSyuBXAqgtgfY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+sYHhhWPnH3xSxE81T7rgwjdCr9M87FeqZNY9d8YsN27ivZzrg
+	MzVZrxd7K6wPcsbZjMAv5MkpOZ5PocdQABcCF+X2O/DCzATHMCbwu2Jusfi7+GJ/tICM13MxCUi
+	zwGNt6qS6EHGYLzu2/Gm5w67Kf1/tpd6wemRgnlq90go=
+X-Gm-Gg: AZFdTZeeINWN68CaNNeuI3Pe14MLTMrEGJUycfXcd7quNnZXUleBogzRu4muYZFGLHB
+	JRP/J65ARKxOgEQfeNJEH7cOmwEyUKeETiXnIxXYVx8f5uV4BoIlrOmfCC0o1s6D+s7eOis7Owb
+	UP3Z41OlkAaIjTUzQFQN0yXoP9AuoHdvBYSM3FYuWxJqUdjmYejTGETapggAIUOcVMdMzxUy+k4
+	bBn9r6MjTjFXyNBMfpyeYytBKv2grhVzGLCHeC1T9z0NEspufQQ4ztLtA2kViszmgQe9Nn2HJeE
+	GFqWdw9buUn/cNJ8mRlQgfyMYr1ssSB4r6v4snAvtj4Dlfckg+NcdT2zLcHPYKCYemtFZHGSJNz
+	JzoDrdcLSzK0gKqj7vZeqNJ4BHrrDDr09BL53F+JjHyvNFbYVYPx9TrzUzg29Vm07ZLR9UlPkcp
+	upQV45AkxjgpWhaAkCaR/HQmx4BEnxjUIdWxo0vnPyoY0f7vEoCA==
+X-Received: by 2002:a17:907:d310:b0:c51:982e:28be with SMTP id
+ a640c23a62f3a-c55edd72146mr143838066b.26.1797123585941; Sat, 12 Dec 2026
+ 16:59:45 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,97 +105,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-kvm-xen-use-soft-hrtimer-mode-v1-1-365020da8258@yandex.ru>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSw6CMBAA0KuQWTuJLQE/VzEsKkxlNG3NTCEkh
- LtbcPk2bwUlYVK4VysIzaycYoE5VdCPLr4IeSgGe7atsabGzxxwoYiTEmryGUfJHEgwpIHwcmu
- v3tumdq6BcnyFPC/H/+j+1un5pj7vKWzbDyvhCBKBAAAA
-X-Change-ID: 20261213-kvm-xen-use-soft-hrtimer-mode-7968ff253aa5
-To: David Woodhouse <dwmw2@infradead.org>, Paul Durrant <paul@xen.org>, 
- Sean Christopherson <seanjc@google.com>, 
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>, 
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>
-Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, 
- syzbot+e42793f1299e53beb2ee@syzkaller.appspotmail.com, 
- Slava Birin <slavabirin1@yandex.ru>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797123560; l=2220;
- i=slavabirin1@yandex.ru; s=20261208; h=from:subject:message-id;
- bh=U3bGnd7AuiF6M/N1NCOl/wMEKAPQDgRbbRlBA8ot3bE=;
- b=Oq+ZglEb+8U4L3+LiApfLI5vVBhpEpY7EvFosnr8pf65Gu2wz2K+Ce3ZkaS+7D1RwT1QQq+By
- RJYZ22s7s2pCmKwDTIOnvuEILmmvka7IC8ModedIUUmmQhnEyWoOvBl
-X-Developer-Key: i=slavabirin1@yandex.ru; a=ed25519;
- pk=lCMJTKIqpFN0JekBqI0LyzjdOZEYZxVJ4VIx403ESMA=
-X-Endpoint-Received: by B4 Relay for slavabirin1@yandex.ru/20261208 with
- auth_id=1794
-X-Original-From: Slava Birin <slavabirin1@yandex.ru>
-Reply-To: slavabirin1@yandex.ru
-Content-Transfer-Encoding: 7bit
+References: <CAOuZWzyunL4L8zO0vd+ELBshg9fSEWx5ke6AAwWmc9JhzqZz4w@mail.gmail.com>
+In-Reply-To: <CAOuZWzyunL4L8zO0vd+ELBshg9fSEWx5ke6AAwWmc9JhzqZz4w@mail.gmail.com>
+From: "Jason A. Donenfeld" <jason@zx2c4.com>
+Date: Sun, 13 Dec 2026 01:59:34 +0100
+X-Gm-Features: Aa3M54qQ2tUURPSRVK59Go89YpNuPlZKQ5Ne4kwfpblXbtYuvEFr_kSJcjKh6fA
+Message-ID: <CAHmME9qm7u26WBDoDd9UYDGi7auiwQsYmnhtRefT5mGXifWzDA@mail.gmail.com>
+Subject: Re: [PATCH 0/5] ML-KEM and X-Wing support
+To: Xiubo Li <xiubli@kernel.org>
+Cc: Eric Biggers <ebiggers@kernel.org>, linux-crypto@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, ceph-devel@vger.kernel.org, 
+	Ard Biesheuvel <ardb@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	Ryan Appel <ryan.appel.333@gmail.com>, Chris Leech <cleech@redhat.com>, 
+	Ilya Dryomov <idryomov@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Slava Birin <slavabirin1@yandex.ru>
+On Sun, Dec 13, 2026 at 12:54=E2=80=AFAM Xiubo Li <xiubli@kernel.org> wrote=
+:
+> - Groups: X25519, X-Wing
 
-xen_timer_callback() calls kvm_xen_set_evtchn_fast(), which acquires
-gpc->lock via read_lock_irqsave(). Under PREEMPT_RT, rwlock_t is a
-sleeping lock and cannot be acquired from hardirq context, triggering:
-
-  BUG: sleeping function called from invalid context at kernel/locking/spinlock_rt.c:248
-
-Use HRTIMER_MODE_ABS instead of HRTIMER_MODE_ABS_HARD so that the timer
-callback runs in softirq context on PREEMPT_RT (matching the Hyper-V
-stimer and PIT timers), while preserving hardirq execution on non-RT
-kernels.
-
-Reported-by: syzbot+e42793f1299e53beb2ee@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=e42793f1299e53beb2ee
-Fixes: 77c9b9dea4fb ("KVM: x86/xen: Use fast path for Xen timer delivery")
-Signed-off-by: Slava Birin <slavabirin1@yandex.ru>
----
- arch/x86/kvm/xen.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/arch/x86/kvm/xen.c b/arch/x86/kvm/xen.c
-index 6aa00f746..952e9cc2c 100644
---- a/arch/x86/kvm/xen.c
-+++ b/arch/x86/kvm/xen.c
-@@ -307,7 +307,7 @@ static void kvm_xen_start_timer(struct kvm_vcpu *vcpu, u64 guest_abs,
- 	else
- 		hrtimer_start(&vcpu->arch.xen.timer,
- 			      ktime_add_ns(kernel_now, delta),
--			      HRTIMER_MODE_ABS_HARD);
-+			      HRTIMER_MODE_ABS);
- }
- 
- static void kvm_xen_stop_timer(struct kvm_vcpu *vcpu)
-@@ -1294,7 +1294,7 @@ int kvm_xen_vcpu_get_attr(struct kvm_vcpu *vcpu, struct kvm_xen_vcpu_attr *data)
- 		 */
- 		if (vcpu->arch.xen.timer_expires)
- 			hrtimer_start_expires(&vcpu->arch.xen.timer,
--					      HRTIMER_MODE_ABS_HARD);
-+					      HRTIMER_MODE_ABS);
- 
- 		r = 0;
- 		break;
-@@ -2371,7 +2371,7 @@ void kvm_xen_init_vcpu(struct kvm_vcpu *vcpu)
- 
- 	timer_setup(&vcpu->arch.xen.poll_timer, cancel_evtchn_poll, 0);
- 	hrtimer_setup(&vcpu->arch.xen.timer, xen_timer_callback, CLOCK_MONOTONIC,
--		      HRTIMER_MODE_ABS_HARD);
-+		      HRTIMER_MODE_ABS);
- 
- 	kvm_gpc_init(&vcpu->arch.xen.runstate_cache, vcpu->kvm);
- 	kvm_gpc_init(&vcpu->arch.xen.runstate2_cache, vcpu->kvm);
-
----
-base-commit: 651456dcd86b1c066076ab895490e8557e2dcf9e
-change-id: 20261213-kvm-xen-use-soft-hrtimer-mode-7968ff253aa5
-
-Best regards,
---  
-Slava Birin <slavabirin1@yandex.ru>
-
-
+Based on the recent rumors, it seems like X25519 might not be the most
+appealing thing to use in new designs.
