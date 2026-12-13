@@ -1,64 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182362;
-	b=wqexxmVm9jtmFv8wA1+VMer/HTBRKT1iRbWCMdqI2cpNMpqO0DIoajteyU0v772wsnH+
-	 EFuy4NtXOz7HBzxmWKrD/xm9Cqxm3z/uYOu4Qk/5ph5dvCcQNaeHRdqgOAqxOT5rxuFXJ
-	 SqOk5oEsDTIxDwdmy3kpmevSNlWNDBa3I47gc6uH8CpLRO3AziSDleTdvhNAPteBNvVm0
-	 iRtKgqb9xZjjhX0q9afBURw2XyjjYfZ7w27BNUaSCkWDHOCD57n6v6uG9/EaHH4giCb3T
-	 OEZWAjq4H972SLghN3zsPUILN76nfYAJORSZByGcxOfLlliIF/+WCYzNoIU1z+u1pRA==
+	t=1797182559;
+	b=TqJUayM/Hrico+bIPsTio0kxArWdxl8qE877osV4wS6/AY67U/1kXEUvH3ntOjL1r1Gi
+	 5VZ3mC1e50oDtRhYlBLWZEYqwSnTpN9mhjHcqiB9H8DYk6CnpIjEoj7Zep74BiHWZ3PeB
+	 HMux5CKLPDhBdZq9bI6axhBpKMgOP1uVg/WAa6fNmbomR87lIHnlk1tf0BEoen1SUnnBT
+	 dlLGXyiL8/H8LR7j6B9NWKW+U0NXigD4Ntco/BcfDYhOjQ30ZRarTL+Wau5T5DBoVB9Ni
+	 iqoUfPmbMqPNufX7LBmHVptQluTkbjSMwc3zPQY7lHXpnifIB5JMNdccop6Qa4oxJ0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182362;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Stzzr/sDrDrC9d6QNHZ0qqjiRMTpPwum4mAScCJjCmo=;
-	b=ggeubhsdcNHixVBII4DnRimbTJm5UQ/yjq1axHuxCymO3nZnxJ7ZspNyWvUWoSbrVepZ
-	 21wkRCpK0aSnWChm3F/OKgoYOu8beiW/jU3O9fgDPcT1HbV66fMzTZ0R/EiVOfqA6pHhf
-	 sOONZWS0ak+hyrpnES+3YHRbftwqkwJyZE1MYNcZG8PNuV0UyvCeTmjJVM+zAQ/vabxmj
-	 Tf0KmUpqltWfeIAewyFnJ6lP6MhN9TQlaCLDPPEjMQwUfpHY9ZL2Pv0eN2ifwyoiesJUz
-	 8U5NMbcvXWvPPDls7mkiP3h0iQcCfD8s6UpA1GRHGBihojqNsyfBqxyCTlkVYW5rCuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182559;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ViGp4iDR8o6M/heMi+CuonUqT/TWueiemSoXW4h1Z9U=;
+	b=Z5DRfviWg3BhQC/C8ok6hbHhiaTWvZT8F2aTyvDDiWzoylossVNJBXUv61S4rVcvL3U2
+	 5p2bmARhMnOwDGWMZ2jc3SunX5zT5Sq2aS0ved9e6d79C5Qklm4awaFw5bYD4LYv+VkoA
+	 oIUScWgDwnc7k1QbKtTJs8LmAZqADGS1bocQLXHxHA38dtdnFcBM2W+M0eLPqaWHsn4DC
+	 S/rQeUTJtusjvmoJwB+nLbHVTW+jishF1Nc1iG+OKAeAxkpZHZ1dHBmi0QgIATNanVxEW
+	 LerLa+nHw+knPIKLbdoDl1+619fvCPQJ9KG22+tssmAGQb+zssiMDyGhe3+Xae0Xwrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q/6BkXcj";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KI8JzCZ7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B966606A31D;
-	Sun, 13 Dec 2026 17:19:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FF19606A33F;
+	Sun, 13 Dec 2026 17:22:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q/6BkXcj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8ECDC1F01563;
-	Sun, 13 Dec 2026 17:19:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KI8JzCZ7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6A2C1F00936;
+	Sun, 13 Dec 2026 17:22:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797182361;
-	bh=Stzzr/sDrDrC9d6QNHZ0qqjiRMTpPwum4mAScCJjCmo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Q/6BkXcjHiJm8MncbM+XNt87q5haWTSjo9PTeDX1oE+9VK5ZxK882T2jxkVVzAYQD
-	 2YcyuachPUXU91FPzlIT/BvYTyETrXzS7YXK8wipVU106pSWNWNlk13YDn6DGn7JT0
-	 371vWC+a01pJVDl5MCf18Sb4kGtojSf6IpeBe5k4pFJiexNoDZ41X2vryAL51h+6Dm
-	 NKGveVj5SZAAbcWJ+4vUVwjXH16mQPzCHE5DAgNT+1TxQBpSbHTYavaX/gnphVSP9K
-	 MmPgKGVUdm8n5FR+oOQ4sbNDfz5LODbO7V+YIWDo87PaNrhrF5G1IKocSpl/bhS83S
-	 KEjZ8H31HlNyw==
-Subject: Re: [PATCH net v2] ipv6: bound VRF-local routing header recursion
-From: netdev-bot+sashiko@kernel.org
-To: dickson.wu@certik.com
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, david.lebrun@uclouvain.be,
- alex.aring@gmail.com, andrea.mayer@uniroma2.it, mingo@redhat.com,
- peterz@infradead.org, juri.lelli@redhat.com, vincent.guittot@linaro.org,
- dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
- mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
- bigeasy@linutronix.de, clrkwllms@kernel.org, linux-kernel@vger.kernel.org,
- linux-rt-devel@lists.linux.dev
-Date: Sun, 13 Dec 2026 17:19:20 +0000
-Message-ID: <179718236013.3136.8992981925636022758@kernel.org>
-In-Reply-To: <20261209-ipv6-srh-vrf-v2b-v2-1-c3d7de0a71a5@certik.com>
-References: <20261209-ipv6-srh-vrf-v2b-v2-1-c3d7de0a71a5@certik.com>
-X-sashiko-severity: Critical
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797182558;
+	bh=ViGp4iDR8o6M/heMi+CuonUqT/TWueiemSoXW4h1Z9U=;
+	h=From:To:Cc:Subject:Date;
+	b=KI8JzCZ7lY98OU7e9QDAMi9G95VxdM8qUVwT0SM8YWE1sRyZw0Ak08o0X1HHzbkV+
+	 iKgqmm1za0HmLaelLmnRYhdvbewd0NJae4BfiarhT7GPdL8vncj70syX/GSyEPQ7s4
+	 IezVZslJwOS878rF7wMl4XT4I0jGD2EyMpSYBbDw53yAK08k2vtBjvaStezpxSjsqR
+	 C6RGcKIMz7KBqvZDWvrFJXdJYTgr1K5Rz+slL/A4KFl0qGPKsfIh35xJhOJx4iFovG
+	 zJfLAYIc7EzTs+v+k6Be2dxgd2tzcpDwyzvFq7P3Rgn987MD8M+rWjVdfcfd6XpY/8
+	 3TJW+kTOiRlVQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	"David S. Miller" <davem@davemloft.net>,
+	"Ji-Ze Hong (Peter Hong)" <peter_hong@fintek.com.tw>,
+	"N. van Kempen" <waltje@uwalt.nl.mugnet.org>,
+	Akshay Bhat <akshay.bhat@timesys.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Casey Fitzpatrick <casey.fitzpatrick@timesys.com>,
+	Christer Beskow <chbe@kvaser.com>,
+	Cunhao Lu <1579567540@qq.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Henning Colliander <henning.colliander@evidente.se>,
+	Jakob Unterwurzacher <jakob.unterwurzacher@theobroma-systems.com>,
+	Jimmy Assarsson <extja@kvaser.com>,
+	Johan Hovold <johan@kernel.org>,
+	kernel@pengutronix.de,
+	Kvaser AB <support@kvaser.com>,
+	linux-can@vger.kernel.org,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Martin Elshuber <martin.elshuber@theobroma-systems.com>,
+	Max Staudt <max@enpas.org>,
+	Oliver Hartkopp <socketcan@hartkopp.net>,
+	Pavel Skripkin <paskripkin@gmail.com>,
+	Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Philipp Tomsich <philipp.tomsich@theobroma-systems.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Sebastian Haas <haas@ems-wuensche.com>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Wolfgang Grandegger <wg@grandegger.com>
+Subject: [PATCH v2 00/10] can: Fix locking, lifetime, DMA bounds, and URB teardown bugs
+Date: Sun, 13 Dec 2026 17:21:17 +0000
+Message-ID: <20261213172231.3533738-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,194 +86,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+These issues were reported by Sashiko.
 
-Critical: 1 · High: 0 · Medium: 1 · Low: 1
+This series addresses ten Critical and High severity reports across CAN
+drivers, rebased onto linux-next.  The fixes cover timestamp work
+initialisation in rockchip_canfd, DLC/RTR validation in can327,
+CAN_MODE_START locking and close_candev() ordering in hi311x, TX URB
+anchoring and open/close URB and work teardown in f81604, DMA word
+bounds in kvaser_pciefd, error/RTR frame validation in ucan, and RX DMA
+buffer cleanup and close ordering in ems_usb.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+v1 => v2:
+ - Rebase onto latest linux-next
+ - can327 (patch 2): fold Reviewed-by from Max Staudt
+ - hi311x (patch 3): expand commit message to document both
+   close_candev() reorderings in hi3110_open() and hi3110_stop()
+ - f81604 (patches 5-6): pass a register_urbs flag to f81604_start() so
+   URBs are registered only on open (not bus-off recovery) after
+   controller reset, guard f81604_start_xmit() and f81604_set_mode()
+   with netif_running(), and order f81604_close() as netif_tx_disable()
+   -> f81604_unregister_urbs() -> close_candev() -> cancel_work_sync()
+   -> netif_tx_disable() -> f81604_set_reset_mode()
+ - kvaser_pciefd (patch 7): use can_cc_dlc2len() for Classical CAN
+   frames (when KVASER_PCIEFD_RPACKET_FDF is clear)
 
-- [Critical] ipv6: overly narrow guard in ipv6_rthdr_dst_input() allows
-  stack overflow
-- [Medium] The new recursion bound in ipv6_rthdr_dst_input()
-  (net/ipv6/exthdrs.c) only counts one kind of hop: the next dst's input…
-- [Low] ipv6_rthdr_dst_input() in net/ipv6/exthdrs.c reads
-  skb_dst(skb)->input with a plain load (`skb_dst(skb)->input !=…
+Cc: "David S. Miller" <davem@davemloft.net>
+Cc: "Ji-Ze Hong (Peter Hong)" <peter_hong@fintek.com.tw>
+Cc: "N. van Kempen" <waltje@uwalt.nl.mugnet.org>
+Cc: Akshay Bhat <akshay.bhat@timesys.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Casey Fitzpatrick <casey.fitzpatrick@timesys.com>
+Cc: Christer Beskow <chbe@kvaser.com>
+Cc: Cunhao Lu <1579567540@qq.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Heiko Stuebner <heiko@sntech.de>
+Cc: Henning Colliander <henning.colliander@evidente.se>
+Cc: Jakob Unterwurzacher <jakob.unterwurzacher@theobroma-systems.com>
+Cc: Jimmy Assarsson <extja@kvaser.com>
+Cc: Johan Hovold <johan@kernel.org>
+Cc: kernel@pengutronix.de
+Cc: Kvaser AB <support@kvaser.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-can@vger.kernel.org
+Cc: linux-rockchip@lists.infradead.org
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: Martin Elshuber <martin.elshuber@theobroma-systems.com>
+Cc: Max Staudt <max@enpas.org>
+Cc: Oliver Hartkopp <socketcan@hartkopp.net>
+Cc: Pavel Skripkin <paskripkin@gmail.com>
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>
+Cc: Philipp Tomsich <philipp.tomsich@theobroma-systems.com>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Sebastian Haas <haas@ems-wuensche.com>
+Cc: Vincent Mailhol <mailhol@kernel.org>
+Cc: Wolfgang Grandegger <wg@grandegger.com>
 
---
+Lee Jones (10):
+  can: rockchip_canfd: Initialise timestamp delayed work once in probe
+  can: can327: Validate DLC and skip payload copy on RTR frames
+  can: hi311x: Hold hi3110_lock across CAN_MODE_START in
+    hi3110_do_set_mode()
+  can: f81604: Anchor TX URBs to urbs_anchor
+  can: f81604: Register URBs only on open and cancel work on start error
+  can: f81604: Unregister URBs before close_candev() and cancelling work
+  can: kvaser_pciefd: Bound DMA word index against DMA buffer size
+  can: ucan: Validate error and RTR frame lengths in ucan_rx_can_msg()
+  can: ems_usb: Prevent double-free of RX DMA buffers in
+    unlink_all_urbs()
+  can: ems_usb: Call close_candev() before ems_usb_write_mode() on close
 
-ipv6: bound VRF-local routing header recursion
-
-This commit adds ipv6_rthdr_dst_input(), which wraps the final dst_input()
-call in ipv6_srh_rcv() and ipv6_rpl_srh_rcv(). When the next dst is
-ip6_input() on an L3 master device, it bounds nested re-entry with a new
-per-task counter in task_struct. The limit is 4 under KASAN and 8
-otherwise, and packets over the limit are dropped with
-SKB_DROP_REASON_RECURSION_LIMIT.
-
-> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
-> index ccc549de3c8a0..9c3d313122c83 100644
-> --- a/net/ipv6/exthdrs.c
-> +++ b/net/ipv6/exthdrs.c
-
-[ ... ]
-
-> @@ -368,6 +369,34 @@ static void seg6_update_csum(struct sk_buff *skb)
->  			   (__be32 *)addr);
->  }
->  
-> +#ifdef CONFIG_KASAN
-> +#define IPV6_RTHDR_RECURSION_LIMIT 4
-> +#else
-> +#define IPV6_RTHDR_RECURSION_LIMIT 8
-> +#endif
-> +
-> +static int ipv6_rthdr_dst_input(struct sk_buff *skb, struct net *net,
-> +				struct inet6_dev *idev)
-> +{
-> +	int err;
-> +
-> +	if (skb_dst(skb)->input != ip6_input ||
-> +	    !netif_is_l3_master(skb_dst_dev(skb)))
-> +		return dst_input(skb);
-
-[Severity: Critical]
-Is keying the counter on a VRF master too narrow? The stack growth
-comes from any synchronous path from this dst_input() back into
-ipv6_rthdr_rcv(), and at least two of those never touch an L3 master.
-
-The first is an ip6_input() dst whose device is neither loopback nor
-a VRF master. rtm_to_fib6_config() sets RTF_LOCAL for RTN_LOCAL but
-never sets RTF_ANYCAST for RTN_ANYCAST, and rtmsg_to_fib6_config()
-copies rtmsg_flags and rtmsg_type from SIOCADDRT unchanged.
-ip6_rt_get_dev_rcu() only switches dst->dev to loopback or the VRF
-master when fib6_flags has RTF_LOCAL or RTF_ANYCAST. However,
-ip6_rt_init_dst() sets dst.input = ip6_input from fib6_type alone.
-So an RTN_ANYCAST route added over netlink, or an RTN_LOCAL route
-added with SIOCADDRT and no RTF_LOCAL, on something like veth0 or
-dummy0 yields input == ip6_input with an ordinary device.
-
-ipv6_srh_rcv() and ipv6_rpl_srh_rcv() skip the IFF_LOOPBACK block for
-that dst, and this check takes the uncounted dst_input() branch. Each
-segment then adds another ip6_input()->ip6_input_finish()->
-ipv6_rthdr_rcv() level, exactly as before the patch. With
-CONFIG_NET_VRF=n, netif_is_l3_master() is constant false and the
-wrapper is just dst_input().
-
-The second is ip6_forward() with proxy_ndp. Take forwarding and
-proxy_ndp enabled, with a pneigh_lookup() match for the next segment
-address on the ingress device. ip6_forward_proxy_check() uses
-ipv6_skip_exthdr() to step over the routing header, even with
-segments_left non-zero, and returns 1 for an NDP ICMPv6 payload.
-ip6_forward() then calls ip6_input(skb) directly without touching
-hop_limit. That lands back in ipv6_srh_rcv() or ipv6_rpl_srh_rcv(),
-with an ip6_forward() frame added to every level.
-
-Both setups are within reach of an unprivileged user in a user and
-network namespace. A remote peer can also hit a host that has such a
-route or proxy entry configured. A single 127-segment SRH or RPL
-packet would then still overflow the stack, which is the bug this
-patch is meant to close.
-
-Is there a reason to limit the counting to the VRF case? You could
-count every non-loopback dst_input() here, or count on entry to
-ipv6_srh_rcv() and ipv6_rpl_srh_rcv(). Either would cover these
-paths too. Paths that hand the packet off asynchronously, such as
-forwarding out a real device, return before the next pass and would
-not accumulate depth.
-
-[Severity: Medium]
-
-Is this guard enough to bound re-entry into ipv6_srh_rcv()? It only
-counts a hop when the next dst is ip6_input() on an L3 master. Any other
-way back into the receiver skips current->ipv6_rthdr_recursion.
-
-Take a seg6local End SID inside the VRF. When ipv6_srh_rcv() routes to
-it, the dst input is lwtunnel_input() and not ip6_input(). So this check
-takes the uncounted return dst_input(skb) branch.
-
-seg6local End then runs:
-
-input_action_end_finish()
-  seg6_lookup_nexthop()
-    seg6_lookup_any_nexthop(local_delivery=false)
-
-seg6_lookup_any_nexthop() only rejects IFF_LOOPBACK dsts:
-
-	if (!local_delivery)
-		dev_flags |= IFF_LOOPBACK;
-
-	if (dst && (dst_dev(dst)->flags & dev_flags) && !dst->error) {
-
-vrf_dev_init() sets the VRF master up with only IFF_MASTER | IFF_NOARP.
-That means a VRF-local next segment is accepted, and
-input_action_end_finish() calls dst_input() directly:
-
-ip6_input()->NF_HOOK(LOCAL_IN)->ip6_input_finish()->ipv6_rthdr_rcv()->
-ipv6_srh_rcv()
-
-This never goes through ipv6_rthdr_dst_input().
-
-The only bound on those hops is dev_xmit_recursion() in lwtunnel_input().
-It uses a separate counter (softnet_data.xmit.recursion, or
-current->net_xmit.recursion on PREEMPT_RT) with its own
-XMIT_RECURSION_LIMIT check.
-
-The two budgets are independent. Could a segment list that alternates
-[End SID, VRF-local] pairs nest about 8 counted plus 9 lwtunnel-counted
-receive passes (4 + 5 under KASAN)? Each lwtunnel level also adds
-lwtunnel_input(), seg6_local_input(), seg6_local_input_core() and
-input_action_end*() frames.
-
-That is about twice the depth the limit was sized for, based on the
-XMIT_RECURSION_LIMIT precedent. The testing in the changelog covers one
-seg6local hop followed by VRF-local segments, but not alternating chains.
-
-Would it work to count VRF-local re-entry with dev_xmit_recursion_inc()
-and dev_xmit_recursion_dec()? They are per-CPU (BH disabled) on !RT and
-per-task on RT, and lwtunnel_input() already uses them on this path.
-Counting on entry to ipv6_srh_rcv() and ipv6_rpl_srh_rcv() would also
-bound the total nesting. Either approach would also avoid adding the new
-ipv6_rthdr_recursion bitfield to task_struct.
-
-[Severity: Low]
-
-Should this read of skb_dst(skb)->input use READ_ONCE()?
-
-dst_dev_put() writes the field without a lock during device teardown:
-
-net/core/dst.c:dst_dev_put() {
-    ...
-	WRITE_ONCE(dst->input, dst_discard);
-    ...
-}
-
-dst_input(), called just below, reads the same field with
-READ_ONCE(skb_dst(skb)->input), and lwtunnel_set_redirect() does the
-same. KCSAN will likely report this plain comparison as a data race
-against dst_dev_put(). Reading the pointer once with READ_ONCE() and
-reusing that value would match the existing convention.
-
-> +
-> +	if (unlikely(current->ipv6_rthdr_recursion >= IPV6_RTHDR_RECURSION_LIMIT)) {
-> +		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INDISCARDS);
-> +		kfree_skb_reason(skb, SKB_DROP_REASON_RECURSION_LIMIT);
-> +		return -1;
-> +	}
-> +
-> +	current->ipv6_rthdr_recursion++;
-> +	err = dst_input(skb);
-> +	current->ipv6_rthdr_recursion--;
-> +
-> +	return err;
-> +}
-
-[ ... ]
+ drivers/net/can/can327.c                      | 17 +++++---
+ .../can/kvaser_pciefd/kvaser_pciefd_core.c    | 25 ++++++++---
+ .../net/can/rockchip/rockchip_canfd-core.c    |  2 +
+ .../can/rockchip/rockchip_canfd-timestamp.c   |  8 +++-
+ drivers/net/can/rockchip/rockchip_canfd.h     |  1 +
+ drivers/net/can/spi/hi311x.c                  |  7 ++--
+ drivers/net/can/usb/ems_usb.c                 | 14 ++++---
+ drivers/net/can/usb/f81604.c                  | 42 ++++++++++++-------
+ drivers/net/can/usb/ucan.c                    | 24 ++++++++++-
+ 9 files changed, 105 insertions(+), 35 deletions(-)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-ipv6-srh-vrf-v2b-v2-1-c3d7de0a71a5%40certik.com
+2.56.1.987.g2ec0ab4260-goog
+
