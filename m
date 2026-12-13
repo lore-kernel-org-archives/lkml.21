@@ -1,76 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.164
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797134948;
-	b=OjakdppXfaLTVaWiMLUtOYIA90MpsBUMJNyVvcsvcuzbwzYrTRcstsIuyr1wqeqjokWI
-	 Cu6m51yCd3zOapDVwir7gFKQ0ol5E2sdvFvt+qPSHYCwZL+nOfxplXQDqtNjJ1q3bQG1q
-	 WSiaULt0mEp7n7wrKhfqyb8qNDs6kNWyINnepRMUNsLRDrQM9rwvsAjmchPeSxAGWkTwk
-	 O+aaGZBltTPa4y+zLgiR5YU2SZ67kctOoplzBjVU7jeBbnCalN0xoGZnE8nDEBSG5+Nq/
-	 +Q3khie5ZS1ROV97WRgTSvImuB1ZETZabIXDEzVX7eTdrDhPrqXe5IjkCm7557Wf7jA==
+	t=1797134960;
+	b=0DVgBDo1ZePOMxk4gcanPQC7k0zJRZNTnu9rnwxzrjm7i8a6Muu9fRVvCIBG7DkCbZS+
+	 FdQyecOoQYraITGdK+wGMNwYP1+eQkhAzHDhMvggxm1vTBbibq34nnuP+kEVhWPokWMO7
+	 uhda4t8RWknAeCvoMm7cGC8vdIZjjJpg4cJitEHx2fBQj4DVWPDWW3IQKlwc1+wJs7hMr
+	 hl56wvTtB1YwC9mPFCQUpSTAqG7wTfsaRQzQKCfth+t4NE6kvkla0p2f8hXrnYtC9XoFd
+	 aqUWpm7p60fWyluAaVGXKFye/2rATV5TWVXyzg3KMocWikTaJkEhXVEJ/SFlecgYtLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797134948;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=2SnYY9tZ7nGcg8hxttovsP0meJAp10kbCU6wtCRE/Rc=;
-	b=si7iJTnRAD33adsjTupsC0tn/Jpm8VcFwZ9pCZ/pUPIrAF9kg1lqrZnr0NbDIYcgXILL
-	 FDKI84Us0QZ66ddKbdYD0cOalw+g3eNw4wDVLdTi4Tra8jxedabiRtnllGDlx2yxL7Par
-	 zPSB05mYeOyljIKJSPVeia3XeIMmjzGI+4rLQ075w7OBx2kdo/R6rqQ862C/7Nj66O5lP
-	 GkAQ4lSs0S9SMUCWRc15vfofo8e003XXft8tH++HWmlLkZjEKE4c6OGvpHt/KQra4PO2t
-	 eHuW9ZTTxTdbkS8++K82EyJmbZUb+li24wgyZ7PIZIwIJ/7kvcEg5N2M941FdAdNMvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797134960;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=SJHLtEK3tZTOgdRhpLCq1YlBnipduATKMV97uMDoIbs=;
+	b=k1Ck0ftQn7A2/7FBC0/3cAltbnZZkrp3t0dgxNXndIMMnHDUiKPlCZMUSA/xpmgO1SQU
+	 G7tVkcAjSrX15NHkkyptUYoC7O9+1G5KUTW51AEpv5UM0zAZUse4URM43DOiNZ8KHk3VN
+	 VMrySgyJGyn43/QMF4De/7oZeO+pOCqWtKbQG7LlmMdT5C78smDc/nDJX6eYGwzOW3RG4
+	 8x/fYSb7iFTZQoq751oSy9tjGAWtbzOn60HzjN0a3kC2Ecg3m9dO/qdCq2Yn7IG+ea1KB
+	 NBfmFqdu4y8heKTBQv3TM3aMwKCg3p1bWSq75ZdS1vBBBbmAHiO6xyL07UjR5/oakWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="bxh4/lF7";
-	arc=none smtp.remote-ip=203.205.221.164
-Received: from out203-205-221-164.mail.qq.com (out203-205-221-164.mail.qq.com [203.205.221.164])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F4AfRizq;
+	arc=none smtp.remote-ip=209.85.161.43
+Received: from mail-oo1-f43.google.com (mail-oo1-f43.google.com [209.85.161.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C0F606A31D;
-	Sun, 13 Dec 2026 04:09:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99C0F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D10606A329
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 04:09:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89D10606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=bxh4/lF7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797134945; bh=2SnYY9tZ7nGcg8hxttovsP0meJAp10kbCU6wtCRE/Rc=;
-	h=From:To:Cc:Subject:Date;
-	b=bxh4/lF7zLAVs0RkJw1BofJ999UN7NVU2UH05bgCzWP8sP5Wl0BgzAXHdJ2ulHCaM
-	 nLA5gGR2sUlx/m6qjCZwRK4VmhP5RI09hSjS6JYj69kbq73txj/pA9iszS+fWG7Ihn
-	 DA2v70bQhCad66iigmYgVzN6GVne+CGLfOXHU9xk=
-Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id 23A37EA9; Sun, 13 Dec 2026 12:08:58 +0800
-X-QQ-mid: xmsmtpt1797134938t5l8unpz8
-Message-ID: <tencent_DF740949C293A375B5BC9F42B86BE98A550A@qq.com>
-X-QQ-XMAILINFO: NnYhxYSyuBnLmyMCnm3AfQZDxhsM2CuUvE2ITwVKOMkyUTEQ8/ncA9m9ruzzoZ
-	 RbRb0s62INSp42b4BkOSkPTc5C2m0eCgMrRrhjJTfWlRAfqqCUYpv5VvUuzzjDssQhHHjDnWv4c3
-	 pwfIlQoI2UCf8+NsdDBmo38RIxG7jXf13xSp97TJFr6Rp9sW0L+NqYE5tbOZrcUuU4moBy58l388
-	 UgjkNGa8Z463iypgS+lMP5W9vQtkF6olHoFJSEmx80qQRyj7HHpo9iXaVrU3qTuLgeUjwta4kse8
-	 OrqoZ+fxrFpUq9ekHbjgYbr0yVc76RnP7D3YKVNTxzONuOn3nmmkrB8qbp2mi0XbJINwrTYrPA/0
-	 wqI6xcsaPrdkjSLXzTuAeszvl7khh2/9Ti2oZSnF6NSI6iKS4N225ob12phhLyTbnovpScBJhhVZ
-	 C34vU/UlmoLwpcN14vRi/LS4TkhkROdPdHv7yff4FGm/XqaZyb1U8YQuZ1IoNua9XnPP02m/moZt
-	 2guU/n5vNYo+1/63vpFYvpak9OzcKJrjE4QytwgONG0if1eLEG382O0BCp/yBxK0qv8wNkRRuxv/
-	 deANwXhYKqHwyxZCNWFFrX15JXFLevnFOSb6rdWGoEubLEjiTIW9AZeFKJ2CUOR5I5PsYXKVOfJ1
-	 XMNSY0mITuCscIxVx78eeBTjR8JvfALi0hsptqE3MQw6r5VqjpslsW/dIfBGbY+C7W7ARG09CsKN
-	 iBMvrBHi837wzZjamSlJx3qS728YyjkufERjALJDsNVW37As5o6sybd7zf9nO2Yd0xyWoczDqGnk
-	 VjPbU3TUU3AdRPw+I4/d+BBgJ0PJX9FX6Mi7sHVo8krNux5a9Kgg9xR/VQD0HLOy6CJmNZywYffy
-	 dUUcb6j4rwA2uL537HRlmcvQhAqiTe/K0BjhCxaly0iacyMaxCVzGEyISR7Y/iIyyU1sf+SviJrO
-	 aSgAvp7PDY5JI5BzjhJAYWuHZehHLfYNbreS8NnZ4Wj6tIpGr1jwdcIoxDJd1138ZktrXAtRG/Rt
-	 IVmuE4RO1YEZwP3JktjCpAPpJgAY7k13uFpQgt6AjGIGagvBfuGiG3YCAbz7em0nccD/gbNUA22x
-	 lVhRLS
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-From: Jingyi Sun <1045704958@qq.com>
-To: Thomas Gleixner <tglx@kernel.org>
-Cc: Radu Rendec <radu@rendec.net>,
-	Wladislav Wiebe <wladislav.wiebe@nokia.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F4AfRizq
+Received: by mail-oo1-f43.google.com with SMTP id 006d021491bc7-716d052dc23so956489eaf.1
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 20:09:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797134959; x=1797739759; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SJHLtEK3tZTOgdRhpLCq1YlBnipduATKMV97uMDoIbs=;
+        b=F4AfRizqOl1qiaX3iF2otFtHov/Zk+9yWpHIC7VEz4SukZCH0i6xdtxuELsUs/ItDC
+         ESsMA1OOWOoMBItCtFsNlvBXLNFWHjDpeuGknOJvekQqQuzkEY/Ui/66z0vYbg8agBhe
+         u335e+EQFHnXRr6HKrf0u7M+ECbd9QrERBb94i5SW85xJggJnitovD5WcXkNUHUJC/ay
+         QT7B4M4seXZhOih4jRx0LpB+0ioxmk2iqvbq7/dD2neUC5eg2JFodM2XyDbqkiDkAfRo
+         1GlcPsh3dWj2Z6MZBgL231T+wqh3Hx322tNGn63bkTBM9YIIwcAviZYJFhtTFAs6Tvk9
+         KIMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797134959; x=1797739759;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SJHLtEK3tZTOgdRhpLCq1YlBnipduATKMV97uMDoIbs=;
+        b=GN/St6VsRdF36Kw4RitAVo0XmlpQ5JbZkD6cwqlOZx666S5h8dpXprGqjXkL8nkUyW
+         9+E53GiK9TyRKZawllvGiidEXdqoJN/mmy598g3vMPYF0dpwutTOOya27+BzBLR3VMj/
+         wOOypYOq5SrDTNo0GnLzC9ihRdZy9dwgyQZ8r0LbtUA0HXz3yBc8Jf7lHN2PJzffHgaA
+         fcZFBZrtkvOF44DY2SGMDDHkuWQHWWVDkqxICugNbnO+4+7p0IbY4e5z1zaFoqZkVNxc
+         olIkFqIsKEHrezPncT24p+YsT8+FiQWXboeA+MG3hgIPvgSmVdiZaOVaAE1Pv4TVXQv+
+         GOqw==
+X-Forwarded-Encrypted: i=1; AL+hErG4+Zgd7caTvesePuRrm/OQgfo1Q9UeI2W5xTf+xHyooayK2JbO0uh6mVZTWSXmmn9kd13RAGS0uAK14e4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z93D3eMbUV13wg+a9HDTdfIrFVkKLumzD0o5rMQgDRulnJP6fs/
+	Lw7GWgjDwoLSz1Vr6mw3clwAHzgQG3g6FJSHQzeEBOPofchHlFZo9rFG
+X-Gm-Gg: AZFdTZfiWhP5GzZhDL4eKWkT3AvRdD51O7x0X4/DaZKbpZLAHwVGh3syrcpc34x1VEd
+	kh+YD4oqaziJBX0Jb01RLPBqK0EGuUYzxt+IllH+LJM/KOPHp4L/G+9DtZWLMW2EgmyKWzCJ2Mn
+	9l47TNWzowvcB+k82q1F5SpYRuDurx+I5zQBd+aZb2yuqc0a+iEfrcHI/p8fEKC5ozBjslF30qK
+	otm7Oi5fXIBtnTRg5UjH/OQanAq5aIGlkOcZLYvAUJErEGJbYqGi9V1gJXcWNCEfHxVUkYSTP4Q
+	KdJ7i1KerFNakEJmLA9kaD0LO1hOAM7rI4b7F7QQBqmmj6EOhhmtf32KXTPKTvALIYiA1qkCGyH
+	TheYCZYMgxmavR4Cl9N8rn/76WmNESS8vg4a+ENaR6xMX0HSTfRXFUeLOxtVe+YyTg/mW5NwxIq
+	yFlCWib0O2ElFIxAaN+UnaemQDomUD2U7WrnaGsSAStGKb7OOacHRn77xxop0IdOZcvrQhdoBEw
+	Tn1HvQpYYKfElPdsjlBUDvW/vSbwnK4OafhXfcqqk+mVYrJ202kAeLTBh0rFUoSN5mjoriRGeXd
+	piu31tcjsZiBb2wn/3CXMWX7Nga0n8s7i2OtVP0Ll/GZ68jdNdWULNcYIr5u89sJG0PpMqPANnr
+	KFkbrtY09qqLDXp6+9G8kuZkaBOWzQRG4/IccR2uu0LFkhiZ9cw5X2vlnwVQ8/AjC1U0=
+X-Received: by 2002:a05:6820:2915:b0:71a:e932:8688 with SMTP id 006d021491bc7-71c5fc03ea2mr3095329eaf.41.1797134959440;
+        Sat, 12 Dec 2026 20:09:19 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff5acca6a5sm2010895fac.8.2026.12.12.20.09.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 20:09:18 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: Wei Liu <wei.liu@kernel.org>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Dexuan Cui <decui@microsoft.com>,
+	Hamza Mahfooz <hamza@kernel.org>
+Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
+	linux-hyperv@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Jingyi Sun <1045704958@qq.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] genirq: avoid 32-bit overflow in irqhandler_duration_check_setup()
-Date: Sun, 13 Dec 2026 12:08:54 +0800
-X-OQ-MSGID: <20261213040854.29687-1-1045704958@qq.com>
-X-Mailer: git-send-email 2.43.0
+	Yuho Choi <oss.patchbox@gmail.com>
+Subject: [PATCH] Drivers: hv: util: Deregister the misc device if cn_add_callback() fails
+Date: Sun, 13 Dec 2026 04:09:13 +0000
+Message-ID: <20261213040916.1352999-2-oss.patchbox@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,41 +102,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In irqhandler_duration_check_setup(), val is parsed into an unsigned long
-and multiplied by 1000 before being stored in the u64 threshold
-irqhandler_duration_threshold_ns.  On 32-bit architectures, val * 1000
-is evaluated in 32-bit arithmetic and silently wraps modulo 2^32 whenever
-irqhandler.duration_warn_us is set to 4294968 (~4.295 seconds) or larger.
+hvutil_transport_init() registers the misc device embedded in hvt and
+then adds the connector callback. If cn_add_callback() fails, hvt is
+freed while the misc device is still registered. The freed device stays
+on the misc list, and the next misc_open() that walks the list, such as
+hv_kvp_daemon opening /dev/vmbus/hv_kvp, reads freed memory.
 
-For instance, booting a 32-bit ARM kernel with
-irqhandler.duration_warn_us=4294968 wraps the threshold to 704 ns and
-immediately floods dmesg with spurious warnings for normal 14-1000 us
-interrupt handlers, whereas 64-bit ARM emits none.
+Deregister the misc device on that error path.
 
-Cast val to u64 and multiply by NSEC_PER_USEC to avoid 32-bit overflow
-and match irqhandler_duration_check() below.
-
-Fixes: 673f1244b3d4 ("genirq: Add support for warning on long-running interrupt handlers")
-Cc: stable@vger.kernel.org
-
-Signed-off-by: Jingyi Sun <1045704958@qq.com>
+Fixes: 14b50f80c32d ("Drivers: hv: util: introduce hv_utils_transport abstraction")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 ---
- kernel/irq/handle.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+An LLM helped write and run the reproduction test.
 
-diff --git a/kernel/irq/handle.c b/kernel/irq/handle.c
-index b7d52821837b..b7fec55f8647 100644
---- a/kernel/irq/handle.c
-+++ b/kernel/irq/handle.c
-@@ -163,7 +163,7 @@ static int __init irqhandler_duration_check_setup(char *arg)
- 		return 0;
- 	}
+Tested in QEMU/KVM (x86_64 defconfig + kvm_guest.config + KASAN,
+HYPERV_UTILS=y) on hyperv-fixes 35c5d5ba4410. QEMU has no Hyper-V util
+devices, so a test-only initcall registers the KVP connector id first and
+then calls hvutil_transport_init() with the arguments hv_kvp_init() uses,
+which makes cn_add_callback() fail with -EINVAL. Opening /dev/vmbus/hv_kvp
+afterwards gives, without this patch:
+
+  BUG: KASAN: slab-use-after-free in misc_open+0x266/0x2c0
+  Read of size 4 at addr ffff888003c24520 by task busybox/73
+  ...
+  Freed by task 1:
+   kfree+0x127/0x3b0
+   hvutil_transport_init+0x53d/0x680
+
+With this patch, /dev/vmbus/hv_kvp is removed on the failure, other misc
+devices open normally, and there is no KASAN report.
+
+ drivers/hv/hv_utils_transport.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/hv/hv_utils_transport.c b/drivers/hv/hv_utils_transport.c
+index c3be5c570263..6804f5e302da 100644
+--- a/drivers/hv/hv_utils_transport.c
++++ b/drivers/hv/hv_utils_transport.c
+@@ -310,10 +310,12 @@ struct hvutil_transport *hvutil_transport_init(const char *name,
+ 	/* Use cn_id.idx/cn_id.val to determine if we need to setup netlink */
+ 	if (hvt->cn_id.idx > 0 && hvt->cn_id.val > 0 &&
+ 	    cn_add_callback(&hvt->cn_id, name, hvt_cn_callback))
+-		goto err_free_hvt;
++		goto err_misc_deregister;
  
--	irqhandler_duration_threshold_ns = val * 1000;
-+	irqhandler_duration_threshold_ns = (u64)val * NSEC_PER_USEC;
- 	static_branch_enable(&irqhandler_duration_check_enabled);
+ 	return hvt;
  
- 	return 1;
++err_misc_deregister:
++	misc_deregister(&hvt->mdev);
+ err_free_hvt:
+ 	spin_lock(&hvt_list_lock);
+ 	list_del(&hvt->list);
+
+base-commit: 35c5d5ba4410fcd61abc05df2103451822a79800
 -- 
-2.43.0
+2.56.1
 
