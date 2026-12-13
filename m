@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797155391;
-	b=GPzGj/C5METUfVnNlieI0qhCZbFV7+4pUAJIM3//XIgdMlOuiQPzPskyb8JldcLW4V5P
-	 dYqjdNkXkNySDw9WXLmyVHpmwu5S+zPmnpOxjgWqsoThi4Fbd93oMEporpTTdlVoHGdLR
-	 4a8pfLTBruzdLobW8mTUv2jPK31HGnMvvlpOI8oNmQQFNIM1GbcDL8xq/a2UovJ6260LK
-	 QdY3HjpEtaexLyKG+uDmUhdBTbYt51oAo32ykexcI+OTTMls1i7qhIf8W4zEw+Mp/7VKC
-	 2SnhATZV+NawS/+LbhqulvZkmwPVilBYdEbyWQhrB147kYGq2xoxqNBNZpdTtvFBqVQ==
+	t=1797155398;
+	b=b08xu81ABG2YYnpJ0iVjDhY3FK3xGF8MnsEhankF8qSqqkvJ+MUOwtp8wwXLtZTT410n
+	 nW89inpYK6ff3VNFxtxs3ZBLeK590fRQ7vLPConDoSXX9/2XeuJqXg9rHyTtRNbbGdupr
+	 P2Zj29ThQrdhoKwYOwdh+vt6+pcXVmIkZinpQcBD3u2wwNOfRwRXZqA2mSaOAdXxDJMqx
+	 jPzNElx2km5BfxG0mQMs+iu8h59lXPila4OfUPrWs8bbjk/Ts+Ed67BTHZcakH7x2CA7D
+	 ZzMILMwqZ/p5Ni63JTuz7Hk2biOaB3uUhHxDF0bmU74OAyvebuxYmswG08WtM0nWsiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797155391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797155398;
 	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
 	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
 	 X-QQ-RECHKSPAM;
-	bh=paK8mfuq2IiKeXJlLfhNeF/W2Z+GVgtXqLuVZ/v2qCg=;
-	b=F5y4W5rBBpu2xqXsqbh0kD2E/mCAuTUTQ/tJcK0UmH0EkgApoYItY7+aLjnkCwqopPfX
-	 NWBOkqEa2nWxokrf6/osOeaIs96NhXJFncoB88x6GQmI6WeMlqIzzJAXFVavf3D5uy/AV
-	 WCUStS7xlTjISaeyGPMHd0w39kz+isD5Mto5FX7zPZ5FrKSfXtgSHwvsbRqDT9duiMKY3
-	 RJHheU9bG/yxwVpZg/iQpzvbFCe4oErQHgQj+PrNQ2v6ZFwyKidXsYu2Q98dYvQBS8sCE
-	 MSLW+tz+vcQLZnewTIWWGVtc2jNzfexAwhb2gn5+0rHkkvohQM+9WcY6L8ERZggezPw==
+	bh=lwjSNAN2r+PQlMSuExNx7jHKbNezr9UMRUPxh9hG1zA=;
+	b=Fx+dRYLDptdu8B8U4bdT9IgJn7U+YmEXqE5QHMiEBRsH5MAMhJRaXk/hjsC5aoujjXk6
+	 TT4JNlXrUahgFwFJw91+XXHg+Ni5fx1Vfp07LPVMMvBAyPcS2LDHGi+LdwCEqjPrqCvqm
+	 qb/5LXH2T0FD9i6wfdT4y0UM0/8KI0CUkEX0Jngv92U7wA3xsASu7sOsw+AwxnioNMobP
+	 uaTfbFyDvAigOc+9PbcNCIHsP/9bHPZQ5VowOQufrkai1Y4MRCO3e29XTF8VP/ln80mFX
+	 Cn5QtsRnyITjdrS4rlcJypfxgOoE8pNY9E6QSZ8MreH8XWyd/VlZs/26ugrHkQKltmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=radxa.com;
 	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=54.92.39.34
-Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
+	arc=none smtp.remote-ip=54.254.200.92
+Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A51606A32C;
-	Sun, 13 Dec 2026 09:49:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78A51606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1CF460A261F;
+	Sun, 13 Dec 2026 09:49:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1CF460A261F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: zesmtpip2t1797155385t51a5082a
-X-QQ-Originating-IP: mr6nijlJswPhk/n/GzGmmn2495iay5rBGAQaM2hu2es=
+X-QQ-mid: zesmtpip2t1797155390tb6b2d9d0
+X-QQ-Originating-IP: xAekm5ertNBmSUiKe6GOAW/gOyMpaSIL4vu0c1HOJKU=
 Received: from [192.168.30.32] ( [localhost])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Sun, 13 Dec 2026 17:49:43 +0800 (CST)
+	id ; Sun, 13 Dec 2026 17:49:48 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 18321370820951789948
-EX-QQ-RecipientCnt: 16
+X-BIZMAIL-ID: 1702544313026795523
+EX-QQ-RecipientCnt: 15
 From: Xilin Wu <sophon@radxa.com>
-Date: Sun, 13 Dec 2026 17:49:06 +0800
-Subject: [PATCH v3 08/10] arm64: dts: qcom: qcs6490-radxa-dragon-q6a:
- Correct GPIO_27 label
+Date: Sun, 13 Dec 2026 17:49:08 +0800
+Subject: [PATCH v3 10/10] arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Align
+ reserved-memory with latest firmware map
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,7 +56,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-dragon-q6a-feat-fixes-v3-8-d8bd3ca545bf@radxa.com>
+Message-Id: <20261213-dragon-q6a-feat-fixes-v3-10-d8bd3ca545bf@radxa.com>
 References: <20261213-dragon-q6a-feat-fixes-v3-0-d8bd3ca545bf@radxa.com>
 In-Reply-To: <20261213-dragon-q6a-feat-fixes-v3-0-d8bd3ca545bf@radxa.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -68,64 +68,148 @@ To: Bjorn Andersson <andersson@kernel.org>,
 Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
  devicetree@vger.kernel.org, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
  Shigeaki Asai <asai.6265@gmail.com>, Kel Modderman <kelvmod@gmail.com>, 
- dragon@radxa.com, Xilin Wu <sophon@radxa.com>, 
- Stephen Chen <stephen@radxa.com>
+ dragon@radxa.com, Xilin Wu <sophon@radxa.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=995; i=sophon@radxa.com;
- h=from:subject:message-id; bh=4gSfvjoFgSsrzdptbsWwLwJ90s8IzzSt7Iv6AF6tjIk=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlyWYqfWKfftVq+4G12cuNmoW/CVbNPCjSwXrZebyQ9q
- VDi2w7ejlIWBjEuBlkxRRaFeIa57JW5156KlerBzGFlAhnCwMUpABOJcGf4X/9vetg+YZHaFd7n
- JL0nvttunnJRep6p0o8ZgmlRVdoKlxn+inLciGfNUHPWrfSOK1+qEsp75ayo5YqM4E2zzlWfj0l
- gAAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3218; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=ThI2VqrnBkRY2rPGUyPwF7vSCrIQT5PmtChXQc6Xd0g=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlyWYrz8hr4+Uxiv2vu+z5zVfBl8RuMSRcLAq2t63WO/
+ xU+8jGqo5SFQYyLQVZMkUUhnmEue2XutadipXowc1iZQIYwcHEKwEROfWH4p74sWruOuzCztm1B
+ +NWc9RF3ZaR/OC1yfpoQa3lcf8WGgwx/xXv0XNadfltg0pcY8bH2uv69e2p68VMvRaYaTcwVTdz
+ ACgA=
 X-Developer-Key: i=sophon@radxa.com; a=openpgp;
  fpr=205F009D07796DD6E516752E32C31567AD9E324E
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: MbhgWlip7XdXuHuLnG7unvdkS3ZgYV5iKUjTn0/f7N2hqLQaBxMH4ZoL
-	f659UA0REahzVVJ/aPe+haDlO9UF1PkDbUD7/9bIFquDrR0EOxAhXWkm8iYaLXzX4Cx6vnY
-	2C74KjcW5sIewwM6IRwY2ReDB/UZ/TmmfCmiHu9NITDQqhvFtdJyV41SlsaPVrCV7SCyAG/
-	E9TqMXxR0Ot77xVYLJGEwWEjgz1HXxnd+0+xgxMHTdznja8Bhfujq1q6r7o3O3y/5/WI3av
-	F8sj1lQ6JTblzwvVkNLSqmF0CB+hvokEj7lcKk8bHlFMapCdoxnGxGkL+DlsUS5oG2OZ7hn
-	3notEnA9UlAfkyMEzPcDYa65VRIDa66m7HpVf56YGltg5F9t/zcwbN+a1TGdti7yTSJT/10
-	zAvl1Au8Prokg6Uz922D+Tja7us2if8hJXuzO2KdToGD8LKTp+XabO6ytaPtfwLGuzwgARB
-	VNfOvLPYseqHAiLij5dOH1gONnkY2qyE5QURo7GNargRgY0rz+t/uekCjGk1kQre1fBY74Z
-	EPAMI3WkOEoBWLytRrqS/6v0Zhb2q7+KRdya7sNwnAzfn3XWSl339zwc19z+DQfuerjAHhr
-	IBPAwM9YYI+2JI8FGXaWKSc9aQaPtHYajlHE5o9kiq8AaZa0so6UU73kEppDai00HQqdlFE
-	ZdQv/oCzGr6kdvv8XWMlZH/xpJvPhihlAkYP+e6LvhBxbcHXIfwLX+FTq5qBRxx5nzUeefN
-	jCdfR0GxSw27xwlBO/BYOnjBWZc3uLj94uDWvtbv7dnhubQtvGjbi1jVNGg4Hi7/ke6tD6p
-	XA/WRiHI/4VEDE9HUQoMjF/TJb669aDvjVsdK5Snp/hNnpf+i+l5zJnAX855bI7UNg0lHeW
-	A4zrefAiYy07w2et4kdUTife4kenU2eZTaG1atYxIJGT3zMmkUyNNCrimcdUIvM+OQ7xB9r
-	FgtISKQ8sMPz3gvDT7jlMHfhYxU3yXkMHNVDTuA9Fp0SroyEnAbB5RaiPmXiHAU6sNhGCMz
-	RD1TUDtSOEPGNd3yMEfRyVfTyNQVZWdAH/avw34OwPv3YPZ3SkFzxsHHJnXHBMsoIR0pbqq
-	g==
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+X-QQ-XMAILINFO: MxDmZisZxeG6qPvrZexYG7km2YrfIvebMF7OwDH6lfkPcP7if9Sib1Hi
+	vdi9Mc0LZVbO03I3pcPAePGkIoyHoxeA8qaTqzr13PLqV2uC7bsCQyx+K3oQhWDaOxuD7pY
+	tuos4KK8OYTbRtlcuMv1xcRtgl81Rr5rtm0h7RBefK7QTFt/MQR9G8ezCNW7KcRTSmYzvce
+	a182qxJ2e3lCPqJaLWs61n8AhdUsfjv5fOCSkeRxiVKZyvikCkkhESKP7F8LUrJF16uIXH/
+	ySuyoj5xRM7+p3nARHmLEyh3RaoYiKt9vGvMAkhHKoc3AOmjO6r/ZZZV1urTtqSXwc2ff2t
+	etX5wge8C+9DEg0utHPEwhFbfBB60OOUhMv7IkamktLdThxP8PGZhs+VRDmcV4i95ZAiIzP
+	Gf9tLqxGaykyaQZN3Ow8JgUhHaF3Z7IHLwW8ESEZ1qXp76OEwWLBJkw5I2b03XMANSoIfVU
+	Sv8GWKKFp822f1UAqEdogCT3DYRpUTgHErz78hB2Kju9kKWyHMBk4iqw0p80//2+UHoW6GR
+	/zphGE9/QSCC8QPCRqQQftBhCijt5EBYl8hUROxgtOLqV9CuUfH2y98k0NAyBrwD0hfPlXD
+	K+wtp5yub+G21ZCH5lKsP4kbgUc4kxcgsz+Qb8yfEOcq9DuLMzTKka4GdLAiMzgxTbNeZtg
+	riJU0/itbT06lo6H6G9CdejFSUaIEzfNujdKfK9tHDhaSXtQiE+aQUnouiFUV566YDSXqqU
+	gqLGH/Lo3ISP3Z1fo28/JVH+lyyJ+i3huPZXirVuW71aFylxgxf+6tUkndVI1WpXmNTvnym
+	48v10dBewITpCqQJn//d3420T1kL60n/G+am3rGkJ9wz1cRyqtxWd/jDBIKFbMsAkx5h5gI
+	rizJJGJmye5stt6itpYglAYCA50YupY9MvYlWY0nhnjGeDk5OPDXHG9xouYLXJysKewSUpA
+	DwcysCTNE4XxBIzE0SPTZ6y26hAOYLHf+hFFyMlM/OgTWVs34WYaF1jFDluj50M73mE5mTj
+	4s35wWzeOcRsr8smMoomNfqnWL2ziiQzMlSa/ay2b4qCvm4PfwrL8Auyz4e5vHfBDUCjhyh
+	QwU8c8stNlv
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
 X-QQ-RECHKSPAM: 0
 
-From: Stephen Chen <stephen@radxa.com>
+The current board DTS no longer matches the reserved-memory carveouts
+used by the latest official Dragon Q6A firmware. Update the memory map
+to keep the DTS in sync with firmware expectations.
 
-The label of GPIO_27 is wrong. Fix it.
+In this memory map the ADSP remote heap is a fixed carveout at
+0xc6500000, reserved by the firmware. Replace the dynamically allocated
+region from kodiak.dtsi with a static one at that address.
 
-Fixes: ef254b12ec60 ("arm64: dts: qcom: qcs6490: Introduce Radxa Dragon Q6A")
-Signed-off-by: Stephen Chen <stephen@radxa.com>
+Keep the video carveout at 7 MiB, as the Iris HFI gen2 firmware needs a
+region of that size to load.
+
 Signed-off-by: Xilin Wu <sophon@radxa.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts     | 43 +++++++++-------------
+ 1 file changed, 17 insertions(+), 26 deletions(-)
 
 diff --git a/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts b/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
-index 44334348bbc1..493509ae2030 100644
+index 493509ae2030..97996f505ff6 100644
 --- a/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
 +++ b/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
-@@ -920,7 +920,7 @@ &tlmm {
- 		/* GPIO_20 ~ GPIO_23 */
- 		"", "", "PIN_8", "PIN_10",
- 		/* GPIO_24 ~ GPIO_27 */
--		"PIN_3", "PIN_5", "PIN_16", "PIN_27",
-+		"PIN_3", "PIN_5", "PIN_16", "PIN_18",
- 		/* GPIO_28 ~ GPIO_31 */
- 		"PIN_31", "PIN_11", "PIN_32", "PIN_29",
- 		/* GPIO_32 ~ GPIO_35 */
+@@ -22,7 +22,9 @@
+ #include "qcs6490-audioreach.dtsi"
+ 
+ /delete-node/ &adsp_mem;
++/delete-node/ &adsp_rpc_remote_heap_mem;
+ /delete-node/ &cdsp_mem;
++/delete-node/ &gpu_zap_mem;
+ /delete-node/ &ipa_fw_mem;
+ /delete-node/ &mdmss0_pa_cooling_map;
+ /delete-node/ &mdmss0_modem_cooling_map;
+@@ -41,7 +43,6 @@
+ /delete-node/ &wlan_ce_mem;
+ /delete-node/ &wlan_fw_mem;
+ /delete-node/ &wpss_mem;
+-/delete-node/ &xbl_mem;
+ 
+ / {
+ 	model = "Radxa Dragon Q6A";
+@@ -202,43 +203,33 @@ user-led {
+ 	};
+ 
+ 	reserved-memory {
+-		xbl_mem: xbl@80700000 {
+-			reg = <0x0 0x80700000 0x0 0x100000>;
++		lpass_ml_mem: lpass-ml@81800000 {
++			reg = <0x0 0x81800000 0x0 0xf00000>;
+ 			no-map;
+ 		};
+ 
+-		cdsp_secure_heap_mem: cdsp-secure-heap@81800000 {
+-			reg = <0x0 0x81800000 0x0 0x1e00000>;
++		cdsp_secure_heap_mem: cdsp-secure-heap@82700000 {
++			reg = <0x0 0x82700000 0x0 0x10000>;
+ 			no-map;
+ 		};
+ 
+-		camera_mem: camera@84300000 {
+-			reg = <0x0 0x84300000 0x0 0x500000>;
++		video_mem: video@85b00000 {
++			reg = <0x0 0x85b00000 0x0 0x700000>;
+ 			no-map;
+ 		};
+ 
+-		adsp_mem: adsp@84800000 {
+-			reg = <0x0 0x84800000 0x0 0x2800000>;
++		adsp_mem: adsp@8b800000 {
++			reg = <0x0 0x8b800000 0x0 0x2800000>;
+ 			no-map;
+ 		};
+ 
+-		cdsp_mem: cdsp@87000000 {
+-			reg = <0x0 0x87000000 0x0 0x1e00000>;
++		cdsp_mem: cdsp@8e000000 {
++			reg = <0x0 0x8e000000 0x0 0x1e00000>;
+ 			no-map;
+ 		};
+ 
+-		video_mem: video@88e00000 {
+-			reg = <0x0 0x88e00000 0x0 0x700000>;
+-			no-map;
+-		};
+-
+-		cvp_mem: cvp@89500000 {
+-			reg = <0x0 0x89500000 0x0 0x500000>;
+-			no-map;
+-		};
+-
+-		gpu_microcode_mem: gpu-microcode@89a00000 {
+-			reg = <0x0 0x89a00000 0x0 0x2000>;
++		gpu_zap_mem: zap@90300000 {
++			reg = <0x0 0x90300000 0x0 0x5000>;
+ 			no-map;
+ 		};
+ 
+@@ -258,12 +249,12 @@ qtee_mem: qtee@c1300000 {
+ 		};
+ 
+ 		trusted_apps_mem: trusted-apps@c1800000 {
+-			reg = <0x0 0xc1800000 0x0 0x1c00000>;
++			reg = <0x0 0xc1800000 0x0 0x2200000>;
+ 			no-map;
+ 		};
+ 
+-		debug_vm_mem: debug-vm@d0600000 {
+-			reg = <0x0 0xd0600000 0x0 0x100000>;
++		adsp_rpc_remote_heap_mem: adsp-rpc-remote-heap@c6500000 {
++			reg = <0x0 0xc6500000 0x0 0x800000>;
+ 			no-map;
+ 		};
+ 	};
 
 -- 
 2.56.1
