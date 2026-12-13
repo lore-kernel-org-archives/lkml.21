@@ -1,125 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797148960;
-	b=bC7Ijajlw5iNc5UDLux4p/gt/T26pq8EkhWcOF9Fm9f/lx2/2Ct4HvBXNTKmn/cheiLB
-	 Fhyhrjz9xXKZxSe5O0NJlCC0PvGc0IXrfYo5q/YuMOGaR4rNPV99VyzdSmLikwXWFS0LP
-	 IUuy+QIxDeO9qLDRgx1sVgHoH+Z1cwbNvmPy+S+pxEQOl4F0kd4B8u3+WUod8Owowxm2F
-	 AhB/8Hw63ZB6mmrI4KNzhkdTrtQSjyc3YRhIAHC3iUpTwDKzDiSrFUsJkF5CRO3UfTuJt
-	 HOoT6P2AWZEGudFKD6gzBkavlqeSVyrnz4/SzlkCD1ztDAdbIRGmTpXfeIsbfeYb6gQ==
+	t=1797149510;
+	b=KG14tF/cAXWk7O30XcXszAxT3saepuakqzwAViVJu9rwbDg0P2uO6JBdHCLvv5ISlX75
+	 veje8QXHi28BIxMboictlV0Z5hoeYTqeGVjK5awHH/hbZwZCkPDn+0zCkSIPhsNVkCru6
+	 4q7GeihsCUzVS/vMvYUD3IMWHg2QuK6j7WbrI9P20+VAb7eWQeDgwSPtMse7cdpKpSaTG
+	 UshACnJn6uqmCUCxiREYnvb/4565BZZASrM8wmSZSBAv4ZCcDXC9AAeMeANELQPSqwRg9
+	 Cnm/uDXapHN3b1c0sX9typb32oikrKj9HV6wKfgFa1wALwJAi87f458YZRKOJJis7fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797148960;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=5Nh/ZsovaoWTR5RCJagjQe2lQHerCdUmMJp8UWbcqsA=;
-	b=SUfffDm5eZlseODyRl68A2mSZIIROErOKmT6akK+PPQv30kH/ZpTNWxizoqtvaiSvrAV
-	 0hL6LXAJm8rcMPCZOwX2yZifiJP983D6bwW2tu7Z6tm5SDP3WbSHZrTlyloerusPiiilI
-	 DR/eJn/NgsErGH2Xp6ftxrBm1qkUQ50Hxney1+1kVBUaaYh5K5Fh4QJFNIQfBr5+VKB9U
-	 f3EQNsS22uYRlw5R/rz+A/uByBRondSQ39l6DBMbxTGc+nhpmpt6npcjA3Cwi97d0Ge9T
-	 a+BvbsRbpwK6TXfkL5+ErAxcko69GN7fqe1GvPPHY716Je7O+wf0qG5KKSQlXuPV7fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797149510;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=nF9T/qJiSB09POkCb3y3hE1nUr7EyxmmvUySMOz+lOk=;
+	b=uEorgklT7rGT/ZnTkX+xCOnxA7S1JbnbEML6Td/HFp8unv6bQQcIht2+9tw/cwXEoNAA
+	 rknAelInsAZwbWDLz9JIg8OE0337tk5XxOf+wL0J0sVMFO151VH9wRsVstI2PJKFWSwV2
+	 R1LF5qdyhehRXiX68UT1TWpYUtrkdIoA1APaAoVpyVJzsQ7ompB+RL5XwQYeD/oMioC7N
+	 58qPr2VxOpuqluqY9DR/QHIIHf2c51N73IhSnTbWg6HmfWHSOjX8uw/Fv9+aWSXGC4iiy
+	 RR+qKgfOpzZPrf47/oxS9cpC1yVw2PW7b4p7Ix0LEsRgRIwR2nObnN6M19toHUjERAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HMfCN5k7;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Y8P9A2Xn;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cQi8qV5L;
+	arc=none smtp.remote-ip=74.125.229.9
+Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8038606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 08:02:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8038606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15426606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 08:11:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15426606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HMfCN5k7;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Y8P9A2Xn
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BD3wTck1284616
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 08:02:39 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=5Nh/ZsovaoWTR5RCJagjQe2l
-	QHerCdUmMJp8UWbcqsA=; b=HMfCN5k7p8OVOAI1fCg4nNB7oO1Ysg+N7KEt8tH4
-	Cfv9vf0ZwDAXSyIDWP6mYx0+st3u+pglQzZWka6sF6+bILSd/1mIElxDlrNHOLaP
-	O+XtSot5XpTL2aS/WhYXWTWJBgyAnlZagBhXVtzIhcu7m4iLJ30wrAiSy76KoLgY
-	4Ro6vcmQ6UO1xRaRKImyXsUZM9szTKruZGV1JG8QMfEsFqYqPRgmPseZo2Ys3icx
-	fVbq4wOnA8c4Hajlafd9aoyW+MQT9LIKmScDReBM7Fijtpg8DntxazYxQjkCBhnS
-	V1CuX6ZtRQnbS+nxhUZvOAlY8A2wbOidrRTnSGfcXGiWiQ==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyj3289v-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 08:02:38 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso3691956eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 00:02:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cQi8qV5L
+Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-36a6ce64b95so783201eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 00:11:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797148958; x=1797753758; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5Nh/ZsovaoWTR5RCJagjQe2lQHerCdUmMJp8UWbcqsA=;
-        b=Y8P9A2XntrBp/fWAQbDiWXLDsew7fKszhqwX/nMJ/9JZ6pGtb2w8jJKr6vWSU0avcV
-         cAghYqtCxg0sQlRXK/+AQHG8/dGEwK1oYPn2PUQfx66YH1AffOJhj+bqhdpVe6P/octD
-         STZbnt5T64Fjh7pwQXlBYaQE8liZpsR5TEgSFMDFlGTG50E/9zkB6CNKeIkecJMjwgtl
-         2ul0bP101+/4mUWU3dBht0cKzQ442747Z23/gItG+n9a7s0cRRqVpaomSyS2SyuDwT7O
-         Ed75iHuH0KoFvqLx9ipWdxCxzHnn9Ob9XGTI80zg4Bp/95GdaTVEtQDaFvTaEiCbSwE6
-         eV2g==
+        d=gmail.com; s=20260707; t=1797149508; x=1797754308; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nF9T/qJiSB09POkCb3y3hE1nUr7EyxmmvUySMOz+lOk=;
+        b=cQi8qV5LWMpqU6d9/9UVbjlKcZwRuwH8IF8mi2cKAiq4W5lo4wkZAkse3e5cKBa0FA
+         SNtb+MiBEqi90gLasPtbuMcT0MZDFEvqhW4tPn1agyDKzsdYfMcZw7kEXYyrsJgr/gke
+         nIVi2fhm3zV4roVZ7xb5VppC24zQswTZq1ODIIWUcS1QssVd0AqhRRSxkkyqDtQtNdr7
+         /eHCjYJM39B9Q+zreGWqlvx367Jqx0qoMDPCkyRnx+nSsPUew7JtfdM7rMnNcr2lGkyo
+         cJvMA3gka0FrG/KErZ2Eg86GA/Vks+EhaY8AzXiYNr7Aa7+cT/Q7yZImfgxtNXR9k3rt
+         Tx7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797148958; x=1797753758;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5Nh/ZsovaoWTR5RCJagjQe2lQHerCdUmMJp8UWbcqsA=;
-        b=Pqrs+VYmyjyoAkOtjHiiCpJI3o3hX3AVoDFHhJ016iUb2/sKFGQVUw+mMcjYBEmbQW
-         it3Wrom7J8kAiqJck9TqxR4jhdCqt5vjvax9DJF3gB8fo9lPDgMNaT3IRd+zIVU5Yp6F
-         WbUFa6EEMJKHAxD1X3KtAKB3aIIPsmCnz9KSFjYz8H7My+TzBvOLNJr1oZrjwd+iYT1z
-         wAxRSATv13kiP0tXB0JpiZ3ch2lLdcWLCJMdIOyIXlDJnLvqVEiVR2wUfNjmHWBOnQO6
-         cSI7DlUZ5gaFQah68Fm3Il6Gtr1wNricxujXOArYt4AkeFp+NgT2zEmUip02IDbP2V5m
-         Un9A==
-X-Forwarded-Encrypted: i=1; AL+hErEYQPBvzNPAJHCCyZIaGCK5mmtu75HkoipFJ3n/aCZBWgOqGol438XxpaDsfqsOZZN1ckn63/RJ7Q8EXBA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGEFyD/MDEQ/XTTMd/xKqyoalT4g1RYgRZHXm/3wamV0tAaqkFW
-	IZpNe5MTJtl5fuEA98OW0lbu2cUxDwuYD/GUxJAvdbwmHV1pzULtJNmVQIPjaGNdGiPUhw73BXy
-	kqyVJpIHvnkEG92pOM5/xkfb6TEW3Z7YN0bVbMgTXzhAeMU2TlANy1FYm+YrjRucH17g=
-X-Gm-Gg: AZFdTZdVyAACmKyu2pJ/1uyVdRApNY3PzXJF1xcS5shSBPJtpPuaB0zRm+TaUz6DP2D
-	QMaD2XJw5NfgqFsW8Klc5nC3Q872K8f9Mc8xjGEZzRYaaOnruto6v9eZyfZJJmlnduSqIrH3/JY
-	C7skznXcCyk9t6AjMiuR7bw9ndzWi21GdTiRLKHjNzXhYm0MJnW/868YAMySlyl2sHbYUY3Nh6v
-	EUr4hN0xbj+VsX4kNJX5Hvl92gNvcNSKK2P9SM1h5R7++MOGSDPNu2X+KB6xO696td2hTsK36/f
-	8pURkxKjcDSUOxbuXHVhbAuMreqcUmP/YR+ujjI2TorqA/5RsaMCIp7VjnBnv4rRleco8/Zn8f/
-	xe+pCjYkczzWFVuA379tgavcfxOXNwEAq6bmHxICXJjzlmQ4Dtl+w05D2c2eY6d1m5Te72MAbO9
-	s3Nkfkw6lks8GHmlGFQ1S/j4OOeQ==
-X-Received: by 2002:a05:7301:fa08:b0:387:7179:2219 with SMTP id 5a478bee46e88-389f645e2e7mr4552971eec.33.1797148958067;
-        Sun, 13 Dec 2026 00:02:38 -0800 (PST)
-X-Received: by 2002:a05:7301:fa08:b0:387:7179:2219 with SMTP id 5a478bee46e88-389f645e2e7mr4552943eec.33.1797148957522;
-        Sun, 13 Dec 2026 00:02:37 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76aad68sm15093665eec.12.2026.12.13.00.02.33
+        d=1e100.net; s=20260707; t=1797149508; x=1797754308;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nF9T/qJiSB09POkCb3y3hE1nUr7EyxmmvUySMOz+lOk=;
+        b=S35aCEsINP1RFsuXvgjrnaWljdecAx8aSqL7HpncF/xkbpdJ0CZba7yRgBLL8BnYZ5
+         r1RibJheXC031QoKm0byecQf8dEkiNrRhe9vht7Syb/qWHTHsZ6Zt8wfqBtmSHHWBDNm
+         oEijsIUC9X0gdiY+hsqdSn0IMw5Nxp5WFWEXhwUOjQYquvnAZZcotNU4kHQyNNoA7WZ9
+         1NGa3kx4Ww1Q2T4IGPbD9qJ3COIdSKcmXTB3qWXTNnB5NtZsOqVv04eccZK75GVjhrEW
+         O0gtGDPjhMVdOI6YdV4akilDl7KUtc4a7rC0TJYEnJbwcX8lgCtfeJxsjzhW3UbmCVIT
+         QxQg==
+X-Forwarded-Encrypted: i=1; AL+hErFq95hisNN4OE27OP2tklt/GcpvJ3XSH4JNqn/i5dDBMlkECZqXy7tLYXY1rz8AasCPkApXBe9a1PuDDu4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmGTt7uZn3HFEyktoDnhc/KFoDdd9wcbbzupN6Ysnqm4fKQruk
+	8kkDMCAKERsfPc2FYwxiCmmpY3BxYKSIEkKDoOltLrYTSa1Ew/3uPj/x
+X-Gm-Gg: AZFdTZeLA0CuLcMNp7tbCEE4IpmU4poO1VGTv0oZKwkVXUner5OmH07d2eNLTt5QEFe
+	5I76wrYBdGi7VM/+vQ5IcbKX/Twt8IBm/Be9U21k5xbFHerhPJNFJdQuNzj/jqufrWrE2pYrHwE
+	5X5y1o3f94haytU72wfXbC3gfdsIZcJqz2/wePwci9A626yZbqvkh5+VSo5TGXI4Ku1GJ9jCeTt
+	Zj9XS04FqTMIL8YVCqgDMWYQAVn4DFUnbdCdnBSJDcwsr2SiQq4DPKVvgBCh+waPSGpebovAiIt
+	Qsxk2B/MWnpKSamnzXkQZihQLwtFU1WPCNVB7e8psYIHQEaLsPZCQx6pAnSNMPn82WlKos7l9UR
+	zFCC/VnzM+rye3wLhnxDuVJHHQBdqn/5JtYG50JimCDkyobjQhMvqO1IJx+DkthdyBEGPIt3tAm
+	hTLm6Lf4zQhyVwhFvmM6CnZi5s7/F3VGh4a65qawBI1wRAT44hUImpuRpTxJwoAHlwa7CbXrwDM
+	G8yT4U3cM97v07lMX95BR7R+zmLjYwivIUy8JIh/Z1C0/TGxbqyxnQ4FYmEnRNrGdg1rQuS1u3O
+	au8r+mKxXNIy4uFSWFuG/kx5juP6WIE+D15xoWsN
+X-Received: by 2002:a05:7300:5b89:b0:387:490c:a366 with SMTP id 5a478bee46e88-389fc9b2ffbmr3497716eec.41.1797149507836;
+        Sun, 13 Dec 2026 00:11:47 -0800 (PST)
+Received: from kernel-lab.tail5e91bb.ts.net ([38.80.189.151])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7702c4asm15404393eec.22.2026.12.13.00.11.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 00:02:37 -0800 (PST)
-Date: Sun, 13 Dec 2026 16:02:31 +0800
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Anandu Krishnan E <anandu.e@oss.qualcomm.com>,
-        Anurag Pateriya <anurag.pateriya@oss.qualcomm.com>,
-        devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFC 1/3] arm64: dts: qcom: nord: Add remoteproc for
- ADSP1/2
-Message-ID: <ax5RFxPRl2zOBMwU@QCOM-aGQu4IUr3Y>
-References: <20261201091727.415871-1-shengchao.guo@oss.qualcomm.com>
- <20261201091727.415871-2-shengchao.guo@oss.qualcomm.com>
- <e6bf5680-24cf-450c-98e4-cc37f891e41d@oss.qualcomm.com>
+        Sun, 13 Dec 2026 00:11:47 -0800 (PST)
+From: Yingjie Wang <flashhhhha@gmail.com>
+To: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Florian Westphal <fw@strlen.de>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>,
+	netdev@vger.kernel.org,
+	netfilter-devel@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next] inet: frags: charge reassembly queues to the netns memory cgroup
+Date: Sun, 13 Dec 2026 16:11:38 +0800
+Message-ID: <20261213081138.2237272-1-flashhhhha@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -129,74 +110,342 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <e6bf5680-24cf-450c-98e4-cc37f891e41d@oss.qualcomm.com>
-X-Proofpoint-GUID: tRc-fAUqWlfFcQGgLT_-07i9xqr78YQ7
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDAzMSBTYWx0ZWRfX68jrzo0t3H+c
- ogdsAkZDLisSWyY7vJG0HMoGKaIVJog+XBK/9fBgLnhRfhmEJH4Qqz4u0/ZX3M94LcZwQqTEi0a
- BdY1nBJrtXS4hiS1cbRMB+fiGpSJGnq11/GthBX5U14AfSN/qjszP+BgwfRGQ/GiJG34iljX6ze
- YBCciAOLykYhmuX1Kz9Lkf5NsLTi3A7IFfxntXJxB3szzq6CxuYdMEwsA08D/SyLQ+HwW7TazIZ
- uJeX8x3z/Jqg8ss3zvUmgtTTwk8ccWhG/30OaeJg7L1LmmhQjinixMP0lDjJ/ljfQXF0Z/ufAXQ
- BJF/2fUc3tK4TjZ7NqqeCGGJ+UCZ5nE3r+GRu4HROqp0NE1ZC2mfnIztpdkms5UWl6maD9MIGi9
- 2BUcmw6KoIK+C5pI5D7DPB20n3bcCiDA4P/dx6euTvGA2GQIvuixcc3IS4q13Dq8hj7tJnqvVtU
- PP14OQ1KcAT0LIR5X5w==
-X-Authority-Analysis: v=2.4 cv=M4HYuCws c=1 sm=1 tr=0 ts=6b1e511e cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=20iNWRH9a0QWq2ZyCyQA:9 a=CjuIK1q_8ugA:10
- a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDAzMSBTYWx0ZWRfX/Sj1Ym9k8VTJ
- qCfbpU+xZI8RUHsbRil7AmSQ0ygoPOzX+LUcdfacGxs1yNTzdjgoETtv1s1KxMp8y3yK8+Tz8B4
- x8AGI1DgUDsh9LRhaCEG/wK5DJsoveg=
-X-Proofpoint-ORIG-GUID: tRc-fAUqWlfFcQGgLT_-07i9xqr78YQ7
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 malwarescore=0 priorityscore=1501 phishscore=0
- adultscore=0 impostorscore=0 suspectscore=0 clxscore=1015 bulkscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612130031
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 03:34:01PM +0530, Ekansh Gupta wrote:
-> On 01-12-2026 14:47, Shawn Guo wrote:
-> > +			glink-edge {
-> > +				interrupts-extended = <&ipcc0 IPCC_MPROC_ADSP1
-> > +							      IPCC_MPROC_SIGNAL_GLINK_QMP
-> > +							      IRQ_TYPE_EDGE_RISING>;
-> > +				mboxes = <&ipcc0 IPCC_MPROC_ADSP1
-> > +						 IPCC_MPROC_SIGNAL_GLINK_QMP>;
-> > +				qcom,remote-pid = <66>;
-> > +				label = "adsp1";
-> > +
-> > +				fastrpc {
-> > +					compatible = "qcom,nord-fastrpc",
-> > +						     "qcom,kaanapali-fastrpc";
-> > +					qcom,glink-channels = "fastrpcglink-apps-dsp";
-> > +					label = "adsp1";
-> > +					#address-cells = <1>;
-> > +					#size-cells = <0>;
-> > +
-> > +					compute-cb@11 {
-> compute-cb@b also keep reg as hex
+Fragments are orphaned when they are queued for reassembly, and the
+memory of the queues is not charged to any memory cgroup. It is only
+bounded by the per netns ipfrag_high_thresh sysctl, or its IPv6 and
+conntrack counterparts, which have no upper limit and are writable by
+the owner of the user namespace of the netns.
 
-Thanks for pointing it out, Ekansh!
+An unprivileged user can thus own a network namespace whose queues hold
+much more memory than its memory cgroup allows: in a test with
+memory.max=64M, incomplete IPv4 datagrams held 123 MiB of unreclaimable
+memory, while memory.current stayed below 1 MiB.
 
-It was copied over from existing code. I just sent a series [1]
-to clean/fix them.
+Charge the memory accounted in fqdir->mem to the memory cgroup that
+struct net is charged to, i.e. the one of the task which created the
+netns. It is looked up from struct net rather than from the current
+task, because fqdir_init() also runs for all the existing netns when
+nf_defrag_ipv6 or 6lowpan registers its pernet operations. A reference
+on its obj_cgroup is kept in the fqdir, as BPF maps do for their
+elements.
 
-Shawn
+Fragments can be queued in atomic context, so the charges use
+GFP_NOWAIT. A new queue is charged before it is allocated, and is not
+created when the charge fails. A fragment is charged right before it is
+linked, after the duplicate and overlap checks; when that charge fails,
+inet_frag_queue_insert() returns IPFRAG_NOMEM, which its callers handle
+like the other insertion errors. The memory added by
+inet_frag_reasm_prepare() is force charged, as the reassembly releases
+it right away. The limit is not strict: GFP_NOWAIT charges can be
+served from the per-cpu stock, including bytes force charged elsewhere
+in the cgroup.
 
-[1] https://lore.kernel.org/all/20261213075441.37369-1-shengchao.guo@oss.qualcomm.com/
+When a daemon creates the netns on behalf of a container, the queues
+are charged to the daemon's cgroup, as struct net already is. Nothing
+changes for init_net, for a netns created in the root cgroup, or when
+kmem accounting is disabled.
 
-> > +						compatible = "qcom,fastrpc-compute-cb";
-> > +						reg = <11>;
-> > +						iommus = <&apps_smmu_0 0x0a0b 0x0040>,
-> > +							 <&apps_smmu_0 0x0a4b 0x0040>,
-> > +							 <&apps_smmu_0 0x0a6b 0x0000>,
-> > +							 <&apps_smmu_0 0x0a8b 0x0000>;
-> > +						dma-coherent;
-> > +					};
+Signed-off-by: Yingjie Wang <flashhhhha@gmail.com>
+---
+Not a regression and no crash, hence net-next and no Fixes tag.
+
+This is the first user of obj_cgroup_charge() and mem_cgroup_from_virt()
+outside of mm/, and the objcg is obtained through set_active_memcg().
+I can add a helper to memcontrol.c instead if that is preferred.
+
+Tested on net-next d5cf954cebe4 in a QEMU x86_64 guest with cgroup v2:
+- The IPv4 test above: the queues now stop when memory.current reaches
+  memory.max, and the charge goes away with the netns.
+- Duplicate fragments at memory.max: 20 duplicates sent to a queued IPv4
+  datagram keep the queue alive with no ReasmFails increase.
+- Lazy module load: loading nf_defrag_ipv6 from a non-root cgroup leaves
+  init_net queues uncharged and charges queues in a pre-existing netns
+  to that netns's cgroup, not to the loader's.
+- 8000 and 60000 byte datagrams over a 1500 MTU loopback, IPv4 and IPv6:
+  no loss in a cgroup or in the root cgroup. Same for 8000 byte ones
+  (4 x 20000 datagrams) in a cgroup kept at memory.max by page cache.
+- Removing the cgroup while the netns holds charged fragments moves the
+  charge to the parent. Conntrack IPv6 defrag queues are charged too.
+- Round trip rate of fragmented datagrams (8000 and 60000 B, IPv4 and
+  IPv6, median of 10 runs on a non-debug kernel): -5.5% to -3.2%
+  relative to the root cgroup (unpatched: -1.6% to +3.1%); root cgroup
+  rate is unchanged within noise.
+- No report with lockdep, KASAN, DEBUG_VM and DEBUG_ATOMIC_SLEEP.
+- Build tested with W=1 on x86_64 (CONFIG_MEMCG=n and allmodconfig) and
+  i386.
+
+The limit is not strict: memory force charged elsewhere in the cgroup
+by GFP_ATOMIC allocations made in process context can end up used by
+the fragment charges through the per-cpu stock. In one IPv6 test
+(5000 x 40 fragments), the queues reached 100 MiB with memory.max=64M
+this way, growing with the number of fragments sent. Refusing the
+charges while the cgroup is at memory.max prevented it, but also
+dropped 5-10% of the datagrams in the page cache case above, so this
+patch does not do it.
+
+ include/net/inet_frag.h  |   5 ++
+ net/ipv4/inet_fragment.c | 121 +++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 122 insertions(+), 4 deletions(-)
+
+diff --git a/include/net/inet_frag.h b/include/net/inet_frag.h
+index ea5a5484c65e..1c24b04a4bcb 100644
+--- a/include/net/inet_frag.h
++++ b/include/net/inet_frag.h
+@@ -19,6 +19,10 @@ struct fqdir {
+ 	struct inet_frags	*f;
+ 	struct net		*net;
+ 	bool			dead;
++#ifdef CONFIG_MEMCG
++	/* memory cgroup charged for the queues, NULL if none */
++	struct obj_cgroup	*objcg;
++#endif
+ 
+ 	struct rhashtable       rhashtable ____cacheline_aligned_in_smp;
+ 
+@@ -176,6 +180,7 @@ extern const u8 ip_frag_ecn_table[16];
+ #define IPFRAG_OVERLAP	2
+ #define IPFRAG_MIXED_SECPATH	3
+ #define IPFRAG_TOOBIG	4
++#define IPFRAG_NOMEM	5
+ 
+ /* Max sum of the truesize of fragments in a queue. This keeps the sums
+  * done in inet_frag_reasm_prepare() and inet_frag_reasm_finish() well
+diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
+index f809ba8b5f7d..cd1a25abcd4f 100644
+--- a/net/ipv4/inet_fragment.c
++++ b/net/ipv4/inet_fragment.c
+@@ -9,7 +9,9 @@
+ 
+ #include <linux/list.h>
+ #include <linux/spinlock.h>
++#include <linux/memcontrol.h>
+ #include <linux/module.h>
++#include <linux/sched/mm.h>
+ #include <linux/timer.h>
+ #include <linux/mm.h>
+ #include <linux/random.h>
+@@ -102,6 +104,84 @@ const u8 ip_frag_ecn_table[16] = {
+ };
+ EXPORT_SYMBOL(ip_frag_ecn_table);
+ 
++#ifdef CONFIG_MEMCG
++/* Queued fragments are orphaned, and might have been sent by someone else.
++ * Charge the memory of the queues of a netns to the memory cgroup which
++ * struct net is charged to, i.e. the one of the task which created the
++ * netns, so that raising the per netns limits does not let the netns use
++ * memory outside of this cgroup. Do not use the current task: fqdir_init()
++ * also runs when a module registers its pernet operations, for all the
++ * existing netns, in the context of the task loading the module.
++ */
++static void fqdir_memcg_init(struct fqdir *fqdir)
++{
++	struct obj_cgroup *objcg = NULL;
++	struct mem_cgroup *memcg, *old;
++
++	if (!memcg_kmem_online() || net_eq(fqdir->net, &init_net))
++		return;
++
++	rcu_read_lock();
++	memcg = mem_cgroup_from_virt(fqdir->net);
++	for (; memcg && !mem_cgroup_is_root(memcg);
++	     memcg = parent_mem_cgroup(memcg)) {
++		if (mem_cgroup_tryget_online(memcg)) {
++			old = set_active_memcg(memcg);
++			objcg = get_obj_cgroup_from_current();
++			set_active_memcg(old);
++			mem_cgroup_put(memcg);
++			break;
++		}
++	}
++	rcu_read_unlock();
++
++	/* Nothing to limit for the root cgroup, and no reference to put. */
++	if (objcg && obj_cgroup_is_root(objcg))
++		objcg = NULL;
++	fqdir->objcg = objcg;
++}
++
++static void fqdir_memcg_exit(struct fqdir *fqdir)
++{
++	obj_cgroup_put(fqdir->objcg);
++}
++
++/* Called in atomic context: a GFP_ATOMIC charge is forced and never fails.
++ * A GFP_NOWAIT charge does not reclaim, and fails if it needs pages above
++ * the cgroup limit. It can still be served by the per-cpu stock, so the
++ * limit is not strict: bytes force charged elsewhere can end up here.
++ */
++static bool frag_memcg_charge(struct fqdir *fqdir, unsigned int size,
++			      gfp_t gfp)
++{
++	return !fqdir->objcg || !obj_cgroup_charge(fqdir->objcg, gfp, size);
++}
++
++static void frag_memcg_uncharge(struct fqdir *fqdir, unsigned int size)
++{
++	if (fqdir->objcg)
++		obj_cgroup_uncharge(fqdir->objcg, size);
++}
++#else
++static void fqdir_memcg_init(struct fqdir *fqdir)
++{
++}
++
++static void fqdir_memcg_exit(struct fqdir *fqdir)
++{
++}
++
++static bool frag_memcg_charge(struct fqdir *fqdir, unsigned int size,
++			      gfp_t gfp)
++{
++	return true;
++}
++
++static void frag_memcg_uncharge(struct fqdir *fqdir, unsigned int size)
++{
++}
++#endif
++
+ int inet_frags_init(struct inet_frags *f)
+ {
+ 	f->frags_cachep = kmem_cache_create(f->frags_cache_name, f->qsize, 0, 0,
+@@ -170,6 +250,7 @@ static void fqdir_free_fn(struct work_struct *work)
+ 		if (refcount_dec_and_test(&f->refcnt))
+ 			complete(&f->completion);
+ 
++		fqdir_memcg_exit(fqdir);
+ 		kfree(fqdir);
+ 	}
+ }
+@@ -200,6 +281,7 @@ int fqdir_init(struct fqdir **fqdirp, struct inet_frags *f, struct net *net)
+ 		kfree(fqdir);
+ 		return res;
+ 	}
++	fqdir_memcg_init(fqdir);
+ 	refcount_inc(&f->refcnt);
+ 	*fqdirp = fqdir;
+ 	return 0;
+@@ -334,6 +416,7 @@ void inet_frag_queue_flush(struct inet_frag_queue *q,
+ 	reason = reason ?: SKB_DROP_REASON_FRAG_REASM_TIMEOUT;
+ 	sum = inet_frag_rbtree_purge(&q->rb_fragments, reason);
+ 	sub_frag_mem_limit(q->fqdir, sum);
++	frag_memcg_uncharge(q->fqdir, sum);
+ 	q->rb_fragments = RB_ROOT;
+ 	q->fragments_tail = NULL;
+ 	q->last_run_head = NULL;
+@@ -363,6 +446,7 @@ void inet_frag_destroy(struct inet_frag_queue *q)
+ 	call_rcu(&q->rcu, inet_frag_destroy_rcu);
+ 
+ 	sub_frag_mem_limit(fqdir, sum);
++	frag_memcg_uncharge(fqdir, sum);
+ }
+ EXPORT_SYMBOL(inet_frag_destroy);
+ 
+@@ -372,9 +456,14 @@ static struct inet_frag_queue *inet_frag_alloc(struct fqdir *fqdir,
+ {
+ 	struct inet_frag_queue *q;
+ 
++	if (!frag_memcg_charge(fqdir, f->qsize, GFP_NOWAIT))
++		return NULL;
++
+ 	q = kmem_cache_zalloc(f->frags_cachep, GFP_ATOMIC);
+-	if (!q)
++	if (!q) {
++		frag_memcg_uncharge(fqdir, f->qsize);
+ 		return NULL;
++	}
+ 
+ 	q->fqdir = fqdir;
+ 	f->constructor(q, arg);
+@@ -443,6 +532,16 @@ struct inet_frag_queue *inet_frag_find(struct fqdir *fqdir, void *key,
+ }
+ EXPORT_SYMBOL(inet_frag_find);
+ 
++/* Charged right before the fragment is linked, so that a duplicate is
++ * still dropped alone. Uncharged when the fragment leaves the queue, with
++ * fqdir->mem that the caller increases after a successful insertion.
++ */
++static bool frag_memcg_charge_skb(struct inet_frag_queue *q,
++				  struct sk_buff *skb)
++{
++	return frag_memcg_charge(q->fqdir, skb->truesize, GFP_NOWAIT);
++}
++
+ int inet_frag_queue_insert(struct inet_frag_queue *q, struct sk_buff *skb,
+ 			   int offset, int end)
+ {
+@@ -471,13 +570,17 @@ int inet_frag_queue_insert(struct inet_frag_queue *q, struct sk_buff *skb,
+ 	 * Duplicates, however, should be ignored (i.e. skb dropped, but the
+ 	 * queue/fragments kept for later reassembly).
+ 	 */
+-	if (!last)
++	if (!last) {
++		if (!frag_memcg_charge_skb(q, skb))
++			return IPFRAG_NOMEM;
+ 		fragrun_create(q, skb);  /* First fragment. */
+-	else if (FRAG_CB(last)->ip_defrag_offset + last->len < end) {
++	} else if (FRAG_CB(last)->ip_defrag_offset + last->len < end) {
+ 		/* This is the common case: skb goes to the end. */
+ 		/* Detect and discard overlaps. */
+ 		if (offset < FRAG_CB(last)->ip_defrag_offset + last->len)
+ 			return IPFRAG_OVERLAP;
++		if (!frag_memcg_charge_skb(q, skb))
++			return IPFRAG_NOMEM;
+ 		if (offset == FRAG_CB(last)->ip_defrag_offset + last->len)
+ 			fragrun_append_to_last(q, skb);
+ 		else
+@@ -510,6 +613,8 @@ int inet_frag_queue_insert(struct inet_frag_queue *q, struct sk_buff *skb,
+ 		/* Here we have parent properly set, and rbn pointing to
+ 		 * one of its NULL left/right children. Insert skb.
+ 		 */
++		if (!frag_memcg_charge_skb(q, skb))
++			return IPFRAG_NOMEM;
+ 		fragcb_clear(skb);
+ 		rb_link_node(&skb->rbnode, parent, rbn);
+ 		rb_insert_color(&skb->rbnode, &q->rb_fragments);
+@@ -620,8 +725,13 @@ void *inet_frag_reasm_prepare(struct inet_frag_queue *q, struct sk_buff *skb,
+ 		goto out_restore_sk;
+ 
+ 	delta += head->truesize;
+-	if (delta)
++	if (delta) {
+ 		add_frag_mem_limit(q->fqdir, delta);
++		/* skb_unclone() does not shrink truesize. The reassembly
++		 * is about to release all this memory, force the charge.
++		 */
++		frag_memcg_charge(q->fqdir, delta, GFP_ATOMIC);
++	}
+ 
+ 	/* If the first fragment is fragmented itself, we split
+ 	 * it to two chunks: the first with data and paged part
+@@ -644,6 +754,7 @@ void *inet_frag_reasm_prepare(struct inet_frag_queue *q, struct sk_buff *skb,
+ 		clone->csum = 0;
+ 		clone->ip_summed = head->ip_summed;
+ 		add_frag_mem_limit(q->fqdir, clone->truesize);
++		frag_memcg_charge(q->fqdir, clone->truesize, GFP_ATOMIC);
+ 		skb_shinfo(head)->frag_list = clone;
+ 		nextp = &clone->next;
+ 	} else {
+@@ -731,6 +842,7 @@ void inet_frag_reasm_finish(struct inet_frag_queue *q, struct sk_buff *head,
+ 		}
+ 	}
+ 	sub_frag_mem_limit(q->fqdir, sum_truesize);
++	frag_memcg_uncharge(q->fqdir, sum_truesize);
+ 
+ 	*nextp = NULL;
+ 	skb_mark_not_on_list(head);
+@@ -767,6 +879,7 @@ struct sk_buff *inet_frag_pull_head(struct inet_frag_queue *q)
+ 		q->fragments_tail = NULL;
+ 
+ 	sub_frag_mem_limit(q->fqdir, head->truesize);
++	frag_memcg_uncharge(q->fqdir, head->truesize);
+ 
+ 	return head;
+ }
+
+base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
+-- 
+2.43.0
+
