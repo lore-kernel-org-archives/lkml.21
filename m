@@ -1,61 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797135613;
-	b=lNJLy96aW5UGDYDiQPeOU8qIFQ/ov5KAbxtO0SFjT7nrDSUXWai4h5pzjjvB+y2ma36x
-	 WbKOkCQsbwOOMLKWDZkDzrWq7BB+ZrfdTdbShSqrttM3sfX3W1ijW09/2TUACfnDNRZRx
-	 LlT1fXYYdD7KSfSGty47Bxt7WB11YBS9Y0EaAJFYeBhsKmt8AmDyspV6XJmc7yL5QIoqS
-	 fvYKLkaX/kaNBeqhgsTCYWiADY1AxRJU9JGTBk5Fpqnb+eO1SgEgreT2Q91RdDVvywvDU
-	 0t+S43EZF54qC2bs9qyBayCk+Md4PxJju3dbqhRcP3k7XzV/f1kLHyX/9MhpM+c68Sg==
+	t=1797135625;
+	b=yFXmyWb457WXvGDYofs44V1jdRm+M30eWTZ8vUl6sOuWnxPAZ7e4lygcm9TP09hisngC
+	 sb9hUwd0KPw77Ssq3w7Dgo9sQ+bIoyBsWOB0mLTjM/e9pNl66D/bUmuBBkScIAnw779ZK
+	 l24bd1xfuxIIYWCZ6H3jf6UY/11XV/wi3TdT9MOpXYqYNav9WSV1HPX4P6KBtApJ2qtJ5
+	 dDPEqGys/n3okCU5Yc6NaGniQiHk/orwEvq3q2vHPzE5ny6aj6xIL+8dMD6kii5NUDyPC
+	 lynApqMoquVcw9ug9r2KPis6LRCVheAljtAm/e/lcXCKNeiatL0sZ69p03pwEiOGFOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797135613;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=aLdx4IAv9X4GjTRAOX77+BvKcyG0nx/MiUxbkAkfQrA=;
-	b=AC7ryX7Gpj9kfzuQRGwiIOzFIeFCPS2WL0pK0ufxvvv09inzx9bNimkqEMeYyX3I1LPe
-	 vt5vS1F+JdBoaEaXF3w9b9rAujTGmAGLVU6MswMwtA5Gn6eOd8wygVKWWRJ1AuWBS3iZr
-	 Ck8SpSBPqk3Eb5UUBMl7+2JFc27U5wc/1aG9hNGMYtEujhjuiytGZU1hPhcGzljSBFBSm
-	 bYDtxp4XugXlrRVsO/SZ4G9ObBKgBZYbF2v5k3DTVzJzQRTV7A8UqJf8ZZvKXsyFa4xRx
-	 pNbEyvavzypIMhLoa163Ua2+pNSZDUpT0vsWmm72UUpPDemb+ya4vITxkz7Q5UsCKpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797135625;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=/U4KwoKnbNSs9KWSTG87hsvnUdSncNznVgCjk9wqPKg=;
+	b=rn5DPlee77aYgCeztvsGUXW+v8jEoUxDulPzvCr5pskU6B1jDM2Vg6SUNhJ+ptp3cDiu
+	 /7EBwFMIYNoucZs3f2ndJgM+G5yIcKFKnsI3uqDc4HNUNJPcNOXSbwsPtKqx+jmBYsUZB
+	 NpwKJXiGPF1SiCC07qHb9CCUAhVjTENhNcVW02RVTPRRTX93eb/bbvmolJ7vaQgEYpKhw
+	 wRICw/QYPucsjFJ+W9mPaKDc+UsLifmA2E8re8Q20gfcalwUr5EYe93rF0Jmde+1WdnZc
+	 ZWEXeC4jgO0vIVafSW/KWDDJqRoVwipl1hgNTdbVPi2xXSJSH52+Y38jdJNqxfrhjhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfXM7cAH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eFEHg+dX;
+	arc=none smtp.remote-ip=209.85.219.70
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A06BE606A31D;
-	Sun, 13 Dec 2026 04:20:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BADB606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 04:20:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BADB606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfXM7cAH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74C791F00936;
-	Sun, 13 Dec 2026 04:20:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797135613;
-	bh=aLdx4IAv9X4GjTRAOX77+BvKcyG0nx/MiUxbkAkfQrA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nfXM7cAHv6Jykp6rayzun9okhATGlhMVEve+MLsWqX0YVq6B93w+ZwXEiTtcowCdO
-	 afwBZGzb4nz4vOU9Ht73RXZ6piDAxLnjFRTdldMTd+WBe0vpWs/jUo4pjaONSGj1H/
-	 1DwRe0sRg6jG7lsgqQmBk7wmJpUnK0VAJ8XIGaZP9bWXFblEcfP9Sik+hkSI2om7jd
-	 mmQ2Y18JlHtdwEkFbCymfeLYl2jnPGIT96IJ3wy35CGkST+sgMfWUpT7iMBAFV2L1W
-	 tP066thoNKH7mCAVUsJqd5sYrz5iUDXzYsZE94i1HqmsknoURFqVgvdFIUtAWG3sGX
-	 b6zi/V9eZkT8A==
-Subject:
- Re: [PATCH net] net: ucc_geth: init priv fields before register_netdev
-From: netdev-bot+sashiko@kernel.org
-To: yuanfuxie@stu.pku.edu.cn
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- stable@vger.kernel.org, kees@kernel.org, rosenp@gmail.com,
- maxime.chevallier@bootlin.com, horms@kernel.org,
- linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Date: Sun, 13 Dec 2026 04:20:11 +0000
-Message-ID: <179713561197.3136.7415583933669808796@kernel.org>
-In-Reply-To: <20261212041819.2913099-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212041819.2913099-1-yuanfuxie@stu.pku.edu.cn>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eFEHg+dX
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-923f6e829e3so15008326d6.3
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 20:20:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797135624; x=1797740424; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/U4KwoKnbNSs9KWSTG87hsvnUdSncNznVgCjk9wqPKg=;
+        b=eFEHg+dX3A0hxRefUoIP664tPvB/LncscNR/G6x+eaKnx3qhE6cQt43JotGXBPAaXg
+         EB1A0xjWiHIvKoG9W/v3vQ23gr4KnAN76V466rPQnXp274Cc/hlMjlmAGRxcH3SUFrSS
+         JnlrvpnABgY74sReTZm/xY4A/TpfAn7MAUDGIRxAeGwnGuVQLiDARrm3Bzy5WjfGvMXh
+         S2dkUgx90fQP4g+Etg6zQ7W7uvowQjSkvVFGihvlQ/Rmcwzzm4gChUrZXBeP2mknuIbS
+         SxI8jR/b1Vy15E0ri087UKTDY1TniDhhhfMZlambKl3AVqITmqRGfOHcBq3xBaRBg8dh
+         na6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797135624; x=1797740424;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/U4KwoKnbNSs9KWSTG87hsvnUdSncNznVgCjk9wqPKg=;
+        b=x6D8TWw3dphPqt0i4zuAPAPI9XG4M0MP6+51RZj/OaJdY+u2V0+qAQ4s0EIOi/22i6
+         ZlRQjxrPEwRtTFQzAP8jh8kzUBfXsuUyoUs52rU8s0gkJn0BGo3t3WGWawscTt+YiVNs
+         oXpqJLmOZyeOp9NthVY8Zoj/MMtpYGdFUganm3tzbOuceEcoZLy+7sDUm+EyyxtMmbtV
+         0/zspapZAuR+v8PXwKcS2sez0wtKvaxzJQqGLpJPR9pX/WQB+04CwvU8RmSt9nkCnKv2
+         t7RJWft0yUMGFMFjZzUAgSJBVuvjFDfrQtDD2SmY2JvBQEjxG07wIysy2tuNxc3gdVB+
+         Gx0Q==
+X-Forwarded-Encrypted: i=1; AL+hErFDRqh8XLSpi/lVrmXSfBzdQNbh6W1BwQJj2BR8sWv7X2M33wsW4r2ri9v7/4lvzm/1KglKZl7auouZdNQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFoA2hjeI/BvjdTHSl6DqVUTNHrdcA1LpZbB5h9ce0HXoR0kvyg
+	AezrmJc4M4mF8S1PkMtqRIXTjDTJUCUOWo1adtz/Y0IWwKaSkB1xMkm2M3qZykjL/ZbwSzJMRuI
+	6ZF993QOJ9g==
+X-Received: from qvpl4.prod.google.com ([2002:ad4:4084:0:b0:924:965:1595])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:4412:b0:923:c6d8:def4
+ with SMTP id 6a1803df08f44-923f5e961e4mr62255106d6.50.1797135624018; Sat, 12
+ Dec 2026 20:20:24 -0800 (PST)
+Date: Sat, 12 Dec 2026 23:20:23 -0500
+In-Reply-To: <20261204190143.633361-1-hemendranaik@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,200 +77,115 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261204190143.633361-1-hemendranaik@gmail.com>
+Message-ID: <willemb.180e74ccff523@google.com>
+Subject: Re: [PATCH net-next v11 0/4] net/sched: sch_fq_pie: add per-flow
+ class statistics
+From: Willem de Bruijn <willemb@google.com>
+To: "Hemendra M. Naik" <hemendranaik@gmail.com>, netdev@vger.kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
+	pabeni@redhat.com, horms@kernel.org, jiri@resnulli.us, jhs@mojatatu.com, 
+	shuah@kernel.org, donald.hunter@gmail.com, ast@fiberby.net, toke@redhat.com, 
+	liuhangbin@kylinos.cn, j.koeppeler@tu-berlin.de, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, vishy0777@gmail.com, tahiliani@nitk.edu.in, 
+	"Hemendra M. Naik" <hemendranaik@gmail.com>
+Content-Type: text/plain; charset="utf-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hemendra M. Naik wrote:
+> FQ-PIE runs an independent PIE controller per flow but exposes no
+> per-flow statistics. This series wires up fq_pie_class_ops to expose
+> per-flow AQM state (prob, delay, deficit, avg_dq_rate) via
+> 'tc -s class show', following a similar pattern as FQ-CoDel.
+> 
+> This patch series is accompanied by a companion iproute2 patch series that
+> will be posted on net-next as well.
+> 
+> Both the kernel and iproute2 patches can also be found in GitHub:
+> - https://github.com/H-N41K/linux-net-next/tree/fq_pie_class_stats/
+> - https://github.com/H-N41K/iproute2-next/tree/fq_pie_class_stats
+> 
+> ---
+> Changelog:
+> 
+> v11:
+> - Addressed Sashiko review comments:
+>   - Made use of WRITE_ONCE() macro on per-flow variables: deficit, qlen, backlog, vars.accu_prob
+>   - Updated tc-pie-xstats doc strings in tc.yaml
+>   - Updated the commit messages in patches 1/4 and 4/4
+> 
+> v10: https://lore.kernel.org/netdev/20261109071017.438478-1-hemendranaik@gmail.com/
+> - Update Documentation/netlink/specs/tc.yaml for fq_pie
+> 
+> v9: https://lore.kernel.org/netdev/20260928043358.6866-1-hemendranaik@gmail.com/
+> - Add a blank line between structs in commit 1/3.
+> 
+> v8: https://lore.kernel.org/netdev/20260922205924.32173-1-hemendranaik@gmail.com/
+> - No code changes since v7.
+> - Reword commit message to reflect usage of div_u64().
+> 
+> v7: https://lore.kernel.org/netdev/20260919060125.38063-1-hemendranaik@gmail.com/
+> - No code changes since v6.
+> - Rebased over the latest net-next tree and re-submitted patch.
+> 
+> v6: https://lore.kernel.org/netdev/20260917204225.275251-1-hemendranaik@gmail.com/
+> - Address Sashiko review comments:
+>   - Revert the fq_pie flows range to [1..65536]. 
+>   - Also drop the accompanying selftest 83be change.
+>   - Compute the per-flow delay with div_u64() on the full 64-bit
+>     nanosecond value.
+>   - Widen avg_dq_rate to u64 before scaling it by PSCHED_TICKS_PER_SEC.
+>   - Document the 36 to 64 byte xstats growth in the patch 1 commit message.
+>   - Fix selftest 83c0. The ping payload exceeded the TBF burst so no
+>     packet ever reached fq_pie, and the missing -W left the run waiting
+>     out ping's default timeout.
+> 
+> v5: https://lore.kernel.org/netdev/20260902035231.81866-1-hemendranaik@gmail.com/
+> - Addressed Sashiko review comments:
+>  - Omitted .tcf_block / .bind_tcf / .unbind_tcf from cl_ops (statistics
+>    only being exported; filter attach to fq_pie is now disabled).
+>  - Dropped empty tc_fq_pie_xqd_stats placeholder; class_stats is a direct
+>    struct member.
+>  - Limited flows to [1..65535] so per-flow class handles fit in a 16-bit
+>    TC minor.
+>  - Rewrote selftest 83c0 with TBF + fq_pie, ping traffic, and
+>    matchCount 1 on per-flow stats output.
+>  - Updated selftest 83be for the new flows limit.
+>  - Dropped the tools/include UAPI mirror changes from patch 3/3.
+> 
+> v4: https://lore.kernel.org/netdev/20260727164056.106203-1-hemendranaik@gmail.com/
+> - Fixed unaligned commit message; moved typo fixes to another patch.
+> 
+> v3: https://lore.kernel.org/netdev/20260630183702.170798-1-hemendranaik@gmail.com/
+> - No changes since v2.
+> - Resent after the previous submission was deferred due to the
+>   net-next tree closing during review.
+> - Updated corresponding iproute2 patch in response to review comments;
+>   kernel patches unchanged.
+> 
+> v2: https://lore.kernel.org/netdev/20260614125000.6058-1-hemendranaik@gmail.com/
+> - Addressed ABI backward compatibility issue for tc_fq_pie_xstats.
+> 
+> v1: https://lore.kernel.org/netdev/20260531125314.22492-1-hemendranaik@gmail.com/
+> - Initial submission
+> 
+> Hemendra M. Naik (4):
+>   net/sched: sch_fq_pie: add per-flow statistics via class ops
+>   selftests: tc-testing: add fq_pie per-flow class stats test
+>   net/sched: pie: correct tc_pie_xstats field documentation
+>   Documentation/netlink/specs: tc: describe fq_pie per-flow class stats
+> 
+>  Documentation/netlink/specs/tc.yaml           | 32 +++++++
+>  include/uapi/linux/pkt_sched.h                | 21 ++++-
+>  net/sched/sch_fq_pie.c                        | 88 ++++++++++++++++++-
+>  .../tc-testing/tc-tests/qdiscs/fq_pie.json    | 27 ++++++
+>  4 files changed, 165 insertions(+), 3 deletions(-)
+> 
+> -- 
+> 2.34.1
+> 
 
-Critical: 0 · High: 0 (2) · Medium: 1 · Low: 0
+Please respond to or address the sashiko Medium findings
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+pw-bot: cr
 
-- [Medium] The patch moves the private-field assignments ahead of
-  devm_register_netdev(), but ucc_geth_probe() still initializes netdev…
-
-Pre-existing issues:
-- [High] ucc_geth registers its netdev with devm_register_netdev(), so
-  unregister_netdev() runs only from devres_release_all(), after probe…
-- [High] uec_get_regs() in
-  drivers/net/ethernet/freescale/ucc_geth_ethtool.c reads ugeth->ug_regs…
-
---
-
-net: ucc_geth: init priv fields before register_netdev
-
-This patch moves the ugeth->ug_info, ugeth->dev, ugeth->ndev and
-ugeth->node assignments in ucc_geth_probe() to before
-devm_register_netdev(). The goal is to stop ethtool callbacks such as
-uec_get_ringparam() from seeing a NULL ug_info once the netdev is
-visible.
-
-> diff --git a/drivers/net/ethernet/freescale/ucc_geth.c b/drivers/net/ethernet/freescale/ucc_geth.c
-> index 7af4b5e3f38ea..0e4427b30c95f 100644
-> --- a/drivers/net/ethernet/freescale/ucc_geth.c
-> +++ b/drivers/net/ethernet/freescale/ucc_geth.c
-> @@ -3580,6 +3580,11 @@ static int ucc_geth_probe(struct platform_device* ofdev)
->  
->  	ugeth->phylink = phylink;
->  
-> +	ugeth->ug_info = ug_info;
-> +	ugeth->dev = device;
-> +	ugeth->ndev = dev;
-> +	ugeth->node = np;
-> +
->  	err = devm_register_netdev(&ofdev->dev, dev);
-
-[Severity: Medium]
-With the assignments moved, ucc_geth_probe() still initializes netdev state
-after the device is published. of_get_ethdev_address() runs after
-devm_register_netdev() has returned:
-
-ucc_geth_probe()
-    devm_register_netdev(&ofdev->dev, dev);
-    ...
-    of_get_ethdev_address(np, dev);
-        eth_hw_addr_set()
-            dev_addr_mod()
-                rb_erase(&ha->node, &dev->dev_addrs.tree);
-                memcpy(&ha->addr[offset], addr, len);
-                memcpy(&dev->dev_addr_shadow[offset], addr, len);
-                __hw_addr_insert(&dev->dev_addrs, ha, dev->addr_len);
-
-This runs without RTNL or dev_addr_sem held.
-
-A concurrent SIOCSIFHWADDR or RTM_SETLINK IFLA_ADDRESS takes both locks and
-goes through ucc_geth_set_mac_addr()->eth_hw_addr_set()->dev_addr_mod() on
-the same dev_addrs tree.
-
-Can these two updates interleave and trigger the WARN in dev_addr_check()
-or __hw_addr_insert(), or corrupt dev->dev_addrs.tree?
-
-The commit message also says:
-
-  The ndo_open path cannot reach the uninitialized fields before the MAC
-  is written, because eth_validate_addr() rejects the all-zero address
-
-Does this still hold once userspace has set a valid MAC in this window?
-With this patch ucc_geth_open() can succeed there, because ugeth->dev is
-now set and this call no longer faults:
-
-    err = phylink_of_phy_connect(ugeth->phylink, ugeth->dev->of_node, 0);
-
-ucc_geth_init_mac() would then program MACSTNADDR1/2 from the user's
-address. After that, probe overwrites dev->dev_addr with the DT/nvmem MAC,
-without going through ndo_set_mac_address and without NETDEV_CHANGEADDR.
-
-Wouldn't the hardware then keep filtering on the old address while the
-kernel reports the new one?
-
-The RTM_NEWLINK and uevent sent at registration also advertise
-00:00:00:00:00:00, and nothing is sent after the MAC is written.
-
-Could of_get_ethdev_address() and its -EPROBE_DEFER check move before
-devm_register_netdev() as well, so that registration is the last step of
-probe that can fail? That would also remove the phylink_destroy() unwind
-that currently runs after registration.
-
->  	if (err) {
->  		if (netif_msg_probe(ugeth))
-> @@ -3592,11 +3597,6 @@ static int ucc_geth_probe(struct platform_device* ofdev)
->  	if (err == -EPROBE_DEFER)
->  		goto err_destroy_phylink;
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but it
-sits right next to the reordered lines. The netdev is registered with
-devm_register_netdev(), so unregister_netdev() only runs from devres. That
-happens after probe fails or after ucc_geth_remove() returns.
-
-If of_get_ethdev_address() returns -EPROBE_DEFER (for example passed on
-from the nvmem MAC provider), this goto runs:
-
-err_destroy_phylink:
-	phylink_destroy(phylink);
-err_put_tbi:
-	of_node_put(ug_info->tbi_node);
-
-while the netdev is still registered. ugeth->phylink is left pointing at
-the memory that phylink_destroy() freed with kfree(pl) until devres
-unregisters the device.
-
-In that window, can unprivileged ethtool getters pass the freed phylink to
-phylink_ethtool_*()? Examples are ETHTOOL_GLINKSETTINGS
-(uec_get_ksettings()), ETHTOOL_GPAUSEPARAM (uec_get_pauseparam()) and
-get_wol.
-
-The remove path seems to have the same ordering problem:
-
-static void ucc_geth_remove(struct platform_device* ofdev)
-{
-	...
-	ucc_geth_memclean(ugeth);
-	phylink_destroy(ugeth->phylink);
-	of_node_put(ugeth->ug_info->tbi_node);
-}
-
-ucc_geth_memclean() frees the TX/RX rings and skbs and the MURAM. It
-ucc_fast_free()s uccf and sets it to NULL, and it iounmaps ug_regs. If the
-interface is up, TX, NAPI and the IRQ handler can keep running against the
-freed rings until devres runs.
-
-Devres then does:
-
-unregister_netdev()
-  dev_close()
-    ucc_geth_close()
-      ucc_geth_stop()
-        phylink_stop(ugeth->phylink)      <- phylink already freed
-        ugeth_disable()
-          uccf->enabled_tx                <- uccf is NULL
-      phylink_disconnect_phy(ugeth->phylink)
-
-Does unbind or rmmod of an interface that is up end in a use-after-free
-followed by a NULL pointer dereference here?
-
-This ordering appears to come from the devm_register_netdev conversion
-(85d05befbbfc) and the phylink conversion (53036aa8d031).
-
-Moving of_get_ethdev_address() and its -EPROBE_DEFER check before
-devm_register_netdev() would address the probe side. Unregistering the
-netdev before teardown in ucc_geth_remove() would address the remove side.
-
-[ ... ]
-
-[Severity: High]
-This isn't a bug introduced by this patch, but uec_get_regs() in
-drivers/net/ethernet/freescale/ucc_geth_ethtool.c reads through
-ugeth->ug_regs without checking it for NULL:
-
-	u32 __iomem *ug_regs = (u32 __iomem *)ugeth->ug_regs;
-	u32 *buff = p;
-
-	for (i = 0; i < sizeof(struct ucc_geth) / sizeof(u32); i++)
-		buff[i] = in_be32(&ug_regs[i]);
-
-ug_regs is only mapped in ucc_struct_init(). That is reached from
-ucc_geth_init_mac() via ucc_geth_open(), ucc_geth_resume() and
-ucc_geth_timeout_work(), never from probe. ucc_geth_memclean() unmaps it
-and sets it back to NULL on every stop.
-
-Can ethtool -d (ETHTOOL_GREGS) on an interface that is registered but not
-open oops here while RTNL is held? ethtool_get_regs() calls
-ops->get_regs() without checking netif_running(). This covers both the
-time between probe and the first open and any time after an ifdown.
-
-uec_get_ethtool_stats() in the same file already handles a NULL ug_regs:
-
-	if (ugeth->ug_regs)
-		base = (u32 __iomem *)&ugeth->ug_regs->tx64;
-	else
-		base = NULL;
-
-Should uec_get_regs() have a similar check?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212041819.2913099-1-yuanfuxie%40stu.pku.edu.cn
