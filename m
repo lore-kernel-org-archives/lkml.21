@@ -1,96 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797161122;
-	b=pExrGrn8g42jf9jrX/Ndex75V7NLiRVqXpUz7OV0v/oM446B2CdRJWuBBmDgX8J1mBrE
-	 D4ka5xn7aVqseq36vVSvR/Ck8Sp/n4dmoE/4tbNvaM3ipZdbnn/b9jvFm7xJBSIzpv+cj
-	 R1FiuRSvdEOc6YaP3SnA6kXoSVyEumDvLyCB464wu9KI0X5D/HJQ99twDBCkWZQKRp3QN
-	 plyVcTro0JNzCtctkwzYP9BQDR1KcT2Qvn/P/HcPl8VMvt1+hZb+9lxfzie8f9wzwqQg5
-	 A2zu+wUPCBtN/pEA1cRD18nKMuZl/PJVrNNp5mWKBSN7JOOwirJKP/LYVQLUIS4jZeA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797161122;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=aHbE1qEEDOEl0UDcDlz095XZ5fVnAN95pJMqZ28fl+U=;
-	b=vdabXwd5lS4skCjZR4Rc3rCWOU7hAH28x0iVPxVOMWope0OIsfLKLb22CMaFdz7ZxtwZ
-	 fIGGvOJVHR8giSE1yRl0+qyYivfqfpqGcmxdqHF0CiRL4BHTGeinXw7PURukdUb/Uqwlr
-	 FNmItOFWQRET9HJgrXY21kVDryKYXJOaWfDcIkLrobw3YM35we+LegA5eSLyDPtUEj50r
-	 pvcae6Rs3tMUZqZIpFZcNAZ7eGfSgBjKE4zpQV7nPuhVRZU2pCs9szAFfrMtJXIXHs26o
-	 m9L/2k9OoEvJnC6lBARP2SbkV4zTu5bVRC5y+UTIJxWALvwDclhJyUpjk1rp8h0+OxQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797161466;
+	b=Ec+DNbRNVRj3AwyYi8XCQ+tPbMi79D45DdJqvz5Xkea7PqHMcxKSWprpahw/wqPEcM2Z
+	 u+cC04CFO8iNF63vEUMaMnsdJXwpBVKuxVqcnczb3Y5HFCe5SXTFRqGBbxlIzCW5TKyBE
+	 d6ZY7cYzN6NcPyRE7KDR4tuKVZ754tF4XvyCkyGHI18uQt1Rt9sTtxE5hrZvpVfUS3V9h
+	 bB7rvFIUHABNqA0v2GjxZO6ZPHWDJ5VM7KnqMNpESINQtPCCqkQr2wlEw89Dqn1IZ1pwY
+	 1E+eo5mPcipen/S56LzVsMWIl0l/u90mG8OlxagUX9X63CEDaVp/Rw8Nh8957GCkM2Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797161466;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nK3F4pAcBykuiijTMax2K+SRW6DiiFM7RZ5z3m/KAw0=;
+	b=NZEny904jc7zissv1pKS3QpeG0yJ2P2CUor/0wKNZkZ1veOvT8N/2xggxCfpI1K3zxd0
+	 9BRenKbpoEPH/a2/MaIYNZx2etZlzL1uskPiJ7aHxAomhPQXElAr/47/pjJwlkccR5QgF
+	 9YIrgAus32OB1+Cc4VUN+SDiBYx6N1+QJxJn7k6RRBPfgwpjut3xeV2sM4g6ht8BKxyv6
+	 iuBKxMFVMaS76734lM9DX5LAGXVL6xzkiXHoyYMSKMgSJKUDXOMAdvuo5Z5qHXn9OsoU4
+	 2yQas6KoRfk/KJfrci8BeMpctEjGcPlyvJ/8tHrub9Tgmig28KJsyH4tS14KpoiZcJg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D6kgZNEi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 967FA606A330;
+	Sun, 13 Dec 2026 11:31:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D6kgZNEi
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797161466;
+	b=00t/jHit4xxSy/ZLwnXoi5oabQ8ca9aIAgl81UCQhy31p5MXyOxD43oOHYunm8leNJP3
+	 okr1eBSxkY4xLOYF/tZT1A+6PdtGbaFsxssY3vh2gw5XltBGZnVWZ8ri7LKUOy3GH8eIA
+	 9GImfhNTgI0uLqXqYkuezgW7otsJgJ6Uj77QObG9+GQLJmtLOiCKJYpytRvFislwt67DZ
+	 HsCuodhJGzuqV8Md+mG3NzrPPb6bT8Q3lv+36VLEhGjtNIMZH7jBxbFqNC7XXpF0VtT7N
+	 45OFYthxbUd27jC/MlzqO+NrAwc2ZawvWGCUgDWr6z93lugKc/pMIchj+HHlXsachpg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797161466;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nK3F4pAcBykuiijTMax2K+SRW6DiiFM7RZ5z3m/KAw0=;
+	b=WBclj/oLSJt29ZItYtLfXIoojtE/0R8pWir9KbmFt4kQqS6QcnKvKnLmWT/jUKf0ivui
+	 OuNs6uL6JL1HBQT1o6CLDlc8pbNmlubIgVcnEAaF4Qf8Xe+4Sq7POYevOWlvP6zqj1UTj
+	 9xNzX48F7Vg5pRtKtR/OSYYyiiQyTe4SmrNcvV63EM0SUqdTM8WGw2szuQ9H6+CwgQvtL
+	 3X9709D2BS5k6hmMtNZWntbdkPIOPWBSNvwj0JJdig9BaWBvuc2fK0FHHa6IKoPljxFfU
+	 YOSfu9CWkQqLHHjZN8d08iveFiANYa5kabVlxo1dAgrPVUM1su/OIO2fdF4+enMtjCg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1498D60A3825
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 11:25:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1498D60A3825
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so20517105e9.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 03:25:21 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797161120; x=1797765920;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aHbE1qEEDOEl0UDcDlz095XZ5fVnAN95pJMqZ28fl+U=;
-        b=gTstWNMegKhzKVNBIyfuAUSgy9TM9665SNSgmSJOacjugO39K5tB+szErc9VQCfg62
-         h5JdcHiKzWVdAvApgttPekzF9ZpZl/8FtkaAYfPald68jl+NJjtZUJsnL9HvGUFQgl2w
-         edG1aGtLibzoOsrO8I1mJNp6wOO0NKLvQNGUcvpBwgcaXkOuIhFjGTl8ZnJlEjNlgM8Z
-         MjZnOGUnVnkjdBjWzNS0tydXw2ksUm2/E7LWjQ5ztWWMUlBQ7dFT870QLrCAxGzHYGsr
-         KMDzm7tf96/qFGqZ4BmGmP6rQ7toJCbceuKZC4j55NImcK9q4Zg9i6DFqSU3U64AB+Vg
-         GTbQ==
-X-Forwarded-Encrypted: i=1; AL+hErHoyepXw6ZzYScUwkwyVacaVNKgrW2YDs0vghEIJ17utUBVz5pFS1P7Igft5QWGxN3dqVP3jWH6OY6BDXI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8m/Qjk9lhKcRGKiOe25kR2EQinD9wilA+J9Qqx6niDscHD4VEJ
-	gOu1dIhbStZe+tRalzfMOiFwUzyO0Yvv1KP6DeHd2xu+0FhDFrtU1SRq
-X-Gm-Gg: AZFdTZexB8JP6QtMwYlOQWYrwLrQwyi4WK2ZYeSAuNyIxbOLRyqn4KoSiJWkbOrleHp
-	VyIJiFOieFbi++VwquQXBoTyacYcfkiwbUBvmQyBvkEFRZUp20UAgcFWKeE+9zobz1LqjglqMxp
-	brZA+3t7NsyHk4TaZkubv6SxXogFc7p62Mw+O15B76WxdlBZ0zhb67DHdsSne0t3AxXec8QFGvl
-	AYOcQEFr7EhgL1lw/KsNc9U2acBTfXm9ftYxt7fEnXfXy6dU4AwulZukHwuGQ/xonE3zeaD6ssu
-	ofZXGC8aI48ASCtHGJZY1bOWcToDQwgahWtgNcLJ8weti2cT9l247p6bzIAHD6Mr7/1yFfsSeq6
-	TSvVdE/jXM7jm4YnS4lowpqapUfw76wafeDdj8HyaiUhlURaZ1M3vKsJ4tBATTN/khBc3mfdv0G
-	uAQGLiVK0mfd0oxXHV0XArp0WVV/Nw7qD58R3TpgAgNb95Ut7gX5+zNkYbHXqtMprSlouzRJtR8
-	XSCRt9+mfXvEbzDYPcID9/geAJIpHvow2w6ss6gT0+rCXzC5JRN+Ju5pXAFpYhBSzqyagXElOO9
-	ETyYfVfHtHCoUAmQvKgM4c8TgcRuGYd4f3YUFxpfH3pi4i//AVl3m2Yg+U6FRQ/oxvrJFzJcaec
-	EFkrjlLFqw/QeokoxFxhyigWq
-X-Received: by 2002:a05:600c:294c:b0:4bc:283b:f4ab with SMTP id 5b1f17b1804b1-4bc3199afc5mr66405825e9.18.1797161120394;
-        Sun, 13 Dec 2026 03:25:20 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c2093d2sm3651464f8f.14.2026.12.13.03.25.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 03:25:20 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Mathias Nyman <mathias.nyman@intel.com>,
-	Stephen Boyd <sboyd@kernel.org>
-Cc: Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 10/10] arm64: dts: amlogic: t7: add the USB3 PHY
-Date: Sun, 13 Dec 2026 11:25:09 +0000
-Message-ID: <20261213112510.961141-11-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213112510.961141-1-tanure@linux.com>
-References: <20261213112510.961141-1-tanure@linux.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id C1E6B1F01563;
+	Sun, 13 Dec 2026 11:31:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797161466;
+	bh=nK3F4pAcBykuiijTMax2K+SRW6DiiFM7RZ5z3m/KAw0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=D6kgZNEiAUjkL04hFwvDPhlcZLcMyZ4R0FJtUKtB6AyTkuxwUXnPtvWl8W380Alds
+	 cdRbJcNRq0PbKEBmAesKlJW09cgJZTfuwoYcbvYVGfB7Zjr2wTrKii53AWv3kkH1CH
+	 kOvy4oXRizJB84fmc/tNo8qV71+9d3EeVoqMa9Xx1YL55kEdUpIXknB1qViUB6j2Ov
+	 7qJEkzJFcJ5Nd1/1QlVdwSMEkj4Qc3VjbtskG5l7Z+fuSGzw9jg03W5ciU2qSMQIRY
+	 +mqEDU24Zz5n4NNt7UCrAFKdxHT4QEQ9gNt15c5pLIFIi0+/ndpvnR7AON9vRQhzt6
+	 8HUucwqiKBIfQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4E87553462;
+	Sun, 13 Dec 2026 11:31:05 +0000 (UTC)
+From: tsubaki39 via B4 Relay <devnull+tsubakui39.gmail.com@kernel.org>
+Date: Sun, 13 Dec 2026 19:30:38 +0800
+Subject: [PATCH 2/4] platform/x86: bitland-mifs-wmi: Skip echoed hwmon
+ queries
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,65 +83,143 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-huaqin-hqwi-tm2127-v1-2-1b315d8dd4db@gmail.com>
+References: <20261213-huaqin-hqwi-tm2127-v1-0-1b315d8dd4db@gmail.com>
+In-Reply-To: <20261213-huaqin-hqwi-tm2127-v1-0-1b315d8dd4db@gmail.com>
+To: Mingyou Chen <qby140326@gmail.com>, 
+ Ilya Gladyshev <ilya.gladyshev@linux.dev>, Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: Armin Wolf <W_Armin@gmx.de>, platform-driver-x86@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org, 
+ linux-doc@vger.kernel.org, tsubaki39 <tsubakui39@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797161464; l=3598;
+ i=tsubakui39@gmail.com; s=20261212; h=from:subject:message-id;
+ bh=VWTbbpaGgF6lKD794VpO+q5h31JpsBEXvIjkmMhUcCI=;
+ b=eTnXHL8KvUiROdusQ1mMxKZt5FFgLjnjXvYbD3znKxvOhLUK4YL8rtcqyAVhb4spPFGq9Pn9k
+ Wr5fR1dp0eRBvnUvsyPu94h+UdGwcFRvLG2TDY59mil3lV9qgQd7IaZ
+X-Developer-Key: i=tsubakui39@gmail.com; a=ed25519;
+ pk=7zM5m4NvzHr0rwn6qxLwkStlbQSHVjPH3QS34kFPSQ4=
+X-Endpoint-Received: by B4 Relay for tsubakui39@gmail.com/20261212 with
+ auth_id=1857
+X-Original-From: tsubaki39 <tsubakui39@gmail.com>
+Reply-To: tsubakui39@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The first USB controller of the Amlogic T7 has a USB 3 port, but its
-PHY is not described. USB 3 devices on that port connect only at high
-speed, and the SuperSpeed root hub stays empty.
+From: tsubaki39 <tsubakui39@gmail.com>
 
-The PHY is the USB3 + PCIe combo PHY, used here in USB 3 mode. It runs
-from the 100MHz PCIe reference clock.
+The same firmware also echoes GET requests for WMI_FN_FAN_SPEEDS
+(0x0d00) and WMI_FN_CPU_THERMOMETER (0x1600), leaving all hwmon
+attributes returning -EIO.
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-Signed-off-by: Lucas Tanure <tanure@linux.com>
+Check both functions during probe with bitland_mifs_query_echoed(),
+only expose supported sensor types in laptop_hwmon_is_visible(), and
+skip registering the hwmon device when neither is supported. Guard
+hwmon_notify_event() when fan sensors are absent.
+
+Signed-off-by: tsubaki39 <tsubakui39@gmail.com>
 ---
- arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+ drivers/platform/x86/bitland-mifs-wmi.c | 46 +++++++++++++++++++++++++++------
+ 1 file changed, 38 insertions(+), 8 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-index 5e82e736db5c..32e41c14b3ae 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-@@ -4,6 +4,7 @@
-  */
+diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
+index a7d79925741..4aa05b8b45b 100644
+--- a/drivers/platform/x86/bitland-mifs-wmi.c
++++ b/drivers/platform/x86/bitland-mifs-wmi.c
+@@ -306,6 +306,8 @@ struct bitland_mifs_wmi_data {
+ 	const struct bitland_mifs_quirks *quirks;
+ 	enum platform_profile_option saved_profile;
+ 	bool profile_saved;
++	bool has_fans;
++	bool has_temp;
+ };
  
- #include <dt-bindings/interrupt-controller/arm-gic.h>
-+#include <dt-bindings/phy/phy.h>
- #include <dt-bindings/power/amlogic,t7-pwrc.h>
- #include "amlogic-t7-reset.h"
- #include <dt-bindings/clock/amlogic,t7-scmi.h>
-@@ -267,8 +268,8 @@ usb0: usb@fde00000 {
- 			interrupts = <GIC_SPI 130 IRQ_TYPE_LEVEL_HIGH>;
- 			power-domains = <&pwrc PWRC_T7_USB_COMB_ID>;
- 			resets = <&reset RESET_USB>, <&reset RESET_U3DRD>;
--			phys = <&usb2_phy0>;
--			phy-names = "usb2-phy";
-+			phys = <&usb2_phy0>, <&usb3_pcie_phy PHY_TYPE_USB3>;
-+			phy-names = "usb2-phy", "usb3-phy";
- 			usb2-lpm-disable;
- 			status = "disabled";
- 		};
-@@ -672,6 +673,20 @@ usb2_phy1: phy@3e000 {
- 				#phy-cells = <0>;
- 			};
+ static int bitland_mifs_wmi_invoke(struct bitland_mifs_wmi_data *data,
+@@ -630,6 +632,21 @@ static const char *const fan_labels[] = {
+ 	"SYS", /* 2 */
+ };
  
-+			usb3_pcie_phy: phy@62000 {
-+				compatible = "amlogic,t7-usb3-pcie-phy";
-+				reg = <0x0 0x62000 0x0 0x2000>,
-+				      <0x0 0x3a080 0x0 0x20>;
-+				clocks = <&pcie CLKID_PCIE_PLL>;
-+				clock-names = "ref_clk";
-+				resets = <&reset RESET_PCIE1_PHY>,
-+					 <&reset RESET_PCIE1_APB>;
-+				reset-names = "phy", "apb";
-+				assigned-clocks = <&pcie CLKID_PCIE_PLL>;
-+				assigned-clock-rates = <100000000>;
-+				#phy-cells = <1>;
-+			};
++static umode_t laptop_hwmon_is_visible(const void *drvdata, enum hwmon_sensor_types type,
++				       u32 attr, int channel)
++{
++	const struct bitland_mifs_wmi_data *data = drvdata;
 +
- 			uart_a: serial@78000 {
- 				compatible = "amlogic,t7-uart", "amlogic,meson-s4-uart";
- 				reg = <0x0 0x78000 0x0 0x18>;
++	switch (type) {
++	case hwmon_temp:
++		return data->has_temp ? 0444 : 0;
++	case hwmon_fan:
++		return data->has_fans ? 0444 : 0;
++	default:
++		return 0;
++	}
++}
++
+ static int laptop_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
+ 			     u32 attr, int channel, long *val)
+ {
+@@ -693,7 +710,7 @@ static const struct hwmon_channel_info *laptop_hwmon_info[] = {
+ };
+ 
+ static const struct hwmon_ops laptop_hwmon_ops = {
+-	.visible = 0444,
++	.is_visible = laptop_hwmon_is_visible,
+ 	.read = laptop_hwmon_read,
+ 	.read_string = laptop_hwmon_read_string,
+ };
+@@ -703,6 +720,20 @@ static const struct hwmon_chip_info laptop_chip_info = {
+ 	.info = laptop_hwmon_info,
+ };
+ 
++static int bitland_mifs_register_hwmon(struct bitland_mifs_wmi_data *data)
++{
++	struct device *dev = &data->wdev->dev;
++
++	data->has_fans = !bitland_mifs_query_echoed(data, WMI_FN_FAN_SPEEDS);
++	data->has_temp = !bitland_mifs_query_echoed(data, WMI_FN_CPU_THERMOMETER);
++	if (!data->has_fans && !data->has_temp)
++		return 0;
++
++	data->hwmon_dev = devm_hwmon_device_register_with_info(dev, "bitland_mifs", data,
++							       &laptop_chip_info, NULL);
++	return PTR_ERR_OR_ZERO(data->hwmon_dev);
++}
++
+ static int laptop_kbd_led_set(struct led_classdev *led_cdev,
+ 			      enum led_brightness value)
+ {
+@@ -965,6 +996,9 @@ static int bitland_notifier_callback(struct notifier_block *nb,
+ 		platform_profile_cycle();
+ 		return NOTIFY_OK;
+ 	case BITLAND_NOTIFY_HWMON:
++		if (!data_ctx->has_fans)
++			return NOTIFY_DONE;
++
+ 		fan_info = data;
+ 
+ 		hwmon_notify_event(data_ctx->hwmon_dev, hwmon_fan,
+@@ -1057,13 +1091,9 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+ 		return ret;
+ 
+ 	/* Register hwmon */
+-	drv_data->hwmon_dev = devm_hwmon_device_register_with_info(&wdev->dev,
+-								   "bitland_mifs",
+-								   drv_data,
+-								   &laptop_chip_info,
+-								   NULL);
+-	if (IS_ERR(drv_data->hwmon_dev))
+-		return PTR_ERR(drv_data->hwmon_dev);
++	ret = bitland_mifs_register_hwmon(drv_data);
++	if (ret)
++		return ret;
+ 
+ 	/* Register keyboard LED */
+ 	drv_data->kbd_led.max_brightness = 3;
+
 -- 
 2.56.1
+
 
