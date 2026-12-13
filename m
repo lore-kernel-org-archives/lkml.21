@@ -1,99 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797162946;
-	b=2j0YTpLh4boVB3KD4ZJppjpjZrcUKJHlrpqQqw7+AVe3FFBc3DCDVZg9h2NgrJAuaYFT
-	 4+ra300+DfG7CckMkkPKx6FwvkRyLdpq6N+rx2X4+9e48lGd28U0E/jzYXo+juMcvy73e
-	 T/HRQ+wUkO2g4kZw6C4mwez5zgzQpkb0Jd5ONfnxD0FhDp48XvSzxQB0QeYf+qpd4sFqS
-	 3DDQP1UUk4pywlcHDrJJ/tjArfcWA14KYmpW2yLHSdFtYIPQOl/k0CnmvYUKpcsGmajP+
-	 ih/vhQjUrQEkmozvuraPfv9rjkVxYmxzghCbCmDt9VQDJWvKF3WOObw6N43Nnf4zvAA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797162946;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=tB9v+MZG+dhuY2sPUJZJPXinRuYKR3M75g/jr8+3qiA=;
-	b=5brEJWQlDJVOjM153/6p70924XF0P2A6Zxi4hRO38O8/oT3Nh3F3kMS5fDZH7RdKt2A5
-	 lvpZKwLUM1J7mEehFng0euLwODbDogdao8he7y0wS+H3/Gpg+JlVXsHKpyTeasuepwFK1
-	 BwIceB4sXJsC4xmvESUyUphW3/SppdgXbPyCk0cJBfNEXE84/3ATjtmEX3c440qYDG20o
-	 GurLmXEVs/TASUKz6L+Xe9cMySFD/Aj0xvy8ZxxOtrxtkNeVOo/8467aCum84g4ehHsqW
-	 4FpgS1aS8sVK5pFgZw3cH9VQ+IS9sAZBQDMtDGbfvd3w5jLyfvDefPvKrGChRCOR+vw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W91ZaUki;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.41
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.19
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797163432;
+	b=kJmJGqIlAFu2A5LlYGDv8dwYmWO7R8QuBN59nEYqts6u4cLIs04T0dpivXw1tFGq2lns
+	 Qa0BLnlsq19uOGITCHBNH3s9Ij6IiSFKZJSib12zdvGTfBfC2/4yEc/wBOZA7+UNhmOe/
+	 htN4ehOQfTbxlO9r7h4BKACHhlgNaP4UCpmSMWJd+jDc0DNnrXSiJWc8RzQ026lMxWB1y
+	 UiG35I1gvFL8fntvs6FjstJZ7PJB93on3diAmOT/t/KCFs91yxvPZj0QuStpA1NWhHVUj
+	 7j+zjinwVZIyyi8SJJ3zM53lH80YYcEzWSsWDke+PzoRHCVacR/D1gYklC+xEKHTNdQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797163432;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=IlX9eixH2BbJ8W4jGMKexDmOi2Qa+LDvzx7z79BT/Og=;
+	b=QYA5Xqdtq36/hB1yinA0bOZEsQ3ufam978nHW5iHaw0vUWOYd2oEGZGhyT63yAZTwiYC
+	 v24IuKGcGRDraBGAEPdrTNiY6SS7neyHfECIJxObF67At0FnWaIT9TZ73oyJphCuCnkvT
+	 WbnFj9uOFZtudO5sToJe1y5PrRjOdnJUsIb0DBmSuzmNBm1jdrJmeQ4s9uefBEJYjqvBY
+	 Ho3iYk5/e2W5lHUuUuabXkrEifq74FDlL8y2syzmB4NbPmo0aSNUgSfThKHEsjnNZgc/X
+	 TiHRmP+/3lzkspvEmPx1FHYICwDc+2WJxUYmjc4id50as8/oNgY6XcNa05+jAQ3iREw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=d9iXEEtH;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=rZXwnLbs;
+	arc=none smtp.remote-ip=125.209.209.19
+Received: from cvsmtppost103.wmail.worksmobile.com (cvsmtppost103.wmail.worksmobile.com [125.209.209.19])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E144B606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 11:55:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E144B606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7EA6606A32E
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 12:03:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7EA6606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W91ZaUki
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so3388565e87.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 03:55:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797162944; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eDcmIt4nwbz9zDFf2bzv7QOHk5SEZmsPsCj5eqZw+3kutTWj5f8cfv3E3Jub5rkD9K
-         NUDeRWCYZC1Znjx9oBn5o9hU+67jZroe6tqHdIV9cWWZEYxMH3nCudR/9iP+dK96stC3
-         94tykoilGE5flzrecUcjjaBKX+p3eyV/j2CBF2r8yzsTriIbJVGRzWaBIqwEVJSjBp4t
-         BARcmSXPAe105Fr/nLQZaGsK3hhIHIv0XOmRK3AW7uuGyjUah/N1xY+X9fYpywADQakm
-         jN7pVniElEaQWEZcarbqIIhwpe3FrvIMrwKP1mbtpffcrBw+eMCh5YEb2wmdxbhwHd8E
-         f7sw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :mime-version:dkim-signature;
-        bh=tB9v+MZG+dhuY2sPUJZJPXinRuYKR3M75g/jr8+3qiA=;
-        fh=EZfZ82ZcExTyvjQLYVNSKY7htJZBhwmzWZTEHmVP0p4=;
-        b=JYUG9sEJhyOiQwPblt7KkMZz8jAQjIAOjkohYSKTpd9alaepE67/GDUXSMgc6BqYoY
-         SwUYqTZqU3MYP645f8xC5aPwVDy9n3DbjkcXKNqWsvrbL63Vel0lvad+YLE0JsGgoFWq
-         vfiI6y1J0s+OtXLhvrlQRJIBeY/hQzeobkFJi3x3wf2t5DZHvZNmNbz3Oijaor2S/AWw
-         WAfi5gKkH9c2HnwI8VhIZJ6YiSYpqWNdrRie7awGMR56R4qIUqA3U9cSTGF09eceDpMi
-         NIpmqJ4PC50Tw5zhxphDNgnjvjVEYl79GD9HPYsF5lLtnU9Ev55nRx4Jz0rU/BYtWFkP
-         AvoA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797162944; x=1797767744; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tB9v+MZG+dhuY2sPUJZJPXinRuYKR3M75g/jr8+3qiA=;
-        b=W91ZaUkiirXhTb5tNiqC561WiQGlUiAqzf3mgQTBcdEniJAM5wmFjzIiCa0sCFbFG2
-         UbfMRTLAAMcWGv/YF+rx5c2XA7zpI7XVuYUOFPMYIG9W1MCk2V4JqqZQZqVjhPN+m69e
-         jC/kaFFJmSaTjBkZB/PKXe0xBBWZQ6PBiEw0yz3n7AyZ1QPA5WDtVN0mt7+nWIGgghcN
-         H1CfibinDA4gJ0IJj4eksT5VOC1ztuJrLLGgUgC5kNIAaMD55CuyNzIQWvQYcNvM23Ns
-         esDB3CJHUU11/gfz0lFhF0CCD6lU0IZ4zpXTEVBI75GjxiHgaGcvCoJ79dWqlicXsT/S
-         OQFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797162944; x=1797767744;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=tB9v+MZG+dhuY2sPUJZJPXinRuYKR3M75g/jr8+3qiA=;
-        b=WYawrOoEPN9NCEdwC14qB3/OchBc6XkArMjx3gBiY0kfM4FJWZdpWAdm7PTqCAVWlq
-         WRVxxE0iYaOlLHkm+IXHG/i8in40M429+7mT3rC3yfyVFVHWKsI1NMq0D53UjMhv1xVf
-         dTkTpRR04aSh/X/+0pEVoH53YhzsY61HZHEtbTBpBVHtLBKXDVP2pXTgHZEQOxEAZSWr
-         IxeMn0okPZecRcilyf+gloC4o+4/UJ0Ux8AqXEIRAp3VNQVCLiuPAOzCehctvIDX0tTz
-         JBbFpzhYozp74Id2MHveASDSg4w4BsI3DFG4NMvCflkMXzbqEsLHZF+rNB4kDhNAWMAa
-         ydhg==
-X-Forwarded-Encrypted: i=1; AL+hErHOYt3Fqm/zyFhj1vGCzTbl3LyYgkRNNk+1NWAP0JLOGZfflbZfnnT1EKEuvS8hIesoYZz9mIIC+XGKO3o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4bz0LUp8SQpMQ7hfZfnZXSE2o/dPGuMaypAFiA/Yyg+66IArb
-	AVEwJnMCEUIhipxtvwV2sPbQzVpWAH1dUL8gIXJCZA5G7yxgvpXeDE3ZgAYb0JD0pH0mJ5WeGss
-	EZg8UKtN2mQMCN/Icki8upu7dvAKEV8I=
-X-Gm-Gg: AZFdTZeimadXMfD+zHw39orX6o+jGBouWvhL4qeDlzbOirL8rkIgNgxz6xUuzwmwaEd
-	SFcK3YjBR3p4SRnJj5wDatKp0tuhNU7HAVj66UAlyeZI+MHhRBqJCQ/HHj8UMWfBoLQkje9ZEn7
-	q7xDR1R3zxAWUpHfoQIg9ETn/KpFoyZPPa3cIxJFXSbwwFXYyAyny/EB1WfILjHRTmHvetDBBLx
-	97H5w1tiRZmNnHsn+KVilvLIhXimm8BB+kXceFOBUExpFydzS9dZmw4mc8nF7ySRNEnOGYNOuP2
-	AAOSsX0OFQVR+3SZZd2oogGH+rgUfOBAFa3pLhbk+KDdZghC1hghJyL1gaBVry1uKxXKJB8zCWb
-	nVd/meIOray7c641jSoOb11iFTQrLe4xasAU2iottzsNpibxrjwjewkSe/v5wX8pSHFk52Uc=
-X-Received: by 2002:ac2:5691:0:b0:5bf:d6a4:a133 with SMTP id
- 2adb3069b0e04-5c518360480mr771095e87.3.1797162943922; Sun, 13 Dec 2026
- 03:55:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=d9iXEEtH;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=rZXwnLbs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1797163423;
+	bh=7YsZ2rlBIeyrPQevTOVeUPyVPQJI0ochAQpA46LfC/A=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=d9iXEEtH04X8F5VK0dq7pFqh61KoCDWKL4Fi0qwqSWWjM9uFRsV0+3hFhCRuN8FLM
+	 j6FJThslLWkfEitZ+M4ZkKcGVC2CDJm1SN2MZ6MXuQwirUy0BDqsGcJYn0Zj7AQKu2
+	 1lot+kVRKWdvqAaC+2xlkf2mTE4t5cwsRFE7ra0P0m+WxBNgXgy5m+DEWgjuZiDnq4
+	 g/fICKkqECRKZD2OpD1AFJB4mBnqcWBrw/HyVxB3yts3zyxA2Gd+pCfTrYiyS/Jz/l
+	 1eYSSLGRxq5cRqu+N+VXvUN0AWniRdwgjeqyJom+vDMZttyno3derlbYPwifRnllPr
+	 X+7GjEyEoxsyw==
+Received: from kr1-hmac-real-7 ([10.174.201.129])
+  by cvsmtppost103.wmail.worksmobile.com with ESMTP id DgAJ86sJSd2OYjBV2j8vBA
+  for <linux-kernel@vger.kernel.org>;
+  Sun, 13 Dec 2026 12:03:43 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1797163423; bh=7YsZ2rlBIeyrPQevTOVeUPyVPQJI0ochAQpA46LfC/A=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=rZXwnLbsAWuSkA6pLN7nGkKl1ibvek7XQ9/Vrt7iLa7vRGvKQt+VFUFsXgLZuyYw9
+	 pISOIAVHw8zTJCb1lhIr6YnjX1XwxJr9ASTH5qnaaFsz7Iahw/1dPHANUM+iTAGgjI
+	 P4EwZfY3ajz0r3UB24bTUT1Qg73wYpp/OFPZnDdLFvZTAg8yC/ndZcZKqaqzgzkQnY
+	 b76lpogWk3zeMCkJijMjBSX01J2SCMkVa+W053X8WcBVU+U9bR7xKkd6MinPKgo+/z
+	 yBib8g9xBbBx4uZl2ZXd8u9tAo+q0L2wYHKL/XINa/w08q2N8GlvHGlEWGbYRftgoo
+	 cAYIqShj28FSQ==
+X-Session-ID: xH8FCD7oQgWcOWolETlrfA
+X-Works-Send-Opt: wlnXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA0YKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: YmbqKxblFqJZ+HmZKogw+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp102.wmail.worksmobile.com with ESMTP id xH8FCD7oQgWcOWolETlrfA
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Sun, 13 Dec 2026 12:03:42 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Fengguang Wu <fengguang.wu@intel.com>,
+	Tom Zanussi <tom.zanussi@linux.intel.com>,
+	Tom Zanussi <zanussi@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: [PATCH v6 1/2] tracing: Compare more hist field properties for named histograms
+Date: Sun, 13 Dec 2026 21:03:40 +0900
+Message-ID: <fa05db10f6fdb1b1b9c97a5ed8ecc9934c718e3d.1797148495.git.kyuwon.cho@skku.edu>
+In-Reply-To: <cover.1797148495.git.kyuwon.cho@skku.edu>
+References: <cover.1797148495.git.kyuwon.cho@skku.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,109 +93,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Troels Vognbjerg <hekatombe@gmail.com>
-Date: Sun, 13 Dec 2026 12:55:32 +0100
-X-Gm-Features: Aa3M54rXfoNunFEYU8-86xvHOJ06K7Su-QM8aNob5Tz0gOLjhAJsjEHJyiEec7M
-Message-ID: <CAPMyOuAcfkwkmUfBui8V52ySTkmC_xFxGWpum7D_c=6c_TtMpQ@mail.gmail.com>
-Subject: [BUG] arm64: SMCCC v1.1 register clobbering on Qualcomm Glymur
-To: Mark Rutland <mark.rutland@arm.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	Sudeep Holla <sudeep.holla@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, linux-arm-kernel@lists.infradead.org, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi,
+hist_trigger_match() decides whether a new named histogram trigger can
+share the histogram data of an existing trigger. For each field it
+compares only the flags, the event field, the offset, the size, the
+signedness and the variable name. Fields that differ in their function,
+bucket size, operator, constant, type, name, or in the system and event
+of a variable reference compare as equal, and the new trigger then uses
+the fields of the first trigger on the records of its own event.
 
-While testing a KASAN-enabled kernel on ASUS Zenbook A14 (UX3407NA,
-Qualcomm Glymur, BIOS 316), I encountered an early boot panic in
-arm_smccc_hypervisor_has_uuid().
-As far as I can tell this is caused by Glymur firmware clobbering the
-x4 register during the SMC call.
-Changing arm_smccc_hypervisor_has_uuid to explicitly declare x4=E2=80=93x17
-as potentially clobbered by the SMC call made the kernel bootable again.
-However the system still struggles with odd lockups and spontaneous resets
-that I haven't been able to pin down the reason for.
+Compare these properties as well. A folded constant is printed as a
+bare literal and reparsed without a name, so do not compare the name of
+constant fields. Compare the constant only for constant fields: a
+variable reference used as a constant divisor caches the divisor in its
+constant member, and the reference is shared with other uses of the same
+variable in the trigger. The printed trigger shows the folded division
+as a literal, so the reference parsed back from it has no cached divisor,
+and comparing it would keep the trigger from being removed using its
+printed text.
 
-The panic message:
-[    0.000000] KernelAddressSanitizer initialized (generic)
-[    0.000000] psci: probing for conduit method from DT.
-[    0.000000] psci: PSCIv1.1 detected in firmware.
-[    0.000000] psci: Using standard PSCI v0.2 function IDs
-[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
-[    0.000000] psci: SMC Calling Convention v1.1
-[    0.000000] Unable to handle kernel paging request at virtual
-address dfff800000000000
-[    0.000000] KASAN: null-ptr-deref in range
-[0x0000000000000000-0x0000000000000007]
-[    0.000000] Mem abort info:
-[    0.000000]   ESR =3D 0x0000000096000044
-[    0.000000]   EC =3D 0x25: DABT (current EL), IL =3D 32 bits
-[    0.000000]   SET =3D 0, FnV =3D 0
-[    0.000000]   EA =3D 0, S1PTW =3D 0
-[    0.000000]   FSC =3D 0x04: level 0 translation fault
-[    0.000000] Data abort info:
-[    0.000000]   ISV =3D 0, ISS =3D 0x00000044, ISS2 =3D 0x00000000
-[    0.000000]   CM =3D 0, WnR =3D 1, TnD =3D 0, TagAccess =3D 0
-[    0.000000]   GCS =3D 0, Overlay =3D 0, DirtyBit =3D 0
-[    0.000000] [dfff800000000000] address between user and kernel address r=
-anges
-[    0.000000] Internal error: Oops: 0000000096000044 [#1] SMP
-[    0.000000] Modules linked in:
-[    0.000000] CPU: 0 UID: 0 PID: 0 Comm: swapper Not tainted
-7.4.0-rc6-next-20261211-ux3407-kasan-00292-gc06b7be638e4 #43
-PREEMPT(undef)
-[    0.000000] Hardware name: ASUS Zenbook A14 (UX3407NA) (DT)
-[    0.000000] pstate: 604000c9 (nZCv daIF -ALLINT +PAN -UAO -TCO -DIT
--SSBS BTYPE=3D--)
-[    0.000000] pc : arm_smccc_hypervisor_has_uuid+0x164/0x1b0
-[    0.000000] lr : kvm_init_hyp_services+0xbc/0x1a0
-[    0.000000] sp : ffff800088717bd0
-[    0.000000] x29: ffff800088717c40 x28: 000000000000000a x27: 00000000000=
-00018
-[    0.000000] x26: 0000000000000001 x25: ffff80008a0bafe0 x24: 00000000b06=
-ce000
-[    0.000000] x23: 00000000b05cf81c x22: ffff80008a6acc80 x21: ffff80008a6=
-ac000
-[    0.000000] x20: 0000000000010001 x19: 1ffff000110e2f8a x18: 00000000000=
-0000a
-[    0.000000] x17: 0000000000000000 x16: 0000000000000000 x15: 00000000000=
-00000
-[    0.000000] x14: 0000000000000000 x13: 0000000000000000 x12: 00000000000=
-00000
-[    0.000000] x11: 0000000000000000 x10: 0000000000000000 x9 : 00000000000=
-00000
-[    0.000000] x8 : 0000000000000000 x7 : 0000000000000000 x6 : 00000000000=
-00000
-[    0.000000] x5 : 0000000000000000 x4 : 0000000000000000 x3 : 00000000000=
-00000
-[    0.000000] x2 : 0000000000000000 x1 : dfff800000000000 x0 : 00000000000=
-00000
-[    0.000000] Call trace:
-[    0.000000]  arm_smccc_hypervisor_has_uuid+0x164/0x1b0 (P)
-[    0.000000]  kvm_init_hyp_services+0xbc/0x1a0
-[    0.000000]  psci_probe+0x2f4/0x320
-[    0.000000]  psci_0_2_init+0x20/0x38
-[    0.000000]  psci_1_0_init+0x1c/0x68
-[    0.000000]  psci_dt_init+0xd4/0x130
-[    0.000000]  setup_arch+0xf8/0x170
-[    0.000000]  start_kernel+0x9c/0x520
-[    0.000000]  __primary_switched+0x8c/0xa0
-[    0.000000] Code: f2b0c000 52800000 d2d00001 f2fbffe1 (f821689f)
-[    0.000000] ---[ end trace 0000000000000000 ]---
-[    0.000000] Kernel panic - not syncing: Attempted to kill the idle task!
-[    0.000000] ---[ end Kernel panic - not syncing: Attempted to kill
-the idle task! ]---
+This is also needed by the following patch, which moves these checks
+into a helper that compares the operands of expression fields.
 
-The relevant KASAN configuration is:
-CONFIG_KASAN=3Dy
-CONFIG_KASAN_GENERIC=3Dy
-CONFIG_KASAN_INLINE=3Dy
-CONFIG_KASAN_STACK=3Dy
-CONFIG_KASAN_VMALLOC=3Dy
-CONFIG_KASAN_EXTRA_INFO=3Dy
+Fixes: 100719dcef44 ("tracing: Add simple expression support to hist triggers")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+ kernel/trace/trace_events_hist.c | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
-Best regards
-Troels Vognbjerg
+diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
+index d4702ad4e003..7fd65fabfc68 100644
+--- a/kernel/trace/trace_events_hist.c
++++ b/kernel/trace/trace_events_hist.c
+@@ -6474,6 +6474,14 @@ static bool compatible_field(struct ftrace_event_field *field,
+ 	return true;
+ }
+ 
++static bool compatible_optional_string(const char *str, const char *test_str)
++{
++	if (!str || !test_str)
++		return str == test_str;
++
++	return strcmp(str, test_str) == 0;
++}
++
+ static bool hist_trigger_match(struct event_trigger_data *data,
+ 			       struct event_trigger_data *data_test,
+ 			       struct event_trigger_data *named_data,
+@@ -6524,6 +6532,28 @@ static bool hist_trigger_match(struct event_trigger_data *data,
+ 		if (key_field->var.name &&
+ 		    strcmp(key_field->var.name, key_field_test->var.name) != 0)
+ 			return false;
++		if (key_field->fn_num != key_field_test->fn_num)
++			return false;
++		if (key_field->buckets != key_field_test->buckets)
++			return false;
++		if (key_field->operator != key_field_test->operator)
++			return false;
++		if ((key_field->flags & HIST_FIELD_FL_CONST) &&
++		    key_field->constant != key_field_test->constant)
++			return false;
++		if (!compatible_optional_string(key_field->type,
++						key_field_test->type))
++			return false;
++		if (!(key_field->flags & HIST_FIELD_FL_CONST) &&
++		    !compatible_optional_string(key_field->name,
++						key_field_test->name))
++			return false;
++		if (!compatible_optional_string(key_field->system,
++						key_field_test->system))
++			return false;
++		if (!compatible_optional_string(key_field->event_name,
++						key_field_test->event_name))
++			return false;
+ 	}
+ 
+ 	for (i = 0; i < hist_data->n_sort_keys; i++) {
+-- 
+2.43.0
+
