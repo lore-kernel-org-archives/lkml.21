@@ -1,94 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797198910;
-	b=I/z6BiXQ7t/mv4JMKTEKdBBkHyuH14kRpGY48RSis0+En1ODUAqysPsHsx/V+c9m0248
-	 uEfF+xVYgZ7EPu2bepepMlsJ66RH5RZ6T7kBDp9++Od+HWoaymA4Vv6cQCJROEJ9nsnlq
-	 0qeV+ZyYAB1qmS1Mg+3q57cDvcdTgfke/aXDIxIuaxDoFDLUIi3FjCGUlUuOSr+n+J3Jh
-	 j2+MZES1ctiUJMadZMtphdKlgvmzdvjmUxJ5km+JCPqQwahoS1jk7jkS6LKi4rUZtgWeq
-	 A84T/YwI5baEgSN7X8LeZrExqWKVnnJSxAqMsuvs1Rqab9mexZlsREL0voWMVdXUuQg==
+	t=1797198917;
+	b=T5XQmk3wvAcDc9uiwZSdVyxvu8hz+CvHuuPo9HoZ5HKUzyvBurswpxInQOmQEeI7SXnp
+	 x+7PKvvnRgdc4p3JxcQCGxBIjO9zVKn5B2Biz5HrzaaNfWhxRBeU12Fcs3Bas+J6XciaX
+	 g1zoVEv3znrP0J0OE4WaPA98fPQNl8hyQr+9DEczqsCOr8SA9FxZbsoV0xuk1N9M3ZcQ3
+	 0ta12q40VfRlmk1cOHiaBu4msJsynPhMwtgOIJb5sUule1a36/GoslVuAbmthW8CNgKqj
+	 eI9D0v7RL3io99Y5iMXDx4sJnoJdLYdhusb8WjAiXa3DFVKMc+MVt6WYB0fU2M3Owvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797198910;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UpQj3etI6BosVFftbCezKSSju1QpPpyDLyRXu3nBRyY=;
-	b=eK80cy4Ew/pBDcgejcRvxZbwbR3TpwNqGI7yW6KgtfErACXvbw11HIux+9ZbtPbnvMuc
-	 XMxmNI8orQiHgLiCE7ndHx1idfeXCKiIfdYeaNOuB7Aat5bpxZhQ1RnK8CIxQ5NAA8Qky
-	 0AYLo0YiJtQPbatHSEJJYlYRMYbJRdPgvBZlez1hY/OD6i0XSS6LdCvNeJ0eN555eHDOe
-	 IWkxkq8SqFVVvYS6jqtR2qPlBpeGCOdi7X0juVnEWkiG3kO7a2o0d6LRzK/MzcmvJNOVU
-	 LCGY1pgDUQ2nSDMYRnzlZX4rYz0qAiZpqUCwL4ubSfE1z1wyE+kuIYKDSJipdqEQMPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797198917;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=1n0qIzR+AwGnLuyXkVLlZJT7xRK4OnO6TnwTD4b5h5A=;
+	b=MvFQl+uVPWyY91LIjZ/VvXQRSMcnFnDt/vtzn9t+p7XLsCWbP94fwtt4M1RzVwwD8MEA
+	 oDkz+ZB5FE+19n/fUnUzHER/L45WXQm0pwcPIKRRdR5CX6Hdg2SQvB5a06qNdZ9rg7v+q
+	 7SuheFnALhxgNudIlnW2fLCawVcrR8EtDSxTzlBTKsRVXz20jSRqk1dt+od4meh8hDXyw
+	 ObzpmaGHrFCd+nEHTAxSv7K4lDSivKi0ujjqJ0bAC6xZat1kqgaCO6/8I9SjEH2zsSCM4
+	 RvDZM+4s30hvGyGJa7RWpXbtYTCidbhGhSaEuLJ+JEDn9c98GyiAe0OEZ+khR23EOUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FYJnG+Nj;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6c3J2R+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD41D606A329
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 21:55:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD41D606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6424606A327;
+	Sun, 13 Dec 2026 21:55:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FYJnG+Nj
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso23548305e9.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:55:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797198908; x=1797803708; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UpQj3etI6BosVFftbCezKSSju1QpPpyDLyRXu3nBRyY=;
-        b=FYJnG+NjO4TeigwcCTz3JDYmQigGy2sam7ek0hocuEdJ/mkyctZlgQbPQCcYUQ+yeO
-         0WImRSw5LukKgLALsJkCDwVJoq7C79VE8cc4KtLUK2DFA42ZeXn9WvFqO7SHV+4CAuGp
-         wEez/fPxS542lKT4WwPK3+aF5sN6mlp2DES5WygIeu1XrNSgiHBIl4yxHETeU9Oa4Jt1
-         ljZJXRVD75dOJ9uKJgK/L/n4fXEPTKhApDYNjdH0ATyorH2Av+rp3KNAV7B+TRO1e2iU
-         Y3Pbdblx1IiRQulpdi8RQS7a+OJRvCc1fubwMueQ+JxDbk4pUFSkL6wPCmiKo/KICfIz
-         KIYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797198908; x=1797803708;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UpQj3etI6BosVFftbCezKSSju1QpPpyDLyRXu3nBRyY=;
-        b=OoeMg3k/WJbojvKjnhDqZGHXVH4VlOKqD1KZazYUPRf0n7963FCvD/jMT6/ADRzM3J
-         QqPcVVVlE+0ynm/L97a8gOwtyliqCjzIF5rjskMYfaFgy2ZOCL4/x/sAK02Oa6/l27U9
-         GLRllSlqm1NhYDh4+ChOfEQvwc68KgJfZvIGLbcam1iuCVTF1aBh+hucv0r0jwkIemMx
-         ZaU55TLhWdL7SWYEXm/7VYieLMnBU3++k9WOhyEMxNdy5E1V4GBK/dYOJNK7Fiap8K8C
-         IURo8f6gmjxwflqokup0lJcTUCiauKH1GXA/INtbx1FjlY/IyZXevf1ZzlZ8FQ3CzE/S
-         MuSw==
-X-Forwarded-Encrypted: i=1; AL+hErF5hAOdpHZnFXpfOEGHjjIkjqZ1jaG1u+Ls1lAh7B1x0FfAS54eO2uJZZqp0Xs0bBfeX7KZIP09a3yX324=@vger.kernel.org
-X-Gm-Message-State: APuU4Z996nmQYEK78CN+dl77mgnIHMBVasca/KOpWf8G+4o8ipIFIiwA
-	4dXYApmqr3binvP6DAXEU/OxjdB66JE2cMcRfK7hoDPA1C7b2Om7XbOVcCjvvQ==
-X-Gm-Gg: AZFdTZcHDamU+asgza5+sZ+QYsBJgSVfuqBeehZSGJyggV14NqwV7ZREnRbec0AQKsa
-	017rZRm4HgA41nVAcEQDjXXe7tB8mix+X7yfBue4UesiG/dp7YdlUB5j6WnBjdfNWubERQKuu/l
-	WcifqskY8OmsdnTO6D9yMncETl6hrSfwWel7nWd9nyrlEIE3gQq39xlt9l7rADlvNWKevOQQqLP
-	4YO0nHdia/hvwcnBebIGFjASWnFS6vb55WNke5nEja7+PZ8fxrr1uMlVSF40XjvsaU6VLj06HI3
-	i1cshFo9uAfca91tcXF9hR/QKYMnMIuDEeFVVeCZ4TMMliwESf/dL8or4iNuSKqebqlYfu6YuhW
-	4z9XcrbY9I7qSG43xHBTCxj/FywVrMWi2Es8W5w/LKQqrkLXRN0b/Qjn9JRsuxUwuOTkw1CRmhV
-	NwG8+MJQiXw6/jz/arpFqLaiH31cAa9I49eA1Z3f4RjUe8WftK5nb9udqONhGsp6xm7ZyP9C+U7
-	09YPcJ8yw/dIAvXistDS6lss3taq8+K67W+YTDf2TDgpu1V4WJO/lGqR3YsIQ116S4b+i6/TXp9
-	jV5Xj2REwjN3Px1CM8Gd7TNScg/DQ8DmPS3CMb3HS+zMS7juMlw49dt6OetZ0LWF+SsZqF9qN/9
-	MV0UITsYoz5ssRg==
-X-Received: by 2002:a05:600c:468a:b0:4bb:efbd:20fb with SMTP id 5b1f17b1804b1-4bc34d92bbcmr91710075e9.32.1797198907849;
-        Sun, 13 Dec 2026 13:55:07 -0800 (PST)
-Received: from dohko.chello.ie (188-141-5-72.dynamic.upc.ie. [188.141.5.72])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d9166sm6143022f8f.24.2026.12.13.13.55.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 13:55:07 -0800 (PST)
-From: David Carlier <devnexen@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	David Carlier <devnexen@gmail.com>
-Subject: [PATCH] tracing: Close the tracer iterator after ftrace_dump() and kdb ftdump
-Date: Sun, 13 Dec 2026 21:55:05 +0000
-Message-ID: <20261213215505.166179-1-devnexen@gmail.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6c3J2R+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6EC81F00936;
+	Sun, 13 Dec 2026 21:55:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797198917;
+	bh=1n0qIzR+AwGnLuyXkVLlZJT7xRK4OnO6TnwTD4b5h5A=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=i6c3J2R++4K15qtSXxQDMeVdmONOMbLWWmIS+qm//QTZ+pGnVuiOt7OaoeeYPhFGG
+	 sMX3TdlIkSd0DP7VbMicYUCP/vXRIdD9IfFqp98aRL/VWxEOXKa5tADYAM5hQteRgZ
+	 jT09dEkCHSBjZA1i6+1kjF86gLgK0CsJOlNGv9zUYlTCJUqzmoIYc5o4GrkyXzLhIv
+	 kwhp/5sxJevvWrmUAEkMNao5QH7TkIh1J9agQwK1t1kAdRFw58PEvv7WwRdfiUxc3N
+	 TM4eNX72kurF25Wi4J+663rZrXodsiMhzJXmfF6YjrfcAp6Lfuk7dgnrPIBU+XooCI
+	 bhuuL/Kyo7Jlw==
+Subject: Re: [PATCH net] nfc: nfcmrvl: test NCI_RUNNING in priv->flags
+From: netdev-bot+sashiko@kernel.org
+To: ahmetbilalyazicioglu@gmail.com
+Cc: netdev@vger.kernel.org, david@ixit.cz, oe-linux-nfc@lists.linux.dev,
+ kuba@kernel.org, krzk@kernel.org, johan@kernel.org, horms@kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Sun, 13 Dec 2026 21:55:16 +0000
+Message-ID: <179719891632.3136.15374864600891617661@kernel.org>
+In-Reply-To: <20261209213840.37140-1-ahmetbilalyazicioglu@gmail.com>
+References: <20261209213840.37140-1-ahmetbilalyazicioglu@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,74 +62,182 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-trace_init_iter() calls the tracer's open() callback, but neither
-ftrace_dump_one() nor kdb_ftdump() calls close(). With function_graph as
-the current tracer (or irqsoff/wakeup with display-graph), each sysrq-z
-or kdb ftdump leaks the fgraph_data and its per-cpu area allocated by
-graph_trace_open().
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Fixes: b2f974d6af9a ("tracing: Open tracer when ftrace_dump_on_oops is used")
-Signed-off-by: David Carlier <devnexen@gmail.com>
----
- kernel/trace/trace.c     | 8 ++++++++
- kernel/trace/trace.h     | 2 ++
- kernel/trace/trace_kdb.c | 2 ++
- 3 files changed, 12 insertions(+)
+Critical: 0 · High: 0 (1) · Medium: 1 (1) · Low: 0
 
-diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index 8014ac23a404..b2846fc34976 100644
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -9459,6 +9459,12 @@ void trace_init_global_iter(struct trace_iterator *iter)
- 	trace_init_iter(iter, &global_trace);
- }
- 
-+void trace_close_iter(struct trace_iterator *iter)
-+{
-+	if (iter->trace && iter->trace->close)
-+		iter->trace->close(iter);
-+}
-+
- static void ftrace_dump_one(struct trace_array *tr, enum ftrace_dump_mode dump_mode)
- {
- 	/* use static because iter can be a bit big for the stack */
-@@ -9540,6 +9546,8 @@ static void ftrace_dump_one(struct trace_array *tr, enum ftrace_dump_mode dump_m
- 	else
- 		printk(KERN_TRACE "---------------------------------\n");
- 
-+	trace_close_iter(&iter);
-+
- 	tr->trace_flags |= old_userobj;
- 
- 	tracer_tracing_enable(tr);
-diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
-index ff08474d6e79..7fb3ad859277 100644
---- a/kernel/trace/trace.h
-+++ b/kernel/trace/trace.h
-@@ -799,6 +799,8 @@ void *trace_find_next_entry_inc(struct trace_iterator *iter);
- 
- void trace_init_global_iter(struct trace_iterator *iter);
- 
-+void trace_close_iter(struct trace_iterator *iter);
-+
- void tracing_iter_reset(struct trace_iterator *iter, int cpu);
- 
- unsigned long trace_total_entries_cpu(struct trace_array *tr, int cpu);
-diff --git a/kernel/trace/trace_kdb.c b/kernel/trace/trace_kdb.c
-index b30795f34079..e135a9eaca1d 100644
---- a/kernel/trace/trace_kdb.c
-+++ b/kernel/trace/trace_kdb.c
-@@ -130,6 +130,8 @@ static int kdb_ftdump(int argc, const char **argv)
- 
- 	ftrace_dump_buf(skip_entries, cpu_file);
- 
-+	trace_close_iter(&iter);
-+
- 	tracer_tracing_enable(iter.tr);
- 
- 	kdb_trap_printk--;
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] nfcmrvl_bulk_complete() (drivers/nfc/nfcmrvl/usb.c:64) now
+  dereferences drv_data->priv as its first action on every bulk-IN…
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but:
+  nfcmrvl_resume() (drivers/nfc/nfcmrvl/usb.c:409-424) tests NCI_RUNNING…
+- [Medium] This problem wasn't introduced by this patch, but: in
+  nfcmrvl_resume() (drivers/nfc/nfcmrvl/usb.c:412-417), when…
+
+--
+
+nfc: nfcmrvl: test NCI_RUNNING in priv->flags
+
+This patch changes nfcmrvl_bulk_complete() and nfcmrvl_resume() to test
+NFCMRVL_NCI_RUNNING in drv_data->priv->flags instead of drv_data->flags.
+In drv_data->flags that bit is actually NFCMRVL_USB_BULK_RUNNING. The
+stated goal is that deferred TX URBs get played on resume after an
+earlier bulk-IN submit failure.
+
+> diff --git a/drivers/nfc/nfcmrvl/usb.c b/drivers/nfc/nfcmrvl/usb.c
+> index c9a6b59606cf2..f29fa4ba6c3f3 100644
+> --- a/drivers/nfc/nfcmrvl/usb.c
+> +++ b/drivers/nfc/nfcmrvl/usb.c
+> @@ -61,7 +61,7 @@ static void nfcmrvl_bulk_complete(struct urb *urb)
+>  	dev_dbg(&drv_data->udev->dev, "urb %p status %d count %d\n",
+>  		urb, urb->status, urb->actual_length);
+>  
+> -	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->flags))
+> +	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->priv->flags))
+>  		return;
+
+[Severity: Medium]
+Can drv_data->priv still be NULL when this runs?
+
+nfcmrvl_probe() only stores drv_data->priv after
+nfcmrvl_nci_register_dev() returns:
+
+	priv = nfcmrvl_nci_register_dev(NFCMRVL_PHY_USB, drv_data, &usb_ops,
+					&intf->dev, &config);
+	if (IS_ERR(priv))
+		return PTR_ERR(priv);
+
+	drv_data->priv = priv;
+
+By that point, nfcmrvl_nci_register_dev()->nci_register_device()->
+nfc_register_device() has already called device_add() and
+nfc_genl_device_added(). So NFC_CMD_DEV_UP can reach
+nfcmrvl_nci_open()->nfcmrvl_usb_nci_open() and submit bulk URBs with
+context drv_data while drv_data->priv is still NULL.
+
+Before this patch, the first check here only read drv_data->flags. Some
+completions returned without touching priv:
+
+  - completions with a non-zero urb->status (URB kill, bus error)
+  - completions that arrived before nfcmrvl_usb_nci_open() set
+    NFCMRVL_USB_BULK_RUNNING
+
+Now every completion dereferences priv first, in URB completion context.
+
+The commit message says:
+
+  "nfcmrvl_bulk_complete() already dereferences drv_data->priv for
+  received data"
+
+That is only true for status == 0 completions with BULK_RUNNING set.
+
+The i2c transport guards the same probe window in
+nfcmrvl_i2c_int_irq_thread_fn():
+
+	if (!drv_data->priv)
+		return IRQ_HANDLED;
+
+Would it make sense to NULL check priv here, using READ_ONCE() or
+smp_load_acquire() paired with smp_store_release() in probe? Another
+option is to only touch priv inside the !urb->status branch.
+
+>  
+>  	if (!urb->status) {
+> @@ -406,7 +406,7 @@ static int nfcmrvl_resume(struct usb_interface *intf)
+>  	if (--drv_data->suspend_count)
+>  		return 0;
+>  
+> -	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->flags))
+> +	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->priv->flags))
+>  		goto done;
+>  
+>  	if (test_bit(NFCMRVL_USB_BULK_RUNNING, &drv_data->flags)) {
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but does RX ever recover
+after the resume-time bulk-IN failure described in the commit message?
+
+In nfcmrvl_resume():
+
+	if (test_bit(NFCMRVL_USB_BULK_RUNNING, &drv_data->flags)) {
+		err = nfcmrvl_submit_bulk_urb(drv_data, GFP_NOIO);
+		if (err) {
+			clear_bit(NFCMRVL_USB_BULK_RUNNING, &drv_data->flags);
+			goto failed;
+		}
+
+usb_resume_both() ignores the error, so the interface stays bound and
+the NCI device stays open. Only nfcmrvl_usb_nci_open() sets BULK_RUNNING
+again. Neither nfcmrvl_resume() nor nfcmrvl_bulk_complete() re-arms
+bulk-IN while the bit is clear.
+
+With this patch, the next resume skips the bulk-IN block and calls
+nfcmrvl_play_deferred(). The deferred NCI commands now reach the
+controller, but nothing reads their responses or notifications. Before
+the patch the session was just as stuck, with the commands left on the
+deferred anchor.
+
+Should a later resume re-arm the bulk-IN URBs, or is a full close and
+reopen the expected way to recover?
+
+[Severity: High]
+This is a pre-existing issue, but is nfcmrvl_resume() serialized
+against nfcmrvl_usb_nci_close()?
+
+nfcmrvl_resume() tests NCI_RUNNING and BULK_RUNNING without a lock, then
+allocates and submits bulk-IN URBs. nfcmrvl_usb_nci_close() does:
+
+	cancel_work_sync(&drv_data->waker);
+
+	clear_bit(NFCMRVL_USB_BULK_RUNNING, &drv_data->flags);
+
+	nfcmrvl_usb_stop_traffic(drv_data);
+	usb_kill_anchored_urbs(&drv_data->tx_anchor);
+	err = usb_autopm_get_interface(drv_data->intf);
+
+cancel_work_sync(&drv_data->waker) does not cover a remote-wakeup resume
+from hub_event. The usb_autopm_get_interface() call that would wait for
+that resume only comes after the kill:
+
+CPU1 (remote wakeup)                 CPU2 (dev_down)
+nfcmrvl_resume()
+  test_bit(BULK_RUNNING) is true
+  nfcmrvl_submit_bulk_urb()
+    usb_alloc_urb(GFP_NOIO) sleeps
+                                     nfcmrvl_usb_nci_close()
+                                       clear_bit(BULK_RUNNING)
+                                       usb_kill_anchored_urbs(&bulk_anchor)
+    usb_anchor_urb()
+    usb_submit_urb()
+
+The bulk URB now outlives close. Suppose the interface is then unbound
+while the device is still attached (sysfs unbind or rmmod), before the
+next autosuspend kills the URB:
+
+  - .soft_unbind = 1 makes usb_unbind_interface() skip
+    usb_disable_interface()
+  - nci_unregister_device()->nci_close_device() does not call ops->close
+    because NCI_UP is already clear
+  - nfcmrvl_disconnect() frees priv, and devres frees drv_data
+
+When the URB completes later, for example via usb_hcd_flush_endpoint()
+in usb_suspend_both(), nfcmrvl_bulk_complete() reads the freed drv_data.
+With this patch it also reads drv_data->priv->flags. After rmmod, the
+completion would also run freed module text.
+
+Here the flag test in nfcmrvl_resume() is doing the job of a lock. Would
+a real lock close this window? Another option is to do the kill after
+usb_autopm_get_interface() in nfcmrvl_usb_nci_close(), so that close is
+ordered after any in-flight resume.
+
 -- 
-2.55.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209213840.37140-1-ahmetbilalyazicioglu%40gmail.com
