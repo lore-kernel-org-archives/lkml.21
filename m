@@ -1,85 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797197138;
-	b=xtlVwNOtSuxBeaCY7CVQg1tHW/nW1VXz04dzuFoEXRswy3+dAWRRuj8u7zCUoJ8rND8l
-	 fFQqXO05peZJR4jkPcoz0TfrdeaXzZgwHl4mMxbPOLds8mCijiz4MGcdbfnkFVyJrrLjd
-	 tuPdwT5N9SvF/cOTSgRmpEbtcY17di1nMhw9I7STR6C88c1f0IzlVNjTSNaHSUYKwbljr
-	 LJ5FRXH+Q8itzjxNEOUOtNMq4c4Yfz45nufxCOkE0uPELflXhZ45lLYFhrJyifT/re9/Y
-	 k74ecUarI9AJn4Fd3tKNpMFHNeKFjcXxClcrNUZ2OzJK8tmyjX65LWzhPeoMN1TNYYw==
+	t=1797197166;
+	b=tV6sT/jvnVv1rSoZoFIzccEsr4O9EheiGcTZBImaqH3v+ZGKCiKEe7BT5ETICHh3nP+t
+	 unXroTn9CMlx/oY9df+wtGShpUnuZp1OUTmT8HDTKo7YWwejI4MlFOWJjlQDMXsfyHLif
+	 4xBXYZlQt4Lr8Tokw4L4FiXTHtkH3Ic/McPMRZXHq1+0XhY5hIIcOgv+vpd/sQ7CMkwkv
+	 PRdA/ZYNvhDe23robSjiyxzokzFTMA9IwWa69P80AMBR1p1itmxWU6+NazVIFI2dRVdqm
+	 jTXHEeij+2U97Ol5KaAidt4Ygp51umUIyS8SW2Ghhk3lafBD0xWaSuGSJAnLT+270gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797197138;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bfGsk8FRCeCTljmGL9kv4cKiHWt9VDTcrsCgO2ElMdk=;
-	b=2RB11W76BknuJcKwmhczR9KfLAcxDrCsFwVWdY5pGSMfERUWSoW1bNSU97YxlTGS6Eol
-	 c5wLiYOHe5hV8uMhBoRvcNHb5FsOBjQJ4MBuLu3IhSD3Df+6h8oa7V/sBeRJPAutOH3UR
-	 EcxqjcngAUBbvw3WtFJ0gempI0sWsTvQA5JpfMQxSI/RU59LdV/MaBuulBv7YBOm4WyH8
-	 KFxKpPsiY1nz9ZtMCkr+uNvOOUeXMhEbNj7vuYaZs8xhLMgaj8UijlXzNu2UjwAV2DUmZ
-	 BlnDYylqfUcgcMiPqieuIjHH1tRNP4i8GTRl8DsegAdHV+w4aE+fcLWoG3ZZX6NnEUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797197166;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=zwGsLJOD8yqwJh9IZMvjLdd0BJ/y7dq1eGltTfANAA4=;
+	b=L4y5saQ3JTJOn/HNTbTkVY2xBemizC3RB/AewDZtQjOWxQEKXf1Kkhm+BxjvGoYGsyVs
+	 lA9MHJL53pcG2NReNIviRkhm4utrqov4ShWpWibyrRPlDDErAvW1bD0MB1erejPgeg8Ax
+	 Ib5rf0U0TGcbVzyp9Qu6Xyxk3g8O186BhRN3wZo15OyALb0tvByQz9WuzUVWyCV8abbAl
+	 rh9JskbdZ2vt4gHaDuOX2+wiFG4W85s8UsblP+MnoDV9NFLCha0SDQF29A67OBg86r7ur
+	 uKDLvDvM9wPZvyK7Hk2IPRQF1dRTx2pz3awPfaWg2zIVux/y0bbSrrPdvOUy7GoSS0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AT1YN/Uq";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TPPjKy8w;
+	arc=none smtp.remote-ip=209.85.208.172
+Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 75633606A327;
-	Sun, 13 Dec 2026 21:25:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E5F0606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 21:26:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E5F0606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AT1YN/Uq
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 95E941F00936;
-	Sun, 13 Dec 2026 21:25:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797197138;
-	bh=bfGsk8FRCeCTljmGL9kv4cKiHWt9VDTcrsCgO2ElMdk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AT1YN/Uq/QeAsfhgQLRpPiQkd/nkH13ztGvLVB8NK9y6ywUkALRfQSLtrtJsF/d1u
-	 oW0157+v+XRIx0+UC+XrzxvBaQJ0KDPIeNY3rp0+rXHGu1qBNbQQerZOodQ/u53MSC
-	 lkjGf/k/RaREd/OjxcbKIcyS5DxnUYoMNs+HS/vlGaeuli9Akk1M9flj7UOwumFP3w
-	 rzk3vkiH2/FbNmtNN6ValWAHY3qMZjJzHWYbechLkJPCSzL0OiROnilj1Ai2azLGet
-	 +yFmkgJJsX8/bVT+CLnSEC3xjyKqdBywUnPf8FDY/7ZfVSJoIsH2f0Coc82W6MM1uN
-	 o6GGi0pXvGl9w==
-Date: Sun, 13 Dec 2026 23:23:32 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
-	netdev@vger.kernel.org, Alexander Gordeev <agordeev@linux.ibm.com>,
-	Anna Schumaker <anna@kernel.org>,
-	Benjamin Coddington <bcodding@hammerspace.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Christoph Hellwig <hch@lst.de>, David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jens Axboe <axboe@kernel.dk>,
-	Jonathan Corbet <corbet@lwn.net>, Keith Busch <kbusch@kernel.org>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
-	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH v8 00/14] KEYS: Drop key_type_dead
-Message-ID: <ax8M1BdQYIepnxeh@kernel.org>
-References: <20261212225653.4053928-1-jarkko@kernel.org>
- <ax3ZG8D_fQjmP_ui@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TPPjKy8w
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b471f641e1so10976351fa.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:26:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797197164; x=1797801964; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zwGsLJOD8yqwJh9IZMvjLdd0BJ/y7dq1eGltTfANAA4=;
+        b=TPPjKy8wIvWWPIdDMS/MY2fTEQrEewHZ0S0bVBKUeT6umi1EbjICY0XgoFCndGBJYK
+         g25MaIM7Vbivm2X8iUAVazuXIBgaJ7ZPnmrYLG4zJGThY98bfiY27ZKp9gIyuJSXLPPA
+         8q7cIIfew8uku89AczFFYdBrj+qJ7oHcqAW1Lo4zHXzIkix5RHiu/qHe/VOd+GHoXRZk
+         t+nzUIz/t1bYGJgzW7Nf8Ea23oyQtcG21o1wxaxE+l7gN7cV/IM7c0mWM5agtX94SE3K
+         CP+jnLM3Z8KRaNbTQin12jd46vNNuHfL9TqO2DttU6MHqwdC5chQJvTkdi/Z6kjIwu8L
+         e6EQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797197164; x=1797801964;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zwGsLJOD8yqwJh9IZMvjLdd0BJ/y7dq1eGltTfANAA4=;
+        b=y1G5259AAqi2QF2GXCqiBUcL2TwxMDHI4iRRQpSUgH4nWECDgUk9QWWQFOncVIaBty
+         YAUXitWO5TLPf+spPBTvgdaaL8O+YyNBtwUslgoEK7wjF2FHNdtA0O/vJ5qEnAUwNCTj
+         q5l1m7vGHb9g4tKgVjlvb/DNIxPo0tGt32YUGEwoJSrAXC9/uFfbEfZIQDaPgwRRWz6O
+         vfaWK4OTXypMLhETEQ+sogGUxsnPKqlJH4r2mpC8g/529oWU01h1L8nlyXEXqMFrKmAz
+         TcbHd3IN/nbyUXnTB+EFegw12RFRFTvXZPf0La17xvLGF4cDM9eMyfOFICGN6VW5JjkP
+         Ilzw==
+X-Forwarded-Encrypted: i=1; AL+hErEtx+9oxSP3vbag8ZN50wlo+5MTc2k3FpZdpHm/b/8nqUhyi9OOYpjvm8923tWkZkkIJGjg4zpCyoiecGI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEhdFYt9aXvs0+NqM3zDdaIThPw8NavGRUALeY4WDGjTqzYX/Md
+	pexQHHgv9KUsnSwQfFlXU+EBilmsoU8jcptlFUEj8IoWIbc8/gGP94lF
+X-Gm-Gg: AZFdTZcE3y9u1Qxh8ViLZMwCFZ+FTX33++5YEwdfyuu5eXHPQ4ERYMEB/QVeE6pApSM
+	4QkOvp8VevaotCv9igr+7VxdzeEYyY+2t/u90YXdaQ4t/VlQSqnONDb9uOjiD4gml60yyk4T36G
+	BpILgCQ8zSl/zYdweJNwT3RrJfzGVCZxKTVBJ9ES2tFgHL7h4nXg6jjgVAlyyOmMpTS4V6s5aDA
+	VoANNPfWCRHIyUb9ZpopXmSs3rRRdkM7UJ4GI+JYNYjep1+DElHwvotSc3RQTmHv52nuSmUPWv7
+	65dZYqvpdJPtVJA6Ry9yZxDg3d5d9FSxelQyCSIs74UGwNuWn+ta83VB1p2vz/03ZlVjsY4HNkx
+	/BX7McbKtNe12/FVWCNdtCOm5B5S5MwY9mkpiYEO4NRlMoevsqz/ulo6YESJxbwmW0JAlzXKFAf
+	xieVhn4ROVsXMm1hi2slgc1pCEiVJgWYtOVJzYGfIqCJVqP1F6MbavA5eAxvry3M2ZZpkMoDd00
+	QLwPt9oFzSbAAPIXMfw5eZ0p8WoG7o7wn+bOiQAaDoEnDVGDgxhoRvzGjcDjmIGrz9igfZ/22Yb
+	3zm3/CgwYg3EMUwY/MldbyH8bzQwhbDgkFQ9lWeblNZl55IyEciMXmhagCHfMTO7tKnd2t2KJG2
+	e7MV3zhVprRZ/N7Lf7l24Ow0vLFfWpfQw9frorj8HodZhRX4ADIXzWs1P/iWVYvOjww==
+X-Received: by 2002:a05:6512:128b:b0:5c3:7f98:6db8 with SMTP id 2adb3069b0e04-5c5189db573mr919165e87.66.1797197163417;
+        Sun, 13 Dec 2026 13:26:03 -0800 (PST)
+Received: from BlackArch ([81.198.238.206])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51afd328dsm859589e87.63.2026.12.13.13.26.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 13:26:02 -0800 (PST)
+From: davispuh@gmail.com
+To: miklos@szeredi.hu
+Cc: fuse-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	torvalds@linux-foundation.org,
+	linux-btrfs@vger.kernel.org
+Subject: Re: [GIT PULL] fuse fixes for 7.4-rc7
+Date: Sun, 13 Dec 2026 23:25:45 +0200
+Message-ID: <20261213212553.43715-1-davispuh@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CAJfpeguQh+SULGR+6UxsTPmr2Q9R7HDjZS59xo8_0=e8mpj-UQ@mail.gmail.com>
+References: <CAJfpeguQh+SULGR+6UxsTPmr2Q9R7HDjZS59xo8_0=e8mpj-UQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,36 +101,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ax3ZG8D_fQjmP_ui@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 13, 2026 at 01:30:35AM +0200, Jarkko Sakkinen wrote:
-> On Sun, Dec 13, 2026 at 12:56:38AM +0200, Jarkko Sakkinen wrote:
-> > When an LKM unregisters a key type, the garbage collector makes multiple
-> > passes over the serial tree for collecting live keys of that type, changes
-> > their type to key_type_dead and destroy the payloads.
-> > 
-> > Let  keys and keyring restrictions pin the module that provides their key
-> > type until the garbage collector releases them. This removes the need for
-> > key_type_dead and its multi-pass teardown. The user-visible change is that
-> > rmmod fails while keys or restrictions still pin to the module.
-> > 
-> > Subsystems caching their keys need to release them before module unload.
-> > For keys that can outlive their users, move the key type into a disjoint
-> > LKM so that the keys do not pin the client module. Reviews of the
-> > individual subsystem changes would be particularly helpful.
+Hi,
+
+On Fri, 11 Dec 2026 09:31, Linus Torvalds <torvalds@linux-foundation.org> wrote:
+>
+> Now, there's one subtle reason why we might accept more than 255
+> characters: Windows.
 > 
-> I went through Sashiko issues and they are mostly. I'll update this
-> probably couple of weeks from now.
-> 
-> No need for separate review better to fix those issues first. It's
-> important this is now rebased and they are visible (and totally
-> fixable).
+> Apparently windows also has a 255 character limit, but when they did
+> their (completely broken garbage) UCS-2 thing, they made it be 255
+> UCS-2 characters.
+>
+> That's not the same thing as 255 full unicode characters, but if you
+> translate it to a sane format (ie UTF-8), it can become 765 bytes.
+>
+> Put another way: I think we at the VFS layer should limit path
+> components to that. And because 765 bytes is such an odd limit, let's
+> just make it be 1kB with the terminating zero byte.
 
-I got the issues fixed I think. Surpsingly much had happened since last
-rebase and this caused many mishaps but there were also mistakes of my
-very own. I think I'll send an update after I have cross-checked the
-issues one more time.
+Yes, please don't enforce filename limit smaller than 765 bytes.
+My use case is that I have a lot of Unicode filenames/paths on NTFS
+filesystem and I haven't been able to copy them to BTRFS filesystem due
+to `BTRFS_NAME_LEN`. This is why I have been planning on submitting a
+patch to increase it but never got to actually doing it...
+I don't remember if there also were issues with path length limit.
 
-Br, Jarkko
+PS. This is only reason why I still have this NTFS filesystem and I
+would rather copy files and delete it.
+
+Best regards,
+Dāvis Mosāns
+
