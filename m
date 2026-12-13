@@ -1,66 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797193014;
-	b=Yth8JKXqD4+1dQbuA32hgaJNipoEtTcEIrYBYa18m7X1dFIUzmx6lAjH27dFa78qAs9X
-	 YLprXqwxmVb2EtrbXAU7YcYwjAS/FVrn7cEiIkjygm24sL4ECcap4vrUbAA2udm0uNPv3
-	 D8fZd7ozc/01pdFrX8ts4XpXnMbIUtlnxFe670aABh7CFbSOVuBzWIeSpp7U58lJr/h27
-	 NcSa82Lm7V7BNvWR8L762GBcF2Zy9iKIDkIfnsG6WNnNgEt3LvZMxwoIoa0eMwgo+gdYr
-	 l5m+6hxFUBYyjv0T6/cFQiNrhugilfURg+shk6oMl2fpXVxRVbURQEAUghfhrgD8cbg==
+	b=Qd05nkxNqcd2cX0Fgd4OG7je7ejMt+qCI9mB5szZXUowDUiXnDHFwnRzuhKZ4GwZdXKX
+	 o/WPPoP/F4C9AfY3jjJDOQm0Y+xulm63fMFSUaBzCCyCtOtOFtOF4dNm8HMXqQyaF1y1A
+	 UblNp9ZPCJcgvzdVtRWaQDn/SEuJ8HJPnMbzOHuNdC2Opwnm12vxwuJbahu86A/PpdGw4
+	 hI8USgmWT3QfsuO4yeg1u2kNsegAeUOBMkL8tr/OIxKaVFgRpLeZOv8oM70fr58QAAjE3
+	 xdsUWK1aIEzT3hzQ990GYzlztPGsGdi/65lS9CxvQ7cTpGzHb3EVM7v1wxRZqBDD5UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797193014;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EbW2BGnnPHDFw5RHryi8dSolUt4032hRzsKfqgvtwCI=;
-	b=skrdjTWDGp9pm3shbWwDG25W7IedikMieUn3nbocdILsvl7BU/0/yp0dGzYIuBQr9pSm
-	 LjZbTeoZniBwVorrmeeP532rv2Pnt0VJI/Ov9sLwPJwqfV6cl34xkzW7r3cJBOabglL9E
-	 docBgR31UEVEXldRmS4o5wBi/AitRR34w8ZnQ5SwXVmbQUZ2Y4CctHrjuAGa0mzvH6155
-	 yDXOB91Zn5DZL11UDYp66V3SJSiA13wWoyfnMzTF9YPgwhyIxmrYBfpgMKQgzX0QRFilI
-	 yph9SiWjlToWs5ZTnUQVS2ycKKcGSazTWaN1MyUJJ7J3YJQMtPxqBBW+3A43WFwWeJA==
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Gm2Us4Mh18rKdIbCrpyiu8dY3Z7oQx4Gj8dIcYEy9LA=;
+	b=eqy8pi+SRur6Llu11wTMI0AX0IR3Zejpb+lQX4Dq1xLrj9X3sDhCH7s7J+liyUGlmi+F
+	 QfEP52UZL+neE9cQUVxde3tQIPoB+iU79UVcXPi//9SXImnn7x/H7Uvq74Vec7WJ7+oDY
+	 BsHnbETSDRXmNE2qL8mgcvkqYXQnnHu5iUKh+lIAoAd8TMAX1OsYI0FWLhzX8nV2LcBNY
+	 y9gmEjJvinPATh9W2HkoLM9882vmvE4OszZcMkGfIgKuvz1Edo3UmtRmYRcE68KenoEav
+	 PQssESkmpBF1Q+b7kOJ13WzUNPkUxuqawTgtaZG0QjZ0jo+DadJjN84p1Asu+AK2UpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OOJ+Lxj8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LdZD3VzM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E31E3606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 20:16:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61ACA606A33F
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 20:16:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OOJ+Lxj8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD9811F00936;
-	Sun, 13 Dec 2026 20:16:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LdZD3VzM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD96E1F01563;
+	Sun, 13 Dec 2026 20:16:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797193013;
-	bh=EbW2BGnnPHDFw5RHryi8dSolUt4032hRzsKfqgvtwCI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OOJ+Lxj8nk7r7YDjYPG4U1nk+ETC/1fmXkt5ORl4C8df4sgyXgGa/BSn2iec9YoOg
-	 tZzK9hEOAibJAMnlZZ9ZTp90Vw4ZQl0823lVP2V0P8QRFBGMAfGC0UIh2hdigu6tP0
-	 5tDPhpZgSyHeM4EfNZMkvCfAcz/DVNdvCJqyidWTuKHnuPxiqsY/DqOun9rcJYhv2q
-	 g/f/hZS+FQ9LgyI7qgbL23FxOvKZ0RwLXcQsqbWGxJVyEWhYUHg5eTiayCLOBi7R8W
-	 gEf7OWmjoppNvOboo77GgauF3lt+ZeMzq2iz7np3J66dXouzSmeb17jEQKzmZV/gnZ
-	 bPWU84R5ruq0A==
+	s=k20260515; t=1797193014;
+	bh=Gm2Us4Mh18rKdIbCrpyiu8dY3Z7oQx4Gj8dIcYEy9LA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LdZD3VzMlCByFFi0RbgmTnnbJtVsPUWMytjJ2JNqNvNuICM5hMA8vEBYp+4rnb+c9
+	 XkeQvg98WGxHiyy6FAQ5R2UF8KTVxX4XD1yUQwFVmR3EN/uDnGeX5PbYQfPpQjQ4ni
+	 i4bkS/lBsMp5K5UkohByDEz/zQNduPoBcO3wovnii1+SDlbEvbwShekVULzORjdb4z
+	 emlV+GRFr8S6D3TYaSZdHk9cq+YHzCr75WSoEvRueaq5/Byqt/jzzAo4wpVRt4UQ+0
+	 m/SYnKUGWMV6U/PxbLNma5wHKJBSNXOuSnuEQDiveAeDH7xWNW7lbx6HS4ZATNPBI1
+	 WslDgVGbuMXcQ==
+Date: Sun, 13 Dec 2026 20:16:48 +0000
 From: Will Deacon <will@kernel.org>
-To: Catalin Marinas <catalin.marinas@arm.com>,
+To: Anshuman Khandual <anshuman.khandual@arm.com>
+Cc: linux-arm-kernel@lists.infradead.org, catalin.marinas@arm.com,
+	Ryan Roberts <ryan.roberts@arm.com>,
 	Mark Rutland <mark.rutland@arm.com>,
-	Nirjhar Roy <nirjhar.roy@oss.qualcomm.com>
-Cc: kernel-team@android.com,
-	Will Deacon <will@kernel.org>,
-	Gavin Shan <gshan@redhat.com>,
-	Linu Cherian <linu.cherian@arm.com>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	ganapatrao.kulkarni@oss.qualcomm.com,
-	jonathan.cameron@oss.qualcomm.com,
-	trilok.soni@oss.qualcomm.com,
-	ashok.raj@oss.qualcomm.com
-Subject: Re: [PATCH 0/2] arm64: Add Qualcomm Oryon-104 to BBML3 allowlist
-Date: Sun, 13 Dec 2026 20:15:44 +0000
-Message-ID: <179717882111.1323724.13345929717068403775.b4-ty@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1796810195.git.nirjhar.roy@oss.qualcomm.com>
-References: <cover.1796810195.git.nirjhar.roy@oss.qualcomm.com>
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Linu Cherian <linu.cherian@arm.com>, linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org, kasan-dev@googlegroups.com
+Subject: Re: [PATCH V5 1/4] arm64/mm: Use pmdp_get() for PMD accesses
+Message-ID: <ax79MEQT5E0VDNCm@willie-the-truck>
+References: <20261117012758.3814093-1-anshuman.khandual@arm.com>
+ <20261117012758.3814093-2-anshuman.khandual@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,33 +64,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261117012758.3814093-2-anshuman.khandual@arm.com>
 
-On Wed, 09 Dec 2026 15:30:52 +0530, Nirjhar Roy wrote:
-> Qualcomm Oryon-104 implements BBML3 feature. However, Oryon-104 does not
-> advertise this support through ID_AA64MMFR2_EL1.
+On Tue, Nov 17, 2026 at 06:57:55AM +0530, Anshuman Khandual wrote:
+> Replace READ_ONCE() with pmdp_get() for PMD accesses in preparation for
+> supporting both D64 and D128 translation table formats.
 > 
-> This series adds the necessary MIDR definitions for Oryon-104 and adds it
-> to the BBML3 allowlist used in the C1000 data center SoC.
+> READ_ONCE() cannot currently be used for 128-bit page table entries on
+> arm64 because it does not provide the required 128-bit single-copy
+> atomicity, causing builds to fail for accesses wider than 64 bits.
 > 
-> Nirjhar Roy (2):
->   arm64: cputype: Add Qualcomm Oryon-104 definitions
->   arm64: cpufeature: add Qualcomm Oryon-104 to BBML3 allowlist
-> 
-> [...]
+> Although LDP/STP provide the required atomicity when FEAT_LSE is
+> available (as required by FEAT_D128), extending READ_ONCE() to support
+> 128-bit accesses is undesirable. READ_ONCE() is a general-purpose API,
+> so doing so could encourage other 128-bit users that would either fail
+> to build in configurations without D128 support or, if D128 becomes a
+> runtime option, silently permit tearing on systems without the required
+> hardware support.
 
-Applied to arm64 (for-next/cpufeature), thanks!
+I'm not entirely sure I buy this argument. How is it different from a
+32-bit architecture without single-copy-atomic 64-bit access doing a
+READ_ONCE() on a 64-bit scalar? It sounds pretty similar to me, and we
+allow that so why should this be any different?
 
-[1/2] arm64: cputype: Add Qualcomm Oryon-104 definitions
-      https://git.kernel.org/arm64/c/6f3e066b9058
-[2/2] arm64: cpufeature: add Qualcomm Oryon-104 to BBML3 allowlist
-      https://git.kernel.org/arm64/c/55e408b64cb4
+In fact, why not have architectures opt-in to 128-bit atomics? You'll
+need to do some homework to figure out what the set of atomics looks
+like, but we already have cmpxchg128 so that's a start. If an
+architecture supports cmpxchg128, that's a pretty good hint that you
+probably want READ_ONCE() to work (i.e. not fail to build). You could
+even help s390 out by removing READ_ONCE_ALIGNED_128().
 
-Cheers,
--- 
+Making this all specific to page-tables seems to miss opportunities to
+use larger atomics for other purposes which, frankly, is a lot more
+interesting than wasting more memory on page-tables right now.
+
 Will
-
-https://fixes.arm64.dev
-https://next.arm64.dev
-https://will.arm64.dev
