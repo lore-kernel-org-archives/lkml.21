@@ -1,78 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797194739;
-	b=lg7BlJH5wJsPISCXTegEKGs+Oela+uJ7/RmIPF+pYyj8TIdDl9WUymNWFpVx9+9ulioB
-	 byB8vkAlVvJE8iwtOWk7iquskTUcaYE9jn2VzXES/BsBKKJL3FLTLEl2NsDJbtS0t+wVx
-	 1Iy6ALI+tkByjwFd2sRAzY9h4Wu8s3dEeqy3nSMdY23PNCrjhf45CDiTcvXyDuyWKr6WV
-	 zylxk1AqUL7RfAyQ4URNq3UB0EjuT7/pc+4MziAzlfEewFMDiwdweOwtqG8GMlFxJddgx
-	 M8ySudPTcMl69un/V03Hfyu/zA+ST+BdyYDqTZm8WnkdKl/H0ld/Gt4Fc+pZjKLEvvQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797194739;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MV+2ycfpVmTvgnFGtcJK3R3tj17HTijWbJL6Zhxm0j0=;
-	b=KAfLvCdwCrXxAy9pdMUWkSdX7rYwvl1lpA3EnoUjPGwgm9kj7tjndWcwrGBkW4PIcnOJ
-	 VvouDHBYSXPbFxVGRC4YgN5cEr/UPIyU/3xXeggSQCXmcK75jC97Um8gAX9ddKtzNXC0l
-	 NYu5CyTRogLMILYHr1xLHpBFTybHfc3UTIzSuT9BBaXGlbwfnO3GQlWKYBQeYAFsaUgCj
-	 7ftj2Yz7fgYtBrchWpCvUobOP+xU+XeZkcZxoSvcbrlYhy9nHmzWs5CbDX524qZgME60K
-	 4P4V8HJghJT3yejhKpm5qpGrR1qKGeF9I+7ChiFJrAfwICkhI8hoieMVfxtv/oXPicQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UffjysL3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797195186;
+	b=iMJ+kY0yVieJehlrwjIVOCRzH6uTlG7lgBeYa2a26xaB2Dk6SHQCwTU6WUbBHC3fXNX5
+	 iWG9oLV00SUZDxjlC91bBl8oGVmAaSxzWPxtOHDNKST8kSy9AUB9dm3v+jYFh6A1KpToD
+	 TuBCvhTTi1Uud9uzg9laGgGic0sVrKfCag6+/Av8XF1HJFtfEkmbDAx7VwGGAc5QmMDBV
+	 9fTL0seK3gxZU3BRU3xQHB5SklB/RKKuh3/I9TVHP1bIVQ91MStBg3Rsmu9T9Exk+AkNB
+	 29kFJqQG4qTHax/H154ZGB8RdHvPa0TZcopB0mZ1aUTZGwryOvwaCnhmg5nRpx6VvQA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797195186;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=o7gfv/cuefMeOhVLlor5Bt35MX8OViJPt4ZGrSYNgxw=;
+	b=E0t9JsGf46EGOrQOtfdmtliJaHujPwRSGNQ4+ieMNNu11RRPEChyFhw9MU4oXJY7XrLm
+	 JC14h/34Tnvj0R528Ce+6yoraPKWwjmC5KgyKkqX644Qu11aDVauj7yGsHdLW7hLKP+66
+	 caLwVm6sD3jG24/cSdExgICBH6H/llA3XXoshD3d0pChMO0BqhdH2yFRxkbhRsTn5xqwB
+	 fG7eAowzPP2HJ65m3aUrSNRPlHUNXGNL91YwFaxKCy0tUx4NSbixcnsaH5N1YZAe3nrhS
+	 u8TfwIfbxHN1Yc+wY5zshiUu8c+Q8Y3fmw4/7gO2o1ezMn2HEFPU3I4p/1gc9YszPNQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJl4ELiH;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBE8A606A681
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 20:45:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D58606A31D;
+	Sun, 13 Dec 2026 20:53:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UffjysL3
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797194739;
-	b=erxZFmfSRxZtZ45XUp1+HVpxmqFEvrbHt2pGfJdrCxzM1M9xXUP5ERufbZCY6r/eBKwP
-	 A1haokv2aXYN3TD24GNJb38Yfl9UeVkD0SDFg+O0pZY8xvQ+hzWLd9CkMUP7IwQ81aC1j
-	 P3VPEAqacjoqVYFdbjpKw0tKCXeprX8f6wmIv8EUqm1zLWx7/GmzbwwK3alRuVVqJ1Q6h
-	 YqgUZ/0alMaTH6JWWOCsA/Nx3c2o8HjMVA1xmb0Xs9hnU7qF170mD3btyJeNGCP5SNIIg
-	 FL/zjrYmTD+WXa/DocCiOv43AtMVjdHjEdnym8B6SFU7X1BkMkZOSi384vGP3jpMzOw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797194739;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MV+2ycfpVmTvgnFGtcJK3R3tj17HTijWbJL6Zhxm0j0=;
-	b=RTTR+A0dqNvTZotXWQgYO13VYq2aO7oKgLfUSYL0vBdfgpZ3GquoNrbEWRT1DQLT7jXG
-	 zFJ/AgwpRU1jZF6iQ3iBGEHjsybf69DVdMXJkFGblgjV6P719n3mC/6rabgQrVLRZP4L/
-	 UiqS7qD6Bf8dcK1W+pMGFw4dTDk/WgQcCuq8Ba9ojID0tRBljc+JcV67ZTC3xsGUhxyeD
-	 W8gsRrTCy5Wcu3zQbm5Otc2BLg1iIgWsNRmH78yLKi1Pmglm/2XXjVZfnRfd7TdIyLyDc
-	 haVNN61hEbtvtpZkrVE+auDpFKqaQMUdLK8aOeS6mm5ijGS3P6i/eEOZPEzGoCI9trA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 719F31F01566;
-	Sun, 13 Dec 2026 20:45:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJl4ELiH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAF071F00936;
+	Sun, 13 Dec 2026 20:53:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797194739;
-	bh=MV+2ycfpVmTvgnFGtcJK3R3tj17HTijWbJL6Zhxm0j0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=UffjysL3EOcSt3QKt9t0+lWkfJWDxf4D2k8icL5WsI1CAss1/E5Q5xXXjUV/2XAZP
-	 /SvmY+QVnzl3uw6EVMn4RdabNmj84lwcQumIEXNHlVWg0fWWJKEoIpeY2InEJY9vG3
-	 KwrpB5PcrBXgNeGQ4mNaOpICYVb+TpQB3ehiJ22+YrM14HKr38axUXHBwjT1OQu6eA
-	 i/uttD7TgEu4kagE1J0sK3qydK4eMzyilQn3vh00VodC0wNF8G6/oZotO9yFGuH5by
-	 QJBioUL4HhJ9tWVl7VyBeor0dUrxx5IPJYkugrWIvHA0QtSPa72kxhlnHJhTAJ01b0
-	 R0ed+K0Mpeyuw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id F0949536C6;
-	Sun, 13 Dec 2026 20:45:37 +0000 (UTC)
-From: Hugo Sales via B4 Relay <devnull+hugo.hsal.es@kernel.org>
-Date: Sun, 13 Dec 2026 20:45:38 +0000
-Subject: [PATCH 4/9] drm/probe-helper: Use drm_connector_for_each_mode()
+	s=k20260515; t=1797195186;
+	bh=o7gfv/cuefMeOhVLlor5Bt35MX8OViJPt4ZGrSYNgxw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bJl4ELiHforvP0/JJsnFWwx5HnRxe33GC9sRQZH+MQxQTGwbOmcsPddo/4HF0q+wM
+	 KE+W3lJqTm6/PzaBhHkfwE5Sm8mIXTfAXnAFcknw7nt12HOKYXPB6jGzhFtS15a6Yy
+	 qULeBLKht2NUdoFtCxnYbZOOHMfRFzUOL/g0sAb/TI19O+M23Wk+Q9Vjtzshgu9V1X
+	 Crc2o2MIEFSUyJw8tr5QPu2mCUb0ZL3rSH3b9OMu+cSVEiv3BO4LLUE5+716iGFzpv
+	 ujz2sMseoVaxy74pqiOVkVChopNchgMaX4WzaZ6e84Ib3ygmTzRe4mNkH4lZJ+i/mP
+	 6mEj/KxcgNDmw==
+Date: Sun, 13 Dec 2026 13:53:00 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: Paul Walmsley <pjw@kernel.org>
+Cc: wang.yechao255@zte.com.cn, linux-acpi@vger.kernel.org,
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
+	zhanjie9@hisilicon.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
+	rafael@kernel.org, viresh.kumar@linaro.org, zhenglifeng1@huawei.com,
+	pierre.gondois@arm.com, palmer@dabbelt.com, lenb@kernel.org
+Subject: Re: [PATCH] ACPI: RISC-V: Fix false warning in cppc_read_ffh() for
+ same-CPU reads
+Message-ID: <20261213205300.GA3779338@ax162>
+References: <20260609192856874Y8AaPpKL5TnmbgiWI8DI3@zte.com.cn>
+ <b73841de-e818-a783-ac03-ed80feaf0903@kernel.org>
+ <20261201205809.GA1860806@ax162>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,90 +62,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-drm-connector-modes-lockdep-v1-4-3d30b2915dfa@hsal.es>
-References: <20261213-drm-connector-modes-lockdep-v1-0-3d30b2915dfa@hsal.es>
-In-Reply-To: <20261213-drm-connector-modes-lockdep-v1-0-3d30b2915dfa@hsal.es>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Jani Nikula <jani.nikula@linux.intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>, 
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
- Tvrtko Ursulin <tursulin@ursulin.net>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
- =?utf-8?q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>, 
- Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
- Kyungmin Park <kyungmin.park@samsung.com>, 
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Yannick Fertre <yannick.fertre@foss.st.com>, 
- Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>, 
- Philippe Cornu <philippe.cornu@foss.st.com>, 
- Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
- Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org, 
- Hugo Sales <hugo@hsal.es>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1743; i=hugo@hsal.es;
- h=from:subject:message-id;
- bh=t87GylkbAqZlesZHPdVGzZILaXlsLS6brSOEdkKxOqM=;
- b=owJ4nJvAy8zAJVbLU7f+5A3TBYyn1ZIYsuWZ30vuqNf92nNQ+/NqpsM2zK0HbIs1kiq//2Btj
- rHMuVrAdqejlIVBjItBVkyRRfeGJwPLxMkzc4qeL4GZw8oEMoSBi1MAJhKsw/A/hvnJ8iO+JW79
- PmIPElnVjKs0pGqMD+jOX+xVG1Vt/H8Cw/9UvcawGxNLAq4meHj9+HEy9ZWcaPBTzxuveyt3Cc+
- uK+QGACz8R84=
-X-Developer-Key: i=hugo@hsal.es; a=openpgp;
- fpr=193D095149CF7E8737B39064D912B0DB205A91C1
-X-Endpoint-Received: by B4 Relay for hugo@hsal.es/default with auth_id=1417
-X-Original-From: Hugo Sales <hugo@hsal.es>
-Reply-To: hugo@hsal.es
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201205809.GA1860806@ax162>
 
-From: Hugo Sales <hugo@hsal.es>
+Hi Paul,
 
-drm_helper_probe_single_connector_modes() and
-__drm_helper_update_and_validate() run under mode_config.mutex. Walk
-connector->modes with drm_connector_for_each_mode() so lockdep checks
-it, not only the WARN_ON() at the start of the probe
+On Tue, Dec 01, 2026 at 01:58:09PM -0700, Nathan Chancellor wrote:
+> On Mon, Nov 30, 2026 at 06:18:16PM -0700, Paul Walmsley wrote:
+> > On Tue, 9 Jun 2026, wang.yechao255@zte.com.cn wrote:
+> > 
+> > > Commit 997c021abc6e ("cpufreq: CPPC: Update FIE arch_freq_scale in
+> > > ticks for non-PCC regs") changed the CPPC Frequency Invariance Engine
+> > > to read AMU counters directly from the scheduler tick for non-PCC
+> > > register spaces (like FFH), instead of deferring to a kthread. This
+> > > means cppc_read_ffh() is now called with IRQs disabled from the tick
+> > > handler, triggering the warning.
+> > > 
+> > > This is the same fix as commit df6e4ab654dc ("arm64: topology: Fix
+> > > false warning in counters_read_on_cpu() for same-CPU reads").
+> > > 
+> > > Fixes: 997c021abc6e ("cpufreq: CPPC: Update FIE arch_freq_scale in ticks for non-PCC regs")
+> > > Signed-off-by: Wang Yechao <wang.yechao255@zte.com.cn>
+> > 
+> > Thanks, queued for v7.4-rc.
+> 
+> This patch breaks the -Werror clang build in -next with:
+> 
+>   drivers/acpi/riscv/cppc.c:112:8: error: variable 'ret' is used uninitialized whenever 'if' condition is false [-Werror,-Wsometimes-uninitialized]
+>     112 |                         if (WARN_ON_ONCE(cpu != smp_processor_id()))
+>         |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+>   include/asm-generic/bug.h:119:33: note: expanded from macro 'WARN_ON_ONCE'
+>     119 | #define WARN_ON_ONCE(condition) ({                                      \
+>         |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+>     120 |         int __ret_warn_on = !!(condition);                              \
+>         |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+>     121 |         if (unlikely(__ret_warn_on))                                    \
+>         |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+>     122 |                 __WARN_FLAGS(#condition,                                \
+>         |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+>     123 |                              BUGFLAG_ONCE |                             \
+>         |                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+>     124 |                              BUGFLAG_TAINT(TAINT_WARN));                \
+>         |                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+>     125 |         unlikely(__ret_warn_on);                                        \
+>         |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+>     126 | })
+>         | ~~
+>   drivers/acpi/riscv/cppc.c:120:7: note: uninitialized use occurs here
+>     120 |                 if (ret)
+>         |                     ^~~
+>   drivers/acpi/riscv/cppc.c:112:4: note: remove the 'if' if its condition is always true
+>     112 |                         if (WARN_ON_ONCE(cpu != smp_processor_id()))
+>         |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+>     113 |                                 return -EPERM;
+>   drivers/acpi/riscv/cppc.c:100:9: note: initialize the variable 'ret' to silence this warning
+>     100 |         int ret;
+>         |                ^
+>         |                 = 0
+>   1 error generated.
+> 
+> Seems legitimate?
 
-Signed-off-by: Hugo Sales <hugo@hsal.es>
----
- drivers/gpu/drm/drm_probe_helper.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Ping? I am still seeing this build breakage in -next. Would you prefer a
+separate patch or can you just fold in the following diff, which is Wang
+Yechao's diff applied against current riscv-fixes? I figured since it is
+marked for stable, it would better for this to be addressed within the
+patch than having two separate patches that need to backported together.
 
-diff --git a/drivers/gpu/drm/drm_probe_helper.c b/drivers/gpu/drm/drm_probe_helper.c
-index 856b40fdaac4..65c8b1db9dcc 100644
---- a/drivers/gpu/drm/drm_probe_helper.c
-+++ b/drivers/gpu/drm/drm_probe_helper.c
-@@ -460,7 +460,7 @@ static int __drm_helper_update_and_validate(struct drm_connector *connector,
- 	if (connector->stereo_allowed)
- 		mode_flags |= DRM_MODE_FLAG_3D_MASK;
+diff --git a/drivers/acpi/riscv/cppc.c b/drivers/acpi/riscv/cppc.c
+index 358efde5b293..f33724c1bb76 100644
+--- a/drivers/acpi/riscv/cppc.c
++++ b/drivers/acpi/riscv/cppc.c
+@@ -115,10 +115,10 @@ int cpc_read_ffh(int cpu, struct cpc_reg *reg, u64 *val)
+ 			sbi_cppc_read(&data);
+ 		} else {
+ 			ret = smp_call_function_single(cpu, sbi_cppc_read, &data, 1);
++			if (ret)
++				return ret;
+ 		}
  
--	list_for_each_entry(mode, &connector->modes, head) {
-+	drm_connector_for_each_mode(mode, connector) {
- 		if (mode->status != MODE_OK)
- 			continue;
+-		if (ret)
+-			return ret;
+ 		if (data.ret.error)
+ 			return sbi_err_map_linux_errno(data.ret.error);
  
-@@ -582,7 +582,7 @@ int drm_helper_probe_single_connector_modes(struct drm_connector *connector,
- 		WARN_ON(ret < 0);
+@@ -135,10 +135,10 @@ int cpc_read_ffh(int cpu, struct cpc_reg *reg, u64 *val)
+ 			cppc_ffh_csr_read(&data);
+ 		} else {
+ 			ret = smp_call_function_single(cpu, cppc_ffh_csr_read, &data, 1);
++			if (ret)
++				return ret;
+ 		}
  
- 	/* set all old modes to the stale state */
--	list_for_each_entry(mode, &connector->modes, head)
-+	drm_connector_for_each_mode(mode, connector)
- 		mode->status = MODE_STALE;
+-		if (ret)
+-			return ret;
+ 		if (data.ret.error)
+ 			return data.ret.error;
  
- 	old_status = connector->status;
-@@ -714,7 +714,7 @@ int drm_helper_probe_single_connector_modes(struct drm_connector *connector,
- 	drm_dbg_kms(dev, "[CONNECTOR:%d:%s] probed modes:\n",
- 		    connector->base.id, connector->name);
- 
--	list_for_each_entry(mode, &connector->modes, head) {
-+	drm_connector_for_each_mode(mode, connector) {
- 		drm_mode_set_crtcinfo(mode, CRTC_INTERLACE_HALVE_V);
- 		drm_dbg_kms(dev, "Probed mode: " DRM_MODE_FMT "\n",
- 			    DRM_MODE_ARG(mode));
-
 -- 
-2.56.0
-
-
+Cheers,
+Nathan
