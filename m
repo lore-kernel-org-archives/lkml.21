@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150901;
-	b=Q3wN81FckZ6dlbLyoOlZ774tJ6OY8cxGSASsLpERK7W+rJOPAf82RxqP5PUKcKtVT+Vs
-	 ymEPbY0FTsVcumr7XHUz+AOeVsLTCwlP+O47XjYFDEarr6ahymDT6wVWdtI3zp7oL8GJM
-	 A2q5/XzFVGJVlipp9kHwx8M1pmx8i7L5ZK21ZkTpE9SpHBgyZHdNOZZztP2CZArt6QdHR
-	 eBEzikZyklXlXQz2BHGENglb6DJ1mFdjoTIxU209CtXo7+tjben643KYPrsIBVyJR5fL0
-	 xWmIjzDpVNqkhXWjXntCC+/2JOGZMTLzOvvfAzWKA6nNEoTQcBOLVOsRPl7x17On7Fg==
+	t=1797150903;
+	b=XJJaLtW+4oypOy6Nfh0fubqqNPOavI+j/ksRMS3dpYPYmkST7f82H+rihqtZxB9GjKZ4
+	 cwvaRe0hp40FIpArr7ar5Ejjd8sv36S4os2M5m/DQYP6nHGUv/CGNvR0OItrQtNni5PSe
+	 92WfSPfnWjrqao2HEuHPQE1ykrLnyPGAhwQyQXmc5fQdKJQMpjzi/MrsytQNsvbZ+tP8m
+	 3Bsa17LCh3NeK26/WA6IUbLtx1Dwy8rixSaUGt4FwNZqBzcuBQCglkJcwzKSITQEbkjLK
+	 Yoc9u3oDX0W5vtgY5sB2Op2fnhE4g6zVMDvVKyzV+3gzDFqLujAXKdNnvt39QiZLMPA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150903;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ss0Im4potHEay+3ma8nzMF/bm6o5YN20wB13ebSrE4g=;
-	b=kt/cpP06i8It0Xuj5R9brY4XFC9IDaDmcDdm1sYbgJnIcUKDJvclNw7jtk6xnQn7GJC+
-	 gu5SvndkXgSqfL4wQY9r8clIclMjfbdsuQY+8hUqaoOD3mPzCzbmmUbh5IQxZcsAqcS7U
-	 a/sZ5lvYOJrW0np+M8pjNxNgv0zy8r1e26XHNdEhcZApX8FNI/CzNqEIXQBlGqtREjW/+
-	 qMRG75bgMUyWQibGHV19+kMtnUtAj9Ahyrx1VVqJQlgXNVVU2yyvmzdiXV1nfVilPB8Qt
-	 dqyeMd1WaMAD1ucYcVYXITk5CEwwP9IjFb9hINPHEXvLt4I40G6y01zZeTiXI7f+GhA==
+	bh=bhDljhgl2u3p9Lr0eOQLe+jgA2wNbJA7NfwvVlTp1G0=;
+	b=GB1ATv5Qq1SqYMe/tL/8sTsb1ckRKJ8do02uNGUmSARiQzSD0TYGDmltcYpyWElqpk0o
+	 78bR0JQiAk314zjcck0bTHW4p1LCOCka264tr3t2yeYzPctI2AxtnTR4wQ2tgi50lDl4g
+	 LTr5nclmZkteLQY/43sGvyDsVL/CVwZWimjwnh1c4Akcrbds5uC5pn2in9itZ8QzOaEPj
+	 3ld/9kA9pwqDk/NkkT/9S1rsl5IKluXLQ8q2p7JEJ2sY5iWilEMog9vmnuTgbg/66QtLE
+	 X3qWvhlpGPoe29mc1yNG45Js55R7hp0MSoUQHO7hBtVi3sdQQzP53M6KLO1iCwDtt5Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EWw3mvip;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9ayFOKC;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47D9A607E1EC;
-	Sun, 13 Dec 2026 08:35:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35890606B310;
+	Sun, 13 Dec 2026 08:35:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EWw3mvip
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9ayFOKC
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150901;
-	b=j43OUtmU5+yV1wyWfGaiIoXxGMuBhC1uythBY3TVizbaK5Us82FrqtqcGNlMvS7RSQFU
-	 vXNSko5JGAoL8f4F/zrc1ePcuQIkzJ+xHD8TrZpBVxdhVyzG++WdGlFvaFKnCoIVHI8G0
-	 uvTtjkyejrIILu3ZEtaoFpUCnUxdMHzx7TN7LNW4mummB+WY40f9lggULyvyaFJUgOB2T
-	 c8YFsetR0n9QEFWssCI8bwWbWQqyqsawoUcraoM0UhRYVTfvCNVXGr1TDC3PjZ/G7TJdp
-	 9aPSJYkVEA78seSHA++/UPvDE03ur5208CV8qkwZGH1QI9MmvcwNt8XYbLuwXWEJCig==
+	t=1797150903;
+	b=I6xY0Zg6WZRx0PaWEQMuO3hWLa7Wvk9wlhcxL2dRkR2VtKLfxfnfZZ8hsC5v2o9T1MIp
+	 7plfdxs4BQz78acsJt/JL2Sd+pdBu9Nq76UUo7gRjbjFzHNAHDJBD31k+uFu7dI2w54j4
+	 5zEISI0CmHLN9baaUyjUgpyADk0jjC7b+gClmL5/3WQg4bT9+bOYatzw/nXxD6HrJXpnW
+	 f/YHb+33RqmK8ckORyfQcXHHRd+k4KnQGAV0ApXRJLnXa2ZrPnByS5qr7cIPcN6h/+d4j
+	 f9/dtOMk5go3RY2yhZsretajyGizmq0qszR0UyCewhxJCjrKBc7nLseDfHOauWalzMQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150901;
+	c=relaxed/relaxed; t=1797150903;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ss0Im4potHEay+3ma8nzMF/bm6o5YN20wB13ebSrE4g=;
-	b=j7CNjUKWo1Noy3aqB/P/5H1dgRe3MfBm/kUv4AQM1VZyFCV5oR0YObUeF0A62nqCVaXX
-	 J18fw6w7a6zW0jvTuZwbk/HLKIOp4nYFkzIUuJyheDz8Fh2+hkVqqiQZJS1Kxp7E7Wyvh
-	 2zT3rFa6D60rolIR6RCXIBAqLL5FmpT5p5CJl+W2VwMalpGan9h3wykAOa3kYBS1sgoq+
-	 Eptm1vLtT6Sana10z2/cK7hIovMrHanJCP8BHyCziiW1GdnWU//ccOJMyhIW2M/++BjDI
-	 i2/uNIbYpkmjYhjqVfDxnaMsDOSAzCJkMpexE0peZKY61iIO2wohKbShgK/8yv3DvXg==
+	bh=bhDljhgl2u3p9Lr0eOQLe+jgA2wNbJA7NfwvVlTp1G0=;
+	b=fyB5vO1qkeEgq/Y9vY9XAtKmdUoy2t6bgSwdf1WrVuk2WEK+lFOsMTGV/9AEVA/vyPZk
+	 Fye1XjM/V+jinvzr2aFpRYWeuL7U27Teh1dvXp0idNRFSVmVq7Ta5/d0dFMKDzI78u7JX
+	 yjHXGvJNZtI2mEVVUJKnGsMxyabs8nArD/vaPISfBVsfixrFPyYw4AvYE3jqZ2f1q2jst
+	 d680sXyRunptgXzSpC7i3tB0zCldvXWXVyB9FvfywK5UWFnKFlk1odakR9ye6pEl8jupQ
+	 i+nRZJOp7dbQmKBEVsExGrNyOXEC0bHVBoyub4SgnrK+BY6g5i+MAKxcWREHNlsGGBg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 19AF41F01D63;
-	Sun, 13 Dec 2026 08:34:48 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 630311F01571;
+	Sun, 13 Dec 2026 08:34:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150900;
-	bh=Ss0Im4potHEay+3ma8nzMF/bm6o5YN20wB13ebSrE4g=;
+	s=k20260515; t=1797150903;
+	bh=bhDljhgl2u3p9Lr0eOQLe+jgA2wNbJA7NfwvVlTp1G0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=EWw3mvipydwW7ufM/2d+N73EtkwWSfNcqELu03A81BBjqIt4c7dngZRaWj0hpG3rK
-	 ogxso43EEEC0y+y4B9ZTGk6E2TmuuCPXVtQT7BLtMoCWtwi8fMjyYfQsOC9l1pOOfn
-	 Jzqa+NLX0QR+qKtQWEEbN5+5cquexIFT4C160zmfNs3AREUXXkYSgos6M1q2he1jqo
-	 ofvzwQ/z4kJQQZVSMiUO9cTPEIDE/aYUXz4+uaf3p01XjpTaNE28QTDs0+5TSbV1w9
-	 pt+mzWKRyh+wGcyicP3NQa+5IA0Rl2bPgkxKoA+birkdL3Vm2t9T1MFFASqnU4KH2m
-	 dRWosFvWWrSMQ==
+	b=C9ayFOKCSHJxNOSj/JK3wn9idY28fBho/PCpgRJrYytu1Wry/7EjXUXZ+lhN+qqDs
+	 YbWvf+t1KVN/RwVsbJAW1CcbJp5dff4tcyLyBZir7JqP7qlOcL9pohW8+jFIghwxqe
+	 ihDxG4aCH0RXltboT46eDqqQKOkI+pSmzkRetZO74I0siYkJ+P70a2Vq/x2poYO3wF
+	 Rew0O0MZiSHo0lI886sGVFS8BBKfUeU6v73IMQI6DZFx+L5LSP4BIoxClNEDEED02e
+	 F2z/y0Vms1M4YXZ0Xm/zlG9Vf1D7thvGZbSXXowVBzVVdu9TQ8eREZa7cRHVtKZTGb
+	 w3/y3rl38EOiw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9B90F533AD;
-	Sun, 13 Dec 2026 08:34:47 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E71C2533CF;
+	Sun, 13 Dec 2026 08:34:55 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:50 +0530
-Subject: [PATCH 06/11] ASoC: mediatek: mt8192: Allow a private regmap
+Date: Sun, 13 Dec 2026 14:04:57 +0530
+Subject: [PATCH 5/6] soc: mediatek: Add the MT6983 MCUPM timesync
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,27 +83,28 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-audio-v1-6-686258d9d0d8@yahoo.com>
-References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
-In-Reply-To: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+Message-Id: <20261213-aries-scp-v1-5-c971ecd4f07f@yahoo.com>
+References: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
+In-Reply-To: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
+To: Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Jiaxin Yu <jiaxin.yu@mediatek.com>, Shane Chien <shane.chien@mediatek.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
+ Jjian Zhou <Jjian.Zhou@mediatek.com>, Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150884; l=3748;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150893; l=6888;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=b3akyuJ1nSinxKNLHERpsA3EmTH5QpHTEWLwWfuepkE=;
- b=RaYnkIFXWfm+ER1W4hjUR/g4/AtvnQnTGgjmKXOPPpRCXvieXcfcWkKq8AqLahsQqtaT5qBM1
- wF7KxOAjBP2DUG5J4olPh7P8uEKuzxZ06IWS4PBmbEn3FBcIn6wbe2b
+ bh=wuzPtesZ1MXXn+Wg4WokHCt3HLYzq7FoT8sx7H+nBRM=;
+ b=4puuNeHSUbSZCG9l4fwkyk4LTsbF9vNWmlv1ORZNE0VfBDfNUP+H2/h1GjHvWrle/KUGRWX8d
+ R7MejGBdxEvDxFvob3sKtpXGyRNO7TY4NC/qnkI/FaJFpgtMLlhyQ0W
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -114,101 +115,212 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The AFE shares the syscon regmap of its parent audsys node, and attaches
-its register cache to it. On MT6983 the audsys clock gates live in the
-same register space and are written through that regmap: with the cache
-in cache only mode while the AFE is suspended, the gate writes done
-while resuming are swallowed.
+The firmware of the CPU power management microcontroller (MCUPM) of the
+MT6983 (Dimensity 9000) uses a reference of the kernel timer to
+initialize CPU idle support and synchronize its timestamps.
 
-Allow the AFE to map the registers and create its own MMIO regmap
-instead.
+Publish the reference in the shared SRAM before the PSCI CPU idle
+initcall.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- sound/soc/mediatek/mt8192/mt8192-afe-common.h |  2 ++
- sound/soc/mediatek/mt8192/mt8192-afe-pcm.c    | 42 ++++++++++++++++++++++-----
- 2 files changed, 37 insertions(+), 7 deletions(-)
+ MAINTAINERS                               |  10 +++
+ drivers/soc/mediatek/Kconfig              |   9 ++
+ drivers/soc/mediatek/Makefile             |   1 +
+ drivers/soc/mediatek/mtk-mcupm-timesync.c | 132 ++++++++++++++++++++++++++++++
+ 4 files changed, 152 insertions(+)
 
-diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-common.h b/sound/soc/mediatek/mt8192/mt8192-afe-common.h
-index cb22de200276..c9ef63e25d16 100644
---- a/sound/soc/mediatek/mt8192/mt8192-afe-common.h
-+++ b/sound/soc/mediatek/mt8192/mt8192-afe-common.h
-@@ -133,12 +133,14 @@ struct clk;
-  * @max_register: highest AFE register
-  * @has_audiosys_reset: the AFE has an "audiosys" reset
-  * @has_infra_dcm: the bus DCM of the AFE is controlled in infracfg
-+ * @own_regmap: the AFE has its own MMIO regmap, not the one of its parent
-  */
- struct mt8192_afe_data {
- 	unsigned int memif_enable_reg;
- 	unsigned int max_register;
- 	bool has_audiosys_reset;
- 	bool has_infra_dcm;
-+	bool own_regmap;
- };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index a6474e59d1e5..66693527f57c 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -17488,6 +17488,16 @@ L:	netdev@vger.kernel.org
+ S:	Supported
+ F:	drivers/net/wwan/t7xx/
  
- struct mt8192_afe_private {
-diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-index ca955a02005b..042499929322 100644
---- a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-+++ b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-@@ -2168,6 +2168,11 @@ static const struct mt8192_afe_data mt8192_afe_data = {
- 	.has_infra_dcm = true,
- };
++MEDIATEK TINYSYS SCP DRIVER
++M:	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
++L:	linux-mediatek@lists.infradead.org (moderated for non-subscribers)
++S:	Maintained
++F:	Documentation/devicetree/bindings/soc/mediatek/mediatek,mt6983-mcupm-timesync.yaml
++F:	Documentation/devicetree/bindings/soc/mediatek/mediatek,tinysys-scp.yaml
++F:	drivers/soc/mediatek/mtk-mcupm-timesync.c
++F:	drivers/soc/mediatek/mtk-tinysys-scp.c
++F:	include/linux/soc/mediatek/mtk-tinysys-scp.h
++
+ MEDIATEK USB3 DRD IP DRIVER
+ M:	Chunfeng Yun <chunfeng.yun@mediatek.com>
+ L:	linux-usb@vger.kernel.org
+diff --git a/drivers/soc/mediatek/Kconfig b/drivers/soc/mediatek/Kconfig
+index 152f2fb65b8d..645c1e66bd49 100644
+--- a/drivers/soc/mediatek/Kconfig
++++ b/drivers/soc/mediatek/Kconfig
+@@ -56,6 +56,15 @@ config MTK_INFRACFG
+ 	  INFRACFG controller contains various infrastructure registers not
+ 	  directly associated to any device.
  
-+static void mt8192_afe_iounmap(void *base)
++config MTK_MCUPM_TIMESYNC
++	bool "MediaTek MCUPM timer synchronization"
++	depends on ARM64 && ARM_ARCH_TIMER
++	help
++	  Publish the kernel timer reference to the CPU power management
++	  microcontroller (MCUPM) on MT6983. Its firmware uses the reference
++	  to initialize CPU idle support and synchronize its timestamps, and
++	  needs it before the PSCI CPU idle states are used.
++
+ config MTK_PMIC_WRAP
+ 	tristate "MediaTek PMIC Wrapper Support"
+ 	depends on RESET_CONTROLLER
+diff --git a/drivers/soc/mediatek/Makefile b/drivers/soc/mediatek/Makefile
+index a4d9ca5ad897..13d41042836a 100644
+--- a/drivers/soc/mediatek/Makefile
++++ b/drivers/soc/mediatek/Makefile
+@@ -4,6 +4,7 @@ obj-$(CONFIG_MTK_TINYSYS_SCP) += mtk-tinysys-scp.o
+ obj-$(CONFIG_MTK_DEVAPC) += mtk-devapc.o
+ obj-$(CONFIG_MTK_DVFSRC) += mtk-dvfsrc.o
+ obj-$(CONFIG_MTK_INFRACFG) += mtk-infracfg.o
++obj-$(CONFIG_MTK_MCUPM_TIMESYNC) += mtk-mcupm-timesync.o
+ obj-$(CONFIG_MTK_PMIC_WRAP) += mtk-pmic-wrap.o
+ obj-$(CONFIG_MTK_REGULATOR_COUPLER) += mtk-regulator-coupler.o
+ obj-$(CONFIG_MTK_MMSYS) += mtk-mmsys.o
+diff --git a/drivers/soc/mediatek/mtk-mcupm-timesync.c b/drivers/soc/mediatek/mtk-mcupm-timesync.c
+new file mode 100644
+index 000000000000..b019aeb13c59
+--- /dev/null
++++ b/drivers/soc/mediatek/mtk-mcupm-timesync.c
+@@ -0,0 +1,132 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include <clocksource/arm_arch_timer.h>
++#include <linux/bitfield.h>
++#include <linux/devm-helpers.h>
++#include <linux/io.h>
++#include <linux/mod_devicetable.h>
++#include <linux/platform_device.h>
++#include <linux/pm.h>
++#include <linux/sched/clock.h>
++#include <linux/slab.h>
++
++#define MCUPM_TICK_HI		0x00
++#define MCUPM_TICK_LO		0x04
++#define MCUPM_NS_HI		0x08
++#define MCUPM_NS_LO		0x0c
++#define MCUPM_TIME_FROZEN	BIT(31)
++#define MCUPM_TIME_VERSION	GENMASK(30, 28)
++#define MCUPM_TIME_HIGH_WORD	GENMASK(27, 0)
++
++#define MCUPM_REFRESH_INTERVAL	(30 * 60 * HZ)
++
++struct mtk_mcupm_timesync {
++	void __iomem *base;
++	struct delayed_work work;
++	u32 version;
++};
++
++static void mtk_mcupm_publish_time(struct mtk_mcupm_timesync *sync, bool frozen)
 +{
-+	iounmap(base);
++	unsigned long flags;
++	u64 tick, ns;
++	u32 header;
++
++	local_irq_save(flags);
++	tick = arch_timer_read_counter();
++	ns = sched_clock();
++	local_irq_restore(flags);
++
++	sync->version = (sync->version + 1) & FIELD_MAX(MCUPM_TIME_VERSION);
++	header = FIELD_PREP(MCUPM_TIME_VERSION, sync->version);
++	if (frozen)
++		header |= MCUPM_TIME_FROZEN;
++
++	/* Firmware reads the pair when the headers in both high words match. */
++	writel((upper_32_bits(tick) & MCUPM_TIME_HIGH_WORD) | header,
++	       sync->base + MCUPM_TICK_HI);
++	writel(lower_32_bits(tick), sync->base + MCUPM_TICK_LO);
++	writel(lower_32_bits(ns), sync->base + MCUPM_NS_LO);
++	writel((upper_32_bits(ns) & MCUPM_TIME_HIGH_WORD) | header,
++	       sync->base + MCUPM_NS_HI);
 +}
 +
- static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
- {
- 	struct mtk_base_afe *afe;
-@@ -2227,14 +2232,37 @@ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
- 	regmap_config.max_register = afe_priv->data->max_register;
- 	regmap_config.num_reg_defaults_raw = afe_priv->data->max_register;
- 
--	afe->regmap = syscon_node_to_regmap(dev->parent->of_node);
--	if (IS_ERR(afe->regmap))
--		return dev_err_probe(dev, PTR_ERR(afe->regmap),
--				     "could not get regmap from parent");
-+	if (afe_priv->data->own_regmap) {
-+		/*
-+		 * The audsys clock gates live in this register space and are
-+		 * written through the syscon regmap of the parent. Keep our
-+		 * cache out of that regmap: in cache only mode it would
-+		 * swallow the gate writes done while resuming.
-+		 */
-+		afe->base_addr = of_iomap(dev->parent->of_node, 0);
-+		if (!afe->base_addr)
-+			return dev_err_probe(dev, -ENOMEM, "could not map registers\n");
++static void mtk_mcupm_refresh(struct mtk_mcupm_timesync *sync)
++{
++	mtk_mcupm_publish_time(sync, false);
++	queue_delayed_work(system_freezable_wq, &sync->work, MCUPM_REFRESH_INTERVAL);
++}
 +
-+		ret = devm_add_action_or_reset(dev, mt8192_afe_iounmap,
-+					       afe->base_addr);
-+		if (ret)
-+			return ret;
- 
--	ret = regmap_attach_dev(dev, afe->regmap, &regmap_config);
--	if (ret)
--		return dev_err_probe(dev, ret, "regmap_attach_dev fail\n");
-+		afe->regmap = devm_regmap_init_mmio(dev, afe->base_addr,
-+						    &regmap_config);
-+		if (IS_ERR(afe->regmap))
-+			return dev_err_probe(dev, PTR_ERR(afe->regmap),
-+					     "regmap init fail\n");
-+	} else {
-+		afe->regmap = syscon_node_to_regmap(dev->parent->of_node);
-+		if (IS_ERR(afe->regmap))
-+			return dev_err_probe(dev, PTR_ERR(afe->regmap),
-+					     "could not get regmap from parent");
++static void mtk_mcupm_sync_work(struct work_struct *work)
++{
++	struct mtk_mcupm_timesync *sync =
++		container_of(to_delayed_work(work), struct mtk_mcupm_timesync, work);
 +
-+		ret = regmap_attach_dev(dev, afe->regmap, &regmap_config);
-+		if (ret)
-+			return dev_err_probe(dev, ret, "regmap_attach_dev fail\n");
-+	}
- 
- 	/* enable clock for regcache get default value from hw */
- 	afe_priv->pm_runtime_bypass_reg_ctl = true;
++	mtk_mcupm_refresh(sync);
++}
++
++static int mtk_mcupm_timesync_suspend(struct device *dev)
++{
++	struct mtk_mcupm_timesync *sync = dev_get_drvdata(dev);
++
++	cancel_delayed_work_sync(&sync->work);
++	mtk_mcupm_publish_time(sync, true);
++
++	return 0;
++}
++
++static int mtk_mcupm_timesync_resume(struct device *dev)
++{
++	mtk_mcupm_refresh(dev_get_drvdata(dev));
++
++	return 0;
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(mtk_mcupm_timesync_pm_ops,
++				mtk_mcupm_timesync_suspend, mtk_mcupm_timesync_resume);
++
++static int mtk_mcupm_timesync_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct mtk_mcupm_timesync *sync;
++	int ret;
++
++	sync = devm_kzalloc_obj(dev, *sync);
++	if (!sync)
++		return -ENOMEM;
++
++	sync->base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(sync->base))
++		return PTR_ERR(sync->base);
++
++	ret = devm_delayed_work_autocancel(dev, &sync->work, mtk_mcupm_sync_work);
++	if (ret)
++		return ret;
++
++	platform_set_drvdata(pdev, sync);
++	sync->version = FIELD_GET(MCUPM_TIME_VERSION, readl(sync->base + MCUPM_NS_HI));
++	mtk_mcupm_refresh(sync);
++
++	return 0;
++}
++
++static const struct of_device_id mtk_mcupm_timesync_of_match[] = {
++	{ .compatible = "mediatek,mt6983-mcupm-timesync" },
++	{ }
++};
++
++static struct platform_driver mtk_mcupm_timesync_driver = {
++	.probe = mtk_mcupm_timesync_probe,
++	.driver = {
++		.name = "mtk-mcupm-timesync",
++		.of_match_table = mtk_mcupm_timesync_of_match,
++		.pm = pm_sleep_ptr(&mtk_mcupm_timesync_pm_ops),
++	},
++};
++
++static int __init mtk_mcupm_timesync_init(void)
++{
++	return platform_driver_register(&mtk_mcupm_timesync_driver);
++}
++
++/* The firmware needs a timer reference before the PSCI cpuidle initcall. */
++arch_initcall(mtk_mcupm_timesync_init);
 
 -- 
 2.56.1
