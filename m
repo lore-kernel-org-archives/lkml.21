@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150896;
-	b=1X9oz7r9u0sL7fNkHNN4Pq5yKCqtSz4wq3YUZsllcgVDgZhfWwky9mJyH4uGU07Qfcl5
-	 dWTm4iHXfx4L8L7ftFvr4HVfpODVFjvfbWpBHMgp+x71I0ArgjvNwWB7tgRtEIo6EB2xF
-	 0adu59JsvFQi/y4JCr1RyquYrXIfWt1VMIgabDiBud57fhmqlOJiXPqHi5koEOi7eh9Vs
-	 yByRv5WWzOmI1Fz3V2N2o4MPaiVSbT48fphZQ5kvm5u0F8tywTulb3ioZ8o8SEeU0YPdt
-	 RC/147snb2ZcBENcw6kKjwJX8Os6N/cMY3PHMW/Fd6fMUoG/h+UX0xlsrtYVaMZXlaw==
+	t=1797150884;
+	b=mNM9IE+fPeZW4HJz3hDfd+akA1SV2J6qUYHIaD8aEgYBxw2CjZ+eSc2YajEPwC6hy4Jt
+	 SmBVb1pdNMoR2HyhYK/Y2BiPjRj/Zfc96qVecdF7r5XK+J39zIALe3x6kcsfxiUqvoYXJ
+	 GG8deI9d/Hb7SmP1/0GufyCXSZpkrCoz/kycM1NHmsbwemOKH4oFaqI0IoR0a/5Q4DmaF
+	 GEA4MVeKqfvEKb4DCFoBA4Jw2lYCSVK13RVzGura/p54o+hlaIrJ14Cs2yHSlK+SivEGj
+	 zqeKms1J+1Q6a0scqy0EekhKzraW9s1x8wiQpjgW2MLRd9h2NE4gHQKqjEFSZ7rmMIA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150896;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150884;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6BWcetSl2x/gMZX+83UuTOASbQ9vpCbUwpiZJm0GgN8=;
-	b=zgGZvEPqcYOGX/z2VmcQPp4Ch+hqBdCCTAjSXPfEAQG1FKmwSNs3OWCTn4FIgvwC2si8
-	 wqaeE4J4GzHymo+1EXf6Jgzi/xyFr385GJc/NP6vG8jtiPbOkLvBcfsAYJ6Q16DQitw0l
-	 6d/IljAWDOO7lFi0j1JUFU50JYOXRswEdN0BhhgvTSTvhNjzFLvq01LwRK6BzKP0w+mBT
-	 G6zXkZm6JHCiiXkvdp2qsE/hDxzjijlJAhmAF0kK85syvVCD+4QR84ubwCcDklEnogdKY
-	 xbw8RS0PQEj7K7lqBJSUy/5AYqx1JSADDpbqIkj4RIWb0Es4mVoPoVfLWi/+KXYt7Xw==
+	bh=acgzTNeWDEjpOWVbKSoBajr6WjOAEsphYlk43KjOC+8=;
+	b=iXs2Jh2bFvVyDWkeTRvgfX9rMzEhA8pweeB1KJaJT3pjXQdhGIM8TJgJPKZgWXUuS3cO
+	 KElX5WQM0pHgDnIEYYU+vLTkX1IoZvx4X25GCWP15II0m9SehEjCAaacyDVnyyFKSW9uK
+	 +o6HuyLQB2P7FmzHa+wZqEWvO5T86zfTc/k8EmU7QxycEVrniv0J43pAP+IKnDsxuPALA
+	 4wDcaOYhgkaxNqjLQU3V1P04yEeWb2bMQ58QVlpXTPb7KxuYRcYh9oSpy1gKbyx0xD5ij
+	 zTlXs4y+DXQuP6hgOhLsakmQgsBvxGxLa0EQbew4cWyUjQR3d5kjZsZ++9iXPu6eKew==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KF9Zdcdk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vqm9Yknv;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFBA9607B56B;
-	Sun, 13 Dec 2026 08:34:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56451606B572;
+	Sun, 13 Dec 2026 08:34:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KF9Zdcdk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vqm9Yknv
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150896;
-	b=JKu04/ylXu4bHIImvNA5hQM+8YoeNYaUQGU31DEWL2RaSai93gGb4nhuNVtHD6W2/bz4
-	 /WuUgqxBUpqPoCUO7UeUE3+lBFl+8Rx0mJmUQ+DRGF84bvKNtVQIDBFG9gWO7ffz4Gk6s
-	 rU65ZZb+OSCHTgBNkUjD5VtZJnp4kcdcaPfX9cPzcDFgYECSlb24dsQB+wFf6dCJB7oHL
-	 QKMITxTKmZkVcz5SxskpIsiTX9HovmZXKFnB6b+e/NGiDLSC4tjG7tuA0j5BixDXFdziv
-	 6PIpQCTu83XJJMFSfqpdQIl4McVLjCUS0kN20BOJXJIwOzn7SYSlnU8pkiwkLzlMDIg==
+	t=1797150884;
+	b=sTLlgsBN1HVSo5TaW352NvI//lD7AvfFH0ojh+GeiA2UDcHMjcXopiHxvdOVduWj5P99
+	 DFF22DnCZKT2OD1b2dDvJdX7TM6kna6/TjX6NWSSJIsUbC1dPADZSMBftCZ2BPLIeKawz
+	 KnzK+3w9LuKTRBQJT+kegcmexoClRIa664pbxS2xA5Kso1W8fazsKMBzUyPT2kKgL162Q
+	 hQUv7BI9awaG1hVb4MGpiCRv07sPegNsAbwPa0F/1ejxWHk97+2H1H8g/8506y4K11JUU
+	 bnDZGwdCy/cI74U5BZz151mLP2yJkeev/SaMYbJ/Z16R5r0Gmy4qnZrPLPhhZnjho9Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150896;
+	c=relaxed/relaxed; t=1797150884;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6BWcetSl2x/gMZX+83UuTOASbQ9vpCbUwpiZJm0GgN8=;
-	b=vbc8l7Gbz97qnWzk32VamkpNWEwDpfISd2e+KJuYTprEFuUXV6T37sh8vABpRtqsHmHN
-	 h6HM/4PPXoRDd3ucustCO69bBVHvH4Hs4el3dLRiVAGbkoNJ/h+IBnqDWzZrE0x1z6TvH
-	 fzQfnhyH94zv/ViwBBYF8E+qLCYVhgQ+Za0SwaLVqmiF7d40Jo7MJdGeHs+PTJHMngZKC
-	 lQMCFIy0asAn/XQHayvNJ6VRf6NV21mcQS8OB6lRPCpp5ryqwiWmra024QLmARD8jqeUL
-	 wSwugAaAPEfaOicv02JsWUsMhNMG23ZaSy7GTjrmybOMcDsTeHAznTjdecbQ+mSSCMw==
+	bh=acgzTNeWDEjpOWVbKSoBajr6WjOAEsphYlk43KjOC+8=;
+	b=j3jszfxS9y/in41FE9ckp+iCdgbAJF8K13b1IYk098EZP1v54kYniOE5FDgtzKH7H3I0
+	 MOO+OTGluclGwxaIKrvB10+xJM2KnSCz1e48hWg3B6iM1RwSR/MxbAWliHwynOUEk2p4v
+	 Bw0BbzMgIp4BUs3iQb0d6QCpnVyK1omvsQq6g8vnw2xNPz9fqLOmaE/X4gdDS/e+WFVil
+	 3PjF8AOl/xRRM2/puBcfE8Npfd0tJSOk324W1BMw0sHXpLsep+01y1GG92tXDWe3t2MWz
+	 mEf+99/FPluAuM6V/yrz9iGkeE5wLZ+EOQMITiYWCurUvGDyuoC69ERlcmZyFVaEV1g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AFFFE1F01816;
-	Sun, 13 Dec 2026 08:34:42 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id C32B41F01563;
+	Sun, 13 Dec 2026 08:34:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150896;
-	bh=6BWcetSl2x/gMZX+83UuTOASbQ9vpCbUwpiZJm0GgN8=;
+	s=k20260515; t=1797150883;
+	bh=acgzTNeWDEjpOWVbKSoBajr6WjOAEsphYlk43KjOC+8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=KF9Zdcdk4zlYnS9QcEvDo7VE9cjOz/Vtook9qy4al8DPH+01zxH3VAWongAFPk1fs
-	 2Lrx20GofDrVNkN36hc6/qC+6OyxUNOjjcsRO9AIYUef4EryfFJJr00KdDaEVhJ80L
-	 WRK8PF3ZpDkkkn8lsMyJLlZetri/79ptrBLHljTabLhfcSlUHazDFmR6wQRlFwVY6x
-	 p/tWIz8xXs2/FRYGnKK2ACtNGFD6qzjqxkLdwkApYEOud2Qah+gSwEU1GeO8fKb7ud
-	 DNXOg+zMBye3iw4ELvaHiJ7Ps9uJUrxe5vq9HHKhVlrlVwjEqpp0SvNpoMjmtC1f1k
-	 jvoNNyG5Ye2nQ==
+	b=Vqm9Yknvl6y3iq5arofA1i2Fp/+yI6z6vSSxmp9EompHAYLNA329rgxPfdJQrcwJt
+	 phGupAAkShuNDnoQ7VOHlut157TKfQ+dzu3RqXu6pbj3XeYVNvjqSwfiBGRNdF+Yxj
+	 eDmlE3Pjdz5qCGW7GAo8uOJnLyeiR/5ZF2syfqhOedVMsrqUMVH3Vfo6DeZYwodxN5
+	 k/EPgFzBv2zFlQPBrGlS+EwWOeHWjngzl8dGzjLcUwSzdkfoPwJjlL/AHGYJmKQ/Cu
+	 9o3wz2hGwoM2HaPzhmPNcTbueqDCe9rYTW4TUOKLWnZL34WpKdJt5Fz1myS3DxXX1A
+	 O+V/Y+uTkvhng==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BDE4E53399;
-	Sun, 13 Dec 2026 08:34:40 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id CCF2A5337B;
+	Sun, 13 Dec 2026 08:34:33 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:43 +0530
-Subject: [PATCH 6/6] pmdomain: mediatek: mtk-mfg: Add MT6983
+Date: Sun, 13 Dec 2026 14:04:32 +0530
+Subject: [PATCH 09/11] usb: typec: tcpm: Support BC1.2 charger detection
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,37 +83,33 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-gpu-v1-6-dce6149d3a96@yahoo.com>
-References: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
-In-Reply-To: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
-To: Daniel Almeida <daniel.almeida@collabora.com>, 
- Alice Ryhl <aliceryhl@google.com>, 
- Boris Brezillon <boris.brezillon@collabora.com>, 
- Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, 
- Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, 
- Lukas Zapolskas <lukas.zapolskas@arm.com>, 
- Chris Diamand <chris.diamand@arm.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+Message-Id: <20261213-aries-mt6375-v1-9-ec9d2d66f980@yahoo.com>
+References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
+In-Reply-To: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
+To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Jassi Brar <jassisinghbrar@gmail.com>, 
- Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
- Ulf Hansson <ulfh@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-pm@vger.kernel.org, phone-devel@vger.kernel.org, 
+ Chunfeng Yun <chunfeng.yun@mediatek.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, 
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Badhri Jagan Sridharan <badhri@google.com>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
+Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org, 
+ mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150878; l=12326;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150863; l=8960;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=28kMQJzbhs4K7v6Op8jY3OF4sJsQ/wL6gDjGYEAL1nk=;
- b=sjrJgSoTUD1+QsV5puqo74u9supZM7rLGEnpJ6y9lklxkaDquNeEjftcwcqfLpq4m4ZtF45nC
- 3GBSi5O+QVoBDlHzz2JuwafHPodRM1QU7QHmNN+qicZvJtrBrKFyTaz
+ bh=z48uxS+Qu0KaNwUsQd2MBwSDhDTZAOqx3u52jbhBZ1c=;
+ b=7QHetuEpzL0XhbL2sbcWFGBeaMWi24Tqib7kZqU+Tb1H1PowTA692dRSZVjKbjRyGqkCH6sPs
+ OWcLBH2sjlQDk+KOCD8gmJayg10F4L46HoiA9gLeSlcTkcg4Hl4QjHm
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -124,376 +120,241 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add the GPU power domain of the MT6983 (Dimensity 9000), with the older
-GPUEB firmware ABI of that SoC: the firmware only gives the number of
-OPPs in the shared memory, and the frequencies are queried one at a
-time. Only the shader stack OPPs are exposed, as the firmware scales the
-GPU top clock with them.
+When a Type-C source only advertises the default USB current, BC1.2 can
+tell a dedicated or charging downstream port, which allow 1.5 A, from a
+standard one. Some port controllers have a BC1.2 detector, which has to
+own the USB2 data lines during the detection.
 
-The GPUEB is always on and has no power sequence or clock of its own.
-It keeps its OPP across GPU power cycles, and sending the same OPP again
-at every power on sometimes gets no reply, which stalls the GPU: only
-send it when it changed while the GPU was off. It can also take seconds
-to answer an OPP change: wait for replies up to 10 seconds, as the vendor
-driver does.
+Add optional start_bc12 and stop_bc12 port controller operations. When
+the port attaches as a sink and device with default Rp, TCPM starts the
+detection and keeps the USB data role off until it has a result, then
+reports the port type and current limit in its power supply, and
+connects the USB device role, unless the port is a dedicated charger.
+The detection is stopped when the port detaches, when PD takes over, or
+when the port is unregistered.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 250 ++++++++++++++++++++++++++-
- 1 file changed, 245 insertions(+), 5 deletions(-)
+ drivers/usb/typec/tcpm/tcpm.c | 104 ++++++++++++++++++++++++++++++++++++++++--
+ include/linux/usb/tcpm.h      |  10 ++++
+ 2 files changed, 111 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-index 8607da69caf4..528db6463c50 100644
---- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-+++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-@@ -125,6 +125,18 @@
- #define GF_REG_LIMIT_TABLE		0x1d54
- #define GF_REG_GPM3_TABLE		0x223C
+diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
+index b95946d42162..8802d8f25008 100644
+--- a/drivers/usb/typec/tcpm/tcpm.c
++++ b/drivers/usb/typec/tcpm/tcpm.c
+@@ -516,6 +516,8 @@ struct tcpm_port {
+ 	bool vbus_never_low;
+ 	bool vbus_source;
+ 	bool vbus_charge;
++	bool bc12_running;
++	enum power_supply_usb_type bc12_type;
  
-+/*
-+ * Older GPUEB firmware (MT6983) uses a smaller status area at the start of the
-+ * shared memory, followed by a debug area. It holds no OPP tables; those are
-+ * queried one entry at a time over IPI.
-+ */
-+#define GF1_STATUS_SIZE			0x400
-+#define GF1_REG_GPU_OPP_NUM		0x0008
-+#define GF1_REG_STK_OPP_NUM		0x000c
-+#define GF1_REG_FREQ_CUR_GPU		0x0010
-+#define GF1_REG_FREQ_CUR_STK		0x0014
-+#define GF1_REG_SHADER_PRESENT		0x0068
-+
- #define MFG_MT8196_E2_ID		0x101
- #define GPUEB_SLEEP_MAGIC		0x55667788UL
- #define GPUEB_MEM_MAGIC			0xBABADADAUL
-@@ -163,6 +175,39 @@ enum mtk_mfg_ipi_cmd {
- 	CMD_NUM				= 19,
- };
+ 	bool op_vsafe5v;
  
-+/* IPI commands of the older (MT6983) GPUEB firmware ABI. */
-+enum mtk_mfg_ipi_cmd_v1 {
-+	CMD_V1_INIT_SHARED_MEM		= 0,
-+	CMD_V1_GET_FREQ_BY_IDX		= 1,
-+	CMD_V1_POWER_CONTROL		= 6,
-+	CMD_V1_COMMIT			= 7,
-+};
-+
-+/* Targets of the older (MT6983) GPUEB firmware ABI */
-+#define GF1_TARGET_STACK		2
-+
-+/*
-+ * IPI message of the older (MT6983) GPUEB firmware. Like the one below, this
-+ * is part of the firmware ABI. It has no magic, and the union is 8-byte
-+ * aligned in the downstream definition.
-+ */
-+struct __packed mtk_mfg_ipi_msg_v1 {
-+	__le32 cmd;
-+	__le32 target;
-+	union {
-+		s32 __bitwise oppidx;
-+		s32 __bitwise return_value;
-+		__le32 freq;
-+		__le32 power_state;
-+		struct {
-+			__le64 status_base;
-+			__le64 debug_base;
-+			__le32 status_size;
-+			__le32 debug_size;
-+		} shared_mem;
-+	} u;
-+};
-+
- /*
-  * This struct is part of the ABI of the GPUEB firmware. Changing it, or
-  * reordering fields in it, will break things, so don't do it. Thank you.
-@@ -268,6 +313,8 @@ struct mtk_mfg {
- 	unsigned int shared_mem_size;
- 	u16 ghpm_en_reg;
- 	u32 ipi_magic;
-+	/* OPP index GPUEB last accepted, -1 if unknown */
-+	int committed_opp;
- 	unsigned short num_gpu_opps;
- 	unsigned short num_stack_opps;
- 	struct dev_pm_opp_data *gpu_opps;
-@@ -284,6 +331,8 @@ struct mtk_mfg_variant {
- 	unsigned int num_regulators;
- 	/** @turbo_below: opp indices below this value are considered turbo */
- 	unsigned int turbo_below;
-+	/** @eb_always_on: EB has no GHPM sequence and is never put to sleep */
-+	bool eb_always_on;
- 	/** @ipi_timeout_ms: how long to wait for a GPUEB reply */
- 	unsigned int ipi_timeout_ms;
- 	/** @reg_freq_gpu: shared memory offset of current GPU freq in kHz */
-@@ -358,6 +407,9 @@ static int mtk_mfg_eb_on(struct mtk_mfg *mfg)
- 	u32 val;
- 	int ret;
+@@ -536,6 +538,7 @@ struct tcpm_port {
+ 	u32 pd_events;
  
-+	if (mfg->variant->eb_always_on)
-+		return 0;
-+
- 	/*
- 	 * If MFG is already on from e.g. the bootloader, skip doing the
- 	 * power-on sequence, as it wouldn't work without powering it off first.
-@@ -414,6 +466,9 @@ static int mtk_mfg_eb_off(struct mtk_mfg *mfg)
- 	u32 val;
- 	int ret;
- 
-+	if (mfg->variant->eb_always_on)
-+		return 0;
-+
- 	ret = mbox_send_message(mfg->slp_mbox->ch, &msg);
- 	if (ret < 0) {
- 		dev_err(dev, "Cannot send sleep command: %pe\n", ERR_PTR(ret));
-@@ -667,6 +722,171 @@ static const struct mtk_mfg_variant mtk_mfg_mt8196_variant = {
- 	.set_oppidx = mtk_mfg_set_oppidx,
- };
- 
-+/**
-+ * mtk_mfg_send_ipi_v1 - send an IPI in the older (MT6983) firmware ABI
-+ * @mfg: pointer to this driver instance's private &struct mtk_mfg
-+ * @msg: message to send
-+ * @reply: if not NULL, filled with the u32 value of the reply's union
-+ *
-+ * Returns 0 on success, negative errno on failure.
-+ */
-+static int mtk_mfg_send_ipi_v1(struct mtk_mfg *mfg, struct mtk_mfg_ipi_msg_v1 *msg,
-+			       u32 *reply)
-+{
-+	struct mtk_mfg_ipi_msg_v1 *rx;
-+	int ret, tries;
-+
-+	ret = mtk_mfg_ipi_xfer(mfg, msg);
-+	if (ret)
-+		return ret;
-+
-+	rx = mfg->gf_mbox->rx_data;
-+
-+	/*
-+	 * The late reply to a request that timed out can still be in flight:
-+	 * drop replies to other commands and wait for the one to this one.
-+	 */
-+	for (tries = 0; le32_to_cpu(rx->cmd) != le32_to_cpu(msg->cmd); tries++) {
-+		dev_warn(&mfg->pdev->dev, "Dropping IPI reply for command %u, expected %u\n",
-+			 le32_to_cpu(rx->cmd), le32_to_cpu(msg->cmd));
-+		if (tries == 2)
-+			return -EPROTO;
-+		reinit_completion(&mfg->gf_mbox->rx_done);
-+		if (!wait_for_completion_timeout(&mfg->gf_mbox->rx_done,
-+						 msecs_to_jiffies(mfg->variant->ipi_timeout_ms)))
-+			return -ETIMEDOUT;
-+	}
-+
-+	if (reply)
-+		*reply = le32_to_cpu((__force __le32)rx->u.return_value);
-+	else if ((__force s32)rx->u.return_value < 0)
-+		return -EPROTO;
-+
-+	return 0;
-+}
-+
-+static int mtk_mfg_v1_init_shared_mem(struct mtk_mfg *mfg)
-+{
-+	struct device *dev = &mfg->pdev->dev;
-+	struct mtk_mfg_ipi_msg_v1 msg = {};
-+	int ret;
-+
-+	if (mfg->shared_mem_size <= GF1_STATUS_SIZE)
-+		return dev_err_probe(dev, -EINVAL, "GPUEB shared memory too small\n");
-+
-+	memset_io(mfg->shared_mem, 0, mfg->shared_mem_size);
-+
-+	msg.cmd = cpu_to_le32(CMD_V1_INIT_SHARED_MEM);
-+	msg.u.shared_mem.status_base = cpu_to_le64(mfg->shared_mem_phys);
-+	msg.u.shared_mem.status_size = cpu_to_le32(GF1_STATUS_SIZE);
-+	msg.u.shared_mem.debug_base = cpu_to_le64(mfg->shared_mem_phys + GF1_STATUS_SIZE);
-+	msg.u.shared_mem.debug_size = cpu_to_le32(mfg->shared_mem_size - GF1_STATUS_SIZE);
-+
-+	ret = mtk_mfg_send_ipi_v1(mfg, &msg, NULL);
-+	if (ret)
-+		return ret;
-+
-+	if (!readl(mfg->shared_mem + GF1_REG_STK_OPP_NUM)) {
-+		dev_err(dev, "EB did not initialise shared memory correctly\n");
-+		return -EIO;
-+	}
-+
-+	return 0;
-+}
-+
-+static int mtk_mfg_v1_read_opp_tables(struct mtk_mfg *mfg)
-+{
-+	struct device *dev = &mfg->pdev->dev;
-+	struct mtk_mfg_ipi_msg_v1 msg = {};
-+	unsigned int i, num;
-+	u32 freq_khz;
-+	int ret;
-+
-+	/*
-+	 * The shader stack clock is what scales with load; the GPU top clock
-+	 * follows it in firmware. Expose the stack OPPs only.
-+	 */
-+	num = readl(mfg->shared_mem + GF1_REG_STK_OPP_NUM);
-+	if (num > MAX_OPP_NUM || num == 0) {
-+		dev_err(dev, "Stack OPP count (%u) out of range %u >= count > 0\n",
-+			num, MAX_OPP_NUM);
-+		return -EINVAL;
-+	}
-+
-+	mfg->gpu_opps = devm_kzalloc_objs(dev, struct dev_pm_opp_data, num);
-+	if (!mfg->gpu_opps)
-+		return -ENOMEM;
-+
-+	for (i = 0; i < num; i++) {
-+		msg.cmd = cpu_to_le32(CMD_V1_GET_FREQ_BY_IDX);
-+		msg.target = cpu_to_le32(GF1_TARGET_STACK);
-+		msg.u.oppidx = (__force s32 __bitwise)cpu_to_le32(i);
-+
-+		ret = mtk_mfg_send_ipi_v1(mfg, &msg, &freq_khz);
-+		if (ret)
-+			return ret;
-+
-+		if (!freq_khz) {
-+			dev_err(dev, "ran into an empty Stack OPP at index %u\n", i);
-+			return -EINVAL;
-+		}
-+
-+		mfg->gpu_opps[i].freq = (unsigned long)freq_khz * HZ_PER_KHZ;
-+		mfg->gpu_opps[i].level = i;
-+		if (i < mfg->variant->turbo_below)
-+			mfg->gpu_opps[i].turbo = true;
-+	}
-+
-+	mfg->num_gpu_opps = num;
-+	mfg->num_stack_opps = 0;
-+
-+	return 0;
-+}
-+
-+static int mtk_mfg_v1_power_control(struct mtk_mfg *mfg, bool enabled)
-+{
-+	struct mtk_mfg_ipi_msg_v1 msg = {};
-+
-+	msg.cmd = cpu_to_le32(CMD_V1_POWER_CONTROL);
-+	msg.u.power_state = cpu_to_le32(enabled ? 1 : 0);
-+
-+	return mtk_mfg_send_ipi_v1(mfg, &msg, NULL);
-+}
-+
-+static int mtk_mfg_v1_set_oppidx(struct mtk_mfg *mfg, unsigned int opp_idx)
-+{
-+	struct mtk_mfg_ipi_msg_v1 msg = {};
-+	int ret;
-+
-+	if (opp_idx >= mfg->num_gpu_opps)
-+		return -EINVAL;
-+
-+	msg.cmd = cpu_to_le32(CMD_V1_COMMIT);
-+	msg.target = cpu_to_le32(GF1_TARGET_STACK);
-+	msg.u.oppidx = (__force s32 __bitwise)cpu_to_le32(opp_idx);
-+
-+	ret = mtk_mfg_send_ipi_v1(mfg, &msg, NULL);
-+	if (ret)
-+		dev_err(&mfg->pdev->dev, "Failed to set OPP %u: %pe\n",
-+			opp_idx, ERR_PTR(ret));
-+
-+	return ret;
-+}
-+
-+static const struct mtk_mfg_variant mtk_mfg_mt6983_variant = {
-+	.turbo_below = 0,
-+	.eb_always_on = true,
-+	/* GPUEB can take seconds to answer an OPP change: the vendor driver waits 10 s */
-+	.ipi_timeout_ms = 10000,
-+	.reg_freq_gpu = GF1_REG_FREQ_CUR_GPU,
-+	.reg_freq_stack = GF1_REG_FREQ_CUR_STK,
-+	.reg_shader_present = GF1_REG_SHADER_PRESENT,
-+	.init_shared_mem = mtk_mfg_v1_init_shared_mem,
-+	.read_opp_tables = mtk_mfg_v1_read_opp_tables,
-+	.power_control = mtk_mfg_v1_power_control,
-+	.set_oppidx = mtk_mfg_v1_set_oppidx,
-+};
-+
- static void mtk_mfg_mbox_rx_callback(struct mbox_client *cl, void *mssg)
- {
- 	struct mtk_mfg_mbox *mb = container_of(cl, struct mtk_mfg_mbox, cl);
-@@ -722,6 +942,16 @@ static void mtk_mfg_detach_dev(struct generic_pm_domain *pd, struct device *dev)
- 	dev_pm_opp_remove_all_dynamic(dev);
- }
- 
-+static int mtk_mfg_commit_opp(struct mtk_mfg *mfg, unsigned int state)
-+{
-+	int ret;
-+
-+	ret = mfg->variant->set_oppidx(mfg, state);
-+	mfg->committed_opp = ret ? -1 : state;
-+
-+	return ret;
-+}
-+
- static int mtk_mfg_set_performance(struct generic_pm_domain *pd,
- 				   unsigned int state)
- {
-@@ -737,7 +967,7 @@ static int mtk_mfg_set_performance(struct generic_pm_domain *pd,
- 	if (mfg->pd.status != GENPD_STATE_ON)
- 		return 0;
- 
--	return mtk_mfg_set_oppidx(mfg, state);
-+	return mtk_mfg_commit_opp(mfg, state);
- }
- 
- static int mtk_mfg_power_on(struct generic_pm_domain *pd)
-@@ -762,16 +992,24 @@ static int mtk_mfg_power_on(struct generic_pm_domain *pd)
- 	if (ret)
- 		goto err_disable_clks;
- 
--	mfg->ipi_magic = readl(mfg->gpr + GPR_IPI_MAGIC);
-+	if (!mfg->variant->eb_always_on)
-+		mfg->ipi_magic = readl(mfg->gpr + GPR_IPI_MAGIC);
- 
- 	ret = mfg->variant->power_control(mfg, true);
- 	if (ret)
- 		goto err_eb_off;
- 
- 	/* Don't try to set a OPP in probe before OPPs have been read from EB */
--	if (mfg->gpu_opps) {
-+	/*
-+	 * An always-on GPUEB keeps its OPP across GPU power cycles, and the
-+	 * vendor driver doesn't commit one at power-on: only do it when the
-+	 * requested OPP changed while the GPU was off. Sending it on every
-+	 * power-on sometimes gets no reply at all, stalling the GPU.
-+	 */
-+	if (mfg->gpu_opps && !(mfg->variant->eb_always_on &&
-+			       mfg->committed_opp == (int)pd->performance_state)) {
- 		/* The aforementioned deferred setting of pmdomain's state */
--		ret = mtk_mfg_set_oppidx(mfg, pd->performance_state);
-+		ret = mtk_mfg_commit_opp(mfg, pd->performance_state);
- 		if (ret)
- 			dev_warn(&mfg->pdev->dev, "Failed to set oppidx in %s\n", __func__);
+ 	struct kthread_work event_work;
++	struct kthread_delayed_work bc12_work;
+ 	struct hrtimer state_machine_timer;
+ 	struct kthread_work state_machine;
+ 	struct hrtimer vdm_state_machine_timer;
+@@ -1285,6 +1288,11 @@ static u32 tcpm_get_current_limit(struct tcpm_port *port)
+ 		limit = 3000;
+ 		break;
+ 	case TYPEC_CC_RP_DEF:
++		if (port->bc12_type == POWER_SUPPLY_USB_TYPE_DCP ||
++		    port->bc12_type == POWER_SUPPLY_USB_TYPE_CDP)
++			return 1500;
++		if (port->bc12_type != POWER_SUPPLY_USB_TYPE_UNKNOWN)
++			return 500;
+ 		if (port->tcpc->get_current_limit)
+ 			limit = port->tcpc->get_current_limit(port->tcpc);
+ 		else
+@@ -1357,6 +1365,10 @@ static int tcpm_set_roles(struct tcpm_port *port, bool attached, int state,
+ 		}
  	}
-@@ -962,6 +1200,7 @@ static int mtk_mfg_probe(struct platform_device *pdev)
- 	mfg = devm_kzalloc_obj(dev, *mfg);
- 	if (!mfg)
- 		return -ENOMEM;
-+	mfg->committed_opp = -1;
  
- 	mfg->pdev = pdev;
- 	mfg->variant = data;
-@@ -978,7 +1217,7 @@ static int mtk_mfg_probe(struct platform_device *pdev)
- 		return dev_err_probe(dev, PTR_ERR(mfg->rpc),
- 				     "Couldn't retrieve RPC MMIO registers\n");
- 
--	mfg->clk_eb = devm_clk_get(dev, "eb");
-+	mfg->clk_eb = devm_clk_get_optional(dev, "eb");
- 	if (IS_ERR(mfg->clk_eb))
- 		return dev_err_probe(dev, PTR_ERR(mfg->clk_eb),
- 				     "Couldn't get 'eb' clock\n");
-@@ -1088,6 +1327,7 @@ static int mtk_mfg_probe(struct platform_device *pdev)
++	if (role == TYPEC_SINK && usb_role == USB_ROLE_DEVICE &&
++	    (port->bc12_running || port->bc12_type == POWER_SUPPLY_USB_TYPE_DCP))
++		usb_role = USB_ROLE_NONE;
++
+ 	ret = tcpm_mux_set(port, state, usb_role, orientation);
+ 	if (ret < 0)
+ 		return ret;
+@@ -5185,8 +5197,68 @@ static void tcpm_partner_source_caps_reset(struct tcpm_port *port)
+ 	port->spr_avs_data.active = false;
  }
  
- static const struct of_device_id mtk_mfg_of_match[] = {
-+	{ .compatible = "mediatek,mt6983-gpufreq", .data = &mtk_mfg_mt6983_variant },
- 	{ .compatible = "mediatek,mt8196-gpufreq", .data = &mtk_mfg_mt8196_variant },
- 	{}
- };
++static int tcpm_stop_bc12(struct tcpm_port *port)
++{
++	if (!port->bc12_running)
++		return 0;
++
++	port->bc12_running = false;
++
++	return port->tcpc->stop_bc12(port->tcpc);
++}
++
++static void tcpm_finish_bc12(struct tcpm_port *port, bool use_result)
++{
++	int type, ret;
++	u32 ma;
++
++	if (!port->bc12_running &&
++	    (use_result || port->bc12_type != POWER_SUPPLY_USB_TYPE_DCP))
++		return;
++
++	type = tcpm_stop_bc12(port);
++	if (!port->attached || !port->vbus_present ||
++	    port->pwr_role != TYPEC_SINK || port->data_role != TYPEC_DEVICE ||
++	    tcpm_port_is_disconnected(port))
++		return;
++
++	if (use_result && !port->pd_capable) {
++		port->bc12_type = type > 0 ? type : POWER_SUPPLY_USB_TYPE_C;
++		port->usb_type = port->bc12_type;
++		if (port->vbus_charge) {
++			ma = tcpm_get_current_limit(port);
++			if (port->slow_charger_loop && port->state != SNK_READY)
++				ma = min_t(u32, ma, PD_P_SNK_STDBY_MW / 5);
++			tcpm_set_current_limit(port, ma, 5000);
++		} else {
++			power_supply_changed(port->psy);
++		}
++	} else {
++		/* A PD source can appear after BC1.2 detection finishes. */
++		port->bc12_type = POWER_SUPPLY_USB_TYPE_UNKNOWN;
++	}
++
++	if (port->bc12_type == POWER_SUPPLY_USB_TYPE_DCP)
++		return;
++
++	ret = tcpm_mux_set(port, TYPEC_STATE_USB, USB_ROLE_DEVICE,
++			   typec_get_orientation(port->typec_port));
++	if (ret)
++		tcpm_log_force(port, "Failed to enable USB data after BC1.2: %d", ret);
++}
++
++static void tcpm_bc12_work(struct kthread_work *work)
++{
++	struct tcpm_port *port = container_of(work, struct tcpm_port, bc12_work.work);
++
++	guard(mutex)(&port->lock);
++	tcpm_finish_bc12(port, true);
++}
++
+ static void tcpm_reset_port(struct tcpm_port *port)
+ {
++	tcpm_stop_bc12(port);
++	port->bc12_type = POWER_SUPPLY_USB_TYPE_UNKNOWN;
+ 	tcpm_enable_auto_vbus_discharge(port, false);
+ 	port->in_ams = false;
+ 	port->ams = NONE_AMS;
+@@ -5254,6 +5326,9 @@ static void tcpm_src_detach(struct tcpm_port *port)
+ 
+ static int tcpm_snk_attach(struct tcpm_port *port)
+ {
++	enum typec_data_role data = tcpm_data_role_for_sink(port);
++	enum typec_cc_status cc;
++	int bc12_ms = 0;
+ 	int ret;
+ 
+ 	if (port->attached)
+@@ -5266,10 +5341,23 @@ static int tcpm_snk_attach(struct tcpm_port *port)
+ 
+ 	tcpm_enable_auto_vbus_discharge(port, true);
+ 
+-	ret = tcpm_set_roles(port, true, TYPEC_STATE_USB,
+-			     TYPEC_SINK, tcpm_data_role_for_sink(port));
+-	if (ret < 0)
++	cc = port->polarity == TYPEC_POLARITY_CC1 ? port->cc1 : port->cc2;
++	if (port->registered && port->tcpc->start_bc12 &&
++	    data == TYPEC_DEVICE && cc == TYPEC_CC_RP_DEF) {
++		bc12_ms = port->tcpc->start_bc12(port->tcpc);
++		port->bc12_running = bc12_ms > 0;
++	}
++
++	ret = tcpm_set_roles(port, true, TYPEC_STATE_USB, TYPEC_SINK, data);
++	if (ret < 0) {
++		tcpm_stop_bc12(port);
+ 		return ret;
++	}
++
++	/* Leave the gadget disconnected while PD proceeds on the CC pins. */
++	if (port->bc12_running)
++		kthread_mod_delayed_work(port->wq, &port->bc12_work,
++					 msecs_to_jiffies(bc12_ms));
+ 
+ 	port->pd_capable = false;
+ 
+@@ -5925,6 +6013,7 @@ static void run_state_machine(struct tcpm_port *port)
+ 				       port->timings.sink_wait_cap_time);
+ 		break;
+ 	case SNK_NEGOTIATE_CAPABILITIES:
++		tcpm_finish_bc12(port, false);
+ 		port->pd_capable = true;
+ 		tcpm_set_partner_usb_comm_capable(port,
+ 						  !!(port->source_caps[0] & PDO_FIXED_USB_COMM));
+@@ -8860,6 +8949,10 @@ static int devm_tcpm_psy_register(struct tcpm_port *port)
+ 				   BIT(POWER_SUPPLY_USB_TYPE_PD_PPS) |
+ 				   BIT(POWER_SUPPLY_USB_TYPE_PD_PPS_SPR_AVS) |
+ 				   BIT(POWER_SUPPLY_USB_TYPE_PD_SPR_AVS);
++	if (port->tcpc->start_bc12)
++		port->psy_desc.usb_types |= BIT(POWER_SUPPLY_USB_TYPE_SDP) |
++					    BIT(POWER_SUPPLY_USB_TYPE_CDP) |
++					    BIT(POWER_SUPPLY_USB_TYPE_DCP);
+ 	port->psy_desc.properties = tcpm_psy_props;
+ 	port->psy_desc.num_properties = ARRAY_SIZE(tcpm_psy_props);
+ 	port->psy_desc.get_property = tcpm_psy_get_prop;
+@@ -8939,6 +9032,7 @@ struct tcpm_port *tcpm_register_port(struct device *dev, struct tcpc_dev *tcpc)
+ 	kthread_init_work(&port->state_machine, tcpm_state_machine_work);
+ 	kthread_init_work(&port->vdm_state_machine, vdm_state_machine_work);
+ 	kthread_init_work(&port->event_work, tcpm_pd_event_handler);
++	kthread_init_delayed_work(&port->bc12_work, tcpm_bc12_work);
+ 	kthread_init_work(&port->enable_frs, tcpm_enable_frs_work);
+ 	kthread_init_work(&port->vdm_discovery_work, tcpm_vdm_discovery_work);
+ 	hrtimer_setup(&port->state_machine_timer, state_machine_timer_handler, CLOCK_MONOTONIC,
+@@ -9048,6 +9142,10 @@ void tcpm_unregister_port(struct tcpm_port *port)
+ 	int i;
+ 
+ 	port->registered = false;
++	mutex_lock(&port->lock);
++	tcpm_stop_bc12(port);
++	mutex_unlock(&port->lock);
++	kthread_cancel_delayed_work_sync(&port->bc12_work);
+ 	/*
+ 	 * A timer handler that saw port->registered still set may queue
+ 	 * work: wait for it before the worker goes away. Works that run
+diff --git a/include/linux/usb/tcpm.h b/include/linux/usb/tcpm.h
+index 93079450bba0..8e64a1f02466 100644
+--- a/include/linux/usb/tcpm.h
++++ b/include/linux/usb/tcpm.h
+@@ -65,6 +65,14 @@ enum tcpm_transmit_type {
+  *		current-limit detection method for the cc=Rp-def case.
+  *		For example, some tcpcs may include BC1.2 charger detection
+  *		and use that in this case.
++ * @start_bc12:
++ *		Optional; starts BC1.2 detection with USB data disconnected
++ *		when attaching as a sink with default Rp. Returns the time in
++ *		ms before checking the result, or a negative error.
++ * @stop_bc12:
++ *		Required with start_bc12. Stops detection, restores the USB
++ *		data path and returns a POWER_SUPPLY_USB_TYPE_SDP, CDP, DCP,
++ *		or UNKNOWN result, or a negative error.
+  * @set_cc:	Called to set value of CC pins
+  * @apply_rc:	Optional; Needed to move TCPCI based chipset to APPLY_RC state
+  *		as stated by the TCPCI specification.
+@@ -137,6 +145,8 @@ struct tcpc_dev {
+ 	int (*init)(struct tcpc_dev *dev);
+ 	int (*get_vbus)(struct tcpc_dev *dev);
+ 	int (*get_current_limit)(struct tcpc_dev *dev);
++	int (*start_bc12)(struct tcpc_dev *dev);
++	int (*stop_bc12)(struct tcpc_dev *dev);
+ 	int (*set_cc)(struct tcpc_dev *dev, enum typec_cc_status cc);
+ 	int (*apply_rc)(struct tcpc_dev *dev, enum typec_cc_status cc,
+ 			enum typec_cc_polarity polarity);
 
 -- 
 2.56.1
