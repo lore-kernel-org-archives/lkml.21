@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.183
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797201250;
-	b=LfYhwXIYs6rFQCX+K6ej7Py8/rSGc4TGGZAvhBupNDXGri55/djbkFxr4rkh5Y7o1b+B
-	 3sr2/8fOiChriTEhE7K/dXOyMXD3fnhx/u+IbqyPATcxPEgEcERkTw9FQJeEKi73F2K1d
-	 zRU2cGG+3OWkhafs9IgEjyUHh2GjTJNj2Fe3z6STh7udazrbXGLJCUldglL7+XMtwoots
-	 RZNaB3xwWrDYm3bpwrsZsYX+EHuf3Wv6udw1NSrNoip3t9fFBkQ2VDMp4eRBX/cGOztxg
-	 z6wsg3722jRVqvA5mWKXF/nosp30rgpOQgrsreUWPALjplnS8daGbNuuoTMVm2iwaUw==
+	t=1797201336;
+	b=zCuUobT6pA7zNkzpRK0zXmLb1MPXYaRJ07ozUpp4v7LCb82jbiP3nNCy7BzBjMQYOxHh
+	 o+clVyAwUZZF0BEDNkXK5d1OOJAOF+sO/rn99lLc8wuqkdJEkWUPBps4X1TcddhZtpcff
+	 zqWttLuNWH0NidoOlPuNCIadUXCF3WmwUflPJMtITBEyLAypOrxl/uMHPUaEHB+n3F75y
+	 iFEEdEookTTXGxeKZaLnUtB1bl5i86Cf/1+zoZJdQQLJQZlOjSSUXirx1LjmZ2YbMCMGH
+	 qGoRafWtu2BR4bZUYf57RT9G5V9a64AOuMc3DPFHvRRHFmqApktetYTB0qmafxmBKgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797201250;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797201336;
 	h=DMARC-Filter:X-KPN-MessageId:Received:DKIM-Signature:X-KPN-MID:
 	 X-KPN-VerifiedSender:X-CMASSUN:X-Originating-IP:Received:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
 	 References:Date:Message-Id:X-Mailer;
-	bh=5P7P+6yfjdLDIXi4GHWFRAaiUyTpQMqTsTQQ9HGTUi0=;
-	b=hIuF8JWujy4t7i6KIZQRcTkqfVx5oTovEGWCbHX/irDCLnshA8Yu14RkqL17Tq3wKjIX
-	 YTKPe0at4/LAGi54imzVO4hJJ/FxgXs7F4oIpm7UospVTSInUNLmIbO/btCmu0YbHe7VW
-	 /AmA6aoBPruLmx+I/3t05khRVVKane+6Rn/OmVBWzNnuHL0WIh9/UcZpyuxbF+ohmAuO/
-	 WkzlWK0BYrnKWNf8FN9CAy+0zdo98tea12LdgeFGRpaO2iXnjDVU9v1K8UPUgiNrMs5nB
-	 DnH77XAngcW4vMXWiMyEw/m5MIFuRfbur1Xi8mApziSCvIIELjwKexmZgYSDJWwLlJA==
+	bh=uGHqVjEr5ntOV2zmriu/zMgmwjWgeJ1IZr7BcGXUODY=;
+	b=1e6QF7hiK2zQ2kRJjVwtZOYBDS0Q4qDZWB0iU2TexxJDWq/mHMT6NWy44CCcNI+Gh5YB
+	 BnSfMD4JyXtBeZQxH5r6IqiRFn8GQnll++52rPhyBI/sxXoKvAGwcHsXdopGcpXECyvt4
+	 B0GQZhHbinhUC30cRY+I3FKup3QMeZpG5F+h9EkoDDgcSq2f59hpeCo3V+aEhcsK8M8xN
+	 +8eJA6NRxdCKKsr/IWyx7tMiAtVOc4TGZco2BB9tgaL6olpSzL5zlGkSONVctX1z4ak1T
+	 WMfK56X1V4LtoeGmY1Ic+AlwSwq8p/VoNd7ImJ9YYZEY7FWv+atADXeGA8Vul6E7gQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=xs4all.nl;
 	spf=pass smtp.mailfrom=xs4all.nl;
-	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=IANN0DuL;
-	arc=none smtp.remote-ip=195.121.94.184
-Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.184])
+	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=KO0wMXTB;
+	arc=none smtp.remote-ip=195.121.94.183
+Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.183])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0681606A32C
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:34:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0681606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C2FB606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:35:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C2FB606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=IANN0DuL
-X-KPN-MessageId: 49f1f8dd-f745-11f1-98aa-005056994fde
+	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=KO0wMXTB
+X-KPN-MessageId: 7eea88fd-f745-11f1-8e60-005056992ed3
 Received: from smtp.kpnmail.nl (unknown [10.31.155.7])
 	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
-	id 49f1f8dd-f745-11f1-98aa-005056994fde;
-	Sun, 13 Dec 2026 23:33:59 +0100 (CET)
+	id 7eea88fd-f745-11f1-8e60-005056992ed3;
+	Sun, 13 Dec 2026 23:35:27 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xs4all.nl; s=xs4all01;
 	h=message-id:date:to:from:subject:content-type:mime-version;
-	bh=5P7P+6yfjdLDIXi4GHWFRAaiUyTpQMqTsTQQ9HGTUi0=;
-	b=IANN0DuLejH8FQSgwGr57BukW05o24zzLrShysRJ+pKEbkSAI3iLBb86ac4x+wtnR2NY1N/g4O05e
-	 cyDohqsNumLbB45a6YK9r/68J9miOzwoZAaUGLOlhlcOEizroqr3KzMFse7+WgytVdN9YlbbhJnMGT
-	 C8FySEWVcTcCZbMVSRP81rUt72eCTApRMTHNDyTx0ZtfFH9preLapSY7lp/E6pYgpIvlrNhpV2ZyVm
-	 SgV4JMTCVRq53j2SzVlkLMDUWkjfJuZBpHV09UG7S2xBAPZQUG9jFot06xFaxQ4WkgjD3KV2gvsRCi
-	 4SpW75XsAgtE07gYwReZnkYLTaQ/JzA==
-X-KPN-MID: 33|Fu1QUuIRTQNU+46mA78IXk1TP9afvX6cagOFdXzFLKEDcSY+ymQbataehOo0ooU
- sqO+NHmKo9oA/FaaAZ61wX8S1oY7zBJt+Ei19+sYhX10=
+	bh=uGHqVjEr5ntOV2zmriu/zMgmwjWgeJ1IZr7BcGXUODY=;
+	b=KO0wMXTBIapAfk8H4xR8qrpQ4BiE6JnWaCo2f/OAE/B4CoUW6lPptVyMMHeKr+saQRlmTKHNeMm7S
+	 Suo1+7B6ufJC4FJIuPBaoThl8nN097Jj7+UmoB49G9l8WQtm6fsNolyngt+2SyKV/wRZ890mjaDu+O
+	 DU6K+aMmv4SVFPxenQwy1fDmn9MiU1AYsgSpdrZmEllHXREyaxGiFfnDQCBqF9QBGCn0HdC3E+/w6J
+	 IVulmxvM/xcmVnH6qyS8y5Anh6pNirjUs0bCiQcqZRiA/xIJu36ewgF8Ph7ns9HGvraqFpHxztHwi4
+	 hAwry9jxrickUbWEFQV58UvNLQ6ZF2Q==
+X-KPN-MID: 33|a/WH8sq1G/I2nGTVoZb6KLf/WLQ8LLSBhDt3DMe4EeIOP/Xoq51W8c3DAiXvgNA
+ eJO9xsyqoVJHtO7UiCh8+beiZfOGxVscY1dihjcbw0+0=
 X-KPN-VerifiedSender: Yes
-X-CMASSUN: 33|4iNq73in0fjWoe2wpJVIlrIQWcmJNc6VYjHX8v71FxOGBlnuOX804p/RRMY5mLb
- +GTmsQrKadWgnPhtcUoSBLA==
+X-CMASSUN: 33|w1Nj3aGJwqqPtGXfjgDV6IdQKQis4tfr8Jxzb3FfzEivZT9eHJ+Y/KgGilrzEw1
+ M2yzxC/qi7Vp/dHKgfbwxBw==
 Received: from [192.168.122.1] (unknown [178.226.154.85])
 	by smtp.xs4all.nl (Halon) with ESMTPSA
-	id 46f79378-f745-11f1-92e1-005056998788;
-	Sun, 13 Dec 2026 23:33:59 +0100 (CET)
+	id 7c2f652f-f745-11f1-92e1-005056998788;
+	Sun, 13 Dec 2026 23:35:27 +0100 (CET)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,10 +81,11 @@ Cc: Alexander Viro <viro@zeniv.linux.org.uk>,
 In-Reply-To: <20261203035012.3171433-7-neilb@ownmail.net>
 References: <20261203035012.3171433-1-neilb@ownmail.net>
  <20261203035012.3171433-7-neilb@ownmail.net>
-Date: Sun, 13 Dec 2026 23:33:51 +0100
-Message-Id: <179720123126.1596269.15446757584652205632.b4-review@b4>
+Date: Sun, 13 Dec 2026 23:35:21 +0100
+Message-Id: <179720132147.1620716.1559517148545641329.b4-review@b4>
 X-Mailer: b4 0.17-dev
 
+On Thu, 03 Dec 2026 14:43:08 +1100, NeilBrown <neilb@ownmail.net> wrote:
 > An open() of a regular file can block if there is an active lease on that
 > file, but this can be prevented by opening with O_NONBLOCK.
 > An open(O_CREAT) of a non-existent file can block if there is an active
@@ -95,49 +96,9 @@ X-Mailer: b4 0.17-dev
 > prevent this blocking.  It is conceivable that a user-space application
 > might need this too.
 > 
-> So extend O_NONBLOCK protection to not block on a directory delegation
-> when creating a file.
-> 
-> Fixes: 134796f43a5e ("vfs: break parent dir delegations in open(..., O_CREAT) codepath")
-> Reviewed-by: Jeff Layton <jlayton@kernel.org>
-> Signed-off-by: NeilBrown <neil@brown.name>
-> ---
->  fs/namei.c | 20 ++++++++++++++++----
->  1 file changed, 16 insertions(+), 4 deletions(-)
->
-> diff --git a/fs/namei.c b/fs/namei.c
-> index 685875353772..2b5b275548da 100644
-> --- a/fs/namei.c
-> +++ b/fs/namei.c
-> @@ -4683,8 +4683,14 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,
->  	}
->  
->  	if (create_dir) {
-> -		struct dentry *res = vfs_mkdir_no_perm(idmap, dir_inode, dentry, mode,
-> -						       &delegated_inode);
-> +		struct dentry *res;
-> +
-> +		if (op->open_flag & O_NONBLOCK)
+> [...]
 
-Maybe open_flag instead of op->open_flag?
-
-> +			res = vfs_mkdir_no_perm(idmap, dir_inode, dentry, mode,
-> +						NULL);
-> +		else
-> +			res = vfs_mkdir_no_perm(idmap, dir_inode, dentry, mode,
-> +						&delegated_inode);
->  		error = PTR_ERR_OR_ZERO(res);
->  		if (!error) {
->  			dentry = res;
-> @@ -4696,8 +4702,14 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,
->  				error = -EIO;
->  		}
->  	} else {
-> -		error = vfs_create_no_perm(idmap, dir_inode, dentry, mode,
-> -					   &delegated_inode);
-> +		if (op->open_flag & O_NONBLOCK)
-
-Idem.
+Reviewed-by: Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
 
 -- 
 Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
