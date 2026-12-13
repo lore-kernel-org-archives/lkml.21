@@ -1,47 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797171171;
-	b=HUxGe+IMvHj3sJ1SgQ/vgylTI96cxrsor/Sm+JI+u7/5hR3yqK17r8Vw7mT4iYm7PRfl
-	 sXFJLNjIaeHf0OrKexBaFM6DggMzr7V86NdjmQHXFACpEbFOH7bNB+in8s1EbGGGta5Jx
-	 YjT1EBGzJTv78feoyXgd2iPNs5iR987E/EsgaLtGr28kJ0UWTVcphVh/fW4QGXUmK/d7W
-	 HHII/EGJUAWYVyFM1G7Kj7dHuhNHaQ6BjxYZWS7dhqb4V3B0XzEFcXArvqpoXOPGdk8Ng
-	 z771jm/76o4jmrfLYH21PWIFLxf0im9h3Ch/iNe1bF3h20jBBAkya1b+KPLeYlK/6sQ==
+	t=1797171168;
+	b=WXbZrDj+CeHYZ+h1WC1OW33WePnvZFO7zIYIYOjaVo3NOUkFHFUSCzBjn/OutK5Mn28H
+	 qrMN7P/XjkLUoAgSqNH4NvQnTFsghVpYLYMLyDnkjgZoedmFw/ND++MO9zrzA1YkGPuVk
+	 Hlr0mKbjY2YzvuXawrTo1knPcnYOCRTe5Fg438AYv2oaRlOIKrjSnT+Nt2xsWrJsGhkDi
+	 bmaqsMSe3xp5xwXHksHAHWA5gQbwkwV8u4Oyw2/PJaqJCAldlfjmh+XSa3DaVc27WgFH+
+	 yUZ/1JjHLn7yGeOxwj3ocHeTZh5yHe4yvvH2oHWCoFUovN28nkQYnAIIGAZh1ySiSIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797171171;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=APEoB5AbLb8gWV7QHFsIZRSnsozT8nhPnFS65OOR5xk=;
-	b=iDcPR166Bw+sz5qOSTnezkTTazXZV8shH4RArSdviCc6hs8dccHKBoBUalRMor4ulRMe
-	 Rz/bGLS+rhJX5IkX14Kr9PAg7UtYk0DP/EyLkon68B4Rn32Bml1oHUzBj3sheUPruMJ14
-	 TD6rRuxXLxsG+RoBPgoz+9nraetdZdoHK1CunqHtzSpVZUAYqkiE8O7OICPUAoY4MZNsa
-	 MNldmoVpcNpV4NDEQZbOBUMWFj41ik7nYBPPvu26djYrWyF+M5HwhAvS0nKDHGqrDoFoM
-	 NQRpSBZ99rsfZP1S6ZI6fWSjmx7kte8udGDMCONCiFsEv5omz116gwe4uu+BQXlx4bQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171168;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=3QjokmJGYzBClkH/JPSF2ZWFPT4vhxwOR5rstZEIWk0=;
+	b=FpH/MI2XHUKFsokjC/NOqFP6XUu3Ai8g3PdGFsrnIywmP60GVSvViH52KcvRnl0+0Dla
+	 yu9JwhS087sGRZy08IRCWQWtseELZlzvr/aMJJaJXbpDqPMB+Cc9rGqPxOj5N/6DDWcda
+	 CSQNsGxmf5FYLrJlyS5nBqV/j2q5Drmhkc6g7kCBe4477XIaM3okwpLmO8IPALI0JQmwT
+	 1IiLDrEw2jUt+ifS0rMfPpCJ8UA2YgbLoLUYwnu04Ls2a6Xdn9pQOvavpvYfR6kq/Iobe
+	 zumGNUUxAYY+NVmS6aLKP5Z/Qn7wInqZzPbJ8clpzD7hZ9CNSkicDJG2ks1cfs2+hrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F/a4kI/a";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mALlSU6T;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44A30606A329;
-	Sun, 13 Dec 2026 14:12:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0785A606A31D;
+	Sun, 13 Dec 2026 14:12:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0785A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F/a4kI/a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE8AE1F01562;
-	Sun, 13 Dec 2026 14:12:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797171170;
-	bh=APEoB5AbLb8gWV7QHFsIZRSnsozT8nhPnFS65OOR5xk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=F/a4kI/abuuOm+eZCrBkKsXoz5P1Gx+TS6mTjYq3tf6XFRGmUM+W35Tw+tx5w/lqa
-	 Y+wTWNkSCXAjbKoj0PKssJr489CkubcPbhcuyIFdETfbHtkVGev/eYDJ8aUI/Y6zX3
-	 RBcEMW1A9K55QrxPiNfEHa7uB7pYBGY44cRYukhcvpfWAbRIjJoRUZ7L9i56yIhTR5
-	 hkKuqklPlpuF7CjjsMHs74S8aHdK0yqf+GbkEKaYaYsDpWmdpqFmp/RHb/z7S2WTd3
-	 S5BQpc28DNHrkgSwxZS3tzBVMzGwdzisuIp6Z6On9JojwjtvRBaka7+nti/X3tE1JD
-	 kC8On8ycTWt1w==
-Message-ID: <65212436-d642-459b-ac7f-8db793b18294@kernel.org>
-Date: Sun, 13 Dec 2026 15:12:46 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mALlSU6T
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797171169; x=1828707169;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=3QjokmJGYzBClkH/JPSF2ZWFPT4vhxwOR5rstZEIWk0=;
+  b=mALlSU6TarNDnWxTqEiYGAAQtgwRG/m15oLrAO9HbmyNRzd+R+PUE9hT
+   v5IPDdsLiYwj4hGXBxOhXMujPIvExk8CeRYAYkfRPMprSzzw7ksD49kNW
+   GOTZUWDcP/VCI67pNi4bKamljhk4CYDfizXOpogmM++aMc+QlmtaMc0y7
+   Zalm012PBv38qrKP/YwLJnn2muW1liSySjwGk6exWzo1f5KT67zjJEOZQ
+   2LzRcymE45Ug/weTrSWSilyy1/2NIlE1aMvFDlkP/QAbQmNCD1AVXukeI
+   XzsWBsSTUgKgCuD4CgfXFnUNeBpswJR/sQ+vvpeHpnCcIeQlzeneNcZJc
+   w==;
+X-CSE-ConnectionGUID: ceEe9fW8RGCD0U8vI9swzQ==
+X-CSE-MsgGUID: JLnb8u/QSciNhDO5IHB+gg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6218607"
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="6218607"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:12:48 -0800
+X-CSE-ConnectionGUID: 1XMdm4EuR3u4kOvSF8rHHg==
+X-CSE-MsgGUID: WBebZDAzR++VFbkzoSjhHw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="16271649"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:12:41 -0800
+Date: Sun, 13 Dec 2026 16:12:39 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: venkat.yadlapati@yahoo.com
+Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Chunfeng Yun <chunfeng.yun@mediatek.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Badhri Jagan Sridharan <badhri@google.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>, linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org,
+	mfd@lists.linux.dev, linux-iio@vger.kernel.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH 05/11] mfd: Add MediaTek MT6375 SubPMIC
+Message-ID: <ax6n1xr5QT8N3IYC@ashevche-desk.local>
+References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
+ <20261213-aries-mt6375-v1-5-ec9d2d66f980@yahoo.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,73 +97,153 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/4] dt-bindings: apple: Add S5L8940X (A5) and iPhone 4S
- device bindings
-To: shashwath.manjunath@gmail.com, conor+dt@kernel.org, robh@kernel.org,
- krzk+dt@kernel.org
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-References: <20261212-b4-n94ap-dts-v1-0-4b9006995990@gmail.com>
- <20261212-b4-n94ap-dts-v1-1-4b9006995990@gmail.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261212-b4-n94ap-dts-v1-1-4b9006995990@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213-aries-mt6375-v1-5-ec9d2d66f980@yahoo.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On 12/12/2026 19:39, Shashwath via B4 Relay wrote:
-> From: Shashwath <shashwath.manjunath@gmail.com>
+On Sun, Dec 13, 2026 at 02:04:28PM +0530, Venkat Yadlapati via B4 Relay wrote:
 > 
-> Signed-off-by: Shashwath <shashwath.manjunath@gmail.com>
-> ---
->  .../devicetree/bindings/arm/apple,s5l8940x.yaml    | 23 +++++++++
->  .../clock/apple,s5l8940x-pmgr-clk-gate.yaml        | 20 ++++++++
+> The MediaTek MT6375 SubPMIC answers on six I2C addresses, one per
+> register bank. Register addresses are 16 bit for its function drivers:
+> the high byte selects the bank and the low byte the register in it, and
+> bank 0xf2 is the second page of the Type-C controller registers, which
+> take a 16 bit address on the Type-C client.
+> 
+> Add the core driver, which provides that regmap, and the interrupt
+> controller for the charger, ADC and Type-C interrupts, and registers the
+> ADC, charger, fuel gauge and Type-C functions.
 
-NAK, because you sent almost same broken posting 6 or 7 times, without
-even checking the result.
+...
 
-Best regards,
-Krzysztof
+> +config MFD_MT6375
+> +	tristate "MediaTek MT6375 SubPMIC"
+> +	select MFD_CORE
+> +	select REGMAP
+> +	select REGMAP_IRQ
+> +	depends on I2C && OF
+
+Is OF used anyhow? Then why not in conjunction with COMPILE_TEST?
+
+> +	help
+> +	  Say Y or M here to support the MediaTek MT6375 SubPMIC, an I2C power
+> +	  management IC with a battery charger, a fuel gauge, a USB Type-C
+> +	  port controller and an ADC. This driver provides the register
+> +	  access and the interrupt controller shared by its function drivers.
+
+...
+
+> +#include <linux/bitfield.h>
+> +#include <linux/i2c.h>
+> +#include <linux/interrupt.h>
+> +#include <linux/mfd/core.h>
+> +#include <linux/module.h>
+
+> +#include <linux/of.h>
+
+Not used?
+
+> +#include <linux/regmap.h>
+
+The above doesn't follow IWYU principle. The code uses bits.g
+
+...
+
+> +enum {
+> +	MT6375_BANK_TCPC,
+> +	MT6375_BANK_PMU,
+> +	MT6375_BANK_BM,
+> +	MT6375_BANK_HK1,
+> +	MT6375_BANK_HK2,
+> +	MT6375_BANK_TM,
+
+> +	MT6375_NUM_BANKS,
+
+No trailing comma for a terminator.
+
+> +};
+
+...
+
+> +static int mt6375_regmap_read(void *context, const void *reg_buf,
+> +			      size_t reg_size, void *val_buf, size_t val_size)
+
+Wrap logically
+
+static int mt6375_regmap_read(void *context, const void *reg_buf, size_t reg_size,
+			      void *val_buf, size_t val_size)
+
+> +{
+> +	struct mt6375_info *info = context;
+> +	const u8 *reg = reg_buf;
+> +	struct i2c_client *client = mt6375_bank_client(info, reg[0]);
+
+Split assignment. This type is hard to maintain. Always split assignments that
+are validated later on.
+
+> +	struct i2c_msg msgs[2];
+
+Reversed xmas tree order?
+
+> +	int ret;
+> +
+> +	if (!client)
+> +		return -EINVAL;
+> +
+> +	if (reg[0] != MT6375_BANK_TCPC_RT2) {
+> +		ret = i2c_smbus_read_i2c_block_data(client, reg[1], val_size,
+> +						    val_buf);
+
+Make it a single line, it's fine.
+
+> +		if (ret < 0)
+> +			return ret;
+> +		return ret == val_size ? 0 : -EIO;
+
+Unroll this ternary.
+
+> +	}
+> +
+> +	/* The second Type-C page takes the full 16 bit address */
+> +	msgs[0].addr = client->addr;
+> +	msgs[0].flags = 0;
+> +	msgs[0].len = 2;
+> +	msgs[0].buf = (u8 *)reg;
+> +	msgs[1].addr = client->addr;
+> +	msgs[1].flags = I2C_M_RD;
+> +	msgs[1].len = val_size;
+> +	msgs[1].buf = val_buf;
+> +
+> +	ret = i2c_transfer(client->adapter, msgs, ARRAY_SIZE(msgs));
+> +	if (ret < 0)
+> +		return ret;
+> +	return ret == ARRAY_SIZE(msgs) ? 0 : -EIO;
+
+Ditto.
+
+> +}
+
+...
+
+> +static int mt6375_regmap_write(void *context, const void *data, size_t count)
+
+Same comments as per above.
+
+...
+
+> +static const struct regmap_config mt6375_regmap_config = {
+> +	.reg_bits = 16,
+> +	.val_bits = 8,
+> +	.reg_format_endian = REGMAP_ENDIAN_BIG,
+> +	.max_register = MT6375_REG_MAX,
+
+No cache? Why?
+
+> +};
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
