@@ -1,113 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797126869;
-	b=RlVKRrOJZj9/bGJPCaxfGtxBdZF1i0rCAy8BaftW18zTrsrhOTj4QNLVskoD8xRp3Hn0
-	 zuHguB4120BreQ9YSa5ECnkO5/9Gag4YQMSfnf3aUU7HjHWO8D/43Pc8bhmJveabGuooj
-	 KBGlPSL5yz3UcER3zmTvZKQXZWrt49PrcNeYN3s1cbTVjYZriEOvpt7ON6lho2fTLaQ55
-	 x25r6O19HxaxHepsdUQY+PU/ouPvJTQvULU96q601J6DX54n2K+17E0ve6BBlPn3zEwJa
-	 r+23RPW1NpWslBItKODmkghWn3MoJHOeWILYSGFK2S/JiojNKmhWsWLpmJFBtrSCd2w==
+	t=1797126872;
+	b=zH21Hb/NjdliqKWJL2siytXLcdX6CqSlNZPU/2VNLg7d8qIR2OVnepO42B7tF68UK63y
+	 tqh9VXkueazf37UfgeKIavv5kmrXiO9OGpWyI2MV4Detkek8zO2hRzjjE8VUH7cm2ZAYN
+	 GW1VyYmjqrhgaeZtNhN38b/Qs52N7H5GjYzqunSVHEfCmEkWPjm6GnUKr7qIjy7Hh/v9M
+	 d1kLxMKKkre9d5lPIAezK+m8R64acGRrr9Lud5QskrMblAu8GvigLTlSKM59sVlwrt9sZ
+	 vQztuXh58v/qhVvql4dD99t6TUC8A/yqXkGzcr0It5DwTbYacECKN+ZytgFnzwjk8rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797126869;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797126872;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=GrBFgzlWz6tiCPmP2UsuRSXfJoAbBSWaqvcYbIbB+tk=;
-	b=Ei7sE1QEvZlzu9j6V3B2hN0WprmB7BjRQ4JkMx1HhWTRPwBo8QwURIxLzoJMi+w3nLlR
-	 ORD9zeozZFVARp15EStV0IfvojLRiFaOKtls23lnhm7jCbOnettpwaNAeo1Qadn1gdYms
-	 y7CAdYk/qFbiFDOpV0oMGIHWYw54mYkO+HhFycJj7ccZ7aJ9H8spATMCjiM2FkLX/5vpn
-	 Aw08VNp6CMxtHnsDaNEFZHg0Gfu+TYJqgfCd3IySPGnbSG68Rt3CN/VSnvY5Imtk79N2C
-	 bX6GqJB0WxtuLL46J6eHApTFQQrV+FSMhDxzuTC13qFGrzo6xvKSR6TsK61JrEi416g==
+	bh=d27iDG2g2tod3UpQYBDL2YZ/snkVCiyE6S/n6uhMf1A=;
+	b=v4E5IEvH2BxZ8JMcBTi/rEtf50N/xYXS+Cj6HXEG6Wi9uYpudl1oNkNVEqKY7w+KgS+S
+	 hzCLb/wl5d0TefDDr1ytgYcFT/02dPHwW9lApQAN8m7UOZF8FpHmTnYqs29y5C9KHhx5/
+	 ICUvNIodoX1gAqtq7tBuR3WxXXUjFyV/iPNn8vRBA/sf9RTD634/alImatjN3/lgCoLil
+	 ns2212++SYsUPEsf8Vx1w4VqRaXMipzyBJf3U0sTSS27LKM2uOmqbH1ifknfTNNyaQs9z
+	 V5+KGypF3RG3hlryFE61hY8tDVLMhE1IMAhGChtj+o0WldNvRxmfRTXCD9qVR/hdZKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XCSSANNy;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=afL0zaf+;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=W36RwR94;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T8ygBvnp;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 077B7606A33C
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 01:54:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 077B7606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C93EB606A692
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 01:54:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C93EB606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XCSSANNy;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=afL0zaf+
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCIaPnL069160
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 01:54:28 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=W36RwR94;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T8ygBvnp
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCIaGoW3859545
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 01:54:31 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	GrBFgzlWz6tiCPmP2UsuRSXfJoAbBSWaqvcYbIbB+tk=; b=XCSSANNyea1EUaf+
-	SRkQbRUWfxW0s19UuV9skvaanMTFC480AZc34KK66fVwWuuqT7HxLK/kqtLNndI5
-	OS4LuV1ZQsvzXPDtfRm/Iz//SRLeQNZyJ1b1X6ODc6A0Ps3M+FmYg3Xwc3UowvTr
-	3gZgu3f3u9cXxp85LZ2fltcYZ6ZX5SPqRnv7HrjdORuru9SVOI4WvxLq6wVwTY46
-	bkHe2sm0uqV1Sz0jwHro4NNBgL7qLNJMYODVjHSZ4/3cB5Rsiu9dTMcP5zJ7u4bk
-	gBEnwOPxcZyu6j20vMk/dB4cK2kud6UOexBzlzKOhYmwHvSnTvyxdP8El3AMsCRg
-	d/25jg==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyhkstmn-1
+	d27iDG2g2tod3UpQYBDL2YZ/snkVCiyE6S/n6uhMf1A=; b=W36RwR94HEbGswYN
+	PTOg4kapIqd/IGLItlRC6rIPaMAkcqc1CMuTxiQLKIB4vqdY6isLeT1G1t/2LUBO
+	DqB3TRTIGVtvoXk0Mow6/PfaxO109D4roS6y6AEpPuFhzU/9kONYTtXsveguNjbG
+	66Dw7dBYLbFA+5p9HORsUfwgheke1IBLJeYn3h/L4oRrzy9KZ9KRKmxl5Sco+ZZ6
+	TXh8U37h9AlcKT0J2MArhqhxThPnUBLK4qsQGTTnJAJEIp+FRaRCxckT/YfJe9bl
+	LShnB6PdsXw/Xq3a8NXn4ET/G2Ms8p0LHXA2/xWl3xo4mt5m6IVK7Ho0Jp8Ddh9M
+	OrPVlA==
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgygd9sw4-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 01:54:27 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94b0b5cdadfso69845085a.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 17:54:27 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 01:54:30 +0000 (GMT)
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-921df40991cso25090546d6.3
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 17:54:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797126867; x=1797731667; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797126870; x=1797731670; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GrBFgzlWz6tiCPmP2UsuRSXfJoAbBSWaqvcYbIbB+tk=;
-        b=afL0zaf+geGYr5Bq7tWStH/nq/QWbcRzV95upmePePAIKLblYBJjjQ9E0B+iZkagJp
-         BDIBpbRlLdG4HXC2QkvMgbA2rRmx3RJnTeIVx9BGV6R179hbJ4wm0Er82TxJYXV7s9qq
-         C4aF/pdbmTKLoOeDTEV7kRoKX9uroMlxeTECeDWIiRFYZMpV0K8LUBC6swoPJUpUd2pG
-         dDENwZZAUZaxVVBOeu7DwcEZ073Uc6fJ39wpLzlkQZ9b+twVFFNmAm53N5ZUXy2PHRw9
-         LKQW4AHO9t31Lwyl70dAviM7szrOKGvpN4aj5VZSTRmsFcYdWdk329KBzxwLi+BnBHlB
-         DhdQ==
+        bh=d27iDG2g2tod3UpQYBDL2YZ/snkVCiyE6S/n6uhMf1A=;
+        b=T8ygBvnpdFDNkzUwFhdNpRUr9vUHudMm6Zp17B9f3qMLWZ+ksp2gxegqrsUmM31+D9
+         QosVo9hXsqlRHl3JvornkyjXrnMlp5mIG6N04LYR2FKMrryS8zFQXYLFHyDxIqjkodyx
+         Ue4eA4C5BSw2LpROmzDE6oxpHZRV058+ItBsVmRQc/hPBwri4lYOaHUQ7ZJotf6q76JM
+         kiWsJaKjeFAFQikvPTCbAE0+cZxjEE0zNJSnpkoh0ZxbCyLkz0Aq8vgwmYAPM1nR4unm
+         HLlMNJhNLAB6D71JC0CKMajZJg0o1Jg374qhVJMRcToqUIWMuw5mnpHR7cJg83sttZQc
+         RdcQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797126867; x=1797731667;
+        d=1e100.net; s=20260707; t=1797126870; x=1797731670;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GrBFgzlWz6tiCPmP2UsuRSXfJoAbBSWaqvcYbIbB+tk=;
-        b=ZpeajVxHBxAYYfZzth7MlEM18jw9GrwneblRokHxULQnOx2S+yRiIzYYahf2ouM3F4
-         CcGcWQrMouZTfO2ODQxCFxZOgnfgIakxraH4dHyxZMhZS4KcDrtbsCl5P4AeJ4i9lnfJ
-         YlNjqA6qfTo8hB3g05UwZuud6D7tOtjV01GYfL/I2yHjH+5FgTifAmDxjI/2/bw8YJdK
-         ki85ZUmWEfx0ivMehM7bS7794gJlHx492GNbsZLktDGrsKBfLisml5EJbO/L96rg0BIW
-         wEa1svZ0ignTTZRtweYVNBW3xLGSwWL4sso102qkl9NopoiA3ZygsZxthNLbFnYehAmb
-         twcQ==
-X-Forwarded-Encrypted: i=1; AL+hErEoVBXKchbAeStk/XegrgeEd8lbTY1O1cLGDvjNzPYscyXkopFknspcf9a801HTtaekZ7vofdBdnNiAO5g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8kj/TfNqSsE8zYaFE4GWGc4MsnJOu1CUre2xVoLDzJttKGe0Ge
-	tWZwA+U9q5BE20M0zwTzIKzoF8XbcfA6aZH1o5rxBPdY5FY6B6mnGB/aeVBggSIHLdiVBQBj6rc
-	eF30q4Ye06NICbw6sE7hrUZBXO7WpYIrjCsqNjZRCRbl4q+7ItRmL+kweGmogDneWX6E=
-X-Gm-Gg: AZFdTZe0HqGQDs0MpKVRdz6MJzRmdxpXWq/EFqaqBZL3LMAWSADx8csZ2xb+wjzcz7R
-	QREVzy1iy401lfTRLNOWe6GLDjtYHGjN3rOvbThnk5WVr8JveeugIKt0iMyr5EAQe8AGTXrSDm+
-	Ya+Db0aO4mfCmZSXr6mhVozdhPBSgEJdNwawnvUpS6JaEOTzux15+CxS5ZIG5cH85JB/foc+dOQ
-	1fORvOS8n5tTu+39f2WtB25eQYTaymWVJnOh71VwcnzYg03rOLx4ckNLa6dM2friAOiu0j/FvnA
-	Gpe7AMyiPDFUx0MHBDhrF7YeJsFJDaCn0oWumayh3kuA4MbNTLWwSPL1OnsB9Ya5kXtguVmVH/p
-	jDkoSYgOdFuWDasb2eHiO+fz6SXDUccleRVHLuZyzUPo+q+5oknCKwZjvuT9eA/82gsUIOREbS0
-	7yZvx/aMcD+R3RlOcz0yVE0D6jGN3Np3hUpGADiJIHnrCKG9Q/D1pWdwh2SnNrNw==
-X-Received: by 2002:a05:620a:45aa:b0:93e:7ec5:2cfe with SMTP id af79cd13be357-94af87bc280mr626846585a.28.1797126867195;
-        Sat, 12 Dec 2026 17:54:27 -0800 (PST)
-X-Received: by 2002:a05:620a:45aa:b0:93e:7ec5:2cfe with SMTP id af79cd13be357-94af87bc280mr626844085a.28.1797126866698;
-        Sat, 12 Dec 2026 17:54:26 -0800 (PST)
+        bh=d27iDG2g2tod3UpQYBDL2YZ/snkVCiyE6S/n6uhMf1A=;
+        b=ttEh1VsR8dO0JTCk6ZYeD9HBsztt+Ce3Z0nFZJ4Hb13GUfJf3qxx/A0pHr0C9Myo6J
+         IPUgdQQyrVVZURz5r+v2jCSFUONsH8mTnmg94+6zRyhRrfddPztwjSBIQsAbW6Pwwexy
+         hpbJWFRwlmavJICPhzE9wJgTGx5r6NIwSvOBbavReRCGPwjv+3bYFYWEYzwGe6WbwN1p
+         gfqBrFJZ1Nl5LiPLs8+OGO99GriqJ7+FBtYniXGIJQIteRrCmVedG6JldJD2BrF/csO4
+         n7jXz9eV/RH7Ad/L5+RJWsEuyXnh/FhXauxYm3naVsdgYgo3YtukLccZKuRBBKNhXwQt
+         fC+w==
+X-Forwarded-Encrypted: i=1; AL+hErG8zwV1G33+DCiuwAd6erAQYnVJwfUIjyQr8V+XWLwyHty7dz02brbEPtWt7+bZGEGk5BLfGDH6etaHW18=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8sPXArBPKx/JrXAiKR4vi5JngHPf5vSNxmkLMaeZ2D9H0vXQ5n
+	60rhBbM76IMXGFl9JdH2pOFjGj+1Ak5/hYB5pVaWQlue2JmWv7p4H736rYGpvbErODXMeo/n/g1
+	UKpyKmN09yNDtK4PRoqXxuhhL2uKBqaBwrki2Z7Ki5wslx2RG2q+eF9a2ORqQbAkPmFY=
+X-Gm-Gg: AZFdTZcTyJSoCWQ/FeozrgwWh/TvyUIGv5EsgOZbqwmE4yBe9cd9T5L9P/XbI3vBJQL
+	1C8cwjePIMD29L/moahX0spESc6aDJWSAWBHvNHX0Duyk8P9bMA1AqrqKR5hGOgAlkfHv7VVTXM
+	RESJSH3zHHVMBwY7uUazrLtsLlfQA9UXkH0thigPsvwU4RMm6FI9ckaNPXLL2QwnF6AgEanR6AK
+	gKTIJ9ht8aFEMHExjiWVXm+9qUgOOaIMSC4QEMIIoK1+1xYBFQGUTNKutd7LJPSL1oDk0bmQmGp
+	K99uwH+5/4j33xdQgKKbDASTMaPD8+kOxcun5RnNWMa6hlUBP7NE+LAYqzwCPDiHbp3L/yqD77G
+	Prd8uX7tRBkO/5M2MIr/XlUTkzIq5blkJtVTAn8MXdGa3ZHo0FGGYNbynfczjZb1ir9ueSC/FXl
+	/G77FBTOymGYoeMCFOcpov8yDeEka2OOyHuEEbHpDC4fR8aMOlVO6w51ztpJpWUQ==
+X-Received: by 2002:a05:622a:34c:b0:55c:a104:ebe7 with SMTP id d75a77b69052e-55eab5b0583mr42056601cf.47.1797126869854;
+        Sat, 12 Dec 2026 17:54:29 -0800 (PST)
+X-Received: by 2002:a05:622a:34c:b0:55c:a104:ebe7 with SMTP id d75a77b69052e-55eab5b0583mr42056401cf.47.1797126869332;
+        Sat, 12 Dec 2026 17:54:29 -0800 (PST)
 Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51af89fccsm425242e87.17.2026.12.12.17.54.23
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51af89fccsm425242e87.17.2026.12.12.17.54.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 17:54:24 -0800 (PST)
+        Sat, 12 Dec 2026 17:54:27 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Sun, 13 Dec 2026 03:53:58 +0200
-Subject: [PATCH v3 05/15] media: iris: split Gen2 firmware data for
- vpu2-generation SoCs
+Date: Sun, 13 Dec 2026 03:53:59 +0200
+Subject: [PATCH v3 06/15] media: iris: move the decode format list into the
+ firmware data
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-iris-vp8-v3-5-5ad9bb1e08a8@oss.qualcomm.com>
+Message-Id: <20261213-iris-vp8-v3-6-5ad9bb1e08a8@oss.qualcomm.com>
 References: <20261213-iris-vp8-v3-0-5ad9bb1e08a8@oss.qualcomm.com>
 In-Reply-To: <20261213-iris-vp8-v3-0-5ad9bb1e08a8@oss.qualcomm.com>
 To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
@@ -132,363 +132,364 @@ To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
         Hans Verkuil <hverkuil+cisco@kernel.org>
 Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         linux-kernel@vger.kernel.org,
-        Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
         Gourav Kumar <gourav.kumar@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=12329;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=13912;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=IYHT88dlNiadfctDKkO6CFSE1haFRGEfJQPoHS9aFf0=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrHfq2bOJHiOEfMbER/7qfYgQoPY0djd1cNLk24
- gdP5TFDXy2JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCax36tgAKCRCLPIo+Aiko
- 1ZyNB/9DzNDiviZ132uOVITJfxrIs5pvtqfMaUMXoadTIW4E8jkcueSGo0ETy0tvPfZfPsNaW1Q
- OPsOUNy/PCti83dTg9Kg4/NlIR7XEZK5/VKYAv4MPJtbfkTThsQBbITvep8EmdFM7UHeuXoECxl
- 9/MwZNj3zpGgwntZuu/mqfRXqYUE+BtuqPMcOWAdN5PVxPh9Z5SNhI3f5eZlm+wFx9/gU9nKytf
- oJvcy1PpfNrRmKRJD2pt2gslMxd+29Rl3fuGUzd+jS7mUjxnMPP5/+sR5EhqAOvSD1yodGbSxRb
- Gh9BHBfQYOpYESgP4puDytX//fLY5tJ7T7IROM8gcO8/1ejK
+ bh=heWLODohnM7ipxqz28BWTFsIhUwu9BcgudPBXYUAKwU=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrHfq3n6PgfKBA9ZrEqUfVfC/U9kvNKfNykr0q2
+ pm3VjNr+CCJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCax36twAKCRCLPIo+Aiko
+ 1YMjB/9aqL/cJgT7Awy8C3utuaS8uPvR7wN6eS1RqmkAMQSmEg3UuX5/bhet3leZECWU140Wjvu
+ 5Mca0rdzqAT6xuScmu2CvO472bQbwSsH6NzGxn8n5teS5r+3tLNTXwKLsDyEPyFEnMjGMw0i9TI
+ KqJAstG0Usx6hcHB5d9Iii4Jfs5Lrx+R7mQWUwC0CKQUO7NiZ0/8HlKjIZeayqmeaCUR1ii3v3H
+ U7Wxy7tGFe3Yh80FdChYLov3/gXoRy3//9+Mn+cSFGItEIm5d2a35tzTf09pBsDzVCZ8wggXpwY
+ uzv50FwztndXeFRmHpHvLK78H8zu7ikaaBvZ1So6zXBu2W2o
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDAwNyBTYWx0ZWRfX6mNURszfxvEt
- cXDMAEVtvcHZCdZMGnMT3cMg8USx6KPQNx1xlLDPM9A3JNa6OJLALX97Vt/lqIIkVkH8nITrQFS
- aNVyUJeDgoJY0Ko93VL8Npzqg2lWi+s=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDAwNyBTYWx0ZWRfX+tBMz41+CuEL
- XqiPgXs1B0pxOAFHEbg3nOGFSQ843vBx++rzijRktI1CIC78dbas8YdHf04z/FGYVH1ObVgWpuD
- MzMfboiQA1qcRb4b8Jv2U/UmLWdd1LlwmGz6vU2+xYj274dBgajI6nwI7IL4YOljuvglvs/bxpC
- wohcq5XWJnBBVIF1F4dElq49aw/yK2c4vq7YqJ6E3CWt2ntGw/W3hxXmvbqmhwZJ9FIeeWsejjM
- oOBD93icaZU63pqwfpib6mMjHlmEYWzn3Eka4z0uwP2yW3cfsp819MxoX/uClSyxtLsAx+FnNjO
- ZxG5FF5QMvepxX1OxoUFj/bUN/gSv1yd9KNfVIyR03d6qbUFrLTFSe46Fd5pusszjkGcrXQOggE
- XHfjjUgXmFO+aWaGhNfxuppVo4KWIysl4mOA4LbbHJ/NggDkRLMK3W1up/SJzLN3lPju/NvcjY3
- bj5AB6Sy1ys1/9Cf/lg==
-X-Proofpoint-GUID: oLDD7VM7SJomkPnK182GdQUCdtYcWEXK
-X-Authority-Analysis: v=2.4 cv=Uo72pOwB c=1 sm=1 tr=0 ts=6b1dfad3 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDAwNyBTYWx0ZWRfX4iKN0YRAjuJC
+ Ioy7vwKHU+thej9e/K1fKNARMrKBxv/ZjJ7aWfMrCABv2/9oSRZ03kGYJ5M4SS5OukCNlXEpkkE
+ YO1U9Re88jL/2+bvICLhzcfVMjmHWglAG4zvnFidTEkI08Zxnv1pv+/4StLmokHvuoazbBFyTne
+ Y85kO5J58vzNzyeyXtCa8Z7sWcfZpMOtj9IATOzldobjhAb//P4ts/pgURgJg3QCth5XO0WJHgK
+ sHcUUb/fKUHC0d0ZddB6xSB2GM7AVi1QkIT1LcfdYRFKhhRZ4qT/03Hzora1VgV3ycjDrFPedeD
+ Zjf6bZoumoJNkCBvK9u4niSshQBEuSAfrTxSEEYIyzTNNTwkPf20N5xGy5Ok50Yfli3G/iMOi0H
+ AzqfZ3hySzQWRMhHoMRoGyKzxtkCBmoX6Jsoaa1OWDNITs6vvoIXH/6OQSudnEYGKBcR5tFrf07
+ KxPNLmTR40p9CqZ4Fag==
+X-Proofpoint-ORIG-GUID: a0ETs4FF1ZgDMkR87wrLm8gcQKRBVuBN
+X-Proofpoint-GUID: a0ETs4FF1ZgDMkR87wrLm8gcQKRBVuBN
+X-Authority-Analysis: v=2.4 cv=FYCiV5+6 c=1 sm=1 tr=0 ts=6b1dfad6 cx=c_pps
+ a=wEM5vcRIz55oU/E2lInRtA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
- a=YhTWvQ8dHX1ZSL8Lz_0A:9 a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-ORIG-GUID: oLDD7VM7SJomkPnK182GdQUCdtYcWEXK
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
+ a=qfAvZnUovwnm1iIMXMEA:9 a=QEXdDO2ut3YA:10 a=OIgjcC2v60KrkQgK7BGD:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDAwNyBTYWx0ZWRfXx2wsvKz2SNRo
+ usWXLXLhu8SRclQCCQ1NZpVhDqt1ZcGQcAGfDoYWqJzk6BW4k8Ol3fx5eC1PWbjJmH6VLmmw1Ti
+ lFl9qmlx2EQBKaQQJ43XyaYyubdUc50=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 adultscore=0 malwarescore=0 impostorscore=0 phishscore=0
- clxscore=1015 priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0
+ priorityscore=1501 adultscore=0 spamscore=0 lowpriorityscore=0 suspectscore=0
+ bulkscore=0 malwarescore=0 phishscore=0 clxscore=1015 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130007
 
-The single iris_hfi_gen2_data instance is shared by both vpu3x SoCs
-(sm8550/sm8650/sm8750/x1p42100), which support AV1, and the vpu2 SoC
-sc7280, which does not. This is harmless today because the list of
-advertised decode formats is kept separately in the per-SoC platform
-data, but it prevents moving those format lists onto the firmware data
-where they belong: a shared struct cannot describe both an AV1-capable
-and an AV1-incapable generation.
+The set of supported coded formats depends on the firmware generation:
+a single SoC can boot either Gen1 or Gen2 firmware, and some codecs are
+only supported by one generation. The decode format list was however
+kept per-SoC in iris_platform_data::inst_iris_fmts, which is too coarse
+to express this - a per-SoC list cannot describe the two different format
+sets the same SoC exposes depending on which firmware it booted.
 
-Add a dedicated iris_hfi_gen2_vpu2_data instance for vpu2-generation
-SoCs booting Gen2 firmware, using a decode cap table and config
-parameter lists with all AV1-specific entries dropped, and point
-sc7280's Gen2 firmware descriptor at it. The vpu3x SoCs keep using
-iris_hfi_gen2_data unchanged.
+Move the decode format list into struct iris_firmware_data, which is
+already selected per firmware generation, and drop the per-SoC
+inst_iris_fmts field. Each firmware data instance now carries the exact
+set of decode formats its generation supports, so the formats advertised
+to userspace always match the running firmware.
 
-No functional change: sc7280 already did not advertise or accept AV1.
+No functional change: every SoC advertises the same decode formats as
+before.
 
-Reviewed-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
 Reviewed-by: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/media/platform/qcom/iris/iris_hfi_gen2.c   | 247 +++++++++++++++++++++
- .../platform/qcom/iris/iris_platform_common.h      |   1 +
- .../media/platform/qcom/iris/iris_platform_vpu2.c  |   2 +-
- 3 files changed, 249 insertions(+), 1 deletion(-)
+ drivers/media/platform/qcom/iris/iris_hfi_gen1.c   | 12 +++++++++++
+ drivers/media/platform/qcom/iris/iris_hfi_gen2.c   | 24 ++++++++++++++++++++++
+ .../platform/qcom/iris/iris_platform_common.h      | 12 +++++++++--
+ .../media/platform/qcom/iris/iris_platform_vpu2.c  | 12 -----------
+ .../media/platform/qcom/iris/iris_platform_vpu3x.c | 17 ---------------
+ .../platform/qcom/iris/iris_platform_vpu_ar50lt.c  |  8 --------
+ drivers/media/platform/qcom/iris/iris_vdec.c       |  8 ++++----
+ 7 files changed, 50 insertions(+), 43 deletions(-)
 
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1.c b/drivers/media/platform/qcom/iris/iris_hfi_gen1.c
+index c377ae1f84db..4b38af68625e 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_gen1.c
++++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1.c
+@@ -421,6 +421,12 @@ static const u32 sm8250_enc_ip_int_buf_tbl[] = {
+ 	BUF_SCRATCH_2,
+ };
+ 
++static const u32 iris_hfi_gen1_dec_fmts[] = {
++	V4L2_PIX_FMT_H264,
++	V4L2_PIX_FMT_HEVC,
++	V4L2_PIX_FMT_VP9,
++};
++
+ const struct iris_firmware_data iris_hfi_gen1_data = {
+ 	.init_hfi_ops = &iris_hfi_gen1_sys_ops_init,
+ 
+@@ -429,6 +435,9 @@ const struct iris_firmware_data iris_hfi_gen1_data = {
+ 	.inst_fw_caps_enc = inst_fw_cap_sm8250_enc,
+ 	.inst_fw_caps_enc_size = ARRAY_SIZE(inst_fw_cap_sm8250_enc),
+ 
++	.dec_fmts = iris_hfi_gen1_dec_fmts,
++	.dec_fmts_size = ARRAY_SIZE(iris_hfi_gen1_dec_fmts),
++
+ 	.dec_input_config_params_default =
+ 		sm8250_vdec_input_config_param_default,
+ 	.dec_input_config_params_default_size =
+@@ -833,6 +842,9 @@ const struct iris_firmware_data iris_hfi_gen1_ar50lt_data = {
+ 	.inst_fw_caps_enc = inst_fw_cap_gen1_ar50lt_enc,
+ 	.inst_fw_caps_enc_size = ARRAY_SIZE(inst_fw_cap_gen1_ar50lt_enc),
+ 
++	.dec_fmts = iris_hfi_gen1_dec_fmts,
++	.dec_fmts_size = ARRAY_SIZE(iris_hfi_gen1_dec_fmts),
++
+ 	.dec_input_config_params_default =
+ 		sm8250_vdec_input_config_param_default,
+ 	.dec_input_config_params_default_size =
 diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2.c b/drivers/media/platform/qcom/iris/iris_hfi_gen2.c
-index 79bbd06ef8d2..79fb74af6ea6 100644
+index 79fb74af6ea6..539e5352763d 100644
 --- a/drivers/media/platform/qcom/iris/iris_hfi_gen2.c
 +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2.c
-@@ -1108,6 +1108,189 @@ static const struct platform_inst_fw_cap inst_fw_cap_sm8550_dec[] = {
- 	},
+@@ -2113,6 +2113,19 @@ static const u32 sm8550_enc_op_int_buf_tbl[] = {
+ 	BUF_SCRATCH_2,
  };
  
-+static const struct platform_inst_fw_cap inst_fw_cap_vpu2_gen2_dec[] = {
-+	{
-+		.cap_id = PROFILE_H264,
-+		.min = V4L2_MPEG_VIDEO_H264_PROFILE_BASELINE,
-+		.max = V4L2_MPEG_VIDEO_H264_PROFILE_CONSTRAINED_HIGH,
-+		.step_or_mask = BIT(V4L2_MPEG_VIDEO_H264_PROFILE_BASELINE) |
-+				BIT(V4L2_MPEG_VIDEO_H264_PROFILE_CONSTRAINED_BASELINE) |
-+				BIT(V4L2_MPEG_VIDEO_H264_PROFILE_MAIN) |
-+				BIT(V4L2_MPEG_VIDEO_H264_PROFILE_HIGH) |
-+				BIT(V4L2_MPEG_VIDEO_H264_PROFILE_CONSTRAINED_HIGH),
-+		.value = V4L2_MPEG_VIDEO_H264_PROFILE_HIGH,
-+		.hfi_id = HFI_PROP_PROFILE,
-+		.flags = CAP_FLAG_OUTPUT_PORT | CAP_FLAG_MENU,
-+		.set = iris_set_u32_enum,
-+	},
-+	{
-+		.cap_id = PROFILE_HEVC,
-+		.min = V4L2_MPEG_VIDEO_HEVC_PROFILE_MAIN,
-+		.max = V4L2_MPEG_VIDEO_HEVC_PROFILE_MAIN_10,
-+		.step_or_mask = BIT(V4L2_MPEG_VIDEO_HEVC_PROFILE_MAIN) |
-+				BIT(V4L2_MPEG_VIDEO_HEVC_PROFILE_MAIN_STILL_PICTURE) |
-+				BIT(V4L2_MPEG_VIDEO_HEVC_PROFILE_MAIN_10),
-+		.value = V4L2_MPEG_VIDEO_HEVC_PROFILE_MAIN,
-+		.hfi_id = HFI_PROP_PROFILE,
-+		.flags = CAP_FLAG_OUTPUT_PORT | CAP_FLAG_MENU,
-+		.set = iris_set_u32_enum,
-+	},
-+	{
-+		.cap_id = PROFILE_VP9,
-+		.min = V4L2_MPEG_VIDEO_VP9_PROFILE_0,
-+		.max = V4L2_MPEG_VIDEO_VP9_PROFILE_2,
-+		.step_or_mask = BIT(V4L2_MPEG_VIDEO_VP9_PROFILE_0) |
-+				BIT(V4L2_MPEG_VIDEO_VP9_PROFILE_2),
-+		.value = V4L2_MPEG_VIDEO_VP9_PROFILE_0,
-+		.hfi_id = HFI_PROP_PROFILE,
-+		.flags = CAP_FLAG_OUTPUT_PORT | CAP_FLAG_MENU,
-+		.set = iris_set_u32_enum,
-+	},
-+	{
-+		.cap_id = LEVEL_H264,
-+		.min = V4L2_MPEG_VIDEO_H264_LEVEL_1_0,
-+		.max = V4L2_MPEG_VIDEO_H264_LEVEL_6_2,
-+		.step_or_mask = BIT(V4L2_MPEG_VIDEO_H264_LEVEL_1_0) |
-+				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_1B) |
-+				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_1_1) |
-+				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_1_2) |
-+				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_1_3) |
-+				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_2_0) |
-+				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_2_1) |
-+				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_2_2) |
-+				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_3_0) |
-+				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_3_1) |
-+				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_3_2) |
-+				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_4_0) |
-+				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_4_1) |
-+				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_4_2) |
-+				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_5_0) |
-+				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_5_1) |
-+				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_5_2) |
-+				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_6_0) |
-+				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_6_1) |
-+				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_6_2),
-+		.value = V4L2_MPEG_VIDEO_H264_LEVEL_6_1,
-+		.hfi_id = HFI_PROP_LEVEL,
-+		.flags = CAP_FLAG_OUTPUT_PORT | CAP_FLAG_MENU,
-+		.set = iris_set_u32_enum,
-+	},
-+	{
-+		.cap_id = LEVEL_HEVC,
-+		.min = V4L2_MPEG_VIDEO_HEVC_LEVEL_1,
-+		.max = V4L2_MPEG_VIDEO_HEVC_LEVEL_6_2,
-+		.step_or_mask = BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_1) |
-+				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_2) |
-+				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_2_1) |
-+				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_3) |
-+				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_3_1) |
-+				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_4) |
-+				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_4_1) |
-+				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_5) |
-+				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_5_1) |
-+				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_5_2) |
-+				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_6) |
-+				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_6_1) |
-+				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_6_2),
-+		.value = V4L2_MPEG_VIDEO_HEVC_LEVEL_6_1,
-+		.hfi_id = HFI_PROP_LEVEL,
-+		.flags = CAP_FLAG_OUTPUT_PORT | CAP_FLAG_MENU,
-+		.set = iris_set_u32_enum,
-+	},
-+	{
-+		.cap_id = LEVEL_VP9,
-+		.min = V4L2_MPEG_VIDEO_VP9_LEVEL_1_0,
-+		.max = V4L2_MPEG_VIDEO_VP9_LEVEL_6_0,
-+		.step_or_mask = BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_1_0) |
-+				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_1_1) |
-+				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_2_0) |
-+				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_2_1) |
-+				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_3_0) |
-+				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_3_1) |
-+				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_4_0) |
-+				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_4_1) |
-+				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_5_0) |
-+				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_5_1) |
-+				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_5_2) |
-+				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_6_0),
-+		.value = V4L2_MPEG_VIDEO_VP9_LEVEL_6_0,
-+		.hfi_id = HFI_PROP_LEVEL,
-+		.flags = CAP_FLAG_OUTPUT_PORT | CAP_FLAG_MENU,
-+		.set = iris_set_u32_enum,
-+	},
-+	{
-+		.cap_id = TIER,
-+		.min = V4L2_MPEG_VIDEO_HEVC_TIER_MAIN,
-+		.max = V4L2_MPEG_VIDEO_HEVC_TIER_HIGH,
-+		.step_or_mask = BIT(V4L2_MPEG_VIDEO_HEVC_TIER_MAIN) |
-+				BIT(V4L2_MPEG_VIDEO_HEVC_TIER_HIGH),
-+		.value = V4L2_MPEG_VIDEO_HEVC_TIER_HIGH,
-+		.hfi_id = HFI_PROP_TIER,
-+		.flags = CAP_FLAG_OUTPUT_PORT | CAP_FLAG_MENU,
-+		.set = iris_set_u32_enum,
-+	},
-+	{
-+		.cap_id = INPUT_BUF_HOST_MAX_COUNT,
-+		.min = DEFAULT_MAX_HOST_BUF_COUNT,
-+		.max = DEFAULT_MAX_HOST_BURST_BUF_COUNT,
-+		.step_or_mask = 1,
-+		.value = DEFAULT_MAX_HOST_BUF_COUNT,
-+		.hfi_id = HFI_PROP_BUFFER_HOST_MAX_COUNT,
-+		.flags = CAP_FLAG_INPUT_PORT,
-+		.set = iris_set_u32,
-+	},
-+	{
-+		.cap_id = STAGE,
-+		.min = STAGE_1,
-+		.max = STAGE_2,
-+		.step_or_mask = 1,
-+		.value = STAGE_2,
-+		.hfi_id = HFI_PROP_STAGE,
-+		.set = iris_set_stage,
-+	},
-+	{
-+		.cap_id = PIPE,
-+		/* .max, .min and .value are set via platform data */
-+		.step_or_mask = 1,
-+		.hfi_id = HFI_PROP_PIPE,
-+		.set = iris_set_pipe,
-+	},
-+	{
-+		.cap_id = POC,
-+		.min = 0,
-+		.max = 2,
-+		.step_or_mask = 1,
-+		.value = 1,
-+		.hfi_id = HFI_PROP_PIC_ORDER_CNT_TYPE,
-+	},
-+	{
-+		.cap_id = CODED_FRAMES,
-+		.min = CODED_FRAMES_PROGRESSIVE,
-+		.max = CODED_FRAMES_PROGRESSIVE,
-+		.step_or_mask = 0,
-+		.value = CODED_FRAMES_PROGRESSIVE,
-+		.hfi_id = HFI_PROP_CODED_FRAMES,
-+	},
-+	{
-+		.cap_id = BIT_DEPTH,
-+		.min = BIT_DEPTH_8,
-+		.max = BIT_DEPTH_10,
-+		.step_or_mask = 1,
-+		.value = BIT_DEPTH_8,
-+		.hfi_id = HFI_PROP_LUMA_CHROMA_BIT_DEPTH,
-+	},
-+	{
-+		.cap_id = RAP_FRAME,
-+		.min = 0,
-+		.max = 1,
-+		.step_or_mask = 1,
-+		.value = 1,
-+		.hfi_id = HFI_PROP_DEC_START_FROM_RAP_FRAME,
-+		.flags = CAP_FLAG_INPUT_PORT,
-+		.set = iris_set_u32,
-+	},
++static const u32 iris_hfi_gen2_dec_fmts[] = {
++	V4L2_PIX_FMT_H264,
++	V4L2_PIX_FMT_HEVC,
++	V4L2_PIX_FMT_VP9,
++	V4L2_PIX_FMT_AV1,
 +};
 +
- static const struct platform_inst_fw_cap inst_fw_cap_sm8550_enc[] = {
- 	{
- 		.cap_id = PROFILE_H264,
-@@ -2055,6 +2238,70 @@ const struct iris_firmware_data iris_hfi_milos_data = {
- 	.enc_op_int_buf_tbl_size = ARRAY_SIZE(sm8550_enc_op_int_buf_tbl),
- };
++static const u32 iris_hfi_gen2_vpu2_dec_fmts[] = {
++	V4L2_PIX_FMT_H264,
++	V4L2_PIX_FMT_HEVC,
++	V4L2_PIX_FMT_VP9,
++};
++
+ const struct iris_firmware_data iris_hfi_gen2_data = {
+ 	.init_hfi_ops = iris_hfi_gen2_sys_ops_init,
  
-+/*
-+ * Firmware data for vpu2-generation SoCs (e.g. sc7280) booting Gen2 firmware.
-+ * These do not support AV1, so the decode cap table and the config parameters
-+ * omit all AV1-specific entries.
-+ */
-+const struct iris_firmware_data iris_hfi_gen2_vpu2_data = {
-+	.init_hfi_ops = iris_hfi_gen2_sys_ops_init,
+@@ -2123,6 +2136,9 @@ const struct iris_firmware_data iris_hfi_gen2_data = {
+ 	.inst_fw_caps_enc = inst_fw_cap_sm8550_enc,
+ 	.inst_fw_caps_enc_size = ARRAY_SIZE(inst_fw_cap_sm8550_enc),
+ 
++	.dec_fmts = iris_hfi_gen2_dec_fmts,
++	.dec_fmts_size = ARRAY_SIZE(iris_hfi_gen2_dec_fmts),
 +
-+	.core_arch = VIDEO_ARCH_LX,
+ 	.dec_input_config_params_default =
+ 		sm8550_vdec_input_config_params_default,
+ 	.dec_input_config_params_default_size =
+@@ -2189,6 +2205,9 @@ const struct iris_firmware_data iris_hfi_milos_data = {
+ 	.inst_fw_caps_enc = inst_fw_cap_milos_enc,
+ 	.inst_fw_caps_enc_size = ARRAY_SIZE(inst_fw_cap_milos_enc),
+ 
++	.dec_fmts = iris_hfi_gen2_vpu2_dec_fmts,
++	.dec_fmts_size = ARRAY_SIZE(iris_hfi_gen2_vpu2_dec_fmts),
 +
-+	.inst_fw_caps_dec = inst_fw_cap_vpu2_gen2_dec,
-+	.inst_fw_caps_dec_size = ARRAY_SIZE(inst_fw_cap_vpu2_gen2_dec),
-+	.inst_fw_caps_enc = inst_fw_cap_sm8550_enc,
-+	.inst_fw_caps_enc_size = ARRAY_SIZE(inst_fw_cap_sm8550_enc),
+ 	.dec_input_config_params_default =
+ 		sm8550_vdec_input_config_params_default,
+ 	.dec_input_config_params_default_size =
+@@ -2253,6 +2272,9 @@ const struct iris_firmware_data iris_hfi_gen2_vpu2_data = {
+ 	.inst_fw_caps_enc = inst_fw_cap_sm8550_enc,
+ 	.inst_fw_caps_enc_size = ARRAY_SIZE(inst_fw_cap_sm8550_enc),
+ 
++	.dec_fmts = iris_hfi_gen2_vpu2_dec_fmts,
++	.dec_fmts_size = ARRAY_SIZE(iris_hfi_gen2_vpu2_dec_fmts),
 +
-+	.dec_input_config_params_default =
-+		sm8550_vdec_input_config_params_default,
-+	.dec_input_config_params_default_size =
-+		ARRAY_SIZE(sm8550_vdec_input_config_params_default),
-+	.dec_input_config_params_hevc =
-+		sm8550_vdec_input_config_param_hevc,
-+	.dec_input_config_params_hevc_size =
-+		ARRAY_SIZE(sm8550_vdec_input_config_param_hevc),
-+	.dec_input_config_params_vp9 =
-+		sm8550_vdec_input_config_param_vp9,
-+	.dec_input_config_params_vp9_size =
-+		ARRAY_SIZE(sm8550_vdec_input_config_param_vp9),
-+	.dec_output_config_params =
-+		sm8550_vdec_output_config_params,
-+	.dec_output_config_params_size =
-+		ARRAY_SIZE(sm8550_vdec_output_config_params),
-+
-+	.enc_input_config_params =
-+		sm8550_venc_input_config_params,
-+	.enc_input_config_params_size =
-+		ARRAY_SIZE(sm8550_venc_input_config_params),
-+	.enc_output_config_params =
-+		sm8550_venc_output_config_params,
-+	.enc_output_config_params_size =
-+		ARRAY_SIZE(sm8550_venc_output_config_params),
-+
-+	.dec_input_prop = sm8550_vdec_subscribe_input_properties,
-+	.dec_input_prop_size = ARRAY_SIZE(sm8550_vdec_subscribe_input_properties),
-+	.dec_output_prop_avc = sm8550_vdec_subscribe_output_properties_avc,
-+	.dec_output_prop_avc_size =
-+		ARRAY_SIZE(sm8550_vdec_subscribe_output_properties_avc),
-+	.dec_output_prop_hevc = sm8550_vdec_subscribe_output_properties_hevc,
-+	.dec_output_prop_hevc_size =
-+		ARRAY_SIZE(sm8550_vdec_subscribe_output_properties_hevc),
-+	.dec_output_prop_vp9 = sm8550_vdec_subscribe_output_properties_vp9,
-+	.dec_output_prop_vp9_size =
-+		ARRAY_SIZE(sm8550_vdec_subscribe_output_properties_vp9),
-+
-+	.dec_ip_int_buf_tbl = sm8550_dec_ip_int_buf_tbl,
-+	.dec_ip_int_buf_tbl_size = ARRAY_SIZE(sm8550_dec_ip_int_buf_tbl),
-+	.dec_op_int_buf_tbl = sm8550_dec_op_int_buf_tbl,
-+	.dec_op_int_buf_tbl_size = ARRAY_SIZE(sm8550_dec_op_int_buf_tbl),
-+
-+	.enc_ip_int_buf_tbl = sm8550_enc_ip_int_buf_tbl,
-+	.enc_ip_int_buf_tbl_size = ARRAY_SIZE(sm8550_enc_ip_int_buf_tbl),
-+	.enc_op_int_buf_tbl = sm8550_enc_op_int_buf_tbl,
-+	.enc_op_int_buf_tbl_size = ARRAY_SIZE(sm8550_enc_op_int_buf_tbl),
-+};
-+
- static const struct platform_inst_fw_cap inst_fw_cap_gen2_ar50lt_dec[] = {
- 	{
- 		.cap_id = PROFILE_H264,
+ 	.dec_input_config_params_default =
+ 		sm8550_vdec_input_config_params_default,
+ 	.dec_input_config_params_default_size =
+@@ -3141,6 +3163,8 @@ const struct iris_firmware_data iris_hfi_gen2_ar50lt_data = {
+ 	.inst_fw_caps_dec_size = ARRAY_SIZE(inst_fw_cap_gen2_ar50lt_dec),
+ 	.inst_fw_caps_enc = inst_fw_cap_gen2_ar50lt_enc,
+ 	.inst_fw_caps_enc_size = ARRAY_SIZE(inst_fw_cap_gen2_ar50lt_enc),
++	.dec_fmts = iris_hfi_gen2_vpu2_dec_fmts,
++	.dec_fmts_size = ARRAY_SIZE(iris_hfi_gen2_vpu2_dec_fmts),
+ 	.dec_input_config_params_default =
+ 		sm8550_vdec_input_config_params_default,
+ 	.dec_input_config_params_default_size =
 diff --git a/drivers/media/platform/qcom/iris/iris_platform_common.h b/drivers/media/platform/qcom/iris/iris_platform_common.h
-index cddab9a9c375..6318dbaab7e8 100644
+index 6318dbaab7e8..30cfa3d793b2 100644
 --- a/drivers/media/platform/qcom/iris/iris_platform_common.h
 +++ b/drivers/media/platform/qcom/iris/iris_platform_common.h
-@@ -58,6 +58,7 @@ extern const struct iris_firmware_data iris_hfi_gen1_data;
- extern const struct iris_firmware_data iris_hfi_gen1_ar50lt_data;
- extern const struct iris_firmware_data iris_hfi_gen2_data;
- extern const struct iris_firmware_data iris_hfi_milos_data;
-+extern const struct iris_firmware_data iris_hfi_gen2_vpu2_data;
- extern const struct iris_firmware_data iris_hfi_gen2_ar50lt_data;
- extern const struct platform_inst_slice_caps iris_vpu2_vpu3x_slice_caps;
- extern const struct platform_inst_slice_caps iris_ar50lt_slice_caps;
+@@ -278,6 +278,16 @@ struct iris_firmware_data {
+ 	const struct platform_inst_fw_cap *inst_fw_caps_enc;
+ 	u32 inst_fw_caps_enc_size;
+ 
++	/*
++	 * List of coded formats supported by this firmware generation, used to
++	 * advertise decode (bitstream) formats to userspace. This lives in the
++	 * firmware data because a single SoC can boot either firmware
++	 * generation, and some codecs (e.g. VP8, MPEG2, AV1) are only supported
++	 * by one generation.
++	 */
++	const u32 *dec_fmts;
++	unsigned int dec_fmts_size;
++
+ 	const u32 *dec_input_config_params_default;
+ 	unsigned int dec_input_config_params_default_size;
+ 	const u32 *dec_input_config_params_hevc;
+@@ -340,8 +350,6 @@ struct iris_platform_data {
+ 	const char * const *controller_rst_tbl;
+ 	unsigned int controller_rst_tbl_size;
+ 	u64 dma_mask;
+-	const u32 *inst_iris_fmts;
+-	u32 inst_iris_fmts_size;
+ 	struct platform_inst_caps *inst_caps;
+ 	const struct platform_inst_slice_caps *slice_caps;
+ 	const struct tz_cp_config *tz_cp_config_data;
 diff --git a/drivers/media/platform/qcom/iris/iris_platform_vpu2.c b/drivers/media/platform/qcom/iris/iris_platform_vpu2.c
-index becbe3776544..923898067540 100644
+index 923898067540..5b3518935aba 100644
 --- a/drivers/media/platform/qcom/iris/iris_platform_vpu2.c
 +++ b/drivers/media/platform/qcom/iris/iris_platform_vpu2.c
-@@ -32,7 +32,7 @@ static const struct iris_firmware_desc iris_vpu20_p1_gen1_desc = {
+@@ -43,12 +43,6 @@ static const struct iris_firmware_desc iris_vpu20_p4_gen1_desc = {
+ 	.fwname = "qcom/vpu/vpu20_p4.mbn",
  };
  
- static const struct iris_firmware_desc iris_vpu20_p1_gen2_s6_desc = {
--	.firmware_data = &iris_hfi_gen2_data,
-+	.firmware_data = &iris_hfi_gen2_vpu2_data,
- 	.get_vpu_buffer_size = iris_vpu33_buf_size,
- 	.fwname = "qcom/vpu/vpu20_p1_gen2_s6.mbn",
+-static const u32 iris_fmts_vpu2_dec[] = {
+-	V4L2_PIX_FMT_H264,
+-	V4L2_PIX_FMT_HEVC,
+-	V4L2_PIX_FMT_VP9,
+-};
+-
+ static struct platform_inst_caps platform_inst_cap_vpu2 = {
+ 	.min_frame_width = 128,
+ 	.max_frame_width = 8192,
+@@ -96,8 +90,6 @@ const struct iris_platform_data milos_data = {
+ 	.clk_rst_tbl = iris_clk_reset_table_vpu2,
+ 	.clk_rst_tbl_size = ARRAY_SIZE(iris_clk_reset_table_vpu2),
+ 	.dma_mask = 0xe0000000 - 1,
+-	.inst_iris_fmts = iris_fmts_vpu2_dec,
+-	.inst_iris_fmts_size = ARRAY_SIZE(iris_fmts_vpu2_dec),
+ 	.inst_caps = &platform_inst_cap_milos,
+ 	.tz_cp_config_data = tz_cp_config_vpu2,
+ 	.tz_cp_config_data_size = ARRAY_SIZE(tz_cp_config_vpu2),
+@@ -124,8 +116,6 @@ const struct iris_platform_data sc7280_data = {
+ 	.opp_clk_tbl = sc7280_opp_clk_table,
+ 	/* Upper bound of DMA address range */
+ 	.dma_mask = 0xe0000000 - 1,
+-	.inst_iris_fmts = iris_fmts_vpu2_dec,
+-	.inst_iris_fmts_size = ARRAY_SIZE(iris_fmts_vpu2_dec),
+ 	.inst_caps = &platform_inst_cap_vpu2,
+ 	.slice_caps = &iris_vpu2_vpu3x_slice_caps,
+ 	.tz_cp_config_data = tz_cp_config_vpu2,
+@@ -158,8 +148,6 @@ const struct iris_platform_data sm8250_data = {
+ 	.opp_clk_tbl = sm8250_opp_clk_table,
+ 	/* Upper bound of DMA address range */
+ 	.dma_mask = 0xe0000000 - 1,
+-	.inst_iris_fmts = iris_fmts_vpu2_dec,
+-	.inst_iris_fmts_size = ARRAY_SIZE(iris_fmts_vpu2_dec),
+ 	.inst_caps = &platform_inst_cap_vpu2,
+ 	.tz_cp_config_data = tz_cp_config_vpu2,
+ 	.tz_cp_config_data_size = ARRAY_SIZE(tz_cp_config_vpu2),
+diff --git a/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c b/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c
+index e963cb116313..b3d66bd5a937 100644
+--- a/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c
++++ b/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c
+@@ -50,13 +50,6 @@ static const struct iris_firmware_desc iris_vpu35_p4_gen2_desc = {
+ 	.fwname = "qcom/vpu/vpu35_p4.mbn",
  };
+ 
+-static const u32 iris_fmts_vpu3x_dec[] = {
+-	V4L2_PIX_FMT_H264,
+-	V4L2_PIX_FMT_HEVC,
+-	V4L2_PIX_FMT_VP9,
+-	V4L2_PIX_FMT_AV1,
+-};
+-
+ static const struct icc_info iris_icc_info_vpu3x[] = {
+ 	{ "cpu-cfg",    1000, 1000     },
+ 	{ "video-mem",  1000, 15000000 },
+@@ -109,8 +102,6 @@ const struct iris_platform_data qcs8300_data = {
+ 	.opp_clk_tbl = iris_opp_clk_table_vpu3x,
+ 	/* Upper bound of DMA address range */
+ 	.dma_mask = 0xe0000000 - 1,
+-	.inst_iris_fmts = iris_fmts_vpu3x_dec,
+-	.inst_iris_fmts_size = ARRAY_SIZE(iris_fmts_vpu3x_dec),
+ 	.inst_caps = &platform_inst_cap_qcs8300,
+ 	.slice_caps = &iris_vpu2_vpu3x_slice_caps,
+ 	.tz_cp_config_data = tz_cp_config_vpu3,
+@@ -141,8 +132,6 @@ const struct iris_platform_data sm8550_data = {
+ 	.opp_clk_tbl = iris_opp_clk_table_vpu3x,
+ 	/* Upper bound of DMA address range */
+ 	.dma_mask = 0xe0000000 - 1,
+-	.inst_iris_fmts = iris_fmts_vpu3x_dec,
+-	.inst_iris_fmts_size = ARRAY_SIZE(iris_fmts_vpu3x_dec),
+ 	.inst_caps = &platform_inst_cap_sm8550,
+ 	.slice_caps = &iris_vpu2_vpu3x_slice_caps,
+ 	.tz_cp_config_data = tz_cp_config_vpu3,
+@@ -181,8 +170,6 @@ const struct iris_platform_data sm8650_data = {
+ 	.opp_clk_tbl = iris_opp_clk_table_vpu3x,
+ 	/* Upper bound of DMA address range */
+ 	.dma_mask = 0xe0000000 - 1,
+-	.inst_iris_fmts = iris_fmts_vpu3x_dec,
+-	.inst_iris_fmts_size = ARRAY_SIZE(iris_fmts_vpu3x_dec),
+ 	.inst_caps = &platform_inst_cap_sm8550,
+ 	.slice_caps = &iris_vpu2_vpu3x_slice_caps,
+ 	.tz_cp_config_data = tz_cp_config_vpu3,
+@@ -213,8 +200,6 @@ const struct iris_platform_data sm8750_data = {
+ 	.opp_clk_tbl = iris_opp_clk_table_vpu3x,
+ 	/* Upper bound of DMA address range */
+ 	.dma_mask = 0xe0000000 - 1,
+-	.inst_iris_fmts = iris_fmts_vpu3x_dec,
+-	.inst_iris_fmts_size = ARRAY_SIZE(iris_fmts_vpu3x_dec),
+ 	.inst_caps = &platform_inst_cap_sm8550,
+ 	.slice_caps = &iris_vpu2_vpu3x_slice_caps,
+ 	.tz_cp_config_data = tz_cp_config_vpu3,
+@@ -251,8 +236,6 @@ const struct iris_platform_data x1p42100_data = {
+ 	.opp_clk_tbl = x1p42100_opp_clk_table,
+ 	/* Upper bound of DMA address range */
+ 	.dma_mask = 0xe0000000 - 1,
+-	.inst_iris_fmts = iris_fmts_vpu3x_dec,
+-	.inst_iris_fmts_size = ARRAY_SIZE(iris_fmts_vpu3x_dec),
+ 	.inst_caps = &platform_inst_cap_sm8550,
+ 	.slice_caps = &iris_vpu2_vpu3x_slice_caps,
+ 	.tz_cp_config_data = tz_cp_config_vpu3,
+diff --git a/drivers/media/platform/qcom/iris/iris_platform_vpu_ar50lt.c b/drivers/media/platform/qcom/iris/iris_platform_vpu_ar50lt.c
+index 43460b82ae77..59b5460dd3b9 100644
+--- a/drivers/media/platform/qcom/iris/iris_platform_vpu_ar50lt.c
++++ b/drivers/media/platform/qcom/iris/iris_platform_vpu_ar50lt.c
+@@ -25,12 +25,6 @@ static const struct iris_firmware_desc iris_vpu_ar50lt_p1_gen2_s6_desc = {
+ 	.fwname = "qcom/vpu/ar50lt_p1_gen2_s6.mbn",
+ };
+ 
+-static const u32 iris_fmts_ar50lt_dec[] = {
+-	V4L2_PIX_FMT_H264,
+-	V4L2_PIX_FMT_HEVC,
+-	V4L2_PIX_FMT_VP9,
+-};
+-
+ static const struct bw_info iris_bw_table_dec_ar50lt[] = {
+ 	{ ((1920 * 1080) / 256) * 60, 1564000, },
+ 	{ ((1920 * 1080) / 256) * 30,  791000, },
+@@ -100,8 +94,6 @@ const struct iris_platform_data qcm2290_data = {
+ 	.opp_clk_tbl = iris_opp_clk_table_ar50lt,
+ 	/* Upper bound of DMA address range */
+ 	.dma_mask = 0xe0000000 - 1,
+-	.inst_iris_fmts = iris_fmts_ar50lt_dec,
+-	.inst_iris_fmts_size = ARRAY_SIZE(iris_fmts_ar50lt_dec),
+ 	.inst_caps = &platform_inst_cap_ar50lt,
+ 	.slice_caps = &iris_ar50lt_slice_caps,
+ 	.tz_cp_config_data = tz_cp_config_ar50lt,
+diff --git a/drivers/media/platform/qcom/iris/iris_vdec.c b/drivers/media/platform/qcom/iris/iris_vdec.c
+index 0dd33ff447bb..737ccad68314 100644
+--- a/drivers/media/platform/qcom/iris/iris_vdec.c
++++ b/drivers/media/platform/qcom/iris/iris_vdec.c
+@@ -83,8 +83,8 @@ static bool check_format(struct iris_inst *inst, u32 pixfmt, u32 type)
+ 
+ 	switch (type) {
+ 	case V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE:
+-		fmt = inst->core->iris_platform_data->inst_iris_fmts;
+-		size = inst->core->iris_platform_data->inst_iris_fmts_size;
++		fmt = inst->core->iris_firmware_data->dec_fmts;
++		size = inst->core->iris_firmware_data->dec_fmts_size;
+ 		break;
+ 	case V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE:
+ 		if (ubwc->ubwc_enc_version) {
+@@ -118,8 +118,8 @@ static u32 find_format_by_index(struct iris_inst *inst, u32 index, u32 type)
+ 
+ 	switch (type) {
+ 	case V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE:
+-		fmt = inst->core->iris_platform_data->inst_iris_fmts;
+-		size = inst->core->iris_platform_data->inst_iris_fmts_size;
++		fmt = inst->core->iris_firmware_data->dec_fmts;
++		size = inst->core->iris_firmware_data->dec_fmts_size;
+ 		break;
+ 	case V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE:
+ 		if (ubwc->ubwc_enc_version) {
 
 -- 
 2.47.3
