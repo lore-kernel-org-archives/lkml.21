@@ -1,148 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.111
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797183591;
-	b=XU4HbfVzDwROXTKZEAWwzXpf0JW98tyMSG0m7DX51xAC/6Rk/PnmPu6bp5ScpTS44uaq
-	 6Er2p+9FXoL5br50m3JyFTWn+ULEjXPAMGvLfxzPCfLjTteTFk+xC+k72Zxj0JToJ8kSs
-	 A/VAWw/tR0OmP72OI8VbLN5lPwQAUaDP7YcusvmhsSr8E+vP41hl47cDEt1QsvydX5QOs
-	 7y6lbledessQIyjDo2/0PZrcP8gaW0FgrEHVhdE1XMWpPYluFNaKCcU8gJ4uBSjY36E7I
-	 UaixdQH2Mby2EFtiuWZqip5XEQmSXJuv0PtyEAcsLwilmMWD/tyV4x1UFI3xKRYhJug==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797183591;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=RW5Q2l0bWHsCCCoRiv8SiQD98JP+1iBRsOT9OdDelrY=;
-	b=2U5v6OXCXi37yBuDTjwLzh7wgEihyoyXkWYwyYdU0LoGVuALrlriIp2A/MAMmQ30nSHH
-	 dxkjViBgJHeNSX02FdBY3T8hiFbMcH1jZy3hMvtduttrfBWdR57TPIRttBe5UbtxD2Et5
-	 c5DfciDRMZegGDa3iR0zAhwpArKeBo8/+dpJpbur+zULn+aBlnuDFaWr27kSN2FJbxAK6
-	 8GVhuMqEbGnlfVWQJ8w+D1JDbewE54iwIYDVE4HjS2+jcQtnXiXF1CI2p78IM6EZFG/vW
-	 2LmYFrmu7bTKLEW3qznI792Por6ppmXGb6jdIBn4/lotxgO1l/HDO5r781co4HnHdUg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.etsu.edu;
-	spf=pass smtp.mailfrom=mail.etsu.edu;
-	dkim=pass header.d=mail.etsu.edu header.i=@mail.etsu.edu header.a=rsa-sha256 header.s=selector2 header.b=JjP8NDCv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.111
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11022111.outbound.protection.outlook.com [52.101.53.111])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797183783;
+	b=xXeH3XowfJ/VOOOZoa6ZaZpv8ANhbp/FSwO+ol2zuVcO5G7hOITdplNfjLhFJQT6glzt
+	 /PjxItOU8rKJV2fwWzdUBoVTo32YfK+2wmlB+g4YKYiatXJX/JEYKXBTwBZgsXpPsBxmL
+	 8xEoIJ8JKqBG+LsIm2GJ1S8JIIGlvLeOdICCwIOWGTxfqvCsI7LVlP/OS08WCmPBfJiDG
+	 0xoypoZ/fiI17JDZzu/J2HZM+Zt9L7ShBc1wacmtY8e+/59ztLYaEUNM0Yd19sTwVvnaz
+	 3uniIVNVugHwHt8n+fsMv/F+kwTIqRVUDwRHfyKkQ11/KoLoum22eCBuS32koeRkbIg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797183783;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=V7RW22JUZSxMHPlV6dTz4CcjYcCsBZUsp0dVQpMZRR0=;
+	b=bHfZS48Hf7qnDn5tg5VDJRd3bT8VqAGmwsTl+dTGuyGfDbPoemkO1LiiGBvMTqT9TYiZ
+	 drAGDB5uCjnt4cqYJq6nS25cxO1MQSjXO80damQOEbvRlPXmUwOXyE45my1Zhd5BZ3HQw
+	 yD2FCt9jvyeqZrah0u+H+JLF89b/hDtJnWtNBSkzecjWKy3C9IkGaHvdTh9CQzg4t884R
+	 +Cg0DhWTI5ZDF0HIk7hXgS6s9cEbXwxxm8j5NvDS5Ft0hhazVJ1Ai3k4xHcCfg5gCwWVx
+	 hM05m1qwcQ/SbG8OLbnrRhnhM1DjqPJJ/r+k7yxPi8RG58En+f1r/1QrndT+AJWAJJA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KjW3eurV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFEAE606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:39:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFEAE606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.etsu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.etsu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73088606A31D;
+	Sun, 13 Dec 2026 17:43:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mail.etsu.edu header.i=@mail.etsu.edu header.a=rsa-sha256 header.s=selector2 header.b=JjP8NDCv
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TNUhnCmJd4Ti5/jwKGBbCOzoY2YGkGWyVJShJyA0zVdjILGjyjnpR7LcRXkuyk4H5UipvTAhsFrQCh4uEFhyeCu/EgVEHQv1xxto3LNopnl63RfUQD/cu5xEdayh2Hit+DprDmbY9mPAPTNyIJU7cubcY+3YSY0u+D2g4LoIbwmlb5Puv+CPxvG6OKJdv+gtdalZvUNKRD7EQkcT2YmYN8Hp1e5Mymx1wWCiwHhMVUn6jEdQ+isVokfsIVUMkH8H4aIaN4s9T0C3g8vev9IV/tQxvMljvPygfobEmpW0oSA5MUyO8g8+yJnGs1A8HWrClcXaFXqA+37ivRF5rnvpmQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RW5Q2l0bWHsCCCoRiv8SiQD98JP+1iBRsOT9OdDelrY=;
- b=dAmYgFS9gInqgu5yLfbkfKKoZ3hsotKf5w1tMFfzyw+RSKWemAEK34v4ZNVJOfwq+xptsFMb1bTi87l+3aAzgmBkxopNYoQCDj84ixWDOOv/q1ilhEpllD0lg1MnhqU5XCjRHj3NhOKPpTlkXrgsiQPiZDB7MKmbZ/53nxI8AWEkTk+HymmnlfoohORpBbhUUry6ykNAu2okvNozPvMDj91mShq8KH0VAl/ag05pNuaG7BEE6PgboGsa+K7hyJI8NXxn6wQpIB6PogORYbgOpNBTyYWNlgq8raN6nJpSSjT+jUpY6n8lk2Bge52FmpVA4bZyROpv7CSVqMV10XUbRA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=mail.etsu.edu; dmarc=pass action=none
- header.from=mail.etsu.edu; dkim=pass header.d=mail.etsu.edu; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mail.etsu.edu;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=RW5Q2l0bWHsCCCoRiv8SiQD98JP+1iBRsOT9OdDelrY=;
- b=JjP8NDCvwSzf7LixXQueHBShNItRAYhd3/qSdc5QKHojj98MrxMHdQN7COYePvnvVJ1aLbxfgKwSE+YLJyEatl+l9nGRcl56c8JGacRucXCGMbREC3Rg53ju78RRjIMIyG5WdBWWnKESe06ibacLhCx/hqaOBLNs2wnwO1vuRopnHyUZa82XCfR+Qtomr3CxeSRfq4gswE8cdzjL0bsCwJm0z5Vkm9cfVS0Fb5m5Xh8Jk7KGZJkAfsKGvYAn4aBFWd7r9imbZHsZekfXss8QI9Qh0g1G1Lj4RSK0sW0Ef8TsW/HW9RYvheqf3/vfKpoGHr7+V198HLDXlwFlIQXFAQ==
-Received: from EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM (2603:10b6:303:24f::13)
- by CO1P222MB0387.NAMP222.PROD.OUTLOOK.COM (2603:10b6:303:15e::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Sun, 13 Dec
- 2026 17:39:46 +0000
-Received: from EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM
- ([fe80::273:2936:ba29:b9ab]) by EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM
- ([fe80::273:2936:ba29:b9ab%5]) with mapi id 15.21.0688.013; Sun, 13 Dec 2026
- 17:39:44 +0000
-From: "Horne, Joshua David" <HORNEJD@mail.etsu.edu>
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
-	Rodrigo Siqueira <siqueira@igalia.com>, Alex Deucher
-	<alexander.deucher@amd.com>, =?iso-8859-1?Q?Christian_K=F6nig?=
-	<christian.koenig@amd.com>, David Airlie <airlied@gmail.com>, Simona Vetter
-	<simona@ffwll.ch>, Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>, Mario
- Kleiner <mario.kleiner.de@gmail.com>, "Horne, Joshua David"
-	<HORNEJD@mail.etsu.edu>
-CC: "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>,
-	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [PATCH 1/2] drm/amd/display: stop advertising fp16 on DCE 11.0
-Thread-Topic: [PATCH 1/2] drm/amd/display: stop advertising fp16 on DCE 11.0
-Thread-Index: AQHdiyjwgE6lC8cj5ESjcYwX/taJBA==
-Date: Sun, 13 Dec 2026 17:39:44 +0000
-Message-ID:
- <EA2P222MB0664A2827514470B6ABB0BCBE0512@EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM>
-References: <20261212-dce11-64bpp-v1-0-ffb9ccb42dd4@etsu.edu>
- <20261212-dce11-64bpp-v1-1-ffb9ccb42dd4@etsu.edu>
-In-Reply-To: <20261212-dce11-64bpp-v1-1-ffb9ccb42dd4@etsu.edu>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=mail.etsu.edu;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: EA2P222MB0664:EE_|CO1P222MB0387:EE_
-x-ms-office365-filtering-correlation-id: ae12dbb3-7d5a-449d-f97a-08df59401338
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|366016|23010399003|786006|376014|7416014|18002099003|22082099003|38070700021|921020|10067099003|261022075727099003|261009223027099003|56012099006|11063799006|4143699003;
-x-microsoft-antispam-message-info:
- M5D5Uog0Zxu5OLBXgRxVoHvCAmeX/xY4JApmSPBNcPb7jl+VYkMqDXELiShPkRTe73F31b/eS2LdxiNEURPoOhm0ieA8PGkFKQVmE2LaC3jzI4FT05+bX9FEtwkFXq/7UAtFwoCMGVZ1a/ukkQh/n1il3oaWmZ7JLsDQnYh0lbBSVRNXmyJZ3BRKXTpvP59Cc8ZotZYMd3qoOgW7Lzg8IkPkyMYAvAmdS+yXP3LkGODmaq5enxWRNn2wxyT13Pgyd0wGQyBZtmijwXwF4t5Z1oMBC0jCBlga5ko4kj1ZAQVmxGyuWeoW7he6WDq1QQu/vGlHs9GTkYy9yzkyfFQqpqG0keNnA2FIir1Cn3vlVQ4pNTxsUugCaJnQBW8w7RIk5IZDf8jNN7ktvzpcsa+5MlR5oAmWPozdjDkhWCjfeT+WubPQ3/q5TTsgbZ+MFE62xLEYT7ieThUx8zBCpefmcoJEb6WFJrhKX4IpeWDcGqIAjBIV4IHlzic+yYkh1d5iVrzmQ0FwVmVRKwjskhJHZ6WNHgyzcduDWs9CkrlmUHy0S4mf7rpkT+BU/yxeR6epwPlIjiSQxuSAzJQuf/5r9FfA7DqG6quDPSyf5t6KzvhILlUlSMFiVyHxmtvBElRz0ektm8EfZ0DhMWAM6y3XkNnA40lD+Bd+IVhb6d5GY+6V3mi6Zw2rzcJ1fOm/VzwH
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(786006)(376014)(7416014)(18002099003)(22082099003)(38070700021)(921020)(10067099003)(261022075727099003)(261009223027099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?6xlTeTJ4SIBiEjRyMhjpJUsUgXU4JFxee1uCjR69LsVyJEe0goWzQFKvdV?=
- =?iso-8859-1?Q?MmRq5LlcqRZr2LckaqKCJPYqzg19SKGavcojCEykL4y5EMcHcrfFVE2xEI?=
- =?iso-8859-1?Q?MAgp5AZqVopB7ovA3QVolxSdfdq6gOzhPNa65wXl49VweDf/TYFeiqflUp?=
- =?iso-8859-1?Q?F/DGXt3BSfq3dRp2lvUqmQJAO7eujnTHLMQE2xDf1tbcx+GKQXqQB4QtHW?=
- =?iso-8859-1?Q?mZvBdBUdWNpcWXqn5uHbH/cGskUv6g252g/48Rph6gxrheJsuLXqEkhtSs?=
- =?iso-8859-1?Q?ImSJrobjbxyNK7EHc9NInPFzwnPQgcjJegE2XGX3ydna3nLguLi4G19YeN?=
- =?iso-8859-1?Q?1IC1GDHca3dXZSw6RkUhCQt0IYsHPW4MvcuNWNDp0qufbF0HO818bxICDZ?=
- =?iso-8859-1?Q?hUuU85pZ0XLO3J+Bk78Abmmt5PEiFZjvKFms/ZbjK1SXiWGqCT7bi1TMB1?=
- =?iso-8859-1?Q?KJdtGCbjwZCK/CJxEOPhiwaowLi4jrR0oLan8G50hItfeGgJW9Hx9YClMF?=
- =?iso-8859-1?Q?5/28rATR0y+Kl/gWRfRjCVm/X6ULx7UEVA8wklTDSBKwli8SZSwypAcw7j?=
- =?iso-8859-1?Q?Kq41B+PGTcUKTfknmu8JV9sj+LfBFxO4HFoMYzWi7+WLfLBhLiJZEoJDVu?=
- =?iso-8859-1?Q?Z82zkh5ZFy2I5aKJYnGgeMmWMI3d5JJIHEjXDWsu1u7BV+BvPpxOnru2cc?=
- =?iso-8859-1?Q?iIi/805mN4ljFxIzrgt5/+/eDY4vWBVB1VAvj+wb88k7nycJlEVE8BoLXz?=
- =?iso-8859-1?Q?Kovx5Y4SCIPH1mpiv2fAq8faEKJ8AyB6EfCTUKD400owzBRC3sQHXMUlZE?=
- =?iso-8859-1?Q?K/gaGNp2BRyFxAakPSTSSAVKX7+0X4HnMLfYjbpFW8zo81KcsMm/F3AbYI?=
- =?iso-8859-1?Q?HTkwQ6Oc28RljrCZEBR0Rbv+PH1uZy0GoJzgIWUmUCNTxsnBUJoQ7z5hT2?=
- =?iso-8859-1?Q?NpAFvvbeqy8eP2DnFpGMlaeKLUUlF3Yr1pvOUHo5/X36SScsuZyv9bZXyO?=
- =?iso-8859-1?Q?azaGoskQU+T+tRbnf28qyJL/he/aIX+dEEYSvCCf3d/2FzuMJa3DgDOX+r?=
- =?iso-8859-1?Q?PGktEmNc2W9WpOAw4QSkMUbZi2soBP5/C0baDlknEe7saAkjLbHA+cIybf?=
- =?iso-8859-1?Q?aAwtkJBmlWiZonRO+m3xAIZmDe4oium3tLLXWEA77qOYlxulu8036Kig7W?=
- =?iso-8859-1?Q?sCwTvHWCHKhV7XZHva+1mZ5zhvGbClNwcIBBPE9e2rueu4Vd16TYMS9D+i?=
- =?iso-8859-1?Q?wD9vFYmL8saOPfpS6VX7+60VaLaT8wiFKgy9agge0hbYnr1gc4rcHfuEmT?=
- =?iso-8859-1?Q?20hSana2cU/2zLuQjuA5RP1WcxT5MIQqLmzsLD8yfLVE0LRz9fdx+MSq/C?=
- =?iso-8859-1?Q?sqrQ9NDeP05M7boBO5sfxvfYxs69NcocJkWXn+MimDTJesFPRbuhfiT0pi?=
- =?iso-8859-1?Q?RPnvHACc+iUbRiqC4Zbw91YaHYnhMGy2opHb2TbOIHWcOM5yygrl9MWP3s?=
- =?iso-8859-1?Q?OvE9rhS970Rh5aMXyNdwwhwF+F3kWxGCv0TJB9w2OhoI+MPUoGolPynSzB?=
- =?iso-8859-1?Q?/EvchWNetrdoq3vxda78FY77L5GRZ9w1EwTJ2uUKxWG8lS7A6bb3qRRd22?=
- =?iso-8859-1?Q?tvwHYFwz7wv+6XFF5QpiXunshC6euszJ/RwP4kL6NIUhHX4C5RdSv9y8DS?=
- =?iso-8859-1?Q?xPXokUdTHtFa/m7mxV+0in5vvBGodStLcQG8lBu5/y0QdFTAAHGgYEcURt?=
- =?iso-8859-1?Q?TC+1JX1Fme3Q0FTmD7as1qKHT12dP1rAY0eUrxzlKfUnXc?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KjW3eurV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF6D91F01562;
+	Sun, 13 Dec 2026 17:43:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797183783;
+	bh=V7RW22JUZSxMHPlV6dTz4CcjYcCsBZUsp0dVQpMZRR0=;
+	h=From:To:Cc:Subject:Date;
+	b=KjW3eurVSy6Ns0VBUBPtIMNZMVXXqTSmSMwvH8PD3Qi5QQQ96Q/qwevh5bsO9vqyC
+	 6ndNTJnmAFlgHLRbviTTRryADJr7O36sBP6wCRFcv8u3upwaT/0N7HZkH+nnFvIiGf
+	 Ws2eJS/wafgGv3td5vwOsdlX03z6BBnEceQ410UKeifC5w2KG//rYm4BiNJ9W/aGxu
+	 lN7asellH8PivTokeF0KPSFOz/VwS7s6nNd80pO8eH30YOpqFk5LkN3T/H+F0SUHx5
+	 OhBbjwlYbXGn3TuGFn8RkIQVxXDSvek42kIAtU0CatdltNRpOhT5hPzY38GmfyjCrI
+	 l8jaMQA8fvFyQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>,
+	Tony Lindgren <tony@atomide.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Graeme Gregory <gg@slimlogic.co.uk>,
+	Eduardo Candelaria <jedu@slimlogic.co.uk>,
+	Markus Schneider-Pargmann <msp@baylibre.com>,
+	Laxman Dewangan <ldewangan@nvidia.com>,
+	linux-omap@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH v3] regulator: tps65910: Fix OOB read and bit shift in external sleep config
+Date: Sun, 13 Dec 2026 17:42:47 +0000
+Message-ID: <20261213174258.3583965-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -152,29 +68,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: mail.etsu.edu
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: ae12dbb3-7d5a-449d-f97a-08df59401338
-X-MS-Exchange-CrossTenant-originalarrivaltime: 13 Dec 2026 17:39:44.4882
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 962441d5-5055-4349-bad3-baec43c3d741
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: gh9UzPaHpEjaeTYdQJGebXcyLVHYIq8Ybrs77miB/G6N5Gcee2N+/foNWwIj7gQu8QfGiONxmCG0RZ9E4/c6EQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CO1P222MB0387
+Content-Transfer-Encoding: 8bit
 
-> eDP panel, a color-bar pattern in DRM_FORMAT_XBGR16161616F is shown as=0A=
-> green and black bars, and a gray ramp below it as stripes; in=0A=
-> DRM_FORMAT_XRGB16161616F the screen stays black. The same pattern in=0A=
-=0A=
-The black screen with DRM_FORMAT_XRGB16161616F is not a Carrizo=0A=
-limitation. It comes from a missing prescale case in the driver, fixed=0A=
-separately here:=0A=
-=0A=
-https://lore.kernel.org/r/20261212-dce-argb16161616f-v1-1-f52667a5f09c@etsu=
-.edu=0A=
-=0A=
-With that fix, DRM_FORMAT_XRGB16161616F shows the same wrong colors as=0A=
-DRM_FORMAT_XBGR16161616F, so the conclusion of this patch stands. The=0A=
-same applies to the cover letter. v2 will correct both.=
+tps65910_regs contains 14 regulators including VBB at index 13, whereas
+tps65910_ext_sleep_control has only 13 elements.  Both tps65910_probe()
+and tps65910_shutdown() iterate up to pmic->num_regulators and index
+pmic->ext_sleep_control[id] out of bounds for VBB.
+
+In addition, unsupported rails such as VRTC use 0, which collides with
+VMMC and LDO6 (offset 0, bit 0), and computing
+(1 << pmic->ext_sleep_control[id] & 0xFF) shifts by more than 31 bits
+whenever regs_offs is non-zero because << binds tighter than &.
+
+Introduce EXT_CONTROL_REG_NONE as a distinct sentinel for rails without
+external sleep control (VRTC and VBB), add BUILD_BUG_ON() array-size
+checks, reject non-zero external sleep configurations on unsupported
+rails with -EINVAL while returning 0 when unset, and use
+BIT(pmic->ext_sleep_control[id] & 0xFF) for bit_pos.
+
+Fixes: 03746dcbde75 ("regulator: tps65910: Add backup battery regulator")
+Fixes: 1e0c66f49762 ("regulator: tps65910: Sleep control through external inputs")
+Closes: https://sashiko.dev/#/bug/linux-ed3bcc60-149e-497b-93aa-50138953c49a
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+
+v2 => v3:
+ - Return -EINVAL with an error message when a non-zero external sleep
+   configuration is requested for an unsupported rail, returning 0 only
+   when unset (matching shutdown), per Mark Brown
+ - Add Fixes tag for the earlier external sleep control commit
+ - Submit individually per Mark Brown
+
+ drivers/regulator/tps65910-regulator.c | 27 ++++++++++++++++++++++----
+ 1 file changed, 23 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/regulator/tps65910-regulator.c b/drivers/regulator/tps65910-regulator.c
+index ed9628548e3c..6ae58dbace7e 100644
+--- a/drivers/regulator/tps65910-regulator.c
++++ b/drivers/regulator/tps65910-regulator.c
+@@ -271,9 +271,10 @@ static struct tps_info tps65911_regs[] = {
+ 	},
+ };
+ 
++#define EXT_CONTROL_REG_NONE			(~0U)
+ #define EXT_CONTROL_REG_BITS(id, regs_offs, bits) (((regs_offs) << 8) | (bits))
+ static unsigned int tps65910_ext_sleep_control[] = {
+-	0,
++	EXT_CONTROL_REG_NONE,
+ 	EXT_CONTROL_REG_BITS(VIO,    1, 0),
+ 	EXT_CONTROL_REG_BITS(VDD1,   1, 1),
+ 	EXT_CONTROL_REG_BITS(VDD2,   1, 2),
+@@ -286,10 +287,11 @@ static unsigned int tps65910_ext_sleep_control[] = {
+ 	EXT_CONTROL_REG_BITS(VAUX2,  0, 4),
+ 	EXT_CONTROL_REG_BITS(VAUX33, 0, 5),
+ 	EXT_CONTROL_REG_BITS(VMMC,   0, 0),
++	EXT_CONTROL_REG_NONE,
+ };
+ 
+ static unsigned int tps65911_ext_sleep_control[] = {
+-	0,
++	EXT_CONTROL_REG_NONE,
+ 	EXT_CONTROL_REG_BITS(VIO,     1, 0),
+ 	EXT_CONTROL_REG_BITS(VDD1,    1, 1),
+ 	EXT_CONTROL_REG_BITS(VDD2,    1, 2),
+@@ -822,10 +824,23 @@ static int tps65910_set_ext_sleep_config(struct tps65910_reg *pmic,
+ 		int id, int ext_sleep_config)
+ {
+ 	struct tps65910 *mfd = pmic->mfd;
+-	u8 regoffs = (pmic->ext_sleep_control[id] >> 8) & 0xFF;
+-	u8 bit_pos = (1 << pmic->ext_sleep_control[id] & 0xFF);
++	u8 regoffs;
++	u8 bit_pos;
+ 	int ret;
+ 
++	if (pmic->ext_sleep_control[id] == EXT_CONTROL_REG_NONE) {
++		if (!ext_sleep_config)
++			return 0;
++
++		dev_err(mfd->dev,
++			"External sleep control not supported for regulator %s\n",
++			pmic->info[id]->name);
++		return -EINVAL;
++	}
++
++	regoffs = (pmic->ext_sleep_control[id] >> 8) & 0xFF;
++	bit_pos = BIT(pmic->ext_sleep_control[id] & 0xFF);
++
+ 	/*
+ 	 * Regulator can not be control from multiple external input EN1, EN2
+ 	 * and EN3 together.
+@@ -1104,6 +1119,8 @@ static int tps65910_probe(struct platform_device *pdev)
+ 	switch (tps65910_chip_id(tps65910)) {
+ 	case TPS65910:
+ 		BUILD_BUG_ON(TPS65910_NUM_REGS < ARRAY_SIZE(tps65910_regs));
++		BUILD_BUG_ON(ARRAY_SIZE(tps65910_regs) !=
++			     ARRAY_SIZE(tps65910_ext_sleep_control));
+ 		pmic->get_ctrl_reg = &tps65910_get_ctrl_register;
+ 		pmic->num_regulators = ARRAY_SIZE(tps65910_regs);
+ 		pmic->ext_sleep_control = tps65910_ext_sleep_control;
+@@ -1117,6 +1134,8 @@ static int tps65910_probe(struct platform_device *pdev)
+ 		break;
+ 	case TPS65911:
+ 		BUILD_BUG_ON(TPS65910_NUM_REGS < ARRAY_SIZE(tps65911_regs));
++		BUILD_BUG_ON(ARRAY_SIZE(tps65911_regs) !=
++			     ARRAY_SIZE(tps65911_ext_sleep_control));
+ 		pmic->get_ctrl_reg = &tps65911_get_ctrl_register;
+ 		pmic->num_regulators = ARRAY_SIZE(tps65911_regs);
+ 		pmic->ext_sleep_control = tps65911_ext_sleep_control;
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
