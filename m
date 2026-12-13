@@ -1,60 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797204414;
-	b=B0IUFb0E+PeSOFVuA+tcVnJx3ZED9bk4djpeQeUAyHz2MN5qtBG+QctZLvU5cYnE6iR3
-	 NKwC3c0qVdK8/sKp8p1c9PwOlQURpMkopsgvVIKfki2QC+DkX4gX2MWR4/tO4wqKmJquk
-	 fMzRnmlaNKmDMI2vl3cUiqBGLnf4lgM6Fwr3hrWA7s2dQrswLGGZut4cufs/yM70pYmSX
-	 Jq31cAdxU0D+lbT8j+K+z/y3vvSWvyztkqcr1eKRwv8sIR5164GTlF1htZ/sEF79dMCMv
-	 nASea0HVij5M8KzrUT1msLOjEr849TT5ZPX/H3156/6DKUZJLqVF1bLdL/g+CBxNh2w==
+	t=1797204540;
+	b=qvWT/qTkdT93i23p1jXAuZfraCWep9bo6KYg9ei/tHRP4127ACjuHbTi9W2LSeENWwtO
+	 JLjp5gdzqiuU0bfbUOYGT/yQM2Vv47aSLhUykIBpllXwaH5S8mAfoUjf4EBpHfvrQySaR
+	 yqt8i4yQxCKt65CJ/Df6TYY7ZwiM5zd7J1s5Ok9Z8GiRJqJzzJJ96NWcUdz/k1spMY/+q
+	 vjdzQj6/TDUNHVHT6RNTOytDbJaoyQcr+g5R2nD1ZqdHfYE3R3NhRz7KKP2kiEMZTMt9w
+	 CQL8RgMdNPaMknXgB438bcnWD890O+EM7qP+Zkm+tv/XulJ3aY9Tk1E54AmMj54V/tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797204414;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=+yu2E/dk0NHgmmD0khUng/i7SImjS582qvjGJ5ri4bQ=;
-	b=SeMcjx1T4SkXZYkOsWdu2R5Xt5W59zyfYm8lTmy1D7IwO1FH3zhnycc0EkOmA+q0moFK
-	 y9blvAD+qG3H5B/Rmn4GwaIWRzAPhKN/4TK9omEl4c1I/japQGZShwsYWOSNyMF7QWCtI
-	 C8sySy9X8UqD32QWCC7kCH3Z02yMaNHs+5KCoFAWQGnF5mPfcujgsBt+Z/OkaheJyBdvG
-	 u9sR64Bcd70u05AojtD7Jl4HED25YP3S+T1UtRjaAIx7uAzSk+xFAVfbcinZr66orZ8Fi
-	 1KrZbWYM9+8WeElzq7rtMJTbJ/XFdnsO24D3zq9vWllYt4Do+9k45VtvIVQwKJXCh0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797204540;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=LCUzQLETmdLABByZzx4IJ+vFtvVCfKl8J5QubG6wJa8=;
+	b=ExAX1kQ7cN333OY4HpueqStorjmMgqJUiDYxAjWyrgcybo4us0WCkauHHXtkdh/dcH4U
+	 IT/0odZzh73Os1frZkncv0KNHXz38ELiUDpt5VdLGMo1dIzhDd9rhFsN+wUtrHgvZS3dP
+	 62/Mb035yLMFi4IwCETvXvKb15hd7H1IbggN5tjaLlzjLhNKiE4R3Z29L6tTS08zVkOj6
+	 A8XtUfyKF+AdpCUSV8ZfceooSOfXx92mJ/60iU5ev2xxyiAGxd7DnTVjn5BBxk2e7GD+r
+	 vpgsnQViO9Op1vwloFX3oz1DkAME97ppUen7WdztPuyR+4KibL1N/4EObonkfS4Hrdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Euzblyhg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="TF95/XXg";
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD640606A31D;
-	Sun, 13 Dec 2026 23:26:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C803606A329
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 23:29:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C803606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Euzblyhg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C00D51F00936;
-	Sun, 13 Dec 2026 23:26:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797204414;
-	bh=+yu2E/dk0NHgmmD0khUng/i7SImjS582qvjGJ5ri4bQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EuzblyhgxDaO+gQZU4X3h/Au/EpCq2DUXxZ9tJob0HruJwVE2wzZno6FmNu62I3vW
-	 +R9QF2bfH1RAlhaLgJCLO+MNS/UYZm9JmWb0si8sQ2ff4aeQ5WCSmBcuuTSbmGDNWf
-	 f0rKQDIzFUYw1vc+zHsCVcqoxCn5xQ/rXEpGY242jlEaIzt6q7HqrG/5NVDp0UV/AO
-	 H/xZ3aoleMxzo1dnwJyzHT/7XiissRxhlfPPuPNu1YsNfg190PDsM4R8LNlpsF4kRH
-	 kAt0xjXtpcTuFsS2AXkbuDT4XEPTRCvVSzTWD3+eiVc2Nn9cT8LPnMs76INgHKvSFE
-	 Ue/Np1G8SqHuA==
-Date: Sun, 13 Dec 2026 15:26:51 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Tabby <nyanpasu256@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: Fwd: Inaccurate unwinding/symbol resolution in `perf
- report/script`?
-Message-ID: <ax8pu90R-gKlIFhX@google.com>
-References: <CAL57YxZDQFH4cuv+dRbWwN5rv9K-45XbaznSQTQd9xBZLP9Dew@mail.gmail.com>
- <CAL57YxZ5eVuKC6u0uRN96vx7Hr6Pa+2HgE2mLoj4H087ARoOEQ@mail.gmail.com>
- <axPJa1vWTn0MDFPd@google.com>
- <CAL57YxYkFtsW7adC3WSi5pfLz2FWmsHH4newpmdQ5O-=hwbB9Q@mail.gmail.com>
- <axkBxY4hKwrm6-TQ@google.com>
- <CAL57YxYsV+23Fw6vOZ+XXWv34z0c_pgqwGO4x4KD5V41Ma6KPQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TF95/XXg
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce1b8d16c31so265946a12.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 15:29:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797204539; x=1797809339; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LCUzQLETmdLABByZzx4IJ+vFtvVCfKl8J5QubG6wJa8=;
+        b=TF95/XXg8d0cLGhshRQ9zD3QvwWZYk9Aqib3LLmfgnlctmMe9wt5Oj7s5cUongz5aO
+         4dBtg0fle7ZeUZEnjnTzw5EU6iOvsOGFAMXCgvrlOOCsLeZfNhNsXzvVO16iiLCrPQ3h
+         Vkvd/MliVwCqV9gAZXvatmMnaU/Pj0tebNUXtkPSTqs17QTllGEtT5X4gMhobPv1AILA
+         SCi8oqB1LzYPxQipU85HnrJExF7JGFZweUBeB5K9STp4P4karWKYv4Vpym4MD/79Ek9g
+         o832fXjrJEWYf/E0QPztr13HHWoVay642Y8kcAjKBNu6o4b8OIBALIych06PeAcrvz3V
+         t8ig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797204539; x=1797809339;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LCUzQLETmdLABByZzx4IJ+vFtvVCfKl8J5QubG6wJa8=;
+        b=S4GraL3Q7hFm3NXEBqGbcgNlf6IIPF45Y7RlMUPS7QqydCIo+p6Imj0R0zVzishEyp
+         WMTYbmrr4y1AGeSd3Wc4Wbfk8Kqwz93wtWk+Xjl7163k7LG6RJ3e6pB08+uKo3yLvICg
+         gKmYOfIP1EqBlL90Sjsw9Ez7dgKwVDhLyFEUYc63D2ql43IAisrXCf/eyp+yrWsQfg3O
+         WA+vdXv74QJjzzlkf/B3w/Kxas7LXUiTjbTWW4zMDf2u1b4puRmYFNvyyaXcKN0kLLf1
+         ye774QLuNjQdr4NahOrTUW5UKJts+7MehLeOKslCDkAHgTYYKXsf+TCMmLI6D8AwA1U7
+         kBuQ==
+X-Forwarded-Encrypted: i=1; AL+hErHWmgVoYtrCJFH6+ABi05j5n5L+drRJ1OVAE2VueFz7n2OpeblpVBNbJN4+HxrJNzwQ2i086mI50nuL+Po=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQ/0BjVseDaLNla3xDBRXMuwyuz0OYJnLqHGhonnl8MWgRPRh9
+	19Py8Er+0O8roK5ZBseakGcEUrmdWGZDzw3iJsyzdfYg7gVr/3EaEhvE
+X-Gm-Gg: AZFdTZerhwlu74+Ix+UUder24HeEWrtrYbYAYREfoVEsrv4M3bqPzigPWXt7b5kQ998
+	yIX36ypCEW04NGzsCkngbkHSGuHDW0tRXHjyxosZXMrB5BJ7aKnH1TRNB9Gz6+eh0h988o2FKyt
+	PKRnM9w2ZFPSQAGlCEiORr8MSqksuYBVg6e0B3nGY4balgFdWwDaIrSTKiIF4jeti7kqAHunlZ4
+	D/ln+Q1OWQrVaKIaznJV6qvJv4pdz6+UQdpU5xGXkXuAeOpqPoGfN1zZfeC0IswDkbXrPPAtaxN
+	ZCePcg4sSqZF29Z9O6kmt9RXr+vtxypuMAdARLQrHIGjj5INEY8kbfFzOiezNpDfQgdut5vmesF
+	BXbCwDNfNn/H+/EAvof7Y3kk0b1FSnUpiucAISVvehfExWIp7r2EjU2gm5ZOXlmykS23R86ufd0
+	YoNNHfghsdj+MZKxCERrbTJmR/Noim20Xa8d2Kf5DvkXDyix8vFIW3N6tvUjIdTAXISj9Idwyt6
+	N8tVSqND01ZRVhEWnUYRoGF3pxQz6laeYRlpRefyH8/SqeKsXufa/VTUKrGBrP9zNZcTy0v2df2
+	S+mKfoDAEwHAZ8ZhbUeWCO3jJ4GP6Ghpy3kd2UqMIX5QgtWFDCUEkaNt7/jfoB8Xcqq1rBFbJ/u
+	49oF28tfqZATS2n8T/848lYfXx0Lxmg==
+X-Received: by 2002:a17:90b:5590:b0:3b4:ab19:ae01 with SMTP id 98e67ed59e1d1-3b8e0648d9dmr3705175a91.21.1797204539413;
+        Sun, 13 Dec 2026 15:28:59 -0800 (PST)
+Received: from jmaxwell-thinkpadp1gen4i.redhat.corp ([210.185.90.163])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8cba1f340sm12234640a91.2.2026.12.13.15.28.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 15:28:58 -0800 (PST)
+From: Jon Maxwell <jmaxwell37@gmail.com>
+To: Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Jon Maxwell <jmaxwell37@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	Erni Sri Satya Vennela <ernis@linux.microsoft.com>,
+	Dipayaan Roy <dipayanroy@linux.microsoft.com>,
+	Long Li <longli@microsoft.com>,
+	Aditya Garg <gargaditya@linux.microsoft.com>,
+	Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>,
+	Hamza Mahfooz <hamza@kernel.org>,
+	Stephen Hemminger <stephen@networkplumber.org>,
+	linux-hyperv@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v3] net: mana: Clamp the recorded RX queue in mana_select_queue()
+Date: Mon, 14 Dec 2026 10:28:27 +1100
+Message-ID: <20261213232829.3313276-1-jmaxwell37@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,135 +113,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAL57YxYsV+23Fw6vOZ+XXWv34z0c_pgqwGO4x4KD5V41Ma6KPQ@mail.gmail.com>
 
-On Wed, Dec 09, 2026 at 02:42:54PM -0800, Tabby wrote:
-> On Tue, Dec 8, 2026 at 11:22 PM Namhyung Kim <namhyung@kernel.org> wrote:
-> > I'm just curious why frame-based callchains which are already in the
-> > samples are different when you use Samply.  The inlined entries are
-> > added by perf report/script using binary's DWARF data.  But other
-> > entries should be identical.
-> >
-> > Can you run perf script with --no-inline option?
-> >
-> > Thanks,
-> > Namhyung
-> 
-> Hmm for simplicity I'll just paste the `perf script` text output for
-> the `sched:sched_switch` sample (others probably have different
-> properties):
-> 
-> (... kernel frames)
-> ffffffff8240012f entry_SYSCALL_64_after_hwframe+0x76 ([kernel.kallsyms])
->    7fee6d511730 __poll+0x90 (/usr/lib/libc.so.6)
->    7fee6d8f1da2 [unknown] (/usr/lib/libncursesw.so.6.6)
->    7fee6d8f2a9f wgetch+0x3f (/usr/lib/libncursesw.so.6.6)
->    55d48a475934 ScreenManager_run+0x264 (/usr/bin/htop)
->    55d48a45dada CommandLine_run+0xa4a (/usr/bin/htop)
->    7fee6d427781 __libc_start_call_main+0x81 (/usr/lib/libc.so.6)
->    7fee6d4278b9 __libc_start_main@@GLIBC_2.34+0x89 (/usr/lib/libc.so.6)
->    55d48a453075 _start+0x25 (/usr/bin/htop)
-> 
-> - _start -> __libc_start_main@@GLIBC_2.34 -> __libc_start_call_main is
-> unchanged. I suspect a system update added the symbol versioning?
-> 
-> - CommandLine_run -> ScreenManager_run no longer has stray inlined
-> frames in between (but this is just because perf no longer outputs
-> them?)
-> 
-> - wgetch -> [unknown] -> __poll is still retained, missing nc_wgetch
-> and similar (in libncursesw.so).
-> 
-> wgetch+0x3f is the return address from calling _nc_wgetch, but the
-> next frame is [unknown]:
->    0x00007f536761ea9a <+58>:    call   0x7f536761dbc0 <_nc_wgetch>
->    0x00007f536761ea9f <+63>:    cmp    $0xffffffff,%eax
+mana_select_queue() falls back to the RX queue recorded in the skb when
+the socket-cached TX queue is unusable:
 
-Hmm.. I suspect it doesn't use the return address properly.  The return
-address points to the next instruction.  For inlining, it should use the
-address minus 1.
+	txq = sk_tx_queue_get(skb->sk);
 
-> 
-> ----
-> 
-> I just tried `samply import` and Firefox Profiler, took a closer look
-> at the "Call Tree" tab instead of "Stack Chart", and found that Samply
-> resolves not only symbols, but *filenames* (eg.
-> `/usr/src/debug/ncurses/ncurses/ncurses/../ncurses/./base/lib_getch.c`,
-> including the rather messy path operators). I'm not sure how it
-> achieves this.
+	if (txq < 0 || skb->ooo_okay || txq >= ndev->real_num_tx_queues) {
+		if (skb_rx_queue_recorded(skb))
+			txq = skb_get_rx_queue(skb);
+		else
+			txq = mana_get_tx_queue(ndev, skb, txq);
+	}
 
-You can use `perf script -F +srcline`.
+	return txq;
 
-> 
-> ----
-> 
-> How does gdb resolve the tricky part of the stack?
+The bounds check only decides whether the socket-cached value has to be
+recomputed; it does not validate the value that is returned.  The
+recorded RX queue belongs to whichever device the skb was received on,
+so when a packet is forwarded from an interface with more queues than
+the MANA port has, an out of range index is returned and
+netdev_core_pick_tx() complains:
 
-gdb uses DWARF to unwind the callstack so it's a completely different
-way.  You can use `perf record --call-graph dwarf` to enable DWARF
-unwinding.
+  enPX selects TX queue 43, but real number of TX queues is 32
+  enPX selects TX queue 42, but real number of TX queues is 32
+  enPX selects TX queue 33, but real number of TX queues is 32
 
-> 
-> #2  __GI___poll (fds=fds@entry=0x7fff704df1f0, nfds=1,
-> timeout=timeout@entry=1000) at ../sysdeps/unix/sysv/linux/poll.c:29
-> #3  0x00007f536764d366 in poll (__fds=0x7fff704df1f0,
-> __nfds=<optimized out>, __timeout=1000, __fds=<optimized out>,
-> __nfds=<optimized out>, __timeout=<optimized out>) at
-> /usr/include/bits/poll2.h:44
-> #4  _nc_timed_wait (sp=0x55dd948a31f0, mode=3, milliseconds=1000,
-> timeleft=0x0) at ../ncurses/./tty/lib_twait.c:276
-> #5  0x00007f536761dda2 in check_mouse_activity (sp=0x55dd948a31f0,
-> delay=<optimized out>) at ../ncurses/./base/lib_getch.c:171
-> #6  _nc_wgetch (win=0x55dd9492a6f0,
-> result=result@entry=0x7fff704df354, use_meta=1) at
-> ../ncurses/./base/lib_getch.c:510
-> #7  0x00007f536761ea9f in wgetch (win=0x55dd9492a6f0) at
-> ../ncurses/./base/lib_getch.c:670
-> 
-> - gdb resolves source files properly.
-> 
-> - gdb only prints instruction addresses for wgetch,
-> check_mouse_activity, and poll. In reality, the stack frames were
-> created by _nc_wgetch (with inlined check_mouse_activity) and
-> _nc_timed wait (with inlined poll), as typing `disas` on the inner
-> frames returns the outer frames.
-> 
->   - poll is a wrapper function defined in poll2.h, which invokes
-> __glibc_fortify(poll, ...). gdb says the next frame is __GI___poll
-> with source code __poll.
-> 
-> - Samply resolves _nc_wgetch and the inlined check_mouse_activity, but
-> only resolves a `poll` frame even though it was inlined into
-> _nc_timed_wait.
-> 
-> - There are two compiled functions (and likely stack frames) between
-> wgetch and __poll: _nc_wgetch and _nc_timed_wait. `perf script` only
-> shows one [unknown].
-> 
-> Do I have any conclusions? Not really.
+netdev_cap_txqueue() then forces every one of those packets onto TX
+queue 0, so besides the log spam all affected flows collapse onto a
+single queue.
 
-I think we can try the retaddr - 1 for inlining.  Can you please test
-the below patch on top of the perf-tools-next?
+This is easy to hit when traffic is forwarded out of a MANA port.
+Other devices may size their queues differently and end up with more
+TX queues than the MANA port has, so the index recorded on receive is
+out of range by the time it reaches the MANA transmit path.
 
-Thanks,
-Namhyung
+Wrap the queue into range, the same thing the generic path does in
+skb_tx_hash() and that mlx5e_txq_to_ch_ix() does for mlx5e.  A single
+subtraction is not enough: the recorded index can be an arbitrary
+multiple of real_num_tx_queues, so use a modulo and keep it off the
+fast path with an unlikely() check.  Read real_num_tx_queues once while
+at it, so that all the tests agree on one value even if the queue count
+is changed concurrently.
 
+Guard the modulo by returning early whenever fewer than two TX queues
+are visible, rather than only on the existing == 1 case.  A torn down
+port can race the transmit path and report no queues at all, and a
+modulo by zero there is a divide error rather than merely a bad queue
+index.  Returning queue 0 matches what the single queue case already
+does.
+
+Clamp after the whole block rather than only in the recorded-queue arm,
+because mana_get_tx_queue() is not bounded either.
+
+Fixes: ca9c54d2d6a5 ("net: mana: Add a driver for Microsoft Azure Network Adapter (MANA)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jon Maxwell <jmaxwell37@gmail.com>
 ---
-diff --git a/tools/perf/util/machine.c b/tools/perf/util/machine.c
-index 25a80a2e721a0741..46b7caf1d2af2aa0 100644
---- a/tools/perf/util/machine.c
-+++ b/tools/perf/util/machine.c
-@@ -2215,7 +2215,7 @@ static int append_inlines(struct callchain_cursor *cursor, struct map_symbol *ms
-        if (!symbol_conf.inline_name || !map || !sym)
-                return ret;
+v2:
+- Make comment accurate for current kernel revision
+- Snapshot real_num_tx_queues into a local, so the bounds check
+  and the wrap can't see different values if ethtool changes the
+  queue count underneath us
+- Wrap after the whole block rather than in the recorded-queue
+  arm, so the mana_get_tx_queue() path is covered too
+
+v3:
+- Protect the modulo from a divide by zero when the adapter is torn
+  down and num_txq is 0, by returning early on num_txq < 2
+---
+ drivers/net/ethernet/microsoft/mana/mana_en.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+index 95bf153c3e1a..707ce380163b 100644
+--- a/drivers/net/ethernet/microsoft/mana/mana_en.c
++++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+@@ -684,20 +684,32 @@ static int mana_get_tx_queue(struct net_device *ndev, struct sk_buff *skb,
+ static u16 mana_select_queue(struct net_device *ndev, struct sk_buff *skb,
+ 			     struct net_device *sb_dev)
+ {
++	int num_txq = READ_ONCE(ndev->real_num_tx_queues);
+ 	int txq;
  
--       addr = map__dso_map_ip(map, ip);
-+       addr = map__dso_map_ip(map, ip - 1);
-        addr = map__rip_2objdump(map, addr);
-        dso = map__dso(map);
+-	if (ndev->real_num_tx_queues == 1)
++	/* Also catches a torn down port reporting no queues at all,
++	 * which would make the modulo below divide by zero.
++	 */
++	if (num_txq < 2)
+ 		return 0;
  
+ 	txq = sk_tx_queue_get(skb->sk);
+ 
+-	if (txq < 0 || skb->ooo_okay || txq >= ndev->real_num_tx_queues) {
++	if (txq < 0 || skb->ooo_okay || txq >= num_txq) {
+ 		if (skb_rx_queue_recorded(skb))
+ 			txq = skb_get_rx_queue(skb);
+ 		else
+ 			txq = mana_get_tx_queue(ndev, skb, txq);
+ 	}
+ 
++	/* The queue was recorded by another device, which may
++	 * have many more queues than this port, so wrap it
++	 * into range like skb_tx_hash() does. Also take ethtool
++	 * txq changes into account.
++	 */
++	if (unlikely(txq >= num_txq))
++		txq %= num_txq;
++
+ 	return txq;
+ }
+ 
+
+base-commit: 3caa9b7e43fc622e8edefb207a69941472b46570
+-- 
+2.56.1
 
