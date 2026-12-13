@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797124251;
-	b=SZPl+yEC4vAw47ca3NFgM9lu6pHrt2PiZP0AqiqprFXsqc+6z8VP7e+oPazvDs4B8Kmf
-	 +T7Z8UiAEnceKtxpRxObx/poerzbKlf1D2+Qee+od7rEY6NiSzp1u4ly3dXpV8fcf2PzR
-	 +JGPYI7H6EWruqHIoJEeGF8Oxpi2r8nuEIxPXEWxv+KcKvpMEMWUNPec+yOHx15CUFPPh
-	 gZ7qxm2CyVzsi4ySYspXwHHBPfyx2yhr8wjahZgvR+8Ay2M1C4Hvc39BzbqWgDgEx70Y1
-	 rUoFHKlddESrgHox1OK7Z9+9sGjAfxoCGJawT+sNwAZ73XBvLKQtH7sdGmYabrSNMgg==
+	t=1797124247;
+	b=sk0pwyl0eUGlw1FUmvAGyQVqvngKYGKL1LoNDX/ruPcvwbkylhIcx1EBHIM8qo/pDnEM
+	 dKqpmQpO6LalNZDtNmmm/YSUNqHpyKYEHtH73xEDzoV6+vHxlpkUzw/ZjVtzs67osSXtX
+	 MjawTgXL5odtIpm3IhmxAfUoUGSV5ntpKaVtn9ngDHpVJ31i2JT0Z5mcVmw3atMosgvpd
+	 /S52TA/X7DELeF6qkNQSugBwywtJIcydmDAUW+yT+ApCzNOMza+3Hbl1cAEMDN9z2RgkD
+	 icF0G50BGulJycphqyE9GnaYSOWyDhto9S/tkyxHtDeIVrqBv/OXAtQy99ReYqAqong==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797124251;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797124247;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=x8x9DMX1Iy4+gQY0U/42Uf0PsFYlf48nRANhFDceft0=;
-	b=ijtp+EerIz5v9JFoRRLkIhQaR0Jir205kzYixHgtkQpbKAUYMDJSSU8wbCWrKYYiWrr9
-	 VqpXE2S7I1PoinIn2k+ZnYY7gR6ruyMvxA3SvrrwkN+J7W0XCl/xtDGBJ4HO1ekbZnxnD
-	 q+pT+QH4i2gsBc7EgrtZT+3BuBrv8LF9E4ukzSsZUyNxe9aeVmEww3l8TUL/Iwbm4QZgw
-	 UuMxpdmWzxgTrwlne8Jef/PKIrXJIEC9UCD4kHRVS7hphWNAX595iyBkXOgGaxVfm2JDf
-	 aBtTBx9hf0bxvC6GPl+TAk7PVH7ti5zp91K05+EUhMP8iXlqlBEiUCSG6MjoCC6Q6/g==
+	bh=rBj2/RQlkZgVykEc1KN3NqqAePWdF62TgPyOa2Yoe7s=;
+	b=On6kBSSJPuznChM5QWapkNlVkA1WYoirwdDN2t1qbcObzmp5toB3fY4wTzCQJXcGwU00
+	 F1KAEmdrnW6727/k2UcDd0T4WGbEmOzuOBNILDONUxE6F/CIxdyrCzRP6oJe8mF+9BM4U
+	 wibuKEIFVosC1SOeu4zqAF8hlZxGPMVxJjP6tcCzP98/m+Uf+4LsgnI2qxixYck8UFK9m
+	 tWzm2T0NtxPWj3lQjbjPXC9r7wsizuoaMxLf9bF8kmGgj75K0JkdPy1y8+DuIeVgvDTb/
+	 ND1/dRV4AEAIwE1O7khGNmLii3/RAVRYBJE5UwxF91tHV0uumMoecLEi+kBViPGNsyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JEvhxSGi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QhbgAyLn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A44B8606A6BD;
-	Sun, 13 Dec 2026 01:10:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2BD8606A33E;
+	Sun, 13 Dec 2026 01:10:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JEvhxSGi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 960BE1F01573;
-	Sun, 13 Dec 2026 01:10:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QhbgAyLn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E333E1F00936;
+	Sun, 13 Dec 2026 01:10:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797124251;
-	bh=x8x9DMX1Iy4+gQY0U/42Uf0PsFYlf48nRANhFDceft0=;
+	s=k20260515; t=1797124247;
+	bh=rBj2/RQlkZgVykEc1KN3NqqAePWdF62TgPyOa2Yoe7s=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=JEvhxSGioNSgyd1skdgMp9hKyextaFVu2FAEtRiJK8hOVaDFH1RM8Lp1wvJgDxEa8
-	 ErmaktjOUS2dGfAtlXRUKhNghCbFJbKe2crtHoAjqEJSj7564giwO+Y0YDEHHMwlpW
-	 E1Gl0HDMVwIcr0wHwMMCCrXQoR7vlcFrD5GFr0cEUtiL0arwgzB+CkLQFJfvRY1iiQ
-	 8uTTWtUs7IF7XuhVFMowpXGIe8URprnulXtyB7/x+SOWupvoJt2Iv3iN5G07avkK3i
-	 t8wc5/nKByAZuv+4mKv+PGYnpjkZYAqWgkLqegkFuhE6yOg31iZq+kEFXHgAhsMAWP
-	 iaD2VwPY3bSfg==
-Subject: Re: [PATCH net-next v18 08/13] dpll: sit9531x: add support to get and
- set priority on input pins
+	b=QhbgAyLncE6KsD31VyKUs79bELp0K/QRJfT/aUQ8kZAJ9NjYdi5O2Xv2Sp6lCgkEY
+	 1D/9u9cBI05WWkWhLbqf81eLxthSh85NP29GXvwyYzI8Wpfd/igkpmaJndg8NQ/oZO
+	 BTPs1xpL2dnQEC/mF+TrJmG39rU4ceiJjTbNxKKK/g4CA76HCN7M4inoCjzPlPa/+w
+	 7LHw8+5rmzZjWQmLPY3uSrwVuE1uHrno1fsQZVDaVyFbO2YFTKlcC7mQLrIKeV49X6
+	 K6R/0rOSQHr3l8/KlY4QdPcn9bdv445//NrCg8L/7Q0Bd/jJkvxQPi/56ItT0pQ6T/
+	 LamoKJQc+1QiQ==
+Subject: Re: [PATCH net-next v18 03/13] dt-bindings: dpll: add SiTime SiT95316
+ clock generator
 From: netdev-bot+sashiko@kernel.org
 To: arouhi@sitime.com
 Cc: jiri@resnulli.us, ivecera@redhat.com, vadim.fedorenko@linux.dev,
@@ -50,10 +50,10 @@ Cc: jiri@resnulli.us, ivecera@redhat.com, vadim.fedorenko@linux.dev,
  prabhakar.mahadev-lad.rj@bp.renesas.com, cjubran@nvidia.com,
  Oleg.Zadorozhnyi@devoxsoftware.com, netdev@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sun, 13 Dec 2026 01:10:50 +0000
-Message-ID: <179712425013.3136.11361322313469489966@kernel.org>
-In-Reply-To: <20261211224841.8862-9-arouhi@sitime.com>
-References: <20261211224841.8862-9-arouhi@sitime.com>
+Date: Sun, 13 Dec 2026 01:10:45 +0000
+Message-ID: <179712424542.3136.15866972597974054388@kernel.org>
+In-Reply-To: <20261211224841.8862-4-arouhi@sitime.com>
+References: <20261211224841.8862-4-arouhi@sitime.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -78,218 +78,403 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] dpll: sit9531x: partial channel state not marked stale on
-  HO_CTRL read error
-- [Low] The commit message and the code comments describe priority
-  reporting on a PLL in manual input select in opposite ways, and each…
-- [Low] dpll: sit9531x: spurious priority notifications after manual-to-
-  auto resume
+- [Medium] The generic DPLL pin property `supported-frequencies-hz` now
+  has two incompatible encodings in the tree.
+- [Low] The `required` list in
+  `Documentation/devicetree/bindings/dpll/sitime,sit95316.yaml` (line…
+- [Low] dt-bindings: dpll: dead 1[01] alternative in sit95316
+  vddo*-supply regexes
 
 --
 
-dpll: sit9531x: add support to get and set priority on input pins
+dt-bindings: dpll: add SiTime SiT95316 clock generator
 
-This patch adds prio_get and prio_set callbacks for input pins on PLLs
-in automatic input select, and a read-only prio_get for the XO pin. The
-periodic poll now also notifies priority changes. Before each table
-write, the lock state and routed source are sampled so the PLL stays on
-the source it tracks.
+This adds a devicetree binding for the SiTime SiT95316/SiT95317 family
+of I2C-controlled clock generators, described as a DPLL provider. It
+also documents the XO as a clock or a clock-frequency property, and the
+supplies named after the device's power pins.
 
-> diff --git a/drivers/dpll/sit9531x/dpll.c b/drivers/dpll/sit9531x/dpll.c
-> index 299aab217405d..abc263914de87 100644
-> --- a/drivers/dpll/sit9531x/dpll.c
-> +++ b/drivers/dpll/sit9531x/dpll.c
-
-[ ... ]
-
-> @@ -182,7 +190,7 @@ const struct dpll_device_ops sit9531x_dpll_device_ops = {
->   * CONNECTED: the one the PLL tracks or last tracked, set to the one the select
->   * register names at probe and resume; on the select pins or the indirect
->   * choice, none until the PLL first tracks one. A state request is refused. The
-> - * XO pin is always CONNECTED.
-> + * XO pin is always CONNECTED and reports its priority read-only.
->   */
+> diff --git a/Documentation/devicetree/bindings/dpll/sitime,sit95316.yaml b/Documentation/devicetree/bindings/dpll/sitime,sit95316.yaml
+> new file mode 100644
+> index 0000000000000..6e6a3dc9f5205
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/dpll/sitime,sit95316.yaml
 
 [ ... ]
 
-> @@ -462,6 +556,13 @@ sit9531x_dpll_xo_pin_state_on_dpll_get(const struct dpll_pin *pin,
->  static const struct dpll_pin_ops sit9531x_dpll_xo_pin_ops = {
->  	.direction_get		= sit9531x_dpll_input_pin_direction_get,
->  	.state_on_dpll_get	= sit9531x_dpll_xo_pin_state_on_dpll_get,
-> +	.prio_get		= sit9531x_dpll_input_pin_prio_get,
-> +};
+> +  vdd-supply:
+> +    description: Core supply of the PLLs, 1.8 V (the VDD pins).
 > +
-> +/* For a PLL on manual input select, which uses no priority table */
-> +static const struct dpll_pin_ops sit9531x_dpll_xo_pin_manual_ops = {
-> +	.direction_get		= sit9531x_dpll_input_pin_direction_get,
-> +	.state_on_dpll_get	= sit9531x_dpll_xo_pin_state_on_dpll_get,
->  };
+> +  vddin-supply:
+> +    description:
+> +      Supply of the input receivers and dividers, 3.3 V (VDDIN).
 
 [ ... ]
 
-> @@ -484,19 +585,82 @@ const struct dpll_pin_ops *
->  sit9531x_dpll_pin_ops_get(const struct sit9531x_dpll_pin *pin)
->  {
->  	const struct sit9531x_dev *sitdev = pin->dpll->dev;
-> +	bool manual;
->  
->  	if (!sit9531x_dpll_is_input_pin(pin))
->  		return &sit9531x_dpll_output_pin_ops;
-> -	if (sit9531x_dpll_is_xo_pin(pin))
-> -		return &sit9531x_dpll_xo_pin_ops;
->  	/* As read at probe, before any pin is registered */
-> -	if (sit9531x_chan_state_get(sitdev, pin->dpll->id)->manual_input)
-> -		return &sit9531x_dpll_input_pin_manual_ops;
-> -	return &sit9531x_dpll_input_pin_ops;
-> +	manual = sit9531x_chan_state_get(sitdev, pin->dpll->id)->manual_input;
-> +	if (sit9531x_dpll_is_xo_pin(pin))
-> +		return manual ? &sit9531x_dpll_xo_pin_manual_ops :
-> +				&sit9531x_dpll_xo_pin_ops;
-> +	return manual ? &sit9531x_dpll_input_pin_manual_ops :
-> +			&sit9531x_dpll_input_pin_ops;
-> +}
+> +  input-pins:
+> +    type: object
+> +    patternProperties:
+> +      "^pin@[0-9a-f]+$":
+> +        type: object
+> +        properties:
+> +          reg:
+> +            maximum: 7
 > +
-> +/* Caller must hold sitdev->multiop_lock. */
-> +static void sit9531x_dpll_pin_snapshot(struct sit9531x_dpll *sitdpll,
-> +				       const struct sit9531x_dpll_pin *pin,
-> +				       enum dpll_pin_state *state,
-> +				       enum dpll_pin_operstate *operstate,
-> +				       u8 *prio)
-> +{
-> +	struct sit9531x_dev *sitdev = sitdpll->dev;
-> +	u8 id = pin->id;
+> +          supported-frequencies-hz:
+> +            maxItems: 1
+> +            description:
+> +              The rate wired to the input, in Hz, as a single entry.  An
+> +              input runs at the rate the board feeds it and has no
+> +              frequency to select, so that entry is what the pin reports
+> +              as its frequency.  The rate is one 32-bit cell, as is each
+> +              rate an output pin lists.
 > +
-> +	sit9531x_dpll_selection_state_get(sitdev, sitdpll, id, state);
-> +	sit9531x_dpll_selection_operstate_get(sitdev, sitdpll, id, operstate);
-> +	/* A PLL on manual input select reports no priority */
-> +	if (sit9531x_chan_state_get(sitdev, sitdpll->id)->manual_input ||
-> +	    sit9531x_input_prio_get(sitdev, sitdpll->id,
-> +				    sit9531x_input_hw_src(id), prio))
-> +		*prio = pin->prio;
-> +}
-
-[Severity: Low]
-For a PLL on manual input select at probe, sit9531x_dpll_pin_ops_get()
-registers its input pins with sit9531x_dpll_input_pin_manual_ops and
-its XO pin with sit9531x_dpll_xo_pin_manual_ops, neither of which has
-a .prio_get. sit9531x_dpll_pin_baseline() sees chan->manual_input at
-registration and never fills in pin->prio, so it stays at 0.
-
-Suppose a profile reload over suspend moves that PLL to automatic
-select. sit9531x_resume() warns and keeps the callbacks registered at
-probe, so dpll_msg_add_pin_prio() still leaves DPLL_A_PIN_PRIO out for
-these pins. However, sit9531x_dpll_pin_snapshot() and
-sit9531x_dpll_xo_prio_update() only test chan->manual_input. That is
-now false, so they start taking the priority from
-sit9531x_input_prio_get().
-
-On the first poll after resume, sit9531x_dpll_changes_check() then
-sees a priority change on each such pin, for instance 0 -> 10 for an
-unlisted source or the OCXO. It logs the change, sets pin->ntf_pending
-and sends dpll_pin_change_ntf(). Any later rewrite of the table from
-outside the driver does the same. Userspace gets change notifications
-for pins whose replies carry no priority at all.
-
-This needs the mode flip that resume already asks the admin to fix by
-rebinding, so it is minor. Would it make sense to key the priority
-tracking off the callbacks the pin was registered with? For example,
-skip it when pin->ops has no prio_get, rather than relying on the
-current value of chan->manual_input.
-
-[Severity: Low]
-The commit message says:
-
-  A PLL on manual input select reports the kept priority.
-
-Does that hold for a PLL that is already on manual input select at
-probe? For that PLL, sit9531x_dpll_pin_ops_get() returns
-sit9531x_dpll_input_pin_manual_ops or sit9531x_dpll_xo_pin_manual_ops.
-Neither table has a .prio_get, so dpll_msg_add_pin_prio() returns early:
-
-drivers/dpll/dpll_netlink.c:dpll_msg_add_pin_prio() {
-    ...
-	if (!ops->prio_get)
-		return 0;
-    ...
-}
-
-As a result, no DPLL_A_PIN_PRIO is reported for those pins.
-
-The kept priority is reported only for a PLL that was automatic at probe
-and is found on manual select later, for example after resume. That
-happens through the manual_input branch of
-sit9531x_dpll_input_pin_prio_get(), which returns dpin->prio.
-
-The comments are wrong in the other direction.
-
-In sit9531x_dpll_pin_snapshot(), the comment says a manual PLL "reports
-no priority". For automatic-registered pins, though, prio_get does
-report the pin->prio kept here.
-
-The block comment above sit9531x_dpll_selection_state_get() now says
-the XO pin "reports its priority read-only", without qualification. The
-XO pin on a PLL that was manual at probe gets
-sit9531x_dpll_xo_pin_manual_ops, which has no prio_get.
-
-Could the commit message and these two comments be reworded to match
-the ops chosen per probe mode? The comment above
-sit9531x_prop_input_caps() in prop.c already describes this:
-
-  An input pin is registered with all four PLLs and takes a state or
-  priority request on those found on automatic input selection at probe.
-
-[ ... ]
-
-> diff --git a/drivers/dpll/sit9531x/core.c b/drivers/dpll/sit9531x/core.c
-> --- a/drivers/dpll/sit9531x/core.c
-> +++ b/drivers/dpll/sit9531x/core.c
-> @@ -847,6 +882,16 @@ static int sit9531x_prio_table_commit(struct sit9531x_dev *sitdev, u8 pll_idx,
->  	memcpy(back, chan->table_pending ? chan->table_back : chan->prio_srcs,
->  	       sizeof(back));
->  
-> +	/*
-> +	 * Sample the lock state and the routed source for the pick before the
-> +	 * forced holdover changes them.
-> +	 */
-> +	if (!empty) {
-> +		rc = sit9531x_chan_lock_fetch(sitdev, pll_idx);
-> +		if (rc)
-> +			return rc;
-> +	}
-> +
->  	/*
->  	 * Treat a forced holdover as set by this driver only when the table is
->  	 * empty, when the driver kept it for an empty table, or when a release
+> +  output-pins:
+> +    type: object
+> +    patternProperties:
+> +      "^pin@[0-9a-f]+$":
+> +        type: object
+> +        properties:
+> +          supported-frequencies-hz:
+> +            items:
+> +              minimum: 1
+> +            description:
+> +              The rates the output may be set to, in Hz, one 32-bit cell
+> +              each.  No rate is 0 Hz, so a list in 64-bit cells, which
+> +              puts a zero cell ahead of each rate, does not validate.
 
 [Severity: Medium]
-sit9531x_chan_lock_fetch() stores its sample straight into the channel:
-chan->active, chan->locked, chan->mode, chan->routed_ref,
-chan->inner_lol and chan->ho_freeze, and chan->manual_ref on a manual
-PLL. It does not touch chan->ho_valid or chan->stale. Only
-sit9531x_chan_state_fetch() fills in ho_valid and clears stale, after
-its own further reads succeed.
+Does this give the generic DPLL pin property supported-frequencies-hz a
+second encoding that conflicts with the one already in the tree?
 
-In sit9531x_prio_table_commit() this sample is taken and then
-SIT9531X_PLL_REG_HO_CTRL is read. If that read fails, the function
-returns rc directly rather than going through the out: label, which
-re-reads the state and sets chan->stale if that fails. The channel is
-left with a new lock, freeze and routed-source sample next to the
-ho_valid of the previous one. chan->stale is still false from the
-last good fetch. The callers do not mark the channel stale on error
-either: sit9531x_prio_table_apply() (used by
-sit9531x_input_prio_set(), _add() and _remove()) and
-sit9531x_reselect().
+The shared schema in dpll-pin.yaml has only a description for this
+property and no $ref type, so it never sets the cell width:
 
-Until the next poll succeeds, sit9531x_dpll_lock_status_get() can then
-report a status mixed from the two samples, for example LOCKED versus
-LOCKED_HO_ACQ, or HOLDOVER versus UNLOCKED. ho_valid no longer
-belongs to the same moment as locked and ho_freeze. The new @stale
-kernel-doc in core.h says such a partial sample is not reported.
+Documentation/devicetree/bindings/dpll/dpll-pin.yaml:
+  supported-frequencies-hz:
+    description: List of supported frequencies for this pin, expressed in Hz.
 
-Could this error path set chan->stale? Alternatively, the lock sample
-could be taken after the HO_CTRL read, which does not force holdover
-yet. Sampling into locals and storing them together with ho_valid
-would also keep the fields consistent. Which would you prefer?
+The existing peer binding microchip,zl30731.yaml writes it in 64-bit cells
+in all of its examples:
+
+    supported-frequencies-hz = /bits/ 64 <1>;
+
+and zl3073x_pin_props_get() in drivers/dpll/zl3073x/prop.c reads it as
+u64:
+
+    num_freqs = fwnode_property_count_u64(props->fwnode,
+                                          "supported-frequencies-hz");
+
+This binding requires one 32-bit cell per rate. Input pins get
+maxItems: 1, and output pins get items: minimum: 1, which is there to
+reject the 64-bit form. The driver later in this series follows the
+binding: it reads the property with fwnode_property_count_u32() and
+fwnode_property_read_u32_array() in drivers/dpll/sit9531x/prop.c, and
+fails any zero cell as "malformed supported-frequencies-hz ... 0 Hz".
+
+So a board DT that follows the zl30731 style, for example
+/bits/ 64 <10000000> (cells <0 10000000>), fails dt_binding_check on a
+SiT node, and at runtime the SiT driver rejects the pin.
+
+The other direction breaks too. A 32-bit SiT-style value read with the
+u64 helpers counts as 0 entries, and two 32-bit rates merge into one
+wrong 64-bit value. That means a shared DPLL-core fwnode helper could not
+serve both bindings.
+
+The commit message does not mention this split. Would it be better to
+give the property a single type in dpll-pin.yaml and have the device
+bindings follow it?
+
+[ ... ]
+
+> +required:
+> +  - compatible
+> +  - reg
+
+[Severity: Low]
+Should vdd-supply and vddin-supply be in this required list?
+
+The binding describes them as the core supply of the PLLs and the supply
+of the input receivers, and the part cannot run without these rails. As
+written, a board node that leaves them out passes dt_binding_check.
+
+sit9531x_supplies_enable() in drivers/dpll/sit9531x/core.c, added later in
+this series, calls devm_regulator_bulk_get_enable() on "vdd" and "vddin".
+Its comment says these supplies "take a dummy regulator when the board
+does not describe them".
+
+Take a board whose VDD or VDDIN rail is controlled by a regulator driver
+but is missing from the DT. The driver gets a dummy regulator and never
+enables the real rail. The start-up wait then runs from an enable that
+never powered the chip, and the first I2C access goes to an unpowered or
+still-ramping part.
+
+If the supplies were required, boards with always-on rails could still
+describe them as fixed regulators.
+
+[ ... ]
+
+> @@ -0,0 +1,229 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/dpll/sitime,sit95316.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: SiTime SiT95316/SiT95317 DPLL Clock Generator
+> +
+> +maintainers:
+> +  - Ali Rouhi <arouhi@sitime.com>
+> +
+> +description: |
+> +  SiTime SiT95316 and SiT95317 are I2C-controlled programmable clock
+> +  generators with integrated DPLL for synchronization applications.  Both
+> +  variants contain four PLLs with automatic/manual reference selection,
+> +  DCO frequency adjustment, and phase offset measurement via an on-chip
+> +  TDC (Time-to-Digital Converter).
+> +
+> +  Both parts have 4 differential input pairs whose lanes can also be
+> +  driven independently as single-ended references, so 8 inputs are
+> +  individually selectable.  SiT95317 drives 8 outputs, SiT95316
+> +  drives 12.
+> +
+> +  Pin numbering.  An input pin's reg is its lane: 2k is INkP and 2k + 1
+> +  is INkN, 0 to 7.  A pair the loaded configuration runs differential is
+> +  one input, described at 2k.  An output pin's reg is its physical output
+> +  OUTn, 0 to 11; the SiT95317 bonds out the die's outputs 0, 3, 4, 5, 7, 8,
+> +  9 and 11, which its datasheet names OUT0 to OUT7 in that order.
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - sitime,sit95316
+> +      - sitime,sit95317
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    maxItems: 1
+> +
+> +  clock-names:
+> +    items:
+> +      - const: xtal
+> +
+> +  clock-frequency:
+> +    description:
+> +      XO rate in Hz feeding XIN/XO_CLK, for firmware that describes the
+> +      oscillator as a property rather than as a clock provider, such as
+> +      ACPI.  Use either this or "clocks", not both.
+> +
+> +  reset-gpios:
+> +    maxItems: 1
+> +    description:
+> +      GPIO connected to the chip's active-low reset pin (RESETB).
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +    description:
+> +      Interrupt from the chip's active-low INTRB output.  Asserted when
+> +      the device detects a status change such as lock acquisition or loss.
+> +
+> +  dpll-types:
+> +    maxItems: 4
+> +
+> +  vdd-supply:
+> +    description: Core supply of the PLLs, 1.8 V (the VDD pins).
+> +
+> +  vddin-supply:
+> +    description:
+> +      Supply of the input receivers and dividers, 3.3 V (VDDIN).
+> +
+> +  vdds-supply:
+> +    description:
+> +      Supply of the two GPIO pins that have their own rail (VDDS).  The
+> +      SiT95316 has no such pin.
+> +
+> +  input-pins:
+> +    type: object
+> +    patternProperties:
+> +      "^pin@[0-9a-f]+$":
+> +        type: object
+> +        properties:
+> +          reg:
+> +            maximum: 7
+> +
+> +          supported-frequencies-hz:
+> +            maxItems: 1
+> +            description:
+> +              The rate wired to the input, in Hz, as a single entry.  An
+> +              input runs at the rate the board feeds it and has no
+> +              frequency to select, so that entry is what the pin reports
+> +              as its frequency.  The rate is one 32-bit cell, as is each
+> +              rate an output pin lists.
+> +
+> +  output-pins:
+> +    type: object
+> +    patternProperties:
+> +      "^pin@[0-9a-f]+$":
+> +        type: object
+> +        properties:
+> +          supported-frequencies-hz:
+> +            items:
+> +              minimum: 1
+> +            description:
+> +              The rates the output may be set to, in Hz, one 32-bit cell
+> +              each.  No rate is 0 Hz, so a list in 64-bit cells, which
+> +              puts a zero cell ahead of each rate, does not validate.
+> +
+> +patternProperties:
+> +  "^vddo([0-9]|1[01]|0_1|10_11)-supply$":
+> +    description: |
+> +      Supply of an output driver, named after its VDDO pin.  The SiT95317
+> +      has one per output, VDDO0 to VDDO7, numbered as that part's
+> +      datasheet numbers its outputs; in the pin numbering of this binding
+> +      those are outputs 0, 3, 4, 5, 7, 8, 9 and 11, in that order.  The
+> +      SiT95316 has VDDO0_1, VDDO2 to VDDO9 and VDDO10_11, the two shared
+> +      pins each powering the pair of outputs they are named after.
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +
+> +dependencies:
+> +  clocks: [ clock-names ]
+> +
+> +oneOf:
+> +  - required:
+> +      - clocks
+> +  - required:
+> +      - clock-frequency
+> +
+> +allOf:
+> +  - $ref: /schemas/dpll/dpll-device.yaml#
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          const: sitime,sit95317
+> +    then:
+> +      properties:
+> +        output-pins:
+> +          patternProperties:
+> +            "^pin@[0-9a-f]+$":
+> +              properties:
+> +                reg:
+> +                  enum: [0, 3, 4, 5, 7, 8, 9, 11]
+> +      patternProperties:
+> +        "^vddo(8|9|1[01]|0_1|10_11)-supply$": false
+> +    else:
+> +      properties:
+> +        vdds-supply: false
+> +        output-pins:
+> +          patternProperties:
+> +            "^pin@[0-9a-f]+$":
+> +              properties:
+> +                reg:
+> +                  maximum: 11
+> +      patternProperties:
+> +        "^vddo(1[01]|[01])-supply$": false
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/gpio/gpio.h>
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    i2c {
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +
+> +        dpll@68 {
+> +            compatible = "sitime,sit95316";
+> +            reg = <0x68>;
+> +            clocks = <&xo2>;
+> +            clock-names = "xtal";
+> +            reset-gpios = <&gpio 78 GPIO_ACTIVE_LOW>;
+> +            interrupts = <12 IRQ_TYPE_LEVEL_LOW>;
+> +            vdd-supply = <&reg_1v8>;
+> +            vddin-supply = <&reg_3v3>;
+> +            vddo0_1-supply = <&reg_3v3>;
+> +            vddo10_11-supply = <&reg_1v8>;
+> +            dpll-types = "eec", "eec", "eec", "eec";
+> +
+> +            input-pins {
+> +                #address-cells = <1>;
+> +                #size-cells = <0>;
+> +
+> +                /* IN0P and IN0N: pair 0 runs single-ended */
+> +                pin@0 {
+> +                    reg = <0>;
+> +                    label = "clkin0";
+> +                    connection-type = "ext";
+> +                    supported-frequencies-hz = <10000000>;
+> +                };
+> +
+> +                pin@1 {
+> +                    reg = <1>;
+> +                    label = "clkin1";
+> +                    connection-type = "synce";
+> +                    supported-frequencies-hz = <156250000>;
+> +                };
+> +            };
+> +
+> +            output-pins {
+> +                #address-cells = <1>;
+> +                #size-cells = <0>;
+> +
+> +                pin@0 {
+> +                    reg = <0>;
+> +                    label = "clkout0";
+> +                    supported-frequencies-hz = <156250000>;
+> +                };
+> +
+> +                pin@1 {
+> +                    reg = <1>;
+> +                    label = "clkout1";
+> +                    supported-frequencies-hz = <25000000>;
+> +                };
+> +
+> +                pin@a {
+> +                    reg = <10>;
+> +                    label = "clkout10";
+> +                    supported-frequencies-hz = <10000000>;
+> +                };
+> +            };
+> +        };
+> +    };
+> +...
+
+[Severity: Low]
+Can the 1[01] alternative in this pattern ever match a property that
+validates?
+
+Neither part has a VDDO10 or a VDDO11 pin. The SiT95317 has VDDO0 to
+VDDO7. The SiT95316 has VDDO0_1, VDDO2 to VDDO9 and VDDO10_11. The
+supply tables added to drivers/dpll/sit9531x/core.c later in this
+series list the same names.
+
+The top-level pattern still accepts vddo10-supply and vddo11-supply.
+Both branches of the allOf if/else then reject them again:
+
+  - the sitime,sit95317 branch through
+    ^vddo(8|9|1[01]|0_1|10_11)-supply$
+  - the else branch through ^vddo(1[01]|[01])-supply$
+
+compatible only allows these two parts, so 1[01] is dead in all three
+regexes. Dropping it gives the same validation result:
+
+  ^vddo([0-9]|0_1|10_11)-supply$
+  ^vddo(8|9|0_1|10_11)-supply$: false
+  ^vddo[01]-supply$: false
+
+This changes nothing for dt_binding_check or the driver. Still, someone
+reading only the top-level pattern would assume vddo10-supply and
+vddo11-supply are valid names for some variant.
+
+Is this meant to leave room for a planned part with separate
+VDDO10/VDDO11 pins? If not, could the alternative be removed from all
+three patterns?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211224841.8862-1-arouhi%40sitime.com
