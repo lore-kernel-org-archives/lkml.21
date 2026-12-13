@@ -1,66 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797189695;
-	b=m8e4Sra8Wdube9R9uJhuiM4UCudclWi9Cf3N76o8YtSdU4ADq+k8PuVZlU167t8Z5mrx
-	 JwZ1HKFaV4xr4gfKcY3QNpxxmHx77Kh41+ylGj+XMNhS8xowDCFxAZKhAcPCKUePnqAik
-	 To+fq3UMqZpxHdu4uo4qFyhO7doijPYOQYhML5pRxwwqn0W/Sw2FHqkSlfjOI9EwR2dRF
-	 5nvmxeIDfuL9iHZY4hy7DU0KvRcsHKTR7Zei6v9IWti+joN+vAFoLzuzoeZL/1b2LLbbX
-	 OYg1Tc5wzA5doqgZ/MRhmchPH/r9vQNpTjDsVWIRdZQ4nLiJ37Bs6IwO34JxOQyPVPg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797189695;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=+hbK9HVqyEAMak6K56aWFSdM+smJU3JQzpI10siBnUY=;
-	b=dI6RfNKgpcdrdkOIulPVetI1zZyzkL01tVEeeUvoRkl8TT0qto9rc/+eFv6Qf0tNEdrG
-	 eepX+u6X4Az7Y37bGg+te17596hsKnpIknfSCgVOy2UlglMzvLfbTmTLqGBg2QEZ0q1Gv
-	 xE8gnT4ERasi5BIn8LYYHTilVWT8b+es6Y8MsBi2iQHkX9rsu7pK1M7O0mkylHsnyITMP
-	 lY46kpu9y+JBcmtec15m8IjQKK0zj7Jttu5U5qWCf977z+EKyBA45ipgBlx0JWTaVTsPt
-	 ltx3POA/DwYjN7kZ56Ak4OKZY5RgAQjSCBUAZr9xRU0DgH1EuPKK+bK9dfEDGZ3KS6A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=XpmzvUNS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
-Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797189948;
+	b=CwE/stHvWp7vkxiK5fSNtfIvl/QOfoy/vN0fPaMn4AZSznG5OQNyA+n0+Py6jWt04Hqu
+	 qn1+KgGoeLQ5+TKi+L+EU4ub1ufUf/27M9m7zLC9P5ulYkA5L7X3y4rExKQk+9zgz814m
+	 MSTuiSgAyzWdl7vt05HrpVHFRJ5n/48ECi3KVY9Zam9x0qvjVaXb3RHFOZZg4qPQDfyEx
+	 Z3qwOlUyEsmO8ypWfvzcE20ADaTbgmxEm0+RSKcJu9k2MxWsNb5laNg2gMzU+CX0pnDel
+	 Yo/HQ6j/NOXhj2ioN4VW5uoqIoNQWGwjU5VMN0D0VnvlAD8P4HZXWtfMMGmPEWrqP2w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797189948;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xn1YkR2Qcmg8522Qtp575p6dAv6rsRtuyO6NmJUt9tU=;
+	b=2OQ53vrHMV4HtThjfL1mp7qyTbVtu74ZP1vmnkaz2/Mi3j62mDZEVuixA02Pqi/Tmeyq
+	 whXVBGSByof83rSrhzPIzZ5/2ZfxIRlvQ1htXlyKcxK0sHU/wwdckLxBgYI5vN6+BrAny
+	 XKKIOBdnwl41M931NVopIU3ArEC5JVzNkXaGrDC29lFyLgccHIt2iMBWqrBaiahir0QZO
+	 WFWLEpx4K15wFlH6/C+3xM1gs17Bxy/RYxJnskcAeMXL3FrAMHcJWPnZbc3L918jZwL1Y
+	 JSBkalu1bbb1wtsPGFda/sFRgqk5RmUqcWeFobspeZBiJBNIx3CYjrn/U9G5rEbF50g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INJu2sKi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D27CB606A31D;
-	Sun, 13 Dec 2026 19:21:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D27CB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 671AE606A31D;
+	Sun, 13 Dec 2026 19:25:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=XpmzvUNS
-ARC-Seal: i=1; a=rsa-sha256; t=1797189674; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=Xga91R+FEK06Z8DO2zN1wf1SFjZrKVAEEE+o/aW2O56Iz+rbEO0qtffC+y+sTixBqz4+AIhG0DOYTdxzSsCpOIOTKzG/xiD3oY9+3lVwdSUTuG4ta7qS+TZYLaMHpB/126NgXM2GQCr1qGG6TndQn052OHfDZXuCJ2A603M3FLQ=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797189674; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=+hbK9HVqyEAMak6K56aWFSdM+smJU3JQzpI10siBnUY=; 
-	b=TUXsqAufjX216+9fHbaQHBUW1dvM4hy/hn+SSj/AwjG4k76YL+pl7T1u4uQlIYqwBNmMeSgT+7mDATX6xvw+Cw7D0zuk8ofua11kKYqXkv6eOeSYEEpJKHQPqR+t2j8m8kTnHI2hhbvVU2p9tkSMFo8SNzLKCz1gcK7ZWzEyP/0=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=XpmzvUNSdtq9Gf7hpZRTE7MNOUaa9wSp8rE4hS3VL+vmoBqTOPxt4Z/rWMPvkmtwnVUizdIY68ViuK2zLlgfVB9yD/DVqWgBaHvYluD2KTGQJJgQmi6bSJeNRc7ZezrjFHItkDMXv9a/Qt92qSAyXN0Evav7mw8Mh7RnfUZNDrGnonJJ0FLQGoFt2EosdBXhMCM72giLE9uSEW53SkYPkR7xJoucyX6bNIkCRNs+wybbQ9KDOaNKaFrmQ0X7456ysfpKCzG+hguJFQIVbA8a2XLAO6AZhSrj8fHFtBRA7ydJVSCywJ03ihLYCZmgSn2Cya6EWJwoHPHF4hZXHjrFew==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=+hbK9HVqyEAMak6K56aWFSdM+smJU3JQzpI10siBnUY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797189672338355.27210996313715;
-	Sun, 13 Dec 2026 11:21:12 -0800 (PST)
-Message-ID: <071db323b22febc8f47119dca345a8400e1d2ddd.camel@rong.moe>
-Subject: Re: On the hid-lamparray design
-From: Rong Zhang <i@rong.moe>
-To: Cristian Mazzotta <cmmazzo@icloud.com>
-Cc: aczubak@google.com, bentiss@kernel.org, dmitry.torokhov@gmail.com, 
-	aer@tuxedocomputers.com, jikos@kernel.org, linux-input@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, rydberg@bitmath.org, "ciro.pedrini"
-	 <ciro.pedrini@gmail.com>
-In-Reply-To: <20261213043455.24946-1-cmmazzo@icloud.com>
-References: <585f579f-7bd8-455d-a5a0-d0a800ca298a@tuxedocomputers.com>
-	 <20261213043455.24946-1-cmmazzo@icloud.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 14 Dec 2026 03:20:46 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INJu2sKi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D9C01F01562;
+	Sun, 13 Dec 2026 19:25:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797189948;
+	bh=xn1YkR2Qcmg8522Qtp575p6dAv6rsRtuyO6NmJUt9tU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=INJu2sKiaNOxCaB32VapI71YRen146UgFIdZu7n9bIUOqGFkMx9a9XFty1vc3GXsi
+	 VaxV4Z1nui3VdMeQgJAbiS4gs1sekjsQ3UtaB7jJOrvgQTouCtwXNtaLATWtLyDOWr
+	 bATxndhKsO8AL8SnMrUB7a466Ldaz+tPXK6rPZz0d3GayAbPl89Cg0+Aaz98meUupl
+	 P29K8Zht3hlA4yr2PzCxJn79MKhbXfdUM164LkQBK9aeh+6Zr+SOLVhZZmAwGoSzkZ
+	 SAIAHVE5HYippsKQNjzItGjrdTyVSP4rqGf+bEsKeVKK/5ZO1BHOfK6gGO3MQb2atx
+	 g4QOUozF1TaNw==
+Date: Sun, 13 Dec 2026 19:25:40 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Conor Dooley <conor@kernel.org>
+Cc: Janani Sunil <janani.sunil@analog.com>, Marcelo Schmitt
+ <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>,
+ Michael Hennerich <Michael.Hennerich@analog.com>, David Lechner
+ <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Ana-Maria Cusco <ana-maria.cusco@analog.com>, Conor
+ Dooley <conor.dooley@microchip.com>, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux@analog.com, devicetree@vger.kernel.org,
+ Janani Sunil <jananisunil.dev@gmail.com>
+Subject: Re: [PATCH v2 17/18] dt-bindings: iio: adc: ad4170-4: Add AD4171-8,
+ AD4190-8 and AD4195-8
+Message-ID: <20261213192540.420685ac@jic23-hlaptop>
+In-Reply-To: <20261210-playlist-skewer-cc13c4c91d42@spud>
+References: <20261210-ad419x-release-v2-0-f51041539ebe@analog.com>
+	<20261210-ad419x-release-v2-17-f51041539ebe@analog.com>
+	<20261210-playlist-skewer-cc13c4c91d42@spud>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,74 +69,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi all,
+On Thu, 10 Dec 2026 18:35:50 +0000
+Conor Dooley <conor@kernel.org> wrote:
 
-On Sat, 2026-12-12 at 22:34 -0600, Cristian Mazzotta wrote:
-> Hi Rong,
->=20
-> In Aaron's series, I initially said I'd look at the concerns regarding
-> my work, and I did briefly. However I think I should bring some input
-> on your series too.
->=20
-> I believe the overall setup with your series is superior, though I'm
-> not a maintainer and have very little experience with HID. When looking
-> at this however, I don't think this approach for LampArray devices will
-> work on all devices. To be specific, if the plugin discovers LampArray
-> reports with hid-input, it will fail to find my ENE controller because it
-> doesn't have an input application; hidinput_connect() returns at
-> IS_INPUT_APPLICATION before report_features() runs, and the plugin never
-> sees it.
+> On Thu, Dec 10, 2026 at 04:52:29PM +0100, Janani Sunil wrote:
+> > The AD4171-8, AD4190-8, and AD4195-8 double the analog front end of the
+> > four differential input devices. They have 16 analog input pins, AIN0 to
+> > AIN15, plus a dedicated AINCOM pin, which CHANNEL_MAPn AINP_N/AINM_N
+> > decodes as codes 01001 to 01111 and 10000. Those codes are reserved on
+> > the four input devices, and V_BIAS and CURRENT_SOURCEn I_OUT_PIN follow
+> > the same pattern.
+> > 
+> > The common diff-channels, single-channel and common-mode-channel
+> > constraints list the valid inputs of the four differential input
+> > devices, leaving out AIN9 to AIN15 and AINCOM, and the excitation pin
+> > constraints likewise leave out AIN9 to AIN15. Relax them to the full mux
+> > input and I_OUT_PIN ranges and move the four input restrictions into a
+> > conditional on those compatibles.
+> > 
+> > The AD4190-8 and AD4195-8 share the AD4190-4 feature set, while the
+> > AD4171-8 keeps that of the AD4170-4: an integrated DAC routed to mux
+> > input 20, XTAL1 and XTAL2 pins, and four excitation current sources.
+> > 
+> > The AD4195-4 and AD4195-8 use the same programming interface as the
+> > AD4190-4 and AD4190-8, respectively, and specify guaranteed limits for
+> > parameters such as integral nonlinearity. Give each AD4195 its AD4190
+> > counterpart as a fallback. Deprecate the standalone adi,ad4195-4
+> > compatible while keeping it valid for existing device trees.  
+> 
+> Hmm, I don't think that should be done at the same time. This patch
+> should just add new devices, redoing the compatibles for the existing
+> device should be a standalone patch.
 
-It's not a big deal, as we can extend IS_INPUT_APPLICATION() ;-)
+Do we care about breaking validation on out of tree dt?
+The driver will still work, it is just a case of getting a different
+error / warning message from the one you'd get for using a deprecated
+binding.
 
->=20
-> Here's my dmesg log for my ENE controller (on Aaron's v7)
->=20
->     [    5.405682] hid-generic 0018:0CF2:5130.0008: hidraw7: I2C HID v1.0=
-0 Device [ENEK5130:00 0CF2:5130] on i2c-ENEK5130:00
->     [    5.410468] hid-generic 0018:0CF2:5130.0008: LampArray device regi=
-stered
->=20
-> When compared to my keyboard:
->=20
->     [    1.360788] input: ACER Keyboard as /devices/pci0000:00/0000:00:14=
-.0/usb3/3-6/3-6:1.0/0003:05AF:767A.0001/input/input3
->     [    1.427518] hid-generic 0003:05AF:767A.0001: input,hiddev96,hidraw=
-0: USB HID v1.10 Keyboard [ACER Keyboard] on usb-0000:00:14.0-6/input0
->     [    1.428889] hid-generic 0003:05AF:767A.0001: LampArray device regi=
-stered
->=20
-> This isn't a one-off case either. I'd assume it'd be the same with
-> motherboard RGB headers, I2C controllers, and alike -- the ASUS Prime
-> B650-Plus that was reported to work on Aaron's v6 might be affected
-> by this too. My ENE controller also has 2 zones on it, which is likely
-> similar to many of these affected devices, and I have a local fork of
-> Tim's v4 with support for multi-zone devices so I can help add support
-> for that.
->=20
-> If we build off of this framework, I think we should figure out how the
-> plugin should attach to a device with no input applications. I'd be very
-> happy to work on it once we decide on the best path, or otherwise test
-> if you already have something. I believe this framework would also make
-> it natural to add multi-zone support, and maybe other advanced features
-> in the future, so I'd be really excited to work on this.
+So my gut feeling is just fix it with out keeping the deprecated entry
+in DT.  Separate patch though.
 
-Thanks. Currently I am too busy because Sashiko had pushed me down
-several rabbit holes when reviewing my hid-plugin series.
+Jonathan
 
-I've rebased my hid-lamparray implementation on top of my hid-plugin v8
-series and put it here:
-https://github.com/Rongronggg9/linux/commits/b4/hid-lamparray
 
-I haven't seriously tested or polished the code, or extended
-IS_INPUT_APPLICATION(). It may or may not work properly.
+> 
+> pw-bot: changes-requested
+> 
+> Thanks,
+> Conor.
 
-Thanks,
-Rong
-
->=20
-> Best,
-> Cristian Mazzotta
