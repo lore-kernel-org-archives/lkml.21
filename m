@@ -1,109 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168427;
-	b=wM3OrYR/7uTMee+blcMb0NbhzsAD/PHBL+5EOm0GKezGW3IU/B0DsnzMMu/alkNZrW50
-	 gun11m4DVgPYKHEBIHacYNkdOLqq+5YQzfaUdFqAPQLbQmLOAxO9/wztnDg4WxJtCb+ud
-	 GB4HiNEfdSVFPFyQHtt/lFvrCFC4fbPizJAbJAef8oNxr+Tigv0vXzAzv3ozKnSbUN/W8
-	 aD4PtF3ImkMD9sZeXb5hgRpPrKBTPdsglRRv/5KEjsDZPfqdhQ2jaIiwLDU4n+UKUNJ/D
-	 ZKlEaCF6GL29NxIBRWV1NdPg79bl90VqchOMbe9CteNVngIoxEjddooawSz9f65sZxw==
+	t=1797168466;
+	b=wtoV5BtMz/EBH6daKEwsOLM5n16TEOE8lDikphXw4j+mX14qJFjd0e8LAC1o7UgmCl0r
+	 K2Zv3EKrctTepFLvz5sK3Cbatfc73gb/NrkBSWcD9a8SZMFlMrJq9HzVNv/DxrF42v3Dt
+	 JIm5zHrWCKIAUFKdbOEvcUqYQU/z/nC9+qIvoL4eVKTE8eSWIUgRuziTOF8WK4E/vheCU
+	 hI9tu1CTJ8D6xXtCblBD/ruw2n8hBjZCglGoj+Oj3HUKoM1owX1N+8eVqgrCg1ZWRDQsM
+	 O4GZLce3KmGdWkg8P+P/nEDu0aRZV+wNjJY/TnjtVC/f0PHxpJgNi1FWMVGL9sQYKnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168427;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=VmeGz0dirN4bOxvZmaCR8ohFeBKIdSUWnsTdBRrao7I=;
-	b=dXTcBokmMF/ry+2Djw+S7GTEKA1XIrLkU+pB5IK56r1H18jlj3xOp11Ab+F3g0kG/AXq
-	 Yy7bIcHjFLqspNucK97QzhMSeZ6E5g65xztxS1ZdSM2ei3jlCepuMQ3ltuLID5ypDPPTp
-	 UYZrbI9OndyoOjiYcUuZwz72h3Js+pHIP0Zl+AaxGB6GxTp9jvE6EmF8tn5ztfo2ZZ57f
-	 oNEq6bX/M9T7OaP16bwY7Y1kspkvvTrLqeQYf1KYb4dtZCE5MkA8nhmyp4nsh3RJZHK6H
-	 p5TZHSEB7PfYSVoW0dhwUuAGFwP1GJZEVuf6K3WG+AVVSUr0QgDFtUjfpwoCnNFthIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797168466;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=BlALXM/KUpsYDBq1l05jlnXG/eP4ZIXn+7C3DRYwm+Q=;
+	b=RlwsZyUn0RksKrZ8mK2mEN2oweIvgBh+C52SvjVZ11Tp52Kvs7ibTLrPk1k/kjxGqIZp
+	 PspfYcFW2/aiZLETl7XjBpFRyebPjWHVbDHQA9giqKaRPa6gnNBugFRqql+oNxFCN9EVr
+	 GHgAOZDA+wDaw8hB5ySRjKgU5K9PENXV+1jio5sbx5jLU4sZ4u7hltY2jOC/IR1NPNSpd
+	 CVyRVpydnZ5GKYXYfy1zrkrr+WBM5GGTEGBjY8y2HLeYL+e6V7NncNlWyLWE25WPmmbqY
+	 xF4z3gO+Yicc7erKbP0vqbDP6p7wRCWDouzwQbQNAa/rSrunJ9Qhj35C19ye0athdiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ct+6BLrJ;
-	arc=none smtp.remote-ip=74.125.227.136
-Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UFvJgNx1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04C1606A329
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:27:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B04C1606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F56606A31D;
+	Sun, 13 Dec 2026 13:27:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ct+6BLrJ
-Received: by mail-pj2-f8.google.com with SMTP id d9443c01a7336-2f14dd53363so8476015ad.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 05:27:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797168426; x=1797773226; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VmeGz0dirN4bOxvZmaCR8ohFeBKIdSUWnsTdBRrao7I=;
-        b=Ct+6BLrJtEW7dq7sqH+tqvOtq/FpBA0Xxx3bgx8sIPPEnyCTyxgggLbKTSfHOHJEuK
-         mSM0BJwHbU9DdczOb/IpgX+pZmO89aAilFoeRhBQ0hm2vPERLBtPbud9n0jboon62IN/
-         geKwS1j/49XX4vZ2RNZd06Sbrc+tIEnUnOkQHK0PWJu7uw1udyBvA/fz+r0uxgiMuReT
-         yshoVaxOa8CdEolKxL0Uv8PuBMcn2twKrUkyZkMRI3sO5pJyvhdsmVrtaKjL7eyvj7Ko
-         2dhESBuVJd+uiWzuQ4+PwCNHEVsCho9cgr8CKieP6i8I0+U7F09F3cxwx0JzkCXNWPjQ
-         Yvvg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797168426; x=1797773226;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VmeGz0dirN4bOxvZmaCR8ohFeBKIdSUWnsTdBRrao7I=;
-        b=tOxMZRRYpQFVrUtNneGOPShZRoSHu/PatlXHmpC22Uue8mlYytY8+UL9H+D3wXYNsS
-         L/hcvxpCGWxvmHXeH/y+y1ttxZsbCmB+wKl0R5cL9orS/00sP6A5Vnyc2ZKXDW4vSs5U
-         EwPFEhFprjnvwXKw5698oK4MW1RYowszatPDasdzSquzydhJJPkycS22aWHpwPqtAEws
-         cr1+0aYN5ojq/GJigrcMITIP0Ic9rnYj3Iw8fwbM/2GzHzijMllLDeXB+hjXf/16fxTA
-         2GJTCTOOghRg4jA/PbR2kRtpQn6ITLpcMpPekNIbjgSlUBmMGWX+oFl8Ngi38p2J1MfK
-         bR3w==
-X-Forwarded-Encrypted: i=1; AL+hErGbCEFMs6lwnar8uEwlOCFdFg1Qe/a5hZD4AhyKjvB0G5Nkcq+wLGTDtyc1jcWSXb7Bo7AfeNFEpmQhILY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8+RCGLJNpiXs/OasM8qN4Ius+Sr/pAtE+hb/sqGL46WS9w/BeD
-	UqxbYv475kAwV0qTA2FATev/NgBHqNSqoRi47g4yFiEZ30IXQ4JJb1yT
-X-Gm-Gg: AZFdTZfWlfZzeJXF8lgLvB6uIdxql7apa6IT9FtQrdFC2M/2T0GNiBLn7DCGEtRxJqw
-	jevVvEH2QMGlPro0VJCROV73oP5/bx0KYLUvvgp6GUrf2Xg5xBZ3FpwoyWndPIL38KhzgoI3R2v
-	S13SfkkEsdytMPErcr7zo+o4qoXSPsFG3kWBS+1BTTy9GUfYqwQiWHGY9ZqR4EGHJG5PUI6JUJ/
-	DLOlRBLb1JzBu1MzhpU2cvCzbA9LiSig23ursETGTIX3tovjcDnBqBZZFn1SFyP6ncdK4HF9Mjg
-	WlPJC4Yxnln81BqYcITxNMYrgGN8A6bjB+ZcsTaFsNtWkqUTXuoAzIBO36qAZ5tz5/zEnPCOypT
-	X/yQPLt4MrwK2QyHq4zvrT8wdGoOcJE6CBN+hBYy1WHPWwjd2cVZ6uE91YDjBVpl8LtBFIrHq3D
-	dfWIWZmRuymOYqCN2X0CyCH5o7vB1NtAvNKfxwfYDf/iDSxMRlAEMRwVL4JyYGhrBEuiNepCMEr
-	OJ/KNM4V2dQI8OrLFajkexKPIuer0JV3SdVJqiHv6lXYa0Z2JoPYAThDco6HAkHDtNMTMNorKaK
-	JeQWFHk9AZRdTh/Lxf2OHi7dK1iYnguutNeEbveXoSqkIPlFS3b92LQpbfo4H6UcWidF571losi
-	m7XrGugrS9ZNoOCXxQKo=
-X-Received: by 2002:a05:6a21:8285:b0:3fa:7d82:5e9b with SMTP id adf61e73a8af0-42342314ae7mr3204918637.64.1797168425967;
-        Sun, 13 Dec 2026 05:27:05 -0800 (PST)
-Received: from shan-YTG-XXX.. (ec2-16-106-84-210.ap-east-1.compute.amazonaws.com. [16.106.84.210])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bb6f98edsm1006532a12.0.2026.12.13.05.26.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 05:27:05 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: Thomas Gleixner <tglx@kernel.org>,
-	Radu Rendec <radu@rendec.net>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Cristian Birsan <cristian.birsan@microchip.com>,
-	Joshua Henderson <joshua.henderson@microchip.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Brian Masney <bmasney@redhat.com>,
-	Andrei Pistirica <andrei.pistirica@microchip.com>,
-	Alan Cox <alan@linux.intel.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: [PATCH v2 3/3] serial: pic32: Allow RX and TX IRQ handlers to be threaded
-Date: Sun, 13 Dec 2026 21:26:05 +0800
-Message-ID: <8fe51cf517dea676f95ae4bbc1d5e21818d35e2c.1797168239.git.shanshanzhang711@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <5c1bdf0e0e00ba6ef1a651e307bb86ddaf529591.1797168239.git.shanshanzhang711@gmail.com>
-References: <sashiko-outbox-266387@kernel.org> <cover.1797168239.git.shanshanzhang711@gmail.com> <0a79dd708e4e86c789f5bbabf88d5819c46f9df7.1797168239.git.shanshanzhang711@gmail.com> <5c1bdf0e0e00ba6ef1a651e307bb86ddaf529591.1797168239.git.shanshanzhang711@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UFvJgNx1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF2581F00936;
+	Sun, 13 Dec 2026 13:27:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797168466;
+	bh=BlALXM/KUpsYDBq1l05jlnXG/eP4ZIXn+7C3DRYwm+Q=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=UFvJgNx1zctDPGrq1aRlcistcQtOfhENvXEbmwvQS20EldAp97pOlVPh6od7hGfyb
+	 MkX2ypdytYCcd6usR0o95ghpRbxDrAfg/r6GNQ2pe4qiKidvycsC1crIwsTjqOXRM2
+	 UVkCuHUYKlQZWbp03JJ5cn9DjMXzqGaQ3W9+K0AKoNxz98dwt17c5MYIQoqi4hijki
+	 kHVyf1MA0z73fgAYpQtkXyOHPgsTCIIqg445vciSH9uJn8ZcFlkj6f5mh5To/BxiQS
+	 PiJdD2q0CC9jS14rqnfnTHZIo/WxSzserHwSycsTK5HyJ2O5Ut4OVdz/GTnnyB+WB1
+	 +mnKuWgfH3w/A==
+Message-ID: <c2a10c07-d2f7-482c-8f8c-beacc0c74536@kernel.org>
+Date: Sun, 13 Dec 2026 13:27:39 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,88 +51,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] bpf: rename sysfs BTF .inline to .extra
+To: Stephen Brennan <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Andrii Nakryiko <andrii@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
+ Jiri Olsa <jolsa@kernel.org>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Shuah Khan <shuah@kernel.org>,
+ Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>,
+ Nicolas Schier <nsc@kernel.org>, Nathan Chancellor <nathan@kernel.org>
+References: <20261213062634.1865373-1-stephen.s.brennan@oracle.com>
+Content-Language: en-GB
+From: Alan Maguire <almagui@kernel.org>
+In-Reply-To: <20261213062634.1865373-1-stephen.s.brennan@oracle.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-pic32_uart_rx_interrupt() and pic32_uart_tx_interrupt() are registered
-with IRQF_NO_THREAD, so they remain in hardirq context even on
-PREEMPT_RT.  The RX handler calls uart_port_lock(), and the TX handler
-calls uart_port_lock_irqsave().  Both wrappers use struct uart_port's
-spinlock_t, which is a sleeping lock on PREEMPT_RT.  Keeping these
-handlers in hardirq therefore makes sleeping-while-atomic unavoidable.
+On 12/13/26 6:26 AM, Stephen Brennan wrote:
+> The ".inline" BTF may soon contain more data than just inline function
+> call sites, so its name should not be so narrow. Rename the sysfs files
+> before v7.4 so the userspace interface won't need to change. The rest of
+> the renames (kernel config, linked filenames, variable names, etc) will
+> be done in bpf-next.
+> 
+> Signed-off-by: Stephen Brennan <stephen.s.brennan@oracle.com>
 
-Drop IRQF_NO_THREAD from the RX and TX interrupts so PREEMPT_RT can
-force-thread them, and so the handlers can also be threaded when
-threadirqs is requested.  The fault interrupt is a no-op, so leave it in
-hardirq context.
+Reviewed-by: Alan Maguire <almagui@kernel.org>
+Tested-by: Alan Maguire <almagui@kernel.org>
 
-PIC32 UART interrupts are persistent level interrupts.  The EVIC level
-chip must defer EOI until after a threaded handler has cleared the
-peripheral condition; otherwise unmasking can retrigger the interrupt.
-The preceding IRQCHIP_EOI_THREADED patch provides that behavior.
-
-pic32_uart_stop_rx() can be called by the serial core with the port lock
-held.  Once the RX handler can be threaded, disable_irq() there would
-wait for the RX thread while the thread may be waiting for the same port
-lock.  Use disable_irq_nosync() instead; later free_irq() in
-pic32_uart_shutdown() still synchronizes the handler.
-
-pic32_uart_shutdown() now frees all IRQs before disabling the peripheral
-clock, so no outstanding RX/TX thread can access UART registers after
-the clock has been turned off.
-
-Fixes: 157b9394709e ("serial: pic32_uart: Add PIC32 UART driver")
-Link: https://lore.kernel.org/all/20261213070643.144455-1-shanshanzhang711@gmail.com/
-Link: https://lore.kernel.org/all/sashiko-outbox-266387@kernel.org/
-Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
----
-Changes in v2:
-- Add the EVIC IRQCHIP_EOI_THREADED prerequisite to the series.
-- Add the shutdown clock-ordering fix to the series.
-- Use disable_irq_nosync() in pic32_uart_stop_rx() to avoid waiting for
-  a threaded RX handler while the port lock is held (Sashiko).
-- Explain the RX/TX locking, EVIC level-IRQ, and shutdown-ordering
-  constraints.
----
- drivers/tty/serial/pic32_uart.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/tty/serial/pic32_uart.c b/drivers/tty/serial/pic32_uart.c
-index b210224e1c14..b08b789d5208 100644
---- a/drivers/tty/serial/pic32_uart.c
-+++ b/drivers/tty/serial/pic32_uart.c
-@@ -228,8 +228,12 @@ static void pic32_uart_stop_rx(struct uart_port *port)
- {
- 	struct pic32_sport *sport = to_pic32_sport(port);
- 
--	/* disable rx interrupts */
--	disable_irq(sport->irq_rx);
-+	/*
-+	 * The serial core may call this callback with the port lock held.
-+	 * Use disable_irq_nosync() because disable_irq() would wait for a
-+	 * threaded RX handler that may be waiting for the same port lock.
-+	 */
-+	disable_irq_nosync(sport->irq_rx);
- 
- 	/* receiver Enable bit OFF */
- 	pic32_uart_writel(sport, PIC32_CLR(PIC32_UART_STA),
-@@ -511,7 +515,7 @@ static int pic32_uart_startup(struct uart_port *port)
- 	}
- 	irq_set_status_flags(sport->irq_rx, IRQ_NOAUTOEN);
- 	ret = request_irq(sport->irq_rx, pic32_uart_rx_interrupt,
--			  IRQF_NO_THREAD, sport->irq_rx_name, port);
-+			  0, sport->irq_rx_name, port);
- 	if (ret) {
- 		dev_err(port->dev, "%s: request irq(%d) err! ret:%d name:%s\n",
- 			__func__, sport->irq_rx, ret,
-@@ -529,7 +533,7 @@ static int pic32_uart_startup(struct uart_port *port)
- 	}
- 	irq_set_status_flags(sport->irq_tx, IRQ_NOAUTOEN);
- 	ret = request_irq(sport->irq_tx, pic32_uart_tx_interrupt,
--			  IRQF_NO_THREAD, sport->irq_tx_name, port);
-+			  0, sport->irq_tx_name, port);
- 	if (ret) {
- 		dev_err(port->dev, "%s: request irq(%d) err! ret:%d name:%s\n",
- 			__func__, sport->irq_tx, ret,
--- 
-2.43.0
+> ---
+> 
+> Hi Alexei,
+> 
+> Here is v2 of the rename with just the bare minimum: renaming the sysfs
+> files from .inline to .extra, no kconfigs. I've done the normal build &
+> boot testing for all three configs, and ran bpf CI:
+> https://github.com/kernel-patches/bpf/pull/15313
+> Hope this will be sufficient, and sorry for this being close to the wire.
+> 
+> v1: https://lore.kernel.org/bpf/20261211184657.924216-1-stephen.s.brennan@oracle.com/
+> 
+> Thanks,
+> Stephen
+> 
+>  kernel/bpf/btf.c                                    | 6 +++---
+>  kernel/bpf/btf_vmlinux_inline.c                     | 2 +-
+>  lib/Kconfig.debug                                   | 2 +-
+>  tools/testing/selftests/bpf/prog_tests/btf_inline.c | 2 +-
+>  tools/testing/selftests/bpf/prog_tests/btf_sysfs.c  | 2 +-
+>  5 files changed, 7 insertions(+), 7 deletions(-)
+> 
+> diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
+> index 23e8977164e79..4e5a31d83fe2e 100644
+> --- a/kernel/bpf/btf.c
+> +++ b/kernel/bpf/btf.c
+> @@ -9418,7 +9418,7 @@ static void btf_vmlinux_inline_lazy_init(void)
+>  		pr_warn("invalid vmlinux inline BTF link\n");
+>  		return;
+>  	}
+> -	vmlinux_inline_attr = sysfs_btf_add("vmlinux.inline", NULL,
+> +	vmlinux_inline_attr = sysfs_btf_add("vmlinux.extra", NULL,
+>  					    vmlinux_inline_link->btf_size, true,
+>  					    vmlinux_inline_link->module_name);
+>  	if (IS_ERR(vmlinux_inline_attr)) {
+> @@ -9546,9 +9546,9 @@ static int btf_module_notify(struct notifier_block *nb, unsigned long op,
+>  		btf_mod->sysfs_attr = attr;
+>  
+>  		if (relocated_inline_data) {
+> -			char name[MODULE_NAME_LEN + sizeof(".inline")];
+> +			char name[MODULE_NAME_LEN + sizeof(".extra")];
+>  
+> -			snprintf(name, sizeof(name), "%s.inline", mod->name);
+> +			snprintf(name, sizeof(name), "%s.extra", mod->name);
+>  			attr = sysfs_btf_add(name, relocated_inline_data,
+>  					     inline_data_size, false, NULL);
+>  			if (IS_ERR(attr)) {
+> diff --git a/kernel/bpf/btf_vmlinux_inline.c b/kernel/bpf/btf_vmlinux_inline.c
+> index d5c599d9f7295..d795ce3d9cb63 100644
+> --- a/kernel/bpf/btf_vmlinux_inline.c
+> +++ b/kernel/bpf/btf_vmlinux_inline.c
+> @@ -19,7 +19,7 @@ static int __init btf_vmlinux_inline_init(void)
+>  	size_t data_size = __stop_BTF_inline - __start_BTF_inline;
+>  
+>  	if (data_size)
+> -		sysfs_btf_add("vmlinux.inline", __start_BTF_inline, data_size, true, NULL);
+> +		sysfs_btf_add("vmlinux.extra", __start_BTF_inline, data_size, true, NULL);
+>  #endif
+>  	return 0;
+>  }
+> diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
+> index 2d22638ec13a6..71ac7d226a529 100644
+> --- a/lib/Kconfig.debug
+> +++ b/lib/Kconfig.debug
+> @@ -446,7 +446,7 @@ config DEBUG_INFO_BTF_INLINE
+>  	help
+>  	  Generate information about inline sites in .BTF.inline sections.
+>  	  These sections contain split BTF relative to the kernel or module BTF
+> -	  and are made available in /sys/kernel/btf with a ".inline" suffix.
+> +	  and are made available in /sys/kernel/btf with a ".extra" suffix.
+>  	  The information describes inline locations and how to retrieve their
+>  	  associated parameters.
+>  
+> diff --git a/tools/testing/selftests/bpf/prog_tests/btf_inline.c b/tools/testing/selftests/bpf/prog_tests/btf_inline.c
+> index e630e5f0f5fa5..aa274fe3a7dcb 100644
+> --- a/tools/testing/selftests/bpf/prog_tests/btf_inline.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/btf_inline.c
+> @@ -6,7 +6,7 @@
+>  #include <bpf/libbpf.h>
+>  
+>  #define BTF_SYSFS_DIR		"/sys/kernel/btf"
+> -#define BTF_INLINE_SUFFIX	".inline"
+> +#define BTF_INLINE_SUFFIX	".extra"
+>  
+>  /*
+>   * For a specific inline site, verify we have the right function,
+> diff --git a/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c b/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c
+> index 3fde8598189f4..76834fa31e188 100644
+> --- a/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c
+> @@ -11,7 +11,7 @@
+>  #include <unistd.h>
+>  
+>  #define BTF_SYSFS_DIR		"/sys/kernel/btf"
+> -#define BTF_INLINE_SUFFIX	".inline"
+> +#define BTF_INLINE_SUFFIX	".extra"
+>  
+>  static void test_btf_mmap_sysfs(const char *path, struct btf *base)
+>  {
 
