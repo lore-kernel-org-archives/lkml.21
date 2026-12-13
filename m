@@ -1,63 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797196207;
-	b=uHXptrh2w7gkJ0yjBkJmVyWT5CnnyGQtuIsU0RMzh1S6tx/zWtqJwakvgDYl5naZzp4t
-	 7lW+2lfPCgMHx/g12Zx+W3U8jv7TGflmzpqVOvMMHaPtHFel8cW5G3h1gZ1lCZgONJOHu
-	 2QRignzffbs2DcMN+gcX8qWUbq3Gl2x3gBq326NqWTsKGfTOQgwb+q/PthiaCMuqlFuQr
-	 M5bj4hLJ+MaIgp11V7Typob6dtvq5JWr3mmqDynmqpK4Km1g5Kfj80xXcaL7rxY/FyI0X
-	 uxWlw+LKEcEiSU/ZoKgmlZcD3GxnTIlSAfGGo81wPwH6zofjZI1v2gOCnZ/y3mUGRyg==
+	t=1797196291;
+	b=2YbD5AZ9HHGwsTjW3EcGer40qce+C+sIlljdwuz42HPVT2QkGWxJUPs8TITn7/h/qYBU
+	 U27xd8rNEFF+DKaOoUej7O2HSu0y4h/DeRu8RkGb5QnCo+aSvfP8qD8S/ja2SAkdb9fYr
+	 qQHXlZwkcNNACRqww2iFMVBVx3mW/cZAUt2ARLRAs3wlhTAnqjS3h5ROXO5nCVqsvlRwL
+	 1+hEiI2VUkZmILGqWRuf0mGjBMezLB/NdrIda1uhIIQln5FIWj43vH587pAtl2ivl5JGD
+	 dxdEgC3J1PuNSFIyaEkXilCubfLEdc4yA4EyXya0nrFPcGvqvIhFu967y431pHWznuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797196207;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=iRrAdhy7ItdoUJ1jlhOHAqC97l9WnhvC5YMoDHhXp+k=;
-	b=IE52xraeat72liP2dG/ovECPIfjGK5kRN95fpvCx3X9PqAI533vSkza/DSDAtpPfsyly
-	 DL8G7Q5O5KjJeOjhAeLwnEifL2wWBkQ729YstrkAMSkTtbCm6lkGIF6hsvjYJPATq4xdS
-	 2Xh8JiI+w0v64UXYHofPIpobniNSU2cw/2+57mnbmCi3Kgwj2j1+4nQFHNYI40KTGYe5E
-	 Mq6quHUItNTHj+dg2hm8spGS6bJynli+f/VaPsRPMNbW9DJlqBMDPozouygp3wsk99yiN
-	 CCifV11ChfIeT+j1cRlwQtkMvcl/RBjfVhmuk/2S1DvjXripeTWYKqn630hO4aR8qRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797196291;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ahwcX6RNeOzVq/MEWufYt1lEy7xtdKR0nx540sHXGqE=;
+	b=Qlj3R+2PzhfSJADxhOMxxNjF/cb/Drh6UZQsD7NAI4Wll89vLsJwD/ezXYdqLES8Y6zQ
+	 G0xecyOFsvSjejf5pVo1sr2Q83/piVudn5O6IAbI48LC2PkhdhNTTCnw+qr9IFloSlHnu
+	 aOZb01hIuN+nuuxB5DNUfEMnKr1l3jRct90vNksVDk0LwTZ8jtVCmCmDPN3v7IzuPIEJh
+	 5V3GaVV0lDHojo2XAdZ/IacUFQSKtG2/r9AC9xbVrWmJCQgYiX6Yp3GFfsgXlNO/Y1f8h
+	 zOn3WFIOIYT2ue4irO+NbfGPqA9EUikCJHdVE+1JoUQDm1smAvJqj/8bvCDNQn1mM1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hERuwjgd;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HUAMTQQY;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E4A5606A31D;
-	Sun, 13 Dec 2026 21:10:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E4A5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 143A7606A32C
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 21:11:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 143A7606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hERuwjgd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=iR
-	rAdhy7ItdoUJ1jlhOHAqC97l9WnhvC5YMoDHhXp+k=; b=hERuwjgd7Ry8MEBlLI
-	gB6t75Wz+wkswlbo6h/bXuabKqmsF/Ur9Kx9gF/9ymVj+f2cyMMUiZr2eHQRaN1a
-	32sAyLgxno2kt5s6o14XIvUkIa03tXQkaY3yX/ycqbeAYhlEuJrQsQ1zX6JJLZMY
-	ROBUQdVclScUqtOknwWfgbvoU=
-Received: from localhost (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgAn6SiWCR9rjAAfLw--.49935S2;
-	Mon, 14 Dec 2026 05:09:42 +0800 (CST)
-From: Yong Zhang <zy349931@163.com>
-To: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	robin.clark@oss.qualcomm.com,
-	lumag@kernel.org
-Cc: dmitry.baryshkov@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HUAMTQQY
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1a3c08d6928so3519562c88.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:11:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797196290; x=1797801090; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ahwcX6RNeOzVq/MEWufYt1lEy7xtdKR0nx540sHXGqE=;
+        b=HUAMTQQYhjJkboWR7CxVdYIsNVpv35BhKL4K80crYH6AWrW0MLO8s6zdkImKrYolhI
+         VxRlqnIq0ZrhDS3D8KbEbX7DDd/wzrdTQSlCkjX1cuB8bBhHdhUz2pzUKzyofC+EP27P
+         +iyb7Y+23ZWIkU/+pQIubXH/cp9clDEjEgduBvvhuwlHr6lfkOuzBT+sZX1XBaDrDVrN
+         5+/mTnF8ss3oKkN+yDmtcpwDG5uoROIucqrTlB0gYYeT9mEXlzU4v+RNfwRKTIBeXlqn
+         LxROB/MX3+pfoHT27YxvQ1L8Cf//4a5d+r3jMtAr1ksw4e/rrAfNwZ3JGJISqasOmkNI
+         DY2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797196290; x=1797801090;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ahwcX6RNeOzVq/MEWufYt1lEy7xtdKR0nx540sHXGqE=;
+        b=f/AI+yZOZ3c29bfm4MrTRlbmHLW2oTJtj89Y2tPR8+9XDwomUG9zgwTRjidW7k1qe0
+         scbKQ9fYjK0/q7/mbHG7d6Yge9CPVKJyri+Iappi7Q2Dvzx9mmT742Di1RwAKQC6Kq3a
+         VJrfrwqqeJClGl4HFm0cyC8mxL8aoMaVS0Ju0lnY2Uh3He56c5S9ISKEe6lJCWD1Vuql
+         Jn0sQ0Rujoxs+qzkqOGb2s2gRW9iOmM/wIf16R/Q69lCbcM4tUy5H1kfcfr4is54Qk0u
+         SxOb1ztyT4C2gCRjbAhzWvVKtaRjiAu4u3YvfW1zmS9sx/LFqX+/VIZHnFfwnG8cR/Vd
+         WxeQ==
+X-Forwarded-Encrypted: i=1; AL+hErFTZteihuriaqZeavQSFGn18Xpx22HGJEbEDSl5S1EJjSvB9D5Qbf4+oU7mbRR37xdvLYLfPCCfKP5il4U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHugFwshzjzqG1WSx1H6WS+9SjjbhsxWQUcBgH5F6mSsbvGBePO
+	9zELxfe3g7vxhYpwWQ9SRobVMXGJLLaFZkTufqMU+PZ5OjvlateiMZRN
+X-Gm-Gg: AZFdTZd2Xw57cqffzvlYlEmeNJQHRZ2bcUVSINSnE131pjK018/Dof/s0XsaCww8W3n
+	O7Kha2P5cFShkMnnvrn6ZJdnS/kUAOxpEKT8EqX0ujE3y9WBZuvlaxA2jDgwxkAcmOPCvPyQ3Em
+	KYvuaxlyKFBQrcHDHtedbp+Iwbl+sizvYBO1PSN8/vg1H2OY78t/HrPZR6Ax6+tjDCs2pOSW54Z
+	Ltgb2f+7iDBnfs+zIq/16EUbmzeOP1ANHXEZzMkvjrG6LEkub1IXxn91Xtg0n07/Ld8g8Eew38j
+	mgB+o1vuNL9XAUXQ/ju8b4+AqLdjDeaD1fSmlS70/OUb91nN8TR1uYtVyM+HiIs3KXuccGMxULn
+	SF28ewSX/ICEPrRXDtUsnJxg0G8oiFfEcNXFpne5lVOm5en9XO+FoLrjl45lFIIirckrHm+pVlu
+	EVB2fssUtVD2mqKUEKcxZyzQRJjqTMVLXRLhifsAT1cw+6znFYZKwcaahN24HswRpP1ao2SQmRE
+	2g6FkET6dby5e6lTQh1P18yVjgMBFR71Vlwru9c0l8OUvXgg53trVp1dtMrb0Ld5u9cLSb52vu1
+	7tLFvnKeP8DfqJBJ6CxvQIeOHdZYbeDBsORLgPnohHcIa853IiM+qcXR48IPYvH6GFvQr88n/FZ
+	UEeOOWKPc3rYBtqrkKp819VtC8jkrM7wKbpmoqy5YYGpjpRDlBnenNF+P
+X-Received: by 2002:a05:7300:fd08:b0:387:cb1:2214 with SMTP id 5a478bee46e88-389f63d5f1bmr6606426eec.22.1797196290048;
+        Sun, 13 Dec 2026 13:11:30 -0800 (PST)
+Received: from server1868-4.tail96fc24.ts.net ([199.188.91.198])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm23146750eec.3.2026.12.13.13.11.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 13:11:28 -0800 (PST)
+From: Austin Schuh <austin.linux@gmail.com>
+To: Xin Long <lucien.xin@gmail.com>,
+	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	linux-sctp@vger.kernel.org,
+	netdev@vger.kernel.org
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Yong Zhang <zy349931@163.com>
-Subject: [PATCH v2] dt-bindings: display/msm: dsi-controller: allow runtime reparenting
-Date: Mon, 14 Dec 2026 05:09:41 +0800
-Message-ID: <20261213210941.3423-1-zy349931@163.com>
-X-Mailer: git-send-email 2.56.1
+	Austin Schuh <austin.linux@gmail.com>
+Subject: [PATCH net 0/9] sctp: fix abandoned messages, late fragments and partial delivery
+Date: Sun, 13 Dec 2026 13:11:12 -0800
+Message-ID: <20261213211121.1036527-1-austin.linux@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,94 +107,119 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgAn6SiWCR9rjAAfLw--.49935S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ur4UKFy3GrW3Jw1xXF1DJrb_yoW8Kw4Upa
-	13Jr18Jw4DtF13Z3sYqa1kAw4fGrn5tw12yF17X342qFs8t3W8X342kryvga9xJFWxua4f
-	uF47Wr9FgF92vr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JU1pB-UUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6hcKD2sfCZfKWQAA3B
 
-The DSI driver reparents the DISPCC byte and pixel source clocks at
-runtime now, after the PHY PLLs have been enabled, in the accompanying
-"drm/msm/dsi: reparent the DISPCC link clocks at runtime" change.  Those
-DSI hosts take the PHY PLL clocks and the source clocks as additional,
-optional clocks.
+This series fixes six problems in the SCTP data path, found while working
+on our userspace SCTP message bridge application, which uses PR-SCTP,
+and adds selftests that reproduce each of them on an unmodified kernel.
 
-Update the binding for sm8550, sm8650 and sar2130p so that both forms are
-valid: the legacy six-clock form with assigned-clock-parents, and the new
-ten-clock form which does not need them.
+Sender, PR-SCTP:
 
-Also drop SM8650 from the assigned-clocks description, those platforms do
-not use it anymore.
+ 1. A message whose lifetime runs out after part of it was sent and
+    acked is never skipped: the unsent rest is freed without TSNs and no
+    FORWARD TSN is sent, so the receiver waits for it forever and the
+    stream, then the association, stalls.
+ 2. If the chunk a transport is timing for RTT is abandoned, RTT
+    measurement stops for good on that transport, and the RTO stays where
+    it was, backed off or not.
 
-Signed-off-by: Yong Zhang <zy349931@163.com>
----
- .../display/msm/dsi-controller-main.yaml      | 31 ++++++++++++++++---
- 1 file changed, 27 insertions(+), 4 deletions(-)
+Receiver:
 
-diff --git a/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml b/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
-index e4fd1cbbd..34d64ff9c 100644
---- a/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
-+++ b/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
-@@ -127,7 +127,7 @@ properties:
-     minItems: 2
-     maxItems: 4
-     description: |
--      For DSI on SM8650 and older: parents of "byte" and "pixel" for the given
-+      For DSI on SM8450 and older: parents of "byte" and "pixel" for the given
-       platform.
-       For DSIv2 platforms this should contain "byte", "esc", "src" and
-       "pixel_src" clocks.
-@@ -347,7 +347,6 @@ allOf:
-               - qcom,milos-dsi-ctrl
-               - qcom,msm8998-dsi-ctrl
-               - qcom,sa8775p-dsi-ctrl
--              - qcom,sar2130p-dsi-ctrl
-               - qcom,sc7180-dsi-ctrl
-               - qcom,sc7280-dsi-ctrl
-               - qcom,sc8180x-dsi-ctrl
-@@ -362,8 +361,6 @@ allOf:
-               - qcom,sm8250-dsi-ctrl
-               - qcom,sm8350-dsi-ctrl
-               - qcom,sm8450-dsi-ctrl
--              - qcom,sm8550-dsi-ctrl
--              - qcom,sm8650-dsi-ctrl
-     then:
-       properties:
-         clocks:
-@@ -381,6 +378,32 @@ allOf:
-         - assigned-clocks
-         - assigned-clock-parents
- 
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - qcom,sar2130p-dsi-ctrl
-+              - qcom,sm8550-dsi-ctrl
-+              - qcom,sm8650-dsi-ctrl
-+    then:
-+      properties:
-+        clocks:
-+          minItems: 6
-+          maxItems: 10
-+        clock-names:
-+          items:
-+            - const: byte
-+            - const: byte_intf
-+            - const: pixel
-+            - const: core
-+            - const: iface
-+            - const: bus
-+            - const: dsi_pll_pixel
-+            - const: dsi_pll_byte
-+            - const: byte_src
-+            - const: pixel_src
-+
-   - if:
-       properties:
-         compatible:
+ 3. A fragment of a skipped message can arrive after the FORWARD TSN.
+    For an ordered message, the receiver then aborts the association.
+    For an unordered I-DATA message, the fragment is merged into the
+    next message.
+ 4. With fragment interleave on, messages that waited in the lobby during
+    partial delivery are overtaken by the ones the reassembly queue
+    releases when it ends.
+ 5. A FORWARD TSN about an earlier message, retransmitted ones included,
+    aborts a live partial delivery, losing a reliable message and
+    stalling its stream.
+ 6. With SCTP_PARTIAL_DELIVERY_POINT set, partial delivery starts with a
+    gap below the message: an ordered message is handed over ahead of
+    the one before it, or the stream stalls.
+
+Patches 7-9 add the selftests.  7 and 8 add cases to sctp_ifwdtsn.sh for
+1 and 2.  9 adds sctp_inject, a scripted peer that sends exact chunk
+sequences over AF_PACKET, for 3-6: the orders that trigger them only
+come up by chance with a real sender over a lossy link.  Each fix names
+the cases that fail without it.
+
+The fixes are independent, except that 5 and 6 touch the same partial
+delivery code and are ordered to apply in sequence; they should be
+backported together.
+
+Testing: on net/main (base below) in a virtme-ng VM with KASAN, lockdep
+and kmemleak:
+ - each commit built and run on its own against the final selftests:
+   every new case fails until its fix and passes from then on, and on
+   the tip the new sctp_ifwdtsn cases pass 10 runs out of 10 and the
+   sctp_inject ones 5 out of 5;
+ - with any one part of a fix taken out (the TSN map limit and the
+   SEND_FAILED change in 1, each of the three RTT measurement clears in
+   2, the unordered skip expiry in 3, each of the three partial delivery
+   checks in 5), only the cases for that part fail;
+ - the RTT cases also pass with HZ=250;
+ - the unsent_tail cases also pass with each stream scheduler;
+ - sctp_ifwdtsn.sh, sctp_inject.sh and sctp_vrf.sh pass;
+ - lksctp-tools func_tests pass, v4 and v6;
+ - no KASAN, lockdep or kmemleak reports.
+Patches 1 and 3 were also reproduced with the bridge itself between two
+ARM64 boards, on a 6.12 vendor kernel, and fixed there by backports of
+the same patches.  Earlier versions of the patches, on 6.12 and 6.18,
+have also run in stress tests (large messages, PR-SCTP lifetimes, loss,
+reordering and duplication from netem) and soaks on two ARM64 boards.
+The series adds no warnings to net/sctp with W=1 under gcc, clang and
+i386 allmodconfig, or with sparse (its two warnings in sm_make_chunk.c
+are already there).
+
+The fixes, selftests and commit messages were written by an LLM coding
+agent (Claude) working with me on the message bridge, and several were
+also checked by a second review agent.  I also ran four rounds of
+sashiko review on the series locally and fixed what it found, except for
+a few Low findings; the last round found nothing above Low.  I reviewed
+every line before posting.  1 was found by a unit test of the bridge,
+and 2 by running the bridge on an ARM64 board.  3 was reported by Tim
+Budding while he was fixing I-FORWARD-TSN; thanks, Tim:
+https://lore.kernel.org/all/20261026052706.187296-1-tim.budding@gmail.com/
+4-6 were found by a stress test program the agent wrote to exercise
+partial delivery, which the bridge doesn't reach as configured today.
+Each commit message says how its bug was found.
+
+Austin Schuh (9):
+  sctp: send a FORWARD TSN for the unsent rest of an abandoned message
+  sctp: restart RTT measurement when the timed chunk is abandoned
+  sctp: drop late fragments of skipped messages
+  sctp: deliver the lobby first when partial delivery ends
+  sctp: only abort the partial delivery a FORWARD TSN skips
+  sctp: only start partial delivery when the message can finish
+  selftests: net: sctp: test an expired message that was only partly
+    sent
+  selftests: net: sctp: test RTT measurement after the timed chunk is
+    abandoned
+  selftests: net: sctp: feed the receiver exact chunk sequences
+
+ include/net/sctp/stream_interleave.h        |   1 +
+ include/net/sctp/structs.h                  |   5 +
+ include/net/sctp/ulpqueue.h                 |   7 +
+ net/sctp/chunk.c                            |   3 +-
+ net/sctp/outqueue.c                         |  50 ++
+ net/sctp/sm_statefuns.c                     |   6 +
+ net/sctp/stream.c                           |  17 +-
+ net/sctp/stream_interleave.c                |  75 +-
+ net/sctp/ulpqueue.c                         | 111 ++-
+ tools/testing/selftests/net/.gitignore      |   1 +
+ tools/testing/selftests/net/Makefile        |   2 +
+ tools/testing/selftests/net/config          |   1 +
+ tools/testing/selftests/net/sctp_ifwdtsn.c  | 357 ++++++++--
+ tools/testing/selftests/net/sctp_ifwdtsn.sh |  72 +-
+ tools/testing/selftests/net/sctp_inject.c   | 734 ++++++++++++++++++++
+ tools/testing/selftests/net/sctp_inject.sh  | 210 ++++++
+ 16 files changed, 1577 insertions(+), 75 deletions(-)
+ create mode 100644 tools/testing/selftests/net/sctp_inject.c
+ create mode 100755 tools/testing/selftests/net/sctp_inject.sh
+
+
+base-commit: 035e8551018552be3eb2fd78c886a0f09d24363e
 -- 
-2.56.1
+2.47.3
 
