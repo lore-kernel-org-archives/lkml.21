@@ -1,54 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797170976;
-	b=vOfYKcN5/yY0dBTnDsuxH4GYVILwsdeqAX1g/l9W0mp3y+Oh9GvgMmDm0AQyQCF1iWPc
-	 Sgh6QtnVYnfTe2iJPMhOAZ7BADmtAlTmvQObeIuSRggHZTed/yqwBxAHabZsaW+LqIy7R
-	 pHto4Nf0OhOoRl3/t3TbdTZH+f8wFujYdA/J2JdMXFX+ODsjQuWGgTPLyCF8elqkH3G68
-	 F4Ia22xacLaj5WJM8mCwowy3vODa8dtUvyf73BoMuDEvn2cDNdAz4KtTTF7oMxDTuMHpJ
-	 Bx8Tv+hI+WlJyt7u5nio0zECkx4ghKwTrDeHrPFmtR8jpkSvdesUmqfrc+3SgqiDz/Q==
+	t=1797171004;
+	b=PwDDzmtAiD5IjSyIR8N7wYHtIf/GbmMOTlwK8pmB4SJLl3nfL8M7bMRV5AnlMnxbCBQx
+	 cw47MIcEzs0GCOayMAKpNyFTQLCS0y3NHz0fe8E8m6uHSwrZYRxrYNIaynblNUBQdMg9O
+	 ZhxlMWzPJYUARBdxLUZCMDS/J4kGNYI7Hzr9UpllfojmVneFSjyWe25ETlhr+UjIDeGOR
+	 FC6jiS0oAwLoQh2+Lv7QZN4niepaVh6LdwbC1U+xHvuR3LSUB1C2R9lsYatzLAtzVBa2k
+	 ktPsWhCpGkPubfh8af5kT8mptAv81IIsgtWAHAnlxotfBJtFG2lauHXka+F/u4EX6Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797170976;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=QHc2bmL8sPm/JxMP2OA+8AFdPE53uJOnpzAbHgbTWi0=;
-	b=hJtyaggg8tSOGBSEkA1yUmolVagK6Ium4RSAauTXMVPnlNqYM4HgKgJ+r/c6RpLejXE0
-	 dZxjYjhY0TRy8vo4H4zzzSFawyBhFvpdZXMbTCmTL6dA46IHcOIptQDDZJSU68tQ6/xsZ
-	 OTXssI6oyaaX3VV0HRwpHXkiUeutcqDETDSk94tmyJ9F0VbKO4xOwRL6/aRjTR58tT10y
-	 KQbkXIh2KIabsSaaSmvm4ue7iBYawn7y0OcSA0Ibn53D9QA3sTKije0nzWPMKnWfsSEwe
-	 zf8D0wjrrnaoTFCT6u2Cq4FEavTP5JdnGWzvjYcQP89t/6nN8e5UJsuFIPGBhcCrh6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171004;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=A+/HYGZjCzxCDPhLzDGyGvrdxvyKJGbzeRrJo0z5ry4=;
+	b=tslaWgefy3G6GCUyUcCZKZbKEP6YXPBsauYsPgbhS/Q8f6XEhcCbArckCqhmRU6pCwsh
+	 dgUBJLUt5LscE0k8XebobFxWJ1w+Y7tXkeZG3WF5Bp5dUQ74uwBK6eV2lYKH2fwc+8HnB
+	 x916IOACnFRybosJwN2j3u8rNlA8tKTxpVCddSNyM8Pxr7ZY4fTw7mnz2NJcOQMLC1sv/
+	 ZbwWMpcZIHDvA6Gwx5FL227BRINgZKFbMYlZCEJeDgBdCI64GZV3n7iSIgj/fmyl64O4A
+	 uorUkcfXbYfzb3GqxaajsvktBDP+ZMUJa2huvbqTJqYEKc+03jRoqYvsSFk6cVeEVFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="DF9epN/8";
-	arc=none smtp.remote-ip=91.218.175.180
-Received: from mta0.migadu.com (out-180.mta0.migadu.com [91.218.175.180])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J1L5Wsxj;
+	arc=none smtp.remote-ip=209.85.160.170
+Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B01E5606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:09:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B01E5606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7C29606A32C
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:10:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7C29606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DF9epN/8
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=fgHvnlctQH9OLyL5mJ6iLkuCSo6e8/beoiwl0QW9mtA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797170972; v=1; x=1797775772;
- b=DF9epN/8a+RhG/guZSTmCC/XrUTI6nIurcOJ/LcnycLEn19vkwy5nlJLPfG8o2KdmSNIsg7r
- UqNVybFAgrdaPT+Bj8gBJhYDFwABGafAqhS7TKE21kjv6bP3WcVQHZPc2ENmRKjiidp091A25iK
- QQaj/8p4NFrlAIaO35DfSA0Q=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 31270d2248d666de;
-	Sun, 13 Dec 2026 14:09:32 +0000
-X-Mizu-Trace-ID: 31270d2248d666de
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <cb9a03c2-645e-4eb1-b4d4-4509446f0415@linux.dev>
-Date: Sun, 13 Dec 2026 15:09:27 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J1L5Wsxj
+Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-5365d26ccbdso27753301cf.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:10:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797171002; x=1797775802; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=A+/HYGZjCzxCDPhLzDGyGvrdxvyKJGbzeRrJo0z5ry4=;
+        b=J1L5Wsxj9whznWAcvG0aeCs3Pq5NbEMs58hRN7KDccrEFRRNNOEBf2jz9aID/ffucm
+         0/NFGTbHCnIVu4ZuTfhwj7dQ4vtM1c6rXdh2ZRW1D3wU8ajbpCgdJ193TpcTbiIz3J8f
+         0o3NdShhN2e4r5JfK3pseF2R4W6q6lvKvcZ/ZxOCtwvxth5607CuoTYaNbEkjXhLKnNq
+         jADpwonycidWNSvt6221iRngDLWSED3Ji/kIS438L+TG4WGqNgDu0KOmrPZnNGsKTbzy
+         exhbwg7fXRt3A12e020HK+qjqdBJdTK5MTjeerWd94FdStn9wfmOr0x42aXzikn7TcMO
+         qPCw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797171002; x=1797775802;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=A+/HYGZjCzxCDPhLzDGyGvrdxvyKJGbzeRrJo0z5ry4=;
+        b=oPUAfqkw21hSlEnR0ktXayFlBSKNG/5EJOsx01usHuB9wdRz+IRC3HhyictiPWgJ1D
+         tIsglRFoP0GQJlR84s+WreyyUJfGxx7P60RtTkLki/pg5EHeHwFVAAKgfCogzmdbWM4Y
+         AM0sIKdqwYtwkYXCkemXXiuFeafOfn59eDBCkr4FygtgipFzoVd+d1UVljPSTKbzJZM4
+         kG4e5HTVqsOqrm7CePtf6Z/gGvpKTqxXhbwWgTeHGL4Zc6eoKSgtALWnARDzbwVn0CHG
+         Qi2QioPRHVBUJM9VYUeSPLLqHvyLjWo/xAPQlibT2z2ealb8dkiXG0c89DNG79do/1yr
+         64RQ==
+X-Forwarded-Encrypted: i=1; AL+hErHw6fiXk6LZdyICLXppFWuvHzhf4eiKizKv9+yl3MOzqH6J04ZExPdQ4KOPEP0Uz2dr/02d6dyv23gGFBI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8rL4qSvXJ5U8z5YT4fS9XB4Orh1EFRtca5ly1PrMuhq6AXepuT
+	s/AdRRZ7TL5ZNKKJv5AYDAZZWdjNC8byQP9qFk6rQGRSp8eTPkR0eMyM
+X-Gm-Gg: AZFdTZd4v1hrDi7NZhdiE2PZrDYb7OLA+eqmQSJ6yDNZ8pDJkjTmZXOn9Afj2NBc6CF
+	lXtakN7emHX91qw0XxVELTBZ31UTj2u64FW2tYLWeOGmyU3RJR+xfC+181bNPdSxfgWIC5/PjgA
+	kLbaPI2oAFZSq1ilyubnZeUwBf+VcxOCk8hu2MKthJuHx95RhMfoMBzekfpWEd970D5mFWLXRq6
+	SxjmAUWljLzujpilcNx0VF8CtQdbYG99F6YgFhF8l4BvdE/NHWGG7rmA9g21G1ijCTICbRK/JCM
+	4F5RL/1Mme1w4ryVBDv7Y33TJzWqRBUoYFrH1XCMDCe+G0YS+2/jsce+ywn8TDEndLy5DRoaxsM
+	GILLxPhc+ZV1VtRfSXhYVf8y+e7PT8CTehV64uS4B2d4uuD8AuFcRdJ1WrLNZrvIJNFzEmeCfCo
+	FskPwJBC5xbpcbNFg4bgEvCrZGM2tbPpJHH25v88UnqyEE3FoMD1RtMRzi2JHQWY71ogiyUFvGy
+	pa5leYWYVFUdSoOXvin0Aq05lOCGwicTopCsajglrqKHsjDJx56hC+JoC3kh2ALSEVBZZc+87Y0
+	ftYZKgFxofaKwML/W2O7RQvu8VXb9KXFLBE=
+X-Received: by 2002:ac8:574b:0:b0:55d:876:8691 with SMTP id d75a77b69052e-55ea9c98d73mr73115781cf.4.1797171002494;
+        Sun, 13 Dec 2026 06:10:02 -0800 (PST)
+Received: from localhost ([70.8.223.26])
+        by smtp.gmail.com with UTF8SMTPSA id d75a77b69052e-55f2a4e198esm16926961cf.3.2026.12.13.06.10.01
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 13 Dec 2026 06:10:02 -0800 (PST)
+From: "Peter Graham" <petegeeg@gmail.com>
+To: "Ming Lei" <tom.leiming@gmail.com>, "Jens Axboe" <axboe@kernel.dk>
+Cc: "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan" <shuah@kernel.org>,
+ "Randy Dunlap" <rdunlap@infradead.org>, <linux-block@vger.kernel.org>,
+ <linux-doc@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>
+Subject: [PATCH v2 2/2] selftests: ublk: test shmem zero copy with NEED_GET_DATA
+Date: Sun, 13 Dec 2026 09:06:05 -0500
+Message-ID: <20261213140605.955215aed5d442f4@gmail.com>
+In-Reply-To: <20261213140524.2c30e5e4cc5ee07f@gmail.com>
+References: <20261213140524.2c30e5e4cc5ee07f@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,752 +99,189 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] HID: flydigi: add driver for Apex 5
-To: Mirian Shilakadze <mirian@msh.ge>, Jiri Kosina <jikos@kernel.org>,
- Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>,
- "Derek J. Clark" <derekjohn.clark@gmail.com>,
- Adolfo Rodrigues <adolfotregosa@gmail.com>,
- Wankey Cheng <chengwq@flydigi.com>
-References: <20261213040946.80995-1-mirian@msh.ge>
- <20261213040946.80995-2-mirian@msh.ge>
-Content-Language: en-US
-From: Denis Benato <denis.benato@linux.dev>
-In-Reply-To: <20261213040946.80995-2-mirian@msh.ge>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+Add test_shmemzc_05.sh on the loop target with --shmem_zc, --htlb, and
+-g (UBLK_F_NEED_GET_DATA). Run fio CRC32C verification first from the
+registered hugetlbfs buffer (zero-copy path) and then from anonymous
+memory (fallback copy path using the FETCH_REQ / COMMIT_AND_FETCH_REQ
+buffer), and verify that UBLK_F_NEED_GET_DATA is cleared in the
+negotiated device flags.
 
-On 12/13/26 05:08, Mirian Shilakadze wrote:
-> Flydigi Apex 5 is a gaming controller that connects over a 2.4 GHz USB
-> dongle, a USB cable or Bluetooth. This driver supports the USB connections
-> (dongle and cable). Over Bluetooth the controller presents itself as a
-> different device (Microsoft 045e:02e0). Over USB, its gamepad input is
-> handled by xpad, but battery status is only available through a vendor
-> HID interface.
->
-> The controller has 3 USB interfaces:
->
-> - interface 0: an XInput gamepad interface, handled by xpad.
-> - interface 1: HID interface with keyboard and mouse collections, used
->   for keyboard/mouse emulation.
-> - interface 2: the vendor HID interface.
->
-> The vendor HID has two top-level collections. The driver only uses the
-> one with usage page 0xffa0. It carries a simple request/reply protocol.
-> The request form is 5a a5, command, length, payload and 8-bit checksum.
-> The reply form is 5a a5, command, packet count, packet index and payload.
-> Apex 5 replies carry no checksum.
->
-> The info command (0x01) requests the controller's state. Byte 11 of its
-> reply holds the battery status in the high nibble and the level in the
-> low nibble. The level range depends on the protocol generation of the
-> firmware: 0-5 on the old generation, 0-10 on the new one. The version
-> command (0x07) tells them apart. The new generation replies with a
-> single packet, the old one does not know the command and echoes the
-> request back. The Apex 5 (firmware 7.0.4.5) echoes it.
->
-> Add a driver that binds to the Apex 5 and registers a power supply for
-> it. Send 0x07 every 1.5 sec until the generation is known, then request
-> the info right away. Repeat it every 1.5 sec while the capacity reads 0,
-> and every 30 sec otherwise. Parse the replies in raw_event and ignore
-> all other frames. Do not acquire the device or change any setting, so
-> Steam/SDL keep working over hidraw and through xpad. Pass the
-> keyboard/mouse interface through unchanged, as hid-generic does.
->
-> The protocol details used here were captured with usbmon while the
-> vendor's configuration app was running in a VM and checked against
-> SDL's Flydigi support and the vendor's web configuration tool. The
-> battery level range per protocol generation was confirmed by a Flydigi
-> engineer.
+Assisted-by: Gemini:gemini-4-neon
+Signed-off-by: Peter Graham <petegeeg@gmail.com>
+---
+v2: new patch per Ming's review, covering loop target with --shmem_zc
+--htlb -g and fio verify for both zero-copy and fallback writes.
 
-Hi Mirian!
+ tools/testing/selftests/ublk/Makefile         |   1 +
+ .../testing/selftests/ublk/test_shmemzc_05.sh | 145 ++++++++++++++++++
+ 2 files changed, 146 insertions(+)
+ create mode 100755 tools/testing/selftests/ublk/test_shmemzc_05.sh
 
-Good to see you have reached an agreement on what it's best to do
-to make the best out of this hardware!
-
-> Suggested-by: Adolfo Rodrigues <adolfotregosa@gmail.com>
-> Signed-off-by: Mirian Shilakadze <mirian@msh.ge>
-> ---
->  MAINTAINERS               |   6 +
->  drivers/hid/Kconfig       |  12 +
->  drivers/hid/Makefile      |   1 +
->  drivers/hid/hid-flydigi.c | 553 ++++++++++++++++++++++++++++++++++++++
->  drivers/hid/hid-ids.h     |   3 +
->  5 files changed, 575 insertions(+)
->  create mode 100644 drivers/hid/hid-flydigi.c
->
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index a5b2219bf..e511bb0bd 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -11872,6 +11872,12 @@ F:	include/uapi/linux/hid*
->  F:	samples/hid/
->  F:	tools/testing/selftests/hid/
->  
-> +HID FLYDIGI DRIVER
-> +M:	Mirian Shilakadze <mirian@msh.ge>
-> +L:	linux-input@vger.kernel.org
-> +S:	Maintained
-> +F:	drivers/hid/hid-flydigi.c
-> +
->  HID HP DRIVER
->  M:	Sofia Schneider <sofia@schn.dev>
->  L:	linux-input@vger.kernel.org
-> diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
-> index 51d313681..7a70624a3 100644
-> --- a/drivers/hid/Kconfig
-> +++ b/drivers/hid/Kconfig
-> @@ -385,6 +385,18 @@ config HID_EZKEY
->  	help
->  	Support for Ezkey BTC 8193 keyboard.
->  
-> +config HID_FLYDIGI
-> +	tristate "Flydigi gaming controller"
-> +	depends on USB_HID
-> +	select POWER_SUPPLY
-> +	help
-> +	  Provides battery support for Flydigi Apex 5 controllers over their
-> +	  USB dongle or a USB cable. The battery is exposed as a power supply.
-> +	  Gamepad input itself is handled by the xpad driver.
-> +
-> +	  To compile this driver as a module, choose M here: the module
-> +	  will be called hid-flydigi.
-> +
->  config HID_FT260
->  	tristate "FTDI FT260 USB HID to I2C host support"
->  	depends on USB_HID && HIDRAW && I2C
-> diff --git a/drivers/hid/Makefile b/drivers/hid/Makefile
-> index 2257eb2ee..556bd599d 100644
-> --- a/drivers/hid/Makefile
-> +++ b/drivers/hid/Makefile
-> @@ -52,6 +52,7 @@ obj-$(CONFIG_HID_ELECOM)	+= hid-elecom.o
->  obj-$(CONFIG_HID_ELO)		+= hid-elo.o
->  obj-$(CONFIG_HID_EVISION)	+= hid-evision.o
->  obj-$(CONFIG_HID_EZKEY)		+= hid-ezkey.o
-> +obj-$(CONFIG_HID_FLYDIGI)	+= hid-flydigi.o
->  obj-$(CONFIG_HID_FT260)		+= hid-ft260.o
->  obj-$(CONFIG_HID_GEMBIRD)	+= hid-gembird.o
->  obj-$(CONFIG_HID_GFRM)		+= hid-gfrm.o
-> diff --git a/drivers/hid/hid-flydigi.c b/drivers/hid/hid-flydigi.c
-> new file mode 100644
-> index 000000000..687170ff4
-> --- /dev/null
-> +++ b/drivers/hid/hid-flydigi.c
-> @@ -0,0 +1,553 @@
-> +// SPDX-License-Identifier: GPL-2.0-or-later
-> +/*
-> + * HID driver for Flydigi gaming controllers.
-> + *
-> + * Copyright (c) 2026 Mirian Shilakadze <mirian@msh.ge>
-> + */
-> +
-> +#include <linux/bitfield.h>
-> +#include <linux/bits.h>
-> +#include <linux/bug.h>
-> +#include <linux/device.h>
-> +#include <linux/hid.h>
-> +#include <linux/jiffies.h>
-> +#include <linux/module.h>
-> +#include <linux/power_supply.h>
-> +#include <linux/slab.h>
-> +#include <linux/spinlock.h>
-> +#include <linux/string.h>
-> +#include <linux/workqueue.h>
-> +
-> +#include "hid-ids.h"
-> +
-> +#define FLYDIGI_HID_USAGE_PAGE	0xffa00000
-> +
-> +#define FLYDIGI_MAGIC1	0x5a
-> +#define FLYDIGI_MAGIC2	0xa5
-> +
-> +/*
-> + * Battery status and level are in the battery byte of the info reply,
-> + * high nibble is status, low nibble is level.
-> + */
-> +#define FLYDIGI_BATTERY_LEVEL	GENMASK(3, 0)
-> +#define FLYDIGI_BATTERY_STATUS	GENMASK(7, 4)
-> +
-> +#define FLYDIGI_BATTERY_MAX_LEVEL_OLD_PROTO	5
-> +#define FLYDIGI_BATTERY_MAX_LEVEL_NEW_PROTO	10
-> +
-> +#define FLYDIGI_LONG_REQ_INTERVAL_MS	30000
-> +#define FLYDIGI_SHORT_REQ_INTERVAL_MS	1500
-> +
-> +#define FLYDIGI_REQ_HDR_SIZE		4
-> +#define FLYDIGI_REQ_FRAME_BUF_SIZE	32
-> +#define FLYDIGI_REQ_MAX_PAYLOAD_SIZE	\
-> +	(FLYDIGI_REQ_FRAME_BUF_SIZE - (FLYDIGI_REQ_HDR_SIZE + 1))
-> +
-> +#define FLYDIGI_REPLY_HDR_SIZE	5
-> +
-> +#define FLYDIGI_CMD_INFO	0x01
-> +#define FLYDIGI_CMD_VERSION	0x07
-> +
-> +struct flydigi_drvdata {
-> +	struct hid_device *hdev;
-
-I would add an empty line here
-
-> +	/*
-> +	 * Protects battery_capacity, battery_status, battery_present and
-> +	 * battery_max_level.
-> +	 */
-> +	spinlock_t lock;
-> +
-> +	struct hid_report *report_in, *report_out;
-> +
-> +	struct power_supply_desc battery_desc;
-> +	struct power_supply *battery;
-> +	u8 battery_capacity;
-> +	u8 battery_max_level;
-> +	bool battery_present;
-> +	int battery_status;
-> +
-> +	struct delayed_work work;
-> +};
-> +
-> +static u8 flydigi_calc_checksum(const u8 *data, size_t len)
-> +{
-> +	u8 result = 0;
-> +	size_t i;
-> +
-> +	for (i = 0; i < len; i++)
-> +		result += data[i];
-> +
-> +	return result;
-> +}
-> +
-> +static int flydigi_send_report(struct flydigi_drvdata *drvdata, const u8 *frame,
-> +			       size_t frame_len)
-> +{
-> +	struct hid_report *report_out = drvdata->report_out;
-> +	u32 report_len = hid_report_len(report_out);
-
-I don't see where report_len changes, if it doesn't make it const.
-
-> +	u8 *buf;
-
-If you use __free(kfree) you avoid this line and the burden of manually
-calling kfree().
-
-> +	int ret;
-> +
-> +	/*
-> +	 * hid_report_len does not count the report id slot for
-> +	 * unnumbered reports.
-> +	 */
-> +	if (report_out->id == 0)
-> +		report_len++;
-> +
-> +	if (frame_len >= report_len)
-> +		return -EINVAL;
-> +
-> +	buf = hid_alloc_report_buf(report_out, GFP_KERNEL);
-> +	if (!buf)
-> +		return -ENOMEM;
-> +
-> +	buf[0] = report_out->id;
-> +	memcpy(&buf[1], frame, frame_len);
-> +
-> +	ret = hid_hw_output_report(drvdata->hdev, buf, report_len);
-> +	kfree(buf);
-> +
-> +	if (ret < 0)
-> +		return ret;
-> +	if ((u32)ret != report_len)
-> +		return -EIO;
-> +
-> +	return 0;
-> +}
-> +
-> +/*
-> + * Frame of the requests this driver sends:
-> + *
-> + * Offset | Meaning
-> + * -------+---------------------------------------------
-> + *  0     | FLYDIGI_MAGIC1
-> + *  1     | FLYDIGI_MAGIC2
-> + *  2     | Command of the request, one of FLYDIGI_CMD_*
-> + *  3     | Length: p + 2 (the length of the body)
-> + *  4     | Payload, p bytes, may be empty (p = 0)
-> + *  4 + p | Checksum: 8-bit sum of the body
-> + *
-> + *  body   = the command, length and payload
-> + *  header = bytes 0-3
-> + *
-> + * The rest of the report is zero.
-> + */
-
-I think this comment should become a proper kernel-doc comment.
-
-> +static int flydigi_send_cmd(struct flydigi_drvdata *drvdata, u8 cmd,
-> +			    const u8 *payload, size_t payload_len)
-> +{
-> +	u8 frame[FLYDIGI_REQ_FRAME_BUF_SIZE] = {};
-> +	size_t frame_len;
-> +	size_t body_len;
-> +
-> +	if (WARN_ON_ONCE(payload_len > FLYDIGI_REQ_MAX_PAYLOAD_SIZE))
-> +		return -EINVAL;
-> +
-> +	body_len = payload_len + 2;
-> +
-> +	frame[0] = FLYDIGI_MAGIC1;
-> +	frame[1] = FLYDIGI_MAGIC2;
-> +	frame[2] = cmd;
-> +	frame[3] = body_len;
-> +	frame_len = FLYDIGI_REQ_HDR_SIZE;
-> +
-> +	if (payload_len > 0) {
-> +		memcpy(&frame[frame_len], payload, payload_len);
-> +		frame_len += payload_len;
-> +	}
-> +
-> +	frame[frame_len] = flydigi_calc_checksum(&frame[2], body_len);
-> +	frame_len++;
-> +
-> +	return flydigi_send_report(drvdata, frame, frame_len);
-> +}
-> +
-> +static bool flydigi_is_single_packet(const u8 *frame)
-> +{
-> +	return frame[3] == 1 && frame[4] == 0;
-
-frame[3], frame[2], frame[1] only speaks when you know the
-packet structure, I think it would be more readable to use
-defines for those indexes.
-
-> +}
-> +
-> +static void flydigi_handle_info_reply(struct flydigi_drvdata *drvdata,
-> +				      const u8 *frame, int frame_len)
-> +{
-> +	u8 battery, battery_level, battery_max_level, battery_capacity;
-> +	int battery_status;
-> +	unsigned long flags;
-
-Reverse x-mas tree order (swap flags and status lines).
-
-> +	bool changed;
-> +
-> +	/* Info reply fits in one packet. */
-> +	if (!flydigi_is_single_packet(frame))
-> +		return;
-> +
-> +	/* Battery status and level are in byte 11. */
-> +	if (frame_len <= 11)
-> +		return;
-> +	battery = frame[11];
-> +
-> +	spin_lock_irqsave(&drvdata->lock, flags);
-> +	battery_max_level = drvdata->battery_max_level;
-> +	spin_unlock_irqrestore(&drvdata->lock, flags);
-> +	if (!battery_max_level)
-> +		return;
-> +
-> +	battery_level = FIELD_GET(FLYDIGI_BATTERY_LEVEL, battery);
-> +	if (battery_level > battery_max_level) {
-> +		hid_warn_once(drvdata->hdev,
-> +			      "unexpected battery level %u (max %u), ignoring reply\n",
-> +			      battery_level, battery_max_level);
-> +		return;
-> +	}
-> +	battery_capacity = battery_level * 100 / battery_max_level;
-> +
-> +	switch (FIELD_GET(FLYDIGI_BATTERY_STATUS, battery)) {
-> +	case 0:
-> +		battery_status = POWER_SUPPLY_STATUS_DISCHARGING;
-> +		break;
-> +	case 1:
-> +		battery_status = POWER_SUPPLY_STATUS_CHARGING;
-> +		break;
-> +	case 2:
-> +		battery_status = POWER_SUPPLY_STATUS_FULL;
-> +		battery_capacity = 100;
-> +		break;
-> +	default:
-> +		battery_status = POWER_SUPPLY_STATUS_UNKNOWN;
-> +		break;
-> +	}
-> +
-> +	spin_lock_irqsave(&drvdata->lock, flags);
-> +	changed = !drvdata->battery_present ||
-> +		  drvdata->battery_capacity != battery_capacity ||
-> +		  drvdata->battery_status != battery_status;
-> +	drvdata->battery_capacity = battery_capacity;
-> +	drvdata->battery_status = battery_status;
-> +	drvdata->battery_present = true;
-> +	spin_unlock_irqrestore(&drvdata->lock, flags);
-> +
-> +	/*
-> +	 * drvdata->battery is set before hid_device_io_start(), so it is always
-> +	 * set here.
-> +	 */
-> +	if (changed) {
-> +		power_supply_changed(drvdata->battery);
-> +		hid_dbg(drvdata->hdev, "battery: status=%d capacity=%u\n",
-> +			battery_status, battery_capacity);
-> +	}
-> +}
-> +
-> +static bool flydigi_is_version_echo(const u8 *frame)
-> +{
-> +	return frame[3] == 2 &&
-> +	       frame[4] == flydigi_calc_checksum(&frame[2], 2);
-> +}
-> +
-> +static void flydigi_handle_version_reply(struct flydigi_drvdata *drvdata,
-> +					 const u8 *frame)
-> +{
-> +	unsigned long flags;
-> +	u8 battery_max_level;
-> +
-
-Reverse x-mas tree here too.
-
-> +	/*
-> +	 * The old protocol echoes back the request. The new protocol replies
-> +	 * with a single packet.
-> +	 */
-> +	if (flydigi_is_single_packet(frame))
-> +		battery_max_level = FLYDIGI_BATTERY_MAX_LEVEL_NEW_PROTO;
-> +	else if (flydigi_is_version_echo(frame))
-> +		battery_max_level = FLYDIGI_BATTERY_MAX_LEVEL_OLD_PROTO;
-> +	else
-> +		return;
-> +
-> +	spin_lock_irqsave(&drvdata->lock, flags);
-> +	if (!drvdata->battery_max_level) {
-> +		drvdata->battery_max_level = battery_max_level;
-> +		mod_delayed_work(system_dfl_wq, &drvdata->work, 0);
-> +	}
-> +	spin_unlock_irqrestore(&drvdata->lock, flags);
-> +}
-> +
-> +/*
-> + * Frame of the replies this driver parses:
-> + *
-> + * Offset | Meaning
-> + * -------+-------------------------------------------------------------
-> + *  0     | FLYDIGI_MAGIC1
-> + *  1     | FLYDIGI_MAGIC2
-> + *  2     | Command of the reply, normally the command of the request it
-> + *        | answers
-> + *  3     | Number of packets in the reply
-> + *  4     | Index of the current packet, starting at 0
-> + *  5-end | Payload, length depends on the command
-> + *
-> + *  header = bytes 0-4
-> + *
-> + * An unknown command is echoed back as the request frame. Depending on the
-> + * model, the last byte of the report can hold a checksum. The driver does
-> + * not check it.
-> + */
-
-As the other one this should probably be a proper kerneldoc comment.
-
-> +static int flydigi_raw_event(struct hid_device *hdev, struct hid_report *report,
-> +			     u8 *data, int size)
-> +{
-> +	struct flydigi_drvdata *drvdata;
-
-You should initialize drvdata here.
-
-> +	const u8 *frame;
-> +	int frame_len;
-> +
-> +	drvdata = hid_get_drvdata(hdev);
-> +	if (!drvdata)
-> +		return 0;
-> +
-> +	if (report != drvdata->report_in)
-> +		return 0;
-> +
-> +	if (report->id > 0) {
-> +		frame = &data[1];
-> +		frame_len = size - 1;
-> +	} else {
-> +		frame = data;
-> +		frame_len = size;
-> +	}
-> +
-> +	if (frame_len < FLYDIGI_REPLY_HDR_SIZE)
-> +		return 0;
-> +	if (frame[0] != FLYDIGI_MAGIC1 || frame[1] != FLYDIGI_MAGIC2)
-> +		return 0;
-> +
-> +	switch (frame[2]) {
-> +	case FLYDIGI_CMD_INFO:
-> +		flydigi_handle_info_reply(drvdata, frame, frame_len);
-> +		break;
-> +	case FLYDIGI_CMD_VERSION:
-> +		flydigi_handle_version_reply(drvdata, frame);
-> +		break;
-> +	default:
-> +		break;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static struct hid_report *flydigi_find_report(struct hid_device *hdev,
-> +					      enum hid_report_type report_type)
-> +{
-> +	struct hid_report_enum *report_enum = &hdev->report_enum[report_type];
-> +	struct hid_report *report;
-> +
-> +	list_for_each_entry(report, &report_enum->report_list, list) {
-> +		unsigned int usage_page = report->application & HID_USAGE_PAGE;
-> +
-> +		if (usage_page != FLYDIGI_HID_USAGE_PAGE)
-> +			continue;
-
-Empty line would make this more readable
-
-> +		return report;
-> +	}
-> +
-> +	return NULL;
-> +}
-> +
-> +static int flydigi_battery_get_property(struct power_supply *psy,
-> +					enum power_supply_property psp,
-> +					union power_supply_propval *val)
-> +{
-> +	struct flydigi_drvdata *drvdata = power_supply_get_drvdata(psy);
-> +	unsigned long flags;
-> +	int ret = 0;
-> +	u8 battery_capacity;
-> +	bool battery_present;
-> +	int battery_status;
-> +
-
-Reverse xmas tree here too.
-
-> +	spin_lock_irqsave(&drvdata->lock, flags);
-> +	battery_capacity = drvdata->battery_capacity;
-> +	battery_status = drvdata->battery_status;
-> +	battery_present = drvdata->battery_present;
-> +	spin_unlock_irqrestore(&drvdata->lock, flags);
-> +
-> +	switch (psp) {
-> +	case POWER_SUPPLY_PROP_SCOPE:
-> +		val->intval = POWER_SUPPLY_SCOPE_DEVICE;
-> +		break;
-> +	case POWER_SUPPLY_PROP_STATUS:
-> +		val->intval = battery_status;
-> +		break;
-> +	case POWER_SUPPLY_PROP_PRESENT:
-> +		val->intval = battery_present;
-> +		break;
-> +	case POWER_SUPPLY_PROP_CAPACITY:
-> +		val->intval = battery_capacity;
-> +		break;
-> +	case POWER_SUPPLY_PROP_MODEL_NAME:
-> +		val->strval = drvdata->hdev->name;
-> +		break;
-> +	default:
-> +		ret = -EINVAL;
-> +	}
-> +
-> +	return ret;
-> +}
-> +
-> +static const enum power_supply_property flydigi_battery_props[] = {
-> +	POWER_SUPPLY_PROP_SCOPE,
-> +	POWER_SUPPLY_PROP_STATUS,
-> +	POWER_SUPPLY_PROP_PRESENT,
-> +	POWER_SUPPLY_PROP_CAPACITY,
-> +	POWER_SUPPLY_PROP_MODEL_NAME,
-> +};
-> +
-> +static int flydigi_register_battery(struct flydigi_drvdata *drvdata)
-> +{
-> +	struct power_supply_config battery_cfg = { .drv_data = drvdata };
-> +	char *name = devm_kasprintf(&drvdata->hdev->dev, GFP_KERNEL,
-> +				    "flydigi-%s-battery",
-> +				    dev_name(&drvdata->hdev->dev));
-> +	int ret;
-> +
-> +	if (!name)
-> +		return -ENOMEM;
-> +
-> +	drvdata->battery_desc.name = name;
-> +	drvdata->battery_desc.type = POWER_SUPPLY_TYPE_BATTERY;
-> +	drvdata->battery_desc.properties = flydigi_battery_props;
-> +	drvdata->battery_desc.num_properties = ARRAY_SIZE(flydigi_battery_props);
-> +	drvdata->battery_desc.get_property = flydigi_battery_get_property;
-> +
-> +	drvdata->battery = devm_power_supply_register(&drvdata->hdev->dev,
-> +						      &drvdata->battery_desc,
-> +						      &battery_cfg);
-> +	if (IS_ERR(drvdata->battery)) {
-> +		ret = PTR_ERR(drvdata->battery);
-> +		hid_err(drvdata->hdev, "failed to register battery: %d\n", ret);
-> +		drvdata->battery = NULL;
-> +		return ret;
-> +	}
-> +
-> +	ret = power_supply_powers(drvdata->battery, &drvdata->hdev->dev);
-> +	if (ret < 0)
-> +		hid_warn(drvdata->hdev,
-> +			 "failed to create battery powers link: %d\n", ret);
-> +
-> +	return 0;
-> +}
-> +
-> +static void flydigi_request_work(struct work_struct *work)
-> +{
-> +	struct flydigi_drvdata *drvdata =
-> +		container_of(work, struct flydigi_drvdata, work.work);
-> +	int ret;
-> +	u8 battery_max_level, battery_capacity, cmd;
-> +	unsigned long delay_ms, flags;
-
-Reverse xmas tree.
-
-> +
-> +	spin_lock_irqsave(&drvdata->lock, flags);
-> +	battery_max_level = drvdata->battery_max_level;
-> +	battery_capacity = drvdata->battery_capacity;
-> +	spin_unlock_irqrestore(&drvdata->lock, flags);
-> +
-> +	cmd = battery_max_level ? FLYDIGI_CMD_INFO : FLYDIGI_CMD_VERSION;
-> +
-> +	/*
-> +	 * Ask again soon while the protocol generation is unknown or the
-> +	 * capacity is 0.
-> +	 */
-> +	delay_ms = (!battery_capacity || !battery_max_level) ?
-> +		FLYDIGI_SHORT_REQ_INTERVAL_MS :
-> +		FLYDIGI_LONG_REQ_INTERVAL_MS;
-> +
-> +	ret = flydigi_send_cmd(drvdata, cmd, NULL, 0);
-> +	if (ret)
-> +		hid_dbg(drvdata->hdev, "failed to send cmd 0x%02x: %d\n",
-> +			cmd, ret);
-> +
-> +	queue_delayed_work(system_dfl_wq, &drvdata->work,
-> +			   msecs_to_jiffies(delay_ms));
-> +}
-> +
-> +static int flydigi_probe(struct hid_device *hdev,
-> +			 const struct hid_device_id *id)
-> +{
-> +	struct flydigi_drvdata *drvdata;
-> +	struct hid_report *report_in, *report_out;
-> +	int ret;
-> +
-> +	/* Match hid-generic. */
-> +	hdev->quirks |= HID_QUIRK_INPUT_PER_APP;
-> +
-> +	ret = hid_parse(hdev);
-> +	if (ret < 0) {
-> +		hid_err(hdev, "parse failed: %d\n", ret);
-> +		return ret;
-> +	}
-> +
-> +	report_in = flydigi_find_report(hdev, HID_INPUT_REPORT);
-> +	report_out = flydigi_find_report(hdev, HID_OUTPUT_REPORT);
-> +	if (!report_in || !report_out)
-> +		return hid_hw_start(hdev, HID_CONNECT_DEFAULT);
-> +
-> +	drvdata = devm_kzalloc(&hdev->dev, sizeof(*drvdata), GFP_KERNEL);
-> +	if (!drvdata)
-> +		return -ENOMEM;
-> +
-> +	drvdata->hdev = hdev;
-> +	drvdata->report_in = report_in;
-> +	drvdata->report_out = report_out;
-> +	drvdata->battery_status = POWER_SUPPLY_STATUS_UNKNOWN;
-> +	spin_lock_init(&drvdata->lock);
-> +	INIT_DELAYED_WORK(&drvdata->work, flydigi_request_work);
-> +
-> +	hid_set_drvdata(hdev, drvdata);
-> +
-> +	ret = hid_hw_start(hdev, HID_CONNECT_DEFAULT);
-> +	if (ret < 0) {
-> +		hid_err(hdev, "failed to hw start: %d\n", ret);
-> +		return ret;
-> +	}
-> +
-> +	ret = hid_hw_open(hdev);
-> +	if (ret < 0) {
-> +		hid_err(hdev, "failed to hw open: %d\n", ret);
-> +		goto err_stop;
-> +	}
-> +
-> +	ret = flydigi_register_battery(drvdata);
-> +	if (ret < 0)
-> +		goto err_close;
-> +
-> +	hid_device_io_start(hdev);
-> +	queue_delayed_work(system_dfl_wq, &drvdata->work, 0);
-> +
-> +	return 0;
-> +err_close:
-> +	hid_hw_close(hdev);
-> +err_stop:
-> +	hid_hw_stop(hdev);
-> +	return ret;
-> +}
-> +
-> +static void flydigi_remove(struct hid_device *hdev)
-> +{
-> +	struct flydigi_drvdata *drvdata = hid_get_drvdata(hdev);
-> +
-> +	if (!drvdata) {
-> +		hid_hw_stop(hdev);
-> +		return;
-> +	}
-> +
-> +	disable_delayed_work_sync(&drvdata->work);
-> +
-> +	hid_hw_close(hdev);
-> +	hid_hw_stop(hdev);
-> +}
-> +
-> +static const struct hid_device_id flydigi_devices[] = {
-> +	{ HID_USB_DEVICE(USB_VENDOR_ID_FLYDIGI, USB_DEVICE_ID_FLYDIGI_APEX5) },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(hid, flydigi_devices);
-> +
-> +static struct hid_driver flydigi_driver = {
-> +	.name = "flydigi",
-> +	.id_table = flydigi_devices,
-> +	.probe = flydigi_probe,
-> +	.remove = flydigi_remove,
-> +	.raw_event = flydigi_raw_event,
-> +};
-> +module_hid_driver(flydigi_driver);
-> +
-> +MODULE_AUTHOR("Mirian Shilakadze <mirian@msh.ge>");
-> +MODULE_DESCRIPTION("HID driver for Flydigi gaming controllers");
-> +MODULE_LICENSE("GPL");
-> diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-> index f84166707..761a6bb6b 100644
-> --- a/drivers/hid/hid-ids.h
-> +++ b/drivers/hid/hid-ids.h
-> @@ -537,6 +537,9 @@
->  #define USB_VENDOR_ID_FLATFROG		0x25b5
->  #define USB_DEVICE_ID_MULTITOUCH_3200	0x0002
->  
-> +#define USB_VENDOR_ID_FLYDIGI		0x37d7
-> +#define USB_DEVICE_ID_FLYDIGI_APEX5	0x2501
-> +
->  #define USB_VENDOR_ID_FUTABA            0x0547
->  #define USB_DEVICE_ID_LED_DISPLAY       0x7000
->  
-
-Other than that the driver looks good to me.
-
-Thank you for taking care of this!
-
-Best regards,
-Denis Benato
-
+diff --git a/tools/testing/selftests/ublk/Makefile b/tools/testing/selftests/ublk/Makefile
+index 2021ef6431..730dcc0fb4 100644
+--- a/tools/testing/selftests/ublk/Makefile
++++ b/tools/testing/selftests/ublk/Makefile
+@@ -64,6 +64,7 @@ TEST_PROGS += test_shmemzc_01.sh
+ TEST_PROGS += test_shmemzc_02.sh
+ TEST_PROGS += test_shmemzc_03.sh
+ TEST_PROGS += test_shmemzc_04.sh
++TEST_PROGS += test_shmemzc_05.sh
+ 
+ TEST_PROGS += test_stress_01.sh
+ TEST_PROGS += test_stress_02.sh
+diff --git a/tools/testing/selftests/ublk/test_shmemzc_05.sh b/tools/testing/selftests/ublk/test_shmemzc_05.sh
+new file mode 100755
+index 0000000000..3ff4edc1fd
+--- /dev/null
++++ b/tools/testing/selftests/ublk/test_shmemzc_05.sh
+@@ -0,0 +1,145 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++# Test: shmem_zc with -g (UBLK_F_NEED_GET_DATA) on loop target
++#
++# UBLK_F_NEED_GET_DATA is cleared when UBLK_F_SHMEM_ZC is set, so
++# zero-copy writes from the registered hugetlbfs buffer keep iod->addr
++# intact and non-matching writes fall back to the buffer passed by
++# FETCH_REQ / COMMIT_AND_FETCH_REQ.
++
++. "$(cd "$(dirname "$0")" && pwd)"/test_common.sh
++
++ERR_CODE=0
++HTLB_MNT=
++OLD_NR_HP=
++
++_cleanup_htlb() {
++	if [ -n "$HTLB_MNT" ]; then
++		rm -f "$HTLB_MNT"/ublk_buf
++		umount "$HTLB_MNT"
++		rmdir "$HTLB_MNT"
++		HTLB_MNT=
++	fi
++	if [ -n "$OLD_NR_HP" ]; then
++		echo "$OLD_NR_HP" > /proc/sys/vm/nr_hugepages
++		OLD_NR_HP=
++	fi
++}
++
++_exit_cleanup() {
++	local devs=()
++	local dev_id
++
++	[ -f "${UBLK_TEST_DIR}/.ublk_devs" ] &&
++		mapfile -t devs < "${UBLK_TEST_DIR}/.ublk_devs"
++	for dev_id in "${devs[@]}"; do
++		_ublk_del_dev "$dev_id"
++	done
++	rm -f "${UBLK_TEST_DIR}/.ublk_devs"
++	_cleanup_htlb
++	_remove_files
++	[ -n "${UBLK_TEST_DIR:-}" ] && [ -d "${UBLK_TEST_DIR}" ] &&
++		rmdir "${UBLK_TEST_DIR}" 2>/dev/null || true
++}
++
++_prep_test "shmem_zc" "loop target shmem zero-copy with -g test"
++
++trap _exit_cleanup EXIT
++trap 'exit 1' INT TERM
++
++if ! _have_program fio; then
++	echo "SKIP: fio not available"
++	_cleanup_test
++	_show_result "$TID" "$UBLK_SKIP_CODE"
++fi
++
++if ! _have_feature "SHMEM_ZC"; then
++	echo "SKIP: SHMEM_ZC not supported"
++	_cleanup_test
++	_show_result "$TID" "$UBLK_SKIP_CODE"
++fi
++
++if ! grep -q hugetlbfs /proc/filesystems; then
++	echo "SKIP: hugetlbfs not supported"
++	_cleanup_test
++	_show_result "$TID" "$UBLK_SKIP_CODE"
++fi
++
++HP_SIZE=$(awk '/^Hugepagesize:/ { print $2 * 1024 }' /proc/meminfo)
++if [ -z "$HP_SIZE" ] || [ "$HP_SIZE" -lt 8192 ] ||
++   [ "$HP_SIZE" -gt $((64 << 20)) ]; then
++	echo "SKIP: unsupported hugepage size"
++	_cleanup_test
++	_show_result "$TID" "$UBLK_SKIP_CODE"
++fi
++
++HTLB_SIZE=$((HP_SIZE < (4 << 20) ? 4 << 20 : HP_SIZE))
++NR_NEED=$((HTLB_SIZE / HP_SIZE + 2))
++
++OLD_NR_HP=$(cat /proc/sys/vm/nr_hugepages)
++echo $((OLD_NR_HP + NR_NEED)) > /proc/sys/vm/nr_hugepages
++NR_HP=$(cat /proc/sys/vm/nr_hugepages)
++if [ "$NR_HP" -lt $((OLD_NR_HP + HTLB_SIZE / HP_SIZE)) ]; then
++	echo "SKIP: cannot allocate hugepages"
++	_cleanup_htlb
++	_cleanup_test
++	_show_result "$TID" "$UBLK_SKIP_CODE"
++fi
++
++HTLB_MNT=$(mktemp -d "${UBLK_TEST_DIR}/htlb_mnt_XXXXXX")
++if ! mount -t hugetlbfs none "$HTLB_MNT"; then
++	echo "SKIP: cannot mount hugetlbfs"
++	rmdir "$HTLB_MNT"
++	HTLB_MNT=
++	_cleanup_htlb
++	_cleanup_test
++	_show_result "$TID" "$UBLK_SKIP_CODE"
++fi
++
++HTLB_FILE="$HTLB_MNT/ublk_buf"
++if ! fallocate -l "$HTLB_SIZE" "$HTLB_FILE"; then
++	echo "SKIP: cannot allocate hugetlbfs buffer"
++	_cleanup_htlb
++	_cleanup_test
++	_show_result "$TID" "$UBLK_SKIP_CODE"
++fi
++
++_create_backfile 0 16M
++BACKFILE="${UBLK_BACKFILES[0]}"
++
++dev_id=$(_add_ublk_dev -t loop --shmem_zc --htlb "$HTLB_FILE" -g "$BACKFILE")
++_check_add_dev "$TID" $?
++
++# Zero-copy writes and reads using the registered hugetlbfs buffer
++_run_fio_verify_io --filename=/dev/ublkb"${dev_id}" \
++	--size=16M \
++	--mem=mmaphuge:"$HTLB_FILE" \
++	--hugepage-size="$HP_SIZE"
++ERR_CODE=$?
++
++# Non-matching anonymous buffers fall back to the FETCH_REQ copy buffer
++if [ "$ERR_CODE" -eq 0 ]; then
++	_run_fio_verify_io --filename=/dev/ublkb"${dev_id}" \
++		--size=16M
++	ERR_CODE=$?
++fi
++
++# Verify UBLK_F_NEED_GET_DATA (0x4) was cleared during ADD_DEV
++if [ "$ERR_CODE" -eq 0 ]; then
++	flags=$("${UBLK_PROG}" list -n "${dev_id}" | awk '/flags 0x/ {
++		for (i = 1; i <= NF; i++)
++			if ($i == "flags") { print $(i + 1); exit }
++	}')
++	if [ -z "$flags" ] || [ $((flags & 4)) -ne 0 ]; then
++		echo "UBLK_F_NEED_GET_DATA not cleared (flags=$flags)"
++		ERR_CODE=255
++	fi
++fi
++
++# Delete device first so daemon releases the htlb mmap
++_ublk_del_dev "${dev_id}"
++_cleanup_htlb
++
++_cleanup_test
++
++_show_result "$TID" "$ERR_CODE"
+-- 
+2.53.0
