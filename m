@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797169168;
-	b=HhpjcltIM2BkQAaQGQS3SLBwfagY6ONgTZGibqmxeRlk8jxTA1GqKGoB28ySa+7l3T7j
-	 ksDiE5wS6udWwZQH13CR+laQQI7F4GqKprf5g6LWVkBZ2andAL/Vk0FOJhV88uhYTewUL
-	 TUxym+sEdV9r7eCa2Gz5fOhmZbLnrUeFe78U/JlETBfE9FhejrjBGLmTrN4B9M4x5bfxT
-	 pPI+ow1bRYFG27RH1UVCxeOhUNELaEk487UOlkcDKvrjlMRdZPBN0gikLBpUMg/OHsRKT
-	 uOwQvEH/vRyvs0CbfCk7fp3hS/dAimTSjjK0ZBHNsoAxwDYBKHVfT7mOG41w80l4X3Q==
+	t=1797169194;
+	b=bEciiBzuePpyQOPUh9So2QeT0QcYWEczDa1edIN+/miXjxEToz+mPKvgeSVZEkJ0PjFw
+	 5rBoJkgGc5QERFT+zp5uEIpVTtMSFnVZ+tGktTBmECDpWyYZDSN0yApTa+C3qIEmtmCAf
+	 RAFnaADCr2u95iKGMFd5vBEEpaGQquuro/7YH7ugA/EXRoZZNoo0b4CaeveqB5aH/pUg+
+	 q3S/IsPah84UVUPz0sDz5IjNMjaz+9N8NlgT/WEnMFf7XNtBw3iKckHdSU288Mfu/g9er
+	 GS5QsFwcdK9QXa5uue+UkIBd5cJvbIIqBXlPixqdBzZMjw77gNbS+cQgmtDD4AGUmtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797169168;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=zdYe2qXhrZJPIS6XMHIk5IBoxdJf8aKBH8Un0GMQ8HY=;
-	b=Hf3PM6F8UrZcJYasxt81/yKyRlkMiAJQ2d/6TJWBpt8GQ9kr/LdDsoS+tDTvTJH6YyjW
-	 bZD5ukEIGY8wOOIKIqX/Q41y5RgzzdXcxqDNOpcqb0guWOOz/KmdvSGsie656Rlp8bX5i
-	 2eX6zmH2ahmes5V9keW+lDtBeS/Vi19L+rChidvWL706VsTwXrmQ+Gz2QKQda/43wnK0k
-	 bY4m873EVeELXRiuXepCmqDUacZ3XahOCeLEJzzP/Z65AmeGpclVVtsqd8idiuHqPfe39
-	 Not0Wzsg0W/ifw6V64I4fi8QvmtiDiiosSFwjgs9Qo1/PLTdCHSgtEbYeFMNuT5hnFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797169194;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=kOMmsTKQ2sws2ZC5UscKKS17uag3bJJtr7vETOdts8Y=;
+	b=rCgQ9Vx8m77pEGdsieMpX+G7yFPlEal8iQCG2vM3eBTboCNONN3gozV3Itr74bAIwAwb
+	 Hnb6QxNBjmYX7OtvC19OejM7eeabaZiEOSS8GE7eegw3DtFD6Rk6oU2KufCTZfwEX8peW
+	 RfvG6a/4TYI0wPJppm3l2ml3XL1GpbSCJ++vftmi4Kne+5pvg//cQCV85VSPn4FbJwrTW
+	 iIl5UC66WAPQ8DLMDlA/UKpZz6PqdD9avyJ2Okcg3XofPntrICKKbJxwdjy3NCV4+CovK
+	 /oktTgar60DAs6kcklmCpro95/i/qGPYmNNpI3pchfuAK6prTYF4AjiJLT8GXmTArsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=ZvnHFY9C;
-	arc=none smtp.remote-ip=109.224.244.17
-Received: from mail-24417.protonmail.ch (mail-24417.protonmail.ch [109.224.244.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gf99b3Yr;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85D75606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:39:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85D75606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61DAF606A329;
+	Sun, 13 Dec 2026 13:39:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61DAF606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=ZvnHFY9C
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797169165; x=1797428365;
-	bh=zdYe2qXhrZJPIS6XMHIk5IBoxdJf8aKBH8Un0GMQ8HY=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=ZvnHFY9CvZMtjibnkV0bYXI5BUtCwY48TIs0p2Ij1Ulo+KQ2qAP/uS/XQs25hbAC0
-	 lURlaDbyIOD//9v+/DHag7OSBoNf5KY3vcz8ogo7xA0F7sHXl19G7LJLm/yI/Tv8fP
-	 ScYhzWvidH7Q8zxbu5Xk9G5g8cuMzfsfWTtS8ZGA9ElAVaUmyG7bs/mRBMN5tKeEK3
-	 omGnMoHCpAMlLmvpWSqdJDrBpnckAJjYL7AO3Ymi4272W2u9SaVE1+NQfDkEgsk9PT
-	 O303aSTqYLOuLZyQpMV4HrfiAvHAFXy40gIFjzmx0z5HKBrEvCbEKOypP7lRXtJh1T
-	 ouw2d1394SbDw==
-Date: Sun, 13 Dec 2026 13:39:21 +0000
-To: Dracen W <dracen1111@gmail.com>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Mattijs Korpershoek <mkorpershoek@baylibre.com>, linux-input@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] Input: mtk-pmic-keys - fix MT6358 TOP_RST_MISC bit definitions
-Message-ID: <IaRGx4JbHFzzc-YZXGghiUhxxDQRcHKL-l3be51AZ8JQFEM59WAOoF0tmFKodGvYwPRxzd7kRlNPM-vybm8Lz_TdEdfI6HwFkbm1HQAJ9cg=@protonmail.com>
-In-Reply-To: <20261213133433.19460-1-dracen1111@gmail.com>
-References: <20261213133433.19460-1-dracen1111@gmail.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: a7518c7ceb1e5bef1a14f2c38952f80475b8495a
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gf99b3Yr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797169194; x=1828705194;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=kOMmsTKQ2sws2ZC5UscKKS17uag3bJJtr7vETOdts8Y=;
+  b=gf99b3Yr8AF+onVgg9cT+Bh8Kge4jydVRATZpEPFaH2FiPYcgOhTd9el
+   jvmtOPOZGpwWF7H5H3hey6oTXgpuZgdvpn6bNuRpIvBWQTgUqy2jTeaaj
+   qIDj911N8ayySbcog2+/GgS6UAkrBYLAFFdaVp/zDVHjUmvvAziCuvHsD
+   LuyCh/cS20MWlcNuTpIZ4vwxX6Ir8QZ0VZtrjW3ruZ1ILEDzpfRnBnamn
+   1HUrD7l/kXIHZL5uL3AewLEpRHpQQmOM3DSjLLXbPAvFdfAO3v4iSv3WM
+   aJQ9z+en2tSz9lgWjEaMlPdGORB+4NtlWV31q6cgBCmt8cF5UJstnIFhy
+   Q==;
+X-CSE-ConnectionGUID: DpVD3ufBRNSHqJYz+Ee8Qw==
+X-CSE-MsgGUID: 61WAtPKNQH6TC+Unt9RgRA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6099528"
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="6099528"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:39:53 -0800
+X-CSE-ConnectionGUID: ph5pa1vDTmaUPp7j4CJnPA==
+X-CSE-MsgGUID: 0GOgra7LRquK+O0FxDbRpg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="16566008"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:39:51 -0800
+Date: Sun, 13 Dec 2026 15:39:48 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Arnav Kapoor <kapoorarnav43@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	Ivan Mikhaylov <fr0st61te@gmail.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] iio: proximity: vcnl3020: reject invalid threshold
+ values
+Message-ID: <ax6gJIY6ZLWr54Ts@ashevche-desk.local>
+References: <20261213002750.224928-1-kapoorarnav43@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,38 +83,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213002750.224928-1-kapoorarnav43@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi,
+On Sun, Dec 13, 2026 at 05:57:47AM +0530, Arnav Kapoor wrote:
+> vcnl3020_write_event() passes the threshold straight to cpu_to_be16(),
+> which keeps only the low 16 bits. Writing 65536 sets the threshold to
+> 0, 70000 sets it to 4464 and -1 sets it to 65535, and the write still
+> succeeds. The truncation is the same on 32-bit and 64-bit.
+> 
+> It also ignores val2, so a fractional write such as 100.5 is stored as
+> 100 and -0.5 is taken as 0, although the threshold is read back as an
+> integer.
+> 
+> Return -EINVAL for values outside the 16-bit range of the threshold
+> registers and for fractional values.
 
-On Sunday, December 13th, 2026 at 3:34 PM, Dracen W <dracen1111@gmail.com> =
-wrote:
+...
 
-> On MT6358, the long-press reset control bits in MT6358_TOP_RST_MISC (0x14=
-c)
-> differ from MT6397:
->   - RG_HOMEKEY_RST_EN is BIT(8)
->   - RG_PWRKEY_RST_EN  is BIT(9)
->   - RG_PWRKEY_RST_TD  is GENMASK(13, 12)
->=20
-> mt6358_regs mistakenly reused the MT6397 bit definitions (BIT(5), BIT(6),
-> GENMASK(9, 8)). As a result, programming the default timeout (0) into
-> GENMASK(9, 8) inadvertently cleared the real RG_PWRKEY_RST_EN (BIT(9))
-> and RG_HOMEKEY_RST_EN (BIT(8)) bits on every boot, disabling hardware
-> long-press reset even when mediatek,long-press-mode was enabled.
->=20
-> Define and use the proper MT6358 TOP_RST_MISC bitmasks in mt6358_regs.
->=20
-> Fixes: 994673dc6657 ("Input: mtk-pmic-keys - add support for MT6358")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Dracen W <dracen1111@gmail.com>
+>  #include <linux/delay.h>
+>  #include <linux/regmap.h>
+>  #include <linux/interrupt.h>
+> +#include <linux/limits.h>
 
-The same patch already exists [1] (correct me if I'm wrong). Please
-make sure to check mailing list before sending patches.
+Even if the headers are a mess, try to put in order to some extent rather than
+adding more chaos. Exempli gratia in the above case (and visible context) the
+new header should definitely go before regmap.h to make the longest ordered
+chain (even if it sparse).
 
-[1] https://lore.kernel.org/linux-input/20261126000706.15649-2-iasnezhkov@g=
-mail.com/
+-- 
+With Best Regards,
+Andy Shevchenko
 
-Best regards,
-Roman
+
