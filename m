@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797201882;
-	b=oImTyEzwyD9byv4V90Qzodb7mL56Ky5AezBA2s9azRf4a+xTi1F2eSph8WrjRJM35hEe
-	 IneJr8+E56W7wJkaYtP83H4L8n/cqx2QT3p1xizDVhL7upjVh4fxDl56mNUgCFcP4DMx8
-	 Rm7M+nfrea2sQ16b8keBqtWAtkYOA5ZxiOZadeQX5CX0W32YRjSl03+a0kEeSsWnrWjAU
-	 2LJcrtaVOwC3GYi5XUtfJ7FFuZ0r0dwIn4yDjsWIdrsVyFaCC36thY+AOmsa4UVuJij5b
-	 qYIOsVj+dc9hlMexzqHp8Y5xBCGMlUeMDeyQHqjnZVRL0EdTnCEQ6HmzaPiLK/W7GrA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797201882;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NfvhmSTMLLuaj3KX9SJ/i7fAEqPCEi7/bTIVljI3SSA=;
-	b=pOk8IxfqhXnWg5b7F7/kY7ZF64Er51S6OETsy/8hx7bw4T1woXaNyBED+2HJyQqQIVJU
-	 +/MTMvPnnpyjm/+FVr1M0ueskx2ehtakVSgQqfG8tMxSzINByGOqDogfpBWcjDyqXrfrj
-	 Tn75CiXl/FPXnbDRS5dO8BSJaK3xEyYXFYRhXO148ETeJ1jBUj5F611LrreH18qrrRiis
-	 Cc1KiBHq7x07u8RIbIRRpy1kB4Th7FscPVRfceF+N4OuA1ugo4PcMv/UYaiX1QP3jdmro
-	 jKonnnzBQt0JgIFqNIoCphKHmXu4EOoe7Q8I/JitnT6WYwx7V/8BsteO6AeuMf5OYcQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKqPxlhI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9307D606A31D;
-	Sun, 13 Dec 2026 22:44:42 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKqPxlhI
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797201882;
-	b=e5pSRHX9XJ7Eo7OJjK+KUtK0bJUXPZ49d3p77gdEprONJXWMVTmz464xzaCwXEhdgJno
-	 CM6v0XD2R6T1v2W3xYFvpqW7EbySCsz5RRe2Bx79iCy8EcI6XtFhMujVW6C2HRpoebtmj
-	 CGXsIreSClKbFRogYUGm+w4CNE2rlAekaM1RDm2DXa4VsV7O8Egk7Yny4/ycR8L1/oCcI
-	 e82WbV7/k9zIodnkKRlmu+hOf4hmnr5kYvwtoqcw20djufPYrRYzfpVaa8wPEOWT4+vtm
-	 Q7lN6NvOl2GiO4wfb1K3noYcdZlbDGOnGrVP/ngc4AqezYmYK6IwpH8OKPL5NLc/8MA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797201882;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NfvhmSTMLLuaj3KX9SJ/i7fAEqPCEi7/bTIVljI3SSA=;
-	b=dzdmw0Je6TvbTAYrF7bqfAIPOSo07+paMxAHJdCi11uCjAT+241bHyZmbKg2r8uA9Sa+
-	 nYiykDIPNSOR7VbRouYaHn2UDJRq/vkF3GVkPLdPwQqhZXQuj6tWgb1SbEJXhXZLZ02o7
-	 bO9715oxcUhfpL/YB3r0HcS0raoLyZZIttXshsmjfehg2GeZK9e8xnkluYn++tFi2lAUK
-	 V3FqavUtFtkmtmTe01nRtTzX41KUEQa32uTx8u6Pq2ydm5EWP5Ei1h2yz4cxtMGJs12xn
-	 6ERi7uVW92mUGUG+N3l66/iC88QDUB0HYtN7PKKPDESe4rTOxf0lG5VgE4A5sddeixg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797201991;
+	b=b+Tr+/cgctQySRhGXXfVbnPjLKZujqmvsxnTwqAKfBYMubqXF2G7eg7sKAjZNfEsnblx
+	 XBbNuCOs9a63sanDx8d5T0AvwW5+VAkN/0meWYbjxMXOikkNW/XMvpzXlHN52CLpjhmsS
+	 9ngO7x9MoqlyB0AIaaf3FwB86nA/OUvzLKgNgeXLdV03FTvoRnR1pR8uE5b01TRwQLK+J
+	 N57dtUQ3EH0WZNd5c1AeyXEFCOBRTPaPayybxbvYAfGX4rAgTNUQWkQpSbQw4Jwr+ypxc
+	 8PuA958+atwYqNEp269EKXuL3T+QvgQ9R4NBatfMfwoAusuuvm5mUXn6vwhdlt9J5TA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797201991;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=jn/9EDxS6cSjiDSsVEn25L6rdKs0whSUpaiPGvcmeG8=;
+	b=cK16B+2ZtBzdsh3N0f05KP66QsVfFgg0sUdZWeetxvexfPel5lS8UOztSsMAppkgCQ08
+	 UzDEprl6hF3q1Okot3FGmdQAKDNtRv7GGqBBkh6bjNWk58e06AiNBQ8cwiqAXHWRmPd2S
+	 /EdXhQERDKMOd2e44JayGlp7RbrV5mMaXElMK7Z2AZ9zUlc5lzHlZk2PRgwDRi/742MgP
+	 hiteCS1sGWq4nhlBwKXg9FQn0zlhhlpoGoCDonKflWuvONH8JT2Tedfq9/g4NV74yr8gK
+	 fTSQx85FoxUrmvmiWVnndREZXYUjzbCft5ub1mS1B0TzQifgRUPJSZ9pY+zWR+OQHrQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fAzIldD1;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7C7971F00936;
-	Sun, 13 Dec 2026 22:44:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797201882;
-	bh=NfvhmSTMLLuaj3KX9SJ/i7fAEqPCEi7/bTIVljI3SSA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=kKqPxlhIhoUeFnlvEw211UYE1BJoeYiU/qJ1pYLMa7ofslSMxEVDp6+ASqpIspwj4
-	 JAR3357czaN1cEFU3RiAGVll+meLX0NFDHY2hYyz2dg5t6MkH+Fkp3Fq/LBKs/gAQX
-	 oCdPGhpgag/TAiNb15V9q0Rh4G5DIGKMbQd2aq527OjJJ/FChwl5NbqsGnSvaA2P2L
-	 1eW1meM/J2rx+MOhrlwDmnX6pGweNf/raV0cWzNGlbxZKwYZ1P9X88fxed1+xTh2S2
-	 xgtbBvQq2lIQtkGczdhgQ43xoBESbqGWimWvuqvS0+9T+nIG1k04bDnC0Oq/zMxJmi
-	 5M64XFafymtqQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CCECD53717;
-	Sun, 13 Dec 2026 22:44:40 +0000 (UTC)
-From: Lorenzo Golluscio via B4 Relay <devnull+gollusciolorenzo.gmail.com@kernel.org>
-Date: Sun, 13 Dec 2026 23:44:41 +0100
-Subject: [PATCH] drm/msm/dsi/phy: Unprepare iface clock across system
- suspend
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AD25606A327;
+	Sun, 13 Dec 2026 22:46:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AD25606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fAzIldD1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=jn
+	/9EDxS6cSjiDSsVEn25L6rdKs0whSUpaiPGvcmeG8=; b=fAzIldD1hN/BwZgRO7
+	FM3guNKsLd6bWRARYy4TUFhsqvlcoxB15X98F+gBxY7ANuEi6YoVMa6HBpLhJqJz
+	UkLnsjKRR9/Pv7G6iYtQLjUECqAA4K+eK+V3PicciTm0XWgZBe/f7QBwBcsxaWR5
+	Vw3I1kgwkIbSMyDzrpn5sMI74=
+Received: from localhost (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3H1gsIB9rK57WPQ--.31484S2;
+	Mon, 14 Dec 2026 06:46:05 +0800 (CST)
+From: Yong Zhang <zy349931@163.com>
+To: andersson@kernel.org,
+	broonie@kernel.org,
+	srini@kernel.org
+Cc: lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yong Zhang <zy349931@163.com>
+Subject: [PATCH v4 0/2] soc: qcom: apr: let drivers install their callback when ready
+Date: Mon, 14 Dec 2026 06:46:01 +0800
+Message-ID: <20261213224603.25387-1-zy349931@163.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,240 +66,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-drm-msm-dsi-phy-s2idle-iface-clk-v1-1-b5069d3abf52@gmail.com>
-X-B4-Tracking: v=1; b=H4sIANgfH2sC/yXNUQrCMBCE4auUfXbBpFCqVxEfYnZiV5tasipK6
- d2N+vjB8M9ChqIw2jcLFTzV9DZVuE1DcQjTGaxSTX7rO+ddy1IyZ8sspjwPbzavMtZVChEcxyv
- 3Ke0AkS70LdXMXJD09bs4HP+2x+mCeP92aV0/tIFpKoQAAAA=
-X-Change-ID: 20261213-drm-msm-dsi-phy-s2idle-iface-clk-8ff9eedd6a83
-To: Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Konrad Dybcio <konradybcio@kernel.org>, 
- Bjorn Andersson <andersson@kernel.org>, linux-arm-msm@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797201880; l=6227;
- i=gollusciolorenzo@gmail.com; s=default; h=from:subject:message-id;
- bh=pS3L1m0h3Mk3eV8DHYmP0YtsKOK7iHUx7OcfeCotE4o=;
- b=g7s792iMhwhoL3XJ3cxsYGqKnP09t5XGTZytjQNrj9eg6YXeuRt0+QeFf7JFoCxjqxC31Cw8y
- clyO6TeP8i+AxeIsR3AUMWqa8SE20abNYD3wF50BkmMrP6T+QBynfPm
-X-Developer-Key: i=gollusciolorenzo@gmail.com; a=ed25519;
- pk=vjvEHm9EM/iCs/65F4jmg3XrFaZZvYGvZQRkjy5izFE=
-X-Endpoint-Received: by B4 Relay for gollusciolorenzo@gmail.com/default
- with auth_id=1767
-X-Original-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-Reply-To: gollusciolorenzo@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3H1gsIB9rK57WPQ--.31484S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrtrW8AF43CryDtw48Zw1rtFb_yoWDWwc_ur
+	9ay3s7Xw4UWFW7JFyxGr48ArW7GayUWr1kJa10qr9Fya48Zr1UXF1jvF1kKF13Wr4DJr17
+	JryUXFy8C3WxWjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRMtxh3UUUUU==
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6g21umsfIC0w+gAA3b
 
-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+The APR bus installs a driver's service callback only after its probe
+returns, so a reply to a command sent from probe is dropped.  q6apm sends
+APM_CMD_GET_SPF_STATE from apm_probe() and waits five seconds for the
+reply on every boot.
 
-Commit 0b3ccb76b95b ("drm/msm/dsi: Fix 14nm DSI PHY PLL Lock issue") moved
-the DSI PHY "iface" clock to pm_clk so CCF runtime PM toggles it before
-PLL clock operations without acquiring prepare_lock.
+Patch 1 adds gpr_set_callback(), which publishes the callback with release
+semantics, pairs it with an acquire load in the receive path, and cleans
+up on probe failure.  Patch 2 makes q6apm install its callback once its
+driver data is in place, before sending the query.
 
-Because pm_clk_add() prepares the clock at probe and pm_clk_suspend() only
-calls clk_disable(), the iface clock stays prepared across system suspend.
-On Qualcomm RPMh platforms (such as SM8750), disp_cc_mdss_ahb_clk descends
-from bi_tcxo, so keeping it prepared pins RPMh xo.lvl at 3 throughout
-s2idle and blocks XO shutdown and deep sleep states.
+Tested on the Xiaomi Pad 6S Pro (sm8550): the query is answered while the
+driver is probing and the boot no longer waits for the timeout.
 
-Manage the iface clock directly instead of using pm_clk:
-- Prepare iface_clk once at probe (with a devm cleanup action) and keep
-  runtime PM callbacks spinlock-only (clk_enable()/clk_disable()) so CCF
-  provider runtime PM cannot deadlock on prepare_lock.
-- In LATE_SYSTEM_SLEEP_PM_OPS, call pm_runtime_force_suspend() and
-  unprepare iface_clk on suspend, and re-prepare it before
-  pm_runtime_force_resume() on resume.
+Yong Zhang (2):
+  soc: qcom: apr: add a helper to publish the service callback
+  ASoC: qcom: q6apm: install the callback once the driver data is ready
 
-Tested on OnePlus Pad 3 (SM8750): bi_tcxo drops to zero prepared consumers
-(xo.lvl=0) during s2idle across repeated suspend/resume cycles.
+ drivers/soc/qcom/apr.c       | 24 ++++++++++++++++++++----
+ include/linux/soc/qcom/apr.h | 14 ++++++++++++++
+ sound/soc/qcom/qdsp6/q6apm.c | 10 ++++++++++
+ 3 files changed, 44 insertions(+), 4 deletions(-)
 
-Fixes: 0b3ccb76b95b ("drm/msm/dsi: Fix 14nm DSI PHY PLL Lock issue")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
----
-Tooling note: AI assistance was used during root-cause audit and patch
-drafting; all changes, cross-config build checks, and runtime s2idle
-verification on OnePlus Pad 3 (SM8750) were reviewed and verified by me.
----
- drivers/gpu/drm/msm/dsi/phy/dsi_phy.c | 94 +++++++++++++++++++++++++++++++----
- drivers/gpu/drm/msm/dsi/phy/dsi_phy.h |  2 +
- 2 files changed, 85 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
-index a14e71d8c..ef3ecaf99 100644
---- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
-+++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
-@@ -3,9 +3,9 @@
-  * Copyright (c) 2015, The Linux Foundation. All rights reserved.
-  */
- 
-+#include <linux/clk.h>
- #include <linux/clk-provider.h>
- #include <linux/platform_device.h>
--#include <linux/pm_clock.h>
- #include <linux/pm_runtime.h>
- #include <dt-bindings/phy/phy.h>
- 
-@@ -610,6 +610,16 @@ static int dsi_phy_get_id(struct msm_dsi_phy *phy)
- 	return -EINVAL;
- }
- 
-+static void dsi_phy_unprepare_iface_clk(void *data)
-+{
-+	struct msm_dsi_phy *phy = data;
-+
-+	if (phy->iface_prepared) {
-+		clk_unprepare(phy->iface_clk);
-+		phy->iface_prepared = false;
-+	}
-+}
-+
- static int dsi_phy_driver_probe(struct platform_device *pdev)
- {
- 	struct msm_dsi_phy *phy;
-@@ -682,18 +692,25 @@ static int dsi_phy_driver_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, phy);
- 
-+	phy->iface_clk = devm_clk_get(dev, "iface");
-+	if (IS_ERR(phy->iface_clk))
-+		return dev_err_probe(dev, PTR_ERR(phy->iface_clk),
-+				     "Unable to get iface clk\n");
-+
-+	ret = clk_prepare(phy->iface_clk);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "Unable to prepare iface clk\n");
-+
-+	phy->iface_prepared = true;
-+	ret = devm_add_action_or_reset(dev, dsi_phy_unprepare_iface_clk, phy);
-+	if (ret)
-+		return ret;
-+
- 	ret = devm_pm_runtime_enable(dev);
- 	if (ret)
- 		return ret;
- 
--	ret = devm_pm_clk_create(dev);
--	if (ret)
--		return ret;
--
--	ret = pm_clk_add(dev, "iface");
--	if (ret < 0)
--		return dev_err_probe(dev, ret, "Unable to get iface clk\n");
--
- 	if (phy->cfg->ops.pll_init) {
- 		ret = phy->cfg->ops.pll_init(phy);
- 		if (ret)
-@@ -710,8 +727,63 @@ static int dsi_phy_driver_probe(struct platform_device *pdev)
- 	return 0;
- }
- 
-+/*
-+ * DSI PHY is a clock provider whose PLL clocks trigger runtime PM on this
-+ * device under CCF's prepare_lock. Keep runtime PM callbacks spinlock-only
-+ * and drop the prepare count only across late system suspend so parent RPMh
-+ * clocks such as BI_TCXO can enter low-power states during s2idle.
-+ */
-+static int dsi_phy_runtime_suspend(struct device *dev)
-+{
-+	struct msm_dsi_phy *phy = dev_get_drvdata(dev);
-+
-+	clk_disable(phy->iface_clk);
-+
-+	return 0;
-+}
-+
-+static int dsi_phy_runtime_resume(struct device *dev)
-+{
-+	struct msm_dsi_phy *phy = dev_get_drvdata(dev);
-+
-+	return clk_enable(phy->iface_clk);
-+}
-+
-+static int dsi_phy_suspend(struct device *dev)
-+{
-+	struct msm_dsi_phy *phy = dev_get_drvdata(dev);
-+	int ret;
-+
-+	ret = pm_runtime_force_suspend(dev);
-+	if (ret)
-+		return ret;
-+
-+	if (phy->iface_prepared) {
-+		clk_unprepare(phy->iface_clk);
-+		phy->iface_prepared = false;
-+	}
-+
-+	return 0;
-+}
-+
-+static int dsi_phy_resume(struct device *dev)
-+{
-+	struct msm_dsi_phy *phy = dev_get_drvdata(dev);
-+	int ret;
-+
-+	if (!phy->iface_prepared) {
-+		ret = clk_prepare(phy->iface_clk);
-+		if (ret)
-+			return ret;
-+		phy->iface_prepared = true;
-+	}
-+
-+	return pm_runtime_force_resume(dev);
-+}
-+
- static const struct dev_pm_ops dsi_phy_pm_ops = {
--	SET_RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
-+	RUNTIME_PM_OPS(dsi_phy_runtime_suspend, dsi_phy_runtime_resume, NULL)
-+	LATE_SYSTEM_SLEEP_PM_OPS(dsi_phy_suspend, dsi_phy_resume)
- };
- 
- static struct platform_driver dsi_phy_platform_driver = {
-@@ -719,7 +791,7 @@ static struct platform_driver dsi_phy_platform_driver = {
- 	.driver     = {
- 		.name   = "msm_dsi_phy",
- 		.of_match_table = dsi_phy_dt_match,
--		.pm = &dsi_phy_pm_ops,
-+		.pm = pm_ptr(&dsi_phy_pm_ops),
- 	},
- };
- 
-diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
-index f5d3e806f..376f0e9e6 100644
---- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
-+++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
-@@ -96,6 +96,7 @@ struct msm_dsi_dphy_timing {
- 
- struct msm_dsi_phy {
- 	struct platform_device *pdev;
-+	struct clk *iface_clk;
- 	void __iomem *base;
- 	void __iomem *pll_base;
- 	void __iomem *reg_base;
-@@ -123,6 +124,7 @@ struct msm_dsi_phy {
- 	struct clk_hw_onecell_data *provided_clocks;
- 
- 	bool state_saved;
-+	bool iface_prepared;
- };
- 
- /*
-
----
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
-change-id: 20261213-drm-msm-dsi-phy-s2idle-iface-clk-8ff9eedd6a83
-
-Best regards,
---  
-Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-
+-- 
+2.56.1
 
