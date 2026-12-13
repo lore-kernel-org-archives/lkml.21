@@ -1,54 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797144010;
-	b=qdWZzxH4E79Sw05CSpYutRH3swtuYdVoUlxpfRgAz5sjoxC4J7X3j8BJ2YFzQxUGJXDI
-	 WByCoH5Ie1GFD5PbdFW0sGIejIszAFJbH6azWToybxZ6UNyMbxbwh2RaE9wwSfatMusNd
-	 ynwWxkTXxes/LABnSyyviZRskFii5FeIB2yyT1SVnh1KisVdZw/biDMbk2d5D4Hspob1I
-	 0O+8wUKNGwCaLbX4QgrM4shvpaXNnrY7KBJM5MPBX50ywlUAdZWd+AvxzbT8Sk5ktCcJx
-	 RyX3RFkPkc7QWccwwg7hI9fi63UZWRQTsCXqS7cg56VDdI4uEmIszzIQy6JWYV7n6bw==
+	t=1797144261;
+	b=E1JVBWPm+ChlbGgJ1T3LeXqc87g4oFHi+LgkXcB1CJ9RIC5MGYIiTHoSf0KuSzrCV175
+	 2V9KUxN5TRRQAPVTzg7sc7Z7MWfjQyPgx/v/K+66bRukkDmPVIMPJF4fFsNGcDedgL4NN
+	 wY2BkGUrOSSRjMmZjDj7DmMp/PuUFn42qpSMZu/lXs0sdSrZlC20uoo0DMfjPLdoo2ho4
+	 x20FEby9SVA8JLqIdMaMQrzcyHdR6iqngG1tJArHauSPCPsvneBuXL6ORydblpAClPElJ
+	 zwlY3gLgLkFowvk3y/oYiA/Hhgh7qKW38BiiKE/MSQwpIMLjXwKEAoW1+yA++3WDFBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797144010;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=QVpu2XyIsQteMfeseBOEghPLy3M1H9kicBdzabeJNxo=;
-	b=z+l5dIADCxcqxeOQkd+mWnftqaYYYAe9DDle/K0COSQVljV+RIWcDt9gbrUD688V2Xye
-	 vsYtGJ3JZVM+8YucEwMwbZ8JtOdQk05V1IRszfEF+5fjYMucF4Jw5aFuLZMYPZIgz5RAP
-	 ueBvfkuODzDpzFTbZsx7iY3TlwhGMGnjAKsQ0dBd4vnhVPz+FBcvFlfVOL2tSJgrOm1d3
-	 8N8yYSUyYYjWlnczBlR3IVEa4FWlvZA3cuJEa1v4RUVhLW4MUSivbxWaRYqGF5l75DHtU
-	 ikT5X5Hvqzq23o5eACZqsle+pW5zgyxrk/HxpA43TVP1BdJYoBnjBRPS8Mw2vJewRVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797144261;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=G2hcTU3YHssktioimGBk+LoprJCr2xfN+4Y8GhUEagI=;
+	b=Im7k//jgLK17vbMkkc+ctwUOH4XuDaIOvLUDS1lKthXhfor36n3NG/is0yt7IQyQ73fR
+	 PSbsYg1Ks1uPJsH1SLLA1LphbOMKnDBweIrgkI69DVC2X5aQlRDp2C/yufjyW2L2kx9dE
+	 EysIzMzaC8mlpgYouXJHeqpGWhTIfreCDsoD2IbTJlkVdi/Mrepu12tUs00pHADR8yo5v
+	 NFhl/PJeuwd3Y1tzxTFSvWVP4afogZ1p7pCp8oQPnrc+htQX2mxSdRUAH6kfIzjEijAYi
+	 v5+wnDwSRA28cdB/wNirzv2DgCBq1aDqzTE0SGeWYZv70i6iRVw1RZRjODSh8GY4Kcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WroCNqyq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="KZ/WjZBh";
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F064606A31D;
-	Sun, 13 Dec 2026 06:40:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76CB1606A31D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:44:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76CB1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WroCNqyq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45EC81F00936;
-	Sun, 13 Dec 2026 06:40:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797144009;
-	bh=QVpu2XyIsQteMfeseBOEghPLy3M1H9kicBdzabeJNxo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WroCNqyqP0/3bNovpap0q/fUjopPgLdGz6rvU7y7DP/j1Ak4dOZPu4Wtd8hnHCODS
-	 Dq7OeMaz5soNe5JsZc+mnXoNwstdDeZZ1+unrJs7j/3sNCD7lZAXfad8TML1VAIbW6
-	 /t2+7XjL3Yq8MmJEZZtQLPVvCptDmc4sRz1OsBCiphNLTrJmv6MAauUvgjZZOC6QMG
-	 RTtiAeVPsydss+H9/kpCHmSZlE2ZRYRrpGaVxY+VfSa774HsAFv2kkC/Xwrdn9DDpg
-	 uMHSRHIsB7FgYtyKkXz8Azq1j9wHIg7MUQCc+TRdf1Nzx50v0XL4f6tTdA8nRCnina
-	 Q770NFkZcp3zw==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Chris Mason <mason@kernel.org>
-Cc: rostedt@goodmis.org, linux-trace-kernel@vger.kernel.org, mathieu.desnoyers@efficios.com, jolsa@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] fprobe: Use unique IDs to tell fprobes apart
-Date: Sun, 13 Dec 2026 15:40:06 +0900
-Message-ID: <undine-1797144006259985957-8f95e46843a57357@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261208213303.15984-2-mason@kernel.org>
-References: <20261208213303.15984-1-mason@kernel.org> <20261208213303.15984-2-mason@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KZ/WjZBh
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo1474749f8f.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 22:44:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797144260; x=1797749060; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G2hcTU3YHssktioimGBk+LoprJCr2xfN+4Y8GhUEagI=;
+        b=KZ/WjZBhGkeXzAhY/2VP+5T4SNloAWL+tjTkM/l9AXF/SXNFS7/FjTF2HNoSYEyo28
+         nUEOXvoCvC7JnJYASas/L1UWhf1BwuiYK0fdictRFsYvg92zzU2Aosmo7BghhMDvUUTS
+         WdTE2gUSRfjgFAWDoBF4IW4BO/uM2yEHzpRqcI8b6OyfY+WA+ssDKRAdCfP9TaB8g4ap
+         mKzAHuu0xfA0rNHA2e+X+OBE3V2nFtoa3LNTsbAqMrqwDF3pHbyHNTybePvp2EsXWYgE
+         g2TALBJh/A5DPCLxUrmjJmZ7DDb+3SVmMOXoxPOPBpiBDCU8tE9BnczvJ39BF0ehdTWR
+         kjOw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797144260; x=1797749060;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=G2hcTU3YHssktioimGBk+LoprJCr2xfN+4Y8GhUEagI=;
+        b=zFXHarS+j9ZeNjYYhZiQVONxJ39ul3RYZHaFa9F7LYAr8jzglLYmnjEkajU6q/rxQ1
+         HJpDe104WJaQW+oLb92Y35kWmq2kwNaADPP8i9tML7z5UMVoAzYBJoyhSoZFsEMvLSir
+         mHUme2H8KszYXdN5AXv8+F6EPrm0qk7HJ3i/D+VCvRyROYzOB5L1Wcx/j4SHmMv+zhGI
+         VwalUh2xSufn2KcvWUE9OXV8fHoKxnZ/Qci51lQCQR4z9QECM82hRiXesL6E6wUW//+q
+         bmYOM8rXOMQ8KhlXvUsqpcJIWNrRs7CBlvWKNyGnfUtuycJrWmweK5yA97OTe1/KyIQJ
+         qPMg==
+X-Forwarded-Encrypted: i=1; AL+hErEhB8d7nbC5cuZQiWhxgS2/YlBYZkl0qQjV9xQbAa7tzkNsBejNGDCBPto9EO3aP3FgmroFkmj99eFF+6o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE2fSAB5bIT51foPjyqcvwvxz7CDs3uin9cBPIt5BNZ+LEWJYWG
+	VK0VqoNaDLjrJxaNNSad4uBPR6q78ILRDUNiAfSWcAuEBNoncqc0Gffo
+X-Gm-Gg: AZFdTZcjN5JWH4gNxvYOxKHTlGa2hd3xXc8JWABv53UniScmbNEZh8cUNA+Pzzr4EzR
+	CGaNO9laqWT3TWeJ1GsdSK5MRcO2qiGmjZ/OUAX0EwfL7uXN6A/D8AQf2lc7TW5uE/paiadzhoG
+	DjG0xcRnZv+Jv069+1IQ3552TyaXK7Q5r8BM3cVQ27RF3aFFQPS8sVHCIyCmoCyFgIJhScCx3qT
+	/yx/iwmh9mXnNY4iOMe/eQwdlpwQ3p8julsYqketGmYc1vBMWyILSJB09UDSCL38lIsXdlGYZ1D
+	rrqb4Mch4yJHTRQo5NH12GpknXuKEvON2AAV4XgDBBBDdxjJJwvy///BNYQ0K7aF9WJkdheA7+M
+	/n+IbwwyRTLuEQ5Zug0hVQetrLxMlMWGTP4ZBW5UkafYv5XdkAd8379iqdz5KDUZV3Cf6gFjtIg
+	SjqzseRKQbbhlB/FCEJ70fP0fdG8DULHEzSD0HQMQ6rVZlSIWf6nxPmENV7+8Sw+4XnaRQmKyk7
+	WnJfq2c0S5RkwEW49RcfLPi++7vvTBP1weBcdI9rrmKVYQDuaOheexYAESlsD9nmd+KYFXrppfy
+	elHxSslIys0JKFXxalxlnuW4J2WKje+Wex4qvmNRTR+2St7ost3JB4yDs2Jyf2q33zf88Oo5uU4
+	SIEi3y/PXgkXfdCg3iQDhymzP/cS7bM4=
+X-Received: by 2002:a05:6000:2c05:b0:4cd:bb56:3cad with SMTP id ffacd0b85a97d-4e4b5149a63mr6978341f8f.11.1797144259863;
+        Sat, 12 Dec 2026 22:44:19 -0800 (PST)
+Received: from box (078132001202.public.t-mobile.at. [78.132.1.202])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d913fsm2227237f8f.22.2026.12.12.22.44.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 22:44:19 -0800 (PST)
+From: Martin Leitner-Ankerl <martin.ankerl@gmail.com>
+To: Joe Damato <joe@dama.to>
+Cc: Nathan Chancellor <nathan@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Andi Kleen <ak@linux.intel.com>,
+	Youling Tang <youling.tang@linux.dev>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Youling Tang <tangyouling@kylinos.cn>,
+	Nikolay Borisov <nik.borisov@suse.com>
+Subject: Re: [PATCH] x86/cpu: Use prefetcht0 for prefetch() on 64-bit
+Date: Sun, 13 Dec 2026 07:43:03 +0100
+Message-ID: <20261213064410.1508857-1-martin.ankerl@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <ax2KmZ9voUl78HoV@MacBook-Air-4.local>
+References: <20261103060658.696994-1-martin.ankerl@gmail.com> <20261211225639.GA2970893@ax162> <ax2KmZ9voUl78HoV@MacBook-Air-4.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,293 +113,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On Wed, 09 Dec 2026 14:48:39 -0500, Chris Mason <mason@kernel.org> wrote:
-> fprobe_return() can call the wrong fprobe's exit_handler, or a NULL
-> pointer, if an fprobe is unregistered while the traced function sleeps.
-> 
-> fprobe_fgraph_entry() stores a pointer to the fprobe on the shadow stack.
-> If that fprobe is freed and a new one reuses the memory, fprobe_return()
-> can't tell them apart:
-> 
->     traced function             tracefs
->     ===============             =======
->     fprobe_fgraph_entry()
->       write_fprobe_header(old)
->     schedule()
->                                 unregister_fprobe(old)
->                                 register_fprobe(new)  /* same memory */
->     fprobe_return()             /* other fprobes still need it */
->       fprobe_registered(old)    /* true, finds new */
->       new->exit_handler()       /* NULL if new is entry-only */
-> 
-> The fix used here is to store an ID instead of the pointer. Each
-> registration gets a new one.
-> 
-> fprobe_return() can find an earlier tracer's timestamp where it expects an
-> ID. To tell them apart, IDs are stored with the top bit set.
-> 
-> If an fprobe is registered again while the traced function sleeps, it no
-> longer sees that function return.
+On Sat, Dec 12, 2026 at 09:55:37AM -0800, Joe Damato wrote:
+> On Fri, Dec 11, 2026 at 03:56:39PM -0700, Nathan Chancellor wrote:
+> > I think we can just apply this workaround under a
+> >
+> > CONFIG_CLANG_VERSION < 240000
+> >
+> > conditional now, which would address Andi's concern of regressing GCC
+> > and give us a deadline for cleaning this up at some point.
+[...]
+> Martin: Are you comfortable making the changes Nathan suggested and sending a
+> v2?
 
-Oops, good catch! Let me pick this.
+Yes, v2 follows right after this mail. Thanks a lot for testing this on
+real hardware! -16% cycles per packet is much more than I could show in
+a VM, where I had no NIC to measure.
 
-> 
-> Fixes: 4346ba160409 ("fprobe: Rewrite fprobe on function-graph tracer")
-> Signed-off-by: Chris Mason <mason@kernel.org>
+Since CONFIG_CLANG_VERSION is 0 with gcc, the condition is
+CONFIG_CC_IS_CLANG && CONFIG_CLANG_VERSION < 240000. gcc and clang 24
+get __builtin_prefetch() as today, and v2 still defines
+ARCH_HAS_PREFETCH for all of x86-64, so prefetch_range() is not empty
+any more. Your table is in the changelog with a link to your mail, and
+I kept your Tested-by, since the clang path is still the same inline
+assembly.
 
-Cc: stable@vger.kernel.org
+Nice to see this fixed in LLVM, thanks Nathan!
 
-Thank you!
-
-
-> ---
->  include/linux/fprobe.h |   4 ++
->  kernel/trace/fprobe.c  | 116 +++++++++++++++++------------------------
->  2 files changed, 51 insertions(+), 69 deletions(-)
-> 
-> diff --git a/include/linux/fprobe.h b/include/linux/fprobe.h
-> index be1b38c981d4d..25105a04f40ee 100644
-> --- a/include/linux/fprobe.h
-> +++ b/include/linux/fprobe.h
-> @@ -38,6 +38,7 @@ struct fprobe_hlist_node {
->   * @hlist: The hlist node for existence checking hash table.
->   * @rcu: rcu_head for RCU deferred release.
->   * @fp: The fprobe which owns this fprobe_hlist.
-> + * @id: The ID of @fp.
->   * @size: The size of @array.
->   * @array: The fprobe_hlist_node for each address to probe.
->   */
-> @@ -45,6 +46,7 @@ struct fprobe_hlist {
->  	struct hlist_node		hlist;
->  	struct rcu_head			rcu;
->  	struct fprobe			*fp;
-> +	u64				id;
->  	int				size;
->  	struct fprobe_hlist_node	array[] __counted_by(size);
->  };
-> @@ -57,6 +59,7 @@ struct fprobe_hlist {
->   * @entry_data_size: The private data storage size.
->   * @entry_handler: The callback function for function entry.
->   * @exit_handler: The callback function for function exit.
-> + * @id: The unique ID of this registration.
->   * @hlist_array: The fprobe_hlist for fprobe search from IP hash table.
->   */
->  struct fprobe {
-> @@ -67,6 +70,7 @@ struct fprobe {
->  	fprobe_entry_cb entry_handler;
->  	fprobe_exit_cb  exit_handler;
->  
-> +	u64			id;
->  	struct fprobe_hlist	*hlist_array;
->  };
->  
-> diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
-> index 47d565a1e2c56..7b34a0fc8e6c1 100644
-> --- a/kernel/trace/fprobe.c
-> +++ b/kernel/trace/fprobe.c
-> @@ -15,8 +15,6 @@
->  #include <linux/slab.h>
->  #include <linux/sort.h>
->  
-> -#include <asm/fprobe.h>
-> -
->  #include "trace.h"
->  
->  #define FPROBE_IP_HASH_BITS 8
-> @@ -29,7 +27,7 @@
->  
->  /*
->   * fprobe_table: hold 'fprobe_hlist::hlist' for checking the fprobe still
-> - *   exists. The key is the address of fprobe instance.
-> + *   exists. The key is the address or the ID of fprobe instance.
->   * fprobe_ip_table: hold 'fprobe_hlist::array[*]' for searching the fprobe
->   *   instance related to the function address. The key is the ftrace IP
->   *   address.
-> @@ -124,18 +122,38 @@ static bool fprobe_registered(struct fprobe *fp)
->  }
->  NOKPROBE_SYMBOL(fprobe_registered);
->  
-> +/* Find the registered fprobe with this ID, see add_fprobe_hash() */
-> +static struct fprobe *find_fprobe(u64 id)
-> +{
-> +	struct hlist_head *head;
-> +	struct fprobe_hlist *fph;
-> +
-> +	head = &fprobe_table[id & (FPROBE_TABLE_SIZE - 1)];
-> +	hlist_for_each_entry_rcu(fph, head, hlist) {
-> +		if (fph->id == id)
-> +			return READ_ONCE(fph->fp);
-> +	}
-> +	return NULL;
-> +}
-> +NOKPROBE_SYMBOL(find_fprobe);
-> +
->  static int add_fprobe_hash(struct fprobe *fp)
->  {
-> +	static u64 next_id;
->  	struct fprobe_hlist *fph = fp->hlist_array;
-> -	struct hlist_head *head;
-> +	unsigned int bucket = hash_ptr(fp, FPROBE_HASH_BITS);
->  
->  	lockdep_assert_held(&fprobe_mutex);
->  
->  	if (WARN_ON_ONCE(!fph))
->  		return -EINVAL;
->  
-> -	head = &fprobe_table[hash_ptr(fp, FPROBE_HASH_BITS)];
-> -	hlist_add_head_rcu(&fp->hlist_array->hlist, head);
-> +	/* The low bits of an ID are its bucket in fprobe_table */
-> +	fp->id = next_id | bucket;
-> +	fph->id = fp->id;
-> +	next_id += FPROBE_TABLE_SIZE;
-> +
-> +	hlist_add_head_rcu(&fph->hlist, &fprobe_table[bucket]);
->  	return 0;
->  }
->  
-> @@ -151,85 +169,44 @@ static int del_fprobe_hash(struct fprobe *fp)
->  	if (!fprobe_registered(fp))
->  		return -ENOENT;
->  
-> -	fph->fp = NULL;
-> +	WRITE_ONCE(fph->fp, NULL);
->  	hlist_del_rcu(&fph->hlist);
->  	return 0;
->  }
->  
-> -#ifdef ARCH_DEFINE_ENCODE_FPROBE_HEADER
-> -
-> -/* The arch should encode fprobe_header info into one unsigned long */
-> -#define FPROBE_HEADER_SIZE_IN_LONG	1
-> -
-> -static inline bool write_fprobe_header(unsigned long *stack,
-> -					struct fprobe *fp, unsigned int size_words)
-> -{
-> -	if (WARN_ON_ONCE(size_words > MAX_FPROBE_DATA_SIZE_WORD ||
-> -			 !arch_fprobe_header_encodable(fp)))
-> -		return false;
-> -
-> -	*stack = arch_encode_fprobe_header(fp, size_words);
-> -	return true;
-> -}
-> -
-> -static inline void read_fprobe_header(unsigned long *stack,
-> -					struct fprobe **fp, unsigned int *size_words)
-> -{
-> -	if (!*stack) {
-> -		*fp = NULL;
-> -		*size_words = 0;
-> -		return;
-> -	}
-> -	*fp = arch_decode_fprobe_header_fp(*stack);
-> -	*size_words = arch_decode_fprobe_header_size(*stack);
-> -}
-> -
-> -#else
-> -
-> -/* Generic fprobe_header */
-> -struct __fprobe_header {
-> -	struct fprobe *fp;
-> -	unsigned long size_words;
-> -};
-> -
-> -#define FPROBE_HEADER_SIZE_IN_LONG	SIZE_IN_LONG(sizeof(struct __fprobe_header))
-> +/*
-> + * An fprobe's header on the shadow stack has its ID and the size of its data.
-> + * The top bit tells it from the times that other tracers leave there.
-> + */
-> +#define FPROBE_HEADER_FLAG		BIT_ULL(63)
-> +#define FPROBE_HEADER_SIZE_IN_LONG	SIZE_IN_LONG(sizeof(u64))
->  
->  static inline bool write_fprobe_header(unsigned long *stack,
->  					struct fprobe *fp, unsigned int size_words)
->  {
-> -	struct __fprobe_header *fph = (struct __fprobe_header *)stack;
-> -
->  	if (WARN_ON_ONCE(size_words > MAX_FPROBE_DATA_SIZE_WORD))
->  		return false;
->  
-> -	fph->fp = fp;
-> -	fph->size_words = size_words;
-> +	*(u64 *)stack = FPROBE_HEADER_FLAG | (fp->id << FPROBE_DATA_SIZE_BITS) | size_words;
->  	return true;
->  }
->  
-> -static inline void read_fprobe_header(unsigned long *stack,
-> -					struct fprobe **fp, unsigned int *size_words)
-> +static inline bool read_fprobe_header(unsigned long *stack, u64 *id,
-> +				      unsigned int *size_words)
->  {
-> -	struct __fprobe_header *fph = (struct __fprobe_header *)stack;
-> +	u64 header = *(u64 *)stack;
->  
-> -	if (!*stack) {
-> -		*fp = NULL;
-> -		*size_words = 0;
-> -		return;
-> -	}
-> -
-> -	*fp = fph->fp;
-> -	*size_words = fph->size_words;
-> +	*id = (header & ~FPROBE_HEADER_FLAG) >> FPROBE_DATA_SIZE_BITS;
-> +	*size_words = header & MAX_FPROBE_DATA_SIZE_WORD;
-> +	return header & FPROBE_HEADER_FLAG;
->  }
->  
-> -#endif
-> -
->  /*
->   * fprobe shadow stack management:
->   * Since fprobe shares a single fgraph_ops, it needs to share the stack entry
->   * among the probes on the same function exit. Note that a new probe can be
-> - * registered before a target function is returning, we can not use the hash
-> - * table to find the corresponding probes. Thus the probe address is stored on
-> + * registered before a target function is returning, we can not use the IP hash
-> + * table to find the corresponding probes. Thus the probe ID is stored on
->   * the shadow stack with its entry data size.
->   *
->   */
-> @@ -651,8 +628,8 @@ static int fprobe_fgraph_entry(struct ftrace_graph_ent *trace, struct fgraph_ops
->  	}
->  
->  	/* Terminate the list, fgraph_reserve_data() does not clear it. */
-> -	if (used && used < reserved_words)
-> -		fgraph_data[used] = 0;
-> +	if (used && used + FPROBE_HEADER_SIZE_IN_LONG <= reserved_words)
-> +		*(u64 *)&fgraph_data[used] = 0;
->  
->  	/* If any exit_handler is set, data must be used. */
->  	return used != 0;
-> @@ -668,6 +645,7 @@ static void fprobe_return(struct ftrace_graph_ret *trace,
->  	struct fprobe *fp;
->  	int size, curr;
->  	int size_words;
-> +	u64 id;
->  
->  	if (!rcu_is_watching())
->  		return;
-> @@ -681,12 +659,12 @@ static void fprobe_return(struct ftrace_graph_ret *trace,
->  	guard(rcu_sched_notrace)();
->  
->  	curr = 0;
-> -	while (size_words > curr) {
-> -		read_fprobe_header(&fgraph_data[curr], &fp, &size);
-> -		if (!fp)
-> +	while (curr + FPROBE_HEADER_SIZE_IN_LONG <= size_words) {
-> +		if (!read_fprobe_header(&fgraph_data[curr], &id, &size))
->  			break;
->  		curr += FPROBE_HEADER_SIZE_IN_LONG;
-> -		if (fprobe_registered(fp) && !fprobe_disabled(fp)) {
-> +		fp = find_fprobe(id);
-> +		if (fp && !fprobe_disabled(fp)) {
->  			if (WARN_ON_ONCE(curr + size > size_words))
->  				break;
->  			fp->exit_handler(fp, trace->func, ret_ip, fregs,
-> 
->
-
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Martin
