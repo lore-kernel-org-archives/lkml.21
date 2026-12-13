@@ -1,63 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.215
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797151731;
-	b=bnFhhvX1gEpFylOJvG2MLvWzjTaJHLG/ONYQgCgKBVzgvB5Qmh/ASzUYVnAbikM8bQCI
-	 bQm0TMbPxBwRt1vGM8TgMktViz4sDy7ZvxRWeymDR+vz+zGmhmRDfiwCNDB9/d7EO+U60
-	 5itsqAX/J86vu+tDFvaF1RL9TX2KsFdJagjIVTl4VH1VSYtNL7qlANTKlPtH8ySlf5irj
-	 nmGKGl0B1AMfm1M1qFkCUSOc1Z0qOiAO4tVgYbnlmeMlJfLaXKlzbOBvO0++wT0flJjVD
-	 XxbKfvjd7r3fjCClrL0RRp/MRpbsE8m/tT8puo46KmvkN0OHSAEAIwvlJtejEqD6qqQ==
+	t=1797151782;
+	b=ZVIUwcD+JyH/rU3UdqXMAlUDwqjbVqHRRfvYlLnZ53ofFxSA58nOme5st/pzLY+B5Egn
+	 mx5Nwybjvr+fD5QQO6uxpbubsjy44KbsuKY4CDw1g+Ui8GdhniT3a9Kdl3xQ3dczHiB+g
+	 s9snfxwrh1FgOGwAdIXZWHWQer612/eFgXbspqPCcLIw9M7d5BSvlJycGZcIKY9pJG+3L
+	 Y2QoQbBhRTcq3jSRDV75cydqJeXS+Tx3kVF0DQC2TZlfI5Nz5da/ETe9tZJRenhPIIeJK
+	 tmWNlQy4rMcLC/v/U9hJVIgeTcDUGjvm+aUFe5aoVovVIN/vYvbiHVfO6vkZkOaedpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797151731;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=x49WWk3vNwCkKPorLN/Bnp2u5oxAAjJkThtcKkmfLHI=;
-	b=p8BBP6X+F1XKsDbRMTtLfz8I02qwZghGhyvIPbc/KfKb7Iv25fukn8xkG3TZtC5bJaLd
-	 65tXJA6KVlm626E3bVn+32minM/AhZB2KSLOODlxNDlgnIgrqixi7B+ROSEsI4KxwqcCI
-	 gaNeaAY78ilHQNWjZG+9LxUWOUqmkVY8SolM8W9PFNJHp4rZZ/xL9vRhNUUJF5Aju3uuq
-	 KhbjEy35St5OQZ/mtosRkDeoys9VeWKpDyIcP4FbCkqiC1uPrr1hj5oHUCoI03yG1FwCl
-	 YKvT2fE79wkOSn/4efERPKFkNMAZoAhyeeu28vyhd65BXdN4WizXp+KrEbLhfZILxKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797151782;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+AH4OtSbzhZ8gUm9IC/2rXQR/Uy5M1TaoPntlnLJfS0=;
+	b=uiWY/FsuyUTD6zLY2pVjDejDKk6+BW5aapo9PrLEumzVdyogxSboQIIDQHV8dpiuJ3Hf
+	 92eAiJgQ7CJoDoibDlwv0ibX22+dObbJHi6RLcLhCI3fdxPCB8kitwNy6DBT58zCxORdk
+	 mHgsibeRTbDMdMhXfsR6Co1ph1IEz2qmSmqh6ZXn/bq4RCohmQdDP4DzL0YBiK2obYga5
+	 jlWdHJKzSMfK2b+6YfCbXJ1ZPcr9VYem2w7J1ipEEWfU4/iM1XLeP6AVpd0uALu5c8uD2
+	 su2GaiI12gPdLdG4nuleC6rqr1qOKVVvUP3dYFTzL6NMm9c+06EeZ5yL/IifyaGGuVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mJwPpFAA;
-	arc=none smtp.remote-ip=95.215.58.215
-Received: from mta1.migadu.com (out-215.mta1.migadu.com [95.215.58.215])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=G9EFdNrJ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zlBA45Xp;
+	arc=none smtp.remote-ip=202.12.124.157
+Received: from fhigh-b6-smtp.messagingengine.com (fhigh-b6-smtp.messagingengine.com [202.12.124.157])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79614606A32E
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 08:48:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79614606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2995E606A329
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 08:49:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2995E606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mJwPpFAA
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=MNqlkzh3Zg46Aro6euMG0qXahMTtsbvj4HRmCaCRweY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797151728; v=1; x=1797756528;
- b=mJwPpFAAgwFvcfbti1Y41g1ANIfsuw87vopGa0aYFQVCPsO8uPyCbSnYYI02nmWVutiJwK5a
- pI1SuHowCyXFSvrNkXJzNhnnCzJg2pe4v+/ZxxPnmyAFSqgBUzyubQxY6NTifFnMy1r/G4knlzg
- kZ746njMrrJAZv0jRGwMCdEs=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a79af331fe6a0ca8;
-	Sun, 13 Dec 2026 08:48:48 +0000
-X-Mizu-Trace-ID: a79af331fe6a0ca8
-X-Migadu-Flow: FLOW_OUT
-From: George Guo <dongtai.guo@linux.dev>
-To: chenhuacai@kernel.org,
-	yangtiezhu@loongson.cn
-Cc: hengqi.chen@gmail.com,
-	guodongtai@kylinos.cn,
-	bpf@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] LoongArch: BPF: Fit the return value of a prog to the return type
-Date: Sun, 13 Dec 2026 00:48:28 -0800
-Message-ID: <20261213084828.176663-1-dongtai.guo@linux.dev>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=G9EFdNrJ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zlBA45Xp
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id ABB5D7A01D4
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 03:49:41 -0500 (EST)
+Received: from phl-frontend-01 ([10.202.2.160])
+  by phl-compute-06.internal (MEProxy); Sun, 13 Dec 2026 03:49:41 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797151781;
+	 x=1797238181; bh=+AH4OtSbzhZ8gUm9IC/2rXQR/Uy5M1TaoPntlnLJfS0=; b=
+	G9EFdNrJtoTNmzJzJy7YZmO1H4Cf84KBnjTnujb1wLvKm5KuO9SgxTfvib3ozQEA
+	Dj7SXIHAfE6Y8GMMNlvyTOtSmiteKsRQ2Ux20Z85wYUIHLy6H7OC/wm+602cdz0J
+	fe+39VP42UB/T9PF52nhtP9Z+Jex6oHRY1pcOszukuZqKPLfgnIE0o4dNoVSC/AX
+	C+TADmZ7RS0gTtmpP1buutOT8Ims3esyEt7zo61BQBipvsQZ5AvfDYfPCdEUwHCr
+	ST9pxpgLtirk1ysO006pSE0gdG6ogoRVcmjPYFhwf4wG6IP8gWPe43SbB+TLdClS
+	maqnXuKVOSi82mM+5Yzs0g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797151781; x=
+	1797238181; bh=+AH4OtSbzhZ8gUm9IC/2rXQR/Uy5M1TaoPntlnLJfS0=; b=z
+	lBA45Xpf/QMqAwhwu/RwvhLcw1k2jh+4MKFzbNaJe8uDH9Yj0rzBowdja2Os78UT
+	HTVoJ4ixvql8FqxvL/ERhFGedpqJ6EPWewI4nov6wv3uHv7i94Opsas4fl8qCos7
+	tBb10XqDs9ZI0vt8P5aoGz6XJkwRKi9oaK1yc+nziMmqntt/OU1NRT6hMJNdg1Y9
+	NN+RDKFXzA9CD1ZN+kYF0q3OiLjnFoQbTBnkoSxK3cbugSH5iA2h54kO5NY5GF73
+	V1PBBzN2ujkEAnTX4H1HGyXAmMriN8/WbM+VPKlKtbrwi2ZHzCElQNLT6A6OEIT0
+	r2Ymx6Pl1pT3QpmH0n29A==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797151781; d=pobox.com;
+	mf=PGJhcnJ5bkBwb2JveC5jb20+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:EvmU+bcFRocxmAlmJbbzX9vD4GQTNwxOhZbGDyjROK5Ds5Z
+	9L/BcBKayPUuCP1qD0CBFFP9tfpbww+1oU7sSGvihP6ecm5fbWKl2k8AsLyIP1z+
+	9Tj0nooWcTMQicUkb7QTKG8sMReLbORkrjtRi5fTITE8/EGaNu7sohMams20+fo+
+	svbRQYL+McqPAC+d46509PxXZcbL2dVQXyxnGEZLvIjL7tXsnTTEW9y21jh0V0FR
+	GdtPkwVX6UTSZYCtDxdXZLhgSQNyNGavMSJfsu5nQW+ZYNSsf/NVJ+huvw0MjF8J
+	dQCaM6GtphugI2UPVsWBxFnbIN9+ZEuF4xDKXdQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:DwkmCwMGZwRxEZKfaF80gi7s14hb2dVNEM6vOhudw6M=:cRvTk5Dw6bI/aKsAxj3Bp+0QkkW+blmv8jnbRw8qqyQ=;
+X-ME-Sender: <xms:JFwea5v4F1lBAlyBH2hLknJt70wyGZdow454QxJu61_ZxAt7HjmeRg>
+    <xme:JFwea-Vqd-3PXFd7E1xcyZNqLt_YFkO5KJt5vgABFRFy47ty62chGam4rafSAz11N
+    9Tv30HmEWIFbZIjHagQReqgoPujR5ZsezH-g1tvp1awSuMEXL8Qo_U_>
+X-ME-Received: <xmr:JFwea4QoEpCz5WFF4zcQTL1trr18QV68eukrLP2FjfjVnK7w8kXzkabEgPw4NQKSdHiTszLf-9jFEn--JWOiXhHQN38ItetU>
+X-ME-Proxy-Cause: dmFkZTEZpTpuY6cGrOIyhUGUsYU46REmuwzddEFU+TCMiimOGa0ynGg4S1gPzqH1kvAb2c
+    eE8gc5cCyklmk6I5Rv9FgZ8AKQSjOShaxwmfAZ3GLhcFXrq6D6oHxVD6H7GfIxgkGJ0kzz
+    mKIxJtrC+l2+p8ui3EXPFyPFQTmUJiEqilHvnqcPLYcrCtWz2JOcLy3nFg6y14BGHbI1My
+    eZeoaNffqKR7zgZsFO6+AP1QlyEes+kpMDscjCaZfCcaTlqov4HZjQyk7UfxuLVmGbx55t
+    u9CqTE7jd6lpyXqKrbh4RKdcgcP5g/WI9d/YxabBd5M3wVQva0P6Hns5qiuATflPAFOlpP
+    1acX2wLdNS0j63ttS2JywJ8YtxAy8a0D5nGr0ZQtQ5XUr+L/EGh9pJEkFngaxoew+pvpQ1
+    MoKeM2Xhf0WHiR2lQh3Rot6pJwnp6OMeF/ZX8AJr/cmftCEV7kUAbwSgMb9ltk20kXcym1
+    9XXqOVhbyghnbvqqqnPe8GVe3q2Mg8fmOqOyYJey7nT44exiDl7ZIMo34mIIw3ntSTLkLY
+    EK+0zasHCFvko7xv1raL6tG6RXNIv3DBZDHCA8REaLnnicWrSy1DokM9yCiwUjZcIbqavN
+    3wvTQUHexW82Zu5FovCAYeer8NqMM8Lix8k7ArruRvih6S7xf8ndYVfIxU1g
+X-ME-Proxy: <xmx:JFwea0LCRM2ZFvn95qgI5S1bliwhq_f5QlBqMKZh8swQpE2gcuQgVQ>
+    <xmx:JFweax27EflTWj7wTioix99vR2sl0q7NQmdBELoBb0CHmNgrDCT81g>
+    <xmx:JFwea_JPwF9xGVbCOasevaqI5VhE0853UL_KmfgPBlhBlD1zAKvfdw>
+    <xmx:JFwea5mXlyXDr5YscFzlBz6oCohvH7hiVW5yu0CvwY7iLLq4YU4SLA>
+    <xmx:JVwea0Ce4Pb8W22xg1jm7algCRbEvRkTdgKIPqKvd_gkfN5VQ-Xz47aW>
+Feedback-ID: i6289494f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 13 Dec 2026 03:49:38 -0500 (EST)
+Message-ID: <1f5090b2-05b2-4717-979e-be654b16045c@pobox.com>
+Date: Sun, 13 Dec 2026 00:49:36 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,185 +119,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.18 000/583] 6.18.68-rc2 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261211105211.123655142@linuxfoundation.org>
+Content-Language: en-US
+From: "Barry K. Nathan" <barryn@pobox.com>
+In-Reply-To: <20261211105211.123655142@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: George Guo <guodongtai@kylinos.cn>
+On 12/11/26 3:06 AM, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.18.68 release.
+> There are 583 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+> 
+> Responses should be made by Sun, 13 Dec 2026 10:51:03 +0000.
+> Anything received after that time might be too late.
+> 
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.18.68-rc2.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.18.y
+> and the diffstat can be found below.
+> 
+> thanks,
+> 
+> greg k-h
 
-Enabling the BPF selftest modify_return_width on LoongArch exposes
-failures in the bool return cases:
+I tested 6.18.67 + stable-queue as of commit
+9b23eebc5a2dcc7b14acaec93002e5f32512064f ("Fixes for all trees"),
+the latest as of this writing. This includes the changes that
+have been made (so far) post-rc2.
 
-    $ sudo ./test_progs -t modify_return
-    #282     modify_return:OK
-    ...
-    serial_test_modify_return_width:FAIL:bool_ret unexpected bool_ret: actual 256 != expected 0
-    ...
-    serial_test_modify_return_width:FAIL:bool_ret unexpected bool_ret: actual 2 != expected 1
-    ...
-    serial_test_modify_return_width:FAIL:bool_ret unexpected bool_ret: actual -22 != expected 1
-    ...
-    #283     modify_return_width:FAIL
-    ...
-    Summary: 1/0 PASSED, 0 SKIPPED, 1/0 FAILED
+Tested on my Lenovo ThinkPad T14 Gen 1 and an arm64 virtual machine.
+Working well, no regressions observed.
 
-The BPF prog epilogue sign-extends the low 32 bits of BPF R0 (a5)
-into a0. The trampoline saves both registers without adjusting
-their values to the actual return type. This is correct for an int
-return type, but not for bool, char or short.
+Tested-by: Barry K. Nathan <barryn@pobox.com>
 
-The LoongArch ELF psABI requires char and short return values to be
-sign- or zero-extended from bit 7 or bit 15, respectively, according
-to their signedness, and bool return values to be either 0 or 1.
-
-An fmod_ret prog returning 0x100 for a function with a bool return
-type causes the trampoline to skip the original function even
-though the low 8 bits are zero. Similarly, a prog returning 2 or
--EINVAL passes a value other than 0 or 1 to the caller.
-
-The struct_ops path has a similar problem: sign_extend() merely
-copies a5 to a0 for unsigned char, unsigned short and bool,
-leaving the upper bits unchanged.
-
-Commit 664fde3a58f0 ("bpf, x86, arm64: Fit the return value of a prog
-to the return type") addressed the same issue on x86 and arm64.
-
-Fix this on LoongArch by adding emit_narrow_ret() to normalize narrow
-return values in both a5 and a0 before saving them in the trampoline.
-For bool, truncate the return value to eight bits before converting
-it to 0 or 1.
-
-With this patch, both selftests pass on LoongArch:
-
-    $ sudo ./test_progs -t modify_return
-    #282     modify_return:OK
-    #283     modify_return_width:OK
-    Summary: 2/0 PASSED, 0 SKIPPED, 0/0 FAILED
-
-Fixes: f9b6b41f0cf3 ("LoongArch: BPF: Add basic bpf trampoline support")
-Fixes: 8b51b11b3d81 ("LoongArch: BPF: Sign-extend struct ops return values properly")
-Signed-off-by: George Guo <guodongtai@kylinos.cn>
----
-Tested on a Loongson-3C6000 under KVM, with 7.4-rc6 and the following
-two commits backported from bpf-next:
-
-    664fde3a58f0 ("bpf, x86, arm64: Fit the return value of a prog to the return type")
-    7af0b756a8ef ("selftests/bpf: Test the width of the value of an fmod_ret program")
-
-Other trampoline and struct_ops selftests, including fentry_test,
-fexit_test, get_func_args_test, trampoline_count, bpf_tcp_ca,
-dummy_st_ops and struct_ops_*, also pass.
-
-The modify_return_width selftest is enabled on LoongArch by a
-separate patch targeting bpf-next.
-
- arch/loongarch/net/bpf_jit.c | 50 ++++++++++++++++++++++++++++++++----
- 1 file changed, 45 insertions(+), 5 deletions(-)
-
-diff --git a/arch/loongarch/net/bpf_jit.c b/arch/loongarch/net/bpf_jit.c
-index 15af1abb5cb6..79c118b5d9a4 100644
---- a/arch/loongarch/net/bpf_jit.c
-+++ b/arch/loongarch/net/bpf_jit.c
-@@ -1765,7 +1765,44 @@ static void restore_stk_args(struct jit_ctx *ctx, int nr_stk_args, int args_off,
- 	}
- }
- 
-+/*
-+ * The epilogue of a prog sign-extends a5 from bit 31 into a0. For a bool,
-+ * char or short return type, extend a5 and a0 from bit 7 or bit 15 as the
-+ * ABI says, and make a bool 0 or 1
-+ */
-+static void emit_narrow_ret(struct jit_ctx *ctx, const struct btf_func_model *m)
-+{
-+	enum loongarch_gpr r0 = regmap[BPF_REG_0];
-+
-+	switch (m->ret_size) {
-+	case 1:
-+		if (m->ret_flags & BTF_FMODEL_SIGNED_ARG) {
-+			emit_insn(ctx, extwb, r0, r0);
-+		} else {
-+			emit_insn(ctx, andi, r0, r0, 0xff);
-+			if (m->ret_flags & BTF_FMODEL_BOOL_RET) {
-+				/* the caller may assume that a bool is 0 or 1 */
-+				emit_insn(ctx, sltui, r0, r0, 1);
-+				emit_insn(ctx, xori, r0, r0, 1);
-+			}
-+		}
-+		break;
-+	case 2:
-+		if (m->ret_flags & BTF_FMODEL_SIGNED_ARG)
-+			emit_insn(ctx, extwh, r0, r0);
-+		else
-+			emit_insn(ctx, bstrpickd, r0, r0, 15, 0);
-+		break;
-+	default:
-+		/* keep a0 as the epilogue set it */
-+		return;
-+	}
-+
-+	move_reg(ctx, LOONGARCH_GPR_A0, r0);
-+}
-+
- static int invoke_bpf_prog(struct jit_ctx *ctx, struct bpf_tramp_image *im,
-+			   const struct btf_func_model *m,
- 			   struct bpf_tramp_node *n, int args_off, int retval_off,
- 			   int run_ctx_off, bool save_ret)
- {
-@@ -1812,6 +1849,7 @@ static int invoke_bpf_prog(struct jit_ctx *ctx, struct bpf_tramp_image *im,
- 		return ret;
- 
- 	if (save_ret) {
-+		emit_narrow_ret(ctx, m);
- 		emit_insn(ctx, std, LOONGARCH_GPR_A0, LOONGARCH_GPR_FP, -retval_off);
- 		emit_insn(ctx, std, regmap[BPF_REG_0], LOONGARCH_GPR_FP, -(retval_off - 8));
- 	}
-@@ -1837,6 +1875,7 @@ static int invoke_bpf_prog(struct jit_ctx *ctx, struct bpf_tramp_image *im,
- }
- 
- static int invoke_bpf(struct jit_ctx *ctx, struct bpf_tramp_image *im,
-+		      const struct btf_func_model *m,
- 		      struct bpf_tramp_nodes *tn, int args_off, int retval_off,
- 		      int run_ctx_off, int func_meta_off, bool save_ret,
- 		      u64 func_meta, int cookie_off)
-@@ -1852,7 +1891,7 @@ static int invoke_bpf(struct jit_ctx *ctx, struct bpf_tramp_image *im,
- 			emit_store_stack_imm64(ctx, LOONGARCH_GPR_T1, -func_meta_off, meta);
- 			cur_cookie--;
- 		}
--		err = invoke_bpf_prog(ctx, im, tn->nodes[i], args_off, retval_off,
-+		err = invoke_bpf_prog(ctx, im, m, tn->nodes[i], args_off, retval_off,
- 				      run_ctx_off, save_ret);
- 		if (err)
- 			return err;
-@@ -2096,8 +2135,9 @@ static int __arch_prepare_bpf_trampoline(struct jit_ctx *ctx, struct bpf_tramp_i
- 	}
- 
- 	if (fentry->nr_nodes) {
--		ret = invoke_bpf(ctx, im, fentry, args_off, retval_off, run_ctx_off, func_meta_off,
--				 flags & BPF_TRAMP_F_RET_FENTRY_RET, func_meta, cookie_off);
-+		ret = invoke_bpf(ctx, im, m, fentry, args_off, retval_off, run_ctx_off,
-+				 func_meta_off, flags & BPF_TRAMP_F_RET_FENTRY_RET,
-+				 func_meta, cookie_off);
- 		if (ret)
- 			return ret;
- 	}
-@@ -2108,7 +2148,7 @@ static int __arch_prepare_bpf_trampoline(struct jit_ctx *ctx, struct bpf_tramp_i
- 
- 		emit_insn(ctx, std, LOONGARCH_GPR_ZERO, LOONGARCH_GPR_FP, -retval_off);
- 		for (i = 0; i < fmod_ret->nr_nodes; i++) {
--			ret = invoke_bpf_prog(ctx, im, fmod_ret->nodes[i],
-+			ret = invoke_bpf_prog(ctx, im, m, fmod_ret->nodes[i],
- 					      args_off, retval_off, run_ctx_off, true);
- 			if (ret)
- 				goto out;
-@@ -2144,7 +2184,7 @@ static int __arch_prepare_bpf_trampoline(struct jit_ctx *ctx, struct bpf_tramp_i
- 		emit_store_stack_imm64(ctx, LOONGARCH_GPR_T1, -func_meta_off, func_meta);
- 
- 	if (fexit->nr_nodes) {
--		ret = invoke_bpf(ctx, im, fexit, args_off, retval_off, run_ctx_off,
-+		ret = invoke_bpf(ctx, im, m, fexit, args_off, retval_off, run_ctx_off,
- 				 func_meta_off, false, func_meta, cookie_off);
- 		if (ret)
- 			goto out;
-
-base-commit: a1cee05b9e57ac871fbc20ff7dfc093b22b9923f
 -- 
-2.53.0
-
+-Barry K. Nathan  <barryn@pobox.com>
