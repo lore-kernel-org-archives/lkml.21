@@ -1,78 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797177769;
-	b=DhXiTBCnHkHqm2vsQOsB0g33GpRhuh5V3OYKhOm9XTx5ykktWIizoQqqZqyI05L0DJe2
-	 WRV/vnq++T9hqX3Vdc6ukT0WQ73ZOFlMsEbukHf8l7D+W/tbE/n9KVyWIPl6sx0lAb8MM
-	 O/lU5o0MSDYBjA1EnfcSLBjh7+2jZapnvWTnTLu2h371gxXzc2Wj7K65e2Ccx6rlq4TZL
-	 O1+yf3eiInHe8DEhnavZvdOwI+QoNFNHeUdC3cFPHIQLiYrIAwd9T+/6ZPQ369OaA2GTs
-	 HZIx7i5Ee+t6IjhiUhH8WbdM7hfn1HEkHZg+/WEAYzbVu+oRkdszAhkFmx2dCq/GVAw==
+	t=1797177780;
+	b=ieXzg3NdxvAC5qoeif4acqo/BFITovCSmIeB55Eh0E5rY1/oarICkEg9lOAa9tRUI4r6
+	 GWT/9ZyMhixfp30/Y/EJF7WQQvn+YaJsgwg7T1JgDfo4Hw8f/kuPmLUHAqG1Zkbk/wZtE
+	 NqTvsxeBN2i3lTCUCw7PWDAkV05QLlxeBUlMDLKUF5eUsynBjaeZqf7Bee3mk4d8kFAGp
+	 3KUM0u/K/O2wwysKl3GJFnPzcbkJT2vmMFCf1jzosqpiPT6MCXNLt1OD1vzcsImwn/set
+	 PWt0YLvGOkKhW/4iMGCMyl2D4u/Jt0lnevnU4U/Y6PTzOpqi7i/zT8QXVtq4oGXt1Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797177769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797177780;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=gfATR3MqLu7ZXh8bt3WYd1lAQ2v2uHard7lDZiToz/4=;
-	b=x1xJPdcYQwwNThCVfY4q8CRrI3r+i/t+IE0pFbR61nFWl6M3fddNjwWOvfBNkRvqeGdP
-	 IUDClYKV4lLwamr+dBK5qhCQF/be0AJT1SJDGhpxIwypatVgmp/PzpzMRKNb/YJtPBUl0
-	 cGYgcQbaoeFuw98YLYYS7RG0FG8b601XpoNZEPfYpmqGVyrNDDa91OXTybyIPvblpMqie
-	 jjiiiS0WkZn9w4R1H8FpYY12tEifkO17P/vCbCyly2AQZkGOA2f9IKJbWk2D/+ZRoVeZU
-	 VYTneJHtvSRTYeqNGyQUvblzhUUNyyymM/AITIOtn2KZ/AmCUKGHP/N/RQM54+LE1Zg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=qr1Tdfo54aY0WVDOvD4kz4R2LYO1+aLddOB3UreOXkU=;
+	b=304+XBmhjnR1f0jsxuRfkc6pkFPGzBBIGtuUAsttn1sUFx49wnQ9SlYMgMlwx2FSu7rM
+	 PJgBtdSLWDLhlEoyKC0yZromAjVa9ojeb8rgXxEIpe5hN+6vSfCGh5ILBp4kENHnIvpow
+	 AkvCTL/0o2xxBIdLFWd67tC8caKLk17J0pea465M1B930Nr0LStMVDwcjGMNbr4p6VJfV
+	 oSvEUfpOyqU3kJhIrT+g+6L6I3CjfDH0fZKJNVoBn06UWqE9o3mhQkDcU77a4b629rfG+
+	 6EKzcUOT5tSAmEbo2HQ5UtUNDjaZEQDprWIPjLHR68rzgF6EiKvs4TXKQMiYvEK+5Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hr2bifXC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j2EOF0tA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 050FD606A327;
-	Sun, 13 Dec 2026 16:02:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1FAA606A32E;
+	Sun, 13 Dec 2026 16:03:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hr2bifXC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 827511F01562;
-	Sun, 13 Dec 2026 16:02:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j2EOF0tA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0CC81F00936;
+	Sun, 13 Dec 2026 16:02:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797177768;
-	bh=gfATR3MqLu7ZXh8bt3WYd1lAQ2v2uHard7lDZiToz/4=;
-	h=From:To:Cc:Subject:Date;
-	b=hr2bifXCyLIlHqcvmBi8/1G+zKu6b2/f+1lL4T5vgDvfguWAibj8POduMj68FgxaO
-	 k3hazK/U04mNSXks5yrVtzM15i33pIxCKi1mJ7A12O/xLzgvH1xcJ7q9Zi3Vg9bNGc
-	 1/IXICmg9lIps9lv/9YbxJA2Sjsbufi5Jobv0tCti5uOfeweYPrH6cchPM2A0eszTX
-	 wxHyr08fG51K5Ow8XoolHy/7D9ppzlNnF5pp64f620ZhJLA0aPo5bK5LRVoiPvPULy
-	 kCCc+uONzM9EQ/ysJ7fsgj2H32at3TEeDPQS3C2aWKPlQRzCUyHqQHkEdAwYhG5xs8
-	 cnvg2VjeRMbYA==
+	s=k20260515; t=1797177780;
+	bh=qr1Tdfo54aY0WVDOvD4kz4R2LYO1+aLddOB3UreOXkU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=j2EOF0tAiLGQ2l6Zc8nXCJc7sJwc+zs8jSOx2gwkStiq1o58wdS0NPjITcz0wIqsI
+	 6wKCEp7KqOzJcPnOJmUdCgDWfVXhQbY7tz/rDLpsdepxXAqPK/c66HffxPA4ll4bwY
+	 MoJVtejOemboX3BT4r9LGlmQJlDhjcFeYH/Ubg6ja5dWLN+39zzsQGwTOXJKwu/9IK
+	 mZrooL7w612lbojUdXEHSvZ0HON0ZQcDR1Mfg6pQ0TT7X9Bd+J9ihEqQJ61HT66uPt
+	 pOhEJf8IEQTP50GWVORpYXuoa9HXxD4TgGtwzWwssmkXFDQF3zLRv8YL5u+Ka7XZw1
+	 5+6tcqgg9Lwlg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	linux-riscv@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	Anup Patel <anup@brainfault.org>,
-	Anup Vishwakarma <anup.vishwakarma@oss.qualcomm.com>,
-	Beleswar Padhi <b-padhi@ti.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Huang Yiwei <quic_hyiwei@quicinc.com>,
-	Jassi Brar <jassisinghbrar@gmail.com>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Kumar Gutta <vnkgutta@codeaurora.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-sunxi@lists.linux.dev,
 	Manivannan Sadhasivam <mani@kernel.org>,
-	Nishanth Menon <nm@ti.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Raghavendra Rao Ananta <rananta@codeaurora.org>,
-	Rahul Pathak <rahul@summations.net>,
-	Rob Rice <rob.rice@broadcom.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Thierry Reding <treding@nvidia.com>
-Subject: [PATCH v3 0/9] mailbox: Fix locking, lifetime, refcount, and bounds bugs
-Date: Sun, 13 Dec 2026 16:01:10 +0000
-Message-ID: <20261213160241.3094679-1-lee@kernel.org>
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Anup Vishwakarma <anup.vishwakarma@oss.qualcomm.com>,
+	Kumar Gutta <vnkgutta@codeaurora.org>,
+	Huang Yiwei <quic_hyiwei@quicinc.com>,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: [PATCH v3 1/9] mailbox: qcom-ipcc: Skip of_node_put() on phandle parse failure
+Date: Sun, 13 Dec 2026 16:01:11 +0000
+Message-ID: <20261213160241.3094679-2-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261213160241.3094679-1-lee@kernel.org>
+References: <20261213160241.3094679-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,86 +65,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+qcom_ipcc_setup_mbox() declares curr_ph on the stack without
+initialising it and unconditionally calls of_node_put(curr_ph.np)
+immediately after of_parse_phandle_with_args(), before checking whether
+the call succeeded.  If of_parse_phandle_with_args() fails on the first
+iteration, of_node_put() dereferences an uninitialised stack pointer;
+on subsequent iterations it drops the reference to the previous node a
+second time.
 
-This series addresses nine Critical and High severity reports across
-mailbox drivers, rebased onto linux-next.  The fixes cover OF node
-refcount cleanup and devm IRQ domain lifetime in qcom-ipcc, unsigned
-channel indexing and queue error propagation in ti-msgmgr, shared-memory
-bounds validation in riscv-sbi-mpxy, controller unregister ordering in
-bcm-pdc, devm clock/controller lifecycle and shutdown IRQ synchronisation
-in sun6i-msgbox, and pre-registration channel initialisation in
-arm_mhu_db.
+Skip the remainder of the loop iteration when
+of_parse_phandle_with_args() returns an error, and only release
+curr_ph.np on success.
+
+Fixes: e9d50e4b4d04 ("mailbox: qcom-ipcc: Dynamic alloc for channel arrangement")
+Closes: https://sashiko.dev/#/bug/linux-2052db5b-c6e1-4da3-aab4-7612dc67c78b
+Cc: stable@vger.kernel.org
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
 v2 => v3:
- - Rebase onto latest linux-next
- - sun6i-msgbox (patch 6): switch to devm_clk_get_enabled() and
-   devm_mbox_controller_register() and drop sun6i_msgbox_remove() per
-   Chen-Yu Tsai; drop v1 Reviewed-by following rework
- - sun6i-msgbox (patch 7): add a comment above the LOCAL_IRQ_EN_REG
-   readback explaining the posted MMIO write flush before
-   synchronize_irq() per Paul Kocialkowski
+ - Rebase onto latest linux-next (no functional change)
 
-v1 => v2:
- - Rebase onto latest linux-next
- - Fold Reviewed-by tags
- - sun6i-msgbox: flush posted MMIO write before synchronize_irq()
- - bcm-pdc, qcom-ipcc, ti-msgmgr: minor clean-ups from v1 review
+ drivers/mailbox/qcom-ipcc.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Cc: Albert Ou <aou@eecs.berkeley.edu>
-Cc: Alexandre Ghiti <alex@ghiti.fr>
-Cc: Anup Patel <anup@brainfault.org>
-Cc: Anup Vishwakarma <anup.vishwakarma@oss.qualcomm.com>
-Cc: Beleswar Padhi <b-padhi@ti.com>
-Cc: Bjorn Andersson <andersson@kernel.org>
-Cc: Chen-Yu Tsai <wens@kernel.org>
-Cc: Huang Yiwei <quic_hyiwei@quicinc.com>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>
-Cc: Jernej Skrabec <jernej.skrabec@gmail.com>
-Cc: Kees Cook <kees+treewide@kernel.org>
-Cc: Kumar Gutta <vnkgutta@codeaurora.org>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-arm-msm@vger.kernel.org
-Cc: linux-riscv@lists.infradead.org
-Cc: linux-sunxi@lists.linux.dev
-Cc: Manivannan Sadhasivam <mani@kernel.org>
-Cc: Nishanth Menon <nm@ti.com>
-Cc: Palmer Dabbelt <palmer@dabbelt.com>
-Cc: Paul Walmsley <pjw@kernel.org>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Raghavendra Rao Ananta <rananta@codeaurora.org>
-Cc: Rahul Pathak <rahul@summations.net>
-Cc: Rob Rice <rob.rice@broadcom.com>
-Cc: Samuel Holland <samuel@sholland.org>
-Cc: Sudeep Holla <sudeep.holla@kernel.org>
-Cc: Thierry Reding <treding@nvidia.com>
-
-Lee Jones (9):
-  mailbox: qcom-ipcc: Skip of_node_put() on phandle parse failure
-  mailbox: ti-msgmgr: Use unsigned IDs in ti_msgmgr_of_xlate()
-  mailbox: riscv-sbi-mpxy: Validate shmem bounds in message send helpers
-  mailbox: bcm-pdc: Unregister mailbox controller before destroying DMA
-    pools
-  mailbox: qcom-ipcc: Remove IRQ domain via devm to avoid ISR
-    use-after-free
-  mailbox: sun6i-msgbox: Use devm for clock and controller registration
-  mailbox: sun6i-msgbox: Synchronise IRQ during channel shutdown
-  mailbox: arm_mhu_db: Initialise channel registers before controller
-    registration
-  mailbox: ti-msgmgr: Return -EIO on queue error in
-    ti_msgmgr_send_data()
-
- drivers/mailbox/arm_mhu_db.c          | 19 ++++---
- drivers/mailbox/bcm-pdc-mailbox.c     |  4 +-
- drivers/mailbox/qcom-ipcc.c           | 33 ++++++------
- drivers/mailbox/riscv-sbi-mpxy-mbox.c | 10 +++-
- drivers/mailbox/sun6i-msgbox.c        | 73 +++++++++++----------------
- drivers/mailbox/ti-msgmgr.c           |  8 +--
- 6 files changed, 73 insertions(+), 74 deletions(-)
-
+diff --git a/drivers/mailbox/qcom-ipcc.c b/drivers/mailbox/qcom-ipcc.c
+index d986d4500026..34c7eaa3a192 100644
+--- a/drivers/mailbox/qcom-ipcc.c
++++ b/drivers/mailbox/qcom-ipcc.c
+@@ -239,9 +239,12 @@ static int qcom_ipcc_setup_mbox(struct qcom_ipcc *ipcc,
+ 		for (j = 0; j < i; j++) {
+ 			ret = of_parse_phandle_with_args(client_dn, "mboxes",
+ 						"#mbox-cells", j, &curr_ph);
+-			of_node_put(curr_ph.np);
+-			if (!ret && curr_ph.np == controller_dn)
++			if (ret)
++				continue;
++
++			if (curr_ph.np == controller_dn)
+ 				ipcc->num_chans++;
++			of_node_put(curr_ph.np);
+ 		}
+ 	}
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
