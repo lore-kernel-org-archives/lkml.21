@@ -1,115 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.105.34.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168631;
-	b=LdBkrT4i/wwRzzSFkYTKESPY8Bf9QStrSawtS0t/meOJ5uIN7G+qziMc9GNNQhyjUCbc
-	 M3ov+xb0WAQCuTMzTjtyiUxSB4ACgY+sRpY14f3HfB4eE0HHN4CwJuxC3Xs3cAre/Ttia
-	 gA/Dc3LyPpPiZYsND8uSKmKQUW/D1GCz1hgtw286MCE5PR+zBiQBqGWbaOa7piJCOehU8
-	 /28Xl7rtkMKuQ0GfyLHcrTVHuyfTBtkwB4xMcLxrZM5qjCWuW/EcYNqaW5VPjgNxoCKzL
-	 4BGvknWrHEa909uogo4P3Ntn080fIQQ5qtbEaikd5NGgwGwoDPtPVs3+64/G0uNo7iA==
+	t=1797168644;
+	b=WSPYMVXpv2LGzwk16rR+HY7LeP9ykaPVBZtibD6JgSmXBJ035mnPRPRtk5ZetMTo5oc3
+	 ifGoqSjVnO29+LWqi7nu/5qEQbpLTCgujQ4JQhfCHI7UPo3Rbep3m9YHxV2wSvPsQ9N7F
+	 jQDrZ0qFzTeMEWY+Kz827KpN5cY0O4FpAFfKQybvWTZY73hTaOni57lsmg+iiXDLDo/HD
+	 wk5xv8ZqrN/X5VUcMpKRqXJIIbQE5BxDe8oPhw50FW77GhIAglAyLz7T3EWo+FTYnRu2q
+	 xKgW7FI8HxSbdDPz0Bmh7uCTTmQuShVbauwyQkAf21s2+M9oRwpvjrZtTqe02mlC1SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168631;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MQuW2eG2GRFRSnHBWRJbZOvY/+cxsKPzYCUPKalGTMk=;
-	b=lIUDI7ijvGMP4D2f0NUZXuSGSsilVKAUv5hWtd6tPbZ+aqlmCACXJAGuIEVb0/jjh0q3
-	 1Zj6wggW7Tq/BY9BFh3dBt7pgK3Rlae8gqCAmNw2EA9cxIH/yVl7SSYL/fm7NSPJke6su
-	 AvwiuIq3bQ+Pg31kcSUux7CZlp8o6/93dYE6A5XMgzxrluAFtbdc9JuglT1mY1le3QBna
-	 ucSMEgRD6B3XQGFhTwF9sIDOVLWViKNjj6cAcWVpAH8FbTvsWD9vyq68lqKaQlSaB8G3r
-	 WaovNmqqQQvVjniOI6RL5GIgZbc4D95ugdrfMeIGzWxlg8kJ7jW9EOFM2vS0TVfNPnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797168644;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:From:
+	 Subject:To:CC:References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 DKIM-Signature:x-ovh-tracer-id:X-VR-SPAMSTATE:X-VR-SPAMSCORE:
+	 X-VR-SPAMCAUSE;
+	bh=LN9wV4b9wocmZ7+rp17yW1CoUmrpfuLMWHxFHVY4deA=;
+	b=lkiCsa05RYseFbjpjMhHauR8bF3uMW3js8yDPaEdKQ1MaczSJoSnTaBOjm5kmQedyT4Y
+	 ISBkNz4Zy1HuP/jTb6SRE+UBTR+U/XXL5A/D6G/IL/2JybkNUu1QIdInsD+/VCzPguIkC
+	 6u9//erKbDWQhEc7EB2kZLGhQVL/Hi5WtlLzeFFFevL19L6zhjZG8q999J3tMh3xPrlOD
+	 aoyi9tlfgbuaJcWY12oOMSm3BnjAT4xUqWGNeCRHtF64hrCyh11Kgw8UjspeA5ANYBuHF
+	 qQuYVduCe8eyK04SwhxJ6zJcolur9fz+wf1t5iP5dYNnX6KOUHalyxWkXfPupjHFT2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=iJNynGnY;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Ki0GOPhG;
-	arc=none smtp.remote-ip=202.12.124.144
-Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
+	dmarc=pass header.from=aliel.fr;
+	spf=pass smtp.mailfrom=aliel.fr;
+	dkim=fail reason="signature verification failed" header.d=aliel.fr header.i=@aliel.fr header.a=rsa-sha256 header.s=ovhex24454-selector1 header.b=gx7eZDEG;
+	arc=none smtp.remote-ip=46.105.34.232
+Received: from 5.mo546.mail-out.ovh.net (5.mo546.mail-out.ovh.net [46.105.34.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D088E606A329
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:30:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D088E606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B68606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:30:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9B68606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aliel.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aliel.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=iJNynGnY;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Ki0GOPhG
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfout.stl.internal (Postfix) with ESMTP id 3F3731D00218
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 08:30:30 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-06.internal (MEProxy); Sun, 13 Dec 2026 08:30:30 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797168629;
-	 x=1797255029; bh=MQuW2eG2GRFRSnHBWRJbZOvY/+cxsKPzYCUPKalGTMk=; b=
-	iJNynGnYkYiNav4GVO9UfEzwBEDuisiSttlW0EunmLvXeDATDwzu4CV9fD/sJ58n
-	BWZJpnxBegDueGeCkYNVN7mUv5PFI1amQER0eEtp80h/MyMTvYsFUzfvh+rfpo9S
-	BENjnqJogPFKGUTqGRPhHNS0LbzSK9XjwvdHsg6cY6AGvot72ZTB/smRINm8MNEC
-	GxT5rk1uLiglazEpCpsfkCbJR2kObwM22nZgEpU5wkgvL0uCoYdVmZD37fKTXSKc
-	drsbX2wocBCSxupuqN70Rz4Klm123nEPA0UH+BZty+QboG/rkjA+ArVlagrwbnSO
-	5y47YBXe/5zG7kN8fuk6Wg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797168629; x=
-	1797255029; bh=MQuW2eG2GRFRSnHBWRJbZOvY/+cxsKPzYCUPKalGTMk=; b=K
-	i0GOPhGdhXn1tpGnFpiphZ7Zr/khWmd2xjgsTfgLKH/ZBD+G7AtkNksKNjQ/Gb+5
-	fdZKUDk8EhfGNW+NcELZxNKAQPIrmKgPdERF/EVupX47FNdk5kui4hfZY3XLwG4f
-	Z0fwmQUGW9g3oc7UW0Voo8wSOOv7dsXgvZNCZI3OhY8QRfQQroriWrQOfJms4B+k
-	0RSz/IvkcZM6iSH5FUmzH0Lx8imsi0B6IzBQhoAdSrrI9rjJC4nuqgKAMsmBCXct
-	4fyg0zWdyz5lmve7cOzgUPvH7YtTi8Sv9Me8x7yIuKq6ujBP9drG0frg9VWpSYsq
-	koAdRVOMzdQt9TkoFVeLg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797168629; d=pobox.com;
-	mf=PGJhcnJ5bkBwb2JveC5jb20+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:HUbNQK7z8O5miJGZYS5Li4hcBqeSEqq07iNbsDGbVVYxiJy
-	Dch/TLaoLMIbmnhBadigSYREmcB8PS7xS9HLJll29y+py8CpsKUcsQoSPN75NckV
-	01n3kZwHsZPjqz/gKYgNWZT+oUEi2JE5zCvBHGnv+Oz0/DIZqFpkXtb+3JRgoZNc
-	JsZsrgQS5fQdqj/4VceEvQAdU+RxWXxPUkr2/F3Oy0NqIx4HmsHUMp9qj1Cf8tEV
-	bJ3r2EwPR8y+A0r7EFkoHyRpwYlUycGD3eParIoHWNCeof/pvYf4exZe4Ru8VmK0
-	0VYozpjKm4afJYgH3dClKtn9Dg2mOYStckIUfeg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:r9AKVbe1nQCXAo8NGhyvzkwgUdvtHgvsFS6seoabmiI=:LdW4yCXEO11EeVzFuhhR/cGTGoqRWzH74pdrxG1IyPw=;
-X-ME-Sender: <xms:9J0ea6MtaxDiQw_cZw5y3zHY8DxbwnTRBuqtfMtoGUygs4JVFtztsA>
-    <xme:9J0ea00v6pDBYrx9NN2cDigd4KQfZgsOXVlUI8OR7ytog15ulinSQOP8qooqNSWOs
-    Yt5uemGLnuT8njP2F715HE0tBH080IaNxYEN06DsXMN2_Xiy5nqhzRX>
-X-ME-Received: <xmr:9J0ea8w4RYR-rAvnkHTt0ACNXx5qAeccWeoNWqzrfTBkJlY3fGn487siQ56g_to-A8JJY-WH7prco2J8QsUpbz0VQ89t9ieZ>
-X-ME-Proxy-Cause: dmFkZTGz+c3uEbCXbqO1daDMUbbg4aujHckZZ5r2LGHmgyIb88a4wOjU5AwGxKzSUli7cb
-    kDk1tu7LkuoMYTnkuj9I/meOyDg1S4NhnD0HxFSuhnSI2ojaG3pHIaR2oPes3KSR+ydBqj
-    ZucoRhu7Xu3xrfmKVBZ8bkBX9ZyTkIaVjIz6wBsGc8A72yoMda0xV9PsKAITJluyVrv2BF
-    WBZGH6GJK6F2LUdVykNRyIFyG9DNaZHE0swV3ZK2L/zjFBQfE+CYl4btA9IoUwmzUvT1Re
-    YesPFRT6Bf6g/by6ONIkFgfmeuePyKXOFO942lY5CTQjtidChPvOY9+qopKNWPZGvt2km2
-    K7q4e2pI+RcMfi1IzdhY+2eShn7YxqnqnlszpbTIj1EhoIqwblwhv63f+Ik8hTUJqBqjAj
-    D9l8clNYECJZ83Ubl3wi8DkUWUGhurg3/AOVWxJZeL+ysg2cvftZ9uzBwssKgUyocUbiOc
-    Z67U2V675jGmf4OlZEqJIqmlOkVkZSnSUYwbfZEFNwzJMgqPiQqg2rcAoTFxMwYlIwCrgY
-    NTYlFwX6iun3vuXvIsgxU5sbEZ96f0n8QX73vjue/qaamJOZQuHNDPvHAupY/2lJYE1WS7
-    YlXeXEcdtv+bu3kHMQ5HE8BAk4sY4lJSSn+kGumsWRxzACHabjGXgAvOyRiA
-X-ME-Proxy: <xmx:9J0ea-pgAxpQ2VlSg27QW0oVIJIOzH1ebQEaP0DXhKTuAyR74C8_6A>
-    <xmx:9J0ea6U4ptvQ1LoDn7cvpPha_8bmHfCvUa73tNOJZeISEdpPMpb08w>
-    <xmx:9J0ea9ryIeuV-35DNO5SrIDslPIEAKoo3YDlw9yHW9E51u4ad9Gdkg>
-    <xmx:9J0ea2FkZpQ1VRszURUikjasqRfNWJ1EvPD00FSEPLJRiyw_I-unBA>
-    <xmx:9Z0ea8jX1G2usZz3G7pVbMPTolLzq9kzfT4dqmXiE9f8GY0vr4WS1j59>
-Feedback-ID: i6289494f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 13 Dec 2026 08:30:26 -0500 (EST)
-Message-ID: <1995db5f-4311-4f27-aa8b-1ff1b234a9fe@pobox.com>
-Date: Sun, 13 Dec 2026 05:30:25 -0800
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aliel.fr header.i=@aliel.fr header.a=rsa-sha256 header.s=ovhex24454-selector1 header.b=gx7eZDEG
+Received: from ex.mail.ovh.net (unknown [10.111.174.106])
+	by mo546.mail-out.ovh.net (Postfix) with SMTP id 4jnPMD1PrTz5vY7;
+	Sun, 13 Dec 2026 13:30:32 +0000 (UTC)
+Message-ID: <8e6c01bd-0dfe-43b7-a803-17634b262568@aliel.fr>
+Date: Sun, 13 Dec 2026 14:30:30 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,50 +50,94 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.12 000/588] 6.12.122-rc2 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261211105209.181041834@linuxfoundation.org>
+From: <linux-kernel-dev@aliel.fr>
+Subject: Re: [PATCH v6 05/13] phy: amlogic: meson-hdmi-tx: Add GXBB, GXL, GXM
+ and G12A support
+To: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+CC: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Neil Armstrong
+	<neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, Jerome
+ Brunet <jbrunet@baylibre.com>, Vinod Koul <vkoul@kernel.org>, Manivannan
+ Sadhasivam <mani@kernel.org>, Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>, Ulf Hansson <ulfh@kernel.org>,
+	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-amlogic@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<linux-phy@lists.infradead.org>, <dri-devel@lists.freedesktop.org>,
+	<linux-pm@vger.kernel.org>
+References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
+ <20261201-meson-drm-create-hdmitx-phy-v6-5-5ccdf57a6cf5@aliel.fr>
+ <CAFBinCD0DrA_pb8gGDSdNKDHDbXfUYG1eo0Si70pdFY7tfbaoQ@mail.gmail.com>
 Content-Language: en-US
-From: "Barry K. Nathan" <barryn@pobox.com>
-In-Reply-To: <20261211105209.181041834@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+In-Reply-To: <CAFBinCD0DrA_pb8gGDSdNKDHDbXfUYG1eo0Si70pdFY7tfbaoQ@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: CAS11.indiv.local (172.16.1.11) To DAG11EX2.indiv.local
+ (172.16.2.112)
+DKIM-Signature: v=1; a=rsa-sha256; d=aliel.fr; s=ovhex24454-selector1;
+ c=relaxed/relaxed; t=1797168631; h=from:to:subject:date;
+ bh=AGCoxj2XLjKBu5DSGrZ3FLTBDJ+bZyNPoVtNKxWvETY=;
+ b=gx7eZDEGQuyPvO5HVSe7IfQjUJzOg89WK/kH5oU0V/fVvbcohgsj1ZGNjLfNxFW4nlutpkpHMjnWmvoRXux17ha6wFQI/jUUjfuwsv90S5sp2EzLv81B0kKO3AMX9ljtGs0CHZ8ER7uRFJAG9vFJ0Pgh7dwgKMTbiQVxMs2iMD+lcrzgt+jhnEkjXxvTuoYNtcVUoZ26PtpgdKhI8ZbeD876xbyw0Afb9Alq8RCmgTkL9mTYSKsbggv1YVRI9V7meLIdmJwflroRXDfiMxySgBCsjTCM96lT6ud1MW7+j33Ifq6qWvjkEc1uuCCZQH4Z6bDqyJxDp1I5qzkGhDrhXw==
+x-ovh-tracer-id: 11383129535908613484
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTGk3IXqLdfSZNRRA2Rk/slcNI19ZN5TiDt7gP0XnoMiAGK5WT3z6fYMVvETRa6/4eNXmSukwNU6FGHxak8RXwJ7xlXQEm/xaXG5vem1OXR+syvzHDTxLqZ1TICfhM+7oVOQYavKfdtfgNBb/XlomquOSzmyZIsAJwQ0ErA3sVTUp3R+nCFrwMvYv5FNHgWZgRGb3YVwSG8aAomj7lTSUCwp0dcg1VyO7tfjc1yIFPMYAUefR5UVPvi7XvIbLY2PFUIgQXXIDcamLt2GPrEr+wwmCErLnUKidh3N5ONaNdlnThpktZdvZoZCGtBk18MQ2GTM36PJbuLPrSIIKHX1yCAeHupNotBBCsTf8aGu1KsV7YKZDRi2bO39zBPllniDO0m7BzqqXQyac9Wm5QXR8dr7YJex+WZ5ByEhTK9nDSpEC35LW6vtF8Ox8UlwO5qSZvMIa987hxI9y+3fU8fzN0wGohrYZMNUyqw8s1nKS5HfP7ek0LNjX1Nk/0X9k5t7NZWTvyIx+RL4AyAcfXbXodOlAKWNds2EWsaCzSsLafo/MJbpEdAxpWMAXEtQlKRoQ2QRjs8Vm0Z4viEk+ZtDuHta4Ukh1P8CeZ7wJGM3A9wCe41J44B2KJHXGo/h652upy0MsjFOUtvhFsXnG5NTmprl8G6WHqPEbaxQIAl81+Rhgg
 
-On 12/11/26 3:06 AM, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.12.122 release.
-> There are 588 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Sun, 13 Dec 2026 10:51:03 +0000.
-> Anything received after that time might be too late.
-> 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.12.122-rc2.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.12.y
-> and the diffstat can be found below.
-> 
-> thanks,
-> 
-> greg k-h
+On 12/13/26 01:10, Martin Blumenstingl wrote:
+> Hi Ronald,
+>=20
+> thanks for your great work!
+>=20
+> On Tue, Dec 1, 2026 at 9:13=E2=80=AFPM Ronald Claveau via B4 Relay
+> <devnull+linux-kernel-dev.aliel.fr@kernel.org> wrote:
+>>
+>> From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+>>
+>> Extend the Meson8 HDMI TX PHY driver for the HDMI TX PHY found on
+>> Amlogic GXBB, GXL, GXM and G12A SoCs. The PHY is controlled through
+>> the HHI_HDMI_PHY_CNTL0..5 registers of the same HHI system controller,
+>> but differs in the analog settings, in the CNTL1 enable bits
+>> (FIFO enable and FIFO write enable on GXBB and newer) and in the
+>> presence of CNTL3 to CNTL5. On Meson8, the PHY node is a child of the
+>> HHI syscon, so the regmap is still obtained from the parent syscon.
+>> GXBB, GXL, GXM and G12A are instead probed as auxiliary devices
+>> created by the meson-gx-hhi-sysctrl driver.
+>>
+>> To support this, move the Meson8 hardcoded values into per-SoC match
+>> data (register init values, rate table and maximum TMDS character
+>> rate). The TMDS clock is now only requested on Meson8, the only SoC
+>> where it is needed.
+> A while back Neil has shared a diagram with me which explains the
+> whole video clock hierarchy. I'm not sure if I can share it, but in my
+> words:
+> - HDMI PLL is the root of all clocks relevant for video signals
+> - the HDMI pixel clock is derived from it (via OD1, OD2, OD3, VID_PLL,
+> VCLK, ...)
+> - ENCP HDMI feeds video data to the HDMI controller
+> - HDMI controller creates TMDS packets
+> - at the same time HDMI PLL OD2 is the TMDS clock which feeds the HDMI PH=
+Y
+> - HDMI PHY receives the TMDS packets from the HDMI controller and
+> sends it out over the wire
+>=20
+> So my understanding is that HDMI PHY's TMDS input is still present on
+> the newer SoCs.
+> That doesn't mean that we have to use it at all: even on Meson8/8b/8m2
+> we can omit requesting/enabling it since it's implicitly requested and
+> enabled through the HDMI pixel clock tree.
+>=20
 
-I tested 6.12.121 + stable-queue as of commit
-9b23eebc5a2dcc7b14acaec93002e5f32512064f ("Fixes for all trees"),
-the latest as of this writing. This includes the changes that
-have been made (so far) post-rc2.
+Thanks for your feedback.
+So we can make this more generic, and maybe use the same binding as you
+suggested on v4, to keep everything uniform even with newer SoCs like S4/T7=
+.
 
-Tested on my Lenovo ThinkPad T14 Gen 1 and an arm64 virtual machine.
-Working well, no regressions observed.
+>=20
+> Best regards,
+> Martin
 
-Tested-by: Barry K. Nathan <barryn@pobox.com>
 
--- 
--Barry K. Nathan  <barryn@pobox.com>
+--=20
+Best regards,
+Ronald
