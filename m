@@ -1,108 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797131121;
-	b=FbLnjzKga2mUNolvIY8p9KIiisCAwQvofSJfjE78H3B8DWXU67PpnF2X9fOUyR+bZw20
-	 Lo/3prMXPaFvOUqYknyt6RuowAOV27x6tN0PkXA8w9mK1cvzjYordo3ALaCwO2RfZlS4a
-	 G0B0dlVOSgGrvepVCS4nTAuQHnXsQtq/s1WdqF8LJW7cHNm+XxDjyWnpHxmZK7ivrhK2W
-	 x2NEAyCUWu15NADBd7qnJ9oV03qoqA14nsab9JP5Bqrh4vcfPQLYGOXKwIC8zDwaBED5W
-	 k4VBoDcmuzSTDOqrDQjsIkroQ4Vn2z007pl0O2+tLygYW/Ij61CNOfqJulSh9HhE57Q==
+	t=1797131189;
+	b=PrlucW1JMyhSA3sMzCIFjo4TdCv7fzvIfOuZexzRyHWSeDfdvWS6W+9FNo7ud+dbiduS
+	 WV0wWr1N8b4w9QM+UuotEd159FO/EefD7RzNXjrkeUaPvhJtEhhFkirySri5QUZIUZ36u
+	 QGWv3g+B5GT0bcEbZr6Po1qLyBER/48fKTp4/1Td1tMlYUFTKer3k5ZyFGLVfMGNpe7q7
+	 L4EGeB9NeVIlFLhmX2AL0ddDpmyYDLaYdNRqWEF4hYywg7PgO/k4zbO2xnrxFFjCakX+R
+	 9JeGfJOxX26I6C8dwKr9f44GZ3Nzp5kGcWhxXcqAcc4R/fm0SNdfqudqBub4dltF2Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797131121;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797131189;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=C0bEXzdsB5thtuaHk2wJgjGPV3vG8NflAGVQKdLNW/s=;
-	b=EvYh55WX/QJVZQg8n69Xjk0VAWQ+3ofCiiXD7QsLqkgfEC2v1dn41HREyHTQvDYP5z/a
-	 pRoww4CBW3x1A9rGv6153gNFkhbj7pYWPvnvxRYK2hHn5dkezFNiPMbjfKuT5q3NjSEWU
-	 xpZczLT/DLyNbd7iyJDLUchwY7jqxSJBIU0Ijhj52ACtWt+o0BD8aM1FQOju9dEjayXPD
-	 b+zBpSN3Bq2y63GUwAmHoiQ+Fc5WbCAJygsAtA+D2nO4FM1rjPAdisvai/Xs9iChav2/A
-	 IK0iwp6kxQPZQTUbojcMYMpskrLj+ArvS+C6rKE0N0exy+qFm+7yrpDQuvTN7AH4C+g==
+	bh=s3Xf3iWLZymzHBCq+HDiIyHSFK1mCJ4om47oisa5JNE=;
+	b=cD/ONInYpDc6RrkqhazmI8vf7wyvKcPLPGwFhoeT1BBhwQT50UU9WrjUHA6RE6QJR4H3
+	 i+B+ryLXxPtZkWUciofnumn3mLa/cu4ibcp18Ib5nkeT+qp+DZ02L1plzVntFIgqEgKnB
+	 zA0FIzG3kcG5JECvW/1CGCeOng20rjT8cSHTB4aRWD6kz8+QVjYzcd5sPV+muEAcPnTlb
+	 0fP0gZcoNf2CGPyfSgsTLx8/eFerC+stzvgdRE/5EnhCWr/+0+f2Qt+dF9PJTUywy6XCe
+	 Dip749UIcYLq2nHe2uIRwZbCFxPhr5+gTc3BFqZxxc+46zylo9pOtLKX8097HidywrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C1lO1brL;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nj6nR54Q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57266606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 03:05:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57266606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B3E1606A327;
+	Sun, 13 Dec 2026 03:06:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C1lO1brL
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cded697ba49so908984a12.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 19:05:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797131120; x=1797735920; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=C0bEXzdsB5thtuaHk2wJgjGPV3vG8NflAGVQKdLNW/s=;
-        b=C1lO1brLzdNCLsHVz0dpkZAeZC6Xtkb97UcbGZTxc2V86BkfnQyQ7HZeI4t81qPBCn
-         Ys6wOxQJoCeXkE+dwFsJe2MsMy179liswzYp+T55xLNZs/fhU78ANV+dkD6VyvpmMjyc
-         8KcGDSrPeIRAtVRANQiAAx1fy7ywuqy90CsQ4LpODd2yR02Slm+Byxi6dSKjE7NPwa9Y
-         VFwgiPb+lrvKQ7emC+75yW/Myo11q1/VV0l8mWqMLZpI1X+GXY5V61fhQMdSnyDRfsoA
-         aGWB3tyUJ3qsiu3mhs9AozEVgXdMkK+VS7r13jHftV+XQmBXvtthovHx8YadjY28O0ip
-         wndQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797131120; x=1797735920;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=C0bEXzdsB5thtuaHk2wJgjGPV3vG8NflAGVQKdLNW/s=;
-        b=c5BzaSwcPtyC9AM+tnmf5JcB8uc7ZbnnaAfHvrlE5d69ZgcNXCneppiM+KFPlLngzA
-         rbOP2MQ36SN3UH/UgvJ7f9ZAADfk3peAT/uioi1icUvZN1eO/Ac+gPRNXqd/WxPLdWNE
-         ApdzRK+graQAFuAJkzA3+Pt3xm8cZxPBKHhWlgDQfKRyJgYMIHTLkTMNS7XoBXtUsnau
-         0la085DPVWGG3ixG7iIu0a6uei8AUVlWDtGbe+zx0YolWoFEdF95fP56UXrctAbIQPph
-         c6FP+tVXL1/9Cd6I+uPvyh1i3deU3Ts0Pgqlo/mWwMvEjsxpvr54F0QxKEL66dFc39Tr
-         4u1g==
-X-Forwarded-Encrypted: i=1; AL+hErFDct4a8N6Uvtvckysj0I0+/B1jsx6s2iI0e4vQ9FxQd4zmYt1cPTLHe6pjFskPRGFhLcpMMe5/BX95ueE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9/ApF7YS2vswKbkTPcY1+KTRG3Altb7SAR3HQ3YfTVGD5B580r
-	dKSBvWUNrzxLG46f9CB1onoGwjsqTGw6z1qDaR6ehBt06DQcNDUX1ch0
-X-Gm-Gg: AZFdTZeK7RkixPpLNAu6rAO3cl9mFwHAu6zgiPPe9BicjaScdeabucMXidgoIaC0iCp
-	dERpQ+o9Q6av+Pf/MYiUCxydE3W9RrT5+lr9rUZlDIFJY8EnTtPgOXT1bLj4skVa1nD6mvTVlqC
-	UmEtYX7i1qI4ZeA2fNukOYlvUgkn/RZApi+j1ZWzFyO93gxsGXbBrKdPOSEL39kacCwNAdI3T5r
-	65F4zPOTSl5xt4/ZGGMBtTJFgNSa45tzUV/dNlmi/4s/ZxpMsWOyfLURjBWIEwU90w5fvALzCSP
-	xwwfcKjafDu38YDuIOA1LaT9aECDPqC7hR9wNZSNuxpS+ifHX7tkeKVjphRZp5YdMkGgppOKAYo
-	0DbL6Q/dHyGuujo59ny+/js3eBUfbTpDRriuUKZFW5jq18aVjR8UVqeQPVSj9v0zmG5DbpbcZhC
-	NcO22Y6/iSKt1xNxqvo55kKc/ubFDrY7y71VYj+8zta1Udz/2gpxmQ4633fpYnrW47tD18lXCNU
-	uHEwQCf0WGXLHwOL9r7VU8zawTa5rTOE+RZbvWl0lS9K+mALl+EsrVdQy30j64skUW7ODyx6vNV
-	zE73GSaqAQqAReiXv693wjv1Ka4ig0RyPKHaZq/oSWGjgpnNG5w61vzh3Y/mJDofLGYfg1LnUFp
-	Pd+TNY0Px2WYfnWDDyvg=
-X-Received: by 2002:a05:6a21:4ea2:b0:3f8:7d30:49fe with SMTP id adf61e73a8af0-422f4142807mr2564236637.51.1797131119625;
-        Sat, 12 Dec 2026 19:05:19 -0800 (PST)
-Received: from shan-YTG-XXX.. (ec2-16-106-84-210.ap-east-1.compute.amazonaws.com. [16.106.84.210])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbe782fsm274594a12.22.2026.12.12.19.05.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 19:05:19 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: gregkh@linuxfoundation.org,
-	jirislaby@kernel.org,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	rostedt@goodmis.org,
-	andriy.shevchenko@intel.com,
-	hvilleneuve@dimonoff.com,
-	u.kleine-koenig@baylibre.com,
-	ilpo.jarvinen@linux.intel.com,
-	whiteberg@arista.com,
-	john.ogness@linutronix.de,
-	ansuelsmth@gmail.com,
-	wangfushuai@baidu.com,
-	crescentcy.hsieh@moxa.com,
-	matwey@sai.msu.ru,
-	linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev
-Cc: baijiaju1990@gmail.com,
-	ShanShanZhang <shanshanzhang711@gmail.com>
-Subject: [PATCH] serial: 8250: Fix RS485 timer cancellation deadlock
-Date: Sun, 13 Dec 2026 11:04:58 +0800
-Message-ID: <20261213030458.123667-1-shanshanzhang711@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nj6nR54Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8EAE1F00936;
+	Sun, 13 Dec 2026 03:06:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797131188;
+	bh=s3Xf3iWLZymzHBCq+HDiIyHSFK1mCJ4om47oisa5JNE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=nj6nR54QMtFm0FmmLwQrPqNj86IJrrtp+C9wGSyExjpjJwuIsFEsnlSzv0pbnezxY
+	 w6Nk21MYYHazYhyrSUNslSHVXY9v369IrY8E3xm/T4cmrIpsYef7wxsxns+64yoZrp
+	 2dvlBsP2/dxOPGwoPj0mhHcVbkA2qsyfrgtWfRjKEcLGuVCa2ajWtUhSApaThE78Ow
+	 t7XtH9ox8xnj6h68mdtWAMfcgEzG2plfUg7N6X6A2H3ZGMnaisNPXYkDALpl5IBtDw
+	 ykFwLwr/rXBz73+i1ItyyHnkGuhjYKXoYwk8RlaYwXhbwM90A88bfgyMz1eMG6uUsK
+	 a6wgZciMHeX9w==
+Date: Sun, 13 Dec 2026 03:06:24 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
+Cc: <dlechner@baylibre.com>, <nuno.sa@analog.com>, <andy@kernel.org>,
+ <Michael.Hennerich@analog.com>, <robh@kernel.org>, <krzk+dt@kernel.org>,
+ <conor+dt@kernel.org>, <songqiang1304521@gmail.com>,
+ <linux-iio@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux@analog.com>
+Subject: Re: [PATCH 2/2] iio: adc: ad5940: add driver for AD5940/AD5941
+Message-ID: <20261213030624.596d2d39@jic23-hlaptop>
+In-Reply-To: <20261211142812.852-3-johnerasmusmari.geronimo@analog.com>
+References: <20261211142812.852-1-johnerasmusmari.geronimo@analog.com>
+	<20261211142812.852-3-johnerasmusmari.geronimo@analog.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,221 +63,496 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-serial8250_em485_destroy() can be called from ->rs485_config() while the
-UART port lock is held.  It calls hrtimer_cancel(), which waits for a
-running hrtimer callback to finish.  Both em485 hrtimer callbacks take
-the same UART port lock, so the following lock cycle is possible:
+On Fri, 11 Dec 2026 22:28:12 +0800
+John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com> wrote:
 
-    CPU A: ->rs485_config()
-           hold uart port lock
-           hrtimer_cancel() waits for callback
+> From: Song Qiang <songqiang1304521@gmail.com>
+> 
+> The AD5940 and AD5941 are high precision, impedance and electrochemical
+> analog front ends with a 16-bit ADC and an SPI interface.
+> 
+> This adds a driver supporting single conversions on the ADC channels
+> described in the devicetree. Each channel selects a positive and a
+> negative ADC mux input. The conversion-done interrupt is routed to one
+> of the AFE GPIOs, selected with interrupt-names, and the ADC is read
+> using the reported raw value, offset and scale.
+> 
+> The AD5940 SPI protocol (set the address, then read or write a 16 or
+> 32-bit register) is implemented as a regmap bus. The part is reset with
+> the optional reset GPIO and initialized following the datasheet
+> sequence. Register access is also available through debugfs.
+> 
+> Link: https://www.analog.com/media/en/technical-documentation/data-sheets/ad5940-5941.pdf
+> Signed-off-by: Song Qiang <songqiang1304521@gmail.com>
+> [Jem: ported from the 4.14 GSoC branch to current mainline. Fixed the
+>  module device table, the IRQ handler, the uninitialized mutex, unchecked
+>  and duplicate channel indexes and the offset binary scale. Replaced the
+>  custom channel name attribute with the standard IIO channel label.
+>  Added a regmap bus, reset GPIO, supplies, AD5941 support and debugfs
+>  register access, powered the ADC down on unbind, removed unused
+>  definitions and followed the datasheet initialization sequence]
+> Signed-off-by: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
 
-    CPU B: hrtimer callback
-           waits for uart port lock
+Various things inline to add to what Andy called out.
 
-The wait path can sleep on PREEMPT_RT and busy-waits otherwise, so it is
-not valid under the interrupt-disabled port lock.  Simply changing to
-hrtimer_try_to_cancel() is also insufficient because a callback that is
-already running may still dereference the em485 instance if it is freed.
+This unfortunately looks like it is from 2019. Needs
+some modernisation work.
 
-Detach the em485 state under the port lock and mark its timers stale.
-Queue a work item to cancel and free it after dropping the lock.  The
-callbacks ignore detached instances, so a still pending timer can fire
-safely while waiting for cleanup.  Re-enabling software RS485 returns
--EBUSY until the old instance has been released.
+I only took a fairly quick look as a result.
 
-serial8250_unregister_port() flushes the cleanup work before the port is
-removed or potentially reinitialized.
+Thanks
 
-Fixes: e490c9144cfa ("tty: Add software emulated RS485 support for 8250")
-Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
----
- drivers/tty/serial/8250/8250.h      |  1 +
- drivers/tty/serial/8250/8250_core.c |  1 +
- drivers/tty/serial/8250/8250_port.c | 62 +++++++++++++++++++++++++++--
- include/linux/serial_8250.h         |  3 ++
- 4 files changed, 63 insertions(+), 4 deletions(-)
+Jonathan
 
-diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/8250.h
-index 21ed9c41b751..0337646edd7b 100644
---- a/drivers/tty/serial/8250/8250.h
-+++ b/drivers/tty/serial/8250/8250.h
-@@ -235,6 +235,7 @@ int serial8250_em485_config(struct uart_port *port, struct ktermios *termios,
- void serial8250_em485_start_tx(struct uart_8250_port *p, bool toggle_ier);
- void serial8250_em485_stop_tx(struct uart_8250_port *p, bool toggle_ier);
- void serial8250_em485_destroy(struct uart_8250_port *p);
-+void serial8250_em485_destroy_flush(struct uart_8250_port *p);
- extern struct serial_rs485 serial8250_em485_supported;
- 
- /* MCR <-> TIOCM conversion */
-diff --git a/drivers/tty/serial/8250/8250_core.c b/drivers/tty/serial/8250/8250_core.c
-index 42319843cb5b..685ce7b0fcf7 100644
---- a/drivers/tty/serial/8250/8250_core.c
-+++ b/drivers/tty/serial/8250/8250_core.c
-@@ -951,6 +951,7 @@ void serial8250_unregister_port(struct uart_8250_port *uart)
- 		guard(uart_port_lock_irqsave)(&uart->port);
- 		serial8250_em485_destroy(uart);
- 	}
-+	serial8250_em485_destroy_flush(uart);
- 
- 	uart_remove_one_port(&serial8250_reg, &uart->port);
- 	if (serial8250_isa_devs) {
-diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
-index 36b2b0a2c05c..ec331ebaa124 100644
---- a/drivers/tty/serial/8250/8250_port.c
-+++ b/drivers/tty/serial/8250/8250_port.c
-@@ -33,6 +33,7 @@
- #include <linux/uaccess.h>
- #include <linux/pm_runtime.h>
- #include <linux/ktime.h>
-+#include <linux/workqueue.h>
- 
- #include <asm/io.h>
- #include <asm/irq.h>
-@@ -522,6 +523,7 @@ EXPORT_SYMBOL_NS_GPL(serial8250_clear_fifos, "SERIAL_8250");
- 
- static enum hrtimer_restart serial8250_em485_handle_start_tx(struct hrtimer *t);
- static enum hrtimer_restart serial8250_em485_handle_stop_tx(struct hrtimer *t);
-+static void serial8250_em485_destroy_work(struct work_struct *work);
- 
- void serial8250_clear_and_reinit_fifos(struct uart_8250_port *p)
- {
-@@ -571,6 +573,10 @@ static int serial8250_em485_init(struct uart_8250_port *p)
- 	/* Port locked to synchronize UART_IER access against the console. */
- 	lockdep_assert_held_once(&p->port.lock);
- 
-+	/* A previous instance is still being released by em485_destroy_work. */
-+	if (READ_ONCE(p->em485_zombie))
-+		return -EBUSY;
-+
- 	if (p->em485)
- 		goto deassert_rts;
- 
-@@ -604,21 +610,41 @@ static int serial8250_em485_init(struct uart_8250_port *p)
-  *	The function is supposed to be called from .rs485_config callback
-  *	or from any other callback protected with p->port.lock spinlock.
-  *
-+ *	hrtimer_cancel() may wait for a callback which takes p->port.lock, so
-+ *	the timers cannot be waited for while holding that lock.  Detach the
-+ *	instance and release it from em485_destroy_work() instead.  A later
-+ *	serial8250_em485_init() returns -EBUSY until the instance is freed.
-+ *
-  *	See also serial8250_em485_init()
-  */
- void serial8250_em485_destroy(struct uart_8250_port *p)
- {
--	if (!p->em485)
-+	struct uart_8250_em485 *em485 = p->em485;
-+
-+	if (!em485)
- 		return;
- 
--	hrtimer_cancel(&p->em485->start_tx_timer);
--	hrtimer_cancel(&p->em485->stop_tx_timer);
-+	em485->active_timer = NULL;
-+	em485->tx_stopped = true;
- 
--	kfree(p->em485);
-+	WRITE_ONCE(p->em485_zombie, em485);
- 	p->em485 = NULL;
-+
-+	queue_work(system_wq, &p->em485_destroy_work);
- }
- EXPORT_SYMBOL_GPL(serial8250_em485_destroy);
- 
-+/**
-+ * serial8250_em485_destroy_flush() - wait for detached em485 instances
-+ * @p:	uart_8250_port port instance
-+ *
-+ * This function may sleep and must not be called with p->port.lock held.
-+ */
-+void serial8250_em485_destroy_flush(struct uart_8250_port *p)
-+{
-+	flush_work(&p->em485_destroy_work);
-+}
-+
- struct serial_rs485 serial8250_em485_supported = {
- 	.flags = SER_RS485_ENABLED | SER_RS485_RTS_ON_SEND | SER_RS485_RTS_AFTER_SEND |
- 		 SER_RS485_TERMINATE_BUS | SER_RS485_RX_DURING_TX,
-@@ -1360,6 +1386,9 @@ static enum hrtimer_restart serial8250_em485_handle_stop_tx(struct hrtimer *t)
- 	guard(serial8250_rpm)(p);
- 	guard(uart_port_lock_irqsave)(&p->port);
- 
-+	if (p->em485 != em485)
-+		return HRTIMER_NORESTART;
-+
- 	if (em485->active_timer == &em485->stop_tx_timer) {
- 		p->rs485_stop_tx(p, true);
- 		em485->active_timer = NULL;
-@@ -1546,6 +1575,9 @@ static enum hrtimer_restart serial8250_em485_handle_start_tx(struct hrtimer *t)
- 
- 	guard(uart_port_lock_irqsave)(&p->port);
- 
-+	if (p->em485 != em485)
-+		return HRTIMER_NORESTART;
-+
- 	if (em485->active_timer == &em485->start_tx_timer) {
- 		__start_tx(&p->port);
- 		em485->active_timer = NULL;
-@@ -1554,6 +1586,27 @@ static enum hrtimer_restart serial8250_em485_handle_start_tx(struct hrtimer *t)
- 	return HRTIMER_NORESTART;
- }
- 
-+static void serial8250_em485_destroy_work(struct work_struct *work)
-+{
-+	struct uart_8250_port *p = container_of(work, struct uart_8250_port,
-+					       em485_destroy_work);
-+	struct uart_8250_em485 *em485 = READ_ONCE(p->em485_zombie);
-+
-+	if (!em485)
-+		return;
-+
-+	/*
-+	 * The port lock is not held here, so waiting for a stale callback is
-+	 * safe.  It has already seen p->em485 != em485 and will not touch the
-+	 * hardware.
-+	 */
-+	hrtimer_cancel(&em485->start_tx_timer);
-+	hrtimer_cancel(&em485->stop_tx_timer);
-+
-+	kfree(em485);
-+	WRITE_ONCE(p->em485_zombie, NULL);
-+}
-+
- static void serial8250_start_tx(struct uart_port *port)
- {
- 	struct uart_8250_port *up = up_to_u8250p(port);
-@@ -3236,6 +3289,7 @@ void serial8250_init_port(struct uart_8250_port *up)
- 	struct uart_port *port = &up->port;
- 
- 	spin_lock_init(&port->lock);
-+	INIT_WORK(&up->em485_destroy_work, serial8250_em485_destroy_work);
- 	port->ctrl_id = 0;
- 	port->pm = NULL;
- 	port->ops = &serial8250_pops;
-diff --git a/include/linux/serial_8250.h b/include/linux/serial_8250.h
-index d91c0477be9d..4a073532d3cc 100644
---- a/include/linux/serial_8250.h
-+++ b/include/linux/serial_8250.h
-@@ -11,6 +11,7 @@
- #include <linux/serial_core.h>
- #include <linux/serial_reg.h>
- #include <linux/platform_device.h>
-+#include <linux/workqueue.h>
- 
- struct uart_8250_port;
- 
-@@ -173,6 +174,8 @@ struct uart_8250_port {
- 	void			(*dl_write)(struct uart_8250_port *up, u32 value);
- 
- 	struct uart_8250_em485 *em485;
-+	struct uart_8250_em485 *em485_zombie;
-+	struct work_struct	em485_destroy_work;
- 	void			(*rs485_start_tx)(struct uart_8250_port *up, bool toggle_ier);
- 	void			(*rs485_stop_tx)(struct uart_8250_port *up, bool toggle_ier);
- 
--- 
-2.43.0
+> diff --git a/drivers/iio/adc/ad5940.c b/drivers/iio/adc/ad5940.c
+> new file mode 100644
+> index 0000000000000..a5cc6e38a647e
+> --- /dev/null
+> +++ b/drivers/iio/adc/ad5940.c
+
+> +
+> +/*
+> + * The AD5940 SPI protocol needs a first transfer to set the register address
+> + * and a second one, with chip select toggled in between, to access it.
+> + */
+> +struct ad5940_bus {
+
+Mentioned below. Not sure why this can't go in iio_priv() space.
+
+> +	struct spi_device *spi;
+> +	/* DMA safe buffers, accesses are serialized by the regmap lock. */
+> +	u8 setaddr[3] __aligned(IIO_DMA_MINALIGN);
+> +	u8 wr[5];
+> +	u8 rd_cmd[2];
+> +	/* Rx buffer in its own cache line, away from the CPU written tx data. */
+
+Say why that is needed. Does the CPU write that data concurrently with
+DMA into rd?
+
+> +	u8 rd[4] __aligned(IIO_DMA_MINALIGN);
+> +};
+
+> +
+> +static const struct regmap_bus ad5940_regmap_bus = {
+> +	.write = ad5940_bus_write,
+> +	.read = ad5940_bus_read,
+> +	.reg_format_endian_default = REGMAP_ENDIAN_BIG,
+> +	.val_format_endian_default = REGMAP_ENDIAN_BIG,
+> +};
+> +
+> +static const struct regmap_config ad5940_regmap_config = {
+> +	.reg_bits = 16,
+> +	.val_bits = 32,
+> +	.reg_stride = 4,
+> +	.max_register = AD5940_MAX_REGISTER,
+> +	.use_single_read = true,
+> +	.use_single_write = true,
+> +	.cache_type = REGCACHE_NONE,
+
+Why no cache?  If there is a good reason, add a comment.
+
+> +};
+
+> +
+> +static int ad5940_read_label(struct iio_dev *indio_dev,
+> +			     const struct iio_chan_spec *chan, char *label)
+> +{
+> +	struct ad5940_state *st = iio_priv(indio_dev);
+> +	const char *name = st->channel_config[chan->address].channel_name;
+> +
+> +	if (name)
+> +		return sysfs_emit(label, "%s\n", name);
+> +
+> +	return sysfs_emit(label, "channel%lu\n", chan->address);
+Given example in the dt binding, I'd suggest this can be more useful
+than printing the address.  See my comments on that.
+
+> +}
+
+> +
+> +static int ad5940_scan_direct(struct ad5940_state *st, u32 mux, int *val)
+> +{
+> +	unsigned int result;
+> +	int ret;
+> +
+> +	guard(mutex)(&st->lock);
+> +
+> +	ret = regmap_update_bits(st->regmap, AD5940_REG_ADCCON,
+> +				 AD5940_ADCCON_MUX_MSK, mux);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	reinit_completion(&st->complete);
+> +	ret = regmap_update_bits(st->regmap, AD5940_REG_AFECON,
+> +				 AD5940_AFECON_ADCCONV_MSK,
+> +				 AD5940_AFECON_ADCCONV_EN);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	if (!wait_for_completion_timeout(&st->complete,
+> +					 msecs_to_jiffies(1000))) {
+> +		ad5940_clear_ready(st);
+> +		return -ETIMEDOUT;
+> +	}
+> +
+> +	ret = regmap_read(st->regmap, AD5940_REG_ADCDAT, &result);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	*val = result & 0xffff;
+
+GENMASK()
+
+> +
+> +	return 0;
+> +}
+
+
+> +static bool ad5940_in_list(const u8 *list, size_t len, u32 val)
+> +{
+> +	size_t i;
+> +
+> +	for (i = 0; i < len; i++)
+	for (size_t i = 0;...
+
+> +		if (list[i] == val)
+> +			return true;
+> +
+> +	return false;
+> +}
+
+> +
+> +static int ad5940_parse_channel_config(struct iio_dev *indio_dev)
+> +{
+> +	struct ad5940_state *st = iio_priv(indio_dev);
+> +	struct device *dev = indio_dev->dev.parent;
+> +	struct iio_chan_spec *chan;
+> +	unsigned long *seen;
+> +	u32 channel, ain[2];
+> +	int ret;
+> +
+> +	st->num_channels = device_get_child_node_count(dev);
+> +	if (!st->num_channels)
+> +		return dev_err_probe(dev, -ENODEV, "no channel children\n");
+> +
+> +	chan = devm_kcalloc(dev, st->num_channels, sizeof(*chan), GFP_KERNEL);
+> +	if (!chan)
+> +		return -ENOMEM;
+> +
+> +	st->channel_config = devm_kcalloc(dev, st->num_channels,
+> +					  sizeof(*st->channel_config),
+
+Similar to comment below. This stuff changed recently.
+
+> +					  GFP_KERNEL);
+> +	if (!st->channel_config)
+> +		return -ENOMEM;
+> +
+> +	seen = devm_bitmap_zalloc(dev, st->num_channels, GFP_KERNEL);
+
+Are there a very large number of possible channels?  If not just put
+a suitably large bitmap in directly and skip dynamic allocation.
+
+> +	if (!seen)
+> +		return -ENOMEM;
+> +
+> +	indio_dev->channels = chan;
+> +	indio_dev->num_channels = st->num_channels;
+> +
+> +	device_for_each_child_node_scoped(dev, child) {
+> +		ret = fwnode_property_read_u32(child, "reg", &channel);
+> +		if (ret)
+> +			return dev_err_probe(dev, ret,
+> +					     "Missing channel reg property\n");
+> +
+> +		if (channel >= st->num_channels)
+> +			return dev_err_probe(dev, -EINVAL,
+> +					     "Invalid channel index %u\n",
+> +					     channel);
+> +
+> +		if (test_and_set_bit(channel, seen))
+> +			return dev_err_probe(dev, -EINVAL,
+> +					     "Duplicate channel index %u\n",
+> +					     channel);
+> +
+> +		ret = fwnode_property_read_u32_array(child, "diff-channels",
+> +						     ain, 2);
+> +		if (ret)
+> +			return dev_err_probe(dev, ret,
+> +					     "Missing diff-channels property\n");
+> +
+> +		/* The label is optional, see ad5940_read_label(). */
+Use a property present check to see if it is there then you can handle
+failure to read a present property nicely rather than ignoring the
+return variable. 
+
+The way we do this in IIO has changed over the last few years. We used
+to do it in a similar fashion to what you have done here.
+
+> +		fwnode_property_read_string(child, "label",
+> +					    &st->channel_config[channel].channel_name);
+> +
+> +		ret = ad5940_check_channel_indexes(st, dev, ain);
+> +		if (ret)
+> +			return ret;
+> +
+> +		st->channel_config[channel].ain = AD5940_CHANNEL_AINP(ain[0]) |
+> +						  AD5940_CHANNEL_AINN(ain[1]);
+> +
+> +		*chan = ad5940_channel_template;
+> +		chan->address = channel;
+> +		chan->channel = ain[0];
+> +		chan->channel2 = ain[1];
+> +
+> +		chan++;
+> +	}
+> +
+> +	return 0;
+> +}
+
+> +
+> +static int ad5940_config_int_io(struct ad5940_state *st, u8 int_io)
+> +{
+> +	int ret = 0;
+> +
+> +	if (int_io == 3)
+
+I'd use a switch statement with default reporting an error.
+
+> +		ret = regmap_update_bits(st->regmap, AD5940_REG_GP0CON,
+> +					 AD5940_GP0CON_3_MSK,
+> +					 AD5940_GP0CON_3_INT);
+> +	else if (int_io == 6)
+> +		ret = regmap_update_bits(st->regmap, AD5940_REG_GP0CON,
+> +					 AD5940_GP0CON_6_MSK,
+> +					 AD5940_GP0CON_6_INT);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	return regmap_write(st->regmap, AD5940_REG_GP0OEN, BIT(int_io));
+> +}
+
+> +static int ad5940_setup(struct ad5940_state *st, u8 int_io, u32 trig_type)
+> +{
+> +	struct device *dev = &st->spi->dev;
+> +	unsigned int adi_id, chip_id;
+> +	int ret;
+> +	u8 i;
+
+Why u8 for an index variable?  I was expecting this to be used
+in a register or similar so this confused me a bit.
+
+> +
+> +	ad5940_hw_reset(st);
+> +
+> +	/*
+> +	 * The AFE may be hibernating and wakes up on bus activity, so the
+> +	 * result of the first register access is discarded.
+> +	 */
+> +	regmap_read(st->regmap, AD5940_AFECON_CHIPID, &chip_id);
+> +
+> +	for (i = 0; i < ARRAY_SIZE(ad5940_powerup_setting); i++) {
+	for (unsigned int i = 0;...
+> +		ret = regmap_write(st->regmap, ad5940_powerup_setting[i][0],
+> +				   ad5940_powerup_setting[i][1]);
+> +		if (ret < 0)
+> +			return ret;
+> +	}
+> +
+> +	ret = regmap_read(st->regmap, AD5940_REG_ADIID, &adi_id);
+> +	if (ret < 0)
+> +		return ret;
+> +	if (adi_id != AD5940_ADIID)
+> +		return dev_err_probe(dev, -ENXIO,
+> +				     "Wrong ADI ID 0x%x\n", adi_id);
+
+Why is this ok to fail on? Is it likely to impact use of
+fullback compatibles or would only the CHIPID change?
+
+> +
+> +	ret = regmap_read(st->regmap, AD5940_AFECON_CHIPID, &chip_id);
+> +	if (ret < 0)
+> +		return ret;
+> +	/* The chip ID changes with the silicon revision, so only report it. */
+
+You should fail on this anyway due to fallback comptibles in DT.
+So perhaps drop the 'so only report it' part.
+
+> +	if (FIELD_GET(AD5940_CHIPID_PARTID_MSK, chip_id) != AD5940_PARTID)
+> +		dev_info(dev, "Unexpected chip ID 0x%x\n", chip_id);
+> +
+> +	ret = ad5940_config_polarity(st, trig_type);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	ret = regmap_write(st->regmap, AD5940_REG_PMBW,
+> +			   AD5940_PMBW_LP | AD5940_PMBW_BW250);
+> +	if (ret < 0)
+regmap calls return 0 or < 0 so
+	if (ret)
+		return ret;
+
+is always fine and simpler than wondering what positive values are for.
+
+> +		return ret;
+> +
+> +	ret = ad5940_config_int_io(st, int_io);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	ret = ad5940_clear_ready(st);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	ret = regmap_write(st->regmap, AD5940_REG_INTCSEL0, AD5940_INTC_ADC);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	ret = regmap_update_bits(st->regmap, AD5940_REG_ADCCON,
+> +				 AD5940_ADCCON_PGA_MSK, AD5940_ADCCON_PGA_1);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	return regmap_update_bits(st->regmap, AD5940_REG_AFECON,
+> +				  AD5940_AFECON_ADCEN_MSK, AD5940_AFECON_ADCEN);
+> +}
+
+> +
+> +static int ad5940_probe(struct spi_device *spi)
+> +{
+> +	struct device *dev = &spi->dev;
+> +	struct iio_dev *indio_dev;
+> +	struct ad5940_state *st;
+> +	struct ad5940_bus *bus;
+> +	u32 trig_type;
+> +	u32 int_io;
+> +	int ret;
+> +
+> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*st));
+> +	if (!indio_dev)
+> +		return -ENOMEM;
+> +
+> +	st = iio_priv(indio_dev);
+> +	st->info = spi_get_device_match_data(spi);
+> +	if (!st->info)
+> +		return -ENODEV;
+> +
+> +	ret = device_property_match_property_string(dev, "interrupt-names",
+> +						    ad5940_int_names,
+> +						    ARRAY_SIZE(ad5940_int_names));
+> +	if (ret < 0)
+> +		return dev_err_probe(dev, ret,
+> +				     "Missing or invalid interrupt-names\n");
+
+Why not request the interrupt by name?  Usual preference is do that by
+trial and error until you find the one you want.
+
+> +
+> +	int_io = ad5940_int_io[ret];
+> +	if (int_io >= st->info->num_gpios)
+> +		return dev_err_probe(dev, -EINVAL,
+> +				     "Invalid interrupt output pin %u\n",
+> +				     int_io);
+> +
+> +	st->spi = spi;
+> +	mutex_init(&st->lock);
+
+See other recent driver reviews for the line above.
+
+> +	init_completion(&st->complete);
+> +
+> +	bus = devm_kzalloc(dev, sizeof(*bus), GFP_KERNEL);
+
+Look at the current kernel tree. How this should be done changed
+this cycle.  Some drivers crossed with that so may have this
+form for now, but everything else was involved in a mass ABI update.
+
+I can't immediately spot why bus isn't in the iio_priv() structure.
+Lifetime seems to be much the same.
+
+> +	if (!bus)
+> +		return -ENOMEM;
+> +
+> +	bus->spi = spi;
+> +
+> +	st->regmap = devm_regmap_init(dev, &ad5940_regmap_bus, bus,
+> +				      &ad5940_regmap_config);
+> +	if (IS_ERR(st->regmap))
+> +		return dev_err_probe(dev, PTR_ERR(st->regmap),
+> +				     "Failed to initialize regmap\n");
+> +
+> +	st->reset_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_LOW);
+> +	if (IS_ERR(st->reset_gpio))
+> +		return dev_err_probe(dev, PTR_ERR(st->reset_gpio),
+> +				     "Failed to get reset GPIO\n");
+
+This has a strong divide into query stuff then use it in setup().
+Better to ask for reset only where it is needed and if you don't need
+the pointer in st after that, then make it a local variable.
+There is a reason few drivers have a copy of the reset_gpio in their
+iio_priv() structures.
+
+> +
+> +	trig_type = irq_get_trigger_type(spi->irq);
+> +	if (trig_type != IRQF_TRIGGER_RISING &&
+> +	    trig_type != IRQF_TRIGGER_FALLING)
+> +		return dev_err_probe(dev, -EINVAL,
+> +				     "Trigger type must be rising or falling\n");
+
+Why?  Add a comment with a spec reference for that.
+It's more common to have level only cases due to closing races than
+edge only ones.
+
+> +
+> +	ret = devm_regulator_get_enable(dev, "avdd");
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to enable AVDD\n");
+> +
+> +	/* DVDD must be driven before IOVDD is enabled. */
+
+I'm not actually sure if the bulk regulator framework enforces strict
+ordering but if it doesn't might be nice to use that here.
+
+> +	ret = devm_regulator_get_enable(dev, "dvdd");
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to enable DVDD\n");
+> +
+> +	ret = devm_regulator_get_enable(dev, "iovdd");
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to enable IOVDD\n");
+> +
+> +	indio_dev->name = st->info->name;
+> +	indio_dev->modes = INDIO_DIRECT_MODE;
+> +	indio_dev->info = &ad5940_info;
+> +
+> +	ret = ad5940_parse_channel_config(indio_dev);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	ret = ad5940_setup(st, int_io, trig_type);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = devm_add_action_or_reset(dev, ad5940_power_down, st);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = devm_request_threaded_irq(dev, spi->irq, NULL,
+> +					ad5940_irq_handler,
+> +					trig_type | IRQF_ONESHOT,
+> +					dev_name(dev), st);
+> +	if (ret < 0)
+> +		return dev_err_probe(dev, ret, "Failed to request IRQ\n");
+
+See Andy's comment. Basically print not needed, but make sure you
+understand why and whether that is true of other error messages
+in the driver.
+
+> +
+> +	return devm_iio_device_register(dev, indio_dev);
+> +}
+
 
