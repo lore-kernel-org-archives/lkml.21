@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.193
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797188244;
-	b=xWhSp4xNxJqBSjN89hvv0jbJC6X6T2pJXSl140A+eMxz5k0qgXX+O1A/MwwcAoRTkBH5
-	 L7Eb982B7F5Khx18ZBj13w33dg+xAhKX+HCTWnELPATDDDF34ze86ps+IyLOAwZvg7XYR
-	 3mrlGIUbLcbGhmlKqJro5pNgzuIEqeIi6rzRr5RuM60+584xg0YZf+1wsMjYMp4w37NuV
-	 EB23bbauvszEpNYfAJEAZI41BTkbZmXnXULDC+0tHe0dEnfOubxYup8hODr3bAwCejtFU
-	 +3jaIg7myGQOzi9LN8jKFjrDd4D103sC1MGd8iljYLXkQR4ngn01SNj/yymknxBsEJw==
+	t=1797188249;
+	b=h620khFDOh2+TLGaDAze6KcwpiXHz0HFdEk+SBiqcVNx2QrG3n3mGTD7ds0+2wg5MRbJ
+	 Cf2r15s5uCHAaazxdSyjcLm9y2IvsEYrfrHW6UiHqLmG4OyM+Nsuu02hm1xbaBH0RKMVy
+	 Fn18rJVTVMdllW6LMonBRol7PuZL5Y9cn95EJztq4SN+m7Jmt9viENTgrsu8Zch/l/25w
+	 l8lB6+TcLJqopZ0vpkuDbL1ayTKzClQlelQ25b+oKp8M4+mAJ4G7HJ6zZQZtbYXqHXiYR
+	 CQflI1Vz28DXaeTzyZMGOT8vJCVaUlgHG6fmMoGWkKifF1qXfqWP7Fngqzf8Ef+A8xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797188244;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797188249;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gm6TOrzqCyvOXa0PgdRCSkJ4XZWymA2FMmjGvBepa7A=;
-	b=QkMkL0puCTxzmB+eLbZdzDE69ns/cO+N8E2hGZBLT9Z63PW0WzuRgMPnUnwfhH+RY5CV
-	 dyEZFsNYPav/dnYtVF+Kc7HwWWT2vEXgTrshkGKcyjsKou2cO+NJkVtdwoAq6xP6YiumF
-	 +Um7rJQNOb2NKWd9Hn/IQucotyqiSZu/rX/SnsuIggFo0VtxN4j08u+ue+UgzVl4H45JO
-	 fzGjPgoGE1KoJEaG/1FawFsEsIghVMXMIGoWxw1R+KjzClZU5aAeGRRM0qsBBHka1t9w8
-	 r1z6msKAXsgbEb+2w8BuIgSAD1DhOAw9qFh3q5qCpGIjpKKZfLj/77o5ti53R6duabw==
+	bh=FKJ/qqzpsjSvwTNyWhN+n0NmO/z7/t33Iqvp8CIu1Eg=;
+	b=dWQX02T4FlTDRryRteTkGWJtGGhg5pi2bpbDARRoHV1fhBqbLSBGGeYfVkSZve7QL/pf
+	 RVyAc6Zbq25ZFU20TEeYoeugEt35pjjV/WOdJEOQgLy8f4rnSzu2UAeLAMjUGG9Xw2c90
+	 giuVTvT3aGP9a0jzrbnV5PEuz5GPe5f3Nly7qdj8ouo54K5Q+jCQjVlHba3zbrhjukQ0P
+	 3ViTzVw9+w6kKgRXc6YfcMjsoTy57j/Gz2PmeYrWfP3+LKyS3ujR/H/wmoLP6ylI9jt0h
+	 C1TJOyqFpORH8zn27FiwJLTOaHUFK1QTxsIWQdRxB9GHmfTZI0UGaQD3BhcwThMxxrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Pf/NOjcH";
-	arc=none smtp.remote-ip=74.125.231.193
-Received: from mail-oi2-f1.google.com (mail-oi2-f1.google.com [74.125.231.193])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ugX5Jui3;
+	arc=none smtp.remote-ip=74.125.231.199
+Received: from mail-oi2-f7.google.com (mail-oi2-f7.google.com [74.125.231.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 101A0606A32F
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 18:57:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 101A0606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D7A8606A33C
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 18:57:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D7A8606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pf/NOjcH
-Received: by mail-oi2-f1.google.com with SMTP id 5614622812f47-539d2baa897so1046572b6e.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 10:57:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ugX5Jui3
+Received: by mail-oi2-f7.google.com with SMTP id 5614622812f47-4b39374fab5so1046977b6e.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 10:57:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797188243; x=1797793043; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797188247; x=1797793047; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gm6TOrzqCyvOXa0PgdRCSkJ4XZWymA2FMmjGvBepa7A=;
-        b=Pf/NOjcHDzd+z9T5GjreZ5qx0MH/59ZGfRELipdXhobi5D81PEJowX/nU8x0End9/C
-         BZJep4o44+pU4kZnnWIZY5KLpOog0fiBCiV+/k1UgEavFqOIkXZIc7yNvjTGH0fr/0sA
-         cKyhsNNPg/bJwiWXcnB7wY1GOxO/WYn3Jjw4Ar4b6ecQkX8ZcIJeoAarb6TTOQ18JIZi
-         vIfJil5CPDO/0q2mb862uIjSsx4LBoq+1eHhoMZqGgzGOKw1+9RYnXNoiaAD6tcwoNJY
-         nhDjoU9jj/GeBXP0ArXPLfBJLkV7wQlliIZVcGElM+WNF2OJlkepq+A2zGBCRJ4TMol3
-         64VA==
+        bh=FKJ/qqzpsjSvwTNyWhN+n0NmO/z7/t33Iqvp8CIu1Eg=;
+        b=ugX5Jui3GnyfwCmdCHQ41SlKbr6802V8uwN1TwkBRuBeJAN+/eFgEz0TyaXyl3+A5R
+         meKEUSrCudBhwQcpRVDYYhhd0Af3wCZG/wPo7HFGtu8+7EZUqO+EAtCPUHXhlAh3KShp
+         lXoMcBGAbtve7JHaoWtBljHqSXFFY2lNEkMk4jhxTp3WoHcA6Wlj1zZ98BIiXUl8vCT3
+         JlVSOMa5Gc8NE/g6akZY352Z77edKrSsniuWV9qyJdgxHsdpoBeaLVvTw2v6qkopGDhe
+         2REPFzVsXm6dqRPcLAWVbskhXCou4uzRr/PhGH3ZG14qbr1gQcy0bkWwsSTNeqFSiPgK
+         jpuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797188243; x=1797793043;
+        d=1e100.net; s=20260707; t=1797188247; x=1797793047;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gm6TOrzqCyvOXa0PgdRCSkJ4XZWymA2FMmjGvBepa7A=;
-        b=mwZGdoY510Msbl4ufccFWTyZTt6M/XNDEGnHaEgt3JyW5E32VyEktGiZ0KKRp5w0ci
-         fg0OnpeKVqQYh7n4YKbTmeY8NThWOWkpPDdzlnOyqcudiyBLaZMMhbhAyZvaAqjTV3xf
-         8mEQQkQ9XwBjjDGLKKjt4AWjRfriVYO6ryn/gNyb674FHChkAhYcRRU1mwuUqk3XEOtS
-         /BbXCFFfYCUEJ4EWYEu+jwdvzcbfN8uWu0V319DQtLEpBniRXiz4u+kjMRtzhmVh6P9E
-         fNlTiGZ+5afCM0Q+C/w2yYgm+fmP1zjVkABwc218PHblPVpDawY4YSfMVL3GeBi71SEr
-         wIsA==
-X-Forwarded-Encrypted: i=1; AL+hErElf3brFvpxEn27AcmW3JpOX/f7SYBzwla1/11l6nT7tcKk9jVxhAm/omZCBPJOPYQJ1bjXnXMMhisG8VM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ePuHnR0XlRaIaiJi4xcPV96bZFU6tRzZNajunnNtXDKAs+i6L
-	N6m5/rgdEAYwVbJZEmOZVO1xsC4x8tpkjRxwY7rBLUO/KoaUhIXCx+qd
-X-Gm-Gg: AZFdTZc6Ggq0tfd/4PMndc5+r/HAgVEn1butqXQe5sSnsX2xee2v+aKjFVRoN61NXrd
-	T4o5/CBwPILnjvGXSgxqGvSLOlhC+gRYF9AY4M8Qm04nU/o1wfkl4VNvNluFa9KqfRVfspG2kF5
-	JRreNeglYSbxwuI+Z3zugld5e17u1GlVbS78xfPijk0NsdbAWOhO3O/r0upkgqPznvLYx+WnlWL
-	H3PsunLzZprKCGbdqhBmrsiomip20w/+ki1TQxM7HtLOTk5RUE9YjLfg85wukb+xswxrWQGYNU0
-	VhTL85k1MRoTabX/LovkQRYtfNIMql5cuV7XU7e1WSR2api1LVaP16UHFPJ/y4wH4MlgYqY+GEu
-	Pc57qSVmsfZl4KtP082TBzyUOffY1vAiMuJdUP4oNwncqufzEs0OP7JVP5V4flFIQHknjQ+Nq6E
-	DA494m/EWnHChC6Y2DsWQhMFrBWz+r92n3ukpPGmMJiUaISb2lBzZky1wp6CUh/Z2kbUXYz0j/p
-	ZlchCUvunkwhEM1CmB4VNs/G6pCLvsq7G0FKydOn2ttaHb+O+8BW4h6wBUMUceV/eofAn9qZPLe
-	C1hpRODWeLdopjfjtxEJ16x08dQC/K5xCfD4I5N5DF6545Se
-X-Received: by 2002:a05:6808:4498:b0:4d6:9283:1df2 with SMTP id 5614622812f47-57fe9bfc270mr6074688b6e.61.1797188242932;
-        Sun, 13 Dec 2026 10:57:22 -0800 (PST)
+        bh=FKJ/qqzpsjSvwTNyWhN+n0NmO/z7/t33Iqvp8CIu1Eg=;
+        b=oqjg5on5tdUJGM1D2XNxlg9oHw/yi9AO9rzWPOx+hdBVC5YZ/iXrmYGJBXmiTXHRCl
+         37Weyp4otKepZ5S0NuXrt8/8l3X1qn6HKiFB9EA3MhGVcZhcoC/GCID7CZ4VdaUVuEYl
+         DjlFL6Tx8nuKWPAlQ+I7ixaeqDEo2qgomkA0vvxxYfC5CdFNccIVeAqZfKxuD8qFoOOQ
+         12pa2eyY3m2QkVAIUsr4NpgZwrMu9U07OZoyLxnVcMeGCLxha2D+DQVx4wmftpXowA/r
+         xtFkNeFRfIplutSht/DgO9tMxBnvhT4P1vOps7yAKY+StcrNbA6mIIBo9ng2DZx2kCYL
+         7zJg==
+X-Forwarded-Encrypted: i=1; AL+hErGFACnRPXYibU1udk5GNaIjpePPWDoLIen6YsB/5vpPWQ7QrHb8Q3zD87VshxdXz1hvmlPXXl0traA1/bA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/T181h6mClvAkMeR/Kqzw7WOdt7KaJw+rZOY+BkK9y1pfP5fHX
+	cFI7xRR0Y6jZyBLCVvJwKQ9DAY3DltKWiHj0If9LlqNvc9mD+oOKAmZn
+X-Gm-Gg: AZFdTZfj88l3GcR/dLAPlqBQNolLMLm46h5NRywv+3LnXodC+pfgDTH8WFFh8uAafC1
+	Y0yPFdgKg5mav7WP6HDiEJjaaBG3tpZ0hSzHkLUxEWHY8KFJREwPD+TGNCBT+lJWeGoSLrQ/uex
+	eh4ISWjeruOiOIyuJLuN9y46qzxHb8AsSOkIDoE9BXTicKJ1FS22sBli/lltE9vYBCsihDi2rtb
+	X11WCOS8ojFonsVaQwqbXXDmSyEVRxK8dixstcjoiwQcjELQjGmRSMSMZwUxWmW87410JPiGmH1
+	0+3iOls2iz7Pz1FB6ceH6iRQ2aQqSZ0o77WmxxPYWfNqPmUWl5hBbzr/Bp3/9PhgIYbvmsx0sKy
+	KT46rv9eFxgxq8Du6kpXlAK4kR4PG/nygqr0AIPYyrHqVSIxoZ+zkZKCom+Gvs1+QsnHOKL3mmW
+	EliXT2ySMZlq1IoBkWT+1dwwkSPLUZGCIYPM0cFNNbLr1QjTmHyUhsi8qXN1e07q8P6tC50CuzP
+	mVcU4yZhE7zrou7fhoCjgtg6kw475BnBZiq9U6mO+ViMck06iCE1YDrV0cvZSeRs724z7o3a7Sn
+	PSm5bAYxU6jF+kvzVXSH5pCmJA==
+X-Received: by 2002:a05:6808:c1d1:b0:573:680:4bc3 with SMTP id 5614622812f47-57fea1f0616mr5667403b6e.58.1797188246921;
+        Sun, 13 Dec 2026 10:57:26 -0800 (PST)
 Received: from AERO17 ([2604:a00:101:c:216:3eff:fe2e:ad51])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57fe7236f8fsm4356287b6e.17.2026.12.13.10.57.19
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57fe7236f8fsm4356287b6e.17.2026.12.13.10.57.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 10:57:22 -0800 (PST)
+        Sun, 13 Dec 2026 10:57:26 -0800 (PST)
 From: Pufan Jin <cyan2254650260@gmail.com>
 To: Bartosz Golaszewski <brgl@kernel.org>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
@@ -87,9 +87,9 @@ Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
 	Krzysztof Kozlowski <krzk@kernel.org>,
 	linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 5/6] reset: core: use gpio_device_find_by_reference() for reset-gpios
-Date: Mon, 14 Dec 2026 02:56:55 +0800
-Message-ID: <20261213185656.204894-6-cyan2254650260@gmail.com>
+Subject: [PATCH v3 6/6] gpiolib: kunit: add tests for gpio_device_find_by_reference()
+Date: Mon, 14 Dec 2026 02:56:56 +0800
+Message-ID: <20261213185656.204894-7-cyan2254650260@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213185656.204894-1-cyan2254650260@gmail.com>
 References: <20261213185656.204894-1-cyan2254650260@gmail.com>
@@ -104,152 +104,382 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__fwnode_reset_control_get() parses the "reset-gpios" property via
-fwnode_property_get_reference_args() and __reset_add_reset_gpio_device()
-passes args->args[0] directly as the hardware GPIO offset and checks
-args->args[1] <= GPIO_ACTIVE_LOW.
+Add KUnit test coverage in drivers/gpio/gpiolib-kunit.c for the new
+gpio_device_find_by_reference() API and parent gpio_device preference in
+swnode GPIO lookup:
 
-This fails on GPIO controllers with a custom of_xlate() callback such as
-tegra186-gpio, where devicetree pin specifiers are encoded as port/pin
-coordinates rather than raw hardware offsets. It also rejects
-devicetree bindings whose #gpio-cells is not 2 and cannot translate OF
-flags such as open-drain or transitory.
-
-Use gpio_device_find_by_reference() in __reset_add_reset_gpio_device()
-to parse "reset-gpios", resolve the target gpio_device, and translate
-the firmware arguments into a chip-relative hardware offset and Linux
-enum gpio_lookup_flags bitmask. This removes the #gpio-cells == 2 check
-for devicetree providers and the manual flag check in reset core.
-Software-node GPIO references remain 2-cell.
+- Basic software-node lookup returning gpio_device, reference arguments,
+  hardware offset, and lookup flags.
+- Optional NULL output pointers for args, offset, and lflags.
+- Fallback to fwnode->secondary when the primary fwnode lacks the
+  property.
+- Error handling for NULL inputs (-EINVAL), missing property (-ENOENT),
+  unregistered software node or provider (-EPROBE_DEFER), and
+  out-of-range offset (-EINVAL).
+- Parent gpio_device matching and -ENODEV after parent removal when
+  multiple gpio_devices share one fwnode.
 
 Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
 ---
- drivers/reset/core.c | 61 ++++++++++++--------------------------------
- 1 file changed, 17 insertions(+), 44 deletions(-)
+ drivers/gpio/gpiolib-kunit.c | 322 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 322 insertions(+)
 
-diff --git a/drivers/reset/core.c b/drivers/reset/core.c
-index 38e189d04d..b39ed8b9cd 100644
---- a/drivers/reset/core.c
-+++ b/drivers/reset/core.c
-@@ -14,7 +14,6 @@
- #include <linux/export.h>
- #include <linux/fwnode.h>
- #include <linux/gpio/driver.h>
--#include <linux/gpio/machine.h>
- #include <linux/gpio/property.h>
- #include <linux/idr.h>
- #include <linux/kernel.h>
-@@ -1006,27 +1005,19 @@ static bool fwnode_reference_args_equal(const struct fwnode_reference_args *left
+diff --git a/drivers/gpio/gpiolib-kunit.c b/drivers/gpio/gpiolib-kunit.c
+index 4ebfaeaaa6..9e00417139 100644
+--- a/drivers/gpio/gpiolib-kunit.c
++++ b/drivers/gpio/gpiolib-kunit.c
+@@ -30,6 +30,9 @@
+ #define GPIO_TEST_PROVIDER_NGPIO	4
+ 
+ KUNIT_DEFINE_ACTION_WRAPPER(gpio_device_put_wrapper, gpio_device_put, struct gpio_device *);
++KUNIT_DEFINE_ACTION_WRAPPER(fwnode_handle_put_wrapper, fwnode_handle_put,
++			    struct fwnode_handle *);
++KUNIT_DEFINE_ACTION_WRAPPER(gpiochip_remove_wrapper, gpiochip_remove, struct gpio_chip *);
+ 
+ static void gpio_test_device_check_bound(struct kunit *test,
+ 					 struct device *dev, bool expected)
+@@ -277,9 +280,88 @@ static void gpio_swnode_lookup_by_secondary(struct kunit *test)
+ 	KUNIT_ASSERT_TRUE(test, pdata->gpio_ok);
  }
  
- /*
-- * @np: OF-node associated with the consumer
-- * @args: Reference to the GPIO provider with all the args like GPIO number
-+ * @fwnode: Firmware node associated with the consumer
-+ * @args: Output for the parsed GPIO provider reference arguments
-  */
- static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
--					 const struct fwnode_reference_args *args)
-+					 struct fwnode_reference_args *args)
- {
- 	struct property_entry properties[3] = { };
--	unsigned int offset, flags, lflags;
- 	struct reset_gpio_lookup *rgpio_dev;
-+	unsigned long lflags;
- 	struct device *parent;
-+	unsigned int offset;
- 	int ret, prop = 0;
- 
--	/*
--	 * Currently only #gpio-cells=2 is supported with the meaning of:
--	 * args[0]: GPIO number
--	 * args[1]: GPIO flags
--	 * TODO: Handle other cases.
--	 */
--	if (args->nargs != 2)
--		return -ENOENT;
--
- 	/*
- 	 * Registering reset-gpio device might cause immediate
- 	 * bind, resulting in its probe() registering new reset controller thus
-@@ -1034,27 +1025,13 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
- 	 */
- 	lockdep_assert_not_held(&reset_list_mutex);
- 
--	offset = args->args[0];
--	flags = args->args[1];
--
--	/*
--	 * Later we map GPIO flags between OF and Linux, however not all
--	 * constants from include/dt-bindings/gpio/gpio.h and
--	 * include/linux/gpio/machine.h match each other.
--	 *
--	 * FIXME: Find a better way of translating OF flags to GPIO lookup
--	 * flags.
--	 */
--	if (flags > GPIO_ACTIVE_LOW) {
--		pr_err("reset-gpio code does not support GPIO flags %u for GPIO %u\n",
--		       flags, offset);
--		return -EINVAL;
--	}
--
- 	struct gpio_device *gdev __free(gpio_device_put) =
--			gpio_device_find_by_fwnode(args->fwnode);
--	if (!gdev)
--		return -EPROBE_DEFER;
-+		gpio_device_find_by_reference(fwnode, "reset-gpios", args,
-+					      &offset, &lflags);
-+	if (IS_ERR(gdev))
-+		return PTR_ERR(gdev);
++static void gpio_swnode_lookup_prefer_parent(struct kunit *test)
++{
++	struct property_entry properties[2] = { };
++	struct platform_device_info pdevinfo;
++	struct platform_device *child;
++	struct fwnode_handle *prov_fwnode;
++	struct gpio_device *gdev0, *gdev1;
++	struct gpio_chip *gc0, *gc1;
++	struct gpio_desc *desc;
++	int ret;
 +
-+	struct fwnode_handle *provider __free(fwnode_handle) = args->fwnode;
++	prov_fwnode = kunit_software_node_register(test, &gpio_test_provider_swnode);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, prov_fwnode);
++
++	gc0 = kunit_kzalloc(test, sizeof(*gc0), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, gc0);
++	gc0->label = "gpio-test-bank0";
++	gc0->base = -1;
++	gc0->ngpio = GPIO_TEST_PROVIDER_NGPIO;
++	gc0->fwnode = prov_fwnode;
++	gc0->owner = THIS_MODULE;
++
++	ret = gpiochip_add_data(gc0, NULL);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	ret = kunit_add_action_or_reset(test, gpiochip_remove_wrapper, gc0);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	gc1 = kunit_kzalloc(test, sizeof(*gc1), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, gc1);
++	gc1->label = "gpio-test-bank1";
++	gc1->base = -1;
++	gc1->ngpio = GPIO_TEST_PROVIDER_NGPIO;
++	gc1->fwnode = prov_fwnode;
++	gc1->owner = THIS_MODULE;
++
++	ret = gpiochip_add_data(gc1, NULL);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	ret = kunit_add_action_or_reset(test, gpiochip_remove_wrapper, gc1);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	gdev0 = gpio_device_find_by_fwnode(prov_fwnode);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, gdev0);
++	ret = kunit_add_action_or_reset(test, gpio_device_put_wrapper, gdev0);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	gdev1 = gpio_device_find_by_label("gpio-test-bank1");
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, gdev1);
++	ret = kunit_add_action_or_reset(test, gpio_device_put_wrapper, gdev1);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	KUNIT_ASSERT_PTR_NE(test, gdev0, gdev1);
++
++	properties[0] = PROPERTY_ENTRY_GPIO("foo-gpios",
++					    &gpio_test_provider_swnode,
++					    0, GPIO_ACTIVE_HIGH);
++
++	pdevinfo = (struct platform_device_info){
++		.name = "gpio-test-parent-child",
++		.id = PLATFORM_DEVID_NONE,
++		.parent = gpio_device_to_device(gdev1),
++		.properties = properties,
++	};
++
++	child = kunit_platform_device_register_full(test, &pdevinfo);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, child);
++
++	desc = gpiod_get(&child->dev, "foo", GPIOD_ASIS);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, desc);
++	KUNIT_EXPECT_PTR_EQ(test, gpiod_to_gpio_device(desc), gdev1);
++	gpiod_put(desc);
++
++	kunit_release_action(test, gpiochip_remove_wrapper, gc1);
++
++	desc = gpiod_get(&child->dev, "foo", GPIOD_ASIS);
++	KUNIT_EXPECT_TRUE(test, IS_ERR(desc));
++	KUNIT_EXPECT_EQ(test, PTR_ERR(desc), -ENODEV);
++}
++
+ static struct kunit_case gpio_swnode_lookup_tests[] = {
+ 	KUNIT_CASE(gpio_swnode_lookup_by_primary),
+ 	KUNIT_CASE(gpio_swnode_lookup_by_secondary),
++	KUNIT_CASE(gpio_swnode_lookup_prefer_parent),
+ 	{ }
+ };
  
- 	guard(mutex)(&reset_gpio_lookup_mutex);
+@@ -995,12 +1077,252 @@ static struct kunit_suite gpio_lookup_tables_suite = {
+ 	.init = gpio_test_register_drivers,
+ };
  
-@@ -1065,11 +1042,11 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
- 			 * and stop here.
- 			 */
- 			reset_gpio_add_devlink(fwnode, rgpio_dev);
-+			args->fwnode = no_free_ptr(provider);
- 			return 0;
- 		}
- 	}
++static int gpio_find_by_reference_init(struct kunit *test)
++{
++	int ret;
++
++	ret = kunit_platform_driver_register(test, &gpio_test_provider_driver);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	return 0;
++}
++
++static struct platform_device *
++gpio_find_by_reference_register_provider(struct kunit *test)
++{
++	struct platform_device_info pdevinfo = {
++		.name = GPIO_TEST_PROVIDER,
++		.id = PLATFORM_DEVID_NONE,
++		.swnode = &gpio_test_provider_swnode,
++	};
++	struct platform_device *pdev;
++
++	pdev = kunit_platform_device_register_full(test, &pdevinfo);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, pdev);
++
++	gpio_test_device_check_bound(test, &pdev->dev, true);
++
++	return pdev;
++}
++
++static void gpio_find_by_reference_swnode(struct kunit *test)
++{
++	struct property_entry properties[2] = { };
++	struct fwnode_reference_args args = { };
++	struct fwnode_handle *cons_fwnode;
++	struct platform_device *prvd;
++	struct gpio_device *gdev;
++	unsigned long lflags = 0;
++	unsigned int offset = 0;
++	int ret;
++
++	prvd = gpio_find_by_reference_register_provider(test);
++
++	properties[0] = PROPERTY_ENTRY_GPIO("reset-gpios",
++					    &gpio_test_provider_swnode,
++					    2, GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN);
++
++	cons_fwnode = kunit_fwnode_create_software_node(test, properties, NULL);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, cons_fwnode);
++
++	gdev = gpio_device_find_by_reference(cons_fwnode, "reset-gpios",
++					     &args, &offset, &lflags);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, gdev);
++
++	ret = kunit_add_action_or_reset(test, gpio_device_put_wrapper, gdev);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	ret = kunit_add_action_or_reset(test, fwnode_handle_put_wrapper, args.fwnode);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	KUNIT_EXPECT_STREQ(test, gpio_device_get_label(gdev), GPIO_TEST_PROVIDER);
++	KUNIT_EXPECT_EQ(test, offset, 2);
++	KUNIT_EXPECT_EQ(test, lflags, GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN);
++	KUNIT_EXPECT_PTR_EQ(test, args.fwnode, dev_fwnode(&prvd->dev));
++	KUNIT_EXPECT_EQ(test, args.nargs, 2);
++	KUNIT_EXPECT_EQ(test, args.args[0], 2);
++	KUNIT_EXPECT_EQ(test, args.args[1], GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN);
++}
++
++static void gpio_find_by_reference_optional_outputs(struct kunit *test)
++{
++	struct property_entry properties[2] = { };
++	struct fwnode_handle *cons_fwnode;
++	struct gpio_device *gdev;
++	int ret;
++
++	gpio_find_by_reference_register_provider(test);
++
++	properties[0] = PROPERTY_ENTRY_GPIO("reset-gpios",
++					    &gpio_test_provider_swnode,
++					    1, GPIO_ACTIVE_HIGH);
++
++	cons_fwnode = kunit_fwnode_create_software_node(test, properties, NULL);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, cons_fwnode);
++
++	gdev = gpio_device_find_by_reference(cons_fwnode, "reset-gpios",
++					     NULL, NULL, NULL);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, gdev);
++
++	ret = kunit_add_action_or_reset(test, gpio_device_put_wrapper, gdev);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	KUNIT_EXPECT_STREQ(test, gpio_device_get_label(gdev), GPIO_TEST_PROVIDER);
++}
++
++static void gpio_find_by_reference_secondary_fwnode(struct kunit *test)
++{
++	struct property_entry properties[2] = { };
++	struct fwnode_reference_args args = { };
++	struct fwnode_handle *primary, *secondary;
++	struct platform_device *prvd;
++	struct gpio_device *gdev;
++	unsigned long lflags = 0;
++	unsigned int offset = 0;
++	int ret;
++
++	prvd = gpio_find_by_reference_register_provider(test);
++
++	properties[0] = PROPERTY_ENTRY_GPIO("reset-gpios",
++					    &gpio_test_provider_swnode,
++					    3, GPIO_ACTIVE_LOW);
++
++	secondary = kunit_fwnode_create_software_node(test, properties, NULL);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, secondary);
++
++	primary = kunit_kzalloc(test, sizeof(*primary), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, primary);
++
++	fwnode_init(primary, NULL);
++	primary->secondary = secondary;
++
++	gdev = gpio_device_find_by_reference(primary, "reset-gpios",
++					     &args, &offset, &lflags);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, gdev);
++
++	ret = kunit_add_action_or_reset(test, gpio_device_put_wrapper, gdev);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	ret = kunit_add_action_or_reset(test, fwnode_handle_put_wrapper, args.fwnode);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	KUNIT_EXPECT_EQ(test, offset, 3);
++	KUNIT_EXPECT_EQ(test, lflags, GPIO_ACTIVE_LOW);
++	KUNIT_EXPECT_PTR_EQ(test, args.fwnode, dev_fwnode(&prvd->dev));
++}
++
++static void gpio_find_by_reference_invalid_args(struct kunit *test)
++{
++	struct property_entry properties[1] = { };
++	struct fwnode_handle *cons_fwnode;
++	struct gpio_device *gdev;
++
++	cons_fwnode = kunit_fwnode_create_software_node(test, properties, NULL);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, cons_fwnode);
++
++	gdev = gpio_device_find_by_reference(NULL, "reset-gpios",
++					     NULL, NULL, NULL);
++	KUNIT_EXPECT_TRUE(test, IS_ERR(gdev));
++	KUNIT_EXPECT_EQ(test, PTR_ERR(gdev), -EINVAL);
++
++	gdev = gpio_device_find_by_reference(cons_fwnode, NULL,
++					     NULL, NULL, NULL);
++	KUNIT_EXPECT_TRUE(test, IS_ERR(gdev));
++	KUNIT_EXPECT_EQ(test, PTR_ERR(gdev), -EINVAL);
++}
++
++static void gpio_find_by_reference_missing_property(struct kunit *test)
++{
++	struct property_entry properties[1] = { };
++	struct fwnode_handle *cons_fwnode;
++	struct gpio_device *gdev;
++
++	cons_fwnode = kunit_fwnode_create_software_node(test, properties, NULL);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, cons_fwnode);
++
++	gdev = gpio_device_find_by_reference(cons_fwnode, "reset-gpios",
++					     NULL, NULL, NULL);
++	KUNIT_EXPECT_TRUE(test, IS_ERR(gdev));
++	KUNIT_EXPECT_EQ(test, PTR_ERR(gdev), -ENOENT);
++}
++
++static void gpio_find_by_reference_unregistered_provider(struct kunit *test)
++{
++	static const struct software_node unreg_swnode = {
++		.name = "gpio-test-unregistered-provider",
++	};
++	struct property_entry properties[2] = { };
++	struct fwnode_handle *cons_fwnode, *prov_fwnode;
++	struct gpio_device *gdev;
++
++	properties[0] = PROPERTY_ENTRY_GPIO("reset-gpios", &unreg_swnode,
++					    0, GPIO_ACTIVE_HIGH);
++
++	cons_fwnode = kunit_fwnode_create_software_node(test, properties, NULL);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, cons_fwnode);
++
++	/* Referenced software_node is not registered with fwnode yet. */
++	gdev = gpio_device_find_by_reference(cons_fwnode, "reset-gpios",
++					     NULL, NULL, NULL);
++	KUNIT_EXPECT_TRUE(test, IS_ERR(gdev));
++	KUNIT_EXPECT_EQ(test, PTR_ERR(gdev), -EPROBE_DEFER);
++
++	/* Software node registered, but no gpio_device bound to it yet. */
++	prov_fwnode = kunit_software_node_register(test, &unreg_swnode);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, prov_fwnode);
++
++	gdev = gpio_device_find_by_reference(cons_fwnode, "reset-gpios",
++					     NULL, NULL, NULL);
++	KUNIT_EXPECT_TRUE(test, IS_ERR(gdev));
++	KUNIT_EXPECT_EQ(test, PTR_ERR(gdev), -EPROBE_DEFER);
++}
++
++static void gpio_find_by_reference_offset_out_of_range(struct kunit *test)
++{
++	struct property_entry properties[2] = { };
++	struct fwnode_handle *cons_fwnode;
++	struct gpio_device *gdev;
++
++	gpio_find_by_reference_register_provider(test);
++
++	properties[0] = PROPERTY_ENTRY_GPIO("reset-gpios",
++					    &gpio_test_provider_swnode,
++					    GPIO_TEST_PROVIDER_NGPIO,
++					    GPIO_ACTIVE_HIGH);
++
++	cons_fwnode = kunit_fwnode_create_software_node(test, properties, NULL);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, cons_fwnode);
++
++	gdev = gpio_device_find_by_reference(cons_fwnode, "reset-gpios",
++					     NULL, NULL, NULL);
++	KUNIT_EXPECT_TRUE(test, IS_ERR(gdev));
++	KUNIT_EXPECT_EQ(test, PTR_ERR(gdev), -EINVAL);
++}
++
++static struct kunit_case gpio_find_by_reference_tests[] = {
++	KUNIT_CASE(gpio_find_by_reference_swnode),
++	KUNIT_CASE(gpio_find_by_reference_optional_outputs),
++	KUNIT_CASE(gpio_find_by_reference_secondary_fwnode),
++	KUNIT_CASE(gpio_find_by_reference_invalid_args),
++	KUNIT_CASE(gpio_find_by_reference_missing_property),
++	KUNIT_CASE(gpio_find_by_reference_unregistered_provider),
++	KUNIT_CASE(gpio_find_by_reference_offset_out_of_range),
++	{ }
++};
++
++static struct kunit_suite gpio_find_by_reference_test_suite = {
++	.name = "gpio-find-by-reference",
++	.test_cases = gpio_find_by_reference_tests,
++	.init = gpio_find_by_reference_init,
++};
++
+ kunit_test_suites(
+ 	&gpio_swnode_lookup_test_suite,
+ 	&gpio_swnode_probe_order_test_suite,
+ 	&gpio_unbind_with_consumers_test_suite,
+ 	&gpio_swnode_hog_test_suite,
+ 	&gpio_lookup_tables_suite,
++	&gpio_find_by_reference_test_suite,
+ );
  
--	lflags = GPIO_PERSISTENT | (flags & GPIO_ACTIVE_LOW);
- 	parent = gpio_device_to_device(gdev);
- 	properties[prop++] = PROPERTY_ENTRY_STRING("compatible", "reset-gpio");
- 	properties[prop++] = PROPERTY_ENTRY_GPIO("reset-gpios", parent->fwnode, offset, lflags);
-@@ -1099,6 +1076,7 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
- 
- 	reset_gpio_add_devlink(fwnode, rgpio_dev);
- 	list_add(&rgpio_dev->list, &reset_gpio_lookup_list);
-+	args->fwnode = no_free_ptr(provider);
- 
- 	return 0;
- 
-@@ -1171,18 +1149,13 @@ __fwnode_reset_control_get(struct fwnode_handle *fwnode, const char *id, int ind
- 		 * There can be only one reset-gpio for regular devices, so
- 		 * don't bother with the "reset-gpios" phandle index.
- 		 */
--		ret = fwnode_property_get_reference_args(fwnode, "reset-gpios",
--							 "#gpio-cells", 0, 0, &args);
-+		ret = __reset_add_reset_gpio_device(fwnode, &args);
-+		if (ret == -ENOENT && optional)
-+			return NULL;
- 		if (ret)
--			return optional ? NULL : ERR_PTR(ret);
-+			return ERR_PTR(ret);
- 
- 		gpio_fallback = true;
--
--		ret = __reset_add_reset_gpio_device(fwnode, &args);
--		if (ret) {
--			fwnode_handle_put(args.fwnode);
--			return ERR_PTR(ret);
--		}
- 	}
- 
- 	guard(mutex)(&reset_list_mutex);
+ MODULE_DESCRIPTION("Test module for the GPIO subsystem");
 -- 
 2.56.1
 
