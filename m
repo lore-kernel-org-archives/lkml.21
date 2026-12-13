@@ -1,98 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797199923;
-	b=4Og3Fk5ztEbRHo1w1ZB1zLt/mUnwZTNMRd8DIYyOh49UAIPBTuvyzYCzLrs/tYl9k6ic
-	 +lpn6eKSjMecC7cn4O+mgscDMfxy6QXDtCVUgnM1tpmeGiwqvn/iT/Z27epDlsTwNnPFN
-	 Ii8jwpmIyzOxxVNEHoc4PqK3kWMeAR/rjmxTt50RTcaQkWNFDmD86JJdBDVAHm4kmG11L
-	 nMwNTVqA9sX9TTks8Q0l9EDpbcKm+fXFLBbe+0HOBxb9llW4/BC1WAgytoWGLXP2iBXMU
-	 x5qon+za5OJRT22VXS+NbqSvzU2VE3a7nUt/d/6DmcmBbve7RWYCmSMQkMPlb9WVGWA==
+	t=1797199932;
+	b=GkyY3qJoZQWNPBNW/dev3oZPL1FkiXbuQuqwosfB3KUM+1jT4FnJSn6rA06h5Y5KQtqC
+	 H690J9Rh66NmwbjDXsOCNatB1S9HuhTg8r/cl9UU2CPJOkUXWl7YoXtLtjvFZ4i27TB21
+	 iuI4JvI1XJ4wXX6h0Vu6BR6NpR7rmxXpjh5b/rxVWbi0Hp900cu3ZLndA1pSPTcyI5z5H
+	 uGvvuUahnsbH3C48UjyV2QNT6amLwrh6zMa0zhlYT798dgqvJxt93VNQ94F0rlaIYbev9
+	 dlcMX76jB+AgSH2ibT51cVyp0oOqae6Z65MgEF4ZguXsUWFJnwp5aRPseZarz6l9tJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797199923;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=9PujCsZH4aeM7ofyT/iRR4bDH08rWyYjpPX0MwlRK2Q=;
-	b=I2MDiB619yP7a+PVAfBD00oeQ7VuXPtB0QcTeTAvzF1mAnCelQx0MZpxjuZLIIZ9VjZ0
-	 CLAaOwqiQh9bRZk7Jg6JGrcXkkj89xaeIJDUy1V+OPYtqzssmOExU1HQCsCPDaHXevnBZ
-	 gXBuRnS8YXQGAGoReSrdEPPlaA+Xl//iYW4YiWYI64S4C5vVfIOAnCAS+PPYO8zzqliAj
-	 4dlhV2fmh3AHIDLXFvNW9QqTirAw8yrYxJZ///YJy1d0JFBlKPUbDJpfz8lnaj//i2rLb
-	 g6c+EzbJ+nQb+qvnKlZ0hyqQ8g3gFpv76SGvmZbmoIJCIGXI4yVGIDjoHHNra4L1Bnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797199932;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=hL8wFy29VEd2mQuUHUU/XKLtClr8kuHsbtDnZPBOx/o=;
+	b=fg+1z8URlbWkEAQInXLiDw6tmMcbOxW6z7MgDEqe46dJTpGcVnwfKsWISl3ZXKN+eS5P
+	 oae+4AZi79dM/ZuiK4tPViXCvGH0yiXVqjrOpoDY2IEaBdzbxbzeov6urFTZdeqTRToPz
+	 onqan8/fqW/lFxdpuaJ8aomayJVNiUakMmmCrv+UjvQsVcKb0jOT0RP4adC3OTnUWJI0n
+	 r7/iVITT8mXvTGjiTaLYYeJk8GELoyhHSRNKx41pF5Vv3oqQEKTh8Nat1FgT8QIohAHdK
+	 1DeHi5etwj8tgXwk75rEuCFSERAKPCl2+Y2MUIgXF51GL8a2TL+UIKafpSzaCnKurAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LBvJS99O;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xDawojFK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1188E606A330
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:12:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1188E606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 156D7606A31D;
+	Sun, 13 Dec 2026 22:12:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LBvJS99O
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38747f42472so4213348eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:12:02 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xDawojFK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A13F1F00936;
+	Sun, 13 Dec 2026 22:12:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797199922; x=1797804722; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9PujCsZH4aeM7ofyT/iRR4bDH08rWyYjpPX0MwlRK2Q=;
-        b=LBvJS99ORkNACuD3n5Qsm9sp1W8LNDDJKJLAXhl+zZrDkpRr5rO4VEDCnkkVreyzRQ
-         AxvAzE7NciHfxs+kqtPXaPzpdZKy3BbuQIY5VpW/pwRWChZIQgEwXos5tnNJEaXL2QWa
-         vXxapz4lFrPEIlVlvIn0SdJokAldbjVLd8MaAHPfnJl5GD1PPbgrtW+KS8HVr6xKnL2R
-         Rsk5CX7ytL+V257qMwvFZSWCFJtTWw3iHgL3WVw2QnWf8gBYQh4zDSZ/MB8oBmcsbkMD
-         Wt25Kr/pxdD0xh6VZUG0GhsiWo81tv/lvKcUMukYlRKGY1ruZpuXgbOXFwTQUeqXsijI
-         MH8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797199922; x=1797804722;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9PujCsZH4aeM7ofyT/iRR4bDH08rWyYjpPX0MwlRK2Q=;
-        b=byIqlhAQQMBwMM9rwCMoLI0UfTQ7XPQNJ4J5j59ibuJMq0e5H7keNpTbiSDKdxDCG3
-         RkmLm90x/OuOej1kE2SX/2RdnYKMxEHq+ecrNDLpxd4428mIUQUR65vHgbFPlXuUZgfd
-         nrDzxHgTM3RQVQNw/hvt6eJlIPBr8LRP4bE8ELjkIZbblqV4hjugt5wXtpq8Z66R3LRX
-         2jckp7mRgttirASTi9RDt0hGi43eJi3cCdwW7NPhEcxTQv28Vqray18WQPDsfmn41E4F
-         2vmh95Fb9AtbVsyIDd5gRwuRStZgGa+FqMAV2BZyLAr2rzqlNp5pxkZVY0Q51O+TUPRc
-         xlxQ==
-X-Forwarded-Encrypted: i=1; AL+hErFFgQEdyCZxg3M8IrnNMJdT5UJDR9b7bEcmVJnkQH4UaC3FBQas4z4+UVB8KsMsCm1zXVSYYE6sG6NlUQY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjnBvs/IL5MbSP5LIMKRew1dxGli8Z4oL7lUucnPIX48tLhjgg
-	P0xLAwg6Q1l+5k87sIxYBdZJxi8yIpMv78XLsYSv+W//MOfLSQJ6/+H2
-X-Gm-Gg: AZFdTZdVy+lmBL65Qr4Z43h9TFpuZDiTJCpC3p8DMGToI92yTPj+1pee+HaXiyWThfT
-	OVIxnSPquZNzuPJnR+/S5saCXzCt5w2qIgPq5FiQI9EH0d2XoQGKICXIuw5h3Tl6fcZdnvwL7v2
-	Wd70MX5sVmLwzO1LpS2kdtSvlp4z6SaQevBsixakbBYOH8ZTgAvwxX9o7I/Vjcdz29FHJBdL8AU
-	53DdmOLZdXcqISt4h5Xx356dV9Z3W3eiOyjw7J17qrgrMGfAhHhGM25OSYsQTRZPQsW8k5Kq3VI
-	j3DBiSPD3hiSfPe72tWajkOWLY4781iuyUfrdvB5JJVd/vkj57sVx59V1IGKsQtEdlyygTsT3vo
-	nAw0ecKhiodnq7QpOvv1Y/9R3uXACMv0nY3XUJVPzf5peNvFP8gu655SxD3HW94iQYykmG+HYfj
-	dl5qiFQLxbkJfGivb02km5b6AX8Ve5JC/oqfROrPCt7DO2QPbpAl5Zjrx0zxcUvicn7zCcVddK9
-	1WwYgdhOQeOMDb5HW6RkTFUE9rDRlw/jlgOgTS75IRUXfzMfuiGOpxhYgHNm8TxtSnnjFpW0sOu
-	hD1OYoDmJJx6DHodVLHrGJVIN3e2h9BVgvql8jkMrBmcC0jugqKGEOhcph4KWBDFSlHuuczd2jp
-	yGXUlvrnGBCGo3ZWYgoeRNOQtIAAryQ==
-X-Received: by 2002:a05:7301:9f11:b0:369:1401:c5c2 with SMTP id 5a478bee46e88-389fc968239mr4987379eec.26.1797199922139;
-        Sun, 13 Dec 2026 14:12:02 -0800 (PST)
-Received: from DESKTOP-5AM7B5E.tail07e0cd.ts.net (148-64-100-120.PUBLIC.monkeybrains.net. [148.64.100.120])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f6b3385bsm22955762eec.0.2026.12.13.14.12.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 14:12:01 -0800 (PST)
-From: Bozhen Peng <bozhenpeng93@gmail.com>
-To: Ilpo Jarvinen <ilpo.jarvinen@linux.intel.com>,
-	Mingyou Chen <qby140326@gmail.com>,
-	Ilya Gladyshev <ilya.gladyshev@linux.dev>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Armin Wolf <W_Armin@gmx.de>,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 1/4] platform/x86: bitland-mifs-wmi: Allow per-model hwmon configuration
-Date: Sun, 13 Dec 2026 14:11:58 -0800
-Message-ID: <179719980519.5549.12529939946814478355.wujie-hpt-v7-1@gmail.com>
-In-Reply-To: <179719980518.5549.2797328429688097946.wujie-hpt-v7-0@gmail.com>
-References: <179719980518.5549.2797328429688097946.wujie-hpt-v7-0@gmail.com>
+	d=linux-foundation.org; s=korg; t=1797199931;
+	bh=hL8wFy29VEd2mQuUHUU/XKLtClr8kuHsbtDnZPBOx/o=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=xDawojFKkc8zcpcoiow4lhnovuL/ffHC0llk0rWlFv6UIX1O1/IbfZggzyHr/6f0O
+	 0AvnM396NSBoFw9Xf8ezyHeeFlXk/Afo6CGcizzP/+Q7+NqdwafrqjvXLtaTm73ifp
+	 T/+UMUZ1ehniHoHbA3SxXlhRWVQefV4kfC8ismUs=
+Date: Sun, 13 Dec 2026 14:12:10 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Heiko Carstens <hca@linux.ibm.com>
+Cc: Muchun Song <muchun.song@linux.dev>, "Luiz Capitulino (Red Hat)"
+ <luiz.capitulino@linux.dev>, Oscar Salvador <osalvador@suse.de>, David
+ Hildenbrand <david@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
+ <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Gerald
+ Schaefer <gerald.schaefer@linux.ibm.com>, "Liam R. Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport
+ <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Arnd Bergmann
+ <arnd@arndb.de>, kasan-dev@googlegroups.com, linux-mm@kvack.org,
+ linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/7] mm/hugetlb_vmemmap: Add page table update hooks
+ and re-enable HVO on s390
+Message-Id: <20261213141210.92d30d146f433655d6c4b7fc@linux-foundation.org>
+In-Reply-To: <20261213213234.13603Aeb-hca@linux.ibm.com>
+References: <20261210115613.2684136-1-hca@linux.ibm.com>
+	<51dec564-71eb-46c9-991d-f207dca83630@linux.dev>
+	<1F395698-F5F1-4194-A4C9-5496C4845A2B@linux.dev>
+	<20261211193500.17564Bed-hca@linux.ibm.com>
+	<DEB8C450-19B6-46A3-846D-4B38A9B44C91@linux.dev>
+	<20261213174504.10198Ac4-hca@linux.ibm.com>
+	<20261213115245.20c142ab563fcf258b116f2f@linux-foundation.org>
+	<20261213213234.13603Aeb-hca@linux.ibm.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,112 +71,57 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-The driver assumes every laptop has three fans and a CPU temperature
-reading. On my WUJIE15 PRO, MIFS only reports two fan speeds.
+On Sun, 13 Dec 2026 22:32:34 +0100 Heiko Carstens <hca@linux.ibm.com> wrote:
 
-Derive the fan count from the label array and make the temperature
-input optional. That way all models can share one hwmon channel list.
+> On Sun, Dec 13, 2026 at 11:52:45AM -0800, Andrew Morton wrote:
+> > > > >> This keeps populate and free in sync and restores the previous
+> > > > >> behavior (the out-of-range chunk is rejected at memremap time).
+> > > > >> 
+> > > > >> Please note that this will still trigger a warning, now at memremap
+> > > > >> time instead of memunmap time.
+> > > 
+> > > Andrew picked the series already up,
+> > 
+> > Well, not officially ;).  That's why I suppressed the added-to-mm email
+> > storm.  I added it to mm-new then forgot to comment the series out when
+> > rebuilding and pushing.
+> 
+> Just when I was about to prepare a v3 on top of mm-new :)
+> 
+> > It's super late in the cycle but this series seems important.
+> > 
+> > I'm planning on getting all of mm.git's MM material over to David in
+> > the next few days.
+> > 
+> > It's presently looking like I'll have to accumulate a little pile of MM
+> > material for the second week of the merge window so we can squeeze this
+> > material into that, if you feel it's important?
+> 
+> This has to wait then. I think there seems to be quite some confusion
+> which shouldn't be resolved last minute.
 
-Signed-off-by: Bozhen Peng <bozhenpeng93@gmail.com>
----
- drivers/platform/x86/bitland-mifs-wmi.c | 54 ++++++++++++++++++++-----
- 1 file changed, 45 insertions(+), 9 deletions(-)
+OK.
 
-diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
-index e0f7911faadd10c52e21cc4e19d362c2c2c0aa41..e03f98c87344ff3e5f20e8971e56ea5c333f03b8 100644
---- a/drivers/platform/x86/bitland-mifs-wmi.c
-+++ b/drivers/platform/x86/bitland-mifs-wmi.c
-@@ -94,9 +94,16 @@ struct bitland_profile_entry {
- 	bool battery;	/* Set in place of the AC entry while on battery */
- };
- 
-+struct bitland_hwmon_config {
-+	const char *const *fan_labels;
-+	size_t num_fans;
-+	bool has_cpu_temp;
-+};
-+
- struct bitland_mifs_quirks {
- 	const struct bitland_profile_entry *profile_entries;
- 	size_t num_profile_entries;
-+	const struct bitland_hwmon_config *hwmon;
- 
- 	bool return_code_at_end;
- 	bool skip_ac_type_check;
-@@ -596,12 +603,39 @@ static const struct platform_profile_ops laptop_profile_ops = {
- 	.profile_set = laptop_profile_set,
- };
- 
--static const char *const fan_labels[] = {
-+static const char *const default_fan_labels[] = {
- 	"CPU", /* 0 */
- 	"GPU", /* 1 */
- 	"SYS", /* 2 */
- };
- 
-+static const struct bitland_hwmon_config default_hwmon_config = {
-+	.fan_labels = default_fan_labels,
-+	.num_fans = ARRAY_SIZE(default_fan_labels),
-+	.has_cpu_temp = true,
-+};
-+
-+static const struct bitland_hwmon_config *
-+bitland_hwmon_config(const struct bitland_mifs_wmi_data *data)
-+{
-+	return data->quirks->hwmon ?: &default_hwmon_config;
-+}
-+
-+static umode_t laptop_hwmon_is_visible(const void *drvdata, enum hwmon_sensor_types type,
-+				       u32 attr, int channel)
-+{
-+	const struct bitland_hwmon_config *config = bitland_hwmon_config(drvdata);
-+
-+	switch (type) {
-+	case hwmon_temp:
-+		return config->has_cpu_temp ? 0444 : 0;
-+	case hwmon_fan:
-+		return channel >= 0 && channel < config->num_fans ? 0444 : 0;
-+	default:
-+		return 0;
-+	}
-+}
-+
- static int laptop_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
- 			     u32 attr, int channel, long *val)
- {
-@@ -647,13 +681,15 @@ static int laptop_hwmon_read_string(struct device *dev,
- 				    enum hwmon_sensor_types type, u32 attr,
- 				    int channel, const char **str)
- {
--	if (type == hwmon_fan && attr == hwmon_fan_label) {
--		if (channel >= 0 && channel < ARRAY_SIZE(fan_labels)) {
--			*str = fan_labels[channel];
--			return 0;
--		}
--	}
--	return -EINVAL;
-+	struct bitland_mifs_wmi_data *data = dev_get_drvdata(dev);
-+	const struct bitland_hwmon_config *config = bitland_hwmon_config(data);
-+
-+	if (type != hwmon_fan || attr != hwmon_fan_label ||
-+	    channel < 0 || channel >= config->num_fans)
-+		return -EINVAL;
-+
-+	*str = config->fan_labels[channel];
-+	return 0;
- }
- 
- static const struct hwmon_channel_info *laptop_hwmon_info[] = {
-@@ -665,7 +701,7 @@ static const struct hwmon_channel_info *laptop_hwmon_info[] = {
- };
- 
- static const struct hwmon_ops laptop_hwmon_ops = {
--	.visible = 0444,
-+	.is_visible = laptop_hwmon_is_visible,
- 	.read = laptop_hwmon_read,
- 	.read_string = laptop_hwmon_read_string,
- };
+> The warning (or better: the
+> warning from the previous code) should have been there too for Luiz
+> and you, but both of you seem to report this as something new.
+
+The hmm_test warning was there prior to this series.  After this series
+it became an oops.
+
+> I guess we first need Muchun's DIRECT_MAP_PHYSMEM_END fix, and then
+> try again.
+> 
+> > I do think a v2 series is needed, please - something which does oops at boot!
+>                                                              ^^^^^^^^^
+> That shouldn't be too hard :)
+
+n't!
+
+> Please drop (or don't pick up) this series then, I will try again next year.
+
+np, thanks.
