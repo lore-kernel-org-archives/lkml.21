@@ -1,73 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797180573;
-	b=Pfr9Z1yYtVO9jRO1Rb+G7QpKjeG2bYlpqccmrJ6cVTHCMuqO5OkT6JASlomr0JqbzoM7
-	 Axp22+pPUkPzm4+d+ASR3xG5waRmAovo9c+IkjVMMQCUMezNXN4kLLAViH4Y+hlEUFR4r
-	 wImwdfG6vvQZGhmDd7zu4Be7o9cU/ttk2DpoZ/0nfpUQa60/L5jQw9g5l1kKtifr7UIFX
-	 fR4Zx5e1Z/gVnTEq4SRnKMUVZESL3/5+FdlzRKjnHadO/FF7iH/anKHkYR/fmw6jc/Uf2
-	 pzCf9P6+AGYpDpuKbWYhZGqU2FKvY21XFq9lijDhJupGRLtyzM6hr8mMNfC9xou9Dyg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797180573;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=XSySGcDphTszgGRxJ1DjhmOyF5jfgQGFnCF6g513d+w=;
-	b=rY/gJWj1sNI9QsvOLM191vcFOGpeObR4Up4tpvE4nDBKnQjCtCSAouxXNWPcVPtVNBGr
-	 JbJCrjQjr6k4wnzhGN19qJPtL/0VI2/mY2E/qMMAjQtuOFstthOJX3FVWRNvPEwidBxVz
-	 TXLdk/r/sV4ACieHoNgFogf/8yS1+PVskD5b/VfCfgwhZXfOuhUe1+MNswx+w2UJ6Lbug
-	 nvZWB3WNpQ2CtvR1mGJq6Zzsm1Vxj5mq2xEXlQmZPac5X5nXfvx9O9bmr4vdv3y37cEIm
-	 Hg6BFoh5wL9qi8lV6ETtTYMayc6XKCi4K2cWodAYd1u0sOQjGJ81oXcF/KSZv+SczmA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LWOQK0YO;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797180629;
+	b=10TTFhQb4NNF4S6DzQ2mLCECwsZGs/5CT3gj43jo+wgvlyNNifIpA0vq2wHtONbG5bJI
+	 dZOY/VxuX1OSWIe6rH5mfVNSqqhm8p3o3G2rftF5kboZswM6E5B9EBNor3RESCUqYOPWc
+	 zpHA89rxJ+QkKe+1d/kXJSQDH3AiYlXWc6pS5+gHh3B0H75yYM1YVd5AI62vxiRxvWF5M
+	 6+buSzNFtVgVaBe5+sPVAkeElQznqk0m3DSC3buZOlcYIc0gJWSSHyXzG6dViFGQRpL+V
+	 GTxVPmUOkY3kuDEGYJuXH/wYO0phj5A4e2ygIBQYbl9PFQy4+EvLCr6idxrBJ4Ktm+g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797180629;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NVIuwtVfX3+0YCOKGdG3znp7y0oOQRVyScLgeVApXLc=;
+	b=jAPZmNqM31BdCBCxpwYHocpU2J5+htQ2icXMgBK/SJvL2fIP2yaonuzUWt6J57WeaPbc
+	 ZqxZ+ZnxH1QXfgETp6+aITDv4TtqXDnA7SyvTWLjDnMKpB4ii87Z1/4IXCllzByNyRzGU
+	 t3VmhgJb6VMpQLovgixEg1VlKZcDL+27l8sCUmHsog0JapmT1aK8plg+w81goPUo14J5F
+	 P18xP0UCle1tPohAQmc4QCvhyiO2w5Cxme8ukWmk30XyQnZLEnfFFqGRcCItlPBecSc89
+	 5XKMVSXT/g7CSSGNG0BIdDVeAgz3prK9THq3iuCx5oBSYNYDP416xBhVczDMPyo3onw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EyvQ+Ezb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E3FC606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 16:49:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 394CD606A339;
+	Sun, 13 Dec 2026 16:50:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LWOQK0YO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2245B1F01562;
-	Sun, 13 Dec 2026 16:49:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EyvQ+Ezb
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797180628;
+	b=EEiLSse3OeeanQNFJwfGByPUmi7aaXzl9u1g6JMArQJ3f6DCp7R5/0j9H9h8AoU+rysZ
+	 +xcYvwGc6JJA1A6S9FK0gYHO9OnoxPWqHVnmkaS1fl/QVLTXV+7R6MqVjquZGCBR+otOg
+	 rO5NmP9iavyfbO3tABigJq1fpN1LiNJLJxI0abt+i7PJ6llt48Re+YRhaajq4IG0NlRXQ
+	 Uyy+RJIoxgwqUpOtRyGJLr4EE1XKiny4mR9st1IbxbM4/+Lqjj1KoAIkaFRXlXyQUu0Gc
+	 uJq3T6YOwwujun2m/nJE8wQxlYKc5d4catfSvkoZjDErQWaNouabp6UB2R+cFaTslGA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797180628;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NVIuwtVfX3+0YCOKGdG3znp7y0oOQRVyScLgeVApXLc=;
+	b=YZsTxSeW6oAxvoORTXhUl9C2+ylVjbyKigAIip6rn+fIuvLLVaxx1uHToGGHl7EqrMCW
+	 ce4lnsT4MsjrIocC1+2K0cxkf1gY13cAfA+NeY48CGIDeAeEkhxhFTCBq7iM3nPaf5PeG
+	 NPzHR++Y4MzBPRaFWJ9lCCPY3BMBbd60DedNHLaNVmVKgeBN+HDkWqBefr5OxZwnCKPRe
+	 OUeXtcFvgVcXD/AyAQZXTOza4z4ilm3/CRIOw/gE2WOjHX/dBfpumjYIEeYIpbvjy1fPu
+	 t4b7POtvpx0dOk06zYlhTwEiYf5+i13mm9TBXZRamKANDb4IiE1j9/Z+22+aB/VcDDA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 69C121F01562;
+	Sun, 13 Dec 2026 16:50:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180573;
-	bh=XSySGcDphTszgGRxJ1DjhmOyF5jfgQGFnCF6g513d+w=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=LWOQK0YOyduPPydWfprMAL2TiHJzaC7BUCSo6PRrg/id6hOuVbO31dND/XIX0KukJ
-	 Jkd1oSR1u+EmAkWM7JzGdB0ZERIO8D5uGQ/GpAZg/Odf7w2hDc5QbryoMH8Swx+7ae
-	 3eFZlZCJCH3Z39QPHsMiyuwlY0cDcNqxWKmSkigGhK8FkyPWL+jn2xh+LGBMKCqVqK
-	 3y1jbn2FvCQ/REixlRkzWlL5tOxZrOVKAkMneQAPNraGMKs2RCg1+ChdoHQKU+VvGU
-	 M8XDVlqKq7dAA/qVW2ofNxQjexuo+1kwP9I4cOpVLq5sPiV5BfhCetjIHJuGKrDja0
-	 ojNS1ZgR7rdqg==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 6A73CF40066;
-	Sun, 13 Dec 2026 11:49:32 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Sun, 13 Dec 2026 11:49:32 -0500
-X-ME-Sender: <xms:nMweawibghZk5OkhrfiSiJZj9MeVItdFA8xLt7wLMqUE_7GLVdxCBA>
-    <xme:nMweaz0G1KN7FFH5kX4SRoTdUJfoFyzhy6c39qJBoK9AJTRdj3d6FgF_K0Ghoau-6
-    PojXZIfGSSERvrEQhCDge6kqr7x9sCVP1O_smUswOmMp9pgb8ut_S_u>
-X-ME-Proxy-Cause: dmFkZTECvagBVUBrcg68lmwkckGJb5HJA3e5SI6wJcbO82PTdSIh3AbCUSledPczshojBh
-    KLbI0PE+TYNBs21FEWRopz6/OykrIcsj1ySGgHu9s4ITReSFDfgTx1UzZFQaEop4Yp1us1
-    Zox2Nt9RVbaiu0UsyucSQd2emXdnGlyFis2Prpf81NRe/q5BK9d1GM40pMJJN8PXSIEJdr
-    8mYTgmAHMqLsatcsLxrV4GIfiz9jC2gPHExyfLn/tCmKJrBnJqbeRwfkb6W3d1LWDDfJfj
-    KnDQQcVwED92LjOOjbgCpP1NUPph3t7JWQF9o56En1LLcfe37YQ+vZ7z53r7Iu6siM6akZ
-    8ZBD0ey6ppwz2qAKk3pQwH9efqpTpxlMXVIsXC+bj+jk4x4QjvdaIJA3eQppVyOg4gImkT
-    WI8/bngO2Yyzbky8AGy6XPVoMFH7+Ojc5BG5WGe48IouNcy8PKQjkzOxpJyct2bKlhcnNn
-    BfVqzpRLMheAFHJauAmxZvilIE5NCGf4t1IZ5wNmp7EyK5yyezKOypNBVvNFDQzjmC1f52
-    tQ6htuu5do8YD9gjNSyQjFkRUh1QwzXpOonvjJWoNbwotpJQWxPeDNvK8qunVLcPeYQkx9
-    g/Ig0L3CTmfobAkhJFP9cnX83vIpOryiImCP+vno2bNm9DQIDEYoUg7TGEIg
-X-ME-Proxy: <xmx:nMwea6Ol_gcr1FVc9FfNy30u68KzlcGaJklRPjyyMGAgDoQmOEsHiA>
-    <xmx:nMwea-9vgxXlSlFMlFSkIjlO5ZPKBoAkvEJcMjp9yeCgsJWj8wZbVA>
-    <xmx:nMwea8HLm0WDZ4r46i6Rdq-qe__ZpVnuOqXCy1AWK_laM1WAkkKjsg>
-    <xmx:nMwea9g3w5JpFgRtyJY7Fg2RpHoJWQZzkd6wLfO386ACk1K3lBqXvg>
-    <xmx:nMweaxuZ5TVZ9D0UW6jwxmj8GrIZeZTBwG1cwdu1kMqE5nMfzuxPLUs5>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 4B9E6780070; Sun, 13 Dec 2026 11:49:32 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1797180628;
+	bh=NVIuwtVfX3+0YCOKGdG3znp7y0oOQRVyScLgeVApXLc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=EyvQ+EzbgWawcHu2OMZwtbqf34shoW1rUsBQNQD7+UQeDdCemUn7g8ompEHFlymSc
+	 CJSe01oOkt2Yd34g4WCZmHPnxXu/4rLI9Ysg4DnrIY84V145czVIO6Q/Y1hx5L2ihF
+	 7bY2R8aXtXR2xsl+86Wczq443oZsKuNstbffItT/TYjYhne9e7l5tq5J+e7/vV/TpA
+	 IiHiNYokL3AOVs2dwgowG4LXFqukxoUGfJuZFizuGu+hAo15vTxH0e4QWuPeHVobCj
+	 XadYgRDMIiO83hkNwxyI3hQrZUUU6BXU4ZkYz0W1xlpaSSGmEdAD1P6dufrwmNH6YH
+	 wln448HqsD5Sg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id ECAF75358C;
+	Sun, 13 Dec 2026 16:50:27 +0000 (UTC)
+From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
+Date: Sun, 13 Dec 2026 22:20:27 +0530
+Subject: [PATCH v2 1/2] dt-bindings: watchdog: mediatek,mtk-wdt: Add MT6983
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,75 +82,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AREctHaunoS3
-Date: Sun, 13 Dec 2026 11:49:11 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Andrew Stellman" <bugs@stellman-greene.com>,
- "Jeff Layton" <jlayton@kernel.org>
-Cc: NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
- "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
- linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org,
- "Trond Myklebust" <trondmy@kernel.org>, "Anna Schumaker" <anna@kernel.org>
-Message-Id: <f5d60ea9-406d-4d12-9c48-91559061cd3f@app.fastmail.com>
-In-Reply-To: <20261213063056.29646-1-bugs@stellman-greene.com>
-References: <20261213063056.29646-1-bugs@stellman-greene.com>
-Subject: Re: [PATCH] SUNRPC: Advance cache readers past oversized upcalls
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-aries-wdt-v2-1-8c7bb9d40275@yahoo.com>
+References: <20261213-aries-wdt-v2-0-8c7bb9d40275@yahoo.com>
+In-Reply-To: <20261213-aries-wdt-v2-0-8c7bb9d40275@yahoo.com>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>, 
+ Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180626; l=992;
+ i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
+ bh=AP1XgJrPCwKClPpP+cvYD4M6itidAuADkFLINoVqiHI=;
+ b=wH17PtcB4jErFiPgXfUcuk38Se8f0E+5SQI/Iu7DUV/ht4phyEJTaABDuwS0y79/Ijh1KFxPS
+ 6Kqz+QZUwBRDFBoax5Z7IvBk0Op8m2+mZlTZmFPoUUcWH+IPOcrER2W
+X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
+ pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
+X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
+ with auth_id=1303
+X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Reply-To: venkat.yadlapati@yahoo.com
 Content-Transfer-Encoding: 7bit
 
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
+Add a compatible for the watchdog of the MT6983 (Dimensity 9000). Like
+the one of the MT6895, it is not declared compatible with the MT6589
+one, whose TOPRGU reset layout it is not known to share.
 
-On Sun, Dec 13, 2026, at 1:30 AM, Andrew Stellman wrote:
-> From: Andrew Stellman <astellman@stellman-greene.com>
->
-> When cache_request() returns -E2BIG for an oversized RPCSEC_GSS INIT
-> token, cache_read() returns the error without advancing rp->next_seqno.
-> Subsequent reads keep returning the same error even if there are other
-> upcalls waiting on the channel. Advance rp->next_seqno before returning
-> -E2BIG, as cache_read() already does for -EAGAIN.
->
-> The issue was found by Claude Opus 5.5 running Quality Playbook, an
-> LLM-driven code review tool:
-> https://github.com/andrewstellman/quality-playbook
-> The fix was drafted with OpenAI GPT-6 (Codex); I wrote this changelog.
->
-> Fixes: 0c217d5066c8 ("SUNRPC: improve error response to over-size gss 
-> credential")
-> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
-> ---
-> Tested on nfsd-next 73e7992fe523 in arm64 QEMU with KASAN: after a
-> 2300-byte token, the next read returned E2BIG before the fix and the
-> queued upcall after it.
->
-> A reproducer is available on request.
->
->  net/sunrpc/cache.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
->
-> diff --git a/net/sunrpc/cache.c b/net/sunrpc/cache.c
-> index 871ba9562684..f51eb8485045 100644
-> --- a/net/sunrpc/cache.c
-> +++ b/net/sunrpc/cache.c
-> @@ -867,8 +867,10 @@ static ssize_t cache_read(struct file *filp, char 
-> __user *buf, size_t count,
-> 
->  	if (rq->len == 0) {
->  		err = cache_request(cd, rq);
-> -		if (err < 0)
-> +		if (err < 0) {
-> +			rp->next_seqno = rq->seqno + 1;
->  			goto out;
-> +		}
->  		rq->len = err;
->  	}
-> 
-> -- 
-> 2.53.0
+Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+---
+ Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-We recently decided to begin the deprecation of rpc.svcgssd support in the
-kernel, since most everyone has converted to gssproxy. I'm inclined to not
-apply this change for that reason.
-
+diff --git a/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml b/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
+index 55e687b4a6fa..9dbb4717a7e5 100644
+--- a/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
++++ b/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
+@@ -28,6 +28,7 @@ properties:
+           - mediatek,mt6797-wdt
+           - mediatek,mt6833-wdt
+           - mediatek,mt6895-wdt
++          - mediatek,mt6983-wdt
+           - mediatek,mt7986-wdt
+           - mediatek,mt7988-wdt
+           - mediatek,mt8163-wdt
 
 -- 
-Chuck Lever
+2.56.1
+
+
