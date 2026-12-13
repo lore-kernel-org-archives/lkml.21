@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797184318;
-	b=aIG/S5/VjXYVeeojFWZhlsfRxuY7LcyTAgmm/Z2bLZGyA+StnM590TFR4pgs3yZ7ixzH
-	 fiB7qrwlTGDii22w0jwTQy9tAb0VX6XSE2FJEyuFTuSMTBrmUjdGVFGVHApf0XYg6JvD6
-	 ozlueKXQZCgEegVndqNJjl9GwYx7GpOzLOzlvNbkziiKPOUWLum7UfxxYqngTTgX8XZZx
-	 FvemplC6LUtY1ZuLb6I/45x+2lHlvYm0HFI5x1fbItx6DJLSQ2TxaCWMPIQSO3P2bqR2X
-	 6D0Pb9m5T9xHf45qQdj51JY1EXTD/s0jjGXJFjG+Fk4o0bkk+z5hSGOxv4G4axSWTCw==
+	t=1797184322;
+	b=OB3969sCjD9oe09PcsmCjWLv0z/CkIG6VANIyKBtkaNz7LZMvdozCx8d58h9RRcqIOdf
+	 PtX1he8EE6dvfS9D/jULUwr/QAqGRzJ0HxJdTrQQdxAevaaORMXRsN29ZgpJujGVxYyK+
+	 KGRc9mXRo7s4C+jWGz60DHD7ZhBshyeY/989DvVxS2ozeATAo5136ByhoxK+pk7x3GnZ7
+	 4RYtKM9q/elqoR3EUx5sQ40ikK1dFrfr6Ns2G7BwVqdifHB5uFDyn9gr/xN10+IKhKaSk
+	 JzYQpSKVw1gRs5QjbyC0TgFjCaKh4d0mQNUbLPgiS/E4TMELccn9e21TtQtk67WPlHQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797184318;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797184322;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HRPIDcE8vhlpu9Tzu/gu2hN16TwH21JqPjAjMciEbiM=;
-	b=oxExmBt5yPJQ43lXscajDoEoUGCbkdbotTd4L6Gio+kQRrfzVwjrTNE4OHXYHCPnfAI5
-	 9I0aXEj3gY5G7t+LeWl1bgXCw/458oLrElMlGtkTpHlXuhd94UrpsLbFvoXM2C9U8ehhh
-	 7Ftu3ICPX82R605l9t6OkD9HvcBdNJYGt+0aeHE8jA5pQFSHJgao7a8cQj1D9bOaeDhjo
-	 x85aBqhhYiNGrGED5nWSOW/n+Dd7NTdcf29SdYxrc+HcKApdd7EIBJaJUtZTBE51OvyOu
-	 aMwTIc3i9ebPNDETa+wiWCWXGMWbWRdnQA8D9l8igwm4YiBvOjnaHDmkn2e8DoHHKeg==
+	bh=b/0oJX+AfGjlqreKU2lyi3pQomPT0zBS2KvskZZddkk=;
+	b=ojXdaCYoUQXqfk9nxeC8jNE3nSCfq66leelPMrOTJE25skNGngxjNgCPZCu6vFQXwJNL
+	 IlCHE6MJ4/l5YJvuXE3A+utd9guystDiPougYi9d/K3mY/4S981kQxWBR2uGiI8CBMHYo
+	 NWD2/ZspExkYz03x3Ws9RnKSN1wWxtT9QqNVFlqMzCLb+KE5roCj2DVGcpCpeFre6Ofwu
+	 J8Me9qiB22HacsiTeEVF34Ea6Jg2X1y0VWByg4NfnhferHSky1igtTknVNbjPLFKkaKdc
+	 QhRcnUySCEBWk4lJZxq94o/8M98m/ncUSIUh49OCE48RA5FEw2AC2z5sXMgvhvDipIA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I3h9YEcR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oD64Ajmr;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72B37606A68B;
-	Sun, 13 Dec 2026 17:51:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A854606A691;
+	Sun, 13 Dec 2026 17:52:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I3h9YEcR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oD64Ajmr
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797184318;
-	b=0DPK6EZXn+oVamuLodzAhGsb2rCF8YR+t/QGBijHJMx0mU4Q51IGRRFytvtywZ5nDkJ2
-	 wCO/U+2BmY8V4Qqbdq4wVznSqBWZ46E4wJvH9njpNMcHe2l0HsYg3/oGT/NjIT6qhIftc
-	 Mkk4/k03BiG93tXg4+Q0tLaz1bdk29NbSFM9KdBzYOAsKWDPn5xe3S7QWYs5oI1GPrCu3
-	 BmZudLH3mGRxUQ5KJCUY62uebg+cf05/s2anMcNsNC+aM/T9Ri5qutsl/LhkDsoJjG5LE
-	 nRMgH8LyH0yPzD19VtRFwNYq2A+bHTcpZ2L7UYGMfBn+f7LOGuwU31OP0PoA+iDQrQw==
+	t=1797184322;
+	b=tK/oHPaN9yzaO1iAxoUVKROogohA+jofmJ/57jdHSsL/pQslQVLlZV3kOxPbO/YLFjO4
+	 noWwYsg9AZfYrN+JmEKxf14iuLMC/lVTzfBVomniTocFpB9usmM/MDd7uYKJRrBxhxh21
+	 XWhI0pAtfq7f6X3UgZUBQf2iTrlE8E2pyaFI/OLMYBPAZ7PngFj7kFSCp+uXNAZcgyOY6
+	 zO1FFnHTRlKKNcyryYwTiBq8/aGgo2rq5k4SDU7UsBJY8OP9LEoULEZQu5rv66E7eailB
+	 1eD9YgkXkJ6mLAvTJHDLNr+mFQMmquohIOuVeLkix2dxDaeCm1EJ1nig+lvbVlc4jMA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797184318;
+	c=relaxed/relaxed; t=1797184322;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HRPIDcE8vhlpu9Tzu/gu2hN16TwH21JqPjAjMciEbiM=;
-	b=gKQUl9J28RtRL3mQeadebn1x0ibC6ZykiqnO3XY4ruBElVdvwFcNpd0FA1+xMkm7dZ5w
-	 CoNl9Xv7Yh8Yd0xz8gpZEmtwj7rpfZBIm1FlnKgLNVJkDeLTz7ZCgcazA832Oqecz1cpf
-	 dgW5hVPaK+B1P8b+EHlWREdYvfXQKB1VjGWtr3CwEJemRzZgXSTJRUnm324H9jkyz7eMP
-	 gtfbXXKg46MsuYbEi3cMLM8Gt1IVP5aZZ4Jd1Vh95wL6taFKrYADfspkeRIcKP7FWESdt
-	 RYvhGokDj6YhX5c6P2q1VgZ8ky5LyG0mpHKWsqkKQAY4SjE9+bLE5LxXppKWVYA9Y4A==
+	bh=b/0oJX+AfGjlqreKU2lyi3pQomPT0zBS2KvskZZddkk=;
+	b=scbRQSqHf8/NmG1wXziccQ5IGAJhv+dxtd+jAx0VuHCdRGEk/CzQeq6+h4nljevAuz2O
+	 3hOFSyPyzOd3NxCWdRTP/ijA0nAEMKEtsr2A/GG4daNW5WVsZHzUX5XY7wYqNI1GXrT+q
+	 SPWdt0uRbD63bRF/CA8pNXUxvj1mJd/cIAwlVFjVF4Q5C/KgVdeQvpBErROSrXU+zNRii
+	 U7CSH2ralhi/HBha3H2OpNlueZlYZkI9suCe12VPwujpCcBhs4xsygdx2zS/wLI5KNNJd
+	 hShzpnaMnc/zMObI3KMZvHOGQCrBcPFg0N/KYaIYBI9TWXLQM3DGF6qm4uHwGSV1YXg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0A4DE1F01563;
-	Sun, 13 Dec 2026 17:51:57 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8F3971F0157C;
+	Sun, 13 Dec 2026 17:52:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797184318;
-	bh=HRPIDcE8vhlpu9Tzu/gu2hN16TwH21JqPjAjMciEbiM=;
+	s=k20260515; t=1797184322;
+	bh=b/0oJX+AfGjlqreKU2lyi3pQomPT0zBS2KvskZZddkk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=I3h9YEcRSIrWGnLFJlbUh8Fx8JIRtbXaTbvvQlWT1G+vDc0uPtCDXHnx3I3gjaw+I
-	 3T+Jn5oFPs/MJhVNJUfnuaUWn2gCqEH/+UoKQScYkNqDZCSUeEVDhQ0ycnbImKya0r
-	 cEKz6GwxT0lLq8PCxvljO755T94qaMCxq4V+HxE5um+t79THt5tX/pnMCKjSQeJXC5
-	 5gJVmY9/AR0c4wKLo0c9eE8QN37QSet9sPRMBXC7Fd5xGBxTHSaTYTWHYgBj9Pa0V+
-	 iiQFlGW8JHkFPSGvSXHNs9lmcqVXHmXnEu4YDyHL2qmTht89HH9w4LzP0ZhpQHLGpG
-	 EiEoZVqeDOhSw==
+	b=oD64Ajmr3C7ZEfbaVjivaP2Lc5m31Lhs5LKCsDdI6ic57q9GaCZpztOWqkP8nfHHF
+	 s6fG+NgjweA5eQ7R2byKeC1BChNm18C+y5xoLPEoICbEt2/k+PxKGQ6pX/ZnFINcSO
+	 3jT1skv4eD3r4/IUQhbom1n1AEnSgDokapGWDNha469tio+f8s2q3qoZ2YxA6Spy2Z
+	 heKQBQjUj5RqiJByxaN4TxAcdKSqxddu3Q7flsuEswd4Hj5a0L7D1BnB/H10Xn3Mr+
+	 jSW9fBaYMQid0uUDbwIRSLJ8yg66XwBEpYWm/kvRio8CAAcXHJyNm5oa2G7ln7swNF
+	 waRpoobBxROlw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8E4A15361F;
-	Sun, 13 Dec 2026 17:51:56 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1D1095362B;
+	Sun, 13 Dec 2026 17:52:01 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Sun, 13 Dec 2026 20:51:56 +0300
-Subject: [PATCH net-next v11 2/3] net: mdio: Add Cortina CS7542 bus
- controller
+Date: Sun, 13 Dec 2026 20:52:00 +0300
+Subject: [PATCH net-next v16 1/3] dt-bindings: net: Add Cortina CS7542
+ network engine
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,25 +84,25 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-b4-cs7542-mdio-v11-2-bf2c61c09dd7@gmail.com>
-References: <20261213-b4-cs7542-mdio-v11-0-bf2c61c09dd7@gmail.com>
-In-Reply-To: <20261213-b4-cs7542-mdio-v11-0-bf2c61c09dd7@gmail.com>
-To: "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
- Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, Andrew Lunn <andrew+netdev@lunn.ch>
-Cc: Markus Elfring <Markus.Elfring@web.de>, 
- Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-Id: <20261213-b4-cs7542-ethernet-v16-1-0cf059deb94b@gmail.com>
+References: <20261213-b4-cs7542-ethernet-v16-0-0cf059deb94b@gmail.com>
+In-Reply-To: <20261213-b4-cs7542-ethernet-v16-0-0cf059deb94b@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Linus Walleij <linusw@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>, 
+ Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
+ Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, Willem de Bruijn <willemb@google.com>, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797184314; l=10495;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797184319; l=7708;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=VaMMwf9YArqn9pCcNzLHxZ09djUmEtcbZF4MYChecsY=;
- b=bUqxUuA/ITW6iF9occvlMnvb+O6jSSeLfep7n3JJtJzknuF3hUKFVcA2/U11X1DbJu3Mwp3lt
- cVD2lJji7k0CjX7GbPes6A/+bO7YlTecv4Hgu+dh/YYVOGaZQqJytTo
+ bh=+7haRLA21pwk+4BiDJ3uT3KufYUiM8ZNPGet3odDfKQ=;
+ b=65nITJQs13kiT5gPOCj4bIL6mfnEXido8EFABXTaKgEbT/krmneu2OAeKYIs1q5cCg6Dg6ib9
+ EIZKsmilnOPBPd0VhAyf0ZC7hY8GwXEk79UHEZRu9/nWsrnlXPirVj4
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
@@ -113,331 +113,242 @@ Content-Transfer-Encoding: 7bit
 
 From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Register a Clause 22 MDIO bus clocked from APB. Set MDC from
-clock-frequency when supplied and retain a nonzero divider from
-firmware otherwise. With neither, limit MDC to 2.5 MHz. Scale the
-poll timeout for slow MDC rates.
+Describe the register windows, interrupts, resets, GMACs and reserved
+queue-manager memory. LSO and SSP share the DMA register window and
+reset line. The global syscon contains the interrupt mask for the
+network engine.
 
-Read the result before acknowledging DONE. On Almond+ START stays
-asserted during a slow manual frame, even when the software timeout
-expires. Wait for START to clear before touching the divider or the
-command registers, then discard any late DONE before the next frame.
-
-Require firmware to leave the controller in manual mode. On Almond+
-switching from active auto-poll stalled subsequent manual transfers,
-including after the slot maps were disabled.
-
-Keep APB enabled and serialize system sleep with transfers using the
-MDIO bus lock. A MAC managing PHY power may leave its PHY polling
-during suspend. Check manual mode and restore a changed divider for
-such requests as well as on resume. Never issue a manual command if
-firmware has switched to automatic polling.
+Describe all nine CPU receive queues, the network engine
+and DMA aggregate interrupts and the three wake interrupts. Also
+accept the existing three-interrupt layout used on Almond+.
 
 Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
- drivers/net/mdio/Kconfig       |  12 ++
- drivers/net/mdio/Makefile      |   1 +
- drivers/net/mdio/mdio-cs75xx.c | 257 +++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 270 insertions(+)
+The reset IDs in the example are defined by the Cortina CS7542
+global-controls series v7.
+Link: https://patch.msgid.link/20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com
+---
+ .../bindings/net/cortina,cs7542-ethernet.yaml      | 212 +++++++++++++++++++++
+ 1 file changed, 212 insertions(+)
 
-diff --git a/drivers/net/mdio/Kconfig b/drivers/net/mdio/Kconfig
-index 6f272fae4bb5..a8b40aaee40a 100644
---- a/drivers/net/mdio/Kconfig
-+++ b/drivers/net/mdio/Kconfig
-@@ -87,6 +87,18 @@ config MDIO_BCM_UNIMAC
- config MDIO_CAVIUM
- 	tristate
- 
-+config MDIO_CS75XX
-+	tristate "Cortina Systems CS7542 MDIO controller"
-+	depends on OF_MDIO && HAS_IOMEM && COMMON_CLK
-+	help
-+	  Support Clause 22 PHY register access through the CS7542 MDIO
-+	  controller. Set MDC from clock-frequency if present. Otherwise
-+	  keep a nonzero firmware divider or choose a rate up to 2.5 MHz.
-+	  Transactions use bounded polling.
-+
-+	  To compile this driver as a module, choose M here. The module
-+	  will be called mdio-cs75xx.
-+
- config MDIO_GPIO
- 	tristate "GPIO lib-based bitbanged MDIO buses"
- 	depends on MDIO_BITBANG
-diff --git a/drivers/net/mdio/Makefile b/drivers/net/mdio/Makefile
-index e02c66a02545..3680c781c806 100644
---- a/drivers/net/mdio/Makefile
-+++ b/drivers/net/mdio/Makefile
-@@ -11,6 +11,7 @@ obj-$(CONFIG_MDIO_BCM_IPROC)		+= mdio-bcm-iproc.o
- obj-$(CONFIG_MDIO_BCM_UNIMAC)		+= mdio-bcm-unimac.o
- obj-$(CONFIG_MDIO_BITBANG)		+= mdio-bitbang.o
- obj-$(CONFIG_MDIO_CAVIUM)		+= mdio-cavium.o
-+obj-$(CONFIG_MDIO_CS75XX)		+= mdio-cs75xx.o
- obj-$(CONFIG_MDIO_GPIO)			+= mdio-gpio.o
- obj-$(CONFIG_MDIO_I2C)			+= mdio-i2c.o
- obj-$(CONFIG_MDIO_IPQ4019)		+= mdio-ipq4019.o
-diff --git a/drivers/net/mdio/mdio-cs75xx.c b/drivers/net/mdio/mdio-cs75xx.c
+diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
 new file mode 100644
-index 000000000000..89e97380ce89
+index 000000000000..d7f78cfeb84c
 --- /dev/null
-+++ b/drivers/net/mdio/mdio-cs75xx.c
-@@ -0,0 +1,257 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+#include <linux/clk.h>
-+#include <linux/delay.h>
-+#include <linux/io.h>
-+#include <linux/iopoll.h>
-+#include <linux/math64.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/of_mdio.h>
-+#include <linux/phy.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm.h>
-+#include <linux/property.h>
++++ b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
+@@ -0,0 +1,212 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/cortina,cs7542-ethernet.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+#define PER_MDIO_CFG			0x00
-+#define   MDIO_CFG_MANUAL		BIT(0)
-+#define   MDIO_CFG_DIVIDER		GENMASK(31, 16)
-+#define PER_MDIO_ADDR			0x04
-+#define   MDIO_ADDR_PHY			GENMASK(4, 0)
-+#define   MDIO_ADDR_REG			GENMASK(12, 8)
-+#define   MDIO_ADDR_READ		BIT(15)
-+#define PER_MDIO_WRDATA			0x08
-+#define PER_MDIO_RDDATA			0x0c
-+#define PER_MDIO_CTRL			0x10
-+#define   MDIO_CTRL_DONE		BIT(0)
-+#define   MDIO_CTRL_START		BIT(7)
++title: Cortina Systems CS7542 network engine
 +
-+#define CS75XX_MDIO_POLL_US		20
-+#define CS75XX_MDIO_TIMEOUT_US		10000
-+#define CS75XX_MDIO_DEFAULT_HZ		2500000
-+#define CS75XX_MDIO_FRAME_CYCLES		80
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
 +
-+struct cs75xx_mdio {
-+	void __iomem *base;
-+	unsigned long apb_rate;
-+	unsigned int timeout_us;
-+	u16 divider;
-+	bool suspended;
-+};
++description: |
++  The CS7542 network engine contains three GMACs, the network interface (NI),
++  forwarding engine (FE), queue manager (QM), traffic manager (TM), scheduler,
++  CPU XRAM interface and packet DMA. The DMA-LSO and DMA-SSP functions
++  share a register block and reset line.
 +
-+static u64 cs75xx_mdio_frame_us(struct cs75xx_mdio *priv, u32 divider)
-+{
-+	/* Allow for frame overhead in addition to the 64 Clause 22 bits. */
-+	return DIV64_U64_ROUND_UP(2ULL * divider * CS75XX_MDIO_FRAME_CYCLES *
-+				  USEC_PER_SEC, priv->apb_rate);
-+}
++  The three GMAC station addresses share their first five bytes in NI
++  registers; only the last byte is independent for each port.
 +
-+/* START remains set while a manual frame is on the wire, including
-+ * after a software timeout. Do not clear DONE or replace the address
-+ * until the previous command has finished.
-+ */
-+static int cs75xx_mdio_wait_idle(struct cs75xx_mdio *priv)
-+{
-+	u32 val;
++properties:
++  compatible:
++    const: cortina,cs7542-ethernet
 +
-+	return readl_poll_timeout(priv->base + PER_MDIO_CTRL, val,
-+				  !(val & MDIO_CTRL_START), CS75XX_MDIO_POLL_US,
-+				  priv->timeout_us);
-+}
++  reg:
++    items:
++      - description: NI registers
++      - description: Complete DMA-LSO and DMA-SSP registers
++      - description: FE registers and indirect table interfaces
++      - description: QM registers
++      - description: TM registers
++      - description: Scheduler registers
++      - description: CPU XRAM
 +
-+static int cs75xx_mdio_configure(struct cs75xx_mdio *priv)
-+{
-+	u32 cfg = readl(priv->base + PER_MDIO_CFG);
-+	u32 previous = FIELD_GET(MDIO_CFG_DIVIDER, cfg);
-+	int ret;
++  reg-names:
++    items:
++      - const: ni
++      - const: dma
++      - const: fe
++      - const: qm
++      - const: tm
++      - const: sch
++      - const: xram
 +
-+	/* Switching from active automatic polling can stall the engine. */
-+	if (!(cfg & MDIO_CFG_MANUAL))
-+		return -EOPNOTSUPP;
++  interrupts:
++    minItems: 3
++    items:
++      - description: GMAC0 CPU receive queue interrupt
++      - description: GMAC1 CPU receive queue interrupt
++      - description: GMAC2 CPU receive queue interrupt
++      - description: CPU receive queue 3 interrupt
++      - description: CPU receive queue 4 interrupt
++      - description: CPU receive queue 5 interrupt
++      - description: CPU receive queue 6 interrupt
++      - description: CPU receive queue 7 interrupt
++      - description: CPU receive queue 8 interrupt
++      - description: Network engine aggregate interrupt
++      - description: DMA aggregate interrupt
++      - description: GMAC0 Wake-on-LAN interrupt
++      - description: GMAC1 Wake-on-LAN interrupt
++      - description: GMAC2 Wake-on-LAN interrupt
 +
-+	/* Allow one firmware frame at its original MDC rate. */
-+	fsleep(cs75xx_mdio_frame_us(priv, previous ?: U16_MAX + 1U));
-+	ret = cs75xx_mdio_wait_idle(priv);
-+	if (ret)
-+		return ret;
++  interrupt-names:
++    minItems: 3
++    items:
++      - const: eth0
++      - const: eth1
++      - const: eth2
++      - const: xram3
++      - const: xram4
++      - const: xram5
++      - const: xram6
++      - const: xram7
++      - const: xram8
++      - const: global
++      - const: dma
++      - const: wol0
++      - const: wol1
++      - const: wol2
 +
-+	cfg &= ~MDIO_CFG_DIVIDER;
-+	cfg |= FIELD_PREP(MDIO_CFG_DIVIDER, priv->divider);
-+	writel(cfg, priv->base + PER_MDIO_CFG);
-+	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
-+	return 0;
-+}
++  resets:
++    items:
++      - description: Network interface reset.
++      - description: Forwarding engine reset.
++      - description: Traffic manager reset.
++      - description: Scheduler reset.
++      - description: Queue manager reset.
++      - description: Shared reset for DMA-LSO and DMA-SSP.
++      - description: Network interface XRAM reset.
 +
-+static int cs75xx_mdio_wait(struct cs75xx_mdio *priv)
-+{
-+	u32 val;
++  reset-names:
++    items:
++      - const: ni
++      - const: fe
++      - const: tm
++      - const: sch
++      - const: qm
++      - const: dma
++      - const: xram
 +
-+	return readl_poll_timeout(priv->base + PER_MDIO_CTRL, val,
-+				  val & MDIO_CTRL_DONE, CS75XX_MDIO_POLL_US,
-+				  priv->timeout_us);
-+}
++  memory-region:
++    maxItems: 1
++    description: Reserved no-map DDR region used by the packet queue manager.
 +
-+static int cs75xx_mdio_xfer(struct mii_bus *bus, u32 addr, u16 data)
-+{
-+	struct cs75xx_mdio *priv = bus->priv;
-+	int ret;
++  "#address-cells":
++    const: 1
 +
-+	/* A MAC managing PHY power may keep polling across system sleep.
-+	 * The APB clock stays enabled. Check for lost context before
-+	 * issuing a command while the resume callback is still pending.
-+	 */
-+	if (priv->suspended) {
-+		u32 cfg = readl(priv->base + PER_MDIO_CFG);
++  "#size-cells":
++    const: 0
 +
-+		if (!(cfg & MDIO_CFG_MANUAL))
-+			return -EOPNOTSUPP;
-+		if (FIELD_GET(MDIO_CFG_DIVIDER, cfg) != priv->divider) {
-+			ret = cs75xx_mdio_configure(priv);
-+			if (ret)
-+				return ret;
-+		}
-+	}
++  cortina,global-syscon:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: Global syscon for the network interrupt enable register.
 +
-+	ret = cs75xx_mdio_wait_idle(priv);
-+	if (ret)
-+		return ret;
++patternProperties:
++  "^ethernet-port@[0-2]$":
++    type: object
++    $ref: ethernet-controller.yaml#
++    unevaluatedProperties: false
 +
-+	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
-+	writel(addr, priv->base + PER_MDIO_ADDR);
-+	if (!(addr & MDIO_ADDR_READ))
-+		writel(data, priv->base + PER_MDIO_WRDATA);
-+	writel(MDIO_CTRL_START, priv->base + PER_MDIO_CTRL);
++    properties:
++      reg:
++        maximum: 2
 +
-+	ret = cs75xx_mdio_wait(priv);
-+	if (ret)
-+		return ret;
++      phy-mode:
++        enum: [rgmii, rgmii-id, rgmii-rxid, rgmii-txid]
 +
-+	if (addr & MDIO_ADDR_READ)
-+		ret = readl(priv->base + PER_MDIO_RDDATA) & 0xffff;
-+	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
++    required:
++      - reg
++      - phy-mode
 +
-+	return ret;
-+}
++required:
++  - compatible
++  - reg
++  - reg-names
++  - interrupts
++  - interrupt-names
++  - resets
++  - reset-names
++  - memory-region
++  - "#address-cells"
++  - "#size-cells"
++  - cortina,global-syscon
 +
-+static int cs75xx_mdio_read(struct mii_bus *bus, int phy, int reg)
-+{
-+	return cs75xx_mdio_xfer(bus, MDIO_ADDR_READ |
-+			       FIELD_PREP(MDIO_ADDR_REG, reg) |
-+			       FIELD_PREP(MDIO_ADDR_PHY, phy), 0);
-+}
++# Earlier descriptions list only the three GMAC receive interrupts.
++oneOf:
++  - properties:
++      interrupts:
++        maxItems: 3
++      interrupt-names:
++        maxItems: 3
++  - properties:
++      interrupts:
++        minItems: 14
++      interrupt-names:
++        minItems: 14
 +
-+static int cs75xx_mdio_write(struct mii_bus *bus, int phy, int reg, u16 val)
-+{
-+	return cs75xx_mdio_xfer(bus, FIELD_PREP(MDIO_ADDR_REG, reg) |
-+			       FIELD_PREP(MDIO_ADDR_PHY, phy), val);
-+}
++additionalProperties: false
 +
-+static int cs75xx_mdio_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct cs75xx_mdio *priv;
-+	struct mii_bus *bus;
-+	struct clk *clk;
-+	u64 divider;
-+	u32 freq;
-+	int ret;
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/reset/cortina,cs7542-reset.h>
 +
-+	bus = devm_mdiobus_alloc_size(dev, sizeof(*priv));
-+	if (!bus)
-+		return -ENOMEM;
++    ethernet@f0010000 {
++        compatible = "cortina,cs7542-ethernet";
++        reg = <0xf0010000 0x500>, <0xf0090000 0x800>,
++              <0xf0020000 0x4000>, <0xf0030000 0x400>,
++              <0xf0040000 0x800>, <0xf0060000 0x100>,
++              <0xf0400000 0x100000>;
++        reg-names = "ni", "dma", "fe", "qm", "tm", "sch", "xram";
++        interrupts = <GIC_SPI 37 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 38 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 39 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 40 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 41 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 42 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 43 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 44 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 45 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 1 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 15 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 12 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 13 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 14 IRQ_TYPE_LEVEL_HIGH>;
++        interrupt-names = "eth0", "eth1", "eth2", "xram3", "xram4",
++                          "xram5", "xram6", "xram7", "xram8", "global",
++                          "dma", "wol0", "wol1", "wol2";
++        resets = <&global CS7542_RESET_NI>,
++                 <&global CS7542_RESET_FE>,
++                 <&global CS7542_RESET_TM>,
++                 <&global CS7542_RESET_SCH>,
++                 <&global CS7542_RESET_QM>,
++                 <&global CS7542_RESET_DMA>,
++                 <&global CS7542_RESET_NI_XRAM>;
++        reset-names = "ni", "fe", "tm", "sch", "qm", "dma", "xram";
++        memory-region = <&qm_reserved>;
++        #address-cells = <1>;
++        #size-cells = <0>;
++        cortina,global-syscon = <&global>;
 +
-+	priv = bus->priv;
-+	priv->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(priv->base))
-+		return PTR_ERR(priv->base);
++        ethernet-port@1 {
++            reg = <1>;
++            /* The PCB adds no RGMII clock delays. */
++            phy-mode = "rgmii-id";
 +
-+	clk = devm_clk_get_enabled(dev, NULL);
-+	if (IS_ERR(clk))
-+		return dev_err_probe(dev, PTR_ERR(clk),
-+				     "failed to enable APB clock\n");
-+
-+	priv->apb_rate = clk_get_rate(clk);
-+	if (!priv->apb_rate ||
-+	    cs75xx_mdio_frame_us(priv, U16_MAX + 1U) > UINT_MAX / 2)
-+		return dev_err_probe(dev, -EINVAL, "invalid APB clock rate\n");
-+
-+	divider = FIELD_GET(MDIO_CFG_DIVIDER, readl(priv->base + PER_MDIO_CFG));
-+	if (device_property_present(dev, "clock-frequency")) {
-+		ret = device_property_read_u32(dev, "clock-frequency", &freq);
-+		if (ret || !freq)
-+			return dev_err_probe(dev, -EINVAL, "invalid MDC clock rate\n");
-+		divider = DIV64_U64_ROUND_UP(priv->apb_rate, 2ULL * freq);
-+	} else if (!divider) {
-+		divider = DIV64_U64_ROUND_UP(priv->apb_rate,
-+					     2 * CS75XX_MDIO_DEFAULT_HZ);
-+	}
-+	if (divider > U16_MAX)
-+		return dev_err_probe(dev, -ERANGE, "MDC clock rate too low\n");
-+
-+	priv->divider = divider;
-+	priv->timeout_us = max_t(u64, CS75XX_MDIO_TIMEOUT_US,
-+				 2 * cs75xx_mdio_frame_us(priv, divider));
-+	ret = cs75xx_mdio_configure(priv);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to configure manual MDIO mode\n");
-+	platform_set_drvdata(pdev, bus);
-+
-+	bus->name = "cs75xx-mdio";
-+	bus->read = cs75xx_mdio_read;
-+	bus->write = cs75xx_mdio_write;
-+	bus->parent = dev;
-+	snprintf(bus->id, MII_BUS_ID_SIZE, "%s", dev_name(dev));
-+
-+	return devm_of_mdiobus_register(dev, bus, dev->of_node);
-+}
-+
-+static int cs75xx_mdio_suspend(struct device *dev)
-+{
-+	struct mii_bus *bus = dev_get_drvdata(dev);
-+	struct cs75xx_mdio *priv = bus->priv;
-+
-+	guard(mutex)(&bus->mdio_lock);
-+	priv->suspended = true;
-+	return 0;
-+}
-+
-+static int cs75xx_mdio_resume(struct device *dev)
-+{
-+	struct mii_bus *bus = dev_get_drvdata(dev);
-+	struct cs75xx_mdio *priv = bus->priv;
-+	int ret;
-+
-+	guard(mutex)(&bus->mdio_lock);
-+	ret = cs75xx_mdio_configure(priv);
-+	if (ret) {
-+		dev_err(dev, "failed to restore manual MDIO mode: %d\n", ret);
-+		return ret;
-+	}
-+
-+	priv->suspended = false;
-+	return 0;
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(cs75xx_mdio_pm_ops, cs75xx_mdio_suspend,
-+				cs75xx_mdio_resume);
-+
-+static const struct of_device_id cs75xx_mdio_of_match[] = {
-+	{ .compatible = "cortina,cs7542-mdio" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, cs75xx_mdio_of_match);
-+
-+static struct platform_driver cs75xx_mdio_driver = {
-+	.probe = cs75xx_mdio_probe,
-+	.driver = {
-+		.name = "cs75xx-mdio",
-+		.of_match_table = cs75xx_mdio_of_match,
-+		.pm = pm_sleep_ptr(&cs75xx_mdio_pm_ops),
-+	},
-+};
-+module_platform_driver(cs75xx_mdio_driver);
-+
-+MODULE_AUTHOR("Fil Dunsky <filipp.dunsky@gmail.com>");
-+MODULE_DESCRIPTION("Cortina CS75xx MDIO bus driver");
-+MODULE_LICENSE("GPL");
++            fixed-link {
++                speed = <1000>;
++                full-duplex;
++            };
++        };
++    };
 
 -- 
 2.53.0
