@@ -1,105 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797197589;
-	b=b6lfk2EC83lIRMty8X2pa4HL/OcciWQQTLrKObsgZEMT5KqhhppnSaLRDqLBnGJRu+gD
-	 vtJRS7Y3STp+3QNi4HQUlx6FOo48WhFv7hsVW21/X7/6sg9VBZ5qP9Tv3up5n0ltyAqio
-	 j3dp2BeA5MUX7KVOd9HKHzxzauZeItbF94IkL+aZpAZpoZ8vPIHSVz+Kri8zuQlJtkPnY
-	 DqD0F2XOe4J0Ae80HiHegzERtMsGzqyw02Gu8KleWDJF59j9ZKqx9mCv0ACXA4/zkAKI/
-	 hgkMcohTLxYMQOPJe1NaoLIy261+3/srcEnnbVuSFZRHeNciE3fJXpRkpfA0LxTkCbg==
+	t=1797197669;
+	b=garsnDC1fRz+S3zBmkxhX++c4EoGGAKHAxo2wlwF+a/sAtwCMCDh+mNISTB9kEOqwcSh
+	 /8zS1xmka+94NXe493csM21IUV4osGtZORZRRQ9aQemKUl7Gfdw4k18w8VM6v6LQejp66
+	 EJcXXhljaDpi9pYw1hHHbhZdr0Ui4iX9fWbyqbwVAhua5krEAg0od+IOe3ewIvRo/lD4O
+	 zWEg8xCbhkx6FUauAmxtxkDvN/7F9UWOveZj6r6E9C0f9W7uWMP+3Zi6yZfvZ6cN9uIPL
+	 fbAU4HG8dBebPHqtJVIG6/10pFtUcF1KZ8Zy+G5pZHsUKBNjR3STFgJQMVJ30fNZSFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797197589;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=9jmVY6I1i7Gz8f3vltr+H5nn4Lfj6huC+9EMcaQRXII=;
-	b=YkBmWrq08H8p170N/J/g1q+czWKdV4nnLNjuLm+/+zio5+7yzzKS4EzwMOzdoozR4QaJ
-	 CBD24ehaOY5SG69Hq4LvymZsGaG280cSger/ZK2NkdkSOCug6O9RNPWAZd5aQy16E7qGX
-	 sQ+//iR+Q8sKTMbVo9FMGtNZcKrrYOTfDeCVm2I+fQz58Cxe5A60xSt6Cj4KogJjMFTHh
-	 MCSloFXumxcmGJpR8o9NIO98Biq2+UmyaYPuuHliiAxY7UmbsGXtgwH/9pP7ZBxoMCs7D
-	 pIvP/2Q7VjsflUBTEw+fIGYFa39xh/+Q7hivBOPWPJarHOPFOP0IUi0uh53JbuIlwLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797197669;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=qlHvZtWTPCvlFYVBL1YmpJn8Ymg1THyKBVExXP/CN4c=;
+	b=QEKkbXgVDrdTO9x7J/fHcF/BYzI0vND3dexa6TDL4m23yvlu4P0BWXrw8z/jt7FJiHUM
+	 U6VqG0/L+hvXOwHJi0fe/NMOpjTDtYV5UHVY3zA4dRL5RHz9H1KMEIVZPqvI0aGo9AtKr
+	 c4Q/uxhxIOmWutRag/ECMeWdaE1jvx/nVEi3CokVCTk76OvWZK4BABh+HSxGvo+/Pxh1q
+	 62OEXui1dVynXgLv8KtccV8zYXfzCUTqerZIYbGEdPSyo4bFAzBDRFGJjfXEQAJM7qDnI
+	 izOLaq0/dSe4pd1WJ0BUDU1Ec7/4ukAYXB5ekxSEB3BoS+zTK862iWjXN5++rBfGSVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="h/aeIp5b";
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v80ZfCxq;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B9B7606A31D;
-	Sun, 13 Dec 2026 21:33:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B9B7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBB83606A33A
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 21:34:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBB83606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=h/aeIp5b
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BD9h1AW2450464;
-	Sun, 13 Dec 2026 21:32:43 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=9jmVY6I1i7Gz8f3vltr+H5nn4Lfj6h
-	uC+9EMcaQRXII=; b=h/aeIp5bLy8OEDnDuuOZlKcKjDtLjTr84a6zNR409uuan6
-	90cwC7VA8wcARghEkCiFeMAkLP5+GGb00PtCzdPY+gGHm7Am57s1ke+HjULP7lUf
-	R4a2LW/8qf3Wsqv1X8kPBst95aQn+fXWGrMzgLz9SJadRZRmCW7y9ij8VY/DIYMV
-	l8DCDBtRQMUtDIbNGAxHzTin/aVFSywf1C+tnNt1Hlj0XKVjMl9l1yd5HIShghFT
-	wshrIl6j3JH+o/bwHv5+8bVjgf/G1YS5oxRAtHTTtV9WY48EQDWna6KBveelKS39
-	VwHJxSqVA9tQpfJyXp0RmLnlX8wYKV52H2AQ3Rfw==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjb5u7a-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Sun, 13 Dec 2026 21:32:42 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BDGuEje3004655;
-	Sun, 13 Dec 2026 21:32:42 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhk9yabsh-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Sun, 13 Dec 2026 21:32:42 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BDLWePv25690756
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Sun, 13 Dec 2026 21:32:40 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2F81D58059;
-	Sun, 13 Dec 2026 21:32:40 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4678958058;
-	Sun, 13 Dec 2026 21:32:37 +0000 (GMT)
-Received: from osiris (unknown [9.87.133.177])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTPS;
-	Sun, 13 Dec 2026 21:32:37 +0000 (GMT)
-Date: Sun, 13 Dec 2026 22:32:34 +0100
-From: Heiko Carstens <hca@linux.ibm.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Muchun Song <muchun.song@linux.dev>,
-        "Luiz Capitulino (Red Hat)" <luiz.capitulino@linux.dev>,
-        Oscar Salvador <osalvador@suse.de>,
-        David Hildenbrand <david@kernel.org>,
-        Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-        "Liam R. Howlett" <liam@infradead.org>,
-        Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
-        Michal Hocko <mhocko@suse.com>, Arnd Bergmann <arnd@arndb.de>,
-        kasan-dev@googlegroups.com, linux-mm@kvack.org,
-        linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/7] mm/hugetlb_vmemmap: Add page table update hooks
- and re-enable HVO on s390
-Message-ID: <20261213213234.13603Aeb-hca@linux.ibm.com>
-References: <20261210115613.2684136-1-hca@linux.ibm.com>
- <51dec564-71eb-46c9-991d-f207dca83630@linux.dev>
- <1F395698-F5F1-4194-A4C9-5496C4845A2B@linux.dev>
- <20261211193500.17564Bed-hca@linux.ibm.com>
- <DEB8C450-19B6-46A3-846D-4B38A9B44C91@linux.dev>
- <20261213174504.10198Ac4-hca@linux.ibm.com>
- <20261213115245.20c142ab563fcf258b116f2f@linux-foundation.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v80ZfCxq
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c5588e01920so364258566b.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:34:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797197667; x=1797802467; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qlHvZtWTPCvlFYVBL1YmpJn8Ymg1THyKBVExXP/CN4c=;
+        b=v80ZfCxqIkUn8N+slUompoV+9rGspv7sgjRGQ8jQIYicNMvKR4p+m5nlYTuioiC5X9
+         tNDa3jAXjfI0IZr8DuL2NE0taHlfoYJ2dO6GSfOdD+SyjQFfzBC7XghULPKOb64WxxIg
+         ysBZtWaRnneV6OAJmRPDK1JkddU1SiR0Ws+Ugas5anO8GJ5z+kPLCEpbQhLclEuHbEVr
+         Czh3vPsI38hzbw4T3IOn7JFWbC0mlmDNoCyV3ybMflqt0I5jc6tz2giRZquHegG+cVs+
+         Tc4aN1fY3/ZWtzo/qNG7h5TKrqgzwQv41CNKunK7Un4v9TH/nkTd/OJhDletQumFOFgQ
+         5A/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797197667; x=1797802467;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qlHvZtWTPCvlFYVBL1YmpJn8Ymg1THyKBVExXP/CN4c=;
+        b=kSH8/dQut0DkNphtnSLvbS+vxclBlOzQbUak2p9YbkOEWDiQcTqiWSOEIYbSP2I5Aq
+         3SXt3cTQWiu1dq9poljbB6dev+iRi22DEtyV0PFPl8kuT0vdloMnP1R+NudDY4MoSSn2
+         PGXts6oi69TSCcIzgG0CdZ3tnybJ76XS9kKH66r3IdVOID9wGUCLwuS/hx6IIVsb8tFj
+         zwRcScQqh0DmIAMa6RyHHgWLI5XYAd+W5vvwhZH+khI1zh39wVTRiI6BOJ7RA1cHJi2U
+         AeYA2TPgQvoTvo83nI9oUCip938njJ2Jsh3jE9tCDWbEsF2I0S0g0z+0Jq8BSqu7zhvA
+         ClEQ==
+X-Forwarded-Encrypted: i=1; AL+hErFERJAu0Z04/C3ZU0/r6/GWiHjEwNnnukXPZXnk1KbqwlN9pI5/kL7ucqmH5axrEkU7vrhYBasgpOqq9FM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGCBnjigSQvQCfS9LYaLZLSClpcN0xPYwl1oY1cMXC1xfYfdvmv
+	00NC53+cXMKhRZTahU+5MfJZ+ru2yvgDdhFeXxQIiBgQhz+MBX9Ac0c=
+X-Gm-Gg: AZFdTZcOEXWtHKplwskRdcVUS1fXayqTQ9uVeOAugGGkxr4Ib28C61b62SJd+kAQ88G
+	i51DBusXyeLP1kL4oFFjn21eThqtAHCzO9kdvnpXhHFWi4472X3wp/xko4ur7pyn/mlJW+xXeiA
+	qb0OnX4T52AndpxjBSpsHLZcACoBwXhqhSSAVJZwwZnxaaV5xUner9GD331QI8OGbpf9lCk8GGF
+	zjWJQlFD441R6wgUIdZlnS8LKuhjVs69z9qNGvhe3byIWCjQV6WnK/RTlp1aAwimpzvnPpYz6gC
+	bjDNA3PnNc2afTKt0yoRSmjlEqLkVZX1vKi9fYhAfS1sd259HI7w96chmb0Ige92Du5tgnZt0ga
+	ZlFjkqbVkYMzSLE8GUgjTfnmxmP6erbdeKGk4ndh5UrGMuOVCvVZiXQVwT1dA0nlJSq1+ZNhpqo
+	xem5oNOJCThMpZE7mo7HLpZuOg/HQEVZuoYadauRe9GL45Ec8J65h7Kz9UB3as3/KvK+AZSCRTR
+	CRQNU4Y/iarFZ/sIgIZHw53q0+1be5eLIXutaxHqG+DQeXgQnwkGMSaISHUKYqmPO4JxN+dUO/s
+	KAPEL/DuOcpwW29tBXpulg5MzFMZ3eFvn05drM0lez5kb9i5Jzb/u0X+z7ExAfIUxE6Xy8+wH08
+	8xBdKu6ab/bOTudwY/HgDfoL/0G4RMO1QZE8HHx8rEb4h8g0zIiyOXkU/1w==
+X-Received: by 2002:a17:907:5c7:b0:c55:64aa:921a with SMTP id a640c23a62f3a-c55e936c158mr371607266b.3.1797197666810;
+        Sun, 13 Dec 2026 13:34:26 -0800 (PST)
+Received: from sohrab-omarchy.taila18b31.ts.net (2a02-a44e-4ae7-1-c0e-6d5a-8ae2-915.fixed6.kpn.net. [2a02:a44e:4ae7:1:c0e:6d5a:8ae2:915])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56011595a2sm102867766b.0.2026.12.13.13.34.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 13:34:25 -0800 (PST)
+From: Majid Hajiheidari <majidhhdri@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	=?UTF-8?q?Barnab=C3=A1s=20Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 1/2] arm64: dts: qcom: sm6125: Add UART9 node
+Date: Sun, 13 Dec 2026 22:34:21 +0100
+Message-ID: <20261213213422.81366-2-majidhhdri@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261213213422.81366-1-majidhhdri@gmail.com>
+References: <20261213213422.81366-1-majidhhdri@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,71 +105,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213115245.20c142ab563fcf258b116f2f@linux-foundation.org>
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: RVMs61ZIRi18-m8PDHyIv0E4RhoJlEO_
-X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b1f0efa cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=B9Ex7STjvZiVA8O2eBAA:9
- a=CjuIK1q_8ugA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDA4NCBTYWx0ZWRfXzfXIkJste+AG
- omBlDYhBsXHXvroFQqfZLib5Tqmo2XhEB6t8hjaNTbfRWq3D32TpC0ti0mEl3BXo0ApAJkJKbRO
- dt1VQPPsWVvtohimAa7ZRjBG5syqYS1D19phQ2XtQXURZLwsHx2tob5vTMwE4zL3u1HzunqAtlo
- Jn/zkaoJXnAiRTGHGvpGud9shfZGvqXU6DV0Ho2R2pXtdJsfA7TG00likBKnGqNS9Ikw7UTBc/s
- DfFzLgrgqyyjEqGnj1pHm9gVcv67elTC6E6TWAsVno9cvg5g2D2lMf+HID8KXWKTQRs5/Ob0Swd
- UQBG65lgN5Yg1EQVYzqe2/W/mONBmJvE2WAW7m2A6oVhqrC0F5xx2vYkSQ8YOA8dX7crjwR/WiG
- IXNhGDyrV7AiosduDTqA1xk4SBWEuZVoLBtFyr5TfutadpDzjH27ku9x4DLLWom/ttNJnARQ/yO
- hb2yWOXUlDE+xaeNoKg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDA4NCBTYWx0ZWRfX+nf38LqJSKNZ
- rtVhWlgddcbih3kTJZETHMf3SAVh4Py4HxGJdpXwYukFDZ8bfrlvyIuFmZO8FCMmfsbLtYxmes6
- ZBqpg/aLh9swKFG5X/A2j+QlHUPkQIQ=
-X-Proofpoint-GUID: RVMs61ZIRi18-m8PDHyIv0E4RhoJlEO_
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0 phishscore=0
- priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130084
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 13, 2026 at 11:52:45AM -0800, Andrew Morton wrote:
-> > > >> This keeps populate and free in sync and restores the previous
-> > > >> behavior (the out-of-range chunk is rejected at memremap time).
-> > > >> 
-> > > >> Please note that this will still trigger a warning, now at memremap
-> > > >> time instead of memunmap time.
-> > 
-> > Andrew picked the series already up,
-> 
-> Well, not officially ;).  That's why I suppressed the added-to-mm email
-> storm.  I added it to mm-new then forgot to comment the series out when
-> rebuilding and pushing.
+Add the QUPv3 wrapper 1 SE4 (0x4c90000) GENI UART node and its default
+and sleep pin states on GPIOs 10-13 (qup14) for Bluetooth HCI on SM6125.
+Use interrupts-extended (as in sm6115.dtsi uart3) so board files can
+append the RX GPIO wakeup interrupt without deleting an interrupts
+property.
 
-Just when I was about to prepare a v3 on top of mm-new :)
+Register, clock, IRQ, and pin muxing match downstream trinket DT (which
+dedicates this SE to Bluetooth in its SoC dtsi, so the pin states live
+in sm6125.dtsi alongside the I2C/SPI states). Active and sleep pin biases
+follow QRB4210 RB2 and QRB2210 RB1, keeping RX pulled high in sleep for
+GPIO wakeup.
 
-> It's super late in the cycle but this series seems important.
-> 
-> I'm planning on getting all of mm.git's MM material over to David in
-> the next few days.
-> 
-> It's presently looking like I'll have to accumulate a little pile of MM
-> material for the second week of the merge window so we can squeeze this
-> material into that, if you feel it's important?
+Signed-off-by: Majid Hajiheidari <majidhhdri@gmail.com>
+---
+ arch/arm64/boot/dts/qcom/sm6125.dtsi | 72 ++++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
 
-This has to wait then. I think there seems to be quite some confusion
-which shouldn't be resolved last minute. The warning (or better: the
-warning from the previous code) should have been there too for Luiz
-and you, but both of you seem to report this as something new.
+diff --git a/arch/arm64/boot/dts/qcom/sm6125.dtsi b/arch/arm64/boot/dts/qcom/sm6125.dtsi
+index 5f558b54807e..55f44c000e65 100644
+--- a/arch/arm64/boot/dts/qcom/sm6125.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm6125.dtsi
+@@ -669,6 +669,66 @@ qup_uart4_default: qup-uart4-default-state {
+ 				drive-strength = <2>;
+ 				bias-disable;
+ 			};
++
++			qup_uart9_default: qup-uart9-default-state {
++				cts-pins {
++					pins = "gpio10";
++					function = "qup14";
++					drive-strength = <2>;
++					bias-bus-hold;
++				};
++
++				rts-pins {
++					pins = "gpio11";
++					function = "qup14";
++					drive-strength = <2>;
++					bias-disable;
++				};
++
++				tx-pins {
++					pins = "gpio12";
++					function = "qup14";
++					drive-strength = <2>;
++					bias-disable;
++				};
++
++				rx-pins {
++					pins = "gpio13";
++					function = "qup14";
++					drive-strength = <2>;
++					bias-pull-up;
++				};
++			};
++
++			qup_uart9_sleep: qup-uart9-sleep-state {
++				cts-pins {
++					pins = "gpio10";
++					function = "gpio";
++					drive-strength = <2>;
++					bias-bus-hold;
++				};
++
++				rts-pins {
++					pins = "gpio11";
++					function = "gpio";
++					drive-strength = <2>;
++					bias-pull-down;
++				};
++
++				tx-pins {
++					pins = "gpio12";
++					function = "gpio";
++					drive-strength = <2>;
++					bias-pull-up;
++				};
++
++				rx-pins {
++					pins = "gpio13";
++					function = "gpio";
++					drive-strength = <2>;
++					bias-pull-up;
++				};
++			};
+ 		};
+ 
+ 		gcc: clock-controller@1400000 {
+@@ -1191,6 +1251,18 @@ spi9: spi@4c90000 {
+ 				#size-cells = <0>;
+ 				status = "disabled";
+ 			};
++
++			uart9: serial@4c90000 {
++				compatible = "qcom,geni-uart";
++				reg = <0x0 0x04c90000 0x0 0x4000>;
++				clocks = <&gcc GCC_QUPV3_WRAP1_S4_CLK>;
++				clock-names = "se";
++				interrupts-extended = <&intc GIC_SPI 312 IRQ_TYPE_LEVEL_HIGH>;
++				pinctrl-0 = <&qup_uart9_default>;
++				pinctrl-1 = <&qup_uart9_sleep>;
++				pinctrl-names = "default", "sleep";
++				status = "disabled";
++			};
+ 		};
+ 
+ 		usb3: usb@4ef8800 {
+-- 
+2.56.1
 
-I guess we first need Muchun's DIRECT_MAP_PHYSMEM_END fix, and then
-try again.
-
-> I do think a v2 series is needed, please - something which does oops at boot!
-                                                             ^^^^^^^^^
-That shouldn't be too hard :)
-
-Please drop (or don't pick up) this series then, I will try again next year.
