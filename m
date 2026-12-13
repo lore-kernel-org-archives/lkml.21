@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.186.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.189.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797177856;
-	b=b732gRGAC/+/l2rijMJvxXqNzwkKAq/pibmrDEckeGzGbCMqFICC0UTAMvhs8vM2O6aB
-	 nwuGZbX8Ew8iezxKFOAQv7NnOM1I9tXXsRPvXimhE4P+FcdorHwquRJZozYo3cNp1IOoV
-	 mNeSyoLgJv5ryOo9IYzCF1h8TMHc4PZ0D8V3+u8tbAER9c7ZlA2Dp5h36WlDJK7ZkOS9L
-	 Y9tDhq9omGNli/wNjFgVOQHh7M3zt7CL+AMuumCJWiJcWLAVnt5OWc+lWeLaR0YwjPQoe
-	 3QYAMg6lcAErkdnn+En9jJWLYMHe1XCXaAN260j0DAe6t1OwOpWQZs+FosPutUUwr8g==
+	t=1797177862;
+	b=OBlEowoofDRSKjW94IwdXnE8R/65hJJnIW8V8sRNrM6G2pCgodRWzpIKB/5kGe5KV3GT
+	 tPQyd9NY+fgidlDEmWETDusD07v6kWyYEMXMcqkmNV3edj0EWZvuElL49Qsjf9bxcJybm
+	 bPkz//o2IP3ISMlPIZHKo7kV7OwB3JhHjBwcHGOnjZIJg7Hc5lAIJy8IDW8nzspZqADaa
+	 cACrev54kNQO2kwGklqutT3EVjKulr0T4SDAv/9IWEM435f89EHKc3QGbllrTpDL7agNU
+	 2aEWv19koSXxVnxs0djmD5TSSppKtXdeCv3zLT3ZyZEWHsyroSmrVoeph0z0O4hR03A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797177856;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797177862;
 	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
 	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:References:Content-Language:In-Reply-To:From:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer;
-	bh=2pfzrSpYXrsE1YY+fESAErQlkut+3YRsHnSzyo3r6pc=;
-	b=G3ML+S1ByWFrcCz6TE9dNrSNunzfQ5UfwYEAbDnzuYbuXehX3s9E3ZeNnWDI2IPBBn3r
-	 yfe175yGzVx+S8ReKloMgOOfD1xDX1iVAJpq3xuTjRtYi5jwJuxi3JFNVerVywcDAJNCN
-	 Migo9IlwkCppq09tjRjtuSJTlRisw6VaPNqQXyX57l+a2iqardmysA0GCbXlLvrN2qaV+
-	 6zuhr1BxNheAwynAWdem+ThXu5ddwuoxydZIrxnPMj3YxAxNB4fiPVMw74kudfPzV9cda
-	 BzHR7jIVyMmEvxajUM4phszfHAqY5yyhbGIPCJIMSg+InpbBgFm47DJCjAkkjBQeKmw==
+	bh=5DYBiOHoS8ywn8sWaub44sqv4ebjRp/LsKbLUfCRUD0=;
+	b=HhAKFl1lFTi0Msfrxv8l6oP37mbAN+upps6etlYu7pMXzkhqi3g174GGk/zCUNR9dlnC
+	 xzQesF8W6fqEVK4eLlnZLI8yKgcsQ4EWI5+tcTOHmbGRulK9GfVko0xOzS6M7sNLRkD3X
+	 4FqRMRl+q05pt83GXtO48SFxk9tf58OELOZTsn000+OZ1xHAfJqnKBrpllGhKg1EgYZwK
+	 VJyeF0UurWA3HKuNhJts5pMHA3//q9AJsyBJ6N8WhssEarFop2bKNzInZROLuZVqx3rQ9
+	 eaELI+Fil2KgFFEMzbxoq++Qk8hXYVnqUPXBwkQLo7d78KSeK+xWU/7FkDpT7Q72beA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=yahoo.com;
 	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=Fo9Ja1mE;
-	arc=none smtp.remote-ip=66.163.186.147
-Received: from sonic302-21.consmr.mail.ne1.yahoo.com (sonic302-21.consmr.mail.ne1.yahoo.com [66.163.186.147])
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=UA3WxHhb;
+	arc=none smtp.remote-ip=66.163.189.83
+Received: from sonic306-21.consmr.mail.ne1.yahoo.com (sonic306-21.consmr.mail.ne1.yahoo.com [66.163.189.83])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79921606A334
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 16:04:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79921606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C2C5606A329
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 16:04:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C2C5606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=Fo9Ja1mE
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=UA3WxHhb
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797177854; bh=2pfzrSpYXrsE1YY+fESAErQlkut+3YRsHnSzyo3r6pc=;
+ t=1797177860; bh=5DYBiOHoS8ywn8sWaub44sqv4ebjRp/LsKbLUfCRUD0=;
  h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type;
- b=Fo9Ja1mEg6nKyuH1oFaE7zu3Wiof3MXdjRgC/ikT4qklLTgU35zhEqKOIlzg8IrEWohpEAaSgU/
- U02Rgpa7iU3IiOIYDYxKKPKpY+fKaTxiH5zCWpPzbMTJme8HsBsm0yIfp5u/bV4zXzYrtKQ0DPGm8
- UazeSbzJZGkDmddhdGQywheMGbN8pQwdgbTnkXlST8T02spqBqFBs4UAxB7nVAGOtAhgHTxWsOzIE
- IEEIJM2t1+k3XRcpCS8mB1mFRdMelHyIvF9bMP3ikyTdDVyVLzvEyS/T+XLdHXG0Ao9vIYv7hM69U
- zgNvSAK0IxW7DqUTshlnCMkRdw/vI2gm08BA==
+ b=UA3WxHhbRBFNVqpIjL9pGatEYqBUiXMFeyuT1xtx+zanVVm2OgyJXeICxTgtReqKHDZtZf3QEaY
+ SnlEaW9CTFpDiZ8obbFFGhQ7PFrFcVkPXTy7pxQTj8e6XH+sGeGOdLGGMaJ/EhviWaiJJysYid7GE
+ VOaEfWXcN7PxQf4ES936/024P5ozcuXV+RwslRutM+id3yBHKQ4qI2vhLmbAricKZOBAZBbkA9eSw
+ 9UcHOJpCSG34xh5nSfBVSa8ufr1i3nTuRy66p6FPtGX5o5sMgOs41TMSwwrtUOt5yC+MNPhXt15Ct
+ 9X+uMKToTwmVt6yI1FpzSLsG0XVyHnCWRraw==
 X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797177854; bh=+eqxwpxoVwWgROxjrPYAnX6kvN/8Dj3GJVolwTFVgVU=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=unqCB4pPBqIrzoVRlJCdXe5Zd3R
- DWJIUvUn4yT/NfEUqJWVI8k8LO9+Ik9dAiODngs2TUm1ekIvJ4lXRw94Mw0fHgdnyAU9EwA2iw391
- aTHef/UxsGYIFX4jy2Ll7Copj8H+9G50fuqqesKtIEBp+Udjj/6MH6s5x5NcncS2OBL0Yf8yKW0h1
- 5x7ZXYtTVqBw8En9cH4mA6D+LG4xfDWf35h9YgwEHo52UIBSxys7bRZRUV+dJoanMatzwKPmG3PpK
- qfKnIBwOGkY3aC8EdtCoxFgYsiKCKq0mDySCUjdwsaeBWcHyFwl8Dfv6GeOhWo6FDotomPEIq385P
- h/K9Bkg==
-X-YMail-OSG: E_ZRor0VM1mTXhCBy3fVDXzi.g6veBJGnhhUBOaCpH0Z7I03yM2CggJlHiopKsf
- gJvHOzyW8T.KSUWY5p5802UdKhPJQA9uXw.KaJo9bpXTNH_v.gSwVi9qhEKvdXwadc9hTYNdodey
- xlEFfmR4UVgJZWn3jHoVRBnqBbvZLX6svrS7sNK6j9PcU5ZJZ5WVkDGMgDoqKUeW9PwAIgpXz122
- SXn8JZpZc0B.al2XPKfWVZXXF9rnqp5VMfkt7d_fDLg4PGV4gCVqUPgxujSskcpSDReCT0XBnK4Q
- gKHi0CZnCIilMm7KQj0fTNFKLyDjqYMl4zU.deaQABwZIyNzNcqFOkwOLfixR49bdC0.z8snII4H
- f8hQZ0fMwAFub4OrPCaaFbC95_H1WsIg3faoSxN6Ilu27qtPPChXCzud0Kk717vRQ_ulnB.mG5wp
- xLatyZfjMzAQT8xd83FFq6_ZQndrmoOaLvuhJxYJKqNilTh2N7avlkrQJDH59jcXs3uJm7xvlGTZ
- sOUkDnP_6A4QXlqQEy1g.rWllFAQcC7PvtoOfHlEohlCr9vviyCns4GBeYBqFSCNmz_mDU59cRRl
- nzwshU9cWckplY2BmfQZ_2c.KkiJZzQF6gWJ_SuyVHa_r7z1IS6FN9_yk0Ffj7MoizBhazGObzty
- eJ3kStUDoV58FslRs1bkIQxugJ3GqxblGMbOyltkaF3k8enVPAcRLWQvgvhZGDGvfTH2wYxCruif
- oEjV7QS20Jbx7sF1L3MOkT7EkZ0t0Z5roVnUjGtQW3rvkxVbpzGRBPy1r54a781DtULOLHVkhqXA
- ErMXWcpN55_MskyO190ZJYSk3KWnpNBzNGLf6tDjRC1Y_52gGYngODR8oLxWQPshEgXJt__tKMny
- IbYMKn0mZrFYNdgJny.NgJRKRZujVU34HoXpCTK5ERiEwPOO2uE9BALq43PjLk5kNgToqis6DmjI
- .IWwum.rQwvk29qQTT7Oql.E2.30B7n87A06vcCGWliEZwabjOooiOUd4jy2pM9E.abl_e96cjwV
- mpToAG5WrijeNJiiWveYbp6O5SHzeXsmt.uUnw5skU2ENMUgkB1QsxNoLRARH0bQ5fF7fb83Vo0T
- 8wdP58.bkSNJYkDKISi_5NP51L9RlLeGeWXyfy2Xw7KX1H0zOUd2q1TxGgOTcxJBBVS27i7DOeTC
- JsLRLbpoRyVbv6X.JqTtF4hzwQvDD32KJ2H2fdNsnJhI.UoSBbRJ5Xx1RZMljZJ4i0ZZE8nuEznw
- _1psUsZwgIhMsMlxx7_CC839L22c955suAgUUTLLZ.EGUda8GSIL3WzMl3aw4uLovDc1sASXsR55
- cDBbP5RWWST9dkJGvxGb5rDGEfQJlkTUmR0nVBUDRCD4Ug6jfafeo1F_FoQcBw3PDrbM00PGhbaU
- SklF55erhZz6Hv.JO6OiG0yXh3CNFGKy1i9AinK8.Sn9jlz2vAJZglGT60vSB3g85vcOMjXErJiO
- Fejd.OjHbG.Pr75dX6U6GZ45RmDxCUokPjgZdBPVvYxOj1Fz0kyk_xbbMuRtTMBqg3yXvLQ9iBQH
- CcPg.IfVjt9Po50Ea5mhF5zI4c8NZ2WpjZcMZzTeK4vx32lg_JCtHVIO7f5nivgyVn_yKGovCiMZ
- 6zc4Kr.y9F7ahHsS_mWtGxYtTw0JJ9Bc_Oi5Qz6UTTefk1JkKRPmewQyZOWJw9yw1sDtgPzNEyta
- Io3vqWFbn3HCNCZw1aKxbak6iqbEQNn6caVkoZmFwhaFATwINd2m7jdiexZUwmBVWXgwwfCxaHp0
- NmQsnJvpC1kOn.ag51vp41BR0X6UlBYXF.mkzal7T3gDOIL5c4eTmakY8lXKGJEAkMnGVf1io7u5
- s7JI2CTxoOPtK96laczE7U3X_o6p8FMQl0Hz6dbzE83jQzuw8tX65IYiZbNi12voXmd5KrwyvIDp
- jnCcSAWu_Vh7NbvqNDUZ7icRtsbH8TWDBgeOMt8F6kPyKx9U_mT1sYVz4Y3QwUK71mF5jOPqvc45
- IZiOeGFIQ4wCHXEsGDmmL8LAxA6NQvPcNAd5MYVCG0AGg0YPlkRdt.4HipUiAqmEyQh0SrdPRcza
- kn8FChDgtsv6C0qxEhmXcbEfX2YcIQ0wCZVDT1fmSWDg5u5pXqpe9B3t7PP8JFHfGkEtHWu0ythZ
- B_OStHrQCXypyHFyXoWFiNSL2gH1a9jENlB1v1jUYOnkLfJjahqxVvqVE.PtDbxsCeTsowiXdKuf
- xqjFhtV4tpfEZVkqvKqBEPd9cJB86vGb.y.MAs8F0l07ArejCSVDbmxQx.3Z8Qu2ODzmZpopPpCs
- VvVOZShMoe5uoMRSZ6ZD1qTRqsNhnSvOuIhT9ngMXIUGa5CKyPD_G
+ t=1797177860; bh=FG4Bf1Gj1mleB+lBXWyxiwBDAjUXYA1mcu73kyPrxF4=;
+ h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=tOMwHzgMocVzBFyRupZBkFg3WmP
+ nXSTpKedCUgmYN+2QPJWpxmwEtcPlFIjP5e3G64B4VgoTg/PUXAzmMHqy1fA04IIxzqLT8mLkO7k5
+ Za85+gm+1p2EF1YSSeVRIRrmn9stYHp2g+uxXVTy9jrSnJVu0zQU9bXhm2ahbB0RlL5vqnBPDj3ks
+ xiwEAO58jg5rHynrCDS++Ht7do9tpZSsn2MPTGJW30VFRmBNOVjCB/UfP/HqMr3jAfNPf7M4qFuAw
+ 413EfW/GSqGnIUPNYrG30yKZMw411ClXS8uLmw/pun5bL7hxNCfK3iioK8hq1LxazjgKwvp2gtPQE
+ DrX5M7A==
+X-YMail-OSG: kaRUCakVM1nVqyrz_5RrEMAg401h5CRYkwgo.eIlk0_Rnty3m37ANaXHEI4vaxU
+ Sxu2Jp8HHpT5.xjycTaiMKNMlWnZvZxAv1ePrwT9N.EIm3TjYB6YG3IucpeJSYKEVzUoyEVl655U
+ yPJze0PEImDNDQILL5F_a5gUl9BIaVvBIq748Eyf8Thl4PFeG4uoutrUiOU9OY5g22IpYgGYrE.W
+ 5uxDySgQTVBWhke7kHM_JMtIgerG5Z_X_ITmWL3e9m7o5jMKYZxPC0vAydrGkXJzORQXVh.RvKLj
+ 14zDsKVPn3EEohDG0mIzHPfngH9Rh_jDzQdKAJl19vRBYd_RHBlXCgExx5rnv5U6VSc8pdUuu21M
+ wsjXH2BdwBldcAHCUfsKnQTO8k_TDmJQ6A_GIGTjmIn77KYRo9FXnRHic24miuBYB_2FpTTz51Qf
+ cuvB2uZWb3sjSKhGKJkHaCgw5k0xggGKszrvtP5H5ACgnWoUvmEI3QPr_G4OXeqwdBUYDCnunLCJ
+ 9gm683FXlo5TeKKWXbCWNea4FaPljXDs_EuYKAfQHGhB5AVbG2JwPZk4UoiutnKm7kEEQyvqXzGS
+ NI7cEU4H5EvmZSKqUg2yo7lC44gFhYz4cp4gmof36lPnkUo36GrY4qD0gWrsy9kMbp4E5WitZxoz
+ EUrxYQIsJSbfo6FpLvfjlhgz4KvZzirskJeMXdpWECcjoQk.YAy3oeTbt4h7GVuwj5_d.TcGbmKv
+ mOyHS4dxFSRDVq5GdQaRYEu7D0Jp.PztvipEszQGb7Nsul8bl.QyLT01DDEWc9VXzYDKPKAWqwG0
+ V_6AaWHWTdjEqxOboJ5l01X.H4kQEorLV89dXJkHIXqRmCiKw05fUFsfdpEVRraPeGCgO8I8ixdl
+ Rgl.VEsaS8yXm4di3i7yVZQxvUxOFtEEp6Y4K0uvqkpqBejVfEw_7.VhkGsTqw9HopegNmKYuYxV
+ xUDe7yotXEmtcBjsc8pWjpZEFtlQK5xB3CiT0XS8qXljmN0BpkgIK0.OBHNGv_Z49DmQVKGhYXb1
+ hJWOqUc2GNeAmmDRHVN.fMYSIR7JY4VWXab7FVQN8zvUu6NxenBSTj3PMCZdJp0EqWeOLdmww_9K
+ vTLgaU_EU5synKDgN.Tt7GvW9qeDdI8LGT1iv_XiTUdfzRGqD8Rsdl_c.6xdMjndbqeCoQ5WHx1O
+ nxkEefYWQjW89.ALBwwby0QK185q9UoO2q12kdIlQcnF182FEFd77tU6WN7WeS_q.oS9FcS0bUEO
+ ZYyWPypE43CPrCjjrkHjFm5hM0Jdc.QkexS7oixRqwyxfK.ET9IaXq485uRyO.tdPfb2svHTl68u
+ 8oNIDvedpX2jj.BPAXBGHpeuvzRrfv0rHnK4dxCULIJFSWiovn79bxd5pTTU8uawObdZ7EtP44uC
+ tpHsaWWyGE3nV2ldsPSBtcvMimswjtZqkDV7uKK_WYFHYesWlOMBTqHOuRh5VH4A0xd7mZ7cNZa2
+ 2dMZ3ZsrmXA62Qnbx03ji7yAT1..VLtX9kXB9i.I1ojqAPSLrvunZM_6NCYz9o_aZGpXtaTJdn8X
+ DJB.iW8_2CDBmcOBHJXWQdzcCvRGoXAjy2tLHyn3h5enwkOOgVVwCOyjO9oQzqCwTyU0sG6FxmlE
+ Hx0RFZ94VBmdI2VAbbXZ497RoFkKpZdh2SXHWJ6b6R_WQDuyZaa._z7_cvoK.6jZnQwDIr2BV7nG
+ 0L4_tsKot1sb7vtdWtuOCBucbmU6BgzYzyA7APn_LoLqO49YwBvxLnHthR96LDo4Ui06BiVNwyX7
+ oudTMCGPpApw9U9OZqvI4aeaa.BEezrFGU1IW73PHPfxKxpsbKgmOSDysSUsYsV.jUY8afiaKY5N
+ RMZOE74rMgcHj.rWIYOsw_mZvCPToQmWrR4DBFECuuU4YYnWGLfkaKeNyrikM4nstrKXkyw4AgpT
+ RfdplbtXgy3eGHM2RjCzOwwdyuRlC.wosCxMLqU1qm2zKzRpeFGEwcl02aiSn9lQkEOhbyQwQBCJ
+ k1r0NdQSOOVcWTKE98TASdwFsdVw.TTwfR2pYcSm0j75ugVyc6KlG57nB_WEywqRQaKnAUylflzn
+ FG8Q7lpW.SB5y8MkJQDmhTUIxQ97T7DRUs4O5gXUDpn6G8yIugWH4Medc2MszP9uTWG7mCF7_3p0
+ IqyTfNa7Pf57lbRHAUdLDEzYfjs2Yp25iMzxAvdOOgLvinHRrK6oucfheyc6_CpJpqG.wqRzJV8T
+ mmuQLidQm6pOw2Wey6rpxd9NsXWnclvKpYJVsVzO4qMTAL7jp4mywDx9LYspO6F98a7VzJGfkwDN
+ Xk.RiKsJu1yvBIGb_iuqiQ_DxqOpxIiQf2qO2sQ3FRtQ.DmVxBRx.
 X-Sonic-MF: <namiltd@yahoo.com>
-X-Sonic-ID: 2f17cff0-8887-4c61-b253-3ff00ea2a68c
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic302.consmr.mail.ne1.yahoo.com with HTTP; Sun, 13 Dec 2026 16:04:14 +0000
-Received: by hermes--production-ir2-7c4859dc89-zw6f7 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 802deb57d947008b26183832c99362eb;
-          Sun, 13 Dec 2026 16:04:11 +0000 (UTC)
-Message-ID: <24924a96-2d56-4225-98d2-334fe8a2af57@yahoo.com>
-Date: Sun, 13 Dec 2026 17:04:07 +0100
+X-Sonic-ID: 21eb2e94-af69-4122-96e7-6fda826d6346
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic306.consmr.mail.ne1.yahoo.com with HTTP; Sun, 13 Dec 2026 16:04:20 +0000
+Received: by hermes--production-ir2-7c4859dc89-8drgr (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 20d8cf4194787f3a08735d7d9f4a17c1;
+          Sun, 13 Dec 2026 16:04:17 +0000 (UTC)
+Message-ID: <9be407c5-7b4f-47de-87dc-271dbb29d0a1@yahoo.com>
+Date: Sun, 13 Dec 2026 17:04:13 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,8 +99,8 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: [PATCH net-next v24 13/15] net: dsa: realtek: rtl8365mb: refactor QoS
- priority handling
+Subject: [PATCH net-next v24 14/15] net: dsa: realtek: rtl8365mb: use PCP
+ numbering on family D
 To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
  davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
  linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
@@ -116,324 +116,263 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
 
-The shared QoS layer hands the backend internal priorities that are
-802.1Q traffic types, and the backend stores them in the chip as they
-are, together with a separate per-port PCP for untagged frames. Family D
-numbers its internal priorities differently and has no separate
-untagged-PCP register, which the next patch adds.
+Family C has separate per-port registers for the 802.1p PCP given to
+untagged frames (0x0851-0x0852) and for the port's default internal
+priority (0x0877-0x0878). The shared QoS layer hands the backend internal
+priorities that are 802.1Q traffic types (Best Effort is 1, Background is
+0) and writes the untagged PCP separately.
 
-Move the conversion between a traffic type and the chip's priority, and
-the programming of the PCP of untagged frames, behind three new hooks in
-struct rtl8365mb_family_info, as for the VLAN, PVID and L2 helpers:
-qos_iprio_to_hw, qos_hw_to_iprio and qos_set_untag_pcp. The existing
-behaviour becomes the family C implementation: the traffic type is
-stored as it is and the untagged PCP register is written as before.
-rtl8365mb_qos_qmap_init() now iterates over the chip's priorities and
-converts each one back to its traffic type. Name the qmap index
-hw_prio throughout, because it is already in the chip's numbering.
+Family D has no 0x0851-0x0852 registers: its per-port PVID register at
+0x0700 + port holds only the 12-bit VID, and
+dal_rtl8367d_vlan_portPvid_set() rejects any priority != 0. On an
+RTL8367S-VB the PCP of a newly inserted 802.1Q tag follows the frame's
+internal priority, so writing the traffic type as is made untagged
+frames leave an egress-tagged port with PCP 1 (Background) instead of
+PCP 0 (Best Effort).
 
-No functional change.
+The vendor API numbers family D internal priorities like PCP values:
+dal_rtl8367d_qos_init() maps each PCP to the same internal priority, sets
+the port priority to 0 and leaves 1p remarking disabled at reset. Do the
+same for the PCP mapping and port priority, relying on the hardware
+default for remarking. On family D, convert between traffic types and the
+chip's numbering at the register boundary: for the port priority, the
+PCP-to-priority and DSCP-to-priority tables, and the priority-to-queue
+table. The PCP of a newly inserted tag then matches the traffic type
+whichever source classified the frame, and each traffic type still lands
+in the same queue as before.
 
+Add the family D implementations of the qos_iprio_to_hw and
+qos_hw_to_iprio hooks introduced by the previous patch. Make the
+qos_set_untag_pcp hook optional and leave it unset on family D, which
+cannot assign a configurable PCP to untagged ingress frames. Use the
+absence of that capability to reject PCP trust, while keeping port-based
+default priority and DSCP trust supported. The family D hooks are wired
+up by the patch that adds the first family D chip, so this patch changes
+no behaviour yet.
+
+Also reword the apptrust error message in rtl83xx-qos.c to
+"unsupported apptrust selector or order; dscp must precede pcp": the
+error is also returned for a selector other than dscp or pcp and for a
+repeated one, not only for a wrong order. This changes only the message
+text.
+
+Gustavo Foletto Mora, who reported the issue, confirmed on a TP-Link
+EX511 v2 with the baseline QoS configuration (no CONFIG_DCB) that
+untagged frames leave tagged with PCP 0, tagged frames keep their PCP,
+and the QoS registers read back in PCP numbering. Neither the rejection
+of PCP trust nor DSCP trust was exercised on hardware, as both need
+CONFIG_DCB.
+
+Reported-by: Gustavo Foletto Mora <gusfmora@gmail.com>
+Closes: https://github.com/openwrt/openwrt/pull/19644#issuecomment-7067296792
 Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Tested-by: Gustavo Foletto Mora <gusfmora@gmail.com>
 Reviewed-by: Linus Walleij <linusw@kernel.org>
 ---
- drivers/net/dsa/realtek/rtl8365mb.h      |  26 +++++
- drivers/net/dsa/realtek/rtl8365mb_main.c |   3 +
- drivers/net/dsa/realtek/rtl8365mb_qos.c  | 119 ++++++++++++++++++-----
- drivers/net/dsa/realtek/rtl8365mb_qos.h  |   8 +-
- 4 files changed, 130 insertions(+), 26 deletions(-)
+ drivers/net/dsa/realtek/realtek.h       |  7 ++--
+ drivers/net/dsa/realtek/rtl8365mb.h     |  3 +-
+ drivers/net/dsa/realtek/rtl8365mb_qos.c | 56 +++++++++++++++++++------
+ drivers/net/dsa/realtek/rtl8365mb_qos.h |  2 +
+ drivers/net/dsa/realtek/rtl83xx-qos.c   |  2 +-
+ 5 files changed, 52 insertions(+), 18 deletions(-)
 
+diff --git a/drivers/net/dsa/realtek/realtek.h b/drivers/net/dsa/realtek/realtek.h
+index ffaf901..3f8e2d8 100644
+--- a/drivers/net/dsa/realtek/realtek.h
++++ b/drivers/net/dsa/realtek/realtek.h
+@@ -190,9 +190,10 @@ struct realtek_ops {
+ 	 * priority. A *_prio getter returns an iprio or a negative errno.
+ 	 */
+ 	int	(*qos_get_port_prio)(struct realtek_priv *priv, int port);
+-	/* Set the priority of @port to @iprio, and make @untag_pcp the PCP
+-	 * given to untagged frames on @port. @untag_pcp is an 802.1p
+-	 * priority, not an iprio.
++	/* Set the priority of @port to @iprio. Where supported, also make
++	 * @untag_pcp the PCP given to untagged frames on @port. Hardware without
++	 * a separately configurable untagged PCP must reject PCP trust.
++	 * @untag_pcp is an 802.1p priority, not an iprio.
+ 	 */
+ 	int	(*qos_set_port_prio)(struct realtek_priv *priv, int port,
+ 				     u8 iprio, u8 untag_pcp);
 diff --git a/drivers/net/dsa/realtek/rtl8365mb.h b/drivers/net/dsa/realtek/rtl8365mb.h
-index 9a69e85..b87b7bc 100644
+index b87b7bc..0ada87b 100644
 --- a/drivers/net/dsa/realtek/rtl8365mb.h
 +++ b/drivers/net/dsa/realtek/rtl8365mb.h
-@@ -16,6 +16,28 @@ struct rtl8365mb_vlan4k;
- struct rtl8365mb_l2_uc;
- struct rtl8365mb_l2_mc;
- 
-+/**
-+ * struct rtl8365mb_family_info - family-specific data and operations
-+ * @family: silicon family identifier
-+ * @jam_table: family-specific initialization jam table, or NULL if the
-+ *	family needs none (family D)
-+ * @jam_size: number of entries in @jam_table, 0 if @jam_table is NULL
-+ * @ext_config_forcemode: program an external interface force-mode register
-+ * @vlan_4k_read: read a 4K VLAN table entry
-+ * @vlan_4k_write: write a 4K VLAN table entry
-+ * @vlan_port_get_pvid: read a port PVID
-+ * @vlan_port_reset_pvid: restore a port PVID to its default
-+ * @vlan_pvid_port_set: add a port to a PVID
-+ * @vlan_pvid_port_clear: remove a port from a PVID
-+ * @l2_entry_size: number of words in an L2 table entry
-+ * @l2_data_to_uc: unpack a unicast L2 table entry
-+ * @l2_uc_to_data: pack a unicast L2 table entry
-+ * @l2_data_to_mc: unpack a multicast L2 table entry
-+ * @l2_mc_to_data: pack a multicast L2 table entry
-+ * @qos_iprio_to_hw: convert a traffic type to a hardware priority
-+ * @qos_hw_to_iprio: convert a hardware priority to a traffic type
-+ * @qos_set_untag_pcp: program the per-port untagged PCP where supported
-+ */
+@@ -36,7 +36,8 @@ struct rtl8365mb_l2_mc;
+  * @l2_mc_to_data: pack a multicast L2 table entry
+  * @qos_iprio_to_hw: convert a traffic type to a hardware priority
+  * @qos_hw_to_iprio: convert a hardware priority to a traffic type
+- * @qos_set_untag_pcp: program the per-port untagged PCP where supported
++ * @qos_set_untag_pcp: program the per-port untagged PCP, or NULL if the
++ *	family has no configurable untagged PCP (family D)
+  */
  struct rtl8365mb_family_info {
  	enum rtl8365mb_family family;
- 	const struct rtl8365mb_jam_tbl_entry *jam_table;
-@@ -38,6 +60,10 @@ struct rtl8365mb_family_info {
- 	void (*l2_uc_to_data)(const struct rtl8365mb_l2_uc *uc, u16 *data);
- 	void (*l2_data_to_mc)(const u16 *data, struct rtl8365mb_l2_mc *mc);
- 	void (*l2_mc_to_data)(const struct rtl8365mb_l2_mc *mc, u16 *data);
-+	int (*qos_iprio_to_hw)(u8 iprio);
-+	int (*qos_hw_to_iprio)(u8 hw);
-+	int (*qos_set_untag_pcp)(struct realtek_priv *priv, int port,
-+				 u8 untag_pcp);
- };
- 
- const struct rtl8365mb_family_info *
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
-index 21e8880..5425604 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_main.c
-+++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
-@@ -843,6 +843,9 @@ static const struct rtl8365mb_family_info rtl8365mb_family_c = {
- 	.l2_uc_to_data = rtl8365mb_c_l2_uc_to_data,
- 	.l2_data_to_mc = rtl8365mb_c_l2_data_to_mc,
- 	.l2_mc_to_data = rtl8365mb_c_l2_mc_to_data,
-+	.qos_iprio_to_hw = rtl8365mb_c_qos_iprio_to_hw,
-+	.qos_hw_to_iprio = rtl8365mb_c_qos_hw_to_iprio,
-+	.qos_set_untag_pcp = rtl8365mb_c_qos_set_untag_pcp,
- };
- 
- /**
 diff --git a/drivers/net/dsa/realtek/rtl8365mb_qos.c b/drivers/net/dsa/realtek/rtl8365mb_qos.c
-index 5b9e1ab..d422955 100644
+index d422955..a525fab 100644
 --- a/drivers/net/dsa/realtek/rtl8365mb_qos.c
 +++ b/drivers/net/dsa/realtek/rtl8365mb_qos.c
-@@ -18,10 +18,12 @@
- #include <net/ieee8021q.h>
- 
- #include "realtek.h"
-+#include "rtl8365mb.h"
+@@ -22,8 +22,11 @@
  #include "rtl8365mb_qos.h"
  
--/* The chip's eight internal priorities carry 802.1Q traffic types, one
-- * internal priority per traffic type.
-+/* The shared rtl83xx-qos.c layer hands this backend internal priorities
-+ * that are 802.1Q traffic types. The chip's own priority is derived from
-+ * them through the qos_* hooks of struct rtl8365mb_family_info.
+ /* The shared rtl83xx-qos.c layer hands this backend internal priorities
+- * that are 802.1Q traffic types. The chip's own priority is derived from
+- * them through the qos_* hooks of struct rtl8365mb_family_info.
++ * that are 802.1Q traffic types, one per traffic type. Family C stores them
++ * as they are. Family D numbers its internal priorities like PCP values, as
++ * its vendor API does, and takes the PCP of a newly inserted 802.1Q tag from
++ * the internal priority, so it converts them at the register boundary
++ * through the qos_* hooks of struct rtl8365mb_family_info.
   */
  static_assert(RTL8365MB_NUM_INTERNAL_PRIOS == IEEE8021Q_TT_MAX);
  
-@@ -40,12 +42,12 @@ static_assert(RTL8365MB_QOS_SEL_BITS <= RTL8365MB_QOS_SEL_STRIDE);
- static_assert(RTL8365MB_QOS_SEL_STRIDE * RTL8365MB_QOS_SELS_PER_REG <=
- 	      RTL8365MB_QOS_REG_BITS);
+@@ -63,11 +66,11 @@ static_assert(RTL8365MB_QOS_PORT_QMAP_SEL_REG(RTL8365MB_QOS_MAX_PORTS - 1) <=
  
--/* qmaps: the queue id of each internal priority, one table per qmap */
-+/* qmaps: the queue id of each hardware priority, one table per qmap */
- #define RTL8365MB_QOS_QMAP_TBL_REGS \
- 	(RTL8365MB_NUM_INTERNAL_PRIOS / RTL8365MB_QOS_SELS_PER_REG)
--#define RTL8365MB_QOS_QMAP_TBL_REG(_m, _iprio) \
-+#define RTL8365MB_QOS_QMAP_TBL_REG(_m, _hw_prio) \
- 	(0x0904 + (_m) * RTL8365MB_QOS_QMAP_TBL_REGS + \
--	 (_iprio) / RTL8365MB_QOS_SELS_PER_REG)
-+	 (_hw_prio) / RTL8365MB_QOS_SELS_PER_REG)
+ static_assert(RTL8365MB_QOS_QMAP_DEFAULT < RTL8365MB_QOS_NUM_QMAPS);
  
- /* The qmap each port reads, one select per port */
- #define RTL8365MB_QOS_PORT_QMAP_SEL_REG(_p) \
-@@ -218,54 +220,113 @@ static int rtl8365mb_qos_check_port(struct realtek_priv *priv, int port)
- 	return 0;
+-/* 802.1p (PCP) -> internal priority remap */
++/* 802.1p (PCP) -> hardware priority remap */
+ #define RTL8365MB_QOS_1Q_REMAP_REG(_pcp) \
+ 	(0x0865 + (_pcp) / RTL8365MB_QOS_SELS_PER_REG)
+ 
+-/* PCP given to untagged frames, one 3-bit field per port */
++/* PCP given to untagged frames, one 3-bit field per port (family C only) */
+ #define RTL8365MB_QOS_PORT_UNTAG_PCP_REG(_p) \
+ 	(0x0851 + (_p) / RTL8365MB_QOS_SELS_PER_REG)
+ 
+@@ -83,7 +86,7 @@ static_assert(RTL8365MB_QOS_PORT_UNTAG_PCP_REG(RTL8365MB_QOS_MAX_PORTS - 1) <=
+ static_assert(RTL8365MB_QOS_PORT_PRI_REG(RTL8365MB_QOS_MAX_PORTS - 1) <=
+ 	      0x0878);
+ 
+-/* DSCP -> internal priority, one table for the whole chip */
++/* DSCP -> hardware priority, one table for the whole chip */
+ #define RTL8365MB_QOS_DSCP_PRI_REG(_d) \
+ 	(0x0867 + (_d) / RTL8365MB_QOS_SELS_PER_REG)
+ 
+@@ -152,8 +155,9 @@ static const u8 rtl8365mb_qos_apptrust_src[] = {
+ 	[RTL83XX_APPTRUST_PCP]	= RTL8365MB_QOS_PRIDEC_1Q,
+ };
+ 
+-/* The 1Q source also classifies untagged frames, by the PCP given to untagged
+- * frames. Ranked above DSCP, it would hide DSCP from untagged IP frames.
++/* On family C the 1Q source also classifies untagged frames by their configured
++ * PCP. Ranked above DSCP, it would hide DSCP from untagged IP frames. Family D
++ * has no configurable untagged PCP and rejects PCP trust.
+  */
+ static_assert(RTL83XX_APPTRUST_DSCP < RTL83XX_APPTRUST_PCP);
+ 
+@@ -240,6 +244,17 @@ int rtl8365mb_c_qos_set_untag_pcp(struct realtek_priv *priv, int port,
+ 						 untag_pcp);
  }
  
-+/* Family C stores the traffic type as the chip's priority */
-+int rtl8365mb_c_qos_iprio_to_hw(u8 iprio)
++/* Family D numbers its internal priorities like PCP values */
++int rtl8365mb_d_qos_iprio_to_hw(u8 iprio)
 +{
-+	return iprio;
++	return ieee8021q_tt_to_pcp(iprio);
 +}
 +
-+int rtl8365mb_c_qos_hw_to_iprio(u8 hw)
++int rtl8365mb_d_qos_hw_to_iprio(u8 hw)
 +{
-+	return hw;
++	return ieee8021q_pcp_to_tt(hw);
 +}
 +
-+int rtl8365mb_c_qos_set_untag_pcp(struct realtek_priv *priv, int port,
-+				  u8 untag_pcp)
-+{
-+	return rtl8365mb_qos_regmap_update_field(priv,
-+						 RTL8365MB_QOS_PORT_UNTAG_PCP_REG(port),
-+						 rtl8365mb_qos_sel_mask(port),
-+						 untag_pcp);
-+}
-+
-+/* Convert an internal priority (an 802.1Q traffic type) to the value the
-+ * chip uses. Return the value or a negative errno.
-+ */
-+static int rtl8365mb_qos_iprio_to_hw(struct realtek_priv *priv, u8 iprio)
-+{
-+	return rtl8365mb_get_family_info(priv)->qos_iprio_to_hw(iprio);
-+}
-+
-+/* Convert a chip priority back to an internal priority (a traffic type) */
-+static int rtl8365mb_qos_hw_to_iprio(struct realtek_priv *priv, u8 hw)
-+{
-+	return rtl8365mb_get_family_info(priv)->qos_hw_to_iprio(hw);
-+}
-+
- int rtl8365mb_qos_get_port_prio(struct realtek_priv *priv, int port)
- {
--	return rtl8365mb_qos_regmap_read_field(priv,
--					       RTL8365MB_QOS_PORT_PRI_REG(port),
--					       rtl8365mb_qos_sel_mask(port));
-+	int val;
-+
-+	val = rtl8365mb_qos_regmap_read_field(priv,
-+					      RTL8365MB_QOS_PORT_PRI_REG(port),
-+					      rtl8365mb_qos_sel_mask(port));
-+	if (val < 0)
-+		return val;
-+
-+	return rtl8365mb_qos_hw_to_iprio(priv, val);
- }
- 
+ /* Convert an internal priority (an 802.1Q traffic type) to the value the
+  * chip uses. Return the value or a negative errno.
+  */
+@@ -270,10 +285,13 @@ int rtl8365mb_qos_get_port_prio(struct realtek_priv *priv, int port)
  int rtl8365mb_qos_set_port_prio(struct realtek_priv *priv, int port, u8 iprio,
  				u8 untag_pcp)
  {
--	u32 untag_reg = RTL8365MB_QOS_PORT_UNTAG_PCP_REG(port);
++	const struct rtl8365mb_family_info *fi;
  	u32 reg = RTL8365MB_QOS_PORT_PRI_REG(port);
  	u32 mask = rtl8365mb_qos_sel_mask(port);
--	int ret;
-+	int hw, ret;
+ 	int hw, ret;
  
++	fi = rtl8365mb_get_family_info(priv);
++
+ 	ret = rtl8365mb_qos_check_port(priv, port);
+ 	if (ret)
+ 		return ret;
+@@ -282,10 +300,11 @@ int rtl8365mb_qos_set_port_prio(struct realtek_priv *priv, int port, u8 iprio,
+ 	if (hw < 0)
+ 		return hw;
+ 
+-	ret = rtl8365mb_get_family_info(priv)->qos_set_untag_pcp(priv, port,
+-								 untag_pcp);
+-	if (ret)
+-		return ret;
++	if (fi->qos_set_untag_pcp) {
++		ret = fi->qos_set_untag_pcp(priv, port, untag_pcp);
++		if (ret)
++			return ret;
++	}
+ 
+ 	return rtl8365mb_qos_regmap_update_field(priv, reg, mask, hw);
+ }
+@@ -369,8 +388,8 @@ int rtl8365mb_qos_qmap_init(struct realtek_priv *priv)
+ 	struct dsa_port *dp;
+ 	int hw_prio, ret;
+ 
+-	/* The table is indexed by the chip's priority, not by the traffic
+-	 * type.
++	/* The table is indexed by the chip's priority, which is the traffic
++	 * type on family C and the PCP on family D.
+ 	 */
+ 	for (hw_prio = 0; hw_prio < RTL8365MB_NUM_INTERNAL_PRIOS; hw_prio++) {
+ 		int tt = rtl8365mb_qos_hw_to_iprio(priv, hw_prio);
+@@ -523,6 +542,7 @@ static int rtl8365mb_qos_apptrust_check_shared(struct realtek_priv *priv,
+ int rtl8365mb_qos_set_apptrust(struct realtek_priv *priv, int port,
+ 			       const bool *trust, unsigned int n)
+ {
++	const struct rtl8365mb_family_info *fi;
+ 	u32 reg = RTL8365MB_QOS_APPTRUST_REG(rtl8365mb_qos_apptrust_src[0]);
+ 	u32 mask = 0, val = 0;
+ 	bool any = false;
+@@ -531,10 +551,20 @@ int rtl8365mb_qos_set_apptrust(struct realtek_priv *priv, int port,
+ 	if (n != ARRAY_SIZE(rtl8365mb_qos_apptrust_src))
+ 		return -EINVAL;
+ 
++	fi = rtl8365mb_get_family_info(priv);
++
  	ret = rtl8365mb_qos_check_port(priv, port);
  	if (ret)
  		return ret;
  
--	ret = rtl8365mb_qos_regmap_update_field(priv, untag_reg, mask,
--						untag_pcp);
-+	hw = rtl8365mb_qos_iprio_to_hw(priv, iprio);
-+	if (hw < 0)
-+		return hw;
-+
-+	ret = rtl8365mb_get_family_info(priv)->qos_set_untag_pcp(priv, port,
-+								 untag_pcp);
- 	if (ret)
- 		return ret;
- 
--	return rtl8365mb_qos_regmap_update_field(priv, reg, mask, iprio);
-+	return rtl8365mb_qos_regmap_update_field(priv, reg, mask, hw);
- }
- 
- int rtl8365mb_qos_set_pcp_prio(struct realtek_priv *priv, u8 pcp, u8 iprio)
- {
- 	u32 reg = RTL8365MB_QOS_1Q_REMAP_REG(pcp);
- 	u32 mask = rtl8365mb_qos_sel_mask(pcp);
-+	int hw;
- 
--	return rtl8365mb_qos_regmap_update_field(priv, reg, mask, iprio);
-+	hw = rtl8365mb_qos_iprio_to_hw(priv, iprio);
-+	if (hw < 0)
-+		return hw;
-+
-+	return rtl8365mb_qos_regmap_update_field(priv, reg, mask, hw);
- }
- 
- int rtl8365mb_qos_get_dscp_prio(struct realtek_priv *priv, u8 dscp)
- {
--	return rtl8365mb_qos_regmap_read_field(priv,
--					       RTL8365MB_QOS_DSCP_PRI_REG(dscp),
--					       rtl8365mb_qos_sel_mask(dscp));
-+	int val;
-+
-+	val = rtl8365mb_qos_regmap_read_field(priv,
-+					      RTL8365MB_QOS_DSCP_PRI_REG(dscp),
-+					      rtl8365mb_qos_sel_mask(dscp));
-+	if (val < 0)
-+		return val;
-+
-+	return rtl8365mb_qos_hw_to_iprio(priv, val);
- }
- 
- int rtl8365mb_qos_set_dscp_prio(struct realtek_priv *priv, u8 dscp, u8 iprio)
- {
- 	u32 reg = RTL8365MB_QOS_DSCP_PRI_REG(dscp);
- 	u32 mask = rtl8365mb_qos_sel_mask(dscp);
-+	int hw;
- 
--	return rtl8365mb_qos_regmap_update_field(priv, reg, mask, iprio);
-+	hw = rtl8365mb_qos_iprio_to_hw(priv, iprio);
-+	if (hw < 0)
-+		return hw;
-+
-+	return rtl8365mb_qos_regmap_update_field(priv, reg, mask, hw);
- }
- 
- static int rtl8365mb_qos_set_port_qmap(struct realtek_priv *priv, int port,
-@@ -280,10 +341,10 @@ static int rtl8365mb_qos_set_port_qmap(struct realtek_priv *priv, int port,
- }
- 
- static int rtl8365mb_qos_set_qmap_qid(struct realtek_priv *priv, int qmap,
--				      u8 iprio, u8 qid)
-+				      u8 hw_prio, u8 qid)
- {
--	u32 reg = RTL8365MB_QOS_QMAP_TBL_REG(qmap, iprio);
--	u32 mask = rtl8365mb_qos_sel_mask(iprio);
-+	u32 reg = RTL8365MB_QOS_QMAP_TBL_REG(qmap, hw_prio);
-+	u32 mask = rtl8365mb_qos_sel_mask(hw_prio);
- 
- 	return rtl8365mb_qos_regmap_update_field(priv, reg, mask, qid);
- }
-@@ -306,19 +367,27 @@ int rtl8365mb_qos_qmap_init(struct realtek_priv *priv)
- {
- 	unsigned int nq = priv->ds.num_tx_queues;
- 	struct dsa_port *dp;
--	int iprio, ret;
-+	int hw_prio, ret;
- 
--	for (iprio = 0; iprio < RTL8365MB_NUM_INTERNAL_PRIOS; iprio++) {
--		int tc = ieee8021q_tt_to_tc(iprio, nq);
-+	/* The table is indexed by the chip's priority, not by the traffic
-+	 * type.
++	/* Without a configurable PCP for untagged frames, the switch cannot
++	 * assign the requested PCP before 802.1Q priority classification.
 +	 */
-+	for (hw_prio = 0; hw_prio < RTL8365MB_NUM_INTERNAL_PRIOS; hw_prio++) {
-+		int tt = rtl8365mb_qos_hw_to_iprio(priv, hw_prio);
-+		int tc;
- 		u8 qid;
- 
-+		if (tt < 0)
-+			return tt;
++	if (!fi->qos_set_untag_pcp && trust[RTL83XX_APPTRUST_PCP]) {
++		dev_err(priv->dev, "PCP apptrust is not supported on this chip\n");
++		return -EOPNOTSUPP;
++	}
 +
-+		tc = ieee8021q_tt_to_tc(tt, nq);
- 		if (tc < 0)
- 			return tc;
+ 	for (i = 0; i < n; i++)
+ 		any |= trust[i];
  
- 		qid = rtl8365mb_qos_tc_to_qid(nq, tc);
- 		ret = rtl8365mb_qos_set_qmap_qid(priv,
- 						 RTL8365MB_QOS_QMAP_DEFAULT,
--						 iprio, qid);
-+						 hw_prio, qid);
- 		if (ret)
- 			return ret;
- 	}
 diff --git a/drivers/net/dsa/realtek/rtl8365mb_qos.h b/drivers/net/dsa/realtek/rtl8365mb_qos.h
-index 9602807..70c50ab 100644
+index 70c50ab..70608fa 100644
 --- a/drivers/net/dsa/realtek/rtl8365mb_qos.h
 +++ b/drivers/net/dsa/realtek/rtl8365mb_qos.h
-@@ -14,7 +14,7 @@ struct realtek_priv;
- /* Ports the QoS code handles */
- #define RTL8365MB_QOS_MAX_PORTS		8
+@@ -35,5 +35,7 @@ int rtl8365mb_c_qos_iprio_to_hw(u8 iprio);
+ int rtl8365mb_c_qos_hw_to_iprio(u8 hw);
+ int rtl8365mb_c_qos_set_untag_pcp(struct realtek_priv *priv, int port,
+ 				  u8 untag_pcp);
++int rtl8365mb_d_qos_iprio_to_hw(u8 iprio);
++int rtl8365mb_d_qos_hw_to_iprio(u8 hw);
  
--/* Internal priority -> queue id tables (qmaps) */
-+/* Hardware priority -> queue id tables (qmaps) */
- #define RTL8365MB_QOS_NUM_QMAPS		8
- 
- int rtl8365mb_qos_pridec_init(struct realtek_priv *priv);
-@@ -30,4 +30,10 @@ int rtl8365mb_qos_set_apptrust(struct realtek_priv *priv, int port,
- int rtl8365mb_qos_get_apptrust(struct realtek_priv *priv, int port, bool *trust,
- 			       unsigned int n);
- 
-+/* Hooks of struct rtl8365mb_family_info, one set per chip family */
-+int rtl8365mb_c_qos_iprio_to_hw(u8 iprio);
-+int rtl8365mb_c_qos_hw_to_iprio(u8 hw);
-+int rtl8365mb_c_qos_set_untag_pcp(struct realtek_priv *priv, int port,
-+				  u8 untag_pcp);
-+
  #endif /* _REALTEK_RTL8365MB_QOS_H */
+diff --git a/drivers/net/dsa/realtek/rtl83xx-qos.c b/drivers/net/dsa/realtek/rtl83xx-qos.c
+index f294222..37b8450 100644
+--- a/drivers/net/dsa/realtek/rtl83xx-qos.c
++++ b/drivers/net/dsa/realtek/rtl83xx-qos.c
+@@ -196,7 +196,7 @@ int rtl83xx_port_set_apptrust(struct dsa_switch *ds, int port, const u8 *sel,
+ 
+ 		if (slot < 0 || slot <= prev) {
+ 			dev_err(priv->dev,
+-				"unsupported apptrust order; supported: dscp, pcp, dscp pcp\n");
++				"unsupported apptrust selector or order; dscp must precede pcp\n");
+ 			return -EOPNOTSUPP;
+ 		}
+ 
 --
 2.53.0
 
