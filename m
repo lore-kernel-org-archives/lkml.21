@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150826;
-	b=mZpsPdL6ptm1MszFp9UIa4V5Rk6+IzVEo8M8eVE64trE90X7cC9Etih5exvmRvDKpE/B
-	 vK56Z3qT4PiOl6sVitOn0sHgJe6O5cxTmGHll2aszR+Qsvm0v9RTsaNN7VlevaLWw+2JF
-	 /Lzwp4meN8huAy3fuwU8dnN7auDxUckZk6yhpvXBpbRsVsdUygyHCOJFSqmTVxK3Jw/fS
-	 ZoZkjskdaugpyek1mnUG8imdvzg08GIPUGwz+AoRPULx0wgMgU9ba8TgK4Fbr4P1c0JSI
-	 b/rVgS7a5Rnoz78pY8KY1x53ZXg1b54847IjBVUBpmR1zSWf7ENmr0hvVnG1kIesDog==
+	t=1797150831;
+	b=wmfA3gKoaY/rolnNckeIX31rLxpkYEz7+v0Y/n7cs9hIN5YYEsXkOJS/FlLdm+8bglrI
+	 HBhOsvaTpzuPhdEep8abpXzjKy/zra3t/sxf6cluCm5DRjUX7ZmY5xmoEqJLTHIOCVC1z
+	 k3bRDVY0iev9OW0NJrrMamsnobGDO3VqfuCZNf+bMsDp5FhnoDU6yI+r1Z/ZbWt3hSLbI
+	 LHYKryQRpG5+mW/Lf0IzrdxzWwr/w8dtJuFiS5eF/hjZC531SblX6XHFer/Z1MgSjVDKj
+	 fznSzU9pgOeIJEo5xAIHGmKXRo2tn4gI+FYdP/p/FeRUVL+oW9KaTk2Cffj9B1SUFlg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150826;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150831;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nEgVw7S+sMjI7oG1Ln3qoSffftFUN6lSA+jN/yHUutM=;
-	b=bLcUzjqHaM8PiOC4pUkM126Y2kX9ymxwr0NqJPtul/t0Wp6IPSqgyLjF8UxEf44tCA/k
-	 tXyw+SD+2rTm8nzIehR5DtSusIWCqQu89VZsTVMMPQZwvGzSyXDNjdHT2XNjwpPiUkoiO
-	 fD0zG6ibLsc8swFZSubF/jwJdrmo5VE4Gt//xKCwV34CPqq1v4wmlaT/vA+Is3geYR1sM
-	 ABjbqABPx8qc+Jea6FMklunbFifLI5OmKHfGUirq5Y3iL7dCFAOPmn/eZ7HC+fsaea14d
-	 USXp+cytgwRau+/l9nrNXmMonISJf8sjDEQzjY8hxcK1q9foIgYNohv849x1LkoCITg==
+	bh=PZLx3EGEJLJW4bdp+37ZScupmhrWypM10mP+bOaWfOs=;
+	b=VyVLPU21RCjKzc+RZF/mcmd6k09Ci3iSX8VcGNtQCobN5rkLfMHNZw0DXNTfN5yJVQ0F
+	 nfLXGfMfoaQ64DiBaZOIdM2RSw8bMQ7fl231TgQjXShFtSFYutlSzwoXVNWDbn5w9QLnM
+	 jVq7Imj24dHfp9W3mUBmle6z7ksuhSMwAbdLj+ZzjQ2ElZ6QrrDg3RYvh+/EWhD9GBs+o
+	 ZGSOPhGRM92w0L1O/4835rXGkNa4o5TfWhuLVarjon/0RokOSaVqdrnHehjqhLLef3pwT
+	 1nsh2gG/9GWXJ99uDaM1DtjP21nhlKd73ssBtuiWI7oUEv9z7R0wQ1TsPl82Xq7njDw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZiCFerHc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y4YgaehT;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5597060A3819;
-	Sun, 13 Dec 2026 08:33:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF4E3606E43A;
+	Sun, 13 Dec 2026 08:33:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZiCFerHc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y4YgaehT
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150826;
-	b=aw1nfH4JSgHyEKOFWdk//po4p5KDPqt9wHTPeyXD9UaMihtZGI2R8/tW8pYZyaSBI5mA
-	 zuN7x0NKuE5+aDdjoiUBGiq8o4mrNcoGIlooa0ABQu7QNwdpcv83MVNNswxcIMi6eT6Ad
-	 LMrpd3FH8/Kf+6OdJr3n+MKgCy3yMSA3qqqjUXQCqELP3IJXiHAGHM0ro1GFSeY9WKAOJ
-	 golD7NDzdvvoq/FpcHkrQmYC4aG8YvQaNwboR2zdrKP9Cv/z47jIrdTydZG87tH8AYhK5
-	 ++lPdY1oKOEAteI/ROslWwXBg5JNBySsBLV3KwQtgK3JpQeTtOFaMNz2FMzQIyhrq0w==
+	t=1797150831;
+	b=k4rnwVA9hvgwcE0ZpCR+KYZnR8o2QGeTaOwFNZGeCGLhn/xTF7zRqTYUj+J4+3DaeRKD
+	 Q35vaL9Ve2m61hKtF6s6wRlxxjpQ0wPSy/U+LnsT+bSwcOKwy/iY8dAxej10d8p58svEl
+	 0MAx9wyRNiY0U3E74eghikX5CoFJ188i1HBQudqUFN1Mb/3O6oEJ0FRL4jfDLE3fP45gU
+	 8nBgaOxxCH9Q5r0yx9eAby1LdS+q5Al9w9yeTn7Eovwyn3+QHCQHGvhAJMO6KlUbFx+H/
+	 XGPnFZcFIkpWd68/j7K4uasquys5nklcXaYxpYqHEsOB30zZdHA34pkiN2MmCXbah3g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150826;
+	c=relaxed/relaxed; t=1797150831;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nEgVw7S+sMjI7oG1Ln3qoSffftFUN6lSA+jN/yHUutM=;
-	b=bMuuLLy9P+FXRTFkGoxJqRzJQqCbiaKgHSzpyvNx3Wp2N1ctxnsHy+Z6LrDhqv+otqnQ
-	 mzoIyuTRdHzmtmBI7C9rU9565BcFOunY2CQDsKt9gZVMyYSLHkFoLYnvjrn4VFLnTuNzw
-	 qI07bPQZK4aAYovB/B9fxiW+2zsMLaMp3BFkp59T9bRMeqO9aqLfrMbnvOQFmfSIgEk1s
-	 UdyL/ef+mP0BAaDrc1B3mJ3XFXGpVJoHvTekqFa126GXJs8mvciDXQn6hddKmxpaHmSne
-	 mYeK9c93P2fDIlB5R+X9mHXlMEG8VQI4+05rFueYbES2Fp8ci0BLrfwqantnv2pI62g==
+	bh=PZLx3EGEJLJW4bdp+37ZScupmhrWypM10mP+bOaWfOs=;
+	b=jSGDxa/I+uYTfav5nqQi54tQ11+GE98ZeUyO6nkNmx3+2jGjEaOPMLrGDGy4nqvQ/3nA
+	 MdbBVVwR8BbBw2Z1Vk/Hq+Fcrjlw3Uw74wIn+ZO3M8t9Ph/dLkRKUX0H/hhtDBgLarMcf
+	 KKWQjK7lM36qL7BO+JHsHR6g/0JS7TVMddi1zzYRgER0nJMuXhThPRv1k/qb+Iewcjhr9
+	 9ReKAPSJxXr4eP8tLbt9g/gRH6vtpHt1SnoW6mlnUOa8PJDdpRv23EPj6RB+6O46q0Z+F
+	 eMSEJGwqePjAT8r2gKWscCYRK1OEFShOjxeoZIvJgy7h2nO9RhRhlxyrjWYp6OkSRMA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 50C951F0157E;
-	Sun, 13 Dec 2026 08:33:45 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 030DF1F01562;
+	Sun, 13 Dec 2026 08:33:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150826;
-	bh=nEgVw7S+sMjI7oG1Ln3qoSffftFUN6lSA+jN/yHUutM=;
+	s=k20260515; t=1797150831;
+	bh=PZLx3EGEJLJW4bdp+37ZScupmhrWypM10mP+bOaWfOs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZiCFerHczK+uQ0fPeKgKKsAgWhSpnb6ttLCK01dBnKFb+l0YVT9LcoYmjzEHuk3NN
-	 7velR4zY/6Ct/E2YqurjZegLWXpzl+2SS9dWsfX4Gb49Px/oR4+u6NAm8lAN7cd35A
-	 kSc3ytpEKKUuvJeM4REq2cw3a8HnRPxZoRjgQNN4j2bpHAYXLnkcawdKHqe0Yi5/qT
-	 MmX50/iLU1z0fhxCOpmiL9B7RY/LiTnrEUFHSK1VO2uopJFqptCmCRW3FToZ89vNax
-	 V0wQ9AwMKS9jfrrsIK2+In1SnFUpOnDas/Nlb3m23EKxB60Uz2ia0/5Kio2OyQr0Dt
-	 3EbIbVvYpICvw==
+	b=Y4YgaehTQGApSZBXFKqLU/tRdNZh9nW9R23UooLtjv4KUCPmJV/RnKMfi4ZcY0ohw
+	 rIpkkkswY2TE/ZEXvir3U5PdEm0qCaPKZeKHHTl92F6dBz4PX5xE0usVjATH+vKJRo
+	 YmPvloOLc8B0Xl99IdP4Vq0ajrNL/W9IVxGVk3eherwf1HN4Fx0QGxuVEjGypFKnPT
+	 tQVawuNjFYRMhw7wlkYPKPpjM3RakcLQZwanIL8mwylcRrFJXc7rpyEk6vk++1UE9N
+	 H4fa7Gyt/xfhXgJc5I6sLdnU9kb89fvheAhDcWktmoKxTklc2tDPIhVBKB/z2GGPke
+	 Ug8dgT0bwpIMQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D2216532DA;
-	Sun, 13 Dec 2026 08:33:44 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 84BE4532F1;
+	Sun, 13 Dec 2026 08:33:50 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:03:44 +0530
-Subject: [PATCH 2/6] pmdomain: mediatek: Support extra SRAM bank enable
- bits
+Date: Sun, 13 Dec 2026 14:03:49 +0530
+Subject: [PATCH 1/3] spmi: mtk-pmif: Scan all RCS interrupt status
+ registers
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,25 +84,26 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-pmdomain-v1-2-325880e0685d@yahoo.com>
-References: <20261213-aries-pmdomain-v1-0-325880e0685d@yahoo.com>
-In-Reply-To: <20261213-aries-pmdomain-v1-0-325880e0685d@yahoo.com>
-To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
+Message-Id: <20261213-aries-spmi-v1-1-1a034162f18d@yahoo.com>
+References: <20261213-aries-spmi-v1-0-1a034162f18d@yahoo.com>
+In-Reply-To: <20261213-aries-spmi-v1-0-1a034162f18d@yahoo.com>
+To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Ulf Hansson <ulfh@kernel.org>
-Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ =?utf-8?q?N=C3=ADcolas_F=2E_R=2E_A=2E_Prado?= <nfraprado@collabora.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Hsin-Hsiung Wang <hsin-hsiung.wang@mediatek.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, 
  phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150822; l=2777;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150829; l=2532;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=il2XhknnyZYMk97rXTkDTYnw7j6WRODZgSH4Qy2xBg0=;
- b=Lmn/FlpEhKGUHr+auxlSoUqVXKTkFHeLJkseIjtvqrERuwkQHN/l3dQoMvSyHsZf5Zab3Jppn
- WHS6ow1NdjFBhaj9rKno/bVgzc4OvdW8cg4Je/pdXMvEfbXFe0/fg+R
+ bh=9gSYgvejoh32DHAHPIh1eHTD+RGsbnWWiHE+FbNHoKo=;
+ b=UZKQKtp3Dg2rVcG94QFYOS8XUSqg6BRcaL86/N7RjV2oG/eJytzT2C/hF79wF2tNTlw9QF1n+
+ PFHJigPbu2uAUcnEj+1+RGKFLvoTg+McupsyBfZZRSEFpAyPzeYjfQv
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -113,74 +114,73 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The SRAM of the MT6983 VCP domain is split into banks, which have their
-own enable bits in a separate SPM register in addition to the usual
-SRAM_PDN bits of the domain.
+The RCS interrupt handler only scans the SPMI_SLV_x_EINT registers
+between irq_min_sid / 4 and irq_max_sid / 4. These limits are only
+updated when an interrupt of a slave is translated, i.e. when a consumer
+maps it, so until then only the first register is scanned.
 
-Add an optional register offset and mask for them, set before the SRAM
-is powered on and cleared before it is powered off.
+A slave whose RCS interrupt is pending before its driver mapped one
+(for example because the bootloader left it pending), or a slave that
+has no driver at all, is then never seen by the handler. Its bank is
+never acknowledged, and as the RCS interrupt is level triggered it is
+raised again as soon as the handler returns IRQ_NONE, until the
+spurious interrupt detector disables it.
 
+The handler already acknowledges the banks of the slaves that have no
+mapped or enabled interrupt: scan all four status registers so that it
+gets to see them, and drop irq_min_sid and irq_max_sid.
+
+Fixes: ab1b3469fc28 ("spmi: mtk-pmif: Implement Request Capable Slave (RCS) interrupt")
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/pmdomain/mediatek/mtk-pm-domains.c | 15 +++++++++++++++
- drivers/pmdomain/mediatek/mtk-pm-domains.h |  4 ++++
- 2 files changed, 19 insertions(+)
+ drivers/spmi/spmi-mtk-pmif.c | 17 +----------------
+ 1 file changed, 1 insertion(+), 16 deletions(-)
 
-diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.c b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-index 6ec77ed0dd66..29759aee5107 100644
---- a/drivers/pmdomain/mediatek/mtk-pm-domains.c
-+++ b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-@@ -146,6 +146,13 @@ static int scpsys_sram_enable(struct scpsys_domain *pd)
- 	unsigned int tmp;
- 	int ret;
+diff --git a/drivers/spmi/spmi-mtk-pmif.c b/drivers/spmi/spmi-mtk-pmif.c
+index 36329eec2bdd..067dd468f8b5 100644
+--- a/drivers/spmi/spmi-mtk-pmif.c
++++ b/drivers/spmi/spmi-mtk-pmif.c
+@@ -63,8 +63,6 @@ struct pmif_bus {
+ 	int irq;
+ 	struct clk_bulk_data clks[PMIF_MAX_CLKS];
+ 	size_t nclks;
+-	u8 irq_min_sid;
+-	u8 irq_max_sid;
+ 	u16 irq_en;
+ 	raw_spinlock_t	lock;
+ };
+@@ -495,17 +493,10 @@ static irqreturn_t mtk_spmi_irq_thread(int irq, void *data)
+ {
+ 	struct pmif_bus *pbus = data;
+ 	struct pmif *arb = to_mtk_pmif(pbus->ctrl);
+-	u8 regidx_min, regidx_max;
+ 	bool irq_handled = false;
+ 	unsigned int i;
  
-+	if (pd->data->sram_bank_bits) {
-+		ret = regmap_set_bits(scpsys->base, pd->data->sram_bank_offs,
-+				      pd->data->sram_bank_bits);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	if (MTK_SCPD_CAPS(pd, MTK_SCPD_SRAM_PDN_INVERTED)) {
- 		regmap_set_bits(scpsys->base, pd->data->ctl_offs, pd->data->sram_pdn_bits);
- 		expected_ack = pdn_ack;
-@@ -175,6 +182,14 @@ static int scpsys_sram_disable(struct scpsys_domain *pd)
- 	u32 expected_ack, pdn_ack = pd->data->sram_pdn_ack_bits;
- 	struct scpsys *scpsys = pd->scpsys;
- 	unsigned int tmp;
-+	int ret;
-+
-+	if (pd->data->sram_bank_bits) {
-+		ret = regmap_clear_bits(scpsys->base, pd->data->sram_bank_offs,
-+					pd->data->sram_bank_bits);
-+		if (ret)
-+			return ret;
-+	}
+-	regidx_min = pbus->irq_min_sid / 4;
+-	regidx_min += SPMI_SLV_3_0_EINT;
+-
+-	regidx_max = pbus->irq_max_sid / 4;
+-	regidx_max += SPMI_SLV_3_0_EINT;
+-
+-	for (i = regidx_min; i <= regidx_max; i++) {
++	for (i = SPMI_SLV_3_0_EINT; i <= SPMI_SLV_F_C_EINT; i++) {
+ 		u32 val = mtk_spmi_readl(arb, pbus, i);
  
- 	if (MTK_SCPD_CAPS(pd, MTK_SCPD_SRAM_ISO)) {
- 		regmap_set_bits(scpsys->base, pd->data->ctl_offs, PWR_SRAM_CLKISO_BIT);
-diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.h b/drivers/pmdomain/mediatek/mtk-pm-domains.h
-index 45da83e9d649..a6ea5b343bf7 100644
---- a/drivers/pmdomain/mediatek/mtk-pm-domains.h
-+++ b/drivers/pmdomain/mediatek/mtk-pm-domains.h
-@@ -160,6 +160,8 @@ enum scpsys_mtcmos_type {
-  * @ctl_offs: The offset for main power control register.
-  * @sram_pdn_bits: The mask for sram power control bits.
-  * @sram_pdn_ack_bits: The mask for sram power control acked bits.
-+ * @sram_bank_offs: Offset of the additional SRAM bank enable register.
-+ * @sram_bank_bits: Active-high enable bits for additional SRAM banks.
-  * @ext_buck_iso_offs: The offset for external buck isolation
-  * @ext_buck_iso_mask: The mask for external buck isolation
-  * @caps: The flag for active wake-up action.
-@@ -173,6 +175,8 @@ struct scpsys_domain_data {
- 	int ctl_offs;
- 	u32 sram_pdn_bits;
- 	u32 sram_pdn_ack_bits;
-+	u32 sram_bank_offs;
-+	u32 sram_bank_bits;
- 	int ext_buck_iso_offs;
- 	u32 ext_buck_iso_mask;
- 	u16 caps;
+ 		while (val) {
+@@ -601,12 +592,6 @@ static int mtk_spmi_rcs_irq_translate(struct irq_domain *d, struct irq_fwspec *f
+ 	*out_hwirq = intspec[0];
+ 	*out_type = intspec[2] & IRQ_TYPE_SENSE_MASK;
+ 
+-	if (pbus->irq_min_sid > intspec[0])
+-		pbus->irq_min_sid = intspec[0];
+-
+-	if (pbus->irq_max_sid < intspec[0])
+-		pbus->irq_max_sid = intspec[0];
+-
+ 	dev_dbg(dev, "Found SPMI IRQ %u (map: 0x%lx)\n", intspec[0], *out_hwirq);
+ 
+ 	return 0;
 
 -- 
 2.56.1
