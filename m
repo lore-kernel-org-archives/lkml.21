@@ -1,94 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797143358;
-	b=qcsAyV32Iyf4uxOpEjczxeb0BbWUiD6wvEQXmNAY3JPnHZRXzt5fFfSwl5T2sMoqhPlC
-	 saVmCFukMNf15m3TLFJ85y1W53oovyZyPYJW0QxwqaXTZydaRU9BE1BGmSXvozhwOTVrX
-	 /Ixeneasvwmbxcg9I07ZHn9hxDT9glOc/cAoB5PB40PKMbjyA3R8MHv/In9ULANrapoBb
-	 L4e1S2FrsG4cnL7Rxzyxoz2XO306+7gXrpkKDT1y19565ZFQfTLlVcvscx5Olg1F8H804
-	 JUTSxRMRmS7uqP6SXFXUO/tO3e7EctimPUNC7SHjg8EsqikGnooArRH2/aQGpmGQyXg==
+	t=1797143363;
+	b=b5Fsm9VMpaHL2dpJwcD840Mf24Hz/2T7lbv5b2+FWFAT8p14xTIhnR+k4Up+SSEPjMBo
+	 hNra8CbLVqVtVqy9UTk3whWg63s5shkjyJmbSEVyQKRBh+7ASolRxqmo1qB7bvVj441H+
+	 FDFUQG1P9ZGxblV7+AqmPGBmvY2MyTsdKdsQu2Cq5mZ+Au9Q+WD1bn/CwJDbnlXphfo3p
+	 aCWa8vz6H5Ponm8+A3r0NAbnOz1DDX75ePzu/tIwTqtL+OZDyUiUnMFopw7dvC80yRjbw
+	 Srt1uZnub7G5WwhHoyx/J/m27Z6fAQY7+Ku8271Cst5x33Eou5sLMvJ/i4fM3GXjr1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797143358;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797143363;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Pei9YJJK7UvTlQ8h+7yY5iG2BThg0xMOU7srLvwec5M=;
-	b=DvMhlDHZDlp3bYnHlA5Nlj2+w/SpiwHIDq2L5pka1avo30TcK7RotJes6k5XBNImccqu
-	 0JJZ079I8APaqs70UHg5AKap1LQkt91TqF59xPXslMaeIOGizsNHComaSC9g1gC/sTEgs
-	 4hkMqE2ZzZC/7MctQVdUBv5IZ7LUCDRRNpfOOW/vKYXMM+m0hlkNTT0qDMLmTYcK2+lwi
-	 pafomQ4Pg6ghccfpmVEVod0kqS5crcx+svqmDtVtonVKaI0WeYSX31eP9so/BthqPu5Hv
-	 GaovRCojpUUcaq9MLeNQ0lHXg2cF/OE9DREo5UqZCR9X+xZZVSfA9/F7NNiEeuGaI2A==
+	bh=6dK0JusrdSC9E16bjwWsK+h+H/YkEPmDStUD3MvOOyo=;
+	b=RKdZtQXkRBmYbQoroyCnpBy9YtnRIsv7vxqBuccZXp+rQxSYK2jolwxS+s771c4lbgAt
+	 4+xnDBA8pve6klQrACJ9Qjy7F4jOB5e10N96e8sJJpUxjc3NE6/vTC5gGXg+Msw6s25VG
+	 oNEZafCEhfyBZ2wsYrm/cxDDIv62ujfzJw9Q2XcDhff1Is2oXvGWz2H5NW1L+2xL6A30F
+	 VE1OB5fUiOt8qF0CCEH52W4ZdU79qMwTOwJxGIkdc0ktDZ1gDcpmPlzm2bFxr7fpUWkF3
+	 CwqTpEnKwxI1bmdSY27aZKxt+VWXtUGgTegMvD0Z1dt7Tx9RQlGQR7oaGz7YqHwVVTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L8aGqP4h;
-	arc=none smtp.remote-ip=74.125.227.139
-Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zmh7qZsQ;
+	arc=none smtp.remote-ip=209.85.161.46
+Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EE81606A32C
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:29:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EE81606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DC1C606A32E
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:29:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DC1C606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L8aGqP4h
-Received: by mail-pj2-f11.google.com with SMTP id 98e67ed59e1d1-3b468d0dbf2so418754a91.0
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 22:29:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zmh7qZsQ
+Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-71ad5f20016so1460466eaf.1
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 22:29:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797143357; x=1797748157; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797143361; x=1797748161; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Pei9YJJK7UvTlQ8h+7yY5iG2BThg0xMOU7srLvwec5M=;
-        b=L8aGqP4hFAFLA+jKiRKRrGo5JVZ08P4lWxI0vYlmOAbZWWsHWqaFMMNYuFaKUFMWPS
-         q3RwYNt6rSZxQE7UPDz2zeXT1lHfPADwTd0T+3FaHIZJaXzRfN3GV6f50q70Txqf9ggl
-         Z3S5SA1sUoS55ePT23eHmgkq2O0O6SWnrZB0kFcSpzPkNso9Nx8v91pSxaJA4LNNojQG
-         q1lS2nUk5MZalD2OeTGRMp6ecw13NGRD4rmNrLA2rsg/pJqc28Ze9iwN20eA1dAN8SF+
-         B/xD5i9einJ+XukTXtUuP/q5IEAEp4X7JftKHq3JE2pI7VA6IG46GiWjrL23aHrKsFVM
-         qEvw==
+        bh=6dK0JusrdSC9E16bjwWsK+h+H/YkEPmDStUD3MvOOyo=;
+        b=zmh7qZsQrfV9l+j7wA7CD5yUqfnnnMDrpKok/SGrIjFfESZJq3oGP+t/kHsxXVSc6T
+         0J8vS4J7DOTf/7lPeDb8UEsKtLLdEastVwL64HQ+uuertDKqrSRVzA7HJYn2rUMyZA61
+         iyuXG3LT+p5bFCk2MDPjIcRPmo+nA4dbpznH50ZH7JmBTz6Vkbp5LDJulhWyy6afPwgI
+         5zWqiEkm4FjK5G9PtMG/15jg/nZIG7kpMWlXsiWgOcBb/T0XC2TI+gIJtkJ5avUQFRKe
+         rLP1QHPeHnvIKQ7HMk43zx5MA3nFxTfV9+YVDfKt6S4Dj7qpc8oe0neGEW1rGJuiIppX
+         wevA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797143357; x=1797748157;
+        d=1e100.net; s=20260707; t=1797143361; x=1797748161;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Pei9YJJK7UvTlQ8h+7yY5iG2BThg0xMOU7srLvwec5M=;
-        b=WqDDAAYHe4a9xf+Ly6XeHD7MIrbzyyyylS+AHrWPhgqaYDfxgsB0GT6plKsauWDEzY
-         ptBvyz+HFKSzT3KwVQ0JgHb8QLkoRFhSdXe+VFbfgv6YO/mgC5Hl1UJ0qStNjAh/XIpn
-         /i+0ivPA+drae+UrZdn48vwZZNtazsJqh4B/jJSbsW7Bv2a3HeIM4F7R7jqkpPE5vqhd
-         BWjANyP8gXnt+HLQS1pTFvqlH8SxDMyNs18YQ8mfCF0ZBHqL/zrDv2FAKRdQjXo0S93p
-         b4/MOYuJZrolnda+RQplI5IrlLrnuHlHvPgzLbJKnPNt1bi+vqXascsrIqYkgsjnwK7K
-         xvYw==
-X-Forwarded-Encrypted: i=1; AL+hErHvr/HyjDxU1n3uf7sFVLSrJzb8MPSC2EP1po4J2N9t3SMFg91zVnjyFtPwa2dpm2qn5zryyBcVoUZTtOA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHYDn+PkSgM8Dau30Ob3kF2x0onmD4kUAdK1eqNFKTtrDe1BGAz
-	h9Klhs88j1z59KzbLOR7+0MU+xMw/HO+YgD55pNp77vB6n04DOQVlqQm
-X-Gm-Gg: AZFdTZfpXtRvBFqU6WZmreckNBfVWaDkk4P9qystKooOkoZcsOi2AQHQYEmZEX9WuZc
-	dWAIGBSkcaJwT2VBLV/6rya/JMr5AMUlZziSvXdvAC2hdleswEsaWeielqWHu/lYPzcLJZLZwMn
-	S2IyDT/VICQ4VrCM6zGWmDfp4qvlLKk9pNn9RtWLy5DTccz/FXcYI5cWEKFTizuma5fZn+JkyLl
-	j8785HIM0CAzkdbrC5pwQmiF0F6YFnqyPPdXhUH5fcGa9pWNVzdKuOgPovNegv0MMgdnA5oAOFw
-	y2FBJREMYkNuOR9crG1eLWIfMBoZfrWzQnxoz/QVym2V2/GPk/i2/Gxl5faVDladKeVq78cvgcL
-	wZqQbD1p4ppgC1MrwCJaTWkagDOKsD7Im/8i2SMBQHXaQT6HFmMXg1mTh4Ms5u5YB+MQ+MG8Y1B
-	LWtjklNzVbduYbKdct36c2fJIBBuq7UhoJScnQrUQ/hTrcVvOSi66UO1MsH5fzFZsZeml+HA/PS
-	dvFwCMb+XOOMDoU0TMS8ZKVETUfO24/vbRzvZ1lP8lkXlk/6ywISGbXJCrVW8Z/z8AKacaiXj9J
-	RxXydp461h0tbSYTQfe465h8d67l5/bwuk7oTuljDD8=
-X-Received: by 2002:a17:90b:1e41:b0:3b8:5f5b:4cf6 with SMTP id 98e67ed59e1d1-3b8e0638508mr2276486a91.19.1797143357429;
-        Sat, 12 Dec 2026 22:29:17 -0800 (PST)
-Received: from mac ([117.185.177.57])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf500fccsm10741531a91.12.2026.12.12.22.29.08
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 12 Dec 2026 22:29:16 -0800 (PST)
-From: mahuixin <enjoyyourlife615@gmail.com>
-To: Tejun Heo <tj@kernel.org>,
-	Shuah Khan <shuah@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
-	cgroups@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] selftests/cgroup: Rebuild cgroup_util.o when its header changes
-Date: Sun, 13 Dec 2026 14:28:59 +0800
-Message-ID: <20261213062859.11815-1-enjoyyourlife615@gmail.com>
-X-Mailer: git-send-email 2.50.1
+        bh=6dK0JusrdSC9E16bjwWsK+h+H/YkEPmDStUD3MvOOyo=;
+        b=a7HRW9+cQkYbS9Dwd5O0hifrLzHezGlOf+hw38jOPGi2zZZVRlQSuo4idxtTBVYXgt
+         8pIK2z1SMCUjRDvXqMM7S1JfMBncj/m+XQL2WXO8VncHsdwwBqAxvINMA2+Wd30VQRZX
+         1AQ0jDiPuFA030+hx56di6Q8CFZ+4kKQbdsuavX2/VDcJ2ByoA9tjiqXA3GljcM5doRb
+         YonyU8qwhPANEeZFwLFeWFrvXWtSBfHM/UcgG8WsYQjhqGo9fKt129Im22UaGzPSoDW7
+         cmABzTvHn1zJgOMBXCosvJPsSIKd/38xv4rpWWpK0g+U9usPHkOtb2nBuoVFC7CKtGfx
+         1XbQ==
+X-Forwarded-Encrypted: i=1; AL+hErHobkoWaY0ulWB5MhuPERAy+1QSX4xNf60Ry2WXusOhXzDyrPguWmL0Y7dMDzx31yK1LklmBc+3nbrqgqA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9XvVINc0fgc1Ue5jeK5DpNV/P9KWgFarGnWFUy6NH6+xcXO1ap
+	A9GXU+JkuQiogipsWOBvplf8ZOQVCroBtRqkPbpmatwHDNADn2SgvXNnujAk3w==
+X-Gm-Gg: AZFdTZcy7h0ZBBZcpJUXNT2KOzdPXe0VPyVfXbmi2ZxCCarr7oyjIe8SmOVI7PUtP+z
+	jOAocSB3Op7MKIMk4v3CST1HJxOK4nHxI48zr6JYzRD0OUbGXhr0lALYcYLq2KWE1dqWi1nfBdQ
+	cS/g8mD1sR5vbwJ/d20uqhvGSlcxfgEps5rzg9iLKhaKiHWF9emNJXxqWZ0Nmkpuql2G9qddEGZ
+	+Dhu819dLVFYYHWH6gOVkpL1SoOGPzGQRcbnYfMRM69ROQFdh/A/Ix8AuUkghkYr8jZjCvOJs1L
+	lNhLnIdXrCdSIrY9iOTs9gFgWGSeDBLslvIGoN35m1nVzebeFvKJYexE94FFmx+1THN0roEKHeN
+	jWir9LeHjBBV1ogZNBcSUaiswW6HwHbagYBEhHTJvsqEQhyO0XgJ17rbpQNEg4MDuYp55p8XRvx
+	AXbRQtmPA6jCa9nCLp7ZFzjIxq9WcFl5Hc6y+TTrrbosl7qVR578oeuoOO1YOsDjTOqnMNg3aQ2
+	KN5HtLw+iyUjT0UqIR7TqbRNvguNFZ+ClnzZr5CIOAafucEk7FBL9svEsDcx6K7KkmGdWrtyjih
+	pDabbeFeDky+Tqr5u05mcJJR8MJpNvdNMjrkBSSyEhcKUyelNonI8k3Mg9pI/MY2VDxIKfW1sp/
+	rUrFLCfDsU+1dmnb/28NmBcRvVyIv1N3E/GuqTPX6S9MUB7dGtZwxPOwFa5I2/+It02GDplQFmr
+	AGJA1B/6/GIpRZ
+X-Received: by 2002:a05:6820:4def:b0:71b:416d:eb26 with SMTP id 006d021491bc7-71c6236241amr2868902eaf.24.1797143360934;
+        Sat, 12 Dec 2026 22:29:20 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c5daa0a88sm3943337eaf.3.2026.12.12.22.29.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 22:29:20 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: German Maglione <gmaglione@redhat.com>,
+	Vivek Goyal <vgoyal@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	Miklos Szeredi <miklos@szeredi.hu>
+Cc: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	virtualization@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	fuse-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Yuho Choi <oss.patchbox@gmail.com>
+Subject: [PATCH] virtiofs: flush the done works again after resetting the device
+Date: Sun, 13 Dec 2026 06:29:02 +0000
+Message-ID: <20261213062917.1520799-2-oss.patchbox@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,42 +105,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The shared cgroup_util.o rule tracks clone3_selftests.h but omits
-cgroup_util.h, which cgroup_util.c includes directly. Editing that
-header leaves the cgroup and sched_ext selftests using an old object
-after an incremental build.
+virtio_fs_remove() flushes each queue's done_work while draining, and
+only then resets the device.  A broken or malicious device can interrupt
+in between, so done_work is queued again and can run after the
+virtqueues, and with nothing mounted fs itself, have been freed.
 
-Add cgroup_util.h to the rule's regular prerequisites. After a header
-edit, verify that the cgroup build recompiles cgroup_util.o and relinks
-test_cpu, and that sched_ext recompiles the shared object. Verify that
-a subsequent build with no edits does no work and that the KVM
-shared-object target continues to rebuild when the header changes.
+Flush the done works again after virtio_reset_device(), before the
+virtqueues are deleted.
 
-OpenAI Codex identified the missing dependency, drafted the fix and
-changelog, and ran the build comparisons in an arm64 Linux container.
-
-Fixes: 2c754a84ff16 ("cgroup: selftests: Move cgroup_util into its own library")
-Signed-off-by: mahuixin <enjoyyourlife615@gmail.com>
+Fixes: a62a8ef9d97d ("virtio-fs: add virtiofs filesystem")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 ---
- tools/testing/selftests/cgroup/lib/libcgroup.mk | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+An LLM helped me write and run this reproduction test.
 
-diff --git a/tools/testing/selftests/cgroup/lib/libcgroup.mk b/tools/testing/selftests/cgroup/lib/libcgroup.mk
-index bcf6fe251..34a9619a6 100644
---- a/tools/testing/selftests/cgroup/lib/libcgroup.mk
-+++ b/tools/testing/selftests/cgroup/lib/libcgroup.mk
-@@ -8,7 +8,8 @@ LIBCGROUP_O_DIRS := $(shell dirname $(LIBCGROUP_O) | uniq)
- 
- CFLAGS += -I$(CGROUP_DIR)/lib/include
- 
--EXTRA_HDRS := $(selfdir)/clone3/clone3_selftests.h
-+EXTRA_HDRS := $(selfdir)/clone3/clone3_selftests.h \
-+	      $(CGROUP_DIR)/lib/include/cgroup_util.h
- 
- $(LIBCGROUP_O_DIRS):
- 	mkdir -p $@
+Tested on 09a36f3815fa (v7.4-rc6) with KASAN, in a QEMU/KVM guest with
+vhost-user-fs-pci. Test-only parts: a fake vhost-user backend that answers
+every kick with a used entry for a buffer it never got; a hook that kicks
+the hiprio queue just before virtio_reset_device() and waits until the
+callback has queued done_work; and an RT task on the CPU that takes the
+interrupt, so the kworker runs only after the remove is done. Unbinding
+the device (nothing mounted) without this patch (3/3):
 
-base-commit: bdf68bbd018fd8d9ca507a412ab0a20508eace9a
+  BUG: KASAN: slab-use-after-free in __queue_work+0x12e8/0x1580
+  Freed by task 1:
+   kfree+0x129/0x3c0
+   virtio_fs_ktype_release+0x74/0xa0
+   kobject_put+0x101/0x1e0
+   virtio_fs_remove+0x395/0x5c0
+  Last potentially related work creation:
+   queue_work_on+0x6e/0x80
+   vring_interrupt+0x204/0x560
+
+followed by more reports from virtio_fs_hiprio_done_work. With it, the
+work runs before the virtqueues are deleted and nothing is reported (3/3).
+I did not test the mounted case.
+
+ fs/fuse/virtio_fs.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
+index 6ddb2f181a16..e28aa6defb7c 100644
+--- a/fs/fuse/virtio_fs.c
++++ b/fs/fuse/virtio_fs.c
+@@ -1242,6 +1242,7 @@ static void virtio_fs_stop_all_queues(struct virtio_fs *fs)
+ static void virtio_fs_remove(struct virtio_device *vdev)
+ {
+ 	struct virtio_fs *fs = vdev->priv;
++	int i;
+ 
+ 	mutex_lock(&virtio_fs_mutex);
+ 	/* This device is going away. No one should get new reference */
+@@ -1253,6 +1254,9 @@ static void virtio_fs_remove(struct virtio_device *vdev)
+ 	virtio_fs_stop_all_queues(fs);
+ 	virtio_fs_drain_all_queues_locked(fs);
+ 	virtio_reset_device(vdev);
++	/* Callbacks before the reset may have queued done_work again */
++	for (i = 0; i < fs->nvqs; i++)
++		flush_work(&fs->vqs[i].done_work);
+ 	virtio_fs_cleanup_vqs(vdev);
+ 
+ 	vdev->priv = NULL;
+
+base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
 -- 
-2.50.1 (Apple Git-155)
+2.56.1
 
