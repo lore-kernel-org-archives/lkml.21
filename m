@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=173.37.142.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=173.37.142.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797179578;
-	b=lp89Idq+CXHjdnJg+4Kz7MuCNJOGImF9/hQqd4JjLV45YgxXKRut5NasYGS9muurJfJo
-	 aeq0sZHWnZAsHY8zzGNvh1NkMyRzh2Sz2TkR9HFJtx0Tydp6GkwFsZ2ztmXgriOjKzC5G
-	 Re4hPSoR55JEFrPJ6TYpvrHJzhCGtkCRcPP9QR7ijmb8m5MwMJEbZT84jPEebJdVlfXHO
-	 b4X7ZShtul0HcOtGeeKygCLld3nM1MO3gcdGjyCw0vEfnPA3lX/Iocx1U58TXmRsuESww
-	 A8dlkUjb+1rdrZVcYIFLrKqfT7d72Hg5GHnPvR/fBDqlCmbXAR5e0jm2GGRgWNXjgpg==
+	t=1797179573;
+	b=JLTJ88ubgdDK9QZQ5QlET4JrUzP15nhwcuSoATAgkAtEJINMWKhF2xc+YtqnXiACjdL5
+	 iLXm6nY/8WFVwo9XtAQ07otN7HIeb85bLauXNZQFp4g7QE5A1f95JcXWRuCzgGMxlf3Zf
+	 JCPnjtxbioQjAVdsu94DMfVqZl/aGRwi5myluVxl2r8tpIskACs1JE3J9FpBZLY9hholN
+	 KxHL3iETYCDID7ml2fgVO3mF1Pd6sBHNuHNE/rcb2X8VWtGUDaidR3Brl2Ygy2gdViRFv
+	 VtBWlY2XlrvIYB6cRqJ2Ukd7wPROG4RvoYMWbZH7w38lV8tLUce+1LHoQG6f06oHeIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797179578;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797179573;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IPAS-Result:IronPort-Data:IronPort-HdrOrdr:X-Talos-CUID:
 	 X-Talos-MUID:X-IronPort-Anti-Spam-Filtered:X-IronPort-AV:Received:
@@ -15,93 +15,93 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Outbound-Client-TLS:
 	 X-Outbound-SMTP-Client:X-Outbound-Node;
-	bh=xsad6pz1LOP2db7vKf5QoHYswVgTVLmAuSlYYNnFRD8=;
-	b=2hGf1dgmT2s8Xc1RP60d9PlGK2rhI++jZJ3D0NcXFhV0Oem4JGGr1CHKiIgJYQUsh6Rq
-	 GvHimxov/wpzO5aWpDlwMoQTRf85A5i0TJYBrwfGycLa16cf9zBH13g/X3xthGZ1kDAhI
-	 exmDmIX+/TTz3klyXEGqx0OdmXbBkx7ggfvcj3Fqlj1maAxE8cuacpYiaLgkLm3TBmRwr
-	 ZW2F6YwA3NXU8Os2TJgj/LZ2k36nhb4ymsLhcD6Zik/U4IKXj0WPmZwvTHpwvpHyZG0TH
-	 DCAOCF1oeYkcv+rK4s1ABbQfuRgsWtpP739r0L7+7HVDBA9K9gWre2gPeqVrK1DTkpg==
+	bh=SBA7w+ZgNMEdaeaERyRjIZ/btdq2+cHDMw1Lqk5rhQY=;
+	b=QWqnn2MPiKZ1+KFvaLunwzScgQnEB2Emavg+FW5GCQVYKAAeS1if1zJpEvhuo+ERWipU
+	 dkOdepun1uHaplv5lWMKBhZXIbqgGEf4+gtJZWxonHUpBKfPaxKz52t/5FXEKaNBSCDbA
+	 Bnv9hzJVfERkKlQI3wyCWt+57fsydYCEcWHM2mq+DH6AzU92EV1wrEiBtTScw6PZF26lH
+	 Btxgvwdmc3+t6HXebrP/nzbikgyBn9mBUnvrRD74Q5txjtPNc0TL+JEL6/vRgSZh0v+AK
+	 GnpFiSubux8R37syV3ohUZb5HPzIkqqLITRBQamLgUQuUQkwiOEy9ifemLsyVhKxfeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cisco.com;
 	spf=pass smtp.mailfrom=cisco.com;
-	dkim=pass header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=JQ0TTurO;
-	arc=none smtp.remote-ip=173.37.142.95
-Received: from alln-iport-8.cisco.com (alln-iport-8.cisco.com [173.37.142.95])
+	dkim=pass header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=dWPW2PBF;
+	arc=none smtp.remote-ip=173.37.142.89
+Received: from alln-iport-2.cisco.com (alln-iport-2.cisco.com [173.37.142.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3631606A6AC;
-	Sun, 13 Dec 2026 16:32:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3631606A6AC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82A04606A339;
+	Sun, 13 Dec 2026 16:32:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82A04606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cisco.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cisco.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=JQ0TTurO
+	dkim=pass (2048-bit key) header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=dWPW2PBF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=cisco.com; i=@cisco.com; l=40495; q=dns/txt;
-  s=iport01; t=1797179576; x=1798389176;
+  d=cisco.com; i=@cisco.com; l=42625; q=dns/txt;
+  s=iport01; t=1797179572; x=1798389172;
   h=from:date:subject:mime-version:content-transfer-encoding:
    message-id:references:in-reply-to:to:cc;
-  bh=xsad6pz1LOP2db7vKf5QoHYswVgTVLmAuSlYYNnFRD8=;
-  b=JQ0TTurO/abZCjzrWDrQYs4z1hYMFIANslR3iFlKlP0fFr7poMm4zYqg
-   nKpSAtx258RnplA6VyKPzS3Kz4127TxdfuAquYS/OEyYRJPxd1LWhgR7g
-   pSbndlb5PnHn0nUjumrmlUWgbnTM1aD4q57LN5bz/okXZd+SvRDxyFRet
-   OmvB4PBUHTigREdX3a5qWwyM2xOCEMoBEvyHAA9mp43ex5mwLihHavbRG
-   6sw0Qw52eEhtblWwe9kXiLcfzxyA4+V8k6Xd464IpDIKLGtl7uWe5oXPa
-   VHyIU4gWBg7snoubTky7JuTNa2nbfSlUb5u0kut9Zhuudic9fY2AZUCtm
+  bh=SBA7w+ZgNMEdaeaERyRjIZ/btdq2+cHDMw1Lqk5rhQY=;
+  b=dWPW2PBFpKg0Hxv6OaQwnJhML4mv7/aHsdTvUsFrmI8xHVLYO/5IhPSP
+   hJS2mfj3qWXTAIYwcnvjS2pevijLnvvN2Lo1V5/1VgBVdwLPBxH5prI98
+   IUifHc6riX/+AQRMwuW7BcfaxCouUjd2TshrceDUY6G9GK+xnEKctGpMI
+   bUt9HOdzTysPrLOCZrmEO3SdwPqmjq3r04w1upDDUcysjxnuXY1skzwmC
+   4Cd9V3rJYtGIwBMOZIuMxk9/ooYoLWC6KudOyu4i4nneBGerZiGuFprye
+   quG6iACCUcgbvOpwAeK9XbsDZWmcK9ULYf5hOUCwwSkafTTLpRMBwXpdS
    A==;
-X-CSE-ConnectionGUID: 21LJzxv7Qm2Ub1uT3M4a1Q==
-X-CSE-MsgGUID: CyqCyt5RRXmdPCLrdzJGog==
-X-IPAS-Result: =?us-ascii?q?A0ADAABHyB5r/5UQJK1aGgEBAQEBAQEBAQEDAQEBARIBA?=
- =?us-ascii?q?QEBAgIBAQEBgXwFAQEBAQsBglZ1YENJhFmIG4c4giGBFpA9jFkUgWoPAQEBD?=
- =?us-ascii?q?0QNBAEBghKCcwKOJAImNAkOAQIEAwIDAQEBAQEBAQEBAQEBCgEBBQEBAQIBB?=
- =?us-ascii?q?wWBDhOGTw2QEwIBAxoBCAQLAUYQJQImAgJGEAYBEoMCAYJ0AxEGuFx6fzOBA?=
- =?us-ascii?q?YR+2UuBaAEFBhQBgQouAYVzgm4BgXKECjuERCcbgUlEgRWCdHaBGYMGC4N1g?=
- =?us-ascii?q?moEgxwSgQeHA4giihwJP4ECHANZLAFVEw0KCwcFY1IzAyAKCxISGBUCFB0SD?=
- =?us-ascii?q?wQWMh1wDCcSKRcvWBsGBYEccxQEE4ESgQNbgSsmXQEhgQZOgSgCBoJKggACA?=
- =?us-ascii?q?UZBDgdFUwklQxJHJCIIEgkBExosCoEaNTwJJj8VDGcIAxoFQAIfCAINDHI5E?=
- =?us-ascii?q?DAcJC8FFyY8GweBDCcdGxcOAigGFSELgQsaBQdtBxcnAhgNSBEsNwYPGQQ9A?=
- =?us-ascii?q?W4HlUiCLgEuIw4LBgEBDQgXAg4cASEJCyUGIi4EDCEBAQENCCoKBxQEARAFA?=
- =?us-ascii?q?QEPHgEBFS+FWoxnIgkBOYJzSY5IgTWfXIQtgWmILYIQlVUzhASTZjSSVZkII?=
- =?us-ascii?q?4I2izKVZwYPCQECTYRrgWg8gVkzGggbFYMiE0AZD44uFohziioBvx0nMgIBA?=
- =?us-ascii?q?TsHAgcPApFzBA0XBIFUAQE?=
-IronPort-Data: A9a23:JJdY2apQODAfTpulX9Ad4dXXzgReBmKzZBIvgKrLsJaIsI4StFCzt
- garIBmGOveJZ2f1foojYdm08h8EuJTUzdVgHgM5qXhgQy0X9OPIVI+TRqvS04x+DSFioGZPt
- Zh2hgzodZhsJpPkjk7zdOWn9T8sj/zgqoPUUIbsIjp2SRJvVBAvgBdin/9RqoNziLBVOSvV0
- T/Ji5OZYg7NNwJcaDpOtfvZ8Ug35pwehRtB1rAATaET1LPhvyF94KI3fcmZM3b+S49IKe+2L
- 86r5K255G7Q4yA2AdqjlLvhGmVSKlIFFVHT4pb+c/HKbilq/kTe4I5iXBYvQRs/ZwGyojxE4
- I4lWapc5useFvakdOw1C3G0GszlVEFM0OevzXOX6aR/w6BaGpfh660GMa04AWEX0rwuJUNc5
- eJHETVXUxramt7t5e6yE9A506zPLOGzVG8eknhkyTecCbMtRorOBvyQo9RZxzw3wMtJGJ4yZ
- eJANmEpN0qGOkMJYwtGYH49tL/Aan3XaDREqUmVpqof6GnIxws327/oWDbQUo3QFZwJzhfE/
- Aoq+UzSEwgxJcDC8wC1936UrcvVkTHZd4UdQejQGvlCxQf7KnYoIBEfS1a+ifWwlEO7X9VRN
- woS9zZGhbM++mSlSdz8VB21vjiBs3Y0RNtUF+A/4imCza3b5wvfDW8BJhZMZMEjvd07WRQp2
- 0WPktevAiZg2JWVTmiY7Z+XoCm0NCxTKnUNDQcHUAEMy9ruuoc+ilTIVNkLOLW1k9T1MTL92
- TaHqG45nbp7pccN27+24hPBji6gq4bhShMz4EPcXgqN9gpzaYikT5al5VjS8bBLK4PxZl2Au
- mUU3suT9uYDCbmTmyGXBuYABrek47CCKjK0qVpuGYQxsje29nqtYY1L/BlgK0pzdMUJYznkZ
- AnUoww5zJleIHenc4dpbI+rTccn167tEZLiTP+8UzZVSpF1cAnC+GRlYlSdmjm31kMtiqo4f
- 5ycdK5AEEonNEiu9xLuL8917FPh7nlWKb/7LXwj8yma7A==
-IronPort-HdrOrdr: A9a23:00MbFahmMmDyF3mrIkv7wMQAZHBQXiwji2hC6mlwRA09TyVXrb
- HLoB19737JYVcqNk3I9ursBEDtexnhHNtOkOss1NSZMzUOxlHJEGgK1+KLqAEIWReOldK1vp
- 0NT0ERMqyUMXFKyev3/wW8Fc8t252k/LDAv5am815dCSxndK1k6R50EUKgEkNwTBRbHpZRLu
- v72iM+nUvGRV0nKuKmG3ICQ+/P4/fPlJ7gfFo6IiRP0nj3sdttg4SKaSRxGXwlIkhy/Ys=
-X-Talos-CUID: 9a23:SFgOtG9PDhNkGa5Ezl6VvxRNPuI3YmOC9XKKHkXhFFoybeGcEGbFrQ==
-X-Talos-MUID: =?us-ascii?q?9a23=3AUBTdSg8Gc1L3KOsoT7kxkMqQf+x5+o+/FB03q6U?=
- =?us-ascii?q?Dt/GvETZ8KRWyizviFw=3D=3D?=
+X-CSE-ConnectionGUID: w9qJloOYTsiMfSCdAtWnRg==
+X-CSE-MsgGUID: qDiZiTgbSoCP0XqikzXVhw==
+X-IPAS-Result: =?us-ascii?q?A0AaAADzxR5r/5UQJK1QChwBAQEBAQEHAQESAQEEBAEBg?=
+ =?us-ascii?q?XwHAQELAYIXP3VgQ0mEWYgbhziCIZFTjFkUgWoPAQEBD0QNBAEBghKCcwKOJ?=
+ =?us-ascii?q?AImNAkOAQIEAwIDAQEBAQEBAQEBAQEBCgEBBQEBAQIBBwWBDhOGTw2QEwIBA?=
+ =?us-ascii?q?xoBCARAEhAlAiYCAkYQBgESgipYAYJ0AxEGuFR6fzOBAYR+2UuBaAEFBhQBg?=
+ =?us-ascii?q?QouAYVzgm4BgXKECjuDSXsnG4FJRIEVglmBEWsaAYMQCQuDdYJqBIINgQ8Sg?=
+ =?us-ascii?q?VKBBIIegxaSPgk/gQIcA1ksAVUTDQoLBwVjUjMDIAoLEhIYFQIUHRIPBBYyH?=
+ =?us-ascii?q?XAMJxIpFy9YGwYFgRxzFAQTgRKBA1uBKyZdASGBBk6BKAIGgkqCAAIBRkEOB?=
+ =?us-ascii?q?0VTCSVDEkckIggSCQETGiwKgRo1PAkmPxUMZwgDGgVAAh8IAg0McjkQMBwkL?=
+ =?us-ascii?q?wUXJjwbB4EMJx0bFw4CKAYVIQuBCxoFB20HFycCGA1IESwUIwYPGQQ9AW4Hl?=
+ =?us-ascii?q?UiCKAYBUQ4SAQYHCBcQGwEiCQsHDAgKBiAmCgQtAQMMCSkKGxUFAg8fAQgTE?=
+ =?us-ascii?q?BmSYwkBgyxJjV1rgTWfXIQtgWmKPZVVM5dqkwmZCCONaJVAJwYPCQECTYRrg?=
+ =?us-ascii?q?Wg8gVkzGggbFTuCZxNAGQ+OKwMLC4hziioBvx0nMgIBATsHAgcPApFzBA0Xg?=
+ =?us-ascii?q?VgBAQ?=
+IronPort-Data: A9a23:aAXX0K/kAcfmyCnKaAobDrUDK3+TJUtcMsCJ2f8bNWPcYEJGY0x3n
+ zRLWGCAOfqJZjenf9siPIjk809UupbXy95jTldlrX1EQiMRo6IpJzg2wmQcns+2BpeeJK6yx
+ 5xGMrEsFOhtEDmB4E/rYuK8xZVF/fngbqLmD+LZMTxGSwZhSSMw4TpugOdRbrRA2bBVOCvT/
+ 4mjyyHjEAX9gWAtaDtPs/jrRC5H5ZwehhtJ5jTSWtgT1LPuvyF9JI4SI6i3M0z5TuF8dsamR
+ /zOxa2O5WjQ+REgELuNyt4XpWVTH9Y+lSDX4pZnc/DKbipq/0Te4Y5nXBYoUnq7vh3S9zxHJ
+ HqhgrTrIeshFvWkdO3wyHC0GQkmVUFN0OevzXRSLaV/wmWeG0YAzcmCA2kpbJQ6/uFQMF1V9
+ NkWExsBRwy8gdi5lefTpulE3qzPLeHiOIcZ/3UlxjbDALN/G9bIQr7B4plT2zJYasJmRKmFI
+ ZFHL2MxKk2cMnWjOX9PYH46tPyhmnjkcz5YgFmUvqEwpWPUyWSd1ZC8aoaOJYDTG5o9ckCwv
+ 07HzWXFDRshM/enkQqc83G+ttHPgnauMG4VPPjinhJwu3Wfz3IeDTUaXEW2pP2+hFL4Xd9DQ
+ 2QP9iQGo6839UerQ8e7WhDQiGGFuhoRXtB4HOo95wWAjKHT5m6xC2QZSzdTZcAOt8IsQzEuk
+ FiTkLvBBTt1taa9Sn+H8LqQ6zSoNkA9LnIIbAcHQBED7t2lp5s85jrUTstqEIa2g8fzFDW2x
+ CqFxAA3gbkJgNFI0ain8V3ZqzaxoJ6PRQ5dzh3eVG+j7ytjaYKlbpDu4l/ehd5ELYCEXhyCs
+ WIClsy28u8DF9eOmTaLTeFLG6umj96BMTvBkRtsBJQl+Sig4GKLY49d+nd9KV1vP8JCfiXmC
+ GfVtB9d6YF7InSnd+l0bpi3BsBsyrLvfekJTdjdat5IJ5w0fwid8WQ3Pwib3nvmlw4nlqRX1
+ YqnTPtAxE0yUcxPpAdajc9HuVP37kjSHV/ueK0=
+IronPort-HdrOrdr: A9a23:w6/+JaAcAYCxikPlHela55DYdb4zR+YMi2TDGXoBLSC9Ffb4qy
+ nOppomPHDP5Qr5NEtLpTnEAtjjfZq+z/FICPcqXYtKNTOO0ACVxcNZnOjfKlbbdxEWmNQtsJ
+ tIQuxSBML9CF5igd2/wgWpeuxQueWvweSEifjTynF1QRovUaFv6A9lFh2We3cGIjWufaBJc6
+ a0145guyeqf2gRY4CQA3kIWPWGmvjw/aiWGSLvw3UcmXOzZfTC0s+ALySl
+X-Talos-CUID: =?us-ascii?q?9a23=3AyXrwc2pjPMUWTxGaP0bEK+bmUd90a1/Zy1DhH1S?=
+ =?us-ascii?q?5LGhSY7G8VWCWwqwxxg=3D=3D?=
+X-Talos-MUID: 9a23:Dx5EvQn1kfZsyLmJ90uIdnp7GMZa4pihAnsKuq1ei9CFNj5ABTeC2WE=
 X-IronPort-Anti-Spam-Filtered: true
 X-IronPort-AV: E=Sophos;i="6.29,98,1794873600"; 
-   d="scan'208";a="928148942"
+   d="scan'208";a="924374167"
 Received: from alln-l-core-12.cisco.com ([173.36.16.149])
-  by alln-iport-8.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 13 Dec 2026 16:32:56 +0000
+  by alln-iport-2.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 13 Dec 2026 16:32:50 +0000
 Received: from [127.0.0.1] (unknown [10.188.114.96])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alln-l-core-12.cisco.com (Postfix) with ESMTPS id 40FA618000156;
-	Sun, 13 Dec 2026 16:32:54 +0000 (GMT)
+	by alln-l-core-12.cisco.com (Postfix) with ESMTPS id 0208F18000156;
+	Sun, 13 Dec 2026 16:32:48 +0000 (GMT)
 From: Satish Kharat <satishkh@cisco.com>
-Date: Sun, 13 Dec 2026 08:32:30 -0800
-Subject: [PATCH net-next v7 08/10] enic: manage V2 VF station and
- administrative MAC
+Date: Sun, 13 Dec 2026 08:32:27 -0800
+Subject: [PATCH net-next v7 05/10] enic: recover V2 VF mailbox after
+ request failure
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,8 +112,8 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-8-242d103cf9dc@cisco.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-5-242d103cf9dc@cisco.com>
 References: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-0-242d103cf9dc@cisco.com>
 In-Reply-To: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-0-242d103cf9dc@cisco.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -126,1159 +126,1269 @@ Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  Reese Faucette <rfaucett@cisco.com>, Stanislav Fomichev <sdf@fomichev.me>, 
  Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797179559; l=41628;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797179559; l=44197;
  i=satishkh@cisco.com; h=from:subject:message-id;
- bh=SdVhZC8TDMdKPmS1eWVLeXTloHWh/sh/NPip7oTjWxE=;
- b=acmCfjNKP0AI5ZLPL1MkzENeQdEK10A3tuu7ZcR58x/m0LuXf8fm8MXUX4AXA3ApcW/NE5PH+
- Hjo5V05FuzgBSX8tNMVeitg8TnlvrBd9tjDj5Cl06dgmrxNMsDDMxnT
+ bh=h9YqEulYM00f2hkoP0NxLHDWMU7x8JeqANbVWg9FvRI=;
+ b=xk+z2V8hFqyEbRSd4UesZeYKkegeFYqkasgNIzhhNJfZlkYf2Ka80JbPDWiU5U2VtQ01wknsv
+ hJ0ORdVNY6YD7sZXv3HbY0ER+/ryo6UP9ANGN3JDqoCybVBaE4BR1DK
 X-Developer-Key: i=satishkh@cisco.com; a=ed25519;
  pk=4BxbLoCGvHeIMH/PbpiNVx8/2IcTjFvqcr0AD8K6WLY=
 X-Outbound-Client-TLS: ANONYMOUS;unknown [10.188.114.96];TLSv1.3;TLS_AES_256_GCM_SHA384;256
 X-Outbound-SMTP-Client: 10.188.114.96, [10.188.114.96]
 X-Outbound-Node: alln-l-core-12.cisco.com
 
-Use the V2 mailbox MAC operation for the VF station address and keep that
-address separate from netdev secondary-unicast synchronization. Replace a
-station address with one mailbox request containing a delete followed by
-an add. If the PF reports that only part of the replacement was applied,
-require the VF to register again before accepting traffic.
+A mailbox send can complete and still lose its reply. The VF then cannot
+know whether the PF changed its state. If send completion itself times
+out, the admin WQ descriptor may still belong to the device.
 
-Treat the PF administrative MAC as authoritative. Process notifications
-outside receive dispatch, preserve a delegated VF-selected address,
-refresh the policy after every registration, and protect VF worker
-shutdown and restart against teardown and recovery. Schedule receive-mode
-convergence after either administrative or user-driven station-address
-changes.
+Reconnect after a lost or inconsistent reply. On a send completion
+timeout, retain the mapping on the admin WQ, block sends and start
+recovery after releasing the sender lock. The admin channel can reopen
+only after close reaches DOWN. A QP_DISABLE error can be returned after
+both admin queues stop and the old resources are released. Keep a channel
+with unresolved DMA quarantined for the final remove-time recheck.
 
-Reject a VF MAC change which conflicts with a cached nonzero
-administrative MAC even while the datapath is down. During registration,
-repair an actual device-address mismatch even when the administrative
-policy itself did not change since the previous registration.
+Use a separate VF mailbox work item to share the watchdog's hang reset
+sequence without losing an independent watchdog event. The VF uses the
+native HANG_RESET and HANG_RESET_STATUS commands directly. Skip
+HANG_NOTIFY for mailbox recovery since the fault is not a Tx hang. Use
+INIT after direct SOFT_RESET only for a V2 VF. That path needs a PF which
+permits the reset, status and INIT commands.
 
-Serialize PF-driven address publication with sysfs and ioctl readers.
-Use dev_addr_set_sync() in the notification worker and for registered
-policy refreshes during open and recovery. Keep the semaphore scoped to
-the address update and notify after it has been released.
+Arm RX quarantine before replacing the VF admin channel and clear it
+only after VF registration and the final mailbox state check succeed.
+Discard the old PF registration and link state when replacing the
+channel. If mailbox state changes after CMD_ENABLE, mask and synchronize
+the datapath IRQs and clear its completion state only after every data
+queue stops. Defer PF notification ACKs off receive dispatch and check
+the PF's source against the completion metadata.
 
-Preserve NET_ADDR_PERM for an initial firmware-provisioned MAC so net
-core records it in perm_addr at registration. If firmware reports an
-all-zero MAC at probe, generate a MAC, mark it NET_ADDR_RANDOM, and
-leave perm_addr all zeros. An unchanged policy refresh preserves the
-assignment type.
+If a second mailbox fault interrupts datapath reopen after successful VF
+registration, the VF can remain administratively up with carrier off.
+An administrative down/up retries registration and datapath open when
+the VF is present and the PF responds. Bound the recovery follow-up so
+repeated registration failures do not cause a reset loop.
 
-Align the temporary MAC buffers used by the Ethernet helpers. Apply
-pending administrative policy before open registers the station address,
-because the policy worker can be waiting for RTNL while open holds it.
-PF policy can still change after the refresh. If the PF skips every
-station DELETE and rejects the ADD as not permitted, refresh policy
-and retry once if it selects a different address. Keep the existing
-recovery path when a reply indicates partial application or the final
-state is uncertain. Use the same bounded retry on internal reopen.
+Sashiko identified the shared reset scope and redundant reopen checks.
+Codex assisted with the split, code review and changelog.
 
-Install the station address during open and remove it during an ordinary
-stop while the device is present. PCI removal detaches the device before
-mailbox teardown, which excludes an ordinary station delete.
-
-A detached VF cannot apply an administrative MAC change. If the worker
-retries after detach, it can request reconnect and close the send gate
-before removal sends VF_UNREGISTER. Exit on detach, hold RTNL through
-the retry decision and quiesce the worker under RTNL during detach.
-Quiescing disables requeueing before waiting. The worker uses
-rtnl_trylock(), so it can exit while removal holds RTNL. Purge pending
-administrative MAC updates after mailbox teardown.
-
-A rejected station DELETE or a partial station change can also close the
-send gate while the VF remains registered. Permit VF_UNREGISTER while
-reconnect is pending and the admin channel is live with unpoisoned TX.
-Teardown keeps the admin receive queue active until unregister returns.
-
-After REGISTER succeeds during recovery, MAC policy refresh or datapath
-reopen can fail, or a new fault can invalidate the handshake. Attempt
-VF_UNREGISTER on these exits while the VF remains registered and the
-admin channel is live with unpoisoned TX. This lets the PF discard the
-VF registration and filters. Log an unregister failure and continue
-closing the channel.
-
-Snapshot the pending and cached address flags under vf_admin_mac_lock.
-Give the stored MAC buffers the alignment required by Ethernet helpers.
-For a live, nonzero policy notification, the PF installs the new station
-filter before notifying the VF. Initial policy can be announced before
-open installs the filter.
-
-At reset and removal boundaries, use VF_UNREGISTER or fresh registration
-as the protocol cleanup boundary. The PF is required to
-discard VF-requested state before replying. The deployed async PF attempts
-this cleanup but does not propagate every hardware-delete failure, so its
-ACK is not independent hardware cleanup proof. The later PF activation
-series must implement the cleanup and error-handling contract.
-
-Sashiko reported the teardown and MAC policy issues. Codex found the
-failed-reopen cleanup gap and assisted with code, review and changelog
-updates.
-
-Link: https://lore.kernel.org/r/179648809859.3146.675102780551372540@kernel.org
+Link: https://lore.kernel.org/r/179648809418.3146.9244959051160965661@kernel.org
 Signed-off-by: Satish Kharat <satishkh@cisco.com>
 ---
- drivers/net/ethernet/cisco/enic/enic.h       |  19 +-
- drivers/net/ethernet/cisco/enic/enic_admin.c |   2 +
- drivers/net/ethernet/cisco/enic/enic_dev.c   |  11 +
- drivers/net/ethernet/cisco/enic/enic_dev.h   |   1 +
- drivers/net/ethernet/cisco/enic/enic_main.c  | 692 ++++++++++++++++++++++++++-
- drivers/net/ethernet/cisco/enic/enic_mbox.c  |  54 ++-
- drivers/net/ethernet/cisco/enic/enic_mbox.h  |   5 +
- 7 files changed, 769 insertions(+), 15 deletions(-)
+ drivers/net/ethernet/cisco/enic/enic.h       |  26 ++
+ drivers/net/ethernet/cisco/enic/enic_admin.c |  37 ++-
+ drivers/net/ethernet/cisco/enic/enic_main.c  | 436 ++++++++++++++++++++++-----
+ drivers/net/ethernet/cisco/enic/enic_mbox.c  | 184 ++++++++++-
+ drivers/net/ethernet/cisco/enic/enic_mbox.h  |   2 +
+ drivers/net/ethernet/cisco/enic/enic_rq.c    |  11 +-
+ 6 files changed, 597 insertions(+), 99 deletions(-)
 
 diff --git a/drivers/net/ethernet/cisco/enic/enic.h b/drivers/net/ethernet/cisco/enic/enic.h
-index 2fc9d721b670..61c9251c403b 100644
+index f0bfc9c3aaeb..7fddd68e3213 100644
 --- a/drivers/net/ethernet/cisco/enic/enic.h
 +++ b/drivers/net/ethernet/cisco/enic/enic.h
-@@ -262,7 +262,7 @@ struct enic {
+@@ -254,6 +254,7 @@ struct enic {
+ 	struct timer_list notify_timer;
+ 	struct work_struct reset;
+ 	struct work_struct tx_hang_reset;
++	struct work_struct vf_mbox_recovery_work;
+ 	struct work_struct change_mtu_work;
+ 	struct msix_entry *msix_entry;
  	struct enic_msix_entry *msix;
- 	u32 msg_enable;
- 	spinlock_t devcmd_lock;
--	u8 mac_addr[ETH_ALEN];
-+	u8 mac_addr[ETH_ALEN] __aligned(2);
- 	unsigned int flags;
- 	unsigned int priv_flags;
- 	unsigned int mc_count;
-@@ -360,6 +360,9 @@ struct enic {
- 	spinlock_t vf_link_state_lock;
- 	enum enic_vf_link_state vf_link_state;
- 	bool vf_link_running;
-+	/* Last station address which may still be installed at the PF. */
-+	u8 vf_station_addr[ETH_ALEN] __aligned(2);
-+	bool vf_station_addr_valid;
- 
- 	/* MBOX protocol state — mbox_lock serializes admin WQ sends */
- 	struct mutex mbox_lock;
-@@ -375,6 +378,16 @@ struct enic {
- 	struct list_head vf_ack_list;
- 	struct work_struct vf_ack_work;
- 	unsigned int vf_ack_count;
-+	struct delayed_work vf_admin_mac_work;
-+	spinlock_t vf_admin_mac_lock;	/* protects pending admin MAC */
-+	u8 vf_admin_mac[ETH_ALEN] __aligned(2);
-+	u8 vf_admin_mac_random_addr[ETH_ALEN] __aligned(2);
-+	bool vf_admin_mac_pending;
-+	bool vf_admin_mac_random_valid;
-+	bool vf_admin_mac_work_enabled;
-+	bool vf_admin_mac_recovery_attempted;
-+	u32 vf_admin_mac_generation;
-+	u8 vf_admin_mac_retries;
+@@ -314,6 +315,27 @@ struct enic {
+ 	enum enic_admin_chan_state admin_chan_state;
+ 	/* Blocks sends throughout close, partial open and timeout recovery. */
+ 	bool mbox_send_disabled;
++	/* A send timeout leaves WQ descriptor ownership unresolved until channel
++	 * shutdown proves that both admin queues stopped.
++	 */
++	bool mbox_tx_poisoned;
++	/* After a lost or inconsistent reply, the VF cannot know whether the PF
++	 * applied the request. Reconnect during the next open or reset.
++	 */
++	bool vf_mbox_reconnect_required;
++	/* Prevent a mailbox fault from scheduling another worker during
++	 * recovery. A failed recovery remains quarantined until a later
++	 * external recovery event or close/open.
++	 */
++	bool vf_mbox_recovery_active;
++	/* Detect a new fault during VF re-registration before clearing the
++	 * reconnect-required state.
++	 */
++	u32 vf_mbox_fault_generation;
++	/* One slow-path-owned predicate keeps the RX hot path fail-closed while
++	 * VF registration is lost or receive state may not match the PF.
++	 */
++	bool vf_rx_quarantined;
+ 	/* RTNL protects software open/stop pairing; this does not prove DMA stop. */
+ 	bool datapath_open;
+ 	struct vnic_wq admin_wq;
+@@ -347,6 +369,10 @@ struct enic {
+ 	struct completion mbox_comp;
+ 	struct mutex vf_mbox_request_lock; /* serializes VF request lifetimes */
+ 	spinlock_t mbox_state_lock;	/* protects expected reply state */
++	spinlock_t vf_ack_lock;		/* protects vf_ack_list */
++	struct list_head vf_ack_list;
++	struct work_struct vf_ack_work;
++	unsigned int vf_ack_count;
  	u64 mbox_expected_msg_num;
  	u8 mbox_expected_reply;
- 	int mbox_reply_status;
-@@ -508,6 +521,10 @@ static inline int enic_dma_map_check(struct enic *enic, dma_addr_t dma_addr)
- }
- 
- void enic_reset_addr_lists(struct enic *enic);
-+void enic_vf_admin_mac_notify(struct enic *enic, const u8 *addr);
-+void enic_vf_admin_mac_quiesce(struct enic *enic);
-+void enic_vf_admin_mac_rearm(struct enic *enic);
-+void enic_vf_admin_mac_purge(struct enic *enic);
- int enic_sriov_enabled(struct enic *enic);
- int enic_is_valid_vf(struct enic *enic, int vf);
- int enic_is_dynamic(struct enic *enic);
+ 	bool mbox_initialized;
 diff --git a/drivers/net/ethernet/cisco/enic/enic_admin.c b/drivers/net/ethernet/cisco/enic/enic_admin.c
-index 8b36dadb6463..1a027da5979a 100644
+index d4f3f58a0ec2..8b36dadb6463 100644
 --- a/drivers/net/ethernet/cisco/enic/enic_admin.c
 +++ b/drivers/net/ethernet/cisco/enic/enic_admin.c
-@@ -728,6 +728,8 @@ int enic_admin_channel_close(struct enic *enic)
- 	int rq_err;
- 	int wq_err;
+@@ -134,14 +134,22 @@ unsigned int enic_admin_wq_cq_service(struct enic *enic)
+  */
+ #define ENIC_ADMIN_MSG_MAX	256
  
-+	if (enic_is_sriov_vf_v2(enic))
-+		enic_vf_admin_mac_quiesce(enic);
- 	if (!enic->has_admin_channel)
- 		return 0;
- 	if (READ_ONCE(enic->admin_chan_state) == ENIC_ADMIN_CHAN_DOWN)
-diff --git a/drivers/net/ethernet/cisco/enic/enic_dev.c b/drivers/net/ethernet/cisco/enic/enic_dev.c
-index 7d5298e6df02..b8ebf8debdd6 100644
---- a/drivers/net/ethernet/cisco/enic/enic_dev.c
-+++ b/drivers/net/ethernet/cisco/enic/enic_dev.c
-@@ -32,6 +32,17 @@ int enic_dev_stats_dump(struct enic *enic, struct vnic_stats **vstats)
- 	return err;
- }
- 
-+int enic_dev_get_mac_addr(struct enic *enic, u8 *mac_addr)
++static void enic_admin_rx_lost(struct enic *enic)
 +{
-+	int err;
-+
-+	spin_lock_bh(&enic->devcmd_lock);
-+	err = vnic_dev_get_mac_addr(enic->vdev, mac_addr);
-+	spin_unlock_bh(&enic->devcmd_lock);
-+
-+	return err;
++	if (enic_is_sriov_vf_v2(enic))
++		enic_mbox_vf_require_reconnect(enic);
 +}
 +
- int enic_dev_add_station_addr(struct enic *enic)
+ static void enic_admin_msg_enqueue(struct enic *enic, void *buf,
+ 				   unsigned int len)
  {
- 	int err;
-diff --git a/drivers/net/ethernet/cisco/enic/enic_dev.h b/drivers/net/ethernet/cisco/enic/enic_dev.h
-index eed1674ff30f..d29d57d57da8 100644
---- a/drivers/net/ethernet/cisco/enic/enic_dev.h
-+++ b/drivers/net/ethernet/cisco/enic/enic_dev.h
-@@ -26,6 +26,7 @@
+ 	struct enic_admin_msg *msg;
  
- int enic_dev_fw_info(struct enic *enic, struct vnic_devcmd_fw_info **fw_info);
- int enic_dev_stats_dump(struct enic *enic, struct vnic_stats **vstats);
-+int enic_dev_get_mac_addr(struct enic *enic, u8 *mac_addr);
- int enic_dev_add_station_addr(struct enic *enic);
- int enic_dev_del_station_addr(struct enic *enic);
- int enic_dev_packet_filter(struct enic *enic, int directed, int multicast,
+ 	msg = kmalloc_flex(*msg, data, len);
+-	if (!msg)
++	if (!msg) {
++		enic_admin_rx_lost(enic);
+ 		return;
++	}
+ 
+ 	msg->len = len;
+ 	memcpy(msg->data, buf, len);
+@@ -154,6 +162,7 @@ static void enic_admin_msg_enqueue(struct enic *enic, void *buf,
+ 			netdev_warn(enic->netdev,
+ 				    "admin msg backlog full (%u); dropping\n",
+ 				    ENIC_ADMIN_MSG_MAX);
++		enic_admin_rx_lost(enic);
+ 		return;
+ 	}
+ 	list_add_tail(&msg->list, &enic->admin_msg_list);
+@@ -167,6 +176,7 @@ unsigned int enic_admin_rq_cq_service(struct enic *enic)
+ 	struct vnic_rq *rq = &enic->admin_rq;
+ 	struct cq_enet_rq_desc *rq_desc;
+ 	struct vnic_rq_buf *buf;
++	u16 sender_vlan;
+ 	u16 bwf, bytes_written;
+ 	unsigned int work = 0;
+ 	void *desc;
+@@ -186,6 +196,14 @@ unsigned int enic_admin_rq_cq_service(struct enic *enic)
+ 		 */
+ 		dma_rmb();
+ 		buf = rq->to_clean;
++		rq_desc = desc;
++		sender_vlan = le16_to_cpu(rq_desc->vlan);
++
++		/* A V2 VF's only valid admin-channel peer is its PF. Drop any
++		 * other sender before malformed CQ state can trigger recovery.
++		 */
++		if (enic_is_sriov_vf_v2(enic) && sender_vlan != 0)
++			goto next_desc;
+ 
+ 		/* Decode the actual number of bytes hardware wrote into
+ 		 * the RX buffer.  buf->len is the static allocation size
+@@ -193,11 +211,12 @@ unsigned int enic_admin_rq_cq_service(struct enic *enic)
+ 		 * beyond the actual DMA payload.  bytes_written_flags is at
+ 		 * the same offset in every cq_enet_rq_desc[_32|_64] variant.
+ 		 */
+-		rq_desc = desc;
+ 		bwf = le16_to_cpu(rq_desc->bytes_written_flags);
+ 		bytes_written = bwf & CQ_ENET_RQ_DESC_BYTES_WRITTEN_MASK;
+-		if (bytes_written > buf->len)
++		if (bytes_written > buf->len) {
++			enic_admin_rx_lost(enic);
+ 			goto next_desc;
++		}
+ 
+ 		dma_sync_single_for_cpu(&enic->pdev->dev,
+ 					buf->dma_addr, buf->len,
+@@ -212,23 +231,22 @@ unsigned int enic_admin_rq_cq_service(struct enic *enic)
+ 		if (bwf & CQ_ENET_RQ_DESC_FLAGS_TRUNCATED) {
+ 			netdev_warn_once(enic->netdev,
+ 					 "admin RQ: truncated message dropped\n");
++			enic_admin_rx_lost(enic);
+ 			goto next_desc;
+ 		}
+ 		if (!(rq_desc->flags & CQ_ENET_RQ_DESC_FLAGS_FCS_OK)) {
+ 			netdev_warn_once(enic->netdev,
+ 					 "admin RQ: bad FCS, dropping message\n");
++			enic_admin_rx_lost(enic);
+ 			goto next_desc;
+ 		}
+ 
+ 		if (enic->admin_rq_handler) {
+-			u16 sender_vlan;
+-
+ 			/* Firmware sets the CQ VLAN field to identify the
+ 			 * sender: 0 = PF, 1-based = VF index.  Overwrite
+ 			 * the untrusted src_vnic_id in the MBOX header with
+ 			 * the hardware-verified value.
+ 			 */
+-			sender_vlan = le16_to_cpu(rq_desc->vlan);
+ 			if (bytes_written >= sizeof(struct enic_mbox_hdr)) {
+ 				struct enic_mbox_hdr *hdr = buf->os_buf;
+ 
+@@ -726,6 +744,11 @@ int enic_admin_channel_close(struct enic *enic)
+ 		enic_admin_teardown_intr(enic);
+ 		cancel_work_sync(&enic->link_notify_work);
+ 		cancel_work_sync(&enic->admin_msg_work);
++		/* admin_msg_work is the sole VF ACK producer. Drain it before
++		 * the ACK worker so no producer can race the final purge.
++		 */
++		if (enic_is_sriov_vf_v2(enic))
++			enic_mbox_vf_ack_cancel(enic);
+ 		enic_admin_msg_drain(enic);
+ 	}
+ 
+@@ -771,6 +794,7 @@ int enic_admin_channel_close(struct enic *enic)
+ 	}
+ 
+ 	enic_admin_channel_release(enic);
++	WRITE_ONCE(enic->mbox_tx_poisoned, false);
+ 	mutex_unlock(&enic->mbox_lock);
+ 
+ 	/* Firmware rejection does not undermine the WQ/RQ proof. */
+@@ -797,6 +821,7 @@ int enic_admin_channel_final_recheck(struct enic *enic)
+ 	}
+ 
+ 	enic_admin_channel_release(enic);
++	WRITE_ONCE(enic->mbox_tx_poisoned, false);
+ 	mutex_unlock(&enic->mbox_lock);
+ 	netdev_info(enic->netdev,
+ 		    "Admin queues stopped during final teardown; releasing DMA graph\n");
 diff --git a/drivers/net/ethernet/cisco/enic/enic_main.c b/drivers/net/ethernet/cisco/enic/enic_main.c
-index 99ec17ac44da..3ec26f9b1231 100644
+index e0908adfa7f0..99ec17ac44da 100644
 --- a/drivers/net/ethernet/cisco/enic/enic_main.c
 +++ b/drivers/net/ethernet/cisco/enic/enic_main.c
-@@ -87,6 +87,9 @@ MODULE_DEVICE_TABLE(pci, enic_id_table);
- 
- #define ENIC_LARGE_PKT_THRESHOLD		1000
- #define ENIC_MAX_COALESCE_TIMERS		10
-+#define ENIC_VF_ADMIN_MAC_MAX_RETRIES		4
-+#define ENIC_VF_ADMIN_MAC_RETRY_MS		100
-+#define ENIC_VF_ADMIN_MAC_REFRESH_RETRIES	3
- /*  Interrupt moderation table, which will be used to decide the
-  *  coalescing timer values
-  *  {rx_rate in Mbps, mapping percentage of the range}
-@@ -1064,6 +1067,517 @@ static int enic_set_mac_addr(struct net_device *netdev, char *addr)
- 	return 0;
+@@ -1719,16 +1719,18 @@ static void enic_notify_timer_start(struct enic *enic)
+ 	}
  }
  
-+static void enic_vf_station_recovery_required(struct enic *enic)
++static int enic_admin_chan_reopen(struct enic *enic);
++
+ static void enic_detach_after_recovery_failure(struct enic *enic)
+ {
+ 	netif_device_detach(enic->netdev);
+ 	netif_carrier_off(enic->netdev);
+ }
+ 
+-/* rtnl lock is held, process context */
+ static int enic_open(struct net_device *netdev)
+ {
+ 	struct enic *enic = netdev_priv(netdev);
++	bool clear_cqs = false;
+ 	unsigned int i;
+ 	int stop_err = 0;
+ 	int err, ret;
+@@ -1747,9 +1749,43 @@ static int enic_open(struct net_device *netdev)
+ 	/* Internal reopen paths also bypass the networking core's presence check. */
+ 	if (!netif_device_present(netdev))
+ 		return -ENODEV;
++	if (enic_is_sriov_vf_v2(enic)) {
++		WRITE_ONCE(enic->vf_rx_quarantined, true);
++		if (enic_admin_channel_is_quarantined(enic))
++			return -EBUSY;
++	}
++
++	/* A reply timeout invalidates the current request generation. Rebuild and
++	 * re-register before allocating datapath resources. A send timeout also
++	 * enters this path. Close releases it only after both queues stop;
++	 * otherwise it is retained for the final remove-time recheck.
++	 */
+ 	if (enic_is_sriov_vf_v2(enic) &&
+-	    enic_admin_channel_is_quarantined(enic))
+-		return -EBUSY;
++	    (READ_ONCE(enic->admin_chan_state) != ENIC_ADMIN_CHAN_LIVE ||
++	     READ_ONCE(enic->mbox_tx_poisoned) ||
++	     !READ_ONCE(enic->vf_registered) ||
++	     READ_ONCE(enic->vf_mbox_reconnect_required))) {
++		/* Re-registration makes the PF discard the old VF-requested
++		 * filters.  Clear the netdev-core synchronization state so the
++		 * receive-mode callback replays the current address lists.
++		 */
++		enic_reset_addr_lists(enic);
++		err = 0;
++		if (READ_ONCE(enic->admin_chan_state) != ENIC_ADMIN_CHAN_DOWN)
++			err = enic_admin_channel_close(enic);
++
++		/* Close has drained replies and link notifications from the
++		 * old channel. Discard their state even on a stop failure.
++		 */
++		WRITE_ONCE(enic->vf_registered, false);
++		enic_mbox_vf_link_state_reset(enic);
++		if (READ_ONCE(enic->admin_chan_state) != ENIC_ADMIN_CHAN_DOWN)
++			return err ?: -EBUSY;
++
++		err = enic_admin_chan_reopen(enic);
++		if (err)
++			return err;
++	}
+ 
+ 	err = enic_request_intr(enic);
+ 	if (err) {
+@@ -1809,18 +1845,45 @@ static int enic_open(struct net_device *netdev)
+ 		netdev_err(netdev, "Failed to enable device: %d\n", err);
+ 		goto err_out_dev_enable;
+ 	}
++	if (enic_is_sriov_vf_v2(enic)) {
++		/* Keep RX gated until the final mailbox check. Hold the state
++		 * lock through the carrier transition so a later fault wins.
++		 */
++		spin_lock_bh(&enic->mbox_state_lock);
++		if (!READ_ONCE(enic->vf_registered) ||
++		    READ_ONCE(enic->mbox_send_disabled) ||
++		    READ_ONCE(enic->mbox_tx_poisoned) ||
++		    READ_ONCE(enic->vf_mbox_reconnect_required)) {
++			err = -EIO;
++		} else {
++			WRITE_ONCE(enic->vf_rx_quarantined, false);
++			enic_mbox_vf_link_state_set_running(enic, true);
++		}
++		spin_unlock_bh(&enic->mbox_state_lock);
++		if (err) {
++			netdev_err(netdev,
++				   "MBOX state changed during VF datapath open\n");
++			goto err_out_dev_disable;
++		}
++	}
+ 
+ 	for (i = 0; i < enic->intr_count; i++)
+ 		vnic_intr_unmask(&enic->intr[i]);
+-
+ 	enic_notify_timer_start(enic);
+ 	enic_rfs_timer_start(enic);
+-	if (enic_is_sriov_vf_v2(enic))
+-		enic_mbox_vf_link_state_set_running(enic, true);
+ 	WRITE_ONCE(enic->datapath_open, true);
+ 
+ 	return 0;
+ 
++err_out_dev_disable:
++	/* The only caller reached this label after CMD_ENABLE succeeded. */
++	for (i = 0; i < enic->intr_count; i++) {
++		vnic_intr_mask(&enic->intr[i]);
++		(void)vnic_intr_masked(&enic->intr[i]);
++	}
++	enic_synchronize_irqs(enic);
++	clear_cqs = true;
++	enic_dev_disable(enic);
+ err_out_dev_enable:
+ 	for (i = 0; i < enic->rq_count; i++)
+ 		napi_disable(&enic->napi[i]);
+@@ -1846,8 +1909,17 @@ static int enic_open(struct net_device *netdev)
+ 			stop_err = ret;
+ 		}
+ 	}
+-	if (stop_err)
++	if (stop_err) {
+ 		enic_detach_after_recovery_failure(enic);
++	} else if (clear_cqs) {
++		/* Every generic WQ/RQ stopped; old completions cannot be reused. */
++		for (i = 0; i < enic->wq_count; i++)
++			vnic_wq_clean(&enic->wq[i].vwq, enic_free_wq_buf);
++		for (i = 0; i < enic->cq_count; i++)
++			vnic_cq_clean(&enic->cq[i]);
++		for (i = 0; i < enic->intr_count; i++)
++			vnic_intr_clean(&enic->intr[i]);
++	}
+ 	enic_dev_notify_unset(enic);
+ err_out_free_intr:
+ 	enic_unset_affinity_hint(enic);
+@@ -1857,7 +1929,7 @@ static int enic_open(struct net_device *netdev)
+ }
+ 
+ /* rtnl lock is held, process context */
+-static int enic_stop(struct net_device *netdev)
++static int __enic_stop(struct net_device *netdev)
+ {
+ 	struct enic *enic = netdev_priv(netdev);
+ 	unsigned int i;
+@@ -1937,6 +2009,11 @@ static int enic_stop(struct net_device *netdev)
+ 	return stop_err;
+ }
+ 
++static int enic_stop(struct net_device *netdev)
 +{
-+	enic_mbox_vf_require_reconnect(enic);
++	return __enic_stop(netdev);
 +}
 +
-+static void enic_vf_station_addr_set(struct enic *enic, const u8 *addr)
-+{
-+	ether_addr_copy(enic->vf_station_addr, addr);
-+	enic->vf_station_addr_valid = true;
-+}
+ static int _enic_change_mtu(struct net_device *netdev, int new_mtu)
+ {
+ 	bool running = netif_running(netdev);
+@@ -2072,10 +2149,18 @@ static int enic_dev_open(struct enic *enic)
+ static int enic_dev_hang_reset_start(struct vnic_dev *vdev, int arg)
+ {
+ 	struct enic *enic = vnic_dev_priv(vdev);
++	u64 a0 = (u32)arg, a1 = 0;
+ 	int err;
+ 
++	/* A V2 VF recovers with the hang-reset pair; issue CMD_HANG_RESET
++	 * directly to skip the generic helper's CMD_CAPABILITY round-trip on
++	 * the VF command path.
++	 */
+ 	spin_lock_bh(&enic->devcmd_lock);
+-	err = vnic_dev_hang_reset(vdev, arg);
++	if (enic_is_sriov_vf_v2(enic))
++		err = vnic_dev_cmd(vdev, CMD_HANG_RESET, &a0, &a1, 1000);
++	else
++		err = vnic_dev_hang_reset(vdev, arg);
+ 	spin_unlock_bh(&enic->devcmd_lock);
+ 
+ 	return err;
+@@ -2084,10 +2169,18 @@ static int enic_dev_hang_reset_start(struct vnic_dev *vdev, int arg)
+ static int enic_dev_hang_reset_done(struct vnic_dev *vdev, int *done)
+ {
+ 	struct enic *enic = vnic_dev_priv(vdev);
++	u64 a0 = 0, a1 = 0;
+ 	int err;
+ 
++	*done = 0;
+ 	spin_lock_bh(&enic->devcmd_lock);
+-	err = vnic_dev_hang_reset_done(vdev, done);
++	if (enic_is_sriov_vf_v2(enic)) {
++		err = vnic_dev_cmd(vdev, CMD_HANG_RESET_STATUS, &a0, &a1, 1000);
++		if (!err)
++			*done = a0 == 0;
++	} else {
++		err = vnic_dev_hang_reset_done(vdev, done);
++	}
+ 	spin_unlock_bh(&enic->devcmd_lock);
+ 
+ 	return err;
+@@ -2139,9 +2232,13 @@ static int enic_dev_hang_reset(struct enic *enic, bool *needs_init)
+ {
+ 	int err;
+ 
++	*needs_init = false;
+ 	err = enic_dev_wait(enic->vdev, enic_dev_hang_reset_start,
+ 			    enic_dev_hang_reset_done, 0);
+-	*needs_init = !err && vnic_dev_hang_reset_uses_soft_reset(enic->vdev);
++	if (!err && !enic_is_sriov_vf_v2(enic)) {
++		*needs_init =
++			vnic_dev_hang_reset_uses_soft_reset(enic->vdev);
++	}
+ 	if (err)
+ 		netdev_err(enic->netdev, "vNIC hang reset failed, err %d\n",
+ 			err);
+@@ -2311,18 +2408,17 @@ static bool enic_control_dma_unresolved(struct enic *enic)
+ 	       READ_ONCE(enic->sriov_stats_dma_unresolved);
+ }
+ 
+-/* Re-establish the admin/MBOX channel after a reset has re-created the data
+- * path.  Mirrors the relevant part of the probe / SR-IOV-enable sequence:
+- * reinitialise MBOX and reopen the channel, then for a VF re-run the PF
+- * handshake (the reset wiped the VF's admin QP, so the VF must register
+- * again), or for a PF re-push the current link state to registered VFs.
++/* Rebuild the admin channel and VF registration before VF datapath open.
++ * The PF calls this after datapath open to replay its current link state.
++ * Return an error if the channel or the VF handshake fails.
+  */
+-static void enic_admin_chan_reopen(struct enic *enic)
++static int enic_admin_chan_reopen(struct enic *enic)
+ {
++	u32 recovery_generation = 0;
+ 	int err;
+ 
+-	if (enic_admin_channel_is_quarantined(enic))
+-		return;
++	if (enic_control_dma_unresolved(enic))
++		return -EBUSY;
+ 
+ 	/* Install the MBOX receive handler and clear pending reply state before
+ 	 * opening the channel, so the handler is in place before the admin
+@@ -2340,31 +2436,62 @@ static void enic_admin_chan_reopen(struct enic *enic)
+ 	 */
+ 	if (enic_is_sriov_vf_v2(enic))
+ 		WRITE_ONCE(enic->vf_registered, false);
++	if (enic_is_sriov_vf_v2(enic)) {
++		spin_lock_bh(&enic->mbox_state_lock);
++		recovery_generation = enic->vf_mbox_fault_generation;
++		spin_unlock_bh(&enic->mbox_state_lock);
++	}
+ 
+ 	err = enic_admin_channel_open(enic);
+ 	if (err) {
+ 		netdev_err(enic->netdev,
+ 			   "admin channel reopen after reset failed: %d\n", err);
+-		return;
++		return err;
+ 	}
+ 
+ 	if (enic_is_sriov_vf_v2(enic)) {
+ 		err = enic_mbox_vf_capability_check(enic);
+ 		if (err) {
++			int close_err;
 +
-+static int enic_vf_keep_nonstation_sync(struct net_device *netdev,
-+					const u8 *addr)
-+{
-+	struct enic *enic = netdev_priv(netdev);
+ 			netdev_err(enic->netdev,
+ 				   "MBOX capability check after reset failed: %d\n",
+ 				   err);
+-			enic_admin_channel_close(enic);
++			close_err = enic_admin_channel_close(enic);
+ 			WRITE_ONCE(enic->vf_registered, false);
+-			return;
++			return close_err ?: err;
+ 		}
+ 		err = enic_mbox_vf_register(enic);
+ 		if (err) {
++			int close_err;
 +
-+	if (!ether_addr_equal(addr, enic->vf_station_addr))
-+		return -ENOENT;
-+	if (WARN_ON_ONCE(!enic->uc_count))
-+		return 0;
-+	enic->uc_count--;
+ 			netdev_err(enic->netdev,
+ 				   "MBOX VF re-registration after reset failed: %d\n",
+ 				   err);
+-			enic_admin_channel_close(enic);
++			close_err = enic_admin_channel_close(enic);
+ 			WRITE_ONCE(enic->vf_registered, false);
++			return close_err ?: err;
++		}
++		enic_reset_addr_lists(enic);
++		/* The handshake establishes a new protocol generation.
++		 * Keep RX gated until the final open check.
++		 */
++		spin_lock_bh(&enic->mbox_state_lock);
++		if (enic->vf_mbox_fault_generation != recovery_generation ||
++		    READ_ONCE(enic->mbox_tx_poisoned)) {
++			err = -EAGAIN;
++		} else {
++			WRITE_ONCE(enic->vf_mbox_reconnect_required, false);
++		}
++		spin_unlock_bh(&enic->mbox_state_lock);
++		if (err) {
++			int close_err;
++
++			netdev_warn(enic->netdev,
++				    "MBOX state changed during VF re-registration\n");
++			close_err = enic_admin_channel_close(enic);
++			WRITE_ONCE(enic->vf_registered, false);
++			return close_err ?: err;
+ 		}
+ 	} else {
+ 		/* The link came back up during enic_open() above while MBOX
+@@ -2373,46 +2500,104 @@ static void enic_admin_chan_reopen(struct enic *enic)
+ 		 */
+ 		schedule_work(&enic->link_notify_work);
+ 	}
 +
 +	return 0;
 +}
 +
-+static void enic_vf_station_sync_reset(struct enic *enic)
++static bool enic_vf_mbox_recovery_begin(struct enic *enic,
++					bool mailbox_recovery)
 +{
-+	if (!enic->vf_station_addr_valid)
-+		return;
++	bool claimed = false;
 +
-+	/* The PF keys its MAC ledger by address. A station entry is also the
-+	 * receive filter for that address and must not retain a second core
-+	 * synchronization reference which could later delete the station.
++	/* Reset workers claim ownership only after taking RTNL. This state
++	 * lock still makes the handoff atomic with mailbox fault producers.
 +	 */
-+	netif_addr_lock_bh(enic->netdev);
-+	__dev_uc_unsync(enic->netdev, enic_vf_keep_nonstation_sync);
-+	netif_addr_unlock_bh(enic->netdev);
++	spin_lock_bh(&enic->mbox_state_lock);
++	/* Open may have consumed a queued mailbox fault while holding RTNL. */
++	if (!enic->vf_mbox_recovery_active &&
++	    (!mailbox_recovery ||
++	     READ_ONCE(enic->vf_mbox_reconnect_required) ||
++	     READ_ONCE(enic->mbox_tx_poisoned))) {
++		enic->vf_mbox_recovery_active = true;
++		WRITE_ONCE(enic->vf_rx_quarantined, true);
++		claimed = true;
++	}
++	spin_unlock_bh(&enic->mbox_state_lock);
++
++	return claimed;
 +}
 +
-+static int enic_vf_station_addr_del(struct enic *enic)
++static bool enic_vf_mbox_recovery_finish(struct enic *enic, bool succeeded)
 +{
-+	int err;
++	bool restart;
 +
-+	if (!enic->vf_station_addr_valid)
-+		return 0;
-+
-+	err = enic_mbox_vf_add_del_mac(enic, enic->vf_station_addr,
-+				       false, true);
-+	if (!err) {
-+		enic->vf_station_addr_valid = false;
-+	} else if (READ_ONCE(enic->mbox_tx_poisoned)) {
-+		enic_mbox_vf_link_state_set_running(enic, false);
-+	} else if (err == -EACCES) {
-+		/* A definitive rejected DELETE leaves an unrequested station
-+		 * filter installed. Fresh registration is the cleanup boundary.
-+		 */
-+		enic_vf_station_recovery_required(enic);
-+	}
-+
-+	return err;
-+}
-+
-+/* End every replacement with an equal-address DEL+ADD pair. A bare ADD could
-+ * report DUPLICATE for a secondary exact filter without applying the current
-+ * station-address policy. If another station is tracked, delete it first in
-+ * the same compound request.
-+ */
-+static int enic_vf_station_addr_replace(struct enic *enic, const u8 *addr,
-+					bool *policy_rejected)
-+{
-+	struct enic_mac_addr macs[3] = {};
-+	bool all_deletes_skipped = true;
-+	bool deletes_converged = true;
-+	u16 num_macs = 0;
-+	unsigned int i;
-+	u16 result;
-+	int err;
-+
-+	if (policy_rejected)
-+		*policy_rejected = false;
-+
-+	if (enic->vf_station_addr_valid &&
-+	    !ether_addr_equal(enic->vf_station_addr, addr)) {
-+		ether_addr_copy(macs[num_macs].addr, enic->vf_station_addr);
-+		macs[num_macs++].flags =
-+			cpu_to_le16(ENIC_MAC_ADDR_FLAG_STATION);
-+	}
-+	ether_addr_copy(macs[num_macs].addr, addr);
-+	macs[num_macs++].flags = cpu_to_le16(ENIC_MAC_ADDR_FLAG_STATION);
-+	ether_addr_copy(macs[num_macs].addr, addr);
-+	macs[num_macs++].flags = cpu_to_le16(ENIC_MAC_ADDR_FLAG_ADD |
-+					    ENIC_MAC_ADDR_FLAG_STATION);
-+
-+	err = enic_mbox_vf_add_del_macs(enic, macs, num_macs);
-+	if (err) {
-+		if (READ_ONCE(enic->mbox_tx_poisoned))
-+			enic_mbox_vf_link_state_set_running(enic, false);
-+		return err;
-+	}
-+
-+	for (i = 0; i < num_macs - 1; i++) {
-+		result = le16_to_cpu(macs[i].flags) &
-+			 ENIC_MAC_ADDR_FLAG_REPLY_MASK;
-+		if (result != ENIC_MAC_ADDR_FLAG_SKIPPED)
-+			all_deletes_skipped = false;
-+		if (result && result != ENIC_MAC_ADDR_FLAG_NOT_FOUND)
-+			deletes_converged = false;
-+	}
-+	result = le16_to_cpu(macs[num_macs - 1].flags) &
-+		 ENIC_MAC_ADDR_FLAG_REPLY_MASK;
-+	if (deletes_converged && !result)
-+		return 0;
-+
-+	/* A policy-rejected ADD can be reported with all preceding DELETEs
-+	 * skipped. No operation changed state in that coherent result tuple.
++	spin_lock_bh(&enic->mbox_state_lock);
++	/* Restart only for a fault still outstanding after recovery. Fresh
++	 * registration may already have consumed a fault from the old channel.
++	 * A failed handshake remains quarantined for an external recovery event.
 +	 */
-+	if (all_deletes_skipped && result) {
-+		if (policy_rejected)
-+			*policy_rejected =
-+				result == ENIC_MAC_ADDR_FLAG_NOT_PERMITTED;
-+		if (result & (ENIC_MAC_ADDR_FLAG_DUPLICATE |
-+			      ENIC_MAC_ADDR_FLAG_PERMANENT_MASK))
-+			return -EACCES;
-+		return -EIO;
-+	}
++	restart = succeeded &&
++		  (READ_ONCE(enic->vf_mbox_reconnect_required) ||
++		   READ_ONCE(enic->mbox_tx_poisoned));
++	enic->vf_mbox_recovery_active = false;
++	spin_unlock_bh(&enic->mbox_state_lock);
 +
-+	/* After any other partial or contradictory result, the VF does not know
-+	 * which station address the PF kept. Re-register before accepting traffic.
-+	 */
-+	enic_vf_station_recovery_required(enic);
-+	for (i = 0; i < num_macs; i++)
-+		if (le16_to_cpu(macs[i].flags) &
-+		    ENIC_MAC_ADDR_FLAG_PERMANENT_MASK)
-+			return -EACCES;
-+
-+	return -EIO;
-+}
-+
-+static void enic_vf_admin_mac_cache_selected(struct enic *enic,
-+					     const u8 *addr)
-+{
-+	/* A zero administrative policy delegates the operational address to
-+	 * the VF. Preserve a successful user selection across reconnects.
-+	 */
-+	spin_lock_bh(&enic->vf_admin_mac_lock);
-+	if (is_zero_ether_addr(enic->vf_admin_mac)) {
-+		ether_addr_copy(enic->vf_admin_mac_random_addr, addr);
-+		enic->vf_admin_mac_random_valid = true;
-+	}
-+	spin_unlock_bh(&enic->vf_admin_mac_lock);
-+}
-+
-+static void enic_vf_admin_mac_work(struct work_struct *work)
-+{
-+	struct enic *enic = container_of(to_delayed_work(work), struct enic,
-+					 vf_admin_mac_work);
-+	u8 policy[ETH_ALEN] __aligned(2);
-+	u8 selected[ETH_ALEN] __aligned(2);
-+	unsigned long delay = 0;
-+	u32 generation = 0;
-+	bool changed;
-+	bool mutated = false;
-+	bool reschedule = false;
-+	bool station_installed = false;
-+	bool stale = false;
-+	bool zero_policy;
-+	bool random_valid;
-+	bool pending;
++	return restart;
+ }
+ 
+ static void enic_reset(struct work_struct *work)
+ {
+ 	struct enic *enic = container_of(work, struct enic, reset);
+-	int stop_err;
+-	int err;
++	bool recovery_owned = false;
++	bool restart = false;
++	int stop_err = 0;
 +	int err = 0;
-+
-+	spin_lock_bh(&enic->vf_admin_mac_lock);
-+	pending = enic->vf_admin_mac_pending &&
-+		enic->vf_admin_mac_work_enabled;
-+	spin_unlock_bh(&enic->vf_admin_mac_lock);
-+	if (!pending)
-+		return;
-+
-+	/* Teardown owns RTNL while synchronously cancelling this work. Do not
-+	 * block that owner.
+ 
+ 	if (!netif_running(enic->netdev))
+ 		return;
+-
+ 	rtnl_lock();
+-
+ 	if (!netif_running(enic->netdev) ||
+ 	    !netif_device_present(enic->netdev))
+ 		goto unlock;
+ 
+-	/* Stop any activity from infiniband */
++	/* Serialize a live V2 VF protocol recovery and preserve its one bounded
++	 * late-fault follow-up.
 +	 */
-+	if (!rtnl_trylock()) {
-+		spin_lock_bh(&enic->vf_admin_mac_lock);
-+		if (enic->vf_admin_mac_pending &&
-+		    enic->vf_admin_mac_work_enabled)
-+			mod_delayed_work(system_percpu_wq,
-+					 &enic->vf_admin_mac_work,
-+					 msecs_to_jiffies(10));
-+		spin_unlock_bh(&enic->vf_admin_mac_lock);
-+		return;
-+	}
-+
-+	if (!netif_device_present(enic->netdev)) {
-+		rtnl_unlock();
-+		return;
-+	}
-+
-+	spin_lock_bh(&enic->vf_admin_mac_lock);
-+	pending = enic->vf_admin_mac_pending &&
-+		enic->vf_admin_mac_work_enabled;
-+	if (pending) {
-+		ether_addr_copy(policy, enic->vf_admin_mac);
-+		generation = enic->vf_admin_mac_generation;
-+		zero_policy = is_zero_ether_addr(policy);
-+		if (zero_policy && enic->vf_admin_mac_random_valid)
-+			ether_addr_copy(selected,
-+					enic->vf_admin_mac_random_addr);
-+	}
-+	random_valid = enic->vf_admin_mac_random_valid;
-+	spin_unlock_bh(&enic->vf_admin_mac_lock);
-+	if (!pending)
-+		goto unlock;
-+
-+	if (zero_policy && !random_valid) {
-+		eth_random_addr(selected);
-+		spin_lock_bh(&enic->vf_admin_mac_lock);
-+		if (!enic->vf_admin_mac_pending ||
-+		    !enic->vf_admin_mac_work_enabled ||
-+		    enic->vf_admin_mac_generation != generation ||
-+		    !is_zero_ether_addr(enic->vf_admin_mac)) {
-+			stale = true;
-+		} else if (enic->vf_admin_mac_random_valid) {
-+			ether_addr_copy(selected,
-+					enic->vf_admin_mac_random_addr);
-+		} else {
-+			ether_addr_copy(enic->vf_admin_mac_random_addr, selected);
-+			enic->vf_admin_mac_random_valid = true;
-+		}
-+		spin_unlock_bh(&enic->vf_admin_mac_lock);
-+		if (stale)
++	if (enic_is_sriov_vf_v2(enic)) {
++		recovery_owned = enic_vf_mbox_recovery_begin(enic, false);
++		if (!recovery_owned)
 +			goto unlock;
-+	} else if (!zero_policy) {
-+		ether_addr_copy(selected, policy);
 +	}
 +
-+	if (!READ_ONCE(enic->vf_registered)) {
-+		err = -EAGAIN;
-+		goto unlock;
-+	}
-+
-+	/* A nonzero notification describes a station address the PF has already
-+	 * installed. Zero delegates selection to the VF, which registers the
-+	 * selected random address through the policy-safe replacement request.
-+	 */
-+	if (!READ_ONCE(enic->datapath_open)) {
-+		station_installed = !zero_policy &&
-+			(!enic->vf_station_addr_valid ||
-+			 ether_addr_equal(enic->vf_station_addr, selected));
-+	} else if (zero_policy) {
-+		mutated = true;
-+		err = enic_vf_station_addr_replace(enic, selected, NULL);
-+		station_installed = !err;
-+	} else if (enic->vf_station_addr_valid &&
-+		   !ether_addr_equal(enic->vf_station_addr, selected)) {
-+		mutated = true;
-+		err = enic_vf_station_addr_del(enic);
-+		station_installed = !err;
-+	} else {
-+		station_installed = true;
-+	}
-+	if (err)
-+		goto unlock;
-+
-+	spin_lock_bh(&enic->vf_admin_mac_lock);
-+	if (!enic->vf_admin_mac_pending ||
-+	    !enic->vf_admin_mac_work_enabled ||
-+	    enic->vf_admin_mac_generation != generation) {
-+		stale = true;
-+		/* If policy changed while the request was running, the completed
-+		 * station change may no longer match it. Record recovery while holding
-+		 * vf_admin_mac_lock, which also protects VF worker shutdown. Teardown
-+		 * therefore either suppresses the update or sees it first, and already
-+		 * uses unregister/register to clear old state.
-+		 */
-+		if (mutated && enic->vf_admin_mac_work_enabled)
-+			enic_vf_station_recovery_required(enic);
-+	} else {
-+		enic->vf_admin_mac_pending = false;
-+		enic->vf_admin_mac_retries = 0;
-+		enic->vf_admin_mac_recovery_attempted = false;
-+		if (!zero_policy)
-+			enic->vf_admin_mac_random_valid = false;
-+	}
-+	spin_unlock_bh(&enic->vf_admin_mac_lock);
-+	if (stale)
-+		goto unlock;
-+
-+	changed = !ether_addr_equal(enic->netdev->dev_addr, selected);
-+	enic_vf_station_sync_reset(enic);
-+	if (changed)
-+		dev_addr_set_sync(enic->netdev, selected);
-+	if (changed || (!zero_policy &&
-+			enic->netdev->addr_assign_type == NET_ADDR_RANDOM))
-+		enic->netdev->addr_assign_type = zero_policy ?
-+			NET_ADDR_RANDOM : NET_ADDR_SET;
-+	ether_addr_copy(enic->mac_addr, selected);
-+	if (station_installed)
-+		enic_vf_station_addr_set(enic, selected);
-+	enic_vf_station_sync_reset(enic);
-+	if (enic->netdev->reg_state == NETREG_REGISTERED) {
-+		if (changed)
-+			call_netdevice_notifiers(NETDEV_CHANGEADDR,
-+						 enic->netdev);
-+		netif_rx_mode_schedule_update(enic->netdev);
-+	}
-+	netdev_info(enic->netdev, "MBOX: admin MAC set to %pM\n", selected);
-+
-+unlock:
-+	spin_lock_bh(&enic->vf_admin_mac_lock);
-+	if (err && enic->vf_admin_mac_pending &&
-+	    enic->vf_admin_mac_work_enabled &&
-+	    generation == enic->vf_admin_mac_generation &&
-+	    !READ_ONCE(enic->mbox_send_disabled)) {
-+		if (enic->vf_admin_mac_retries <
-+		    ENIC_VF_ADMIN_MAC_MAX_RETRIES) {
-+			enic->vf_admin_mac_retries++;
-+			reschedule = true;
-+			delay = msecs_to_jiffies(ENIC_VF_ADMIN_MAC_RETRY_MS);
-+		} else if (!enic->vf_admin_mac_recovery_attempted) {
-+			enic->vf_admin_mac_recovery_attempted = true;
-+			/* vf_admin_mac_lock also protects VF worker shutdown. */
-+			enic_vf_station_recovery_required(enic);
-+		}
-+	}
-+	if (enic->vf_admin_mac_pending &&
-+	    enic->vf_admin_mac_work_enabled &&
-+	    generation != enic->vf_admin_mac_generation) {
-+		reschedule = true;
-+		delay = 0;
-+	}
-+	if (enic->vf_admin_mac_pending && reschedule)
-+		mod_delayed_work(system_percpu_wq,
-+				 &enic->vf_admin_mac_work, delay);
-+	spin_unlock_bh(&enic->vf_admin_mac_lock);
-+	rtnl_unlock();
-+}
-+
-+void enic_vf_admin_mac_notify(struct enic *enic, const u8 *addr)
-+{
-+	bool new_policy;
-+
-+	spin_lock_bh(&enic->vf_admin_mac_lock);
-+	new_policy = !enic->vf_admin_mac_pending ||
-+		!ether_addr_equal(enic->vf_admin_mac, addr);
-+	if (new_policy) {
-+		ether_addr_copy(enic->vf_admin_mac, addr);
-+		if (!is_zero_ether_addr(addr))
-+			enic->vf_admin_mac_random_valid = false;
-+		enic->vf_admin_mac_pending = true;
-+		enic->vf_admin_mac_generation++;
-+		enic->vf_admin_mac_retries = 0;
-+		enic->vf_admin_mac_recovery_attempted = false;
-+	}
-+	if (new_policy && enic->vf_admin_mac_work_enabled)
-+		mod_delayed_work(system_percpu_wq,
-+				 &enic->vf_admin_mac_work, 0);
-+	spin_unlock_bh(&enic->vf_admin_mac_lock);
-+}
-+
-+void enic_vf_admin_mac_quiesce(struct enic *enic)
-+{
-+	spin_lock_bh(&enic->vf_admin_mac_lock);
-+	enic->vf_admin_mac_work_enabled = false;
-+	enic->vf_admin_mac_generation++;
-+	spin_unlock_bh(&enic->vf_admin_mac_lock);
-+	cancel_delayed_work_sync(&enic->vf_admin_mac_work);
-+}
-+
-+void enic_vf_admin_mac_rearm(struct enic *enic)
-+{
-+	spin_lock_bh(&enic->vf_admin_mac_lock);
-+	enic->vf_admin_mac_work_enabled = true;
-+	if (enic->vf_admin_mac_pending)
-+		mod_delayed_work(system_percpu_wq,
-+				 &enic->vf_admin_mac_work, 0);
-+	spin_unlock_bh(&enic->vf_admin_mac_lock);
-+}
-+
-+void enic_vf_admin_mac_purge(struct enic *enic)
-+{
-+	enic_vf_admin_mac_quiesce(enic);
-+	spin_lock_bh(&enic->vf_admin_mac_lock);
-+	enic->vf_admin_mac_pending = false;
-+	enic->vf_admin_mac_random_valid = false;
-+	enic->vf_admin_mac_recovery_attempted = false;
-+	enic->vf_admin_mac_retries = 0;
-+	enic->vf_admin_mac_generation++;
-+	spin_unlock_bh(&enic->vf_admin_mac_lock);
-+}
-+
-+/* CMD_GET_MAC_ADDR is the PF-owned policy store. Re-read it after REGISTER so
-+ * a lost notification cannot leave the VF using stale administrative policy.
-+ */
-+static int enic_vf_admin_mac_refresh(struct enic *enic)
-+{
-+	u8 previous_policy[ETH_ALEN] __aligned(2);
-+	u8 random_addr[ETH_ALEN] __aligned(2);
-+	u8 selected[ETH_ALEN] __aligned(2);
-+	u8 policy[ETH_ALEN] __aligned(2);
-+	u32 generation;
-+	bool apply_policy;
-+	bool changed;
-+	bool pending;
-+	bool policy_changed;
-+	bool zero_policy;
-+	unsigned int attempt;
-+	int err;
-+
-+	for (attempt = 0; attempt < ENIC_VF_ADMIN_MAC_REFRESH_RETRIES;
-+	     attempt++) {
-+		spin_lock_bh(&enic->vf_admin_mac_lock);
-+		generation = enic->vf_admin_mac_generation;
-+		pending = enic->vf_admin_mac_pending;
-+		ether_addr_copy(previous_policy, enic->vf_admin_mac);
-+		spin_unlock_bh(&enic->vf_admin_mac_lock);
-+
-+		err = enic_dev_get_mac_addr(enic, policy);
-+		if (err)
-+			return err;
-+		if (is_multicast_ether_addr(policy))
-+			return -EADDRNOTAVAIL;
-+
-+		zero_policy = is_zero_ether_addr(policy);
-+		if (zero_policy)
-+			eth_random_addr(random_addr);
-+
-+		spin_lock_bh(&enic->vf_admin_mac_lock);
-+		if (enic->vf_admin_mac_generation != generation) {
-+			spin_unlock_bh(&enic->vf_admin_mac_lock);
-+			continue;
-+		}
-+
-+		policy_changed = !ether_addr_equal(previous_policy, policy);
-+		apply_policy = pending || policy_changed ||
-+			!is_valid_ether_addr(enic->netdev->dev_addr) ||
-+			(!zero_policy &&
-+			 !ether_addr_equal(enic->netdev->dev_addr, policy));
-+		if (!apply_policy) {
-+			ether_addr_copy(selected, enic->netdev->dev_addr);
-+			if (zero_policy) {
-+				ether_addr_copy(enic->vf_admin_mac_random_addr,
-+						selected);
-+				enic->vf_admin_mac_random_valid = true;
-+			}
-+		} else if (zero_policy && enic->vf_admin_mac_random_valid) {
-+			ether_addr_copy(selected,
-+					enic->vf_admin_mac_random_addr);
-+		} else if (zero_policy) {
-+			ether_addr_copy(selected, random_addr);
-+			ether_addr_copy(enic->vf_admin_mac_random_addr, selected);
-+			enic->vf_admin_mac_random_valid = true;
-+		} else {
-+			ether_addr_copy(selected, policy);
-+			enic->vf_admin_mac_random_valid = false;
-+		}
-+		ether_addr_copy(enic->vf_admin_mac, policy);
-+		enic->vf_admin_mac_pending = false;
-+		enic->vf_admin_mac_recovery_attempted = false;
-+		enic->vf_admin_mac_retries = 0;
-+		enic->vf_admin_mac_generation++;
-+		spin_unlock_bh(&enic->vf_admin_mac_lock);
-+
-+		changed = !ether_addr_equal(enic->netdev->dev_addr, selected);
-+		if (changed) {
-+			if (enic->netdev->reg_state == NETREG_REGISTERED)
-+				dev_addr_set_sync(enic->netdev, selected);
-+			else
-+				eth_hw_addr_set(enic->netdev, selected);
-+		}
-+		if (zero_policy && changed)
-+			enic->netdev->addr_assign_type = NET_ADDR_RANDOM;
-+		else if (!zero_policy &&
-+			 enic->netdev->reg_state == NETREG_REGISTERED &&
-+			 (changed ||
-+			  enic->netdev->addr_assign_type == NET_ADDR_RANDOM))
-+			enic->netdev->addr_assign_type = NET_ADDR_SET;
-+		ether_addr_copy(enic->mac_addr, selected);
-+		if (changed && enic->netdev->reg_state == NETREG_REGISTERED)
-+			call_netdevice_notifiers(NETDEV_CHANGEADDR,
-+						 enic->netdev);
-+
-+		return 0;
-+	}
-+
-+	return -EAGAIN;
-+}
-+
-+static int enic_vf_station_addr_open(struct enic *enic)
-+{
-+	struct net_device *netdev = enic->netdev;
-+	u8 requested[ETH_ALEN] __aligned(2);
-+	bool policy_rejected;
-+	int err;
-+
-+	ether_addr_copy(requested, netdev->dev_addr);
-+	err = enic_vf_station_addr_replace(enic, requested, &policy_rejected);
-+	if (!policy_rejected || !READ_ONCE(enic->vf_registered) ||
-+	    READ_ONCE(enic->mbox_send_disabled))
-+		return err;
-+
-+	/* PF policy can change after the last refresh, with its notification
-+	 * still in flight. A clean rejection permits one attempt at the new MAC.
-+	 */
-+	err = enic_vf_admin_mac_refresh(enic);
-+	if (err)
-+		return err;
-+	if (ether_addr_equal(requested, netdev->dev_addr))
-+		return -EACCES;
-+
-+	return enic_vf_station_addr_replace(enic, netdev->dev_addr, NULL);
-+}
-+
- static int enic_set_mac_address_dynamic(struct net_device *netdev, void *p)
- {
- 	struct enic *enic = netdev_priv(netdev);
-@@ -1071,6 +1585,53 @@ static int enic_set_mac_address_dynamic(struct net_device *netdev, void *p)
- 	char *addr = saddr->sa_data;
- 	int err;
++	/* Stop any activity from infiniband. */
+ 	enic_set_api_busy(enic, true);
  
-+	if (enic_is_sriov_vf_v2(enic)) {
-+		if (!is_valid_ether_addr(addr))
-+			return -EADDRNOTAVAIL;
+-	/* Close the V2 admin/MBOX channel before the soft reset. Release its
+-	 * DMA resources only after both queues report stopped; otherwise
+-	 * quarantine the channel and abandon the reset.
++	/* Close the admin channel before reset without sending DEL_MAC; reset and
++	 * fresh registration discard the old VF-requested state. Release its DMA
++	 * resources only after both queues report stopped. Otherwise quarantine
++	 * the channel and abandon the reset.
+ 	 */
+ 	if (enic_has_admin_chan(enic)) {
+-		enic_admin_channel_close(enic);
++		int close_err = enic_admin_channel_close(enic);
 +
-+		spin_lock_bh(&enic->vf_admin_mac_lock);
-+		err = is_valid_ether_addr(enic->vf_admin_mac) &&
-+		      !ether_addr_equal(enic->vf_admin_mac, addr);
-+		spin_unlock_bh(&enic->vf_admin_mac_lock);
-+		if (err)
-+			return -EPERM;
-+		if (ether_addr_equal(addr, netdev->dev_addr))
-+			return 0;
-+
-+		if (READ_ONCE(enic->datapath_open) &&
-+		    !READ_ONCE(enic->vf_registered))
-+			return -ENODEV;
-+
-+		/* An internal reset keeps IFF_UP set while its failed reopen leaves
-+		 * the datapath closed. Cache the requested address in that state; the
-+		 * next successful open installs it together with the datapath.
-+		 */
-+		if (!READ_ONCE(enic->datapath_open)) {
-+			err = enic_set_mac_addr(netdev, addr);
-+			if (!err)
-+				enic_vf_admin_mac_cache_selected(enic, addr);
-+			return err;
-+		}
-+
-+		/* Keep the old software address visible until the complete station
-+		 * replacement proves convergence.
-+		 */
-+		err = enic_vf_station_addr_replace(enic, addr, NULL);
-+		if (err)
-+			return err;
-+
-+		enic_vf_station_sync_reset(enic);
-+		err = enic_set_mac_addr(netdev, addr);
-+		if (!err) {
-+			enic_vf_station_addr_set(enic, addr);
-+			enic_vf_station_sync_reset(enic);
-+			enic_vf_admin_mac_cache_selected(enic, addr);
-+			netif_rx_mode_schedule_update(netdev);
-+		}
-+
-+		return err;
-+	}
-+
- 	if (netif_running(enic->netdev)) {
- 		err = enic_dev_del_station_addr(enic);
- 		if (err)
-@@ -1730,6 +2291,7 @@ static void enic_detach_after_recovery_failure(struct enic *enic)
- static int enic_open(struct net_device *netdev)
- {
- 	struct enic *enic = netdev_priv(netdev);
-+	bool vf_mac_added = false;
- 	bool clear_cqs = false;
- 	unsigned int i;
- 	int stop_err = 0;
-@@ -1830,6 +2392,45 @@ static int enic_open(struct net_device *netdev)
- 	if (!enic_is_dynamic(enic) && !enic_is_sriov_vf(enic))
- 		enic_dev_add_station_addr(enic);
- 
-+	if (enic_is_sriov_vf_v2(enic)) {
-+		bool admin_mac_pending;
-+
-+		if (!READ_ONCE(enic->vf_registered)) {
-+			netdev_err(netdev, "VF is not registered with its PF\n");
-+			err = -ENODEV;
-+			goto err_out_disable_wq;
-+		}
-+
-+		/* A pending administrative-MAC change may not have reached
-+		 * dev_addr yet because the refresh worker backs off while RTNL is
-+		 * held.  Apply the current PF policy now so a stale station
-+		 * address is not registered (the PF would reject it with -EACCES).
-+		 */
-+		spin_lock_bh(&enic->vf_admin_mac_lock);
-+		admin_mac_pending = enic->vf_admin_mac_pending;
-+		spin_unlock_bh(&enic->vf_admin_mac_lock);
-+		if (admin_mac_pending) {
-+			err = enic_vf_admin_mac_refresh(enic);
-+			if (err) {
-+				netdev_err(netdev,
-+					   "Failed to apply pending admin MAC before open: %d\n",
-+					   err);
-+				goto err_out_disable_wq;
-+			}
-+		}
-+
-+		err = enic_vf_station_addr_open(enic);
-+		if (err) {
-+			netdev_err(netdev,
-+				   "Failed to register VF station address: %d\n",
-+				   err);
-+			goto err_out_disable_wq;
-+		}
-+		enic_vf_station_addr_set(enic, netdev->dev_addr);
-+		enic_vf_station_sync_reset(enic);
-+		vf_mac_added = true;
-+	}
-+
- 	enic_set_rx_mode(netdev);
- 
- 	netif_tx_wake_all_queues(netdev);
-@@ -1891,6 +2492,15 @@ static int enic_open(struct net_device *netdev)
- 		for (i = 0; i < enic->wq_count; i++)
- 			napi_disable(&enic->napi[enic_cq_wq(enic, i)]);
- 	netif_tx_disable(netdev);
-+err_out_disable_wq:
-+	if (vf_mac_added) {
-+		ret = enic_vf_station_addr_del(enic);
-+		if (ret) {
-+			netdev_warn(netdev,
-+				    "Failed to remove VF station address during open rollback: %d\n",
-+				    ret);
-+		}
-+	}
- 	if (!enic_is_dynamic(enic) && !enic_is_sriov_vf(enic))
- 		enic_dev_del_station_addr(enic);
- 	for (i = 0; i < enic->wq_count; i++) {
-@@ -1929,7 +2539,7 @@ static int enic_open(struct net_device *netdev)
- }
- 
- /* rtnl lock is held, process context */
--static int __enic_stop(struct net_device *netdev)
-+static int __enic_stop(struct net_device *netdev, bool remove_vf_station)
- {
- 	struct enic *enic = netdev_priv(netdev);
- 	unsigned int i;
-@@ -1964,6 +2574,15 @@ static int __enic_stop(struct net_device *netdev)
- 		for (i = 0; i < enic->wq_count; i++)
- 			napi_disable(&enic->napi[enic_cq_wq(enic, i)]);
- 	netif_tx_disable(netdev);
-+	if (remove_vf_station && enic_is_sriov_vf_v2(enic) &&
-+	    netif_device_present(netdev) && READ_ONCE(enic->vf_registered)) {
-+		err = enic_vf_station_addr_del(enic);
-+		if (err) {
-+			netdev_warn(netdev,
-+				    "Failed to remove VF station address: %d\n",
-+				    err);
-+		}
-+	}
- 
- 	/* Detach IRQ callbacks even if a later queue disable fails. */
- 	enic_unset_affinity_hint(enic);
-@@ -2011,7 +2630,7 @@ static int __enic_stop(struct net_device *netdev)
- 
- static int enic_stop(struct net_device *netdev)
- {
--	return __enic_stop(netdev);
-+	return __enic_stop(netdev, true);
- }
- 
- static int _enic_change_mtu(struct net_device *netdev, int new_mtu)
-@@ -2408,6 +3027,27 @@ static bool enic_control_dma_unresolved(struct enic *enic)
- 	       READ_ONCE(enic->sriov_stats_dma_unresolved);
- }
- 
-+static int enic_vf_unregister_and_close(struct enic *enic)
-+{
-+	int err;
-+
-+	ASSERT_RTNL();
-+
-+	/* Keep the reply queue live until UNREGISTER returns. */
-+	if (READ_ONCE(enic->admin_chan_state) == ENIC_ADMIN_CHAN_LIVE &&
-+	    !READ_ONCE(enic->mbox_tx_poisoned)) {
-+		err = enic_mbox_vf_unregister(enic);
-+		if (err)
-+			netdev_warn(enic->netdev,
-+				    "Failed to unregister VF from PF: %d\n", err);
-+	}
-+
-+	err = enic_admin_channel_close(enic);
-+	WRITE_ONCE(enic->vf_registered, false);
-+
-+	return err;
-+}
-+
- /* Rebuild the admin channel and VF registration before VF datapath open.
-  * The PF calls this after datapath open to replay its current link state.
-  * Return an error if the channel or the VF handshake fails.
-@@ -2473,8 +3113,19 @@ static int enic_admin_chan_reopen(struct enic *enic)
- 			return close_err ?: err;
- 		}
- 		enic_reset_addr_lists(enic);
--		/* The handshake establishes a new protocol generation.
--		 * Keep RX gated until the final open check.
-+		enic->vf_station_addr_valid = false;
-+		err = enic_vf_admin_mac_refresh(enic);
-+		if (err) {
-+			int close_err;
-+
++		if (close_err && enic_admin_channel_is_quarantined(enic))
 +			netdev_err(enic->netdev,
-+				   "Failed to refresh VF admin MAC after reset: %d\n",
-+				   err);
-+			close_err = enic_vf_unregister_and_close(enic);
-+			return close_err ?: err;
-+		}
-+		/* Establish a new protocol generation after refreshing the MAC
-+		 * policy. RX stays gated until the final open check.
- 		 */
- 		spin_lock_bh(&enic->mbox_state_lock);
- 		if (enic->vf_mbox_fault_generation != recovery_generation ||
-@@ -2489,10 +3140,10 @@ static int enic_admin_chan_reopen(struct enic *enic)
- 
- 			netdev_warn(enic->netdev,
- 				    "MBOX state changed during VF re-registration\n");
--			close_err = enic_admin_channel_close(enic);
--			WRITE_ONCE(enic->vf_registered, false);
-+			close_err = enic_vf_unregister_and_close(enic);
- 			return close_err ?: err;
- 		}
-+		enic_vf_admin_mac_rearm(enic);
- 	} else {
- 		/* The link came back up during enic_open() above while MBOX
- 		 * sends were still disabled (channel not yet reopened), so that
-@@ -2592,7 +3243,7 @@ static void enic_reset(struct work_struct *work)
++				   "Admin queue did not stop: %d\n", close_err);
++		else if (close_err)
++			netdev_warn(enic->netdev,
++				    "Admin QP disable returned: %d\n",
++				    close_err);
+ 		/* Channel close has drained registration replies. */
+ 		if (enic_is_sriov_vf_v2(enic))
  			WRITE_ONCE(enic->vf_registered, false);
  	}
- 	if (READ_ONCE(enic->datapath_open))
--		stop_err = __enic_stop(enic->netdev);
-+		stop_err = __enic_stop(enic->netdev, false);
+-	if (enic_admin_channel_is_quarantined(enic)) {
+-		/* Core close excludes netpoll and clears __LINK_STATE_START first. */
+-		dev_close(enic->netdev);
+-		goto reset_out;
+-	}
++	if (READ_ONCE(enic->datapath_open))
++		stop_err = __enic_stop(enic->netdev);
  
- 	if (enic_is_sriov_vf_v2(enic))
- 		enic_mbox_vf_link_state_reset(enic);
-@@ -2639,9 +3290,8 @@ static void enic_reset(struct work_struct *work)
- 	err = enic_open(enic->netdev);
- 	if (err) {
- 		if (enic_is_sriov_vf_v2(enic) && enic_has_admin_chan(enic)) {
--			int close_err = enic_admin_channel_close(enic);
-+			int close_err = enic_vf_unregister_and_close(enic);
- 
--			WRITE_ONCE(enic->vf_registered, false);
- 			if (close_err)
- 				netdev_warn(enic->netdev,
- 					    "Admin close after datapath reopen failure returned: %d\n",
-@@ -2728,7 +3378,7 @@ static void enic_hang_reset(struct enic *enic, bool mailbox_recovery)
- 			WRITE_ONCE(enic->vf_registered, false);
- 	}
- 	if (READ_ONCE(enic->datapath_open))
--		stop_err = __enic_stop(enic->netdev);
-+		stop_err = __enic_stop(enic->netdev, false);
+-	stop_err = enic_stop(enic->netdev);
  	if (enic_is_sriov_vf_v2(enic))
  		enic_mbox_vf_link_state_reset(enic);
  	if (stop_err || enic_control_dma_unresolved(enic)) {
-@@ -2773,9 +3423,8 @@ static void enic_hang_reset(struct enic *enic, bool mailbox_recovery)
++		err = stop_err ?: -EBUSY;
+ 		netdev_err(enic->netdev,
+ 			   "Recovery blocked after close (datapath stop %d)\n",
+ 			   stop_err);
+@@ -2424,6 +2609,17 @@ static void enic_reset(struct work_struct *work)
+ 		enic_detach_after_recovery_failure(enic);
+ 		goto reset_out;
+ 	}
++	/* Recreate the V2 VF LIF before restoring queue resources. */
++	if (enic_is_sriov_vf_v2(enic)) {
++		err = enic_vnic_dev_init(enic);
++		if (err) {
++			netdev_err(enic->netdev,
++				   "vNIC init after soft reset failed: %d\n",
++				   err);
++			enic_detach_after_recovery_failure(enic);
++			goto reset_out;
++		}
++	}
+ 
+ 	enic_reset_addr_lists(enic);
+ 	enic_init_vnic_resources(enic);
+@@ -2431,23 +2627,44 @@ static void enic_reset(struct work_struct *work)
+ 	enic_dev_set_ig_vlan_rewrite_mode(enic);
+ 	enic_ext_cq(enic);
+ 
++	/* A V2 VF registers with the PF before reopening its datapath.
++	 * A V2 PF rebuilds its admin channel after datapath open.
++	 */
++	if (enic_is_sriov_vf_v2(enic)) {
++		err = enic_admin_chan_reopen(enic);
++		if (err)
++			goto reset_out;
++	}
++
  	err = enic_open(enic->netdev);
  	if (err) {
- 		if (enic_is_sriov_vf_v2(enic) && enic_has_admin_chan(enic)) {
--			int close_err = enic_admin_channel_close(enic);
-+			int close_err = enic_vf_unregister_and_close(enic);
- 
--			WRITE_ONCE(enic->vf_registered, false);
- 			if (close_err)
- 				netdev_warn(enic->netdev,
- 					    "Admin close after datapath reopen failure returned: %d\n",
-@@ -3674,6 +4323,9 @@ static int enic_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	 * cancel_work_sync()) would otherwise act on an uninitialised work.
- 	 */
- 	INIT_WORK(&enic->link_notify_work, enic_link_notify_work_handler);
-+	spin_lock_init(&enic->vf_admin_mac_lock);
-+	INIT_DELAYED_WORK(&enic->vf_admin_mac_work,
-+			  enic_vf_admin_mac_work);
- 
- 	/* V2 VF: open admin channel and register with PF.
- 	 * Must happen before register_netdev so the VF is fully
-@@ -3705,6 +4357,12 @@ static int enic_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 		}
- 		dev_info(dev, "V2 VF registered, VF index %u\n",
- 			 READ_ONCE(enic->vf_id));
-+		err = enic_vf_admin_mac_refresh(enic);
-+		if (err) {
-+			dev_err(dev,
-+				"MBOX VF admin MAC refresh failed: %d\n", err);
-+			goto err_out_admin_close;
++		if (enic_is_sriov_vf_v2(enic) && enic_has_admin_chan(enic)) {
++			int close_err = enic_admin_channel_close(enic);
++
++			WRITE_ONCE(enic->vf_registered, false);
++			if (close_err)
++				netdev_warn(enic->netdev,
++					    "Admin close after datapath reopen failure returned: %d\n",
++					    close_err);
 +		}
+ 		netdev_err(enic->netdev,
+ 			   "Failed to reopen datapath after reset: %d\n", err);
+ 		goto reset_out;
  	}
  
- 	netif_set_real_num_tx_queues(netdev, enic->wq_count);
-@@ -3831,6 +4489,8 @@ static int enic_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 		dev_err(dev, "Cannot register net device, aborting\n");
- 		goto err_out_admin_close;
+-	/* Re-establish the admin/MBOX channel after the data path is back up.
+-	 * It was fully torn down by enic_admin_channel_close() above;
+-	 * enic_admin_chan_reopen() reopens it and, for a PF re-pushes link
+-	 * state, or for a VF re-runs the probe-time PF handshake.
++	/* A PF reopens its admin channel after the datapath and re-pushes link
++	 * state.  The VF handshake, which open depends on, completed above.
+ 	 */
+-	if (enic_has_admin_chan(enic))
+-		enic_admin_chan_reopen(enic);
+-	if (enic_is_sriov_vf_v2(enic) &&
+-	    enic_admin_channel_is_quarantined(enic))
+-		dev_close(enic->netdev);
++	if (enic_has_admin_chan(enic) && !enic_is_sriov_vf_v2(enic)) {
++		int admin_err = enic_admin_chan_reopen(enic);
++
++		if (admin_err)
++			netdev_err(enic->netdev,
++				   "Failed to reopen PF admin channel after reset: %d\n",
++				   admin_err);
++		if (!err)
++			err = admin_err;
++	}
+ 
+ reset_out:
+ 	/* Allow infiniband to fiddle with the device again */
+@@ -2456,55 +2673,76 @@ static void enic_reset(struct work_struct *work)
+ 	call_netdevice_notifiers(NETDEV_REBOOT, enic->netdev);
+ 
+ unlock:
++	if (recovery_owned)
++		restart = enic_vf_mbox_recovery_finish(enic,
++						       !err &&
++						       !enic_control_dma_unresolved(enic));
+ 	rtnl_unlock();
++	if (restart)
++		schedule_work(&enic->vf_mbox_recovery_work);
+ }
+ 
+-static void enic_tx_hang_reset(struct work_struct *work)
++static void enic_hang_reset(struct enic *enic, bool mailbox_recovery)
+ {
+-	struct enic *enic = container_of(work, struct enic, tx_hang_reset);
++	bool recovery_owned = false;
++	bool restart = false;
+ 	bool needs_init;
+-	int stop_err;
+-	int err;
++	int stop_err = 0;
++	int err = 0;
+ 
+ 	rtnl_lock();
+-
+ 	if (!netif_running(enic->netdev) ||
+ 	    !netif_device_present(enic->netdev))
+ 		goto unlock;
++	if (enic_is_sriov_vf_v2(enic)) {
++		recovery_owned = enic_vf_mbox_recovery_begin(enic,
++							     mailbox_recovery);
++		if (!recovery_owned)
++			goto unlock;
++	}
+ 
+-	/* Stop any activity from infiniband */
++	/* Stop any activity from infiniband. */
+ 	enic_set_api_busy(enic, true);
+ 
+-	/* Close the V2 admin/MBOX channel before the hang reset. Release its
+-	 * DMA resources only after both queues report stopped; otherwise
+-	 * quarantine the channel and abandon the reset.
++	/* Report an actual Tx hang before stopping and cleaning its queue. Mailbox
++	 * recovery reuses the VF-allowed hang-reset pair but must not report a
++	 * spurious Tx hang. As in the soft-reset path, skip DEL_MAC because reset
++	 * and fresh registration are the cleanup boundary. Release admin DMA only
++	 * after both queues report stopped; otherwise quarantine the channel and
++	 * abandon the reset.
+ 	 */
++	if (!mailbox_recovery)
++		enic_dev_hang_notify(enic);
+ 	if (enic_has_admin_chan(enic)) {
+-		enic_admin_channel_close(enic);
++		int close_err = enic_admin_channel_close(enic);
++
++		if (close_err && enic_admin_channel_is_quarantined(enic))
++			netdev_err(enic->netdev,
++				   "Admin queue did not stop: %d\n", close_err);
++		else if (close_err)
++			netdev_warn(enic->netdev,
++				    "Admin QP disable returned: %d\n",
++				    close_err);
+ 		/* Channel close has drained registration replies. */
+ 		if (enic_is_sriov_vf_v2(enic))
+ 			WRITE_ONCE(enic->vf_registered, false);
  	}
-+	if (enic_is_sriov_vf_v2(enic))
-+		enic_vf_admin_mac_rearm(enic);
+-	if (enic_admin_channel_is_quarantined(enic)) {
+-		dev_close(enic->netdev);
+-		goto reset_out;
+-	}
+-
+-	enic_dev_hang_notify(enic);
+-	stop_err = enic_stop(enic->netdev);
++	if (READ_ONCE(enic->datapath_open))
++		stop_err = __enic_stop(enic->netdev);
+ 	if (enic_is_sriov_vf_v2(enic))
+ 		enic_mbox_vf_link_state_reset(enic);
+ 	if (stop_err || enic_control_dma_unresolved(enic)) {
++		err = stop_err ?: -EBUSY;
+ 		netdev_err(enic->netdev,
+ 			   "Recovery blocked after close (datapath stop %d)\n",
+ 			   stop_err);
+-		goto reset_out;
++		goto hang_reset_out;
+ 	}
  
- 	return 0;
+ 	err = enic_dev_hang_reset(enic, &needs_init);
+ 	if (err) {
+ 		enic_detach_after_recovery_failure(enic);
+-		goto reset_out;
++		goto hang_reset_out;
+ 	}
+ 	/* Native HANG_RESET preserves firmware's desired admin state and the
+ 	 * firmware reinitializes it.  Only the legacy SOFT_RESET fallback sets
+@@ -2517,42 +2755,80 @@ static void enic_tx_hang_reset(struct work_struct *work)
+ 				   "vNIC init after hang reset failed: %d\n",
+ 				   err);
+ 			enic_detach_after_recovery_failure(enic);
+-			goto reset_out;
++			goto hang_reset_out;
+ 		}
+ 	}
+-
+ 	enic_reset_addr_lists(enic);
+ 	enic_init_vnic_resources(enic);
+ 	enic_set_rss_nic_cfg(enic);
+ 	enic_dev_set_ig_vlan_rewrite_mode(enic);
+ 	enic_ext_cq(enic);
  
-@@ -3899,11 +4559,15 @@ static void enic_remove(struct pci_dev *pdev)
++	if (enic_is_sriov_vf_v2(enic)) {
++		err = enic_admin_chan_reopen(enic);
++		if (err)
++			goto hang_reset_out;
++	}
++
+ 	err = enic_open(enic->netdev);
+ 	if (err) {
++		if (enic_is_sriov_vf_v2(enic) && enic_has_admin_chan(enic)) {
++			int close_err = enic_admin_channel_close(enic);
++
++			WRITE_ONCE(enic->vf_registered, false);
++			if (close_err)
++				netdev_warn(enic->netdev,
++					    "Admin close after datapath reopen failure returned: %d\n",
++					    close_err);
++		}
+ 		netdev_err(enic->netdev,
+ 			   "Failed to reopen datapath after hang reset: %d\n", err);
+-		goto reset_out;
++		goto hang_reset_out;
+ 	}
+ 
+-	/* Re-establish the admin/MBOX channel after the data path is back up.
+-	 * It was fully torn down by enic_admin_channel_close() above;
+-	 * enic_admin_chan_reopen() reopens it and, for a PF re-pushes link
+-	 * state, or for a VF re-runs the probe-time PF handshake.
++	/* A PF reopens its admin channel after the datapath and re-pushes link
++	 * state.  The VF handshake, which open depends on, completed above.
+ 	 */
+-	if (enic_has_admin_chan(enic))
+-		enic_admin_chan_reopen(enic);
+-	if (enic_is_sriov_vf_v2(enic) &&
+-	    enic_admin_channel_is_quarantined(enic))
+-		dev_close(enic->netdev);
++	if (enic_has_admin_chan(enic) && !enic_is_sriov_vf_v2(enic)) {
++		int admin_err = enic_admin_chan_reopen(enic);
+ 
+-reset_out:
++		if (admin_err)
++			netdev_err(enic->netdev,
++				   "Failed to reopen PF admin channel after hang reset: %d\n",
++				   admin_err);
++		if (!err)
++			err = admin_err;
++	}
++
++hang_reset_out:
+ 	/* Allow infiniband to fiddle with the device again */
+ 	enic_set_api_busy(enic, false);
+ 
+ 	call_netdevice_notifiers(NETDEV_REBOOT, enic->netdev);
+ 
+ unlock:
++	if (recovery_owned)
++		restart = enic_vf_mbox_recovery_finish(enic,
++						       !err &&
++						       !enic_control_dma_unresolved(enic));
+ 	rtnl_unlock();
++	if (restart)
++		schedule_work(&enic->vf_mbox_recovery_work);
++}
++
++static void enic_tx_hang_reset(struct work_struct *work)
++{
++	struct enic *enic = container_of(work, struct enic, tx_hang_reset);
++
++	enic_hang_reset(enic, false);
++}
++
++static void enic_vf_mbox_recovery_work(struct work_struct *work)
++{
++	struct enic *enic = container_of(work, struct enic,
++					vf_mbox_recovery_work);
++
++	enic_hang_reset(enic, true);
+ }
+ 
+ static int enic_set_intr_mode(struct enic *enic)
+@@ -3442,6 +3718,7 @@ static int enic_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	enic_rfs_flw_tbl_init(enic);
+ 	INIT_WORK(&enic->reset, enic_reset);
+ 	INIT_WORK(&enic->tx_hang_reset, enic_tx_hang_reset);
++	INIT_WORK(&enic->vf_mbox_recovery_work, enic_vf_mbox_recovery_work);
+ 	INIT_WORK(&enic->change_mtu_work, enic_change_mtu_work);
+ 
+ 	for (i = 0; i < enic->wq_count; i++)
+@@ -3618,6 +3895,7 @@ static void enic_remove(struct pci_dev *pdev)
+ 
+ 		disable_work_sync(&enic->reset);
+ 		disable_work_sync(&enic->tx_hang_reset);
++		disable_work_sync(&enic->vf_mbox_recovery_work);
  		disable_work_sync(&enic->change_mtu_work);
  		rtnl_lock();
  		netif_device_detach(netdev);
-+		if (enic_is_sriov_vf_v2(enic))
-+			enic_vf_admin_mac_quiesce(enic);
- 		rtnl_unlock();
- 
- 		/* Close the admin channel and unregister from the PF before
- 		 * unregister_netdev() to prevent a late PF notification from
--		 * touching a netdev that is being torn down.
-+		 * touching a netdev that is being torn down. VF_UNREGISTER is the
-+		 * protocol teardown operation: the PF removes all VF-requested
-+		 * configuration, including the station address, before replying.
- 		 */
- 		if (enic_is_sriov_vf_v2(enic)) {
- 			if (READ_ONCE(enic->vf_registered)) {
-@@ -3924,6 +4588,8 @@ static void enic_remove(struct pci_dev *pdev)
- 		 * enic_link_check() scheduled it just as SR-IOV was disabled.
- 		 */
- 		cancel_work_sync(&enic->link_notify_work);
-+		if (enic_is_sriov_vf_v2(enic))
-+			enic_vf_admin_mac_purge(enic);
- #ifdef CONFIG_PCI_IOV
- 		if (enic_sriov_enabled(enic)) {
- 			if (enic->vf_type == ENIC_VF_TYPE_V2)
 diff --git a/drivers/net/ethernet/cisco/enic/enic_mbox.c b/drivers/net/ethernet/cisco/enic/enic_mbox.c
-index 117f8798f988..7408c56d1e28 100644
+index d1b6f13c8002..3579d2980a24 100644
 --- a/drivers/net/ethernet/cisco/enic/enic_mbox.c
 +++ b/drivers/net/ethernet/cisco/enic/enic_mbox.c
-@@ -38,6 +38,28 @@ static void enic_mbox_fill_hdr(struct enic *enic, struct enic_mbox_hdr *hdr,
- 	hdr->msg_num = cpu_to_le64(msg_num);
+@@ -18,6 +18,8 @@
+ #define ENIC_MBOX_POLL_TIMEOUT_US	5000000
+ #define ENIC_MBOX_POLL_INTERVAL_US	100
+ 
++static void enic_mbox_vf_kick_recovery(struct enic *enic);
++
+ static void enic_mbox_fill_hdr(struct enic *enic, struct enic_mbox_hdr *hdr,
+ 			       u8 msg_type,
+ 			       u16 dst_vnic_id, u16 msg_len, u64 msg_num)
+@@ -43,6 +45,7 @@ static int enic_mbox_send_msg_id(struct enic *enic, u8 msg_type,
+ 	size_t total_len = sizeof(struct enic_mbox_hdr) + payload_len;
+ 	struct vnic_wq *wq = &enic->admin_wq;
+ 	struct wq_enet_desc *desc;
++	bool vf_timeout_recovery = false;
+ 	bool reply_expected = false;
+ 	unsigned long timeout;
+ 	dma_addr_t dma_addr;
+@@ -157,7 +160,20 @@ static int enic_mbox_send_msg_id(struct enic *enic, u8 msg_type,
+ 		 * or free the buffer: the device may still DMA from dma_addr.
+ 		 * Mark the channel unusable so no further sends are attempted.
+ 		 */
++		spin_lock_bh(&enic->mbox_state_lock);
+ 		WRITE_ONCE(enic->mbox_send_disabled, true);
++		WRITE_ONCE(enic->mbox_tx_poisoned, true);
++		if (enic_is_sriov_vf_v2(enic)) {
++			/* The request may have changed PF receive policy even though
++			 * local descriptor ownership is still uncertain. Fail the VF
++			 * closed and do not turn this into an ordinary protocol
++			 * reconnect; the admin-channel lifecycle owns final reclamation.
++			 */
++			WRITE_ONCE(enic->vf_rx_quarantined, true);
++			enic->vf_mbox_fault_generation++;
++			vf_timeout_recovery = true;
++		}
++		spin_unlock_bh(&enic->mbox_state_lock);
+ 	}
+ 
+ 	netdev_dbg(enic->netdev,
+@@ -174,6 +190,8 @@ static int enic_mbox_send_msg_id(struct enic *enic, u8 msg_type,
+ 		spin_unlock_bh(&enic->mbox_state_lock);
+ 	}
+ 	mutex_unlock(&enic->mbox_lock);
++	if (vf_timeout_recovery)
++		enic_mbox_vf_kick_recovery(enic);
+ 	return err;
  }
  
-+static bool enic_mbox_send_allowed(struct enic *enic, u8 msg_type)
+@@ -192,6 +210,105 @@ static int enic_mbox_send_reply(struct enic *enic, u8 msg_type,
+ 				     payload_len, msg_num, true, 0);
+ }
+ 
++struct enic_mbox_vf_ack {
++	struct list_head list;
++	u64 msg_num;
++	u16 ret_major;
++	u8 msg_type;
++};
++
++static void enic_mbox_vf_ack_work(struct work_struct *work)
 +{
-+	bool allowed;
++	struct enic *enic = container_of(work, struct enic, vf_ack_work);
++	struct enic_mbox_vf_ack *pending;
 +
-+	if (!enic->has_admin_channel)
-+		return false;
-+	if (!READ_ONCE(enic->mbox_send_disabled))
-+		return true;
-+	if (msg_type != ENIC_MBOX_VF_UNREGISTER_REQUEST)
-+		return false;
++	for (;;) {
++		struct enic_mbox_generic_reply ack = {};
++		u8 msg_type;
++		int err;
 +
-+	/* The teardown caller keeps admin RX live until UNREGISTER returns. */
++		spin_lock_bh(&enic->vf_ack_lock);
++		if (list_empty(&enic->vf_ack_list)) {
++			spin_unlock_bh(&enic->vf_ack_lock);
++			break;
++		}
++		pending = list_first_entry(&enic->vf_ack_list,
++					   struct enic_mbox_vf_ack, list);
++		list_del(&pending->list);
++		enic->vf_ack_count--;
++		spin_unlock_bh(&enic->vf_ack_lock);
++
++		if (READ_ONCE(enic->mbox_send_disabled)) {
++			kfree(pending);
++			continue;
++		}
++
++		msg_type = pending->msg_type;
++		ack.ret_major = cpu_to_le16(pending->ret_major);
++		err = enic_mbox_send_reply(enic, msg_type, ENIC_MBOX_DST_PF,
++					   &ack, sizeof(ack), pending->msg_num);
++		kfree(pending);
++		if (err && net_ratelimit())
++			netdev_warn(enic->netdev,
++				    "MBOX: failed to send ACK type %u: %d\n",
++				    msg_type, err);
++	}
++}
++
++static void enic_mbox_vf_queue_ack(struct enic *enic, u8 msg_type,
++				   u64 msg_num, u16 ret_major)
++{
++	struct enic_mbox_vf_ack *pending;
++
++	if (READ_ONCE(enic->mbox_send_disabled))
++		return;
++	pending = kmalloc_obj(*pending, GFP_ATOMIC);
++	if (!pending) {
++		if (net_ratelimit())
++			netdev_warn(enic->netdev,
++				    "MBOX: dropping ACK type %u: no memory\n",
++				    msg_type);
++		return;
++	}
++	pending->msg_num = msg_num;
++	pending->ret_major = ret_major;
++	pending->msg_type = msg_type;
++
++	spin_lock_bh(&enic->vf_ack_lock);
++	if (READ_ONCE(enic->mbox_send_disabled) ||
++	    enic->vf_ack_count >= ENIC_ADMIN_DESC_COUNT) {
++		spin_unlock_bh(&enic->vf_ack_lock);
++		kfree(pending);
++		if (net_ratelimit())
++			netdev_warn(enic->netdev,
++				    "MBOX: dropping ACK type %u: queue unavailable\n",
++				    msg_type);
++		return;
++	}
++	list_add_tail(&pending->list, &enic->vf_ack_list);
++	enic->vf_ack_count++;
++	spin_unlock_bh(&enic->vf_ack_lock);
++	schedule_work(&enic->vf_ack_work);
++}
++
++void enic_mbox_vf_ack_cancel(struct enic *enic)
++{
++	struct enic_mbox_vf_ack *pending, *tmp;
++	LIST_HEAD(discard);
++
++	if (!enic->mbox_initialized)
++		return;
++	cancel_work_sync(&enic->vf_ack_work);
++	spin_lock_bh(&enic->vf_ack_lock);
++	list_splice_init(&enic->vf_ack_list, &discard);
++	enic->vf_ack_count = 0;
++	spin_unlock_bh(&enic->vf_ack_lock);
++	list_for_each_entry_safe(pending, tmp, &discard, list) {
++		list_del(&pending->list);
++		kfree(pending);
++	}
++}
++
+ static int enic_mbox_vf_send_request(struct enic *enic, u8 request_type,
+ 				     u8 expected_reply, void *payload,
+ 				     u16 payload_len)
+@@ -201,6 +318,34 @@ static int enic_mbox_vf_send_request(struct enic *enic, u8 request_type,
+ 				     expected_reply);
+ }
+ 
++static void enic_mbox_vf_mark_reconnect_locked(struct enic *enic,
++					       bool registration_lost)
++{
++	lockdep_assert_held(&enic->mbox_state_lock);
++
++	if (registration_lost)
++		WRITE_ONCE(enic->vf_registered, false);
++	enic->vf_mbox_fault_generation++;
++	WRITE_ONCE(enic->vf_mbox_reconnect_required, true);
++	WRITE_ONCE(enic->mbox_send_disabled, true);
++	WRITE_ONCE(enic->vf_rx_quarantined, true);
++}
++
++static void enic_mbox_vf_kick_recovery(struct enic *enic)
++{
++	bool schedule = false;
++
++	enic_mbox_vf_link_state_set_running(enic, false);
++
 +	spin_lock_bh(&enic->mbox_state_lock);
-+	allowed = READ_ONCE(enic->vf_mbox_reconnect_required) &&
-+		  READ_ONCE(enic->vf_registered) &&
-+		  READ_ONCE(enic->admin_chan_state) == ENIC_ADMIN_CHAN_LIVE &&
-+		  !READ_ONCE(enic->mbox_tx_poisoned);
++	if (!enic->vf_mbox_recovery_active && netif_running(enic->netdev))
++		schedule = true;
 +	spin_unlock_bh(&enic->mbox_state_lock);
 +
-+	return allowed;
++	if (schedule)
++		schedule_work(&enic->vf_mbox_recovery_work);
 +}
 +
- static int enic_mbox_send_msg_id(struct enic *enic, u8 msg_type,
- 				 u16 dst_vnic_id, void *payload,
- 				 u16 payload_len, u64 msg_num, bool reuse_msg_num,
-@@ -66,7 +88,7 @@ static int enic_mbox_send_msg_id(struct enic *enic, u8 msg_type,
- 	 */
- 	mutex_lock(&enic->mbox_lock);
- 
--	if (!enic->has_admin_channel || READ_ONCE(enic->mbox_send_disabled)) {
-+	if (!enic_mbox_send_allowed(enic, msg_type)) {
- 		err = -ENODEV;
- 		goto unlock;
- 	}
-@@ -886,6 +908,25 @@ static void enic_mbox_vf_handle_link_state(struct enic *enic, void *payload,
- 			       ret_major);
- }
- 
-+static void enic_mbox_vf_handle_admin_mac(struct enic *enic, void *payload,
-+					  u64 msg_num)
-+{
-+	struct enic_mbox_pf_set_admin_mac_notif_msg *notif = payload;
-+	u16 ret_major = 0;
-+
-+	if (is_multicast_ether_addr(notif->mac_addr)) {
-+		netdev_warn(enic->netdev,
-+			    "MBOX: rejecting multicast admin MAC %pM\n",
-+			    notif->mac_addr);
-+		ret_major = ENIC_MBOX_ERR_GENERIC;
-+	} else {
-+		enic_vf_admin_mac_notify(enic, notif->mac_addr);
-+	}
-+
-+	enic_mbox_vf_queue_ack(enic, ENIC_MBOX_PF_SET_ADMIN_MAC_ACK,
-+			       msg_num, ret_major);
-+}
-+
- void enic_mbox_vf_link_state_reset(struct enic *enic)
+ static int enic_mbox_wait_reply(struct enic *enic, unsigned long timeout_ms)
  {
+ 	unsigned long left;
+@@ -211,9 +356,9 @@ static int enic_mbox_wait_reply(struct enic *enic, unsigned long timeout_ms)
+ 	if (left)
+ 		return 0;
+ 
+-	/* Invalidate a request that the handler has not already accepted.  A
+-	 * delayed reply cannot match a later request because message numbers are
+-	 * monotonic across channel reopen.
++	/* Invalidate a request that the handler has not already accepted. Whether
++	 * losing the reply invalidates the current protocol generation is an
++	 * operation-specific decision made by the caller.
+ 	 */
+ 	spin_lock_bh(&enic->mbox_state_lock);
+ 	if (enic->mbox_expected_reply) {
+@@ -476,9 +621,8 @@ static void enic_mbox_vf_handle_link_state(struct enic *enic, void *payload,
+ 					   u64 msg_num)
+ {
+ 	struct enic_mbox_pf_link_state_notif_msg *notif = payload;
+-	struct enic_mbox_pf_link_state_ack_msg ack = {};
+ 	u32 link_state = le32_to_cpu(notif->link_state);
+-	int err;
++	u16 ret_major = 0;
+ 
  	spin_lock_bh(&enic->vf_link_state_lock);
-@@ -1010,6 +1051,17 @@ static void enic_mbox_vf_process_msg(struct enic *enic,
- 		enic_mbox_vf_handle_link_state(enic, payload, msg_num);
+ 	switch (link_state) {
+@@ -499,16 +643,16 @@ static void enic_mbox_vf_handle_link_state(struct enic *enic, void *payload,
+ 	default:
+ 		netdev_warn(enic->netdev, "MBOX: unknown link state %u\n",
+ 			    link_state);
+-		ack.ack.ret_major = cpu_to_le16(ENIC_MBOX_ERR_GENERIC);
++		ret_major = ENIC_MBOX_ERR_GENERIC;
  		break;
  	}
-+	case ENIC_MBOX_PF_SET_ADMIN_MAC_NOTIF: {
-+		size_t exp = sizeof(struct enic_mbox_pf_set_admin_mac_notif_msg);
+ 	spin_unlock_bh(&enic->vf_link_state_lock);
+ 
+-	err = enic_mbox_send_reply(enic, ENIC_MBOX_PF_LINK_STATE_ACK,
+-				   ENIC_MBOX_DST_PF, &ack, sizeof(ack), msg_num);
+-	if (err && net_ratelimit())
+-		netdev_warn(enic->netdev,
+-			    "MBOX: failed to send link state ACK: %d\n", err);
++	/* Notification dispatch must not wait behind a synchronous request send:
++	 * its matching reply may be queued behind this notification.
++	 */
++	enic_mbox_vf_queue_ack(enic, ENIC_MBOX_PF_LINK_STATE_ACK, msg_num,
++			       ret_major);
+ }
+ 
+ void enic_mbox_vf_link_state_reset(struct enic *enic)
+@@ -533,6 +677,17 @@ void enic_mbox_vf_link_state_set_running(struct enic *enic, bool running)
+ 	spin_unlock_bh(&enic->vf_link_state_lock);
+ }
+ 
++void enic_mbox_vf_require_reconnect(struct enic *enic)
++{
++	/* A fresh REGISTER transaction lets the PF discard any VF-requested
++	 * configuration whose final state became uncertain.
++	 */
++	spin_lock_bh(&enic->mbox_state_lock);
++	enic_mbox_vf_mark_reconnect_locked(enic, false);
++	spin_unlock_bh(&enic->mbox_state_lock);
++	enic_mbox_vf_kick_recovery(enic);
++}
 +
-+		if (!enic_mbox_vf_payload_ok(enic, hdr->msg_type,
-+					     payload_len, exp)) {
-+			enic_mbox_vf_malformed_msg(enic, hdr->msg_type, msg_num);
-+			return;
-+		}
-+		enic_mbox_vf_handle_admin_mac(enic, payload, msg_num);
-+		break;
-+	}
- 	case ENIC_MBOX_VF_ADD_DEL_MAC_REPLY:
- 		enic_mbox_vf_handle_add_del_mac_reply(enic, payload,
- 						      payload_len, msg_num);
+ static bool enic_mbox_vf_payload_ok(struct enic *enic, u8 msg_type,
+ 				    u16 payload_len, size_t min_len)
+ {
+@@ -608,6 +763,8 @@ static void enic_mbox_recv_handler(struct enic *enic, void *buf,
+ 			netdev_warn(enic->netdev,
+ 				    "MBOX: truncated message (len %u < %zu)\n",
+ 				    len, sizeof(*hdr));
++		if (!enic->vf_state)
++			enic_mbox_vf_require_reconnect(enic);
+ 		return;
+ 	}
+ 
+@@ -764,7 +921,12 @@ void enic_mbox_init(struct enic *enic)
+ 		mutex_init(&enic->vf_mbox_request_lock);
+ 		init_completion(&enic->mbox_comp);
+ 		spin_lock_init(&enic->mbox_state_lock);
++		spin_lock_init(&enic->vf_ack_lock);
++		INIT_LIST_HEAD(&enic->vf_ack_list);
++		INIT_WORK(&enic->vf_ack_work, enic_mbox_vf_ack_work);
+ 		enic->mbox_msg_num = 0;
++		if (enic_is_sriov_vf_v2(enic))
++			WRITE_ONCE(enic->vf_rx_quarantined, true);
+ 		enic->mbox_initialized = true;
+ 	} else {
+ 		reinit_completion(&enic->mbox_comp);
 diff --git a/drivers/net/ethernet/cisco/enic/enic_mbox.h b/drivers/net/ethernet/cisco/enic/enic_mbox.h
-index 5eca3a25671e..6c57df746b71 100644
+index 60409bad2f28..37bc41a900f4 100644
 --- a/drivers/net/ethernet/cisco/enic/enic_mbox.h
 +++ b/drivers/net/ethernet/cisco/enic/enic_mbox.h
-@@ -91,6 +91,11 @@ struct enic_mbox_pf_link_state_ack_msg {
- };
+@@ -90,6 +90,8 @@ int enic_mbox_send_msg(struct enic *enic, u8 msg_type, u16 dst_vnic_id,
+ int enic_mbox_send_link_state(struct enic *enic, u16 vf_id, u32 link_state);
+ void enic_mbox_vf_link_state_reset(struct enic *enic);
+ void enic_mbox_vf_link_state_set_running(struct enic *enic, bool running);
++void enic_mbox_vf_ack_cancel(struct enic *enic);
++void enic_mbox_vf_require_reconnect(struct enic *enic);
+ int enic_mbox_vf_capability_check(struct enic *enic);
+ int enic_mbox_vf_register(struct enic *enic);
+ int enic_mbox_vf_unregister(struct enic *enic);
+diff --git a/drivers/net/ethernet/cisco/enic/enic_rq.c b/drivers/net/ethernet/cisco/enic/enic_rq.c
+index ccbf5c9a21d0..80fe7e819c37 100644
+--- a/drivers/net/ethernet/cisco/enic/enic_rq.c
++++ b/drivers/net/ethernet/cisco/enic/enic_rq.c
+@@ -330,8 +330,6 @@ static void enic_rq_indicate_buf(struct enic *enic, struct vnic_rq *rq,
+ 	u16 bytes_written, vlan_tci, checksum;
+ 	u32 rss_hash;
  
- /* ENIC_MBOX_PF_SET_ADMIN_MAC_NOTIF / _ACK */
-+/* For an administrative MAC change on a running registered VF, the PF
-+ * installs the nonzero station filter before sending this notification.
-+ * A zero address delegates station selection. The VF installs the
-+ * station filter on open when consuming initial registration policy.
-+ */
- struct enic_mbox_pf_set_admin_mac_notif_msg {
- 	u8 mac_addr[ETH_ALEN];
- 	__le16 pad;
+-	rqstats->packets++;
+-
+ 	cq_enet_rq_desc_dec((struct cq_enet_rq_desc *)cq_desc, &ingress_port,
+ 			    &fcoe, &eop, &sop, &rss_type, &csum_not_calc,
+ 			    &rss_hash, &bytes_written, &packet_error,
+@@ -340,8 +338,15 @@ static void enic_rq_indicate_buf(struct enic *enic, struct vnic_rq *rq,
+ 			    &tcp_udp_csum_ok, &udp, &tcp, &ipv4_csum_ok, &ipv6,
+ 			    &ipv4, &ipv4_fragment, &fcs_ok);
+ 
+-	if (enic_rq_pkt_error(rq, packet_error, fcs_ok, bytes_written))
++	if (enic_rq_pkt_error(rq, packet_error, fcs_ok, bytes_written)) {
++		rqstats->packets++;
++		return;
++	}
++	if (unlikely(READ_ONCE(enic->vf_rx_quarantined))) {
++		dev_core_stats_rx_dropped_inc(enic->netdev);
+ 		return;
++	}
++	rqstats->packets++;
+ 
+ 	if (eop && bytes_written > 0) {
+ 		/* Good receive
 
 -- 
 2.43.0
