@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797171098;
-	b=IX+9AM1FLFLHa0T2yNq2rrfaAjMP5bMfGzsyhNx29ilXlN93uudhtC6n8Y0tZvRSS3Gf
-	 b38KVuCXEN9dv5RMKyg2Db9GcitnpgIR34CIt2SlxUvPhpeg6ndjCA7sg0yK8eUeTUTQm
-	 jVod4RqHYgVcajQQKyTOvkbEI4uEPNeNoSdh5Z/8+/QVRtpaDsJdc8xaKLP0uJh4nEivn
-	 h+R90YH6WgOMZRm2erhq8EBep93jhWO8P7sRl5+GCbslZD2qwEnegrKKp22cb/kGJPMLA
-	 uSjk8JnS8evvEf5UoGFGU+2zLlC+hKbiX507LZLlURFrdfOLoqSdHDNjhyRcYlybKAQ==
+	t=1797171171;
+	b=HUxGe+IMvHj3sJ1SgQ/vgylTI96cxrsor/Sm+JI+u7/5hR3yqK17r8Vw7mT4iYm7PRfl
+	 sXFJLNjIaeHf0OrKexBaFM6DggMzr7V86NdjmQHXFACpEbFOH7bNB+in8s1EbGGGta5Jx
+	 YjT1EBGzJTv78feoyXgd2iPNs5iR987E/EsgaLtGr28kJ0UWTVcphVh/fW4QGXUmK/d7W
+	 HHII/EGJUAWYVyFM1G7Kj7dHuhNHaQ6BjxYZWS7dhqb4V3B0XzEFcXArvqpoXOPGdk8Ng
+	 z771jm/76o4jmrfLYH21PWIFLxf0im9h3Ch/iNe1bF3h20jBBAkya1b+KPLeYlK/6sQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797171098;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171171;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=Kb4ZZ8XxhXm4qBwxTcUtra9comAM/CGQIuB+ehrdLzY=;
-	b=lGHTeWnmtTPo7/C9ULbjPHyzebajBWm+m81WN8lkhItN2HoML8A5nUSxOwxcxFpEr2L6
-	 EMTtLZL6q6i0VU2rVru0eDF2uy57jFPuc0H/zWsoFsqaB5POqDraUmZ/YY2rC3h5mKDtk
-	 GTYppqOy281FIvn5XnlctEkaNRhNBZvZyNXzrr0GrKSWwcCd7h74X4tpWqkFOHkTMnEWz
-	 fo5t9Y8SeDku94QxvcQA9hLk44EQ0cmJYYxkajtFhJ1SxzXc7y6yRH3p469IWKZLqYkjO
-	 c0RoK/XFfe4gcGMdP+IH6vJQCfRIm8nmpYoqhfkWiWvboVO2z9Ofgtq4CL/p1QU6BIw==
+	bh=APEoB5AbLb8gWV7QHFsIZRSnsozT8nhPnFS65OOR5xk=;
+	b=iDcPR166Bw+sz5qOSTnezkTTazXZV8shH4RArSdviCc6hs8dccHKBoBUalRMor4ulRMe
+	 Rz/bGLS+rhJX5IkX14Kr9PAg7UtYk0DP/EyLkon68B4Rn32Bml1oHUzBj3sheUPruMJ14
+	 TD6rRuxXLxsG+RoBPgoz+9nraetdZdoHK1CunqHtzSpVZUAYqkiE8O7OICPUAoY4MZNsa
+	 MNldmoVpcNpV4NDEQZbOBUMWFj41ik7nYBPPvu26djYrWyF+M5HwhAvS0nKDHGqrDoFoM
+	 NQRpSBZ99rsfZP1S6ZI6fWSjmx7kte8udGDMCONCiFsEv5omz116gwe4uu+BQXlx4bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AUjgXkEa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F/a4kI/a";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D076606A31D;
-	Sun, 13 Dec 2026 14:11:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44A30606A329;
+	Sun, 13 Dec 2026 14:12:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AUjgXkEa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FABF1F00936;
-	Sun, 13 Dec 2026 14:11:35 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F/a4kI/a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE8AE1F01562;
+	Sun, 13 Dec 2026 14:12:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797171097;
-	bh=Kb4ZZ8XxhXm4qBwxTcUtra9comAM/CGQIuB+ehrdLzY=;
+	s=k20260515; t=1797171170;
+	bh=APEoB5AbLb8gWV7QHFsIZRSnsozT8nhPnFS65OOR5xk=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=AUjgXkEau0SI2EiTuLUMhQGsXqMGEu5lWdiTcMeuxBIg4pyDQsXVgRjLSOdVi6A+3
-	 UPKbAbuhGqR8tn4RWuSb8pu25AJp4NSXk3edw2Y/lcNKVHy+7NAsUWVI4tjKrxiWjL
-	 ABekPUqOrX/ZBISmO2tgm8nYJSGTTQRpBXbL8amV+nNSG6JSvOE9eg+rWSAKLCOXrz
-	 IjfL015oymkav9LMfS4rsHkbaMNUh8hN7PhE9GzgCGtV4tTbjnFmYa2QHMZOtCVpw9
-	 KbTOSDCmviv+5pugGhHDmr6UZLqyFbTbZexIKt+gERJd8H8D0Qp8BuzzVAiAaepZZK
-	 FciEUFetm9ABA==
-Message-ID: <2d5d2372-356a-4aa9-af2a-512cb4a42cd2@kernel.org>
-Date: Sun, 13 Dec 2026 15:11:33 +0100
+	b=F/a4kI/abuuOm+eZCrBkKsXoz5P1Gx+TS6mTjYq3tf6XFRGmUM+W35Tw+tx5w/lqa
+	 Y+wTWNkSCXAjbKoj0PKssJr489CkubcPbhcuyIFdETfbHtkVGev/eYDJ8aUI/Y6zX3
+	 RBcEMW1A9K55QrxPiNfEHa7uB7pYBGY44cRYukhcvpfWAbRIjJoRUZ7L9i56yIhTR5
+	 hkKuqklPlpuF7CjjsMHs74S8aHdK0yqf+GbkEKaYaYsDpWmdpqFmp/RHb/z7S2WTd3
+	 S5BQpc28DNHrkgSwxZS3tzBVMzGwdzisuIp6Z6On9JojwjtvRBaka7+nti/X3tE1JD
+	 kC8On8ycTWt1w==
+Message-ID: <65212436-d642-459b-ac7f-8db793b18294@kernel.org>
+Date: Sun, 13 Dec 2026 15:12:46 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,12 +52,13 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/4] ARM: apple: Add S5L8940X (A5) SoC and driver support
+Subject: Re: [PATCH 1/4] dt-bindings: apple: Add S5L8940X (A5) and iPhone 4S
+ device bindings
 To: shashwath.manjunath@gmail.com, conor+dt@kernel.org, robh@kernel.org,
  krzk+dt@kernel.org
 Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
 References: <20261212-b4-n94ap-dts-v1-0-4b9006995990@gmail.com>
- <20261212-b4-n94ap-dts-v1-3-4b9006995990@gmail.com>
+ <20261212-b4-n94ap-dts-v1-1-4b9006995990@gmail.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -103,7 +104,7 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261212-b4-n94ap-dts-v1-3-4b9006995990@gmail.com>
+In-Reply-To: <20261212-b4-n94ap-dts-v1-1-4b9006995990@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
@@ -112,12 +113,11 @@ On 12/12/2026 19:39, Shashwath via B4 Relay wrote:
 > 
 > Signed-off-by: Shashwath <shashwath.manjunath@gmail.com>
 > ---
->  arch/arm/Kconfig                                   |    2 +
->  arch/arm/Makefile                                  |    1 +
->  arch/arm/boot/dts/Makefile                         |    1 +
->  arch/arm/include/asm/apple_boot.h                  |   50 +
+>  .../devicetree/bindings/arm/apple,s5l8940x.yaml    | 23 +++++++++
+>  .../clock/apple,s5l8940x-pmgr-clk-gate.yaml        | 20 ++++++++
 
-Can you stop sending the same incorrect junk patch over and over again?
+NAK, because you sent almost same broken posting 6 or 7 times, without
+even checking the result.
 
 Best regards,
 Krzysztof
