@@ -1,71 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797201610;
-	b=t8LND8OkF4cZFqG3pfAQdgNZVDksdRfXvx+YSq454bgf1lIqimI38A555ifCY8mL6w3L
-	 dzVDf8Rkrrmkwnv9EvWpTEoruoc8rC+sanmNmZDHv+8KkwbYXe6YtjbXRV+X6Bi5ssB/s
-	 U5nxUoMjdqHi5Zftk3U1Bibp2/uiGHYBvZ5eq0T947zo7CaN4qsZIwDkPxUbKMCTaxUVB
-	 /ISwS5Js6mrwa0KYvLnWWRFre1eJmL9NJ5otU4GKX+e8NilxqxdEC8v5yZDFYU3U5yKBs
-	 uKyxkSRxwoV5xZc9ijQwkrggNyncx8NIAmzFx18mUWA9hhPRP9k6mXqlzJldfPYzvIQ==
+	t=1797201772;
+	b=V6fnauhj0fmxc9Y6SmcyZofJgKPxuilAnTv1XaOdZ1N4GydXyTeZ1aF7FA8kKC71d7gA
+	 g78aGGKTow+KDs3zfhA9liMQkp9Q9tYJaq4f6A6x/FVzJwHge+QXDis+ctfxdihzvCay3
+	 nprdMr5YgBu1dNcMzdt+l1oZ8hYWC8kxfW1WF35BoiVRVtftQeZLC1uRf4tfAols2MJL1
+	 4O9NGxXVIFoRDfcvtKUcshPMtM+nmnWX398LlQRsTOlSA7Fsp2p/+J1oQBGdyFn4U1YMN
+	 MaDeOe6gFtWXMw3peqesk8dWveEsKtPYUQ3mp/pvCRHS/rxcg5pZP2q7plNqj9aEirg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797201610;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=U+0sP0lcrG86jdNg+ENWRxn872e9Z2ZnN1l2CYLqc3k=;
-	b=fjvaaT1h8BspMBXcZ1+WDmr1hTRPB1ennsURqcfL85CW3RYPOFrDT0fBPdjff6sixUn3
-	 tbWf/O3yXrjhWrdk1G4lUfp4x5+zE4Qi8yqx/QP2dH5yZKOc5gmUdpy4annj0/PaXHqHw
-	 4S5bnOSZDutqyJBMPkIm4BQecgSk5HRE9SyLYSngagmcMuTzp2O9HUSZKIn1h8bWTcB8f
-	 Kc5c4rBCqdiys2IeWHA7OILFOp0llW4y1MvxAqj8KkZvKjIBixkjb0CwOquSdq0GeymoV
-	 wN7ZboOvP09IJgqxfNgRa6YYvQAzjQqyuTVDUMqmGrQmfawt7R4mHny4OAbVrCgi96w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797201772;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yGGCTQx15uDEtz7DDtK6PECL/9Llrxmnetm13VipjcU=;
+	b=JUFO02nwkw21e1bTc4sR5Ua10A0aEzAKp7R+glpVY22YDtHem3dWGJS+Td8LP/Klm2iE
+	 7S7eIJKVyTru17MvVrSW7JPVE8sBzBtZNUuRp+/G8fR7AHI3X3UN6xuftGykLC9kfK8bu
+	 6a5PLKNBTC7CMXjQ5jqP1qx2ofTuszaDcGjK5TlhQ6FuU8O1FFJCKbY0rmVALo8QtuZ1F
+	 QywZFeOzqFfGAYsJpuYhkfGqkjLD7Nww8vqb6zf/te8tmuPZAB0IeV4PJIi9WEYAA8OYC
+	 XNoIFJkHzD+WMfvptTDpLIHiFSOJ3jtNOpCvHyFr1WS5aOCRdqOLY/TcvVrnaBOIteg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=F7cdbxHo;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N4FIbqXo;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8D87606A31D;
-	Sun, 13 Dec 2026 22:40:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8D87606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 771B8606A31D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:42:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 771B8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=F7cdbxHo
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 145BF1A1A8A;
-	Sun, 13 Dec 2026 22:40:07 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id CBD3E60887;
-	Sun, 13 Dec 2026 22:40:06 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 85C0211ED2ACB;
-	Sun, 13 Dec 2026 23:39:58 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797201605; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=U+0sP0lcrG86jdNg+ENWRxn872e9Z2ZnN1l2CYLqc3k=;
-	b=F7cdbxHozzX+jNY0cDhhoV/FH6Tu0mcTh/VQEuxP/tAPDZjm7f92mDN2kRjCv5dJELzLjW
-	fcDXwixUT/eljwRqkYJB8iCEjRJtaGlSsVMkOISI++vzmjw7eFzrNWCE+CjG4qgGuPcd8J
-	rSGxwRIAvqIrSUhX7gzfGoYwpzNld4WoiZZyl+piZ+BBC/1DlZlUfXXr4ufUAF0Obi1N5r
-	t7UXMVTSsdN0I2cZcGt+VgxTErgBGQY0X6A3cVR9JbREokuCIPvuzwzTTOU4y22NfT14uS
-	BBqxVWXI5VJDS2bfXUJhatO2QcfdcWIpzEVJfquPrNS+PWx0HNpxvXii4JZbJg==
-Date: Sun, 13 Dec 2026 23:39:58 +0100
-From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: venkat.yadlapati@yahoo.com
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Eddie Huang <eddie.huang@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>, Lee Jones <lee@kernel.org>,
-	linux-rtc@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, mfd@lists.linux.dev,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 3/4] rtc: mt6397: Add a year offset and alarm quirks
-Message-ID: <20261213223958f0b42b34@mail.local>
-References: <20261213-aries-rtc-v1-0-f47b95696e4f@yahoo.com>
- <20261213-aries-rtc-v1-3-f47b95696e4f@yahoo.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N4FIbqXo
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38747f42472so4236385eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:42:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797201772; x=1797806572; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yGGCTQx15uDEtz7DDtK6PECL/9Llrxmnetm13VipjcU=;
+        b=N4FIbqXoR9JZf7o7/qn/NQLi29u2iz492I/TOp3sCSv1Zfa4xsNugYZ+qLu9Esq8h1
+         QESDqzp9v5D6pQhaECHVcAPiWp0gEfqFFmHznefqyOdq3pO26EmZT1avZ8+aCYMXuCth
+         TNSPSxPaaYbLE8s5HWpT5hCXszauiTj3sNTtR8CacNol5CkrbC1IEIVe5GXt3myuvXIQ
+         BTq0F1fxfWTk66sIqI4ErNgE1GRmsJiiP/dXXQ1zHRyZBI5M5xYUTdxrYoNqTm5Z0lWD
+         uyRNB4LlZlv/CgHJrB2DMA4E7xnfVCuaMgybL2ZBAuwvEoJrWcLe8RrERMxcgugFwC1R
+         ybcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797201772; x=1797806572;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yGGCTQx15uDEtz7DDtK6PECL/9Llrxmnetm13VipjcU=;
+        b=VBK4x9oIvERK+DB0hi0N59UEY1VepEQSvMSoS41OZAg1yctXpO69Q6eaLlmcVZNNSW
+         9OJYMQNzrYbDb0TbGJuk3EiE3t977K0nfy+OLRF/gXJJkWv2vqqfBZnFS+By70F+us7D
+         VfP4KI7FdOhS/ngLhKYnX1IWENt4csttmGRq7h4XikVSRPFbMR4bZNuOJHXAHe+hYpV5
+         H7Pt64r2UGHwb4CLQvNTRTAxbNqbJhEE0IWLGzm5krum8LTDMtnvkp7v+S7JHjF/RHvv
+         eVwAxQ1fW7g8gJg1OtdpSPxNDUfvNsgklI59WxG5V+AUf7RsgqFSJswJ5wD+uAS57qHq
+         rdcg==
+X-Forwarded-Encrypted: i=1; AL+hErHqk2EsvjVY8w2l8m8H/nKp9nsqXzdBh6ltQOXxSbn7JaNI5E2hSD3OeUUXK38qWX4lTYQUZHrmp5qH2Z4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHTUel3umcAuJckVicy09d71cQ6TtX1AqXqCXIfCY2/mJ4HL+i+
+	0iLiqE6yyhNoSUbnFeIm+nL+j3HEuWcH1punVceobmDJsQlQOqQ3z/rx
+X-Gm-Gg: AZFdTZdEKeLbCD5GYAC1mOZZdemBAL67w/XkwDFxU+UNWSiXHK4Xh9FBwLMfDOLOKKS
+	tsri5rGgwG5Pow9pid0SrkJm5zQMW471x23XgdVmwQjeYiMppMyVGNJQAmljhhIUEzxuaA0nBjZ
+	vgokW/IYUNrcILgVL3t/bPfW/bOfTZqXp50UHk1RMrP9b9ITpHbNLa/tLek+b93gavlhV26HRzP
+	qP74kCNXd/h1DromqhzDrB0nNaQiip2Vc0VdIRor8+HiP7QbwZZHXE7R+7Q9U/TfGwj9pWgQorA
+	zwusYLQnRTIGraEM6OH8rYj8PMISu4+5XRjjulw3eHEApucnqlctc/Z2DcSIeCSFos7iNB+/2pA
+	QDVzw4YOrOQe1zIqCv4Fl3+r2UzJ2X2Et+q4QW77bBZWgXa4B6beFI7BgecdMXSfqNMH8kfWV/s
+	vgyYoxjbXN6ZEG9xW1A4tv1bWOpWbQXZ7Itjv9lET4fZ4sPBUuCeHTymIebj3Zzp9xAHtDpXy8k
+	p9bMgszjPIZbSIqxDsttCA85QrRT4uop5iBCUh9Sl0yBa5KRwbwbrCIgxYpOsubkdF0EeAk0MjH
+	kVG6fB8g3nME9/pldMzbSd48drp5/oU6390q+Mk=
+X-Received: by 2002:a05:7300:2215:b0:376:6aea:ab with SMTP id 5a478bee46e88-389fc803b01mr5855557eec.3.1797201771506;
+        Sun, 13 Dec 2026 14:42:51 -0800 (PST)
+Received: from kq.cs.ucr.edu (kq.cs.ucr.edu. [169.235.27.223])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76ad6d9sm32700268eec.15.2026.12.13.14.42.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 14:42:51 -0800 (PST)
+From: Zhengchuan Liang <zcliangcn@gmail.com>
+To: "David S . Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Zhengchuan Liang <zcliangcn@gmail.com>
+Subject: [PATCH net-next] net: stop exposing device base address to userspace
+Date: Sun, 13 Dec 2026 14:42:42 -0800
+Message-Id: <20261213224242.1492582-1-zcliangcn@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,186 +100,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213-aries-rtc-v1-3-f47b95696e4f@yahoo.com>
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-On 13/12/2026 14:04:17+0530, Venkat Yadlapati via B4 Relay wrote:
-> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> 
-> The MT6685 RTC differs from the MT6397 family in a few ways:
-> - its year counter starts in 1968, as set by the vendor software that may
->   share it, instead of 1900;
-> - the alarm status in BBPU must be reset before the next alarm can fire;
-> - in one-shot mode, the alarm enable is cleared before the alarm
->   interrupt status latches, so the alarm never raises an interrupt.
-> 
-> Add SoC data for these.
-> 
-> No functional change for the existing PMICs.
-> 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> ---
->  drivers/rtc/rtc-mt6397.c       | 49 ++++++++++++++++++++++++++++++++++--------
->  include/linux/mfd/mt6397/rtc.h | 11 ++++++++++
->  2 files changed, 51 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
-> index 5bac0836f4fe..840617635640 100644
-> --- a/drivers/rtc/rtc-mt6397.c
-> +++ b/drivers/rtc/rtc-mt6397.c
-> @@ -38,6 +38,21 @@ static int mtk_rtc_write_trigger(struct mt6397_rtc *rtc)
->  	return ret;
->  }
->  
-> +static int mtk_rtc_reset_alarm_status(struct mt6397_rtc *rtc)
-> +{
-> +	int ret;
-> +
-> +	if (!rtc->data->reset_alarm_status)
-> +		return 0;
-> +
-> +	ret = regmap_write(rtc->regmap, rtc->addr_base + RTC_BBPU,
-> +			   RTC_BBPU_KEY | RTC_BBPU_PWREN | RTC_BBPU_RESET_AL);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return mtk_rtc_write_trigger(rtc);
-> +}
-> +
->  static irqreturn_t mtk_rtc_irq_handler_thread(int irq, void *data)
->  {
->  	struct mt6397_rtc *rtc = data;
-> @@ -52,6 +67,7 @@ static irqreturn_t mtk_rtc_irq_handler_thread(int irq, void *data)
->  		if (regmap_write(rtc->regmap, rtc->addr_base + RTC_IRQ_EN,
->  				 irqen) == 0)
->  			mtk_rtc_write_trigger(rtc);
-> +		mtk_rtc_reset_alarm_status(rtc);
->  		mutex_unlock(&rtc->lock);
->  
->  		return IRQ_HANDLED;
-> @@ -78,7 +94,7 @@ static int __mtk_rtc_read_time(struct mt6397_rtc *rtc,
->  	tm->tm_mday = data[RTC_OFFSET_DOM];
->  	tm->tm_wday = data[RTC_OFFSET_DOW];
->  	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_TC_MTH_MASK;
-> -	tm->tm_year = data[RTC_OFFSET_YEAR];
-> +	tm->tm_year = data[RTC_OFFSET_YEAR] + rtc->data->year_offset;
+net_device::base_addr is a legacy field for device I/O addresses. Some
+drivers still use it internally, but many MMIO drivers store a kernel
+virtual address in it.
 
-No, use start-year in your device tree.
+Unprivileged RTM_GETLINK requests expose the complete value through
+IFLA_MAP, while SIOCGIFMAP exposes its low 16 bits. The generic code
+cannot distinguish an I/O address from a kernel pointer.
 
->  
->  	ret = regmap_read(rtc->regmap, rtc->addr_base + RTC_TC_SEC, sec);
->  exit:
-> @@ -120,7 +136,7 @@ static int mtk_rtc_set_time(struct device *dev, struct rtc_time *tm)
->  	data[RTC_OFFSET_DOM] = tm->tm_mday;
->  	data[RTC_OFFSET_DOW] = tm->tm_wday;
->  	data[RTC_OFFSET_MTH] = tm->tm_mon;
-> -	data[RTC_OFFSET_YEAR] = tm->tm_year;
-> +	data[RTC_OFFSET_YEAR] = tm->tm_year - rtc->data->year_offset;
->  
->  	mutex_lock(&rtc->lock);
->  	ret = regmap_bulk_write(rtc->regmap, rtc->addr_base + RTC_TC_SEC,
-> @@ -166,7 +182,8 @@ static int mtk_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *alm)
->  	tm->tm_hour = data[RTC_OFFSET_HOUR] & RTC_AL_HOU_MASK;
->  	tm->tm_mday = data[RTC_OFFSET_DOM] & RTC_AL_DOM_MASK;
->  	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_AL_MTH_MASK;
-> -	tm->tm_year = data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK;
-> +	tm->tm_year = (data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK) +
-> +		      rtc->data->year_offset;
->  
->  	tm->tm_mon--;
->  
-> @@ -202,7 +219,8 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
->  	data[RTC_OFFSET_MTH] = ((data[RTC_OFFSET_MTH] & ~(RTC_AL_MTH_MASK)) |
->  				(tm->tm_mon & RTC_AL_MTH_MASK));
->  	data[RTC_OFFSET_YEAR] = ((data[RTC_OFFSET_YEAR] & ~(RTC_AL_YEA_MASK)) |
-> -				(tm->tm_year & RTC_AL_YEA_MASK));
-> +				((tm->tm_year - rtc->data->year_offset) &
-> +				 RTC_AL_YEA_MASK));
->  
->  	if (alm->enabled) {
->  		ret = regmap_bulk_write(rtc->regmap,
-> @@ -217,7 +235,8 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
->  		ret = regmap_update_bits(rtc->regmap,
->  					 rtc->addr_base + RTC_IRQ_EN,
->  					 RTC_IRQ_EN_ONESHOT_AL,
-> -					 RTC_IRQ_EN_ONESHOT_AL);
-> +					 rtc->data->alarm_no_oneshot ?
-> +					 RTC_IRQ_EN_AL : RTC_IRQ_EN_ONESHOT_AL);
->  		if (ret < 0)
->  			goto exit;
->  	} else {
-> @@ -385,6 +404,10 @@ static int mtk_rtc_probe(struct platform_device *pdev)
->  	rtc->regmap = mt6397_chip->regmap;
->  	mutex_init(&rtc->lock);
->  
-> +	ret = mtk_rtc_reset_alarm_status(rtc);
-> +	if (ret)
-> +		return dev_err_probe(&pdev->dev, ret, "Failed to reset the alarm status\n");
-> +
->  	platform_set_drvdata(pdev, rtc);
->  
->  	rtc->rtc_dev = devm_rtc_allocate_device(&pdev->dev);
-> @@ -405,10 +428,18 @@ static int mtk_rtc_probe(struct platform_device *pdev)
->  	device_init_wakeup(&pdev->dev, true);
->  
->  	rtc->rtc_dev->ops = &mtk_rtc_ops;
-> -	rtc->rtc_dev->range_min = RTC_TIMESTAMP_BEGIN_1900;
-> -	rtc->rtc_dev->range_max = mktime64(2027, 12, 31, 23, 59, 59);
-> -	rtc->rtc_dev->start_secs = mktime64(1968, 1, 2, 0, 0, 0);
-> -	rtc->rtc_dev->set_start_time = true;
-> +	if (rtc->data->year_offset) {
-> +		/* 7 bit year counter starting in 1900 + year_offset */
-> +		rtc->rtc_dev->range_min = mktime64(1900 + rtc->data->year_offset,
-> +						   1, 1, 0, 0, 0);
-> +		rtc->rtc_dev->range_max = mktime64(1900 + rtc->data->year_offset + 127,
-> +						   12, 31, 23, 59, 59);
-> +	} else {
-> +		rtc->rtc_dev->range_min = RTC_TIMESTAMP_BEGIN_1900;
-> +		rtc->rtc_dev->range_max = mktime64(2027, 12, 31, 23, 59, 59);
-> +		rtc->rtc_dev->start_secs = mktime64(1968, 1, 2, 0, 0, 0);
-> +		rtc->rtc_dev->set_start_time = true;
-> +	}
->  
->  	ret = devm_rtc_register_device(rtc->rtc_dev);
->  	if (ret)
-> diff --git a/include/linux/mfd/mt6397/rtc.h b/include/linux/mfd/mt6397/rtc.h
-> index 0f43ae61af52..019e473d6b09 100644
-> --- a/include/linux/mfd/mt6397/rtc.h
-> +++ b/include/linux/mfd/mt6397/rtc.h
-> @@ -15,6 +15,8 @@
->  #include <linux/rtc.h>
->  
->  #define RTC_BBPU               0x0000
-> +#define RTC_BBPU_PWREN         BIT(0)
-> +#define RTC_BBPU_RESET_AL      BIT(3)
->  #define RTC_BBPU_CBUSY         BIT(6)
->  #define RTC_BBPU_KEY            (0x43 << 8)
->  
-> @@ -80,6 +82,15 @@ struct mtk_rtc_spare {
->  
->  struct mtk_rtc_data {
->  	u32                     wrtgr;
-> +	/* Years between 1900 and the year 0 of the hardware, if not handled by the core */
-> +	int                     year_offset;
-> +	/* The alarm status in BBPU must be reset before the next alarm */
-> +	bool                    reset_alarm_status;
-> +	/*
-> +	 * In one-shot mode the alarm enable is cleared before the alarm
-> +	 * interrupt status is latched, so no interrupt is ever raised
-> +	 */
-> +	bool                    alarm_no_oneshot;
->  	/* Spare bytes, if not the ones of the alarm registers */
->  	const struct mtk_rtc_spare *spares;
->  	unsigned int            num_spares;
-> 
-> -- 
-> 2.56.1
-> 
-> 
+Preserve the UAPI layouts and drivers' internal values, but report
+base_addr as zero through both read paths. Leave the other map fields and
+SIOCSIFMAP unchanged.
 
+The issue was discovered using an LLM.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Zhengchuan Liang <zcliangcn@gmail.com>
+---
+ net/core/dev_ioctl.c | 5 +++--
+ net/core/rtnetlink.c | 2 +-
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/net/core/dev_ioctl.c b/net/core/dev_ioctl.c
+index f6029f60c1dc..64b36cef22a8 100644
+--- a/net/core/dev_ioctl.c
++++ b/net/core/dev_ioctl.c
+@@ -88,12 +88,13 @@ static int dev_getifmap(struct net_device *dev, struct ifreq *ifr)
+ {
+ 	struct ifmap *ifmap = &ifr->ifr_map;
+ 
++	/* Do not expose base_addr because drivers may store a kernel pointer. */
+ 	if (in_compat_syscall()) {
+ 		struct compat_ifmap *cifmap = (struct compat_ifmap *)ifmap;
+ 
+ 		cifmap->mem_start = dev->mem_start;
+ 		cifmap->mem_end   = dev->mem_end;
+-		cifmap->base_addr = dev->base_addr;
++		cifmap->base_addr = 0;
+ 		cifmap->irq       = dev->irq;
+ 		cifmap->dma       = dev->dma;
+ 		cifmap->port      = dev->if_port;
+@@ -103,7 +104,7 @@ static int dev_getifmap(struct net_device *dev, struct ifreq *ifr)
+ 
+ 	ifmap->mem_start  = dev->mem_start;
+ 	ifmap->mem_end    = dev->mem_end;
+-	ifmap->base_addr  = dev->base_addr;
++	ifmap->base_addr  = 0;
+ 	ifmap->irq        = dev->irq;
+ 	ifmap->dma        = dev->dma;
+ 	ifmap->port       = dev->if_port;
+diff --git a/net/core/rtnetlink.c b/net/core/rtnetlink.c
+index c32612840ad3..9ce85498763f 100644
+--- a/net/core/rtnetlink.c
++++ b/net/core/rtnetlink.c
+@@ -1764,10 +1764,10 @@ static int rtnl_fill_link_ifmap(struct sk_buff *skb,
+ {
+ 	struct rtnl_link_ifmap map;
+ 
++	/* Do not expose base_addr because drivers may store a kernel pointer. */
+ 	memset(&map, 0, sizeof(map));
+ 	map.mem_start = READ_ONCE(dev->mem_start);
+ 	map.mem_end   = READ_ONCE(dev->mem_end);
+-	map.base_addr = READ_ONCE(dev->base_addr);
+ 	map.irq       = READ_ONCE(dev->irq);
+ 	map.dma       = READ_ONCE(dev->dma);
+ 	map.port      = READ_ONCE(dev->if_port);
+
+base-commit: a53bed0517b24acc34c90244e81c675f9afa6056
 -- 
-Alexandre Belloni, co-owner and COO, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+2.34.1
+
