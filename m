@@ -1,103 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797179594;
-	b=lawe38NHbnCD2i8H2iqfDd0awCjwJvuX04dsqtH/GDqpcdOADVlRjyi+0ugjQdDE03vK
-	 7NmzkpGcgedivhexiG9tmfM1IYHy4bAyAq2GStev/7dUfwMmlF48FbdJi0fqy7hwi5jxZ
-	 JalBlFz4kr6JnkGdk8O+CXwzrGAAjUL4KK7/+K7DmqOxoiilH99i28A6HTNcvgH5nbhha
-	 2yJ/Y/UjGOLl33SPuhRlRrPFz3lJh/r3Ld1g7W4RiXB96fiH6zKuqCcLQRAIyol0fcAx/
-	 YEHF8hgi9byPD28n1TUzAhAQzl23WAyNDIeqiN6Adw+RDyat0XeTdZbkVChddb39Tbw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797179594;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=PIfivTO66YXneySg246Ahes4IFaYsRIjpZLPVUg4BLo=;
-	b=ILReK2O1Si3l8vfbHATMJppU8MeduzPBnLDyMbEOySXWy5u1eq9ID+YegDlh+LxbkDji
-	 AMAwrwEXsjM7wgFSb6EBCKT3P5kcXvrnhSr5CHt+EInkeQWnRO6gF15FOmLe/os4V0V0h
-	 IKnN+aSMToalJkqLJ72wPo9v4dzxNIUbIUtEzipKVmS9JWFv1NM6RlMWzOJJ30znVwoLs
-	 XlXzaNeMHvlWo+7eJsBxAgIBAqf+pXKPq3WIMV9ypXhfGKTv4vbyr3L1OEA836JeIpu/R
-	 wwuyHey+sz/hOy7Tky3Com4Pro6ilDRjdDb7sR1Mj+IlPjqW9fGfTShBdzYqmQiw5KQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oce2Jbvs;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797179640;
+	b=Go+tD1+UJXy0aH1X9oKM+iFHHFcMuqAcNPSHnNLpwksxdDzKvzdeTft6tW5ysS6LQqph
+	 qcuBs46Do0ko67yXutHx7iwPL0VorXPSrK/Q1b4vGb+vv2f4n6v6ker0cfdEkEfsyZ/5e
+	 gJHFGdGCgPEiqQ9fFNm5K23XG4KTUwbi67yhs8hd/wp1Ndfzs/nnz3Sg1VHi5ySpwGRqI
+	 2DqHv0zjI3TCWPhjJ3oDLjqQLCwox/Noq9ZgL5uTPiXYYBQQTyL69HD3PyhVOYXg9bByv
+	 Igd+cycSh5g3Yha5N5p4ogNJm7XwCpyVBy3JmcK9rGZR22ZKmTkYMvKOGsdpYWjnsTw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797179640;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=zO3ZCfZB29eopkZ+BK5e4K9ix0rjoJ+Yd6cHiLHZDRI=;
+	b=2ilGvC6Y794qGL3OUHiaPpbBrm+wkUABydaRepm9bCq9oAwbmBiZDdkEh/4wcA4AjKSv
+	 JIN13zWXcbCkEef6yrr+Q9xkoD3rqjACVVxGuWcFJctCD3rxq6U1y3A8FHQ5wKbYr6CO3
+	 FA/hdAeVmvBDK3//JFz+3jgl5sXPrnDb08dNoYP6a7PlTetk0ueA/hgt2OneTR/+fZTKB
+	 eEZskAO3N3CuhnNPtUJ6/sw2dSfFwXSGV2jVqXPD6birWEZxg29ze5jJO5unIonw+Muo2
+	 Pyx51zAp2s4i2OTG7vOb/ZbbV+LgwlUxVYaZpvJouNNMpZQlSV6m33QXJrLg2V3nhaQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GjfzqJQP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB0CC606A31D;
+	Sun, 13 Dec 2026 16:34:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GjfzqJQP
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797179639;
+	b=uwhjaI87tgsxjZqK60tVUY48G4yrkmYs9R1kTDIVK4I/1XCOdQykBHaKaOHTtQswIfqu
+	 Saqr3xRpzQl2iZtQ3wfyAwCSFfhUCl1IVDNjmxUahqzUmLt2M7qbaYIECnU4mN4YpuzUl
+	 cR9WEQl6dTh+deJQlW9czk3naA4wWBnHMoAoIsbtJEQEAhbuKgV5Cy8312lAAU4V4QYwn
+	 8arWgRZ+Q88jvcbsJAn5Qx0N1TsQ+POaMfIPGTl4JXXROIMIYvFNMpZjXilert/1Ieke2
+	 feC2P1qzVNjethyP5ORD200cGhR0STqrK0rnrAhhnRTE16cmoVG/3TQHcAnuwsqsfag==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797179639;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=zO3ZCfZB29eopkZ+BK5e4K9ix0rjoJ+Yd6cHiLHZDRI=;
+	b=EuDxKy6lXcUscQdJ7Tonehwmolb8j4tvsbfGC6E+DMLhdW4+ZNclMWKiaOl3vNZs+lXi
+	 qDpx4L2jqPiERGTrTgQ3SrarRvFpT5dIMofH9LoWotz8WKo9sDC/2UmZbhGAIvQhYoNTV
+	 cV+p6NoS4Qzh3xhyLMM3OYaXJNOC8rrc8u0dUlF2lktUFcXAdM60yOAo5/sLH/p5nzljN
+	 7eODF5mjpbnmKkU2jXXd0CHk/p3dj9g2qZHkTmoYOzSSfHLRM1A8zl05IjLInJamvMhAb
+	 MqUqNw8xJqQNf3MLlBz7dG3ErIrDSmSxBs6Zx+ZtAEtmebxArpk3KddJ9eJ9kaxDpGg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EDDB606A32C
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 16:33:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EDDB606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oce2Jbvs
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso5253808c88.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 08:33:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797179593; x=1797784393; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PIfivTO66YXneySg246Ahes4IFaYsRIjpZLPVUg4BLo=;
-        b=oce2JbvsB1SFkaLU3RwWg+Z6eEYQCuekO9zC4SsDTTUC2XrC0vDEnEBQIPV0X3PZMs
-         slejYl8mT8XDBtPXmgL9q6Gpzb8l1/kcDM5vyRzt9Au/rlz5w2BQOQes2M9fP7Jv8lKi
-         mXQSbGlWPqaedRQ7fCuus+V361eK2FzwcF8vJJskLzh8fXTIwJf2UrO4jen0+R/VVXhL
-         wQYzrRrM8CIB+rL7nEN3oqMqZiscxS9ULRsESAM/fN+6rWPiLjJCkQIym+d8XIWhp+r9
-         sERkIrOZPvyxdjqaImvYVfjDRVHpPDWJ77/yQyTGTpg8tZyO4bHj23hqdDkJF+7VkGhn
-         fycw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797179593; x=1797784393;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PIfivTO66YXneySg246Ahes4IFaYsRIjpZLPVUg4BLo=;
-        b=dueFElevwfbs6qquYAxrflUoi4hzHHbeRgpr/vikWI3dpY81p7GhQA5veNMeB3sgdI
-         DIga1XRJi1SslblKVkVvH7JOU+ccyQ+ukbqvAKP4ahosvUzOuGZCeF8NoXkoUm0yMKmj
-         elzP7yhRhAJVl+X65qu6f7lhQF+EYGrl1Gmme0cnEczgyCe54GOMGznIRKkmHmiHs8EI
-         xaGU0ZeYWGRMejiUXyutGp3l1uUzDLsEK9aWYi69FYiR3EleqwES98n1VpAfeM/vmqAY
-         sLm8tT/HXlG3RctFmMqmKO+dxXNr08Ph+g9EdbyX1B25WApVMzkq9/vBKfzxGZb4J8Mb
-         6KcA==
-X-Forwarded-Encrypted: i=1; AL+hErFFJw/Qr559uBO9yE3bRyOtmag1DwhyoUjFnLeaBjXwww+gHHdtsR1S5lrWluQppwVYKmmP/2Lz6/Vm9EA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG4vAXzYzlp6S9mEHK70a3vbJeKHD/9barcq5kuwgD/l3KXc6kz
-	Vnwml1DJrM7c1tLxt8xN2ZGOVa7FtcdZ1mJp6XulYkb/mNL+ZJrtVxY4
-X-Gm-Gg: AZFdTZfdxe+/d740xJ+IgHDIF2kF1iHeG94Y29Z7iysCWEH1rlUwbw5DsagqFrUIKVT
-	dpeL2VzpLy8/+ZMkq6b5WZ7Zw7a3MByCTWh6Lc+y0ScZTbcU3DdXrUCZpvnh1CeogcWB1YyEqfG
-	bs9EFg19Szxd91IaAqDLWlGbg736FL+PKrp6tg89oVQlgsPax7PTfBaw4bSLhSN087Xec9vKjTa
-	fLB7PyJLlFgf4AOYt4yOe1a+7qsewtSi4KykLgjKHQazwjYkzlz+pg6eJteIWwV4wQhN5xHCjyl
-	80Jm89+9SmUF0TxrYG/cG51boApgg0FqOWBwKfvoPasNWfq3hh0BIF8Lr5FDl8PSdWHSUaPjSi1
-	43K0smGLa8hgGjwlQ1XG3Fx6xd61r8iouxJTR4D6W77CPGD9S1zvQJXFA8vga6PEKx6VyFytOpk
-	vSSQpTI9avAuGW6ZT4X2CU+rMF07S+1aSN4Kt5xJcS86m4p5lAJuqGOaqzXgHGs95n4yMkK685i
-	kR0R3HiUDNd6djvm2QygleoCeISuaz9kpnO0rmrm1DkD+DGEv4gDgAiLemBea7KaXQzqTzxAEEt
-	RWQuaIHfi9oMmcDw8fyG92kJYun/XlU=
-X-Received: by 2002:a05:7300:6c9e:b0:387:51d9:4b39 with SMTP id 5a478bee46e88-389f61e2473mr6594668eec.3.1797179593033;
-        Sun, 13 Dec 2026 08:33:13 -0800 (PST)
-Received: from fedora ([2401:4900:659b:e44b:cc02:cedf:95fe:c64])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76d763csm25195392eec.16.2026.12.13.08.33.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 08:33:12 -0800 (PST)
-From: Prabhakar Reddy K <k.prabhakarr84@gmail.com>
-X-Google-Original-From: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
-To: tglx@kernel.org,
-	anna-maria@linutronix.de,
-	frederic@kernel.org,
-	richardcochran@gmail.com,
-	yangbo.lu@nxp.com
-Cc: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzkaller-bugs@googlegroups.com,
-	Prabhakar Reddy K <K.Prabhakarr84@gmail.com>,
-	syzbot+8814eb62f4237492f201@syzkaller.appspotmail.com
-Subject: [PATCH] posix-clock, ptp: Split posix_clock_init() to set vclock subclass early
-Date: Sun, 13 Dec 2026 22:02:26 +0530
-Message-ID: <20261213163226.460433-1-K.Prabhakarr84@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 387EB1F00936;
+	Sun, 13 Dec 2026 16:33:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797179639;
+	bh=zO3ZCfZB29eopkZ+BK5e4K9ix0rjoJ+Yd6cHiLHZDRI=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=GjfzqJQPc/RDxO8Z/rzLS1nudkm62bvV9mikiyk5s8F6COPAk2YsXuUout9wGoVZa
+	 U0cwOS23rpzJOVnWrkveJ0NkBOT66+jIbnbgYlC68HnUWL9pf9JX6qsblAyHHFzwkH
+	 klq0kV+IExmQp6zYyQG/88jcaK4PtNYxmwsQpsw44JdINvFuvKeltTghZppPCyHs6w
+	 8uncUkx+MOh7z9v/7j9EnTzTCjj2IlenRvU34wlk2COfukvmfIv5RCn/oo8u86F2oI
+	 8V+TLiCx2AGDrkNgUelX3spFlvbXMvQLHNFvb+IOZBSQrmvUvP5mOnF5jr0rfj3S8y
+	 HuJAI9v+7ZLwg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8904453570;
+	Sun, 13 Dec 2026 16:33:58 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Subject: [PATCH v2 0/2] ASoC: Intel: sof_es8336: Fix GPIO handling on
+ unbind and probe errors
+Date: Sun, 13 Dec 2026 16:33:56 +0000
+Message-Id: <20261213-sof-es8336-v2-0-fb49e8b15276@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,131 +84,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAPTIHmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHQUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0Nj3eL8NN3UYgtjYzPdRCNzU2NLM2MTU4skJaCGgqLUtMwKsGHRsRB
+ +cWlSVmpyCcgEpdpaAM57wehuAAAA
+X-Change-ID: 20261213-sof-es8336-a2753963458b
+To: broonie@kernel.org, kai.vehmanen@linux.intel.com, 
+ peter.ujfalusi@linux.intel.com, yung-chuan.liao@linux.intel.com, 
+ cezary.rojewski@intel.com, liam.r.girdwood@linux.intel.com
+Cc: pierre-louis.bossart@linux.dev, mchehab@kernel.org, perex@perex.cz, 
+ linux-sound@vger.kernel.org, tgaraev653@gmail.com, 
+ linux-kernel@vger.kernel.org, tiwai@suse.com
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797179637; l=1491;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=9H4nH3mWVN9Xgxe462aC0b/EMDmzNiZ/0O1+nHHniVw=;
+ b=isvUjtRcJuB/eXLPj+zH/2Arm9nBts9+5kjirZ+viniLPfQ//jFthjXuM4a/m+SfDTsNoDxhW
+ 5Cc5Kw5hAiKBF/1tB+FgymvsRKF9nuH5EG5+xDG1Sr0y1enH/gD0abL
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
+Reply-To: shyckless@gmail.com
 
-Commit 8db547d3ecd3 ("posix-clock: Initialize cdev state before
-publishing") added a down_write(&clk->rwsem) error path to
-posix_clock_register() when cdev_device_add() fails.
+Two fixes for the GPIOs of the sof_es8336 machine driver.
 
-For PTP virtual clocks, n_vclocks_store() holds &ptp->n_vclocks_mux while
-calling ptp_vclock_register() -> ptp_clock_register() ->
-posix_clock_register().
-Because ptp_vclock_register() only calls lockdep_set_subclass() to assign
-PTP_LOCK_VIRTUAL after ptp_clock_register() returns, the virtual clock's
-&clk->rwsem still has the default (physical) lockdep class during
-cdev_device_add() and its failure path. This triggers a lockdep circular
-locking dependency splat against clock_settime()/clock_adjtime() on the
-physical clock, which takes &clk->rwsem before &ptp->n_vclocks_mux.
+1/2 unregisters the card at the start of remove(). With
+devm_snd_soc_register_card() the card is unregistered only after
+remove() has cancelled pcm_pop_work and put the speakers GPIO, and the
+DAPM shutdown during the unregister can queue the work again. remove()
+now flushes that work, so the speakers are still switched off.
 
-Split initialization into posix_clock_init() so ptp_clock_register() can
-assign PTP_LOCK_VIRTUAL to &ptp->clock.rwsem before posix_clock_register()
-publishes the character device via cdev_device_add(). This fixes both the
-cdev_device_add() error path and the window where userspace could open the
-virtual clock before its subclass was set.
+2/2 puts the headphone GPIO, which is never released, and the speakers
+GPIO when getting the headphone GPIO fails.
 
-Fixes: 8db547d3ecd3 ("posix-clock: Initialize cdev state before publishing")
-Reported-by: syzbot+8814eb62f4237492f201@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=8814eb62f4237492f201
-Signed-off-by: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
+Tagir Garaev's HWSP RFC [1] also adds the two missing headphone
+gpiod_put() calls as part of a larger change. 2/2 is a standalone fix
+and also covers the speakers GPIO on the headphone error path.
+
+Found with a static analysis tool and checked by hand. Compile tested
+on x86_64 (W=1); I don't have the hardware.
+
+[1] https://lore.kernel.org/all/20260614161028.10405-1-tgaraev653@gmail.com/
+
+Changes in v2:
+- 1/2: flush pcm_pop_work instead of cancelling it after the card is
+  unregistered, so that the work queued by the DAPM shutdown still
+  switches the speakers off (Sashiko).
+- 2/2: unchanged.
+- Link to v1: https://lore.kernel.org/all/20261212-sof-es8336-v1-0-105a0c5eb72c@gmail.com/
+
 ---
- drivers/ptp/ptp_clock.c     |  4 ++++
- drivers/ptp/ptp_vclock.c    |  5 -----
- include/linux/posix-clock.h | 10 ++++++++++
- kernel/time/posix-clock.c   | 11 ++++++++---
- 4 files changed, 22 insertions(+), 8 deletions(-)
+Suyuan Wang (2):
+      ASoC: Intel: sof_es8336: Unregister the card before putting the GPIOs
+      ASoC: Intel: sof_es8336: Release the headphone GPIO
 
-diff --git a/drivers/ptp/ptp_clock.c b/drivers/ptp/ptp_clock.c
-index 67f53ab4d..e75796662 100644
---- a/drivers/ptp/ptp_clock.c
-+++ b/drivers/ptp/ptp_clock.c
-@@ -19,6 +19,7 @@
- #include <linux/debugfs.h>
- #include <linux/xarray.h>
- #include <uapi/linux/sched/types.h>
-+#include <linux/lockdep.h>
- 
- #include "ptp_private.h"
- 
-@@ -449,6 +450,9 @@ struct ptp_clock *ptp_clock_register(struct ptp_clock_info *info,
- 	dev_set_name(&ptp->dev, "ptp%d", ptp->index);
- 
- 	/* Create a posix clock and link it to the device. */
-+	posix_clock_init(&ptp->clock);
-+	if (ptp->is_virtual_clock)
-+		lockdep_set_subclass(&ptp->clock.rwsem, PTP_LOCK_VIRTUAL);
- 	err = posix_clock_register(&ptp->clock, &ptp->dev);
- 	if (err) {
- 		if (ptp->pps_source)
-diff --git a/drivers/ptp/ptp_vclock.c b/drivers/ptp/ptp_vclock.c
-index e9cf4da3e..5cb7ccea6 100644
---- a/drivers/ptp/ptp_vclock.c
-+++ b/drivers/ptp/ptp_vclock.c
-@@ -192,10 +192,6 @@ static long ptp_vclock_refresh(struct ptp_clock_info *ptp)
- 	return PTP_VCLOCK_REFRESH_INTERVAL;
- }
- 
--static void ptp_vclock_set_subclass(struct ptp_clock *ptp)
--{
--	lockdep_set_subclass(&ptp->clock.rwsem, PTP_LOCK_VIRTUAL);
--}
- 
- static const struct ptp_clock_info ptp_vclock_info = {
- 	.owner		= THIS_MODULE,
-@@ -259,7 +255,6 @@ struct ptp_vclock *ptp_vclock_register(struct ptp_clock *pclock)
- 		goto free_vclock;
- 	}
- 
--	ptp_vclock_set_subclass(vclock->clock);
- 
- 	/* The initial sample predates registration; refresh without more delay. */
- 	ptp_schedule_worker(vclock->clock, 0);
-diff --git a/include/linux/posix-clock.h b/include/linux/posix-clock.h
-index a500d3160..d5cae81cd 100644
---- a/include/linux/posix-clock.h
-+++ b/include/linux/posix-clock.h
-@@ -113,6 +113,16 @@ struct posix_clock_context {
- 	void *private_clkdata;
- };
- 
-+/**
-+ * posix_clock_init() - initialize a posix_clock structure
-+ * @clk:   Pointer to the clock to initialize
-+ *
-+ * Initializes the internal state of @clk prior to registration. Callers may
-+ * adjust lockdep annotations on @clk->rwsem after this call and before
-+ * calling posix_clock_register().
-+ */
-+void posix_clock_init(struct posix_clock *clk);
-+
- /**
-  * posix_clock_register() - register a new clock
-  * @clk:   Pointer to the clock. Caller must provide 'ops' field
-diff --git a/kernel/time/posix-clock.c b/kernel/time/posix-clock.c
-index 0874a668d..8ef233de7 100644
---- a/kernel/time/posix-clock.c
-+++ b/kernel/time/posix-clock.c
-@@ -157,13 +157,18 @@ static const struct file_operations posix_clock_file_operations = {
- 	.release	= posix_clock_release,
- };
- 
-+void posix_clock_init(struct posix_clock *clk)
-+{
-+	init_rwsem(&clk->rwsem);
-+	cdev_init(&clk->cdev, &posix_clock_file_operations);
-+	clk->zombie = false;
-+}
-+EXPORT_SYMBOL_GPL(posix_clock_init);
-+
- int posix_clock_register(struct posix_clock *clk, struct device *dev)
- {
- 	int err;
- 
--	init_rwsem(&clk->rwsem);
--
--	cdev_init(&clk->cdev, &posix_clock_file_operations);
- 	/* cdev_device_add() can expose the cdev before it returns. */
- 	clk->cdev.owner = clk->ops.owner;
- 	clk->dev = dev;
--- 
-2.56.1
+ sound/soc/intel/boards/sof_es8336.c | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
 
