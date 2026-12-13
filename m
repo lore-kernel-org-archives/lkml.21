@@ -1,94 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797184058;
-	b=1eU4MvEkAnX0eaB0nUOUETxuqVidEJGfcgdfL1JwVnky2VrgAbJDKlEXFsNV1DX3gI6w
-	 ZFwqPA4JdYAmBGE+TvaiWk6d3AzWNZtZLMCJ8V/jFSPInFBi0uDc7VC0zTQBlVr7OEJlJ
-	 L7wBpPJnittxjV1rpfVZoBg4721UNfvAbxkNfAe5WxvxxyWJ71/1EsnxQ8qnPwmjcI9bb
-	 XQLVyGgDqf32SaXZYLqthlM7Ud4mTP5C4hy7GmKwJ3eTme6MshgUBo+LHQL2n0BQ1myMq
-	 iVSDHP364a7sNqNRMg4w6NrxiER3kYkq7h5Nt3V8VVDD2IFsoNuxMW6sZSwSTYiXQ6g==
+	t=1797184137;
+	b=iSAb0lWeRRvBzC9ncnDoxyQwHQWCuUv534JEwY3VMXVZpNTVSiNAmces9gk6EyIVFqjy
+	 f6l7vw31rgK3ZSvMyL+prjWrL9Kx29mfDPpP6epzXOtA3ljBmAKTek8HE+nSfZddpBFNq
+	 qW9JLdlZ1Tie0ERhelfKbeF4VkKIR3VM3bJ7gcCcyUa/3wH9/cCDkBeaBACL7rpAbL3CC
+	 pAmteNromzLNLN+QO1UfWVurZi5c1uat1DhIlo6QJUlrxtzEwqi1gX+DuJe8ZPlBQ5Adk
+	 lEwQoOvweVVY35mH7nhruMhkk3EPcHFmnIF4LywN7AOoRktJJs7++JJLbh8UhLzMIuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797184058;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=5MafzTMYRbV+Y5O1a6PVoRTms4H3p33D4tNAiZ66VHw=;
-	b=bqTgjF8V1bohO4XQV2UGcfI+A1uMiqQw7iIGp3WVXHcGNOqMolgoulu+1/n1JTIQtuPG
-	 mJt+eIHtGx0+eqqN2GFKXoOkf/N31NF0EjQZyY5q1xIKeMYsGw2cAweE+tkjVc4Np8zn/
-	 /Oo3zTU0xronEEROcHSHgwfKLY+JoZwMKcCPzbQeBYRkuu4zFqTEDqA7l9tO8v9z9yfFz
-	 +c72/pHMzmD9WPclv3iIK1TyMZWvfphMbmm0yUnkVXO5gX3/77nO5xCHMn7sWlB9S/cgC
-	 pO5qPpDpI9BW63alikgKqHJePgdUT70ws+7B/u6MlIdQq7UM64Ltm5CmnKnP7d85+Cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797184137;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:From:
+	 To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=04W8HCuuofgxBlOOwm3RhyQoS0iCXO1S7kLRQrIAeiU=;
+	b=SX0rbN/EfiiWUV2XGZpG/VVM0YkMeX3Js2Ry9v/BE5JkE6q53Fre8aCh0gtOEPK15T2K
+	 8tRZ6v3ztwzA3PI4U7S4cUZI2E8yVXBsT5ck9WPlof/ucEvmdLi2DPDOSyCCellT1aum+
+	 Vf0/lsDHjRPY+kWkkpgI5ypokZ1YbpCqR5jd+0rSsunGgmOA8xHyQKV/dgbW5qOIs9VIH
+	 tNM6vZA831uGBiq1H6Q6xruNF7YD8nCCgNdTSoGbW6cfbRfyJcj6J12RJBu6Sjn5ONwdE
+	 QsvhN/EUG0+/97xi6ScW16hR9/A3+3vRips2BOHFLaLrg0kbJUytH/Ega3+irxBNrPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rMSg0RUs;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=pass header.from=disroot.org;
+	spf=pass smtp.mailfrom=disroot.org;
+	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=RIsJeALA;
+	arc=none smtp.remote-ip=178.21.23.139
+Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B4E606A327;
-	Sun, 13 Dec 2026 17:47:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86B4E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3AAC606A338;
+	Sun, 13 Dec 2026 17:48:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3AAC606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rMSg0RUs
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BDAjZ1A2570629;
-	Sun, 13 Dec 2026 17:47:21 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=5MafzTMYRbV+Y5O1a6PVoRTms4H3p3
-	3D4tNAiZ66VHw=; b=rMSg0RUsnxqqVFK41XgUbo4JB2tA2jGql6acVNSYkHW4AA
-	k8WKfdnGM78/usXrUzpBh9fZ/UaXsv9ya+BB74G5myVQIiOpGt7mXq67ST1ACcKK
-	h339PexzRQ0XeNF4JpEZKoDx2CAVYFD2OigEXMWUOzpmH4gc1SypuCy70m8C2KAP
-	joLFb1LG6g9ybJjzIxk2CFAw8WmD/dnzyqjJYXC4um/wfZHGQRnxxxh/dvaNWsk0
-	Gm88marip+OMhFCENRZ9duVTeyYz3VO5XZ9IsDXmV2YFCk4nvretRdO3iar85ZD9
-	ELqUACK2z5AHf7TUlXZjLw7IBXR/x8hnuW4BeKfA==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjb5dqn-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Sun, 13 Dec 2026 17:47:21 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BDH3CdJ3004815;
-	Sun, 13 Dec 2026 17:47:20 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhk9y9vkh-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Sun, 13 Dec 2026 17:47:20 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BDHlJIt9372194
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Sun, 13 Dec 2026 17:47:19 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6646E5805A;
-	Sun, 13 Dec 2026 17:47:19 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B82AC5805C;
-	Sun, 13 Dec 2026 17:47:16 +0000 (GMT)
-Received: from osiris (unknown [9.87.154.80])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
-	Sun, 13 Dec 2026 17:47:16 +0000 (GMT)
-Date: Sun, 13 Dec 2026 18:47:14 +0100
-From: Heiko Carstens <hca@linux.ibm.com>
-To: Muchun Song <songmuchun@bytedance.com>
-Cc: Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>, linux-s390@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-        Luiz Capitulino <luiz.capitulino@linux.dev>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-        David Hildenbrand <david@kernel.org>, Mike Rapoport <rppt@kernel.org>,
-        stable@vger.kernel.org, muchun.song@linux.dev
-Subject: Re: [PATCH] s390/mm: fix vmemmap for memory above ident_map_size
-Message-ID: <20261213174714.10198B51-hca@linux.ibm.com>
-References: <20261210115613.2684136-1-hca@linux.ibm.com>
- <20261213033405.3936029-1-songmuchun@bytedance.com>
+	dkim=pass (2048-bit key) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=RIsJeALA
+Received: from mail01.layka.lan (localhost [127.0.0.1])
+	by disroot.org (Postfix) with ESMTP id 4A51F807CA;
+	Sun, 13 Dec 2026 18:48:55 +0100 (CET)
+X-Virus-Scanned: SPAM Filter at disroot.org
+Received: from layka.disroot.org ([127.0.0.1])
+ by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 8RuMnAVhkTJY; Sun, 13 Dec 2026 18:48:54 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
+	t=1797184134; bh=KoIqV7TibA9m+OBQuOPdn71qI07xSE338PI6oR7oMV0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RIsJeALA/0qE2GAlAAWt6AqDPVZwy+fk7pTsRf++uov4QxOwvYSfyahJ34+anFQ68
+	 KeJRwRYwfkNO6wr6hiqOvwZyy2ZJFjl6XX9eJEaeF0CQ7987kBci+gMF7QZGLHVHaO
+	 1CzuOEwlGPQCMke9rt3rQ0+umOpFxwnfd5xk/QoqNCKwOpveqSpgU9BZX2uLsKKOcj
+	 PfzS7eB9QtQhnjj3Wc7AxUUWQAlMTbPrOoWrAo9d3X43zXCSj464swA51RLSWmHsTk
+	 Obn15uJ7hOMcNvhDMbq0fgdBcnhjudTBzehqKLROqKGyna+3tkubG36v+h0sZkF6MS
+	 w0Kb04edIC0nw==
+From: Rustam Adilov <adilov@disroot.org>
+To: Linus Walleij <linusw@kernel.org>,
+	Luiz Angelo Daros de Luca <luizluca@gmail.com>,
+	=?UTF-8?q?Alvin=20=C5=A0ipraga?= <alvin.sipraga@analog.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Rustam Adilov <adilov@disroot.org>
+Subject: [RFC PATCH v2 net-next 2/6] net: dsa: realtek: add new mmio interface for drivers
+Date: Sun, 13 Dec 2026 22:47:13 +0500
+Message-ID: <20261213174812.54542-3-adilov@disroot.org>
+In-Reply-To: <20261213174812.54542-1-adilov@disroot.org>
+References: <20261213174812.54542-1-adilov@disroot.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,72 +84,264 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213033405.3936029-1-songmuchun@bytedance.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: q8-aMlHLzoR8Ht7rHWY5oGDmNm-vHKBu
-X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b1eda29 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
- a=968KyxNXAAAA:8 a=fPAfGLMX9kPZK12MvWIA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDA2OCBTYWx0ZWRfX8oRO1klB4bJ2
- 1SOkC+Gs4LZiljJPjjlbRT5qg7Sx0G/mWPKj1ljP8h9iHOnPFIhy3M8ZEpLO7Y4gywCgAbzynd2
- 2xxR+dvHB4miq91OEjI83p2Q9PzTOzhPKwbALn67/573tcQkFwGPSyBQ6UAw3uvMPdmwFujJpg6
- 1n1xXFA1NevRnFz/cC7ePX4WB3BQBGpRKmQhSHRnlrAJ5RPi+1/+gOkfWvsYRDstjMuT/UeSuI0
- OjNYfoKkX1+GGNA7jkm+yI/YedRB+ULRYoJ2H0u+n3INmpANwCnussVfOxrSJ/eyLkTaurpeNrL
- uCyfV/D7U7P7ZPhtg9+fS209sdiEZSKX2U/67BnwzNKeiZExjOZJUgUrVv+rMv/KBytYbBl+G2D
- FwfAoIB5gEofsLhPs6EXcQ0vQEluvjQ1yrm/+S43GphGjLdtXzCCy8/uLm603Df40FUzaYI1uuW
- XKvlV8984yNeLl02fCQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDA2OCBTYWx0ZWRfX5SjGuhTdgjRS
- VtS8NQ65x2V3f5taqDSK9yK1CKSw+bgW82Qk2unncGeKjqmQDIeYUdSBaMGIJU+qGhRTwBgw8bL
- T3S2cW7ksKkm3HzS4hSsE24WQhmzCuc=
-X-Proofpoint-GUID: q8-aMlHLzoR8Ht7rHWY5oGDmNm-vHKBu
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0 phishscore=0
- priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130068
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 13, 2026 at 11:34:05AM +0800, Muchun Song wrote:
-> The identity mapping and the vmemmap only cover ident_map_size.  Since
-> s390 does not define DIRECT_MAP_PHYSMEM_END, the generic fallback of
-> (1ULL << MAX_PHYSMEM_BITS) - 1 is used instead.  That limit can exceed
-> ident_map_size, so mhp_range_allowed() may accept and
-> request_free_mem_region() may allocate physical ranges above it.
-> vmemmap_populate() and vmemmap_free() then operate on vmemmap addresses
-> outside the vmemmap area.
-> 
-> Define DIRECT_MAP_PHYSMEM_END as ident_map_size - 1, the highest
-> physical address for which the kernel can create struct pages, so that
-> the pluggable range stays within the area covered by the vmemmap.
-> 
-> Fixes: 4ef589dc9b10 ("mm/hmm/devmem: device memory hotplug using ZONE_DEVICE")
-> Cc: <stable@vger.kernel.org> # afe789b7367a: kaslr: rename physmem_end and PHYSMEM_END to direct_map_physmem_end
-> Tested-by: Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev>
-> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
-> ---
->  arch/s390/include/asm/page.h | 6 ++++++
->  1 file changed, 6 insertions(+)
-> 
-> diff --git a/arch/s390/include/asm/page.h b/arch/s390/include/asm/page.h
-> index 56da819a79e6..32a13d6d4358 100644
-> --- a/arch/s390/include/asm/page.h
-> +++ b/arch/s390/include/asm/page.h
-> @@ -203,6 +203,12 @@ extern struct vm_layout vm_layout;
->  #endif
->  #define ident_map_size		vm_layout.identity_size
->  
-> +/*
-> + * The identity mapping and the vmemmap only cover ident_map_size.  This is
-> + * the maximum physical address for which the kernel can create struct pages.
-> + */
-> +#define DIRECT_MAP_PHYSMEM_END (ident_map_size - 1)
-> +
+Add a new interface driver for MMIO connected realtek switches.
+That is platform driver just like realtek-smi but uses the syscon
+to get its regmap.
 
-Ah, just replied to the other thread. But I think this should be
-max_mappable instead. Guess Alexander can adjust this.
+Signed-off-by: Rustam Adilov <adilov@disroot.org>
+---
+ drivers/net/dsa/realtek/Kconfig        |  7 +++
+ drivers/net/dsa/realtek/Makefile       |  1 +
+ drivers/net/dsa/realtek/realtek-mmio.c | 84 ++++++++++++++++++++++++++
+ drivers/net/dsa/realtek/realtek-mmio.h | 29 +++++++++
+ drivers/net/dsa/realtek/rtl83xx.c      | 40 +++++++-----
+ drivers/net/dsa/realtek/rtl83xx.h      |  1 +
+ 6 files changed, 146 insertions(+), 16 deletions(-)
+ create mode 100644 drivers/net/dsa/realtek/realtek-mmio.c
+ create mode 100644 drivers/net/dsa/realtek/realtek-mmio.h
+
+diff --git a/drivers/net/dsa/realtek/Kconfig b/drivers/net/dsa/realtek/Kconfig
+index f1530ba0db61..aa4955fef4aa 100644
+--- a/drivers/net/dsa/realtek/Kconfig
++++ b/drivers/net/dsa/realtek/Kconfig
+@@ -30,6 +30,13 @@ config NET_DSA_REALTEK_SMI
+ 	  Select to enable support for registering switches connected
+ 	  through SMI.
+ 
++config NET_DSA_REALTEK_MMIO
++	bool "Realtek MMIO interface support"
++	depends on MFD_SYSCON
++	help
++	  Select to enable support for registering switches connected
++	  through MMIO.
++
+ config NET_DSA_REALTEK_RTL8365MB
+ 	tristate "Realtek RTL8365MB switch driver"
+ 	depends on NET_DSA_REALTEK_SMI || NET_DSA_REALTEK_MDIO
+diff --git a/drivers/net/dsa/realtek/Makefile b/drivers/net/dsa/realtek/Makefile
+index 600a20911c1d..0d3287952b31 100644
+--- a/drivers/net/dsa/realtek/Makefile
++++ b/drivers/net/dsa/realtek/Makefile
+@@ -3,6 +3,7 @@ obj-$(CONFIG_NET_DSA_REALTEK)		+= realtek_dsa.o
+ realtek_dsa-y				:= rtl83xx.o rtl83xx-qos.o
+ realtek_dsa-$(CONFIG_NET_DSA_REALTEK_MDIO)	+= realtek-mdio.o
+ realtek_dsa-$(CONFIG_NET_DSA_REALTEK_SMI)	+= realtek-smi.o
++realtek_dsa-$(CONFIG_NET_DSA_REALTEK_MMIO)	+= realtek-mmio.o
+ 
+ obj-$(CONFIG_NET_DSA_REALTEK_RTL8366RB) += rtl8366.o
+ rtl8366-y				:= rtl8366-core.o rtl8366rb.o
+diff --git a/drivers/net/dsa/realtek/realtek-mmio.c b/drivers/net/dsa/realtek/realtek-mmio.c
+new file mode 100644
+index 000000000000..ec68c982120f
+--- /dev/null
++++ b/drivers/net/dsa/realtek/realtek-mmio.c
+@@ -0,0 +1,84 @@
++// SPDX-License-Identifier: GPL-2.0-only
++
++#include "realtek.h"
++#include "realtek-mmio.h"
++#include "rtl83xx.h"
++
++static const struct realtek_interface_info realtek_mmio_info = {
++	.syscon = true,
++};
++
++/**
++ * realtek_mmio_probe() - Probe a platform device for an MMIO-connected switch
++ * @pdev: platform_device to probe on.
++ *
++ * This function should be used as the .probe in a platform_driver. After
++ * calling the common probe function for both interfaces, it calls a common
++ * function to register the DSA switch.
++ *
++ * Context: Can sleep. Takes and releases priv->map_lock.
++ * Return: Returns 0 on success, a negative error on failure.
++ */
++int realtek_mmio_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct realtek_priv *priv;
++	int ret;
++
++	priv = rtl83xx_probe(dev, &realtek_mmio_info);
++	if (IS_ERR(priv))
++		return PTR_ERR(priv);
++
++	ret = rtl83xx_register_switch(priv);
++	if (ret) {
++		rtl83xx_remove(priv);
++		return ret;
++	}
++
++	return 0;
++}
++EXPORT_SYMBOL_NS_GPL(realtek_mmio_probe, "REALTEK_DSA");
++
++/**
++ * realtek_mmio_remove() - Remove the driver of a MMIO-connected switch
++ * @pdev: platform_device to be removed.
++ *
++ * This function should be used as the .remove in a platform_driver. First
++ * it unregisters the DSA switch and then it calls the common remove function.
++ *
++ * Context: Can sleep.
++ * Return: Nothing.
++ */
++void realtek_mmio_remove(struct platform_device *pdev)
++{
++	struct realtek_priv *priv = platform_get_drvdata(pdev);
++
++	if (!priv)
++		return;
++
++	rtl83xx_unregister_switch(priv);
++
++	rtl83xx_remove(priv);
++}
++EXPORT_SYMBOL_NS_GPL(realtek_mmio_remove, "REALTEK_DSA");
++
++/**
++ * realtek_mmio_shutdown() - Shutdown the driver of a MMIO-connected switch
++ * @pdev: platform_device shutting down.
++ *
++ * This function should be used as the .shutdown in a platform_driver. It calls
++ * the common shutdown function.
++ *
++ * Context: Can sleep.
++ * Return: Nothing.
++ */
++void realtek_mmio_shutdown(struct platform_device *pdev)
++{
++	struct realtek_priv *priv = platform_get_drvdata(pdev);
++
++	if (!priv)
++		return;
++
++	rtl83xx_shutdown(priv);
++}
++EXPORT_SYMBOL_NS_GPL(realtek_mmio_shutdown, "REALTEK_DSA");
+diff --git a/drivers/net/dsa/realtek/realtek-mmio.h b/drivers/net/dsa/realtek/realtek-mmio.h
+new file mode 100644
+index 000000000000..e10e535f6b20
+--- /dev/null
++++ b/drivers/net/dsa/realtek/realtek-mmio.h
+@@ -0,0 +1,29 @@
++/* SPDX-License-Identifier: GPL-2.0+ */
++
++#ifndef _REALTEK_MMIO_H
++#define _REALTEK_MMIO_H
++
++#if IS_ENABLED(CONFIG_NET_DSA_REALTEK_MMIO)
++
++int realtek_mmio_probe(struct platform_device *pdev);
++void realtek_mmio_remove(struct platform_device *pdev);
++void realtek_mmio_shutdown(struct platform_device *pdev);
++
++#else /* IS_ENABLED(CONFIG_NET_DSA_REALTEK_MMIO) */
++
++static inline int realtek_mmio_probe(struct platform_device *pdev)
++{
++	return -ENOENT;
++}
++
++static inline void realtek_mmio_remove(struct platform_device *pdev)
++{
++}
++
++static inline void realtek_mmio_shutdown(struct platform_device *pdev)
++{
++}
++
++#endif /* IS_ENABLED(CONFIG_NET_DSA_REALTEK_MMIO) */
++
++#endif  /* _REALTEK_MMIO_H */
+diff --git a/drivers/net/dsa/realtek/rtl83xx.c b/drivers/net/dsa/realtek/rtl83xx.c
+index ad42c05d0a88..73179fe8ce04 100644
+--- a/drivers/net/dsa/realtek/rtl83xx.c
++++ b/drivers/net/dsa/realtek/rtl83xx.c
+@@ -6,6 +6,7 @@
+ #include <linux/of_mdio.h>
+ #include <linux/if_bridge.h>
+ #include <linux/etherdevice.h>
++#include <linux/mfd/syscon.h>
+ 
+ #include "realtek.h"
+ #include "rtl83xx.h"
+@@ -160,8 +161,6 @@ rtl83xx_probe(struct device *dev,
+ 		.reg_stride = 1,
+ 		.max_register = 0xffff,
+ 		.reg_format_endian = REGMAP_ENDIAN_BIG,
+-		.reg_read = interface_info->reg_read,
+-		.reg_write = interface_info->reg_write,
+ 		.cache_type = REGCACHE_NONE,
+ 		.lock = rtl83xx_lock,
+ 		.unlock = rtl83xx_unlock,
+@@ -189,20 +188,29 @@ rtl83xx_probe(struct device *dev,
+ 	if (ret)
+ 		return ERR_PTR(ret);
+ 
+-	rc.lock_arg = priv;
+-	priv->map = devm_regmap_init(dev, NULL, priv, &rc);
+-	if (IS_ERR(priv->map)) {
+-		ret = PTR_ERR(priv->map);
+-		dev_err(dev, "regmap init failed: %d\n", ret);
+-		return ERR_PTR(ret);
+-	}
++	if (interface_info->syscon) {
++		priv->map = syscon_node_to_regmap(dev->of_node);
++		if (IS_ERR(priv->map))
++			return dev_err_cast_probe(dev, priv->map,
++						  "regmap init failed\n");
++	} else {
++		rc.reg_read = interface_info->reg_read;
++		rc.reg_write = interface_info->reg_write;
++		rc.lock_arg = priv;
++		priv->map = devm_regmap_init(dev, NULL, priv, &rc);
++		if (IS_ERR(priv->map)) {
++			ret = PTR_ERR(priv->map);
++			dev_err(dev, "regmap init failed: %d\n", ret);
++			return ERR_PTR(ret);
++		}
+ 
+-	rc.disable_locking = true;
+-	priv->map_nolock = devm_regmap_init(dev, NULL, priv, &rc);
+-	if (IS_ERR(priv->map_nolock)) {
+-		ret = PTR_ERR(priv->map_nolock);
+-		dev_err(dev, "regmap init failed: %d\n", ret);
+-		return ERR_PTR(ret);
++		rc.disable_locking = true;
++		priv->map_nolock = devm_regmap_init(dev, NULL, priv, &rc);
++		if (IS_ERR(priv->map_nolock)) {
++			ret = PTR_ERR(priv->map_nolock);
++			dev_err(dev, "regmap init failed: %d\n", ret);
++			return ERR_PTR(ret);
++		}
+ 	}
+ 
+ 	/* Link forward and backward */
+@@ -237,7 +245,7 @@ rtl83xx_probe(struct device *dev,
+ 
+ 	dev_set_drvdata(dev, priv);
+ 
+-	if (priv->reset_ctl || priv->reset) {
++	if ((priv->reset_ctl || priv->reset) && !interface_info->syscon) {
+ 		rtl83xx_reset_assert(priv);
+ 		dev_dbg(dev, "asserted RESET\n");
+ 		msleep(REALTEK_HW_STOP_DELAY);
+diff --git a/drivers/net/dsa/realtek/rtl83xx.h b/drivers/net/dsa/realtek/rtl83xx.h
+index d86447121276..c727e772ff14 100644
+--- a/drivers/net/dsa/realtek/rtl83xx.h
++++ b/drivers/net/dsa/realtek/rtl83xx.h
+@@ -6,6 +6,7 @@
+ struct realtek_interface_info {
+ 	int (*reg_read)(void *ctx, u32 reg, u32 *val);
+ 	int (*reg_write)(void *ctx, u32 reg, u32 val);
++	bool syscon;
+ };
+ 
+ void rtl83xx_lock(void *ctx);
+-- 
+2.56.1
+
