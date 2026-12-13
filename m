@@ -1,54 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.191
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797146930;
-	b=hgyrOs09WtJaRWfHb1dSByz0v1euOOuzFlhlwkgk+SFHIT3CvAlyznpcCmG7aTJMNWxb
-	 kaXoaHysMB31otU861XWq1r2uwE1o4GnttThxl2RP40F90Nr6dH2eMdR60EIgokoYBjNg
-	 xWH8iJbqzldIm2dOqgTZ+knU7SQINL0uoho+pc8H0Ux5hKKw9fiY9pT7nwXRZFVrcOVxF
-	 Zx9tGPQsmGIMY/lqIZHmbi1Ybq7MKfgz47iG4mYLk00iQatJ4i+sandYACRQO6QZMm1rn
-	 R24sM9bZ9F7itP+31zn0FCgre4t4iQwTC0o6kFmWQ51Yv1AGL7HPXyvyfZBE/FQndmw==
+	t=1797146975;
+	b=BzP0ighs4aAVet7lr+BbFEoB9HtDxyzbFwl7A3A8aXtXrYMuEOSU3765IbSfBwjh+2Wz
+	 eNFYbwmHMBlhFknLv2ZJpJDtEvBCWTESTUVQh4T4quxQ8Q7f1DcaFr3aYhHOr5c3oXvLy
+	 A9AeQ9MRjfzRUmstQdbDL1Pp1ZqLa9Y0ar8/qrM6v6TmehrBbwSsyjMxI5JnMpq89yE/6
+	 FC5Fayqa4kpv5kxVgU7IkgjDN06Fvy5yr0TmWXXPv63Uizkf0aSsghfVjZNsNIASaLwN+
+	 WNDp08JKXquw/abuxt3gjEfJj8S5mDIhHACULslVcY5HEvCCOwGmru7KlSVcTA/WovA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797146930;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=fcojgxzn1FhQsesJ8k6DhkyWwWGct3SjO2WuNMq6fW0=;
-	b=uZm4yjzJ993kdtimZUTo/zMVc4t4TwI0G82K1qABKMbEkkXxGEKzm/7lIMvMy0tbV3xR
-	 ht7MM0iuieUtGBR9QmGA3Tfah+L0kBQhAv8RCHnMuz7jbgS/Rd93wiwbR1baCKdDmGozs
-	 tlicyUunv1WK0GOdy3c7J2H7EIzcbrB4Jfdi0iU3BJdEcAvX2cR9pHMYZrXk5AW+NBncs
-	 oangZguANr9BfD715t4nWDmMHZbXfWufcozAQqTk7alwt2ZDH2np7DOVfSLi72laLXtnH
-	 Wqx6s0+5YvnOxGsWxrVDA7NkB8Eu4qSuJDPdolAI1fWcONE++uvcDDwBHUuhA9LVB5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797146975;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version;
+	bh=pMDzWpwhijNHNzTUzPBKH6l4RFi+X8u79E9jFT0hLYg=;
+	b=XMWbt/iWhefpHvUFTExbcfo91Q4KYHpDC+tQxpnmJux4icCB6A8Q5jwdN9VgP8ee/Jz5
+	 MDEpj6gC98B5wetLTNjgoN/qVNCdztsAP4yLQSAUcwYKNc0IpqDqIFIE92RiC4uyCZ0jQ
+	 y3N6TYhBdxRSethZH3rxLYo/wyJA7QfJv/1CY/p2TzHbfwpacBs8KtiYmeM28kAjYPLlv
+	 tn+u4xjk2UkZIukBLFJonvjFxB3ss/7c+Qu9sbe9q2nkUPgs65nSbL1LoKco1lMryQA06
+	 3QsNA5UlUp4DXUCnCyghsY2e0+jt2jlytlHH5yEwhifA0cuLtSILQHU5RHOil/2F1RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lzxz3D2X;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=yosoro.hk;
+	spf=none smtp.mailfrom=yosoro.hk;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="b/m9+tsZ";
+	arc=none smtp.remote-ip=203.205.221.191
+Received: from out203-205-221-191.mail.qq.com (out203-205-221-191.mail.qq.com [203.205.221.191])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7497606A31D;
-	Sun, 13 Dec 2026 07:28:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 565FD606A327;
+	Sun, 13 Dec 2026 07:29:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 565FD606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yosoro.hk
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=yosoro.hk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lzxz3D2X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C7251F01563;
-	Sun, 13 Dec 2026 07:28:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797146929;
-	bh=fcojgxzn1FhQsesJ8k6DhkyWwWGct3SjO2WuNMq6fW0=;
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=b/m9+tsZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797146970; bh=pMDzWpwhijNHNzTUzPBKH6l4RFi+X8u79E9jFT0hLYg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Lzxz3D2XT+5iXWuiCw8k4zWpyNWAvt0Xyn6q3lX6wZtU8ek2LKQQeY5qZd6fAxfv+
-	 lcJeC/bkosM4REncrotfVnuNrdgiaMk1NyDYAplTrEPVNXjba2zPKYWjQzUCT+wzhc
-	 +8OsWl5jkewYGG81U5PtbboSV9fXBBFXAHUZxkqo6DFoniZFhhUhISuPqlWoWmCAKn
-	 cZqLAlogNKyavZ9Xl/O+WwtgIOCrMAZ1YWTBCMR+e8imsXX0hgaQxgqIo+YKFhpgtq
-	 cd0pzEWakre0MvYUm6xX8bW9iUQFpBPEyCaLnMd4IF75eDN1DI39F2LgkkueXtoB3X
-	 9Oj5J7WewKP8w==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Matt Wu <wuqiang.matt@bytedance.com>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org, Shashank Mohan Jain <jain.sm@gmail.com>
-Subject: Re: [PATCH 1/2] objpool: keep objpool_push() correct when a push from NMI nests in it
-Date: Sun, 13 Dec 2026 16:28:46 +0900
-Message-ID: <undine-1797146926779344780-9909f235b96f0168@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <11c3ffcb95c54bd7a67b19d3f0ae678e.1@linux-foundation.org>
-References: <11c3ffcb95c54bd7a67b19d3f0ae678e.0@linux-foundation.org> <11c3ffcb95c54bd7a67b19d3f0ae678e.1@linux-foundation.org>
+	b=b/m9+tsZrKoRGUVlJQ6A0h8MxYVR32tkRcRhYKWImpyxI0UpQ+g9KbqdzkgUbhyT5
+	 PP7i4LiHmYqFbmejK0dOnFmpCs1XLxEYH2Uh/ancHpPryjutXgrIn6gGh3FCKs+1E1
+	 mFnEwwytkqC0KfXTmH7l+3D+QV6MqY8fgxBacNVI=
+Received: from [192.168.123.32] ([2408:824e:2703:9a11:534e:5a92:e3f7:7e0b])
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id 75AAA24E; Sun, 13 Dec 2026 15:29:26 +0800
+X-QQ-mid: xmsmtpt1797146966t0f47y67x
+Message-ID: <tencent_84A3908D2864007945537425302295000005@qq.com>
+X-QQ-XMAILINFO: MQAOa38Yz/8/6VzOka20taOm97X8SzUmpQDN2nNg9wtu7Xg3Jq6ScNGUaKSJdb
+	 BrjlSUZYGOqUDf/BYvW+9yjkg457u6pViGTqjP3j3+JJJDv88UXtffbNfwxvknWVC+PjD3r08H1h
+	 N8N+iYBBKMngQPaSSadxQTsBVIIYImVdYpBszRpc2wwPELRtjq5o5/9jiwV3sLl6Ea7KlydG2x1O
+	 JWYlYZRcx3RJClGvywF6chQAUEkUS7QCoDm47xpFasuGudcKWXuWzpmrzf551H7MT4ge392baSKH
+	 pHUdSWU1ZuRH2MSmggbAFlprUHOBVyd/RTJHdPvY9KBhzsEXQMVNmPh1g3+rgn6p5A7GLKomrMDZ
+	 qrjfmDtjOJvNCbmLERPcdLADSNTl4eAEb2p6d1bgNoC1GG8hyE81B2CFOL/rsEK9gkThATWd+5hy
+	 9cmEBHhQRQgEzAb2AiAS0yr2IzAYabLz8ALfI2UCbZNqUIoCxhHCVX7IOxIZQTJAGueOVjCYMXIW
+	 akxUATp3B8DjQ4Sm288TLxfUtEJMmoCV0/baqmxbgaU7HMFgiziacDOEpewW56WVAVyoqsH1OjMh
+	 CnxjqjI9JwVEEctooL8izE+A6X86X2zUGyVt4Hu6/5+cPXjEljWyHxDyxgXpgmrA8KWUVUN83Jxa
+	 yEp13Wv0cGa2n2ebRt4c7OGvbYRpJ7wZm5dqtijvHUFscDcVjWd9ZDGtaxTAnHHXN2xEard9Pibs
+	 aGmzmj6jD1lKpmPXnJqKUOPAs50viVUoa3SiLNRIbqLzNU/5+pcIxKqnN5fXAD1ORiLFLLjjo8NQ
+	 A3yFKBrf1tTMa+uptkWB6fLUFHMv7bnMBGu+rsPfO6gkZR/lt3W0+49taaCCatPk3J2V5MxUGu3t
+	 MMt9PHHAuC/T9nyERB5LFIUxt9ZHq0vMwdONxejkl5ATcRZbEPvahhXU/Qkn1IanSNb9iQzuzsiV
+	 gTEbmBZJl0lg06tpynQyg/fckg0wpNufQPFEJM/3hDPLSBj/raMcIK18M8O1HeVR397n6KL4kzGl
+	 EPHsFX8dSr+AhsgSez0E8i9qlHZKYOxRBvUosPt8sWnp0VNFrTHIyU3VbzJ1GEncewKfpgESGwmo
+	 mkf2RmnY4/MM3z2xwrsEsPSiwfWVG9tsKJG2oA
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+From: NanamiKite <nanami@yosoro.hk>
+To: Siratul Islam <siratul.islam@linux.dev>
+Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ Nuno =?utf-8?q?S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Uwe =?utf-8?q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] iio: imu: Add driver for QST QMI8658C
+Date: Sun, 13 Dec 2026 15:28:51 +0800
+X-OQ-MSGID: <179714693109.2875179.7185244356747561494@yosoro.hk>
+In-Reply-To: <179709192435.8936.17878739446845630260.b4-review@b4>
+References: <20261212-qmi8658-v2-v2-0-05e7dc8d1a7d@yosoro.hk>
+ <20261212-qmi8658-v2-v2-2-05e7dc8d1a7d@yosoro.hk>
+ <179709192435.8936.17878739446845630260.b4-review@b4>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,190 +88,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
 
-Hi,
+Hi Sirat,
 
-On Tue, 08 Dec 2026 20:36:48 -0800, Andrew Morton <akpm@linux-foundation.org> wrote:
-> From: Shashank Mohan Jain <jain.sm@gmail.com>
->
-> objpool_push() adds an object to the slot of the local CPU with
-> interrupts disabled. It reserves an entry with a cmpxchg() on
-> slot->tail, writes the entry, and publishes it with
-> smp_store_release(&slot->last, tail + 1).
->
-> A push from NMI context can still interrupt it and push to the same
-> slot. kretprobes may run in NMI context since commit e03b4a084ea6
-> ("kprobes: Remove NMI context check"). At the time, kretprobe instances
-> came from a CAS-based lockless freelist, which tolerates that. Commit
-> 4bbd93455659 ("kprobes: kretprobe scalability improvement") moved
-> kretprobes and rethook to objpool.
->
-> With rethook, rethook_trampoline_handler() recycles instances with
-> objpool_push() after the user handler has run, when no kprobe is marked
-> running anymore; rethook_flush_task() does the same. An NMI that arrives
-> during such a push and runs a function probed by the same kretprobe takes
-> an instance in pre_handler_kretprobe(), and when the function returns
-> inside the NMI, pushes it back to the same slot. This needs a kretprobe
-> on a function that runs both in NMI context and outside it, for instance
-> one that perf calls from the PMU NMI handler on x86. Before v6.14, fprobe
-> also used rethook and could push from NMI the same way, with one pool
-> shared by all functions of an fprobe.
->
-> kretprobes without rethook are not affected: kretprobe_trampoline_handler()
-> and kprobe_flush_task() run under kprobe_busy_begin(), so a kprobe hit in
-> NMI context is counted as missed.
->
-> If the NMI lands between the reservation and the publication of the
-> interrupted push, it reserves the next entry, writes it and moves
-> slot->last past the entry of the interrupted push, which is not written
-> yet:
->
->   CPU0 (irqs off)          CPU0 NMI              CPU1
->   ---------------          --------              ----
->   reserve entry t
->                            reserve entry t+1
->                            write entry t+1
->                            last = t+2
->                                                  pop: t < last,
->                                                  returns entries[t]
->   write entry t
->   last = t+1
->
-> This has three effects:
->
-> - A pop on another CPU can take entry t before it is written. It gets
->   whatever the ring held at that position: NULL, or a stale pointer to
->   an object that was popped earlier and may still be in use, so the same
->   object is handed out twice. The object pushed at t can never be popped
->   again, so it is lost to the pool.
-> - The interrupted push moves slot->last backwards. If both entries were
->   popped in between, head is now ahead of last, and
->   __objpool_try_get_slot() spins with interrupts disabled until the next
->   push to that slot. Only the owning CPU pushes there, so a pop on that
->   CPU never comes back.
-> - Even without a concurrent pop, the entry of the NMI stays invisible
->   until the next push. The WARN_ON_ONCE() sanity check can also fire
->   spuriously, because it compares a snapshot of tail taken before the
->   NMI with head read after it.
->
-> During the review of objpool, nested pushes were assumed not to happen
-> because the push runs with interrupts disabled. kretprobes push from NMI
-> context, though.
+On Sat, 12 Dec 2026 22:12:04 +0600, Siratul Islam wrote:
+> > None of the existing drivers under drivers/iio/imu/ or the QST
+> > magnetometer drivers (qmc5883l, qmc6308) match this hardware: the
+> > QMI8658C uses the QST/FIS2108 register map (WHO_AM_I 0x05 at 0x00,
+> > CTRL1..CTRL9 at 0x02..0x0a, contiguous 16-bit output registers at
+> > 0x33..0x40, soft reset 0xb0 to 0x60, and coupled 6DOF/accel-only ODR
+> > encodings).
+> >
+> > This initial submission covers I2C direct-mode reads with both sensors
+> > enabled while bound; hardware FIFO buffering and runtime PM are left for
+> > follow-up patches.
+> I thikng the reasoning for a new driver in the cover letter should be
+> enough.
 
-Good catch! Yes, I have confirmed that these things can occur.
+Will drop this paragraph from the commit message in v3 and keep it in
+the cover letter.
 
->
-> Publish the entries in order instead:
->
-> - A push advances slot->last only while last points at its own entry,
->   meaning all earlier entries are written. It then also publishes the
->   entries of pushes that interrupted it, which have completed by the
->   time it resumes.
-> - A push that interrupted another one leaves slot->last alone. The
->   interrupted push publishes both entries when it resumes.
-> - This needs a cmpxchg(). Masami sketched a plain-store version of
->   this catch-up loop during the objpool review [1]. With a plain store,
->   a nested push can take over as soon as last reaches its entry and
->   publish it, and the store of an older tail by the interrupted push
->   then moves last backwards, below head if a remote pop took the
->   entries meanwhile. A pop from NMI on this CPU would then spin
->   forever, as the interrupted push cannot resume to repair last.
-> - Read head for the sanity check only once the entry is reserved.
->
-> Without nesting, the push now costs one cmpxchg() and one extra read of
-> tail instead of one store.
+> > +#define QMI8658_RESET_DELAY_MS		20
+> Why define this as MS but the following as US?
+> > +#define QMI8658_READY_POLL_US		(10 * USEC_PER_MSEC)
+> > +#define QMI8658_READY_TIMEOUT_US	(500 * USEC_PER_MSEC)
 
-OK.
+Will switch to QMI8658_RESET_DELAY_US (20 * USEC_PER_MSEC) and drop the
+multiplication at both fsleep() callsites in v3.
 
->
-> Found with a TLA+ model of the push and pop paths (sequentially
-> consistent memory, one level of nesting), with a task push that an NMI
-> push can interrupt at every step and pops on another CPU. TLC finds pops
-> of unwritten entries, objects handed out twice and last moving backwards
-> with the current code. With this change it finds no violation for up to
-> five objects, four task pushes, three nested pushes and five remote
-> pops. In the same model, the plain-store variant hands out no bad
-> objects but lets last fall behind head.
->
-> On 4-CPU UML, the KUnit test added in the next patch lets an hrtimer
-> push while a task push is in progress. Before this change, it leaves
-> 6960 to 7053 entries unpublished in 5 seconds. With a popper on another
-> CPU, it hands out objects twice and loses them until all 30 objects of
-> the task are gone. After this change, none of these happen (3 runs
-> each).
+> > +static const struct regmap_range qmi8658_volatile_ranges[] =3D {
+> > +	regmap_reg_range(QMI8658_REG_WHO_AM_I, QMI8658_REG_REVISION_ID),
+> You sure these are volatile?
+> > +	regmap_reg_range(QMI8658_REG_CTRL9, QMI8658_REG_CTRL9),
+> > +	regmap_reg_range(QMI8658_REG_STATUSINT, QMI8658_REG_GZ_H),
+> > +	regmap_reg_range(QMI8658_REG_RESET, QMI8658_REG_RESET),
+> This too?
+> > +};
 
-Let me pick this to probes/fixes.
+Good catch on WHO_AM_I and REVISION_ID: they are fixed read-only IDs,
+so I'll drop that range from qmi8658_volatile_ranges[] in v3.
+
+For QMI8658_REG_RESET (0x60), I think it needs to stay volatile: it is
+in wr_table and triggers a self-clearing soft reset on writing 0xb0
+(Table 27), outside regcache_drop_region(CTRL1, CTRL8). Keeping it
+volatile prevents REGCACHE_MAPLE from caching 0x60 =3D 0xb0 and replaying
+a reset if regcache_sync() is used later (e.g. for PM).
+
+> > +static int qmi8658_set_samp_freq(struct qmi8658_data *data, int val, int=
+ val2)
+> > +{
+> > +	unsigned int odr_field;
+> > +	u8 ctrl[2];
+> > +	int idx, ret;
+> Reverse xmas tree. Or if you like the "int ret" to be the last, declare
+> it separately.
+
+Datasheet Section 16.1 notes that configuration registers (Table 22) do
+not support burst writes, so I'm switching this back to two single-byte
+regmap_write() calls in v3. That drops ctrl[] and restores reverse Xmas
+tree order as well.
+
+> > +static void qmi8658_power_down(void *ctx)
+> > +{
+> > +	struct qmi8658_data *data =3D ctx;
+> > +	struct regmap *map =3D data->regmap;
+> > +
+> > +	regmap_write(map, QMI8658_REG_CTRL7, 0);
+> Could this "0" be more readable as a define or with a comment?
+
+Will add a comment here in v3.
+
+> > +static struct i2c_driver qmi8658_driver =3D {
+> > +	.driver =3D {
+> > +		.name =3D "qmi8658",
+> The part you are adding support for is "QMI8658C". So it should say that
+> here as well as in the filename.
+
+Using "qmi8658" for the filename, Kconfig symbol, and driver name while
+keeping "qmi8658c" for compatible, i2c_device_id, and indio_dev->name
+was intentional: comparing the QMI8658A (13-52-25 Rev A) and QMI8658C
+(13-52-27 Rev A) datasheets, both chips share WHO_AM_I =3D 0x05, the same
+register layout, and the same 28.025..7174.4 Hz 6DOF ODR table,
+differing for 6-axis operation only in gFS =3D 0b111 (+/-2048 dps on
+QMI8658A vs NA on QMI8658C). Keeping the base "qmi8658" name for the
+driver and module seemed cleaner given that overlap, though I'm happy
+to switch to "qmi8658c" if that's preferred.
 
 Thanks,
+NanamiKite
 
->
-> Link: https://lore.kernel.org/20260928084125.67104-1-jain.sm@gmail.com
-> Link: https://patch.msgid.link/20260928084125.67104-2-jain.sm@gmail.com
-> Link: https://lore.kernel.org/all/20231012230237.45726dfad125cf0e8d00ba53@kernel.org/ [1]
-> Fixes: b4edb8d2d464 ("lib: objpool added: ring-array based lockless MPMC")
-> Signed-off-by: Shashank Mohan Jain <jain.sm@gmail.com>
-> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-> Cc: Masami Hiramatsu <mhiramat@kernel.org>
-> Cc: Matt Wu <wuqiang.matt@bytedance.com>
-> Cc: <stable@vger.kernel.org>
->
->  include/linux/objpool.h |   37 +++++++++++++++++++++++++++++--------
->  1 file changed, 29 insertions(+), 8 deletions(-)
->
-> --- a/include/linux/objpool.h~objpool-keep-objpool_push-correct-when-a-push-from-nmi-nests-in-it
-> +++ a/include/linux/objpool.h
-> @@ -194,19 +194,40 @@ __objpool_try_add_slot(void *obj, struct
->  	struct objpool_slot *slot = pool->cpu_slots[cpu];
->  	uint32_t head, tail;
->  
-> -	/* loading tail and head as a local snapshot, tail first */
-> +	/*
-> +	 * Only the local CPU pushes to its slot, with irqs disabled, but a
-> +	 * push from NMI context (a kretprobe'd function returning in NMI)
-> +	 * can interrupt this one at any point.
-> +	 */
->  	tail = READ_ONCE(slot->tail);
-> +	while (!try_cmpxchg_acquire(&slot->tail, &tail, tail + 1))
-> +		;
->  
-> -	do {
-> -		head = READ_ONCE(slot->head);
-> -		/* fault caught: something must be wrong */
-> -		WARN_ON_ONCE(tail - head > pool->nr_objs);
-> -	} while (!try_cmpxchg_acquire(&slot->tail, &tail, tail + 1));
-> +	/*
-> +	 * fault caught: something must be wrong.  Read head only after the
-> +	 * reservation: a nested push and a pop on another CPU could have
-> +	 * moved head past an older snapshot of tail.
-> +	 */
-> +	head = READ_ONCE(slot->head);
-> +	WARN_ON_ONCE(tail - head > pool->nr_objs);
->  
->  	/* now the tail position is reserved for the given obj */
->  	WRITE_ONCE(slot->entries[tail & slot->mask], obj);
-> -	/* update sequence to make this obj available for pop() */
-> -	smp_store_release(&slot->last, tail + 1);
-> +
-> +	/*
-> +	 * Update 'last' to make this obj available for pop(), in order:
-> +	 * 'last' must never move past an entry that is not written yet.
-> +	 * If this push interrupted another push to this slot, the entry of
-> +	 * the interrupted push comes first and is not written yet: leave
-> +	 * 'last' alone, the interrupted push publishes both when it resumes.
-> +	 * Pushes that interrupted this one have completed by now, so publish
-> +	 * their entries too.  A plain store is not enough: another nested
-> +	 * push can take over publishing as soon as 'last' reaches its entry.
-> +	 */
-> +	while (try_cmpxchg_release(&slot->last, &tail, tail + 1)) {
-> +		if (++tail == READ_ONCE(slot->tail))
-> +			break;
-> +	}
->  
->  	return 0;
->  }
->
-
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
