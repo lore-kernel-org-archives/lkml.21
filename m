@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797189391;
-	b=J1Or9/IYoCLMMzoZK9MwFCEBgUR66IUwYVix/rWWHLAJqbK4beLPMt4xzaVJH6VcvniS
-	 TXCMDxan0euXiWwjQhGt+xdGyTzFWDGTcR3XaGYRewnWfQtWEeZKoN2W2Lda7UA5zboGn
-	 M4ZZ/j2xVLJlC0+54fD2dxwONNxWWICAZG4GAw6T0CSBmNtkVpxcGfUyq4jSmw+CBDY4s
-	 jXpEo2uwECwaIFsnC7uFf3MGadsjpBtyhcwTyvzcgDMBb3yZJh7n7N0gxiLyCBgFkjcJu
-	 viLumVGgWwnle371nFAopnX0sREpigf0wxqTC8DXmnoZognHI63Ub7AZGyhBYlNbjVA==
+	t=1797189402;
+	b=J1fK8UYUF0b10t5PbGNU6iJre/PS5bOfiF2zrv9LiIWurBZAtGH3oPPQNtgT3lRkKxSj
+	 SHdMQRusE5MdtPK4Ius+LrKZuAiU0q4pBz3R0a+vnhOHXFd+TpPyVl0i9ClTYiysEZa1v
+	 W4EMrvi65w1uNdEaFC0e5UgeM39oV8Tk5JKjdZP3aqJpTd6bRGmbSjGBWS6uCU+gKxnof
+	 burYar9S+lCB+416ajcWih4rGXeiE0JoTPsggwjCHDMNKFz1aecWuirw692+Gp7Jjm33n
+	 KeLcre4orEEUqk3WwduXhF9IZ7/d0WDRMqu5CLEp9xLBgjffEcdo1FoQt7vO0SiYTNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797189391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797189402;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=lEtQ3/b2w76hOoeNOaLD0rYpH3sbFprvh0j2/c66JVU=;
-	b=A5yoncBb4DqM1vQ68KCGHyWqeNCxR0RBXOKgYhsa3yUU/iotN0epIFxWdlq+aSgRgQsG
-	 fSsoWXXJK6qFqNJcKAynfcUvb9bg2lWel3zx0g/TJbEZdaDuBpsA6I2v/QABwmLutTdO+
-	 aHo+KSb8DzqTXI2WL0bnWz2KZRhD7EzZXTJ7joY47gQB++xEhnAhjlhZ9NHaYPgpYkNdR
-	 NbpE9H2wYcpKZoQ3PC10F8KMxp5UuGjHLhIvvJtQIoeiqLYVs6jJ5iKo9Y9V+afyDw7Nu
-	 tQJe7lFbePBD7vZwgRSpismaQIvdomSqbvNwWWZddq/OxTShTVPUoxCqbwLKfZmqs9Q==
+	bh=rYnx+LGpKXitz/MTYM6xowxfzmQbikJHlqvRwGclqsQ=;
+	b=hwn297s06ymt7JHlLS8VTzJzmNnbBIX0kiSOHgw2c0hlHAwBFDgdhmNW3OqzNCqzyljW
+	 YMXNm4wRUoeqcMxKmD+sto2dicZdj316uX3WN2Y70+qAo72DwsREQvlx07huSAX5m7DnG
+	 hAOaY7Pk9vQ0jReAfeU0sz4TFQfw6wkDWisbzGG3lKCV29mySIc+ZnM+hPjAsYQkFhS2P
+	 wqsai8m8+Q/MLzldK1ySiWHNk+ftmEusR63CoMMb7gFlEmciTVzE7oU4XOISf91PH2Nm6
+	 693vEdvhSdTMlKp8K6JZjTRCG/s4TKDclfjgWM19cANmzu0uQGk10/A19YzuYj0SzfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DOozJt+8;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kGZts9SG;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4174A606A32E
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 19:16:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4174A606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BD45606A32E
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 19:16:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BD45606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DOozJt+8
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-3874781f6easo198760eec.3
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 11:16:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kGZts9SG
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-33c10faf6easo219473eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 11:16:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797189390; x=1797794190; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=lEtQ3/b2w76hOoeNOaLD0rYpH3sbFprvh0j2/c66JVU=;
-        b=DOozJt+845gNb3OgjvH6dsj+8+DrNp7K7PiqXiXm3r8Nmk0oDevK3mkP+uW1oupHAx
-         WhSs5MgjEqNDTHAyUFoLnttXxhtHo/WupL0i+c5ZKnyFLqwF8V9b01sPB7xOpT6xqPYR
-         5Pbd6DvzMzOuWvr+r2+PWbr7oEcJsLc6nsp4ej/u6FXko7EsOhTRTOFRDSo2YpmsnddM
-         R0PmwhVL1vNZVouVERFNU6+k5iNbWojlaIx6RcLFI+8iXTWorkpLjXoCvH+8GESs/b+c
-         2HxbYuwoVUFwumq/WA/fZ9hRk9fP/0EIxfEisUprY7OfgvUqLkjdBL+2QVvEGormrjar
-         eltA==
+        d=gmail.com; s=20260707; t=1797189401; x=1797794201; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rYnx+LGpKXitz/MTYM6xowxfzmQbikJHlqvRwGclqsQ=;
+        b=kGZts9SG78xAQ8zju14+Xc297Lj7aebmxxhGcYwH1mptBTj/UicHRcqlNKAXQV2+m/
+         U0a2JoN5vwxGkpky2+DoB4HPlp2QEpuZ1fdf3LdlLBv0KjYnKrhj53l3qBKL60cirIRk
+         KT16ET+5+XHYD6hwdB1bWJ6vDBZp/5suqtcUiBmksym6RdaTq+YIedvb4Pxv8hsZQIt3
+         3w0AoE09EAY89kYtZcjENG7HnQ29gUx3byjcDKmDTBFMeWJCabVN+JwfljGbEIschx1D
+         5ekvQh+hUMi0kZ6zn/ijZazMmb96k5PG0GlgUhLYN1302L0r6IevxZ3o/owvDfE8AqOJ
+         ycFg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797189390; x=1797794190;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=lEtQ3/b2w76hOoeNOaLD0rYpH3sbFprvh0j2/c66JVU=;
-        b=mCNbERmLNZ8YNUZCOu/Xc013rOmS3bjpB/jRPYPuY/kxcnywSFCtY1WLWnBPVaNgEu
-         uT2OveNbtvqpqmt7P9E3yin+dAjvk7/ah4YPKguuW0s0XQme/K9cqxU36U827sniRH4Y
-         CWuvw0aOLLfI+WN+DznKBIFdOHGOzb84AZ1HfOCbSPIYoDibQZkJj6bOa1fes/37Rojk
-         shnpgShSrqek9IMxTz/VubCz6hVZCbLKt1a+oBU71Z39qV+DGq/mUgqrpmFtthec0uc7
-         cbcoAmWTxoTTtxmegtodbvcNkM8Yx2q59gbrQm6zB1Bla4KwXWdgKV2FGDTxV7m5MFDh
-         QkYw==
-X-Forwarded-Encrypted: i=1; AL+hErF4Z6DfBCYBnkj0oukUG/EGpf37RSB/aLUw+v75C/xT9Wml8iXFLfxU/hYP6ULyMUsuRA/TZ/jnFHZvkZc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHiXnnkstr0d0cflZo+kE7zWxcAwxx+C1yU3vyliKdnUrri9zuA
-	hzd00W+aiBpH1q7xSLOfgIbbICmt60zWs/V1+jcIab2M6pZeWLq9eZIN
-X-Gm-Gg: AZFdTZeJw265okazN4ugd/27BJ+0E8Dh9zF+yTlUrMmYJ+12lngNjkMYjSiu6RJNLwE
-	fkmRI/cdCax3kI96MjckPXT5fgd9amA0MqoXfV49BeSdXoxmW7ZlWlDEzGppabTJNDEYZllBKj0
-	8khIUXnljAaBLxwgo2hCN8F4R3PwMmjKQ1UQfD9juuBm/Da5cGQ5gR+amjFDB1dtoTB4ZtH4Q/w
-	KHJShpFrA+AX80g4JJDO7ZIZOUpaP3QNVx2COGHnov7k0AQ9Q9u4rK65KmdUQg8LvC8uijYBcAA
-	8fHMYlLr0LbnWUrIyUQx9fC85BHjoObNkfSgYZTGKlPONkR6Ycr+CA0JtpSwmBuHFNO6CKFNO0z
-	cW/YlAC2mx4ROkccTovMDrimykyyUZbETR/n04CiKKYJO9MUTtp5bBW0UqlqWr0UV7EFwKisLI5
-	bxWuuLBkhsYU6wCYlpVKsUHiPKivXOqFr7NXVVx3CiQ3KkmUK2Qub3rYjg7jCEdpKYDrSa9nMZk
-	a2ebpyQdX8UWrbd2Fde2+JpGRbuUpdYckSovGRrJAkgtwwVgvm4dvw0itiJPzAitNreydo86YWV
-	4rf1ai4bwMiYK4YBr+akdccNVrDCWM7figSm4wHpdiKEZZDgRNOjLZsNY714xsdL
-X-Received: by 2002:a05:7301:4281:b0:389:9ecb:135c with SMTP id 5a478bee46e88-389f4550378mr7647774eec.0.1797189390205;
-        Sun, 13 Dec 2026 11:16:30 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797189401; x=1797794201;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rYnx+LGpKXitz/MTYM6xowxfzmQbikJHlqvRwGclqsQ=;
+        b=TSvbMrqMMw8niqfgV+EHwSiEi1uEKc/dsvU0Y4yZ+rgDagNGk0sIScA3rGp5Py/id+
+         3N74gZ+XoqEQ561+ZrQN5IjfBdqZbrT49IrMa0xWmyTOF81TGb+E+1O09Gjj56iaSErP
+         cor9lw0IKBMqWsKME7gozReUwN/1paEWC1bZ8QosNgWCcuNOnOxk5DXK6tW2IWPBbC5K
+         PpVpfDm8ep5hYc/31kQoouGnj4QBdhxUygNIpmRA3myJHGcHXCBDFefGSJhol2XBVgCy
+         YIdOlA+XbWNtjetodv+1xXcPRsKIxG4TrZpaXHHwWSqr/a6vzT+85H+f9t0oQfe0dZV9
+         LqVQ==
+X-Forwarded-Encrypted: i=1; AL+hErGaD2vejltPOwRGRnj4nVJA9dKbGbPJWUCl9wz0+nSZ6undqeZ1WWrjGWMNb0dLSLHAODb7Fsa4QP+ajCk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEhAx7AEnrwg838uph/+68VawJiuNkgfRsWuS2JQl2CkskOuMme
+	zKuyyKSlfR3wf5UI+rIx+aseqwnGuyC4EWb0QblzEH9bTP7HDsbwAzOk
+X-Gm-Gg: AZFdTZdT1Ry0m6JpgFg/JRPn9ovaqDjXcQ66G1uqKDR+lZLkBRl+lR54GolbS39fYP1
+	XtC06Mc9DYJee80tYDwhHJNtZ2Jj1xxJunDs5UuKRv6u2Icoe9CP+LH7pVSrhl9/AverpoKhW4A
+	qstB3H3ZQgjeplW5h1aADPFcxl0QFnlnRMJ8q1trFXmCrEvDYcZej3wwWM4E8I3/Oojm9WOpBQg
+	LQENf6/8hgnyZeYw5w9DcgJ9/GvLz9GJ24vutWWF2IrsUcSASvfPV+sDcsOdAPPmxsfY7eBl1qf
+	Me7W3H/NTh+JeKq10OSPsKbMTzmFEiFosWlZPQ2OsDsVpe7QgoX1mMbYJXUz+IHzDMHoFF0809t
+	BVja8n2ckKI4RMsmQLIUescBtVG2fjUzt1GKgHNMoVn72GFXNGpNYxi76vtVQEFenzmsoRd/Cwh
+	ph/YfPPbmfIjm5o/eacaZxN8XJdTPJQSAqIcKS5VfJoaPxLLa8wGnzknlCdPJ34H+DjfmIHzZ1q
+	kFD5gPn74yKI5tyt3G1JDLUg2+PvXr7lD9RQOa+P4I2GU/jD+yV+aiSiLWxTPivV5IT1bye+/Py
+	l/rx1NI77IqHrKoDtEa7nOXqIdoGK/soKf/E2VFZqw==
+X-Received: by 2002:a05:7301:4281:b0:389:9ecb:135c with SMTP id 5a478bee46e88-389f4550378mr7648263eec.0.1797189401181;
+        Sun, 13 Dec 2026 11:16:41 -0800 (PST)
 Received: from [10.192.232.252] ([2409:40c2:5047:a832:160b:ae75:f668:e740])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f772f97asm22589134eec.28.2026.12.13.11.16.21
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f772f97asm22589134eec.28.2026.12.13.11.16.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 11:16:29 -0800 (PST)
+        Sun, 13 Dec 2026 11:16:40 -0800 (PST)
 From: Bhargav Joshi <j.bhargav.u@gmail.com>
-Subject: [PATCH v3 0/9] ARM: dts: ti: omap: fix dtbs_check warnings for
- omap binding
-Date: Mon, 14 Dec 2026 00:45:41 +0530
-Message-Id: <20261214-ti-omap-dts-fix-v3-0-9d26a909f619@gmail.com>
+Date: Mon, 14 Dec 2026 00:45:42 +0530
+Subject: [PATCH v3 1/9] dt-bindings: vendor-prefixes: add eets and newflow
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,11 +94,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WNQQqDMBBFryJZd0pmDGK66j1KF9FEHaimJBJax
- Ls3SqEFl+/De38R0QV2UVyKRQSXOLKfMpSnQrSDmXoHbDMLklQhSg0zgx/NE+wcoeMXmKo0Fp0
- tSdciW8/g8rwXb/fMA8fZh/d+kHBbvy3EQyshSEAtiSx2nWrUtR8NP86tH8XWSvTzCeXRp+yrR
- mqpWlXVdfPvr+v6AYOUvbTuAAAA
-X-Change-ID: 20261109-ti-omap-dts-fix-a63ad1ed3298
+Message-Id: <20261214-ti-omap-dts-fix-v3-1-9d26a909f619@gmail.com>
+References: <20261214-ti-omap-dts-fix-v3-0-9d26a909f619@gmail.com>
+In-Reply-To: <20261214-ti-omap-dts-fix-v3-0-9d26a909f619@gmail.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Aaro Koskinen <aaro.koskinen@iki.fi>, 
  Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
@@ -110,81 +107,49 @@ Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
  Bhargav Joshi <j.bhargav.u@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797189380; l=3077;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797189380; l=1408;
  i=j.bhargav.u@gmail.com; h=from:subject:message-id;
- bh=VFTvBHAlsUSIoySuMn/TInhzhSoyYU+FjpVgRCpcTZk=;
- b=/hjdeamffSNE9pU3pJMcTnrkkX2Qnvr8IW7d275W2kneLEuadoYaqwKoHFjXE1JOHaG0ysLIH
- jx3Tqx8PawCAhGQTwdE56B0lbJUxRmaq6jyFIdQkjGQgjCKbVVjGkMz
+ bh=rlrWg+G9NmfzwjVkihAcUXloNEFQ9b87PirQCvy7XHA=;
+ b=8/csW1KcYXYjtWc+eRJqx3TO9j+l3GSQYUrJBezGNUclpXWEKz1UWE77v55adIi96+AQNzjse
+ zJGm/Sg7Xa+DbkG+7OSoaBixLvzR8lItz2dlCxtHxW1pFvQ7iMJW4SS
 X-Developer-Key: i=j.bhargav.u@gmail.com; a=ed25519;
  pk=IqNDwUZKECEA+n8wXctFLBbYL9NhFstZNbOznm/nX1k=
 
-Several existing in-tree boards and SoM variants were never added to
-omap.yaml.
+Add vendor prefixes for EETS GmbH ("eets") and Newflow Ltd ("newflow").
+Both vendors have boards in tree but neither has a board specific
+compatible only a SoC fallback. These prefixes are needed to document
+the compatibles for the in-tree AM335x PDU001 and AM335x NanoBone
+boards.
 
-Patches 3-6 document the missing compatibles to omap.yaml.
-Patches 8-9 remove redundant fallback compatibles from
-omap4-panda-es.dts and OMAP3430 devicetrees.
-
-am335x-nano.dts and am335x-pdu001.dts only specify the SoC compatible
-"ti,am33xx", causing dtbs_check warnings. Add board specific
-"newflow,am335x-nanobone" for the Newflow NanoBone and "eets,pdu001" for
-the EETS PDU001.
-Patch 1 adds vendor prefixes "eets" and "newflow".
-Patch 2 add new compatible "eets,pdu001" and "newflow,am335x-nanobone"
-in omap binding.
-Patch 7 add board-specific compatibles to am335x-nano.dts and am335x-pdu001.dts.
-
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Bhargav Joshi <j.bhargav.u@gmail.com>
 ---
-Changes in v3:
-- Split the CompuLab SBC-T3517 AM35 change with its explanation.
-- Link to v2: https://patch.msgid.link/20261210-ti-omap-dts-fix-v2-0-4b0904c4688b@gmail.com
+ Documentation/devicetree/bindings/vendor-prefixes.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Changes in v2:
-- Add "eets,pdu001" and "newflow,am335x-nanobone" compatibles in
-  separate patch with corrected commit msg.
-- Link to v1: https://lore.kernel.org/r/20261111-ti-omap-dts-fix-v1-0-19022d1ff4b4@gmail.com
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index 5471a06f93f10..447f1424bf9c8 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -505,6 +505,8 @@ patternProperties:
+     description: Emtop Embedded Solutions
+   "^eeti,.*":
+     description: eGalax_eMPIA Technology Inc
++  "^eets,.*":
++    description: EETS GmbH
+   "^efinix,.*":
+     description: Efinix, Inc.
+   "^egnite,.*":
+@@ -1198,6 +1200,8 @@ patternProperties:
+     description: Shenzhen Netxeon Technology CO., LTD
+   "^neweast,.*":
+     description: Guangdong Neweast Optoelectronics CO., LTD
++  "^newflow,.*":
++    description: Newflow Ltd
+   "^newhaven,.*":
+     description: Newhaven Display International
+   "^newvision,.*":
 
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Aaro Koskinen <aaro.koskinen@iki.fi>
-To: Andreas Kemnade <andreas@kemnade.info>
-To: Kevin Hilman <khilman@baylibre.com>
-To: Roger Quadros <rogerq@kernel.org>
-To: Tony Lindgren <tony@atomide.com>
-To: Mark Jackson <mpfj@newflow.co.uk>
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-omap@vger.kernel.org
-
----
-Bhargav Joshi (9):
-      dt-bindings: vendor-prefixes: add eets and newflow
-      dt-bindings: arm: ti: omap: add EETS PDU001 and Newflow NanoBone
-      dt-bindings: arm: omap: document missing AM33xx boards and SoMs
-      dt-bindings: arm: omap: document BeagleBone family board compatibles
-      dt-bindings: arm: omap: document missing OMAP3, AM35, and OMAP5 boards
-      dt-bindings: arm: omap: fix CompuLab SBC-T3517 compatible
-      ARM: dts: ti: omap: am335x: add board compatibles for nano and pdu001
-      ARM: dts: ti: omap: omap4-panda-es: drop redundant fallback compatibles
-      ARM: dts: ti: omap: omap3: drop redundant ti,omap34xx compatible
-
- Documentation/devicetree/bindings/arm/ti/omap.yaml | 107 ++++++++++++++++++++-
- .../devicetree/bindings/vendor-prefixes.yaml       |   4 +
- arch/arm/boot/dts/ti/omap/am335x-nano.dts          |   2 +-
- arch/arm/boot/dts/ti/omap/am335x-pdu001.dts        |   2 +-
- arch/arm/boot/dts/ti/omap/omap3-cm-t3530.dts       |   2 +-
- arch/arm/boot/dts/ti/omap/omap3-ha-lcd.dts         |   3 +-
- arch/arm/boot/dts/ti/omap/omap3-ha.dts             |   3 +-
- arch/arm/boot/dts/ti/omap/omap3-sbc-t3530.dts      |   3 +-
- arch/arm/boot/dts/ti/omap/omap3-thunder.dts        |   3 +-
- arch/arm/boot/dts/ti/omap/omap4-panda-es.dts       |   2 +-
- 10 files changed, 122 insertions(+), 9 deletions(-)
----
-base-commit: 65f4ccf74634be22d5e57d7159d667845e354c42
-change-id: 20261109-ti-omap-dts-fix-a63ad1ed3298
-
-Best regards,
---  
-Bhargav
+-- 
+2.56.1
 
