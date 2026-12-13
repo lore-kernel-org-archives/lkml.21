@@ -1,56 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797182173;
-	b=Lq2+DZgvSHLl7hDYXt0vYtpdwj9jZ8+DfEqu3FTYeBTUAoxU/bfLC4K72/ns0kF4uwTv
-	 fpDls97cHyDLz7KC+KNz1wFL48mhT5CxQJzOHdNhs4ARb5MX3ul9g1167gQpV188bACIb
-	 A2y9T7pMnbRhitM1oL6GeJlqZyThfEMZFpCdip14nMcOq/ywx/5g6e9fiHcQw1wVHOKc9
-	 mvweP4TFH3RBZ8kywk+6ZqAtATHOKnr2NJfQLX0wtVmEIYs3Af0Nf/e2cz21vQM0nuXJP
-	 WoJNd7tsThqT2b1110ZbzOVPT0ZvGe1OUwyTD3pixAM1BLFQBGjbMsgJCYDM2SsCDgA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182173;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=ezVRTv5qep/YQQLqgE1YxChX/dzr0qRB+6MmlqJXFdE=;
-	b=xcwqKC61odbYUmSlYZ6dUMOyLLH7zCdWosCU8hdjdtvNHpA6zR922troFQNpHhak8g3G
-	 Vyg5kfQm3NYyXR6SBz//Ub1H0evEvoTAf/KNFsWycpHSU/YzFqZYr+3wJbJDFn9Fk8uH4
-	 vnXDGQrS8kZiuHscHxIszEwCmHibGYdBpG75jR2rIslPlHekfl36rGaSztkBHdr7KJE5T
-	 V5FCaQD/0gcbZkxSumDYaVEV3qwGTDb9ntptbDBHJhupJz+jd5kAK/rRk+HvMoPr1YSIA
-	 0kXWpDcG+xCoFZbiqTH5oewjfwBQavB0zeENTvIYW8t4lk68T8ySA00sUwnAJNMKdGA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=nvQRSHJM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797182238;
+	b=o2KtPJbz8wOJMnW1q4fPxSZyRDK5EbPWft0H+n4uDKqjUaLxX6tkSJAAVHstUoOJ9RT5
+	 2+jbB7WEy4JuDfiIH5JujW6kQOeCRo4P7gI6zEaXYOR5yysCUyA+Nhk9mKderSpFVnXHC
+	 DcDUgDBSwKnAg1meEN00KIqGEJtdr3g4Uz/bWMW06TE/HuPV+1FTD9Esmr10lVk48iq3V
+	 pMdwFxw1CyIdcXSkPxmWPtjk8UVjxc6cvXy+OdcVxoH8TQpafudj1QVdeoHWIyDoOJSrR
+	 Xp3Ub3tqG62d/xPNFVokbNr3j5/JuLcZ2a+jTsIvVhu35S212YnWrezSZ6yUDkNfQzA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182238;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=BW+SOdvYK9FW6NKZGjZ0voR0CjDBaspU5lKqNW4o59g=;
+	b=42cNTXaQr3xJyu/ldPuTSCuBp+fwIWmrj7BzHYA1f7FyeevsW1jTzM3nisN51n2pxq95
+	 uaiTiReJn5gZ1jmKw04PCVVr0rQC9DxMZG8FWcsIj0k8TFiqt54tITtRPCZQsFcAO7Q5R
+	 CAF5xmt8jBOO0YInFpbmI60/iUJMUHpmXEZ/uKlfYk8iBJw8OPj7G2rvUdtnV/EZXZFBD
+	 o7vTfPt1lCo0qBERoPm0Ctj20sATsVnBwPqf7jaSAFszX7yrQlr6G1nsQSyeDCToZZg1W
+	 k7xikQmgzNsMx9bX7VqzQlpzWZSpy8hAOfEdnwM0Qfv3aOo9xLXVMdmjnz6WndwnJyw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GEbPN1Kn;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7B44606A6A4;
-	Sun, 13 Dec 2026 17:16:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7B44606A6A4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C823B606A6A7;
+	Sun, 13 Dec 2026 17:17:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C823B606A6A7
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=nvQRSHJM
-ARC-Seal: i=1; a=rsa-sha256; t=1797182037; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=nXWB0rPF7m/HDY5Hpaq4sRAABUj20qEsaCsn2gknlwQgxPIpG3UWLRhKb+gW/9UrrpD7dO2DT5CtcYh3HqYMDJXonFgy9BV5MjCfiYUZD+VfI/7nQ11rlGGW+qXSKnzaB7ZH/d0fdefbANJsCm5WTfbcIh0igI1iCGV6GJ5yTFU=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797182037; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=ezVRTv5qep/YQQLqgE1YxChX/dzr0qRB+6MmlqJXFdE=; 
-	b=nZtUf0EYdyrFABo5aa8Gpkc6ZuywavW3d2zVTKexP3uhrJFRYIsrOzjToZ1/aOwS655Z4BiI6qOywFs53p2V3odTM6w2CA/dOmgX0yeoTXhFftiraukkpcYNAwNZTTeuoiG6nqHN3SKrDp1qBOQP0iUWCiQ1D8l+l6sOEBSD/vk=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=nvQRSHJM53HinYlr5IzJbSQMuOu9Gw2cfTgJ4eHQbL759qr442gIOZFjO5JTrMjErGvg7vvsRb/9wws+efHSuxiCQ2Nmv2SRxCy8o4pKAEfnM023VXFcomFoUC3wEQ2yI8z9/TyMNjU1eG2AjIJrn9gBZOiN4FRfdMRNZGvyJm5dWxzDUEk4MeYtIbQ7sATTHm0W3mYFtotZs0Ow+apySM6sbI1dTR2qPctZXy6sEi0w+Sc9FQIa1MocW7i/lKwRFGP3l3Y6kRbo6WvRNG/T7VWUIsVjQ9hZOXpu61201SEz93Gg5X8aQlqaOKbhdcDNE2Chh+WkeO/FviqPuQcKSQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=ezVRTv5qep/YQQLqgE1YxChX/dzr0qRB+6MmlqJXFdE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797182035594102.47877511170384;
-	Sun, 13 Dec 2026 09:13:55 -0800 (PST)
-From: Rong Zhang <i@rong.moe>
-Date: Mon, 14 Dec 2026 01:12:56 +0800
-Subject: [PATCH 6/6] platform/x86: lenovo-wmi-other: Simulate HWMON PWM
- channels
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GEbPN1Kn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=BW
+	+SOdvYK9FW6NKZGjZ0voR0CjDBaspU5lKqNW4o59g=; b=GEbPN1KnifzDZly56b
+	68vL3FSNrbVbN4KviOUHeUBsMSEbc8Y/gnAJukKHrHmfrpaq5yuXxstfDJeyZxvh
+	tL2/FqdF3mkd5qncgn7v8p7jPdc+5MsRh54O8dGf6NkHnR3xngARteOBdmBXZzod
+	vcPfvnKHp2rIOWfkNyxIH4HhU=
+Received: from localhost (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3lyYA0x5r+qfOOQ--.39004S2;
+	Mon, 14 Dec 2026 01:16:48 +0800 (CST)
+From: Yong Zhang <zy349931@163.com>
+To: sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com
+Cc: linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yong Zhang <zy349931@163.com>
+Subject: [PATCH] clk: don't enable parents when reparenting an off clock
+Date: Mon, 14 Dec 2026 01:16:47 +0800
+Message-ID: <20261213171647.25490-1-zy349931@163.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,229 +62,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-lwmi-fan-pwm-v1-6-b4d6d62811bd@rong.moe>
-References: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
-In-Reply-To: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
-To: Mark Pearson <mpearson-lenovo@squebb.ca>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, 
- Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Armin Wolf <W_Armin@gmx.de>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>, 
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-doc@vger.kernel.org, Gabriele <rocchiagabriele@proton.me>, 
- Rong Zhang <i@rong.moe>
-X-Mailer: b4 0.17-dev-ce4c1
-X-ZohoMailClient: External
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3lyYA0x5r+qfOOQ--.39004S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uw4rtFyUZr18KFy7XF4ktFb_yoW8tr45pr
+	93t3yYyF40gFWFvwnFqanrXFyFqw4rGFy5JF93Ca4rZw15JryfAF48CasFvFZ8ZrWIyr4a
+	vr4Ykwn7GFy5AFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zE-txDUUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6QBXXGse0wALvwAA3w
 
-Currently we only provide fanX_target channels for fan tuning. It's
-rarely supported by existing userspace tools, and the ABI is somewhat
-confusing: 0 means auto.
+__clk_set_parent_before() prepares and enables both parents for clocks
+with CLK_OPS_PARENT_ENABLE set, even when the clock itself is not
+prepared.  When a clock provider registers late, the core reparents the
+orphan clocks and this can power up a parent that is not initialised yet:
 
-Thankfully, we can make our fan tuning capabilities more useful by
-simulating pwmX channels with interpolate. Meanwhile, auto mode can be
-demultiplexed by providing pwmX_enable.
+  dsi_pll_7nm_vco_prepare
+  clk_core_prepare
+  __clk_set_parent_before
+  clk_core_reparent_orphans_nolock
+  of_clk_add_hw_provider
 
-By default, pwmX maps 0-255 to fanX_min-fanX_max using fanX_input. When
-relax_fan_constraint is set, it maps to 1-25500 RPM. If fanX_input is
-unavailable, it uses fanX_target as long as it's not in auto mode.
+An off clock does not need a running parent just to change its parent.
+Only do the prepare/enable when the clock is prepared, and mirror the
+condition in __clk_set_parent_after() so the refcounting stays balanced.
 
-It is not required to configure pwmX_enable before using pwmX. Writing
-to pwmX automatically switches pwmX_enable to 1 (manual). Writing 1 to
-pwmX_enable pins the current fanX_input (or 50% mapped RPM when it's
-unavailable) if it's not currently in manual mode. Writing 2 to
-pwmX_enable resets the fan to auto mode. Writing 0 (no fan speed
-control) to pwmX_enable sets the fan to the maximum mapped RPM, but
-reading back in this case will return 1 (manual) because the full speed
-behavior is simulated using manual control.
+This change was developed with AI assistance: the analysis, initial patch
+text and the device testing were done with an AI coding assistant, and the
+submitter reviewed the result and takes responsibility for it.
 
-Reported-by: Gabriele <rocchiagabriele@proton.me>
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221347
-Signed-off-by: Rong Zhang <i@rong.moe>
+Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
- Documentation/wmi/devices/lenovo-wmi-other.rst | 14 ++++
- drivers/platform/x86/lenovo/wmi-other.c        | 89 ++++++++++++++++++++++++++
- 2 files changed, 103 insertions(+)
+ drivers/clk/clk.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/wmi/devices/lenovo-wmi-other.rst b/Documentation/wmi/devices/lenovo-wmi-other.rst
-index beb2a0bacad4..3e3723b19b4b 100644
---- a/Documentation/wmi/devices/lenovo-wmi-other.rst
-+++ b/Documentation/wmi/devices/lenovo-wmi-other.rst
-@@ -45,6 +45,8 @@ The following HWMON attributes are implemented:
-  - fanX_div: internal RPM divisor
-  - fanX_input: current RPM
-  - fanX_target: target RPM (tunable, 0=auto)
-+ - pwmX: simulated PWM
-+ - pwmX_enable: fan speed control method
+diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+index 4d2cc86bf..ab6ef4c43 100644
+--- a/drivers/clk/clk.c
++++ b/drivers/clk/clk.c
+@@ -2189,8 +2189,13 @@ static struct clk_core *__clk_set_parent_before(struct clk_core *core,
+ 	 * See also: Comment for clk_set_parent() below.
+ 	 */
  
- When LENOVO_FAN_TEST_DATA is unavailable, only read-only attributes (fanX_div
- and fanX_input) are exposed by default; other attributes remain hidden unless
-@@ -53,6 +55,18 @@ both expose_all_fans and relax_fan_constraint are set.
- Due to the internal RPM divisor, the current/target RPMs are rounded down to
- its nearest multiple. The divisor itself is not necessary to be a power of two.
- 
-+By default, pwmX maps 0-255 to fanX_min-fanX_max (see LENOVO_FAN_TEST_DATA)
-+using fanX_input. When relax_fan_constraint is set, it maps to 1-25500 RPM. If
-+fanX_input is unavailable, it uses fanX_target as long as it's not in auto mode.
-+
-+It is not required to configure pwmX_enable before using pwmX. Writing to pwmX
-+automatically switches pwmX_enable to 1 (manual). Writing 1 to pwmX_enable pins
-+the current fanX_input (or 50% mapped RPM when it's unavailable) if it's not
-+currently in manual mode. Writing 2 to pwmX_enable resets the fan to auto mode.
-+Writing 0 (no fan speed control) to pwmX_enable sets the fan to the maximum
-+mapped RPM, but reading back in this case will return 1 (manual) because the
-+full speed behavior is simulated using manual control.
-+
- LENOVO_CAPABILITY_DATA_01
- -------------------------
- 
-diff --git a/drivers/platform/x86/lenovo/wmi-other.c b/drivers/platform/x86/lenovo/wmi-other.c
-index 9f0fb9f84618..c8e6a46fc267 100644
---- a/drivers/platform/x86/lenovo/wmi-other.c
-+++ b/drivers/platform/x86/lenovo/wmi-other.c
-@@ -34,6 +34,7 @@
- #include <linux/device.h>
- #include <linux/export.h>
- #include <linux/firmware_attributes.h>
-+#include <linux/fixp-arith.h>
- #include <linux/gfp_types.h>
- #include <linux/hwmon.h>
- #include <linux/idr.h>
-@@ -101,6 +102,13 @@ enum lwmi_feature_id_psu {
- #define LWMI_FAN_RPM_MAX (U8_MAX * LWMI_FAN_DIV) /* 25500 */
- #define LWMI_FAN_RPM_AUTO 0
- 
-+#define LWMI_FAN_PWM_MIN		0
-+#define LWMI_FAN_PWM_MAX		U8_MAX
-+
-+#define LWMI_FAN_PWM_ENABLE_FULL	0
-+#define LWMI_FAN_PWM_ENABLE_MANUAL	1
-+#define LWMI_FAN_PWM_ENABLE_AUTO	2
-+
- #define LWMI_CHARGE_BEHAVIOR_DISCHARGE	0x00
- #define LWMI_CHARGE_BEHAVIOR_AUTO	0x01
- #define LWMI_CHARGE_TYPE_STANDARD	0x00
-@@ -324,6 +332,16 @@ static umode_t lwmi_om_hwmon_is_visible(const void *drvdata, enum hwmon_sensor_t
- 	struct lwmi_om_priv *priv = (struct lwmi_om_priv *)drvdata;
- 	bool visible = false;
- 
-+	if (type == hwmon_pwm) {
-+		switch (attr) {
-+		case hwmon_pwm_input:
-+		case hwmon_pwm_enable:
-+			type = hwmon_fan;
-+			attr = hwmon_fan_target;
-+			break;
-+		}
-+	}
-+
- 	if (type == hwmon_fan) {
- 		if (!(priv->fan_info[channel].supported & LWMI_SUPP_VALID))
- 			return 0;
-@@ -394,6 +412,7 @@ static int lwmi_om_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
- 			      u32 attr, int channel, long *val)
- {
- 	struct lwmi_om_priv *priv = dev_get_drvdata(dev);
-+	u32 min_rpm, max_rpm;
- 	u32 retval = 0;
- 	int err;
- 
-@@ -428,6 +447,30 @@ static int lwmi_om_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
- 			*val = priv->fan_info[channel].max_rpm;
- 			return 0;
- 		}
-+	} else if (type == hwmon_pwm) {
-+		switch (attr) {
-+		case hwmon_pwm_input:
-+			if (priv->fan_info[channel].supported & LWMI_SUPP_GET)
-+				err = lwmi_om_fan_get_set(priv, channel, &retval, false);
-+			else
-+				err = -ENODATA;
-+			if (err) {
-+				retval = priv->fan_info[channel].last_target;
-+				if (retval == LWMI_FAN_RPM_AUTO)
-+					return err;
-+			}
-+
-+			lwmi_om_fan_get_constraint(priv, channel, &min_rpm, &max_rpm);
-+
-+			*val = fixp_linear_interpolate(min_rpm, LWMI_FAN_PWM_MIN,
-+						       max_rpm, LWMI_FAN_PWM_MAX,
-+						       clamp_val(retval, min_rpm, max_rpm));
-+			return 0;
-+		case hwmon_pwm_enable:
-+			*val = priv->fan_info[channel].last_target == LWMI_FAN_RPM_AUTO
-+				? LWMI_FAN_PWM_ENABLE_AUTO : LWMI_FAN_PWM_ENABLE_MANUAL;
-+			return 0;
-+		}
+-	/* enable old_parent & parent if CLK_OPS_PARENT_ENABLE is set */
+-	if (core->flags & CLK_OPS_PARENT_ENABLE) {
++	/*
++	 * Only enable the parents when the clock is prepared.  An off clock
++	 * does not need a running parent just to change its parent, and the
++	 * parent may not be powered up yet when orphan clocks are reparented
++	 * after a provider registers.
++	 */
++	if ((core->flags & CLK_OPS_PARENT_ENABLE) && core->prepare_count) {
+ 		clk_core_prepare_enable(old_parent);
+ 		clk_core_prepare_enable(parent);
+ 	}
+@@ -2223,7 +2228,7 @@ static void __clk_set_parent_after(struct clk_core *core,
  	}
  
- 	return -EOPNOTSUPP;
-@@ -454,6 +497,50 @@ static int lwmi_om_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
- 
- 	lwmi_om_fan_get_constraint(priv, channel, &min_rpm, &max_rpm);
- 
-+	if (type == hwmon_pwm) {
-+		switch (attr) {
-+		case hwmon_pwm_input:
-+			if (val < LWMI_FAN_PWM_MIN || val > LWMI_FAN_PWM_MAX)
-+				return -EINVAL;
-+
-+			val = fixp_linear_interpolate(LWMI_FAN_PWM_MIN, min_rpm,
-+						      LWMI_FAN_PWM_MAX, max_rpm,
-+						      val);
-+			break;
-+		case hwmon_pwm_enable:
-+			switch (val) {
-+			case LWMI_FAN_PWM_ENABLE_FULL:
-+				val = max_rpm;
-+				break;
-+			case LWMI_FAN_PWM_ENABLE_MANUAL:
-+				if (priv->fan_info[channel].last_target != LWMI_FAN_RPM_AUTO)
-+					return 0;
-+
-+				if (priv->fan_info[channel].supported & LWMI_SUPP_GET)
-+					err = lwmi_om_fan_get_set(priv, channel, &raw, false);
-+				else
-+					err = -ENODATA;
-+
-+				if (err)
-+					val = (min_rpm + max_rpm) / 2;
-+				else
-+					val = clamp_val(raw, min_rpm, max_rpm);
-+				break;
-+			case LWMI_FAN_PWM_ENABLE_AUTO:
-+				val = LWMI_FAN_RPM_AUTO;
-+				break;
-+			default:
-+				return -EINVAL;
-+			}
-+			break;
-+		default:
-+			return -EOPNOTSUPP;
-+		}
-+
-+		type = hwmon_fan;
-+		attr = hwmon_fan_target;
-+	}
-+
- 	if (type == hwmon_fan) {
- 		switch (attr) {
- 		case hwmon_fan_target:
-@@ -495,6 +582,8 @@ static const struct hwmon_channel_info * const lwmi_om_hwmon_info[] = {
- 	LWMI_FAN_CHANNEL_INFO(fan,
- 			      HWMON_F_INPUT | HWMON_F_TARGET | HWMON_F_DIV |
- 			      HWMON_F_MIN | HWMON_F_MAX),
-+	LWMI_FAN_CHANNEL_INFO(pwm,
-+			      HWMON_PWM_INPUT | HWMON_PWM_ENABLE),
- 	NULL
- };
- 
-
+ 	/* re-balance ref counting if CLK_OPS_PARENT_ENABLE is set */
+-	if (core->flags & CLK_OPS_PARENT_ENABLE) {
++	if ((core->flags & CLK_OPS_PARENT_ENABLE) && core->prepare_count) {
+ 		clk_core_disable_unprepare(parent);
+ 		clk_core_disable_unprepare(old_parent);
+ 	}
 -- 
-2.55.0
+2.56.1
 
