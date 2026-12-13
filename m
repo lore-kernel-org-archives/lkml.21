@@ -1,101 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797190017;
-	b=Sv46XlVI/46XM80gdTmOHj1tZP2ryYpfEAbh6h+46OXKlNcPEeXvPTyt4PPOR4dJxjsu
-	 0u53a+txzPKm2kefOxUpG+dy+8T4A3rFRG3XAp3dczx8bKTXIKYkyYVV5wgJS/2qh1v7X
-	 RaeG1QT3YEG9QTKM35nTFAIkE9O1+Ebc0eirR0im6eE88zhpg3l/z9/LzfWotHANEAa9L
-	 Ey4nMJozk2HTuNTmz5deCw8G0Cgx3zmrJHkyPEyV+cKodrZbI+zWk5H5vSSSwY1QyWav6
-	 JefywLErNaDHwdrWm2jAV18wCmH9X/OplngKGWC5e9mGEJejLpOTX3cO92nGdFVGX7Q==
+	t=1797190203;
+	b=gn/qHko4jFwq6KyE190DlGv7dBnq6XWQEiln+Nu5xQ8ojcQL86DuaRajOP5y2bahuJ0M
+	 mT92UAtEEw8SHxBGUuaXCB2Yq+kcBkLTqkzWSIX3+5Ke/eYxoMdDXgX31V68qxpccDRWF
+	 F4wXFGyp7fpzix3M/LHvFqvDNNvhf3n2mQKxmspS6NeHN6XAB3r2esITB7W/E7INiihUB
+	 W8A0SI0kJC+tG0XvfZRU6gWKlbHTpiaSCn6VhhtATz48uYqs0AmGe3fXPytsngjZ+xoNv
+	 NIBv2b+GuOrzfIMTaW2SPYWRX+U7Q1HwW+Y5dbfoeF2a8+xvj9Hnk5J/Hiic3BHr5Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797190017;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
-	 Content-Disposition:User-Agent;
-	bh=q5RNeSlOfp4XEBGontPr+zZBRPt436jvN9WOnyMcPpw=;
-	b=js3oxxIJWWtTeI/z4vVzc9NZ9ml1ukng4V5N7H+T38ThZ1WnUImaXDUpzrhpJCMEDwBK
-	 qwe6sevSq0FV4De0h5WdK8M0hObUgiO45uRrmKVRxOIuZUyeB0dl4qPD7bn29vYxacgzZ
-	 Bl1qXi3Nh/+lbE/N5zpiWhKKLxocPlryUXnrkmIQkWqyzmd6noSVR2cngigviuYIROgNM
-	 HSpSdjwNKNxdnw/lTJUVwtnUaxjb0Fs0/oxS/DJaDU7hFkLWLQ77Su7Zv/xo4HZYe36xC
-	 gqKPruQOYlc4c0pJH8z+76pCOvAw7UO+DOW4V/7xPdBeRSosQvJnZcV2yklkHv7viZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797190203;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OdGm5RhyTq4NCCIBqAzh0sWXFsPiA2B6hO7D2lKY7V8=;
+	b=p+0DBYVzzy7d+/LQzjp7TfDaB+yscnfpNOHvRGydPzYk4qzVEZ3T27/ZvDUdTfr+SyyT
+	 7c64s1msLQ+DZJR37uvWiu9yRuc6r6pt4rFJBaJrqHaDcIxMp4yT+up9egehuTNVkeOcK
+	 ENE62+KgPsP6tAzzQgXSFysHj+IlmjLzzGAtIdQMI7o/Me0iCQQM/5keWGEENzuNJczkx
+	 aRse5CikbWvrOvNJVg/lQ8DR4b62JRTS+/SGxZCI48dMEklRdJmmAVmRmmmXmke7uy7yH
+	 MDRZp4t6I3eoYgE8TL2A89IgOGM7IweN/+vjkG+ucWnOfrtaF41tyS9ksPaqeMBSWpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=GjE658Ho;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fduUn8I6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 87338606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 19:26:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87338606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4EEC606A31D;
+	Sun, 13 Dec 2026 19:30:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=GjE658Ho
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so26105655e9.3
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 11:26:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797190015; x=1797794815; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=q5RNeSlOfp4XEBGontPr+zZBRPt436jvN9WOnyMcPpw=;
-        b=GjE658HoliQaO7nWCButrzHFMOKrYhlYPOHXKAkXC0/lD3Eb+1f+X9cPWKFZt9JzZk
-         V9qMzM2W4XfVLciRsA3A3W0pRMgeMjGlx0PHRZIu7QnTpCI09a3gyrcSeWyzuNBSTpnM
-         8Xe8IYuPAO5c1hVW2zHTsPSbKIVlXFoCe7z7g=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797190015; x=1797794815;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=q5RNeSlOfp4XEBGontPr+zZBRPt436jvN9WOnyMcPpw=;
-        b=RfIXxleLohPcf2CBlHhZiaPguK1BvVhKcJG1r73HX3GKVpi0gqCFU4CuV/BySiS1Sg
-         H12Vmig7JvQ7O9Wm2sE1ZSlPNJnaXVunGdxtUNXYiTZQWuQG5cWFNHV+NzY+iN+BtVgX
-         u469vudSi3lfqQAm6rdO+OEs54xC99lwKaK7Csxv8pp63JM7D9veBwvkRHZeAkmo8gBG
-         7qZkM88B+xSOZ5JhJ79ALP1Z8RvEmp4tpdoHHje3ysXqhxSz2LKuk/C033H6YxB9GEmq
-         9UXN6pvULeZOT1+jBBexMdI2DDohBhEBMnEFewwfZm+IpQA+ZksukN+lO4LfsqE2HxHp
-         puFA==
-X-Forwarded-Encrypted: i=1; AL+hErFEPb0JsOMG3Gfk5quH9AYzEeTcNr67yEigh6oTuAwDATsPKmOlR8CoDLOk6EBc0lscqBHUZVrwc8k65Ws=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/K9plpJ6DJ81sExDa8QuU4zYW3QVu3Hqp6A/wv1+7zkg1pK+uU
-	6bEyscAO6+81vdmsRUpdgjJ7ks7NK+5ORTbSdse8t2jU+gtxCSLojtWxyI+NCfUB+3M=
-X-Gm-Gg: AZFdTZf7hOsR+5As6l/dPnRmsAVzsVdrpek8JxLJcwpEnaxxFrjw3UcQVESFi81KGzG
-	/G2OlIH/HUrHyrkmU0DXAYsoWrH+eKMq8SIjKCySNTjhdJfI2xHca4bkyXh4bXbDlWF7WDLjXU+
-	cbgLHJTUEl5KgrugKvxY9pItmc4I8+LywLDrFs1g9bBzj9TjX+qExq/Vl0TXxDLN04X62X7IzmP
-	W8LG39larKgE+BmWgtEkRDwU0IIYz29ounmGWgiJqh+q2KrIQKHEtgpdUQDCpHrPD+D1cHkpZs5
-	lJWyQEXWj+FzTkIsfTjECgt7Qbw3JUGg4fK9y4sZfZ7U/qs9lQIVf6oUKLQymEb8IX+rliibIdq
-	tXfqA4BftXkldvmuNsRay2meTKzBXkeAaMsGFKRG5bR+mFMJcDjVdjVMugthTdoRvksfI3IMyEX
-	O6NwW3ARXaZUHQjNpaWaTgq0RRiuliwfTu9I3K+iayCozjnaVmaZ1NDecOdi3GEVgo/PfdSGVFG
-	PK0X5HZfRgx+OYW4RAGau6RpDHmpugm7SnjipIFrXTFWHojBXqJvviZiFfCxM2AyFLvPRa94m56
-	qBHPLnBwY0nU+teuuXnr7lPzNsTlWR3ku6ndiDUb70pzxdx91rQGMboiNSQO8WOE8Au3rxMq8SY
-	QIkOuAvaq9eo2aHy7Ar/O1AHHu7QwCyId6N/JhlgRgZEKWIJSap0q5/a4jcezKmB9jDatIxyHID
-	XTI62WaVdJx7LHMTEGSaR6KI3Uwx1U4zHFos71vlYxeWfUihRDF0gIalA=
-X-Received: by 2002:a05:600c:4e45:b0:4bc:1355:47d9 with SMTP id 5b1f17b1804b1-4bc3689f47dmr76036305e9.26.1797190014858;
-        Sun, 13 Dec 2026 11:26:54 -0800 (PST)
-Received: from localhost ([169.150.197.53])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4960absm291227205e9.8.2026.12.13.11.26.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 11:26:54 -0800 (PST)
-Date: Sun, 13 Dec 2026 20:26:52 +0100
-Message-ID: <801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH] memcg: mark the CSS_DYING read in memcg_is_dying() as a data
- race
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>,
-    Michal Hocko <mhocko@kernel.org>,
-    Roman Gushchin <roman.gushchin@linux.dev>,
-    Shakeel Butt <shakeel.butt@linux.dev>,
-    Muchun Song <muchun.song@linux.dev>,
-    "Harry Yoo (Meta)" <harry@kernel.org>,
-    cgroups@vger.kernel.org,
-    linux-mm@kvack.org,
-    linux-kernel@vger.kernel.org,
-    Tejun Heo <tj@kernel.org>,
-    Michal Koutný <mkoutny@suse.com>,
-    Hui Zhu <hui.zhu@linux.dev>,
-    kernel-team@meta.com
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fduUn8I6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08F211F00936;
+	Sun, 13 Dec 2026 19:30:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797190203;
+	bh=OdGm5RhyTq4NCCIBqAzh0sWXFsPiA2B6hO7D2lKY7V8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=fduUn8I6qaoJNL4si+AnrSgXOYDcNcX4NAKUX3f+Jg5bgvHM6FgMSTOmaB9ffUKfu
+	 VOsVrrHnd0WclHRVXv4gcutcQw/WH8pwOlob3owIfGJNVO0e6mItuDLjEVpwr6c9o6
+	 fz6KD5LSSVZwzUa+E/IIDxW+SXbKbramhZniWvJCfE1QyUr0f05fjrkRACfPAbFHx9
+	 Qowp82T1ZEf5/H1yJbcZum8vX5cddgFc16wbahhaBmrBFPIHawE+YOC3SHPbns4frA
+	 A24YKKIC2fMuAbz9CpLU7dy6hCbTC9BxWp3Eu/1I9RjXXpDxKpGxc0DhIvNaI7Gv/l
+	 4xG3S796Me7kQ==
+Date: Sun, 13 Dec 2026 19:29:55 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Janani Sunil <janani.sunil@analog.com>
+Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
+ David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, "Ana-Maria Cusco"
+ <ana-maria.cusco@analog.com>, Conor Dooley <conor.dooley@microchip.com>,
+ <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux@analog.com>, <devicetree@vger.kernel.org>, Janani Sunil
+ <jananisunil.dev@gmail.com>
+Subject: Re: [PATCH v2 18/18] iio: adc: ad4170-4: Add support for AD4171-8,
+ AD4190-8 and AD4195-8
+Message-ID: <20261213192955.10fe7432@jic23-hlaptop>
+In-Reply-To: <20261210-ad419x-release-v2-18-f51041539ebe@analog.com>
+References: <20261210-ad419x-release-v2-0-f51041539ebe@analog.com>
+	<20261210-ad419x-release-v2-18-f51041539ebe@analog.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,57 +68,179 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-While working on another patch series I found that freeing memory
-charged to a memcg while it goes offline can
+On Thu, 10 Dec 2026 16:52:30 +0100
+Janani Sunil <janani.sunil@analog.com> wrote:
 
-    BUG: KCSAN: data-race in css_killed_work_fn / mod_memcg_state.part.0
+> The AD4171-8, AD4190-8, and AD4195-8 are eight differential input members
+> of the AD4170 family. They expose analog inputs AIN0 to AIN15 plus a
+> dedicated AINCOM pin. The AD4190-8 and AD4195-8 have no integrated DAC and
+> share the AD4190-4 sinc5 FS range and clock divider, while the AD4171-8
+> keeps the AD4170-4 feature set, so its maximum output data rate is
+> 500 kSPS.
+> 
+> Move the remaining per-device difference, the analog pin count, into
+> chip_info so input validation adapts at runtime. That also lifts the
+> adi,vbias-pins count limit to the nine analog input pins the four input
+> devices actually have.
 
-    write to 0xffff8ab1c029df4c of 4 bytes by task 87 on cpu 0:
-     css_killed_work_fn+0x76/0x320
-     process_one_work+0x59c/0xc50
+Whilst it is fairly small, I generally prefer to see noop refactor
+patch first that adds the flexibility + sets all existing devices to
+whatever was the only supported value before.  Then a second patch
+just adding the new device support.  The reformatting of the Kconfig
+could be split as well though that's a much more minor thing.
 
-    read to 0xffff8ab1c029df4c of 4 bytes by task 161 on cpu 1:
-     mod_memcg_state.part.0+0x66/0x460
-     uncharge_batch+0x17d/0x2d0
-     __mem_cgroup_uncharge+0x64/0x90
-     __folio_put+0x12f/0x220
-     anon_pipe_put_page+0x15e/0x170
-     anon_pipe_read+0x2b6/0x6c0
+One minor comment on why that particularly helps inline.
 
-    value changed: 0x00000012 -> 0x00000014
+> 
+> AINCOM (input number 16) can be the positive or negative input of a
+> channel on these parts. Accept it during channel input validation, and
+> track its use separately from pins_fn[], which only tracks the regular
+> analog input pins, so that AINCOM follows the same rules as those pins
+> when shared between channel inputs and excitation current outputs.
+> 
+> CURRENT_SOURCEn I_OUT_PIN accepts the same set of inputs, so excitation
+> pin validation follows the analog pin count as well and accepts AINCOM
+> where it exists.
+> 
+> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
+> ---
+>  drivers/iio/adc/Kconfig    | 10 ++++--
+>  drivers/iio/adc/ad4170-4.c | 90 ++++++++++++++++++++++++++++++++++++++--------
+>  2 files changed, 84 insertions(+), 16 deletions(-)
+> 
+> diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
+> index 82e2eb652e16..8721a5383d14 100644
+> --- a/drivers/iio/adc/Kconfig
+> +++ b/drivers/iio/adc/Kconfig
+> @@ -149,8 +149,14 @@ config AD4170_4
+>  	depends on COMMON_CLK
+>  	depends on GPIOLIB
+>  	help
+> -	  Say yes here to build support for Analog Devices AD4170-4 SPI analog
+> -	  to digital converters (ADC).
+> +	  This driver supports the following Analog Devices SPI ADCs.
+> +
+> +	    - AD4170-4
+> +	    - AD4171-8
+> +	    - AD4190-4
+> +	    - AD4190-8
+> +	    - AD4195-4
+> +	    - AD4195-8
+>  
+>  	  To compile this driver as a module, choose M here: the module will be
+>  	  called ad4170-4.
+> diff --git a/drivers/iio/adc/ad4170-4.c b/drivers/iio/adc/ad4170-4.c
+> index aea4e74b9e53..96e4aff8d9b5 100644
+> --- a/drivers/iio/adc/ad4170-4.c
+> +++ b/drivers/iio/adc/ad4170-4.c
+> @@ -139,6 +139,7 @@
+>  
+>  /* AD4170_CHAN_MAP_REG constants */
+>  #define AD4170_CHAN_MAP_AIN(x)			(x)
+> +#define AD4170_CHAN_MAP_AINCOM			16
+>  #define AD4170_CHAN_MAP_TEMP_SENSOR		17
+>  #define AD4170_CHAN_MAP_AVDD_AVSS_P		18
+>  #define AD4170_CHAN_MAP_AVDD_AVSS_N		18
+> @@ -184,11 +185,10 @@
+>  
+>  /* Device properties and auxiliary constants */
+>  
+> -#define AD4170_NUM_ANALOG_PINS				9
+>  #define AD4170_NUM_GPIO_PINS				4
+>  #define AD4170_MAX_ADC_CHANNELS				16
+>  #define AD4170_MAX_IIO_CHANNELS				(AD4170_MAX_ADC_CHANNELS + 1)
+> -#define AD4170_MAX_ANALOG_PINS				8
+> +#define AD4170_MAX_ANALOG_PINS				16
+>  #define AD4170_MAX_SETUPS				8
+>  #define AD4170_INVALID_SETUP				9
+>  #define AD4170_SPI_INST_PHASE_LEN			2
+> @@ -363,8 +363,10 @@ struct ad4170_chip_info {
+>  	const char *name;
+>  	const unsigned int *sinc5_filt_fs_tbl;
+>  	unsigned int sinc5_filt_fs_tbl_size;
+> +	unsigned int num_analog_pins;
+>  	unsigned int clock_div;
+>  	unsigned int num_current_src;
+> +	bool has_aincom;
+>  	bool has_gpio_ac_excitation;
+>  };
+>  
+> @@ -372,15 +374,28 @@ static const struct ad4170_chip_info ad4170_chip_info = {
+>  	.name = "ad4170-4",
+>  	.sinc5_filt_fs_tbl = ad4170_sinc5_filt_fs_tbl,
+>  	.sinc5_filt_fs_tbl_size = ARRAY_SIZE(ad4170_sinc5_filt_fs_tbl),
+> +	.num_analog_pins = 9,
+>  	.clock_div = 1,
+>  	.num_current_src = 4,
+>  	.has_gpio_ac_excitation = true,
+>  };
+>  
+> +static const struct ad4170_chip_info ad4171_8_chip_info = {
+> +	.name = "ad4171-8",
+> +	.sinc5_filt_fs_tbl = ad4170_sinc5_filt_fs_tbl,
+> +	.sinc5_filt_fs_tbl_size = ARRAY_SIZE(ad4170_sinc5_filt_fs_tbl),
+> +	.num_analog_pins = 16,
+> +	.clock_div = 1,
+> +	.num_current_src = 4,
+> +	.has_aincom = true,
+> +	.has_gpio_ac_excitation = true,
+> +};
+> +
+>  static const struct ad4170_chip_info ad4190_chip_info = {
+>  	.name = "ad4190-4",
+>  	.sinc5_filt_fs_tbl = ad4190_sinc5_filt_fs_tbl,
+>  	.sinc5_filt_fs_tbl_size = ARRAY_SIZE(ad4190_sinc5_filt_fs_tbl),
+> +	.num_analog_pins = 9,
+>  	.clock_div = 2,
+>  	.num_current_src = 2,
+>  };
+> @@ -389,8 +404,29 @@ static const struct ad4170_chip_info ad4195_chip_info = {
+>  	.name = "ad4195-4",
+>  	.sinc5_filt_fs_tbl = ad4190_sinc5_filt_fs_tbl,
+>  	.sinc5_filt_fs_tbl_size = ARRAY_SIZE(ad4190_sinc5_filt_fs_tbl),
+> +	.num_analog_pins = 9,
+> +	.clock_div = 2,
+> +	.num_current_src = 2,
+> +};
+> +
+> +static const struct ad4170_chip_info ad4190_8_chip_info = {
+> +	.name = "ad4190-8",
+> +	.sinc5_filt_fs_tbl = ad4190_sinc5_filt_fs_tbl,
+> +	.sinc5_filt_fs_tbl_size = ARRAY_SIZE(ad4190_sinc5_filt_fs_tbl),
+> +	.num_analog_pins = 16,
+> +	.clock_div = 2,
+> +	.num_current_src = 2,
+> +	.has_aincom = true,
+> +};
+> +
+> +static const struct ad4170_chip_info ad4195_8_chip_info = {
+> +	.name = "ad4195-8",
+> +	.sinc5_filt_fs_tbl = ad4190_sinc5_filt_fs_tbl,
+> +	.sinc5_filt_fs_tbl_size = ARRAY_SIZE(ad4190_sinc5_filt_fs_tbl),
+> +	.num_analog_pins = 16,
+>  	.clock_div = 2,
+>  	.num_current_src = 2,
 
-get_non_dying_memcg_start() and __lruvec_get_live() check it under
-rcu_read_lock(), and CSS_DYING is set at least a grace period before the
-memcg is reparented, so that doesn't matter.
+One reason for splitting the noop part and new stuff is avoiding
+confusing diff like this!
 
-Other callers only use it to stop retrying a limit write, reclaim, etc
-once the cgroup is being removed so it doesn't matter.
+> +	.has_aincom = true,
+>  };
+>  
+>  /*
+> @@ -458,7 +494,8 @@ struct ad4170_state {
+>  	struct iio_trigger *trig;
+>  	struct clk_hw int_clk_hw;
+>  	unsigned int clock_ctrl;
+> -	unsigned int pins_fn[AD4170_NUM_ANALOG_PINS];
+> +	unsigned int pins_fn[AD4170_MAX_ANALOG_PINS];
+> +	unsigned int aincom_fn;
+>  	int gpio_fn[AD4170_NUM_GPIO_PINS];
+>  	unsigned int cur_src_pins[AD4170_NUM_CURRENT_SRC];
+>  	struct gpio_chip gpiochip;
 
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
- include/linux/memcontrol.h | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-index 968789451035..e58506977552 100644
---- a/include/linux/memcontrol.h
-+++ b/include/linux/memcontrol.h
-@@ -571,7 +571,8 @@ static inline bool mem_cgroup_disabled(void)
- 
- static inline bool memcg_is_dying(struct mem_cgroup *memcg)
- {
--	return memcg ? css_is_dying(&memcg->css) : false;
-+	/* lockless, callers must be able to cope with seeing CSS_DYING late */
-+	return memcg ? data_race(css_is_dying(&memcg->css)) : false;
- }
- 
- static inline void mem_cgroup_protection(const struct mem_cgroup *root,
-
-base-commit: 91c799b464eac06d46db68f7c03fa1d05ee49e72
--- 
-2.56.1
+> 
 
