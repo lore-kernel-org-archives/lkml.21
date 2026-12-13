@@ -1,97 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797129234;
-	b=21EW95EJA7CbuGXEDHchlWFyv79YE8+elg0BesCfcuG/gndJ05et9OIyXonYrpgruJ6o
-	 TpAIJZEjsq6xR5/X28eDi1FxRAdfB2lcIN3H9I1YpwwmbCkNX8T3Gq4x7vlaixTfMKLcu
-	 bGetq+hhSZY3rm/du6zb9pO9Hi9czqJhLS5pZ7et3+r/gOiEtqnXnj41bzjfjfEWbiKEj
-	 uAnZakNxUax0UxI1snuTAtR1g9erEzcFrZsKNzKBNkZg7RMJ84kVH6p3i+593VwAloGxb
-	 zDqoyArQOcfdfjn3P6fziG/vEUERx5i1SmzeCGjs34z2OCBcgFS2U3VhqAuCoi0LSmA==
+	t=1797129236;
+	b=TbItI5O0sjj3cy/eleZcAJX2siZtur3A6F7SCPGmUvinXViGhtdRNqPMKBf9G8ruZWcK
+	 T+ukLgDbTBgXCWD8bMUnYMZsURsUOsYWNlb4clsaeDffbCodhybgxYCY33Us+prOas+zh
+	 eTTsKIZzLE3iEI5BVvqHrigbEThWGX4AAT1+mP9gCpIkfmMkp5gFeYCtmI13VEIBywgD+
+	 NHPYGgK/H5+k/WMurl3+YayToAo/5IWV3OfyKx6J/hX6OW80VHK9VTYv+1z1g7L6VC+li
+	 4SxIqhosU2wPyBQ24vrBTBMdDCDNRptmuzhk82uYeInAnZExA5Vf5sJ8Ha6YhzHq6AA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797129234;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=vEJ8pcMxj6GuAcLdjMcCV0vCqxg/XF3pCVrsFABbwys=;
-	b=e6k3a13G17BNIuRLSHgWoQfStmZZei3d/C1FySQlOGUsd0qIR+Qj4p2LTuRlJpkhy6zg
-	 9NHEm3ZBMZaweq9ZbkRXQFlpAt4BMu2hvlkJrIAzI6oTsncpEL/ykzLLnuaJkmWl2GwHa
-	 4QqakqHxBdpRCEN0KVjyKwnOGdTb35Fx0tFrjsbLXGTBSBkjqt1IJXe9AoPS+92cAfwEh
-	 oeVo6rpKXRlDbwLfLJGRlLNOPTNrKjgyqkbhX20HFUsBGYnOZpvR+RX1jyENHR6L44s+/
-	 z3zMfD/d+sIpwc4YB2/jtmBT+M2RaAh+3XKRaNJXeemOOc8FLefTJKr3f+Uw8bEkkdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797129236;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GJlAq2qyAHqvWAEj9vHHMS8q2RWxcPcnBwVTCdNSiZI=;
+	b=ow03O/TZbC/Ywq0EYeYV263C5hSXsCtkOpXHfAsO4tg6gBfAhD3Qa63owHZWN0Gfl4iE
+	 5zQ8Q0nLstcgSFfbrB1DUFCm5r5BNai+2CcK9TiIGydZUmlEWxvSww9baeeuonFiDBtMK
+	 kpfJvOnhKYKQxdu3gpqEuVJFIFaLkz74D+nZ/689ynGE9ueKPpMGMFcm6BOw2UkaLtadR
+	 VGDIe5bHGYUCbzvulBixBSDHXbyi49TedepFWbUHTylcctiPPeJ5j+6E8GtYkQ349DWM4
+	 HXBLly9pO+0bxaBvhAeq/grJynWzTkkLKMfRMPFBx6sLNigOn4ZUec/dm8zVCUNJX4Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hMmDZy2I;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ki3HONuL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 070CE606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 02:33:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 070CE606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BD08606A33F;
+	Sun, 13 Dec 2026 02:33:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hMmDZy2I
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c4d28f75d62so341109766b.0
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 18:33:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797129232; cv=none;
-        d=google.com; s=arc-20260327;
-        b=aT7hQVbz2/yMXM7KMfYKmUVN8Ag+cdYJKNoiG4K/ZPbCKahy4C2+TyXOjF8LOCG+Bo
-         FMz9Pd136X3GX+rxMsseZ+G3wTzVwzmrCzLYtF6BtZQW0DD04HM3hnIss/GWyb768Eib
-         Ybt6aNHwoCNueWMTW/orieOp586Sb7R2XCTW4W30i31YXDt/bjN1Y1dYRD5Tj0/fPMqB
-         ++HamSbCbb6f2ioyekFkX2KDkFT+WzSnMsW/cB7V3LU8NvbErv6a328dPSFS9QwXNnfh
-         Tj79C2+a0plPfXPptDXaRsFGP4MgaCjjYXpBLgsi7sF4pkQLeJaHTiNlvnOhqbkQdD8C
-         c0qw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=vEJ8pcMxj6GuAcLdjMcCV0vCqxg/XF3pCVrsFABbwys=;
-        fh=hY7n8thycoE8wkDLrAOADmUy3PSQcxwtMhORkE2+qgE=;
-        b=r8orVFyJExJIRPVP4kfoiWI9ftROa+hAfCnY/Kdq79bb4pGR9D5SC55fwXA8JRoHh4
-         K455eLnsG0cVkLnJ6hppYODq7vh1CxuEPy+VEpXiAlXMNTzCJKC9h6IFezeLCdtAd1Rs
-         7OjowPhh4jDp3r4yC0N6X1QCA7qkVjlnd2nIWBQMFFM4xavln1MQeAPc3EpkEMMxf8Oe
-         An1RJuAa3Fn7v67oeP0Pozbmu88TjZmfU/FUzsiqntZ1P6zeGvkbc2ZA9St0E9lkVyxF
-         N8ATI2aDAb9ufuleNbWj0B9exOZfXuCi9ItCkQalgjADXCieMgsBouudKW0+pkCNO6VA
-         AgFQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797129232; x=1797734032; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vEJ8pcMxj6GuAcLdjMcCV0vCqxg/XF3pCVrsFABbwys=;
-        b=hMmDZy2In///saOhtyYrNenGd02BFs6q4ggYE2AmS80m+ke959XAAl40nx0hQ8FyQp
-         NRmWvKyAnsXlsJLx1fJJ2EZbyR5yJUXfQvWyvnnp1M5igwqs5jsbjZrIRORIcZ7CJ5kD
-         knotDySAI0Afjvzi9H3CkzkpuQz1XUR0rMRxLztCGW7kicfBioGmFEWWXSWcTKAyrVIs
-         j6ZwLbDvtvJvBZB4/RvafvGdYqGXgFkL2/ZV0my5h6LqNiQ4GQs0IRxy4GWXqllQlfLy
-         zSKdomtBZ7ogq/YuFRKUJiIisUUHi+uWcwW3J+NdZ3Hfkbt5/GnHgB0pV/EjQrK/7FiH
-         0Lng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797129232; x=1797734032;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=vEJ8pcMxj6GuAcLdjMcCV0vCqxg/XF3pCVrsFABbwys=;
-        b=fkiq3MoMzA4a1lLrEHWw6D6ld6i9oUek99GueN3uLFWKsrCWD+bBbhstJvZyvN41ww
-         royKkVsEBMeGoMbIHo0mQ6TQKzJYPHzDv4qRYUrIrIADCs+SNp+Pbq4SXcvQ3J8rhnO+
-         jFS3b7FZQwSOiY1MQUc0tOOC6XfcJMvZhcytJ4CgZ9QMZWc1flzBLs9pgv60yfqTEZE2
-         mfECdz1MISN5uXV0mEkRcuoOhqXFWtdde5KtMaJY112ePUk6N9Jkp1ULoVGBaN5NSX/1
-         prXGObsPdGCBs58zMNhzAV9+YvCUU68+usJz5Govak0tN7nJVibPxnzNiaBTn8nB+S0q
-         SXOw==
-X-Forwarded-Encrypted: i=1; AL+hErH5PGk3aIhDn6BYgo6YL7heq2OIvakdzI3V7SUsqJiPQOnqZBY7Qtr/kPWy6JiKytQNK3DZNvkQXQfyHTE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHlA3rehpGFug89IjOT5RGN92FiaPafwRqnCbxXkMZZWoWozEv8
-	UbK1MtdKqq1NA030lsn8u+ghQg4ZEKlBfczI2htu6+uY1Dqy/Sjkhlv9YZefR3tEwuaR0vYgdVH
-	/xBWFC3Xdu2gy742Pt7E+NhlyJWRX6rBJAQE5hvw=
-X-Gm-Gg: AZFdTZcZjtI/ZZdE9x9gLNpV79c63KOmuCdqkJHunktwHENAHhmjiMkQt/Ovr1bcICx
-	x19Hh8h/bGOgs5WByLGToka+IaxbUkFyjaH/TENM6k6tg9GEAHnBsV6l9EAkPVrH9c+ArPQJM6j
-	frM4siloH32jdBeWFw1MRbHebC8D/r2qXSzQfR5ySrZWmaJvS6PwJ4wWik9MFYVALpOp+68TJBO
-	gDRF3RfuQJvIoxcVzWAnPBxAAYzxWVG7c4hyTtD+z0eypXRKyEyPYtZnwTSDFYkRrGX6MYeA+OR
-	eRLXt61P7dBs7uc2Y7aWCr0fOirQsqC+gz2AH33ghSW1JXOlTaIjiKuf6Itg/qSy7Nv4TOJOLxG
-	bECptfbYYvEQ5UqVNnfOxNBaO5bROpf1CvFxPrcY=
-X-Received: by 2002:a17:907:3d8c:b0:c55:ce7f:e2f7 with SMTP id
- a640c23a62f3a-c55f3853377mr130206866b.13.1797129232063; Sat, 12 Dec 2026
- 18:33:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ki3HONuL
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797129236;
+	b=cHgdfYG3dTw5XVqjlz/0XT+3xrZJafHiyPsUdXSCBLb1yOS/JJxEFX6O5BDI2AFrOTS9
+	 bySdTARO3xHyiZws6duMArq2S1p00gLZEVW9r08HOfKtbwYuJY5g/TNqBWxBM89XVoPFQ
+	 yKZPSMri+kuWQFrg8mARo0T9+qBxpEZ5h8YNAV7QqkwUaJHRK9johZv0UkBBrmKyzftX3
+	 WZmmV4CjJjcCUgHnrMQAZ2B7yhY3rdQyvno4Ufu4pT2AkJdA0tUBJohZDSSqAmFCq9HQp
+	 ibT/wH65QEcZGy29uOg6VpqxXYYWBZli28jKXKGCBO0Kgdmn4v7+RoE5CFfLrG+lA0Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797129236;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GJlAq2qyAHqvWAEj9vHHMS8q2RWxcPcnBwVTCdNSiZI=;
+	b=yrOKfz6gETu9ps/v8ANphP6FAext9xh8PkoZGSd0iKfBUdtMMYDRpGeU6Za6JlnS/N/6
+	 ey1jSOjciVeYAUMUoYQvSvnCumDJwAFjCmKxve/6a19sfmSUF2sDJow/ibf5pAoI5ZdkZ
+	 w0NYyRloKLeDgaPXXqN5odbPD8yZBGipdyNiS9BRD97J/pWNrOnqiIDN4w+AVgnmds4xo
+	 msnUyhfYlzyHC49GijbTeBx5Nzpa/2bBoqtoxq0t5t8wgBarVu+Wwa4/8c4pfVtnmJklR
+	 R/9hVZqMQgYxkC4OfjSqACnTeUeb8SzrCrgsfalsp2XWIpLK2fDpbzhEF0JEYEWyiRQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6C3241F00936;
+	Sun, 13 Dec 2026 02:33:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797129236;
+	bh=GJlAq2qyAHqvWAEj9vHHMS8q2RWxcPcnBwVTCdNSiZI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Ki3HONuL3asfB35imVmUFoouc6LbPabQiPUygo3n/o/IMiMc4vs5rj0O3vgR0i8+V
+	 NBRyulUqOLK4Abnm9nnb6G1cOZYwtBKVf4JzQYvSf47ZatLXR1spuY611VE2WwcFO2
+	 8c5cAVaSzH0OnKjCPVGKWAd10wA14dWG7i01pVDLaNjqNHHRGiSuQpJ/4jb1zQluO+
+	 C0MkeaxCqa/2j65LI4ha7KRQ8HkAMY/xfEIeR6kaonJIwlihOZYify3sP2/n2DiIk/
+	 XKY1ugogz9lPhb+L3DKa10Uh4t2zjRgG/RCK9SkzKlqNTonY1t7EbY0JCivRcr6J5g
+	 WNne2+D7gd5Qw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C0192531AB;
+	Sun, 13 Dec 2026 02:33:54 +0000 (UTC)
+From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
+Date: Sun, 13 Dec 2026 09:33:54 +0700
+Subject: [PATCH v2] dm cache: fix discard limits on large origins
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,146 +82,147 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Davi <daviazevedopessanha@gmail.com>
-Date: Sat, 12 Dec 2026 23:33:40 -0300
-X-Gm-Features: Aa3M54pEhwW2wWx_H4g3fPR1MyWhpFPHy-BEbdo_jrGpEheEZ5k8e8G5CHP7J6o
-Message-ID: <CAFvbL31N71EaUp8GLj8YLUyHAEstQvm8m-YkNdQ2=80cwxAR0g@mail.gmail.com>
-Subject: [RFC PATCH] ACPI: x86: Override I2CD status on VAIO VJFE69F11X-B0321H
-To: rafael@kernel.org
-Cc: lenb@kernel.org, linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	hansg@kernel.org, heikki.krogerus@linux.intel.com
-Content-Type: multipart/mixed; boundary="0000000000007e58d806627ac160"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-kbug-l2324-v2-1-242c2468865b@gmail.com>
+X-B4-Tracking: v=1; b=H4sIABEEHmsC/22Nyw6CMBBFf4XM2pp2rAiu/A/DgsdQRnmYFoiG9
+ N9tcWvu6iT3nruBI8vk4JpsYGllx9MYAA8J1F05GhLcBAaUmCpUKJ7VYkSPJ9QixbzJpc4o1RL
+ C4GWp5fcuuxc/dkv1oHqOhtjo2M2T/exvq4q9v+JViRCirJWZOuuLvpmh5P5YTwMU3vsvtJpoF
+ LYAAAA=
+X-Change-ID: 20261212-kbug-l2324-629d9048e640
+To: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>, 
+ Mikulas Patocka <mpatocka@redhat.com>, 
+ Benjamin Marzinski <bmarzins@redhat.com>
+Cc: Joe Thornber <ejt@redhat.com>, dm-devel@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, Anh Nguyen Hoang <anhnh.4work@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797129234; l=5237;
+ i=anhnh.4work@gmail.com; s=20261210; h=from:subject:message-id;
+ bh=YWr/Zi5hiHO2O2PjDCxg5BTSmzOS70bGm8Q16+ZF4Qs=;
+ b=l5fniSD7srorjA9gWORHteZaQbsk/e7X9Hso/hXf6lbslJ4xzBJZVwc2ko9U+voIXwOX+exOV
+ rrcpr+6bSZPDDsCUZ/qXhpL92c7xhI9nISAz9ysH90k7bqD7BvfQ28H
+X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
+ pk=qep3A1lIz9kbrRbJzMKJBUqwrN9O7QoQUSno6aVko3g=
+X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261210 with
+ auth_id=1820
+X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Reply-To: anhnh.4work@gmail.com
+Content-Transfer-Encoding: 7bit
 
---0000000000007e58d806627ac160
-Content-Type: text/plain; charset="UTF-8"
+From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-The VAIO VJFE69F11X-B0321H with BIOS V1.24.X reports the I2CD
-controller as absent while its TPDD touchpad child reports present.
-Without a platform controller, the in-tree I2C HID drivers cannot
-register the touchpad.
+When discards are not passed down, set_discard_limits() multiplies the
+32-bit discard_block_size by 1024 before widening it, which overflows
+on large origins. With 256KiB cache blocks and a 32TiB origin
+max_hw_discard_sectors becomes 0 and blkdiscard fails with EOPNOTSUPP.
+On bigger origins the discard block reaches 4GiB, which fits neither
+discard_granularity nor a bio, so discard cannot work there.
 
-Hardware is Positivo Bahia - VAIO VJFE69F11X-B0321H, board VJFE69B,
-Ryzen 7 5825U (AMD family/model 0x19/0x50), AMI V1.24.X dated
-2025-06-19.
+Multiply in 64 bits and cap the result at UINT_MAX. Keep the discard
+block below 4GiB. Large origins then have more than 2^14 discard blocks.
+Refuse a table that needs more than 2^24 of them, in place of the
+discard block size check that can no longer trigger. Every table
+accepted before needs fewer. The limit bounds the bitset, which is
+written bit by bit at every suspend. Removing a 16PiB test device, with
+2^23 discard blocks, took about 0.6s, and a 1PiB one under 0.1s.
 
-Static ACPI analysis found that I2CD._STA requires TSOS >= 0x70 and
-IC3E == 1. TPDD._STA separately requires TPOS >= 0x60 and THPD == 3.
-In the control boot, firmware status was 0 for I2CD, with no platform
-node, while TPDD reported 15. The initial TSOS and IC3E values were
-not measured.
+Tested in a KVM guest with no_discard_passdown, 256KiB cache blocks and
+dm-zero origins from 1TiB to 32PiB. Above 16TiB discard_max_bytes was 0
+and is now 2199023255040, and a whole-device blkdiscard marks every
+discard block. A discard bitset saved with the old block size loads
+correctly.
 
-The physical A/B used the same Fedora-prepared 7.3.8 source and
-identical resolved configuration, with different release suffixes
-and local signing keys. The prepared command lines had no explicit
-acpi_osi argument. Secure Boot remained disabled. Neither
-amd_i2c_enable nor v4l2loopback was loaded. These were not official
-Fedora-signed kernels.
+Found by a static analysis tool.
 
-The control had no I2CD platform device or touchpad event node. With
-the override, the I2CD DesignWare adapter, TPDD i2c_hid_acpi client
-and hid-multitouch Mouse/Touchpad devices registered. A repeated
-five-second input test on the 0911:5289 Touchpad node counted 0 bytes
-hands-off and 30480 bytes during finger movement. An earlier run
-counted 13680/21696 bytes and was inconclusive. I2CE/F remained absent.
-These are photograph transcriptions and physical observations, not
-raw logs; cropped paths have not been reconstructed.
-
-Override only I2CD on the tested CPU, product, board and BIOS
-version/date. Retain the exact CPU, path and four DMI checks used in
-the tested build. The candidate changes only the source comment
-relative to that entry. It neither writes the firmware presence
-fields nor explicitly invokes RSET, and leaves all children and
-siblings to their existing methods. Successful enumeration does
-allow the normal drivers and firmware power callbacks to operate.
-
-The A/B supports enumeration and touchpad activity, not which parent
-firmware condition caused absence. Clicks, gestures, suspend/resume
-and long-term stability remain untested. Secure Boot and EAC
-eligibility have not been established.
-
-Link: https://bugzilla.redhat.com/show_bug.cgi?id=2597506
+Fixes: 08b184514f65 ("dm cache: revert "prevent corruption caused by discard_block_size > cache_block_size"")
+Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 ---
-Hello,
+Changes in v2:
+- Refuse a table that needs more than 2^24 discard blocks instead of more than INT_MAX, and state the cost of writing the discard bitset at suspend
+- v1: https://lore.kernel.org/all/20261212-kbug-l2324-v1-1-1ee8f0815474@gmail.com/
 
-Tool-use disclosure: AI coding assistants GPT-6.3 Astra and GPT-6.1 Sol
-assisted with ACPI source analysis, the narrowly matched quirk, test
-automation and this message. GPT-6.3 Astra played a fundamental role
-in developing the fix and preparing and validating the experiments;
-GPT-6.1 Sol assisted with subsequent review and submission preparation.
-The requests were to diagnose native touchpad enumeration, minimize
-the workaround to I2CD and check it against kernel source and A/B
-evidence. I performed the physical tests reported above. Automated
-checks covered patch application, style and laboratory boot.
+This patch was drafted with AI assistance (Claude, claude-fable-5-2).
 
-This is an RFC for early guidance, not a request for stable inclusion.
-No Signed-off-by or Tested-by tag is asserted in this review draft.
-A genuine contributor DCO sign-off is still needed before a
-merge-ready submission.
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/md/dm-cache-target.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/md/dm-cache-target.c | 21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-Are override_status_ids and this conservative match appropriate?
-Would you require a different way to constrain the quirk or specific
-PM tests before considering it? The four DMI slots are occupied by
-product, board, BIOS version and date; there is no additional vendor
-check. I have not generalized it to other BIOS revisions.
+diff --git a/drivers/md/dm-cache-target.c b/drivers/md/dm-cache-target.c
+index 969d60cf653e..fedcb9344c91 100644
+--- a/drivers/md/dm-cache-target.c
++++ b/drivers/md/dm-cache-target.c
+@@ -2377,9 +2377,12 @@ static int create_cache_policy(struct cache *cache, struct cache_args *ca,
+ 
+ /*
+  * We want the discard block size to be at least the size of the cache
+- * block size and have no more than 2^14 discard blocks across the origin.
++ * block size and have no more than 2^14 discard blocks across the origin,
++ * unless that needs a discard block too big for the discard granularity.
++ * Then there are more, but never more than 2^24.
+  */
+ #define MAX_DISCARD_BLOCKS (1 << 14)
++#define DISCARD_BLOCKS_LIMIT (1 << 24)
+ 
+ static bool too_many_discard_blocks(sector_t discard_block_size,
+ 				    sector_t origin_size)
+@@ -2393,7 +2396,8 @@ static sector_t calculate_discard_block_size(sector_t cache_block_size,
+ 	sector_t discard_block_size = cache_block_size;
+ 
+ 	if (origin_size)
+-		while (too_many_discard_blocks(discard_block_size, origin_size))
++		while (too_many_discard_blocks(discard_block_size, origin_size) &&
++		       discard_block_size * 2 <= UINT_MAX >> SECTOR_SHIFT)
+ 			discard_block_size *= 2;
+ 
+ 	return discard_block_size;
+@@ -2422,6 +2426,7 @@ static int cache_create(struct cache_args *ca, struct cache **result)
+ 	struct dm_target *ti = ca->ti;
+ 	dm_block_t origin_blocks;
+ 	sector_t discard_block_size;
++	sector_t discard_nr_blocks;
+ 	struct dm_cache_metadata *cmd;
+ 	bool may_format = ca->features.mode == CM_WRITE;
+ 
+@@ -2524,14 +2529,14 @@ static int cache_create(struct cache_args *ca, struct cache **result)
+ 	discard_block_size =
+ 		calculate_discard_block_size(cache->sectors_per_block,
+ 					     cache->origin_sectors);
+-	if (discard_block_size > U32_MAX) {
+-		*error = "Discard block size exceeds 32 bits";
++	discard_nr_blocks = dm_sector_div_up(cache->origin_sectors, discard_block_size);
++	if (discard_nr_blocks > DISCARD_BLOCKS_LIMIT) {
++		*error = "Too many discard blocks";
+ 		r = -EOVERFLOW;
+ 		goto bad;
+ 	}
+ 	cache->discard_block_size = discard_block_size;
+-	cache->discard_nr_blocks = to_dblock(dm_sector_div_up(cache->origin_sectors,
+-							      cache->discard_block_size));
++	cache->discard_nr_blocks = to_dblock(discard_nr_blocks);
+ 	cache->discard_bitset = alloc_bitset(from_dblock(cache->discard_nr_blocks));
+ 	if (!cache->discard_bitset) {
+ 		*error = "could not allocate discard bitset";
+@@ -3524,8 +3529,8 @@ static void set_discard_limits(struct cache *cache, struct queue_limits *limits)
+ 
+ 	if (!cache->features.discard_passdown) {
+ 		/* No passdown is done so setting own virtual limits */
+-		limits->max_hw_discard_sectors = min_t(sector_t, cache->discard_block_size * 1024,
+-						       cache->origin_sectors);
++		limits->max_hw_discard_sectors = min3((sector_t)cache->discard_block_size * 1024,
++						      cache->origin_sectors, UINT_MAX);
+ 		limits->discard_granularity = cache->discard_block_size << SECTOR_SHIFT;
+ 		return;
+ 	}
 
-The Fedora bug also requests an early officially signed test build
-while upstream review proceeds. VAIO has been asked for firmware
-guidance; no firmware correction is confirmed.
+---
+base-commit: ddbc383fddf8bd27e9e49401ce775f5ec80b8fbe
+change-id: 20261212-kbug-l2324-629d9048e640
 
-Patch application was checked against mainline commit
-239844758791b9204d574c61f67b87e9a08c6b43. That mainline revision has
-not been built or physically tested. The patch also applies to the
-exact Fedora source used for the A/B.
+Best regards,
+--  
+Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-The original patch is attached to preserve its whitespace and formatting
-for this preliminary review.
 
-Thank you,
-Davi Azevedo Pessanha
-
---0000000000007e58d806627ac160
-Content-Type: application/octet-stream; name="vaio-i2cd-presence.patch"
-Content-Disposition: attachment; filename="vaio-i2cd-presence.patch"
-Content-Transfer-Encoding: base64
-Content-ID: <>
-X-Attachment-Id: 
-
-U3ViamVjdDogW1JGQyBQQVRDSF0gQUNQSTogeDg2OiBPdmVycmlkZSBJMkNEIHN0YXR1cyBvbiBW
-QUlPIFZKRkU2OUYxMVgtQjAzMjFICgpUaGUgVkFJTyBWSkZFNjlGMTFYLUIwMzIxSCB3aXRoIEJJ
-T1MgVjEuMjQuWCByZXBvcnRzIEkyQ0QgYXMgYWJzZW50CndoaWxlIGl0cyBUUEREIHRvdWNocGFk
-IGNoaWxkIHJlcG9ydHMgcHJlc2VudC4gV2l0aG91dCBhIHBsYXRmb3JtCmNvbnRyb2xsZXIsIHRo
-ZSBpbi10cmVlIEkyQyBISUQgZHJpdmVycyBjYW5ub3QgcmVnaXN0ZXIgdGhlIHRvdWNocGFkLgoK
-QW4gQS9CIHRlc3Qgb24gdGhlIHNhbWUgRmVkb3JhLXByZXBhcmVkIDcuMy44IHNvdXJjZSBhbmQg
-cmVzb2x2ZWQKY29uZmlndXJhdGlvbiBzaG93ZWQgbm8gSTJDRCBwbGF0Zm9ybSBkZXZpY2UgaW4g
-dGhlIGNvbnRyb2wuIFdpdGgKdGhpcyBvdmVycmlkZSwgdGhlIG5hdGl2ZSBEZXNpZ25XYXJlIGFk
-YXB0ZXIsIGkyY19oaWRfYWNwaSBjbGllbnQKYW5kIGhpZC1tdWx0aXRvdWNoIGlucHV0IGRldmlj
-ZXMgcmVnaXN0ZXJlZC4gQSByZXBlYXRlZCBpbnB1dCB0ZXN0CnJlcG9ydGVkIG5vIGJ5dGVzIGF0
-IHJlc3QgYW5kIDMwNDgwIGJ5dGVzIGR1cmluZyBmaW5nZXIgbW92ZW1lbnQuCkJvdGggZXh0ZXJu
-YWwgd29ya2Fyb3VuZCBtb2R1bGVzIHdlcmUgYWJzZW50IGFuZCBTZWN1cmUgQm9vdCB3YXMgb2Zm
-LgoKT3ZlcnJpZGUgb25seSBJMkNEIG9uIHRoZSB0ZXN0ZWQgQ1BVLCBwcm9kdWN0LCBib2FyZCBh
-bmQgQklPUyByZXZpc2lvbi4KTGVhdmUgY2hpbGQgbWV0aG9kcyBhbmQgb3RoZXIgY29udHJvbGxl
-cnMgdW5jaGFuZ2VkLiBUaGUgcXVpcmsgZG9lcwpub3Qgd3JpdGUgdGhlIGZpcm13YXJlJ3MgcHJl
-c2VuY2UgZmllbGRzIG9yIGV4cGxpY2l0bHkgaW52b2tlIFJTRVQuCgpUaGUgQS9CIGVzdGFibGlz
-aGVzIGVudW1lcmF0aW9uIGFuZCBpbnB1dCBhY3Rpdml0eSwgbm90IHdoaWNoIGZpcm13YXJlCmNv
-bmRpdGlvbiBjYXVzZWQgYWJzZW5jZS4gQ2xpY2tzLCBnZXN0dXJlcyBhbmQgc3VzcGVuZC9yZXN1
-bWUgcmVtYWluCnVudGVzdGVkOyB0aGlzIGlzIGEgcmVxdWVzdCBmb3IgcmV2aWV3IHJhdGhlciB0
-aGFuIGEgc3RhYmxlIGJhY2twb3J0LgoKTGluazogaHR0cHM6Ly9idWd6aWxsYS5yZWRoYXQuY29t
-L3Nob3dfYnVnLmNnaT9pZD0yNTk3NTA2Ci0tLQpObyBEQ08gc2lnbi1vZmYgb3IgVGVzdGVkLWJ5
-IHRhZyBoYXMgYmVlbiBmYWJyaWNhdGVkLiBUaGUgY29udHJpYnV0b3IKbXVzdCBzdXBwbHkgYSBy
-ZWFsIHNpZ24tb2ZmIGJlZm9yZSBhIG1lcmdlLXJlYWR5IHN1Ym1pc3Npb24uCgogZHJpdmVycy9h
-Y3BpL3g4Ni91dGlscy5jIHwgMTEgKysrKysrKysrKysKIDEgZmlsZSBjaGFuZ2VkLCAxMSBpbnNl
-cnRpb25zKCspCgpkaWZmIC0tZ2l0IGEvZHJpdmVycy9hY3BpL3g4Ni91dGlscy5jIGIvZHJpdmVy
-cy9hY3BpL3g4Ni91dGlscy5jCi0tLSBhL2RyaXZlcnMvYWNwaS94ODYvdXRpbHMuYworKysgYi9k
-cml2ZXJzL2FjcGkveDg2L3V0aWxzLmMKQEAgLTE3NSw2ICsxNzUsMTcgQEAgc3RhdGljIGNvbnN0
-IHN0cnVjdCBvdmVycmlkZV9zdGF0dXNfaWQgb3ZlcnJpZGVfc3RhdHVzX2lkc1tdID0gewogCQlE
-TUlfTUFUQ0goRE1JX1BST0RVQ1RfRkFNSUxZLCAiWU9HQVRhYmxldDIiKSwKIAkgICAgICB9KSwK
-KworCS8qCisJICogQklPUyBWMS4yNC5YIGhpZGVzIEkyQ0QgYWx0aG91Z2ggaXRzIHRvdWNocGFk
-IHdvcmtzIHdoZW4gZW51bWVyYXRlZC4KKwkgKi8KKwlQUkVTRU5UX0VOVFJZX1BBVEgoIlxcX1NC
-Xy5JMkNEIiwKKwkJCSAgIFZGTV9NQUtFKFg4Nl9WRU5ET1JfQU1ELCAweDE5LCAweDUwKSwgewor
-CQlETUlfRVhBQ1RfTUFUQ0goRE1JX1BST0RVQ1RfTkFNRSwgIlZKRkU2OUYxMVgtQjAzMjFIIiks
-CisJCURNSV9FWEFDVF9NQVRDSChETUlfQk9BUkRfTkFNRSwgIlZKRkU2OUIiKSwKKwkJRE1JX0VY
-QUNUX01BVENIKERNSV9CSU9TX1ZFUlNJT04sICJWMS4yNC5YIiksCisJCURNSV9FWEFDVF9NQVRD
-SChETUlfQklPU19EQVRFLCAiMDYvMTkvMjAyNSIpLAorCSAgICAgIH0pLAogfTsKIAogYm9vbCBh
-Y3BpX2RldmljZV9vdmVycmlkZV9zdGF0dXMoc3RydWN0IGFjcGlfZGV2aWNlICphZGV2LCB1bnNp
-Z25lZCBsb25nIGxvbmcgKnN0YXR1cykKIHsK
---0000000000007e58d806627ac160--
