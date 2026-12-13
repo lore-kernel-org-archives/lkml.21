@@ -1,87 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168864;
-	b=jNX308BuHJOgSpM6RCl7hu3tuXl8xbOjbxVaiZw2lAsQl1AKaZ9/fNyhZM2mx/a6XfNx
-	 lksf/h8QhFLQk1bFdhvgo2oxPW5a2D39PpsdoCKBI50qhtp2KSXaXakgPPk3o72QZkhIW
-	 FZMtGKcfJjTWMjNkKEAp5utJCI7GWUwCG0g/tffnn77vUrjE5+UcJFelaINowA1PvlzV3
-	 QgQDeSceWMy5Fmj5emiKRTX/nlI1iULwIflFzXGspLr/P9JlSgNBlfG5E9SqcT2o42u6F
-	 mJsGHwFrZpUPs5jnzmt2+tI1dfFvWaGQfCWfbbdpdXMFP9rKV2kSg8NFuPyZ4Jrbp9g==
+	t=1797168887;
+	b=l1Am1sa9co0QCxrCJzdgmSER1QwYFEYqsP34nXJJ/NlSRpHu1Noi4tbD+X4k9MPEwRta
+	 H3iRaOxbf4oSN/k++/HlEZuR83fmFh88I8s9AxEKwZuSBTGKnbJ0TsRUlUv7XhAGBsetL
+	 YrUoL1RYmx8ExH8CxQUBDYrDnygsg4ykU4/WnxmyhsSWtOUbmGEBbKvlci2RdjzdEvjvx
+	 i1RO21nRFnLNYvyMWtjc9BECOYlwf+/vj5aKcn2H4wIYD0tJftGI9I9rjLH0IymROvO3c
+	 VOBcUIovL9hl3LS0RaO+o94Qrnokdy3zMcfiZLGkSNZVkwlpj8Ib8SkPJN0/1/HltWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168864;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=iv/L3g2RyQhIovuIx9dlzTdexFuCg8ZNqZlG1O81Lpc=;
-	b=u26KZDca9eM01TdLPI3CjKS/IVQQbs1wm0TBF63a2DdwY5xDaP5fHssP63ZIG5qzawdd
-	 ggOejYfkBrOVFjpYJ/6gk2N8reeLWtOApDWj68CdK3uSfFLfPkcCQ4TjWvYN1DJfZNt/P
-	 9xJtyu/VDP668wWzDxEB+RHrnpE8BdLlDBqTEG1jjmjNtUs+2uqH0dxRvOHLkmRrw1gXq
-	 MCPoF/X871iOOHoVoPSMWi8YO4e4jKLt7omrGOs9ZECLU6I8RZyYnZuqEUw9kOK826dCG
-	 H8R55Bp4smH9srPN4y59l/rZvsnjnW4F9kR5Ie42clurfcN3uy1DZW/oCSeQSJaGiyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797168887;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Li59MARWt9BF9CJFQ4h8vFacZa07cVtN9bindH01Riw=;
+	b=Ghi1Gx7Fg51IjEiP478c/7yJhl9AAxtz5lo/8ciO7HPFKvcIVEiH9R/W8/HdhpGwM3Wy
+	 SXvVeZXikADBfF1TZu56YNegNnzDrxtgZLrou/LKH5SLmmDL60dlRlfDXKx9Q/epRBRbt
+	 6BSZOkqyLUbdzz6WFNAEPKXWbMdP9frUp7hXUfJnJtOOOXPU6xRfJhYvML+ekBUAVdKl1
+	 j+X6ikobuFt8GCryCDMrQWJkoP8lmMJnwte1/4n5knUwyI1EtQ1zmKZyABHTJcAaoEq8h
+	 49TUdUKxnG0u4sM1wGFYCmAQiUln7e+6wc6OndoU6I4xexnpG8cAU1oAh5NtN4mappQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j9kWLDaI;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jsgyaaZD;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B98F2606A327;
-	Sun, 13 Dec 2026 13:34:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B98F2606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A103606A32C
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:34:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A103606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j9kWLDaI
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jsgyaaZD
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b402824d07so1600753a91.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 05:34:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797168864; x=1828704864;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=iv/L3g2RyQhIovuIx9dlzTdexFuCg8ZNqZlG1O81Lpc=;
-  b=j9kWLDaIduvRVeJ5BdXUbm61O0LGEMA49G9duuBtN6wJWdbVOfsXA0Ui
-   frQFA2fz3eEk5lz7tSu5F9baSL/jwgy508QKyveqLBYvAlavfOGlamjgn
-   IY711Ten2zP6vmKWudJGO6ROLKnXA/BOykZfLjJWS2HBj20QUxG4xqvo+
-   sZSd9zObazBK9CI5W0NKEtogIa3y3wzDQbbIUgGadFbJbInSIWm8Tqqzo
-   KqKiSnKN5J88y5dsOWdAq227OFHa/8ZF2K0RxgRt3NMG/zpYqgBEAfJSW
-   WXcLXzEIiJqa34nnP83RVoOHHvSGgQRC2c1lLcQGi0iz+S5IuaN81dwDD
-   g==;
-X-CSE-ConnectionGUID: U2RPU5KYQX6TT/FV2voUSA==
-X-CSE-MsgGUID: mMx4JrTFSXGayckFWy2lCg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6197697"
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="6197697"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:34:23 -0800
-X-CSE-ConnectionGUID: b4UoTqL+QtG0ltQkOi4ToQ==
-X-CSE-MsgGUID: Xrnhn71RTV6iBuFylyhGug==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="16453532"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:34:20 -0800
-Date: Sun, 13 Dec 2026 15:34:17 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>, Tony Lindgren <tony@atomide.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Petr Mladek <pmladek@suse.com>,
-	Crescent Hsieh <crescentcy.hsieh@moxa.com>,
-	Hugo Villeneuve <hvilleneuve@dimonoff.com>,
-	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
-Subject: Re: [PATCH v2] serial: 8250: Fix RS485 stop-delay runtime PM and
- cleanup
-Message-ID: <ax6e2Q1Tr0hzKrVd@ashevche-desk.local>
-References: <20261213022423.117892-1-shanshanzhang711@gmail.com>
- <20261213030458.123667-1-shanshanzhang711@gmail.com>
- <20261213102746.202567-1-shanshanzhang711@gmail.com>
+        d=gmail.com; s=20260707; t=1797168885; x=1797773685; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Li59MARWt9BF9CJFQ4h8vFacZa07cVtN9bindH01Riw=;
+        b=jsgyaaZDX6KPsrgk919fOaWpMtpTJyg13UKhgpj6xHDc51FCCbikYlTyNMp/FLU4ra
+         vq/scFlHal1QZBWvrzUYnKTVci26O/x4SyRR7SPMtb/0UrTPFImHK2tHU9b49rP85ARW
+         skCJT/RiEFJXY1v2SeQAEU5j2w2lVzjwPT3YOpYJ004+mnQCPk4ltUCFbZB5IY1l4pPc
+         JLuTHXPl8POHAthO+vRayafW8eq4aKyT0+ObGVgEcR9BvkVTxDqQx3QZ6+KB0fSQGb2i
+         YvjeBVUMQWK5qYSNGqFr2zqMr8UMTw9E0RmwCZbcDTbAvIn//1CIhtU4z0cxBol0mRqK
+         sIBA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797168885; x=1797773685;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Li59MARWt9BF9CJFQ4h8vFacZa07cVtN9bindH01Riw=;
+        b=TqU6KzPAiiRqnyXLfgl3ofRe3h5foHBZ+KbLFQLvMrfgYuHNp91CNhfOF7YirCY76s
+         bpxi5VfWYVB6DchpUlmQh1XUflC9H7ZvTvXXD23/1N/JStsMxPTzXF6KIPT2slqEwSE7
+         wpDM4vXuoDtNmg9oelElDBlwISdFgR+kOnoGDHvzXfjRCG2+PsQ5O4tnnjjNuahJ0aG/
+         Uxv9iHqNu0yldOSTW2f2ilIUefDjcWyrJ6tqQnWX7WPtO+pmv2vbLfzOIp/bUFTaCZC1
+         tTrkHJmThanLmwbbbGI3FvGhDr00I2JXcqdATXXIKxNXd6ubeeMNHk10avIjTM5LmaaM
+         1dZw==
+X-Forwarded-Encrypted: i=1; AL+hErE21SIRZSWM1o83d7jSNxuyl4BWtzgt1lCgvk4dsv5AoqaQbl9nwYkE9MquDYKMoZGWCENUQoq6IvPfvP4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGuRWCbvUtn5IwUPAPa9PvsNDBVm5JhZd5mb5fW4rrHrnviQtqJ
+	p5ebeSIDDzm7lYTLUpPKH0vgICDgPVRTi/yBD9gzPrTTdIdDXpuMXXCt
+X-Gm-Gg: AZFdTZe7v2pkcDY+ghvRBq4zbSb8OE5ZwCTQDxnl+BjiSjYBz5HcvOQve81M+1tcRlY
+	qravL89DGbeR+lNXAYozKM4IET3Um06ZN9trtRQwvt+/a97QTduIKiqTPt+77copmh4fLi18/V0
+	Xs56BcfcehTFqEr+B/hiRsJJhadK3CrhWV/Pj5uDhPEK2rz16F+r0Jn+oaSJfg6JNXcYcHF/YVz
+	8+4jKUQvLWxALs/Z7L8RW4lgvrE+0APStup8rptOHnkvYcpXb4SoYoHr1e28SgEc4p2UO1WRzNL
+	e+CsbMesmOFUoUq0M1vTx3yVMm1bBlYw5GAamYqUN8Rz3Pv3jQUQFwlth2OrIYlEWA7XEPcms8s
+	Qu/yUxTXTIVLWVxTmw2FEmCYhCeHw63WO0k/qvvclWQEHdAQqa+blTi9G0WXj2zT7kosFBP2+Hw
+	lZBFjpFytJXcTG941q/Xa3S39n22QzAqqiEvb9mdQ/0hT4TNKVigtseXwVjKclq6zDYlR8MZi16
+	h78qR7XmfzSYiOuIGaIfMN2WzMtJtJfvcYnT30+69y4JDvpmCgnKWJPUa8h2HYdz0hwwUanU7MB
+	gB9rpwdpuloq7XnnHPvjJGp9F4x08zr8ZQwIVvVFhPzgxH9omG2LeRVH6WC1znPcmlTz3/j5MXj
+	ad08I8leu6/NXBdHUEteAzw==
+X-Received: by 2002:a17:90b:1d43:b0:3b8:b825:eaa6 with SMTP id 98e67ed59e1d1-3b8e05c199bmr3217113a91.23.1797168885486;
+        Sun, 13 Dec 2026 05:34:45 -0800 (PST)
+Received: from 192.168.0.11 ([2001:e68:5474:eac4:d039:4f6f:f988:cf5a])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bea50206sm11990117a91.0.2026.12.13.05.34.40
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 13 Dec 2026 05:34:43 -0800 (PST)
+From: Dracen W <dracen1111@gmail.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Mattijs Korpershoek <mkorpershoek@baylibre.com>,
+	linux-input@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Dracen W <dracen1111@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] Input: mtk-pmic-keys - fix MT6358 TOP_RST_MISC bit definitions
+Date: Sun, 13 Dec 2026 21:34:33 +0800
+Message-ID: <20261213133433.19460-1-dracen1111@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,125 +102,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213102746.202567-1-shanshanzhang711@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 13, 2026 at 06:27:46PM +0800, ShanShanZhang wrote:
+On MT6358, the long-press reset control bits in MT6358_TOP_RST_MISC (0x14c)
+differ from MT6397:
+  - RG_HOMEKEY_RST_EN is BIT(8)
+  - RG_PWRKEY_RST_EN  is BIT(9)
+  - RG_PWRKEY_RST_TD  is GENMASK(13, 12)
 
-Do not reply with a new version into the thread with previous version.
+mt6358_regs mistakenly reused the MT6397 bit definitions (BIT(5), BIT(6),
+GENMASK(9, 8)). As a result, programming the default timeout (0) into
+GENMASK(9, 8) inadvertently cleared the real RG_PWRKEY_RST_EN (BIT(9))
+and RG_HOMEKEY_RST_EN (BIT(8)) bits on every boot, disabling hardware
+long-press reset even when mediatek,long-press-mode was enabled.
 
-> The RS485 stop-delay hrtimer is not marked HRTIMER_MODE_HARD, so on a
-> !PREEMPT_RT kernel its callback runs in hardirq.  The callback previously
-> used the 8250 runtime PM guard, which calls pm_runtime_get_sync().  Since
-> 8250_omap no longer marks runtime PM irq-safe, that synchronous resume can
-> sleep in hardirq.
-> 
-> serial8250_em485_destroy() is called with the UART port lock held from
-> rs485_config paths.  It called hrtimer_cancel(), which waits for a running
-> callback.  Both em485 callbacks take the same port lock, so waiting under
-> the lock can deadlock.
-> 
-> Keep a noresume runtime PM reference for each armed stop-delay window.  The
-> device is already active when the timer is armed, so the noresume get does
-> not sleep.  The stop callback now touches hardware only after checking that
-> its instance is still attached, and it releases its reference with an
-> atomic-safe asynchronous autosuspend put.
-> 
-> Cancel without waiting in the destroy fast path.  Only when a callback is
-> already running, detach the em485 state and defer waiting, cancellation and
-> freeing to a work item.  Stale callbacks no longer touch hardware or resume
-> the device before checking attachment.  Export a flush helper and use it
-> before system suspend and after unregistering a port so delayed cleanup
-> cannot race with suspend, port removal, or slot reinitialization.
-> 
-> This also fixes the runtime PM reference leak when start_tx_rs485()
-> successfully cancels a pending stop-delay timer.  If the callback is
-> already running, it consumes the reference instead.
+Define and use the proper MT6358 TOP_RST_MISC bitmasks in mt6358_regs.
 
-Write the commit message yourself (yes, it's fine to use AI as translator, but
-not okay to use it to create the whole message without editing and reducing it
-to the point).
+Fixes: 994673dc6657 ("Input: mtk-pmic-keys - add support for MT6358")
+Cc: stable@vger.kernel.org
+Signed-off-by: Dracen W <dracen1111@gmail.com>
+---
+ drivers/input/keyboard/mtk-pmic-keys.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-> Changes in v2:
-> - Merge the two v1 fixes because they operate on the same em485 state and
->   cannot be applied independently.
-> - Replace the synchronous runtime PM get in the stop callback with a
->   noresume reference taken while arming the timer.
-> - Track stop-delay references so cancellation and stale callbacks cannot
->   leak or resume from hardirq.
-> - Add a fast destroy path with hrtimer_try_to_cancel(); defer waiting only
->   when a callback is already running.
-> - Export and call the cleanup flush before suspend and after unregister.
-> - Update the Fixes tags to the commits that introduced the hrtimer and
->   removed OMAP runtime PM irq-safe operation.
-
-This is located in a wrong place.
-
-> Fixes: 6e0a5de2136b ("serial: 8250: Use hrtimers for rs485 delays")
-> Fixes: 8700a7ea5519 ("serial: 8250_omap: Drop pm_runtime_irq_safe()")
-> Link: https://lore.kernel.org/all/20261213022423.117892-1-shanshanzhang711@gmail.com/
-> Link: https://lore.kernel.org/all/20261213030458.123667-1-shanshanzhang711@gmail.com/
-
-We don't want to see unreferred Link tags. What are they for?
-
-> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
-
-...
-
->  static enum hrtimer_restart serial8250_em485_handle_start_tx(struct hrtimer *t);
->  static enum hrtimer_restart serial8250_em485_handle_stop_tx(struct hrtimer *t);
-> +static void serial8250_em485_destroy_work(struct work_struct *work);
-
-Are you sure there is no better place for this? At bare minimum don't group the
-new call with TX handling one.
-
->  void serial8250_clear_and_reinit_fifos(struct uart_8250_port *p)
-
-...
-
-> +/*
-> + * The noresume references are taken only while the device is already active.
-> + * They prevent it from autosuspending before the stop-delay callback has
-> + * deasserted RTS.  The asynchronous put is safe in the hardirq callback.
-> + */
-> +static void serial8250_em485_put_rpm_refs(struct uart_8250_port *p,
-> +					  struct uart_8250_em485 *em485)
-> +{
-> +	unsigned int refs = em485->rpm_refs;
-> +
-> +	em485->rpm_refs = 0;
-> +
-> +	while (refs--)
-> +		pm_runtime_put_autosuspend(p->port.dev);
-
-Why all this? The reference counting is done inside runtime PM. This looks like
-a papering over the issue which happens somewhere else.
-
-> +}
-
-...
-
-> struct uart_8250_em485 {
-
->  	struct hrtimer		*active_timer;  /* pointer to active timer */
->  	struct uart_8250_port	*port;          /* for hrtimer callbacks */
->  	unsigned int		tx_stopped:1;	/* tx is currently stopped */
-> +	unsigned int		rpm_refs;	/* pins active across stop delay */
->  };
-
-When modifying data structures always run `pahole` and act accordingly.
-
-...
-
-Overall the impression is that there is a minimal understanding of what's going
-on and how this code is supposed to work. The change itself is cumbersome and
-hard to follow. Try to split it to several steps.
-
+diff --git a/drivers/input/keyboard/mtk-pmic-keys.c b/drivers/input/keyboard/mtk-pmic-keys.c
+index 6f14318f3..422a1f429 100644
+--- a/drivers/input/keyboard/mtk-pmic-keys.c
++++ b/drivers/input/keyboard/mtk-pmic-keys.c
+@@ -29,6 +29,10 @@
+ #define MTK_PMIC_MT6331_PWRKEY_RST	BIT(9)
+ #define MTK_PMIC_MT6331_HOMEKEY_RST	BIT(8)
+ 
++#define MTK_PMIC_MT6358_RST_DU_MASK	GENMASK(13, 12)
++#define MTK_PMIC_MT6358_PWRKEY_RST	BIT(9)
++#define MTK_PMIC_MT6358_HOMEKEY_RST	BIT(8)
++
+ #define MTK_PMIC_PWRKEY_INDEX	0
+ #define MTK_PMIC_HOMEKEY_INDEX	1
+ #define MTK_PMIC_MAX_KEY_COUNT	2
+@@ -110,13 +114,13 @@ static const struct mtk_pmic_regs mt6358_regs = {
+ 	.keys_regs[MTK_PMIC_PWRKEY_INDEX] =
+ 		MTK_PMIC_KEYS_REGS(MT6358_TOPSTATUS,
+ 				   0x2, MT6358_PSC_TOP_INT_CON0, 0x5,
+-				   MTK_PMIC_PWRKEY_RST),
++				   MTK_PMIC_MT6358_PWRKEY_RST),
+ 	.keys_regs[MTK_PMIC_HOMEKEY_INDEX] =
+ 		MTK_PMIC_KEYS_REGS(MT6358_TOPSTATUS,
+ 				   0x8, MT6358_PSC_TOP_INT_CON0, 0xa,
+-				   MTK_PMIC_HOMEKEY_RST),
++				   MTK_PMIC_MT6358_HOMEKEY_RST),
+ 	.pmic_rst_reg = MT6358_TOP_RST_MISC,
+-	.rst_lprst_mask = MTK_PMIC_RST_DU_MASK,
++	.rst_lprst_mask = MTK_PMIC_MT6358_RST_DU_MASK,
+ 	.key_release_irq = true,
+ };
+ 
 -- 
-With Best Regards,
-Andy Shevchenko
+2.56.0
 
 
