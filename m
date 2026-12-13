@@ -1,58 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178510;
-	b=OTBMG2iIsCKwGyZO3RWgbfbO/Rxnfho+MDH1Ffd83uRC8z3sK5T18IYtiQBwtki+N53w
-	 ppsfCz29t8j2NL46K6ndIueg7tghom15kJZO7I9S8bRAO5O+xRmRqAnNt8k1kxfk29m4w
-	 Rpw3AFgG5UGykvDbe6uyYS0u8V4Y/xIqsjwMYd6H+Xi9ExcMpMAtroK8jZwEFSEnMMUpw
-	 7blTd2m58daIE28SYZsDhI47kLPWMo7tFfQ4R+6c7tG3YPUk6MszvJriNPb2CB8mSRWca
-	 LyVLJ9T/FbBfxW1fo/D4q+9+FUDbARJ4V3OPQtb0paBTMFoDA/IpjqwodoV9NNM4FBw==
+	t=1797178506;
+	b=NpfIn2tYzNA/PiuCK37zf+9/T7qrVhnbzP+gbarfQ5/tBcxHAgMwHanXlfHP3c3rDdoh
+	 5whIiGq0kUBXIvBUk/68AzMSBUloKgWez7PkY0cAZArti3U1p/YiGh5w2/hVsmkM9LQ9w
+	 18uGsWrH3Z31yPSnpcxuMVyDoOcQOzEri+vczHKqMX2XQWurE5a02Q/GxIQN0GT0pv7Ff
+	 6+ia3aFXj3L2NL/PtJnGvvw5Hpwp2kIQzGzCaAJPUtTfWwDZvjRkyDrnomMJjHnfj3LgZ
+	 q+0pKQRl02eyPo41mwwQUJ2PemDFurYItgcJR/rsIEi5YnrVEOwzS6wmv/vqjmvv8Vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178510;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178506;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DrQprGWILwCUQV8IAWKN/eww5S+Ku7ss0RTZFomPATE=;
-	b=BsoODINW2P2q9qQpwNzSzL1q7NzKrXcZZSzuSJPuG2kw/nKMxV1vHPXdKxAkJZ9wFohB
-	 ufBKXmQ3F9A6/FqE6FQksXKh1Us6LUiTgFR08W96uUrvNY4BpJD0JYAyVEWxyHdUBUDDH
-	 DRrXancGQ6rTLtE7MOxTwuqvuEK7XQzDpwbTw1o8/cnHzyPr5nNblmjoyHe6/q+qwlUht
-	 ns+MLtd/i8QoRstdA/kgS0HUuBsWdvbWmtfx9l5Lz1lvD/Gzb5XLe/QBV9BrHS7V3+6Nz
-	 C/MPam0ITbTOSTW+IBMGNPpKOChDnXJA/aPCzTeu4RNEcCALB1b/wqFBggOH2TloLPw==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=9NYEIIZksBY+vASggaaE6eWesjeNvAmasde9H1dRZy4=;
+	b=K1ll6p1AFjOrwNW1QiH6DUpTNpJvH1xS/GMfws2jmpWkqlQQ/6fsmOBvdsIqQl6LHV3i
+	 3BJGAjOUoMwGITkSDkbdMZHhOZt5PtmC0JXvwB831Zxw5YD4Of24MYK7zkXVHsHA6S+ch
+	 4QBpu/NMrla3qLxtn0wGhOnRf3PoWjmE3vBd+36gr19I/2722arbI0lx4Df2pReYxkpj7
+	 9iED//FlClu01lSxVrvADGvpphif9v4DY6sF0C9Mlr1+TDGRh39GAnBsWmj+j1cdkAuSQ
+	 yXyEOkvvXYJknYYf6UwMNh953MW91BvdUGJ9P3u15gi8feOZTVrMZisuWRDjGU7Sgug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgC80BpU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiiabIR+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C39E60A2603;
-	Sun, 13 Dec 2026 16:15:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6162D606A681;
+	Sun, 13 Dec 2026 16:15:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgC80BpU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 042841F01809;
-	Sun, 13 Dec 2026 16:15:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiiabIR+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B71D21F0157F;
+	Sun, 13 Dec 2026 16:15:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178510;
-	bh=DrQprGWILwCUQV8IAWKN/eww5S+Ku7ss0RTZFomPATE=;
+	s=k20260515; t=1797178505;
+	bh=9NYEIIZksBY+vASggaaE6eWesjeNvAmasde9H1dRZy4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DgC80BpUoKYi64Gl+FB/rXvz29IEaXDl0Lxm8UJDroPd7ry+cH3bIKl9SXou2rCDt
-	 3znEJ0sbcXq23qIeN4nd+SxM2WrNKDVpMWHghx00d5PUgKW4dlqcy3IZgiZbBkpdD9
-	 9OV5wyacNJuULnDpjn14576J559E6SiUQgo2M6VEh3TBuYpEdxBfs03Po0Tl9cZW0l
-	 2tbg42E5pCAYgn6a3mz4luA0RdSCK1qWt7SmxxMEN0gJZq7j6U9uhwEzbia0juFmEC
-	 JNAzX4CmDy7S414neEncuc1MLwtqkPaqbS9o4+cF7pqznIzpatS22SxeoQ9gZKaPfV
-	 XiJdbvzEYDe1Q==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 02/10] platform/x86/amd: pmc: Check SMU command errors when fetching DRAM address
-Date: Sun, 13 Dec 2026 16:13:20 +0000
-Message-ID: <20261213161447.3225155-3-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261213161447.3225155-1-lee@kernel.org>
-References: <20261213161447.3225155-1-lee@kernel.org>
+	b=NiiabIR+NRnSSJHcjK2Isstjm34EEGu0P18Xy7+um1S/suv4sZQJXtMEvI4gbVa1D
+	 wXB0iJuZv4Hq3d9GINltRUf6Y4YX0n6n2Rf1dhwQyfBGGNfXXnZj/Lmvy9mtZH3vok
+	 UhjDJcPvVxQq3kgnxs/4Uk/UgxpNcecApL9ArnfJAeVVXKvmBe10WbXIW76ZC1ztE5
+	 chQjf5qJs/lxFuxZika3wF4r5Sx4LhCn7G8b5H4/2s2Yz/TbWSxlaLGaCLCLCflSXJ
+	 iBk9DY6w9puttQ2F5a4CMfPF4k6W/KqOnURacOYByrS7ZiGlZEzFOsZvJW/XY3TQGw
+	 alKTxuJ+ODrLg==
+From: Bjorn Andersson <andersson@kernel.org>
+To: Sebastian Reichel <sre@kernel.org>,
+	Dimitri Fedrau <dimitri.fedrau@liebherr.com>,
+	Dimitri Fedrau <dima.fedrau@gmail.com>,
+	Thomas Antoine <t.antoine@uclouvain.be>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	David Heidelberg <david@ixit.cz>
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+	linux-pm@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	phone-devel@vger.kernel.org
+Subject: Re: (subset) [PATCH 0/2] power: Enable MAX17201 fuel gauge for Pixel 3 / 3 XL
+Date: Sun, 13 Dec 2026 10:14:39 -0600
+Message-ID: <179717849275.1234987.6109720993460020504.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208-pixel3-max1720x-v1-0-827edcc51ca5@ixit.cz>
+References: <20261208-pixel3-max1720x-v1-0-827edcc51ca5@ixit.cz>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,52 +72,18 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-amd_pmc_setup_smu_logging() ignores the return values of
-amd_pmc_send_cmd() when querying SMU_MSG_LOG_GETDRAM_ADDR_LO and
-SMU_MSG_LOG_GETDRAM_ADDR_HI.  If either command fails, phys_addr_low or
-phys_addr_hi remains uninitialised stack data, causing devm_ioremap()
-and memset_io() to zero arbitrary physical memory.
 
-Check the return value of both amd_pmc_send_cmd() calls and abort on
-error.
+On Tue, 08 Dec 2026 17:44:32 +0100, David Heidelberg wrote:
+> Pixel has two fuel gauge drivers, this one is used as the primary one.
 
-Fixes: 766205674962 ("platform/x86: amd-pmc: Add support for logging SMU metrics")
-Closes: https://sashiko.dev/#/bug/linux-cfe7dea0-bc1a-433c-82ef-375312d66622
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+Applied, thanks!
 
-v1 => v2:
- - Rebase onto latest linux-next (no functional change)
+[2/2] arm64: defconfig: Enable Maxim MAX1720x fuel gauge
+      commit: 45afa0f4341538f9b434d29cd6a6acb4d9f41872
 
- drivers/platform/x86/amd/pmc/pmc.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/platform/x86/amd/pmc/pmc.c b/drivers/platform/x86/amd/pmc/pmc.c
-index 67731cd7c02b..de1256fa5db6 100644
---- a/drivers/platform/x86/amd/pmc/pmc.c
-+++ b/drivers/platform/x86/amd/pmc/pmc.c
-@@ -275,9 +275,16 @@ static int amd_pmc_setup_smu_logging(struct amd_pmc_dev *dev)
- 	if (!dev->smu_virt_addr) {
- 		u32 phys_addr_low, phys_addr_hi;
- 		u64 smu_phys_addr;
-+		int rc;
-+
-+		rc = amd_pmc_send_cmd(dev, 0, &phys_addr_low, SMU_MSG_LOG_GETDRAM_ADDR_LO, true);
-+		if (rc)
-+			return rc;
-+
-+		rc = amd_pmc_send_cmd(dev, 0, &phys_addr_hi, SMU_MSG_LOG_GETDRAM_ADDR_HI, true);
-+		if (rc)
-+			return rc;
- 
--		amd_pmc_send_cmd(dev, 0, &phys_addr_low, SMU_MSG_LOG_GETDRAM_ADDR_LO, true);
--		amd_pmc_send_cmd(dev, 0, &phys_addr_hi, SMU_MSG_LOG_GETDRAM_ADDR_HI, true);
- 		smu_phys_addr = ((u64)phys_addr_hi << 32 | phys_addr_low);
- 
- 		dev->smu_virt_addr = devm_ioremap(dev->dev, smu_phys_addr,
+Best regards,
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+Bjorn Andersson <andersson@kernel.org>
