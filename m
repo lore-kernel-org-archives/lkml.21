@@ -1,75 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797128161;
-	b=IPmvTWuN3KZ3SQco8gwZ3zfNJqYIXjdPiAj49oUCxINFTKhG6z8FPlZXAj1c5gFpkahk
-	 XpJvNUeDPgN14MqQW6apVD2kvdbR3HAoEjb6lanBN0VYxhXJd2YtbRaKVc5eq4UDkKm7k
-	 hDzS24ilgMs7S2htI22htbRHKMOrzmb0ql4bJIzUWH2v72SWD5QZoDl40ZvR5lJkirM/I
-	 mMME8uYRQP7FZ0P8wdR8WnMoiSq++npx64zzX06Yupc7nokEYMkWLEJgIvTl8pOav6Sga
-	 wMdoiIl9zSy16AKFhvksNLCkD1HgzlfgCCNb2jtxxwlZoCeKAIBvVTAavwmvoAO+uNw==
+	t=1797128168;
+	b=X0V5m8Ylg2wYRy7U+qEkiR8krKiLlKvCpfdXAclrXSVnFurL570oR7RRS4UsMEzuFyuF
+	 Qp4E5J4iDM49C6+9nQ+GfDwOBY37Fvr/7OgjUPeJlNvQd2TrkZwyGAHdvVEVBHF1GO3Bw
+	 H1TF/n3KBob5juX73/Ld1Z3fB2+zQJKeNSdbjweiaN36F3c8LFnL1/Mj95WaNXEiPC/yd
+	 m6SpxchKsliTq0Y2CoIsJdj6/PA82v8D9Bo9aPfwW+2xPDq9onw19O0p1ihxf6mqSmFEW
+	 buDxDTKf/hbhrkU5DT1d49Ny79IZiF/f4LFbM1dleyYFqIUUmXR+yxpnwiwLOwDpfUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797128161;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=/+W3PfCNk1JnXGbrDelvVb9Y0+BYEf0fwdLFnLjYCSc=;
-	b=M9jDdgLJcWQ6nzUIkUtlerKHVy6IoQfsogQjZkxTGy1LYLOtZ4tSmtalH+9TB4pB/dY1
-	 j8GEYx4iLgdXit8R0o5Nl3W+wd0asA2gqY39zhxxYa6ETvBm4V0+Mt6poROWaaPOIrwfe
-	 0wmoOUtTjqxszcqFjUpBAlzZjHm3Xuf+vnEmdB9Rhf3rDCwH+ebvF2vXTZ4+FugB1qlsy
-	 L+na42EI5o/BsjOSWF+N68vdMvdGUfO09Lq0qn5PmguVHYp2KfPGnnRyL3g2ca8wTxN3Z
-	 /6aJEnj4JZD0bVUwKyBvZx/jLKzsbE5BtDZHnIy9+6ohjZYGSIwZS5wd2ZfCoDdcpXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797128168;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=biHy4HEtqbMbyWxIwdk5VPYSadpFsM3ue2cpOKQjx+8=;
+	b=pWIIisNvKBMDq0Y3lVsmQJ4gC80UtmFqPX/rGPQlY9vyOifckRAXIUxVHlQ+uuF2v+F4
+	 KUuNMQseB3DktHs/gxK6h4vLUrJgWKUeV3zB+Yvid7K5ElgTYc9nFovZ70xJt/F7jypH1
+	 f3rzloIztQUMwOLEo3yTcIXB4jxnt6g7YbJGYXGXSBuQRvm96t3SwUNSOZGLW0lYYoah3
+	 Tc2/cFIM+hFG58hF+dDRnMAEeI4tniXm5YIYyF8ez7E8Y60mN4a4aA8spXn52C/DSA1Sf
+	 m2rO8x4YkUZo1Fc8OEXrgpjsjACtjwUwSvTsK31MT20jeDvwGTkbWznz4UAWv8dKhBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Phh/RBJA";
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=aC2hYQaU;
+	arc=none smtp.remote-ip=216.40.44.13
+Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61E58606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 02:16:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61E58606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FC00606A31A;
+	Sun, 13 Dec 2026 02:16:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FC00606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Phh/RBJA
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso3432180eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 18:16:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797128160; x=1797732960; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/+W3PfCNk1JnXGbrDelvVb9Y0+BYEf0fwdLFnLjYCSc=;
-        b=Phh/RBJA5XqSnB5Pke9+gQ3iVWovWjqb4AXHMz4j3sEEaknxJq6coPdptZ/SKeE34j
-         o6K5U42ia0/Q9xMREV8tPsUxyAFoJEbUm2rbsDbBcX7wKi4AaFkVWt7qUIgCXFGtlEpg
-         CuB+AH9MW/+JUwPjQwMoK3+BYlxEuG9xBunGHBFt+mvBgphWgWIYfKP5t9Xs43QaCZU3
-         6n9RswRrySy5Xp8fQtpS7sQK09z+FAa1qOMNL5svQu1LvJo8Lzp7ylyep/CS4w2JlLDe
-         oAeKeAqVvlg+c8NO1DL91S/Ze/WL74Th3x6EzARpo9iI+iavTdHZZ6TpE5CvtNr5spVz
-         ed1A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797128160; x=1797732960;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/+W3PfCNk1JnXGbrDelvVb9Y0+BYEf0fwdLFnLjYCSc=;
-        b=Dcl5JktB0HH5i6myBKJFXA6fpfPgtGv0Lu5Crxmem0Fu2zBkC//K4snvC35UaqA4Jz
-         5/0sJ85RJBPBLw9cSUdihfVYm8d+82nRqTysV/jWeo+Sko1DfuM90w9aVRMaqIDBrkLb
-         GxyAvyEGg6B/6mgerwfpVofCjgisdw2Xrn7M4c0Afoy7VGSm6B4bQ2oAE1mAah8sNU/E
-         auQxEQuRAAH1L5sEpDbWuD7qrKlA7joYgF47gg91m+2KLhVLNVk6d57Ie4PRJu+53ZK5
-         TCYutE2KA2JrFdDSHCNjef7rAxxIUX8hWa1mCRQe1uLjN3tcEOdVDpDDo8NeaxBkhKYf
-         0ReQ==
-X-Forwarded-Encrypted: i=1; AL+hErHKrVqA1jNC+bb6yvKwfD5AivthUtBNdI3+pJwPJE80K0qkCPmR0ThG31BwGTd6KiIxtjssaTUF05uxpW0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFc0jlkcaNk6PMWAzvZpfROdA3NHkoka2H5/p+HUR2iSba2yY2n
-	LA5W47HhIyA/gUfSOIjzbIu1Z8UqTj1VS49qIiotMiMdRmkUBCmCHSM2PRpwMmi+vUhP/8VwBPZ
-	NPGq95toHdhrxKyTSAwcTnPElJmHipw==
-X-Received: from dybow9.prod.google.com ([2002:a05:7300:ec09:b0:386:d33:70e9])
- (user=samagazaryan job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7300:80c7:b0:387:2fe5:907b with SMTP id 5a478bee46e88-389f6411f3dmr3768264eec.21.1797128160156;
- Sat, 12 Dec 2026 18:16:00 -0800 (PST)
-Date: Sun, 13 Dec 2026 02:15:58 +0000
-In-Reply-To: <20261212-i3c-core-v1-0-3a2b9a91ae74@microsoft.com>
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=aC2hYQaU
+Received: from omf16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 382E64052A;
+	Sun, 13 Dec 2026 02:15:59 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf16.hostedemail.com (Postfix) with ESMTPA id 0A48D2000F;
+	Sun, 13 Dec 2026 02:15:56 +0000 (UTC)
+Date: Sat, 12 Dec 2026 21:15:55 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Brahmajit Das <listout@listout.xyz>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, linux-trace-kernel@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ syzbot+2001d5c1c7b202318c13@syzkaller.appspotmail.com,
+ syzkaller-bugs@googlegroups.com, Brahmajit Das <bdas@suse.de>
+Subject: Re: [PATCH] tracefs: Avoid racy redundant owner updates in
+ permission checks
+Message-ID: <20261212211555.463129cb@robin>
+In-Reply-To: <20261213015441.3072547-1-listout@listout.xyz>
+References: <6b1db2b0.77af066b.f53e0.00f6.GAE@google.com>
+	<20261213015441.3072547-1-listout@listout.xyz>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,42 +63,128 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261212-i3c-core-v1-0-3a2b9a91ae74@microsoft.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261213021558.3413924-1-samagazaryan@google.com>
-Subject: Re: [PATCH 0/4] i3c: fix IBI slot/workqueue locking, Runtime PM
- balance, and unregister races
-From: Sam Agazaryan <samagazaryan@google.com>
-To: Felix Marti <felixmarti@microsoft.com>
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li <Frank.Li@nxp.com>, 
-	Boris Brezillon <bbrezillon@kernel.org>, 
-	Zbigniew Lukwinski <zbigniew.lukwinski@linux.intel.com>, 
-	Adrian Hunter <adrian.hunter@intel.com>, Jeremy Kerr <jk@codeconstruct.com.au>, 
-	Matt Johnston <matt@codeconstruct.com.au>, Bart Van Assche <bvanassche@acm.org>, 
-	linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Sam Agazaryan <samagazaryan@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout04
+X-Rspamd-Queue-Id: 0A48D2000F
+X-Stat-Signature: jgfi4cikjcwocm4p5qnaffrhdiruneqx
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1++YUIfFxopkLy3flwBZuVc1NKiIj1CDxU=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=biHy4HEtqbMbyWxIwdk5VPYSadpFsM3ue2cpOKQjx+8=; b=aC2hYQaUq8lv7v8fVAKjEyNQLylpWA7kI4Q7R0GODwH8DivQAfBuUE6O+1lY8yPmfJBHBeA5I5ai1pyeBraMqN02OHGaWUVvDpEqdXbm90c0dCkZpng1Fb1L73IL8+T2hcFYd5PW5gSMxYI0AdaSirP5LSSFqM08CkF/wsQXwGY=
+X-HE-Tag: 1797128156-177695
+X-HE-Meta: U2FsdGVkX19t5R4dcJE1Kp2KrAi+QyHAI58qQGKXHVWYv/XuWrDtdHQPn9vq0zErOASV3w2SHaWiT/FizTo4BN1oIW4hHUoOjbbvZrbsoAjpfBwUqg/q3MuNu5m9kLLKw0ndQvsHHb/T/tVS6UbZi6aKr+ZdmskWGyTmy1gxwzau7V8zrX2VobJ7+OQR6BtlnrwlIDLGRp4I+qmNPjI1Aj6RN3Zs37YVgNLJkhuMt4/xjmFzTMphttJO+ThjaXRHxPfdO9GY0He1O6LLCO9JuBH2fkFewCShJlHgc0jeGQBySPqBTpNLCZVoztP4tOzW0i4+VYVypc7KhWi2NO7xzvb4osbIpCzdT4QozkAxpN8WVkXqIqCosHTUqxo3Q/6J2lOdGtR0QvOI0yiBSpju0bI+nvu5gdoUSeCWF8S1i2sGO93nuZSjRAQuMR12sIAdKeyoxCvWu1nSyWlehk+lTMLf1GNnTYrLyWPAoKuxdkVOepoXVvpAYA==
 
-Hi Felix,
+On Sun, 13 Dec 2026 07:24:41 +0530
+Brahmajit Das <listout@listout.xyz> wrote:
 
-Just a heads-up that parts of patches 1/4 and 3/4 overlap with an IBI
-teardown series I currently have in review (v2 [1]):
+> From: Brahmajit Das <bdas@suse.de>
+> 
+> set_tracefs_inode_owner() is called from tracefs_permission() and
+> tracefs_getattr() without any lock. On every call it unconditionally
+> stores inode->i_uid and inode->i_gid for inodes whose ownership was
+> not explicitly set, even when the value is unchanged. These stores
+> race with each other and with lockless readers in the VFS such as
+> inode_permission() and may_delete_dentry(), which KCSAN reports:
+> 
+>   BUG: KCSAN: data-race in HAS_UNMAPPED_ID / tracefs_permission
+> 
+>   write to 0xffff88811bc3d534 of 4 bytes by task 11605 on cpu 1:
+>    set_tracefs_inode_owner fs/tracefs/inode.c:189 [inline]
+>    tracefs_permission+0x158/0x190 fs/tracefs/inode.c:195
+>    inode_permission+0x2b4/0x3c0 fs/namei.c:653
+>    may_open+0x25b/0x350 fs/namei.c:4275
+> 
+>   read to 0xffff88811bc3d534 of 4 bytes by task 11309 on cpu 0:
+>    i_gid_into_vfsgid include/linux/fs.h:1502 [inline]
+>    HAS_UNMAPPED_ID+0x90/0xd0 include/linux/fs.h:2191
+>    may_delete_dentry+0x389/0x4b0 fs/namei.c:3711
+>    vfs_unlink+0x43/0x4c0 fs/namei.c:5645
+> 
+> The owner only actually changes after a remount with uid=/gid= or a
+> chown of an instance or events root. Only store the new owner when it
+> differs from the current one, so the common path is reduced to reads,
+> and annotate the remaining accesses with READ_ONCE()/WRITE_ONCE().
 
-- Patch 3/4 of my series keeps the generic IBI slot pool alive until
-  its last in-use slot returns (avoiding a second slot pool and payload
-  copy) and has a Reviewed-by from Frank.
-- Patch 4/4 preserves olddev->ibi and its ordered workqueue across
-  duplicate-PID DAA re-add.
+What's wrong with writing all the time? It doesn't happen often.
+> 
+> This patch was developed with assistance from Claude (claude-opus-5-5).
 
-Your series also tackles separate issues mine leaves out: Runtime PM
-refcount balance (2/4), draining IBI workqueues outside bus.lock and
-ibi_lock on disable/free (3/4), and unregister serialization (4/4).
+Obviously.
 
-Flagging this early so we and the maintainers can coordinate sequencing
-instead of duplicating review.
+> 
+> Fixes: 8186fff7ab64 ("tracefs/eventfs: Use root and instance inodes as default ownership")
+> Reported-by: syzbot+2001d5c1c7b202318c13@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=2001d5c1c7b202318c13
+> Signed-off-by: Brahmajit Das <bdas@suse.de>
+> ---
+>  fs/tracefs/inode.c | 26 +++++++++++++++++---------
+>  1 file changed, 17 insertions(+), 9 deletions(-)
+> 
+> diff --git a/fs/tracefs/inode.c b/fs/tracefs/inode.c
+> index 5020365ca704..7cd556beb695 100644
+> --- a/fs/tracefs/inode.c
+> +++ b/fs/tracefs/inode.c
+> @@ -157,8 +157,13 @@ static void set_tracefs_inode_owner(struct inode *inode)
+>  	kuid_t uid;
+>  	kgid_t gid;
+>  
+> -	uid = root_inode->i_uid;
+> -	gid = root_inode->i_gid;
+> +	/*
+> +	 * This runs from ->permission() and ->getattr() without any lock,
+> +	 * so the owner of any of these inodes can be read and updated
+> +	 * concurrently by other callers and by the VFS.
+> +	 */
 
-Thanks,
-Sam
+AI loves to add very verbose comments where much simpler (and easier to
+read) ones would suffice.
 
-[1] https://lore.kernel.org/all/20261205065552.2594113-1-samagazaryan@google.com/
+	/* These values are read locklessly */
+
+There, simple and to the point :-p
+
+
+> +	uid = READ_ONCE(root_inode->i_uid);
+> +	gid = READ_ONCE(root_inode->i_gid);
+>  
+>  	/*
+>  	 * If the root is not the mount point, then check the root's
+> @@ -172,21 +177,24 @@ static void set_tracefs_inode_owner(struct inode *inode)
+>  		root_inode = d_inode(root_inode->i_sb->s_root);
+>  
+>  		if (!(rti->flags & TRACEFS_UID_PERM_SET))
+> -			uid = root_inode->i_uid;
+> +			uid = READ_ONCE(root_inode->i_uid);
+>  
+>  		if (!(rti->flags & TRACEFS_GID_PERM_SET))
+> -			gid = root_inode->i_gid;
+> +			gid = READ_ONCE(root_inode->i_gid);
+>  	}
+>  
+>  	/*
+>  	 * If this inode has never been referenced, then update
+> -	 * the permissions to the superblock.
+> +	 * the permissions to the superblock. Only store when the
+> +	 * owner actually changes.
+
+Why?
+
+-- Steve
+
+>  	 */
+> -	if (!(ti->flags & TRACEFS_UID_PERM_SET))
+> -		inode->i_uid = uid;
+> +	if (!(ti->flags & TRACEFS_UID_PERM_SET) &&
+> +	    !uid_eq(READ_ONCE(inode->i_uid), uid))
+> +		WRITE_ONCE(inode->i_uid, uid);
+>  
+> -	if (!(ti->flags & TRACEFS_GID_PERM_SET))
+> -		inode->i_gid = gid;
+> +	if (!(ti->flags & TRACEFS_GID_PERM_SET) &&
+> +	    !gid_eq(READ_ONCE(inode->i_gid), gid))
+> +		WRITE_ONCE(inode->i_gid, gid);
+>  }
+>  
+>  static int tracefs_permission(const struct mnt_idmap *idmap,
+
