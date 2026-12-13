@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797154793;
-	b=RqMYl/P1mMIsIppZgDKmE5msnanE+PsrUCtb789L71+kt08hl8DUZMtCTLhatgf3YKjX
-	 WbcQKXyqoncLZmMW4/Ojd17ZXmt+SvDVs3T3D/Hz3+dn8+jjyrY5jnFujcJxDytikc3iz
-	 JxwJFkJ1D1GoalWdTILW2xoDxDzjYq3FgVguUhZjAzSXXg+G9InKPcyeRJLpMjKu0bpok
-	 umTd3L7ayeS1GW1HCy/ot+Dzyc084Z4akppK1N7Kd469jMUbb82Km7vipRR1lXEbBHRf4
-	 K4fbn/UJE71V86b6S9/CTj5WOKHE5eiQ6Bn/vqu5rF6SwvIRZK0pFznOqOj7yjhjDvQ==
+	t=1797154795;
+	b=L4I8Rdfs1uj1V/qJl/yO0J292MgqkgGrPs9D1YMazonK/VyEu2KfSsbzHDgAyQR5foVM
+	 iTsbsE4GVnN/z0M6LDDteHxUqw918VOVclqs58otpn6ZpI7HdL0fC1Uwm50vUtvDC9gll
+	 QZHcCsgvR1yzA3SSJatiyI0GWlT8RFCXIDurWH6fqX74ktxhB/gVYy5n3HTvyewhBMX1X
+	 JNiyXSp7EtmVpG2v9mSgLH0MVlTQiWfrzPOPE+TiyHb3ZS5HiuSRrsszCuR8Tr1RgLGGg
+	 pyto+Nq4jY7ggK4vanmigsjOEuUaysqlF49s89IY2gDz91sHVCzOJb7nixCMmAyYjIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797154793;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer;
-	bh=NPyQHBupX8210xRjK6vj4qyzYiwX2xIw0XIpUq3wT4Y=;
-	b=44Ewlcm9sZA7SoIyKwhX7V2StE3rFbb1bAKCQsiZW2if2zMrLAAm+M/Jwznrsa4NsZU6
-	 MIkQ+syMb8ycyB8CBD5+JEdXUzlKJZ6lvn5SdxjXuHZF3VRRowUsRAHsTljlAR8FXrc67
-	 c9OBXeb2eMAjOOfItzE4TkG4N61d+HM+KIKX6ObMm7eFrKFTroi3xRoe3R4DY5aJvs8QM
-	 vqn4EiG3uTa5lZo0zQEPW1BZOz3D3yYKnuAiGRKf3l7XqxVSI1E6Kqu6ZJACZwoWuFSgn
-	 OLBYXa0kMC+erjnb6hVRzPTxGEtYAA8ISq4UQ8P9wP2gjHI8khPE693V2Lp2iOQpNmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797154795;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer;
+	bh=i2z6WRgqDcjULDsMHX2gBnCagAK5iBwneBA3OzhdKfE=;
+	b=SuKQQEGMjcm5VrqybonnMknMIg6iSQU2LA83eZNmXl/UscEFW8XHF5MxoMsFeXXt4Zy4
+	 jPu/LJWlF00zR8PqhhNPIq+uAKFCD8AdUG/tKGfHZiBfw88U0tFajMrVRW0GX2SMkjYoc
+	 m7NKQWMP0rBC1XGLsw5hdNS/YMhdHUX/V5Se6Q5FDa6+RbARI18g4rkFqV4PGJWcrb7oR
+	 lP0wSx5EZ7osrKwIYmoHjrfKEFPrJpWtPUSJWUYmUjF+nuz4VvX4RuANAgKT3ETdY2Obg
+	 qM3XidzH/YlB2RJaTcafEFhzW7MHCVcsRRbRChx573C7MpzOZ3rAGDRyO87bB/IliBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFixi446;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MIDAT2YZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01466606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 09:39:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACB56606A32E
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 09:39:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFixi446
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC4071F01562;
-	Sun, 13 Dec 2026 09:39:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MIDAT2YZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 594D41F01563;
+	Sun, 13 Dec 2026 09:39:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797154792;
-	bh=NPyQHBupX8210xRjK6vj4qyzYiwX2xIw0XIpUq3wT4Y=;
-	h=From:Subject:Date:To:Cc;
-	b=nFixi4460+Q0+m2byue8X922SBsIh4CJTBGjb7iRVMeQOVU4SUAPqBdk/9YbvwYzP
-	 S6GXAyu5vxda+9BYF2iYBWZpWJDVNlq8lCVcN3URvt98O2xNv2QOgZyQccyLBrUVED
-	 5BNOf3vViWJGMRRKsb2iZeQUBBze3egl5eoMcOzm7gsrvD99R5n5KcFDKbqGdLMOXr
-	 83ei5oxU3qPCfjEstzBaH99Pp3sYMFRrAhzuwG9JG+9675QT8TCgkHcaxTKZtwV65f
-	 tT/zM9ouuai89z0aJMdmSPyBa+9uyqTML42buVBnyexmnej9vfnoFdCOOhle3xNz57
-	 HEC9pwRAbZ36w==
+	s=k20260515; t=1797154795;
+	bh=i2z6WRgqDcjULDsMHX2gBnCagAK5iBwneBA3OzhdKfE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=MIDAT2YZY1gto09LCYpmDcVprmACJ1j82f5OnTbL0HSSU30ZI9KLH6L8ktSmhoQVn
+	 3WvbZ5/9gXYlOqFKuniK69NZhdy3f6F1X5jUBFn+sJABc+QB+8eSBm6SqlxQIbltQY
+	 5XUBxdNGcTW8qpazEOFNq0ORrJzIeRbXaGc7fixr8wSu5cdWfj1B3T2UOWTwFKJMhh
+	 tSseFOSCCl/Ej0Ge7FwApECXsWzYiAjc0r0QK893iLXqUjN2bXl4KpJp8h1nwKg+gF
+	 opdNfHggue17gipClgdJ5Azq5Qx7y4RcXZKcO2DiA0PuLl8l1BkZKOEiv9xNWh06mt
+	 h8keOTUgEX+/g==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Subject: [PATCH 0/2] userfaultfd: UFFDIO_MOVE fixes
-Date: Sun, 13 Dec 2026 11:39:47 +0200
-Message-Id: <20261213-fixes-uffd-move-v1-0-41bf8de56e45@kernel.org>
+Date: Sun, 13 Dec 2026 11:39:48 +0200
+Subject: [PATCH 1/2] userfaultfd: keep clean THPs clean in UFFDIO_MOVE
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,10 +54,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMSw7CMAwFr1J5jQXJohVcBbHIx6FBcoLifpCq3
- p2kXc7TzNtAqEQSeHQbFFqixJwqqEsHbjTpTRh9ZdA33SutNIb4I8E5BI+cF8L+PlijzOB9sFC
- rb6FDqdHzdbLM9kNuajfNsEYIbTHJjW1izhNfmTHRCvv+B1x/4VWSAAAA
-X-Change-ID: 20261212-fixes-uffd-move-697ba1a7ddfb
+Message-Id: <20261213-fixes-uffd-move-v1-1-41bf8de56e45@kernel.org>
+References: <20261213-fixes-uffd-move-v1-0-41bf8de56e45@kernel.org>
+In-Reply-To: <20261213-fixes-uffd-move-v1-0-41bf8de56e45@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>, 
  David Hildenbrand <david@kernel.org>
 Cc: Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
@@ -66,37 +64,46 @@ Cc: Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
  linux-mm@kvack.org, Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.16.1-dev
 
-These are fixes for two UFFDIO_MOVE bugs reported by sashiko.
+Since commit 75cb1cca2c88 ("mm: userfaultfd: correct dirty flags set for
+both present and swap pte") UFFDIO_MOVE keeps the dirty bit of moved PTEs,
+but move_pages_huge_pmd() still marks every moved THP dirty. It follows a
+comment about mremap() that is not true: move_huge_pmd() keeps the PMD as
+is.
 
-The first patch stops marking moved THPs dirty, so a THP freed with
-MADV_FREE stays lazyfree after the move.
+A THP is clean after MADV_FREE. If it is moved before anybody writes to it,
+the destination PMD becomes dirty and the THP is no longer lazyfree.
 
-The second makes UFFDIO_MOVE treat uffd-wp markers in empty PTEs as
-holes, so moving a write-protected range with holes doesn't fail with
--EFAULT.
+Reclaim then swaps the THP out or keeps it instead of discarding it, and
+smaps shows it as Private_Dirty rather than LazyFree.
 
-Both fall into the category of
+Keep the dirty bit of the source PMD, like move_present_ptes() does for
+PTEs.
 
-- Doctor, it hurts when I do this
-- Then don't do that
-
-but since they fix something userspace could trigger and the fixes are
-simple, I think it's worth taking them.
-
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/bug/linux-de372846-99e0-49f6-856e-afb1e25d81df
+Fixes: adef440691ba ("userfaultfd: UFFDIO_MOVE uABI")
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
-Mike Rapoport (Microsoft) (2):
-      userfaultfd: keep clean THPs clean in UFFDIO_MOVE
-      userfaultfd: move write-protected holes like holes in UFFDIO_MOVE
-
  mm/huge_memory.c | 5 +++--
- mm/userfaultfd.c | 2 +-
- 2 files changed, 4 insertions(+), 3 deletions(-)
----
-base-commit: 1bfff9916632e78274678a161cd701e73af2957a
-change-id: 20261212-fixes-uffd-move-697ba1a7ddfb
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
---
-Sincerely yours,
-Mike.
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index 15acb509d3e46..5c5201d590188 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -2983,8 +2983,9 @@ int move_pages_huge_pmd(struct mm_struct *mm, pmd_t *dst_pmd, pmd_t *src_pmd, pm
+ 		src_folio->index = linear_anon_page_index(dst_vma, dst_addr);
+ 
+ 		_dst_pmd = folio_mk_pmd(src_folio, dst_vma->vm_page_prot);
+-		/* Follow mremap() behavior and treat the entry dirty after the move */
+-		_dst_pmd = pmd_mkwrite(pmd_mkdirty(_dst_pmd), dst_vma);
++		if (pmd_dirty(src_pmdval))
++			_dst_pmd = pmd_mkdirty(_dst_pmd);
++		_dst_pmd = pmd_mkwrite(_dst_pmd, dst_vma);
+ 		_dst_pmd = move_soft_dirty_pmd(_dst_pmd);
+ 	} else {
+ 		pmdp_huge_clear_flush(src_vma, src_addr, src_pmd);
+
+-- 
+2.53.0
 
