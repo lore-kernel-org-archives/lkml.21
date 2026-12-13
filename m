@@ -1,112 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797169686;
-	b=wpHezbhOjSPS0xmcMau0dNo04ZqxVItjmF6IhJseFs8bRrrIFxGtulUNxNCfWELIWmf8
-	 SKHBiP4d92T43Q49OoGjXxPD92XlY4MH5lQfqh9R21sol4kHPk6TAC2FICev4YhTW5BT0
-	 UaJl+r8eIP36ZGzoo9Y7SDMko30/RCfOSc7E9vZl+jO8EvGhbA0JQMwaQqcRKZmWMqPtH
-	 q9dNo8ZI40adw/GPWVXnYMBHvDFLv32DQKgR10cTlPTzRB/fTlnm6QHHIOjrYox2U2BBj
-	 xuDnvDtBAiDkgK9+vyLkJO51QYyAUSebSYtBoFyK5XcHZGIFENDm2jYevcuMgS6ynfA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797169686;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=GaBZXQaeu9e9hide2b2A1V0VtWYI+ek9DrEa2mZt16Q=;
-	b=Id+A9HGksMB7tfZx1SqsKJHdVO5KWb2OlXAojBzZ/HrL8z6VkXO9jFvtKsxGlMHPQNkk
-	 EjHRMXkmeWhBhDUE/SCMfBZMmLxDKoMLSJd1CALMJYPEWjd+5YyoGek2Erjx0sZhiAYf7
-	 DSuYTkgqZvcQyCVGqrnmwoUrEHxP2wgMutCoVg6Q8PAmwnBmN96i4bajO81TRRcqaldjH
-	 TFOsdsp4K3gdqcXzGg+JaUqONiaj3ZujfDBdT3/2ktde0fdCJkbyqXZBZGygCPF0h3Nnt
-	 cqqYMr6bGvWwE7bLOrDiCICsn1spgxCblPXI3skI/xhExbqQVywOrZowp5iLCkE9byg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SfLcFaUh;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NTD3jdjd;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797169735;
+	b=KPbiktivea02MrvlJkx50oimyzQGiAjKsOTy5zDH13t14+4CxC8s6ZjARpzPuzhVhh9y
+	 WEPcpdnheWQRPuyl6MKTFKHaaCuye0NL7q6R3PA9u4F5lWPt61P0/guJwi+++CYiB2cgj
+	 fvrHpxhc46YI9Rto/g44tPxjJ4PjwfDUGUQSzyVHq3OgyM2re1Ke+olNBDa9kGwYRLsK7
+	 Z6l1/fPzVq/0HsUQvbRWkGunslWM2YoZjoHlK9Tnlyq4lLwh/wPsw+oxzHyByNfJzLVL2
+	 ggccYzYXbXix8K4jbGdRDknFNp4C4GFWKFDHkznDCNiTXQ6ARRJCX18tnW678m9g0IQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797169735;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=XSCoaZJhyNNPNkwDNFoyfEeL9WnAL8PcDpH4SdBUk6A=;
+	b=jp9dinQ8YI+ynZecppOUZoljC97IKwWR1sYR7pT/ph4VQL/1Ud9FM/R0eybLzdmOBXRK
+	 vFgQVtzRPz7RW5NYFGO7zz/Y7EoaamyXErCcpeNvNRwkAUM65dlrE9q2GMsa1rqQ3KUqH
+	 fPdUxVB3uuRXPr2BorWizO14LYWIAkJaApDSIDSlICFAnxju3FJQJcKk3Ar3mhlDOUfDt
+	 5vl/qF9IrzuWMoHwRLbvYtpqT9oY0M1JeDM2Xr6Wdo8nGQ1kSYVVgWP/pc3jbXqW+d4mT
+	 W10Du67vV6AUtrYVciZDTtw1QFSVSOha3UPIs1K/f6B0Yvf+iJZOLm1qhEP/sVFSzyg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MwE7LA7i;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 978FA606A33F;
+	Sun, 13 Dec 2026 13:48:55 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MwE7LA7i
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797169735;
+	b=tZkhXS9XArMjBehaDI6Xp+3R5TVz8fiWKL18tqLdS7Fa8SPTbcMpjWI3nWCYNCC9vPaO
+	 8zCXwPxRXR5dufRObWIP318qnBrHHgLJDacXobLVUtSmHSPu7Uu5fJYQ/LhO3yiz3fgEJ
+	 12jADOTDjnqXvBjvVvEpFK4vkNyNzawFhmSGgb3LKk1607ZMe5k4rZTk/mJhv8b6ghuJM
+	 zevjT7m/MAC2Hx8KAVuBE2CQrvHE4aV3vyhajoRV864voEnRYsGCk+URpMRDLhlDxMVH4
+	 8fbVQn89WVC5Rybugp005i1kWH3/aDRNechs0vYKYcmxUdQZ4z20fkDpbBviUkdjp9A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797169735;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=XSCoaZJhyNNPNkwDNFoyfEeL9WnAL8PcDpH4SdBUk6A=;
+	b=VAb2P6hdWut2rCv6NHziD/GJUDGi/QB7131PfwRhkbTKS2D8HBcV7aX5SZzeyBXW6VZD
+	 BBgiMsAAiUvvxQKzE506HrAfzU8+DXB4a6sXkg5RUA/q5PvqXIR9QmQA0zLTpTHet3bu8
+	 0fDtm+QcSW4o3EquiDY4KcvPSpQ4+wpmABkSaqKcbHwxmN+WgICudCsChnrMPoWugiyA6
+	 VTt+6X+9ocsIjK36122PdkiHWYZ9CxIFOtxTMpNIVF6r+H8Ed8Z3XcnGvBYL7pyLTQcOl
+	 KS0aL7PSiDFex/rFB/h8F4gPvg4gFqfutvFJra8aH8sIePRcJzKhRS8LKRuTeAZ1STw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F98606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:48:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47F98606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SfLcFaUh;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NTD3jdjd
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCIeAKi452927
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:48:05 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	GaBZXQaeu9e9hide2b2A1V0VtWYI+ek9DrEa2mZt16Q=; b=SfLcFaUhOqFmkwhI
-	Od8JL33IMP5UAnO6rXxKaGhEIj6fY0mBmS/du/0L8jE+s9+aF1Jmx9U3p1YfShNY
-	eMW2lxgwvyB41xobenXYAymX8NMMrPoi0FicaUjIVArMSjZniEkehjPTp3AAW71k
-	BOSu7WnL0FavsnXC1b2CAnDjxwzL1lpAEs+4ht0WTmYIi+F7b1CMkVtyOUh8qD52
-	JtS25SOZSIQJUedEjlLyQUIN8x68hioieO3ABR/7HolfDViPzcCX2u+5GDhx6QBT
-	oo5cWcfjkZg+3Vk3GMtfbzI080uOVbw9S1AcW9JapsvPFJYja/XPv4bwAdvjAqn1
-	T6oFIA==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgykt2rkx-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:48:05 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b4ca90ed93so1263312a91.3
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 05:48:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797169685; x=1797774485; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GaBZXQaeu9e9hide2b2A1V0VtWYI+ek9DrEa2mZt16Q=;
-        b=NTD3jdjdP2V/3GFcPdZ6hto1PtGM8dsIShQgcevrXF14s7fUmRm2TE9es11ZF5xIAh
-         45kJLuiRb4kmTAEqR6Bme9FCzzwH0mQAUGw+CqLkRe/SbX4mh3D9CQtd3WH74yd0ageQ
-         PbBQaI0BqRud2rbKJAkLXyOihrpJqp7TbzADITU+WPBxmSJLDhtevWSVYnqeAIzP+cZr
-         MUqZP/e+em+y09klPiqEN8Nv1l/WZoE9O6MyKOHEWptvPtBB3jC0vqVrlhtEKoKLQJHu
-         1KCd1I48zVdkAQpBPgwbwE+2SMSxNhY5yt0C7hfgdqefjMngwv+sy2n88ctoUkb9fdih
-         dB6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797169685; x=1797774485;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GaBZXQaeu9e9hide2b2A1V0VtWYI+ek9DrEa2mZt16Q=;
-        b=uakqeWHJtueokazpEZNuQVMEe0xbEB6EAkX/1TikjL/ZOjRbudiT9U2fKJRlAOj8pR
-         Sprr7Dc2FbAEMIVfP0Fjrf64+cqf/Gs95DlSQFZqCtd0y4ETEwAKc0FeP/HVDuSQBRnl
-         hYXqzsYUlLFOzau8ygGRqRirGy3/PyxJ0oKXnNWlsjcD8KR6IiIbMy9UmAGPF6PvSEOr
-         QUSbgqjL0hd8+jpv4kuVMMLQRIYRUqWRhxwik0LVJybjqXVVdc4zvKSN6z3KiMAX/3c6
-         hHpOU0N71ONUwnplb6uwcFCLFViHiaMQV2NRiX1pQ2uYkAncS6+gYc81cm5l/tHXVwGt
-         a5Fg==
-X-Forwarded-Encrypted: i=1; AL+hErG457z7+SovaNX3Z568EYufvHLU4wK2l3/hwZRusdnNJa8humr1G9mxGI1UffqqyGI+xmyyUgjYyZZAURs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEUrVuH3OUD/C3Dbc9yP1eNXnlMyvslEb9X8xRGeE4uaR24lX0V
-	n4ZI6OstgK9t2qb5VjUSfcT0O321Ieru8uf4znWZUDT2x8uzB7L7sXtZmwd+fi2MCOcjpylauGe
-	jBd5yroWzpkdG5JJCUYMVjLc0PieVAnYGNQo7bVJdvzqLEdg7akgMmeoZjzSYy7kTAIs=
-X-Gm-Gg: AZFdTZcEG8v3tpaSq64z9a8BhjWHE94QHz2vOvpf+LVIWEEME1wY3sRp52eDtj7F4Gy
-	HqlkkuaHMAAhVbkiYR4JCXa0qFdXew9gVpvDCrUzSKZs/5Y5m5hvWAc1M22QbN3slJXJIJkTSvP
-	3purGCULkWyMrKhzTDg/e6QFyTWmV/avryTpNnw03/nIXh6HLAjtdsceSWihZK6HN7tXOzGSSDh
-	5Zcm+Ury+g+B3Kh0m28NhYxcwji75Q7BIlgxhxatjfIR3aZd89t1NTcRagJ22SgdZ+NB+KERUrz
-	Xg+OFdWi+LddPdkSGywds8uqjYxQKF5vDnv53z9Fy2RMa7DIIoQxlvDon0p+aAZZiKVZ1Va/4JN
-	OeJEa5EKgw/ALD1kRcGRJaCycnZdGKMV8W8AvvxsX+1AvyctRAW//ekBNYjxSbbf91Iq4FerQDu
-	6HASKC5IE5yz2x6fyu8lKFgWRhvQREdxI=
-X-Received: by 2002:a17:90b:33c5:b0:3b4:eb3:a34e with SMTP id 98e67ed59e1d1-3b8ea00fa36mr2527389a91.21.1797169684776;
-        Sun, 13 Dec 2026 05:48:04 -0800 (PST)
-X-Received: by 2002:a17:90b:33c5:b0:3b4:eb3:a34e with SMTP id 98e67ed59e1d1-3b8ea00fa36mr2527361a91.21.1797169684283;
-        Sun, 13 Dec 2026 05:48:04 -0800 (PST)
-Received: from [10.133.33.27] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf508c5dsm12169409a91.15.2026.12.13.05.48.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 05:48:03 -0800 (PST)
-Message-ID: <43677024-a156-4aab-a069-0b058302f02f@oss.qualcomm.com>
-Date: Sun, 13 Dec 2026 21:47:58 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 785A01F01563;
+	Sun, 13 Dec 2026 13:48:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797169735;
+	bh=XSCoaZJhyNNPNkwDNFoyfEeL9WnAL8PcDpH4SdBUk6A=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=MwE7LA7itvaYHmoMkzQ7D4auOWrF7EjRoqWKzcrO/Lb1zenNKq+xEJduzF0zcZKPY
+	 hA2ARjBvXQw5pFEMQFoGsmt1RkD215g2e0DzapZbUIoGABNzKlrdFHScoiOsadoVb1
+	 eokCEgCk/m1/2CfDkTM8PxHk8GdpKwIr2/rFR2mohJfD15nNkbomW1/EzMTiXp6x5T
+	 kFIccSht+wwWwV7ll6OynyO0zRw8VoOsGhcsD2qTF5kyNoq4WIdRrkwPVpwBVhboa3
+	 +kjMYo0uTtmXhvCSipcowQkfyjip5R7NevdbfqVpMCE5Ls2g6qgFE1/NZcTjG2K+73
+	 ooopUuVP4gaow==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 08E6D534DB;
+	Sun, 13 Dec 2026 13:48:53 +0000 (UTC)
+From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
+Date: Sun, 13 Dec 2026 08:48:53 -0500
+Subject: [PATCH wireless 2/6] wifi: mt76: usb: do not lose an RX URB when
+ no buffer can be allocated
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,104 +83,239 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] cpufreq: apple-soc: release args.np after of_iomap()
-To: Junlin Li <junlin_0118@163.com>, Sven Peter <sven@kernel.org>,
-        Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
-        "Rafael J . Wysocki" <rafael@kernel.org>,
-        Viresh Kumar <viresh.kumar@linaro.org>
-Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-        linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        stable@vger.kernel.org, Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-References: <20261212105501.82997-1-junlin_0118@163.com>
-Content-Language: en-US
-From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-In-Reply-To: <20261212105501.82997-1-junlin_0118@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-b4-disp-dc649372-v1-2-3dd14fffb92b@proton.me>
+References: <20261213-b4-disp-dc649372-v1-0-3dd14fffb92b@proton.me>
+In-Reply-To: <20261213-b4-disp-dc649372-v1-0-3dd14fffb92b@proton.me>
+To: Ryder Lee <ryder.lee@mediatek.com>, Felix Fietkau <nbd@nbd.name>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>
+Cc: Peter Chiu <chui-hao.chiu@mediatek.com>, 
+ YuanZhe Liu <25031212351@stu.xidian.edu.cn>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ Sean Wang <sean.wang@mediatek.com>, linux-kernel@vger.kernel.org, 
+ linux-wireless@vger.kernel.org, Shayne Chen <shayne.chen@mediatek.com>, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797169731; l=7025;
+ i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
+ bh=G6SGZSENO7hOezSHmRM/94iHc3IB1YWf+G04jOBEOto=;
+ b=Qps8i5zpm1Q5xWOPPzu0b7TEh6Ds6v5DoXGz16dCftDASYpCYwMdWHC+1Rl9euT6WEmx7/UPQ
+ L+3DV5X6VpJBBZ2kT7vLZK37Blba/zr2whHSQn3Bw/4WcAgRgs8XGHh
+X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
+ pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
+X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
+ auth_id=893
+X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
+Reply-To: hexlabsecurity@proton.me
 Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=Zs14uN7G c=1 sm=1 tr=0 ts=6b1ea215 cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=VwQbUJbxAAAA:8 a=Byx-y9mGAAAA:8 a=EUspDBNiAAAA:8 a=exTuIojHiOOF71P7otcA:9
- a=QEXdDO2ut3YA:10 a=iS9zxrgQBfv6-_F4QbHw:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDA1MyBTYWx0ZWRfX5mjlsudN/tsA
- HXLS1g1ZBOl0QjvKFqG2+z1HXHg5fDQAfqzRPxpWQ8EVLZP4kgXk/r16HdDuT9Daq9+bmg21mKe
- atCpUqC2+wA5q31FjbGhD5mZ/SYkf868nMlIaS+yk7pBJX90BFWqE46RDxDcknzL5z7ofAhE/Id
- Bv2EtNzE/MvtNbO+p5eI/MiwYmPGYkU/vU0LbYCV1gDzksPaUgxK4ApSyYbR5q3uOABOShc+Akx
- ZZnqVLa4MliAMZ1i0rS8eEMoPatLLGF5XLGSXRLoesQWQZdZhhsz1lVDW1qDinRyayKyHHlH7Q8
- 7FAnuNRhIxHrFhNFzIjBfAxzmTJGM+qTIaY67VmnmjcDDsSGZA+IOIhh1CTTEaMy012KYIBFwtH
- lYMP3cf2nmkODHKbilQl0P5G18+jxMJY4vYti8do7pJjuCl8Wk+5w72qeXVE+gAA58akuYzIwCK
- 9rQppN3tANQ47qo7K6A==
-X-Proofpoint-GUID: wj9EzcO3-8F7WCLucju0mY5pBdb5tIKq
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDA1MyBTYWx0ZWRfX1nRKa5sV9nWy
- uo7nutsnxMJp2liQNLdAIwGdBZ8Ax1roMUhcUdy1RCONFtTsu0+c0afkO/lPm10L6BPU+4X7uJj
- XdmQAZBRl77Aar33JsR2aA8959ZmPGo=
-X-Proofpoint-ORIG-GUID: wj9EzcO3-8F7WCLucju0mY5pBdb5tIKq
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 impostorscore=0 clxscore=1015 suspectscore=0 malwarescore=0
- priorityscore=1501 spamscore=0 bulkscore=0 lowpriorityscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130053
 
-On 12/12/2026 6:55 PM, Junlin Li wrote:
-> apple_soc_cpufreq_find_cluster() drops its reference to args.np via
-> of_node_put() right after of_match_node(), then passes the same node
-> pointer to of_iomap(args.np, 0).
-> 
-> Keep the reference until after of_iomap() returns, releasing it on both
-> the !match error path and after mapping.
-> 
-> LLM assistance was used for code review.
-> Runtime testing was not performed due to lack of the required hardware.
-> 
-> Fixes: 6286bbb40576 ("cpufreq: apple-soc: Add new driver to control Apple SoC CPU P-states")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Junlin Li <junlin_0118@163.com>
+From: Bryam Vargas <hexlabsecurity@proton.me>
 
-Looks right to me.
+mt76u_process_rx_queue() gives the buffers of a completed URB to the
+skb and only then allocates new ones. That allocation is atomic and can
+fail. The loop then ends with the URB off the queue and not submitted
+again, so its slot never completes: the next completion that reaches
+the slot triggers the "rx urb mismatch" warning, and that URB and every
+later one are dropped without being submitted again. RX is dead from
+then on. When the URBs are submitted again, by the chip reset that
+mt7921u and mt7925u run after an MCU timeout or by a resume, the URB
+without a buffer goes out too: the host controller gets a NULL transfer
+buffer, or with scatter-gather the driver reads the frame through NULL.
 
-Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+Allocate the new buffers before the skb is built. With no memory, drop
+the frame and submit the URB again with the buffers it has.
 
-Just a note:
-The node should come from the boot DT and stay in
-the live tree, so the early put cannot free it and there is no
-user-visible effect today.
+Fixes: b40b15e1521f ("mt76: add usb support to mt76 layer")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+---
+Test setup as in the cover letter, with kasan.fault=panic and a hook
+that makes one buffer allocation fail.
 
+Before, without scatter-gather: one entry is left without a buffer and
+127 URBs are in flight. After 127 more completions, "rx urb mismatch"
+is printed once and nothing is delivered any more. The next MCU command
+times out (the model sends its MCU responses on the data endpoint,
+which is what mt792xu_dma_rx_evt_ep4() asks the chip for), the chip
+reset submits the URBs again, and KASAN reports a null-ptr-deref write
+in dummy_timer(), where the host controller copies into the URB's
+buffer.
+Before, with scatter-gather and 1/6: the same up to the reset, and then
+a general protection fault (KASAN: null-ptr-deref) in
+mt76u_process_rx_queue().
 
-> ---
->   drivers/cpufreq/apple-soc-cpufreq.c | 6 ++++--
->   1 file changed, 4 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/cpufreq/apple-soc-cpufreq.c b/drivers/cpufreq/apple-soc-cpufreq.c
-> index 7c50ce74f..63332f8bf 100644
-> --- a/drivers/cpufreq/apple-soc-cpufreq.c
-> +++ b/drivers/cpufreq/apple-soc-cpufreq.c
-> @@ -220,13 +220,15 @@ static int apple_soc_cpufreq_find_cluster(struct cpufreq_policy *policy,
->   		return ret;
->   
->   	match = of_match_node(apple_soc_cpufreq_of_match, args.np);
-> -	of_node_put(args.np);
-> -	if (!match)
-> +	if (!match) {
-> +		of_node_put(args.np);
->   		return -ENODEV;
-> +	}
->   
->   	*info = match->data;
->   
->   	*reg_base = of_iomap(args.np, 0);
-> +	of_node_put(args.np);
->   	if (!*reg_base)
->   		return -ENOMEM;
->   
-> 
-> base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+After: the frame is dropped and no URB is lost. In every case run (no
+scatter-gather, scatter-gather, a burst of 300 frames, the second
+buffer of a two-buffer frame, a failed skb allocation), the frames
+delivered are the frames sent minus the dropped ones, 128 URBs are in
+flight at every reading, there is no "rx urb mismatch", and no page of
+the pool is outstanding after an unbind. Where an MCU command was sent
+(the first three cases), it gets its response.
 
+Two things change besides the fix. The old partial refill left a URB
+with a shorter sg list for good; now the list keeps its size, and the
+part of mt76u_fill_rx_sg() that put the cut-off buffers back is no
+longer reached. And the dropped frame can be the response to an MCU
+command, on either RX queue. Measured with the whole series and the
+dropped response on the MCU queue: that command fails with -ETIMEDOUT
+after 3 s, the driver resets the chip, and 128 URBs are in flight on
+both queues again within another 2 s; a second "ip link set up" works
+and frames are delivered.
+
+A dropped frame is not counted or logged; the mmio path does the same
+when napi_build_skb() fails.
+
+A URB that usb_submit_urb() refuses still leaves the queue; that is
+not changed here.
+---
+ drivers/net/wireless/mediatek/mt76/usb.c | 92 ++++++++++++++++++++++++--------
+ 1 file changed, 69 insertions(+), 23 deletions(-)
+
+diff --git a/drivers/net/wireless/mediatek/mt76/usb.c b/drivers/net/wireless/mediatek/mt76/usb.c
+index 5da342d21a42..670f525be5f2 100644
+--- a/drivers/net/wireless/mediatek/mt76/usb.c
++++ b/drivers/net/wireless/mediatek/mt76/usb.c
+@@ -526,48 +526,100 @@ mt76u_build_rx_skb(struct mt76_dev *dev, void *data,
+ 	return skb;
+ }
+ 
++/* Get the buffers that replace the ones a frame is about to take */
+ static int
+-mt76u_process_rx_entry(struct mt76_dev *dev, struct urb *urb,
+-		       int buf_size)
++mt76u_rx_get_bufs(struct mt76_queue *q, void **bufs, int nbufs)
++{
++	int i, offset;
++
++	for (i = 0; i < nbufs; i++) {
++		bufs[i] = mt76_get_page_pool_buf(q, &offset, q->buf_size);
++		if (!bufs[i])
++			goto error;
++	}
++
++	return 0;
++
++error:
++	while (i--)
++		mt76_put_page_pool_buf(bufs[i], false);
++
++	return -ENOMEM;
++}
++
++static void
++mt76u_rx_set_bufs(struct mt76_queue *q, struct urb *urb, void **bufs,
++		  int nbufs)
++{
++	int i;
++
++	if (!urb->num_sgs) {
++		urb->transfer_buffer = bufs[0];
++		return;
++	}
++
++	for (i = 0; i < nbufs; i++) {
++		struct page *page = virt_to_head_page(bufs[i]);
++
++		sg_set_page(&urb->sg[i], page, q->buf_size,
++			    bufs[i] - page_address(page));
++	}
++}
++
++static void
++mt76u_process_rx_entry(struct mt76_dev *dev, struct mt76_queue *q,
++		       struct urb *urb)
+ {
+ 	u8 *data = urb->num_sgs ? sg_virt(&urb->sg[0]) : urb->transfer_buffer;
+ 	int data_len = urb->num_sgs ? urb->sg[0].length : urb->actual_length;
+ 	int len, nsgs = 1, head_room, drv_flags = dev->drv->drv_flags;
++	void *bufs[MT_RX_SG_MAX_SIZE];
++	int i, rem;
+ 	struct sk_buff *skb;
+ 
+ 	if (!test_bit(MT76_STATE_INITIALIZED, &dev->phy.state))
+-		return 0;
++		return;
+ 
+ 	len = mt76u_get_rx_entry_len(dev, data, urb->actual_length);
+ 	if (len < 0)
+-		return 0;
++		return;
+ 
+ 	head_room = drv_flags & MT_DRV_RX_DMA_HDR ? 0 : MT_DMA_HDR_LEN;
+ 	data_len = min_t(int, len, data_len - head_room);
+ 
+ 	if (len == data_len &&
+ 	    dev->drv->rx_check && !dev->drv->rx_check(dev, data, data_len))
+-		return 0;
++		return;
+ 
+-	skb = mt76u_build_rx_skb(dev, data, data_len, buf_size);
+-	if (!skb)
+-		return 0;
++	/* The skb takes the buffers that hold the frame. Get the new ones
++	 * first: with no memory, drop the frame and keep the URB's buffers.
++	 */
++	for (rem = len - data_len; rem > 0 && nsgs < urb->num_sgs; nsgs++)
++		rem -= min_t(int, rem, urb->sg[nsgs].length);
++
++	if (mt76u_rx_get_bufs(q, bufs, nsgs))
++		return;
++
++	skb = mt76u_build_rx_skb(dev, data, data_len, q->buf_size);
++	if (!skb) {
++		for (i = 0; i < nsgs; i++)
++			mt76_put_page_pool_buf(bufs[i], false);
++		return;
++	}
+ 
+ 	len -= data_len;
+-	while (len > 0 && nsgs < urb->num_sgs) {
+-		data_len = min_t(int, len, urb->sg[nsgs].length);
++	for (i = 1; i < nsgs; i++) {
++		data_len = min_t(int, len, urb->sg[i].length);
+ 		skb_add_rx_frag(skb, skb_shinfo(skb)->nr_frags,
+-				sg_page(&urb->sg[nsgs]),
+-				urb->sg[nsgs].offset, data_len,
+-				buf_size);
++				sg_page(&urb->sg[i]), urb->sg[i].offset,
++				data_len, q->buf_size);
+ 		len -= data_len;
+-		nsgs++;
+ 	}
+ 
++	mt76u_rx_set_bufs(q, urb, bufs, nsgs);
++
+ 	skb_mark_for_recycle(skb);
+ 	dev->drv->rx_skb(dev, MT_RXQ_MAIN, skb, NULL);
+-
+-	return nsgs;
+ }
+ 
+ static void mt76u_complete_rx(struct urb *urb)
+@@ -625,19 +677,13 @@ mt76u_process_rx_queue(struct mt76_dev *dev, struct mt76_queue *q)
+ {
+ 	int qid = q - &dev->q_rx[MT_RXQ_MAIN];
+ 	struct urb *urb;
+-	int err, count;
+ 
+ 	while (true) {
+ 		urb = mt76u_get_next_rx_entry(q);
+ 		if (!urb)
+ 			break;
+ 
+-		count = mt76u_process_rx_entry(dev, urb, q->buf_size);
+-		if (count > 0) {
+-			err = mt76u_refill_rx(dev, q, urb, count);
+-			if (err < 0)
+-				break;
+-		}
++		mt76u_process_rx_entry(dev, q, urb);
+ 		mt76u_submit_rx_buf(dev, qid, urb);
+ 	}
+ }
 
 -- 
-Thx and BRs,
-Zhongqiu Han
+2.56.1
+
+
