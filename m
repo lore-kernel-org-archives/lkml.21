@@ -1,102 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797177944;
-	b=yIQKGh1fo+SQC+RJ+dQx9xT3dehW5NimcamA3gXwPSSOGcyT85gnFZ4CrEHYvGxb97jf
-	 8+E7PD/uHsOI5yddoI9oTAx4khaPBerXDSnOlavIktkcBv3LRk6TEhXIMmzR1AiaalNYD
-	 U1Jo/7dOb3SkKDwnD/ouUaxYKPeB2WeqZs+TI7CXiof5ZSb2ur399ukt+OVi4vY3Riw49
-	 5tkZAiWXKfLeaiZcdSjR6aCZkjspUXTmChPtNKhQ6ClyA0KNUH/kGS/+dCwVNAMgKe+BM
-	 Cwir30BDuLiWfZc4YrbkuXiihh59d28mEVDuvswIZcRvMQWeCo/H1IWNbNHTAvI2uvg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797177944;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=YYwXqmpj84/B8IkFyVLTVe14s4gvg90Ivmuzuu/M40Y=;
-	b=z+OvwM3hCJcpT6IS8lj7J4C0k8sWa6CMAI+NQtaWZG5doSbdtZzUuOLlCJ5vFRhNc+oX
-	 b0J/FA35SKtiFx2O2DVKrydOif+/YOPyMLcqFZLOsAT4LSa0n5DbJU7T3fZ/lgxEeWv4H
-	 lPdIWe9+79VKGW+KbE0va7LPf84vokb8iRSIbnOIIDwwfGtGvidxlzN927MaS1a/6XrRj
-	 zau62V2GDxlYFCnSDQa5H7i0v6rpk8Km9y3O2mUmaRETZVBH5pB/3hrwDqmrEIEziHUse
-	 fkozHC2TqVnZGGy/0577TzGL2B9gTvFj349jikxImv4uc1zlMim/N47nBDr8WzhzYTw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="b016N//1";
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.25
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797177945;
+	b=VYDyAcCg586b1dqca8hnA3VsWzBv1TEp0EWfmJRrZCnemkxIr6NcAZkewSZMilMgD1JQ
+	 g1C1KP4GwdIuFK1n4fwCfWXpNb3W8uLUI7AffDpde1/3YyNsMVc21arHTqF8uFE6Zxt6j
+	 7/eYlDQBXYw1SA+y09t04vSlzOp73xjfU9QXQBE5CdFQRIMKgIEjXbloiKxEh5Ndt0UGA
+	 5V+1Q1NtW+AX7L/izf990SZEbyJBEFhVCxrWRlNsweDqoLfBHRIXnl30ZTHl+UM0CBQ98
+	 uhnzSigrgN5cm5AjYtbNA/n5sgeLEWw70bkKshwoWLb6hpNFI32OqWfyPZo9GXe0rKw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797177945;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=vZev7Rc304wQFIfVuz1zmKe4w+rd4rZVsAYTOQn/nvw=;
+	b=oAZgRhxIW+OKTF+nsmV5nevQ8LI2rkxARPPww8N3gs/j9gUXcT37LJkCLcZNxXDbUYfQ
+	 rZECF/kFgH7NRumGtGjkYCPmnHtmaQYTuxfahsL+ICytxxKbERxEMY79SYT7vb1QFrUVY
+	 SHi7l/PUSFYkysn+AMyY6gN27Y61uCRuHH5EaumZJmFZpsu7uFqKlKX6l8DuXhJDj5Ix7
+	 tkMUZ4G6ADheCCsrgd0MYXjQhG/mrhn+GKJyTGpzN878Osl9W70wPIdrj9/DC2MahUw61
+	 c+wSNkSdJ57P8084nDxWCt/IJr+RFkhKJhHJnyKNV0jCVwhxj20WTHJD9RlAbF9A29g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GMC9bU3i;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.25
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012025.outbound.protection.outlook.com [52.101.43.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A636606A329
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 16:05:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A636606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EED6C606A31D;
+	Sun, 13 Dec 2026 16:05:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EED6C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b016N//1
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-48df3912dd2so239403f8f.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 08:05:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797177942; x=1797782742; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YYwXqmpj84/B8IkFyVLTVe14s4gvg90Ivmuzuu/M40Y=;
-        b=b016N//1+ZpgL1kQYBxvVlbZEm5uOIJKoI0elQefLv31wZt1OeFkrWcPdNLSxaQRhT
-         4QosZJSH//Z2q/qoszhiK3CkrN34iVfAxRCVsxTg0Trk+kkHAF/em7MY8hxPWKDcuPQ2
-         iccSz6paFHOuwRmyKusSv9jwmP5Nc0lUgpVMx+7ytUDAacKI6j2WfJxxPD2DCGbNjOD9
-         L2mf1CaDCpNFpqqcIA7+NPfZoj4Fk7Q+6Uu0QCbfJabinQPoybdGMH88tIreUoaL4luG
-         CIHbl/GNbgdEouIwEMIhTUy5dxJgLMLkAHLbSlULoT7UmVC5l4Nd+WMzAdvNwVKCsHir
-         EQBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797177942; x=1797782742;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YYwXqmpj84/B8IkFyVLTVe14s4gvg90Ivmuzuu/M40Y=;
-        b=XT6PHS2S0IETG6BKZ4PU+DD55KzTEAU+YSys6wiPt3wjDhswOqmqrlrM38skTeo3al
-         vlCtMpJ+aUpG3yFhEt4n36Ez/DskW0yklbjVN6LS54JhYJN/xLxyOY8HDDrtz1NB9ns8
-         PNWlN7npCVwsKJ/TzsRa0aPzED8S6Z/GV1Z50UssrO6Eblqso8aQOXDb9g5PJaWAYLLJ
-         fh6UJX8hIdDmFHizjFFy34wexcDrwDFJ9sxgCuO6N6LfSBu6xyE7g5VacHIjKdtbL1K2
-         FO/zysO+heEyvVvaO1jFQmDthkZu1S6Qf45nEu7IM9JUTmX4MGZbSqcBwgT7tqUu45hH
-         8OSw==
-X-Forwarded-Encrypted: i=1; AL+hErE/3Kdr+2ZHl/TmJHYQlhn+qOdadAD7K6fZobZ28HLdtaq9+mImHTyfWdatiCbcf7Jrw/q4kSh1ET8hu1Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHGOIl7o3DpQfaZsh5u3R8javCJp/J428FuqANWaGLMA6f1QMQv
-	NsSeoKRoMUwfwk5n4EEQGTxROvyRKaZ/05C6xwION7BRiRMZELZNauUN
-X-Gm-Gg: AZFdTZd20VeYm8h/OUDfJkxAnSrwHMqCxletkTio1/lnmqh8F+MPfe2mGodmzj7b3zb
-	D/v/UNqqI2TbixlXcIDXFOS9umMwFCFZegNiiMAACDVxX+xidpkmpE1yPP9qLBDVCnTMusR110X
-	wr5vmMbcNuuyLpFNH37c0PGRoSaDwCwe7zx3uRYAo6kpn6OZeiedN65ran0MbzFY8wLGBLaOc/3
-	foianAoJDTYh21mVDC6xBBZ6iWLASjdeu3WJ7OvIa8m7mZX4qzK4QP1mOdkvlPV0kB7ruod5z8E
-	nKiAApybIYYdl4Jq4X0PiV0iKPUXfSPaFQcowuLUNvKUPCIwTd91+hEp84z7+tzvJZlrPDa3Wj/
-	sempNrGX/0wgvG2C5FW5rr2MwB4uHwXg0h6tuy59TNcPQaemJQD7NhuGAklp42eWyUmtHjt5XE8
-	P3m2VyOjkiCsKsldKTty317n85N1ZmcLP+Wzb0xFxijpzp/T9gdrhA8s7yKZZe506r2A6dKGkNK
-	5T5WYPYDVF3lg7osmV8w///UAkXkNki9Zps9vIvREPVbosqLZMOxavxJGkoQjjTsqFZZqm9MduN
-	Sx+qsb8ReZXHBZ8EU6btjsIGmdXo88X/S+eBqlmcvu4FCN46ZeCWgoMca/i6npQnWXw4KnCr/4a
-	y7A==
-X-Received: by 2002:a05:6000:24c8:b0:4e0:37ef:334a with SMTP id ffacd0b85a97d-4e3e30bff91mr14871947f8f.3.1797177941492;
-        Sun, 13 Dec 2026 08:05:41 -0800 (PST)
-Received: from scheduler.schedules ([85.100.68.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d64600dsm5119678f8f.56.2026.12.13.08.05.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 08:05:41 -0800 (PST)
-Date: Sun, 13 Dec 2026 19:05:36 +0300
-From: Kayra Cizmeci <kayracizmeci@gmail.com>
-To: Vincent Guittot <vincent.guittot@linaro.org>
-Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, 
-	vschneid@redhat.com, kprateek.nayak@amd.com, linux-kernel@vger.kernel.org, 
-	lukasz.luba@arm.com, rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org, 
-	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, 
-	sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, 
-	pierre.gondois@arm.com, sshegde@linux.ibm.com, tim.c.chen@linux.intel.com, 
-	elif.topuz@arm.com, qiliang.yuan@linux.dev
-Subject: Re: [PATCH 01/20 v4] sched/fair: Always clear se->exec_start when
- migrated
-Message-ID: <ax66W5CFWDkNcVSA@scheduler.schedules>
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-2-vincent.guittot@linaro.org>
- <ax1iOMho4R5xnBeW@scheduler.schedules>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GMC9bU3i
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=HZhdW61xvi75btdQgHULOFUNnxoQx05BTfRFyOCHxERDYIvAWra7M3Po4rHUrLL5YNhM18fDEQsmI6L1G2dlGPEY27AQXyc8bfuyTCUzDhPANxqKh8pXw9fX3FfhEEgvoHOpvIBmThP7P7GYuL5pnUkSvOn3Ul2eCRR9HK08rmVtwJpAntw1GzGaqnUJ5z4bi31VKdvdLJUcYSjQ+goeJIICLVRJ91+m0xXEV5AhT7Tf+ZbpokHFEv45tx0bl3mmlilG4vxD62MFvnN4MgY3PWmRuQecMTs6B2V1/IY2Eniq9J9xuag6Id+iiyCK1wCoLtgwQ3bgknsEc1kg1WcB4w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=vZev7Rc304wQFIfVuz1zmKe4w+rd4rZVsAYTOQn/nvw=;
+ b=bR9eyhAsjox+ZUVBHA6MTmIiXOIPZbcXPRqlwVjGwMo+MJ60xLtZfgjIwwWhYATsWzLlL8tkP2K++5etykTlCuicUwHyac8AfaCSRTtLrOdiWcTSwiSftxXrxXDivbDf2o/juRYaOa5NhKN0TiV9BTEX5jgXNSyZU8JBy3CwBAmTFHeEfmZDdA0Ng3WLgsAayxpX+rwEEp/V7qh1ztYsGSwMZb4zZ5ERG2WSSJ/alQLNnAyj+W7PwZboEj74CItsS5N5bGTpiTCVdRmXI+499joGoKDeyJGz5MTkFiWZoeNDO1Gqs6zcs0u74ddoTiezIVQM8fMEy7HcJ7XhQkyhbQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=codeconstruct.com.au
+ smtp.mailfrom=nvidia.com; dmarc=pass (p=reject sp=reject pct=100) action=none
+ header.from=nvidia.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=vZev7Rc304wQFIfVuz1zmKe4w+rd4rZVsAYTOQn/nvw=;
+ b=GMC9bU3iO3HbBFj0g3eQ4O7GcJr66uZ6Sz5z5Y3afF8Lr/ifb9QJJ2340nB1kFsxvq6XlGDesEtFeogEj0TD0m446qOjrpK9srRfvHJ8lx0kJs1iCZnyqd+HfUljaehhSJ2Q2tl1jY2Pn88QJDpX6M+T6ECRVtDBREOAbFol5FDEIHtRdCXngIeLcWTayHDD+aUQTLy1Ih0AwXmeXF0afU85Bw91r3WAmYVbGiaIkRCHbNvA1DJK5ZGQdj0pNXqAWK03LTpFFvLm/A5zjg7V1nb+6M6SxaWrnbWBVIpwzGqMDrlboxXMrnfzpH6kT8LKaL0OQIeLu2N0bqRgFCbnRg==
+Received: from MW4P222CA0026.NAMP222.PROD.OUTLOOK.COM (2603:10b6:303:114::31)
+ by SJ2PR12MB9211.namprd12.prod.outlook.com (2603:10b6:a03:55e::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 13 Dec
+ 2026 16:05:39 +0000
+Received: from PH7PEPF0000000F.namprd21.prod.outlook.com
+ (2603:10b6:303:114:cafe::53) by MW4P222CA0026.outlook.office365.com
+ (2603:10b6:303:114::31) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Sun,
+ 13 Dec 2026 16:05:39 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ PH7PEPF0000000F.mail.protection.outlook.com (10.167.243.102) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.0 via Frontend Transport; Sun, 13 Dec 2026 16:05:38 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 13 Dec
+ 2026 08:05:25 -0800
+Received: from nvidia.com (10.126.230.37) by rnnvmail201.nvidia.com
+ (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 13 Dec
+ 2026 08:05:22 -0800
+From: Jacky Huang <jackyhuang@nvidia.com>
+To: Andrew Jeffery <andrew@codeconstruct.com.au>, Joel Stanley
+	<joel@jms.id.au>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Andrew Lunn
+	<andrew@lunn.ch>
+CC: Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai
+	<billy_tsai@aspeedtech.com>, Tan Siewert <tan.siewert@9elements.com>,
+	<devicetree@vger.kernel.org>, <linux-aspeed@lists.ozlabs.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<openbmc@lists.ozlabs.org>, <jackyhuang@nvidia.com>
+Subject: [PATCH v5 0/2] ARM: dts: aspeed: Add NVIDIA VR-NVL BMC support
+Date: Mon, 14 Dec 2026 01:05:03 +0900
+Message-ID: <20261213160505.441064-1-jackyhuang@nvidia.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,106 +115,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <ax1iOMho4R5xnBeW@scheduler.schedules>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PEPF0000000F:EE_|SJ2PR12MB9211:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8a0d7a87-b55b-42a7-7f92-08df5932ede2
+X-LD-Processed: 43083d15-7273-40c1-b7db-39efd9ccc17a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+ BCL:0;ARA:13230040|1800799024|36860700016|23010399003|82310400026|376014|7416014|18002099003|10067099003|56012099006|261028144727099003|261102123227099003|261021121427099003|261026140227099003|261022105027099003|261009223027099003|11063799006|13003099007;
+X-Microsoft-Antispam-Message-Info:
+ jlMmdHAthT4tQBA3DKCjbApMs/YTibrt5/Ay2ULc4HQVg+hRGydyIjV8Tnuhsn6uL/oIjHX9RfIPG316ePktyGPorbbgCPuNOjTlrVSc8yUkKzb8m4+Dfrd5nO/rHSW/S+3Vi2cd/I6qRG67UibiEMbb93czqsbYgKVcqbSuxLvd46x6V9IKowbMTimJWLKpd6ScOKoJ1yxwYpycFkOvhyVXBNQb8fS4MsqhIYWIiJoOU2GjNubwVRgxKO1tN1DlbJ+poJEkNvx7QRSIHx4h736l7XwnDfSI0T9UlTm4Cvvp6FJSzsqA1syWRWa2x2pCHzAPjqzHM1ho/LJH7zhAczw3G9ORqcm4bcwEN6mtxhaRPE5t4cXPsTU+vcWikWBKnoDxJAYWZG08r8BB8ey+jSaH+vO0+OFJ6DN0Epx7f/09zJCcx9Ll13Io3OxSP5zlfJoCFLsibMybWGJZNB7j1TyhKTxbCQBkEA87AHFTZFH+SPVHZkZC48Zhxj97YVAWczt+7kudcJDBfTgVuN40qwxTy7VnF7N4JPu8MtireyFqy6UqxOkgiymkYUd3mZqnjjXtEErpMBBFubCXjZoUIamU9QFAGofoQYU6F5xyNvsKNTC5FeJIGH1Ku4OCTVK4EsJpweBx1yEDZFyXoZsUJwmVMDFzWG0+t3rWI9eaP5i67NC2wQUNvMr3zCCsDorO/SoOfmjgOrBviPwM2Vjtkw==
+X-Forefront-Antispam-Report:
+ CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(23010399003)(82310400026)(376014)(7416014)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261021121427099003)(261026140227099003)(261022105027099003)(261009223027099003)(11063799006)(13003099007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+ JG4LWaVVw6DKDpGoqmySDv02mWas9/LbbyTm4NE6cHLyDBKb2Pq96iKuDcKaY3WW0H6PSm/xjipVMdyb0V6Dfd1ouUtmDFUEWV9Z4r3f3Lcmzff9+a2ODXMM1TfATa+5nc5qlmI2prda2OgUQfLAYAlHZKk26qYzOh6F2GgJR5w+RuXVTNbN2Pm+ppQn92Ru7jL04bnp4H1eWKec0PdbGofCA6mkfnT2oP4LDIvrcqKeL6znij/JrhYC6wNFdGVcjatVjrOprvxZAotthk1XQUvhBn1QdC+b9Dncvqq3cN4lMLKMLU4h3oub9PRtomzFSlRQArjZpy9N8adl+j/E1oO1uVAmvBdKVp6knl4dqidfMum3WbGfWwQf0iNopxQw4B8H69nKc2pbDVVp28j9gQNTepHHM/Jl2gj3Mru58pHN8DaIV3nQFyON3Ah/BDWx
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 16:05:38.3188
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8a0d7a87-b55b-42a7-7f92-08df5932ede2
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource: PH7PEPF0000000F.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB9211
 
-On Sat, Dec 12, 2026 at 06:22:22PM +0300, Kayra Cizmeci wrote:
-> Hi Vincent,
-> 
-> On Fri, Dec 11, 2026 at 03:10:59PM +0100, Vincent Guittot wrote:
-> > Make sure that se->exec_start is always cleared when task migrates even
-> > when migrating on a throttled cfs.
-> > 
-> > Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
-> 
-> 
-> Well this needs a Fixes tag, no?
-> 
-> I already told this at the old version, here:
-> https://lore.kernel.org/all/awAajVOu5t80Z0QM@scheduler.schedules/
-> 
-> 
-> > ---
-> >  kernel/sched/fair.c | 8 ++++----
-> >  1 file changed, 4 insertions(+), 4 deletions(-)
-> > 
-> > diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> > index ea90e0c3d0ce..f36aa3f31ddf 100644
-> > --- a/kernel/sched/fair.c
-> > +++ b/kernel/sched/fair.c
-> > @@ -6589,10 +6589,6 @@ enqueue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
-> >  
-> >  	account_entity_enqueue(cfs_rq, se);
-> >  
-> > -	/* Entity has migrated, no longer consider this task hot */
-> > -	if (flags & ENQUEUE_MIGRATED)
-> > -		se->exec_start = 0;
-> > -
-> >  	check_schedstat_required();
-> >  	update_stats_enqueue_fair(cfs_rq, se, flags);
-> >  	se->on_rq = 1;
-> > @@ -8248,6 +8244,10 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
-> >  	unsigned long weight;
-> >  	bool curr;
-> >  
-> > +	/* Always clear exec_start when task migrated even for throttled one */
-> > +	if (flags & ENQUEUE_MIGRATED)
-> > +		se->exec_start = 0;
-> > +
-> >  	if (task_is_throttled(p) && enqueue_throttled_task(p))
-> >  		return;
-> >  
-> > -- 
-> > 2.53.0
-> > 
-> 
-> Yeah. Well something like this happens:
-> 
-> We have TA on CPU0 that is restricted to only CPU0 and CPU1. And we have
-> TB in CPU1. They are in the same cgroup.
-> 
-> Both TA and TB get throttled and then we pin TA to CPU1. So now TA is
-> throtteld, and it's going to CPU1 which is again, throttled for it's
-> cgroup.
-> 
-> So we enter the fast path in enqueue_task_fair() and leave without
-> resetting exec_start.
-> 
-> So later when TA gets unthrottled and unpinned we have a window. From
-> the point that it got unthrottled to the point that it gets picked again
-> and works.
-> 
-> And if in that window, we try to migrate TA task_hot() could read the
-> old and wrong exec_start for TA, resulting in bad 'n wrong results for
-> it.
-> 
-> I was normally going to test this, but I have a fever. So, I'll just
-> trust my reading skills. And test later if I can...
-> 
-> Reviewed-by: Kayra Cizmeci <kayracizmeci@gmail.com>
-> 
-> 
+NVIDIA Vera Rubin NVL72 is a rack-scale platform for AI training and
+inference. Its compute trays combine Vera CPUs and Rubin GPUs within
+a rack-wide NVLink fabric. This series adds the board compatible and
+device tree for the ASPEED AST2600 BMC that manages each compute tray.
+
+Changes in v5:
+- Use the standard OpenBMC 64 MiB flash layout.
+- Add USB compatible strings, I2C buses and SMA GPIO expanders.
+- Add the NCT3018Y RTC.
+- Update GPIO line names and array length.
+
+Changes in v4:
+- Update property and node ordering, spacing and line wrapping.
+
+Changes in v3:
+- Reword the &mac0 comment per Andrew Lunn's feedback.
+
+Changes in v2:
+- Correct the compatible of the PDB I/O expander at 0x75 from
+  nxp,pca9555 to nxp,pca9539 to match the actual part.
+- Pick up Acked-by from Krzysztof Kozlowski on the binding.
+- Pick up Reviewed-by from Andrew Lunn on the &mac0 and &mdio0 nodes.
+
+v4: https://lore.kernel.org/all/20260728085640.1001890-1-jackyhuang@nvidia.com/
+v3: https://lore.kernel.org/all/20260710054849.3178747-1-jackyhuang@nvidia.com/
+v2: https://lore.kernel.org/all/20260706101526.2556226-1-jackyhuang@nvidia.com/
+v1: https://lore.kernel.org/all/20260702165524.2168091-1-jackyhuang@nvidia.com/
+
+Jacky Huang (2):
+  dt-bindings: arm: aspeed: Add NVIDIA VR-NVL BMC
+  ARM: dts: aspeed: Add NVIDIA VR-NVL BMC
+
+ .../bindings/arm/aspeed/aspeed.yaml           |    1 +
+ arch/arm/boot/dts/aspeed/Makefile             |    1 +
+ .../aspeed/aspeed-bmc-nvidia-vr-nvl-bmc.dts   | 1655 +++++++++++++++++
+ 3 files changed, 1657 insertions(+)
+ create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-nvidia-vr-nvl-bmc.dts
 
 
-Yeah well, my fever finally went down today. So
-I ran the tests for the above scenario. To make it happen more often,
-I changed TB's class to RT after TA moves to its CPU.
-So that TA doesn't work. And exec_start stays untouched 
-*most* of the time.
+base-commit: 5b5aef54019395591f2dd98b2fd60c947b8840b1
+-- 
+2.43.0
 
-I added 2 traces. One of them to the end of task_hot() and the other
-one in the early return at enqueue_task_fair().
-
-So. In my base TA's exec_start never got reset or overwritten. To the point
-from enqueue_task_fair() to task_hot()'s end. In any of my runs.
-
-While with the patch, well. It got reset.
-
-
-Tested-by: Kayra Cizmeci <kayracizmeci@gmail.com>
-
-
-Thanks,
-
-Kayra
