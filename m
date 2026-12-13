@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797198044;
-	b=dYaYVvKRAx0WzVBMbzxmDTJMu3Nx2d8DiFPpgj+GzHae+/b99KP775rn5y9e+3+1zAnZ
-	 42c5IPtJJnP4D6KE4jIPv4eD+NV1OVm+YdYSXW6IBN7zy/vid71zRO6p3DCyS2EYhPgi8
-	 i8qOvgHZvHSGdMfMklSSl3Cg0pnEmSfcS9v0wJ6vJ2u+CwIFKcoMaszlhzdaSPbNbRhir
-	 Pevo89Kx7BWLSrLgAHRJFHugvLOAID3mqCRYCeFEa9LuBuuHB55qzOlwtXPAUKS9XZa1n
-	 sNiEfrlshbE3irbtTQpxCbBwTVtbv44qQqyXpmKJyKYqEPTl6Ly/1LIhyKbb4NXwBTw==
+	t=1797198046;
+	b=VF1o7W92AZj38a3WQfWvfJUT+NF1hVkPuH/DZ3cJg/dIUQQeGAGEyeEes/0yhHUdkAut
+	 AMGfCaMeGjBCAkXZN0vQkm1z5q0BTmv6oHybc03nCTYg+HF45CzrwVA4EiaoLnhQAS/Kd
+	 YdI5NeVaYUzMWEaZZys7jgk2xXwsVkfE/gLd0K4h87auuVotCYdla1o1NRwlLziLJAoDs
+	 VjPF9UZOeK7KupmV9fEfvSJLXawwi2gGSq7u+9PKv9J/1kjAJsglA4nd0xixzkmcaueQQ
+	 yI1+UEb40EkuUOILCpVLJdBcD5S3zSShsNqwORCmnO58uku4HMO2qvgzvhvU9e6Z43Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797198044;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797198046;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=h9wIs96U/9dwdepQWQUCvxUv28SQ7xRDdjm643q7kOA=;
-	b=U+OgCoI7Lr0WMvDg+oJOK+ogg6oRnj+7nHC3S0q1+Hm43asqkkXZDCSurRha0tCLpWJU
-	 9QOYg2Zm7XEFcn+vqNyZxs4+AKokMmA0Jm6iJuWoLqE8t2Y+hlDl3H0YnjMm7W2MEvwUB
-	 y0udsvTGTYgLIkwMcqt0nGExqkWdZWUXIn4mchcA2FvFtTwHpK6hKVzkr0LxLWniyvzos
-	 ObxVXYb0l9h0AUOdyQcy32MO9Lp6bz9Hiht6EQe2LXWxIBwNO1T3w7wqOHUtGwd1EtRac
-	 XIgrxQMtDTerONaBrL1yfqwg//aVZRaXFkWsaR7u2eev0wA44XJG7fUHY8tA3h+2cFg==
+	bh=cGBWqgPT0YenFz0XY8d7HcE3C+fYQBAhbRbqDGzQN50=;
+	b=QghZlrQle2u5Pt7B1v3zFr6c/wyO8Pi5T1PfPfDT48KxHkHDQ6t+SY5Y9rF7gjmCaZwx
+	 3GyLYqWJ2ZVK9Mxtd9Nd6USMT805ysY+6pCcz296RS3Efvud9ldH3zqbQ9aUEH5sYhvsA
+	 seFZ6Cf77MEMZaoqFVP6mKaB1VGJIjFZii8oFyKnYT62Az2zL5V8tsl8E3J1DD+kykx0E
+	 2jD3MP9ikkiW6d3p1s/vKRgCgLUM60jlrsKGn1pb5jxqhxqajJ6AxA3B0azSBF4n8BQmr
+	 pOjgIXohAcxbjsJYDvqx4568qQEVQWGAZG5hIjH7nevMFwxPSwPTaNlaiOY/lipY0vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I5CZBPD1;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=icXGHHhS;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD920606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 21:40:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD920606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F29F606A334
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 21:40:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F29F606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I5CZBPD1
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f03eeda984so14499625ad.2
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:40:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=icXGHHhS
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f49818eabfso16820225ad.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:40:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797198042; x=1797802842; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797198045; x=1797802845; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=h9wIs96U/9dwdepQWQUCvxUv28SQ7xRDdjm643q7kOA=;
-        b=I5CZBPD1dHAB/GtX301MyPNuculETHOqFOQuRKCv18lj36Ge6NIr2dx9PEMTs+JKxE
-         OsADYzoIAZ6DWXRDKG5TCQO9pmQ+F8ty05ya96WEAvDx1weywnsJEBuYg8WMPowXYC2g
-         7Ez8vhAVOnGoGXqBepuVR/N7IW09zKRAZgztqOMBAVhrKNMgihiRaKYRGee+63hEBNLZ
-         tEney9I8jkoIop691b0+GpM6Ts1Nc9wzuJnv15tKtP5SshD0UMtEcYzKKL04ePyLgRes
-         UyYejDS0ZUb5tb1LJd1dD9Udx/YwdOb5oAGVf+YqVu0IZ+in0kC8Wg6siYoN6/t2gBs8
-         UKzw==
+        bh=cGBWqgPT0YenFz0XY8d7HcE3C+fYQBAhbRbqDGzQN50=;
+        b=icXGHHhS5p7Xu85337WroSfbP/CPWlIHk1W+5+d8qYNkklRnpNIQTb9g5Y1rUFkbgZ
+         EfOQ4AHjYj3waZF7n4Q3fK286/S0iwlYKvkA8V3bELou7NhPhJ4Vgmcm7mbACQHCwlAa
+         po9m1ILmJfyP8XYrEg8JLxJxbNF1A3A0dydjbDRurnfOOrfw8MLCVKxbvIW0itoDy89L
+         7/XxULesNyoblepmiKEqxtAqhH9OYDZTP1VH1mZnEkLRPZrsS3sQ7AffJd3otbyjXWfN
+         h08lRyLGMccizLqpuyGAbDGMiIXoiP7VQo3xdEHAfCqndHA0Z7Dcb2TnQ3pVA1rH9MOY
+         sjjg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797198042; x=1797802842;
+        d=1e100.net; s=20260707; t=1797198045; x=1797802845;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=h9wIs96U/9dwdepQWQUCvxUv28SQ7xRDdjm643q7kOA=;
-        b=jBwtrXN1JWiWZZR+ubbwTE88VAy0Niw8zJ7vwQvUuqjYxHUr+SOTAiyQOOEpHaQGri
-         lSxU71h1PGZPrcduPf3v8jCqjNBtajGfEyZ8qdmdZKCMt6q5K9KeE7g91R855KL2Eqpq
-         lVHNMnqwB4X+XK8xkDKIkq7RX8H4sBwor7h/XfHr1Q3fpYKcqgcCQonEdoBfY4r3rs6X
-         nJTGLcT1Q1XoU89EGUewxBOrtUoGf6yuzmi6R4sGvTNnhjsLPDLX6UNeikbUogvK8A2X
-         r/Ghuq1ObBkWmYNeg84L0tuu6j8uweDN8nhPdzYVRSDPhVy1iyeR0iR6fd580pPDYEwx
-         /20g==
-X-Forwarded-Encrypted: i=1; AL+hErH6NmyHRU+Ux09j2H7vNavNRl0nAQoth1oFrPVSfVz9lpFFpkDpUn5dHo9scSyfrDvuN3E9/dZYY8X6lUc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF9Y3ZwEwGwgOtQz5qFFjgHS+mbNhdXrOz2nvAXIZyY5L2mVeHm
-	BFG1KoeK+JK4aNlBRLMazvkUha3NtILKV6aEy9Mq/+Ok95+ezk5MBOc=
-X-Gm-Gg: AZFdTZffgIOsxZTJ5sN/9VBZKKsPNw4UGQtSKGvuv9VDLhic2VAtwaD5njQqPAhHvCq
-	TXmyN8SR5xoDBMzp2rrlFbhmaorqogkdO5rnyT5JLV0bvQlSzhs+Ce439LeV9WiGw0JiXhFeJhh
-	sARlcMNdaMBTD1HF3vSxo1q5cjSR8sKtwxB0Z8ohZKwo4VqP0HU2TmJrEPJvuZZ86UwO0BtzP3F
-	JpuvswlpoMgMSVEaR4FDT7YDum4VHq+oVSn/I/IRyE67uORzSeMWIp/AODt2F+Bl+VMRIBCSHCd
-	o6OSBe9XHgR4v82MOyIwXaQNgERxVS2Pydr+ExTaJTwD4RvQuq5kVwMx+ShVWC5d5mQScnL6TjD
-	U1wshGVpwU+vyxd6AzmPU4cLuByvTE99KnbGz1Dw9oqcA+NvF1EI9ypg2gL7UbIootpXH/1jC79
-	F1aCiJkB1SVh0WirdijAk/UEVphUqsfy8fXTtle+2ToJBW3mMckV4UX8LrVlsZcSvSrStoWj93F
-	mZGQqRCjg7lAJw2Et/VbzQxGrY0hvEGHZ9+bw1ENyqES+EB62ShNZYmjpfJyyEfVScwDx3Tgg2l
-	KvYdhxWWBmJmvCsurM2Y2ar3ZaFMI9Xf+lMhGvrLFYV8sLCH2xpJthpvtf2SUEDebwxb9lKmkLC
-	p3NQw7C9DXkwMXg==
-X-Received: by 2002:a17:903:41d0:b0:2ed:146c:cbad with SMTP id d9443c01a7336-2f4a929a7f2mr33866385ad.19.1797198042102;
-        Sun, 13 Dec 2026 13:40:42 -0800 (PST)
+        bh=cGBWqgPT0YenFz0XY8d7HcE3C+fYQBAhbRbqDGzQN50=;
+        b=O1DvKgdJ9jMLzZQSfNrmSJYHwJPmzhuFvg8JwnCBhbek2c0o9Q5J8Z/hXRU5gLZinS
+         WI34n0ltkDgu2H9c9PYFRJwtb5m/AXsP9Be64aURpVrFZ5kt1JWEOI0ltofThqv+QZdx
+         PRoqyMEirEBZmNQFxtT/S9MFgsE8dGe+LoNkPI+h6JbYFfVQ7J/cwY/aeVVx0RrMEQMG
+         E9ByjhGeCF6n+UBPZvBKlooh4x5URA4yLrwMFLD/0U8gUPEFpQuUM9OkIt69TEi2s2zI
+         sJ+AWJLL1E+HgO4Ah9dSCjCUabxIWnvgxjmPREl0IV7a9Y84gcg+fkM2dfaOBasibcDo
+         kGdQ==
+X-Forwarded-Encrypted: i=1; AL+hErHQR2OXtcYNAbkQKGR7f8n7hpDz/lrN+Xo8Y8HjKSTFz/HsnramKoqux8w69iJWXdrsJp9EasjsH4vl0k0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uECximy1Xl3Vce3Z3b1xx4XPMRDyFFFzW6EzUUpDxS7BduLzCA3
+	c6aXt9Ow9BLkWuvMoqmy7IoHSI9XpOFJZt/cxhBQ9DvZqg/lcMM0eZo=
+X-Gm-Gg: AZFdTZen2uNz4L7CgDKGjLdJh/MBjdqB2eLDpdgmTYHQu9PDFKLNIeUSe58FIeR9Rmp
+	yhDaV2yziuZtESf65cY6PHeuSXzo9YmK6NzVeaU9UeIc+2aspFHQzV0JOxv2NnhzhmMtCmSARCi
+	FyobEcd5LN6TNU5OC7A0nho84ItDf9869v8HnasSZhSM25q2yhNxWQesy2MZPLgAupHQZmzMvSB
+	fnPkdG3012qCq30mj+9avBy11nO9JIC98cqLAWTloIyG3eOZjT1NqttWHfw9HwaS29zKxVzDR0q
+	ieNhSZ5P1IvS+YSHrJq7NG9ORraz7XMXpU8xDp6b6/Uc1gtyFfrX8R1H4toXu6Cbvd/7+7lBlnv
+	y3RVZdwIE9vWG3/BrFwpk01GqS3+UWcZ+kLVjjTIi+IiQDYeIt9/ljUYCYXVkIbTjAMiYLaLLUf
+	N4iXu2oAIseYf8eZyjXtuyR+p6OJXj1g6oNf8RB1jZCeKux7kGNS+wM5tsOK5FC82iVUbhSbFR/
+	qe7g7plvAPNAPJONtXNySLZuBAAJw13GJiVTG9dHFrurWjd45qa84K/FNa6UtQpbWPwBiCFgH7c
+	3GjcR6LdFo1esP6hto7Na2E2o4WrUdJnRGgQ5f9MuSzsJqMNg6Jy8TUQdXCQg3Ae7TKI
+X-Received: by 2002:a17:902:d510:b0:2ef:ee74:792 with SMTP id d9443c01a7336-2f4a973bd5amr33368455ad.41.1797198044728;
+        Sun, 13 Dec 2026 13:40:44 -0800 (PST)
 Received: from freddie-kane.lan ([71.212.222.246])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307aa49sm23245255ad.25.2026.12.13.13.40.40
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307aa49sm23245255ad.25.2026.12.13.13.40.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 13:40:41 -0800 (PST)
+        Sun, 13 Dec 2026 13:40:43 -0800 (PST)
 From: Burke Cates <burke.cates@gmail.com>
 To: robin.clark@oss.qualcomm.com,
 	Dmitry Baryshkov <lumag@kernel.org>
@@ -93,9 +92,9 @@ Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
 	dri-devel@lists.freedesktop.org,
 	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] drm/msm/dpu: wait for an SSPP released by another CRTC
-Date: Sun, 13 Dec 2026 13:40:32 -0800
-Message-ID: <20261213214033.1491655-2-burke.cates@gmail.com>
+Subject: [PATCH 2/2] drm/msm/dpu: handle SSPPs handed over within one commit
+Date: Sun, 13 Dec 2026 13:40:33 -0800
+Message-ID: <20261213214033.1491655-3-burke.cates@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261213214033.1491655-1-burke.cates@gmail.com>
 References: <20261213214033.1491655-1-burke.cates@gmail.com>
@@ -110,302 +109,248 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With virtual planes, SSPPs are assigned to planes on every atomic check.
-Once a commit that releases an SSPP has swapped its state, the SSPP is
-free in the global state, and the next commit, possibly for another CRTC,
-can take and reprogram it. The first CRTC however scans it out until it
-latches its own commit at its next vblank. Nothing orders the two: the
-helpers only track dependencies per CRTC, plane and connector, and here
-all of these differ.
+An atomic commit that updates two CRTCs can move an SSPP from one to the
+other. The CRTCs are checked in index order. Each one releases all its
+SSPPs and reserves them again, and dpu_rm_try_sspp() takes the first free
+one, which can be one that an earlier CRTC has just given up. The commit
+then programs it for the new CRTC and flushes both, while the old one
+scans it out until its next vblank, so that both use it at once. There is
+no earlier commit to wait for here.
 
-On an ASUS Zenbook A16 (Glymur, 120 Hz eDP panel and 60 Hz DP monitor),
-with a compositor that uses one nonblocking commit per output, the cursor
-planes of both outputs mostly use the same SSPP. Moving the pointer from
-one output to the other about 50 times each way gave 14 underruns on DP
-and 13 on eDP, with visible corruption. There were none with
-dpu_use_virtual_planes=0.
+Userspace does not have to move a plane for this, and could not: the core
+rejects a plane that switches CRTCs directly. It is enough that the first
+CRTC needs fewer SSPPs than before.
 
-Remember in the global state which commit released an SSPP, and make the
-commit that takes the SSPP wait for it before touching the hardware. The
-reference is dropped once the SSPP has an owner again, so commits which
-keep their SSPPs do not wait and the CRTCs stay independent: waiting on
-every update would tie a 120 Hz output to a 60 Hz one.
+Avoid an SSPP that the old state assigns to another CRTC if there is
+another free one of the same type. Do not go on to the next type for it.
+That could use up the VIG SSPPs and fail the check for a plane that needs
+one. SSPPs of one type only differ in features that the allocation does
+not look at, so a commit that passed the check still does. The avoided
+SSPP is now released by this commit, and later commits wait for that.
 
-Wait for hw_done, which msm signals after ->wait_flush(). This does not
-hold for async (legacy cursor) updates, which signal it before the flush,
-so do not use the async path for a commit that releases an SSPP. Waiting
-for flip_done as well would add nothing, msm signals it no later.
+If only such SSPPs are left, order the flushes: let the old CRTC latch
+its new configuration before flushing the new one. An SSPP only ever goes
+to a CRTC with a higher index, and the CRTCs are flushed in index order,
+so no CRTC waits for one that has not been flushed. The new CRTC gets its
+update up to one frame of the old one later. Commits without such a
+handover do not wait. A CRTC that is off is not waited for, its SSPPs are
+idle by then.
 
-At hw_done msm also lets go of the old framebuffers. The pending
-"drm/msm: release scanout framebuffers only after a vblank" says that
-the frame in flight can still be fetched then, so a short overlap may
-remain.
+In that last case the SSPP is programmed while the old CRTC still uses
+it. That relies on the new settings taking effect with the flush. Those
+that do not, like the VBIF limits, change up to one frame early.
 
-A commit only waits for commits swapped in before it, and it holds no
-lock that those need to finish, so this cannot deadlock.
+Without virtual planes SSPPs are not assigned here and nothing changes.
 
-An SSPP that moves between two CRTCs within a single commit has no
-earlier commit to wait for. The next patch handles that.
+On an ASUS Zenbook A16 (Glymur, 120 Hz eDP panel on the first CRTC, 60 Hz
+DP monitor on the second), a test program turned off a cursor plane on
+eDP and turned on another one on DP in one commit, 300 times. With only
+the previous patch that gave 26 underruns on eDP. With enough planes in
+use that no other DMA SSPP was free, it gave 34 on eDP and 11 on DP. With
+this patch there were none in either case.
 
-With this patch, about 190 moves each way on the same machine gave no
-underruns and no visible corruption, and with both outputs updating they
-ran at 119 and 60 FPS, as without it. With another compositor, niri,
-about 60 moves each way gave 13 underruns on eDP without this patch and
-none with it. There were no underruns in over 100 moves each way with
-the legacy cursor path either.
-
-The atomic_commit_setup hook in msm is taken from Nabige Aala's patch for
-the same problem, see the link.
-
-Link: https://lore.kernel.org/all/20261201-underrun-fix-v1-1-23af33abd2d7@oss.qualcomm.com/
+Link: https://lore.kernel.org/all/sashiko-outbox-243176@kernel.org/
 Fixes: 774bcfb73176 ("drm/msm/dpu: add support for virtual planes")
 Signed-off-by: Burke Cates <burke.cates@gmail.com>
 ---
 
-The cause was analysed and this patch written, changelog included, with
-an AI coding assistant (Claude Code, Claude Opus 5.5). It was asked for a
-fix that waits only for SSPPs that another CRTC is still scanning out.
+This patch was written, changelog included, with an AI coding assistant
+(Claude Code, Claude Opus 5.5).
 
-Tested on v7.4-rc5 with out-of-tree Glymur patches, on one laptop.
+Tested on v7.4-rc5 with out-of-tree Glymur patches, on one laptop and in
+one boot.
 
- drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c | 110 ++++++++++++++++++++++++
- drivers/gpu/drm/msm/disp/dpu1/dpu_kms.h |   4 +
- drivers/gpu/drm/msm/msm_atomic.c        |  11 +++
- drivers/gpu/drm/msm/msm_drv.h           |   1 +
- drivers/gpu/drm/msm/msm_kms.c           |   1 +
- drivers/gpu/drm/msm/msm_kms.h           |   9 ++
- 6 files changed, 136 insertions(+)
+ drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c |  2 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.h |  3 ++
+ drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c  | 59 +++++++++++++++---------
+ drivers/gpu/drm/msm/disp/dpu1/dpu_rm.c   | 30 ++++++++++--
+ 4 files changed, 67 insertions(+), 27 deletions(-)
 
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+index 845b9472917..d5d35495352 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+@@ -1181,6 +1181,8 @@ static struct drm_crtc_state *dpu_crtc_duplicate_state(struct drm_crtc *crtc)
+ 	/* duplicate base helper */
+ 	__drm_atomic_helper_crtc_duplicate_state(crtc, &cstate->base);
+ 
++	cstate->sspp_donor_mask = 0;
++
+ 	return &cstate->base;
+ }
+ 
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.h b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.h
+index 6eaba5696e8..6cf6e1792f5 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.h
+@@ -204,6 +204,7 @@ struct dpu_crtc {
+  * @hw_ctls       : List of active ctl paths
+  * @crc_source    : CRC source
+  * @crc_frame_skip_count: Number of frames skipped before getting CRC
++ * @sspp_donor_mask: CRTCs that hand over an SSPP to this one in the same commit
+  */
+ struct dpu_crtc_state {
+ 	struct drm_crtc_state base;
+@@ -225,6 +226,8 @@ struct dpu_crtc_state {
+ 
+ 	enum dpu_crtc_crc_source crc_source;
+ 	int crc_frame_skip_count;
++
++	u32 sspp_donor_mask;
+ };
+ 
+ #define to_dpu_crtc_state(x) \
 diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
-index 52945cabd3c..ed22b0a5bd0 100644
+index ed22b0a5bd0..1cc33e72039 100644
 --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
 +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
-@@ -350,6 +350,7 @@ static struct drm_private_state *
- dpu_kms_global_duplicate_state(struct drm_private_obj *obj)
- {
- 	struct dpu_global_state *state;
-+	int i;
- 
- 	state = kmemdup(obj->state, sizeof(*state), GFP_KERNEL);
- 	if (!state)
-@@ -357,6 +358,10 @@ dpu_kms_global_duplicate_state(struct drm_private_obj *obj)
- 
- 	__drm_atomic_helper_private_obj_duplicate_state(obj, &state->base);
- 
-+	for (i = 0; i < ARRAY_SIZE(state->sspp_release_commit); i++)
-+		if (state->sspp_release_commit[i])
-+			drm_crtc_commit_get(state->sspp_release_commit[i]);
-+
- 	return &state->base;
- }
- 
-@@ -364,6 +369,11 @@ static void dpu_kms_global_destroy_state(struct drm_private_obj *obj,
- 				      struct drm_private_state *state)
- {
- 	struct dpu_global_state *dpu_state = to_dpu_global_state(state);
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(dpu_state->sspp_release_commit); i++)
-+		if (dpu_state->sspp_release_commit[i])
-+			drm_crtc_commit_put(dpu_state->sspp_release_commit[i]);
- 
- 	kfree(dpu_state);
- }
-@@ -463,6 +473,104 @@ static int dpu_kms_check_mode_changed(struct msm_kms *kms, struct drm_atomic_com
+@@ -473,7 +473,10 @@ static int dpu_kms_check_mode_changed(struct msm_kms *kms, struct drm_atomic_com
  	return 0;
  }
  
-+/* Record which commit releases an SSPP, for dpu_kms_prepare_commit(). */
-+static int dpu_kms_atomic_commit_setup(struct msm_kms *kms, struct drm_atomic_commit *state)
-+{
-+	struct dpu_kms *dpu_kms = to_dpu_kms(kms);
-+	const struct dpu_global_state *old_global_state;
-+	struct dpu_global_state *new_global_state;
-+	struct drm_private_state *old_priv_state, *new_priv_state;
-+	struct drm_crtc_state *crtc_state;
-+	struct drm_crtc *crtc;
-+	int i, j;
-+
-+	new_priv_state = drm_atomic_get_new_private_obj_state(state, &dpu_kms->global_state);
-+	if (!new_priv_state)
-+		return 0;
-+
-+	old_priv_state = drm_atomic_get_old_private_obj_state(state, &dpu_kms->global_state);
-+	old_global_state = to_dpu_global_state(old_priv_state);
-+	new_global_state = to_dpu_global_state(new_priv_state);
-+
-+	for (i = 0; i < ARRAY_SIZE(new_global_state->sspp_to_crtc_id); i++) {
-+		u32 old_id = old_global_state->sspp_to_crtc_id[i];
-+		u32 new_id = new_global_state->sspp_to_crtc_id[i];
-+
-+		if (old_id == new_id)
-+			continue;
-+
-+		/* A commit that takes the SSPP finds this in its old state. */
-+		if (new_global_state->sspp_release_commit[i]) {
-+			drm_crtc_commit_put(new_global_state->sspp_release_commit[i]);
-+			new_global_state->sspp_release_commit[i] = NULL;
-+		}
-+
-+		if (!old_id)
-+			continue;
-+
-+		/* Async commits signal hw_done too early, before the flush. */
-+		state->legacy_cursor_update = false;
-+
-+		/* Handed over within this commit: no earlier one to wait for. */
-+		if (new_id)
-+			continue;
-+
-+		for_each_new_crtc_in_state(state, crtc, crtc_state, j)
-+			if (crtc->base.id == old_id)
-+				new_global_state->sspp_release_commit[i] =
-+					drm_crtc_commit_get(crtc_state->commit);
-+	}
-+
-+	return 0;
-+}
-+
+-/* Record which commit releases an SSPP, for dpu_kms_prepare_commit(). */
 +/*
-+ * Wait until the SSPPs that this commit starts to use are no longer scanned out
-+ * by another CRTC.
++ * Record which commit releases an SSPP, and which CRTC hands one over to another
++ * within this commit.
 + */
-+static void dpu_kms_prepare_commit(struct msm_kms *kms, struct drm_atomic_commit *state)
-+{
-+	struct dpu_kms *dpu_kms = to_dpu_kms(kms);
-+	const struct dpu_global_state *old_global_state;
-+	struct drm_private_state *old_priv_state;
-+	struct drm_plane_state *plane_state;
-+	struct drm_plane *plane;
-+	int i, j;
-+
-+	/* A later commit may already have freed the new global state. */
-+	old_priv_state = drm_atomic_get_old_private_obj_state(state, &dpu_kms->global_state);
-+	if (!old_priv_state)
-+		return;
-+
-+	old_global_state = to_dpu_global_state(old_priv_state);
-+
-+	for_each_new_plane_in_state(state, plane, plane_state, i) {
-+		const struct dpu_plane_state *pstate = to_dpu_plane_state(plane_state);
-+
-+		/* An invisible plane can have stale SSPP pointers. */
-+		if (!plane_state->visible)
-+			continue;
-+
-+		for (j = 0; j < PIPES_PER_PLANE; j++) {
-+			const struct dpu_hw_sspp *sspp = pstate->pipe[j].sspp;
-+			struct drm_crtc_commit *commit;
-+
-+			if (!sspp)
-+				continue;
-+
-+			commit = old_global_state->sspp_release_commit[sspp->idx - SSPP_NONE];
-+			if (!commit)
-+				continue;
-+
-+			/* By hw_done, the other CRTC has latched its new state. */
-+			if (!wait_for_completion_timeout(&commit->hw_done, 10 * HZ))
-+				drm_err(dpu_kms->dev,
-+					"[PLANE:%d:%s] timed out waiting for %s to be released\n",
-+					plane->base.id, plane->name, sspp->cap->name);
-+		}
-+	}
-+}
-+
- static void dpu_kms_flush_commit(struct msm_kms *kms, unsigned crtc_mask)
+ static int dpu_kms_atomic_commit_setup(struct msm_kms *kms, struct drm_atomic_commit *state)
  {
  	struct dpu_kms *dpu_kms = to_dpu_kms(kms);
-@@ -1098,6 +1206,8 @@ static const struct msm_kms_funcs kms_funcs = {
- 	.enable_commit   = dpu_kms_enable_commit,
- 	.disable_commit  = dpu_kms_disable_commit,
- 	.check_mode_changed = dpu_kms_check_mode_changed,
-+	.atomic_commit_setup = dpu_kms_atomic_commit_setup,
-+	.prepare_commit  = dpu_kms_prepare_commit,
- 	.flush_commit    = dpu_kms_flush_commit,
- 	.wait_flush      = dpu_kms_wait_flush,
- 	.complete_commit = dpu_kms_complete_commit,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.h b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.h
-index 769b8ce6332..6687afc3939 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.h
-@@ -131,6 +131,10 @@ struct dpu_global_state {
- 	uint32_t cdm_to_crtc_id;
+@@ -495,6 +498,7 @@ static int dpu_kms_atomic_commit_setup(struct msm_kms *kms, struct drm_atomic_co
+ 	for (i = 0; i < ARRAY_SIZE(new_global_state->sspp_to_crtc_id); i++) {
+ 		u32 old_id = old_global_state->sspp_to_crtc_id[i];
+ 		u32 new_id = new_global_state->sspp_to_crtc_id[i];
++		u32 donor_mask = 0;
  
- 	uint32_t sspp_to_crtc_id[SSPP_MAX - SSPP_NONE];
-+
-+	/* Reference to the commit that released each unowned SSPP, or NULL */
-+	struct drm_crtc_commit *sspp_release_commit[SSPP_MAX - SSPP_NONE];
-+
- 	uint32_t cwb_to_crtc_id[CWB_MAX - CWB_0];
- };
+ 		if (old_id == new_id)
+ 			continue;
+@@ -511,14 +515,17 @@ static int dpu_kms_atomic_commit_setup(struct msm_kms *kms, struct drm_atomic_co
+ 		/* Async commits signal hw_done too early, before the flush. */
+ 		state->legacy_cursor_update = false;
  
-diff --git a/drivers/gpu/drm/msm/msm_atomic.c b/drivers/gpu/drm/msm/msm_atomic.c
-index c26b0c7acdf..c74c19d3818 100644
---- a/drivers/gpu/drm/msm/msm_atomic.c
-+++ b/drivers/gpu/drm/msm/msm_atomic.c
-@@ -211,6 +211,17 @@ int msm_atomic_check(struct drm_device *dev, struct drm_atomic_commit *state)
- 	return drm_atomic_helper_check(dev, state);
+-		/* Handed over within this commit: no earlier one to wait for. */
+-		if (new_id)
+-			continue;
+-
+-		for_each_new_crtc_in_state(state, crtc, crtc_state, j)
+-			if (crtc->base.id == old_id)
+-				new_global_state->sspp_release_commit[i] =
+-					drm_crtc_commit_get(crtc_state->commit);
++		/* CRTCs are checked in order, so the old owner comes first. */
++		for_each_new_crtc_in_state(state, crtc, crtc_state, j) {
++			if (crtc->base.id == old_id) {
++				donor_mask = drm_crtc_mask(crtc);
++				if (!new_id)
++					new_global_state->sspp_release_commit[i] =
++						drm_crtc_commit_get(crtc_state->commit);
++			} else if (crtc->base.id == new_id) {
++				to_dpu_crtc_state(crtc_state)->sspp_donor_mask |= donor_mask;
++			}
++		}
+ 	}
+ 
+ 	return 0;
+@@ -571,20 +578,6 @@ static void dpu_kms_prepare_commit(struct msm_kms *kms, struct drm_atomic_commit
+ 	}
  }
  
-+int msm_atomic_commit_setup(struct drm_atomic_commit *state)
+-static void dpu_kms_flush_commit(struct msm_kms *kms, unsigned crtc_mask)
+-{
+-	struct dpu_kms *dpu_kms = to_dpu_kms(kms);
+-	struct drm_crtc *crtc;
+-
+-	for_each_crtc_mask(dpu_kms->dev, crtc, crtc_mask) {
+-		if (!crtc->state->active)
+-			continue;
+-
+-		trace_dpu_kms_commit(DRMID(crtc));
+-		dpu_crtc_commit_kickoff(crtc);
+-	}
+-}
+-
+ static void dpu_kms_complete_commit(struct msm_kms *kms, unsigned crtc_mask)
+ {
+ 	struct dpu_kms *dpu_kms = to_dpu_kms(kms);
+@@ -648,6 +641,26 @@ static void dpu_kms_wait_flush(struct msm_kms *kms, unsigned crtc_mask)
+ 		dpu_kms_wait_for_commit_done(kms, crtc);
+ }
+ 
++static void dpu_kms_flush_commit(struct msm_kms *kms, unsigned crtc_mask)
 +{
-+	struct msm_drm_private *priv = state->dev->dev_private;
-+	struct msm_kms *kms = priv->kms;
++	struct dpu_kms *dpu_kms = to_dpu_kms(kms);
++	struct drm_crtc *crtc;
 +
-+	if (kms->funcs->atomic_commit_setup)
-+		return kms->funcs->atomic_commit_setup(kms, state);
++	for_each_crtc_mask(dpu_kms->dev, crtc, crtc_mask) {
++		if (!crtc->state->active)
++			continue;
 +
-+	return 0;
++		/*
++		 * Let CRTCs that hand over an SSPP to this one latch first. They
++		 * have a lower index, so they have been flushed already.
++		 */
++		dpu_kms_wait_flush(kms, to_dpu_crtc_state(crtc->state)->sspp_donor_mask);
++
++		trace_dpu_kms_commit(DRMID(crtc));
++		dpu_crtc_commit_kickoff(crtc);
++	}
 +}
 +
- void msm_atomic_commit_tail(struct drm_atomic_commit *state)
+ static const char *dpu_vsync_sources[] = {
+ 	[DPU_VSYNC_SOURCE_GPIO_0] = "mdp_vsync_p",
+ 	[DPU_VSYNC_SOURCE_GPIO_1] = "mdp_vsync_s",
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_rm.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_rm.c
+index 7e77d88f895..07a788b2073 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_rm.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_rm.c
+@@ -791,9 +791,16 @@ static struct dpu_hw_sspp *dpu_rm_try_sspp(struct dpu_rm *rm,
+ 					   struct dpu_rm_sspp_requirements *reqs,
+ 					   unsigned int type)
  {
- 	struct drm_device *dev = state->dev;
-diff --git a/drivers/gpu/drm/msm/msm_drv.h b/drivers/gpu/drm/msm/msm_drv.h
-index 3357c32ffd2..7e7c3725599 100644
---- a/drivers/gpu/drm/msm/msm_drv.h
-+++ b/drivers/gpu/drm/msm/msm_drv.h
-@@ -215,6 +215,7 @@ int msm_atomic_init_pending_timer(struct msm_pending_timer *timer,
- void msm_atomic_destroy_pending_timer(struct msm_pending_timer *timer);
- void msm_atomic_commit_tail(struct drm_atomic_commit *state);
- int msm_atomic_check(struct drm_device *dev, struct drm_atomic_commit *state);
-+int msm_atomic_commit_setup(struct drm_atomic_commit *state);
- struct drm_atomic_commit *msm_atomic_state_alloc(struct drm_device *dev);
- 
- int msm_crtc_enable_vblank(struct drm_crtc *crtc);
-diff --git a/drivers/gpu/drm/msm/msm_kms.c b/drivers/gpu/drm/msm/msm_kms.c
-index 4c6877de3eb..0530398831c 100644
---- a/drivers/gpu/drm/msm/msm_kms.c
-+++ b/drivers/gpu/drm/msm/msm_kms.c
-@@ -29,6 +29,7 @@ static const struct drm_mode_config_funcs mode_config_funcs = {
- 
- static const struct drm_mode_config_helper_funcs mode_config_helper_funcs = {
- 	.atomic_commit_tail = msm_atomic_commit_tail,
-+	.atomic_commit_setup = msm_atomic_commit_setup,
- };
- 
- static irqreturn_t msm_irq(int irq, void *arg)
-diff --git a/drivers/gpu/drm/msm/msm_kms.h b/drivers/gpu/drm/msm/msm_kms.h
-index b5e1cd38cd8..51c7d1fa0e5 100644
---- a/drivers/gpu/drm/msm/msm_kms.h
-+++ b/drivers/gpu/drm/msm/msm_kms.h
-@@ -66,6 +66,15 @@ struct msm_kms_funcs {
- 	 */
- 	int (*check_mode_changed)(struct msm_kms *kms, struct drm_atomic_commit *state);
- 
-+	/**
-+	 * @atomic_commit_setup:
-+	 *
-+	 * Track dependencies on resources shared between CRTCs.  Called before
-+	 * the state is swapped, with the locks held and the CRTC commits
-+	 * allocated.  Optional.
-+	 */
-+	int (*atomic_commit_setup)(struct msm_kms *kms, struct drm_atomic_commit *state);
++	const struct dpu_global_state *old_global_state;
++	struct drm_private_state *old_priv_state;
+ 	uint32_t crtc_id = crtc->base.id;
+ 	struct dpu_hw_sspp *hw_sspp;
+-	int i;
++	u32 old_crtc_id;
++	int i, found = -1;
 +
- 	/**
- 	 * Prepare for atomic commit.  This is called after any previous
- 	 * (async or otherwise) commit has completed.
++	old_priv_state = drm_atomic_get_old_private_obj_state(global_state->base.state,
++							      global_state->base.obj);
++	old_global_state = to_dpu_global_state(old_priv_state);
+ 
+ 	for (i = 0; i < ARRAY_SIZE(rm->hw_sspp); i++) {
+ 		if (!rm->hw_sspp[i])
+@@ -820,12 +827,27 @@ static struct dpu_hw_sspp *dpu_rm_try_sspp(struct dpu_rm *rm,
+ 		if (reqs->rot90 && !(hw_sspp->cap->features & DPU_SSPP_INLINE_ROTATION))
+ 			continue;
+ 
+-		global_state->sspp_to_crtc_id[i] = crtc_id;
++		/*
++		 * Another CRTC gives this up in the same commit, but still scans
++		 * it out. Take it only if no other SSPP of this type is free.
++		 */
++		old_crtc_id = old_global_state->sspp_to_crtc_id[i];
++		if (old_crtc_id && old_crtc_id != crtc_id) {
++			if (found < 0)
++				found = i;
++			continue;
++		}
+ 
+-		return rm->hw_sspp[i];
++		found = i;
++		break;
+ 	}
+ 
+-	return NULL;
++	if (found < 0)
++		return NULL;
++
++	global_state->sspp_to_crtc_id[found] = crtc_id;
++
++	return rm->hw_sspp[found];
+ }
+ 
+ /**
 -- 
 2.56.1
 
