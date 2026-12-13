@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797200790;
-	b=RoVrHJv3WgTwVvMFs8i6LLLqUgYiy/yS/bfey4jG1SbC14nA1VTB8W7tKJdldIHj9ZjJ
-	 /WfoP20NDxFwrrZjEEtKEBDKWQDWutY/3aHTJ6iaLjl2tZ6Igh9boxODaUFZflASOFZwN
-	 MB+LHXjJX3dzYyvywN33pHHixHYt6WYvI6PnFjuNaol/uZlKtqRUfR+H/1sp+howm8KU6
-	 SgrZQoywQJMYMpFyzk04ILiIHgJdLGqfP+dM+4hP9bskBB/ac0Kq5POmgxCQgEMM1SIeZ
-	 DafqZ6igMEiTV6WsISvDXtHS/jdoQqHqSz7/zLrz6UM5VOcUNkPLA8KFencTpXZWGXQ==
+	t=1797200792;
+	b=pz4oyFtSLmqrfi7+3dsp19NtO+sIsoeMTlY8iXM/xN8PUuSgwcVJkO2TXXeScMRfiGjY
+	 F9FDPvo7RsI5SHwDxQJ7E1IcrzlZogpKGuh1nASQftzqj2KWJ6e/zbwlYLPYeTyh79J1S
+	 dAN+uCzgKgYgYJmxDOfihsSSd5ZxHhFKTheFYDqbq52CpG9W1p2op8pGANA5W4MzxwIEL
+	 dX+HsocctHwmA2i295fFQrKbrAhH2GP8ImsSqd3SS0GNJXHnoZ4qwLtlrd/UV98fkOoGE
+	 eEupgmbx48l/fiVTOYq2nYorawNtHYAkJ+aQa2LvaPMCqAXmIryN+5HghhJ0xIqsQQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797200790;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797200792;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=RstSrpKmaEAWsoQtqH/cFrQrsIByCPfj8U80IJH1evI=;
-	b=nEQ2jLakqAUIbXBEQTARmP2TezfCa3AiooaHacgqyWMrJ3zI0nEwvsJoNrWTdG3+FXbK
-	 gLmNhaaVfUbEoEFWxuYRtgf0WQdqPyvtyU7+5AfEAYRIalPIU+RCGRAQGSPlotGSOoyzY
-	 xawWhTE5Ry361qFEH4kirfDuK5IbkJ4MshC4iga38w39RM1ZkQJxFEsj7nNOsuGk1Z0sQ
-	 RcG6l2gpD0W3kRGM+Q4lgzkyUr4kugTArfavqlenVBfafW4As7/MQeUzprlI3xRz/gGqS
-	 GV0DGx7Mo4INFTt+UEtk/9ViGBXwwW3c3Qt/IP5inV8VS8rs/uPTRrSkHA6DmFOMvSg==
+	bh=HmHr9/TnKrRfh8/wofOI12pAb0UJr6UOHaZCPtom5dY=;
+	b=rirTkPLpPu9yrlZeeCqmseePeXLtLE0iqj1v85bKzMjygSnUKYp7JBM00BJ1hIMKlYoK
+	 PB8uni1qxs/BpyBJe1c0WNxBp7GpkTrzT/QzJsnMDbOEdEcqQTJMtX2K/WBmN+2BonvT9
+	 aB3lD3KG+6LJjZliKjjBi7idS0pZ+jmWhCE8/QmtuQ4aeztgcXOURfVuPBj1RCgF2rkmO
+	 kELuxK3ImYgGwukJQ1LIAq8uz+tNf1ca0J1RXVo12wKqNcPuIyjQpmuDjXNH7Uff2PRBV
+	 G8U0XeGYkZeva04g+xRa54PUJE3I50B5bispiXacW0LG0EUJ+UTFOgfdrEi4vf9EZ4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RkXdggPg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jvx2uVzZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78729606A684;
-	Sun, 13 Dec 2026 22:26:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E40A3606A32F;
+	Sun, 13 Dec 2026 22:26:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RkXdggPg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F5751F00936;
-	Sun, 13 Dec 2026 22:26:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jvx2uVzZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9C861F01567;
+	Sun, 13 Dec 2026 22:26:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797200790;
-	bh=RstSrpKmaEAWsoQtqH/cFrQrsIByCPfj8U80IJH1evI=;
+	s=k20260515; t=1797200791;
+	bh=HmHr9/TnKrRfh8/wofOI12pAb0UJr6UOHaZCPtom5dY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=RkXdggPghz/U5t/KBo4MAJIYkLmF9jfrNzbzat6nT3H7BYYGAjHVsOZKSVVe3AUUx
-	 d4+r5Ajq34WDNe3XwkUW2Hjxy2ymn4efpDofHtbMlW8pwxzv8ZqsI7NDnuTJDTRVCZ
-	 +0zXGsAul+fsVuaDzw1XoPMdAKc0RvQF8tQSHxP++fALbFKpULJ0Q9BAU3xNjl7Rvm
-	 MNctuZmrvuHRlCQTiFyGBNPYJu6dlzFAF5hcgGmEQuYkUjQ3erOohVkr6YvrSWzn7Q
-	 C9KdZDlldzA8HvFp/Uwwi+W2RjOEPLkMQXv4vTMt5tTpE+rpS4HAWgK5sQtm8qWPZ9
-	 LJdgFGmEt9vGQ==
+	b=jvx2uVzZXCrvW7qUZRUgu2idnWiVZRRlc6255OzjNgwwF21G3W01j0PsiF8dAYxq6
+	 gGxbhxXMyC9CRvgTceAnLIqky2Dznz6LuVvnPvxLVN47kb3dc2f5tPG1fbeWAU96cU
+	 eGX/K1cbq3vn7MPzVTk62SpiOvVb9ufIbKagqDClwjWp39mqNTFizjKbKH7enDppOl
+	 aQdApV28Npni+jSXU1hltxiUdiTLBJReonakbZLinrLriCBHtz1ge3AgG4jTQXjF50
+	 HNYzKMdTZ6SaoBbKlBwt4E9XnhxC/S93B9LvuFApwdwLqcqZDDkgpnGI5/7zwjDyWI
+	 KeZQXbir2U5JA==
 Subject:
- Re: [PATCH net-next v2 2/4] net: dsa: b53: Get reset GPIO from device tree
+ Re: [PATCH net-next v2 3/4] net: dsa: b53: Allow 2.5G on BCM53134 IMP port
 From: netdev-bot+sashiko@kernel.org
 To: wafgo01@gmail.com
 Cc: netdev@vger.kernel.org, florian.fainelli@broadcom.com,
@@ -51,11 +51,11 @@ Cc: netdev@vger.kernel.org, florian.fainelli@broadcom.com,
  linux@armlinux.org.uk, rafal@milecki.pl,
  bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Date: Sun, 13 Dec 2026 22:26:28 +0000
-Message-ID: <179720078859.3136.11340661432064630470@kernel.org>
-In-Reply-To: <20261209213540.409737-3-wafgo01@gmail.com>
-References: <20261209213540.409737-3-wafgo01@gmail.com>
-X-sashiko-severity: Medium
+Date: Sun, 13 Dec 2026 22:26:30 +0000
+Message-ID: <179720079024.3136.4513675757878101014@kernel.org>
+In-Reply-To: <20261209213540.409737-4-wafgo01@gmail.com>
+References: <20261209213540.409737-4-wafgo01@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -68,143 +68,105 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] Commit "net: dsa: b53: Get reset GPIO from device tree"
-  acquires the DT "reset-gpios" line too late in probe.
-- [Medium] On BCM47xx, b53_switch_get_reset_gpio() hardcodes gpio = 8 for
-  BCM47XX_BOARD_LINKSYS_WRT310NV1 and requests it with…
+- [Low] The commit message frames the change as specific to the BCM53134
+  IMP port ("Allow 2.5G on BCM53134 IMP port").
+- [Low] The commit message and the new code comment in
+  b53_phylink_get_caps() ("/* BCM53134 IMP port: 2.5G SGMII to the SoC…
 
 --
 
-net: dsa: b53: Get reset GPIO from device tree
+net: dsa: b53: Allow 2.5G on BCM53134 IMP port
 
-On platforms other than BCM47xx, the b53 reset GPIO is now read from
-"reset-gpios" in device tree. The reset sequence now uses logical values
-and the cansleep variants. b53_switch_init() now returns every GPIO lookup
-error, not only -EPROBE_DEFER.
+This commit advertises 2500base-x and MAC_2500FD on the BCM53134 IMP port.
+It also makes b53_force_port_config() treat SPEED_2500 like 2000, which
+sets the 2000M override speed bit.
 
 > diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-> index ee2d27732c0c8..4ba1b0dab1d15 100644
+> index 4ba1b0dab1d15..5344071b2e2ac 100644
 > --- a/drivers/net/dsa/b53/b53_common.c
 > +++ b/drivers/net/dsa/b53/b53_common.c
+> @@ -1457,6 +1457,7 @@ static void b53_force_port_config(struct b53_device *dev, int port,
+>  		reg &= ~speed2000;
+>
+>  	switch (speed) {
+> +	case SPEED_2500:
+>  	case 2000:
+>  		if (is5301x(dev) || is58xx(dev))
+>  			reg |= speed2000;
+
+[Severity: Low]
+The subject says this is for the BCM53134 IMP port. The new SPEED_2500
+case in b53_force_port_config() has no chip or port check, though. Does it
+also change how other b53 chips get programmed?
+
+On SRAB-attached 5301x/58xx switches, port 5 in SGMII mode maps to SerDes
+lane 0, and lane 0 already advertises 2.5G:
+
+drivers/net/dsa/b53/b53_serdes.c:b53_serdes_phylink_get_caps() {
+    ...
+	case 0:
+		/* It appears lane 0 supports 2500base-X and 1000base-X */
+		__set_bit(PHY_INTERFACE_MODE_2500BASEX,
+			  config->supported_interfaces);
+		config->mac_capabilities |= MAC_2500FD;
+    ...
+}
+
+In fixed-link mode, b53_phylink_mac_link_up() only changes the speed to
+2000 on 5301x/BCM58XX CPU ports:
+
+	if ((is5301x(dev) || dev->chip_id == BCM58XX_DEVICE_ID) &&
+	    dsa_is_cpu_port(ds, port)) {
+		tx_pause = true;
+		rx_pause = true;
+		speed = 2000;
+	}
+
+	b53_force_port_config(dev, port, speed, duplex,
+			      tx_pause, rx_pause);
+
+So a non-CPU port 5 with a 2500 fixed-link passes SPEED_2500 to
+b53_force_port_config().
+
+Before this patch, that hit the default case. It logged "unknown speed:
+2500" and returned without writing the override register. With this
+patch, GMII_PO_EN, GMII_PO_SPEED_2000M and GMII_PO_SPEED_1000M get
+written instead.
+
+This may well be the intended 2.5G setting. Could the commit message
+mention this change for other chips, or could the new case be limited to
+the BCM53134 IMP port?
 
 [ ... ]
 
-> @@ -3363,9 +3362,9 @@ static int b53_switch_init(struct b53_device *dev)
->  		return -ENOMEM;
->  
->  	dev->reset_gpio = b53_switch_get_reset_gpio(dev);
-> -
-> -	if (PTR_ERR(dev->reset_gpio) == -EPROBE_DEFER)
-> -		return -EPROBE_DEFER;
-> +	if (IS_ERR(dev->reset_gpio))
-> +		return dev_err_probe(dev->dev, PTR_ERR(dev->reset_gpio),
-> +				     "failed to get reset GPIO\n");
+> @@ -1635,6 +1636,13 @@ static void b53_phylink_get_caps(struct dsa_switch *ds, int port,
+>  	if (!(is5325(dev) || is5365(dev)))
+>  		config->mac_capabilities |= MAC_1000;
+>
+> +	/* BCM53134 IMP port: 2.5G SGMII to the SoC */
+> +	if (dev->chip_id == BCM53134_DEVICE_ID && port == B53_CPU_PORT) {
+> +		__set_bit(PHY_INTERFACE_MODE_2500BASEX,
+> +			  config->supported_interfaces);
+> +		config->mac_capabilities |= MAC_2500FD;
+> +	}
 
-[Severity: Medium]
-Can this make the switch probe fail on the Linksys WRT310N V1?
+[Severity: Low]
+This isn't a bug, but the comment here and the commit message ("can run
+2.5G SGMII") both call the link SGMII. The code only advertises
+PHY_INTERFACE_MODE_2500BASEX.
 
-On that board, the BCM47xx version of b53_switch_get_reset_gpio() hardcodes
-gpio = 8 and requests it with devm_gpio_request_one(). The board code
-assigns the same GPIO to a gpio-keys button in arch/mips/bcm47xx/buttons.c:
+Phylink treats SGMII and 2500base-x as separate interface modes, and SGMII
+is not in supported_interfaces for this port. A board that sets
+phy-mode = "sgmii" on the BCM53134 CPU port would fail phylink
+validation.
 
-bcm47xx_buttons_linksys_wrt310nv1[] __initconst = {
-	BCM47XX_GPIO_KEY(6, KEY_RESTART),
-	BCM47XX_GPIO_KEY(8, KEY_UNKNOWN),
-};
-
-That button array is registered from the device_initcall path
-bcm47xx_register_bus_complete()->bcm47xx_buttons_register().
-
-Before this patch, a failed request such as -EBUSY was ignored. In that
-case b53_switch_reset_gpio() simply skipped the reset.
-
-With the IS_ERR() check here, if gpio-keys claims GPIO 8 first, the error
-reaches b53_switch_register() and the switch never registers. The same
-thing can happen after an earlier b53 probe deferral, because the devm
-release of GPIO 8 lets gpio-keys take it before the retry.
-
-The commit message only mentions -EPROBE_DEFER. Is failing the probe on
-other errors intended here?
-
-I could not find any in-tree code that creates a b53 device on BCM47xx. So
-this would only trigger when out-of-tree or board code instantiates the
-switch.
-
->  
->  	return 0;
->  }
-> diff --git a/drivers/net/dsa/b53/b53_priv.h b/drivers/net/dsa/b53/b53_priv.h
-> index df00a5ae46c9d..1e5caa6422a2d 100644
-> --- a/drivers/net/dsa/b53/b53_priv.h
-> +++ b/drivers/net/dsa/b53/b53_priv.h
-
-[ ... ]
-
->  #else
->  static inline struct gpio_desc *b53_switch_get_reset_gpio(struct b53_device *dev)
->  {
-> -	return ERR_PTR(-ENODEV);
-> +	return devm_gpiod_get_optional(dev->dev, "reset", GPIOD_OUT_LOW);
-
-[Severity: Medium]
-Is this GPIO requested too late in probe?
-
-On the DT path, this request with GPIOD_OUT_LOW is the first thing that
-takes the switch out of reset. It only runs at the end of
-b53_switch_init(), and by then the driver has already accessed the switch
-several times.
-
-b53_mdio_probe() reads the PHY ID and bails out if the OUI does not match:
-
-	phy_id = mdiobus_read(mdiodev->bus, 0, 2) << 16;
-	phy_id |= mdiobus_read(mdiodev->bus, 0, 3);
-	...
-		dev_err(&mdiodev->dev, "Unsupported device: 0x%08x\n", phy_id);
-		return -ENODEV;
-
-b53_switch_register() then runs chip detection before b53_switch_init():
-
-	if (!dev->chip_id && b53_switch_detect(dev))
-		return -EINVAL;
-
-On 5325 parts, b53_switch_init() also reads B53_VLAN_CTRL4_25 before it
-reaches b53_switch_get_reset_gpio().
-
-The MDIO core does not deassert reset-gpios for a non-PHY mdio_device like
-this one. mdiobus_register_device() only calls
-mdio_device_register_reset() when MDIO_DEVICE_FLAG_PHY is set.
-
-The reset line can be asserted when probe starts, for example because of a
-board pull, a GPIO expander that defaults low, or a bootloader that left
-the switch in reset. In that case, wouldn't these reads fail with -ENODEV
-or -EINVAL before the GPIO is ever requested, leaving the switch held in
-reset permanently?
-
-The reset pulse in b53_switch_reset_gpio() runs only later, via
-b53_setup()->b53_reset_switch()->b53_switch_reset(), so it is never reached
-in that case.
-
-For comparison, mv88e6xxx_probe() calls devm_gpiod_get_optional(dev,
-"reset", GPIOD_OUT_LOW) before mv88e6xxx_detect().
-
-This also seems to persist through the rest of the series. "net: dsa: b53:
-Setup BCM53134 IMP SerDes for 2.5G" adds another b53_switch_detect() call
-and b53_serdes_init() in b53_mdio_probe(), both before the reset GPIO is
-requested.
-
->  }
->  #endif
+Could the comment and commit message say 2500base-x instead?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209213540.409737-1-wafgo01%40gmail.com
