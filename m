@@ -1,63 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.62
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797141725;
-	b=Ljcg7R7CwUQgveAvVpvCQsfJQelppeHSIp5uMOYVc9FBotR7IWVNoBPkdaKbNAtJNab4
-	 SBkq8QG/1SumB+Tdi3b9sUZXCHCzYNvU6H3Z/HdkbBFqDuUnvuSDY3q+Yxsc3RlaeRLOL
-	 TaEKgKjT9qWXAk5NDKxQLZwh5muyvOhk1Q9XxVRCGT2kG6NwvULylOpTFXOdNuitxFRwj
-	 VYioPHIb9bHz1AS+JHCEgsRJ3K1wt1RmRHrLiG2DJw9oXU1gzy+hCot66xjBZCIaxQzyH
-	 m29njyLetWVrAB9nhAOb5s4zmwvBlk8sAtM+BwrqfPLH06iG1Tl9UylKuWCgmPEx7rA==
+	t=1797142068;
+	b=Gv1g4B+V2yc8fvMhjlMGJz7TF9O5WrGR1CgCvczGA18BtGjxMM9wj3QLWfkKgsudGCRo
+	 rZJx9SucPeazL5ppDhbxwebnf+LGSvDiNQAbu1rCHA8OYZYjNL2j3jY8Vq7ImbHomk2Bw
+	 VwIUbXw95RvS695uInzn9D2kkd6UENW+ZyoaDtahopmyrGq5co77K/Q3R/S3g8IElZrA8
+	 jWX0IqVzvtLOpOondst8+2UWCKmqiiqvU8mfDnyEBdqM34Cmkpa6cWbt1hCUcdtwNkxX5
+	 nE2RhHoopKmbYjJab9D6fm3zCJg+h79PTcy1t3YZIX0wwFTux7H69v5DB7cH4yHrrbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797141725;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=BezpjV/OTSHQc53xa4uJd/qwe8qu59KhikglS+lZbnA=;
-	b=ns731e2lCt5wpMh20FJJ5K1CGiXFc8IXZENC2N18W9dVh+Z4Vhhwx94YbTaLwWtsdaFn
-	 j52pPoPS4H6rk1GKOXIOK1SZUFrfswk5zQJO1cXYFNu3slm+/6TEvoH4hZcrBpi2Zw+oc
-	 yXb1PpSs3oot61EZlEIh7zTWo1ZBZhYB7rUvhbDpBm4JasdRyV4Xrvwjg6FiGPGgEvMqM
-	 L98mMJfBInqhMUtJboibQFkCkpEEy4nIjD8Z/Ce9zCTOE5Fqe4PgTAEkwvPU1g452FIYI
-	 L5P8V6TPCo0tuWD3Qe3AzxIeRCkemKnNOy60i3rtseWY8MbEPitSCMqtRpue7CbgqrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797142068;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=GhhBL2tMRxMq+LwITrtpfc5m/w14Xs/nvs+he61+5BA=;
+	b=Vd601CFCrSyMG5G1r1o3SGKYKRWo68sAhwuQImYWg1rKqEW+i3Fu6rdakgEhXuc/1K1p
+	 iPEXFRO942ADARwQIha4Fo6tJPfEi8tejxD1+PMamQi8UYyUwSL7fwCKj+xzfupvtmkRz
+	 H2IwU9z7whw3faws39JIZaSYttCcwFlS1G/2YYpzLWCSEVO2uNjHJiJ0CezUEDgRG+oQC
+	 epocdt5iRBSXGUyKY6Nh3qb3WhMkZcQQJRkdt4/JUs8QEttaRsfoGU1DteKNeDmbTUseA
+	 gU7gCa7GVWHWQ27+ocRjdGzr/s+Vsgoo1XFzEzt2Hp3mlrixbCAib/n66An17rZ/i2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lVeE65h9;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=J6Uzrd4G;
+	arc=none smtp.remote-ip=91.218.175.62
+Received: from mta0.migadu.com (out-62.mta0.migadu.com [91.218.175.62])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4DC2606A327;
-	Sun, 13 Dec 2026 06:02:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4DC2606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 641F0606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:07:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 641F0606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lVeE65h9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Be
-	zpjV/OTSHQc53xa4uJd/qwe8qu59KhikglS+lZbnA=; b=lVeE65h9L3FdamYFbu
-	i2/QnySzC7I3ZTVwvonlIyNihJnDPfKPlJ/G+xMylnmf+hZg7e0Q+aCZjtahP7X8
-	/OrMDxkWQjUT14APsAkiiZNPacSIAiHkAxDj/vjAwVu5o2c4QEh/kZ9cIRkPE1JU
-	ALb+HGx3zwG6sMHz0rPp8LWjU=
-Received: from asif-Lenovo-Legion-Y7000-1060.taile08325.ts.net (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgAXhHiqNB5rt7ZRKQ--.41746S2;
-	Sun, 13 Dec 2026 14:01:15 +0800 (CST)
-From: Wanhui Fu <fuwh1120@163.com>
-To: tiffany.lin@mediatek.com,
-	andrew-ct.chen@mediatek.com,
-	yunfei.dong@mediatek.com,
-	mchehab@kernel.org,
-	matthias.bgg@gmail.com,
-	angelogioacchino.delregno@collabora.com
-Cc: linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	Wanhui Fu <fuwh1120@163.com>
-Subject: [PATCH] media: mediatek: vcodec: Fix VP8 working buffer leak on init failure
-Date: Sun, 13 Dec 2026 14:01:12 +0800
-Message-Id: <20261213060112.946974-1-fuwh1120@163.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=J6Uzrd4G
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Tej45kNp3t1JW/p84qq7zRCLgSqawQ6aKlyf0K+XgTE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797142065; v=1; x=1797746865;
+ b=J6Uzrd4GkYV1dtirIo5oG4xXGsHN1x2/bAqmAwMpXIA217ESK+AY1ccpxY84OCkPl/bQCns7
+ X2RhtCHCc9kZUSJl1wG6HPcMVNEWevlBK9g51/ehmnKdCxqzLvAnqHu69ZtH1LjRzEbply1cdvE
+ eD1utevbT0SOGaNMlYofAS3o=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f3e6e0289624c966;
+	Sun, 13 Dec 2026 06:07:45 +0000
+X-Mizu-Trace-ID: f3e6e0289624c966
+X-Migadu-Flow: FLOW_OUT
+From: Peng Fan <peng.fan@linux.dev>
+Subject: [PATCH 0/2] clk: Add scoped clock guards and simplify CCF locking
+Date: Sun, 13 Dec 2026 14:07:36 +0800
+Message-Id: <20261213-clk-guard-v1-0-acd60d1ce09f@nxp.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,41 +60,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgAXhHiqNB5rt7ZRKQ--.41746S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWrurWxKFW5Zw1fXr1rAF1xuFg_yoW8JF1Dpr
-	s8KrW7uFWjyFsFvr48Jw48Cay5C3ySgFW8Ww1j9343AryYqF4xXryvya45CrZ7AFsa9a45
-	Zr1q9w17XrWavF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U88nwUUUUU=
-X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7QuZOWseNKvI0wAA33
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QpAMBSA4VfRubbals7kVeSCOThotCEl7264/
+ OrvvyCQZwpQJBd4Ojjw4iJUmoAdateT4DYatNSotJLCzpPo99q3AjHD3HSStEGI/eqp4/N7ldX
+ vsDcj2e0dwH0/qbXj4m0AAAA=
+X-Change-ID: 20261210-clk-guard-664687f0e276
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Russell King <linux@armlinux.org.uk>
+Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Peng Fan <peng.fan@nxp.com>
+X-Mailer: b4 0.14.3
 
-vdec_vp8_slice_alloc_working_buf() allocates four working buffers.
-If a later allocation fails, vdec_vp8_slice_init() frees the instance
-without freeing the buffers already allocated.
+This series adds scope-based helpers for clock enable lifetimes and
+uses cleanup guards to simplify critical sections in the common clock
+framework. It is based on linux-next next-20261209.
 
-Call vdec_vp8_slice_free_working_buf() on the error path as done in
-vdec_vp8_slice_deinit().
+Patch 1: Introduce private guards for the prepare and enable
+locks and converts suitable critical sections in clk.c. The guards use
+the existing recursive locking wrappers, save IRQ flags per instance,
+and preserve lockdep annotations. Short critical sections use
+scoped_guard() to retain existing unlock boundaries before runtime PM,
+parent-clock cleanup and final reference releases. Complex registration
+error paths retain explicit locking.
 
-Found it by a self-developed static analysis tool and compile-test passed.
+Patch 2: Add public guards for clk_enable()/clk_disable() and
+clk_prepare_enable()/clk_disable_unprepare(). Checked variants expose
+acquisition errors through ACQUIRE()/ACQUIRE_ERR(). Optional NULL clocks
+remain successful no-ops, and failed acquisition never triggers
+unmatched cleanup. Unchecked guards do not prevent the scope body from
+running after an acquisition failure.
 
-Fixes: 7a7ae26fd458 ("media: mediatek: vcodec: support stateless VP8 decoding")
-Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+Signed-off-by: Peng Fan <peng.fan@nxp.com>
 ---
- .../platform/mediatek/vcodec/decoder/vdec/vdec_vp8_req_if.c      | 1 +
- 1 file changed, 1 insertion(+)
+Peng Fan (2):
+      clk: Use guards for prepare and enable locking
+      clk: Add scope-based enable and prepare-enable guards
 
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp8_req_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp8_req_if.c
-index 391e789a5a13..6d9b92a470f9 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp8_req_if.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp8_req_if.c
-@@ -309,6 +309,7 @@ static int vdec_vp8_slice_init(struct mtk_vcodec_dec_ctx *ctx)
- 
- error_deinit:
- 	vpu_dec_deinit(&inst->vpu);
-+	vdec_vp8_slice_free_working_buf(inst);
- error_free_inst:
- 	kfree(inst);
- 	return err;
+ drivers/clk/clk.c   | 390 +++++++++++++++++++++-------------------------------
+ include/linux/clk.h |  49 +++++++
+ 2 files changed, 202 insertions(+), 237 deletions(-)
+---
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+change-id: 20261210-clk-guard-664687f0e276
+
+Best regards,
 -- 
-2.25.1
+Peng Fan <peng.fan@nxp.com>
 
