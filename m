@@ -1,97 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797197166;
-	b=tV6sT/jvnVv1rSoZoFIzccEsr4O9EheiGcTZBImaqH3v+ZGKCiKEe7BT5ETICHh3nP+t
-	 unXroTn9CMlx/oY9df+wtGShpUnuZp1OUTmT8HDTKo7YWwejI4MlFOWJjlQDMXsfyHLif
-	 4xBXYZlQt4Lr8Tokw4L4FiXTHtkH3Ic/McPMRZXHq1+0XhY5hIIcOgv+vpd/sQ7CMkwkv
-	 PRdA/ZYNvhDe23robSjiyxzokzFTMA9IwWa69P80AMBR1p1itmxWU6+NazVIFI2dRVdqm
-	 jTXHEeij+2U97Ol5KaAidt4Ygp51umUIyS8SW2Ghhk3lafBD0xWaSuGSJAnLT+270gw==
+	t=1797197302;
+	b=Yvxq1o1Crou+wpC6BItVKq9mQJl7h4V3iMFElzZRX20JMyb9M/39dHLn1+nQFrRDqIAT
+	 11eIhAb4Be2wfp/iH6vU10e+4+rQWo3dJcY+Ami1pF+1/Cdif2KRw5O7cSQdz+BTQ1j1O
+	 lmgzba/2CsURNuKz4jZJCcpiG7cvMsiJJ7IVyZh8edGhCPnqjKgXnJZhk7yHVCnI7vbLY
+	 MMl2MeohI/AUKBABANq6lejb0e/4EUrQJRO/oWUkgJO8Gz6S5RzFtI7QBAADYCYwSml+I
+	 tliKIjlcxLQlycxwh3X0netuShLrztwRoOgdFjb68q5mCq6StVFqFEN4lGvKXidicAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797197166;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=zwGsLJOD8yqwJh9IZMvjLdd0BJ/y7dq1eGltTfANAA4=;
-	b=L4y5saQ3JTJOn/HNTbTkVY2xBemizC3RB/AewDZtQjOWxQEKXf1Kkhm+BxjvGoYGsyVs
-	 lA9MHJL53pcG2NReNIviRkhm4utrqov4ShWpWibyrRPlDDErAvW1bD0MB1erejPgeg8Ax
-	 Ib5rf0U0TGcbVzyp9Qu6Xyxk3g8O186BhRN3wZo15OyALb0tvByQz9WuzUVWyCV8abbAl
-	 rh9JskbdZ2vt4gHaDuOX2+wiFG4W85s8UsblP+MnoDV9NFLCha0SDQF29A67OBg86r7ur
-	 uKDLvDvM9wPZvyK7Hk2IPRQF1dRTx2pz3awPfaWg2zIVux/y0bbSrrPdvOUy7GoSS0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797197302;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5qbZCf+nUX4k/eU+bme8Fe3z+yB91yLYsH40Ix7SEsc=;
+	b=lsNoNnozaVzqF/n5peDNrBBmPwLiYrYXFO7jsVLXq/HRA2qiwP018sD4BKlZtgivGavb
+	 G0P2BKq4XElspgkYApPPCUyKKIBm6BiDe1d2gL9uIJSNEWnfOI6fMMtPUMTZcgHFRMGXX
+	 C0/hn6FRPSiJtGwQRp/iVwidB4o1l6QYuVH6qG7V5LXHFENf1HpPDzK/dr7ZvrJH8MdKA
+	 4Bixjap8iWmiiErgIG2YeyeNfn9/+Z4HVwS/wsKUETrmSpFV772XEpEWrYvrnQfn1orSg
+	 h7UekWFhfWwhF9r0fEbGvuOM6tF2ypAWHVNpPUsGKtrMK21TaUe8HgURgz+wk4rNGzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+	dmarc=none header.from=telaak.dev;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TPPjKy8w;
-	arc=none smtp.remote-ip=209.85.208.172
-Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
+	arc=none smtp.remote-ip=209.85.160.178
+Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E5F0606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 21:26:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E5F0606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4586A606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 21:28:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4586A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TPPjKy8w
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b471f641e1so10976351fa.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:26:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797197164; x=1797801964; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zwGsLJOD8yqwJh9IZMvjLdd0BJ/y7dq1eGltTfANAA4=;
-        b=TPPjKy8wIvWWPIdDMS/MY2fTEQrEewHZ0S0bVBKUeT6umi1EbjICY0XgoFCndGBJYK
-         g25MaIM7Vbivm2X8iUAVazuXIBgaJ7ZPnmrYLG4zJGThY98bfiY27ZKp9gIyuJSXLPPA
-         8q7cIIfew8uku89AczFFYdBrj+qJ7oHcqAW1Lo4zHXzIkix5RHiu/qHe/VOd+GHoXRZk
-         t+nzUIz/t1bYGJgzW7Nf8Ea23oyQtcG21o1wxaxE+l7gN7cV/IM7c0mWM5agtX94SE3K
-         CP+jnLM3Z8KRaNbTQin12jd46vNNuHfL9TqO2DttU6MHqwdC5chQJvTkdi/Z6kjIwu8L
-         e6EQ==
+Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-55fd7f75ff2so6596611cf.2
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:28:22 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797197164; x=1797801964;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zwGsLJOD8yqwJh9IZMvjLdd0BJ/y7dq1eGltTfANAA4=;
-        b=y1G5259AAqi2QF2GXCqiBUcL2TwxMDHI4iRRQpSUgH4nWECDgUk9QWWQFOncVIaBty
-         YAUXitWO5TLPf+spPBTvgdaaL8O+YyNBtwUslgoEK7wjF2FHNdtA0O/vJ5qEnAUwNCTj
-         q5l1m7vGHb9g4tKgVjlvb/DNIxPo0tGt32YUGEwoJSrAXC9/uFfbEfZIQDaPgwRRWz6O
-         vfaWK4OTXypMLhETEQ+sogGUxsnPKqlJH4r2mpC8g/529oWU01h1L8nlyXEXqMFrKmAz
-         TcbHd3IN/nbyUXnTB+EFegw12RFRFTvXZPf0La17xvLGF4cDM9eMyfOFICGN6VW5JjkP
-         Ilzw==
-X-Forwarded-Encrypted: i=1; AL+hErEtx+9oxSP3vbag8ZN50wlo+5MTc2k3FpZdpHm/b/8nqUhyi9OOYpjvm8923tWkZkkIJGjg4zpCyoiecGI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEhdFYt9aXvs0+NqM3zDdaIThPw8NavGRUALeY4WDGjTqzYX/Md
-	pexQHHgv9KUsnSwQfFlXU+EBilmsoU8jcptlFUEj8IoWIbc8/gGP94lF
-X-Gm-Gg: AZFdTZcE3y9u1Qxh8ViLZMwCFZ+FTX33++5YEwdfyuu5eXHPQ4ERYMEB/QVeE6pApSM
-	4QkOvp8VevaotCv9igr+7VxdzeEYyY+2t/u90YXdaQ4t/VlQSqnONDb9uOjiD4gml60yyk4T36G
-	BpILgCQ8zSl/zYdweJNwT3RrJfzGVCZxKTVBJ9ES2tFgHL7h4nXg6jjgVAlyyOmMpTS4V6s5aDA
-	VoANNPfWCRHIyUb9ZpopXmSs3rRRdkM7UJ4GI+JYNYjep1+DElHwvotSc3RQTmHv52nuSmUPWv7
-	65dZYqvpdJPtVJA6Ry9yZxDg3d5d9FSxelQyCSIs74UGwNuWn+ta83VB1p2vz/03ZlVjsY4HNkx
-	/BX7McbKtNe12/FVWCNdtCOm5B5S5MwY9mkpiYEO4NRlMoevsqz/ulo6YESJxbwmW0JAlzXKFAf
-	xieVhn4ROVsXMm1hi2slgc1pCEiVJgWYtOVJzYGfIqCJVqP1F6MbavA5eAxvry3M2ZZpkMoDd00
-	QLwPt9oFzSbAAPIXMfw5eZ0p8WoG7o7wn+bOiQAaDoEnDVGDgxhoRvzGjcDjmIGrz9igfZ/22Yb
-	3zm3/CgwYg3EMUwY/MldbyH8bzQwhbDgkFQ9lWeblNZl55IyEciMXmhagCHfMTO7tKnd2t2KJG2
-	e7MV3zhVprRZ/N7Lf7l24Ow0vLFfWpfQw9frorj8HodZhRX4ADIXzWs1P/iWVYvOjww==
-X-Received: by 2002:a05:6512:128b:b0:5c3:7f98:6db8 with SMTP id 2adb3069b0e04-5c5189db573mr919165e87.66.1797197163417;
-        Sun, 13 Dec 2026 13:26:03 -0800 (PST)
-Received: from BlackArch ([81.198.238.206])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51afd328dsm859589e87.63.2026.12.13.13.26.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 13:26:02 -0800 (PST)
-From: davispuh@gmail.com
-To: miklos@szeredi.hu
-Cc: fuse-devel@lists.linux.dev,
+        d=1e100.net; s=20260707; t=1797197301; x=1797802101;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5qbZCf+nUX4k/eU+bme8Fe3z+yB91yLYsH40Ix7SEsc=;
+        b=sA7qhzmxWu97Si/WeVdbYuQEtOORzYlOPn9suNzRFz1s1JiQBBtuobzUpjLWLuI0Zo
+         K6z0zY3mP23bORw3sR7Ai0fJraX7TXiWWqU+XWWKAtZnta+X1DXoRlZgrDFZaaZaP95F
+         3eC9NXC2Z6TDuJKOTtY5rRL5sFyYQ7hCT6iDdtyC/Cclb9sJnw9yktjLx1BBTtZNHpJ2
+         ZW8wJcrC/zuq9TrNB52jSbAV3DpDx6UiipIRXBIz6CYJJ+UoBxwTDZm2cGEEcLO96WyH
+         Q//TADEBfe+HXVTVu34duIQVshpZi9+XoENaFtY59jRDF8mJddr9iN9raQyJvPOZfiTA
+         osAw==
+X-Forwarded-Encrypted: i=1; AL+hErHfxayzJv3YnknEVDKYXpYJYIyj93GTGL2xvJphetMJa6OS5YNVhv43xSvzipyhpaN7xJc/QgeKpjiqbfs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+wfkUlApO6NagbJSAQAZF3MUbKjGX+S7x7iWtzyBAlMfsNgo58
+	1MSnaSntFcxbvUYUKKPhtilpaFHQMWTfjKAoxPsGRbpHG0WJjhP+WAz/ef4M6rNq
+X-Gm-Gg: AZFdTZdwClQh4Yls7yy1n5xRGajGYlTyNjuNTHKu4kUGEZIs0UB/qHLyfLdXUKqoGHG
+	0E8b9cNCyrgiVzRGJ7rGyQ5CF48X6NkRsbljZQByMRSI0/h5TWdczXmEAw9xQpe5iJ3Xbe+ebc5
+	YsCMmWey0QekPvBIV7OB+/fE/35H9YihFe0KXhXNi/XKcwXIvVGu7Ia2OYYxlCzR0x2lDtbQ3jt
+	/ZDYfDhbvE0X5XvXljV/1gwbAkr9kIOb77sv//UznML9oHqnOQ68sb1nszyS7fgmPZtHrowNYce
+	K8OKSzlNSNhRyQhqlbPuodk8iyALXb16rxK+nbzmd+HXkcchA+9umK296yu/OotToC9zaj05twk
+	QI2SlVHpvsUpy86T1oHOCsDx8J9D/zxPb82sUCAoodmBr3AGQawW9ros6lCxcnN72mW/Y4xdhN0
+	QM036qaGMAgqkV7C9TpBU95nSBlgB3qJ2IclaFboy84cu7l85Nah/5l0mT9RPNnoHv73JSttapd
+	/AOgtm72DKNw5ja5XROSEeHk8lFVt3FkmyK7poCrDskr6ixl064bCsZGr3RBGGYvCxiBF1hYl6e
+	tiHoUBXDo/lcelyf+uqkBTiLWbk+C3xTM8VUkEBTobtY0LxkC8o0oEfC4YPX6MZLAR2CES611C9
+	DUPqD4l8H7StjtpZ41DUmlzNSysqfzkX+VZwFdBSDZCLcvrQIOFWnHgqGm234YDzuBxBiELpvbr
+	s=
+X-Received: by 2002:ac8:5a14:0:b0:55d:33e9:59c with SMTP id d75a77b69052e-55eab58c6ccmr85996421cf.15.1797197301240;
+        Sun, 13 Dec 2026 13:28:21 -0800 (PST)
+Received: from localhost.localdomain ([71.68.170.161])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2fd57e42sm24373541cf.14.2026.12.13.13.28.19
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 13 Dec 2026 13:28:20 -0800 (PST)
+From: Joseph Telaak <joseph@telaak.dev>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
 	linux-kernel@vger.kernel.org,
-	torvalds@linux-foundation.org,
-	linux-btrfs@vger.kernel.org
-Subject: Re: [GIT PULL] fuse fixes for 7.4-rc7
-Date: Sun, 13 Dec 2026 23:25:45 +0200
-Message-ID: <20261213212553.43715-1-davispuh@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <CAJfpeguQh+SULGR+6UxsTPmr2Q9R7HDjZS59xo8_0=e8mpj-UQ@mail.gmail.com>
-References: <CAJfpeguQh+SULGR+6UxsTPmr2Q9R7HDjZS59xo8_0=e8mpj-UQ@mail.gmail.com>
+	linux-serial@vger.kernel.org
+Subject: Re: [PATCH] serial: 8250: Check THRE in the LSR on polled ports
+Date: Sun, 13 Dec 2026 16:28:18 -0500
+Message-ID: <20261213212818.21672-1-joseph@telaak.dev>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <ax0FbCZrYomZaZlt@ashevche-desk.local>
+References: <20261211-serial-8250-polled-thre-v1-1-4ec23e18149f@telaak.dev> <ax0FbCZrYomZaZlt@ashevche-desk.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,37 +86,18 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+On Sat, Dec 12, 2026 at 10:27:24AM +0200, Andy Shevchenko wrote:
+> Wow, which variant of quirks does this use? I mean if it from CE4100 family?
 
-On Fri, 11 Dec 2026 09:31, Linus Torvalds <torvalds@linux-foundation.org> wrote:
->
-> Now, there's one subtle reason why we might accept more than 255
-> characters: Windows.
-> 
-> Apparently windows also has a 255 character limit, but when they did
-> their (completely broken garbage) UCS-2 thing, they made it be 255
-> UCS-2 characters.
->
-> That's not the same thing as 255 full unicode characters, but if you
-> translate it to a sane format (ie UTF-8), it can become 765 bytes.
->
-> Put another way: I think we at the VFS layer should limit path
-> components to that. And because 765 bytes is such an odd limit, let's
-> just make it be 1kB with the terminating zero byte.
+Yes, it's the same XScale UART as on the CE4100, but none of the CE4100
+quirks apply here. The IIR workaround in 8250_ce4100.c is installed by
+sdv_serial_fixup() from the CE4100 subarch setup, and X86_INTEL_CE
+depends on X86_32. This runs a 64-bit kernel, and the UARTs are
+described in DT as "intel,xscale-uart" on the legacy I/O ports, so they
+go through 8250_of as plain PORT_XSCALE with no interrupt (the IRQ is
+routed through ACPI, which DT can't name).
 
-Yes, please don't enforce filename limit smaller than 765 bytes.
-My use case is that I have a lot of Unicode filenames/paths on NTFS
-filesystem and I haven't been able to copy them to BTRFS filesystem due
-to `BTRFS_NAME_LEN`. This is why I have been planning on submitting a
-patch to increase it but never got to actually doing it...
-I don't remember if there also were issues with path length limit.
-
-PS. This is only reason why I still have this NTFS filesystem and I
-would rather copy files and delete it.
-
-Best regards,
-Dāvis Mosāns
-
+--
+Joseph
