@@ -1,98 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797173911;
-	b=2jr796HRtx6Wargaw4BxxeletmxbM41fjqVOjMtqcfQNQHjypfm958mCpkwnsuC7qyR1
-	 ISKCMJsMit3s0rDkp1wSJ8k52eHCrChfvqUFvQ8mhkS5Q6ScI/ZN9fU7yQIYfaloNAmkH
-	 07yKKyZBLpMiP71N5KQLoUI8mBbSjfOwbIosKGZPcv1jpUcrXYmLRiuHrmtuCW2cdoqwf
-	 WIJ5jNE9anIpqH1zWZiFgl+kj/qMUyEF5Ycc8uUgBk0Z0MihZCzooptHYf8tcSib5DQzT
-	 pIORZtsxF8AsWD1yvQuwaDuEN5/x9IMS/M0xLfrBB00A5QlTBsLf2MTevZT1KnskVZg==
+	t=1797173933;
+	b=uWDbi8zLX+gCN291YjN27IGb3UbMUZ1XDe5s9TVn/a56T1aIyg2zFWKzXs6Wny0qBZL9
+	 cgvT8+rC7l75xxQLxm4K+apQ471kaY67nmfwcQ5cTSPzJG3xeOyPSJgMCyUZM+4dbDs0c
+	 jlXA9/8prvDS6vxm3xAu5/7iFNQpUY0rMaUHVbOzAy61IN4DkkWqShC06uXTDqp2yWPLu
+	 Qn6FzV1M60Ew3nvsMFOT0cr0j2/Zhhe/yUJtCS8wX3QilCnUt273HwjQVW3+2C8E42KJJ
+	 gRaRE8UWHwuhDUeuvcR/vtmoEjvzlbB9EINzyGbSUoVxEiOEZY5YbOkEUzeZMBOd6RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797173911;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797173933;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=k1x4IqcUjSeFa2Or9AAPVWrNbWo6CSYibAvlJYOz8Ow=;
-	b=C4CylBuV+fDn10orHiW3WE2uEKt/8KEpIqCTH+vZbrivjtaGQcRb7grh+5ShlErH8EcX
-	 Yr1LTLfDWZkY7iISp84XYh/AhEVK+7LNOZ09k6+gP/87/1CA/DEXXKfirDHUDXn7b5TZ3
-	 cxexMmP06Qk3Q5pqeZik46u07gTelnQklbSDxLZo7wCZjLw8Kv1odLzGMpcglAefICTHt
-	 XZ0b3pVg68998c1knZaUK3tBg+BlT0HjMm29eArEou3Lm6tfXR8jlBmQ17kRAFZ3m9Ely
-	 o1+z1Wr029Iuc10UpFN9IbXqZvhHc8w5Jqc2MZvSEXWVbRmgp5K9JoicksdXkqAoj3A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yiijMgBIemcZqeJClkoj7ZxT5lUtyE4VXbI0t2IuLYY=;
+	b=wlCTv5BdVJHqjbdQJAlCpVZdG5piEkM1gZ4I4UL0euZBnhA2WyMNTmDcwyM/9jNneuv6
+	 yn5wTWkT4idaetGMPVig0jQQFYlMTGrnAtUO8HKPgQ/xUEl1hyTWo0c4vaXAY+hf9vjb0
+	 9W0O6BjfmDWaUyoSggAoSlGho6ITWx5IubzeooyGjWwS3IN6OVCehazJlRN5MozXd+pP9
+	 hmph1v885+4h4IphzdES5cz3rjrihI7rHkKC2QPa0yMH8BMtkbqF+EotfW6gq8qKw0yhL
+	 VDgzHOtGSeXfuj51q4x36+OZ1mHJUV1JegFgGW+MJYL6ZqxpdRhg0zvcVdDDSMv898g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BdfWTeIi;
-	arc=none smtp.remote-ip=209.85.161.45
-Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DHasUs8I;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26A2B606A32D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:58:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26A2B606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20BC2606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:58:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20BC2606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BdfWTeIi
-Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-71b945cc4a6so1681993eaf.2
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:58:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DHasUs8I
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so1357515f8f.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:58:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797173910; x=1797778710; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=k1x4IqcUjSeFa2Or9AAPVWrNbWo6CSYibAvlJYOz8Ow=;
-        b=BdfWTeIi0u6puxnD/7aDUf45Pf8znU412yxmknXihgLk7vB355/8Iu1sQ1IUgBSoSz
-         RJ+jMbTD6y8H5r8YXzEeo6IHwyrIEuxPmLC13FHujHOTFbjz28T6CXKJfBQLx03aGEwc
-         tz/0EAzwwPL1A5p+sp3q6xu/ilK0eJXn7quOON32a8iGzqYGcUxml6ZXyNGz9cteKoXe
-         ypRRyn+sAxqTzRNW0RIG7AayVZzM6nhhcnaYjVNA1+r4J1+F6Z7wfswiBZw2af7tRCd2
-         O0ZbcBMHBpaJCOi6ZFVaXVd/+RkkaEAbUSOt7fZrovo8K42nV3vf1lgwyFPNtf0FtYp3
-         94Xw==
+        d=gmail.com; s=20260707; t=1797173931; x=1797778731; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yiijMgBIemcZqeJClkoj7ZxT5lUtyE4VXbI0t2IuLYY=;
+        b=DHasUs8Ir5rQbyhRGiqqvEq+ts0WzukOYcUQ2cjWNrlUoJDf1hAE+Pic7lcb9Rstkb
+         8UmhUxBuD6FKXlZoZ54bm5dt1Yg9ci6IfF7L29WOqO1uTgDSVfosASFXPRWlVma5xtab
+         JpMfosagXUEMrBlFtzav4nx/oM7HQkOCX9yyMLF5s6zsm9NTUGMlo//QmNDbtSdCr/5B
+         ul0aKQzncIy8g7icFBUKMHDRO/KmTX2FtsKCLAc8EFGHV2GF5TwnPZXoVgYAi+y/NTWL
+         APyGPrZycF/4O2WDqkNxWemk/pWh8JfwvSWkTPILmPZvUB34QE9epVKkE/LslUHjgJI/
+         7GjQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797173910; x=1797778710;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=k1x4IqcUjSeFa2Or9AAPVWrNbWo6CSYibAvlJYOz8Ow=;
-        b=tctOhxX0hXeOWCiCUIjbzKjrz9GsYXBh85SE1vfsm+i7XF7Bl9kBvfRn8M5V3DqIDR
-         QxtESh2+uR4vVFOYHraXqeMoRIFInVotbhJbzvs8AR5MT5pQVG0qLldtsTYLs++WpArK
-         UILmPdE+8GCDtTAzS6n3NqAjzFlUB3VrWW74aKdSP2j6WVJsPL50WmGzdEqV00gOH28h
-         WH+KCi3UN3CKPENZ8bKLJqMybg+YchnJUGcBgRAf6wMJQGmQbYo7KUDPjSV5ZuhuYQ9d
-         Re1PzGuhytiDe24y7V8QcNXXBSukSphae0ERFpgSXalT/csMKb2aolIrNB5BjrTenuKm
-         jfcw==
-X-Forwarded-Encrypted: i=1; AL+hErH0wPa3VJ8OHdrmLiIUD70hY23uxYxveSiUrhJd77WWSNmeAljOdI0+MU6i6DlTaQvPruixgpKTbMAt2HE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ZfVpKs9QJLc8f1jd5obNztxr0EMpzgrbcJHN0oxEhv2h/Koi+
-	U3PEszm2X0hf+6GOKmbBNpyWPeDP6rHLzoOoF8MFUQod2rhj2ffDsbaF
-X-Gm-Gg: AZFdTZcgMvx6BfN4s4oF1p90B5r7834d9xw6vDmyVer/4KbnLcpFpBHqJe17t+/UYay
-	N28ph2mY2LeHPOU9HkxCvAYO0JT/UQW8M3Wm6126mz5Dz0TxetT9W23qz47NSzprsUaj0olnsaS
-	rAf3+inXLBa9afyWPteFbU94aUZJZzNlJTBdLUhe8fRTcbZKhix+vr9UWlrJld8ZhwsGIUDM/PP
-	8lNYR/KPZlQX9S3TXAyIEZ5OLl2m34gspugehb3lCrw1hGDgd6Sa4l1nzCuJySR6rlX1uS2Z+lD
-	O3Oz4MjXIyzo+f6TmuTHPEePjygEQfA9VuIogY50umIEF7J3bFmsXYilibyEbevV5FWEv2o92g9
-	2LVkt1dqS3NU/KJWBfWJV5UWNTCMmim5sTNLokfhGDCtVRy6B6PU8VWq6dniWrnIfmM8e3xZJ2j
-	jiOWHDGjhILW9ojFI1pgxFAyrGVDGMInSJ4ICIbHBcRLWr/YTvgD3h5n95cIemqy3eNrhZk8ddL
-	rJVvYCUCxy01rH0zlzVTP1ItqhP5/KOOMppl6ltcWVTCNfN1ML5sBr3wcGRhQ+cMQAXnJPkDEqC
-	xNqwW9vPnsSkkpvYLEfJxl3MO/ptmtyxSFQearqd5YBYPxpfiVEB8KDL55skT3eibWAMHAKZDaX
-	VUrGx/SG+1sD+K9steaq4k2H98hsxqolqXStPmmxxKuZbdFOPMIcqplA=
-X-Received: by 2002:a05:6820:2016:b0:6dd:9701:6305 with SMTP id 006d021491bc7-71c5fc9d404mr3764467eaf.65.1797173910024;
-        Sun, 13 Dec 2026 06:58:30 -0800 (PST)
-Received: from fedora-laptop ([172.245.82.59])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646fda084csm3473216a34.19.2026.12.13.06.58.24
+        d=1e100.net; s=20260707; t=1797173931; x=1797778731;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yiijMgBIemcZqeJClkoj7ZxT5lUtyE4VXbI0t2IuLYY=;
+        b=wZbLrC87p+fya8B6tY5RYp7XGMBkNs/P0+fCZ9HhM4SBxASb2nHwsU/OncsNO7QOKm
+         Jo/iiZERjcConJ25iIDsNaN24AgjUWxji0H5WT6rRmr6HO6P0+1dspocgH0LbgxU5DnT
+         YKF7Ts3ZkkXTCypK4bxVhwK/Dk1QxbjBFVgiHr5t9wZAWdovCnzIag1mtAmOJbwfCQld
+         wk2QyqMa0zZQTgr685M+pJiZsPS3mN6LRue+NDFDy3j+NX73DRS5drHHpgeqv70v2yVB
+         dnDg6Vs0cKLyov4R0AXNmImeDFD0JYJ2jUTwXuLxpAd5fpgVBKdybi2X1IpwaA1gIbRX
+         9wWg==
+X-Forwarded-Encrypted: i=1; AL+hErFXXcB8BQZ5lvQ5r+mJbyBUIv2/R4WlgyZKinpVEGP0Hue2q46/ym5C6O8AJkQaOLL8wAs2VBCXqkhgEuY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGagpGzqZlOr4K5Cq11/Sw0cckSfUgiEPyQpFcN65k8LY/CBBAj
+	4amUQDXszlvkHJ2Ky6K6bLpQZzp1089Zfq5+FKFaV3FTrJnrvpeXPFYS
+X-Gm-Gg: AZFdTZcu76pm2Y63xSP0dIzF12jJfFpYEgKYVXo7L3OxnolMG/EZusBRkFc1fNBQ6aD
+	o2fdvS0fRqxaowcTEy23x32fPT0OhvhdJIjwjKy2+TjngcZBKvf+7NkWUriu57BRyyOx+htmwf1
+	a3L7rGvBWpiN8tnB9hR+0myYCQVKuaOdKPXShifCqxIN/Gqn6UZuOeX/RdWDhYML1NoLqnQIOE/
+	5ERloBUfJoa3RNBg342zBTveWOyaaD6vonUFZeJJRq8Q81qhJP7EnCUvRRWisHkpgKv/FtjW3Bj
+	R+e+d5BAmnGQiThcSk2oMedMNcfBJjXzIZknk1iy1HdnqUR45HfORQNl203Qt5T8tqg1pQeYCUO
+	juUdKzMNb0yVFP9P5o7aBLPCPxE+iT62V3IZmm7H1EdEtKk2P5MQ5/yFQoD45bbL7Vt6jpD40jw
+	wBEGzHigGm4CPbpeFy1LJnL0iKtJMKAl71OGkHhHkhW5HL5o0glaK5TSHZ01PkOxSZdoti/utBj
+	WzQXt6zeYjAEl85xyuc3MB+9/2XUs1Et4iD0YtWRBTpTwLNmTY7vsGEvKj4YKjUwHO7oWnCrclY
+	nx8BZFXh1xEolheFNwJY5nDEBuLrfCzyA8I7YNnKk1LYRuul80PxXnzaoGroQkTwqEU=
+X-Received: by 2002:a05:6000:601:b0:4c1:62a7:175d with SMTP id ffacd0b85a97d-4e4e7eb378bmr7196255f8f.40.1797173931370;
+        Sun, 13 Dec 2026 06:58:51 -0800 (PST)
+Received: from DESKTOP-7KDDCQ4 ([46.2.218.167])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d263df2sm4365133f8f.53.2026.12.13.06.58.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 06:58:29 -0800 (PST)
-Date: Sun, 13 Dec 2026 15:58:18 +0100
-From: Ming Lei <tom.leiming@gmail.com>
-To: Peter Graham <petegeeg@gmail.com>
-Cc: Jens Axboe <axboe@kernel.dk>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
-	linux-block@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] ublk: clear UBLK_F_NEED_GET_DATA for shmem zero
- copy
-Message-ID: <ax6yivwZA0cTIWIc@fedora-laptop>
-References: <20261213140524.2c30e5e4cc5ee07f@gmail.com>
- <20261213140538.d235cdb9ec748da8@gmail.com>
+        Sun, 13 Dec 2026 06:58:50 -0800 (PST)
+From: Kerem KIRMACI <kerem300yt@gmail.com>
+To: Thomas Gleixner <tglx@kernel.org>,
+	Anna-Maria Behnsen <anna-maria@linutronix.de>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Richard Cochran <richardcochran@gmail.com>,
+	Yangbo Lu <yangbo.lu@nxp.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+8814eb62f4237492f201@syzkaller.appspotmail.com
+Subject: [PATCH] ptp: Fix lockdep circular locking dependency in posix_clock_register()
+Date: Sun, 13 Dec 2026 17:58:47 +0300
+Message-ID: <20261213145847.1992-1-kerem300yt@gmail.com>
+X-Mailer: git-send-email 2.53.0.windows.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,40 +104,196 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213140538.d235cdb9ec748da8@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 13, 2026 at 09:05:38AM -0500, Peter Graham wrote:
-> With UBLK_F_SHMEM_ZC and UBLK_F_NEED_GET_DATA both set, a write whose
-> pages match a registered shmem buffer still returns
-> UBLK_IO_RES_NEED_GET_DATA. ublk_get_data() then overwrites the encoded
-> buffer index and offset in iod->addr with the server's buffer address,
-> while UBLK_IO_F_SHMEM_ZC stays set and ublk_start_io() skips the copy.
-> The server decodes a bogus buffer index: kublk fails the write with
-> -EINVAL when the index is invalid, or if the bogus index hits a
-> registered buffer, the server silently writes wrong data from that
-> buffer.
-> 
-> Clear UBLK_F_NEED_GET_DATA when UBLK_F_SHMEM_ZC is set in
-> ublk_ctrl_add_dev(), matching the other zero copy modes. Fallback
-> writes then copy into the buffer passed by UBLK_U_IO_FETCH_REQ or
-> UBLK_U_IO_COMMIT_AND_FETCH_REQ. Document this in
-> Documentation/block/ublk.rst.
-> 
-> Fixes: 08677040a911 ("ublk: enable UBLK_F_SHMEM_ZC feature flag")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Ming Lei <tom.leiming@gmail.com>
-> Assisted-by: Gemini:gemini-4-neon
-> Signed-off-by: Peter Graham <petegeeg@gmail.com>
-> ---
-> v2: per Ming's review, clear UBLK_F_NEED_GET_DATA in ublk_ctrl_add_dev()
-> instead of skipping it in ublk_dispatch_req(), note silent wrong-data
-> corruption when a bogus index hits a registered buffer, and document in
-> Documentation/block/ublk.rst.
+Commit 2efe41234dbd ("ptp: prevent possible ABBA deadlock in
+ptp_clock_freerun()") introduced ptp_vclock_set_subclass() to assign the
+PTP_LOCK_VIRTUAL lockdep subclass to a virtual PTP clock's posix_clock
+rwsem, but called it in ptp_vclock_register() only after
+ptp_clock_register() and posix_clock_register() had already returned.
 
-Reviewed-by: Ming Lei <tom.leiming@gmail.com>
+Because posix_clock_register() initializes clk->rwsem with the default
+subclass (PTP_LOCK_PHYSICAL) and since commit 8db547d3ecd3 ("posix-clock:
+Initialize cdev state before publishing") acquires down_write(&clk->rwsem)
+on the cdev_device_add() error path while n_vclocks_store() holds the
+parent physical clock's ptp->n_vclocks_mux, lockdep reports a false
+positive circular locking dependency against pc_clock_settime():
 
+  WARNING: possible circular locking dependency detected
+  repro/50 is trying to acquire lock:
+  (&clk->rwsem){++++}-{4:4}, at: posix_clock_register+0x9f/0xd0
 
-Thanks,
-Ming
+  but task is already holding lock:
+  (&ptp->n_vclocks_mux){+.+.}-{4:4}, at: n_vclocks_store+0x5e/0x2b0
+
+  which lock already depends on the new lock.
+
+  -> #1 (&ptp->n_vclocks_mux){+.+.}-{4:4}:
+         ptp_clock_settime+0x7b/0xd0
+         pc_clock_settime+0x94/0xe0
+  -> #0 (&clk->rwsem){++++}-{4:4}:
+         down_write+0x24/0xb0
+         posix_clock_register+0x9f/0xd0
+         ptp_clock_register+0x4c1/0x7b0
+         ptp_vclock_register+0x18b/0x270
+         n_vclocks_store+0xf3/0x2b0
+
+Setting the subclass after posix_clock_register() also races with
+userspace opening the character device as soon as cdev_device_add()
+exposes it.
+
+Introduce posix_clock_register_subclass() so the lockdep subclass is set
+right after init_rwsem(&clk->rwsem) and before cdev_device_add() exposes
+or acquires clk->rwsem. Pass PTP_LOCK_VIRTUAL from ptp_clock_register()
+for virtual clocks and remove the late ptp_vclock_set_subclass() call
+from ptp_vclock_register().
+
+Fixes: 2efe41234dbd ("ptp: prevent possible ABBA deadlock in ptp_clock_freerun()")
+Fixes: 8db547d3ecd3 ("posix-clock: Initialize cdev state before publishing")
+Reported-by: syzbot+8814eb62f4237492f201@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=8814eb62f4237492f201
+Signed-off-by: Kerem KIRMACI <kerem300yt@gmail.com>
+---
+Tested in QEMU/KVM on linux-next (7.4.0-rc6-next-20261211) with
+CONFIG_PROVE_LOCKING=y, CONFIG_FAILSLAB=y, and CONFIG_PTP_1588_CLOCK_KVM=y
+using the syzbot C reproducer. Before this patch, lockdep triggers a
+circular locking dependency warning in posix_clock_register() on the
+cdev_device_add() fault-injection path; after this patch, all 150 fail-nth
+iterations complete with zero lockdep warnings.
+
+ drivers/ptp/ptp_clock.c     |  5 ++++-
+ drivers/ptp/ptp_vclock.c    |  7 -------
+ include/linux/posix-clock.h | 31 +++++++++++++++++++++++++------
+ kernel/time/posix-clock.c   |  8 ++++++--
+ 4 files changed, 35 insertions(+), 16 deletions(-)
+
+diff --git a/drivers/ptp/ptp_clock.c b/drivers/ptp/ptp_clock.c
+index 67f53ab4d..572f5a1bc 100644
+--- a/drivers/ptp/ptp_clock.c
++++ b/drivers/ptp/ptp_clock.c
+@@ -449,7 +449,10 @@ struct ptp_clock *ptp_clock_register(struct ptp_clock_info *info,
+ 	dev_set_name(&ptp->dev, "ptp%d", ptp->index);
+ 
+ 	/* Create a posix clock and link it to the device. */
+-	err = posix_clock_register(&ptp->clock, &ptp->dev);
++	err = posix_clock_register_subclass(&ptp->clock, &ptp->dev,
++					    ptp->is_virtual_clock ?
++					    PTP_LOCK_VIRTUAL :
++					    PTP_LOCK_PHYSICAL);
+ 	if (err) {
+ 		if (ptp->pps_source)
+ 			pps_unregister_source(ptp->pps_source);
+diff --git a/drivers/ptp/ptp_vclock.c b/drivers/ptp/ptp_vclock.c
+index e9cf4da3e..3b6bd2dcd 100644
+--- a/drivers/ptp/ptp_vclock.c
++++ b/drivers/ptp/ptp_vclock.c
+@@ -192,11 +192,6 @@ static long ptp_vclock_refresh(struct ptp_clock_info *ptp)
+ 	return PTP_VCLOCK_REFRESH_INTERVAL;
+ }
+ 
+-static void ptp_vclock_set_subclass(struct ptp_clock *ptp)
+-{
+-	lockdep_set_subclass(&ptp->clock.rwsem, PTP_LOCK_VIRTUAL);
+-}
+-
+ static const struct ptp_clock_info ptp_vclock_info = {
+ 	.owner		= THIS_MODULE,
+ 	.name		= "ptp virtual clock",
+@@ -259,8 +254,6 @@ struct ptp_vclock *ptp_vclock_register(struct ptp_clock *pclock)
+ 		goto free_vclock;
+ 	}
+ 
+-	ptp_vclock_set_subclass(vclock->clock);
+-
+ 	/* The initial sample predates registration; refresh without more delay. */
+ 	ptp_schedule_worker(vclock->clock, 0);
+ 
+diff --git a/include/linux/posix-clock.h b/include/linux/posix-clock.h
+index a500d3160..5ea95ccb9 100644
+--- a/include/linux/posix-clock.h
++++ b/include/linux/posix-clock.h
+@@ -114,19 +114,38 @@ struct posix_clock_context {
+ };
+ 
+ /**
+- * posix_clock_register() - register a new clock
+- * @clk:   Pointer to the clock. Caller must provide 'ops' field
+- * @dev:   Pointer to the initialized device. Caller must provide
+- *         'release' field
++ * posix_clock_register_subclass() - register a new clock with a lockdep subclass
++ * @clk:      Pointer to the clock. Caller must provide 'ops' field
++ * @dev:      Pointer to the initialized device. Caller must provide
++ *            'release' field
++ * @subclass: Lockdep subclass for @clk->rwsem (0 for default)
+  *
+  * A clock driver calls this function to register itself with the
+  * clock device subsystem. If 'clk' points to dynamically allocated
+  * memory, then the caller must provide a 'release' function to free
+  * that memory.
+  *
+- * Returns zero on success, non-zero otherwise.
++ * Return: 0 on success, negative error code otherwise.
++ */
++int posix_clock_register_subclass(struct posix_clock *clk, struct device *dev,
++				  unsigned int subclass);
++
++/**
++ * posix_clock_register() - register a new clock
++ * @clk:   Pointer to the clock. Caller must provide 'ops' field
++ * @dev:   Pointer to the initialized device. Caller must provide
++ *         'release' field
++ *
++ * Wrapper around posix_clock_register_subclass() using the default lockdep
++ * subclass.
++ *
++ * Return: 0 on success, negative error code otherwise.
+  */
+-int posix_clock_register(struct posix_clock *clk, struct device *dev);
++static inline int posix_clock_register(struct posix_clock *clk,
++				       struct device *dev)
++{
++	return posix_clock_register_subclass(clk, dev, 0);
++}
+ 
+ /**
+  * posix_clock_unregister() - unregister a clock
+diff --git a/kernel/time/posix-clock.c b/kernel/time/posix-clock.c
+index 0874a668d..474dd73aa 100644
+--- a/kernel/time/posix-clock.c
++++ b/kernel/time/posix-clock.c
+@@ -7,6 +7,7 @@
+ #include <linux/device.h>
+ #include <linux/export.h>
+ #include <linux/file.h>
++#include <linux/lockdep.h>
+ #include <linux/posix-clock.h>
+ #include <linux/slab.h>
+ #include <linux/syscalls.h>
+@@ -157,11 +158,14 @@ static const struct file_operations posix_clock_file_operations = {
+ 	.release	= posix_clock_release,
+ };
+ 
+-int posix_clock_register(struct posix_clock *clk, struct device *dev)
++int posix_clock_register_subclass(struct posix_clock *clk, struct device *dev,
++				  unsigned int subclass)
+ {
+ 	int err;
+ 
+ 	init_rwsem(&clk->rwsem);
++	if (subclass)
++		lockdep_set_subclass(&clk->rwsem, subclass);
+ 
+ 	cdev_init(&clk->cdev, &posix_clock_file_operations);
+ 	/* cdev_device_add() can expose the cdev before it returns. */
+@@ -179,7 +183,7 @@ int posix_clock_register(struct posix_clock *clk, struct device *dev)
+ 
+ 	return 0;
+ }
+-EXPORT_SYMBOL_GPL(posix_clock_register);
++EXPORT_SYMBOL_GPL(posix_clock_register_subclass);
+ 
+ void posix_clock_unregister(struct posix_clock *clk)
+ {
+-- 
+2.53.0.windows.1
+
