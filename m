@@ -1,95 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797171004;
-	b=PwDDzmtAiD5IjSyIR8N7wYHtIf/GbmMOTlwK8pmB4SJLl3nfL8M7bMRV5AnlMnxbCBQx
-	 cw47MIcEzs0GCOayMAKpNyFTQLCS0y3NHz0fe8E8m6uHSwrZYRxrYNIaynblNUBQdMg9O
-	 ZhxlMWzPJYUARBdxLUZCMDS/J4kGNYI7Hzr9UpllfojmVneFSjyWe25ETlhr+UjIDeGOR
-	 FC6jiS0oAwLoQh2+Lv7QZN4niepaVh6LdwbC1U+xHvuR3LSUB1C2R9lsYatzLAtzVBa2k
-	 ktPsWhCpGkPubfh8af5kT8mptAv81IIsgtWAHAnlxotfBJtFG2lauHXka+F/u4EX6Ig==
+	t=1797171015;
+	b=P/6WOAQldQMdfcsCanrbogxug9f77Sxf/06DZcenGo/S1pcmxFa8xziFBvjgI7kfxzer
+	 kpt47W6fqkayl/Md2gH3z/B58xaY6UPxhKkCo7vJMste952EVxq0M3bgUCFA7OXUEqPPB
+	 YNeRrqIYe3VvH0R69rn6gWYvXiAEYYcVZNvXx7IvSIR2IGEoRELv4yTfYUfLvlVd0AW2y
+	 MyGZ6c6J1Y9xgo/Yj7y16njV7gdY4EIFgAMIcYTa5G2sxVBagCU6LgOmeDIpf2TI/jeQ5
+	 K2yCi1cZ/Ks9oRaRxLygMeGBl089TAoAXCGqcPWRmwfq22Gji/i5Im76hgjUoE/QuPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797171004;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=A+/HYGZjCzxCDPhLzDGyGvrdxvyKJGbzeRrJo0z5ry4=;
-	b=tslaWgefy3G6GCUyUcCZKZbKEP6YXPBsauYsPgbhS/Q8f6XEhcCbArckCqhmRU6pCwsh
-	 dgUBJLUt5LscE0k8XebobFxWJ1w+Y7tXkeZG3WF5Bp5dUQ74uwBK6eV2lYKH2fwc+8HnB
-	 x916IOACnFRybosJwN2j3u8rNlA8tKTxpVCddSNyM8Pxr7ZY4fTw7mnz2NJcOQMLC1sv/
-	 ZbwWMpcZIHDvA6Gwx5FL227BRINgZKFbMYlZCEJeDgBdCI64GZV3n7iSIgj/fmyl64O4A
-	 uorUkcfXbYfzb3GqxaajsvktBDP+ZMUJa2huvbqTJqYEKc+03jRoqYvsSFk6cVeEVFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171015;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=t83541zzjl7/O17u/knvJJkFPla63LdGTfaIhnkD3sc=;
+	b=NfsLukVQ6KhmSQdUFmXsqIL5/UMQlguHxembOE29tspWrKOHCK1XtP9Bu5CA9KxryA0q
+	 BBspi53E/hETZswyVzc9R3JRc+zKzyesrA3NlmP3YfzRfhdCHeaowC5tYg35H6dif6QEn
+	 omsgALyHoWliilQRUppR+iWUsCT/i23TPWp/vLzRzUvy/eKPtzHFA0+y2lYpgwxdBdmh3
+	 hIiAwCx9JdmpkZqWanRUQGpgttje6VYpDRjE/A7qMRyii8w5qmD3pxmV2KEmZ0CKqmkKm
+	 JgU7j/XTb8FAHb0IhWZxmGCKoC1QLUfFDe/HMUbvruI74sltlqiIVdUfp9OW9UwJQaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J1L5Wsxj;
-	arc=none smtp.remote-ip=209.85.160.170
-Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJcJcaJ3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7C29606A32C
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:10:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7C29606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D2E606A31D;
+	Sun, 13 Dec 2026 14:10:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J1L5Wsxj
-Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-5365d26ccbdso27753301cf.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:10:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797171002; x=1797775802; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=A+/HYGZjCzxCDPhLzDGyGvrdxvyKJGbzeRrJo0z5ry4=;
-        b=J1L5Wsxj9whznWAcvG0aeCs3Pq5NbEMs58hRN7KDccrEFRRNNOEBf2jz9aID/ffucm
-         0/NFGTbHCnIVu4ZuTfhwj7dQ4vtM1c6rXdh2ZRW1D3wU8ajbpCgdJ193TpcTbiIz3J8f
-         0o3NdShhN2e4r5JfK3pseF2R4W6q6lvKvcZ/ZxOCtwvxth5607CuoTYaNbEkjXhLKnNq
-         jADpwonycidWNSvt6221iRngDLWSED3Ji/kIS438L+TG4WGqNgDu0KOmrPZnNGsKTbzy
-         exhbwg7fXRt3A12e020HK+qjqdBJdTK5MTjeerWd94FdStn9wfmOr0x42aXzikn7TcMO
-         qPCw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797171002; x=1797775802;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=A+/HYGZjCzxCDPhLzDGyGvrdxvyKJGbzeRrJo0z5ry4=;
-        b=oPUAfqkw21hSlEnR0ktXayFlBSKNG/5EJOsx01usHuB9wdRz+IRC3HhyictiPWgJ1D
-         tIsglRFoP0GQJlR84s+WreyyUJfGxx7P60RtTkLki/pg5EHeHwFVAAKgfCogzmdbWM4Y
-         AM0sIKdqwYtwkYXCkemXXiuFeafOfn59eDBCkr4FygtgipFzoVd+d1UVljPSTKbzJZM4
-         kG4e5HTVqsOqrm7CePtf6Z/gGvpKTqxXhbwWgTeHGL4Zc6eoKSgtALWnARDzbwVn0CHG
-         Qi2QioPRHVBUJM9VYUeSPLLqHvyLjWo/xAPQlibT2z2ealb8dkiXG0c89DNG79do/1yr
-         64RQ==
-X-Forwarded-Encrypted: i=1; AL+hErHw6fiXk6LZdyICLXppFWuvHzhf4eiKizKv9+yl3MOzqH6J04ZExPdQ4KOPEP0Uz2dr/02d6dyv23gGFBI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8rL4qSvXJ5U8z5YT4fS9XB4Orh1EFRtca5ly1PrMuhq6AXepuT
-	s/AdRRZ7TL5ZNKKJv5AYDAZZWdjNC8byQP9qFk6rQGRSp8eTPkR0eMyM
-X-Gm-Gg: AZFdTZd4v1hrDi7NZhdiE2PZrDYb7OLA+eqmQSJ6yDNZ8pDJkjTmZXOn9Afj2NBc6CF
-	lXtakN7emHX91qw0XxVELTBZ31UTj2u64FW2tYLWeOGmyU3RJR+xfC+181bNPdSxfgWIC5/PjgA
-	kLbaPI2oAFZSq1ilyubnZeUwBf+VcxOCk8hu2MKthJuHx95RhMfoMBzekfpWEd970D5mFWLXRq6
-	SxjmAUWljLzujpilcNx0VF8CtQdbYG99F6YgFhF8l4BvdE/NHWGG7rmA9g21G1ijCTICbRK/JCM
-	4F5RL/1Mme1w4ryVBDv7Y33TJzWqRBUoYFrH1XCMDCe+G0YS+2/jsce+ywn8TDEndLy5DRoaxsM
-	GILLxPhc+ZV1VtRfSXhYVf8y+e7PT8CTehV64uS4B2d4uuD8AuFcRdJ1WrLNZrvIJNFzEmeCfCo
-	FskPwJBC5xbpcbNFg4bgEvCrZGM2tbPpJHH25v88UnqyEE3FoMD1RtMRzi2JHQWY71ogiyUFvGy
-	pa5leYWYVFUdSoOXvin0Aq05lOCGwicTopCsajglrqKHsjDJx56hC+JoC3kh2ALSEVBZZc+87Y0
-	ftYZKgFxofaKwML/W2O7RQvu8VXb9KXFLBE=
-X-Received: by 2002:ac8:574b:0:b0:55d:876:8691 with SMTP id d75a77b69052e-55ea9c98d73mr73115781cf.4.1797171002494;
-        Sun, 13 Dec 2026 06:10:02 -0800 (PST)
-Received: from localhost ([70.8.223.26])
-        by smtp.gmail.com with UTF8SMTPSA id d75a77b69052e-55f2a4e198esm16926961cf.3.2026.12.13.06.10.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 06:10:02 -0800 (PST)
-From: "Peter Graham" <petegeeg@gmail.com>
-To: "Ming Lei" <tom.leiming@gmail.com>, "Jens Axboe" <axboe@kernel.dk>
-Cc: "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan" <shuah@kernel.org>,
- "Randy Dunlap" <rdunlap@infradead.org>, <linux-block@vger.kernel.org>,
- <linux-doc@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-Subject: [PATCH v2 2/2] selftests: ublk: test shmem zero copy with NEED_GET_DATA
-Date: Sun, 13 Dec 2026 09:06:05 -0500
-Message-ID: <20261213140605.955215aed5d442f4@gmail.com>
-In-Reply-To: <20261213140524.2c30e5e4cc5ee07f@gmail.com>
-References: <20261213140524.2c30e5e4cc5ee07f@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJcJcaJ3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B05C1F01565;
+	Sun, 13 Dec 2026 14:10:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797171014;
+	bh=t83541zzjl7/O17u/knvJJkFPla63LdGTfaIhnkD3sc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=kJcJcaJ3GWGTnZDWDZUz7g5H41S+lGP3Wnpya2//a592m4Ggc4CS4dgOQLNUwiBVj
+	 wa/e01MqARjVf60RinQx9lpubrDIBuCWGfyZZzo1G2XdHhleTMtAnSU62ZoD3dTYQu
+	 ruFyVvs+3uIz5n7ur593CekP4GKjq4qswDO9NtmloAUpTk+45PbmH4xj2nLa1/l803
+	 zPOt0AJRSGwSgzeRr+lErciLCl7qfQLtVh1Ey7mEanWo3hO++eZcomBjinK/8qifnD
+	 GBnd/hLgEV9lgMKphs8dhWZNnapSUMg05t/bbwtbJQNyZzaUxWy9ZGBT3Bur7OBrKF
+	 2OyvZzGI48JyQ==
+Message-ID: <0098502f-8598-4d8e-a6bc-35441362c87e@kernel.org>
+Date: Sun, 13 Dec 2026 15:10:09 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,189 +51,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/5] ARM: apple: Add S5L8940X (A5) SoC and driver support
+To: shashwath.manjunath@gmail.com, krzk+dt@kernel.org, conor+dt@kernel.org,
+ robh@kernel.org
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+References: <20261211-b4-n94ap-dts-v1-0-01c7eb3459b1@gmail.com>
+ <20261211-b4-n94ap-dts-v1-4-01c7eb3459b1@gmail.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261211-b4-n94ap-dts-v1-4-01c7eb3459b1@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-Add test_shmemzc_05.sh on the loop target with --shmem_zc, --htlb, and
--g (UBLK_F_NEED_GET_DATA). Run fio CRC32C verification first from the
-registered hugetlbfs buffer (zero-copy path) and then from anonymous
-memory (fallback copy path using the FETCH_REQ / COMMIT_AND_FETCH_REQ
-buffer), and verify that UBLK_F_NEED_GET_DATA is cleared in the
-negotiated device flags.
+On 12/12/2026 07:53, Shashwath via B4 Relay wrote:
+> From: Shashwath <shashwath.manjunath@gmail.com>
+> 
+> Signed-off-by: Shashwath <shashwath.manjunath@gmail.com>
 
-Assisted-by: Gemini:gemini-4-neon
-Signed-off-by: Peter Graham <petegeeg@gmail.com>
----
-v2: new patch per Ming's review, covering loop target with --shmem_zc
---htlb -g and fio verify for both zero-copy and fallback writes.
 
- tools/testing/selftests/ublk/Makefile         |   1 +
- .../testing/selftests/ublk/test_shmemzc_05.sh | 145 ++++++++++++++++++
- 2 files changed, 146 insertions(+)
- create mode 100755 tools/testing/selftests/ublk/test_shmemzc_05.sh
+...
 
-diff --git a/tools/testing/selftests/ublk/Makefile b/tools/testing/selftests/ublk/Makefile
-index 2021ef6431..730dcc0fb4 100644
---- a/tools/testing/selftests/ublk/Makefile
-+++ b/tools/testing/selftests/ublk/Makefile
-@@ -64,6 +64,7 @@ TEST_PROGS += test_shmemzc_01.sh
- TEST_PROGS += test_shmemzc_02.sh
- TEST_PROGS += test_shmemzc_03.sh
- TEST_PROGS += test_shmemzc_04.sh
-+TEST_PROGS += test_shmemzc_05.sh
- 
- TEST_PROGS += test_stress_01.sh
- TEST_PROGS += test_stress_02.sh
-diff --git a/tools/testing/selftests/ublk/test_shmemzc_05.sh b/tools/testing/selftests/ublk/test_shmemzc_05.sh
-new file mode 100755
-index 0000000000..3ff4edc1fd
---- /dev/null
-+++ b/tools/testing/selftests/ublk/test_shmemzc_05.sh
-@@ -0,0 +1,145 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Test: shmem_zc with -g (UBLK_F_NEED_GET_DATA) on loop target
-+#
-+# UBLK_F_NEED_GET_DATA is cleared when UBLK_F_SHMEM_ZC is set, so
-+# zero-copy writes from the registered hugetlbfs buffer keep iod->addr
-+# intact and non-matching writes fall back to the buffer passed by
-+# FETCH_REQ / COMMIT_AND_FETCH_REQ.
-+
-+. "$(cd "$(dirname "$0")" && pwd)"/test_common.sh
-+
-+ERR_CODE=0
-+HTLB_MNT=
-+OLD_NR_HP=
-+
-+_cleanup_htlb() {
-+	if [ -n "$HTLB_MNT" ]; then
-+		rm -f "$HTLB_MNT"/ublk_buf
-+		umount "$HTLB_MNT"
-+		rmdir "$HTLB_MNT"
-+		HTLB_MNT=
-+	fi
-+	if [ -n "$OLD_NR_HP" ]; then
-+		echo "$OLD_NR_HP" > /proc/sys/vm/nr_hugepages
-+		OLD_NR_HP=
-+	fi
-+}
-+
-+_exit_cleanup() {
-+	local devs=()
-+	local dev_id
-+
-+	[ -f "${UBLK_TEST_DIR}/.ublk_devs" ] &&
-+		mapfile -t devs < "${UBLK_TEST_DIR}/.ublk_devs"
-+	for dev_id in "${devs[@]}"; do
-+		_ublk_del_dev "$dev_id"
-+	done
-+	rm -f "${UBLK_TEST_DIR}/.ublk_devs"
-+	_cleanup_htlb
-+	_remove_files
-+	[ -n "${UBLK_TEST_DIR:-}" ] && [ -d "${UBLK_TEST_DIR}" ] &&
-+		rmdir "${UBLK_TEST_DIR}" 2>/dev/null || true
-+}
-+
-+_prep_test "shmem_zc" "loop target shmem zero-copy with -g test"
-+
-+trap _exit_cleanup EXIT
-+trap 'exit 1' INT TERM
-+
-+if ! _have_program fio; then
-+	echo "SKIP: fio not available"
-+	_cleanup_test
-+	_show_result "$TID" "$UBLK_SKIP_CODE"
-+fi
-+
-+if ! _have_feature "SHMEM_ZC"; then
-+	echo "SKIP: SHMEM_ZC not supported"
-+	_cleanup_test
-+	_show_result "$TID" "$UBLK_SKIP_CODE"
-+fi
-+
-+if ! grep -q hugetlbfs /proc/filesystems; then
-+	echo "SKIP: hugetlbfs not supported"
-+	_cleanup_test
-+	_show_result "$TID" "$UBLK_SKIP_CODE"
-+fi
-+
-+HP_SIZE=$(awk '/^Hugepagesize:/ { print $2 * 1024 }' /proc/meminfo)
-+if [ -z "$HP_SIZE" ] || [ "$HP_SIZE" -lt 8192 ] ||
-+   [ "$HP_SIZE" -gt $((64 << 20)) ]; then
-+	echo "SKIP: unsupported hugepage size"
-+	_cleanup_test
-+	_show_result "$TID" "$UBLK_SKIP_CODE"
-+fi
-+
-+HTLB_SIZE=$((HP_SIZE < (4 << 20) ? 4 << 20 : HP_SIZE))
-+NR_NEED=$((HTLB_SIZE / HP_SIZE + 2))
-+
-+OLD_NR_HP=$(cat /proc/sys/vm/nr_hugepages)
-+echo $((OLD_NR_HP + NR_NEED)) > /proc/sys/vm/nr_hugepages
-+NR_HP=$(cat /proc/sys/vm/nr_hugepages)
-+if [ "$NR_HP" -lt $((OLD_NR_HP + HTLB_SIZE / HP_SIZE)) ]; then
-+	echo "SKIP: cannot allocate hugepages"
-+	_cleanup_htlb
-+	_cleanup_test
-+	_show_result "$TID" "$UBLK_SKIP_CODE"
-+fi
-+
-+HTLB_MNT=$(mktemp -d "${UBLK_TEST_DIR}/htlb_mnt_XXXXXX")
-+if ! mount -t hugetlbfs none "$HTLB_MNT"; then
-+	echo "SKIP: cannot mount hugetlbfs"
-+	rmdir "$HTLB_MNT"
-+	HTLB_MNT=
-+	_cleanup_htlb
-+	_cleanup_test
-+	_show_result "$TID" "$UBLK_SKIP_CODE"
-+fi
-+
-+HTLB_FILE="$HTLB_MNT/ublk_buf"
-+if ! fallocate -l "$HTLB_SIZE" "$HTLB_FILE"; then
-+	echo "SKIP: cannot allocate hugetlbfs buffer"
-+	_cleanup_htlb
-+	_cleanup_test
-+	_show_result "$TID" "$UBLK_SKIP_CODE"
-+fi
-+
-+_create_backfile 0 16M
-+BACKFILE="${UBLK_BACKFILES[0]}"
-+
-+dev_id=$(_add_ublk_dev -t loop --shmem_zc --htlb "$HTLB_FILE" -g "$BACKFILE")
-+_check_add_dev "$TID" $?
-+
-+# Zero-copy writes and reads using the registered hugetlbfs buffer
-+_run_fio_verify_io --filename=/dev/ublkb"${dev_id}" \
-+	--size=16M \
-+	--mem=mmaphuge:"$HTLB_FILE" \
-+	--hugepage-size="$HP_SIZE"
-+ERR_CODE=$?
-+
-+# Non-matching anonymous buffers fall back to the FETCH_REQ copy buffer
-+if [ "$ERR_CODE" -eq 0 ]; then
-+	_run_fio_verify_io --filename=/dev/ublkb"${dev_id}" \
-+		--size=16M
-+	ERR_CODE=$?
-+fi
-+
-+# Verify UBLK_F_NEED_GET_DATA (0x4) was cleared during ADD_DEV
-+if [ "$ERR_CODE" -eq 0 ]; then
-+	flags=$("${UBLK_PROG}" list -n "${dev_id}" | awk '/flags 0x/ {
-+		for (i = 1; i <= NF; i++)
-+			if ($i == "flags") { print $(i + 1); exit }
-+	}')
-+	if [ -z "$flags" ] || [ $((flags & 4)) -ne 0 ]; then
-+		echo "UBLK_F_NEED_GET_DATA not cleared (flags=$flags)"
-+		ERR_CODE=255
-+	fi
-+fi
-+
-+# Delete device first so daemon releases the htlb mmap
-+_ublk_del_dev "${dev_id}"
-+_cleanup_htlb
-+
-+_cleanup_test
-+
-+_show_result "$TID" "$ERR_CODE"
--- 
-2.53.0
+>  init/main.c                                        |   93 +-
+>  kernel/fork.c                                      |   24 +
+>  net/bluetooth/hci_event.c                          |   10 +-
+>  sound/soc/apple/Kconfig                            |   14 +
+>  sound/soc/apple/Makefile                           |    3 +
+>  sound/soc/apple/s5l-audio.c                        | 1046 ++++++++
+>  sound/soc/codecs/Kconfig                           |   17 +
+>  sound/soc/codecs/Makefile                          |    4 +
+>  sound/soc/codecs/cs35l19.c                         |  408 ++++
+>  sound/soc/codecs/cs42l63-seq.h                     |  394 +++
+>  sound/soc/codecs/cs42l63.c                         | 1220 ++++++++++
+
+Sorry, what?
+
+Best regards,
+Krzysztof
