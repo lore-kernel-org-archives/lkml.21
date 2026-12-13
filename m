@@ -1,56 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797182108;
-	b=jHAiZSi5tSjxtQX5HsV6WTPwk69vbdtUD9Dl1rmI0vRehJiEEWO8ddiBXLhtvueXdH5L
-	 gQrkjiC7MA2768shPoJc8EdOEljD9f40l2JdTqwWD6GCKl8zVyD4WiL1w9aXvxHdoQ3PN
-	 8a7rP3MUI1rwzV+8en3fG7D7USgTWEMeCuEQxcR9J+rHdgk4RpOhcv3r1R1Y/YrUuhQsP
-	 d2MFHV6JMC+EDetDzZL82/0+bASPFGl/RTj345J5hbciLF6nGvPB6aAk/KbLSFAYR1qf5
-	 0cH343plbDtWrZSpwcLQADkVd6n3O3OPMD4jw+3PBdOANdlDsSFIG13gI/BzyGpQddQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182108;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=YGPqCZ5kA6sLM4oyhJVIER/VGpJg6MX4owL8vxxq7hI=;
-	b=rvDonrdbIXAX0AeZUSQUXjMdBVAzczjrFxfYIdpjOP5a1YcBL8uH9na077Tb+CmlSomE
-	 rL93ySfhswt5FsdVYu10aE/7LrOQkGhDElC5F3bWrYrhELrGYMQQ22eaYFubjr23+0vgY
-	 FHzWYj1Thtt1h9w7Akl6y0hQwkHUHcoyvYv0QcuIxDY8puH8bxI0q+ZLuqdqf3P8ZLFFN
-	 X2l+H32k2+WZW1odv3EOMpWswzDckvXSRkfF7IcekUJg+Z10eaUPjEocJU5GcyiitMuaS
-	 lDhU/ODAz+/ZAr5urtJNQCb7lP+Cw8Ort2qG22NDY7jRxrV7Kd6eSW//EM2ws51e+jQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Dtgwlr+Q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797182125;
+	b=hFAHWvtqm0oGMq9133Fzd0oqkC0+4RNBSv/6L+3VahRRVvOaYbhOm5u+lsgMpW2Hqbv/
+	 FLx/NQxAMVIjhQPgIPCjLPN11NCg3gtFkUepS1yT7eGCTQdxRqGyF5/916BNW49HaqZhV
+	 7b/b6PA2ePjfMY3FUYcGtCkygYm3/yohMBH2S62X6yvrbaUdoQTEsqBYR7UzKaUl91aOY
+	 iBPAeFoYy7nhz+7I088nQJM8vAuafGhu5GQJcm7GoCvu53AZ1RkjzywlCC8nn0Oz8tGhB
+	 SfPyVjiT+Q5hAnpqAYixOHcHJCMno7UNmfGhT9ugGsa+XlZ+1Ilfa8CjaC4Ug7BOwYQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182125;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=Uq3sRQcNQ8vLZtGnYQh9qK3EdyzU9AYB9McheUGGGI4=;
+	b=xYpIz/ZsJvaIta/8nHJKi7MTLPUOUxY6WQbe+/fytjhNbeNr3/ASoRvJQWHeqU5BtKvb
+	 H4AjLl1W1m/qv7cGEGDy1+T9ZMrrqxCmb5jbdX/Ou/oz1K7fByM8MsEIBxSgZeHlb+bke
+	 Vfzz+0pwTieoRTryTlTVZOdrz1y7GhcL/c+/+T8GIY0JmL2poo4m0u3uY7phjMkgFaM/X
+	 iilzgFnlDwDExjW2GOx/YBTvblQOwfH9l4ZoLXrYXUJWPRlpmkaaJfUTGHuFhAkBb61Mu
+	 kqmfSzZJSeEzYTxMYI9PPENjozaVIE0dfNMXHK9tkZ5G5FzIPjCWtLo5rjUmRShj21g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bkpn1vn2;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34AA7606A31D;
-	Sun, 13 Dec 2026 17:15:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34AA7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A97606A329;
+	Sun, 13 Dec 2026 17:15:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3A97606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Dtgwlr+Q
-ARC-Seal: i=1; a=rsa-sha256; t=1797182023; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=G5hliFe6V0+DJL6waCDgB2s9uam5l8uJQHd/0j6Kh0+p8qK3aAYMczq2i/YO0bUOk9r+IZkZcujHBBz3Kb53+u4/gGA57nmEkkaolL7H1Dloz8tPjBnI0gfIaYDmTNv3sG6hvCTs8LOmYYaRtAj+pECUt6GToOUgdvCD8TcCfyk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797182023; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=YGPqCZ5kA6sLM4oyhJVIER/VGpJg6MX4owL8vxxq7hI=; 
-	b=Q2CLwxCG6Bgg8Jm0NC1+QKSEaed99CT53mqtlmgIYwNod4PfcykBgGQHvtZspaKqdjcluPgxFeTS3W2cIeUbGUoUQ9MGRP1VGs2sYABwRA3a0FK3gFnQ5pAytNWRn/miMBgQscFNPXsIAF8aeqLmljD/DYF2O9Fv+e3aYofonWY=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=Dtgwlr+QNA8XEdpqyNezpvxmtDxuaJzorKi/IgvpOHn5zIPgkBAGJ8O39ItZEFthRd/Kwk9MnEnadA9YqTiZ5ysVKPacXwyUB7RAAjQ4Z9F86H+txy4G8owsAYSy85iBIMAePZw6iLqucc3oPAigkEe8bORQ0Onoi6QKcJT9ooUpEcn7Z9nAY2x1wGe6s+CpvI7SS1pR7ZPEV4zk41lfHmxF1sBJK+guccOPJ39zN0roYvfPIbhvKT2FPLFDcNqxjBeSN3TggO9ExqY53ajwhu+7LQQjkmXA7Zxvm8Yhnw4De3/ntJFy1yBOE3BnVS0R7odbxV9JQQ3kh7ivPl6IWA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=YGPqCZ5kA6sLM4oyhJVIER/VGpJg6MX4owL8vxxq7hI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797182022113291.10437320981373;
-	Sun, 13 Dec 2026 09:13:42 -0800 (PST)
-From: Rong Zhang <i@rong.moe>
-Date: Mon, 14 Dec 2026 01:12:53 +0800
-Subject: [PATCH 3/6] platform/x86: lenovo-wmi-other: Return -EIO on invalid
- fan RPM
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bkpn1vn2
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70bc546a7;
+	Mon, 14 Dec 2026 01:15:18 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Scott Branden <scott.branden@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	kernel test robot <lkp@intel.com>
+Subject: [PATCH v2] misc: bcm-vk: create tty workqueue before requesting its IRQ
+Date: Mon, 14 Dec 2026 01:15:17 +0800
+Message-ID: <20261213171517.1607614-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,72 +57,249 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-lwmi-fan-pwm-v1-3-b4d6d62811bd@rong.moe>
-References: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
-In-Reply-To: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
-To: Mark Pearson <mpearson-lenovo@squebb.ca>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, 
- Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Armin Wolf <W_Armin@gmx.de>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>, 
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-doc@vger.kernel.org, Gabriele <rocchiagabriele@proton.me>, 
- Rong Zhang <i@rong.moe>
-X-Mailer: b4 0.17-dev-ce4c1
-X-ZohoMailClient: External
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa27066d86203a1kunm8b963c1a16362f
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSx0ZVhgZQx5JSE5KT0pIHVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=bkpn1vn24Afjp+ff9dThwqZvZNzj15fWjOBYKI1hE7MgL6YlWqo1t+AG323EyboJkb2Ug/BqhyXtqF3zeaZslNKJezf2iBVlm2crr9Ad4nHFgW5u+drVmEdh31taLnl/sFEp9laRhq3sSgmmy+6FwTfWTYfPjv0WK+S5crnn4cE=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=Uq3sRQcNQ8vLZtGnYQh9qK3EdyzU9AYB9McheUGGGI4=;
+	h=date:mime-version:subject:message-id:from;
 
-From: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+bcm_vk_probe() requests up to six MSI-X vectors with IRQF_SHARED up
+front; the loop that arms bcm_vk_tty_irqhandler is at
+drivers/misc/bcm-vk/bcm_vk_dev.c:1386-1393 (master b3b75d4f18c4; the
+file is identical to 292ac9b693fa). vk->tty_wq_thread, the workqueue
+that handler feeds, is only created by bcm_vk_tty_init(), called at
+bcm_vk_dev.c:1448, which runs INIT_WORK() and
+create_singlethread_workqueue() at
+drivers/misc/bcm-vk/bcm_vk_tty.c:279-280.  The handler itself
+(bcm_vk_tty.c:52) calls queue_work(vk->tty_wq_thread, ...) with no guard
+(:56) -- unlike the msgq and notification handlers, it does not check
+bcm_vk_drv_access_ok() first.  misc_register() at bcm_vk_dev.c:1413
+additionally publishes /dev/bcm-vk.N before INIT_WORK() (:1419),
+create_singlethread_workqueue() (:1422) and bcm_vk_msg_init() (:1429),
+so an open() can reach bcm_vk_open()
+(drivers/misc/bcm-vk/bcm_vk_msg.c:974) and the spin_lock(&vk->ctx_lock)
+in bcm_vk_get_ctx() (:218) while that lock and the pid hash lists are
+still zeroed; they are only initialized in bcm_vk_data_init()
+(bcm_vk_msg.c:941-953), reached from bcm_vk_msg_init().
 
-Some Lenovo firmware returns U32_MAX (0xffffffff) from GetFeatureValue()
-to signal an unavailable or invalid fan RPM reading. Meanwhile,
-most EC firmware uses 1-byte fields to represent (RPM / LWMI_FAN_DIV),
-and any value larger than (0xff * LWMI_FAN_DIV) is technically
-impossible (no cooling fan can spin that fast anyway).
+Once devm_request_irq() has returned, the tty vector is enabled and an
+interrupt from the card runs bcm_vk_tty_irqhandler() with
+vk->tty_wq_thread == NULL; vk comes from a zeroed allocation
+(bcm_vk_dev.c:1292).  queue_work() ends in __queue_work()
+(kernel/workqueue.c:2416 on master), whose first use of wq reads
+wq->flags (:2428) -- a read through the NULL workqueue pointer.
 
-Currently lwmi_om_fan_get_set() passes that value straight through, so
-fanX_input reports nonsense RPM instead of failing.
+Trace from a v7.3 KASAN test kernel with an unmodified bcm_vk module.
+The probe thread was held for 1.5 s right after misc_register() by a
+kretprobe test module -- in this driver misc_register() sits between the
+tty IRQ request and bcm_vk_tty_init() -- and a test stub kernel thread
+injected the tty MSI-X interrupt every 20 ms during the hold:
 
-Reject any value larger than LWMI_FAN_RPM_MAX by returning -EIO from
-lwmi_om_fan_get_set().
+ BUG: KASAN: null-ptr-deref in __queue_work+0x96/0x970
+ Read of size 4 at addr 00000000000001c0 by task bcmvk_stub_fire/98
+ CPU: 1 UID: 0 PID: 98 Comm: bcmvk_stub_fire Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+ Call Trace:
+  <IRQ>
+  __queue_work+0x96/0x970
+  queue_work_on+0x7c/0x80
+  bcm_vk_tty_irqhandler+0x31/0x40 [bcm_vk]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  handle_edge_irq+0x1a1/0x360
+  handle_irq_desc+0x60/0x80
+  irq_work_single+0x94/0x110
+  irq_work_run_list+0x46/0x60
+  irq_work_run+0x18/0x30
+  sysvec_irq_work+0x6b/0x80
+  </IRQ>
+ BUG: kernel NULL pointer dereference, address: 00000000000001c0
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 
-Signed-off-by: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
-Co-developed-by: Rong Zhang <i@rong.moe>
-Signed-off-by: Rong Zhang <i@rong.moe>
+0x1c0 is the offset of the flags member of struct workqueue_struct in
+the test kernel.  The fault is taken in hardirq context and the kernel
+panics ("Fatal exception in interrupt"); on a kernel without KASAN the
+same read faults directly.
+
+Request the MSI-X vectors after bcm_vk_tty_init() and the message queue
+init, and register the misc device last, so that an interrupt or an
+open() never reaches state that is not set up yet.  The error paths
+follow the moves: a failed devm_request_irq() or a failed
+misc_register() unwinds through bcm_vk_tty_exit(), the panic notifier,
+the workqueue, the name and the ida and then reaches the IRQ loop, which
+frees exactly the vectors requested so far and, after the handlers are
+stopped, cancels the pending tty work and destroys the workqueue that
+bcm_vk_tty_init() created; a failed bcm_vk_trigger_autoload() now
+deregisters the misc device first; and a failed
+create_singlethread_workqueue() jumps straight to err_kfree_name,
+because at that point nothing has been registered.
+
+Fixes: 91ca10d6fa07 ("misc: bcm-vk: add ttyVK support")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261213232407.xnawpc78-lkp@intel.com/
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Changes in v1:
-- Picked from https://msgid.link/20261212-fix-lenovo-wmi-other-ro-fans-v2-1-99106e414897@gmail.com
-- Reject any value larger than (0xff * 100) instead of only the ones
-  equal to 0xffffffff
-- Massage commit message
-- Drop my Reviewed-by tag in favor of Co-developed-by
+Changes in v2:
+- Guard the tty workqueue cleanup with CONFIG_BCM_VK_TTY, fixing the
+  kernel test robot build error when tty support is disabled.
 
-Changes in original v2:
-- Split the U32_MAX -> -EIO check into a separate preceding patch and
-  label it with LWMI_FAN_RPM_INVALID (Rong Zhang)
-- Pick up Reviewed-by from Rong Zhang
----
- drivers/platform/x86/lenovo/wmi-other.c | 2 ++
- 1 file changed, 2 insertions(+)
+Tested with CONFIG_BCM_VK=m and CONFIG_BCM_VK_TTY=y/n; both default and
+W=1 builds pass.  The only W=1 warning is the pre-existing _ttyVK
+format-truncation warning.
+ drivers/misc/bcm-vk/bcm_vk_dev.c | 85 +++++++++++++++++---------------
+ 1 file changed, 45 insertions(+), 40 deletions(-)
 
-diff --git a/drivers/platform/x86/lenovo/wmi-other.c b/drivers/platform/x86/lenovo/wmi-other.c
-index 87f314bf42f3..ff8f2a7b6419 100644
---- a/drivers/platform/x86/lenovo/wmi-other.c
-+++ b/drivers/platform/x86/lenovo/wmi-other.c
-@@ -283,6 +283,8 @@ static int lwmi_om_fan_get_set(struct lwmi_om_priv *priv, int channel, u32 *val,
- 		return err;
- 
- 	if (!set) {
-+		if (retval > LWMI_FAN_RPM_MAX)
-+			return -EIO;
- 		*val = retval;
- 		return 0;
+diff --git a/drivers/misc/bcm-vk/bcm_vk_dev.c b/drivers/misc/bcm-vk/bcm_vk_dev.c
+index 88ee3a417616..66aa1b558551 100644
+--- a/drivers/misc/bcm-vk/bcm_vk_dev.c
++++ b/drivers/misc/bcm-vk/bcm_vk_dev.c
+@@ -1364,34 +1364,6 @@ static int bcm_vk_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 		}
  	}
-
+ 
+-	for (vk->num_irqs = 0;
+-	     vk->num_irqs < VK_MSIX_MSGQ_MAX;
+-	     vk->num_irqs++) {
+-		err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
+-				       bcm_vk_msgq_irqhandler,
+-				       IRQF_SHARED, DRV_MODULE_NAME, vk);
+-		if (err)
+-			goto err_irq;
+-	}
+-	/* one irq for notification from VK */
+-	err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
+-			       bcm_vk_notf_irqhandler,
+-			       IRQF_SHARED, DRV_MODULE_NAME, vk);
+-	if (err)
+-		goto err_irq;
+-	vk->num_irqs++;
+-
+-	for (i = 0;
+-	     (i < VK_MSIX_TTY_MAX) && (vk->num_irqs < irq);
+-	     i++, vk->num_irqs++) {
+-		err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
+-				       bcm_vk_tty_irqhandler,
+-				       IRQF_SHARED, DRV_MODULE_NAME, vk);
+-		if (err)
+-			goto err_irq;
+-		bcm_vk_tty_set_irq_enabled(vk, i);
+-	}
+-
+ 	id = ida_alloc(&bcm_vk_ida, GFP_KERNEL);
+ 	if (id < 0) {
+ 		err = id;
+@@ -1408,13 +1380,7 @@ static int bcm_vk_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 		err = -ENOMEM;
+ 		goto err_ida_remove;
+ 	}
+-	misc_device->fops = &bcm_vk_fops,
+-
+-	err = misc_register(misc_device);
+-	if (err) {
+-		dev_err(dev, "failed to register device\n");
+-		goto err_kfree_name;
+-	}
++	misc_device->fops = &bcm_vk_fops;
+ 
+ 	INIT_WORK(&vk->wq_work, bcm_vk_wq_handler);
+ 
+@@ -1423,7 +1389,7 @@ static int bcm_vk_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	if (!vk->wq_thread) {
+ 		dev_err(dev, "Fail to create workqueue thread\n");
+ 		err = -ENOMEM;
+-		goto err_misc_deregister;
++		goto err_kfree_name;
+ 	}
+ 
+ 	err = bcm_vk_msg_init(vk);
+@@ -1449,6 +1415,40 @@ static int bcm_vk_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	if (err)
+ 		goto err_unregister_panic_notifier;
+ 
++	for (vk->num_irqs = 0;
++	     vk->num_irqs < VK_MSIX_MSGQ_MAX;
++	     vk->num_irqs++) {
++		err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
++				       bcm_vk_msgq_irqhandler,
++				       IRQF_SHARED, DRV_MODULE_NAME, vk);
++		if (err)
++			goto err_bcm_vk_tty_exit;
++	}
++	/* one irq for notification from VK */
++	err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
++			       bcm_vk_notf_irqhandler,
++			       IRQF_SHARED, DRV_MODULE_NAME, vk);
++	if (err)
++		goto err_bcm_vk_tty_exit;
++	vk->num_irqs++;
++
++	for (i = 0;
++	     (i < VK_MSIX_TTY_MAX) && (vk->num_irqs < irq);
++	     i++, vk->num_irqs++) {
++		err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
++				       bcm_vk_tty_irqhandler,
++				       IRQF_SHARED, DRV_MODULE_NAME, vk);
++		if (err)
++			goto err_bcm_vk_tty_exit;
++		bcm_vk_tty_set_irq_enabled(vk, i);
++	}
++
++	err = misc_register(misc_device);
++	if (err) {
++		dev_err(dev, "failed to register device\n");
++		goto err_bcm_vk_tty_exit;
++	}
++
+ 	/*
+ 	 * lets trigger an auto download.  We don't want to do it serially here
+ 	 * because at probing time, it is not supposed to block for a long time.
+@@ -1458,7 +1458,7 @@ static int bcm_vk_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 		if ((boot_status & BOOT_STATE_MASK) == BROM_RUNNING) {
+ 			err = bcm_vk_trigger_autoload(vk);
+ 			if (err)
+-				goto err_bcm_vk_tty_exit;
++				goto err_misc_deregister;
+ 		} else {
+ 			dev_err(dev,
+ 				"Auto-load skipped - BROM not in proper state (0x%x)\n",
+@@ -1473,6 +1473,9 @@ static int bcm_vk_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 
+ 	return 0;
+ 
++err_misc_deregister:
++	misc_deregister(misc_device);
++
+ err_bcm_vk_tty_exit:
+ 	bcm_vk_tty_exit(vk);
+ 
+@@ -1483,9 +1486,6 @@ static int bcm_vk_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ err_destroy_workqueue:
+ 	destroy_workqueue(vk->wq_thread);
+ 
+-err_misc_deregister:
+-	misc_deregister(misc_device);
+-
+ err_kfree_name:
+ 	kfree(misc_device->name);
+ 	misc_device->name = NULL;
+@@ -1497,6 +1497,11 @@ static int bcm_vk_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	for (i = 0; i < vk->num_irqs; i++)
+ 		devm_free_irq(dev, pci_irq_vector(pdev, i), vk);
+ 
++#ifdef CONFIG_BCM_VK_TTY
++	if (vk->tty_wq_thread)
++		bcm_vk_tty_wq_exit(vk);
++#endif
++
+ 	pci_disable_msix(pdev);
+ 	pci_disable_msi(pdev);
+ 
 -- 
-2.55.0
+2.43.0
 
