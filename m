@@ -1,62 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797193010;
-	b=rJ6poVIfa9N7pin5hK461QwFIyJdv4sY9WvKZKMVGA4VODUGWGl4Zny9E7HGc2NYt56Y
-	 WWcXMxfCVi8V6cF3Lkk48yKaC1BXL/9QI0Qi8OeWkyx5RtwRhMAf2wPjdr6t6JvV5xUjV
-	 XeyT0JWREHnFIwFCf8CtYN8ifwTob5cfOknrnsMEjzsGHrslYzALst0W+4jfSWSpWX7fa
-	 lZD0EqIQZh20RfwUgfiKUnIjzkJFDgUJBBu4+lFWv/nRGilPBvVhFIcgiKKB+Eg/0AZPN
-	 MOOF9BdvtEk6moa/xZPuMZgVzZe7bc0nWWDaLWpag7xvQT+cg0EguQwQNe9aIb8S4mg==
+	t=1797193014;
+	b=Yth8JKXqD4+1dQbuA32hgaJNipoEtTcEIrYBYa18m7X1dFIUzmx6lAjH27dFa78qAs9X
+	 YLprXqwxmVb2EtrbXAU7YcYwjAS/FVrn7cEiIkjygm24sL4ECcap4vrUbAA2udm0uNPv3
+	 D8fZd7ozc/01pdFrX8ts4XpXnMbIUtlnxFe670aABh7CFbSOVuBzWIeSpp7U58lJr/h27
+	 NcSa82Lm7V7BNvWR8L762GBcF2Zy9iKIDkIfnsG6WNnNgEt3LvZMxwoIoa0eMwgo+gdYr
+	 l5m+6hxFUBYyjv0T6/cFQiNrhugilfURg+shk6oMl2fpXVxRVbURQEAUghfhrgD8cbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797193010;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797193014;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=G2HfT8oXxTFq9hOFOrNOq8FXRUs1qoXYmV0gFmvzXOg=;
-	b=ojeuG75m7cp76KdrmE+td77O8MHlVlLThmD+hvKytD+mjkYhmoxkURKUp9jb02tzo8tm
-	 PqjGoc5xGRX4hSzCET2lyY6pKgemax3HS1aQCVz8zojeeVSVuxbr5/64WBZZgaMPYQIEo
-	 1yOedtKgLW16JWmVofllP7odn7CvgM4sfh+hQdKU4HIO5yL7H1lp/c5khYBwxbaPWp+In
-	 NFjJWQUv9qmT4rn3PCBjnD+tyNXA73iQ6h/21jRqDLK2kUwPyTGybtzKn/OpxSKIGDwVg
-	 911j6KYSpipfh3CNRWa1cGNT/c2gZXi01KK17j1dGhLj2CtTpLRQLK1GlPtZGDovkLQ==
+	bh=EbW2BGnnPHDFw5RHryi8dSolUt4032hRzsKfqgvtwCI=;
+	b=skrdjTWDGp9pm3shbWwDG25W7IedikMieUn3nbocdILsvl7BU/0/yp0dGzYIuBQr9pSm
+	 LjZbTeoZniBwVorrmeeP532rv2Pnt0VJI/Ov9sLwPJwqfV6cl34xkzW7r3cJBOabglL9E
+	 docBgR31UEVEXldRmS4o5wBi/AitRR34w8ZnQ5SwXVmbQUZ2Y4CctHrjuAGa0mzvH6155
+	 yDXOB91Zn5DZL11UDYp66V3SJSiA13wWoyfnMzTF9YPgwhyIxmrYBfpgMKQgzX0QRFilI
+	 yph9SiWjlToWs5ZTnUQVS2ycKKcGSazTWaN1MyUJJ7J3YJQMtPxqBBW+3A43WFwWeJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLxh0cn7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OOJ+Lxj8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5F07606A31D;
-	Sun, 13 Dec 2026 20:16:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E31E3606A31D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 20:16:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLxh0cn7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B4271F01562;
-	Sun, 13 Dec 2026 20:16:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OOJ+Lxj8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD9811F00936;
+	Sun, 13 Dec 2026 20:16:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797193010;
-	bh=G2HfT8oXxTFq9hOFOrNOq8FXRUs1qoXYmV0gFmvzXOg=;
+	s=k20260515; t=1797193013;
+	bh=EbW2BGnnPHDFw5RHryi8dSolUt4032hRzsKfqgvtwCI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fLxh0cn7dstqMNG1L1BDdHxeub15GvCe74hmcZX/ZLEpt5Ln8EX2X34Buq1icTwc5
-	 0j4Ag+HHmLRECLHSpKUak07ZbQCPFt11nG/9Vh+xUnMbXNJaEwSFizewTfdMg6/FhO
-	 xdQq3lzFAFaxz0XCkWRW+IBS6o9MUMI+aS5smKFJa960i22em5SLaUyfwNIOSYhUlq
-	 1Y2IZGqyN06Vg261dS3UhcgSM1OcNEvXRp4PcgafGLdcf7fAIszWT3SGbxCRLapJX+
-	 3dpLHTbX7Y29EZySNeDDMbQ6hDJejL69Y2F38YJSBHvZ2KuVLKxxGSz4o163csSu9A
-	 /5/+cxzqkNNTw==
+	b=OOJ+Lxj8nk7r7YDjYPG4U1nk+ETC/1fmXkt5ORl4C8df4sgyXgGa/BSn2iec9YoOg
+	 tZzK9hEOAibJAMnlZZ9ZTp90Vw4ZQl0823lVP2V0P8QRFBGMAfGC0UIh2hdigu6tP0
+	 5tDPhpZgSyHeM4EfNZMkvCfAcz/DVNdvCJqyidWTuKHnuPxiqsY/DqOun9rcJYhv2q
+	 g/f/hZS+FQ9LgyI7qgbL23FxOvKZ0RwLXcQsqbWGxJVyEWhYUHg5eTiayCLOBi7R8W
+	 gEf7OWmjoppNvOboo77GgauF3lt+ZeMzq2iz7np3J66dXouzSmeb17jEQKzmZV/gnZ
+	 bPWU84R5ruq0A==
 From: Will Deacon <will@kernel.org>
-To: catalin.marinas@arm.com,
-	Nilay Vaish <nilayvaish@google.com>
-Cc: mark.rutland@arm.com,
-	kernel-team@android.com,
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Nirjhar Roy <nirjhar.roy@oss.qualcomm.com>
+Cc: kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	david@kernel.org,
-	yang@os.amperecomputing.com,
+	Gavin Shan <gshan@redhat.com>,
+	Linu Cherian <linu.cherian@arm.com>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] arm64: hibernate: save MTE tags for all pages of a hugetlb folio
-Date: Sun, 13 Dec 2026 20:15:43 +0000
-Message-ID: <179717995830.1338142.14885347951125843536.b4-ty@kernel.org>
+	ganapatrao.kulkarni@oss.qualcomm.com,
+	jonathan.cameron@oss.qualcomm.com,
+	trilok.soni@oss.qualcomm.com,
+	ashok.raj@oss.qualcomm.com
+Subject: Re: [PATCH 0/2] arm64: Add Qualcomm Oryon-104 to BBML3 allowlist
+Date: Sun, 13 Dec 2026 20:15:44 +0000
+Message-ID: <179717882111.1323724.13345929717068403775.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261211002150.826553-1-nilayvaish@google.com>
-References: <20261211002150.826553-1-nilayvaish@google.com>
+In-Reply-To: <cover.1796810195.git.nirjhar.roy@oss.qualcomm.com>
+References: <cover.1796810195.git.nirjhar.roy@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,22 +73,25 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Thu, 10 Dec 2026 16:21:50 -0800, Nilay Vaish wrote:
-> hugetlb keeps its MTE state in the folio flags only:
-> folio_set_hugetlb_mte_tagged() sets PG_mte_tagged on the head page and
-> leaves the tail pages alone. swsusp_mte_save_tags() nevertheless lets
-> every page of a tagged hugetlb folio fall through to page_mte_tagged(),
-> which tests the per-page flag. That is false for every tail page, so
-> only the tags of the head page are saved and the tags of the rest of the
-> folio are lost across hibernation. page_mte_tagged() also warns when it
-> is called on a hugetlb page.
+On Wed, 09 Dec 2026 15:30:52 +0530, Nirjhar Roy wrote:
+> Qualcomm Oryon-104 implements BBML3 feature. However, Oryon-104 does not
+> advertise this support through ID_AA64MMFR2_EL1.
+> 
+> This series adds the necessary MIDR definitions for Oryon-104 and adds it
+> to the BBML3 allowlist used in the C1000 data center SoC.
+> 
+> Nirjhar Roy (2):
+>   arm64: cputype: Add Qualcomm Oryon-104 definitions
+>   arm64: cpufeature: add Qualcomm Oryon-104 to BBML3 allowlist
 > 
 > [...]
 
-Applied to arm64 (for-next/mm), thanks!
+Applied to arm64 (for-next/cpufeature), thanks!
 
-[1/1] arm64: hibernate: save MTE tags for all pages of a hugetlb folio
-      https://git.kernel.org/arm64/c/f7f07e6f9999
+[1/2] arm64: cputype: Add Qualcomm Oryon-104 definitions
+      https://git.kernel.org/arm64/c/6f3e066b9058
+[2/2] arm64: cpufeature: add Qualcomm Oryon-104 to BBML3 allowlist
+      https://git.kernel.org/arm64/c/55e408b64cb4
 
 Cheers,
 -- 
