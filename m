@@ -1,59 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797158348;
-	b=LEyCgYJavplPDiABs2YqOjpe1tif5t59OqyUXvGUGmaMNz99rtDQY037tMTOhOnkjKHa
-	 5YCWf12JKuKaA4Qdm5JwzHiqKG94c66U1vcQJHEQE+jGzjaV+2syGFHmpShaGxf1NOBcw
-	 zMFo6I6Cb5+q9uDUlMVrbOSVLf1hvoApsQJV16CUkQqchM3KyY3OiVlCmkZSoFXwMxoQT
-	 GOGtGABpuroTTc/55u+pA4M4yMKmikalbiU4JSe5xsmznePJ9FMewB/oifZCIrG8eRhtf
-	 pVeTLb+3uIaB4mLHiK2YWmXHmF7t5458iKtkHcZldtdxIe+gdF0sJEigmLJeFmsIt2A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797158348;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=tUnuFLlDzoIagzM8PbkY/t4Ocq+b453J43QpoSSDsYo=;
-	b=MBk9FDu2uh91PwUygy5zjHNC90I7A+HxbQdTuF2XCsgbHJ3MwYRTy6MkoKpqxSYaRPPI
-	 Z1xndflbuyk1toxGGCkbax1Y+Czf+AGRyrt7empRT77QgH2liKuYReHky+jeNrZHkNdwm
-	 v/F9kWBDX2fNadRPeDx4/jlsxSB5wIaV3rJTXI6feZfMvNtW06zEMwYFP4JW2aFRzyj8y
-	 1QBWoc1Xd3pfMNUWZ8PArEG1kWDmsOIhl9BTt27NfZoFRy4aOwfTuasB/VSSgXwTVjhsf
-	 9oqxszzjUR5G7MjOglfCtLILfrTKXD7IUmu5e7/JMUFUcN1u578T5uwMybxywBwjrmg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJZ2kljD;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797158490;
+	b=vmkFYqevXwFm2HGAfFH8bAKk7dgljPaRPNoLe+n5jzbDgAZWLcrwQ1hd/z/wPdQHw2hk
+	 kLLxLtEDUB0Ypw84cSn5SppFLVi5U2N4b7JYtP0aNd7HM09dfz+ViU2apcriiU9nG6dqO
+	 czK2Xt6UpFgegxBZx7ASyNVQB65Ocs62FEqnFO29zU5/p0Dybuj7rziY/K/FgbB6DmKYF
+	 bKkeEYSTHoARAVlpASSHbKnYwyRbfS4oDdb+EWriNwf05GvQCnrq/5++26Ctvp0EmNqFL
+	 vvMNsy7nz1VKz+90SWX7YMikTqY+l1SCRuTzFcnExGN1SPBPKlC+/vwBi4jZO6fgDgA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797158490;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=qbQcwkXzOdfPiZ2raSibAmUE+/LZa+iGvLm2VK6yQC4=;
+	b=gIqlWSBJPwmAwM3a0JLlvoVeLw0H0wJt34oybcEj7HZqzRReCfCh0qvn45bUKuBOl3Po
+	 z1kMLrLbj1rm3eldMix6Spj8jGkpbL/bzasoBUBZzzLJ1z4hsVYYLpN6Z6oqKl+s4iZoK
+	 bAGCfRbIMZsagGSutMzsp5TU4ZeOrcR4rkECt6roC5axuqN/Je0Uu9I6XPkA8TLSe3ECe
+	 mfBcV/DxYgKwiOibGDwNgIhG8Ut5Jle2rooYmyFpPVsh0asMdTsjKOCQAYLJG3EPrzch1
+	 N/jLp/tKzCesKYyk7HbVdOm57fAxTyQck6K76VOsVLCOU+2EVF5EJhMTlCOqtiexD1w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XICkh7S0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 534FE606A329;
-	Sun, 13 Dec 2026 10:39:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C91E606A31D;
+	Sun, 13 Dec 2026 10:41:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJZ2kljD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 180991F01562;
-	Sun, 13 Dec 2026 10:39:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XICkh7S0
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797158489;
+	b=06b19fia9Ef2CAKatAYE//KebDxjF7aGD7lg6Z9Vg121jWmZwJMpog4ehWz1cA7bzeKZ
+	 xviif9sOL0Gq44VpOMu6dDuSWPaGoprrvS+lVDEX05AGGNstQBS2usTr5urT5O0maSzl4
+	 eI1Lm8TfufASDxyOb5pywp/svRpEzWSLJNHgpgAPItzUV04AalST+LhOa1d6BIACKnTcS
+	 gp7IlTLBmcJSwMA6oOdjLKChjg7Axe/AsXpEbF6P8Ag0r+WVRaAyRJKZOkYIZg82WI9pA
+	 qcjAOjxJdA4a0A4r77N3B3sabGV47ptcUE2h5ifd58auza/1o1tUcV6LoC4zhcanF8Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797158489;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=qbQcwkXzOdfPiZ2raSibAmUE+/LZa+iGvLm2VK6yQC4=;
+	b=e31lex/gTIkHBg2uDKr5PgGFUjYi+uzuwMFLJTttZboBfmgRPq1RgxaC2bey30CqDXd3
+	 eLcS/GuI5Sc37pK3YeWc5Tgb9cq0BTsbrnYB+h1xDKQLk0NX3kmbCflY2VyPqCr9Q3hIN
+	 LW+impYnQuSbn+Rv0VsRlRvlgDoxnXE+P2885Hg/eJNU2n6C39K/O1fockRuQsahD9Kwb
+	 UE+n+L78Rc53cyWX9R5/fAjANXspAmuX19bjCI9Fy5MFFmR4palIQIFjR5bAwCvMxHRWG
+	 OX3utYLpz3Ds2gAf81WTi5f+eE8F7+rP0AGOfM7KsHOQmSoUqXNsCcch0QcLWmAeGYQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 544331F00936;
+	Sun, 13 Dec 2026 10:41:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797158348;
-	bh=tUnuFLlDzoIagzM8PbkY/t4Ocq+b453J43QpoSSDsYo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gJZ2kljDplZwH4CjVAxijQ29cc1g/G7OAvmFYtahWBMtMZs71n0JGDeXzLwT6VZpz
-	 oTO+i8oeZtcQiMpcjAxmnthkcNcwnPIqVbWuBpO/LQ9K7dRx+Qsh8LJRO4CbZqZKJi
-	 aZCfwYRA9I1WIfHgG7LzRErzx6VihLV4c1NFMp2Pw41oo8bOeuVYByQFOQS6JH7NZT
-	 YLeOTVC7Gov2Q1h0isdy4KlOm3I8csJUYyTqFt7HvVpb7SyCw2/avBxlcfqegeHXYT
-	 8PDXSBcdp4I/ENhO6VOJBdrMDwxumbtf5jCCaaLanmiqL40QiIRIoZKj3vJnMnaadl
-	 S2zalQl+DVR2g==
-From: Mike Rapoport <rppt@kernel.org>
-To: linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	kexec@lists.infradead.org,
-	pratyush@kernel.org,
-	liveupdate@lists.linux.dev,
-	Pasha Tatashin <tatashin@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Subject: Re: [PATCH] MAINTAINERS: update mailing list for live update
-Date: Sun, 13 Dec 2026 12:38:54 +0200
-Message-ID: <179715832015.737179.8439643830619113342.b4-ty@b4>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211042352.276765-1-tatashin@kernel.org>
-References: <20261211042352.276765-1-tatashin@kernel.org>
+	s=k20260515; t=1797158489;
+	bh=qbQcwkXzOdfPiZ2raSibAmUE+/LZa+iGvLm2VK6yQC4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=XICkh7S0+cPGpI2DBd9EGhK4GZIfABcLCM2KmenLZoq2aMcXlO3jB6EYW0oG12zY8
+	 JILzk+79bY3V+JOg6RLZ7WH6MfPZ2tqozdu0acQzmP5LtH7ml88zWNlat2umnfuiJa
+	 qfq5mtbcFqJF9pt8a+1THGcJhtOz6+DHzZCRRlVHRCuf3IBztc+sVYX2fpUDVbEXQr
+	 juZXvaisaa/M8uRUaiQ0iBbCd3v0wJkHb/iiETQqcvteUV3xPCBxAjDxnk3rCEfY10
+	 BLhB46FtdgB1362cxJMCyegZjDV2aUiftpHQ27pzvj/GbkdHCMmbES8IH3wFbPtaNG
+	 XHvP0WaP0jWtg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DAC265343F;
+	Sun, 13 Dec 2026 10:41:28 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Date: Sun, 13 Dec 2026 10:41:28 +0000
+Subject: [PATCH] iio: light: apds9960: Disable runtime PM on probe failure
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,29 +83,95 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-apds9960-v1-1-969115b7febf@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAFd2HmsC/yXMQQ5AMBCF4avIrDXRCsJVxGK0g7FAOoikcXfF8
+ kv+9wIIeSaBJgng6WThdYnQaQJ2wmUkxS4aTGZKbXSucHNS12WmEPPC2cFWDguI+eZp4Ou7arv
+ fcvQz2f3dw30/2KBAbGwAAAA=
+X-Change-ID: 20261213-apds9960-aa35dcfc7da5
+To: jic23@kernel.org
+Cc: sozdayvek@gmail.com, nuno.sa@analog.com, dlechner@baylibre.com, 
+ linux-kernel@vger.kernel.org, andy@kernel.org, linux-iio@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797158487; l=2608;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=YLUqz3GFcFWeBU2EPJpGF8TZJrqlLcQnoPaKggijH5A=;
+ b=N83uBH4UMjW02cRjnRREgwDdPTq0G71B95OA/J6fvLtA1UNn4OfaM8qiXgKOe0QC+3lEepcsH
+ 2min1V43ZNWA3z/2veD8ixhoJXpic7HQ3IOWqMwh23KGk0mGHJhftIl
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
+Reply-To: shyckless@gmail.com
 
-From: Mike Rapoport (Microsoft) <rppt@kernel.org>
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-On Thu, 10 Dec 2026 23:23:51 -0500, Pasha Tatashin wrote:
-> Live Update has a new mailing list at liveupdate@lists.linux.dev.
-> 
-> Replace kexec@lists.infradead.org with liveupdate@lists.linux.dev in the
-> MAINTAINERS entries for KEXEC HANDOVER (KHO), LIVE UPDATE, and PCI LIVE
-> UPDATE.
-> 
-> 
-> [...]
+apds9960_probe() enables runtime PM and takes a usage reference in
+apds9960_power_on(). If a later step fails, for example because there
+is no valid IRQ, the error path only calls pm_runtime_put_autosuspend().
+Runtime PM stays enabled for a device that has no driver.
 
-Applied to liveupdate-7.5 branch of liveupdate/linux.git tree, thanks!
+If the probe is tried again, pm_runtime_set_active() returns -EAGAIN
+because runtime PM is still enabled. The error path then drops a usage
+reference that this probe never took:
 
-[1/1] MAINTAINERS: update mailing list for live update
-      commit: 8ad30ce520950c6fe544a38df7762a007ec5b5dc
+  apds9960 0-0039: no valid irq defined
+  apds9960 0-0039: probe with driver apds9960 failed with error -22
+  apds9960 0-0039: Runtime PM usage count underflow!
+  apds9960 0-0039: probe with driver apds9960 failed with error -11
 
-tree: https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux
-branch: liveupdate-7.5
+Undo the runtime PM setup in the error path and power the chip off, as
+apds9960_remove() does. Return directly if pm_runtime_set_active()
+fails, because there is nothing to undo at that point.
 
---
-Sincerely yours,
-Mike.
+Found with a static analysis tool and checked by hand.
+
+Fixes: aff268cd532e ("iio: light: add APDS9960 ALS + promixity driver")
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+---
+Tested in QEMU with i2c-stub and no IRQ, binding the driver three times.
+Before the patch, the second and third probe fail with -11 as shown
+above. With the patch, every probe fails with -22 and there is no
+underflow message. I don't have the hardware.
+
+Stepan Ionichev sent a devm version of this fix in May [1]. The review
+asked not to mix devm with the goto cleanup, so this patch unwinds by
+hand.
+
+[1] https://lore.kernel.org/linux-iio/abf95e4e9a43c08ce429578ea067155ff5178d73.1780051096.git.sozdayvek@gmail.com/
+---
+ drivers/iio/light/apds9960.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/iio/light/apds9960.c b/drivers/iio/light/apds9960.c
+index f7d8b1b60eb2..c1edfa252e20 100644
+--- a/drivers/iio/light/apds9960.c
++++ b/drivers/iio/light/apds9960.c
+@@ -1088,7 +1088,7 @@ static int apds9960_probe(struct i2c_client *client)
+ 
+ 	ret = pm_runtime_set_active(&client->dev);
+ 	if (ret)
+-		goto error_power_down;
++		return ret;
+ 
+ 	pm_runtime_enable(&client->dev);
+ 	pm_runtime_set_autosuspend_delay(&client->dev, 5000);
+@@ -1126,7 +1126,10 @@ static int apds9960_probe(struct i2c_client *client)
+ 	return 0;
+ 
+ error_power_down:
+-	pm_runtime_put_autosuspend(&client->dev);
++	pm_runtime_disable(&client->dev);
++	pm_runtime_set_suspended(&client->dev);
++	pm_runtime_put_noidle(&client->dev);
++	apds9960_set_powermode(data, 0);
+ 
+ 	return ret;
+ }
+
+
+
 
