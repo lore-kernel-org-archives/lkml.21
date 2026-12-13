@@ -1,72 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797204101;
-	b=MvK4CeslAwLOIC6dIhoFddL+DB15EtuJqOssc3DQ0da+jZyq8UeMQDyAv8Md/zp0WEUe
-	 WfSBV8TvmknxwBp9QBmR8X3JS4qcqNKwXONWu6Qpd+4auOV2ITJngZmhZrDBV5Rr01UrQ
-	 TuOXpQvFO84TBh9SxxD47YW1FEVWEFJvuxoUjWeBBWiTZqj6asdIrx/6MyZoQxQYdCLqc
-	 NtPhQWs957/hpoH89oQLSVANQ1kbsvOEyqJ7aqFDMPf/ohbkbMM9EEJWe9Jovd9s4OEAu
-	 liXjw2vON9/hIvddToXtcfDf8pCwNCUFMOXZRvPHxSX104JXo/mpPSOm7n6EIoO2Dag==
+	t=1797204117;
+	b=p0DSq+tAE1Bm5OjrjoA9AqudV42nVjoax5VhzUsbyFWsOIi6h+OymsDS6jxrj4pwRGyk
+	 3tAgSidcSz0nmtfYw70fm4HmHwLr5Xr3WBUsP6YUOV70OqAreKFpJwNPwDRyX5yXZq2CX
+	 KaWGTt4DJXFi0Du7V2xWRgw2zvARCWGNJhXRC71ODUCMuD2X9WpewVxFygJrVvmy41feg
+	 MdM7MWJs7LtQAihpaK3Han0QfLu/bRzfoCcAS98CwK9qNVn+gYD62W91c9elDYxGNqaR2
+	 XjkxH/1P7MLEZ4fuZkxcgv60GnCBAZEpwWdN4CO3x0SwAHQmAdE/pUXNZvY60dhosSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797204101;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=W/Mwivggm4qipgPW/byPcMgU1GeKVixScuO3VAY5OfY=;
-	b=VyXdqB+NndbcxX10/rMV/moi/7ZvkcRuwY3Z12QnYYrOBl3Nrxrs0ldrfhpnh8XFZ01U
-	 Cipxn0DisjpDnlmPxJEJ46EhXuC3iNXWHnLh8PfdT0Uwiof7eklS4rmszCxPZWLvYAlKU
-	 MyEcG1ag+jg3kJAkfMAeWthSMT3f/mT4oTv2xCGEItKZFJ32tF/EdDpYpMNCdmzT+oWew
-	 wled2wiEe6BMrnmVGCiNRgAol50+hXGAeHs0ApQPpsuVmvN99DV6TX45Be0uGFiXpNfmm
-	 NO2DyYLNGFavfKX6Fe3Buevvb0VYb1WMUylX3tid4ZogJZRYG3pxeCMNDSalC73RcSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797204117;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
+	bh=FjG2U6AWwzoVLojCKPxrZ3tG4Uqq97Jh7gen1AeA4SY=;
+	b=PAZlK8HKFmVeLGK+OSuh7c9L1bBUr2s0f+pHiqKWRfoo5/t1xanaymZ39VmYEXJNMrdf
+	 5dZo9HG6Jo2esOnJLVq4sGP5uOXgB6NAyYcc1V7vEAHBQsQXqi01PRkSleHBxWQ5MIdgI
+	 wwuVhKPv8O3h55HxrLrAipOG+tdghTe5HcgJlwwzW7fZtemndO4NXjBXgffF1zzUVLEhD
+	 9FqM/OQPVyrB/cpN/pEHMv5FxxhdGGaKkP9N3B1UF2ABgxGYJRAb5WLl1Wtsx1MUGrR22
+	 mHcJrfn68HuXPdt3B7xRXUATjkIL9Bm8YbDRALJ6zyboHokXDKSk/ji1GXujP7Nm1lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pBi+jNAu;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Hgj691LM;
+	arc=none smtp.remote-ip=80.241.56.161
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 611D5606A327;
-	Sun, 13 Dec 2026 23:21:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 611D5606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E278606A31D;
+	Sun, 13 Dec 2026 23:21:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E278606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pBi+jNAu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=W/
-	Mwivggm4qipgPW/byPcMgU1GeKVixScuO3VAY5OfY=; b=pBi+jNAuEivdIYOXKa
-	aND0+YA1DjnL/bpt9RbNgqUGhxvPss6qmr5CDDxY5CPu6Qr/z1jWPo6exhuMpY1P
-	bScK9RkmFBg27BXhRYK7zc1eADvkEONPCgl7O2KtXnhyv+/Mi4RrcBxUXc1c54kk
-	D9pC5zCghY6DdTJf/rfFed8oo=
-Received: from localhost (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgCXDkJMKB9rSfcvLw--.49229S2;
-	Mon, 14 Dec 2026 07:20:45 +0800 (CST)
-From: Yong Zhang <zy349931@163.com>
-To: robin.clark@oss.qualcomm.com,
-	lumag@kernel.org,
-	andersson@kernel.org,
-	konradybcio@kernel.org
-Cc: dmitry.baryshkov@oss.qualcomm.com,
-	abhinav.kumar@linux.dev,
-	jesszhan0024@gmail.com,
-	sean@poorly.run,
-	marijn.suijten@somainline.org,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yong Zhang <zy349931@163.com>
-Subject: [PATCH v5 0/2] drm/msm/dsi: reparent the DISPCC link clocks at runtime
-Date: Mon, 14 Dec 2026 07:20:41 +0800
-Message-ID: <20261213232043.9933-1-zy349931@163.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Hgj691LM
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jnfTX6195zKnDD;
+	Mon, 14 Dec 2026 00:21:52 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797204112;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FjG2U6AWwzoVLojCKPxrZ3tG4Uqq97Jh7gen1AeA4SY=;
+	b=Hgj691LM8XVdD6lZe8IenyHu6BxDjZMxbiUagve6aQIz24cx0zGDEvMs25JPyuBJbiDUkA
+	lcPttj/iry0Z7bZ67zsp48xksjc90HE2UtkV2zaXvOe6ePWoqvFnxE9HU0YcT7FcukkZOK
+	uEH6pIq18K6xH4LXRE0fXq+7OoaEQ48DCNd/j5+m4X/QgB+tSX2oidUIQXb4K/qb7YXv3d
+	XVcHzcqqO19CynE6hE/b2u3KGeVArQZo7ugV2uTteLq6v8Ii/83lBwMtqzoiaDt74vO3l5
+	zHWM/F4drMWZKdS+SSfrYnlFJnIzMtDT03cCe6TAT2fayIJtuwh9rb5u1u3SrQ==
+Message-ID: <05e028fa-bdf9-4dcd-826f-65dde16420c4@mailbox.org>
+Date: Sun, 13 Dec 2026 15:22:16 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,49 +62,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgCXDkJMKB9rSfcvLw--.49229S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KFWxCw1rtw4DJF48XFW7XFb_yoW8WF4Upr
-	W3ZFyayrs2kryaqw17Wr4vkwn5Z3WrJFWrCF1kJa4kA3Z8Xa48tF15J3Z2gFyDJF93Xw4Y
-	vFs3Xw1kGF4vvrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zij-e5UUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6Q2-xGsfKE0RJAAA37
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 1/2] dt-bindings: usb: dwc3: Document Renesas R-Car
+ Gen5 DWC3 xHCI USB controller
+To: Geert Uytterhoeven <geert+renesas@glider.be>,
+ Marek Vasut <marek.vasut+renesas@mailbox.org>
+Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Thinh Nguyen <Thinh.Nguyen@synopsys.com>, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ linux-usb@vger.kernel.org
+References: <20261212174244.158893-1-marek.vasut+renesas@mailbox.org>
+ <6bea35a4-280d-4bd9-942c-ef87fb578590@app.fastmail.com>
+Content-Language: en-US
+From: Marek Vasut <marek.vasut@mailbox.org>
+In-Reply-To: <6bea35a4-280d-4bd9-942c-ef87fb578590@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-MBO-RS-META: 99i3mo9ey1jmffbo7of93jf5dg4o55im
+X-MBO-RS-ID: 596dbae6ac7a8dbaac8
 
-This series makes the DISPCC byte and pixel RCGs reparent to the DSI PHY
-PLLs at runtime instead of through assigned-clock-parents, which are
-applied at probe time while the PLLs are not running.
+On 12/13/26 12:14 PM, Geert Uytterhoeven wrote:
 
-Patch 1 moves the reparenting into the DSI driver, after the PHY has been
-enabled.  The link clocks are not enabled yet at that point, so the
-driver prepares the PLLs around the mux update and the rate changes and
-drops the reference afterwards; the link clock enable takes its own
-reference.  Patch 2 drops assigned-clock-parents from the DTS and passes
-the PLL and RCG clocks to the DSI hosts; a bonded slave takes the master
-PHY PLL clocks.
+Hello Geert,
 
-The clocks are fetched optionally, so platforms that still assign the
-parents in DT are not affected.  The new DT requires a kernel with the
-runtime reparenting; the DTB and the kernel are shipped together.
+>> +  clocks:
+>> +    maxItems: 1
+> 
+> According to the documentation, there are four clock inputs: two bus
+> clocks (which are always-on, so can be ignored?), the programmable
+> USB suspend clock, and the external reference clock input.
+> 
+> Missing clock-names: "usbssp" and "usbrefclk"?
 
-The dsi-controller binding update that allows the additional clocks was
-posted separately.
+Documentation/devicetree/bindings/usb/snps,dwc3.yaml suggests 
+[bus_early, ref, suspend] , but SCMI does not provide any of those 
+clocks, it provides the abstract SCMI clock 336..339, one for each 
+controller instance.
 
-Tested on the Xiaomi Pad 6S Pro (sm8550): the display and its clock tree
-work, and no RCG update or PLL lock failure is logged.
+With the remap driver now in place, I think I can send a follow up 
+update to this binding document which models four clocks ?
 
-Yong Zhang (2):
-  drm/msm/dsi: reparent the DISPCC link clocks at runtime
-  arm64: dts: qcom: reparent the DSI link clocks at runtime
+>> +  power-domains:
+>> +    maxItems: 1
+> 
+> There are actually 4 power domains (one for each interface?).
+> 
+> Missing power-domain-names.
 
- arch/arm64/boot/dts/qcom/sar2130p.dtsi        |  32 +++--
- arch/arm64/boot/dts/qcom/sm8550.dtsi          |  32 +++--
- .../boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts |  15 +-
- arch/arm64/boot/dts/qcom/sm8650.dtsi          |  32 +++--
- drivers/gpu/drm/msm/dsi/dsi.h                 |   1 -
- drivers/gpu/drm/msm/dsi/dsi_cfg.c             |   2 +-
- drivers/gpu/drm/msm/dsi/dsi_host.c            | 134 ++++++++++++------
- 7 files changed, 163 insertions(+), 85 deletions(-)
+Does this make sense even for bindings which model one power domain ?
+
+>> +  resets:
+>> +    maxItems: 1
+> 
+> There are actually 4 resets (one for each interface?).
+> 
+> Missing reset-names.
+
+Does this make sense even for bindings which model one reset ?
+
+>> +examples:
+>> +  - |
+>> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+>> +
+>> +    usb@c8800000 {
+>> +        compatible = "renesas,r8a78000-dwc3", "renesas,rcar-gen5-dwc3";
+>> +        reg = <0xc8800000 0x100000>, <0xc9c54000 0x2000>;
+>> +        reg-names = "dwc3", "glue";
+>> +        clocks = <&scmi_clk 336>;
+>> +        interrupts = <GIC_SPI 795 IRQ_TYPE_LEVEL_HIGH>;
+>> +        phys = <&usb30_phy>, <&mp_phy 2>;
+>> +        phy-names = "usb2-phy", "usb3-phy";
+>> +        power-domains = <&scmi_devpd 16>;
+>> +        resets = <&scmi_reset 336>;
+> 
+> The SCMI clocks, power-domains, and resets do not match the hardware.
+> FTR, current SCMI implementations do not provide the USBSSPCLK_HSCN_USB
+> clock :-(
+
+Maybe the USBSSPCLK_HSCN_USB can be handled in the remap driver ?
 
 -- 
-2.56.1
-
+Best regards,
+Marek Vasut
