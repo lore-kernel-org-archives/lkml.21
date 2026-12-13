@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797165101;
-	b=0pAo4cAj89SRigPH042tXZ+d9nbG6jNGKTS9ihlirN+/SAc6cc2/MRBTlcRDwN6Bx3Q+
-	 RPRorFUZz6I1M/3W8hO5pCFBSYPsxK0ydLwyF5kDzsY0PNvBuGZsqV2H8tm6aJNyY89Zp
-	 gBJsdwVEj3DUGIfTFgn/dPl9P9SahyHqmfY0p518zaOiqWvY2itn2wnUKh4T3UIR9Dm1p
-	 BxPp3S1keRY880mf7ycOTQht0KcxI69Z5dIEiKSfAHEve1UM/2aN7Op2Od1DBXkMGNdOP
-	 yMsBMmwyko286OKreUgRE/SuSZdTDOuleKsHVCrkIsi1iUbMnZgwOc/oZd4/Z7VU6rw==
+	t=1797165105;
+	b=dQkaFUqHopFbe3gjlWNiN1lVVBDQMZTM89FAc7Y3Ie062LhIne01s3KDsOf5TIy1Om/0
+	 mqvPmhJPuYQkEG4FYsVhJrAOf9+tDv9Bq1P24enH5w2FWySI91sBILy2Qqz7cajJCiDDI
+	 9Z1ELrMo0CBB8r3UTuSqI3yyCqOUhB/2NuOXK7NBTimhqi/NLdGs1SpLIV8KTbPNfP/9m
+	 iTcTgSt/+mlZ0dAB6Tzj+juf8jf1fYhEPvsShWB2eE/OiYQ0Z68t47nPFEebC2lqQuHHk
+	 mqEgEHFY0OnTwonXUcXRtOsKA6iJZ/a1UM1038p/Qu2dGZEyw2PBAuK1YSTAdoZHVYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797165101;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797165105;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=kI2hISZyAMwffMiqYrT+ccelTRxAHQeqSoGXd77cbfg=;
-	b=TFlIk0ncgoAqbZHnhyb9yC8NJDrDb+/1Pf2LWFtVJz6T05O/AZy60rnku+oHW1OffYjw
-	 b6oQDFaGhRLuktISvpZkcMXErtrXhLW++jCIPlHro1a1/4+J9xW+n33OKRWbdCt6NAusJ
-	 lYBKDihaIpFmdpa1SVz3GGTYqun8+Gkbexne7Ni4tG0lSGRL3udPDo6I3xjvB4/S4c7Ss
-	 MK9J7/s4Cr8QhO9Nf2/EX6JG/7ueRkbQdbp81ctUMLgVtKON60AHGueNaM0uCxGu3Vdhr
-	 a2ff5i5MXs/L17L7QCW8RTJ8sBLaXZ3Ke/WwcU1XE4vPtvhfAq7lGblDNq0u3yk597Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=gf+oIwinviKgq5SFrzs7h7XtL1uzEd8AIUl8r2qNcy4=;
+	b=YoORpJx5nk5QbH8hr8NE8w1xXoOHEryvNFv2gMiY5mnJHKwQ8tCdiJtGzR+anYt4LOGZ
+	 SNHoLjVBF6cvSArqPIDNg5V56W0+8vd55XVmYWmWSzv16IsF8AbdvYAlij/g4inSZqXkU
+	 5onxcHEHpCFW3cBb3GzbxJnYp2i6TYPmqBB2Z+nwzW2g3NqaI9Sy0SjSa39YJd15Kl5ue
+	 Oei8fcyfWh931X/ngYYiovHxLaBfFewbN59ePpqWg2CNputoYUorCjDR6MgPxuLffYLjB
+	 zNKTBtsNhgwNDdZh0fu8D7Ibvrcq8EAFSl+0sR/NZVLou8LtVYBTfFQCtAXysNJWmAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nu+31UWg;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rthRZyJh;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03634606A329
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 12:31:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03634606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14928606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 12:31:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14928606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nu+31UWg
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8bddb1172a4so407221b3a.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 04:31:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rthRZyJh
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8e10f298b25so114982b3a.2
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 04:31:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797165099; x=1797769899; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kI2hISZyAMwffMiqYrT+ccelTRxAHQeqSoGXd77cbfg=;
-        b=nu+31UWgcLGYZONffgbeLU+3pJictiDUYeHbApNUYfN+5DQ12UocWIifoPQZrsFV7a
-         ZHriB6GL7T81STgoFR+NmUeSB750m6/L72EKWRcBE2A3f1bxoCtySb2L3ag0jeFQG8Ky
-         IssCQdyNCelNZmUWUQwk+zJVWeZfKcxOB+5VgtJiJq4ydtaHVFbiyXwo9EpYFDErk9FF
-         nPwnMBG+lJ9XkF6sclL4HYDaapnM010XUoZ3/EHB6Z3rY7dVe9iq8HEUX23odkeNzrue
-         9+o6AifbyVonh5+Te84lQlJ4SLDOKILu9WK1umfXnSHBRUBSlm2Z3vKgGSEwQFHSlKDr
-         rrng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797165099; x=1797769899;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797165104; x=1797769904; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kI2hISZyAMwffMiqYrT+ccelTRxAHQeqSoGXd77cbfg=;
-        b=GRRzmef8yg4qCq3qwV5OQDto8QJEhotWBe9YF5pNDaPGTqqxWk1gNftWnzAqHtWOAQ
-         59xsxmZCOACPbW6YHPUrXoylRkXVWxq0YKU5MRxRub5POM2IHlu8dySO9+1M412pedi7
-         UbS7558qVXeWVcZ4rvHx6Dl+B+GvuwpqIdXfD3AUHbO5qaZbSKjmSvOkjM9UgUyT/L3j
-         rFY2eaq/A0lDFWkrNeU7DrF9weInn2/uyaGy0m7kPEENmAwNr7iOar7c21UebV3jxa/H
-         0MYfKEeuJf3QLjNV/aGZydDtRtcYx7hOhjfqZZwsgdIqF5AnzhUSRt/6IgMcueymNP4D
-         sTYg==
-X-Forwarded-Encrypted: i=1; AL+hErE8XxlbG0YLq6ksahj5hjXtmNt8Zw0RvJ1xnC6e27/c7hN9u8O4VccSAkigixqvCpgDC+q95YxSOL/M914=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEq4kPWPruluh8OkmzVEDz9fWI25f205cPbkJ/pCqxaBWbhygeQ
-	ABZZ/ObSZxiH2JW989Q4Yuf13kDCuhcYmb2Nhu2584B90AXy4R1+dssOrP1/cw==
-X-Gm-Gg: AZFdTZc6cF0dYmIae3skibEP35td7eYQcLpf1zq+u6vOwB4e237WmKjQzrLTgBHDx1k
-	OvERsPJ5iXVSgJx6y1Y2VqkDMo9JVpAgZoU2xWTNlVTCPfzawYsXb47d0blWkoM02tMpebnrRW5
-	vrJNkGD21LRAiwEUVzxrIQEjTBPEnxpAVrSJZXKcKAxBBYaoxJXtfRGfWUR0CAWVBqiOwXtTxvS
-	HcZN0H51q/9XnOmxdCFbe7c8RnZyesP8+V2RiK3GGrjkhyvXqxLCXbxF+C75SF8vO74sKexs18D
-	tMn4xnmNaP/OBEsUALlKg/hRFYal4LYYijZZBD1aJNSN3Q4hj1Ryua4Scx5fNdBuAykBTleIXk5
-	+coqlqTb4UPMPXOiNKT+m0rFO7fddIOkCcqguQS2qoK3+zdgawz3+kw82w+pN7NfuB5F/s7smqW
-	MKLKHwRTL80vL8YXd2fiY0eHAGQlw0bbLK5BkN11EFQADlrvTgoBnXOhG2bgjtAb129dMgEqkpg
-	mZrqP5YAVTxc/0IMUKU3GDbYFeACNxXQWBQX9bBy/Eutpp7G98XAoRzoyviDUx3s7YFpMDxr5Fl
-	9EPFmYdmKTCTmU1hirahceRMi4TsfM/nUcgGQfsNGv3AE+Q1ReGsHVrMsC9ZdYn4rNia6CRTGue
-	3vrE=
-X-Received: by 2002:aa7:8203:0:b0:8a0:8282:6462 with SMTP id d2e1a72fcca58-8e93ff81fedmr4174878b3a.3.1797165099176;
-        Sun, 13 Dec 2026 04:31:39 -0800 (PST)
+        bh=gf+oIwinviKgq5SFrzs7h7XtL1uzEd8AIUl8r2qNcy4=;
+        b=rthRZyJhGYhW4I+E6g3wUo79du7xOR1Ram1n9uxoZKYMBEvlYcUX+8QZCn5v/Srq39
+         7zin3Rg3SMBCbs+IdQu1X6nTjQeeXgU0A0qpap1XGr9ZsaLdBkCFoVXEDfEYCQsCeMiH
+         7wVgjcflr8nTvFZoIZVST5RHQiX30LHxXwxRX2azWQ6MEEM/6P2Np25ssE23eJKwV91W
+         tZpxpIOS+udTH/Bg3+LX1XwvN6ILUp4V8I2/BZUYhyvyYpUXt7fK1SzzM9Y980nBI1a6
+         iMQJBaEtfdKg5Vkcv1A3E/RZyD1OcsFFO3LzP27Mi6/AGOa4q7eNNkujhs4urWd8zQOT
+         lEyQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797165104; x=1797769904;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gf+oIwinviKgq5SFrzs7h7XtL1uzEd8AIUl8r2qNcy4=;
+        b=lx/xtBF8LsMN8fl5sSv7pP1YWUVZF1ert2V3RMWuNGUGf4mozQsdvLp/LOBpuBk1r0
+         eH1t6sb9wp0AkUCkNne7Oy64GMQjl5ZhAj819gHYlBTekbkoCchjlI8Nj77e0LL+2S1i
+         e9GxDfua4DCQ9OsuOp2Y/keYaMc7SeXhJSM+/hsqsEwVofxmdTzYnA1bbofj+KfZ9weT
+         yzr2ddm0ohYSNaBCFgIsTuplobqnegwdOE6aaNIJw9jDiKMSg/rhaFaZRkRLQqZT56JB
+         xeJJJ0ThHYPlnJbhuK7xIBXWPNRfuCnVHiXZuASwlsimUdIK9QyBkHeLZM5/P3z0kTIv
+         X+kg==
+X-Forwarded-Encrypted: i=1; AL+hErFic5LO8jw5hRyvZIwKbUPixYZwi8wtUNAEAClZq088GcWuvd5eh51vE4aMHiWuPC4Li2bUERuoAfdgNPQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPB1F/XOMxpXN8Ex8s/VRytoNaVwpIpsE+fmAxvbKbaBEdrek+
+	H99Ju+4Q3H2qAjN+eIj80IW3AqLedSgARJWGt4kLt+3oKI58MBhxi/YbHL8XJA==
+X-Gm-Gg: AZFdTZfyqprWqz9ckUw+LdgxfYIaU8i/dpSi+l+zPhAR29XQQk/4MlRamTJEcFgSV7v
+	KXlXiyj4V01FGYXX+f2l/BcdF+FK7OtyCiBPMf1D12+07ZUSg9d35cCvwdSKaG0746s7hv04MF7
+	868xmfgYSzzCuoQwCzkJrMExxKupdhMQFZ5sSGUGf3eVtUcLWoExuOrF84J0JHvDSfFK/vHInYi
+	g23ryB9W7g+A3D9cKR7q/NFopdtJ2kNuL/iBUc3DYDBy2a0doCAWeAqm3sT0i2d6VzZNh8ZKj+g
+	gURKC4mOu2tq08t7rmka+GihuHTV54Sfg+KG479AL/XTC3b9vy3MQDnOIJuLUKXAklw6tz7Q56n
+	Kve/dauHkaOx3fSI5k/l5HLCuGBeHCULwRIL6WcK5tPrXRspPYuDYVNUjVFv8PoZQMzJ76X0jjR
+	yicAg51ELlawskr6MOQeMkWn8HD5r5ISxLZpflzPwHj/qYPiO6nJp+QKJtx8e1S63Lgz/LGnf63
+	9V7IfwZqfadnwyDANczBrvNqHQWv9Qj+qPjqe1RT72R1UijnDr9m7iKG7JKuEF6AaKTmVySrZss
+	vXOveYnusLd7e3uVolRVbWwMFOrN+BkXg/JMvVxUiN5lqvVpvTzshJqDdPAzn3HaOXBzL4ZrDmI
+	W+B8=
+X-Received: by 2002:a05:6a00:3beb:b0:8a0:92ec:5f1c with SMTP id d2e1a72fcca58-8e893a79e1dmr6406150b3a.0.1797165104324;
+        Sun, 13 Dec 2026 04:31:44 -0800 (PST)
 Received: from DESKTOP-CJ1L666.localdomain ([211.198.99.62])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea4536098esm1385671b3a.43.2026.12.13.04.31.34
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea4536098esm1385671b3a.43.2026.12.13.04.31.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 04:31:38 -0800 (PST)
+        Sun, 13 Dec 2026 04:31:42 -0800 (PST)
 From: Jiwoo Kim <arpe1618@gmail.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
 	Dmitry Baryshkov <lumag@kernel.org>
@@ -96,10 +97,12 @@ Cc: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
 	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v9 0/7] drm/msm: Fix VM_BIND job, queue and entity lifetimes
-Date: Sun, 13 Dec 2026 21:31:23 +0900
-Message-ID: <20261213123131.1149-1-arpe1618@gmail.com>
+Subject: [PATCH v9 1/7] drm/msm: Mark the VM unusable on VM_BIND unmap errors
+Date: Sun, 13 Dec 2026 21:31:24 +0900
+Message-ID: <20261213123131.1149-2-arpe1618@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261213123131.1149-1-arpe1618@gmail.com>
+References: <20261213123131.1149-1-arpe1618@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,174 +114,173 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-These fix what happens to VM_BIND jobs, queues and entities when the
-file is closed while jobs are still pending, and make the VM unusable
-when a VM_BIND unmap finds part of its range not mapped, e.g. because
-VM_BIND jobs of different queues ran out of order.
+msm_ioctl_vm_bind() updates the VMAs of the VM right away, and queues
+the matching pgtable updates on the job, but the VM_BIND jobs of
+different queues are not ordered against each other. If userspace does
+not order them, a job can unmap a range before the job of another queue
+that maps it has run. If nothing is mapped in the range at that point,
+the unmap finds nothing mapped, and the map that runs after it leaves
+pages mapped that no VMA tracks and that nothing keeps alive.
 
-Rob applied patches 1 and 5 of v4 to msm-next, so this is based on
-msm-next and carries the rest.
+msm_iommu already returns an error when part of the range to unmap is
+not mapped, but vm_unmap_op() ignores it. Return the error, and handle
+it in msm_vma_job_run() like a failed map: skip the remaining maps of
+the job and mark the VM unusable, after which SUBMIT and VM_BIND fail
+with -EPIPE. Check and set vm->unusable under mmu_lock, which
+serializes the pgtable updates of the VM, so that the maps of every job
+that runs later are skipped, including a map that was queued before
+the unmap but runs after it. msm_gem_vm_unusable() is also called
+outside of the jobs, so set it under mmu_lock there as well.
 
-Patch 1 handles an unmap error like a failed map, and checks and sets
-vm->unusable under mmu_lock, so that the maps of all the jobs that run
-after the VM was marked unusable are skipped. Patch 2 makes a VM_BIND
-job that the scheduler kills before it runs apply its queued unmaps
-before it drops its references to the unmapped objects, release its BO
-pins, and mark the VM unusable. Patch 3 rejects VM_BIND maps of
-_NO_SHARE objects of other VMs before the VM is changed, and patch 4
-creates the fence fd only once the job is pushed, so that the ioctl no
-longer fails once vm_bind_job_prepare() has succeeded. Patch 5 keeps
-the objects of queued unmaps pinned until their unmaps are applied, as
-the fence of a killed job no longer keeps them busy by then. Patch 6
-has msm_gem_vm_close() destroy the entities of the VM_BIND queues,
-closed or not, before it tears down their scheduler, as the final put
-of a queue can come after that. Patch 7 has a VM_BIND job take a queue
-reference of its own, so that the ioctl can hold its reference until it
-no longer uses the queue.
+This does not catch an unmap that runs while the range still holds the
+pages of an older mapping, e.g. one whose own unmap is queued on a
+third queue: that unmap succeeds, and so does the map that runs after
+it.
 
-Changes in v9:
-- Patch 3 no longer prints op->handle when it rejects a map, as Sashiko
-  pointed out in its review of v8 [7]: op->obj, which shares a union
-  with it, has overwritten it by then.
-- New patch 4, for the first issue in Sashiko's review of v8 patch 4
-  [8]: when userspace asked for a fence fd, msm_ioctl_vm_bind() created
-  it after vm_bind_job_prepare() and drm_sched_job_arm(), and if that
-  failed, which also happens at the system-wide file limit, it freed
-  the armed job without pushing it or applying its queued updates, and
-  left the VM usable. With the pins of patch 5, the objects of the
-  queued unmaps then stayed pinned for good. The fence fd is now created
-  once the job is pushed.
-- Patch 5 (v8 patch 4): only the commit message changed, for patch 4.
-  The second issue in the same review suggests pinning the BOs of the
-  job and the objects of the unmaps under a single gem_lru_mutex
-  section. That would move the pins that vm_bind_job_pin_objects()
-  takes after vm_bind_job_prepare(), which I would rather leave to a
-  separate cleanup. Patch 5 only takes the lock a second time when an
-  unmap of an object was queued.
-- New patch 7: msm_ioctl_vm_bind() handed its queue reference over to
-  the job, and unlocked queue->lock after pushing it. If userspace
-  closed the queue meanwhile, the free of the job could drop the last
-  reference before that. The job now takes a reference of its own. This
-  is older than this series, but patch 4 and the vm->last_fence update
-  from v4 made that window longer.
-- Patches 1, 2 and 6 (v8 patch 5): unchanged.
+The patch and its changelog were drafted with an AI coding assistant.
+The issue has not been reproduced, and the change has only been
+compile-tested.
 
-Changes in v8:
-- New patch 3, for the first issue in Sashiko's review of v7 patch 3
-  [6]: a VM_BIND map of a _NO_SHARE object of another VM, which another
-  file can open through a flink name, only failed in msm_gem_vma_new(),
-  after the VMAs that it replaces had been removed from the VM and their
-  unmaps queued. With the pins of patch 4, each such failed ioctl left
-  the objects of those unmaps pinned for good. Such maps are now
-  rejected before the VM is changed, so the ioctl only fails after
-  queuing unmaps when a memory allocation fails.
-- Patch 4 (v7 patch 3) no longer takes gem_lru_mutex when the job
-  queued no unmap of an object, the second issue in the same review.
-- Patches 1, 2 and 5 (v7 patch 4): unchanged.
+Fixes: 2e6a8a1fe2b2 ("drm/msm: Add VM_BIND ioctl")
+Cc: stable@vger.kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/r/sashiko-outbox-214650@kernel.org
+Suggested-by: Rob Clark <robin.clark@oss.qualcomm.com>
+Link: https://lore.kernel.org/r/CACSVV02UtgTT_rySN+pHMF9-U_d2cgD6q-WkUxxGsLJBkwkmNA@mail.gmail.com
+Signed-off-by: Jiwoo Kim <arpe1618@gmail.com>
+---
+Unchanged since v5, where it was reworked as Rob suggested. The
+tracking of whether the map that an unmap undoes has been applied is
+gone. v4 also marked the VM unusable when msm_ioctl_vm_bind() failed
+after queuing pgtable updates, which that tracking required; that is
+left out as well, so the ioctl error path is as in msm-next. The cover
+letter lists what remains open.
 
-Changes in v7:
-- Patch 2 no longer calls msm_gem_vm_unusable() for a killed job, as
-  Sashiko pointed out in its review of v6 [4]: vm_bind_job_apply_ops()
-  already marks the VM unusable under mmu_lock when given an error, and
-  the extra call took mmu_lock again and, with the VM log enabled,
-  dumped the log once per killed job.
-- Patch 3 pins the objects of the queued unmaps in one go under
-  gem_lru_mutex once vm_bind_job_prepare() has returned, while they are
-  still locked, instead of taking gem_lru_mutex for each queued unmap
-  in vm_op_enqueue(), as Sashiko suggested [5].
-- Patches 1 and 4: unchanged.
+VMAs that the shrinker unmapped are no longer marked mapped, so no unmap
+is queued for them, and a VMA whose map has been applied is fully
+mapped, as VM_BIND pgtables only use single-page granules. So the new
+error should not trigger for userspace that orders its VM_BIND jobs.
 
-Changes in v6:
-- New patch 3, for what Sashiko pointed out in its review of v5 patch
-  3 [3]: between the signalling of a killed job's fence and the free of
-  the job, which applies its unmaps, the shrinker could purge or evict
-  the unmapped objects while their pages were still mapped.
-- Patch 4 (v5 patch 3) reworked after the same review. v5 destroyed the
-  entity when userspace closed the queue, so that
-  DRM_IOCTL_MSM_SUBMITQUEUE_CLOSE waited for the jobs of the queue, in a
-  wait that the freezer cannot interrupt, took queue->lock
-  uninterruptibly while msm_ioctl_vm_bind() can hold it across the
-  prealloc throttle, and cancelled the remaining jobs on a fatal signal
-  while the VM was still in use. Now the VM_BIND queues of a VM are on
-  a list, and msm_gem_vm_close() destroys their entities once it has
-  waited for the VM_BIND jobs. Closing a queue behaves as in msm-next
-  again, and the vm_bind_closed flag is gone.
-- Patches 1 and 2: unchanged.
+ drivers/gpu/drm/msm/msm_gem_vma.c | 49 +++++++++++++++++++++++--------
+ 1 file changed, 37 insertions(+), 12 deletions(-)
 
-Changes in v5:
-- Rebased on msm-next, which has v4 patches 1 and 5.
-- Patch 1 (v4 patch 2) reworked as Rob suggested [1]: the tracking of
-  whether the map that an unmap undoes has been applied is gone. An
-  unmap error now marks the VM unusable, and vm->unusable is checked
-  and set under mmu_lock, also in msm_gem_vm_unusable(), which Sashiko
-  pointed out in its review of v4 [2]. The ioctl error path is left as
-  it is in msm-next.
-- Patch 2 (v4 patch 3): rebased on patch 1.
-- Patch 3 (v4 patch 4): unchanged.
-
-Not addressed here, and older than this series:
-- With three queues, an unmap can run while its range still holds the
-  pages of an older mapping whose own unmap is queued on the third
-  queue. For example, with R mapped by V0: J1 on queue 1 unmaps V0 and
-  waits for a fence, J2 on queue 2 then maps V2 at R, and J3 on queue 3
-  unmaps V2. If J3, J2 and J1 run in that order, J3 removes the pages
-  of V0 and J2 maps those of V2, both without error, so the pages of V2
-  stay mapped with no VMA until J1 runs, and nothing keeps them busy
-  after J2 has run: the pin that patch 5 takes for the unmap of V2 is
-  released when J3 runs. v4 caught this by tracking whether a map had
-  been applied. Attaching the job fence to the VMA, as Rob mentioned,
-  would let J3 catch it. I can send that as a follow-up if you want it
-  covered.
-- From Sashiko's review of v4 [2]: when msm_ioctl_vm_bind() fails after
-  queuing an unmap, which with patches 3 and 4 takes a failed memory
-  allocation in vm_bind_job_prepare(), the job is freed without
-  applying it while its VMA is already closed. With patch 5, the object
-  stays pinned along with the
-  reference that the op keeps, so the shrinker no longer frees those
-  pages, but they stay mapped until the VM is destroyed, and the object
-  is leaked. When the ioctl fails after changing job->vm with
-  nothing queued, e.g. when vm_op_enqueue() fails for the first op, the
-  VM stays usable.
-- A signal during the throttle wait in vm_bind_prealloc_count() makes
-  it return before job->prealloc.count is added to
-  prealloc_throttle.in_flight, but freeing the job still subtracts it.
-I can follow up on these separately.
-
-[1] https://lore.kernel.org/r/CACSVV02UtgTT_rySN+pHMF9-U_d2cgD6q-WkUxxGsLJBkwkmNA@mail.gmail.com
-[2] https://lore.kernel.org/r/sashiko-outbox-219981@kernel.org
-[3] https://lore.kernel.org/r/sashiko-outbox-263197@kernel.org
-[4] https://lore.kernel.org/r/sashiko-outbox-263917@kernel.org
-[5] https://lore.kernel.org/r/sashiko-outbox-263948@kernel.org
-[6] https://lore.kernel.org/r/sashiko-outbox-264827@kernel.org
-[7] https://lore.kernel.org/r/sashiko-outbox-265471@kernel.org
-[8] https://lore.kernel.org/r/sashiko-outbox-265481@kernel.org
-
-v8: https://lore.kernel.org/r/20261212101152.1472-1-arpe1618@gmail.com
-v7: https://lore.kernel.org/r/20261212003423.999-1-arpe1618@gmail.com
-v6: https://lore.kernel.org/r/20261211154649.1780-1-arpe1618@gmail.com
-v5: https://lore.kernel.org/r/20261211092939.789-1-arpe1618@gmail.com
-v4: https://lore.kernel.org/r/20261118020716.1698-1-arpe1618@gmail.com
-v3: https://lore.kernel.org/r/20261114141851.134290-1-arpe1618@gmail.com
-v2: https://lore.kernel.org/r/20261114081902.1669-1-arpe1618@gmail.com
-v1: https://lore.kernel.org/r/20261114062541.2001-1-arpe1618@gmail.com
-
-Jiwoo Kim (7):
-  drm/msm: Mark the VM unusable on VM_BIND unmap errors
-  drm/msm: Release the pins and ops of a killed VM_BIND job
-  drm/msm: Reject VM_BIND maps of _NO_SHARE objects of other VMs early
-  drm/msm: Create the VM_BIND fence fd after pushing the job
-  drm/msm: Keep the objects of queued VM_BIND unmaps pinned
-  drm/msm: Destroy the VM_BIND entities before their scheduler
-  drm/msm: Hold the VM_BIND queue until the end of the ioctl
-
- drivers/gpu/drm/msm/msm_gem.h         |  12 ++
- drivers/gpu/drm/msm/msm_gem_vma.c     | 275 ++++++++++++++++++++++----
- drivers/gpu/drm/msm/msm_gpu.h         |   4 +
- drivers/gpu/drm/msm/msm_submitqueue.c |  58 +++++-
- 4 files changed, 307 insertions(+), 42 deletions(-)
-
-
-base-commit: b1aa8624ea18f29fee8ce2f343071d7f7563c54f
+diff --git a/drivers/gpu/drm/msm/msm_gem_vma.c b/drivers/gpu/drm/msm/msm_gem_vma.c
+index b31b0e4bb84b..9b641fae5f1e 100644
+--- a/drivers/gpu/drm/msm/msm_gem_vma.c
++++ b/drivers/gpu/drm/msm/msm_gem_vma.c
+@@ -183,14 +183,18 @@ msm_gem_vm_unusable(struct drm_gpuvm *gpuvm)
+ 	uint32_t nr_vm_logs;
+ 	int first;
+ 
++	guard(mutex)(&vm->mmu_lock);
++
++	/*
++	 * Set under mmu_lock, as msm_vma_job_run() checks it under mmu_lock
++	 * before it applies the maps of a job.
++	 */
+ 	vm->unusable = true;
+ 
+ 	/* Bail if no log, or empty log: */
+ 	if (!vm->log || !vm->log[0].op)
+ 		return;
+ 
+-	mutex_lock(&vm->mmu_lock);
+-
+ 	/*
+ 	 * log_idx is the next entry to overwrite, meaning it is the oldest, or
+ 	 * first, entry (other than the special case handled below where the
+@@ -218,8 +222,6 @@ msm_gem_vm_unusable(struct drm_gpuvm *gpuvm)
+ 		       e->op, e->queue_id, e->iova,
+ 		       e->iova + e->range);
+ 	}
+-
+-	mutex_unlock(&vm->mmu_lock);
+ }
+ 
+ static void
+@@ -243,7 +245,7 @@ vm_log(struct msm_gem_vm *vm, const char *op, uint64_t iova, uint64_t range, int
+ 	vm->log_idx = (vm->log_idx + 1) & ((1 << vm->log_shift) - 1);
+ }
+ 
+-static void
++static int
+ vm_unmap_op(struct msm_gem_vm *vm, const struct msm_vm_unmap_op *op)
+ {
+ 	const char *reason = op->reason;
+@@ -253,7 +255,7 @@ vm_unmap_op(struct msm_gem_vm *vm, const struct msm_vm_unmap_op *op)
+ 
+ 	vm_log(vm, reason, op->iova, op->range, op->queue_id);
+ 
+-	vm->mmu->funcs->unmap(vm->mmu, op->iova, op->range);
++	return vm->mmu->funcs->unmap(vm->mmu, op->iova, op->range);
+ }
+ 
+ static int
+@@ -718,13 +720,20 @@ msm_vma_job_run(struct drm_sched_job *_job)
+ 	struct drm_device *dev = job->vm->drm;
+ 	struct msm_gem_vm *vm = to_msm_vm(job->vm);
+ 	struct drm_gem_object *obj;
+-	int ret = vm->unusable ? -EINVAL : 0;
++	int ret, err;
+ 
+ 	vm_dbg("");
+ 
+ 	mutex_lock(&vm->mmu_lock);
+ 	vm->mmu->prealloc = &job->prealloc;
+ 
++	/*
++	 * vm->unusable is checked and set under mmu_lock, which serializes the
++	 * pgtable updates of the VM, so that once it is set, the maps of every
++	 * job that runs later are skipped.
++	 */
++	ret = vm->unusable ? -EINVAL : 0;
++
+ 	while (!list_empty(&job->vm_ops)) {
+ 		struct msm_vm_op *op =
+ 			list_first_entry(&job->vm_ops, struct msm_vm_op, node);
+@@ -740,7 +749,17 @@ msm_vma_job_run(struct drm_sched_job *_job)
+ 				ret = vm_map_op(vm, &op->map);
+ 			break;
+ 		case MSM_VM_OP_UNMAP:
+-			vm_unmap_op(vm, &op->unmap);
++			/*
++			 * An unmap that finds part of its range not mapped
++			 * means that the pgtables no longer match the VM, e.g.
++			 * because it runs before the map that it undoes, which
++			 * userspace queued on another VM_BIND queue without
++			 * ordering the two.  Handle it like a failed map, so
++			 * that such a map is skipped when it runs.
++			 */
++			err = vm_unmap_op(vm, &op->unmap);
++			if (err && !ret)
++				ret = err;
+ 			break;
+ 		}
+ 		drm_gem_object_put(op->obj);
+@@ -748,13 +767,19 @@ msm_vma_job_run(struct drm_sched_job *_job)
+ 		kfree(op);
+ 	}
+ 
+-	vm->mmu->prealloc = NULL;
+-	mutex_unlock(&vm->mmu_lock);
+-
+ 	/*
+ 	 * We failed to perform at least _some_ of the pgtable updates, so
+-	 * now the VM is in an undefined state.  Game over!
++	 * now the VM is in an undefined state.  Game over!  Mark it unusable
++	 * before dropping mmu_lock, so that the maps of the jobs that run
++	 * after this one are skipped.
+ 	 */
++	if (ret)
++		vm->unusable = true;
++
++	vm->mmu->prealloc = NULL;
++	mutex_unlock(&vm->mmu_lock);
++
++	/* This also dumps the VM log: */
+ 	if (ret)
+ 		msm_gem_vm_unusable(job->vm);
+ 
 -- 
 2.43.0
 
