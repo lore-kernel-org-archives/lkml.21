@@ -1,55 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797150097;
-	b=HdqKInCQjQBln4E+1H5EFHuUubmsnVDf/bgtSSWkUKajNbweZw+FusIXL+Rbwd823/+J
-	 31du4SGzUeZ8I3OAe6x1cIe6ztnS0Og9V7dCQJRvMDed+E8acXvx8qvWSNjOMkk8MJTHf
-	 O9xMlswCFH1vKl2PHQJtIqYo2Lh6Kjtr2XMtP6AbL2prd79B7/jUIFtZqWWiti9dTTNwm
-	 KbWoy4S3LrmGYuG81PEFfVlUPiCyvsLlFg56kOb/JJNEk30tSn8A7jeII48EplIkqGdim
-	 cp7Ho/RL3wXEQyxhqlsXYVKR7hl3/AqGjz2uTTxvPJm8qqi6KanjcuHU599E5s0XC7g==
+	t=1797150098;
+	b=LBfDhhbME+ZoYuAetiEUh78kIbnkzZz8yL+pV6ucdhEIBruccSSVKfB3ApFdjtMPs7tX
+	 68HqG5p3DR7XgI6KLwHa8O5srf+1CKv0NeaQzm7Vy58222zdEaVkQJfSO2mSIVAl7ZvYK
+	 LQZfOqsbyKtaSjzxTub6NSDWxmBXQWzbOo9N3AS/XGzaPGDteXUEXP8KgQsAREYmYiVXL
+	 xB/4Cz8IFrZtB/hY/6t8C6TMsd5xBUDPg3KhYdxI+WR9bSorbwDxDljCvqQtv3VPw6Stm
+	 lmFIOlVtleuziPyuTI+ItRcPsVV9bNciRS6REmcy47g/2nbCaVnBKxsy1RWFbdCJ1mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150097;
-	h=DMARC-Filter:Received:From:To:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=r+/LDVC5lx4IPP7vN1JAIMIGO6nhZsO48icSmPja3fY=;
-	b=jMeFEEPBCmRrWHvWf2v+DJ0ocDADd21D+ntQjYgDNIaj6iZxWRLQQl3gSDywtGP0Lvjp
-	 QDHPV5wDZ34GpeomfEXcLz6zg3ab1yTHxAPX6Vk5xegpV3Pxly6G/Y/v0irO30uNZbUXH
-	 vWujs6lSsixLIV4Q2BqNXBTtSCdrWdsefdM83/Hem5TVv3Sd4jkvoiU1PAL5R/WNmgT3R
-	 QUvTPzVR+yNY5y0HyD+pCstWCeSU6b7X09wuY1EKY1zNAoM8dg2FxW0chL7WusoPLMtyY
-	 9F7Rl2A5uF+d53lY0Heqb/Iv//OXQ248F4KT1Xh5moM42CfdSu2u+hIY4MiIiytUMMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150098;
+	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=ewOyV3DkxTsw3D2GUf/7QL86Ebgnh5JSeI6MfAzyMmI=;
+	b=b9b/2VI1YSSl3B7yLNLp5uoqAcyrrr8RK0AAWpkrHGAUpBsFtcJ8DqFJvX9+2Xp3rLEy
+	 1ghwC1XK3sG4ufZVzRrSbN2dYYSmfO0lJtrcP44uEJYUZMhwo2FbD7uiyumSoW1Z0IwAm
+	 clcXLN3IBKBfvA8G7ax1Jrhpma0hsjFlMcCDtpSpxfRA0vl5bhZKiD8eZoqLiP3DOacW3
+	 Ouu/0oeNHnxqfkA2S9kYmz2F+6h9REZXTFKV2mldhLy8tnPwZXmmUl1n8uVwM/PBxOjcX
+	 IoGU3ei3roXTbZepF6XkIqDhp9Qr3W0a9arDaREAssU828CLVkX0nOBxPYCKJGx/9WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=I6Gt4cps;
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="c4BlC3/E";
 	arc=none smtp.remote-ip=101.71.155.101
 Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55B51606A685;
-	Sun, 13 Dec 2026 08:21:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55B51606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E444606A687;
+	Sun, 13 Dec 2026 08:21:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E444606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=I6Gt4cps
-Received: from LSSP.. (unknown [IPV6:2001:da8:7001:22:fccc:93e3:ece6:15e4])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70b8445aa;
-	Sun, 13 Dec 2026 16:21:32 +0800 (GMT+08:00)
-From: Guanxin Li <202635561@mail.sdu.edu.cn>
-To: Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Guanxin Li <202635561@mail.sdu.edu.cn>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-staging@lists.linux.dev
-Subject: [PATCH] media: atomisp: Fix scaler descriptor leaks on setup failure
-Date: Sun, 13 Dec 2026 16:21:29 +0800
-Message-ID: <20261213082129.1503588-1-202635561@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=c4BlC3/E
+Received: from [127.0.1.1] (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b841635;
+	Sun, 13 Dec 2026 16:21:33 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Date: Sun, 13 Dec 2026 16:21:34 +0800
+Subject: [PATCH v2] iio: adc: nxp-sar-adc: request the IRQ after clock
+ enable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,98 +49,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26e7e2bb203a1kunm200eae8714b000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-b187-v2-v2-1-95152df831e0@stu.pku.edu.cn>
+X-B4-Tracking: v=1; b=H4sIAI1VHmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHQUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0Nj3SRDC3PdMiNdIyPz1GTDpMQUU8NkJaDqgqLUtMwKsEnRsbW1AAc
+ 0FHJZAAAA
+To: Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org
+Cc: David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Daniel Lezcano <daniel.lezcano@kernel.org>
+X-Mailer: b4 0.13.0
+X-HM-Tid: 0aa26e7e318203a1kunmbd5c850314b006
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGU1PVhgaSE8fTk5LHxkeSlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJS0tKQR8aQ0FMS0tKQUlJQR0YGBhBQkgeSEEeGB5NQUpOHk
-	9ZV1kWGg8SFR0UWUFZT0tIVUpLSUhOQ0NVSktLVUtZBg++
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGh1KVh1LTkIZQkMeT09IT1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=I6Gt4cps3e0qZXwgxZC4xRwz3iXTEGPMWUc/YOxRjsbO0MZjidCXWLzLQVPBkg6zKVh/KXSSU2Z+6Xaw6n4NziAc7qPz8HYCF8Xx96JkojkKtroJgd+C1Qk8pLz14v1RtNfruZWKn42gP6fgOR21iT4QtgI2yfOQnBtcjQbsjHA=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=r+/LDVC5lx4IPP7vN1JAIMIGO6nhZsO48icSmPja3fY=;
+	b=c4BlC3/EKemFzGjtSvngQpnCW6z/Xqqgnnz0yb9vOGnxZ4MEBzyXMh4HXcXhwATtwuYE4jjNGVtzm8QdCgQDOSAg92Be7uf3r8EZFBAwafnGOmEv99bSE83jYjwQsSVUBSD+Up0Q8nBj9kIzYu1E7xilWdDDrmJYAkFF2KMNflU=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=ewOyV3DkxTsw3D2GUf/7QL86Ebgnh5JSeI6MfAzyMmI=;
 	h=date:mime-version:subject:message-id:from;
 
-The single-output scaler descriptor owns five arrays. If an allocation
-fails, the constructor leaks the arrays it has already allocated. After
-successful construction, load_video_binaries() and load_primary_binaries()
-also leak the descriptor's arrays if a scaler allocation or binary lookup
-fails.
+The IRQ is requested before the clock is enabled and before the
+completion is initialized, so the handler can read the ISR register
+with the clock off and complete an uninitialized completion.  Move the
+IRQ request after devm_clk_get_enabled() and init_completion() next to
+spin_lock_init().
 
-Destroy the partial descriptor on construction failure and the complete
-descriptor on the affected error paths in both callers. Clear
-num_yuv_scaler when the capture scaler binary array allocation fails so
-that unload_capture_binaries() does not index a NULL array.
-
-Fixes: ad85094b293e ("Revert "media: staging: atomisp: Remove driver"")
-Signed-off-by: Guanxin Li <202635561@mail.sdu.edu.cn>
+Fixes: 4434072a893e ("iio: adc: Add the NXP SAR ADC support for the s32g2/3 platforms")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/staging/media/atomisp/pci/sh_css.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Request the IRQ after the clock is enabled and initialize the completion next to the spinlock.
+---
+ drivers/iio/adc/nxp-sar-adc.c | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/staging/media/atomisp/pci/sh_css.c b/drivers/staging/media/atomisp/pci/sh_css.c
-index 4a182dc384ca..164070532146 100644
---- a/drivers/staging/media/atomisp/pci/sh_css.c
-+++ b/drivers/staging/media/atomisp/pci/sh_css.c
-@@ -4535,12 +4535,14 @@ static int load_video_binaries(struct ia_css_pipe *pipe)
- 		if (!mycs->yuv_scaler_binary) {
- 			mycs->num_yuv_scaler = 0;
- 			err = -ENOMEM;
-+			ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
- 			return err;
- 		}
- 		mycs->is_output_stage = kzalloc_objs(bool,
- 						     cas_scaler_descr.num_stage);
- 		if (!mycs->is_output_stage) {
- 			err = -ENOMEM;
-+			ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
- 			return err;
- 		}
- 		for (i = 0; i < cas_scaler_descr.num_stage; i++) {
-@@ -4557,6 +4559,7 @@ static int load_video_binaries(struct ia_css_pipe *pipe)
- 			if (err) {
- 				kfree(mycs->is_output_stage);
- 				mycs->is_output_stage = NULL;
-+				ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
- 				return err;
- 			}
- 		}
-@@ -5111,7 +5114,9 @@ static int load_primary_binaries(
- 		mycs->yuv_scaler_binary = kzalloc_objs(struct ia_css_binary,
- 						       cas_scaler_descr.num_stage);
- 		if (!mycs->yuv_scaler_binary) {
-+			mycs->num_yuv_scaler = 0;
- 			err = -ENOMEM;
-+			ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
- 			IA_CSS_LEAVE_ERR_PRIVATE(err);
- 			return err;
- 		}
-@@ -5119,6 +5124,7 @@ static int load_primary_binaries(
- 						     cas_scaler_descr.num_stage);
- 		if (!mycs->is_output_stage) {
- 			err = -ENOMEM;
-+			ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
- 			IA_CSS_LEAVE_ERR_PRIVATE(err);
- 			return err;
- 		}
-@@ -5134,6 +5140,7 @@ static int load_primary_binaries(
- 			err = ia_css_binary_find(&yuv_scaler_descr,
- 						 &mycs->yuv_scaler_binary[i]);
- 			if (err) {
-+				ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
- 				IA_CSS_LEAVE_ERR_PRIVATE(err);
- 				return err;
- 			}
-@@ -5898,6 +5905,9 @@ static int ia_css_pipe_create_cas_scaler_desc_single_output(
- 		tmp_in_info = descr->internal_out_info[i];
- 	}
- ERR:
-+	if (err)
-+		ia_css_pipe_destroy_cas_scaler_desc(descr);
-+
- 	ia_css_debug_dtrace(IA_CSS_DEBUG_TRACE_PRIVATE,
- 			    "ia_css_pipe_create_cas_scaler_desc() leave, err=%d\n",
- 			    err);
+diff --git a/drivers/iio/adc/nxp-sar-adc.c b/drivers/iio/adc/nxp-sar-adc.c
+index 2f716a2f97b8..399b0cb3af4d 100644
+--- a/drivers/iio/adc/nxp-sar-adc.c
++++ b/drivers/iio/adc/nxp-sar-adc.c
+@@ -917,6 +917,7 @@ static int nxp_sar_adc_probe(struct platform_device *pdev)
+ 	info = iio_priv(indio_dev);
+ 	info->vref_mV = data->vref_mV;
+ 	spin_lock_init(&info->lock);
++	init_completion(&info->completion);
+ 	info->regs = devm_platform_get_and_ioremap_resource(pdev, 0, &mem);
+ 	if (IS_ERR(info->regs))
+ 		return dev_err_probe(dev, PTR_ERR(info->regs),
+@@ -928,19 +929,17 @@ static int nxp_sar_adc_probe(struct platform_device *pdev)
+ 	if (irq < 0)
+ 		return irq;
+ 
+-	ret = devm_request_irq(dev, irq, nxp_sar_adc_isr, 0, dev_name(dev),
+-			       indio_dev);
+-	if (ret < 0)
+-		return ret;
+-
+ 	info->clk = devm_clk_get_enabled(dev, NULL);
+ 	if (IS_ERR(info->clk))
+ 		return dev_err_probe(dev, PTR_ERR(info->clk),
+ 				     "Failed to get the clock\n");
+ 
+-	platform_set_drvdata(pdev, indio_dev);
++	ret = devm_request_irq(dev, irq, nxp_sar_adc_isr, 0, dev_name(dev),
++			       indio_dev);
++	if (ret < 0)
++		return ret;
+ 
+-	init_completion(&info->completion);
++	platform_set_drvdata(pdev, indio_dev);
+ 
+ 	indio_dev->name = data->model;
+ 	indio_dev->info = &nxp_sar_adc_iio_info;
+
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261213-b187-v2-227ec1bad51c
+
+Best regards,
 -- 
-2.43.0
+Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
