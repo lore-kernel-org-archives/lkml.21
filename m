@@ -1,61 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178502;
-	b=P8kCjdLDwLU5yT15sjWmoxMZWr0dgiI4P9D/Km/JT3yLs/V24c622Sw1dK6ZEDiZ1+m1
-	 alodt5BEViR/AfoSElRsxTgMys0lyrpEiLw5eWvrxunpEWaigDkJuyTA9J3FP90PYPtYa
-	 IZfP11UTgE542vZubT9egOLkc7Pk24Fx/Ge7CeFq5mIeJVmM1ppgyVMYlPPtsxcSYPhn4
-	 eRNdU/QGgLXsxDfXCV34EZezNeRCJh15M6e+MH5Y1XNHnSgVzPToWJmdiW7U9Yhtjvrwv
-	 l48ZEejlrOFZBzcUDpatPza5nub8lQtqodQ3DI9PvOb/L/4uLCXVz7FrBEz934+TBAQ==
+	t=1797178503;
+	b=N/vM99bsrzEi2w2795jFrZtT1mJLBAK3S0y9iZV2gX2n4UvwjcPyQXOBejx5Qx2CW3Gs
+	 zNBSl+0kMdqkWr7bD0N5KBFzWOVhs9q8+4qj4zKqxx8WThegw6+hKAQvUTdrBgH111M8s
+	 n2I1xbx2fV7hHXLoit5PPgOuxzfY9WISF1hK0Ceco0sd4KIoWatV0/u9boCPakPNkCgmO
+	 oDX/W1iu91K0G2UK67B3XCSVfcHQaJG679Fre6TAbthLNcbWFepHJwgsILMnpsDvhX2Gc
+	 H8HI7sxY1A+jeK0D2z6tgheqXlz9GAsU77HanXihd8A6e+PJro19/VZEhguzLjbHTEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178503;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=H2koVNrLZhtzMX2IylXQJkSQgMhkorNTOkTWtz+wxWo=;
-	b=VmFHIsLJU+4Jw/brh/U5tBj1HJs/6tE1YvUNceJhbrK6AxzHI3YcFjQd2yigpPSjI16w
-	 g20jtRgI/Bw6mqNbTlpgXR7mANxAr5QAu1hzkR7vZvAiNfUuXCv8kvEjrBckzkrW/A6fw
-	 dGhpidXsGCp/K6WJJ2bQDTOJKju+yF3xLtpxwh7hnFkBmu3VIvjJ/5v7uISG6Kxtssh4S
-	 6plVhpFL3kbKASTLzzN9Bs6mZnwKjyWLzWjz0f5Q8QdBCp6SGGRkxdm/HoodNLmEWm5FB
-	 rHyWEdPnbkHsSL4Kksa9ARiw8VDX3OYSjs3hffHmiIQA5JaBVaVyL+UekSWtmfKSl5A==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=o8eiIfOCkcTp1vABJdIM2fp32JE2z5AIMJXOB2zCzLA=;
+	b=ymh1VQvFxpWfFSgUQA8vysisf6rQhbkmYVEqlqB1R1+lLea8ipQ5rLn0cq3D3/MJ3IFV
+	 AirRf2QWoaapA2ESxxHCYM6cF9J9fJVo7iS++T1v7g4gDAxGGUm3ZifgHQaOqqZANboiy
+	 hTzVtOb1dvj0kM9FOTDN6hSVZtx0Jv3rgMRa6FegQMg0wLHZVDx74T918j3MTkLzHOOVM
+	 KgYvYU279+R5RxB1VGqP/Hj8HRvRh80k9S/VctTpnZKzp67gybdYqJ1WidCQ/i6xm1neK
+	 IoAJw5lwrWxZZRpolilcg4VvHt7f2afXlqoJMl6yMyv2wKx9H68VdKvm10Zid7aGUkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P8ZNdzaT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z34ezq/L";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A69D606A68A;
-	Sun, 13 Dec 2026 16:15:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA8BA606A696;
+	Sun, 13 Dec 2026 16:15:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P8ZNdzaT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9095E1F01562;
-	Sun, 13 Dec 2026 16:15:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z34ezq/L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 440921F01566;
+	Sun, 13 Dec 2026 16:15:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178502;
-	bh=H2koVNrLZhtzMX2IylXQJkSQgMhkorNTOkTWtz+wxWo=;
+	s=k20260515; t=1797178503;
+	bh=o8eiIfOCkcTp1vABJdIM2fp32JE2z5AIMJXOB2zCzLA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P8ZNdzaTLLdQ4IFbLOoO2N16NM3eSE0OdNm1irdh1UcxZnvNS4UW+emwOMo25iX3I
-	 YgyllIEnWKGQpVmjKo4j0Z3BeYyD1qyTfWsOw9WLl4GDZsgap/t5lwwHkiOBy42UFj
-	 PJBA6SEUihd7zKAGq0xWu4fq4winp522Zvy5YtuFd4BO5UGjQzcC04McY/QIeQCWi+
-	 rWX2ml12UzBVqmjV5BV22+5GwkYfGJV9NZOzFKe13REPXnbFYEukfbahRja+9wLCHk
-	 7aDVZc0npu1tp5KxP+I9hdjdciYkCaZIaPeF2lSCTq87tm4oEV1JEWYalikfNoDrFK
-	 jqFj/QP3hzMaQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
-	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 01/10] platform/x86/amd: pmc: Release devres group before pci_dev_put()
-Date: Sun, 13 Dec 2026 16:13:19 +0000
-Message-ID: <20261213161447.3225155-2-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261213161447.3225155-1-lee@kernel.org>
-References: <20261213161447.3225155-1-lee@kernel.org>
+	b=Z34ezq/LNADlDUMamHoSW11zPx1AgYyPSqg8Ty4U1z949Bge0//ieZJ27JG/dXbMO
+	 aVAKTHJ+nTqFI30YX9C4Sfo/mDdonL7Y9BvuVPtkm8YEze99CD2VwVG3miyaeczODJ
+	 Rvp9274/KsbzmufxmyIw+IJOFCXGBfwQmgHCDprDDWZe679fsUh7WWa66s7weoLg3u
+	 a5GfelqIoxATaFQD2GItWBtkrMx2eTURhhEhyyqHQIYXIRhA/puzShEcyn6wVcrJm0
+	 0+891e+VL5zAwAbPeuB2leZ23YcthhPKkKtop8cWJXMC9qpmbMRBcjSY12DcV5Tgv8
+	 BNhIRP36HihmQ==
+From: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Arpit Saini <arpit.saini@oss.qualcomm.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mahadevan.p@oss.qualcomm.com,
+	rajeevny@qti.qualcomm.com,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Ayushi Makhija <ayushi.makhija@oss.qualcomm.com>
+Subject: Re: [PATCH v4] arm64: dts: qcom: sm8750-mtp: Set sufficient voltage for panel nt37801
+Date: Sun, 13 Dec 2026 10:14:37 -0600
+Message-ID: <179717849261.1234987.11550067062684835080.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261117-resend-upstream-attention-v4-1-3f11ab312d2f@oss.qualcomm.com>
+References: <20261117-resend-upstream-attention-v4-1-3f11ab312d2f@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,45 +72,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-amd_mp2_stb_deinit() drops its reference on pdev with pci_dev_put(pdev)
-before calling devres_release_group(&pdev->dev, mp2->devres_gid).  If
-that put releases the last reference on pdev, devres_release_group()
-operates on a freed struct device.
 
-Release the devres group before calling pci_dev_put(pdev).
+On Tue, 17 Nov 2026 11:24:44 +0530, Arpit Saini wrote:
+> The NT37801 Spec V1.0 chapter "5.7.1 Power On Sequence" states
+> VDDI=1.65V~1.95V, so set sufficient voltage for panel nt37801.
+> 
+> While 1.65V is within the range accepted by the panel, the power grid
+> documentation specifies L12B as a 1.8V rail, so set the minimum to 1.8V
+> to match what the hardware is expected to use.
+> 
+> [...]
 
-Fixes: 2dc77993cb5e ("platform/x86/amd/pmc: Add AMD MP2 STB functionality")
-Closes: https://sashiko.dev/#/bug/linux-65ffb871-dbdb-47e2-bb32-23c9d818b68a
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+Applied, thanks!
 
-v1 => v2:
- - Rebase onto latest linux-next (no functional change)
+[1/1] arm64: dts: qcom: sm8750-mtp: Set sufficient voltage for panel nt37801
+      commit: bf48271e14a32b44a0c287a41a54264f583e0902
 
- drivers/platform/x86/amd/pmc/mp2_stb.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/platform/x86/amd/pmc/mp2_stb.c b/drivers/platform/x86/amd/pmc/mp2_stb.c
-index 293cb4602fef..dd8283183717 100644
---- a/drivers/platform/x86/amd/pmc/mp2_stb.c
-+++ b/drivers/platform/x86/amd/pmc/mp2_stb.c
-@@ -213,11 +213,11 @@ void amd_mp2_stb_deinit(struct amd_pmc_dev *dev)
- 		if (mp2->mmio)
- 			pci_clear_master(pdev);
- 
--		pci_dev_put(pdev);
--
- 		if (mp2->devres_gid)
- 			devres_release_group(&pdev->dev, mp2->devres_gid);
- 
-+		pci_dev_put(pdev);
-+
- 		dev->mp2 = NULL;
- 	}
- }
+Best regards,
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+Bjorn Andersson <andersson@kernel.org>
