@@ -1,62 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797173951;
-	b=qPPiy6Ln1tWhzdW0s0HCaknk9flrBYmKhFCJPntWNJ8QIXJOVFW6pYL2j/OmrL6qeal3
-	 zix0vKdhcCn605hEKaLUpOnf9WBrrO9C1b3gnRVS3+otRkGZHfHMs66+fZJQSB7CirNrX
-	 wbWaqQl+HppHzxkuYq1xLee8a9Mi07gv58ex9ZFIIFjXiYVQ+6p8kARmkYm6krgnrHrlW
-	 SUyFWAERF9iDdBrg9KClr5tFJeCPVvZNL6DnUY4pEYJMbE+A6eGG6CJfnLdhzE3sfMxHq
-	 NI723s1ZpyYQpNsj1gJt3F9s6NaeFOo1N6t0ipQuVuKfRJY4LlgxAPjkqz7+UD0zJ8w==
+	t=1797174013;
+	b=D40oNx2H6irfCbrF0Qwua4Ix05M2sxwRLbD2ZP5DeT5o7aAmL2lT7BNG83Sa7QmTMvQo
+	 DvtGZU5fedb3c6d6BxGNT1peInrJz9EunApRnze2IS5LMtCJHLr5QeOqLsgXBhJ7ESfov
+	 ffAJKBYBqUI0rOVWjFSKCNOJuhHuIXSemS/TSwttmbEisMdXNPcopH+Fuoz+ghXZsSa8i
+	 v/Vmu8Dc4IYHFC7nfy1EwgLbhowHdzj3mBH+3Uqv5gXWnvW2lqAnEbezqysCfitdul+1R
+	 kkoEcVoirkQjQQNz3livULYXEVU3CRU7yr+jl/jGhxJDRfEvToB+L5kv1J53l52kt5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797173951;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=cqB769WhR5jfjqFzKq1d6vSifyrx+3gpgTuaQvgliMQ=;
-	b=wz1J4HrO5+P075d30QCzWOOY+VPzI3wsPR/GV/tlm5tP8fNaeujqzQMp2bL8WFVbTiNy
-	 kpQAsLGDQaz6TKSBItM0QPKHYiZYtUUJxFvq5T6FX5XTg9uaZZs/sawWTtCyTfbu4Lqml
-	 nUeCtCjfLHR9mNU2g8G4HWyaIDSTIuQ3NiaXH9/yhdXGxbEroTsiUwtStKIZS1HLFV3Rp
-	 mosmVYyC/WlbDN2ePWLRJldIq2H1YD6uGL2cqXd3AXbMruvW/eu5goRb8SL4vtUQW5vG5
-	 onwEeG9noBC76AaxuErNBFvK4PtVj3Z6aHn+TaVYv8Jeea0hIEvxlZikq2XRnmCWl8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797174013;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Qg41BVBhdNaXVapxJgQ9sf2Ml6pSjNl7rS5ndnIAtWw=;
+	b=Wgcl2VvPUJdvPrCE9+UIZsdhLxZPkiCmslgVlLus8ky3Ps060Y7spTRO2I0FUQaR64wf
+	 ly19u1AMNG9SkAxj59Fsx/jiyeGtL1ICLbkQK2OLxcsL+ysPHKvd0V1Og3ZSAi37xDI8h
+	 peLAx0yxjJpYkGArOAU+Ce/0aVhOqkxB5KF4OtN5VofQCdcW0kTDfHLiEMvO5q9cJ/5lN
+	 5rdbNFJYKz1a6GQYezQU0eNhe4WU2L5yJ/uwjbDCGkbXb+cCx4m2fpyxENXbfAt8uoVAL
+	 PHg+4M+jX2ARnUmREBdKeDZfCXocLZ6+rjbUrQupgl0APufTo+JsEpZCLyaJR9FmRwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SyjQ3d7f;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="NO/P5o7K";
+	arc=none smtp.remote-ip=91.218.175.173
+Received: from mta0.migadu.com (out-173.mta0.migadu.com [91.218.175.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E104F606A31D;
-	Sun, 13 Dec 2026 14:59:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25277606A32C
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 15:00:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25277606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SyjQ3d7f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92EEA1F00936;
-	Sun, 13 Dec 2026 14:59:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797173950;
-	bh=cqB769WhR5jfjqFzKq1d6vSifyrx+3gpgTuaQvgliMQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SyjQ3d7frB3oEBlZUxbeNsdv8VK690QoFg18iJguhFIPv0p3gfNirdaEX2mbGYj0Z
-	 /WQ/np+Us6EWD4Lep/Bht9KI3MLUnKeEPtU15KQozXTYiDGr0ot+dMP7ynZl7i44P9
-	 YcVhX4lRc/sw0CEuBuANXvJLjSHwP99chW2NH7m7uvjgO2wjO7yII+AC3wd3sV0Sc8
-	 B9qg4IpxiI+cHMkzuQk98ZZxb6cDSsZoDcm4EjpRwGChcuGrcV152wOWAZijPZ8n2x
-	 nxziwyKGLx8X76FC5vpfijfcZZshpXtAztf9+WNBaK+v0v+1iKWAv3mySzdNDbsAaP
-	 xpmlkg/Tm0hCg==
-Subject:
- Re: [PATCH net-next v10 2/3] net: mdio: Add Cortina CS7542 bus controller
-From: netdev-bot+sashiko@kernel.org
-To: filipp.dunsky@gmail.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- andrew+netdev@lunn.ch, Markus.Elfring@web.de, willemb@google.com,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Sun, 13 Dec 2026 14:59:09 +0000
-Message-ID: <179717394912.3136.14724983774892054825@kernel.org>
-In-Reply-To: <20261212-b4-cs7542-mdio-v10-2-acff498e6b00@gmail.com>
-References: <20261212-b4-cs7542-mdio-v10-2-acff498e6b00@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NO/P5o7K
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Ovr0oiozxl3l6IRLVitw/+/CzqhubImYL6J71paB1WE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797174008; v=1; x=1797778808;
+ b=NO/P5o7KT0E2JEdG98DDXVhxNxLvsiXqtBiVej2w2+rF/9RZ3v27LqiHwPpyYqhz7TOHuwyt
+ DOiqDZVwnT43ZGeX3h4OFY1uhvCBXppwnzL0zrPSHAkEWf6tvWKuGNYxKXWMfcFtxcpxe07WzWh
+ H4d7tkTmONs0EX3pKq7d4Y9A=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 7c9e3788e316e98e;
+	Sun, 13 Dec 2026 15:00:07 +0000
+X-Mizu-Trace-ID: 7c9e3788e316e98e
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <d99ebaef-2ff8-4e7d-b8b5-e0d2c1b9c8a4@linux.dev>
+Date: Sun, 13 Dec 2026 23:00:00 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,184 +58,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/3] Documentation/mm: generalize vmemmap optimization
+ documentation
+To: Muchun Song <songmuchun@bytedance.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
+ Jonathan Corbet <corbet@lwn.net>, David Hildenbrand <david@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org
+References: <20261213085404.18807-1-songmuchun@bytedance.com>
+ <20261213085404.18807-4-songmuchun@bytedance.com>
+From: Qi Zheng <qi.zheng@linux.dev>
+In-Reply-To: <20261213085404.18807-4-songmuchun@bytedance.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On 12/13/26 4:54 PM, Muchun Song wrote:
+> Hugepage Vmemmap Optimization (HVO) is no longer specific to HugeTLB. The
+> same shared-vmemmap scheme is also used by device DAX for ZONE_DEVICE
+> memory, and the implementation now provides two interfaces: section-based
+> and folio-based. Documentation/mm/vmemmap_dedup.rst still describes the
+> optimization from the HugeTLB point of view and does not cover this common
+> framework.
+> 
+> Replace it with Documentation/mm/vmemmap-optimization.rst. The new
+> document covers the shared vmemmap layout, the optimization threshold,
+> the restore path, both interfaces and their locking and TLB-flush rules,
+> and the architecture and hardware requirements for enabling HVO. The
+> interfaces and helpers are also documented with kernel-doc comments
+> included through a reference section.
+> 
+> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+> ---
+> v2:
+> - Rewrite the locking and deferred TLB flush rules for pteify,
+>    optimize, and restore separately (suggested by Sashiko)
+> - Drop the stale vm/vmemmap_dedup entry from Documentation/.renames.txt
+> - Introduce the vmemmap concept in the introduction, add a reference to
+>    memory-model.rst, and state that the optimization only applies to the
+>    sparse vmemmap
+> - Add kernel-doc comments and a reference section for the vmemmap
+>    optimization interfaces
+> ---
+>   Documentation/.renames.txt                |   1 -
+>   Documentation/mm/index.rst                |   2 +-
+>   Documentation/mm/vmemmap-optimization.rst | 268 ++++++++++++++++++++++
+>   Documentation/mm/vmemmap_dedup.rst        | 207 -----------------
+>   MAINTAINERS                               |   2 +-
+>   include/linux/vmemmap-optimization.h      |  33 ++-
+>   mm/hugetlb_vmemmap.c                      |   2 +-
+>   mm/vmemmap-optimization.c                 |  22 +-
+>   8 files changed, 322 insertions(+), 215 deletions(-)
+>   create mode 100644 Documentation/mm/vmemmap-optimization.rst
+>   delete mode 100644 Documentation/mm/vmemmap_dedup.rst
+> 
 
-- [Medium] The driver rejects MDIO transfers while marked suspended, and
-  the error it returns puts the PHY into PHY_ERROR.
-- [Low] cs75xx_mdio_xfer() does nothing to recover the engine after a
-  timeout.
-- [Low] The MDIO_CS75XX Kconfig help says the driver supports access
-  "retaining the prescaler configured by platform firmware".
-- [Low] MDIO_CS75XX depends only on OF_MDIO && HAS_IOMEM, but
-  cs75xx_mdio_probe() cannot succeed without a clock framework.
+LGTM.
 
---
+Acked-by: Qi Zheng <qi.zheng@linux.dev>
 
-net: mdio: Add Cortina CS7542 bus controller
+Thanks,
+Qi
 
-This adds a Clause 22 MDIO bus driver for the Cortina CS7542 controller.
-The bus is clocked from APB, and the MDC divider comes from
-clock-frequency or from firmware. Firmware must leave the controller in
-manual mode, and each transaction uses one bounded poll. System sleep is
-serialized with the MDIO bus lock, and transfers are rejected while the
-device is suspended.
 
-> diff --git a/drivers/net/mdio/Kconfig b/drivers/net/mdio/Kconfig
-> index 6f272fae4bb55..3fd35d6be760c 100644
-> --- a/drivers/net/mdio/Kconfig
-> +++ b/drivers/net/mdio/Kconfig
-> @@ -87,6 +87,18 @@ config MDIO_BCM_UNIMAC
->  config MDIO_CAVIUM
->  	tristate
->  
-> +config MDIO_CS75XX
-> +	tristate "Cortina Systems CS7542 MDIO controller"
-> +	depends on OF_MDIO && HAS_IOMEM
-
-[Severity: Low]
-Should this also depend on a clock framework, such as HAVE_CLK or
-COMMON_CLK?
-
-With CONFIG_HAVE_CLK=n, the stubs in include/linux/clk.h make
-devm_clk_get_enabled() return NULL. NULL passes the IS_ERR() check in
-cs75xx_mdio_probe(), and clk_get_rate() always returns 0:
-
-	priv->apb_rate = clk_get_rate(clk);
-	if (!priv->apb_rate ||
-	    cs75xx_mdio_frame_us(priv, U16_MAX + 1U) > UINT_MAX / 2)
-		return dev_err_probe(dev, -EINVAL, "invalid APB clock rate\n");
-
-So the driver can be built in that configuration, but every probe fails
-with -EINVAL and a misleading "invalid APB clock rate" message.
-
-> +	help
-> +	  Support Clause 22 PHY register access through the CS7542 MDIO
-> +	  controller, retaining the prescaler configured by platform firmware.
-
-[Severity: Low]
-Is this help text accurate? cs75xx_mdio_probe() keeps the firmware
-prescaler in only one of three cases:
-
-	if (device_property_present(dev, "clock-frequency")) {
-		...
-		divider = DIV64_U64_ROUND_UP(priv->apb_rate, 2ULL * freq);
-	} else if (!divider) {
-		divider = DIV64_U64_ROUND_UP(priv->apb_rate,
-					     2 * CS75XX_MDIO_DEFAULT_HZ);
-	}
-
-If "clock-frequency" is present, the firmware divider is replaced. If
-firmware left the divider at 0, a divider for the 2.5 MHz default is
-computed instead. In both cases cs75xx_mdio_configure() writes the new
-value to PER_MDIO_CFG at probe and again on every resume.
-
-The commit message mentions the clock-frequency override, but it does not
-mention the 2.5 MHz fallback for a zero divider.
-
-> +	  Transactions use bounded polling.
-
-[ ... ]
-
-> diff --git a/drivers/net/mdio/mdio-cs75xx.c b/drivers/net/mdio/mdio-cs75xx.c
-> new file mode 100644
-> index 0000000000000..61b88c7c6726d
-> --- /dev/null
-> +++ b/drivers/net/mdio/mdio-cs75xx.c
-
-[ ... ]
-
-> +static int cs75xx_mdio_xfer(struct mii_bus *bus, u32 addr, u16 data)
-> +{
-> +	struct cs75xx_mdio *priv = bus->priv;
-> +	int ret;
-> +
-> +	if (priv->suspended)
-> +		return -EHOSTDOWN;
-
-[Severity: Medium]
-Can this push a polled PHY on this bus into PHY_ERROR across system sleep?
-
-cs75xx_mdio_suspend() only sets priv->suspended = true. The hardware stays
-clocked and usable. From then until cs75xx_mdio_resume() runs, every
-transfer returns -EHOSTDOWN.
-
-A PHY state machine can still be running in that window. When the PHY
-has mac_managed_pm set, mdio_bus_phy_suspend() returns before calling
-phy_stop_machine():
-
-	if (phydev->mac_managed_pm)
-		return 0;
-
-The same applies to phylink_suspend() with mac_wol=true. That path only
-sets PHYLINK_DISABLE_MAC_WOL and turns the carrier off, without stopping
-the PHY. stmmac with PMT WoL is one example.
-
-The poll work runs on system_power_efficient_wq, which is not freezable.
-It can run after this device's suspend callback. On resume it can also
-run before dpm_resume() reaches this device. After a sleep longer than
-the 1s poll interval, the timer has already expired and fires right away.
-
-_phy_state_machine() tolerates only -ENODEV:
-
-	if (err == -ENODEV)
-		return state_work;
-
-	if (err < 0)
-		phy_error_precise(phydev, func, err);
-
-phy_error_precise() calls WARN(1, ...) and sets phydev->state to
-PHY_ERROR. phy_is_started() is then false, so the poll is not re-queued.
-On the MAC-WoL path, phylink_resume() does not restart the PHY either.
-
-Would this cause a WARN splat, or a panic with panic_on_warn? Would it
-also leave the link down after resume until the interface is brought down
-and up again?
-
-No other driver in drivers/net/mdio/ gates access this way. Returning
--ENODEV instead would not fix it either, because on -ENODEV
-_phy_state_machine() returns before re-queuing the poll.
-
-> +
-> +	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
-> +	writel(addr, priv->base + PER_MDIO_ADDR);
-> +	if (!(addr & MDIO_ADDR_READ))
-> +		writel(data, priv->base + PER_MDIO_WRDATA);
-> +	writel(MDIO_CTRL_START, priv->base + PER_MDIO_CTRL);
-> +
-> +	ret = cs75xx_mdio_wait(priv);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Low]
-What state is the engine left in after a timeout here?
-
-When cs75xx_mdio_wait() returns -ETIMEDOUT, the engine is not aborted or
-reset, and DONE is not acknowledged. The next call clears DONE, rewrites
-PER_MDIO_ADDR and PER_MDIO_WRDATA, and sets MDIO_CTRL_START. It does not
-check first that the abandoned frame has finished.
-
-cs75xx_mdio_wait() polls only MDIO_CTRL_DONE. If the stalled frame
-completes after the new call's DONE-clear write, the poll sees DONE
-straight away. Could the next read then return the old frame's
-PER_MDIO_RDDATA as its own result?
-
-The controller may sample ADDR and WRDATA live rather than latching them
-at START. In that case, could rewriting them mid-frame also put a mixed
-frame on the wire, for example a write to the wrong PHY register?
-
-The commit message notes that the engine can stall. How the hardware
-behaves when a timed-out frame completes late is not documented, so this
-has not been verified.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212-b4-cs7542-mdio-v10-0-acff498e6b00%40gmail.com
