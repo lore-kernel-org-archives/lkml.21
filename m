@@ -1,65 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797148069;
-	b=G9TJnvNXRhsnRH76Y+dTdvnB7fn7aHrTD48RN7cCQ6tAbxCKEwzPai967j70LdpGndaa
-	 p0w7hh8hGE5A2lCcXRgjCmDuHdLH8QAooLsTAuxSLGs1Ijc6LkxKvmOg+wMAmZ65Bey2l
-	 gINDRtVs5fWbVrw41CzpZIEC/OUfd40qGQgNWnra6/ldMWG3UhabifmRM3CtDTc//asYi
-	 SS14wDjwCk1lJ4svnsqFHL3KRmqg6OgohwTgrK+hwt/M/uOCcqGdqQ5vs1VOkVfjEbCVw
-	 HrdambfFHVaKqMQJreNq1d33UNLkg2Zka0SLoi97gVQh2lCgEkEaJK/8qi/Ahgb9tYg==
+	t=1797148202;
+	b=mxyvh9ulA1IAFf9EKdfIBt7NYWkE99dgBgwZcaP/MdxY0xVCRXSsHa8SDs3W9sDYFYCG
+	 u2b414rbwtH/tZKl7AeDmaZr1CQSW6ZMR8GUJvPa15/wVQ/hbhoayJX8YusQA6TH719m9
+	 Snbz2rl20r1awBCJz4a0roBMVdBzTOtaLcWhIl/H9YbWy0vaR7hjs/FbwVMUl2j55or+X
+	 h0cVXrhwwqisTKC8x0IFAhyixdye4FkkL7y79etuTHAdcGhKVQuNii/Xj3dum28XTbrAl
+	 gB8UsVSDzXmiFY4xJmQmRBVfb7cZ3UEHEmDYaxug9wEuJ60x8wmh35qux105fXsSijg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797148069;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=FR2hr1tjO4kMuZ77syAqZq+Xhdt/SJvb8gww4qT24xo=;
-	b=dJUReLZmO5Q6ODnz92zrs7kVdg02wYDH/svWN98xxEs7oQxKRcBER9iJXih5fkwG+TBF
-	 P2tEE8T/YdPfeYuLSKg2Wp3VA3TwloFFhC+cRcLTpZosVLXGrwU7vaIWZ/0aZpvcblWvr
-	 IQ8Tcj2P/kkCADPQ7+JxndoNoTa/F9/ZlvlNfMiVYL/MUfFBqVIhTruvDsN88+qAy/ccZ
-	 WAwRgiekL+Ch5JF6TcKGH4yq0x7rnoRNLpM5rEEgg5A8JC7A1269E5jd+JRNG79IzzVuu
-	 1AS1tnPhvThSElKagzlBLpIg2Z+hhzq3w6zVJqRrzujId454PxMNcBlymgKxcIFe1kQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797148202;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=Nc8CzO5z/yjXfLXy6Vz5UBQaXkwuojD/WVDhUe36wso=;
+	b=NBBd3BLnHcQjawiEoQbluxtTxNt3WpIAGTZ/cg6fNFIBdyVurpOaVJIyFZRazbqcypE1
+	 x2baQ2mEsBWQZYzSA3EDZs9yhTzzMFIxn+6aL6A6VUIaSaw/zD5R2sjeIdTtOtKxkMo+a
+	 RDFWvsqOy82D2XKKKF0/gSBV92GeQfN30r7Zu3yIn1qwRNBXwY1F7MOFc9n+VrZj0pnzM
+	 j7xmRTOk4A5a3bpoSewwU4zA+WcYLvi7J61yavKn7BAq0qrCr1VxrkUQwgl0c0krd8NzR
+	 KPXLMFgLJDxzIPQO2d/R0VjGn0V9SIfn0KwDLVmkSFWrhy28Jt54tWEvyZz6VFmA0CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=omErpMrI;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAXTPHOt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5132B606A330;
-	Sun, 13 Dec 2026 07:47:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5132B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC568606A31D;
+	Sun, 13 Dec 2026 07:50:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=omErpMrI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=FR
-	2hr1tjO4kMuZ77syAqZq+Xhdt/SJvb8gww4qT24xo=; b=omErpMrIhpsLDkNACQ
-	Q2IUF6bB2cNum2TT6n08cmR31fPtx9XHYOKst6kPiVNJMMy6SXzwgRRueQIWSu40
-	ITfh8ylnj+pGRjSpstzuV+LfRiebN3cnG9W1pXV6V3ugKcV5+qLdX9nTgZY9AYGL
-	Y1uJiqklpVODMixa9Ky7z+7C8=
-Received: from DESKTOP-8BCJEBG.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wBnRSJ0TR5rdrS3OQ--.11308S2;
-	Sun, 13 Dec 2026 15:47:01 +0800 (CST)
-From: Yi Lu <cod2643377464@163.com>
-To: Ulf Hansson <ulfh@kernel.org>
-Cc: Yi Lu <amatri@whu.edu.cn>,
-	Jing Chen <chenjing@whu.edu.cn>,
-	Cong Wu <cnacwu@whu.edu.cn>,
-	Ruichao Liang <ruichao.liang@ntu.edu.sg>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	linux-pm@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] pmdomain: imx8m-blk-ctrl: Fix PM reference leak on power-on failure
-Date: Sun, 13 Dec 2026 15:47:01 +0800
-Message-ID: <20261213074701.421-1-cod2643377464@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAXTPHOt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 025261F00936;
+	Sun, 13 Dec 2026 07:50:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797148202;
+	bh=Nc8CzO5z/yjXfLXy6Vz5UBQaXkwuojD/WVDhUe36wso=;
+	h=Date:From:To:Cc:Subject;
+	b=dAXTPHOt5OZviMa7rH+7CpJSeJDgRBFa4/7co2IrizUuNp3jsVCGlvsYONfdbrLaj
+	 sVNX98nx2argzdJKFkEPzPCFPGa8eSj48gw65vaay0vyH3qQ/6AF4ioWPN6kkGs1xo
+	 wDgBxXY0HynsCn29/IZ7wSCC00gfeqTqr+WtS4n9GCksEdsXlL9tnG0wvpppfmty0j
+	 5Ikix3gwx2AYv2lcX5vpEkXV5LT84XgTZonMGikieAcnlL0c7p47t8fe52FBH4zRoG
+	 Xkb7XbQ0w7SWByVpObK+odSik9XIVy+0KOB5KWeOQWW243CfrEnsq+Nrv43H1qWGPC
+	 zFlCFz1GLoQ1Q==
+Date: Sun, 13 Dec 2026 08:49:58 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: lkml <linux-kernel@vger.kernel.org>, 
+	linux-i2c <linux-i2c@vger.kernel.org>, Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+	Andi Shyti <andi.shyti@kernel.org>
+Subject: [GIT PULL] i2c-fixes for v7.4-rc7
+Message-ID: <ax5M--DMjTQ-s9KK@zenone.zhora.eu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,59 +56,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wBnRSJ0TR5rdrS3OQ--.11308S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Cw45ArWxCw18Xr47Wr4xCrg_yoW8ury8pa
-	1Dtr92yayxXa1IyFWqkr12vF98G34UAFW8Jw1rK3Wavr1rJFyDK34rWrn29Fs0yr95ZFWj
-	vF4fGw13CFnI9FJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jztC7UUUUU=
-X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC8xXSwGseTXXShQAA3u
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-From: Yi Lu <amatri@whu.edu.cn>
+Hi Linus,
 
-In imx8m_blk_ctrl_power_on(), after waking the bus domain, the driver
-calls pm_runtime_get_sync(domain->power_dev) to power up the upstream
-GPC peripheral domain.
+here is the I2C fixes pull request for v7.4-rc7.
 
-Because pm_runtime_get_sync() increments the runtime PM usage counter
-even on error, jumping to clk_disable when it fails leaves
-domain->power_dev's usage count elevated by one and prevents the
-peripheral domain from suspending. Commit 3d4f1d7bbd4b ("pmdomain:
-imx8m-blk-ctrl: Use pm_runtime_resume_and_get()") converted the other
-three pm_runtime_get_sync() sites in this driver, leaving this call
-unconverted because it lacked pm_runtime_put_noidle().
+This time we have a few fixes for transfer error handling,
+including two potential DMA buffer double frees and an infinite
+loop in the clock divisor calculation in octeon.
 
-Use pm_runtime_resume_and_get() for domain->power_dev as well so that
-the runtime PM usage reference is dropped on failure, matching the rest
-of the driver.
+Wolfram helped me out with a few patches this round. I've merged
+his pull request with two fixes for bus recovery in riic and a
+runtime PM cleanup in sh_mobile.
 
-Found by static analysis and cross-compile tested for arm64 with
-CONFIG_ARCH_MXC=y, CONFIG_SOC_IMX8M=y, CONFIG_IMX_GPCV2_PM_DOMAINS=y,
-and CONFIG_IMX8M_BLK_CTRL=y.
+Thanks,
+Andi
 
-Fixes: 2684ac05a8c4 ("soc: imx: add i.MX8M blk-ctrl driver")
-Cc: stable@vger.kernel.org
-Reported-by: Jing Chen <chenjing@whu.edu.cn>
-Reported-by: Cong Wu <cnacwu@whu.edu.cn>
-Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
-Signed-off-by: Yi Lu <amatri@whu.edu.cn>
----
- drivers/pmdomain/imx/imx8m-blk-ctrl.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
 
-diff --git a/drivers/pmdomain/imx/imx8m-blk-ctrl.c b/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-index 7d67357..7d37316 100644
---- a/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-+++ b/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-@@ -132,7 +132,7 @@ static int imx8m_blk_ctrl_power_on(struct generic_pm_domain *genpd)
- 		regmap_set_bits(bc->regmap, BLK_CLK_EN, data->clk_mask);
- 
- 	/* power up upstream GPC domain */
--	ret = pm_runtime_get_sync(domain->power_dev);
-+	ret = pm_runtime_resume_and_get(domain->power_dev);
- 	if (ret < 0) {
- 		dev_err(bc->dev, "failed to power up peripheral domain\n");
- 		goto clk_disable;
--- 
-2.43.0
+  Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
 
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/andi.shyti/linux.git tags/i2c-fixes-7.4-rc7
+
+for you to fetch changes up to 05095bfe7562ed171e2b1154139dd70f3f63117f:
+
+  Merge tag 'i2c-for-andi-fixes-7.4-rc7' into i2c/i2c-fixes (2026-12-11 11:49:41 +0100)
+
+----------------------------------------------------------------
+i2c-fixes for v7.4-rc7
+
+Fixes mainly around transfer error handling, DMA buffer cleanup
+and bus recovery, including three patches from Wolfram's pull
+request.
+
+- cgbc: properly check transfer status and propagate errors
+
+- imx-lpi2c, qcom-geni: clear DMA buffer pointers after freeing
+
+- octeon: fix infinite loop when calculating clock divisors
+
+- riic: fix bus busy timeout and bus recovery handling
+
+- sh_mobile: balance runtime PM on probe failure
+
+----------------------------------------------------------------
+Andi Shyti (1):
+      Merge tag 'i2c-for-andi-fixes-7.4-rc7' into i2c/i2c-fixes
+
+Lee Jones (3):
+      i2c: imx-lpi2c: Clear rx_cmd_buf pointer after freeing in lpi2c_imx_dma_xfer()
+      i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
+      i2c: cgbc: Propagate hardware errors when polling read status
+
+Markus Haberlander (1):
+      i2c: cgbc: Fetch the status of a write transfer
+
+Ramesh Shanmugasundaram (2):
+      i2c: riic: Fix the bus busy poll timeout units
+      i2c: riic: Wait for bus free after bus recovery
+
+Suyuan Wang (1):
+      i2c: sh_mobile: Disable runtime PM on probe failure
+
+Tanmay Jagdale (1):
+      i2c: octeon: Fix infinite loop in clock divisor calculation
+
+ drivers/i2c/busses/i2c-cgbc.c        | 43 +++++++++++++++++++++++++++++++++++++------
+ drivers/i2c/busses/i2c-imx-lpi2c.c   |  4 +++-
+ drivers/i2c/busses/i2c-octeon-core.c |  4 ++--
+ drivers/i2c/busses/i2c-qcom-geni.c   |  2 ++
+ drivers/i2c/busses/i2c-riic.c        | 36 ++++++++++++++++++++++++++++++------
+ drivers/i2c/busses/i2c-sh_mobile.c   |  5 ++++-
+ 6 files changed, 78 insertions(+), 16 deletions(-)
