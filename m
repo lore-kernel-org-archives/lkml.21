@@ -1,91 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182823;
-	b=afPwsROhvtGY4H/2r8GlZYPBqkyI7sp6QkugTel8y8tgraiw8lt6QCL7qe5hLGtL7QA/
-	 bwvO9EdQX6Lus8xkD2EbWEDRlh0JTuRwuG2Zvi6cjrwqQzyy3vbDOgZu1iTsTl20nZ9HX
-	 288hWChPDeMQSTHl0oAS42ttnaFgY2TZ9oJsPure8yMkglbxXjq5FHogU+naW+TNu1N7/
-	 HMaQXsQso67HtN6sQM504WU5C4s5Fzkh4FzJ1oaKF7cqMNNM+2Zhy6+kKvb+9YschU+GL
-	 y1fwVH2AxJyTptRijwI6cDMgbZ7eNOP9KC9NrE5IS7hTu7JlZHcF/lZ2pC8or1perkw==
+	t=1797182857;
+	b=iZHlvwIL0BKPUYAt+sd2xUJ3zbVzXKEZLLtMPjG/pLdEFm6wEf1PRp8s8ZhQPR1zFgr8
+	 ZuS6M1w7Ug568hC69Iji6zKUFVX+R3CcY5BnxXYe/CQTUSOjsYpyxl58Ma1tJqSwd8g8P
+	 srJbquCXuZerHMfY4rYr5gJb+AVPxEx8SyIP5Rk8Mt/F5HuZMuVcwb2k8vSTS0tgt9IM9
+	 8/vghQqdOBFg37BB0ho9dDi5ZxcLdNfRH9EWzbV8Fbr7hBZUduyKjUPm8jTTuXgiThpeP
+	 yR0DjM8deGbPHmMCMzEL7S1jlqTDYuq0IRvHBbdc2/MpAJQRp4zIdA6mT7nw9GCQpZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182823;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zK7sa4JD8uuzw5T+3ykQgWJq3xw3LrTKVqIBw5QFWiI=;
-	b=TruanrFNe07hHgQjyi6Q2QuARM8KaT18c+kuAlMCqGN/i0Hoj50DuNCo91Lxpgv5OwqK
-	 0WjgySWR4iVAztjEgos0PcyVcDYb0VR7w/tsc29Dg0DXRnEt/JB1fmnt7Tz1YGRgT7JmI
-	 JQa16qcfWjm9WtAKb0qqza5EBxEtzZ93wWUOoxx8UpSboy8APfiLHfRcH+yXbf3uen2O7
-	 YUahxBHn/1U3+ZIddrSXHmt1gBmcDBbsbls1g5/vcRYU0A+GtkeCCd9Di67Gj2y+X0SDv
-	 tiEqcEKvNjlgrTEiWsQqilFSuGLte4KjZV6KF7m3t9O4cdQbbzIzkqEz6dS3eiEm2Rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182857;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=FFYuKeXC91t46QxjIsdVG7Jwp9umGoPOLH4DjCLTxfM=;
+	b=ldtvIQOyhODDCbo4QsNyx/+2OuTQ4CcBAVaUdPY6W5opt1oIjvD8UDOYm+ydxPyZf1Jf
+	 XC7/vd9d0Ga+tQ0qeKgTIQT6RI4YqehfLzVwIftEIoeFV7gQwk93n6cCvp68ZzSWicYCm
+	 0Ms+EXBaqR+fbmuRP5xxYWtwJ0m/PI+B1G6WuBS1EgzRMh0/0adsDf1l5HAK2pukrs2rH
+	 6X4JHAAmA/x/xUlc6dOcMNHrc//8RzTSUF7Tua6IW3MM/T3UK96z1eU89h0XApA6YiqBo
+	 OfDGJgYXFbpvXcdYIJl4Ro/UfI3115eKP4jBVtAKAieM0N0tF2fE56IAroK1Srsy+3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i7MpRn8P;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BInIbQsS;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D0DA606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:27:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D0DA606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36A5F606A32E;
+	Sun, 13 Dec 2026 17:27:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36A5F606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i7MpRn8P
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso1283608f8f.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 09:27:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797182822; x=1797787622; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zK7sa4JD8uuzw5T+3ykQgWJq3xw3LrTKVqIBw5QFWiI=;
-        b=i7MpRn8P1QG0xvjp+YTwSClH6Uc8tJBgJoca6rbskFaU6Wnvy27ZqqzMa0uEN5N0iZ
-         XdOLR6jmZGLCNumvbgEGaV6319awfY0V3pJEt7Xd/mdCn4iA8plObTnzh2xa6BOtDjIl
-         3oTxDeRHpoiwEiBLPQ08a35HZAsjX0LgyXDrhhqTxDYypeUbS8qKkxH1GBy4rRVuyYnA
-         6+/n5VpXTCEm/yEsKGP9Mps9UorGTVFzZP40l+r7B6uOycTKZTtXMFgfBvVCs0S9IT2R
-         Ug3lJoR7uSq4Tbrb+Xd8CrHsOhJL13G42CJRChbgCwr4uHPSjYcMOBtB58h7JG8f8ana
-         uHUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797182822; x=1797787622;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zK7sa4JD8uuzw5T+3ykQgWJq3xw3LrTKVqIBw5QFWiI=;
-        b=H2dSS8BSPVcSzH/AuxndtbytBauHTBN7YpH8KXBXpuuNlOTBqgHurPFXbobGRAheN7
-         9eT0okQY/jhES13kK+oefVAoWR+IS/6YNxynhQnWz6Eq5x2sf/jgumwgFr5ptiHrTg4B
-         gQLSEJSoNCnUljGZcVDOphc6bHZ7OWH4COv0EIVUOtDia5+RJpvCFV46OSNjKxm5Z/5a
-         1EL4n69YAj8R2jPU4cQwD8/N5i4qtdfOyFEiHHEPpun9QU2cHDbE2hf8+OPyhFXZD3it
-         CeAIJRlAU8Lm0GAP4zchPG+9zDy+88Sh5FSkRJPsqLh++6aQTKbftGIE2oweNzlGojGU
-         UquA==
-X-Forwarded-Encrypted: i=1; AL+hErHnHQ2/EffwJEaePFa5DjzeRUmFYSuDul1gdMGRp/URM0Qd7UuUM+2wY9XXJGfA1ub7GmrJXqnHoPlAowg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/gQkTHb8y3NKpp+M7bmI8D5z1s10Og8jhCwF4hJRNS6NwU8uvI
-	BWB0wD0EmcprMYesTlmKuQ168kYAHLZ1sk7d9wc4R5TYZMeqnxXq/HBbOrpR/eqjkQg=
-X-Gm-Gg: AZFdTZf/yDOLZnUi/NS1fS0/9ERd8LtBKcSL4yFrbsKtDESnTBKbnUfzTsU/jEeUIYU
-	QU7EHjn3WqDN0EZzlpGrlPWOGg00BuswnePhR8wzKEKkd3m+XOhnfVsYI96uPffmAMc7H2mbTYY
-	ezbAkh9H+TVAPLL1VPZPI0LUUjP2EQBQAMWcF2dIhhunq0Ry4f4FxPaDKrfWBQokBO7Adg6e8NL
-	eMmlIhEJ9bfbwwF6+/prmS/phZql+Hfu1OWdKs592zmgKJAuR5Tfz7h/jcZ3ORpiAgm35KK+ett
-	FN9Pz0LaTNvqvH2iZTK5alN6W6bQ0x1VPYOlDnagofA/6LfuZ6fmbI/cRICsYb7ROuamW5pBVuZ
-	W01Le9QyeRqP/jreaanF/D+1MYB46+/oRbLE7YblUSMnyeeclQYulLW2uPc/YhIX5rVNNW47egD
-	BS7LcJT5zAkmj/MM+xEDI5nWZtoFsVsa/40PecW9fzy+Gukt+DoyPp484R2JClK5fc8Ou6sjmJu
-	ogKGYdQIDtCS8BoAgmisLpjvo0vyVkw50q7iLK6Ln+fVeXdnBPw2KuxTmd0t5DlK/5qrNWfPTud
-	AvWCdMyWBVCqV3j+/+qYGHlSHvxlApjo9Vopo66ePZ5yvgKcd0bwYBI2VoOwLbBxarUpWpU=
-X-Received: by 2002:a05:600c:468a:b0:4bc:2ae7:6dad with SMTP id 5b1f17b1804b1-4bc34d7c74fmr85082235e9.23.1797182821475;
-        Sun, 13 Dec 2026 09:27:01 -0800 (PST)
-Received: from DESKTOP-OL07BOP.localdomain ([87.116.177.70])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7acc02sm206177425e9.14.2026.12.13.09.27.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 09:27:01 -0800 (PST)
-From: Hristos Nenkov <nenkov2004@gmail.com>
-To: nathan@kernel.org,
-	nsc@kernel.org
-Cc: linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH] modpost: Index modules when reading symbol dumps
-Date: Sun, 13 Dec 2026 18:26:39 +0100
-Message-ID: <20261213172639.212899-1-nenkov2004@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BInIbQsS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=FF
+	YuKeXC91t46QxjIsdVG7Jwp9umGoPOLH4DjCLTxfM=; b=BInIbQsS2qR/6uhZcT
+	j1gK33mFkpd+Y1Q60nUph/mcv1f6GBoWi7qXwflfTN3E34h76mSmmnImo+UOjCyA
+	SlnTJxBH2Lo2Ebt8Stp2v8rcLJSipbVQF8oMu2/d8pDoEFnQ8b9n8VZvCzQmeDY3
+	wKw834hogsyXeQ6dzSrizaFfU=
+Received: from localhost (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgDXFHl71R5ruzSeKQ--.54225S2;
+	Mon, 14 Dec 2026 01:27:24 +0800 (CST)
+From: Yong Zhang <zy349931@163.com>
+To: andersson@kernel.org,
+	konradybcio@kernel.org
+Cc: abelvesa@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yong Zhang <zy349931@163.com>
+Subject: [PATCH v3] arm64: dts: qcom: sm8550: fix the swr2 port configuration
+Date: Mon, 14 Dec 2026 01:27:22 +0800
+Message-ID: <20261213172722.9618-1-zy349931@163.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261213171731.26596-1-zy349931@163.com>
+References: <20261213171731.26596-1-zy349931@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,161 +70,87 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PCgvCgDXFHl71R5ruzSeKQ--.54225S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAr1kXrWDur45tFy5Wr1UGFg_yoW5WrW7p3
+	W7ZrZ7WFn29F15tFyYqFyFgwsxAan0ya98Wrn8WryjkrW5Zw1kKr1ftw1SgF15XFWrW3yI
+	9a1SgrWIqrnruFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piAuciUUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6Rz2+2se1XxPQgAA3p
 
-read_dump() looks up a module for each exported symbol by walking
-the list of modules. With many distinct paths this repeatedly scans
-the same entries, even for consecutive symbols from one module.
+The TX SoundWire controller at 6d30000 has one output port, so adding it
+to the port tables shifts the DAI indexes by one.  The capture links still
+point at <&swr2 0>, which now selects that output port instead of the first
+input port, so they no longer reach the microphone.  Point them at
+<&swr2 1>, matching the port order introduced by the sm8550.dtsi change.
 
-Keep the previous module for the duration of a single read_dump()
-call. On a name change, look up the path in a hash table and compare
-both the full module name and the dump filename. Keep the module
-list for ordered traversal.
+The sm8550.dtsi part of this fix is already in your tree as commit
+0d3ab4b8d41e ("arm64: dts: qcom: sm8550: fix the swr2 port configuration");
+v3 only carries the four board files on top of it, so that it applies
+cleanly.  Feel free to fold it into that commit.
 
-The index adds 8 KiB of BSS and 16 bytes per struct module on the
-tested 64-bit host.
+The same change is used on the Xiaomi Pad 6S Pro (sm8550) and capture
+works there.
 
-On an x86-64 WSL2 host, run modpost -e -i on the Module.symvers
-from Ubuntu linux-headers-6.8.0-155-generic (1,233 distinct module
-paths). Median elapsed time in ms over 12 runs per variant:
-
-  target / toolchain    original   index   index + cache
-  x86-64 GCC             102.425  28.336          26.089
-  x86-64 Clang            96.165  21.527          20.374
-  arm64 Clang            100.616  22.877          31.392
-
-The middle column uses the same index without the last-module
-shortcut. All modpost binaries ran on the host, including the one
-built for the arm64 cross-build.
-
-External make M= tests used a provider and consumer. Two additional
-workloads imported 16,000 synthetic exports from 1,000 modules,
-grouped by module or interleaved. The consumer .ko, .mod.S,
-Module.symvers and modules.order matched across all variants.
-The x86-64 GCC and arm64 Clang builds used CONFIG_MODVERSIONS.
-The x86-64 Clang build disabled it.
-
-AI assistance: At my request, OpenAI Codex implemented the index
-and cache, prepared the comparison harness and commit message and
-analyzed the WSL measurements.
-
-Signed-off-by: Hristos Nenkov <nenkov2004@gmail.com>
+Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
-Tested against kbuild-for-next at
-  1fe824029e30e5192eeeee71c4259ad2d8d64b00.
+ arch/arm64/boot/dts/qcom/qcs8550-ayntec-common.dtsi | 2 +-
+ arch/arm64/boot/dts/qcom/sm8550-hdk.dts             | 2 +-
+ arch/arm64/boot/dts/qcom/sm8550-mtp.dts             | 2 +-
+ arch/arm64/boot/dts/qcom/sm8550-qrd.dts             | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
 
-Median external make M= times in ms over 12 rounds on x86-64 GCC:
+diff --git a/arch/arm64/boot/dts/qcom/qcs8550-ayntec-common.dtsi b/arch/arm64/boot/dts/qcom/qcs8550-ayntec-common.dtsi
+index d567708f1..c48011f25 100644
+--- a/arch/arm64/boot/dts/qcom/qcs8550-ayntec-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/qcs8550-ayntec-common.dtsi
+@@ -241,7 +241,7 @@ wcd-capture-dai-link {
+ 			link-name = "WCD Capture";
+ 
+ 			codec {
+-				sound-dai = <&wcd938x 1>, <&swr2 0>, <&lpass_txmacro 0>;
++				sound-dai = <&wcd938x 1>, <&swr2 1>, <&lpass_txmacro 0>;
+ 			};
+ 
+ 			cpu {
+diff --git a/arch/arm64/boot/dts/qcom/sm8550-hdk.dts b/arch/arm64/boot/dts/qcom/sm8550-hdk.dts
+index e75e3b878..6dca8c59f 100644
+--- a/arch/arm64/boot/dts/qcom/sm8550-hdk.dts
++++ b/arch/arm64/boot/dts/qcom/sm8550-hdk.dts
+@@ -239,7 +239,7 @@ cpu {
+ 			};
+ 
+ 			codec {
+-				sound-dai = <&wcd938x 1>, <&swr2 0>, <&lpass_txmacro 0>;
++				sound-dai = <&wcd938x 1>, <&swr2 1>, <&lpass_txmacro 0>;
+ 			};
+ 
+ 			platform {
+diff --git a/arch/arm64/boot/dts/qcom/sm8550-mtp.dts b/arch/arm64/boot/dts/qcom/sm8550-mtp.dts
+index 7b191c955..269dda830 100644
+--- a/arch/arm64/boot/dts/qcom/sm8550-mtp.dts
++++ b/arch/arm64/boot/dts/qcom/sm8550-mtp.dts
+@@ -146,7 +146,7 @@ cpu {
+ 			};
+ 
+ 			codec {
+-				sound-dai = <&wcd938x 1>, <&swr2 0>, <&lpass_txmacro 0>;
++				sound-dai = <&wcd938x 1>, <&swr2 1>, <&lpass_txmacro 0>;
+ 			};
+ 
+ 			platform {
+diff --git a/arch/arm64/boot/dts/qcom/sm8550-qrd.dts b/arch/arm64/boot/dts/qcom/sm8550-qrd.dts
+index a3ab0bd3f..cfdc8786d 100644
+--- a/arch/arm64/boot/dts/qcom/sm8550-qrd.dts
++++ b/arch/arm64/boot/dts/qcom/sm8550-qrd.dts
+@@ -164,7 +164,7 @@ cpu {
+ 			};
+ 
+ 			codec {
+-				sound-dai = <&wcd938x 1>, <&swr2 0>, <&lpass_txmacro 0>;
++				sound-dai = <&wcd938x 1>, <&swr2 1>, <&lpass_txmacro 0>;
+ 			};
+ 
+ 			platform {
+-- 
+2.56.1
 
-                           original    index   index + cache
-  provider clean            618.974  612.957        613.895
-  provider incremental      429.320  439.639        427.538
-  grouped clean             745.657  676.292        670.525
-  grouped incremental       527.624  489.223        485.978
-  interleaved clean         651.523  613.844        622.888
-  interleaved incremental   473.018  432.471        435.624
-
-The shortcut beat the index alone in 23 of 48 paired builds with
-the extra dumps. The grouped no-op control varied by 5.7% between
-the baseline and the patched runs even though modpost did not run.
-Would you prefer the index alone given the mixed cache results?
-
- scripts/mod/modpost.c | 39 +++++++++++++++++++++------------------
- scripts/mod/modpost.h |  2 ++
- 2 files changed, 23 insertions(+), 18 deletions(-)
-
-diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
-index 811a45b..debd04d 100644
---- a/scripts/mod/modpost.c
-+++ b/scripts/mod/modpost.c
-@@ -180,18 +180,6 @@ char *get_line(char **stringp)
- /* A list of all modules we processed */
- LIST_HEAD(modules);
- 
--static struct module *find_module(const char *filename, const char *modname)
--{
--	struct module *mod;
--
--	list_for_each_entry(mod, &modules, list) {
--		if (!strcmp(mod->dump_file, filename) &&
--		    !strcmp(mod->name, modname))
--			return mod;
--	}
--	return NULL;
--}
--
- static struct module *new_module(const char *name, size_t namelen)
- {
- 	struct module *mod;
-@@ -2473,12 +2461,31 @@ free:
- 	free(buf.p);
- }
- 
-+static HASHTABLE_DEFINE(dump_modules, 1U << 10);
-+
-+static struct module *get_dump_module(const char *filename, const char *name)
-+{
-+	unsigned int key = hash_str(name);
-+	struct module *mod;
-+
-+	hash_for_each_possible(dump_modules, mod, dump_node, key) {
-+		if (!strcmp(mod->name, name) && !strcmp(mod->dump_file, filename))
-+			return mod;
-+	}
-+
-+	mod = new_module(name, strlen(name));
-+	mod->dump_file = filename;
-+	hash_add(dump_modules, &mod->dump_node, key);
-+	return mod;
-+}
-+
- /* parse Module.symvers file. line format:
-  * 0x12345678<tab>symbol<tab>module<tab>export<tab>namespace
-  **/
- static void read_dump(const char *fname)
- {
- 	char *buf, *pos, *line;
-+	struct module *mod = NULL;
- 
- 	buf = read_text_file(fname);
- 	if (!buf)
-@@ -2490,7 +2497,6 @@ static void read_dump(const char *fname)
- 	while ((line = get_line(&pos))) {
- 		char *symname, *namespace, *modname, *d, *export;
- 		unsigned int crc;
--		struct module *mod;
- 		struct symbol *s;
- 		bool gpl_only;
- 
-@@ -2520,11 +2526,8 @@ static void read_dump(const char *fname)
- 			continue;
- 		}
- 
--		mod = find_module(fname, modname);
--		if (!mod) {
--			mod = new_module(modname, strlen(modname));
--			mod->dump_file = fname;
--		}
-+		if (!mod || strcmp(mod->name, modname))
-+			mod = get_dump_module(fname, modname);
- 		s = sym_add_exported(symname, mod, gpl_only, namespace);
- 		sym_set_crc(s, crc);
- 	}
-diff --git a/scripts/mod/modpost.h b/scripts/mod/modpost.h
-index 7ba64fd..310ade8 100644
---- a/scripts/mod/modpost.h
-+++ b/scripts/mod/modpost.h
-@@ -111,6 +111,7 @@ struct module_alias {
- /**
-  * struct module - represent a module (vmlinux or *.ko)
-  *
-+ * @dump_node: hash table entry for modules loaded from a symbol dump
-  * @dump_file: path to the .symvers file if loaded from a file
-  * @aliases: list head for module_aliases
-  * @no_trim_symbol: .no_trim_symbol section data
-@@ -120,6 +121,7 @@ struct module {
- 	struct list_head list;
- 	struct list_head exported_symbols;
- 	struct list_head unresolved_symbols;
-+	struct hlist_node dump_node;
- 	const char *dump_file;
- 	bool is_gpl_compatible;
- 	bool is_vmlinux;
