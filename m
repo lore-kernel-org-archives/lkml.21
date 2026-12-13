@@ -1,45 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797185316;
-	b=Zpq/XIF2Zh7lqJyFDQaM6nX3equdFyAwMbxTgAK94oopIeRybiBObG+eZ+YYzPoXnDck
-	 qxC3+LqjowbfXWIswWgvmgaMZPgwYNSGy/yMA2n/OrpEHXnhxo80TR9X9S8Vh89ueSpji
-	 Xh/CQkOROtsJ9COFJsX3HKb5PjQU9HSWuspVzx5PCYiKJ0rbrG00xSqUdcSVPoCsH0c2i
-	 mGBXPDyFLrH5HNA/0ulb7ry95oEl6Ial9xmbbQeB9KJznWQBl4IqjstcoeYey2A0OTXOR
-	 fzyB3/GyU3DRTWLQxxvi5j4rGDDRPT+CD1UoT1WBJrCRMwWYI7fZYT0GP3yeWH0LJig==
+	t=1797185350;
+	b=vImpn+YFbkDzchx6ysRnJS2OwKUWseP8bHjtl63jZg2rPPX2KFIPYnVyReFkbWwjH5ls
+	 q5KgVfT5o6RVA/1XONy0JTIn2hRC8ELTTc/xTiH6T0ltzf2O4T7oM6Eqfv7HWF3xgEEdC
+	 k8tCtrm2Z81ZvhNDkneA9QKnRhJNtfIG9EcwzTOvRotuusa6iBPnpN8UiIOzmB61lUNZe
+	 75aVAYFQlGDEAbfZUG9w+syZ82vPUonnNmHe8LgqxkDR0sFyb60UgKCvAPIQZy1Z27ocG
+	 pjlRTMXl1GC9ZH1J4lqmUVir2VBGCKWYzy6HWcLbU8LyImkJCBaKrGHXGS+xjJQmDvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797185316;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=IrctuER0vACJIU6YC6BXcBVSTp3xRq29VSK457A2PJY=;
-	b=af69Kgt0PD5SOGW0poqmEKj7nDjrRr3Qak8y8hw5u5CQ6PPD2GXysQ048ymSYQbr9NUj
-	 5lQga734sYC+oW2mr9ivJPt4+u/qHsCqJet12Ig/8LXDLvleXTpGC50zl9Cop+8lzanGh
-	 YVpyEIpXlTBKhbu5Mk2WzEeDEC4jxrO13fXRsXc51toUyg5DWwPO6hoXA4ZXXZtPRymWe
-	 UxM6D/EUQE45WaP3iA+r01535rOVGvJYj9WAR2xtAcDCyONCCis4nxiAyJu2DR0OLgMUO
-	 aA+g9HoymiqtwVuaYn/0hzdfV0lOz2lnJ4hj54eYC1l9z7NTQY2yo2NpGFa8ISvfsSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797185350;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Al9xXD0cj/L8Lvk8uPzRGGmpKWUqvd1lpOW7DPnRdAE=;
+	b=MfoYMnKlH8hzzdzq/VVeh8qADLnm2XfQlhBntuvU0lX96/Vl0nhKcTud827ocB4WeKOM
+	 GshavYxpb66e0xIDU6hk+Z7WWOqsVCup0JYRQc5Mtyvd3hXsjjKq1sxDynno1fAl0jZk9
+	 1Z3JbTNk9J2qT9Dhhl/Qox4APVJemoUDDAu7TVxNgfbg1ALvEL2w6yTvb6pOkTg0G3bZt
+	 iY6BfgDTgbhY3G1ePkPlhNdHVfflPDeTyE5a2qRjeHS25d77qmgPpd07TzHPOdJYcIr6b
+	 oVHea+ZQae3oeUE38jrSyiIBcpD0PhxqKnYpgm68tbIJWSklpz3ekpNtn2f6X+FknUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hfiuank3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pojc85bw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 808C6606A6A2;
-	Sun, 13 Dec 2026 18:08:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 643D1606A32C
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 18:09:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hfiuank3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3D661F01566;
-	Sun, 13 Dec 2026 18:08:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pojc85bw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 172EF1F01571
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 18:09:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797185316;
-	bh=IrctuER0vACJIU6YC6BXcBVSTp3xRq29VSK457A2PJY=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Hfiuank3MkKmv68fHM7KPeWjAkRmXgeSK/2ERJTls4iprrWAagyRv9bNXoJUKpfNW
-	 SI/wRcnbMqEm9hEB4aN63bHdzW57GH/LonK1hel9LLXBrRV6KdL8333fND5ICPqgx0
-	 HIduCtTIOTt3gt4exCMsb9mJ5d4uZI/AJQIWNmo4Rt/VpLxpbXkusekptjPrYeAeW4
-	 Z02SEDgK0Wgmv+C5qHtESrnUEyofB7GGC0CFTmrq4X217/wvfEYfrKrw+5zDLpNRt5
-	 y86o6wLBkUok2r/guga0K9eiZLZffW8DHbrn4wDhVF29Ocy7Y+z8uRtOI2wYEQB7g9
-	 31oto69neMJrQ==
+	s=k20260515; t=1797185350;
+	bh=Al9xXD0cj/L8Lvk8uPzRGGmpKWUqvd1lpOW7DPnRdAE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Pojc85bwpmn05ZdKR2QYEt8h60XiFL5osOWuxqjYIWgcQiYiAdqF9ar6kPlF/h+5Z
+	 kkdHIBjXw11v4CLfBS1TTmykQKYskwBmYGJsUp6wmIPPSKmDt9oZmJf8R8VbYNauyF
+	 RL0mRPG3krSqzx/dnc4y3DX/51dt3JI33EVpnh0mWTdLgH/da+oYSMokreTlaB2NbC
+	 pX7YbkaMq9kS4lCb+kABMU5au1ZxxLiQa5U4nmF9YAUnNZ9r5qlZZijKKTgLeLIFzt
+	 M31bPBb1FeyGLXUBLOH8o/xlFQXeaKNy5DR4glS/0N9q5F0rP6fNm5QWHCosSl3wVM
+	 djzGl8zdjV6aA==
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c37939f91fso1983530e87.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 10:09:09 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHGeS6E/KBXRMVL5FMmKCAyIkWMEJHayNwUm2IGNscl2iSFahPVtlOk6H2W6C6ULNoj5mYhbgwnmLNHflU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG9harOAb2xYK5EzjqYzgjwztsILKd3GC/Do8GawzjEZQOG75vv
+	Vz4SW2LbRosBMjvOcc65NmlfdNIBdKIURV/6MfyXIyxlyZrj+LW466CPmL+YYIeltfJDHUEawGJ
+	lmhyq7kB6epLIX2aG5Lmig4fFvXMjL3U=
+X-Received: by 2002:a05:6512:159f:b0:5c3:9bae:199c with SMTP id
+ 2adb3069b0e04-5c5129e651bmr996579e87.19.1797185348784; Sun, 13 Dec 2026
+ 10:09:08 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,63 +59,131 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 16/18] selftests/liveupdate: pci: Test bus numbers with
- pci=hpbussize
-From: Pasha Tatashin <tatashin@kernel.org>
-To: David Matlack <dmatlack@google.com>
-Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, linux-pci@vger.kernel.org, 
- linux-riscv@lists.infradead.org, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>, Alex Williamson <alex@shazbot.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@nvidia.com>, 
- Josh Hilke <jrhilke@google.com>, Lukas Wunner <lukas@wunner.de>, 
- Mike Rapoport <rppt@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Parav Pandit <parav@nvidia.com>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
- Paul Walmsley <pjw@kernel.org>, Pranjal Shrivastava <praan@google.com>, 
- Pratyush Yadav <pratyush@kernel.org>, 
- Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
- Vipin Sharma <vipinsh@google.com>, Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261202003955.3607156-17-dmatlack@google.com>
-References: <20261202003955.3607156-1-dmatlack@google.com>
- <20261202003955.3607156-17-dmatlack@google.com>
-Date: Sun, 13 Dec 2026 13:07:54 -0500
-Message-Id: <179718527494.320979.17783362084712638829.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=659; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=lacmuV8RJT5Yitxy/eZpCViIW0ZXR2KYKAt7c7/nIhk=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrHt8EPGjyxjXnOC4Xl0makkm24Au00raMjgQKd
- Oas9w4U1U6JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax7fBAAKCRC7dyhM23N6
- 3lDzD/9jUca18jsjFNtL72tRAg46mUhz9cx60HZQhKHzW2LUPFGGj84WBSZxcjZcUNqfrdXnX46
- 89+ThEMbwsccptys4bf3NAaseuoVcu1p4kCZfLVzW3xaWuYYUDeQLOcZ9qtRazbdgpuc0ZVnuzf
- kgTgEd55S4G2stUdpch5Fkf8nCRc9vKh8VudDWEDu1T33qD4Fu40wKOfhk4W9toMrDThld05i2L
- S4m7lgDkWyXPyOTrcG6VFoxvD/2an8binTi3tAfby9GdCtO0ZsJhoyP2p0rzzo9rwOSrvveMZR8
- nQLsWLGIunltZe6diHeWe2qtyscE+paFp5Pa2J1AW9GIfLdJPEKZWjkPR+oTBRi4XAiY42BJYJp
- zPj3L+LMyiHNb6p6si+OVTGTKxfvt5NyWbUJd+d5a2m52h7hsQuoeFhE91FRbm9FheJQyn1NdYY
- 2Jb/6bWDhw8FzwPPCOeOYBpLUPPbwhoawRkgyjP+f5NgusTH3+mIcQfg6XEgDowwqMjELs/UOA1
- CHDnjv14i+MYy0G+evM66WEv+UhN9JkAxLjAZsVn68d9PxI5a2EPXVkbF5W1Rhgga7iJ1sHFEQv
- EtMONbAd5Jr0Dgbe5HT7HnCfd6F1NXs4Er+4lD4C8ABiFb/YQcmbhXKF/HwmDTiyzOct+GTgg5m
- lei2N1g77oYmkDQ==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
+References: <20261210074442.386124-1-shanshanzhang711@gmail.com> <20261211051729.542007-1-shanshanzhang711@gmail.com>
+In-Reply-To: <20261211051729.542007-1-shanshanzhang711@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Sun, 13 Dec 2026 19:08:55 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmMrot1mf9EQPeyZf7pzf40-taDz3eihsTs+gUgKhLCjQ@mail.gmail.com>
+X-Gm-Features: Aa3M54pk0pusvaXYoJxDhUXf2vK0J6cRrghS3jKiUbKaKAJWUl4poKNuh_jHUrU
+Message-ID: <CAD++jLmMrot1mf9EQPeyZf7pzf40-taDz3eihsTs+gUgKhLCjQ@mail.gmail.com>
+Subject: Re: [PATCH v3] soc: airoha: Add EN7581 GPIO system controller provider
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: Lee Jones <lee@kernel.org>, linux-kernel@vger.kernel.org, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
+	Steven Rostedt <rostedt@goodms.org>, Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>, 
+	Christian Marangi <ansuelsmth@gmail.com>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+	Benjamin Larsson <benjamin.larsson@genexis.eu>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+	stable@vger.kernel.org, mfd@lists.linux.dev, linux-gpio@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 02 Dec 2026 00:39:53 +0000, David Matlack <dmatlack@google.com> wrote:
-> Add a PCI Live Update test that boots the next kernel with
-> pci=hpbussize=16, which makes it reserve extra bus numbers below
-> hotplug bridges, such as QEMU's PCIe ports.
-> 
-> Reassigning bus numbers with the same settings as the first kernel
-> produces the same numbers again, so only the trace check would catch a
-> next kernel that fails to keep them. With hpbussize=16 the reassigned
-> numbers differ, so the checks in the next kernel catch it too. The test
-> uses the switch topology.
-> 
-> [...]
+Hi ShanShah,
 
-Acked-by: Pasha Tatashin <tatashin@kernel.org>
+thanks for your patch!
 
--- 
-Pasha
+On Fri, Dec 11, 2026 at 6:17=E2=80=AFAM ShanShanZhang
+<shanshanzhang711@gmail.com> wrote:
 
+> The EN7581 GPIO system controller is described as a generic syscon.
+> The pinctrl and PWM children fetch their shared regmap from the parent
+> DT node. Child probe order therefore determines which driver creates
+> the regmap.
+>
+> The pinctrl driver calls device_node_to_regmap() on its parent node.
+> The IRQ core holds the raw interrupt descriptor lock and then calls
+> the GPIO irq_chip callbacks. Those callbacks use regmap update, clear
+> and write helpers, so the access path is:
+>
+>   raw desc->lock
+>     -> airoha_irq_unmask()/airoha_irq_mask()/airoha_irq_ack()
+>       -> regmap helpers
+>         -> generic syscon regmap lock
+>
+> The pinctrl GPIO IRQ callbacks run in atomic context, but the generic
+> syscon regmap uses a sleeping lock under PREEMPT_RT. Creating the raw
+> regmap only in the pinctrl probe is not robust: any child can create
+> the generic regmap first, in which case
+> of_syscon_register_regmap() fails with -EEXIST.
+>
+> Add a dedicated SoC provider driver and register a raw-spinlock regmap
+> before the pinctrl and PWM platform drivers probe. Force its probe to
+> be synchronous and select it from the EN7581 pinctrl so disabling the
+> provider cannot silently restore the broken generic map. Restrict the
+> driver to ARM64 Airoha platforms to avoid enabling it for unrelated
+> 32-bit Airoha SoCs.
+>
+> Keep the generic syscon DT ABI by accepting any reg window of at least
+> one 32-bit register and deriving max_register from its actual size
+> instead of requiring exactly 0xc0 bytes.
+>
+> Cc: stable@vger.kernel.org
+> Fixes: 1c8ace2d0725 ("pinctrl: airoha: Add support for EN7581 SoC")
+> Suggested-by: Uwe Kleine-K=C3=B6nig <u.kleine-koenig@baylibre.com>
+> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+
+Aha OK...
+
+> diff --git a/drivers/pinctrl/airoha/Kconfig b/drivers/pinctrl/airoha/Kcon=
+fig
+> index 0f0986c81219..172678e65d9f 100644
+> --- a/drivers/pinctrl/airoha/Kconfig
+> +++ b/drivers/pinctrl/airoha/Kconfig
+> @@ -33,7 +33,9 @@ config PINCTRL_AIROHA_AN7563
+>  config PINCTRL_AIROHA_AN7581
+>         tristate "AN7581 pinctrl"
+>         depends on ARM64 || COMPILE_TEST
+> +       depends on HAS_IOMEM
+>         depends on PINCTRL_AIROHA
+> +       select AIROHA_EN7581_SYSCTL
+
+So if we have pin control we select sys control?
+
+Why?
+
+> +config AIROHA_EN7581_SYSCTL
+> +       bool "Airoha EN7581 GPIO system controller"
+> +       depends on OF && HAS_IOMEM && ((ARM64 && ARCH_AIROHA) || COMPILE_=
+TEST)
+> +       select MFD_SYSCON
+> +       select REGMAP_MMIO
+> +       default ARM64 && ARCH_AIROHA
+
+Look this is selected for ARCH_AIROHA anyway,
+and I bet PINCTRL_AIROHA us default for ARCH_AIROHA
+right? Otherwise make it.
+
+
+> +static struct platform_driver airoha_en7581_gpio_sysctl_driver =3D {
+> +       .probe =3D airoha_en7581_gpio_sysctl_probe,
+> +       .driver =3D {
+> +               .name =3D "airoha-en7581-gpio-sysctl",
+> +               .probe_type =3D PROBE_FORCE_SYNCHRONOUS,
+> +               .of_match_table =3D airoha_en7581_gpio_sysctl_of_match,
+> +               .suppress_bind_attrs =3D true,
+> +       },
+> +};
+
+This never is removed?
+
+> +/*
+> + * Register before the pinctrl and PWM platform drivers probe. The force=
+d
+> + * synchronous probe type keeps the provider ahead of any child that can
+> + * create a generic regmap for the same node.
+> + */
+> +static int __init airoha_en7581_gpio_sysctl_init(void)
+> +{
+> +       return platform_driver_register(&airoha_en7581_gpio_sysctl_driver=
+);
+> +}
+> +subsys_initcall(airoha_en7581_gpio_sysctl_init);
+
+Use subsys_platform_driver().
+
+But can't you use just platform_driver()? Have you tested?
+
+Yours,
+Linus Walleij
