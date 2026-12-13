@@ -1,70 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797169351;
-	b=Ny+iasbZDB2vwH18Fs2HGPhRIbImNSUZaj+uOmhj/lZbZQ6aaBV2vIqAypr40nnLsLlo
-	 8jIt5/WxDhz2CBvswc5Ptw5M2Ud3UpvQRSvqLsgPX0yQv6IDqKvGa5tsqCmJhrFeUwddo
-	 vt1g5duUmHK9LutLYpWOY6kFPYILP1ejFa9UzGbMgIBGKcCF1Ts6ghiGuVm7rALppRu3E
-	 p5EwJh/1/F67ld5frs2uDoh1zZGABtgVKLn2Gr+RadQyb0bLV7HxlPYEUpeJslbTj/huu
-	 jE7vBxTRj1ZmEehUAqrrnRm+YMK9f4LF8Z7oseeZEZIgKU2xatpHevMsqoy7sVnj8bw==
+	t=1797169437;
+	b=m1EGam58+EcIn71Y/JcH7bmj3ZBZzPtFe9/vSdnRFJO6Tm2R9ftw5mKKtJRnHqRuwF1e
+	 AqsYnPGpbeXRWxK+RUPb5DoWdzyYpoRZ27lQB5DJvZoIigsXQCqrEn/4XuzVgPZYDo8qV
+	 +AyUaeX/5PBF9ObVrvBI8z8APttUpoZsMmwyrdzy9DyZ6WG0AYGizDYiRDmfTrVYdcjJQ
+	 85Waz4KDJuQBeKRM4ep3SExyS0aW101h9I5Ea3jTxreC3dg62X7J/rVMPwsPOIxLrbiXX
+	 z70RAGk98WzPGMcp46pY1bIKvg0VK3UjNwkD3jYorXbXVxCRB9mJ4Sq5/fOAyLofrKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797169351;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2H+rIj2F71kPDVnRe+e4wkAmMk6zTPqcyuBer1zxTGw=;
-	b=azekkBwT/FsRFQl2uDy57w11kDJ8WWYRvZ1szawf9pFhRAOv0svCQQDn3xaidXU04ir4
-	 Xr2CSd+3ZPlyKTdqou3tAmX/jFxh8ZLgFeZFCER36rilwrZerWWf7hKqrRXnQnyglPaOJ
-	 wzmLncpj0sFaHwYNB9TCdTjsq2UTx/774eB8r8zAoZlaJmHjZZNiwpG6jawkLfK6CVkb4
-	 K+BTxamUzifSUygHJMQxzc9hewIDituW+xqinRD0a434IxJeyDWTiN/epG5+aYOWqbQq/
-	 Hhzpu97GxlNHuKYoWyB6V2Sa0pfG20JgrarW/T2k3M7AcjX6VedrHlOtelDf5KzcgFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797169437;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=SwUBSwdqHfUIpGSziAaqR14tYzddswRXzxPo0pPjEto=;
+	b=XCrcsgv8gvo46Bvij9gP99J1wytkeCAncXN3XVfTCWR4gpIFVgOgRCDt4Qf18/yXUGyS
+	 2uZL2EtobeBibPteHQVeskNoV6/fkCfaRlpjkmnX/IW9SpL8nxdv/mfdpe5r2Zlb4WBcj
+	 TxzeLUiidcBjazTu9yh+pYJCbbZriShhavGBgomJ/88xWDmHvvqg37fFJ9DGeW1hssXy9
+	 7X6DyUdVv4ujxlnil3X/lTRuNwzV5id/AVD+XW+40QSHf0bmUmYuTk+JqLTgN867Rn8Jo
+	 SzJ1eWSsVUzeLLjYSGyBcRBjvKeTEYCDJM7SqLUn/ICNJBh0KMH3vFmZi4epC9M7wug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CS2fqUgu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jbinLMKk;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1359F606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 13:42:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91747606A327;
+	Sun, 13 Dec 2026 13:43:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91747606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CS2fqUgu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA47E1F01562;
-	Sun, 13 Dec 2026 13:42:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797169350;
-	bh=2H+rIj2F71kPDVnRe+e4wkAmMk6zTPqcyuBer1zxTGw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CS2fqUgueTRf8RDo4W1wjB6aOxycQ9d3aMOZz9aNNggK43w61Dtp0v3Lseh0bHXiw
-	 4Hi+5M6vHTOjUMIv1gC2RkaalDf7zhUwd4y2NU+wmpZb1TA+WcgAwNkTzFzqPZCK2j
-	 U2tfnk65pQxf/NOZTfYS2znZhOhXrghH885f0ZSAj9eXnW4sIfBsbzbcrioO8S5V0F
-	 vZBKMe0x8I9UfjD8gq4NON0mSw/FsPJ4AQMACjCcp0euXfmnrm6A6iIQy2BjVzOPjK
-	 cP44haWOH4urBmwsk3w7/Cj3PwX1mLrlTdpbH+L1ZRD01WUJOkaCakjO1r+EfCcSBF
-	 PP74xl1Rzt1Zg==
-Date: Sun, 13 Dec 2026 15:42:22 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Alexander Graf <graf@amazon.com>, kexec@lists.infradead.org,
-	Muchun Song <muchun.song@linux.dev>,
-	Oscar Salvador <osalvador@suse.de>,
-	Frank van der Linden <fvdl@google.com>,
-	Tarun Sahu <tarunsahu@google.com>,
-	Samiullah Khawaja <skhawaja@google.com>,
-	Suseendran Bhaskaran <suseendranb@google.com>,
-	Changyuan Lyu <changyuanl@google.com>, kernel-team@meta.com,
-	sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v2 1/3] mm/cma: honour memblock flags in multi-range
- search
-Message-ID: <ax6gvorystz9ohV6@kernel.org>
-References: <cover.1796764025.git.chris@chrisdown.name>
- <214637e4acde19c22a6e26139f0bda7265650f69.1796764025.git.chris@chrisdown.name>
- <7984693c-5cc6-4ca3-ac2e-4f271bede8a4@kernel.org>
- <axmdfizO_6qL_Hgy@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jbinLMKk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797169437; x=1828705437;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=SwUBSwdqHfUIpGSziAaqR14tYzddswRXzxPo0pPjEto=;
+  b=jbinLMKkHV0u5Hj/9EkwEiZxJK1NmQ9qsypaGVMn3s9tKxbv0vAKs/N4
+   TrCU4hFIwY+CSa66p3ZTMA7PdPugKCQuikQuaPkq/38oeGi2Pm3HqNkcX
+   63YI+UVbF9rh94+6tOl30kWqtEQE5/fGLKe9YY5/Qdg4SjasqysqoULO4
+   cXSBCFhfRqiTv6AZE9171U7wHtfL/axYMPgXomZc32tCVt/Lh7s2+4Lzw
+   AbLs2lhh3C5PnLkWjAwlfeFvJyUm/f62inLaJ0ZMHjLQqcSi9Q7U5Jo6j
+   3p1nQPmqwos3cVele7SOHRXbIoQYh84TR8AzAPgHpqVF75TEbEfbPOMHY
+   g==;
+X-CSE-ConnectionGUID: FezS+1NrRa+ZO1j6bcV2GA==
+X-CSE-MsgGUID: EPq4s6/VS6m5sE/9km/ksw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6126195"
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="6126195"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:43:56 -0800
+X-CSE-ConnectionGUID: IqVCLpSfS9+AetNxpa9xxQ==
+X-CSE-MsgGUID: l4pCgrvWTlysmbmbh2Xegg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="16389013"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:43:54 -0800
+Date: Sun, 13 Dec 2026 15:43:51 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] iio: adc: berlin2-adc: initialize wait queue and lock
+ before IRQs
+Message-ID: <ax6hFx-lW3hjkGwe@ashevche-desk.local>
+References: <20261213-b185-v2-v2-1-b433a0ded4a2@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,60 +84,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axmdfizO_6qL_Hgy@chrisdown.name>
+In-Reply-To: <20261213-b185-v2-v2-1-b433a0ded4a2@stu.pku.edu.cn>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Chris,
+On Sun, Dec 13, 2026 at 04:21:30PM +0800, Yuanfu Xie wrote:
+> The wait queue and mutex are initialized after both IRQs are requested,
+> so a spurious interrupt can use them uninitialized.  Move both
+> initializations next to the private data setup.
 
-On Wed, Dec 09, 2026 at 01:27:10PM -0500, Chris Down wrote:
-> Hi David,
-> 
-> David Hildenbrand (Arm) writes:
-> >It's absolutely disgusting to leak these KHO details all over the place.
-> 
-> I think that's fair enough. I have also been having similar thoughts when
-> working on the other issue with memtest= [0].
-> 
-> As an experiment I made for_each_free_mem_range() have the same logic as
-> memblock wrt what it will and won't allocate. I think that would fix both
-> this and the issue in the other patch I posted (although
-> calc_nr_kernel_pages() still wants to count everything, so it would need a
-> way to ask for that).
+...
 
-A side note: calc_nr_kernel_pages() has unclear semantics, gives really
-crude estimate of the free memory and completely misses ZONE_MOVABLE so I
-think it should go. But since it means changing memory estimates for large
-fs and net caches it won't happen fast :/
- 
-> Mike, would you be open to something like that?
+> ---
+> Initialize the wait queue and mutex before requesting the ADC IRQs.
 
-I think the idea is fine, can't say I liked how it came out in the patch
-you sent:
+No changelog. Or no version to what the above (in case it describes the change)
+applies.
 
-https://lore.kernel.org/all/21a9ce57421b8b8ed1989300da1bfce6cdecd994.1796965745.git.chris@chrisdown.name
+> ---
+>  	}
+>  
+>  	priv = iio_priv(indio_dev);
+> +	init_waitqueue_head(&priv->wq);
+> +	mutex_init(&priv->lock);
 
-Particularly memblock_free_range_flags() in memblock.h :-)
- 
-> For 2/3 and 3/3 I'd like to keep cma.c out of it too. hugetlb_cma could
-> allocate its area with the HugeTLB memblock allocator and hand it to CMA as
-> an already reserved area, which I think is what Mike had in mind in [1].
-> Does that sound reasonable?
+Why not devm_mutex_init()?
 
-Yes, that's pretty much so. cma_declare_contiguous_multi() is a hack
-unrelated to KHO, CMA should not care about how to allocate memory for
-hugetlb.
+...
 
-I think that hugetlb_cma should use memblock to allocate the memory and
-than pass that area(s) for CMA to manage.
-
-Than KHO awareness stays in memblock as was intended from the beginning.
-
-> Thanks!
-> Chris
-> 
-> [0]: https://lore.kernel.org/r/c703bd46244910a2af6dda58277c4bb101204103.1796785170.git.chris@chrisdown.name
-> [1]: https://lore.kernel.org/r/ahyAhyVGzXdrigIw@kernel.org
-> [2]: https://lore.kernel.org/r/agmS5yZRflzN1M8U@kernel.org
+I already said you, stop spilling tons of changes to the mailing list. Try with
+one first, establish the pattern that got accepted first.
 
 -- 
-Sincerely yours,
-Mike.
+With Best Regards,
+Andy Shevchenko
+
+
