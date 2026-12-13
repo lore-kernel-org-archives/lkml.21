@@ -1,59 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797157892;
-	b=I+eLqUcGSA4HH0fUXtqIv/H8wjeJ+YCPaNJcX/rRGqTi5RSgCO+WvJ9HXs50zxN1+RVl
-	 NMdCMZgV/OH75f68D0yy2/Hv1rmyqCUfqIJIkVgLxq5QSwyHwJXdcCsFSjC1vdHsc88/z
-	 hbiAGVFdPp5ITr/4oOBlo+BRL5AZqYkgKg4VIUGG3UgIsSNGk4jsa4JZrS8NX7yV4GMSG
-	 PSuNE2yYfZBpIgJVbfViaathGfJqo4qMSvK0TTYKZFuaSTnCoj8jmcRMYbhTsYw3a5q7j
-	 LjC6ZYQ1kVqmAXeIap/I6/zzkHqlVn7661Fq+kAhO2utuatpHZ/DoHN1yAZe3Tti9cg==
+	t=1797157894;
+	b=nLKrvnuD4QD8SyT5xbwQv71P+LhwAlJbidZTPb4o+I2k53hVNDFAH0PC2iWlEk2KYSZW
+	 PDcx73PDkWo5nDWEG7nzqA6+GKVBJfrQlyFLdU0Xp8us2Lm28X3+fkTUoHEoIOxuUF59k
+	 d2cxuo0P5/jotImbUoLGmWFtjzxrJKYGJlNeKfE8qGkOlWu6vLBzbpAGdk0ZU/fK7Mfpu
+	 tL3Srud8KNv3FJghHHOuCSh9u2+AHYJsj7T2X9ClZjAES6qX33B3n36FrftBZ+VYRlU7B
+	 TpAVoKIJ0dDubrr14wTrOqf0a4cKpms/D4TKu9c/L0dhCJPFs0MyYd3BlLyQvedVKtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797157892;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=6+bRH55sqmigzYc+iLsn37mfRv1VB1aPVzv42PvzM+w=;
-	b=w0zNWYuRE0iu7BooJMt5mq/znhmxVbGsgKM97MG8ZOo6XCX/FeVPAgIYS3e9estpYW9f
-	 mJyGxXhXeOdkOspe5ctO6uZxdDlLFWHPaZsVzg33vnNRolTCgaZtdygQ2E2riZyXFezFD
-	 THPkvkRdCJrQzZkpDHAiGboKlMICBRQ2g8q3B6VjYYJ9OLM3VggW9COF9DH6bdnleIXv2
-	 V9XO9F1sdUH/fhkOU0zDbJrRuzWjW/Hq8TolnqPnikW7ibL8kDb42QdY0QDpGJsmnQSvX
-	 GlQNY1kDuZZMZ5lj/skTDmjVKVMJYGLeM7LYCakQnbog/9LmXJ0BMkwQ94LTkO4VxgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797157894;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=6hBErixlBDxMIetTQwMTb1OhEiTXcN+OU/69saXbdmk=;
+	b=QQaZPur/QB0VOgPNjrA4ANCoWZqzbwN0yyip+XuEQxfMzHGwg0bnGYUigFawPaJOMUwn
+	 e/u5KcYobZw9zULjQBFa7DJFdvuqmKr6+2rATIm7Wwsm+15qo70q5IisqX7ieuje5WNAw
+	 WBV7cd2prNkN0ikwBr+rV/yXTsK+ZPnoNhRwNUNOr9GJWXbvbiJrapBj2I9uomHSsXvou
+	 GtPfk4wA1O1qeQleCeiv/6paDZNd0ZMrQLDIT/bMP77ymL82cr/MayeOzh8MgRH9qlhft
+	 onbg9hQNKevJc2MKoWm9V5nN4Ia/vdwDhkhHXx9AFOfyODaJxZDkla2fa5FMFpYWMSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bByEKJv9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="uZRXqW3/";
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF115606A327;
-	Sun, 13 Dec 2026 10:31:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 415C0606A684
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 10:31:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 415C0606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bByEKJv9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6DCF1F00936;
-	Sun, 13 Dec 2026 10:31:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797157891;
-	bh=6+bRH55sqmigzYc+iLsn37mfRv1VB1aPVzv42PvzM+w=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=bByEKJv9KGWNlXKgr8Jlhs79l1HseXO27jMdX1e51dRCy7bzt15TNIiRX20ETMZXd
-	 PPishyKlLYNZNh/KuRucy3fn2paOVhCi4S9vr8rKlJ7bEFB0M7n8kdoob+ksstz8h4
-	 htEzObKRvRmNUxAn+JRfyEUPO3cJkgGFXKgH5F/SWXCjkGrx8KH6fPoFXAD83oqAlo
-	 J+IfGLGie7closKjaIxhkTO5ssE3XjixAhaIsjskE5rzcC1fh8hput2psZ113YZ3JB
-	 OvF2XRk0vUhSqYs7zZg0D4k805nG4PZFlQEhtwF01iqsg6knki4PCzYZhrMHnP/xoq
-	 15reADuPTd3mA==
-Subject: Re: [PATCH net] bonding: wait for an RCU grace period before freeing
- slave SA state
-From: netdev-bot+sashiko@kernel.org
-To: pointerliu@126.com
-Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, jianbol@nvidia.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uZRXqW3/
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso1383089f8f.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 02:31:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797157892; x=1797762692; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6hBErixlBDxMIetTQwMTb1OhEiTXcN+OU/69saXbdmk=;
+        b=uZRXqW3/0JJMR5/q5T99c85u19gwK5wc1mwQ1GBnxcp2MJIh+3TlhMm8hDaLGt5Hh8
+         O4lAZDY/2OgXD+uMl+Rcr234Mftts0sTeP9iQDhiOWZ3V6sdMFvOUYsoncBlNGsTm1Zt
+         vA2u/TOaYUsvF+fzkFMUF+DrdKc/GPQau1ONbBO3YaTmYg32Tk2/4t1zAhI8JeeIUZnY
+         CGWjEKEk/g6jNGN8L8fxIjCetVYl/32iWnIFfvqDymrOrow44zh7po5v9LBRqh3TZEUc
+         GlzWGgbA7leZJWENOpg5MplRLBzaGMokF+L40PSqBTUxuHSF1DWTnt2TzMvdhWAeaHrW
+         BhmA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797157892; x=1797762692;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6hBErixlBDxMIetTQwMTb1OhEiTXcN+OU/69saXbdmk=;
+        b=LJsQ9f3VMGNdIbaRUXKXt8pYN+zgjZEJatqr8p3weHS39lHwJbyO+x7bWi0liQQ7Iv
+         hIIGHtq6l2lQDVuU++MzriIdKqbeKnJGUVNwUSYLoKstNCabPzlbTxwieyENtpOuaW+6
+         H4oxtAmc4BDLqTGteOQyq8k/ui9rEtIhLmeOG8+TZu+pMlUMl0KVbtNky6dy2fvCaODS
+         kZD1jFsEfe5cYdSpSyC8ttas4uT6fEOme3eCtDVr6mJBhJL9enmg6tox76yPTeWvt8C4
+         s1kwXlsjgM7CnxbSseXylyhzeW8ijm6fvJVRRcewKMKm+x0NFYzSPdf/XGCSreDMs4dh
+         x5Qw==
+X-Forwarded-Encrypted: i=1; AL+hErHMwJWo1zSathEA6v1qI4E+0Vf3gUFXHnQ95qnWDiEAzalJPXU1eEOnO9D6pPSVKULTRwIApj6o/yrP7cI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE+I5Dw+Tr3y0rQ/uCZDHb0Vmb5UmRCg8g7wca5TRCFI4y4g1u9
+	VyNVV8ArQ9T7FwI4vmE9Vwp3KHg3CinKsZZSLLbkeLLeUwnFygCo2QeGwNqIS+j/
+X-Gm-Gg: AZFdTZcPuLmJdBzJ/H2mvN+exNbPMmukS9e4b7rdGo9hyJITDqyvzxGSabRje7Anelr
+	5Lfmu8cL4c86kYHyj0ziTPgSWNCRbzx7a+ArIXjeQ6SjZC7wS+ZiIbu/2HyKIyXKL2vOBMmBLkS
+	TcfVrldUkpzoVUH8snYq3Gc+NGwsfbKUd610IXg9Xfsk8WzzvV/j4O3/hOEMq6LKgTa4/jYyrvG
+	TfISFmJIwefWjaVp4gmN43XAicvcb4NM5PJFTOsNBouCrGsVOnG+reB/mPIlsNK313WsvVTVXl1
+	Kf/1IeaS6XeSX99qDj0q/aF5cPFHHY5UXaXkeQ39QTNDz6/niB/bpcaJWSaS4Axwjo6KPfMpxQS
+	s6xKp/1y+3hWtGgx+Xi+iV1s+jWESQLRgWjEuhSuW0NIKOqPR3Rt/t0rLJ+b+pWZ56+jx9aisRE
+	seMym1Osar88vnhzb+2CNGLOrfmzY8Ro41NFKp9nrrTBJvjnozbrh+kaxO4pOAr427AwqFRpYqP
+	YPDfA4mS6UBCkHfKSauWVcSry/XJftgbLROnngkHw91FP2JV3JHBvcHEQy+LMIk+5oTvIQoZT5I
+	8OA41tWO28w4OLYyatN4yejdMRaslAID5cmnidX1iKuDT3evQbE9k/wOwWnd7oz9Kw==
+X-Received: by 2002:a05:6000:4912:b0:4e0:24a1:6428 with SMTP id ffacd0b85a97d-4e4b76c2c0cmr8446806f8f.26.1797157892493;
+        Sun, 13 Dec 2026 02:31:32 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9ccf2sm2938441f8f.41.2026.12.13.02.31.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 02:31:32 -0800 (PST)
 Date: Sun, 13 Dec 2026 10:31:30 +0000
-Message-ID: <179715789035.3136.14191880642569407539@kernel.org>
-In-Reply-To: <20261212101552.1371904-1-pointerliu@126.com>
-References: <20261212101552.1371904-1-pointerliu@126.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+From: David Laight <david.laight.linux@gmail.com>
+To: Baolu Lu <baolu.lu@linux.intel.com>
+Cc: Tobias Laas <tobias.laas@posteo.de>, Laurence Oberman
+ <loberman@redhat.com>, linux-block@vger.kernel.org,
+ linux-ide@vger.kernel.org, iommu@lists.linux.dev,
+ linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev, Johnathan
+ Chan <johnathanc@novasilicon.dev>, =?UTF-8?B?xaBpbW9uIFBvc3DDrWNoYWw=?=
+ <70sp@protonmail.com>, Thorsten Leemhuis <regressions@leemhuis.info>, Baolu
+ Lu <baolu.lu@linux.dev>, Bart Van Assche <bvanassche@acm.org>, Jason
+ Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Damien Le Moal
+ <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, David Woodhouse
+ <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel
+ <cassel@kernel.org>, Aigeus <info@aigeus.net>, regressions@lists.linux.dev
+Subject: Re: [PATCH v4] iommu/vt-d: Disable superpages on Haswell when
+ integrated graphics is enabled
+Message-ID: <20261213103130.4117b1ae@pumpkin>
+In-Reply-To: <c42933be-35b5-4621-9981-a32dcb544230@linux.intel.com>
+References: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de>
+	<sashiko-outbox-256317@kernel.org>
+	<E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de>
+	<7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
+	<52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
+	<c42933be-35b5-4621-9981-a32dcb544230@linux.intel.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,177 +113,208 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On Sun, 13 Dec 2026 16:20:47 +0800
+Baolu Lu <baolu.lu@linux.intel.com> wrote:
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The fix only covers one of the two failover paths that unlink an
-  SA and then free it without an RCU grace period.
-- [Low] The new synchronize_rcu() in bond_ipsec_del_sa_all() runs with
-  RTNL held, because bond_change_active_slave() does ASSERT_RTNL() at…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch
-  keeps it in its new free loop.
-
---
-
-bonding: wait for an RCU grace period before freeing slave SA state
-
-This patch changes bond_ipsec_del_sa_all() so that it no longer frees the
-driver SA state right after unlinking it. Deleted SAs now go onto a
-temporary list, synchronize_rcu() is called once, and then the entries are
-put back on bond->ipsec_list and their driver state is freed. The goal is
-to close a slab use-after-free against RX readers that look up the SA
-under rcu_read_lock(), such as mlx5 ipsec->sadb.
-
-> diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-> index 042d7c75548fa..9fe8d04d6825a 100644
-> --- a/drivers/net/bonding/bond_main.c
-> +++ b/drivers/net/bonding/bond_main.c
-
-[ ... ]
-
-> @@ -627,6 +629,18 @@ static void bond_ipsec_del_sa_all(struct bonding *bond)
->  								    ipsec->xs);
->  		spin_unlock_bh(&ipsec->xs->lock);
->  
-> +		list_move(&ipsec->list, &pending);
-> +	}
+> On 12/10/2026 4:00 PM, Tobias Laas wrote:
+> > Intel Haswell client processors have two DMAR units, one for the
+> > integrated graphics (dmar0) and one for all other devices (dmar1). While
+> > the latter supports superpages, they must be disabled when the integrat=
+ed
+> > graphics is enabled to avoid DMAR faults. According to section 3.1 of
+> > volume 1 of the Intel Haswell client datasheets (328897-010, 328901-006
+> > and 329001-007), the BIOS is required to disable superpages in this cas=
+e,
+> > but unfortunately some implementations fail to do so.
+> >=20
+> > This can result in DMAR faults such as:
+> > DMAR: DRHD: handling fault status reg 3
+> > DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f.2] fault addr
+> > 0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
+> >=20
+> > Before v6.13-rc1, the superpage level used was the smallest common
+> > denominator across all DMAR units. Since the Haswell graphics DMAR unit
+> > reports SLLPS =3D 0, superpages were not used when the integrated graph=
+ics
+> > was enabled. In this case, the BIOS exposes two DMAR units; it only
+> > exposes one DMAR unit when integrated graphics is disabled.
+> >=20
+> > Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+> > changed this by determining the supported superpage level independently
+> > for each DMAR unit. So the non-graphics DMAR unit can now use superpage
+> > mappings even though the graphics DMAR unit does not support them,
+> > resulting in the faults described above.
+> >=20
+> > Various non-graphics devices can trigger these when intel_iommu=3Don,
+> > including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM guest,
+> > an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f.2).
+> >=20
+> > The issue is more easily triggered with commit 9b8b84879d4a ("block:
+> > Increase BLK_DEF_MAX_SECTORS_CAP") 6.17-rc1, which increased the default
+> > max_sectors limit from 2560 to 8192. Since a superpage mapping can be u=
+sed
+> > for I/O requests when max_sectors =E2=89=A5 4089, this change uncovers =
+the problem
+> > on my system: the kernel fails to mount the rootfs (XFS) on a SATA SSD
+> > connected to the Intel AHCI controller due to DMAR faults.
+> >=20
+> > The issue can also be reproduced with the following commands:
+> > echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
+> >                                                  # v6.17-rc1
+> > echo 64 > /proc/sys/vm/nr_hugepages
+> > fio --name=3Dsp --filename=3D/dev/sda --direct=3D1 --readonly \
+> >      --rw=3Dread --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 --ioengine=
+=3Dlibaio \
+> >      --runtime=3D30 --time_based
+> >=20
+> > Since booting with intel_iommu=3Don,sp_off avoids the problem, disable
+> > superpages early during boot with a PCI class fixup when a Haswell
+> > integrated graphics device is present (using INTEL_HSW_IDS from
+> > include/drm/intel/pciids.h ).
+> >=20
+> > The issue appears to be limited to Haswell client processors: earlier
+> > Intel Core generations do not support superpages in their IOMMUs, while
+> > both DMAR units support superpages starting with Broadwell.
+> >=20
+> > Tested on an ASRock H97M Pro4 mainboard (BIOS P2.30) with an Intel Core
+> > i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q).
+> >=20
+> > Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+> > Reported-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> > Closes: https://lore.kernel.org/20260929151832.80069-1-johnathanc@novas=
+ilicon.dev
+> > Reported-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
+> > Reported-by: Aigeus <info@aigeus.net>
+> > Closes: https://lore.kernel.org/56ce85d5-e0b9-407c-9a86-708111a8a509@li=
+nux.intel.com
+> > Reported-by: Tobias Laas <tobias.laas@posteo.de>
+> > Closes: https://lore.kernel.org/5ad27a97aafbc08a8702d5b90d09cd59@posteo=
+.de
+> > Suggested-by: Bart Van Assche <bvanassche@acm.org>
+> > Suggested-by: Laurence Oberman <loberman@redhat.com>
+> > Link: https://askubuntu.com/q/1565093
+> > Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D220693
+> > Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D221545
+> > Link: https://bugs.debian.org/1112627
+> > Link: https://github.com/omacom/omarchy/issues/12550
+> > Assisted-by: LLM
+> > Signed-off-by: Tobias Laas <tobias.laas@posteo.de>
+> > Co-developed-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> > Signed-off-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> > Co-developed-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
+> > Signed-off-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
+> > Reviewed-by: Laurence Oberman <loberman@redhat.com>
+> > Cc: stable@vger.kernel.org =20
+>=20
+> I would like to express my sincere thanks to everyone who helped report,
+> test, root-cause, and ultimately put together this fix. Great team
+> effort across the community!
+>=20
+> > ---
+> > Changes in v4:
+> > - Resending because my email client broke the lines incorrectly
+> > Changes in v3:
+> > - Minor update of the loop to only call risky_device when there is a ma=
+tch
+> >    to avoid warnings for devices where the quirk does not apply
+> >    (identified by Sashiko AI review)
+> > Changes in v2:
+> > - Fixed a logical error in the description identified by Sashiko AI rev=
+iew
+> > - Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
+> >    DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
+> >    include/drm/intel/pciids.h as suggested by Sashiko AI review
+> > ---
+> >   drivers/iommu/intel/iommu.c | 29 +++++++++++++++++++++++++++++
+> >   1 file changed, 29 insertions(+)
+> >=20
+> > diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+> > index 5a2e705a2f2e..4121656cb269 100644
+> > --- a/drivers/iommu/intel/iommu.c
+> > +++ b/drivers/iommu/intel/iommu.c
+> > @@ -23,6 +23,7 @@
+> >   #include <linux/syscore_ops.h>
+> >   #include <linux/tboot.h>
+> >   #include <uapi/linux/iommufd.h>
+> > +#include <drm/intel/pciids.h>
+> >=20
+> >   #include "iommu.h"
+> >   #include "../dma-iommu.h"
+> > @@ -4143,6 +4144,34 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x=
+2e30, quirk_iommu_rwbf);
+> >   DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40, quirk_iommu_rwb=
+f);
+> >   DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90, quirk_iommu_rwb=
+f);
+> >=20
+> > +#define INTEL_DEV_ID(_id, ...) (_id)
+> > +static const unsigned short intel_haswell_igfx_dev_ids[] =3D {
+> > +	INTEL_HSW_IDS(INTEL_DEV_ID)
+> > +};
+> > +
+> > +static void quirk_iommu_no_superpage(struct pci_dev *dev)
+> > +{
+> > +	int i;
+> > +	/*
+> > +	 * Haswell requires superpages to be disabled when integrated
+> > +	 * graphics is enabled
+> > +	 */
+> > +	for (i =3D 0; (i < ARRAY_SIZE(intel_haswell_igfx_dev_ids))
+> > +		    && (intel_iommu_superpage !=3D 0); i++) {
+> > +		if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
+> > +			if (risky_device(dev))
+> > +				return;
+> > +
+> > +			pci_info(dev, "Disabling IOMMU superpages\n");
+> > +			intel_iommu_superpage =3D 0;
+> > +			break;
+> > +		}
+> > +	} =20
+>=20
+> One minor suggestion: could we return early if
+> "intel_iommu_superpage =3D=3D 0"? For example:
+>=20
+> diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+> index 4121656cb269..2b9e6351d56f 100644
+> --- a/drivers/iommu/intel/iommu.c
+> +++ b/drivers/iommu/intel/iommu.c
+> @@ -4152,12 +4152,15 @@ static const unsigned short=20
+> intel_haswell_igfx_dev_ids[] =3D {
+>   static void quirk_iommu_no_superpage(struct pci_dev *dev)
+>   {
+>          int i;
 > +
-> +	/* xdo_dev_state_free() releases the driver's SA state, which is only
-> +	 * unlinked from the driver's lookup structures above.  Wait for the
-> +	 * readers that can still hold a pointer to it.
-> +	 */
-> +	if (!list_empty(&pending) && real_dev->xfrmdev_ops->xdo_dev_state_free)
-> +		synchronize_rcu();
-
-[Severity: High]
-Does this cover the other half of the same failover? The add path in
-bond_ipsec_add_sa_all() seems to be able to unlink an SA and free it with
-no grace period in between.
-
-During failover, bond_ipsec_del_sa_all() clears xso.real_dev:
-
-bond_change_active_slave()
-  bond_ipsec_del_sa_all()
-    ipsec->xs->xso.real_dev = NULL;
-
-While real_dev is NULL, the user can delete the SA over xfrm netlink. That
-path takes xfrm_cfg_mutex, not RTNL. bond_ipsec_del_sa() does nothing
-because real_dev is NULL. The final put then queues the state for the GC:
-
-xfrm_state_gc_task()
-  synchronize_rcu()
-  xfrm_state_gc_destroy()
-    xfrm_dev_state_free()
-      bond_ipsec_free_sa()
-        mutex_lock(&bond->ipsec_lock)   <- held by bond_ipsec_add_sa_all()
-
-Meanwhile bond_ipsec_add_sa_all() adds the SA to the new slave and then
-deletes it again in the dead-state branch:
-
-bond_ipsec_add_sa_all() {
-    ...
-		if (real_dev->xfrmdev_ops->xdo_dev_state_add(real_dev,
-							     ipsec->xs, NULL)) {
-    ...
-		if (ipsec->xs->km.state == XFRM_STATE_DEAD &&
-		    real_dev->xfrmdev_ops->xdo_dev_state_delete)
-			real_dev->xfrmdev_ops->xdo_dev_state_delete(real_dev,
-								    ipsec->xs);
-		ipsec->xs->xso.real_dev = real_dev;
-    ...
-}
-
-On mlx5, xdo_dev_state_add() publishes sa_entry in ipsec->sadb with
-xa_insert_bh(). xdo_dev_state_delete() only does xa_erase_bh().
-
-When bond_ipsec_free_sa() then gets ipsec_lock, it sees xso.real_dev set
-to the new slave. It calls xdo_dev_state_free() right away, and
-mlx5e_xfrm_free_state() ends with kfree(sa_entry).
-
-The GC grace period finished before the erase in bond_ipsec_add_sa_all().
-Can an RX reader in mlx5e_ipsec_offload_handle_rx_skb() that did xa_load()
-between the insert and the erase then use sa_entry after it is freed?
-
-To fully close the use-after-free described in the commit message, would
-this also need a grace period after the XFRM_STATE_DEAD delete in
-bond_ipsec_add_sa_all(), or a deferred free there?
-
-[Severity: Low]
-This isn't a correctness problem, but this synchronize_rcu() runs with
-RTNL held and with bond->ipsec_lock held. bond_change_active_slave() does
-ASSERT_RTNL() before it calls bond_ipsec_del_sa_all().
-
-As a result, every active-slave change with offloaded SAs holds RTNL for a
-full normal grace period. That also happens before the new
-curr_active_slave is set.
-
-The readers being waited for are RX paths. Would synchronize_net() fit
-better here? It switches to synchronize_rcu_expedited() when
-rtnl_is_locked().
-
+> +       if (!intel_iommu_superpage)
+> +               return;
 > +
-> +	list_for_each_entry_safe(ipsec, tmp, &pending, list) {
-> +		list_move(&ipsec->list, &bond->ipsec_list);
->  		if (real_dev->xfrmdev_ops->xdo_dev_state_free)
->  			real_dev->xfrmdev_ops->xdo_dev_state_free(real_dev,
->  								  ipsec->xs);
+>          /*
+>           * Haswell requires superpages to be disabled when integrated
+>           * graphics is enabled
+>           */
+> -       for (i =3D 0; (i < ARRAY_SIZE(intel_haswell_igfx_dev_ids))
+> -                   && (intel_iommu_superpage !=3D 0); i++) {
+> +       for (i =3D 0; i < ARRAY_SIZE(intel_haswell_igfx_dev_ids); i++) {
+>                  if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
+	&&
+>                          if (risky_device(dev))
+>                                  return;
+>=20
+> > +}
+> > +
+> > +DECLARE_PCI_FIXUP_CLASS_HEADER(PCI_VENDOR_ID_INTEL,
+> > +	PCI_ANY_ID, PCI_BASE_CLASS_DISPLAY, 16, quirk_iommu_no_superpage);
+> > +
+> >   #define GGC 0x52
+> >   #define GGC_MEMORY_SIZE_MASK	(0xf << 8)
+> >   #define GGC_MEMORY_SIZE_NONE	(0x0 << 8) =20
+>=20
+> If you respin this as v5, could you also address the findings from
+> "./scripts/checkpatch.pl --strict"?
+>=20
+> Thanks,
+> baolu
+>=20
 
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but the
-new free loop keeps it. Both xdo_dev_state_delete() and
-xdo_dev_state_free() are called through real_dev, which is
-curr_active_slave->dev, and not through ipsec->xs->xso.real_dev. Nothing
-checks that the two devices are the same.
-
-Can they differ? bond_ipsec_add_sa() picks the slave under rcu_read_lock()
-and installs the SA without holding RTNL or ipsec_lock:
-
-bond_ipsec_add_sa() {
-    ...
-	rcu_read_lock();
-	bond = netdev_priv(bond_dev);
-	slave = rcu_dereference(bond->curr_active_slave);
-	real_dev = slave ? slave->dev : NULL;
-	netdev_hold(real_dev, &tracker, GFP_ATOMIC);
-	rcu_read_unlock();
-    ...
-	err = real_dev->xfrmdev_ops->xdo_dev_state_add(real_dev, xs, extack);
-	if (!err) {
-		xs->xso.real_dev = real_dev;
-		...
-		list_add(&ipsec->list, &bond->ipsec_list);
-    ...
-}
-
-Suppose a failover from slave A to slave B happens while
-xdo_dev_state_add() is running on A. Both bond_ipsec_del_sa_all() and
-bond_ipsec_add_sa_all() miss xs, because it is not on ipsec_list yet. xs
-then lands on the list with xso.real_dev == A while B is active.
-
-On the next failover away from B, bond_ipsec_del_sa_all() uses
-real_dev = B. xs passes the !xso.real_dev check, so B's delete and free
-callbacks run on an offload_handle that A's driver created.
-
-If A and B use different drivers, B's driver treats A's offload_handle as
-its own type. For example, mlx5 casts it to
-struct mlx5e_ipsec_sa_entry *. If they use the same driver, the wrong
-hardware SA is torn down and A's entry leaks. The pr_warn_ratelimited()
-about a real_dev mismatch in bond_ipsec_dev() suggests this state is
-expected to occur.
-
-Could this loop use ipsec->xs->xso.real_dev instead? Alternatively, it
-could skip entries whose xso.real_dev does not match real_dev.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212101552.1371904-1-pointerliu%40126.com
