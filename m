@@ -1,85 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182699;
-	b=ZPl1p/JJqb16aVbI7CrJUZOlfmtKbUh87VYiCIFgX2CbQWC4Ge4tbsTRmcu5RLtGj+L6
-	 D6xQPX9/42RAh59RiFSDr2wCkxSSjYMbAMOUFKu6xDJSt4kc13PsC4D2MLUiWauBwsTJY
-	 CwnB7ob3mdaAkFsiV014ewpMK9Q4MFFiJeOutmwmONerSI/CCRThAJ7lzUu2avZ8jv/m9
-	 gyBca4iV0pBgj4VhxccISqZ+kXofHefF5Z6uM8eIcGgsnT8nwWXs51LYttS/Ow5Mxschq
-	 VGdaReoDcN5NXUntQ3WElcYEANQo0MwG0tZdJBp5hK+TfR0JR7VBUqIbUP4eDCrZeMg==
+	t=1797182823;
+	b=afPwsROhvtGY4H/2r8GlZYPBqkyI7sp6QkugTel8y8tgraiw8lt6QCL7qe5hLGtL7QA/
+	 bwvO9EdQX6Lus8xkD2EbWEDRlh0JTuRwuG2Zvi6cjrwqQzyy3vbDOgZu1iTsTl20nZ9HX
+	 288hWChPDeMQSTHl0oAS42ttnaFgY2TZ9oJsPure8yMkglbxXjq5FHogU+naW+TNu1N7/
+	 HMaQXsQso67HtN6sQM504WU5C4s5Fzkh4FzJ1oaKF7cqMNNM+2Zhy6+kKvb+9YschU+GL
+	 y1fwVH2AxJyTptRijwI6cDMgbZ7eNOP9KC9NrE5IS7hTu7JlZHcF/lZ2pC8or1perkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182699;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182823;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
-	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
-	bh=XqrYnZiwv+AJcjLLFn7ayCD1moi1GWIx5X/xvswXPXc=;
-	b=E9iJJ64THR8r8bJBReLVmzqwdEBGOqP1rdIDhUtJZDw6b01y5uEtMc1NOY8Ok07g+Uaw
-	 gRCDHTVQ8p44t71XqEk/Hn/QyodejTGCM3NKa9/a5J0iBIE40y4dC1SDd9kHmOkGFynPB
-	 i5wGWJMx++KroYb8Yy80JzI2h3IgL5ntEJf2iomMQsHAHhsi5UzRiQbt2TH8My3K6EBsn
-	 O99QwQIN2eZU0dsGkJGJsy/fPac8uN75vOTxcfd0D1TgYg9O/jPQuvMP3bfyUNKop8SHw
-	 32uatWk10MxosKaCFVbesTsELc+D9NpiTqc4eNllXYySIBt2q61bh9elksGYrOh/XDA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zK7sa4JD8uuzw5T+3ykQgWJq3xw3LrTKVqIBw5QFWiI=;
+	b=TruanrFNe07hHgQjyi6Q2QuARM8KaT18c+kuAlMCqGN/i0Hoj50DuNCo91Lxpgv5OwqK
+	 0WjgySWR4iVAztjEgos0PcyVcDYb0VR7w/tsc29Dg0DXRnEt/JB1fmnt7Tz1YGRgT7JmI
+	 JQa16qcfWjm9WtAKb0qqza5EBxEtzZ93wWUOoxx8UpSboy8APfiLHfRcH+yXbf3uen2O7
+	 YUahxBHn/1U3+ZIddrSXHmt1gBmcDBbsbls1g5/vcRYU0A+GtkeCCd9Di67Gj2y+X0SDv
+	 tiEqcEKvNjlgrTEiWsQqilFSuGLte4KjZV6KF7m3t9O4cdQbbzIzkqEz6dS3eiEm2Rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ys5a1IWj;
-	arc=none smtp.remote-ip=74.125.227.133
-Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i7MpRn8P;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB84606A329
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:24:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFB84606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D0DA606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:27:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D0DA606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ys5a1IWj
-Received: by mail-pj2-f5.google.com with SMTP id d9443c01a7336-2f04158d3cbso11212315ad.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 09:24:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i7MpRn8P
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso1283608f8f.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 09:27:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797182698; x=1797787498; darn=vger.kernel.org;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=XqrYnZiwv+AJcjLLFn7ayCD1moi1GWIx5X/xvswXPXc=;
-        b=ys5a1IWjrgbNN1pnCQnczjCmCuS2xlsfPH0NW5rrWXtLC8OfcDBrMiD5onWxAmH7o2
-         loFPm9+kaYywh6Jo/XjWW3LoIDnCkwIpEkBBhvsskRXAGx6t+1DFZpgyOXYhiSlsJoeP
-         dcDKxXyNFJrEQj/DgrB+obnPQWOOIIiXFq3Hp0PX5YeY+cDyH/H3du9hv9tFvenH/TY0
-         2/c3m1Ct3/z7mGiWeG2aP1N7evz9YFowjNaSo3weF7KQ24vqKRsjF12VRTvswae7ySet
-         9fBeW0EZYuv9HuLIQGSf23YVcb9qiTZgsxRMtbx7rT/riQBzXeb7VbKcqCXLkYlhdjzz
-         fbcg==
+        d=gmail.com; s=20260707; t=1797182822; x=1797787622; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zK7sa4JD8uuzw5T+3ykQgWJq3xw3LrTKVqIBw5QFWiI=;
+        b=i7MpRn8P1QG0xvjp+YTwSClH6Uc8tJBgJoca6rbskFaU6Wnvy27ZqqzMa0uEN5N0iZ
+         XdOLR6jmZGLCNumvbgEGaV6319awfY0V3pJEt7Xd/mdCn4iA8plObTnzh2xa6BOtDjIl
+         3oTxDeRHpoiwEiBLPQ08a35HZAsjX0LgyXDrhhqTxDYypeUbS8qKkxH1GBy4rRVuyYnA
+         6+/n5VpXTCEm/yEsKGP9Mps9UorGTVFzZP40l+r7B6uOycTKZTtXMFgfBvVCs0S9IT2R
+         Ug3lJoR7uSq4Tbrb+Xd8CrHsOhJL13G42CJRChbgCwr4uHPSjYcMOBtB58h7JG8f8ana
+         uHUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797182698; x=1797787498;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XqrYnZiwv+AJcjLLFn7ayCD1moi1GWIx5X/xvswXPXc=;
-        b=Asjql8DkKiJ3QIA32yAjshdeRNbyLrElD8yGXUNEZgtMuek3xLYvSraAzJI5ytXMaE
-         KEC4kO3+y4QgTfhLJ2ND/KOeQmPvgI6CYf2vW7d9MEhRejqQh8N3rCUrCwKWQUWxqZb6
-         MruEMvRj2xYMkriBljuNsOXCVBWTwBwbp77wSLWAx9EgzL1TAH8gBDYJjn7WE1yn2JIX
-         fNS5lO/j5x2ljXs8UFwE8829JfWNK/jQmwBRszN7yiSbU2HLHI72R+5l4VG+LqDzU8N8
-         q82rGFhGVX0EMAR8XOBe1KXF6fWMFpDZX2iOgqANh5lkv94kyYxJZ6pxZ7uVELDaCx9a
-         YyYA==
-X-Forwarded-Encrypted: i=1; AL+hErGpvPlyYpK3pGFB4nMcp7jeU75bNQXVZCsLq+I28CED0tBvwJiDs371cV6lQAeGOdiK8o585EAlJWbnY1I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFyO+wgDI2Esiqfy68/swN9enPfGW2Uw0mQHo8wsnLkGH/c+8Qx
-	e04ewySVpTB64RWDny0gBFQtnDYy+pW0ChDfrUAemRaUjF/3Ye/KOpGF
-X-Gm-Gg: AZFdTZc36XVXc6MaYSSNSfDKkJ+D2HEc8rDjiWc8WrxnLrx3AQy/zKbgmvQr30bW3hC
-	UA9gU+lEJg/gPFii28hEozDqJQbOIZl6hZJHNNNPuh9xHw9JuRUoCOm6G8ZMbFmwU99ugOJiBxB
-	OSs2hxFZH6/MQEFJRIZ2BmusFJDIAinVXTUXa5vPzehGqoqT4OYuCNhhwmQYh+ZT+Lswv1P22V1
-	pS8RFItOFKJsHLdvCRYI4uOSBTBfAv+pKhD/vuT2SNDDfiQ6YFssjFdYAzAud4KT70UhyBWzzQd
-	A0yZvtmgURnBE3taZkrYzI/wdS8C/X/72ghuu7B0oH23G/UpMXfNjmliunuOH7rCmVWKu2dSwGP
-	ulOHoo1zTNWEs7MTaMyfHKBdgEL9ydapGlOgmIyAVS4cdtVSN09AWeyT3+N33DQxtDBzREdfgRi
-	tgyQ0vMimVQ88WY3rOwwVfLCloV805Eg9t6WbCsfeW1lQCDwqpMp8kQXuEEe955rEUJ1NmgrDM6
-	1+G3H7ktJ3wQ3k1Cyzjmd8SislahX/SB8HVSCe9p5IqHWfrbuMzXYyNz+WOgIl3uAswTtDppu6u
-	bOVeB0Svp5rkXhfdenhrj9LTy6ahqrvgsBn18CTQcOl0q1BeykrN4h0ADMj4G7UPeeKeKXvM2dI
-	44lIQuka0t5bBgj+zYVFs2jxSkWaiHlrFRGTGQh+RfiLApN3YbuVfeazCf31IhA==
-X-Received: by 2002:a17:903:3885:b0:2f0:3382:cf52 with SMTP id d9443c01a7336-2f4a9296853mr33947175ad.15.1797182697851;
-        Sun, 13 Dec 2026 09:24:57 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3bba958sm20598525ad.76.2026.12.13.09.24.34
+        d=1e100.net; s=20260707; t=1797182822; x=1797787622;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zK7sa4JD8uuzw5T+3ykQgWJq3xw3LrTKVqIBw5QFWiI=;
+        b=H2dSS8BSPVcSzH/AuxndtbytBauHTBN7YpH8KXBXpuuNlOTBqgHurPFXbobGRAheN7
+         9eT0okQY/jhES13kK+oefVAoWR+IS/6YNxynhQnWz6Eq5x2sf/jgumwgFr5ptiHrTg4B
+         gQLSEJSoNCnUljGZcVDOphc6bHZ7OWH4COv0EIVUOtDia5+RJpvCFV46OSNjKxm5Z/5a
+         1EL4n69YAj8R2jPU4cQwD8/N5i4qtdfOyFEiHHEPpun9QU2cHDbE2hf8+OPyhFXZD3it
+         CeAIJRlAU8Lm0GAP4zchPG+9zDy+88Sh5FSkRJPsqLh++6aQTKbftGIE2oweNzlGojGU
+         UquA==
+X-Forwarded-Encrypted: i=1; AL+hErHnHQ2/EffwJEaePFa5DjzeRUmFYSuDul1gdMGRp/URM0Qd7UuUM+2wY9XXJGfA1ub7GmrJXqnHoPlAowg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/gQkTHb8y3NKpp+M7bmI8D5z1s10Og8jhCwF4hJRNS6NwU8uvI
+	BWB0wD0EmcprMYesTlmKuQ168kYAHLZ1sk7d9wc4R5TYZMeqnxXq/HBbOrpR/eqjkQg=
+X-Gm-Gg: AZFdTZf/yDOLZnUi/NS1fS0/9ERd8LtBKcSL4yFrbsKtDESnTBKbnUfzTsU/jEeUIYU
+	QU7EHjn3WqDN0EZzlpGrlPWOGg00BuswnePhR8wzKEKkd3m+XOhnfVsYI96uPffmAMc7H2mbTYY
+	ezbAkh9H+TVAPLL1VPZPI0LUUjP2EQBQAMWcF2dIhhunq0Ry4f4FxPaDKrfWBQokBO7Adg6e8NL
+	eMmlIhEJ9bfbwwF6+/prmS/phZql+Hfu1OWdKs592zmgKJAuR5Tfz7h/jcZ3ORpiAgm35KK+ett
+	FN9Pz0LaTNvqvH2iZTK5alN6W6bQ0x1VPYOlDnagofA/6LfuZ6fmbI/cRICsYb7ROuamW5pBVuZ
+	W01Le9QyeRqP/jreaanF/D+1MYB46+/oRbLE7YblUSMnyeeclQYulLW2uPc/YhIX5rVNNW47egD
+	BS7LcJT5zAkmj/MM+xEDI5nWZtoFsVsa/40PecW9fzy+Gukt+DoyPp484R2JClK5fc8Ou6sjmJu
+	ogKGYdQIDtCS8BoAgmisLpjvo0vyVkw50q7iLK6Ln+fVeXdnBPw2KuxTmd0t5DlK/5qrNWfPTud
+	AvWCdMyWBVCqV3j+/+qYGHlSHvxlApjo9Vopo66ePZ5yvgKcd0bwYBI2VoOwLbBxarUpWpU=
+X-Received: by 2002:a05:600c:468a:b0:4bc:2ae7:6dad with SMTP id 5b1f17b1804b1-4bc34d7c74fmr85082235e9.23.1797182821475;
+        Sun, 13 Dec 2026 09:27:01 -0800 (PST)
+Received: from DESKTOP-OL07BOP.localdomain ([87.116.177.70])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7acc02sm206177425e9.14.2026.12.13.09.27.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 09:24:57 -0800 (PST)
+        Sun, 13 Dec 2026 09:27:01 -0800 (PST)
+From: Hristos Nenkov <nenkov2004@gmail.com>
+To: nathan@kernel.org,
+	nsc@kernel.org
+Cc: linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH] modpost: Index modules when reading symbol dumps
+Date: Sun, 13 Dec 2026 18:26:39 +0100
+Message-ID: <20261213172639.212899-1-nenkov2004@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,56 +95,162 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] mm/mglru: clear the idle flag on explicit folio
- accesses
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Mon, 14 Dec 2026 04:22:32 +1100
-Message-Id: <179718255268.388778.6537896078957883212.b4-reply@b4>
-To: Lian Wang <lianux.mm@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
- Axel Rasmussen <axelrasmussen@google.com>, Barry Song <baohua@kernel.org>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Baoquan He <baoquan.he@linux.dev>, Brian Geffon <bgeffon@google.com>, 
- damon@lists.linux.dev, "David Hildenbrand (Arm)" <david@kernel.org>, 
- "Jan Alexander Steffens (heftig)" <heftig@archlinux.org>, 
- Kairui Song <kasong@tencent.com>, "Liam R. Howlett" <liam@infradead.org>, 
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- Michal Hocko <mhocko@suse.com>, 
- Oleksandr Natalenko <oleksandr@natalenko.name>, 
- Qi Zheng <qi.zheng@linux.dev>, Mike Rapoport <rppt@kernel.org>, 
- Kairui Song <ryncsn@gmail.com>, sashiko-bot@kernel.org, 
- sashiko-reviews@lists.linux.dev, Shakeel Butt <shakeel.butt@linux.dev>, 
- SJ Park <sj@kernel.org>, Steven Barrett <steven@liquorix.net>, 
- Suleiman Souhlal <suleiman@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
- Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Yu Zhao <yuzhao@google.com>
-In-Reply-To: <20261212092649.40485-2-lianux.mm@gmail.com>
-References: <20261211-mm-mglru-clear-idle-v1-1-935825d3a967@gmail.com>
- <e1103b8e-e943-4b95-a223-b68447a24da3@kernel.org>
- <CAMgjq7Cx0NRNQvqZ1jw-FuFnMbGLrUgKrTf_s6uwVPT8Vy=m6A@mail.gmail.com>
- <20261212092649.40485-2-lianux.mm@gmail.com>
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
 
-Hi Lian,
+read_dump() looks up a module for each exported symbol by walking
+the list of modules. With many distinct paths this repeatedly scans
+the same entries, even for consecutive symbols from one module.
 
-On Sat, 12 Dec 2026 17:26:50 +0800 Lian Wang wrote:
+Keep the previous module for the duration of a single read_dump()
+call. On a name change, look up the path in a hash table and compare
+both the full module name and the dump filename. Keep the module
+list for ordered traversal.
 
-> As a short-term fix, I tried clearing PG_idle in FG's existing
-> cmpxchg. The bitmap then picked up all 128 pages I read, without
-> a separate atomic clear. I can send a small follow-up patch for
-> the walker if that would help.
+The index adds 8 KiB of BSS and 16 bytes per struct module on the
+tested 64-bit host.
 
-Thanks for testing it. I think the same trick covers my patch too,
-since folio_mark_accessed() goes through folio_inc_lru_refs(), and so
-does the look-around when there's no walk context. Clearing PG_idle
-in the cmpxchg of both helpers would handle all of them in one place,
-with 32-bit still needing a separate clear.
+On an x86-64 WSL2 host, run modpost -e -i on the Module.symvers
+from Ubuntu linux-headers-6.8.0-155-generic (1,233 distinct module
+paths). Median elapsed time in ms over 12 runs per variant:
 
-If that sounds right, I'd do it as a v2 of my patch with your
-Suggested-by. Or we could make it a two-patch series if you'd rather
-send the walker part yourself.
+  target / toolchain    original   index   index + cache
+  x86-64 GCC             102.425  28.336          26.089
+  x86-64 Clang            96.165  21.527          20.374
+  arm64 Clang            100.616  22.877          31.392
 
-Thanks,
-Aveline Noir
+The middle column uses the same index without the last-module
+shortcut. All modpost binaries ran on the host, including the one
+built for the arm64 cross-build.
+
+External make M= tests used a provider and consumer. Two additional
+workloads imported 16,000 synthetic exports from 1,000 modules,
+grouped by module or interleaved. The consumer .ko, .mod.S,
+Module.symvers and modules.order matched across all variants.
+The x86-64 GCC and arm64 Clang builds used CONFIG_MODVERSIONS.
+The x86-64 Clang build disabled it.
+
+AI assistance: At my request, OpenAI Codex implemented the index
+and cache, prepared the comparison harness and commit message and
+analyzed the WSL measurements.
+
+Signed-off-by: Hristos Nenkov <nenkov2004@gmail.com>
+---
+Tested against kbuild-for-next at
+  1fe824029e30e5192eeeee71c4259ad2d8d64b00.
+
+Median external make M= times in ms over 12 rounds on x86-64 GCC:
+
+                           original    index   index + cache
+  provider clean            618.974  612.957        613.895
+  provider incremental      429.320  439.639        427.538
+  grouped clean             745.657  676.292        670.525
+  grouped incremental       527.624  489.223        485.978
+  interleaved clean         651.523  613.844        622.888
+  interleaved incremental   473.018  432.471        435.624
+
+The shortcut beat the index alone in 23 of 48 paired builds with
+the extra dumps. The grouped no-op control varied by 5.7% between
+the baseline and the patched runs even though modpost did not run.
+Would you prefer the index alone given the mixed cache results?
+
+ scripts/mod/modpost.c | 39 +++++++++++++++++++++------------------
+ scripts/mod/modpost.h |  2 ++
+ 2 files changed, 23 insertions(+), 18 deletions(-)
+
+diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
+index 811a45b..debd04d 100644
+--- a/scripts/mod/modpost.c
++++ b/scripts/mod/modpost.c
+@@ -180,18 +180,6 @@ char *get_line(char **stringp)
+ /* A list of all modules we processed */
+ LIST_HEAD(modules);
+ 
+-static struct module *find_module(const char *filename, const char *modname)
+-{
+-	struct module *mod;
+-
+-	list_for_each_entry(mod, &modules, list) {
+-		if (!strcmp(mod->dump_file, filename) &&
+-		    !strcmp(mod->name, modname))
+-			return mod;
+-	}
+-	return NULL;
+-}
+-
+ static struct module *new_module(const char *name, size_t namelen)
+ {
+ 	struct module *mod;
+@@ -2473,12 +2461,31 @@ free:
+ 	free(buf.p);
+ }
+ 
++static HASHTABLE_DEFINE(dump_modules, 1U << 10);
++
++static struct module *get_dump_module(const char *filename, const char *name)
++{
++	unsigned int key = hash_str(name);
++	struct module *mod;
++
++	hash_for_each_possible(dump_modules, mod, dump_node, key) {
++		if (!strcmp(mod->name, name) && !strcmp(mod->dump_file, filename))
++			return mod;
++	}
++
++	mod = new_module(name, strlen(name));
++	mod->dump_file = filename;
++	hash_add(dump_modules, &mod->dump_node, key);
++	return mod;
++}
++
+ /* parse Module.symvers file. line format:
+  * 0x12345678<tab>symbol<tab>module<tab>export<tab>namespace
+  **/
+ static void read_dump(const char *fname)
+ {
+ 	char *buf, *pos, *line;
++	struct module *mod = NULL;
+ 
+ 	buf = read_text_file(fname);
+ 	if (!buf)
+@@ -2490,7 +2497,6 @@ static void read_dump(const char *fname)
+ 	while ((line = get_line(&pos))) {
+ 		char *symname, *namespace, *modname, *d, *export;
+ 		unsigned int crc;
+-		struct module *mod;
+ 		struct symbol *s;
+ 		bool gpl_only;
+ 
+@@ -2520,11 +2526,8 @@ static void read_dump(const char *fname)
+ 			continue;
+ 		}
+ 
+-		mod = find_module(fname, modname);
+-		if (!mod) {
+-			mod = new_module(modname, strlen(modname));
+-			mod->dump_file = fname;
+-		}
++		if (!mod || strcmp(mod->name, modname))
++			mod = get_dump_module(fname, modname);
+ 		s = sym_add_exported(symname, mod, gpl_only, namespace);
+ 		sym_set_crc(s, crc);
+ 	}
+diff --git a/scripts/mod/modpost.h b/scripts/mod/modpost.h
+index 7ba64fd..310ade8 100644
+--- a/scripts/mod/modpost.h
++++ b/scripts/mod/modpost.h
+@@ -111,6 +111,7 @@ struct module_alias {
+ /**
+  * struct module - represent a module (vmlinux or *.ko)
+  *
++ * @dump_node: hash table entry for modules loaded from a symbol dump
+  * @dump_file: path to the .symvers file if loaded from a file
+  * @aliases: list head for module_aliases
+  * @no_trim_symbol: .no_trim_symbol section data
+@@ -120,6 +121,7 @@ struct module {
+ 	struct list_head list;
+ 	struct list_head exported_symbols;
+ 	struct list_head unresolved_symbols;
++	struct hlist_node dump_node;
+ 	const char *dump_file;
+ 	bool is_gpl_compatible;
+ 	bool is_vmlinux;
