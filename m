@@ -1,84 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.191
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797146975;
-	b=BzP0ighs4aAVet7lr+BbFEoB9HtDxyzbFwl7A3A8aXtXrYMuEOSU3765IbSfBwjh+2Wz
-	 eNFYbwmHMBlhFknLv2ZJpJDtEvBCWTESTUVQh4T4quxQ8Q7f1DcaFr3aYhHOr5c3oXvLy
-	 A9AeQ9MRjfzRUmstQdbDL1Pp1ZqLa9Y0ar8/qrM6v6TmehrBbwSsyjMxI5JnMpq89yE/6
-	 FC5Fayqa4kpv5kxVgU7IkgjDN06Fvy5yr0TmWXXPv63Uizkf0aSsghfVjZNsNIASaLwN+
-	 WNDp08JKXquw/abuxt3gjEfJj8S5mDIhHACULslVcY5HEvCCOwGmru7KlSVcTA/WovA==
+	t=1797147127;
+	b=FuQE+1oRXf5sy1fZZy4N56zsi/JfyJF6spSA+wmsC+kFYYKS4DONeJRpc4AR3pCu2gvr
+	 OpEkvOAfrJbP+e8S4QFVvnFeqBgTu0/kzmgRfKUHgRkCR1bxI+S4ivWINtxmBhRUB4Jbf
+	 24YvhpKMkG2PzqN+TzJkWwwajDgteaCY5qDndysGocZx96zuUEpOF1K58kre5YNCVPXTr
+	 bGiqRfhIB5RO5q5FqC/ASedwpMg57CPDyFcNVtWbVKY9kgbsln225SRaSVjvQXJeQCMGh
+	 zuAid6kV4k7CNMUU2Btz4jTmnpvN4XB6QI52bvx+ql8ILe4BmeF5DlghiUvoldiVoIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797146975;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version;
-	bh=pMDzWpwhijNHNzTUzPBKH6l4RFi+X8u79E9jFT0hLYg=;
-	b=XMWbt/iWhefpHvUFTExbcfo91Q4KYHpDC+tQxpnmJux4icCB6A8Q5jwdN9VgP8ee/Jz5
-	 MDEpj6gC98B5wetLTNjgoN/qVNCdztsAP4yLQSAUcwYKNc0IpqDqIFIE92RiC4uyCZ0jQ
-	 y3N6TYhBdxRSethZH3rxLYo/wyJA7QfJv/1CY/p2TzHbfwpacBs8KtiYmeM28kAjYPLlv
-	 tn+u4xjk2UkZIukBLFJonvjFxB3ss/7c+Qu9sbe9q2nkUPgs65nSbL1LoKco1lMryQA06
-	 3QsNA5UlUp4DXUCnCyghsY2e0+jt2jlytlHH5yEwhifA0cuLtSILQHU5RHOil/2F1RQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797147127;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=kOwwlxdwgFDoQG/+tV/ngG4tuW4WWJtEbQGCsu2geOI=;
+	b=m34rsSMR2OsG4BABsrQ0WT71d4vcDz2mL/UsvJVqWNIM7lIXfz3MeM5niFv3ilh3lcu1
+	 VpPnQPdVRU8gqgPuGPH4oriO6bPpRR5qRAZLu4uZYmNiY0llYw+ufCjiTuPqKDlab2EHi
+	 T0EGHCbNzT+tlvcPQwTl7oqhwDxEpwwZ8XaivdFGzgKpH632OnTwaqL20t03AGBN6QnI2
+	 RAt+72fzzDYff46Xf41SxTzzHdt1hBBqfT0UYPTy6kd/HMIYIvYhwDx/NU+NSV1p3BZJc
+	 rl6zJQomtFFfb6W+k5OBCjqeGJT2dT2rzog+W1IrbAtCOZ7qDE3IMe6z3cohrdMXykQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yosoro.hk;
-	spf=none smtp.mailfrom=yosoro.hk;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="b/m9+tsZ";
-	arc=none smtp.remote-ip=203.205.221.191
-Received: from out203-205-221-191.mail.qq.com (out203-205-221-191.mail.qq.com [203.205.221.191])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SgdItQTR;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 565FD606A327;
-	Sun, 13 Dec 2026 07:29:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 565FD606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yosoro.hk
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=yosoro.hk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49C1D606A31D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 07:32:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49C1D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=b/m9+tsZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797146970; bh=pMDzWpwhijNHNzTUzPBKH6l4RFi+X8u79E9jFT0hLYg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=b/m9+tsZrKoRGUVlJQ6A0h8MxYVR32tkRcRhYKWImpyxI0UpQ+g9KbqdzkgUbhyT5
-	 PP7i4LiHmYqFbmejK0dOnFmpCs1XLxEYH2Uh/ancHpPryjutXgrIn6gGh3FCKs+1E1
-	 mFnEwwytkqC0KfXTmH7l+3D+QV6MqY8fgxBacNVI=
-Received: from [192.168.123.32] ([2408:824e:2703:9a11:534e:5a92:e3f7:7e0b])
-	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
-	id 75AAA24E; Sun, 13 Dec 2026 15:29:26 +0800
-X-QQ-mid: xmsmtpt1797146966t0f47y67x
-Message-ID: <tencent_84A3908D2864007945537425302295000005@qq.com>
-X-QQ-XMAILINFO: MQAOa38Yz/8/6VzOka20taOm97X8SzUmpQDN2nNg9wtu7Xg3Jq6ScNGUaKSJdb
-	 BrjlSUZYGOqUDf/BYvW+9yjkg457u6pViGTqjP3j3+JJJDv88UXtffbNfwxvknWVC+PjD3r08H1h
-	 N8N+iYBBKMngQPaSSadxQTsBVIIYImVdYpBszRpc2wwPELRtjq5o5/9jiwV3sLl6Ea7KlydG2x1O
-	 JWYlYZRcx3RJClGvywF6chQAUEkUS7QCoDm47xpFasuGudcKWXuWzpmrzf551H7MT4ge392baSKH
-	 pHUdSWU1ZuRH2MSmggbAFlprUHOBVyd/RTJHdPvY9KBhzsEXQMVNmPh1g3+rgn6p5A7GLKomrMDZ
-	 qrjfmDtjOJvNCbmLERPcdLADSNTl4eAEb2p6d1bgNoC1GG8hyE81B2CFOL/rsEK9gkThATWd+5hy
-	 9cmEBHhQRQgEzAb2AiAS0yr2IzAYabLz8ALfI2UCbZNqUIoCxhHCVX7IOxIZQTJAGueOVjCYMXIW
-	 akxUATp3B8DjQ4Sm288TLxfUtEJMmoCV0/baqmxbgaU7HMFgiziacDOEpewW56WVAVyoqsH1OjMh
-	 CnxjqjI9JwVEEctooL8izE+A6X86X2zUGyVt4Hu6/5+cPXjEljWyHxDyxgXpgmrA8KWUVUN83Jxa
-	 yEp13Wv0cGa2n2ebRt4c7OGvbYRpJ7wZm5dqtijvHUFscDcVjWd9ZDGtaxTAnHHXN2xEard9Pibs
-	 aGmzmj6jD1lKpmPXnJqKUOPAs50viVUoa3SiLNRIbqLzNU/5+pcIxKqnN5fXAD1ORiLFLLjjo8NQ
-	 A3yFKBrf1tTMa+uptkWB6fLUFHMv7bnMBGu+rsPfO6gkZR/lt3W0+49taaCCatPk3J2V5MxUGu3t
-	 MMt9PHHAuC/T9nyERB5LFIUxt9ZHq0vMwdONxejkl5ATcRZbEPvahhXU/Qkn1IanSNb9iQzuzsiV
-	 gTEbmBZJl0lg06tpynQyg/fckg0wpNufQPFEJM/3hDPLSBj/raMcIK18M8O1HeVR397n6KL4kzGl
-	 EPHsFX8dSr+AhsgSez0E8i9qlHZKYOxRBvUosPt8sWnp0VNFrTHIyU3VbzJ1GEncewKfpgESGwmo
-	 mkf2RmnY4/MM3z2xwrsEsPSiwfWVG9tsKJG2oA
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-From: NanamiKite <nanami@yosoro.hk>
-To: Siratul Islam <siratul.islam@linux.dev>
-Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
- Nuno =?utf-8?q?S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Uwe =?utf-8?q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] iio: imu: Add driver for QST QMI8658C
-Date: Sun, 13 Dec 2026 15:28:51 +0800
-X-OQ-MSGID: <179714693109.2875179.7185244356747561494@yosoro.hk>
-In-Reply-To: <179709192435.8936.17878739446845630260.b4-review@b4>
-References: <20261212-qmi8658-v2-v2-0-05e7dc8d1a7d@yosoro.hk>
- <20261212-qmi8658-v2-v2-2-05e7dc8d1a7d@yosoro.hk>
- <179709192435.8936.17878739446845630260.b4-review@b4>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SgdItQTR
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso5912841eec.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 23:32:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797147126; x=1797751926; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kOwwlxdwgFDoQG/+tV/ngG4tuW4WWJtEbQGCsu2geOI=;
+        b=SgdItQTRT8ha9731sVHbfZOD08fyDtfS3WAaI6TrQLGp16qZtcV3HYF8Kf6VSxbCGU
+         jOXELTMAIRgzZ7NHi4a/c8AKPnzXEGAnLGKq4JHb2REsbvzsh1hrL9HNZLdyzNR61d5a
+         5qTlA4i0GRq6XlZglF4mcUXfxUIBa+43BKrDIhFbRqw+jA4ZcLz5em/Dz7ygQEuqJioU
+         qJrOakq9RcaAnMPpUA5RGWmsMSjRGx9zEPPZ4NiCFnamczJ75KOf5HY7Jz3WXQaaqQ5X
+         D4MsudluEdHxluQyGk/HLIJTT1v4rOHqpoHl4iDXE59vBAkXSivC8IF/2ZKS3eMd5IqS
+         uVmA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797147126; x=1797751926;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kOwwlxdwgFDoQG/+tV/ngG4tuW4WWJtEbQGCsu2geOI=;
+        b=QeazinVMwSIkgAOxGuXKrqJuKXJJ59w1uTEcmXAjph4H9VMJ1B1DBvLOBNpeTP8M6h
+         HizVcbO9SYzYSFdGV9CFbmf6kxxapSMtpL30lvhfmKvWu3WldEUSMnDrVird4RLGsmG0
+         cl54MkdzFNLc9CdylcFh5y3vIV6qghKcDTebAYuUcqARrWA/mJtF1rYKGQTjtt43Y7Xa
+         d3KdZdh7nea94+4g42IfkFwC4FdbcpPkRTBRFthGV+zTdiC5ytzj+IWEbxAJmecZ1DtB
+         uQEQfanAgxD3ViB9ET+3gXC7MPYhFUSiBzQyaIUXRJ9+m74jf0cJjvyJwskNZWX3sovd
+         aUFg==
+X-Gm-Message-State: AB4q+uEh6YZ31+je2ybo5p6Xso2NmaLUVkEq4L7tg0VzEx5f8jz+S0YK
+	TqFXzh6fd27w+k+JN0VUySE3lKfl65iw/wrKDZVcjUg0qwSX4Ni0eNsx
+X-Gm-Gg: AZFdTZcaGFxT7OSWqg0fabxZQJKsNMuXb/Nhxurq1m0i4GshxoAz0tmETn7q/bxHa8+
+	vocfxLlfdBdL/242UAIm+O9Horbr4cahn2lvDZ5lHF1M/VtsoW31UNqSKoSeXZmIGHLQaWBf6rB
+	QfqiemsRVf4P5PIbH0vvlmAwgcvr1+CqKn7AZ29TiyyRUEAH8C6EmaBqTX0FVl8WAXSJ32l3DiW
+	oyx7YJ6x2FzkjsR/HDgb/DZemueB8P6GfJPgUxXab5pglU4uJCZJHBYwawYmeIlGphEY9LplfeJ
+	8CJNCbYj+aCti7idP/rZRubayx9J5cLLOa5wNd2UEj1RDe/lIXmWzcIqAMdR6LxvZGFc8NQ8qD9
+	KOI2AGnhv8UXwEOKntH4JK9izj9WAHk9KhQDYG90EqcyGFObXbhRalA+LAFLMf6TWL5FAE5uw+R
+	PnpLy7HplZzHlyt9H/6ZYVzfLHS5BblXBm4KfXAt9dYFlHICVtHdkEHSM0prisSPma9rW5MOZUT
+	Sto6ZmOjbekLBCwkvgALLobD2SrRuSjg4ACQjWR0vM8uMbrhdOi4p19UiK/5VX0VTP++AaZ+xXN
+	pXxsRV73TxVkv6GH53lW6vREKQxHLoiTFH3cwJkhgDGB11yzbMRZN590nGsS5bZlequEiD8=
+X-Received: by 2002:a05:7300:7f9f:b0:386:bc42:b5bd with SMTP id 5a478bee46e88-389fc953100mr3309111eec.25.1797147126262;
+        Sat, 12 Dec 2026 23:32:06 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:97f2:a752:4e34:f621])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76dc8e5sm14978162eec.21.2026.12.12.23.32.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 23:32:05 -0800 (PST)
+Date: Sat, 12 Dec 2026 23:32:03 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, linux-input@vger.kernel.org
+Subject: [git pull] Input updates for v7.4-rc6
+Message-ID: <ax5J7SOBViuHckrS@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,92 +91,169 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Hi Sirat,
+Hi Linus,
 
-On Sat, 12 Dec 2026 22:12:04 +0600, Siratul Islam wrote:
-> > None of the existing drivers under drivers/iio/imu/ or the QST
-> > magnetometer drivers (qmc5883l, qmc6308) match this hardware: the
-> > QMI8658C uses the QST/FIS2108 register map (WHO_AM_I 0x05 at 0x00,
-> > CTRL1..CTRL9 at 0x02..0x0a, contiguous 16-bit output registers at
-> > 0x33..0x40, soft reset 0xb0 to 0x60, and coupled 6DOF/accel-only ODR
-> > encodings).
-> >
-> > This initial submission covers I2C direct-mode reads with both sensors
-> > enabled while bound; hardware FIFO buffering and runtime PM are left for
-> > follow-up patches.
-> I thikng the reasoning for a new driver in the cover letter should be
-> enough.
+Please pull from:
 
-Will drop this paragraph from the commit message in v3 and keep it in
-the cover letter.
+	git://git.kernel.org/pub/scm/linux/kernel/git/dtor/input.git tags/input-for-v7.4-rc6
 
-> > +#define QMI8658_RESET_DELAY_MS		20
-> Why define this as MS but the following as US?
-> > +#define QMI8658_READY_POLL_US		(10 * USEC_PER_MSEC)
-> > +#define QMI8658_READY_TIMEOUT_US	(500 * USEC_PER_MSEC)
+to receive updates for the input subsystem. You will get:
 
-Will switch to QMI8658_RESET_DELAY_US (20 * USEC_PER_MSEC) and drop the
-multiplication at both fsleep() callsites in v3.
+- A fix for the Synaptics RMI4 driver to check for NULL driver data when
+  handling attention reports, preventing crashes if the physical driver
+  failed to probe or was unbound
 
-> > +static const struct regmap_range qmi8658_volatile_ranges[] =3D {
-> > +	regmap_reg_range(QMI8658_REG_WHO_AM_I, QMI8658_REG_REVISION_ID),
-> You sure these are volatile?
-> > +	regmap_reg_range(QMI8658_REG_CTRL9, QMI8658_REG_CTRL9),
-> > +	regmap_reg_range(QMI8658_REG_STATUSINT, QMI8658_REG_GZ_H),
-> > +	regmap_reg_range(QMI8658_REG_RESET, QMI8658_REG_RESET),
-> This too?
-> > +};
+- Fixes for the xen-kbdfront driver to snapshot and bounds-check
+  backend-supplied keycodes and check device pointers before use,
+  preventing out-of-bounds bitmap reads and NULL pointer dereferences
 
-Good catch on WHO_AM_I and REVISION_ID: they are fixed read-only IDs,
-so I'll drop that range from qmi8658_volatile_ranges[] in v3.
+- A fix for the applespi driver to synchronously disable touchpad
+  registration work on removal, preventing use-after-free and devres
+  corruption during teardown
 
-For QMI8658_REG_RESET (0x60), I think it needs to stay volatile: it is
-in wr_table and triggers a self-clearing soft reset on writing 0xb0
-(Table 27), outside regcache_drop_region(CTRL1, CTRL8). Keeping it
-volatile prevents REGCACHE_MAPLE from caching 0x60 =3D 0xb0 and replaying
-a reset if regcache_sync() is used later (e.g. for PM).
+- A fix for the Gravis Stinger joystick driver to zero-initialize its
+  driver state on connect, preventing heap corruption or wedged packet
+  assembly from an uninitialized packet index
 
-> > +static int qmi8658_set_samp_freq(struct qmi8658_data *data, int val, int=
- val2)
-> > +{
-> > +	unsigned int odr_field;
-> > +	u8 ctrl[2];
-> > +	int idx, ret;
-> Reverse xmas tree. Or if you like the "int ret" to be the last, declare
-> it separately.
+- A fix for the cyapa touchpad driver to validate firmware image and
+  record sizes during firmware checks, preventing integer underflow and
+  out-of-bounds reads on malformed images
 
-Datasheet Section 16.1 notes that configuration registers (Table 22) do
-not support burst writes, so I'm switching this back to two single-byte
-regmap_write() calls in v3. That drops ctrl[] and restores reverse Xmas
-tree order as well.
+- A fix for the raydium_i2c_ts touchscreen driver to validate
+  controller-supplied report parameters and propagate init query errors,
+  preventing buffer wraps, divide-by-zero, and out-of-bounds reads
 
-> > +static void qmi8658_power_down(void *ctx)
-> > +{
-> > +	struct qmi8658_data *data =3D ctx;
-> > +	struct regmap *map =3D data->regmap;
-> > +
-> > +	regmap_write(map, QMI8658_REG_CTRL7, 0);
-> Could this "0" be more readable as a define or with a comment?
+- A fix for the stmfts touchscreen driver to check the byte count
+  returned by SMBus block reads in its status sysfs attribute,
+  preventing unpopulated output and uninitialized stack data leaks
 
-Will add a comment here in v3.
+- A fix for the wacom_w8001 serial touchscreen driver to use
+  reinit_completion() when issuing commands, avoiding lockdep warnings
+  and races with late interrupt responses
 
-> > +static struct i2c_driver qmi8658_driver =3D {
-> > +	.driver =3D {
-> > +		.name =3D "qmi8658",
-> The part you are adding support for is "QMI8658C". So it should say that
-> here as well as in the filename.
+- A fix for the matrix_keypad driver to hold the input device mutex
+  across suspend and resume and only stop or start active devices,
+  avoiding unbalanced IRQ disables and dangling scan work on unbind
 
-Using "qmi8658" for the filename, Kconfig symbol, and driver name while
-keeping "qmi8658c" for compatible, i2c_device_id, and indio_dev->name
-was intentional: comparing the QMI8658A (13-52-25 Rev A) and QMI8658C
-(13-52-27 Rev A) datasheets, both chips share WHO_AM_I =3D 0x05, the same
-register layout, and the same 28.025..7174.4 Hz 6DOF ODR table,
-differing for 6-axis operation only in gFS =3D 0b111 (+/-2048 dps on
-QMI8658A vs NA on QMI8658C). Keeping the base "qmi8658" name for the
-driver and module seemed cleaner given that overlap, though I'm happy
-to switch to "qmi8658c" if that's preferred.
+- A fix for the axp20x-pek power button driver to skip IRQ management
+  during suspend and resume when no input device was registered,
+  avoiding manipulating IRQ 0 on Cherry Trail systems
 
-Thanks,
-NanamiKite
+- Fixes for the pinephone-keyboard driver to request its threaded IRQ
+  before registering the input device to avoid unhandled interrupts and
+  teardown races, and to fix a firmware node reference leak on probe
 
+- A fix for the mt6779-keypad driver to acquire and enable the keypad
+  clock before programming MMIO registers during probe, preventing bus
+  aborts or dropped writes
+
+- A fix for the goodix touchscreen driver to synchronize the interrupt
+  line before restarting the watchdog while starting uploaded firmware,
+  fixing bringup on devices such as the GT-912 on Lenovo Tab E7
+
+- A fix for the ili210x touchscreen driver to widen firmware address
+  types to u32 so 3-byte addresses reaching 64K are not truncated during
+  firmware updates
+
+- Fixes for the sx8654 touchscreen driver to use the proper soft-reset
+  register address on SX8650 chips and check SMBus read errors before
+  testing the conversion-pending status bit
+
+- A fix for the Amiga mouse driver (amimouse) to invert the active-low
+  hardware register bits so mouse button states are reported accurately
+
+- Quirks for the AT keyboard driver (atkbd) to skip deactivation on
+  Lenovo IdeaPad Slim 3 (14IWC11, 15IWC11 83WA, 17IWC11), Xiaomi Redmi
+  Book Pro 14 2026, and all HONOR laptops so internal keyboards work
+
+- An update to the xpad driver adding support for the 8BitDo Ultimate
+  3-mode Controller for Xbox (2.4 GHz mode) so its Share button is
+  exposed properly.
+
+Changelog:
+---------
+
+Aibing Chen (1):
+      Input: ili210x - widen the firmware address types
+
+Andy Taylor (1):
+      Input: atkbd - skip deactivate on IdeaPad Slim 3 (14IWC11)
+
+Antoni Marzec (1):
+      Input: xpad - add 8BitDo Ultimate 3-mode PID 201b
+
+Chris Sutherland (1):
+      Input: atkbd - skip deactivate for Lenovo IdeaPad Slim 3 17IWC11
+
+Cryolitia PukNgae (1):
+      Input: atkbd - skip deactivate for all HONOR laptops
+
+Daniel Palmer (1):
+      Input: amimouse - fix the buttons
+
+Eason (1):
+      Input: atkbd - skip deactivate for Xiaomi Redmi Book Pro 14 2026
+
+Fil Dunsky (2):
+      Input: sx8654 - use the SX8650 soft-reset register
+      Input: sx8654 - check SX8650 status read errors
+
+Guo Zihao (1):
+      Input: xen-kbdfront - bound the backend-supplied keycode
+
+Igor Sousa (1):
+      Input: atkbd - skip deactivate for Lenovo IdeaPad Slim 3 15IWC11 (83WA)
+
+Lee Jones (11):
+      Input: stinger - zero-initialise driver state in stinger_connect()
+      Input: axp20x-pek - skip IRQ handling during sleep without input device
+      Input: mt6779-keypad - enable keypad clock before programming registers
+      Input: pinephone-keyboard - request IRQ before registering input device
+      Input: wacom_w8001 - use reinit_completion() in w8001_command()
+      Input: cyapa - validate firmware image size in cyapa_pip_check_fw()
+      Input: synaptics-rmi4 - check for NULL drvdata in rmi_set_attn_data()
+      Input: stmfts - fix i2c_smbus_read_i2c_block_data() check in status sysfs
+      Input: matrix_keypad - only stop and start active device across sleep
+      Input: applespi - disable touchpad registration work on removal
+      Input: xen-kbdfront - check info->ptr and info->kbd before dereferencing
+
+Luca Leonardo Scorcia (1):
+      Input: goodix - sync the irq controller while starting firmware
+
+Pooyan Azad (1):
+      Input: raydium_i2c_ts - validate report parameters
+
+Wentao Liang (1):
+      Input: pinephone-keyboard - fix firmware node reference leak
+
+Diffstat:
+--------
+
+ drivers/input/joystick/stinger.c            |  2 +-
+ drivers/input/joystick/xpad.c               |  1 +
+ drivers/input/keyboard/applespi.c           |  1 +
+ drivers/input/keyboard/atkbd.c              | 36 +++++++++++++++++++++--------
+ drivers/input/keyboard/matrix_keypad.c      | 10 ++++++--
+ drivers/input/keyboard/mt6779-keypad.c      |  8 +++----
+ drivers/input/keyboard/pinephone-keyboard.c | 30 ++++++++++++++++--------
+ drivers/input/misc/axp20x-pek.c             |  6 +++++
+ drivers/input/misc/xen-kbdfront.c           | 19 ++++++++-------
+ drivers/input/mouse/amimouse.c              |  7 +++---
+ drivers/input/mouse/cyapa_gen5.c            | 31 ++++++++++++++++++-------
+ drivers/input/rmi4/rmi_driver.c             |  2 +-
+ drivers/input/touchscreen/goodix_fwupload.c | 13 ++++++-----
+ drivers/input/touchscreen/ili210x.c         | 17 +++++++-------
+ drivers/input/touchscreen/raydium_i2c_ts.c  | 18 +++++++++++++--
+ drivers/input/touchscreen/stmfts.c          |  5 +++-
+ drivers/input/touchscreen/sx8654.c          | 13 ++++++++---
+ drivers/input/touchscreen/wacom_w8001.c     |  2 +-
+ 18 files changed, 153 insertions(+), 68 deletions(-)
+
+Thanks.
+
+
+-- 
+Dmitry
