@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797205658;
-	b=0cUY+XyraMOZdeFxvcCjyJSkKJPcfMOxsfxLWohXT0WDZSl4Zl3hZCVjAMnGXGwKMDAh
-	 FLx+KI2oCjraw/1GJxOFgGe1Md3s5hGFh+nDxG9E54El51M+yNHGRAnXLHd6ooRIqDKZX
-	 7r6t5RAXifs4mujUOtHOioPW74zbJOs1Gh7l7J2Fu5Gv9grCkcJvDqJSGU/8GD79eltVR
-	 IhGZIrahQ63w4NJHxHc8O/SFixXBsf7tQu7eWP+S9OXBVG4DTEzOg6AYlie9D0Xv+QCT/
-	 a+3TnjjEXW4tipv/WpTlXkWgR+uq2SqnEoUDSHfeWApcJWisfrKaJaUOzA7hCsaXxWQ==
+	t=1797205728;
+	b=Kzg1LSDg1WnFSixEaUbXquj/JUDRl0CWaaZuroP9Od4IGKaMHSnLdc/s6NbjtmM/s7di
+	 AddyeUfcQgGDYpVLGviVQ+c9WblLvfOexfVY3PLI+oebwo5dbQAjK9aiZcsDQJZuToBaV
+	 JztO98tpLuaaw/L7tSZj0uhc/S1rX+w2nX6Jd2361MgJnqsnrGpnWVU6qtjL/xVY0ELRL
+	 KWQljDxatxxl23MyM2phuLQdM9COFkqEpSXhpXQTdAbyrhF1Ur2laKOuRnzxaxs+Dd2q1
+	 zkVzZ9LF7woe8FVAwIQN4s3ndFeBW849RfTcsxfmKvTLUXlqfNHRVaI/zqD15YUq/QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797205658;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=e3QdlIbxUPqu4gOeMF+JETLzIP4acuVTk3622fykoec=;
-	b=ve06WC2j5ObDYKUfaglwt76CrrApRhYnKXD6LUMEc5Xuw6+5iMAmUotVv8YQGW0FVwk6
-	 /xulF5vfIgEV9z09d09p1LSNtTc4jB3DmhHy5vMuybBYCJSPpSEP7bYCj0Lsdxe78cTMn
-	 7qGBOVqXypa/gFf+um2CRdaaoDCbfIqScyvnHxe8/dDtYe4r2YSmPjmbgmxEz/24aFp/A
-	 SSgMU8RU8AHGZYNy6PdYuwVo8UObw3bliYWqiA35Aq9EAvRNLI5ZCYMdtEo7YiZKwy8PU
-	 ITM0AgLWwDF+lUqf/8W/0EQhPNs0cSbHKcGx7RBbpayZte/7T/lcsURhSPLkhlmitDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797205728;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=iyertHdQ8lAghZB8wbfKTV+aR1HSozJ29q8JUVtsbug=;
+	b=FTjlq2NG1FpIrhWPSC/PUAz377e2SoZsDp35ejrfnDmYbXPyVYt8gEtuaCdgeYhLIeLE
+	 f27UqhqWkAoSgYvS20xi7zrTI/wMOHSbUMkgqgxhnnrS8dS8YSDoksxTVHmGKK3BO1Exm
+	 /EBbRENbJG+5zJvRR3+deYMX8cAtmLG7s80uu8qozRqF/qN6DWfgKQSE6bT2fnBTu78DB
+	 Pp+qAYKDdk1KSchcXZ4e1qiD8vWJyvNzm1cyHpiSHzVsX8NgOLSONcKxxuXo30Y226Rd+
+	 jF5yIvpARTPVryu0NTcaQnOBEIapSnztVrcsMzneh+6mWz2U+4swRWFkFljarNIbUvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BNwcv36H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kfy1IGzi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D58A9606A31D;
-	Sun, 13 Dec 2026 23:47:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 077CD606A31D;
+	Sun, 13 Dec 2026 23:48:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BNwcv36H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53B771F00936;
-	Sun, 13 Dec 2026 23:47:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kfy1IGzi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FF0B1F01562;
+	Sun, 13 Dec 2026 23:48:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797205658;
-	bh=e3QdlIbxUPqu4gOeMF+JETLzIP4acuVTk3622fykoec=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=BNwcv36H/3eQJS9XtWaYppwifsg7X3jHuK3FZgHnRxjhc5F90ziMOznfZHEtuDCK0
-	 xV7OFq/hL6UIXizeBPoVZKaiB6rx+xcLmXQ4OiWCA2LpkRPdPoUlfB7UojYvr3Oi5p
-	 qxmwvyjKgZpOXdFvm14/cNqsIes/cEk4kaDtHmDsvZaBzEH0g/CDvgKFZruKAb7m1W
-	 giPx1B5VLKNgaTSf/k4TLCsJewEV//bBTrUPk7mEilmlXwmUYdS4g6Dv3BRB7UZBXB
-	 EXnw8h2yNR2pu1pw4n3tZY2rUvw2aClgZD5YiIM/8Df8k2a2swU87NfLqlangAHs0H
-	 v42BZo0wo0SJw==
-Date: Sun, 13 Dec 2026 23:47:32 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Adil =?UTF-8?B?SMO8c3Jldg==?= Tepe <tadilhusrev@gmail.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- phone-devel@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
-Subject: Re: [PATCH v5 2/2] iio: proximity: add Imagis ISG5320A SAR sensor
- driver
-Message-ID: <20261213234732.41342c2a@jic23-hlaptop>
-In-Reply-To: <20261214-isg5320a-v5-2-de5c0b012d65@gmail.com>
-References: <20261214-isg5320a-v5-0-de5c0b012d65@gmail.com>
-	<20261214-isg5320a-v5-2-de5c0b012d65@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1797205727;
+	bh=iyertHdQ8lAghZB8wbfKTV+aR1HSozJ29q8JUVtsbug=;
+	h=From:To:Cc:Subject:Date;
+	b=Kfy1IGziArBjzSsV0efFTfUBXuMlBkZmXMb/z9PMfWYUqCu0wqmN6+tHu35z1irQX
+	 XUfv+nuPHcImGYX3hklG8e5wGlXbnNXKHCva5aeaO6IlUfqb62UhKFpJr29X+KywLJ
+	 PXW+t+39rdVpCQdvnje8ngnH9S1dh2m8cGv5pEVzlOsIUjMfFq/bfF9gOiB6FpoVQ0
+	 RpxLwRqs/DumWx4735vOV9DlAUlSRYDUVQF0XEwDAdfQMwkG6WAozW2FRjAKDhe0iJ
+	 EXWOCVWDLaQwaqkJpn9jQj2kaahxGcss+iljZl8QJTXGUaoB+tbH1m7HiogBN5f6xQ
+	 50SBRQQIL6IrA==
+From: Namhyung Kim <namhyung@kernel.org>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>
+Cc: Ian Rogers <irogers@google.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>,
+	LKML <linux-kernel@vger.kernel.org>,
+	linux-perf-users@vger.kernel.org,
+	Tabby <nyanpasu256@gmail.com>
+Subject: [PATCH] perf script: Keep exited threads for off-cpu events
+Date: Sun, 13 Dec 2026 15:48:43 -0800
+Message-ID: <20261213234843.393443-1-namhyung@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,56 +63,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, 14 Dec 2026 00:40:51 +0300
-Adil H=C3=BCsrev Tepe <tadilhusrev@gmail.com> wrote:
+Off-cpu events collected in BPF maps are synthesized at the end of the
+session with a dummy timestamp (OFF_CPU_TIMESTAMP) after target tasks
+have already exited.  But perf script doesn't set symbol_conf.keep_
+exited_threads to true.  As a result, exited threads and their memory
+maps are removed before the at-the-end off-cpu samples are processed,
+causing perf script to print [unknown] for all stack frames.
 
-> Add an IIO driver for the Imagis ISG5320A capacitive SAR/grip sensor
-> (I2C), as fitted on the Samsung Galaxy XCover5. It exposes one
-> IIO_PROXIMITY channel (the B-channel signal minus its baseline) and a
-> rising/falling threshold proximity event.
->=20
-> There is no public datasheet; the register map, init table and the
-> reset and calibration sequences follow Samsung's vendor driver.
->=20
-> Signed-off-by: Adil H=C3=BCsrev Tepe <tadilhusrev@gmail.com>
-I'm curious, why no support for control of the thresholds?
+Check for off-cpu events when it opens a session and set the symbol_conf
+to true so all analysis commands exited threads and can symbolize
+at-the-end off-cpu samples properly.
 
+Also extend the offcpu record test to verify that perf script resolves
+both comm and DSO for the at-the-end samples.
 
-> diff --git a/drivers/iio/proximity/isg5320a.c b/drivers/iio/proximity/isg=
-5320a.c
-> new file mode 100644
-> index 00000000000..caff13d886d
-> --- /dev/null
-> +++ b/drivers/iio/proximity/isg5320a.c
+Fixes: 9ffa6c7512ca ("perf machine thread: Remove exited threads by default")
+Reported-by: Tabby <nyanpasu256@gmail.com>
+Closes: https://lore.kernel.org/linux-perf-users/CAL57YxYkFtsW7adC3WSi5pfLz2FWmsHH4newpmdQ5O-=hwbB9Q@mail.gmail.com/
+Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+---
+This patch was generated with AI assistance (Gemini) based on the bug
+report in the thread above.  The root cause analysis, code change, and
+test addition were produced by the assistant, compile-checked with
+clang, and checked with checkpatch.pl.
 
+ tools/perf/tests/shell/record_offcpu.sh | 13 +++++++++++++
+ tools/perf/util/session.c               | 14 ++++++++++++++
+ 2 files changed, 27 insertions(+)
 
-> +/*
-> + * No register cache: configuration registers are only written as whole =
-bytes
-> + * from fixed sequences, never read-modify-written. The only reads are t=
-he
-> + * threshold registers, once at probe, and status and data registers tha=
-t the
-> + * chip updates itself.
-
-That makes me wonder, why not control over the thresholds?
-
-> + */
-> +static const struct regmap_config isg5320a_regmap_config =3D {
-> +	.reg_bits =3D 8,
-> +	.val_bits =3D 8,
-> +	.max_register =3D ISG5320A_MAX_REG,
-> +	.writeable_reg =3D isg5320a_writeable_reg,
-> +	.precious_reg =3D isg5320a_precious_reg,
-> +	.cache_type =3D REGCACHE_NONE,
-> +};
-
-
-
-
-
-
+diff --git a/tools/perf/tests/shell/record_offcpu.sh b/tools/perf/tests/shell/record_offcpu.sh
+index ee095df47358b386..cb011f6f86a03181 100755
+--- a/tools/perf/tests/shell/record_offcpu.sh
++++ b/tools/perf/tests/shell/record_offcpu.sh
+@@ -142,6 +142,19 @@ test_offcpu_below_thresh() {
+     err=1
+     return
+   fi
++  if ! perf script --time "${dummy_timestamp}," -i ${perfdata} -F comm | grep -q 'sleep'
++  then
++    echo "${test_below_thresh} [Failed to resolve comm for at-the-end samples]"
++    err=1
++    return
++  fi
++  if ! perf script --time "${dummy_timestamp}," -i ${perfdata} -F dso | \
++       grep -v '\[unknown\]' | grep -q '[[:graph:]]'
++  then
++    echo "${test_below_thresh} [Failed to resolve DSO for at-the-end samples]"
++    err=1
++    return
++  fi
+   # plus there shouldn't be any direct samples
+   if perf script --time "0, ${dummy_timestamp}" -i ${perfdata} -F event | grep -q 'offcpu-time'
+   then
+diff --git a/tools/perf/util/session.c b/tools/perf/util/session.c
+index 4d9450ef5df8e9ce..3fda4946a7029359 100644
+--- a/tools/perf/util/session.c
++++ b/tools/perf/util/session.c
+@@ -56,6 +56,7 @@ static int perf_session__deliver_event(struct perf_session *session,
+ static int perf_session__open(struct perf_session *session)
+ {
+ 	struct perf_data *data = session->data;
++	struct evsel *evsel;
+ 
+ 	if (perf_session__read_header(session) < 0) {
+ 		pr_err("incompatible file format (rerun with -v to learn more)\n");
+@@ -73,6 +74,19 @@ static int perf_session__open(struct perf_session *session)
+ 	if (perf_header__has_feat(&session->header, HEADER_STAT))
+ 		return 0;
+ 
++	if (session->evlist) {
++		evlist__for_each_entry(session->evlist, evsel) {
++			if (evsel__is_offcpu_event(evsel)) {
++				/*
++				 * Off-cpu events are synthesized at the end of
++				 * the session and may reference exited threads.
++				 */
++				symbol_conf.keep_exited_threads = true;
++				break;
++			}
++		}
++	}
++
+ 	if (!evlist__valid_sample_type(session->evlist)) {
+ 		pr_err("non matching sample_type\n");
+ 		return -1;
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
