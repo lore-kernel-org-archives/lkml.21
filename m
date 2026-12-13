@@ -1,63 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797145047;
-	b=nRMeOnDG1GTCLfVXdlgvdOdr2UkewJw28MILuQJm2pYOR69j4EL6ltCdgVMSIpUPUMKr
-	 AMGARd19RxZHPKgOjekQ/QzhZU2f/4RzLaBTdaW3SS0fPHU4HgE1zpjdottrcGH2I9xlc
-	 IXZb5bTMjUNtE4ADAA+bVHO+bHSfxvZl6uX25cBMU+vjI9UVu25gg/4MjrHh0IZIy/JI5
-	 Zw2MJSkqdHqeLsL3nFh2WCvh4Jc68G1KK5ta18KpzQqmzuADV7VcMF8PGDOy37xhk2Dyh
-	 kEFT7Oox3wh2XEwqk4NE/43hsvju4ETmvcGXzIZpil3s1hViL+duoSf3ykXLO+71ixw==
+	t=1797145164;
+	b=na33FaZINbvVmLlmyLHbjXKFBtzU2y3APSh53mbc5K5AJQBFLnPWNIjOEH2vDftC7Vky
+	 VK5m21TvuTcQ8fWLJ9ur1pytmbpOTkyX6RhxjwnOi/ohOJA3YSb4zSa1RK8+W6IB2Ove6
+	 C/D/xyyzMOSeYP5UOqu5AaNIvliF9uk0+PV6XElvrRJNSQc6FZ1haYxXJ2DazWpd/ONpU
+	 4wkzdd588j+7GpLB2W/qbpZtdI2vobdQPcE2tO5lZYREWOxOETlwCfDw3E7s7TegYDuzk
+	 rONVYFsUzDtZG3AVHiRsLTHlOvkZJtM6DZ0g88Tnmp3uIbIcYy4t41hhctcLzV6bNLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797145047;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=w458KZnQWwZ79kORi9zQtij4E8tp0Gl2+vIbbXKDOg8=;
-	b=1y72GmbXpv1ckroxDKXtbtivGTtDfrO4g1tmEZJ3De+sQ3oRfL7yJ4ulHEi5ra8f3iHV
-	 sfnz59o2oYvaCc0SuqaxugNUOp9E6pNwbtxREUFqQWUHJ7NwJHLxAZIVhc2fCMvgHSpt0
-	 iibYWaUSe1tL64yjC7HqFvm3fX/+hJdzDo7gNSup92sEeyR233qnmO8o3yX5ZlaOTGey2
-	 a1nVYB3IrKDba4XQ2Wts2xfabXi3CIKedMoxiaxmroRHTU/P0034EjaF3GO5MxQibkzDs
-	 MBCtU9ya/yEp1axWWxRzrGDHHG0G6YZwb2McTshg3YOGLAk4dmI4R01a5YzygEtlj7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797145164;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=X5cNtrpLMvZXOGPiAQJ/JCvgkZI/hFSpFeQufBpX0EA=;
+	b=qQ7fJFyyqkfQ/HJFyPBWdmZ3f33tdhR6KTICp9lcqvS2X5ZTBIPIrYN/ZPAjJvHnAejR
+	 ZxE21gyo4JsvMWGm8+jGJ26n6nrUlMxLEpcQ5c1K9TDNyFdaYrljaqbM/CqzqXOXeU3gZ
+	 1mXiNnYB2CcchojP5NTJUY+rH6DmzyvS66AzZkfHddeRmWAqdmquarFt61NZFlVYuNzUU
+	 Rq1SdETe+O2ynvEqhDHK8/dvxF9i276iwvFg8G8wQ7ZvfZZ7I6YZwlZZ6mN0Kay4YIoVs
+	 czpP7XaaHgy8qE1l9Y2HYdV0+YCc3MHHyG6YYjxgCIjYO+488X1cbe2cl+CcoECyPjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RWsHh69o;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sedNfDMI;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E432606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:57:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E432606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1578606A329
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 06:59:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1578606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RWsHh69o
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=w4
-	58KZnQWwZ79kORi9zQtij4E8tp0Gl2+vIbbXKDOg8=; b=RWsHh69oeWD+RuKRfg
-	3SFTJrOz+/oJzpXtWol/IeiLsMIgeC40tXGpDC4H/VUZu1z30pWmQhi3+xXhCYNk
-	b3h3lEhj6bAfs24/QqOPCnl5Gflw0PKemXo6PHvaWtYNlNh/JNhTQS6TGNfSh/Qn
-	7f1m6nhkJiSFypzYbhxIC52Bk=
-Received: from DESKTOP-8BCJEBG.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wC3fs6pQR5rO0pxOA--.25606S2;
-	Sun, 13 Dec 2026 14:56:42 +0800 (CST)
-From: Yi Lu <cod2643377464@163.com>
-To: Alison Schofield <alison.schofield@intel.com>,
-	Dan Williams <djbw@kernel.org>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>
-Cc: Ira Weiny <iweiny@kernel.org>,
-	Yi Lu <amatri@whu.edu.cn>,
-	Jing Chen <chenjing@whu.edu.cn>,
-	Cong Wu <cnacwu@whu.edu.cn>,
-	Ruichao Liang <ruichao.liang@ntu.edu.sg>,
-	nvdimm@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] nvdimm: Make PMU cpumask attribute group static to fix leak
-Date: Sun, 13 Dec 2026 14:56:41 +0800
-Message-ID: <20261213065641.372-1-cod2643377464@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sedNfDMI
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38431138772so3167825eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 22:59:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797145163; x=1797749963; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=X5cNtrpLMvZXOGPiAQJ/JCvgkZI/hFSpFeQufBpX0EA=;
+        b=sedNfDMIDnkDUzduyGHlfSrPiwqqEFi9ePxGvdNfU7kUS/cKobzbYNMtoVWKUMQtYt
+         2Uh1hMLg86aD5BoQCpZWaezSM1PoleM/mzj/ZHXrtLM3RRPN+JirFUJIiCm6yO6XgG/c
+         x0VMc9BjUavtg3OHJs/gYET0+mAwK6/P/chQnsnZRrzLFk4a2KaCU7A1K/onTpN+fAqF
+         1lMTdwcSa8TLBjCBTwV8RMXjs6DJV9MzqbjLRyCchc6kLkLJU2IBekKi7r7kFfUbPBiW
+         LnKzwraid4Q5UINrIEN6313xtinAX6CUu/GVy1HmARkAmcg17eIe8sj2l0wy1UY2ePy8
+         E/XA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797145163; x=1797749963;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=X5cNtrpLMvZXOGPiAQJ/JCvgkZI/hFSpFeQufBpX0EA=;
+        b=ecydXfdNDqh+cvsAKl2Rw+7zOIbbBBJfblrOprI0CyxQJKwX9osuuU4KN+BcPxiUoN
+         TvY7jEkJKjLgzi0i3AXpkHlwqmoQeDDZ+opP1JLBCttWiA7niwvvs2a7RmHX//1hqclT
+         DRDmTNUO7mPEak5xztYWUBZZ4sd+n7kyyOrARbH8TLSS0Mkxl17X5jCJ8VLDkBK1uejq
+         ltT+BN6Gv1TBPM3tDovSkitDZunXeVhwwaNAlbMwwdf62oahtVw1CujN/IEG0UdcS7BZ
+         xgIzgef6hk2yYIQU5h1BLtvy/DUPBU3g4Lzv4dI0T2O0KheTvQNEI3QE8ZKzeed9/MiD
+         wqcA==
+X-Forwarded-Encrypted: i=1; AL+hErEuiWNHYzn4obYizTEwbcnMhxwrbBgZ5PFC+FDCk6C1HXfGX70Iqh4FKgmPdIqnqzyPZx2+iU4PUkAwatY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHelpdGIJyPZMQeoyL1b5U+mKqWgpyWVsRWupLVPPwdXpTq04pf
+	6y06JKSBInn9afXrs4RNJkUoiUZ/ILfhvuyMMJYncrb4dFZhScoFajja
+X-Gm-Gg: AZFdTZfqo6NmOhK9TSw/XPm9mVfq0j36CRVFx+7aKI/O+LAAr4vwNvKnCS5U1zCyZg/
+	JcX6xsNBBqLiRZgKigtrwVyNMQ/5nYQZcvXuWosNImoi6bnRCNgTXheDbaAfToSQJRv45Q6N+lw
+	EQuI4weCOFAG+GiEPj46V0/NNVe36sUc6KzUPn/tatl9ncN5J4KAqKFtBbkAdA+vDBvvk+rIGy7
+	kXc9yhPXBwXyTBUc+lKYHwk0lJ0nv9rxPNz6xIc8+1UGc+Ze6lNmsvCY2dfP+dqsQW44agg1E0A
+	qZju4rUCbg+sS0nsl49zEhq0CsKT/uLeOQCFvQ7qMP7zE3dIqnThhtZYUq4bXTqBIITDWk/vql1
+	qK2qY+IfG5V2yrdKBE1tRyCv9bMkHj1QX6YGNRnpNuOSALA5eSQAkprmbzopbBU1UEVLFRiO0qE
+	wYoEX6oq4BxJF+xVCmZ98VHLZr4N6DgJqeW4KWeop8Au8JmfDnbGCFN4JGzQbOOoh5yeQXp3Tuy
+	9IB6457CTcRmDDD1Hix3C4o34C9s6AWhpxJo0i0kxC8tPKvY6NzgGDNA1W4RMC/ygYMPYwHmf93
+	trgor4DNtl6q3QylXNdYwRdzjiniSjsPtdsSn6gh3ppAWOQK5cX0XRHBk65LGhsJeEOlFdfa/VI
+	IW6PLcY1IOUmOnKZo/g==
+X-Received: by 2002:a05:7300:7c02:b0:376:b957:c08 with SMTP id 5a478bee46e88-389f636f67dmr3882687eec.9.1797145162537;
+        Sat, 12 Dec 2026 22:59:22 -0800 (PST)
+Received: from dtor-ws.sjc.corp.google.com ([2a00:79e0:2ebe:8:97f2:a752:4e34:f621])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770a967sm16782333eec.26.2026.12.12.22.59.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 22:59:22 -0800 (PST)
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Subject: [PATCH v3 0/9] pinctrl: Fix firmware node reference count
+ underflows
+Date: Sat, 12 Dec 2026 22:59:06 -0800
+Message-Id: <20261212-pinctrl-fwnode-fix-v3-0-17b2f02d030a@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,165 +93,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wC3fs6pQR5rO0pxOA--.25606S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3JFy7ZF18ZrWDtFWkuw45ZFb_yoW7Kr4fpF
-	y8GrWYg3y5K3WxWa9rJ3yDW3W0g34vkayqg347Aw1SyF17Jw4xZryUCFWYvF4rCFykWr17
-	t3yqyryUurW2kFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jOKsUUUUUU=
-X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC9ArcymseQao9uAAA3z
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADtCHmsC/22OQQ6DIBBFr2JYl0YB0XbVezRdCIJOo2DA0jbGu
+ xdsmrjoZpI/+fPeLMgrB8qjc7YgpwJ4sCYGesiQ7BvTKQxtzIjkhBdx4AmMnN2A9dPYVmENL8w
+ 4Y5xK2lRCo3g4ORXXG/R6+2b/EHcl50RKjR78bN17s4Yi9X4C9k8QCpzjuqxPUrS01IJcurGB4
+ SjtiJIgkB2i+PtjIBGhS0mYUJxoXu0R67p+ADfJAeYJAQAA
+X-Change-ID: 20261202-pinctrl-fwnode-fix-464463c3a7bf
+To: Support Opensource <support.opensource@diasemi.com>, 
+ Linus Walleij <linusw@kernel.org>, 
+ Charles Keepax <ckeepax@opensource.cirrus.com>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Laxman Dewangan <ldewangan@nvidia.com>, 
+ Richard Fitzgerald <rf@opensource.cirrus.com>, Lee Jones <lee@kernel.org>, 
+ Joseph Chen <chenjh@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, 
+ Herve Codina <herve.codina@bootlin.com>, 
+ Christophe Leroy <chleroy@kernel.org>, 
+ David Rhodes <david.rhodes@cirrus.com>, 
+ Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, 
+ Nikita Shubin <nikita.shubin@maquefel.me>
+Cc: Bartosz Golaszewski <brgl@kernel.org>, 
+ Haotian Zhang <vulab@iscas.ac.cn>, linux-gpio@vger.kernel.org, 
+ linux-sound@vger.kernel.org, patches@opensource.cirrus.com, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.17-dev
 
-From: Yi Lu <amatri@whu.edu.cn>
+Several pinctrl drivers for MFD or auxiliary sub-devices call
+device_set_node() or device_set_of_node_from_dev() during probe to
+attach a parent or child firmware node onto their registered device.
+Doing so mutates dev->fwnode or dev->of_node concurrently with sysfs
+readers such as uevent_show() and causes firmware node reference count
+underflows, out-of-sync OF/fwnode pointers (as in pinctrl-max7360, which
+also risks secondary software node underflows), or premature software
+node teardown when platform_device_release() runs. In addition,
+pinctrl-da9062 overwrites an MFD_CELL_OF child DT node without dropping
+its reference, and pinctrl-cs42l43 drops an OF "pinctrl" child reference
+via devres while the device still holds it (causing a double-put and
+potential UAF on dynamic OF nodes) while also falling back to the parent
+codec OF node when the optional child is absent.
 
-create_cpumask_attr_group() dynamically allocates three objects for the
-"cpumask" sysfs file: a struct perf_pmu_events_attr, the attribute
-pointer array, and the attribute_group. However,
-nvdimm_pmu_free_hotplug_memory() only frees the pointer array and the
-attribute_group, leaking the struct perf_pmu_events_attr on every NVDIMM
-PMU unregistration and on perf_pmu_register() failure.
+The first three core patches from v1 (adding dt_find_controller(),
+avoiding hog re-claiming for sibling devices, and adding the optional
+fwnode field to struct pinctrl_desc) have been applied to
+pinctrl/devel.
 
-Dynamic allocation is unnecessary here because the sysfs show callback
-retrieves the per-device struct nvdimm_pmu via dev_get_drvdata(dev), so
-all NVDIMM PMU instances can share a static cpumask attribute group just
-like the format and events groups in nd_perf.c.
+This v3 series rebases the nine driver patches onto pinctrl/devel,
+updating all nine affected drivers in drivers/pinctrl/ to pass their
+controller or GPIO chip firmware nodes directly via pinctrl_desc.fwnode
+and gpio_chip.fwnode, leaving no device_set_node() or
+device_set_of_node_from_dev() calls in drivers/pinctrl/. For
+pinctrl-cs42l43, restore NULL when an OF parent lacks an optional
+"pinctrl" child node, drop the manual fwnode->dev assignment so
+gdev->dev manages fw_devlink ownership, and release its firmware node
+reference when probe returns instead of via devres.
 
-Define the cpumask attribute with DEVICE_ATTR_RO(cpumask) in a static
-attribute_group, assign it directly in register_nvdimm_pmu(), and remove
-create_cpumask_attr_group() along with its error path and teardown
-kfree() calls.
+Dropping pinctrl-cs42l43's probe reference on return relies on the
+companion patch "gpiolib: Hold firmware node reference for gpio_device
+lifetime" so gdev->dev holds its own reference across device_del() and
+for any userspace chardev lifetime (because pinctrl is registered first
+in cs42l43, devres teardown keeps the node referenced by pinctrl core
+until gpiochip_remove() returns). That gpiolib fix in turn depends on
+"driver core: swnode: fix release with shared primary fwnode":
+https://lore.kernel.org/lkml/20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com/
 
-Compile-tested with CONFIG_LIBNVDIMM=y and CONFIG_PERF_EVENTS=y.
-
-Fixes: 0fab1ba6ad6b ("drivers/nvdimm: Add perf interface to expose nvdimm performance stats")
-Cc: stable@vger.kernel.org
-Reported-by: Jing Chen <chenjing@whu.edu.cn>
-Reported-by: Cong Wu <cnacwu@whu.edu.cn>
-Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
-Suggested-by: Alison Schofield <alison.schofield@intel.com>
-Signed-off-by: Yi Lu <amatri@whu.edu.cn>
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 ---
-v2:
-  - Replace dynamic cpumask attribute group allocation with a static
-    DEVICE_ATTR_RO(cpumask) and static attribute_group, removing
-    create_cpumask_attr_group() and its teardown frees (Alison).
+Changes in v3:
+- Switched as3722, madera, and ep93xx to copy their static const
+  pinctrl_desc template into a per-instance descriptor instead of
+  mutating shared static state during probe.
+- Link to v2: https://patch.msgid.link/20261212-pinctrl-fwnode-fix-v2-0-f5c24be62f67@gmail.com
 
-v1: https://lore.kernel.org/r/20261209032904.411-1-cod2643377464@163.com
+Changes in v2:
+- Dropped patches 1-3 (already applied to pinctrl/devel) and rebased
+  the nine driver patches onto pinctrl/devel.
+- Adjusted pinctrl-max77620 context for .owner = THIS_MODULE while
+  switching to a per-instance pinctrl_desc in max77620_pctrl_info.
+- Added Fixes tag to pinctrl-max7360.
+- Collected Reviewed-by and Acked-by tags on madera, rk805, pef2256,
+  cs42l43, and max7360.
+- Link to v1: https://patch.msgid.link/20261204-pinctrl-fwnode-fix-v1-0-8589cbd35fb2@gmail.com
 
- drivers/nvdimm/nd_perf.c | 64 ++++++++--------------------------------
- 1 file changed, 13 insertions(+), 51 deletions(-)
+---
+Dmitry Torokhov (9):
+      pinctrl: da9062: Fix firmware node reference count underflow
+      pinctrl: as3722: Fix firmware node reference count underflow
+      pinctrl: max77620: Fix firmware node reference count underflow
+      pinctrl: madera: Fix firmware node reference count underflow
+      pinctrl: rk805: Fix firmware node reference count underflow
+      pinctrl: pef2256: Fix firmware node reference count underflow
+      pinctrl: cirrus: cs42l43: Fix firmware node reference count underflow
+      pinctrl: max7360: Pass parent fwnode via pinctrl_desc
+      pinctrl: ep93xx: Pass parent fwnode via pinctrl_desc
 
-diff --git a/drivers/nvdimm/nd_perf.c b/drivers/nvdimm/nd_perf.c
-index 9e497ca..d7b0e55 100644
---- a/drivers/nvdimm/nd_perf.c
-+++ b/drivers/nvdimm/nd_perf.c
-@@ -115,8 +115,8 @@ ssize_t nvdimm_events_sysfs_show(struct device *dev,
- 	return sprintf(page, "event=0x%02llx\n", pmu_attr->id);
- }
- 
--static ssize_t nvdimm_pmu_cpumask_show(struct device *dev,
--				       struct device_attribute *attr, char *buf)
-+static ssize_t cpumask_show(struct device *dev,
-+			    struct device_attribute *attr, char *buf)
- {
- 	struct pmu *pmu = dev_get_drvdata(dev);
- 	struct nvdimm_pmu *nd_pmu;
-@@ -125,6 +125,16 @@ static ssize_t nvdimm_pmu_cpumask_show(struct device *dev,
- 
- 	return sysfs_emit(buf, "%*pbl\n", cpumask_pr_args(cpumask_of(nd_pmu->cpu)));
- }
-+static DEVICE_ATTR_RO(cpumask);
-+
-+static struct attribute *nvdimm_pmu_cpumask_attrs[] = {
-+	&dev_attr_cpumask.attr,
-+	NULL,
-+};
-+
-+static const struct attribute_group nvdimm_pmu_cpumask_group = {
-+	.attrs = nvdimm_pmu_cpumask_attrs,
-+};
- 
- static int nvdimm_pmu_cpu_offline(unsigned int cpu, struct hlist_node *node)
- {
-@@ -178,42 +188,6 @@ static int nvdimm_pmu_cpu_online(unsigned int cpu, struct hlist_node *node)
- 	return 0;
- }
- 
--static int create_cpumask_attr_group(struct nvdimm_pmu *nd_pmu)
--{
--	struct perf_pmu_events_attr *pmu_events_attr;
--	struct attribute **attrs_group;
--	struct attribute_group *nvdimm_pmu_cpumask_group;
--
--	pmu_events_attr = kzalloc_obj(*pmu_events_attr);
--	if (!pmu_events_attr)
--		return -ENOMEM;
--
--	attrs_group = kzalloc(2 * sizeof(struct attribute *), GFP_KERNEL);
--	if (!attrs_group) {
--		kfree(pmu_events_attr);
--		return -ENOMEM;
--	}
--
--	/* Allocate memory for cpumask attribute group */
--	nvdimm_pmu_cpumask_group = kzalloc_obj(*nvdimm_pmu_cpumask_group);
--	if (!nvdimm_pmu_cpumask_group) {
--		kfree(pmu_events_attr);
--		kfree(attrs_group);
--		return -ENOMEM;
--	}
--
--	sysfs_attr_init(&pmu_events_attr->attr.attr);
--	pmu_events_attr->attr.attr.name = "cpumask";
--	pmu_events_attr->attr.attr.mode = 0444;
--	pmu_events_attr->attr.show = nvdimm_pmu_cpumask_show;
--	attrs_group[0] = &pmu_events_attr->attr.attr;
--	attrs_group[1] = NULL;
--
--	nvdimm_pmu_cpumask_group->attrs = attrs_group;
--	nd_pmu->pmu.attr_groups[NVDIMM_PMU_CPUMASK_ATTR] = nvdimm_pmu_cpumask_group;
--	return 0;
--}
--
- static int nvdimm_pmu_cpu_hotplug_init(struct nvdimm_pmu *nd_pmu)
- {
- 	int nodeid, rc;
-@@ -249,14 +223,6 @@ static int nvdimm_pmu_cpu_hotplug_init(struct nvdimm_pmu *nd_pmu)
- 		return rc;
- 	}
- 
--	/* Create cpumask attribute group */
--	rc = create_cpumask_attr_group(nd_pmu);
--	if (rc) {
--		cpuhp_state_remove_instance_nocalls(nd_pmu->cpuhp_state, &nd_pmu->node);
--		cpuhp_remove_multi_state(nd_pmu->cpuhp_state);
--		return rc;
--	}
--
- 	return 0;
- }
- 
-@@ -264,10 +230,6 @@ static void nvdimm_pmu_free_hotplug_memory(struct nvdimm_pmu *nd_pmu)
- {
- 	cpuhp_state_remove_instance_nocalls(nd_pmu->cpuhp_state, &nd_pmu->node);
- 	cpuhp_remove_multi_state(nd_pmu->cpuhp_state);
--
--	if (nd_pmu->pmu.attr_groups[NVDIMM_PMU_CPUMASK_ATTR])
--		kfree(nd_pmu->pmu.attr_groups[NVDIMM_PMU_CPUMASK_ATTR]->attrs);
--	kfree(nd_pmu->pmu.attr_groups[NVDIMM_PMU_CPUMASK_ATTR]);
- }
- 
- int register_nvdimm_pmu(struct nvdimm_pmu *nd_pmu, struct platform_device *pdev)
-@@ -296,9 +258,9 @@ int register_nvdimm_pmu(struct nvdimm_pmu *nd_pmu, struct platform_device *pdev)
- 	/* Fill attribute groups for the nvdimm pmu device */
- 	nd_pmu->pmu.attr_groups[NVDIMM_PMU_FORMAT_ATTR] = &nvdimm_pmu_format_group;
- 	nd_pmu->pmu.attr_groups[NVDIMM_PMU_EVENT_ATTR] = &nvdimm_pmu_events_group;
-+	nd_pmu->pmu.attr_groups[NVDIMM_PMU_CPUMASK_ATTR] = &nvdimm_pmu_cpumask_group;
- 	nd_pmu->pmu.attr_groups[NVDIMM_PMU_NULL_ATTR] = NULL;
- 
--	/* Fill attribute group for cpumask */
- 	rc = nvdimm_pmu_cpu_hotplug_init(nd_pmu);
- 	if (rc) {
- 		pr_info("cpu hotplug feature failed for device: %s\n", nd_pmu->pmu.name);
+ drivers/pinctrl/cirrus/pinctrl-cs42l43.c     | 36 ++++++++++++----------------
+ drivers/pinctrl/cirrus/pinctrl-madera-core.c | 10 ++++----
+ drivers/pinctrl/cirrus/pinctrl-madera.h      |  3 +++
+ drivers/pinctrl/pinctrl-as3722.c             | 13 +++++-----
+ drivers/pinctrl/pinctrl-da9062.c             |  3 +--
+ drivers/pinctrl/pinctrl-ep93xx.c             | 22 +++++++++--------
+ drivers/pinctrl/pinctrl-max7360.c            |  7 +++---
+ drivers/pinctrl/pinctrl-max77620.c           | 13 +++++-----
+ drivers/pinctrl/pinctrl-pef2256.c            |  4 ++--
+ drivers/pinctrl/pinctrl-rk805.c              |  4 ++--
+ 10 files changed, 57 insertions(+), 58 deletions(-)
+---
+base-commit: c0bfcf2e2b6af52df7b28ad3ba5b63b42cddba7d
+change-id: 20261202-pinctrl-fwnode-fix-464463c3a7bf
+
+Thanks.
+
 -- 
-2.43.0
+Dmitry
 
