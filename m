@@ -1,77 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797120853;
-	b=kYwDjR5bxu16JGqHDAQL+4wu7fan/4L/1FToVQe01sduCGsUO53KTiXNRXSC5rUKKjtc
-	 LV4prEw5rhD4aR6SrHYHmH5JtDWT1ualqPF8Pz23p1/4LceiawjTMgQMC4v+cihomDdxj
-	 Ah9TrO+UeR5qciuV/FJjULuT03/BpflS9oKzSne7pXQbeS0dwLZQ40eHlOsrz9q/mYFfS
-	 TBvYDBd1HpTijSpYk25oR4eth33ge2NfV766FJKsML2T4xuWIgeOXSa/BAlZs28gddHxG
-	 oKsSyS3LvglnDmmJKL2efXobrT6juoPdZDEJH9tZ+XPn1l9+K5QkwDb3VrspfCj2CtQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797120853;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=jO9sYQsGui6Y1iEIHBVON8mtIAtERawRqOQiDmkgkZk=;
-	b=zExM/gw4Gh+HarX6Z/4W6OaphTxn+ciPcDZ4un2zSP1Bvh9iK5ssIUQ9VAJcunoFTr0U
-	 ZW6TB8dwNf/mQuUzniXUFfl62hWo+asJDeiWKR9qdWkKDaxMg4gbHMduzoaFCLe59yRnC
-	 5w4npjBZUGQxb94BXrs1jcA/ajmWY53yFgUh52SX0A1wMmTOCqINpM+cljteqxbV0eGvs
-	 IWORob558fvLHF7bBfbg9gkof5K5H3/omCMY1AB8gIClc2C/tgpwpTbtKB827htK7BRhb
-	 /0ycoka2v4j1ThZFdQmGeqRkqsyV9YsrErdXauRoA/DwNQzxCNjhhYzllcrj/4hcNpw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NJQ0dQvl;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797121023;
+	b=ZlYYEFyk9eXAeOgBM/UtHaw/rj+jfaD3yJEBVXdUQceoKkJnV7TlUZ5NP9T2YYO2WyGT
+	 PVf7bH7satS37NrXVaHLSOO2vPMFP9kEJqtsTMxMpsUUMIm6bilVyCDq9umA9QmB6ho46
+	 yZNhd+0/qNdsfhxxc1wy80TObsqyNa0hE+2d5v9lewvJX7Tg0lbpue3ElS3eOmxON1PMj
+	 +LwiZyKYvLjOtJy9Y47RNZjkDvXCiAPaNObXpJPZTKGykepdMktx87spbzS+AyQ00Q3da
+	 Lmkgc7bXoFSKSDKstD6F8m5S/MBHboKCgbKEYKG4VXW+bsOUOZXx6rUCHgbpKdLMWyg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797121023;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NvrxRVVBVx8o6pewJQrW+UPS8+eh6LwOB7oWRhK1p2g=;
+	b=2aNPZtb9QURhguvvwIR7QSon6JE7I7mDoazISitrwfRRijN9/Ib2mo0DDLJahinL6XL4
+	 3fVnsfznFQ5FXttPLg0WBJZCvibE77JwlzkCc+UQ1MOi+7clYE0neaBZfk8leLOLEkntV
+	 gt5HLwAvqlkfrTnWfP8Tw2SFzbuNg1rkCFvztf0U7ntlkDVM4s09UiHEVHOC9ZUj2uw70
+	 rb5SFszwzfZEqiEUydBJhH265glxs9llvUiMkNUjramrYx15lnubWxTaiiWfBBOLsUm+y
+	 yKKUlgjXNf5igiVkRlmj45grIAqlqtigawMOZgmOvtOtrvW03WUstqmvbt1q+2enKtg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZcUS6Vq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65614606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 00:14:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65614606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACDB0606A31A;
+	Sun, 13 Dec 2026 00:17:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NJQ0dQvl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797120853; x=1828656853;
-  h=date:from:to:cc:subject:message-id;
-  bh=jO9sYQsGui6Y1iEIHBVON8mtIAtERawRqOQiDmkgkZk=;
-  b=NJQ0dQvlgWUTBpQwrVolawz0Lcqqj9hvs5aCaA/N0Xvp0noT6F+RDiI/
-   0bweM5nhvfqppErsnBS7bshxD0iLR0TcZa3hJcPJex614RGr27s0nFfE9
-   sIWuJaX3FAIs1rMhGZiRE0GO0VB2rdkt9XLKC4wcxAm8jQBfVa9L0yX1Z
-   4L16fn7fOlPXvXKB9ZbqCIENf/0yJ/6F8pRdnh1W1bV2nJsghsjCTo3Kr
-   dsTfy3MeYh41AAFBOh0axajxaeZLd6/cptHy4MuwC+h8vCIXbcbr+UJfi
-   rP6LI1enfkitpLf2BN2m9nxhgFuIivAKbWqP+fGWt2+8gbK/QeOSspXKX
-   Q==;
-X-CSE-ConnectionGUID: ah9NrhJ/Sk+MRxCA1/PGLQ==
-X-CSE-MsgGUID: wFR2MH3WRe2fqapOYAoMXw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6187840"
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="6187840"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 16:14:12 -0800
-X-CSE-ConnectionGUID: 2W26yXyQRMiHb/nVInZUgg==
-X-CSE-MsgGUID: WbeyrwO0R/WaCPtcReR8TQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="16836016"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa010.fm.intel.com with ESMTP; 12 Dec 2026 16:14:11 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xcXE8-000000002HZ-0nbs;
-	Sun, 13 Dec 2026 00:14:08 +0000
-Date: Sun, 13 Dec 2026 01:13:09 +0100
-From: kernel test robot <lkp@intel.com>
-To: Christophe Leroy <christophe.leroy@csgroup.eu>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Thomas Gleixner <tglx@linutronix.de>
-Subject: lib/iov_iter.c:59:38: sparse: sparse: incorrect type in
- argument 2 (different address spaces)
-Message-ID: <20261213010524.jTpcv9tS-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZcUS6Vq
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797121023;
+	b=bOlkzj4kJlDx1c2Kj9a8x0bHRTn8bJyIDwaEN2C2GXdxL9547FoqpWyy6EkRuXZbeCoI
+	 4jH/wSYuyJQklWezLScZBrohdTMlq3z3I5psrxP43ladd93H9LMSzIrEoLdrrn5CCEasq
+	 6x5h/32gZbFT88UPH5ho5oIjeE68WWeaRm0as5AFl44NJyVTsRpQjKZDj2a1HL/ABSDi2
+	 KoicajRBxBDW0EZZfedqWJaNda9VWgXNjLS+EBKt/DR5hQoSBNkfhouDzhUPx8xqOYEkQ
+	 Shqui+lhzqi3CMxbfrafMmDbzbn6Oxv4OVjbB419JuQoVdbF0N1JRl9OLoIxcytvLbA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797121023;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NvrxRVVBVx8o6pewJQrW+UPS8+eh6LwOB7oWRhK1p2g=;
+	b=lpMkuWJPZMK8bV5rKc2o+xz24zxSyC8RAqep/LsD0KpPkZZbVhbjw8MbmqFqIGB6JYJW
+	 uzEF5e1nUXRV5FoBUrfW60ikexm05zPaywlz3Wr9MT9mhsHLIrrf0t2rI2KlsQ7Jh0J+K
+	 iEbL84KTR2L/PEBB8vFrno7pgwu+TlewO67gESHqoRWTM0OhxlWdEcDCBCeS1lx2We077
+	 hx7Uj8pypUWLIoT/6qQ18L2iQ+h99bHBwk+4mdL4UqFBnZsx4AudzsujiPXvBDPVUF3wi
+	 V42wLFjElV2ZYEW6vT73DmhA3iYA95CvcuWj1aalY7/JTnlH7T6c8S8pwKfnDc/6yfg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A328C1F00936;
+	Sun, 13 Dec 2026 00:17:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797121023;
+	bh=NvrxRVVBVx8o6pewJQrW+UPS8+eh6LwOB7oWRhK1p2g=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=hZcUS6Vq1uDNqnEA77SygAlun3mkqmco1l/H3vBdlgTMS1sfSv5Bx2FQctwIYD88V
+	 mRY76Cm1D3Rzf7+DQEokZ/aZk3Le8zmQlBlo+nnt6JRnlMvGfKUMOkxpxyvXMI4QVL
+	 SjjOprlyU59GxPmcAN7j1JmA78bxTo4MCnd8Rh9uYMWSeksNIGQBya9pE5UnQ01Fth
+	 veWPwS1AHJJD8mXb6O/lRKipuddDuvNOa9m1zTGRIhTOEC3ANxXh0FSWm6ohtriYhJ
+	 /OMJ8ysC/eyvrAeQDfwvmn0NBda+lezX904sKbbGaz7RoS6+2zpzxBjWlyUwp6CVrs
+	 J43oDQ+zK+48Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 006E05313C;
+	Sun, 13 Dec 2026 00:17:01 +0000 (UTC)
+From: Slava Birin via B4 Relay <devnull+slavabirin1.yandex.ru@kernel.org>
+Date: Sun, 13 Dec 2026 01:17:02 +0100
+Subject: [PATCH] platform/asus: asus-wmi: Restore battery charge threshold
+ after hibernation
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,93 +82,87 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-asus-wmi-restore-charge-threshold-v1-1-97a4be2a8d94@yandex.ru>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNywrCQAxFf6VkbaAzgqi/Ii7mEZ2IdiSZ1kLpv
+ zfq8lwO5y6gJEwK524BoYmV62Dgdh2kEoY7IWdj8L0/OO/2GHRU/LwYhbRVITRNTGvFhlKfGYP
+ PfUzp6PIpgnXeQjeefx+X6591jA9K7RuGdd0A+o9vtYUAAAA=
+X-Change-ID: 20261213-asus-wmi-restore-charge-threshold-a2d0bcc81d9b
+To: Corentin Chary <corentin.chary@gmail.com>, 
+ "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Slava Birin <slavabirin1@yandex.ru>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797121021; l=2197;
+ i=slavabirin1@yandex.ru; s=20261208; h=from:subject:message-id;
+ bh=3VXEavQ5HfOTWL6dd1DrREkfd5QjFZhLdJbtMM8kjLw=;
+ b=2mg3RZjjk26F8fZPq+eulA0zXqwSCHKawhBjHmNw4wdKrTcfDNwferr7IWKBMQA6Uu/+NU2GG
+ GYLuQwpi3TyCXpQsJ+I1oTHsFfkkjwhdswue4Ot+4t78MGVMcd7MkOa
+X-Developer-Key: i=slavabirin1@yandex.ru; a=ed25519;
+ pk=lCMJTKIqpFN0JekBqI0LyzjdOZEYZxVJ4VIx403ESMA=
+X-Endpoint-Received: by B4 Relay for slavabirin1@yandex.ru/20261208 with
+ auth_id=1794
+X-Original-From: Slava Birin <slavabirin1@yandex.ru>
+Reply-To: slavabirin1@yandex.ru
+Content-Transfer-Encoding: 7bit
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   368c8aaaef5e76664339c54d364cd65e0a1970b0
-commit: 4db1df7a7217827ee7f8a3414932e250f1ac2204 iov_iter: Convert copy_from_user_iter() to masked user access
-date:   1 year, 1 month ago
-config: csky-randconfig-r2301-20261212 (https://download.01.org/0day-ci/archive/20261213/20261213010524.jTpcv9tS-lkp@intel.com/config)
-compiler: csky-linux-gcc (GCC) 13.5.0
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213010524.jTpcv9tS-lkp@intel.com/reproduce)
+From: Slava Birin <slavabirin1@yandex.ru>
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 4db1df7a7217 ("iov_iter: Convert copy_from_user_iter() to masked user access")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261213010524.jTpcv9tS-lkp@intel.com/
+On the ASUS Vivobook 15 M1502YA, the firmware resets the battery charge
+control threshold (ASUS_WMI_DEVID_RSOC) when the system is powered off
+during hibernation. After resuming from hibernation, the sysfs attribute
+charge_control_end_threshold still reports the cached value, but the
+battery resumes charging past that threshold until userspace writes the
+value again.
 
-sparse warnings: (new ones prefixed by >>)
-   lib/iov_iter.c:25:40: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void *to @@     got void [noderef] __user *iter_to @@
-   lib/iov_iter.c:25:40: sparse:     expected void *to
-   lib/iov_iter.c:25:40: sparse:     got void [noderef] __user *iter_to
-   lib/iov_iter.c: note: in included file (through include/linux/sched/task.h, include/linux/sched/signal.h, include/linux/rcuwait.h, include/linux/percpu-rwsem.h, ...):
-   include/linux/uaccess.h:105:38: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void const *from @@     got void const [noderef] __user *from @@
-   include/linux/uaccess.h:105:38: sparse:     expected void const *from
-   include/linux/uaccess.h:105:38: sparse:     got void const [noderef] __user *from
->> lib/iov_iter.c:59:38: sparse: sparse: incorrect type in argument 2 (different address spaces) @@     expected void const *from @@     got void [noderef] __user *[assigned] iter_from @@
-   lib/iov_iter.c:59:38: sparse:     expected void const *from
-   lib/iov_iter.c:59:38: sparse:     got void [noderef] __user *[assigned] iter_from
+Initialize charge_end_threshold to -1 (matching the existing >= 0 check
+in charge_control_end_threshold_show()) and re-apply it to
+ASUS_WMI_DEVID_RSOC in asus_hotk_restore() when battery_rsoc_available
+is set and a valid threshold has been configured.
 
-vim +59 lib/iov_iter.c
+Tested on an ASUS Vivobook 15 M1502YA: with charge_control_end_threshold
+set to 60 at 68% battery on AC power, the battery now remains
+"Not charging" after resuming from hibernation instead of switching back
+to "Charging".
 
-4f18cd317a118c mm/iov_iter.c  Al Viro              2014-02-05  15  
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  16  static __always_inline
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  17  size_t copy_to_user_iter(void __user *iter_to, size_t progress,
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  18  			 size_t len, void *from, void *priv2)
-09fc68dc66f759 lib/iov_iter.c Al Viro              2017-06-29  19  {
-4d0e9df5e43dba lib/iov_iter.c Albert van der Linde 2020-10-15  20  	if (should_fail_usercopy())
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  21  		return len;
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  22  	if (access_ok(iter_to, len)) {
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  23  		from += progress;
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  24  		instrument_copy_to_user(iter_to, from, len);
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25 @25  		len = raw_copy_to_user(iter_to, from, len);
-09fc68dc66f759 lib/iov_iter.c Al Viro              2017-06-29  26  	}
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  27  	return len;
-09fc68dc66f759 lib/iov_iter.c Al Viro              2017-06-29  28  }
-09fc68dc66f759 lib/iov_iter.c Al Viro              2017-06-29  29  
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  30  static __always_inline
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  31  size_t copy_to_user_iter_nofault(void __user *iter_to, size_t progress,
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  32  				 size_t len, void *from, void *priv2)
-4f80818b4a58c9 lib/iov_iter.c Lorenzo Stoakes      2023-03-22  33  {
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  34  	ssize_t res;
-4f80818b4a58c9 lib/iov_iter.c Lorenzo Stoakes      2023-03-22  35  
-4f80818b4a58c9 lib/iov_iter.c Lorenzo Stoakes      2023-03-22  36  	if (should_fail_usercopy())
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  37  		return len;
-4f80818b4a58c9 lib/iov_iter.c Lorenzo Stoakes      2023-03-22  38  
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  39  	from += progress;
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  40  	res = copy_to_user_nofault(iter_to, from, len);
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  41  	return res < 0 ? len : res;
-4f80818b4a58c9 lib/iov_iter.c Lorenzo Stoakes      2023-03-22  42  }
-4f80818b4a58c9 lib/iov_iter.c Lorenzo Stoakes      2023-03-22  43  
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  44  static __always_inline
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  45  size_t copy_from_user_iter(void __user *iter_from, size_t progress,
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  46  			   size_t len, void *to, void *priv2)
-09fc68dc66f759 lib/iov_iter.c Al Viro              2017-06-29  47  {
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  48  	size_t res = len;
-33b75c1d884e81 lib/iov_iter.c Alexander Potapenko  2022-09-15  49  
-4d0e9df5e43dba lib/iov_iter.c Albert van der Linde 2020-10-15  50  	if (should_fail_usercopy())
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  51  		return len;
-4db1df7a721782 lib/iov_iter.c Christophe Leroy     2025-11-17  52  	if (can_do_masked_user_access())
-4db1df7a721782 lib/iov_iter.c Christophe Leroy     2025-11-17  53  		iter_from = mask_user_address(iter_from);
-4db1df7a721782 lib/iov_iter.c Christophe Leroy     2025-11-17  54  	else if (!access_ok(iter_from, len))
-4db1df7a721782 lib/iov_iter.c Christophe Leroy     2025-11-17  55  		return res;
-4db1df7a721782 lib/iov_iter.c Christophe Leroy     2025-11-17  56  
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  57  	to += progress;
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  58  	instrument_copy_from_user_before(to, iter_from, len);
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25 @59  	res = raw_copy_from_user(to, iter_from, len);
-f1982740f5e770 lib/iov_iter.c David Howells        2023-09-25  60  	instrument_copy_from_user_after(to, iter_from, len, res);
-4db1df7a721782 lib/iov_iter.c Christophe Leroy     2025-11-17  61  
-33b75c1d884e81 lib/iov_iter.c Alexander Potapenko  2022-09-15  62  	return res;
-09fc68dc66f759 lib/iov_iter.c Al Viro              2017-06-29  63  }
-09fc68dc66f759 lib/iov_iter.c Al Viro              2017-06-29  64  
+Signed-off-by: Slava Birin <slavabirin1@yandex.ru>
+---
+ drivers/platform/asus/asus-wmi.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-:::::: The code at line 59 was first introduced by commit
-:::::: f1982740f5e77090bde41a9b84e257d69ec46598 iov_iter: Convert iterate*() to inline funcs
+diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asus-wmi.c
+index c57908e6c..3cfcc12e1 100644
+--- a/drivers/platform/asus/asus-wmi.c
++++ b/drivers/platform/asus/asus-wmi.c
+@@ -1596,7 +1596,7 @@ static DEVICE_ATTR_RW(mcu_powersave);
+ /* Battery ********************************************************************/
+ 
+ /* The battery maximum charging percentage */
+-static int charge_end_threshold;
++static int charge_end_threshold = -1;
+ 
+ static ssize_t charge_control_end_threshold_store(struct device *dev,
+ 						  struct device_attribute *attr,
+@@ -5482,6 +5482,11 @@ static int asus_hotk_restore(struct device *device)
+ 	if (asus_wmi_has_fnlock_key(asus))
+ 		asus_wmi_fnlock_update(asus);
+ 
++	if (asus->battery_rsoc_available &&
++	    charge_end_threshold >= 0 && charge_end_threshold <= 100)
++		asus_wmi_set_devstate(ASUS_WMI_DEVID_RSOC,
++				      charge_end_threshold, NULL);
++
+ 	asus_wmi_tablet_mode_get_state(asus);
+ 	return 0;
+ }
 
-:::::: TO: David Howells <dhowells@redhat.com>
-:::::: CC: Christian Brauner <brauner@kernel.org>
+---
+base-commit: efc310878106a5fa976603093814b63d6ac26fb9
+change-id: 20261213-asus-wmi-restore-charge-threshold-a2d0bcc81d9b
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Best regards,
+--  
+Slava Birin <slavabirin1@yandex.ru>
+
+
