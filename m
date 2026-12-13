@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797169853;
-	b=dE7vfNpq4Aq4xc1Eg3z/PcMLICGlkUYpLk5B2jLkQBvwkYqUa/zRjHbm6b3lHvHp7q7k
-	 4XMg/lpCyQEn73NDjgPRKFIAbmDRVQ6CHe/hbrGA2umLpxTdGC50U1r8J2y6xhUDAI4pP
-	 zavIXfm1ZP6L4Vtp85TbAc4JGgEO2n4x69sP0XKMVspnq75mXIm9OO5oasY+jHv2wk3px
-	 D/dGFOukM8o+udEeFCmGIa8XUVmtqF6CIldkA0tnqoFExjcrg8NnVCcY1MDNSw69alzXL
-	 kBW2XQG8K+C9PQ9dlPf1oCxGs7l9ciqmLBcBjapzcbW2JLJ/FDYjA2w+9ewY5l5Q3Gw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797169853;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:From:To:Cc:References:Content-Language:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=82HUbT4Xy9yLi45vnHHKlzMyCLg2saoNwt67JYubTFc=;
-	b=k5tpSjEkwV7JAMzzlZEAPTInbTulRy8qEB4eRHbyaCmkV5lMJZWRsMik35pS4PW/u/Jp
-	 LQtu3dnRiNB/GB9Y6sgD2WdfRPRKLKs9uLp+7T9xndIrs3aZynWz1yknps+7Zg5GARBmB
-	 LAfKCNer3qcgwVMvMGwVz42Lo1uJFyphHUmMOQwXq7objr2+x4VY4IHmuFVPZj/57JuiW
-	 XonDsDxlV92UMnWt8jO6B69jf8SsLeuQ+CUN8GpVBlhMxUTsFQ0ibbSypZ9uGVHcd4Llc
-	 R3v92GdHVU1D/vZ20v0YSVN3VEulGq6f57ZD2W8wQ2C+1X+1FrzYPIvs27qQV1G9zHg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=hPVjYcGF;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797169929;
+	b=YB9T1rhgRqn7M0nlk8M6vr3PG5oD/RCXh3kngPc1u7cdxGnNG12uJ6wZjod22kqJ14Bv
+	 txHIrAcm1bG96tfJzGPoF+wMx4PAe8Xt2i69C+RY9x/o98A83uhpPRDpqM1OMUGL+HNXP
+	 oqs6HGKSRM4POWqp5lD1jVBN+/oNYx0Xim3SyLViDoHJyQT41J9gLrYqJE4m4HtT7BYtU
+	 yZOi45bzsUdyROp70t0uMaB2mql/FtT7I9YsCZpu69GyaNPNyBmQymvzdA0LlmUBrJJot
+	 qTXum5bv2qSKJ6HyHr+wKFQHaDyMHT0zeLMHr5ZNZrOxac06NfWUgYfyVP6oqmIIaBA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797169929;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fYgjyja89u6jQCa+6TBsliPhUQ9p3YT6vD8ShEyoTDM=;
+	b=wQbRQi7o0FDMKd4jON1WvidWg30kR7vZgl3xPJS+m2rYnHZtCe/ek4aD6c6fJsdI7wJr
+	 QjfDcig491y0BxGJtvrxZiweYjEC9sQajo1cKKRbQ6RznVgJkAbFWc3qKuHYEPX3/iEdq
+	 1VqP1yKoZPdA7sGM6W4YL4kbPujoRbSv/g3Kos9OaiOXo8rvP5xleNRgg4cDX9nCZdwRc
+	 ZO6RG5kzrdnOXKtWpspolBR0SmnMHLuVHEn5KisdJoQdV4dHQl35GYgCufdjFVkSwHFdb
+	 X7zsOUIutnRL+YTtaE/kbDoVjQ1EY2r35zRWTUSThdDBYNpi96GAfdrCykYpF1VP48Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nURJBG3t;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0300606A31D;
+	Sun, 13 Dec 2026 13:52:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nURJBG3t
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797169928;
+	b=w4dP4JpVfn5IyD4jYdMKlERjLAlCX68NFs3G0vAEq9JuMdVzqOC6sBQDtnUd7x/b00E3
+	 BDSICkEaj4x1T2wjcb1oJPf8mw/GA+XifkMOvmw19qkAfSWPxyNhpY2YLb/3KW9FUxtp5
+	 ddzvIMFBSayQK0g7KtKHymTFoPgfVRE4oS2iZ94yZ9/W2KJCgUl59m1AtatI1S8BnBdoj
+	 /ZgZaee3c4/uZ8FJTk1BJ60vPyxP1hrxF8i9C4VXWEpVi0tFkIeBK8gt6utM9wEyupJKJ
+	 Z4ig7hIvFgU5XFH0sd4vGmB7MvBcyCSy+pmC9xNBxoqs7hJhIkiXF7f+cqr2UmPfubQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797169928;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fYgjyja89u6jQCa+6TBsliPhUQ9p3YT6vD8ShEyoTDM=;
+	b=zp1rGfTPHOoy8ru5RDRIzyY+9HxHKzxypz0NLo1sXBZJ7QuRl9XpG6Nv16Rn1GFbyW3p
+	 PGakbw0g43RyyFKVdO4k4sGrVR6nDyu0VhIX4YqzvrvdNk2pMacrEkO/tkHPfVNRwQP+N
+	 o35JOWTKJ1R3bcg8/9BVM5Kc1aHprY4ri6EgWFzJVsycef0xHtzgG4gFxKpwuYXU7o9Lm
+	 SgVk0fc6OtWV5r0zV7qBHD87M+S7gNssYnokyB2UgCfY1C/Fg9czPefY8HFrmdp/G44sD
+	 RrOG2HR02oJYsxugegPPQI0KlvlvMcvBsG6b9NXO5wCYo1jkirix6DPYJw37AKci3xA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20452606A31D;
-	Sun, 13 Dec 2026 13:50:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20452606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=hPVjYcGF
-Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 1C4B75340321;
-	Sun, 13 Dec 2026 14:50:51 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1797169851;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=82HUbT4Xy9yLi45vnHHKlzMyCLg2saoNwt67JYubTFc=;
-	b=hPVjYcGFmaUCKQHkMinNmNxjak/SkVkrNzRHzrZq9NP/2j4DGwyYL9N0iEowc9NEwANTVA
-	nuhMJ3tVyNMIEJargKTcru/77MzzPXoCR8HHDjN8KEfPBsjn50UAZb8sB/LtJ3OiZEgRif
-	3yAHRvRXZpa6ym35YYyTMTA4Em3rgAo=
-Message-ID: <d4cb606c-3d28-4316-8f7d-4bab14afe63e@ixit.cz>
-Date: Sun, 13 Dec 2026 14:50:50 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id DFF951F00936;
+	Sun, 13 Dec 2026 13:52:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797169928;
+	bh=fYgjyja89u6jQCa+6TBsliPhUQ9p3YT6vD8ShEyoTDM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=nURJBG3txxHNAi0nAL1YkEqePTt8NO9bPAC5ylNqo2PF3OkT5DGF4lQ89EhoJAPUl
+	 EdByUwW6U5MzVQLNoiqkUEQd8DIDzh7SUIhSusUT68ab9ol26zkwRPB2Bv6XwvV24r
+	 8GkP0LOBiztbp6WeMjV/+RkgLHfq+KlC5fRm+4r8W9vp81EatFa1SEJfxdrYjBqc5H
+	 QX0O9YuIGsBcCott/ZlBeOnT6YIDc4rbz0C/vVa5UEAhtgZdPeTugqYO2X7uxw3OIJ
+	 b8SeiwRL4bJIzjeOwJYWgUKbnOT+FnXkHQmIv070YSADjJ3EQ8kkS3gmko2XNDuOIP
+	 ViTG4vi2zUS6A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3DEC8534CF;
+	Sun, 13 Dec 2026 13:52:07 +0000 (UTC)
+From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
+Date: Sun, 13 Dec 2026 08:52:07 -0500
+Subject: [PATCH wireless-next] wifi: mt76: mt792x: tear down the device
+ when disconnect cancels the init work
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,235 +83,141 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/2] power: supply: qcom_smbx: add SMB5 support
-From: David Heidelberg <david@ixit.cz>
-To: robin@snyders.xyz, Casey Connolly <casey.connolly@linaro.org>,
- Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
- Joel Selvaraj <foss@joelselvaraj.com>
-References: <20260820-submit-qcom-smbx-send-v1-v4-0-818dabb2771e@snyders.xyz>
- <138d527f-c19b-463a-b405-43fc0ec7c603@ixit.cz>
-Content-Language: en-US, cs-CZ
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <138d527f-c19b-463a-b405-43fc0ec7c603@ixit.cz>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-b4-disp-265a8e92-v1-1-c1b4b8ad2039@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/z2Nyw7CIBBFf6WZtWOAvhtj/A/jAuigGPsQqJqY/
+ rtUG5d3JuecN3hyljw0yRscPay3Qx8H3ySgL7I/E9o2bhBMFFzwFFWGrfUjiiKXFdUiHkrOTG0
+ qpQVEbHRk7OurPMLTOrqR99jTK8Dp9/aTupIOi3YFHN2nmA4r1UVCftNNslvL7F+uTCEMyxg+O
+ DIsq1KmheGSt/owuiEM/baj/SJW0hPqoetsaJK8VoLlmcmJt3Ca5w8yqvmx+gAAAA==
+X-Change-ID: 20261213-b4-disp-265a8e92-b4710f9f8bc2
+To: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>
+Cc: Hao Zhang <hao.zhang@mediatek.com>, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Mingyen Hsieh <mingyen.hsieh@mediatek.com>, 
+ Sean Wang <sean.wang@mediatek.com>, Deren Wu <deren.wu@mediatek.com>, 
+ Shayne Chen <shayne.chen@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, linux-wireless@vger.kernel.org, 
+ Viktor Pashaiev <w.paszajew@gmail.com>, linux-kernel@vger.kernel.org, 
+ Quan Zhou <quan.zhou@mediatek.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797169926; l=5151;
+ i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
+ bh=Lsf7H6WN0o+JkwWjleEIAMoP883X+ao0ujqoTlINm1Y=;
+ b=D4sToBP/Dvqz5UUhB19JkajSaSXjNcDWvC1iucuYX2+15r7f9q97VBAa6PvY0cQnBEU3eUdZX
+ 1JyDlygndaRDLZABkQUjhnIUa0Va6xU+iJg/o7e9krmznGtyYTthFCm
+X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
+ pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
+X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
+ auth_id=893
+X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
+Reply-To: hexlabsecurity@proton.me
+Content-Transfer-Encoding: 7bit
 
-On 16/10/2026 19:43, David Heidelberg wrote:
-> On 20/08/2026 12:03, Robin Snyders via B4 Relay wrote:
->> Add support for the SMB5 charger generation found in PM7250B and
->> PM8150B to the existing qcom_smbx driver.
->>
->> The series extends the binding and selects register layouts, charger
->> status encodings and electrical limits from per-PMIC match data. Encode
->> PM7250B as PM8150B-compatible in the binding and let the compatible
->> fallback select the shared charge-parameter block, including the +0x08
->> effective input-current status register. Convert the SMB5 0.2 V/A USB
->> current-sense voltage measurement to microamps while leaving the SMB2
->> current reading unchanged.
->>
->> SMB5 setup suspends USB input and disables charging before configuration.
->> The power-supply registration init callback programs battery limits and
->> completes final input and charging setup before device_add publishes the
->> properties, so public callbacks cannot observe partially initialized
->> hardware. Managed rollback restores the charging state before the USB input
->> state; if charging cannot be restored, USB input remains suspended. Managed
->> teardown cancels status work before unregistering the power supply.
->>
->> Enable periodic hardware AICL with the downstream twelve-second rerun
->> interval while leaving ADC-based AICL disabled by default. Clear the
->> unsupported HVDCP modes so firmware state cannot raise VBUS, and do not
->> override the firmware recharge policy without a binding input. The
->> dedicated TCPM and VBUS regulator drivers retain ownership of Type-C
->> power-role and VBUS control.
->>
->> On PM8150B, the SMB5 charger and VBUS regulator use the same DCDC
->> peripheral but do not write the same registers. qcom_smbx only reads
->> 0x1108 and 0x110b there; qcom_usb_vbus-regulator writes 0x1140, 0x1152
->> and 0x1153. The qcom_smbx write to 0x1153 belongs only to the SMB2
->> initialization sequence and is not executed for SMB5. The TCPM port and PD
->> PHY use the separate 0x15xx and 0x17xx peripherals. Patch 2 names the
->> USBIN BC1.2 integration register and SMB2-only OTG definitions explicitly
->> to document this boundary.
->>
->> Apply the five-patch qcom_smbx Fixes series before this one. This series is
->> based on power-supply for-next (99b38cda3f4c). The b4 dependency metadata
->> records all five prerequisite patch IDs. This ordering preserves the SMB2
->> watchdog, health, overvoltage and float-voltage fixes across the SMB5
->> driver refactoring. The prerequisite series is public at:
->> https://lore.kernel.org/r/20260812-qcom-smbx-fixes-v1-0-eb48246be599@snyders.xyz/
->>
->> The v3 implementation was tested on a OnePlus 7T Pro (HD1913) with
->> PM8150B. Register reads confirmed 4.40 V, 1.50 A and 500 mA limits. A
->> 180-second guarded charging trace and a subsequent 600-second runtime
->> trace completed with health Good and the input current below its 500 mA
->> limit. After a physical USB-C disconnect and reconnect, USB networking and
->> the charger recovered automatically; a further 60-second trace remained
->> Good and below the input-current limit. The final kernel log had no SMB5
->> warning, error, oops or lockdep report.
->>
->> The v4 driver was rebuilt and retested on the same device. A 180-second
->> trace and a 600-second, 121-sample guarded trace completed with the charger
->> online, health Good and no guard failure. With a powered USB-C dock, the
->> phone remained the data host and PD power sink; with the dock unpowered, it
->> remained the data host and enabled the VBUS regulator as the power source.
->> The USB 2 and USB 3 hubs, storage and RTL8153 interface enumerated in both
->> connector orientations, and 64 MiB read-only storage reads produced the
->> same hash in all four dock configurations. Reconnecting the phone directly
->> to the PC restored the power-sink/device roles, charging, NCM and SSH
->> without a reboot. Ethernet traffic and visual DisplayPort output were not
->> tested in this run because no Ethernet carrier or display was available.
->> The final kernel log had no SMB5, Type-C or VBUS warning, error, oops or
->> lockdep report.
->>
->> The driver builds with LLVM W=1 and passes Sparse. The binding passes
->> dt_binding_check, and both patches pass checkpatch --strict. A full LLVM
->> Image, modules and DTBs integration build completed and booted on the test
->> device.
->>
->> Signed-off-by: Robin Snyders <robin@snyders.xyz>
->> ---
->> Changes in v4:
->> - Make the PM8150B charger, VBUS regulator and TCPM register ownership
->>    explicit, including the shared DCDC peripheral's disjoint accesses.
->> - Rename the USBIN BC1.2 integration register and SMB2-only OTG definitions
->>    to prevent them from being mistaken for SMB5 TCPM/VBUS controls.
->> - Test powered sink/host and unpowered source/host USB-C dock operation in
->>    both connector orientations, including storage I/O and gadget recovery.
->> - Link to v3: https://lore.kernel.org/r/20260813-submit-qcom-smbx-send-v1- 
->> v3-0-27be0091d7c7@snyders.xyz
->>
->> Changes in v3:
->> - Complete SMB5 input and charging setup in the pre-device_add power-supply
->>    registration init callback instead of gating setters on a driver-specific
->>    probe flag.
->> - Register the power supply and initialize managed status work before
->>    requesting IRQs so handlers cannot observe an unassigned power supply.
->> - Let PM7250B match the required PM8150B compatible fallback and remove its
->>    duplicate match-data entry.
->> - Collect the binding Reviewed-by tag.
->> - Link to v2: https://lore.kernel.org/r/20260812-submit-qcom-smbx-send-v1- 
->> v2-0-f504b8f9bfad@snyders.xyz
->>
->> Changes in v2:
->> - Rebase onto power-supply for-next 99b38cda3f4c.
->> - Encode PM7250B with the required PM8150B compatible fallback.
->> - Leave SMB5 Type-C power-role and VBUS control to the TCPM and regulator
->>    drivers.
->> - Preserve the SMB2 3-second AICL interval and use the SMB5 downstream
->>    12-second interval; leave ADC-based AICL disabled by default.
->> - Disable unsupported HVDCP negotiation deterministically.
->> - Do not override the firmware recharge policy without a binding input.
->> - Model PM7250B with PM8150B electrical limits and the +0x08 AICL ICL
->>    status register.
->> - Convert the SMB5 0.2 V/A USB current-sense reading to microamps while
->>    leaving the SMB2 current reading unscaled.
->> - Program battery limits in the pre-device_add registration init callback
->>    and gate setters until probe completes.
->> - Order managed teardown so status work is cancelled before the power
->>    supply is unregistered.
->> - Restore charging before USB input on probe failure, and leave input
->>    suspended if charging restoration fails.
->> - Correct the SMB5 overvoltage register and charger-state decoding.
->> - Avoid repeated error logs when polling a persistent overvoltage state.
->> - Use battery-info property presence when selecting charge targets.
->> - Remove duplicate scaling from the already-prescaled USB voltage reading
->>    and clarify the binding IIO channel descriptions.
->> - Update the binding title, Kconfig prompt and module description for both
->>    charger generations.
->> - Move the five pre-existing SMB2 fixes to a prerequisite Fixes series.
->> - Link to v1: https://lore.kernel.org/r/20260811-submit-qcom-smbx-send-v1- 
->> v1-0-feec6cfa123a@snyders.xyz
->>
->> ---
->> Casey Connolly (2):
->>        dt-bindings: power: supply: qcom,pmi8998-charger: add SMB5 PMICs
->>        power: supply: qcom_smbx: add SMB5 support
->>
->>   .../power/supply/qcom,pmi8998-charger.yaml         |  17 +-
->>   drivers/power/supply/Kconfig                       |   8 +-
->>   drivers/power/supply/qcom_smbx.c                   | 757 ++++++++++++++++-----
->>   3 files changed, 609 insertions(+), 173 deletions(-)
->> ---
->> base-commit: 99b38cda3f4c486cfbc40f3c8ede1703594e9f13
->> change-id: 20260811-submit-qcom-smbx-send-v1-69acefa61977
->> prerequisite-patch-id: 3d8a9cf43b5e5eac64a60aeec5e9c90880bcf792
->> prerequisite-patch-id: de3e3b494f9644596cfa4cafc362ca0b48288c45
->> prerequisite-patch-id: d5e22a0fe7cd55374f60d7c2cb14ed3df8f94e0b
->> prerequisite-patch-id: 9eafa41402e97d6a3e5369bec46df4e9db3d2af6
->> prerequisite-patch-id: 5638b901cd10773fa9485605f84b25a1dd826a84
-> 
-> Hello Robin,
-> 
-> the prerequisites got in, since this patch is pretty big other fixes/ 
-> improvements are getting queued, could you please rebase on top of latest linux- 
-> next and send next version please?
-> 
-> Thank you for your work
-> David
-> 
-> P.S. so far your series still applied on sdm845 and no issues.
+From: Bryam Vargas <hexlabsecurity@proton.me>
 
-Are you planing send another version? I currently have still sdm845-next build 
-on top of your change, but in case you would give up on it, I need to send some 
-fixes, which will conflict with your work.
+mt792xu_disconnect() returns early when MT76_STATE_INITIALIZED is clear,
+which means it cancelled the init work before the work ran: an unbind
+or a driver unload right after probe. Probe has already submitted the
+RX URBs, and with soft_unbind the USB core does not kill them while
+the device is attached. The early return leaves them live and leaks the
+device. devres then frees the RX queue entries, so mt76u_complete_rx()
+reads freed memory when the device sends data, and after a module
+unload, the next giveback of those URBs calls into the unloaded module.
 
-In case you won't get back to me or send v5 until end-of-the-year, I'll start 
-sending patches in January without the dependency on your patchset.
+Drop the early return. mt76_unregister_device() does nothing for a
+device that was not registered, and the rest of the teardown only
+touches what probe set up. The PCIe and SDIO remove paths have no such
+check.
 
-Thank you
-David
+Fixes: 1c71e03afe4b ("mt76: mt7921: move mt7921_init_hw in a dedicated work")
+Fixes: c948b5da6bbe ("wifi: mt76: mt7925: add Mediatek Wi-Fi7 driver for mt7925 chips")
+Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+---
+This goes on top of "wifi: mt76: mt792x: stop deferred work before a
+USB device is freed":
+https://lore.kernel.org/linux-wireless/20261210-b4-disp-8f62f040-v1-0-787a36f1a1dc@proton.me/
+It needs 1/5 of that series to apply. It also needs 4/5: the teardown
+that now runs does register I/O, and without 4/5 a control request that
+times out there can queue the USB reset work after it was cancelled.
 
-> 
->>
->> Best regards,
-> 
+Seen on a software model of the MT7921U (raw_gadget on dummy_hcd)
+under KASAN, with the window between probe and the init work forced
+open: a work item that does not sleep holds a CPU's worker pool
+(workqueue.cpu_intensive_thresh_us=0), the driver is loaded by a task
+pinned to that CPU, and the interface is unbound through sysfs as soon
+as the load returns.
+
+  before: the unbind returns in 8 ms and the queues stay up. The first
+          event the device writes gives "BUG: KASAN:
+          slab-use-after-free in mt76u_complete_rx", an 8-byte read
+          of memory freed under devres_release_all(). The series above
+          alone gives the same report.
+  before, the modules then unloaded and the device unplugged: rmmod
+          works, and the unplug gives "Oops: int3" with the instruction
+          pointer one byte past the old address of mt76u_complete_rx(),
+          called from __usb_hcd_giveback_urb(). Freed module text is
+          filled with INT3 here.
+  after:  no report in either case. mt76u_queues_deinit() and
+          mt76_free_device() run once, the device's writes are not
+          picked up, the modules unload, and a second load probes the
+          device and registers wlan0 again.
+
+An unbind after the init work has run takes the full teardown path
+before and after the patch.
+
+I have not seen the window open by itself. A CPU that is busy with
+another work item is not enough: a per-CPU pool starts the pending work
+once the running one has used workqueue.cpu_intensive_thresh_us of CPU
+time. That is 10 ms on the x86 machine I ran this on, and the kernel
+scales it up to 1 s on slower CPUs. What is left is an unbind that
+comes between probe queuing the work and the worker starting it. The
+ways I found to cause that unbind: by root (sysfs, rmmod), by a usbfs
+user with write access to the device node, or by a USB reset of the
+device that happens to come at that moment. By reading, a real unplug
+in that window only leaks: the core kills the URBs first.
+
+mt7925u goes through the same function. It was read, not run.
+---
+ drivers/net/wireless/mediatek/mt76/mt792x_usb.c | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
+index a897d9f4807f..4d4933601655 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
++++ b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
+@@ -523,14 +523,10 @@ void mt792xu_disconnect(struct usb_interface *usb_intf)
+ 	cancel_work_sync(&dev->init_work);
+ 	mt76_worker_disable(&dev->mt76.tx_worker);
+ 	mt792xu_reset_work_cleanup(dev);
+-	if (!test_bit(MT76_STATE_INITIALIZED, &dev->mphy.state)) {
+-		set_bit(MT76_MCU_RESET, &dev->mphy.state);
+-		wake_up(&dev->mt76.mcu.wait);
+-		skb_queue_purge(&dev->mt76.mcu.res_q);
+-		set_bit(MT76_REMOVED, &dev->mphy.state);
+-		return;
+-	}
+ 
++	/* Even if the init work did not run, probe has submitted the RX
++	 * URBs, so the queues have to be torn down.
++	 */
+ 	mt76_unregister_device(&dev->mt76);
+ 
+ 	set_bit(MT76_MCU_RESET, &dev->mphy.state);
+
+---
+base-commit: 59b2054f5e1d7f845a07df1504977a05a0c34e8a
+change-id: 20261213-b4-disp-265a8e92-b4710f9f8bc2
+prerequisite-message-id: <20261210-b4-disp-8f62f040-v1-0-787a36f1a1dc@proton.me>
+prerequisite-patch-id: 808b910b83bb755139b72f309acc5f57eb97002d
+prerequisite-patch-id: 5907f704d8989994d25362e4abf85b32a8e9d946
+prerequisite-patch-id: c7eaabe384a9290d85c7f08338e3b296f47ff65b
+prerequisite-patch-id: e23f09b09a723f527def802347efd7f966e0778e
+prerequisite-patch-id: f6a2a2334e5ba243286bbc63c8f1d2ffc6b385f9
+
+Best regards,
+--  
+Bryam Vargas <hexlabsecurity@proton.me>
+
 
