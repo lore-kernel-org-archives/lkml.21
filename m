@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150917;
-	b=q1Fg9q89dVCTv5Dq2pw8bl79vBFL9cNojVx3zY7ZtFPLSpkjftN/zx+pV7nZTS4rthMT
-	 BKsZvBoesj/Hpe8SFHGr5FJ7Kp+Xc/pgbnySf0FaVxppteHDDvrQTnvHtwaWxssE13w33
-	 mz8X9WJmhcgbU4P/nGnUqz1wSXiAXh3RNkSLg83bPd1xiHl4xjr0y+EeaRg9Xg3P6iEZq
-	 xjv+TVjr1uuPd2qCBu5MuD0FoKEDiYDHSunCah92GN8R7yaD05Om0uzsUSmskmtyL7PD/
-	 EfjlW/xmlgWwL88YI82x7oggxfrgaNQ0SGtFVSyQ987zNUSy6nR4BCTkwdokJVZCTSw==
+	t=1797150920;
+	b=DvIqRGsemAueLj2b/ToCNJirt4EXAqLH4xClLcQP7QNxEV7Vn8cGCdtorttdAb6GgFex
+	 G3doZK3wZOf0CEYj+RUUk7Ay96tQZKldfB5tzuF4JwEg9PUEa8VX3qpqxp+YeeXrOpBLJ
+	 DPuJeS21gEMDkhZ+QhkLTOFr+ITUNyFMOwR4Znj2qQJum1//0yQyt+bRnm3jdDZyEERgl
+	 dRIIqcOyitFQTNj32HHRLKnfDE3rJi5PpAVi7p2xHJEJ6xUNrOxxxJHAUjYi6ay5C4LgP
+	 kzHv/Bpm1JohgR7XnR0Gj0r0lYHWPPPJwFKtAqyxXUCK3zpL9cPEfU9SyC8sYerLDCw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150917;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150920;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YN6q6ZFKlCzdmnelrONUtciw2n4Vfny1FIYX6ZmnBqE=;
-	b=Iuv9bVUJdza5pOTM8YmS/S9mINNrA/mm8cjTMfSm58tXG2VsQFIPRIHb2t752YEFZD9m
-	 S+LBrpjI4PcROxxlS85YWtEDAjQxFD9NbcrZzSMUAOuNd6HhnW62k0ngMtbrdELRU8819
-	 8qDOPKisn6vRijOy0n/dtk9Yk1qWa8ivXJWVNdlxWjro2q7ddV6xy25Z9uQuVJ1DXhIAl
-	 XgW0qBrpUk1KLWgIzKfQTJo994DNRKhLAiSQN1vg2zieXT0bPdiwB6aLWxEAzbPg423LH
-	 J8s7YJVSETOEDhrxBSeWf7HpQAOTrOR+bHehOPrQogzh0cbkjLrsa5oK6GhPWHPbiQg==
+	bh=rMWl1uzmy7utcGqPOF9oIoA41AHjuygegfzlA5ZX4zE=;
+	b=5Jb2rqO6O3QnkbA966oxRjxUnpnHlt2c/u7GFJ+6adw6xgvL0ae2RBIPzOqQfbxcUaSG
+	 hAHRzFP9eUoKa53kGg7XoVtAxQnN7SrUEIAN2z5SqQ3xPppFPVL6fsABltQFo0NHrLtgy
+	 Uswl3X01XCvCoyqoKxf6hHgV7P7RHXVaBNe2UsyjPlhMEUnwx1wYWQkJZRCEbn4TDNVBo
+	 uvTMpY4WMg0V0XaCKsUPAOpnd0euIKLC4QNCo5ggDi6b4IfbEe1MXJ7r7sU/hO0JrPYUi
+	 /AxIle+7YwvqSQIfhV8j66WuvR3bsl1L+9YpkBf+6rPU5/Y2CrbaliwJbL6Nn0pQ2zQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P41gvi0h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZrptCVK+;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B532960A380C;
-	Sun, 13 Dec 2026 08:35:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7477F6082938;
+	Sun, 13 Dec 2026 08:35:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P41gvi0h
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZrptCVK+
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150917;
-	b=TDVl905Vpmz6WM+7PgxMV0DkXJl92NkLkijZ+udWzOVAwZFGTSD0ZWFI+l7vZ7fYquml
-	 Q0W8xR9/e6nU8Cf2Vic+6zd3ScGPWRkf8cYhEloeF7Xnd7NhhueO6IbyoIqJ9OuNKrYJk
-	 oYG4cBTPOMY5GXIJVqmxmGifeCUdPbtQNa6K+NdRFO4MxnrQo1rBjPZqLFNxzyFv5+19J
-	 SY9V2ieba6PhzITGyWp97x79tnsVnMwLE0BmPONd55XKOQEUfU8h91NM9GH/jJtpz2iv9
-	 gZlCsri65da4q/XQy0kEG0Dxwp5jddrdN1x5p9dIOnsi5KK1M51NurY8jC3m86X5Y6w==
+	t=1797150920;
+	b=rsn7PLxYv/tWNyOs2fQzfTy0Q+EV5wygmXJrDePZWNczfhELdGq+FWYslplpOcuqcTLe
+	 5zHweP0fr8B+F/isWNRleqdJ+JXiAMnUKRJe1ExUYf2d2z44vIx1WXybW+PYap+aOwqRH
+	 QsWfRsatoqXVibcbfxx99Ux6llQ2IrikuXy/utlXZ37IZu7d1xCipAggClUQRnDSFQwnM
+	 jgppbnoazPD/wVpo71rJ53opJfvMjHHgubfBbcHUI53//e4Em6XwxxucCpy7YnqddgIFo
+	 +QZ+4fkHFVxeLXSejl/BkK0nx97LNns8Ucp+zj6lZy2HrM4xpRGjsXHxNYglOLbCoZg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150917;
+	c=relaxed/relaxed; t=1797150920;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YN6q6ZFKlCzdmnelrONUtciw2n4Vfny1FIYX6ZmnBqE=;
-	b=RcQOg0f3U1D94ddUKLC0JAhF59JF1yQD7ViHa4ZPJO7vZMu6TQiMmAhZ2R20dupk+paT
-	 higK/6jTGWcoJLTaZGAmUqhKyTQEnljwP4iH0VtBiQm5GyQfwN59LyPZhjInLvUVnT/5Y
-	 Cvvzph20bCSc2lYTBC9ZnxFLLnp1IIcq4B97VBR0HDtrMZ+w23reGFRIvc1iHUkgqzsFO
-	 gtkRnIMdzht2ynoFTJS/ah1hjh2cw11cQUUhwm3I28aZKWMgzEMpYUSBzL1Yas2xXMbXi
-	 jUkHEPjIIm9O5Xu0P65NW0abuyaTxY1Kb6AVgLk95CYH+BWdjDMrh0xO68KqyYfc+Cg==
+	bh=rMWl1uzmy7utcGqPOF9oIoA41AHjuygegfzlA5ZX4zE=;
+	b=BL1v866QFWqk+hxgm3x5+NSIxx9dQcv03ws+h5Jd/Vx6ZOnmEzw59C99y4ccuabdNa0C
+	 OVOnK9NBEuVA6IvyhlKi4NWmtEMa5cRJDrH4s7uCY0W+SQMkJBBuapemBdxehwwl0gP8N
+	 J+g4HnoSw2cFFfV99OUmWmCnkH1jxpDng6NMlTvVjRkTKNoz+YWvUhS3eIkGDca9fwa7A
+	 FsyiWA/Cf/94xfx6GxsV+fw6N6EAOIXiU8ruy8ZUBs8NNSB3ChAYgL+qIcL5rZ00wL1SP
+	 WZf5fL70oo7M4XIT1vO4M9KI6WsQXoQguX6XkrRxckYhzOO4nzY68s1WszkeVrErHeQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 46C531F01567;
-	Sun, 13 Dec 2026 08:35:02 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6C2B81F0156D;
+	Sun, 13 Dec 2026 08:35:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150917;
-	bh=YN6q6ZFKlCzdmnelrONUtciw2n4Vfny1FIYX6ZmnBqE=;
+	s=k20260515; t=1797150920;
+	bh=rMWl1uzmy7utcGqPOF9oIoA41AHjuygegfzlA5ZX4zE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=P41gvi0hW0R40G9WZ34foE3b0wcIjxMbo9QXX8n7tBDFjiVPzOGs9hsl5RrQFkIFD
-	 O/Hd9kc7+mMMOay5yoIhWRCnTmbJt9VNQyBsOgqwPxqhueW9zHJcH4y16+3ENzBLgn
-	 2P0v1vvzIPpvX+djIp5SXhIZh+P8U7CNt2a4Cv2ciW/tk3DRpclIzMSTAi+TWlP3kO
-	 7Km8VxKfuuBhNDCvWDLXwOMOPEnT1Md1Uqk7IJF4P+r+d3BOWFqh9D+Layo1PN+jrF
-	 6A4JeEVF125aYB1xhU1/HTxtkk9xeHlPxVMHOyjWdKTzKg934zPN15Ud2Ibxn4FCu/
-	 Liq2NAZ+BPzhQ==
+	b=ZrptCVK+W/y5FcogzYqYGfgy6azUHJ+IL7/1Jd+yRnGgxLoPGZCrYngzbiWh3Mk0p
+	 wiq3rEbPD2JWb7gYiL2BOzZ97YPSGxNiPBwovbINbXH22rxtvUmUO0YKl7qGsqujyS
+	 EBrRmF9jfCPjxhOPCSR6hNPSoHgbLFtW1fSx6X2Hx7rM0YN6fNsGUJ/mBW07qO858/
+	 hrK1gQKJYZNBmuRK7LX24+WuDtLWqnlBIon2YLhyS2fLhKcJfgK4PYA97Bi4EsXvoQ
+	 OypjQ8pLdjr3hzOdG1mGJXqWMRsqZ8NGIHnjgOyCvKzgonrAkjeuLwRMEncATZdief
+	 S/xZaHdVXewNw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C9D28533DF;
-	Sun, 13 Dec 2026 08:35:01 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id F00D4533FD;
+	Sun, 13 Dec 2026 08:35:08 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:05:02 +0530
-Subject: [PATCH 4/6] media: i2c: Add SK Hynix HI1336
+Date: Sun, 13 Dec 2026 14:05:11 +0530
+Subject: [PATCH 6/7] media: mediatek: Add the MT6983 VCP video decoder
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,27 +83,30 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-camera-v1-4-88d84cb310dc@yahoo.com>
-References: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
-In-Reply-To: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
-To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+Message-Id: <20261213-aries-vcp-v1-6-29d691be3039@yahoo.com>
+References: <20261213-aries-vcp-v1-0-29d691be3039@yahoo.com>
+In-Reply-To: <20261213-aries-vcp-v1-0-29d691be3039@yahoo.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Sakari Ailus <sakari.ailus@linux.intel.com>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Sumit Semwal <sumits@kernel.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, Tiffany Lin <tiffany.lin@mediatek.com>, 
+ Andrew-CT Chen <andrew-ct.chen@mediatek.com>, 
+ Yunfei Dong <yunfei.dong@mediatek.com>
+Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, dri-devel@lists.freedesktop.org, 
+ linaro-mm-sig@lists.linaro.org, phone-devel@vger.kernel.org, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150899; l=51063;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150905; l=61990;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=eYEhrxM3KkLIyk9XUfKcU6aAlZYFilSFnJOvlEpgz/o=;
- b=lO2TJBxJb8OPaBzRumzAHr3Z7jtfOA4wu6skIIbW6umxUPRvmkWbc+Zuru3lXA4ZAxjZuvigw
- PNw3lBC0NvxCpLiz1hd6XLuklSXnN5e4SwFdfUxlaZYU/GlU/V/M3iM
+ bh=BaCUts1dsc0ig7xKdGcy+8a/nNepUoOvfRrxMovsZ/A=;
+ b=yi8+BS2k/QCMJG8SfYuldcMizwiXRJNH9/1mfD4lsJmFDP3sr2fb8jiBRkGG3UZFtRb5FsG5r
+ 1U1Ewd6HrsfDtFBRh9DDasik4OJtMHqN5SuNX0QfIcsk0V66pKRgwVk
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -114,1578 +117,2008 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add a driver for the SK Hynix HI1336 13 megapixel Bayer camera sensor,
-with a full resolution mode over four MIPI CSI-2 lanes, from a 24 MHz
-clock.
+Add a stateful V4L2 memory-to-memory decoder for the MT6983 (Dimensity
+9000), on top of the VCP firmware, for H.264 and VP9. It outputs
+V4L2_PIX_FMT_MT21S frames.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- MAINTAINERS                     |    7 +
- drivers/media/i2c/Kconfig       |   11 +
- drivers/media/i2c/Makefile      |    1 +
- drivers/media/i2c/hi1336-regs.h | 1026 +++++++++++++++++++++++++++++++++++++++
- drivers/media/i2c/hi1336.c      |  470 ++++++++++++++++++
- 5 files changed, 1515 insertions(+)
+ MAINTAINERS                                        |    8 +
+ drivers/media/platform/mediatek/Kconfig            |   12 +
+ drivers/media/platform/mediatek/Makefile           |    1 +
+ .../media/platform/mediatek/mtk-vcp-vdec-h264.h    |  278 ++++
+ drivers/media/platform/mediatek/mtk-vcp-vdec.c     | 1649 ++++++++++++++++++++
+ 5 files changed, 1948 insertions(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 15b5979c59c1..5e6e796b2cf0 100644
+index 30676a088266..9b62ae36eaa9 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -12597,6 +12597,13 @@ S:	Maintained
- F:	Documentation/devicetree/bindings/usb/hynetek,husb320.yaml
- F:	drivers/usb/typec/husb320.c
+@@ -17402,6 +17402,14 @@ F:	Documentation/devicetree/bindings/soc/mediatek/mediatek,mt6983-vcp.yaml
+ F:	drivers/soc/mediatek/mtk-vcp.c
+ F:	include/linux/soc/mediatek/mtk-vcp.h
  
-+HYNIX HI1336 SENSOR DRIVER
++MEDIATEK MT6983 VCP VIDEO CODEC DRIVERS
 +M:	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 +L:	linux-media@vger.kernel.org
 +S:	Maintained
-+F:	Documentation/devicetree/bindings/media/i2c/hynix,hi1336.yaml
-+F:	drivers/media/i2c/hi1336*
++F:	Documentation/devicetree/bindings/media/mediatek,mt6983-vdec.yaml
++F:	Documentation/devicetree/bindings/media/mediatek,mt6983-venc.yaml
++F:	drivers/media/platform/mediatek/mtk-vcp-vdec*
 +
- HYNIX HI556 SENSOR DRIVER
- M:	Sakari Ailus <sakari.ailus@linux.intel.com>
- L:	linux-media@vger.kernel.org
-diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
-index 25fca08fcaab..a078a98423a7 100644
---- a/drivers/media/i2c/Kconfig
-+++ b/drivers/media/i2c/Kconfig
-@@ -119,6 +119,17 @@ config VIDEO_HI556
- 	  To compile this driver as a module, choose M here: the
- 	  module will be called hi556.
+ MEDIATEK MT76 WIRELESS LAN DRIVER
+ M:	Felix Fietkau <nbd@nbd.name>
+ M:	Lorenzo Bianconi <lorenzo@kernel.org>
+diff --git a/drivers/media/platform/mediatek/Kconfig b/drivers/media/platform/mediatek/Kconfig
+index 84104e2cd024..7feb06fe1dbc 100644
+--- a/drivers/media/platform/mediatek/Kconfig
++++ b/drivers/media/platform/mediatek/Kconfig
+@@ -2,6 +2,18 @@
  
-+config VIDEO_HI1336
-+	tristate "SK Hynix HI1336 sensor support"
-+	select V4L2_CCI_I2C
+ comment "Mediatek media platform drivers"
+ 
++config VIDEO_MEDIATEK_VCP
++	tristate "MediaTek MT6983 VCP video decoder"
++	depends on VIDEO_DEV && MTK_VCP
++	select V4L2_MEM2MEM_DEV
++	select VIDEOBUF2_DMA_CONTIG
 +	help
-+	  This is a Video4Linux2 sensor driver for the SK Hynix HI1336, a
-+	  13 megapixel Bayer camera sensor, connected over four MIPI CSI-2
-+	  data lanes.
++	  Expose the video decoder of the MediaTek MT6983, which the firmware
++	  of the Video Companion Processor (VCP) controls, through the
++	  stateful V4L2 memory-to-memory interface, for H.264 and VP9.
 +
-+	  To compile this driver as a module, choose M here: the module will
-+	  be called hi1336.
++	  To compile this driver as a module, choose M here.
 +
- config VIDEO_HI846
- 	tristate "Hynix Hi-846 sensor support"
- 	help
-diff --git a/drivers/media/i2c/Makefile b/drivers/media/i2c/Makefile
-index 338b67feb189..bd67f9fcbeea 100644
---- a/drivers/media/i2c/Makefile
-+++ b/drivers/media/i2c/Makefile
-@@ -45,6 +45,7 @@ obj-$(CONFIG_VIDEO_GC2145) += gc2145.o
- obj-$(CONFIG_VIDEO_HI556) += hi556.o
- obj-$(CONFIG_VIDEO_HI846) += hi846.o
- obj-$(CONFIG_VIDEO_HI847) += hi847.o
-+obj-$(CONFIG_VIDEO_HI1336) += hi1336.o
- obj-$(CONFIG_VIDEO_HM1246) += hm1246.o
- obj-$(CONFIG_VIDEO_I2C) += video-i2c.o
- obj-$(CONFIG_VIDEO_IMX111) += imx111.o
-diff --git a/drivers/media/i2c/hi1336-regs.h b/drivers/media/i2c/hi1336-regs.h
+ source "drivers/media/platform/mediatek/jpeg/Kconfig"
+ source "drivers/media/platform/mediatek/mdp/Kconfig"
+ source "drivers/media/platform/mediatek/vcodec/Kconfig"
+diff --git a/drivers/media/platform/mediatek/Makefile b/drivers/media/platform/mediatek/Makefile
+index 38e6ba917fe5..2d22c6d32bc5 100644
+--- a/drivers/media/platform/mediatek/Makefile
++++ b/drivers/media/platform/mediatek/Makefile
+@@ -4,3 +4,4 @@ obj-y += mdp/
+ obj-y += vcodec/
+ obj-y += vpu/
+ obj-y += mdp3/
++obj-$(CONFIG_VIDEO_MEDIATEK_VCP) += mtk-vcp-vdec.o
+diff --git a/drivers/media/platform/mediatek/mtk-vcp-vdec-h264.h b/drivers/media/platform/mediatek/mtk-vcp-vdec-h264.h
 new file mode 100644
-index 000000000000..394e36d6d1f4
+index 000000000000..329e40c01b5c
 --- /dev/null
-+++ b/drivers/media/i2c/hi1336-regs.h
-@@ -0,0 +1,1026 @@
++++ b/drivers/media/platform/mediatek/mtk-vcp-vdec-h264.h
+@@ -0,0 +1,278 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * SK Hynix HI1336 register tables from the OnePlus Pad vendor driver.
-+ * Copyright (C) 2015 MediaTek Inc.
-+ */
++#ifndef MTK_VCP_VDEC_H264_H
++#define MTK_VCP_VDEC_H264_H
 +
-+#ifndef __HI1336_REGS_H__
-+#define __HI1336_REGS_H__
++#include <linux/array_size.h>
++#include <linux/bits.h>
++#include <linux/limits.h>
++#include <linux/types.h>
++#include <linux/videodev2.h>
 +
-+static const struct cci_reg_sequence hi1336_init_regs[] = {
-+	{ CCI_REG16(0x0b00), 0x0000 },
-+	{ CCI_REG16(0x2000), 0x0021 },
-+	{ CCI_REG16(0x2002), 0x04a5 },
-+	{ CCI_REG16(0x2004), 0xb124 },
-+	{ CCI_REG16(0x2006), 0xc09c },
-+	{ CCI_REG16(0x2008), 0x0064 },
-+	{ CCI_REG16(0x200a), 0x088e },
-+	{ CCI_REG16(0x200c), 0x01c2 },
-+	{ CCI_REG16(0x200e), 0x00b4 },
-+	{ CCI_REG16(0x2010), 0x4020 },
-+	{ CCI_REG16(0x2012), 0x4292 },
-+	{ CCI_REG16(0x2014), 0xf00a },
-+	{ CCI_REG16(0x2016), 0x0310 },
-+	{ CCI_REG16(0x2018), 0x12b0 },
-+	{ CCI_REG16(0x201a), 0xc3f2 },
-+	{ CCI_REG16(0x201c), 0x425f },
-+	{ CCI_REG16(0x201e), 0x0282 },
-+	{ CCI_REG16(0x2020), 0xf35f },
-+	{ CCI_REG16(0x2022), 0xf37f },
-+	{ CCI_REG16(0x2024), 0x5f0f },
-+	{ CCI_REG16(0x2026), 0x4f92 },
-+	{ CCI_REG16(0x2028), 0xf692 },
-+	{ CCI_REG16(0x202a), 0x0402 },
-+	{ CCI_REG16(0x202c), 0x93c2 },
-+	{ CCI_REG16(0x202e), 0x82cc },
-+	{ CCI_REG16(0x2030), 0x2403 },
-+	{ CCI_REG16(0x2032), 0xf0f2 },
-+	{ CCI_REG16(0x2034), 0xffe7 },
-+	{ CCI_REG16(0x2036), 0x0254 },
-+	{ CCI_REG16(0x2038), 0x4130 },
-+	{ CCI_REG16(0x203a), 0x120b },
-+	{ CCI_REG16(0x203c), 0x120a },
-+	{ CCI_REG16(0x203e), 0x1209 },
-+	{ CCI_REG16(0x2040), 0x425f },
-+	{ CCI_REG16(0x2042), 0x0600 },
-+	{ CCI_REG16(0x2044), 0xf35f },
-+	{ CCI_REG16(0x2046), 0x4f4b },
-+	{ CCI_REG16(0x2048), 0x12b0 },
-+	{ CCI_REG16(0x204a), 0xc6ae },
-+	{ CCI_REG16(0x204c), 0x403d },
-+	{ CCI_REG16(0x204e), 0x0100 },
-+	{ CCI_REG16(0x2050), 0x403e },
-+	{ CCI_REG16(0x2052), 0x2bfc },
-+	{ CCI_REG16(0x2054), 0x403f },
-+	{ CCI_REG16(0x2056), 0x8020 },
-+	{ CCI_REG16(0x2058), 0x12b0 },
-+	{ CCI_REG16(0x205a), 0xc476 },
-+	{ CCI_REG16(0x205c), 0x930b },
-+	{ CCI_REG16(0x205e), 0x2009 },
-+	{ CCI_REG16(0x2060), 0x93c2 },
-+	{ CCI_REG16(0x2062), 0x0c0a },
-+	{ CCI_REG16(0x2064), 0x2403 },
-+	{ CCI_REG16(0x2066), 0x43d2 },
-+	{ CCI_REG16(0x2068), 0x0e1f },
-+	{ CCI_REG16(0x206a), 0x3c13 },
-+	{ CCI_REG16(0x206c), 0x43c2 },
-+	{ CCI_REG16(0x206e), 0x0e1f },
-+	{ CCI_REG16(0x2070), 0x3c10 },
-+	{ CCI_REG16(0x2072), 0x4039 },
-+	{ CCI_REG16(0x2074), 0x0e08 },
-+	{ CCI_REG16(0x2076), 0x492a },
-+	{ CCI_REG16(0x2078), 0x421c },
-+	{ CCI_REG16(0x207a), 0xf010 },
-+	{ CCI_REG16(0x207c), 0x430b },
-+	{ CCI_REG16(0x207e), 0x430d },
-+	{ CCI_REG16(0x2080), 0x12b0 },
-+	{ CCI_REG16(0x2082), 0xdfb6 },
-+	{ CCI_REG16(0x2084), 0x403d },
-+	{ CCI_REG16(0x2086), 0x000e },
-+	{ CCI_REG16(0x2088), 0x12b0 },
-+	{ CCI_REG16(0x208a), 0xc62c },
-+	{ CCI_REG16(0x208c), 0x4e89 },
-+	{ CCI_REG16(0x208e), 0x0000 },
-+	{ CCI_REG16(0x2090), 0x3fe7 },
-+	{ CCI_REG16(0x2092), 0x4139 },
-+	{ CCI_REG16(0x2094), 0x413a },
-+	{ CCI_REG16(0x2096), 0x413b },
-+	{ CCI_REG16(0x2098), 0x4130 },
-+	{ CCI_REG16(0x209a), 0xb0b2 },
-+	{ CCI_REG16(0x209c), 0x0020 },
-+	{ CCI_REG16(0x209e), 0xf002 },
-+	{ CCI_REG16(0x20a0), 0x2429 },
-+	{ CCI_REG16(0x20a2), 0x421e },
-+	{ CCI_REG16(0x20a4), 0x0256 },
-+	{ CCI_REG16(0x20a6), 0x532e },
-+	{ CCI_REG16(0x20a8), 0x421f },
-+	{ CCI_REG16(0x20aa), 0xf008 },
-+	{ CCI_REG16(0x20ac), 0x9e0f },
-+	{ CCI_REG16(0x20ae), 0x2c01 },
-+	{ CCI_REG16(0x20b0), 0x4e0f },
-+	{ CCI_REG16(0x20b2), 0x4f0c },
-+	{ CCI_REG16(0x20b4), 0x430d },
-+	{ CCI_REG16(0x20b6), 0x421e },
-+	{ CCI_REG16(0x20b8), 0x7300 },
-+	{ CCI_REG16(0x20ba), 0x421f },
-+	{ CCI_REG16(0x20bc), 0x7302 },
-+	{ CCI_REG16(0x20be), 0x5c0e },
-+	{ CCI_REG16(0x20c0), 0x6d0f },
-+	{ CCI_REG16(0x20c2), 0x821e },
-+	{ CCI_REG16(0x20c4), 0x830c },
-+	{ CCI_REG16(0x20c6), 0x721f },
-+	{ CCI_REG16(0x20c8), 0x830e },
-+	{ CCI_REG16(0x20ca), 0x2c0d },
-+	{ CCI_REG16(0x20cc), 0x0900 },
-+	{ CCI_REG16(0x20ce), 0x7312 },
-+	{ CCI_REG16(0x20d0), 0x421e },
-+	{ CCI_REG16(0x20d2), 0x7300 },
-+	{ CCI_REG16(0x20d4), 0x421f },
-+	{ CCI_REG16(0x20d6), 0x7302 },
-+	{ CCI_REG16(0x20d8), 0x5c0e },
-+	{ CCI_REG16(0x20da), 0x6d0f },
-+	{ CCI_REG16(0x20dc), 0x821e },
-+	{ CCI_REG16(0x20de), 0x830c },
-+	{ CCI_REG16(0x20e0), 0x721f },
-+	{ CCI_REG16(0x20e2), 0x830e },
-+	{ CCI_REG16(0x20e4), 0x2bf3 },
-+	{ CCI_REG16(0x20e6), 0x4292 },
-+	{ CCI_REG16(0x20e8), 0x8248 },
-+	{ CCI_REG16(0x20ea), 0x0a08 },
-+	{ CCI_REG16(0x20ec), 0x0c10 },
-+	{ CCI_REG16(0x20ee), 0x4292 },
-+	{ CCI_REG16(0x20f0), 0x8252 },
-+	{ CCI_REG16(0x20f2), 0x0a12 },
-+	{ CCI_REG16(0x20f4), 0x12b0 },
-+	{ CCI_REG16(0x20f6), 0xdc9c },
-+	{ CCI_REG16(0x20f8), 0xd0f2 },
-+	{ CCI_REG16(0x20fa), 0x0018 },
-+	{ CCI_REG16(0x20fc), 0x0254 },
-+	{ CCI_REG16(0x20fe), 0x4130 },
-+	{ CCI_REG16(0x2100), 0x120b },
-+	{ CCI_REG16(0x2102), 0x12b0 },
-+	{ CCI_REG16(0x2104), 0xcfc8 },
-+	{ CCI_REG16(0x2106), 0x4f4b },
-+	{ CCI_REG16(0x2108), 0x12b0 },
-+	{ CCI_REG16(0x210a), 0xcfc8 },
-+	{ CCI_REG16(0x210c), 0xf37f },
-+	{ CCI_REG16(0x210e), 0x108f },
-+	{ CCI_REG16(0x2110), 0xdb0f },
-+	{ CCI_REG16(0x2112), 0x413b },
-+	{ CCI_REG16(0x2114), 0x4130 },
-+	{ CCI_REG16(0x2116), 0x120b },
-+	{ CCI_REG16(0x2118), 0x12b0 },
-+	{ CCI_REG16(0x211a), 0xcfc8 },
-+	{ CCI_REG16(0x211c), 0x4f4b },
-+	{ CCI_REG16(0x211e), 0x108b },
-+	{ CCI_REG16(0x2120), 0x12b0 },
-+	{ CCI_REG16(0x2122), 0xcfc8 },
-+	{ CCI_REG16(0x2124), 0xf37f },
-+	{ CCI_REG16(0x2126), 0xdb0f },
-+	{ CCI_REG16(0x2128), 0x413b },
-+	{ CCI_REG16(0x212a), 0x4130 },
-+	{ CCI_REG16(0x212c), 0x120b },
-+	{ CCI_REG16(0x212e), 0x120a },
-+	{ CCI_REG16(0x2130), 0x1209 },
-+	{ CCI_REG16(0x2132), 0x1208 },
-+	{ CCI_REG16(0x2134), 0x4338 },
-+	{ CCI_REG16(0x2136), 0x40b2 },
-+	{ CCI_REG16(0x2138), 0x17fb },
-+	{ CCI_REG16(0x213a), 0x83be },
-+	{ CCI_REG16(0x213c), 0x12b0 },
-+	{ CCI_REG16(0x213e), 0xcfc8 },
-+	{ CCI_REG16(0x2140), 0xf37f },
-+	{ CCI_REG16(0x2142), 0x903f },
-+	{ CCI_REG16(0x2144), 0x0013 },
-+	{ CCI_REG16(0x2146), 0x244c },
-+	{ CCI_REG16(0x2148), 0x12b0 },
-+	{ CCI_REG16(0x214a), 0xf100 },
-+	{ CCI_REG16(0x214c), 0x4f82 },
-+	{ CCI_REG16(0x214e), 0x82a4 },
-+	{ CCI_REG16(0x2150), 0xb3e2 },
-+	{ CCI_REG16(0x2152), 0x0282 },
-+	{ CCI_REG16(0x2154), 0x240a },
-+	{ CCI_REG16(0x2156), 0x5f0f },
-+	{ CCI_REG16(0x2158), 0x5f0f },
-+	{ CCI_REG16(0x215a), 0x521f },
-+	{ CCI_REG16(0x215c), 0x83be },
-+	{ CCI_REG16(0x215e), 0x533f },
-+	{ CCI_REG16(0x2160), 0x4f82 },
-+	{ CCI_REG16(0x2162), 0x83be },
-+	{ CCI_REG16(0x2164), 0x43f2 },
-+	{ CCI_REG16(0x2166), 0x83c0 },
-+	{ CCI_REG16(0x2168), 0x4308 },
-+	{ CCI_REG16(0x216a), 0x4309 },
-+	{ CCI_REG16(0x216c), 0x9219 },
-+	{ CCI_REG16(0x216e), 0x82a4 },
-+	{ CCI_REG16(0x2170), 0x2c34 },
-+	{ CCI_REG16(0x2172), 0xb3e2 },
-+	{ CCI_REG16(0x2174), 0x0282 },
-+	{ CCI_REG16(0x2176), 0x242a },
-+	{ CCI_REG16(0x2178), 0x12b0 },
-+	{ CCI_REG16(0x217a), 0xf116 },
-+	{ CCI_REG16(0x217c), 0x4f0b },
-+	{ CCI_REG16(0x217e), 0x12b0 },
-+	{ CCI_REG16(0x2180), 0xf116 },
-+	{ CCI_REG16(0x2182), 0x4f0a },
-+	{ CCI_REG16(0x2184), 0x490f },
-+	{ CCI_REG16(0x2186), 0x5f0f },
-+	{ CCI_REG16(0x2188), 0x5f0f },
-+	{ CCI_REG16(0x218a), 0x4b8f },
-+	{ CCI_REG16(0x218c), 0x2bfc },
-+	{ CCI_REG16(0x218e), 0x4a8f },
-+	{ CCI_REG16(0x2190), 0x2bfe },
-+	{ CCI_REG16(0x2192), 0x5319 },
-+	{ CCI_REG16(0x2194), 0x9039 },
-+	{ CCI_REG16(0x2196), 0x0100 },
-+	{ CCI_REG16(0x2198), 0x2be9 },
-+	{ CCI_REG16(0x219a), 0x43d2 },
-+	{ CCI_REG16(0x219c), 0x83c0 },
-+	{ CCI_REG16(0x219e), 0x421e },
-+	{ CCI_REG16(0x21a0), 0x82a4 },
-+	{ CCI_REG16(0x21a2), 0x903e },
-+	{ CCI_REG16(0x21a4), 0x0080 },
-+	{ CCI_REG16(0x21a6), 0x2810 },
-+	{ CCI_REG16(0x21a8), 0x421f },
-+	{ CCI_REG16(0x21aa), 0x2d28 },
-+	{ CCI_REG16(0x21ac), 0x503f },
-+	{ CCI_REG16(0x21ae), 0x0014 },
-+	{ CCI_REG16(0x21b0), 0x4f82 },
-+	{ CCI_REG16(0x21b2), 0x82a0 },
-+	{ CCI_REG16(0x21b4), 0x903e },
-+	{ CCI_REG16(0x21b6), 0x00c0 },
-+	{ CCI_REG16(0x21b8), 0x2805 },
-+	{ CCI_REG16(0x21ba), 0x421f },
-+	{ CCI_REG16(0x21bc), 0x2e28 },
-+	{ CCI_REG16(0x21be), 0x503f },
-+	{ CCI_REG16(0x21c0), 0x0014 },
-+	{ CCI_REG16(0x21c2), 0x3c12 },
-+	{ CCI_REG16(0x21c4), 0x480f },
-+	{ CCI_REG16(0x21c6), 0x3c10 },
-+	{ CCI_REG16(0x21c8), 0x480f },
-+	{ CCI_REG16(0x21ca), 0x3ff2 },
-+	{ CCI_REG16(0x21cc), 0x12b0 },
-+	{ CCI_REG16(0x21ce), 0xf100 },
-+	{ CCI_REG16(0x21d0), 0x4f0a },
-+	{ CCI_REG16(0x21d2), 0x12b0 },
-+	{ CCI_REG16(0x21d4), 0xf100 },
-+	{ CCI_REG16(0x21d6), 0x4f0b },
-+	{ CCI_REG16(0x21d8), 0x3fd5 },
-+	{ CCI_REG16(0x21da), 0x430a },
-+	{ CCI_REG16(0x21dc), 0x430b },
-+	{ CCI_REG16(0x21de), 0x3fd2 },
-+	{ CCI_REG16(0x21e0), 0x40b2 },
-+	{ CCI_REG16(0x21e2), 0x1bfe },
-+	{ CCI_REG16(0x21e4), 0x83be },
-+	{ CCI_REG16(0x21e6), 0x3fb0 },
-+	{ CCI_REG16(0x21e8), 0x4f82 },
-+	{ CCI_REG16(0x21ea), 0x82a2 },
-+	{ CCI_REG16(0x21ec), 0x4138 },
-+	{ CCI_REG16(0x21ee), 0x4139 },
-+	{ CCI_REG16(0x21f0), 0x413a },
-+	{ CCI_REG16(0x21f2), 0x413b },
-+	{ CCI_REG16(0x21f4), 0x4130 },
-+	{ CCI_REG16(0x21f6), 0x43d2 },
-+	{ CCI_REG16(0x21f8), 0x0300 },
-+	{ CCI_REG16(0x21fa), 0x12b0 },
-+	{ CCI_REG16(0x21fc), 0xcf6a },
-+	{ CCI_REG16(0x21fe), 0x12b0 },
-+	{ CCI_REG16(0x2200), 0xcf0a },
-+	{ CCI_REG16(0x2202), 0xb3d2 },
-+	{ CCI_REG16(0x2204), 0x0267 },
-+	{ CCI_REG16(0x2206), 0x2404 },
-+	{ CCI_REG16(0x2208), 0x12b0 },
-+	{ CCI_REG16(0x220a), 0xf12c },
-+	{ CCI_REG16(0x220c), 0xc3d2 },
-+	{ CCI_REG16(0x220e), 0x0267 },
-+	{ CCI_REG16(0x2210), 0x12b0 },
-+	{ CCI_REG16(0x2212), 0xd0d4 },
-+	{ CCI_REG16(0x2214), 0x0261 },
-+	{ CCI_REG16(0x2216), 0x0000 },
-+	{ CCI_REG16(0x2218), 0x43c2 },
-+	{ CCI_REG16(0x221a), 0x0300 },
-+	{ CCI_REG16(0x221c), 0x4392 },
-+	{ CCI_REG16(0x221e), 0x732a },
-+	{ CCI_REG16(0x2220), 0x4130 },
-+	{ CCI_REG16(0x2222), 0x90f2 },
-+	{ CCI_REG16(0x2224), 0x0010 },
-+	{ CCI_REG16(0x2226), 0x0260 },
-+	{ CCI_REG16(0x2228), 0x2002 },
-+	{ CCI_REG16(0x222a), 0x12b0 },
-+	{ CCI_REG16(0x222c), 0xd4aa },
-+	{ CCI_REG16(0x222e), 0x12b0 },
-+	{ CCI_REG16(0x2230), 0xd5fa },
-+	{ CCI_REG16(0x2232), 0x4392 },
-+	{ CCI_REG16(0x2234), 0x732a },
-+	{ CCI_REG16(0x2236), 0x12b0 },
-+	{ CCI_REG16(0x2238), 0xf1f6 },
-+	{ CCI_REG16(0x223a), 0x4130 },
-+	{ CCI_REG16(0x223c), 0x120b },
-+	{ CCI_REG16(0x223e), 0x120a },
-+	{ CCI_REG16(0x2240), 0x1209 },
-+	{ CCI_REG16(0x2242), 0x1208 },
-+	{ CCI_REG16(0x2244), 0x1207 },
-+	{ CCI_REG16(0x2246), 0x1206 },
-+	{ CCI_REG16(0x2248), 0x1205 },
-+	{ CCI_REG16(0x224a), 0x1204 },
-+	{ CCI_REG16(0x224c), 0x8031 },
-+	{ CCI_REG16(0x224e), 0x000a },
-+	{ CCI_REG16(0x2250), 0x4291 },
-+	{ CCI_REG16(0x2252), 0x82d8 },
-+	{ CCI_REG16(0x2254), 0x0004 },
-+	{ CCI_REG16(0x2256), 0x411f },
-+	{ CCI_REG16(0x2258), 0x0004 },
-+	{ CCI_REG16(0x225a), 0x4fa1 },
-+	{ CCI_REG16(0x225c), 0x0006 },
-+	{ CCI_REG16(0x225e), 0x4257 },
-+	{ CCI_REG16(0x2260), 0x82e5 },
-+	{ CCI_REG16(0x2262), 0x4708 },
-+	{ CCI_REG16(0x2264), 0xd038 },
-+	{ CCI_REG16(0x2266), 0xff00 },
-+	{ CCI_REG16(0x2268), 0x4349 },
-+	{ CCI_REG16(0x226a), 0x4346 },
-+	{ CCI_REG16(0x226c), 0x90b2 },
-+	{ CCI_REG16(0x226e), 0x07d1 },
-+	{ CCI_REG16(0x2270), 0x0b94 },
-+	{ CCI_REG16(0x2272), 0x2806 },
-+	{ CCI_REG16(0x2274), 0x40b2 },
-+	{ CCI_REG16(0x2276), 0x0246 },
-+	{ CCI_REG16(0x2278), 0x0228 },
-+	{ CCI_REG16(0x227a), 0x40b2 },
-+	{ CCI_REG16(0x227c), 0x09fb },
-+	{ CCI_REG16(0x227e), 0x0232 },
-+	{ CCI_REG16(0x2280), 0x4291 },
-+	{ CCI_REG16(0x2282), 0x0422 },
-+	{ CCI_REG16(0x2284), 0x0000 },
-+	{ CCI_REG16(0x2286), 0x421f },
-+	{ CCI_REG16(0x2288), 0x0424 },
-+	{ CCI_REG16(0x228a), 0x812f },
-+	{ CCI_REG16(0x228c), 0x4f81 },
-+	{ CCI_REG16(0x228e), 0x0002 },
-+	{ CCI_REG16(0x2290), 0x4291 },
-+	{ CCI_REG16(0x2292), 0x8248 },
-+	{ CCI_REG16(0x2294), 0x0008 },
-+	{ CCI_REG16(0x2296), 0x4214 },
-+	{ CCI_REG16(0x2298), 0x0310 },
-+	{ CCI_REG16(0x229a), 0x421a },
-+	{ CCI_REG16(0x229c), 0x82a0 },
-+	{ CCI_REG16(0x229e), 0xf80a },
-+	{ CCI_REG16(0x22a0), 0x421b },
-+	{ CCI_REG16(0x22a2), 0x82a2 },
-+	{ CCI_REG16(0x22a4), 0xf80b },
-+	{ CCI_REG16(0x22a6), 0x4382 },
-+	{ CCI_REG16(0x22a8), 0x7334 },
-+	{ CCI_REG16(0x22aa), 0x0f00 },
-+	{ CCI_REG16(0x22ac), 0x7304 },
-+	{ CCI_REG16(0x22ae), 0x4192 },
-+	{ CCI_REG16(0x22b0), 0x0008 },
-+	{ CCI_REG16(0x22b2), 0x0a08 },
-+	{ CCI_REG16(0x22b4), 0x4382 },
-+	{ CCI_REG16(0x22b6), 0x040c },
-+	{ CCI_REG16(0x22b8), 0x4305 },
-+	{ CCI_REG16(0x22ba), 0x9382 },
-+	{ CCI_REG16(0x22bc), 0x7112 },
-+	{ CCI_REG16(0x22be), 0x2001 },
-+	{ CCI_REG16(0x22c0), 0x4315 },
-+	{ CCI_REG16(0x22c2), 0x421e },
-+	{ CCI_REG16(0x22c4), 0x7100 },
-+	{ CCI_REG16(0x22c6), 0xb2f2 },
-+	{ CCI_REG16(0x22c8), 0x0261 },
-+	{ CCI_REG16(0x22ca), 0x2406 },
-+	{ CCI_REG16(0x22cc), 0xb3d2 },
-+	{ CCI_REG16(0x22ce), 0x0b02 },
-+	{ CCI_REG16(0x22d0), 0x2403 },
-+	{ CCI_REG16(0x22d2), 0x42d2 },
-+	{ CCI_REG16(0x22d4), 0x0809 },
-+	{ CCI_REG16(0x22d6), 0x0b00 },
-+	{ CCI_REG16(0x22d8), 0x40b2 },
-+	{ CCI_REG16(0x22da), 0x00b6 },
-+	{ CCI_REG16(0x22dc), 0x7334 },
-+	{ CCI_REG16(0x22de), 0x0f00 },
-+	{ CCI_REG16(0x22e0), 0x7304 },
-+	{ CCI_REG16(0x22e2), 0x4482 },
-+	{ CCI_REG16(0x22e4), 0x0a08 },
-+	{ CCI_REG16(0x22e6), 0xb2e2 },
-+	{ CCI_REG16(0x22e8), 0x0b05 },
-+	{ CCI_REG16(0x22ea), 0x2404 },
-+	{ CCI_REG16(0x22ec), 0x4392 },
-+	{ CCI_REG16(0x22ee), 0x7a0e },
-+	{ CCI_REG16(0x22f0), 0x0800 },
-+	{ CCI_REG16(0x22f2), 0x7a10 },
-+	{ CCI_REG16(0x22f4), 0xf80e },
-+	{ CCI_REG16(0x22f6), 0x93c2 },
-+	{ CCI_REG16(0x22f8), 0x82de },
-+	{ CCI_REG16(0x22fa), 0x2468 },
-+	{ CCI_REG16(0x22fc), 0x9e0a },
-+	{ CCI_REG16(0x22fe), 0x2803 },
-+	{ CCI_REG16(0x2300), 0x9349 },
-+	{ CCI_REG16(0x2302), 0x2001 },
-+	{ CCI_REG16(0x2304), 0x4359 },
-+	{ CCI_REG16(0x2306), 0x9e0b },
-+	{ CCI_REG16(0x2308), 0x2802 },
-+	{ CCI_REG16(0x230a), 0x9369 },
-+	{ CCI_REG16(0x230c), 0x245c },
-+	{ CCI_REG16(0x230e), 0x421f },
-+	{ CCI_REG16(0x2310), 0x731a },
-+	{ CCI_REG16(0x2312), 0xc312 },
-+	{ CCI_REG16(0x2314), 0x100f },
-+	{ CCI_REG16(0x2316), 0x4f82 },
-+	{ CCI_REG16(0x2318), 0x7334 },
-+	{ CCI_REG16(0x231a), 0x0f00 },
-+	{ CCI_REG16(0x231c), 0x7304 },
-+	{ CCI_REG16(0x231e), 0x4192 },
-+	{ CCI_REG16(0x2320), 0x0008 },
-+	{ CCI_REG16(0x2322), 0x0a08 },
-+	{ CCI_REG16(0x2324), 0x421e },
-+	{ CCI_REG16(0x2326), 0x7100 },
-+	{ CCI_REG16(0x2328), 0x812e },
-+	{ CCI_REG16(0x232a), 0x425c },
-+	{ CCI_REG16(0x232c), 0x0419 },
-+	{ CCI_REG16(0x232e), 0x537c },
-+	{ CCI_REG16(0x2330), 0xfe4c },
-+	{ CCI_REG16(0x2332), 0x9305 },
-+	{ CCI_REG16(0x2334), 0x2003 },
-+	{ CCI_REG16(0x2336), 0x40b2 },
-+	{ CCI_REG16(0x2338), 0x0c78 },
-+	{ CCI_REG16(0x233a), 0x7100 },
-+	{ CCI_REG16(0x233c), 0x421f },
-+	{ CCI_REG16(0x233e), 0x731a },
-+	{ CCI_REG16(0x2340), 0xc312 },
-+	{ CCI_REG16(0x2342), 0x100f },
-+	{ CCI_REG16(0x2344), 0x503f },
-+	{ CCI_REG16(0x2346), 0x00b6 },
-+	{ CCI_REG16(0x2348), 0x4f82 },
-+	{ CCI_REG16(0x234a), 0x7334 },
-+	{ CCI_REG16(0x234c), 0x0f00 },
-+	{ CCI_REG16(0x234e), 0x7304 },
-+	{ CCI_REG16(0x2350), 0x4482 },
-+	{ CCI_REG16(0x2352), 0x0a08 },
-+	{ CCI_REG16(0x2354), 0x9e81 },
-+	{ CCI_REG16(0x2356), 0x0002 },
-+	{ CCI_REG16(0x2358), 0x2814 },
-+	{ CCI_REG16(0x235a), 0xf74c },
-+	{ CCI_REG16(0x235c), 0x434d },
-+	{ CCI_REG16(0x235e), 0x411f },
-+	{ CCI_REG16(0x2360), 0x0004 },
-+	{ CCI_REG16(0x2362), 0x4f1e },
-+	{ CCI_REG16(0x2364), 0x0002 },
-+	{ CCI_REG16(0x2366), 0x9381 },
-+	{ CCI_REG16(0x2368), 0x0006 },
-+	{ CCI_REG16(0x236a), 0x240b },
-+	{ CCI_REG16(0x236c), 0x4e6f },
-+	{ CCI_REG16(0x236e), 0xf74f },
-+	{ CCI_REG16(0x2370), 0x9c4f },
-+	{ CCI_REG16(0x2372), 0x2423 },
-+	{ CCI_REG16(0x2374), 0x535d },
-+	{ CCI_REG16(0x2376), 0x503e },
-+	{ CCI_REG16(0x2378), 0x0006 },
-+	{ CCI_REG16(0x237a), 0x4d4f },
-+	{ CCI_REG16(0x237c), 0x911f },
-+	{ CCI_REG16(0x237e), 0x0006 },
-+	{ CCI_REG16(0x2380), 0x2bf5 },
-+	{ CCI_REG16(0x2382), 0x9359 },
-+	{ CCI_REG16(0x2384), 0x2403 },
-+	{ CCI_REG16(0x2386), 0x9079 },
-+	{ CCI_REG16(0x2388), 0x0003 },
-+	{ CCI_REG16(0x238a), 0x2028 },
-+	{ CCI_REG16(0x238c), 0x434d },
-+	{ CCI_REG16(0x238e), 0x464f },
-+	{ CCI_REG16(0x2390), 0x5f0f },
-+	{ CCI_REG16(0x2392), 0x5f0f },
-+	{ CCI_REG16(0x2394), 0x4f9f },
-+	{ CCI_REG16(0x2396), 0x2dfc },
-+	{ CCI_REG16(0x2398), 0x8020 },
-+	{ CCI_REG16(0x239a), 0x4f9f },
-+	{ CCI_REG16(0x239c), 0x2dfe },
-+	{ CCI_REG16(0x239e), 0x8022 },
-+	{ CCI_REG16(0x23a0), 0x5356 },
-+	{ CCI_REG16(0x23a2), 0x9076 },
-+	{ CCI_REG16(0x23a4), 0x0040 },
-+	{ CCI_REG16(0x23a6), 0x2407 },
-+	{ CCI_REG16(0x23a8), 0x9076 },
-+	{ CCI_REG16(0x23aa), 0xff80 },
-+	{ CCI_REG16(0x23ac), 0x2404 },
-+	{ CCI_REG16(0x23ae), 0x535d },
-+	{ CCI_REG16(0x23b0), 0x926d },
-+	{ CCI_REG16(0x23b2), 0x2bed },
-+	{ CCI_REG16(0x23b4), 0x3c13 },
-+	{ CCI_REG16(0x23b6), 0x5359 },
-+	{ CCI_REG16(0x23b8), 0x3c11 },
-+	{ CCI_REG16(0x23ba), 0x4ea2 },
-+	{ CCI_REG16(0x23bc), 0x040c },
-+	{ CCI_REG16(0x23be), 0x4e92 },
-+	{ CCI_REG16(0x23c0), 0x0002 },
-+	{ CCI_REG16(0x23c2), 0x040e },
-+	{ CCI_REG16(0x23c4), 0x3fde },
-+	{ CCI_REG16(0x23c6), 0x4079 },
-+	{ CCI_REG16(0x23c8), 0x0003 },
-+	{ CCI_REG16(0x23ca), 0x3fa1 },
-+	{ CCI_REG16(0x23cc), 0x9a0e },
-+	{ CCI_REG16(0x23ce), 0x2803 },
-+	{ CCI_REG16(0x23d0), 0x9349 },
-+	{ CCI_REG16(0x23d2), 0x2001 },
-+	{ CCI_REG16(0x23d4), 0x4359 },
-+	{ CCI_REG16(0x23d6), 0x9b0e },
-+	{ CCI_REG16(0x23d8), 0x2b9a },
-+	{ CCI_REG16(0x23da), 0x3f97 },
-+	{ CCI_REG16(0x23dc), 0x9305 },
-+	{ CCI_REG16(0x23de), 0x2363 },
-+	{ CCI_REG16(0x23e0), 0x5031 },
-+	{ CCI_REG16(0x23e2), 0x000a },
-+	{ CCI_REG16(0x23e4), 0x4134 },
-+	{ CCI_REG16(0x23e6), 0x4135 },
-+	{ CCI_REG16(0x23e8), 0x4136 },
-+	{ CCI_REG16(0x23ea), 0x4137 },
-+	{ CCI_REG16(0x23ec), 0x4138 },
-+	{ CCI_REG16(0x23ee), 0x4139 },
-+	{ CCI_REG16(0x23f0), 0x413a },
-+	{ CCI_REG16(0x23f2), 0x413b },
-+	{ CCI_REG16(0x23f4), 0x4130 },
-+	{ CCI_REG16(0x23f6), 0x120b },
-+	{ CCI_REG16(0x23f8), 0x120a },
-+	{ CCI_REG16(0x23fa), 0x1209 },
-+	{ CCI_REG16(0x23fc), 0x1208 },
-+	{ CCI_REG16(0x23fe), 0x1207 },
-+	{ CCI_REG16(0x2400), 0x1206 },
-+	{ CCI_REG16(0x2402), 0x1205 },
-+	{ CCI_REG16(0x2404), 0x1204 },
-+	{ CCI_REG16(0x2406), 0x8221 },
-+	{ CCI_REG16(0x2408), 0x425f },
-+	{ CCI_REG16(0x240a), 0x0600 },
-+	{ CCI_REG16(0x240c), 0xf35f },
-+	{ CCI_REG16(0x240e), 0x4fc1 },
-+	{ CCI_REG16(0x2410), 0x0002 },
-+	{ CCI_REG16(0x2412), 0x43c1 },
-+	{ CCI_REG16(0x2414), 0x0003 },
-+	{ CCI_REG16(0x2416), 0x403f },
-+	{ CCI_REG16(0x2418), 0x0603 },
-+	{ CCI_REG16(0x241a), 0x4fe1 },
-+	{ CCI_REG16(0x241c), 0x0000 },
-+	{ CCI_REG16(0x241e), 0xb3ef },
-+	{ CCI_REG16(0x2420), 0x0000 },
-+	{ CCI_REG16(0x2422), 0x2431 },
-+	{ CCI_REG16(0x2424), 0x4344 },
-+	{ CCI_REG16(0x2426), 0x4445 },
-+	{ CCI_REG16(0x2428), 0x450f },
-+	{ CCI_REG16(0x242a), 0x5f0f },
-+	{ CCI_REG16(0x242c), 0x5f0f },
-+	{ CCI_REG16(0x242e), 0x403d },
-+	{ CCI_REG16(0x2430), 0x000e },
-+	{ CCI_REG16(0x2432), 0x4f1e },
-+	{ CCI_REG16(0x2434), 0x0632 },
-+	{ CCI_REG16(0x2436), 0x4f1f },
-+	{ CCI_REG16(0x2438), 0x0634 },
-+	{ CCI_REG16(0x243a), 0x12b0 },
-+	{ CCI_REG16(0x243c), 0xc62c },
-+	{ CCI_REG16(0x243e), 0x4e08 },
-+	{ CCI_REG16(0x2440), 0x4f09 },
-+	{ CCI_REG16(0x2442), 0x421e },
-+	{ CCI_REG16(0x2444), 0xf00c },
-+	{ CCI_REG16(0x2446), 0x430f },
-+	{ CCI_REG16(0x2448), 0x480a },
-+	{ CCI_REG16(0x244a), 0x490b },
-+	{ CCI_REG16(0x244c), 0x4e0c },
-+	{ CCI_REG16(0x244e), 0x4f0d },
-+	{ CCI_REG16(0x2450), 0x12b0 },
-+	{ CCI_REG16(0x2452), 0xdf96 },
-+	{ CCI_REG16(0x2454), 0x421a },
-+	{ CCI_REG16(0x2456), 0xf00e },
-+	{ CCI_REG16(0x2458), 0x430b },
-+	{ CCI_REG16(0x245a), 0x403d },
-+	{ CCI_REG16(0x245c), 0x0009 },
-+	{ CCI_REG16(0x245e), 0x12b0 },
-+	{ CCI_REG16(0x2460), 0xc62c },
-+	{ CCI_REG16(0x2462), 0x4e06 },
-+	{ CCI_REG16(0x2464), 0x4f07 },
-+	{ CCI_REG16(0x2466), 0x5a06 },
-+	{ CCI_REG16(0x2468), 0x6b07 },
-+	{ CCI_REG16(0x246a), 0x425f },
-+	{ CCI_REG16(0x246c), 0x0668 },
-+	{ CCI_REG16(0x246e), 0xf37f },
-+	{ CCI_REG16(0x2470), 0x9f08 },
-+	{ CCI_REG16(0x2472), 0x2c6b },
-+	{ CCI_REG16(0x2474), 0x4216 },
-+	{ CCI_REG16(0x2476), 0x06ca },
-+	{ CCI_REG16(0x2478), 0x4307 },
-+	{ CCI_REG16(0x247a), 0x5505 },
-+	{ CCI_REG16(0x247c), 0x4685 },
-+	{ CCI_REG16(0x247e), 0x065e },
-+	{ CCI_REG16(0x2480), 0x5354 },
-+	{ CCI_REG16(0x2482), 0x9264 },
-+	{ CCI_REG16(0x2484), 0x2bd0 },
-+	{ CCI_REG16(0x2486), 0x403b },
-+	{ CCI_REG16(0x2488), 0x0603 },
-+	{ CCI_REG16(0x248a), 0x416f },
-+	{ CCI_REG16(0x248c), 0xc36f },
-+	{ CCI_REG16(0x248e), 0x4fcb },
-+	{ CCI_REG16(0x2490), 0x0000 },
-+	{ CCI_REG16(0x2492), 0x12b0 },
-+	{ CCI_REG16(0x2494), 0xcd42 },
-+	{ CCI_REG16(0x2496), 0x41eb },
-+	{ CCI_REG16(0x2498), 0x0000 },
-+	{ CCI_REG16(0x249a), 0x421f },
-+	{ CCI_REG16(0x249c), 0x0256 },
-+	{ CCI_REG16(0x249e), 0x522f },
-+	{ CCI_REG16(0x24a0), 0x421b },
-+	{ CCI_REG16(0x24a2), 0xf008 },
-+	{ CCI_REG16(0x24a4), 0x532b },
-+	{ CCI_REG16(0x24a6), 0x9f0b },
-+	{ CCI_REG16(0x24a8), 0x2c01 },
-+	{ CCI_REG16(0x24aa), 0x4f0b },
-+	{ CCI_REG16(0x24ac), 0x9381 },
-+	{ CCI_REG16(0x24ae), 0x0002 },
-+	{ CCI_REG16(0x24b0), 0x2409 },
-+	{ CCI_REG16(0x24b2), 0x430a },
-+	{ CCI_REG16(0x24b4), 0x421e },
-+	{ CCI_REG16(0x24b6), 0x0614 },
-+	{ CCI_REG16(0x24b8), 0x503e },
-+	{ CCI_REG16(0x24ba), 0x000a },
-+	{ CCI_REG16(0x24bc), 0x421f },
-+	{ CCI_REG16(0x24be), 0x0680 },
-+	{ CCI_REG16(0x24c0), 0x9f0e },
-+	{ CCI_REG16(0x24c2), 0x2801 },
-+	{ CCI_REG16(0x24c4), 0x431a },
-+	{ CCI_REG16(0x24c6), 0xb0b2 },
-+	{ CCI_REG16(0x24c8), 0x0020 },
-+	{ CCI_REG16(0x24ca), 0xf002 },
-+	{ CCI_REG16(0x24cc), 0x241f },
-+	{ CCI_REG16(0x24ce), 0x93c2 },
-+	{ CCI_REG16(0x24d0), 0x82cc },
-+	{ CCI_REG16(0x24d2), 0x201c },
-+	{ CCI_REG16(0x24d4), 0x4b0e },
-+	{ CCI_REG16(0x24d6), 0x430f },
-+	{ CCI_REG16(0x24d8), 0x521e },
-+	{ CCI_REG16(0x24da), 0x7300 },
-+	{ CCI_REG16(0x24dc), 0x621f },
-+	{ CCI_REG16(0x24de), 0x7302 },
-+	{ CCI_REG16(0x24e0), 0x421c },
-+	{ CCI_REG16(0x24e2), 0x7316 },
-+	{ CCI_REG16(0x24e4), 0x421d },
-+	{ CCI_REG16(0x24e6), 0x7318 },
-+	{ CCI_REG16(0x24e8), 0x8c0e },
-+	{ CCI_REG16(0x24ea), 0x7d0f },
-+	{ CCI_REG16(0x24ec), 0x2c0f },
-+	{ CCI_REG16(0x24ee), 0x930a },
-+	{ CCI_REG16(0x24f0), 0x240d },
-+	{ CCI_REG16(0x24f2), 0x421f },
-+	{ CCI_REG16(0x24f4), 0x8248 },
-+	{ CCI_REG16(0x24f6), 0xf03f },
-+	{ CCI_REG16(0x24f8), 0xf7ff },
-+	{ CCI_REG16(0x24fa), 0x4f82 },
-+	{ CCI_REG16(0x24fc), 0x0a08 },
-+	{ CCI_REG16(0x24fe), 0x0c10 },
-+	{ CCI_REG16(0x2500), 0x421f },
-+	{ CCI_REG16(0x2502), 0x8252 },
-+	{ CCI_REG16(0x2504), 0xd03f },
-+	{ CCI_REG16(0x2506), 0x00c0 },
-+	{ CCI_REG16(0x2508), 0x4f82 },
-+	{ CCI_REG16(0x250a), 0x0a12 },
-+	{ CCI_REG16(0x250c), 0x4b0a },
-+	{ CCI_REG16(0x250e), 0x430b },
-+	{ CCI_REG16(0x2510), 0x421e },
-+	{ CCI_REG16(0x2512), 0x7300 },
-+	{ CCI_REG16(0x2514), 0x421f },
-+	{ CCI_REG16(0x2516), 0x7302 },
-+	{ CCI_REG16(0x2518), 0x5a0e },
-+	{ CCI_REG16(0x251a), 0x6b0f },
-+	{ CCI_REG16(0x251c), 0x421c },
-+	{ CCI_REG16(0x251e), 0x7316 },
-+	{ CCI_REG16(0x2520), 0x421d },
-+	{ CCI_REG16(0x2522), 0x7318 },
-+	{ CCI_REG16(0x2524), 0x8c0e },
-+	{ CCI_REG16(0x2526), 0x7d0f },
-+	{ CCI_REG16(0x2528), 0x2c1a },
-+	{ CCI_REG16(0x252a), 0x0900 },
-+	{ CCI_REG16(0x252c), 0x7312 },
-+	{ CCI_REG16(0x252e), 0x421e },
-+	{ CCI_REG16(0x2530), 0x7300 },
-+	{ CCI_REG16(0x2532), 0x421f },
-+	{ CCI_REG16(0x2534), 0x7302 },
-+	{ CCI_REG16(0x2536), 0x5a0e },
-+	{ CCI_REG16(0x2538), 0x6b0f },
-+	{ CCI_REG16(0x253a), 0x421c },
-+	{ CCI_REG16(0x253c), 0x7316 },
-+	{ CCI_REG16(0x253e), 0x421d },
-+	{ CCI_REG16(0x2540), 0x7318 },
-+	{ CCI_REG16(0x2542), 0x8c0e },
-+	{ CCI_REG16(0x2544), 0x7d0f },
-+	{ CCI_REG16(0x2546), 0x2bf1 },
-+	{ CCI_REG16(0x2548), 0x3c0a },
-+	{ CCI_REG16(0x254a), 0x460e },
-+	{ CCI_REG16(0x254c), 0x470f },
-+	{ CCI_REG16(0x254e), 0x803e },
-+	{ CCI_REG16(0x2550), 0x0800 },
-+	{ CCI_REG16(0x2552), 0x730f },
-+	{ CCI_REG16(0x2554), 0x2b92 },
-+	{ CCI_REG16(0x2556), 0x4036 },
-+	{ CCI_REG16(0x2558), 0x07ff },
-+	{ CCI_REG16(0x255a), 0x4307 },
-+	{ CCI_REG16(0x255c), 0x3f8e },
-+	{ CCI_REG16(0x255e), 0x5221 },
-+	{ CCI_REG16(0x2560), 0x4134 },
-+	{ CCI_REG16(0x2562), 0x4135 },
-+	{ CCI_REG16(0x2564), 0x4136 },
-+	{ CCI_REG16(0x2566), 0x4137 },
-+	{ CCI_REG16(0x2568), 0x4138 },
-+	{ CCI_REG16(0x256a), 0x4139 },
-+	{ CCI_REG16(0x256c), 0x413a },
-+	{ CCI_REG16(0x256e), 0x413b },
-+	{ CCI_REG16(0x2570), 0x4130 },
-+	{ CCI_REG16(0x2572), 0x7400 },
-+	{ CCI_REG16(0x2574), 0x2003 },
-+	{ CCI_REG16(0x2576), 0x72a1 },
-+	{ CCI_REG16(0x2578), 0x2f00 },
-+	{ CCI_REG16(0x257a), 0x7020 },
-+	{ CCI_REG16(0x257c), 0x2f21 },
-+	{ CCI_REG16(0x257e), 0x7800 },
-+	{ CCI_REG16(0x2580), 0x0040 },
-+	{ CCI_REG16(0x2582), 0x7400 },
-+	{ CCI_REG16(0x2584), 0x2005 },
-+	{ CCI_REG16(0x2586), 0x72a1 },
-+	{ CCI_REG16(0x2588), 0x2f00 },
-+	{ CCI_REG16(0x258a), 0x7020 },
-+	{ CCI_REG16(0x258c), 0x2f22 },
-+	{ CCI_REG16(0x258e), 0x7800 },
-+	{ CCI_REG16(0x2590), 0x7400 },
-+	{ CCI_REG16(0x2592), 0x2011 },
-+	{ CCI_REG16(0x2594), 0x72a1 },
-+	{ CCI_REG16(0x2596), 0x2f00 },
-+	{ CCI_REG16(0x2598), 0x7020 },
-+	{ CCI_REG16(0x259a), 0x2f21 },
-+	{ CCI_REG16(0x259c), 0x7800 },
-+	{ CCI_REG16(0x259e), 0x7400 },
-+	{ CCI_REG16(0x25a0), 0x2009 },
-+	{ CCI_REG16(0x25a2), 0x72a1 },
-+	{ CCI_REG16(0x25a4), 0x2f1f },
-+	{ CCI_REG16(0x25a6), 0x7021 },
-+	{ CCI_REG16(0x25a8), 0x3f40 },
-+	{ CCI_REG16(0x25aa), 0x7800 },
-+	{ CCI_REG16(0x25ac), 0x7400 },
-+	{ CCI_REG16(0x25ae), 0x2005 },
-+	{ CCI_REG16(0x25b0), 0x72a1 },
-+	{ CCI_REG16(0x25b2), 0x2f1f },
-+	{ CCI_REG16(0x25b4), 0x7021 },
-+	{ CCI_REG16(0x25b6), 0x3f40 },
-+	{ CCI_REG16(0x25b8), 0x7800 },
-+	{ CCI_REG16(0x25ba), 0x7400 },
-+	{ CCI_REG16(0x25bc), 0x2009 },
-+	{ CCI_REG16(0x25be), 0x72a1 },
-+	{ CCI_REG16(0x25c0), 0x2f00 },
-+	{ CCI_REG16(0x25c2), 0x7020 },
-+	{ CCI_REG16(0x25c4), 0x2f22 },
-+	{ CCI_REG16(0x25c6), 0x7800 },
-+	{ CCI_REG16(0x25c8), 0x0009 },
-+	{ CCI_REG16(0x25ca), 0xf572 },
-+	{ CCI_REG16(0x25cc), 0x0009 },
-+	{ CCI_REG16(0x25ce), 0xf582 },
-+	{ CCI_REG16(0x25d0), 0x0009 },
-+	{ CCI_REG16(0x25d2), 0xf590 },
-+	{ CCI_REG16(0x25d4), 0x0009 },
-+	{ CCI_REG16(0x25d6), 0xf59e },
-+	{ CCI_REG16(0x25d8), 0xf580 },
-+	{ CCI_REG16(0x25da), 0x0004 },
-+	{ CCI_REG16(0x25dc), 0x0009 },
-+	{ CCI_REG16(0x25de), 0xf590 },
-+	{ CCI_REG16(0x25e0), 0x0009 },
-+	{ CCI_REG16(0x25e2), 0xf5ba },
-+	{ CCI_REG16(0x25e4), 0x0009 },
-+	{ CCI_REG16(0x25e6), 0xf572 },
-+	{ CCI_REG16(0x25e8), 0x0009 },
-+	{ CCI_REG16(0x25ea), 0xf5ac },
-+	{ CCI_REG16(0x25ec), 0xf580 },
-+	{ CCI_REG16(0x25ee), 0x0004 },
-+	{ CCI_REG16(0x25f0), 0x0009 },
-+	{ CCI_REG16(0x25f2), 0xf572 },
-+	{ CCI_REG16(0x25f4), 0x0009 },
-+	{ CCI_REG16(0x25f6), 0xf5ac },
-+	{ CCI_REG16(0x25f8), 0x0009 },
-+	{ CCI_REG16(0x25fa), 0xf590 },
-+	{ CCI_REG16(0x25fc), 0x0009 },
-+	{ CCI_REG16(0x25fe), 0xf59e },
-+	{ CCI_REG16(0x2600), 0xf580 },
-+	{ CCI_REG16(0x2602), 0x0004 },
-+	{ CCI_REG16(0x2604), 0x0009 },
-+	{ CCI_REG16(0x2606), 0xf590 },
-+	{ CCI_REG16(0x2608), 0x0009 },
-+	{ CCI_REG16(0x260a), 0xf59e },
-+	{ CCI_REG16(0x260c), 0x0009 },
-+	{ CCI_REG16(0x260e), 0xf572 },
-+	{ CCI_REG16(0x2610), 0x0009 },
-+	{ CCI_REG16(0x2612), 0xf5ac },
-+	{ CCI_REG16(0x2614), 0xf580 },
-+	{ CCI_REG16(0x2616), 0x0004 },
-+	{ CCI_REG16(0x2618), 0x0212 },
-+	{ CCI_REG16(0x261a), 0x0217 },
-+	{ CCI_REG16(0x261c), 0x041f },
-+	{ CCI_REG16(0x261e), 0x1017 },
-+	{ CCI_REG16(0x2620), 0x0413 },
-+	{ CCI_REG16(0x2622), 0x0103 },
-+	{ CCI_REG16(0x2624), 0x010b },
-+	{ CCI_REG16(0x2626), 0x1c0a },
-+	{ CCI_REG16(0x2628), 0x0202 },
-+	{ CCI_REG16(0x262a), 0x0407 },
-+	{ CCI_REG16(0x262c), 0x0205 },
-+	{ CCI_REG16(0x262e), 0x0204 },
-+	{ CCI_REG16(0x2630), 0x0114 },
-+	{ CCI_REG16(0x2632), 0x0110 },
-+	{ CCI_REG16(0x2634), 0xffff },
-+	{ CCI_REG16(0x2636), 0x0048 },
-+	{ CCI_REG16(0x2638), 0x0090 },
-+	{ CCI_REG16(0x263a), 0x0000 },
-+	{ CCI_REG16(0x263c), 0x0000 },
-+	{ CCI_REG16(0x263e), 0xf618 },
-+	{ CCI_REG16(0x2640), 0x0000 },
-+	{ CCI_REG16(0x2642), 0x0000 },
-+	{ CCI_REG16(0x2644), 0x0060 },
-+	{ CCI_REG16(0x2646), 0x0078 },
-+	{ CCI_REG16(0x2648), 0x0060 },
-+	{ CCI_REG16(0x264a), 0x0078 },
-+	{ CCI_REG16(0x264c), 0x004f },
-+	{ CCI_REG16(0x264e), 0x0037 },
-+	{ CCI_REG16(0x2650), 0x0048 },
-+	{ CCI_REG16(0x2652), 0x0090 },
-+	{ CCI_REG16(0x2654), 0x0000 },
-+	{ CCI_REG16(0x2656), 0x0000 },
-+	{ CCI_REG16(0x2658), 0xf618 },
-+	{ CCI_REG16(0x265a), 0x0000 },
-+	{ CCI_REG16(0x265c), 0x0000 },
-+	{ CCI_REG16(0x265e), 0x0180 },
-+	{ CCI_REG16(0x2660), 0x0780 },
-+	{ CCI_REG16(0x2662), 0x0180 },
-+	{ CCI_REG16(0x2664), 0x0780 },
-+	{ CCI_REG16(0x2666), 0x04cf },
-+	{ CCI_REG16(0x2668), 0x0337 },
-+	{ CCI_REG16(0x266a), 0xf636 },
-+	{ CCI_REG16(0x266c), 0xf650 },
-+	{ CCI_REG16(0x266e), 0xf5c8 },
-+	{ CCI_REG16(0x2670), 0xf5dc },
-+	{ CCI_REG16(0x2672), 0xf5f0 },
-+	{ CCI_REG16(0x2674), 0xf604 },
-+	{ CCI_REG16(0x2676), 0x0100 },
-+	{ CCI_REG16(0x2678), 0xff8a },
-+	{ CCI_REG16(0x267a), 0xffff },
-+	{ CCI_REG16(0x267c), 0x0104 },
-+	{ CCI_REG16(0x267e), 0xff0a },
-+	{ CCI_REG16(0x2680), 0xffff },
-+	{ CCI_REG16(0x2682), 0x0108 },
-+	{ CCI_REG16(0x2684), 0xff02 },
-+	{ CCI_REG16(0x2686), 0xffff },
-+	{ CCI_REG16(0x2688), 0x010c },
-+	{ CCI_REG16(0x268a), 0xff82 },
-+	{ CCI_REG16(0x268c), 0xffff },
-+	{ CCI_REG16(0x268e), 0x0004 },
-+	{ CCI_REG16(0x2690), 0xf676 },
-+	{ CCI_REG16(0x2692), 0xe4e4 },
-+	{ CCI_REG16(0x2694), 0x4e4e },
-+	{ CCI_REG16(0x2ffe), 0xc114 },
-+	{ CCI_REG16(0x3224), 0xf222 },
-+	{ CCI_REG16(0x322a), 0xf23c },
-+	{ CCI_REG16(0x3230), 0xf03a },
-+	{ CCI_REG16(0x3238), 0xf09a },
-+	{ CCI_REG16(0x323a), 0xf012 },
-+	{ CCI_REG16(0x323e), 0xf3f6 },
-+	{ CCI_REG16(0x32a0), 0x0000 },
-+	{ CCI_REG16(0x32a2), 0x0000 },
-+	{ CCI_REG16(0x32a4), 0x0000 },
-+	{ CCI_REG16(0x32b0), 0x0000 },
-+	{ CCI_REG16(0x32c0), 0xf66a },
-+	{ CCI_REG16(0x32c2), 0xf66e },
-+	{ CCI_REG16(0x32c4), 0x0000 },
-+	{ CCI_REG16(0x32c6), 0xf66e },
-+	{ CCI_REG16(0x32c8), 0x0000 },
-+	{ CCI_REG16(0x32ca), 0xf68e },
-+	{ CCI_REG16(0x0a7e), 0x219c },
-+	{ CCI_REG16(0x3244), 0x8400 },
-+	{ CCI_REG16(0x3246), 0xe400 },
-+	{ CCI_REG16(0x3248), 0xc88e },
-+	{ CCI_REG16(0x324e), 0xfcd8 },
-+	{ CCI_REG16(0x3250), 0xa060 },
-+	{ CCI_REG16(0x325a), 0x7a37 },
-+	{ CCI_REG16(0x0734), 0x4b0b },
-+	{ CCI_REG16(0x0736), 0xd8b0 },
-+	{ CCI_REG16(0x0600), 0x1190 },
-+	{ CCI_REG16(0x0602), 0x0052 },
-+	{ CCI_REG16(0x0604), 0x1008 },
-+	{ CCI_REG16(0x0606), 0x0200 },
-+	{ CCI_REG16(0x0616), 0x0040 },
-+	{ CCI_REG16(0x0614), 0x0040 },
-+	{ CCI_REG16(0x0612), 0x0040 },
-+	{ CCI_REG16(0x0610), 0x0040 },
-+	{ CCI_REG16(0x06b2), 0x0500 },
-+	{ CCI_REG16(0x06b4), 0x3ff0 },
-+	{ CCI_REG16(0x0618), 0x0a80 },
-+	{ CCI_REG16(0x0668), 0x4303 },
-+	{ CCI_REG16(0x06ca), 0x02cc },
-+	{ CCI_REG16(0x066e), 0x0050 },
-+	{ CCI_REG16(0x0670), 0x0050 },
-+	{ CCI_REG16(0x113c), 0x0001 },
-+	{ CCI_REG16(0x11c4), 0x1080 },
-+	{ CCI_REG16(0x11c6), 0x0c34 },
-+	{ CCI_REG16(0x1104), 0x0160 },
-+	{ CCI_REG16(0x1106), 0x0138 },
-+	{ CCI_REG16(0x110a), 0x010e },
-+	{ CCI_REG16(0x110c), 0x021d },
-+	{ CCI_REG16(0x110e), 0xba2e },
-+	{ CCI_REG16(0x1110), 0x0056 },
-+	{ CCI_REG16(0x1112), 0x00ac },
-+	{ CCI_REG16(0x1114), 0x6907 },
-+	{ CCI_REG16(0x1122), 0x0011 },
-+	{ CCI_REG16(0x1124), 0x0022 },
-+	{ CCI_REG16(0x1126), 0x2e8c },
-+	{ CCI_REG16(0x1128), 0x0016 },
-+	{ CCI_REG16(0x112a), 0x002b },
-+	{ CCI_REG16(0x112c), 0x3483 },
-+	{ CCI_REG16(0x1130), 0x0200 },
-+	{ CCI_REG16(0x1132), 0x0200 },
-+	{ CCI_REG16(0x1102), 0x0028 },
-+	{ CCI_REG16(0x113e), 0x0200 },
-+	{ CCI_REG16(0x0d00), 0x4000 },
-+	{ CCI_REG16(0x0d02), 0x8004 },
-+	{ CCI_REG16(0x120a), 0x0a00 },
-+	{ CCI_REG16(0x0214), 0x0200 },
-+	{ CCI_REG16(0x0216), 0x0200 },
-+	{ CCI_REG16(0x0218), 0x0200 },
-+	{ CCI_REG16(0x021a), 0x0200 },
-+	{ CCI_REG16(0x1000), 0x0300 },
-+	{ CCI_REG16(0x1002), 0xc319 },
-+	{ CCI_REG16(0x105a), 0x0091 },
-+	{ CCI_REG16(0x105c), 0x0f08 },
-+	{ CCI_REG16(0x105e), 0x0000 },
-+	{ CCI_REG16(0x1060), 0x0008 },
-+	{ CCI_REG16(0x1062), 0x0000 },
-+	{ CCI_REG16(0x0202), 0x0100 },
-+	{ CCI_REG16(0x0b10), 0x400c },
-+	{ CCI_REG16(0x0212), 0x0000 },
-+	{ CCI_REG16(0x035e), 0x0701 },
-+	{ CCI_REG16(0x040a), 0x0000 },
-+	{ CCI_REG16(0x0420), 0x0003 },
-+	{ CCI_REG16(0x0424), 0x0c47 },
-+	{ CCI_REG16(0x0418), 0x1010 },
-+	{ CCI_REG16(0x0740), 0x004f },
-+	{ CCI_REG16(0x0354), 0x1000 },
-+	{ CCI_REG16(0x035c), 0x0303 },
-+	{ CCI_REG16(0x050e), 0x0000 },
-+	{ CCI_REG16(0x0510), 0x0058 },
-+	{ CCI_REG16(0x0512), 0x0058 },
-+	{ CCI_REG16(0x0514), 0x0050 },
-+	{ CCI_REG16(0x0516), 0x0050 },
-+	{ CCI_REG16(0x0260), 0x0003 },
-+	{ CCI_REG16(0x0262), 0x0700 },
-+	{ CCI_REG16(0x0266), 0x0007 },
-+	{ CCI_REG16(0x0250), 0x0000 },
-+	{ CCI_REG16(0x0258), 0x0002 },
-+	{ CCI_REG16(0x025c), 0x0002 },
-+	{ CCI_REG16(0x025a), 0x03e8 },
-+	{ CCI_REG16(0x0256), 0x0100 },
-+	{ CCI_REG16(0x0254), 0x0001 },
-+	{ CCI_REG16(0x0440), 0x000c },
-+	{ CCI_REG16(0x0908), 0x0003 },
-+	{ CCI_REG16(0x0708), 0x2f00 },
-+	{ CCI_REG16(0x027e), 0x0100 },
++struct mtk_vcp_h264_sps {
++	struct v4l2_rect crop;
++	u32 width;
++	u32 height;
++	u8 primaries;
++	u8 transfer;
++	u8 matrix;
++	bool full_range;
 +};
 +
-+static const struct cci_reg_sequence hi1336_4160x3120_regs[] = {
-+	{ CCI_REG16(0x3250), 0xa060 },
-+	{ CCI_REG16(0x0730), 0x770f },
-+	{ CCI_REG16(0x0732), 0xe0b0 },
-+	{ CCI_REG16(0x1118), 0x0006 },
-+	{ CCI_REG16(0x1200), 0x011f },
-+	{ CCI_REG16(0x1204), 0x1c01 },
-+	{ CCI_REG16(0x1240), 0x0100 },
-+	{ CCI_REG16(0x0b20), 0x8100 },
-+	{ CCI_REG16(0x0f00), 0x0000 },
-+	{ CCI_REG16(0x1002), 0xc319 },
-+	{ CCI_REG16(0x1004), 0x2bab },
-+	{ CCI_REG16(0x103e), 0x0000 },
-+	{ CCI_REG16(0x1020), 0xc10b },
-+	{ CCI_REG16(0x1022), 0x0a31 },
-+	{ CCI_REG16(0x1024), 0x030b },
-+	{ CCI_REG16(0x1026), 0x0d0f },
-+	{ CCI_REG16(0x1028), 0x1a0e },
-+	{ CCI_REG16(0x102a), 0x1311 },
-+	{ CCI_REG16(0x102c), 0x2400 },
-+	{ CCI_REG16(0x1010), 0x07d0 },
-+	{ CCI_REG16(0x1012), 0x018c },
-+	{ CCI_REG16(0x1014), 0x0072 },
-+	{ CCI_REG16(0x1016), 0x0072 },
-+	{ CCI_REG16(0x1018), 0x0040 },
-+	{ CCI_REG16(0x101a), 0x0072 },
-+	{ CCI_REG16(0x1038), 0x4100 },
-+	{ CCI_REG16(0x1042), 0x1108 },
-+	{ CCI_REG16(0x1048), 0x0080 },
-+	{ CCI_REG16(0x1044), 0x0100 },
-+	{ CCI_REG16(0x1046), 0x0004 },
-+	{ CCI_REG16(0x104c), 0x0000 },
-+	{ CCI_REG16(0x0404), 0x0008 },
-+	{ CCI_REG16(0x0406), 0x1087 },
-+	{ CCI_REG16(0x0220), 0x0008 },
-+	{ CCI_REG16(0x022a), 0x0017 },
-+	{ CCI_REG16(0x0222), 0x0c80 },
-+	{ CCI_REG16(0x022c), 0x0c89 },
-+	{ CCI_REG16(0x0224), 0x002e },
-+	{ CCI_REG16(0x022e), 0x0c61 },
-+	{ CCI_REG16(0x0f04), 0x0020 },
-+	{ CCI_REG16(0x0f06), 0x0000 },
-+	{ CCI_REG16(0x023a), 0x1111 },
-+	{ CCI_REG16(0x0234), 0x1111 },
-+	{ CCI_REG16(0x0238), 0x1111 },
-+	{ CCI_REG16(0x0246), 0x0020 },
-+	{ CCI_REG16(0x020a), 0x0cfe },
-+	{ CCI_REG16(0x021c), 0x0008 },
-+	{ CCI_REG16(0x0206), 0x05dd },
-+	{ CCI_REG16(0x020e), 0x0d02 },
-+	{ CCI_REG16(0x0b12), 0x1040 },
-+	{ CCI_REG16(0x0b14), 0x0c30 },
-+	{ CCI_REG16(0x0204), 0x0000 },
-+	{ CCI_REG16(0x0250), 0x0100 },
-+	{ CCI_REG16(0x0258), 0x0001 },
-+	{ CCI_REG16(0x025c), 0x0c5a },
-+	{ CCI_REG16(0x025a), 0x0000 },
-+	{ CCI_REG16(0x0256), 0x0000 },
-+	{ CCI_REG16(0x0254), 0x0010 },
-+	{ CCI_REG16(0x041c), 0x0048 },
-+	{ CCI_REG16(0x041e), 0x1047 },
-+	{ CCI_REG16(0x0b04), 0x037e },
++struct mtk_vcp_h264 {
++	struct mtk_vcp_h264_sps sps[32];
++	u8 pps[256]; /* SPS ID plus one, or zero when unavailable. */
 +};
 +
-+#endif
-diff --git a/drivers/media/i2c/hi1336.c b/drivers/media/i2c/hi1336.c
++struct mtk_vcp_h264_rbsp {
++	const u8 *next;
++	const u8 *end;
++	u8 byte;
++	u8 remaining;
++	u8 zeros;
++	bool invalid;
++};
++
++static u32 mtk_vcp_h264_bits(struct mtk_vcp_h264_rbsp *rbsp, unsigned int count)
++{
++	u32 value = 0;
++
++	while (count-- && !rbsp->invalid) {
++		if (!rbsp->remaining) {
++			if (rbsp->next != rbsp->end && rbsp->zeros == 2 && *rbsp->next == 3) {
++				rbsp->next++;
++				rbsp->zeros = 0;
++			}
++			if (rbsp->next == rbsp->end) {
++				rbsp->invalid = true;
++				break;
++			}
++			rbsp->byte = *rbsp->next++;
++			rbsp->remaining = 8;
++			rbsp->zeros = rbsp->byte ? 0 : rbsp->zeros + 1;
++		}
++		value = (value << 1) | ((rbsp->byte >> --rbsp->remaining) & 1);
++	}
++	return value;
++}
++
++static u32 mtk_vcp_h264_ue(struct mtk_vcp_h264_rbsp *rbsp)
++{
++	unsigned int zeros = 0;
++
++	while (!mtk_vcp_h264_bits(rbsp, 1)) {
++		if (rbsp->invalid || zeros == 31) {
++			rbsp->invalid = true;
++			return U32_MAX;
++		}
++		zeros++;
++	}
++	return BIT(zeros) - 1 + mtk_vcp_h264_bits(rbsp, zeros);
++}
++
++static bool mtk_vcp_h264_high_profile(u32 profile)
++{
++	switch (profile) {
++	case 44:
++	case 83:
++	case 86:
++	case 100:
++	case 110:
++	case 118:
++	case 122:
++	case 128:
++	case 134:
++	case 135:
++	case 138:
++	case 139:
++	case 244:
++		return true;
++	default:
++		return false;
++	}
++}
++
++static void mtk_vcp_h264_scaling_list(struct mtk_vcp_h264_rbsp *rbsp, unsigned int size)
++{
++	int last = 8, next = 8;
++
++	while (size-- && next && !rbsp->invalid) {
++		u32 code = mtk_vcp_h264_ue(rbsp);
++		int delta;
++
++		if (code > 256) {
++			rbsp->invalid = true;
++			return;
++		}
++		delta = code & 1 ? (int)(code + 1) / 2 : -(int)(code / 2);
++		next = (last + delta + 256) & 255;
++		if (next)
++			last = next;
++	}
++}
++
++static bool mtk_vcp_h264_crop(struct mtk_vcp_h264_rbsp *rbsp, struct mtk_vcp_h264_sps *sps,
++			      u32 chroma, u32 rows_per_map_unit)
++{
++	u32 unit_x = chroma == 1 || chroma == 2 ? 2 : 1;
++	u32 unit_y = rows_per_map_unit * (chroma == 1 ? 2 : 1);
++	u32 left, right, top, bottom;
++
++	sps->crop.width = sps->width;
++	sps->crop.height = sps->height;
++	if (!mtk_vcp_h264_bits(rbsp, 1))
++		return !rbsp->invalid;
++
++	left = mtk_vcp_h264_ue(rbsp);
++	right = mtk_vcp_h264_ue(rbsp);
++	top = mtk_vcp_h264_ue(rbsp);
++	bottom = mtk_vcp_h264_ue(rbsp);
++	if (rbsp->invalid || left >= sps->width / unit_x ||
++	    right >= sps->width / unit_x - left || top >= sps->height / unit_y ||
++	    bottom >= sps->height / unit_y - top)
++		return false;
++
++	sps->crop.left = left * unit_x;
++	sps->crop.top = top * unit_y;
++	sps->crop.width -= (left + right) * unit_x;
++	sps->crop.height -= (top + bottom) * unit_y;
++	return true;
++}
++
++static void mtk_vcp_h264_vui(struct mtk_vcp_h264_rbsp *rbsp, struct mtk_vcp_h264_sps *sps)
++{
++	if (!mtk_vcp_h264_bits(rbsp, 1))
++		return;
++
++	/* Skip the aspect ratio and overscan fields before the colour description. */
++	if (mtk_vcp_h264_bits(rbsp, 1) && mtk_vcp_h264_bits(rbsp, 8) == 255)
++		mtk_vcp_h264_bits(rbsp, 32);
++	if (mtk_vcp_h264_bits(rbsp, 1))
++		mtk_vcp_h264_bits(rbsp, 1);
++	if (!mtk_vcp_h264_bits(rbsp, 1))
++		return;
++
++	mtk_vcp_h264_bits(rbsp, 3);
++	sps->full_range = mtk_vcp_h264_bits(rbsp, 1);
++	if (mtk_vcp_h264_bits(rbsp, 1)) {
++		sps->primaries = mtk_vcp_h264_bits(rbsp, 8);
++		sps->transfer = mtk_vcp_h264_bits(rbsp, 8);
++		sps->matrix = mtk_vcp_h264_bits(rbsp, 8);
++	}
++}
++
++static const struct mtk_vcp_h264_sps *
++mtk_vcp_h264_parse_sps(struct mtk_vcp_h264 *h264, const u8 *start, const u8 *end)
++{
++	struct mtk_vcp_h264_rbsp rbsp = { .next = start, .end = end };
++	struct mtk_vcp_h264_sps sps = {};
++	u32 chroma = 1, separate_colour_plane = 0;
++	u32 profile, id, poc, columns, rows, rows_per_map_unit;
++	unsigned int i;
++
++	profile = mtk_vcp_h264_bits(&rbsp, 8);
++	mtk_vcp_h264_bits(&rbsp, 16); /* Constraints and level. */
++	id = mtk_vcp_h264_ue(&rbsp);
++	if (rbsp.invalid || id >= ARRAY_SIZE(h264->sps))
++		return NULL;
++	h264->sps[id].width = 0;
++
++	if (mtk_vcp_h264_high_profile(profile)) {
++		chroma = mtk_vcp_h264_ue(&rbsp);
++		if (chroma > 3)
++			return NULL;
++		if (chroma == 3)
++			separate_colour_plane = mtk_vcp_h264_bits(&rbsp, 1);
++		mtk_vcp_h264_ue(&rbsp); /* Luma bit depth. */
++		mtk_vcp_h264_ue(&rbsp); /* Chroma bit depth. */
++		mtk_vcp_h264_bits(&rbsp, 1); /* Transform bypass. */
++		if (mtk_vcp_h264_bits(&rbsp, 1)) {
++			for (i = 0; i < (chroma == 3 ? 12 : 8); i++)
++				if (mtk_vcp_h264_bits(&rbsp, 1))
++					mtk_vcp_h264_scaling_list(&rbsp, i < 6 ? 16 : 64);
++		}
++	}
++
++	mtk_vcp_h264_ue(&rbsp); /* Frame number size. */
++	poc = mtk_vcp_h264_ue(&rbsp);
++	if (poc == 0) {
++		mtk_vcp_h264_ue(&rbsp);
++	} else if (poc == 1) {
++		u32 cycle;
++
++		mtk_vcp_h264_bits(&rbsp, 1);
++		mtk_vcp_h264_ue(&rbsp);
++		mtk_vcp_h264_ue(&rbsp);
++		cycle = mtk_vcp_h264_ue(&rbsp);
++		if (cycle > 255)
++			return NULL;
++		for (i = 0; i < cycle; i++)
++			mtk_vcp_h264_ue(&rbsp);
++	} else if (poc != 2) {
++		return NULL;
++	}
++
++	mtk_vcp_h264_ue(&rbsp); /* Reference count. */
++	mtk_vcp_h264_bits(&rbsp, 1); /* Gaps in frame number. */
++	columns = mtk_vcp_h264_ue(&rbsp);
++	rows = mtk_vcp_h264_ue(&rbsp);
++	rows_per_map_unit = mtk_vcp_h264_bits(&rbsp, 1) ? 1 : 2;
++	if (rows_per_map_unit == 2)
++		mtk_vcp_h264_bits(&rbsp, 1); /* MBAFF. */
++	mtk_vcp_h264_bits(&rbsp, 1); /* Direct 8x8 inference. */
++	if (columns >= U16_MAX / 16 || rows >= U16_MAX / (16 * rows_per_map_unit))
++		return NULL;
++
++	sps.width = 16 * (columns + 1);
++	sps.height = 16 * rows_per_map_unit * (rows + 1);
++	if (!mtk_vcp_h264_crop(&rbsp, &sps, separate_colour_plane ? 0 : chroma, rows_per_map_unit))
++		return NULL;
++	mtk_vcp_h264_vui(&rbsp, &sps);
++	if (rbsp.invalid)
++		return NULL;
++
++	h264->sps[id] = sps;
++	return &h264->sps[id];
++}
++
++static const struct mtk_vcp_h264_sps *
++mtk_vcp_h264_parameter_set(struct mtk_vcp_h264 *h264, const u8 *nal, const u8 *end)
++{
++	struct mtk_vcp_h264_rbsp rbsp = { .next = nal + 1, .end = end };
++	u32 pps, sps;
++
++	switch (*nal & 0x1f) {
++	case 7:
++		return mtk_vcp_h264_parse_sps(h264, nal + 1, end);
++	case 8:
++		pps = mtk_vcp_h264_ue(&rbsp);
++		sps = mtk_vcp_h264_ue(&rbsp);
++		if (pps >= ARRAY_SIZE(h264->pps))
++			return NULL;
++		if (rbsp.invalid || sps >= ARRAY_SIZE(h264->sps)) {
++			h264->pps[pps] = 0;
++			return NULL;
++		}
++		h264->pps[pps] = sps + 1;
++		return h264->sps[sps].width ? &h264->sps[sps] : NULL;
++	default:
++		return NULL;
++	}
++}
++
++static const struct mtk_vcp_h264_sps *
++mtk_vcp_h264_slice_sps(struct mtk_vcp_h264 *h264, const u8 *start, const u8 *end)
++{
++	struct mtk_vcp_h264_rbsp rbsp = { .next = start, .end = end };
++	u32 pps, sps;
++
++	mtk_vcp_h264_ue(&rbsp); /* First macroblock. */
++	mtk_vcp_h264_ue(&rbsp); /* Slice type. */
++	pps = mtk_vcp_h264_ue(&rbsp);
++	if (rbsp.invalid || pps >= ARRAY_SIZE(h264->pps) || !h264->pps[pps])
++		return NULL;
++
++	sps = h264->pps[pps] - 1;
++	return h264->sps[sps].width ? &h264->sps[sps] : NULL;
++}
++
++#endif /* MTK_VCP_VDEC_H264_H */
+diff --git a/drivers/media/platform/mediatek/mtk-vcp-vdec.c b/drivers/media/platform/mediatek/mtk-vcp-vdec.c
 new file mode 100644
-index 000000000000..79486249246b
+index 000000000000..5bd5b33cac9d
 --- /dev/null
-+++ b/drivers/media/i2c/hi1336.c
-@@ -0,0 +1,470 @@
++++ b/drivers/media/platform/mediatek/mtk-vcp-vdec.c
+@@ -0,0 +1,1649 @@
 +// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * SK Hynix HI1336 MIPI CSI-2 camera sensor
-+ */
 +
-+#include <linux/clk.h>
-+#include <linux/delay.h>
-+#include <linux/gpio/consumer.h>
-+#include <linux/i2c.h>
++#include <linux/kfifo.h>
++#include <linux/list.h>
 +#include <linux/module.h>
-+#include <linux/pm_runtime.h>
-+#include <linux/regulator/consumer.h>
-+
-+#include <media/v4l2-async.h>
-+#include <media/v4l2-cci.h>
++#include <linux/platform_device.h>
++#include <linux/pm.h>
++#include <linux/sizes.h>
++#include <linux/soc/mediatek/mtk-vcp.h>
 +#include <media/v4l2-ctrls.h>
-+#include <media/v4l2-fwnode.h>
-+#include <media/v4l2-subdev.h>
++#include <media/v4l2-device.h>
++#include <media/v4l2-event.h>
++#include <media/v4l2-ioctl.h>
++#include <media/v4l2-mem2mem.h>
++#include <media/videobuf2-dma-contig.h>
 +
-+#include "hi1336-regs.h"
++#include "mtk-vcp-vdec-h264.h"
 +
-+#define HI1336_REG_CHIP_ID_H		CCI_REG8(0x0716)
-+#define HI1336_REG_CHIP_ID_L		CCI_REG8(0x0717)
-+#define HI1336_CHIP_ID			0x1336
-+#define HI1336_REG_STREAM		CCI_REG16(0x0b00)
-+#define HI1336_STREAM_ON		0x0100
-+#define HI1336_REG_FRAME_LENGTH	CCI_REG16(0x020e)
-+#define HI1336_REG_EXPOSURE		CCI_REG16(0x020a)
-+#define HI1336_REG_ANALOGUE_GAIN	CCI_REG8(0x0213)
++#define VDEC_MIN_DIMENSION	64
++#define VDEC_MAX_DIMENSION	4096
++#define VDEC_MAX_BUFFERS	MTK_VCP_VDEC_MAX_BUFFERS
++#define VDEC_MAX_INFLIGHT	4
++#define VDEC_HEADER_TOKEN	U64_MAX
++#define VDEC_H264_PARAMETER_SET	BIT(0)
++#define VDEC_H264_END_STREAM	BIT(1)
++#define VP9_FRAME_MARKER	0x80
++#define VP9_PROFILE_MASK	GENMASK(5, 4)
++#define VP9_SHOW_EXISTING	BIT(3)
++#define VP9_INTER_FRAME		BIT(2)
++#define VP9_SUPERFRAME_MARKER	0xc0
 +
-+#define HI1336_XCLK_RATE		24000000
-+#define HI1336_PIXEL_RATE		600000000
-+#define HI1336_LINK_FREQ		714000000
-+#define HI1336_WIDTH			4160
-+#define HI1336_HEIGHT			3120
-+#define HI1336_LINE_LENGTH		6004
-+#define HI1336_FRAME_LENGTH		3330
-+#define HI1336_EXPOSURE_MIN		4
-+#define HI1336_EXPOSURE_MARGIN		4
-+#define HI1336_CODE			MEDIA_BUS_FMT_SGBRG10_1X10
-+
-+static const char *const hi1336_supply_names[] = {
-+	"vddio",
-+	"vdda",
-+	"vddd",
++static const u32 mtk_vcp_video_codecs[] = {
++	V4L2_PIX_FMT_H264,
++	V4L2_PIX_FMT_VP9,
 +};
 +
-+static const s64 hi1336_link_freqs[] = { HI1336_LINK_FREQ };
++struct mtk_vcp_video {
++	struct video_device video;
++	struct v4l2_device v4l2;
++	struct v4l2_m2m_dev *m2m;
++	struct device *vcp;
++	struct device *core;
++	struct workqueue_struct *workqueue;
++	struct mutex lock;	/* video device and queue lock, also protects contexts */
++	struct list_head contexts;
++	struct mtk_vcp_video_ctx *active;
++	bool disconnected;
++};
 +
-+struct hi1336 {
-+	struct device *dev;
-+	struct clk *xclk;
-+	struct gpio_desc *reset;
-+	struct regulator_bulk_data supplies[ARRAY_SIZE(hi1336_supply_names)];
-+	struct regmap *regmap;
-+	struct v4l2_subdev sd;
-+	struct media_pad pad;
++struct mtk_vcp_capture {
++	struct vb2_v4l2_buffer *queued;
++	unsigned int displays;
++	bool held;
++};
++
++struct mtk_vcp_display {
++	u64 timestamp;
++	u32 index;
++};
++
++enum mtk_vcp_video_change {
++	VDEC_CHANGE_NONE,
++	VDEC_CHANGE_DRAIN,
++	VDEC_CHANGE_WAIT,
++};
++
++struct mtk_vcp_video_ctx {
++	struct mtk_vcp_video *dev;
++	struct list_head node;
++	struct v4l2_fh fh;
 +	struct v4l2_ctrl_handler ctrls;
-+	struct v4l2_ctrl *exposure;
++	struct v4l2_m2m_ctx *m2m;
++	struct mtk_vcp_vdec_session *session;
++	struct mutex lock; /* Firmware transactions and buffer ownership. */
++	struct work_struct decode;
++	struct work_struct messages;
++	struct v4l2_pix_format_mplane coded;
++	struct mtk_vcp_vdec_picture picture;
++	struct mtk_vcp_vdec_picture next_picture;
++	struct mtk_vcp_h264 h264;
++	struct vb2_v4l2_buffer *source[VDEC_MAX_BUFFERS];
++	u32 source_errors;
++	struct mtk_vcp_capture capture[VDEC_MAX_BUFFERS];
++	DECLARE_KFIFO(displays, struct mtk_vcp_display, 2 * VDEC_MAX_BUFFERS);
++	struct vb2_v4l2_buffer *retry;
++	struct vb2_v4l2_buffer *submitting;
++	struct vb2_v4l2_buffer *drain_after;
++	unsigned int inflight;
++	unsigned int pending_pictures;
++	unsigned int offered;
++	unsigned int available;
++	unsigned int sequence;
++	enum mtk_vcp_video_change change;
++	bool submitting_released;
++	bool capture_streaming;
++	bool capture_configured;
++	bool display_blocked;
++	bool need_capture;
++	bool wait_keyframe;
++	bool draining;
++	bool end_of_stream;
++	bool end_needs_buffer;
++	bool firmware_eos;
++	bool discard;
++	bool failed;
++	bool closing;
 +};
 +
-+static struct hi1336 *to_hi1336(struct v4l2_subdev *sd)
++static struct mtk_vcp_video_ctx *mtk_vcp_video_ctx(struct file *file)
 +{
-+	return container_of(sd, struct hi1336, sd);
++	return container_of(file_to_v4l2_fh(file), struct mtk_vcp_video_ctx, fh);
 +}
 +
-+static int hi1336_power_on(struct device *dev)
++static void mtk_vcp_video_fail(struct mtk_vcp_video_ctx *ctx, int ret)
 +{
-+	struct hi1336 *sensor = to_hi1336(dev_get_drvdata(dev));
-+	int i, ret;
++	if (ctx->failed)
++		return;
++	ctx->failed = true;
++	dev_err(ctx->dev->vcp, "VDEC stream failed: %d\n", ret);
++	vb2_queue_error(v4l2_m2m_get_src_vq(ctx->m2m));
++	vb2_queue_error(v4l2_m2m_get_dst_vq(ctx->m2m));
++}
 +
-+	gpiod_set_value_cansleep(sensor->reset, 1);
-+	fsleep(1000);
++static void mtk_vcp_video_src_done(struct mtk_vcp_video_ctx *ctx, u32 index)
++{
++	struct vb2_v4l2_buffer *buf = ctx->source[index];
++	bool error = ctx->discard || (ctx->source_errors & BIT(index));
 +
-+	for (i = 0; i < ARRAY_SIZE(sensor->supplies); i++) {
-+		ret = regulator_enable(sensor->supplies[i].consumer);
-+		if (ret)
-+			goto disable_supplies;
-+		fsleep(1000);
++	if (!buf)
++		return;
++	ctx->source[index] = NULL;
++	ctx->source_errors &= ~BIT(index);
++	ctx->inflight--;
++	v4l2_m2m_buf_done(buf, error ? VB2_BUF_STATE_ERROR : VB2_BUF_STATE_DONE);
++}
++
++static void mtk_vcp_video_last(struct mtk_vcp_video_ctx *ctx, struct vb2_v4l2_buffer *buf)
++{
++	static const struct v4l2_event eos = { .type = V4L2_EVENT_EOS };
++
++	vb2_set_plane_payload(&buf->vb2_buf, 0, 0);
++	buf->sequence = ctx->sequence;
++	buf->field = V4L2_FIELD_NONE;
++	ctx->end_needs_buffer = false;
++	v4l2_m2m_last_buffer_done(ctx->m2m, buf);
++	if (ctx->end_of_stream)
++		v4l2_event_queue_fh(&ctx->fh, &eos);
++}
++
++static void mtk_vcp_video_queue_last(struct mtk_vcp_video_ctx *ctx)
++{
++	struct vb2_v4l2_buffer *buf;
++
++	ctx->end_needs_buffer = true;
++	if (!kfifo_is_empty(&ctx->displays))
++		return;
++	buf = v4l2_m2m_dst_buf_remove(ctx->m2m);
++	if (buf)
++		mtk_vcp_video_last(ctx, buf);
++}
++
++static void mtk_vcp_video_display(struct mtk_vcp_video_ctx *ctx)
++{
++	struct mtk_vcp_display display;
++
++	while (kfifo_peek(&ctx->displays, &display)) {
++		struct mtk_vcp_capture *slot = &ctx->capture[display.index];
++		struct vb2_v4l2_buffer *buf = slot->queued;
++
++		/* A reference can be displayed again before userspace requeues it. */
++		if (!buf)
++			break;
++		kfifo_skip(&ctx->displays);
++		slot->displays--;
++		slot->queued = NULL;
++		buf->sequence = ctx->sequence++;
++		buf->field = V4L2_FIELD_NONE;
++		buf->vb2_buf.timestamp = display.timestamp;
++		buf->flags &= ~V4L2_BUF_FLAG_LAST;
++		vb2_set_plane_payload(&buf->vb2_buf, 0, ctx->picture.size);
++		v4l2_m2m_buf_done(buf, VB2_BUF_STATE_DONE);
++	}
++	WRITE_ONCE(ctx->display_blocked, kfifo_len(&ctx->displays) >= VDEC_MAX_BUFFERS);
++}
++
++static void mtk_vcp_video_buffers(void *data, enum mtk_vcp_vdec_event_type type,
++				  u64 token, u64 timestamp, u32 flags)
++{
++	struct mtk_vcp_video_ctx *ctx = data;
++	struct mtk_vcp_capture *slot;
++	struct vb2_v4l2_buffer *buf;
++	struct mtk_vcp_display display;
++	u32 index;
++
++	if (!token || token == VDEC_HEADER_TOKEN)
++		return;
++	if (token > VDEC_MAX_BUFFERS) {
++		mtk_vcp_video_fail(ctx, -EPROTO);
++		return;
++	}
++	index = token - 1;
++
++	if (type == MTK_VCP_VDEC_STREAM_FREE) {
++		if (ctx->submitting && ctx->submitting->vb2_buf.index == index)
++			ctx->submitting_released = true;
++		else
++			mtk_vcp_video_src_done(ctx, index);
++		return;
 +	}
 +
-+	ret = clk_prepare_enable(sensor->xclk);
-+	if (ret)
-+		goto disable_supplies;
-+
-+	fsleep(1000);
-+	gpiod_set_value_cansleep(sensor->reset, 0);
-+	fsleep(3000);
-+
-+	return 0;
-+
-+disable_supplies:
-+	while (i--)
-+		regulator_disable(sensor->supplies[i].consumer);
-+	return ret;
-+}
-+
-+static int hi1336_power_off(struct device *dev)
-+{
-+	struct hi1336 *sensor = to_hi1336(dev_get_drvdata(dev));
-+
-+	gpiod_set_value_cansleep(sensor->reset, 1);
-+	clk_disable_unprepare(sensor->xclk);
-+	return regulator_bulk_disable(ARRAY_SIZE(sensor->supplies), sensor->supplies);
-+}
-+
-+static int hi1336_identify(struct hi1336 *sensor)
-+{
-+	u64 high, low;
-+	int ret = 0;
-+	u16 id;
-+
-+	cci_read(sensor->regmap, HI1336_REG_CHIP_ID_H, &high, &ret);
-+	cci_read(sensor->regmap, HI1336_REG_CHIP_ID_L, &low, &ret);
-+	if (ret)
-+		return ret;
-+
-+	id = high << 8 | low;
-+	if (id != HI1336_CHIP_ID)
-+		return dev_err_probe(sensor->dev, -ENODEV, "unexpected chip ID %#04x\n", id);
-+
-+	dev_dbg(sensor->dev, "detected sensor %#04x\n", id);
-+	return 0;
-+}
-+
-+static int hi1336_set_ctrl(struct v4l2_ctrl *ctrl)
-+{
-+	struct hi1336 *sensor = container_of(ctrl->handler, struct hi1336, ctrls);
-+	u32 frame_length = HI1336_HEIGHT + ctrl->val;
-+	int ret = 0;
-+
-+	if (ctrl->id == V4L2_CID_VBLANK)
-+		__v4l2_ctrl_modify_range(sensor->exposure, HI1336_EXPOSURE_MIN,
-+					 frame_length - HI1336_EXPOSURE_MARGIN,
-+					 1, sensor->exposure->default_value);
-+
-+	if (pm_runtime_get_if_in_use(sensor->dev) <= 0)
-+		return 0;
-+
-+	switch (ctrl->id) {
-+	case V4L2_CID_VBLANK:
-+		ret = cci_write(sensor->regmap, HI1336_REG_FRAME_LENGTH, frame_length, NULL);
-+		break;
-+	case V4L2_CID_EXPOSURE:
-+		ret = cci_write(sensor->regmap, HI1336_REG_EXPOSURE, ctrl->val, NULL);
-+		break;
-+	case V4L2_CID_ANALOGUE_GAIN:
-+		ret = cci_write(sensor->regmap, HI1336_REG_ANALOGUE_GAIN, ctrl->val, NULL);
-+		break;
++	slot = &ctx->capture[index];
++	buf = slot->queued;
++	if (!slot->held)
++		return;
++	if (type == MTK_VCP_VDEC_FRAME_FREE) {
++		if (flags && !ctx->discard && !ctx->end_of_stream &&
++		    ctx->change == VDEC_CHANGE_NONE) {
++			ctx->firmware_eos = true;
++			ctx->draining = true;
++			ctx->drain_after = NULL;
++		}
++		slot->held = false;
++		ctx->offered--;
++		ctx->available = min(ctx->available, ctx->offered);
++		if (buf && !slot->displays) {
++			slot->queued = NULL;
++			v4l2_m2m_buf_queue(ctx->m2m, buf);
++			if (ctx->end_needs_buffer && !ctx->discard)
++				mtk_vcp_video_queue_last(ctx);
++		}
++		return;
 +	}
++	/* A display-ring entry with this flag has no picture payload. */
++	if (ctx->discard || flags)
++		return;
 +
-+	pm_runtime_put(sensor->dev);
-+	return ret;
++	display = (struct mtk_vcp_display) { .index = index, .timestamp = timestamp };
++	if (!kfifo_put(&ctx->displays, display)) {
++		mtk_vcp_video_fail(ctx, -EOVERFLOW);
++		return;
++	}
++	slot->displays++;
++	mtk_vcp_video_display(ctx);
 +}
 +
-+static const struct v4l2_ctrl_ops hi1336_ctrl_ops = {
-+	.s_ctrl = hi1336_set_ctrl,
++static void mtk_vcp_video_wake(void *data)
++{
++	struct mtk_vcp_video_ctx *ctx = data;
++
++	queue_work(ctx->dev->workqueue, &ctx->messages);
++}
++
++static void mtk_vcp_video_picture_done(void *data)
++{
++	struct mtk_vcp_video_ctx *ctx = data;
++
++	if (ctx->pending_pictures)
++		ctx->pending_pictures--;
++}
++
++static struct dma_buf *mtk_vcp_video_pin_buffer(void *data, bool capture, u32 index)
++{
++	struct mtk_vcp_video_ctx *ctx = data;
++	struct vb2_queue *queue = capture ? v4l2_m2m_get_dst_vq(ctx->m2m) :
++					    v4l2_m2m_get_src_vq(ctx->m2m);
++	struct vb2_buffer *buf = vb2_get_buffer(queue, index);
++
++	if (!buf)
++		return ERR_PTR(-EINVAL);
++
++	return queue->mem_ops->get_dmabuf(buf, buf->planes[0].mem_priv, O_RDWR);
++}
++
++static const struct mtk_vcp_vdec_ops mtk_vcp_video_fw_ops = {
++	.wake = mtk_vcp_video_wake,
++	.picture_done = mtk_vcp_video_picture_done,
++	.pin_buffer = mtk_vcp_video_pin_buffer,
++	.buffer = mtk_vcp_video_buffers,
 +};
 +
-+static int hi1336_init_controls(struct hi1336 *sensor)
++static void mtk_vcp_video_messages(struct work_struct *work)
 +{
-+	unsigned int hblank = HI1336_LINE_LENGTH - HI1336_WIDTH;
-+	unsigned int vblank = HI1336_FRAME_LENGTH - HI1336_HEIGHT;
-+	struct v4l2_fwnode_device_properties props;
-+	struct v4l2_ctrl_handler *ctrls = &sensor->ctrls;
-+	struct v4l2_ctrl *link_freq, *hblank_ctrl;
++	struct mtk_vcp_video_ctx *ctx = container_of(work, struct mtk_vcp_video_ctx, messages);
++	bool schedule = false;
 +	int ret;
 +
-+	v4l2_ctrl_handler_init(ctrls, 8);
-+	link_freq = v4l2_ctrl_new_int_menu(ctrls, NULL, V4L2_CID_LINK_FREQ,
-+					   0, 0, hi1336_link_freqs);
-+	if (link_freq)
-+		link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
++	mutex_lock(&ctx->lock);
++	if (ctx->session && !ctx->failed && !ctx->closing) {
++		ret = mtk_vcp_vdec_process(ctx->session);
++		if (ret)
++			mtk_vcp_video_fail(ctx, ret);
++		else
++			schedule = true;
++	}
++	mutex_unlock(&ctx->lock);
++	if (schedule)
++		v4l2_m2m_try_schedule(ctx->m2m);
++}
 +
-+	v4l2_ctrl_new_std(ctrls, NULL, V4L2_CID_PIXEL_RATE, HI1336_PIXEL_RATE,
-+			  HI1336_PIXEL_RATE, 1, HI1336_PIXEL_RATE);
-+	hblank_ctrl = v4l2_ctrl_new_std(ctrls, NULL, V4L2_CID_HBLANK, hblank,
-+					hblank, 1, hblank);
-+	if (hblank_ctrl)
-+		hblank_ctrl->flags |= V4L2_CTRL_FLAG_READ_ONLY;
-+	v4l2_ctrl_new_std(ctrls, &hi1336_ctrl_ops, V4L2_CID_VBLANK, vblank,
-+			  U16_MAX - HI1336_HEIGHT, 1, vblank);
-+	sensor->exposure = v4l2_ctrl_new_std(ctrls, &hi1336_ctrl_ops,
-+					     V4L2_CID_EXPOSURE, HI1336_EXPOSURE_MIN,
-+					     HI1336_FRAME_LENGTH - HI1336_EXPOSURE_MARGIN,
-+					     1, 0x100);
-+	v4l2_ctrl_new_std(ctrls, &hi1336_ctrl_ops, V4L2_CID_ANALOGUE_GAIN,
-+			  0, 240, 1, 0);
-+	if (ctrls->error)
-+		return ctrls->error;
++static size_t mtk_vcp_video_header(struct mtk_vcp_h264 *h264, const u8 *data,
++				   size_t size, u32 *flags, const struct mtk_vcp_h264_sps **sps)
++{
++	const u8 *nal = NULL, *slice = NULL;
++	size_t header = size;
++	size_t i;
 +
-+	ret = v4l2_fwnode_device_parse(sensor->dev, &props);
-+	if (ret)
-+		return ret;
++	/* Give the firmware the Annex B headers without submitting a slice. */
++	*flags = 0;
++	*sps = NULL;
++	for (i = 0; i + 3 < size; i++) {
++		unsigned int prefix, type;
 +
-+	ret = v4l2_ctrl_new_fwnode_properties(ctrls, &hi1336_ctrl_ops, &props);
-+	if (ret)
-+		return ret;
++		if (data[i] || data[i + 1])
++			continue;
++		if (data[i + 2] == 1)
++			prefix = 3;
++		else if (i + 4 < size && !data[i + 2] && data[i + 3] == 1)
++			prefix = 4;
++		else
++			continue;
++		if (nal && nal == slice) {
++			*sps = mtk_vcp_h264_slice_sps(h264, slice + 1, data + i);
++			slice = NULL;
++		} else if (nal && header == size) {
++			const struct mtk_vcp_h264_sps *parsed;
 +
-+	sensor->sd.ctrl_handler = ctrls;
++			parsed = mtk_vcp_h264_parameter_set(h264, nal, data + i);
++			if (parsed)
++				*sps = parsed;
++		}
++		nal = data + i + prefix;
++		type = *nal & 0x1f;
++		if (type >= 1 && type <= 5 && header == size) {
++			header = i;
++			*sps = NULL;
++			if (type != 3 && type != 4)
++				slice = nal;
++		}
++		if ((type == 7 || type == 8) && i < header)
++			*flags |= VDEC_H264_PARAMETER_SET;
++		if (type == 11)
++			*flags |= VDEC_H264_END_STREAM;
++		i += prefix - 1;
++	}
++	if (slice) {
++		*sps = mtk_vcp_h264_slice_sps(h264, slice + 1, data + size);
++	} else if (nal && header == size) {
++		const struct mtk_vcp_h264_sps *parsed;
++
++		parsed = mtk_vcp_h264_parameter_set(h264, nal, data + size);
++		if (parsed)
++			*sps = parsed;
++	}
++	return header;
++}
++
++static bool mtk_vcp_video_keyframe(u32 fourcc, const u8 *data)
++{
++	if (fourcc == V4L2_PIX_FMT_VP9)
++		return !(data[0] & (VP9_SHOW_EXISTING | VP9_INTER_FRAME));
++
++	return (data[data[2] == 1 ? 3 : 4] & 0x1f) == 5;
++}
++
++static int mtk_vcp_video_vp9_picture(u8 header)
++{
++	if ((header & GENMASK(7, 6)) != VP9_FRAME_MARKER)
++		return -EINVAL;
++	if (header & VP9_PROFILE_MASK)
++		return -EOPNOTSUPP;
++	return !(header & VP9_SHOW_EXISTING);
++}
++
++static int mtk_vcp_video_vp9_pictures(const u8 *data, size_t length)
++{
++	u8 marker = data[length - 1];
++	unsigned int count = (marker & 7) + 1;
++	unsigned int size_bytes = ((marker >> 3) & 3) + 1;
++	unsigned int index_size = 2 + count * size_bytes;
++	unsigned int i, j;
++	const u8 *index;
++	size_t payload, offset = 0;
++	int pictures = 0;
++
++	if ((marker & GENMASK(7, 5)) != VP9_SUPERFRAME_MARKER ||
++	    length <= index_size || data[length - index_size] != marker)
++		return mtk_vcp_video_vp9_picture(data[0]);
++
++	payload = length - index_size;
++	index = data + payload + 1;
++	for (i = 0; i < count; i++) {
++		u32 size = 0;
++		int ret;
++
++		for (j = 0; j < size_bytes; j++)
++			size |= (u32)*index++ << (j * 8);
++		if (!size || size > payload - offset)
++			return -EINVAL;
++		ret = mtk_vcp_video_vp9_picture(data[offset]);
++		if (ret < 0)
++			return ret;
++		pictures += ret;
++		offset += size;
++	}
++	return offset == payload ? pictures : -EINVAL;
++}
++
++static const struct mtk_vcp_vdec_picture *
++mtk_vcp_video_reported_picture(const struct mtk_vcp_video_ctx *ctx)
++{
++	return ctx->change == VDEC_CHANGE_NONE ? &ctx->picture : &ctx->next_picture;
++}
++
++static bool mtk_vcp_video_capture_fits(struct mtk_vcp_video_ctx *ctx,
++				       const struct mtk_vcp_vdec_picture *picture)
++{
++	struct vb2_queue *queue = v4l2_m2m_get_dst_vq(ctx->m2m);
++	unsigned int i;
++
++	if (vb2_get_num_buffers(queue) < picture->min_buffers)
++		return false;
++
++	for (i = 0; i < queue->max_num_buffers; i++) {
++		struct vb2_buffer *buf = vb2_get_buffer(queue, i);
++
++		if (buf && vb2_plane_size(buf, 0) < picture->size)
++			return false;
++	}
++	return true;
++}
++
++static void mtk_vcp_video_apply_picture(struct mtk_vcp_video_ctx *ctx)
++{
++	if (ctx->change != VDEC_CHANGE_NONE) {
++		ctx->picture = ctx->next_picture;
++		ctx->change = VDEC_CHANGE_NONE;
++	}
++}
++
++static bool mtk_vcp_video_apply_h264(struct mtk_vcp_vdec_picture *picture,
++				     const struct mtk_vcp_h264_sps *sps)
++{
++	if (!sps || !sps->width || sps->width != ALIGN(picture->width, 16) ||
++	    sps->height != ALIGN(picture->height, 16) || sps->width > picture->stride ||
++	    sps->height > picture->buffer_height)
++		return false;
++
++	/* VCP can omit crop offsets and leave metadata unchanged on a new SPS. */
++	picture->crop = sps->crop;
++	mtk_vcp_vdec_color(picture, sps->primaries, sps->transfer, sps->matrix, sps->full_range);
++	return true;
++}
++
++static int mtk_vcp_video_notify_picture(struct mtk_vcp_video_ctx *ctx,
++					struct mtk_vcp_vdec_picture *picture, bool force_change)
++{
++	static const struct v4l2_event event = {
++		.type = V4L2_EVENT_SOURCE_CHANGE,
++		.u.src_change.changes = V4L2_EVENT_SRC_CH_RESOLUTION,
++	};
++
++	if (!picture->size || picture->width > picture->stride ||
++	    picture->height > picture->buffer_height || picture->stride > VDEC_MAX_DIMENSION ||
++	    picture->buffer_height > VDEC_MAX_DIMENSION || !IS_ALIGNED(picture->stride, 16) ||
++	    !IS_ALIGNED(picture->buffer_height, 32) ||
++	    picture->size != picture->stride * picture->buffer_height * 3 / 2 ||
++	    picture->min_buffers > VDEC_MAX_BUFFERS)
++		return -ERANGE;
++	if (!picture->crop.width || !picture->crop.height)
++		picture->crop = (struct v4l2_rect) { 0, 0, picture->width, picture->height };
++	if (picture->crop.left < 0 || picture->crop.top < 0 ||
++	    picture->crop.width > picture->stride ||
++	    picture->crop.height > picture->buffer_height ||
++	    picture->crop.left > picture->stride - picture->crop.width ||
++	    picture->crop.top > picture->buffer_height - picture->crop.height)
++		return -ERANGE;
++	if (!force_change && !memcmp(&ctx->picture, picture, sizeof(*picture)))
++		return 0;
++	if (ctx->capture_streaming &&
++	    (ctx->picture.size || !mtk_vcp_video_capture_fits(ctx, picture))) {
++		ctx->next_picture = *picture;
++		ctx->change = ctx->picture.size ? VDEC_CHANGE_DRAIN : VDEC_CHANGE_WAIT;
++	} else {
++		ctx->picture = *picture;
++	}
++	v4l2_event_queue_fh(&ctx->fh, &event);
++	if (ctx->change == VDEC_CHANGE_WAIT)
++		mtk_vcp_video_queue_last(ctx);
++	dev_dbg(ctx->dev->vcp, "VDEC stream %ux%u, capture %ux%u, size %u, DPB %u\n",
++		picture->width, picture->height, picture->stride, picture->buffer_height,
++		picture->size, picture->min_buffers);
 +	return 0;
 +}
 +
-+static void hi1336_fill_format(struct v4l2_mbus_framefmt *format)
++static int mtk_vcp_video_picture(struct mtk_vcp_video_ctx *ctx,
++				 const struct mtk_vcp_h264_sps *sps, bool force_change)
 +{
-+	*format = (struct v4l2_mbus_framefmt) {
-+		.width = HI1336_WIDTH,
-+		.height = HI1336_HEIGHT,
-+		.code = HI1336_CODE,
-+		.field = V4L2_FIELD_NONE,
-+		.colorspace = V4L2_COLORSPACE_RAW,
-+		.quantization = V4L2_QUANTIZATION_FULL_RANGE,
-+		.xfer_func = V4L2_XFER_FUNC_NONE,
++	struct mtk_vcp_vdec_picture picture;
++	int ret;
++
++	ret = mtk_vcp_vdec_picture(ctx->session, &picture);
++	if (ret)
++		return ret;
++	mtk_vcp_video_apply_h264(&picture, sps);
++	return mtk_vcp_video_notify_picture(ctx, &picture, force_change);
++}
++
++static void mtk_vcp_video_parse_done(struct mtk_vcp_video_ctx *ctx,
++				     struct vb2_v4l2_buffer *buf, bool error)
++{
++	v4l2_m2m_src_buf_remove(ctx->m2m);
++	if (ctx->drain_after == buf)
++		ctx->drain_after = NULL;
++	v4l2_m2m_buf_done(buf, error ? VB2_BUF_STATE_ERROR : VB2_BUF_STATE_DONE);
++}
++
++static void mtk_vcp_video_packet(struct vb2_v4l2_buffer *buf,
++				 struct mtk_vcp_vdec_packet_info *packet)
++{
++	struct vb2_buffer *vb = &buf->vb2_buf;
++	u32 offset = vb->planes[0].data_offset;
++
++	*packet = (struct mtk_vcp_vdec_packet_info) {
++		.dma = vb2_dma_contig_plane_dma_addr(vb, 0) + offset,
++		.capacity = vb2_plane_size(vb, 0) - offset,
++		.length = vb2_get_plane_payload(vb, 0) - offset,
++		.flags = buf->flags & (V4L2_BUF_FLAG_KEYFRAME | V4L2_BUF_FLAG_PFRAME |
++				       V4L2_BUF_FLAG_BFRAME),
++		.index = vb->index,
++		.timestamp = vb->timestamp,
 +	};
 +}
 +
-+static int hi1336_init_state(struct v4l2_subdev *sd, struct v4l2_subdev_state *state)
++static int mtk_vcp_video_parse(struct mtk_vcp_video_ctx *ctx)
 +{
-+	hi1336_fill_format(v4l2_subdev_state_get_format(state, 0));
-+	return 0;
-+}
-+
-+static int hi1336_set_fmt(struct v4l2_subdev *sd,
-+			  const struct v4l2_subdev_client_info *ci,
-+			  struct v4l2_subdev_state *state,
-+			  struct v4l2_subdev_format *fmt)
-+{
-+	hi1336_fill_format(&fmt->format);
-+	*v4l2_subdev_state_get_format(state, fmt->pad) = fmt->format;
-+	return 0;
-+}
-+
-+static int hi1336_enum_code(struct v4l2_subdev *sd, struct v4l2_subdev_state *state,
-+			    struct v4l2_subdev_mbus_code_enum *code)
-+{
-+	if (code->index)
-+		return -EINVAL;
-+	code->code = HI1336_CODE;
-+	return 0;
-+}
-+
-+static int hi1336_enum_size(struct v4l2_subdev *sd, struct v4l2_subdev_state *state,
-+			    struct v4l2_subdev_frame_size_enum *size)
-+{
-+	if (size->index || size->code != HI1336_CODE)
-+		return -EINVAL;
-+	size->min_width = HI1336_WIDTH;
-+	size->max_width = HI1336_WIDTH;
-+	size->min_height = HI1336_HEIGHT;
-+	size->max_height = HI1336_HEIGHT;
-+	return 0;
-+}
-+
-+static int hi1336_enable_streams(struct v4l2_subdev *sd,
-+				 struct v4l2_subdev_state *state,
-+				 u32 pad, u64 mask)
-+{
-+	struct hi1336 *sensor = to_hi1336(sd);
++	struct vb2_v4l2_buffer *buf = v4l2_m2m_next_src_buf(ctx->m2m);
++	struct mtk_vcp_vdec_packet_info packet;
++	struct mtk_vcp_vdec_result result;
++	const struct mtk_vcp_h264_sps *sps = NULL;
++	const u8 *data;
++	u32 h264_flags;
++	size_t header = 0;
++	bool header_only = false;
 +	int ret;
 +
-+	ret = pm_runtime_resume_and_get(sensor->dev);
-+	if (ret < 0)
-+		return ret;
-+
-+	ret = cci_multi_reg_write(sensor->regmap, hi1336_init_regs,
-+				  ARRAY_SIZE(hi1336_init_regs), NULL);
-+	cci_multi_reg_write(sensor->regmap, hi1336_4160x3120_regs,
-+			    ARRAY_SIZE(hi1336_4160x3120_regs), &ret);
-+	if (!ret)
-+		ret = __v4l2_ctrl_handler_setup(sd->ctrl_handler);
-+	cci_write(sensor->regmap, HI1336_REG_STREAM, HI1336_STREAM_ON, &ret);
-+	if (ret) {
-+		pm_runtime_put(sensor->dev);
-+		return ret;
++	if (!buf)
++		return 0;
++	mtk_vcp_video_packet(buf, &packet);
++	data = vb2_plane_vaddr(&buf->vb2_buf, 0);
++	if (!data)
++		return -EFAULT;
++	data += buf->vb2_buf.planes[0].data_offset;
++	if (ctx->coded.pixelformat == V4L2_PIX_FMT_H264) {
++		header = mtk_vcp_video_header(&ctx->h264, data, packet.length, &h264_flags, &sps);
++		if (!(h264_flags & VDEC_H264_PARAMETER_SET)) {
++			if (h264_flags & VDEC_H264_END_STREAM) {
++				ctx->draining = true;
++				ctx->drain_after = NULL;
++			}
++			mtk_vcp_video_parse_done(ctx, buf, false);
++			return 0;
++		}
++		header_only = header == packet.length;
++	} else {
++		ret = mtk_vcp_video_vp9_pictures(data, packet.length);
++		if (ret == -EINVAL) {
++			mtk_vcp_video_parse_done(ctx, buf, true);
++			return 0;
++		}
++		if (ret < 0)
++			return ret;
++		if (!mtk_vcp_video_keyframe(ctx->coded.pixelformat, data)) {
++			mtk_vcp_video_parse_done(ctx, buf, false);
++			return 0;
++		}
++		header = packet.length;
++	}
++	if (!header) {
++		mtk_vcp_video_parse_done(ctx, buf, false);
++		return 0;
 +	}
 +
-+	fsleep(10000);
-+	return 0;
-+}
-+
-+static int hi1336_disable_streams(struct v4l2_subdev *sd,
-+				  struct v4l2_subdev_state *state,
-+				  u32 pad, u64 mask)
-+{
-+	struct hi1336 *sensor = to_hi1336(sd);
-+	int ret;
-+
-+	ret = cci_write(sensor->regmap, HI1336_REG_STREAM, 0, NULL);
-+	if (ret)
-+		dev_err(sensor->dev, "failed to stop streaming: %d\n", ret);
-+	fsleep(10000);
-+	pm_runtime_put(sensor->dev);
-+	return 0;
-+}
-+
-+static const struct v4l2_subdev_video_ops hi1336_video_ops = {
-+	.s_stream = v4l2_subdev_s_stream_helper,
-+};
-+
-+static const struct v4l2_subdev_pad_ops hi1336_pad_ops = {
-+	.enum_mbus_code = hi1336_enum_code,
-+	.enum_frame_size = hi1336_enum_size,
-+	.get_fmt = v4l2_subdev_get_fmt,
-+	.set_fmt = hi1336_set_fmt,
-+	.enable_streams = hi1336_enable_streams,
-+	.disable_streams = hi1336_disable_streams,
-+};
-+
-+static const struct v4l2_subdev_ops hi1336_ops = {
-+	.video = &hi1336_video_ops,
-+	.pad = &hi1336_pad_ops,
-+};
-+
-+static const struct v4l2_subdev_internal_ops hi1336_internal_ops = {
-+	.init_state = hi1336_init_state,
-+};
-+
-+static const struct media_entity_operations hi1336_entity_ops = {
-+	.link_validate = v4l2_subdev_link_validate,
-+};
-+
-+static int hi1336_check_bus(struct device *dev)
-+{
-+	struct v4l2_fwnode_endpoint bus = { .bus_type = V4L2_MBUS_CSI2_DPHY };
-+	struct fwnode_handle *endpoint;
-+	unsigned long freq_bitmap;
-+	int ret;
-+
-+	endpoint = fwnode_graph_get_next_endpoint(dev_fwnode(dev), NULL);
-+	if (!endpoint)
-+		return -EINVAL;
-+
-+	ret = v4l2_fwnode_endpoint_alloc_parse(endpoint, &bus);
-+	fwnode_handle_put(endpoint);
++	packet.header = ctx->coded.pixelformat == V4L2_PIX_FMT_H264;
++	packet.token = VDEC_HEADER_TOKEN;
++	packet.length = header;
++	ret = mtk_vcp_vdec_push_stream(ctx->session, &packet, &result);
 +	if (ret)
 +		return ret;
-+
-+	if (bus.bus.mipi_csi2.num_data_lanes != 4)
-+		ret = -EINVAL;
-+	else
-+		ret = v4l2_link_freq_to_bitmap(dev, bus.link_frequencies,
-+					       bus.nr_of_link_frequencies,
-+					       hi1336_link_freqs,
-+					       ARRAY_SIZE(hi1336_link_freqs),
-+					       &freq_bitmap);
-+	v4l2_fwnode_endpoint_free(&bus);
-+	return ret;
++	if (!(result.changes & MTK_VCP_VDEC_NEED_HEADER))
++		ret = mtk_vcp_video_picture(ctx, sps, true);
++	if (header_only || ret == -EAGAIN || result.changes & MTK_VCP_VDEC_NEED_HEADER)
++		mtk_vcp_video_parse_done(ctx, buf, result.error_map);
++	return ret == -EAGAIN ? 0 : ret;
 +}
 +
-+static int hi1336_probe(struct i2c_client *client)
++static int mtk_vcp_video_offer_frames(struct mtk_vcp_video_ctx *ctx)
 +{
-+	struct device *dev = &client->dev;
-+	struct hi1336 *sensor;
++	struct vb2_queue *queue = v4l2_m2m_get_dst_vq(ctx->m2m);
++	unsigned int ready = v4l2_m2m_num_dst_bufs_ready(ctx->m2m);
++	struct vb2_v4l2_buffer *buf;
++	int ret;
++
++	if (!ctx->capture_configured) {
++		ret = mtk_vcp_vdec_frame_count(ctx->session, vb2_get_num_buffers(queue));
++		if (ret)
++			return ret;
++		ctx->capture_configured = true;
++	}
++	while (ready-- && (buf = v4l2_m2m_dst_buf_remove(ctx->m2m))) {
++		u32 index = buf->vb2_buf.index;
++		dma_addr_t dma = vb2_dma_contig_plane_dma_addr(&buf->vb2_buf, 0);
++		struct mtk_vcp_capture *slot = &ctx->capture[index];
++
++		slot->held = true;
++		slot->queued = buf;
++		ctx->offered++;
++		ret = mtk_vcp_vdec_push_frame(ctx->session, dma, index + 1, index);
++		if (ret)
++			return ret;
++		if (slot->held)
++			ctx->available++;
++		ctx->need_capture = false;
++	}
++	return 0;
++}
++
++static int mtk_vcp_video_submit(struct mtk_vcp_video_ctx *ctx)
++{
++	struct vb2_v4l2_buffer *buf;
++	struct mtk_vcp_vdec_packet_info packet;
++	struct mtk_vcp_vdec_result result;
++	const struct mtk_vcp_h264_sps *sps = NULL;
++	const u8 *data;
++	u32 index, changes;
++	size_t header;
++	int pictures;
++	u32 h264_flags = 0;
++	bool eos;
++	int ret;
++
++	if (ctx->retry) {
++		buf = ctx->retry;
++		ctx->retry = NULL;
++	} else {
++		buf = v4l2_m2m_src_buf_remove(ctx->m2m);
++	}
++	if (!buf)
++		return 0;
++
++	index = buf->vb2_buf.index;
++	mtk_vcp_video_packet(buf, &packet);
++	data = vb2_plane_vaddr(&buf->vb2_buf, 0) + buf->vb2_buf.planes[0].data_offset;
++	if (ctx->coded.pixelformat == V4L2_PIX_FMT_VP9) {
++		header = 0;
++		pictures = mtk_vcp_video_vp9_pictures(data, packet.length);
++		if (pictures < 0) {
++			if (ctx->drain_after == buf)
++				ctx->drain_after = NULL;
++			v4l2_m2m_buf_done(buf, VB2_BUF_STATE_ERROR);
++			return pictures == -EOPNOTSUPP ? pictures : 0;
++		}
++	} else {
++		header = mtk_vcp_video_header(&ctx->h264, data, packet.length, &h264_flags, &sps);
++		pictures = header < packet.length;
++	}
++	eos = h264_flags & VDEC_H264_END_STREAM;
++	if (eos && !pictures) {
++		ctx->draining = true;
++		ctx->drain_after = NULL;
++		v4l2_m2m_buf_done(buf, VB2_BUF_STATE_DONE);
++		return 0;
++	}
++	if (ctx->wait_keyframe && header < packet.length) {
++		if (!mtk_vcp_video_keyframe(ctx->coded.pixelformat, data + header)) {
++			if (ctx->drain_after == buf)
++				ctx->drain_after = NULL;
++			v4l2_m2m_buf_done(buf, VB2_BUF_STATE_DONE);
++			return 0;
++		}
++		ctx->wait_keyframe = false;
++	}
++	if (pictures && sps) {
++		struct mtk_vcp_vdec_picture picture = ctx->picture;
++
++		if (mtk_vcp_video_apply_h264(&picture, sps)) {
++			/* Finish the old format before this packet reaches the decoder. */
++			ctx->retry = buf;
++			ret = mtk_vcp_video_notify_picture(ctx, &picture, false);
++			if (ret || ctx->change != VDEC_CHANGE_NONE)
++				return ret;
++			ctx->retry = NULL;
++		}
++	}
++	if (pictures && !ctx->available) {
++		ctx->retry = buf;
++		ctx->need_capture = true;
++		return 0;
++	}
++	packet.token = index + 1;
++	packet.queued_frames = ctx->offered;
++	ctx->source[index] = buf;
++	ctx->inflight++;
++	ctx->pending_pictures += pictures;
++	ctx->available -= !!pictures;
++	ctx->submitting = buf;
++	ctx->submitting_released = false;
++	ret = mtk_vcp_vdec_push_stream(ctx->session, &packet, &result);
++	ctx->submitting = NULL;
++	if (ret == -ETIMEDOUT)
++		dev_warn(ctx->dev->vcp,
++			 "VDEC pending after START timeout: %u coded, %u pictures, %u/%u CAPTURE available, %u displays, %u done\n",
++			 ctx->inflight, ctx->pending_pictures, ctx->available, ctx->offered,
++			 kfifo_len(&ctx->displays), ctx->sequence);
++	if (ret)
++		return ret;
++	changes = result.changes;
++	if (changes & (MTK_VCP_VDEC_NEED_BUFFER | MTK_VCP_VDEC_RES_CHANGE)) {
++		ctx->pending_pictures -= min_t(unsigned int, ctx->pending_pictures, pictures);
++		ctx->available += !!pictures;
++		ctx->source[index] = NULL;
++		ctx->inflight--;
++		ctx->retry = buf;
++		if (changes & MTK_VCP_VDEC_RES_CHANGE)
++			return mtk_vcp_video_picture(ctx, sps, true);
++		ctx->need_capture = true;
++		return 0;
++	}
++	if (ctx->drain_after == buf)
++		ctx->drain_after = NULL;
++	if (eos) {
++		ctx->draining = true;
++		ctx->drain_after = NULL;
++	}
++	if (result.error_map)
++		ctx->source_errors |= BIT(index);
++	if (pictures && ((changes & MTK_VCP_VDEC_NEED_HEADER) ||
++			 ((changes & MTK_VCP_VDEC_NO_OUTPUT) && !result.latency_started))) {
++		ctx->pending_pictures -= min_t(unsigned int, ctx->pending_pictures, pictures);
++		ctx->available++;
++	}
++	if (ctx->submitting_released || changes & MTK_VCP_VDEC_NEED_HEADER)
++		mtk_vcp_video_src_done(ctx, index);
++	if (changes & MTK_VCP_VDEC_CROP_CHANGE)
++		return mtk_vcp_video_picture(ctx, sps, false);
++	return 0;
++}
++
++static int mtk_vcp_video_drain(struct mtk_vcp_video_ctx *ctx)
++{
 +	unsigned int i;
 +	int ret;
 +
-+	ret = hi1336_check_bus(dev);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "invalid CSI-2 endpoint\n");
-+
-+	sensor = devm_kzalloc_obj(dev, *sensor);
-+	if (!sensor)
-+		return -ENOMEM;
-+
-+	sensor->dev = dev;
-+	sensor->xclk = devm_v4l2_sensor_clk_get(dev, NULL);
-+	if (IS_ERR(sensor->xclk))
-+		return dev_err_probe(dev, PTR_ERR(sensor->xclk), "sensor clock\n");
-+	if (clk_get_rate(sensor->xclk) != HI1336_XCLK_RATE)
-+		return dev_err_probe(dev, -EINVAL, "sensor clock must be 24 MHz\n");
-+
-+	sensor->reset = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
-+	if (IS_ERR(sensor->reset))
-+		return dev_err_probe(dev, PTR_ERR(sensor->reset), "reset GPIO\n");
-+
-+	for (i = 0; i < ARRAY_SIZE(sensor->supplies); i++)
-+		sensor->supplies[i].supply = hi1336_supply_names[i];
-+	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(sensor->supplies), sensor->supplies);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "sensor supplies\n");
-+
-+	sensor->regmap = devm_cci_regmap_init_i2c(client, 16);
-+	if (IS_ERR(sensor->regmap))
-+		return PTR_ERR(sensor->regmap);
-+
-+	v4l2_i2c_subdev_init(&sensor->sd, client, &hi1336_ops);
-+	ret = hi1336_power_on(dev);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "sensor power-on\n");
-+
-+	ret = hi1336_identify(sensor);
-+	if (ret)
-+		goto power_off;
-+
-+	ret = hi1336_init_controls(sensor);
-+	if (ret)
-+		goto free_ctrls;
-+
-+	sensor->sd.internal_ops = &hi1336_internal_ops;
-+	sensor->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
-+	sensor->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;
-+	sensor->sd.entity.ops = &hi1336_entity_ops;
-+	sensor->sd.state_lock = sensor->ctrls.lock;
-+	sensor->pad.flags = MEDIA_PAD_FL_SOURCE;
-+	ret = media_entity_pads_init(&sensor->sd.entity, 1, &sensor->pad);
-+	if (ret)
-+		goto free_ctrls;
-+
-+	ret = v4l2_subdev_init_finalize(&sensor->sd);
-+	if (ret)
-+		goto cleanup_entity;
-+
-+	pm_runtime_set_active(dev);
-+	pm_runtime_enable(dev);
-+	ret = v4l2_async_register_subdev_sensor(&sensor->sd);
-+	if (ret)
-+		goto disable_pm;
-+
-+	pm_runtime_idle(dev);
++	if (ctx->picture.size && !ctx->firmware_eos) {
++		ret = mtk_vcp_vdec_flush(ctx->session, true);
++		if (ret)
++			return ret;
++	}
++	for (i = 0; i < ARRAY_SIZE(ctx->source); i++)
++		mtk_vcp_video_src_done(ctx, i);
++	ctx->pending_pictures = 0;
++	if (ctx->change == VDEC_CHANGE_DRAIN) {
++		ctx->change = VDEC_CHANGE_WAIT;
++	} else {
++		ctx->firmware_eos = false;
++		ctx->draining = false;
++		ctx->end_of_stream = true;
++	}
++	mtk_vcp_video_queue_last(ctx);
 +	return 0;
++}
 +
-+disable_pm:
-+	pm_runtime_disable(dev);
-+	pm_runtime_set_suspended(dev);
-+	v4l2_subdev_cleanup(&sensor->sd);
-+cleanup_entity:
-+	media_entity_cleanup(&sensor->sd.entity);
-+free_ctrls:
-+	v4l2_ctrl_handler_free(&sensor->ctrls);
-+power_off:
-+	hi1336_power_off(dev);
++static bool mtk_vcp_video_can_submit(struct mtk_vcp_video_ctx *ctx)
++{
++	unsigned int pending = READ_ONCE(ctx->pending_pictures);
++
++	/* An outstanding job can need another frame while START waits. */
++	return !READ_ONCE(ctx->need_capture) && !READ_ONCE(ctx->display_blocked) &&
++	       (!READ_ONCE(ctx->draining) || READ_ONCE(ctx->drain_after)) &&
++	       READ_ONCE(ctx->inflight) < VDEC_MAX_INFLIGHT &&
++	       pending < VDEC_MAX_INFLIGHT &&
++	       (!pending || READ_ONCE(ctx->available) > 1) &&
++	       (READ_ONCE(ctx->retry) || v4l2_m2m_num_src_bufs_ready(ctx->m2m));
++}
++
++static bool mtk_vcp_video_can_drain(struct mtk_vcp_video_ctx *ctx)
++{
++	/*
++	 * The firmware cannot finish RESET while the core is waiting for
++	 * capture buffers. Keep sending recycled buffers until jobs finish.
++	 */
++	return (READ_ONCE(ctx->firmware_eos) || !READ_ONCE(ctx->pending_pictures)) &&
++	       (READ_ONCE(ctx->change) == VDEC_CHANGE_DRAIN ||
++		(READ_ONCE(ctx->draining) && !READ_ONCE(ctx->drain_after)));
++}
++
++static int mtk_vcp_video_job_ready(void *priv)
++{
++	struct mtk_vcp_video_ctx *ctx = priv;
++
++	if (!READ_ONCE(ctx->session) || READ_ONCE(ctx->failed) ||
++	    READ_ONCE(ctx->closing) || READ_ONCE(ctx->end_of_stream) ||
++	    READ_ONCE(ctx->change) == VDEC_CHANGE_WAIT)
++		return 0;
++	if (READ_ONCE(ctx->capture_streaming) && mtk_vcp_video_can_drain(ctx))
++		return 1;
++	if (!READ_ONCE(ctx->picture.size))
++		return v4l2_m2m_num_src_bufs_ready(ctx->m2m);
++	if (!READ_ONCE(ctx->capture_streaming))
++		return 0;
++	return v4l2_m2m_num_dst_bufs_ready(ctx->m2m) ||
++	       (READ_ONCE(ctx->change) == VDEC_CHANGE_NONE && mtk_vcp_video_can_submit(ctx));
++}
++
++static void mtk_vcp_video_decode(struct work_struct *work)
++{
++	struct mtk_vcp_video_ctx *ctx = container_of(work, struct mtk_vcp_video_ctx, decode);
++	int ret = 0;
++
++	mutex_lock(&ctx->lock);
++	if (!mtk_vcp_video_job_ready(ctx))
++		goto out;
++	if (mtk_vcp_video_can_drain(ctx) && ctx->capture_streaming) {
++		ret = mtk_vcp_video_drain(ctx);
++	} else if (!ctx->picture.size) {
++		ret = mtk_vcp_video_parse(ctx);
++	} else {
++		ret = mtk_vcp_video_offer_frames(ctx);
++		if (!ret && ctx->change == VDEC_CHANGE_NONE && mtk_vcp_video_can_submit(ctx))
++			ret = mtk_vcp_video_submit(ctx);
++	}
++	if (ret)
++		mtk_vcp_video_fail(ctx, ret);
++out:
++	mutex_unlock(&ctx->lock);
++	v4l2_m2m_job_finish(ctx->dev->m2m, ctx->m2m);
++}
++
++static void mtk_vcp_video_run(void *priv)
++{
++	struct mtk_vcp_video_ctx *ctx = priv;
++
++	queue_work(ctx->dev->workqueue, &ctx->decode);
++}
++
++static const struct v4l2_m2m_ops mtk_vcp_video_m2m_ops = {
++	.device_run = mtk_vcp_video_run,
++	.job_ready = mtk_vcp_video_job_ready,
++};
++
++static void mtk_vcp_video_coded_format(struct v4l2_pix_format_mplane *pix)
++{
++	u32 size = pix->plane_fmt[0].sizeimage ?: SZ_2M;
++
++	pix->width = clamp(pix->width, VDEC_MIN_DIMENSION, VDEC_MAX_DIMENSION);
++	pix->height = clamp(pix->height, VDEC_MIN_DIMENSION, VDEC_MAX_DIMENSION);
++	if (pix->pixelformat != V4L2_PIX_FMT_VP9)
++		pix->pixelformat = V4L2_PIX_FMT_H264;
++	pix->field = V4L2_FIELD_NONE;
++	pix->num_planes = 1;
++	pix->flags = 0;
++	memset(pix->reserved, 0, sizeof(pix->reserved));
++	memset(pix->plane_fmt, 0, sizeof(pix->plane_fmt));
++	pix->plane_fmt[0].sizeimage = clamp(size, SZ_64K, SZ_4M);
++}
++
++static void mtk_vcp_video_capture_format(const struct mtk_vcp_video_ctx *ctx,
++					 const struct mtk_vcp_vdec_picture *picture,
++					 struct v4l2_pix_format_mplane *pix)
++{
++	u32 width = picture->stride ?: ALIGN(ctx->coded.width, 64);
++	u32 height = picture->buffer_height ?: ALIGN(ctx->coded.height, 64);
++
++	*pix = (struct v4l2_pix_format_mplane) {
++		.width = width,
++		.height = height,
++		.pixelformat = V4L2_PIX_FMT_MT21S,
++		.field = V4L2_FIELD_NONE,
++		.colorspace = picture->colorspace ?: ctx->coded.colorspace,
++		.ycbcr_enc = picture->ycbcr_enc ?: ctx->coded.ycbcr_enc,
++		.quantization = picture->quantization ?: ctx->coded.quantization,
++		.xfer_func = picture->xfer_func ?: ctx->coded.xfer_func,
++		.num_planes = 1,
++	};
++	pix->plane_fmt[0].bytesperline = width;
++	pix->plane_fmt[0].sizeimage = picture->size ?: width * height * 3 / 2;
++}
++
++static unsigned int mtk_vcp_video_size(struct mtk_vcp_video_ctx *ctx, bool output,
++				       const struct mtk_vcp_vdec_picture *picture)
++{
++	struct v4l2_pix_format_mplane pix;
++
++	if (output)
++		return ctx->coded.plane_fmt[0].sizeimage;
++	mtk_vcp_video_capture_format(ctx, picture, &pix);
++	return pix.plane_fmt[0].sizeimage;
++}
++
++static int mtk_vcp_video_queue_setup(struct vb2_queue *q, unsigned int *buffers,
++				     unsigned int *planes, unsigned int sizes[],
++				     struct device *alloc_devs[])
++{
++	struct mtk_vcp_video_ctx *ctx = vb2_get_drv_priv(q);
++	const struct mtk_vcp_vdec_picture *picture;
++	unsigned int size;
++
++	mutex_lock(&ctx->lock);
++	picture = mtk_vcp_video_reported_picture(ctx);
++	size = mtk_vcp_video_size(ctx, V4L2_TYPE_IS_OUTPUT(q->type), picture);
++	if (V4L2_TYPE_IS_CAPTURE(q->type))
++		*buffers = max(*buffers, picture->min_buffers);
++	mutex_unlock(&ctx->lock);
++	if (*planes)
++		return *planes == 1 && sizes[0] >= size ? 0 : -EINVAL;
++
++	*planes = 1;
++	sizes[0] = size;
++	return 0;
++}
++
++static int mtk_vcp_video_buf_prepare(struct vb2_buffer *vb)
++{
++	struct mtk_vcp_video_ctx *ctx = vb2_get_drv_priv(vb->vb2_queue);
++	bool output = V4L2_TYPE_IS_OUTPUT(vb->type);
++	unsigned int size;
++
++	mutex_lock(&ctx->lock);
++	size = mtk_vcp_video_size(ctx, output, ctx->capture_streaming ?
++				  &ctx->picture : mtk_vcp_video_reported_picture(ctx));
++	mutex_unlock(&ctx->lock);
++	if (vb2_plane_size(vb, 0) < size)
++		return -EINVAL;
++	if (output && vb2_get_plane_payload(vb, 0) <= vb->planes[0].data_offset)
++		return -EINVAL;
++	return 0;
++}
++
++static void mtk_vcp_video_buf_queue(struct vb2_buffer *vb)
++{
++	struct mtk_vcp_video_ctx *ctx = vb2_get_drv_priv(vb->vb2_queue);
++	struct vb2_v4l2_buffer *buf = to_vb2_v4l2_buffer(vb);
++	struct mtk_vcp_capture *slot = &ctx->capture[vb->index];
++
++	mutex_lock(&ctx->lock);
++	if (V4L2_TYPE_IS_OUTPUT(vb->type)) {
++		v4l2_m2m_buf_queue(ctx->m2m, buf);
++	} else {
++		if (slot->held || slot->displays) {
++			slot->queued = buf;
++			mtk_vcp_video_display(ctx);
++		} else {
++			v4l2_m2m_buf_queue(ctx->m2m, buf);
++		}
++		if (ctx->end_needs_buffer)
++			mtk_vcp_video_queue_last(ctx);
++	}
++	mutex_unlock(&ctx->lock);
++}
++
++static void mtk_vcp_video_return_ready(struct vb2_queue *q, enum vb2_buffer_state state)
++{
++	struct mtk_vcp_video_ctx *ctx = vb2_get_drv_priv(q);
++	struct v4l2_m2m_queue_ctx *ready = V4L2_TYPE_IS_OUTPUT(q->type) ?
++					  &ctx->m2m->out_q_ctx : &ctx->m2m->cap_q_ctx;
++	struct vb2_v4l2_buffer *buf;
++
++	while ((buf = v4l2_m2m_buf_remove(ready)))
++		v4l2_m2m_buf_done(buf, state);
++}
++
++static int mtk_vcp_video_stop_capture(struct mtk_vcp_video_ctx *ctx)
++{
++	int ret;
++
++	if (!ctx->session || !ctx->capture_configured)
++		return 0;
++	ctx->capture_configured = false;
++	ret = mtk_vcp_vdec_push_frame(ctx->session, 0, 0, 0);
++	if (!ret)
++		ret = mtk_vcp_vdec_flush(ctx->session, false);
 +	return ret;
 +}
 +
-+static void hi1336_remove(struct i2c_client *client)
++static void mtk_vcp_video_close_session(struct mtk_vcp_video_ctx *ctx)
 +{
-+	struct v4l2_subdev *sd = i2c_get_clientdata(client);
-+	struct device *dev = &client->dev;
++	int ret;
 +
-+	v4l2_async_unregister_subdev(sd);
-+	v4l2_subdev_cleanup(sd);
-+	media_entity_cleanup(&sd->entity);
-+	v4l2_ctrl_handler_free(sd->ctrl_handler);
-+	pm_runtime_disable(dev);
-+	if (!pm_runtime_status_suspended(dev))
-+		hi1336_power_off(dev);
-+	pm_runtime_set_suspended(dev);
++	if (!ctx->session)
++		return;
++	ret = mtk_vcp_video_stop_capture(ctx);
++	if (ret)
++		mtk_vcp_video_fail(ctx, ret);
++	mtk_vcp_vdec_close(ctx->session);
++	ctx->session = NULL;
++	memset(&ctx->h264, 0, sizeof(ctx->h264));
++	ctx->dev->active = NULL;
++	ctx->wait_keyframe = false;
 +}
 +
-+static DEFINE_RUNTIME_DEV_PM_OPS(hi1336_pm_ops, hi1336_power_off, hi1336_power_on, NULL);
++static int mtk_vcp_video_start(struct vb2_queue *q, unsigned int count)
++{
++	struct mtk_vcp_video_ctx *ctx = vb2_get_drv_priv(q);
++	int ret = 0;
 +
-+static const struct of_device_id hi1336_of_match[] = {
-+	{ .compatible = "hynix,hi1336" },
-+	{ }
++	mutex_lock(&ctx->lock);
++	if (ctx->closing) {
++		ret = -ENODEV;
++		goto out;
++	}
++	if (V4L2_TYPE_IS_OUTPUT(q->type)) {
++		if (ctx->session)
++			goto out;
++		/* The firmware mailbox can service one streaming context. */
++		if (ctx->dev->active) {
++			ret = -EBUSY;
++			goto out;
++		}
++		ctx->session = mtk_vcp_vdec_open(ctx->dev->vcp, ctx->coded.pixelformat,
++						 &mtk_vcp_video_fw_ops, ctx);
++		if (IS_ERR(ctx->session)) {
++			ret = PTR_ERR(ctx->session);
++			ctx->session = NULL;
++			goto out;
++		}
++		ctx->dev->active = ctx;
++		ret = mtk_vcp_vdec_configure(ctx->session, ctx->coded.width, ctx->coded.height);
++		if (ret)
++			mtk_vcp_video_close_session(ctx);
++	} else {
++		if (!mtk_vcp_video_capture_fits(ctx, mtk_vcp_video_reported_picture(ctx))) {
++			ret = -EINVAL;
++			goto out;
++		}
++		ctx->capture_streaming = true;
++		ctx->capture_configured = false;
++		mtk_vcp_video_apply_picture(ctx);
++		ctx->sequence = 0;
++	}
++out:
++	if (ret)
++		mtk_vcp_video_return_ready(q, VB2_BUF_STATE_QUEUED);
++	else
++		v4l2_m2m_update_start_streaming_state(ctx->m2m, q);
++	mutex_unlock(&ctx->lock);
++	return ret;
++}
++
++static void mtk_vcp_video_clear_capture(struct mtk_vcp_video_ctx *ctx, bool requeue)
++{
++	unsigned int i;
++
++	for (i = 0; i < ARRAY_SIZE(ctx->capture); i++) {
++		struct mtk_vcp_capture *slot = &ctx->capture[i];
++
++		if (slot->queued) {
++			if (requeue)
++				v4l2_m2m_buf_queue(ctx->m2m, slot->queued);
++			else
++				v4l2_m2m_buf_done(slot->queued, VB2_BUF_STATE_ERROR);
++		}
++		*slot = (struct mtk_vcp_capture) {};
++	}
++	ctx->offered = 0;
++	ctx->available = 0;
++	ctx->capture_configured = false;
++	ctx->need_capture = false;
++	ctx->pending_pictures = 0;
++	kfifo_reset(&ctx->displays);
++	WRITE_ONCE(ctx->display_blocked, false);
++}
++
++static void mtk_vcp_video_stop(struct vb2_queue *q)
++{
++	struct mtk_vcp_video_ctx *ctx = vb2_get_drv_priv(q);
++	bool output = V4L2_TYPE_IS_OUTPUT(q->type);
++	bool format_change;
++	unsigned int i;
++	int ret;
++
++	mutex_lock(&ctx->lock);
++	format_change = !output && ctx->change != VDEC_CHANGE_NONE;
++	ctx->discard = true;
++	if (output) {
++		ctx->wait_keyframe = false;
++		if (ctx->session && ctx->picture.size && !ctx->failed && !ctx->closing &&
++		    ctx->change == VDEC_CHANGE_NONE) {
++			ret = mtk_vcp_video_stop_capture(ctx);
++			if (ret)
++				mtk_vcp_video_fail(ctx, ret);
++			else
++				ctx->wait_keyframe = true;
++		}
++		if (!ctx->wait_keyframe) {
++			mtk_vcp_video_close_session(ctx);
++			ctx->picture = (struct mtk_vcp_vdec_picture) {};
++		}
++		ctx->failed = false;
++		if (ctx->retry) {
++			v4l2_m2m_buf_done(ctx->retry, VB2_BUF_STATE_ERROR);
++			ctx->retry = NULL;
++		}
++	} else {
++		ctx->capture_streaming = false;
++		ret = mtk_vcp_video_stop_capture(ctx);
++		if (ret) {
++			mtk_vcp_video_fail(ctx, ret);
++			mtk_vcp_video_close_session(ctx);
++		}
++	}
++	for (i = 0; i < ARRAY_SIZE(ctx->source); i++)
++		mtk_vcp_video_src_done(ctx, i);
++	mtk_vcp_video_clear_capture(ctx, output);
++	mtk_vcp_video_return_ready(q, VB2_BUF_STATE_ERROR);
++	if (format_change)
++		mtk_vcp_video_apply_picture(ctx);
++	else
++		ctx->change = VDEC_CHANGE_NONE;
++	ctx->end_of_stream = false;
++	ctx->end_needs_buffer = false;
++	ctx->firmware_eos = false;
++	if (!format_change) {
++		ctx->draining = false;
++		ctx->drain_after = NULL;
++	}
++	ctx->discard = false;
++	v4l2_m2m_clear_state(ctx->m2m);
++	mutex_unlock(&ctx->lock);
++}
++
++static const struct vb2_ops mtk_vcp_video_queue_ops = {
++	.queue_setup = mtk_vcp_video_queue_setup,
++	.buf_prepare = mtk_vcp_video_buf_prepare,
++	.buf_queue = mtk_vcp_video_buf_queue,
++	.start_streaming = mtk_vcp_video_start,
++	.stop_streaming = mtk_vcp_video_stop,
 +};
-+MODULE_DEVICE_TABLE(of, hi1336_of_match);
 +
-+static struct i2c_driver hi1336_driver = {
++static int mtk_vcp_video_queue_init(void *priv, struct vb2_queue *out, struct vb2_queue *cap)
++{
++	struct mtk_vcp_video_ctx *ctx = priv;
++	int ret;
++
++	out->type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE;
++	out->io_modes = VB2_MMAP;
++	out->drv_priv = ctx;
++	out->buf_struct_size = sizeof(struct v4l2_m2m_buffer);
++	out->ops = &mtk_vcp_video_queue_ops;
++	out->mem_ops = &vb2_dma_contig_memops;
++	out->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_COPY;
++	out->lock = &ctx->dev->lock;
++	out->dev = ctx->dev->vcp;
++	out->dma_dir = DMA_TO_DEVICE;
++	out->max_num_buffers = VDEC_MAX_BUFFERS;
++	ret = vb2_queue_init(out);
++	if (ret)
++		return ret;
++
++	cap->type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
++	cap->io_modes = VB2_MMAP;
++	cap->drv_priv = ctx;
++	cap->buf_struct_size = sizeof(struct v4l2_m2m_buffer);
++	cap->ops = &mtk_vcp_video_queue_ops;
++	cap->mem_ops = &vb2_dma_contig_memops;
++	cap->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_COPY;
++	cap->lock = &ctx->dev->lock;
++	cap->dev = ctx->dev->core;
++	cap->bidirectional = 1;
++	cap->allow_cache_hints = 1;
++	cap->max_num_buffers = VDEC_MAX_BUFFERS;
++	return vb2_queue_init(cap);
++}
++
++static int mtk_vcp_video_querycap(struct file *file, void *priv, struct v4l2_capability *cap)
++{
++	strscpy(cap->driver, MTK_VCP_VDEC_DEVICE_NAME, sizeof(cap->driver));
++	strscpy(cap->card, "MediaTek VCP decoder", sizeof(cap->card));
++	strscpy(cap->bus_info, "platform:" MTK_VCP_VDEC_DEVICE_NAME, sizeof(cap->bus_info));
++	return 0;
++}
++
++static int mtk_vcp_video_enum_out(struct file *file, void *priv, struct v4l2_fmtdesc *fmt)
++{
++	if (fmt->index >= ARRAY_SIZE(mtk_vcp_video_codecs))
++		return -EINVAL;
++	fmt->pixelformat = mtk_vcp_video_codecs[fmt->index];
++	fmt->flags = V4L2_FMT_FLAG_DYN_RESOLUTION;
++	return 0;
++}
++
++static int mtk_vcp_video_enum_cap(struct file *file, void *priv, struct v4l2_fmtdesc *fmt)
++{
++	if (fmt->index)
++		return -EINVAL;
++	fmt->pixelformat = V4L2_PIX_FMT_MT21S;
++	return 0;
++}
++
++static int mtk_vcp_video_try_fmt(struct file *file, void *priv, struct v4l2_format *fmt)
++{
++	struct mtk_vcp_video_ctx *ctx = mtk_vcp_video_ctx(file);
++
++	if (V4L2_TYPE_IS_OUTPUT(fmt->type)) {
++		mtk_vcp_video_coded_format(&fmt->fmt.pix_mp);
++	} else {
++		mutex_lock(&ctx->lock);
++		mtk_vcp_video_capture_format(ctx, mtk_vcp_video_reported_picture(ctx),
++					     &fmt->fmt.pix_mp);
++		mutex_unlock(&ctx->lock);
++	}
++	return 0;
++}
++
++static int mtk_vcp_video_g_fmt(struct file *file, void *priv, struct v4l2_format *fmt)
++{
++	struct mtk_vcp_video_ctx *ctx = mtk_vcp_video_ctx(file);
++	const struct mtk_vcp_vdec_picture *picture;
++
++	mutex_lock(&ctx->lock);
++	picture = mtk_vcp_video_reported_picture(ctx);
++	if (V4L2_TYPE_IS_OUTPUT(fmt->type)) {
++		fmt->fmt.pix_mp = ctx->coded;
++		if (picture->size) {
++			fmt->fmt.pix_mp.width = picture->width;
++			fmt->fmt.pix_mp.height = picture->height;
++			fmt->fmt.pix_mp.colorspace = picture->colorspace ?: ctx->coded.colorspace;
++			fmt->fmt.pix_mp.ycbcr_enc = picture->ycbcr_enc ?: ctx->coded.ycbcr_enc;
++			fmt->fmt.pix_mp.quantization = picture->quantization ?:
++						       ctx->coded.quantization;
++			fmt->fmt.pix_mp.xfer_func = picture->xfer_func ?: ctx->coded.xfer_func;
++		}
++	} else {
++		mtk_vcp_video_capture_format(ctx, picture, &fmt->fmt.pix_mp);
++	}
++	mutex_unlock(&ctx->lock);
++	return 0;
++}
++
++static int mtk_vcp_video_s_fmt(struct file *file, void *priv, struct v4l2_format *fmt)
++{
++	struct mtk_vcp_video_ctx *ctx = mtk_vcp_video_ctx(file);
++	struct vb2_queue *q = v4l2_m2m_get_vq(ctx->m2m, fmt->type);
++	int ret;
++
++	if (vb2_is_busy(q) || (V4L2_TYPE_IS_OUTPUT(fmt->type) &&
++			       vb2_is_busy(v4l2_m2m_get_dst_vq(ctx->m2m))))
++		return -EBUSY;
++	ret = mtk_vcp_video_try_fmt(file, priv, fmt);
++	if (!ret && V4L2_TYPE_IS_OUTPUT(fmt->type)) {
++		mutex_lock(&ctx->lock);
++		ctx->coded = fmt->fmt.pix_mp;
++		mutex_unlock(&ctx->lock);
++	}
++	return ret;
++}
++
++static int mtk_vcp_video_reqbufs(struct file *file, void *priv,
++				 struct v4l2_requestbuffers *req)
++{
++	struct mtk_vcp_video_ctx *ctx = mtk_vcp_video_ctx(file);
++	int ret;
++
++	ret = v4l2_m2m_ioctl_reqbufs(file, priv, req);
++	if (ret || req->count || !V4L2_TYPE_IS_OUTPUT(req->type))
++		return ret;
++	mutex_lock(&ctx->lock);
++	mtk_vcp_video_close_session(ctx);
++	ctx->picture = (struct mtk_vcp_vdec_picture) {};
++	mutex_unlock(&ctx->lock);
++	return 0;
++}
++
++static int mtk_vcp_video_selection(struct file *file, void *priv, struct v4l2_selection *sel)
++{
++	struct mtk_vcp_video_ctx *ctx = mtk_vcp_video_ctx(file);
++	const struct mtk_vcp_vdec_picture *picture;
++	struct v4l2_pix_format_mplane pix;
++	struct v4l2_rect bounds;
++
++	if (sel->type != V4L2_BUF_TYPE_VIDEO_CAPTURE)
++		return -EINVAL;
++	mutex_lock(&ctx->lock);
++	picture = mtk_vcp_video_reported_picture(ctx);
++	bounds = (struct v4l2_rect) {
++		.width = picture->width ?: ctx->coded.width,
++		.height = picture->height ?: ctx->coded.height,
++	};
++	switch (sel->target) {
++	case V4L2_SEL_TGT_CROP_BOUNDS:
++		sel->r = bounds;
++		break;
++	case V4L2_SEL_TGT_CROP:
++	case V4L2_SEL_TGT_CROP_DEFAULT:
++	case V4L2_SEL_TGT_COMPOSE:
++	case V4L2_SEL_TGT_COMPOSE_DEFAULT:
++	case V4L2_SEL_TGT_COMPOSE_BOUNDS:
++		sel->r = picture->size ? picture->crop : bounds;
++		break;
++	case V4L2_SEL_TGT_COMPOSE_PADDED:
++		if (!picture->size) {
++			sel->r = bounds;
++			break;
++		}
++		mtk_vcp_video_capture_format(ctx, picture, &pix);
++		sel->r = (struct v4l2_rect) { 0, 0, pix.width, pix.height };
++		break;
++	default:
++		mutex_unlock(&ctx->lock);
++		return -EINVAL;
++	}
++	mutex_unlock(&ctx->lock);
++	return 0;
++}
++
++static int mtk_vcp_video_decoder_cmd(struct file *file, void *priv, struct v4l2_decoder_cmd *cmd)
++{
++	struct mtk_vcp_video_ctx *ctx = mtk_vcp_video_ctx(file);
++	struct vb2_queue *capture = v4l2_m2m_get_dst_vq(ctx->m2m);
++	int ret = v4l2_m2m_ioctl_try_decoder_cmd(file, priv, cmd);
++
++	if (ret)
++		return ret;
++	mutex_lock(&ctx->lock);
++	if (ctx->change == VDEC_CHANGE_DRAIN ||
++	    (ctx->change == VDEC_CHANGE_NONE && ctx->draining) ||
++	    ((ctx->change == VDEC_CHANGE_WAIT || ctx->end_of_stream) &&
++	     !capture->last_buffer_dequeued)) {
++		ret = -EBUSY;
++	} else if (cmd->cmd == V4L2_DEC_CMD_START) {
++		if (ctx->change == VDEC_CHANGE_WAIT) {
++			if (!mtk_vcp_video_capture_fits(ctx, &ctx->next_picture)) {
++				ret = -ENOSPC;
++				goto unlock;
++			}
++			ctx->discard = true;
++			ret = mtk_vcp_video_stop_capture(ctx);
++			ctx->discard = false;
++			if (ret) {
++				mtk_vcp_video_fail(ctx, ret);
++				goto unlock;
++			}
++			mtk_vcp_video_clear_capture(ctx, true);
++			mtk_vcp_video_apply_picture(ctx);
++		}
++		ctx->end_of_stream = false;
++		ctx->end_needs_buffer = false;
++		v4l2_m2m_clear_state(ctx->m2m);
++		vb2_clear_last_buffer_dequeued(capture);
++	} else if (ctx->session && ctx->capture_streaming && !ctx->end_of_stream &&
++		   ctx->change == VDEC_CHANGE_NONE) {
++		ctx->drain_after = v4l2_m2m_last_src_buf(ctx->m2m) ?: ctx->retry;
++		ctx->draining = true;
++	}
++unlock:
++	mutex_unlock(&ctx->lock);
++	if (!ret)
++		v4l2_m2m_try_schedule(ctx->m2m);
++	return ret;
++}
++
++static int mtk_vcp_video_subscribe(struct v4l2_fh *fh, const struct v4l2_event_subscription *sub)
++{
++	switch (sub->type) {
++	case V4L2_EVENT_SOURCE_CHANGE:
++		return v4l2_src_change_event_subscribe(fh, sub);
++	case V4L2_EVENT_EOS:
++		return v4l2_event_subscribe(fh, sub, 0, NULL);
++	default:
++		return v4l2_ctrl_subscribe_event(fh, sub);
++	}
++}
++
++static const struct v4l2_ioctl_ops mtk_vcp_video_ioctls = {
++	.vidioc_querycap = mtk_vcp_video_querycap,
++	.vidioc_enum_fmt_vid_out = mtk_vcp_video_enum_out,
++	.vidioc_enum_fmt_vid_cap = mtk_vcp_video_enum_cap,
++	.vidioc_try_fmt_vid_out_mplane = mtk_vcp_video_try_fmt,
++	.vidioc_try_fmt_vid_cap_mplane = mtk_vcp_video_try_fmt,
++	.vidioc_g_fmt_vid_out_mplane = mtk_vcp_video_g_fmt,
++	.vidioc_g_fmt_vid_cap_mplane = mtk_vcp_video_g_fmt,
++	.vidioc_s_fmt_vid_out_mplane = mtk_vcp_video_s_fmt,
++	.vidioc_s_fmt_vid_cap_mplane = mtk_vcp_video_s_fmt,
++	.vidioc_reqbufs = mtk_vcp_video_reqbufs,
++	.vidioc_create_bufs = v4l2_m2m_ioctl_create_bufs,
++	.vidioc_querybuf = v4l2_m2m_ioctl_querybuf,
++	.vidioc_prepare_buf = v4l2_m2m_ioctl_prepare_buf,
++	.vidioc_qbuf = v4l2_m2m_ioctl_qbuf,
++	.vidioc_dqbuf = v4l2_m2m_ioctl_dqbuf,
++	.vidioc_expbuf = v4l2_m2m_ioctl_expbuf,
++	.vidioc_streamon = v4l2_m2m_ioctl_streamon,
++	.vidioc_streamoff = v4l2_m2m_ioctl_streamoff,
++	.vidioc_g_selection = mtk_vcp_video_selection,
++	.vidioc_try_decoder_cmd = v4l2_m2m_ioctl_try_decoder_cmd,
++	.vidioc_decoder_cmd = mtk_vcp_video_decoder_cmd,
++	.vidioc_subscribe_event = mtk_vcp_video_subscribe,
++	.vidioc_unsubscribe_event = v4l2_event_unsubscribe,
++};
++
++static int mtk_vcp_video_min_buffers(struct v4l2_ctrl *ctrl)
++{
++	struct mtk_vcp_video_ctx *ctx = container_of(ctrl->handler, struct mtk_vcp_video_ctx,
++						     ctrls);
++
++	mutex_lock(&ctx->lock);
++	ctrl->val = max_t(u32, mtk_vcp_video_reported_picture(ctx)->min_buffers, 1);
++	mutex_unlock(&ctx->lock);
++	return 0;
++}
++
++static const struct v4l2_ctrl_ops mtk_vcp_video_ctrl_ops = {
++	.g_volatile_ctrl = mtk_vcp_video_min_buffers,
++};
++
++static int mtk_vcp_video_open(struct file *file)
++{
++	struct mtk_vcp_video *dev = video_drvdata(file);
++	struct mtk_vcp_video_ctx *ctx;
++	struct v4l2_ctrl *ctrl;
++	int ret;
++
++	mutex_lock(&dev->lock);
++	if (dev->disconnected) {
++		ret = -ENODEV;
++		goto unlock;
++	}
++	ctx = kzalloc_obj(*ctx);
++	if (!ctx) {
++		ret = -ENOMEM;
++		goto unlock;
++	}
++	ctx->dev = dev;
++	mutex_init(&ctx->lock);
++	INIT_WORK(&ctx->decode, mtk_vcp_video_decode);
++	INIT_WORK(&ctx->messages, mtk_vcp_video_messages);
++	INIT_KFIFO(ctx->displays);
++	ctx->coded.width = 1920;
++	ctx->coded.height = 1080;
++	ctx->coded.colorspace = V4L2_COLORSPACE_REC709;
++	mtk_vcp_video_coded_format(&ctx->coded);
++
++	v4l2_fh_init(&ctx->fh, &dev->video);
++	v4l2_ctrl_handler_init(&ctx->ctrls, 2);
++	ctrl = v4l2_ctrl_new_std(&ctx->ctrls, &mtk_vcp_video_ctrl_ops,
++				 V4L2_CID_MIN_BUFFERS_FOR_CAPTURE, 1, VDEC_MAX_BUFFERS, 1, 1);
++	if (ctrl)
++		ctrl->flags |= V4L2_CTRL_FLAG_VOLATILE;
++	ctrl = v4l2_ctrl_new_std_menu(&ctx->ctrls, NULL, V4L2_CID_MPEG_VIDEO_VP9_PROFILE,
++				      V4L2_MPEG_VIDEO_VP9_PROFILE_0, 0,
++				      V4L2_MPEG_VIDEO_VP9_PROFILE_0);
++	if (ctrl)
++		ctrl->flags |= V4L2_CTRL_FLAG_READ_ONLY;
++	if (ctx->ctrls.error) {
++		ret = ctx->ctrls.error;
++		goto free_ctx;
++	}
++	ctx->fh.ctrl_handler = &ctx->ctrls;
++	ctx->m2m = v4l2_m2m_ctx_init(dev->m2m, ctx, mtk_vcp_video_queue_init);
++	if (IS_ERR(ctx->m2m)) {
++		ret = PTR_ERR(ctx->m2m);
++		goto free_ctx;
++	}
++	ctx->m2m->ignore_cap_streaming = true;
++	v4l2_m2m_set_src_buffered(ctx->m2m, true);
++	v4l2_m2m_set_dst_buffered(ctx->m2m, true);
++	ctx->fh.m2m_ctx = ctx->m2m;
++	list_add(&ctx->node, &dev->contexts);
++	v4l2_fh_add(&ctx->fh, file);
++	mutex_unlock(&dev->lock);
++	return 0;
++
++free_ctx:
++	v4l2_ctrl_handler_free(&ctx->ctrls);
++	v4l2_fh_exit(&ctx->fh);
++	kfree(ctx);
++unlock:
++	mutex_unlock(&dev->lock);
++	return ret;
++}
++
++static void mtk_vcp_video_shutdown(struct mtk_vcp_video_ctx *ctx)
++{
++	mutex_lock(&ctx->lock);
++	ctx->closing = true;
++	ctx->discard = true;
++	mtk_vcp_video_close_session(ctx);
++	mutex_unlock(&ctx->lock);
++	cancel_work_sync(&ctx->messages);
++}
++
++static int mtk_vcp_video_release(struct file *file)
++{
++	struct mtk_vcp_video_ctx *ctx = mtk_vcp_video_ctx(file);
++	struct mtk_vcp_video *dev = ctx->dev;
++
++	mutex_lock(&dev->lock);
++	mtk_vcp_video_shutdown(ctx);
++	v4l2_m2m_ctx_release(ctx->m2m);
++	v4l2_fh_del(&ctx->fh, file);
++	v4l2_fh_exit(&ctx->fh);
++	v4l2_ctrl_handler_free(&ctx->ctrls);
++	list_del(&ctx->node);
++	kfree(ctx);
++	mutex_unlock(&dev->lock);
++	return 0;
++}
++
++static const struct v4l2_file_operations mtk_vcp_video_fops = {
++	.owner = THIS_MODULE,
++	.open = mtk_vcp_video_open,
++	.release = mtk_vcp_video_release,
++	.poll = v4l2_m2m_fop_poll,
++	.unlocked_ioctl = video_ioctl2,
++	.mmap = v4l2_m2m_fop_mmap,
++};
++
++static void mtk_vcp_video_device_release(struct video_device *video)
++{
++	struct mtk_vcp_video *dev = video_get_drvdata(video);
++
++	v4l2_m2m_release(dev->m2m);
++	destroy_workqueue(dev->workqueue);
++	v4l2_device_unregister(&dev->v4l2);
++	put_device(dev->core);
++	put_device(dev->vcp);
++	kfree(dev);
++}
++
++static int mtk_vcp_video_probe(struct platform_device *pdev)
++{
++	struct mtk_vcp_video *dev;
++	int ret;
++
++	dev = kzalloc_obj(*dev);
++	if (!dev)
++		return -ENOMEM;
++	dev->vcp = get_device(pdev->dev.parent);
++	dev->core = mtk_vcp_vdec_get_core(dev->vcp);
++	if (IS_ERR(dev->core)) {
++		ret = PTR_ERR(dev->core);
++		goto put_vcp;
++	}
++	mutex_init(&dev->lock);
++	INIT_LIST_HEAD(&dev->contexts);
++	ret = v4l2_device_register(&pdev->dev, &dev->v4l2);
++	if (ret)
++		goto put_core;
++	dev->workqueue = alloc_ordered_workqueue(MTK_VCP_VDEC_DEVICE_NAME, WQ_MEM_RECLAIM);
++	if (!dev->workqueue) {
++		ret = -ENOMEM;
++		goto unregister_v4l2;
++	}
++	dev->m2m = v4l2_m2m_init(&mtk_vcp_video_m2m_ops);
++	if (IS_ERR(dev->m2m)) {
++		ret = PTR_ERR(dev->m2m);
++		goto destroy_queue;
++	}
++
++	strscpy(dev->video.name, "MediaTek VCP decoder");
++	dev->video.v4l2_dev = &dev->v4l2;
++	dev->video.fops = &mtk_vcp_video_fops;
++	dev->video.ioctl_ops = &mtk_vcp_video_ioctls;
++	dev->video.release = mtk_vcp_video_device_release;
++	dev->video.lock = &dev->lock;
++	dev->video.vfl_dir = VFL_DIR_M2M;
++	dev->video.device_caps = V4L2_CAP_VIDEO_M2M_MPLANE | V4L2_CAP_STREAMING;
++	video_set_drvdata(&dev->video, dev);
++	ret = video_register_device(&dev->video, VFL_TYPE_VIDEO, -1);
++	if (ret)
++		goto release_m2m;
++	platform_set_drvdata(pdev, dev);
++	dev_dbg(&pdev->dev, "registered stateful VCP decoder as %s\n",
++		video_device_node_name(&dev->video));
++	return 0;
++
++release_m2m:
++	v4l2_m2m_release(dev->m2m);
++destroy_queue:
++	destroy_workqueue(dev->workqueue);
++unregister_v4l2:
++	v4l2_device_unregister(&dev->v4l2);
++put_core:
++	put_device(dev->core);
++put_vcp:
++	put_device(dev->vcp);
++	kfree(dev);
++	return ret;
++}
++
++static void mtk_vcp_video_remove(struct platform_device *pdev)
++{
++	struct mtk_vcp_video *dev = platform_get_drvdata(pdev);
++	struct mtk_vcp_video_ctx *ctx;
++
++	get_device(&dev->video.dev);
++	mutex_lock(&dev->lock);
++	dev->disconnected = true;
++	list_for_each_entry(ctx, &dev->contexts, node) {
++		mtk_vcp_video_shutdown(ctx);
++		vb2_queue_error(v4l2_m2m_get_src_vq(ctx->m2m));
++		vb2_queue_error(v4l2_m2m_get_dst_vq(ctx->m2m));
++	}
++	v4l2_device_disconnect(&dev->v4l2);
++	video_unregister_device(&dev->video);
++	mutex_unlock(&dev->lock);
++	put_device(&dev->video.dev);
++}
++
++static int mtk_vcp_video_suspend(struct device *device)
++{
++	struct mtk_vcp_video *dev = dev_get_drvdata(device);
++	struct mtk_vcp_video_ctx *ctx;
++
++	v4l2_m2m_suspend(dev->m2m);
++	mutex_lock(&dev->lock);
++	ctx = dev->active;
++	if (ctx) {
++		mutex_lock(&ctx->lock);
++		ctx->discard = true;
++		mtk_vcp_video_close_session(ctx);
++		mtk_vcp_video_fail(ctx, -EHOSTDOWN);
++		mutex_unlock(&ctx->lock);
++	}
++	mutex_unlock(&dev->lock);
++	return 0;
++}
++
++static int mtk_vcp_video_resume(struct device *device)
++{
++	struct mtk_vcp_video *dev = dev_get_drvdata(device);
++
++	v4l2_m2m_resume(dev->m2m);
++	return 0;
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(mtk_vcp_video_pm_ops,
++			       mtk_vcp_video_suspend, mtk_vcp_video_resume);
++
++static struct platform_driver mtk_vcp_video_driver = {
++	.probe = mtk_vcp_video_probe,
++	.remove = mtk_vcp_video_remove,
 +	.driver = {
-+		.name = "hi1336",
-+		.of_match_table = hi1336_of_match,
-+		.pm = pm_ptr(&hi1336_pm_ops),
++		.name = MTK_VCP_VDEC_DEVICE_NAME,
++		.pm = pm_sleep_ptr(&mtk_vcp_video_pm_ops),
 +	},
-+	.probe = hi1336_probe,
-+	.remove = hi1336_remove,
 +};
-+module_i2c_driver(hi1336_driver);
++module_platform_driver(mtk_vcp_video_driver);
 +
-+MODULE_DESCRIPTION("SK Hynix HI1336 camera sensor");
++MODULE_ALIAS("platform:" MTK_VCP_VDEC_DEVICE_NAME);
++MODULE_DESCRIPTION("MediaTek VCP stateful V4L2 video decoder");
 +MODULE_LICENSE("GPL");
 
 -- 
