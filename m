@@ -1,101 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797174462;
-	b=egNvSBdNBjlfVKR015iQxKN9UzgVOrZpyb8lsDLsGON4PoTWZbEV6VSelYjLCqkHCTCY
-	 Gxcx9VU1IHxPJGVYA7r0rdpUuparS5YKjhjqOUJs3p3ASuW61zfNtkqd9K4FolVlrMMhQ
-	 FsWdvRGjGjAnsseSFbi2A7cHmePkGWH4pd7IdycSjoSUAehNzD1e8ql7EISWEYL1fGoLq
-	 Qu3yXNZSkvjJDIVGvV4bkxb5mKHUcZtLHk/ImVOdbeQBYWbYx9ny350YXUgRq9vhVIkam
-	 yKc+Mks507+qqJMleUgfPYogIHExCnE1SBMKlxYOyiyx/dc0fjC06aOx1jomKKvhYww==
+	t=1797174465;
+	b=lG5Ul/FhU4y+eVDIa/rVyGGtkUgHJ0cmtTK7NgyVIafslhQfLQMzhFzsGhFNNPxQJ+Fl
+	 +FPSUEBVd3wFKFP9SAr0EioWLbZuIOcCKaFVn2Q7BLmfU/G1JLKeCXzWqTk2Pc1Po+S1v
+	 JMNaOVW2NNgBzOiB8oobLt5vafCBmzRJDOq5lxna4QPO7wF7PFQUjNcrEydXiP5YoD0xY
+	 FIXaxs9uKDWLhg3i7RPE7aN/cg0sx7TOik5+kQC523/kPpKWduka95aWhn7Gc8sfipFMZ
+	 d1AMl9Oh7IxW410OmPeonJb4wk+4+7LweEIleL/uccKAReyQ3YZs71A+ThiYOsfO18A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797174462;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797174465;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=bgYHz6i58Qef3K+yPFCAy+ZXZcw3kYCd8W/xe7PJv4E=;
-	b=lQaQfFd+y4CwTZOv0wCeGpASFCW/NtkZfa7ClSwLXom1WjxQVmsgZvLocSDlo1cUf41L
-	 kNTrxKUAe0o+2NcLRsRFu+6OfRhiQaCX3Yk8NQ25EtBhryuFashHQR89Wm+CYcxE9/6lF
-	 yZzxn4oihujiznCZguGh5netDIHLfUQz+rsENtRqBJ5kNP6fEyzqvZd7rDSOMX0cTO4J3
-	 iWHEQM0PKpcRfToXL2y9OEd1LeW/u3xJz16p6HEfAKj51kY89d3yLhXOsc4aZayd5lj3n
-	 Y8ZXaUfwioU4TsUObBh8eP7U/hpp8PZwe9XawvunFF5A3BWn1I3J+TFPoabQYTgnyHQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=SxnpKG9Y9dc+h+lGgheesO0Nn9VXwPHmK3xZyk3Mk00=;
+	b=VwGcDfhDYigcXnrXo93ICmI3E72DuDAsN6ImLjRWhDGhceYk+usMXEx7EnDwAKVtAV1H
+	 UjDQL7hZVPmc51ng6u0ACzheXnGPef8f3uoFw+tybLdaOSw10S56eDyulKNiANV1LuoD0
+	 fY5srQOnKlkngpGYgRLPFbwvQfKAjznshID/fG4zn4HPE8B8nHjIudaeAGkUfOZsAdX6y
+	 WlpeWLWztRAOJJGH5/SGxNkf9Qz6U4wEmn5w5HespQxkqxCFwj7uhRs/fGuomNZDoqEiK
+	 tnA9bvtju+so40OODqml07kOFwExCppf7jVAV+9WNs2OS6Aene91xn9NWjZu5aWLYGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hMnIKKRL;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yYumoeBE;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE9E3606A336
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 15:07:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE9E3606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F522606A32E
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 15:07:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F522606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hMnIKKRL
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38747f42472so3851431eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 07:07:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yYumoeBE
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so21255165e9.2
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 07:07:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797174461; x=1797779261; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bgYHz6i58Qef3K+yPFCAy+ZXZcw3kYCd8W/xe7PJv4E=;
-        b=hMnIKKRLPUJdc+S09CSxmFPfuHnBzdFeCvKks/o6qxs6LoBsyX/BbKAyCp3PK84alC
-         y3vANUoA8VFOpPvmdzMjl1nGMg6vOpReWYH84/mtHgGG9Ec9Cc14/63WSdrsOE0eaDTe
-         UbiRS7LsDN+10CUDdjy9M4/SYd7RNnAtQDQHi1kkSVdMiFCGjZdlMXzH3sdB9nktOq/S
-         LKFiwodX2aJSQdWNTVajkM5TLD8XhtMeZ9RwMwiqUBRI3w/hRajQ4x//IivQZyg/b8nH
-         Bp24h5ehes2150xA4Y5LvrBRFofjJFmoLYbFYVTNssyg0kEYTZbk494jEdry/ylu+FGV
-         6nIw==
+        d=gmail.com; s=20260707; t=1797174464; x=1797779264; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SxnpKG9Y9dc+h+lGgheesO0Nn9VXwPHmK3xZyk3Mk00=;
+        b=yYumoeBEChoGU93weblBwyeXigUcyg6QAgdHMEC2uBiSqtjqCYxbtt50bo3SzSRhQ0
+         IqOxE6szrc2vx5elO2FRVVNkwp6OOhYy2whwhUa2jBz2tXkkYkrAk3E65HPWtzOypqdy
+         o0iKgtynn1dmD+PI7HH5NoqWIiuzZyXehLqCyz6rn8dF71Rbs2D8pcg1E/NDKu3Z7BqF
+         JP1B/XVsALJmwquEmh2O7zN+5SQwJQ0gSs7Td/0nr6j5/6d6r3rHg7VVEHQm63+H+EQR
+         vU+A1IYFfSFBH6loROfEHifiqGDXOhIZ0ikrKg6gcDnhJPhEvUdNaMa6NIn86z8cOOzR
+         +ZLw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797174461; x=1797779261;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bgYHz6i58Qef3K+yPFCAy+ZXZcw3kYCd8W/xe7PJv4E=;
-        b=Hgnz2/pAxODF9gsZD8hoNPml6uA4wcr4lnodGzrYMcqq4eQVQ+iDeehiuSLOWdedNO
-         usTI4Flwk6TFnf8ygmmRQhXHKgkQWAe5hflsxJxd0/53CmmBqdaabIBOSL00txPYrfxP
-         QT+JloqN7ZTK45ds+XcmiCdFCQnE97n6XsIUrAKW5vmEmI7UPJBJyQD/kGWSdsG8g/yL
-         O6syswW4h3nD4cjhxiIzEvzT/UH/aptlYlbqAAK1uL++G4teYIPuUGr3uWwhvULEvpgl
-         pUi/NNTnh3Nm3acGVr6H9egCDwLKkod5EqaHqOh58mgtMdbpJ6DezFHvLlfc3pIxD5wZ
-         UAWA==
-X-Forwarded-Encrypted: i=1; AL+hErGT9/oR+Sv5lH3EiHNDoCEzqEz1zkxVpCkZhCxZmOxHsBol+mtuvrHpY1kYT9xju+Ey6v4TClEFpnlAuZg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPwYSTrVaudTwnXijnCxY7C71aJu2vJs/sK+mTSF61VcEDKbTZ
-	+D2R6bDxgm0qAX544wdY9HVHHXTwYYIO3WF8qST+6WC9dd1h0VJh3zKK
-X-Gm-Gg: AZFdTZd0yG5OVHI6SIoDakOg0szl+67nQab2SEqMev6Yzq8h3rNSOtyGWksdDKX8JKc
-	uKEiE818yWgISd1mRNt0rV5kNiCvnSvSXeZj+m6Yxcq1lxJnzW4vFqGbQJApQ6qw1UEfEAcG9KU
-	HJzWA9vQ+JA+Kg1NkKZit4OBLK2OQforv/o4B8CVgaCTvyfFe8xS9Swn+1v051sxitD2zGm+GNu
-	L1UiVg5J3P+2w8kiLhgoUIS1M1fuXlgnnor06pC4ZGl7EG9Rfg43d7TKXkX5JQGNS/77TP8k9Gp
-	PMYzBkL+b6dphUeXAdEZIy2MD7GA/q/vvTZfeWp6cuc9f2Nhf41TR8wNyAIthdFgwAYA65S+THG
-	PkHyS2yZ12u2O2ER/2QZre+/aIdydMOE+t7x0D00LwNQM47GZb8ZHYSsJAUiCnwovbyfIRxmU8R
-	wUcIo1a6lpMqUWw18rlC6R912mJTePmX5o96xPqisHjeQydoI2K8pOivPBD1n2ggg19tBNmKkfD
-	9+sMRgWaBz2Dlo8OjesAe3gakaC9HJEK91Q3O2ttfak7uGqRYDwJB1vOoEwzQA6UeCqDIcImE4Y
-	hNIZEXJocZYf+tOA6AO7a/cYq6NxFFiaIKo=
-X-Received: by 2002:a05:7300:2145:b0:388:1c1c:1daa with SMTP id 5a478bee46e88-389fc98da4dmr4930799eec.35.1797174460789;
-        Sun, 13 Dec 2026 07:07:40 -0800 (PST)
-Received: from pve-server.rlab ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7702c4asm18536129eec.22.2026.12.13.07.07.36
+        d=1e100.net; s=20260707; t=1797174464; x=1797779264;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SxnpKG9Y9dc+h+lGgheesO0Nn9VXwPHmK3xZyk3Mk00=;
+        b=zjfnQuQ4Oz2ouJxj2j85RQ3QBntRxl81UCyPyhfjPR+KNquhyVuFW+T2ombBokgips
+         XDKuznOjCjdvYxCn260ajhBwJrwSJtWSVr3gWcGTxu/jb5/UEO1FYe8NJKkebdvlosw4
+         1YboBFhvvAT+0m2FANp3tPUZHibmRoQuY1wIM0rc8Akxoz0w2IQNrJ4PZU+eBn/42ZRS
+         VRvJnO5r0rEH5YwMVHQwtUvd+D8t/IXx3VHO/rGE/woTJ9r5RNSltMRlP96Oe3nOfoCk
+         daMUOUnfMaklwUBnFGH6c9Q19mkPP6DbqhcuUTBzUFuii1VhJp+SNY4Vz/0Tz2XvPf7V
+         ciNQ==
+X-Forwarded-Encrypted: i=1; AL+hErFLXkOgjonrR0aaOxT8133T/G69f6SAk0yS98d/3+kWN5vaWyDMm+FaymdFAVxS/vIuOSDeJIOGr/xRBAU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Jzj/b4eVm1zw4bd24KzFpNOBknj5WnYGoVdghICZbo1c69vGs
+	WqLmgqGPHBDTXnRG6B1paIX7gvCbuvjMdryoLv0bh6S+qdyqqV0LJ1zu
+X-Gm-Gg: AZFdTZfSPllpEBPSsaYtpSPthDGIzZJuakYA64S0Tkl+b/NBxHQIfigFeNNmIOI0uJy
+	OZAWjz39N1kJlzEwEwaDrWabh+gKsmJGnqrla4/TYFAvJb3ey6k8Z2Td2dtelaJWkLcNzOqxdd0
+	CuQnCkfIblyQcboy3WQP1GnBZdcCpK9VJlIfX0dX/TsGdQzXsggJUhhAcPgdiz8en4RH7jUTF5z
+	AbgDH4Lb7cgqFQ2YHJG5g6N/wWe5QiDykvyr0XY1DHWRCoMbfmW5ifs7r6Pr1SJIwKyXJ1VD+bl
+	cHXE2a6AWELIcUuVVRL1Lw5bEYsAYLdoEag7QXLsm6YbW3t5WRG5Zq7NqhPVjn2UC2JgxsSvkJw
+	NmDhzub5wxiPotariFzjdvSKSTLAYgPW5Ge3XN0cFixS+g96MgZ4sIbTMn9M8FF4cASDvUWgQvO
+	ghX9zYiAhC9BQq9UqpksrBA9CEXDd9az7OgJRWYB8Duwb2sh/97eFdKp4AgcIVW5Z//D9g3hjW7
+	Gk+cgLaMIfPM9uI51qYgndceTijx5HThRlFqDMj6N8dlTdTUdAuXYLOqyOPFbPYwJRwl/MO33jP
+	9I6wDbfurslZuThZfs0n7aZnKaWOIEOzi4DG0odXiOxmxQ==
+X-Received: by 2002:a05:600c:350f:b0:4bb:56bb:1196 with SMTP id 5b1f17b1804b1-4bc36891fabmr67377585e9.23.1797174463900;
+        Sun, 13 Dec 2026 07:07:43 -0800 (PST)
+Received: from DESKTOP-7KDDCQ4 ([46.2.218.167])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28b118dasm144826405e9.2.2026.12.13.07.07.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 07:07:40 -0800 (PST)
-From: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-To: nvdimm@lists.linux.dev
-Cc: linux-cxl@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Muchun Song <muchun.song@linux.dev>,
-	Pavithra Prakash <pavrampu@linux.ibm.com>,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-mm@kvack.org,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Subject: [PATCH 3/3] dax/bus: fix self-deadlock when devm_add_action_or_reset() fails
-Date: Sun, 13 Dec 2026 20:37:17 +0530
-Message-Id: <2eb7b4c2051bce0d1e97903eee938e013cbdd4b3.1797170921.git.ritesh.list@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <cover.1797170921.git.ritesh.list@gmail.com>
-References: <cover.1797170921.git.ritesh.list@gmail.com>
+        Sun, 13 Dec 2026 07:07:43 -0800 (PST)
+From: Kerem KIRMACI <kerem300yt@gmail.com>
+To: Richard Cochran <richardcochran@gmail.com>,
+	Yangbo Lu <yangbo.lu@nxp.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] ptp: Protect max_vclocks reads with n_vclocks_mux
+Date: Sun, 13 Dec 2026 18:07:39 +0300
+Message-ID: <20261213150739.916-1-kerem300yt@gmail.com>
+X-Mailer: git-send-email 2.53.0.windows.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,44 +102,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__devm_create_dev_dax() runs with dax_region_rwsem held for write and
-registers unregister_dev_dax() with devm_add_action_or_reset(). When the
-devres allocation fails, devm_add_action_or_reset() calls the action
-right away and since commit 6f6544f27e41 ("dax/bus.c: fix locking for
-unregister_dax_dev / unregister_dax_mapping paths") unregister_dev_dax()
-takes dax_region_rwsem for write unconditionally. The task then waits
-for a lock it owns and the bind never returns.
+ptp->max_vclocks is updated under ptp->n_vclocks_mux in
+max_vclocks_store(), and n_vclocks_show() already acquires
+ptp->n_vclocks_mux before reading ptp->n_vclocks.
 
-Use devm_add_action() and undo the registration by hand with the lock
-held. Basically the same steps as unregister_dev_dax() and the rest like
-the ranges and the last reference released by the common error exit.
+However, max_vclocks_show() reads ptp->max_vclocks without holding
+ptp->n_vclocks_mux, and max_vclocks_store() performs its early
+max == ptp->max_vclocks check before acquiring ptp->n_vclocks_mux,
+causing a data race and a TOCTOU window under concurrent sysfs updates.
 
-Fixes: 6f6544f27e41 ("dax/bus.c: fix locking for unregister_dax_dev / unregister_dax_mapping paths")
-Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Acquire ptp->n_vclocks_mux in max_vclocks_show() and move the
+max == ptp->max_vclocks check inside the mutex-protected section of
+max_vclocks_store().
+
+Fixes: 73f37068d540 ("ptp: support ptp physical/virtual clocks conversion")
+Signed-off-by: Kerem KIRMACI <kerem300yt@gmail.com>
 ---
- drivers/dax/bus.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Tested in QEMU/KVM on linux-next (7.4.0-rc6-next-20261211) with
+CONFIG_PROVE_LOCKING=y and CONFIG_PTP_1588_CLOCK_KVM=y under concurrent
+4-thread max_vclocks sysfs read/write stress (1200 operations) with zero
+errors and zero lockdep warnings. Also verified clean apply on net/main
+(035e85510185).
 
-diff --git a/drivers/dax/bus.c b/drivers/dax/bus.c
-index 7c750665ae74..be0f2bf23302 100644
---- a/drivers/dax/bus.c
-+++ b/drivers/dax/bus.c
-@@ -1539,9 +1539,12 @@ static struct dev_dax *__devm_create_dev_dax(struct dev_dax_data *data)
- 		goto err_put;
- 	}
+ drivers/ptp/ptp_sysfs.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
--	rc = devm_add_action_or_reset(dax_region->dev, unregister_dev_dax, dev);
--	if (rc)
--		return ERR_PTR(rc);
-+	rc = devm_add_action(dax_region->dev, unregister_dev_dax, dev);
-+	if (rc) {
-+		kill_dev_dax(dev_dax);
-+		device_del(dev);
-+		goto err_put;
+diff --git a/drivers/ptp/ptp_sysfs.c b/drivers/ptp/ptp_sysfs.c
+index 8e0e0aa09..f547c1dc6 100644
+--- a/drivers/ptp/ptp_sysfs.c
++++ b/drivers/ptp/ptp_sysfs.c
+@@ -287,8 +287,13 @@ static ssize_t max_vclocks_show(struct device *dev,
+ 	struct ptp_clock *ptp = dev_get_drvdata(dev);
+ 	ssize_t size;
+ 
++	if (mutex_lock_interruptible(&ptp->n_vclocks_mux))
++		return -ERESTARTSYS;
++
+ 	size = sysfs_emit(page, "%u\n", ptp->max_vclocks);
+ 
++	mutex_unlock(&ptp->n_vclocks_mux);
++
+ 	return size;
+ }
+ 
+@@ -305,12 +310,14 @@ static ssize_t max_vclocks_store(struct device *dev,
+ 	if (kstrtou32(buf, 0, &max) || max == 0 || max > PTP_MAX_VCLOCKS_LIMIT)
+ 		return -EINVAL;
+ 
+-	if (max == ptp->max_vclocks)
+-		return count;
+-
+ 	if (mutex_lock_interruptible(&ptp->n_vclocks_mux))
+ 		return -ERESTARTSYS;
+ 
++	if (max == ptp->max_vclocks) {
++		mutex_unlock(&ptp->n_vclocks_mux);
++		return count;
 +	}
-
- 	/* register mapping device for the initial allocation range */
- 	if (dev_dax->nr_range && range_len(&dev_dax->ranges[0].range)) {
---
-2.39.5
++
+ 	if (max < ptp->n_vclocks)
+ 		goto out;
+ 
+-- 
+2.53.0.windows.1
 
