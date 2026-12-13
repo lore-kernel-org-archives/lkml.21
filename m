@@ -1,84 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797171829;
-	b=BAY55iC8zifFI5OYVvUJbtB3Cw6YGLsVO/7811KNqwehQ8yShy9zk0JdJROdxktn63rU
-	 WdPdGIDhYQUs4GxKLq0Dajv6f4viUdhyVQ/KIPVruCSydtXH6b/EcN7mKduD8vpyPOnZk
-	 0tNCu5Ebv+er7e5ZnmyTjicTLMAzK05EAQ3ZYLw21404yyCRxt2vCkH2E3vFfgVuFlKUc
-	 2N2gVwpWV2UbSI/5/jO8jGNZuMjIBwEW+3uh4NQ8Z7cFc+AisK0E41Nh+bh6BJVPvqLpx
-	 i/gg5YOJDrnypdV6ZSJww6M2wFhsyO/SMY9Ca9atVwG8EgrXif/rlb9UQQxMq9DxTyA==
+	t=1797171903;
+	b=OiXhMBB4PKWROx4Pl3nqMhOxJ2KTY9mZE3lzSEyntSYDLdg94f9knGu3zIIJQamHPJkY
+	 +0u8MDgNk9m6Wr4ZXgmPxUD+/ffwWElwMD7qDcZhmPw14M8TxaKIq85njhSip/uANUof7
+	 kYd0yKnrRKYpu3V0Tx5r7XXa07d+HQiJwwiuuhhzAhmJI+AP5eX2JtI2fKh0vo3OehWE4
+	 Cu94O87Dd/OdDr3dqz/nkHtDiQ6bB86gRr+VLuBkF7+IRmOa3L/xfVRJ/jyXP/ZBVsY/v
+	 m18aoQ086epGUobJQ0tRQVFujHncv7zaeBU/X/SdSruqaBVfAkYXArumTWbm3nQTVJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797171829;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=pNE+zJ02dQCi3AuPqK0JwtWPs1dsjUzwHV55Ta/0Em4=;
-	b=B+xWUq8RottWBJcLLEmeVZUc4btN+baGJvSP62i+pVbhpMnNmv96Rtc6ec/LgN7ejOvv
-	 Mx0EXUs3Qt+4yg5bG17CikCx0itF+Nt2MVIKRVP6dEcQDIqkp1+q/xiZq/Zk27TLvOh0L
-	 wMW0j2vInsb+a7bLisCtNQAJvaiU9Knws3N4LSAShzRcB/jJjjyVfFtX2yMSoIBS7ZkF1
-	 Ud0cliNpLa7fTOQWoBbVgROE3qSyJy2LhF6NZXdiGKU8bNOLSjWqm82ZhibAmVONHFKxm
-	 yzPGCE//fLThMMaAmr/jEDcoqQ9RGf1b+RO3UZfntGbB7kDbaAFuAujSpJsgRKZvR9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171903;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=kCwkfbnekfZDn0CIdNb/dRjCfaVblnqSeXIjF7V8Yqc=;
+	b=eixRdN62iRQGnezP1pwWzbHwPWUyTkUWXVHxeASylaYDOtcPzIRDBbFSnofdCH6YJCYz
+	 NY/tEc3eEEe8xcUtHh/WfTPBeNgt0aql8UBIamUtZzcEJxTbC2Leh17T0TNompSAMU3vc
+	 TqbrjK5aLG60C07Nc71YqAozdKo/ow4BhGymnT/iHQQX8zCTJhzk/KU6l8GXFAmJ67wJY
+	 We9i20EUVNE90rZhh0eA3JMAfPuuDwqy7x6hZXCJS2EKC0+btrJBQ8PaqEPStQ/1KDBYr
+	 v3/X2vWirmYbKPYJNwTLn5Ldswoo0jyMsT7MlhIls8Vbzkv+uUslZUGgBbJfl0hWMlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OYw2fszW;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBedIzhu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EF89606A327;
-	Sun, 13 Dec 2026 14:23:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EF89606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C52EE606A31D;
+	Sun, 13 Dec 2026 14:25:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OYw2fszW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797171830; x=1828707830;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=eeZs9KcGu/aaRxSm/HQXiC1qe6aP+r0cDbt4lZcS/8I=;
-  b=OYw2fszWtEikeesinTQLH/yy/5pETvoXrPinTyNu+sAKNOBTLay7y+Uq
-   mXFYrYwDP7dTo0kOnSt5LVduWmJye7XdXoqsPg/kZLMGeWLOjx8tmzJ09
-   PfQhx86tCm0+gxM7/AWl6pEjtvy4pfswO5n//rp5UNJRJgDdFLCcJV+BJ
-   CwVRNxcSGIiNrNGCr5YHImV8r1qRU35aeynePNmD6eX36jpNZqfk8vJ6/
-   0797LGbJW2DbK0yJcLCkZKk4clJhQIo8rHFHIgqqTxZAfY/aEEWshbbXz
-   iV81+zGWadh6ft3E6NTLethbKgOpUECW7UsiXp1aUwgt3e9zTt9rFowxO
-   A==;
-X-CSE-ConnectionGUID: IYG+cmqJT3OxvwIao3OOxg==
-X-CSE-MsgGUID: HNHipldmQdKh/FMeMVxu3w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="957543"
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="957543"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:23:49 -0800
-X-CSE-ConnectionGUID: lnszJY4NQFix2AtZM7NT3g==
-X-CSE-MsgGUID: zxYM8+fvQV6aIBhrw2nXjQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="16156963"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:23:45 -0800
-Date: Sun, 13 Dec 2026 16:23:43 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: venkat.yadlapati@yahoo.com
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	=?iso-8859-1?Q?N=EDcolas_F=2E_R=2E_A=2E?= Prado <nfraprado@collabora.com>,
-	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH 4/4] iio: adc: mt6359-auxadc: Disconnect the VIN pull-up
- on errors
-Message-ID: <ax6qb45f0mSLkqOq@ashevche-desk.local>
-References: <20261213-aries-auxadc-fixes-v1-0-36cddec191d3@yahoo.com>
- <20261213-aries-auxadc-fixes-v1-4-36cddec191d3@yahoo.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBedIzhu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15DBD1F00936;
+	Sun, 13 Dec 2026 14:24:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797171903;
+	bh=kCwkfbnekfZDn0CIdNb/dRjCfaVblnqSeXIjF7V8Yqc=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=BBedIzhuDHf/5xX3Cxpe4r0UjRwBTnS+aHQ1J3jhZszVpBNgs1TvuSwkEwu0tsldI
+	 HqwsUekx/dk3zF8dm5Gh+o39xal8X1R+eDeczJhO7GMtSpjRyj01EOVLaIGXiD+NOp
+	 A74IcRVmqywSZaHOpyhmB7lSm80N2ApfBgekEGkSV3+DVP7MptCII1B+hMrqNwWCZM
+	 GeZx/hl5f6iw/QKxV1tYZRht2rpoepnEG0D9hw+RVBPDvnauQfmFUQUEXHvm7J4vqb
+	 W5n+vGf91GI8FXhmxVQbiotKfJcMr5F6g8VyF8VBbQSck+HycaMfxMEdEnYK1RwEno
+	 LLkAR3rvsr8kA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,47 +49,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213-aries-auxadc-fixes-v1-4-36cddec191d3@yahoo.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v9 00/11] kexec: Rework segment loading and fix CMA
+ retries
+From: Mike Rapoport <rppt@kernel.org>
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
+ chenhuacai@kernel.org, kernel@xen0n.name, maddy@linux.ibm.com, 
+ mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, 
+ ritesh.list@gmail.com, sshegde@linux.ibm.com, pjw@kernel.org, 
+ palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, tglx@kernel.org, 
+ mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, 
+ robh@kernel.org, saravanak@kernel.org, akpm@linux-foundation.org, 
+ baoquan.he@linux.dev, rppt@kernel.org, pasha.tatashin@soleen.com, 
+ pratyush@kernel.org, ben@cressey.dev, leitao@debian.org, 
+ mpilaniy@redhat.com, yeoreum.yun@arm.com, coiby.xu@gmail.com, 
+ Yeking@Red54.com, prudo@redhat.com, bradley.morgan@linux.dev, 
+ sourabhjain@linux.ibm.com, blum@kernel.org, hbathini@linux.ibm.com, 
+ qirui.001@bytedance.com, hui.wang@canonical.com, sohammetha01@gmail.com, 
+ guoren@kernel.org, gaohan@iscas.ac.cn, ionut.nechita@windriver.com, 
+ vishal.l.verma@intel.com, seanjc@google.com, ardb@kernel.org, arnd@arndb.de, 
+ tzimmermann@suse.de, kas@kernel.org, rick.p.edgecombe@intel.com, 
+ mhklinux@outlook.com, piliu@redhat.com, shradhagupta@linux.microsoft.com, 
+ thuth@redhat.com, ebiggers@kernel.org, me@linux.beauty, 
+ mclapinski@google.com, graf@amazon.com, tangyouling@kylinos.cn, 
+ x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+ loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
+ linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, kexec@lists.infradead.org
+In-Reply-To: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+Date: Sun, 13 Dec 2026 16:24:44 +0200
+Message-Id: <179717188470.3624414.12619726060857444333.b4-review@b4>
+X-Mailer: b4 0.16.1-dev
 
-On Sun, Dec 13, 2026 at 02:03:00PM +0530, Venkat Yadlapati via B4 Relay wrote:
+Hi Jinjie,
+
+> ARM64, LoongArch, RISC-V, x86 and Powerpc build the elf core header
+> and place it together with the initrd and the DTB with almost identical
+> code.
 > 
-> When a VIN conversion fails, the pull-up stays connected to the input,
-> loading what is connected to it. Disconnect it in all cases.
+> This series reworks that path into common helpers that the architectures
+> reuse, and fixes the CMA page and elf core header leaks in the arm64
+> and LoongArch placement retry loops.
+> 
+> The patch organization is as follows:
+> 
+> - Patch 1 moves the release of the elf core header into the generic
+>   post-load cleanup, so that the architectures no longer free it
+>   themselves.
+> 
+> - Patch 2 adds the common helpers for reuse.
+> 
+> - Patches 3-7 convert arm64, LoongArch, RISC-V, X86 and Powerpc to
+>   reuse the common helpers
+> 
+> - Patches 8-11 fix the CMA pages leaked by the retry loops and
+>   the loop that makes no progress
+> 
+> Tested with kexec_file_load() on arm64, LoongArch, RISC-V, X86 and
+> Powerpc under QEMU, including the CMA retry paths, loading a crash
+> kernel and booting the second kernel, with the agent help.
+> 
+> This series is also available at:
+>         https://github.com/ruanjinjie-eng/linux/tree/kexec_rework_cma_bugfx_v9
 
-...
+I didn't dig into all the details yet, but the approach seems good to
+me.
 
-> -	/* If any sampling error occurred, the retrieved value is invalid */
-> -	if (ret)
-> -		return ret;
-> -
-> -	/* ...and deactivate the ADC GPIO if previously done */
-> +	/* Disconnect the pull-up even if the ADC did not complete. */
->  	if (desc->ext_sel_idx >= 0) {
->  		ext_sel = FIELD_PREP(MT6363_EXT_PURES_MASK, MT6363_PULLUP_RES_OPEN);
->  
-> -		ret = regmap_update_bits(regmap, cinfo->regs[desc->ext_sel_idx],
-> -					 MT6363_EXT_PURES_MASK, ext_sel);
-> -		if (ret)
-> -			return ret;
-> +		adc_stop_err = regmap_update_bits(regmap, cinfo->regs[desc->ext_sel_idx],
-> +						  MT6363_EXT_PURES_MASK, ext_sel);
-> +		if (adc_stop_err)
-
-> +			return ret ?: adc_stop_err;
-
-You don't need ternary, right?
-
->  	}
->  
-> +	if (ret)
-> +		return ret;
+There are a few nits in some patches and they are still missing acks
+from arch maintainers.
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
+Sincerely yours,
+Mike.
 
