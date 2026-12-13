@@ -1,57 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797177609;
-	b=sKAWBhTugio/3Adim2iLs2gP5ly403nYWUFbSkHzZVyTwjW5gV79/orjRvE88PeY7ufL
-	 lvpI4TK/dQlnLTh4k1CL+3tu3dhU/aeZ0r/iGB6G39wZqOdccHwKuDtlSuPTSbQK0bJpt
-	 rkOLYcF4Wol6JJ5HEpUUc5cWBlmzIe6NypmFtvLTXEHl2Djwpv7dw7VpqDErBYG2wLkh2
-	 Mq9kGXw53vpXX+3gewIeDHCF0IogjezOlHmMkhSi4x/TSTyjd8r2z4GiX+iwFujWa93FE
-	 rFy9jpXNVpYJ6FWU16X8aUcQs2rjV5O44fhW8a7eexnPhA4rCh4/4iDGxf1UAtCNQaA==
+	t=1797177698;
+	b=ANsocoCP/dfeLW1sB/FpCulOSUecnfHMsNrdM943D/RwP8SVZK5tl6QTcV7PpgP0k9V+
+	 S4+2+glQ6kGKQ1F5a1UrH7pJ4ocgaJFqDNngPRNCz/CTzNzBNDeKlTQyT0wmRVaDr9/xW
+	 1zyxKg8XR/DG9RihYtV+GlfDZNezAt5/R969ogKweEB3glzT2845M+apHP5NXvdEirwnk
+	 /LlNEGA6i7acG7tmrks8fSzvBTJ29tKU82LIdlFBqhs1oMtvYltKn1zK5Wd95O9uwh74P
+	 cWqk5RcWsVNklgy+NsARGrEljmqXQyNoUnkHNcXuVfX64gc7k55cesiXxFugazk6cig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797177609;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=4533l4gF+huwkNewMYT6RTDRK3nF0AZBfmkiONtU6Fo=;
-	b=FCWWpOUCGr4hVkfTikQPKJUwIdgKjn8rBCzTUN8c83NuNP0z39Q6Pyv/Srw5lKSqxGXV
-	 H9skC6fSZetYfVsQedMW7JumY3H3AfGMTiNqw1n2t2mJSDKUOX8SrJol+xiGBPa+6i9J8
-	 Z3RRtNv0UDUgvJ40mvjHaVu8L/vEg1U8r+8pPALDW3dnXetzgZbe48C87vayB6mLsMidf
-	 p6koZ8XnALIILGHdginipDQngCUtqyMwQtTbY4ctfbYdmraqPeB4dATexBzXCN0AzMfJS
-	 Qajq5r7A2nZ01MXSnCjC5S7J0wIC3tPVK+whDuuOQbd6pnN2mN6p+VCVIoTUejV7DDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797177698;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=54Oz3Vas/4Rpf19I66dNJHju62wLjW8I+AdBsB/AwWE=;
+	b=yQT9okmw/GkCKlLpXyTAAwzhTZIlJjcK2ONlS0O1MHn8rNIUn96eW690V2dbDLokcXth
+	 Chd9KV0TdiP3yETwWmCGKNAsdc3m3EDz2RIT0qr/JYB0tAjFmpakzoglA1NqnuaNoPqUW
+	 XJPkxSZ4hzHO1GnLUkr5DCUXSZd9cB0K94hgSzrjt4kk5Z1L1hcMyAqDDgbPQEHi4tRDo
+	 HqyeyzMXEtf42sE2BXvykMVcTvD8lt6pEgsMk9FTFLj6fS1eeQg3CSO942hiOchbGO767
+	 s6icXCK/dKMzmoCgfGzXqUqYYUI/v5l5R5V4uF7nH1ZIJ6SqFDgQXLchgzb99jtObPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ogi5ymbB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=RMw7tipT;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B1DE606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 16:00:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52C21606A31D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 16:01:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52C21606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ogi5ymbB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 289471F00936;
-	Sun, 13 Dec 2026 16:00:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797177608;
-	bh=4533l4gF+huwkNewMYT6RTDRK3nF0AZBfmkiONtU6Fo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ogi5ymbBJLMXf8uX4hhYDcnvGqcMdxJ6zUBr0CPuWp+gQxtPzTGtSau71o05WPpyZ
-	 m3C0PVAb1PeWa5VgRWIieh8V8Ev3pmXLIbkAh/ToMBIqVk2Q7oP5uF0gzwoS3Aqwai
-	 AD8vd9pCZMHMqB/BE7SxveMJXk0ZCaAd7fP9N9I1nw5PG+kbHqlbqwlB9e63AsUsu7
-	 EjqeQviY7kpk4QK8BBuC4XAgMHKovgAChRHww/weWM2oCl6+esslu85Id4v5dHBYbr
-	 QUoE3r3wtodCf64CmMpz6ay/vvxWC84F5ygwXubBsScqFNPehYsMBbfcZLmQQsqSaH
-	 2vamgFxAW9/6A==
-Date: Sun, 13 Dec 2026 16:00:03 +0000
-From: Will Deacon <will@kernel.org>
-To: Thomas =?iso-8859-1?Q?Wei=DFschuh?= <thomas.weissschuh@linutronix.de>
-Cc: Andy Lutomirski <luto@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64/vdso: Drop the special compat vgettimeofday.o
- handling
-Message-ID: <ax7BA-HHsVfW_lWJ@willie-the-truck>
-References: <20261207-vdso-arm64-build-simplification-v1-1-65146febc9d6@linutronix.de>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=RMw7tipT
+Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
+	by cmsmtp with ESMTPS
+	id ckmQxhBb7V16Icm0xxYFng; Sun, 13 Dec 2026 16:01:31 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id cm0wxGSIxDPUgcm0wxX06H; Sun, 13 Dec 2026 16:01:31 +0000
+X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b1ec15b
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=xNf9USuDAAAA:8 a=cioS2TkaAAAA:8 a=g1tRVodVyQJ8UQeqpegA:9 a=CjuIK1q_8ugA:10
+ a=2yfT1j2rbgQkTN9aXmwY:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=54Oz3Vas/4Rpf19I66dNJHju62wLjW8I+AdBsB/AwWE=; b=RMw7tipTfm4aX2/irWRHkGJLem
+	2+HaZECTHXWAcGFSOn8LG4x9UWxCzGQT46Ui+aF/+G6CurAME0p+QcFbuRxMESRMANt/btnmXYHfb
+	+6SoGOqDBs9ZDCQ6TZ233lkzFS0HTMB//E8+xroi0+uyOpcdKZ5Qfi85bbuRy6won2MmNaovsMHQg
+	V30tWnVVreIpC+WrsrHqpT2D+Tnz1FH4pmvIb0vEwEONQClBl6FeLGgiETY1Mm045rrQUG0KwOMQt
+	IoL8Z7P3y8aIZuDqOfhwNKK/Kk3lGwRygjNX/yHx6ACi0FU8AHwpp9ZcqC3nn6Q9h2D4l3olkCizr
+	Lioj8DHA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:34628 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xcm0w-00000003UrX-1L8Q;
+	Sun, 13 Dec 2026 21:31:30 +0530
+Date: Sun, 13 Dec 2026 08:01:29 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Emfox Zhou <emfox@debian.org>
+Cc: Maximilian Luz <luzmaximilian@gmail.com>,
+	Ivor Wanders <ivor@iwanders.net>, linux-hwmon@vger.kernel.org,
+	linux-doc@vger.kernel.org, platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH v2] hwmon: (surface_fan) Expose fan1_min when
+ minimum-speed command is supported
+Message-ID: <daec4557-a10f-4d95-adaa-6a7bb811fa5d@roeck-us.net>
+References: <20261213155048.306862-1-emfox@debian.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,25 +85,199 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261207-vdso-arm64-build-simplification-v1-1-65146febc9d6@linutronix.de>
+In-Reply-To: <20261213155048.306862-1-emfox@debian.org>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xcm0w-00000003UrX-1L8Q
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:34628
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 2
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfMXrM8adOJTdsBFWxWFRPWRZL2rPZ/qmAJc6j2CSGY6bkNt8cqb2yXoP6NoVCVZk04JMV8U3H38lupgklyq2ZLfM00b8QZaCRwWML/1CF4fBnqSIUKRr
+ 21uuh8kcKlerMUZ70yMZ+kxXavbda9dm0XJugWOeXFC94VOZg0GofCWOe1SXujB34bQ9Z7yvYhAvN4yW403zyxXDR45xsIGlkda/RxE1v7dFU/xePqw7miIw
 
-On Mon, Dec 07, 2026 at 10:40:42AM +0100, Thomas Weiﬂschuh wrote:
-> With the removal of VDSO_CFLAGS_gettimeofday_o, the special build
-> command has become become unnecessary.
+On Sun, Dec 13, 2026 at 11:50:48PM +0800, Emfox Zhou wrote:
+> The EC FAN 0x0b command sets a minimum fan speed; 0 restores the
+> default.  Expose it as fan1_min, gated by the has_fan_min property
+> added by the platform/surface patch (Message-ID:
+> <20261213055006.1963587-1-emfox@debian.org>).
 > 
-> Build the compat vgettimeofday.o object with the generic rules.
+> This is a floor, not a target: the EC keeps its own curve.  Reads
+> return the last value written; FAN 0x17 has no response on the tested
+> Surface Pro 8.  The payload is __le16; values outside 0..U16_MAX are
+> rejected.
 > 
-> Signed-off-by: Thomas Weiﬂschuh <thomas.weissschuh@linutronix.de>
+> The floor is cleared when the driver is unbound and re-applied after
+> resume or hibernation restore.  The Kconfig help now mentions the
+> control.
+> 
+> Tested on a Surface Pro 8: writing 3000 reads back 3000 and fan1_input
+> stays around 3000; writing 0 clears the request.
+> 
+> Signed-off-by: Emfox Zhou <emfox@debian.org>
 > ---
-> Intended for the tip/timers/vdso tree.
-> Follow-up to https://lore.kernel.org/lkml/20261204-vdso-generic-include-v1-2-8f4ed31bfbbd@linutronix.de/
-> ---
->  arch/arm64/kernel/vdso32/Makefile | 12 +++---------
->  1 file changed, 3 insertions(+), 9 deletions(-)
+> 
+> Changes in v2:
+> - Re-apply the requested floor after resume or hibernation restore.
+> - Clear the floor through a devm action after the hwmon device is unregistered.
+> - Keep no suspend or shutdown callbacks.
+> - Serialize the resume restore with hwmon_lock().
+> - Simplify attribute validation and visibility.
+> - Update the Kconfig help and documentation.
+> Link: https://lore.kernel.org/all/20261213055423.2066831-1-emfox@debian.org/
+> Link: https://lore.kernel.org/all/sashiko-outbox-266333@kernel.org/
+> 
+>  Documentation/hwmon/surface_fan.rst |  19 ++++-
+>  drivers/hwmon/Kconfig               |   7 +-
+>  drivers/hwmon/surface_fan.c         | 122 ++++++++++++++++++++++++++--
+>  3 files changed, 138 insertions(+), 10 deletions(-)
+> 
+> diff --git a/Documentation/hwmon/surface_fan.rst b/Documentation/hwmon/surface_fan.rst
+> index 07942574c..fb2740dbb 100644
+> --- a/Documentation/hwmon/surface_fan.rst
+> +++ b/Documentation/hwmon/surface_fan.rst
+> @@ -5,7 +5,10 @@ Kernel driver surface_fan
+>  
+>  Supported Devices:
+>  
+> +  * Microsoft Surface Pro 8
+>    * Microsoft Surface Pro 9
+> +  * Microsoft Surface Pro 10
+> +  * Microsoft Surface Pro 11
+>  
+>  Author: Ivor Wanders <ivor@iwanders.net>
+>  
+> @@ -13,7 +16,9 @@ Description
+>  -----------
+>  
+>  This provides monitoring of the fan found in some Microsoft Surface Pro devices,
+> -like the Surface Pro 9. The fan is always controlled by the onboard controller.
+> +like the Surface Pro 9.  The fan is normally controlled by the onboard
+> +controller; on devices that support it, ``fan1_min`` can request a minimum
+> +speed floor through the EC.
+>  
+>  Sysfs interface
+>  ---------------
+> @@ -22,4 +27,16 @@ Sysfs interface
+>  Name                    Perm    Description
+>  ======================= ======= =========================================
+>  ``fan1_input``          RO      Current fan speed in RPM.
+> +``fan1_min``            RW      Requested minimum RPM floor, 0 = default.
+>  ======================= ======= =========================================
+> +
+> +``fan1_min`` is available only where the fan node advertises support
+> +for the FAN 0x0b minimum-speed command.  It accepts a 16-bit RPM value; 0
+> +restores the EC default.  Reading it returns the last value written by
+> +the driver.  The floor is cleared when the driver is unbound and
+> +re-applied after resume or hibernation restore; both are best effort.
+> +No ``fan1_min_alarm`` attribute is provided: this is a control
+> +setting, not an alarm threshold.
+> +
+> +The driver also binds on Surface Laptop 5/6/7 and Laptop Studio 2, where
+> +only ``fan1_input`` is available.
+> diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+> index 18c682e1a..066cef947 100644
+> --- a/drivers/hwmon/Kconfig
+> +++ b/drivers/hwmon/Kconfig
+> @@ -2326,10 +2326,11 @@ config SENSORS_SURFACE_FAN
+>  	  have a fan, like the Surface Pro 9.
+>  
+>  	  This makes the fan's current speed accessible through the hwmon
+> -	  system. It does not provide control over the fan, the firmware is
+> -	  responsible for that, this driver merely provides monitoring.
+> +	  system.  On devices that support it, fan1_min can request a minimum
+> +	  fan speed; the firmware still owns the fan curve.
+>  
+> -	  Select M or Y here, if you want to be able to read the fan's speed.
+> +	  Select M or Y here, if you want to be able to read the fan's speed
+> +	  and, on supported devices, set its minimum speed.
+>  
+>  config SENSORS_SURFACE_TEMP
+>  	tristate "Microsoft Surface Thermal Sensor Driver"
+> diff --git a/drivers/hwmon/surface_fan.c b/drivers/hwmon/surface_fan.c
+> index aafb4ac92..96df9e901 100644
+> --- a/drivers/hwmon/surface_fan.c
+> +++ b/drivers/hwmon/surface_fan.c
+> @@ -9,6 +9,7 @@
+>  #include <linux/hwmon.h>
+>  #include <linux/kernel.h>
+>  #include <linux/module.h>
+> +#include <linux/pm.h>
+>  #include <linux/surface_aggregator/device.h>
+>  #include <linux/types.h>
+>  
+> @@ -18,15 +19,32 @@ SSAM_DEFINE_SYNC_REQUEST_CL_R(__ssam_fan_rpm_get, __le16, {
+>  	.command_id      = 0x01,
+>  });
+>  
+> +SSAM_DEFINE_SYNC_REQUEST_CL_W(__ssam_fan_min_rpm_set, __le16, {
+> +	.target_category = SSAM_SSH_TC_FAN,
+> +	.command_id      = 0x0b,
+> +});
+> +
+> +struct surface_fan {
+> +	struct ssam_device *sdev;
+> +	struct device *hdev;
+> +	u16 min_rpm;
+> +	bool has_fan_min;
+> +};
+> +
+>  static int surface_fan_hwmon_read(struct device *dev,
+>  				  enum hwmon_sensor_types type, u32 attr,
+>  				  int channel, long *val)
+>  {
+> -	struct ssam_device *sdev = dev_get_drvdata(dev);
+> +	struct surface_fan *fan = dev_get_drvdata(dev);
+>  	int ret;
+>  	__le16 value;
+>  
+> -	ret = __ssam_fan_rpm_get(sdev, &value);
+> +	if (attr == hwmon_fan_min) {
+> +		*val = fan->min_rpm;
+> +		return 0;
+> +	}
+> +
+> +	ret = __ssam_fan_rpm_get(fan->sdev, &value);
+>  	if (ret)
+>  		return ret;
+>  
+> @@ -35,14 +53,51 @@ static int surface_fan_hwmon_read(struct device *dev,
+>  	return 0;
+>  }
+>  
+> +static int surface_fan_hwmon_write(struct device *dev,
+> +				   enum hwmon_sensor_types type, u32 attr,
+> +				   int channel, long val)
+> +{
+> +	struct surface_fan *fan = dev_get_drvdata(dev);
+> +	__le16 value;
+> +	int ret;
+> +
+> +	if (!fan->has_fan_min)
+> +		return -EOPNOTSUPP;
 
-Acked-by: Will Deacon <will@kernel.org>
+This should be covered in is_visible(): The attribute should not be
+visible if not supported. Unless I am missing something this already
+happens, making this code unnecessary.
 
-Will
+> +
+> +	if (val < 0 || val > U16_MAX)
+> +		return -EINVAL;
+
+Subsystem preference is to clamp, not to return -EINVAL.
+
+Thanks,
+Guenter
