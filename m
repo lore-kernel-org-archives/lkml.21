@@ -1,93 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797141221;
-	b=vJkX8bacZ+YgdJDQ/E8RXeVpnoNLesCm+k4wkw2WXmE65acTKF1lBZORDOwT2ulpsFCq
-	 QU2tv8v1zKmxVyRDlR7TR659JEBnXEpBz4s7AcUZkR/7xRKmNFoTIoWoa4jfI8CgaXcvs
-	 mJRTN00Z42svbIe5y6hVeLk1FGK2Oosz3PZ/vLO8PVt1I0X8KwwiPw7MjphxmujDTwU/J
-	 ELtpz7wz1g5n9RyRZcAnSIIhNIf8iX9iL6JlsvOkQDTD2jBLzXAavz+CjcNDPj94oX307
-	 CHYJXkhYnf9Ll5za9+60YISNh1Xxldj01KakXwfWlfbDdNF4RqGqMIJpd6p9LeumNgQ==
+	t=1797141274;
+	b=xSXsszODq/m/+agND/R5PTn4SbfWGQx2SPT6v7sWKYNwrI29nkXlb+cORVI2QVmA+n3V
+	 zaTagfyAXD4S9uQ0Ih1WiCKA8j0eKk6GfT0LrUUdOtgwsn9hRcVEwZwIo7/oG6aCR1Trk
+	 ifiRNofHJCQi1rBVx5mmviwsJGKbBY865KW2eJmlisjRmUdlT1FWEtVC/Ic93Z5mf/OFh
+	 GYvHXPk0e6dkcVAanIiY5j2CwACZSzAaosnHGOCoumXwxmjaqXp4+n3aQt7uP1Ik//Cin
+	 +C9TlNxLmNm4Ihdk6IRP7NxjOIsitdy1nk3eq+wUoAynvExbZ4HfAOFWHNU1s8SP3BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797141221;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=SariK05JUnSdwMQFe+exC3nhaQJukgz2FrKaa7Xghrs=;
-	b=wK6dr87TDPavannFfBK/kaKxy9JKWa/DDoVsmrF69hfCnYW/8X6qxpEkpcLwMnieEunJ
-	 cJW9oDqW5RIhpJ4l2NnZUFJi8gsywMrn/b/kkS7UrpZhCWqoNGkIyzjiFdRpKGzpIAsvf
-	 fYDyRgYSgDPkSiAzuK3eXs/E/J6eB7y8fSslK7C541pcJJSbKdi8rrLIaH7nAPtZgJvRq
-	 v1AA4zRyd0fTagfO8Ql03cv0eHC6r9RyNCq52LMilbyavnW8LnM7WMnyIus60RET7MtAr
-	 2qMZyM6g1GPU9LsC1mHjP7Jb6QRiokDv09aPlLF4Z1wnv9Y0zKoRDo3wvg7FXBZdPIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797141274;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Debian-User;
+	bh=JvqtRfh/hWM3/C8VXMEgp/yAw5TMLXyeT6rljy4uuFw=;
+	b=n1YNGLuhAp1Ka+mhvuXFp4TTrofIm8hvrT+jKrX5A+RFsaBSSoYLab8OCZVEYjeczoDS
+	 YSnEpNNzDnXFm7D+d82pVnZGA6NYPuQj3a43Max4buSjjqzv7GybECKbZJSbwyGMMnJbY
+	 egQPxMdLatRct/nfhXhCVfFVJ4nQkz6zxRQehWIKTyE9EKHYb87JpCUrwi1m0PkESDDkj
+	 ajRF7uOYisvJMGlh0u3RjTy1Kz2kHjp64XRJXyIZPCfruIR6jr/v2eMakVGAQETP79yfT
+	 Z4pNg+Bnb4o6dTWz5CVu9ubo6PdV7ibiaARUxz0zlhtirdzgrT/+MxGPBYt2Ojo4Abw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TIqO3KY+;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=WaYVlRPH;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1213F606A31D
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 05:53:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1213F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E18D6606A31D;
+	Sun, 13 Dec 2026 05:54:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E18D6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TIqO3KY+
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-389b2887035so2420212eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 21:53:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797141220; x=1797746020; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SariK05JUnSdwMQFe+exC3nhaQJukgz2FrKaa7Xghrs=;
-        b=TIqO3KY+yL8pUTSZN7rbZWspFcIYOsvwN7XE7RnwNI0wjo4aNc22vCxzEBHsPqGYfb
-         Ff2icd09HycBt3Oulil5CHHJVSW961854CrgopxY7bxY+3/oDEFxx67j88ecy4VVZpV4
-         SS33gg1b/mR17duP4+xF7LIaVMivtl1lsRex7bqbrLXQ5zaneFa2ih+458d8yoNZluKE
-         UOW4w+5F/iMKR9xSQGXEm8XGZE/AdFDAQ4c97YWbJaPJLLcZ5gCMr4O3J8Yru4azSThc
-         gGCfvpk8ma/AP7cBNaWycVZqAsfp5BzX0j/qRt1QAp7nMW7HnVl+IhGUqR931V52yxi6
-         Uk7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797141220; x=1797746020;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SariK05JUnSdwMQFe+exC3nhaQJukgz2FrKaa7Xghrs=;
-        b=oJU6HV4XjMV6ReEgdNdNZBF6jpY3UFOm0wtkir9+dtmhpU/0xC0lhUpNwNLuX+DyQ+
-         iftshtsemKVIhPL0WyVCjZPSlstSSBXUW7kvQxkApY+xjfRaFGGvOFXnVCVgy15b6n8W
-         CFlsx57JEgE1AC/KOIBDHYYLKU8yhNPJCK21c3eJLUcLY+r6/X2p2NRmL0HMkxIwEL2k
-         kZ6SjWZkA9rXgVBAggiwQgWG8Z1AIIP34t6Jh37q8FOOB5OYcvP6rngcAQQ6Qq++5DuP
-         MQzqkdETFAQoILYOgZ3KJ7/981x8P02z2carTOC6O5ZPaInpn+8noYp4xMqpGmqfZfhe
-         WpMQ==
-X-Forwarded-Encrypted: i=1; AL+hErEM8cqDu8aQa7Vz1yf5i+oOxRj2uesDI6bjOL19RxlxBMlXXXUQG+URADTt5si1yC2XIoS28x7ViJNAUBk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4l0J9pQY+grRwqMPchMmuaZU5/mCp7+r2YMyuPqD421HtRn9X
-	6gFv8H9JPPpkN5cybADycQ/AHYFVFfa0su9kNwQhkuvuKmhTJ5yzhglJ
-X-Gm-Gg: AZFdTZcqJdG+A2jfoujtObX1d63kuCiLPe9y1o1miosQasBJCmITAQtPFc74tZ+iuxU
-	svZXm2x9bj62onGl/g1VjvwICg5fSK7PiyGUgOXRdnKPirLdfJC9KjH9l4DOihouyNN3YwdcTWE
-	ntTynyGF3zmbVxxyQ/hp0LZnGX6BaC2bpqVF8f0iVgw8vmd8BAEYsRoGHxAuCRX3Blz1a3wsZms
-	KDyb4MvAALqdq5td3q9Z52emhizf1TS2vbHW3jETxh6We9fAVJFjmQpvvmL7TSABAJglXKGF0gb
-	q21ZBmUJVmdV3tWVmHOoe3xLBXcKFHza3u5tr2cKbfrmAUVkRvzBg7vcWK6pA1y2CVUwaDRUYw6
-	nqi0/5MG1EgZ95ucXW52v4uUZhZm989f7ptPmLzVFSbzaDSLKXNo0DJXTLJsdV17MBi+E0Vi0RD
-	Ei8Ah+Axjdd9itTNQlQwXrfwXWOXIKkvLy8E8djLv+tx+05bSiAOU40fCOu0c5IzvrOEatrZjhS
-	CGGBI1R2MVY6iSRJ98ltYEVdAri2sCZY1/OvrI/a8ejPGjTNuAz1aHu3epRn6VLgphsWI4eTDsv
-	lokrsBievzrmm1C+IyF9VIEu/WSGD/mnVWAW9VGsVZDAOsWGyBS5/hDMDb6z
-X-Received: by 2002:a05:7300:e402:b0:389:aaa4:e87d with SMTP id 5a478bee46e88-389fc99ae51mr2961449eec.37.1797141220143;
-        Sat, 12 Dec 2026 21:53:40 -0800 (PST)
-Received: from kq.cs.ucr.edu (kq.cs.ucr.edu. [169.235.27.223])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76ab3f0sm13906404eec.11.2026.12.12.21.53.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 21:53:39 -0800 (PST)
-From: Zhengchuan Liang <zcliangcn@gmail.com>
-To: Anna-Maria Behnsen <anna-maria@linutronix.de>
-Cc: Frederic Weisbecker <frederic@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Cyrill Gorcunov <gorcunov@gmail.com>,
+	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=WaYVlRPH
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=JvqtRfh/hWM3/C8VXMEgp/yAw5TMLXyeT6rljy4uuFw=; b=WaYVlRPHEVtg1WP1P4KPGjpiW2
+	thN0qzZWYTR1d66gbb5dFGZUe1kgqbhSMunf85d6Tpwy1CueuoHg3xwPizN7yVN2mwSaA8nK28zC6
+	UQGWXEjpr+VQPvPkbxAOV9P4MNpvB3AvyIV+GrKZkbP19pZqEpb7HsoweFBmWApd4CizBJR5e0/h4
+	tg6lBr9AB0onAc+BQO5N+WS+pAY0Q2HsRYjEO8D6q+3Qjxh0hbAkKllacH1/PxtHn1r+n1ivMVk09
+	IV9xJLCG+zajoARYo4YunrnLtMYDj0d5FegF3JNfrR7i2uIlXiaUcoG6SB4eB1e+35ecuxoStKE65
+	rckZwp9Q==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xccXV-002fNr-2E;
+	Sun, 13 Dec 2026 05:54:30 +0000
+From: Emfox Zhou <emfox@debian.org>
+To: Guenter Roeck <linux@roeck-us.net>,
+	Maximilian Luz <luzmaximilian@gmail.com>,
+	Ivor Wanders <ivor@iwanders.net>
+Cc: linux-hwmon@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] posix-timers: avoid hashing signal_struct addresses
-Date: Sat, 12 Dec 2026 21:53:23 -0800
-Message-Id: <20261213055323.1118952-1-zcliangcn@gmail.com>
-X-Mailer: git-send-email 2.25.1
+Subject: [PATCH] hwmon: (surface_fan) Expose fan1_min when minimum-speed command is supported
+Date: Sun, 13 Dec 2026 13:54:23 +0800
+Message-ID: <20261213055423.2066831-1-emfox@debian.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,71 +71,196 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Debian-User: emfox
 
-The POSIX timer table uses a signal_struct address and timer ID to choose
-a hash bucket. PR_TIMER_CREATE_RESTORE_IDS allows an unprivileged process
-to choose exact timer IDs. By creating timers and timing lookups, a process
-can determine which IDs use the same bucket. Because the hash function is
-known, this leaks the signal_struct address and exposes part of the kernel
-heap layout. That information can remain useful after the process exits if
-the same memory is reused for other kernel objects.
+The EC FAN 0x0b command sets a minimum fan speed; 0 restores the
+default.  Expose it as fan1_min, gated by the has_fan_min property
+added by the platform/surface patch (Message-ID:
+<20261213055006.1963587-1-emfox@debian.org>).
 
-Lukas Maar, Jonas Juffinger, Thomas Steinbauer, Daniel Gruss, and Stefan
-Mangard described the POSIX timer hash timing behavior in KernelSnitch at
-NDSS 2025. Exact-ID support added later makes address recovery practical.
+This is a floor, not a target: the EC keeps its own curve.  Reads
+return the last value written; FAN 0x17 has no response on the tested
+Surface Pro 8.  The payload is __le16; values outside 0..U16_MAX are
+rejected.
 
-Use the thread group's pidfs inode identity in place of the address. It is
-public, stable, and globally unique while the struct pid is live. Reduce it
-to a 32-bit seed with hash_64(), then use that seed to hash the timer ID.
-This retains different bucket layouts between processes without putting a
-kernel address in the hash or adding state to signal_struct.
+Tested on a Surface Pro 8: writing 3000 reads back 3000 and fan1_input
+stays around 3000; writing 0 clears the request.
 
-Link: https://www.ndss-symposium.org/ndss-paper/kernelsnitch-side-channel-attacks-on-kernel-data-structures/
-Fixes: ec2d0c04624b ("posix-timers: Provide a mechanism to allocate a given timer ID")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhengchuan Liang <zcliangcn@gmail.com>
+Signed-off-by: Emfox Zhou <emfox@debian.org>
 ---
- kernel/time/posix-timers.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ Documentation/hwmon/surface_fan.rst | 18 +++++-
+ drivers/hwmon/surface_fan.c         | 87 +++++++++++++++++++++++++++--
+ 2 files changed, 99 insertions(+), 6 deletions(-)
 
-diff --git a/kernel/time/posix-timers.c b/kernel/time/posix-timers.c
-index 5eabec168c66..2d01d6c0e8dd 100644
---- a/kernel/time/posix-timers.c
-+++ b/kernel/time/posix-timers.c
-@@ -11,6 +11,7 @@
-  */
- #include <linux/compat.h>
- #include <linux/compiler.h>
-+#include <linux/hash.h>
- #include <linux/init.h>
- #include <linux/jhash.h>
- #include <linux/interrupt.h>
-@@ -32,9 +33,9 @@
+diff --git a/Documentation/hwmon/surface_fan.rst b/Documentation/hwmon/surface_fan.rst
+index 07942574c..05d5ab6ac 100644
+--- a/Documentation/hwmon/surface_fan.rst
++++ b/Documentation/hwmon/surface_fan.rst
+@@ -5,7 +5,11 @@ Kernel driver surface_fan
  
- /*
-  * Timers are managed in a hash table for lockless lookup. The hash key is
-- * constructed from current::signal and the timer ID and the timer is
-- * matched against current::signal and the timer ID when walking the hash
-- * bucket list.
-+ * constructed from the thread group's pidfs inode number and the timer ID,
-+ * and the timer is matched against current::signal and the timer ID when
-+ * walking the hash bucket list.
-  *
-  * This allows checkpoint/restore to reconstruct the exact timer IDs for
-  * a process.
-@@ -83,7 +84,9 @@ DEFINE_CLASS_IS_COND_GUARD(lock_timer);
+ Supported Devices:
  
- static struct timer_hash_bucket *hash_bucket(struct signal_struct *sig, unsigned int nr)
- {
--	return &timer_buckets[jhash2((u32 *)&sig, sizeof(sig) / sizeof(u32), nr) & timer_hashmask];
-+	const u32 seed = hash_64(sig->pids[PIDTYPE_TGID]->ino, 32);
++  * Microsoft Surface Pro 8
+   * Microsoft Surface Pro 9
++  * Microsoft Surface Pro 10
++  * Microsoft Surface Pro 11
++  * Microsoft Surface Pro 12 (Intel; same SSAM group, untested)
+ 
+ Author: Ivor Wanders <ivor@iwanders.net>
+ 
+@@ -13,7 +17,9 @@ Description
+ -----------
+ 
+ This provides monitoring of the fan found in some Microsoft Surface Pro devices,
+-like the Surface Pro 9. The fan is always controlled by the onboard controller.
++like the Surface Pro 9.  The fan is normally controlled by the onboard
++controller; on devices that support it, ``fan1_min`` can request a minimum
++speed floor through the EC.
+ 
+ Sysfs interface
+ ---------------
+@@ -22,4 +28,14 @@ Sysfs interface
+ Name                    Perm    Description
+ ======================= ======= =========================================
+ ``fan1_input``          RO      Current fan speed in RPM.
++``fan1_min``            RW      Requested minimum RPM floor, 0 = default.
+ ======================= ======= =========================================
 +
-+	return &timer_buckets[jhash_1word(nr, seed) & timer_hashmask];
++``fan1_min`` is available only where the fan node advertises support
++for the FAN 0x0b minimum-speed command.  It accepts a 16-bit RPM value; 0
++restores the EC default.  Reading it returns the last value written by
++the driver.  No ``fan1_min_alarm`` attribute is provided: this is a
++control setting, not an alarm threshold.
++
++The driver also binds on Surface Laptop 5/6/7 and Laptop Studio 2, where
++only ``fan1_input`` is available.
+diff --git a/drivers/hwmon/surface_fan.c b/drivers/hwmon/surface_fan.c
+index aafb4ac92..82fbbdc9e 100644
+--- a/drivers/hwmon/surface_fan.c
++++ b/drivers/hwmon/surface_fan.c
+@@ -18,15 +18,40 @@ SSAM_DEFINE_SYNC_REQUEST_CL_R(__ssam_fan_rpm_get, __le16, {
+ 	.command_id      = 0x01,
+ });
+ 
++SSAM_DEFINE_SYNC_REQUEST_CL_W(__ssam_fan_min_rpm_set, __le16, {
++	.target_category = SSAM_SSH_TC_FAN,
++	.command_id      = 0x0b,
++});
++
++struct surface_fan {
++	struct ssam_device *sdev;
++	u16 min_rpm;
++	bool has_fan_min;
++};
++
+ static int surface_fan_hwmon_read(struct device *dev,
+ 				  enum hwmon_sensor_types type, u32 attr,
+ 				  int channel, long *val)
+ {
+-	struct ssam_device *sdev = dev_get_drvdata(dev);
++	struct surface_fan *fan = dev_get_drvdata(dev);
+ 	int ret;
+ 	__le16 value;
+ 
+-	ret = __ssam_fan_rpm_get(sdev, &value);
++	if (type != hwmon_fan)
++		return -EOPNOTSUPP;
++
++	if (channel != 0)
++		return -EOPNOTSUPP;
++
++	if (attr != hwmon_fan_input && attr != hwmon_fan_min)
++		return -EOPNOTSUPP;
++
++	if (attr == hwmon_fan_min) {
++		*val = fan->min_rpm;
++		return 0;
++	}
++
++	ret = __ssam_fan_rpm_get(fan->sdev, &value);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -35,14 +60,58 @@ static int surface_fan_hwmon_read(struct device *dev,
+ 	return 0;
  }
  
- static struct k_itimer *posix_timer_by_id(timer_t id)
++static int surface_fan_hwmon_write(struct device *dev,
++				   enum hwmon_sensor_types type, u32 attr,
++				   int channel, long val)
++{
++	struct surface_fan *fan = dev_get_drvdata(dev);
++	__le16 value;
++	int ret;
++
++	if (type != hwmon_fan || channel != 0 || attr != hwmon_fan_min)
++		return -EOPNOTSUPP;
++
++	if (!fan->has_fan_min)
++		return -EOPNOTSUPP;
++
++	if (val < 0 || val > U16_MAX)
++		return -EINVAL;
++
++	value = cpu_to_le16((u16)val);
++	ret = __ssam_fan_min_rpm_set(fan->sdev, &value);
++	if (!ret)
++		fan->min_rpm = val;
++	return ret;
++}
++
++static umode_t surface_fan_hwmon_is_visible(const void *drvdata,
++					    enum hwmon_sensor_types type,
++					    u32 attr, int channel)
++{
++	if (channel != 0)
++		return 0;
++
++	if (type != hwmon_fan)
++		return 0;
++
++	if (attr == hwmon_fan_min) {
++		const struct surface_fan *fan = drvdata;
++
++		return fan->has_fan_min ? 0644 : 0;
++	}
++
++	return attr == hwmon_fan_input ? 0444 : 0;
++}
++
+ static const struct hwmon_channel_info *const surface_fan_info[] = {
+-	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT),
++	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT | HWMON_F_MIN),
+ 	NULL
+ };
+ 
+ static const struct hwmon_ops surface_fan_hwmon_ops = {
+-	.visible = 0444,
++	.is_visible = surface_fan_hwmon_is_visible,
+ 	.read = surface_fan_hwmon_read,
++	.write = surface_fan_hwmon_write,
+ };
+ 
+ static const struct hwmon_chip_info surface_fan_chip_info = {
+@@ -52,10 +121,18 @@ static const struct hwmon_chip_info surface_fan_chip_info = {
+ 
+ static int surface_fan_probe(struct ssam_device *sdev)
+ {
++	struct surface_fan *fan;
+ 	struct device *hdev;
+ 
++	fan = devm_kzalloc(&sdev->dev, sizeof(*fan), GFP_KERNEL);
++	if (!fan)
++		return -ENOMEM;
++
++	fan->sdev = sdev;
++	fan->has_fan_min = device_property_read_bool(&sdev->dev, "has_fan_min");
++
+ 	hdev = devm_hwmon_device_register_with_info(&sdev->dev,
+-						    "surface_fan", sdev,
++						    "surface_fan", fan,
+ 						    &surface_fan_chip_info,
+ 						    NULL);
+ 
 
-base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
--- 
-2.34.1
-
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
