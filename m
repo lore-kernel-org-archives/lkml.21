@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150883;
-	b=iJcYhZD5WkSmDk6jin675gVIRYAIn7e64OIFs23HhQXD/JwJgrEZmNCWrunLVAXBWx0i
-	 qIuYvMKVt4n/tqZ2DNv1xLeHMZdj3VWhJzxM7ZmgytxryfpSNp9UeSfCuAqjmsJJ7ymA/
-	 hBbOtf6lhrWLxslvixF+88SZ3PP+AFHx/kMG9TFn7g9YGFM8xYrqC9oP7ZWs9N8XZIzxB
-	 aV0dkvesUOF2QqTHvs0xgzGv8k07hHw5UO1H7xv50k/DpEsqOxqa7jsQA4Ur1d3UC2bwv
-	 caBHDWUyydSY/wQ+yd1ldu/eTqEiNY8VfOrCHxd9SrxtlzJ7uECdEHmqQmAEa2a2CAQ==
+	t=1797150904;
+	b=V/Apl7KawX8ms04ATLgbWYyJrfvCoWo2rw5L/K1kc9o3ySiCxu66SXQDlfA8cKVxuK85
+	 mMLoBFlzrKmaUcSF+TZgZfgYucXbvoRSgj6jOKQKLheVZwoWoDhBC5p5uozfNs5j20EZe
+	 g6lqdlXvNMGYt0fjXJ1edpKRV3hVLVGQgy889/xEUh5fiTCT3kw14e0+i7DpDc0krO+nn
+	 pRlWfGkMztnisq2e7j27/BTfFCKRcBHGidto2tZhOOik8OiCfSti0g8F9oQikET/GM2Wg
+	 VD6LeQ6ZQ1puI8+4H4fuCqh4oER0KVpDa98q2TgzeuLajpZ7vjAAZfSsdhgjmDKP4BQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150883;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150904;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=irakELf/yHuh7M0UyExDQxjyn0NIyWkHB6MdlhtPsEE=;
-	b=EmM/pBzdpcUZl7gopjuAO722iUw4g3BEu75tZmkGPq0s4iW/aPsfMtiumnHJ8w3KHL8r
-	 dDTW9Skkq2gcRpuLbtsE9Aab4x5gj+cloIM3vc8wgeafBqpL9uRKj+sR4jPkZynpCdbjx
-	 uoGwpn7OG+j4CVBt/79lvC+3szGYXcjIpzTD7alSjqkTnXB96bwZT7MNjKGwbaO5nNFZD
-	 zE8zdrk9/KGfTFREWyKAWZ1bGKlqyXUwOqvsIFQvTG8OQD+rbT7OdpgnpnjMV29KighaA
-	 dum2IKQP9kjmV8UxYLEkDIcAP7Nm7Bx+IFE4WbvH9BWZ/UMZFcqjT/OL8Qkz0ys9Sgg==
+	bh=Q/v8v1nHQmRIhlSS71W7ow7xp+9J7hmJpvTafP2gG1k=;
+	b=FGY5DCoh9Z5rnawpV5a3JKoQvaHAsE9MHnWeHToQcEfSurFKWgElFbKpZMab40P0Crpv
+	 ohtLsbof9MpDvbIcxeqUuLyazbchP9dKP5I0rhE6qZGHRC/CcaT8oI3+ZJKj6Fcr4rjf/
+	 b0IQMSduWnd91f7YUpoWrPqeMFbylZNsh2LXHV25orLL8XkwJGh9fB7DpK2c9iNC0RAIq
+	 OwtwfqAXRu5SXhgh4q0Au0HSVJSAwweV8aqGrVA00g9vF19PBf2GsoJaA5TKyDOpDteJJ
+	 8xNT/QNMO2yFBzkP8y5iHHA4mc23Ijp/Wz0QYXKN2XOcnOvR6eZnECCwy3L+4Cynu0w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HZgCSzdz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lApdh+K6;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A2F1606BBDD;
-	Sun, 13 Dec 2026 08:34:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 414C7607EE28;
+	Sun, 13 Dec 2026 08:35:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HZgCSzdz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lApdh+K6
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150883;
-	b=L/gtlPwlAut5n2MyyBjSVCURL2FrQAz4+e+p214ZwYlGMQfPEsT/Hm3D6mat3XNnf+hH
-	 7AQXIW5g4Ij9TmT+50EFbg6PND6v7XZtnQBIRRGZfq1v4v6hl/feaILYT661GwrQQHCbp
-	 CtCm1dFcE7QC0VnYg5tvNiT5/eoEfl+v4o7ttS9VMQ7yjWCGa1ZqitIshjaVbjly5TNYE
-	 jmOdaxtBNLO7vNBWp6gULAXbX2qL3Kz6wY6T8xhlNQ+is7MvF+zvCtG/Q6XmJaQygFQo/
-	 gtFmhlFFZLOEA8s0OqwC7LetgHEwwqiK2/AEZAXd6XjPuos8p084sSJ9uvJokE3BL2w==
+	t=1797150904;
+	b=Odcva8hq7Eg4J9ORkHU/pb4nAjZUZQXbOqWwmYNnyEsBjr6e3epv7G+Lp9umpvOktyXs
+	 95UN84AAb+EG+K6XaLjg4Y99gc86/wCrjQUsswAVXubEwKMSU7AfqDSP/t5YCglSCGRI2
+	 DR/v26wsgkIJb/wWu5AOSVj1RtfjadyGYi9iCEq6tpQrUA6Kpoqi94UJwvjQaWWTHqR2J
+	 9E9AgLRWzVgcko2dKE1RzMv2onNQis0+sb8hINLY/tQSSJy90MGwbXwly4ahL2S4iqrMC
+	 rEfNnlGyAY933a3Nh/hwPjo6vgzVpLFcsa16DQ9Mw47eT4K1qsLube4oE9U9Sx2mFhA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150883;
+	c=relaxed/relaxed; t=1797150904;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=irakELf/yHuh7M0UyExDQxjyn0NIyWkHB6MdlhtPsEE=;
-	b=t/6MsvcZgTQtxnIGg7fzBxWHF8X+I8cdsTQ7T/f4rQRMSYZD1KbYBvJ19o/EQQl6OnAl
-	 g0KFi/xFnvs3VtYeKByX5kdwTzZ9zVXCyNg85APxj1QRNWdKk0eWXIopNqTPH6BBaklv1
-	 m5YXkqovIcPzHwWe3Y9n8Y7ChruDM3MJY4XOzZPIe+i3kvzWPk3wIA7gp1wYAyb4IDEIf
-	 diPmRJccBo925Ksfi4E2mu/jls7zcOg6WFJhz4I5A3MeUcimVseJQuIr5PZ/eZjLvZc9E
-	 mPHWhXS/YUZgLjczkbb4scEdCTJqimjTfXblnRl/QBK4VkVlEKmCvLiwtS7uxVlmTHA==
+	bh=Q/v8v1nHQmRIhlSS71W7ow7xp+9J7hmJpvTafP2gG1k=;
+	b=Jn8lxa69iQ6lATwFjLDL/rBE5w9fVuKTNLvUXa9urUmnC/04AmPFhrHRq826AFVuYozq
+	 k4+jmWmYrqqJmbOWWsMbvXrcGX1xoa14mT+Y0+18P6cYVTY/QxRtKBIYpWwBmFSSNci/v
+	 vqjsPPzFtRnVVtft2IG2LfeNfkioxomnVvyuOUgtR06N2M6+MhooA5ZaQHh0gHP/cKDSK
+	 IlKo77oyC/aWSWFU2A4rMtAg6HtPuoEGwjjP6ljeIM/7TmHw429XjGThniHnfyBvByYEg
+	 hd3pCAD/GaxkE2Hj+aTGH8DM5NU4/hXfc2ijIlxERNIl+wFqUaiv8c001DXbmLqpazA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 76BAE1F0180C;
-	Sun, 13 Dec 2026 08:34:36 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id EEBCF1F01563;
+	Sun, 13 Dec 2026 08:34:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150883;
-	bh=irakELf/yHuh7M0UyExDQxjyn0NIyWkHB6MdlhtPsEE=;
+	s=k20260515; t=1797150904;
+	bh=Q/v8v1nHQmRIhlSS71W7ow7xp+9J7hmJpvTafP2gG1k=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HZgCSzdzY1ea9mMvRbDls0Mp5k64712IFJBNII/kjcOF1bBgGK9vmsWqT/islZ8Gd
-	 XKDWufCqWPrSVqOcJ44qH6tH7t1E5Q2nQhmSOkncygSTFSI6yIotBZEg4Y/uM82mn8
-	 SfTtcfh7zSkMF3TxqYkzGhkKjszfc7YYvF6WKx4sdvt9GUG/F9IgQ5FoTCryF/8SxV
-	 oD2RmyIThGLomkRg+dBeHij4qKftVpXD42UfEr8XjbMAoufbRRCCviGJYdUXxBh8E8
-	 USR8X9qUNlD4jr+M4XDvdNUi1ipR2G9ux0dcrBRWtEqHe7UVoGbe1rAU3hYbqZe1Es
-	 rx1/JaiHe+hsQ==
+	b=lApdh+K6dYJmqUr31pGnSS6IB6RMauslr8HrBMrO7E/J/Yk4cTmQN0lwrxxRbeKlo
+	 OHzkkfAcYz/mwNVtNYDVUwGgH9TgkzzMVtswXPQrgltg+JviLLYR1mph8lM1TQWDrO
+	 xIj97RDP4J6sbtKq3aRBOhJDYVLXT6qJ1VOcgzx8pyuyZLO3HvvFcEUH6Y1HAZz674
+	 12AHq3RFr09atdUt60X7yZfUVzIm9E+1Ks2+QZ430egulUu46TZR4+yaljSYSOhnqK
+	 uDwJ3oA0BgVMDHbOlqKWq8647xTpfIHz4Uxcv7lYi/xAXfI7WRjlZsXZ5qdyrrOhrX
+	 9PngeCSiK5Xng==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2FC4E53383;
-	Sun, 13 Dec 2026 08:34:34 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 7F098533C9;
+	Sun, 13 Dec 2026 08:34:55 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:34 +0530
-Subject: [PATCH 11/11] usb: typec: tcpci: Add MediaTek MT6375 driver
+Date: Sun, 13 Dec 2026 14:04:55 +0530
+Subject: [PATCH 3/6] soc: mediatek: Add the MT6983 tinysys SCP driver
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,33 +83,28 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-mt6375-v1-11-ec9d2d66f980@yahoo.com>
-References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
-In-Reply-To: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
-To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
+Message-Id: <20261213-aries-scp-v1-3-c971ecd4f07f@yahoo.com>
+References: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
+In-Reply-To: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
+To: Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Chunfeng Yun <chunfeng.yun@mediatek.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, 
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
+ Jjian Zhou <Jjian.Zhou@mediatek.com>, Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
  =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, 
- Badhri Jagan Sridharan <badhri@google.com>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
-Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org, 
- mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
+ Andy Shevchenko <andy@kernel.org>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150863; l=13304;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150893; l=19040;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=uWqmNhNjQT6C9IUIH5384O/qI1FXtTOL/VGA9G/f9Bo=;
- b=IlDt5/iD+q6b3vbtGAIFIIJyRn1ToHBdaA65HtGfnnPFtqRvhWgKAQ5OH6o9qp5EXQQAHX67Y
- +m2GpPY5K0xDVLrqBTeclpHM8ilqSTAZMkee1s5vctnEzcKxkyWB+tt
+ bh=G9oF14rysJdO8SVYI0dK+/87oYK/d2smwKpXpsNjxJM=;
+ b=SZhT0SH46L7O0s4gLsZ57iFIcrRuhqpxlWeVJ028T+n8PnbK/sy1gDBiqpNgSG2x/RTifSdSy
+ FBpUYUIK8kVDngSFY7brzEE8wYenzU4ev+e2MoqfPJ8j8Jl8cGJ0qhb
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -120,427 +115,618 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add a driver for the TCPCI compliant USB Type-C port controller of the
-MediaTek MT6375 SubPMIC, based on the MT6370 one, with the vendor
-register setup of the MediaTek downstream driver.
+Add a driver for the System Companion Processor of the MT6983 (Dimensity
+9000). Its firmware is installed by the bootloader: release the core,
+and provide the IPI service of the firmware, over its mailboxes and
+shared SRAM, to the drivers of the child nodes.
 
-It also implements the BC1.2 detection of TCPM with the detector of the
-MT6375, during which the USB2 PHY hands it the data lines.
+The SCP must be told to stay awake while the AP accesses it, through a
+request in infracfg that it acknowledges.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- MAINTAINERS                           |   1 +
- drivers/usb/typec/tcpm/Kconfig        |   9 +
- drivers/usb/typec/tcpm/Makefile       |   1 +
- drivers/usb/typec/tcpm/tcpci_mt6375.c | 356 ++++++++++++++++++++++++++++++++++
- 4 files changed, 367 insertions(+)
+ drivers/soc/mediatek/Kconfig                 |  11 +
+ drivers/soc/mediatek/Makefile                |   1 +
+ drivers/soc/mediatek/mtk-tinysys-scp.c       | 502 +++++++++++++++++++++++++++
+ include/linux/soc/mediatek/mtk-tinysys-scp.h |  49 +++
+ 4 files changed, 563 insertions(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 8427679fdf20..9c5d4dfe398e 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17371,6 +17371,7 @@ F:	drivers/iio/adc/mt6375-adc.c
- F:	drivers/mfd/mt6375.c
- F:	drivers/power/supply/mt6375-charger.*
- F:	drivers/power/supply/mt6375-gauge.c
-+F:	drivers/usb/typec/tcpm/tcpci_mt6375.c
- F:	include/dt-bindings/iio/adc/mediatek,mt6375-adc.h
- 
- MEDIATEK MT6397 PMIC AUXADC DRIVER
-diff --git a/drivers/usb/typec/tcpm/Kconfig b/drivers/usb/typec/tcpm/Kconfig
-index 00baa7503d45..5f3a3c4a590e 100644
---- a/drivers/usb/typec/tcpm/Kconfig
-+++ b/drivers/usb/typec/tcpm/Kconfig
-@@ -35,6 +35,15 @@ config TYPEC_MT6360
- 	  USB Type-C. It works with Type-C Port Controller Manager
- 	  to provide USB PD and USB Type-C functionalities.
- 
-+config TYPEC_TCPCI_MT6375
-+	tristate "MediaTek MT6375 Type-C driver"
-+	depends on MFD_MT6375
+diff --git a/drivers/soc/mediatek/Kconfig b/drivers/soc/mediatek/Kconfig
+index d7293977f06e..152f2fb65b8d 100644
+--- a/drivers/soc/mediatek/Kconfig
++++ b/drivers/soc/mediatek/Kconfig
+@@ -16,6 +16,17 @@ config MTK_CMDQ
+ 	  driver. The CMDQ is used to help read/write registers with critical
+ 	  time limitation, such as updating display configuration during the
+ 	  vblank.
++config MTK_TINYSYS_SCP
++	tristate "MediaTek Tinysys SCP support"
++	depends on ARM64
++	select MAILBOX
++	select MTK_VCP_MBOX
 +	help
-+	  Say Y or M here to support the USB Type-C and Power Delivery port
-+	  controller of the MediaTek MT6375 SubPMIC, including its BC1.2
-+	  charger detection. It is a TCPCI compliant controller which works
-+	  with the TCPM framework.
++	  Say yes here to support the System Companion Processor (SCP) of
++	  the MediaTek MT6983. Its RISC-V cores run a firmware installed by
++	  the bootloader: start them, and provide the IPI services of the
++	  firmware to the drivers of its features, such as the sensor hub.
 +
- config TYPEC_TCPCI_MT6370
- 	tristate "MediaTek MT6370 Type-C driver"
- 	depends on MFD_MT6370
-diff --git a/drivers/usb/typec/tcpm/Makefile b/drivers/usb/typec/tcpm/Makefile
-index 7a8cad0c0bdb..860dd95d74be 100644
---- a/drivers/usb/typec/tcpm/Makefile
-+++ b/drivers/usb/typec/tcpm/Makefile
-@@ -7,6 +7,7 @@ obj-$(CONFIG_TYPEC_TCPCI)		+= tcpci.o
- obj-$(CONFIG_TYPEC_RT1711H)		+= tcpci_rt1711h.o
- obj-$(CONFIG_TYPEC_MT6360)		+= tcpci_mt6360.o
- obj-$(CONFIG_TYPEC_TCPCI_MT6370)	+= tcpci_mt6370.o
-+obj-$(CONFIG_TYPEC_TCPCI_MT6375)	+= tcpci_mt6375.o
- obj-$(CONFIG_TYPEC_TCPCI_MAXIM)		+= tcpci_maxim.o
- tcpci_maxim-y				+= tcpci_maxim_core.o maxim_contaminant.o
- obj-$(CONFIG_TYPEC_QCOM_PMIC)		+= qcom/
-diff --git a/drivers/usb/typec/tcpm/tcpci_mt6375.c b/drivers/usb/typec/tcpm/tcpci_mt6375.c
+ 
+ config MTK_DEVAPC
+ 	tristate "Mediatek Device APC Support"
+diff --git a/drivers/soc/mediatek/Makefile b/drivers/soc/mediatek/Makefile
+index 0665573e3c4b..a4d9ca5ad897 100644
+--- a/drivers/soc/mediatek/Makefile
++++ b/drivers/soc/mediatek/Makefile
+@@ -1,5 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ obj-$(CONFIG_MTK_CMDQ) += mtk-cmdq-helper.o
++obj-$(CONFIG_MTK_TINYSYS_SCP) += mtk-tinysys-scp.o
+ obj-$(CONFIG_MTK_DEVAPC) += mtk-devapc.o
+ obj-$(CONFIG_MTK_DVFSRC) += mtk-dvfsrc.o
+ obj-$(CONFIG_MTK_INFRACFG) += mtk-infracfg.o
+diff --git a/drivers/soc/mediatek/mtk-tinysys-scp.c b/drivers/soc/mediatek/mtk-tinysys-scp.c
 new file mode 100644
-index 000000000000..a0dd8d751e73
+index 000000000000..655072d869c8
 --- /dev/null
-+++ b/drivers/usb/typec/tcpm/tcpci_mt6375.c
-@@ -0,0 +1,356 @@
++++ b/drivers/soc/mediatek/mtk-tinysys-scp.c
+@@ -0,0 +1,502 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * MediaTek MT6375 Type-C port controller (TCPCI compliant)
++ * MediaTek Tinysys SCP driver.
 + *
-+ * Based on the MT6370 driver; vendor register setup from the MediaTek
-+ * downstream MT6375 TCPC driver.
++ * On these SoCs the bootloader (LK) loads the SCP firmware into a secure
++ * carve-out; the kernel only asks the secure monitor to release the core from
++ * reset.  Communication uses the tinysys mailboxes (mtk-vcp-mailbox): every
++ * mailbox carries a fixed set of "pins", each with its own interrupt bit and
++ * slot range, laid out by a table that must match the firmware.
 + */
 +
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
++#include <linux/arm-smccc.h>
++#include <linux/clk.h>
 +#include <linux/delay.h>
-+#include <linux/interrupt.h>
++#include <linux/io.h>
++#include <linux/mailbox_client.h>
++#include <linux/mailbox/mtk-vcp-mailbox.h>
++#include <linux/mfd/syscon.h>
 +#include <linux/module.h>
++#include <linux/mutex.h>
 +#include <linux/of.h>
-+#include <linux/phy/phy.h>
++#include <linux/of_platform.h>
 +#include <linux/platform_device.h>
-+#include <linux/pm_wakeirq.h>
-+#include <linux/power_supply.h>
 +#include <linux/regmap.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/usb/tcpci.h>
-+#include <linux/usb/tcpm.h>
++#include <linux/soc/mediatek/mtk_sip_svc.h>
++#include <linux/soc/mediatek/mtk-tinysys-scp.h>
++#include <linux/workqueue.h>
 +
-+#define MT6375_REG_PHYCTRL1	0x80
-+#define MT6375_REG_PHYCTRL2	0x81
-+#define MT6375_REG_PHYCTRL3	0x82
-+#define MT6375_REG_PHYCTRL7	0x86
-+#define MT6375_REG_VCONCTRL3	0x8c
-+#define MT6375_REG_SYSCTRL1	0x8f
-+#define MT6375_AUTOIDLE_MASK	BIT(3)
-+#define MT6375_REG_PHYCTRL9	0xac
-+#define MT6375_REG_TCPCCTRL1	0xb1
-+#define MT6375_REG_TCPCCTRL2	0xb2
-+#define MT6375_REG_TCPCCTRL3	0xb3
-+#define MT6375_REG_LPWRCTRL5	0xbd
-+#define MT6375_REG_WATCHDOGCTRL	0xbe
-+#define MT6375_REG_HILOCTRL9	0xc8
-+#define MT6375_REG_SHIELDCTRL1	0xca
++#define MTK_SIP_TINYSYS_SCP_CONTROL	MTK_SIP_SMC_CMD(0x528)
++#define SCP_KERNEL_OP_RESET_RELEASE	3
 +
-+#define MT6375_VENDOR_ID	0x29cf
-+#define MT6375_PRODUCT_ID	0x6375
++#define SCP_MAX_MBOX			5
++#define SCP_SLOT_SIZE			4
 +
-+#define MT6375_REG_BC12_CTRL	0x150
-+#define MT6375_BC12_ENABLE	BIT(7)
-+#define MT6375_BC12_DCD_MASK	GENMASK(5, 4)
-+#define MT6375_BC12_DCD_600MS	2
-+#define MT6375_REG_BC12_STATUS	0x151
-+#define MT6375_BC12_PORT_MASK	GENMASK(3, 0)
-+#define MT6375_BC12_SDP		0xd
-+#define MT6375_BC12_CDP		0xe
-+#define MT6375_BC12_DCP		0xf
-+#define MT6375_REG_BC12_IRQ	0x1d3
-+#define MT6375_BC12_IRQ_DONE	BIT(7)
-+#define MT6375_BC12_TIMEOUT_MS	850
++/* core0 monitor registers (scp_cfgreg_core0) */
++#define R_CORE0_STATUS			0x70
++#define R_CORE0_MON_PC			0x80
 +
-+struct mt6375_tcpc {
++/* infracfg_ao: AP -> SCP awake request */
++#define INFRA_IRQ_SET			0xb14
++#define INFRA_IRQ_CLEAR			0xb18
++#define AP_AWAKE_LOCK			BIT(0)
++#define AP_AWAKE_UNLOCK			BIT(1)
++#define AP_AWAKE_MAGIC			0xa0
++
++struct scp_pin_desc {
++	u8 id;
++	u8 mbox;
++	u8 size;	/* 32-bit words */
++	u8 resp;	/* receive pin is a response to a send pin */
++};
++
++struct scp_pin {
++	const struct scp_pin_desc *desc;
++	u32 index;	/* interrupt bit in the mailbox */
++	u32 offset;	/* slot offset in words */
++};
++
++struct mtk_tinysys_scp_data {
++	const struct scp_pin_desc *send;
++	unsigned int num_send;
++	const struct scp_pin_desc *recv;
++	unsigned int num_recv;
++	unsigned int num_mbox;
++};
++
++struct scp_ipi_handler {
++	mtk_tinysys_scp_ipi_handler_t fn;
++	void *priv;
++};
++
++struct mtk_tinysys_scp;
++
++struct scp_mbox {
++	struct mtk_tinysys_scp *scp;
++	unsigned int id;
++	struct mbox_client cl;
++	struct mbox_chan *chan;
++	struct mutex lock;	/* one message in flight per mailbox */
++};
++
++struct mtk_tinysys_scp {
 +	struct device *dev;
-+	struct regulator *vbus;
-+	struct phy *usb2_phy;
-+	int bc12_irq;
-+	bool bc12_done;
-+	struct tcpci *tcpci;
-+	struct tcpci_data tcpci_data;
-+	bool sourcing_vbus;
++	const struct mtk_tinysys_scp_data *data;
++	void __iomem *core0;
++	struct regmap *infracfg;
++	struct scp_mbox mbox[SCP_MAX_MBOX];
++	struct scp_pin *send;
++	struct scp_pin *recv;
++	struct scp_ipi_handler handler[MTK_SCP_IPI_COUNT];
++	struct mutex handler_lock;	/* protects handler */
++	struct mutex awake_lock;	/* protects awake_count and the AP awake request */
++	int awake_count;
++	bool ready;
++	struct work_struct ready_work;
++	struct blocking_notifier_head notifier;
++	struct mutex notifier_lock;	/* serializes the ready notification and new notifiers */
 +};
 +
-+static const struct reg_sequence mt6375_tcpc_init_seq[] = {
-+	REG_SEQ0(MT6375_REG_TCPCCTRL1, 0x14),	/* tTCPCFilter 500 us */
-+	REG_SEQ0(MT6375_REG_TCPCCTRL2, 0x00),	/* DRP toggle cycle 51.2 ms */
-+	REG_SEQ0(MT6375_REG_TCPCCTRL3, 0x34),	/* DRP duty 308/1024 (LSB) */
-+	REG_SEQ0(MT6375_REG_TCPCCTRL3 + 1, 0x01),	/* (MSB) */
-+	REG_SEQ0(MT6375_REG_PHYCTRL1, 0x74),
-+	REG_SEQ0(MT6375_REG_PHYCTRL2, 0x3a),
-+	REG_SEQ0(MT6375_REG_PHYCTRL3, 0x82),
-+	REG_SEQ0(MT6375_REG_PHYCTRL7, 0x36),
-+	REG_SEQ0(MT6375_REG_PHYCTRL9, 0x3c),
-+	REG_SEQ0(MT6375_REG_VCONCTRL3, 0x11),	/* VCONN current limit, OVP */
-+	REG_SEQ0(MT6375_REG_LPWRCTRL5, 0x2f),	/* VBUS valid debounce 375 us */
-+	REG_SEQ0(MT6375_REG_HILOCTRL9, 0xaa),	/* CC filter 250 us */
-+	REG_SEQ(MT6375_REG_SYSCTRL1, 0xb8, 1000),	/* shipping off, autoidle */
++static const struct scp_pin_desc mt6983_scp_send[] = {
++	{ 0, 0, 9 }, { 14, 0, 1 }, { 15, 0, 2 }, { 16, 0, 1 },
++	{ 17, 1, 6 }, { 18, 1, 2 },
++	{ 4, 2, 1 }, { 5, 2, 2 }, { 6, 2, 1 }, { 33, 2, 16 },
++	{ 3, 3, 2 }, { 37, 3, 1 }, { 26, 3, 9 }, { 35, 3, 2 },
++	{ 29, 4, 16 }, { 31, 4, 7 },
 +};
 +
-+static int mt6375_tcpc_init(struct tcpci *tcpci, struct tcpci_data *data)
++static const struct scp_pin_desc mt6983_scp_recv[] = {
++	{ 1, 0, 2 }, { 2, 0, 26 }, { 36, 0, 1 }, { 15, 0, 1, 1 },
++	{ 20, 1, 10 }, { 21, 1, 6 }, { 22, 1, 1 },
++	{ 5, 2, 1, 1 }, { 8, 2, 10 }, { 34, 2, 16 },
++	{ 7, 3, 2 }, { 38, 3, 1 }, { 28, 3, 5 }, { 27, 3, 2 },
++	{ 35, 3, 4, 1 }, { 30, 4, 2 }, { 32, 4, 7 },
++};
++
++static const struct mtk_tinysys_scp_data mt6983_scp_data = {
++	.send = mt6983_scp_send,
++	.num_send = ARRAY_SIZE(mt6983_scp_send),
++	.recv = mt6983_scp_recv,
++	.num_recv = ARRAY_SIZE(mt6983_scp_recv),
++	.num_mbox = 5,
++};
++
++/*
++ * Pins of one mailbox are numbered send pins first, then receive pins.  With
++ * 64-bit slots each pin takes DIV_ROUND_UP(size, 2) interrupt bits/slots.
++ */
++static void scp_setup_pins(struct mtk_tinysys_scp *scp)
 +{
-+	int ret;
++	const struct mtk_tinysys_scp_data *d = scp->data;
++	unsigned int mbox, i, idx;
 +
-+	ret = regmap_multi_reg_write(data->regmap, mt6375_tcpc_init_seq,
-+				     ARRAY_SIZE(mt6375_tcpc_init_seq));
-+	if (ret)
-+		return ret;
-+
-+	/* CC open for 40 ms on PMIC system undervoltage */
-+	ret = regmap_set_bits(data->regmap, MT6375_REG_SHIELDCTRL1, BIT(4));
-+	if (ret)
-+		return ret;
-+
-+	/* Auto discharge timer */
-+	return regmap_set_bits(data->regmap, MT6375_REG_WATCHDOGCTRL, BIT(6));
++	for (mbox = 0; mbox < d->num_mbox; mbox++) {
++		idx = 0;
++		for (i = 0; i < d->num_send; i++) {
++			if (d->send[i].mbox != mbox)
++				continue;
++			scp->send[i].desc = &d->send[i];
++			scp->send[i].index = idx;
++			scp->send[i].offset = idx * 2;
++			idx += DIV_ROUND_UP(d->send[i].size, 2);
++		}
++		for (i = 0; i < d->num_recv; i++) {
++			if (d->recv[i].mbox != mbox)
++				continue;
++			scp->recv[i].desc = &d->recv[i];
++			scp->recv[i].index = idx;
++			scp->recv[i].offset = idx * 2;
++			idx += DIV_ROUND_UP(d->recv[i].size, 2);
++		}
++		WARN_ON(idx > 32);
++	}
 +}
 +
-+static int mt6375_tcpc_set_vconn(struct tcpci *tcpci, struct tcpci_data *data,
-+				 bool enable)
++static struct scp_pin *scp_find_send(struct mtk_tinysys_scp *scp,
++				     unsigned int id)
 +{
-+	return regmap_update_bits(data->regmap, MT6375_REG_SYSCTRL1,
-+				  MT6375_AUTOIDLE_MASK,
-+				  enable ? 0 : MT6375_AUTOIDLE_MASK);
++	unsigned int i;
++
++	for (i = 0; i < scp->data->num_send; i++)
++		if (scp->send[i].desc->id == id)
++			return &scp->send[i];
++	return NULL;
 +}
 +
-+static int mt6375_tcpc_set_vbus(struct tcpci *tcpci, struct tcpci_data *data,
-+				bool source, bool sink)
++static struct scp_pin *scp_find_recv(struct mtk_tinysys_scp *scp,
++				     unsigned int id)
 +{
-+	struct mt6375_tcpc *priv = container_of(data, struct mt6375_tcpc,
-+						tcpci_data);
++	unsigned int i;
++
++	for (i = 0; i < scp->data->num_recv; i++)
++		if (scp->recv[i].desc->id == id && !scp->recv[i].desc->resp)
++			return &scp->recv[i];
++	return NULL;
++}
++
++/* Keep the SCP from entering its sleep state while the AP talks to it. */
++static int scp_awake(struct mtk_tinysys_scp *scp, bool lock)
++{
++	u32 bit = lock ? AP_AWAKE_LOCK : AP_AWAKE_UNLOCK;
++	u32 val = 0;
 +	int ret;
 +
-+	if (source == priv->sourcing_vbus)
++	if (!scp->infracfg)
 +		return 0;
 +
-+	if (source)
-+		ret = regulator_enable(priv->vbus);
-+	else
-+		ret = regulator_disable(priv->vbus);
-+	if (ret)
-+		return ret;
-+
-+	priv->sourcing_vbus = source;
-+	return 0;
-+}
-+
-+static irqreturn_t mt6375_tcpc_bc12_irq(int irq, void *dev_id)
-+{
-+	struct mt6375_tcpc *priv = dev_id;
-+
-+	WRITE_ONCE(priv->bc12_done, true);
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static int mt6375_tcpc_start_bc12(struct tcpci *tcpci, struct tcpci_data *data)
-+{
-+	struct mt6375_tcpc *priv = container_of(data, struct mt6375_tcpc,
-+						tcpci_data);
-+	struct regmap *regmap = data->regmap;
-+	int ret;
-+
-+	ret = regmap_clear_bits(regmap, MT6375_REG_BC12_CTRL,
-+				MT6375_BC12_ENABLE);
-+	if (ret)
-+		return ret;
-+
-+	/* Ignore a result left by the previous attachment or bootloader. */
-+	ret = regmap_write(regmap, MT6375_REG_BC12_IRQ, MT6375_BC12_IRQ_DONE);
-+	if (ret)
-+		return ret;
-+
-+	ret = phy_set_mode_ext(priv->usb2_phy, PHY_MODE_USB_DEVICE,
-+			       PHY_USB_DEVICE_BC12);
-+	if (ret)
-+		return ret;
-+
-+	WRITE_ONCE(priv->bc12_done, false);
-+	enable_irq(priv->bc12_irq);
-+	ret = regmap_update_bits(regmap, MT6375_REG_BC12_CTRL,
-+				 MT6375_BC12_ENABLE | MT6375_BC12_DCD_MASK,
-+				 MT6375_BC12_ENABLE |
-+				 FIELD_PREP(MT6375_BC12_DCD_MASK, MT6375_BC12_DCD_600MS));
-+	if (ret) {
-+		disable_irq(priv->bc12_irq);
-+		regmap_clear_bits(regmap, MT6375_REG_BC12_CTRL, MT6375_BC12_ENABLE);
-+		phy_set_mode(priv->usb2_phy, PHY_MODE_USB_DEVICE);
-+		return ret;
-+	}
-+
-+	/* Allow for data contact detection and primary/secondary detection. */
-+	return MT6375_BC12_TIMEOUT_MS;
-+}
-+
-+static int mt6375_tcpc_stop_bc12(struct tcpci *tcpci, struct tcpci_data *data)
-+{
-+	struct mt6375_tcpc *priv = container_of(data, struct mt6375_tcpc,
-+						tcpci_data);
-+	struct regmap *regmap = data->regmap;
-+	unsigned int status = 0;
-+	int ret, phy_ret;
-+
-+	disable_irq(priv->bc12_irq);
-+	if (READ_ONCE(priv->bc12_done) &&
-+	    !regmap_read(regmap, MT6375_REG_BC12_STATUS, &status))
-+		status = FIELD_GET(MT6375_BC12_PORT_MASK, status);
-+
-+	ret = regmap_clear_bits(regmap, MT6375_REG_BC12_CTRL,
-+				MT6375_BC12_ENABLE);
-+	phy_ret = phy_set_mode(priv->usb2_phy, PHY_MODE_USB_DEVICE);
-+	if (ret || phy_ret) {
-+		dev_warn(priv->dev, "Failed to restore USB data after BC1.2: %d\n",
-+			 ret ?: phy_ret);
-+		return ret ?: phy_ret;
-+	}
-+
-+	switch (status) {
-+	case MT6375_BC12_DCP:
-+		return POWER_SUPPLY_USB_TYPE_DCP;
-+	case MT6375_BC12_CDP:
-+		return POWER_SUPPLY_USB_TYPE_CDP;
-+	case MT6375_BC12_SDP:
-+		return POWER_SUPPLY_USB_TYPE_SDP;
-+	default:
-+		return POWER_SUPPLY_USB_TYPE_UNKNOWN;
-+	}
-+}
-+
-+static irqreturn_t mt6375_tcpc_irq(int irq, void *dev_id)
-+{
-+	struct mt6375_tcpc *priv = dev_id;
-+
-+	return tcpci_irq(priv->tcpci);
-+}
-+
-+static int mt6375_tcpc_check_ids(struct mt6375_tcpc *priv)
-+{
-+	struct regmap *regmap = priv->tcpci_data.regmap;
-+	u16 vid, pid;
-+	int ret;
-+
-+	ret = regmap_raw_read(regmap, TCPC_VENDOR_ID, &vid, sizeof(vid));
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_raw_read(regmap, TCPC_PRODUCT_ID, &pid, sizeof(pid));
-+	if (ret)
-+		return ret;
-+
-+	if (vid != MT6375_VENDOR_ID || pid != MT6375_PRODUCT_ID)
-+		return dev_err_probe(priv->dev, -ENODEV,
-+				     "Unexpected TCPC ID %04x:%04x\n", vid, pid);
-+
-+	return 0;
-+}
-+
-+static void mt6375_tcpc_unregister(void *data)
-+{
-+	tcpci_unregister_port(data);
-+}
-+
-+static int mt6375_tcpc_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct mt6375_tcpc *priv;
-+	int irq, ret;
-+
-+	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
-+	if (!priv)
-+		return -ENOMEM;
-+
-+	priv->dev = dev;
-+	priv->tcpci_data.regmap = dev_get_regmap(dev->parent, NULL);
-+	if (!priv->tcpci_data.regmap)
-+		return dev_err_probe(dev, -ENODEV, "No parent regmap\n");
-+
-+	ret = mt6375_tcpc_check_ids(priv);
-+	if (ret)
-+		return ret;
-+
-+	irq = platform_get_irq(pdev, 0);
-+	if (irq < 0)
-+		return irq;
-+
-+	/* Write the PD byte count, header and payload as one transaction. */
-+	priv->tcpci_data.TX_BUF_BYTE_x_hidden = 1;
-+	priv->tcpci_data.auto_discharge_disconnect = 1;
-+	priv->tcpci_data.init = mt6375_tcpc_init;
-+	priv->tcpci_data.set_vconn = mt6375_tcpc_set_vconn;
-+
-+	priv->usb2_phy = devm_phy_optional_get(dev, "usb2");
-+	if (IS_ERR(priv->usb2_phy))
-+		return dev_err_probe(dev, PTR_ERR(priv->usb2_phy), "Failed to get USB2 PHY\n");
-+
-+	if (priv->usb2_phy) {
-+		priv->bc12_irq = platform_get_irq_byname(pdev, "bc12-done");
-+		if (priv->bc12_irq < 0)
-+			return priv->bc12_irq;
-+
-+		ret = devm_request_threaded_irq(dev, priv->bc12_irq, NULL,
-+						mt6375_tcpc_bc12_irq,
-+						IRQF_ONESHOT | IRQF_NO_AUTOEN,
-+						"mt6375-bc12-done", priv);
-+		if (ret)
-+			return ret;
-+
-+		ret = regmap_clear_bits(priv->tcpci_data.regmap, MT6375_REG_BC12_CTRL,
-+					MT6375_BC12_ENABLE);
-+		if (ret)
-+			return ret;
-+
-+		priv->tcpci_data.start_bc12 = mt6375_tcpc_start_bc12;
-+		priv->tcpci_data.stop_bc12 = mt6375_tcpc_stop_bc12;
-+	}
++	guard(mutex)(&scp->awake_lock);
++	if (lock && scp->awake_count++ > 0)
++		return 0;
++	if (!lock && --scp->awake_count > 0)
++		return 0;
 +
 +	/*
-+	 * Not "vbus": i2c-mt65xx looks up a "vbus" bus supply, and the regulator
-+	 * core also searches its child nodes, which would make the I2C bus wait
-+	 * for the regulator behind itself.
++	 * The SCP clears the request bit once it has handled it, or the
++	 * whole magic if it reset meanwhile, which is a failure too.
 +	 */
-+	priv->vbus = devm_regulator_get_optional(dev, "otg-vbus");
-+	if (IS_ERR(priv->vbus)) {
-+		if (PTR_ERR(priv->vbus) != -ENODEV)
-+			return dev_err_probe(dev, PTR_ERR(priv->vbus),
-+					     "Failed to get the OTG regulator\n");
-+	} else {
-+		priv->tcpci_data.set_vbus = mt6375_tcpc_set_vbus;
++	regmap_write(scp->infracfg, INFRA_IRQ_SET, AP_AWAKE_MAGIC | bit);
++	ret = regmap_read_poll_timeout(scp->infracfg, INFRA_IRQ_SET, val,
++				       (val & AP_AWAKE_MAGIC) != AP_AWAKE_MAGIC ||
++				       !(val & bit), 10, 20 * USEC_PER_MSEC);
++	if (!ret && (val & AP_AWAKE_MAGIC) != AP_AWAKE_MAGIC)
++		ret = -EIO;
++	regmap_write(scp->infracfg, INFRA_IRQ_CLEAR, AP_AWAKE_MAGIC | bit);
++	if (ret)
++		dev_err_ratelimited(scp->dev, "awake %s failed (%#x): %d\n",
++				    lock ? "lock" : "unlock", val, ret);
++	return ret;
++}
++
++int mtk_tinysys_scp_ipi_send(struct mtk_tinysys_scp *scp, unsigned int id,
++			     const void *data, unsigned int len)
++{
++	struct scp_pin *pin = scp_find_send(scp, id);
++	u32 buf[MTK_VCP_MBOX_SLOT_MAX_SIZE / 4] = {};
++	struct mtk_ipi_info info;
++	struct scp_mbox *mb;
++	int ret;
++
++	if (!pin)
++		return -ENOENT;
++	if (len > pin->desc->size * SCP_SLOT_SIZE)
++		return -EMSGSIZE;
++	if (!READ_ONCE(scp->ready))
++		return -ENODEV;
++
++	memcpy(buf, data, len);
++	info.msg = buf;
++	/* mtk-vcp-mailbox copies @len 32-bit words */
++	info.len = pin->desc->size;
++	info.id = id;
++	info.index = pin->index;
++	info.slot_ofs = pin->offset * SCP_SLOT_SIZE;
++
++	mb = &scp->mbox[pin->desc->mbox];
++	mutex_lock(&mb->lock);
++	scp_awake(scp, true);
++	ret = mbox_send_message(mb->chan, &info);
++	scp_awake(scp, false);
++	mutex_unlock(&mb->lock);
++
++	return ret < 0 ? ret : 0;
++}
++EXPORT_SYMBOL_GPL(mtk_tinysys_scp_ipi_send);
++
++unsigned int mtk_tinysys_scp_ipi_size(struct mtk_tinysys_scp *scp,
++				      unsigned int id)
++{
++	struct scp_pin *pin = scp_find_send(scp, id);
++
++	if (!pin)
++		pin = scp_find_recv(scp, id);
++	return pin ? pin->desc->size * SCP_SLOT_SIZE : 0;
++}
++EXPORT_SYMBOL_GPL(mtk_tinysys_scp_ipi_size);
++
++int mtk_tinysys_scp_ipi_register(struct mtk_tinysys_scp *scp, unsigned int id,
++				 mtk_tinysys_scp_ipi_handler_t fn, void *priv)
++{
++	if (id >= MTK_SCP_IPI_COUNT || !scp_find_recv(scp, id))
++		return -ENOENT;
++
++	mutex_lock(&scp->handler_lock);
++	scp->handler[id].fn = fn;
++	scp->handler[id].priv = priv;
++	mutex_unlock(&scp->handler_lock);
++	return 0;
++}
++EXPORT_SYMBOL_GPL(mtk_tinysys_scp_ipi_register);
++
++void mtk_tinysys_scp_ipi_unregister(struct mtk_tinysys_scp *scp,
++				    unsigned int id)
++{
++	mtk_tinysys_scp_ipi_register(scp, id, NULL, NULL);
++}
++EXPORT_SYMBOL_GPL(mtk_tinysys_scp_ipi_unregister);
++
++int mtk_tinysys_scp_register_notifier(struct mtk_tinysys_scp *scp,
++				      struct notifier_block *nb)
++{
++	int ret;
++
++	mutex_lock(&scp->notifier_lock);
++	ret = blocking_notifier_chain_register(&scp->notifier, nb);
++	if (!ret && READ_ONCE(scp->ready))
++		nb->notifier_call(nb, MTK_SCP_EVENT_READY, NULL);
++	mutex_unlock(&scp->notifier_lock);
++	return ret;
++}
++EXPORT_SYMBOL_GPL(mtk_tinysys_scp_register_notifier);
++
++void mtk_tinysys_scp_unregister_notifier(struct mtk_tinysys_scp *scp,
++					 struct notifier_block *nb)
++{
++	blocking_notifier_chain_unregister(&scp->notifier, nb);
++}
++EXPORT_SYMBOL_GPL(mtk_tinysys_scp_unregister_notifier);
++
++struct mtk_tinysys_scp *mtk_tinysys_scp_get(struct device *dev)
++{
++	struct mtk_tinysys_scp *scp = NULL;
++	struct platform_device *pdev;
++	struct device_node *np;
++
++	np = of_parse_phandle(dev->of_node, "mediatek,scp", 0);
++	if (!np)
++		np = of_node_get(dev->parent ? dev->parent->of_node : NULL);
++	if (!np)
++		return ERR_PTR(-ENODEV);
++
++	pdev = of_find_device_by_node(np);
++	of_node_put(np);
++	if (!pdev)
++		return ERR_PTR(-EPROBE_DEFER);
++
++	scp = platform_get_drvdata(pdev);
++	put_device(&pdev->dev);
++	return scp ?: ERR_PTR(-EPROBE_DEFER);
++}
++EXPORT_SYMBOL_GPL(mtk_tinysys_scp_get);
++
++static void scp_ready_work(struct work_struct *work)
++{
++	struct mtk_tinysys_scp *scp =
++		container_of(work, struct mtk_tinysys_scp, ready_work);
++
++	mutex_lock(&scp->notifier_lock);
++	blocking_notifier_call_chain(&scp->notifier, MTK_SCP_EVENT_READY, NULL);
++	mutex_unlock(&scp->notifier_lock);
++}
++
++static void scp_handle_ready(void *priv, const void *data, unsigned int len)
++{
++	struct mtk_tinysys_scp *scp = priv;
++
++	dev_dbg(scp->dev, "firmware ready (image size %#x)\n",
++		*(const u32 *)data);
++	if (!xchg(&scp->ready, true))
++		schedule_work(&scp->ready_work);
++}
++
++static void scp_handle_error(void *priv, const void *data, unsigned int len)
++{
++	struct mtk_tinysys_scp *scp = priv;
++	const u32 *d = data;
++
++	dev_err(scp->dev, "firmware error info: case %u sensor %u\n",
++		d[0], d[1]);
++}
++
++static void scp_mbox_rx(struct mbox_client *cl, void *mssg)
++{
++	struct scp_mbox *mb = container_of(cl, struct scp_mbox, cl);
++	struct mtk_tinysys_scp *scp = mb->scp;
++	struct mtk_ipi_info *info = mssg;
++	unsigned int i;
++
++	for (i = 0; i < scp->data->num_recv; i++) {
++		struct scp_pin *pin = &scp->recv[i];
++		unsigned int id = pin->desc->id;
++		const struct scp_ipi_handler *h = &scp->handler[id];
++
++		if (pin->desc->mbox != mb->id || pin->desc->resp ||
++		    !(info->irq_status & BIT(pin->index)))
++			continue;
++
++		mutex_lock(&scp->handler_lock);
++		if (h->fn)
++			h->fn(h->priv, (u8 *)info->msg + pin->offset * SCP_SLOT_SIZE,
++			      pin->desc->size * SCP_SLOT_SIZE);
++		else
++			dev_dbg(scp->dev, "mbox%u: unhandled ipi %u\n",
++				mb->id, id);
++		mutex_unlock(&scp->handler_lock);
++	}
++}
++
++static int scp_boot(struct mtk_tinysys_scp *scp)
++{
++	struct arm_smccc_res res;
++
++	if (readl(scp->core0 + R_CORE0_MON_PC)) {
++		/* already released (e.g. driver rebind): assume running */
++		dev_dbg(scp->dev, "core already running (pc %#x)\n",
++			readl(scp->core0 + R_CORE0_MON_PC));
++		if (!xchg(&scp->ready, true))
++			schedule_work(&scp->ready_work);
++		return 0;
 +	}
 +
-+	priv->tcpci = tcpci_register_port(dev, &priv->tcpci_data);
-+	if (IS_ERR(priv->tcpci))
-+		return dev_err_probe(dev, PTR_ERR(priv->tcpci),
-+				     "Failed to register the TCPCI port\n");
-+
-+	ret = devm_add_action_or_reset(dev, mt6375_tcpc_unregister, priv->tcpci);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_request_threaded_irq(dev, irq, NULL, mt6375_tcpc_irq,
-+					IRQF_ONESHOT, dev_name(dev), priv);
-+	if (ret)
-+		return ret;
-+
-+	device_init_wakeup(dev, true);
-+	dev_pm_set_wake_irq(dev, irq);
-+
++	arm_smccc_smc(MTK_SIP_TINYSYS_SCP_CONTROL, SCP_KERNEL_OP_RESET_RELEASE,
++		      0, 0, 0, 0, 0, 0, &res);
++	if (res.a0) {
++		dev_err(scp->dev, "reset release SMC failed: %#lx\n", res.a0);
++		return -EIO;
++	}
 +	return 0;
 +}
 +
-+static void mt6375_tcpc_remove(struct platform_device *pdev)
++static void scp_release_channels(void *data)
 +{
-+	dev_pm_clear_wake_irq(&pdev->dev);
-+	device_init_wakeup(&pdev->dev, false);
++	struct mtk_tinysys_scp *scp = data;
++	unsigned int i;
++
++	for (i = 0; i < scp->data->num_mbox; i++)
++		if (!IS_ERR_OR_NULL(scp->mbox[i].chan))
++			mbox_free_channel(scp->mbox[i].chan);
++	cancel_work_sync(&scp->ready_work);
 +}
 +
-+static const struct of_device_id mt6375_tcpc_of_match[] = {
-+	{ .compatible = "mediatek,mt6375-tcpc" },
++static int mtk_tinysys_scp_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct mtk_tinysys_scp *scp;
++	struct clk *clk;
++	unsigned int i;
++	int ret;
++
++	scp = devm_kzalloc(dev, sizeof(*scp), GFP_KERNEL);
++	if (!scp)
++		return -ENOMEM;
++
++	scp->dev = dev;
++	scp->data = of_device_get_match_data(dev);
++	mutex_init(&scp->handler_lock);
++	mutex_init(&scp->awake_lock);
++	mutex_init(&scp->notifier_lock);
++	BLOCKING_INIT_NOTIFIER_HEAD(&scp->notifier);
++	INIT_WORK(&scp->ready_work, scp_ready_work);
++
++	clk = devm_clk_get_optional_enabled(dev, NULL);
++	if (IS_ERR(clk))
++		return dev_err_probe(dev, PTR_ERR(clk), "SCP clock\n");
++
++	scp->core0 = devm_platform_ioremap_resource_byname(pdev, "core0");
++	if (IS_ERR(scp->core0))
++		return PTR_ERR(scp->core0);
++
++	scp->infracfg = syscon_regmap_lookup_by_phandle(dev->of_node,
++							"mediatek,infracfg");
++	if (IS_ERR(scp->infracfg)) {
++		dev_warn(dev, "no infracfg, no awake handshake\n");
++		scp->infracfg = NULL;
++	}
++
++	scp->send = devm_kcalloc(dev, scp->data->num_send, sizeof(*scp->send),
++				 GFP_KERNEL);
++	scp->recv = devm_kcalloc(dev, scp->data->num_recv, sizeof(*scp->recv),
++				 GFP_KERNEL);
++	if (!scp->send || !scp->recv)
++		return -ENOMEM;
++	scp_setup_pins(scp);
++
++	ret = devm_add_action_or_reset(dev, scp_release_channels, scp);
++	if (ret)
++		return ret;
++
++	mtk_tinysys_scp_ipi_register(scp, MTK_SCP_IPI_IN_SCP_READY_1,
++				     scp_handle_ready, scp);
++	mtk_tinysys_scp_ipi_register(scp, MTK_SCP_IPI_IN_SCP_ERROR_INFO_1,
++				     scp_handle_error, scp);
++
++	for (i = 0; i < scp->data->num_mbox; i++) {
++		struct scp_mbox *mb = &scp->mbox[i];
++
++		mb->scp = scp;
++		mb->id = i;
++		mutex_init(&mb->lock);
++		mb->cl.dev = dev;
++		mb->cl.rx_callback = scp_mbox_rx;
++		mb->cl.tx_block = true;
++		mb->cl.tx_tout = 100;
++		mb->chan = mbox_request_channel(&mb->cl, i);
++		if (IS_ERR(mb->chan))
++			return dev_err_probe(dev, PTR_ERR(mb->chan), "mbox%u\n", i);
++	}
++
++	platform_set_drvdata(pdev, scp);
++
++	ret = scp_boot(scp);
++	if (ret)
++		return ret;
++
++	return devm_of_platform_populate(dev);
++}
++
++static const struct of_device_id mtk_tinysys_scp_of_match[] = {
++	{ .compatible = "mediatek,mt6983-scp", .data = &mt6983_scp_data },
 +	{ }
 +};
-+MODULE_DEVICE_TABLE(of, mt6375_tcpc_of_match);
++MODULE_DEVICE_TABLE(of, mtk_tinysys_scp_of_match);
 +
-+static struct platform_driver mt6375_tcpc_driver = {
++static struct platform_driver mtk_tinysys_scp_driver = {
++	.probe = mtk_tinysys_scp_probe,
 +	.driver = {
-+		.name = "mt6375-tcpc",
-+		.of_match_table = mt6375_tcpc_of_match,
++		.name = "mtk-tinysys-scp",
++		.of_match_table = mtk_tinysys_scp_of_match,
 +	},
-+	.probe = mt6375_tcpc_probe,
-+	.remove = mt6375_tcpc_remove,
 +};
-+module_platform_driver(mt6375_tcpc_driver);
++module_platform_driver(mtk_tinysys_scp_driver);
 +
-+MODULE_DESCRIPTION("MediaTek MT6375 Type-C port controller driver");
++MODULE_DESCRIPTION("MediaTek tinysys SCP driver");
 +MODULE_LICENSE("GPL");
+diff --git a/include/linux/soc/mediatek/mtk-tinysys-scp.h b/include/linux/soc/mediatek/mtk-tinysys-scp.h
+new file mode 100644
+index 000000000000..65eb076802df
+--- /dev/null
++++ b/include/linux/soc/mediatek/mtk-tinysys-scp.h
+@@ -0,0 +1,49 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * MediaTek "tinysys" SCP (RISC-V system companion processor) IPI interface.
++ */
++
++#ifndef __SOC_MEDIATEK_MTK_TINYSYS_SCP_H
++#define __SOC_MEDIATEK_MTK_TINYSYS_SCP_H
++
++#include <linux/notifier.h>
++#include <linux/types.h>
++
++struct device;
++struct mtk_tinysys_scp;
++
++/* IPI channel ids shared with the SCP firmware */
++enum mtk_tinysys_scp_ipi_id {
++	MTK_SCP_IPI_IN_SCP_ERROR_INFO_1	= 20,
++	MTK_SCP_IPI_IN_LOGGER_CTRL	= 21,
++	MTK_SCP_IPI_IN_SCP_READY_1	= 22,
++	MTK_SCP_IPI_OUT_SENSOR_CTRL	= 29,
++	MTK_SCP_IPI_IN_SENSOR_CTRL	= 30,
++	MTK_SCP_IPI_OUT_SENSOR_NOTIFY	= 31,
++	MTK_SCP_IPI_IN_SENSOR_NOTIFY	= 32,
++	MTK_SCP_IPI_COUNT		= 52,
++};
++
++/* notifier events */
++#define MTK_SCP_EVENT_READY	0
++#define MTK_SCP_EVENT_STOP	1
++
++typedef void (*mtk_tinysys_scp_ipi_handler_t)(void *priv, const void *data,
++					       unsigned int len);
++
++struct mtk_tinysys_scp *mtk_tinysys_scp_get(struct device *dev);
++int mtk_tinysys_scp_ipi_register(struct mtk_tinysys_scp *scp, unsigned int id,
++				 mtk_tinysys_scp_ipi_handler_t handler,
++				 void *priv);
++void mtk_tinysys_scp_ipi_unregister(struct mtk_tinysys_scp *scp,
++				    unsigned int id);
++int mtk_tinysys_scp_ipi_send(struct mtk_tinysys_scp *scp, unsigned int id,
++			     const void *data, unsigned int len);
++unsigned int mtk_tinysys_scp_ipi_size(struct mtk_tinysys_scp *scp,
++				      unsigned int id);
++int mtk_tinysys_scp_register_notifier(struct mtk_tinysys_scp *scp,
++				      struct notifier_block *nb);
++void mtk_tinysys_scp_unregister_notifier(struct mtk_tinysys_scp *scp,
++					 struct notifier_block *nb);
++
++#endif
 
 -- 
 2.56.1
