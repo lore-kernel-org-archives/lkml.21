@@ -1,59 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797192974;
-	b=pS1KPswM/cVx0No1ktitU0u6aJcJvQ9XDRLTOu8ThmW+nMk08xSobLoQ+tGgsklQK7uu
-	 oD7pw/7yJvHxh9mFayms2MHAxYZGHr9ably+kyJx2hJirNLK/jJziGxDo/T7okEb+Gf4d
-	 HJblToSDw6a0ObZVtncATiNL3FBWDFDwanjk0XIWOg+e89hiYC0xTKvm8VHwPX9oqxk09
-	 OnXdhI33atmhmGhGsMButzSVZxNx0uGQ4jKC84rCY6zifSJHaeKFefcnmEDn2QmywWA0y
-	 Juu0LUPaWtJLWSNqe71Tnct/YmwcJBV2DndilyPoqwMV8Z2HP3LbYZD72utEsJOBD1g==
+	t=1797192975;
+	b=MvQxo6y3h+kygGVhQFZDhiHjxyv5nKWhuCBSLJjPGYUBm84/nJI/D8zMM8S34IWIGw6O
+	 +M3W+uuNRpYckvseBKGKnkomgOAVFW+Slx69pI7Krl1ayKd0af1zk0QuHLnkjWPoBeUJW
+	 IUyp9tGkkK2OgOspoFzJ18RmRjpxBkwVq69fZ+gLtCPSenrPqMWT1QJtN60bun6ewnDDb
+	 KdslBVOcVMbsFz9zGqwRWlrRWncAXsWkN3FsrKk9vbCQu+A4nZ4j4WH8klzsQeGNY3oaS
+	 unkXttGvR1lDgI4c6nyeiXe0VTWEipUBwECrcieztpNiSEcXXYY6AaXH26lDX4ofB2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797192974;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=UYLQWlU8B4XIkYEDMU6Dkj96Zml9aBn/frxf8A8mOW4=;
-	b=MbLzvc1selGS63/dJv0RVuglLXPXR9S87VZMvQd+4Btg8WwjojVEIgk0ZoS1yenLvW0e
-	 4EzeKwB15XTMK7FBy37Bp+/U83OJ8OX2CaLtYS8/xUIuhOayRi8yo/veNIuA7WIZnvGp3
-	 bONxrmTOVPYKCQQ2uPfy/rE4YO/VHZW/fXX3oRVSgaI/2mp4EdvDd0ZElwiiBwtSXn4/D
-	 +bttTlcXCdBzOlOdd9KV9giInRiKaN4tuuSQbN5oXR3bYb7ytRjn30ecZrQbquy07Ufry
-	 mLDBR3U72cfDmGh3kxDz13mgeb0ST88gedBQ7rjhonff+yXzO+Mj+raqafIPBeoYlSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797192975;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=oEbvTadVb+ZDHU/slT5Oxxqscth7Speed7JQM9/YJ/8=;
+	b=ffQaFEpo3ETfzhP5Pem8GLjrlAeF4nDbhQ9nb+2+NNgl7z9sZ7NOAvujYDChygyBdr79
+	 vSP6My3PZqMRY447Wi3ZyHiWmNyQdykFUaZnhw4E3Gy903bmyfhv+32ss7fC2CioFozxG
+	 wC/0mUKXshMAHbEUVYlY5b7SyBgcJl6aUJVjY3loy1b/c4Hi/voCmSUKEuaI6BfWUeTmL
+	 2Fjy4U0wkNi2quAeUaQVwHTEPLCAK5KkRaIUvGVmlxyKb+NTQDlfn4OFhBc4LTljZO8zx
+	 npwhowvCYyH5Mj1oR8gf88VoGgABaJjFSVsooeiCZRde/lPU3XytvrzBZjUVfP6ixVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDCMCN+Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iOJYFc2u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3E39606A31D;
-	Sun, 13 Dec 2026 20:16:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A276606A339;
+	Sun, 13 Dec 2026 20:16:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDCMCN+Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D36161F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iOJYFc2u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50BA41F01562;
 	Sun, 13 Dec 2026 20:16:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797192973;
-	bh=UYLQWlU8B4XIkYEDMU6Dkj96Zml9aBn/frxf8A8mOW4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MDCMCN+Qzou9UCRkGkg+yYRdg2EBgzsaRX/VE99/3dwjfgjmb4i5zHQvVW3DRgDam
-	 xlYg4iPOElEh/cnLWws0GhBLTivMW/BjR7xZ+5cUxr8wD8X40+CjdqmBpezsYsSIR0
-	 /QCKSN4cN2SyDS6JnJ5uj7ZULWs1EP3W0IxYL96w/urvXi5buQ25/rXPZE4R3sXd8a
-	 NoQRuljVmb/MeJM17x0s+ylEjj9GTbI9UQWn1/6GsHhPojxFUS++h5t1mybexxnOSy
-	 4peztLfDoeRbT6BJSrbJhG10/y2wW8jhJf1dl0Bo+BPgE+ekwMWWA+X5F7O1ANi/kI
-	 I9KU8oC/dRB+A==
-Date: Sun, 13 Dec 2026 20:16:08 +0000
+	s=k20260515; t=1797192975;
+	bh=oEbvTadVb+ZDHU/slT5Oxxqscth7Speed7JQM9/YJ/8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=iOJYFc2uMomrIMqG/htsk8+yKIKfdk/P8/9uxgUtKxnAHz419Q4NMj37WjWbxY3EB
+	 tpASgeWrGLs0bVEntB91I2G+bd/qxq9Mf7OjFwCr0etSR7xJjOmQJ0VbGddlr/vr9m
+	 ycnFYUsT0W68CTuNZUqjBfGbVpAbo79fjexyY2bw8PVRsCSPBEecn0n66mlGe6hMFk
+	 mdf7tqNlnP87ZLa3loyOl7iR7mIEWDOmhe80GeWkcNsXbvkQ5vAZxx6lP3rhLoAt3m
+	 77UUowwvsAhYjZHMsvZoNSJnEZVPdyjCJrJmhA++JQgOq+GOMZ8jeV8bYxE5w499OA
+	 YwIrT65HZ0OqQ==
 From: Will Deacon <will@kernel.org>
-To: =?iso-8859-1?Q?Iv=E1n?= Ezequiel Rodriguez <ivanrwcm25@gmail.com>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Brown <broonie@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
+To: linux-kernel@vger.kernel.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: catalin.marinas@arm.com,
+	mark.rutland@arm.com,
+	kernel-team@android.com,
+	Will Deacon <will@kernel.org>,
+	Hauke Mehrtens <hauke@hauke-m.de>,
+	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <zajec5@gmail.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Besar Wicaksono <bwicaksono@nvidia.com>,
+	Ilkka Koskinen <ilkka@os.amperecomputing.com>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/1] selftests/arm64: GCS must survive io_uring SQPOLL
- worker exit
-Message-ID: <ax79COjyauYh-aWI@willie-the-truck>
-References: <179330742036.2531571.12603232226357262067.b4-ty@b4>
- <20261030170046.439736-1-ivanrwcm25@gmail.com>
- <20261030170046.439736-2-ivanrwcm25@gmail.com>
+	linux-doc@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] Support for BCM5301X AXI trace PMUs
+Date: Sun, 13 Dec 2026 20:15:30 +0000
+Message-ID: <179717813087.1315691.7510570354150056155.b4-ty@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261027175124.3518239-1-florian.fainelli@broadcom.com>
+References: <20261027175124.3518239-1-florian.fainelli@broadcom.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,32 +77,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261030170046.439736-2-ivanrwcm25@gmail.com>
 
-On Fri, Oct 30, 2026 at 02:00:46PM -0300, Iván Ezequiel Rodriguez wrote:
-> SQPOLL threads are create_io_thread() workers (args->fn + CLONE_VM).
-> They inherit GCS tracking via arch_dup_task_struct(); without
-> gcs_reset_thread() their exit runs gcs_free() on the parent's stack.
+On Tue, 27 Oct 2026 10:51:21 -0700, Florian Fainelli wrote:
+> This patch series adds support for the BCM5301x PMUs which are AXI trace
+> engines present in the chip.
 > 
-> Create a SQPOLL ring, wait for iou-sqp-* to appear and leave
-> /proc/self/task (close only queues async teardown), then check the
-> parent ss VMA count is unchanged. QEMU: pass with the reset, SIGSEGV
-> without it.
+> Changes in v2:
 > 
-> Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
-> ---
->  tools/testing/selftests/arm64/gcs/Makefile    |   2 +-
->  .../selftests/arm64/gcs/gcs-uring-worker.c    | 254 ++++++++++++++++++
->  2 files changed, 255 insertions(+), 1 deletion(-)
->  create mode 100644 tools/testing/selftests/arm64/gcs/gcs-uring-worker.c
+> - addressed Sashiko's review by adding the appropriate title length and
+>   group validation
+> 
+> [...]
 
+Applied bindings and driver to arm64 (for-next/perf), thanks!
 
-I couldn't persuade b4 to extract this from the thread, but I've picked
-it up in the arm64 tree.
+[1/3] dt-bindings: perf: Describe the Broadcom BCM5301X AXI PMU
+      https://git.kernel.org/arm64/c/246e76ff5257
+[2/3] perf: Add Broadcom BCM5301X AXI Trace Module counters
+      https://git.kernel.org/arm64/c/0cfc11c6c689
 
-Thanks,
-
+Cheers,
+-- 
 Will
+
+https://fixes.arm64.dev
+https://next.arm64.dev
+https://will.arm64.dev
