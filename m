@@ -1,59 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797188407;
-	b=5U5SpVoW1Fm/BtCt4giDUxa7Z9pwhu+KLkJTZR+pl4tfXlMJeXM2qyQUiogMfJwkZnef
-	 XeBQtVZyN1ExmmwfSVx/4VwS75XkF3QJl2MEZMeeedYMlOuxqMnh/6yKWShVIqibjRZQ8
-	 jZskePD10Vpdzr6OYOAbNxjhg2xC3g1erWTIWT3KMKXo6nWehXma3ICsR44Zf4vYRidSg
-	 v4UlVmBUXvFUz7Wz0PdFBAkOczl0ZK68fjFUsCNrr7rfD4ggIIETDdXlzSuoUlr0g82i6
-	 p1nKG2yV3YfGqQ7JHhGQmn5owLgh9G9uZjYDzvmxgXT08cORKFhS2uae92c8iyUa1EQ==
+	t=1797188556;
+	b=NBVWz9TCIEJ2ahCiFgchmSyfaIxdQd10Qg0IMUMVZB8vSAcQtv06CfVrAwqKvKDeHCKm
+	 4CT4/U8UOxp8W+lkxNOhPgvUwoUZfbl/sCpHXP7hpkKqUBtHH5GRFd8O2ZoRLy1lY+CUJ
+	 0zLt3gv3sq2MaAH14yNgW+/xGpdTmrqHYSezmGd7LXsOb4WWfEr+Cg8T5Yux6p57+iMj9
+	 H/v9CnPGuS5GCfSbQ6n79AhhGco93LYFZgGrDO27ZjcEJTQkGP6UCZcANefbg3CoG1FSa
+	 1SwmnVAwniajdBU2gfMeq4hZbicAv2EPMIZPBF+DO4JDEOU9a9j/kz0AZjjY7PdExKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797188407;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=fd17SGU4jCMpnslgu4aepbsiI1PpKEyTPUAqz0j7wMk=;
-	b=YTh1MP7Tr4ijb/36VbFw86FZoibzilfsMfKpsl/H6iV1f/J56Qj70zfS/N3wKJTO4V2a
-	 tJ+DUdkM49U2AaxP2JZ1yTYeE5wkue9zr3S5Kyby+6Q8c0mde0/Tg2YmemTiHHf1PgZc/
-	 COf35aOaHcs953lSET2LXjsDEIaqNykaw9aPmk5LxnfJ6H/kNw5EHbSlzMS9cd4aTLhgQ
-	 Xb/Krdv4pVUfhL+yWGwIRm0rnZoKDSFHDFO9qOZuvOASxa1LUTzTb23H1AYjR6AhCIfDH
-	 QVQkJulTxvPub30dA4uguDMWpvhyEV40pQFlTg+3GraOOoGLKNnLw9Z6Ocirz0OWUAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797188556;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=j8O5E0LkMbbkP61RXRcIcobmZNxoQHMy0E3Ku8LaxzA=;
+	b=lXiBzIgAHx9JBQfDPiNbg5iVwaePKSZpKV177gOA1P/8pSXixKBcfRjPLvIDxbtZsITT
+	 siOdtf+OUB0b+ZL5slCGUnVjmjViIBkZTgVd3VecaQWstEVBrthznYZ11hKQn/dYOFXDI
+	 BThDRO2sHPHpjJ32RhkoSLcAgBe/L+JVS6xARkZlBY/NbtzdZgmEMNiRPqQvaQAuAQkak
+	 DnY9mIyujQPCzrkYj6XiCzKRfoLvOmMuXU7IBdf6S4VAqZy6SPZMdRobgzKGiY4B+pLzw
+	 DRDgdcvkbaPgMtyU4Mrxj9K162k3cV4cEbvfPoOzIK3kRkooOsPlkn1lWGSAawEyNdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UX4HNRMV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SI7JRh2B;
+	arc=none smtp.remote-ip=74.125.224.46
+Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E77FC606A331;
-	Sun, 13 Dec 2026 19:00:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 841FA606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 19:02:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 841FA606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UX4HNRMV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A5C71F00936;
-	Sun, 13 Dec 2026 19:00:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797188406;
-	bh=fd17SGU4jCMpnslgu4aepbsiI1PpKEyTPUAqz0j7wMk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=UX4HNRMV/k4SbuPMMlM2N4XJgGyyo3QYAFhhHim+22TpuMvkRZnQ2vtj2arWSnzNT
-	 UMqx9CVK7nnIVVbPsLhGabL0uvPDUbkrj5H65z2dL0Tp6v57NF6dRA2jsMPvX8OXXA
-	 WR8m8b0xnUQjkAEjJTgdCPo+rDSZgSdbNsEND0qTjT12VvPmU/ujytmxBwlz9l8mFM
-	 HevngoaaAKcA1776FMGBD+NzV0Jl0Xp/kiu+Lxc+wOCLrdPGq9U3W20SCHrnyLyb48
-	 SgnkfTD22U6lMDoBXDgoO0q1UqNImjZFwYqoZ8xo83yV6yspYE43QVFmrn8VxR6D9C
-	 NEWfBsh0PSe6w==
-Date: Sun, 13 Dec 2026 19:00:01 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Adrian Arjoca <ardox@axos-project.com>
-Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
- Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
- linux-input@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 4/4] iio: light: hid-sensor-prox: Initialize default
- low presence threshold
-Message-ID: <20261213190001.19e397b4@jic23-hlaptop>
-In-Reply-To: <20261210184910.14167-5-ardox@axos-project.com>
-References: <20261210184910.14167-1-ardox@axos-project.com>
-	<20261210184910.14167-5-ardox@axos-project.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SI7JRh2B
+Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-679a2b5fe87so2209275d50.3
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 11:02:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797188554; x=1797793354; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=j8O5E0LkMbbkP61RXRcIcobmZNxoQHMy0E3Ku8LaxzA=;
+        b=SI7JRh2Bxj+oUWQC/Xz+WHEsj5zSJpG2o6nZe2t4zPo1qj1V2MIHLre5D6rIf58u52
+         NR9gdfbRYuMHN3iTL1Ug13XUMb0j5Ye/Pf29SESKPmbBQHgx7hHlgoVWRRS4ca8QU3oq
+         LSMbZ1zXnGL/wdaU+3WYubVSpwtql2rbQrIVXj/ihujGXsxg1bYiU+wD1ibe7I3sfQKB
+         HEXmKwS3C+hlMd68wk2vkZtktWJ8kVj9+YcZDLXVFKL20th2+Uoi6FWOnFa42NddzId/
+         sdGjRozU7NZC9rE2NKf+HOhCkGBejrV09p7VIHDYx0TJuA8Km5IyMGRj5jZpMP8nIZHD
+         SgvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797188554; x=1797793354;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=j8O5E0LkMbbkP61RXRcIcobmZNxoQHMy0E3Ku8LaxzA=;
+        b=ne0Ka2fu39lOUltea4ID2I5q9RtKNFIczK8Z71hZrLbC8BfnfCleueKpZ3txt6JM6g
+         g8C0LBPcO45K67T8unfWpivTjD/Aw4/KBBaRc0vh7lPw9vLEku2aP+y1vIj5rQ2IXEP6
+         0KjUnNyPNU/5LoEOa1B94TmnMNcMOqSxryvmTdOsy4rJ7sj6uUYZU6d04F9byf7eq/X/
+         ls7U3ppCJqfo5zZ4sLe6vLpg+au5IEvcqligDAeF5JjZHW6htdDpXYBcUiXIcXzL8A5P
+         C7wVE745SAntu7tero9XJvM1huYFwOKwBqUH+YxYWIYZl3gO27GWu0nx5v9noR12jPVx
+         pVEA==
+X-Forwarded-Encrypted: i=1; AL+hErEa0bRA45s/mYw8GN5hyVlMSWnl9H000NZX8fQ3IzXG712Ozoy9asQ/CYizZKuQ2B9tddZmoXQoMkKXn9E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uElqn5lmS3GlPCrN0JKWzh8JmWF1M8k1RCS+Vk/UdziygzjlCgk
+	Bc8XdKqS1/i+jFVtV4mXswaIjNdpms5Ib4dCsAybtei/6cuYJx8D8lmX
+X-Gm-Gg: AZFdTZc0QW4k45J6dJAvG9TqRlYLIrj1B2GGQR7jVmDn4c/iUBNFrqiTyVnaNGyF7mN
+	if2pa1h4RabggjuZjoJoMYR95rnyUJZkxfV4XM2Ft/GX4m/iiDESjsu6Fu71u15cZqzJ1S8jv23
+	kDRdmXDldLGGD06wJAFooCzdqrXcts9/zp636iG5GhDQ6XY98nFU4vrDGDBKJpGj4qPa6+9kES7
+	+1GAEMiPpTUxMmc7n4ZQNXpbrZCXLyP9SoNWavR4QOftA+NkWdPbDSnrMFc67YvGtPkQTtPpktV
+	cCC+ZuOdho484DfKmfwdRxiDImADR0Hzy74UQPHOwIcbavnQ3bjmn6wMMz9vxEUr+ob1C1WGe8a
+	H7b7cRBwKTiZPMkZf83+HObJhBxlDNDNTeEkFflHiPjObIcJ+0axj2Aev2ogTOPiHqfvyO/5Fza
+	60dO+R6eO08F5Y7PmMoiTQ8pxXHSH3l2k8ECRrcUGV3+5jkCxoWPPj/TCpYymqoDWApwcBv8P7i
+	RFBmholKBlSTOBZysBwo2/qZJUObwH2j2z6i0tthv166D2Rk8o1QPcFsVDZG4F3s1iCNWOq64AK
+	LvGWfIzyDeuBEJ94bwP9e8cEDMWn6prAwESNrRAJlc7tHmAFsTEpfcYQbcHpxwnOcDpe/eZ++/4
+	i4di+qEmhUELqCl9wN3RY7ZTuU3HeoJdaLL5nwa1q3A==
+X-Received: by 2002:a05:690e:408e:b0:67d:927b:5cb5 with SMTP id 956f58d0204a3-68064485affmr1293197d50.62.1797188554044;
+        Sun, 13 Dec 2026 11:02:34 -0800 (PST)
+Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6806965e4absm1822978d50.12.2026.12.13.11.02.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 11:02:33 -0800 (PST)
+From: Matt Turner <mattst88@gmail.com>
+Subject: [PATCH 0/2] alpha: marvel: stop the console from parking secondary
+ CPUs
+Date: Sun, 13 Dec 2026 14:02:31 -0500
+Message-Id: <20261213-marvel-pal-rendezvous-fix-v1-0-7e27a2c183f5@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,107 +94,369 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMUQrCQAyE4auUPBswoRT0KuLDup1qpG7Lxi5i6
+ d1d9fEbmH8lRzY4HZuVMoq5TalCdg3FW0hXsPXVpHvtREX5EXLByHMYOSP1eJdpcR7sxSI6IMR
+ DG9uO6n/OqPOvfTr/7cvljvj8BmnbPmVbMmJ9AAAA
+X-Change-ID: 20261212-marvel-pal-rendezvous-fix-112feac94c46
+To: Richard Henderson <richard.henderson@linaro.org>, 
+ Magnus Lindholm <linmag7@gmail.com>
+Cc: linux-alpha@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Matt Turner <mattst88@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=18218; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=aJtoFOTYymlvuc32FnJwihZzFfqh6Zf3Eeg2Pl7+G7g=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLLlXh8PNPx5aOdStw3Gs+LyTj58t1h1x2cZ9u6Uv1Edn
+ Vv8c9KLOz6yMIhxMcwUU2SJW6/IMqttx1Kf09K/YOawMoEMkRZpYAACFga+3MS8UiMdIz1TbUM9
+ QyBDxygeIqfHoJFZXFyaWqSbVlDkkJdfkliSmZ9XrJdfkJpXkF6gl5aZVpKRkV9UnAo0Qi8vtcT
+ U1dHNyNDAxNLRwszJwtHUxNnZydDJzdHR2dXJyNLcxMDZ0tHE1dKcgYtTAOYabSlGhrb/M/If7n
+ klvYCbS+yo9b173CVbNAVbrGJ1/HYtvbL7nB/DP9O/KxaEctszqRzd3J62RjTocCnv7cqaVT++L
+ HqwxKDhGjcA
+X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
+ fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 
-On Thu, 10 Dec 2026 19:49:10 +0100
-Adrian Arjoca <ardox@axos-project.com> wrote:
+My AlphaServer ES47 has never been stable under Linux. I bought it in
+2010 and did not start using it until 2013. Under load it hangs with no
+oops, no panic and nothing on the console. I have just found out why,
+and this series fixes it.
 
-> On some HID Human Presence Detection (HPD) sensors (such as the
-> Shinetech ASUS HPD sensor), the low presence distance threshold
-> feature defaults to 0 on cold boot and after system resume, preventing
-> presence state transitions from firing.
-> 
-> Query HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW during probe and on
-> resume; if unset or out of range, initialize it to a sensible default
-> (1200 mm, clamped to the device's reported min/max feature bounds and
-> converted to the attribute's HID linear unit exponent).
-> 
+The SRM console leaves a CPU rendezvous flag set at physical address
+0x140 when it boots the OS. While the flag is set, the UNIX PALcode
+parks every secondary CPU, at an arbitrary instruction, from its own
+128th interval-timer tick until the primary's. On my ES47 that is about
+1 ms out of every 129 ms. If the primary CPU is spinning with interrupts
+disabled on something the parked CPU holds, the primary never takes the
+tick that would release the secondary, and both CPUs are stuck for good.
 
-What is the impact of it not being set?  Can userspace turn it on later
-for example?  I'm not entirely clear why a kernel fix is the right choice.
+Patch 1 clears the flag early in boot, before the interval timer starts,
+when no CPU can be parked yet. Patch 2 keeps the one other thing the
+PALcode does only while the flag is set, a periodic read of POx_SCRATCH
+on each IO7. Nothing I found says why the PALcode does those reads, so
+patch 2 repeats them from a timer, with a parameter to turn them off.
+Patch 1 stands without patch 2, and if you would rather not carry a
+timer for an unexplained workaround, I will drop it.
 
-> Signed-off-by: Adrian Arjoca <ardox@axos-project.com>
+The history below is long. The result is under "Testing".
 
-Just a few questions around runtime PM from me.
+How the hang looked
+-------------------
 
-This will need review from those more familiar with the HID
-sensors stuff than I am.
+The machine freezes silently. Serial console and netconsole go quiet and
+no kernel detector fires: no RCU stall, no softlockup, no hung-task
+report, even with all of them enabled. Alpha's sched_clock is
+jiffies-based, so a time-based detector cannot fire once the timer stops
+ticking.
 
-Jonathan
+The management console (CMM) eventually notices, and prints for each CPU
 
-> ---
->  drivers/iio/light/hid-sensor-prox.c | 224 +++++++++++++++++++++++++++-
->  1 file changed, 222 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/iio/light/hid-sensor-prox.c b/drivers/iio/light/hid-sensor-prox.c
-> index 5b7af46f5..6f237784b 100644
-> --- a/drivers/iio/light/hid-sensor-prox.c
-> +++ b/drivers/iio/light/hid-sensor-prox.c
+  ~CMM-E-(srom_poll) DUO 0, cab 0, drw 0, EV7 <n> in hp: 0 sp: 0 needs to be reset
 
+The order in which the CPUs are reported differed from hang to hang, but
+EV7 1 came first more often than not. The first message could take up to
+a few minutes to appear after the machine actually stopped, and there
+was sometimes another few minutes between the messages for the two CPUs.
+The CMM's HALT, which it pulses before giving up, does nothing to a hung
+CPU. No machine check logout frame is written for this class of hang.
 
->  
-> +static int __maybe_unused hid_prox_suspend(struct device *dev)
-> +{
-> +	if (!hid_sensor_pm_ops.suspend)
-> +		return 0;
-> +
-> +	return hid_sensor_pm_ops.suspend(dev);
-> +}
-> +
-> +static int __maybe_unused hid_prox_resume(struct device *dev)
-> +{
-> +	struct iio_dev *indio_dev = dev_get_drvdata(dev);
-> +	struct prox_state *prox_state = iio_priv(indio_dev);
-> +	int ret;
-> +
-> +	scoped_guard(mutex, &prox_state->threshold_lock)
-> +		prox_state->threshold_configured = false;
-> +
-> +	if (!hid_sensor_pm_ops.resume) {
-> +		prox_ensure_presence_threshold(prox_state, false);
-> +		return 0;
-> +	}
-> +
-> +	ret = hid_sensor_pm_ops.resume(dev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	prox_ensure_presence_threshold(prox_state, false);
-> +
-> +	return 0;
-> +}
-> +
-> +static int __maybe_unused hid_prox_runtime_suspend(struct device *dev)
-> +{
-> +	if (!hid_sensor_pm_ops.runtime_suspend)
-> +		return 0;
-> +
-> +	return hid_sensor_pm_ops.runtime_suspend(dev);
+The most reliable trigger I found over the years was the git test suite.
+It could take anywhere from minutes to several hours.
 
-Should this be using the pm_runtime_force_suspend() helper to avoid bothering
-to suspend the already suspended?
+I replaced a lot of hardware looking for a fault: the CPUs, the DUO
+board, all the RAM, the VRMs and finally the management board. I ran on
+each power supply alone. None of it changed anything. A second ES47
+owner reproduced the hang with Linux 7.0, and Linux v2.6.32 from 2009
+wedges the same way, so it is not one bad machine and not a recent
+kernel regression.
 
-> +}
-> +
-> +static int __maybe_unused hid_prox_runtime_resume(struct device *dev)
-> +{
-> +	struct iio_dev *indio_dev = dev_get_drvdata(dev);
-> +	struct prox_state *prox_state = iio_priv(indio_dev);
-> +	int ret;
-> +
-> +	if (!hid_sensor_pm_ops.runtime_resume)
-> +		return 0;
-> +
-> +	ret = hid_sensor_pm_ops.runtime_resume(dev);
+What is going on
+----------------
 
-Similar to above. There are helpers for this corner.
+All offsets below are in the UNIX PALcode V2.08-19 shipped with SRM
+V7.3-11, which is the PALcode Linux runs on.
 
-> +	if (ret)
-> +		return ret;
-> +
-> +	prox_ensure_presence_threshold(prox_state, true);
-> +
-> +	return 0;
-> +}
+The interval timer interrupt is handled in PALcode before Linux sees it.
+The handler acknowledges the interrupt, increments a per-CPU tick
+counter, and every 128th tick falls through to a rendezvous check. The
+check reads the doubleword at physical 0x140. If it is zero the handler
+returns normally. If it is not, the CPU whose ID matches the doubleword
+at 0x100 (the primary) sends RBOX_INT<23> to every other CPU named in
+the console's CPU mask, using RBOX_IREQ. Every other CPU acknowledges
+its own RBOX_INT<23> and then spins in PALcode, polling RBOX_INT for
+<22> (HALT) or <23> to be set again. That loop has no timeout and stores
+nothing, and the CPU is already in PALcode, so it takes no interrupts.
+The CMM's HALT does not set <22>, which is why it is ignored.
+
+The flag is written by the console's show_version(), at power-on
+initialization, as
+
+  !!(vg_controllers || mc_controllers || datafire_found)
+
+that is, it is set when the console found a graphics controller, a
+Memory Channel adapter or a Digi DataFire SYNC 2000 card. There is no
+test of the OS type, and a machine with none of those devices never has
+the flag set. My ES47 has a Radeon 7500 on AGP, which the console's
+probe table counts as a graphics controller. The console only computes
+the flag at power-on: once it has been cleared, halting to SRM and
+booting again starts both CPUs with it still clear.
+
+The deadlock then needs two things within the 1 ms between CPU1's 128th
+tick and CPU0's:
+
+  1. CPU1 takes its 128th tick and parks while it holds tasklist_lock
+     for reading, which wait4() does while it walks its children.
+  2. CPU0 enters write_lock_irq(&tasklist_lock) from release_task(),
+     exit_notify() or copy_process(), and spins at IPL 7 for that
+     reader.
+
+CPU0 now takes no interrupts, so its 128th tick never comes, so it never
+sends <23>, so CPU1 never leaves PALcode and never drops the read lock.
+Nothing machine checks, and the CMM's liveness poll times out.
+
+Anything that reaps children with wait4() on both CPUs at once gets
+there, and git's test suite does that constantly. Threads, context
+switches, page faults, waitn() and pgid() loops, and pure lock or wakeup
+traffic do not. A single CPU in the OS never wedges, because the only
+CPU is the primary and never parks. Time to hang ranged from about a
+second to hours because each reap is a chance event. The spinning CPU is
+Linux's, so backtraces always pointed at tasklist_lock, but the CPU
+holding it was not running Linux code.
+
+Debugging history
+-----------------
+
+Dates are 2026 unless noted. Most of this turned out to be wrong, and
+the wrong parts are still visible in my local branches.
+
+2010 to May: the machine deadlocked "after random amounts of time"
+whenever it was loaded. The earliest CMM messages I have logged are from
+August and September 2025. From February I reverse engineered the CMM
+and SM protocol, which produced the tooling I used for everything below.
+
+May and June, IPI theory. I suspected a lost edge-triggered IPI leaving
+two CPUs stuck in csd_lock_wait(). I wrote patches to serialize
+synchronous IPIs, to poll for pending IPI bits in do_entInt(), and to
+defer the boot CPU's IRQ disable in common_shutdown_1(). Some of what I
+found on the way was real and went upstream (the Marvel IO7
+irq_set_status_flags and lock-ordering fixes, the RTC access through
+work_on_cpu(), lockdep support for Alpha), but none of it fixed the
+hang. In August I added a probe that sampled RBOX_INT<19> whenever a
+software IPI was pending: zero lost IPIs in 1.07 million. EV7 IPIs are
+level-held. The IPI theory was dead.
+
+June, the CMM. Reverse engineering the CMM firmware showed the "needs to
+be reset" message comes from a HALT watchdog (srom_poll) polling a
+hardware status bit for each CPU, and that this path writes no logout
+frame. That is why every capture I tried found nothing: for this hang
+there is nothing to find in the error logs. I found the MBM setting that
+keeps a wedged partition parked instead of resetting it, which every
+later live capture depended on.
+
+June, "maxcpus=1 reproduces it". A git loop hung after 73 minutes with
+maxcpus=1, which I took to kill the SMP theory. In September the same
+configuration ran 5 hours clean. I never explained the June result.
+
+June to October, WTINT. Runs with CONFIG_ALPHA_WTINT=n and idle=poll
+survived, so I concluded that an idle CPU lost its wakeup. I analyzed a
+race in the WTINT path, built a 75-byte PAL patch for it and flashed it.
+In August I measured WTINT as a no-op: RPCC kept running at full rate
+while the CPU was supposedly idle. The analysis had been done on the VMS
+PALcode at the start of the firmware image, not the UNIX PALcode at
+0x10000 that Linux runs. In October I found that in the UNIX PALcode
+call_pal 0x3e goes to OPCDEC, and Linux patches it to a nop on first
+use. The WTINT theory was wrong.
+
+June to August, hardware. With CPU1 removed from the partition in
+software I got 6 clean reboots and a 69-hour soak, and declared it a
+faulty EV7. The hang came back when I assigned it back, with EV7 0
+flagged first, and then came back on a new board. I armed the on-chip
+logic analyzers and captured scan dumps of both CPUs from five hangs.
+There is no bit-to-register map, so all I could say was that 95% of
+latches were identical from one hang to the next, which I read as a
+deterministic fault that Linux could not cause. The first half was
+right. I also ran a power supply A/B (5 runs each, not significant). A
+scandump of a running CPU crashed the machine.
+
+Over 4000 machine check frames drained from the MBM log showed
+RBOX_N_ERR set in every CPU1 frame and RBOX_S_ERR in every CPU0 frame. I
+spent a long time on that link, and it led nowhere. Many of those frames
+were taken while a CPU sat in the console, and the UNIX PALcode handler
+never decodes those registers anyway.
+
+September, the reproducer. A fork/exec storm wedged the machine in
+minutes. On September 28 I wrote a small program, churn, with a mode per
+syscall pattern, one pinned copy per CPU. Its clonenosig mode, in which
+each CPU's parent creates CLONE_VM children without an exit signal and
+reaps them with wait4(), wedged the machine in 3 to 40 seconds. Reaping
+children with wait4() on both CPUs wedges; threads, page faults and
+plain lock traffic survive for minutes. The same test is clean on
+x86_64. The program is public:
+https://github.com/alphalinux/alpha-reap-churn
+
+September to October, locks. A bounded lock-wait debug option panicked
+in _raw_write_lock_irq() on tasklist_lock from release_task() on its
+first try. That was the right place and I read it wrongly, as an LL/SC
+livelock. I tried ticket spinlocks, generic qrwlock, and a delay on
+every LL/SC retry loop: spinlocks, rwlocks, cmpxchg, xchg, atomics and
+bitops. All still wedged, one within a second. On September 29 I
+believed the June SMP patches fixed clonenosig, with a 300 second and a
+3600 second run to show it. They did not: each patch alone wedges, and
+all four on a clean tree wedge. Separately, the crashes I blamed on the
+hang while running my tickwatch tool were the tool starving itself with
+SCHED_FIFO.
+
+October and November, wrong PALcode, more ruled out. After finding I had
+analyzed the VMS PALcode, I redid the static analysis on the UNIX one. I
+replaced the management board. I tried a kernel with no wh64
+instructions, SRM 7.2 against 7.3 (the PALcode region is byte-
+identical), a non-striped memory configuration, and every old kernel
+that would boot. Another owner's ES45 ran the test for 300 seconds
+clean.
+
+Tru64. I imported a Tru64 5.1B-4 kernel into Ghidra and enumerated every
+EV7 CSR write it makes. Two differences showed up: it writes RBOX_IMASK,
+and it sets RBOX_NSVC<20> (DWR) on every CPU. I replayed Tru64's exact
+per-CPU sequence under Linux. It was stable, and clonenosig still wedged
+in 5 seconds. A poller of every RBOX error and config register saw no
+change at all before a freeze. So it was not an EV7 configuration
+difference either.
+
+November 12. A kernel that bounded every lock slow path by cycles and
+reported straight to the SRM console showed CPU0 spinning on
+tasklist_lock with exactly one reader. Per-CPU lock trails showed the
+reader was CPU1, that it had taken the read lock and never released it,
+and that its event count had frozen. A stack scan of CPU1 from CPU0
+showed sys_wait4 -> do_wait -> wait_consider_task -> wait_task_zombie,
+no interrupt frames. A quiet probe, with CPU0 not touching shared memory
+for two seconds, still did not release it. A sweep that took every
+relevant cache line exclusive from CPU0 did not release it. So coherence
+and starvation were out. A snapshot of RBOX_INT on CPU1 at the wedge
+read 0x8000: the interval timer interrupt pending and never taken.
+
+I stopped CPU1's on-chip logic analyzer from CPU0 at the wedge and read
+its trace: five distinct instruction words, period six. Running a
+call_pal rduniq loop pinned to CPU1 produced the same five words. A user
+loop gave 1895 distinct words and a getpid loop 1967. CPU1 was looping
+inside PALcode.
+
+I then listed every backward polling loop that has no stores in the UNIX
+PALcode. One matched: 0x6aec, right beside the timer handler's 128-tick
+branch, which led to the flag at 0x140.
+
+To prove it I wrote zero to physical 0x140 through /dev/mem on a
+running machine. A 300 second clonenosig run finished for the first
+time since I got the machine, 1.9 million processes. I wrote one back
+on the same boot and it wedged about 30 seconds into the next run.
+
+The patch followed. My first version cleared the flag from a late
+initcall, and it stalled during boot: a secondary parked at the instant
+of the clear stayed parked, because the primary no longer sends the
+release. I added a release, sent through RBOX_IREQ three times, 1 ms
+apart, because a CPU that read the flag just before it was cleared
+acknowledges <23> before it starts polling. Then I cleared the flag from
+marvel_init_arch() instead, before the interval timer runs, and the
+release was no longer needed.
+
+What I do not know
+------------------
+
+Why this is not a problem for every Marvel user under Tru64 or OpenVMS.
+I do not know whether Tru64 sets, clears or reads the flag. I found no
+access to physical 0x140 or 0x100 in its kernel image by constant
+address, and neither PALcode writes 0x140, but a search for constants
+cannot see an access through a base pointer plus a displacement, so I
+cannot say that Tru64 never touches it. The VMS PALcode contains the
+same rendezvous. Whether Tru64 runs with the flag set is therefore an
+inference, and I have not seen it run.
+
+My first guess was how their locks work, and the little I could check
+does not support it. Their source is closed, so all of this comes from
+the Tru64 kernel binary. Its simple_lock and read/write lock routines
+never change the IPL, so a waiter spins at whatever IPL its caller had.
+Its clock interrupt is at IPL 5 (SPLCLOCK in its headers). exit() takes
+its process locks at the caller's IPL and raises it only to 4, around
+the process group work. wait4() raises it not at all. I found no process
+or process group lock taken by hardclock or its direct callees, but I
+did not follow indirect calls, so I have not shown that Tru64 cannot hit
+this. The locks do have timeouts. simple_lock gives up after about 15
+seconds, and rws_write_lock panics with "rws_write_lock: wait timeout",
+so a long wait there ends in a panic and not in a silent hang. What I
+expected for OpenVMS, that taking a spinlock raises the CPU to the
+lock's IPL, I have not checked at all.
+
+Linux is different by design. tasklist_lock can be read from interrupt
+context, so its readers (wait4(), /proc walks) run with interrupts
+enabled, and its writers spin in write_lock_irq(), which on Alpha is IPL
+7 and masks the clock. Linux's rules allow waiting with interrupts off
+for another CPU, on the assumption that the other CPU makes progress by
+itself. The console rendezvous breaks that assumption, because it makes
+the secondary's progress depend on the primary taking an interrupt. I
+think that is a fault of the platform code, not of the core locking,
+which is why the fix is here and not in kernel/fork.c.
+
+I also suspect the rendezvous exists to deal with a timing problem in
+large GS1280 systems, and is not needed on an ES47 with two CPUs. That
+is a guess. I do not know what the periodic POx_SCRATCH reads that patch
+2 repeats are for either, and I could not find a note on them in the
+console, the PALcode or the Tru64 kernel.
+
+The Marvel code in the kernel refers to the "Marvel / EV7 System
+Programmer's Manual", and I have never found a copy. If anyone has one,
+I would be grateful for a copy; I doubt HP will mind. On November 16 I
+asked Jeff Wiedemeier, who wrote the original Marvel support, whether he
+remembered anything about this. Facebook was the only way I could find
+to reach him, and I have not heard back.
+
+My guess about why nobody found this earlier is that support for Linux
+on Alpha had ended at the vendors before Marvel support reached the
+kernel, so very few people ever ran Linux on a Marvel machine, and Tru64
+and OpenVMS users never saw it. Neither of those is something I can
+show.
+
+While I was chasing this, Magnus and I added a number of Kconfig options
+to Alpha that I hoped would catch it, LOCKDEP among them. They did not
+find the bug, but they ruled out a lot of other possibilities.
+
+Testing
+-------
+
+On a two-CPU ES47 (SRM V7.3-11, UNIX PALcode V2.08-19), with a cold
+power-on so that the console set the flag:
+
+  - The flag reads 1 at boot, marvel_init_arch() clears it, and both
+    CPUs come up. No warnings, no machine checks.
+  - 30 minutes of the wait4() workload on both CPUs, with the reads from
+    patch 2 enabled (the default), ran clean.
+  - A cold boot with maxcpus=1 comes up with one CPU and clears the
+    flag.
+  - Earlier versions of patch 1 cleared the flag from a late initcall
+    and sent the release by hand. With those, the workload ran clean for
+    an hour with the reads off, and for 3 hours from both a cold
+    power-on and a warm boot with the reads on.
+  - Before the series the same test wedged within 3 to 40 seconds.
+  - shutdown -h returns to a working SRM prompt, and booting again from
+    there without a power cycle starts both CPUs with the flag clear.
+
+I have not tested a machine without a graphics controller, where the
+flag is never set and the series should do nothing, or one with CPU1
+deassigned in the management console.
+
+Based on lindholm/for-next at 799016fa1ad9.
+
+Signed-off-by: Matt Turner <mattst88@gmail.com>
+---
+Matt Turner (2):
+      alpha: marvel: clear the console CPU rendezvous flag
+      alpha: marvel: keep the console's periodic IO7 reads
+
+ Documentation/admin-guide/kernel-parameters.txt |  9 +++
+ arch/alpha/kernel/core_marvel.c                 | 95 +++++++++++++++++++++++++
+ 2 files changed, 104 insertions(+)
+---
+base-commit: 799016fa1ad960b24f438bc6716aa5ac204617d2
+change-id: 20261212-marvel-pal-rendezvous-fix-112feac94c46
+
+Best regards,
+--  
+Matt Turner <mattst88@gmail.com>
 
