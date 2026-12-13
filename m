@@ -1,57 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797171393;
-	b=a66ftUn6cxf6669tYeAYvxI1nCREw1MWAU/S3M1XHwZkH5DaD2xrT1JRkA9FfnzSzGXh
-	 m1AUgJPKVhur7GzMJy3Zt0sJvVfVK0Ya/TBcqjJUTEe2+7vmYrMLV+HRsCy6uVsgtBO5c
-	 k+matNxg1urHq40bzLGVoenQuerDGzr3tfv70Ra7f1ewSb9+Ij5GDJ9prpNGmb2f+qh7r
-	 aKMS3jygjzGBaJ4k4R+BgKz99wJxia3imzd5fZ69oa/R/yFX2RaPNCbhLCmGlPUeoDpq+
-	 yIVkbU3/g3jyuppa0U0l0/MNJn3MUnrYiplK5jFvL1z/ARIjrvQjOB8FPC0u/YPNdOQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797171393;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=BBVHQxJH+R++WBkT3JxRIxUuRKCUWCRfDWIZYMO++zs=;
-	b=XnUYaUrD70Yb7Ax1AYe7wXqju1eYHcO4Y4vi2CEgYfXxvaJBbXFm+wpXp1fcFFWiVwpe
-	 sGdX5RTYf1EQFogx7lsEDN9TxhH2LROuMr94UfVNaOedr0mCKjhTteS095MjKhyAKrRmS
-	 rwapITOyvd9wPDI3sq07VyI/B3HFTXffF3bfDEOe9lYeu7360zgqn/Yyx1B7N80EZaftm
-	 9yk6zD/mpXBK6a3nTJBG9p4gr6USFPoTp2/tnGd85qHhAVh6WoxXD0PKMCRQh1KkoUYv5
-	 FNMqqgVvP/zQ1q3MFcm+/S7sS+GXdaicYH7KqtG0IrX+2V0jQX2VT47V29j7X7nr5yQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="HL/cb9Kr";
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.3
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797171389;
+	b=l9yHXAIyGPvnjHr3uIjtzVRm2ptlr6MzQUSVxs4GrIF0fBaJR5fMuJOi0lW+0gv/nzQW
+	 NlcdiYOMOBkkS82Rq8C69BV8OyB899c3q4zjYfmkcKkR7UPSndkIyx7Rl0HQfVU+G22iV
+	 lC0YLB+sUCbj/dGihhslLY0GrYDTNNYwaCl+tJar9nNR3F7ZajIJgHPbYhe74qQNWvOVG
+	 jPx3eXV7F4gcaCSbXm2XomNanD4ndEMb6qeVuw1yjFJvqVmK3NJmEiElYGWg+6ocGPrjt
+	 pFZvFDhAICOwnL+/dizfit5MgvpnNwhR10/FhZu8H8XPYwAAJ/iJ45Hgu/6TyAZH6CA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171389;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=bv53mg5lTLDZSP8B8HnN2J8bOW2zLfP8CodEuHx1WNU=;
+	b=A3PMiHI0q2OOtaHx2xtvvhaYezNNtVb44gJwk9TfCywMfy3BgstuK5ShFq4olNzN1Puu
+	 TE8mg2KXHnAp+TX6j2EKYLSqlx3IJqKauFeQKid3rYca6Hu7hVAcTKSM3itl2InKFlzFS
+	 4Cdr6/sZccb9sOAM++h7X0a/927ZrHcHD6w5imGOlGKFnVoXYL4dOfIkNoofsayd5cpYP
+	 RMNv9hzU1OcpL/H/GdoOlQFJxZy36jwbmBF53b9419KfVbtCWjYihzuNT4b/av7WRmttI
+	 ivvNdUG/gft6W3uMOk+vcSuBTdyGqg1xOyFbolWuEbsbwfhbrNYJFv24xiyPvaqT4vA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=296EDL7i;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.3
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010003.outbound.protection.outlook.com [40.93.198.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D28B3606A329;
-	Sun, 13 Dec 2026 14:16:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D28B3606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF99606A31D;
+	Sun, 13 Dec 2026 14:16:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEF99606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=HL/cb9Kr
-Received: from PKU.. (unknown [61.148.245.227])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70bb19f24;
-	Sun, 13 Dec 2026 22:16:19 +0800 (GMT+08:00)
-From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Kiseok Jo <kiseok.jo@irondevice.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>
-Cc: Hao Jiang <haojiang@stu.pku.edu.cn>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Subject: [PATCH v2] ASoC: sma1307: unregister component in i2c remove
-Date: Sun, 13 Dec 2026 22:16:18 +0800
-Message-Id: <20261213141618.3543611-1-haojiang@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261212092910.2753319-1-haojiang@stu.pku.edu.cn>
-References: <20261212092910.2753319-1-haojiang@stu.pku.edu.cn>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=296EDL7i
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=BOTxz4oxd6cUXCZYB1e/h99wdHu3MsQ5AGiwS3vUEKWVDaoYppY7NxhvZmehh4i9kTqnxdojYQ3FNg/+PBSP+JtHFg9YmuQWIAnsbLlUXl9hoZUEa9scKfOW8K3S5XkQ5DzT46M515srkdCIauMx3jL76kjr44csUfjBtSJ9WdcsRp46Th6B0e4aSAu8jgJ5CDTt5t3/fZc05nkmnKckmtof29ve3CryroRd6Qy13dTxqnHUBXnAwYR87OAvdAV0YSY0HAZaSokoyEg38iA5jc/12E16p0WxpI7etXR0MoKZEz5ku+WriIDhdbAK36GMp/hB10SgzHs+n+FWCuWANg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=bv53mg5lTLDZSP8B8HnN2J8bOW2zLfP8CodEuHx1WNU=;
+ b=G+w6p61PeZY4B2euffZBcPzFmfZxXa91QLIJzhrBTDxl8M3QU6ZVdzANg4XG1eafdUMcgrikDjVQr69UyXc54kNk5ScyObcyG08nq5f7G/kBJX/HnB/JsnZlDUtxi+Gv2/D/i/OKbK1/spYnBmLK0YS6hUMR7cPYnFaatbXY8iSSdYdFzQC0q/Po81T6Q3K9sWsN8Yxx/xodVRaPiptFXf1cBbGp/k/1DKvvmG8XwEVKvUqk4Z8H1jSF0VjPFWy1PPPQCDfaB6vT1WKomBUTET6ZFz29wlLd9NI5/pzPPXV719PUZu8dvD+KXvmhnKQmkDul1NtrghWzTm3YDirj8A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=bv53mg5lTLDZSP8B8HnN2J8bOW2zLfP8CodEuHx1WNU=;
+ b=296EDL7ie5B5KpAmgitjE5ca9nMwSo89uzAG0Yq0qPrpxsNgLHbtqov7/MQxjz8dkYatGDEjKVe1K8LYCN/YcYKlN+8NVOn7Od+JK+wTlfdzutjXFqFIAMPI08NS1+BFlSplV5eyWyu4RJbvB88pVXvj77RiWRA5PhFXXELDZQM=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CY5PR12MB6550.namprd12.prod.outlook.com (2603:10b6:930:42::6)
+ by SJ0PR12MB8613.namprd12.prod.outlook.com (2603:10b6:a03:44d::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 13 Dec
+ 2026 14:16:25 +0000
+Received: from CY5PR12MB6550.namprd12.prod.outlook.com
+ ([fe80::b0a5:664e:bd0f:3f14]) by CY5PR12MB6550.namprd12.prod.outlook.com
+ ([fe80::b0a5:664e:bd0f:3f14%6]) with mapi id 15.21.0688.015; Sun, 13 Dec 2026
+ 14:16:25 +0000
+Message-ID: <2fcdf411-85ec-4284-9b60-65a2c62ae3fa@amd.com>
+Date: Sun, 13 Dec 2026 19:46:18 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/2] HID: amd_sfh: Restrict DMA to 32 bits
+To: Gururaj Naik <gururajnaik166@gmail.com>, Jiri Kosina <jikos@kernel.org>,
+ Benjamin Tissoires <bentiss@kernel.org>
+Cc: Basavaraj Natikar <basavaraj.natikar@amd.com>,
+ linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261212073109.16992-1-gururajnaik166@gmail.com>
+ <20261212073109.16992-2-gururajnaik166@gmail.com>
+Content-Language: en-US
+From: Basavaraj Natikar <bnatikar@amd.com>
+In-Reply-To: <20261212073109.16992-2-gururajnaik166@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA0PR01CA0090.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:ae::19) To DS0PR12MB6559.namprd12.prod.outlook.com
+ (2603:10b6:8:d1::6)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,140 +99,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26fc2fcf103a1kunm422f5e5b15c717
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGE9LVh0eTktKSklNGh0dTVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
-	9ITFVKS0tVSkJLS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=HL/cb9Krty7/8312QzAfQiO1hnsTV5hiKC/qBMnsNk4zLHQ7efCZxU1A61e3Got0wJPWoVfBwyCEzqLY2tzPvHOBb6hnizKiQ3Wb2YDibZyz8opPUap7ovaZK5Uw+xjvHHZj7ImpclsP3mH1q2xAfH3X+9OC0F2PeXNrqfPth8c=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=BBVHQxJH+R++WBkT3JxRIxUuRKCUWCRfDWIZYMO++zs=;
-	h=date:mime-version:subject:message-id:from;
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PR12MB6550:EE_|SJ0PR12MB8613:EE_
+X-MS-Office365-Filtering-Correlation-Id: a392ca2a-5d04-4916-d933-08df5923ab60
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|11063799006|56012099006|5023799004|4143699003|261009223027099003|6133799003|18002099003|22082099003|261021135927099003|261102123227099003|261026140227099003|261028144727099003|261021121427099003|261026121527099003|261022105027099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	7qUV1ApnIP6vHFJbT3foQEkeM9qXrezxyWPbGpQGj6DAHB2bh4M6f1Wc5/NH+GiAlOlO1/iOYJCRTfVAkcntK02pX59sASIcI//mRHWe6Dl9CM9eYg1hFqLy75g664jPxkwE/2n/bD1jTybZcdg2gYukN7ftvNJZ3CSphSIDE5r1tiVhEXHqTDMKly69SN82/XUCVAPMno/GyiynGtvWigFxJhf8mvcCGfbk5NWTB9aNMLr7K+nZeWRxiOhpLkaDUFfVjwvtzv0eV+SoRKxpQHfzPiwfrBZzkxWiRzafp2Ioy+SZCmF6M3I63XhoL7SSgtlCtAm3eSrHpnLOyJZmRS5cfk8WRWWoOOXIjZrUuRMyCkwULxKLwNn7ucIZHyjwXmKF/PrxhsjBI/mDAczvIlBLwPeF7u8M4r+YhEhwgblDpKcmGNURGTcZWRaL26g56U9FcJWLE+8PJ2/Gvs/3bpcMHXOK5HRPabBA8W4aP7ODkMBlTvfTWpkTfRVCJwuXiK9l18rC/c9GcizRhKxtoyNru58NxIWDku6vZob8KkTdy0Od+1j89rQT7p2ti/9jkHqHJEFQXIzvRXCNw6C1s/AWlUced6NcFN8nkJrhqXnXucK/NivINdgWlsm+wqJtquZf9xK5oV0+hsa3Ed8KSc3O+4R+ya2AYUW8FUEQhHo=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6550.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(11063799006)(56012099006)(5023799004)(4143699003)(261009223027099003)(6133799003)(18002099003)(22082099003)(261021135927099003)(261102123227099003)(261026140227099003)(261028144727099003)(261021121427099003)(261026121527099003)(261022105027099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?WDQ4cGV5ZnlBOFVSekhxdlFkZjBhSndGTTc3Y3pzcjNXNXpRVjZ6L3l3Y1ZO?=
+ =?utf-8?B?MUU2U0NQRnUvYlpVVGZBWTVWc0dDVEN2Mll0WUFGUjNMTUliZS9UTzJkZFpj?=
+ =?utf-8?B?R0xBTjZ4c1RmKzgxZkVwaGdYQ050aXppM0JreGVyVXBTUUxtdFl4YWV2enRB?=
+ =?utf-8?B?ME41UXRUZDZ2MEFsZDEzcVc5WVBqRTJyWjE3R2JIZDlPUTArMHk5blpPdXdU?=
+ =?utf-8?B?SmdWUEliMi9SY00yZGwwdkhldmsvcjNiaDlRcUY3bG81U1Q0TXkxa1IzY0hq?=
+ =?utf-8?B?NTJvV1R5aXVwYWFLOFBnbG1MWnJISExYVDJVZFI2Rllrd1RJMTl2RUZKcWcx?=
+ =?utf-8?B?VVJmTVpEUGVSTWZhN2gyQ1dXOXp3VHYvVktOZDlud1dzaFpjZHNqcWg5K1ho?=
+ =?utf-8?B?U0JnNmFRdTBLcUk3dGtTZ09oRVF1L3VVZ0ZPQ1ZvcWZhUXUvRjVtbjdnSDRW?=
+ =?utf-8?B?Ry9qVncrTkc4MmlmRXJjbEpMNWlocnNFMEdTbk1neCtFT21BN21SUG01RE9R?=
+ =?utf-8?B?ME13WUFVbllmOVg1YzBIZWVVQVUvYkVUMVovaXl5SGpPQ1cvWHB1OG5hdXJJ?=
+ =?utf-8?B?aERnZCsvck1DeDB2eExIazRzdmhiZmdSNGdXYnU2SGxTRW9WSUkraG02Ky9q?=
+ =?utf-8?B?VWFKTDhJYUhPbG1sbFcwN0QzbndJOEhoQWVlSE0wZE44b3FUZnpwOTN3cy95?=
+ =?utf-8?B?RWNuRGsxREVWODZKcjlwNFI0NEdaK0xXZGhZNCtscU9BdmltVmJRbzZBS2FP?=
+ =?utf-8?B?ZE1qWlQ2c2xVM0I0OWxJRHlsdkpPRXlKamVobVZlWU5rSUhtUEowZXBabmVR?=
+ =?utf-8?B?bFJPMDdqb2l5VlF2SnR2OTdSUmU0bkRUenRaclR0Z0p4OXphdHVaUHZxbm1H?=
+ =?utf-8?B?bndtOUlpbUFuMFNMQzhjbFRGUDAvMmJwOS9CYUpoTkJnTUIwbzNaV2hscVJt?=
+ =?utf-8?B?U2RTM1ZtNWFGUXlhdysxWGQvL2l0UnNiTkpzQXJTZU1hbVhncmhMdVZaWkFU?=
+ =?utf-8?B?MUIzek5EL2wwWTBQcENISlNxZzBNVWtHdGVoMW5XNExTVE9lQ2M5R3U5UVVP?=
+ =?utf-8?B?RFhHLzUwNU51SFlBUEpCRlZYbGlTYjdGN2VaZUc3MFhBcTJ1a0VKTzByTWlJ?=
+ =?utf-8?B?OFJPOE1TL3AyRzM5NDR3Wk1WeTJObm0wZzZveU5GVFJLMjNYazMwTEpjc1RJ?=
+ =?utf-8?B?SnVFVmJtM1BySVVJcXptbnUyRkNUcWxYbmY1MnhUVXVPR1VwV1RPTmYrOVdn?=
+ =?utf-8?B?dk5qeUhUVGljQ0FTenljWmlUbmFUZ1FEU0tvbmFxeFpYTVZNakoydlJlMTZD?=
+ =?utf-8?B?ZEJZK2R1K24zM1hXQXUrcGhoVE1wZGc0RGhKemVxMlFlT3ZwQXJjRzNqY2Ra?=
+ =?utf-8?B?Q0tCSGoyYUxvSUpRbklrME5qOHVnWHhqV2dVYUJFS3VLZjBsQlpFQUJTUW5Y?=
+ =?utf-8?B?TWlqb0hYanZSOW5ZeXJQVzNzNThZbm5ZdzUzanJRTzhobnJOZDhUWkJMNlVq?=
+ =?utf-8?B?R3EwV2hJdzB5dGF4cGVtTXFyT25oT2FBRUV4UTdQdytNd2EvU2FNY0tpdmxB?=
+ =?utf-8?B?TDdQekRvOGgvWkxNSncybGliRnRiV09wdHZEd21tMEo0WUpFemRBTUZUWXBY?=
+ =?utf-8?B?YVZISXRVWlRLb3FUVWg1N3FST3NTWHh1N0JTZVRvVjkyNnZSMFVNRjlXRnJQ?=
+ =?utf-8?B?QlA5b2E0c1hxZnVCb0d1RDlHT2dDWVlWcFNRMFNRZHFVMEVuOWhQKzNMMnlH?=
+ =?utf-8?B?U0lPN28xYktOUWNDMzRkVXk5MDJYNXlLU2JtNU9ZczFvOEFIKzlPV2ExTGtV?=
+ =?utf-8?B?NkVqbFV5QVUzeEtKOEowRkNlbDkyTk1YTU5EWTRKUWZpd0ZMdkFSYUlrOENm?=
+ =?utf-8?B?cnRWN2JRZDdBcVlTWlhZY3ozU0FyY3BLUHV4bC9WdWc0YWFQVnZ1bGlnLys5?=
+ =?utf-8?B?dldYVVlFdER4Y2lObWdRbS9wL2djV0krZnVCbW5jNHJEWnZIbmZxcTRpSFF2?=
+ =?utf-8?B?NmxEMjJJMGNGclZmVzJOaFJMVUViM2tMaVFlT01pNDk5UEF1eG5NbUJycUhZ?=
+ =?utf-8?B?SzdhOXk2czhRTzVTNHVabTVEWXlKK0xuMWg1Y3J5eXJCZUNwU2RLRVJyNFhU?=
+ =?utf-8?B?RnRQR083OS92dDNud2xSM0t0aUd2b0RxNVZTZnRxOG1NaVErZzU0V3Z2enN0?=
+ =?utf-8?B?Q2FUMnFNTUlGMy81WGpnNnZ6RDlwc3NJZ25nYlQ3d0Rwa2lYNEJNeVdXYTJV?=
+ =?utf-8?B?NzRpRFlBV1p0dm11cEVtdHRWWkhJb0g5K1dUSzYrWVYyMEdoMUs2MCtCaU1B?=
+ =?utf-8?Q?ObWw+G4VbI1+wQmX4w?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a392ca2a-5d04-4916-d933-08df5923ab60
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6559.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 14:16:25.0972
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: if+UgUwRgrdx1/2bF67WmhHriuc6ugvafNhWtClphq9GAICNkLeQqM+HtE37cdmVxTUR7Sls3nKXQPJsmyMgAw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB8613
 
-sma1307_i2c_remove() only cancels the fault work and never unregisters the
-ASoC component.  The i2c core releases every devres entry attached to the
-client device right after ->remove() returns (devres_release_group() in
-i2c_device_remove()), before the component devres action runs.
-sma1307_setting_loaded() allocates sma1307->set.header and sma1307->set.def
-with devm_kzalloc() on that same device whenever sma1307_reset() reloads the
-firmware setting, so a userspace write to the "Reset Switch" ALSA control
-that is still in sma1307_set_binary() keeps reading sma1307->set.def after
-the devres group has freed it.
 
-The report below was reproduced on Linux 7.4-rc6 (292ac9b693fa) and on
-current mainline (07aa4b02beee) with the unmodified sma1307 module.  The
-freed object is the devm_kzalloc'ed sma1307->set.def and the freeing task is
-the sysfs unbind, while the read is in the ioctl task.
 
-Unregister the component from sma1307_i2c_remove() before
-devres_release_group() runs.  snd_soc_unregister_component() drives card
-teardown synchronously, including snd_card_disconnect_sync() which waits for
-open control files, so an in-flight control callback finishes before the
-devres group releases sma1307->set.  Register the component with
-snd_soc_register_component() rather than with the devm helper so that
-->remove() is the only owner of the unregistration: once ->remove() has
-taken the component off the ASoC lists, the helper's devres action must not
-unregister it again when the device's devres group is released.  The
-delayed fault work is cancelled first, as tas5805m does.
+On 12/12/2026 1:01 PM, Gururaj Naik wrote:
+> Commit c45d2b54cc73 ("HID: amd_sfh: Use dma_set_mask_and_coherent()")
+> switched from dma_set_mask() to dma_set_mask_and_coherent() with a
+> 64-bit mask, allowing dmam_alloc_coherent() to allocate sensor DMA
+> buffers above 4 GiB. Previously, the driver left the coherent DMA mask
+> at its 32-bit default.
+> 
+> On platforms where the SFH PCI function operates in an identity
+> (passthrough) IOMMU domain (for example when sharing an IOMMU group with
+> amdgpu, as on the Dell Inspiron 7405 2n1 with Ryzen 7 4700U and PCI ID
+> 1022:15e4) or without an IOMMU, dmam_alloc_coherent() can return physical
+> addresses above 4 GiB (e.g. 0x110ff9000). MP2 fails to address buffers
+> above 4 GiB correctly and corrupts memory, triggering MCE hardware
+> memory corruption faults and bad swap entry panics.
+> 
+> Even in a translated IOMMU domain, a 64-bit mask can still allow IOVA
+> allocations above 4 GiB (for example with iommu.forcedac). Since the
+> sensor DMA buffers are small and gain nothing from >4 GiB addressing,
+> restrict DMA unconditionally to DMA_BIT_MASK(32).
+> 
+> Fixes: c45d2b54cc73 ("HID: amd_sfh: Use dma_set_mask_and_coherent()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Gururaj Naik <gururajnaik166@gmail.com>
+> ---
+>  drivers/hid/amd-sfh-hid/amd_sfh_pcie.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
+> index a0a7cfa..25a5210 100644
+> --- a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
+> +++ b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
+> @@ -484,7 +484,7 @@ static int amd_mp2_pci_probe(struct pci_dev *pdev, const struct pci_device_id *i
+>  
+>  	privdata->mmio = pcim_iomap_table(pdev)[2];
+>  	pci_set_master(pdev);
+> -	rc = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(64));
+> +	rc = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
+>  	if (rc) {
+>  		dev_err(&pdev->dev, "failed to set DMA mask\n");
+>  		return rc;
 
-Fixes: 576c57e6b4c1 ("ASoC: sma1307: Add driver for Iron Device SMA1307")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
----
-Changes in v2:
-- Register the component with snd_soc_register_component() instead of
-  devm_snd_soc_register_component(), so that ->remove() is the only owner
-  of the unregistration.  The devm helper stores the component and adds a
-  devres action that calls snd_soc_component_unregister() when the device's
-  devres group is released, i.e. after sma1307_i2c_remove() has already
-  taken the component off the ASoC lists.  Reproduced with CONFIG_DEBUG_LIST
-  on linux-next 20261211 (b9e6e5246): unbinding the i2c device aborts in
-  devm_component_release(), see the trace in the test section.
-- Correct the v1 description of that devres action: it is not a no-op.
-  That only holds for the lookup-based unregister helper in mainline
-  7.4-rc6, not for the component lifetime code this patch is applied on.
+Acked-by: Basavaraj Natikar <Basavaraj.Natikar@amd.com>
 
-Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa; CONFIG_KASAN=y,
-CONFIG_DEBUG_LIST=y, CONFIG_BUG_ON_DATA_CORRUPTION=y) and on linux-next
-20261211 (b9e6e5246, same debug options) with a fake i2c adapter and the
-unmodified sma1307 driver:
-
-- v1 (only the snd_soc_unregister_component() call in ->remove()) on
-  linux-next: unbinding the i2c client hits the double unregistration and
-  aborts.  On 7.4-rc6 the same test is clean because
-  snd_soc_unregister_component_by_driver() looks the component up again and
-  the missing entry ends the loop, so the second unregistration is a no-op
-  there.
-- v2 on linux-next and on 7.4-rc6: the same bind/unbind sequence is clean,
-  no list corruption and no KASAN report.
-- The "Reset Switch" use-after-free below reproduces with the unmodified
-  module on 7.4-rc6 (1/1) and does not reproduce with v2 on the same kernel
-  (1/1).
-
-A reproducer is available privately on request.
-
-The helper module that models the fake i2c device and triggers the unbind
-adds the kbv_nocard_init frame marked [test_env]; it is not part of the
-driver under test.
-
-[    8.618059] list_del corruption, ffff88800c44bc60->next is LIST_POISON1 (dead000000000100)
-[    8.618456] kernel BUG at lib/list_debug.c:56!
-[    8.618668] Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
-[    8.637764] RIP: 0010:__list_del_entry_valid_or_report+0xc3/0x140
-[    8.650642] Call Trace:
-[    8.651293]  snd_soc_component_unregister_unlocked+0x42/0xb0
-[    8.652065]  devm_component_release+0x2a/0x40
-[    8.652467]  release_nodes+0x55/0x90
-[    8.652809]  devres_release_group+0x144/0x1d0
-[    8.654056]  i2c_device_remove+0x67/0xd0
-[    8.654422]  device_release_driver_internal+0x21b/0x2e0
-[    8.654899]  kbv_nocard_init+0x25e/0xff0 [kbv_nocard_stub]   [test_env]
-
-[    8.809808] BUG: KASAN: slab-use-after-free in sma1307_set_binary.isra.0+0xbc/0x250 [snd_soc_sma1307]
-[    8.809844] Read of size 4 at addr ffff88800c70b0d8 by task l353_ctlwrite/94
-[    8.810102]  sma1307_set_binary.isra.0+0xbc/0x250 [snd_soc_sma1307]
-[    8.810133]  sma1307_reset+0x3ae/0x860 [snd_soc_sma1307]
-[    8.810230]  sma1307_reset_put+0x70/0xb0 [snd_soc_sma1307]
-[    8.810258]  snd_ctl_elem_write+0x16c/0x200
-[    8.810519] Allocated by task 94:
-[    8.810576]  devm_kmalloc+0x57/0x140
-[    8.810590]  sma1307_reset+0x5c7/0x860 [snd_soc_sma1307]
-[    8.810703] Freed by task 73:
-[    8.810745]  __kasan_slab_free+0x57/0x80
-[    8.810756]  kfree+0x31f/0x500
-[    8.810768]  release_nodes+0x6d/0x90
-[    8.810780]  devres_release_group+0x144/0x1d0
-[    8.810794]  i2c_device_remove+0x67/0xd0
-[    8.810823]  unbind_store+0xac/0xb0
-
- sound/soc/codecs/sma1307.c |    7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-diff --git a/sound/soc/codecs/sma1307.c b/sound/soc/codecs/sma1307.c
-index 8b6ba2d3d..e24d9d19f 100644
---- a/sound/soc/codecs/sma1307.c
-+++ b/sound/soc/codecs/sma1307.c
-@@ -2010,9 +2010,9 @@ static int sma1307_i2c_probe(struct i2c_client *client)
- 
- 	i2c_set_clientdata(client, sma1307);
- 
--	ret = devm_snd_soc_register_component(&client->dev,
--					      &sma1307_component, sma1307_dai,
--					      1);
-+	ret = snd_soc_register_component(&client->dev,
-+					 &sma1307_component, sma1307_dai,
-+					 1);
- 
- 	if (ret) {
- 		dev_err(&client->dev, "%s: failed to register component\n",
-@@ -2030,6 +2030,7 @@ static void sma1307_i2c_remove(struct i2c_client *client)
- 	    (struct sma1307_priv *)i2c_get_clientdata(client);
- 
- 	cancel_delayed_work_sync(&sma1307->check_fault_work);
-+	snd_soc_unregister_component(&client->dev);
- }
- 
- static const struct i2c_device_id sma1307_i2c_id[] = {
--- 
-2.34.1
+Thanks,
+--
+Basavaraj
