@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797161677;
-	b=QEpf77rAUWya5tQmRle1B5EOCz7lp3JZjT6UBWdcwa9y40Udkgd/TaJYOZIpCLc0Crmj
-	 F279iVaHOEAF5qcxdQEKKG195d9J5CUFNEoMbOXn/yOmb8/i7YQ3s3CcN7FKFNtbXGGwa
-	 5XoeA2B6RvEdH9TKkVljOvG5GeWquGTXVuvnGx9eINXAmCdKecJZZY/zoXHZ1Q6hHxj/K
-	 J/7sevbadRSTWnHekPNYGG8H2GZ6rsuSUCpoh6/2FWAzThHUKKHVMs1qlhxa9mBwTyRj0
-	 Roa7XibDgj8j89wUgdcV60KpEhpn+XcWLA3KVZ1gEjhOQjzAoT6f/Eckl77YgBVxFww==
+	t=1797161672;
+	b=orjcm4iPRXgOayVjC8UH12ccZKSzsfjqME5XyeJjnS6XOvbsTMbYm0f+lNHlJnkg6SWe
+	 xpv2P5eq2T5yXdaZSNVTZ1lMmYCNbVYrOoMwcgMtdytrBPZEs4D2rPXSQO4TJM3YkSoVO
+	 g0wnmzKi8doutw9hGGe5eYa7NLEpEZtuVMDrtHJcAeB0frOnwtVarRHo+AsiI6QbTia0B
+	 /IvmE6pg4do1vIZqXExRGuRO1b+Qxfqiit41AGAZZ8VQWvHmRV+VGseW5zDErjQWmq+E/
+	 iiehEK0q2oVk0nWqDzvq65Wf+DvrLpC566fUxNQp/Dj+DHsUzfj6rd1odukjfB/eUfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797161677;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797161672;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YPfOIysDLpH7IDRapEBRRSYEA6qvoW3RHl5f0TzPbSY=;
-	b=G31Q/51EOhJCUE87do+vAfvYivOYBUXcOu8vG2RaKEYjsypyXVmG9PEAGfyyFNS+Uthq
-	 qpAxX9ClujSt33xQAL2UAewa7ySj3DHr/EQO3tgU8nSCxDgyU6m9n9YqjBWLd+muZ6Jxl
-	 l/RKrEjI16a0TZd2yHt4Nc2HZNb78xtUlyekEnURQTpouDYXQc975ymiSjwwOFBp0lepQ
-	 8juYO8IQCrUfb3PizsWECZyud6lneG8n23OBUmTErOpBb/V92eukI0vtUgMM7/uTQc+al
-	 WlMU0BszPuI4UaiQBdfrrKjdVrst5i522e1yNrozwaN08f95Fu2hWVODO29OizPY4tQ==
+	bh=ZshtG840hQOHlVTM82nytesUIUlSRxycgNtEKNNe9KI=;
+	b=YgaKxTuXblFBdtwmKqG1mexRp+xCw8nfAWiAEMefQ/cOdBTTJB/wIp51CCeAPm0qVKpe
+	 3Bt/1VVY+yH6GiiMmkb2+e55jRkG2M4sjAtSrbr2Gsm9vU6MZGLywGjQ2+JDT8KHcHEZe
+	 mOvBCCenL3XDTQx/TM6RG1Zc1kB5UEYTtibwCXVaZZuHk2Kq7AFJ4HKfpi6Fb2C7pHVLT
+	 ZPyIIdDbq3yIQlbHGaSU3deJwofCgR6ot93yi36qxCwMOvzuVKZ3yRLSCuyD58IEOaTEG
+	 AcCW4rkTzEIWqN9zVrRnhHeRA587pWVkU3u/gbCQhuS1EbS4hUSAK2yHdXW+sIVb9+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zw3kSK91;
-	arc=none smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NtZbzsCQ;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B13AD60A2625
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 11:34:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B13AD60A2625
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8348F606A688
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 11:34:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8348F606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zw3kSK91
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6baa6f27904so3051294a12.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 03:34:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NtZbzsCQ
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c530a7692bcso325654566b.2
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 03:34:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797161675; x=1797766475; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797161670; x=1797766470; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YPfOIysDLpH7IDRapEBRRSYEA6qvoW3RHl5f0TzPbSY=;
-        b=zw3kSK91NTHOKIULZxfVzCuHVtR8nTljKE3dngDhJWHG/NBjNmcybBW/pdpRKm7N70
-         6pZsOhINSX3onJGTVDnoO5x2htR4WS7m05yK8q3lOlInFgXOamZkuGhoDGvQyu4uCBYb
-         ayc/9aerWfzHe+BkTVfCn85FKtT6q9+bA/Xj1tpZmaSWYhWs4C4kuYLY89yIzEpYHJEO
-         Qwx+mrTuRNQA9OGlJEDh49CzTB34ooZjipwp9vajcidN42Eo4ATRJtncFUcyfCBRzX10
-         qPKzYVITZ/M7v6dksOZAWNR7nP8Ym/yrw2gvKr4oU+Q/gNdeArN+7zR9/1QNHwM05MX7
-         r0lg==
+        bh=ZshtG840hQOHlVTM82nytesUIUlSRxycgNtEKNNe9KI=;
+        b=NtZbzsCQz/yBGeuUAzwKCmCnDIwjGAg/KcIRtIsohHJ6K9RvxCmS8aotnF7UW4HHJs
+         G7H6JtTa4IWLL/VTuq+vUbsN1InNJIudAo8uVLQ6Ud1oegDNvEXntWw5vZfJ6u8emqy+
+         Zi9X3dd/+36AaTXkcjKvTI6jZYJlUSksNV7T25f0gE02dBa4HGDeu+8P/k7f6cYeU88c
+         WLyA3pgM3VQJmjIRbkeLsMkXQ/THpQZufQFHSW5CO/NGBtc//iJwm5IUHAbjkAXbQoeJ
+         eGy8pDUS3wF/WWZp0bhpUO7K1cnkgfTE7arMTvx+r+RxBZ0fdBlgc2uA8oJ5yei3JRho
+         gG1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797161675; x=1797766475;
+        d=1e100.net; s=20260707; t=1797161670; x=1797766470;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YPfOIysDLpH7IDRapEBRRSYEA6qvoW3RHl5f0TzPbSY=;
-        b=uGp/XOU8LsOFjmCbf/A8faNLBRCLfjZuxN1v9kx6Er2clyMo/2cdR53S6m/aXU4IX3
-         JPANHQwB0EKstS/DMQJhx0DRKi5RvjDApMaLKxM6SKJ80kT36iQtHgMl8Rx9rUpXndc8
-         GFZeM3lWWq8riNcFAG/pbP5zv1FW77fKbWbJTqSGlgI+pntSShA+PSJnRdnjftIYY8eW
-         cBzV/2wEhzgJsfpHgKoPtIsWdeMMx6+Z+TrLtIaKZqlSBFNsUqKzg8X4ofYDNF02K41R
-         cgWS9vSsNf6WM1B0cCHbuZPI2HBkv2cuqggD4bIsl3lkYd3e5SdiBhDurEkmnybz5tra
-         dPRA==
-X-Forwarded-Encrypted: i=1; AL+hErFVTzuoKKRr+uR5rO3Fn/cq3kXZdG62SIOC43wT2qMtqWZi7Ga3kt/VgB22rkbIapZfoR6mo/co2+G2Uj8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGnzTGVuuojW7ac1M67xx06OLgkwBiJ0uknC7FYBu/LB849nduZ
-	kQNxtzonEuOqvXMV0z2noWv9Z3IVRGR08J/MtQYWODgphqdeRWIs6Ns1
-X-Gm-Gg: AZFdTZe4Skb/wF5ocRqB/AR4kwHYbHqf/t78zdy6zaOAnzsp6eRxeqWEBVgD2NPwz2p
-	KTjecYANhWNuIDAm5CzuPyL0SkdqQTcIzhd8oOrCjZmX8ojx6u7l5jiJnOVJaBFUlbPzXkzV877
-	rqcPYXrEExc6JZffs0RzOzmRpklUuDE/w7RERoyxQb4fmYIHGSjEHadQJ9eUo7JNja1RLQSmtzV
-	MeZCnmgNHrS1kX3YjTbMZdRK+XUjhqkw1+8xnWoAZQmHfeGun8PDJgwQg396p+rkuInhfggE9KB
-	4wgxgkUBH0m7qd3BFj0DSduL1zHaqT3XUHz6ZA3bUeUBAcB0PwDra4l1aWI7ArZPQ3ant0FxIkD
-	NWH4soR8qZdiA+b3ijmUzWRizaMpFZzSCoed6EJu1c/DFGfPeCcDrZwr2Mj2gNbwPXBN9IKXyMZ
-	CTjul+ubHMoa5+uyR4i87Bla+jUJGUzFYunkRXy/N2tv4wi3aXR6RGWitGkBgCoCVsfOP55hV2/
-	EU4yPGcZc0o++HCo22vXK7iJ0ezdHqsAoTJXK4on9KOeisugLOfwsLiqsUnzlLnQ6gHY1MwGHj6
-	hNIL/A/F1ZUwjR3PTrop8CXcyw==
-X-Received: by 2002:a05:6402:4504:b0:6bc:ab23:6f79 with SMTP id 4fb4d7f45d1cf-6c3c3abc80dmr1455697a12.5.1797161675091;
-        Sun, 13 Dec 2026 03:34:35 -0800 (PST)
+        bh=ZshtG840hQOHlVTM82nytesUIUlSRxycgNtEKNNe9KI=;
+        b=jdHnkSnv/on2+zl3E0djwfA4pBTVOZDGJrosmc1wr0cNQFqYpONP/NvTo58BRhA8Dw
+         TnfNeE5rC0m8VGpH0CfeOdMWf7cyu39E0E29a1jm+0G3CiMTQykPxAQG2QcqPNU7rZoM
+         rgSct2lS+PnQH88g7JIEdv1joU52Y7/fp6TxYNjA/UbG9Dw5AFb0J9gGue4S7lHuXYLW
+         PesTK3P+eyfTQzxLHm+Dmwsxx7X+RxZMqwjsPFgLwwMj09SEqZKY6RutBncDH/Yg/rhL
+         X2+TLn+ACuDc3Sf42EsJsOEZchAcCJAcratM184ZCsVWi8Io/R32ZShszDz3rgFTchPQ
+         igAw==
+X-Forwarded-Encrypted: i=1; AL+hErFUE7ypIxZCyUTT/oV98bR1ALaSGCiwSVmAnvTnMYdjgaBZohCWmzSiO4EPy9pHTQlKzR8wpF08hmUEoFA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHctNKjinueGslzKdq88nVKExJSAfiHxtjAJ/kNRZn/MdF6Coc/
+	Qz5Lrv6lo5fWoP1dt/dogMX0j7YmlFJxzmvCNwZg1tB346UceYmPuJ5n
+X-Gm-Gg: AZFdTZcpl+giQh6qwYLrBNW0LXJ86xuCKDsexxw3h9iHMa5jtF88t7w5TRGhuai9+2J
+	vx1OYZ8nqhH0HX+m8LoaJVYHU85ctd3c/BLg6kRSsyNK32qYA/UeaDtStzV7zpzWtMq6l9Z4d78
+	XkpJgKjJOruvov5eG0bboyvQAvd8mEG+MwWojrtAu1uRyBZnlxxOLt5/XDLGtZHGwcvo3Csprcq
+	d2wktWhKHDNTWuTz+5s3I58FbP4NZqHi0OirwcmP31jkuBiyzuFjMmva+mOG5QIZDto7XmJULds
+	4Ffcg1ZsGhSCZXIYKAGGk2IOrxCGS8GgbNtCNdIJn9lLqreTefTx5l+PQ1Cl67BxNWQrEkkPEQX
+	ZxO1m8hNjRT+fI4Qa/IxOa8BiLFeTwgHyr4KakbB4dbpXtnsGKmoAIJYwOvn0ADomJJCj3YGBJ1
+	YS1b9abzW/JWoUFjKjuE84Pjlw3eoSzF10jpLvzUy32FmkkI/4T2f4bLsdkgl/vMr1cNO+ZNwCJ
+	kJOXPDvTaYM5erhkvVlbyL/XxPpLiE3NcOx+LM0cQ6ALw2RZ1a9XDg8b87B3mQ+qaOWvtz8EMOj
+	h7p/X3RJF9NciySolC/8qfWFWuZZ
+X-Received: by 2002:a17:906:794a:b0:c52:1547:76ae with SMTP id a640c23a62f3a-c55f3b63958mr205252366b.33.1797161669886;
+        Sun, 13 Dec 2026 03:34:29 -0800 (PST)
 Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40e0fa309sm1031457a12.31.2026.12.13.03.34.34
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017a3d46sm57087566b.38.2026.12.13.03.34.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 03:34:34 -0800 (PST)
+        Sun, 13 Dec 2026 03:34:29 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
 To: linux-wireless@vger.kernel.org,
 	Arend van Spriel <arend.vanspriel@broadcom.com>,
@@ -99,9 +99,9 @@ Cc: Ulf Hansson <ulfh@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Wadim Mueller <wafgo01@gmail.com>
-Subject: [RFC PATCH 11/25] bcma: Reset the second master wrapper
-Date: Sun, 13 Dec 2026 12:33:46 +0100
-Message-ID: <20261213113411.2139181-12-wafgo01@gmail.com>
+Subject: [RFC PATCH 07/25] bcma: Translate core addresses through the bus ranges
+Date: Sun, 13 Dec 2026 12:33:42 +0100
+Message-ID: <20261213113411.2139181-8-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213113411.2139181-1-wafgo01@gmail.com>
 References: <20261213113411.2139181-1-wafgo01@gmail.com>
@@ -116,202 +116,165 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The d11 core on the BCM47622 WLAN bus has two master wrappers. The
-vendor driver puts both into reset and takes them out again, the
-second one first. bcma only knew the first one.
+On the BCM47622 WLAN bus the enumeration ROM gives addresses of the
+internal bus (0x84000000), but the CPU sees the slice at 0x85000000 or
+0x86000000. Read the first ranges entry for this bus and translate the
+ROM, core and wrapper addresses before they are mapped. A core outside
+of the window is skipped.
 
-Remember the second master wrapper, map it on the BCM47622 WLAN bus
-and handle it in bcma_core_enable() and bcma_core_disable().
+Other buses are not changed. Northstar also has ranges, but there the
+ROM already gives CPU addresses.
 
 Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
 ---
- drivers/bcma/core.c       | 70 +++++++++++++++++++++++++++++----------
- drivers/bcma/main.c       |  2 ++
- drivers/bcma/scan.c       | 18 ++++++++++
- include/linux/bcma/bcma.h |  2 ++
- 4 files changed, 74 insertions(+), 18 deletions(-)
+ drivers/bcma/host_soc.c   | 35 +++++++++++++++++++++++++++++
+ drivers/bcma/scan.c       | 47 +++++++++++++++++++++++++++++++++++++++
+ include/linux/bcma/bcma.h |  7 ++++++
+ 3 files changed, 89 insertions(+)
 
-diff --git a/drivers/bcma/core.c b/drivers/bcma/core.c
-index 37a5ffe673d5..1cda615a5a21 100644
---- a/drivers/bcma/core.c
-+++ b/drivers/bcma/core.c
-@@ -9,14 +9,30 @@
- #include <linux/export.h>
- #include <linux/bcma/bcma.h>
+diff --git a/drivers/bcma/host_soc.c b/drivers/bcma/host_soc.c
+index b40618a4fb43..d42777b7df8f 100644
+--- a/drivers/bcma/host_soc.c
++++ b/drivers/bcma/host_soc.c
+@@ -205,6 +205,33 @@ int __init bcma_host_soc_init(struct bcma_soc *soc)
+ }
  
--static bool bcma_core_wait_value(struct bcma_device *core, u16 reg, u32 mask,
--				 u32 value, int timeout)
-+static u32 bcma_wrap_read32(struct bcma_device *core, bool second, u16 offset)
+ #ifdef CONFIG_OF
++static int bcma_host_soc_parse_ranges(struct bcma_bus *bus,
++				      struct device_node *np)
 +{
-+	if (second)
-+		return readl(core->io_wrap2 + offset);
-+	return bcma_aread32(core, offset);
++	struct of_range_parser parser;
++	struct of_range range;
++	int err;
++
++	err = of_range_parser_init(&parser, np);
++	if (err)
++		return err;
++
++	/* Only the first entry maps the bus window */
++	if (!of_pci_range_parser_one(&parser, &range))
++		return -EINVAL;
++
++	if (range.cpu_addr == OF_BAD_ADDR || !range.cpu_addr ||
++	    range.bus_addr > U32_MAX || !range.size ||
++	    range.size > U32_MAX || range.cpu_addr + range.size - 1 > U32_MAX)
++		return -EINVAL;
++
++	bus->range_bus = range.bus_addr;
++	bus->range_cpu = range.cpu_addr;
++	bus->range_size = range.size;
++
++	return 0;
 +}
 +
-+static void bcma_wrap_write32(struct bcma_device *core, bool second,
-+			      u16 offset, u32 value)
-+{
-+	if (second)
-+		writel(value, core->io_wrap2 + offset);
-+	else
-+		bcma_awrite32(core, offset, value);
-+}
-+
-+static bool bcma_core_wait_value(struct bcma_device *core, bool second,
-+				 u16 reg, u32 mask, u32 value, int timeout)
+ static int bcma_host_soc_probe(struct platform_device *pdev)
  {
- 	unsigned long deadline = jiffies + timeout;
- 	u32 val;
+ 	struct device *dev = &pdev->dev;
+@@ -233,6 +260,14 @@ static int bcma_host_soc_probe(struct platform_device *pdev)
+ 	if (data)
+ 		bus->embedded_wlan = data->embedded_wlan;
  
- 	do {
--		val = bcma_aread32(core, reg);
-+		val = bcma_wrap_read32(core, second, reg);
- 		if ((val & mask) == value)
- 			return true;
- 		cpu_relax();
-@@ -39,37 +55,55 @@ bool bcma_core_is_enabled(struct bcma_device *core)
- }
- EXPORT_SYMBOL_GPL(bcma_core_is_enabled);
- 
--void bcma_core_disable(struct bcma_device *core, u32 flags)
-+static void bcma_core_disable_wrap(struct bcma_device *core, bool second,
-+				   u32 flags)
- {
--	if (bcma_aread32(core, BCMA_RESET_CTL) & BCMA_RESET_CTL_RESET)
-+	if (bcma_wrap_read32(core, second, BCMA_RESET_CTL) & BCMA_RESET_CTL_RESET)
- 		return;
- 
--	bcma_core_wait_value(core, BCMA_RESET_ST, ~0, 0, 300);
-+	bcma_core_wait_value(core, second, BCMA_RESET_ST, ~0, 0, 300);
- 
--	bcma_awrite32(core, BCMA_RESET_CTL, BCMA_RESET_CTL_RESET);
--	bcma_aread32(core, BCMA_RESET_CTL);
-+	bcma_wrap_write32(core, second, BCMA_RESET_CTL, BCMA_RESET_CTL_RESET);
-+	bcma_wrap_read32(core, second, BCMA_RESET_CTL);
- 	udelay(1);
- 
--	bcma_awrite32(core, BCMA_IOCTL, flags);
--	bcma_aread32(core, BCMA_IOCTL);
-+	bcma_wrap_write32(core, second, BCMA_IOCTL, flags);
-+	bcma_wrap_read32(core, second, BCMA_IOCTL);
- 	udelay(10);
- }
++	if (bus->embedded_wlan) {
++		err = bcma_host_soc_parse_ranges(bus, np);
++		if (err) {
++			dev_err(dev, "invalid ranges: %d\n", err);
++			goto err_unmap_mmio;
++		}
++	}
 +
-+void bcma_core_disable(struct bcma_device *core, u32 flags)
-+{
-+	if (core->io_wrap2)
-+		bcma_core_disable_wrap(core, true, flags);
-+	bcma_core_disable_wrap(core, false, flags);
-+}
- EXPORT_SYMBOL_GPL(bcma_core_disable);
- 
--int bcma_core_enable(struct bcma_device *core, u32 flags)
-+static void bcma_core_enable_wrap(struct bcma_device *core, bool second,
-+				  u32 flags)
- {
--	bcma_core_disable(core, flags);
-+	bcma_core_disable_wrap(core, second, flags);
- 
--	bcma_awrite32(core, BCMA_IOCTL, (BCMA_IOCTL_CLK | BCMA_IOCTL_FGC | flags));
--	bcma_aread32(core, BCMA_IOCTL);
-+	bcma_wrap_write32(core, second, BCMA_IOCTL,
-+			  BCMA_IOCTL_CLK | BCMA_IOCTL_FGC | flags);
-+	bcma_wrap_read32(core, second, BCMA_IOCTL);
- 
--	bcma_awrite32(core, BCMA_RESET_CTL, 0);
--	bcma_aread32(core, BCMA_RESET_CTL);
-+	bcma_wrap_write32(core, second, BCMA_RESET_CTL, 0);
-+	bcma_wrap_read32(core, second, BCMA_RESET_CTL);
- 	udelay(1);
- 
--	bcma_awrite32(core, BCMA_IOCTL, (BCMA_IOCTL_CLK | flags));
--	bcma_aread32(core, BCMA_IOCTL);
-+	bcma_wrap_write32(core, second, BCMA_IOCTL, BCMA_IOCTL_CLK | flags);
-+	bcma_wrap_read32(core, second, BCMA_IOCTL);
- 	udelay(1);
-+}
-+
-+int bcma_core_enable(struct bcma_device *core, u32 flags)
-+{
-+	/* Like the vendor code: second wrapper first */
-+	if (core->io_wrap2)
-+		bcma_core_enable_wrap(core, true, flags);
-+	bcma_core_enable_wrap(core, false, flags);
- 
- 	return 0;
- }
-diff --git a/drivers/bcma/main.c b/drivers/bcma/main.c
-index 4b35604260b7..9b67b3db6ae0 100644
---- a/drivers/bcma/main.c
-+++ b/drivers/bcma/main.c
-@@ -123,6 +123,8 @@ static void bcma_release_core_dev(struct device *dev)
- 		iounmap(core->io_addr);
- 	if (core->io_wrap)
- 		iounmap(core->io_wrap);
-+	if (core->io_wrap2)
-+		iounmap(core->io_wrap2);
- 	kfree(core);
- }
+ 	/* Initialize struct, detect chip */
+ 	bcma_init_bus(bus);
  
 diff --git a/drivers/bcma/scan.c b/drivers/bcma/scan.c
-index 7c4dbac4206d..70a037addedf 100644
+index 84742408a59c..a351c808f4d0 100644
 --- a/drivers/bcma/scan.c
 +++ b/drivers/bcma/scan.c
-@@ -185,6 +185,12 @@ static int bcma_scan_xlate_core(struct bcma_bus *bus, struct bcma_device *core)
- 			goto out;
- 	}
+@@ -153,6 +153,45 @@ static void bcma_scan_switch_core(struct bcma_bus *bus, u32 addr)
+ 				       addr);
+ }
  
-+	if (core->wrap2) {
-+		core->wrap2 = bcma_scan_xlate(bus, core->wrap2);
-+		if (!core->wrap2)
++/* Returns the CPU address, or 0 if addr is outside the bus window */
++static u32 bcma_scan_xlate(struct bcma_bus *bus, u32 addr)
++{
++	if (!bus->range_size)
++		return addr;
++	if (addr < bus->range_bus || addr - bus->range_bus >= bus->range_size)
++		return 0;
++	return addr - bus->range_bus + bus->range_cpu;
++}
++
++static int bcma_scan_xlate_core(struct bcma_bus *bus, struct bcma_device *core)
++{
++	int i;
++
++	core->addr = bcma_scan_xlate(bus, core->addr);
++	if (!core->addr)
++		goto out;
++
++	for (i = 0; i < ARRAY_SIZE(core->addr_s); i++) {
++		if (!core->addr_s[i])
++			continue;
++		core->addr_s[i] = bcma_scan_xlate(bus, core->addr_s[i]);
++		if (!core->addr_s[i])
 +			goto out;
 +	}
 +
- 	return 0;
- out:
- 	bcma_warn(bus, "Core 0x%03X is outside of the bus window, skipping\n",
-@@ -446,6 +452,8 @@ static int bcma_get_next_core(struct bcma_bus *bus, u32 __iomem **eromptr,
- 			} else {
- 				if (i == 0 && j == 0)
- 					core->wrap = tmp;
-+				else if (i == 1 && j == 0)
-+					core->wrap2 = tmp;
- 			}
++	if (core->wrap) {
++		core->wrap = bcma_scan_xlate(bus, core->wrap);
++		if (!core->wrap)
++			goto out;
++	}
++
++	return 0;
++out:
++	bcma_warn(bus, "Core 0x%03X is outside of the bus window, skipping\n",
++		  core->id.id);
++	return -ENXIO;
++}
++
+ static u32 bcma_erom_get_ent(struct bcma_bus *bus, u32 __iomem **eromptr)
+ {
+ 	u32 ent = readl(*eromptr);
+@@ -419,6 +458,11 @@ static int bcma_get_next_core(struct bcma_bus *bus, u32 __iomem **eromptr,
  		}
  	}
-@@ -484,6 +492,16 @@ static int bcma_get_next_core(struct bcma_bus *bus, u32 __iomem **eromptr,
- 				return -ENOMEM;
- 			}
- 		}
-+		/* Only tested on the BCM47622 WLAN bus so far */
-+		if (core->wrap2 && bus->embedded_wlan) {
-+			core->io_wrap2 = ioremap(core->wrap2, BCMA_CORE_SIZE);
-+			if (!core->io_wrap2) {
-+				if (core->io_wrap)
-+					iounmap(core->io_wrap);
-+				iounmap(core->io_addr);
-+				return -ENOMEM;
-+			}
-+		}
- 	}
- 	return 0;
- }
+ 	if (bus->hosttype == BCMA_HOSTTYPE_SOC) {
++		int err = bcma_scan_xlate_core(bus, core);
++
++		if (err)
++			return err;
++
+ 		core->io_addr = ioremap(core->addr, BCMA_CORE_SIZE);
+ 		if (!core->io_addr)
+ 			return -ENOMEM;
+@@ -466,6 +510,9 @@ int bcma_bus_scan(struct bcma_bus *bus)
+ 
+ 	erombase = bcma_scan_read32(bus, BCMA_CC_EROM);
+ 	if (bus->hosttype == BCMA_HOSTTYPE_SOC) {
++		erombase = bcma_scan_xlate(bus, erombase);
++		if (!erombase)
++			return -EINVAL;
+ 		eromptr = ioremap(erombase, BCMA_CORE_SIZE);
+ 		if (!eromptr)
+ 			return -ENOMEM;
 diff --git a/include/linux/bcma/bcma.h b/include/linux/bcma/bcma.h
-index 74ff88ef0bec..aa306df8a53d 100644
+index f71e96b53121..b7e79176dd3b 100644
 --- a/include/linux/bcma/bcma.h
 +++ b/include/linux/bcma/bcma.h
-@@ -281,9 +281,11 @@ struct bcma_device {
- 	u32 addr;
- 	u32 addr_s[8];
- 	u32 wrap;
-+	u32 wrap2;	/* second master wrapper, 0 if none */
+@@ -348,6 +348,13 @@ struct bcma_bus {
+ 	 */
+ 	bool embedded_wlan;
  
- 	void __iomem *io_addr;
- 	void __iomem *io_wrap;
-+	void __iomem *io_wrap2;
++	/* BCMA_HOSTTYPE_SOC only: window to map EROM addresses to CPU
++	 * addresses, unused if range_size is 0.
++	 */
++	u32 range_bus;
++	u32 range_cpu;
++	u32 range_size;
++
+ 	struct bcma_chipinfo chipinfo;
  
- 	void *drvdata;
- 	struct list_head list;
+ 	struct bcma_boardinfo boardinfo;
 -- 
 2.56.1
 
