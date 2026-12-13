@@ -1,16 +1,16 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.11.23
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.12.21
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797173135;
-	b=Gn7Tkde+nZqGqidZjRpszMQPDlGD+HG0Cftq7aCENgiREJlss0D0bQLV29Sc5ZQRMSuq
-	 Jd+DQ9+jclrlo5msgl1HgL+bKjTkoVUw56eeZuUMzIpIiZJAi9+9/VlkKi6AK4k8QhTM7
-	 Bqi2FjD+hTD2eismrYw77Wn3J+NEWCLJ77k/FloS3Hz4Ttom3lHyByksX2cpaFJ5NNVYp
-	 c1Hyrg9Ahy9l27BarN5eao2QQpfQ87qXRjWSLfu6DxthxQn60ic1DnVoXb1S4/s1qCmu+
-	 Qwdd0fDVSxdAOqxQ0WcgUJuKe095OA3SQl9BCjA/T1F7nHB6CTww7OEGyNCVbNV+ycQ==
+	t=1797173129;
+	b=S1aMfZuJfNwwsiSlTgLUZoh07O28yfRM15ZcLhsVeMZj5YSkBu9MFzQLHpFKxQZc6O4S
+	 qEQXEYQ1vXEarl70HKW587+KF0QfXrs21sBGiEs+Qs8vUDc7JJluhs12MdykxcxjjP6LM
+	 WWVg2lix3sc2D+oe7nWquHnJffJjq30sTIs4r3jlt8pGehHZPUxd1KUCgIWgm4vCm2z/l
+	 qpRM83iiQV4oojt57DcHVbST4KG+nVWCQt+E/oqNgXc2U6DPa8JfzjTNSwzzNWSMnc03B
+	 lYR0xUrFCwHitdGQQtrg80eDpYqDmCPL/DdEyP69CNhAr7RO1RnNphP9CtZ4ycUUo2w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797173135;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797173129;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
 	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
 	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
 	 x-microsoft-antispam-message-info:
@@ -25,50 +25,50 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-id:
 	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=5+ZGA/m8Uu/M/kTTccCnIBV+X7cjpVGCHzix3/9xdgQ=;
-	b=ch9DCIw9qtE1r2QeN7xuk3nd/L1RYa0vUvoOxalKDIggCBmgaMcgURCmfKYrFe33eNen
-	 2Z8xTSFypSfgdyMaxAAQtOZPh10yvL93ayu3jpwB/vsiaP5Fwy4Je57Z/yEYhCwfBIcHh
-	 kzXO57WMXEECrjdOg4zzg5MwMC5+dSSd4quDg1LZsZhx+yoGLjtMQ8ZGkern0g5VFJ5UP
-	 Yp2rh9QoTEswdx0U4Ekyw+Xp0n05nyU7lFBbsNEuDwr91L039dTjLtznrzwy4/sEIpG/B
-	 /6UXdS0BJXia4g+4cnGQId2PYFSI90JS6x+94GMnUIeAvWIkCOni2YfydBdZQSeEpEw==
+	bh=+E1TdvOIceMRNTlBh/tGYpexn69+8hvx3O2nXnqkqM8=;
+	b=UWhJVMCcqm0UdxIrrhJkkEyHa4FVzs6R4bqcs77nfCS4jBVDRfEjy2x29jfqYgM5mz9/
+	 thyhErr6EerKhJiY1S7KIctYe1W/tMbtiV9mBJKpD5XCeY4aD1hAnWOJdO2baxWEV1sXC
+	 74ZGLoyH5O7bIerc52MWA7aoXrUyp0EsrGsWZmVy2IfcsQS/7JHcuH0eTpK/geBDAsnzc
+	 +DDOqMgXMxg4GU7mPFFhmboWxp74k0Co3/2Hqhjb44PPlQbu5HDNg6RvjTguMW4Oa5QUo
+	 0D+x51wX9ESwwyqKw7lhzWOWay33P5TVbOOkHoJKjYPiuRH0xRpH25hIA/PZpvERIyg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=outlook.com;
 	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=egsbLtYV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.11.23
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazolkn19012023.outbound.protection.outlook.com [52.103.11.23])
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=JH7ilJMU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.12.21
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azolkn19010021.outbound.protection.outlook.com [52.103.12.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69EB4606A680;
-	Sun, 13 Dec 2026 14:45:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69EB4606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4CE1606A31D;
+	Sun, 13 Dec 2026 14:45:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4CE1606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=egsbLtYV
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=JH7ilJMU
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hnU/guq3QWVywC5LkYc2ZKZAEjESoiwKjHKdNwjNY5qUEI5sfYUKBoY1il+ImnOaF2USmait7YGPhQ3NP/vG566iJuZbf6poQDmysiYpCZPssimyB4mAynMftdKEAuC6xAf9euAkCLEKlE7Sr2NOBCPJRPOYPnS/jgiAUu/WTDvIHEUOaeaE6QOmYG3EewlamzVfyKP7Gn0oWh2HFNXbbWG+gqFbclLt8YK+8fVycPs88uox9om6eMUK9dMviRUGSUrLj5dD585VJKpC3AOx16nXygfJ1d5xcCaOpHXcoZwNJXMcguvMq+BYyDQxxv8LXn9zGOfEp7wZxT7Jla76vA==
+ b=pGpbVVycR0Wla1PjBbxdhYiPU3zmNvDHsjtWMMbEMMj9Q9grDJYHR4AjdxOP8xtA5Nb7J949C0HTkYaPRuTPRefZsLEDIcbTo4bUNOLS8FPuvR9PUG5RU3m1FVZs9A6ze4LiPkHm3Difme5GUS3vex7wJveZ4gtrEs8xvdotGTXBqbLQ3kTIzfHgF1kDdQh6KXgyV6PogtblKHIvTrD/dXHNKzvGG/VbVbonXR//+IePVPJQArkVEA8Uv7mx0iIX0cWrvuS16V36K0lmQMb0VeM6j1C8X9xbOPGvXTxXaHsNqfLoIfiAtIfYVkjRxETmdKDqvM9X8fTDRlox2fsiWQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
- bh=5+ZGA/m8Uu/M/kTTccCnIBV+X7cjpVGCHzix3/9xdgQ=;
- b=MN15vFk2E+M7Zmi1b5dcE1+aLNJLo/yit444Kwh9/NcLDa3WTrvoncv4G49+PBgVdeom3JIhf9MD80fr0+qPMiYz80W+WLUZ0Kc2Z+ZrbIKWrCRUw97GaoOjbXhaOc8NYO7DIM6Yf2ic5zVHY+rpkvmKqdPKM/WOamVJE4KJPqB0zUCVePpuXnZYiNofIsZEklWWgkr6GDJAZ5Sn+KgoZGPz2lUQ3cDZO15dwDXykDjGxQvRj572YZYF73/YkDVUQRjY86QV4nLi8+wZ+iO0f5XJHPYmtZiYPC1un2AxE+kdCrt09uqq6mJBCmshguZTPz2HvLfSwDV5nnn6HRTLMA==
+ bh=+E1TdvOIceMRNTlBh/tGYpexn69+8hvx3O2nXnqkqM8=;
+ b=do3Bee2SlyoxVx6VScHJMuRfo5NgonKjsDP8f+8kkewV14Bg4XXJz4FbSezhWqf22jYHASLcFdg+NHLwHH3jnE2NY6BXxbVlF9c2b5JH9Ogu85+BVPKgSYOzrOhesqI51MAyl8kyI+FSAWShuWCFHf5boNFZWp+6W8vX8Sj3oEFJi5eFiEuI/cByxGhd9n0+1EVy1cY+hu+HbdfktRv/Tq1mX2+65NCoPU7QZXumqD2+FP6GIDP/IdB3uS3+95NQK19cUyG0nN1AoEDEBK2OqdcOKupcNdlehC5Q3R1xoIEZJqKa3YCTgpHv9KtWDVwF/9xCMqIMS7HbeGonDIHp4w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
  dkim=none; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5+ZGA/m8Uu/M/kTTccCnIBV+X7cjpVGCHzix3/9xdgQ=;
- b=egsbLtYVgcBuVU5LfY9dAs2joEQnahm3FA8rkznxY+nHJ0aaTU/UXyp27jWV8jU8AAdMQReXTWclEbeQD/vjQdaFGutyKrgQGTFyy2lhyXs4yf35JI6vSyzh1395mYQf0YNREX5UjSg0705Nv/+FiFUi805G9BAWPdOIaFaLrhN9TemH4Y5R0G/QUhySOkphf1lHtOf3XbEgnFA90W6uTmuBMnWj2As0rqjsfg9eqPoWvJvFPeKotP0DGY4boCKd+psMFaI4U5fktQcLuBTjJtwOvTxA1z2h2LxBIB7kppKchfjyPxAegRfUsFsck1YUVru0j1jZRuqRqaEyvzG4PQ==
+ bh=+E1TdvOIceMRNTlBh/tGYpexn69+8hvx3O2nXnqkqM8=;
+ b=JH7ilJMUWikT6KsokfNNCUvke16cY42ySP68biDwFd3y49AGkLS5QQ/XUOXUlLK9btdZrx32u0PXss8EPWCC/B7svIZX4A/iy+Jw8ceurLZLtwqDZunVPgTs7h5XVTdB2yQKzOCENmCKyLohGB9P8cFfqPBst4xL9naFJVEfSCFHW98AtGqLDaxuGURs+8FtRINtT2sYRBtsaPI/OHD7RVarrG2DZvwaNaAkr030SkK/DH5yIo24TbnQ++X6yWg2BMKCFxqI/gZ+1WbdsihnYrlxSe8e8lx7x+Ok4BhGelyNKG6/EPF8R/BHgNrXXytsZXWo6DmwxP0vaqmVwyIGHg==
 Received: from DM5PR05MB3292.namprd05.prod.outlook.com (2603:10b6:4:42::34) by
  PH7PR05MB9251.namprd05.prod.outlook.com (2603:10b6:510:1f0::11) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Sun, 13 Dec
- 2026 14:45:31 +0000
+ 2026 14:45:25 +0000
 Received: from DM5PR05MB3292.namprd05.prod.outlook.com
  ([fe80::6b3b:3284:92d5:791]) by DM5PR05MB3292.namprd05.prod.outlook.com
  ([fe80::6b3b:3284:92d5:791%5]) with mapi id 15.21.0688.011; Sun, 13 Dec 2026
- 14:45:31 +0000
+ 14:45:25 +0000
 From: Yingjie Wang <x-professor@outlook.com>
 To: "netdev@vger.kernel.org" <netdev@vger.kernel.org>
 CC: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, "David
@@ -80,75 +80,73 @@ CC: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, "David
  Song <muchun.song@linux.dev>, "cgroups@vger.kernel.org"
 	<cgroups@vger.kernel.org>, "linux-mm@kvack.org" <linux-mm@kvack.org>,
 	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [PATCH net-next v3 3/3] net: multicast: account device records
- created by sockets to memcg
-Thread-Topic: [PATCH net-next v3 3/3] net: multicast: account device records
- created by sockets to memcg
-Thread-Index: AQHdixCabohfvUvvF0i6iObXc6erww==
-Date: Sun, 13 Dec 2026 14:45:31 +0000
-Message-ID: <20261213144523.2577371-4-x-professor@outlook.com>
-References: <20261213144523.2577371-1-x-professor@outlook.com>
-In-Reply-To: <20261213144523.2577371-1-x-professor@outlook.com>
+Subject: [PATCH net-next v3 0/3] net: multicast: account memberships and
+ device records to memcg
+Thread-Topic: [PATCH net-next v3 0/3] net: multicast: account memberships and
+ device records to memcg
+Thread-Index: AQHdixCWObJPmsj8aUSqfTNeS8BmNA==
+Date: Sun, 13 Dec 2026 14:45:25 +0000
+Message-ID: <20261213144523.2577371-1-x-professor@outlook.com>
 Accept-Language: en-US, zh-CN
 Content-Language: en-US
 X-MS-Has-Attach:
 X-MS-TNEF-Correlator:
 x-ms-publictraffictype: Email
 x-ms-traffictypediagnostic: DM5PR05MB3292:EE_|PH7PR05MB9251:EE_
-x-ms-office365-filtering-correlation-id: 1d520065-47fd-4447-a00f-08df5927bc93
+x-ms-office365-filtering-correlation-id: 6ced260a-3c63-429e-e405-08df5927b914
 x-microsoft-antispam:
- BCL:0;ARA:14566002|16051099003|8062599012|31061999003|8060799015|19110799012|38102599003|25010399006|4140399003|51005399006|12121999013|24021099003|15080799012|10092599007|24121999003|22091999003|11091999009|21061999006|41001999006|12091999003|40105399003|26121999007|102099032|440099028|3412199025;
+ BCL:0;ARA:14566002|8062599012|31061999003|8060799015|19110799012|38102599003|25010399006|4140399003|51005399006|12121999013|24021099003|15080799012|10092599007|5062599005|24121999003|22091999003|11091999009|21061999006|41001999006|1602099012|40105399003|10035399007|30101999006|26121999007|102099032|440099028|4302099013|3412199025;
 x-microsoft-antispam-message-info:
- =?iso-8859-1?Q?ADrjAbkQ/0cOb4s8s5zAc9TMQqFilQza/SasFkHXeHlnm3N2HwhWhca9AJ?=
- =?iso-8859-1?Q?DoJHPuCL4t6s3h3WdZ6czJuJxXaKWH7ugH0uju3r8h8fMxUN0kBVT8+9JB?=
- =?iso-8859-1?Q?WHtn21J8l1bcZp68fc2sbtMT6VB3YyL5lPjMuGIdO3qJtoBcsMe5px1ZLL?=
- =?iso-8859-1?Q?Hd91Euh5crRgGPl/1UdGY0KUxX5JlfjOPnnWJF32z/1IADc2e3l4JNdL98?=
- =?iso-8859-1?Q?KMVTiM74RZJ1uRuEbhFWSgV/2nKmmgQxb+IVwVQFxtj+smQFRloypnjh60?=
- =?iso-8859-1?Q?7r/h+RpB8wE6kijMNmuNon6VVkQKbQWSgitZ1OMdxNcNkjFpnFFCAiTQkB?=
- =?iso-8859-1?Q?w0dTB3iMp747FH+0mrBHKv5aT+Ou/bAyjGWx3LGmmrjJ33b5uPy0a/qiDa?=
- =?iso-8859-1?Q?YrUI+Wfw5uVo2zm1npYqRGoW8/iRu48sz3B9Fxpnc1laxu/pLMZCr8ZUj9?=
- =?iso-8859-1?Q?dNmGzwOh/ULHg5WTmUjEZ0aozIaAs1XjTZTt+1AdWi1r7QFN9zcsofPDze?=
- =?iso-8859-1?Q?sKBEqXIeHgZdB8hez+fs4tu+J786daXEknCeCNWBtYNjTx9HAOKYtx2VZx?=
- =?iso-8859-1?Q?RXcNZVhupQLO/aF24govR4UEteKWfA0XNNWx0HV8siIIqp67uorA9zNh2M?=
- =?iso-8859-1?Q?c2wKTNU4aBjx4pwXyrylpfB790zJv5x15bx4goMzPS2dWVwUwphzFCtUWV?=
- =?iso-8859-1?Q?TNgrzIaLCjqoXKA9n3hXkGbg/kNm5BcQmfYwbOkx20rYVsTi0mcTXOL5X4?=
- =?iso-8859-1?Q?yOVd5CmHRdYi7D3olTSjt1iAZ6Vj2cEZcrI/E4slpBkbbuAo2pMJGjBla7?=
- =?iso-8859-1?Q?Y8oNsROttkhXs5C4ROdNIEWekom5siGRrPd4v2UFt/w9zeGXO89s11++GC?=
- =?iso-8859-1?Q?09NY/U7zSg2kelwEXMwfblj1x/KSXMaKJ9DTLin4H/6zhC5bjDW1l4Wsvp?=
- =?iso-8859-1?Q?QtB0TWoeZ82DHm8WuIdI6PhZuG205cYZh4uiFRrU9CviCkwYmmdYk6IWem?=
- =?iso-8859-1?Q?DFsmIp8sVy6csIQRXQiQ2NW8ZDqvAJrBmb7KCn9gjWX1ctwlM8NElKgzxW?=
- =?iso-8859-1?Q?HUl2eeX9kyOawA6GktCgV+DiNkkHwUzmkV5lHcEXx6AHBLeggBZLKdvVn3?=
- =?iso-8859-1?Q?PRI4V54kxX1HEqOzjfxv+WEPtrJxREraf+UVt+lxpVQftdj6G93aE2N6CM?=
- =?iso-8859-1?Q?YBNymBRu04NDYMd11XrI6IC9CSH5AE7b47bmIvOc3SeAn5xT8dg1ntBlDf?=
- =?iso-8859-1?Q?jPwslSugWh9sJGA2BmmlaxoPuKrn5zCBaVZG8+b+7wBbhstUX+KqDxiDAD?=
- =?iso-8859-1?Q?ECk0En5ufzvuofG8STVaXXgpQQ=3D=3D?=
+ =?iso-8859-1?Q?OwBDAEPiJggkbV6xrfl6CR0T8enS4tAgqdYW8clFBebSgx+B3Nu0jHB4kw?=
+ =?iso-8859-1?Q?T9iWA/arRFWeP79kSzLBxfsTIuTeO8sD8L3Mot5lp3PId9mqekXO4ohM/M?=
+ =?iso-8859-1?Q?eLZ67jOsFaIV++1u4Yav/qtFQXoZVFgT2WhH3bOBq2elaEfb4xHchZvogZ?=
+ =?iso-8859-1?Q?QuzIredSA/VZBP5FqAVylJq3015EFrePxmv+lFyQjebasrZGpOvYIvkcoK?=
+ =?iso-8859-1?Q?g/nseVMuuXQrM2aNkELO+6YmHobu7Cqy9DzI4OrxfGaKCPFbn+itOMNhaA?=
+ =?iso-8859-1?Q?tD4sGXOwR6NqrdVAowTa9Yg08oWTb3XL4TD4vJ+4v+BHCfmDec23rwkERF?=
+ =?iso-8859-1?Q?FjyW+V3A0Isao05Bvmkd+s2dWTd5n6eXCr4a4DTF6k+aKfH8ndy7BTl1hq?=
+ =?iso-8859-1?Q?Cs3oDl6mijvnIWcFDQvCQKGb/dHGd1gz3l3jo/q8ta7G3+pgY+p513LvyK?=
+ =?iso-8859-1?Q?IEyt09QS1ECjx9rS18nB9RfekwWtiz4GVieBWaeQtuRLUmqJaJjhS858cJ?=
+ =?iso-8859-1?Q?JDgtrKq3sJpT+8Scf1u6oC0qI8QCbWW2JPPKgruuC8XIcMP1KgiVDzEbIG?=
+ =?iso-8859-1?Q?FlFZYxMxIj6jlh2RLcabk7vpz9kL+eYHLjTrOnp8pahwHW5OM+vM+S0ymU?=
+ =?iso-8859-1?Q?aAek4PTnu9pt5gda906Ckx+W9gMFaPeficdltrRch4STv3IwmMeyzc9wDp?=
+ =?iso-8859-1?Q?ni1qDMHa+LQ3oFq6/Rmzxoi7KjUyCSP05KWKmG450wht1BAN+4IopNqAo8?=
+ =?iso-8859-1?Q?y3ui3pF3WifYJgzwOXmiGEBl+ljY3HkgowJ8a4uMY8P3dPoR4LnkYcwgVW?=
+ =?iso-8859-1?Q?4UGVKxALSZ0oROfciw9KvuzWJhsgvKa+AppgWCH/z5q5fUEOaYZxJLuJsS?=
+ =?iso-8859-1?Q?QGvL4+gpBZbdqNDiiffHFZtmFGzXJDz0+9lx5Nd73/x1rvQsU1/XA/xZc1?=
+ =?iso-8859-1?Q?oLzOuhtw+coJEpIiF+s9GFN/nX87Mq2/OoYJ12LaHtNM7WHAA9aG6kFywp?=
+ =?iso-8859-1?Q?SViIUQsWcMCd0iIn5si1dqLR83euM/+iFHSwreeMDcvimNMYDeqZU7QX3P?=
+ =?iso-8859-1?Q?kD70ouM/m0hZAV2j5fbRSJX1JDr7iyIhPHt11Fpi+1tJmXvuqY6lmUrSzR?=
+ =?iso-8859-1?Q?pV5EVKpJN3Yt5Q5luPFeyaN7OdnvGPTwxRC2QxFcueBKzfNApNSrNXwB6v?=
+ =?iso-8859-1?Q?PKpPumvtIPZUPYEFtqqyS8kiaoSFjJ6UOgB7euw+QXBdK5uJvk5EvaesUO?=
+ =?iso-8859-1?Q?i1OPNsl97rxsNvG98c/Ix6jJHWzM0f0OazaMD7vqQn1/hrsQO8AMGtjk3y?=
+ =?iso-8859-1?Q?w7oYGdLlnYkBYwVhfrFijTBF6ek6zqge9xr9h5tRj0EBkCY4bg4kOoU3xK?=
+ =?iso-8859-1?Q?2HVvznfkzU?=
 x-ms-exchange-antispam-messagedata-chunkcount: 1
 x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?qHaDqGDC2/wVLO+rna9dm+OiBhWltnai6D/uZoKdkoVyoj5sBp2/W51fAC?=
- =?iso-8859-1?Q?1yb7oHTpXtF7r2dcWqOIoA9Vo9jwMzFN0hAdecHO8dnlHeZSveUuaGPdVf?=
- =?iso-8859-1?Q?FANPhJfxxtx2U11jn8j3a+X98uqSyKc5JLUMljevgMaJpmRoHdQGAtHI5D?=
- =?iso-8859-1?Q?MrUle9LLm0zLt+N4tghpAFpInrh04P8e35x1FzM38f149JKX/nY71Halm3?=
- =?iso-8859-1?Q?hwEPYkFhqG+opohszwzlmCNxDg1+G/R4aZjRUW7ES0cKxIwIzh/DA7bWTH?=
- =?iso-8859-1?Q?MONeWH9XnY/2otGDvDSgDj0Bsq4lIgT6wO1BMqpSnFm2Mp4rQ7ybyKsHs7?=
- =?iso-8859-1?Q?BYxzoe1fs26I7ULON3I7zfyk22BYykrrYGh9RWcNaOeubI+OMuRdYXoUZW?=
- =?iso-8859-1?Q?sIaGiAmh45N7+K5FLspC+fzD1m6Uk9zLwviOZmKNQiSJ/a8Lpn/IyjwbeD?=
- =?iso-8859-1?Q?rmwidcHtW3HRtbzd6FBBPg7gYB58ns31ndfOGYknXLicTtty9AU7dTUk1g?=
- =?iso-8859-1?Q?eaS2TORUyFVL90GSS9D8d/DeGf9eY13ew4Q8V9AG9QZtXB6k6YM7Nsnywi?=
- =?iso-8859-1?Q?1/RQ/I4k0U/D2Lt7ePyj313TaxLG3nLhNgfFVkMzmiqCmwBFtFYYLVHGDS?=
- =?iso-8859-1?Q?mpXsU4/g0SgJ9RWuJ3bEoMowi1waUZ8yLGyqhJh+ddEvoUntF0VZt3k2ao?=
- =?iso-8859-1?Q?QwRipAUw5mSQVIfAnZ6HvrRHHtnE1+h6m8veEh1w+6iD5Uz7FwUo5lZKWz?=
- =?iso-8859-1?Q?Rlas2MZ9fPJZMr8EsvTfFaq7qyycZRL4mELVqdz+Lw3HXiMboRbfYABG0l?=
- =?iso-8859-1?Q?25hINILI2XnJ+hf2aemdylONed8Qxo4V5tAndd4ECnI/KpV+qJeArgE2dI?=
- =?iso-8859-1?Q?OP0ZH5pi78qidyq/S1yjqQmNQ9bOZuIAGArBe3aNPloX4rLpZmbHIsq8bP?=
- =?iso-8859-1?Q?0Didv0JMDUu2DCgh/RNzdjhS9RgdroSwgK8pBqXnfhGlWVcezzmZ1Z+DBN?=
- =?iso-8859-1?Q?oeUtiu5mlq20KsjtHEMLv7oZDhU2RZeFZXxVz3TOYNnOqDm/fCyzvj+X2x?=
- =?iso-8859-1?Q?wyObvfuBQDawNR8Q7FqaXgzlopxS1C2QYH4lOkbIVEqNE98ZZ3OoH92VeQ?=
- =?iso-8859-1?Q?l+rsycvQ48jq8lag5PB50VNaqbbw/0TH65Pdzd6AljHRqsjXBPCWE7nflt?=
- =?iso-8859-1?Q?18JhU28sWDZECqBC0MEqWSjQpx1Pa/oKVTv13p/EiRWpzDDkFDdPvfFi93?=
- =?iso-8859-1?Q?JxY7ewo17/9leSedh8zKpwMm9+yCUglRASUsuBIAfpZlGeBR7NCVNytkcU?=
- =?iso-8859-1?Q?tuM6FKkm2zYy37cFR14WuHhjcg79ovPnxcrY3N4I0tzw3o7mbKZsOJHgRy?=
- =?iso-8859-1?Q?c2d1GHv/vFUNL5vf1MKjXysQ/M9DnrET4TahH6XFQDLUG8frzAOeSRwHBS?=
- =?iso-8859-1?Q?tFOjSCES/9/b2ZcO?=
+ =?iso-8859-1?Q?UvMpzzp5dTIQR2L5N21lNr0CxPCJ2n5MIV7CiojCG9gsa015xAJ1V3URoX?=
+ =?iso-8859-1?Q?6Sa5MPv29iOBtSjVy7nOOimcReeyMmzVddUrRt3G2t03st7MJPvXNgT8e4?=
+ =?iso-8859-1?Q?offQrwBcesRpnGBnwj20QZatHKrM530SXp2shnPx75SPh5ZvkQGZjLVfPi?=
+ =?iso-8859-1?Q?S3fO0lWM2MNPfltfALaqdKce8EV9rIhxMIJ2ETlRBmU8m9+EQ7K4JjexFh?=
+ =?iso-8859-1?Q?9ndrkkO75cza7Uv1AuZSeGXWdk8k6rH8zQ27XZMa56vLkYvXTAZ45+MARR?=
+ =?iso-8859-1?Q?Hcxc4IC7qWpGZ57j8sEIyCLKV0K3ov400pAkcA/kh2PE0yCVXNVrSCp2+Z?=
+ =?iso-8859-1?Q?v3soP3A2nyit7fiMxEhTaR1EicetVfzAsSMpZUpAaKJGUESg0pYI7vwgLn?=
+ =?iso-8859-1?Q?vX2KaNUjUdEZ/Zs7dXp70RjXdR7z0hcPVAWt/iJg5aWXQk7sD+U/8FWXjl?=
+ =?iso-8859-1?Q?FSNT3H00aGc0ceQa5oRoOG1lIqICy88OD8bal2MzxT/F9doEsfCtVVGbek?=
+ =?iso-8859-1?Q?beVD8Maqi4cTBi5HCnQSxlRUt/a41tABRk5PmCec3tB6A724SGuhazr1mK?=
+ =?iso-8859-1?Q?S37mSpkHw4S0tGrxNEVmygN8bSBE3XTQMdAt6XArSyvK6D1S27q13bhhTO?=
+ =?iso-8859-1?Q?PnDsiS1TNXEGK6AjHPSt4qyAxmplr0V3N+UeopDdw+S/9ZUcIwDZhMDo1N?=
+ =?iso-8859-1?Q?cYVN98T3eKQvFODgTaamX+sxpznHkGvjn5cdhjA1foQ3Euk+Ax/E85B3fd?=
+ =?iso-8859-1?Q?g1aF1qj6IVXMa828Pqso/JvsqcgkTzmLcjjdAns1M01LukMfkgQqN63pDp?=
+ =?iso-8859-1?Q?2OVoSFXqOtWD3VS4ivPOaTJiTrkeKZzDhI18oKS+fg4uaYRiYTdh3Tn+B9?=
+ =?iso-8859-1?Q?COWR7OQWH/ObZ3b6OhQgRYYQvFf0uU90EHEpQFYmonHs8aAge5vjZ8KrFP?=
+ =?iso-8859-1?Q?Y1Gm+VuVj2fNmKtR1grCPL43vZwbvMcfPkq+wJALcFh0sr/RR3PngVdXkS?=
+ =?iso-8859-1?Q?UBv7831ZgDxdzzVqQ5zZaaRBrIm3bNlHAjmSXBAB+YBp8oU+L8JmdpwQL+?=
+ =?iso-8859-1?Q?f8vTGk8otm4bmTuIvfL8n1SDpPnf0hBwcyk0S/mwLFJW1akmjaZ4gx5KMh?=
+ =?iso-8859-1?Q?Z7RR5bRlVn7z2hHoeWwvgKB+rc+LvrvWkA8fxSfuDTQIgfwXZd8ZyuFq/4?=
+ =?iso-8859-1?Q?LNoPnE8Eozgx1k4D8BKgh3gL7qLNv1LLYizTwNUNESW8LnVr51MbZFzaR7?=
+ =?iso-8859-1?Q?vIWi90OCDokBDuGTnWURIcCHpaYsEC9B70WxdIkoieCipKO9N2sqSXwOfo?=
+ =?iso-8859-1?Q?VELUr4ZV2wNcNnjPyleH+WhWftUoAqcVs6+sh0efRx/jhydRgJbywk6/7F?=
+ =?iso-8859-1?Q?goTWVqM0UBZLo0rrYLphXtJ3hMfum/wPBMqgLPDFLUECLaNNidxwg=3D?=
 Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -164,761 +162,102 @@ X-OriginatorOrg: outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: DM5PR05MB3292.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1d520065-47fd-4447-a00f-08df5927bc93
-X-MS-Exchange-CrossTenant-originalarrivaltime: 13 Dec 2026 14:45:31.1796
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6ced260a-3c63-429e-e405-08df5927b914
+X-MS-Exchange-CrossTenant-originalarrivaltime: 13 Dec 2026 14:45:25.3231
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR05MB9251
 
-Socket joins, source filters and leaves also create device records:=0A=
-IPv4 and IPv6 group records, their source entries, and records of=0A=
-deleted groups and sources, which are kept until the state change=0A=
-reports for them have been sent.  None of them are charged to the=0A=
-memory cgroup.  Every group a socket joins can pin a group record, and=0A=
-an unprivileged IPv6 socket can join thousands of groups.=0A=
+Multicast memberships, their source filters and the device records=0A=
+they create are not charged to memory cgroups, so a task can keep a=0A=
+lot of kernel memory outside its memory.max limit.  In a QEMU guest,=0A=
+an unprivileged user with default sysctls joined 58,500 IPv6 groups=0A=
+from 25 sockets on one interface; slab grew by about 39 MiB while the=0A=
+user's cgroup was charged less than 2 MiB.=0A=
 =0A=
-In a QEMU guest, an unprivileged user with default sysctls joined=0A=
-58,500 IPv6 groups from 25 sockets on one interface; slab grew by about=0A=
-39 MiB while the user's cgroup was charged less than 2 MiB.  About=0A=
-18 MiB of that were group and membership records; most of the rest=0A=
-were link-layer address entries, see below.  In a user and network=0A=
-namespace, loops that join and leave distinct IPv4 or IPv6 groups kept=0A=
-up to about 16 or 27 MiB of deleted group records at a time, also=0A=
-uncharged.=0A=
+Patch 1 makes adding a source to a socket filter fail without changing=0A=
+state.  The allocation of the source list can already fail today, when=0A=
+the socket's optmem_max budget is used up, and then leaves the filter=0A=
+in INCLUDE mode with no sources.  Patches 2 and 3 charge the socket=0A=
+and the device allocations.  What a join still leaves uncharged is the=0A=
+link-layer address entry and the two copies of it that the rx mode=0A=
+work keeps; on the dummy device used here, that is about as much again=0A=
+as what is now charged.=0A=
 =0A=
-Charge these records to the task whose socket operation creates them:=0A=
+Changes in v3:=0A=
+- Rebased on net-next with commit 0376f17f2bfe ("igmp: use=0A=
+  copy-on-write RCU updates in ip_mc_source()"), as Ido asked.  Patch 1=0A=
+  now changes ip_mc_source() the same way as ip6_mc_source(), and=0A=
+  patch 2 also charges the list that ip_mc_source() now allocates when=0A=
+  a source is removed.=0A=
+- Patch 1: the commit message gave an IPv6 request with gsr_interface 0=0A=
+  as an example of -ESRCH.  That case is a separate, older problem=0A=
+  (Sashiko, see below), so it now names the MTU case instead.=0A=
+- Patch 3 (Sashiko): deleted group and source records made by socket=0A=
+  operations use GFP_NOWAIT | __GFP_ACCOUNT instead of=0A=
+  GFP_KERNEL_ACCOUNT or GFP_ATOMIC | __GFP_ACCOUNT, so a task that=0A=
+  exits at memory.max no longer invokes the OOM killer, and dropping a=0A=
+  socket's groups is no longer throttled by memory.high under RTNL.=0A=
+  IPv4 source entries are allocated with GFP_KERNEL_ACCOUNT before=0A=
+  pmc->lock is taken, so they are no longer force-charged.  In my reply=0A=
+  to the v2 review I said they would use GFP_NOWAIT as well, but with=0A=
+  that, 6,593 of 20,000 IP_BLOCK_SOURCE calls failed with ENOBUFS in a=0A=
+  cgroup that page cache kept at memory.max.  ip_mc_add_src(),=0A=
+  ip6_mc_add_src() and sf_setstate() take gfp flags, so that joins=0A=
+  made by the kernel do not charge deleted source records to the=0A=
+  current task.  The commit message now lists the kernel users of the=0A=
+  socket join functions and says that a record which cannot be charged=0A=
+  means a lost report.=0A=
+v2: https://lore.kernel.org/r/20261205081856.2229881-1-x-professor@outlook.=
+com=0A=
+v1: https://lore.kernel.org/r/cover.1795102467.git.x-professor@outlook.com=
 =0A=
- - Group records and source entries are allocated with=0A=
-   GFP_KERNEL_ACCOUNT.  IPv4 source entries are now allocated before=0A=
-   the group's spinlock is taken: under it, they would need GFP_ATOMIC,=0A=
-   whose __GFP_HIGH forces the charge past memory.max.=0A=
-   ____ip_mc_inc_group() returns an error now, so that an IPv4 join=0A=
-   fails with ENOBUFS when the group record cannot be allocated,=0A=
-   instead of leaving a membership without a device record.=0A=
 =0A=
- - Deleted group and source records only serve to send state change=0A=
-   reports, and they are skipped when they cannot be allocated.  Socket=0A=
-   operations allocate them with GFP_NOWAIT | __GFP_ACCOUNT.  A leave=0A=
-   or close at the memory.max limit, which may run in do_exit(), then=0A=
-   does not reclaim, throttle or invoke the OOM killer while it holds=0A=
-   RTNL (IPv4) or the device's mc_lock (IPv6); the record is not=0A=
-   created and its report is not sent instead.  That also happens while=0A=
-   the cgroup is at memory.max with reclaimable page cache, mostly when=0A=
-   a socket with many memberships is closed.=0A=
+Sashiko also pointed out that, with gsr_interface 0, ip6_mc_source()=0A=
+takes the device from a route lookup but can match the socket's=0A=
+membership on a different device.  An unprivileged socket can then=0A=
+move another socket's reference on the routed device, and the other=0A=
+socket stops receiving the group.  That is older than this series and=0A=
+not changed by it.=0A=
 =0A=
- - mca_alloc(), mld_add_delrec(), ip_mc_add_src(), ip6_mc_add_src()=0A=
-   and sf_setstate() take gfp flags from their callers, so that joins=0A=
-   that are not charged, such as those for address configuration and=0A=
-   link events, keep their current flags.=0A=
+Tested in x86_64 QEMU guests on net-next 5d3c93171e62, with and without=0A=
+this series:=0A=
+ - W=3D1 builds of the kernel, of the affected objects after each patch,=0A=
+   and with allmodconfig, i386 and CONFIG_IP_MULTICAST=3Dn, and a build=0A=
+   with lockdep, KASAN and kmemleak for the runtime tests below;=0A=
+ - the optmem_max case from patch 1, as uid 1000: 4/4 -> 0/4 group=0A=
+   datagrams on the base, 4/4 -> 4/4 with the series;=0A=
+ - slab fault injection on the source list and source entry=0A=
+   allocations: the base reports success with the source missing from=0A=
+   the device filter, the series returns ENOBUFS and keeps the filter=0A=
+   and the membership;=0A=
+ - MCAST_BLOCK_SOURCE with gsr_interface 0 while the route for the=0A=
+   group uses a different device, blocking a source after an MTU change=0A=
+   that recreated the device's IP state, normal IPv4 and IPv6 source=0A=
+   join/leave sequences, and leaving a source that was never added=0A=
+   behave the same on both kernels; so do the IGMPv3 and MLDv2 records=0A=
+   sent when an any-source membership becomes INCLUDE {S};=0A=
+ - the memory cgroup tests described in patch 3.=0A=
+No warnings, BUG reports or splats in the guest consoles.  Kernel=0A=
+selftests were not run.=0A=
 =0A=
-The kernel users of the socket join functions, IPv4 and IPv6 address=0A=
-auto-join, VXLAN, the IPVS sync daemon and TIPC UDP bearers, are=0A=
-charged the same way, to the task that configures them.  Their IPv4=0A=
-joins can now fail with ENOBUFS when the group record cannot be=0A=
-allocated, where they used to succeed without a record.=0A=
+Yingjie Wang (3):=0A=
+  net: multicast: keep source filter state when adding a source fails=0A=
+  net: multicast: account socket memberships and source lists to memcg=0A=
+  net: multicast: account device records created by sockets to memcg=0A=
 =0A=
-A record is charged to the task that creates it, even if other sockets=0A=
-share it later, and a group created by address configuration stays=0A=
-uncharged when a socket joins it.  Link-layer addresses added with=0A=
-dev_mc_add(), and the copies of them that the rx mode work keeps, are=0A=
-not charged.=0A=
+ include/net/addrconf.h   |   3 +-=0A=
+ net/ipv4/igmp.c          | 123 +++++++++++++++++++++++++--------------=0A=
+ net/ipv4/ip_sockglue.c   |  33 ++++++-----=0A=
+ net/ipv6/addrconf.c      |   2 +-=0A=
+ net/ipv6/ipv6_sockglue.c |  11 +++-=0A=
+ net/ipv6/mcast.c         | 123 ++++++++++++++++++++++-----------------=0A=
+ 6 files changed, 183 insertions(+), 112 deletions(-)=0A=
 =0A=
-Signed-off-by: Yingjie Wang <x-professor@outlook.com>=0A=
----=0A=
-With memory.max set to 16 MiB, the IPv6 joins above, IPv4 joins and=0A=
-IPv4 source filters in a user and network namespace with raised=0A=
-multicast limits, and the join/leave loops ran on the base kernel=0A=
-without a memory.max event; with this change the memcg OOM killer=0A=
-stopped all of them, with memory.peak at the limit.  With memory.max=0A=
-at 4 MiB, a loop of IP_BLOCK_SOURCE and IP_UNBLOCK_SOURCE with new=0A=
-sources was OOM-killed at the limit; with v2 it reached 9 MiB.  A task=0A=
-that exited with 10,000 IPv6 memberships at memory.max did not invoke=0A=
-the OOM killer.  Closing a socket with 8,000 IPv4 memberships while=0A=
-memory.high was 20% below usage kept RTNL for at most 2 ms (v2: 4 s).=0A=
-In a 64 MiB cgroup kept at memory.max by page cache, 19 of 50,000=0A=
-IPv4 and 34 of 50,000 IPv6 leaves got no deleted record, and no=0A=
-source addition failed; closing a socket with 8,000 memberships there=0A=
-left 4,271 (IPv4) and 2,847 (IPv6) groups without one.=0A=
 =0A=
- include/net/addrconf.h |  3 +-=0A=
- net/ipv4/igmp.c        | 84 ++++++++++++++++++++++++++++-------------=0A=
- net/ipv6/addrconf.c    |  2 +-=0A=
- net/ipv6/mcast.c       | 86 ++++++++++++++++++++++++------------------=0A=
- 4 files changed, 110 insertions(+), 65 deletions(-)=0A=
-=0A=
-diff --git a/include/net/addrconf.h b/include/net/addrconf.h=0A=
-index 0ec4db881404..5be6f30e8877 100644=0A=
---- a/include/net/addrconf.h=0A=
-+++ b/include/net/addrconf.h=0A=
-@@ -273,7 +273,8 @@ bool inet6_mc_check(const struct sock *sk, const struct=
- in6_addr *mc_addr,=0A=
- 		    const struct in6_addr *src_addr);=0A=
- =0A=
- int ipv6_dev_mc_inc(struct net_device *dev, const struct in6_addr *addr);=
-=0A=
--int __ipv6_dev_mc_dec(struct inet6_dev *idev, const struct in6_addr *addr)=
-;=0A=
-+int __ipv6_dev_mc_dec(struct inet6_dev *idev, const struct in6_addr *addr,=
-=0A=
-+		      gfp_t gfp);=0A=
- int ipv6_dev_mc_dec(struct net_device *dev, const struct in6_addr *addr);=
-=0A=
- void ipv6_mc_up(struct inet6_dev *idev);=0A=
- void ipv6_mc_down(struct inet6_dev *idev);=0A=
-diff --git a/net/ipv4/igmp.c b/net/ipv4/igmp.c=0A=
-index 27ba0cdcc342..20ac35e8b3fb 100644=0A=
---- a/net/ipv4/igmp.c=0A=
-+++ b/net/ipv4/igmp.c=0A=
-@@ -173,12 +173,12 @@ static void igmpv3_add_delrec(struct in_device *in_de=
-v, struct ip_mc_list *im,=0A=
- 			      gfp_t gfp);=0A=
- static void igmpv3_del_delrec(struct in_device *in_dev, struct ip_mc_list =
-*im);=0A=
- static void igmpv3_clear_delrec(struct in_device *in_dev);=0A=
--static int sf_setstate(struct ip_mc_list *pmc);=0A=
-+static int sf_setstate(struct ip_mc_list *pmc, gfp_t gfp);=0A=
- static void sf_markstate(struct ip_mc_list *pmc);=0A=
- #endif=0A=
- static void ip_mc_clear_src(struct ip_mc_list *pmc);=0A=
- static int ip_mc_add_src(struct in_device *in_dev, __be32 *pmca, int sfmod=
-e,=0A=
--			 int sfcount, __be32 *psfsrc, int delta);=0A=
-+			 int sfcount, __be32 *psfsrc, int delta, gfp_t gfp);=0A=
- =0A=
- static void ip_ma_put(struct ip_mc_list *im)=0A=
- {=0A=
-@@ -1574,8 +1574,8 @@ static void inet_ifmcaddr_notify(struct net_device *d=
-ev,=0A=
- /*=0A=
-  *	A socket has joined a multicast group on device dev.=0A=
-  */=0A=
--static void ____ip_mc_inc_group(struct in_device *in_dev, __be32 addr,=0A=
--				unsigned int mode, gfp_t gfp)=0A=
-+static int ____ip_mc_inc_group(struct in_device *in_dev, __be32 addr,=0A=
-+			       unsigned int mode, gfp_t gfp)=0A=
- {=0A=
- 	struct ip_mc_list __rcu **mc_hash;=0A=
- 	struct ip_mc_list *im;=0A=
-@@ -1601,13 +1601,13 @@ static void ____ip_mc_inc_group(struct in_device *i=
-n_dev, __be32 addr,=0A=
- =0A=
- 	if  (im) {=0A=
- 		WRITE_ONCE(im->users, im->users + 1);=0A=
--		ip_mc_add_src(in_dev, &addr, mode, 0, NULL, 0);=0A=
--		goto out;=0A=
-+		ip_mc_add_src(in_dev, &addr, mode, 0, NULL, 0, gfp);=0A=
-+		return 0;=0A=
- 	}=0A=
- =0A=
- 	im =3D kzalloc_obj(*im, gfp);=0A=
- 	if (!im)=0A=
--		goto out;=0A=
-+		return -ENOBUFS;=0A=
- =0A=
- 	WRITE_ONCE(im->users, 1);=0A=
- 	im->interface =3D in_dev;=0A=
-@@ -1637,8 +1637,7 @@ static void ____ip_mc_inc_group(struct in_device *in_=
-dev, __be32 addr,=0A=
- 	inet_ifmcaddr_notify(in_dev->dev, im, RTM_NEWMULTICAST);=0A=
- 	if (!in_dev->dead)=0A=
- 		ip_rt_multicast_event(in_dev);=0A=
--out:=0A=
--	return;=0A=
-+	return 0;=0A=
- }=0A=
- =0A=
- void __ip_mc_inc_group(struct in_device *in_dev, __be32 addr, gfp_t gfp)=
-=0A=
-@@ -2062,7 +2061,9 @@ static int ip_mc_del1_src(struct ip_mc_list *pmc, int=
- sfmode,=0A=
- #ifdef CONFIG_IP_MULTICAST=0A=
- 		if (psf->sf_oldin &&=0A=
- 		    !IGMP_V1_SEEN(in_dev) && !IGMP_V2_SEEN(in_dev)) {=0A=
--			struct ip_sf_list *dpsf =3D kmalloc_obj(*dpsf, GFP_ATOMIC);=0A=
-+			struct ip_sf_list *dpsf;=0A=
-+=0A=
-+			dpsf =3D kmalloc_obj(*dpsf, GFP_NOWAIT | __GFP_ACCOUNT);=0A=
- =0A=
- 			if (dpsf) {=0A=
- 				*dpsf =3D *psf;=0A=
-@@ -2138,7 +2139,7 @@ static int ip_mc_del_src(struct in_device *in_dev, __=
-be32 *pmca, int sfmode,=0A=
- 		for_each_psf_mclock(pmc, psf)=0A=
- 			psf->sf_crcount =3D 0;=0A=
- 		igmp_ifc_event(pmc->interface);=0A=
--	} else if (sf_setstate(pmc) || changerec) {=0A=
-+	} else if (sf_setstate(pmc, GFP_NOWAIT | __GFP_ACCOUNT) || changerec) {=
-=0A=
- 		igmp_ifc_event(pmc->interface);=0A=
- #endif=0A=
- 	}=0A=
-@@ -2151,7 +2152,7 @@ static int ip_mc_del_src(struct in_device *in_dev, __=
-be32 *pmca, int sfmode,=0A=
-  * Add multicast single-source filter to the interface list=0A=
-  */=0A=
- static int ip_mc_add1_src(struct ip_mc_list *pmc, int sfmode,=0A=
--	__be32 *psfsrc)=0A=
-+	__be32 *psfsrc, struct ip_sf_list **spare)=0A=
- {=0A=
- 	struct ip_sf_list *psf, *psf_prev;=0A=
- =0A=
-@@ -2162,9 +2163,11 @@ static int ip_mc_add1_src(struct ip_mc_list *pmc, in=
-t sfmode,=0A=
- 		psf_prev =3D psf;=0A=
- 	}=0A=
- 	if (!psf) {=0A=
--		psf =3D kzalloc_obj(*psf, GFP_ATOMIC);=0A=
-+		psf =3D *spare;=0A=
- 		if (!psf)=0A=
- 			return -ENOBUFS;=0A=
-+		*spare =3D pmc_dereference(psf->sf_next, pmc);=0A=
-+		RCU_INIT_POINTER(psf->sf_next, NULL);=0A=
- 		psf->sf_inaddr =3D *psfsrc;=0A=
- 		if (psf_prev)=0A=
- 			rcu_assign_pointer(psf_prev->sf_next, psf);=0A=
-@@ -2195,7 +2198,7 @@ static void sf_markstate(struct ip_mc_list *pmc)=0A=
- 	}=0A=
- }=0A=
- =0A=
--static int sf_setstate(struct ip_mc_list *pmc)=0A=
-+static int sf_setstate(struct ip_mc_list *pmc, gfp_t gfp)=0A=
- {=0A=
- 	struct ip_sf_list *psf, *dpsf;=0A=
- 	int mca_xcount =3D pmc->sfcount[MCAST_EXCLUDE];=0A=
-@@ -2244,7 +2247,7 @@ static int sf_setstate(struct ip_mc_list *pmc)=0A=
- 					break;=0A=
- 			}=0A=
- 			if (!dpsf) {=0A=
--				dpsf =3D kmalloc_obj(*dpsf, GFP_ATOMIC);=0A=
-+				dpsf =3D kmalloc_obj(*dpsf, gfp);=0A=
- 				if (!dpsf)=0A=
- 					continue;=0A=
- 				*dpsf =3D *psf;=0A=
-@@ -2265,14 +2268,25 @@ static int sf_setstate(struct ip_mc_list *pmc)=0A=
-  * Add multicast source filter list to the interface list=0A=
-  */=0A=
- static int ip_mc_add_src(struct in_device *in_dev, __be32 *pmca, int sfmod=
-e,=0A=
--			 int sfcount, __be32 *psfsrc, int delta)=0A=
-+			 int sfcount, __be32 *psfsrc, int delta, gfp_t gfp)=0A=
- {=0A=
-+	struct ip_sf_list *new, *spare =3D NULL;=0A=
- 	struct ip_mc_list *pmc;=0A=
- 	int	isexclude;=0A=
- 	int	i, err;=0A=
- =0A=
- 	if (!in_dev)=0A=
- 		return -ENODEV;=0A=
-+	/* new source entries are linked in under pmc->lock */=0A=
-+	for (i =3D 0; i < sfcount; i++) {=0A=
-+		new =3D kzalloc_obj(*new, gfp);=0A=
-+		if (!new) {=0A=
-+			err =3D -ENOBUFS;=0A=
-+			goto out_free;=0A=
-+		}=0A=
-+		RCU_INIT_POINTER(new->sf_next, spare);=0A=
-+		spare =3D new;=0A=
-+	}=0A=
- 	rcu_read_lock();=0A=
- 	for_each_pmc_rcu(in_dev, pmc) {=0A=
- 		if (*pmca =3D=3D pmc->multiaddr)=0A=
-@@ -2281,7 +2295,8 @@ static int ip_mc_add_src(struct in_device *in_dev, __=
-be32 *pmca, int sfmode,=0A=
- 	if (!pmc) {=0A=
- 		/* MCA not found?? bug */=0A=
- 		rcu_read_unlock();=0A=
--		return -ESRCH;=0A=
-+		err =3D -ESRCH;=0A=
-+		goto out_free;=0A=
- 	}=0A=
- 	spin_lock_bh(&pmc->lock);=0A=
- 	rcu_read_unlock();=0A=
-@@ -2294,7 +2309,7 @@ static int ip_mc_add_src(struct in_device *in_dev, __=
-be32 *pmca, int sfmode,=0A=
- 		WRITE_ONCE(pmc->sfcount[sfmode], pmc->sfcount[sfmode] + 1);=0A=
- 	err =3D 0;=0A=
- 	for (i =3D 0; i < sfcount; i++) {=0A=
--		err =3D ip_mc_add1_src(pmc, sfmode, &psfsrc[i]);=0A=
-+		err =3D ip_mc_add1_src(pmc, sfmode, &psfsrc[i], &spare);=0A=
- 		if (err)=0A=
- 			break;=0A=
- 	}=0A=
-@@ -2325,11 +2340,18 @@ static int ip_mc_add_src(struct in_device *in_dev, =
-__be32 *pmca, int sfmode,=0A=
- 		for_each_psf_mclock(pmc, psf)=0A=
- 			psf->sf_crcount =3D 0;=0A=
- 		igmp_ifc_event(in_dev);=0A=
--	} else if (sf_setstate(pmc)) {=0A=
-+	} else if (sf_setstate(pmc, gfp & __GFP_ACCOUNT ?=0A=
-+			       GFP_NOWAIT | __GFP_ACCOUNT : GFP_ATOMIC)) {=0A=
- 		igmp_ifc_event(in_dev);=0A=
- #endif=0A=
- 	}=0A=
- 	spin_unlock_bh(&pmc->lock);=0A=
-+out_free:=0A=
-+	while (spare) {=0A=
-+		new =3D rcu_dereference_protected(spare->sf_next, true);=0A=
-+		kfree(spare);=0A=
-+		spare =3D new;=0A=
-+	}=0A=
- 	return err;=0A=
- }=0A=
- =0A=
-@@ -2392,13 +2414,17 @@ static int __ip_mc_join_group(struct sock *sk, stru=
-ct ip_mreqn *imr,=0A=
- 	if (!iml)=0A=
- 		goto done;=0A=
- =0A=
-+	err =3D ____ip_mc_inc_group(in_dev, addr, mode, GFP_KERNEL_ACCOUNT);=0A=
-+	if (err) {=0A=
-+		sock_kfree_s(sk, iml, sizeof(*iml));=0A=
-+		goto done;=0A=
-+	}=0A=
-+=0A=
- 	memcpy(&iml->multi, imr, sizeof(*imr));=0A=
- 	iml->next_rcu =3D inet->mc_list;=0A=
- 	iml->sflist =3D NULL;=0A=
- 	iml->sfmode =3D mode;=0A=
- 	rcu_assign_pointer(inet->mc_list, iml);=0A=
--	____ip_mc_inc_group(in_dev, addr, mode, GFP_KERNEL);=0A=
--	err =3D 0;=0A=
- done:=0A=
- 	return err;=0A=
- }=0A=
-@@ -2477,7 +2503,8 @@ int ip_mc_leave_group(struct sock *sk, struct ip_mreq=
-n *imr)=0A=
- 		*imlp =3D iml->next_rcu;=0A=
- =0A=
- 		if (in_dev)=0A=
--			ip_mc_dec_group(in_dev, group);=0A=
-+			__ip_mc_dec_group(in_dev, group,=0A=
-+					  GFP_NOWAIT | __GFP_ACCOUNT);=0A=
- =0A=
- 		/* decrease mem now to avoid the memleak warning */=0A=
- 		atomic_sub(sizeof(*iml), &sk->sk_omem_alloc);=0A=
-@@ -2625,7 +2652,8 @@ int ip_mc_source(int add, int omode, struct sock *sk,=
- struct=0A=
- 	 * together with its first source=0A=
- 	 */=0A=
- 	err =3D ip_mc_add_src(in_dev, &mreqs->imr_multiaddr, omode, 1,=0A=
--			    &mreqs->imr_sourceaddr, pmc->sfmode =3D=3D omode);=0A=
-+			    &mreqs->imr_sourceaddr, pmc->sfmode =3D=3D omode,=0A=
-+			    GFP_KERNEL_ACCOUNT);=0A=
- 	/* -ESRCH: no device entry for the group, update the socket only */=0A=
- 	if (err && err !=3D -ESRCH) {=0A=
- 		sock_kfree_s(sk, newpsl,=0A=
-@@ -2710,7 +2738,8 @@ int ip_mc_msfilter(struct sock *sk, struct ip_msfilte=
-r *msf, int ifindex)=0A=
- 		memcpy(newpsl->sl_addr, msf->imsf_slist_flex,=0A=
- 		       flex_array_size(msf, imsf_slist_flex, msf->imsf_numsrc));=0A=
- 		err =3D ip_mc_add_src(in_dev, &msf->imsf_multiaddr,=0A=
--			msf->imsf_fmode, newpsl->sl_count, newpsl->sl_addr, 0);=0A=
-+			msf->imsf_fmode, newpsl->sl_count, newpsl->sl_addr, 0,=0A=
-+			GFP_KERNEL_ACCOUNT);=0A=
- 		if (err) {=0A=
- 			sock_kfree_s(sk, newpsl,=0A=
- 				     struct_size(newpsl, sl_addr,=0A=
-@@ -2720,7 +2749,8 @@ int ip_mc_msfilter(struct sock *sk, struct ip_msfilte=
-r *msf, int ifindex)=0A=
- 	} else {=0A=
- 		newpsl =3D NULL;=0A=
- 		(void) ip_mc_add_src(in_dev, &msf->imsf_multiaddr,=0A=
--				     msf->imsf_fmode, 0, NULL, 0);=0A=
-+				     msf->imsf_fmode, 0, NULL, 0,=0A=
-+				     GFP_KERNEL_ACCOUNT);=0A=
- 	}=0A=
- 	psl =3D rtnl_dereference(pmc->sflist);=0A=
- 	if (psl) {=0A=
-@@ -2933,7 +2963,9 @@ void ip_mc_drop_socket(struct sock *sk)=0A=
- 		in_dev =3D inetdev_by_index(net, iml->multi.imr_ifindex);=0A=
- 		(void) ip_mc_leave_src(sk, iml, in_dev);=0A=
- 		if (in_dev)=0A=
--			ip_mc_dec_group(in_dev, iml->multi.imr_multiaddr.s_addr);=0A=
-+			__ip_mc_dec_group(in_dev,=0A=
-+					  iml->multi.imr_multiaddr.s_addr,=0A=
-+					  GFP_NOWAIT | __GFP_ACCOUNT);=0A=
- 		/* decrease mem now to avoid the memleak warning */=0A=
- 		atomic_sub(sizeof(*iml), &sk->sk_omem_alloc);=0A=
- 		kfree_rcu(iml, rcu);=0A=
-diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c=0A=
-index 0c4f0a0ad451..ab06970229a9 100644=0A=
---- a/net/ipv6/addrconf.c=0A=
-+++ b/net/ipv6/addrconf.c=0A=
-@@ -2314,7 +2314,7 @@ void addrconf_leave_solict(struct inet6_dev *idev, co=
-nst struct in6_addr *addr)=0A=
- 		return;=0A=
- =0A=
- 	addrconf_addr_solict_mult(addr, &maddr);=0A=
--	__ipv6_dev_mc_dec(idev, &maddr);=0A=
-+	__ipv6_dev_mc_dec(idev, &maddr, GFP_KERNEL);=0A=
- }=0A=
- =0A=
- static void addrconf_join_anycast(struct inet6_ifaddr *ifp)=0A=
-diff --git a/net/ipv6/mcast.c b/net/ipv6/mcast.c=0A=
-index a9f2e474fad0..0dcc4501df17 100644=0A=
---- a/net/ipv6/mcast.c=0A=
-+++ b/net/ipv6/mcast.c=0A=
-@@ -74,12 +74,12 @@ static struct workqueue_struct *mld_wq;=0A=
- static struct in6_addr mld2_all_mcr =3D MLD2_ALL_MCR_INIT;=0A=
- =0A=
- static void igmp6_join_group(struct ifmcaddr6 *ma);=0A=
--static void igmp6_leave_group(struct ifmcaddr6 *ma);=0A=
-+static void igmp6_leave_group(struct ifmcaddr6 *ma, gfp_t gfp);=0A=
- static void mld_mca_work(struct work_struct *work);=0A=
- =0A=
- static void mld_ifc_event(struct inet6_dev *idev);=0A=
- static bool mld_in_v1_mode(const struct inet6_dev *idev);=0A=
--static int sf_setstate(struct ifmcaddr6 *pmc);=0A=
-+static int sf_setstate(struct ifmcaddr6 *pmc, gfp_t gfp);=0A=
- static void sf_markstate(struct ifmcaddr6 *pmc);=0A=
- static void ip6_mc_clear_src(struct ifmcaddr6 *pmc);=0A=
- static int ip6_mc_del_src(struct inet6_dev *idev, const struct in6_addr *p=
-mca,=0A=
-@@ -87,11 +87,12 @@ static int ip6_mc_del_src(struct inet6_dev *idev, const=
- struct in6_addr *pmca,=0A=
- 			  int delta);=0A=
- static int ip6_mc_add_src(struct inet6_dev *idev, const struct in6_addr *p=
-mca,=0A=
- 			  int sfmode, int sfcount, const struct in6_addr *psfsrc,=0A=
--			  int delta);=0A=
-+			  int delta, gfp_t gfp);=0A=
- static int ip6_mc_leave_src(struct sock *sk, struct ipv6_mc_socklist *iml,=
-=0A=
- 			    struct inet6_dev *idev);=0A=
- static int __ipv6_dev_mc_inc(struct net_device *dev,=0A=
--			     const struct in6_addr *addr, unsigned int mode);=0A=
-+			     const struct in6_addr *addr, unsigned int mode,=0A=
-+			     gfp_t gfp);=0A=
- =0A=
- #define MLD_QRV_DEFAULT		2=0A=
- /* RFC3810, 9.2. Query Interval */=0A=
-@@ -232,7 +233,7 @@ static int __ipv6_sock_mc_join(struct sock *sk, int ifi=
-ndex,=0A=
- 	RCU_INIT_POINTER(mc_lst->sflist, NULL);=0A=
- =0A=
- 	/* now add/increase the group membership on the device */=0A=
--	err =3D __ipv6_dev_mc_inc(dev, addr, mode);=0A=
-+	err =3D __ipv6_dev_mc_inc(dev, addr, mode, GFP_KERNEL_ACCOUNT);=0A=
- =0A=
- 	dev_put(dev);=0A=
- =0A=
-@@ -275,7 +276,8 @@ static void __ipv6_sock_mc_drop(struct sock *sk, struct=
- ipv6_mc_socklist *mc_lst=0A=
- 		ip6_mc_leave_src(sk, mc_lst, idev);=0A=
- =0A=
- 		if (idev) {=0A=
--			__ipv6_dev_mc_dec(idev, &mc_lst->addr);=0A=
-+			__ipv6_dev_mc_dec(idev, &mc_lst->addr,=0A=
-+					  GFP_NOWAIT | __GFP_ACCOUNT);=0A=
- 			in6_dev_put(idev);=0A=
- 		}=0A=
- =0A=
-@@ -483,7 +485,7 @@ int ip6_mc_source(int add, int omode, struct sock *sk,=
-=0A=
- 	 * together with its first source=0A=
- 	 */=0A=
- 	err =3D ip6_mc_add_src(idev, group, omode, 1, source,=0A=
--			     pmc->sfmode =3D=3D omode);=0A=
-+			     pmc->sfmode =3D=3D omode, GFP_KERNEL_ACCOUNT);=0A=
- 	/* -ESRCH: no device entry for the group, update the socket only */=0A=
- 	if (err && err !=3D -ESRCH) {=0A=
- 		sock_kfree_s(sk, newpsl,=0A=
-@@ -574,7 +576,8 @@ int ip6_mc_msfilter(struct sock *sk, struct group_filte=
-r *gsf,=0A=
- 		}=0A=
- =0A=
- 		err =3D ip6_mc_add_src(idev, group, gsf->gf_fmode,=0A=
--				     newpsl->sl_count, newpsl->sl_addr, 0);=0A=
-+				     newpsl->sl_count, newpsl->sl_addr, 0,=0A=
-+				     GFP_KERNEL_ACCOUNT);=0A=
- 		if (err) {=0A=
- 			sock_kfree_s(sk, newpsl, struct_size(newpsl, sl_addr,=0A=
- 							     newpsl->sl_max));=0A=
-@@ -582,7 +585,8 @@ int ip6_mc_msfilter(struct sock *sk, struct group_filte=
-r *gsf,=0A=
- 		}=0A=
- 	} else {=0A=
- 		newpsl =3D NULL;=0A=
--		ip6_mc_add_src(idev, group, gsf->gf_fmode, 0, NULL, 0);=0A=
-+		ip6_mc_add_src(idev, group, gsf->gf_fmode, 0, NULL, 0,=0A=
-+			       GFP_KERNEL_ACCOUNT);=0A=
- 	}=0A=
- =0A=
- 	psl =3D sock_dereference(pmc->sflist, sk);=0A=
-@@ -739,7 +743,7 @@ static void igmp6_group_added(struct ifmcaddr6 *mc)=0A=
- 	mld_ifc_event(mc->idev);=0A=
- }=0A=
- =0A=
--static void igmp6_group_dropped(struct ifmcaddr6 *mc)=0A=
-+static void igmp6_group_dropped(struct ifmcaddr6 *mc, gfp_t gfp)=0A=
- {=0A=
- 	struct net_device *dev =3D mc->idev->dev;=0A=
- 	/* RTNL might not be held: dev->type and dev->addr_len can change.=0A=
-@@ -763,14 +767,15 @@ static void igmp6_group_dropped(struct ifmcaddr6 *mc)=
-=0A=
- 		return;=0A=
- =0A=
- 	if (!mc->idev->dead)=0A=
--		igmp6_leave_group(mc);=0A=
-+		igmp6_leave_group(mc, gfp);=0A=
- =0A=
- 	if (cancel_delayed_work(&mc->mca_work))=0A=
- 		refcount_dec(&mc->mca_refcnt);=0A=
- }=0A=
- =0A=
- /* deleted ifmcaddr6 manipulation */=0A=
--static void mld_add_delrec(struct inet6_dev *idev, struct ifmcaddr6 *im)=
-=0A=
-+static void mld_add_delrec(struct inet6_dev *idev, struct ifmcaddr6 *im,=
-=0A=
-+			   gfp_t gfp)=0A=
- {=0A=
- 	struct ifmcaddr6 *pmc;=0A=
- =0A=
-@@ -782,7 +787,7 @@ static void mld_add_delrec(struct inet6_dev *idev, stru=
-ct ifmcaddr6 *im)=0A=
- 	 * for deleted items allows change reports to use common code with=0A=
- 	 * non-deleted or query-response MCA's.=0A=
- 	 */=0A=
--	pmc =3D kzalloc_obj(*pmc);=0A=
-+	pmc =3D kzalloc_obj(*pmc, gfp);=0A=
- 	if (!pmc)=0A=
- 		return;=0A=
- =0A=
-@@ -906,13 +911,13 @@ static void ma_put(struct ifmcaddr6 *mc)=0A=
- =0A=
- static struct ifmcaddr6 *mca_alloc(struct inet6_dev *idev,=0A=
- 				   const struct in6_addr *addr,=0A=
--				   unsigned int mode)=0A=
-+				   unsigned int mode, gfp_t gfp)=0A=
- {=0A=
- 	struct ifmcaddr6 *mc;=0A=
- =0A=
- 	mc_assert_locked(idev);=0A=
- =0A=
--	mc =3D kzalloc_obj(*mc);=0A=
-+	mc =3D kzalloc_obj(*mc, gfp);=0A=
- 	if (!mc)=0A=
- 		return NULL;=0A=
- =0A=
-@@ -975,7 +980,8 @@ static void inet6_ifmcaddr_notify(struct net_device *de=
-v,=0A=
-  *	device multicast group inc (add if not found)=0A=
-  */=0A=
- static int __ipv6_dev_mc_inc(struct net_device *dev,=0A=
--			     const struct in6_addr *addr, unsigned int mode)=0A=
-+			     const struct in6_addr *addr, unsigned int mode,=0A=
-+			     gfp_t gfp)=0A=
- {=0A=
- 	struct inet6_dev *idev;=0A=
- 	struct ifmcaddr6 *mc;=0A=
-@@ -996,14 +1002,15 @@ static int __ipv6_dev_mc_inc(struct net_device *dev,=
-=0A=
- 	for_each_mc_mclock(idev, mc) {=0A=
- 		if (ipv6_addr_equal(&mc->mca_addr, addr)) {=0A=
- 			WRITE_ONCE(mc->mca_users, mc->mca_users + 1);=0A=
--			ip6_mc_add_src(idev, &mc->mca_addr, mode, 0, NULL, 0);=0A=
-+			ip6_mc_add_src(idev, &mc->mca_addr, mode, 0, NULL, 0,=0A=
-+				       gfp);=0A=
- 			mutex_unlock(&idev->mc_lock);=0A=
- 			in6_dev_put(idev);=0A=
- 			return 0;=0A=
- 		}=0A=
- 	}=0A=
- =0A=
--	mc =3D mca_alloc(idev, addr, mode);=0A=
-+	mc =3D mca_alloc(idev, addr, mode, gfp);=0A=
- 	if (!mc) {=0A=
- 		mutex_unlock(&idev->mc_lock);=0A=
- 		in6_dev_put(idev);=0A=
-@@ -1023,14 +1030,15 @@ static int __ipv6_dev_mc_inc(struct net_device *dev=
-,=0A=
- =0A=
- int ipv6_dev_mc_inc(struct net_device *dev, const struct in6_addr *addr)=
-=0A=
- {=0A=
--	return __ipv6_dev_mc_inc(dev, addr, MCAST_EXCLUDE);=0A=
-+	return __ipv6_dev_mc_inc(dev, addr, MCAST_EXCLUDE, GFP_KERNEL);=0A=
- }=0A=
- EXPORT_SYMBOL(ipv6_dev_mc_inc);=0A=
- =0A=
- /*=0A=
-  * device multicast group del=0A=
-  */=0A=
--int __ipv6_dev_mc_dec(struct inet6_dev *idev, const struct in6_addr *addr)=
-=0A=
-+int __ipv6_dev_mc_dec(struct inet6_dev *idev, const struct in6_addr *addr,=
-=0A=
-+		      gfp_t gfp)=0A=
- {=0A=
- 	struct ifmcaddr6 *ma, __rcu **map;=0A=
- =0A=
-@@ -1047,7 +1055,7 @@ int __ipv6_dev_mc_dec(struct inet6_dev *idev, const s=
-truct in6_addr *addr)=0A=
- 				rcu_assign_pointer(*map,=0A=
- 						   mc_dereference(ma->next, idev));=0A=
- =0A=
--				igmp6_group_dropped(ma);=0A=
-+				igmp6_group_dropped(ma, gfp);=0A=
- 				inet6_ifmcaddr_notify(idev->dev, ma,=0A=
- 						      RTM_DELMULTICAST);=0A=
- 				ip6_mc_clear_src(ma);=0A=
-@@ -1074,7 +1082,7 @@ int ipv6_dev_mc_dec(struct net_device *dev, const str=
-uct in6_addr *addr)=0A=
- 	if (!idev)=0A=
- 		return -ENODEV;=0A=
- =0A=
--	err =3D __ipv6_dev_mc_dec(idev, addr);=0A=
-+	err =3D __ipv6_dev_mc_dec(idev, addr, GFP_KERNEL);=0A=
- 	in6_dev_put(idev);=0A=
- =0A=
- 	return err;=0A=
-@@ -2396,7 +2404,9 @@ static int ip6_mc_del1_src(struct ifmcaddr6 *pmc, int=
- sfmode,=0A=
- =0A=
- 		if (psf->sf_oldin && !(pmc->mca_flags & MAF_NOREPORT) &&=0A=
- 		    !mld_in_v1_mode(idev)) {=0A=
--			struct ip6_sf_list *dpsf =3D kmalloc_obj(*dpsf);=0A=
-+			struct ip6_sf_list *dpsf;=0A=
-+=0A=
-+			dpsf =3D kmalloc_obj(*dpsf, GFP_NOWAIT | __GFP_ACCOUNT);=0A=
- =0A=
- 			if (dpsf) {=0A=
- 				*dpsf =3D *psf;=0A=
-@@ -2459,7 +2469,7 @@ static int ip6_mc_del_src(struct inet6_dev *idev, con=
-st struct in6_addr *pmca,=0A=
- 		for_each_psf_mclock(pmc, psf)=0A=
- 			psf->sf_crcount =3D 0;=0A=
- 		mld_ifc_event(pmc->idev);=0A=
--	} else if (sf_setstate(pmc) || changerec) {=0A=
-+	} else if (sf_setstate(pmc, GFP_NOWAIT | __GFP_ACCOUNT) || changerec) {=
-=0A=
- 		mld_ifc_event(pmc->idev);=0A=
- 	}=0A=
- =0A=
-@@ -2468,7 +2478,7 @@ static int ip6_mc_del_src(struct inet6_dev *idev, con=
-st struct in6_addr *pmca,=0A=
- =0A=
- /* Add multicast single-source filter to the interface list */=0A=
- static int ip6_mc_add1_src(struct ifmcaddr6 *pmc, int sfmode,=0A=
--			   const struct in6_addr *psfsrc)=0A=
-+			   const struct in6_addr *psfsrc, gfp_t gfp)=0A=
- {=0A=
- 	struct ip6_sf_list *psf, *psf_prev;=0A=
- =0A=
-@@ -2481,7 +2491,7 @@ static int ip6_mc_add1_src(struct ifmcaddr6 *pmc, int=
- sfmode,=0A=
- 		psf_prev =3D psf;=0A=
- 	}=0A=
- 	if (!psf) {=0A=
--		psf =3D kzalloc_obj(*psf);=0A=
-+		psf =3D kzalloc_obj(*psf, gfp);=0A=
- 		if (!psf)=0A=
- 			return -ENOBUFS;=0A=
- =0A=
-@@ -2514,7 +2524,7 @@ static void sf_markstate(struct ifmcaddr6 *pmc)=0A=
- 	}=0A=
- }=0A=
- =0A=
--static int sf_setstate(struct ifmcaddr6 *pmc)=0A=
-+static int sf_setstate(struct ifmcaddr6 *pmc, gfp_t gfp)=0A=
- {=0A=
- 	int mca_xcount =3D pmc->mca_sfcount[MCAST_EXCLUDE];=0A=
- 	struct ip6_sf_list *psf, *dpsf;=0A=
-@@ -2566,7 +2576,7 @@ static int sf_setstate(struct ifmcaddr6 *pmc)=0A=
- 				    &psf->sf_addr))=0A=
- 					break;=0A=
- 			if (!dpsf) {=0A=
--				dpsf =3D kmalloc_obj(*dpsf);=0A=
-+				dpsf =3D kmalloc_obj(*dpsf, gfp);=0A=
- 				if (!dpsf)=0A=
- 					continue;=0A=
- 				*dpsf =3D *psf;=0A=
-@@ -2584,7 +2594,7 @@ static int sf_setstate(struct ifmcaddr6 *pmc)=0A=
- /* Add multicast source filter list to the interface list */=0A=
- static int ip6_mc_add_src(struct inet6_dev *idev, const struct in6_addr *p=
-mca,=0A=
- 			  int sfmode, int sfcount, const struct in6_addr *psfsrc,=0A=
--			  int delta)=0A=
-+			  int delta, gfp_t gfp)=0A=
- {=0A=
- 	struct ifmcaddr6 *pmc;=0A=
- 	int	isexclude;=0A=
-@@ -2609,7 +2619,7 @@ static int ip6_mc_add_src(struct inet6_dev *idev, con=
-st struct in6_addr *pmca,=0A=
- 			   pmc->mca_sfcount[sfmode] + 1);=0A=
- 	err =3D 0;=0A=
- 	for (i =3D 0; i < sfcount; i++) {=0A=
--		err =3D ip6_mc_add1_src(pmc, sfmode, &psfsrc[i]);=0A=
-+		err =3D ip6_mc_add1_src(pmc, sfmode, &psfsrc[i], gfp);=0A=
- 		if (err)=0A=
- 			break;=0A=
- 	}=0A=
-@@ -2636,7 +2646,8 @@ static int ip6_mc_add_src(struct inet6_dev *idev, con=
-st struct in6_addr *pmca,=0A=
- 		for_each_psf_mclock(pmc, psf)=0A=
- 			psf->sf_crcount =3D 0;=0A=
- 		mld_ifc_event(idev);=0A=
--	} else if (sf_setstate(pmc)) {=0A=
-+	} else if (sf_setstate(pmc, gfp & __GFP_ACCOUNT ?=0A=
-+			       GFP_NOWAIT | __GFP_ACCOUNT : GFP_KERNEL)) {=0A=
- 		mld_ifc_event(idev);=0A=
- 	}=0A=
- 	return err;=0A=
-@@ -2725,7 +2736,7 @@ static int ip6_mc_leave_src(struct sock *sk, struct i=
-pv6_mc_socklist *iml,=0A=
- 	return err;=0A=
- }=0A=
- =0A=
--static void igmp6_leave_group(struct ifmcaddr6 *ma)=0A=
-+static void igmp6_leave_group(struct ifmcaddr6 *ma, gfp_t gfp)=0A=
- {=0A=
- 	mc_assert_locked(ma->idev);=0A=
- =0A=
-@@ -2735,7 +2746,7 @@ static void igmp6_leave_group(struct ifmcaddr6 *ma)=
-=0A=
- 				ICMPV6_MGM_REDUCTION);=0A=
- 		}=0A=
- 	} else {=0A=
--		mld_add_delrec(ma->idev, ma);=0A=
-+		mld_add_delrec(ma->idev, ma, gfp);=0A=
- 		mld_ifc_event(ma->idev);=0A=
- 	}=0A=
- }=0A=
-@@ -2811,7 +2822,7 @@ void ipv6_mc_unmap(struct inet6_dev *idev)=0A=
- =0A=
- 	mutex_lock(&idev->mc_lock);=0A=
- 	for_each_mc_mclock(idev, i)=0A=
--		igmp6_group_dropped(i);=0A=
-+		igmp6_group_dropped(i, GFP_KERNEL);=0A=
- 	mutex_unlock(&idev->mc_lock);=0A=
- }=0A=
- =0A=
-@@ -2828,7 +2839,7 @@ void ipv6_mc_down(struct inet6_dev *idev)=0A=
- 	mutex_lock(&idev->mc_lock);=0A=
- 	/* Withdraw multicast list */=0A=
- 	for_each_mc_mclock(idev, i)=0A=
--		igmp6_group_dropped(i);=0A=
-+		igmp6_group_dropped(i, GFP_KERNEL);=0A=
- 	mutex_unlock(&idev->mc_lock);=0A=
- =0A=
- 	/* Should stop work after group drop. or we will=0A=
-@@ -2912,10 +2923,11 @@ void ipv6_mc_destroy_dev(struct inet6_dev *idev)=0A=
- 	 * addrconf.c has NULL'd out dev->ip6_ptr so in6_dev_get() will=0A=
- 	 * fail.=0A=
- 	 */=0A=
--	__ipv6_dev_mc_dec(idev, &in6addr_linklocal_allnodes);=0A=
-+	__ipv6_dev_mc_dec(idev, &in6addr_linklocal_allnodes, GFP_KERNEL);=0A=
- =0A=
- 	if (idev->cnf.forwarding)=0A=
--		__ipv6_dev_mc_dec(idev, &in6addr_linklocal_allrouters);=0A=
-+		__ipv6_dev_mc_dec(idev, &in6addr_linklocal_allrouters,=0A=
-+				  GFP_KERNEL);=0A=
- =0A=
- 	mutex_lock(&idev->mc_lock);=0A=
- 	while ((i =3D mc_dereference(idev->mc_list, idev))) {=0A=
+base-commit: 5d3c93171e62a9892679b0c19d591533521a24bc=0A=
 -- =0A=
 2.43.0=0A=
 =0A=
