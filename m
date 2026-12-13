@@ -1,64 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168022;
-	b=0YFORUOZLI95TxKe0UaL7uksd9pE3GzHucGH8BjT5s1bfPfgscMhF721inh2bHFe07zX
-	 S2P/o3DTGpuNrpkWfFEqrcuQb35VWBChoW4KFdJJQ2V7f0FvMdkDneyJxLxndxkFSoQJF
-	 KZ+Ck4p5dK7IfO9F9/ikYOQDFTNGiUSxvYKZ7RMN3j3J1uOKj5A5mapSgccyRxa7uCX/G
-	 Z29rwlYnERuJDqNk4QWN2CsVan4c9/rgBXebABMciqadQ7d14O+UodistkZSEIJmG8f94
-	 nHf8/FURfTuHhUEg1QhXecC0mkvhqgPnQf6trQbvSI24dv7jTFhjn2AUI7S0zTwasqw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168022;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=U3yjnk59WXGj2p07VzV09Tq9aL12Rw4QCG34TjiTcY4=;
-	b=fsxhnRYkG0yAPP9ZeYZXJp3S2uMERdUZFHEdfZMM9EvSby7aQFFgWi2rtAV+LWnyGTYf
-	 nVDQw9nhzdJi1x3g6OolKa1HyrxVLg88VHFKWi5HC4yHnWSYCFg7SwyoW29SIr2vN1JHS
-	 UQ/YMsgtAawmYwvXepe+YwUtho3lxP/dpDVJXOu+gh5VHY3DQ9jx5JgWbmH9xBrQsR6fs
-	 0oa4SmnY9gqLD1ZhAWcSCCWd/uUD83L2hUMIlFFsem5/Rw2BPTKpM+RkUvKpCQwxD/eqd
-	 VV9g+gXCEZiQOFIhbJgKCI7s8eQO0tZi8+IYTcqWFzOZFFCjVfoO+YRrW9Gpamyh2/w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmzmrZ3I;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797168131;
+	b=TB4PouagsnRnUoWDrMAsovXn7jC2xx5Qu8tTi/58hn7hkJoKlkBxtaL82GmuxHpZ4ZGk
+	 shNnHsG0BMU81JhkqFU4fZUvYrDgyRcJya1KDujGpew6qP3/OSu0fZNH2u+hUsPzeNobw
+	 bCsj/lc5O+JtK933UyMgfN/dNhb+FQmGbcGMbj2XSeluiuktLanFn8xAhnHwrOmMCJuTR
+	 wffaJUa2654ZULBqgc9rGuTFqHFwOLYRgIemEo4dhA/hqtu7oIS5z4eTJ1DEM5wrosJ5f
+	 AtSe99whAMuKXvhGbpsbflYKCAqbgxz1Kh4s7cUENjuhITmuITBmfEfqEdkIm0+F64A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797168131;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uhN79IJwei4o/9QZSN0eUZHjfpFhQ3ibgRjA244Zkbg=;
+	b=S5TksfBK/RLw3wS1SiEdW87tkzQHpwsIRzFMOiGjR6pMPZXywJ7tnv+Z2lyfm3Mr83um
+	 yx5wmTzig+q3Is4cPmAm2wWORFjfFPH0oEXuu/xpVc6tgi7LU/U7W30MFzE2jRS0HkyIm
+	 /yaJlmLbDv9uIBW8sOnACdPLjywSEpCPgk7zG2Z+2aLPiJBIoZV3r/mp9CEc82eN3t0aq
+	 2bdL4fCOaMafcnJ1W/kgJtIw4mt6kdkDwNOobhznMw+wSsfjKk/aWCFbUjEh7BzP5UcS4
+	 gj51lCDnz3kgGzrwT21Ic3nQl2GOKDdr6hRG7CHNrZ31S67cT32KQVxFNYazwEWUF4w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JxAe1xxk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C935A606A31D;
-	Sun, 13 Dec 2026 13:20:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C16C606A32E;
+	Sun, 13 Dec 2026 13:22:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmzmrZ3I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30FC21F01562;
-	Sun, 13 Dec 2026 13:20:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JxAe1xxk
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797168131;
+	b=h1voZVniDwXp3Vng5okenMSxO0aeYtjjOxWB5M+QVjXHe+rR/Sx8kGXotNxpt2F9DEfF
+	 06mgC1UOrhFlK+zWTmUpwLwiix4r7TTcwJHN0AqlO6eOoC1RzTIsf00xODGByQerygwoy
+	 T/5iK4usilzue1hwW/9ziduuhafZZx5OKEAc9/Un8Ebg8BGGupKoriFHqil7p6CITXd58
+	 9G48NqoRJtjvLk3VG75aV7rkpCji452ydPxzr2J/RN8CGZm7tKzegGFIrNVpHVaGjsppF
+	 sLrnMqHCWbuuQVYYrzJ65ZDd8EO687n2vqFuShqaHq6NwubGNoRhmjF6vffO7KtnBIw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797168131;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uhN79IJwei4o/9QZSN0eUZHjfpFhQ3ibgRjA244Zkbg=;
+	b=VUml3xbIUbc+3/J5P0Oy8pkjYDqWGTN3xgSQxZt8rmR5gGr10yh+JHlbdQJVKajIvQNS
+	 Hlr5uYlmfe/bre5i5oMH9TOjRPy9U8ywL8fsq8RbcwkX+0t7/IhTuyRG8kSQMhKes1DWI
+	 LFO6IcEFqgm1YChZcNh+DKMaV4VjAjAQnv9wNAQ1t/tfiF6X0hF/Uv4T1bsOl0qgmnJKq
+	 RIS1eEGX6ETt/OH9LrEycuRNiEly1MZcXjhVgEuNV/8Fd9rskTLY1RKyejRLJxFQmGNWp
+	 f0yH8zSiMAV/6lw9u1kMRgx6/k3Gilrp917Iyi0aqJl+5aH4PN/e7isHZPXWJVKGi6g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 931791F01563;
+	Sun, 13 Dec 2026 13:22:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797168022;
-	bh=U3yjnk59WXGj2p07VzV09Tq9aL12Rw4QCG34TjiTcY4=;
-	h=From:To:Cc:Subject:Date;
-	b=TmzmrZ3Ix5VqbHHPyPRWYliYuDcPDwzoIKzgXzDsXgrdxB0xRpbJ2yJ/mP2Dtd738
-	 BG5azK7076x5hxscKvy4sJGkpd6G3XzvPQijINJ903fLS4HhIfk0BGRTcawLaXTVnx
-	 ySEjvnFJu1lV7dun7rtrPikOkGBqc+tVjhZanisoVSkMWEp3d9qiXQfdFxcgh22opa
-	 6+Z8j7hVz1Zn6GLl+5VnXsdslhahDuFJJHTsN18loZNfGREmRWnlmK9cuva41GqcLG
-	 bV++d2HNSQJbFdamTFNUyjg+2r4gAeyFRvc5miGDDkZSjJiqiGlxRqAnHOMyu30Mq4
-	 9amLKJqSnh1Kg==
-From: Miguel Ojeda <ojeda@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [GIT PULL] Rust fixes for 7.4 (5th)
-Date: Sun, 13 Dec 2026 14:20:11 +0100
-Message-ID: <20261213132011.11721-1-ojeda@kernel.org>
+	s=k20260515; t=1797168131;
+	bh=uhN79IJwei4o/9QZSN0eUZHjfpFhQ3ibgRjA244Zkbg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=JxAe1xxkQoW6KWN25mFXd/2VnkgTuDS1qRvbBl8MXDYOWT3Je4DyK28urrBWXu+vt
+	 VrAcCdwMC/cfiXOaMdILanS2uhj51EBLFZFw1xaWuSD42sVOPZ6arPUzZFffJsrHwJ
+	 3l6lSCvAFT0kJaYOl1wZpHfL2rT3Cx5uWMSzCAswdwz3wKrExtloE3qusQCz9YVEbv
+	 uVmdzL/JcwuuV4kc67cXGL7B58SdZmglPUq5P00yDfo9DKbnaDfJN2K9GwfeC5+ndX
+	 YDyWCxXM7+toWm+hgxCEl8J8jWFBmDdHh7QDX7q+VIeJMx7EufRnEsgXRTSZcWOwoH
+	 9tnqb9Bz8PNXg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1B64D534B2;
+	Sun, 13 Dec 2026 13:22:10 +0000 (UTC)
+From: Lorenzo Golluscio via B4 Relay <devnull+gollusciolorenzo.gmail.com@kernel.org>
+Date: Sun, 13 Dec 2026 14:22:09 +0100
+Subject: [PATCH 1/2] soc: qcom: apr: Install GPR callback before client
+ probe
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,62 +83,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-apr-gpr-callback-races-v1-1-64cd546c3a65@gmail.com>
+References: <20261213-apr-gpr-callback-races-v1-0-64cd546c3a65@gmail.com>
+In-Reply-To: <20261213-apr-gpr-callback-races-v1-0-64cd546c3a65@gmail.com>
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Mohit Sharma <mohit.sharma@oss.qualcomm.com>, 
+ Shawn Guo <shengchao.guo@oss.qualcomm.com>, linux-sound@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Lorenzo Golluscio <gollusciolorenzo@gmail.com>, stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797168129; l=3102;
+ i=gollusciolorenzo@gmail.com; s=default; h=from:subject:message-id;
+ bh=VmV1k1FThpGc2lI5AXRtbtUGfSoKBfY/UQvv8fcKPV4=;
+ b=pBWNT3shjA91GYhQR7f8f1DMKCL73cHNnfw3Po3tuNW62dm6BJo6GPw1diCltkymDPUaqAUHP
+ 15aLAxDqHcWBy+bb97p85v7QdFRbaJHeAndc761Riwr14nVQQMzgRpg
+X-Developer-Key: i=gollusciolorenzo@gmail.com; a=ed25519;
+ pk=vjvEHm9EM/iCs/65F4jmg3XrFaZZvYGvZQRkjy5izFE=
+X-Endpoint-Received: by B4 Relay for gollusciolorenzo@gmail.com/default
+ with auth_id=1767
+X-Original-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Reply-To: gollusciolorenzo@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Linus,
+From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 
-Please pull these fixes for Rust.
+apr_device_probe() currently sets adev->svc.callback only after
+adrv->probe() returns. A GPR client driver can send synchronous commands
+during probe: for example, q6apm queries the SPF state via
+q6apm_get_apm_state() and populates child devices that map shared memory
+before apm_probe() completes. Responses arriving before probe returns
+find svc->callback unset and are silently dropped, causing 5-second
+command timeouts.
 
-They have been in linux-next for four rounds or more.
+Install adev->svc.callback under apr->svcs_lock before calling
+adrv->probe(), and snapshot svc->callback and svc->priv under
+gpr->svcs_lock in gpr_do_rx_callback(). Legacy APR drivers leave
+adrv->gpr_callback NULL, so no router-type check is needed.
 
-No conflicts expected.
+Both GPR client callbacks (apm_callback() and prm_callback()) already
+ignore packets while drvdata is NULL. If adrv->probe() fails after
+setting drvdata (such as prm_probe() returning -EPROBE_DEFER), clear
+adev->svc.callback under apr->svcs_lock and flush apr->rxwq so any
+in-flight RX callback finishes before driver core unwinds devres
+allocations.
 
-Thanks!
+Fixes: ec1471a898cc ("soc: qcom: apr: Add GPR support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+---
+ drivers/soc/qcom/apr.c | 26 ++++++++++++++++++++------
+ 1 file changed, 20 insertions(+), 6 deletions(-)
 
-Cheers,
-Miguel
+diff --git a/drivers/soc/qcom/apr.c b/drivers/soc/qcom/apr.c
+index 55f9b6a4b..bf3181f4d 100644
+--- a/drivers/soc/qcom/apr.c
++++ b/drivers/soc/qcom/apr.c
+@@ -276,6 +276,8 @@ static int gpr_do_rx_callback(struct packet_router *gpr, struct apr_rx_buf *abuf
+ 	unsigned long flags;
+ 	void *buf = abuf->buf;
+ 	int len = abuf->len;
++	gpr_port_cb callback;
++	void *priv;
+ 
+ 	hdr = buf;
+ 	ver = hdr->version;
+@@ -307,16 +309,18 @@ static int gpr_do_rx_callback(struct packet_router *gpr, struct apr_rx_buf *abuf
+ 
+ 	spin_lock_irqsave(&gpr->svcs_lock, flags);
+ 	svc = idr_find(&gpr->svcs_idr, hdr->dest_port);
+-	spin_unlock_irqrestore(&gpr->svcs_lock, flags);
+-
+ 	if (!svc) {
++		spin_unlock_irqrestore(&gpr->svcs_lock, flags);
+ 		dev_err(gpr->dev, "GPR: Port(%x) is not registered\n",
+ 			hdr->dest_port);
+ 		return -EINVAL;
+ 	}
++	callback = svc->callback;
++	priv = svc->priv;
++	spin_unlock_irqrestore(&gpr->svcs_lock, flags);
+ 
+-	if (svc->callback)
+-		svc->callback(&resp, svc->priv, 0);
++	if (callback)
++		callback(&resp, priv, 0);
+ 
+ 	return 0;
+ }
+@@ -351,11 +355,21 @@ static int apr_device_probe(struct device *dev)
+ {
+ 	struct apr_device *adev = to_apr_device(dev);
+ 	struct apr_driver *adrv = to_apr_driver(dev->driver);
++	struct packet_router *apr = adev->svc.pr;
++	unsigned long flags;
+ 	int ret;
+ 
++	spin_lock_irqsave(&apr->svcs_lock, flags);
++	adev->svc.callback = adrv->gpr_callback;
++	spin_unlock_irqrestore(&apr->svcs_lock, flags);
++
+ 	ret = adrv->probe(adev);
+-	if (!ret)
+-		adev->svc.callback = adrv->gpr_callback;
++	if (ret) {
++		spin_lock_irqsave(&apr->svcs_lock, flags);
++		adev->svc.callback = NULL;
++		spin_unlock_irqrestore(&apr->svcs_lock, flags);
++		flush_workqueue(apr->rxwq);
++	}
+ 
+ 	return ret;
+ }
 
-The following changes since commit fe6ff8d5d675c01793b9f051d16055dd4aa75244:
+-- 
+2.56.1
 
-  Linux 7.4-rc5 (2026-11-29 14:20:14 -0800)
 
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/ojeda/linux.git tags/rust-fixes-7.4-5
-
-for you to fetch changes up to b37698770845296feb5be65ddf26fa002d4df0cf:
-
-  rust: Update my email in MAINTAINERS (2026-12-08 11:47:12 +0100)
-
-----------------------------------------------------------------
-Rust fixes for v7.4 (5th)
-
-Toolchain and infrastructure:
-
- - Fix wrong field offsets in 'struct task_struct' with 'bindgen' 0.73.2
-   and 'CONFIG_SCHEDSTATS=n' by making 'struct sched_statistics' opaque.
-
- - x86: fix build error in recursive Kbuild invocations (e.g. 'make
-   pacman-pkg') for RETPOLINE builds with Rust < 1.91.0 and the
-   experimental 'CONFIG_RUST_INLINE_HELPERS'. This also avoids
-   unnecessary rebuilds.
-
-'MAINTAINERS':
-
- - Update Lyude's email address.
-
-----------------------------------------------------------------
-Lyude Paul (1):
-      rust: Update my email in MAINTAINERS
-
-Peder Bergan (1):
-      rust: bindgen: Preserve sched_statistics alignment
-
-Thomas Weißschuh (1):
-      x86/rust: avoid duplication of RETPOLINE_RUSTFLAGS in recursive kbuild
-
- MAINTAINERS             | 4 ++--
- arch/x86/Makefile       | 2 +-
- rust/bindgen_parameters | 6 ++++++
- 3 files changed, 9 insertions(+), 3 deletions(-)
