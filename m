@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178579;
-	b=lw5Lmqp0OlpLzIAJXewc80OplImSptCT7zWkeCrI91G0bn8Xi84ekct/jJUQLfGfUgIG
-	 vOEXNA8aDi3FHB6xIM+OdH0ZpMLNr2vS24m4UIdtMrlf+kQp4AEkNL9cJ/wzBRo4hrkWK
-	 NoS26ZHOTU4ToU23MgQtTY1pmMJImUCM9MkAucitM1EW9O/t/ySCvX+xvpr2Xg0EPZprB
-	 fT6WulGLwbaK2Lcisj28UaJsxiY8M6x6u5GLmgMt04kyoGPd0u60ee3dtXe2sWuyxVCE/
-	 I4X5cKOS8bKkehqvsbQv1mPZlDo5XgnThTkdPf/WXSkScEdBo+Al2Nokr7OnGtI068Q==
+	t=1797178582;
+	b=2aiJ6SFh924b4louDzZpGeG9N+cLuxvcHuRPInmwATIt9hfezxH7j+lQMnkFxDWc04Cg
+	 ztgjFpnF3l2XmwwKsqb4mJW83ovKBbcUX/9nvHvEN95Wt88gsGsq5OJbJfNivcWDZH8yz
+	 nlJzopUN1bSacmFOGuQX6sBwp71FJ8H3RFytC9tiyb3Budvhf4nVcurYXLeYFbOzJ7n/6
+	 QuPf2+OkGqszP11s8tJCrzJC+GPz7i7bbAk5iVMicZv8/hpKMqpcAlwXtQ0dQHA7aKOB6
+	 BvvOwru5aTti487nEfLOafuGq8reNpMYBQNt3lAQDLtt7jhmiAqW7rkNOne00AIcobA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178582;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=QizeHDU7qiAzJ7vcT4rfkecbDLunU6K6kUETWYC6I4g=;
-	b=Zk3107pPbXAZcT3dgs3kUze4OVy0gLTcQtV4zxFux7g/IfReR8GN7JI1FvcxX791eyKX
-	 wUHw0biaZQ922s92BTU2VlrNnXeId43cwHPsSL9Uq08NkOwsCWno/An1T1VI31GdWR8sv
-	 pDSZXrcmpF7ZxGZ/GDy2j+kCzYG4yWyCMFfMeCVDR4sntiOSKFFbwGRB3HzsIDp/z3zhl
-	 ptAxS5qFZqdTid/RmLTof76qxBoUFUMNryBgW6Y6AIB68fEW/kmAYhcdStmm4rhJJ15D+
-	 CQfMWC7GTWSj2zoSs2E+PZSbnRWUAsdcSKupxOv4AwvPzn92YyWfjV8hmo18PgLPQxQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=tbqnzBli/+0g0V/obm7dLoVWhK4xMpX9f9nDWApHopo=;
+	b=gdHH5hgSovGNvHgbdPXKH3AFVpVfr7I1xORMXAvd/JBvr0vGOc4ZAtF8CqIU9QpkjlEJ
+	 13AeE1MV7+1GRF9EnaHJs1bD89n3WHMIs5VOlI5NVuCfaQeMdlJUd+pHkp20iotWoiPOo
+	 JP9iCQjj3dUQPZEOTIu7PWKb0Lopj9n0MRreM6+9O4Ovk+r0+EoYMLIvGTeW2fL1850XQ
+	 wR911nm0WXB8o0RWg0oTRyv+Rnh+rZY9wTGB6QSSmFFh8t+v8nX0XlQUcrdwAcOpklKbV
+	 To/DSYSUP60ZxbnsWCmnv9GHrbNf5Tg9D24Bf3EiwfBGH+NsnlfJIX8bQDHw2CmcHPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgqX4Jtp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0NnylTR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A26C7606A32E;
-	Sun, 13 Dec 2026 16:16:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A67ED606A32E;
+	Sun, 13 Dec 2026 16:16:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgqX4Jtp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63AE51F01569;
-	Sun, 13 Dec 2026 16:16:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0NnylTR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69D811F01569;
+	Sun, 13 Dec 2026 16:16:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178579;
-	bh=QizeHDU7qiAzJ7vcT4rfkecbDLunU6K6kUETWYC6I4g=;
+	s=k20260515; t=1797178582;
+	bh=tbqnzBli/+0g0V/obm7dLoVWhK4xMpX9f9nDWApHopo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XgqX4Jtp7/G/zgVCCA0Hxpm+KlwaCqWsQRwzZ7/K0thfJa6CHgm0X8+UvDtK/6Jjo
-	 plurojzoWrXoB02rPjpXMy3raake7qZSKm0Wg1Ana6Z15XrT/YYs3kyeZZTeHH7Ntf
-	 9i1O3c5EbvgYd3Ko7dJy7ufjhPn0RAIMqryWNUmyU0LYKO/p/OZrt89r3krUgVQc7B
-	 261T/5AKTRufOUfMvgjOEC8Q8cSRRoSXZ5LEZX8cEwwSzmxUa19O6L7dYi+SDpDo7n
-	 wXstZuEC7Y0CUAIaYCSIq6kQK/lTqNfZD1c9oJRv3+UNAsWu7+Hzc48jnFRSWTefZN
-	 znBX09GaQIxAw==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: ZHANG Zhengyi <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>
-Cc: David Laight <david.laight.linux@gmail.com>, Oleg Nesterov <oleg@redhat.com>, Peter Zijlstra <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, "x86@kernel.org" <x86@kernel.org>, "H. Peter Anvin" <hpa@zytor.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "linux-trace-kernel@vger.kernel.org" <linux-trace-kernel@vger.kernel.org>, "bpf@vger.kernel.org" <bpf@vger.kernel.org>, "linux-kselftest@vger.kernel.org" <
- linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH 0/2] uprobes/x86: Emulate ENDBR as NOP
-Date: Mon, 14 Dec 2026 01:16:12 +0900
-Message-ID: <undine-1797178572571097212-cb9a69d0d3916ce4@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <OS7P286MB7762220945023E9A2207F47D98512@OS7P286MB7762.JPNP286.PROD.OUTLOOK.COM>
-References: <20261213-uprobe-endbr-v1-0-fc7927b91c41@s.mail.nagoya-u.ac.jp> <20261213102315.73cf36b3@pumpkin> <OS7P286MB7762220945023E9A2207F47D98512@OS7P286MB7762.JPNP286.PROD.OUTLOOK.COM>
+	b=l0NnylTR475HPtJhRC8WsQNT6PfF5BWI2MTRzfUhasSQSg9NgLmy7+dx5XMKTuEnn
+	 MljP2G4Yv09ndvSURqafrZKkR2gQPsrDnj3CcDPzFsniSZ7boKcmx6Q3SgI39Lcmhk
+	 A9MyJkqCrsRrOrxyIgMwByg4ME2IMjFi6IBbjgPsjczTHozoXRzPsElbkU+9ZdyjL6
+	 iZAmZB7Jgbzm/QmInGpYOriI8u90D6e4rpUs+Qlqd+9789/Drgg3diPeRNpuMpR8fe
+	 fDXz/8ggOm+ElbqGblK2YBiMIElNXrR3IokYi/NsEMWjTR+QegDKUGBEuDOsEiEKXt
+	 S0URk4EsyOZww==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	platform-driver-x86@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 09/10] platform/x86: x86-android-tablets: Avoid use-after-free of adap->dev on error
+Date: Sun, 13 Dec 2026 16:13:27 +0000
+Message-ID: <20261213161447.3225155-10-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261213161447.3225155-1-lee@kernel.org>
+References: <20261213161447.3225155-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,50 +61,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On Sun, 13 Dec 2026 13:40:26 +0000, ZHANG Zhengyi <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp> wrote:
-> On 2026/12/13 7:23 PM, David Laight wrote:
->
-> > Did you consider detecting the ENDBR when adding the uprobe itself?
-> > If there put the actual trap on the following instruction.
-> > That ought to be a lot simpler and will work if/when the kernel supports
-> > user space IBT.
-> > 
-> > I guess Fedora wants anything it builds to still work if/when the kernel
-> > supports userspace IBT.
->
-> Thanks, that makes sense, and it is the direction I was asking about.
-> I have withdrawn this series in another reply, which may not show up
-> in this thread: please consider it dropped.
->
-> It would need to keep reporting the original address to users of the
-> probe, cope with a second uprobe placed directly after the ENDBR, and
-> make is_uprobe_at_func_entry() treat a moved probe as a function entry,
-> since it would then see the following instruction.
->
-> Oleg, Peter, Masami: would you take a patch along those lines? If so, I
-> may give it a try when I have time.
+x86_instantiate_i2c_client() calls put_device(&adap->dev) before
+passing &adap->dev to dev_err_probe() when i2c_new_client_device()
+fails.  Dropping the reference first allows the adapter device to be
+freed before dev_err_probe() dereferences it.
 
-Yes, basically putting uprobes on ENDBR is not a good idea because ENDBR is
-for detecting illigal (maybe malformed) indirect call by #CP. If we put an
-INT3 on it, it does not work.
+Release the reference on &adap->dev only after dev_err_probe() returns.
 
-It can be moved to the next instruction automatically as same as kprobes
-does. But it will change the reporting regs->ip value and need to tweak
-offset. (also there could be some corner cases, e.g. if a branch in the
-function which jumps into the next instruction of ENDBR, and what if there
-is another uprobe on that instruction.)
+Fixes: 55fa3c9665bf ("platform/x86: x86-android-tablets: New driver for x86 Android tablets")
+Closes: https://sashiko.dev/#/bug/linux-8607e323-594a-4510-b7a4-286d861948ea
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
-We can just reject probing on ENDBR, and improve userspace tools to point
-it to the next instruction. That is another way. Note that the reason why
-I made kprobes to move the probe address automatically, is that the kernel
-already knows the function boundary. In uprobes, we don't know actual
-function boundary in the kernel, this means we are not sure where is the
-actual next instruction. So it seems better here to make the user-space
-analysis tools smarter.
+v1 => v2:
+ - Rebase onto latest linux-next (no functional change)
 
-Thank you,
+ drivers/platform/x86/x86-android-tablets/core.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/platform/x86/x86-android-tablets/core.c b/drivers/platform/x86/x86-android-tablets/core.c
+index 9b9acb9c6356..f25ed4d25122 100644
+--- a/drivers/platform/x86/x86-android-tablets/core.c
++++ b/drivers/platform/x86/x86-android-tablets/core.c
+@@ -224,11 +224,15 @@ static __init int x86_instantiate_i2c_client(const struct x86_dev_info *dev_info
+ 	}
+ 
+ 	i2c_clients[idx] = i2c_new_client_device(adap, &board_info);
++	if (IS_ERR(i2c_clients[idx])) {
++		int ret = dev_err_probe(&adap->dev, PTR_ERR(i2c_clients[idx]),
++					"creating I2C-client %d\n", idx);
++
++		put_device(&adap->dev);
++		return ret;
++	}
++
+ 	put_device(&adap->dev);
+-	if (IS_ERR(i2c_clients[idx]))
+-		return dev_err_probe(&adap->dev, PTR_ERR(i2c_clients[idx]),
+-				      "creating I2C-client %d\n", idx);
+-
+ 	return 0;
+ }
+ 
 -- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+2.56.1.987.g2ec0ab4260-goog
+
