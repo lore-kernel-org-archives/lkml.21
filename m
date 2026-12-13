@@ -1,88 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797193488;
-	b=Lp3KUJrynv9fR7xaGnBAj7KKypdpPCKXJvEOglcMuNVgTZUuWsyOc1xlOElUxE1DGh6l
-	 kGc9atezkj9vqXSxk7hJKFyer6Y2MdU855MHZAbiSHcVkeipBwX0K3FW0v0RpHLCey6ai
-	 /Hw3WBA0/Jw51tvu5bjA0CVUNTzQnYaQzAxCo1rKfIoWE/oUg8tZBvVklGNFUWEQZB8xp
-	 JpKrAjyTN9x0X7hh5OEw+Yb7Hez0s4iViTUXUE0J84VoqrrKG8CLTsr/tdrbz7Eeyg5vs
-	 brmDq13os0ggjagnyyznrxS/LrEU80klLr7Oq81gqJysD2+QM+cfiMa9TThSv75kGNg==
+	t=1797193554;
+	b=z/qeXtiH8JOwtNPyuKWJBdMl5V0v/pMjuK05rz3fcWcBsCcfxGMxL4zqRZ/tNaxwqfHO
+	 2Ai6wXk022QHGaN9IhabIHmT7+RXNBhRVyooKa9OSRuwatT9IjeF/NJkP6Fy/Gf6zvT1A
+	 QIPtroLigSIr4ot2/IJO38tabVrFuyVJR9kKMkIMzasWXV9VL1Gs84tpYWjF+19QsAy/4
+	 YYmVgmxc+yFglYqiHl9Ke2MMJA7tDcs2mFDqGjCw4fNHS9eXhcdLKuolnFsb9hhdkpvSp
+	 evoz7Pvy0w+UWgvgzoRAwXG2Vs3jJvJT4xjul6iHmRT7OluFAsf/OGeXkj9YCXhqh6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797193488;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=SzLHCJPQRaB4f0B8Va+1yrBRhtXQMzq2m3VJ8erTI6Q=;
-	b=LDc4XqqlZI7xiBJRxb5B1rUE647CieS8/8NavEeCmxop08p2CHHjaFRE3ZK2+x/l4cGH
-	 LcKh4vUoKDu0qHY9Uw+IsugN0gobhEDF9xMpbIJCKJ5h97maA86SgWOtma5mfsEJqZclo
-	 buMEaR9xLX+LmIb34EL8Lkksmo75uYkQzicLDafiPTk2ZHfFkfKsWoh4WYFpBqC6oeT4A
-	 SIvlgJ91GahPlC/kxO6D/cnjiedE3MOFWEPg+u21n5VEWpGhM+KQyeFWN7vx31Nf88QrX
-	 SxJoQuMMPk4dxBFZX9RImiJpLT2LDsCJ37k32PZ0mKlLl0U52jhdsR6c6nlOqkx1FNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797193554;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=kIMvCC9nkrtakLMxu0AyjRW3mEKx1lo6HHdA79er8/4=;
+	b=5FgsHkmtTecAWSk/KwEQKb7zFVEhK7SBQEnxfFiXGRn07P4cnrryUCEazGeLSlPV3UUg
+	 lyM7yAvUOpDCGagdFs3I4z+ypCR5gvkZPO5v9fcVw5GG0JWRRNNDWIjZ9BsZ1//YYEDW2
+	 QZWxFX2r3mvRMNCq8tg/PZ250KZmCPEvJI1Vwk40ZqIrDBu1JSP5+WsnLrA4DV8leGOce
+	 uiuRcPLYcjWHLuNmni3iIGc+tZ8CJfpIph7yXpYzf6H4HunJrMma9618X1hLR+QuhoRK+
+	 jcZ8sh3zKs/a+mFR17JSyVRfN/Eu4bhUWoj86O9Ps7Su27yroeXF9K/ICz4WLwICW0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="y+hO/QUS";
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyCAohrz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 791EE606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 20:24:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 791EE606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88AE1606A31D;
+	Sun, 13 Dec 2026 20:25:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y+hO/QUS
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd8494aa62so248485e9.2
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 12:24:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797193487; x=1797798287; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=SzLHCJPQRaB4f0B8Va+1yrBRhtXQMzq2m3VJ8erTI6Q=;
-        b=y+hO/QUSyIB0d1R/EtVI/QNU/vj3ymOgWK+yHSGDI8b5PHdvSSoTftWPrWYGuYG75+
-         /DbsOfwHmCSluoGbOSCSpfXsr5vN1Rn6vCeO2tqlRCWdX8MM8+0yMDB8UIrlpyhQcOZF
-         kVgQGvH2bTZrHfxnjDXkD+DI47rG9lhE8WCqfAkpgLWIdyYuReSwQVuyxnRyLr8K1Q/e
-         DLW2kR0YqNS9XtidnCLiERpp3MRGDTcRoUWE0JZjgxWL3yMYC+fx88MvmWy2npoEVcjw
-         MEATB23cy+yr3IG9wLULLuO9wBuhg+uX4QcGdkTYYfGHgGKfmYDjZ/jrId57II3MkbLK
-         Lt6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797193487; x=1797798287;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=SzLHCJPQRaB4f0B8Va+1yrBRhtXQMzq2m3VJ8erTI6Q=;
-        b=1ttq9sl/Zjxvmg7jLwibuSJKMoU3g3PNB/qaRihYAe2VxJJ/sczkYK4uire1UyZfRo
-         rXTrM11jjr+2COuq1SLV5AaxqXF6xF9LAlkgUgJ0UengIhlMmN8lCKR/TG4hxW3abEMq
-         Sq09SZcE7uftwwslvIBGGvEGfrio0l/hr9ULXXf7gwcXZFclotk/tdcWj0txkjKHb8Ri
-         MRJHoA634BQp0zw88rrOY8FA8AhLLCy0U86byA0JWGH+WpCr2uZCPsJ16hDfwERRheTu
-         ymTcgza6l1taOQSWUhKRNiVq0M/M+amWjkRADJdf9wjmHiTpVAkEaedao/qyd5UeiljF
-         hi8A==
-X-Gm-Message-State: APuU4Z/hypwA1oVXuyZDiBElhfuIkR/WBQCZPph1X05f089WLhAU67QI
-	jkzlF0iz2jEcV0KTxY7m7OfakFK8a/9wPq9XIrlX80Za3NXU5mtnDgoPQUbLbA==
-X-Gm-Gg: AZFdTZcfG+2405exAb3LNELpkrWf7thel1ISmVyR31y2DY4rjCMgTvEPZdMQOpGA/FU
-	0s3sy4BLUPjgryvn9AFUOwvXPWf/Mom7PrzrNOIXIMhmahtu4s3sjR7xG57gWg1o6VfWDIEOliR
-	HEk83Dma2MXaQwu6QcW9hkt1Vb9ASinCgN9F2ReskBxkjDt3H7HBvWlhjFLWDoru7yG7Nh/1/u7
-	svHQplFxOvkA1elR5D9Y7ulodyQJGWhis2ICbLvT6U8qWrfesOQZ1GkCS7Ctiv6DleujkVHf7NF
-	9z8YKY/MctNuo/dBn0NXD4z6/bZX5LuRFOgeb9zZci/1S7zBSyXkOQohg+EtCGuUKPKUDJmYseD
-	0be1I6kgTvCzKayQy8ypmUdr83ctVH2MCr374jvFZf+0l3VNI9bFBJ2qwfZpJyp0JZJtYJqnKCN
-	NU5m513ql4uBkyeH+dhEIyMjytxIRf/l1z+oMURjh3ZfCnxFiLRC8iALgkErcs5aQGfl+Xvnb3m
-	QDuGRnhk+i1CyeBzYCL8wPmkdwL3AOECEHGy+rd3QbLVZxPdDUxxKygyy726TMMtkfBUqVzHF4r
-	2pmKhbLHW1z30ArU7Qkc31IizcySOurRfcGSwk5mpvamB7/qUYtSn3yu7ah5iQ1YrvGkxR5+4j3
-	DY8Uo5Ehtchwh2Nl4hRtniHWQi2omno9bj8TTRrlj2fHJ4CiELqmAHGMMqXKyoPb6TEJ7TmYv+f
-	HdOWGKXA==
-X-Received: by 2002:a05:600c:4f50:b0:4bb:e561:dda3 with SMTP id 5b1f17b1804b1-4bc368bb6a6mr88815095e9.23.1797193486581;
-        Sun, 13 Dec 2026 12:24:46 -0800 (PST)
-Received: from [127.0.1.1] ([2001:4bb8:115:cf3e:50a4:b697:f2c2:7404])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28b118dasm156553485e9.2.2026.12.13.12.24.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 12:24:46 -0800 (PST)
-From: Javier Carrasco <javier.carrasco.cruz@gmail.com>
-Date: Sun, 13 Dec 2026 21:24:33 +0100
-Subject: [PATCH] mailmap: add entry for Javier Carrasco
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyCAohrz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 771711F00936;
+	Sun, 13 Dec 2026 20:25:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797193554;
+	bh=kIMvCC9nkrtakLMxu0AyjRW3mEKx1lo6HHdA79er8/4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=fyCAohrz9cW+vIjzaLHRn48N2T0eupm4NZHbGO43qgMyBJ7WVyHe1Wf1fAh0D7z89
+	 07Bc1Y4Ea8rfu3nx/jQJqSyFcFG3PR+wk3LkBV9MGxh9ixGM3MxQPlPWHaEYvXSznC
+	 bFFS8tCnKZS/8x3TNkZQHCftefMP404NBdboBl3NgiQ2SeTuDgqlJ8cG4phdt5C880
+	 JbavmVvBxduwOfDUoSmPXw7Q2sxIWxvclNAY227YpsGrPEyNKfOxkqjxtVnmFo4rvU
+	 DsAs1qb3ryAuJkbMMaNj8YrNGu2+plcwsdN3qj+dptMhBqZm0tNropvyCIdczLMJrp
+	 9KlGBLQNez1VA==
+From: Sasha Levin <sashal@kernel.org>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>,
+	Pablo Mazzini <pmazzini@gmail.com>,
+	Han Gao <gaohan@iscas.ac.cn>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Alastair D'Silva <alastair@d-silva.org>,
+	Norman Herms <dockseed@proton.me>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Mark Brown <broonie@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-sunxi@lists.linux.dev,
+	linux-next@vger.kernel.org
+Subject: Re: [PATCH RESEND v5 0/3] pinctrl: sunxi: number the IRQ banks from the first one that has IRQs
+Date: Sun, 13 Dec 2026 15:25:51 -0500
+Message-ID: <20261213202551.3974476-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261213173918.1574091-1-sashal@kernel.org>
+References: <20261210182619.377618-1-pmazzini@gmail.com> <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com> <20261213173918.1574091-1-sashal@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,53 +76,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-mailmap_entry-v1-1-96703f197c63@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0Nj3dzEzJzcxIL41LySokpdc+NkQ9Nkk7QUi0QLJaCegqLUtMwKsHn
- RsbW1ANzpEWJfAAAA
-X-Change-ID: 20261213-mailmap_entry-73c15c4fd8a8
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, 
- Javier Carrasco <javier.carrasco.cruz@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1073;
- i=javier.carrasco.cruz@gmail.com; s=default; h=from:subject:message-id;
- bh=DtxRntLnN2CrpAYdgp11Td9pzXzagEhhRXvoLmRzeIg=;
- b=owGbwMvMwCVm0N/85L2KVTvjabUkhmy5/zy/mz/wHuloMbfcEZ02vdXNqv/Jvpy1RfOt9fl+O
- QTtzP7YUcrCIMbFICumyFJ/V+pB5LFzT7/5HF0IM4eVCWQIAxenAEzkmgDD//B531dWOWeuY1j1
- ZNF8Xc0CNV52wWLnyaHLj/wue6svYMzIsEe61c7mR2K9KBuPrHlv/KFDiYv7XcxfMszb+zRjsSw
- bNwA=
-X-Developer-Key: i=javier.carrasco.cruz@gmail.com; a=openpgp;
- fpr=7FDD1AE059C6CEE5F64CC5A1308F83E4EF243A87
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-The email address javier.carrasco@wolfvision.net no longer exists.
-Map it to my current address.
+On Sun, Dec 13, 2026 at 12:39:17PM -0500, Sasha Levin wrote:
+> 88af039582e5 ("Merge branch 'devel' into for-next") resolves the
+> conflict between this and 42d8300b7057 ("pinctrl: sunxi: allow a
+> per-controller IRQ register base") in sunxi_irq_base_reg() like this:
 
-Signed-off-by: Javier Carrasco <javier.carrasco.cruz@gmail.com>
----
- .mailmap | 1 +
- 1 file changed, 1 insertion(+)
+One more thing in that merge: allwinner,sun55i-a523-pinctrl.yaml still
+has the conflict markers in it. Under input-debounce:
 
-diff --git a/.mailmap b/.mailmap
-index 3b79640629dd..06de5257ce8c 100644
---- a/.mailmap
-+++ b/.mailmap
-@@ -435,6 +435,7 @@ Jason Wang <jasowangio@gmail.com> <jasowang@redhat.com>
- Jason Xing <kerneljasonxing@gmail.com>  <kernelxing@tencent.com>
- <javier@osg.samsung.com> <javier.martinez@collabora.co.uk>
- Javi Merino <javi.merino@kernel.org> <javi.merino@arm.com>
-+Javier Carrasco <javier.carrasco.cruz@gmail.com> <javier.carrasco@wolfvision.net>
- Jayachandran C <c.jayachandran@gmail.com> <jayachandranc@netlogicmicro.com>
- Jayachandran C <c.jayachandran@gmail.com> <jchandra@broadcom.com>
- Jayachandran C <c.jayachandran@gmail.com> <jchandra@digeo.com>
+	    $ref: /schemas/types.yaml#/definitions/uint32-array
+	<<<<<<< HEAD
+	    minItems: 2
+	    maxItems: 10
+	=======
+	    minItems: 1
+	    maxItems: 11
+	>>>>>>> devel
 
----
-base-commit: e1a93c1918306748a44cba93fdb3acc0cbfc2c68
-change-id: 20261213-mailmap_entry-73c15c4fd8a8
+and in the a523/a733 block under allOf:
 
-Best regards,
+	        interrupts:
+	<<<<<<< HEAD
+	          minItems: 10
+	          maxItems: 10
+	=======
+	          minItems: 11
+	          maxItems: 11
+	        input-debounce:
+	          minItems: 2
+	>>>>>>> devel
+
+The file no longer parses, which is the dt_binding_check error in the
+kernel test robot report on for-next [1]. It is not a false positive.
+
+The merge made "interrupts" at the top of the file 1 to 10, so I'd
+expect the same for input-debounce:
+
+	    minItems: 1
+	    maxItems: 10
+
+and for the second one:
+
+	        interrupts:
+	          minItems: 10
+	          maxItems: 10
+	        input-debounce:
+	          minItems: 2
+
+With those two the file parses again and is the devel version plus the
+three 11 -> 10 changes from f66cf5452334 ("dt-bindings: pinctrl:
+sun55i-a523: one interrupt per implemented bank"). I don't have dtschema
+here, so I have not run dt_binding_check on it.
+
+[1] https://lore.kernel.org/all/20261213010400.SwAflD9U-lkp@intel.com/
+
 -- 
-Javier Carrasco <javier.carrasco.cruz@gmail.com>
-
+Thanks,
+Sasha
