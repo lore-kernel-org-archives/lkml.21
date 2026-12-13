@@ -1,79 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797163447;
-	b=pWPQz3annng1KhghEwYuh4+FSqG3J7FKr5RT/9CYCrWJarsSguOMMo/NAT2lOldj6Fyr
-	 TF4hQeVFgLzYl49pPQVQlYWkFptHip+gI2L21l0SfRLaoYUti9ry/h2tFRVltQD4tAQf+
-	 1pqgdRzwb2LsDXG3E307iprgZzvhWM+9sypmrsVMaliPHU8sWJA42TBq4kqnOsZgAYefd
-	 WKce77Rdi1mtQc63wB4jvJRe0y6V4sKzUyGoyg5PLohsfYEXMW2bDnho6URIiP/pgRW75
-	 1/6r5MAq6fAJMS1/7noG0T+D/+Cl/EfmlhQBT/q+sZIhmy0ta9BlniZYapiEdHSn6qg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797163447;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ODtWYhnIE/6s4ugdsuQPp6bcnX1WyiVdBEQb2fnwoNg=;
-	b=Qn7AOy+m7ZKbdTtDKa+GrBRE4k6dxTa+q9JvOUjNj/lUDgHqIBpbwPJaC98DUYPcGAgO
-	 0T9cTWd9uljFnrzRTMqM+QowV0/46MfZNlULGXAmNeULqFyXS7LtIlVnbtjRK0ON9qKJp
-	 Qn7o57bS0zpfqUHophajXffzK9r6jCr529YsRNbDhebRsinGERQ8Rgof64h456pZeYkm/
-	 gswveogiq9CEZtMv3dpUmWDXLQg4Czv5jk3z9PplZMBCd8IknqRMBTbKF6CmG2wFXncez
-	 QVPQs9yARbYTKOjju2QTY1lLJMiPwnkV3NJGPrFjTZ3E0x0LXZiGnKapDYDFXpoMcxg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2kbwnLX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73531606A68D;
-	Sun, 13 Dec 2026 12:04:07 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2kbwnLX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797163447;
-	b=0K5IpfGAlLNv5AZMDAkisae97qZYrZkMAV3Wma7V7S613h4xRIqjD+lSyPFrgKwpkvTI
-	 YbvonhM7wjnsBol9sJt3GENc1oTZQMyXlF/lLAqutblbRXw7oTT0p1+HfQsUBxq5VdGk/
-	 5wbq5fAp6lJd/pwAX6qVE2MBL00x7TrqLk6kz80UWtmZ4mcHB91y8ka+CadkECGwWW7+6
-	 hrF0y97ecfujL1NtcdyHaW6YEiXQ3n9IcOE6cgD/RJW2DWD00uiNz4Z65alF94KYwlmc6
-	 WInJJIV4Z6Aw8CGsAmRWQ/wVmy2bNSLLpieceaQQfNGVQEhYqKijpzNIPHG+rnhkqaA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797163447;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ODtWYhnIE/6s4ugdsuQPp6bcnX1WyiVdBEQb2fnwoNg=;
-	b=2V762A43W0kG5wQlNncUU1SfSqdqvBGVJbzgV6bUTLckNOg2hJLvTiScWCpBRAuKGLqJ
-	 UbgFBWi6ovm5l6SWC1wClDbvzFT7rZzo4cfZuTwrhr5XsRZROjgEsCMAyCzlWgtRLiI0i
-	 Iew3TW+vNyDt7St9pO5jW6iOnzSnAnUMvZm0/bRU94zHw/jORJ6nXY93RUFFji3eazPrZ
-	 HtX0LtQ2JpZ9hZIITRE843Ix/M5h1tMVGxe7h+2MnEfhJgGpqBKKvFdwT8llYJOvJGWho
-	 sLU960rEpQppL8K/jKoWWF48nucv80T/N/A9laVdqVd7EefyD1ZADrwNZtE8E0RfN+A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797163453;
+	b=DUlA+20j/fnvxzw6ovBLSTdXDtrUau3xy24hxmF3yfn+kJPci9kENbPHfy7SwlW67WLw
+	 Apoj6ffSujTlvkPkTuj4bMbn1woVyQ5/zEYNK9fcjZ0ChGmnjOldUG6zqfJ9iYCajr0gN
+	 effbYPxqMoOQ9StzGPJsCJyy4HlICVUuoFX0DEYw5xQu/E8ZOUOmoCc9onsKLLhS5OO3P
+	 7tuznRxuDDA6k8moZgP2TkwYjwCBCt2aVGyY/f2w9c6+FxtnZcp7YLbNsyQ6yNPuP+HIw
+	 +54lzM0kifNoHMvek8lArEw2IhBFxtvpoqXXugE17NlizU5W1LTrsuf1pGPMtC3ziyA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797163453;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=NG89+WMyfP9H+5jfQ6ZLeDdNgznjlxGBIhuCO5kWDE8=;
+	b=P4IXP3rhMXr0xHCkGBFwitAmNmjs2+AOjF1aY3bEuEqjQy66ZcZePTiXZbjOmy6aiICX
+	 EN3LD2cRRlx1aOPhoqwXiQ0Dgh3molR4nSzwWE/iCwAXiIwIP6gnpD8cregsPT8M9xxg7
+	 HaLhUXTr0pWYJYQYja/kL/IwcQufAZxWvbs+7GAmMjyK22TWumAtU/LabanBDGPUCz4Ei
+	 4C14HpO4GVg+QyeQa7DNjoAlKF51SspsT0uDpZ0jxjJrw27fPPvcFAgJWwyiP7m38ofKb
+	 PBj/iO1+EFTFUBFFYz3TSOTJl9uK1WjaLvbxH6p2epnFykgjKl57IbSQgFE3oDnRk2A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=izUOTcAD;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EA7ED1F01565;
-	Sun, 13 Dec 2026 12:04:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797163447;
-	bh=ODtWYhnIE/6s4ugdsuQPp6bcnX1WyiVdBEQb2fnwoNg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=i2kbwnLXr5anrxpeRvCNUvoovKLGUWOw+Xspk0eIbNUmSD3ZCtmQRgxK1v+0MeCjm
-	 tUP0N0szpBi3Gt2KUvyXsDMwiOB76CMmDXGp7lyp/oQEYgkNrT/1fsXh4/4XzB0NyJ
-	 +ZgvStEyA1kcO8QC6udrzpbEzNy2pdDkawbNqqztgw0zWqdYlUjRNkrWg4guJftJ1g
-	 gUlOkM8FfzrzgFyNCcby4SoaUUR18+QvVYyA7KEKvzLV/JWtIl1/8xvrAExSGQgN1S
-	 th4W65kjaffMvAA6ELwF4mMQ5KHsXoW+HUBBQvRKQfvXLc2xN3YcttsRJc7J0eVVDC
-	 bYrIjp0IBaPkg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 79F6C53481;
-	Sun, 13 Dec 2026 12:04:05 +0000 (UTC)
-From: Ramon Nogueira via B4 Relay <devnull+ramon.echophase.com@kernel.org>
-Date: Sun, 13 Dec 2026 07:04:06 -0500
-Subject: [PATCH v5 3/3] fs/dax: do not replace existing shared DAX entry on
- read faults
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CCF7606A6A8
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 12:04:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CCF7606A6A8
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=izUOTcAD
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2efddf749e5so8670645ad.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 04:04:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797163451; x=1797768251; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NG89+WMyfP9H+5jfQ6ZLeDdNgznjlxGBIhuCO5kWDE8=;
+        b=izUOTcADxRjYlu/0NTWHGxf52rlY7uBgtFkqF9cJZVoWNuQiQ/q/PZvi4zeVizjMFa
+         L9ztivCuXQkcjuh9ethFGp6/MU1y9TZ03EyqWxXmL3WAYihqaAZ2mexAxbJAm0AUO38G
+         92ZeG4X9m+I5ctKAfhIPXSpqaxqezaIl06Rhs93wPfP1QCPqFpxfv17EULvZcRsNajGB
+         nMIXTjVBsHziA1cCZjeOEY/iFvCz9qBaG7RjCQViKpJMFXXiqiYUmdld4P7izLFwKueE
+         X58vg+5owaeDZ6gVOZIHr8YeC/xDAA6iKHy/1vqp/ZoQvdtBFmTfLxa+IggbxnC79v+t
+         6wvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797163451; x=1797768251;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NG89+WMyfP9H+5jfQ6ZLeDdNgznjlxGBIhuCO5kWDE8=;
+        b=uGzwp0cb2K+8Eh6r5uMBHYwcYYJX02LPn6/bMlquVVaKE10aJivDR3ZZygTL4x4Mir
+         rhRip3U/ImGxmkE4NR3SMQ/RxljGFWLYprIluq7EP7a2q0IxzVt6xQTFIl7K1Vy1NiCE
+         zQc5v5Hu7nu2QFFlwtZqXFecjPiJYKMlrWeHj5D78bWkLvIi9ujcldKJB3lyIP8Tga3S
+         aRe6NsriDjyfh/scbzIfJHx/BWozXj0GqNYuAPAVazEJvII4DMYwpv+7j7U7vk6tlfdd
+         NcWtnfEpG2QIdSW141jdsXzXiSSFWnvHaTtcCnE82uBS01tQv4RfyIYay0sW8m1MHqCi
+         Q3hQ==
+X-Forwarded-Encrypted: i=1; AL+hErH3POtQierWiXjxcW/cq7sIqnOw3Svqnbrw/qUDN7i51pySTqx6hN/1VsyuFkACj/3tjskNnQuBGv2NbEg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGWqPB9ckBQuqaTOR3Pvfsm4AmPIMiOWzZq6cxjtlY2WV7cdu6C
+	1h9wVVz1tSLLB9swR8yFOX4iSk+HTVcazd+hF+Xe1EWrMcHG6lUVEeW1
+X-Gm-Gg: AZFdTZf5wxrQeT7bQXo+myk6uXyF3E74W9ev6NAi63GOWOFIyOgEBTWaxgjli8qwQ4l
+	4CWjQaEoPxdkYtrHyoOs6uhAffz8BPnHUZJJ1x5JHEQ04Cnbp3kzt8BzLuPO76Tx2G7/juOLUpB
+	9JOatg/rhB8VJBMhCdqFco3Qfbv0Rqfkh3e/opGLtxNszK/LX+3Pz87yFkMvvqjcBCItvdP3oTT
+	DZ1tcks8a9f39tONb1KWNICAwtjxaP3hpAnvhhf0iayiDrUcEwFMxwW6whFgGmgehb+6mXDvPe7
+	3xFeCIVi23pUBdLQpv152nGBa3g4XVysG1dUpMHrWX5kiJ2dPMTmKV9rdXaf5zDsvibHjw3E0TV
+	yD91MivC0sQ1Qj85kfCXP7vziY1emSkzTriv+PlZaSaNLBlCv3hME5maKJ7u5W5j92r3QrM6oPa
+	W+YZGeJw5JgpT1buT2MU5KRk0Fkd6YQZOV6XneDRFx4jVsrCR2S2kV8ssnNFcXDwNXEezJmwiSP
+	FuJpKtpwHZNrAFnio9fQhu8RyMnWAFXwUYSWj0KPHT+X/Eqal0+N83ULTqkki9xx22Kk0JtqHJG
+	VUlRagLWexz6W9xCc32I7orgXPmyKQAjuYZHgWng1jYaGDe0XBGbChrWyut6danNe2FDuI5R9lT
+	v8rr5WStXLeeLE6/wJgZAXRvUqvjcCU0s6ZLF1+KNP/OWRu7556mjsUlO
+X-Received: by 2002:a17:903:2391:b0:2df:b510:cebb with SMTP id d9443c01a7336-2f49ac7194dmr29371935ad.6.1797163451230;
+        Sun, 13 Dec 2026 04:04:11 -0800 (PST)
+Received: from [192.168.0.254] (KD059138194111.ppp-bb.dion.ne.jp. [59.138.194.111])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b9b3c2sm16474935ad.57.2026.12.13.04.04.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 04:04:10 -0800 (PST)
+From: Lee Youngjoon <getfeus@gmail.com>
+To: Pengyu Luo <mitltlatltl@gmail.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] usb: typec: ucsi: gaokun: Set orientation before switching to DP
+Date: Sun, 13 Dec 2026 20:48:50 +0900
+Message-ID: <20261213114850.1707-1-getfeus@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,164 +97,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-dax-shared-read-v2-v5-3-07b735608522@echophase.com>
-References: <20261213-dax-shared-read-v2-v5-0-07b735608522@echophase.com>
-In-Reply-To: <20261213-dax-shared-read-v2-v5-0-07b735608522@echophase.com>
-To: Dan Williams <djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, 
- Jan Kara <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>, 
- Christian Brauner <brauner@kernel.org>, 
- Alistair Popple <apopple@nvidia.com>, 
- Ritesh Harjani <ritesh.list@gmail.com>, 
- Goldwyn Rodrigues <rgoldwyn@suse.com>, 
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Alison Schofield <alison.schofield@intel.com>, 
- Shiyang Ruan <ruansy.fnst@fujitsu.com>, 
- "Darrick J. Wong" <djwong@kernel.org>, Zi Yan <ziy@nvidia.com>, 
- linux-fsdevel@vger.kernel.org, nvdimm@lists.linux.dev, 
- linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Ramon Nogueira <ramon@echophase.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797163444; l=6021;
- i=ramon@echophase.com; s=20261211; h=from:subject:message-id;
- bh=anlWQr8UXX8ePs2/vY473UvHtRLhzNhkpg5ooUwmKP0=;
- b=1Snb4mqSin6ivll5z8S704zNLVW2sRxxmRNJGq4R5zmvxsK46g+qELd6j6tL3je1QMcYKIsaB
- apFMDyXO8evD/z0DmQdGE2pxKifv/mlyUoyeqVyBsLvwmei7NJlIqsD
-X-Developer-Key: i=ramon@echophase.com; a=ed25519;
- pk=tmzoYO1G402Qps9rZlcG4vaSDp0y0tqBrj+iSsGq93s=
-X-Endpoint-Received: by B4 Relay for ramon@echophase.com/20261211 with
- auth_id=1837
-X-Original-From: Ramon Nogueira <ramon@echophase.com>
-Reply-To: ramon@echophase.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: base64
 
-From: Ramon Nogueira <ramon@echophase.com>
-
-Commit c6f0b395b211 ("fsdax,xfs: set the shared flag when file extent is
-shared") replaced the write-only cow check in dax_insert_entry() with
-shared = iter->iomap.flags & IOMAP_F_SHARED so that
-dax_associate_entry() receives shared=true on read faults of shared
-extents as well as CoW write faults.
-
-However, unmap_mapping_pages() and XArray entry replacement were also
-switched from cow to shared. As a result, whenever a filesystem sets
-IOMAP_F_SHARED on DAX read faults (such as XFS on reflinked extents via
-xfs_read_iomap_begin()), every read fault on an already-populated entry
-zaps all mappings of this file for that range and replaces the XArray
-entry with an identical one.
-
-Two processes (or distinct VMAs) reading the same page of a reflinked
-DAX file then ping-pong: each read fault unmaps the other VMA's PTE,
-causing repeated page faults, XArray entry lock contention, and TLB
-shootdowns. Furthermore, a PTE read fault hitting an existing shared PMD
-entry unmaps and overwrites the PMD entry with a PTE-flagged entry.
-
-Keep shared for dax_associate_entry(), and restore cow = write && shared
-to gate unmap_mapping_pages(), entry replacement of existing real
-entries, and PAGECACHE_TAG_TOWRITE. First read faults on empty or zero
-entries still enter the insertion branch and pass shared=true to
-dax_associate_entry(), while subsequent read faults leave the existing
-PTE or PMD entry and other mappings intact.
-
-Note for stable backports: this patch depends on the two preceding
-patches ("fs/dax: downgrade PMD entry on PTE CoW write fault" and
-"fs/dax: revert CoW entry on fault failure"), because without them
-either a 4K CoW write into a PMD-mapped range or a failed CoW write
-fault can leave a stale entry in mapping->i_pages, causing subsequent
-shared reads to fail with SIGBUS once read faults stop overwriting
-existing entries. Do not backport this patch alone to <= 6.14 without
-adapted backports of the preceding patches.
-
-Fixes: c6f0b395b211 ("fsdax,xfs: set the shared flag when file extent is shared")
-Cc: <stable@vger.kernel.org> # see patch description, needs adjustments for <= 6.14
-Signed-off-by: Ramon Nogueira <ramon@echophase.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
----
-Changes in v5:
-- Update stable backport note to reference both preceding patches; no
-  functional changes since v2, Jan Kara's Reviewed-by retained.
-
-Changes in v4:
-- Update stable tag to note dependency on Patch 1 for <= 6.14 backports;
-  no code changes since v3.
-
-Changes in v3:
-- Comment wording only since v2 ("on a read fault" -> "on a non-CoW
-  fault", per Sashiko review); Jan Kara's Reviewed-by retained.
-- Note dependency on Patch 1 for stable backports.
----
- fs/dax.c | 24 +++++++++++++-----------
- 1 file changed, 13 insertions(+), 11 deletions(-)
-
-diff --git a/fs/dax.c b/fs/dax.c
-index a7c4ab097ede..b83e838b388a 100644
---- a/fs/dax.c
-+++ b/fs/dax.c
-@@ -1197,8 +1197,8 @@ static bool dax_fault_is_synchronous(const struct iomap_iter *iter,
-  * By this point grab_mapping_entry() (and dax_downgrade_pmd_entry() for PTE
-  * CoW faults) has ensured that we have a locked entry of the appropriate size
-  * so we don't have to worry about downgrading PMDs to PTEs.  If we happen to
-- * be trying to insert a PTE and there is a PMD already in the tree, we will
-- * skip the insertion and just dirty the PMD as appropriate.
-+ * be trying to insert a PTE on a non-CoW fault and there is a PMD already in
-+ * the tree, we will skip the insertion and just dirty the PMD as appropriate.
-  */
- static void *dax_insert_entry(struct xa_state *xas, struct vm_fault *vmf,
- 		const struct iomap_iter *iter, void *entry, unsigned long pfn,
-@@ -1209,11 +1209,12 @@ static void *dax_insert_entry(struct xa_state *xas, struct vm_fault *vmf,
- 	bool write = iter->flags & IOMAP_WRITE;
- 	bool dirty = write && !dax_fault_is_synchronous(iter, vmf->vma);
- 	bool shared = iter->iomap.flags & IOMAP_F_SHARED;
-+	bool cow = write && shared;
- 
- 	if (dirty)
- 		__mark_inode_dirty(mapping->host, I_DIRTY_PAGES);
- 
--	if (shared || (dax_is_zero_entry(entry) && !(flags & DAX_ZERO_PAGE))) {
-+	if (cow || (dax_is_zero_entry(entry) && !(flags & DAX_ZERO_PAGE))) {
- 		unsigned long index = xas->xa_index;
- 		/* we are replacing a zero page with block mapping */
- 		if (dax_is_pmd_entry(entry))
-@@ -1225,7 +1226,7 @@ static void *dax_insert_entry(struct xa_state *xas, struct vm_fault *vmf,
- 
- 	xas_reset(xas);
- 	xas_lock_irq(xas);
--	if (shared || dax_is_zero_entry(entry) || dax_is_empty_entry(entry)) {
-+	if (cow || dax_is_zero_entry(entry) || dax_is_empty_entry(entry)) {
- 		void *old;
- 
- 		dax_disassociate_entry(entry, mapping, false);
-@@ -1233,12 +1234,13 @@ static void *dax_insert_entry(struct xa_state *xas, struct vm_fault *vmf,
- 					vmf->address, shared);
- 
- 		/*
--		 * Only swap our new entry into the page cache if the current
--		 * entry is a zero page or an empty entry.  If a normal PTE or
--		 * PMD entry is already in the cache, we leave it alone.  This
--		 * means that if we are trying to insert a PTE and the
--		 * existing entry is a PMD, we will just leave the PMD in the
--		 * tree and dirty it if necessary.
-+		 * Only swap our new entry into the page cache on a CoW write
-+		 * fault, or if the current entry is a zero page or an empty
-+		 * entry.  If a normal PTE or PMD entry is already in the cache
-+		 * on a non-CoW fault, we leave it alone.  This means that if
-+		 * we are trying to insert a PTE and the existing entry is a
-+		 * PMD, we will just leave the PMD in the tree and dirty it if
-+		 * necessary.
- 		 */
- 		old = dax_lock_entry(xas, new_entry);
- 		WARN_ON_ONCE(old != xa_mk_value(xa_to_value(entry) |
-@@ -1251,7 +1253,7 @@ static void *dax_insert_entry(struct xa_state *xas, struct vm_fault *vmf,
- 	if (dirty)
- 		xas_set_mark(xas, PAGECACHE_TAG_DIRTY);
- 
--	if (write && shared)
-+	if (cow)
- 		xas_set_mark(xas, PAGECACHE_TAG_TOWRITE);
- 
- 	xas_unlock_irq(xas);
-
--- 
-Git-157)
-
-
+VGhlIGVtYmVkZGVkIGNvbnRyb2xsZXIgKEVDKSByZXBvcnRzIHBsdWcgb3JpZW50YXRpb24gc2Vw
+YXJhdGVseSBmcm9tClVDU0kgY29ubmVjdG9yIHN0YXR1cy4gVGhlIHN0YXR1cyBjYWxsYmFjayBj
+YW4gcnVuIHdoaWxlIHRoZSBjYWNoZWQgQ0MKdmFsdWUgaXMgc3RpbGwgTk9ORS4gVGhlIFFNUCBQ
+SFkgdGhlbiBrZWVwcyBpdHMgcHJldmlvdXMgb3JpZW50YXRpb24sCmFuZCB0aGUgc3Vic2VxdWVu
+dCBFQyB1cGRhdGUgc2VsZWN0cyB0aGUgRFAgbXV4IGFuZCBzaWduYWxzIEhQRCB3aXRob3V0CmNv
+cnJlY3RpbmcgdGhlIGxhbmUgcm91dGluZy4KCk9uIGEgSHVhd2VpIE1hdGVCb29rIEUgR28gd2l0
+aCBhIFVTQi1DIHRvIEhETUkgY2FibGUsIHRoZSBFQyByZXBvcnRlZAphIHJldmVyc2VkIHBsdWcg
+d2hpbGUgdGhlIFBIWSB3YXMgc3RpbGwgY29uZmlndXJlZCBmb3IgYSBub3JtYWwgcGx1Zy4KRURJ
+RCB3YXMgcmVhZGFibGUsIGJ1dCBjaGFubmVsIGVxdWFsaXphdGlvbiB0aW1lZCBvdXQuCgpBcHBs
+eSB0aGUgb3JpZW50YXRpb24gZnJvbSB0aGUgRUMgcmVwb3J0IHRvIHRoZSBzd2l0Y2ggYmVmb3Jl
+IHNldHRpbmcKdGhlIG11eCBmb3IgZWl0aGVyIGZvdXItbGFuZSBEUCBvciBjb21iaW5lZCBVU0Ig
+YW5kIERQLiBUYWtlIGEgc3dpdGNoCnJlZmVyZW5jZSBmb3IgZWFjaCBwb3J0IHNvIHRoZSBFQyBw
+YXRoIGNhbiBkbyB0aGlzIHdpdGhvdXQgYWNjZXNzaW5nCmEgVUNTSSBjb25uZWN0b3Igd2hvc2Ug
+cmVnaXN0cmF0aW9uIG1heSBiZSB1bndpbmRpbmcuIFJlbGVhc2Ugc3dpdGNoCmFuZCBtdXggcmVm
+ZXJlbmNlcyB0b2dldGhlciBvbiBwcm9iZSBmYWlsdXJlIGFuZCByZW1vdmFsLgoKVXNlIGEgcGVy
+LXBvcnQgbXV0ZXggdG8gY292ZXIgYm90aCBzYW1wbGluZyBDQyBhbmQgcHJvZ3JhbW1pbmcgdGhl
+CnN3aXRjaC4gT3RoZXJ3aXNlIGFuIG9sZGVyIHN0YXR1cyBjYWxsYmFjayBjb3VsZCBmaW5pc2gg
+bGFzdCBhbmQKb3ZlcndyaXRlIHRoZSBuZXcgb3JpZW50YXRpb24uIExlYXZlIFR5cGUtQyBjbGFz
+cyB1cGRhdGVzIHRvIHRoZQpzdGF0dXMgY2FsbGJhY2suCgpGaXhlczogMWMyYjY2YTdkNzI1ICgi
+dXNiOiB1Y3NpOiBodWF3ZWlfZ2Fva3VuOiBzdXBwb3J0IG1vZGUgc3dpdGNoaW5nIikKQ2M6IHN0
+YWJsZUB2Z2VyLmtlcm5lbC5vcmcKU2lnbmVkLW9mZi1ieTogTGVlIFlvdW5nam9vbiA8Z2V0ZmV1
+c0BnbWFpbC5jb20+Ci0tLQpDaGFuZ2VzIHNpbmNlIHYxIFsxXQotIFN1Ym1pdCB2MSAyLzIgc2Vw
+YXJhdGVseS4gVGhlIEhQRCBkaXNjb25uZWN0IGZpeCBpcyBpbmRlcGVuZGVudC4KLSBSZXBsYWNl
+IHRoZSBzcGlubG9jayB3aXRoIGEgbXV0ZXggaW5zdGVhZCBvZiBhZGRpbmcgYSBzZWNvbmQgbG9j
+ay4KICBJZ25vcmUgcmVzZXJ2ZWQgQ0MgdmFsdWVzIGFuZCBrZWVwIHRoZSBjYWNoZWQgQ0MgdmFs
+dWUgaW50YWN0LgotIFByZXNlcnZlIHRoZSBleGlzdGluZyBIUEQgYW5kIFBBTiBhY2tub3dsZWRn
+ZW1lbnQgYmVoYXZpb3Igb24KICBlcnJvcnMuIFN1cHByZXNzaW5nIEhQRCBoaWdoIGNvdWxkIGxv
+c2UgdGhlIG9ubHkgc3VjaCBub3RpZmljYXRpb24uCgpJbiBOb3ZlbWJlciwgdGhlIHN0YXR1cyBj
+YWxsYmFjayBzYXcgbm8gb3JpZW50YXRpb24uIEFib3V0IHR3byBzZWNvbmRzCmxhdGVyLCB0aGUg
+cmlnaHQgcG9ydCdzIHR3byBzdGF0dXMgYnl0ZXMgaW4gdGhlIEVDJ3MgcG9ydCB1cGRhdGUKcmVz
+cG9uc2UgKDB4ZDMpIHdlcmUgMDkgMTkgKHJldmVyc2UsIEhQRCBoaWdoKS4gVGhlIFBIWQp3YXMg
+c3RpbGwgaW4gdGhlIG5vcm1hbCBvcmllbnRhdGlvbi4KUmVjb25uZWN0aW5nIGluIHRoZSBzYW1l
+IG9yaWVudGF0aW9uIG9uIHRoZSBzYW1lIGJvb3Qgd29ya2VkIG9uY2UKdGhlIFBIWSB3YXMgYWxy
+ZWFkeSBzZXQgdG8gcmV2ZXJzZS4KCkEgcmlnaHQtcG9ydCBwcm90b3R5cGUgdXNpbmcgdHlwZWNf
+c2V0X29yaWVudGF0aW9uKCkgc2F3IHRoZSBvcHBvc2l0ZQp0cmFuc2l0aW9uICgwOCAxMykgYW5k
+IHN3aXRjaGVkIHRoZSBQSFkgdG8gbm9ybWFsIGJlZm9yZSB0aGUgbXV4CmNoYW5nZS4gTGluayB0
+cmFpbmluZyBzdWNjZWVkZWQuIEEgc2VwYXJhdGUgcnVuIHN0aWxsIGZhaWxlZCB0byByZWFkCkVE
+SUQgd2l0aCBjb3JyZWN0IG9yaWVudGF0aW9uLgoKSSByZXBsYXllZCBib3RoIHNlcXVlbmNlcyB3
+aXRoIHRoZSBkcml2ZXIgY2FsbGJhY2tzIGFuZCBtb2NrZWQgRUMsCnN3aXRjaCwgbXV4IGFuZCBI
+UEQgb3BlcmF0aW9ucy4gV2l0aG91dCB0aGlzIHBhdGNoIHRoZSBvbGQgb3JpZW50YXRpb24KcGVy
+c2lzdGVkLiBXaXRoIGl0LCB0aGUgc3dpdGNoIG1hdGNoZWQgdGhlIHJlcG9ydCBhdCBib3RoIG11
+eCBzZXR1cAphbmQgSFBEIGhpZ2guIFRoZSBjbGFzcyBvcmllbnRhdGlvbiBtYXkgcmVtYWluIHN0
+YWxlIHVudGlsIGFub3RoZXIKY29ubmVjdG9yIHN0YXR1cyBjYWxsYmFjay4gSSBhbHNvIGNyb3Nz
+LWJ1aWx0IHRoZSBhcm02NCBtb2R1bGVzLgoKVGhlIERlY2VtYmVyIFVTQi1DIHRvIERQIHRlc3Rz
+IHdpdGggYW4gaW5zdHJ1bWVudGVkIHByb3RvdHlwZSB3b3JrZWQKaW4gYm90aCBvcmllbnRhdGlv
+bnMgb24gYSBjbGVhbiBib290LiBUaGUgc3RhdHVzIGNhbGxiYWNrIGhhZCBhbHJlYWR5CnNldCB0
+aGUgY29ycmVjdCBvcmllbnRhdGlvbiBpbiBib3RoIGNhc2VzLiBUaGlzIGV4YWN0IHJldmlzaW9u
+IGhhcwpvbmx5IGJlZW4gdGVzdGVkIGJ5IHJlcGxheSBhbmQgY3Jvc3MtY29tcGlsYXRpb24uCgpP
+cGVuQUkgQ29kZXggYXNzaXN0ZWQgd2l0aCB0aGUgY29kZSwgbG9nIGFuYWx5c2lzLCB0ZXN0cyBh
+bmQgd3JpdGUtdXAuCgpbMV0gaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcvci9DQSttNEtyREdGVkZZ
+SmNDQTBIWVFKTjJjZzc2V2s2M0MtMHByK1EtM0tzZldvS0JkMUFAbWFpbC5nbWFpbC5jb20vCgog
+ZHJpdmVycy91c2IvdHlwZWMvdWNzaS91Y3NpX2h1YXdlaV9nYW9rdW4uYyB8IDYxICsrKysrKysr
+KysrKysrKy0tLS0tLQogMSBmaWxlIGNoYW5nZWQsIDQ0IGluc2VydGlvbnMoKyksIDE3IGRlbGV0
+aW9ucygtKQoKZGlmZiAtLWdpdCBhL2RyaXZlcnMvdXNiL3R5cGVjL3Vjc2kvdWNzaV9odWF3ZWlf
+Z2Fva3VuLmMgYi9kcml2ZXJzL3VzYi90eXBlYy91Y3NpL3Vjc2lfaHVhd2VpX2dhb2t1bi5jCmlu
+ZGV4IDZhOWQ1MGMxYzEuLmI4ZDQ0YjE3MDkgMTAwNjQ0Ci0tLSBhL2RyaXZlcnMvdXNiL3R5cGVj
+L3Vjc2kvdWNzaV9odWF3ZWlfZ2Fva3VuLmMKKysrIGIvZHJpdmVycy91c2IvdHlwZWMvdWNzaS91
+Y3NpX2h1YXdlaV9nYW9rdW4uYwpAQCAtNDIsNyArNDIsNyBAQAogCiAjZGVmaW5lIEdFVF9JRFgo
+dXBkdCkgKGZmcyh1cGR0KSAtIDEpCiAKLSNkZWZpbmUgQ0NYX1RPX09SSShjY3gpICgrKyhjY3gp
+ICUgMykgLyogY29udmVydCBjY3ggdG8gZW51bSB0eXBlY19vcmllbnRhdGlvbiAqLworI2RlZmlu
+ZSBDQ1hfVE9fT1JJKGNjeCkgKCgoY2N4KSArIDEpICUgMykgLyogY29udmVydCBjY3ggdG8gZW51
+bSB0eXBlY19vcmllbnRhdGlvbiAqLwogCiAvKiBDb25maWd1cmF0aW9uIENoYW5uZWwgRXh0ZW5z
+aW9uICovCiBlbnVtIGdhb2t1bl91Y3NpX2NjeCB7CkBAIC04NywxMSArODcsMTIgQEAgc3RydWN0
+IGdhb2t1bl91Y3NpX3BvcnQgewogCXN0cnVjdCBkZWxheWVkX3dvcmsgdXNiX2ZhbGxiYWNrOwog
+CXVuc2lnbmVkIGxvbmcgdXNiX2ZhbGxiYWNrX2RlYWRsaW5lOwogCWJvb2wgdXNiX2ZhbGxiYWNr
+X3BlbmRpbmc7Ci0Jc3BpbmxvY2tfdCBsb2NrOyAvKiBzZXJpYWxpemluZyBwb3J0IHJlc291cmNl
+IGFjY2VzcyAqLworCXN0cnVjdCBtdXRleCBsb2NrOyAvKiBzZXJpYWxpemUgQ0NYIHVwZGF0ZXMg
+YW5kIG9yaWVudGF0aW9uIGNoYW5nZXMgKi8KIAogCXN0cnVjdCBnYW9rdW5fdWNzaSAqdWNzaTsK
+IAlzdHJ1Y3QgYXV4aWxpYXJ5X2RldmljZSAqYnJpZGdlOwogCisJc3RydWN0IHR5cGVjX3N3aXRj
+aCAqc3c7CiAJc3RydWN0IHR5cGVjX211eCAqdHlwZWNfbXV4OwogCXN0cnVjdCB0eXBlY19tdXhf
+c3RhdGUgc3RhdGU7CiAJc3RydWN0IHR5cGVjX2FsdG1vZGUgZHBfYWx0OwpAQCAtMTg1LDE0ICsx
+ODYsMTAgQEAgc3RhdGljIHZvaWQgZ2Fva3VuX3Vjc2lfdXBkYXRlX2Nvbm5lY3RvcihzdHJ1Y3Qg
+dWNzaV9jb25uZWN0b3IgKmNvbikKIHN0YXRpYyB2b2lkIGdhb2t1bl9zZXRfb3JpZW50YXRpb24o
+c3RydWN0IHVjc2lfY29ubmVjdG9yICpjb24sCiAJCQkJICAgc3RydWN0IGdhb2t1bl91Y3NpX3Bv
+cnQgKnBvcnQpCiB7Ci0JZW51bSBnYW9rdW5fdWNzaV9jY3ggY2N4OwotCXVuc2lnbmVkIGxvbmcg
+ZmxhZ3M7Ci0KLQlzcGluX2xvY2tfaXJxc2F2ZSgmcG9ydC0+bG9jaywgZmxhZ3MpOwotCWNjeCA9
+IHBvcnQtPmNjeDsKLQlzcGluX3VubG9ja19pcnFyZXN0b3JlKCZwb3J0LT5sb2NrLCBmbGFncyk7
+CisJZ3VhcmQobXV0ZXgpKCZwb3J0LT5sb2NrKTsKIAotCXR5cGVjX3NldF9vcmllbnRhdGlvbihj
+b24tPnBvcnQsIENDWF9UT19PUkkoY2N4KSk7CisJaWYgKHBvcnQtPmNjeCA8PSBVU0JDX0NDWF9O
+T05FKQorCQl0eXBlY19zZXRfb3JpZW50YXRpb24oY29uLT5wb3J0LCBDQ1hfVE9fT1JJKHBvcnQt
+PmNjeCkpOwogfQogCiBzdGF0aWMgdm9pZCBnYW9rdW5fdWNzaV9jb25uZWN0b3Jfc3RhdHVzKHN0
+cnVjdCB1Y3NpX2Nvbm5lY3RvciAqY29uKQpAQCAtMjI4LDEzICsyMjUsMTMgQEAgc3RhdGljIHZv
+aWQgZ2Fva3VuX3Vjc2lfcG9ydF91cGRhdGUoc3RydWN0IGdhb2t1bl91Y3NpX3BvcnQgKnBvcnQs
+CiB7CiAJc3RydWN0IGdhb2t1bl91Y3NpICp1ZWMgPSBwb3J0LT51Y3NpOwogCWludCBvZmZzZXQg
+PSBwb3J0LT5pZHggKiBHQU9LVU5fVUNTSV9QT1JUX0RBVEFfU0laRTsKLQl1bnNpZ25lZCBsb25n
+IGZsYWdzOwogCXU4IGRjYywgZGRpOworCWludCByZXQ7CiAKIAlkY2MgPSBwb3J0X2RhdGFbb2Zm
+c2V0XTsKIAlkZGkgPSBwb3J0X2RhdGFbb2Zmc2V0ICsgMV07CiAKLQlzcGluX2xvY2tfaXJxc2F2
+ZSgmcG9ydC0+bG9jaywgZmxhZ3MpOworCWd1YXJkKG11dGV4KSgmcG9ydC0+bG9jayk7CiAKIAlw
+b3J0LT5jY3ggPSBGSUVMRF9HRVQoR0FPS1VOX0NDWF9NQVNLLCBkY2MpOwogCXBvcnQtPm11eCA9
+IEZJRUxEX0dFVChHQU9LVU5fTVVYX01BU0ssIGRjYyk7CkBAIC0yNzQsMTMgKzI3MSwyMyBAQCBz
+dGF0aWMgdm9pZCBnYW9rdW5fdWNzaV9wb3J0X3VwZGF0ZShzdHJ1Y3QgZ2Fva3VuX3Vjc2lfcG9y
+dCAqcG9ydCwKIAljYXNlIFVTQkNfTVVYX0RQXzRMOgogCWNhc2UgVVNCQ19NVVhfVVNCX0RQOgog
+CQlwb3J0LT5zdmlkID0gVVNCX1NJRF9ESVNQTEFZUE9SVDsKKwkJLyoKKwkJICogVGhlIGNvbm5l
+Y3RvciBzdGF0dXMgY2FsbGJhY2sgbWF5IGhhdmUgc2FtcGxlZCB0aGUgb2xkIENDCisJCSAqIHBp
+bi4gUm91dGUgdGhlIGxhbmVzIHVzaW5nIHRoaXMgcmVwb3J0IGJlZm9yZSBzZXR0aW5nIHRoZQor
+CQkgKiBEUCBtdXggYW5kIG5vdGlmeWluZyB0aGUgYnJpZGdlLgorCQkgKi8KKwkJaWYgKHBvcnQt
+PnN3ICYmIHBvcnQtPmNjeCA8IFVTQkNfQ0NYX05PTkUpIHsKKwkJCXJldCA9IHR5cGVjX3N3aXRj
+aF9zZXQocG9ydC0+c3csIENDWF9UT19PUkkocG9ydC0+Y2N4KSk7CisJCQlpZiAocmV0KQorCQkJ
+CWRldl9lcnJfcmF0ZWxpbWl0ZWQodWVjLT5kZXYsCisJCQkJCQkgICAgImZhaWxlZCB0byBzZXQg
+cG9ydCAlZCBvcmllbnRhdGlvbjogJWRcbiIsCisJCQkJCQkgICAgcG9ydC0+aWR4LCByZXQpOwor
+CQl9CiAJCWJyZWFrOwogCWRlZmF1bHQ6CiAJCWRldl93YXJuKHVlYy0+ZGV2LCAidW5rbm93biBt
+dXggc3RhdGUgJWRcbiIsIHBvcnQtPm11eCk7CiAJCWJyZWFrOwogCX0KLQotCXNwaW5fdW5sb2Nr
+X2lycXJlc3RvcmUoJnBvcnQtPmxvY2ssIGZsYWdzKTsKIH0KIAogLyogUmV0dXJuIGEgb25lLWJh
+c2VkIGNvbm5lY3RvciBudW1iZXIsIHplcm8gZm9yIGFuIGVtcHR5IG1hc2ssIG9yIGFuIGVycm5v
+LiAqLwpAQCAtNDIzLDYgKzQzMCwxNyBAQCBzdGF0aWMgaW50IGdhb2t1bl91Y3NpX25vdGlmeShz
+dHJ1Y3Qgbm90aWZpZXJfYmxvY2sgKm5iLAogCX0KIH0KIAorc3RhdGljIHZvaWQgZ2Fva3VuX3Vj
+c2lfcHV0X3N3aXRjaGVzKHZvaWQgKmRhdGEpCit7CisJc3RydWN0IGdhb2t1bl91Y3NpICp1ZWMg
+PSBkYXRhOworCWludCBpOworCisJZm9yIChpID0gMDsgaSA8IHVlYy0+bnVtX3BvcnRzOyBpKysp
+IHsKKwkJdHlwZWNfc3dpdGNoX3B1dCh1ZWMtPnBvcnRzW2ldLnN3KTsKKwkJdHlwZWNfbXV4X3B1
+dCh1ZWMtPnBvcnRzW2ldLnR5cGVjX211eCk7CisJfQorfQorCiBzdGF0aWMgaW50IGdhb2t1bl91
+Y3NpX3BvcnRzX2luaXQoc3RydWN0IGdhb2t1bl91Y3NpICp1ZWMpCiB7CiAJc3RydWN0IGdhb2t1
+bl91Y3NpX3BvcnQgKnVjc2lfcG9ydDsKQEAgLTQ0NCwxMyArNDYyLDE3IEBAIHN0YXRpYyBpbnQg
+Z2Fva3VuX3Vjc2lfcG9ydHNfaW5pdChzdHJ1Y3QgZ2Fva3VuX3Vjc2kgKnVlYykKIAlpZiAoIXVl
+Yy0+cG9ydHMpCiAJCXJldHVybiAtRU5PTUVNOwogCisJcmV0ID0gZGV2bV9hZGRfYWN0aW9uX29y
+X3Jlc2V0KGRldiwgZ2Fva3VuX3Vjc2lfcHV0X3N3aXRjaGVzLCB1ZWMpOworCWlmIChyZXQpCisJ
+CXJldHVybiByZXQ7CisKIAlmb3IgKGkgPSAwOyBpIDwgbnVtX3BvcnRzOyArK2kpIHsKIAkJdWNz
+aV9wb3J0ID0gJnVlYy0+cG9ydHNbaV07CiAJCXVjc2lfcG9ydC0+Y2N4ID0gVVNCQ19DQ1hfTk9O
+RTsKIAkJdWNzaV9wb3J0LT5pZHggPSBpOwogCQl1Y3NpX3BvcnQtPnVjc2kgPSB1ZWM7CiAJCUlO
+SVRfREVMQVlFRF9XT1JLKCZ1Y3NpX3BvcnQtPnVzYl9mYWxsYmFjaywgZ2Fva3VuX3Vjc2lfdXNi
+X2ZhbGxiYWNrKTsKLQkJc3Bpbl9sb2NrX2luaXQoJnVjc2lfcG9ydC0+bG9jayk7CisJCW11dGV4
+X2luaXQoJnVjc2lfcG9ydC0+bG9jayk7CiAJfQogCiAJZGV2aWNlX2Zvcl9lYWNoX2NoaWxkX25v
+ZGUoZGV2LCBmd25vZGUpIHsKQEAgLTQ3Myw2ICs0OTUsMTQgQEAgc3RhdGljIGludCBnYW9rdW5f
+dWNzaV9wb3J0c19pbml0KHN0cnVjdCBnYW9rdW5fdWNzaSAqdWVjKQogCQkJcmV0dXJuIFBUUl9F
+UlIodWNzaV9wb3J0LT5icmlkZ2UpOwogCQl9CiAKKwkJdWNzaV9wb3J0LT5zdyA9IGZ3bm9kZV90
+eXBlY19zd2l0Y2hfZ2V0KGZ3bm9kZSk7CisJCWlmIChJU19FUlIodWNzaV9wb3J0LT5zdykpIHsK
+KwkJCWZ3bm9kZV9oYW5kbGVfcHV0KGZ3bm9kZSk7CisJCQlyZXR1cm4gZGV2X2Vycl9wcm9iZShk
+ZXYsIFBUUl9FUlIodWNzaV9wb3J0LT5zdyksCisJCQkJCSAgICAgImZhaWxlZCB0byBnZXQgb3Jp
+ZW50YXRpb24gc3dpdGNoIGZvciBwb3J0ICV1XG4iLAorCQkJCQkgICAgIHBvcnQpOworCQl9CisK
+IAkJdWNzaV9wb3J0LT50eXBlY19tdXggPSBmd25vZGVfdHlwZWNfbXV4X2dldChmd25vZGUpOwog
+CQlpZiAoSVNfRVJSKHVjc2lfcG9ydC0+dHlwZWNfbXV4KSkgewogCQkJZndub2RlX2hhbmRsZV9w
+dXQoZndub2RlKTsKQEAgLTU3MCw5ICs2MDAsNiBAQCBzdGF0aWMgdm9pZCBnYW9rdW5fdWNzaV9y
+ZW1vdmUoc3RydWN0IGF1eGlsaWFyeV9kZXZpY2UgKmFkZXYpCiAJaWYgKHVlYy0+cmVnaXN0ZXJl
+ZCkKIAkJdWNzaV91bnJlZ2lzdGVyKHVlYy0+dWNzaSk7CiAKLQlmb3IgKGkgPSAwOyBpIDwgdWVj
+LT5udW1fcG9ydHM7ICsraSkKLQkJdHlwZWNfbXV4X3B1dCh1ZWMtPnBvcnRzW2ldLnR5cGVjX211
+eCk7Ci0KIAl1Y3NpX2Rlc3Ryb3kodWVjLT51Y3NpKTsKIH0KIAo=
