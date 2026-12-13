@@ -1,89 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181706;
-	b=Sy8UcK+2UcS1n9/oCUpRyQNQ7cBlRPbomLkDdlN91k8vXubrTUSGbhUspupRQTgAQpx4
-	 LYv9+WxHPC240uG5b8H3zhCnhGlk8TpfJji6wAxwGx7IykPOj4RbaB8VfZztZFPvoKCx9
-	 XTfFStd2we48g804kPu9ViR+yCuno/jB93miz8+ghuvnXWRiXAT8ocwuNySd88Rj08mxI
-	 vz8z7Xqum3MuIAXay5zt0c0MZfnUBXPEGyZ4GL6QCz1sLYTHouGtXOS3cMcX8A6QILjUH
-	 umw/w3ppb1WSxqMGlvNGsXZRW9VbHb2YhJ0NVqQHmns8HOUC1f7vLn6DgxoyS0oBfoA==
+	t=1797181759;
+	b=yzHPdPzSB42/tAPjkMN6mZDYwrfdmZyoArHt3rk3aahZ5fv5rSvvk2M8qfu7av8P2ZpY
+	 6bPSn7sV4gv/0WxnHU1BjDWeyr3zweMc8jFKUZfdLc8D9sV+EDhsxSW1LR/cq+fhoFwRV
+	 WsyH1dSmtWK7pR3q0D5f7lxbOiBnHNU7VHFxdubdCyeo1QN0gDeuD7V37uDo2StH+Tzzx
+	 VsD3VlpB6AiYHeKNnIPbEx9Q9zw0vtUt7VG9vdfACO3Z9CJ/uPk/8S5iQEOUdVKpLQv1o
+	 CWjdVxzdCHYmLrEtqSSYkt1/qeKqRPDYTFu+FV6k2AnLQvAX5eo3B/UivbmSCV4HnJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181706;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=+rpcXSQ+oXNp+22cpvD2yOzNg2xx7Q16Jd9OChgNl6o=;
-	b=s7ODHRMxIPcXjjiOd9RjvV+XO2l72GYRF/ZFEKTUM4Eoq7nJFhob0bgMgTh51in8IPig
-	 FOLDlLAbN0SIT47QIZHzUGjwOoLPHVITXdDBOx5+BgxVenOSh8/jnNIGLGUrg28XNkUa+
-	 gkCxHQ+t8GVHT994DB0FRxDxjc8IOkZFGBQNQi1Ob8iBlyVUjLm+BrWB3j2XMaDVPdpvh
-	 eN7X6YOzfwmXnmyYsmyed3+sftSTu23Ek5SnzYZhAKhwH8MELQUgQB54hpE2xmASjRcK7
-	 fRdSIJU4s/eW/0Y2V+HJGFs5cz31XxAEGmUCQYnPsPqy73xqsM+JU/Kr4GNttD9ro2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181759;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=3dBhXQ3wHNCNEa/hQ39e6KhG56gp3vdYHWBm6e7b8ok=;
+	b=hczFCumWZp8r6A2kl3q/WyEJVHQhbONHPdiUdBHmoTOYzxu+UJljzy6MQ4D9XXsBCaw7
+	 L9UEXxzBpPOfSiJ3xzmXKoiBeMcmmJ5ZevXUYxM/PtHMZX0OXJ5/OXzYfp0QhS0amlemD
+	 304FpTBd6VE2vkHgeYTnXcy007tRTvSA/r3KZZtGExHjNt1yVqXAW2+LY1gXkOAmfhESv
+	 p/F0DY5lxSb/ZY0ngDggaNLo1eCg0r2eNM3zuY9HdMH14LYdpm8bs8pfKFABze20xR3ir
+	 nkb+QXjwIcYXY/Vq4jE+7ZNUR0e+g1QjhPvm3BUZ5qMo9VhpbW4Tw8rkgb/Kmy4pzrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="rxzLph3/";
-	arc=none smtp.remote-ip=74.125.227.133
-Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m34o0k6i;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75380606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:08:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75380606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1D56606A31D;
+	Sun, 13 Dec 2026 17:09:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rxzLph3/
-Received: by mail-pj2-f5.google.com with SMTP id d9443c01a7336-2f03335ec43so12453335ad.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 09:08:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797181706; x=1797786506; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+rpcXSQ+oXNp+22cpvD2yOzNg2xx7Q16Jd9OChgNl6o=;
-        b=rxzLph3/XU5tbbRT05476VPNfRfCQ0+LE+dx2nsXp9ZkWcCPWwGEM77k3cAG2tCElJ
-         mL+ehPLCzhzJDbW5mCe7RQwlAie/30jBwXkK3OGg7xUVTuKfKaJfMl4KrN4Lu7zijGrB
-         XNgiZC2WwEYaduDlMVti8VJuGVDS/3ZspXndt4a1zTjvSCewoXu/zr97ZZCBs6NwYjwF
-         ALnfKrV7zG3c4sE2ZQhAtm2qj806iKLWeGvyaZxXe0k3LBhGaWs+PY3bxgNCtfANpWVk
-         /v0iBFiQvopial5odAOHEwQY4PQhkYT+f6xntFm535ft25h25QYObQWkYwnFd9UGTrNX
-         Nv2A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797181706; x=1797786506;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+rpcXSQ+oXNp+22cpvD2yOzNg2xx7Q16Jd9OChgNl6o=;
-        b=yvloPb1KkZ6722IL+t/mv1SiaONh6rcUFjFZc0DdZoH4PhmokhHT30DlRHmT3c1J1a
-         puop63zFSfyZOuZ/+9e1q5dldbwS8+PZ1aQEMMLVnnHPtEvo48sab81tCe6JQW7PuiVj
-         8fGQ62zUn35x3GAx+BELbl80+seC+uuHOV8wuj3Xudn/5JeClHA98Yaer51qVlGiKWfW
-         DR6kRiemLvOBpVSEHzIQEJApzVp/bIuoVPQdQzmY+BYSEN9EqFnwI/09qZCKsA524p92
-         MtWOA9xCdAGkR7iD9FaBeAF2Fs8zt9/TgFEWXPBWqk2NJG3rPPfSHPOHd0ucA4VKoRiX
-         X3pA==
-X-Forwarded-Encrypted: i=1; AL+hErGAwIxzJXf8BuAAwJ55uqQyz1YgKATn84lwJwUWMys883rard4aCWC3NvZi8FjaNvTHzODiIJmMaHQQn7E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+HRVWPhwFyxUjb33mogaVeJD8KPzc+WRywXnthJAjOLCasrq9w
-	/l0tvrTtBC2V4PHExfI5yRMxA+UsKBa8EJmIvudNgQbdpn9OQgYxKuo564fvQ82CiX7sBghr
-X-Gm-Gg: AZFdTZfcouAX8rBn4VYwRHxRY++ObEBN2Bn1GQYUQdhB56b5dUQaid+5c/7/V9VS1mk
-	+xWZ7LDYbsxcoYfZETOeiCmxZBkwtHOFm++/UEAD503VZJhyrxiU1i4ICks4HHqNJfW3rbDhUUT
-	tj9uMdVsm34aWMQtMAgZhrW8VQdiG1yobGlvWikjzRu/hSQnc8eFr+JWhn3sxS9nYmHJtCz5kHr
-	z89saNwWy/qAyYJ6EwS+JGB6s9reXsgoGyzdzHUpiu3Mi1eeMTwvIv4gFTbR85Z2sbnhbnT7S7Z
-	eCYt3gad64SvaucTNiLVi3Foxsc9ZusstAF5xiunr+A99L3YaVW3GqdwnIrhJ8UXMM0QUL6sdz7
-	sApNzGHK6OVl9Apwr/KWAxwh/0v0Ly9oBtQgeTbkpu8QI56Z8fz0QkpuVCFSc6fmtmDjQF5IE6d
-	tdDEfFlbPBCtsyw+r94hCchruZCHGk6RWZWAchYX3oWGOYUL5wdKfTkDmcUUTXg5jeOO1NzmsiW
-	vzmKi7wgy7WYWqthRzmXmu6Lc0pZgkOUtqPSJ7O14Kbv8/V+9hsjVk1YAwOJasH3fALzJ8nYZSl
-	7BUG8nG3COGhZ3v09CBU9dbJFQINTgvJB5ZPXmB2b92l3GWKLMjrx79mDZD0LWOz9rmx4/GSJa9
-	rCZ5/MYQf4iEhO6dbZmpVfb6MEqq2GNBL17Ph7ymt216HAfWOips7/861G5oLoA==
-X-Received: by 2002:a05:6a20:a122:b0:3e2:2234:62a with SMTP id adf61e73a8af0-42341f1c7c5mr3392144637.55.1797181705677;
-        Sun, 13 Dec 2026 09:08:25 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbda42asm1166104a12.16.2026.12.13.09.08.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 09:08:25 -0800 (PST)
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Mon, 14 Dec 2026 04:05:20 +1100
-Subject: [PATCH v3 2/2] mm/hugetlb: fix subpool usage leak on
- alloc_hugetlb_folio() failure
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m34o0k6i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FB3D1F00936;
+	Sun, 13 Dec 2026 17:09:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797181758;
+	bh=3dBhXQ3wHNCNEa/hQ39e6KhG56gp3vdYHWBm6e7b8ok=;
+	h=From:To:Cc:Subject:Date;
+	b=m34o0k6i+uzrjTNAilBQTGnkrWQDffiMe4I13KmfpGkzAPXMV0r1YJEgyznzvOVb5
+	 k1WRBPxa5AP6TMvOhLIBQE0wAYqsIB1TAwUWCsIZQPOb/8C5kDYCEkQwl7eSBwJpVB
+	 V0R+yzjvII2EPAHCd/jcC/pzSy+kQz9ae9BAW2gcVQS8VNlQ1Z1LZgFlyz4ANRO+bl
+	 Chp+q72cHNYXhqAUTri4nvSmRZ6W4O7OTzIqJMYY6UZVo2i69mA/7kKDXUp+D6KVgn
+	 nk2t7FfayJglIZmegVOQGkMRHWjAkz+ZqBZUqfQA9IaCov80+n7FsgMk4+ZBMId7s6
+	 CroHyFYWgHDjw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	bpf@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Barnab=C3=A1s=20P=C5=91cze?= <pobrn@protonmail.com>,
+	=?UTF-8?q?Beno=C3=AEt=20Sevens?= <bsevens@google.com>,
+	=?UTF-8?q?Filipe=20La=C3=ADns?= <lains@riseup.net>,
+	"He, Bo" <bo.he@intel.com>,
+	"K. Y. Srinivasan" <kys@microsoft.com>,
+	"Zhang, Jun" <jun.zhang@intel.com>,
+	Andreas Gal <gal@cs.uni-magdeburg.de>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Bastien Nocera <hadess@hadess.net>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Charles Wang <charles.goodix@gmail.com>,
+	Dexuan Cui <decui@microsoft.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Jiangshan Yi <yijiangshan@kylinos.cn>,
+	Jiri Kosina <jikos@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	linux-hyperv@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	Lopez Casado <nlopezcasad@logitech.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	message to <vojtech@ucw.cz>,
+	Michael Bommarito <michael.bommarito@gmail.com>,
+	Michael Haboustak <mike-@cinci.rr.com>,
+	Pan Chuang <panchuang@vivo.com>,
+	Rishi Gupta <gupt21@gmail.com>,
+	Roderick Colenbrander <roderick.colenbrander@sony.com>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	Stefan Achatz <erazor_de@users.sourceforge.net>,
+	Vojtech Pavlik <vojtech@suse.cz>,
+	Wei Liu <wei.liu@kernel.org>,
+	Zhang Lixu <lixu.zhang@intel.com>
+Subject: [PATCH v3 0/9] HID: Fix locking, lifetime, and packet validation bugs
+Date: Sun, 13 Dec 2026 17:08:08 +0000
+Message-ID: <20261213170910.3500930-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,117 +91,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-mm-hugetlb-subpool-pending-v3-2-a44500af0852@gmail.com>
-References: <20261214-mm-hugetlb-subpool-pending-v3-0-a44500af0852@gmail.com>
-In-Reply-To: <20261214-mm-hugetlb-subpool-pending-v3-0-a44500af0852@gmail.com>
-To: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Usama Arif <usama.arif@linux.dev>, 
- Karl Mehltretter <kmehltretter@gmail.com>, 
- Ackerley Tng <ackerleytng@google.com>, Zhao Li <enderaoelyther@gmail.com>, 
- Jinmeng Zhou <zhoujinmeng@bytedance.com>, 
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
- Wupeng Ma <mawupeng1@huawei.com>, Lance Yang <lance.yang@linux.dev>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- Sashiko <sashiko-bot@kernel.org>, sashiko-reviews@lists.linux.dev
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-A failed hugetlb fault without a reservation permanently consumes part
-of the mount's size= limit. Repeated failures make the filesystem look
-full: statfs() reports fewer free blocks and later faults get SIGBUS
-even though no huge pages are in use. The subpool is never freed on
-unmount, so with min_size= its minimum reservations also stay in
-HugePages_Rsvd.
+These issues were reported by Sashiko.
 
-When the VMA has no reservation for the page, __alloc_hugetlb_folio()
-charges the subpool with hugepage_subpool_get_pages(spool, 1). If no
-subpool reservation was available (gbl_chg > 0) and the allocation
-fails, out_subpool_put leaves the charge in place, because it only
-handles gbl_chg == 0. The charge sits in pending_hpages on mounts with
-both size= and min_size=, and in used_hpages on size=-only mounts.
+This series addresses nine Critical and High severity reports across HID
+core and HID drivers, rebased onto linux-next.  The fixes cover
+driver_input_lock protection in hid_check_keys_pressed() and
+HID_KEYS_PRESSED cleanup in usbhid, rxbuf/raw_event synchronisation in
+mcp2221 and logitech-hidpp, synchronous read teardown in hid-sensor-hub,
+USB device resolution in roccat-pyra, VMBus packet bounds validation in
+hid-hyperv, SPI package size validation in hid-goodix-spi, raw report
+descriptor locking in hid-debug, and DualSense output worker teardown in
+hid-playstation.
 
-Move the rollback of failed global reservations in
-hugetlb_reserve_pages() into hugepage_subpool_unuse_pages() and use it
-for this case too. The charge did not consume rsv_hpages, so no global
-reservation has to be returned. Zhao Li posted a fix for size=-only
-mounts [1]. The min_size= case, which Karl reported [2], is fixed here
-as well.
+v2 => v3:
+ - Rebase onto latest linux-next
+ - Drop hid-wacom mode-change patch (requires deeper locking rework to
+   avoid racing hidraw_disconnect() without driver_input_lock)
+ - hid-core (patch 1): return -EBUSY on down_trylock() contention, leave
+   HID_KEYS_PRESSED unchanged on -EBUSY in hid_irq_in(), and clear
+   HID_KEYS_PRESSED on usbhid_close() / usbhid_stop()
+ - hid-hyperv (patch 6): log rate-limited errors (pr_err_ratelimited())
+   when packet or report bounds checks fail per Michael Kelley (smoke
+   tested on Hyper-V); drop Hamza Mahfooz's v1 Reviewed-by following the
+   code change
 
-Fixes: a833a693a490 ("mm: hugetlb: fix incorrect fallback for subpool")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/linux-mm/sashiko-outbox-266563@kernel.org/
-Link: https://lore.kernel.org/20260428113037.88766-2-enderaoelyther@gmail.com [1]
-Link: https://lore.kernel.org/20260923065714.20781-1-kmehltretter@gmail.com [2]
-Signed-off-by: Aveline Noir <jm5905938@gmail.com>
----
- mm/hugetlb.c | 36 +++++++++++++++++++++++++-----------
- 1 file changed, 25 insertions(+), 11 deletions(-)
+v1 => v2:
+ - Rebase onto latest linux-next and fold v1 review tags
 
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 2e43cd09be2c..615640c2b7d0 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -296,6 +296,26 @@ static long hugepage_subpool_commit_pages(struct hugepage_subpool *spool,
- 	return excess;
- }
- 
-+/*
-+ * Drop a charge that never obtained global backing. It did not consume
-+ * rsv_hpages, so there is no global reservation to return.
-+ */
-+static void hugepage_subpool_unuse_pages(struct hugepage_subpool *spool,
-+					 long delta)
-+{
-+	unsigned long flags;
-+
-+	if (!spool || !delta)
-+		return;
-+
-+	spin_lock_irqsave(&spool->lock, flags);
-+	if (subpool_tracks_pending(spool))
-+		spool->pending_hpages -= delta;
-+	else if (spool->max_hpages != -1)
-+		spool->used_hpages -= delta;
-+	unlock_or_release_subpool(spool, flags);
-+}
-+
- /*
-  * Subpool accounting for freeing and unreserving pages.
-  * Return the number of global page reservations that must be dropped.
-@@ -3384,6 +3404,9 @@ static struct folio *__alloc_hugetlb_folio(struct vm_area_struct *vma,
- 	if (map_chg && !gbl_chg) {
- 		gbl_reserve = hugepage_subpool_put_pages(spool, 1);
- 		hugetlb_acct_memory(h, -gbl_reserve);
-+	} else if (map_chg) {
-+		/* No subpool reservation was used, drop the charge. */
-+		hugepage_subpool_unuse_pages(spool, gbl_chg);
- 	}
- 
- out_end_reservation:
-@@ -7210,17 +7233,8 @@ long hugetlb_reserve_pages(struct inode *inode,
- 
- out_put_pages:
- 	spool_resv = chg - gbl_reserve;
--	/* Restore used_hpages for pages that failed global reservation */
--	if (gbl_reserve && spool) {
--		unsigned long flags;
--
--		spin_lock_irqsave(&spool->lock, flags);
--		if (subpool_tracks_pending(spool))
--			spool->pending_hpages -= gbl_reserve;
--		else if (spool->max_hpages != -1)
--			spool->used_hpages -= gbl_reserve;
--		unlock_or_release_subpool(spool, flags);
--	}
-+	/* Drop the subpool charge for pages that failed global reservation */
-+	hugepage_subpool_unuse_pages(spool, gbl_reserve);
- 	if (spool_resv) {
- 		/* put sub pool's reservation back, chg - gbl_reserve */
- 		gbl_resv = hugepage_subpool_put_pages(spool, spool_resv);
+Cc: "Barnabás Pőcze" <pobrn@protonmail.com>
+Cc: "Benoît Sevens" <bsevens@google.com>
+Cc: "Filipe Laíns" <lains@riseup.net>
+Cc: "He, Bo" <bo.he@intel.com>
+Cc: "K. Y. Srinivasan" <kys@microsoft.com>
+Cc: "Zhang, Jun" <jun.zhang@intel.com>
+Cc: Andreas Gal <gal@cs.uni-magdeburg.de>
+Cc: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Bastien Nocera <hadess@hadess.net>
+Cc: Benjamin Tissoires <bentiss@kernel.org>
+Cc: bpf@vger.kernel.org
+Cc: Charles Wang <charles.goodix@gmail.com>
+Cc: Dexuan Cui <decui@microsoft.com>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Haiyang Zhang <haiyangz@microsoft.com>
+Cc: Jiangshan Yi <yijiangshan@kylinos.cn>
+Cc: Jiri Kosina <jikos@kernel.org>
+Cc: Jonathan Cameron <jic23@kernel.org>
+Cc: linux-hyperv@vger.kernel.org
+Cc: linux-i2c@vger.kernel.org
+Cc: linux-iio@vger.kernel.org
+Cc: linux-input@vger.kernel.org
+Cc: linux-usb@vger.kernel.org
+Cc: Lopez Casado <nlopezcasad@logitech.com>
+Cc: Marcel Holtmann <marcel@holtmann.org>
+Cc: message to <vojtech@ucw.cz>
+Cc: Michael Bommarito <michael.bommarito@gmail.com>
+Cc: Michael Haboustak <mike-@cinci.rr.com>
+Cc: Pan Chuang <panchuang@vivo.com>
+Cc: Rishi Gupta <gupt21@gmail.com>
+Cc: Roderick Colenbrander <roderick.colenbrander@sony.com>
+Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Cc: Stefan Achatz <erazor_de@users.sourceforge.net>
+Cc: Vojtech Pavlik <vojtech@suse.cz>
+Cc: Wei Liu <wei.liu@kernel.org>
+Cc: Zhang Lixu <lixu.zhang@intel.com>
+
+Lee Jones (9):
+  HID: core: Protect hid->inputs traversal in hid_check_keys_pressed()
+  HID: mcp2221: Synchronise rxbuf access against raw_event callback
+  HID: logitech-hidpp: Synchronise send_receive_buf against raw events
+  HID: sensor-hub: Serialise synchronous read teardown under data->lock
+  HID: roccat: pyra: Resolve USB device from parent in actual_profile
+  HID: hyperv: Validate VMBus packet and payload bounds on receive
+  HID: hid-goodix-spi: Validate package sizes in goodix_hid_irq()
+  HID: debug: Hold driver_input_lock while dumping raw report descriptor
+  HID: playstation: Cancel DualSense output worker on create failure
+
+ drivers/hid/hid-core.c           | 16 ++++++---
+ drivers/hid/hid-debug.c          | 12 ++++---
+ drivers/hid/hid-goodix-spi.c     | 34 +++++++++++++------
+ drivers/hid/hid-hyperv.c         | 21 ++++++++++++
+ drivers/hid/hid-logitech-hidpp.c | 58 +++++++++++++++++++++-----------
+ drivers/hid/hid-mcp2221.c        | 47 ++++++++++++++------------
+ drivers/hid/hid-playstation.c    |  1 +
+ drivers/hid/hid-roccat-pyra.c    |  9 +++--
+ drivers/hid/hid-sensor-hub.c     | 29 ++++++++++++----
+ drivers/hid/usbhid/hid-core.c    |  7 ++--
+ 10 files changed, 162 insertions(+), 72 deletions(-)
 
 -- 
-2.56.1
+2.56.1.987.g2ec0ab4260-goog
 
