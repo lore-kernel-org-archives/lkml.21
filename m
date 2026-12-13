@@ -1,110 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797200901;
-	b=FjEOXRM/rqLVfGJji11CD56uLMtxRa3WMdbHbGzcqfqwRtiZvT02JDgcIVAg0wv8C6dm
-	 kVvDfrgI58YY8KpvJ3VAa3L1b/5QZkbiPKlNevLo4fmEk7YlJPF1XleqNwCJdkUzLxZ4Q
-	 Px64belF5PRi9fnfkewJCumlabT4/VbxEnF+7BcQ+8gU68OmlJkEZnehtwY2eCOpfFdtN
-	 R8ItzVfjRSFLv0UkV2DEu+7Q80NNkVsglS9JlNL0Na7i/a2Nqu2M8o9UCYZFiW3SPLRGw
-	 H0IhbLMcqEvRS8Hzj69q6QLzykrZQprRoPjSjQ/1E0mXL24qqmaFz+a4ToSkacodjVQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797200901;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:Content-Language:To:Cc:
-	 References:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=;
-	b=hFTyEW+b7w8/1XzWgywwWU62kj/SztrHn5s26kjm5sFUOaIebJkySipfc2jGQ8YqWvqr
-	 0nZWpteKG3PnQhJkIToUtYNlhX8zl96hMZCgCQCO5RQC+bQqqgVHQ86vHOEHacjR351qU
-	 LrumBHvvPT6mnWns3tSu2q+3CdvdmZvJUPiNOsGxGSzq3QtonOfMjYPsoGatI3BQOOJyM
-	 npZ0rD3sCN9Mg+sDdvWtpcEhdY0Mqom+qDtBdShSa662cq/qqsFr/2UIhpXRmfMjuI2HN
-	 gCe0Y0/17X0Bp+4+vwv3/8OyINyaOtUC2Vlbv9xStJmNFi+UR7AmbJsY3j2syQZeAVw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AyailCx8;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kX3AhNMW;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797200954;
+	b=WH8dCni2bd+U/Ns/CvtZdn34yVL4NNUjIxfqQOPas3Ai+3xekgKSeyVSzzdUdC729Ldi
+	 mHCMbP4SXyWBjdz+6HOKz5TIY267EUcL37b6XS3F+Avw+nf8ADfl0cgfUUxwgB5lW0efo
+	 scV1QELPxNAAOf9gD38Wtjbnbw0b/fxjsyb+5F5irNJ+KQp7cr8M+B1joLNqCP5BPF77J
+	 5u5ddXMUmMXJ6JwPU4be/CC5oVnuNSFy+s/aWE+vQ0gODlekZIrfZkT8i0lqKGwpnrc2N
+	 vZMUBm1ew8d9TD8b7p7HL1tWulithzpgExO1SxJ1AbVA/4xODvF+kh0fPKqlwZqJh+w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797200954;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=4uRiOugD06gW5p1CUwJCDY9XYI0FGjRooHgVugr3Jtk=;
+	b=2X0bGLYsOjyVVkhjwBUgddLdMG9l1KPIz8yCfXaP/9zcGjznc9rO3xVGsb0Sg3x9sOw+
+	 UjXNR37oDhjjPUB05QLMB1wT5R2v+VHMrQIG2Q0hbTP25D8TbyZnWrIHpqdm+4MCe3121
+	 k1tsaw9taKQ5BtMrAfqNe4XAijDn1cD7FxzeoA/xCN5MqzgnLxOMOKA8BGCGnqfA4t+zS
+	 cOhNEZdCNAeoH5+urzeN56deIjX9sPYYgHcarn9WbznEPwU4gDRGd6YJJN5WHP8eLHtWe
+	 qHwAaIBU9ib5ghj+hCYomPK1YgJn87VA8sBZ3q20kPN+edhcEcjv1pz3Fgow7StDE8A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LKefsMAK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53764606A32F
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:28:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53764606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94AF9606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:29:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94AF9606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AyailCx8;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kX3AhNMW
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BDFnJoF1650791
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:28:20 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=; b=AyailCx8kpsvlMlb
-	TkAIFO50emn2JETPKzhvEqngFllWua8SvK82fkgVI8j+GrYNg0Toc5fHFuugEH6V
-	WbvFo44bcqA2/fNKC0SNBalWZxJL8LN4pj5Sr4Owf4oCoqNa8E5r5jh2mBzhIvKB
-	w7vhfZSFCLBb7j+DedeFT0yNn+4WmSDMTBix4XgLvLvo9KpR0xt3KY/kKNupF/C4
-	MMfXMR3ZpHbPCqevu5cgH0lI9XBBECcZBECEciyLO2URUZUabpqzwZOKykI71okm
-	dyK3OyDa5np95nDtjIRvZ2BACebukCg7KBgIr5h/MDv6C+1eM9PVtS1lHf7RIkRU
-	PuKyAA==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyk63kmw-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:28:20 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55daa76673aso78481281cf.3
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:28:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LKefsMAK
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c55725f83eeso381703166b.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 14:29:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797200952; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mlC/oAf/66xsObOsDKDc9bztE0ID8fynWEJ7jRPpQ9GsMHbHA/6SRFzNBkLggE47xU
+         TQLrNaJPYdAus3yfPi2BR/NLYxAuoOEf/HsQhF+L9vjMxtM1VHxInAgnpM4UaPFsL4t1
+         yBYR4bEmHM2WvJhOx43wfiNduWSzb0bt0mGb9hC6LfxhvnHV6IiabhXgIUWoq9zfO+a9
+         G7n+8I6fg9ooDrMUem3c5ifQy0yphZ9QNDpRklV9h6hkjHVGHGYGN+6iguedCTAiGw9h
+         S8GvVUHXUZpGfKUbfh6/OIpaP7VRqTWG8A4kyxTJbcj8WTsFaKWOPcs/v+klZJdmhgTY
+         p3jw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=4uRiOugD06gW5p1CUwJCDY9XYI0FGjRooHgVugr3Jtk=;
+        fh=BZPt/mZ98gc3g44C8rk8Pb/TS86HIvNtzB0XNrOpV0s=;
+        b=tDLUIIxH3lBrSXq7ZZIIsZnLEaRbPoHFbzeBn9nboyBx6W6uZEodJ75f4Wi6EMt0cO
+         OIhyuMXafO8+0bpSynUmmYTW++ODHkNk+77QiABaWnZS2aVwQPpYmdkhoc3lyO7qd11e
+         NUWm9RTx1zHunbQ64X0XHWOdxM6EeftxQxCr8P0bfzXHBRbHRQQg2cVsxxH8P+jh6ob+
+         w3JmVvBsEKD4jvg7aRT7a52yN1K/BImbngneTH/FQJJPs8uMMFOZpOewleacDOk8QR/j
+         FfYSJNnhA/B6KyZB/hIk4Dsin2AcidLUZR0iZTg7Y39y8YBkjk+7spWpNaDqAVo1QIau
+         D6xw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797200898; x=1797805698; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=;
-        b=kX3AhNMWUOQgFBkKQ5Sni+0AlkMxj0rM7uwQgTpgVflp/LHXLKtpRaZfqeOWe/sGgp
-         g/u6ScOgpBqfwB670Pp1ko964Vm54/1rfr5Bu6FOUYKDef+iqMUdfftzDDWK9+BAm0vM
-         IMF91ATtiXVTsYdDBzObeIbcc+mRkNOwT8a/PHAZq8XrOh3zOn2PV7q8w1i7ye+Ay9l/
-         oD03FPobUPbNptevr99M4Oo0XAJgEYTKIyVmQtfJoxpLWDpYxSSanxOhYJuwVpshVh07
-         3SW02OYBr2aDXp2QTDuHQ0LR+p/miiuYxFGeEOhPW/m6/ZA6dEMUdj7JZ4GPmkk4Dut0
-         Rf0g==
+        d=gmail.com; s=20260707; t=1797200952; x=1797805752; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4uRiOugD06gW5p1CUwJCDY9XYI0FGjRooHgVugr3Jtk=;
+        b=LKefsMAK4rEiuK6tcrTqWCmorozrUWt+/Sp9eCqHmqQEI7F+DW770RKG7k0TXUU8Da
+         L0DoxbttPQiinQLbIvuNJ7toBQTTWgplAK7xmP8lfZY4+3KnDRke7GsIpc6MHu07WR1F
+         x6fhl2teXT+X4eO6ULU16W4A/i27Sokcn+QKgvJ3YNvzB0RXiN3ZYUr3/FmSKNkNtLAr
+         /iopPQ+lyBkjIvg6V2cCu8LMdDQ6BdL1DTMsFVBRTkxyPPZYkGKReXtV5vqPhsCOFtpW
+         SLreik+1PO/7NeNly7ol2N5/azKwjXVy8hIcY6gxiyR9a+/e9SfNgWyrDtZV8Q4UvHul
+         jHtA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797200898; x=1797805698;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=;
-        b=2HjhbvVKPrh0rGUfn/cXwqJy4i1ZChnhGSEVaBPEnjo1SeC284DE2JLh9Ba/OC+b/Z
-         7CQ6dv0L2qeI9ML64drrihCF5HBIXPLbLOcp3xuFRKDs7yW+6yN6hcafQgjJfaiA3zOH
-         By8dWilZg1u4/bmDrN3U20w/3ihr7nbtkIm3TxT3hXPN70nTWT7i3hzR2U09yBMc9nrl
-         dB3PbOWMpZAb4x/XIbhv8A+03oD6VdJ6xgksliedKp0PXYb2eZDO5AnwnVa0wd+nK84I
-         8n2xGsYN5oC5IQTtKojMUv2wlhj4gQtMgJ3almC8HKcY5N/V2fyqL2+joyr40WeUq9op
-         zsQA==
-X-Forwarded-Encrypted: i=1; AL+hErGI1Ouu49VAmtuWvhQg8naD9eHvZ2uVk37H7rZbaKcNIJsAhCnNIShprQ9T/5q9hDwUqOUb1Dgm8sL1UEk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/GABhn3mJIUgUzE9ifMHIuYVNtHejABj7wtPIuk03K9GIYbwZl
-	Zor12KFnf432/WVWQxdXgtrBB234IhNo6haokqBYtaCW01LnUAT49+8adUwY2MWl4Abx1YfM0NF
-	/7btciKmqpH/2RwTrYBHLGSwxisFMmNF5akBmjyXyJE58Y7G5TFKXjJn28tSEDGYkjqg=
-X-Gm-Gg: AZFdTZdZC9JB2lVv0bzrMeat7b379h1PoO1dzqFlciB2ZVhPckYtZvMrml1sYFD93wN
-	BPKAh4CDe0ujQ60WJZ9CbPhOwoMB6TG6TAHbJQY7TbPs+4cKZ+hyPs4eiaDPC2CPkwqhCXdkeN+
-	lMi8K433jdajJxvomZdNcesp61NYuJawH5X0GFDNByidz+emMMBvEPLG1oxwbCzH8LTbG97S4v1
-	nRN7k4O1+MwBF0ymDgf8Fp2uCyxopwNg9S6shq40TfgI/QHCD6BHMaEn92B5EI8YN8iU5YWwaI+
-	sdkyfDBRg8UQFcEuZfz6NYdL6uLdQaBpObqU4N3Up3UzX3LhK41HruZ6Q+96Eqy+oPwVBECx7cj
-	MmcR1dfCxFVYCZH9uhf4DAsCYtd80LXI1oBcvHv9JDHZ63NjlEwokG7EZfsbkA9cZVA3R0/bdIp
-	MKckzCe48bYYdzeuU+Fw==
-X-Received: by 2002:a05:622a:1646:b0:560:247e:af62 with SMTP id d75a77b69052e-560247eb3fbmr7250811cf.74.1797200898446;
-        Sun, 13 Dec 2026 14:28:18 -0800 (PST)
-X-Received: by 2002:a05:622a:1646:b0:560:247e:af62 with SMTP id d75a77b69052e-560247eb3fbmr7250241cf.74.1797200897977;
-        Sun, 13 Dec 2026 14:28:17 -0800 (PST)
-Received: from [192.168.69.207] (pmd666.hd.free.fr. [82.67.153.177])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261266sm6341703f8f.46.2026.12.13.14.28.14
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 14:28:16 -0800 (PST)
-Message-ID: <94e10187-70b9-4aad-8732-80e3e6458a61@oss.qualcomm.com>
-Date: Sun, 13 Dec 2026 23:28:13 +0100
+        d=1e100.net; s=20260707; t=1797200952; x=1797805752;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4uRiOugD06gW5p1CUwJCDY9XYI0FGjRooHgVugr3Jtk=;
+        b=SKz24OvVA7weCVmcQhM6LoYB8JalfMwtkcHFVYrZFsk9XsxijW2XtqpDcq7QFlewrF
+         21YZqPIFFW7JWgv19giD5rlY6nqit0R7+yd0dEAGl9H8tddtvzSu81kiGtds7EghDBIl
+         BMa6ST1025Cj/tzvSlxYFVIKUStjLJd218gBc9SeXDKp6NTEgh9Mfwt0XPX8FxHc3/Ee
+         CLgRzPq20djzuA7OvWoonMZtc9VquWZxzcYt37Q64aZ0DAVyoc4WASc3S/QCN7Ss2e42
+         fTo9XqupKztzWNNK7Ivo4ALZG6bzhW50b/oSgt0hto2a2WJvzwZ0mN/e0zjd/AS9UfPn
+         65Mw==
+X-Forwarded-Encrypted: i=1; AL+hErFJh+aQhIY5F/qBcYx/2IZCnWRu2xkjxiadu5U2KITB1Cfh715M/MmcIxiVOOXGKLnvI82iCx8gp0cUWM4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8X68xtIf8ehSnCVxvFV6/sBcUbTtmFli1fXQlNSnH/zQeCL3/q
+	dgyyAuOsb8SOtnBNKMiZh2DZcWhPPpYNdWGiXMT7wnfReHOY5zc4VJ9QANyxAkoRgscyp/fyPNK
+	nXtRDX3GMZlWGbGFBkeJhN1/sZIfqYcg=
+X-Gm-Gg: AZFdTZePyW4HO+wDwolMC2VxwrMqYNEUHHV2nLUcmYbWWP+E1LKoGOAS1SaYFePwwCr
+	0Vzi4hRHV93adWafQrjPNWQc9wScV0ns9U1Psrgy02qr5MKt+Nk/K1c+tz5tbXuT9MFm5zfjFcx
+	A1tP2g1c3AamHNelMCfXbmkWJQx1ZlMakcTEdhWQNWnE5q93SN7X46kBbpczG5mLkw+J4Lvb9To
+	mbhi0yUsWmYIcc9DyJvzAPLV4UGTftI7cz+h0HB46VVpdxJNwsFoGk2EwDiaOXeprj/N9b7P1rx
+	ZfX7VoEoB/sCT9un2nCXRlehISitf0pyrH4gtpdKgGL229kyhM9jAjmJNkCLYwnm5e4BYxvBluJ
+	oZ236RPrRDJcjWp9S2r7WU5VRFFmv99MNXiezcuh68+qQBMsU/kAT7eqj9Ej8ZNN+h2gFwvDdPk
+	i+H/A5YnZ1NxqtEz+7acamLj7nvalgskOqj7B6fKCt8TI=
+X-Received: by 2002:a17:907:c387:b0:c3f:153a:865f with SMTP id
+ a640c23a62f3a-c55ede12edemr278877766b.40.1797200951510; Sun, 13 Dec 2026
+ 14:29:11 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,119 +105,377 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/8] serial: core: add atomic framed transmit execution
-Content-Language: en-US
-To: James Hilliard <james.hilliard1@gmail.com>, Arnd Bergmann
- <arnd@arndb.de>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Jiri Slaby <jirislaby@kernel.org>,
-        =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-        Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-        Richard Henderson <richard.henderson@linaro.org>,
-        Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
-        Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-        "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-        Helge Deller <deller@gmx.de>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>,
-        Yoshinori Sato <ysato@users.sourceforge.jp>,
-        Rich Felker <dalias@libc.org>,
-        John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-        "David S. Miller" <davem@davemloft.net>,
-        Andreas Larsson <andreas@gaisler.com>, Chris Zankel <chris@zankel.net>,
-        Max Filippov <jcmvbkbc@gmail.com>,
-        Alexander Viro <viro@zeniv.linux.org.uk>,
-        Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
-Cc: Jens Axboe <axboe@kernel.dk>, linux-kernel@vger.kernel.org,
-        linux-arch@vger.kernel.org, linux-serial@vger.kernel.org,
-        linux-api@vger.kernel.org, io-uring@vger.kernel.org,
-        linux-alpha@vger.kernel.org, linux-mips@vger.kernel.org,
-        linux-parisc@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-        linux-sh@vger.kernel.org, sparclinux@vger.kernel.org,
-        linux-fsdevel@vger.kernel.org
-References: <20261210-submit-serial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com>
- <20261210-submit-serial-framed-tx-v1-v2-2-60c1edb6974d@gmail.com>
-From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-In-Reply-To: <20261210-submit-serial-framed-tx-v1-v2-2-60c1edb6974d@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDA4OCBTYWx0ZWRfXw9rzInpzwiB4
- hOvC4Mv0A3kreP6wO6iZaa8wbsmjqiwiCNbO8oL4cB7b5W1hrIEVXMIFNTvvvEpT+6CEB3ihFG5
- 094ssbHNK8fc8Gh9haekmgtQPBPvy3kbe3PFh7hXikuTM7hds4MMX4SjPA69VRSwmVlfKs7vPaE
- AynVoF6GPrx/kPxKno8HiJhwsZ5NxbjZjAsOFNgBKOTZfF4K4G3t3D8Xz06LJEjJQr5esRV5eYc
- E8XmgApvR7EshuDgxB1gOYj+YScLHKwjuBoZ6IyuCLrSQC4foj7miNVqhJ0WeZqp4jgwjQ1mIoW
- LJIBrU15kjPPQsiyqq8io5DMAZim4EPmsWZSydnheNIGQL3p9eIGJLiaBE6VHvNJ93bPY9RwAQ3
- Y2A6tdJJ8jKpodZufUsdorv/KAhMy527Qt7xntSVCGlDxFxr68DUmHnWmosVtJXiwkDGURi0lPL
- lRwAkUpN1smgfhftu0Q==
-X-Proofpoint-GUID: ib53vVwUpGVHTtWZiVBWg6mmz-8M0IZo
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDA4OCBTYWx0ZWRfX6djAryxFwp1P
- G5Xjybs/sYiMmNdELnXuKO4GCCc1bznOQXmr9LjDqYJkJsg1HcF/O9ZGSK1ecPSZKrlIoyXDOEo
- n7JKQF4JJscANDJYqy6qITnh99vu6wg=
-X-Proofpoint-ORIG-GUID: ib53vVwUpGVHTtWZiVBWg6mmz-8M0IZo
-X-Authority-Analysis: v=2.4 cv=A+P5rKWG c=1 sm=1 tr=0 ts=6b1f1c04 cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=pGLkceISAAAA:8 a=j-Tuh90M1zDYSXcz0NgA:9 a=QEXdDO2ut3YA:10
- a=a_PwQJl-kcHnX1M80qC6:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 impostorscore=0 adultscore=0 phishscore=0 spamscore=0
- bulkscore=0 lowpriorityscore=0 priorityscore=1501 suspectscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612130088
+References: <20261213-marvel-pal-rendezvous-fix-v1-0-7e27a2c183f5@gmail.com>
+In-Reply-To: <20261213-marvel-pal-rendezvous-fix-v1-0-7e27a2c183f5@gmail.com>
+From: Magnus Lindholm <linmag7@gmail.com>
+Date: Sun, 13 Dec 2026 23:29:00 +0100
+X-Gm-Features: Aa3M54p-cD62k0O82XrrkFEjkWGcGIu8rf1sFob_xpgIHEehuO6p_9jMB27x550
+Message-ID: <CA+=Fv5R=Tr0tS5rY=nB1uk=MrR9Y3WBgeTmd17jUANi609f-Nw@mail.gmail.com>
+Subject: Re: [PATCH 0/2] alpha: marvel: stop the console from parking
+ secondary CPUs
+To: Matt Turner <mattst88@gmail.com>
+Cc: Richard Henderson <richard.henderson@linaro.org>, linux-alpha@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi James,
+Hi Matt
 
-On 10/12/26 20:28, James Hilliard wrote:
-> Ordinary TTY writes do not reserve a UART through physical transmitter
-> completion. They cannot express a group of indivisible frames separated
-> by wire-idle intervals.
-> 
-> Require a writable file for transmission. Copy and validate the bounded
-> descriptor array and payload before taking the TTY writer lock so a
-> user fault cannot hold off ordinary writers. Serialize the hardware
-> operation with ordinary writes, termios changes and port removal.
-> 
-> Drain earlier output, reserve TX and let the driver release the line
-> before the first guard. Reserve time using the driver's start reference:
-> when the first byte cannot be timestamped, the minimum interval begins
-> at transmitter-empty. Count a frame only after the transmitter is empty
-> and the requested guard has elapsed. Defer priority characters until
-> the message ends. If the hardware cannot reach a safe boundary, report
-> I/O failure and retain TX ownership until shutdown rather than appending
-> ordinary output to an incomplete frame.
-> 
-> Provide driver hooks to commit a complete frame and to bracket RS-485
-> direction changes. Export the TTY write serialization helpers for
-> modular serial core.
-> 
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+On Sun, Dec 13, 2026 at 8:02=E2=80=AFPM Matt Turner <mattst88@gmail.com> wr=
+ote:
+>
+> My AlphaServer ES47 has never been stable under Linux. I bought it in
+> 2010 and did not start using it until 2013. Under load it hangs with no
+> oops, no panic and nothing on the console. I have just found out why,
+> and this series fixes it.
+>
+> The SRM console leaves a CPU rendezvous flag set at physical address
+> 0x140 when it boots the OS. While the flag is set, the UNIX PALcode
+> parks every secondary CPU, at an arbitrary instruction, from its own
+> 128th interval-timer tick until the primary's. On my ES47 that is about
+> 1 ms out of every 129 ms. If the primary CPU is spinning with interrupts
+> disabled on something the parked CPU holds, the primary never takes the
+> tick that would release the secondary, and both CPUs are stuck for good.
+>
+> Patch 1 clears the flag early in boot, before the interval timer starts,
+> when no CPU can be parked yet. Patch 2 keeps the one other thing the
+> PALcode does only while the flag is set, a periodic read of POx_SCRATCH
+> on each IO7. Nothing I found says why the PALcode does those reads, so
+> patch 2 repeats them from a timer, with a parameter to turn them off.
+> Patch 1 stands without patch 2, and if you would rather not carry a
+> timer for an unexplained workaround, I will drop it.
+>
+> The history below is long. The result is under "Testing".
+>
+> How the hang looked
+> -------------------
+>
+> The machine freezes silently. Serial console and netconsole go quiet and
+> no kernel detector fires: no RCU stall, no softlockup, no hung-task
+> report, even with all of them enabled. Alpha's sched_clock is
+> jiffies-based, so a time-based detector cannot fire once the timer stops
+> ticking.
+>
+> The management console (CMM) eventually notices, and prints for each CPU
+>
+>   ~CMM-E-(srom_poll) DUO 0, cab 0, drw 0, EV7 <n> in hp: 0 sp: 0 needs to=
+ be reset
+>
+> The order in which the CPUs are reported differed from hang to hang, but
+> EV7 1 came first more often than not. The first message could take up to
+> a few minutes to appear after the machine actually stopped, and there
+> was sometimes another few minutes between the messages for the two CPUs.
+> The CMM's HALT, which it pulses before giving up, does nothing to a hung
+> CPU. No machine check logout frame is written for this class of hang.
+>
+> The most reliable trigger I found over the years was the git test suite.
+> It could take anywhere from minutes to several hours.
+>
+> I replaced a lot of hardware looking for a fault: the CPUs, the DUO
+> board, all the RAM, the VRMs and finally the management board. I ran on
+> each power supply alone. None of it changed anything. A second ES47
+> owner reproduced the hang with Linux 7.0, and Linux v2.6.32 from 2009
+> wedges the same way, so it is not one bad machine and not a recent
+> kernel regression.
+>
+> What is going on
+> ----------------
+>
+> All offsets below are in the UNIX PALcode V2.08-19 shipped with SRM
+> V7.3-11, which is the PALcode Linux runs on.
+>
+> The interval timer interrupt is handled in PALcode before Linux sees it.
+> The handler acknowledges the interrupt, increments a per-CPU tick
+> counter, and every 128th tick falls through to a rendezvous check. The
+> check reads the doubleword at physical 0x140. If it is zero the handler
+> returns normally. If it is not, the CPU whose ID matches the doubleword
+> at 0x100 (the primary) sends RBOX_INT<23> to every other CPU named in
+> the console's CPU mask, using RBOX_IREQ. Every other CPU acknowledges
+> its own RBOX_INT<23> and then spins in PALcode, polling RBOX_INT for
+> <22> (HALT) or <23> to be set again. That loop has no timeout and stores
+> nothing, and the CPU is already in PALcode, so it takes no interrupts.
+> The CMM's HALT does not set <22>, which is why it is ignored.
+>
+> The flag is written by the console's show_version(), at power-on
+> initialization, as
+>
+>   !!(vg_controllers || mc_controllers || datafire_found)
+>
+> that is, it is set when the console found a graphics controller, a
+> Memory Channel adapter or a Digi DataFire SYNC 2000 card. There is no
+> test of the OS type, and a machine with none of those devices never has
+> the flag set. My ES47 has a Radeon 7500 on AGP, which the console's
+> probe table counts as a graphics controller. The console only computes
+> the flag at power-on: once it has been cleared, halting to SRM and
+> booting again starts both CPUs with it still clear.
+>
+> The deadlock then needs two things within the 1 ms between CPU1's 128th
+> tick and CPU0's:
+>
+>   1. CPU1 takes its 128th tick and parks while it holds tasklist_lock
+>      for reading, which wait4() does while it walks its children.
+>   2. CPU0 enters write_lock_irq(&tasklist_lock) from release_task(),
+>      exit_notify() or copy_process(), and spins at IPL 7 for that
+>      reader.
+>
+> CPU0 now takes no interrupts, so its 128th tick never comes, so it never
+> sends <23>, so CPU1 never leaves PALcode and never drops the read lock.
+> Nothing machine checks, and the CMM's liveness poll times out.
+>
+> Anything that reaps children with wait4() on both CPUs at once gets
+> there, and git's test suite does that constantly. Threads, context
+> switches, page faults, waitn() and pgid() loops, and pure lock or wakeup
+> traffic do not. A single CPU in the OS never wedges, because the only
+> CPU is the primary and never parks. Time to hang ranged from about a
+> second to hours because each reap is a chance event. The spinning CPU is
+> Linux's, so backtraces always pointed at tasklist_lock, but the CPU
+> holding it was not running Linux code.
+>
+> Debugging history
+> -----------------
+>
+> Dates are 2026 unless noted. Most of this turned out to be wrong, and
+> the wrong parts are still visible in my local branches.
+>
+> 2010 to May: the machine deadlocked "after random amounts of time"
+> whenever it was loaded. The earliest CMM messages I have logged are from
+> August and September 2025. From February I reverse engineered the CMM
+> and SM protocol, which produced the tooling I used for everything below.
+>
+> May and June, IPI theory. I suspected a lost edge-triggered IPI leaving
+> two CPUs stuck in csd_lock_wait(). I wrote patches to serialize
+> synchronous IPIs, to poll for pending IPI bits in do_entInt(), and to
+> defer the boot CPU's IRQ disable in common_shutdown_1(). Some of what I
+> found on the way was real and went upstream (the Marvel IO7
+> irq_set_status_flags and lock-ordering fixes, the RTC access through
+> work_on_cpu(), lockdep support for Alpha), but none of it fixed the
+> hang. In August I added a probe that sampled RBOX_INT<19> whenever a
+> software IPI was pending: zero lost IPIs in 1.07 million. EV7 IPIs are
+> level-held. The IPI theory was dead.
+>
+> June, the CMM. Reverse engineering the CMM firmware showed the "needs to
+> be reset" message comes from a HALT watchdog (srom_poll) polling a
+> hardware status bit for each CPU, and that this path writes no logout
+> frame. That is why every capture I tried found nothing: for this hang
+> there is nothing to find in the error logs. I found the MBM setting that
+> keeps a wedged partition parked instead of resetting it, which every
+> later live capture depended on.
+>
+> June, "maxcpus=3D1 reproduces it". A git loop hung after 73 minutes with
+> maxcpus=3D1, which I took to kill the SMP theory. In September the same
+> configuration ran 5 hours clean. I never explained the June result.
+>
+> June to October, WTINT. Runs with CONFIG_ALPHA_WTINT=3Dn and idle=3Dpoll
+> survived, so I concluded that an idle CPU lost its wakeup. I analyzed a
+> race in the WTINT path, built a 75-byte PAL patch for it and flashed it.
+> In August I measured WTINT as a no-op: RPCC kept running at full rate
+> while the CPU was supposedly idle. The analysis had been done on the VMS
+> PALcode at the start of the firmware image, not the UNIX PALcode at
+> 0x10000 that Linux runs. In October I found that in the UNIX PALcode
+> call_pal 0x3e goes to OPCDEC, and Linux patches it to a nop on first
+> use. The WTINT theory was wrong.
+>
+> June to August, hardware. With CPU1 removed from the partition in
+> software I got 6 clean reboots and a 69-hour soak, and declared it a
+> faulty EV7. The hang came back when I assigned it back, with EV7 0
+> flagged first, and then came back on a new board. I armed the on-chip
+> logic analyzers and captured scan dumps of both CPUs from five hangs.
+> There is no bit-to-register map, so all I could say was that 95% of
+> latches were identical from one hang to the next, which I read as a
+> deterministic fault that Linux could not cause. The first half was
+> right. I also ran a power supply A/B (5 runs each, not significant). A
+> scandump of a running CPU crashed the machine.
+>
+> Over 4000 machine check frames drained from the MBM log showed
+> RBOX_N_ERR set in every CPU1 frame and RBOX_S_ERR in every CPU0 frame. I
+> spent a long time on that link, and it led nowhere. Many of those frames
+> were taken while a CPU sat in the console, and the UNIX PALcode handler
+> never decodes those registers anyway.
+>
+> September, the reproducer. A fork/exec storm wedged the machine in
+> minutes. On September 28 I wrote a small program, churn, with a mode per
+> syscall pattern, one pinned copy per CPU. Its clonenosig mode, in which
+> each CPU's parent creates CLONE_VM children without an exit signal and
+> reaps them with wait4(), wedged the machine in 3 to 40 seconds. Reaping
+> children with wait4() on both CPUs wedges; threads, page faults and
+> plain lock traffic survive for minutes. The same test is clean on
+> x86_64. The program is public:
+> https://github.com/alphalinux/alpha-reap-churn
+>
+> September to October, locks. A bounded lock-wait debug option panicked
+> in _raw_write_lock_irq() on tasklist_lock from release_task() on its
+> first try. That was the right place and I read it wrongly, as an LL/SC
+> livelock. I tried ticket spinlocks, generic qrwlock, and a delay on
+> every LL/SC retry loop: spinlocks, rwlocks, cmpxchg, xchg, atomics and
+> bitops. All still wedged, one within a second. On September 29 I
+> believed the June SMP patches fixed clonenosig, with a 300 second and a
+> 3600 second run to show it. They did not: each patch alone wedges, and
+> all four on a clean tree wedge. Separately, the crashes I blamed on the
+> hang while running my tickwatch tool were the tool starving itself with
+> SCHED_FIFO.
+>
+> October and November, wrong PALcode, more ruled out. After finding I had
+> analyzed the VMS PALcode, I redid the static analysis on the UNIX one. I
+> replaced the management board. I tried a kernel with no wh64
+> instructions, SRM 7.2 against 7.3 (the PALcode region is byte-
+> identical), a non-striped memory configuration, and every old kernel
+> that would boot. Another owner's ES45 ran the test for 300 seconds
+> clean.
+>
+> Tru64. I imported a Tru64 5.1B-4 kernel into Ghidra and enumerated every
+> EV7 CSR write it makes. Two differences showed up: it writes RBOX_IMASK,
+> and it sets RBOX_NSVC<20> (DWR) on every CPU. I replayed Tru64's exact
+> per-CPU sequence under Linux. It was stable, and clonenosig still wedged
+> in 5 seconds. A poller of every RBOX error and config register saw no
+> change at all before a freeze. So it was not an EV7 configuration
+> difference either.
+>
+> November 12. A kernel that bounded every lock slow path by cycles and
+> reported straight to the SRM console showed CPU0 spinning on
+> tasklist_lock with exactly one reader. Per-CPU lock trails showed the
+> reader was CPU1, that it had taken the read lock and never released it,
+> and that its event count had frozen. A stack scan of CPU1 from CPU0
+> showed sys_wait4 -> do_wait -> wait_consider_task -> wait_task_zombie,
+> no interrupt frames. A quiet probe, with CPU0 not touching shared memory
+> for two seconds, still did not release it. A sweep that took every
+> relevant cache line exclusive from CPU0 did not release it. So coherence
+> and starvation were out. A snapshot of RBOX_INT on CPU1 at the wedge
+> read 0x8000: the interval timer interrupt pending and never taken.
+>
+> I stopped CPU1's on-chip logic analyzer from CPU0 at the wedge and read
+> its trace: five distinct instruction words, period six. Running a
+> call_pal rduniq loop pinned to CPU1 produced the same five words. A user
+> loop gave 1895 distinct words and a getpid loop 1967. CPU1 was looping
+> inside PALcode.
+>
+> I then listed every backward polling loop that has no stores in the UNIX
+> PALcode. One matched: 0x6aec, right beside the timer handler's 128-tick
+> branch, which led to the flag at 0x140.
+>
+> To prove it I wrote zero to physical 0x140 through /dev/mem on a
+> running machine. A 300 second clonenosig run finished for the first
+> time since I got the machine, 1.9 million processes. I wrote one back
+> on the same boot and it wedged about 30 seconds into the next run.
+>
+> The patch followed. My first version cleared the flag from a late
+> initcall, and it stalled during boot: a secondary parked at the instant
+> of the clear stayed parked, because the primary no longer sends the
+> release. I added a release, sent through RBOX_IREQ three times, 1 ms
+> apart, because a CPU that read the flag just before it was cleared
+> acknowledges <23> before it starts polling. Then I cleared the flag from
+> marvel_init_arch() instead, before the interval timer runs, and the
+> release was no longer needed.
+>
+> What I do not know
+> ------------------
+>
+> Why this is not a problem for every Marvel user under Tru64 or OpenVMS.
+> I do not know whether Tru64 sets, clears or reads the flag. I found no
+> access to physical 0x140 or 0x100 in its kernel image by constant
+> address, and neither PALcode writes 0x140, but a search for constants
+> cannot see an access through a base pointer plus a displacement, so I
+> cannot say that Tru64 never touches it. The VMS PALcode contains the
+> same rendezvous. Whether Tru64 runs with the flag set is therefore an
+> inference, and I have not seen it run.
+>
+> My first guess was how their locks work, and the little I could check
+> does not support it. Their source is closed, so all of this comes from
+> the Tru64 kernel binary. Its simple_lock and read/write lock routines
+> never change the IPL, so a waiter spins at whatever IPL its caller had.
+> Its clock interrupt is at IPL 5 (SPLCLOCK in its headers). exit() takes
+> its process locks at the caller's IPL and raises it only to 4, around
+> the process group work. wait4() raises it not at all. I found no process
+> or process group lock taken by hardclock or its direct callees, but I
+> did not follow indirect calls, so I have not shown that Tru64 cannot hit
+> this. The locks do have timeouts. simple_lock gives up after about 15
+> seconds, and rws_write_lock panics with "rws_write_lock: wait timeout",
+> so a long wait there ends in a panic and not in a silent hang. What I
+> expected for OpenVMS, that taking a spinlock raises the CPU to the
+> lock's IPL, I have not checked at all.
+>
+> Linux is different by design. tasklist_lock can be read from interrupt
+> context, so its readers (wait4(), /proc walks) run with interrupts
+> enabled, and its writers spin in write_lock_irq(), which on Alpha is IPL
+> 7 and masks the clock. Linux's rules allow waiting with interrupts off
+> for another CPU, on the assumption that the other CPU makes progress by
+> itself. The console rendezvous breaks that assumption, because it makes
+> the secondary's progress depend on the primary taking an interrupt. I
+> think that is a fault of the platform code, not of the core locking,
+> which is why the fix is here and not in kernel/fork.c.
+>
+> I also suspect the rendezvous exists to deal with a timing problem in
+> large GS1280 systems, and is not needed on an ES47 with two CPUs. That
+> is a guess. I do not know what the periodic POx_SCRATCH reads that patch
+> 2 repeats are for either, and I could not find a note on them in the
+> console, the PALcode or the Tru64 kernel.
+>
+> The Marvel code in the kernel refers to the "Marvel / EV7 System
+> Programmer's Manual", and I have never found a copy. If anyone has one,
+> I would be grateful for a copy; I doubt HP will mind. On November 16 I
+> asked Jeff Wiedemeier, who wrote the original Marvel support, whether he
+> remembered anything about this. Facebook was the only way I could find
+> to reach him, and I have not heard back.
+>
+> My guess about why nobody found this earlier is that support for Linux
+> on Alpha had ended at the vendors before Marvel support reached the
+> kernel, so very few people ever ran Linux on a Marvel machine, and Tru64
+> and OpenVMS users never saw it. Neither of those is something I can
+> show.
+>
+> While I was chasing this, Magnus and I added a number of Kconfig options
+> to Alpha that I hoped would catch it, LOCKDEP among them. They did not
+> find the bug, but they ruled out a lot of other possibilities.
+>
+> Testing
+> -------
+>
+> On a two-CPU ES47 (SRM V7.3-11, UNIX PALcode V2.08-19), with a cold
+> power-on so that the console set the flag:
+>
+>   - The flag reads 1 at boot, marvel_init_arch() clears it, and both
+>     CPUs come up. No warnings, no machine checks.
+>   - 30 minutes of the wait4() workload on both CPUs, with the reads from
+>     patch 2 enabled (the default), ran clean.
+>   - A cold boot with maxcpus=3D1 comes up with one CPU and clears the
+>     flag.
+>   - Earlier versions of patch 1 cleared the flag from a late initcall
+>     and sent the release by hand. With those, the workload ran clean for
+>     an hour with the reads off, and for 3 hours from both a cold
+>     power-on and a warm boot with the reads on.
+>   - Before the series the same test wedged within 3 to 40 seconds.
+>   - shutdown -h returns to a working SRM prompt, and booting again from
+>     there without a power cycle starts both CPUs with the flag clear.
+>
+> I have not tested a machine without a graphics controller, where the
+> flag is never set and the series should do nothing, or one with CPU1
+> deassigned in the management console.
+>
+> Based on lindholm/for-next at 799016fa1ad9.
+>
+> Signed-off-by: Matt Turner <mattst88@gmail.com>
 > ---
->   drivers/tty/serial/serial_core.c | 629 ++++++++++++++++++++++++++++++++++++++-
+> Matt Turner (2):
+>       alpha: marvel: clear the console CPU rendezvous flag
+>       alpha: marvel: keep the console's periodic IO7 reads
+>
+>  Documentation/admin-guide/kernel-parameters.txt |  9 +++
+>  arch/alpha/kernel/core_marvel.c                 | 95 +++++++++++++++++++=
+++++++
+>  2 files changed, 104 insertions(+)
+> ---
+> base-commit: 799016fa1ad960b24f438bc6716aa5ac204617d2
+> change-id: 20261212-marvel-pal-rendezvous-fix-112feac94c46
+>
+> Best regards,
+> --
+> Matt Turner <mattst88@gmail.com>
+>
 
-Too big to be reviewed (at least by a regular human).
+Very impressive work and thanks for the detailed history in this cover-lett=
+er.
+The cover-letter stands on its own for good reading and some very useful
+insights on the Marvel platform and how it interacts with the Linux kernel.
+Thanks for sharing the details.
 
-Splitting suggestion (also helping bisectablity):
-
-- export the tty writer lock helpers
-- serial tX reservation (most important change)
-- framed TX caps reported
-- framed msg validation
-- transmit framed msg
-- RS-485 support for framed TX
-
->   drivers/tty/tty.h                |   3 -
->   drivers/tty/tty_io.c             |   8 +
->   include/linux/serial_core.h      |  68 +++++
->   include/linux/tty.h              |   3 +
->   5 files changed, 694 insertions(+), 17 deletions(-)
-
+Thanks again,
+Magnus
