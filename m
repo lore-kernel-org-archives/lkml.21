@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150795;
-	b=MbsCXCBe9ChuEQQu7drPwEz9egZposSbEJe3oGdiEnS5seRvYRlMvwpqSkBQUeto4ANk
-	 5MkCyq5oG+pE50iE55454F1gL/2ElpGY+T16XOEOkF87g9ifH3AV8fvmE8Nc6JR0cY1by
-	 UdfciJsSWR3DEuev+lfn01oj1pAvlCE2urMRnB5Mq9O06/a733viwUUTR9rv+Ne6TfMTJ
-	 oiJq25dKogvlxWbsBSpHLZZjiYKkrvzBdyu7f1U6TiXjJdyFrBzl95VlQLIP8p+dXu/fj
-	 8g8ScXCYi1zlpTXomuvvnV5+4wdkyNpUn+NnQfQpzZLN0sjw24qPd65nViMnipznttg==
+	t=1797150802;
+	b=w0+CujO+FNLgTN7QkCxE30osU9LSuaLUUOcDswVl8jgIr84tNN7q0Kf+/tt0Zhez+yty
+	 qydaxKvq9XXQ6sx2LFT9IAHhwRv6Gu13KfNu54u7Wd3EuGpoQj9ISxO3jgRxaZQmeQp1o
+	 MNKq0G0/IQvR0Cj8aDItYCngQcJyYKmGOYlRWiWRMnvXpH5hXXLVa5cEL28zycohedNnF
+	 ETxKj5eUmofuFeGhq8g76esVuUSrI3CqJIZw80JPqPcXteEZSyzttXf/ebauuCoXE0wNV
+	 MmVrhB5xaG2jS/tgWaDCOob3M5gocTWgl/yUYI0kF4wgwEFg3Ca+rUK/qbwP1oKFkmw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150802;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xcWX0F6hesfsDZ4PUs8xHG4G3ZFdy4doFelnYznGWyw=;
-	b=XyESfYGz/2wIakCCEF0/UZIpq4HrRYdtRdGO4H+TANEDnV4m7Xwlsw3rlCbYUbfoQK65
-	 E9col3Y5bRaYX+B19skKy83tShmNVFUupC2AGqBOU3TU13GcTBCUruNzz6G9ueXg2Ea1q
-	 LKChnv7dpqcFQfZ/Ea5HRFPZJQ4vuR55ViY4kjnzEd+5DeDGenpqDtkTZPt7QrKmpfKyK
-	 8NrdSJtxGFfr1LXw9FudJoOJKA6RnCe+3soL1oBq3jnIRHESnNm1L4MqAO3e2w6QpxCVZ
-	 xYJnhJ8I5lzDKEig6Srgm6wqtMvRs1S/hIiidCyKsQPJG6dVfrMNaVBL1D3ThBa51pg==
+	bh=t/yX8co7D90Z4UJDU/dspjj6O4ec+95b2UyGWb6aAS0=;
+	b=OUdtrO63+RZdZ1oiWb2yIVe79cIptdNfT0aI9k4sYOw0gcU6shJ84qBLMV5B8k4IaPIb
+	 g7rWFP+R6QLwh8m/zP/nIr/JD8aeh2StE+BkUV3qF4CebfbtDuZuxCnISrVPLm4q8Zkf9
+	 CUNST92o47pO581O7LmsifUbaDTmQLH+SGp1mwwHhS5oDG8cx8vwt56mmg4nedSO7Od9N
+	 JGDaIOR866O/iy+uMPJ36woIANBv7vgYK3PJVywvZb3GoHDPEo568B6Uwq+fzU3UNGFqY
+	 j9btbV8Vx0eSO1zji0eSSxrH7+BxqA4LrrzEF7ADcOrQpWxtcNqH6gL9602Q46KewDw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hwWHkRu2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B78LHv/O";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86AF660A2604;
-	Sun, 13 Dec 2026 08:33:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74BD260A2619;
+	Sun, 13 Dec 2026 08:33:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hwWHkRu2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B78LHv/O
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150795;
-	b=TLCMMk2epU6US4Qa4kcfgpESoXb+bI9AnNXJKp09Zl4JsXSSiFehKG6dmHy1OSDt8AgT
-	 yhJNLrOGAOyqxoJcOV9NpVZrRIrpG+menApIbLnLj9Fi01xzTnVAwZOXrxEsgXM1HRxxk
-	 66LvkCWZuqXEEcoYToZNGHaA7yvzoy6XhptSu6QQIhVx5yHV0dC92psWIiI6FLDpGbbRG
-	 yDMpxqC5pqFPF6P4cX+sYD4eKpOfteXrzYtHGPEeJbRQPS9LWu94uaSg+XZRIz0qz8282
-	 d9n3Qan23LPeAGS65ErhSsTgEJC8kfhqhwWQAHP4MgXNYLP3p6SrZ+7k8JwIdmWXtmw==
+	t=1797150802;
+	b=R1DbcQku46iWC50tvZ4Acb/wYXNeGapuEiIuHHzqaAjn9k2GFme2XJfeXccUe620BbSn
+	 k8QFRwc+ge4Ejsj3VouCHtbzs8c+m2CExqY+hw91ExmKZj2hm5OISfq6t/NuXNHdIMdn3
+	 o6iwpVrDOJ2m7aF3nnGdluVk7/FvmWPX2+MJ26OiNGgp6JgWa8SZN5vl8LkS2/k2LPuQ9
+	 ONAdqsZU5Ra7Ph3VxUX2vk52xtp5MJ4Z7rE2vJq11BiUkmW7woreeBnZB10yKdCQYQnPo
+	 wtkr1xLKnPc4NlSBYkNkmH2ud/j5540mNnRJ03u+0nxcc4fjt1LrsZnu+6UY7kAsGig==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150795;
+	c=relaxed/relaxed; t=1797150802;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xcWX0F6hesfsDZ4PUs8xHG4G3ZFdy4doFelnYznGWyw=;
-	b=d3FwiKIOreaEga0EtyQhEymIEwQg5dTb1KKyBqzVyvi4lwblDBL1Pu2SSiZuFelIIy4d
-	 x+U7UDhYpwGd2cB0jBWQnyPcFdAnGKSdid0wWDX/8+XRSn0dFQPzDmqT/0ZAvN0kaCfIe
-	 yaE9n9vZJX/mj696BaUkCxr9CZnbcU+YaCe6kObWMfTGB8ahlUeopUEVxmSEm++9Doey9
-	 SMQukhfh1CA+r3C1nWcZIA5IQp7Bwsku1Nrwygi+yemq897x1hHF/mtKNMikjCu40S75v
-	 Hu7NQRO7l2U/5MgPJZaZrWL3W25Nbb0j2Sy57SXlchpPKiG4y8jrmdY5mm+tp4HpJBg==
+	bh=t/yX8co7D90Z4UJDU/dspjj6O4ec+95b2UyGWb6aAS0=;
+	b=mhi0kYh1T1oQtALy2MIM2zDdNZ2OwjzRzhiBlEOUZB2Lzs/oYDVqORvmzwu26zHtWT1N
+	 Ix2LGNcxE6GoHGOcKUS5V/28MPK68L01WXq+ecTGO+NYBFR3j5grlRe61Ua+YuhYltV3I
+	 j60YPvRxk4LuhAoa+XYfwHPrg1QhjQIJJdvnhi63sVUIJTgtFccpejdwzeEASVbufLdKi
+	 d2A+kJyQQnRAU54J3NHlP/txLzFJuP+AHX/i16nbd/A22SOBNVJgeT0h61gdiWvsMM73n
+	 rtEyB5IRkClL9KgkFo5Cs4sRU/HsgItGomufbfiNN7Ap80nyP23Fyi0w34Bt9XPkwKw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1C54A1F0157D;
-	Sun, 13 Dec 2026 08:33:11 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A3B081F01568;
+	Sun, 13 Dec 2026 08:33:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150795;
-	bh=xcWX0F6hesfsDZ4PUs8xHG4G3ZFdy4doFelnYznGWyw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hwWHkRu2XClJngXuH614qnBOzSSjRX6o1iJfdk1p3cDBlUbkZsaODZsiUPeQc0tZF
-	 shVrDN3CvMyIzPKseR2e6CDjGyZNOcFRJ3FFvgkY0BSU5TWxyliwzlMeC7ZFBw8gCP
-	 ESjDEB9UmYeGcd4+2lXmCM8O8zG4rDRRXAdQlyyFmA5aLLfhk9Qnh/y6a4Zz9tNhGs
-	 iJOe7Sd7v15rj3I8dQRUgCR7pPB7GVbCyuMgmKNIJpwvMqEwIzWPSj1OCv53y++flv
-	 lmzGBnonptm1AmSENchRYFtjVBGbckl/P6RDHVWJ84N9dlZeEe3nKNqd35yvmujG85
-	 SkaDNcfH4kRxw==
+	s=k20260515; t=1797150802;
+	bh=t/yX8co7D90Z4UJDU/dspjj6O4ec+95b2UyGWb6aAS0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=B78LHv/ODV8hDOFYXFZJNv9xhaKXaltqgXgcNWP0nQizRFkoeqv6pVLJ61K1EzBIv
+	 lhbSR/mByPF3QSjYDWZRfemFl90ugq7Pnrpmvv+83zWZ8ZeQcnGrvSEfVP+ThLEkMI
+	 IYdY2I6Z5I/ztGvgydLw/SmjnAHFSZY/Rz6J/G965S6l/DbMI6Yk76lZrpYouvSSB/
+	 IdN6j+9T+vXpN6wbdSeZYhDIcd3SRW8U30PlFAIz1UZwXdqp7uma6QJ19XDnwglhu2
+	 OFyqwYsohVzhXy8N27hrMbvJr3lcqfmDVVZCnxXEBvgS8zvc4fMWPc2satW5fVgU+Y
+	 Wkpg3z2hZmo3w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9ADAE532A7;
-	Sun, 13 Dec 2026 08:33:10 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3244253245;
+	Sun, 13 Dec 2026 08:33:21 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:03:10 +0530
-Subject: [PATCH 1/2] media: mediatek: vcodec: Fix the default encoder frame
- rate
+Date: Sun, 13 Dec 2026 14:03:21 +0530
+Subject: [PATCH] dt-bindings: serial: mediatek,uart: Add MT6983
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,27 +83,27 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-vcodec-fixes-v1-1-912e71c0e397@yahoo.com>
-References: <20261213-aries-vcodec-fixes-v1-0-912e71c0e397@yahoo.com>
-In-Reply-To: <20261213-aries-vcodec-fixes-v1-0-912e71c0e397@yahoo.com>
-To: Tiffany Lin <tiffany.lin@mediatek.com>, 
- Andrew-CT Chen <andrew-ct.chen@mediatek.com>, 
- Yunfei Dong <yunfei.dong@mediatek.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
+Message-Id: <20261213-aries-uart-v1-1-4e1f24dd7992@yahoo.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0Nj3USQct3SxKISXYPEtJQkIzOLVNNkcyWghoKi1LTMCrBh0bEQfnF
+ pUlZqcgnIBKXaWgAn/5YPbgAAAA==
+X-Change-ID: 20261213-aries-uart-0afdb268e5c7
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Hans Verkuil <hverkuil@kernel.org>, 
- Alexandre Courbot <acourbot@chromium.org>
-Cc: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>, 
- linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150789; l=1324;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150800; l=1036;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=TlM9Wos7pLdbX2on898HgpMhKgPGKK2TF7Zdbsjm1G0=;
- b=4XLyiZ4DIShpqkwPvsyAKSSW0cT6ObE9eyv0yTDYkiWava50TE/sWUC7OL1RjpjAzKUuLZJ6i
- 7zlZvp68wqFAoOzr/3+6HjCAZC50wRJ0EqVpflVZj82HO7sHVqYojmF
+ bh=MOfC8KveaTyv/zR2OwvlI5VcuOYP/uscY5bbrFUEKqA=;
+ b=WGlJnlXaCa5icyfB6ZSImJ+3KEnw8vFeZWEigH1FmixHxDY7W1Mi3YdPYafT4FeBenwy/oywt
+ KlKUAx8QVjhDE/xNsxjZpvNkI3CoIDVLteNocrZ7VtH7IY1q9mIoftj
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -115,33 +114,32 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The default frame rate is set from the default time per frame without
-inverting it: the encoder starts at 1001/30000 frames per second
-instead of 30000/1001, until userspace sets a frame rate.
+The MT6983 (Dimensity 9000) UARTs are compatible with the MT6577 ones.
 
-Fixes: 7ee20328e470 ("media: mtk-vcodec: venc: set default time per frame")
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ Documentation/devicetree/bindings/serial/mediatek,uart.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc.c b/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc.c
-index 0d4e94463685..f7e3fbe875d5 100644
---- a/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc.c
-+++ b/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc.c
-@@ -1294,8 +1294,8 @@ void mtk_vcodec_enc_set_default_params(struct mtk_vcodec_enc_ctx *ctx)
- 		DFT_CFG_WIDTH * DFT_CFG_HEIGHT;
- 	ctx->q_data[MTK_Q_DATA_DST].bytesperline[0] = 0;
- 
--	ctx->enc_params.framerate_num = MTK_DEFAULT_FRAMERATE_NUM;
--	ctx->enc_params.framerate_denom = MTK_DEFAULT_FRAMERATE_DENOM;
-+	ctx->enc_params.framerate_num = MTK_DEFAULT_FRAMERATE_DENOM;
-+	ctx->enc_params.framerate_denom = MTK_DEFAULT_FRAMERATE_NUM;
- }
- 
- int mtk_vcodec_enc_ctrls_setup(struct mtk_vcodec_enc_ctx *ctx)
+diff --git a/Documentation/devicetree/bindings/serial/mediatek,uart.yaml b/Documentation/devicetree/bindings/serial/mediatek,uart.yaml
+index 5bd8a8853ae0..e3596af697fe 100644
+--- a/Documentation/devicetree/bindings/serial/mediatek,uart.yaml
++++ b/Documentation/devicetree/bindings/serial/mediatek,uart.yaml
+@@ -35,6 +35,7 @@ properties:
+               - mediatek,mt6795-uart
+               - mediatek,mt6797-uart
+               - mediatek,mt6893-uart
++              - mediatek,mt6983-uart
+               - mediatek,mt7622-uart
+               - mediatek,mt7623-uart
+               - mediatek,mt7629-uart
 
--- 
-2.56.1
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261213-aries-uart-0afdb268e5c7
+
+Best regards,
+--  
+Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
 
