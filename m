@@ -1,78 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.78.210
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797203724;
-	b=HG7tGBQ5Q0GnHNnpYmQU6P3jUvwhMBSi/xctwwgRIfVq5oEPxB/DbvNl+znBrt1tYzOD
-	 KfHHg25wlqWd2YM+NpxJACAKjLRAIEaUwlONs+NuR9TjgIqv/14FsiJRzGsxLexeI/yHl
-	 OE0YKDJQMIed8rs3kFyR8NLcsAl+QmuWAI+17kVyJCXF9mqttwudgDMok+fZx/5UvM4/B
-	 XiNDKrAqMMEGF/ir9CIcLANPnwtD3ronzB8TF9NkSqziAg0eRCS/4wvtD7S9dENbFh0rz
-	 gf8E3IAyC4RyD1YDZTXvVFs9DFfophsYO+D3LA+9otPOvpTLR5M0DoA5+h56ffQr6Og==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797203724;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=LIxtGNf9nIzMg9dhNvPpgTS4POpgu/NVwXD0lFQgW8w=;
-	b=bJuKl1XJiGGZYdojOpfeQYUiDX+XiI1HcGU2FadyufVbl+U/ra1P9cygJvv4eruKWQtu
-	 uHjp8D8XIazaesvuaWsUksSwyQ96Ta3n81PeYPsvm+MDnWAUSWu8Ue7AUvw+N/2rLBcJ/
-	 0Gg/QRC6s1YSsHaAYfVOn9H71vD1SF7R7yD8+UWkQT+9YzDa0w2PRL5k5qLRrXjKJotct
-	 t7tuSTxMzRQ49FInBXHFOa/7wFpGIvf9n0U10yRrdsolyKjKK9DlkR/q8oH+4MhpDfZcK
-	 +WWKjZvo12pMgTFxzdLLv8XO6dtxjNCaQcYE9m0FQlRm/VtbF3FetuP6jmYCkYj7p9w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=email.cz;
-	spf=pass smtp.mailfrom=email.cz;
-	dkim=pass header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=hgSlp0cn;
-	arc=none smtp.remote-ip=77.75.78.210
-Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.78.210])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.20
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797203844;
+	b=b1o1p9RI99AEwgwPJMr65NEEGB77u/RDNuKLkXpLgCg1xW/GkHyqmrTeRL/sTMuSGFls
+	 gfoDqyyGpYGgykxfEcdIY7RboVNE/L2avw2/5TA72vTIxerCFQfSY+1mNtsV2mQ64Yvq7
+	 VCLFogGsBqjzMxtljtO8UWhxzpO0Y5Z8yepoPV5q+o3DvZNDk4oe7xM3N08HkeQvus1LE
+	 lnKI2DNM8xAmcaQB/8/sbB7R8Tr4oLrPTTLnirh+myXejV6Mlc7Hmdx+vqOihgnRJ+x5Q
+	 6xK++DAL3KOtvUUPLZZGLaFLrQlks/IvDv0zFYgTPcRlzWV47mZ3ZKGSCFySI1wc+yg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797203844;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=8k1xElTU54AVrkoh0AtpMaaxgwobAkZxw9dm8XDCe2E=;
+	b=w/pV8FsP12iCkFfU29Q51lKO5QB6TU8BgrHft4BHRo0qFMmJUonRJS5/g6IuJpIEpuJ8
+	 UlwUyPl/xHj8SK6YTwT80qsFwzZCwtHVZRKIGgwZCZWKVL/E/jtc5V8quQxY9o2ES2x5J
+	 Y6eepqezpFPiuXJcso+hsaDWtjvBOgtMOjX5IX1aFxoQQ2pCsHw24qQRN5GL+QI5JG+MY
+	 1xBeGSHxsmBuSzPkYR/TUSe5z22+TQmrELcD01gpvuvWlN09K3itUoEdf+dEliKJ6Q2Q7
+	 rthONLwm/+IkPAofmQMY4ETmljFXPT4jYNLpjO8jyU/rd12/6Kv1p2MDpoziY55yX6w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=isASrUWW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.20
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azolkn19010020.outbound.protection.outlook.com [52.103.23.20])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 914B5606A327;
-	Sun, 13 Dec 2026 23:15:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 914B5606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=email.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=email.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 789FA606A31D;
+	Sun, 13 Dec 2026 23:17:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 789FA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=hgSlp0cn
-Received: from email.seznam.cz
-	by smtpc-mxd-6df5d499bc-nvfvc
-	(smtpc-mxd-6df5d499bc-nvfvc [2a02:598:128:8a00::1000:a0f])
-	id 44693604ba9d84ae44e7b81c;
-	Mon, 14 Dec 2026 00:15:06 +0100 (CET)
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=email.cz; s=szn1;
-	t=1797203706; bh=LIxtGNf9nIzMg9dhNvPpgTS4POpgu/NVwXD0lFQgW8w=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	b=hgSlp0cnOHZEDtBgj3FzqQGjukElyVIBsQuBtINxHLW7HEa4rC7I5jXbQkc7qdP7i
-	 RsN24WTSIAhw/s2K7TrlokOKaZLcpQljsPtWhbFQHqiclJaLlO5WVw89s+41gATpP3
-	 KzFw9OZPXOYyJnFbMm/4vZHG9MbHLxKZ79qXMnzrnv+UVxrCnF2jhN1Zp5yzOb4h2w
-	 1TjJf+P3dBhAsX597rSBHyxBonYFNo/DH8zXvEOjlDUkJZHACxWVHlSDR2kWgeu0LD
-	 a5KSNCBOost5XsnSGy08Bb4hwzErl9w2c0EttV8LYovfOl37noqG5j8nXMPBkwuIPP
-	 xmtyBLZ2j9f5Q==
-Received: from localhost.localdomain (184-143.ktuo.cz [82.144.143.184])
-	by smtpd-relay-d844dc688-h68zn (szn-email-smtpd/2.1.8) with ESMTPA
-	id 48802f54-7aa9-4f93-b64f-fbdf925c9244;
-	Mon, 14 Dec 2026 00:14:21 +0100
-From: Tomas Paukrt <tomaspaukrt@email.cz>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: Tomas Paukrt <tomaspaukrt@email.cz>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Radu Solea <radu.solea@nxp.com>,
-	Franck LENORMAND <franck.lenormand@nxp.com>,
-	Leonard Crestez <cdleonard@gmail.com>,
-	linux-crypto@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=isASrUWW
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=r1QuA8A3ohVn01GgHIUncXtMoSawMHRcsaZGTDDqFhvKoiY0p9UB4gfyfKYg+SsE7+ieCRWo7XT8XVAz17FpHhmoSpkfgIWvZchkgK0SPNd+hCE6SDCbM+oSG75WgW+pCHA0qD5g48/uNfra0wS3Wwg6GB723iGy2hUH0dNlCGnuAuA8JAUUUE5jYZd1zKy1HzDdmAKomADklXGrXrRZPDIX2S4mBrZYkSC9d6uj/NLeQoNeE/dAMoGofNVHvBt4xgdOjgPvHxPq22mr0+T/ZNY+JRTmrIqNesGRm02y1MGpH7ACgBSl9YyviRDi67mqN9uxCWXJ+mFtvosvgEBO0w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=8k1xElTU54AVrkoh0AtpMaaxgwobAkZxw9dm8XDCe2E=;
+ b=rNxbjl4bSdGnzcCml4/FgByrP0CxuArs84D+NTNb1GFUJEOEoLzDrqgbcqrNghRhqugIVfWEvRvSYM0tW5G5lH8/7OqrEyw2rsRXqOyVJArxSCmlGSKK03bezO2wlPlPRMQaQ0oLtqbqoXhu+oA5+crd6vQFioV0JgUVGPPm2RaiBYUJSgXE7zWwv5f2kC7kUlUvFPxaMG0ekFv+4jLOyg2k8T8x617qk17yL1ePiJlNWZxZMSyFULCZ9xDmvtM4tNyP8XbFZ/tGWWyCHJWp/loHapXKEkEoxVumT+UVOmoOSvPNTOfLG61+Th6R1hBXlle2FLDkoKWot8SLLyhk0A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=8k1xElTU54AVrkoh0AtpMaaxgwobAkZxw9dm8XDCe2E=;
+ b=isASrUWWwf0mtz0OAd9FWaxXfaqZY2uHCQwELt/7TdFH6fSEKVzalHRIz30FBfxOS9PfMXYD6T4JcgX56Qxii4OlJwFHXqgyAza9QTmKBIihZWDMghmH8jsWeDgfl5gxwfDCPkgXRzEVfuezZsU1NLLBcVb2iEn8ELQxhByg/yVa/xptNwB7Nzr/FiszjROOQfaic5KQks3Ek/LSCe5iSfXmd2d4I4rNPonEjmux5rF1Drt9IZLZXEPq+g2zt0dpIsc6Rd6APy8yeJg48MqF6QnMU/44iuL1BaQL+BLqjJVRYNjZcsQuEWDHj8Wn1uwBDYTV9WFdhnRvs6r9ePp65w==
+Received: from SN1PR12MB2528.namprd12.prod.outlook.com (2603:10b6:802:28::33)
+ by CYYPR12MB8990.namprd12.prod.outlook.com (2603:10b6:930:ba::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Sun, 13 Dec
+ 2026 23:17:21 +0000
+Received: from SN1PR12MB2528.namprd12.prod.outlook.com
+ ([fe80::9875:58c0:928e:cf0a]) by SN1PR12MB2528.namprd12.prod.outlook.com
+ ([fe80::9875:58c0:928e:cf0a%3]) with mapi id 15.21.0688.013; Sun, 13 Dec 2026
+ 23:17:21 +0000
+From: Victor Chernyakin <chernyakin.victor.j@outlook.com>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Victor Chernyakin <chernyakin.victor.j@outlook.com>,
+	linux-hwmon@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 5/6] crypto: mxs-dcp - Keep the state of a hash in the request
-Date: Mon, 14 Dec 2026 00:11:31 +0100
-Message-ID: <20261213231310.397182-6-tomaspaukrt@email.cz>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261213231310.397182-1-tomaspaukrt@email.cz>
-References: <20261213231310.397182-1-tomaspaukrt@email.cz>
+Subject: [PATCH v9] hwmon: Add Razer PWM PC Fan Controller driver
+Date: Sun, 13 Dec 2026 17:17:12 -0600
+Message-ID:
+ <SN1PR12MB252815A80EE59C4D8E73065BA5512@SN1PR12MB2528.namprd12.prod.outlook.com>
+X-Mailer: git-send-email 2.53.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: CH0PR03CA0281.namprd03.prod.outlook.com
+ (2603:10b6:610:e6::16) To SN1PR12MB2528.namprd12.prod.outlook.com
+ (2603:10b6:802:28::33)
+X-Microsoft-Original-Message-ID:
+ <20261213231713.492073-1-chernyakin.victor.j@outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,955 +98,875 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN1PR12MB2528:EE_|CYYPR12MB8990:EE_
+X-MS-Office365-Filtering-Correlation-Id: 08c97171-91bf-406e-0a5c-08df596f3d5e
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|8060799015|19110799012|25010399006|51005399006|4140399003|260925184616899003|15080799012|24021099003|5072599009|12121999013|23021999003|41001999006|24121999003|5062599005|22091999003|1602099012|40105399003|10035399007|26121999007|56899033|440099028|3412199025|4302099013|1710799026;
+X-Microsoft-Antispam-Message-Info:
+	=?us-ascii?Q?ckBiz/sDZy/uD3uDZIo1S6+x0K+uNJj51Ltxs/WgGVR3uwfX1PB+0ZSB2DEo?=
+ =?us-ascii?Q?bwiU4245y1AJByvYObRJnRsC5IkVDIjvC+VWLAy2szz8jy2h+FL1w3z82UZD?=
+ =?us-ascii?Q?eCNAdXKS8rPNG4BvLIzTjEH2N2jQmK8z0HFQiVu2pGQNrykAz2a5AK6EqfR7?=
+ =?us-ascii?Q?a/O7e3TSRkzzQydJUeA9d8HS2+v+ej2wi2Pai5FJEkT0St1NBt3n1HWUzZE+?=
+ =?us-ascii?Q?iYh51BF8ciWCv6060JPpnC8LN70XguXfWtbXZKW64qfHgm/JBEEdhr1n7cxx?=
+ =?us-ascii?Q?Xtz7NOY/GBa0CcZ1t/hntYuGZcUrVHT9vBSje2tN9MJ4sxfcRsx+wtn4pTgR?=
+ =?us-ascii?Q?IjTk1OxKrd7x4a+zd2tW61LJ1Wp0Xqr77Y3Rb2NKbMn5zEf8Sx7uBGZFcKkL?=
+ =?us-ascii?Q?mZpHdYup4PnqxfcHm19jyblqvlwp6Z2v5GStnnPb8/RFHzlemyxAFxy6XC6F?=
+ =?us-ascii?Q?r9dxl3KRb06ng6swhBG81MXyVQjDRYVP0f8DpwVupuG49BJGkNkfH60eY5Id?=
+ =?us-ascii?Q?EQZnqnyI++L3sfW4RuyuFBlEhuooewmpYe+BNyoUqvzVvoy6omLbvlvEt8YU?=
+ =?us-ascii?Q?rG/QQrgEv7O2ylXEW0MnfVnFS6YwvkhO6LGGcOs2kNcgZiZntwr71bnm2iU7?=
+ =?us-ascii?Q?rmy4lx2GTh/ckoax8mBsM3aMI/kXbHbO+TIk3Sb7/t8twzPyZ01HMI/hSp5t?=
+ =?us-ascii?Q?/RrZVhe2q+/CKAoPqo8bop4TvD9TWSzX2vuf2Z1HprZbEoCphrySHVBSx8F2?=
+ =?us-ascii?Q?7x+gyB287ArkMz92HQIkc9WQENr63p9WGOKvr2Ih1gHUlJHfUBJHrBB4hfdl?=
+ =?us-ascii?Q?Kdnr2C8hVHbTTbM6Tl54TzQMSILDV80MGcXVGSjbLrVW8eZ/DRlsdUifbJRQ?=
+ =?us-ascii?Q?3ye0+SSS+M1FOMEpySKtk0BXTVNWNDvLzr4/X4mDQigJaMi9X7kdRvvFN4Fy?=
+ =?us-ascii?Q?85l1BaW0Jc+HyY1Z3HdVfi4i1RXtOSTaIbe9RWETkxUiLHwQMNB6+KmGZdLv?=
+ =?us-ascii?Q?wTxJegsZQrgRrao/vzf7Xmc5vmO16urFuz3PAhkNTI0B+AMzRpiYt+8IEl3W?=
+ =?us-ascii?Q?AzYT+PFCNiVtHIUpTjSgONGSLHnqbTug3FCk0E+5TqBt5bVseirO7RXrjsIk?=
+ =?us-ascii?Q?FhlDXd4NLBM0eLjzSnG9nbrIMWgczmuTdCtw+kyav1ZfkJJxLRTRXfpz1v6w?=
+ =?us-ascii?Q?A2hJdVu7Xg7qXWZW?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?bbWXTNe0GFZ9jPWsvl8i7TZv428zaWHW6l9bw/elU6WQi7LoVpZM+JcRgkO0?=
+ =?us-ascii?Q?7bw9JB4T6NPKgIcEA5jgWchzDFnlSSeLeQwrzUSe7ObRDYy7Ex35BK82Aebj?=
+ =?us-ascii?Q?7bZFbgXDeoHhDyT7fIRYDHUXaBpiAk84Pckv8Ek2XegXpWvcqUGMA3URjKMv?=
+ =?us-ascii?Q?nmg0cZulbBzSSxYDLCGl9I/mOt2vlRNZtn3u9bg9Lg+0Wa//Sgi5v0frvN7w?=
+ =?us-ascii?Q?UWPWVdYAdHUfR2IRqwTVbYXxZ9h/wfQBbWvOli8rQsc1anLi5eift2x7aMnk?=
+ =?us-ascii?Q?8NWot2yR48KfclicHyS3rhl/sHuvfn/FnBNUM6WntXRyXTd1whzK43pgPLGO?=
+ =?us-ascii?Q?uJg59axPiHD5H/8R07ih9ltKw6P4wS9sFE2F2t1MYeMMSJKJ2ZscHu5u4rbq?=
+ =?us-ascii?Q?bmYavLRh3mieNIF0fd3r3BLnnFp/GJRh78cP8Zo4UKYE1pZe+Mh7+ezVAaM7?=
+ =?us-ascii?Q?j+mSHkIa3HoIDXtwrBIh70DNe9+2I3aPotGxPnb8gaSmw6pkt5D3s6pYFpM+?=
+ =?us-ascii?Q?ovOjXNlcnDE413knlQDg+QwMRoqQ7eWdCYelB5Lp2WzwhQBP2Sv38RJT8fez?=
+ =?us-ascii?Q?usuDcTN/HIi1M0cFDXfmZMXX9wfkodufE/zgbVn+JGrP2c76Xs5Y8CCEZx0T?=
+ =?us-ascii?Q?8jeHwV2bQscN7GkkrBAUJRk7mV6/25HYHYEHCA3mzw3CIt97oSt8r3PyHo0/?=
+ =?us-ascii?Q?U5jd31CoPYfgBRJNFMdov4aimL/rBoRGOSfAMnj6VMu9vKyb1//ut3Jab4hK?=
+ =?us-ascii?Q?633N9CWqD2JAvmq7zWk6dj4iEyftU9RbJ1QkbtvKYtTOJpUeFtRLzSGD/U9t?=
+ =?us-ascii?Q?V6ckyCR5vFutiqwA4R6PG/bWQHIUKTBcrW8G0lJ2LtFmFGnFfRXu7PiIWiT+?=
+ =?us-ascii?Q?N+rSLvfcuicbzcGZ9mjAV3GRh+bHZN2thu96El243FMdtvCEUGP367aXUjqt?=
+ =?us-ascii?Q?ZFfwgUMVUM1w0ILuOsUOhCqIEdEwqZOX36JP8LX7j0Sx9obhzVgP9p9rSEl0?=
+ =?us-ascii?Q?OjR97cZ3U1S514o6hPrDnmgIp8y2CU+LwfAzQAJJeLbv0DtnTDzIDMxDvbHt?=
+ =?us-ascii?Q?e5qjxHev22jnQmw2wu39/1t5HpYiUrfaoignqqkaU6OvKCc8KzoeKM85arVw?=
+ =?us-ascii?Q?oCn2P80z5AgpXl93zFJ48jSfToBkpDDYcjkk8I6Ow+xeimcHLRH8yG0icBrJ?=
+ =?us-ascii?Q?zGoHFrzS1zRiYhuPW1h79IYjNH2B0JkAhG9brRI3D/NB7Cigx5FSTewrD/pw?=
+ =?us-ascii?Q?6DRgQxoPaQrpKn/6Ijhnj8/XKbg0oDGsEAEPnl8LACqNBHjDk5m3Gt9Ig2hF?=
+ =?us-ascii?Q?3CnHsiIT3xDjH2CTkzOhlVkS3MbhLnpvVcYkpXzCBVXRZGN2nMOiFP55aFqG?=
+ =?us-ascii?Q?KKwUhh4LIOn4wniFsgCQh0kBWQ33P4X5EZR2BGPbjkCSN5/odw=3D=3D?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 08c97171-91bf-406e-0a5c-08df596f3d5e
+X-MS-Exchange-CrossTenant-AuthSource: SN1PR12MB2528.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 23:17:21.8109
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR12MB8990
 
-The state of a hash is kept in the hardware and in the context of the
-transform, and partial blocks are collected in a bounce buffer that is
-shared by all requests. The hashes of concurrent requests are therefore
-mixed up, which gives wrong digests as soon as two requests are hashed
-at the same time. Moreover, update() takes a mutex even in atomic
-context, and export() and import() copy the contexts of the request and
-of the transform instead of the state of the hash, so neither the hmac
-template nor the fallback can use them.
+This is a USB fan controller (VID 0x1532, PID 0x0F3C) that supports
+up to 8 connected fans. The driver exposes their RPM readings and allows
+setting their PWM duty cycles.
 
-Enable the context switching of the hardware, which restores the context
-of a channel from memory before each transfer and saves it to memory
-after the transfer, and keep the state of a hash in the request. The
-state is loaded to the context before each transfer and stored back
-after it. The core takes care of partial blocks, and the state is
-exported in the format of the generic implementation, so that the hmac
-template and the fallback for requests with virtual addresses work.
+The controller can report which of its ports actually have fans connected,
+and whether those fans are 3-wire or 4-wire. The driver uses this
+information to limit the exposed sysfs attributes to meaningful ones.
 
-Process the hash requests like the AES requests, without a kernel
-thread. The digests of empty messages, which the hardware cannot hash,
-are taken from the generic constants. Messages of 512 MB or more are
-rejected with -EOVERFLOW instead of getting a wrong digest, as the
-hardware keeps the bit count of a message in 32 bits. As the core
-modifies the hash algorithms with CRYPTO_AHASH_ALG_BLOCK_ONLY when
-registering them, copies of them are registered for the device.
+Although the controller supports hotplugging fans (it can generate an event
+when this happens), I've chosen to not implement this in the driver,
+because it seems like a big headache (manually tracking and dynamically
+adding/removing all those sysfs files) for little gain (is anyone actually
+hotplugging their fans?). Instead the driver just queries which fans are
+present once at startup and goes with that.
 
-Signed-off-by: Tomas Paukrt <tomaspaukrt@email.cz>
+Signed-off-by: Victor Chernyakin <chernyakin.victor.j@outlook.com>
 ---
- drivers/crypto/mxs-dcp.c | 613 ++++++++++++++++-----------------------
- 1 file changed, 251 insertions(+), 362 deletions(-)
+Changes in v9:
 
-diff --git a/drivers/crypto/mxs-dcp.c b/drivers/crypto/mxs-dcp.c
-index e029864bf5e6..53b3c400558c 100644
---- a/drivers/crypto/mxs-dcp.c
-+++ b/drivers/crypto/mxs-dcp.c
-@@ -9,13 +9,13 @@
- #include <linux/interrupt.h>
- #include <linux/io.h>
- #include <linux/kernel.h>
--#include <linux/kthread.h>
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/platform_device.h>
- #include <linux/stmp_device.h>
- #include <linux/clk.h>
- #include <linux/timer.h>
-+#include <linux/unaligned.h>
- #include <linux/workqueue.h>
- #include <soc/fsl/dcp.h>
+- Serialized probe(), resume(), and remove() with a static mutex to work
+  around the lack of serialization provided by HID
+
+Link to v8: https://lore.kernel.org/SN1PR12MB25287F16F9BC5823598BFB05A5512@SN1PR12MB2528.namprd12.prod.outlook.com
+
+---
+Changes in v8:
+
+- Reverted v7, it was also the wrong approach.
+- Made resume() a noop until we've called hid_set_drvdata, and only
+  call hid_set_drvdata at the end of probe()
+
+Link to v7: https://lore.kernel.org/SN1PR12MB25285BEAE784C35DE6B4CBBBA5512@SN1PR12MB2528.namprd12.prod.outlook.com
+
+--
+Changes in v7:
+
+- Reverted v6, it didn't do what I thought it did.
+- Switched to setting the razer_pwm_driver.driver.pm instead
+  of razer_pwm_driver.{suspend,resume,reset_resume}
+
+Link to v6: https://lore.kernel.org/SN1PR12MB25284B286818EC8F2C86779AA5512@SN1PR12MB2528.namprd12.prod.outlook.com
+
+---
+Changes in v6:
+
+- Changed hid_hw_power() calls into pm_runtime_{resume_and_get,put_autosuspend}
+  calls on the controller's usb_device, because we don't want these calls to
+  result in calls to our suspend() and resume()
+
+Link to v5: https://lore.kernel.org/SN1PR12MB2528DA7C9D0B2771173955A6A5522@SN1PR12MB2528.namprd12.prod.outlook.com
+
+---
+Changes in v5:
+
+- Took the hwmon lock in resume()
+
+Link to v4: https://lore.kernel.org/MW2PR12MB25233A60C1A04F42E3663EF7A5532@MW2PR12MB2523.namprd12.prod.outlook.com
+
+---
+Changes in v4:
+
+- Made hid_hw_power(hdev, PM_HINT_NORMAL) be called only after hid_hw_stop()
+
+Link to v3: https://lore.kernel.org/SN1PR12MB2528AFCFA9CF8CFDF73DECE2A5552@SN1PR12MB2528.namprd12.prod.outlook.com
+
+---
+Changes in v3:
+
+- Removed hid_open, it's unnecessary if we don't care about hotplug events
+- Disabled runtime PM by adding hid_hw_power(hdev, PM_HINT_FULLON) to probe()
+- Wrapped PM callbacks in pm_ptr()
+
+Link to v2: https://lore.kernel.org/SN1PR12MB25289CFE2379FCE6727E8DCAA5482@SN1PR12MB2528.namprd12.prod.outlook.com
+
+---
+Changes in v2:
+
+- Made the driver a HID USB instead of USB driver
+- Moved nonstandard sysfs attributes into debugfs
+- Made packet sequence numbers go from 0 to 31 instead of 0 to 30
+- Fixed checkpatch warnings (added empty line, msleep(10) -> fsleep(10 * USEC_PER_MSEC))
+- Ensured padding bytes in razer_pwm_report are zero-initialized
+- Added reset_resume
+- Set cached_pwm_might_be_stale to true when PWM initialization in probe() fails
+
+Link to v1: https://lore.kernel.org/SN1PR12MB25286AB7CB896D4B92FD8914A5492@SN1PR12MB2528.namprd12.prod.outlook.com
+
+---
+ Documentation/hwmon/index.rst                 |   1 +
+ .../hwmon/razer_pwm_pc_fan_controller.rst     |  45 ++
+ MAINTAINERS                                   |   7 +
+ drivers/hwmon/Kconfig                         |  10 +
+ drivers/hwmon/Makefile                        |   1 +
+ drivers/hwmon/razer_pwm_pc_fan_controller.c   | 585 ++++++++++++++++++
+ 6 files changed, 649 insertions(+)
+ create mode 100644 Documentation/hwmon/razer_pwm_pc_fan_controller.rst
+ create mode 100644 drivers/hwmon/razer_pwm_pc_fan_controller.c
+
+diff --git a/Documentation/hwmon/index.rst b/Documentation/hwmon/index.rst
+index 9955a525436a..ebe686e9547f 100644
+--- a/Documentation/hwmon/index.rst
++++ b/Documentation/hwmon/index.rst
+@@ -235,6 +235,7 @@ Hardware Monitoring Kernel Drivers
+    q54sj108a2
+    qnap-mcu-hwmon
+    raspberrypi-hwmon
++   razer_pwm_pc_fan_controller
+    sbrmi
+    sbtsi_temp
+    sch5627
+diff --git a/Documentation/hwmon/razer_pwm_pc_fan_controller.rst b/Documentation/hwmon/razer_pwm_pc_fan_controller.rst
+new file mode 100644
+index 000000000000..6a6fb7886687
+--- /dev/null
++++ b/Documentation/hwmon/razer_pwm_pc_fan_controller.rst
+@@ -0,0 +1,45 @@
++.. SPDX-License-Identifier: GPL-2.0
++
++Kernel driver razer_pwm_pc_fan_controller
++=========================================
++
++Supported devices:
++
++* Razer PWM PC Fan Controller (USB HID, VID 0x1532, PID 0x0F3C)
++
++Author: Victor Chernyakin <chernyakin.victor.j@outlook.com>
++
++Description
++-----------
++
++This driver provides hwmon support for the Razer PWM PC Fan Controller, a USB
++fan controller that supports up to 8 3-wire or 4-wire fans.
++
++At startup, the driver queries which of the controller's ports have fans
++connected, and doesn't query this again. This means that if a fan is hotplugged,
++the change will not be detected until the controller itself is disconnected
++and reconnected, or the system is rebooted.
++
++Sysfs entries
++-------------
++
++================= ==== ========================================================
++fan[1-8]_input    RO   Fan speed in RPM. Only exposed for those ports that
++                       have a fan connected (whether 3-wire or 4-wire).
++pwm[1-8]          RW   PWM duty cycle (0-255). Reads return the last
++                       successfully written value. Initialized to 127.
++                       Only exposed for those ports that have a 4-wire fan
++                       connected. Because the controller's firmware doesn't
++                       allow setting a duty cycle less than 33%, any values
++                       below 85 are rounded up to 85 (expect for 0, which
++                       disables the fan).
++================= ==== ========================================================
++
++Debugfs entries
++---------------
++
++================= ===== =======================================================
++firmware_version  RO    The controller's firmware version in the format
++                        "%u.%u.%u.%u".
++serial_number     RO    The controller's serial number as an ASCII string.
++================= ===== =======================================================
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 4d926c47ad8d..4483023994e1 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -22834,6 +22834,13 @@ F:	drivers/clk/clk-rp1.c
+ F:	drivers/misc/rp1/
+ F:	drivers/pinctrl/pinctrl-rp1.c
  
-@@ -35,20 +35,6 @@
++RAZER PWM PC FAN CONTROLLER DRIVER
++M:	Victor Chernyakin <chernyakin.victor.j@outlook.com>
++L:	linux-hwmon@vger.kernel.org
++S:	Maintained
++F:	Documentation/hwmon/razer_pwm_pc_fan_controller.rst
++F:	drivers/hwmon/razer_pwm_pc_fan_controller.c
++
+ RC-CORE / LIRC FRAMEWORK
+ M:	Sean Young <sean@mess.org>
+ L:	linux-media@vger.kernel.org
+diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+index fecff8610ea8..c37b39815d03 100644
+--- a/drivers/hwmon/Kconfig
++++ b/drivers/hwmon/Kconfig
+@@ -1981,6 +1981,16 @@ config SENSORS_RASPBERRYPI_HWMON
+ 	  This driver can also be built as a module. If so, the module
+ 	  will be called raspberrypi-hwmon.
  
- #define DCP_TIMEOUT	msecs_to_jiffies(1000)
- 
--/*
-- * Null hashes to align with hw behavior on imx6sl and ull
-- * these are flipped for consistency with hw output
-- */
--static const uint8_t sha1_null_hash[] =
--	"\x09\x07\xd8\xaf\x90\x18\x60\x95\xef\xbf"
--	"\x55\x32\x0d\x4b\x6b\x5e\xee\xa3\x39\xda";
--
--static const uint8_t sha256_null_hash[] =
--	"\x55\xb8\x52\x78\x1b\x99\x95\xa4"
--	"\x4c\x93\x9b\x64\xe4\x41\xae\x27"
--	"\x24\xb9\x6f\x99\xc8\xf4\xfb\x9a"
--	"\x14\x1c\xfc\x98\x42\xc4\xb0\xe3";
--
- /* DCP DMA descriptor. */
- struct dcp_dma_desc {
- 	uint32_t	next_cmd_addr;
-@@ -61,6 +47,19 @@ struct dcp_dma_desc {
- 	uint32_t	status;
- };
- 
++config SENSORS_RAZER_PWM_PC_FAN_CONTROLLER
++	tristate "Razer PWM PC Fan Controller"
++	depends on USB_HID
++	help
++	  This driver provides support for the 8-channel Razer PWM PC Fan
++	  Controller.
++
++	  This driver can also be built as a module. If so, the module
++	  will be called razer_pwm_pc_fan_controller.
++
+ config SENSORS_SL28CPLD
+ 	tristate "Kontron sl28cpld hardware monitoring driver"
+ 	depends on MFD_SL28CPLD || COMPILE_TEST
+diff --git a/drivers/hwmon/Makefile b/drivers/hwmon/Makefile
+index 1229b6b3996d..abf23654a3a5 100644
+--- a/drivers/hwmon/Makefile
++++ b/drivers/hwmon/Makefile
+@@ -207,6 +207,7 @@ obj-$(CONFIG_SENSORS_PT5161L)	+= pt5161l.o
+ obj-$(CONFIG_SENSORS_PWM_FAN)	+= pwm-fan.o
+ obj-$(CONFIG_SENSORS_QNAP_MCU_HWMON)	+= qnap-mcu-hwmon.o
+ obj-$(CONFIG_SENSORS_RASPBERRYPI_HWMON)	+= raspberrypi-hwmon.o
++obj-$(CONFIG_SENSORS_RAZER_PWM_PC_FAN_CONTROLLER) += razer_pwm_pc_fan_controller.o
+ obj-$(CONFIG_SENSORS_SBTSI)	+= sbtsi_temp.o
+ obj-$(CONFIG_SENSORS_SCH56XX_COMMON)+= sch56xx-common.o
+ obj-$(CONFIG_SENSORS_SCH5627)	+= sch5627.o
+diff --git a/drivers/hwmon/razer_pwm_pc_fan_controller.c b/drivers/hwmon/razer_pwm_pc_fan_controller.c
+new file mode 100644
+index 000000000000..673d722e3019
+--- /dev/null
++++ b/drivers/hwmon/razer_pwm_pc_fan_controller.c
+@@ -0,0 +1,585 @@
++// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * Context of a channel, which the hardware restores from memory before and
-+ * saves to memory after each transfer. The words of the hash state are
-+ * stored in reverse order.
-+ */
-+struct dcp_context {
-+	uint32_t	cipher[4];
-+	struct_group(hash_state,
-+		uint32_t	hash[8];
-+		uint32_t	length;
-+	);
-+};
-+
- /* Descriptor and payload of a transfer. */
- struct dcp_hw_slot {
- 	struct dcp_dma_desc	desc;
-@@ -70,10 +69,10 @@ struct dcp_hw_slot {
- /* Coherent aligned block for bounce buffering. */
- struct dcp_coherent_block {
- 	uint8_t			aes_in_buf[DCP_NR_SLOTS][DCP_BUF_SZ];
--	uint8_t			sha_in_buf[DCP_BUF_SZ];
--	uint8_t			sha_out_buf[DCP_SHA_PAY_SZ];
-+	uint8_t			sha_in_buf[DCP_NR_SLOTS][DCP_BUF_SZ];
- 
--	struct dcp_dma_desc	desc[DCP_MAX_CHANS];
-+	/* The contexts of the channels are stored in reverse order. */
-+	struct dcp_context	context[DCP_MAX_CHANS];
- 
- 	struct dcp_hw_slot	hw[DCP_MAX_CHANS][DCP_NR_SLOTS];
- };
-@@ -95,6 +94,10 @@ struct dcp;
- struct dcp_chan_ops {
- 	/* Prepare the next chunk of the request in the slot. */
- 	void (*prepare)(struct dcp *sdcp, struct dcp_slot *slot);
-+	/* Optional, called right before the hardware starts the slot. */
-+	void (*load)(struct dcp *sdcp, struct dcp_slot *slot);
-+	/* Optional, called right after the hardware finished the slot. */
-+	void (*save)(struct dcp *sdcp, struct dcp_slot *slot);
- 	/* Process the result, return the result of the request if last. */
- 	int (*finish)(struct dcp *sdcp, struct dcp_slot *slot);
- };
-@@ -130,9 +133,10 @@ struct dcp {
- 	atomic_t			irq_stat;
- 	struct work_struct		done_work;
- 
--	struct completion		completion[DCP_MAX_CHANS];
--	struct task_struct		*thread[DCP_MAX_CHANS];
--	struct crypto_queue		queue[DCP_MAX_CHANS];
-+	/* The core modifies the hash algorithms when registering them. */
-+	struct ahash_alg		sha1_alg;
-+	struct ahash_alg		sha256_alg;
-+
- 	struct clk			*dcp_clk;
- };
- 
-@@ -142,15 +146,6 @@ enum dcp_chan {
- };
- 
- struct dcp_async_ctx {
--	/* Common context */
--	enum dcp_chan	chan;
--	uint32_t	fill;
--
--	/* SHA Hash-specific context */
--	struct mutex			mutex;
--	uint32_t			alg;
--	unsigned int			hot:1;
--
- 	/* Crypto-specific context */
- 	struct crypto_skcipher		*fallback;
- 	unsigned int			key_len;
-@@ -168,13 +163,12 @@ struct dcp_aes_req_ctx {
- };
- 
- struct dcp_sha_req_ctx {
--	unsigned int	init:1;
--	unsigned int	fini:1;
--};
--
--struct dcp_export_state {
--	struct dcp_sha_req_ctx req_ctx;
--	struct dcp_async_ctx async_ctx;
-+	uint32_t		state[SHA256_DIGEST_SIZE / 4];
-+	uint64_t		count;
-+	unsigned int		nbytes;
-+	unsigned int		prepared;
-+	bool			fini;
-+	struct scatter_walk	walk;
- };
- 
- /* Requests to complete after the lock has been released. */
-@@ -198,6 +192,7 @@ static struct dcp *global_sdcp;
- #define MXS_DCP_CTRL				0x00
- #define MXS_DCP_CTRL_GATHER_RESIDUAL_WRITES	(1 << 23)
- #define MXS_DCP_CTRL_ENABLE_CONTEXT_CACHING	(1 << 22)
-+#define MXS_DCP_CTRL_ENABLE_CONTEXT_SWITCHING	(1 << 21)
- 
- #define MXS_DCP_STAT				0x10
- #define MXS_DCP_STAT_CLR			0x18
-@@ -259,55 +254,26 @@ static void dcp_done_complete(struct dcp_done *done)
- 		crypto_request_complete(done->r[i].req, done->r[i].err);
- }
- 
-+static struct dcp_context *dcp_chan_context(struct dcp *sdcp, int chan)
-+{
-+	return &sdcp->coh->context[DCP_MAX_CHANS - 1 - chan];
-+}
-+
- /* DMA address of a member of the coherent block. */
- static dma_addr_t dcp_phys(struct dcp *sdcp, void *p)
- {
- 	return sdcp->coh_phys + ((uint8_t *)p - (uint8_t *)sdcp->coh);
- }
- 
--static int mxs_dcp_start_dma(struct dcp_async_ctx *actx)
--{
--	struct dcp *sdcp = global_sdcp;
--	const int chan = actx->chan;
--	uint32_t stat;
--	unsigned long ret;
--	struct dcp_dma_desc *desc = &sdcp->coh->desc[actx->chan];
--
--	reinit_completion(&sdcp->completion[chan]);
--
--	/* Clear status register. */
--	writel(0xffffffff, sdcp->base + MXS_DCP_CH_N_STAT_CLR(chan));
--
--	/* Load the DMA descriptor. */
--	writel(dcp_phys(sdcp, desc), sdcp->base + MXS_DCP_CH_N_CMDPTR(chan));
--
--	/* Increment the semaphore to start the DMA transfer. */
--	writel(1, sdcp->base + MXS_DCP_CH_N_SEMA(chan));
--
--	ret = wait_for_completion_timeout(&sdcp->completion[chan],
--					  msecs_to_jiffies(1000));
--	if (!ret) {
--		dev_err(sdcp->dev, "Channel %i timeout (DCP_STAT=0x%08x)\n",
--			chan, readl(sdcp->base + MXS_DCP_STAT));
--		return -ETIMEDOUT;
--	}
--
--	stat = readl(sdcp->base + MXS_DCP_CH_N_STAT(chan));
--	if (stat & 0xff) {
--		dev_err(sdcp->dev, "Channel %i error (CH_STAT=0x%08x)\n",
--			chan, stat);
--		return -EINVAL;
--	}
--
--	return 0;
--}
--
- /* Start the first prepared slot, called with the lock held. */
- static void dcp_chan_start(struct dcp *sdcp, int chan)
- {
- 	struct dcp_channel *ch = &sdcp->chan[chan];
- 	struct dcp_slot *slot = &ch->slot[ch->first];
- 
-+	if (ch->ops->load)
-+		ch->ops->load(sdcp, slot);
-+
- 	/* Load the DMA descriptor. */
- 	writel(dcp_phys(sdcp, &slot->hw->desc),
- 	       sdcp->base + MXS_DCP_CH_N_CMDPTR(chan));
-@@ -379,6 +345,9 @@ static int dcp_chan_done(struct dcp *sdcp, int chan, struct dcp_done *done)
- 	ch->first = (ch->first + 1) % DCP_NR_SLOTS;
- 	ch->count--;
- 
-+	if (ch->ops->save)
-+		ch->ops->save(sdcp, slot);
-+
- 	/* Keep the hardware busy while the result is processed. */
- 	if (ch->count)
- 		dcp_chan_start(sdcp, chan);
-@@ -741,294 +710,238 @@ static int mxs_dcp_paes_init_tfm(struct crypto_skcipher *tfm)
- 
- /*
-  * Hashing (SHA1/SHA256)
++ * Razer PWM PC Fan Controller driver
 + *
-+ * The state of the hash is kept in the request and loaded to the context of
-+ * the channel before each transfer, so the hashes of several requests can be
-+ * calculated at the same time and the state can be exported and imported.
-+ * The core takes care of partial blocks, the hardware gets only whole blocks
-+ * except for the last transfer.
-  */
--static int mxs_dcp_run_sha(struct ahash_request *req)
-+static unsigned int dcp_sha_words(struct ahash_request *req)
- {
--	struct dcp *sdcp = global_sdcp;
-+	return crypto_ahash_digestsize(crypto_ahash_reqtfm(req)) / 4;
-+}
- 
--	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
--	struct dcp_async_ctx *actx = crypto_ahash_ctx(tfm);
-+static void mxs_dcp_sha_prepare(struct dcp *sdcp, struct dcp_slot *slot)
-+{
-+	struct ahash_request *req = ahash_request_cast(slot->req);
- 	struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
--	struct dcp_dma_desc *desc = &sdcp->coh->desc[actx->chan];
-+	struct dcp_dma_desc *desc = &slot->hw->desc;
-+	unsigned int len;
-+
-+	if (!rctx->prepared && rctx->nbytes)
-+		scatterwalk_start(&rctx->walk, req->src);
-+
-+	len = min_t(unsigned int, rctx->nbytes - rctx->prepared, DCP_BUF_SZ);
-+	if (len)
-+		memcpy_from_scatterwalk(slot->in_buf, &rctx->walk, len);
-+
-+	slot->init = !rctx->count && !rctx->prepared;
-+	slot->len = len;
-+	rctx->prepared += len;
-+	slot->last = rctx->prepared == rctx->nbytes;
- 
- 	/* Fill in the DMA descriptor. */
- 	desc->control0 = MXS_DCP_CONTROL0_DECR_SEMAPHORE |
- 		    MXS_DCP_CONTROL0_INTERRUPT |
- 		    MXS_DCP_CONTROL0_ENABLE_HASH;
--	if (rctx->init)
-+	if (slot->init)
- 		desc->control0 |= MXS_DCP_CONTROL0_HASH_INIT;
- 
--	desc->control1 = actx->alg;
-+	if (dcp_sha_words(req) == SHA1_DIGEST_SIZE / 4)
-+		desc->control1 = MXS_DCP_CONTROL1_HASH_SELECT_SHA1;
-+	else
-+		desc->control1 = MXS_DCP_CONTROL1_HASH_SELECT_SHA256;
-+
- 	desc->next_cmd_addr = 0;
--	desc->source = dcp_phys(sdcp, sdcp->coh->sha_in_buf);
-+	desc->source = dcp_phys(sdcp, slot->in_buf);
- 	desc->destination = 0;
--	desc->size = actx->fill;
-+	desc->size = len;
- 	desc->payload = 0;
- 	desc->status = 0;
- 
--	/*
--	 * Align driver with hw behavior when generating null hashes
--	 */
--	if (rctx->init && rctx->fini && desc->size == 0) {
--		struct hash_alg_common *halg = crypto_hash_alg_common(tfm);
--		const uint8_t *sha_buf =
--			(actx->alg == MXS_DCP_CONTROL1_HASH_SELECT_SHA1) ?
--			sha1_null_hash : sha256_null_hash;
--		memcpy(sdcp->coh->sha_out_buf, sha_buf, halg->digestsize);
--		return 0;
--	}
--
- 	/* Set HASH_TERM bit for last transfer block. */
--	if (rctx->fini) {
-+	if (slot->last && rctx->fini) {
- 		desc->control0 |= MXS_DCP_CONTROL0_HASH_TERM;
--		desc->payload = dcp_phys(sdcp, sdcp->coh->sha_out_buf);
-+		desc->payload = dcp_phys(sdcp, slot->hw->payload);
- 	}
--
--	return mxs_dcp_start_dma(actx);
- }
- 
--static int dcp_sha_req_to_buf(struct crypto_async_request *arq)
-+/*
-+ * The context is in uncached memory, so it is copied at once to and from a
-+ * temporary buffer.
++ * Based on a userspace C# driver by Evan Mulawski, a kernel driver
++ * derived from it by SlimRG, and partly on code from the OpenRazer project.
++ *
++ * Copyright (C) 2026 Victor Chernyakin <chernyakin.victor.j@outlook.com>
++ *
++ * As with all Razer device drivers, this driver was developed by reverse
++ * engineering Razer's config program Synapse. The controller's protocol
++ * is still not 100% understood, hence some fields here have funny
++ * names like "always_1".
++ *
++ * This driver was developed against firmware version 1.1.0.0. If you're seeing
++ * issues, one thing to check is whether your firmware version differs.
 + */
-+static void mxs_dcp_sha_load(struct dcp *sdcp, struct dcp_slot *slot)
- {
--	struct dcp *sdcp = global_sdcp;
--
--	struct ahash_request *req = ahash_request_cast(arq);
--	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
--	struct dcp_async_ctx *actx = crypto_ahash_ctx(tfm);
-+	struct ahash_request *req = ahash_request_cast(slot->req);
- 	struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
--	struct hash_alg_common *halg = crypto_hash_alg_common(tfm);
-+	struct dcp_context *ctx = dcp_chan_context(sdcp, DCP_CHAN_HASH_SHA);
-+	unsigned int i, n = dcp_sha_words(req);
-+	uint32_t hash[ARRAY_SIZE(ctx->hash) + 1];
- 
--	uint8_t *in_buf = sdcp->coh->sha_in_buf;
-+	if (slot->init)
-+		return;
 +
-+	for (i = 0; i < ARRAY_SIZE(ctx->hash); i++)
-+		hash[i] = i < n ? rctx->state[n - 1 - i] : 0;
-+	hash[i] = rctx->count;
-+	memcpy(&ctx->hash_state, hash, sizeof(ctx->hash_state));
-+}
++#include <linux/cleanup.h>
++#include <linux/debugfs.h>
++#include <linux/delay.h>
++#include <linux/device.h>
++#include <linux/dma-mapping.h>
++#include <linux/hid.h>
++#include <linux/hwmon.h>
++#include <linux/jiffies.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/pm.h>
++#include <linux/usb.h>
 +
-+static void mxs_dcp_sha_save(struct dcp *sdcp, struct dcp_slot *slot)
-+{
-+	struct ahash_request *req = ahash_request_cast(slot->req);
-+	struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
-+	struct dcp_context *ctx = dcp_chan_context(sdcp, DCP_CHAN_HASH_SHA);
-+	unsigned int i, n = dcp_sha_words(req);
-+	uint32_t hash[ARRAY_SIZE(ctx->hash)];
++#define RAZER_PWM_CHANNEL_COUNT		8
 +
-+	if (slot->last && rctx->fini)
-+		return;
++#define RAZER_PWM_STATUS_BUSY		0x01
++#define RAZER_PWM_STATUS_SUCCESS	0x02
++#define RAZER_PWM_STATUS_ERROR		0x03
++#define RAZER_PWM_STATUS_TIMEDOUT	0x04
++#define RAZER_PWM_STATUS_INVALID	0x05
 +
-+	memcpy(hash, ctx->hash, sizeof(hash));
-+	for (i = 0; i < n; i++)
-+		rctx->state[i] = hash[n - 1 - i];
-+	rctx->count += slot->len;
-+}
++#define RAZER_PWM_CMD(_command, _payload_len)	\
++	.command = cpu_to_be16(_command),	\
++	.payload_len = (_payload_len)
 +
-+static int mxs_dcp_sha_finish(struct dcp *sdcp, struct dcp_slot *slot)
-+{
-+	struct ahash_request *req = ahash_request_cast(slot->req);
-+	struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
-+	unsigned int i, ds = crypto_ahash_digestsize(crypto_ahash_reqtfm(req));
- 	uint8_t digest[SHA256_DIGEST_SIZE];
- 
--	struct scatterlist *src;
--
--	unsigned int i, len, clen, oft = 0;
--	int ret;
--
--	int fin = rctx->fini;
--	if (fin)
--		rctx->fini = 0;
--
--	src = req->src;
--	len = req->nbytes;
--
--	while (len) {
--		if (actx->fill + len > DCP_BUF_SZ)
--			clen = DCP_BUF_SZ - actx->fill;
--		else
--			clen = len;
--
--		scatterwalk_map_and_copy(in_buf + actx->fill, src, oft, clen,
--					 0);
--
--		len -= clen;
--		oft += clen;
--		actx->fill += clen;
--
--		/*
--		 * If we filled the buffer and still have some
--		 * more data, submit the buffer.
--		 */
--		if (len && actx->fill == DCP_BUF_SZ) {
--			ret = mxs_dcp_run_sha(req);
--			if (ret)
--				return ret;
--			actx->fill = 0;
--			rctx->init = 0;
--		}
--	}
--
--	if (fin) {
--		rctx->fini = 1;
--
--		/* Submit whatever is left. */
--		if (!req->result)
--			return -EINVAL;
--
--		ret = mxs_dcp_run_sha(req);
--		if (ret)
--			return ret;
--
--		actx->fill = 0;
--
--		/* For some reason the result is flipped */
--		memcpy(digest, sdcp->coh->sha_out_buf, halg->digestsize);
--		for (i = 0; i < halg->digestsize; i++)
--			req->result[i] = digest[halg->digestsize - i - 1];
--	}
--
--	return 0;
--}
--
--static int dcp_chan_thread_sha(void *data)
--{
--	struct dcp *sdcp = global_sdcp;
--	const int chan = DCP_CHAN_HASH_SHA;
--
--	struct crypto_async_request *backlog;
--	struct crypto_async_request *arq;
--	int ret;
--
--	while (!kthread_should_stop()) {
--		set_current_state(TASK_INTERRUPTIBLE);
--
--		spin_lock_bh(&sdcp->lock);
--		backlog = crypto_get_backlog(&sdcp->queue[chan]);
--		arq = crypto_dequeue_request(&sdcp->queue[chan]);
--		spin_unlock_bh(&sdcp->lock);
--
--		if (!backlog && !arq) {
--			schedule();
--			continue;
--		}
--
--		set_current_state(TASK_RUNNING);
--
--		if (backlog) {
--			local_bh_disable();
--			crypto_request_complete(backlog, -EINPROGRESS);
--			local_bh_enable();
--		}
--
--		if (arq) {
--			ret = dcp_sha_req_to_buf(arq);
--			local_bh_disable();
--			crypto_request_complete(arq, ret);
--			local_bh_enable();
--		}
--	}
--
--	return 0;
--}
--
--static int dcp_sha_init(struct ahash_request *req)
--{
--	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
--	struct dcp_async_ctx *actx = crypto_ahash_ctx(tfm);
--
--	struct hash_alg_common *halg = crypto_hash_alg_common(tfm);
--
--	/*
--	 * Start hashing session. The code below only inits the
--	 * hashing session context, nothing more.
--	 */
--	memset(actx, 0, sizeof(*actx));
--
--	if (strcmp(halg->base.cra_name, "sha1") == 0)
--		actx->alg = MXS_DCP_CONTROL1_HASH_SELECT_SHA1;
--	else
--		actx->alg = MXS_DCP_CONTROL1_HASH_SELECT_SHA256;
--
--	actx->fill = 0;
--	actx->hot = 0;
--	actx->chan = DCP_CHAN_HASH_SHA;
--
--	mutex_init(&actx->mutex);
--
--	return 0;
--}
--
--static int dcp_sha_update_fx(struct ahash_request *req, int fini)
--{
--	struct dcp *sdcp = global_sdcp;
--
--	struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
--	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
--	struct dcp_async_ctx *actx = crypto_ahash_ctx(tfm);
--
--	int ret;
--
--	/*
--	 * Ignore requests that have no data in them and are not
--	 * the trailing requests in the stream of requests.
--	 */
--	if (!req->nbytes && !fini)
-+	if (!slot->last)
- 		return 0;
- 
--	mutex_lock(&actx->mutex);
-+	/* Return the number of bytes left for the core. */
-+	if (!rctx->fini)
-+		return req->nbytes - rctx->nbytes;
- 
--	rctx->fini = fini;
-+	/* For some reason the result is flipped */
-+	memcpy(digest, slot->hw->payload, ds);
-+	for (i = 0; i < ds; i++)
-+		req->result[i] = digest[ds - i - 1];
- 
--	if (!actx->hot) {
--		actx->hot = 1;
--		rctx->init = 1;
--	}
--
--	spin_lock_bh(&sdcp->lock);
--	ret = crypto_enqueue_request(&sdcp->queue[actx->chan], &req->base);
--	spin_unlock_bh(&sdcp->lock);
--
--	wake_up_process(sdcp->thread[actx->chan]);
--	mutex_unlock(&actx->mutex);
--
--	return ret;
-+	return 0;
- }
- 
--static int dcp_sha_update(struct ahash_request *req)
-+static const struct dcp_chan_ops mxs_dcp_sha_ops = {
-+	.prepare	= mxs_dcp_sha_prepare,
-+	.load		= mxs_dcp_sha_load,
-+	.save		= mxs_dcp_sha_save,
-+	.finish		= mxs_dcp_sha_finish,
++#define RAZER_PWM_CMD_GET_SERIAL_NUMBER		RAZER_PWM_CMD(0x0082, 16)
++#define RAZER_PWM_CMD_GET_FIRMWARE_VERSION	RAZER_PWM_CMD(0x0087,  4)
++#define RAZER_PWM_CMD_GET_FAN_INFO		RAZER_PWM_CMD(0x00B5, 80)
++#define RAZER_PWM_CMD_SET_CHANNEL_MODE		RAZER_PWM_CMD(0x0D02,  4)
++#define RAZER_PWM_CMD_SET_DUTY_CYCLE		RAZER_PWM_CMD(0x0D0D,  3)
++#define RAZER_PWM_CMD_GET_RPM			RAZER_PWM_CMD(0x0D81,  6)
++
++#define RAZER_PWM_CHANNEL_MODE_MANUAL		0x04
++#define RAZER_PWM_CHANNEL_MODE_QUIET		0x05
++#define RAZER_PWM_CHANNEL_MODE_NORMAL		0x06
++#define RAZER_PWM_CHANNEL_MODE_PERFORMANCE	0x07
++
++#define RAZER_PWM_FAN_TYPE_NOT_PRESENT	0
++#define RAZER_PWM_FAN_TYPE_4WIRE	1
++#define RAZER_PWM_FAN_TYPE_3WIRE	2
++
++struct razer_pwm_firmware_version {
++	u8 major;
++	u8 minor;
++	u8 patch;
++	u8 hotfix;
 +};
 +
-+/*
-+ * The state is exported in the format of the generic implementation, so that
-+ * it can be imported by the fallback.
-+ */
-+static unsigned int dcp_sha_count_offset(struct ahash_request *req)
- {
--	return dcp_sha_update_fx(req, 0);
-+	if (dcp_sha_words(req) == SHA1_DIGEST_SIZE / 4)
-+		return offsetof(struct sha1_ctx, bytecount);
++struct __packed razer_pwm_report {
++	u8 report_id;
++	u8 status;
++	u8 sequence_number;
++	__be16 remaining_count;
++	u8 protocol_type;
++	u8 payload_len;
++	__be16 command;
++	union {
++		u8 payload[80];
 +
-+	return offsetof(struct __sha256_ctx, bytecount);
- }
- 
--static int dcp_sha_final(struct ahash_request *req)
-+static int dcp_sha_export(struct ahash_request *req, void *out)
- {
--	ahash_request_set_crypt(req, NULL, req->result, 0);
--	req->nbytes = 0;
--	return dcp_sha_update_fx(req, 1);
--}
-+	struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
-+	unsigned int off = dcp_sha_count_offset(req);
- 
--static int dcp_sha_finup(struct ahash_request *req)
--{
--	return dcp_sha_update_fx(req, 1);
--}
-+	memset(out, 0, off);
-+	memcpy(out, rctx->state, dcp_sha_words(req) * 4);
-+	put_unaligned(rctx->count, (u64 *)(out + off));
- 
--static int dcp_sha_digest(struct ahash_request *req)
--{
--	int ret;
--
--	ret = dcp_sha_init(req);
--	if (ret)
--		return ret;
--
--	return dcp_sha_finup(req);
-+	return 0;
- }
- 
- static int dcp_sha_import(struct ahash_request *req, const void *in)
- {
- 	struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
--	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
--	struct dcp_async_ctx *actx = crypto_ahash_ctx(tfm);
--	const struct dcp_export_state *export = in;
- 
--	memset(rctx, 0, sizeof(struct dcp_sha_req_ctx));
--	memset(actx, 0, sizeof(struct dcp_async_ctx));
--	memcpy(rctx, &export->req_ctx, sizeof(struct dcp_sha_req_ctx));
--	memcpy(actx, &export->async_ctx, sizeof(struct dcp_async_ctx));
-+	memcpy(rctx->state, in, dcp_sha_words(req) * 4);
-+	rctx->count = get_unaligned((const u64 *)(in +
-+						 dcp_sha_count_offset(req)));
- 
- 	return 0;
- }
- 
--static int dcp_sha_export(struct ahash_request *req, void *out)
-+static int dcp_sha_enqueue(struct ahash_request *req, unsigned int nbytes,
-+			   bool fini)
- {
--	struct dcp_sha_req_ctx *rctx_state = ahash_request_ctx(req);
--	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
--	struct dcp_async_ctx *actx_state = crypto_ahash_ctx(tfm);
--	struct dcp_export_state *export = out;
-+	struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
- 
--	memcpy(&export->req_ctx, rctx_state, sizeof(struct dcp_sha_req_ctx));
--	memcpy(&export->async_ctx, actx_state, sizeof(struct dcp_async_ctx));
-+	/* The hardware keeps the bit count of the message in 32 bits. */
-+	if (unlikely(rctx->count + nbytes > U32_MAX / 8))
-+		return -EOVERFLOW;
++		char serial_number[16]; /* ASCII string, null terminated. */
 +
-+	rctx->nbytes = nbytes;
-+	rctx->prepared = 0;
-+	rctx->fini = fini;
++		struct razer_pwm_firmware_version firmware_version;
 +
-+	return dcp_enqueue(global_sdcp, DCP_CHAN_HASH_SHA, &req->base);
++		struct __packed {
++			u8 always_5; /* Is this why the channels below are + 5? */
++			u8 always_8; /* The number of channels? */
++			u8 fan_type[RAZER_PWM_CHANNEL_COUNT];
++			u8 unused[70];
++		} fan_info;
++
++		struct __packed {
++			u8 always_1;
++			u8 channel_plus_5;
++			u8 percent;
++			u8 unused[77];
++		} set_duty_cycle;
++
++		struct __packed {
++			u8 always_1;
++			u8 channel_plus_5;
++			u8 mode;
++			u8 unused[77];
++		} set_channel_mode;
++
++		struct __packed {
++			u8 always_1;
++			u8 channel_plus_5;
++			__be32 rpm;
++			u8 unused[74];
++		} get_rpm;
++	};
++	u8 checksum;
++	u8 reserved;
++};
++
++static_assert(sizeof(struct razer_pwm_report) == 91);
++
++struct razer_pwm_dev {
++	__dma_from_device_group_begin();
++	struct razer_pwm_report report;
++	__dma_from_device_group_end();
++	struct hid_device *hdev;
++	struct device *hwmon_dev;
++	struct dentry *debugfs;
++	char serial_number[16];
++	struct razer_pwm_firmware_version firmware_version;
++	u8 cached_pwm[RAZER_PWM_CHANNEL_COUNT]; /* [0, 255] */
++	bool cached_pwm_might_be_stale[RAZER_PWM_CHANNEL_COUNT];
++	u8 fan_type[RAZER_PWM_CHANNEL_COUNT];
++	u8 current_sequence_number;
++};
++
++static u8 razer_pwm_compute_checksum(const struct razer_pwm_report *report)
++{
++	u8 checksum = 0;
++
++	/* Not all the report's bytes participate in the checksum. */
++	for (int i = 3; i < 89; i++)
++		checksum ^= ((const u8 *)report)[i];
++
++	return checksum;
 +}
 +
-+static int dcp_sha_init(struct ahash_request *req)
++static int razer_pwm_send_report(struct razer_pwm_dev *d)
 +{
-+	struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
++	unsigned long timeout;
++	int ret;
 +
-+	if (dcp_sha_words(req) == SHA1_DIGEST_SIZE / 4) {
-+		rctx->state[0] = SHA1_H0;
-+		rctx->state[1] = SHA1_H1;
-+		rctx->state[2] = SHA1_H2;
-+		rctx->state[3] = SHA1_H3;
-+		rctx->state[4] = SHA1_H4;
-+	} else {
-+		rctx->state[0] = SHA256_H0;
-+		rctx->state[1] = SHA256_H1;
-+		rctx->state[2] = SHA256_H2;
-+		rctx->state[3] = SHA256_H3;
-+		rctx->state[4] = SHA256_H4;
-+		rctx->state[5] = SHA256_H5;
-+		rctx->state[6] = SHA256_H6;
-+		rctx->state[7] = SHA256_H7;
++	++d->current_sequence_number;
++	d->current_sequence_number %= 32;
++
++	d->report.sequence_number = d->current_sequence_number;
++	d->report.checksum = razer_pwm_compute_checksum(&d->report);
++
++	ret = hid_hw_raw_request(d->hdev, 0, (u8 *)&d->report, sizeof(d->report),
++				 HID_FEATURE_REPORT, HID_REQ_SET_REPORT);
++	if (ret < 0)
++		return ret;
++	if (ret != sizeof(d->report))
++		return -EIO;
++
++	timeout = jiffies + msecs_to_jiffies(500);
++	for (;;) {
++		/* Synapse seems to use approximately this delay. */
++		fsleep(10 * USEC_PER_MSEC);
++
++		ret = hid_hw_raw_request(d->hdev, 0,
++					 (u8 *)&d->report, sizeof(d->report),
++					 HID_FEATURE_REPORT, HID_REQ_GET_REPORT);
++		if (ret < 0)
++			return ret;
++		if (ret != sizeof(d->report))
++			return -EIO;
++
++		if (d->report.checksum != razer_pwm_compute_checksum(&d->report))
++			return -EIO;
++
++		if (d->report.sequence_number != d->current_sequence_number ||
++		    d->report.status == RAZER_PWM_STATUS_BUSY) {
++			if (time_after(jiffies, timeout))
++				return -ETIMEDOUT;
++
++			continue;
++		}
++
++		switch (d->report.status) {
++		case RAZER_PWM_STATUS_SUCCESS:
++			return 0;
++		case RAZER_PWM_STATUS_TIMEDOUT:
++			return -ETIMEDOUT;
++		case RAZER_PWM_STATUS_INVALID:
++			return -EINVAL;
++		default:
++			return -EIO;
++		}
 +	}
-+	rctx->count = 0;
- 
- 	return 0;
- }
- 
--static int dcp_sha_cra_init(struct crypto_tfm *tfm)
-+static int dcp_sha_update(struct ahash_request *req)
- {
--	crypto_ahash_set_reqsize(__crypto_ahash_cast(tfm),
--				 sizeof(struct dcp_sha_req_ctx));
--	return 0;
-+	unsigned int bs = crypto_ahash_blocksize(crypto_ahash_reqtfm(req));
++}
 +
-+	return dcp_sha_enqueue(req, round_down(req->nbytes, bs), false);
- }
- 
--static void dcp_sha_cra_exit(struct crypto_tfm *tfm)
-+static int dcp_sha_finup(struct ahash_request *req)
- {
-+	struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
++static int razer_pwm_set_pwm(struct razer_pwm_dev *d, u8 channel, u8 val)
++{
++	int ret;
 +
-+	if (!req->result)
-+		return -EINVAL;
++	d->cached_pwm_might_be_stale[channel] = true;
 +
-+	/* The hardware cannot hash an empty message. */
-+	if (!rctx->count && !req->nbytes) {
-+		if (IS_REACHABLE(CONFIG_CRYPTO_SHA1) &&
-+		    dcp_sha_words(req) == SHA1_DIGEST_SIZE / 4)
-+			memcpy(req->result, sha1_zero_message_hash,
-+			       SHA1_DIGEST_SIZE);
-+		else if (IS_REACHABLE(CONFIG_CRYPTO_SHA256))
-+			memcpy(req->result, sha256_zero_message_hash,
-+			       SHA256_DIGEST_SIZE);
++	d->report = (struct razer_pwm_report) {
++		RAZER_PWM_CMD_SET_CHANNEL_MODE,
++		.set_channel_mode = {
++			.always_1 = 1,
++			.channel_plus_5 = channel + 5,
++			.mode = RAZER_PWM_CHANNEL_MODE_MANUAL,
++		},
++	};
++	ret = razer_pwm_send_report(d);
++	if (ret)
++		return ret;
++
++	/*
++	 * The controller's firmware refuses to set any duty cycle lower
++	 * than 33% (it rounds up any lower values to 33%, expect of course for
++	 * the value 0, which disables the fan). Reflect that behaviour here.
++	 */
++	if (val != 0)
++		val = umax(val, 255 / 3);
++
++	d->report = (struct razer_pwm_report) {
++		RAZER_PWM_CMD_SET_DUTY_CYCLE,
++		.set_duty_cycle = {
++			.always_1 = 1,
++			.channel_plus_5 = channel + 5,
++			.percent = DIV_ROUND_CLOSEST(val * 100, 255),
++		},
++	};
++	ret = razer_pwm_send_report(d);
++	if (ret)
++		return ret;
++
++	d->cached_pwm_might_be_stale[channel] = false;
++	d->cached_pwm[channel] = val;
++	return 0;
++}
++
++static int razer_pwm_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
++				u32 attr, int channel, long *val)
++{
++	struct razer_pwm_dev *d = dev_get_drvdata(dev);
++	int ret;
++
++	switch (type) {
++	case hwmon_fan:
++		switch (attr) {
++		case hwmon_fan_input:
++			d->report = (struct razer_pwm_report) {
++				RAZER_PWM_CMD_GET_RPM,
++				.get_rpm = {
++					.always_1 = 1,
++					.channel_plus_5 = channel + 5,
++				},
++			};
++			ret = razer_pwm_send_report(d);
++			if (ret)
++				return ret;
++
++			*val = be32_to_cpu(d->report.get_rpm.rpm);
++			return 0;
++		default:
++			return -EOPNOTSUPP;
++		}
++	case hwmon_pwm:
++		switch (attr) {
++		case hwmon_pwm_input:
++			if (d->cached_pwm_might_be_stale[channel])
++				return -ENODATA;
++
++			*val = d->cached_pwm[channel];
++			return 0;
++		default:
++			return -EOPNOTSUPP;
++		}
++	default:
++		return -EOPNOTSUPP;
++	}
++}
++
++static int razer_pwm_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
++				 u32 attr, int channel, long val)
++{
++	struct razer_pwm_dev *d = dev_get_drvdata(dev);
++
++	switch (type) {
++	case hwmon_pwm:
++		switch (attr) {
++		case hwmon_pwm_input:
++			if (val < 0 || val > 255)
++				return -EINVAL;
++
++			return razer_pwm_set_pwm(d, channel, val);
++		default:
++			return -EOPNOTSUPP;
++		}
++	default:
++		return -EOPNOTSUPP;
++	}
++}
++
++static umode_t razer_pwm_hwmon_is_visible(const void *drvdata,
++					  enum hwmon_sensor_types type,
++					  u32 attr, int channel)
++{
++	const struct razer_pwm_dev *d = drvdata;
++
++	switch (type) {
++	case hwmon_fan:
++		switch (attr) {
++		case hwmon_fan_input:
++			switch (d->fan_type[channel]) {
++			case RAZER_PWM_FAN_TYPE_3WIRE:
++			case RAZER_PWM_FAN_TYPE_4WIRE:
++				return 0444;
++			default:
++				return 0;
++			}
++		default:
++			return 0;
++		}
++	case hwmon_pwm:
++		switch (attr) {
++		case hwmon_pwm_input:
++			switch (d->fan_type[channel]) {
++			case RAZER_PWM_FAN_TYPE_4WIRE:
++				return 0644;
++			default:
++				return 0;
++			}
++		default:
++			return 0;
++		}
++	default:
 +		return 0;
 +	}
-+
-+	return dcp_sha_enqueue(req, req->nbytes, true);
 +}
 +
-+static int dcp_sha_digest(struct ahash_request *req)
++#ifdef CONFIG_DEBUG_FS
++
++static int firmware_version_show(struct seq_file *seqf, void *unused)
 +{
-+	return dcp_sha_init(req) ?: dcp_sha_finup(req);
- }
- 
- /* AES 128 ECB and AES 128 CBC */
-@@ -1107,53 +1020,49 @@ static struct skcipher_alg dcp_aes_algs[] = {
- };
- 
- /* SHA1 */
--static struct ahash_alg dcp_sha1_alg = {
-+static const struct ahash_alg dcp_sha1_alg = {
- 	.init	= dcp_sha_init,
- 	.update	= dcp_sha_update,
--	.final	= dcp_sha_final,
- 	.finup	= dcp_sha_finup,
- 	.digest	= dcp_sha_digest,
- 	.import = dcp_sha_import,
- 	.export = dcp_sha_export,
- 	.halg	= {
- 		.digestsize	= SHA1_DIGEST_SIZE,
--		.statesize	= sizeof(struct dcp_export_state),
-+		.statesize	= offsetof(struct sha1_ctx, buf),
- 		.base		= {
- 			.cra_name		= "sha1",
- 			.cra_driver_name	= "sha1-dcp",
- 			.cra_priority		= 400,
--			.cra_flags		= CRYPTO_ALG_ASYNC,
-+			.cra_flags		= CRYPTO_ALG_ASYNC |
-+						  CRYPTO_AHASH_ALG_BLOCK_ONLY,
- 			.cra_blocksize		= SHA1_BLOCK_SIZE,
--			.cra_ctxsize		= sizeof(struct dcp_async_ctx),
-+			.cra_reqsize		= sizeof(struct dcp_sha_req_ctx),
- 			.cra_module		= THIS_MODULE,
--			.cra_init		= dcp_sha_cra_init,
--			.cra_exit		= dcp_sha_cra_exit,
- 		},
- 	},
- };
- 
- /* SHA256 */
--static struct ahash_alg dcp_sha256_alg = {
-+static const struct ahash_alg dcp_sha256_alg = {
- 	.init	= dcp_sha_init,
- 	.update	= dcp_sha_update,
--	.final	= dcp_sha_final,
- 	.finup	= dcp_sha_finup,
- 	.digest	= dcp_sha_digest,
- 	.import = dcp_sha_import,
- 	.export = dcp_sha_export,
- 	.halg	= {
- 		.digestsize	= SHA256_DIGEST_SIZE,
--		.statesize	= sizeof(struct dcp_export_state),
-+		.statesize	= offsetof(struct __sha256_ctx, buf),
- 		.base		= {
- 			.cra_name		= "sha256",
- 			.cra_driver_name	= "sha256-dcp",
- 			.cra_priority		= 400,
--			.cra_flags		= CRYPTO_ALG_ASYNC,
-+			.cra_flags		= CRYPTO_ALG_ASYNC |
-+						  CRYPTO_AHASH_ALG_BLOCK_ONLY,
- 			.cra_blocksize		= SHA256_BLOCK_SIZE,
--			.cra_ctxsize		= sizeof(struct dcp_async_ctx),
-+			.cra_reqsize		= sizeof(struct dcp_sha_req_ctx),
- 			.cra_module		= THIS_MODULE,
--			.cra_init		= dcp_sha_cra_init,
--			.cra_exit		= dcp_sha_cra_exit,
- 		},
- 	},
- };
-@@ -1162,7 +1071,6 @@ static irqreturn_t mxs_dcp_irq(int irq, void *context)
- {
- 	struct dcp *sdcp = context;
- 	uint32_t stat;
--	int i;
- 
- 	stat = readl(sdcp->base + MXS_DCP_STAT);
- 	stat &= MXS_DCP_STAT_IRQ_MASK;
-@@ -1172,11 +1080,6 @@ static irqreturn_t mxs_dcp_irq(int irq, void *context)
- 	/* Clear the interrupts. */
- 	writel(stat, sdcp->base + MXS_DCP_STAT_CLR);
- 
--	/* Complete the DMA requests that finished. */
--	for (i = 0; i < DCP_MAX_CHANS; i++)
--		if (stat & (1 << i))
--			complete(&sdcp->completion[i]);
--
- 	/* Let the BH work process the finished transfers. */
- 	atomic_or(stat, &sdcp->irq_stat);
- 	queue_work(system_bh_wq, &sdcp->done_work);
-@@ -1188,6 +1091,7 @@ static irqreturn_t mxs_dcp_irq(int irq, void *context)
- static void mxs_dcp_quiesce(struct dcp *sdcp)
- {
- 	stmp_reset_block(sdcp->base);
-+	timer_shutdown_sync(&sdcp->chan[DCP_CHAN_HASH_SHA].timer);
- 	timer_shutdown_sync(&sdcp->chan[DCP_CHAN_CRYPTO].timer);
- 	cancel_work_sync(&sdcp->done_work);
- }
-@@ -1215,9 +1119,13 @@ static void mxs_dcp_init_chan(struct dcp *sdcp, int chan,
- 	for (i = 0; i < DCP_NR_SLOTS; i++) {
- 		slot = &ch->slot[i];
- 		slot->hw = &sdcp->coh->hw[chan][i];
--		slot->in_buf = sdcp->coh->aes_in_buf[i];
--		slot->out_buf = sdcp->aes_out_buf + i * DCP_BUF_SZ;
--		slot->out_phys = sdcp->aes_out_phys + i * DCP_BUF_SZ;
-+		if (chan == DCP_CHAN_HASH_SHA) {
-+			slot->in_buf = sdcp->coh->sha_in_buf[i];
-+		} else {
-+			slot->in_buf = sdcp->coh->aes_in_buf[i];
-+			slot->out_buf = sdcp->aes_out_buf + i * DCP_BUF_SZ;
-+			slot->out_phys = sdcp->aes_out_phys + i * DCP_BUF_SZ;
-+		}
- 	}
- }
- 
-@@ -1280,6 +1188,7 @@ static int mxs_dcp_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
- 
-+	mxs_dcp_init_chan(sdcp, DCP_CHAN_HASH_SHA, &mxs_dcp_sha_ops);
- 	mxs_dcp_init_chan(sdcp, DCP_CHAN_CRYPTO, &mxs_dcp_aes_ops);
- 
- 	/* DCP clock is optional, only used on some SOCs */
-@@ -1294,23 +1203,20 @@ static int mxs_dcp_probe(struct platform_device *pdev)
- 		return ret;
- 	}
- 
--	/* Initialize control register. */
++	struct razer_pwm_dev *d = seqf->private;
++
++	seq_printf(seqf, "%u.%u.%u.%u\n",
++		   d->firmware_version.major, d->firmware_version.minor,
++		   d->firmware_version.patch, d->firmware_version.hotfix);
++
++	return 0;
++}
++DEFINE_SHOW_ATTRIBUTE(firmware_version);
++
++static int serial_number_show(struct seq_file *seqf, void *unused)
++{
++	struct razer_pwm_dev *d = seqf->private;
++
++	seq_printf(seqf, "%.*s\n", (int)sizeof(d->serial_number), d->serial_number);
++
++	return 0;
++}
++DEFINE_SHOW_ATTRIBUTE(serial_number);
++
++static void razer_pwm_debugfs_init(struct razer_pwm_dev *d)
++{
++	char dir_name[64];
++	int ret;
++
++	d->report = (struct razer_pwm_report) {
++		RAZER_PWM_CMD_GET_FIRMWARE_VERSION,
++	};
++	ret = razer_pwm_send_report(d);
++	if (ret)
++		return;
++
++	d->firmware_version = d->report.firmware_version;
++
++	d->report = (struct razer_pwm_report) {
++		RAZER_PWM_CMD_GET_SERIAL_NUMBER,
++	};
++	ret = razer_pwm_send_report(d);
++	if (ret)
++		return;
++
++	memcpy(d->serial_number, d->report.serial_number, sizeof(d->serial_number));
++
++	scnprintf(dir_name, sizeof(dir_name), "razer_pwm_pc_fan_controller-%s",
++		  dev_name(&d->hdev->dev));
++	d->debugfs = debugfs_create_dir(dir_name, NULL);
++
++	debugfs_create_file("serial_number", 0444, d->debugfs, d, &serial_number_fops);
++	debugfs_create_file("firmware_version", 0444, d->debugfs, d, &firmware_version_fops);
++}
++
++#else
++
++static void razer_pwm_debugfs_init(struct razer_pwm_dev *d) {}
++
++#endif /* CONFIG_DEBUG_FS */
++
++static const struct hwmon_ops razer_pwm_hwmon_ops = {
++	.is_visible = razer_pwm_hwmon_is_visible,
++	.read = razer_pwm_hwmon_read,
++	.write = razer_pwm_hwmon_write,
++};
++
++static const struct hwmon_channel_info *const razer_pwm_hwmon_info[] = {
++	HWMON_CHANNEL_INFO(fan,
++			   HWMON_F_INPUT, HWMON_F_INPUT,
++			   HWMON_F_INPUT, HWMON_F_INPUT,
++			   HWMON_F_INPUT, HWMON_F_INPUT,
++			   HWMON_F_INPUT, HWMON_F_INPUT),
++	HWMON_CHANNEL_INFO(pwm,
++			   HWMON_PWM_INPUT, HWMON_PWM_INPUT,
++			   HWMON_PWM_INPUT, HWMON_PWM_INPUT,
++			   HWMON_PWM_INPUT, HWMON_PWM_INPUT,
++			   HWMON_PWM_INPUT, HWMON_PWM_INPUT),
++	NULL
++};
++
++static const struct hwmon_chip_info razer_pwm_chip_info = {
++	.ops = &razer_pwm_hwmon_ops,
++	.info = razer_pwm_hwmon_info,
++};
++
++static void __razer_pwm_resume(struct razer_pwm_dev *d)
++{
++	for (int channel = 0; channel < RAZER_PWM_CHANNEL_COUNT; channel++) {
++		if (d->fan_type[channel] == RAZER_PWM_FAN_TYPE_4WIRE)
++			(void)razer_pwm_set_pwm(d, channel, d->cached_pwm[channel]);
++	}
++}
++
++/*
++ * Serializes hid_get/set_drvdata() and razer_pwm_resume() against
++ * razer_pwm_probe() and razer_pwm_remove(), since hid_driver_resume() and
++ * hid_driver_reset_resume() do not hold hdev's device or input locks.
++ * Ideally, this serialization should be implemented in the HID bus itself,
++ * but for now we handle it here in the driver.
++ */
++static DEFINE_MUTEX(razer_pwm_pm_lock);
++
++static int razer_pwm_resume(struct hid_device *hdev)
++{
++	struct razer_pwm_dev *d;
++
 +	/*
-+	 * Initialize control register. The hardware has to save and restore
-+	 * the contexts of the channels in memory, so that the state of the
-+	 * hash can be saved and restored by the driver.
++	 * hid_hw_power() can trigger a resume before probe finishes
++	 * registering hwmon_dev, and remove can run concurrently with resume.
 +	 */
- 	writel(MXS_DCP_CTRL_GATHER_RESIDUAL_WRITES |
--	       MXS_DCP_CTRL_ENABLE_CONTEXT_CACHING | 0xf,
-+	       MXS_DCP_CTRL_ENABLE_CONTEXT_SWITCHING | 0xf,
- 	       sdcp->base + MXS_DCP_CTRL);
- 
- 	/* Enable all DCP DMA channels. */
- 	writel(MXS_DCP_CHANNELCTRL_ENABLE_CHANNEL_MASK,
- 	       sdcp->base + MXS_DCP_CHANNELCTRL);
- 
--	/*
--	 * We do not enable context switching. Give the context buffer a
--	 * pointer to an illegal address so if context switching is
--	 * inadvertantly enabled, the DCP will return an error instead of
--	 * trashing good memory. The DCP DMA cannot access ROM, so any ROM
--	 * address will do.
--	 */
--	writel(0xffff0000, sdcp->base + MXS_DCP_CONTEXT);
-+	writel(dcp_phys(sdcp, sdcp->coh->context), sdcp->base + MXS_DCP_CONTEXT);
- 	for (i = 0; i < DCP_MAX_CHANS; i++)
- 		writel(0xffffffff, sdcp->base + MXS_DCP_CH_N_STAT_CLR(i));
- 	writel(0xffffffff, sdcp->base + MXS_DCP_STAT_CLR);
-@@ -1319,20 +1225,6 @@ static int mxs_dcp_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, sdcp);
- 
--	for (i = 0; i < DCP_MAX_CHANS; i++) {
--		init_completion(&sdcp->completion[i]);
--		crypto_init_queue(&sdcp->queue[i], 50);
--	}
--
--	/* Create the SHA handler thread. */
--	sdcp->thread[DCP_CHAN_HASH_SHA] = kthread_run(dcp_chan_thread_sha,
--						      NULL, "mxs_dcp_chan/sha");
--	if (IS_ERR(sdcp->thread[DCP_CHAN_HASH_SHA])) {
--		dev_err(dev, "Error starting SHA thread!\n");
--		ret = PTR_ERR(sdcp->thread[DCP_CHAN_HASH_SHA]);
--		goto err_clear_global;
--	}
--
- 	/* Register the various crypto algorithms. */
- 	sdcp->caps = readl(sdcp->base + MXS_DCP_CAPABILITY1);
- 
-@@ -1348,12 +1240,13 @@ static int mxs_dcp_probe(struct platform_device *pdev)
- 		if (ret) {
- 			/* Failed to register algorithm. */
- 			dev_err(dev, "Failed to register AES crypto!\n");
--			goto err_destroy_sha_thread;
-+			goto err_clear_global;
- 		}
- 	}
- 
- 	if (sdcp->caps & MXS_DCP_CAPABILITY1_SHA1) {
--		ret = crypto_register_ahash(&dcp_sha1_alg);
-+		sdcp->sha1_alg = dcp_sha1_alg;
-+		ret = crypto_register_ahash(&sdcp->sha1_alg);
- 		if (ret) {
- 			dev_err(dev, "Failed to register %s hash!\n",
- 				dcp_sha1_alg.halg.base.cra_name);
-@@ -1362,7 +1255,8 @@ static int mxs_dcp_probe(struct platform_device *pdev)
- 	}
- 
- 	if (sdcp->caps & MXS_DCP_CAPABILITY1_SHA256) {
--		ret = crypto_register_ahash(&dcp_sha256_alg);
-+		sdcp->sha256_alg = dcp_sha256_alg;
-+		ret = crypto_register_ahash(&sdcp->sha256_alg);
- 		if (ret) {
- 			dev_err(dev, "Failed to register %s hash!\n",
- 				dcp_sha256_alg.halg.base.cra_name);
-@@ -1374,15 +1268,12 @@ static int mxs_dcp_probe(struct platform_device *pdev)
- 
- err_unregister_sha1:
- 	if (sdcp->caps & MXS_DCP_CAPABILITY1_SHA1)
--		crypto_unregister_ahash(&dcp_sha1_alg);
-+		crypto_unregister_ahash(&sdcp->sha1_alg);
- 
- err_unregister_aes:
- 	if (sdcp->caps & MXS_DCP_CAPABILITY1_AES128)
- 		crypto_unregister_skciphers(dcp_aes_algs, ARRAY_SIZE(dcp_aes_algs));
- 
--err_destroy_sha_thread:
--	kthread_stop(sdcp->thread[DCP_CHAN_HASH_SHA]);
--
- err_clear_global:
- 	mxs_dcp_quiesce(sdcp);
- 	global_sdcp = NULL;
-@@ -1395,16 +1286,14 @@ static void mxs_dcp_remove(struct platform_device *pdev)
- 	struct dcp *sdcp = platform_get_drvdata(pdev);
- 
- 	if (sdcp->caps & MXS_DCP_CAPABILITY1_SHA256)
--		crypto_unregister_ahash(&dcp_sha256_alg);
-+		crypto_unregister_ahash(&sdcp->sha256_alg);
- 
- 	if (sdcp->caps & MXS_DCP_CAPABILITY1_SHA1)
--		crypto_unregister_ahash(&dcp_sha1_alg);
-+		crypto_unregister_ahash(&sdcp->sha1_alg);
- 
- 	if (sdcp->caps & MXS_DCP_CAPABILITY1_AES128)
- 		crypto_unregister_skciphers(dcp_aes_algs, ARRAY_SIZE(dcp_aes_algs));
- 
--	kthread_stop(sdcp->thread[DCP_CHAN_HASH_SHA]);
--
- 	mxs_dcp_quiesce(sdcp);
- 
- 	platform_set_drvdata(pdev, NULL);
++	guard(mutex)(&razer_pwm_pm_lock);
++
++	d = hid_get_drvdata(hdev);
++	if (!d)
++		return 0;
++
++	guard(hwmon_lock)(d->hwmon_dev);
++
++	__razer_pwm_resume(d);
++
++	return 0;
++}
++
++static int razer_pwm_probe(struct hid_device *hdev, const struct hid_device_id *id)
++{
++	struct usb_interface *intf;
++	struct razer_pwm_dev *d;
++	int ret;
++
++	if (!hid_is_usb(hdev))
++		return -ENODEV;
++
++	intf = to_usb_interface(hdev->dev.parent);
++	if (intf->cur_altsetting->desc.bInterfaceNumber != 0)
++		return -ENODEV;
++
++	d = devm_kzalloc_obj(&hdev->dev, *d);
++	if (!d)
++		return -ENOMEM;
++
++	d->hdev = hdev;
++
++	ret = hid_parse(hdev);
++	if (ret)
++		return ret;
++
++	/*
++	 * We keep the controller fully powered for as long as the driver
++	 * is bound, because fans are important for system health and should
++	 * not be suspended as long as the system is running.
++	 */
++	ret = hid_hw_power(hdev, PM_HINT_FULLON);
++	if (ret)
++		return ret;
++
++	ret = hid_hw_start(hdev, HID_CONNECT_DRIVER);
++	if (ret)
++		goto err_hid_hw_power;
++
++	d->report = (struct razer_pwm_report) {
++		RAZER_PWM_CMD_GET_FAN_INFO,
++	};
++	ret = razer_pwm_send_report(d);
++	if (ret)
++		goto err_hid_hw_stop;
++
++	memcpy(d->fan_type, d->report.fan_info.fan_type, sizeof(d->fan_type));
++
++	/* Set fans to 50% by default. */
++	memset(d->cached_pwm, 127, sizeof(d->cached_pwm));
++	__razer_pwm_resume(d);
++
++	razer_pwm_debugfs_init(d);
++
++	d->hwmon_dev = hwmon_device_register_with_info(&hdev->dev,
++						       "razer_pwm_pc_fan_controller",
++						       d,
++						       &razer_pwm_chip_info,
++						       NULL);
++	if (IS_ERR(d->hwmon_dev)) {
++		ret = PTR_ERR(d->hwmon_dev);
++		goto err_remove_debugfs;
++	}
++
++	scoped_guard(mutex, &razer_pwm_pm_lock)
++		hid_set_drvdata(hdev, d);
++
++	return 0;
++
++err_remove_debugfs:
++	debugfs_remove_recursive(d->debugfs);
++err_hid_hw_stop:
++	hid_hw_stop(hdev);
++err_hid_hw_power:
++	hid_hw_power(hdev, PM_HINT_NORMAL);
++	return ret;
++}
++
++static void razer_pwm_remove(struct hid_device *hdev)
++{
++	struct razer_pwm_dev *d;
++
++	scoped_guard(mutex, &razer_pwm_pm_lock) {
++		d = hid_get_drvdata(hdev);
++		hid_set_drvdata(hdev, NULL);
++	}
++
++	hwmon_device_unregister(d->hwmon_dev);
++	debugfs_remove_recursive(d->debugfs);
++	hid_hw_stop(hdev);
++	hid_hw_power(hdev, PM_HINT_NORMAL);
++}
++
++static const struct hid_device_id razer_pwm_table[] = {
++	{ HID_USB_DEVICE(0x1532, 0x0F3C) },
++	{ }
++};
++MODULE_DEVICE_TABLE(hid, razer_pwm_table);
++
++static struct hid_driver razer_pwm_driver = {
++	.name = "razer_pwm_pc_fan_controller",
++	.id_table = razer_pwm_table,
++	.probe = razer_pwm_probe,
++	.remove = razer_pwm_remove,
++	.resume = pm_ptr(razer_pwm_resume),
++	.reset_resume = pm_ptr(razer_pwm_resume),
++};
++
++static int __init razer_pwm_init(void)
++{
++	return hid_register_driver(&razer_pwm_driver);
++}
++
++static void __exit razer_pwm_exit(void)
++{
++	hid_unregister_driver(&razer_pwm_driver);
++}
++
++/* When compiled into the kernel, initialize after the HID bus. */
++late_initcall(razer_pwm_init);
++module_exit(razer_pwm_exit);
++
++MODULE_AUTHOR("Victor Chernyakin <chernyakin.victor.j@outlook.com>");
++MODULE_DESCRIPTION("Razer PWM PC Fan Controller driver");
++MODULE_LICENSE("GPL");
 -- 
-2.43.0
+2.53.0
 
