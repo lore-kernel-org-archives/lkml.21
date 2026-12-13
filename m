@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797138238;
-	b=4tjF5lYmpgS4kaynSyoG3x7067vIrY+dxh/3EVw3ZB4XKWa8LA/dUWhTDLAhlGLiC+at
-	 keYUc8PUCRzyNtFb7K/BRAd0q3VoQBuq3ijLgNOlnfgVdN1aa8sKVkvHCnr5FxpCPQzrO
-	 0RFpe/+gyfkaZkqfu6Rw9RhFhyXNGDEFEJey3SeXJpmoRPkGOgOtOavbYBcGhZgk8nq8d
-	 CikbDa/xHuAjjjiLK6z8XusLzsWt4jlanmDjNpATF/nqT1Qt9vUNivp/DM/NJBBpIJQ6r
-	 wDd7kR57qUwa/iqH/ye/T/YO9scsORyE8ow9jxgrkhPZiWo+I4H0ZxGQqOGgXVmvvkA==
+	t=1797138241;
+	b=NOoT3lpZBKtVQSHQyH5X4XW97VxlUC2xC0pBIpVmt5hTk4kKllDqvavp2HiEDSrPA6IT
+	 XKb3Wz2uuRY9rGD+rlEYvCf+4rc+jz0eMR1V0nPHpbWhxQJc63PzOdTwDV6+pXuatmuZK
+	 NSQi6vo6rKGMa6+xvKbaeEBQOwt2Dbakxjj/TJcYhQ1BDvHnd93nhDeVVMqUviXfTs43j
+	 bPG7bxDHRMoqP9WtkbKRFeX3MTNQw8KM9jQN0vZbaPSgPFMDeGMyE1KgDtPEY/3JAUTz+
+	 wK736oUrYIF0rvldfSKHQwWemuhoZNf4HzDVXXT1oG8FqMdjKrPtgJyqUJ2M8oEJNwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797138238;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797138241;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=P/zw9fzRpEVI1nffwy35yqoLfBIwTaS4+03Fhq9w1QE=;
-	b=ujn/fwWg4k5swVdCtvnOVXUBc3CLTJB33prVbpLxhe6H/2Cz2ryXHEC2vF8Cir0JV9T2
-	 YmvzRWG3v8Z7hQI+EzS4e0yX6rNDcKW41u9GaTLnCaZ+bsHGJteHBW0K2PUC1YKCQp8KZ
-	 gB0vuLq1GVydNTvLVWjKwaIdQfMlmk+P78Yyqbc12aeVTu//bagmPrwPsnPvCZqEACKXo
-	 B2p5ZwHeeNtnPfPaVU/m9rFk/WO/l3hLFa1/6GUE/oQV1poY1h0euSmCAxI3Ahle6DQL0
-	 Nbf3U0KyVrb3Sk0vu/yoIx5z+aOOIYLCE38uC4h5URvOXQpV5eteByPebzx5UtR4DNQ==
+	bh=QciaWUGp+ZHLcnor1BS4O52wcqURIdu9ZwygCfegurw=;
+	b=qSjPMyC6Qfsf7dhpiu/dMnpE5ielqjNbYqi/ipctW/qNdeTPIlKL8wQhwYwPzAjalv2n
+	 cvamB4HZv5CnSctldthqwcfACUafVxIUKXG8w7z8HvnDkXLB+vQupM3EfDEplxAMq0Q4u
+	 9dYI246OikM4wEes1IQlS/A2IfJiHamV6+J7fmbZVCan4G1VOOaF16glJnHMKJoi34yc2
+	 gnhJUlDGyWu5V7cJh/5RlEAB8vOYzCwfRQXV5Tj2BkT4UXINCYeA7YuhprkSvprrCwstk
+	 14HT3lYxmrgBzKh9WBsOGLj/olmGQhfnozKIviDYR+24dPOq14ExslTLob33XG1Jbag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zZKm8dQy;
-	arc=none smtp.remote-ip=209.85.161.43
-Received: from mail-oo1-f43.google.com (mail-oo1-f43.google.com [209.85.161.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AdXIqhbq;
+	arc=none smtp.remote-ip=209.85.210.48
+Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13A9E606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 05:03:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13A9E606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECED9606A32E
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 05:04:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECED9606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zZKm8dQy
-Received: by mail-oo1-f43.google.com with SMTP id 006d021491bc7-71b7b706946so887938eaf.3
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 21:03:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AdXIqhbq
+Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-86428dfb8a9so1337679a34.0
+        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 21:04:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797138237; x=1797743037; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797138240; x=1797743040; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=P/zw9fzRpEVI1nffwy35yqoLfBIwTaS4+03Fhq9w1QE=;
-        b=zZKm8dQyqfeNd2dpSVy5EZuVMBgmtHXyvmefs4fAGYgS2LYDJ0Fs6Fu3fKMe4O3VIh
-         TG0A+wYTr5mKSYU2VJyFaaQKc1GB+SMuuPuqrze0dZWWjVB4Zd/ZkuyIdAjDUC4rbtFG
-         sRW0nPe5z7cbS38dan5aG+hgBDjM80uqzOID/JtMC0iCmVok6ICGYSvfNhJE6xPctn8Q
-         rJa6B867/ej2kzlNp0AgM6Q7yqDb2iJSBlXUzMcnY1qH7McbM1m3lA3UFN8DMRJzo9uJ
-         JXk6F6Zmm8ZGTbeR9l1mB2CDPT71QV+2Dr4NoJi7Pbj/J+HhLWDGybE7ClN96EH5+BJB
-         QBmw==
+        bh=QciaWUGp+ZHLcnor1BS4O52wcqURIdu9ZwygCfegurw=;
+        b=AdXIqhbqWSraBFJ4yrJLXJNNFgqVCBgnZXBJ1Nt01VbCBqybHfcfJxKiSTaFaGp8o8
+         JMNtkRsqaRwDOOlMSmPi7y2nRALchmEoRlGjY1DNuv/e1VCR7b77hx6aszaMo7cHieRR
+         vjhGLR7B6N52PVHPXSdXJRaIsabqXsuyI1yFDIzs3LZjPOsfVAZsRy06MGHQrejOBpSt
+         /WY8bKXSn1t2srhQGLLEYFsPawYFBcCp10QplMPJJDz8tVlzc1KAzVCLecMazF8HmLAm
+         G/sxWO+4btFXrhlxlMmED8oEP8d98h3pfurfyngNd8eLzzN1+Xz2+QfOumLGzvH0cf0U
+         PaFA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797138237; x=1797743037;
+        d=1e100.net; s=20260707; t=1797138240; x=1797743040;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=P/zw9fzRpEVI1nffwy35yqoLfBIwTaS4+03Fhq9w1QE=;
-        b=nnkVn1rnppgnAZFzlwpJ4xjypSZrFIYTt2tmZUFkDGEEXVmKf4ZUPlTUIWQVh7bR6H
-         ATINzkhm4QCzufu9nN3rVSnHywkRfCJ+9OXKCl77P2EldgQ0vMwJK8jOoykBPi0FEqeH
-         T7wzzdexDCYbpD7cr4E5oH0HKQrC86XIO2eXfzNF9kOQE6Q0bJsFrmtGyVjNAlnFvkQV
-         wxXk7Tmu2TSEvLcASv3VxI70HGjoPAFPpr4JyL+rPMLgAhMYS7zArx5IkfLTSoSl4Nmk
-         Ah/7gFhyNlhDPgESog8gAK3+whjkEVjt9pAmfY6KGMEedGjB3Pds0AxfiGF4Qg+KfgVS
-         qY5A==
-X-Forwarded-Encrypted: i=1; AL+hErG6OkolOOPLxuuFVdoVoL6VhnjrNLwX8Rd+owBgInTt5zoVP/PZvo4SdMtP4ekQK48UGt4wEZ+pNq0cfKI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/E4UocSRVHF2K/mginUQcrXPgQzl7fEx7R1PWzp89RPxF6XcSx
-	341DOfw26XynZUG0mTH8SbQXy3OZxviNBjDR4NRSfS7S3yXWAVt3YThc
-X-Gm-Gg: AZFdTZccqqKfPmvObDW7AnwCfkl3vA1+KbgEPfEPsKu6tbY6QjmvjOpHfa7bbLJMd3i
-	cEcGCNwYfr0nqWlOxwKXxd+jbC3d9JGooZDUrtxaaq3CwV8TK3jJ/uQi4CiN/oAReJ6o12xIXgY
-	NlrbWw7ez4XNNDUyresGCXQiT1jFW9GtIA9RXhr/e9kp7fC1qos+Z8Fhwm9y0dkOC5kYXzOB/Xx
-	CFEp941lgp7T+//EhsCa6FYaJLvBZdop6uA2xaCOl7jJdwz7+7VjAlWHMY3FhhhLJ2y3Y66TDL3
-	iqS0m8KtQJf8YOYWX0CgbVhwUPkgaQAD1pcO+eUijHCrRtF1dA8uJHYmc38lNcpceSeL+zf9hFs
-	qbiNJrRNm0bn8ZmhU5xBeMfmAqjAxNCzCBkm/UkVtQyRLZRiaHwlAj5z7Jes70akQmwZt9Vsywy
-	pkG5C/ilOrcAhc0WzC4iyL0bNlwSIIwyZkrwy8zQm1/TfcRJczG+peYiFDFWxN1cf37x2p7R70M
-	L016dIG+Gw6sDxKvYSl5Lrz9fdAF/LtU5mGQyGUPb/hsH6U+18WGPVEQf2cxVyJ/btLRFf4DDY7
-	d/yBOyCwkMxg1kZMH6B/uDfka6DMjX5F1D+HUZKRRWBj1g==
-X-Received: by 2002:a05:6820:1693:b0:700:371e:ee02 with SMTP id 006d021491bc7-71c623c1e64mr3023459eaf.53.1797138236946;
-        Sat, 12 Dec 2026 21:03:56 -0800 (PST)
+        bh=QciaWUGp+ZHLcnor1BS4O52wcqURIdu9ZwygCfegurw=;
+        b=aNAM111meNvvpI3YaLDN22xuNh1TgdVDpRiugR2+K8/TQC7rN91pzjhqkB5m1U6Tvu
+         v3cftJwdtT7gtnqsl8+G54MAUfImSM3DW9ZkHAX6ZqG26VaWs55rIPhiLabCk6j6TmdF
+         teQv92Vudw/IHCaqZye3gD8mRlQv9i4ierxqYOxj6tnvU5e9ISxbwI+L273FPYywTrMT
+         5xL1k0p9N6HDZ4R0iRqQIJhZ0rIO2xB3SxQG0gOBLF1nOgeC5t+4g917jPObes8slGGR
+         UTfbKNXtxM5KStkVK6/jET3byTsUzotQNSpx+pFXK78Yr2yPfcsATbhYCrILN7C3iFyu
+         R9ug==
+X-Forwarded-Encrypted: i=1; AL+hErET713DOmDApdbE93nx1LscLT7JPBe+C0gXaDUcOwomLlyOTIZ9pd57gKIiqZK9CfN5U03YQUlSKBfCSYE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/086COi31P5ACMwPxMZ0RTHjfWOY5kctpBwZsrwKhk1ewmJVYT
+	3h8ePphX7v6qIAr3GC6+x2ZI5MvoIs+65/5+QfMGFAiTJc9YwptT8628
+X-Gm-Gg: AZFdTZdNOiGhhZ1zt4aHCpLZMG/VH3nZir4ZS2/9qINlnoASsuAobmRJRl4pjMlDJi3
+	iGRWSBaulgv9t1zhabJB0xtR97ZlMXTWtHLsESuX6lJxuS0J6DMWAFeyw8mBOouCa+OeAm7Mebq
+	A+Ik987Wg4mNIakod4ROgmvoNChdM/3E6BmrD90USyx4o1JP9N2/6SVUWs7OTDP9fhlddTA5edO
+	kZZ9NF3zzl0oMyt00JI5sX6HqHzO9zpYNUxc6ZQ+ouIMgQNau3lbeNBnnO4d2lmJJc9+yCuof/k
+	Fxri6p8SQLFZVB5GGp3wO+hLXrJyzTHfEp1PmyDEyp/OsHfjVugP8+Zd0tgbhB6Kzb18HTsa6n9
+	NzcwXC9AKPLDCeiEG61s/vPqLnft2VS/C+osWjs42kUFS+jtXzWGzTXlBWaFUB+SuoLnynTzpJW
+	5FhCrURpcoIOaOzKHPLA/5iMR22S8wjMrn87LGEL2ScaplWNwccETn/vVEECIg0SIx+rio28Jic
+	pgE6WuLGDjoYhnif8hOdhoRzb6l/sJD8GGiAXzOqT9b9b70CesizvXnHIb5h3CpXeXuVApvaOJr
+	xiyjwzCXD4nXHxKy/7O1gwAr/cAICypd82V8xpFLNFCipw==
+X-Received: by 2002:a05:6820:8c5:b0:71b:cf57:2041 with SMTP id 006d021491bc7-71c62631efcmr2597414eaf.88.1797138239846;
+        Sat, 12 Dec 2026 21:03:59 -0800 (PST)
 Received: from localhost.localdomain ([2600:1702:4ff0:baa0:5054:ff:fe3d:4ddb])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c5daa0a88sm3766640eaf.3.2026.12.12.21.03.54
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c5daa0a88sm3766640eaf.3.2026.12.12.21.03.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 21:03:55 -0800 (PST)
+        Sat, 12 Dec 2026 21:03:58 -0800 (PST)
 From: Will Porter <mrwillporter@gmail.com>
 To: Takashi Iwai <tiwai@suse.com>,
 	Jaroslav Kysela <perex@perex.cz>
@@ -87,9 +87,9 @@ Cc: Christian Ruppert <arc@gmx.li>,
 	Neil Andrews <neil@androos.io>,
 	Nikita Tarasov <nik@tarasov.top>,
 	Etienne Robert <etiennerobert33@gmail.com>
-Subject: [PATCH v4 01/22] ALSA: mixer_evo: Remove double end marker device list
-Date: Sat, 12 Dec 2026 23:03:13 -0600
-Message-ID: <20261213050334.4145299-2-mrwillporter@gmail.com>
+Subject: [PATCH v4 02/22] ALSA: mixer_evo: Fix endianness of boolean inversion
+Date: Sat, 12 Dec 2026 23:03:14 -0600
+Message-ID: <20261213050334.4145299-3-mrwillporter@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261213050334.4145299-1-mrwillporter@gmail.com>
 References: <20261213050334.4145299-1-mrwillporter@gmail.com>
@@ -106,32 +106,33 @@ Content-Transfer-Encoding: 8bit
 
 From: Christian Ruppert <arc@gmx.li>
 
-The evo_devinfo array accidentally contained two end-of-array markers.
-This isn't harmful but not very clean. Remove one of them.
+Bugfix: The optional inversion in snd_ctl_evo_boolean_set was in the
+wrong endianness domain (CPU).
+Move it to LE domain to make it work on all machines.
 
+Fixes: 025877a3833d ("Add Audient EVO4 mixer quirks")
 Signed-off-by: Christian Ruppert <arc@gmx.li>
+[will: name the changed function, snd_ctl_evo_boolean_set; add Fixes]
 Tested-by: Christian Ruppert <arc@gmx.li>
 Acked-by: Christian Ruppert <arc@gmx.li>
 Signed-off-by: Will Porter <mrwillporter@gmail.com>
 ---
- sound/usb/mixer_evo.c | 4 ----
- 1 file changed, 4 deletions(-)
+ sound/usb/mixer_evo.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/sound/usb/mixer_evo.c b/sound/usb/mixer_evo.c
-index c327b82c8d2d6..26846108a3e1a 100644
+index 26846108a3e1a..dc1bec71779ca 100644
 --- a/sound/usb/mixer_evo.c
 +++ b/sound/usb/mixer_evo.c
-@@ -196,10 +196,6 @@ static const struct evo_devinfo {
- 		.usb_id = USB_ID(USB_AUDIENT_VID, USB_EVO4_PID),
- 		.controls = evo4_controls,
- 	},
--	{
--		.usb_id = USB_ID(USB_AUDIENT_VID, USB_EVO4_PID),
--		.controls = NULL,
--	},
- 	{ 0 } /* sentinel */
- };
+@@ -318,7 +318,7 @@ static int snd_ctl_evo_boolean_set(struct snd_kcontrol *kctl,
+ 		int ret;
  
+ 		if (ctype->invert)
+-			buf ^= 0x1;
++			buf ^= cpu_to_le32(0x1);
+ 
+ 		ret = snd_evo_get_cur(mixer, value + i, index,
+ 				      &rbuf, sizeof(rbuf));
 -- 
 2.47.3
 
