@@ -1,65 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168213;
-	b=4fz1gBQHbaWBgiSg8M3tiT+vwCfnVYtM8+YOeukvAwIDB5iFsg0Oy4haFbcvcALRCASa
-	 J3EKZS2cb+SmL+08lWiAw5hnZQa1I1CWOQ2rE3Fs9nugpmPRXxbGhzz0Eyjqn32RZHzpg
-	 RfrRrkO0JWLJf6XdLFo49fnryguzMo6wCwROzLhr/1ZcJTktrAGnCF776HiNYXiOhFYLC
-	 KW1CKnI6QdPF0AUFaHYwQJ1PoKyXM/UQK20m4bEP4rtn3ubPmSqem4UOBGg+94sk7pS+c
-	 7YxtVq+syhtZv65tIrD5MYpqXJmQwDlfmUee0fhSC7942I9Kw8z3YEKXAz0mWIWfAYA==
+	t=1797168216;
+	b=oGHfcs54TWRi7ojVZgU23EzUxqFm7mHoLi/OL5baWO37pHa53YxgGSAqmzCPa5Wfo05v
+	 ZOcRUnKtSnNNFe6h+crCBs6/wqWVMHEFO6AcA4EsticI1MSRP0yYGXCUGgcD8/SovZoOb
+	 6dgnR55H+GvCBg0LkOD4PjTzLeKGa9FgSabD/wxeCuqJn9SFYZ488rQJGM9BttltdgfBf
+	 m1mj6ghKgWcuAxUZP2K5KIPGj7XFRRnvQawex6hu6IcmfOTInI7bwX+SeocYQWg0f6Fzq
+	 MUFS3WnQ79ci4+V0rJa/dkeI5xTSHFFNGMRVUyK8+ASBvqTIs/oMuydxodGpxwRfFuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168213;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797168216;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Xa7s4FgMcnTmKypNW5Z+39Uhd8o+GUXW7bnWnhC4z3s=;
-	b=UyTz/7XoLrwnfIqkLodmNUQP60x5FXsLusH6tfQHVgQEzuyiabBwDK6JcJSLmeLJ+p4+
-	 9wMAEx41ve5S2Jp1p4KIth1yi0Iy3K6kmP8oOYZafUaUXpBmzjGrVpNLtLjdY95Qar2FJ
-	 K4biwlWLoz9Ow0FA4pK1vUmbBWIhlDEiYhD4EFyFiGYW4fUCKg5nnOMWl6ZKfYAPLoELw
-	 vo8q7pfVhbH28K1C4tFIXnHE6wdBMltINDr59wsDkGcnKYPQsfnmgQ9IVEvNrPY7eydui
-	 qqx8RXwXnIlmS8dYji9DKduCKEonJhCuolG2FjOCNne3Qxw6PVSQQXETa1OBcYvTStg==
+	bh=dEoSQHu4f2mJKO4WTidDy11gBzL9Z18dFSsZ+90TpL4=;
+	b=2cl/To8OzyP0wazFoFxYviiBh42RFLKbg9X3wiMeIHcsq3QqxvfcmBD1wQtNtQ41NOMJ
+	 DRIipyIfkoMaW/bVlvhaJCvPGocm3z+iT37CvF3n847oT/5yNKpfbm1VKHabfmRbO6SI2
+	 SMItpQByitQpV/1zXlcp2YZRLci0TGeTcihU754P5P+T6fGH7AtJijLJiQLNM6jkCH+mx
+	 aHiYxMeSsYNDQJQXgmWVCwW0ZqzHdQr74FAtZIpt38D9PjhuFKyygjyLk/CFk0koN4IS2
+	 u3FKYBb3/jjHFfSPL/MyDk1XgsyWB5sopHUP7CxS/dnIrRXooPX1pdlKA79faLkEDDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JT/5wUt2";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ojfE9nPf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CD97606A336;
-	Sun, 13 Dec 2026 13:23:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ED6F606A680;
+	Sun, 13 Dec 2026 13:23:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JT/5wUt2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C638D1F0156D;
-	Sun, 13 Dec 2026 13:23:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ojfE9nPf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDE471F0156D;
+	Sun, 13 Dec 2026 13:23:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797168213;
-	bh=Xa7s4FgMcnTmKypNW5Z+39Uhd8o+GUXW7bnWnhC4z3s=;
+	s=k20260515; t=1797168215;
+	bh=dEoSQHu4f2mJKO4WTidDy11gBzL9Z18dFSsZ+90TpL4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JT/5wUt2Xl8KpqSAdFUaYo0GstVGgh7/uXIj8cqcRbCgXLNzlIy7KM+ug70WjS2Hp
-	 8fqozluWC6kK6qQdKtPK+3VgXj0cE/kZCiUcR6FUhzfSJcZxLVTe2WnrWMeu9so1aN
-	 E8SSIUJE1ZT6pVi25dR6VqPg4eL9TW4wQr+awcZh2jyrp2ei59P4p2J1X87rhR1idQ
-	 rR5tDx6z8BrkL11dQc1WeM2XP9of7ALvJxlH+4bsGcXfDFyfKxKrrw8rFIhCqmhhHQ
-	 6oljKcS7xB27yKWbcSU/cFhaSMEaUBkAmTY3M8TK6lElpsptli1E0k18k7JwsSY9i6
-	 CGMUgZZmZvQdA==
+	b=ojfE9nPfJRagwzPb4P7TLFCknM5UiO8YQI+IRWClxZC+gXTL2yVDMyniNdfVMdJ+S
+	 CWyUGcN5FVIOFs0tlODZrYIKyqNZIDTqfWiFTdxqRRqdTbyxLNz2GbzKnjmZUMETe1
+	 GAdDw1EPZNGw/O/ZgdMf6g09SiEpdD7eiMYzZ8vSexZpbPp7gKWWnt4BGIcI08Lwro
+	 pIx9mA6ZEGxrCdeA9DmM6lt4I1wWRpieF8FrOO+wpVX2WIO3+scAAHx3Be6Q9JoKOu
+	 sR4nXJjFl69ZrUHcFgcRV8/3TfXbbIo+u0Z11Cqzpjl5agKz/r0WJvBXhTOSsdzu+d
+	 j3yMCMzFE0lzQ==
 From: Will Deacon <will@kernel.org>
-To: linux-arm-kernel@lists.infradead.org,
-	Kevin Brodsky <kevin.brodsky@arm.com>
+To: Ji Sheng Teoh <jisheng.teoh@starfivetech.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 Cc: catalin.marinas@arm.com,
-	mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Linu Cherian <linu.cherian@arm.com>,
-	Mark Brown <broonie@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Yeoreum Yun <yeoreum.yun@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] Add test for atomic uaccess with permission overlay
-Date: Sun, 13 Dec 2026 13:22:43 +0000
-Message-ID: <179711346586.3162941.2347505045027959429.b4-ty@kernel.org>
+	stable@vger.kernel.org
+Subject: Re: [PATCH] perf: starfive: Fix potential per-CPU memory leak on probe failure
+Date: Sun, 13 Dec 2026 13:22:44 +0000
+Message-ID: <179711016910.3130200.9292157172352121501.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261119-poe_futex-v3-0-0baeb0aee0d9@arm.com>
-References: <20261119-poe_futex-v3-0-0baeb0aee0d9@arm.com>
+In-Reply-To: <20261111-e5624093d6-perf-starfive@mail.sdu.edu.cn>
+References: <20261111-e5624093d6-perf-starfive@mail.sdu.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,24 +69,21 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Thu, 19 Nov 2026 10:56:17 +0000, Kevin Brodsky wrote:
-> POE is not currently enabled at EL1, but my series [1] protecting
-> page tables does exactly that, and it has revealed an interesting
-> issue.
+On Wed, 11 Nov 2026 20:23:16 +0800, Guangshuo Li wrote:
+> The per-CPU hardware events remain allocated when a later probe step
+> fails, although the device-managed PMU structure is released.
 > 
-> Regular uaccess uses unprivileged loads/stores, which have overlays
-> applied and are checked against the user's POR_EL0 as intended (same
-> restrictions as when accessing memory from userspace). In some
-> cases, such as atomic operations when FEAT_LSUI isn't available, we
-> need to use privileged L/S with PAN disabled instead; overlays are
-> not applied in that case.
+> Allocate the events with devm_alloc_percpu() so failed probing releases
+> them after the interrupt handlers have been removed.
+> 
+> This issue was found by our static analysis tool under development.
 > 
 > [...]
 
-Applied new selftest to arm64 (for-next/selftests), thanks!
+Applied to arm64 (for-next/perf), thanks!
 
-[2/2] kselftest/arm64: Add test for atomic futex uaccess with POE
-      https://git.kernel.org/arm64/c/8883e24372ec
+[1/1] perf: starfive: Fix potential per-CPU memory leak on probe failure
+      https://git.kernel.org/arm64/c/243776f9c143
 
 Cheers,
 -- 
