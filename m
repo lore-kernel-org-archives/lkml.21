@@ -1,63 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797198270;
-	b=j+BesbysfRPctP9XQxHYHtea8qvbo1dSadR2oVVNLAbIz4zsF3nAPXJbZ+LYhJhPdeBX
-	 QfYQcQlUsvy1sI8XW++Aj5CPMZs7dH/0AjeX+o/SXv06KubMZ8RKI+0bdoSzs3n492oXL
-	 fR0sjLWhVg7dLwbwU0Lim9v56OyQtxwfUweVXXGpxZv/8gYDnzlBpQYd2GntQB/jWL6Pd
-	 vS8j1sPjxDn79+h30zqsQfcTNPorafUymHb4LZyddwGIqFd68jEa2CAMs9HoJaxO7Floy
-	 2bpSHLFjxZVOexz/ae6A1gzHdz6NW27bB0uFdB7cWqTN/yLbQuSWgcx8NuWHFoiR/1A==
+	t=1797198454;
+	b=fK/GW8TJluamgxP8sYi8ARSZ2r7Jb5a9fUcjUz7eLiD/rvOOsPh3QE9LNJ3aBtctishS
+	 gBCSkhbtEe0+TqB2HvtWb0ZG3Nf0AicG4LnEWktzG5sy5q15FjdluNSeBXpQUJ2z7p+Bq
+	 1ffrw0LbDuF0WByJAYhALr1UVeg5iW0d3w2/w3xw6KI6ms+mQTHMO/8nOl0MyA7AYtJZQ
+	 a/kSVdiPfPG2MPljXGiAGD6NqzKGoTq4M6m1P9rluFt+AW5pR5fBvfE1QHdlmTizMXneB
+	 qF/cRXRmIUeTxCfu38mlcbzhgDGn7iq4xhNDYxT3XMNkdW0BPzyq69MFKqNu8ArXsaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797198270;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=viT4h6nrPVSSEZKVuPjFsMYyVC2KEqmD3c8QtLUMj0M=;
-	b=TLeoPQuh7UMAcdZt5vDteerrLTHAcKNDMsgxg+kWRwxQR+Mhz8Dw/Y9MskQe3jin1Vza
-	 uaiqNVtY3pogb1G6jH0yFe+5WLDszoZmxiaAnydCsW7lv6DIcDVLruHwZ6/P8dy9ZI9TH
-	 5ydSY9YAK/UAtr7s/ImQCbSsIHaTA1UG8K5sbPquV8pNw0ZmBOeQ3n3QUoVdGH24efU34
-	 Sd9bE2UwaCOb9VRSrcp8OerszSRWVgbcdff8aiTLUUb4yFprOt1OnJsmzJeO6otkqKKau
-	 ZBv2MWfA2dS9rUEeqY1bb183xJ5ptUmOgxKeOkqBStxjazR87OMdx+tF+EsbSNYYM4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797198454;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=ra11YUsuM3CbMqQKArKFS/P5WZ9GKpqkqL0HSd4oLIA=;
+	b=aPa7rxPULlQXvznI4ljo6irPhz2InYhxafdoEESlocMzbNqcXCSDqiaoCI036rHrM6qM
+	 uEq6ilRWqU49M9jCVdUF7gRxEu2wowQgnnQaQSrtTaIKQZybK3+7YyOWPKe9jjv3LSOQD
+	 gA1wEoN1M6zTV8u5Ao3P/5bLmkgFI9Fv9nne5nRevlEMfHvWMV71hXOvQTBSImYn7iXyt
+	 IBx/wiro5t2aGy+iVquCgZ3J1hwlLM+cUUZCjL6vcJHB4bR9mc7pmk14XBYepyDi3LruW
+	 0SBv0GkRpBclDYQnLFP+w+1I1k/LMqdpziVmMtkItRitQvlkh8+6bQUeNBNwYla9SlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=P+Ml+l0r;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEmfdkMx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F001606A699;
-	Sun, 13 Dec 2026 21:44:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F001606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A45F606A32D;
+	Sun, 13 Dec 2026 21:47:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=P+Ml+l0r
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=vi
-	T4h6nrPVSSEZKVuPjFsMYyVC2KEqmD3c8QtLUMj0M=; b=P+Ml+l0rIV5ikj2K2k
-	EshJZUHTHlfpMu0MqJLwf0/5XGlGxGfRrBxfmh6RjvFS028pTUb7ggZn2dFS54wQ
-	ShBtUe+iZOOHG+Io1wet/npQn3jE5dzTD6+KwhZJO4GfXUgRwHG/CNsPV1rCsO8e
-	ZMY0PloXGYnQJqdIDNEGtV4vk=
-Received: from localhost (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3X3SkER9rhDwQOw--.17850S2;
-	Mon, 14 Dec 2026 05:44:05 +0800 (CST)
-From: Yong Zhang <zy349931@163.com>
-To: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	robin.clark@oss.qualcomm.com,
-	lumag@kernel.org
-Cc: dmitry.baryshkov@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Yong Zhang <zy349931@163.com>
-Subject: [PATCH v3] dt-bindings: display/msm: dsi-controller: allow runtime reparenting
-Date: Mon, 14 Dec 2026 05:44:03 +0800
-Message-ID: <20261213214403.18376-1-zy349931@163.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEmfdkMx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6771F1F00936;
+	Sun, 13 Dec 2026 21:47:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797198454;
+	bh=ra11YUsuM3CbMqQKArKFS/P5WZ9GKpqkqL0HSd4oLIA=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=cEmfdkMxbFfPOBwqmAyiX+CXCGNPe9PHcsP3kjcsNk5Bs5bnEWX9jswiegWuN7kOH
+	 weprFhzNFPlN+V/22y3OM7ubi4PK17mkhmpA3zO4idUIquPF9cIwjsLRnx7+1Ci7o6
+	 ZvzhbiYeNn0YAgoizp9eeCYCrwZXSO44VSUBS2jAiRya+yZgfUYnWt0aey+K4M+hHm
+	 CzDNICvsJ4gzmi4lHLpsKad6JD56pFa3G9JAMP01eDS3c5SFvNDh8JNF1rTFDibMl5
+	 Mqwqkra/LdRJuM1Knt1Mzk4Lsadr2YeCQo2N0Ozr1Sa4JX8341rTWR+qGo9rMjiuuw
+	 es6K8SXjqb33w==
+From: Namhyung Kim <namhyung@kernel.org>
+To: acme@kernel.org, will@kernel.org, bwicaksono@nvidia.com, 
+ Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Cc: john.garry@linux.dev, james.clark@linaro.org, mike.leach@arm.com, 
+ leo.yan@linux.dev, peterz@infradead.org, mingo@redhat.com, 
+ mark.rutland@arm.com, alexander.shishkin@linux.intel.com, jolsa@kernel.org, 
+ irogers@google.com, adrian.hunter@intel.com, sauravsc@amazon.com, 
+ linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261210032150.559129-1-jiangtianfeng@linux.alibaba.com>
+References: <20261210032150.559129-1-jiangtianfeng@linux.alibaba.com>
+Subject: Re: [PATCH] perf vendor events arm64: Fix Tegra410 load average
+ latency
+Message-Id: <179719845336.346765.1981018567728153942.b4-ty@b4>
+Date: Sun, 13 Dec 2026 13:47:33 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,97 +64,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3X3SkER9rhDwQOw--.17850S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Kw18tw1xZr4UKFW7uF4rXwb_yoW8trWfpa
-	13AF1rJw4Utr13Z34kt3WkAw4fCrn5tF17Ar17X347Xan0y3W8Xa4ak34kWay3JFWIvayf
-	WF13Wr9FgF97ZFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JU1wZwUUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6QUQFWsfEaWLCAAA3q
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-The DSI hosts on sm8550, sm8650 and sar2130p can take the DISPCC byte and
-pixel source clocks plus the PHY PLL clocks, and reparent the source
-clocks once the PHY has been enabled.  Add those clocks as optional
-clocks for these compatibles.
+On Thu, 10 Dec 2026 11:21:49 +0800, Jiangtian Feng wrote:
+> The load_average_latency metric divides the number of outstanding loads per
+> cycle by MEM_ACCESS, which includes both reads and writes. Since the numerator
+> tracks only loads, stores incorrectly reduce the computed load latency.
+> 
+> Use MEM_ACCESS_RD as the denominator so the metric divides outstanding loads
+> by the number of load accesses. For example, 100 outstanding-load cycles from
+> 80 loads and 20 stores currently produces 1.0 instead of 1.25 cycles.
+> 
+> [...]
 
-Both forms stay valid: the legacy six-clock form with
-assigned-clock-parents, and the new ten-clock form which does not need
-them.  The clocks property accepts exactly one of the two counts, so a
-partial list is rejected.
+Applied to perf-tools-next, thanks!
 
-The assigned-clocks description still applies to the legacy form, so it
-is left unchanged.
+Best regards
+Namhyung
 
-Signed-off-by: Yong Zhang <zy349931@163.com>
----
- .../display/msm/dsi-controller-main.yaml      | 40 +++++++++++++++++--
- 1 file changed, 37 insertions(+), 3 deletions(-)
-
-diff --git a/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml b/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
-index e4fd1cbbd..83e2e77a5 100644
---- a/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
-+++ b/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
-@@ -347,7 +347,6 @@ allOf:
-               - qcom,milos-dsi-ctrl
-               - qcom,msm8998-dsi-ctrl
-               - qcom,sa8775p-dsi-ctrl
--              - qcom,sar2130p-dsi-ctrl
-               - qcom,sc7180-dsi-ctrl
-               - qcom,sc7280-dsi-ctrl
-               - qcom,sc8180x-dsi-ctrl
-@@ -362,8 +361,6 @@ allOf:
-               - qcom,sm8250-dsi-ctrl
-               - qcom,sm8350-dsi-ctrl
-               - qcom,sm8450-dsi-ctrl
--              - qcom,sm8550-dsi-ctrl
--              - qcom,sm8650-dsi-ctrl
-     then:
-       properties:
-         clocks:
-@@ -381,6 +378,43 @@ allOf:
-         - assigned-clocks
-         - assigned-clock-parents
- 
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - qcom,sar2130p-dsi-ctrl
-+              - qcom,sm8550-dsi-ctrl
-+              - qcom,sm8650-dsi-ctrl
-+    then:
-+      oneOf:
-+        - properties:
-+            clocks:
-+              minItems: 6
-+              maxItems: 6
-+          required:
-+            - assigned-clocks
-+            - assigned-clock-parents
-+        - properties:
-+            clocks:
-+              minItems: 10
-+              maxItems: 10
-+      properties:
-+        clock-names:
-+          minItems: 6
-+          maxItems: 10
-+          items:
-+            - const: byte
-+            - const: byte_intf
-+            - const: pixel
-+            - const: core
-+            - const: iface
-+            - const: bus
-+            - const: dsi_pll_pixel
-+            - const: dsi_pll_byte
-+            - const: byte_src
-+            - const: pixel_src
-+
-   - if:
-       properties:
-         compatible:
--- 
-2.56.1
 
