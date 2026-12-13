@@ -1,117 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.242.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797154429;
-	b=Cmed+dypjRiC4l5QZc0snU3ebbZ8dcz2ccaMpIg/Lf7zIfmAiJIcfgmLk4cS8CQWON3A
-	 1Lo/S7nPLYx+cfoNeCOipANWr3vOCJcXpv+lWjZHxJ8Hei+ragYtfWem4bwLrWCMKNIwH
-	 KyNcJ5g6ibEr1Rur4lmsNgBRplXyYmeLkH5ii428NiD6DLhYeg9lLJhLU4oRIh5dlXA6C
-	 UIOjQfW9JkxnGWVFkapNQqGcfGLUAiVOBmf/YHSU1cT41tPNI9kiJQCYOrpgDHpY0/rkX
-	 hLYB9fl/Kcl+mQ6zbKVrY2aP7Xeyn1+8cTyT8o2R16zeKS4N9bC89yc9cBebuYXtN3w==
+	t=1797154793;
+	b=RqMYl/P1mMIsIppZgDKmE5msnanE+PsrUCtb789L71+kt08hl8DUZMtCTLhatgf3YKjX
+	 WbcQKXyqoncLZmMW4/Ojd17ZXmt+SvDVs3T3D/Hz3+dn8+jjyrY5jnFujcJxDytikc3iz
+	 JxwJFkJ1D1GoalWdTILW2xoDxDzjYq3FgVguUhZjAzSXXg+G9InKPcyeRJLpMjKu0bpok
+	 umTd3L7ayeS1GW1HCy/ot+Dzyc084Z4akppK1N7Kd469jMUbb82Km7vipRR1lXEbBHRf4
+	 K4fbn/UJE71V86b6S9/CTj5WOKHE5eiQ6Bn/vqu5rF6SwvIRZK0pFznOqOj7yjhjDvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797154429;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5EFQfinBI2DsQ1ZQWGbpYJETC8Y7k/C6lNLHi3WjYzY=;
-	b=3jSJby6UKRU/df69t51LdLdhmbxrxrzg61bdI3rVdJYp8PXoXrJmqR5ByNVemXOf+e7y
-	 3t3g+LyhCDs3npRzhJ/UblxejV8bjYmQ7fRpJELL7QzuM2Nz0spf0x10zkLTqeiK7LCF3
-	 v5gRWFraqYU+mSSogBdVJ5+cprPfOK+tYNK4k8Blx3UkaJNzVBJVLliOil5ZOIEI+938a
-	 HEEdoyTEiWBNddheFVklEzamDUh0cRFxx9K7zamTDg8vNfC0MHTDYFmJWJb/BzQHYYnNE
-	 iP+OJMJJYK7urGQaHwY3vtk3iEUSjY1emA2X/Xa3byXt1jtKNgN4mz61+JqEs3Pjbtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797154793;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer;
+	bh=NPyQHBupX8210xRjK6vj4qyzYiwX2xIw0XIpUq3wT4Y=;
+	b=44Ewlcm9sZA7SoIyKwhX7V2StE3rFbb1bAKCQsiZW2if2zMrLAAm+M/Jwznrsa4NsZU6
+	 MIkQ+syMb8ycyB8CBD5+JEdXUzlKJZ6lvn5SdxjXuHZF3VRRowUsRAHsTljlAR8FXrc67
+	 c9OBXeb2eMAjOOfItzE4TkG4N61d+HM+KIKX6ObMm7eFrKFTroi3xRoe3R4DY5aJvs8QM
+	 vqn4EiG3uTa5lZo0zQEPW1BZOz3D3yYKnuAiGRKf3l7XqxVSI1E6Kqu6ZJACZwoWuFSgn
+	 OLBYXa0kMC+erjnb6hVRzPTxGEtYAA8ISq4UQ8P9wP2gjHI8khPE693V2Lp2iOQpNmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=A7frNsl4;
-	arc=none smtp.remote-ip=106.10.242.37
-Received: from sonic303-20.consmr.mail.sg3.yahoo.com (sonic303-20.consmr.mail.sg3.yahoo.com [106.10.242.37])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFixi446;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFA3C606A32C
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 09:33:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFA3C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01466606A31D
+	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 09:39:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=A7frNsl4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797154427; bh=5EFQfinBI2DsQ1ZQWGbpYJETC8Y7k/C6lNLHi3WjYzY=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
- b=A7frNsl4KmsF74MEtMSZTw/lr1DaHD2H5D28lMsRnIbXV4hnXT65zhiEH4zZX6v4mbZ+43TOV6+
- b0jR54RF1JzYtcPUnXJd9gJ+kVXfr69FH3/v+ASC+Yp7KliBX8zpChI1j+Z8G/sgZe5TRSjxPKJ0b
- V6V8Np3HF3b9thKX0dYsIaK0sDLB8dQ9dBcpUlAvNBMo5Iolcuf7BGbOtZC6j4ejgAzPTjhIGFS62
- GzKGcHLxr1zZwlA3Xi+4jvaNUwM20cGum4qKWkBrJWrr5emzrnGSA0xt0VSbK5MzFORzQsXwzxjWo
- DDDkOn3uzQ8LVlzKcMYF10iUYD7qN+xx6C6g==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797154427; bh=DSACPDS4APpG72vY9IbL9H2VuJgx3umxvSHElEvs/oN=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=fupnxdQe8crooau59ZcsBCteqYF
- QyW2XA42urdGgKYc+PdlG5J0HVRGM+JfJYi1gt8V6SICxPOXma9jm37W1HWnvz4H3ikG0K8ZVXu+g
- 8UkT+bq7kev7TqRqykW7uNiLI7dyq7tOJhKVKiG0vHjewzNzWMsPtDtJIjj+MLsalfJr3ttijwd56
- US5YqglbSP0ukdm/eVsqbcxDXCIYYhJQz+cQ1MUEaHCkroZUombWyotnz8RbgVPViDbkOHlmtmXla
- jb3FUP/963sNtTTue0rwsWN3sqNBnuX6BYEIXwsGQ4ugoR43QkJJD1HVAUXCqhh26k9DTdJwBNtp1
- a4iPTQw==
-X-YMail-OSG: mT2WTtoVM1lN67ROgTtErtGt58fgfWhn7S5Qs_EqggwdMSDOOBASnIlQmvi82bU
- LVUSY45JtxdpCylg_xx5klucZTCDXy9k1NvYB4UQApVqC9xoRpEAgcYBc_UGV.UAOaSvTMn23VpS
- PcOHaCkyynRmWOkU0vKiNsyV.P2Xp.E9jEDLqmqXBPywY8C8gRv5IQu_6Cfsu8srbCPR4jmW.3l6
- 4AdIc_pdjlnGFpZHz3he65rg3q_EK5GnP_f4ATXcW6s8lwu2SEa4e0r9skwjAjlKtUGzvDdeIAT_
- v.ZOil8h7fWXbNMeY2R1vYFXJ0fY13ewiIWM787WNTKHDAAecZYiW7...FLyHI5jvzX2PR0nib_I
- kiO0cChLn15kD3iJfHc_pMn0vpdprBe3o3uTM5jTH3x8CUHtY51PA_pLTMpiA5effjpcEqo4NB6B
- NNe6qHilIOffC_WsqpezlsBKnuUjstLLp_0UzDVnBgCDNMxnv4nVD.k.DoF5rbbtRGkcMS5zHVoI
- 0tOsu3hSB.lYm8Z3sMTMTk6JVJhI8zjMSRyykoF.08qKkFfiOtXxx8.9k54.vYWddcIYlNChbeVq
- aDvGAWtydZcab1VCcZg28Q7C5517CsShr_dYlmxV7vkfm3dQuwc7wht7gIBJQgmkYvLGEa1FSK3O
- RqKVdSUs4k33ar4nwlaRjrH5LtMiqFLxQkJV8F05829oMWwbIhOkPp8T9Bpm2PAwom29QTvPtIFs
- vSrPXW4Jnpm1_ic2MCmUAZ5T4zIlmImArQYjwXumd3ePTuMZl.tU3I7Jswcz2M_tTpRiOWhv0JI8
- YvvcGqu9Oh1Ee4mFXnic8tOyCykC.hob.U8fdD2ZpedHqhveOSFSpPWFjhhcpz_YxwhC7WNZhK5O
- rv1qCwS_AnNvyq2d556xrAueJIMss4t2C06DF.VB7siW0tlJIz8yzz_nSoAOJXUiqLGK0LhrThU6
- XMFEsEOs8YtPPVADI7IbzW2NQtOwoCxNProNfG1udRPqZdlWzjBOZmMFWqADYtTtDN0sgCu69W02
- r1iwgwTuNU9JWP28Ny4jDZIGmwpUN_ThBuXs4wfBSOOhrSkFxwFM63SuSZEvt2h0K.KLbb9Ech49
- MznvAkkFUAnS1StMFFa.PvrzQkpIW5dzecHxqe2CIqMPAzNYmIq6.oetS.0om8Nxzh3TrUsgTB5v
- OJXS0Tm43xQ7BhdAUDzQCxY3NrvjhN7dE63D4FjvtIlL_iuN3fbyAosz2zfwXkzT1BcSesWfXeMN
- b0gfjaoyvu6p6jPzlaNVPvp_HjDFEXWnsiDakut_OC2vgST1Et74U77yEwpjirpl.0S5UXKiJMr2
- ld2E8vDNerjRiq.rIflTy8dAztlnKkWsK_5T9zlEtLbVJ7Rk3Ev.wOJQKDwtQYgRq_OTyk8_I1Wg
- cjuOsenR1b9LIvZ01eGhcocugmH5RAs5eU446NCCeDISPiuSuvxXY.0hp1Fquwwe1fkhr75s6qAt
- Pn3zQyWwXqN9r3GsjdEL.tdTfoYtRqxg122KzAVA6nDLSjzgfS8da3WRBfRlO7nxvPVg7dM.kylv
- PyEm6077wAS7jfdj6VwQ8zv0iWMbAZu2Avi8o9zfWtowgRDx5uxQAppf8WBo_R5Ixx6kZx1BrqGJ
- 5hxm6SmpZpFI520w4XsgK1GoAnNmyNj8.RavNUbpVxL0uD62CQ6tiiNXSRKf0qqLWQ4GzhDRYRSG
- ctVvhRd5rATrfP5lkubpzXHez3ebLYIdh6h00s.93MsPlyKQGrsYV8gxcmWZRxrUIi20dID6Sjeb
- IyAkGFUSW.SpO1VzECyENO8b6pY45JJhJ9PjgOLZ42.wXiwYMY1HHlw9lDYQFRgmqspI5ek4_w3i
- tKhP5xvZfTnnSwSTIB0C475t.B6nC4DC990x_zJTrzyefALtQ8PmH3txvSEFkRiLJRA1jNqCwEH9
- tx8qATQS8by0k.6OYCjZAQcPicrOs38qK2ql3__kk9NjP8FUUnyuCPLY4lSF.MG33Lk82gS4Xk.r
- pBkF8188P.SGZRqpEpuSNfA23aiG1pBgtexEDGJEFJQIYl0BUFuxxRAY9tcMyddfvHCGNc5OqC.B
- CLCsA65OCJG5ViXPsFCJWFQCd4Q4P1qxmzLTmNUh7NhK3b_pMnmyNGSNlvEq04Z8iZkhJrvcauB5
- 3rv54S6rFnmYZhOhk0SW5V6t954oI9F0qk6urlO4tSuBVqPxhAJQGYVlzZuufaEUX.1FSfkcRx1X
- aKJZWIDIOWyaA9ODYKRwU7voTK6UgHhTO1YAOELxIMkGJ2wVry_TnislDpw--
-X-Sonic-MF: <venkat.yadlapati@yahoo.com>
-X-Sonic-ID: e3c1edcf-abe5-4974-af12-e86338bfe244
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic303.consmr.mail.sg3.yahoo.com with HTTP; Sun, 13 Dec 2026 09:33:47 +0000
-Received: by hermes--production-sg3-5ff9d6888d-pz7qd (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 0ea24f6cb3d648deb4c18e364a5ecd26;
-          Sun, 13 Dec 2026 09:33:42 +0000 (UTC)
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: Chunfeng Yun <chunfeng.yun@mediatek.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Neill Kapron <nkapron@google.com>,
-	linux-usb@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-phy@lists.infradead.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 6/7] usb: mtu3: Support VBUS sensed outside the controller
-Date: Sun, 13 Dec 2026 15:03:21 +0530
-Message-ID: <20261213093327.1123580-1-venkat.yadlapati@yahoo.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <8ijoRCya5a6Ui6CO0cAqEi1rmh8EvrWV1gMYvhs0EnL1Um84ZcnJiI7j7J5h3IXQSvpiXqemjk93VbIDVGP6TeMqtuUlSwuFICyjjJK57cg=@protonmail.com>
-References: <20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com> <20261213-aries-usb-v1-6-6760cea7bdb0@yahoo.com> <8ijoRCya5a6Ui6CO0cAqEi1rmh8EvrWV1gMYvhs0EnL1Um84ZcnJiI7j7J5h3IXQSvpiXqemjk93VbIDVGP6TeMqtuUlSwuFICyjjJK57cg=@protonmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFixi446
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC4071F01562;
+	Sun, 13 Dec 2026 09:39:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797154792;
+	bh=NPyQHBupX8210xRjK6vj4qyzYiwX2xIw0XIpUq3wT4Y=;
+	h=From:Subject:Date:To:Cc;
+	b=nFixi4460+Q0+m2byue8X922SBsIh4CJTBGjb7iRVMeQOVU4SUAPqBdk/9YbvwYzP
+	 S6GXAyu5vxda+9BYF2iYBWZpWJDVNlq8lCVcN3URvt98O2xNv2QOgZyQccyLBrUVED
+	 5BNOf3vViWJGMRRKsb2iZeQUBBze3egl5eoMcOzm7gsrvD99R5n5KcFDKbqGdLMOXr
+	 83ei5oxU3qPCfjEstzBaH99Pp3sYMFRrAhzuwG9JG+9675QT8TCgkHcaxTKZtwV65f
+	 tT/zM9ouuai89z0aJMdmSPyBa+9uyqTML42buVBnyexmnej9vfnoFdCOOhle3xNz57
+	 HEC9pwRAbZ36w==
+From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Subject: [PATCH 0/2] userfaultfd: UFFDIO_MOVE fixes
+Date: Sun, 13 Dec 2026 11:39:47 +0200
+Message-Id: <20261213-fixes-uffd-move-v1-0-41bf8de56e45@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -121,34 +53,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMSw7CMAwFr1J5jQXJohVcBbHIx6FBcoLifpCq3
+ p2kXc7TzNtAqEQSeHQbFFqixJwqqEsHbjTpTRh9ZdA33SutNIb4I8E5BI+cF8L+PlijzOB9sFC
+ rb6FDqdHzdbLM9kNuajfNsEYIbTHJjW1izhNfmTHRCvv+B1x/4VWSAAAA
+X-Change-ID: 20261212-fixes-uffd-move-697ba1a7ddfb
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ David Hildenbrand <david@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
+ Suren Baghdasaryan <surenb@google.com>, linux-kernel@vger.kernel.org, 
+ linux-mm@kvack.org, Sashiko <sashiko-bot@kernel.org>
+X-Mailer: b4 0.16.1-dev
 
-Hi Roman,
+These are fixes for two UFFDIO_MOVE bugs reported by sashiko.
 
-On Sun, Dec 13, 2026 at 09:17 UTC, Roman Vivchar wrote:
-> This is the wrong layer to handle this. Nearly every mediatek mobile SoC
-> since early mt67xx (and even some mt65xx!) has this exact issue, including
-> many MUSB-based SoCs. Adding workaround in MTU3 doesn't fix the problem
-> properly.
->
-> This should be handled at the PHY level instead. Take a look at the T-PHY
-> draft [1] and check if XSPHY has similar way to force role.
+The first patch stops marking moved THPs dirty, so a THP freed with
+MADV_FREE stays lazyfree after the move.
 
-Thanks, that makes sense. I followed the MediaTek downstream driver,
-which forces VBUS in the MTU3 device MAC (U3D_MISC_CTRL) for this, but
-I agree a fix in the PHY would cover the MUSB SoCs as well.
+The second makes UFFDIO_MOVE treat uffd-wp markers in empty PTEs as
+holes, so moving a write-protected range with holes doesn't fail with
+-EFAULT.
 
-The XS-PHY has the same U2PHYDTM1 register as the T-PHY (the driver
-already uses its FORCE_IDDIG and RG_VBUSVALID/AVALID bits), so I'll try
-your approach there: force VBUSVALID/AVALID/BVALID and clear SESSEND
-when the role switch sets the PHY to device or host mode, and let the
-OTG mode drop the forced values when the Type-C controller reports no
-attachment. If the device MAC then sees the session end by itself, most
-of the MTU3 changes in this patch should go away.
+Both fall into the category of
 
-Is your T-PHY patch going to be posted soon? I'd like the XS-PHY change
-to follow the same scheme (a per-SoC flag in the platform data rather
-than a DT property), and to point at it in v2.
+- Doctor, it hurts when I do this
+- Then don't do that
 
-Thanks,
-Venkat
+but since they fix something userspace could trigger and the fixes are
+simple, I think it's worth taking them.
+
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+---
+Mike Rapoport (Microsoft) (2):
+      userfaultfd: keep clean THPs clean in UFFDIO_MOVE
+      userfaultfd: move write-protected holes like holes in UFFDIO_MOVE
+
+ mm/huge_memory.c | 5 +++--
+ mm/userfaultfd.c | 2 +-
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+---
+base-commit: 1bfff9916632e78274678a161cd701e73af2957a
+change-id: 20261212-fixes-uffd-move-697ba1a7ddfb
+
+--
+Sincerely yours,
+Mike.
+
