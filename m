@@ -1,86 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797159823;
-	b=wT7ycljnqtOTg6z0zAnDatLLNYxVtrxEdWxUCBrk0RURaTAFggUu+3u6Dx13WNB0F0OP
-	 wVFncUTCAMaRpoEuBWMlf2Q7YgpquHGwT8hgxGxn63WWsxsmYIdhkp/kDuc+QJn0wPDHv
-	 HHvDdAfjAdyHHXCDb1wyrvDzlou3sgYK9ITzImFIYbTsbRBsTe0UtNY/08aul3Iq9yNbS
-	 rg1w4lqW0DdZefYzfWdadxhpTb3iC1LYFv3EqdiyY/8thn9EuILdOHjatpIjxefr3n9Sh
-	 cC67i5+s68akhJXBleA3T12J5zfbT0fsUQNfYl4IzJc03MI4MkZsOhNjTxpVmoAVtcw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797159823;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=xyCAupxF3j7ojMaMnDsDIa/nQtuwHf2gSefkmm/bJa8=;
-	b=nnqbB4eWvfLfq7aK6NERnBUlf44gNZ+yHdmXMmtYH5buAjOaqGsP/qo8LSnoxe0KtEhC
-	 MiRLJoY1jLh/cI/pBqfmtuA2BaVmYvT81BXVCCsWF6uPqwy5Yw7Ao5oG6M/YWXD9HGYH3
-	 snyLpO2Ay9225Grre+LmgpT/h0ZPzUKQ9ZiX9pzVnnGfrXSKI2jYY2sISnVgh3CIJIYSs
-	 ffU+DLskIfs2Zk/ex3laU6F+VT0S4uAsACoXn2OAziuE4xAf35X0h5X/BD6ewFZMLSZq+
-	 hU47MnBNW1/bwcnGIjQ8wiCDdcyG3JXQFWZIASfhGVqhXqmx3iTP4KKRNJ3f4qoSQeA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=V7GFtdbf;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797159951;
+	b=gFioADJnkCH2Ha6oNSMdripT+ap00nmxdxXIHuV7tp4tcCWP9hB9vUDOPnpEg689Bwfb
+	 j24ps0IFq0hifatt8B8PVQvX7beyxs55CkuVZxi3Pa2ZcQSsnSu2pAgdKGjNV9I87J9sJ
+	 c8WBLWQ9sNSvLnZWHiUh/JWjaSINMHCWJnh2vLGmfNa5SLfU3UGK8TFfhAkAwj/odsOns
+	 1T2+WL1IoktaFQAU/Irv5K9tAG2epbZUisBbidDEnQvyXeIcksukf7V/td0pxbZl3XXdO
+	 bfIvpQzoofbrWyufzTapIsw35ojw1sDUfTC1kYAVrKJzFhTnR/tY7uRj1FBHRY3DTCA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797159951;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=7fxrYjBAiWI2vSrTIBfjU23iavNkXRkqbjTpAjj6z6A=;
+	b=3P4+tNc/8/Vi5CH4aBKaZVMs7T5LhgYSw4ehoQ8cRArw4gRBxte3NYL9Q9K29GiNL2zO
+	 FQfqLCa0oYL6wvOF2xKVBDSoV11URPFVgn1Q0CiStvFeas5m76ZzC4ypEgU1qQbhgz4hU
+	 CgwwfulOO0xuw/aziB0mdrkUHTPWUb4PleMJAtpkUGDXL4FfPKQyGMyIIfrkS2EczQdPb
+	 coBZU9pZO47WuJrNaTexf3YjHsXEJZloNZ8w6LpLeyWQT6HhHlWkoMDmKTQSWC1FoM5a8
+	 aBqzAdFCKonrxPjuB2Efcfx/IKs+qjYD2UmmqAl9gpma5cUijDfGuk6h6KluabVHuJA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UWp2OKfe;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A6E606A31D;
+	Sun, 13 Dec 2026 11:05:51 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UWp2OKfe
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797159951;
+	b=pl7f1lvGp9CcZha/60AXm+4ItOFv/l0k49WePDv//x3iTNpVcFbv+S4LS9dhMLhU6PH6
+	 HKRxOoMPnM1OG3N3jv+XfLbnXrZSYOBLabCKtJWti3m3FzjrIG/S2wqRRzjz1a78rg8R+
+	 ZP6ubJhvxhEUZiM1AvKFJ7IctKOPbkrjSyYi5YQawf3zvyYhnmSSkQS6fXtfvrb00mWym
+	 yE5FAfuSea/vaCDRABI4Ux8PcS3S9XDw4ndeQBUAk19BNhEIwGBdzaaYztBCPu5tBFSQ/
+	 LtbVFNtFYnx7i+N/hbHjFDPDzz60sP42o4mv7ffnrRN39kCwgyZ1AMbvnGvAhvjX8mw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797159951;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=7fxrYjBAiWI2vSrTIBfjU23iavNkXRkqbjTpAjj6z6A=;
+	b=UWrbUqeLfSTeviAWDr/v8VaeXYA5YFPh/BlUfcmlyAR3LO/VEAI3e4KX3txt7aTTRxhP
+	 kn6gYjEv1nEoQGBSoNM/7Hj3k0XC6N56o+DlEzzs1bFwDYmlZZOA0AanNnBVVyssdONsG
+	 azQGE5O8UhmAOdB9js9mJnC59l0JnWa32W+ILxnNEPD2fL5euQ1NPPa9+1GzFZsBdH+cL
+	 OwvIsqYakNm6AKuYcHEf04mXAFMDSdsGSpoZL+PLyPsTbqIJfQW8KFy0cz8NAEVez4KGr
+	 tg6aPtbDpbQ+6rW8dxyqHfvNzvuo7+RQD2TLwQjdGePU1c0T12b8PmMpg7X8kl1pb8w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40F1F606A329
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 11:03:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40F1F606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=V7GFtdbf
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc39f8eb98so4003135e9.3
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 03:03:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797159822; x=1797764622; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xyCAupxF3j7ojMaMnDsDIa/nQtuwHf2gSefkmm/bJa8=;
-        b=V7GFtdbfSoUxjumh8y6sDkYKBMuRxyKW339KHrEg/BJb2aqpR8N/FDDAzk4Z7OCAwt
-         CvQRk2BtTVOSYmCLP32Y252ieWoSpQvWBcyE6C2bGKbI2Vanct7+UYar6qOwTevvj3NP
-         mpLr/tNAd2ULcxTH25ru+9wtZVmp+Pu52HYDKVvYbU0z73m/r3GLnVsY8d5xpJT1EsWq
-         agoabe1pUeQyk4BBigtbVo+mfOHkP0pyP+1OSby8HNzm1iNHj4OSAClX9m6yvHxYLvM7
-         M5yK33Yt4qa7A74zotd8nYSQPPrcl9yAA3I27WkvXSRduaQRgpzOqPEj+X/2vtuV4ZgV
-         IKaw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797159822; x=1797764622;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xyCAupxF3j7ojMaMnDsDIa/nQtuwHf2gSefkmm/bJa8=;
-        b=CYY4Fbh9msA1ZL0eXbIYi83msuyAhmHIfhTApjdJGsawlNEeHjiZv8Fq2EXOBa02n3
-         h0QgIhqacRA/ZGaVwwKY6P/SjEXKRGD/GdTxzy870y5IKDxK1l3gQ0+qU+kGQGNHQoqz
-         4hjZgkw/w7XkLKyfymnM4c+7TRZKlsnPR+Up4vdiMz8HU6eS/wGct4tk6NPnf1CPInRI
-         CGtxn9prWwMGUVbYMq71udec2NHcV1KVjpIeTnMkKilGKq743TigrDboD2bY7z5FYtSM
-         vFD/i42IrX2h75I5rO52xP5alXveiJ/DfMfhDcT4+BeIkzRzmMKyTictx7V6p/fYvfQu
-         smBw==
-X-Forwarded-Encrypted: i=1; AL+hErF6KCGjVckHzweyWX5wnbbUIUyE+jlWZ8ZaTqoOlVo2Dw4kQVIxOLkycfGPVoJ1Tp4mVSD+VNsg1EGOKlI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9FySE96oNEw/ZOgDsq2SaN1AzJx52dzn0LmdlqMQV9hbIItt6s
-	NVIcRc9IO9PPJ5TMr7JovnRza/cGdF5k/ogHso117joKzYgfTQ4k2Xf+EwriYhcDO2c=
-X-Gm-Gg: AZFdTZfEdQNFoBHkpMfJuU4VHXODXrHoWN1K656XlTpT5yR8Tlo29fg74CQ04uWDHTG
-	PDMI7WEZsyu1Fy2USrJ4AUpC66LegBA0qqtlyQQCQe75GdgM/tXz32Iey061sMUebcaBC9/MF+j
-	3GtXpXOQzLg7pv1OJiOjnJi74TrH+j/LmNJRNjNW2WvqUBjIDs7mE6jDhLDp+apsyZp4EaXEawA
-	cCJfpD2wQm/A2x2WBRw4RnADI3APEhUU/Wgysw6OW1uSAm68ATGBRCn6rEFFR3mhSfppmSq9X9c
-	pqEM4zNthPeDzNYybVJymLHT8FktYJX7jHwjD2o7WdF0YIxfNrHCuQ6XUcUCUFWu9dOo07npl4d
-	7GXP9KOUKIHppsdM2uHnG/v+PEwXnH+vw0yjhKw1hSjAcQv9hxJESybCXQ+9Upkd/L1UrFEdFm0
-	4zEVAcsj2vzS4p8iZ6oLuwjwS62F9XIQs0E6Pj8tI/KAJ/LcohSbSaHxNETJxBEehV7NDZtgZEf
-	DEgwTbbuqo3tjyp/KDPSa41q/kXuugl8nhd7lQvJ0LswioQgtikKxZxCZQen3pfPPYA2x8ro5Ul
-	V2tOf5RVvbcOm57Z3/BacgY6Nz4WrisE6j4H3cSvlsb1GJZugPAkO4m+UMsFxlk=
-X-Received: by 2002:a05:600c:3e8c:b0:4a1:fa27:df7c with SMTP id 5b1f17b1804b1-4bc34d8421cmr71360315e9.34.1797159821590;
-        Sun, 13 Dec 2026 03:03:41 -0800 (PST)
-Received: from [192.168.0.167] ([109.76.11.222])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm198000085e9.15.2026.12.13.03.03.40
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 03:03:41 -0800 (PST)
-Message-ID: <9cc62b68-e3ad-4997-8e60-a166e1529c68@linaro.org>
-Date: Sun, 13 Dec 2026 11:03:40 +0000
+	by smtp.kernel.org (Postfix) with ESMTPS id 967011F00936;
+	Sun, 13 Dec 2026 11:05:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797159951;
+	bh=7fxrYjBAiWI2vSrTIBfjU23iavNkXRkqbjTpAjj6z6A=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=UWp2OKfeLdbDNKFrBpYXE9W07lFXc8tvmMrDRo/gzdy/37pAXMLRQb1Hn4GvYXgfm
+	 mYiV9xfI7dLRnMQ2PkawyCtRC0dFXmXlaGczMP3U8gRZjqS4EFMMqRQD5D+2O/+/id
+	 ePDQaXkWianA2VJGEG+3UazelaDHP9yoJDK4j8iijy3pOB3Jr9q9u+9GcVvRN4Tqk6
+	 94PSDjCHxarOW5pA6nYyqbRyXN8bo2C+1eH14aRreI5vuWtlnyFqx/6pECx03+/4JH
+	 fs21FV3Oji4pNTBFD7K0rJ1P4+U8GY/isLp+aUG9xxmiCsPResM/qYpXnWrzyaceMu
+	 2mGA8pR1rOotQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E415152CBD;
+	Sun, 13 Dec 2026 11:05:49 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Date: Sun, 13 Dec 2026 11:05:49 +0000
+Subject: [PATCH] drm/msm/a6xx: Disable GMU runtime PM when the bind fails
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,115 +82,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: qcom: camss: Revert to using sg buffers when IOMMU
- is available
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>, bod@kernel.org,
- Hans de Goede <johannes.goede@oss.qualcomm.com>,
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Allan Siriani <allan@fatecpompeia.edu.br>, linux-media@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, David Heidelberg <david@ixit.cz>,
- Frank Li <Frank.Li@kernel.org>
-References: <20261213-contig-buf-fix-v1-1-e9897aa25bad@kernel.org>
- <CAFEp6-27aHtC7JGcx7tp3tOGCuYTTs6DwCRxiQgrRS=gKcfEMA@mail.gmail.com>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Content-Language: en-GB
-In-Reply-To: <CAFEp6-27aHtC7JGcx7tp3tOGCuYTTs6DwCRxiQgrRS=gKcfEMA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-a6xx-gmu-rpm-v1-1-d855d445ac70@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAx8HmsC/yXMTQ5AMBBA4avIrE2iJYqriAU1GImftEiTxt0Vy
+ 2/xngdLhslCFXkwdLHlbQ0QcQR6ateRkPtgkInMhRQptrlzOC4nmn1B1VOZKdUVOikgJLuhgd2
+ 3q5vf9uxm0sf7gPt+AChgsxlwAAAA
+X-Change-ID: 20261213-a6xx-gmu-rpm-7de9477b8c08
+To: robin.clark@oss.qualcomm.com, lumag@kernel.org
+Cc: marijn.suijten@somainline.org, linux-arm-msm@vger.kernel.org, 
+ konradybcio@kernel.org, dri-devel@lists.freedesktop.org, airlied@gmail.com, 
+ simona@ffwll.ch, akhilpo@oss.qualcomm.com, freedreno@lists.freedesktop.org, 
+ jesszhan0024@gmail.com, elkin@google.com, abhinav.kumar@linux.dev, 
+ sean@poorly.run, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797159948; l=2149;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=d92U0azmGur8nLd0P9JvOwq7UfZotelwJdtxOIgtRBY=;
+ b=XN33M9FtJBsY0FJnR7P7QgcjrZPEkKIDqY/TKP23dbm0R8UkqcWN1MIT0n7nWBJw1yfynXNZZ
+ KonkgRspWIUDa9SU+Tu2BUw4aYLLFwpslP+IFhstNPuDNG3CoecQUSb
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
+Reply-To: shyckless@gmail.com
 
-On 13/12/2026 08:56, Loic Poulain wrote:
-> HI Bryan,
-> 
-> Adding a few more people from the libcamera/framework teams, as I
-> think their input and guidance would be valuable.
-> 
-> On Sun, Dec 13, 2026 at 2:35 AM <bod@kernel.org> wrote:
->>
->> From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
->>
->> A previous commit moved all of CAMSS buffers to use contiguous buffers.
->> This was done because on systems without IOMMU we need to guarantee that
->> addresses supplied to the upstream writing bus-master are physically
->> contiguous.
->>
->> The problem is contiguous buffers derived from vb2_dma_contig will also be
->> uncached. This causes a massive performance collapse on some older
->> platforms which wasn't immediately apparent on newer systems.
->>
->> Revert to the previous method where IOMMU is available. We want to retain
->> the fix for non-IOMMU systems as the over-run is definitely a bug, but for
->> systems with an IOMMU which is literally every system since aarch64 we want
->> to keep the existing cached buffers since the IOMMU handles physically
->> discontiguous buffers.
-> 
-> That's not quite accurate. vb2_dma_contig_memops does not imply
-> physically contiguous memory, it implies DMA-contiguous memory,
-> physically contiguous without an IOMMU, IOVA-contiguous with one.
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-For a system with no IOMMU it is obviously physically contiguous, anyway.
+a6xx_gmu_pdev_bind() calls pm_runtime_enable() first and then does work
+that can fail, but none of its error paths call pm_runtime_disable().
 
-> 
-> vb2_dma_sg_memops, on the other hand, gives *no* contiguity guarantee
-> at all, it is up to the device to handle the individual segments.
-> Our hardware can't, which is also why this patch only programs
-> sg_dma_address(sgt->sgl) and hopes the rest follows.
+Some of these failures are normal. For example, qmp_get() returns
+-EPROBE_DEFER when the AOSS driver has not probed yet. Runtime PM is
+then still enabled when the bind is tried again, and the second
+pm_runtime_enable() prints "Unbalanced pm_runtime_enable!".
 
-But we are disjuncting on has_iommu i.e. going back to the previous 
-behaviour.
+The component framework does not call the unbind callback for a
+component whose bind failed, so nothing else undoes the enable. Disable
+runtime PM on all error paths.
 
-IOMMUless systems are the corner case before 2015. When we have an IOMMU 
-none of this churn is required.
+Found with a static analysis tool and checked by hand.
 
-> 
-> For MMAP buffers iommu_dma_map_sg() happens to produce a
-> single IOVA range, but nothing enforces it, and for imported DMABUF
-> there is no contiguity check at all... So a write engine may write in
-> unassigned memory past the first segment, which I agree is not fatal
-> for the host in IOMMU case (still a bug from sw perspective).
-> 
-> So there is a subject here,  rather than switching allocators, we should
-> keep dma-contig as expected by our hardware, and allow caching.
-> 
-> My understanding is that we should set q->allow_cache_hints = 1.
-> This lets userspace request non-coherent (cached) memory at
-> buf create time with V4L2_MEMORY_FLAG_NON_COHERENT, and
-> then let it handle the cache maintenance operations.
-
-The LLM suggested this to me as it likely did to you but the answer 
-"churn userspace to deal with a bug we introduced in upstream" is wrong.
-
-OK reading on a bit I see you don't suggest blocking on that.
-
->  From a userspace perspective this makes sense, it's up to e.g.
-> libcamera to know when cache maintenance is needed. For instance,
-> if the CPU never touches the frame (passed straight to an offline
-> engine or to the display), there is no point invalidating or
-> cleaning the cache.
-
-Right but landing the change in -next as is requires churning libcamera 
-to unbreak things that work for users right now today.
-
-> So I think the proper fix is not entirely Qualcomm specific, the driver
-> should enable allow_cache_hints
-
-allow_cache_hints is a separate new activity not for -next. I'll post 
-that patch, I simply didn't do that _now_ because we are close to 
-release and the priority is to unbreak userspace.
-
-> That said, given we lived with the previous approach (incorrect
-> use of the SG list, but nicely cached buffers) for a long time, I
-> don't want to block this fix. It would be good though to mention
-> this limitation in the commit message, and to add an inline comment
-> saying we rely on the SG table being a single DMA segment, or/and
-> even enforce a single segment test from the code?
-I'll add another patch on top to check sgt contig like exynos_drm_gem.c 
-and vb2_dc_get_contiguous_size() do, but this patch should go through.
-
-I'll v2 this to add a comment about your concern.
-
+Fixes: 4b565ca5a2cb ("drm/msm: Add A6XX device support")
+Cc: stable@vger.kernel.org
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 ---
-bod
+Compile tested only (arm64, W=1). I don't have the hardware.
+
+a6xx_gmu_wrapper_pdev_bind() has the same problem. It is not changed
+here because Elkin Cruz already sent a fix for it, under its old name
+a6xx_gmu_wrapper_init():
+https://lore.kernel.org/linux-arm-msm/20261120192446.2874087-1-elkin@google.com/
+---
+ drivers/gpu/drm/msm/adreno/a6xx_gmu.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
+index 48f61b62b58a..a846de4e61bb 100644
+--- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
++++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
+@@ -2348,11 +2348,11 @@ static int a6xx_gmu_pdev_bind(struct a6xx_gpu *a6xx_gpu, struct device *dev)
+ 	/* Get the list of clocks */
+ 	ret = a6xx_gmu_clocks_probe(gmu);
+ 	if (ret)
+-		return ret;
++		goto err_rpm;
+ 
+ 	ret = a6xx_gmu_memory_probe(adreno_gpu->base.dev, gmu);
+ 	if (ret)
+-		return ret;
++		goto err_rpm;
+ 
+ 
+ 	/* A660 now requires handling "prealloc requests" in GMU firmware
+@@ -2557,6 +2557,9 @@ static int a6xx_gmu_pdev_bind(struct a6xx_gpu *a6xx_gpu, struct device *dev)
+ err_memory:
+ 	a6xx_gmu_memory_free(gmu);
+ 
++err_rpm:
++	pm_runtime_disable(gmu->dev);
++
+ 	return ret;
+ }
+ 
+
+
+
+
