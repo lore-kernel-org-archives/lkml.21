@@ -1,72 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797127008;
-	b=mLrao06nY3Bdxn1sJRWe4KJb37FxqySR8avvkg5OEEGuGHagHEvrhmTwg5pSGFlgLuOg
-	 iEhy3ukXXBaqQOBgD6qQSEp8QO6jM4l+UrzzN246gP2ZBZrbd/Nj85b2yjkTdPu+iFiU7
-	 znshC67vTQ4uDe6M8FxtU0aa7IAvs+tyVojpeRTpoYD0wcJy+dir1XwR+okCRfGYUC+/0
-	 wsR24Jx872S9xnvg+OYgh34MGVEcZgVrn3x3EZs/YYbTYI0izOQp5O5BhwBeGJ6rqiS4B
-	 itZBXNyV+gqnb9jBPuvfu6YRB2ytXX15AKQGgJc9jDCf9u6agRluBiV/rjEFV/dSDqQ==
+	t=1797127041;
+	b=u/efsMSgx2sOj1+GVKkNZmnnRJpPnMuJAU7Xo5oAqAaQfRnVO+1hzQNucnwiENeXDwpm
+	 s+98JdXJW0nxuvjujwzgRErqwhHKtBfw5HPM8VC3bQqsud8SKlpthTGEf90emt6SWjdUS
+	 8yC8Om8I7E3xtwPouPDPqKsbKKDMXaYh8iqni++hUuEDl9jQwU5DnM31OS5JDsQcTX9TP
+	 1mAC894URoS8hi4xICQ+PyBWzuGXMhnI3RwmmOY2J725lTw6E5JKFR+CTJwkRp9ivy33k
+	 ZKlFNMHyx9sfmFlAO1lWewBGRSMVCQ0sF+rgjs///rmf4Jtnjw7X59pQD0vMxYf90ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797127008;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=jvR2ax/HNmM7mvUM+euwhnw8ZgY+BtbW0oAz2h3wbd8=;
-	b=a1UOQGvdHmyDNMpanOEIhkuOeDlJ15WGWgVt1WcOWwrI3X7qKAOp/H2qDJ9Bw3HMAjsn
-	 9/5C+Abb4uuqTaIAbWPmp43x2YTXtwdRZrh9W5NHNaL2zPLc9yFF0OQBKim/fxJ7Je7XZ
-	 Ne874hzG6FOEf2UPEEiWm3xT4aVHy7pf0wR53sKKvCnVZ1TUsy9FLSXLPRsDrc9zcuod7
-	 oDeZcKrb/fknwcR/pxJxcftNPs7eSRjb/7qtweZjuT23muywu7v8oz9mo7CvCfKL0Tpam
-	 Fq3X/3iqGEIU1hB63fFkDQ3VNOrXWh2OUX9wcpRfyvo8W2waWMYCzInFqdDC6tDzf4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797127041;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=vD3r0/Ev6sQbyg6Wd+wLSiW3YEYwnG4zb80dzvb6x9E=;
+	b=jiXLDowvWDMgKZK2zkokyCG1ub6/gvP4iXFfZjMjXB43RvMxXMUbbAl2cd8uM8hFOdoC
+	 z2baa6T5O3w8GZwz4UqrUZlphf37lYrhnTcJcvSmi1dPN/jUAw3BBs3C/Xd0ClxJD38Cz
+	 zVq23gWkILZPB/qq3vufHHFrBUsDmJ7gS2z2l0D1QfJ46+WjRdqwuywVCaxWfUprmo0nI
+	 ry94oC51gfXJyreDrSyC6EOQ1d7MuqRUgTWs4FA/hZyTiUYUpI6wpgFRtQ5Q9qFT7CjTa
+	 6T4jUegwOPXTDZGL37RVdZTptJc8r6N5z4seGfaoG8sjzCx6jJdgT/RvyTJGzje4wQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hkZNinEF;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWxgoxEg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2511A606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 01:56:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2511A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9DF3606A31A;
+	Sun, 13 Dec 2026 01:57:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hkZNinEF
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-33713e5e6daso2805248eec.0
-        for <linux-kernel@vger.kernel.org>; Sat, 12 Dec 2026 17:56:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797127007; x=1797731807; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jvR2ax/HNmM7mvUM+euwhnw8ZgY+BtbW0oAz2h3wbd8=;
-        b=hkZNinEFAgAnMkG5OEqY2EKkaLQGSqpFu5c4aa7yTzRrkA3ULL+zFd3Q1jjpTSmurM
-         UnsPm87dp8YkglBCLKhKfVpUuaWssEs48BfLUUxBS0KP6VGl3jpYeRv6vwBD+weW3Rqv
-         IarLcTOn7A2Vd1PkZjcS97oPeVHiMiqqS9GrZYp+kPhLsJKzFZvDt6t5CADPbc71n4mh
-         rpqXeGaUuCbeFT7hrUygLXZioHJ5StZacMhN0Jwf0ZroRsjVwwItTOirKC2x8vRpgnEU
-         Z3VQlarY+cOIu2tYoREdO/VKZ2yR0zhpB+CVhp0ckjIepoIb4ydQT+Ar3hojOv1OpozC
-         /utw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797127007; x=1797731807;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jvR2ax/HNmM7mvUM+euwhnw8ZgY+BtbW0oAz2h3wbd8=;
-        b=xp1f1kmr3woJDSFyWEJO69ulYXJh4F9Mj0KURyQw9lHONgPx3Ztdp+iglaqYBKHkNZ
-         mVpIiRRiKXCxKnrz/3ZroVkPffq/etZJU0jLTaNoPo1Tr+YZOh9YTqeATb33dwqjrSfq
-         gbHPkZnWLGb65U++FkliCGW1dT8T3EOx8dyWvlafJdaO2nFQsPlWJVVRGoevpDMeQrAN
-         Vxf2D3r+nkhMcC4hpjxk/ul/76+kCa3msBQ7uoDTJ5xPfsnyW/PKJ6WQhrsnH2y5yex9
-         iJXZcxqCInMynkw0qbYQJ/7tNxBpKqMkj1rp0yD6H2Hv5wGEp4ioroxTi6ki/621I6Cb
-         1oyw==
-X-Forwarded-Encrypted: i=1; AL+hErGD1gy/YOXZYLLKhx2uUh1TR1+ZQTcsBFEU9l0bSjylxhsPuV7+GrLvDW0h4MBTm+YjDXqORdNXNWQ0708=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHO7TtuS2NReeAIYOYi0vNq1z0vZzkTAV+Z4s+WiVkIy/gLvAk
-	qPv/cYoW5Wms2PPP077RPwluAYjZL7ej9KZfKmunBg79nnyRsbONn4gg0qWbgyc0Gq2shn3N8Ho
-	XJJbPUWEht7EoaNG82xSoZ3VH1R6waA==
-X-Received: from dyvs23.prod.google.com ([2002:a05:693c:42d7:b0:387:30ef:f784])
- (user=samagazaryan job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7300:6c20:b0:387:43db:4d9 with SMTP id 5a478bee46e88-389f63c7a6emr3870293eec.16.1797127006778;
- Sat, 12 Dec 2026 17:56:46 -0800 (PST)
-Date: Sun, 13 Dec 2026 01:56:43 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWxgoxEg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D73FA1F00936;
+	Sun, 13 Dec 2026 01:57:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797127041;
+	bh=vD3r0/Ev6sQbyg6Wd+wLSiW3YEYwnG4zb80dzvb6x9E=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=KWxgoxEgEJVUCWZGoYZ0BbQLV7RiHR8pSL3rxjvpNMrrgs+S6ckJa0P9p5T8WseQr
+	 rZ2MVfR91jJVgz9v+3AJoUdU9LOQw6yIsh7CcaKx2w2adN5WzwcslNLIvpio1OSYyV
+	 9zNsPxCDrunjQJ3AC0g7Skv79TnD3CyIsBOnQoDFp+LJtbv218G9GjNgZIwYbcXfXZ
+	 a1Opjnf6HjDnrT4rbuJiJ7kM2nPw78Kj6eKexYdl4liSS99aEVy73kelIPkjUUA2rw
+	 pzz03/F5+qMmRYcu+0oUZjUTNjtg0+EP2VHMkKiNIF0mqnYitfPE4hFdRUbdPw6JDJ
+	 Y5lEi6DG94XPg==
+Date: Sun, 13 Dec 2026 01:57:14 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>,
+ dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
+ Michael.Hennerich@analog.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, songqiang1304521@gmail.com, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux@analog.com
+Subject: Re: [PATCH 2/2] iio: adc: ad5940: add driver for AD5940/AD5941
+Message-ID: <20261213015714.54586d9e@jic23-hlaptop>
+In-Reply-To: <axwX3qjWeEI97M9F@ashevche-desk.local>
+References: <20261211142812.852-1-johnerasmusmari.geronimo@analog.com>
+	<20261211142812.852-3-johnerasmusmari.geronimo@analog.com>
+	<axwX3qjWeEI97M9F@ashevche-desk.local>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,101 +63,128 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261213015643.3390400-1-samagazaryan@google.com>
-Subject: [PATCH] i3c: mipi-i3c-hci: Fix PIO IBI slot recycling
-From: Sam Agazaryan <samagazaryan@google.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org
-Cc: Frank Li <Frank.Li@nxp.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	Nicolas Pitre <npitre@baylibre.com>, Bart Van Assche <bvanassche@acm.org>, linux-kernel@vger.kernel.org, 
-	Sam Agazaryan <samagazaryan@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-When a PIO IBI has to be dropped part way through, because the target
-address changed between segments or the payload grew past the maximum
-length, hci_pio_free_ibi_slot() returns the slot to its pool. It looks
-the pool up through ibi->slot->dev->common.master_priv, which holds the
-device's struct i3c_hci_dev_data, but reads it as a struct
-hci_pio_dev_ibi_data. The "pool" it passes to
-i3c_generic_ibi_recycle_slot() is really the device's DAT index, so the
-interrupt handler dereferences a near-NULL pointer when it takes the
-pool lock.
 
-Correcting the cast is not enough. The slot is taken when the first
-segment arrives and dropped while a later one is handled, possibly in a
-later interrupt. In between, the device's IBI can be freed, or freed
-and requested again with a new pool, and a DAA that re-adds the device
-frees the descriptor the slot points to. A lookup through the device at
-that point can find no pool, the wrong pool, or freed memory.
+Keeping clear of specifics (I haven't even glanced at this patch yet so
+I'm very much talking in generalities!)
 
-Remember the pool when the slot is taken, and return the slot to that
-pool.
+Quite a bit of the following is about folk who are doing IIO driver development
+as part of their day jobs as that can bring extra complexity to the discussion.
+I know many IIO developers don't fall in this category so you'll just need to
+skip past those bits.
 
-Fixes: 9ad9a52cce28 ("i3c/master: introduce the mipi-i3c-hci driver")
-Signed-off-by: Sam Agazaryan <samagazaryan@google.com>
----
+> 
+> Jonathan, others, should we in these rather tough times, *require* that there is
+> no patches will be accepted (except maybe simplest ones) from anybody who has no
+> review track in the subsystem?
 
-Notes:
-    i3c_generic_ibi_free_pool() can still free the pool while the slot is
-    out. That is fixed separately by "i3c: master: Drain IBI slot pool
-    before freeing":
-    https://lore.kernel.org/all/20261205065552.2594113-4-samagazaryan@google.com/
-    
-    Tested on an AST2700 BMC running a 6.18-based kernel with this patch
-    backported and one controller forced into PIO mode. The targets there
-    only send one-byte, single-segment IBIs, so a test hook dropped complete
-    IBIs through hci_pio_free_ibi_slot(). With the old lookup, the first
-    drop oopsed on "pool" 0xa, the device's DAT index:
-    
-      Unable to handle kernel NULL pointer dereference at virtual address 000000000000000a
-      pc : _raw_spin_lock_irqsave+0x2c/0x80
-      lr : i3c_generic_ibi_recycle_slot.part.0+0x2c/0xe8
-      Call trace:
-       _raw_spin_lock_irqsave+0x2c/0x80 (P)
-       i3c_generic_ibi_recycle_slot+0x18/0x30
-       hci_pio_free_ibi_slot+0x50/0x78
-       hci_pio_irq_handler+0x6f0/0x848
-    
-    With this patch, 60 drops against an 8-slot pool returned every slot,
-    and IBIs and MCTP traffic kept flowing.
+Whilst I do feel similarly about mixed quality of postings that we are getting
+I'm not (currently) going to start enforcing any strict rules.
 
- drivers/i3c/master/mipi-i3c-hci/pio.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+That's not to say I don't put repeated posters of less than ideal code (AI or
+otherwise) in a slow lane. They are less likely to get their code reviewed if
+I'm short on time (which is almost always the case!) and I'm more likely to
+bounce it back even when I 'could' tweak things and merge it.  Given I rely
+heavily on Andy and few others to keep up with the deluge, annoying any of
+us is a bad idea.
 
-diff --git a/drivers/i3c/master/mipi-i3c-hci/pio.c b/drivers/i3c/master/mipi-i3c-hci/pio.c
-index 439578a6eb54..94760f99958e 100644
---- a/drivers/i3c/master/mipi-i3c-hci/pio.c
-+++ b/drivers/i3c/master/mipi-i3c-hci/pio.c
-@@ -125,6 +125,7 @@ struct hci_pio_dev_ibi_data {
- 
- struct hci_pio_ibi_data {
- 	struct i3c_ibi_slot *slot;
-+	struct i3c_generic_ibi_pool *pool;
- 	void *data_ptr;
- 	unsigned int addr;
- 	unsigned int seg_len, seg_cnt;
-@@ -953,6 +954,7 @@ static bool hci_pio_prep_new_ibi(struct i3c_hci *hci, struct hci_pio_data *pio)
- 	if (!ibi->slot) {
- 		dev_err(&hci->master.dev, "no free slot for IBI\n");
- 	} else {
-+		ibi->pool = dev_ibi->pool;
- 		ibi->slot->len = 0;
- 		ibi->data_ptr = ibi->slot->data;
- 	}
-@@ -962,11 +964,9 @@ static bool hci_pio_prep_new_ibi(struct i3c_hci *hci, struct hci_pio_data *pio)
- static void hci_pio_free_ibi_slot(struct i3c_hci *hci, struct hci_pio_data *pio)
- {
- 	struct hci_pio_ibi_data *ibi = &pio->ibi;
--	struct hci_pio_dev_ibi_data *dev_ibi;
- 
- 	if (ibi->slot) {
--		dev_ibi = ibi->slot->dev->common.master_priv;
--		i3c_generic_ibi_recycle_slot(dev_ibi->pool, ibi->slot);
-+		i3c_generic_ibi_recycle_slot(ibi->pool, ibi->slot);
- 		ibi->slot = NULL;
- 	}
- }
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+Note this sort of email thread tends to get escalated inside companies and can
+lead to process changes, improved upstream training etc. I've escalated
+such things at my employers, been asked to help solve such situations and to
+help with processes to identify problems before they escalate.
+
+Note that whilst there are many teams inside large companies, folk outside
+generally aren't going to have the information to take that into account.
+So problems from one team can hurt the relationships of those elsewhere.
+That doesn't tend to be more than a minor annoyance for those with their
+own upstream reputations but it can poison the waters for newer contributors
+in the 'good teams'. I've seen this affect well behaved teams I have been
+part of :( 
+
+If anyone's management doesn't care at all that their folk are getting this
+sort of feedback, then that's a bigger problem!
+
+As to requiring review activity as a gate to merging. There are parts of the
+kernel doing this. So far I'd rather not go that way for IIO for a number
+of reasons, both of the more philosophical and the practical.
+
+Just for the avoidance of doubt (and it is not really the topic of this thread)
+it is absolutely fine if a given developer's only engagement with AI is
+responding to valid bug reports from automation. I doubt that will be true for
+many doing this as their day jobs, but if you are contributing for fun /
+learning, it is your choice how you want to do it!
+
+> 
+> TBH I'm fed up with AI from every hole by people who now thinks they enabled in
+> a God mode.
+> 
+
+AI tooling is incredibly powerful, but it is just that, a tool - not something
+that grants super powers! The user is responsible for using it carefully.
+I'm not going to call out specific folk but we have both new contributors and
+old hands making good use of LLMs.  This is another reason to do more review -
+see how it is being used productively.
+
+So a few general comments to folk who are getting feedback similar to this thread.
+
+1) Do more review. That's true for anyone contributing to IIO or anywhere
+   else in the kernel. Yes it takes time, but it builds relationships that
+   are the key to delivering what your management is screaming about.
+
+   In a trivial example, I'm much more likely to take time in the week before
+   a cycle closes to help you get a final driver across the line if you are an
+   active and useful member of the upstream community beyond simply throwing
+   code over the wall. If anyone gets push back on doing review etc from
+   management, then talk to your colleagues. There are often folk in any given
+   company who are used to 'explaining upstream' to new teams and particularly
+   that reviewing is not a 'nice to have' but rather a fundamental part of
+   the process. There are also upstream folk, including me, who will help out
+   where we can with educating management.
+   We come with (rarely used) big sticks. On the other side of things,
+   I occasionally reach out to express appreciation, sometimes for a whole
+   team engaging upstream, sometimes for specific individuals.
+
+   For those doing IIO development on their own time, I'd also encourage you
+   to spend some of that time reviewing. You'll learn a lot - it is by far
+   the best way to learn good kernel coding - that applies to those of us 
+   who have been doing this longer than we'd perhaps care to remember.
+
+   To all, show willingness to learn and help others and folk will have
+   a lot more sympathy when something goes wrong.  
+
+2) Use AI responsibly. The newer models are excellent. I use them a lot!
+   As a public example, Sashiko is an amazing addition to our review process.
+   For some things unfiltered 'slop' is fine (throw away tests, experiments
+   etc - even posted to the list to support a discussion, just not for merge).
+   If people are using AI to write code, I'd expect the bug rate to go way
+   down because they can trivially write full test harnesses. I generally
+   don't want to ever see that stuff - but I will get grumpy if I know
+   someone is using AI for code generation but is letting dumb edge cases
+   through. I'm not going to burn my tokens to test your driver, but note
+   I do this a lot for specific support the my employer cares about.
+   It isn't yet an alternative to the best test engineers, but no one
+   lets me have a group of them full time (and they are probably all using
+   AI now to speed up their own testing!)
+
+   For kernel code, the standard are higher. Read the output carefully.
+   Make sure you understand why every element is there.  Definitely don't
+   use LLM generated commit messages without careful editing / rewriting.
+   They normally speak to 'what' and miss the much more important 'why'
+   which should be bulk of any lengthy commit message.
+
+3) Beware of annoying the reviewers.  They don't have to review your code.
+   We want to encourage new contributors so will often spend extra effort
+   to effectively hand hold / mentor them through a few series. However,
+   it is a lot easier to break down trust than it is to build it. Perhaps
+   consider that each bad patch destroys the trust built over at least
+   10 good ones.
+
+Anyhow, that's my immediate response, not something I've spent too much time
+finessing, so don't read too much into the specific statements.  Hopefully
+it does managed to express my personal view point.
+
+Jonathan
 
