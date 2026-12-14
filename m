@@ -1,75 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.180.195.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797248860;
-	b=fnnY8mva807XR+dVFN/k0UHRkvvhH9FtEgsaJKvsxJEbM3dx/ixH93Av2EH04auKEAEU
-	 Q+3WMBp4BawGmaLlsEH3fJjAjHG/q6L0Kqoj/LYM3mWbQnTWM5XQuQIeavOu3WSlMSniV
-	 6fu5zn3etGB49O70zEkXc+Lza/HKxGzCDCEwZEvgOC2BDbYpqoMobA6G1cAxDL+wZoMFL
-	 Wc4GpXsJX6vCB431UYrOSSATwR/8s2g/h3LftvF0A44yMclFN/w0m3dLNBoXxsgtkm6e9
-	 xK5N9ywUic16h7ElTpKnHgUYb9HAPM0q5M7Q1n8rdRqHLiNaCrePIzP0G6SLgx08+5Q==
+	t=1797248883;
+	b=5M4wGfegQDrijyV/9zKzx1CRhq3g5zeF+V5nuwB5lJ73bJFMnXmoSENz/4UEgyZhITtD
+	 J+7NVRyTlK3xmY6CaeEDg4wTBDiMska6umlps+qXn8SDe3FEEmqs6i25RLO2dI6hIUZsk
+	 ZhfZzQyh+GvvieUb+tKh16JEiqgS//+s9F7HPRXZfwbYR6HRnrkFHuepGGgiTTFVHs/49
+	 VngQwjz0Suc16IC1lnyd8k6aXkqukZInsHLWgDJaMY/PkqbapLXAKQ6RaVTEtueHgdMpU
+	 NkNvwxOL/xF62zbjCr0tlao0ugvQdQMZn5Vo5KdSlezDJEQFE8IZjfjJkqCScfq1r0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248860;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
-	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir;
-	bh=ATV22lA6OYm4EVhDHGUTyMC/J2Opbfy0/yNw9w9YeJ8=;
-	b=b8Z100gra1YMOixtvR1c6HGlwsZyPnYqv4f45vqub/WUXSiJKYhUMQuGLtTleGGRCvWm
-	 YX7NpBwVidAhf9uV3S2645RPX7FnJTwEzKAqzK+iAUSc/a7B1hsUyA14b7LN/BZRU9cDl
-	 Qh8AMZRayTb1yBPwct2KdEfTrmaP/8rKSFxO32l2UOCh+LilcCUvms1mPQQ9Hu3H2J92B
-	 Rb+L/gSId8ViNDamVp9IxKVVnb8Oh31irAI7e3DFB8hBudc0InkWDI09ftH66+Q37mZlL
-	 pAb4TA4jR5aauZsuTzU/VdQXJgv1dciEFJAvC41xrMBb80YcX9eGXgFG5fHFRlvmPqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248883;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=oERasN8E3sWiy5NVH4f99gp1ngWySdzS3XfbPotJMh4=;
+	b=Zt+aKoIRGWJ2hutdXXRH2GomI9IOBtTvSPZBqsUVdQ7xNj0cC8Wr453/xfCYF2Qn8ku/
+	 wA5Jv6QXCyMEVlvAXD4vvw1rR1XUc1eIgxHW91DG8cLbmN38HreQJZopPxU6CZ186glHd
+	 8AqGij90OeX5RsvCnW16WRCtXSY131jvQO3hcTyZwU7t8hKaRG33FMjlvLMUSX9EjiWfm
+	 XhcCiGj6ugg3IHj4eAAUlSRyvsakvunXb4Kl5WonVdZe68yLTEVTsbtsCCAxKsYXjFxfY
+	 MVXsy6Y15WNX87x2SPQRRhb/GUEOLU+23FNy3dpQVS4AM6GUu+td2NV1lRKNWMXXo6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mkio.de;
-	spf=pass smtp.mailfrom=mkio.de;
-	dkim=pass header.d=mkio.de header.i=@mkio.de header.a=rsa-sha256 header.s=default header.b=ROn1qOHx;
-	arc=none smtp.remote-ip=207.180.195.6
-Received: from mail-relay.contabo.net (mail-relay.contabo.net [207.180.195.6])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kh2+ch3U;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB57F606A31D;
-	Mon, 14 Dec 2026 11:47:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB57F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mkio.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mkio.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC568606A31D;
+	Mon, 14 Dec 2026 11:48:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mkio.de header.i=@mkio.de header.a=rsa-sha256 header.s=default header.b=ROn1qOHx
-Received: from pxmg2.contabo.net (localhost.localdomain [127.0.0.1])
-	by mail-relay.contabo.net (Proxmox) with ESMTP id 007917C302C;
-	Mon, 14 Dec 2026 12:47:30 +0100 (CET)
-Received: from m2731.contabo.net (m2731.contabo.net [193.34.145.203])
-	by mail-relay.contabo.net (Proxmox) with ESMTPS id C97B07C2F27;
-	Mon, 14 Dec 2026 12:47:30 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mkio.de;
-	s=default; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
-	Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=ATV22lA6OYm4EVhDHGUTyMC/J2Opbfy0/yNw9w9YeJ8=; b=ROn1qOHxUcLZB8/i6axoJs556g
-	17BQ6MDqHPbaLn/Fk5K0HiYuZxIWmT4J7ufcZR99CXMa6ti91db3BamxXNorx/kE1mn/MY1hn2W7S
-	1bR2FeVURVsyASZQFgBalkyhg9VGwmBtfpjH4JEn9vfmIs8g4FjtBNnFILzrW1KlHInyteM0VLb29
-	NRzfGaD/qF2cedNNGAUHrOsJ5qN5mVIBpay611xYxaBKl9IWE2Lf2ezlHpPzeN0ak2cACCU0cLEYy
-	KFDB85Z+wL2C8mujySBUTaxW93Q7DJV4fQgZkcCdLrT3KMDSvdo9ed+cb9OdZWjPTYxg9LqlHMZqr
-	UjUXixrA==;
-Received: from ip-078-042-120-089.um17.pools.vodafone-ip.de ([78.42.120.89]:64172 helo=p14s.int.kistler.com)
-	by m2731.contabo.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <mk@mkio.de>)
-	id 1xd4Wf-0000000Aav2-1hKj;
-	Mon, 14 Dec 2026 12:47:30 +0100
-From: Markus Klotzbuecher <mk@mkio.de>
-To: Mark Brown <broonie@kernel.org>
-Cc: linux-spi@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kh2+ch3U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE1A51F00936;
+	Mon, 14 Dec 2026 11:47:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797248883;
+	bh=oERasN8E3sWiy5NVH4f99gp1ngWySdzS3XfbPotJMh4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Kh2+ch3UvUn0kHXT0W81CNZ3mmyx2LioC2vsjxIBBBue9wsftWLfHzshaAotbY0Q2
+	 X5o8NK/A5S7dvE6LOMMDQQHEETWsLnU62SM1OLwjt42wISGBPjS9sJLQ3NHZhzfeJ5
+	 1SVJuoC2KK2uQWKjyOCjcOUAupUhfaRiRwebQq3PCNrIXP/IJ8/Bel0BvvtHwbd+k0
+	 Y3RltiM5GXKtC6cijA4ubhSF8kUEeR695MPsUERjR6ByeJXHjI1dE5RJdqNQsITu3G
+	 PJNRNUkWFsbPQUsXaocOHpQeGg86lCqXEn7wjqgzGnUjECVQHzhTWOjZ86Is/u1l05
+	 WnQEJut08cZJg==
+From: Christian Brauner <brauner@kernel.org>
+To: Andreas Gruenbacher <agruenba@redhat.com>,
+	Christoph Hellwig <hch@infradead.org>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Huang Shijie <huangsj@hygon.cn>,
+	viro@zeniv.linux.org.uk,
+	jack@suse.cz,
+	axboe@kernel.dk,
+	gnoack@google.com,
+	paul@paul-moore.com,
+	jmorris@namei.org,
+	serge@hallyn.com,
+	legion@kernel.org,
+	aleksa@amutable.com,
+	libaokun@linux.alibaba.com,
+	ebiggers@kernel.org,
+	djwong@kernel.org,
+	sandeen@redhat.com,
+	zhongyuan@hygon.cn,
+	fangbaoshun@hygon.cn,
+	yingzhiwei@hygon.cn,
+	wujianyong@hygon.cn,
+	shijie8@gmail.com,
+	wangfengyu@hygon.cn,
+	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-omap@vger.kernel.org,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] spi: omap2-mcspi: align the K3 DMA transfer limit
-Date: Mon, 14 Dec 2026 12:47:28 +0100
-Message-ID: <20261214114728.1410496-1-mk@mkio.de>
+	linux-block@vger.kernel.org,
+	gfs2@lists.linux.dev
+Subject: Re: [PATCH v5 02/10] vfs: add for_each_inode()
+Date: Mon, 14 Dec 2026 12:47:50 +0100
+Message-ID: <20261214-zupft-beinbruch-arztbesuch-4483b55a9075@brauner>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <CAHc6FU5L5oc7gnsDZb-TwMDYhg1Ha9Oi5qUyB_0hCtSbFGz5Dg@mail.gmail.com>
+References: <20261201064639.811114-1-huangsj@hygon.cn> <20261201064639.811114-3-huangsj@hygon.cn> <aw6GYtXXhsLm3Eox@infradead.org> <CAHc6FU5L5oc7gnsDZb-TwMDYhg1Ha9Oi5qUyB_0hCtSbFGz5Dg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,61 +83,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2236; i=brauner@kernel.org; h=from:subject:message-id; bh=XOrxF6kpHllrM8x6h6aP1z6C8/tNC+eCoOpMD//ejvg=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrH9doMHyz6t/EK2/pRTtQeO7T8qxggz9MmdUBE X68f/AcUKWJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCax/XaAAKCRCOsFbVPuyx LVM1EADN2kK99RIsz/G/JnDLfHwiyKTRNsXW87xzTKTfbLZMhv9EPE/3Ee3VIkk9ekdNx1bRNtn 63RK1Veu/Y3KtcnFUMvuvwCD2oTGyqHeVUmuK1DugNzc2W4T1cd1io+PByiWslZK/KJXGduaoRL RYjOwuFbkA01JqToYjQFdf0SHRSmFeqknmvqFfSthm7XwXHLxtplikYhJIzr0aWbhPGdEqXj2Eh alQG0L3Y9yN/Hyf2s3u/+0cnSuW1bLpO9lTvxrKHtn+6dUOTn8RaM/eTey7058r9/7YeVWGQ5B5 NwtkAvKDD63UQqEBan9RVnH1etlhbZDhW20N2EpU0XbVksaYXMvs3uWz5cDFjTjk7f1gvhVtcur uM9E96I/vsAB9AEMDiJ17APPlRLpvs9PlUmq5WQ+dl0+DkW47MM10MWWSUNyAu9dN8xfxriv4vG WAKSc5GSLeTkxOtarma5zMG5n4JdidELBPoc+HUBo9YdrpgTyzz9rCMKSYOGKdZaPmxvinN33aL 50f5D0SE6IVbgOTwuM1i4raZtWdO6UvmpfGnw3eYxkROC8kw3QuT3uUoHLBbxCKc5MUdxRpwzRd hLy+KTUlXt4M6K4t0ylfFEzu2sQoXyFi8toCpU2TRaWDsYalIDGzbVPGee227masIuRTtki6zZp IOZgL1fe9T
+ wGWXg==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - m2731.contabo.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - mkio.de
-X-Get-Message-Sender-Via: m2731.contabo.net: authenticated_id: mk@mkio.de
-X-Authenticated-Sender: m2731.contabo.net: mk@mkio.de
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
 
-On K3 parts the driver limits transfers to SZ_4K - 1 bytes when DMA is
-available. Since commit 8d699ff95534 ("spi: Split transfers larger than
-max size") the SPI core splits longer transfers at that size, and it
-does not round the limit to the word size: with 16 or 32 bit words the
-split falls inside a word, so neither part is a whole number of words.
+On Tue, Dec 01, 2026 at 12:36:48PM +0100, Andreas Gruenbacher wrote:
+> The problem is that in some of those loops, we need a custom
+> precondition checked while the inode is locked. In the
+> for_each_inode() implementation from this posting, that precondition
+> is macro expanded. In a writeback_iter() type approach, that
+> precondition needs to go into a callback, and that is a really, really
+> bad idea we should rather avoid. A "simple" writeback_iter() interface
+> simply doesn't work here.
 
-On an AM625, McSPI2 with DMA, a 4096 byte transfer with 16 bit words
-is split into 4095 + 1 bytes and fails with -EIO after one second:
+I don't think a callback is that bad here. It's also what Jan could get behind
+on v1 (cf. [1]). That way drop_pagecache_sb() can keep skipping inodes without
+pages without a pointless __iget()/iput() roundtrip. It isn't a callback that
+does the actual work for the caller.
 
-  spidev spi2.1: DMA RX last word empty
-  spidev spi2.1: SPI transfer failed: -5
+> On top of that, we still have evict_inodes() with a
+> for_each_inode_locked() type loop with an additional precondition that
+> is checked before the inode is locked, and hook_sb_delete() with a
+> for_each_inode() type loop with the same kind of precondition. We
+> could leave those as they are, or we could complicate the iterator
+> infrastructure to make it fit those cases as well.
 
-Round the limit down to a multiple of 4 bytes, a whole number of words
-for every supported word size. With that, the same transfer is split
-into 4092 + 4 bytes and passes, with 16 and with 32 bit words.
+Leave them as they are for now. They look at i_count before they take
+i_lock and Jan already said that evict_inodes() is special enough to
+leave it alone.
 
-Fixes: e4e8276a4f65 ("spi: spi-omap2-mcspi: Handle DMA size restriction on AM65x")
-Cc: stable@vger.kernel.org
-Signed-off-by: Markus Klotzbuecher <mk@mkio.de>
----
-Tested on that board (6.18.62, spidev, 10 MHz), before and after:
-16 bit 4096 bytes fails before and passes after, 32 bit 4096 bytes
-passes after, 8 bit 4096 bytes and 16 bit 4094/4092 bytes pass in
-both.
+> So what's the conclusion: that we don't really want to change things
+> at all? Or that we want to change things towards a filesystem specific
+> iterator construct as a first step towards eliminating the inodes
+> list?
 
- drivers/spi/spi-omap2-mcspi.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Neither. Let's go back to the plain iterator I sketched on v2 (cf. [2])
+that v4 implemented but without the cleanup class and without the
+flags. So it takes s_inode_list_lock, grabs a reference to the next
+eligible inode, drops the lock again and hands the inode out:
 
-diff --git a/drivers/spi/spi-omap2-mcspi.c b/drivers/spi/spi-omap2-mcspi.c
-index 916394cd3908..ab392f4125a0 100644
---- a/drivers/spi/spi-omap2-mcspi.c
-+++ b/drivers/spi/spi-omap2-mcspi.c
-@@ -1555,7 +1555,8 @@ static struct omap2_mcspi_platform_config omap4_pdata = {
- 
- static struct omap2_mcspi_platform_config am654_pdata = {
- 	.regs_offset = OMAP4_MCSPI_REG_OFFSET,
--	.max_xfer_len = SZ_4K - 1,
-+	/* AM65x PDMA RX takes at most 4K - 1 words; keep whole words of any size */
-+	.max_xfer_len = SZ_4K - 4,
- };
- 
- static const struct of_device_id omap_mcspi_of_match[] = {
--- 
-2.53.0
+	while ((inode = sb_inode_iter_next(&iter))) {
+		/* inode is referenced and unlocked */
+	}
+	sb_inode_iter_end(&iter);
 
+with the optional ->eligible() callback from above as the only extra.
 
+[1]: https://lore.kernel.org/all/wrknznlm52ffratfpdoe3otqhkgyd45vgmvtjkixrvurwpplyu@sfpz3yiwhidy
+[2]: https://lore.kernel.org/all/20261120-mitverantwortlich-drehbaren-kantholz-241300d20168@brauner
