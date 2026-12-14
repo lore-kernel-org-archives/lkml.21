@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.96
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270870;
-	b=ZaYANpYVwrniji8wCyHxN8+8Ifs27sBMWG+TGVheAFS/44kcMxahjnCNuy9gRClZ50vH
-	 98xQFnaChEU90Z5q9gFhyX635xC7to8ghdvZiQIAuMjryHWA7ALTKSEu3ecTaNEk4mgVV
-	 wGLHjaCPiBL6b1YMXXZhsImOwK05thTyCRBnffKot0R4rSkgKt+XwfOMySZr1EEpyqC9v
-	 dppf8pDHTQq0k5owp1fsI8ou50Bg+b7jokVHRlUTqI1PpUV59Bsumv0g5P0NkIQnAKtjz
-	 8jelFL4tgRXMTShfx/B9U+C+2s+lOx7GZuG4CsyqYuddnqAwkQx3aeaf4QyTuKY58fw==
+	t=1797270871;
+	b=VydNTvLHzGxlNDDk6rjpv1TumDUJzSD8sQdgRoxdDX43uE4gmotKLAFhRo95HKK6ar9X
+	 5o0N+WqmqDo0a7eSA2gRgikZgNgSh9R9mpEfgxL7dLox7KG6BF0RSzu69OJH+LWS+xzsp
+	 zk4cwOxkPGNfTxTa71FwmbFaa4u+h9UBgB6LKCI6vKXJ4NRNyftHLpj3LNTk4v7MIEc7a
+	 x8qafpMJXlNTFiyA5SqqMtxPchSRIFucf2sdfs63O/f5n/4Ec9YLK+s0LPg3llNNtI17E
+	 zPHaVgnxsmsJuVuL6S+A3PMvnXH1DEkCTgL8vIM4JQWKdLLxp1TZKkSk+uXItIFkaoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270870;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270871;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Egzd3umr2c02x3X5gSZVKKP8vsTrEusT742jn200kXE=;
-	b=Z5nm++a74ql4YiK9I4epWrFOCOao63aFtvwYRij5UUFQuvV+utLasALVqsBFwZRBasFh
-	 m/ArySuEuyYRWXmEm5GQQOxj1PGMWp8p8UOx8xqMUE8GVDXEDT2OSDKBEXp9DAANIlE1b
-	 aV11EzPlHHYnw0/tQe+ljpCN/ZzEjYkdkeUj00L6Vhx6MXepckpDrhVu2bMOObbRxLtSi
-	 PwwJdxgfTRhQWweQdZG6ORee6yoYASWLyMP1KxHZO+OLCF45wHVlNsNKWhX0C3av+b+5y
-	 sERC1asejFG3Qv4s6bjcg63r1ugpX2hfLpnUcs77dMIE6w8BRYt32f5gId4muiqHcgw==
+	bh=uNoZaU9mx5kCcQm6uPl1lWqRmVg7F6eyCyqaGP5lNes=;
+	b=5bLsHoDhr6xlF2fn+fX1FXiVJxWnVc0l5vib9P+HuSvWmC1WcU7doHRyHlbuZ5xw4954
+	 5S7VzWb+7lwYyPV3tK0kpUv2d8n14A6ps+faF379UGbjVkfE11k5bwZfpgdNDMXTswX6S
+	 cJza9qq4u7F0NTSHrJ5ios+ozCVmbKEAOgmxyiY2+pmfAM7mHKXctoJqOkMcbbj5Kmxya
+	 nQJf+okMDydZaiNUfODYp2kMDxtzt9yRHU4KuFr2gCI5z1/hOnsLjyo1q3w0VBX3AaZaF
+	 VEZPGmojySeaIMlJtt5GK0lZv94jHP4CU4dWKMWfJZSFe4YU8oBQReynRpgTjgEwz6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=empyreal.works;
 	spf=pass smtp.mailfrom=empyreal.works;
-	dkim=pass header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b="E1+FDX/R";
-	arc=none smtp.remote-ip=185.70.43.96
-Received: from mail-4396.protonmail.ch (mail-4396.protonmail.ch [185.70.43.96])
+	dkim=pass header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=tFlYFRvL;
+	arc=none smtp.remote-ip=185.70.43.99
+Received: from mail-4399.protonmail.ch (mail-4399.protonmail.ch [185.70.43.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D19A4606A326
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 17:54:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D19A4606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB338606A31F;
+	Mon, 14 Dec 2026 17:54:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB338606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=empyreal.works
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=empyreal.works
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=E1+FDX/R
+	dkim=pass (2048-bit key, unprotected) header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=tFlYFRvL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=empyreal.works;
-	s=protonmail2; t=1797270856; x=1797530056;
-	bh=Egzd3umr2c02x3X5gSZVKKP8vsTrEusT742jn200kXE=;
+	s=protonmail2; t=1797270859; x=1797530059;
+	bh=uNoZaU9mx5kCcQm6uPl1lWqRmVg7F6eyCyqaGP5lNes=;
 	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
 	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=E1+FDX/RLluqr2Sz6MW2MfJYLluyQXbKAuKIRUC33HaNo30jS+xCpzE/GCVdXo1FM
-	 Zcgsgo1gy8tAxt9rWG48FuoT5wJiYZJjMJ3vbdcA8oLSMNUfRw8ndwQauPRx3wndyb
-	 T2iTGWbTWwtayo/BUJmaysQnJ6dS751NFy1Y+EpCeNk5s/m84cgIqEZc6X9eUMBvYG
-	 ulze3it6W2Q38FWhAQb5kZ1PCfIQtIS2htWyo3xtbXeGwmU2heHF0Bc1IpFSRp1ViH
-	 RbGGA0dXytTR1WJ61YjA4R6hL6YcT7v0Gk0PTrErb1P8GpFm7aRJ98PmhVvyzTjAwg
-	 X3/AyhvkhQ4Ig==
-Date: Mon, 14 Dec 2026 17:54:11 +0000
-To: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>
+	b=tFlYFRvL9iogGejDL77TrBtd3+cKYTZA3tttGrHWn353E0nESRfo/bMmVPKXhzh+E
+	 p9W3EvSRoOhp+dIED44uJXMS7cOMIIW9aM8e5lWxf4XKxBqVk+P5Zt0vAAPBUw4Z+V
+	 yTNeVHnsPFZT5W8rwFMYUhBEM5N4A4VLj+4s/V5NNpgzBmfX7e2A/QpvRD+UVG2u+O
+	 59qNNHAwahrncwhdC60O7O23DjYVrfYrR7Ye++WNLLwC6zf85dKvYrnbB50cAPPyQo
+	 JYnvBbAXzoPRHake349qLq5VqcjIgqC9gCJ+TgsOO4Cqm6yY1ZbIzvlYiTjvmwwSse
+	 i0quQuLOQIzpw==
+Date: Mon, 14 Dec 2026 17:54:14 +0000
+To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
 From: Andrei Rusu de Castro <arc@empyreal.works>
-Cc: linux-watchdog@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] watchdog: sp5100_tco: stop active timer across system sleep
-Message-ID: <20261214-sp5100-tco-sleep-4e81b2c9@empyreal.works>
+Cc: Kailang Yang <kailang@realtek.com>, linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH] ALSA: hda/realtek: disable internal mic boost on ASUS ROG Flow Z13 GZ302
+Message-ID: <20261214-alc269-gz302-mic-boost-9a3f71d0@empyreal.works>
 Feedback-ID: 182420409:user:proton
-X-Pm-Message-ID: 526173dfd48ca0d5ff842fa39e39185a8b89a4e5
+X-Pm-Message-ID: b06009563f2e07c3725e2132a6d07364b8793c4f
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,117 +64,119 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-sp5100_tco defines no system-sleep callbacks, so an armed hardware
-watchdog keeps counting through suspend-to-idle with nothing to ping it
-and resets the system once the sleep outlasts the heartbeat timeout. On
-EFCH MMIO systems, platform firmware can also clear
-EFCH_PM_DECODEEN_WDT_TMREN during sleep, leaving the timer disabled
-after resume.
+On the ASUS ROG Flow Z13 GZ302EA (1043:1fb3) and GZ302EAC (1043:1514),
+the internal microphone pins (0x12 and 0x13) have a high baseline noise
+floor. Combining pin boost with maximum ADC gain (+60 dB total) drives
+self-noise to full-scale clipping, and each boost step adds more noise
+than the equivalent ADC gain.
 
-Add suspend and resume callbacks that stop an active timer before sleep
-and, on resume, re-assert EFCH_PM_DECODEEN_WDT_TMREN and the MMIO timer
-enable on EFCH MMIO layouts, restore the reset action bit and configured
-timeout, and restart the timer if the watchdog was active.
+Override the input amp capabilities on pins 0x12 and 0x13 to remove pin
+boost while chaining the existing ALC287_FIXUP_CS35L41_I2C_2 speaker
+amp quirk; the ADC still provides up to +30 dB of capture gain.
 
+Fixes: 12784ca33b62 ("ALSA: hda/realtek: Fix Asus Z13 2025 audio")
+Fixes: 59f68dc1d8df ("ALSA: hda/realtek: Add quirk for ASUS ROG Flow Z13-KJ=
+P GZ302EAC")
+Cc: stable@vger.kernel.org
 Signed-off-by: Andrei Rusu de Castro <arc@empyreal.works>
 ---
- drivers/watchdog/sp5100_tco.c | 67 +++++++++++++++++++++++++++++++++++
- 1 file changed, 67 insertions(+)
+ sound/hda/codecs/realtek/alc269.c | 35 +++++++++++++++++++++++++++++--
+ 1 file changed, 33 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/watchdog/sp5100_tco.c b/drivers/watchdog/sp5100_tco.c
-index 88f38a3e4021..b6cf802caf57 100644
---- a/drivers/watchdog/sp5100_tco.c
-+++ b/drivers/watchdog/sp5100_tco.c
-@@ -619,6 +619,7 @@ static int sp5100_tco_probe(struct platform_device *pde=
-v)
- =09watchdog_stop_on_reboot(wdd);
- =09watchdog_stop_on_unregister(wdd);
- =09watchdog_set_drvdata(wdd, tco);
-+=09platform_set_drvdata(pdev, tco);
-=20
- =09ret =3D sp5100_tco_setupdevice(dev, wdd);
- =09if (ret)
-@@ -635,10 +636,76 @@ static int sp5100_tco_probe(struct platform_device *p=
-dev)
- =09return 0;
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/a=
+lc269.c
+index d48c1ca7d777..d8c8fa41fd73 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -2628,6 +2628,30 @@ static void alc_fixup_tpt470_dock(struct hda_codec *=
+codec,
+ =09}
  }
 =20
-+/*
-+ * Nothing pings the watchdog while the system sleeps, so stop it across
-+ * sleep. Platform firmware can clear EFCH_PM_DECODEEN_WDT_TMREN during a
-+ * sleep transition, leaving the timer disabled on wake, so re-enable it o=
-n
-+ * EFCH MMIO systems before restoring the timeout and restarting the timer=
-.
++/* On the ASUS ROG Flow Z13 GZ302EA/GZ302EAC the internal mic noise is
++ * already high at 0 dB. With the pin boost and the ADC gain at maximum
++ * (+60 dB in total) the noise alone drives the signal to full scale, and
++ * each boost step adds more noise than the same ADC gain. Remove the pin
++ * boost from the internal mic pins; the ADC still provides up to +30 dB.
 + */
-+static int sp5100_tco_suspend(struct device *dev)
++static void alc294_fixup_asus_gz302_mic(struct hda_codec *codec,
++=09=09=09=09=09const struct hda_fixup *fix,
++=09=09=09=09=09int action)
 +{
-+=09struct sp5100_tco *tco =3D dev_get_drvdata(dev);
++=09static const hda_nid_t pins[] =3D { 0x12, 0x13 };
++=09int i;
 +
-+=09if (watchdog_active(&tco->wdd))
-+=09=09return tco_timer_stop(&tco->wdd);
-+
-+=09return 0;
-+}
-+
-+static void sp5100_tco_reenable_mmio(struct device *dev)
-+{
-+=09void __iomem *addr;
-+
-+=09if (!request_mem_region_muxed(EFCH_PM_ACPI_MMIO_PM_ADDR,
-+=09=09=09=09      EFCH_PM_ACPI_MMIO_PM_SIZE,
-+=09=09=09=09      "sp5100_tco")) {
-+=09=09dev_warn(dev, "Memory region 0x%08x busy, timer not re-enabled\n",
-+=09=09=09 EFCH_PM_ACPI_MMIO_PM_ADDR);
++=09if (action !=3D HDA_FIXUP_ACT_PRE_PROBE)
 +=09=09return;
-+=09}
 +
-+=09addr =3D ioremap(EFCH_PM_ACPI_MMIO_PM_ADDR, EFCH_PM_ACPI_MMIO_PM_SIZE);
-+=09if (addr) {
-+=09=09efch_update_pm_reg8(addr, EFCH_PM_DECODEEN, 0xff,
-+=09=09=09=09    EFCH_PM_DECODEEN_WDT_TMREN);
-+=09=09tco_timer_enable_mmio(addr);
-+=09=09iounmap(addr);
-+=09}
-+
-+=09release_mem_region(EFCH_PM_ACPI_MMIO_PM_ADDR, EFCH_PM_ACPI_MMIO_PM_SIZE=
-);
++=09for (i =3D 0; i < ARRAY_SIZE(pins); i++)
++=09=09snd_hda_override_amp_caps(codec, pins[i], HDA_INPUT,
++=09=09=09=09=09  (0x00 << AC_AMPCAP_OFFSET_SHIFT) |
++=09=09=09=09=09  (0x00 << AC_AMPCAP_NUM_STEPS_SHIFT) |
++=09=09=09=09=09  (0x27 << AC_AMPCAP_STEP_SIZE_SHIFT) |
++=09=09=09=09=09  (0 << AC_AMPCAP_MUTE_SHIFT));
 +}
 +
-+static int sp5100_tco_resume(struct device *dev)
-+{
-+=09struct sp5100_tco *tco =3D dev_get_drvdata(dev);
-+=09u32 val;
-+
-+=09if (tco->tco_reg_layout =3D=3D efch_mmio)
-+=09=09sp5100_tco_reenable_mmio(dev);
-+
-+=09val =3D readl(SP5100_WDT_CONTROL(tco->tcobase));
-+=09if (action)
-+=09=09val |=3D SP5100_WDT_ACTION_RESET;
-+=09else
-+=09=09val &=3D ~SP5100_WDT_ACTION_RESET;
-+=09writel(val, SP5100_WDT_CONTROL(tco->tcobase));
-+
-+=09tco_timer_set_timeout(&tco->wdd, tco->wdd.timeout);
-+
-+=09if (watchdog_active(&tco->wdd))
-+=09=09return tco_timer_start(&tco->wdd);
-+
-+=09return tco_timer_stop(&tco->wdd);
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(sp5100_tco_pm_ops, sp5100_tco_suspend,
-+=09=09=09=09sp5100_tco_resume);
-+
- static struct platform_driver sp5100_tco_driver =3D {
- =09.probe=09=09=3D sp5100_tco_probe,
- =09.driver=09=09=3D {
- =09=09.name=09=3D TCO_DRIVER_NAME,
-+=09=09.pm=09=3D pm_sleep_ptr(&sp5100_tco_pm_ops),
- =09},
+ static void alc_fixup_tpt470_dacs(struct hda_codec *codec,
+ =09=09=09=09  const struct hda_fixup *fix, int action)
+ {
+@@ -4759,6 +4783,7 @@ enum {
+ =09ALC245_FIXUP_MINISFORUM_V3_MIC_NO_PRESENCE,
+ =09ALC287_FIXUP_TAS2781_I2C_DAC,
+ =09ALC245_FIXUP_ONEXPLAYER_AMP,
++=09ALC294_FIXUP_ASUS_GZ302_MIC,
  };
 =20
+ /* A special fixup for Lenovo C940 and Yoga Duet 7;
+@@ -7731,6 +7756,12 @@ static const struct hda_fixup alc269_fixups[] =3D {
+ =09=09.type =3D HDA_FIXUP_FUNC,
+ =09=09.v.func =3D alc245_fixup_onexplayer_amp,
+ =09},
++=09[ALC294_FIXUP_ASUS_GZ302_MIC] =3D {
++=09=09.type =3D HDA_FIXUP_FUNC,
++=09=09.v.func =3D alc294_fixup_asus_gz302_mic,
++=09=09.chained =3D true,
++=09=09.chain_id =3D ALC287_FIXUP_CS35L41_I2C_2,
++=09},
+ };
+=20
+ static const struct hda_quirk alc269_fixup_tbl[] =3D {
+@@ -8467,7 +8498,7 @@ static const struct hda_quirk alc269_fixup_tbl[] =3D =
+{
+ =09SND_PCI_QUIRK(0x1043, 0x14e3, "ASUS G513PI/PU/PV", ALC287_FIXUP_CS35L41=
+_I2C_2),
+ =09SND_PCI_QUIRK(0x1043, 0x14f2, "ASUS VivoBook X515JA", ALC256_FIXUP_ASUS=
+_MIC_NO_PRESENCE),
+ =09SND_PCI_QUIRK(0x1043, 0x1503, "ASUS G733PY/PZ/PZV/PYV", ALC287_FIXUP_CS=
+35L41_I2C_2),
+-=09SND_PCI_QUIRK(0x1043, 0x1514, "ASUS ROG Flow Z13 GZ302EAC", ALC287_FIXU=
+P_CS35L41_I2C_2),
++=09SND_PCI_QUIRK(0x1043, 0x1514, "ASUS ROG Flow Z13 GZ302EAC", ALC294_FIXU=
+P_ASUS_GZ302_MIC),
+ =09SND_PCI_QUIRK(0x1043, 0x1517, "Asus Zenbook UX31A", ALC269VB_FIXUP_ASUS=
+_ZENBOOK_UX31A),
+ =09SND_PCI_QUIRK(0x1043, 0x1533, "ASUS GV302XA/XJ/XQ/XU/XV/XI", ALC287_FIX=
+UP_CS35L41_I2C_2),
+ =09SND_PCI_QUIRK(0x1043, 0x1573, "ASUS GZ301VV/VQ/VU/VJ/VA/VC/VE/VVC/VQC/V=
+UC/VJC/VEC/VCC", ALC285_FIXUP_ASUS_HEADSET_MIC),
+@@ -8553,7 +8584,7 @@ static const struct hda_quirk alc269_fixup_tbl[] =3D =
+{
+ =09SND_PCI_QUIRK(0x1043, 0x1f62, "ASUS UX7602ZM", ALC245_FIXUP_CS35L41_SPI=
+_2),
+ =09SND_PCI_QUIRK(0x1043, 0x1f63, "ASUS P5405CSA", ALC245_FIXUP_CS35L41_SPI=
+_2),
+ =09SND_PCI_QUIRK(0x1043, 0x1f92, "ASUS ROG Flow X16", ALC289_FIXUP_ASUS_GA=
+401),
+-=09SND_PCI_QUIRK(0x1043, 0x1fb3, "ASUS ROG Flow Z13 GZ302EA", ALC287_FIXUP=
+_CS35L41_I2C_2),
++=09SND_PCI_QUIRK(0x1043, 0x1fb3, "ASUS ROG Flow Z13 GZ302EA", ALC294_FIXUP=
+_ASUS_GZ302_MIC),
+ =09SND_PCI_QUIRK(0x1043, 0x3011, "ASUS B5605CVA", ALC245_FIXUP_CS35L41_SPI=
+_2),
+ =09SND_PCI_QUIRK(0x1043, 0x3030, "ASUS ZN270IE", ALC256_FIXUP_ASUS_AIO_GPI=
+O2),
+ =09SND_PCI_QUIRK(0x1043, 0x3061, "ASUS B3405CCA", ALC294_FIXUP_ASUS_CS35L4=
+1_SPI_2),
 --=20
 2.56.0
 
