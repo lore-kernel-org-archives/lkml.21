@@ -1,56 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.212
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797265282;
-	b=0QdleGGiicoz5yydDpNPbw34jakfFTxoISNOX/0ZH3JH9dk+kZ5+c2kYB3Vq5muDNZb4
-	 mFqp6y9m9xGza+loDFgOc+BvmwrEk/ztQZoMXMH2yvR1BUnXw5kW1QdlmgV4E3ZQv/JE7
-	 GFZXUGxMeLGRTqnkLtLzODCrSkoF2PpjmPtDoKJqd/ypiuQ/pBCUSgpQVw6AbcBLdkdlx
-	 GneyaYjayiqUJcuN4PqDfctzmnfKzZ4cLurbKSz2wDftmiGnsSAPjR9T03khucW6DcDCx
-	 BrCoGLs0QqHac7aFst8v3qO2Stp8uPcjgPgowlmhzrpYBE0ocuw8QUElJ2+7iAIrLEQ==
+	t=1797265284;
+	b=VZNwN7JWXj2PBQFYOMSMiDBizXamb4J0SGJZuZEoJ0b+2noPiU3tGlgTcs9+xTi9Kwu+
+	 QY/FNXEDtx9ZyD9KBdFElpC8Z+JCzOwgkqfv2I1vCoCmVW6XTwob2zIIzq0cn6g/1Yqob
+	 4gx+oPoD+R4kLcVZG5+muk3Pd48WiCqIEZvAVKa+tSubstNyOkSoHHjY7KIO08zKK481L
+	 PQGrDQ4bpKeKhkl4cDM7uBClUjxcNQEQIR8lH+SqmV1OY5uGW+U8AaK9RdZ1sy7CSaQzI
+	 thIJrvbleVBtBwp/LKLgfMOPxzJlZjvdSGXbU2AEZfYLuMvs9zV/fjkILUWPcY+nSeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797265282;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=e1Hnbc5oTdt2Qx3TqTHrBy+ewumZ0ZYttTvlcHPOolw=;
-	b=xgZjrVPaVFf3Vdwm29NUGilJgzMvz3NO9EENoJPEMAmADfHeKy5Cd03dgESqMNQ68Ng6
-	 2ACo95xL7JqBQLniU6jAEDwke2d8gqsohEHa+Dha/2SjJ1vA20bFPc/0w0C8/9dJfDnUs
-	 /JzDi7QG4pysCKjb70fNuev+rMGq8vXExApbpVIeDJWZfQR+Ur4RfUUTnK3DiRbDpUnkk
-	 dh26bW+qn/dPl8A8RJJeaayrMcNoiTSze7FeNOBZx05h/A3p/y3IqiTLofFtLNO0McIl4
-	 JPGHkIyHgo8pb+VpCR6QiXnkGmm3nVAO31HOWjHN3gJ8hm5i+WNLoo/8/9udzlhWhzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797265284;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=1TBphNJxpf3W+5/QIVzrWTK3biff/NBRH4HtGO7D0qc=;
+	b=uHwjgInOhR8czq20sUrfbbgqIH9ieArHczYs/lf4dNRwEsoZvVm6JhaBGEEioJLJ/vnu
+	 07B98dbm6zv/YwiSTvXsLf7ZCLXNfI4zXAwQar+4AhZNFWAjXW5aQ4ISgclw7nlzYL3IZ
+	 E950oo+BIOgTvjFYqh5GzCIx1DMsNSbrGJmurjh+XFmP73Fb3BymmEiEI3nik7UPaRxhM
+	 X5505LSscc9FD+euylr98VlH1SeU24k24nWd2Zxu+eFwOYhbuBdt95Mzm83+i8Yfu7OIb
+	 HbJzsCV+lg/SwLsdKjRbLyLVLrmorRP8t5WHTJ/N5zWkkmPOiIFoZuvp220eVMhkXhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rDtbcg8F;
-	arc=none smtp.remote-ip=91.218.175.212
-Received: from mta0.migadu.com (out-212.mta0.migadu.com [91.218.175.212])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=D7UEmf23;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76D2E606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:21:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76D2E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32485606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:21:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32485606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rDtbcg8F
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=643fRbariK64R4HOyODacsyOe13fvta7iPNMh5nltvQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797265279; v=1; x=1797870079;
- b=rDtbcg8FsQtLAuyhqoELr7biTXTkryqKCAKbDlVkyJd6tqzJaVlECA9TBuBuYfSbbf4pU8Rw
- c47u8HzHweX+mRjohYvMYQ7/aNu1zYN9hE4q4x9LmbcnA664ow8Kz9rLGSxfgzjCRSCD2LHz4jM
- 0zO8VsJWcNiYa2cj/6FiG5tc=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 023dfdda6780919f;
-	Mon, 14 Dec 2026 16:21:19 +0000
-X-Mizu-Trace-ID: 023dfdda6780919f
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Mon, 14 Dec 2026 11:20:35 -0500
-Subject: [PATCH bpf-next v2 1/3] bpf: Defer the tasks-trace wait of perf
- detach to program free
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=D7UEmf23
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=1T
+	BphNJxpf3W+5/QIVzrWTK3biff/NBRH4HtGO7D0qc=; b=D7UEmf23GXl2wLSnv0
+	m2I0byeu6qcRkpTRCotLkK4TlOJTszPciMrBzY09Fgpp0owsCgPMZdF0yRl2dJkz
+	/w32kbI5C6STG6h29X4inM1h5jeQy9lIms9ecgXc1WtAfy6y1UWaLiwFESVK2IVs
+	XlbTWctqatMxt/46Ls4zQtnBE=
+Received: from user-ThinkStation-P920.. (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3p14nFyBrq_qkOQ--.38721S2;
+	Tue, 15 Dec 2026 00:19:52 +0800 (CST)
+From: Forest Huang <foresthhys@163.com>
+To: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Forest Huang <foresthhys@163.com>,
+	security@kernel.org,
+	Suren Baghdasaryan <surenb@google.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] sched/psi: honor Landlock capability restrictions
+Date: Tue, 15 Dec 2026 00:19:51 +0800
+Message-ID: <20261214161951.951902-1-foresthhys@163.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,130 +71,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-wip-bpf-detach-kprobe-gp-bn-v2-1-b14fc1b976d5@linux.dev>
-References: <20261214-wip-bpf-detach-kprobe-gp-bn-v2-0-b14fc1b976d5@linux.dev>
-In-Reply-To: <20261214-wip-bpf-detach-kprobe-gp-bn-v2-0-b14fc1b976d5@linux.dev>
-To: Song Liu <song@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
- Andrii Nakryiko <andrii@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Ihor Solodrai <ihor.solodrai@linux.dev>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- Jann Horn <jannh@google.com>, Oleg Nesterov <oleg@redhat.com>, 
- bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3p14nFyBrq_qkOQ--.38721S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ArW8tr1fuF1fKFWrXF4UCFg_yoW8Zr1UpF
+	ZayFnxta1kGrW7J3yxuFsYyFW3uwn7Jr47XFZ5Kr9Yk3Wak3y0qFWayr15Wa4UZr4fArWF
+	qrWqqrWIq342kaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRdwIDUUUUU=
+X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbCzwiyuWsgFyh8XgAA3a
 
-Since commit ef1b808e3b7c ("bpf: Fix UAF via mismatching
-bpf_prog/attachment RCU flavors"), perf_event_detach_bpf_prog() waits
-for a tasks-trace RCU grace period before putting the program: uprobes
-and faultable tracepoints run programs under tasks-trace RCU, while a
-non-sleepable program is freed after a normal RCU grace period only.
+sched/psi: honor Landlock capability restrictions
 
-The wait is synchronous and happens for every perf event a program is
-detached from, kprobes included, whose programs run under normal RCU.
-It takes about 20 ms per event, and adds up when a tool that attached
-probes one by one through perf exits. perf_trace_event_unreg() waits
-for a tasks-trace grace period right after, so this removes only part
-of the time; the next two patches deal with that wait.
+psi_trigger_create() checks CAP_SYS_RESOURCE by reading the effective
+capability bitmap in the opener's credentials. This bypasses capability
+mediation, so a task whose Landlock policy denies CAP_SYS_RESOURCE can
+still create short-window PSI triggers and start the privileged polling
+path.
 
-Mark a program when it is attached to a perf event other than a
-kprobe, and free marked programs after a tasks-trace RCU grace period,
-as is already done for sleepable programs. The detach then no longer
-waits.
+Use file_ns_capable() against init_user_ns. This preserves the existing
+opener-based delegation while making user namespace scope and LSM
+policy part of the decision.
 
-Exit time of bpftrace after SIGINT with N probes attached through perf
-links on a 32 vCPU VM, four kernels rotating over 3 rounds of 3 runs
-each, median of the per-round medians, range of the per-round medians
-in parentheses:
+Fixes: 97c8386f1d74 ("landlock: Enforce capability restrictions")
+Signed-off-by: Forest Huang <foresthhys@163.com>
 
-  probes        before (ms)        after (ms)   change
-  1 kprobe     190 (189-190)     179 (179-189)      -6%
-  20 kprobes   969 (960-969)     790 (789-800)     -18%
-  60 kprobes  2579 (2540-2629)  2099 (2050-2120)   -19%
-  1 uprobe     200 (189-200)     170 (170-180)     -15%
-  20 uprobes  1500 (1500-1500)  1070 (1060-1090)   -29%
-
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 ---
- include/linux/bpf.h      |  1 +
- kernel/bpf/syscall.c     |  4 ++--
- kernel/trace/bpf_trace.c | 17 ++++++++---------
- 3 files changed, 11 insertions(+), 11 deletions(-)
+The patch was prepared with assistance from DeepSeek.
 
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index 2b2d7df145750..40bcd3087efc9 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -1980,6 +1980,7 @@ struct bpf_prog_aux {
- 	bool offload_requested; /* Program is bound and offloaded to the netdev. */
- 	bool attach_tracing_prog; /* true if tracing another tracing program */
- 	bool tramp_linked; /* true if it was ever linked to a trampoline */
-+	bool tasks_trace_linked; /* true if attached under tasks-trace RCU */
- 	bool func_proto_unreliable;
- 	bool xdp_has_frags;
- 	bool async_cb;
-diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index 596d85c3dd4b5..507a6cc250a49 100644
---- a/kernel/bpf/syscall.c
-+++ b/kernel/bpf/syscall.c
-@@ -2486,7 +2486,7 @@ static void __bpf_prog_put_rcu_tasks(struct rcu_head *rcu)
- {
- 	struct bpf_prog *prog = container_of(rcu, struct bpf_prog_aux, rcu)->prog;
- 
--	if (bpf_prog_runs_sleepable(prog))
-+	if (bpf_prog_runs_sleepable(prog) || prog->aux->tasks_trace_linked)
- 		call_rcu_tasks_trace(rcu, __bpf_prog_put_rcu);
- 	else
- 		call_rcu(rcu, __bpf_prog_put_rcu);
-@@ -2505,7 +2505,7 @@ static void __bpf_prog_put_noref(struct bpf_prog *prog, bool deferred)
- 	if (deferred) {
- 		if (IS_ENABLED(CONFIG_TASKS_RCU) && prog->aux->tramp_linked)
- 			call_rcu_tasks(&prog->aux->rcu, __bpf_prog_put_rcu_tasks);
--		else if (bpf_prog_runs_sleepable(prog))
-+		else if (bpf_prog_runs_sleepable(prog) || prog->aux->tasks_trace_linked)
- 			call_rcu_tasks_trace(&prog->aux->rcu, __bpf_prog_put_rcu);
- 		else
- 			call_rcu(&prog->aux->rcu, __bpf_prog_put_rcu);
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index 2031c37273203..021876bea6586 100644
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -2000,6 +2000,13 @@ int perf_event_attach_bpf_prog(struct perf_event *event,
- 	if (ret < 0)
- 		goto unlock;
- 
-+	/*
-+	 * Uprobes and faultable tracepoints run programs under tasks-trace
-+	 * RCU, so free the program after a tasks-trace grace period.
-+	 */
-+	if (!(event->tp_event->flags & TRACE_EVENT_FL_KPROBE))
-+		prog->aux->tasks_trace_linked = true;
-+
- 	/* set the new array to event->tp_event and set event->prog */
- 	event->prog = prog;
- 	event->bpf_cookie = bpf_cookie;
-@@ -2042,16 +2049,8 @@ void perf_event_detach_bpf_prog(struct perf_event *event)
- unlock:
- 	mutex_unlock(&bpf_event_mutex);
- 
--	if (prog) {
--		/*
--		 * It could be that the bpf_prog is not sleepable (and will be freed
--		 * via normal RCU), but is called from a point that supports sleepable
--		 * programs and uses tasks-trace-RCU.
--		 */
--		synchronize_rcu_tasks_trace();
--
-+	if (prog)
- 		bpf_prog_put(prog);
--	}
- }
- 
- int perf_event_query_prog_array(struct perf_event *event, void __user *info)
+Environment:
+- Base commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+- Kernel: v7.4-rc5-103-gd06ce6f1eb5e, x86-64.
+- Compiler: GCC 14.2.0.
 
--- 
-2.43.0
+Testing:
+- Unpatched: two independent boots retained the short-window trigger
+  that Landlock denied, while the unprivileged and allow-mode controls
+  behaved correctly.
+- Patched: the denied trigger was rejected.
+
+Reproducer and logs:
+https://gist.github.com/ForestHYS/8d87d3bce4b322edf7ef050ce0cdd6c5
+
+diff --git a/kernel/sched/psi.c b/kernel/sched/psi.c
+index 7c5381423..00cbd8bd3 100644
+--- a/kernel/sched/psi.c
++++ b/kernel/sched/psi.c
+@@ -1346,8 +1346,7 @@ struct psi_trigger *psi_trigger_create(struct psi_group *group, char *buf,
+ 	/*
+-	 * Checking the privilege here on file->f_cred implies that a privileged user
+-	 * could open the file and delegate the write to an unprivileged one.
++	 * Use the mediated capability check so Landlock restrictions apply.
+ 	 */
+-	privileged = cap_raised(file->f_cred->cap_effective, CAP_SYS_RESOURCE);
++	privileged = file_ns_capable(file, &init_user_ns, CAP_SYS_RESOURCE);
+ 
+ 	if (sscanf(buf, "some %u %u", &threshold_us, &window_us) == 2)
+ 		state = PSI_IO_SOME + res * 2;
 
