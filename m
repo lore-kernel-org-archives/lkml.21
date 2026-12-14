@@ -1,72 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797278191;
-	b=RoCy26ec7Es0RAN6S3D03QoVNvoXRz5OfUYlLIYSlySZ5KGT2Bgyc64MjSLuBrN+b0a9
-	 b7jGSokixo0rPdJnuWP7tNNvoMP9sFWvRN5qdEDxLmf1qjkCEQF/+29z9Ye9GR+D+ZaDR
-	 Br27ozBe4uwGXuSUyxl85V45Xss1T7Br93H1YXAp2zEZBPZryQVNiCCG23Ua9dNTTalvW
-	 3A2/athFhmxS7jFFEags7Dq5DXU1X8J5rK9C5iS2gg2MmrDCv4Z90F0O8yVOn4GPYHGkj
-	 ydYCQTDOrmwYqzvMlP/Ro05tpSwdDkuTnu33Z7nmmNerintL508jn/U1H0yyY46iF5g==
+	t=1797278210;
+	b=c9Wz/exnp7iWnp+tPqXOfAiA/E7u4zWndR6lBout6U7E9y7LkwJ3M25Yi4G5N1LHwlVU
+	 rDe4FFj5++z5cawMC6NgKB0DoK5ESBQPWgNCq3abLwsNBFH0BHoMMWRV5v1OkAiKjiJee
+	 yxjkdJjMq59D4j6mGE1VncZognvTRB8u27AIrpvVxBoaKEL7iP7QncrQP5twMiURBtx5o
+	 kN19y1KRuoXZYsNN0dMRCYVBP12JPzGBx29lu1QYz5ZhX9v4HEAK0jhgX5BeAXUPWn5Oc
+	 8m++rcG09v1+8/dwhpXUjSkRQA1BSeIws+OObKi+9YoV1SaObYIBihFURdv15uYq1tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278210;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=j8FIqHqIZb2oD4SBRIMr4B/v8kZ2sPpH9Ov/p0tOaOc=;
-	b=A1ZlTnlJ25VbumYgKqgWsQsO//P3H7CEoWjpiy0BJAYP8RaosZkhzZXbie0sgrgAaa9O
-	 ZATM6HIWCkLc+OOqTQ4STCr5cGPcJUJ+EJ19YZyzNcdEL3lOFyeVmU4DxN0F5x6HG/3I9
-	 CaZeamEMVc1ThZ8zY2ldyx2vyobM+hbFBE41JTywS78+zpCopOYqyTnpzQVbbzASlcAgJ
-	 dRxYw8LsVOuNxm4yx+BAWOG8NEsK3RqbZK3r6hPbRySuMPiGw2hjlXzAmu/21FvZHh5K6
-	 YOThIGZBA1zgzoRRjLI9mHw8pRGKkHJ7c+j1xImOemuHFfL5AalMGfPaRmETG6w1y1g==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ffG6MqHgDeFFgjrsXMnS2TD5BbTH2tp7iXgD557JC7w=;
+	b=qp+m1y7+5lNXXomwBR1fvNzKyXbi9z9gzW+o3D+j6kEhiStlPkG+myebyvcAtKzQBo+/
+	 DdWW1YWgp1zd9gLlFvTA8/hpLUaEtoYTmRJUOqTIYa1ExgcABuKf6RNUUF3mfhV6p/Z1M
+	 gbZwcYMk9zI4rwDJ9X9pXDgHNq235v+YZ853zRaanHJe1aOw4+/C023xkbgESSHDt83Qh
+	 YYiWN8YGLrDn+n/IJXdWjoVQfXMyETto8tJxAKKxTetmyYwiX7bFyJITkJ7VQgiRPMM52
+	 IhjEAumenAkHOZclTREW920WIiTAPArFPfC7fBP2m5ICQtNOH1flC56tqck+EWmjkbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IHEMNwLu;
-	arc=none smtp.remote-ip=209.85.160.72
-Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ITm1emSR;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D04B606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:56:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D04B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 952AA606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:56:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 952AA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IHEMNwLu
-Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-4a8eeb3386bso559048fac.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:56:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ITm1emSR
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so1975059f8f.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:56:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797278190; x=1797882990; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j8FIqHqIZb2oD4SBRIMr4B/v8kZ2sPpH9Ov/p0tOaOc=;
-        b=IHEMNwLu+wCRv2SBA+tyY8bN5dJ105SuDbVmKANzWAUPmlI3YOCGxLPhl/ObVXC317
-         ts2asRDLaGaRUT/dYR5g+KqFLqOLpAoRFMHAiWXWO5hiTOCcscEcOg3hvFFy/fASnS3Z
-         uvYYxiUXbxMvwVBZ8IoJwXP3O9halE4//oP7plVvfFLoVw0j9itj+xCWqbi0Jb3Dl+rn
-         QAWxvi1OoGo9f9QmXlgrWkihEAck4+9pTyqIU1TQYmgekl3GXsA8nqFXXsF+ls6y8TG8
-         ecooF1vO52X54XmNr94fJQAZz+OApc0AgZX7eD7HcCd0rttb0PZq0Nyp75Sw3hV84mXP
-         CQhw==
+        d=gmail.com; s=20260707; t=1797278208; x=1797883008; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ffG6MqHgDeFFgjrsXMnS2TD5BbTH2tp7iXgD557JC7w=;
+        b=ITm1emSRTBg4X4y+mz8slRGnCQ8bXd47+nh7QYkmSYXcFG4qAWBBF8oOTFHLr7/Z6I
+         0jzbSgK31anFlbZ0NRCtdd/g2oMoW9+ND5XuWIgDMOPfRfADVKs7rNCW99Sm8cPNZlJG
+         LsEfC9CKSU4PlnXwiwhXP2ppg+G1Ne0F1g+1jIL2MLGi/h0KKbGeFDy5GbnmGn67I2Es
+         Jx4WgTOPkj7WBqw0RX5OYTGF3yBn32JFS1kxP/So3Nlkf7JAqpaEJF3FHR6rh34crCtU
+         E692Os4sMO1lRvNAE5oGuFTOuKZhMXHJ3KiSxZjMjf9XxC+9SoStjenF0a0Nvq4YDwi0
+         s1Pw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797278190; x=1797882990;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=j8FIqHqIZb2oD4SBRIMr4B/v8kZ2sPpH9Ov/p0tOaOc=;
-        b=e64N3Mg/4oHFfI8LUcarZ8QGAzhyAqQUBoMKY/8kOHJKXe49TmIkeAh6PicyfE8s+3
-         lontX9UNfzSErTsZ3Uv+/IHOL7SaF+bpnKCPu8jZL/sdfHDTKta56PQZlPiY/nogvPPo
-         SNigeoDhS3Hgt/d9s8FzUw0oBXp3rAjxU+qM6oWU7bD5F8BZBYbKjFlS9bYF7QW9xsnK
-         MmyPhMwDMKw8TkqiH2lq0dMV4NcEEPFvbsVR6Dklpn13imy/AB++KHd/1SXnFi6cQP0R
-         GJh+XunIL7LV5AnIzrUFe66ehMdKVsiOl7VqLn6ImurBENbt40C5uZgCuyS+L6Q83gxW
-         N1kw==
-X-Forwarded-Encrypted: i=1; AL+hErFWE6LZ2Um5vgUaZzhhWwGdcuCF/wLcq6VdxR5Rk8cupjbGAAKVu4Hg+70S7Q15OIaMD39Tt+ZGUgFh2hc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFg7rLahrOOrXTongXwC4Z3gII8OLUHb9or49GgO1q97AQnEkgs
-	NJBLe2BRh4x+iIO3sblrQw3Q3kKjl0/1GJuTvQon2piRcV1UFUpZtoli35bMl8D1Cw0/dm8NHpl
-	bkT9azTMipQ==
-X-Received: from oacs15.prod.google.com ([2002:a05:6870:318f:b0:4ad:6687:8fcc])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6871:2ea9:b0:4b6:e043:589a
- with SMTP id 586e51a60fabf-5064557aeccmr56668fac.1.1797278190220; Mon, 14 Dec
- 2026 11:56:30 -0800 (PST)
-Date: Mon, 14 Dec 2026 11:56:26 -0800
+        d=1e100.net; s=20260707; t=1797278208; x=1797883008;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ffG6MqHgDeFFgjrsXMnS2TD5BbTH2tp7iXgD557JC7w=;
+        b=aaLgsaBmLUMkys9H0ZCPNW/xtVM6Ig3EBBzrHlugfKy7xqbI0ygazeCnGrbOr9Qa72
+         cHCdTh78iPYhZnUq4P01Fy+EcztEMoztC3b/WSwmWBjr1VHvRQoN9poIKvn+PGHXN5Hb
+         OqcGhFcm0XGSWOxMyE3kDaHurwOGfH/VEZ+XKTKMWT78wh+2W0ZOdKvTflv2ZjTsSzEP
+         Fvs6AapnOHVYGkgrwnyl699XNgrtyPtqAK0rYCTxO7znjWlWK3EInROv3mxV9RkMahC5
+         ZPYCKkwtBmmxFOowgmFK6yhmbpT/UqcBv5gg873AGaxNuTMr0uczF0gx2tBbgSEoLXYJ
+         mR3w==
+X-Forwarded-Encrypted: i=1; AL+hErGRyv5OvPdi9zr/XEQsWS/mOeL+3Q/8kvR7HKux6wV1p99OCpAX6vmU7cXWN89wwFML8F171E1WSv/hMi8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5+3qAkKc+8cnzzIL0MbEWbGOQnQJyF7ClSLjfaMfgqDnlwNuO
+	GlvU8hYN9CIcUZfOgzdWADtHYuIlJRQz6SM9pAg3W5QykRl3Okle7SBy
+X-Gm-Gg: AZFdTZex6nz4CqsA9V1l44olQF4l+eR3MhGiuw4DFF6k/1g8tWBcL9Uw0vRqDAaV4fQ
+	XmHXj7fRjaopqUhgv2kT6B2GjcC3L56tu5yrZ7pl2vk+dGzjpuiw9GUz7TppbxWonWL4KWRXvqv
+	Y6xkvLdThH9E2FV/sa+2+Ohhmi+E9N+Lz14cObOtzgiDn2QBfVTwL/AvBCnrBVI04EZf85sWNtm
+	NDy/9XgIx3JPQ3gAeSfhMIXQEFXOSShivbMRNz8BLjlEBkHPjL2RuGN8UGghOp38pqDqw2gMI0V
+	qHbSmZVcSLb1kTwYMlvOcYlfj9BqtcgVjxhBt4FiLrxIX0SF41ML+e4bUipUKu5R/qCIsU3mh+x
+	EQZaze/CRnntzVBeLZv6SNXY9G+Zrw5rY4ZF5650oOuM8+ANFCt91gOrEwpUgL55LZ/LBEWVRrj
+	TOkGYUCRJsEgMtWQewvAJNGHaplNpZ+nS6yCdxIxPTipLEPSRkmiXxChGA0ceHaxPrRuV9T5m6a
+	+XyBBHjjj8otr0eQmupUaqmuesRNSkW3t8kOZrDqkj4LZv6GwHyCMjav6v0nnzL44Uqgtx3XmeS
+	mVmM1/KWL0HuKp5JRqOBPXFU3Pg02PJlyfKEDRs1adrr0hcY
+X-Received: by 2002:a5d:5d07:0:b0:4a7:ed95:7c95 with SMTP id ffacd0b85a97d-4e4e87544aemr15072208f8f.51.1797278207825;
+        Mon, 14 Dec 2026 11:56:47 -0800 (PST)
+Received: from jan-arch-laptop.arnes.si ([2001:1470:f4f7:ee:b75b:fac4:a772:292])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e90186e9e9sm121084f8f.2.2026.12.14.11.56.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 11:56:47 -0800 (PST)
+From: Jan Jager <janjager843@gmail.com>
+To: Douglas Anderson <dianders@chromium.org>,
+	dri-devel@lists.freedesktop.org
+Cc: Jan Jager <janjager843@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] Signed-off-by: Jan Jager <janjager843@gmail.com>
+Date: Mon, 14 Dec 2026 19:56:38 +0000
+Message-ID: <20261214195639.112305-1-janjager843@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,236 +99,148 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214195626.1243825-1-irogers@google.com>
-Subject: [PATCH v4] perf pmu-events: Replace backup filename filters with git warning
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
-Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Commit 16660006a740 ("perf pmu-events: Ignore backup and non-event JSON
-files in metric.py"), commit 2937df2a860c ("perf jevents: Replace ftw()
-with in-memory tree map and ignore backups"), and commit 112d990b7c28
-("perf build: Avoid copying pmu-events JSON files into OUTPUT") added
-hardcoded filename heuristics to skip multi-dot backup copies and git
-mergetool backup files ("*_{BACKUP,BASE,LOCAL,REMOTE}_<pid>.json").
+TODO: Transition away from using deprecated MIPI DSI functions.
+Remove the mipi_dsi_shutdown_peripherals() and
+mipi_dsi_turn_on_peripheral() functions.
+Put their bodies inside the _multi() functions.
+This removes an unnecessary function call and makes code more readable.
 
-As James Clark pointed out during review, hardcoded backup-filename
-patterns are fragile and incomplete compared to letting git report
-untracked files in a dirty worktree. Simplify the filtering and replace
-those heuristics with a git worktree warning:
-- Drop _MERGETOOL_BACKUP_RE and the multi-dot filename check from
-  metric.IsValidJsonFilename(), keeping only the minimal structural and
-  bisect guards (hidden dotfiles, os.path.isfile(), isinstance(data,
-  list), metricgroups.json, GENERATED_JSON_NAMES for leftover in-tree
-  generated files, and IsValidDirName()'s dot check so directory names
-  stay valid C identifiers in file_name_to_table_name()).
-- Drop the matching backup-filename -not -name clauses from
-  FIND_SRC_EXPR in tools/perf/pmu-events/Build.
-- Add _warn_untracked_files() in tools/perf/pmu-events/jevents.py to
-  query tracked files from the git index via "git ls-files -z -- <archs>"
-  when starting_dir is inside a git worktree (silently doing nothing
-  outside git or when no files are tracked), and diff the exact set of
-  source JSON files collected by scan_arch_tree() (plus existing
-  mapfile.csv files) against that index set. Diffing against tracked
-  paths avoids a second working-tree walk, catches gitignored files and
-  untracked directory symlinks that scan_arch_tree() still compiles in,
-  matches os.scandir()'s os.fsdecode() encoding, and also warns during
-  arch="none" runs (such as test-empty-pmu-events.c) if stray files are
-  present under common/ or test/.
-
-For example, if an untracked backup file is left in the tree, jevents.py
-emits on stderr (truncating with "(and N more)" past five files):
-
-  Warning: untracked files in pmu-events/arch included in pmu-events.c:
-    x86/skylake/cache.bak.json
-    Remove stray/backup files or 'git add' new ones.
-
-Suggested-by: James Clark <james.clark@linaro.org>
-Link: https://lore.kernel.org/linux-perf-users/039d27d9-4385-43eb-ae07-3e903770b198@linaro.org/
-Signed-off-by: Ian Rogers <irogers@google.com>
+Signed-off-by: Jan Jager <janjager843@gmail.com>
 ---
-Changes in v4 (addressing Sashiko AI review on v3):
-https://lore.kernel.org/linux-perf-users/20261214183601.638975-1-irogers@google.com/
-- Add the missing Signed-off-by trailer directly in the commit message
-  (v3 used git send-email --signoff which placed it after the diff).
-- Drop the arch != "none" guard so stray untracked files under common/
-  or test/ also warn during test-empty-pmu-events.c and direct
-  "jevents.py none none" runs, and include the actual output filename
-  basename in the warning.
+ drivers/gpu/drm/drm_mipi_dsi.c | 70 ++++++++--------------------------
+ include/drm/drm_mipi_dsi.h     |  2 -
+ 2 files changed, 16 insertions(+), 56 deletions(-)
 
-Changes in v3 (addressing Sashiko AI review on v2):
-https://lore.kernel.org/linux-perf-users/20261211223254.4134887-1-irogers@google.com/
-- Query tracked paths from the git index via "git ls-files -z -- *archs"
-  (returning early if empty) and diff included_files against tracked
-  rather than running "git ls-files --others --exclude-standard". This
-  avoids re-walking the working tree, catches gitignored files (e.g.
-  *.spdx.json, compile_commands.json, or global *.bak.json excludes) and
-  files reached through untracked directory symlinks, and uses
-  os.fsdecode() for exact matching with os.scandir() (converting via
-  errors='replace' only when formatting stderr).
-- Check os.path.isfile() before adding {arch}/mapfile.csv to
-  included_src_files.
-
-Changes in v2 (addressing Sashiko AI review on v1):
-https://lore.kernel.org/linux-perf-users/20261211201727.3622792-1-irogers@google.com/
-- Collect the exact relative paths selected by scan_arch_tree() (plus
-  {arch}/mapfile.csv) so _warn_untracked_files() stays consistent with
-  depth, --model, os.path.isfile(), and --gen-dir filtering.
-- Keep metric.IsValidDirName()'s '.' check (and FIND_SRC_EXPR's
-  -not -path '$(SRC_DIR)/*.*/*') so dotted directory names cannot
-  produce invalid C identifiers in file_name_to_table_name().
-
-Notes:
-- Per Documentation/process/coding-assistants.rst and
-  Documentation/process/generated-content.rst, this patch was drafted
-  with AI assistance from Jetski under the author's direction and
-  verified locally (libpmu-events.a, mypy-pmu-events,
-  pylint-pmu-events, metric_test.py, jevents_bad_key.sh, checkpatch.pl,
-  and untracked-file warning tests covering gitignored files, untracked
-  directory symlinks, non-UTF-8 filenames, --model filtering, >4-level
-  depth, non-hidden dangling symlinks, dotted directories, --gen-dir
-  vs. standalone extra-metrics.json, untracked copy inside a git repo,
-  arch="none" with stray common/ vs. x86/ files, >5-file truncation,
-  non-git directories, and missing git binary).
-
- tools/perf/pmu-events/Build      |  4 +--
- tools/perf/pmu-events/jevents.py | 50 ++++++++++++++++++++++++++++++++
- tools/perf/pmu-events/metric.py  | 13 ++-------
- 3 files changed, 54 insertions(+), 13 deletions(-)
-
-diff --git a/tools/perf/pmu-events/Build b/tools/perf/pmu-events/Build
-index 8bcf7223ed73..1d5668d527b7 100644
---- a/tools/perf/pmu-events/Build
-+++ b/tools/perf/pmu-events/Build
-@@ -72,9 +72,7 @@ JEVENTS_FLAGS_STR := $(NO_JEVENTS):$(JEVENTS_ARCH):$(JEVENTS_MODEL):$(JEVENTS_CO
- SRC_DIR		:= pmu-events/arch
- GEN_DIR		:= $(OUTPUT)pmu-events/gen
- FIND_SRC_EXPR	:= \( -type f -o -type l \) -not -name '.*' -not -path '*/.*' \
--		   -not -path '$(SRC_DIR)/*.*/*' -not -name '*.*.json' \
--		   -not -name '*_BACKUP_*.json' -not -name '*_BASE_*.json' \
--		   -not -name '*_LOCAL_*.json' -not -name '*_REMOTE_*.json' \
-+		   -not -path '$(SRC_DIR)/*.*/*' \
- 		   -not -name 'legacy-cache.json' -not -name 'extra-metrics.json' \
- 		   -not -name 'extra-metricgroups.json' \
- 		   \( -name '*.json' -o -name '*.csv' \)
-diff --git a/tools/perf/pmu-events/jevents.py b/tools/perf/pmu-events/jevents.py
-index cd3286779799..96969077d0af 100755
---- a/tools/perf/pmu-events/jevents.py
-+++ b/tools/perf/pmu-events/jevents.py
-@@ -8,6 +8,7 @@ import importlib
- import json
- import metric
- import os
-+import subprocess
- import sys
- from typing import (Callable, Dict, NamedTuple, Optional, Sequence, Set, TextIO,
-                     Tuple)
-@@ -92,6 +93,39 @@ _valid_keys: Set[str] = {
- }
+diff --git a/drivers/gpu/drm/drm_mipi_dsi.c b/drivers/gpu/drm/drm_mipi_dsi.c
+index 3ac1dd5ad..fb9a177ce 100644
+--- a/drivers/gpu/drm/drm_mipi_dsi.c
++++ b/drivers/gpu/drm/drm_mipi_dsi.c
+@@ -584,51 +584,6 @@ int mipi_dsi_create_packet(struct mipi_dsi_packet *packet,
+ EXPORT_SYMBOL(mipi_dsi_create_packet);
  
- 
-+def _warn_untracked_files(starting_dir: str, archs: Sequence[str],
-+                          included_files: Set[str], output_name: str) -> None:
-+  """Warn on stderr if any included files under starting_dir are untracked in git."""
-+  if not archs or not included_files:
-+    return
-+  try:
-+    result = subprocess.run(
-+        ['git', '-C', os.path.abspath(starting_dir), 'ls-files', '-z',
-+         '--', *archs],
-+        stdout=subprocess.PIPE,
-+        stderr=subprocess.DEVNULL,
-+        check=False,
-+    )
-+  except OSError:
-+    return
-+  if result.returncode != 0 or not result.stdout:
-+    return
-+  tracked = {os.fsdecode(raw) for raw in result.stdout.split(b'\0') if raw}
-+  untracked = sorted(included_files - tracked)
-+  if untracked:
-+    shown = ', '.join(
-+        os.fsencode(p).decode('utf-8', errors='replace') for p in untracked[:5]
-+    )
-+    extra = f' (and {len(untracked) - 5} more)' if len(untracked) > 5 else ''
-+    print(
-+        f'Warning: untracked files in {starting_dir} included in '
-+        f'{output_name}:\n'
-+        f'  {shown}{extra}\n'
-+        f"  Remove stray/backup files or 'git add' new ones.",
-+        file=sys.stderr,
-+    )
-+
-+
- def _parents_match_model(parents: Sequence[str], model_arg: str) -> bool:
-   """Return True if directory components match the --model filter."""
-   if model_arg == 'all':
-@@ -2308,6 +2342,22 @@ struct pmu_table_entry {
-   for arch in archs:
-     scan_arch_tree(arch, f'{_args.starting_dir}/{arch}', (), skip_src_generated)
- 
-+  included_src_files: Set[str] = set()
-+  for arch in archs:
-+    for filename in arch_std_files[arch]:
-+      included_src_files.add(f'{arch}/{filename}')
-+    for parents, files in arch_model_files[arch].items():
-+      prefix = '/'.join((arch,) + parents)
-+      for filename in files:
-+        included_src_files.add(f'{prefix}/{filename}')
-+    if (arch not in ('common', 'test') and
-+        os.path.isfile(f'{_args.starting_dir}/{arch}/mapfile.csv')):
-+      included_src_files.add(f'{arch}/mapfile.csv')
-+  output_name = (os.path.basename(_args.output_file.name)
-+                 if _args.output_file is not sys.stdout else 'pmu-events.c')
-+  _warn_untracked_files(_args.starting_dir, archs, included_src_files,
-+                        output_name)
-+
-   if _args.gen_dir:
-     if _args.gen_manifest or _args.gen_file:
-       gen_rel_paths: list[str] = []
-diff --git a/tools/perf/pmu-events/metric.py b/tools/perf/pmu-events/metric.py
-index 3328675a1fb0..e6e5bf506e9b 100644
---- a/tools/perf/pmu-events/metric.py
-+++ b/tools/perf/pmu-events/metric.py
-@@ -21,10 +21,6 @@ GENERATED_JSON_NAMES = frozenset({
-     'extra-metricgroups.json',
- })
- 
--# Backup files created by git mergetool end in .json and would otherwise look
--# like valid topic tables.
--_MERGETOOL_BACKUP_RE = re.compile(r'_(?:BACKUP|BASE|LOCAL|REMOTE)_\d+\.json$')
+ /**
+- * mipi_dsi_shutdown_peripheral() - sends a Shutdown Peripheral command
+- * @dsi: DSI peripheral device
+- *
+- * This function is deprecated. Use mipi_dsi_shutdown_peripheral_multi()
+- * instead.
+- *
+- * Return: 0 on success or a negative error code on failure.
+- */
+-int mipi_dsi_shutdown_peripheral(struct mipi_dsi_device *dsi)
+-{
+-	struct mipi_dsi_msg msg = {
+-		.channel = dsi->channel,
+-		.type = MIPI_DSI_SHUTDOWN_PERIPHERAL,
+-		.tx_buf = (u8 [2]) { 0, 0 },
+-		.tx_len = 2,
+-	};
+-	int ret = mipi_dsi_device_transfer(dsi, &msg);
 -
+-	return (ret < 0) ? ret : 0;
+-}
+-EXPORT_SYMBOL(mipi_dsi_shutdown_peripheral);
+-
+-/**
+- * mipi_dsi_turn_on_peripheral() - sends a Turn On Peripheral command
+- * @dsi: DSI peripheral device
+- *
+- * This function is deprecated. Use mipi_dsi_turn_on_peripheral_multi() instead.
+- *
+- * Return: 0 on success or a negative error code on failure.
+- */
+-int mipi_dsi_turn_on_peripheral(struct mipi_dsi_device *dsi)
+-{
+-	struct mipi_dsi_msg msg = {
+-		.channel = dsi->channel,
+-		.type = MIPI_DSI_TURN_ON_PERIPHERAL,
+-		.tx_buf = (u8 [2]) { 0, 0 },
+-		.tx_len = 2,
+-	};
+-	int ret = mipi_dsi_device_transfer(dsi, &msg);
+-
+-	return (ret < 0) ? ret : 0;
+-}
+-EXPORT_SYMBOL(mipi_dsi_turn_on_peripheral);
+-
+-/*
+  * mipi_dsi_set_maximum_return_packet_size() - specify the maximum size of
+  *    the payload in a long packet transmitted from the peripheral back to the
+  *    host processor
+@@ -1771,20 +1726,24 @@ EXPORT_SYMBOL(mipi_dsi_dcs_set_tear_on_multi);
+ /**
+  * mipi_dsi_turn_on_peripheral_multi() - sends a Turn On Peripheral command
+  * @ctx: Context for multiple DSI transactions
+- *
+- * Like mipi_dsi_turn_on_peripheral() but deals with errors in a way that
+- * makes it convenient to make several calls in a row.
+  */
+ void mipi_dsi_turn_on_peripheral_multi(struct mipi_dsi_multi_context *ctx)
+ {
+ 	struct mipi_dsi_device *dsi = ctx->dsi;
+ 	struct device *dev = &dsi->dev;
++	struct mipi_dsi_msg msg = {
++		.channel = dsi->channel,
++		.type = MIPI_DSI_TURN_ON_PERIPHERAL,
++		.tx_buf = (u8 [2]) { 0, 0 },
++		.tx_len = 2,
++	};
+ 	int ret;
  
- def IsValidDirName(name: str) -> bool:
-   """Return True if a directory under arch/ should be traversed."""
-@@ -32,16 +28,13 @@ def IsValidDirName(name: str) -> bool:
+ 	if (ctx->accum_err)
+ 		return;
  
+-	ret = mipi_dsi_turn_on_peripheral(dsi);
++	ret = mipi_dsi_device_transfer(dsi, &msg);
++
+ 	if (ret < 0) {
+ 		ctx->accum_err = ret;
+ 		dev_err(dev, "Failed to turn on peripheral: %d\n",
+@@ -1986,20 +1945,23 @@ EXPORT_SYMBOL(mipi_dsi_dcs_set_tear_scanline_multi);
+ /**
+  * mipi_dsi_shutdown_peripheral_multi() - sends a Shutdown Peripheral command
+  * @ctx: Context for multiple DSI transactions
+- *
+- * Like mipi_dsi_shutdown_peripheral() but deals with errors in a way that
+- * makes it convenient to make several calls in a row.
+  */
+ void mipi_dsi_shutdown_peripheral_multi(struct mipi_dsi_multi_context *ctx)
+ {
+ 	struct mipi_dsi_device *dsi = ctx->dsi;
+ 	struct device *dev = &dsi->dev;
+-	int ret;
++	struct mipi_dsi_msg msg = {
++		.channel = dsi->channel,
++		.type = MIPI_DSI_SHUTDOWN_PERIPHERAL,
++		.tx_buf = (u8 [2]) { 0, 0 },
++		.tx_len = 2,
++	};
++	ssize_t ret;
  
- def IsValidJsonFilename(name: str, skip_generated: bool = False) -> bool:
--  """Return True if filename looks like a PMU event/metric JSON table.
-+  """Return True if filename is a non-hidden PMU event/metric JSON table.
+ 	if (ctx->accum_err)
+ 		return;
++	ret = mipi_dsi_device_transfer(dsi, &msg);
  
--  Skips hidden dotfiles (including Emacs '.#*' lockfiles), multi-dot backup
--  copies (e.g. 'cache.bak.json', 'cache.orig.json'), git mergetool backups,
--  and optionally generated filenames when scanning checked-in sources.
-+  Skips hidden dotfiles (including Emacs '.#*' lockfiles) and optionally
-+  generated filenames when scanning checked-in sources.
-   """
-   if name.startswith('.') or not name.endswith('.json'):
-     return False
--  if name.count('.') != 1 or _MERGETOOL_BACKUP_RE.search(name):
--    return False
-   if skip_generated and name in GENERATED_JSON_NAMES:
-     return False
-   return True
-
-base-commit: fa2e9e0dc1aa2df3815889cea0307bf73abc50a7
+-	ret = mipi_dsi_shutdown_peripheral(dsi);
+ 	if (ret < 0) {
+ 		ctx->accum_err = ret;
+ 		dev_err(dev, "Failed to shutdown peripheral: %d\n",
+diff --git a/include/drm/drm_mipi_dsi.h b/include/drm/drm_mipi_dsi.h
+index 7ff439672..5f62cdfa9 100644
+--- a/include/drm/drm_mipi_dsi.h
++++ b/include/drm/drm_mipi_dsi.h
+@@ -272,8 +272,6 @@ struct mipi_dsi_device *of_find_mipi_dsi_device_by_node(struct device_node *np);
+ int mipi_dsi_attach(struct mipi_dsi_device *dsi);
+ int mipi_dsi_detach(struct mipi_dsi_device *dsi);
+ int devm_mipi_dsi_attach(struct device *dev, struct mipi_dsi_device *dsi);
+-int mipi_dsi_shutdown_peripheral(struct mipi_dsi_device *dsi);
+-int mipi_dsi_turn_on_peripheral(struct mipi_dsi_device *dsi);
+ int mipi_dsi_set_maximum_return_packet_size(struct mipi_dsi_device *dsi,
+ 					    u16 value);
+ int mipi_dsi_compression_mode(struct mipi_dsi_device *dsi, bool enable);
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.56.1
 
