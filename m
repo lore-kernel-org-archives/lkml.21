@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797230312;
-	b=0ltC7MQnLYA70OM2CBDcuSa5UrhnetrxkW5jqotCYKL4ZyHZbxqaCd4xmm7w7oVaPuwQ
-	 mR60vfUrTYqaDsYKYhxhWspUuD8VYBAqZlaOah22nwbdpcbpyb7mmmB6BtemOqU5xToMw
-	 h0xVg92j3FWJrM2XmaICSQN4GfjoNVHCtjJ5usaeudllOQuVL1/fW5gW+INKFyi/je8xh
-	 sNRho46PNLtr6E55+2/z2FejQpGj+McVTkf/TtubWltlCiHto7uxQOv0MsO3WznY2i6+j
-	 RGJvwy+jSZrY4Qk1B6UB8kykdpdSAl21ND+gUBu9SnIpX0vxP24NIqL1FP9WPgumtqA==
+	t=1797230313;
+	b=WeVw1IfVNVw/rY85rAnClet295gOypsJay9ZTC8VNXaAyW0UPgqmDRIXm8crUPxD5Rn+
+	 SR2/G0HjAe6wI9YS4bXS2ncb1+eS6d58Ebs8t68CTAnbqs/CX5EkEK9Dk+KYPXDJBW23d
+	 s5r2dbtgWgvcxj5LsOaIHVeoUSxvthsaiu3Hp40fwSFo+8U8AMT3SkQr2od/1M3Hn+CNU
+	 TyFE4T5K1U3uSnS3nkEC0vgDkDlvQAuJro0ZKo6R5vHjFTuIeFNavGl1/vWhHXMTk6XVp
+	 TXfAnwQLoMdgDd6l0VcEzuKvo5EMneFz8IIMiX/hdjInsEXGRYg86LYYi0PlbKN8MVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797230312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797230313;
 	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
 	 X-CM-SenderInfo;
-	bh=qiKbluhr8KYgapukW/vFtxKxdWxmjwr0Famg/j0UGZU=;
-	b=NJIyM9eFzWdOWRUAv8Q79weiFVgctylA++Ss+3hMxPKvE0ghhvLcw2dJEwCar+vpKOCm
-	 s6yb0cUaP8CvzlrVeY4CMPrc5Avhkvi2wXT4CBIKaSj3xFc7XcaPwpPCw2zaByN4TDPb4
-	 TYAs6cqU4farVFnyDtdp3amNnz75+WqNUm2xuiNSmecF9VVRh6/BHIsKJTVXRMi8V7mVb
-	 ssLYtxlXZVDmQPzLxxTiiXeD7oQyECgkkN+2cQEV2kFXf0PiOZXFi3EPOxaV7aJzxQSp4
-	 xg9F+Ku8BKBwQIPg1znwycsDnoIsODdK+hLCQTiE4Jl/nD0srfS9s2FOxxQ5TkZpTrw==
+	bh=1fLDx44d/YZjWClJn4o0EGpVOoauvsQuafRxhzPiYzY=;
+	b=sz/lCx/yFXq6zRRiLW/fFgwBzju45xPzJvc9FrtlFPy0x+z4zk+NtCpZIwL7/qHxBd5l
+	 LWpSyGSAZRHuUSwNdKUY1qGO3ScfDdPu6Jn12lMw/Vy0d5Qkgq/nzWZAt4965M7tMWFuE
+	 cr08eAc+4A1bikrrerHeUz6+lVT9WxxnOZCYWq4LPfDBmiOK3L8buOmJTI5tB19wwIDBM
+	 ixvo5ixGJNTAG3KYXh9K97Zm2/EM+I8/a9sQzsI2J44IuZ6mKG45ZOuhl3YLdXhbB8nau
+	 1PI9IVuC6bT3eAZJhVvnzKhup3XYicBs3ApDsOYLMo9P6anBUKR1qq1640dRRrpuFPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=iscas.ac.cn;
 	spf=pass smtp.mailfrom=iscas.ac.cn;
@@ -26,18 +26,17 @@ Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91C51606A327;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B97606A31D;
 	Mon, 14 Dec 2026 06:38:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91C51606A327
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91B97606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
 Received: from edelgard.fodlan.icenowy.me (unknown [112.94.100.186])
-	by APP-05 (Coremail) with SMTP id zQCowAAXsrc3jR9rv409Aw--.1685S9;
-	Mon, 14 Dec 2026 14:31:26 +0800 (CST)
+	by APP-05 (Coremail) with SMTP id zQCowAAXsrc3jR9rv409Aw--.1685S7;
+	Mon, 14 Dec 2026 14:31:25 +0800 (CST)
 From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-Date: Mon, 14 Dec 2026 14:31:19 +0800
-Subject: [PATCH 07/12] mailbox: th1520: acquiring remote ACK polling info
- from flags
+Date: Mon, 14 Dec 2026 14:31:17 +0800
+Subject: [PATCH 05/12] mailbox: th1520: remove the hardcoded 0x4000 offset
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,7 +48,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-mailbox-th1520-add-a210-v1-7-248d1d2eb083@iscas.ac.cn>
+Message-Id: <20261214-mailbox-th1520-add-a210-v1-5-248d1d2eb083@iscas.ac.cn>
 References: <20261214-mailbox-th1520-add-a210-v1-0-248d1d2eb083@iscas.ac.cn>
 In-Reply-To: <20261214-mailbox-th1520-add-a210-v1-0-248d1d2eb083@iscas.ac.cn>
 To: Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, 
@@ -64,126 +63,112 @@ Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
  devicetree@vger.kernel.org, Icenowy Zheng <uwu@icenowy.me>, 
  Icenowy Zheng <zhengxingda@iscas.ac.cn>
 X-Mailer: b4 0.15.0
-X-CM-TRANSID:zQCowAAXsrc3jR9rv409Aw--.1685S9
-X-Coremail-Antispam: 1UD129KBjvJXoWxXw1DJw1fuw1UtryrZry3XFb_yoW5CF18pF
-	4ayFWSqFWrXF13WFn3Aw1akrW5ArZ5KasFq3Waka17J3sIqr98Gr1kJ3WY9r95Jr1S9r1a
-	v3W5XF1UCF1DXF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmS14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+X-CM-TRANSID:zQCowAAXsrc3jR9rv409Aw--.1685S7
+X-Coremail-Antispam: 1UD129KBjvJXoWxJF4kWFWkWF4UAw4DCw4xtFb_yoWrGF18pF
+	13uFWSkF4rJF13WFWDtw17Awn5Aw1IqayrZwnIkw17A3sxAry5JF10kFWFgry8JF92vrWa
+	ya98AF1xGFWDJaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUmq14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
 	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
 	kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
-	z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Cr1j6r
-	xdM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq
-	3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7
-	IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4U
-	M4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIFxwACI402YVCY1x02628vn2
-	kIc2xKxwCY1x0262kKe7AKxVW8ZVWrXwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkE
-	bVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67
-	AF67kF1VAFwI0_GFv_WrylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUCVW8JwCI
-	42IY6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF
-	4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBI
-	daVFxhVjvjDU0xZFpf9x0pRQJ5wUUUUU=
+	z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F
+	4UJwA2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE
+	3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2I
+	x0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8
+	JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v4I1lFIxGxcIEc7CjxVA2Y2
+	ka0xkIwI1lc7CjxVAaw2AFwI0_GFv_Wryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Y
+	z7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zV
+	AF1VAY17CE14v26r4a6rW5MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1l
+	IxAIcVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r
+	1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIY
+	CTnIWIevJa73UjIFyTuYvjTRNdb1DUUUU
 X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
 
-Now the device tree could encode the remote ACK polling status in
-mailbox channel flags, add support for parsing this.
+The MMIO resource assignment of the SoC device tree overfits the SoC
+memory map without any consideration of the mailbox internal structures,
+thus the "remote-icu0" address points to the start of the 2nd mailbox
+instead of the intended channel for sending interrupt to that mailbox.
+Then in the driver the address is offseted with 0x4000 to get the real
+address of the intended channel. This overfit would prevent the driver
+from supporting other mailboxes in TH1520 or mailboxes in a newer SoC,
+A210.
 
-When the flags doesn't exist, fallback to hardcoded channels for
-compatibility.
+However, by happy coincidence, the offset could be removed without
+hurting the operation of the first mailbox:
+
+- Each mailbox in the SoC is sized 0x4000, and duplicated in the memory
+  map for TEE/REE access control. The first copy is assigned wholly to
+  the world that the mailbox belongs to for receive and the second copy
+  have individual channels assigned for different worlds for sending.
+- The 2nd mailbox, E902, belongs to the same world of the 1st mailbox,
+  C910T. So that the page at 0x0 and 0x4000 not only points to the same
+  register block, but also have the same access control assignment. This
+  means that both pages are interchangeable.
+
+Remove the 0x4000 offset for compatibility with further mailboxes.
+
+Testing with unmodified devicetree from v7.4-rc5 shows no regression on
+GPU activation and system reboot.
 
 Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
 ---
- drivers/mailbox/mailbox-th1520.c | 43 +++++++++++++++++++++++++++++++---------
- 1 file changed, 34 insertions(+), 9 deletions(-)
+ drivers/mailbox/mailbox-th1520.c | 20 ++++++--------------
+ 1 file changed, 6 insertions(+), 14 deletions(-)
 
 diff --git a/drivers/mailbox/mailbox-th1520.c b/drivers/mailbox/mailbox-th1520.c
-index 2bd45234d0bfa..7df1b78252b54 100644
+index f908b2c0a54b8..3195803b10ef7 100644
 --- a/drivers/mailbox/mailbox-th1520.c
 +++ b/drivers/mailbox/mailbox-th1520.c
-@@ -13,6 +13,8 @@
- #include <linux/platform_device.h>
- #include <linux/slab.h>
- 
-+#include <dt-bindings/mailbox/thead,th1520-mbox.h>
-+
- /* Status Register */
- #define TH_1520_MBOX_STA 0x0
- #define TH_1520_MBOX_CLR 0x4
-@@ -62,6 +64,7 @@ struct th1520_mbox_con_priv {
- 	void __iomem *comm_remote_base;
- 	char irq_desc[TH_1520_MBOX_CHAN_NAME_SIZE];
- 	struct mbox_chan *chan;
-+	bool remote_polls_ack;
- };
- 
- struct th1520_mbox_priv {
-@@ -239,8 +242,7 @@ static irqreturn_t th1520_mbox_isr(int irq, void *p)
- 		/* notify remote cpu */
- 		th1520_mbox_chan_wr_ack(cp, &ack_magic, true);
- 		/* CPU1 902/906 use polling mode to monitor info7 */
--		if (cp->idx != TH_1520_MBOX_ICU_CPU1 &&
--		    cp->idx != TH_1520_MBOX_ICU_CPU2)
-+		if (!cp->remote_polls_ack)
- 			th1520_mbox_chan_rmw(cp, TH_1520_MBOX_GEN,
- 					     TH_1520_MBOX_GEN_TX_ACK, 0, true);
- 
-@@ -356,27 +358,50 @@ static struct mbox_chan *th1520_mbox_xlate(struct mbox_controller *mbox,
- 					   const struct of_phandle_args *sp)
- {
- 	struct th1520_mbox_priv *priv = to_th1520_mbox_priv(mbox);
--	u32 chan;
-+	struct th1520_mbox_con_priv *con_priv;
-+	struct mbox_chan *chan;
-+	u32 chan_id;
-+	u32 flags;
- 
--	if (sp->args_count != 1) {
-+	if (sp->args_count != 1 && sp->args_count != 2) {
- 		dev_err(mbox->dev, "Invalid argument count %d\n",
- 			sp->args_count);
- 		return ERR_PTR(-EINVAL);
- 	}
- 
--	chan = sp->args[0]; /* comm remote channel */
-+	chan_id = sp->args[0]; /* comm remote channel */
- 
--	if (chan >= mbox->num_chans) {
--		dev_err(mbox->dev, "Not supported channel number: %d\n", chan);
-+	if (chan_id >= mbox->num_chans) {
-+		dev_err(mbox->dev, "Not supported channel number: %u\n", chan_id);
- 		return ERR_PTR(-EINVAL);
- 	}
- 
--	if (chan == priv->data->idx) {
-+	if (chan_id == priv->data->idx) {
- 		dev_err(mbox->dev, "Cannot communicate with yourself\n");
- 		return ERR_PTR(-EINVAL);
- 	}
- 
--	return &mbox->chans[chan];
-+	chan = &mbox->chans[chan_id];
-+	con_priv = chan->con_priv;
-+
-+	if (sp->args_count == 2) {
-+		flags = sp->args[1];
-+
-+		con_priv->remote_polls_ack = !!(flags & TH1520_MBOX_REMOTE_POLL_ACK);
-+	} else {
-+		/* Handle legacy device trees for TH1520 */
-+		switch (chan_id) {
-+		case TH_1520_MBOX_ICU_CPU1:
-+		case TH_1520_MBOX_ICU_CPU2:
-+			con_priv->remote_polls_ack = true;
-+			break;
-+		default:
-+			con_priv->remote_polls_ack = false;
-+			break;
-+		}
-+	}
-+
-+	return chan;
+@@ -373,7 +373,7 @@ static struct mbox_chan *th1520_mbox_xlate(struct mbox_controller *mbox,
  }
  
  static void __iomem *th1520_map_mmio(struct platform_device *pdev,
+-				     char *res_name, size_t offset)
++				     char *res_name)
+ {
+ 	void __iomem *mapped;
+ 	struct resource *res;
+@@ -385,8 +385,7 @@ static void __iomem *th1520_map_mmio(struct platform_device *pdev,
+ 		return ERR_PTR(-EINVAL);
+ 	}
+ 
+-	mapped = devm_ioremap(&pdev->dev, res->start + offset,
+-			      resource_size(res) - offset);
++	mapped = devm_ioremap(&pdev->dev, res->start, resource_size(res));
+ 	if (!mapped) {
+ 		dev_err(&pdev->dev, "Failed to map resource: %s\n", res_name);
+ 		return ERR_PTR(-ENOMEM);
+@@ -438,27 +437,20 @@ static int th1520_mbox_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return ret;
+ 
+-	/*
+-	 * The address mappings in the device tree align precisely with those
+-	 * outlined in the manual. However, register offsets within these
+-	 * mapped regions are irregular, particularly for remote-icu0.
+-	 * Consequently, th1520_map_mmio() requires an additional parameter to
+-	 * handle this quirk.
+-	 */
+ 	priv->local_icu[TH_1520_MBOX_ICU_KERNEL_CPU0] =
+-		th1520_map_mmio(pdev, "local", 0x0);
++		th1520_map_mmio(pdev, "local");
+ 	if (IS_ERR(priv->local_icu[TH_1520_MBOX_ICU_KERNEL_CPU0]))
+ 		return PTR_ERR(priv->local_icu[TH_1520_MBOX_ICU_KERNEL_CPU0]);
+ 
+-	priv->remote_icu[0] = th1520_map_mmio(pdev, "remote-icu0", 0x4000);
++	priv->remote_icu[0] = th1520_map_mmio(pdev, "remote-icu0");
+ 	if (IS_ERR(priv->remote_icu[0]))
+ 		return PTR_ERR(priv->remote_icu[0]);
+ 
+-	priv->remote_icu[1] = th1520_map_mmio(pdev, "remote-icu1", 0x0);
++	priv->remote_icu[1] = th1520_map_mmio(pdev, "remote-icu1");
+ 	if (IS_ERR(priv->remote_icu[1]))
+ 		return PTR_ERR(priv->remote_icu[1]);
+ 
+-	priv->remote_icu[2] = th1520_map_mmio(pdev, "remote-icu2", 0x0);
++	priv->remote_icu[2] = th1520_map_mmio(pdev, "remote-icu2");
+ 	if (IS_ERR(priv->remote_icu[2]))
+ 		return PTR_ERR(priv->remote_icu[2]);
+ 
 
 -- 
 2.56.1
