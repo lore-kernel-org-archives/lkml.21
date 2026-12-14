@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239285;
-	b=ORV34XYL0wppsnnAHyTzGXueMIMEgChxfIHHUAG3St8YodjL+xfOihW15wDK4S+S0VSB
-	 lricGA1aU6cNpGWSEVvzMOIZCn0xjsen+gTJucnR7n3pp9eluKGVgLFhVkyLVURLlSeKQ
-	 fNDeDgNzmd/oEnmF7azaFfacNBkr/wMRYg8Ls92jyqkwc9fuLqSrDzVfR1n3MGcZGmgz/
-	 l8yTq0JZ/FXPf2BgVCh/q/iFVmngPJMv7ef5kJqN2grUOcTtCKZMgdCw8jR37L1fSXhoB
-	 KgEU4UUZpv2uLU/QnG4bYo8hz2j+dYL0CAKR42WCQ1bV7c4K+v6N0F8m9q3Tu0I7j3A==
+	t=1797239287;
+	b=GjSfGQPEoCQf+N7leumuKHIjO1De+5ysaO0x30Gy0vttC6WBZY/P+r1vGaOaeE6x53Rm
+	 wqZfg4ATS3DGjhWwuyYBHvKGKh8HDJTQpXFQqBUhJrRqISGTGUrZImRjrC/YMEnyqDn6I
+	 YWrExYVhY7qvlOBRby1FO9vZlS2mJTWfW+frFSDG2l6rc+mtMcAyNVZhbqMLuEqkSHq+W
+	 bANZth00eWABuR1GbH56AunlKRj3t7TOJe8jqxrDuKYFBjG2xxe64Ry4zVkkwENer4bzn
+	 1H3wrXKh5zFkns1rAirJhqQ500npbXlt2JXNyM4CQY/ssxvJU/ph0wSWCaJzmfMY/kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239287;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zINehFRTrpN9K0tKj+gNcb5LCBWCwUgLo3AhBrRp3z0=;
-	b=IZitg/XkcxsJd+WbV2PKpOWcb96zCj5h6CaLRDmW/MxhH83/XsQFXwcr3tq6C0xznTdz
-	 eFvLUxjxYT69T15bzVDRjeTdQBchJBhoaqXse7hBnUPdURhJn5Q8Tpz3KlDgF9Lfkax2O
-	 KA3x0Ljeqv0GOY0MOjI+G1OCt6dkFoP7snAUhVx7S3uGEaHPjkv2T6wpNeWOWMy8V557z
-	 mPrKLo61D2GLoD0k+lXuwVMDkXP+CdbH7qfqwkxAktUYO8d/D58Mis2Scfwhjnl8LxLjj
-	 ++sB9gnRMLVUI2cNbqYFr+W/i/eO9lQbQJQ70WGjsHfUk+7jgJG1FnVg+spCE3unU3A==
+	bh=EZRF16so9nopPaBysbML2NmGiMAC+JIS6eTfkmHX8E0=;
+	b=jgRnTlABSFcU/Zk67wZTbb5Lke7BC9T8+Q0eUL37FNFr8RIxVM/6zs0dOl+Y+UaKMNAe
+	 58f4tbJBtWlG8bCGijPFXrtYmifz7XCe+8SkbBcMz5f7unS0Lqkd1YVOmM7eutmHkFj8D
+	 670SdDDdqgNR8eNLL0TyVxiRJte8NnkV2RBWOCcqxbBwkXxivZjJEbORLF0NBSZhlTOYe
+	 N5ZZlGfhXWFLdirnd4H37eQp24+jo9O1iVSudrdD4xs6PW2X47UHeyT19r+y1+eJAduWr
+	 RidZ/InCnnklcyxW4W9JTPr0cpRtaX4qHetBnG09Oado+O3NELj/wYZiR00St2MTRNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zd7oQLbd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VIt33Tvg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD95E607407D;
-	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 377A760753E8;
+	Mon, 14 Dec 2026 09:08:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zd7oQLbd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0D671F02809;
-	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VIt33Tvg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7314C1F01D68;
+	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239285;
-	bh=zINehFRTrpN9K0tKj+gNcb5LCBWCwUgLo3AhBrRp3z0=;
+	s=k20260515; t=1797239287;
+	bh=EZRF16so9nopPaBysbML2NmGiMAC+JIS6eTfkmHX8E0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Zd7oQLbdH55+3cPfLjwDvLoZMsrJeejsDr48yKifyUhpK3pfSevnPpB0ScrSIXytd
-	 HEU55DG+f5SnCumiqeWFebE7eZrVlGQakbeK0GqXapzDcSwaLRYOCoprViWZH4LVg+
-	 XTKrTrkXdkPO5oUA1rzB/j15+wFF0oJgJrYefKT1j6KCQv7dDcCZCh6hVSegECR8+Z
-	 0ivuw7jhpodXggbjb6bF0TiM3x+RAdWTZYjCI+9JeauYYw2Ym1Nqyw2cP/iLkF9bXa
-	 jw9OQc2aTgUwuH6wo03F+tqi/qyjyJkFnsoQZ4q9UNn6vdB1KSdYkihgRZQjKSrwZ3
-	 4Hvc8MMje1+iQ==
-Date: Mon, 14 Dec 2026 10:08:02 +0100
+	b=VIt33TvgH6z+6ice9MyRx+zSaCSbFnRFWwiBQw1Ie7Ar3Pzp5rhQHCJFXTTTAz3/y
+	 HXGtUo01CoinrsGStzBVpnoLgUlgGzoTnbWcwD7Tg6SIKfJ5kFTtOudHzJ5Cncw1p4
+	 cJI7vZI8/I+z8F6NXmHi1PoGb/DX9I5fEg133kFPezHHcMgZjzcyOoSLHLEKXUUcEV
+	 6gjgpQKCRpvGgipLog4zyYw6fLetYhvuVmUUMf/KsG94xMJGBWM01ussi47Ea9c2mL
+	 epm2m252NPx5Xt7W15k8FKfIY1uzE5X/1XfUmyV71pjAdeAqOGrCUkXw69fibAyRiX
+	 l2VJQmtqz4cJQ==
+Date: Mon, 14 Dec 2026 10:08:04 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Helge Deller <deller@gmx.de>, dri-devel@lists.freedesktop.org, 
-	linux-fbdev@vger.kernel.org, Jingoo Han <jingoohan1@gmail.com>, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH] fbdev: s3c-fb: initialize the vsync waitqueue before
- requesting the IRQ
-Message-ID: <20261214-mottled-influential-gorilla-dec4ca@quoll>
-References: <20261211091804.555038-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Jai Luthra <jai.luthra@linux.dev>, 
+	Pratyush Yadav <pratyush@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, Rishikesh Donadkar <r-donadkar@ti.com>
+Subject: Re: [PATCH] media: ti: j721e-csi2rx: Unregister PM notifier first in
+ remove()
+Message-ID: <20261214-meticulous-tough-bumblebee-496e74@quoll>
+References: <20261210075621.4178250-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,56 +61,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211091804.555038-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261210075621.4178250-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Fri, 11 Dec 2026 17:18:03 +0800, Yuanfu Xie wrote:
-> s3c_fb_probe() requests the frame interrupt and only later, from
-> s3c_fb_probe_win(), initializes sfb->vsync_info.wait.  sfb is
-> kzalloc'ed, so a VSYNC interrupt that arrives between
-> devm_request_irq() and the first s3c_fb_probe_win() reaches
-> s3c_fb_irq() with an all-zero waitqueue and wake_up_interruptible()
-> walks a zeroed list head in __wake_up_common.
+On Thu, 10 Dec 2026 15:56:19 +0800, Yuanfu Xie wrote:
+> ti_csi2rx_remove() tears down each context with ti_csi2rx_cleanup_ctx(),
+> which releases the DMA channel (dma_release_channel(ctx->dma.chan),
+> taken only when the device is not runtime-suspended) and then calls
+> vb2_queue_release() and video_unregister_device(), while
+> unregister_pm_notifier() only runs after the context loop.  Until then,
+> every PM_SUSPEND_PREPARE broadcast still reaches
+> ti_csi2rx_pm_notifier(), which calls ti_csi2rx_suspend() (a no-op when
+> the device is runtime-suspended) and then ti_csi2rx_drain_dma(); the
+> latter passes the released ctx->dma.chan to
+> dmaengine_prep_slave_single().  dma_release_channel() frees the
+> channel's private resources while ctx->dma.chan keeps pointing at the
+> channel, and the notifier path and remove() take no lock that
+> serializes them against each other.
 > 
-> A display controller left running by the bootloader splash or a warm
-> reboot makes the interrupt pending when the IRQ is enabled.
+> Unbinding the driver from a runtime-active device, e.g. while a stream
+> is running, at the same time as a system suspend therefore uses the
+> channel's freed resources and reports use-after-free on a KASAN
+> kernel.  The ordering was pointed out in public review of the series
+> that introduced the notifier, but no fix followed.
 > 
-> Move init_waitqueue_head() to s3c_fb_probe() before the request and
-> drop the copy in s3c_fb_probe_win(); the waitqueue is per device, not
-> per window.
+> Unregister the PM notifier before the contexts are torn down, so no
+> suspend callback can run concurrently with cleanup.  Inside
+> ti_csi2rx_cleanup_ctx(), unregister the video device and release the
+> vb2 queue before dma_release_channel(), so that stop_streaming, called
+> from vb2_queue_release(), does not operate on an already released
+> channel.  pm_runtime_set_suspended() moves to the end of
+> ti_csi2rx_remove(); it only takes effect when runtime PM is disabled,
+> otherwise it returns -EAGAIN without changing the runtime status.
+> No other behavior changes.
 > 
-> The crash seen when a pending interrupt is delivered during the window:
-> 
->  BUG: KASAN: null-ptr-deref in __wake_up_common+0x62/0x110
->  Read of size 8 at addr 0000000000000000 by task swapper/1/0
->  Call Trace:
->   <IRQ>
->   __wake_up_common+0x62/0x110
->   __wake_up+0x36/0x60
->   s3c_fb_irq+0xbe/0xd0 [s3c_fb]
->   __handle_irq_event_percpu+0x115/0x430
->   handle_irq_event+0x59/0xc0
->   handle_simple_irq+0xdf/0x100
->   </IRQ>
-> 
-> Fixes: efdc846d2f71 ("s3c-fb: add wait for VSYNC ioctl")
-> Cc: stable@vger.kernel.org
+> Fixes: ec8d4573c3d5 ("media: ti: j721e-csi2rx: Support system suspend using pm_notifier")
+> Link: https://lore.kernel.org/r/20260520131456.DD9FE1F00893@smtp.kernel.org/
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/video/fbdev/s3c-fb.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+> Tested on Linux 7.4-rc6 (292ac9b693fa) with a KASAN-enabled kernel,
+> under QEMU.  The test kernel has no k3-udma, so the DMA channel is
+> provided by a minimal out-of-tree OF DMA provider stub that hands out
+> one real channel and frees its page-allocated private block in
+> free_chan_resources(), so that memory reuse does not mask the KASAN
+> report.  The device itself is provided by an out-of-tree device-tree
+> module and has no source subdevice, so no video node is registered;
+> the reordered video_unregister_device() and vb2_queue_release() calls
+> only ran in that unregistered, empty-queue state.  The j721e-csi2rx
+> driver itself is compiled unmodified (out-of-tree build of
+> j721e-csi2rx.c, cdns-csi2rx.c and phy-core-mipi-dphy.c taken from the
+> tree).  The device is kept runtime-active by writing "on" to
+> power/control before probe, because the suspend path returns early on
+> a runtime-suspended device.  pm_test is set to freezer, so each
+> suspend attempt runs the suspend notifier and then aborts instead of
+> suspending.  The window between dma_release_channel() and
+> unregister_pm_notifier() is widened by a kprobe module that delays the
+> return of dma_release_channel() by 3000 ms.  With this, the same
+> reproducer reports KASAN use-after-free in 3 of 3 runs on the
+> unpatched driver (one report excerpted below); with only
+> j721e-csi2rx.ko rebuilt with this patch and everything else identical,
+> the same reproducer produces no KASAN report or other warning in one
+> run.  scripts/checkpatch.pl --strict reports no errors or warnings.
 > 
-> Tested on Linux 7.3.0 (x86_64, KASAN + LOCKDEP).  That kernel is
-> built with CONFIG_FB=n, so the run also loads a small module that
-> provides the fbdev core symbols used by the driver; the driver itself
-> is unmodified.  A platform stub with one window and a virtual VSYNC
-> IRQ plus kprobe_widen on devm_request_threaded_irq was used.  Before
-> the patch three runs reported "trying to register non-static key" and
-> then KASAN null-ptr-deref in __wake_up_common (stack s3c_fb_irq);
-> with the patch the same run delivered 143 interrupts in the window and
-> the probe registered window 0 with no splat.  Compile-tested before
-> and after with W=1 and default options, no new warnings; checkpatch
-> --strict clean.
+> A reproducer is available privately on request.
+> 
+> [   15.532752] lc,stub-dma 10000800.dma-controller: stub: priv free ffff88800b6cc000
+> [   15.532882] kprobe_widen: [1] widening window after dma_release_channel() by 3000 ms on CPU 0
+> 	...
+> [   15.768015] BUG: KASAN: use-after-free in stub_prep_slave_sg+0x2e/0x60 [stub_dma]
+> [   15.768028] Read of size 4 at addr ffff88800b6cc000 by task sh/91
+> 	...
+> [   15.768063] Call Trace:
+> 	...
+> [   15.768159]  stub_prep_slave_sg+0x2e/0x60 [stub_dma]
+> [   15.768166]  ti_csi2rx_drain_dma+0x121/0x210 [j721e_csi2rx]
+> 	...
+> [   15.768194]  ti_csi2rx_pm_notifier+0x1ba/0x440 [j721e_csi2rx]
+> [   15.768205]  notifier_call_chain+0x5d/0x1e0
+> 	...
+> [   15.768220]  blocking_notifier_call_chain_robust+0xb7/0x120
+> 	...
+> [   15.768237]  pm_notifier_call_chain_robust+0x1d/0x40
+> [   15.768243]  pm_suspend+0x167/0x3c0
+> [   15.768248]  state_store+0x86/0xf0
+> ---
+>  .../media/platform/ti/j721e-csi2rx/j721e-csi2rx.c | 15 +++++++--------
+>  1 file changed, 7 insertions(+), 8 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
