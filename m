@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797211003;
-	b=he2QbLInS93WAdYtpMJR8fkTf7FVOWtBGpa00HYl7gVTI8obnQ0k7Vit7xodLP4co13i
-	 ELwyAJ9+n+lmtNeBClfEXwO26w8vEAjWz6qhgwoD3uiDwMyVLBxIhmPiLIxP4jlXm0PhS
-	 r9PNLL++YX5++1ofSgGC3PaKP07WTs93NDq7v/v5mvva+YrM7fcdWySjNfAZwr8eLhRln
-	 EkbPWV+anhEA2E7xjbyywg/PpkfRi3wacHlH288uNB6WXPFk+rUKOlUscrQR915+7m618
-	 bIWPBWUlBSrM7/+9UK/Zxl+40U/LXH62VS0tjw53jFIVhFkVmGe5IRuYzcHDaHFqPdw==
+	t=1797211008;
+	b=k4rrgRdj8lb85JswRgZUn8oC8Iiq8IvnUn33EkuK7SBl3jwWPS9R2VRkUo2iXltbkrB/
+	 +PbAjx9jn+0uYT7A+Au875PueXchSsqbv6O01zN5OJJRcCh/m5Y+aqpECC47lsL1Ckh4u
+	 h8r+sb1I3lO4mH73RmeGbbbfod5Z0EyfW0k1Xlpw2u3kn+jTF6uDrkFGbnSRPnplpXG2m
+	 j+s3tY7Lx0iddxtbh4FMdgrEgralvjFBiS3TAAIjN31mzf2edsXaPp/riC4YVkRCZtxYA
+	 IRBPw671OcGky6WEFJjMdXuqMYMAKyNtugSnGikO4jVNh8VkA11MIhQPRrb9gyAmvCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797211003;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797211008;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Lq8nl1W63+lLTJRCA8nsdbISOSA18q304OBixvHi2MQ=;
-	b=kIYptxBu/ZeJcUEJZoT/1F6RtSIPqDeTTX4KlsG5TjMBKVixSCSAXgKWuNXY9XpctKed
-	 KUEjyP/jEfrAgZw4mI9xxlEftJvndj4ewVVdEZKAbXft8Uv4WWbg4++lF22hjdLwmmaBH
-	 DATJ1eJ6TALRaz3fvGYmzeNI7aGUh2qBX8Jw+2rvp9teczzkj45Ag5uFGQ+DUWaupCzkw
-	 BZ0D3YisqVdvYB5LQyEuK4Y/t4TcQucVHNV8GTh1kXEsP7tnxV5SW5fY2D44GdAcdTDrh
-	 OVzqjNnsGBynPwAox4FmZ9RD7FbGUvmaq6YQ4MYmHOjualQW1HOfJSoI0hxdv1mM9bg==
+	bh=0+PZoYCAAMlV8IwjQF8wFYI5MKF/H727lE1uUK9oXWs=;
+	b=zzQSv6tsH+GAU+lxplotCXym4lXES2lgzWNuC1+RC69AV/sajZayvVNv62JhapWYNrh2
+	 DQCH/GIYuDbhAQWHjrEp+KEVFTdinm3dHkWi1OZ4c75y8Xtgf2K497Sv6wyRfd8COUzMP
+	 FqnywB6Aqkdm0OO4OvRiDTbsAVHURFHylAbNU1VEw9dJUPQYVjX/vXayawU0U5ghTo6U7
+	 xtLzmEf6n9Ep+dTHii0Fi3CR5U+c6fmkEzLSt1lkIpOYg+gA0Lhzz1LeQ4u0xFyEmry2X
+	 OfcI81rHoFyA3V5RjQPun8ngjUhQjPvcDexmICrfS5RCx+SrthZjwl0xwSjJggIzvwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RnseeRcc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKb6Xj6W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A2C8606A31D;
-	Mon, 14 Dec 2026 01:16:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C31D606A331;
+	Mon, 14 Dec 2026 01:16:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RnseeRcc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED21E1F00936;
-	Mon, 14 Dec 2026 01:16:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKb6Xj6W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C23D1F0156D;
+	Mon, 14 Dec 2026 01:16:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797211002;
-	bh=Lq8nl1W63+lLTJRCA8nsdbISOSA18q304OBixvHi2MQ=;
+	s=k20260515; t=1797211008;
+	bh=0+PZoYCAAMlV8IwjQF8wFYI5MKF/H727lE1uUK9oXWs=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=RnseeRccKMmAky+bFGyaz1u5VJOzClRc4xzaNCEJnPzs2cOQ8HG7R4e4WgfwQ5epC
-	 2iElkJVTY2l46lNpfHH0DLZHNuYOSRktslbszDvpuTzU/GBzdyRFAGwL5XO4yKo9eH
-	 on5d302kqfVVLUkQbmF9yU92ORx95ZgWBP3HUnT5U57uNsNzeaTWfUT3VdWwhgUVMl
-	 b7lqAGHO0Mx6xhR/YVCcDgXo3L8fQEFt6X+VE6vivKosC0Cp+eL6bYyVi+v1yRqLmC
-	 3B7EIin6V3BNqSk/ZR23q20YV6dTKf+3ClTKrZMHDLoYJ4HqEeu0DrLso68jURNBFq
-	 54dikErNw/YKA==
+	b=TKb6Xj6WS11bFuqObGoxyKz1rshg/DEmqfMPgHZfHdbwnsbU6q+1Hjz2TRmD9AI0C
+	 XFk8z9yJz245iA1o9iOHhxg5Z9/A3lpulTLITjDzymSYeJ6iU1tqkpX52/XQBFADvZ
+	 Fg/JyKUCqGK+nJn21odmhYUKh1uMTgnoCVgM5ve75HW/GU45duL9JNwXAFKTp4+R53
+	 2PUj2Fz4/uRojlyvHoI3f0kXtOMytKPmYOXWg6Sz94VfXl3tZ/j1ZJoTpEq49zeXWl
+	 ExFvWLqpE4hExVyO7/dvReqL7qDlhKaXNV8GYnxlpMiG7lv94rotSq95Cqtvvu90KR
+	 jqwTd9Pok5TOg==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,8 +51,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5 01/18] liveupdate: Remove the list of steps from
- luo_preserve_file()'s comment
+Subject: Re: [PATCH v5 13/18] selftests/liveupdate: Test which tmpfs files
+ can be preserved
 From: Pasha Tatashin <tatashin@kernel.org>
 To: David Matlack <dmatlack@google.com>
 Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org, 
@@ -70,40 +70,42 @@ Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
  Shuah Khan <skhan@linuxfoundation.org>, 
  Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
  Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261123233924.3970932-2-dmatlack@google.com>
+In-Reply-To: <20261123233924.3970932-14-dmatlack@google.com>
 References: <20261123233924.3970932-1-dmatlack@google.com>
- <20261123233924.3970932-2-dmatlack@google.com>
+ <20261123233924.3970932-14-dmatlack@google.com>
 Date: Sun, 13 Dec 2026 20:16:34 -0500
-Message-Id: <179721099442.2127881.12489286903798784475.b4-review@b4>
+Message-Id: <179721099444.2127881.15814238055796055059.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=454; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=gt//gR4lzUHYV7PBUqP6IUdw6ngralHYzR+MVWCBplM=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrH0N0/93P4EPUwU6LQ/v298ML8kJL4RM77hl7J
- fBd/WeNnhuJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax9DdAAKCRC7dyhM23N6
- 3q9mD/0cJBt4uUmY46EMdNHI3zOrqlaGe+EnnyeXX6Rupp7n8pp83QPqLvR66CiwIzNWKrXCv9W
- T6Bi4F3S/4O97oWTgjEbnZ1lhPVtIrJCyXHJvcUb1rLeXbp/DmQvkKJF5pTALFEZEJ1JtUgTXWA
- ssAKH+98dvBd8F/aGpwnYT8kq7G8k0tab3GltlC4+KQP1jAb+kuDO6N/td7WeG9e7z29Q+QbMhg
- zBeK20pNxUvUOCGprUSP1EaJw0cyZIMnKqXsn6aeCtO04BX1tc3mQUJzr99w65WaaP7Zmwy2oum
- X78r9H9+fEpsKDikSFp/4SOOgAqpvcZ8jGRHs3K4hVRcMNtkTVQ4wAls3oUTQufu40q2k9ONUSi
- mWwcCwojT8AnDP2Jba7f7pF8pTqqwHMTdNuX/UK0fXcaEI0gbpLZuo2fN8XtTuvs9rEqhnV/lf1
- dHlHR4L8ENOtDWCKdPihQ7nHjqoim8qCk0cSKYWiQCN3NTBLe/fPIJIDFvbTO2W8srUAA8j1Hlt
- hBI6Q4hLUnCHEm8xCGbJuqGZhBZpITeu5/kHse9dt3aKLg/J84r8H4S8bJIf2NIITzlcpnP5jQh
- 39HrcbNdqdd3YpkeWPXduW5P3jTWLNrBwjzsRFxS8we0qC3Lvp7rFSZUEcO308rzrF3cu02U1xf
- NyyFSYHZ5W3/9mg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=721; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=hW7VJKW4HnLFl8Fb5Hb7UjthweZRcM0BA/2x4IxmSfQ=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrH0N1174ub5BrjZfuA+RqPtc1Du0mqPKw9qZFS
+ LyulJdVYrCJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax9DdQAKCRC7dyhM23N6
+ 3sIBD/42F0dorX7ZOzwXB3uQi32rbh6xYerWK6iSD8QOml/kPjPSBwFWSVf0cLEs88XdYBqpU1O
+ RsZ6VnYQY0pu6A4KaGYxl4lcEBlwhlqzFfux3hp5iMnRs9fxra+MIYWLBtKc0AfLhyA5He8GUOw
+ rmTWIhTpGLAtfZSgSMezc52rsJkjZJYWH0uGcIRnoofbpuhImIcsNzo6qHumBVpuXm8yTwc5HO/
+ QrnQVAcp7MXpeqENuo6TOlesP5wA61mDUy/q31+90YPGdQGvPifmfv03T39yUjayhkHodMG/u+O
+ rCatvP6SVeHrqyG5qoZ5eVbqoM5haJI0eqqQ2c8/O5H97/ZaJwsQn3EPWwDTCDeQYjX78hsMzSt
+ 8XZV0e4HuclDnykT3qvLLwxHO+FmxW639mvzrpcB1fo/+sFs0FxArdMOO7YAOH9HGjn2bRyhXNO
+ +5bIFODEGdJ5umsu/Lx0yBYM/xSFUAFTBBG9wAlBO9jOOpIArB88D0Fp5MYur8Rzfu+64P7V3yn
+ E3mpOx/EyZc84BaOnX1fk776kPndqY9Jn6hEncEvh/hKx9JHA1W3FxXgaiYyMF4CftPe08TXMXj
+ G/MGQ8Cc6sNuaqdeD3HAnTdZkf4HvZKBgE+E+H/H6mkMG3s6mh+IF+VLmOI0XgaSq5i6W4bNCTg
+ Yh+6Vefik/QRtBA==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-On Mon, 23 Nov 2026 23:39:06 +0000, David Matlack <dmatlack@google.com> wrote:
-> Remove the numbered list of steps from the kernel-doc comment of
-> luo_preserve_file(), along with the sentence that introduces it, which
-> repeats the first sentence of the previous paragraph.
-> 
-> The list only restates what the code does, and goes stale whenever the
-> code changes.
+On Mon, 23 Nov 2026 23:39:18 +0000, David Matlack <dmatlack@google.com> wrote:
+> Add tests to liveupdate.c for the checks done when preserving a tmpfs
+> file: A file can be preserved through a read-only fd, but not a
+> write-only fd. Preserving it requires permission to write to it, except
+> for the owner of an immutable file or of a file on a read-only
+> superblock. Append-only files can't be preserved, and files can be
+> preserved through a read-only mount. Also check that operations that
+> would change the size of a preserved file fail with -EPERM until the
+> file is unpreserved, while reads and writes within the file work.
 > 
 > [...]
 
-Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
+Acked-by: Pasha Tatashin <tatashin@kernel.org>
 
 -- 
 Pasha
