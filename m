@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267039;
-	b=ymX6pElIv+orollfy2wPZA3x0Kt6hG2HFTy/Q307TrmRIXerJanfL5UFqApyh+x+6HuC
-	 7jNeOGRjOWuTKLspDPjCP6syr5vuGSXMB6UDynaomiTWZs4+pgsdaPYT/c2yNVheugyy9
-	 oj745S53W6QikRoLx3FcJ4NSQkCsCa+3sCLMd3XYhdHVRgi7Nm7RPredMU1v/4B0ORXef
-	 f4vnXm7a1RCG4nPIMXDgvLhBi6TLYevxtulUYuo7mmepzzeYsKR7cU8MRe/s88d1MV8KD
-	 H1MafOxd1EJLe+P5gglvRwKhjHKVtr2Bgpm+pJ4zH5CJyYQzqgjpPL5Zi8PmeVyX1qQ==
+	t=1797267071;
+	b=aZWoDPr1hIi4gzra41ick2d5h3BpNzoaCcmO0t3rjiYXhDByTT0TEJBZ7K2UsVW9G/hf
+	 ZK15L9YlOOxLUWUNbwzjXDtm7B4LbVI7XncAbgLdTxXv60IMiu726FJ3gNsE0CpFHbF2j
+	 4wA+hYD4oCOelXsiJviqSStzznHAZAVNnPLKLzcePNWpT1lNy19JdWx/RpqM4KGrHeJxS
+	 OC7lX3T0dw0Wblu83QskBiqyeksn8t9lwngjxbiJUb5m78mrTFDNgBdSNcwlQcefcjuQI
+	 ZGJN2O4Mg581OH3t5FA+NcOwjFTGF74zeT+JD/PqmpBefSoFatzHJZqm/8Eec5o1o9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267039;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-ThriftRelayHost:Received:From:To:CC:In-Reply-To:References:Subject:
-	 Message-ID:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
-	bh=ttfDwUC5CQfBoMz00bGZgHqz/n3kDIqOPFeQj7xpSzk=;
-	b=OJ8AcKhnxndnWUQC7LrFfXTY3VkU452wM1tMwHWiRNz4iCH/UMP352WE8Cc6XzKwjNmf
-	 KDKSNMeHQv8jWbXgmzDS6vIcIyKxJ+WEGGrExarPRHHPUdPXIRD1EVd5I/XpIChDt/Q8j
-	 CUu7Zfb4bR0Uo2Qsj9zmcLS2rM+ZBKgHoITx5vbczSNt4TUk1N+lml0UHYOKJCuZ8mux8
-	 l7W+OhJ1kxS/1EphpXHz5OPLQyWmy4CM05DPuVni/HXK3q474mhgBNTmzRwjdcMSrRBkx
-	 OHXalzK9++I7oOABArr4w+NiqEHv8HgDGC4SjRSI+wghh/DENo5RqFaUNggkZsrbXlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267071;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=KLfwZozMWMEujuP3EvA4DWu8//ZnUMSOzEFHjohbIEg=;
+	b=ygVnGOxxQ38X+Xkd5SGNOkRE9igWk0DtBbgk1sJVcHIOVf5qr7vvCWnnv6rk5gHAfn3o
+	 Ul/p7PkHC70TghB6yzmCpVuaqSYq7dbAklN29QoaIFidL0xGfVl6xzbFXdwNLrOA8nyi5
+	 7tU5wY1tyWW4xrBYxNKagLveVAFbelJaQJx2qaQbDKIIg7Ws+6zPFe7QNMnUGuB2DzocO
+	 5dPPvZXTBkvFJNIDApQ9gsE6jfX/xfgvqGabRBtUiGdsXV8527WPTjZ/g54XiUm5HAx5y
+	 QDKdEqdK934hG5/Uh+5m116I8hJoFQach3Wa0/kzSKZKL9i7Nu3fqYRArDHHD6auBhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=fTpxBx5i;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="AW/hTRAp";
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D44B8606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:50:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D44B8606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AF5F606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:51:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AF5F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=fTpxBx5i
-Received: from pps.filterd (m0109334.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEGA3bj1287802
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:50:38 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=ttfDwUC5CQfBoMz00bGZgHqz/n3kDIqOPFeQj
-	7xpSzk=; b=fTpxBx5ifm1hwXZaX19z74EaQVNAJxN5V/pToNK2rPIv/OkPU6rPT
-	ZPC9nzsr7o2QVyGQ5ABb8sp4n/N+L+WKiup6HCRRcVJ0nsv3Gcvp5nc+Hxb9PaRS
-	Y4c/CrW43Pkojh5iltAXzUb9V7OdhehBsXSnYBlEzgfNhe1n8gGnuFhBjwh/HBdy
-	iES6EaLEWL6rNNiSobPOFh0VBC0nGQZJLsQUv1IV2j3GtmQdlax4/pMW3UuQAKUb
-	3B4C3F2+4HQ5SLzlgW57BS8y7fNA20FCzcVTWyeqGMnlxtUxjIy5rYnrrw+g292H
-	AmpBCWfyKGxYNxjhVvS1KCrrFW0ZknE4w==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jh6ekhr15-4
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:50:38 -0800 (PST)
-Received: from twshared20028.01.snb2.facebook.com (2620:10d:c085:108::150d) by
- mail.thefacebook.com (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Mon, 14 Dec 2026 16:50:27 +0000
-X-ThriftRelayHost: devbig197.nha3.facebook.com
-Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
-	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 06D0130AA4AB1;
-	Mon, 14 Dec 2026 08:33:49 -0800 (PST)
-From: Keith Busch <kbusch@meta.com>
-To: Hannes Reinecke <hare@suse.de>, Christoph Hellwig <hch@lst.de>,
-        Sagi
- Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>,
-        Andrew
- Stellman <bugs@stellman-greene.com>
-CC: Keith Busch <kbusch@kernel.org>, <linux-nvme@lists.infradead.org>,
-        <linux-kernel@vger.kernel.org>
-In-Reply-To: <20261212032432.8938-1-bugs@stellman-greene.com>
-References: <20261212032432.8938-1-bugs@stellman-greene.com>
-Subject: Re: [PATCH] nvmet: require authentication before property get
-Message-ID: <179726602902.2108814.9873354918319387292.b4-ty@meta.com>
-Date: Mon, 14 Dec 2026 08:33:49 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AW/hTRAp
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b5e015ce05so2422123a91.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:51:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797267070; x=1797871870; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KLfwZozMWMEujuP3EvA4DWu8//ZnUMSOzEFHjohbIEg=;
+        b=AW/hTRAp73QwKkCXumlA0M+p6wLVGVvc1um+iLryw/UEXbWUFFRv3++5eiILAefrvn
+         mJ9SRCFDvaM0IUzdPV3dvn90on19K9XpiFq9lO005yP2LyZVE2200MidE7mKhyCIcRvH
+         X+14AIghoolcQJhIZGjTzONOzXMLgweDvuzHaP4DgU/ESd8E6oUk3MS/HRL7QFMIiDGR
+         zrtuFfFEW0nY5GedLAWkIzdZrMX2Y5yT2DVy7nkREz+/UNXUTk8Qx5/Q9rvmh40gxl1V
+         onngwDX1rf+F9I0nTgdZbGOTLhdGQKI525fETqHIvFAVHnttgdCasSF98CggDWtIossI
+         5WDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797267070; x=1797871870;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KLfwZozMWMEujuP3EvA4DWu8//ZnUMSOzEFHjohbIEg=;
+        b=vJnDjwxy89h6AdzS6ecpS/5PPUyRfCAyatfnLOS7XJj9qg6yF9KmWmA2MJDwmTBPle
+         M5veGzXmlDNJAO2gznRxW6rGsQKRcDSRH9b5eXSf3E044G0VAL2onxfCXCYl52pyzhTg
+         ypkOyOjKyzDR1N0ESRNr4NU/kxPkaq+8B7ajWiCyP2VMbq37sqTGxd4h5KLpYXl2YwkG
+         Ony5hH6e8g35hMsMD4K3sbB+g85pcJxtuYqrIWiNlJD0VPVGJEV2u5Lyl/y6WfXg9BNQ
+         b1vRJb69t913MkTWupAyz+aPTB12Fq50fPDbiidd/vZ+AMBqHtCbE0jdGYDitR+fxs+p
+         wZ7g==
+X-Forwarded-Encrypted: i=1; AL+hErGEeSNsd8rWnZBTlfB4DzDjW2amiFunXiJBHynh9LTl7E/06KnllYR48IPri/6/dpwS7ysqwCpzvb/gEsA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEbMtM1bxofsegZ64tX+k7i4U1pXDFg2js6ZkmYxcKjSN04g3Um
+	qG9uKJ2XVucYfWOq26f4vWehHWbMNuwzgBetBvyJU4wVihI7hk/OeU3U
+X-Gm-Gg: AZFdTZePoMP/fPvTFLfTNl5j126G/n42KMQM0OFn+9X0WkIGxz4eMYAI0xBAUrbMLIj
+	KCY7tngiUgJDj34Q8qLHhicuG54tbQj9t6At2ZN83Om51FRkuX1husdpKwC06nRD3LIxdyUL3dQ
+	RgiS7aoi1FIl+06UhqCERFqdfgDkU9scU21stGW9Ne78TdzALOhNTCdDdGsApWHyRE9tRJQYUfk
+	hdnFQdyjZOKLtvxlkjqiIFyJ/GRL5CTj/MfLH7wiJJu/Ql6sANgfvFtTaKad2PBKbYhVQeVoU8N
+	owFGzGUvTfRENjPhaKjVCpYjU6CcTjnXAs/oid5rncHb0USRmq0i2RjgeWg7CIEzD+k5VhprsXG
+	MAyd8r3fBoUliH14ylTAA0fMwWhCjoukmkc7L5qdxdTyh0ZWH16sULPX8qoXssejW8e6ABbAsa6
+	m0Mv3L6pwpWRQXCL+7LzNQqwj+RPitnhs0FqFgTyewYQmUVC2Rvj6R6lENA9xrMsmqKyTsg4Z1p
+	qxYPV+zafiMeXy96WY1TfVU4midoMNY7w61eeHQ7wVxYyh+VzpTurFhCTr29BW1LMI9GfkCoaCC
+	fXcH2olfXZf5qv3D/iM5jJUpW7/Tg11iYS4VRd2bmEyszUtN43emVHmYBgSqiTHl+QwdskbmTVP
+	sS3nA5j8f+b+lVaJPssnLV7pRPoPX+FlX5mw=
+X-Received: by 2002:a17:90b:4486:b0:3b8:b73b:7333 with SMTP id 98e67ed59e1d1-3b8ea026df9mr5610670a91.54.1797267070437;
+        Mon, 14 Dec 2026 08:51:10 -0800 (PST)
+Received: from [192.168.0.254] (KD059138194111.ppp-bb.dion.ne.jp. [59.138.194.111])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b92b5760d7sm780216a91.8.2026.12.14.08.51.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 08:51:10 -0800 (PST)
+From: Lee Youngjoon <getfeus@gmail.com>
+To: Ilpo =?utf-8?q?J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Pengyu Luo <mitltlatltl@gmail.com>, Hans de Goede <hansg@kernel.org>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] platform: arm64: huawei-gaokun-ec: Fix short
+ transfers and PAN ACK masks
+Date: Tue, 15 Dec 2026 01:44:05 +0900
+Message-ID: <179726664515.526.14845185906678747991.gaokun-ec-reply@gmail.com>
+In-Reply-To: <8c71e397-afee-2c84-28b5-0efe54a51813@linux.intel.com>
+References:
+ <CA+m4KrDv0-69kXyM-q3kK1O3dnbadWwDH=s+yH_7uEvVJsj2ow@mail.gmail.com>
+ <8c71e397-afee-2c84-28b5-0efe54a51813@linux.intel.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,50 +104,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.13.0
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2NiBTYWx0ZWRfX2Vgkzwx/0ERb
- /1470slQ6iWR2swvQ9z04FP5czjxLNjNOBqZbcprEZSkwFChW9ky6URO7tfFEr1X359qI5pp8pk
- pW/hQn2GUVx6/p9T7vQeyZpV/6+KZXQ=
-X-Authority-Analysis: v=2.4 cv=Ut72pOwB c=1 sm=1 tr=0 ts=6b201e5e cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=crHB47gyY4rKiduisYu9:22
- a=NEAV23lmAAAA:8 a=VwQbUJbxAAAA:8 a=XoRy1S1M-DD-4sRHNmgA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: tfXroCEvhMvBbce2dKMZJr0zC-p_bJZ3
-X-Proofpoint-ORIG-GUID: tfXroCEvhMvBbce2dKMZJr0zC-p_bJZ3
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2NiBTYWx0ZWRfX8I8agK9WztSq
- ZxMXGNpKiXlvjE8ojw2wWSaxURXSenjNtlhKNC/9epKPkAjwOCGuKl4BybaONGW9+aUzLqmcLnT
- eK4zvNV4W7n9P5xHCJyhdUb/CljnNFs/UThlqvjdget2xmwuvzLLUZra7aTNbUn3C9IAyc3/93n
- XG0uj3ibekL807ejkp1jdD+F6o/0bPyRS0waZCZT51JrzK0YQnprYBaWs8tvuAZxrLUZ29gUqK9
- neJg4EhnMyDEZgBA7Z70loH8V1a66vbI2/mu+s95ldA5My97/7d/LrdnJ+ryLVKyVHXrWGu6yRP
- 9Bkb2Bobd3JCvDdW4CIhzl/DQMrLN9GpoAHQUe5xRHGNRKOBQB96hSayHHN0aFXQ/0xoolFcsgT
- OO8qIFwKRXztzdfuFMEAxF9doLZVt0HUmvwd4HbF0WgWF398H565x17LoPajc6XWiGHr3xY5eTd
- PDB45PoOjJIxy9dnr9A==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_04,2026-12-14_01,2025-10-01_01
 
-On Fri, 11 Dec 2026 22:24:32 -0500, Andrew Stellman wrote:
-> nvmet_execute_prop_set() checks whether the admin queue has
-> authenticated, but nvmet_execute_prop_get() doesn't. In testing, a host
-> was able to read CAP on a controller that required authentication
-> without authenticating first. Add the same authentication check to
-> nvmet_execute_prop_get().
-> 
-> The issue was found by Claude Opus 5.5 and Claude Sonnet 5.5 running
-> Quality Playbook, an LLM-driven code review tool:
-> https://github.com/andrewstellman/quality-playbook
-> The fix was drafted with OpenAI GPT-6 (Codex); I wrote this changelog.
-> 
-> [...]
-
-Thanks, applied to nvme-7.5.
-
-[1/1] nvmet: require authentication before property get
-      commit: 2164126fc569a1e2439e136abd73d329fd35002b
---
-Keith Busch <kbusch@kernel.org>
-
-
+SGkgSWxwbywKClRoYW5rcyBmb3IgZmxhZ2dpbmcgdGhpcy4gSSByZXByb2R1Y2VkIHRoZSBmYWls
+dXJlIHdpdGggYm90aCBwYXRjaGVzCmZyb20gdGhlIHBsYXRmb3JtLWRyaXZlci14ODYgYXJjaGl2
+ZS4gVGhlIGRpZmYgLS1naXQgaGVhZGVycyB3ZXJlCnNwbGl0IGFjcm9zcyB0d28gbGluZXMuIFNv
+cnJ5IGZvciB0aGUgYnJva2VuIHN1Ym1pc3Npb24uCgpJJ20gcmVzZW5kaW5nIHRoZSBzaG9ydCBJ
+MkMgdHJhbnNmZXIgZml4IG9uIGl0cyBvd24gYXMgdjMsIHdpdGgKUGVuZ3l1J3MgUmV2aWV3ZWQt
+YnkuIEkgY2hlY2tlZCB0aGF0IHRoZSBvdXRnb2luZyBtZXNzYWdlIGFwcGxpZXMKd2l0aCBnaXQg
+YW0uCgpJJ20gZHJvcHBpbmcgcGF0Y2ggMi8yIGJlY2F1c2UgY29tbWl0IGEwNTQ0OTNkZWJiNiAo
+InVzYjogdHlwZWM6CnVjc2k6IGdhb2t1bjogVmFsaWRhdGUgcG9ydCB1cGRhdGVzIGJlZm9yZSBh
+Y2tub3dsZWRnaW5nIHRoZW0iKSBpbgp1c2ItbmV4dCBhbHJlYWR5IGZpeGVzIHRoZSBuZWdhdGl2
+ZSBzaGlmdC4gVGhlIFVDU0kgZHJpdmVyIG5vdwpwYXNzZXMgYSB2YWxpZGF0ZWQgcG9ydCBtYXNr
+IG9yIHplcm8gdG8gdGhlIEVDIHdyaXRlci4KCmh0dHBzOi8va2VybmVsLmdvb2dsZXNvdXJjZS5j
+b20vcHViL3NjbS9saW51eC9rZXJuZWwvZ2l0L2dyZWdraC91c2IvKy9hMDU0NDkzZGViYjZhN2U2
+NzRjZWFmYmRkZTQ0MjY1ZDdmNTBkNjY5CgpUaGFua3MsCkxlZSBZb3VuZ2pvb24K
