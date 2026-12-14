@@ -1,54 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797289775;
-	b=EG5ExEv4hunACu0zrJBKIrueAlu50h7gixjXv3h2C0Sf24tjk447SyL/fy9+uoVM8FM1
-	 fLjJGUoeGC/JSyG86DVDqWxlpEOEYhIF0pto+gqOSvmh/5pWcMlrkByr6foqquAKA9Gd0
-	 2OaMarzyLYAn0cYUZkCIniglNNxXBTOWQjjRTYLVOfIIVfVwy0H94fo98yUGqfCB0jZRq
-	 oN8u9MAqdATQs7oPlPV+EuL7RU1xWOFSe2Rh+VFn7I5Gt4aSqJjkwiEyLi2myeSFpXy+j
-	 HgWXYJp2LbcFWorglWvHr05fmIwLk9++YLV2RTxPXNs1xxpo8usluLPaAbwscfE5yJw==
+	t=1797290019;
+	b=DAkJl/4vQKNainKjW0XCTR2XDQacNQQz4QGdWARY/m2hfv/7fxIy2L+FV5FdvzJOEgJy
+	 nLPZ8ELAiRRS6Qt1PFHjKo4LLw+jDyZIF4XsKpVK9IbGRZWyoQHjoG5M1gAMiZa++04D3
+	 ILl6pf8vLLrjI1SgEK3qNRYYQCIirO8e1OnT07Zfo5clVoRbUnQrLHEEHiV7ExAaSydVR
+	 orgnKPDqonDfVbHuCy21Fe39TvDQPwhiQXaDaA3YR14T78qpSuSMVqD5rWXXHpiSFk/hS
+	 HeZ5K6jkV5KMhqv43il4UxNdUVCC2f1EBLt8uYp1bN2pCDRxY5DcLeNEgA227U1+nNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797289775;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=PF+CV6dFH3aNdisMpmAk/BN7XzofJyQv8K+p6EpDy7w=;
-	b=M7HfQmN99ZLcvBnwAeWB00eeDF7pIUPTlDHuLnyzFNJe0V17NUGxdcVlyZAH1545qhb6
-	 86MkEiqwYAo2iyyyKEYcJKC9a5+UcPNK/3w56du4aEazgNAJ0Vcfmoa6EXQuH4KZCm59c
-	 ErXVl2QReqvpQ1GWkvy7uBvVlyupZKfskJ+WhdT895gl1IefG0DOgHleQtCtN8GJpUaGH
-	 4jcPk+5qhVJs0TsQ5B44mRaQcFExk1U7o8X3+qadVg8DsBQAvVvQQ9e8so6tT7azMwD5X
-	 yR6ggt3SVVwm5pJ6K+s3UObLpVVVO3jtIapi5Bx3WSf+2lArQN/3XWjZvjZYjbmsg1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797290019;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=new7Mr5YlLaFZi48RPU7NlyX6E3kpaBUhSgo6+ARIxc=;
+	b=hPzHJifebUyLCW0tinMVQS8yTSUmJ0Hb8EfQ0To2/Sz7yj9yCC8dSDq5tpDu92DgKFBh
+	 XZzTTvkiUjZ9eKfohdQUwFplyExWiFRA9CVi+YUz4kmAZVPOdqQQWMuR18JrB9mciDg9p
+	 kgrp76tB9wvYxMZfWHpWILOQDUz7bZJZn25OuWyV3yw5fj66Wm3TumjEdqWWRfS4pgmdj
+	 aiUUBe/IWW0M+2wr5GZ7YYJT+Q5C05TB528IZH3NBbkO39FQwIMeO4PdFdRSkyQIfevc4
+	 2DKxh4rjWPjcNflCAVyesz7oQG76YxgBFA4kAEUyiOMJXEzH2yhlMd2mhLdVxMuy5MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ahvm0oM5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UNqwtDdK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D860606A31D;
-	Mon, 14 Dec 2026 23:09:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17C01606A31D;
+	Mon, 14 Dec 2026 23:13:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ahvm0oM5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FC7F1F01565;
-	Mon, 14 Dec 2026 23:09:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UNqwtDdK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D6081F01564;
+	Mon, 14 Dec 2026 23:13:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797289775;
-	bh=PF+CV6dFH3aNdisMpmAk/BN7XzofJyQv8K+p6EpDy7w=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ahvm0oM5AtX8b7jWPKTBp2MX89IDIA1ASfiR1o68M8YLoNUQfnO9LTOAYfJFZ0IhT
-	 PaPeYtQjL07TkRmS18BdCvaN750DmGcNcmuKnIDIK4rCNsnWM3imrANMZs5WFgCSNE
-	 zcFvCh0hD6JIX6EdHtYdfX6p+eGLH5BaTAZtTS3ciDsb9JHIYtxBL9IlE+HRUHoYyM
-	 LNFYXnz29LeDzn1I6geiItCZ9XFq+KWUazWzYIP7NYrP2HDvKGKoAABIu0Y531R49l
-	 0GXCg865iPdBI3FlITFzuMCFBvDc0NiUUTiXgUgZeZpm0kMORbn1JLOdzqVSIF6yd6
-	 MeGEtWb12arYw==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: dave.hansen@intel.com
-Cc: Steven Rostedt <rostedt@goodmis.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Vincent Donnefort <vdonnefort@google.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Catalin Marinas <catalin.marinas@arm.com>, Geert Uytterhoeven <geert@linux-m68k.org>, David Laight <david.laight.linux@gmail.com>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] x86/tracing: Flush persistent ring buffer cache on panic
-Date: Tue, 15 Dec 2026 08:09:29 +0900
-Message-ID: <undine-1797289769047759810-fbb99a4910802191@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <c9a49398-d00e-4dd9-8b55-03eb6610d65b@intel.com>
-References: <20261211085052.19721-1-mhiramat@kernel.org> <c9a49398-d00e-4dd9-8b55-03eb6610d65b@intel.com>
+	s=k20260515; t=1797290018;
+	bh=new7Mr5YlLaFZi48RPU7NlyX6E3kpaBUhSgo6+ARIxc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UNqwtDdKvlziZtfcJhB6yRLEd512Jc0vneHiCfDFK4e0mUI6sOcHp4xml7/EOPYaj
+	 cw+Z7SKDFXverGJ7eNJOrsqSM668GbKwsJnf379wNFlCd/AbWyfY3EC2S3lYyhxBZW
+	 pe5upU9WOpKarOgMZ1urkbE4GjfmdS/yDYUx6gawskOCHz9nlNt7iJianfakXqva2u
+	 /YXXXPvU/dhEJxrl6jGMTPHa6sbMJp5TBI19rWIJMHE5HID0Ol9pOdKd/OaZgQkjwS
+	 VxcohWalCW9rFAKVThRHMsZHG9I4wUnCpuIPzJPfcBI+4FGS3Pxs3VRd+7biVxgS8m
+	 Y1XZeHOwdmtTw==
+Date: Tue, 15 Dec 2026 00:13:32 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
+	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>, 
+	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
+	x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
+	David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
+Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked
+ locks
+Message-ID: <20261215-viermal-tonfolgen-wertbrief-c74089a9b28a@brauner>
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+ <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
+ <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner>
+ <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
+ <20261214-privat-gepard-beunruhigen-2b625f5924da@brauner>
+ <CAHk-=whxFoJnzA8hTBxYnJ6DAQFz65JjunYQQe1r-rCTyJQzcg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,39 +68,21 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Disposition: inline
+In-Reply-To: <CAHk-=whxFoJnzA8hTBxYnJ6DAQFz65JjunYQQe1r-rCTyJQzcg@mail.gmail.com>
 
-On Mon, 14 Dec 2026 11:27:34 -0800
-Dave Hansen <dave.hansen@intel.com> wrote:
+On Mon, Dec 14, 2026 at 03:08:56PM -0800, Linus Torvalds wrote:
+> Look what it also points out based on reading your notes:
+> 
+>  - exec_update_lock: proc_ns_readlink() copies the name out with
+> readlink_copy() while holding the target's exec_update_lock. name[] is
+> already a stack buffer, so the fix is to move one line after
+> up_read(). Christian's planned lockdep marking of this lock would
 
-> First, please work on that changelog. Your LLM was too verbose.
-
-OK, let me trim it.
-
-> This is missing something. Do you _need_ to flush all the CPUs caches,
-> or just the one this handler runs on? Your LLM waxes on about how
-> CLFLUSH broadcasts, but then you also do WBINVD which does not broadcast.
-
-Yes, as Steve explained, the persistent ring buffer has per-CPU buffers
-written by every CPU, so we need dirty lines from all CPUs written back
-to DRAM before reboot.
-If the wbinvd() is misleading, I can drop that because it is just a
-best-effort fallback (and that is not recommend to use this.)
-
-> Also, if you *really* end up needing a >2GB clflush, fix the helper.
-> Don't hack around its type.
->
-> Convince me that a >2GB flush is sane and we'll consider change the helper.
-
-Indeed, it depends on user's configuration. I personally don't think making
-it bigger than 2GB, but 1) we don't have any limitation of the size, 2) If
-a machine has 256GB of memory or more, 2GB amounts to less than 1%. In such
-a case, it wouldn't be surprising for a user to want to create a ring
-buffer larger than 2GB. Anyway, if we limit this clflush size, we should
-limit the persistent ring buffer size <2GB to avoid this contradiction.
-
-Thank you,
-
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
-
+I already fixed that. This is part of my ongoing big exec_update_lock
+rework in https://patch.msgid.link/20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org
+You're Cced there as well afaict. In any case, after my pull request for
+v7.5 land and the exec_update_lock work linked above lands for v7.6
+nothing holds exec_update_lock over anything anymore that involves page
+faults or other unbounded fs work such as closing or revalidation of
+files. I can also pick it for v7.6 up to you.
