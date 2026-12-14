@@ -1,102 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797215307;
-	b=aJjlolY5C6YQlyFOANMyw2eotPdSH0ZiQ5PnRBIfSn5hC4ARRIdGlSWRCCdwwSpH7v6C
-	 HZCHsritcWWXiWSXMmzTjSwzFFhrnhQmn3SI61+iYVdIPZprGp8bdFp84/dhfLhZJtLXg
-	 L+y/YBRVg6RmQLJTx8+3Ab2qNwKHqf2j24HVQ8tPBGeZxAfALOBXlavUkhmCAqOxn1s2s
-	 rfGfGRSfewKMqKw5dOOkfXqWA1uQfaBep3ko7r3tsF3x6vAoflek1Smgc1doTDnJMpH+2
-	 BMohyp7qYRK+MF3Eh9T+n8I6OdeC1A//+vw1bJPVFS10nelIIshPsAs7Mqzx+dZG0hQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797215307;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ctHruieb783KQBPVy41/JJNm6tJdmB/54beegHz7yqw=;
-	b=igbpPqYWMdC/CTOQi4C16bC8c+XQBwqNwqznw66j2fPPSKlR1TzU0lQkRqrPXO6mgp+H
-	 +IxqTY0eHX5Ephxo8mgLaDLYK6+CoyGvdgGIPUySHR6M19QEfMM3ifluR5oStYkiYfopz
-	 m8X5pBWDvvmuhw8RBNo6euIlRJdKrIOjyYNaw7V4ydjljTJerw9pfpeccgejDdVs9UeEo
-	 mQYSPnsCKVYdefE/MtYsQiXW5o/sjGtJkhZY8Am0MVgYGXeV5Q4GoJRD9jGYTVTZ0cZMo
-	 J4+k/5/l8voUwXIsHvA5f6j/vJOVoi7P1TPwwc3EtvlARLAX7rOVi2m2dUK/Eab9SQg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="J/xz66Sg";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.113
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797215567;
+	b=OrjCF6CBEIlGkbrCcXVZdNUyzZw33eLMLJlu9OWuGUzvz7psN6XDmL5xkkejTQwF9yKr
+	 VaXwDQhNa7+zn9pzblF3nsIJ81Br9RvLQXk72G9jjWsUCGmS+QSvjBtv6Qd1s3ymUbxbn
+	 BeaO1BZ4P3LBdaOw14RzMJMeSw3aoleOfDSSkUOHnTesHvCCdR2A4ou6pWLXH/zebIbf9
+	 SohFYqd801i/9Hg6zRSJYI5E6OAmesJZcnTT5ha0CQ8zN8zyFCAjkQxpLb2ZCzIAfOugy
+	 qUsp3iFW7mhPnhpqBntcU2rmJE0Nqd9zIy2o52PS0M2i8pbS326b5Cqs9V1qggmPznw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797215567;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xhDVPKPhQ635MC4cguDy3GePH2Fro9TLi9PePxGQHa8=;
+	b=r5+nw3e073jFRs4imUM6aq35WPhhr+XgqydN7f4xC6v9enYxXhTi2qLGZR0kXIh9yvaT
+	 W6arXA71ZQd6K1t2jhnPLkbzjHpeBtITbrV6qdGh3l+/1FgaMepb5sO6MAeQVVeEHGz0N
+	 yDpF45M55MyZ12gX1BtUG2ySRHHNezr1NWpE8OJuFd7Xb3MJYG5h9N7l95ImVEuaYR6Wr
+	 sCSszj+Ax5+MhNFWV0u8ZOMZZ3y+0UFcJgxY1gtcRAU/Vqqrf3BtGrDnB1b/smAT8bMzr
+	 Zx+tje6wIHiMax/Uw05wcxTUl5VcSzrOk+lcJHqii5ssI7jeICSr29NXeG3GDtY/Nrw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=GQj+9Sqz;
+	arc=none smtp.remote-ip=115.124.30.113
+Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EFB3606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:28:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EFB3606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90C9F606A31D;
+	Mon, 14 Dec 2026 02:32:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90C9F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J/xz66Sg
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc28257948so25934415e9.3
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 18:28:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797215306; cv=none;
-        d=google.com; s=arc-20260327;
-        b=p+l7acZlDXZGsIbLS/4Hwme5WnNyL/LuxTUL/1nfrbr/QzE1wOJbbC66xfo03zpUAp
-         1w7VZk/D7rRDG/cW/+OO1vh854mbN4q3KPDiUucc2BKvCyhTjPBeZ/fBetugs26Uqlb3
-         Lr+J/tc4nmmeM4H2wJ/f+zqG24H+qT3oFTktdX8lpxfVnnnCKwEThp7Nlsm1yJw+NhAi
-         Kbsyra0INZJK552dgFq5eNAPoHdOSUqgdtbvj+cPDv9R8iXxYxJPHwe85j429UD+Wlud
-         a5dDE9gFGpTuBtBhEGFgecubot1Y9kiHYTgr3nysgFEBpWeEYnsR5/tpeNVTkAwqHA3H
-         wClA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ctHruieb783KQBPVy41/JJNm6tJdmB/54beegHz7yqw=;
-        fh=h/wV0AMdXf13Su9gjiL4YiWSuWhWRSuhG8K8JfZw6GE=;
-        b=YBMr3hPsps0iuP+vAM3gt1l/kliw2B0pmZfgYCIKTNkBUPMixZMEuqEmncnm3GYavI
-         LBmFz3cqg2EjxYQSRpdIkesu/Jwegs44/s2OH4rP/HbpBAUD9P8agssQpBqJmEEfcQFC
-         deseYoMkx+tZy/3XoFpGXWGhDxuqqSKKWXyd2colMX0FvH5XybTfTBwwSGq6fSLj90TX
-         bGCpl3Nsqhxda2hMR2mNcl0wk+DV45cs0zrJ4CP7QVZb81OjyKJiWAFtySFOmY9bNOM5
-         G+twPiW4w1SUe36eRLFceVGaaEhS4guXVgYh0gaTpX3NBPs956Hgg6uoVeXUv8RsHV1z
-         qC+w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797215306; x=1797820106; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ctHruieb783KQBPVy41/JJNm6tJdmB/54beegHz7yqw=;
-        b=J/xz66SgyCZ+mrKKCVS/wYGTIEdlfxMC/3W+JZrV9tAbOFP34a5GhykS4rU3eE0UOo
-         UAnvt6LjdgMuizy7tebdbdV0K/HscdEJNhESQNWcwrQV1atb+lFgsl3mjHzMLF/LK6/Z
-         HYYCnvbSb92bHhbb9GH7JZRUkJcn8q3OF9z6n6CvtSi9YmZccLBswZwxXIAQwCS+0Z+d
-         kQM15EItO4bLSXXDt+SDg3po3x92MnvS9C8O6PqYeJGJDiLr8HIk5IITR+ZUhgLUACbK
-         n6DiuAIlvYSOvi1LIPu8T7O2skpYXbFkfOHp6e++SrZVS+ePoZA210ZzDDCxR3dhVTdC
-         6s8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797215306; x=1797820106;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ctHruieb783KQBPVy41/JJNm6tJdmB/54beegHz7yqw=;
-        b=aOXDF+6P1xd6BUHH7O0mR4DSs38c6Fqh9JxauOiMofkIBSN2KXjhWYicgeGcxtn4q5
-         oem1UJI3BMQHkAQ/rv7zeBy1qIJz4o0zX2VU/MlJG1dZTBIm9LBZXCpfYht6zKF45c1K
-         /T59OOqn50ydqPwdPwt9VbSOJyl32azi82qlH9a1WpoLQUfVKalbSsOTsXRYozfGmVpK
-         fdacHa4ncJcS8gbkwwKOz2xsyUJ/K59M4ut5qjJM8EtC3eyFJTi7JK0z33gNP5IVu0fx
-         5TJ0Qk5KrMfxGpC3eQvxoJepPRUu0O+fj5updq02BknEItabwOWVo9IJWDNNfXd3O44H
-         C9tA==
-X-Forwarded-Encrypted: i=1; AL+hErFet8PeOObiS1v78yzYVYgO2HqkRnoZou5IEL+FS05lm4uOUVebIkzsJrPhE3H9gV04jMpV4sFn/04DXVw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/WbjOX0byxCBzdOMwFPrWZlvfW+BWSJfBt+X3jfb3KqptljLzs
-	BUQBvzHHLiuS0a4VBokaRXPsdLayafzC7c0j0L6KlXEMYZubjYoYd2V+YtDizzYlIjwz2vR6d+A
-	GItU4uXAJ1FdAHp7/pTAIkqNhbyi8XTY=
-X-Gm-Gg: AZFdTZeYe9F/c3tiFu4qq0uteA7zGPC3aJOXGwszUJQANmph8sQe1M3rCpElIAi0Swq
-	xWuIegmHezIQVQlmJrzup7IbnSAxP3c6Njy48pf9oHUNZVj+YVgo6jHGtVlUrm365F/kc2AS0zQ
-	98b8qzbs+1mQCi2vwZwzc+jMPsTd/BIYPVwE4/jMlTD0V1FyD5yhEcqLA0JO4lPXwGp4iEOUyJp
-	XnBIP/0Vyxh0GYQkK8oqqkcaaQ8upJpdK81TQRddNJ1IbO9XW+GlFE7PA2pwyVhLbvWEoTatcmj
-	1lYtMs8wlOzf167RevJgbgJXYRj7PKUT0HpM2xqiWtcqCZAKP4McfJMd5//SIoamW/mRYVXsxug
-	ftJ2TXRw43Mk9w6DUs/rEzUmCAL5hfosYR5POJdfcil45y235sonhTgC8LIBKA2Kv0xdP4gWefV
-	WpsxXz8IKTENHYzLMorgQDIRH5kfsYO7SiYwfi/MdBVIkqYJjixNSQXzkA8iIAX70x3fl57gL/X
-	BhocvOnA4sLyi4=
-X-Received: by 2002:a05:600c:8b35:b0:4bd:83e3:2db4 with SMTP id
- 5b1f17b1804b1-4bd83e3300fmr13383975e9.18.1797215305623; Sun, 13 Dec 2026
- 18:28:25 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=GQj+9Sqz
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797215557; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=xhDVPKPhQ635MC4cguDy3GePH2Fro9TLi9PePxGQHa8=;
+	b=GQj+9SqzPXwkVhvBT3vJly3y3qCCap9uJLnI98Rvd3qtZffk8HpKwGkbTfJKifuKqiCCrED1y99PXzvzQivRRv3z/w/fJngjRKw9ibedZcxFFAtnmcmc18vtXwfJeaWpmHur0cqF9cNdkVKAkktEMXtC28pEzaQkQ5nSqLWmMEk=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R431e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XH3H5S5_1797215544;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XH3H5S5_1797215544 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 14 Dec 2026 10:32:35 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: peterz@infradead.org,
+	mingo@redhat.com,
+	acme@kernel.org,
+	namhyung@kernel.org
+Cc: mark.rutland@arm.com,
+	alexander.shishkin@linux.intel.com,
+	jolsa@kernel.org,
+	irogers@google.com,
+	adrian.hunter@intel.com,
+	james.clark@linaro.org,
+	alexander.deucher@amd.com,
+	akpm@linux-foundation.org,
+	thomas.falcon@intel.com,
+	tmricht@linux.ibm.com,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH] perf: Retry unsupported implicit guest filtering
+Date: Mon, 14 Dec 2026 10:32:22 +0800
+Message-ID: <20261214023222.613168-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,320 +73,297 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211135630.1294602-1-kunwu.chan@gmail.com>
- <20261211135630.1294602-4-kunwu.chan@gmail.com> <2faeb458ba11ed1e4434eb2d26bd946b3a81ce51@linux.dev>
-In-Reply-To: <2faeb458ba11ed1e4434eb2d26bd946b3a81ce51@linux.dev>
-From: KunWu Chan <kunwu.chan@gmail.com>
-Date: Mon, 14 Dec 2026 10:28:14 +0800
-X-Gm-Features: Aa3M54rspENgjgBHCibqOlHUjD_-ywKXeQGGoI9a3L_YYpwfi6WFxlybOxOo2UM
-Message-ID: <CAN_Opa8iGu-LY+-u8HC-9ub0YKkCitR=ZTj0qfd-ZAL4UU6-Qw@mail.gmail.com>
-Subject: Re: [PATCH v2 03/17] srcu: Try idle expedited GPs in the caller
-To: Zqiang <qiang.zhang@linux.dev>, paulmck@kernel.org
-Cc: dave@stgolabs.net, josh@joshtriplett.org, frederic@kernel.org, 
-	neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com, boqun@kernel.org, 
-	urezki@gmail.com, rostedt@goodmis.org, mathieu.desnoyers@efficios.com, 
-	jiangshanlai@gmail.com, linux-kernel@vger.kernel.org, rcu@vger.kernel.org, 
-	dwmw2@infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 12, 2026 at 11:15=E2=80=AFAM Zqiang <qiang.zhang@linux.dev> wro=
-te:
->
-> >
-> > Avoid the completion callback round trip for expedited GPs that can
-> > finish in the caller. Disable preemption before trying either mutex.
-> > If the cookie is already complete after taking the locks, return.
-> > Otherwise start the GP, scan each retired rank once and use normal GP
-> > completion. A cookie taken before synchronize_srcu_expedited() must
-> > poll complete when the call returns.
-> >
-> > If either scan misses, the caller has already started a GP. Register
-> > the caller's completion under srcu_gp_mutex before handing that GP to
-> > the worker. Drop the domain's raw spinlock before queueing the work,
-> > while both mutexes still serialize the handoff. This avoids the
-> > irq_work relay, which can wait for a tick on systems without a
-> > self-IPI. The worker takes the completion under srcu_gp_mutex and
-> > signals it after GP-end processing. The caller checks its original
-> > cookie without queueing a callback that needs a later GP.
-> >
-> > When the caller completes a SMALL GP, try to lock the boot CPU's
-> > callback list. Skip queueing callback work only if the trylock
-> > succeeds and the callback count is zero.
-> >
-> > Suggested-by: Paul E. McKenney <paulmck@kernel.org>
-> > Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
-> > ---
-> > Changes in v2
-> >  - On a scan miss, queue the GP worker directly and wait for the
-> >  original GP.
-> >  - After a caller-completed SMALL GP, skip callback work only if
-> >  the caller gets the boot CPU's callback lock and finds the list empty
-> >
-> >  include/linux/srcutree.h | 1 +
-> >  kernel/rcu/srcutree.c | 156 +++++++++++++++++++++++++++++++++++++--
-> >  2 files changed, 151 insertions(+), 6 deletions(-)
-> >
-> > diff --git a/include/linux/srcutree.h b/include/linux/srcutree.h
-> > index 332d228da2700..cd2cdb79ffeee 100644
-> > --- a/include/linux/srcutree.h
-> > +++ b/include/linux/srcutree.h
-> > @@ -81,6 +81,7 @@ struct srcu_usage {
-> >  struct mutex srcu_cb_mutex; /* Serialize CB preparation. */
-> >  raw_spinlock_t __private lock; /* Protect counters and size state. */
-> >  struct mutex srcu_gp_mutex; /* Serialize GP work. */
-> > + struct completion *srcu_gp_waiter; /* Handoff waiter, under GP mutex.=
- */
-> >  atomic_t srcu_atomic_gp_flag; /* Serialize atomic GP work. */
-> >  unsigned long srcu_gp_seq; /* Grace-period seq #. */
-> >  unsigned long srcu_gp_seq_needed; /* Latest gp_seq needed. */
-> > diff --git a/kernel/rcu/srcutree.c b/kernel/rcu/srcutree.c
-> > index 16b1a6b677e13..ba379545023df 100644
-> > --- a/kernel/rcu/srcutree.c
-> > +++ b/kernel/rcu/srcutree.c
-> > @@ -588,6 +588,25 @@ static unsigned long srcu_readers_unlock_idx(struc=
-t srcu_struct *ssp, int idx, u
-> >  return sum;
-> >  }
-> >
-> > +/*
-> > + * Check the inactive rank once under srcu_gp_mutex. Retirement limits
-> > + * late increments for the wrap bound in srcu_readers_active_idx_check=
-().
-> > + * Reject SLOWGP even without PROVE_RCU.
-> > + */
-> > +static bool srcu_readers_inactive_check(struct srcu_struct *ssp)
-> > +{
-> > + int idx =3D !(ssp->srcu_ctrp - &ssp->sda->srcu_ctrs[0]);
-> > + unsigned long rdm;
-> > + unsigned long unlocks;
-> > +
-> > + lockdep_assert_held(&ssp->srcu_sup->srcu_gp_mutex);
-> > + unlocks =3D srcu_readers_unlock_idx(ssp, idx, &rdm);
-> > + if (rdm & SRCU_READ_FLAVOR_SLOWGP)
-> > + return false;
-> > + smp_mb(); /* A, pairs with the readers' B and C. */
-> > + return srcu_readers_lock_idx(ssp, idx, false, unlocks);
-> > +}
-> > +
-> >  /*
-> >  * Return true if the number of pre-existing readers is determined to
-> >  * be zero.
-> > @@ -992,6 +1011,7 @@ static void srcu_schedule_cbs_snp(struct srcu_stru=
-ct *ssp, struct srcu_node *snp
-> >  static void __srcu_gp_end(struct srcu_struct *ssp, bool is_atomic, int=
- ss_state)
-> >  {
-> >  unsigned long cbdelay =3D 1;
-> > + bool caller_small =3D ss_state =3D=3D SRCU_SIZE_SMALL;
-> >  bool cbs;
-> >  bool last_lvl;
-> >  int cpu;
-> > @@ -1030,8 +1050,15 @@ static void __srcu_gp_end(struct srcu_struct *ss=
-p, bool is_atomic, int ss_state)
-> >  if (ss_state < 0)
-> >  ss_state =3D smp_load_acquire(&sup->srcu_size_state); /* Size-state pu=
-blication. */
-> >  if (!is_atomic && ss_state < SRCU_SIZE_WAIT_BARRIER) {
-> > - srcu_schedule_cbs_sdp(per_cpu_ptr(ssp->sda, get_boot_cpu_id()),
-> > - cbdelay);
-> > + sdp =3D per_cpu_ptr(ssp->sda, get_boot_cpu_id());
-> > + cbs =3D true;
-> > + /* Order the empty check after GP completion and against enqueue. */
-> > + if (caller_small && raw_spin_trylock_irqsave_rcu_node(sdp, flags)) {
-> > + cbs =3D rcu_segcblist_n_cbs(&sdp->srcu_cblist) !=3D 0;
-> > + raw_spin_unlock_irqrestore_rcu_node(sdp, flags);
-> > + }
-> > + if (cbs)
-> > + srcu_schedule_cbs_sdp(sdp, cbdelay);
-> >  } else if (!is_atomic) {
-> >  idx =3D rcu_seq_ctr(gpseq) % ARRAY_SIZE(snp->srcu_have_cbs);
-> >  srcu_for_each_node_breadth_first(ssp, snp) {
-> > @@ -1098,10 +1125,21 @@ static void __srcu_gp_end(struct srcu_struct *s=
-sp, bool is_atomic, int ss_state)
-> >
-> >  static void srcu_gp_end(struct srcu_struct *ssp, bool is_atomic)
-> >  {
-> > - /* Prevent more than one additional grace period. */
-> > - if (!is_atomic)
-> > - mutex_lock(&ssp->srcu_sup->srcu_cb_mutex);
-> > + struct completion *waiter =3D NULL;
-> > + struct srcu_usage *sup =3D ssp->srcu_sup;
-> > +
-> > + if (!is_atomic) {
-> > + lockdep_assert_held(&sup->srcu_gp_mutex);
-> > + /* Prevent more than one additional grace period. */
-> > + mutex_lock(&sup->srcu_cb_mutex);
-> > + /* Detach the waiter before dropping srcu_gp_mutex. */
-> > + waiter =3D sup->srcu_gp_waiter;
-> > + if (waiter)
-> > + sup->srcu_gp_waiter =3D NULL;
-> > + }
-> >  __srcu_gp_end(ssp, is_atomic, SRCU_GP_END_CURRENT_SIZE);
-> > + if (waiter)
-> > + complete(waiter);
-> >  }
-> >
-> >  /*
-> > @@ -1693,8 +1731,110 @@ void call_srcu(struct srcu_struct *ssp, struct =
-rcu_head *rhp,
-> >  EXPORT_SYMBOL_GPL(call_srcu);
-> >
-> >  /*
-> > - * Helper function for synchronize_srcu() and synchronize_srcu_expedit=
-ed().
-> > + * Try to complete a reader-free GP in the caller. On a scan miss,
-> > + * hand the started GP to the worker and wait for its completion.
-> > + * Take both mutexes before GP start to exclude an older callback tail=
-.
-> > + * Disable preemption across both mutexes to keep the GP moving.
-> >  */
-> > +static bool srcu_expedited_fastpath(struct srcu_struct *ssp, struct co=
-mpletion *completion)
-> > +{
-> > + unsigned long cookie, delay, flags;
-> > + int cpu;
-> > + int ss_state;
-> > + struct srcu_usage *sup =3D ssp->srcu_sup;
-> > +
-> > + if (!srcu_init_done || rcu_scheduler_active !=3D RCU_SCHEDULER_RUNNIN=
-G ||
-> > + (READ_ONCE(ssp->srcu_reader_flavor) & SRCU_READ_FLAVOR_SLOWGP))
-> > + return false;
-> > +
-> > + /* Pending callbacks are a hint to use the worker. */
-> > + for_each_possible_cpu(cpu)
-> > + if (rcu_segcblist_n_cbs(&per_cpu_ptr(ssp->sda, cpu)->srcu_cblist))
-> > + return false;
-> > +
-> > + /* Reader hint. Ordered scans follow GP start. */
-> > + if (srcu_readers_active(ssp))
-> > + return false;
-> > + cookie =3D get_state_synchronize_srcu(ssp);
-> > +
-> > + preempt_disable();
-> > + if (!mutex_trylock(&sup->srcu_gp_mutex))
-> > + goto out_preempt;
-> > + if (!mutex_trylock(&sup->srcu_cb_mutex))
-> > + goto out_gp;
-> > + raw_spin_lock_irqsave_rcu_node(sup, flags);
-> > + if (poll_state_synchronize_srcu(ssp, cookie)) {
-> > + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
-> > + mutex_unlock(&sup->srcu_cb_mutex);
-> > + mutex_unlock(&sup->srcu_gp_mutex);
-> > + preempt_enable();
-> > + return true;
-> > + }
-> > +
-> > + ss_state =3D smp_load_acquire(&sup->srcu_size_state); /* See init_src=
-u_struct_nodes(). */
-> > + /* Keep per-CPU sequence maintenance in the normal driver. */
-> > + if (rcu_seq_state(READ_ONCE(sup->srcu_gp_seq)) !=3D SRCU_STATE_IDLE |=
-|
-> > + ULONG_CMP_LT(sup->srcu_gp_seq, sup->srcu_gp_seq_needed) ||
-> > + !((sup->srcu_gp_seq + RCU_SEQ_GP) & counter_wrap_check) ||
-> > + (ss_state !=3D SRCU_SIZE_SMALL && ss_state !=3D SRCU_SIZE_BIG)) {
-> > + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
-> > + goto out_cb;
-> > + }
-> > +
-> > + smp_store_release(&sup->srcu_gp_seq_needed, cookie); /* See srcu_funn=
-el_gp_start(). */
-> > + WRITE_ONCE(sup->srcu_gp_seq_needed_exp, cookie);
-> > + srcu_gp_start(ssp);
-> > + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
-> > +
-> > + /* Match the scan and flip order in srcu_advance_state(). */
-> > + if (!srcu_readers_inactive_check(ssp))
-> > + goto out_reschedule;
-> > +
-> > + srcu_flip(ssp);
-> > + raw_spin_lock_irqsave_rcu_node(sup, flags);
-> > + rcu_seq_set_state(&sup->srcu_gp_seq, SRCU_STATE_SCAN2);
-> > + sup->srcu_n_exp_nodelay =3D 0;
-> > + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
-> > +
-> > + if (!srcu_readers_inactive_check(ssp))
-> > + goto out_reschedule;
-> > +
-> > + /*
-> > + * Contention can set ALLOC during a SMALL GP. Both states queue
-> > + * callbacks on the boot CPU. Leave allocation to the worker.
-> > + */
-> > + __srcu_gp_end(ssp, false, ss_state);
-> > + preempt_enable();
-> > + return poll_state_synchronize_srcu(ssp, cookie);
-> > +
-> > +out_reschedule:
-> > + /* Only the caller that started this GP can register here. */
-> > + init_completion(completion);
-> > + sup->srcu_gp_waiter =3D completion;
-> > + /*
-> > + * Queue the work after dropping the domain's raw spinlock. Both
-> > + * mutexes still protect the handoff. This avoids the irq_work
-> > + * relay, which can wait for a tick on systems without a self-IPI.
-> > + */
-> > + raw_spin_lock_irqsave_rcu_node(sup, flags);
-> > + delay =3D srcu_get_delay(ssp);
-> > + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
-> > + queue_delayed_work(rcu_gp_wq, &sup->work, !!delay);
-> > + mutex_unlock(&sup->srcu_cb_mutex);
-> > + mutex_unlock(&sup->srcu_gp_mutex);
-> > + preempt_enable();
-> > + wait_for_completion(completion);
-> > + return poll_state_synchronize_srcu(ssp, cookie);
-> > +
-> > +out_cb:
-> > + mutex_unlock(&sup->srcu_cb_mutex);
-> > +out_gp:
-> > + mutex_unlock(&sup->srcu_gp_mutex);
-> > +out_preempt:
-> > + preempt_enable();
-> > + return false;
->
-> Do we also use 'return poll_state_synchronize_srcu(ssp, cookie)' instead =
-of 'return false' here ?
->
+When a PMU does not support guest exclusion, the PMU feature probe sets
+missing_features.exclude_guest and evsel__disable_missing_features()
+clears exclude_guest and exclude_host. However,
+evsel__detect_missing_features() does not check this flag, so an affected
+event can fail with EINVAL without using the existing fallback.
 
-Thanks Zqiang.
+Check the PMU flag in the retry condition and clear only implicit
+host/guest exclusions. The cleared attributes bound the fallback to one
+retry. Preserve explicit :G/:H/:GH requests even when another missing
+feature triggers the retry, so fallback cannot silently change the
+requested measurement scope.
 
-Paul, could you please fold this into 03/17 on your dev branch
-and add Zqiang's Suggested-by tag? I can send a fixup if that's
-easier.
+Keep exclude_GH tied to explicit event modifiers so implicit GH defaults
+combined with other modifiers cannot suppress the fallback.
 
-Suggested-by: Zqiang <qiang.zhang@linux.dev>
+Qoder, an AI coding assistant, identified the missing retry and helped
+prepare and validate this fix.
 
- out_preempt:
-        preempt_enable();
--       return false;
-+       return poll_state_synchronize_srcu(ssp, cookie);
+Fixes: 3b193a57baf1 ("perf tools: Detect missing kernel features properly")
+Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+---
+ tools/perf/tests/parse-events.c | 109 ++++++++++++++++++++++++++++++--
+ tools/perf/util/evsel.c         |   8 ++-
+ tools/perf/util/parse-events.c  |   2 +-
+ 3 files changed, 113 insertions(+), 6 deletions(-)
+
+diff --git a/tools/perf/tests/parse-events.c b/tools/perf/tests/parse-events.c
+index 5f6f95c8a5b4..4b1ecbfb8d09 100644
+--- a/tools/perf/tests/parse-events.c
++++ b/tools/perf/tests/parse-events.c
+@@ -5,6 +5,7 @@
+ #include "evlist.h"
+ #include <api/fs/fs.h>
+ #include "tests.h"
++#include "util.h"
+ #include "debug.h"
+ #include "pmu.h"
+ #include "pmus.h"
+@@ -400,6 +401,7 @@ static int test__checkevent_exclude_host_modifier(struct evlist *evlist)
+ 	evlist__for_each_entry(evlist, evsel) {
+ 		TEST_ASSERT_EVSEL("wrong exclude guest", !evsel->core.attr.exclude_guest, evsel);
+ 		TEST_ASSERT_EVSEL("wrong exclude host", evsel->core.attr.exclude_host, evsel);
++		TEST_ASSERT_EVSEL("wrong exclude_GH", evsel->exclude_GH, evsel);
+ 	}
+ 	return test__checkevent_symbolic_name(evlist);
  }
+@@ -415,10 +417,44 @@ static int test__checkevent_exclude_guest_modifier(struct evlist *evlist)
+ 	evlist__for_each_entry(evlist, evsel) {
+ 		TEST_ASSERT_EVSEL("wrong exclude guest", evsel->core.attr.exclude_guest, evsel);
+ 		TEST_ASSERT_EVSEL("wrong exclude host", !evsel->core.attr.exclude_host, evsel);
++		TEST_ASSERT_EVSEL("wrong exclude_GH", evsel->exclude_GH, evsel);
+ 	}
+ 	return test__checkevent_symbolic_name(evlist);
+ }
+ 
++static int test__implicit_gh(struct evlist *evlist)
++{
++	struct evsel *evsel = evlist__first(evlist);
++
++	TEST_ASSERT_EVSEL("wrong implicit exclude_GH", !evsel->exclude_GH, evsel);
++	TEST_ASSERT_EVSEL("wrong implicit exclude guest",
++			  !evsel->core.attr.exclude_guest, evsel);
++	TEST_ASSERT_EVSEL("wrong implicit exclude host",
++			  evsel->core.attr.exclude_host, evsel);
++	return test__checkevent_symbolic_name(evlist);
++}
++
++static int test__group_implicit_gh(struct evlist *evlist)
++{
++	struct evsel *evsel;
++
++	TEST_ASSERT_EVLIST("wrong number of entries",
++			   evlist__nr_entries(evlist) == (2 * num_core_entries(evlist)),
++			   evlist);
++	TEST_ASSERT_EVLIST("wrong number of groups",
++			   evlist__nr_groups(evlist) == num_core_entries(evlist),
++			   evlist);
++
++	evlist__for_each_entry(evlist, evsel) {
++		TEST_ASSERT_EVSEL("wrong implicit exclude_GH", !evsel->exclude_GH, evsel);
++		TEST_ASSERT_EVSEL("wrong implicit exclude guest",
++				  !evsel->core.attr.exclude_guest, evsel);
++		TEST_ASSERT_EVSEL("wrong implicit exclude host",
++				  evsel->core.attr.exclude_host, evsel);
++	}
++	return TEST_OK;
++}
++
+ static int test__checkevent_symbolic_alias_modifier(struct evlist *evlist)
+ {
+ 	struct evsel *evsel = evlist__first(evlist);
+@@ -1283,6 +1319,16 @@ static int test__group5(struct evlist *evlist __maybe_unused)
+ 	return TEST_OK;
+ }
+ 
++static int test__explicit_gh_evlist(struct evlist *evlist)
++{
++	struct evsel *evsel;
++
++	evlist__for_each_entry(evlist, evsel) {
++		TEST_ASSERT_EVSEL("wrong exclude_GH", evsel->exclude_GH, evsel);
++	}
++	return TEST_OK;
++}
++
+ static int test__group_gh1(struct evlist *evlist)
+ {
+ 	struct evsel *evsel = NULL, *leader;
+@@ -1325,7 +1371,7 @@ static int test__group_gh1(struct evlist *evlist)
+ 		TEST_ASSERT_EVSEL("wrong leader", evsel__has_leader(evsel, leader), evsel);
+ 		TEST_ASSERT_EVSEL("wrong group_idx", evsel__group_idx(evsel) == 1, evsel);
+ 	}
+-	return TEST_OK;
++	return test__explicit_gh_evlist(evlist);
+ }
+ 
+ static int test__group_gh2(struct evlist *evlist)
+@@ -1370,7 +1416,7 @@ static int test__group_gh2(struct evlist *evlist)
+ 		TEST_ASSERT_EVSEL("wrong leader", evsel__has_leader(evsel, leader), evsel);
+ 		TEST_ASSERT_EVSEL("wrong group_idx", evsel__group_idx(evsel) == 1, evsel);
+ 	}
+-	return TEST_OK;
++	return test__explicit_gh_evlist(evlist);
+ }
+ 
+ static int test__group_gh3(struct evlist *evlist)
+@@ -1415,7 +1461,7 @@ static int test__group_gh3(struct evlist *evlist)
+ 		TEST_ASSERT_EVSEL("wrong leader", evsel__has_leader(evsel, leader), evsel);
+ 		TEST_ASSERT_EVSEL("wrong group_idx", evsel__group_idx(evsel) == 1, evsel);
+ 	}
+-	return TEST_OK;
++	return test__explicit_gh_evlist(evlist);
+ }
+ 
+ static int test__group_gh4(struct evlist *evlist)
+@@ -1460,7 +1506,7 @@ static int test__group_gh4(struct evlist *evlist)
+ 		TEST_ASSERT_EVSEL("wrong leader", evsel__has_leader(evsel, leader), evsel);
+ 		TEST_ASSERT_EVSEL("wrong group_idx", evsel__group_idx(evsel) == 1, evsel);
+ 	}
+-	return TEST_OK;
++	return test__explicit_gh_evlist(evlist);
+ }
+ 
+ static int test__leader_sample1(struct evlist *evlist)
+@@ -1972,6 +2018,7 @@ struct evlist_test {
+ 	const char *name;
+ 	bool (*valid)(void);
+ 	int (*check)(struct evlist *evlist);
++	bool implicit_gh;
+ };
+ 
+ static const struct evlist_test test__events[] = {
+@@ -2532,6 +2579,43 @@ static const struct evlist_test test__events_pmu[] = {
+ 	},
+ };
+ 
++static const struct evlist_test test__gh_events[] = {
++	{
++		.name = "instructions:u",
++		.check = test__implicit_gh,
++		.implicit_gh = true,
++	},
++	{
++		.name = "{cpu-cycles,instructions}:u",
++		.check = test__group_implicit_gh,
++		.implicit_gh = true,
++	},
++	{
++		.name = "instructions:G",
++		.check = test__checkevent_exclude_host_modifier,
++	},
++	{
++		.name = "instructions:H",
++		.check = test__checkevent_exclude_guest_modifier,
++	},
++	{
++		.name = "{cpu-cycles,cache-misses:G}:H",
++		.check = test__group_gh1,
++	},
++	{
++		.name = "{cpu-cycles,cache-misses:H}:G",
++		.check = test__group_gh2,
++	},
++	{
++		.name = "{cpu-cycles:G,cache-misses:H}:u",
++		.check = test__group_gh3,
++	},
++	{
++		.name = "{cpu-cycles:G,cache-misses:H}:uG",
++		.check = test__group_gh4,
++	},
++};
++
+ struct terms_test {
+ 	const char *str;
+ 	int (*check)(struct parse_events_terms *terms);
+@@ -2548,6 +2632,9 @@ static int test_event(const struct evlist_test *e)
+ {
+ 	struct parse_events_error err;
+ 	struct evlist *evlist;
++	bool saved_exclude_gh = exclude_GH_default;
++	bool saved_perf_host = perf_host;
++	bool saved_perf_guest = perf_guest;
+ 	int ret;
+ 
+ 	if (e->valid && !e->valid()) {
+@@ -2561,6 +2648,11 @@ static int test_event(const struct evlist_test *e)
+ 		return TEST_FAIL;
+ 	}
+ 	parse_events_error__init(&err);
++	if (e->implicit_gh) {
++		exclude_GH_default = true;
++		perf_host = false;
++		perf_guest = true;
++	}
+ 	ret = __parse_events(evlist, e->name, /*pmu_filter=*/NULL,
+ 			     /*cputype_filter=*/false, &err, /*fake_pmu=*/false,
+ 			     /*warn_if_reordered=*/true,
+@@ -2576,6 +2668,9 @@ static int test_event(const struct evlist_test *e)
+ 	}
+ 	parse_events_error__exit(&err);
+ 	evlist__put(evlist);
++	exclude_GH_default = saved_exclude_gh;
++	perf_host = saved_perf_host;
++	perf_guest = saved_perf_guest;
+ 
+ 	return ret;
+ }
+@@ -2655,6 +2750,11 @@ static int test__events2(struct test_suite *test __maybe_unused, int subtest __m
+ 	return test_events(test__events, ARRAY_SIZE(test__events));
+ }
+ 
++static int test__gh_modifiers(struct test_suite *test __maybe_unused, int subtest __maybe_unused)
++{
++	return test_events(test__gh_events, ARRAY_SIZE(test__gh_events));
++}
++
+ static int test_term(const struct terms_test *t)
+ {
+ 	struct parse_events_terms terms;
+@@ -2952,6 +3052,7 @@ static struct test_case tests__parse_events[] = {
+ 			 "no aliases in sysfs"),
+ 	TEST_CASE("Parsing of aliased events", pmu_events_alias2),
+ 	TEST_CASE("Parsing of terms (event modifiers)", terms2),
++	TEST_CASE("Parsing of implicit and explicit GH modifiers", gh_modifiers),
+ 	{	.name = NULL, }
+ };
+ 
+diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
+index d060fca8090f..bed592791268 100644
+--- a/tools/perf/util/evsel.c
++++ b/tools/perf/util/evsel.c
+@@ -2572,7 +2572,8 @@ static void evsel__disable_missing_features(struct evsel *evsel)
+ 		evsel->open_flags &= ~(unsigned long)PERF_FLAG_FD_CLOEXEC;
+ 	if (perf_missing_features.mmap2)
+ 		evsel->core.attr.mmap2 = 0;
+-	if (evsel->pmu && evsel->pmu->missing_features.exclude_guest)
++	if (!evsel->exclude_GH && evsel->pmu &&
++	    evsel->pmu->missing_features.exclude_guest)
+ 		evsel->core.attr.exclude_guest = evsel->core.attr.exclude_host = 0;
+ 	if (perf_missing_features.lbr_flags)
+ 		evsel->core.attr.branch_sample_type &= ~(PERF_SAMPLE_BRANCH_NO_FLAGS |
+@@ -2943,6 +2944,11 @@ static bool evsel__detect_missing_features(struct evsel *evsel, struct perf_cpu
+ 	errno = old_errno;
+ 
+ check:
++	if ((evsel->core.attr.exclude_guest || evsel->core.attr.exclude_host) &&
++	    !evsel->exclude_GH && evsel->pmu &&
++	    evsel->pmu->missing_features.exclude_guest)
++		return true;
++
+ 	if ((evsel->core.attr.defer_callchain || evsel->core.attr.defer_output) &&
+ 	    perf_missing_features.defer_callchain)
+ 		return true;
+diff --git a/tools/perf/util/parse-events.c b/tools/perf/util/parse-events.c
+index f3ba70d4f76b..ab8e79b3197b 100644
+--- a/tools/perf/util/parse-events.c
++++ b/tools/perf/util/parse-events.c
+@@ -1815,7 +1815,7 @@ static int parse_events__modifier_list(struct parse_events_state *parse_state,
+ 		int eH = group ? evsel->core.attr.exclude_host : 0;
+ 		int eG = group ? evsel->core.attr.exclude_guest : 0;
+ 		int exclude = eu | ek | eh;
+-		int exclude_GH = eG | eH;
++		int exclude_GH = evsel->exclude_GH;
+ 
+ 		if (mod.user) {
+ 			if (!exclude)
 
+base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
+-- 
+2.47.3
 
-Thanks,
-Kunwu
-
-> Thanks
-> Zqiang
->
->
-> > +}
-> > +
-> >  static void __synchronize_srcu(struct srcu_struct *ssp, bool do_norm)
-> >  {
-> >  struct rcu_synchronize rcu;
-> > @@ -1716,6 +1856,10 @@ static void __synchronize_srcu(struct srcu_struc=
-t *ssp, bool do_norm)
-> >  }
-> >  might_sleep();
-> >  check_init_srcu_struct(ssp, false);
-> > +
-> > + if (!do_norm && srcu_expedited_fastpath(ssp, &rcu.completion))
-> > + return;
-> > +
-> >  init_completion(&rcu.completion);
-> >  init_rcu_head_on_stack(&rcu.head);
-> >  __call_srcu(ssp, &rcu.head, wakeme_after_rcu, do_norm);
-> > --
-> > 2.43.0
-> >
