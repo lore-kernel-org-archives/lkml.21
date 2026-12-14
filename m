@@ -1,79 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262651;
-	b=jpJ62zNVZM6oD7CdtAz1ZGhD3fjgWDS3lXHH9Bf7ZOvSX6/GRFhF7a04q2ukoMPpXt5E
-	 xe1z2wJ/8Ynsn6JOiziHMeEesl4lRREfWXvvJ5127Fe/QDsVPiIi5arX0vZWDqHwYPTil
-	 j41QLNrP5RmBBZ1d0Zdy8jSakvyiLS/1MF6g5GNh/j0F+oNWO4xutj08pADsOiVfRRKNm
-	 imYv5MR9pX9vwi5gzFr1fw7rm3PTQNFK2EQ5cIt/x8PQpf5WxY9ECocszXJH54JQCxNa3
-	 rjWj9HoejMfnc05yW3hcj2bBdtogpWvzGIVqxAoFXuRqcd8NWbPR4cau60FDgJhfV3Q==
+	t=1797262661;
+	b=NQDs315PwcKPhg8BeTFGkRku79y7MW5Wotazs6jAVmGLIdvmGXGngncfePRL2wLD1yZp
+	 PZNWWteE7Dr02VhGfM7DVFTCsRUE8VDZCkgjObRI6sBeNcSuDR+10LPKzBnEOSWtdIhyc
+	 LnBp7nHA2qGzwSqdLCUkRf7naW48nPrTf801514sl1/aKVIbwtzdrgfUQdZ8l4DNLzi5X
+	 rRFfCMDJuKPZC9pap6C8lBxxPa14C4kKWYyePz/jumyj1kC7jbkdhe2gz7J6J46PkPO2t
+	 Hu9DnUhWBInj+GSfaYzVcEDMdhHz+0YkEyv4bZdeHm/lKeIXbZSailq1Z99p+E2ZwaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262651;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=V0T5dW04YFoPD3yMT2beIHcytcPfWosqmjWF3mP2IhA=;
-	b=M2HFBqUrUyH9uS4NVSQ2AUOrLzmX2qEy8KprMwXiDH6QM1EOqwDdIrXMPl7kxvIgN5Kj
-	 GGnJn4k868kYBbWDYFWxPdy221Pe0Qwj/30bCCDqKKrv66pdDQcYTN7Mbej/9hjwFEbAB
-	 5kUg5ho0ee5nAphyVc4UACMDVDSW2B9Cl8DZbEKGXflXb1gRsRGchlAc6fiqEaWN6g98Q
-	 powKIu3Pxqz+SiiaoX/NkfPIMEPYx20V5zbwF6/c5bVM2GAmdeeJjDDI5PIbUK2/2ceLV
-	 Vnr2Dp0mnSZC3D+Cpm0eRUjA7s/KbZ2wQg9f5I2Dxz0rdJzssjXamjBXXX1B9qXZKqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262661;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=IM/hwWZSjYeZJSh7U9udB4KDe8aj8It8lz0tPPStjvQ=;
+	b=EzhnB3prraP2ernzHQC12h0eduZTEfexFVnnFZ55sR8d4pn5x+TUven1dBVYDRRyeHAm
+	 AX092US9/J7sq4G5lNLWfpDwkLlJoGDfeF0BGQGC5DCHoOyT+vsBJr+M8iucF5fx/sCyq
+	 k4vDv5ftZBZQC+VJvrlNkMAslM6wrFLbFxq0Xt6Yr49PfcWti76ml+pwIUlfvvdy6TAlc
+	 GPvKU1jWrHD8i8yFVjSNukwDdFAWcizxoVqRephqvbzM9ygUb1KhRYFBMobS2Dwyz5973
+	 6jVVBfCRB8JNl867G1Ym01GvPURPv1Z2FwvYvrXqih0m2gI4Wfi13mqYDNbfKVRL0fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mY33S5va;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZoeRcMop;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EAF8606A31D;
-	Mon, 14 Dec 2026 15:37:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EAF8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D15C606A32D;
+	Mon, 14 Dec 2026 15:37:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mY33S5va
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797262651; x=1828798651;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=x2P9FMshQvTZnfdmXlIrpLYtdOYoVOTsCwU15JNE+X4=;
-  b=mY33S5vaEFMs1HxFHuZRE6mUgEGUJIHCt8GPznwJdRKxq3NXHk9wujeF
-   PjBrwhtUGc+brCz+yEapSwGcBaa0yUrWWbDj+rLq5MChDNpTOE05CIAMg
-   GPThEXCByyXB+nZYPJGfOG7Hw/03ujbCPwiBd+MsTXASCOJEsQ7WDaRwc
-   zJvBZ51Ri+03DpvhiTFpQWDmcbzGZjK/G/dKRnoEe+c0EIVbGPMbd6lzs
-   TBh96R+EonyA74Agw1PIKjzIEsQal1ohya6m0C0JPNCRaIbnbzx65J3RA
-   m4YIRMbF8smWEqvu4JuqAJxoehWUabfOWcikGKWwKLtV6mpY85EwRT4WN
-   g==;
-X-CSE-ConnectionGUID: llU7VqTAT2iFVRmvmCeQhw==
-X-CSE-MsgGUID: Zbi8ttAIRcGoAhpJiquv4A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="593201"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="593201"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:37:30 -0800
-X-CSE-ConnectionGUID: FWha1gzYRLSh16yYI4uw8A==
-X-CSE-MsgGUID: ZBBrv+MMRpKOz3ScEafxqQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="18327669"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa012.fm.intel.com with ESMTP; 14 Dec 2026 07:37:29 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id BFB259B; Mon, 14 Dec 2026 16:37:27 +0100 (CET)
-Date: Mon, 14 Dec 2026 16:37:27 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: Ziheng Wei <zihengw03@163.com>
-Cc: Andreas Noever <andreas.noever@gmail.com>,
-	Mika Westerberg <westeri@kernel.org>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] thunderbolt: hold sg->lock across attach/detach in
- tbstream_dev_make_group()
-Message-ID: <20261214153727.GV210128@black.igk.intel.com>
-References: <20261212040229.44424-1-zihengw03@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZoeRcMop
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC52A1F01564;
+	Mon, 14 Dec 2026 15:37:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797262660;
+	bh=IM/hwWZSjYeZJSh7U9udB4KDe8aj8It8lz0tPPStjvQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ZoeRcMopKOvPb5Pj6ucUf909Q5BrVrOlyq+gSz4UzKOhREqMr/2r3/Ipt27VRVfp7
+	 3yLp72COwKIgZS8seKnyeW7MX4SWSQaYNleseNImgeNrylsdouI+gAxFPr/V4R9hHT
+	 /WPSIeY98NCIRSg5MZBV0+hv7AZ+zX6FlYJ9GKSoIuIFSzgngiJJFbGXFXexZTPZ0L
+	 qAJd/Kq3gVI7m4stZ/tQoGj82nZsCa5gEUcdB89jHRalNBy8trPuny2uBFOyY8jTrb
+	 XhcFtMIjJVp4i13u0tJPMIPJXkE96dOucQ5y+UeAzXtJBw+stRck20g32wDC+Fboqv
+	 YVO6BQUHCFYHg==
+Subject:
+ Re: [PATCH net] i40e: Fix potential VSI array leak during recovery setup
+From: netdev-bot+sashiko@kernel.org
+To: liguangshuo@mail.sdu.edu.cn
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, alice.michael@intel.com,
+ piotr.marczak@intel.com, intel-wired-lan@lists.osuosl.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Mon, 14 Dec 2026 15:37:39 +0000
+Message-ID: <179726265948.3136.2281640349145339347@kernel.org>
+In-Reply-To: <20261210151730.429354-1-liguangshuo@mail.sdu.edu.cn>
+References: <20261210151730.429354-1-liguangshuo@mail.sdu.edu.cn>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,78 +65,149 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261212040229.44424-1-zihengw03@163.com>
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-On Sat, Dec 12, 2026 at 12:02:29PM +0800, Ziheng Wei wrote:
-> tbstream_dev_make_group() drops sg->lock after adding sdev to
-> sg->dev_list and then calls tbstream_dev_attach_stream(sdev, sg)
-> unlocked, unlike tbstream_group_attach_stream() and
-> tbstream_group_detach_stream() which hold sg->lock.
-> 
-> Without sg->lock, tbstream_group_detach_stream() can concurrently detach
-> and release sg->stream and sdev->stream while tbstream_dev_attach_stream()
-> is reading sg->stream or dereferencing stream->svc in
-> service_update_properties() / tb_service_properties_changed(), causing a
-> use-after-free. Similarly, the misc_register() error path calls
-> tbstream_dev_detach_stream() before acquiring sg->lock.
+Critical: 0 · High: 1 (1) · Medium: 1 · Low: 0
 
-tbstream_dev_attach_stream() first takes reference to stream and
-specifically uses that reference to access it. Even if
-tbstream_dev_detach_stream() somehow was run in paraller, we still have the
-reference so I don't see how that would cause use-after-free?
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> Hold sg->lock across both list_add_tail()/tbstream_dev_attach_stream()
-> and tbstream_dev_detach_stream()/list_del() in tbstream_dev_make_group().
-> 
-> Found by LLM-assisted static analysis. Compile-tested on x86_64.
+- [High] The fix is incomplete: the recovery error path still leaks the
+  VSI.
+- [Medium] pf->qp_pile is also allocated separately from the PF, and the
+  recovery-mode error path leaks it in exactly the way the commit…
 
-Okay but things like this, it would be good if you could actually trigger
-it, and then verify that your fix actually fixes it, and does not cause
-unintented side-effects.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but it is on the
+  same error label the patch edits.
 
-> Fixes: 6db21d817b43 ("thunderbolt: Add support for USB4STREAM")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ziheng Wei <zihengw03@163.com>
-> ---
->  drivers/thunderbolt/stream.c | 11 ++++++-----
->  1 file changed, 6 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/thunderbolt/stream.c b/drivers/thunderbolt/stream.c
-> index 4f9a57b77..dc3e8412b 100644
-> --- a/drivers/thunderbolt/stream.c
-> +++ b/drivers/thunderbolt/stream.c
-> @@ -1667,10 +1667,10 @@ tbstream_dev_make_group(struct config_group *group, const char *name)
+--
+
+i40e: Fix potential VSI array leak during recovery setup
+
+This patch adds kfree(pf->vsi) to the err_switch_setup unwind in
+i40e_init_recovery_mode(). The VSI pointer array allocated during
+recovery-mode setup is now freed before i40e_free_pf() releases the PF.
+
+> diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/ethernet/intel/i40e/i40e_main.c
+> index 0cd0e5597c909..7de97d747fd1d 100644
+> --- a/drivers/net/ethernet/intel/i40e/i40e_main.c
+> +++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
+> @@ -15493,6 +15493,7 @@ static int i40e_init_recovery_mode(struct i40e_pf *pf, struct i40e_hw *hw)
+>  	iounmap(hw->hw_addr);
+>  	pci_release_mem_regions(pf->pdev);
+>  	pci_disable_device(pf->pdev);
+> +	kfree(pf->vsi);
+
+[Severity: High]
+Does this still leak the VSI itself?
+
+When i40e_vsi_mem_alloc(pf, I40E_VSI_MAIN) succeeds, it stores a new
+struct i40e_vsi in pf->vsi[v_idx]. It also allocates
+vsi->af_xdp_zc_qps with bitmap_zalloc() and the tx_rings/q_vectors
+arrays via i40e_vsi_alloc_arrays(). i40e_config_netdev() then allocates
+the netdev and adds MAC filter entries.
+
+Later failures still jump to the same label:
+
+i40e_init_recovery_mode()
+    v_idx = i40e_vsi_mem_alloc(pf, I40E_VSI_MAIN);
+    ...
+    err = register_netdev(vsi->netdev);
+    if (err)
+        goto err_switch_setup;
+    ...
+    err = i40e_setup_misc_vector_for_recovery_mode(pf);
+    if (err)
+        goto err_switch_setup;
+
+On these paths the unwind now frees pf->vsi, which was the only
+remaining reference to pf->vsi[pf->lan_vsi]. i40e_vsi_clear() is never
+called on that VSI. If register_netdev() itself fails, the net_device
+from alloc_etherdev_mq() in i40e_config_netdev() never reaches
+free_netdev() either.
+
+The recovery-mode branch of i40e_remove() does this teardown:
+
+    unregister_netdev(vsi->netdev);
+    free_netdev(vsi->netdev);
+    ...
+    i40e_vsi_clear(vsi);
+    pf->vsi[i] = NULL;
+    ...
+    kfree(pf->qp_pile);
+    kfree(pf->vsi);
+
+Should the error path call i40e_vsi_clear() (and free_netdev() where
+needed) before kfree(pf->vsi)?
+
+[Severity: Medium]
+Is pf->qp_pile leaked here as well?
+
+i40e_probe() calls i40e_sw_init(), which allocates it:
+
+i40e_sw_init()
+    pf->qp_pile = kzalloc(size, GFP_KERNEL);
+
+It then hands off to recovery mode:
+
+i40e_probe()
+    if (test_bit(__I40E_RECOVERY_MODE, pf->state))
+        return i40e_init_recovery_mode(pf, hw);
+
+Every failure in i40e_init_recovery_mode() reaches err_switch_setup,
+including the first one from i40e_init_interrupt_scheme(). That label
+calls i40e_free_pf() without kfree(pf->qp_pile). The normal probe unwind
+(err_init_lan_hmc) and i40e_remove() both free qp_pile alongside
+pf->vsi.
+
+This is the same kind of leak the commit message describes for pf->vsi.
+Could kfree(pf->qp_pile) be added here too?
+
+>  	i40e_free_pf(pf);
+
+[Severity: High]
+This isn't a bug introduced by this patch, but this unwind label looks
+like it can leave a registered netdev pointing at freed memory.
+
+In i40e_init_recovery_mode():
+
+    err = register_netdev(vsi->netdev);
+    if (err)
+        goto err_switch_setup;
+    vsi->netdev_registered = true;
+    i40e_dbg_pf_init(pf);
+
+    err = i40e_setup_misc_vector_for_recovery_mode(pf);
+    if (err)
+        goto err_switch_setup;
+
+i40e_setup_misc_vector_for_recovery_mode() can fail through
+i40e_setup_misc_vector() in MSI-X mode, or through request_irq() in
+MSI/legacy mode. In that case err_switch_setup does not call
+unregister_netdev() or i40e_dbg_pf_exit(). It then frees pf->vsi and
+the PF through i40e_free_pf()->devlink_free().
+
+After that, the netdev is still registered and np->vsi->back points at
+the freed pf. The debugfs "command" and "netdev_ops" files still hold pf
+as their private data.
+
+Can a later ndo or ethtool call on that interface, or a read of those
+debugfs files, then use the freed pf?
+
+The unwind is also missing the cancel_work_sync(&pf->service_task) that
+i40e_remove() does before it tears down the PF.
+
+This has been there since commit 4ff0ee1af016 ("i40e: Introduce
+recovery mode support").
+
 >  
->  	config_group_init_type_name(&sdev->group, name, &tbstream_dev_type);
->  
-> -	scoped_guard(mutex, &sg->lock)
-> +	scoped_guard(mutex, &sg->lock) {
->  		list_add_tail(&sdev->list, &sg->dev_list);
-> -
-> -	tbstream_dev_attach_stream(sdev, sg);
-> +		tbstream_dev_attach_stream(sdev, sg);
-> +	}
->  
->  	sdev->misc.name = kasprintf(GFP_KERNEL, "tbstream%d", index);
->  	sdev->misc.minor = MISC_DYNAMIC_MINOR;
-> @@ -1678,9 +1678,10 @@ tbstream_dev_make_group(struct config_group *group, const char *name)
->  
->  	ret = misc_register(&sdev->misc);
->  	if (ret) {
-> -		tbstream_dev_detach_stream(sdev);
-> -		scoped_guard(mutex, &sg->lock)
-> +		scoped_guard(mutex, &sg->lock) {
-> +			tbstream_dev_detach_stream(sdev);
->  			list_del(&sdev->list);
-> +		}
->  		/* Calls tbstream_dev_put() */
->  		config_group_put(&sdev->group);
->  		return ERR_PTR(ret);
-> 
-> base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
-> -- 
-> 2.43.0
+>  	return err;
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210151730.429354-1-liguangshuo%40mail.sdu.edu.cn
