@@ -1,100 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797277025;
-	b=d97YxydDZM5bSm4N8xQJQaNY8j+dY6Lg+OcKbcs2luI8VY7Wd1dAcsT6pw+MMoHDbV4h
-	 49VAQ7kc07JInlyc+xwbNWswlznTXhWroK956MtZnVRqBYOo4R/GOu1dhADN5/TSqbwF9
-	 cJLy399L9E3JIvSqoF/DucL9VKym2kdQAKgyCzU8bs7BazCXEH02T0UflZfzP2FsenZjm
-	 wvKxtBYJS9gKYggAmtXgys3C9CYtj9d/VJNxxG7ksdQpU8HZoajaOdUaor167OUhgfEwu
-	 C9r+N4c2o6N3lz873KHa7TacbA12G0sj4S0LA9kF467d2Yqr0Ewvltw796DK1VGKVGw==
+	t=1797277030;
+	b=S4c+WcRIVhuyuHyeih2K9cCqq9gbU4Cn3XmGrIpbYK4HLiqWtLo8fIHicYQmVTVU2c+r
+	 8qcfze1yt7jn5UwCQMsgnasLiB07lgglqQLbV6Apv/rbV0ZV0AISHe396z+09ZSPf8WPN
+	 hp5ATuDlLiZrRKh/xldT2qnCRSIQhKKbNAmPmE1/sGg2ItG8GrAErbkDgGXh363Q94bXp
+	 Yi66ptXC7k7ju/tPUjjGXHO3sO/FGgxQZjbYCRSD0jvL0SPCvUP57svA2sKlz4gY5MdGm
+	 xR1qhtc/YeNkodMI6hVfHmOJEFjEOct0fVKp6QTsIzf/xqqu1wo1o2LfgtA3hOaC4/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797277025;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=GGzSo+gLiA1kRR5WB9bRhCgg80SkJR5deMImbtugMf8=;
-	b=rjv5xU2WZ+fWychJeSEkeFq/ffysQephqr3amZA58IRs5ZvJ0uYrfI8r4BAQHxcOLqH4
-	 r+4eHjojwQMZrJe8/+Dma4AzII00x6K0cqUc6iFFKsZEVsY7TYDFWa47RjzWc4MIPpjaW
-	 4uM/SQ46VdMPHQFElYOwE9xr38nlw33n2FcZe5xpLIM1CfzDJLKSa23BHFxvK4MW32CH1
-	 0CiMjeXsHGi/JRPGQKQ/tnA0Lx02yz9i8pKZOSUlGyTvhFxgV65KJgMvCx77t1SJ72Qjl
-	 BXL5BUHYgH6IAWQ/hXueE2e73Sen5Egb1RWxCqSNTpSgufey2QCwrU5RaOljnM5tNtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797277030;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=7HliIbzv6VfnKer1e+8q4m3RV5J3Zwd4/TKKQZYWFhU=;
+	b=j8mMwdgJfdiETDG6WR2tx41j4KdcBsKUaucTgbufvYtzeWBHXg690B97RYHgtdFjtROG
+	 5/cARW6OQMPvHjxo6PwI9q1ogspJ5Bu8UyOxcobmj2hc1F1gsYVP1wOTOF9aeRps03umv
+	 o7x++wgBU8K+jku7u5rohob4LKJju9kkifxyYNVDVD6IrMZRdFiALqWlfz2fmpJ5t1y+A
+	 h3wLJM0vu2udIY9VtQ1b5ATdq0NuwDxibDr6s8p8LUM8t3QgBcVGqHXraZM0ruFibXnUw
+	 lcwbqy/F9UGgYCh0kJ2eNXIvj8PQ6wKSdDIenFt1hJc2oD74MFcL08RLclqVQIQalCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MrzBWwuS;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsVI7DDd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A953E606A33F;
-	Mon, 14 Dec 2026 19:37:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A953E606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CDC5606A33E;
+	Mon, 14 Dec 2026 19:37:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MrzBWwuS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797277024; x=1828813024;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=GGzSo+gLiA1kRR5WB9bRhCgg80SkJR5deMImbtugMf8=;
-  b=MrzBWwuSMcwwSCxHTZfNwIKfd3L2bkH4tTCwJSe4EC5uc099I48N2zoI
-   +/w6WLZi98nADHJWW6poifudpmt+PEvFRKaWtpn2kwZpSGlLNczEexasG
-   OzpT7fomz8tBrirqqHlnS3FcKL9oYCo73xc+XM3EU2tVbFrFhcyjR7ZK/
-   OIc7TqSHhPuvDReDa0CCh78lLcJB4bqaldQzknZ4S6u+7gQSHPFzdVG8y
-   Kn7UtX95tG092JLlORNj6+yqgG2lqVo9XEdGbVdQr7rfjLpSHQMdnDZPT
-   7zLlrYpArmBZzfB0VWwjnQ9li/+Y3TRZNEUWb2pUGp/IiQOutwGjxAlbu
-   g==;
-X-CSE-ConnectionGUID: bNQuJfRbTf6UFDDcLWTgVA==
-X-CSE-MsgGUID: Z8K390GtSbGwzrHNF9KECA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6212856"
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6212856"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:37:03 -0800
-X-CSE-ConnectionGUID: tdRWP0UES66Duozbk7uXaQ==
-X-CSE-MsgGUID: ELPCXF3QQY6Zy3a6mMiikQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="16681252"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:36:54 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: linux-pci@vger.kernel.org,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
-	Rob Herring <robh@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jani Nikula <jani.nikula@linux.intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	Tvrtko Ursulin <tursulin@ursulin.net>,
-	Matthew Brost <matthew.brost@intel.com>,
-	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	=?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
-	=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
-	amd-gfx@lists.freedesktop.org,
-	intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org,
-	Anthony Pighin <anthony.pighin@nokia.com>,
-	Jesse Barnes <jbarnes@virtuousgeek.org>,
-	Yinghai Lu <yinghai@kernel.org>,
-	Alex Chiang <achiang@hp.com>,
-	linux-kernel@vger.kernel.org
-Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH v3 16/16] PCI: Release only PCI resources when releasing a resource tree
-Date: Mon, 14 Dec 2026 21:32:59 +0200
-Message-ID: <20261214193310.1954-17-ilpo.jarvinen@linux.intel.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
-References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsVI7DDd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 591311F01565;
+	Mon, 14 Dec 2026 19:37:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797277030;
+	bh=7HliIbzv6VfnKer1e+8q4m3RV5J3Zwd4/TKKQZYWFhU=;
+	h=From:To:Cc:Subject:Date;
+	b=GsVI7DDdzzz7Zrcm+4prB9mHd+IjaR+RM+YUb3rG1ks3EvmYZSB3DgCz54Dz1QhSX
+	 Kbenx+2mtDWVF7uBtrF4lBm6SBo8sGDh7MriBnUrdUX5CTPIY3t5Seq3cTJSiFwM4a
+	 UpmWyYg+PT4FueEmR4clmQz1u0bDWV2xL7Ym552r9ghcx3l8P+SO0K/THWLEKAgqh3
+	 kqq+GltpBTK7idE4urh+16fK7Zi3viAKu1EIr3RdV0584QmmAffDC6qhPvpqfSNbg7
+	 um6Pn4xfUJV30Q+luhgIqZUuN/CBmpnDQGB4z2ypsErBQIk8U776jOw698m32lNA5b
+	 er2R2xQBHpzEA==
+Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 6AAB5198003A;
+	Mon, 14 Dec 2026 14:37:06 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-12.internal (MEProxy); Mon, 14 Dec 2026 14:37:07 -0500
+X-ME-Sender: <xms:YUUga8euqHbhZuRTuvQIs3E3vGAQ8-nfMmA-AbgByeuSo2JpE5WJpA>
+    <xme:YUUga66A99HirUOEIqLwae5NkEY4388g8LK8t9DMIb3i4Iy48G94DeWyBWkDyoTJD
+    FM7zQqBYGqW1FblfAUVLtXPb_RNl4mjMtQ1Ks3FgzcLg494Kcifgw3w>
+X-ME-Received: <xmr:YUUgaxYBVMLQuGSAL0hJ1K2fRea0n_XXbXlZ7Qv_HtaMKWyekzJp-OTncA>
+X-ME-Proxy-Cause: dmFkZTFEp7LDcNhxE10kRFv6Lssvxgdxu83aH/KDlKSvs91K2HjCGakwxgFkzoLyjr2s1Y
+    JGJJKN0aBWxCvCQYGt6C11JdCMqrYJG21bXFUZgg5+764MvOxK5PS3TJZ4k14+/RH48PZl
+    if3IZgOdmHK5ioM4u4NmsMb2pysXQ/+mIdf2h/OSewJQZGTQp+FROCJQdegxBd2owj4G/b
+    SzmtnPxQzatvzS34jdjwWI4x1aoztdHmoPl9qrtmZOd3UhOJ2zKUZVzLT/zeO46agnfkAp
+    rkYG1z25/tMHY5bMyLXrDeBotD5hLB+ihyadrVRvCqF+v9P6qEOv8ffM96i0UZf8fRbteG
+    iCjS+Ws4ICbrFejaO7yEPlHaSAHgHIxAOqz2rQcugI6aJsYzVBMLi5mPu6EJrEyRp3fA/t
+    6mJVjMb7S8fG5Fa1+HU2V/wp7LmRxmutvOusgP0BpTrLRDwIQiBSIWa2qgClN8+Scw3wWE
+    t9lq0f2efmCtYmmwiqXCldKl+Ty2lf4KPvn21tUWeOhq+dZpHRbiK50JBELGFF0bRPx2q4
+    VLbKNOkKdK93WEFxkkbaxdlzDjXSyi1/RqEcP7KBGgjiG9MdqxtpkjJdW0fKyT/eHTQzr+
+    3KgJqcAkUQw3w79TE1Y/491CWgiImZS9bYtlac71WwNOmXwg0V9vLuXu/Yig
+X-ME-Proxy: <xmx:YUUga8EtzOgc7n7cuNsMeIa61eRLNBISC2p0vuzYUs8phI2nerMPrg>
+    <xmx:YUUga8kubuMwGfg6Pzgja0ZHrxyeh0lZkeIjabg-dUCdf9evPCecoQ>
+    <xmx:YUUgaxDJvnPPRowT9WGLEl9EyuIGu3-qLKgrOJC-6ELS_o4VmlAKcA>
+    <xmx:YUUga-CDCgsUlb2Ael7JX0He32b4ZaZJn7mLfiPZwrHTnnoHyLCAUg>
+    <xmx:YUUga4Glk5Zmsici24eK2C4STgJRUVEYKk9OL39HC9aT55kC--9mxO0L>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 14 Dec 2026 14:37:05 -0500 (EST)
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: Josh Poimboeuf <jpoimboe@kernel.org>,
+	Song Liu <song@kernel.org>
+Cc: "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Joe Lawrence <joe.lawrence@redhat.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	live-patching@vger.kernel.org,
+	llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	kernel-team@meta.com
+Subject: [PATCH 0/2] objtool/klp: Fix .cold subfunctions of ThinLTO-promoted functions
+Date: Mon, 14 Dec 2026 11:36:58 -0800
+Message-ID: <20261214193703.143922-1-kas@kernel.org>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,340 +94,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pci_bridge_release_resources() and the BAR resize rollback release
-everything underneath a bridge window using release_child_resources().
-Releasing children does not differentiate between PCI resources and
-other resources, such as regions requested by a driver, so resources
-that are in use can be ripped out. Unlike with pci_release_resource(),
-IORESOURCE_UNSET is not set for the released resources, and the resource
-core logs them only as "release child resource %pR", which gives no hint
-of the PCI device they belong to.
+Clang does not mark cold subfunctions STT_FUNC, and objtool marks them
+only after demangling their names.  The cold subfunction of a
+ThinLTO-promoted function then keeps the ThinLTO hash in its demangled
+name, so any change to a translation unit makes klp diff report every
+such function in it as changed.  If one of them is notrace, klp diff
+rejects the patch.
 
-Add pci_release_resource_tree() that releases a PCI resource and,
-recursively, the resources of the devices on the subordinate bus that
-reside underneath it. The resources of the devices behind a transparent
-bridge may also reside directly in the window above the bridge. Walk the
-PCI hierarchy to find those resources and compare their number with the
-number of children in the resource tree. If anything else resides
-underneath, such as a region requested by a driver or the BARs of
-enabled VFs, fail without releasing anything. Also fail if any of the
-resources is IORESOURCE_PCI_FIXED, as it cannot follow the window should
-the window move. Hold resource_lock across the check and the release so
-that no resource can be requested in between.
+Patch 1 is the fix.  Patch 2 adds a test, which fails without it.
 
-Update each released resource with pci_resource_post_release(), which
-also logs the release with the PCI device and the resource name.
+Based on tip/objtool/core (b99a5337da3c).
 
-Move pci_res_setup_lock() to pci.h so that pci_release_resource_tree() can
-assert the lock.
+Kiryl Shutsemau (Meta) (2):
+  objtool/klp: Demangle Clang .cold subfunction names
+  objtool/klp: Add test for ThinLTO-promoted .cold subfunctions
 
-Use pci_release_resource_tree() in pci_bridge_release_resources() and in
-the BAR resize rollback. Return the failure from
-pci_bridge_release_resources() and pci_bus_release_bridge_resources(),
-and do not try to release the windows above a window that could not be
-released, as they cannot be released either. Because nothing remembers
-the earlier failures, the retries in pci_prepare_next_assign_round() may
-log the same pinned window once for each failed resource below it.
+ tools/objtool/elf.c                           | 30 ++++---
+ .../tests/generic/fixtures/thinlto_cold.c     | 54 ++++++++++++
+ .../tests/generic/test-thinlto-cold.sh        | 83 +++++++++++++++++++
+ 3 files changed, 154 insertions(+), 13 deletions(-)
+ create mode 100644 tools/objtool/tests/generic/fixtures/thinlto_cold.c
+ create mode 100755 tools/objtool/tests/generic/test-thinlto-cold.sh
 
-The BAR resize rollback has to release fixed resources too, so that the
-windows containing them can be restored. A fixed resource keeps its
-range when released and is claimed again at the same place. The saved
-resources were either released before the BAR resize or not assigned at
-all. A window may still fail to be released in the rollback because
-pdev_assign_fixed_resources() can request a fixed resource from behind a
-bridge directly in it. Skip restoring such a window.
 
-Fixes: 5009b46025ac ("PCI: add pci_bridge_release_resources and pci_bus_release_bridge_resources")
-Link: https://lore.kernel.org/linux-pci/20260727193714.598562-1-anthony.pighin@nokia.com/
-Reported-by: Anthony Pighin <anthony.pighin@nokia.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
----
- drivers/pci/pci.h       |   7 +++
- drivers/pci/setup-bus.c |  54 +++++++++++--------
- drivers/pci/setup-res.c | 113 ++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 152 insertions(+), 22 deletions(-)
-
-diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index 0ea55c069c11..bd832dcdbe68 100644
---- a/drivers/pci/pci.h
-+++ b/drivers/pci/pci.h
-@@ -376,6 +376,11 @@ bool pci_hp_spurious_link_change(struct pci_dev *pdev);
- extern struct rw_semaphore pci_bus_sem;
- extern struct mutex pci_slot_mutex;
- 
-+static inline struct mutex *pci_res_setup_lock(const struct pci_bus *bus)
-+{
-+	return &pci_find_host_bridge(bus)->res_setup_lock;
-+}
-+
- extern raw_spinlock_t pci_lock;
- 
- extern unsigned int pci_pm_d3hot_delay;
-@@ -607,6 +612,8 @@ struct resource *pbus_select_window(struct pci_bus *bus,
- 				    const struct resource *res);
- void pci_reassigndev_resource_alignment(struct pci_dev *dev);
- void pci_disable_bridge_window(struct pci_dev *dev);
-+int pci_release_resource_tree(struct pci_dev *dev, int resno,
-+			      bool release_fixed);
- struct pci_bus *pci_bus_get(struct pci_bus *bus);
- void pci_bus_put(struct pci_bus *bus);
- 
-diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-index c8f5c06d38b2..7a832d52b710 100644
---- a/drivers/pci/setup-bus.c
-+++ b/drivers/pci/setup-bus.c
-@@ -42,11 +42,6 @@
- unsigned int pci_flags;
- EXPORT_SYMBOL_GPL(pci_flags);
- 
--static struct mutex *pci_res_setup_lock(const struct pci_bus *bus)
--{
--	return &pci_find_host_bridge(bus)->res_setup_lock;
--}
--
- struct pci_dev_resource {
- 	struct list_head list;
- 	struct resource *res;
-@@ -1677,25 +1672,24 @@ static void __pci_bridge_assign_resources(struct pci_dev *bridge,
- 		pci_dev_res_free_list(add_list);
- }
- 
--static void pci_bridge_release_resources(struct pci_bus *bus,
--					 struct resource *b_win)
-+static int pci_bridge_release_resources(struct pci_bus *bus,
-+					struct resource *b_win)
- {
- 	struct pci_dev *dev = bus->self;
- 	int idx, ret;
- 
- 	if (!resource_assigned(b_win))
--		return;
-+		return 0;
- 
- 	idx = pci_resource_num(dev, b_win);
- 
--	/* If there are children, release them all */
--	release_child_resources(b_win);
--
--	ret = pci_release_resource(dev, idx);
-+	ret = pci_release_resource_tree(dev, idx, false);
- 	if (ret)
--		return;
-+		return ret;
- 
- 	pci_setup_one_bridge_window(dev, idx);
-+
-+	return 0;
- }
- 
- enum release_type {
-@@ -1707,12 +1701,13 @@ enum release_type {
-  * Try to release PCI bridge resources from leaf bridge, so we can allocate
-  * a larger window later.
-  */
--static void pci_bus_release_bridge_resources(struct pci_bus *bus,
--					     struct resource *b_win,
--					     enum release_type rel_type)
-+static int pci_bus_release_bridge_resources(struct pci_bus *bus,
-+					    struct resource *b_win,
-+					    enum release_type rel_type)
- {
- 	struct pci_dev *dev;
- 	bool is_leaf_bridge = true;
-+	int ret = 0;
- 
- 	list_for_each_entry(dev, &bus->devices, bus_list) {
- 		struct pci_bus *b = dev->subordinate;
-@@ -1733,18 +1728,25 @@ static void pci_bus_release_bridge_resources(struct pci_bus *bus,
- 			if (res->parent != b_win)
- 				continue;
- 
--			pci_bus_release_bridge_resources(b, res, rel_type);
-+			if (pci_bus_release_bridge_resources(b, res, rel_type))
-+				ret = -EBUSY;
- 		}
- 	}
- 
-+	/* A window above an unreleased window cannot be released either */
-+	if (ret)
-+		return ret;
-+
- 	if (pci_is_root_bus(bus))
--		return;
-+		return 0;
- 
- 	if (bus->self->hdr_type != PCI_HEADER_TYPE_BRIDGE)
--		return;
-+		return 0;
- 
- 	if ((rel_type == whole_subtree) || is_leaf_bridge)
--		pci_bridge_release_resources(bus, b_win);
-+		return pci_bridge_release_resources(bus, b_win);
-+
-+	return 0;
- }
- 
- static void pci_bus_dump_res(struct pci_bus *bus)
-@@ -2522,8 +2524,8 @@ static int __pci_do_resource_release_and_resize(struct pci_dev *pdev,
- 		if (!resource_assigned(res))
- 			continue;
- 
--		release_child_resources(res);
--		pci_release_resource(dev, i);
-+		/* Fixed resources too, so their windows can be restored */
-+		pci_release_resource_tree(dev, i, true);
- 	}
- 
- 	/* Restore parents before their children */
-@@ -2533,6 +2535,14 @@ static int __pci_do_resource_release_and_resize(struct pci_dev *pdev,
- 
- 		i = pci_resource_num(dev, res);
- 
-+		/*
-+		 * pdev_assign_fixed_resources() may have requested a fixed
-+		 * resource from further below directly in this window, so the
-+		 * window stays in place.
-+		 */
-+		if (resource_assigned(res))
-+			continue;
-+
- 		pci_dev_res_restore(dev_res);
- 
- 		if (pci_claim_resource(dev, i)) {
-diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
-index effddf7ca252..b9677a3cdbf9 100644
---- a/drivers/pci/setup-res.c
-+++ b/drivers/pci/setup-res.c
-@@ -18,6 +18,7 @@
- #include <linux/pci.h>
- #include <linux/errno.h>
- #include <linux/ioport.h>
-+#include <linux/lockdep.h>
- #include <linux/cache.h>
- #include <linux/slab.h>
- #include "pci.h"
-@@ -523,6 +524,118 @@ int pci_release_resource(struct pci_dev *dev, int resno)
- }
- EXPORT_SYMBOL(pci_release_resource);
- 
-+/*
-+ * Check whether @res of @dev can be released together with everything
-+ * underneath it. Directly underneath @res, only resources of the devices
-+ * on the subordinate bus of @dev, or behind transparent bridges on it, are
-+ * allowed, and the same applies to each of them in turn. Anything else,
-+ * such as a region requested by a driver or the BARs of enabled VFs, pins
-+ * @res in place. So does an IORESOURCE_PCI_FIXED resource anywhere in the
-+ * tree, unless @release_fixed is set.
-+ */
-+static bool pci_can_release_resource_tree(struct pci_dev *dev,
-+					  struct resource *res,
-+					  bool release_fixed)
-+{
-+	unsigned int children = 0, pci_children = 0;
-+	struct pci_bus *bus = dev->subordinate;
-+	struct pci_dev *child;
-+	int resno = pci_resource_num(dev, res);
-+	const char *res_name = pci_resource_name(dev, resno);
-+	struct resource *r;
-+
-+	lockdep_assert_held_write(&resource_lock);
-+
-+	if (!release_fixed && (res->flags & IORESOURCE_PCI_FIXED)) {
-+		pci_info(dev, "%s %pR: can't release; fixed resource\n",
-+			 res_name, res);
-+		return false;
-+	}
-+
-+	resource_tree_for_each(res, r, true)
-+		children++;
-+
-+	if (!children)
-+		return true;
-+
-+	if (bus) {
-+		pci_bus_for_each_window_resource(bus, res, child, r) {
-+			pci_children++;
-+			if (!pci_can_release_resource_tree(child, r,
-+							   release_fixed))
-+				return false;
-+		}
-+	}
-+
-+	if (children != pci_children) {
-+		pci_info(dev, "%s %pR: can't release; contains resources in use\n",
-+			 res_name, res);
-+		return false;
-+	}
-+
-+	return true;
-+}
-+
-+static void __pci_release_resource_tree(struct pci_dev *dev,
-+					struct resource *res)
-+{
-+	int resno = pci_resource_num(dev, res);
-+	struct pci_bus *bus = dev->subordinate;
-+	struct pci_dev *child;
-+	struct resource *r;
-+
-+	lockdep_assert_held_write(&resource_lock);
-+
-+	if (bus) {
-+		pci_bus_for_each_window_resource(bus, res, child, r)
-+			__pci_release_resource_tree(child, r);
-+	}
-+
-+	if (release_resource_locked(res)) {
-+		const char *res_name = pci_resource_name(dev, resno);
-+
-+		pci_dbg(dev, "%s %pR: can't release\n", res_name, res);
-+		return;
-+	}
-+
-+	pci_resource_post_release(dev, resno);
-+}
-+
-+/**
-+ * pci_release_resource_tree - Release a PCI resource and its PCI descendants
-+ * @dev: PCI device
-+ * @resno: Resource number
-+ * @release_fixed: Also release IORESOURCE_PCI_FIXED resources
-+ *
-+ * Release @resno of @dev and, recursively, the resources of the devices
-+ * on the subordinate bus underneath it, including those behind transparent
-+ * bridges. If anything else resides underneath, nothing is released.
-+ *
-+ * Context: The caller must hold the host bridge's res_setup_lock and
-+ * pci_bus_sem. Takes resource_lock for writing.
-+ *
-+ * Return: 0 on success, or -EBUSY if @resno could not be released.
-+ */
-+int pci_release_resource_tree(struct pci_dev *dev, int resno,
-+			      bool release_fixed)
-+{
-+	struct resource *res = pci_resource_n(dev, resno);
-+
-+	lockdep_assert_held(pci_res_setup_lock(dev->bus));
-+
-+	guard(write_lock)(&resource_lock);
-+
-+	if (!resource_assigned(res))
-+		return 0;
-+
-+	if (!pci_can_release_resource_tree(dev, res, release_fixed))
-+		return -EBUSY;
-+
-+	__pci_release_resource_tree(dev, res);
-+
-+	return 0;
-+}
-+
- int pci_enable_resources(struct pci_dev *dev, int mask)
- {
- 	u16 cmd, old_cmd;
+base-commit: b99a5337da3c847db216476d645b69acd714c3ba
 -- 
-2.47.3
+2.54.0
 
