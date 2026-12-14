@@ -1,105 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236452;
-	b=GvsxxAI0pLxuwo5b8o2wt8MEbV0WH+9EII2OCUbsZA0Sa81nSqp8at6ADt9CiXQpc3tY
-	 vsXSs+Ktk/5zA7DP50PBAYGnVE/YK79f3MAPB2TMzp6/7/ZVlhTiGKTNgxGbQOGFc94xc
-	 8qHimPd1z+psraXnrf0kQ7xdEBXmUm9SxfAU20C/vEVe3FPAdo0k8mom+wI1CQY/Kx4Z7
-	 ovgUn9MX6nKfhCeSEU5P5SnZbrtstxR4UB6y8Rz1TYx+H9OwEbCOcSHFvnArMWDRVgzeh
-	 3YxOQVoGV5CCgPF/ReknS628GadO3sfiwDk2kShUYPFC9NbFF7SWqQIZIt6ZhEiW7gQ==
+	t=1797236448;
+	b=Wn0rF4xqA3ENLcwkx78BhFHiyZ8r4DwiLUcqXzeVBBJUPi4XIELoRks6r7D7Uj0vIO6M
+	 HAeRd97yehSwZUAUY/PDcjzCM7tSpSYbXLTuCYHFMpNVNuaiTs3Mm+Z5LvcRkrNP7WGLI
+	 ZSm2rLqPmhgRN7t+T8arr1ZC52s6Ewvrqd/KdK/VFVpkks1QYV2Y/zeZxSDyLwSTv2TYZ
+	 ZPDaTqvhVx2EugvWqBb5j+ZpeQTd2pl6QiypHL88FW1Mhk1VVOSfLBWXWtDcaDj9Hkzv8
+	 7kJMcGwwaViivktzGZEXYVz+aPEjJrubCayGAs8TTT+mGwjY5dzK9nQfHpxw9sTDyYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236452;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236448;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=HMfZR76B8uYV0v35hX3S+LPlXQltoOPpJU0vaeToO1k=;
-	b=DrHMxwD8o9ILr2WdQcr9Kb8FO1xBY9m/TbrB2w6TMRICDUIgd3U8bJGFFu43w+HfmqRS
-	 /vxciwZn3+FpK6h82GgF/NuKTw+44DerGcqF4q6l8nEB3U9fD1buPNqVs0f3st6ADUwH0
-	 RBzOIw11XOPN01B6W01kXdXAQkZTvd7Kfi49ZG7aR5dtyU1PmP+TmaPBo7RsF5NAK91tU
-	 ljnXiK3B6bQN0vHsxvP7dbb38a1C+9xPk3gU+O/PLcDkzNEf8O3keNOngseCEilervaNJ
-	 ZDAfWstZCqTPW/b8wTJdGq8XZlJYAnrbwrusYtoksSQb2dZYx+F77q+vzNKtxkkwcSg==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=iTdvKhM6miXnQ6uu243nzJWON/lHKpMIYbZc3j34iGw=;
+	b=KYRzCqx1Qd6Se5ljynrv5zW15vFRV5cYVGBUmu1qkMt9eFtLSowzTlLvxNfEb2Q6VWi9
+	 tD/6JYKQymB+osqn6Ki9tgWn2FFvwQyJEvWgxHxX6TkgZZ3xSKFYBSETWF2epoJLD4U38
+	 vhnkCzG6pPyJ+edlGkqviO7KzOfetmy/Div/OLBLKwtNl6PoK7/4bNn1FcgKavHBiaF4V
+	 JUIxeZVx3Ap6eED9ViOG438NSJqKiZDGXzZ2LT2p4ib5BkzgHjOLJSChA6gKiPSQ/44TO
+	 2Xuwxd+0LamzkEO803wfWoTaT+M2z8EB5ewDBrW7IV6GkIDZzHWJSVthqJQdfvhbVGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Z9ULWIEC;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=kNsfNiUs;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C24D606A32D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:20:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C24D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 708FA606A331
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:20:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 708FA606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Z9ULWIEC
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-49412eb1474so1657948f8f.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:20:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=kNsfNiUs
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so2300123f8f.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:20:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797236451; x=1797841251; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=HMfZR76B8uYV0v35hX3S+LPlXQltoOPpJU0vaeToO1k=;
-        b=Z9ULWIECcDRnBP26EF448IUlJl2okJScjpqTbpdFMoGAC/3Qge9CJvU3PAE+bNFKQv
-         cMYF9KyPGjJGrBxh3Wi1KE6ybI3gpYgV7BLA0sAgfLU9rdHacPKvTsMTJdxxYfDoTY3g
-         YJ92Z2E7UYHqEYM0yCjRPXFvWLwPoYN4yg8Fo=
+        d=baylibre.com; s=google; t=1797236447; x=1797841247; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=iTdvKhM6miXnQ6uu243nzJWON/lHKpMIYbZc3j34iGw=;
+        b=kNsfNiUsMB8ZxeCF+hNaR0BaSHTWCmC0Ps7Gp/HEIlul+8J3SZkYQtOfcXak1HPPZN
+         FqDtmR2/+Pl7iTdwDabX0lnGXjI8WizYJWKyMhZfMmgtDB2YL9FcEm3/ONtke1po1prj
+         k4DBuwEjP5MtFHMERy33yyBPFzhkfKQ/awZQBulTl8c6NI4451ctFLkg1swsuANb0Mnt
+         Tm7eoMfzUNR4ZmRcPGw3jjJv3eXzogwNGq9kQohROnWcrGuaeBrQlCBo/QqNO17EyTMW
+         0ArDzr1bcALAZbPjWFprhpQUkkXZEujT69Z87cy3+w2yRFItFMKPEkS9/OVgILl5kxQQ
+         9tnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797236451; x=1797841251;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797236447; x=1797841247;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HMfZR76B8uYV0v35hX3S+LPlXQltoOPpJU0vaeToO1k=;
-        b=ITieGYWcmDxTDZIpLv4SLsPNjW4uzRsUdSolZjItlCty3h+0AjJB0eJEEAu8IIJ+TZ
-         S4vunDZ4A4xAF7tM7fBdWM5sdJD7PmBGJraeY1OBwelrvTpSXhNohIXWHgvv4HxF3fHr
-         wyFnp04DYFtu/HvfBFMTOvoy3tQzWKh/Oh44AmLrohOgoM8v+mPni0YMVH7PmLFU1ZgK
-         hRgde8dTIkkqzY/84q1EuzZtNvUolfI4UBHHLFFz1Py4mfMTQ8QH6UN2qQ7w+vSG6GUo
-         2ONBoPsN8ufFaQYkEn20fFuaL1nHbHdPuBtEthx/oBQ0+Sff23U71oA6GLD6eTqit9YB
-         4cdA==
-X-Forwarded-Encrypted: i=1; AL+hErHGOcNq5Tnv3cFIkwy++MDmvWOvWRmCwNCxbULlZCffLbwk5JkCV3b9V2tgq8SDL7OcntigFJATPskR7NI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFz+6jG6yfIcraircV9VuwkHwF05fJYD/d6cGlT6VPlh8/4xVvN
-	sit2w4o7yOBWxeo1Zy+M02Ipt1r3/bMpwJHFzOBvsdvkkCP5gdqvwD+zcUd9bTZkKDA=
-X-Gm-Gg: AZFdTZcJ83mOxA4fbknx4BGJKr7u7eMaptRn12RqXLKxz9BdBQpnuwFQzja/ttYPIw8
-	xnyMVdDOiUfsoj6RMKZEcp88Wnr+TjYMtyHqhBexm2iOAZsrvQ98LiJsNpyyuzUmy8PHGWTflr8
-	rNBPDSgp20PsHKNDNHf3nEXYZUQvo56t722DUzgKucGeH8HI14Pr1fkovrND8Yo3YiKCxqz5Ym/
-	/QlDz0igQ0D+6DW92quamllGgoswl6R1TOQcuyOBKxQmMVCXnd4Y9zHj6lO3pKwFuOrmghPhwfQ
-	H2+jKrSuF3kZRcV6aemJJkm0/NlSkRjhjaQ2rla5VD/DaaJWz0TohraNHEXRqRjk8TcIIi2x7wf
-	O5+x1qp8m0WDdDmZ6bbKcD0d/L5knIqVASf1RzBqsLaYD83qt+LWOXFw515X1asY/SW1uuhm2Xv
-	pT5k4hHiHihfSHR7hDG5A/mG7/Tp8F+EBuNIJdWUsvaX3Z5YDw9tLTm3rXoFKvlllhd+X0BEntN
-	vwyMUTwTMWSc/6O0ovYUW5/qjZs5TZyYZJoKEslCiMcDwyfm5dVho/9XoojgnaYYn+pbGewxLxs
-	HsHSypZf/vEbdAeThIprj9OO86fIshq9dZf03KQdLy3teorkLpk8/US4566wwNCgGZpfYW5n+IT
-	obDJ+D4D6dce1gAdTY4N799Rg+u+euQdB3Um2Xl8aIXbbDgz8nL66kecLulC1M73cYJqaOBVNYk
-	nTwbD95773mrias/cWlizQkMCnU20nKq4FR3exTfRqR7vvjLD+wCaYNPM=
-X-Received: by 2002:a05:6000:27dc:b0:4dc:aa9a:aedb with SMTP id ffacd0b85a97d-4e4e68ac920mr7070197f8f.52.1797236450619;
-        Mon, 14 Dec 2026 00:20:50 -0800 (PST)
-Received: from localhost ([169.150.197.53])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64a1528b3sm8835179f8f.4.2026.12.14.00.20.49
+        bh=iTdvKhM6miXnQ6uu243nzJWON/lHKpMIYbZc3j34iGw=;
+        b=j5wPMXad/QLTjXyHUnN04HBoBzEEDoYMLDAKy+cisLWDuwQxj3h/EdFsjBuHGIzKQK
+         OmL6BqZIo3Js6ngJUPsfSZ0jw0d11ENDucjJDlQQulTeMkCsntRKbDchOzqYUVjCgVGw
+         +qPN9oeXIpmX5tLSxrkBKcKTE7xhKrD1uVzukzO5AgqNFCsN46bNCwAZaOZQHF8Hm1XZ
+         aUCqS1Q/pIuX6II1v3IQoVFbhWuq0Bodndht9UtkBEcUW9tNRmnLSka4mqVpWynRpKYm
+         Tw1OfWka7LVVlRqhbtMtoRVH6ZLfNoi0hrIw7tJVl0ePEbjKiRV+ZUnU29M62gFNaN4a
+         VGAA==
+X-Forwarded-Encrypted: i=1; AL+hErFkQLjg0AP4gQA1p4Lwiy1aJtGYzQmOWSZ4OVxNa+bm+n6e8Ja6nc99/QQ7v9P/Yg4LTL2c/MmOcJ9knYE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFRliTnHiK6POFxsm6ZqDf1khvkIgSuKS2GemE5nA9xfQjCJLGr
+	zSqUuKbTNkJS+v9Cn81MU4lJIfU7ESJblHth3k6TCR2alNIiZbq/kIexRF4XEhnbm24=
+X-Gm-Gg: AZFdTZfytO8Ppf1iGVQo39UASbLce1bxGKjJeqiNuELk4J5dqdxd2EjD5cBbqZ1Ex7E
+	ImCXu2wBxtBkwhR54cFQ5FtOoJPcDBQcxttLCngIAZkrSJczXwfwECKX40t1LzSCwzL0fWw2AxX
+	s2tCF9icMy5fH0FXgvGHR30rppTIg+7MgayJV1XKDABo7CH/lrzOHhb1BXoQn8Gv+GNduj4iw/7
+	yrV4o7vtkQnLQ49POap/tq5nfPGayyVzF9ElQs7kFa50187JFqgGQkSW2l4pSuuVx/QX8g3c4W+
+	mHWsuoSxnxw4O0uChFndIFE7stEejUiOMC+gmr8zPYNVdYuEmG7aWl6TlQa2ZUHg9CFDENN8NYc
+	RDQQtAh2QRRPLIGTPdwSf0NifYCR/ekhFpStQ4VBMw/FFekUT3nvoJPq8mE7SaEAARd6np6pnAh
+	/LXRmbyKK6q/XfWpqPidyupteC51jUg7pcU/gyGAI4A7U2wkQ/7KaDInASS7IoRkSxbF1uD9IM0
+	mltzTKwVJInHAjlbn6qTgGFGmT0pD+dbfy0R3DLr4+YDUy9FruEh8yiHl+f7gVLoKkC5f+ENlX5
+	somzMWj95L8R2aeto5g1mwWrbEbbu5S8MZKkzOp+P9SpVA0IoZNs9+/tcZXuU6GOS3Yr++LJypd
+	y2CvNNR964IigFRV6DP7JpkGiDhZDsnq1hp3vh9c1qGMKIFTJAt/h+6uS54Q=
+X-Received: by 2002:a5d:5f06:0:b0:4af:cd40:6fcb with SMTP id ffacd0b85a97d-4e55b16f68fmr8661982f8f.57.1797236446801;
+        Mon, 14 Dec 2026 00:20:46 -0800 (PST)
+Received: from localhost (p200300f65f125a0831d83aaa8f12df2e.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:31d8:3aaa:8f12:df2e])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c209b4asm8561428f8f.16.2026.12.14.00.20.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:20:50 -0800 (PST)
-Date: Mon, 14 Dec 2026 08:20:47 +0000
-Message-ID: <f5ba3a23fceb81df08a3fad2db5ab987cfd96e48.1797236338.git.chris@chrisdown.name>
-In-Reply-To: <cover.1797236338.git.chris@chrisdown.name>
-References: <cover.1797236338.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH 3/3] sched/psi: Inline psi_group_change()
-To: Johannes Weiner <hannes@cmpxchg.org>,
-    Suren Baghdasaryan <surenb@google.com>,
-    Ingo Molnar <mingo@redhat.com>,
-    Juri Lelli <juri.lelli@redhat.com>,
-    Vincent Guittot <vincent.guittot@linaro.org>
-Cc: Peter Zijlstra <peterz@infradead.org>,
-    Dietmar Eggemann <dietmar.eggemann@arm.com>,
-    Steven Rostedt <rostedt@goodmis.org>,
-    Ben Segall <bsegall@google.com>,
-    Mel Gorman <mgorman@suse.de>,
-    Valentin Schneider <vschneid@redhat.com>,
-    K Prateek Nayak <kprateek.nayak@amd.com>,
-    linux-kernel@vger.kernel.org,
-    Usama Arif <usama.arif@linux.dev>,
-    Chengming Zhou <chengming.zhou@linux.dev>,
-    kernel-team@meta.com
+        Mon, 14 Dec 2026 00:20:46 -0800 (PST)
+Date: Mon, 14 Dec 2026 09:20:44 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Vasiliy Doylov <neko@altlinux.org>
+Cc: Frieder Hannenheim <git@fhannenheim.net>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Sakari Ailus <sakari.ailus@linux.intel.com>, Dave Stevenson <dave.stevenson@raspberrypi.com>, 
+	David Heidelberg <david@ixit.cz>, David Sultaniiazov <x1z53@altlinux.org>, 
+	linux-media@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	phone-devel@vger.kernel.org, ~postmarketos/upstreaming@lists.sr.ht, 
+	Vasiliy Doylov <nekocwd@mainlining.org>
+Subject: Re: [PATCH 2/2] media: i2c: Add driver for LC89821x VCM
+Message-ID: <ax-mKmMKs_F8lZta@monoceros>
+References: <20261212-lc89821x-v1-0-6cf5f1e1f5e0@altlinux.org>
+ <20261212-lc89821x-v1-2-6cf5f1e1f5e0@altlinux.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,68 +104,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="5we7yi4sjrzy2e2d"
 Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+In-Reply-To: <20261212-lc89821x-v1-2-6cf5f1e1f5e0@altlinux.org>
 
-psi_task_change() and psi_task_switch() call psi_group_change() for each
-level of the hierarchy affected by a task state change.
 
-Force psi_group_change() inline so GCC can specialise it for each
-caller. For example, when psi_task_switch() sets TSK_ONCPU for the
-incoming task, the clear and set masks are known at compile time and GCC
-can eliminate both loops over their bits.
+--5we7yi4sjrzy2e2d
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH 2/2] media: i2c: Add driver for LC89821x VCM
+MIME-Version: 1.0
 
-GCC keeps the helper out of line with a plain inline because it is
-relatively large and has five call sites. This is called pretty
-frequently, so small savings here add up a lot.
+On Sat, Dec 12, 2026 at 11:04:07PM +0300, Vasiliy Doylov wrote:
+> +#include <linux/i2c.h>
+> [...]
+> +#include <linux/mod_devicetable.h>
 
-This costs about 1.3k of text. From bloat-o-meter on
-kernel/sched/build_utility.o on x86_64 with GCC 16.2.1, without the
-string constants which only moved:
+Please don't include <linux/mod_devicetable.h>, <linux/i2c.h> already
+gives you the *_device_id you need, so just drop
+<linux/mod_devicetable.h>. (<linux/mod_devicetable.h> pulls in several
+unneeded definitions and so increases the amount of build depdendencies
+for your driver without benefit. As there is no good use of that header,
+I'm working on removing it.)
 
-    Function                                     old     new   delta
-    psi_task_switch                              730    1707    +977
-    psi_task_change                              256     760    +504
-    psi_cgroup_restart                           283     567    +284
-    test_states                                    -     201    +201
-    psi_task_switch.cold                           -     171    +171
-    psi_task_change.cold                           -      82     +82
-    psi_trigger_destroy                          585     601     +16
-    prepare_to_wait_event                        355     339     -16
-    collect_percpu_times                         980     948     -32
-    psi_group_change.cold                         88       -     -88
-    psi_group_change                             727       -    -727
-    Total: Before=164409, After=165766, chg +0.83%
+Best regards
+Uwe
 
-With clang 23.1.5 the same three functions grow by about 2.0k.
+--5we7yi4sjrzy2e2d
+Content-Type: application/pgp-signature; name="signature.asc"
 
-On my i9-14900HX with both tasks pinned to one CPU, each in a cgroup
-five levels deep, the median went from 1864 ns to 1815 ns for "perf
-bench sched pipe -l 500000 -G <cgroup>,<cgroup>".
+-----BEGIN PGP SIGNATURE-----
 
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
- kernel/sched/psi.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsfptkACgkQj4D7WH0S
+/k6INwf/dB0znEmSFc7IdIctQCafgGZZOtTndj5vZzigoIgRcMAiAq/ioakko8pj
+uKDE/LAIdlgeNP8gU8IL+iQhm9EtVBclAPUmMdi39sWZ8HhBgi0/q0q2ug2Z82P0
+Z/2sYUC4WfYP930mL4LdjcLEDyMQfJQZCsEJGdtyFLqSVdxtZ5/PVNUPF+uC2QTe
+XKdfVufYoeeheyaRmG4UyX6NpweYfK2tV0gh4SWFoyGIFnl4vr8vKXshRCCwPGo5
+qTZFcxzf0v8/fv3gynFz4fU0QlDHQohW4KhFSxwTrfsglNFV609VQkrNxmb+hSbH
+d0XXBuqXAZZ5BQo0SFH34csjuQQzNg==
+=rZdv
+-----END PGP SIGNATURE-----
 
-diff --git a/kernel/sched/psi.c b/kernel/sched/psi.c
-index 1201b947e130..1a2333cda8ff 100644
---- a/kernel/sched/psi.c
-+++ b/kernel/sched/psi.c
-@@ -788,9 +788,9 @@ static void record_times(struct psi_group_cpu *groupc, u64 now)
- #define for_each_group(iter, group) \
- 	for (typeof(group) iter = group; iter; iter = iter->parent)
- 
--static void psi_group_change(struct psi_group *group, int cpu,
--			     unsigned int clear, unsigned int set,
--			     u64 now, bool wake_clock)
-+static __always_inline void psi_group_change(struct psi_group *group, int cpu,
-+					     unsigned int clear, unsigned int set,
-+					     u64 now, bool wake_clock)
- {
- 	struct psi_group_cpu *groupc;
- 	unsigned int t, m;
--- 
-2.56.1
-
+--5we7yi4sjrzy2e2d--
