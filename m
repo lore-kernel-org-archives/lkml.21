@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239285;
-	b=l2R8TuvxNPd6FtxG8M/erUYGJ1UWWyzYKQxj1o4wDnvtSATL5ehvwJINg91Qku8KQCbv
-	 dzPVZzOgqtRDq+RmE1o79VS2WVy4+HouJsi8DN7B4D0wX+Ez5iiuMn/LrEB1hQZ/WMqqh
-	 33Ms5NxLa287iV6oJVvTMj1Pp7R44fzXQccR7ADesTPbfKFIQBuJqLsH9QurTVKrAKHBY
-	 nmTMjfu+P7iVwJAAr537rjyuPDij7RulJwmM7fzQRoj075zLjkqCS/OCC8Pl4Zm9aRCIa
-	 Nhr/ywPIALDnE3p10B2mje8kGmZh8X3k5l2vmkVYzeCEXNA/U5k6oVhJXGCwyM/6uoA==
+	b=kJtwtaAbVu+yb+effKnSDvflM/drvG9yiho46PQDx/Kzz9CG85iL199ZXjPPpCFnsxdV
+	 NV4/O3c6BSx9/x+cnTvBBwjhG6DasBUveI1Gk8Rf1bScnxfyK864xP4PaM9mUcgHqjycO
+	 nee5TYEQXE/ASRswE/m2320D7I0XP7M40PaO5M+uV9685ipApjzp392OP7PGtx5GylXJE
+	 EepV4JM51WvTuVC1qGjZm7hvNWj0T2IiVRjfCnUFkr4IlvcwhvfBccEaZyXm4sibZ8D/u
+	 CKmTVnrLcrM9pPtQrsJOezKHQ/9IsQTJ7TARqfGFviBPGpYuK8Wts1tBiGENImcuxyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hKpJkvM+3YW2CduA+Jt1AGQdLpi9SfLhUWnj7bB1DSo=;
-	b=I9pzYhlxmrLcCbGgorsOTHaTSlRUqT93yv+KLF1AcIUYagyCPohpfwHaOGCYZsO3aONP
-	 n760ByZfOga6fsje+4Cnwjy9eAcGsdAenkaFsiR3KAvyT9CyRWy7d89GLCVHAaVGHXHfM
-	 Ytr51LZSDNDammT70TQCUvgscn8c9VCZ4KDyle7bZA29QzJUo++dwNskMNR5jBjUP+loo
-	 rICA2xVIJnIW6QXZbO00KSPAxQvLGbjqp0buq3YsLR5SXPoWvHjgdBH+mlnDJoVt/CvQ3
-	 3kx3XfyGtNlbONxkeyk9jEnAlmDrJGYWIOmNj0tspj6j0YIgPo8CDHh35Sb/VO1Yeag==
+	bh=wpItuZTo53bSQStXlH8KxjrQsXo6mmEG7Hmdpuux6vU=;
+	b=JsQMVzuELP/0+N91IFgzIPxLTo81JzqrsXt49DX/jEtau6kg9jLhiYxACUFVQby9tx7J
+	 qk4hbNssTdILAqdfjlZjXyYdCDcEINOQlYSYJh+5J4UZH3Z9sy1dqObrtYuadSJlrunHY
+	 JQ2Mepi9sXbwfTbPGKfvO6vQIN68+Uwdn61KUgoej6XWm2z3GjnO5ov9RGo18JPOowxZO
+	 Tl9mAveeKgGHbwRRFvBqSaXJJF6ZQXo/WzRFOCH3T3LzrTbIbmGB66g9vTo9GafNrs4G1
+	 D863QWtStH2YFjTDS8dX7glN5bn/Fo+o6uBEyUADPQagVSz3bmv6J+wavqXtVdLVniw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=csdhcfj1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WP8exruO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA6C5607404B;
-	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BCA66074053;
+	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=csdhcfj1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 264101F01567;
-	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WP8exruO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4543B1F0180F;
+	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239284;
-	bh=hKpJkvM+3YW2CduA+Jt1AGQdLpi9SfLhUWnj7bB1DSo=;
+	bh=wpItuZTo53bSQStXlH8KxjrQsXo6mmEG7Hmdpuux6vU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=csdhcfj1snnbQg5lIb3nLsFNTBNbOUJ5KKlxe3PbpWHbEWLWWvFWRTfeHt3xMSPLH
-	 TyNl8om3YmWxGh7srd0qE9DA91F86hpfh2BwPga1nQxQy26qEL2ezd79owgpGT8g63
-	 4t/qfn+ycXD5GYrq8KLKqBabei4g4A1MrpO7NtQULHdEWHiCiwo657tdFu+lDvtws/
-	 uQ1GEyUXBZHk9kIWjsk8ZYQCFK/HHqAcX8MSHcLjxPxIbGqOVp+L1kqHXIYO+XYMEu
-	 RbhwumTLef3LHTPp5SG+9XoRSmGDZddd9NCdd5lyTzq6R9KD21CKuxxxps3sCg0Zsh
-	 M5UyNyHyXZTYw==
-Date: Mon, 14 Dec 2026 10:08:01 +0100
+	b=WP8exruOXlPRKPXiBV7MdBW5JUqqpqR9w5B/TOxm3jrFa0fNppkHTV86SVQcl8APW
+	 SKbXGfLJc2sGLjrNsVhUVP2AdDNz/oJx9JtMussLdQRf0tp4z+8YUlwn/36fk9OMSW
+	 bonE2zRqCvkcJ3U7SmsmvmfdE3tbXGT4nLQoplJE5V7tJgjkyAeQOSUdMPsvjjiEVP
+	 fPDH8Kf6EECYr8W8u/hBBdfXUc9tCR2wIxjCllXPF9YGmvxFDVLd3mlyl+/HCvpXKG
+	 H7qRnJX+JgScOa9jGck+IFbSlmM9FaGoOfU4TSR9rkK5nO9og3dlfl2aV657+myQlB
+	 JRZMFeSol7hQg==
+Date: Mon, 14 Dec 2026 10:08:02 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, 
-	Stanislav Yakovlev <stas.yakovlev@gmail.com>, linux-wireless@vger.kernel.org
-Subject: Re: [PATCH] wifi: ipw2200: fix divide error when reading cmd_log
-Message-ID: <20261214-xanthic-spaniel-of-realization-b77526@quoll>
-References: <20261212034222.2876911-1-yuanfuxie@stu.pku.edu.cn>
+Cc: David Lechner <dlechner@baylibre.com>, stable@vger.kernel.org, 
+	linux-iio@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>, 
+	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+	linux-kernel@vger.kernel.org, Andy Shevchenko <andy@kernel.org>
+Subject: Re: [PATCH] iio: humidity: hts221: set up the trigger before
+ requesting the IRQ
+Message-ID: <20261214-favorite-prehistoric-hedgehog-06e3ee@quoll>
+References: <20261211192324.2244696-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,74 +61,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212034222.2876911-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211192324.2244696-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 11:42:21 +0800, Yuanfu Xie wrote:
-> ipw_pci_probe() creates the ipw sysfs attribute group, which includes
-> the read-only cmd_log file, before ipw_up() allocates the command log:
-> sysfs_create_group() is at drivers/net/wireless/intel/ipw2x00/ipw2200.c
-> :11669 and the allocation in ipw_up() is at :11130.  ipw_priv comes
-> from alloc_libipw() and is zeroed, so from the moment cmd_log appears
-> until the assignment at :11136, priv->cmdlog_len is 0.
+On Sat, 12 Dec 2026 03:23:23 +0800, Yuanfu Xie wrote:
+> hts221_allocate_trigger() requests the threaded interrupt before it
+> allocates and registers the IIO trigger that the handler polls:
+> devm_request_threaded_irq() is called first and hw->trig is assigned by
+> devm_iio_trigger_alloc() only after that.  The interrupt is live as soon
+> as request_threaded_irq() returns, because __setup_irq() calls
+> irq_startup() for every action that does not pass IRQF_NO_AUTOEN, and
+> this driver passes irq_type | IRQF_ONESHOT.
 > 
-> cmd_log_show() only checks the pointer at :1330 and then uses
-> priv->cmdlog_len as a divisor at :1332 and :1334.  A read of the file
-> that lands after priv->cmdlog has been stored at :11130 but before
-> priv->cmdlog_len is stored at :11136 takes the modulo by zero: the idivl
-> raises #DE in kernel mode and the reading task is killed by the Oops
-> (the trace below came through sendfile and splice).  This needs the
-> cmdlog module parameter to be non-zero, so the window only exists when
-> the driver is loaded with cmdlog=N, and it is only the span of the two
-> adjacent stores, a few instructions of the probe.  The code is identical
-> in v7.4-rc6 and v7.3.8.
+> hts221_trigger_handler_thread() returns early only when the H_DA bit is
+> clear in the status register; otherwise it calls
+> iio_trigger_poll_nested(hw->trig).  hw comes from devm_iio_device_alloc()
+> and is zeroed, so a data-ready interrupt that arrives in the window before
+> the trigger is allocated runs the handler with hw->trig == NULL, and the
+> atomic_read() of trig->use_count in iio_trigger_poll_nested() dereferences
+> NULL + offsetof(struct iio_trigger, use_count).
 > 
-> Trace from the driver built from the unmodified v7.3 source on a v7.3
-> kernel with KASAN and lockdep, with a kprobe holding ipw_up() between
-> the two stores for 5 s:
+> Allocate and register the trigger before requesting the interrupt, so the
+> handler always finds it.  iio_trigger_get() now runs only after both the
+> registration and the interrupt request have succeeded, so the reference is
+> never taken for a trigger that failed to register.  The failure paths keep
+> working: both objects are devm-managed and released by devres if a later
+> step fails, and the interrupt is only requested once the trigger exists.
 > 
->  Oops: divide error: 0000 [#1] SMP KASAN NOPTI
->  RIP: 0010:cmd_log_show+0x88/0x2b0 [ipw2200]
->  Call Trace:
->   <TASK>
->   dev_attr_show+0x3b/0x90
->   sysfs_kf_seq_show+0x129/0x1b0
->   seq_read_iter+0x2a3/0x7d0
->   copy_splice_read+0x2e5/0x590
->   splice_direct_to_actor+0x198/0x470
->   do_splice_direct+0xe8/0x160
->   do_sendfile+0x5a2/0x670
->   __x64_sys_sendfile64+0x142/0x160
->   </TASK>
-> 
-> The two stores are also published without ordering, so on a weakly
-> ordered kernel a reader can observe the pointer before the length even
-> after both assignments have run.
-> 
-> Store cmdlog_len before publishing cmdlog, and publish the pointer with
-> smp_store_release() so that a reader which sees it also sees the length.
-> Read the pointer with smp_load_acquire() in cmd_log_show().  The
-> allocation result goes to a local variable first, so a failed
-> allocation still returns -ENOMEM and leaves both fields at their zero
-> values; the failure paths are unchanged.
-> 
-> Fixes: f6c5cb7c6f8a ("Added cmdlog in non-debug systems.")
+> Fixes: e4a70e3e7d84 ("iio: humidity: add support to hts221 rh/temp combo device")
+> Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/net/wireless/intel/ipw2x00/ipw2200.c | 12 +++++++-----
->  1 file changed, 7 insertions(+), 5 deletions(-)
+>  drivers/iio/humidity/hts221_buffer.c | 18 ++++++++++--------
+>  1 file changed, 10 insertions(+), 8 deletions(-)
 > 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
-> ipw2200 built from the unmodified v7.3 source and bound to the guest's
-> e1000 PCI device via driver_override, loaded with cmdlog=3000.  A test
-> module held ipw_up() at an instruction offset between the two stores for
-> 5 s; a read of /sys/bus/pci/devices/.../cmd_log in that window produced
-> "Oops: divide error" at cmd_log_show+0x88 (idivl on cmdlog_len == 0) in
-> 3/3 runs, with the reading task killed.  With this patch applied the same
-> run did 500+ reads across the held window with no Oops in 1/1 run.  The
-> modified driver builds with no warnings at default and with W=1;
-> checkpatch --strict is clean.  On master b3b75d4f18c4 the patch applies
-> and checkpatch is clean; the driver was not built for master.
+> Tested in a QEMU guest on a v7.3 kernel (c03c1a14507d) built with
+> CONFIG_KASAN and CONFIG_PROVE_LOCKING, with the hts221, hts221_i2c and
+> regmap-i2c modules built from the unmodified v7.3 sources.  A stub I2C
+> adapter and an irq_sim interrupt drive the unmodified driver: the stub
+> answers the chip ID, calibration and configuration reads and raises the
+> data-ready interrupt, while a kretprobe holds request_threaded_irq() for
+> 1500 ms after it returns so the interrupt is delivered inside the window.
+> Without this patch KASAN reported four times out of four runs:
+> 
+>  BUG: KASAN: null-ptr-deref in iio_trigger_poll_nested+0x29/0x1d0
+>  Read of size 4 at addr 00000000000004f8 by task irq/26-hts221/83
+>   iio_trigger_poll_nested+0x29/0x1d0
+>   hts221_trigger_handler_thread+0xe8/0x110 [hts221]
+> 
+> 0x4f8 is offsetof(struct iio_trigger, use_count).  With this patch
+> applied the same test produced no report in one run, with the interrupt
+> delivered inside the same window.  The file compiles without warnings
+> with W=1 and with the default flags, and checkpatch --strict reports
+> nothing.  The patch was applied to master b3b75d4f18c4 with git am; the
+> file is identical on master and in v7.3, and it was not run on master.
 > 
 > A reproducer is available privately on request.
 > 
