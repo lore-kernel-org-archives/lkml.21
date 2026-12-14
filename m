@@ -1,71 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=63.250.43.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797218157;
-	b=pPDhJHhnEcDRuEUDQ0YdlW/A0dB9DlGtw5QBpY4G9xihVc4Cj+VbK5gCFm+RjRvJGsgR
-	 ExtjdrEJ03xMkjgeSjadMzw+8dBNfSzz7gc+/qa6WPKbX1xOOF9vEeoEqSLdzJmfrPLZT
-	 K+DQbzLwgyMB5EpYzyLQrMCEwzOhXsjd3CZi6lbX3p7Eyt2wMF7Rl1VRlR2sW0J+EiP/j
-	 jIIkZ7doB/s7n1lWuT7ZCqdCD9PRXG7CLXwd4BA0k8M7MsTiBicJDjPom4uD5421Nz6SD
-	 TR10lKYeP4csWlEoUFyp4OjIHhjLmjADfC5aurJE0P7MngL20pYJXlhxQ9ZsqnylXkQ==
+	t=1797218165;
+	b=gP6kcgAw0NwBFnn0nLd1+WZnundFbsZlmiP/p2Vz+DQ/GRlGs03g5bHEo8SB6a8IUQKY
+	 +B5OFWoRk/iRVss3CHX/X49Zcy6aU4GU1Pfoj1Z+fOYrs14crcP1liVvtrfHWqZUBlb3X
+	 RuvPIqURafCeFryu3aS7wpl/UjO4C0PqcIwG/kwZGDVkEW8HIvOBUPfwR6TjL7ozEQgBO
+	 Jnh6e8r8E8Q/8KrBSClfKU5TAwdgNIj8CLGOpJAmc9G/Kw6AnmtC1EEC3ShQnQp+T/T2l
+	 93ysBCUqPz4SpRz7rF8bLYxzK6yDA69FnxRjsS0Tvc6vSIHjY6kSwhOakZ8c75QGnvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797218157;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=fnHW+lswWTOUUnn2GUZXRAjY0HzguDwk4lRmpqiOX10=;
-	b=m2/jZeiHiBjim1drsIjbNSRimtQ/yoMqw3uoYhAuG+gGMIIlMVDiW4hHk6dW3c+rc5f1
-	 uAfs7V3Ebpll2Q8qKpGOodfEO7AIJ8Eo1jkmPiCLkWjhGHKEUY2k8jRXjNDEy79UUivG2
-	 PGI06mO6AVuZ+IC9OGNriqGNk0PlfquvrY/FvIGxNti9cVPNgIgWz62dfAQqB7+my5pt8
-	 E+GOOCzNJstl/21OpkyVi4TTqAbDK+zXxgv0c7+OhnzbvE5D0XWrhgNfA0T1zWMSq7Ni0
-	 zuH+xY0/KWxv0GzQLfyoelPdYs6QOsvEQFmJfAn/ZgZUUpkSG+rx5Oqx2DA8Vh4Ww9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797218165;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Envelope-From;
+	bh=TM2AimfxH6xKzVmO72/ndaBDG503/uav0C6vUOtyjM4=;
+	b=Spd7i5532G0MfFLjrOvGgX1ihbg/29DzQEuycmUR/v07L7UjlpINL5jBVRehPRVWoFTN
+	 3OQZA/UmcXVWBMTQkM1KEm0Pt8KYhi2M/orhw6REfa73McTM9mkDYDBPzG8mh9YMyM54Q
+	 8Aq75ktHOK7xUyKkZn9zyBk90YoOE/b751AbkCSB1cTiTHJtD7JduJJA8bhy82XCXEBbM
+	 7aloFCqFnP5SvpD7LLRCp6oQyd7zdWUhvTHrPtbLZx2IYfTP1DJ1zd8F74kdkCYPpTQ+F
+	 1WMLb4N0BwTmRQXK25qC4lXRksBsB9Eg6H92nPgks/BHHtaOZeFkKFeb8qOZ0TwNCHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=FAsUBcrk;
-	arc=none smtp.remote-ip=35.89.44.37
-Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=eltavine.com;
+	spf=pass smtp.mailfrom=eltavine.com;
+	arc=none smtp.remote-ip=63.250.43.81
+Received: from out-2uec-a81.jellyfish.systems (out-2uec-a81.jellyfish.systems [63.250.43.81])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BB9A606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:15:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BB9A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=FAsUBcrk
-Received: from eig-obgw-6003b.ext.cloudfilter.net ([10.0.30.175])
-	by cmsmtp with ESMTPS
-	id ceb6xg6roVK9UcwXcxha3l; Mon, 14 Dec 2026 03:15:56 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id cwXcxhEDHXduOcwXcxLjWB; Mon, 14 Dec 2026 03:15:56 +0000
-X-Authority-Analysis: v=2.4 cv=Xe2JzJ55 c=1 sm=1 tr=0 ts=6b1f5f6c
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=Ez5zhwj1nUogmxwm9jkA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=fnHW+lswWTOUUnn2GUZXRAjY0HzguDwk4lRmpqiOX10=; b=FAsUBcrk6wcQ
-	C67nZ1Y9e81Gds3wp/cm8kooe2q78U6WUTx6iAdXgxeoUQpVihWj3a3f0jPbK7hJA6YgiPXflajvV
-	CB8/OXOLzK/w9CPxEQYtE8HIJpjug0eQOTGulo0r7B6JWfFB4mwE1b8jijd2Tos4muGVI2MFkLqPP
-	raY6u7cHHOIUzu3Qd7vqCzYyT29tQDe/QHQekLQOKJqAct7yR8wm4pnZWtv/Lccu8KcnlVaCwl8EX
-	fU663HfnvL9s4S6eEJxjCx5zIDdL/0yxZTFYglY3EuYoUQnM0iotLEhUwVwAfVKcr1r81FfoHoEm9
-	0HITyRgHFyD4JpNX1Yrz2A==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:40902)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xcwXb-000000003NK-3POT;
-	Mon, 14 Dec 2026 08:45:55 +0530
-Message-ID: <1fe5866b-4718-4ac5-9626-d853503fb99d@roeck-us.net>
-Date: Sun, 13 Dec 2026 19:15:54 -0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F088606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:16:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F088606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eltavine.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eltavine.com
+Received: from localhost.localdomain (unknown [64.118.140.61])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA512)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jnlgW4Xnbz2x98;
+	Mon, 14 Dec 2026 03:15:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eltavine.com;
+	s=spacemail; t=1797218155;
+	bh=TM2AimfxH6xKzVmO72/ndaBDG503/uav0C6vUOtyjM4=;
+	h=From:To:Cc:Subject:Date:From;
+	b=bqxNhDJg8iLqomJCcqI28wAUPWoLl49zM2qz+9FHDWbliRuRE13gVrpvk2LTi7Z58
+	 Nim4StFR8AzwNtughRyebaMXAOHPBUweyy8qS5+gp+OjH+HMZaIQVPZ92y0ExsK9TO
+	 C/d3peP4MDUDARgX5EzW/Qpj5UDPSQB94tE2wXj2zeYF0lBlRB6FfO3fxRjgdG4NDB
+	 jptH/9q91lNhK7a/eXk/NmOUme2wHf3D6TADNOlirujsN2ts/VbvOjV0FGlBSyLPyE
+	 mKQxfhD0vWUCCH0klfpK0+tigETvPpHI39vcOBZ09kFKn+iNZmttT3SuG+3O5fzG/1
+	 JzbSGb+V+3iWQ==
+From: eltavine <me@eltavine.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>
+Cc: Robin Murphy <robin.murphy@arm.com>,
+	iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] iommufd: Use wake_up_all() for destroy_wait in iommufd_put_object()
+Date: Mon, 14 Dec 2026 11:15:47 +0800
+Message-ID: <20261214031547.26538-1-me@eltavine.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,113 +68,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] hwmon: (surface_fan) Expose fan1_min when
- minimum-speed command is supported
-To: Emfox Zhou <emfox@debian.org>
-Cc: Maximilian Luz <luzmaximilian@gmail.com>, Ivor Wanders
- <ivor@iwanders.net>, linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org,
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
- sashiko-reviews@lists.linux.dev
-References: <20261213163100.1193405-1-emfox@debian.org>
- <sashiko-outbox-266975@kernel.org>
- <fc9999e4-59b4-488f-9990-c3f0a609c10d@roeck-us.net>
- <3970fc1b-8609-46f6-a9e1-8f3e9019f653@roeck-us.net>
- <cdad1b2aca0d534a7cccc23b0934e5aa@debian.org>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <cdad1b2aca0d534a7cccc23b0934e5aa@debian.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xcwXb-000000003NK-3POT
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:40902
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 2
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfGp1DqJ+V2oU9XTNmnrLS2OdxapMRjDTk19nIU/0dvja7p0mEgl3csBiXQLu+9IQY8aMvHcIKY0Hhv4IYfa7GXBxsmozZOI8VWn+aV7tdDv+L7gUTVmk
- 69yQDmZhAuJpFYxv7/IVOO5MNv2QYE2TkPreC/GJyIuX3y2IQGB8Zdc437H6c9VnMuHjK/7UXmFILxcrm9hES4diuas4dujJSe5x4s9zK7ITHFA6jGnlgCGN
+Content-Transfer-Encoding: 8bit
+X-Envelope-From: me@eltavine.com
 
-On 12/13/26 18:59, Emfox Zhou wrote:
-> On Sun, Dec 13, 2026 at 06:18:45PM -0800, Guenter Roeck wrote:
->> I didn't look into the code, but does that mean that min_rpm is
->> 0 until it is set by a write into a sysfs attribute ? That would be,
->> at the very least, undesirable. I guess it can't be helped if there
->> is no means to extract it from the EC. If it can't be extracted,
->> I don't think there is a reason to use has_fan_min. Instead, just
->> document that min_rpm can't be retrieved from the EC (or that it is
->> unknown how to do it), and that the limit can and should only be
->> updated if set from userspace. Checking for has_fan_min would be
->> unnecessary / pointless in this case because min_rpm != 0 would imply
->> has_fan_min.
-> 
-> After reading the code again, you are right: min_rpm is only updated
-> after a successful FAN 0x0b write, so it stays zero on devices that do
-> not support the command.  clear_floor and resume only need to check
-> min_rpm; I will drop the has_fan_min checks.  has_fan_min stays only in
-> is_visible().
-> 
-> I will send a v4 that only updates the documentation to say that the EC
-> cannot read the floor back, and that the cached value is the last value
-> successfully written through the attribute.
+When iommufd_object_remove() waits in iommufd_object_dec_wait() for a
+concurrent holder to call iommufd_put_object(), the waiter misses the
+wakeup and stalls until the 60-second wait_event_timeout() expires.
 
-Also please comment in the code itself.
+iommufd_object_dec_wait() sleeps via wait_event_timeout() on
+ictx->destroy_wait in TASK_UNINTERRUPTIBLE state, while
+iommufd_put_object() calls wake_up_interruptible_all(), which only wakes
+TASK_INTERRUPTIBLE tasks.
 
-Thanks,
-Guenter
+Use wake_up_all(&ictx->destroy_wait) in iommufd_put_object() so waiters
+in iommufd_object_dec_wait() are woken when wait_cnt reaches zero.
+
+Fixes: 6f9c4d8c468c ("iommufd: Do not UAF during iommufd_put_object()")
+Cc: stable@vger.kernel.org
+Signed-off-by: eltavine <me@eltavine.com>
+---
+ drivers/iommu/iommufd/iommufd_private.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/iommu/iommufd/iommufd_private.h b/drivers/iommu/iommufd/iommufd_private.h
+index 86549f1e40..df06734d47 100644
+--- a/drivers/iommu/iommufd/iommufd_private.h
++++ b/drivers/iommu/iommufd/iommufd_private.h
+@@ -204,7 +204,7 @@ static inline void iommufd_put_object(struct iommufd_ctx *ictx,
+ 	 */
+ 	refcount_dec(&obj->users);
+ 	if (refcount_dec_and_test(&obj->wait_cnt))
+-		wake_up_interruptible_all(&ictx->destroy_wait);
++		wake_up_all(&ictx->destroy_wait);
+ }
+ 
+ void iommufd_object_abort(struct iommufd_ctx *ictx, struct iommufd_object *obj);
+-- 
+2.43.0
 
