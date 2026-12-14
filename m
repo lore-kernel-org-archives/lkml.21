@@ -1,61 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262661;
-	b=NQDs315PwcKPhg8BeTFGkRku79y7MW5Wotazs6jAVmGLIdvmGXGngncfePRL2wLD1yZp
-	 PZNWWteE7Dr02VhGfM7DVFTCsRUE8VDZCkgjObRI6sBeNcSuDR+10LPKzBnEOSWtdIhyc
-	 LnBp7nHA2qGzwSqdLCUkRf7naW48nPrTf801514sl1/aKVIbwtzdrgfUQdZ8l4DNLzi5X
-	 rRFfCMDJuKPZC9pap6C8lBxxPa14C4kKWYyePz/jumyj1kC7jbkdhe2gz7J6J46PkPO2t
-	 Hu9DnUhWBInj+GSfaYzVcEDMdhHz+0YkEyv4bZdeHm/lKeIXbZSailq1Z99p+E2ZwaA==
+	t=1797262673;
+	b=iMNAFJNlhSi7FSbL3ZX9fMSDHuvr/0/qvrNCxz1uCs/UrEF1e7R3OCCm84SlmBVVFThO
+	 yCjHo1pp8GB9o9aogt693Pj6PteCKGKyLbJuT03ao4qGW2HwasjdinW5BiTOQ8Ewbp+3c
+	 buZ/jD5dV5cfvO4Da2Vrme+ED+kcFhAw5sYQsBBKSr17jpV5qkfuN1n8trfXKOI4SQ3va
+	 448Ld5Ih0TQWrxbGf9ha3jhuU6Nt5niCJMEa5Q21oJVlyxJ9ifuDpCzH+e6HayGuWt8ah
+	 cM6w/fX7bOwDXWDkP52RzM84Nnxj7UOV5WeoaLEX7aOr9TCluRHJfKcDwObZOVBk4RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262661;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=IM/hwWZSjYeZJSh7U9udB4KDe8aj8It8lz0tPPStjvQ=;
-	b=EzhnB3prraP2ernzHQC12h0eduZTEfexFVnnFZ55sR8d4pn5x+TUven1dBVYDRRyeHAm
-	 AX092US9/J7sq4G5lNLWfpDwkLlJoGDfeF0BGQGC5DCHoOyT+vsBJr+M8iucF5fx/sCyq
-	 k4vDv5ftZBZQC+VJvrlNkMAslM6wrFLbFxq0Xt6Yr49PfcWti76ml+pwIUlfvvdy6TAlc
-	 GPvKU1jWrHD8i8yFVjSNukwDdFAWcizxoVqRephqvbzM9ygUb1KhRYFBMobS2Dwyz5973
-	 6jVVBfCRB8JNl867G1Ym01GvPURPv1Z2FwvYvrXqih0m2gI4Wfi13mqYDNbfKVRL0fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262673;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=kPVxE5KvQhtVoxqaWTSP4DTSsZgFWd2jvWkhL6cDVyY=;
+	b=Qix3gXXARD9CI35Rqtk1XGmlTdBG39MMYEBKQFBzr/wpVuNYSHsEepW5dVBX7PyCwUj4
+	 L8yd0g45xFBnK0ILT4k3Ldl3UMig5bazt/ImgCid3BcFGjfiRQtZqDsFGmhj0llXGbDUw
+	 C/T7lyss427PebSlSon5G4VNsBWPZ/AHhPO/w3begEK4ObtuTCYH+tEBlNc4J4m5hEQBM
+	 9FnyvsbX3pCSySjhA0scx6a6ZW//QOITQlS8J390jn5omtE8RB9sLAcudL2pxuqKmVvgl
+	 KnH/yRGLW4Z8steX/hyQwKul59nEY4knEg1d9prJzMLzqryHGUlP8tHzFWF9/yFlYOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZoeRcMop;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V7RAX4OY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D15C606A32D;
-	Mon, 14 Dec 2026 15:37:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F41C2606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:37:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZoeRcMop
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC52A1F01564;
-	Mon, 14 Dec 2026 15:37:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V7RAX4OY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76F4E1F00936;
+	Mon, 14 Dec 2026 15:37:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797262660;
-	bh=IM/hwWZSjYeZJSh7U9udB4KDe8aj8It8lz0tPPStjvQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ZoeRcMopKOvPb5Pj6ucUf909Q5BrVrOlyq+gSz4UzKOhREqMr/2r3/Ipt27VRVfp7
-	 3yLp72COwKIgZS8seKnyeW7MX4SWSQaYNleseNImgeNrylsdouI+gAxFPr/V4R9hHT
-	 /WPSIeY98NCIRSg5MZBV0+hv7AZ+zX6FlYJ9GKSoIuIFSzgngiJJFbGXFXexZTPZ0L
-	 qAJd/Kq3gVI7m4stZ/tQoGj82nZsCa5gEUcdB89jHRalNBy8trPuny2uBFOyY8jTrb
-	 XhcFtMIjJVp4i13u0tJPMIPJXkE96dOucQ5y+UeAzXtJBw+stRck20g32wDC+Fboqv
-	 YVO6BQUHCFYHg==
-Subject:
- Re: [PATCH net] i40e: Fix potential VSI array leak during recovery setup
-From: netdev-bot+sashiko@kernel.org
-To: liguangshuo@mail.sdu.edu.cn
-Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, alice.michael@intel.com,
- piotr.marczak@intel.com, intel-wired-lan@lists.osuosl.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Mon, 14 Dec 2026 15:37:39 +0000
-Message-ID: <179726265948.3136.2281640349145339347@kernel.org>
-In-Reply-To: <20261210151730.429354-1-liguangshuo@mail.sdu.edu.cn>
-References: <20261210151730.429354-1-liguangshuo@mail.sdu.edu.cn>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797262672;
+	bh=kPVxE5KvQhtVoxqaWTSP4DTSsZgFWd2jvWkhL6cDVyY=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=V7RAX4OY7EZG7szVs6hWwZaKNO5U6LDPAAhvEoAIojjHIZH1wCQyMfxRQwTjheNlJ
+	 E65aBO5f7xKXmH3KbrPfIOm4GOn/w34E+V254jSx/6DXwz3d5KzCvtlH7CQUEvAY8x
+	 UruhVGDQExY7Wr41pW96CVo9tly4tixIdTxe11R2ZITN9EMDdJwb6A02WDjHr0RPeI
+	 YEcAjD0O6tkfef8hka3Z8JvUycQvA9K5WVzh/FhJBKctJj7XwQIaE5VEroUk4jU97k
+	 xIQe+h5r7Li5ablOpG+d1/tTE6JqMGI7PFCI/EbQiuB9/eW/HWPHmwU2Q5idjkY1U7
+	 9BICl9xAJXI+A==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id D882F780043;
+	Mon, 14 Dec 2026 10:37:51 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Mon, 14 Dec 2026 10:37:51 -0500
+X-ME-Sender: <xms:Tw0gaxI_zfHR1Wgk6ucR-kqRAekSKuwnaY12spzLNNQdJ6sTHLhdOQ>
+    <xme:Tw0ga3_aNPcDTdMPLouG2-mjDTdxyKVOBK-gNIsu3MFJNrrYWkbHb-bZp0igqsA11
+    5LCbM1lhqFGiGTtk-iIBGlWI1NsyTnc_ZzmMAdUw6FWFVetNnCPwR9Z>
+X-ME-Proxy-Cause: dmFkZTEI7gLQU130uVmHbD3rPbhfrpOJxUVNh5wlO1pAu5RA1hk3Qa7hnOEH+XFI3nLsI3
+    jHQ8Qtk9yGcBj8+O1P0Y6nbkGaOEqUAk3GwmrqRyoeAHol+3Jt1o3NwYYYmqmWHht18KI4
+    kIshI0xpBzXCbQOKYXL2Xkq5fneq0DVcv06oNyTsBpJBtGTbHCKQVNADP0UIl0v9IVX70O
+    K5GAUbD7tli8UvUADf3nCaHdti0IDI/zeBkOSmeYJACnhK+zfsr1K9RGJ/e4L2MwZIOM2Z
+    5D2EIkpfSuxbFf2E6qW5HUdka41xKqs8NfRQbMFPWAHn437AKF8biKIs3RQ6QXu4m0bpZb
+    wr3kMm45UcvjevRg9dpk+iKLCKuwxnW68K8XZYEZQjLYElOqyXfbvlindEx0tTeSxO+evo
+    XBCi4gQqmFjngRBrgRlnCiuc3NBtcpmSCoB2tKTcfvD9eNUhNYtiUp6zrlKZqzd9HYSmgs
+    JusoBaXvk+ElT1kxxlat7IsMFx4dJQ74XKyD5bpxM6j4KN0RFwURcqHiJZ0pFLwgSnS2ny
+    mWQIqirONP88shQL5jof0lYkDOKS3bhdRZnR7yonkgfo8IDmti1OHd0bKx5WqimLo1Qbiz
+    1Ndn5ET/OivyE1F4ENszFq01AjnqISStv77aruAY9c8XzyY9I8TWJKqXx8cA
+X-ME-Proxy: <xmx:Tw0gawb77rILJg3YCkYl-akPBQTfmCNSdP4gUhj4EaTSeqgK4BOH9A>
+    <xmx:Tw0ga737cZTStem2-AFQH2wOl6Vnb-JVlJTpAYibI2cMtwRZVlFMGg>
+    <xmx:Tw0ga7r59l1kVLl5vSBjArGXDZbK9w-CD758CMI9czijQrE3lNKP4A>
+    <xmx:Tw0gayNXyeHu3GaeZNP9ABMOTC-qC4X-iXkMrFOfMMYRDjn-S4-0Dg>
+    <xmx:Tw0ga8rE7Si--lwuwRlQhawjqmAv4jxbWKmk7814DUUr-Xo8KLyGqhQb>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id A66A0F6008B; Mon, 14 Dec 2026 10:37:51 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,149 +77,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-ThreadId: A2LqfJvyQVf3
+Date: Mon, 14 Dec 2026 10:37:31 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "Christoph Hellwig" <hch@lst.de>
+Cc: "Keith Busch" <kbusch@kernel.org>, "Sagi Grimberg" <sagi@grimberg.me>,
+ "Jens Axboe" <axboe@kernel.dk>, linux-nvme@lists.infradead.org,
+ "David Hildenbrand (Arm)" <david@kernel.org>, "Josef Bacik" <josef@bacik.io>,
+ "Hannes Reinecke" <hare@kernel.org>, linux-kernel@vger.kernel.org
+Message-Id: <7968d151-1981-4b2a-8fce-66b0f2260252@app.fastmail.com>
+In-Reply-To: <20261214150717.GA3494@lst.de>
+References: <20261214113736.31744-1-mason@kernel.org>
+ <20261214113736.31744-2-mason@kernel.org> <20261214150717.GA3494@lst.de>
+Subject: Re: [PATCH v2 1/3] nvme-tcp: copy data if splicing it fails
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On Mon, Dec 14, 2026, at 10:07 AM, Christoph Hellwig wrote:
+> So we're not getting the proper networking fix for this?
 
-Critical: 0 · High: 1 (1) · Medium: 1 · Low: 0
+Maybe I misunderstood, I thought you wanted this form first and the networking one as a fixup.  I'm happy to send only the networking bits.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The fix is incomplete: the recovery error path still leaks the
-  VSI.
-- [Medium] pf->qp_pile is also allocated separately from the PF, and the
-  recovery-mode error path leaks it in exactly the way the commit…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it is on the
-  same error label the patch edits.
-
---
-
-i40e: Fix potential VSI array leak during recovery setup
-
-This patch adds kfree(pf->vsi) to the err_switch_setup unwind in
-i40e_init_recovery_mode(). The VSI pointer array allocated during
-recovery-mode setup is now freed before i40e_free_pf() releases the PF.
-
-> diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/ethernet/intel/i40e/i40e_main.c
-> index 0cd0e5597c909..7de97d747fd1d 100644
-> --- a/drivers/net/ethernet/intel/i40e/i40e_main.c
-> +++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
-> @@ -15493,6 +15493,7 @@ static int i40e_init_recovery_mode(struct i40e_pf *pf, struct i40e_hw *hw)
->  	iounmap(hw->hw_addr);
->  	pci_release_mem_regions(pf->pdev);
->  	pci_disable_device(pf->pdev);
-> +	kfree(pf->vsi);
-
-[Severity: High]
-Does this still leak the VSI itself?
-
-When i40e_vsi_mem_alloc(pf, I40E_VSI_MAIN) succeeds, it stores a new
-struct i40e_vsi in pf->vsi[v_idx]. It also allocates
-vsi->af_xdp_zc_qps with bitmap_zalloc() and the tx_rings/q_vectors
-arrays via i40e_vsi_alloc_arrays(). i40e_config_netdev() then allocates
-the netdev and adds MAC filter entries.
-
-Later failures still jump to the same label:
-
-i40e_init_recovery_mode()
-    v_idx = i40e_vsi_mem_alloc(pf, I40E_VSI_MAIN);
-    ...
-    err = register_netdev(vsi->netdev);
-    if (err)
-        goto err_switch_setup;
-    ...
-    err = i40e_setup_misc_vector_for_recovery_mode(pf);
-    if (err)
-        goto err_switch_setup;
-
-On these paths the unwind now frees pf->vsi, which was the only
-remaining reference to pf->vsi[pf->lan_vsi]. i40e_vsi_clear() is never
-called on that VSI. If register_netdev() itself fails, the net_device
-from alloc_etherdev_mq() in i40e_config_netdev() never reaches
-free_netdev() either.
-
-The recovery-mode branch of i40e_remove() does this teardown:
-
-    unregister_netdev(vsi->netdev);
-    free_netdev(vsi->netdev);
-    ...
-    i40e_vsi_clear(vsi);
-    pf->vsi[i] = NULL;
-    ...
-    kfree(pf->qp_pile);
-    kfree(pf->vsi);
-
-Should the error path call i40e_vsi_clear() (and free_netdev() where
-needed) before kfree(pf->vsi)?
-
-[Severity: Medium]
-Is pf->qp_pile leaked here as well?
-
-i40e_probe() calls i40e_sw_init(), which allocates it:
-
-i40e_sw_init()
-    pf->qp_pile = kzalloc(size, GFP_KERNEL);
-
-It then hands off to recovery mode:
-
-i40e_probe()
-    if (test_bit(__I40E_RECOVERY_MODE, pf->state))
-        return i40e_init_recovery_mode(pf, hw);
-
-Every failure in i40e_init_recovery_mode() reaches err_switch_setup,
-including the first one from i40e_init_interrupt_scheme(). That label
-calls i40e_free_pf() without kfree(pf->qp_pile). The normal probe unwind
-(err_init_lan_hmc) and i40e_remove() both free qp_pile alongside
-pf->vsi.
-
-This is the same kind of leak the commit message describes for pf->vsi.
-Could kfree(pf->qp_pile) be added here too?
-
->  	i40e_free_pf(pf);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but this unwind label looks
-like it can leave a registered netdev pointing at freed memory.
-
-In i40e_init_recovery_mode():
-
-    err = register_netdev(vsi->netdev);
-    if (err)
-        goto err_switch_setup;
-    vsi->netdev_registered = true;
-    i40e_dbg_pf_init(pf);
-
-    err = i40e_setup_misc_vector_for_recovery_mode(pf);
-    if (err)
-        goto err_switch_setup;
-
-i40e_setup_misc_vector_for_recovery_mode() can fail through
-i40e_setup_misc_vector() in MSI-X mode, or through request_irq() in
-MSI/legacy mode. In that case err_switch_setup does not call
-unregister_netdev() or i40e_dbg_pf_exit(). It then frees pf->vsi and
-the PF through i40e_free_pf()->devlink_free().
-
-After that, the netdev is still registered and np->vsi->back points at
-the freed pf. The debugfs "command" and "netdev_ops" files still hold pf
-as their private data.
-
-Can a later ndo or ethtool call on that interface, or a read of those
-debugfs files, then use the freed pf?
-
-The unwind is also missing the cancel_work_sync(&pf->service_task) that
-i40e_remove() does before it tears down the PF.
-
-This has been there since commit 4ff0ee1af016 ("i40e: Introduce
-recovery mode support").
-
->  
->  	return err;
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210151730.429354-1-liguangshuo%40mail.sdu.edu.cn
+-chris
