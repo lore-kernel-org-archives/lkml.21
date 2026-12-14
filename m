@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239274;
-	b=RBm78NC8grMC3//LrfdiqDn0aYR0gVy7A+Iq5wtKCEHkRvvEq1aB7BmUVOQPtariWTvu
-	 PU+s4rzgLUl86+88LZCZQcbfJeSOsbYeU+97m5ttfoZVYZAPot6Y7mUt3b7QNeNOc3Ir8
-	 fZtEZDh71BMbb0bcR41DQrGT0iIFdPlfEN6ELFPW7MeuaCiu5bmBdwJPRcEyAQ+9J8t7E
-	 NxITj/vDZRTlP2eDwgmsLDuqpuSbM7++3KxeEMnYUD1eQsM1zScayQ7DAFACMron5Vd2k
-	 xSfYQBPiZPzIihuy39qivEm4k2JfXDSTNQkwZYo2kLLQpVd+HpjTl08r4Sm9PZ793BA==
+	b=ZjMEe+FxHrAcNM7N1zbu+1X7RKmvT6YHj7pFj8neSWCrE+OsueO94J353wuKkGPgVhe1
+	 2eMh0iW5ZKyyWa94eoWxBe8d4c+Lpsl4hK1OXnN7xexGc6L+rFH3UU9SvzdaznmDbLPhp
+	 r6vVVq3sFEoHP6d72Y1mszog6Sn+/uhS6XlUBzxkROKWSNCjhWkHj3yNKSj567KwjMsRV
+	 Jl7fLVD9HczgaIdXTkcq+CiCzeySgKOaCPua1PaaS1osy5ZP4cLfhVk1NTeFCv3JsYXA+
+	 BQSCzuQR3Q9K2SAy5VTM9bCbJ/Wqi78kthkrUCIQ/AnH8X5Y++mUNHxB2N9He/RGeSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239274;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=F+iqd0HH8fWFys+2LP5w7Wkx2b6EXDxmJ4lAED07Zd0=;
-	b=RUIgjbVBgCzC4OtktF7coVAGPhVfA6iU+TxwCTXleX8n6/lZUWwv+Ue4zBZjbGYWYmOS
-	 Ro31gGfImOeeewACPQYh7jGZTrcxpoAubWTNESLppSylZktIF7BbnuGYZZ7OZfAzDagut
-	 JWx3IeNyacuu2sKTqVVbySREF//YLL9EMCBmrNLtaUYOYvRCB+/ZE8pmwhoU9QKb95umu
-	 woVQDDYiGRuegy8xLTYWDvOBcETEx0TY4UTUWFAf/iRAVQjwrsYwoBnkpkLZO+WtZgVM2
-	 2NxxTdH73vMUifBHRfxF0XXcZPwsZSh8plSHQ6gvlHmsDP4rUWTzX1pQ8gGzc4PFFlA==
+	bh=eZkpXfkGq3GSpVTXJefQ4Edwsf43bISu6MxoKfGuJxA=;
+	b=Ierz/kIzsoH+vCPcuzmZoIIyZ2Z5+lttumlLu6Mqqj6R0UN1eaxtUAr/gcz7h0zxdS1F
+	 VTxKZBSkKUOYDiu0thOa7Jym8DtkE8X6e8LKZIFxwYtG+E1Bzg6d52jpQMn0BAC65op2z
+	 cX5cibuFMrz9dxbovOR9rKiL2d5z5PyaaVZ4DTo+EsD3YJDNIxds0AIcCmaBvTlJOFX9/
+	 +4znJbg9ygb4Pj1Q1Xh/+epWDu1cnuIn39gabziHVR+tiJuxn30gFLFKkMCpeK21Oh3X7
+	 XeuYZFp2tyCbi01Dyg1EGCIpF5xdDSa2STd43BjpgRxAcu0/LxMni0DmhacDdh15Y0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S+bK+NUp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2KoRsEV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FCA760A6F5B;
-	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S+bK+NUp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5B0E1F01D67;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0722B60A5BC6;
 	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2KoRsEV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0017C1F01576;
+	Mon, 14 Dec 2026 09:07:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239274;
-	bh=F+iqd0HH8fWFys+2LP5w7Wkx2b6EXDxmJ4lAED07Zd0=;
+	s=k20260515; t=1797239273;
+	bh=eZkpXfkGq3GSpVTXJefQ4Edwsf43bISu6MxoKfGuJxA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=S+bK+NUpWBcLJ9UNUcUCz/ekytr3hVc/UFGyTer1NHzsi99Rno+/0YpnNGgg2Bdjz
-	 SawNJcn9Fb8Kuy0Q61scoCxXti8100ZgbC2fevPWw92vanERCrgAK+b4JCe2UQxmfx
-	 629IXJTtGyDIMhGYThEYvfO8YsMEvkzQQdya43vwkDPtj57TvRlyX2VoGbi4xR1h7e
-	 elAVRq+oDLtbDd56SlW+A4jKr0pC018RC2e1zfP6ApOOTsAI0AmmU5YSXfAfpwlYB9
-	 Vi/35eqgvuw6f//bUTMyJxHJR9Xhw3tb7a2W8CJxDOLV4dZDf2leD4qctCMUEnDuUx
-	 ZFYoSIuvJ5UZw==
-Date: Mon, 14 Dec 2026 10:07:51 +0100
+	b=J2KoRsEVAw1EbyYhGYpscQ+mBsKEqZPXG1XnbyimQnW78TCvve5ysDtm+JLO/m5u1
+	 sS99AMT9tf1A0zGBIBko8aL0eboUO+Mll5mcsmN8LW5AciQERSMibgIA2Ktrm7siCR
+	 m4Ae0aXDXt940KM2uYSdsci2SoE4yEcaPviiwH9OsGsbI6+hpEByg+kgyC7I9ec0tC
+	 4wDGtgvR18W4E6fbqm8QbDbi3f6CWqhyNpzDykrarVweCoXprtVSWbdAaVvBgbsJNM
+	 kzWqwa9UYfi9rpLdrvpBWxp0pbQ+MbH2uXCBEaAPDhjUmk5E9Z1t4AfgLfjCQgCuGQ
+	 K5AkqHIrJayyg==
+Date: Mon, 14 Dec 2026 10:07:50 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-input@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Subject: Re: [PATCH] Input: max8997-haptic: cancel work before releasing
- resources
-Message-ID: <20261214-inescapable-rustling-aardvark-f73b65@quoll>
-References: <20261212093039.2754117-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Dan Callaghan <dan.callaghan@morsemicro.com>, stable@vger.kernel.org, 
+	linux-wireless@vger.kernel.org, Arien Judge <arien.judge@morsemicro.com>, 
+	Lachlan Hodges <lachlan.hodges@morsemicro.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] wifi: mm81x: init rate control before
+ ieee80211_register_hw()
+Message-ID: <20261214-resilient-anaconda-of-maturity-e0d642@quoll>
+References: <20261212150544.3853904-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,70 +60,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212093039.2754117-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212150544.3853904-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:30:39 +0800, Hao Jiang wrote:
-> max8997_haptic_remove() unregisters the input device, puts the regulator and
-> frees the chip without cancelling chip->work first.  chip->work is normally
-> cancelled by max8997_haptic_close(), which the input core calls when the last
-> user closes the device.  If the input device was inhibited before the platform
-> device is unbound, input_close_device() skips dev->close() entirely, so that
-> cancel_work_sync() never runs.  A work item queued earlier by the ff-memless
-> timer can still be running inside max8997_write_reg() when the chip and the
-> regulator reference are released; when it resumes, it calls
-> max8997_haptic_enable() and uses the freed regulator, which is a
-> use-after-free.
+On Sat, 12 Dec 2026 23:05:44 +0800, Yuanfu Xie wrote:
+> mm81x_mac_register() calls ieee80211_register_hw() and only then
+> mm81x_rc_init(), which initializes mors->mrc.stas, mors->mrc.lock, the
+> work and the timer. ieee80211_register_hw() registers the wiphy and
+> creates the default wlan%d interface; once it drops rtnl and the wiphy
+> mutex, a station can be added through nl80211 while mors->mrc is still
+> zeroed.
 > 
-> The report below was captured on 7.4-rc6 with a synthetic MAX8997 MFD device
-> model.  debugobjects reports that the work_struct was freed while active, and
-> the KASAN stack names max8997_haptic_play_effect_work as the user of the freed
-> regulator and max8997_haptic_remove() as the free path.
+> The station transition to ASSOC ends in mm81x_rc_sta_add(), which takes
+> the uninitialized spinlock and inserts a node into the uninitialized
+> list. lockdep reports a non-static key for the lock, and list_add()
+> aborts on the {NULL, NULL} list head: list_add corruption turns into a
+> BUG with CONFIG_BUG_ON_DATA_CORRUPTION, a WARN with DEBUG_LIST, and a
+> NULL pointer write without either.
 > 
-> Call cancel_work_sync(&chip->work) after input_unregister_device() and before
-> regulator_put() and kfree(chip).  input_unregister_device() removes the only
-> source of new work items: evdev_cleanup() flushes the force-feedback effects
-> through input_flush_device(), and input_ff_destroy() shuts the ff-memless
-> timer down synchronously, so the cancel only has to wait for work queued
-> before the unregistration.  The call cannot deadlock: the remove path does
-> not hold chip->mutex, and the work item never re-queues itself.  On the
-> normal close path the extra cancel is a no-op.
+> Call mm81x_rc_init() before ieee80211_register_hw(). The error path of
+> ieee80211_register_hw() calls mm81x_mac_unregister(), which calls
+> mm81x_rc_deinit(), so the moved initialization is undone there.
 > 
-> Fixes: 104594b01ce7 ("Input: add driver support for MAX8997-haptic")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> Fixes: b1906cea00b021acea22460225401d5b27bc7c36 ("wifi: mm81x: add mm81x Wi-Fi HaLow driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa, CONFIG_KASAN=y,
-> CONFIG_DEBUG_OBJECTS=y, CONFIG_DEBUG_SHIRQ=y) with a synthetic MAX8997 MFD
-> device model: without this change the use-after-free reproduces 3/3 times;
-> with it the same sequence produces no KASAN report and no debugobjects
-> warning (2/2 runs).  The same test makes a pre-existing teardown gap visible:
-> because dev->close() is skipped, max8997_haptic_disable() never runs and
-> regulator_put() warns with enable_count != 0 (drivers/regulator/core.c:2678).
-> That is a separate issue on the inhibited-unbind path, not something this
-> minimal change can address.  A reproducer is available privately on request.
 > 
-> [   15.981804] ODEBUG: free active (active state 0) object: 00000000ae7829de object type: work_struct hint: max8997_haptic_play_effect_work+0x0/0x360 [max8997_haptic]
-> [   16.960344] BUG: KASAN: slab-use-after-free in regulator_enable+0x82/0xf0
-> [   16.960365] Read of size 8 at addr ffff88800b883b90 by task kworker/1:1/42
-> [   16.960423] Workqueue: events max8997_haptic_play_effect_work [max8997_haptic]
-> ...
-> [   16.960601]  regulator_enable+0x82/0xf0
-> [   16.960691]  max8997_haptic_play_effect_work+0x2b5/0x360 [max8997_haptic]
-> [   16.960774]  process_one_work+0x5a2/0xcf0
-> ...
-> [   16.961049] Allocated by task 82:
-> [   16.961109]  create_regulator+0x82/0x250
-> [   16.961135]  max8997_haptic_probe+0x28e/0x4a0 [max8997_haptic]
-> ...
-> [   16.961332] Freed by task 107:
-> [   16.961396]  _regulator_put.part.0+0x46/0xa0
-> [   16.961409]  regulator_put+0x2c/0x40
-> [   16.961420]  max8997_haptic_remove+0x3f/0x80 [max8997_haptic]
-> [   16.961446]  unbind_store+0xac/0xb0
+> Tested on v7.3 (x86_64, KASAN and lockdep) with the v7.3 mm81x
+> sources built out of tree and a software bus stub around the exported
+> mm81x_core_alloc/init/register() entry points. The unmodified
+> mm81x_core.ko registers under a 40 s kretprobe window after
+> ieee80211_register_hw(), and a kernel thread calls the driver's
+> .sta_state inside the window. Unpatched, 3/3 runs report a lockdep
+> non-static key followed by kernel BUG at lib/list_debug.c:27
+> (list_add corruption) from mm81x_rc_sta_add(). With this patch applied,
+> the same in-window call reaches the driver and returns 0 with no
+> report. The changed object builds with no new warnings (default and
+> W=1) and checkpatch --strict is clean. On master the patch applies with
+> offsets; it was not built there.
 > 
->  drivers/input/misc/max8997_haptic.c |    1 +
->  1 file changed, 1 insertion(+)
+>  drivers/net/wireless/morsemicro/mm81x/mac.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
