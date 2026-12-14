@@ -1,102 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797276352;
-	b=XwLkiTUYbKnQv4sPvzUBYtl9YzkwxaT4aoQrYzYe646VnJojDyHymmrbUeiHC7iyFRRs
-	 kGZzkoCfd/NxzpY6OBAfQswbM53/nuDKJjmSL/Q8KxvREWtDn3YSq/NJBCbsXZZPWfXDU
-	 d6drtRgjw+ygYzVo7YQEAy3qAsgmKuDS8X2BSxSY0xjsNyuStg2YBzCdo0tkq7NF0ZOPA
-	 6EzHNH4EVo7brDW6n/VFpFLz0Oa/BcTsA2csLJptjJ40/I+vgcI10C84/tJuw+8xM2Lox
-	 PjyPhUsMhsmOClF2jcBB1agt8ewm7Vjf+/YaW0xFpPZ+y6Tgl+SKvf0n8791O0cRACQ==
+	t=1797276357;
+	b=eRx/78iMLXb+tlt6EkcoAUqtWcxPkkUpO5uVKt+AllvqsmEoeQt0hvmGssp6zIfrWDOu
+	 tQPm0NdJTKnPPwskX6Z1ckq0Ogqyflw7Es5jr3moehbTl+1fuyjljUr9q3QVtltYcoCLy
+	 TREe/9a/huH0PVJ2MTdT2t0eHdgWM6dyfPDm884MavfnPp51ZR7dQ1r36Uc2alBUbcVuq
+	 7L3uXvfeCr0+lstcVkVx58BxiI6GqIrRDKfMKl3VyzWjbwe/OjNGJxRQ2w1SDw4nd2nmq
+	 dU+ME/E33CnZfgpt/srGYIcTlPLNJWinHuTZw9kFAr6EDYVNOjGgYWkut203ARKC0cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276352;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7Mc4TwjKA3H/1Nxuk23KpGpTwIKgmtXQ7yU7LAP15Pg=;
-	b=j8stbRkvkr16u7Gj7UNjOevdbYYyPpYeAzukE5SmVXhXVFg1wtV0PBizGhcbiCPD+3us
-	 igauqJNQqw84ywVnpuYsV2FPLWyDc1mginwGTHsQX+US6eFUucaT/00LZqQIapZd3BgKW
-	 DgBYS3vklb3kPn3VJEtTPKgCWdltZp+TG6bNtY4l4KQv6O00hH/4nRY1yPHE8Ey3vdDdD
-	 OIrmB2zzTat8l84lot8xsRJmXWRATZXm4iY+aNXxQHhXFPaZPob1mTJyld+TwQ53J1pkU
-	 JeL3q2gudc10eRAHqe3k1GgieaN/mqi5YLcSCfWQHoLYWt0ejtmiuAO7tFFIkSNgeQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797276357;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=x6pdaMGyc+ovH0c9SEFaZPxz1lbZKM1NZe8BcwnfG/Y=;
+	b=DqOUHw0JURrXXyY+bVpksXmIGOQVuJSSMAGfp6/qVSex/Ka13Sc2sLkIehrSpCGtsiJp
+	 ktKZTtoJqzzfLCy4oc+G6yAZmIIfSMFKHkCO6v0NH7A/mFIfjTIosaTsI271GXTnJRXYQ
+	 ljCG5tMjBwenY+ICxD7QSs4U9BjLpOb53uOJ2hwZUniyUeyVxPuGzGHlT47CST/2cx5nk
+	 cE66VqH5ofueg2ys8jp4mQB/SNgHo3l1MUKeDaxqfWmFqfQ1cR/M3FjCzvdseidC46llS
+	 Y0mzDuHMW1nDNwk0v0brSkjJv9x76cc52yazr0+eJ/3mO3MEH7dpyKCmwM+v5VJddBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wMmawjup;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9zTo+mN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11318606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:25:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11318606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50CFE606A31D;
+	Mon, 14 Dec 2026 19:25:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wMmawjup
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-49d05d51553so27908985e9.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:25:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797276350; x=1797881150; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7Mc4TwjKA3H/1Nxuk23KpGpTwIKgmtXQ7yU7LAP15Pg=;
-        b=wMmawjupauu+4ys/3H1xB/8QgkSNkz9sAtBnD6rbbqdjCIENxwB2aWtKFF8Tlwucuz
-         oqtDqciU61xs7xSl/Jm1Wd5C9nsaHHGl6S58H+zOORLgZMI9qK3RwnT5g9btoDrK+2p3
-         a5eoyXZBWFqa+w3u/rNzSEnxcpE3HlyQBQnrgtoBbD9TGpfBIUO+giRzJ/lXhv3TESYH
-         ZSSRigVlUeCOPoel8OToQNJRRJ2s6gutT7lmfESnPddR8oiLeB/MMz6xQCtwZliLZe6I
-         4AVv7KZIJ0/nMwB3Shq9Fq5gdg19X9tvoewp/SklOGrW3H6JyBo/bbTVdtnYrdnyXt+s
-         OtZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797276350; x=1797881150;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7Mc4TwjKA3H/1Nxuk23KpGpTwIKgmtXQ7yU7LAP15Pg=;
-        b=0X9nioJHNK6lg641jo+I/uEkeOA/gQeqla1txB62hct8RVwf+5WY2fKh9gD8IzqbR1
-         pcF93fBoRWzUfiqlrpqidCJ/k+VP+sRp2rB0sUI7S0oqrlIXOLSueY4vZ+gFL6McvCTb
-         PBu9HJn8t9THZmRE9qylap8jvw1VlhQegVevW+ZLNd4zxDTCqKlgdl6NOkrGIS1cH50G
-         b/HJxjTu79EhkXm6vvHhsfb7ZreGLu59iKswy0ecTFnca88MKM9v8hkda/DSnAvQiFMu
-         j5TKUhGYqoQMhBhfL74aIVfLo7Wq99ba8FhZayj/qfg7H4m5pmFqz1ghs3bRyxbc0ccj
-         7TUA==
-X-Forwarded-Encrypted: i=1; AL+hErEmteG9OR71WW4SoaqOiu04O8QRFpj6Tf5V9zXbFC+osIsUWVuOY36y5tc8QQrQmvMCEFBIub0XnSJEQXg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+aO3h46lT7d1hitPZnD5t15z4esq5DflBKvpDh4RE3qYumJWPx
-	i0wv1OgYLDPBv5j6uUdOU8CLVBQa3k7MNMeZ1aJgKKRgCHV9O1wjTdnR
-X-Gm-Gg: AZFdTZe6uswh4oD4J7E8gNMyVM+H9FrwBbXQk8QzuzfxjVj3qFiLPL2kNV1BpiAtALW
-	EKB8ONd/tHizUgTvuc7k0eGv29WZENtM3gmacf6JORZe4oHiw4LB3AeuwgZ+eZ3XvMpTWssLQ2S
-	A2EWyvjyKdAhZzEsKzjqb1HAWXy5rZwZEQ0wk2rXfEjsUu/8H7/WWMmjk5CpkfN+jGhTUAh+UA0
-	lZIPksVSPJ6H6zeWeIyjp+qH4gWrZM+ElKuC/M5vL2U+jF1JJteteH/0y7+z9qYSpFukW8M9NMg
-	Ic07Qo0wuJ/2DwYoEP2qofT42KYOdCC2QrzPIYx6+JdpsE8K1S9Q69rOE6MxyGgaIHuZppAlHc1
-	WthEJ9R5YGHfRIUvTUbJkCfge49VL+ZeuRQaL7FlkzpzILM08y/XzVMl/aeKLl6SXoac07jsG4c
-	WTXaMiHltpyHfh7CHfBnta4Oen0lIwgjDKJbfSJgxt9SZVO/0tCH8H1aM7MDZdhZjTMsPJemw1l
-	AorUWB/Z61Gr/DT1EJO/6tM+svUOL9FxYCKl4O+ckopfHhuj4Bfv8TMq08atNGY8ogSQ3Th0FD9
-	cnXbMYWCkypqeBpOD4vdk0zwMHvCvudL073S4lBMcxw6+T82+ymZ90BgI7itpc0fPcMwFadSDmY
-	lLPdpTLtdoy+110ly6+aBrQJ284HZzkk0vuloiCg=
-X-Received: by 2002:a05:600c:4f83:b0:4bb:6c71:b269 with SMTP id 5b1f17b1804b1-4bc368d900amr122364925e9.28.1797276350183;
-        Mon, 14 Dec 2026 11:25:50 -0800 (PST)
-Received: from 0-0 (host-82-105-235-134.business.telecomitalia.it. [82.105.235.134])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9cab3sm12004095f8f.36.2026.12.14.11.25.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 11:25:49 -0800 (PST)
-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: rafael@kernel.org,
-	pavel@kernel.org,
-	lenb@kernel.org,
-	gregkh@linuxfoundation.org,
-	dakr@kernel.org,
-	johan@kernel.org,
-	linux-pm@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	nihal.gupta@oss.qualcomm.com
-Subject: Re: [PATCH v2 0/2] PM: clk: Release clocks across runtime suspend
-Date: Mon, 14 Dec 2026 20:23:50 +0100
-Message-ID: <20261214192356.3931825-1-gollusciolorenzo@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261110-clk-leak-v2-0-d044cf0c3f1d@oss.qualcomm.com>
-References: <20261110-clk-leak-v2-0-d044cf0c3f1d@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9zTo+mN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00FF11F00936;
+	Mon, 14 Dec 2026 19:25:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797276357;
+	bh=x6pdaMGyc+ovH0c9SEFaZPxz1lbZKM1NZe8BcwnfG/Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=g9zTo+mNqNCos1c/wXVqVbvh68Egp9gN1qvJPRNFsFKAeBh1BGbY7OuSf0fKHt0J5
+	 JIFNfNpnqWM4i9v3P3ncv+ZtM0fCCy4wEhHFu1b7kOz2FHz4modeM3+1mhhP4OBy5t
+	 Mg0EX7BVBf50YOviWQGC+5O7Ue0oykMflTq/pyJw/vbiBxvQpBuJmNol701hGX5Ikt
+	 9Sg9oHJeFAxkSYmPBUG087sRJ+S9r2HSdzJH/4C7PpdurqW8GQmUDfDAjwAMTPj5ll
+	 M4GmGeDI/pbN0kYGRJg61yTUsDZVl6PO3+2GkHgPhxezZ1zxkpffTPzCF3+6cyZbkZ
+	 r6NDgvNUCRdcw==
+Date: Mon, 14 Dec 2026 19:25:53 +0000
+From: Mark Brown <broonie@kernel.org>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@kernel.org>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>, linux-kernel@vger.kernel.org,
+	linux-next@vger.kernel.org
+Subject: Re: Missing signoff in the mediatek tree
+Message-ID: <cf7b3009-34dc-479a-b959-d80488810746@sirena.org.uk>
+References: <avw2yoxCfKfHK9Hv@sirena.org.uk>
+ <a7337b3d-2621-4c68-b165-904f7b88e4dd@kernel.org>
+ <4388067b-a139-4893-b5b6-e4604404d66e@sirena.org.uk>
+ <5cb58689-7317-4e8b-8b0f-66f10ef4ce7a@sirena.org.uk>
+ <a8c2b438-e07b-43e4-a215-8ba55e887f4f@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,22 +61,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="IndygPBdu8F1bs8j"
+Content-Disposition: inline
+In-Reply-To: <a8c2b438-e07b-43e4-a215-8ba55e887f4f@sirena.org.uk>
+X-Cookie: Keep away from fire or flame.
 
-Hi Loic,
 
-I tested both patches on a OnePlus Pad 3 (SM8750) with CAMSS using
-pm_clk.
+--IndygPBdu8F1bs8j
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-I toggled power/control between on and auto eight times. The prepare
-and enable counts for cpas_fast_ahb, cpas_ahb and gcc_axi_hf went
-to 1 on resume and back to 0 on suspend each time.
+On Mon, Dec 07, 2026 at 07:05:37PM +0000, Mark Brown wrote:
+> On Mon, Dec 07, 2026 at 06:49:42PM +0000, Mark Brown wrote:
+> > On Mon, Nov 23, 2026 at 06:21:18PM +0000, Mark Brown wrote:
+> > > On Tue, Nov 17, 2026 at 12:50:14PM +0100, AngeloGioacchino Del Regno =
+wrote:
+> > > > On 11/17/26 12:13, Mark Brown wrote:
+> > > > > Commits
+> > > > >=20
+> > > > >    af557feaed1f9 ("clk: mediatek: mt7981: fix "emmc_400m_sel" clo=
+ck mux sources")
+> > > > >    6fe7aa32b1063 ("clk: mediatek: pllfh: clear state data in mtk_=
+clk_cleanup_pllfhs")
+> > > > >    a3ef44f33667d ("clk: mediatek: Move fhctl_parse_dt call into m=
+tk_clk_register_pllfhs")
+> > > > >    2def5260f4be1 ("clk: mediatek: pllfh: Add ops for PLLs using s=
+et/clr regs")
+> > > > >    4587b6170ea5f ("clk: mediatek: pllfh: Add configurable clock o=
+ps to mtk_pllfh_data")
+> > > > >    7cbf375f78def ("clk: mediatek: pll: Add ops for PLLs using set=
+/clr regs")
+> > > > >    b7285135ac890 ("clk: mediatek: pll: Add PLL stabilization dela=
+y definition")
+> > > > >    efa27fb633420 ("clk: mediatek: pll: Factorise pll power on/off=
+ sequences")
+> > > > >    696eb5f8af066 ("clk: mediatek: pll: Add BAR reset register off=
+sets")
+> > > > >    e998b6e82a481 ("clk: mediatek: Harmonize mtk_pll_fenc related =
+symbol names")
+> > > > >    294637d60bc0d ("dt-bindings: clock: mediatek: Add MT8189 syste=
+m/base clocks and resets")
+> > > > >    dc3a6ae2eeab9 ("dt-bindings: clock: mediatek: regroup MT8195 d=
+t-bindings into MT8186")
+> > > > >    833dc5fe7832f ("dt-bindings: clock: mediatek: regroup MT8192 d=
+t-bindings into MT8186")
+> > > > >    09b156611b0a8 ("dt-bindings: clock: mediatek: regroup MT8188 d=
+t-bindings into MT8186")
+> > > > >    3b372542144aa ("dt-bindings: clock: mediatek: reorder MT8186 c=
+ompatibles")
+> > > > >    cb47a7976bb5e ("dt-bindings: clock: mediatek: Make '#clock-cel=
+ls' required for MT8195")
+> > > > >    1a2b86804febe ("dt-bindings: clock: mediatek: Make '#clock-cel=
+ls' required for MT8192")
+> > > > >    51928be3081a2 ("dt-bindings: clock: mediatek: Make '#clock-cel=
+ls' required for MT8186")
+> > > > >    24bf5189aadf3 ("clk: mediatek: Reserve missing MT8516 top cloc=
+k IDs")
+> > > > >    8779893558124 ("clk: mediatek: Reserve missing MT8196 MDP cloc=
+k IDs")
+> > > > >    afd8231b5a434 ("clk: mediatek: Reserve missing MT8173 topckgen=
+ IDs")
+> > > > >    3ccbdb37d10af ("clk: mediatek: Reserve missing MT8167 clock ID=
+")
+> > > > >    dbed26f4c4895 ("clk: mediatek: Fix MT6797 clock onecell IDs")
+> > > > >    8dcfe9e6b3cc7 ("clk: mediatek: Fix MT6779 clock onecell IDs")
+> > > > >    336f7db3af40c ("clk: mediatek: mt6795: fix the FHCTL DDS mask =
+width")
+> > > > >    351444cd006ef ("clk: mediatek: mt8173: fix the FHCTL DDS mask =
+width")
+> > > > >=20
+> > > > > are missing a Signed-off-by from their committers
+> > > >=20
+> > > > No idea how this happened, but it's fixed.
+> > >=20
+> > > Still seeing this today.
+> >=20
+> > And today.
+>=20
+> It also looks like there's a whole lot of commits in the mediatek tree
+> that are also in the clock tree with different hashes, eg:
 
-I also ran three s2idle cycles with RTC wakeups. I sampled those
-three clocks and bi_tcxo at CPU idle entry and exit during each cycle.
-All four were unprepared at every sample.
+Still there.
 
-Tested-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+--IndygPBdu8F1bs8j
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Thanks,
-Lorenzo
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsgQsAACgkQJNaLcl1U
+h9DZ1wf/Rd2tJXPMlOxuVtoB6lCcpcRcts+VKVFco3a4hWTHYUCdXVOP1OluUYk9
+k5S75vDYb3ayLWB4g5Yd0zCABcZpgiCEBg3e5JuYdiXev80Xpj+TIGX0eLNUKcc4
+cc7S04tTZbAX7VGaoPbHN5s4f/tXEltUUx3o6BkIL9U9q0EADV0HnEfxYFdBcHnD
+Tfuo6FCdBBKmmVUL7DXyT6Nv6b+KjMam/hVZrZv+v1S/8cs69a74uB6KmpOjrcgn
++cUSjMuMF9UWWkRvR4G3yqOQuhK90zCBczxv78b5H7TzAK7JS53TPtvp0+iFXV1M
+shr5qaRsaCXkWTI+mjoG6v8JSeiPLg==
+=hzq+
+-----END PGP SIGNATURE-----
+
+--IndygPBdu8F1bs8j--
