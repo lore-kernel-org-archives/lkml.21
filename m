@@ -1,102 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797271955;
-	b=1Vwnq5wf8z4egG1re61bpyQ14JZ7oLKrXZ6/N7kAR9RnpZAZIWCXLOmXlGQmVVAEgKK/
-	 PF7GvlxndyZfxvoGul6YfzZ66VBpn3yAyOsFMx6yPK9iSMJbAtphQFbhPjeg065ikv3dw
-	 EITyJealt/8JiOVNrxu97TpTxESC4BjTjL+xxq9npaT5kehRmecLfUhj6V4tSyXqYmh2v
-	 iJE6XRBWIsrSw7mhG0By7ViabzQc6gWleyu/pemNE6RNDKsM47MBlbGDlh94bhH+RPVhH
-	 z7diNDreAoTRokoft0VvsaWKEkn48yWk0Wsbe6/1o2NyXPwg7zzF6Ey5Kgu1umDLueA==
+	t=1797271957;
+	b=xViQ+7NFAcHtzgh4dKzgM0EM5a/3flTa2pRcN08fjuXkBMfoIPC0b9LbMQWZUJZNFNdF
+	 8xuTZkZOGISnSKRO6a/zfphwd++/vN9QHordQkfc064KhCVGLLZ4+Xr3lmY8owCw0LexN
+	 fGopUvQzzCg8O/EILr4zhx93E1OCn37fu25T60xVSTKixktdkIhKeLgQIU1+s2h01qH+n
+	 PuFodOB1VacFB+uZSv4A7HGZQ8anHHqim0V+JnS3Mn75785QZERRyYAn3s8ANxeFjyzIb
+	 87x9ynmFDPo459Aclcmoz2Z+xB8DZk7SuOLyqfjvgGQ/tuqszaOyzfLwiLD0VwOpUnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797271955;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=o+QfUmX2dMmUz/GfBR9Sg4KygPx6VGQuYuO1Gi0uld4=;
-	b=l9xwuys+OzVoSjYGRel5us6Y91+xbN5/mwGhAZmm4feyLiImyvXkLO1q/CUNDS3vPCNx
-	 8JuXMU3mncQNkuZpFGhBYhPruA6FtFw4FDIAQRCOXlVH8DUPnefL7xknf/n1IJA/911rE
-	 QnerQwG84f0UBPQ4PvpFbe3RB9FGfzO7uES1nhB1GgOnbfKky8rQ5cGcF3Lh9Yzznowt6
-	 waweZy1IB/8wk/OZxDYTRATjdRPsg5tIjky4kQh4Jr5K5VRucmJZtpOxi4fhc60sAqLI8
-	 iJGcDdA0HRiBYuqXMqvLMibXlT5R9M4UudstAIhnwBpw3ewFJYtonAJnHIVKYwahNRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271957;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=GAoCr99p1eJ9FyCgN37QaqQeCe9x201nPoIrIeJToPc=;
+	b=r+qDmBUqq+MQ0kOva64hK+vndPxlc50e2uX6KtN5G/ogRyO0BM+38bowdjmiPaVFXK38
+	 Atnj2mb2x2p+OIvW7vZHTRtSLg1OZLcbxem2iwe9lCqD+wZuZCZaf6Mebw+7jACdxAruf
+	 ugRi0Xej5/owJ8/0AuvAQdJDzLoTsImEDCNF1l0kTuVBw7wnLh2BlE9EeQ53Jh0Gs13Kh
+	 XIdoXm86Nx6CKX5OZ9mFbqyAtOywDGqOqvLgZ16yJE1IzS8QDX9ru5WrUobheJbqqAfln
+	 TPVtR8t/gpZ0ExnJkJOelmtQoAjVdTGoFIb/7EAoJZRX/hB18CkW60/iChAldFwlMqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=HansenPartnership.com;
-	spf=pass smtp.mailfrom=HansenPartnership.com;
-	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=qFfX8DKX;
-	arc=none smtp.remote-ip=198.37.111.173
-Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=h4q+RZ2M;
+	arc=none smtp.remote-ip=74.125.82.71
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 144D8606A32D;
-	Mon, 14 Dec 2026 18:12:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 144D8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AB14606A32E
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:12:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AB14606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=qFfX8DKX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=hansenpartnership.com; s=20151216; t=1797271953;
-	bh=EPeU9LIoFH4ksjVaRHLTVVOX6PAMEWoS415Cw4pa4EA=;
-	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
-	b=qFfX8DKXVdjeppfOHN8Msn2beJjyr3dLLq6y3EyDMKZQp4134cY7jRrAG9irDBqTk
-	 d9bLUMQxVorFw4pgUD0vjJJsQq0PyQNsyFuXJ7RPkiuMsZZFwYF64CIJDij5ySmtMK
-	 6KXSMqpuaT24gP9f2RrXcD2SFmACxdKHCa4L3psw=
-Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:d341::8309])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 3DC7B1C00A3;
-	Mon, 14 Dec 2026 13:12:33 -0500 (EST)
-Message-ID: <77858cf00a24057d0162c69af4a79308fb739ea8.camel@HansenPartnership.com>
-Subject: Re: [PATCH v2 24/32] KEYS: trusted: Verify embedded TPMKey policies
-From: James Bottomley <James.Bottomley@HansenPartnership.com>
-To: Jarkko Sakkinen <jarkko@kernel.org>, keyrings@vger.kernel.org
-Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, Alec
- Brown	 <alec.r.brown@oracle.com>, Ard Biesheuvel <ardb@kernel.org>, "Daniel
- P. Smith"	 <dpsmith@apertussolutions.com>, David Howells
- <dhowells@redhat.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric
- Snowberg <eric.snowberg@oracle.com>, James Morris	 <jmorris@namei.org>,
- Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet	 <corbet@lwn.net>, Jonathan
- McDowell <noodles@meta.com>, Justin Stitt	 <justinstitt@google.com>, Mimi
- Zohar <zohar@linux.ibm.com>, Paul Moore	 <paul@paul-moore.com>, Peter Huewe
- <peterhuewe@gmx.de>, Randy Dunlap	 <rdunlap@infradead.org>, Roberto Sassu
- <roberto.sassu@huawei.com>, Ross Philipson <ross.philipson@gmail.com>,
- "Serge E. Hallyn" <serge@hallyn.com>, Shuah Khan	
- <skhan@linuxfoundation.org>
-Date: Mon, 14 Dec 2026 13:12:32 -0500
-In-Reply-To: <20261214021420.1799762-25-jarkko@kernel.org>
-References: <20261214021420.1799762-1-jarkko@kernel.org>
-	 <20261214021420.1799762-25-jarkko@kernel.org>
-Autocrypt: addr=James.Bottomley@HansenPartnership.com;
- keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
- lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
- 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
- RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
- X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
- HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
- MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
- FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
- 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
- K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
- tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
- 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
- dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
- QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
- 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
- 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
- rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
- L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
- BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
- yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
- CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
- jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
- e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
- ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
- a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
- L2jzOsA5663bw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2 
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=h4q+RZ2M
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b5d5e0a8cdso1777610c88.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:12:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797271956; x=1797876756; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GAoCr99p1eJ9FyCgN37QaqQeCe9x201nPoIrIeJToPc=;
+        b=h4q+RZ2M+Af60jyFhiwE02PJOsloYrQnZPRcIB5WiDLRlALbCmzdMEyVMPS+rBNKXM
+         pc+RBuw4Gsm8WYu/dMbVLDJ7UQZ9Tkn7GbonHUXeDW4lb8gytt75u/iFRb7En4RPhQyu
+         DHermHFu04tGDctD8hY66n7IC3f1k7Tm1IdAFPAMJo6R9MDdUMA0oR4LBBNLIPpuAafe
+         B7VeQnCZIU68KJzl9vMYnLcCdOetoysrSB/u1dePV8sW+8cggj/vH6DisVLIxUqs/+xl
+         YEkbufVxAz4NuRR0DxUv2JYJGGMsWQXpGFKN9ffewuRIXXcpPObRbVTtz53DNqllGz6s
+         dnGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797271956; x=1797876756;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GAoCr99p1eJ9FyCgN37QaqQeCe9x201nPoIrIeJToPc=;
+        b=Zfmop6s48l2yAWckq8Lv7RuKTpTiSLtPvPThMsFUr5aa2v+UvdnNB50mHBRdh5K3cG
+         y/kU4FNo7dIaUKp8BPFE7u3hpkGzZbxrjRpVZPE3J1s1YssUOa4SiNBZ1suPMmqRqGa4
+         Nz2b/wUmCFRn/4tjTzS8zI5pg9Q5hkMxkDjE/7s1okNbatSDcwQkhxZMk7L290zw/88u
+         Y5d2DipbZBx2tYAXItVMof6Nk+R+J9Syevkr4YkzdEQAh6QhXxJ50TYtgEJJP98X8n0X
+         tkuM4QiSEi/s052TMgA/jhtWKghyaoro0vrR6SLMGn3jDeMtMDFGmp8c+3n4cipc972q
+         lXHQ==
+X-Forwarded-Encrypted: i=1; AL+hErHj7EHkTmtAaE+WqHOQG18GLP6onNQxhci1LF0tzraaEIoigRSnol58ioYC2Nb+Isuz5j1yC6GU805/HZ0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+dZ8DEhNhOHj371P6ephJlg3xM3jOr/kfqEkLRFGqnkh7SuNIy
+	TC02wArbdzTdFI8Ku+hO+fwIHkNWQ5itgxBw/Lzxoe3LCxh1lXsDhn4VT64HVRATaSluJbQ95yj
+	wv8u078+WJA==
+X-Received: from dlgw15-n1.prod.google.com ([2002:a05:701a:cc8f:10b0:1b6:27c4:9f76])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:699a:10b0:1b5:4b48:b9ee
+ with SMTP id a92af1059eb24-1b6252bc7afmr4902233c88.26.1797271955827; Mon, 14
+ Dec 2026 10:12:35 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:12:31 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,48 +75,145 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214181231.526268-1-irogers@google.com>
+Subject: [PATCH] leds: max77705: Fix wrong container_of() member on multicolor
+ LED paths
+From: Ian Rogers <irogers@google.com>
+To: Chanwoo Choi <cw00.choi@samsung.com>, Krzysztof Kozlowski <krzk@kernel.org>, Lee Jones <lee@kernel.org>, 
+	Pavel Machek <pavel@kernel.org>
+Cc: Griffin Kroah-Hartman <griffin@kroah.com>, Dzmitry Sankouski <dsankouski@gmail.org>, 
+	linux-kernel@vger.kernel.org, linux-leds@vger.kernel.org, 
+	Ian Rogers <irogers@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, 2026-12-14 at 04:14 +0200, Jarkko Sakkinen wrote:
-[...]
+In `struct max77705_led`, `cdev` and `mcdev` are separate fields rather
+than a union, with `mcdev` placed after `cdev`. Two multicolor LED code
+paths mix them up and compute out-of-bounds `struct max77705_led`
+pointers:
 
-> +	if (cmd->code =3D=3D TPM2_CC_POLICY_PASSWORD)
-> +		code =3D cpu_to_be32(TPM2_CC_POLICY_AUTH_VALUE);
-[...]
-> +	case TPM2_CC_POLICY_AUTH_VALUE:
-> +		if (cmd->len)
-> +			return -EINVAL;
-> +		policy->auth_mode =3D TPM2_POLICY_AUTH_VALUE;
-> +		break;
-> +	case TPM2_CC_POLICY_PASSWORD:
-> +		if (cmd->len)
-> +			return -EINVAL;
-> +		if (IS_ENABLED(CONFIG_TCG_TPM2_HMAC))
-> +			return -EOPNOTSUPP;
-> +		policy->auth_mode =3D TPM2_POLICY_AUTH_PASSWORD;
-> +		break;
+1. In max77705_add_led(), the RGB branch calls
+   `max77705_led_brightness_set_multi(&led->cdev, LED_OFF)` instead of
+   passing `cdev` (`&led->mcdev.led_cdev`). Inside
+   max77705_led_brightness_set_multi(), `container_of(mcdev, struct
+   max77705_led, mcdev)` subtracts `offsetof(struct max77705_led,
+   mcdev)` from `&led->cdev`, underflowing before the allocated slab
+   object and reading garbage for `mcdev->num_colors` and `led->regmap`.
 
-There's a confusion here which seems to permeate the patches.  I
-thought I covered it in section 4.3.1 of the key spec:
+2. max77705_rgb_blink() is assigned as the `.blink_set` callback for
+   both single (`led->cdev`) and multicolor (`led->mcdev.led_cdev`)
+   LEDs, yet unconditionally uses `container_of(cdev, struct
+   max77705_led, cdev)`. When invoked for a multicolor LED, `led` is
+   shifted forward by `offsetof(struct max77705_led, mcdev)` and
+   `led->regmap` reads past the end of `struct max77705_led`.
 
-https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html#section-4.=
-3.1
+Pass `cdev` to max77705_led_brightness_set_multi(), remove the unused
+shallow copy `led->cdev = *cdev`, and split the blink callback into
+max77705_led_blink_set_single() and max77705_led_blink_set_multi()
+matching max77705_led_brightness_set_{single,multi}().
 
-TPM2_CC_POLICY_PASSWORD isn't a legal value for a TPMKey ASN.1 policy.
-The value is always TPM_CC_POLICY_AUTH_VALUE because that's what the
-policy must hash.  When that does appear in the policy, it's an
-implementation choice what actual policy command code to use because
-that depends on whether the implementation is using HMAC or simple
-passwords.
+Fixes: aebb5fc9a0d8 ("leds: max77705: Add LEDs support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+Found by GCC 15.2 (-Warray-bounds=2) on an x86_64 allyesconfig build
+(which flagged the underflow in max77705_add_led(), and inspection of
+`struct max77705_led` uncovered the matching bug in
+max77705_rgb_blink()); Gemini helped audit the warning and draft the
+patch.
 
-In reality, since using policy costs way more than doing HMAC, usually
-a policy implementation is always using HMACs so there's no real
-choice.  This could be realised, with quite a bit of simplification, in
-the current code simply by making policy processing depend on
-CONFIG_TCG_HMAC, then you wouldn't need to thread the variable that
-sort of represents are we doing HMAC but seems to not quite reflect
-this in all cases leading to a couple of apparent bugs.
+Verified in QEMU (x86_64 + KASAN/UBSAN) via a temporary KUnit harness
+exercising max77705_add_led() on an RGB OF node and the multicolor
+blink_set callback with a RAM-backed regmap: before the patch, KASAN
+reported a slab-out-of-bounds Read of size 8 (384 bytes past the
+832-byte max77705_led object) followed by a null-ptr-deref in
+regmap_write(); after the patch, both paths succeed with zero
+KASAN/UBSAN errors.
 
-Regards,
+ drivers/leds/leds-max77705.c | 35 ++++++++++++++++++++++++++---------
+ 1 file changed, 26 insertions(+), 9 deletions(-)
 
-James
+diff --git a/drivers/leds/leds-max77705.c b/drivers/leds/leds-max77705.c
+index c5c0ce749277..a46a47dbf8e0 100644
+--- a/drivers/leds/leds-max77705.c
++++ b/drivers/leds/leds-max77705.c
+@@ -35,11 +35,10 @@ static const struct regmap_config max77705_leds_regmap_config = {
+ 	.max_register = MAX77705_LED_REG_END,
+ };
+ 
+-static int max77705_rgb_blink(struct led_classdev *cdev,
+-				unsigned long *delay_on,
+-				unsigned long *delay_off)
++static int max77705_led_blink_set(struct regmap *regmap,
++				  unsigned long *delay_on,
++				  unsigned long *delay_off)
+ {
+-	struct max77705_led *led = container_of(cdev, struct max77705_led, cdev);
+ 	int value, on_value, off_value;
+ 
+ 	if (*delay_on < MAX77705_RGB_DELAY_100_STEP)
+@@ -73,7 +72,26 @@ static int max77705_rgb_blink(struct led_classdev *cdev,
+ 		off_value = 15;
+ 
+ 	value = on_value | off_value;
+-	return regmap_write(led->regmap, MAX77705_RGBLED_REG_LEDBLNK, value);
++	return regmap_write(regmap, MAX77705_RGBLED_REG_LEDBLNK, value);
++}
++
++static int max77705_led_blink_set_single(struct led_classdev *cdev,
++					 unsigned long *delay_on,
++					 unsigned long *delay_off)
++{
++	struct max77705_led *led = container_of(cdev, struct max77705_led, cdev);
++
++	return max77705_led_blink_set(led->regmap, delay_on, delay_off);
++}
++
++static int max77705_led_blink_set_multi(struct led_classdev *cdev,
++					unsigned long *delay_on,
++					unsigned long *delay_off)
++{
++	struct led_classdev_mc *mcdev = lcdev_to_mccdev(cdev);
++	struct max77705_led *led = container_of(mcdev, struct max77705_led, mcdev);
++
++	return max77705_led_blink_set(led->regmap, delay_on, delay_off);
+ }
+ 
+ static int max77705_led_brightness_set(struct regmap *regmap, struct mc_subled *subled,
+@@ -188,7 +206,7 @@ static int max77705_add_led(struct device *dev, struct regmap *regmap, struct fw
+ 		cdev = &led->mcdev.led_cdev;
+ 		cdev->max_brightness = MAX77705_LED_MAX_BRIGHTNESS;
+ 		cdev->brightness_set_blocking = max77705_led_brightness_set_multi;
+-		cdev->blink_set = max77705_rgb_blink;
++		cdev->blink_set = max77705_led_blink_set_multi;
+ 
+ 		fwnode_for_each_child_node_scoped(np, child) {
+ 			ret = max77705_parse_subled(dev, child, &info[i]);
+@@ -201,13 +219,12 @@ static int max77705_add_led(struct device *dev, struct regmap *regmap, struct fw
+ 
+ 		led->mcdev.subled_info = info;
+ 		led->mcdev.num_colors = num_channels;
+-		led->cdev = *cdev;
+ 
+ 		ret = devm_led_classdev_multicolor_register_ext(dev, &led->mcdev, &init_data);
+ 		if (ret)
+ 			return ret;
+ 
+-		ret = max77705_led_brightness_set_multi(&led->cdev, LED_OFF);
++		ret = max77705_led_brightness_set_multi(cdev, LED_OFF);
+ 		if (ret)
+ 			return ret;
+ 	} else {
+@@ -219,7 +236,7 @@ static int max77705_add_led(struct device *dev, struct regmap *regmap, struct fw
+ 
+ 		led->subled_info = info;
+ 		led->cdev.brightness_set_blocking = max77705_led_brightness_set_single;
+-		led->cdev.blink_set = max77705_rgb_blink;
++		led->cdev.blink_set = max77705_led_blink_set_single;
+ 		led->cdev.max_brightness = MAX77705_LED_MAX_BRIGHTNESS;
+ 
+ 		ret = devm_led_classdev_register_ext(dev, &led->cdev, &init_data);
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
