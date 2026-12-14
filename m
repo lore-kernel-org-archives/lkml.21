@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797233220;
-	b=NZY5y63t7SI4OnmWX8KUIKIuQsijmFmQR36ULRdBlFotcMf6EwYyiJaSzdpwPM8aMlkV
-	 Kg3UrLamY2V4UXHgqg12sg+/CTgQP1KG/3TqkekTu8OjvMO2s+Zbail5hnUXJuDooerI0
-	 mAJ0Dy0XYZolzdkSEk3ACQxQ8vhxEsvJagoVRECuO8uQbUykGIa/G77hIWey0aPPU1E2y
-	 7Ns6SAaY+rk8hXbG/FEZWmKAnCkNYkOvjCNzQ3oRdWr7nf3O6eUDjqT0Kg/Q6D085CrJK
-	 0ZF/FgihxeHVTKp1hmqCfIorZUO3bj7vJZtVJAaylaoKgLxBOsn2kooNBJL2rvsnQBA==
+	t=1797233247;
+	b=1ENo5fYHlSteOYUYXClsQrUGNcUEGAV+Gwuw8tXz83Z7Qqw2AN2lUsn/OxDLJG2fQQLq
+	 58e4yle7155TOjnn667yCwFOywIGBerU1Kwk6HU31wVS0c/vgBmMVl8SynrjpdP9knnOW
+	 VlansMry6ouaAlYkmnKLx0pkBKw4dVlzhcvG7TOAoSx6LPWbI5atHb/OcFZ1cFnxrHwjk
+	 kUthWvy8X7RukrhFGttoZp4+wvdc4QkLOwZU5inUT8aXGE9/fTpIesmaifg2r09cIpvrJ
+	 MX0/Q1kkeiY+FtlRPgL2vqNm6ihdC3tsim1W0TLhZXCKcHCUwzDAEj6UnLAY9KEifMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797233220;
-	h=DMARC-Filter:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
-	 X-CM-SenderInfo;
-	bh=329qGvVhMIqffuhOkcseNLis9jFTdXyD+pJmi3klSJY=;
-	b=oz0e5hkGk56z+Tufermtdaf9ETZPaPa2vy5Bx7KpYp8+MRQtYUkVI1ZNtNMChlLZpSLZ
-	 KEbWe38DzYEW9HEyQDoDr9yXajtLoGl1b11wEpmgOy3nD0Q+CFhyONO45/VzXsUHXM7Ug
-	 +yIs1PEDqlJgitAtQOVTeCj3cX2iiLu0/1VOwnjS0M+plifBj7uQ0XYnbnUg1Zbe0xvZn
-	 olsBK86LqDN2RBGP9v+EZeKLZARUcR7/+Jk6KRdHzFd3LRjUHv1EoKc8yTtqPrFJ8JonG
-	 krNkN5t0NXdKhPwfrGWudnxL8uWI87Adkn1GffakNWA43KpnEwQaBqZZC15vVmHJW7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233247;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=6cOpvmRoakCEb5g5rUihXBJuVlCBC7SrWXrsTz+kZpA=;
+	b=lUYlqWU7B0jheHsy4L0S9EytvKL+RtwTsOtW0TmWOQV42oWd6WwsNVZW2/F3Ech4bMK6
+	 hiuPV85VyBhpHiD508JFv8sldv7DZHxnbGU2IYv7ahHsCaP+R6MA/aXGtYYG9GchJRGd7
+	 k7ClO7sCCRl/PDs0NUv8yYEvw8lXdeK0ZWFKJlGbJBbcgDVaqHFooyaxCWwZKp2EoGs4n
+	 69TUZEWilOYzYW/I4Wny93kAl72TXvBWKpIJBqyGxxTiIOD/JdUb7d7FXWnq3gUg7cVTI
+	 PBmHmoIbaHq4vu4SGt57rZ4llo+3/4gzZX43vg5x6bC6+3mH3R4KupdTB956SCQDuyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.25
-Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qpb+J2cI;
+	arc=none smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F7B2606A327;
-	Mon, 14 Dec 2026 07:26:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F7B2606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from edelgard.fodlan.icenowy.me (unknown [112.94.100.186])
-	by APP-05 (Coremail) with SMTP id zQCowAAXsrc2mh9rAIE+Aw--.2202S2;
-	Mon, 14 Dec 2026 15:26:47 +0800 (CST)
-Message-ID: <c9a3671910a3bbb0be593a718e17bee96fd21271.camel@iscas.ac.cn>
-Subject: Re: [PATCH 00/12] mailbox: th1520: add support for Zhihe A210
-From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-To: Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, Fu Wei	
- <wefu@redhat.com>, Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring	
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley	
- <conor+dt@kernel.org>, Michal Wilczynski <m.wilczynski@samsung.com>, Paul
- Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
- <aou@eecs.berkeley.edu>,  Alexandre Ghiti	 <alex@ghiti.fr>, Han Gao
- <gaohan@iscas.ac.cn>
-Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org
-Date: Mon, 14 Dec 2026 15:26:46 +0800
-In-Reply-To: <20261214-mailbox-th1520-add-a210-v1-0-248d1d2eb083@iscas.ac.cn>
-References: <20261214-mailbox-th1520-add-a210-v1-0-248d1d2eb083@iscas.ac.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2114B606A689
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:27:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2114B606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qpb+J2cI
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c559930c761so406375166b.2
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 23:27:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797233241; x=1797838041; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6cOpvmRoakCEb5g5rUihXBJuVlCBC7SrWXrsTz+kZpA=;
+        b=Qpb+J2cIFPMlv/24JGc2SXUT06d20TDMTGTyujjlB4Ab9bOfHNWXQZpqgsXCzf2eFx
+         LDMgGwKnTBIXymtb3o1ArXlPV/eXjmPNITbMw2AclAFZtc2Mv1I9A6d0P948CCtDXSpd
+         qGFVivDfedRNw6FDUJHLJDomYxrMUJ1pY6r9wVqvSZ8Xdp7br8tUlJF4e0br6E6HeC1v
+         HrDMUwkADzQ2AM093pX6k9NlfEfjCyuL/qG5nA92ZHqj8BQ5WReGz3IhyTHCF6hkFvi1
+         aQN+GfhYQ3VJ4k4hcsqc0SmcXhg/TvU0/qRaQdVPlvq660I0dbNMvO0uPjxFpymN2TvZ
+         fmHQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797233241; x=1797838041;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6cOpvmRoakCEb5g5rUihXBJuVlCBC7SrWXrsTz+kZpA=;
+        b=kxAAtDvgnOhpgJZZ9d0LTC6hCioQ3OCfxL0DXAX+fDJnvuMHtpYnxqk3/7OqoNeTtv
+         2SG6VhVdRcyw4jrj6Om+XdRNTw0+tqKbdHiOkNAS8JtO+bIei4d1rw+C3yfX6kBnDt4g
+         pRlrNhbiyrzjxB3Z5fOgV/pQO4EioQ2UFmjlmzywOCdGTnVKNlyqRtGM76AGC0fI+tWU
+         zh7NtT/7ZZPbgdELIXOs6MpNN/Dx0fqKObqE7P7gq1aq4Jqd9siyX593H/VbeirzfzaR
+         wLFMudkJTvEO4khlkaCaHkXAKrpEIp0cmcGQqrgBc1snw0yVy2UzroekTI0O2P22bBAp
+         F6Aw==
+X-Forwarded-Encrypted: i=1; AL+hErHA6ghCieqkOkgzYFB30rtKhmsNBlUyyxMLZ447NC1NCxuVYAGSJ7eLFXybBqVPP32zAfjjd1xUUaMV+bw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEY44q1N+Uf4ahF4/ft4fK94t61+juQ96Ujxh1duw0Mg5lg0K48
+	wZ8wOrB5EsgHdt0dlf/ftYiF3WBDV/mZHsGfuMQQGqiogxypLO42X2xm
+X-Gm-Gg: AZFdTZeYBW9wjNr9JrTLX88Qwvzkh0a9L6huz1+gGgzdcTdJ8ESjFqwzY/5zORa0Ft/
+	ptTIp9n9Q/Q0/zwfgAGpF4khqr8D9YkNGByH5jq4tCIMVftMZVeF1lrfffmEIwwQQHKE0xMO7CM
+	WhQ7ioh12tWPY7jYgORSAS4KdjTZU9KjX9CUt1jcyamXBTpnqRTFvEY2rL1vdpm/I5Te8JYHCfc
+	diPmLS4pQGlZtxFsUMCXzhZB3KYJwTD7HFx0IFrZeYGdAVmTotBGP+kwkV2Ovb209hzdmqBAANj
+	HYRg4/WWv/ivL0xeRxNy6PSoRnor9V9ATKXo5Nt/isLMX15EkProqxwvZYWUNwiuf3abYBIMBog
+	fxcyMyxIcBQ7r6SaIX5qIDIHuQHpzzR15tEn6sdXA6OFninBZCDHpunkaEVD2CtwVXidzi7RQ7K
+	h/okMF8PxSKtXsW8x0uZ3ksFVa7tQpNCASeg+3g0LfCEgzJyZohLG8/QOyJT1Si0rlux1K6mRht
+	A6KIziDz7raviC43iz9jbd503yHzUdwsbyqMpO365xTC3oxEBfGSLdNlzVJKMo+Q3StsC/xUjpb
+	u0kRC2fVdcSohUqbzRkeQ2M6JGo=
+X-Received: by 2002:a17:907:96ab:b0:c49:b393:f1ab with SMTP id a640c23a62f3a-c55f3869a74mr301052866b.30.1797233241238;
+        Sun, 13 Dec 2026 23:27:21 -0800 (PST)
+Received: from localhost ([2a02:8071:50c4:c600:bfe9:2afd:b7e0:2df])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5601807377sm142505466b.78.2026.12.13.23.27.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 23:27:20 -0800 (PST)
+From: Wadim Mueller <wafgo01@gmail.com>
+To: Jie Feng <hjf3108@gmail.com>
+Cc: linux-wireless@vger.kernel.org,
+	Arend van Spriel <arend.vanspriel@broadcom.com>,
+	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <zajec5@gmail.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	William Zhang <william.zhang@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	bcm-kernel-feedback-list@broadcom.com,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622 802.11ax MAC
+Date: Mon, 14 Dec 2026 08:27:16 +0100
+Message-ID: <20261214072718.2754386-1-wafgo01@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CABOQOSW5NmM6i3NanagqRQgHJAoNK7hQjVaU80V4BTT9n8f7yg@mail.gmail.com>
+References: <20261213113411.2139181-1-wafgo01@gmail.com> <CABOQOSW5NmM6i3NanagqRQgHJAoNK7hQjVaU80V4BTT9n8f7yg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,85 +115,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:zQCowAAXsrc2mh9rAIE+Aw--.2202S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7Kw18CFy7AF1xZr17CFykZrb_yoW8Kw15pa
-	9xKr4fJFZ5JFy3WFn2qr1jvr4kXr95X3s8Jw13Kw17A3s8tF15J34fKa1F9r97Gr1SqF17
-	A3ZY9rn5KwnIyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvE14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j
-	6r4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oV
-	Cq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0
-	I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r
-	4UM4x0Y48IcVAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIFxwACI402YVCY1x02628vn2kI
-	c2xKxwCY1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbV
-	WUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF
-	67kF1VAFwI0_GFv_WrylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42
-	IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF
-	0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWI
-	evJa73UjIFyTuYvjfUonmRUUUUU
-X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-=E5=9C=A8 2026-12-14=E4=B8=80=E7=9A=84 14:31 +0800=EF=BC=8CIcenowy Zheng=E5=
-=86=99=E9=81=93=EF=BC=9A
-> Zhihe A210 uses the same mailbox IP with T-Head TH1520, but with
-> a different mailbox number and different arrangement.
+Hi Jie,
 
-Clarify for some Sashiko comments:
+On Sun, Dec 13, 2026 at 12:38:17PM -0800, Jie Feng wrote:
+> I have something similar, but completely clean room, not sure if
+> disassembly is going to be a problem.
 
-A210 mailboxes also have 4 channels, the extra 2 channels can also be
-connected with each other and properly communicate.
+It is not a two-team clean room. I read the disassembly of wl.ko and
+compared with register dumps of the running vendor driver. I did not
+use vendor source code. If this is a problem for upstream, I want to
+know it early, so maintainers please say so.
 
-I will mention this in the next revision of this patchset.
+> Very big patch, recommend splitting it into:
+>
+> 1. pmb support
+> 2. bcma support
+> 3. small wifi driver.
+
+Agreed. v2 will be three series: bcm-pmb, bcma (with the brcm,bus-axi
+binding), and the driver as RFC with the DT nodes.
+
+> - I have set of patches in
+> https://github.com/openwrt/openwrt/pull/27323/changes/4d3fd7e6dee27e214276e145f0f855e48d082869
+
+I looked at them. We fix the same three things (revision >= 128, slave
+port at 0, window translation), only the code is different. Mine also
+resets the second master wrapper and pulses FGC for d11 rev 128-132,
+the 802.11 core needs both here. Two bcma series for the same fix make
+no sense. Do you plan to send yours to wireless-next soon? Then I can
+rebase on yours and send only the wrapper and FGC parts on top.
+Otherwise I send mine and Cc you. Which way do you prefer?
+
+For PMB I extend the existing bcm-pmb driver (PMC3 keyhole for the
+two WLAN domains). Your bcmbca-pmb in OpenWrt is a different driver,
+so I keep the mainline one unless the pmdomain people want something
+else.
+
+> Naming wise, it doesn't use brcmutil and the structure looks very
+> b43-like, recommend putting it out of brcm80211, and beside b43, maybe
+> change the name to b67 like b43?
+
+Fine with me, I have no strong opinion. I keep brcmax for v2 and
+rename/move it when Arend or Johannes say where it should go.
 
 Thanks,
-Icenowy
-
->=20
-> Add support for it to the mailbox-th1520 driver. Many things are
-> de-hardcoded from this driver in this process, and support for protocols
-> bypassing ACK interrupts is added for ARM SCMI support.
->=20
-> I have communicated with Han Gao, and we agreed that this patchset would
-> deprecate his driver at [1].
->=20
-> The first binding patch is previously sent at [2]. Its commit message is
-> changed to add a TH1520 user manual link.
->=20
-> [1] https://patch.msgid.link/20261121-a210-scmi-v4-3-4a795a0a9fc9@iscas.a=
-c.cn
-> [2] https://patch.msgid.link/20261204-th1520-mbox-binding-other-mboxes-v1=
--1-4781f2658f52@iscas.ac.cn
->=20
-> Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-> ---
-> Icenowy Zheng (12):
->       dt-bindings: mailbox: th1520: add compatibles for other mboxes
->       dt-bindings: mailbox: th1520: add a cell for channel flags
->       dt-bindings: mailbox: th1520: add definitions for channel ACK poll =
-flags
->       dt-bindings: mailbox: th1520: add compatibles for Zhihe A210 mailbo=
-xes
->       mailbox: th1520: remove the hardcoded 0x4000 offset
->       mailbox: th1520: de-hardcode the current mailbox ID
->       mailbox: th1520: acquiring remote ACK polling info from flags
->       mailbox: th1520: add support for client-side ACK
->       mailbox: th1520: properly handle sending NULL message
->       mailbox: th1520: drop th1520_mbox_icu_cpu_id enum
->       mailbox: th1520: add support for Zhihe A210 AP mailbox
->       riscv: dts: thead: th1520: adapt new mailbox binding
->=20
->  .../bindings/mailbox/thead,th1520-mbox.yaml        |  19 ++-
->  arch/riscv/boot/dts/thead/th1520.dtsi              |   5 +-
->  drivers/mailbox/mailbox-th1520.c                   | 170 +++++++++++++--=
-------
->  include/dt-bindings/mailbox/thead,th1520-mbox.h    |  17 +++
->  4 files changed, 144 insertions(+), 67 deletions(-)
-> ---
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-> change-id: 20261214-mailbox-th1520-add-a210-3982f4952b5b
->=20
-> Best regards,
-> -- =20
-> Icenowy Zheng <zhengxingda@iscas.ac.cn>
-
+Wadim
