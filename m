@@ -1,76 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797256179;
-	b=hIAGoFuOhOK2bG6Abv0hoYIQnoR6hMNTYAEzE9C+M5wsg0y28Dui8ZQC1EIjOEdhsYpw
-	 DR/N+sa/FgekLEtg6g824tCUSEttev98X/yVTk4FvQfUe1P621kc2qTjniwvej03P71wN
-	 xvZNWqPNqR/MyrI3mYJv7pSXlZGVGHgIcWw1q5rUotBS9rIzR5XHk9X8vPxxcvGm2G/xY
-	 fYnkugj4H9FiDThQwtyh81dul2Idg31nuU+0Cq1muKEfsX27G7DNYHzPbskqWXwRTFmrw
-	 BrfZD3mvmG1IgduS3WpOo1CEGLhx5k6OS/k2UVy93xl3aM6v1v4HKFfCfh5uL/b8mBw==
+	t=1797256195;
+	b=zwv9UvD4g8SgLDAoz/q3CNXDQCEe7D4jMfgaHyI6nL37C9CAcT+Hci4y/1H1VApDVla5
+	 P7NqJ1tJTvEEac0rRDmMBd7h8ydH4U9bvVDVFmM4hV910BWofYkbE9At6w7dUZ0esnx/L
+	 AN0PGP16YRxxz9jm548l3eu2JmI1jgKxdCS7IdD7ALLPNyDa18gSCByCmaK4/bzXmLbGn
+	 RKxGfP/6ezGr8JcC7Lr4o/PVCCx1F93Kr0BGBzULNY7ENecB8hTYqs1qrJOp0PFyH9sQa
+	 G9PWG7fspDf0A9BirUfuyfoMvUQLi+8M9sncvuM6s5i3Kc7kEnEGc6pEjN6EgUcLhSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256179;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797256195;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=hoh5X0n/1T5I+LjdH4D9K7cEWdU6x1T6KAoHUOKZiqo=;
-	b=X31RztTFll6js4hY5+0c+AdjV8M7VwS7Bsy8iazEWcqEcoT5ssHCW8PyKbpqbV2JYh1s
-	 qOAQxkB5Ozj3bvxoEDEWLICaqjE0eeMwSiXkXrpMTLmLgWCkO4Iu88nUjcXT6CEK7SdyZ
-	 YUxtbt2SZCK4H4O3Vz6ceBs9Ri/MHmoDINnpx9z8AGxEDmCU9PuSEUFtDOcOFx0GBaRa7
-	 6O+Kw/jsVg4sdvRLhbkjp9f6clgOnnrwtFOC3dCbWaJwarvX1gsyGLnOfsDmMd0ssrtH8
-	 X78r25I00DvNXNsZsbEE9oHIIlLjqi8fIeSLBydzHuqzPnm+n9kbBASfaBTYUuD57DQ==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=w2AgQqIzYF7NnZUjpNhZ6K0jL+l/BJ9VCVM6D1g/DuI=;
+	b=ItRdsxiqhm+nL9SHR/+CuKev4o9JYK7T0xojvt9mhBhIJuM9xCyTThvw4NB4yNf8BA5E
+	 acVkZ2215gvP6D3H2WM1Se0dcBe0UDDImikg+d6JRdckSZng5pLcF68Jm2E3A4DlVjWL7
+	 Am3h9JGo36GCExqHAlEO/FBawivieY3j2x7ejJVBMyXHstaYKoAcyVsTLD6ATjAb/DaNv
+	 Pwv9cqlE+35QkptwYGEZi642vtwQhRkHwO+muZzRevC0LpBzbA8pqXo28WwOQ7AHVCFQX
+	 s3FA4cM2SPyZ5a9LSQf/R65JUEysswBOhauA5kuc/RRG+GG8LxqlwUHWgPQ5LVnejmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MIsdyHl9;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XN0fXb2E;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08C59606A31D;
-	Mon, 14 Dec 2026 13:49:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08C59606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D778606A31D;
+	Mon, 14 Dec 2026 13:49:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D778606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MIsdyHl9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XN0fXb2E
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797256179; x=1828792179;
-  h=from:to:cc:in-reply-to:references:subject:message-id:
-   date:mime-version:content-transfer-encoding;
-  bh=01Km6n1VRmJxsoDgRWn0hZyhc47E5KliWzsYoiv97dA=;
-  b=MIsdyHl9cnL4BsP3Mg/sOI7ssM3C5e1T71ceNggOI/vQZCQkVBqJr24W
-   aS+PajiCIZ7HAiTQACBr9UPfzaCwjaRssEJk+gA8nEITTW9aPVruOG0Kx
-   nfFGRF17YudJh/kDGq6fAAO5e/I6xTrHpUVBEcTu/En0PunfA2kiRY4ip
-   nTLUO591nVlEtYHJYtJj4AzUZObzuyPfJEYoLqtgC1T2J5akcDMYXNdKh
-   tBpQHHboM5xH9YAMF1M4/6anUXPro4I7HfXCquSosL4FzRQVtpzuMcgnf
-   xVHe2aK+5Z6Ry9rgV1aK+vZ8OjZBvoXTxPzMtPz+eJv4mfBwoLehpHI0i
-   w==;
-X-CSE-ConnectionGUID: yJxgGYSqSxilEjsM7Xe9lg==
-X-CSE-MsgGUID: dCs3lW/6RzuIAbOsIm9lCw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="131567"
+  t=1797256195; x=1828792195;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=w2AgQqIzYF7NnZUjpNhZ6K0jL+l/BJ9VCVM6D1g/DuI=;
+  b=XN0fXb2E6z7IFPAyuPTfG+5S0Vi29/8GPfME+05zsA1kRefP+cCgCtqB
+   HzdD7ndD0bilVLiqJ+CTK0qGdpiw414HLlyPd+yWeZNbdtHcVmVUs+B3y
+   Oxcnuv7qdR/oXDH2dmxK9jwL8/1BIdwOQRHEmYGqhJ39ft/JYnulukkp3
+   yJkfIFhEv8hVYwLjVZbRls99RFrJzQOMBp5zitxsUmB5i+TDAE8TC0Nyb
+   FehmHlNUzBXU/sMXwZKsjnyer4QtlhAQSJcZ4Rn3FWztsZH+duEg0UWny
+   dNXdqmJDGeAIKGlX/vf2ZteHovd0bCtePvXWWF36pMtFOisvdYLOcutQB
+   g==;
+X-CSE-ConnectionGUID: UvAH0qGESpqZtP79suPzFA==
+X-CSE-MsgGUID: JRU7FrEHTi6ZJ+vnsGac6w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6278218"
 X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="131567"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:49:39 -0800
-X-CSE-ConnectionGUID: ngfW7PedT9uJbk5+wojcQQ==
-X-CSE-MsgGUID: 95592CHcSaep/zffMi1FVg==
+   d="scan'208";a="6278218"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:49:55 -0800
+X-CSE-ConnectionGUID: bEhfI0KrSwKEbtMmNdSeew==
+X-CSE-MsgGUID: eg/FeFZCRvubgXAoIVEB8A==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16580171"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:49:37 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Hans de Goede <hansg@kernel.org>, 
- Alexander Gruhlke <gruhlke@mailbox.org>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261116100414.342197-1-gruhlke@mailbox.org>
-References: <20261116100414.342197-1-gruhlke@mailbox.org>
-Subject: Re: [PATCH] platform/x86: wireless-hotkey: Add support for
- Pegatron airplane button
-Message-Id: <179725616962.17416.11222328575161716700.b4-ty@b4>
-Date: Mon, 14 Dec 2026 15:49:29 +0200
+   d="scan'208";a="8164477"
+Received: from yungchua-desk.itwn.intel.com ([10.227.8.136])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:49:53 -0800
+From: Bard Liao <yung-chuan.liao@linux.intel.com>
+To: linux-sound@vger.kernel.org,
+	vkoul@kernel.org
+Cc: vinod.koul@linaro.org,
+	linux-kernel@vger.kernel.org,
+	pierre-louis.bossart@linux.dev,
+	peter.ujfalusi@linux.intel.com,
+	bard.liao@intel.com
+Subject: [PATCH v3 RESEND 0/5] soundwire: Fix bandwidth leak in multi-link aggregation failure
+Date: Mon, 14 Dec 2026 21:49:39 +0800
+Message-ID: <20261214134944.166619-1-yung-chuan.liao@linux.intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,36 +82,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, 16 Nov 2026 11:04:14 +0100, Alexander Gruhlke wrote:
+The existing code only copies the params from the first link to the
+bus params, but it doesn't copy the bandwidth from the other links.
+This can lead to a bandwidth leak when multi-link aggregation fails.
+Fix this by saving a snapshot of each bus's parameters before making
+any modifications.
 
-> The PTK0001 ACPI device is used by the "Pega Radio Switch Device"
-> Windows driver on Pegatron-built laptops like the Medion Akoya E6246.
-> Its airplane mode hotkey sends an 0x88 ACPI notification instead of
-> 0x80.
-> 
-> Store the expected notification value in the device ID table and add
-> support for the PTK0001 ACPI device.
-> 
-> [...]
+Tested-by: HyeongJun An <sammiee5311@gmail.com>
 
-Thank you for your contribution, it has been applied to my local
-review-ilpo-next branch. Note it will show up in the public
-platform-drivers-x86/review-ilpo-next branch only once I've pushed my
-local branch there, which might take a while.
+Changes in v3:
+- Add Fixes and Cc stable tags to "Select the correct runtime for lane
+  allocation".
+- Fix bandwidth leak in multi-link aggregation failure:
+  - Reset the lanes of the stream in the rollback path so they match
+    the restored lane_used_bandwidth. This is skipped when the
+    parameters were not updated.
+  - Keep curr_bank and next_bank when restoring the snapshot, as the
+    register bank may already have been switched when the failure
+    happens.
+  - Update the commit message accordingly.
 
-FYI [if applicable to your patch], as per Linus' policy change, also
-fixes are mostly routed through for-next unless the fix is for a
-commit introduced in the most recent cycle or is clearly a regression
-fix.
+Changes in v2:
+- Fix lane and rate group handling in the generic bandwidth allocation
+  that the rollback depends on:
+  - Pass the prepare/deprepare context to compute_params().
+  - Select the runtime of the stream being prepared for lane allocation
+    instead of the first runtime on the bus, which could be an already
+    running stream.
+  - Include the current stream in the group and port computation when
+    it is prepared again from the DEPREPARED state.
+- Reset the lane of the stream being prepared to 0 when no multi-lane
+  is selected, so the lane assignment matches the restored
+  lane_used_bandwidth.
 
-The list of commits applied:
-[1/1] platform/x86: wireless-hotkey: Add support for Pegatron airplane button
-      commit: 94fbde370d577ab416d5dbb9f0a8b604dec14668
+Bard Liao (4):
+  soundwire: move lane bandwidth into bus params
+  soundwire: Pass prepare context to parameter computation
+  soundwire: Select the correct runtime for lane allocation
+  soundwire: Include the current stream when preparing again
 
---
- i.
+David Lin (1):
+  soundwire: stream: Fix bandwidth leak in multi-link aggregation
+    failure
+
+ drivers/soundwire/amd_manager.c               |  3 +-
+ drivers/soundwire/bus.h                       |  3 +
+ .../soundwire/generic_bandwidth_allocation.c  | 81 ++++++++++++++-----
+ drivers/soundwire/qcom.c                      |  3 +-
+ drivers/soundwire/stream.c                    | 48 +++++++++--
+ include/linux/soundwire/sdw.h                 | 13 +--
+ 6 files changed, 115 insertions(+), 36 deletions(-)
+
+-- 
+2.43.0
 
