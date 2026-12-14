@@ -1,78 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247105;
-	b=JcNjhM5w5AOCi85VSjoUVayRk3ZlQvCdoqV+lz/GiOCT1virt1XaxHmfaJHBXZRL7kF6
-	 WqbvispQx5/V8VxfdI8X8pO2Y89y8WzxrghYEGOfKg7sqsMAjEG8I+K5CaiOFoK0OrCi4
-	 0pYwx+24q3bD4EZGIIJjmxMaD5Ovx2rvI2R1+v3xjBRyoW7nBHnuR7IG+LXM7rsU7JRBp
-	 G8sT5a2o8007mfdIerLdhMSLeY8IYPlFMkneqSLKyYmwmwHawQQwLs+IeIofLTvfMH/03
-	 rmvYTqirqbf0iJ/apSg9PBLqEHIonadapmJW811gP+ze7hH05UjCsO4Kaz0THm3AYyA==
+	t=1797247108;
+	b=dU96BC4MTT4VLfILpW+VYTcjbGvobdlwediAHCR8U2XdAd8ovjF1nLI2M77Kk4yiszKu
+	 to2DBlTZ/4wu6DhFtBEpu3T3dSWS+IJ4m85OjnnelmRhis/LgvYz4lqre2t80pmDRWOht
+	 AcCA7DdpjXzNcZQGDkU8Jj04EeS4bzrYFM0RpeT/j5ezqOR15JlikRAbXu3UnjFkj479y
+	 5lTFZAaId1Va9j9Be6cD2CkPpr3MNK3encAl/UjHm9YMhxC9Jynp9wlopgTp1oMu+dWa+
+	 T+NQUWiUo0qNVuWntTQg2f5XSNh8zi5zITAUhv/yZsPPYwz6nSQn5BWTa6hGlIRZ5VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247105;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=UpNfYDQ5yzWeYkffH5HlHkCoP6jrGvbMDiQqzMsw4lw=;
-	b=PvoJtAVZYZZmuYLsS5EpGaazzhzNdSI8vBNzF6F6S+fIhOBJJCoy2UvxLL1G2+qGIuIE
-	 2qiSTwCrRkI23A/ROW6AGicVu2KZVIHBtx5lfMbASl+LtBGMW0nSPKFs1oNHZNOkSomHP
-	 gcgYlrt7Z2Udf2Qh56Y2zVFqPrXOrPKqgPb9PoT6TaSoPDYgK2PvET5AER9igBbzewC1S
-	 zy0h/zpEp2eo7dSQcsbE1FjPSjubETGJbwhQhGr39SbXWH6y0LgpFpkXR9DZL3H0L9ES3
-	 SOxTptuZi5R2H962LnFk+8rDOFUCCRZeb7qJmLa4yLN7PbE7BwV6eJAPDaXHZrsGMkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247108;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
+	bh=J1ugD7xMGmqM0wVbtsspGEFIG/dzXaCmt3PwKjY8+H8=;
+	b=elqcok5yTMrDB7gFMRD82xgBH8Htd6m4ByucNuqlPQNplnVCE/YriPb23InIynH0Qztx
+	 piiAENwWI98bHcRIeFvLORfO0rfV7xlgVhKZm+78dBgO5htTrXDkhCOUyh8tLo0eweB55
+	 Y2+amwB+pQYT6lSlYwT+tjxjD1COuU2xvVqKAeeZDyZI6w3kIrmT7WJOob5j+siVTEU6A
+	 7RS2csrUvSHAU2uuR3Qjxxx3HMoD5wcWxmncxKEc2qj8xHkhMwNwpeImi2OmlEeCM18Dg
+	 vO0JYTLzAGBA0L/vbjsBiyGKtVfAxDZOHkMsmP2xB1+Lna3iWMWPjNkicb2UDM/4Z9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D0vj+yjg;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C14F606A685;
-	Mon, 14 Dec 2026 11:18:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C14F606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b="kFl/3Jld";
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AF27A606A6AA;
+	Mon, 14 Dec 2026 11:18:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF27A606A6AA
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D0vj+yjg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797247106; x=1828783106;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=UpNfYDQ5yzWeYkffH5HlHkCoP6jrGvbMDiQqzMsw4lw=;
-  b=D0vj+yjgssNBMy5yk7XaEGbV7iElMbQdzqSilVJuhmz9wwkfCOa+BpbV
-   01OI9SqqAh7vPt220ZJA3Et8/+h2n3ou0KlcQjAsJf8xf97397Oz9Qsb/
-   3YwmO2Dch7UPy2BuzTDMkHrs64nFUkPpO0/JPqEDv+hRQGWUPnrkhX4KB
-   yQvO+TPwhN5om3hcgSuGDvx1pIM365s6vGgJkDyZRkDvoSGsjFM5olSUo
-   LIrNmmHTt24X/luLsiLRFaKET0P02PDFNJW39SnI580yGDoE4/pu2C4+s
-   FgIgjCbmNlYR/5029XKULeTv+bDU4ZIPQlVIxThbQC+mFBoX5kjQmAnra
-   Q==;
-X-CSE-ConnectionGUID: J91NeMR9RWCoNXqmHUlRMg==
-X-CSE-MsgGUID: xrplV79FQXuxLAf6EdxHlA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6264834"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6264834"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:18:25 -0800
-X-CSE-ConnectionGUID: oCvkhVHNSY+YRKop0mQw1Q==
-X-CSE-MsgGUID: Su7FGwzCSoq5BVSL+1XLNw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16821822"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:18:22 -0800
-Date: Mon, 14 Dec 2026 13:18:20 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Freimut Diener <f.diener@pengutronix.de>
-Cc: Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org
-Subject: Re: [PATCH] serial: 8250_dw: Skip DMA setup when no DMA resources
- are described
-Message-ID: <ax_QfJm-gOeSOhCJ@ashevche-desk.local>
-References: <20261214-8250_dw-skip-undescribed-dma-v1-1-6557b6dd6617@pengutronix.de>
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=kFl/3Jld
+Received: from linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net (linux.microsoft.com [13.77.154.182])
+	by linux.microsoft.com (Postfix) with ESMTPSA id DB6EB20B716B;
+	Mon, 14 Dec 2026 03:18:17 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com DB6EB20B716B
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797247097;
+	bh=J1ugD7xMGmqM0wVbtsspGEFIG/dzXaCmt3PwKjY8+H8=;
+	h=From:To:Subject:Date:In-Reply-To:References:From;
+	b=kFl/3Jld0HanXcUx2df3dq6LEejPhA5UaoKCUT9oX7LnRDohx080NORYDsoY3i7Py
+	 Fxg3Dqfxm023e7zXmfFpCyrbnM4qnZDm8P3JrTbGQg2HtXq1t9ZsG2kJaS2B7EFQML
+	 2eToRfxudDI4eds69K/9huRIR8kRLUEdR7iVOfoI=
+From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+To: ptsm@linux.microsoft.com,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	catalin.marinas@arm.com,
+	will@kernel.org,
+	mark.rutland@arm.com,
+	akpm@linux-foundation.org,
+	dianders@chromium.org,
+	mrungta@google.com,
+	pmladek@suse.com,
+	ruanjinjie@huawei.com,
+	kas@kernel.org,
+	vladimir.murzin@arm.com,
+	fuad.tabba@linux.dev,
+	zhangpengjie2@huawei.com,
+	sean@starlabs.systems,
+	tzungbi@kernel.org,
+	tzimmermann@suse.de,
+	wenst@chromium.org,
+	jonathan.cameron@oss.qualcomm.com,
+	suzuki.poulose@arm.com,
+	aneesh.kumar@kernel.org,
+	steven.price@arm.com,
+	edcr1790@gmail.com,
+	feng.tang@linux.alibaba.com,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	ssengar@linux.microsoft.com,
+	asdesai@microsoft.com,
+	tgopinath@linux.microsoft.com
+Subject: [RFC PATCH 1/3] nmi: decouple backtrace stall-check hooks from NMI_CHECK_CPU
+Date: Mon, 14 Dec 2026 03:18:15 -0800
+Message-ID: <20261214111817.1971632-2-ptsm@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261214111817.1971632-1-ptsm@linux.microsoft.com>
+References: <20261214111817.1971632-1-ptsm@linux.microsoft.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,50 +89,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214-8250_dw-skip-undescribed-dma-v1-1-6557b6dd6617@pengutronix.de>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 11:05:07AM +0100, Freimut Diener wrote:
-> Only prepare DMA for DT-described UARTs if the dmas property is
-> present to avoid unnecessary DMA requests and warnings during
-> port startup. Preserve the existing behaviour for non-DT platforms.
-> 
-> Currently, the driver prepares DMA for every UART with a non-zero
-> FIFO size, regardless of whether DMA resources are described in
-> the device tree. Opening a UART without DMA properties results
-> in the following warning on the ROCK 5T:
-> 
->   dw-apb-uart feb40000.serial: failed to request DMA
+When a CPU fails to respond to a backtrace request, the NMI backtrace
+framework calls nmi_backtrace_stall_snap() and nmi_backtrace_stall_check()
+so the architecture can explain why. Currently these hooks are gated on
+NMI_CHECK_CPU, an x86 debug option.
 
-So, it's harmless one, but okay, I can agree that it might be annoying.
+Introduce NMI_BACKTRACE_STALL_CHECK to gate the hooks independently and
+have NMI_CHECK_CPU select it. Existing x86 behavior is unchanged.
 
-> The change also allows DMA setup for kernel console ports to be
-> skipped by omitting/deleting the DMA properties from their device
-> tree nodes, avoiding the following warning:
-> 
->   dw-apb-uart feb50000.serial: forbid DMA for kernel console
+Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+---
+ include/linux/nmi.h | 2 +-
+ lib/Kconfig.debug   | 4 ++++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
-No, this should stay as it deliberate action that user needs to be informed of.
-
-...
-
-> -	/* If we have a valid fifosize, try hooking up DMA */
-> -	if (p->fifosize) {
-> +	/* Skip DMA setup for DT devices without DMA resources */
-> +	if (p->fifosize && (!dev->of_node || device_property_present(dev, "dmas"))) {
-
-This looks like a hack. Can we avoid using specific firmware node type and
-property?
-
->  		data->data.dma.rxconf.src_maxburst = p->fifosize / 4;
->  		data->data.dma.txconf.dst_maxburst = p->fifosize / 4;
->  		up->dma = &data->data.dma;
-
+diff --git a/include/linux/nmi.h b/include/linux/nmi.h
+index af69712df5f4..c8d15863a28a 100644
+--- a/include/linux/nmi.h
++++ b/include/linux/nmi.h
+@@ -224,7 +224,7 @@ static inline void watchdog_update_hrtimer_threshold(u64 period) { }
+ #include <asm/nmi.h>
+ #endif
+ 
+-#ifdef CONFIG_NMI_CHECK_CPU
++#ifdef CONFIG_NMI_BACKTRACE_STALL_CHECK
+ void nmi_backtrace_stall_snap(const struct cpumask *btp);
+ void nmi_backtrace_stall_check(const struct cpumask *btp);
+ #else
+diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
+index 2d22638ec13a..34be1278f396 100644
+--- a/lib/Kconfig.debug
++++ b/lib/Kconfig.debug
+@@ -1737,10 +1737,14 @@ config TRACE_IRQFLAGS_NMI
+ 	depends on TRACE_IRQFLAGS
+ 	depends on TRACE_IRQFLAGS_NMI_SUPPORT
+ 
++config NMI_BACKTRACE_STALL_CHECK
++	bool
++
+ config NMI_CHECK_CPU
+ 	bool "Debugging for CPUs failing to respond to backtrace requests"
+ 	depends on DEBUG_KERNEL
+ 	depends on X86
++	select NMI_BACKTRACE_STALL_CHECK
+ 	default n
+ 	help
+ 	  Enables debug prints when a CPU fails to respond to a given
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.49.0
 
