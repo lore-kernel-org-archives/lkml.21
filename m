@@ -1,72 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797271960;
-	b=aHaT1mVUUi37ostAzEN7KRaRfJx8Wrlv4XL7JPkn48XxRmrfw7JeMMOee/jnzi+meVPi
-	 0iv8wqvxMoacRBhRMTHkf32ObJlAfsdi2JyNx35UriyIlD5hK8oX9m2gw4j7d1EUoIL6g
-	 F4r8vLaD5gcU0kAcBZyUDot2o7+4UVhO+B4BE0joZER+Mdb1U6OcsgiKPZLoGU9RksZkv
-	 oOuXL5voXNrYU/Fjf8IVGrcObvz2Ge0fAnPol/LMa3nKEWnoLqPdGQd4yZ42uGP7rcUrU
-	 cA8Kk+6eXNapS1o++CXwrElC/yICzCFyBwoJQWrSMuVeIorelUG8NLa4f+PzGedsd7w==
+	t=1797271966;
+	b=yAI5KbsKtHBT8ehPDdb1X4daczjKdmoC4YvSIG0HacLlerz/DUzMctsgx841Q1FOHJfT
+	 MGMpCEYD3EYrVUWfNobDEONjR3h2X2A0LGU8m1H/jr6usUaUBoV2xGBM/r53/V4Vsc6i7
+	 Jt06+OI4MBSQkT+H0xtMXYk/VLt9oy4s8mLhKitlJlJI3hv3kNXvvZjqeXTuFXjfTe2RV
+	 0tARaxR+wZPS9UVTIuMdFthEk+venIQLBkXM34a5gm+sQTOeJGow3XLcUnsdHjM96RMYA
+	 TLNEEq1bQ8OL+FRiZkpnLBJ/e26mQlCkEECvC7LvlvMdg4Tv88SGMeLgILT7eQCSsSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797271960;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271966;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=JkKfeMbVWztqMm/wwe3AR6GrWFHxYUcByRJbHVuH8Ek=;
-	b=ApwQYtSVaLYX0oJ8Tc6wO4k9eZ0rMZkRsSGv/jn7/eVgPumFoKupsqhuXZMBNNyOoP6Y
-	 Z7hIvx3MGJ52y/vXXwJlWInv4SokFWvMwI5OVRD6E+Q3IoNAqhon6yH/nYEXhpOYUM4xP
-	 DER2uBoinQUxjOIljnfmfz1tFqCKNayn37octt8Nglxs0AFuB59Dz2kTMYTEsJmvv5/bt
-	 lI9tnbq2tAWbJWcBxlVv8TP0xu6INq/EHTzrWzj9cvWMx0ebhUkWYwZdSLvdxHgKUv4bD
-	 zuQCxHOVNu9n40kGWMXHhVehrWFpogEc5uQRvFcaiJtdDXuvTfK8jtPjwAqefnMw0Zg==
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=9jmlA7FzyF07b4Y25MgnrCewE6nXQ6tk40SmzvTFnO8=;
+	b=clhuzYsIwzM1v51Sz1hJbN/8f+geYWSZ1mshoudy3vl51Uhjg8krR9HkwFwZgyC++H4G
+	 EpeyKMI117Ew+MuokJkXqXtewNuvN6sZ2cX5zOGVwGThcWB+saYdBy9DntJHy7CU4MHaW
+	 rr2efCfanAMD0EooqPUhSHPPlTSdY8BL2xrAac9+vrEOlyuPtZ8vahylxsOGI72V1UZdX
+	 ZxuOQbHt+7+izWHgyu3xDMLOCdTgG0a4ibzR4FRCpf2A/CNa9LAJGJeIDy1jw2V1OI1TQ
+	 qATC8B87PqLcakLAJn/qepmUnso71UK8KQTB3GaCkc8IUwGaL0jNrSvoqKVz2KR0Abg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="KGk3/ctk";
-	arc=none smtp.remote-ip=74.125.82.72
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=O31N4gxG;
+	arc=none smtp.remote-ip=209.85.210.72
+Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A874F606A68A
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:12:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A874F606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F578606A322
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:12:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F578606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KGk3/ctk
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5d5e0a8cdso1777639c88.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:12:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=O31N4gxG
+Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-8642772b78fso2365110a34.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:12:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797271959; x=1797876759; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JkKfeMbVWztqMm/wwe3AR6GrWFHxYUcByRJbHVuH8Ek=;
-        b=KGk3/ctkAZsB0d+fB9OGVjjOq54DBN7Fdiwz5YYwVEcB2gcOSEWMaZGjsu0ePxBvgv
-         aRPV9spvlpJ7sL9MdzuAWDKXRS/onfHZ3Qb2XwgrFOj415SYqR3g6PyVz5Rg9C+4Mr6D
-         LL+1k3sSfboGP+Ez2v8ug+Lp6Bf8NfyzMkc5l0IMQ1H47irhIPKDkYPq1MJ4fp9wCkxN
-         Y8+TVo3/v3db2+qlFiY0uvSCxbLgp6Urhr6vJ4nZCZdHcZM/pB/yCeJDwRfRITcjIPSL
-         pCCtY2WcF2Zjtnf2AePpPLIRkWl76d7ygu7bM8nWQT/MGRobvIE9y4/oBqD9g5reOx52
-         2pdw==
+        d=google.com; s=20260707; t=1797271965; x=1797876765; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=9jmlA7FzyF07b4Y25MgnrCewE6nXQ6tk40SmzvTFnO8=;
+        b=O31N4gxGoPNh2P44+PwDIjfuhRiVE+x1jaw6SNMLPpQlqZjm1c5aKMGHW3a+awa5ss
+         rutUVQTHAI6CaCqd8zu3/5OIrrY0liyAVJxDag4bNwgJa7cWMI/k2rifb/WF56JDFpHP
+         +6gXR11d9pGqGQspOFuSfplmEf3+SGZCq73oNj17PBDrdCOBuuKGicQNRLiMpn9VSssS
+         8uLXP+O+lmkSmIgJ4yzgiPWIexnN1hYQVYBFtyUBILPG+iZRDmywDw221lcYWZepELML
+         PZqhn5wnolsJzSDQ9pxKBD74JH9ZeHrSn7497VH+lOidovm12FGO27noB+JO/gjSiX51
+         H9dg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797271959; x=1797876759;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JkKfeMbVWztqMm/wwe3AR6GrWFHxYUcByRJbHVuH8Ek=;
-        b=Z/FpqUfjdIMx6+MSmYhV+BhnEcnoa2JN3Az54bdZrUb04E/kRcxu55MaJxlNcqBno4
-         wTujgNf4FbOV3KzcNyCFVptW5mr4A9UvzFsQmKZ5jRsgyMXNrhD4usDzHo+LgknmPive
-         6jCx/qxXxPNXI1+PaSbzJzPdTh/oLXXg9CUfD1/jfOCNjYLrqsanJMzuhCPBELGUir0R
-         gGtKs97RNy5JbpBw/je623DDiKUrrqnsi/Cywy6w8IPC7ihua+UjKEwmWJlSObvU0X9c
-         LDiDADimD6NhVEi826XS0A1iyTFSh7woXTY6X336G8ysLGWY/B2OfppRMloxwaCAx6RA
-         xm+A==
-X-Forwarded-Encrypted: i=1; AL+hErEP6B9mJ8PKlEbJe69KCVtUhMLmwoFevUZlWquijHiA69+74C0JJ/4/d67drd2J9mNU+i75lBs0tCLh+aA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8RG17afHfM6ZjMtQ+mRz2/OPwglw+fREi/TFKysM8UTGL4B08y
-	hxC3bzIIEN6sc1pxOGwpFIRhLPbdYWcCLlXdrj7SNLuERxB5cK5rVT/YjK1uTbj23TAiBE0FJQ5
-	bVIZ+LoM7yA==
-X-Received: from dldz7-n2.prod.google.com ([2002:a05:701b:4187:20b0:1b7:7981:1790])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:458e:10b0:1b2:6eef:3f32
- with SMTP id a92af1059eb24-1b6252ecdecmr4934917c88.37.1797271958604; Mon, 14
- Dec 2026 10:12:38 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:12:36 -0800
+        d=1e100.net; s=20260707; t=1797271965; x=1797876765;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9jmlA7FzyF07b4Y25MgnrCewE6nXQ6tk40SmzvTFnO8=;
+        b=D484Q5xdxORM2GErfiCG5YkT1BaQ0jaltIRD9CorQtbjgSo253f0bcrYLAGKBpH4Xu
+         YhWFCMb0CBCZEug/PAI+T6DsAb9RE8Lc439+db1p6h4lC5W+tRVhZQ9JYKXM/GHz1mc7
+         Ic1xz/X9KVqK3h+4Flf9j0Pad6G70BJtT2rM0opL9fVICpk0y+ls4MYNqV5j5wHcsdcX
+         zAWJFdOmUAmhof9E1nglNIHRYyLzkDFIMRpUOS7ZzgWWTRRukVfvboNdBY2o21o3T4R1
+         3eSoCCeMsQOw4o1nEKHXP2m+b3w5gmr0rW7nGSyT86EZLymQd/78WI5a8tvRFnfEhFWn
+         YbEQ==
+X-Forwarded-Encrypted: i=1; AL+hErGRAs0IdGeyicGbizpU+xNDYCpu49pK35wekr5ilo0v1QbjzwHN+YEp83pRhJCAfa056mTQQmW+mZ95ZQw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+WE67wSq4IpFvs1kPdcnoWx8LC2p/GtEpJ84f2k/QMgEeIMQ1B
+	MaTYfRTxZpKelxnRl4CUiOPqoS4OooRQj4HClyobNlaRdp+qDqIL4ewVc4pL8CEsknbPaXiTjSF
+	YYpHoh/5muw==
+X-Received: from otu9-n1.prod.google.com ([2002:a05:6830:65c9:10b0:864:4e6:2840])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:16a4:b0:71c:2189:a83
+ with SMTP id 006d021491bc7-71c62364c0dmr6957560eaf.31.1797271964885; Mon, 14
+ Dec 2026 10:12:44 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:12:39 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,81 +79,64 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214181236.526590-1-irogers@google.com>
-Subject: [PATCH] i2c: mlxbf: Avoid out-of-bounds read in mlxbf_i2c_smbus_write_data()
+Message-ID: <20261214181239.526934-1-irogers@google.com>
+Subject: [PATCH wireless] wifi: nxpwifi: Fix out-of-bounds read in nxpwifi_get_coalesce_pkt_type()
 From: Ian Rogers <irogers@google.com>
-To: Khalil Blaiech <kblaiech@nvidia.com>, Asmaa Mnebhi <asmaa@nvidia.com>, 
-	Andi Shyti <andi.shyti@kernel.org>
-Cc: linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Ian Rogers <irogers@google.com>, stable@vger.kernel.org
+To: Jeff Chen <jeff.chen_1@nxp.com>, Johannes Berg <johannes@sipsolutions.net>
+Cc: Francesco Dolcini <francesco@dolcini.it>, linux-wireless@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-mlxbf_i2c_smbus_write_data() rounds `length` up to a 4-byte boundary and
-dereferences `*(u32 *)(data + offset)` directly. In
-mlxbf_i2c_smbus_start_transaction(), the read path calls:
+nxpwifi_fill_coalesce_rule_info() allocates a 5-byte stack buffer
+`u8 byte_seq[NXPWIFI_COALESCE_MAX_BYTESEQ + 1]` (where
+`NXPWIFI_COALESCE_MAX_BYTESEQ` is 4): bytes 0..3 hold the coalesce
+pattern bytes and byte 4 holds `valid_byte_cnt` (0..4).
 
-    mlxbf_i2c_smbus_write_data(priv, (const u8 *)&addr, 1,
-                               MLXBF_I2C_MASTER_DATA_DESC_ADDR, true);
+nxpwifi_get_coalesce_pkt_type() passes `byte_seq` to
+is_broadcast_ether_addr(), which reads 6 bytes (ETH_ALEN) =E2=80=94 perform=
+ing
+a 1-byte out-of-bounds stack read past `byte_seq[4]` =E2=80=94 and can neve=
+r
+return true because `byte_seq[4]` is at most 4 rather than 0xff.
 
-where `addr` is a 1-byte stack variable (`u8 addr`). Dereferencing it as
-a `u32 *` performs a 3-byte out-of-bounds stack read (and an unaligned
-32-bit load) and leaks 3 adjacent stack bytes into the hardware data
-descriptor register.
+Compare the 4 pattern bytes against `\xff\xff\xff\xff` and check
+`byte_seq[NXPWIFI_COALESCE_MAX_BYTESEQ] =3D=3D 4`, matching the multicast
+checks right below it and the original mwifiex implementation.
 
-Zero-initialize `data32` and copy `min_t(size_t, sizeof(data32),
-length - offset)` bytes per iteration with memcpy() instead, preserving
-the exact byte layout passed to iowrite32be() on both little-endian and
-big-endian hosts while zero-padding trailing bytes.
-
-Fixes: b5b5b32081cd ("i2c: mlxbf: I2C SMBus driver for Mellanox BlueField SoC")
+Fixes: 73b01e57ed3e ("wifi: nxp: add nxpwifi driver for IW61x")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
-Found by GCC 15.2 (-Warray-bounds=2) on an x86_64 allyesconfig build;
+Found by GCC 15.2 (-Warray-bounds=3D2) on an x86_64 allyesconfig build;
 Gemini helped audit the warning and draft the patch.
 
 Verified in QEMU (x86_64 + KASAN/UBSAN) via a temporary KUnit test
-calling mlxbf_i2c_smbus_write_data() with length=1 against a RAM-backed
-MMIO buffer: before the patch, KASAN reported a slab-out-of-bounds Read
-of size 4 on a 1-byte buffer and the descriptor register received 3
-adjacent bytes past the end of the input; after the patch, only the 1
-input byte is written zero-padded to 32 bits with zero KASAN/UBSAN
-errors.
+calling nxpwifi_fill_coalesce_rule_info() with a 4-byte 0xff broadcast
+pattern: before the patch, KASAN reported a stack-out-of-bounds Read of
+size 2 at offset 36 in the 5-byte stack object 'byte_seq' and the call
+failed with -EOPNOTSUPP (pkt_type=3D0); after the patch, it returns 0 with
+pkt_type=3DPACKET_TYPE_BROADCAST and zero KASAN/UBSAN errors.
 
- drivers/i2c/busses/i2c-mlxbf.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ drivers/net/wireless/nxp/nxpwifi/cfg80211.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/i2c/busses/i2c-mlxbf.c b/drivers/i2c/busses/i2c-mlxbf.c
-index 432d9588f32d..9ed2a9a876b1 100644
---- a/drivers/i2c/busses/i2c-mlxbf.c
-+++ b/drivers/i2c/busses/i2c-mlxbf.c
-@@ -571,21 +571,20 @@ static void mlxbf_i2c_smbus_write_data(struct mlxbf_i2c_priv *priv,
- 				       const u8 *data, u8 length, u32 addr,
- 				       bool is_master)
- {
--	u8 offset, aligned_length;
-+	unsigned int offset;
- 	u32 data32;
- 
--	aligned_length = round_up(length, 4);
--
- 	/*
--	 * Copy data bytes from 4-byte aligned source buffer.
- 	 * Data copied to the Master GW Data Descriptor MUST be shifted
- 	 * left so the data starts at the MSB of the descriptor registers
- 	 * as required by the underlying hardware. Enable byte swapping
- 	 * when writing data bytes to the 32 * 32-bit HW Data registers
- 	 * a.k.a Master GW Data Descriptor.
- 	 */
--	for (offset = 0; offset < aligned_length; offset += sizeof(u32)) {
--		data32 = *((u32 *)(data + offset));
-+	for (offset = 0; offset < length; offset += sizeof(u32)) {
-+		data32 = 0;
-+		memcpy(&data32, data + offset,
-+		       min_t(size_t, sizeof(data32), length - offset));
- 		if (is_master)
- 			iowrite32be(data32, priv->mst->io + addr + offset);
- 		else
--- 
+diff --git a/drivers/net/wireless/nxp/nxpwifi/cfg80211.c b/drivers/net/wire=
+less/nxp/nxpwifi/cfg80211.c
+index e42f0f9b61dd..61a4bf1e6c14 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/cfg80211.c
++++ b/drivers/net/wireless/nxp/nxpwifi/cfg80211.c
+@@ -2970,7 +2970,8 @@ static int nxpwifi_get_coalesce_pkt_type(u8 *byte_seq=
+)
+ 	if ((byte_seq[0] & 0x01) &&
+ 	    byte_seq[NXPWIFI_COALESCE_MAX_BYTESEQ] =3D=3D 1)
+ 		return PACKET_TYPE_UNICAST;
+-	else if (is_broadcast_ether_addr(byte_seq))
++	else if (!memcmp(byte_seq, "\xff\xff\xff\xff", 4) &&
++		 byte_seq[NXPWIFI_COALESCE_MAX_BYTESEQ] =3D=3D 4)
+ 		return PACKET_TYPE_BROADCAST;
+ 	else if ((!memcmp(byte_seq, "\x33\x33", 2) &&
+ 		  byte_seq[NXPWIFI_COALESCE_MAX_BYTESEQ] =3D=3D 2) ||
+--=20
 2.56.1.987.g2ec0ab4260-goog
 
