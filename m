@@ -1,68 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.148.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797226823;
-	b=OYjhMY7A6zo9RjJytNRx5A0fVVlvKjte+9EE+Vn2l1g4tPGVPipIm+3WLcJDFHPTHira
-	 ZHNDVn1JmnV0XURdqBx8nXiCqtqb52CjmYEm55LLPFc9RESNj+3coNUaccPOnZqpoKN+o
-	 rKAOkor9V+sE+lhK7l+KCBMzGCHdB+JgzJ+iwPWbDohYmcLj4caBIs03XjXBVJLgsVuHE
-	 IBQQbG2Z7n4RKb32BtvcyPbU9p2GrbODXRAqi62pVLp6EBCwrlkbZ2pCBQyOsAJU9CSCj
-	 rAKXx6ggAY090szyEPJvTiVpMwJEQGETNYaC8ocWTX1ZO/4a0HZTYwHv+qjLnOQGnZA==
+	t=1797226838;
+	b=XUx/VdGVVBrIVdimHyJHAN3RMCucS4FAMFDHwioXZZMcX1jwbblyrMntFepxQugRtihs
+	 CAt3swGkQzkur5RJ6tpoAMAsKQ17zsrnipRPjQ3hlZBtCh4PV6cjYu6yhMTuvcHAtnFGv
+	 wuI54ftWVStvsg6KTjiCOgdXCMzXJnl5t1YNivuEFapv4B2pgzuiIiwAaG+BOsINTVlEk
+	 IBVVDXC8KjNvXgNNGdMUkjyGuhpZZIy8zSs5skx7flDLCCt8zVxLVQavCzBIrFcz8AGX9
+	 hSrnaDfUznN1ud+5Sn1fNJSHj7BKFSZtskHfTfJCXzBysvMzvpwLNHTOO6NU7x6DYcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797226823;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797226838;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version;
-	bh=AowOlMSrdhmGDAJhHIO1Cwm+KxmgAsKdScY6g7T4zHM=;
-	b=x8qBEIjx1PTBBLya95tof93MkmI/1xM08WETec7e/gB/3eHOAV9mpOqnzrUZCNNdeP08
-	 SwNq2RaB6V4nxpJloWMpmFZ/SShFZMJGEL9a3KmE7jko+waLmiyREg0FHfHRmxmOok9qm
-	 LdnTy/d8dUUh8F8z5IRfLXmqt4/7+P8iWjC2OsHQkEEU+tlXtZaxUqY6nHlcfPxoch2pe
-	 n/At+s9gqOeXEXo1K0tPMfmyzOgwBA9OtB0b1SjyX7Svo9lZpatNMp5xt78CMMgjE28OZ
-	 HLTQO+RL4ZZWoxbaNtELgrXB72fHjOwGHkxp/tCvlrIXUx77D1f/PiufsKtJQWZnrfw==
+	bh=64STFeeFDH9+JCzKAHv0QcpooOV6bJqMDT2S5eNRafE=;
+	b=CkjXoclKVysDYFjqALueGOUt7LZy7yddjpsnkwrLkdusgykzmWdO6FDmIrMWjrEKk9TQ
+	 SODksWv8F96k5Da4RBJ90Rap1HvVXVkW2P7VGseSfVBKRV8+RzuaCXdoF9tG/knxRtIbi
+	 n+sbVDDPW2Iwksdv3kJT/S7j/eDOyZHgJi58Rpxa9PLX3TnN4VYjhlbLmdZADavkJbX8m
+	 G5K9ESoP1CN6iy4KxEtwywHytH4K9YA3sBbuAzYSKA3t5ewKZ3mg74GtQkNC3/ve4UGxP
+	 /Z3Ds1lmhey/JMv63nPqpRCBS3T1PMMA82hf/yfwzO8PHBKQSWVF3fekl5wyvQBZJow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=marvell.com;
 	spf=pass smtp.mailfrom=marvell.com;
-	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=NePjiF0+;
+	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b="TksMBOw/";
 	arc=none smtp.remote-ip=67.231.148.174
-Received: from mx0a-0016f401.pphosted.com (mx0a-0016f401.pphosted.com [67.231.148.174])
+Received: from mx0b-0016f401.pphosted.com (mx0a-0016f401.pphosted.com [67.231.148.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0769606A33C;
-	Mon, 14 Dec 2026 05:40:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0769606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4843606A31D;
+	Mon, 14 Dec 2026 05:40:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4843606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=NePjiF0+
-Received: from pps.filterd (m0431384.ppops.net [127.0.0.1])
-	by mx0a-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3dROW422241;
-	Sun, 13 Dec 2026 21:39:59 -0800
+	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=TksMBOw/
+Received: from pps.filterd (m0045849.ppops.net [127.0.0.1])
+	by mx0a-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3eB3F1626307;
+	Sun, 13 Dec 2026 21:40:11 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pfpt0220; bh=A
-	owOlMSrdhmGDAJhHIO1Cwm+KxmgAsKdScY6g7T4zHM=; b=NePjiF0+ZzZ/2Ztnp
-	uYV4qxurqW9nM1Fqa81FY57TXrm1meHVIZ2ikVOjiLR+RP/InkAvbZTWUmR5IOXT
-	zBckMsZ8l2cENDK/NnBzp85MwpEbUM2D+pd4pnUAJ0Y/JcEob4UUGjG2jU6IAgRZ
-	zWrqAiRnLun0puvjdPUlqA2kLoN0pyN9Hs1w3oGuSlGb1GnpgerqRohTPGCcCpSO
-	qJJf8jCRSnDqUcouo6tdyNLz3+aOGWQwzfTBt6uipvDnaKfM4c9j6OmWhuPkajgP
-	yJ/6rMXleC8igcyRR65goUblEp3gVeoWougvnQmTvpu93w12LsIdG+G2kTLVkJ+M
-	sVBoQ==
-Received: from dc6wp-exch02.marvell.com ([4.21.29.225])
-	by mx0a-0016f401.pphosted.com (PPS) with ESMTPS id 4jhudcsv6c-1
+	:message-id:mime-version:references:subject:to; s=pfpt0220; bh=6
+	4STFeeFDH9+JCzKAHv0QcpooOV6bJqMDT2S5eNRafE=; b=TksMBOw/9ZeYbSHa7
+	t4Wtod/3hIrZmhvOGHdQjvggXCrhSScU/5Lls90ptyUr2ufDgVU9V/jtzU3CUplT
+	hibf+crSj6pD+zU4/O7/knmq56bOCmjnkZKAqmq6L83QfvCVl2fTcon34RtPVB/u
+	VaPsLn2qsurEbtB6H13z+kMI/4fHFULsZJEJpXN9hQ+eIlfyLUQLmVQrAc9ky2hB
+	ZXzJnMx3YTNbXJDw/oH7qvSpRZ7Wk2K544po8Tib2URHh/P/juXBIE0yOp5fXkQ0
+	JgB5lL9C3WS6geqSS0dPFGt0myagIoGC6maEOf2dw0hRSo+RvLf0XYnJ8k2BGsVO
+	aMgHw==
+Received: from dc5-exch05.marvell.com ([199.233.59.128])
+	by mx0a-0016f401.pphosted.com (PPS) with ESMTPS id 4jh4gqmea9-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Sun, 13 Dec 2026 21:39:58 -0800 (PST)
-Received: from DC6WP-EXCH02.marvell.com (10.76.176.209) by
- DC6WP-EXCH02.marvell.com (10.76.176.209) with Microsoft SMTP Server
+	Sun, 13 Dec 2026 21:40:11 -0800 (PST)
+Received: from DC5-EXCH05.marvell.com (10.69.176.209) by
+ DC5-EXCH05.marvell.com (10.69.176.209) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.17; Sun, 13 Dec 2026 21:39:58 -0800
-Received: from maili.marvell.com (10.69.176.80) by DC6WP-EXCH02.marvell.com
- (10.76.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
- Transport; Sun, 13 Dec 2026 21:39:57 -0800
+ 15.2.2562.17; Sun, 13 Dec 2026 21:40:11 -0800
+Received: from maili.marvell.com (10.69.176.80) by DC5-EXCH05.marvell.com
+ (10.69.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
+ Transport; Sun, 13 Dec 2026 21:40:11 -0800
 Received: from nitinsj-apex-workbox.marvell.com (unknown [10.28.40.177])
-	by maili.marvell.com (Postfix) with ESMTP id 6B68B3F7054;
-	Sun, 13 Dec 2026 21:39:52 -0800 (PST)
+	by maili.marvell.com (Postfix) with ESMTP id AC3AA3F7054;
+	Sun, 13 Dec 2026 21:40:05 -0800 (PST)
 From: <nshettyj@marvell.com>
 To: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>
 CC: Nitin Shetty J <nshettyj@marvell.com>,
@@ -86,9 +86,9 @@ CC: Nitin Shetty J <nshettyj@marvell.com>,
         Stanislav Fomichev <sdf@fomichev.me>,
         Suman Ghosh
 	<sumang@marvell.com>
-Subject: [PATCH net 3/5] octeontx2-pf: do not free consumed XSK buffers twice
-Date: Tue, 15 Dec 2026 05:08:06 +0530
-Message-ID: <20261214233809.55946-4-nshettyj@marvell.com>
+Subject: [PATCH net 5/5] octeontx2-pf: unregister the RX queue XDP info only if it is registered
+Date: Tue, 15 Dec 2026 05:08:08 +0530
+Message-ID: <20261214233809.55946-6-nshettyj@marvell.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261214233809.55946-1-nshettyj@marvell.com>
 References: <20261214233809.55946-1-nshettyj@marvell.com>
@@ -103,63 +103,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-Authority-Analysis: v=2.4 cv=Dp/Da2/+ c=1 sm=1 tr=0 ts=6b1f812e cx=c_pps
- a=gIfcoYsirJbf48DBMSPrZA==:117 a=gIfcoYsirJbf48DBMSPrZA==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAyMiBTYWx0ZWRfXxmUHAnxCqJ4m
+ nr3fPfFPm5xH2AGHAAwH67CV7IUFrVGjXQE+RAf0sUIfBfV5CjY53a3Xdd2V1JDj+2rwsUC+R9X
+ SZz9M+mN/eIkKl0x90Jn4qUZwDktibfKwrhQfHLtmRJqJ75ovLesi3J12VY+U39c7clBZ7H7nZ1
+ BKXBWvCYHNYy36SggVb3XfWftZhvqoO1aXX6d3LvypsNCc/BLKvTvRGbyYQLaivBcv4KSS4z6TV
+ yU6LtT5P5xJhWuVgPdqbJM07TLK0M5lCNnN03Szd3SdYYOcMpa2BKCSHtwDDrX6JhJWlLc+ejLP
+ fYWa7tc7qQm3T3QOEHTwHb7bdN5rLJfqyN833OsCaRZ9tLejzZKLDNRt6uc5s+xEQcyOShD/fcN
+ kT43FR0B7bkOpBW30JTQJW+OCplWU8Xj34kKJeH3s08MH4byOBM7aNwKGRiPaXaiZQVXipcPPya
+ B4l6v/eZEt5LTR6dbOQ==
+X-Proofpoint-ORIG-GUID: 9QGumhUnm1xlf6Axmj-d-TSWmH1J17LJ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAyMiBTYWx0ZWRfX+OyB2Cn+Pabi
+ irBVWf9sCa1kRcVTTa5MJU8Ykx6fGgKujOSCzrrFbza5lAz5gID2tG99h7uhlpU2YNqgom9TVSx
+ tMTeckd1jHKsKpd0kQ3fTkw/zzWNpPY=
+X-Proofpoint-GUID: 9QGumhUnm1xlf6Axmj-d-TSWmH1J17LJ
+X-Authority-Analysis: v=2.4 cv=IcwSymqa c=1 sm=1 tr=0 ts=6b1f813b cx=c_pps
+ a=rEv8fa4AjpPjGxpoe8rlIQ==:117 a=rEv8fa4AjpPjGxpoe8rlIQ==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=l0iWHRpgs5sLHlkKQ1IR:22
- a=TtqV-g6YmW1Jfm2GSLaY:22 a=M5GUcnROAAAA:8 a=w8aqBhTF_XCNH52YBs0A:9
+ a=EAYMVhzMl8SCOHhVQcBL:22 a=M5GUcnROAAAA:8 a=o7nAlLfNqqMsT9q29DMA:9
  a=OBjm3rFKGHvpk9ecZwUJ:22
-X-Proofpoint-ORIG-GUID: CIRislCDl0xG2P2BROcXH4oZLD_J49Bi
-X-Proofpoint-GUID: CIRislCDl0xG2P2BROcXH4oZLD_J49Bi
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAyMiBTYWx0ZWRfX9yuK0E/fdsZ5
- JB8swki2mZz+TDBtw9Bp/nOrDmDitDfP0m78a7gNg208i2sijmEMdc9iPHshmDp6vjKz2yxfSqx
- stPb4P/4L0J7vDSpJl8eXpFsolQgcZY=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAyMiBTYWx0ZWRfX94qoWfkDHxE2
- AxrN9iSBbXH3b6466uimhYAcbvxbYDy9UAeOmBazbM3lL6WK2sBnt9vewVMmKs+LgSXDWXE0gHD
- ooc2mMYj7aT0MNtAC0nOJ2N+W3kKWu1BOUdIBYvN8C2chgdjc1eARXLCwJB0FjM6m5EtGqmbXjA
- R1r++LXJYMx5YN+E/uCYoDMFYJZdCpv7F38age+0TusH/a8LwQKZwriQHb49GHLiKlJ8tYX+ju9
- olSXsP2eReUYXqPGQiCJVaXBTAFupU2cmImzsz1DbertCfXK+hZdrWi+v55dwEW9mbzjG5Is5qz
- CzJILCI4RbkN2a+BCSIQZQTkELgEc87/84cNSWPAlFl9H4w5ZfE9H5CpA15M76HciWp1t0CtPXQ
- LkgF5kiog8ocX/fMQHvYR90PwylKw7Nc/eJASAn5i9en5HMcawRoISQ5vf7tzadQq5+zrWB8bXY
- WUTAtHkHx9FKW65xNKQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_01,2026-12-12_02,2025-10-01_01
 
 From: Nitin Shetty J <nshettyj@marvell.com>
 
-The RX buffers of a zero-copy RQ are tracked in pool->xdp[], used as a
-stack. The RX handler pops a slot with --xdp_top without clearing it and
-then frees the buffer or hands it to the socket. During teardown all
-the buffers are freed based on xdp_cnt, so buffers that were already
-consumed are freed a second time and corrupt the XSK pool.
+otx2_xsk_pool_enable() and otx2_xsk_pool_disable() call
+otx2_clean_up_rq(), which runs otx2_cleanup_rx_cqes() on a live
+queue. With an XDP program loaded, that function unregisters the
+queue's xdp_rxq_info. When the interface is stopped later,
+otx2_free_hw_resources() calls otx2_cleanup_rx_cqes() again and
+xdp_rxq_info_unreg() runs on an already unregistered queue, which
+hits the "Missing register, driver bug" WARN in
+xdp_rxq_info_unreg_mem_model().
 
-Free only the slots below xdp_top and then reset xdp_top.
+Unregister the queue only if it is registered. The separate
+xdp_rxq_info_unreg_mem_model() call is not needed, as
+xdp_rxq_info_unreg() already releases the memory model. Also remove
+the unused xsk_zc_en field.
 
 Fixes: efabce290151 ("octeontx2-pf: AF_XDP zero copy receive support")
 Signed-off-by: Nitin Shetty J <nshettyj@marvell.com>
 ---
- drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c | 6 +-----
+ drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.h | 1 -
+ 2 files changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
-index fa0413b08f69..a8d484859536 100644
---- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
-@@ -1332,12 +1332,14 @@ void otx2_free_aura_ptr(struct otx2_nic *pfvf, int type)
- 			iova = otx2_aura_allocptr(pfvf, pool_id);
- 		}
+diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
+index 144b7022937d..b6b94578f948 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
++++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
+@@ -1293,12 +1293,8 @@ void otx2_cleanup_rx_cqes(struct otx2_nic *pfvf, struct otx2_cq_queue *cq, int q
+ 	pool_id = otx2_get_pool_idx(pfvf, AURA_NIX_RQ, qidx);
+ 	pool = &pfvf->qset.pool[pool_id];
  
--		for (idx = 0 ; idx < pool->xdp_cnt; idx++) {
-+		for (idx = 0; idx < pool->xdp_top; idx++) {
- 			if (!pool->xdp[idx])
- 				continue;
+-	if (pfvf->xdp_prog) {
+-		if (pool->page_pool)
+-			xdp_rxq_info_unreg_mem_model(&cq->xdp_rxq);
+-
++	if (xdp_rxq_info_is_reg(&cq->xdp_rxq))
+ 		xdp_rxq_info_unreg(&cq->xdp_rxq);
+-	}
  
- 			xsk_buff_free(pool->xdp[idx]);
-+			pool->xdp[idx] = NULL;
- 		}
-+		pool->xdp_top = 0;
- 	}
- }
+ 	if (otx2_nix_cq_op_status(pfvf, cq) || !cq->pend_cqe)
+ 		return;
+diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.h b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.h
+index acf259d72008..a92e6a0f73f3 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.h
++++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.h
+@@ -152,7 +152,6 @@ struct otx2_cq_queue {
+ 	void			*cqe_base;
+ 	struct qmem		*cqe;
+ 	struct otx2_pool	*rbpool;
+-	bool			xsk_zc_en;
+ 	struct xdp_rxq_info xdp_rxq;
+ } ____cacheline_aligned_in_smp;
  
 -- 
 2.53.0
