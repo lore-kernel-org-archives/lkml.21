@@ -1,97 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797240866;
-	b=kohvXdJlJ+TCx52z1wfK7YhgrLWwX0PRI4/G/X+FTo3qNqp9UKKexRBZEXxagPLeoEIX
-	 34tPkSfFgcZk4ZcBK9xUohVJ/Wo+4Bfaz43ysFuZomNIZKILwvS2cc8QC02GzJ3BB7znx
-	 onR+45sAwYJbgHmCpzAY7DaPKgoB5Jf0jYcUCwC4SCLY9uaAZFO5o6l9g4VBUtmsAcmt8
-	 NU5RCuTdsetSvVhXrq5qCFdy3NcMQaZX4MAEpwA3coXxIOWvaAkGTt09EOEvp61kEls7S
-	 xH5sQhdzqjx6mr2tnYcILVEkOp4PYrCL5Qc5U7uip2wL0eScCS/2Z/zUf0IqJZNjbGw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240866;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=MWyA/QGSusU12X0AwlULNrH1NFVF2aubituUDeektTA=;
-	b=MNY33YBHDqatn3JTjIWGMZ5Z1sq5+Vnw0ihig07uwWtZWMyJuN/Z+HkLeXRT5QUR+vom
-	 BVznw3LhQndipV5A5EvJddZsxaJAwTJZqOfCSoVq0com60Di7ZX+7ZydcvmburnvFgGtJ
-	 EF457ZJpdkNgThGa7+HbrWZxugF6DTCqnP0JVEMmzD3R0QZYMvRd+lKgAlMqYdpLN22Xh
-	 AtdfcnHb17Q8ArYEHW/0i3Lw1nWjhsukyTKMt1DtcLVL6nXJ73TbPJhBPU3xxQrJQLnZg
-	 134oI0KWAWwFQ5Uhfbk0UHiNoXAjIJNtQjov4WFHmo1I4LrM5CkD+6iLurPqp6McEbg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=s7+oJFX3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.45
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012045.outbound.protection.outlook.com [40.107.200.45])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797240879;
+	b=bDRUvzUdGQrlnzgyFeNpEMcptOC5G8SFk3yOanF4wakuT5fKUO8+ubb6geZCjr/PDg/x
+	 xKNecAedS7TBuMZIi85gGFc9i6JJK68GtDJK7KnH6c/pfUj2t/35zQDPj9uPjhSANn9Vq
+	 rYYqJbxpvNzx6P3/7YJfIHLxz1u4nm13Nf3Gw0PNgRo2jqGV1Qj1Lwjj9wP07htinf8Nj
+	 9BWO/aJqcj5EHT+roWUrXA86w8lmYMspXfkvJz8vyt/K/JQuqBgV9mON9CBqraYfnlbBI
+	 RSh0+1LPfutuNLqrSMLZgMq9i5q7ymcNVoF1XNQU4jv4ufirdImzxE7p5A6FQQbLXyA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240879;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=GMLZaGOp0ARkhoa21WG0vVTDA6TThHxHRAOeLR8KYp4=;
+	b=sSzJBFdp4PSGS2dHyEkKySbzOkYeBevdSfcdMZ3egVvTiYUnc3b4GBdvkBpcyXsq2bBN
+	 b/U50TqG0Yj7kQPRATZDEQfwy+fJUWkAWhlaRNtkl7qp3NQMPRhifZE/Bj01w/ozv/7iA
+	 fzJj96BfA+wpwhzP45wxHUYZs9FicjbH0eppzZnWyeW3pjCCKBbauiZqlDpDTJTIKwlg8
+	 BbWcxTqhzxApEWiXMx9u6VqZZkm1V54DVpKUXt0GylQuFroGT70LSaGq5YTKt+OkeTNNF
+	 Rhuj3ZCHNse8zK/bEBIIYeCQL02+hxOtorTmk6Uq6UbgZR9rd8Wu5d4x+yhlBXT6mng==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TRNF0HPW;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BEAD606A31D;
-	Mon, 14 Dec 2026 09:34:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BEAD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC02C606A680;
+	Mon, 14 Dec 2026 09:34:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC02C606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=s7+oJFX3
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=f6LQQ4U7gjI0zsJ97AXHeIaOhnEt+oJwxGFOPexVDetwozmFpu7Z01AbVJdW3MOetuKxhv/eeLRJEqQKkyWMkw9zBbD43Fpl7w2QhCtLmvZHaq7epXxp142+eAzVqfgyUxWnUe5N+u4kSZ/aD0aPmmH7Q7HVIdJgZ+yh2R8loZpcn69vEQtLGFNe5EEIjRs3JCI+bjctpKCL39eM/qPLmbr8jOpaNamsAMz5gcVL9yj9ZFI2H76NKm2Eo3q+9YkaojloCrGS4akwy+pIyCf7jkNwtRmKYuAatpJLYjDUerJU+KJ00ZCF1eje3AImYo5DAvoGrCOA2IBJIhYOslg+pg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MWyA/QGSusU12X0AwlULNrH1NFVF2aubituUDeektTA=;
- b=YMeeC8EF6BQxyfKZMcGRcm6zL7DSQ16lb8BWVWFGFdZ9gbV+qtLUGPqX6EELvjm9lm6alGl2e5lNmOBI11kZKnjb1ax3qy2sAj7bDQdXNeffZXnK1cYdZgwZN2XRDyaUAencRVUBJLEoWsozFkgusboPo8GxRfnL7dkLlbJ14w6wx+nUSM0niD6kgV8+mRI59W91oAMIaPU7v9ATDabGhcDfeVp1HMElUSMIvPj9glV5cqZO0eJFCTUO2q3l9OALK7XHRERUEZkyaKP4brYLXXV5AgMN3uBk29gsL0VBJDNFd048I/rgCIsyfuQHhabF0QhMKOEtxs+hJJBjUP/y9g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=linaro.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MWyA/QGSusU12X0AwlULNrH1NFVF2aubituUDeektTA=;
- b=s7+oJFX3Z6C55NQs8W3A878uS+OOM3EPMthWupm9P/M9J9BKHEKAr+do0bnc/kbtFILzn8Mhh11iGvC7RzlvdtiP+yDX9k4ziPYqAta8ESHnzsmgIiG8vawJj1EufNhJerGPFrdv9ujbicElWMCawOvh5EZps7h003St+IA9EZ0=
-Received: from BN1PR12CA0026.namprd12.prod.outlook.com (2603:10b6:408:e1::31)
- by IA1PR12MB6305.namprd12.prod.outlook.com (2603:10b6:208:3e7::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.19; Mon, 14 Dec
- 2026 09:34:17 +0000
-Received: from BN3PEPF00022BBE.namprd04.prod.outlook.com
- (2603:10b6:408:e1:cafe::4b) by BN1PR12CA0026.outlook.office365.com
- (2603:10b6:408:e1::31) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Mon,
- 14 Dec 2026 09:34:17 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- BN3PEPF00022BBE.mail.protection.outlook.com (10.167.248.119) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 09:34:17 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 14 Dec
- 2026 03:34:17 -0600
-Received: from [10.85.42.255] (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 14 Dec 2026 03:34:11 -0600
-Message-ID: <77d48803-c571-40b9-a3b1-b6ba89356400@amd.com>
-Date: Mon, 14 Dec 2026 15:04:04 +0530
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TRNF0HPW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797240878; x=1828776878;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=GMLZaGOp0ARkhoa21WG0vVTDA6TThHxHRAOeLR8KYp4=;
+  b=TRNF0HPW2bpamGDf6/JRVK1dEgxAxoPU7Kj9eRZcbNaHYRBlv1ye2+Lf
+   FQ0VxlQtwzvir3pkEZOYXgN/VlyGs4qIgcix0+XDUvAYXiMPsDg8B+Szl
+   tNgZRd4jWyp+Eh7/ZbwPAfyNLZXlHdDcAyITSS+4mNXz4qk7H2zniqIK5
+   9bGIqVeaB3Vc9zxUu2f7I3XqBpKrOK6RwkrNnWn6bwa6addtQthXowg64
+   1/y7Q/lTIkV6kXYg5knovlEcap5miLd14/1n9OXfN2kefp6IXlkdVKlv5
+   c+dkQUJrsFwYQ9Uk9ikdHAQjmT7YZgmkklnGRcY9f1Uo2QNn3dfYzOUoZ
+   w==;
+X-CSE-ConnectionGUID: xLsxqAAmS2SpCkr0tOMjLQ==
+X-CSE-MsgGUID: WCQs95vGTUCv4/dF1y+ztg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6145752"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6145752"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 01:34:38 -0800
+X-CSE-ConnectionGUID: uq4rCxFSQbGG5GTm3y2fAA==
+X-CSE-MsgGUID: GLobbcE0RXuipepdmR4MGA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="8088518"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa010.jf.intel.com with ESMTP; 14 Dec 2026 01:34:35 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id 8D7719B; Mon, 14 Dec 2026 10:34:34 +0100 (CET)
+Date: Mon, 14 Dec 2026 10:34:34 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: yzddmr6@gmail.com
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jameson Thies <jthies@google.com>,
+	Vladyslav Tymoshchuk <tvlad744@gmail.com>,
+	Bertrand Jacquin <bertrand@jacquin.bzh>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable <stable@kernel.org>,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH] usb: typec: ucsi: Reset connector state in
+ ucsi_unregister()
+Message-ID: <ax-4KjaZes2eKyjf@black.igk.intel.com>
+References: <20261205-upstream3-ucsi-unregister-reset-v1-1-201f7b2f4107@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,88 +86,131 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 03/20 v4] sched/eevdf: Reset lag at wakeup when prev CPU
- has been idle
-To: Vincent Guittot <vincent.guittot@linaro.org>, <mingo@redhat.com>,
-	<peterz@infradead.org>, <juri.lelli@redhat.com>, <dietmar.eggemann@arm.com>,
-	<rostedt@goodmis.org>, <bsegall@google.com>, <mgorman@suse.de>,
-	<vschneid@redhat.com>, <linux-kernel@vger.kernel.org>, <lukasz.luba@arm.com>,
-	<rafael@kernel.org>, <linux-pm@vger.kernel.org>, <tj@kernel.org>,
-	<void@manifault.com>, <arighi@nvidia.com>, <changwoo@igalia.com>,
-	<sched-ext@lists.linux.dev>
-CC: <qyousef@layalina.io>, <christian.loehle@arm.com>,
-	<pierre.gondois@arm.com>, <sshegde@linux.ibm.com>, <kayracizmeci@gmail.com>,
-	<tim.c.chen@linux.intel.com>, <elif.topuz@arm.com>, <qiliang.yuan@linux.dev>
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-4-vincent.guittot@linaro.org>
-Content-Language: en-US
-From: K Prateek Nayak <kprateek.nayak@amd.com>
-In-Reply-To: <20261211141119.1442608-4-vincent.guittot@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN3PEPF00022BBE:EE_|IA1PR12MB6305:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9cb29fb8-2931-4457-a4c6-08df59c56cc8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|82310400026|23010399003|1800799024|376014|7416014|4143699003|11063799006|261022105027099003|261022075727099003|261026140227099003|921020|18002099003|22082099003|56012099006|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	Mkp1AcbM6ZqrU1i7dhDOuwbQZ5u8ujdqdhmOQlBqTtKdamNGoGusMira8NLbR5AiyAl4+b0GfNuexvGSJKUgV5E9ebON+j5ktdeFiAtOZeuUXpywkmf4HoOVYcgbwxDRJ0tpjZou0c0C1n2+fIXmkcEkJWePMujUmy7h9uhDs60BDaR/c6b1DNjQBaHCMjfall4VJ2LIlmhMYeXAeN8/FsK0ADUOi75QTn61m4Z+pk83++C9rubiiWy6vmKXnfAlmsUTQqxxykQC8wthvwrupnb7pK9i6xmSR9ZangZkfl6qPiBWH1Py5GT81XOGHPTeGCWZpPZ7WGjoY4N5203Wa1/l8Mz2TfGFTfXyjebCZ6iiMjh3LABBTSQmypzEuTmSbGoEEEGmTWBd4cYga+ynZEi7RJn+lkMvBDxsmXNzafSVmzyJWiCEK/6KWWlxRdkdfjLpEPabR5KwKXLFXtxrowTGmi4OOjs3m1qPVWuRSIV+Rcvyt2QRwFIL/piL63AykQg5hWxj/UQnzjSb8OiFeSwT/TDfeXbk1LNf/1T2CSmr+r8L51RjmFMwOFE/Gj6wd8f5y1T8Ya3UOFHJaDteowtNbYBkDMubiZ6hBanwPb5ayqy5H86A06cjPZSzff1yVsh3jSOvvXOY/vFSfQQRZGeOthr/4j3Jtm8hfbL6tnqEWR7WeNgqi3ZRMG9KZbwuutoFs0wUBPu25UAq2Zm5BLTY0FtqI2fX62Ux0cAYuBXMQYpnP2sqXmjmEko+KOfM
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(23010399003)(1800799024)(376014)(7416014)(4143699003)(11063799006)(261022105027099003)(261022075727099003)(261026140227099003)(921020)(18002099003)(22082099003)(56012099006)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	PVL26HnMCHNJHVqcVN0Uo70I1+d+dQjG6tAYfiYVQpHL0THVoDGmxSN3+3TpnI38BTxXSTEaEUcJBP+HnqtkDEcw/ZRDkXo5DSo2juolIm6uJD/h/NUCPkM8yQx5TIq4JdsEeeMscxBjscjdHhrHJXOKJmeG1CkwBJjxA+oVG4HTbdIxZB5QxEdpxna19OtWRIKQRAI8vynivE4vXQJak6iMWjbvvoRClTVYODyovYrwmDxOoa35kpI0h+qSb4Dv+9Vx5HOCVrF81gZ1czZr9/x1lr0OaoyYKW9bpywz8cr9d0IxrflQbFkuZzaxR8hcq3BSAAKP0mcEd7reN0RvdNJOvvlYKFEp8YPOT5UREtdkZLJDyCmo7sqTa/X+nafB9ZMXXs0O5doc0GhwNLh3DpGCz5QJnYaouZCuJIZQcxOwoKgrmY2cALyS58KM14ii
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 09:34:17.8122
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9cb29fb8-2931-4457-a4c6-08df59c56cc8
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BN3PEPF00022BBE.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6305
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261205-upstream3-ucsi-unregister-reset-v1-1-201f7b2f4107@gmail.com>
 
-Hello Vincent,
+On Sat, Dec 05, 2026 at 06:55:06PM +0800, Zhendong Liu via B4 Relay wrote:
+> From: Zhendong Liu <yzddmr6@gmail.com>
+> 
+> ucsi_unregister() frees the connector array but leaves ucsi->connector
+> pointing at it and ucsi->ntfy as ucsi_init() set it. When it cancels a
+> connector change work that has not run yet, it also leaves EVENT_PENDING
+> set, as only the work acknowledges the change and clears it.
+> 
+> That state outlives the registration. Three drivers unregister and then
+> register the same struct ucsi again: ucsi_glink when the remote
+> processor restarts, ucsi_ccg after flashing new firmware, and
+> ucsi_stm32g0 after a firmware update. The new registration then starts
+> with:
+> 
+> - A dangling ucsi->connector. If ucsi_init() fails before it publishes
+>   a new array, for example because the PPM does not come back from the
+>   reset, the next ucsi_unregister() walks the freed array and frees it
+>   again. ucsi_resume() and the power debugfs files also dereference it.
+> - Connector change notifications that look enabled. A connector change
+>   reported before ucsi_init() has registered the new connectors passes
+>   the check in ucsi_connector_change() and indexes the freed array.
+> - EVENT_PENDING possibly still set, so ucsi_connector_change() drops
+>   every later connector change, including the one that ucsi_init() reads
+>   from the CCI after it enables the notifications.
+> 
+> Clear ucsi->ntfy before tearing down the connectors, clear EVENT_PENDING
+> when a connector work is cancelled before it ran, and set
+> ucsi->connector to NULL once the array is freed, so that a new
+> registration starts from the same state as the first one.
+> 
+> Notifications that race with ucsi_unregister() itself are not covered.
+> As before, the glue driver has to stop delivering them before it
+> unregisters.
+> 
+> This patch was prepared with the help of an AI coding assistant.
+> 
+> Fixes: e32fd989ac1c ("usb: typec: ucsi: ccg: Move to the new API")
 
-On 12/11/2026 7:41 PM, Vincent Guittot wrote:
-> +static __always_inline
-> +void clear_entity_local_lag(struct cfs_rq *cfs_rq, struct task_struct *p, int flags)
-> +{
-> +	struct sched_entity *se = &p->se;
+That can not be the correct commit.
+
+The line cancelling the work was originally introduced in commit
+c1b0bc2dabfa ("usb: typec: Add support for UCSI interface").
+
+> Cc: stable <stable@kernel.org>
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/all/sashiko-outbox-239672@kernel.org/
+> Closes: https://lore.kernel.org/all/sashiko-outbox-248918@kernel.org/
+
+I'm not completely sure what from these reports you intend to fix?
+Both those commits are still pending. I think it's better we wait for
+those - both of them are fixes after all.
+
+Thanks,
+
+> Signed-off-by: Zhendong Liu <yzddmr6@gmail.com>
+> ---
+> Found by reading the code, and reported by the Sashiko AI review on two
+> other UCSI patches (the Closes: links). I have not reproduced the
+> use-after-free and have no reproducer. Build-tested only:
+> drivers/usb/typec/ucsi/ with W=1 (arm64, all UCSI glue drivers as
+> modules) on the base commit below, no new warnings.
+> 
+> This neither depends on nor conflicts with Jameson's "usb: typec: ucsi:
+> Enable notifications before registering connectors" v2 [1]. With that
+> patch ucsi_connector_change() checks ucsi->connector, so the NULL store
+> here is what keeps an early notification out, and clearing ucsi->ntfy
+> becomes redundant but harmless.
+> 
+> After this patch, a read of the power debugfs files between a new
+> ucsi_register() and the end of ucsi_init() finds a NULL ucsi->connector
+> instead of the freed array. Bertrand's pending NULL check [2] covers
+> that case.
+> 
+> I used an AI coding assistant for this work. It traced the leftover
+> state through the glue drivers and drafted this patch and changelog. I
+> have reviewed the change.
+> 
+> [1] https://lore.kernel.org/all/20261204012637.2469388-1-jthies@google.com/
+> [2] https://lore.kernel.org/all/20261010120357.4937-1-bertrand@jacquin.bzh/
+> ---
+>  drivers/usb/typec/ucsi/ucsi.c | 8 +++++++-
+>  1 file changed, 7 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+> index c605501aac5a..899708dccb62 100644
+> --- a/drivers/usb/typec/ucsi/ucsi.c
+> +++ b/drivers/usb/typec/ucsi/ucsi.c
+> @@ -2436,16 +2436,22 @@ void ucsi_unregister(struct ucsi *ucsi)
+>  	/* Disable notifications */
+>  	ucsi->ops->async_control(ucsi, cmd);
+>  
+> +	/* Ignore connector changes until ucsi_init() runs again */
+> +	ucsi->ntfy = 0;
 > +
-> +	WARN_ON_ONCE(se->on_rq);
-> +
-> +	if (unlikely(se->vlag == 0))
-> +		return;
-> +
-> +	/* Lag of migrating task is handled during migration */
-> +	if (flags & ENQUEUE_MIGRATED)
-> +		return;
-
-I'm wondering if we should preserve lag for enqueue from
-tg_unthrottle_up() too since otherwise, a throttle event that leaves
-cfs_rq idle will always favor the same set of tasks - the ones with
-shorter deadline - after wakeup if we reset the lag everytime.
-
-This can lead to tasks with longer deadline never running since the
-cfs_rq is throttled before it can run, and on returning, the ones
-with shorter deadlines will be preferred again unless I'm missing
-something.
-
-> +	/* CPU has been idle in between so the lag has been removed */
-> +	if (se->vlag_seq != cfs_rq->idle_seq) {
-> +		se->vlag = 0;
-> +		return;
-> +	}
-> +}
+>  	if (!ucsi->connector)
+>  		return;
+>  
+>  	for (i = 0; i < ucsi->cap.num_connectors; i++) {
+> -		cancel_work_sync(&ucsi->connector[i].work);
+> +		/* A cancelled connector change was never acknowledged */
+> +		if (cancel_work_sync(&ucsi->connector[i].work))
+> +			clear_bit(EVENT_PENDING, &ucsi->flags);
+>  		ucsi_unregister_port(&ucsi->connector[i]);
+>  		lockdep_unregister_key(&ucsi->connector[i].lock_key);
+>  	}
+>  
+>  	kfree(ucsi->connector);
+> +	ucsi->connector = NULL;
+>  }
+>  EXPORT_SYMBOL_GPL(ucsi_unregister);
+>  
+> 
+> ---
+> base-commit: 8e6abce7f32e9ef6b4300f461cdc004a8997d93e
+> change-id: 20261205-upstream3-ucsi-unregister-reset-718f426b54f2
+> 
+> Best regards,
+> --  
+> Zhendong Liu <yzddmr6@gmail.com>
+> 
+> 
 
 -- 
-Thanks and Regards,
-Prateek
-
+heikki
