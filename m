@@ -1,77 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797214654;
-	b=WmXK40mRXPXtJElCAC8PHav1+vPQz7VaTO3KZddFJX6IuYQYbGRD3mQ34XW3uIy74N7K
-	 8gz5OsS4ZHNafSH5gkxCS3avuBZ9VjjbhF0tqerjJbDHWHJuVOIqe6Rx3gk22+ONp+Nci
-	 Dgwtoj+sDwoeb7bCl6F+vATd0uDFNppY6jB2nMPR5WuA3JuRr6mpKzBy/KVrkfRb/AD98
-	 Vb44JAulpV6gwwUg/kNT+9pgbleu99aqUt7pNCTvCBNH5nthfn+wv4N4JUf/JLMXRJak3
-	 uxQnHZgVxAkNK1HpqPOBoLKWTe2j0iOCmJ6/PM+PrV5fa8rwKGd1CrqbabVW5V+6RPQ==
+	t=1797214656;
+	b=ZrFkcFpVTrxK1BBYqbdmjGNgNRNtjCue51QV8bmjwem0lkDYZt5ayOTs+SugB6B1P78e
+	 E0LfecMkOLz5/vpGzfL9CU4frLWFFM13lisiNsfXuChvYNYJaZz7+dFZCutn4DSkQzDI5
+	 NQoBCHKrhi552av/AVs0yonZR22d2jdEOnWRLL5kOtatqZh/aG9YnVGsN+PuVmff/JIyC
+	 s8pHgkJ55jN3ogeQcqjy6KieHi+iKVti/S5iYL2P8BasxzMXdIp4Vlly+1exL/yd1T8Vo
+	 Gd7T/hgYcMFrf3Dc/3QuB0cj3DBaZnvpQCMferqrxIoL4p/ASNXdhpYXZr2S10mZ35Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797214654;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Bs4o5gY7NNOel9m/2bMmuH+N51Sp+5NQ/GKW+LRZbGQ=;
-	b=cwhQlKimH3E+upOoYpaECAi0+d5NAHGatBxvVGuLf+TkG96j6RURtde5nS8rF8zM/G6B
-	 21fPFqn+g8LT9RnswHgyIfGo7S8P8QmeWQ/D3013erZMCE8sektv4H+l5dzlAP8tdGrOP
-	 yJmrBKLjFVwUpDm5xXi8BImKe513QxSiHpY3IwX5LUNWDKsqOCkbC4cGylLX8t8rklJxc
-	 bTrJLfDL712pHu3eDkYOPDxR3Z1d2vZL54ZTzdMTiFEZGLx2E1m98FnSUTG3GoJvNDT/Z
-	 gA89TMfPtDAJaj1xo+YiBlxUzD0WXw5kuyEAzXYTxJIQGc+/166FiC1AkaU7krVqnLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797214656;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=Cd6DZPOZVL9m2lqAPIKC/LQzthT5hTajl2dedhCaFYA=;
+	b=4IqbXkL/2KHeimh/fQGkY+qjga2OFvvtF1Dp/io0z08nX6cChOrW6/8U5HtWEbCT5Z7L
+	 GXdZgYIrb8zP4r2cmwjNzQAxDgyWXU9nt4/k0kwBKHxFRHIlcfTenYLcIhDSnKT8P/n3V
+	 OxrU1FtG0Yu3dVbu1omiwSOlWHXRywnLfkFmRU6aZiKTk/KjbQuxFMECLm7TgF4z3/Bo7
+	 MDRSwFct/LS6MhaK1h5m4eV0ZcMims5a9Coqv2/wCugF62ce7rUQ2UavHWPtzbnNRBSzT
+	 7f+JEqpJI923HkWoGPuHu4rT2bVOrwEixphd4ReF7+iAOHMQJ9pR3ks77UodewUxO9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VD2M+PFy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TsDaMBM9;
+	arc=none smtp.remote-ip=209.85.161.43
+Received: from mail-oo1-f43.google.com (mail-oo1-f43.google.com [209.85.161.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A0F85606A6B8;
-	Mon, 14 Dec 2026 02:17:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B29606A68B
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:17:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80B29606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VD2M+PFy
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id AD3901F01564;
-	Mon, 14 Dec 2026 02:17:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797214654;
-	bh=Bs4o5gY7NNOel9m/2bMmuH+N51Sp+5NQ/GKW+LRZbGQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VD2M+PFy+RcsugLCwKut2wtBFIz5JotwlgYBPabTyiqWJKnOWcMCZ7BJr/dJ/B1pi
-	 dmqLHxmyGSm5Q7MOPNbAmGFOqd28JY+BEP5mMUh/nuSMVHLqn6UDunccinQ0jZN0Ap
-	 q1a8qsHVmMtf2Ui+riGkqewbuBXr1wDCQOxarH8P4BQgp9DAWXUIiBafNYoyTEcDjn
-	 QmRsgTJjW+hcMKlRmvHSJo7Q5YcvPfcjXHzE/hhkIbBezdsSd5F3vYWkF/JaA7KP/z
-	 UXJ14dBdk4VzSxNWIK1nFFNEAQCAbXDFanhXymMbXzualDi0uL4hEb35G2W/+QlQ1M
-	 jc8i91iBWcBmQ==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Alec Brown <alec.r.brown@oracle.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	James Bottomley <James.Bottomley@HansenPartnership.com>,
-	James Morris <jmorris@namei.org>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Ross Philipson <ross.philipson@gmail.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>
-Subject: [PATCH v2 16/32] tpm: Validate the primary before returning its handle
-Date: Mon, 14 Dec 2026 04:14:03 +0200
-Message-ID: <20261214021420.1799762-17-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261214021420.1799762-1-jarkko@kernel.org>
-References: <20261214021420.1799762-1-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TsDaMBM9
+Received: by mail-oo1-f43.google.com with SMTP id 006d021491bc7-716d052dc23so1190766eaf.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 18:17:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797214655; x=1797819455; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Cd6DZPOZVL9m2lqAPIKC/LQzthT5hTajl2dedhCaFYA=;
+        b=TsDaMBM9un5nI02LT3W9qhU4LvMH1vlqpoDwqH0p6cCo8pPCjHs624TJVApU1k9dj0
+         DGWDH1vFGyuzjCxfEJY6RItpeD5oHQN6wpPOlxFzPS9+PY+FbmEcMUKnAX5uW9oAJ6Br
+         /VD89ywwYDZVQsTDY8WXjgkATrf1MnGVjP80G0vAlAboZeZU6VetirTO9aeaPhlWxUgh
+         fQIe8eJR49o03w8zfPMXgdQJ7tMUCwFZduqDDPzULsF0gQYGaSMR/5nO1nVhGFvpqT3Q
+         4gd1olF8WtI4eHOS0ZmFmiVZHiO/rnrhk6nbs1lZo9yAskwohauURVSaO0xCkfSzjwLD
+         miEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797214655; x=1797819455;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Cd6DZPOZVL9m2lqAPIKC/LQzthT5hTajl2dedhCaFYA=;
+        b=18uLBoYsFy5aPVDn0F+qHYvprwhQeB4b1pUGKSPJ7tNAnFmwSMWuXEi2r1AmU7k/xR
+         7BOKYtWQC/MmLHbBDuL4g9fr6BnPEgqHOkXdsBkIcTQEmQlu3zG0es4cCSposnlgjnBt
+         U9bps+NWshW4SR8pmySk7Id0SKoJW6UXROibRJCH7QZrPpKkUNSsJvtZAaj/TueyJxma
+         7hhVWpJRpkATzSOl8dGPpbX6nDzyl4RHH7T5Lh/lCTi0uxKhUbppfwOVK0rK/Bt7Ew7A
+         MMM5RjzDFFzOhY74cQwaKGaXJuQ4jR79GEXVUN6P6yVHk7oCWfb7g5/l5qesmCiSDdGC
+         KLaA==
+X-Forwarded-Encrypted: i=1; AL+hErHwQUWjU2y18Abq592yi7DA5f8YP7WvgiNz19E9Tg+QxazvT2/FfMrO79nlboeMY3stwTN4ycUTEryr70E=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8qzlMuOwdYzenmMgph/nct1NIvPgVCFLKTcPOOX4AzifUj9x2W
+	rtlwfMNgIqQhxhUMSDx15PJW6Aw8kNysEaIED4fpV+PlI7R4Y7qhUFNE
+X-Gm-Gg: AZFdTZeWzron82WYlAyN2kX3psTUer2VVHSFZ/hnEFIjwmOdrs1LV+DcE7XPZ3trwxj
+	eK90yYi8h2ZRFmJbTm6rfC6wytqELd6kX3OcVeeQW6Fp/p7aTvoUOpDMX/KsdhqudOm0TxRFbWn
+	UkWNe5Ug77JsstI4kbxPHUAy72Uo4knqPXEApd35yvf6vk87s2WtrDFdXa1nOHMheFpBD0scPpN
+	fDTTj9uCleBp05z33XfncEVg+yJgmifLLCyTxVn2ERdwtQt63Hq+82WuPLmVk7lmsjik6iJsuDU
+	+GiXCTO6lswOKBC7aUiZg1QzZlub18p2wpLLPPxjpHjX9mFeTCD2eiPvKQD95fyz7i+g8KxGUen
+	1cgfu4oV6MZ8w6tGfenxKd6i0uCjwdojeXFzFJahDacTVuFVSi58V2URJaj6/k34spDJ0eEIrVs
+	UIOkfXzm8Qs5Kf/4MXUXYGrynj/b55pM5EfuYq/ZGCG0mmnvX1mG9ebERGHP8Xin+Fq+OI7LMhC
+	F/POLqKuMqcUcIsDeA+sOnHwSL9wpQ23jCn58k1zfNZ8JXhtZdim5ODdhdZpLRD+MrMxYd4FCz1
+	DBiO6e0+8mkW8C3FhjeXemkZDDvyRtU7lI2bTjs+EY/maKNFx7wqB0AXf8KI0fCxhMVdp54pDtl
+	SavXDzh/WyoWngh/TVgWCo6GmRNdCLB69MVV8kilgD6uMcRkYe/0zIirpYXYG49k9/7+aHDHd2o
+	73PGGUQiHMNtYX9eGu2pwjw3UwLbhEPR1bmYmpaxdwuCZWe/EIVwsPeil33kW4fhPYumkhB0m22
+	Rk=
+X-Received: by 2002:a05:6820:2915:b0:71a:e7ec:1cdb with SMTP id 006d021491bc7-71c5fc04656mr5259729eaf.47.1797214655513;
+        Sun, 13 Dec 2026 18:17:35 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff5acca8c2sm3954068fac.9.2026.12.13.18.17.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 18:17:34 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Sun, 13 Dec 2026 19:17:05 -0700
+Subject: [PATCH v3 06/19] clocksource/drivers/cadence-ttc: Pair prescaler
+ writes with their clock change
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,323 +95,130 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-submit-clk-parent-abort-v1-v3-6-c1028917ac0d@gmail.com>
+References: <20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com>
+In-Reply-To: <20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com>
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>, 
+ Thomas Gleixner <tglx@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Michal Simek <michal.simek@amd.com>, 
+ Soren Brinkmann <soren.brinkmann@xilinx.com>, 
+ linux-arm-kernel@lists.infradead.org
+X-Mailer: b4 0.17-dev
 
-tpm2_parse_create_primary() publishes the handle and point coordinates
-before it has checked the complete reply. A later error can leave the
-transient primary loaded.
+A veto before the TTC has saved its prescaler can make ABORT overwrite
+the live control register with an earlier value. A rejected nested
+request can also overwrite the value needed by an outstanding change.
 
-Check the parameter and coordinate lengths, compute the name from the
-public area and compare it with the returned name. Publish the result
-only on success and flush the handle on failure.
+Validate the rate ratio and prescaler using local state. Reject zero
+rates before calculating the ratio. Save the old and new settings only
+once this notifier has reserved the change; restore on ABORT only if
+that PRE wrote the prescaler.
 
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Fixes: b3e90722f6f5 ("clocksource/cadence_ttc: Overhaul clocksource frequency adjustment")
+Cc: Thomas Gleixner <tglx@kernel.org>
+Cc: Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: Michal Simek <michal.simek@amd.com>
+Cc: Soren Brinkmann <soren.brinkmann@xilinx.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/char/tpm/tpm2-sessions.c | 180 +++++++++++++++----------------
- 1 file changed, 90 insertions(+), 90 deletions(-)
+ drivers/clocksource/timer-cadence-ttc.c | 36 ++++++++++++++++-----------------
+ 1 file changed, 18 insertions(+), 18 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
-index 944a9178ce4b..030994ae73b2 100644
---- a/drivers/char/tpm/tpm2-sessions.c
-+++ b/drivers/char/tpm/tpm2-sessions.c
-@@ -1158,21 +1158,23 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
- {
- 	struct tpm_header *head = (struct tpm_header *)buf->data;
- 	off_t offset_r = TPM_HEADER_SIZE, offset_t;
--	u16 len = TPM_HEADER_SIZE;
-+	u8 resp_name[TPM2_NULL_NAME_SIZE];
- 	u32 total_len = be32_to_cpu(head->length);
- 	u32 val32, param_len, keyhandle;
--	u16 val;
-+#ifdef CONFIG_TCG_TPM2_HMAC
-+	const u8 *ec_x, *ec_y;
-+#endif
-+	int rc = -EIO;
-+	u16 val, len;
+diff --git a/drivers/clocksource/timer-cadence-ttc.c b/drivers/clocksource/timer-cadence-ttc.c
+index 3c50d6892849..16ef62275787 100644
+--- a/drivers/clocksource/timer-cadence-ttc.c
++++ b/drivers/clocksource/timer-cadence-ttc.c
+@@ -82,6 +82,8 @@ struct ttc_timer {
+ 		container_of(x, struct ttc_timer, clk_rate_change_nb)
  
- 	if (!tpm_buf_read_u32(buf, &offset_r, &keyhandle))
- 		return -EIO;
+ struct ttc_timer_clocksource {
++	struct clk_notifier_guard clk_guard;
++	bool			prescaler_changed;
+ 	u32			scale_clk_ctrl_reg_old;
+ 	u32			scale_clk_ctrl_reg_new;
+ 	struct ttc_timer	ttc;
+@@ -245,9 +247,12 @@ static int ttc_rate_change_clocksource_cb(struct notifier_block *nb,
+ 	switch (event) {
+ 	case PRE_RATE_CHANGE:
+ 	{
+-		u32 psv;
++		u32 ctrl_reg, psv;
+ 		unsigned long factor, rate_low, rate_high;
  
--	if (handle)
--		*handle = keyhandle;
--	else
--		tpm2_flush_context(chip, keyhandle);
--
- 	if (!tpm_buf_read_u32(buf, &offset_r, &param_len))
--		return -EIO;
-+		goto err;
-+	if (total_len < TPM_HEADER_SIZE + 8 ||
-+	    param_len > total_len - TPM_HEADER_SIZE - 8)
-+		goto err_inval;
++		if (!ndata->old_rate || !ndata->new_rate)
++			return NOTIFY_BAD;
++
+ 		if (ndata->new_rate > ndata->old_rate) {
+ 			factor = DIV_ROUND_CLOSEST(ndata->new_rate,
+ 					ndata->old_rate);
+@@ -268,17 +273,9 @@ static int ttc_rate_change_clocksource_cb(struct notifier_block *nb,
  
- 	/*
- 	 * param_len doesn't include the header, but all the other
-@@ -1181,185 +1183,183 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
- 	 */
- 	param_len += TPM_HEADER_SIZE;
+ 		factor = __ilog2_u32(factor);
  
--	if (param_len + 8 > total_len)
--		return -EINVAL;
--
- 	if (!tpm_buf_read_u16(buf, &offset_r, &len))
--		return -EIO;
--
-+		goto err;
- 	offset_t = offset_r;
--	if (offset_r + len > tpm_buf_length(buf))
--		return -EINVAL;
--	if (name) {
 -		/*
--		 * now we have the public area, compute the name of
--		 * the object
+-		 * store timer clock ctrl register so we can restore it in case
+-		 * of an abort.
 -		 */
--		put_unaligned_be16(TCG_ALG_SHA256, name);
--		sha256(&buf->data[offset_r], len, name + 2);
--	}
-+	offset_r += len;
-+	if (offset_r > param_len || offset_r > tpm_buf_length(buf))
-+		goto err_inval;
+-		ttccs->scale_clk_ctrl_reg_old =
+-			readl_relaxed(ttccs->ttc.base_addr +
+-			TTC_CLK_CNTRL_OFFSET);
+-
+-		psv = (ttccs->scale_clk_ctrl_reg_old &
+-				TTC_CLK_CNTRL_PSV_MASK) >>
+-				TTC_CLK_CNTRL_PSV_SHIFT;
++		ctrl_reg = readl_relaxed(ttc->base_addr + TTC_CLK_CNTRL_OFFSET);
 +
-+	/*
-+	 * Now we have the public area, compute the name of the object.
-+	 */
-+	put_unaligned_be16(TCG_ALG_SHA256, resp_name);
-+	sha256(&buf->data[offset_t], len, resp_name + 2);
++		psv = (ctrl_reg & TTC_CLK_CNTRL_PSV_MASK) >> TTC_CLK_CNTRL_PSV_SHIFT;
+ 		if (ndata->new_rate < ndata->old_rate)
+ 			psv -= factor;
+ 		else
+@@ -288,13 +285,16 @@ static int ttc_rate_change_clocksource_cb(struct notifier_block *nb,
+ 		if (psv & ~(TTC_CLK_CNTRL_PSV_MASK >> TTC_CLK_CNTRL_PSV_SHIFT))
+ 			return NOTIFY_BAD;
  
- 	/* validate the public key */
- 	if (!tpm_buf_read_u16(buf, &offset_t, &val))
--		return -EIO;
-+		goto err;
+-		ttccs->scale_clk_ctrl_reg_new = ttccs->scale_clk_ctrl_reg_old &
+-			~TTC_CLK_CNTRL_PSV_MASK;
+-		ttccs->scale_clk_ctrl_reg_new |= psv << TTC_CLK_CNTRL_PSV_SHIFT;
++		if (!clk_notifier_prepare(&ttccs->clk_guard, ndata))
++			return NOTIFY_BAD;
  
- 	/* key type (must be what we asked for) */
- 	if (val != TCG_ALG_ECC)
--		return -EINVAL;
-+		goto err_inval;
++		ttccs->scale_clk_ctrl_reg_old = ctrl_reg;
++		ttccs->scale_clk_ctrl_reg_new = ctrl_reg & ~TTC_CLK_CNTRL_PSV_MASK;
++		ttccs->scale_clk_ctrl_reg_new |= psv << TTC_CLK_CNTRL_PSV_SHIFT;
++		ttccs->prescaler_changed = ndata->new_rate >= ndata->old_rate;
  
- 	if (!tpm_buf_read_u16(buf, &offset_t, &val))
--		return -EIO;
-+		goto err;
+ 		/* scale down: adjust divider in post-change notification */
+-		if (ndata->new_rate < ndata->old_rate)
++		if (!ttccs->prescaler_changed)
+ 			return NOTIFY_DONE;
  
- 	/* name algorithm */
- 	if (val != TCG_ALG_SHA256)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	if (!tpm_buf_read_u32(buf, &offset_t, &val32))
--		return -EIO;
-+		goto err;
- 
- 	/* object properties */
- 	if (val32 != TPM2_OA_NULL_KEY)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* auth policy (empty) */
- 	if (!tpm_buf_read_u16(buf, &offset_t, &val))
--		return -EIO;
--
-+		goto err;
- 	if (val != 0)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* symmetric key parameters */
- 	if (!tpm_buf_read_u16(buf, &offset_t, &val))
--		return -EIO;
--
-+		goto err;
- 	if (val != TCG_ALG_AES)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* symmetric key length */
- 	if (!tpm_buf_read_u16(buf, &offset_t, &val))
--		return -EIO;
--
-+		goto err;
- 	if (val != AES_KEY_BITS)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* symmetric encryption scheme */
- 	if (!tpm_buf_read_u16(buf, &offset_t, &val))
--		return -EIO;
--
-+		goto err;
- 	if (val != TCG_ALG_CFB)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* signing scheme */
- 	if (!tpm_buf_read_u16(buf, &offset_t, &val))
--		return -EIO;
--
-+		goto err;
- 	if (val != TCG_ALG_NULL)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* ECC Curve */
- 	if (!tpm_buf_read_u16(buf, &offset_t, &val))
--		return -EIO;
--
-+		goto err;
- 	if (val != TPM2_ECC_NIST_P256)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* KDF Scheme */
- 	if (!tpm_buf_read_u16(buf, &offset_t, &val))
--		return -EIO;
--
-+		goto err;
- 	if (val != TCG_ALG_NULL)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* extract public key (x and y points) */
- 	if (!tpm_buf_read_u16(buf, &offset_t, &val))
--		return -EIO;
--
--	if (val != EC_PT_SZ)
--		return -EINVAL;
-+		goto err;
-+	if (val != EC_PT_SZ || offset_t + val > offset_r)
-+		goto err_inval;
- #ifdef CONFIG_TCG_TPM2_HMAC
--	memcpy(chip->null_ec_key_x, &buf->data[offset_t], val);
-+	ec_x = &buf->data[offset_t];
- #endif
- 	offset_t += val;
- 
- 	if (!tpm_buf_read_u16(buf, &offset_t, &val))
--		return -EIO;
--
--	if (val != EC_PT_SZ)
--		return -EINVAL;
-+		goto err;
-+	if (val != EC_PT_SZ || offset_t + val > offset_r)
-+		goto err_inval;
- #ifdef CONFIG_TCG_TPM2_HMAC
--	memcpy(chip->null_ec_key_y, &buf->data[offset_t], val);
-+	ec_y = &buf->data[offset_t];
- #endif
- 	offset_t += val;
- 
--	/* original length of the whole TPM2B */
--	offset_r += len;
--
- 	/* should have exactly consumed the TPM2B public structure */
- 	if (offset_t != offset_r)
--		return -EINVAL;
--	if (offset_r > param_len)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* creation data (skip) */
- 	if (!tpm_buf_read_u16(buf, &offset_r, &len))
--		return -EIO;
--
-+		goto err;
- 	offset_r += len;
- 	if (offset_r > param_len)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* creation digest (must be sha256) */
- 	if (!tpm_buf_read_u16(buf, &offset_r, &len))
--		return -EIO;
--
-+		goto err;
- 	offset_r += len;
- 	if (len != SHA256_DIGEST_SIZE || offset_r > param_len)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* TPMT_TK_CREATION follows */
- 	/* tag, must be TPM_ST_CREATION (0x8021) */
- 	if (!tpm_buf_read_u16(buf, &offset_r, &val))
--		return -EIO;
--
-+		goto err;
- 	if (val != TPM2_ST_CREATION || offset_r > param_len)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* hierarchy */
- 	if (!tpm_buf_read_u32(buf, &offset_r, &val32))
--		return -EIO;
--
-+		goto err;
- 	if (val32 != hierarchy || offset_r > param_len)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* the ticket digest HMAC (might not be sha256) */
- 	if (!tpm_buf_read_u16(buf, &offset_r, &len))
--		return -EIO;
--
-+		goto err;
- 	offset_r += len;
- 	if (offset_r > param_len)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/*
- 	 * finally we have the name, which is a sha256 digest plus a 2
- 	 * byte algorithm type
- 	 */
- 	if (!tpm_buf_read_u16(buf, &offset_r, &len))
--		return -EIO;
-+		goto err;
-+	if (offset_r + len != param_len + 8 || len != sizeof(resp_name))
-+		goto err_inval;
-+	if (offset_r + len > tpm_buf_length(buf))
-+		goto err;
- 
--	if (offset_r + len != param_len + 8)
--		return -EINVAL;
--	if (len != SHA256_DIGEST_SIZE + 2)
--		return -EINVAL;
-+	if (memcmp(resp_name, &buf->data[offset_r], sizeof(resp_name)) != 0) {
-+		dev_err(&chip->dev, "primary key name comparison failed\n");
-+		goto err_inval;
-+	}
- 
- #ifdef CONFIG_TCG_TPM2_HMAC
--	if (memcmp(chip->null_key_name, &buf->data[offset_r],
--		   SHA256_DIGEST_SIZE + 2) != 0) {
--		dev_err(&chip->dev, "NULL Seed name comparison failed\n");
--		return -EINVAL;
-+	if (name == chip->null_key_name) {
-+		memcpy(chip->null_ec_key_x, ec_x, EC_PT_SZ);
-+		memcpy(chip->null_ec_key_y, ec_y, EC_PT_SZ);
-+	} else if (memcmp(chip->null_key_name, resp_name,
-+			  sizeof(resp_name)) != 0) {
-+		dev_err(&chip->dev,
-+			"NULL Seed name comparison failed\n");
-+		goto err_inval;
+ 		/* scale up: adjust divider now - before frequency change */
+@@ -304,7 +304,7 @@ static int ttc_rate_change_clocksource_cb(struct notifier_block *nb,
  	}
- #endif
+ 	case POST_RATE_CHANGE:
+ 		/* scale up: pre-change notification did the adjustment */
+-		if (ndata->new_rate > ndata->old_rate)
++		if (!clk_notifier_complete(&ttccs->clk_guard, ndata) || ttccs->prescaler_changed)
+ 			return NOTIFY_OK;
  
-+	if (name)
-+		memcpy(name, resp_name, sizeof(resp_name));
-+
-+	if (handle)
-+		*handle = keyhandle;
-+	else
-+		tpm2_flush_context(chip, keyhandle);
-+
- 	return 0;
-+
-+err_inval:
-+	rc = -EINVAL;
-+err:
-+	tpm2_flush_context(chip, keyhandle);
-+	return rc;
- }
+ 		/* scale down: adjust divider now - after frequency change */
+@@ -314,7 +314,7 @@ static int ttc_rate_change_clocksource_cb(struct notifier_block *nb,
  
- /**
+ 	case ABORT_RATE_CHANGE:
+ 		/* we have to undo the adjustment in case we scale up */
+-		if (ndata->new_rate < ndata->old_rate)
++		if (!clk_notifier_complete(&ttccs->clk_guard, ndata) || !ttccs->prescaler_changed)
+ 			return NOTIFY_OK;
+ 
+ 		/* restore original register value */
+
 -- 
-2.47.3
+2.53.0
 
