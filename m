@@ -1,111 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797249984;
-	b=n/G9eoyv1ejoFWgzsdoQnNDztYpw89dPEY8d6fHiwEsC4ZnR63xvjiU9RmNyYXsfd4s4
-	 yBFrvrhPzwJEWXt3L3X0spm/Ts+pCVquVTVHmlDT9EiUIEGQDYsoeIpKvnEm5Nxs6unbQ
-	 yoO1ko6p4pMCjTuPU6Ol6j11WrrHP8wIz5aTpHMtDtQQ29SCljWf8U68gDPK11ibY/BjP
-	 Sikt1gGgNLvlD2UF3UbcV3NCxl6jzjLz050ui9/WvTmlsp4ix7wV189WP5IrSPiyrmV6Q
-	 5WpbVFR/xFWJ9muxCPVuuK16eNjG4RIhh648VxXM4NtYinCCpnS1nvQP3ZiibRtvF9g==
+	t=1797250167;
+	b=Y0vOi6kTuwhcnPCLQkR6cTY4gltq0THj5YylsvBHEnwsmwpNwqWQW+03pEXs8Rlezjbx
+	 p1C7zN090UdhyjYehbyaQfkzyMWZiL1F1z+St+2BlSDcMIrFfVEOiDOMEV5do6ilH/vaN
+	 z6F5FpjLq5kbYcZFJqLqAcauLL605jM70yCIuUi1oUGM0O2rDH99LjbjNJ1u0G4EBQTAn
+	 8DYqcJUoNcpXl0rkSnFVetpZGOtCU4hJrPYs1EnCikQV+oynMNUGtft6yItwwIcG1mr7u
+	 eyIaqL2I32rZgv1nF1dx3eEG2pZxbkXdOermc5KlnLLs+qsbeVIlpgDf6MflpoBbgzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249984;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=nHQdmf2WiKIqfz5zrsCUsk4tZymSawmBfYDmwTBnj3M=;
-	b=Tj4zQs7fxePCjwxED9AC9DllvUAt+R5guBYj7oX7SfhqKUMR+axab9Ue769WlJgh1DK/
-	 axTjnjgXMhuXkfEtIQz7UbXmtNycTp9+4ZkJpJKcMcpxU2dt3WLVhRku9B3LjqYeVP65+
-	 6TLJx8So1reU6EmtaM46F75pkoXaa3WqbjzvgelHmwoqrUF03kOW+nOLJ6ZD+h8uoTu9I
-	 5ygvjeyIoUOJmfD3hQbZC/hKyZ77FcW5BeIJky3F5wdeUsiRPqAZXkNRxeWhR9bTOrjp7
-	 wscoGSFiE6YIt3JaFd+8KxaWQijABZQVOud436KCWoeIhx+9kX35JwhnCjeIY8n3P7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797250167;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=+I68jmznKhv0IIqOzf1poEn/LkgbSwF5A5IysNA6sqQ=;
+	b=hsp2wIK6dSP32hdS9YSI4NJar6keciWIijiDI7jJ+caoANZXcDA3fhVLJAOrAdjnFKGf
+	 +e7Sxxq8mU3ogV/jj0s6Cl+q9IEKaBrioJvCGUOqCaDM8cWxYy1xLCMtFFbTx7H8DkR80
+	 SXmNNkvx1h8Ke4Boa70HGyBgnyEuQdz4sQ73gmi8CPwzlJUIqHQDP94UndGS8fFZc8fR1
+	 8nalJnFpAu4cD93GECfwiqiaQl2lLvMJsVN2Jilqd1M/mkdSxfYDPrTVIfnKU8J+03yZv
+	 NR4NVsB4nmjonb39uUQ10bsJdknMMk+iH6GNdopETMEj+qcK1qWDFLqasRlql6vDtHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=koMIGBfn;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=b3P8taTP;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ndtQ492H;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 916E4606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:06:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 916E4606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D2DC606A31D;
+	Mon, 14 Dec 2026 12:09:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=koMIGBfn;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=b3P8taTP
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEBHlkx2785407
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:06:22 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	nHQdmf2WiKIqfz5zrsCUsk4tZymSawmBfYDmwTBnj3M=; b=koMIGBfnKzg/M/Hg
-	uz5odkMeik1d6KVlqmjhzHIXZhvn+FLx5vmj7jp7r1+gb6/7xnmXzz0ZjEn/iKer
-	rd7qIzeb0qJ9FXFfmSlRHy/A2JQwzVJ/6Ez7KxfmWa0fLW7ZvusRMtXCfhfepX+f
-	DiKaXoNFMcjISq/2lKOu3omfzGqpvy1LD7EyLSNn0tHGnznYaYu3FcMwTbFpz7fD
-	FLKEak2qSfnig4dSoKJaePqSSAtDUKJ9xCVbT5KrUMCj2ox45HTJoy/h17TfagMj
-	qIOK6oxxsqPBKr/u29/+j/lzcuEZJYIgX+4evrwdr3X0e2IOciO0hX7089Kilktf
-	gsRgNg==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jja1gsddj-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:06:22 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-550b1b21674so6978801cf.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 04:06:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797249982; x=1797854782; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nHQdmf2WiKIqfz5zrsCUsk4tZymSawmBfYDmwTBnj3M=;
-        b=b3P8taTPCpBFV5IRPO1SRNB/3G/+38c5dZJW5r5uZyko87+wmKkF1v+CR72Ec9gLBw
-         1ks/d4+dY/wxcL6mcB5ZimZIEKwM00w8Mq0+aSHJskfeGy1rQfi0J6xtBMUEaoVfopXg
-         NXrK7EeMJOSIA0oimaw3P5SIfulmF+MD9yrTOvzNeYa3F2U5Rqcvte1jIDbKgewnw1T+
-         /UTEyxrH0R9oxOpnnMwrmKu4Kf8IyGPs1AS0R1GOWDx5LoDlXNTJxfskbwGiLrGfyG8s
-         bCCYfmmybUr4q3ts0Ef9V6RTV7RK6h2SPxVsleGMNFCRMXJ8Em2Tm7LMWbak2xmQ7Hdo
-         jQew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797249982; x=1797854782;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nHQdmf2WiKIqfz5zrsCUsk4tZymSawmBfYDmwTBnj3M=;
-        b=1Uip16Lk5je0PH3cusDHd7KBbPO6IhVDjCb/FKfdyHNwtLrVHeOxNaq8+KBDkZ/WyX
-         YJEfO5Kum0jJ5/4MdLjjFRq5HuXqpgXdOpp1rkoC/8b3HaXyC5r9+CFeMhS/flB4/fML
-         eM4Ky5j7GyRj24b8iMz3LzbXtbgutiI6JwWdF/+MCr3RxUSpm7EenVTcqxL737fKoa4W
-         6Q66GjHnWZvX+qMTr5e7NX+KGWJYSqBZvqL8rz1fTyqPBf9/0GDWcvWkxF6pFeHi/Qmg
-         bjxLAB23/MTtbpzfo6KuspixJMHhCXlYlY4Tae3ZKFuMJTSbxHEmGJl3L7D+6i5d+PMg
-         HBZg==
-X-Forwarded-Encrypted: i=1; AL+hErFzYUlN8/p8Zy0TqQ/62LNds1wJoRkfyTRuobAkzoO3sO4N1RG9i7Z86fvFbyOIYC6yp3rU0ZTAmbt/RA0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8WkMFZA1gUa5ZD7uAX1ECqEfrVN8rC8FlvqcpnYlM3VTTU5e90
-	kFPTTtTEPUl0/6Db+rWbeYT52aycyv+JD26QNFluusd3as4mMoySuFX9HElMnh+l1JAWTo0CXJR
-	MUgPAJTJeV62UT+pTvm5VkKNRHURFvCVWj2K2heio388F/jyuMHyyB199XdBz2Py0PCA=
-X-Gm-Gg: AZFdTZfuOst8x4oBIZFUJXT/TU8mX6pUiDbY/9zfOg5eii3Auee+boxrpO/GGFNyNvG
-	wh3JVot5/tnWXdrXCbg5HJVzlYDCM43rjve5K/rTzXfz2wZSfZ3Y51DkQqk0Rg9u4wHUsA3MC2v
-	x5Ij6V0CrYwbERk20dkLDd9qme0rqe8Woacr4PcuBt7VSChnkVOY3u3o56K0Z0PugOR7qwe6ofv
-	RqYygvgsWfJHqhCE5EsTcRF1lIAVv9Ds4vlVPfPJ6JEe8O2FVjwJgsHMHLBGFB5zwdfN0d1vPMX
-	pXJsoP40YCmO+U235HSnoTp0JV+Ako9IyINT/9dviWH7KaJZMF4XjK1snfD7AlmVyY8h463LRKq
-	WpeMkIaIh0bSp+WI3nA08PnKKayY2P1aN7ys0dbF1ZVxSG8+QdV8e037gnRCCcpZBIZU9KhA=
-X-Received: by 2002:a05:622b:d7:20b0:54d:2f0d:a83f with SMTP id d75a77b69052e-55ea6b4b258mr128096251cf.3.1797249981802;
-        Mon, 14 Dec 2026 04:06:21 -0800 (PST)
-X-Received: by 2002:a05:622b:d7:20b0:54d:2f0d:a83f with SMTP id d75a77b69052e-55ea6b4b258mr128095681cf.3.1797249981135;
-        Mon, 14 Dec 2026 04:06:21 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017a44f3sm168132166b.45.2026.12.14.04.06.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 04:06:19 -0800 (PST)
-Message-ID: <2d5294f3-dbfc-4f0c-9219-92731f13b098@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 13:06:17 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ndtQ492H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30DB51F00936;
+	Mon, 14 Dec 2026 12:09:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797250167;
+	bh=+I68jmznKhv0IIqOzf1poEn/LkgbSwF5A5IysNA6sqQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ndtQ492HUpKEY2Vb/D0PZw5FssQu+467mlz81gH9ppUZbB05kVS5CZ2h3l+GEwwH5
+	 /tAX5JSgH5yamPMFWLIjPDSpSxJ6HR/yntIH/hzpr8TTdNk1uOYlTVzUseamnmdemW
+	 ubByywNKWw+Y6kh2xZrXGttlTZcVtjq+prnJtFPVnm54WTj+A7eEylw1q+zr4FMm42
+	 elTGzYCgrpjxttemyRji+UkiZ8Vex95wWuc9RgybnXarlbNcOwV0H6R7ohms5AB+yH
+	 48qqfp6j428HhaY4Bxk2FDgC7s7lDyiHtRdeqsFOWhWga4Dtvgq9sHkRnpttWG4Ygz
+	 AOnOrfgw0MFnA==
+Date: Mon, 14 Dec 2026 12:09:18 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Chris Mason <mason@kernel.org>
+Cc: akpm@linux-foundation.org, david@kernel.org, linux-mm@kvack.org, 
+	liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, surenb@google.com, 
+	mhocko@suse.com, jannh@google.com, pfalcato@suse.de, shakeel.butt@linux.dev, 
+	oleg@redhat.com, kees@kernel.org, peterz@infradead.org, mingo@redhat.com, 
+	juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com, 
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, 
+	kprateek.nayak@amd.com, tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, 
+	x86@kernel.org, hpa@zytor.com, ning.sun@intel.com, ardb@kernel.org, 
+	ilias.apalodimas@linaro.org, tboot-devel@lists.sourceforge.net, linux-efi@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm: make mm_count an atomic_long_t
+Message-ID: <ax_cRK_2PqWFFfrs@gremlin>
+References: <20261209214808.21440-1-mason@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,73 +64,236 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] soc: qcom: mdt_loader: Validate metadata sizes
- against the firmware
-To: Abel Vesa <abel.vesa@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Andy Gross <agross@kernel.org>,
-        Jeffrey Hugo <jeffrey.l.hugo@gmail.com>
-Cc: Jeff Hugo <jeff.hugo@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261206-mdt-loader-overflow-v1-0-9bf8e7781247@oss.qualcomm.com>
- <20261206-mdt-loader-overflow-v1-2-9bf8e7781247@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261206-mdt-loader-overflow-v1-2-9bf8e7781247@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0OCBTYWx0ZWRfXw+VwHVj9uHsl
- 0wjZbdUH/y7PLRpfQVoUWkaEG8LqPcm1lJsHTJdXZ/qBSdZZQSZgOeWYCalR+Ptlrg0tguo8mj6
- 7Xkx1fz6qOD4RSbtqQmS6H7G/eEb6jqDyHO4mfzP/3jiZol6pq4Kdw/BA4OgWOAjeRdTxmViZ/M
- tFXA8Z/ybwkuBaNAzLHWSS+A0ip6YIjX76D3EXGGLXLr3orrHBKzhNHgMWS5aSJqNGBIZiCFCoQ
- xM3pmTWT3JlBUEiBFlUurZgoRd72GNRwCpg1vRpohbRAI4pkWApXZKdjZWpIue7U0nJstYSjDeg
- i6MCVmPyCkv4kERW5YDBcQhpPQtDyEXr4Qqd0OZEhbgfhbljdEVRnjPtVVmQOhphfAXA5wlkzrV
- THIW0S84/+pMSWRqwP+VhezBagm/Yhd1zA/Rh0+xEeCh4woyehbnJ73/UCnFXMhYxabgw3IQu2l
- BDIXRNoJZLM+ZTik9/A==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0OCBTYWx0ZWRfX+blHDJ1bxMds
- t8mYuz5290nCcHZmEv6d52SPHPc/lmujpCrgmJmW7KLlh5s7FoTuRMNhEWlDWYAql3K+siQSRv/
- xHffJQBKz+iGRdQ08IkSfkxxdEpEsPk=
-X-Proofpoint-ORIG-GUID: lTn_ML_kHROJORTAxsSjA0mdsRlIAkfo
-X-Authority-Analysis: v=2.4 cv=Z4h5j3RA c=1 sm=1 tr=0 ts=6b1fdbbe cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=wJl3UhqZcG__NhVC61EA:9 a=QEXdDO2ut3YA:10
- a=dawVfQjAaf238kedN5IG:22
-X-Proofpoint-GUID: lTn_ML_kHROJORTAxsSjA0mdsRlIAkfo
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_03,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 malwarescore=0 spamscore=0 impostorscore=0 phishscore=0
- priorityscore=1501 lowpriorityscore=0 suspectscore=0 clxscore=1015
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612140048
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209214808.21440-1-mason@kernel.org>
 
-On 12/5/26 11:26 PM, Abel Vesa wrote:
-> qcom_mdt_read_metadata() copies the ELF header out of the loaded
-> firmware, using the p_filesz of the first program header as its size,
-> without checking that the firmware is actually that large. A bogus
-> p_filesz thus makes the memcpy() read beyond the end of the firmware
-> buffer.
-> 
-> On 32-bit platforms the size of the metadata buffer, ehdr_size +
-> hash_size, can also wrap around, resulting in a buffer too small for
-> the data copied into it. The same goes for the p_offset + hash_size
-> check deciding whether the hash segment is part of the loaded file,
-> which can let the memcpy() of the hash segment read out of bounds.
-> 
-> Reject ELF headers that are larger than the firmware, use size_add()
-> when sizing the metadata buffer and check the hash segment bounds in
-> 64 bits.
-> 
-> Fixes: 498b98e93900 ("soc: qcom: mdt_loader: Support loading non-split images")
-> Signed-off-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+On Wed, Dec 09, 2026 at 05:00:14PM -0500, Chris Mason wrote:
+> Once an mm_struct has more than 2^32 references, mmdrop() frees it
+> while it's still in use.
+>
+> mm_count is a 32-bit atomic_t that mmgrab() doesn't check for overflow.
+> Files like /proc/<pid>/mem hold a reference to the mm while open:
+>
+>     open 2^32 such files
+>       proc_mem_open()
+>         mmgrab()               /* mm_count wraps back to 1 */
+>     close one of them
+>       mem_release()
+>         mmdrop()               /* mm_count drops to 0 */
+>           __mmdrop()           /* frees the mm while it's in use */
+>
+> The fix used here is to widen mm_count to 64 bits on 64-bit kernels.
+>
+> Fixes: 6d08f2c71397 ("proc: make sure mem_open() doesn't pin the target's memory")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+
+Seems-reasonable, and the VMA locks have taught me respect for overflows :)
+so:
+
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+
 > ---
+> This is an AI generated fix, on top of v7.4-rc6.
+>
+>  arch/x86/kernel/tboot.c    | 2 +-
+>  drivers/firmware/efi/efi.c | 2 +-
+>  fs/proc/task_nommu.c       | 4 ++--
+>  include/linux/mm_types.h   | 5 ++++-
+>  include/linux/sched/mm.h   | 8 ++++----
+>  kernel/fork.c              | 2 +-
+>  mm/debug.c                 | 4 ++--
+>  mm/init-mm.c               | 2 +-
+>  mm/mmap_lock.c             | 2 +-
+>  mm/mmu_notifier.c          | 4 ++--
+>  10 files changed, 19 insertions(+), 16 deletions(-)
+>
+> diff --git a/arch/x86/kernel/tboot.c b/arch/x86/kernel/tboot.c
+> index 46b8f1f16676e..f60bf3a606c70 100644
+> --- a/arch/x86/kernel/tboot.c
+> +++ b/arch/x86/kernel/tboot.c
+> @@ -98,7 +98,7 @@ static struct mm_struct tboot_mm = {
+>  	.mm_mt          = MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, tboot_mm.mmap_lock),
+>  	.pgd            = swapper_pg_dir,
+>  	.mm_users       = ATOMIC_INIT(2),
+> -	.mm_count       = ATOMIC_INIT(1),
+> +	.mm_count       = ATOMIC_LONG_INIT(1),
+>  	.write_protect_seq = SEQCNT_ZERO(tboot_mm.write_protect_seq),
+>  	MMAP_LOCK_INITIALIZER(init_mm)
+>  	.page_table_lock =  __SPIN_LOCK_UNLOCKED(init_mm.page_table_lock),
+> diff --git a/drivers/firmware/efi/efi.c b/drivers/firmware/efi/efi.c
+> index 355d4cb0404e6..40c4df39a28be 100644
+> --- a/drivers/firmware/efi/efi.c
+> +++ b/drivers/firmware/efi/efi.c
+> @@ -62,7 +62,7 @@ extern unsigned long primary_display_table;
+>  struct mm_struct efi_mm = {
+>  	.mm_mt			= MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, efi_mm.mmap_lock),
+>  	.mm_users		= ATOMIC_INIT(2),
+> -	.mm_count		= ATOMIC_INIT(1),
+> +	.mm_count		= ATOMIC_LONG_INIT(1),
+>  	.write_protect_seq      = SEQCNT_ZERO(efi_mm.write_protect_seq),
+>  	MMAP_LOCK_INITIALIZER(efi_mm)
+>  	.page_table_lock	= __SPIN_LOCK_UNLOCKED(efi_mm.page_table_lock),
+> diff --git a/fs/proc/task_nommu.c b/fs/proc/task_nommu.c
+> index d362919f4f688..6873040da5bac 100644
+> --- a/fs/proc/task_nommu.c
+> +++ b/fs/proc/task_nommu.c
+> @@ -37,7 +37,7 @@ void task_mem(struct seq_file *m, struct mm_struct *mm)
+>  			size = vma->vm_end - vma->vm_start;
+>  		}
+>
+> -		if (atomic_read(&mm->mm_count) > 1 ||
+> +		if (atomic_long_read(&mm->mm_count) > 1 ||
+>  		    is_nommu_shared_mapping(vma->vm_flags)) {
+>  			sbytes += size;
+>  		} else {
+> @@ -47,7 +47,7 @@ void task_mem(struct seq_file *m, struct mm_struct *mm)
+>  		}
+>  	}
+>
+> -	if (atomic_read(&mm->mm_count) > 1)
+> +	if (atomic_long_read(&mm->mm_count) > 1)
+>  		sbytes += kobjsize(mm);
+>  	else
+>  		bytes += kobjsize(mm);
+> diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
+> index 1ed35d258d2e3..8bed6e47bd1dc 100644
+> --- a/include/linux/mm_types.h
+> +++ b/include/linux/mm_types.h
+> @@ -1224,8 +1224,11 @@ struct mm_struct {
+>  			 *
+>  			 * Use mmgrab()/mmdrop() to modify. When this drops to
+>  			 * 0, the &struct mm_struct is freed.
+> +			 *
+> +			 * User space can take more references than fit in an
+> +			 * int, for example by opening files in /proc/<pid>/.
+>  			 */
+> -			atomic_t mm_count;
+> +			atomic_long_t mm_count;
+>  		} ____cacheline_aligned_in_smp;
+>
+>  		struct maple_tree mm_mt;
+> diff --git a/include/linux/sched/mm.h b/include/linux/sched/mm.h
+> index d7c6a942aa7e0..2e5ca2b4d61b4 100644
+> --- a/include/linux/sched/mm.h
+> +++ b/include/linux/sched/mm.h
+> @@ -34,7 +34,7 @@ extern struct mm_struct *mm_alloc(void);
+>   */
+>  static inline void mmgrab(struct mm_struct *mm)
+>  {
+> -	atomic_inc(&mm->mm_count);
+> +	atomic_long_inc(&mm->mm_count);
+>  }
+>
+>  static inline void smp_mb__after_mmgrab(void)
+> @@ -47,11 +47,11 @@ extern void __mmdrop(struct mm_struct *mm);
+>  static inline void mmdrop(struct mm_struct *mm)
+>  {
+>  	/*
+> -	 * The implicit full barrier implied by atomic_dec_and_test() is
+> +	 * The implicit full barrier implied by atomic_long_dec_and_test() is
+>  	 * required by the membarrier system call before returning to
+>  	 * user-space, after storing to rq->curr.
+>  	 */
+> -	if (unlikely(atomic_dec_and_test(&mm->mm_count)))
+> +	if (unlikely(atomic_long_dec_and_test(&mm->mm_count)))
+>  		__mmdrop(mm);
+>  }
+>
+> @@ -74,7 +74,7 @@ static inline void __mmdrop_delayed(struct rcu_head *rhp)
+>  static inline void mmdrop_sched(struct mm_struct *mm)
+>  {
+>  	/* Provides a full memory barrier. See mmdrop() */
+> -	if (atomic_dec_and_test(&mm->mm_count))
+> +	if (atomic_long_dec_and_test(&mm->mm_count))
+>  		call_rcu(&mm->delayed_drop, __mmdrop_delayed);
+>  }
+>  #else
+> diff --git a/kernel/fork.c b/kernel/fork.c
+> index 6d7ca36f26117..e49df08f2d133 100644
+> --- a/kernel/fork.c
+> +++ b/kernel/fork.c
+> @@ -1076,7 +1076,7 @@ static struct mm_struct *mm_init(struct mm_struct *mm, struct task_struct *p)
+>  	mt_init_flags(&mm->mm_mt, MM_MT_FLAGS);
+>  	mt_set_external_lock(&mm->mm_mt, &mm->mmap_lock);
+>  	atomic_set(&mm->mm_users, 1);
+> -	atomic_set(&mm->mm_count, 1);
+> +	atomic_long_set(&mm->mm_count, 1);
+>  	seqcount_init(&mm->write_protect_seq);
+>  	mmap_init_lock(mm);
+>  	INIT_LIST_HEAD(&mm->mmlist);
+> diff --git a/mm/debug.c b/mm/debug.c
+> index 655e6bcc0e8d9..d000878154fec 100644
+> --- a/mm/debug.c
+> +++ b/mm/debug.c
+> @@ -172,7 +172,7 @@ void dump_mm(const struct mm_struct *mm)
+>  {
+>  	pr_emerg("mm %px task_size %lu\n"
+>  		"mmap_base %lu mmap_legacy_base %lu\n"
+> -		"pgd %px mm_users %d mm_count %d pgtables_bytes %lu map_count %d\n"
+> +		"pgd %px mm_users %d mm_count %ld pgtables_bytes %lu map_count %d\n"
+>  		"hiwater_rss %lx hiwater_vm %lx total_vm %lx locked_vm %lx\n"
+>  		"pinned_vm %llx data_vm %lx exec_vm %lx stack_vm %lx\n"
+>  		"start_code %lx end_code %lx start_data %lx end_data %lx\n"
+> @@ -198,7 +198,7 @@ void dump_mm(const struct mm_struct *mm)
+>  		mm, mm->task_size,
+>  		mm->mmap_base, mm->mmap_legacy_base,
+>  		mm->pgd, atomic_read(&mm->mm_users),
+> -		atomic_read(&mm->mm_count),
+> +		atomic_long_read(&mm->mm_count),
+>  		mm_pgtables_bytes(mm),
+>  		mm->map_count,
+>  		mm->hiwater_rss, mm->hiwater_vm, mm->total_vm, mm->locked_vm,
+> diff --git a/mm/init-mm.c b/mm/init-mm.c
+> index a1bb2c2d0284a..c48d3b1b0af65 100644
+> --- a/mm/init-mm.c
+> +++ b/mm/init-mm.c
+> @@ -33,7 +33,7 @@ struct mm_struct init_mm = {
+>  	.mm_mt		= MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, init_mm.mmap_lock),
+>  	.pgd		= swapper_pg_dir,
+>  	.mm_users	= ATOMIC_INIT(2),
+> -	.mm_count	= ATOMIC_INIT(1),
+> +	.mm_count	= ATOMIC_LONG_INIT(1),
+>  	.write_protect_seq = SEQCNT_ZERO(init_mm.write_protect_seq),
+>  	MMAP_LOCK_INITIALIZER(init_mm)
+>  	.page_table_lock =  __SPIN_LOCK_UNLOCKED(init_mm.page_table_lock),
+> diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
+> index 9f2c66df0a896..e569dfa2f8f21 100644
+> --- a/mm/mmap_lock.c
+> +++ b/mm/mmap_lock.c
+> @@ -569,7 +569,7 @@ static void mmdrop_async_fn(struct work_struct *work)
+>
+>  void mmdrop_async(struct mm_struct *mm)
+>  {
+> -	if (unlikely(atomic_dec_and_test(&mm->mm_count))) {
+> +	if (unlikely(atomic_long_dec_and_test(&mm->mm_count))) {
+>  		INIT_WORK(&mm->async_put_work, mmdrop_async_fn);
+>  		schedule_work(&mm->async_put_work);
+>  	}
+> diff --git a/mm/mmu_notifier.c b/mm/mmu_notifier.c
+> index a7bae5de5fedc..dbd179630bc86 100644
+> --- a/mm/mmu_notifier.c
+> +++ b/mm/mmu_notifier.c
+> @@ -852,7 +852,7 @@ void __mmu_notifier_subscriptions_destroy(struct mm_struct *mm)
+>  void mmu_notifier_unregister(struct mmu_notifier *subscription,
+>  			     struct mm_struct *mm)
+>  {
+> -	BUG_ON(atomic_read(&mm->mm_count) <= 0);
+> +	BUG_ON(atomic_long_read(&mm->mm_count) <= 0);
+>
+>  	if (!hlist_unhashed(&subscription->hlist)) {
+>  		/*
+> @@ -885,7 +885,7 @@ void mmu_notifier_unregister(struct mmu_notifier *subscription,
+>  	 */
+>  	synchronize_srcu(&srcu);
+>
+> -	BUG_ON(atomic_read(&mm->mm_count) <= 0);
+> +	BUG_ON(atomic_long_read(&mm->mm_count) <= 0);
+>
+>  	mmdrop(mm);
+>  }
+>
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-
-Konrad
+--
+Cheers, Lorenzo
