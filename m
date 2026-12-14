@@ -1,54 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246585;
-	b=oh+Akk0W92SdzrQ62v/5fhYdYF2HcVLT6MwuEXkZQauwsVkH9SLqUC9i7sqLP1YmEc2Y
-	 zvw5LAmRCwXTSg1ssrEQaTZ5e+j6YAnxoQCPnRtTiHjGziXRo6gQLcMeduHRsYqiN+huo
-	 N02Qv5ohE2S8ial9yu7twL8GhH5/OAhvoswCTc8j3GIz49wJi9DKo/Wnt3OWXZ9To0rJn
-	 KswnLwmenqPsMrVOPrYaCM+OM64YU0ASXJf12xlIHy3vwUrut3+qihqBx+zpEDwgEWaAy
-	 vIHRog00qpfqwlSu7YDsU0o+tABT6PQvsZpkjWMwCmsa36b+XU6UQHr/3kmRHH0eVUw==
+	t=1797246597;
+	b=Zqqe0WDwvA7YaMiMr2Zlox2OmZwhHd+hkb9IUnh67geJbpXhqvNytxVz5mFGhTH3Ff+j
+	 knR7lRUtFPKrK5ckW93OtupJyZFfcUPZPZnN0Gs/p1su4xIifqg2tTAdSvWHH8uSyaaK8
+	 2JJgHZrdxYT33EODrxAolvBwqRHhTBw2HLtY7/AbUFr546H7OWC9FzQcCDDwu0DipzEM/
+	 jat9EDg0SxwD2Yf+vrG0Vlrn/L+G4WGuw2oj89OOYKrikbiiz9MDkt8pPy/UUpy17VDkJ
+	 3PDIsgTtmWpbwOaKEoESKZnhjqZmNtCrNoW3nLmOdXOOiCXte2uqXDrId5WsfDgyKdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246585;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=dcoEPGOqEh2ADh1wfbIfovuFkZuyGPWi1drjsoheizA=;
-	b=pKeJh28Zjk4AZow/R7eaBcqSaKkkB9sX3dQ80KvazXkqDqWJu8Jc3Fn8aChSZJcm8pBy
-	 +Y87Ez+3wuJLOrM7XsHfS/pAMxZbL1T2S6T67Vt5r6NBhXQ3WiHRtZUM8whpRHsqPWW6v
-	 U7Cf2V8P1Pb6tTlAoOTKGycRo3GANA+CjvxoWzNXKESnZth5hMldpGEdf+o2/4iAAq2tO
-	 DQdbI2ibbrYocAb4kZW/BKwAGbgTHrIVLF++blGSy//LI+ySTjAK55uqKEko0hn6habOL
-	 8YnA77BDS4iG3B3WSt8nvj3QQFx9x6ef4NP4uGvhXhECeficmcNtakvDuExSzJbofYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246597;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=tZlLSsGBrMadxV4ifBsLuQaHiFhFtF6lVpckd36aAnM=;
+	b=iBonIWoj41lnjfuJ82czYTKvrIHoWpYnDwkor9u+RBPQEDSqb5MkEAxnP6b0DZMEKLS1
+	 rO+AIp4tPXfpVmFMsZIbPr9SE64q6Btta6eFT41NOMpiTxLmokaGc+lEpkozPKHad1+2O
+	 eQZDgDNmV1W6mOmXUt6xaOiYpxxjKYaGuFwKogYm8d41MJT3hCLvlnplbdXYuXoNHsY5P
+	 y21Izs7RP7zcTf+Pd3O27erSaSafJHSjmLHYup7404u6+Bk0seroe5PecRQhkBB/6E7O7
+	 Rsx4jjZaXDCYFYteXaFYsJ6PxQNVwyXbEtAIUr3QIHNcpOwvYwpFs18jaS6qJvHo9+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jPcEQyDb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aioFR+I1;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E45E606BB46
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:09:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F62606B0CA;
+	Mon, 14 Dec 2026 11:09:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1F62606B0CA
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jPcEQyDb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32A5C1F00936;
-	Mon, 14 Dec 2026 11:09:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797246585;
-	bh=dcoEPGOqEh2ADh1wfbIfovuFkZuyGPWi1drjsoheizA=;
-	h=From:To:Cc:Subject:Date;
-	b=jPcEQyDbEtD5mA9WtbrnZwyC5IEqjBqSo5OCsZ3n85j9NRjrR1AJLFgQIrLB1Jdb2
-	 28CEKiojPvZPbrhrkJ94qYJzfClOAG7nR23Pqa630sAoOwgQp6rMislgn8TlpePtn9
-	 464JNTfBCzg/tBoKq2suqjlzSLcmCQ+fXw03i+iL2ndA/jQMejLpfelwR4XYaAyUyg
-	 6Tcx+L/52guyHPDAUcE/QRAQ28kOfeNU1Z/Q0tfoy9DSg7fIEsCr/3CsIf+XiSOcn4
-	 neg2386Q8TyWs2XFlM3Jv0CcmyWcDl7qptRcdwRU8qYdt726LPUyKNzIxNwVNtCj5H
-	 3aNU/30MMOP2Q==
-From: Chao Yu <chao@kernel.org>
-To: jaegeuk@kernel.org
-Cc: linux-f2fs-devel@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	Chao Yu <chao@kernel.org>,
-	kernel test robot <lkp@intel.com>
-Subject: [PATCH] f2fs: cache: use refcount_t for f2fs_cached_block.refcount
-Date: Mon, 14 Dec 2026 11:09:34 +0000
-Message-ID: <20261214110933.3293047-2-chao@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aioFR+I1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797246597; x=1828782597;
+  h=from:to:cc:in-reply-to:references:subject:message-id:
+   date:mime-version:content-transfer-encoding;
+  bh=tZlLSsGBrMadxV4ifBsLuQaHiFhFtF6lVpckd36aAnM=;
+  b=aioFR+I1ZiDorzPqXlZk8y6O4JxjfI4Kjfb3v1ADK2TMHSYu2ghooyLW
+   Eq876AFxYdfpk8AYY4Iu/LxS6LIqqp3L9CAWZ84fKpObo7sqOiCAAfKaI
+   1ZOIrkKjtWlZILn4c+UkHlF0BmE6NTQGHlL5xB8j3HZbeQD+liE9pdSzV
+   CCeVRUAbwROg60CHZ1nYFZru+AIgBz2gA8Uq94ewRlmJNpIkaVAnyHxwO
+   tBY/KdlJP5HrOOVn6N+PADPnMet2W5sA9zTLNWRFiw1oftPY2TTfjmAJJ
+   kj3qhchmj45SiZvfUXX0Tqh/vzqKQK9rbbxCVoglTNKSGhfWbuB6GWCew
+   Q==;
+X-CSE-ConnectionGUID: pyzKsbGoSVm0dtV0tG80YA==
+X-CSE-MsgGUID: RtepV22xT3uZnZPuKgPMig==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6282713"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6282713"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:09:49 -0800
+X-CSE-ConnectionGUID: kb0fl+5ARtCCSk8yXCja1A==
+X-CSE-MsgGUID: o9qMYIZtRXmMhV/MxZzkww==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="18332946"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:09:47 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Muralidhara M K <muralidhara.mk@amd.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ muthusamy.ramalingam@amd.com
+In-Reply-To: <20261214062539.3017558-1-muralidhara.mk@amd.com>
+References: <20261214062539.3017558-1-muralidhara.mk@amd.com>
+Subject: Re: [PATCH v5] platform/x86/amd/hsmp: Validate num_args before the
+ fd-mode gate in hsmp_ioctl_msg()
+Message-Id: <179724658200.9747.13802009653817040903.b4-ty@b4>
+Date: Mon, 14 Dec 2026 13:09:42 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,133 +80,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-From: Chao Yu <chao@kernel.org>
+On Mon, 14 Dec 2026 11:55:39 +0530, Muralidhara M K wrote:
 
-Kernel test robot reports a coccinelle warning:
+> is_get_msg() reads msg.args[0]'s CHECK_GET_BIT to tell GET and SET apart
+> for HSMP_SET_GET messages, but hsmp_ioctl_msg() calls it before
+> validate_message() (reached later through hsmp_send_message()) checks
+> that msg.num_args matches desc->num_args. A request with num_args = 0
+> for such a message reaches is_get_msg() anyway, so args[0] is read even
+> though the request does not carry it.
+> 
+> [...]
 
-  fs/f2fs/cache.c:147:5-24: WARNING: atomic_dec_and_test variation before object free at line 148.
+Thank you for your contribution, it has been applied to my local
+review-ilpo-next branch. Note it will show up in the public
+platform-drivers-x86/review-ilpo-next branch only once I've pushed my
+local branch there, which might take a while.
 
-Convert f2fs_cached_block->refcount from atomic_t to refcount_t and
-initialize the radix tree reference with refcount_set(&e->refcount, 1)
-upon insertion in f2fs_insert_cache(), so that refcount_inc()/
-refcount_add()/refcount_dec()/refcount_dec_and_test()/
-refcount_sub_and_test() can be used for reference counting and
-saturation protection.
+FYI [if applicable to your patch], as per Linus' policy change, also
+fixes are mostly routed through for-next unless the fix is for a
+commit introduced in the most recent cycle or is clearly a regression
+fix.
 
-Fixes: 4e80250bcfbc ("f2fs: cache: implement metadata cache")
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261212215246.InZo46N3-lkp@intel.com/
-Signed-off-by: Chao Yu <chao@kernel.org>
----
- fs/f2fs/cache.c | 24 ++++++++++--------------
- fs/f2fs/cache.h |  3 ++-
- 2 files changed, 12 insertions(+), 15 deletions(-)
+The list of commits applied:
+[1/1] platform/x86/amd/hsmp: Validate num_args before the fd-mode gate in hsmp_ioctl_msg()
+      commit: 6bca816b86dc4f21d28920567128324249f400f8
 
-diff --git a/fs/f2fs/cache.c b/fs/f2fs/cache.c
-index f22acf3e51ff..543ae8d3beae 100644
---- a/fs/f2fs/cache.c
-+++ b/fs/f2fs/cache.c
-@@ -127,15 +127,12 @@ void f2fs_start_cache_writeback(struct f2fs_cached_block *entry)
- 
- static void f2fs_cache_pin(struct f2fs_cached_block *entry)
- {
--	atomic_add(F2FS_CACHE_PIN_BIAS, &entry->refcount);
-+	refcount_add(F2FS_CACHE_PIN_BIAS, &entry->refcount);
- }
- 
- static void f2fs_cache_unpin(struct f2fs_cached_block *entry)
- {
--	int ref = atomic_sub_return(F2FS_CACHE_PIN_BIAS, &entry->refcount);
--
--	WARN_ON_ONCE(ref < 0);
--	if (!ref)
-+	if (refcount_sub_and_test(F2FS_CACHE_PIN_BIAS, &entry->refcount))
- 		f2fs_free_cache(entry);
- }
- 
-@@ -158,13 +155,13 @@ void f2fs_end_cache_writeback(struct f2fs_cached_block *entry)
- 	f2fs_cache_unpin(entry);
- }
- 
--static int f2fs_cache_refcount(struct f2fs_cached_block *entry)
-+static unsigned int f2fs_cache_refcount(struct f2fs_cached_block *entry)
- {
--	return atomic_read(&entry->refcount);
-+	return refcount_read(&entry->refcount);
- }
- 
- /* the number of regular references, excluding the temporary ones */
--static int f2fs_cache_users(struct f2fs_cached_block *entry)
-+static unsigned int f2fs_cache_users(struct f2fs_cached_block *entry)
- {
- 	return f2fs_cache_refcount(entry) & (F2FS_CACHE_PIN_BIAS - 1);
- }
-@@ -184,13 +181,12 @@ static void f2fs_free_cache(struct f2fs_cached_block *entry)
- 
- void f2fs_cache_get(struct f2fs_cached_block *entry)
- {
--	atomic_inc(&entry->refcount);
-+	refcount_inc(&entry->refcount);
- }
- 
- static bool f2fs_cache_put(struct f2fs_cached_block *entry)
- {
--	WARN_ON_ONCE(!f2fs_cache_refcount(entry));
--	if (atomic_dec_and_test(&entry->refcount)) {
-+	if (refcount_dec_and_test(&entry->refcount)) {
- 		f2fs_free_cache(entry);
- 		return true;
- 	}
-@@ -225,7 +221,7 @@ static struct f2fs_cached_block *f2fs_create_cache(
- 	}
- 	entry->index = index;
- 
--	atomic_set(&entry->refcount, 0);
-+	refcount_set(&entry->refcount, 0);
- 	if (!IS_COMPRESS_CACHE(cache))
- 		entry->next_entry = NULL;
- 	else
-@@ -260,7 +256,7 @@ static struct f2fs_cached_block *f2fs_insert_cache(
- 		f2fs_bug_on(cache->sbi, ret);
- 
- 		/* radix tree referenced cache entry */
--		f2fs_cache_get(e);
-+		refcount_set(&e->refcount, 1);
- 		f2fs_bug_on(cache->sbi, !list_empty(&e->list));
- 		list_add_tail(&e->list, &cache->lru_list);
- 		cache->num_entries++;
-@@ -488,7 +484,7 @@ static void f2fs_do_truncate_cache(struct f2fs_cached_block *entry,
- 	entry->cache = NULL;
- 	cache->num_entries--;
- 
--	atomic_dec(&entry->refcount);
-+	refcount_dec(&entry->refcount);
- 	f2fs_bug_on(cache->sbi, !f2fs_cache_refcount(entry));
- 
- 	f2fs_bug_on(cache->sbi, list_empty(&entry->list));
-diff --git a/fs/f2fs/cache.h b/fs/f2fs/cache.h
-index cd017c1b188f..5f5e1612ffd0 100644
---- a/fs/f2fs/cache.h
-+++ b/fs/f2fs/cache.h
-@@ -13,6 +13,7 @@
- #include <linux/spinlock.h>
- #include <linux/wait.h>
- #include <linux/types.h>
-+#include <linux/refcount.h>
- 
- struct f2fs_rwsem;
- struct f2fs_io_info;
-@@ -29,7 +30,7 @@ struct f2fs_cached_block {
- 	unsigned long index;		/* key in radix tree, (meta/compress: pba, node: nid) */
- 	unsigned long state;		/* cache entry state (e.g., Dirty, UpToDate) */
- 	void *data;			/* blocksize-aligned memory (4KB or 16KB) */
--	atomic_t refcount;		/* reference count */
-+	refcount_t refcount;		/* reference count */
- };
- 
- struct f2fs_sb_info;
--- 
-2.49.0
+--
+ i.
 
