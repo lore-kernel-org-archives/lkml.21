@@ -1,69 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262849;
-	b=S6tjQjdq3mHXFxLZbT28zgJQsgHu2Dkjv7WfLsV4CWFmJcrqTlopk6tHErGo/npWPR4X
-	 m6FuJvi/11iWalvQarPHttBiZdkJGm8KtG4FsS+AmPBLMohO5i2v0jRzTKmjECod9byZq
-	 NT93WI4am5lbScfPfEcFDE6rL6o/jb7mUvlZt1KH4mttzC13kZgl0MKD1SDCD/X5KmkS5
-	 1Mtx8lQsnwsFRWVIr9L2Q8sQXQxz3xx6uzoYfTjVQ2LFaAXLbSDbn3SunfAQ0+GMYiH+2
-	 x04fZAGij9Pe97vtaeSQ1WBEzE8++4oLglP/vWXYNLchi03+APTu8N6DB5dv5JLy5MA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262849;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 User-Agent;
-	bh=uvViAd8Q4ESIh5+LcDVYBn5EBs22y1sKeslYNNAYj+w=;
-	b=D+v5TmjFIEWLd/YGYdC4ZMVoV5Q+qVingRO/URVCCP8XEkDvZE+NLIqmkNjs9erWVyEO
-	 jsYneFQu7wBfrA0yNznZfTwlPvqfgkNZ49/HUyQuNYwt++857M9rewGgEunPc6LqJP1Zr
-	 Karpb4++zW32HYxDQRcM/PafxUfl+PYClxUO3KfuXteocGMiYX7wmpzgEQamKc2ujgdPE
-	 MLv9SyxTbxHSbbzOU5RkkXnXH4FJFve0gR2XW9F2U/AblV6Tv6DgzbpNSwPWA8kKoIMdv
-	 FTzKZFM3SdwlPaVnSr+u/J/a9fPCt0a8U4dSiAvNqUTN9WrIEyttpHqWzFNN+ZS249Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N369QnMd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.221.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797262939;
+	b=jR0a/8DevxwaKZKF0wFoCb+kLxEWyy8FLxJ2XExm99QT6m4HJ/LLEpjdyYDJvngnqlh3
+	 KvWXnUh1stjByLX0zif6kzlA9rxeeyNW6FIvoA5jmaOj7HbijFYyv/WtAtGfmMu9mjLfP
+	 /NOHIYa15/o8I5CeGoexkp/C8kjc1tmolctj0GNsbolMwHCLoTKq7SeN/JWZtpSutOo8W
+	 R094LZyzY56Yb5H7b7Y+mczNfh8pYlrGylD0q1vLld7Yk+UHPjAgXAIbzNK3V+egdhSit
+	 AxqLN2ORi9AvMC9MmzQ7ScS8lGxc2B33eHQNVdTTqPPoMOMx2QcJ1M/DuW3Nc6Gza0Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262939;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=sWohNH+Estjrh1ZH1n8VLoZnJ3mfe+ezGsiu5qbrIlw=;
+	b=zohZid6n4hf8QSAsphPT+4FxLezlKier3bqlhLAEqZ2vvq8vpl4wZfF/Pr3KZTj5pUG2
+	 HRr6W1jMe9g3jl/nF1SFoUjmQ2h13wEl2YPyU/MgZjP24U4eUwJzI7hibWHCi5TfwI3SX
+	 6ifTs4tZJvDSmEcn9NWCnC2TUO33BIu/dhNSw09MjZAw7ChddahEFO86x0EfXFFloYgRX
+	 s+qubE7PxFjOpp2wri2NOaGc1pdK2q34wHCcHZXQkMMqAWotQY5On+QPv2O0A7RRf7Fgh
+	 duqPST+t2hzvGiGuR1SK3qxJayXrdYQsmFtVVCoehuN41iSZZljl5vFQGjKGWFNKFmA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="X+1T/Ayo";
+	arc=fail smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEC44606A31D;
-	Mon, 14 Dec 2026 15:40:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41F82606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:42:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41F82606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N369QnMd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A4A71F00936;
-	Mon, 14 Dec 2026 15:40:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797262848;
-	bh=uvViAd8Q4ESIh5+LcDVYBn5EBs22y1sKeslYNNAYj+w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=N369QnMds141jkvhNYSw9pAA2DclYV3rmKzkThfzpclgbwqO3n82cDym0kDW9J9jR
-	 7fDQzGLjCSLsIs759n1OkuSmDdsHAyytSEen4ZB7H0hXxpnfvVrBgbNvTfWsI4emjL
-	 PBoh5zrazmB0h1zw0mfAP7E1G8LDRSG0nHBjYXwhqykc3w5tnNst0DDdDAv5PtQdhM
-	 lm5P/XnpIrCnS9rq4fa3hYJ1Noh9fcwRpu14whbGNXBmMtLiChKptOWCmB9Jel1hLz
-	 Il7spg+C4/bButIfe/l4gkwmlcexuj5XQpx3s3Dyhxq/a3ijmkD4tjZpIKHyrBin8P
-	 uL8G+0Bdh17WQ==
-Date: Mon, 14 Dec 2026 10:40:45 -0500
-From: Brian Masney <masneyb@kernel.org>
-To: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
-Cc: Cristian Marussi <cristian.marussi@arm.com>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-doc@vger.kernel.org,
-	Alberto Ruiz <aruizrui@redhat.com>,
-	linux-arm-kernel@lists.infradead.org,
-	Christophe Lizzi <clizzi@redhat.com>, linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org, arm-scmi@vger.kernel.org,
-	Eric Chanudet <echanude@redhat.com>,
-	Enric Balletbo <eballetb@redhat.com>,
-	NXP S32 Linux Team <s32@nxp.com>, Jonathan Corbet <corbet@lwn.net>
-Subject: Re: [PATCH RFC 0/2] firmware: arm_scmi: clock: stop discovering
- every clock at boot
-Message-ID: <ayAN_djozRUDTSU_@x1g10>
-References: <20261113-b4-scmi-clk-on-demand-v1-0-7fd162097b57@oss.nxp.com>
- <f04dd615-665c-4b29-bcda-f05a01fa5317@oss.nxp.com>
- <axKlnR6Mz6wt-Edn@pluto>
- <a213463a-b786-4168-8f75-5eaef0c480d3@oss.nxp.com>
- <axq565ZBTk5v5yhg@x1g10>
- <95f8c5e6-0f65-4a3d-992f-8a17f4e42f37@oss.nxp.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X+1T/Ayo
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a32576da88so2187390f8f.3
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:42:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797262937; cv=none;
+        d=google.com; s=arc-20260327;
+        b=p7NEJouZ/N3/L4ZsNfLy4kQSRKuPDn4oARwzaijW2XBOzqkKqVFQ5CHfntYF7pTo/3
+         +X7KmZS+mi02fADQecL44QaHp9ANdU8eowGaKx9GVfNL0j7i1nNKRvQ2o4mz8mdvzWoY
+         ZfcnmSLjw1celOBnmtiLQUkBClK54NI5czeXVZuB5oS1noQ9Dc/imirDS7Z9JX4ag8Yt
+         dr70NwdWGqvv3JqI/7E38A5lCW1L/Q7WgGM6pnz9mn7o5SeuqwCQG8YZWgYE49V3bdf3
+         GNX6xKiOkWUMqeh6tVDd6qGvXAppbOZn2DQatrK6yooyYid+Cb9LGW2BFk/XplzkSElq
+         Bu7w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=sWohNH+Estjrh1ZH1n8VLoZnJ3mfe+ezGsiu5qbrIlw=;
+        fh=957XXyvSFVIzePA1dxu/2qY1pyOPrK8aJcoecuM+lOs=;
+        b=A2Oi/X56Veu7JpKChsI6NNg3nI0KrRWyr6mw2m4ZNP2XmiLEk9i+23beM3sMk4Cn1c
+         2Nbyp33m0KLUnfuQIiGvRz3i0tqmawaj6j3oOFOqZ3wDth6obVre8chz1xBekJi+kVW9
+         P1ojOm99zs/XHENKJ0GyCtt01B3qdLOuor4+8OTFVX1czHHg6UUL3rTA1elrUob3IwC2
+         nO+jA95VfZptfLCWSGfIPkQ63X8S2m8FTceIzorLiAbYTTvTRj/2aOwwtOiaKYE7RLPF
+         ypTkcSHAq67p2fLWLLD4pD3nIlJ/Mm4W0eCHuLI/LvRCDh0HGNTslLFI7b4J31LqtaEz
+         acBg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797262937; x=1797867737; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sWohNH+Estjrh1ZH1n8VLoZnJ3mfe+ezGsiu5qbrIlw=;
+        b=X+1T/AyopLBGK8X5UY6n4Hm40RvFbKvKDrfhTZrQWsTlssJJn1DPZUcd966NsAAn2M
+         i6lJrT5DP1zt2WJUp8jXyx247ipPzq8ysovDc2FMKv8A2pqHV3Hguoe7I5CSdyEUo2ta
+         A5QPrxaDu+xIeaEkuxaQXlt/B8Z6kAZLfaPracJX+uL6RDJhn/PpDMlDeV5csto+eC6C
+         Mj0mjYstiXZKwud/GPoU/XAk9Tg7MtnRD9aanFZSEL+/y/8SLQnxM+dqmY4f2F+EwSMw
+         /cUl4gYKkfrYDDTkQ79hnJtrrrnmSpgyATxL6qeO8Z2NgB45cEFPmqF7wr9HIqKuAxXb
+         CKyQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797262937; x=1797867737;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sWohNH+Estjrh1ZH1n8VLoZnJ3mfe+ezGsiu5qbrIlw=;
+        b=jp2eFPrGyqotWwMgIXfZi4yy+mv2KE41wSYbAW7jv2nWjDa5lmt7NL02MELWvB9Du+
+         21AQVWkYa/fdbonUxEAQGBcMJodXVafwe8ex3FZsLyaagKT+8dTCwua/AJZ1whe6M+iH
+         Ox/tyxgcLSKm5ZoH9XzCh8JlP+hk6lW6pO8+3FIOFv3nQyIuyeupY5Hs/xl3SbHfTp2K
+         mv7kTRdnXTTi640IA03KGaS7XTcRZHs/9PJDObXYWaOEqISlUv7xufq7h69Livi9oWh7
+         EHSAgCx6M/xzI45Jnlbhf1M2zo1hM9nVgnBmO1+JLqVdP5AIctYft8iKeRqUI6UjtrnA
+         n1pw==
+X-Forwarded-Encrypted: i=1; AL+hErEALdvfGToGVRbzBDmnJ6tZ7il2ON0rBcUz/2QSf5O0i5iQxxLTBjyyvEQYv/fl8j2QnV7lNQpXKy2SQDo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEryorCxdUqlYC1fIYhIpr+Kb6uijr1Retkp3xyiyGxjA76OMCW
+	DU6HsWL4kTzrW0VPKIulgWt9mftBQgoPB32EkpxjoWFsrCnic8bs5kBA96aWCmfwECre9qVuOYg
+	nKy0qGZrk0619cTPfgvrsjsiYJo5IEh8=
+X-Gm-Gg: AZFdTZfuFEvQ0CPM35RStlUylHBzUFv9W5lLhVEqnuxXpdYdMZK6GZ0gsanUKpe9wD8
+	5OLAjfZI2vupAjGcL6ok/vKav3Liet1bCvEGwHDqxMzlxsvgyh9Ggz+aecbUC/mbj1tagKDNVqw
+	biAHFZa75Tf/kh5HWnR6H25S4qIltT9bzurKugjWNxkMeUunJSb/+eJUEL0RS0dSW+UlQ/lDKwH
+	equucI4LEeEKkOCV33cgWM5Fgmhvf6TP4FWc7PJZS6+cTs+mYSauA0zk8YcG8F37t0kdHMShciF
+	XS7K0XYGFr3PG4RsWi2jRFvz0+U5JemcRMygBYhcjaUrz8qXkj9Qw+Tu9ZU2nhO8K8vnFzxdnY0
+	yX+GePMdQEkep6+h9H3taD1EN+RexLJlCsxvKXEi/9QSDWnUhLhTXEATZRTpyD6cv+VJxJa8jrp
+	nq2PeGiooz36PaNOE=
+X-Received: by 2002:a05:6000:1868:b0:4e4:b28e:f15d with SMTP id
+ ffacd0b85a97d-4e55bcf1d25mr11179014f8f.48.1797262937216; Mon, 14 Dec 2026
+ 07:42:17 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,131 +105,136 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <95f8c5e6-0f65-4a3d-992f-8a17f4e42f37@oss.nxp.com>
-User-Agent: Mutt/2.4.3 (2026-10-09)
+References: <20261127163447.238-1-shyckless@gmail.com> <CAPx+jO8DLDVBFiCJLWauiekioMYYOdaAtpvUbfrQ1wgR+0jZ=A@mail.gmail.com>
+In-Reply-To: <CAPx+jO8DLDVBFiCJLWauiekioMYYOdaAtpvUbfrQ1wgR+0jZ=A@mail.gmail.com>
+From: Wong Steve <shyckless@gmail.com>
+Date: Mon, 14 Dec 2026 23:42:05 +0800
+X-Gm-Features: Aa3M54qTCJBFDMefZp5DV0_490gKnBtpGHypOmcOFYWBY3lscacW0QKN6MHxdEo
+Message-ID: <CA+X8SdjtUTcPzGEWCttro2Hgf_de5w4sOJ3YkYsVs5-rMbqZSw@mail.gmail.com>
+Subject: Re: [PATCH v2] mmc: sdhci-msm: Disable clocks when runtime resume fails
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: ulfh@kernel.org, adrian.hunter@intel.com, konrad.dybcio@oss.qualcomm.com, 
+	linux-arm-msm@vger.kernel.org, linux-mmc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Ghennadi,
+Hi Konrad, Ulf,
 
-On Mon, Dec 14, 2026 at 09:18:53AM +0200, Ghennadi Procopciuc wrote:
-> On 12/10/2026 4:40 PM, Brian Masney wrote:
-> > On Mon, Dec 07, 2026 at 08:26:28AM +0200, Ghennadi Procopciuc wrote:
-> >> Thank you for taking the time to review the series and for the feedback
-> >> on its intent.
-> >>
-> >> I agree that the SCMI server is supposed to present each agent with a
-> >> per-agent view: the specification requires that clocks an agent cannot
-> >> access are not visible to it. Combined with the requirement that clock
-> >> identifiers are sequential and start from 0, this means the clock IDs
-> >> seen by an agent depend on how the platform is partitioned; any change
-> >> in the partitioning renumbers the clocks.
-> >>
-> >> On heterogeneous SoCs, a hardware firewall is often used to split the
-> >> SoC resources into multiple domains, e.g. Linux and real-time. Users are
-> >> free to decide which peripherals each domain owns, depending on their
-> >> needs. For example, in one configuration Linux may boot with only the
-> >> console and storage, while in another it may own the entire platform, or
-> >> anything in between.
-> >>
-> >> On the other hand, the clock IDs are referenced directly in the device
-> >> tree, which is an ABI. If a strictly per-agent enumeration were used,
-> >> the IDs would change with every partitioning, and a single upstream
-> >> device tree could no longer describe the platform consumers would get
-> >> the wrong clocks or fail to probe, which can leave the system unbootable
-> >> when critical clocks, such as storage or console clocks, are affected.
-> >> Building a dedicated firmware and device tree for every possible
-> >> partitioning is not practical.
-> >>
-> >> Given these constraints, the practical choice for such SoCs is a stable,
-> >> system-wide clock ID space, with access restricted according to the
-> >> partitioning. This does not have to break the per-agent model: clocks
-> >> owned by another domain can remain visible as restricted clocks, where
-> >> the agent can query them but any attempt to change their state, rate or
-> >> parent is denied, as reported by CLOCK_GET_PERMISSIONS.
-> > 
-> > Putting the ID issue aside: The different configurations of the SoC
-> > resources will need to be described in device tree with a series of
-> > dts / dtsi / dtso files. You won't have one single DTS file that works
-> > with all configurations.
-> > 
-> > Bringing it back to the ID issue: The issue for SCMI right now is that
-> > the clock IDs need to start at zero, and be contiguous. How about if in
-> > the firmware you gave each agent a virtual clock ID that's stored in a
-> > table and is stable for that configuration, and use that virtual ID to
-> > map it to the real clock ID in firmware? Then in the relevant DTS files,
-> > you can just include a header file for the clock IDs that are relevant
-> > for that particular configuration?
-> > 
-> > For example, take a look at arch/arm64/boot/dts/qcom/pm7250b.dtsi: It
-> > uses PM7250B_SID, however that's not actually defined in the file, and
-> > is defined in the files that include pm7250b.dtsi.
-> > 
-> > - arch/arm64/boot/dts/qcom/sm7225-fairphone-fp4.dts sets it to 4
-> > - arch/arm64/boot/dts/qcom/qcm6490-fairphone-fp5.dts sets it to 8
-> > - arch/arm64/boot/dts/qcom/qcm6490-idp.dts sets it to 8
-> > 
-> > So you could have different .h files with the various clock ID
-> > configurations to keep a stable name in device tree, and allow the IDs
-> > to be different.
-> > 
-> > Separately on your cover letter you mentioned the clk_disable_unused
-> > step and I have a patch set to improve that.
-> > 
-> > [PATCH v4 0/9] driver: core: add a shared sync_state helper for clocks, interconnects, power domains
-> > https://lore.kernel.org/linux-clk/20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com/
-> 
-> If I understand correctly, your proposal is to use symbolic names for
-> the clock IDs in the common device tree, while defining their actual
-> values in configuration-specific header files.
-> For example:
-> 
-> s32n79.dtsi:
-> 	uart0: serial@4a030000 {
-> 		compatible = "arm,pl011", "arm,primecell";
-> 		reg = <0x4a030000 0x1000>;
-> 		clocks = <&clks UART_CLK>, <&clks UART_APB_PCLK>;
-> 		clock-names = "uartclk", "apb_pclk";
-> 		status = "disabled";
-> 	};
-> 	
-> s32n79rdb-variant1-clocks.h:
-> 	#define UART_CLK        0x9a
-> 	#define UART_APB_PCLK   0x9b
-> 	
-> s32n79rdb-variant1.dts:
-> 	#include "s32n79rdb-variant1-clocks.h"
-> 	#include "s32n79.dtsi"
-> 
-> 	&uart0 {
-> 		status = "okay";
-> 	};
-> 	
-> The header would define the virtual clock IDs exposed to the Linux agent
-> for that particular configuration, while firmware would map them to the
-> actual hardware clocks.
-> 
-> Is my understanding correct?
+  On 12/14/26, Konrad Dybcio wrote:
+  > Sashiko has a number of concerns
 
-Yes that is what I am proposing.
+  I looked at the Sashiko page for v2, but it only shows "No regressions":
+  https://sashiko.dev/#/patchset/20261127163447.238-1-shyckless@gmail.com
 
-> If so, this means each partitioning configuration would need a matching
-> device tree and clock ID mapping. It would also mean that the clock IDs
-> defined in the upstream device tree could no longer be considered
-> universally valid across different firmware configurations. Instead, the
-> ABI between Linux and firmware would become configuration-specific,
-> requiring the DTB and firmware to agree on the virtual clock IDs.
-> 
-> If this is considered an acceptable approach upstream, I'm fine with it.
+  Could you tell me which concerns you mean, or point me to them?
 
-I'm not a DTS maintainer, but I suspect it should be fine since this is
-used elsewhere.
+  While checking v2 again I found one problem myself. If the resume in
+  sdhci_msm_remove() fails, the clocks are already off, and remove()
+  disables them a second time. I will fix that in v3.
 
-If you didn't have the clock ID issue, you'll still need to have a
-series of dts / dtsi / dtso files that describes each of the available
-variants. I suggest figure out how you'll do that first.
+  Ulf, I will also use dev_pm_opp_set_rate(dev, 0) in v3. With a rate of
+  0 it does the same as dev_pm_opp_set_opp(dev, NULL), and I will keep
+  the order Konrad asked for: clocks off first, then drop the vote.
 
-Then at the leaves of the DTS you can define your virtual clock ID
-mapping.
+  Best regards,
+  Suyuan
 
-Brian
+Ulf Hansson <ulf.hansson@oss.qualcomm.com> =E4=BA=8E2026=E5=B9=B412=E6=9C=
+=8814=E6=97=A5=E5=91=A8=E4=B8=80 23:16=E5=86=99=E9=81=93=EF=BC=9A
+>
+> On Fri, Nov 27, 2026 at 5:35=E2=80=AFPM Suyuan Wang <shyckless@gmail.com>=
+ wrote:
+> >
+> > From: Suyuan Wang <stevewong@hust.edu.cn>
+> >
+> > sdhci_msm_runtime_resume() enables the bulk clocks first. If restoring
+> > the SDR DLL config or resuming the ICE fails after the clocks have been
+> > enabled, the callback returns the error without undoing the clock
+> > enable. On the ICE error path the OPP performance vote also stays in
+> > place.
+> >
+> > The PM core then keeps the device in the suspended state, so
+> > sdhci_msm_runtime_suspend() does not run and nothing drops the vote or
+> > disables the clocks.
+> >
+> > On both error paths, disable the clocks first and only then drop the
+> > performance vote with dev_pm_opp_set_opp(dev, NULL), so the clocks are
+> > never left running after the vote is gone. On the DLL error path the
+> > vote has not been taken again yet; the OPP core returns early in that
+> > case, so dropping it there is harmless.
+> >
+> > Found with a static analysis tool and checked by hand.
+> >
+> > Fixes: 21f1e2d457ce ("mmc: sdhci-msm: Re-initialize DLL if MCLK is gate=
+d dynamically")
+> > Fixes: c93767cf64eb ("mmc: sdhci-msm: add Inline Crypto Engine support"=
+)
+> > Cc: stable@vger.kernel.org
+> > Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> > Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> > Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+> > ---
+> > Compile tested on arm64 (W=3D1, sparse). I don't have the hardware.
+> >
+> > sdhci_msm_runtime_suspend() also drops the vote before disabling the
+> > clocks. I left it alone to keep this fix small, and can send a separate
+> > patch for it if you want.
+> >
+> > Changes in v2:
+> > - Disable the clocks before dropping the OPP vote, and drop it with
+> >   dev_pm_opp_set_opp(dev, NULL). dev_pm_opp_set_rate(dev, 0) does not
+> >   touch the clock, and calling it first left the clock running without
+> >   the vote (Konrad)
+> > - Link to v1: https://lore.kernel.org/r/20261124-sdhci-msm-v1-1-75c70ed=
+6569f@gmail.com
+> > ---
+> >  drivers/mmc/host/sdhci-msm.c | 11 +++++++++--
+> >  1 file changed, 9 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/drivers/mmc/host/sdhci-msm.c b/drivers/mmc/host/sdhci-msm.=
+c
+> > index 32b1bcba4..967843a30 100644
+> > --- a/drivers/mmc/host/sdhci-msm.c
+> > +++ b/drivers/mmc/host/sdhci-msm.c
+> > @@ -2978,20 +2978,27 @@ static int sdhci_msm_runtime_resume(struct devi=
+ce *dev)
+> >         if (msm_host->restore_dll_config && msm_host->clk_rate) {
+> >                 ret =3D sdhci_msm_restore_sdr_dll_config(host);
+> >                 if (ret)
+> > -                       return ret;
+> > +                       goto err_disable_clks;
+> >         }
+> >
+> >         dev_pm_opp_set_rate(dev, msm_host->clk_rate);
+> >
+> >         ret =3D sdhci_msm_ice_resume(msm_host);
+> >         if (ret)
+> > -               return ret;
+> > +               goto err_disable_clks;
+> >
+> >         spin_lock_irqsave(&host->lock, flags);
+> >         host->runtime_suspended =3D false;
+> >         spin_unlock_irqrestore(&host->lock, flags);
+> >
+> >         return ret;
+> > +
+> > +err_disable_clks:
+> > +       clk_bulk_disable_unprepare(ARRAY_SIZE(msm_host->bulk_clks),
+> > +                                  msm_host->bulk_clks);
+> > +       /* Only drop the performance vote once the clocks are off. */
+> > +       dev_pm_opp_set_opp(dev, NULL);
+>
+> Please use dev_pm_opp_set_rate() to be consistent with
+> sdhci_msm_runtime_suspend().
+>
+> > +       return ret;
+> >  }
+> >
+> >  static int sdhci_msm_restore(struct device *dev)
+> > --
+> > 2.43.0
+> >
+>
+> Kind regards
+> Uffe
