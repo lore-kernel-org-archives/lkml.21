@@ -1,85 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797265463;
-	b=1A482xUcev43W6QA3+QTbUaw9xu9oW/0C6mBFjREYzbsvRaX/Lp1660Kr9KgPrn94oKs
-	 qBC6ncX+u6spCv6/gTBcBrKL8iHdXtHtGCzr0R8qkEP2l1Hg21wki1GkJh2LIF6m+LGyH
-	 oQ/klv/WfM8/p86rRY6JANhfTc2mKqchB+8mx7oOGLiXnHjxddd9QFhrhQuCVth8OipWu
-	 IHmJ82ALIuoBFk23ELUpvvC47PDJkvw2lv//jEWDR0jA9Cf0ZPC83bSylP7YfjfeY/GO+
-	 TWmZdSbyWHcfWAgXQU2PyGVVUURKRMwkIORGrvEQCs+0XX0uLJsKCgzoXJTKNFJn9HA==
+	t=1797265467;
+	b=fifMnT+GaMRitBKDaQHgdxBzqNANtSxE+b8Fq8PQS6bHqbIYvx9GJSUQoTATn8hfhsJT
+	 mUi1aXomqvsw1nUO+Bbn8fbgdTNxIivtb5/j9hhtrmpmbfoTt7AqL9IvghOYqxP0mx5Pc
+	 51aejIX8uWf7K3UOHfLcFGEAAoZmAj/gK3qqxEX659GFVA4M3supQSbSRKCXlLqrsgQBH
+	 76YwTTvqYiRFvmQqFSyRVucfjqiQYYwn9dQu7RGzj3OB0Pfco5+1QQwPBZqW0K9pRi44G
+	 PuK7HQ85W72Kw7afXC7FmoXALFpUuwV8DB5y/+A/HA2TF8p9z1ULhYJBU8um30WyQfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797265463;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=cxbZ1FoBIziW/pB75VJxWViVoPq5ysUzP2Qd+GzgB3A=;
-	b=S0RacVNm+a6lH1TApDVSXEwZKBkjGdTlgKiEcDFbmyMA0ZzZEv1QiGWUyB/S8De9fqXY
-	 iiY0xNb/24+lFOLnS1dQ5vrcbXfyU1ZwIit4ajpp7bxjoGjMOPOV3IBBPvYg1PWmwaOT9
-	 7VHBXf42/fVnK9pkaaFt7vIYjcXiZTa5Ztai0XFOXEGvAuDhy0XdjyPHDJkf//pFFKSte
-	 YoYqRhupnVHof20aZ3l5SYWouzNXWkOcgpR7Vp11Qbxy3Nm/DvSVsuzx6SlHCSzlwzpdK
-	 593GNiR3mPn60aclRGnlYK0hsmXNvlsD4G3tPinn9ECpMlRQLVWjZ7uvN8B0vNVKMmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797265467;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 In-Reply-To:Organization:References:Date:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=2Oi5s4epZZIGhQY+cen+kuusfysEh2l3C3iEwv6yq1Q=;
+	b=Hy17dsJx8h81BFX/rByGz7oYebTULukTiKrx+P+SeYRcr1X49z+ka+8T8/PyjomzImwA
+	 RSaKsqlwYDToB+z41QVVrXt5Fy70s4Q7lP/KouoUZffV7HolKVNz1PiikCskjTlbhxHCs
+	 2L6Swr9l3yjlRdVA9PKH0+Mbnh5x3itHmMdImxTueyYs7HvPS/JTvcDm+gDkqVIh0aCQq
+	 drqzcpDJSYYTiX90vAaZNJaYSvh0jJ0fyIvrEje//Caaqa4wixwiBQPLWoKWPFB/gjzht
+	 +qMf0UF+7DeEcEQdsleTAYzTNnWgRP59Sf2e7frKA54vUtA87LVbkSU8JUM+S9acCvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fairphone.com;
-	spf=pass smtp.mailfrom=fairphone.com;
-	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=4IGOH4gu;
-	arc=none smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aorKpV62;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A54CD606A32D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:24:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A54CD606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48A0C606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:24:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48A0C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=4IGOH4gu
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1cbso338639a12.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:24:22 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aorKpV62
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=fairphone.com; s=fair; t=1797265461; x=1797870261; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=cxbZ1FoBIziW/pB75VJxWViVoPq5ysUzP2Qd+GzgB3A=;
-        b=4IGOH4guNBUif4EepPEzH4Wp9EFlSXN8FmhHOJ+WDgm3vt+S4Qm/UYpIXU+RsPylTn
-         u+XHUvGvNBU+lCAFBCPlQ0/DKCGPSy0QZMrYG6+EB/FVdGCOhKa6qMX2OzkYuTjTf5/D
-         0JLQjDxVcAIlF9PNTh8OKwBcqNeLHTAMsv0uZmUzjlrocPN1W/xvoYYxXBAP92Cj7NpO
-         xnxa2Uf1cxXdPBp0FtvjBGPFXTwq+WMNgS0rI84J9cmlMQhdrhutmm1JeQ+dilQnZxmc
-         EaRc4E0Zn9VeNQjDG2iCRrgrmuyPruosz16nq5M3v/iNc47cLBPuM5atM6+2cLMFpCkN
-         J9rQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797265461; x=1797870261;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cxbZ1FoBIziW/pB75VJxWViVoPq5ysUzP2Qd+GzgB3A=;
-        b=jqPnfeLzY3Qz/C7LriPO6FqRdAJ9l7cJBxd9Hj02BOrl/CXSortKPAJe9RQ9O6igLc
-         rOx/kaXGdJQqLXHt6kRH07CcEc0dYMaaKCByBaul5ZPapf+B3VG+JUZiJsH9lDcRl/Zb
-         saiv93cCp+2XGz+XC04LSEjyXYRdetaO59sjwB+73H8kdE0BOj4W9rVODlgMS0TloM/V
-         spWm6rP8BaObTd7nWWuDlHhSOk9kGAcIKhkoSfYXld7TmKzpZn1PsZOIaKU7yg//YWzx
-         +GPfxrVLmzQUw0o0242LIaCxbIlU39QcmrKZXqb6wWEEAv+32kCpRsA+9B6ds0ztU3np
-         6XQA==
-X-Forwarded-Encrypted: i=1; AL+hErG0qwCvhJkHxRjIDz8AO6c9ITwTWW9kRcuLRvBBK2BDhdni/alOQMvYGS6Wtp4hWAMzeISjuCzXKKgrjrY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFG+Kou7MrfWEbzlY5bRXP0YIXIWrIqCruSbiV9XbQtvZ6jXA9t
-	y5/9mF+zrZaV32mIlx+3LXmX8lpA+S4iKvbWP3izaA07QEJOy07n8oE5UMw0dXOn1k8=
-X-Gm-Gg: AZFdTZdBr2ie1LimDCqZ00zRodZmLESz5anwcVcKDWaqCo+1CVYSZ7CPFtJfaAWyhk1
-	ZWk223uu+/Vena//o0JcYdxQjf5Y56S6mYylixZNX/sp+szFdc516YNFtARiPnuv86fxH874vgw
-	X941j8Y0g2CoD+Tyl/xtfz0HAI2n6QbsZUnC5ibld/lZiHb/qtGPZ+WvP/zP8E2HbJIHXJGjLov
-	hsORImxTbTSVQTz77MGNJ2DVcBhhYqInutIgNMO7jbFQAtz8hLN6Uvy3x3+nZphq5WZZOjG4tql
-	zBCuoU2AuQ2nGj2gPBCOMqHhm2KDq2rICrw6t5VP8zfASEt9HmlW+EgNY33tCHXhddSTSuIfK+y
-	J5g9rAwL60cqwZ9Phn4MGa8yBsE9cSaL0X3VljzJdKvDumsD9t+AdLNG8jJE6ePp/e93gRy6j2p
-	C0RENeei4DUldlLhthFtvoh6ca+laJpumsRi3nB8yNohASE6vQ0HcP/xuj1i7GpsoF4iJHT1Mpt
-	0wpCqKYQVkLcdhruX3qmUBD+Ju9Ov4oAkpjp4N+8pCUHoQYlrkzm209vfFX9AVilO2sKXgz58fA
-	SVsmnyzQhzqJBsLvlcU7JpzLnGbFE1fN6Ilpzlza3AdCDnACEoCFfdx06zbrx6ZVXmxf7Oyz+6o
-	X5BPFpH+TMjh/Cp0hBfM=
-X-Received: by 2002:a05:6402:3716:b0:6c7:30df:f58 with SMTP id 4fb4d7f45d1cf-6c7624021cfmr496592a12.7.1797265460310;
-        Mon, 14 Dec 2026 08:24:20 -0800 (PST)
-Received: from localhost (144-178-202-138.static.ef-service.nl. [144.178.202.138])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40d5331dcsm2349255a12.18.2026.12.14.08.24.19
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 08:24:19 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797265466; x=1828801466;
+  h=from:to:cc:subject:in-reply-to:references:date:
+   message-id:mime-version:content-transfer-encoding;
+  bh=2Oi5s4epZZIGhQY+cen+kuusfysEh2l3C3iEwv6yq1Q=;
+  b=aorKpV62VAmLXxEKmQH/EwX5oguBdMemrSib/o8UQjoQ/ctUFus9VkpP
+   7bBnB+bsWb1XufomTSWUR9jWN9E7gDINKXHZeUQhzhScmcOKmFfATs4Gd
+   QsWQpmW+1MpEb/RD0pg4woxhP8lj8seKdL7mdoCPZaOu+AO5yLZXwgyPF
+   vcNFhjTBjD+QZziVLi8OShaWWxKwf94XExStEhABcgzVJyoy99VUyDAAc
+   Onoj81ZQm/OUT8OqULRIBfyzcg6TvLoyBQLaQb3cCZx+3o3Nwb23AWdkd
+   l+AZstMmmUs6azaQkeDn4jSXDNxEy7YkCO2MyJYWenVkYhOl2OSIDPNji
+   Q==;
+X-CSE-ConnectionGUID: MwEJjNdQRpOUOjf4alPU1g==
+X-CSE-MsgGUID: d5jr2lZcQIGHpYCjpCP9TQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6310774"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6310774"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 08:24:25 -0800
+X-CSE-ConnectionGUID: yjtYavsqRYKrgismflb4dg==
+X-CSE-MsgGUID: JQ1g8aVWQlubyjiuXiTbuQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="16889721"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.17])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 08:24:22 -0800
+From: Jani Nikula <jani.nikula@linux.intel.com>
+To: Adriano Vero <litaliano00.contact@gmail.com>,
+ dri-devel@lists.freedesktop.org
+Cc: alexander.deucher@amd.com, harry.wentland@amd.com, sunpeng.li@amd.com,
+ siqueira@igalia.com, christian.koenig@amd.com,
+ amd-gfx@lists.freedesktop.org, linux-kernel@vger.kernel.org, Adriano Vero
+ <litaliano00.contact@gmail.com>, kernel test robot <lkp@intel.com>
+Subject: Re: [PATCH v2 1/2] drm/edid: populate monitor_range from DisplayID
+ v2r0 Dynamic Video Timing block
+In-Reply-To: <20260401230735.4866-1-litaliano00.contact@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+References: <20260328132027.22383-1-litaliano00.contact@gmail.com>
+ <20260401230735.4866-1-litaliano00.contact@gmail.com>
+Date: Mon, 14 Dec 2026 18:24:19 +0200
+Message-ID: <5c61006932319fea325fec2cca6f70165b61a098@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,186 +85,169 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 14 Dec 2026 17:24:18 +0100
-Message-Id: <DNKLFLCVV31F.12Q4E2JOYZZ07@fairphone.com>
-Cc: <linux-arm-msm@vger.kernel.org>, <iommu@lists.linux.dev>,
- <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-arm-kernel@lists.infradead.org>
-Subject: Re: [PATCH 00/12] iommu: qcom_iommu: implement support for
- instances on MSM8974
-From: "Luca Weiss" <luca.weiss@fairphone.com>
-To: "Luca Weiss" <luca.weiss@fairphone.com>,
- =?utf-8?q?Micha=C5=82_Szczepaniak?= <m.szczepaniak.000@gmail.com>, "Dmitry
- Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>, "Joerg Roedel (AMD)"
- <joro@8bytes.org>, "Will Deacon" <will@kernel.org>, "Robin Murphy"
- <robin.murphy@arm.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
- "Konrad Dybcio" <konradybcio@kernel.org>, "Rob Clark"
- <robin.clark@oss.qualcomm.com>, "Bjorn Andersson" <andersson@kernel.org>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
-References: <20260809-msm8974-iommu-upstream-v1-0-87f5cd492560@oss.qualcomm.com> <1a469aa9-e4c2-4d13-b544-104f4065a14a@gmail.com> <DNKL9N72PJ8H.1NHBYD5SQGLCA@fairphone.com>
-In-Reply-To: <DNKL9N72PJ8H.1NHBYD5SQGLCA@fairphone.com>
 
-On Mon Dec 14, 2026 at 5:16 PM CET, Luca Weiss wrote:
-> On Thu Oct 15, 2026 at 9:59 PM CEST, Micha=C5=82 Szczepaniak wrote:
->> On 09/08/2026 22:15, Dmitry Baryshkov wrote:
->>
->>> Qualcomm MSM8974 platform has five SMMU instances, used by display, GPU=
-,
->>> Venus, VFE (camera) and JPEG encoder. Each of them follows ARM SMMU v1
->>
->> Hi Dmitry,
->>
->> sorry to barge in but I just wanted to let you know that I=C2=A0
->> gave this series a try on the Motorola Moto X 2014 (victara,
->> MSM8974PRO-AC, PM8941 + PM8841) on top of v7.3-rc7 with the
->> msm8974-mainline patches and "clk: qcom: mmcc-msm8974: add
->> GENPD_FLAG_NO_STAY_ON".
->>
->> Display (command mode panel) works through the MDP IOMMU. The GPU
->> works too: the Sailfish OS compositor renders on freedreno (Mesa
->> 25.1.8) through the GPU IOMMU, and I don't see the reboot reported
->> on FP2. I tried 3D acceleration, and it works without issues.
+On Thu, 02 Apr 2026, Adriano Vero <litaliano00.contact@gmail.com> wrote:
+> Some eDP panels report their VRR limits only via a DisplayID v2r0
+> Dynamic Video Timing Range Limits block (tag 0x25), without setting
+> DRM_EDID_FEATURE_CONTINUOUS_FREQ, causing monitor_range to remain
+> zeroed after drm_get_monitor_range().
 >
-> Could you please share your kernel branch, .config and kernel cmdline?
+> Add displayid_is_dynamic_video_timing_block() and
+> displayid_parse_dynamic_video_timing(), following the pattern of
+> displayid_is_tiled_block(), to separate block identification from
+> parsing. Add a __packed struct for the block payload. Call
+> drm_get_monitor_range_displayid() from update_display_info() near
+> drm_update_mso().
 >
-> Even trying on exactly v7.3-rc7 with the changes I hit the same issue
+> Reported-by: kernel test robot <lkp@intel.com>
+> Closes: https://lore.kernel.org/oe-kbuild-all/202603300847.vflE6oJO-lkp@i=
+ntel.com/
+> Cc: Jani Nikula <jani.nikula@linux.intel.com>
+> Cc: dri-devel@lists.freedesktop.org
+> Signed-off-by: Adriano Vero <litaliano00.contact@gmail.com>
+
+Thanks for the patch. Pushed this one patch to drm-misc-next, as it
+fixes [1].
+
+BR,
+Jani.
+
+[1] https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9914
+
+> ---
+>  drivers/gpu/drm/drm_displayid_internal.h | 14 +++++
+>  drivers/gpu/drm/drm_edid.c               | 67 +++++++++++++++++++++++-
+>  2 files changed, 79 insertions(+), 2 deletions(-)
 >
-> [   63.961164] msm_mdp fd900100.display-controller: [drm:adreno_request_f=
-w [msm]] loaded qcom/a330_pm4.fw from new location
-> [   63.963249] msm_mdp fd900100.display-controller: [drm:adreno_request_f=
-w [msm]] loaded qcom/a330_pfp.fw from new location
-> [   64.963997] [drm:adreno_idle [msm]] *ERROR* 03030002: timeout waiting =
-to drain ringbuffer 0 rptr/wptr =3D 20/12
-> (and then many many kernel errors on screen, but USB is already dead
-> apparently)
->
-> I'm essentially on a branch with these commits:
->
->
-> * ARM: dts: qcom: msm8974: add MDSS reset
-> * clk: qcom: mmcc-msm8974: add GENPD_FLAG_NO_STAY_ON
->
-> * dt-bindings: iommu: qcom,iommu: document the MSM8974 IOMMUs
-> * iommu: arm-smmu: add global register definitions used by the QSMMU
-> * iommu: qcom_iommu: extract context bank programming into a helper
-> * iommu: qcom_iommu: support the short-descriptor pagetable format
-> * iommu: qcom_iommu: handle the SMMU global register space
-> * iommu: qcom_iommu: support non-TZ-managed instances
-> * iommu: qcom_iommu: restore context bank state after power collapse
-> * iommu: qcom_iommu: halt the micro-MMU while programming context banks
-> * iommu: qcom_iommu: allow faulting transactions to terminate
-> * iommu: qcom_iommu: program BFP (prefetch) settings
-> * iommu: qcom_iommu: add the MSM8974 instances
-> * ARM: dts: qcom: msm8974: add the IOMMUs
->
-> Kernel cmdline being "cma=3D256m console=3Dtty0"
->
-> @Dmitry: I still need to try your suggestion... didn't have much time
-> for this platform lately :(
+> diff --git a/drivers/gpu/drm/drm_displayid_internal.h b/drivers/gpu/drm/d=
+rm_displayid_internal.h
+> index 5b1b32f73..5988e9b89 100644
+> --- a/drivers/gpu/drm/drm_displayid_internal.h
+> +++ b/drivers/gpu/drm/drm_displayid_internal.h
+> @@ -145,6 +145,20 @@ struct displayid_formula_timing_block {
+>  #define DISPLAYID_VESA_MSO_OVERLAP	GENMASK(3, 0)
+>  #define DISPLAYID_VESA_MSO_MODE		GENMASK(6, 5)
+>=20=20
+> +/*
+> + * DisplayID v2r0 =C2=A74.9 - Dynamic Video Timing Range Limits Block
+> + * num_bytes must be 9, rev bits [7:1] must be zero.
+> + * When rev bits [2:0] are nonzero, max_vfreq is a 10-bit value
+> + * formed by max_vfreq_lo and bits [1:0] of max_vfreq_hi_flags.
+> + */
+> +struct displayid_dynamic_video_timing_block {
+> +	struct displayid_block base;
+> +	u8 reserved[6];
+> +	u8 min_vfreq;
+> +	u8 max_vfreq_lo;
+> +	u8 max_vfreq_hi_flags;
+> +} __packed;
+> +
+>  struct displayid_vesa_vendor_specific_block {
+>  	struct displayid_block base;
+>  	u8 oui[3];
+> diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
+> index ff432ac6b..24aa37bea 100644
+> --- a/drivers/gpu/drm/drm_edid.c
+> +++ b/drivers/gpu/drm/drm_edid.c
+> @@ -6504,6 +6504,70 @@ void get_monitor_range(const struct detailed_timin=
+g *timing, void *c)
+>  	}
+>  }
+>=20=20
+> +static bool
+> +displayid_is_dynamic_video_timing_block(const struct displayid_iter *ite=
+r,
+> +					const struct displayid_block *block)
+> +{
+> +	return displayid_version(iter) =3D=3D DISPLAY_ID_STRUCTURE_VER_20 &&
+> +		block->tag =3D=3D DATA_BLOCK_2_DYNAMIC_VIDEO_TIMING;
+> +}
+> +
+> +static void
+> +displayid_parse_dynamic_video_timing(struct drm_connector *connector,
+> +				     const struct displayid_block *block)
+> +{
+> +	const struct displayid_dynamic_video_timing_block *dvt =3D
+> +		(const struct displayid_dynamic_video_timing_block *)block;
+> +	struct drm_display_info *info =3D &connector->display_info;
+> +	u16 min_vfreq, max_vfreq;
+> +
+> +	/* Already populated from classic EDID descriptor */
+> +	if (info->monitor_range.min_vfreq && info->monitor_range.max_vfreq)
+> +		return;
+> +
+> +	/* Specification requires exactly 9 payload bytes */
+> +	if (block->num_bytes !=3D 9)
+> +		return;
+> +
+> +	/* Specification requires rev bits [7:1] to be zero */
+> +	if (block->rev & 0xFE)
+> +		return;
+> +
+> +	min_vfreq =3D dvt->min_vfreq;
+> +
+> +	/* rev bits [2:0] nonzero: max_vfreq is a 10-bit value */
+> +	if (block->rev & 0x07)
+> +		max_vfreq =3D dvt->max_vfreq_lo | ((u16)(dvt->max_vfreq_hi_flags & 0x3=
+) << 8);
+> +	else
+> +		max_vfreq =3D dvt->max_vfreq_lo;
+> +
+> +	if (!min_vfreq || !max_vfreq)
+> +		return;
+> +
+> +	info->monitor_range.min_vfreq =3D min_vfreq;
+> +	info->monitor_range.max_vfreq =3D max_vfreq;
+> +
+> +	drm_dbg_kms(connector->dev,
+> +		    "[CONNECTOR:%d:%s] DisplayID dynamic video timing range: %u-%u Hz\=
+n",
+> +		    connector->base.id, connector->name,
+> +		    min_vfreq, max_vfreq);
+> +}
+> +
+> +static void
+> +drm_get_monitor_range_displayid(struct drm_connector *connector,
+> +				const struct drm_edid *drm_edid)
+> +{
+> +	const struct displayid_block *block;
+> +	struct displayid_iter iter;
+> +
+> +	displayid_iter_edid_begin(drm_edid, &iter);
+> +	displayid_iter_for_each(block, &iter) {
+> +		if (displayid_is_dynamic_video_timing_block(&iter, block))
+> +			displayid_parse_dynamic_video_timing(connector, block);
+> +	}
+> +	displayid_iter_end(&iter);
+> +}
+> +
+>  static void drm_get_monitor_range(struct drm_connector *connector,
+>  				  const struct drm_edid *drm_edid)
+>  {
+> @@ -6691,10 +6755,8 @@ static void update_display_info(struct drm_connect=
+or *connector,
+>  	info->height_mm =3D edid->height_cm * 10;
+>=20=20
+>  	drm_get_monitor_range(connector, drm_edid);
+> -
+>  	if (edid->revision < 3)
+>  		goto out;
+> -
+>  	if (!drm_edid_is_digital(drm_edid))
+>  		goto out;
+>=20=20
+> @@ -6757,6 +6819,7 @@ static void update_display_info(struct drm_connecto=
+r *connector,
+>  		info->color_formats |=3D DRM_COLOR_FORMAT_YCBCR422;
+>=20=20
+>  	drm_update_mso(connector, drm_edid);
+> +	drm_get_monitor_range_displayid(connector, drm_edid);
+>=20=20
+>  out:
+>  	if (drm_edid_has_internal_quirk(connector, EDID_QUIRK_NON_DESKTOP)) {
 
-Quick self-update: tried with this diff that I made a while ago and it
-works much much better! When starting up kmscube there's still a hang
-but after it works.
-
-[   73.036926] msm_mdp fd900100.display-controller: [drm:adreno_request_fw =
-[msm]] loaded qcom/a330_pm4.fw from new location
-[   73.039219] msm_mdp fd900100.display-controller: [drm:adreno_request_fw =
-[msm]] loaded qcom/a330_pfp.fw from new location
-[   76.074606] msm_mdp fd900100.display-controller: [drm:hangcheck_handler =
-[msm]] *ERROR* 03030002: hangcheck detected gpu lockup rb 0!
-[   76.075349] msm_mdp fd900100.display-controller: [drm:hangcheck_handler =
-[msm]] *ERROR* 03030002:     completed fence: 4294967041
-[   76.075909] msm_mdp fd900100.display-controller: [drm:hangcheck_handler =
-[msm]] *ERROR* 03030002:     submitted fence: 4294967042
-[   76.076523] msm_mdp fd900100.display-controller: [drm:recover_worker [ms=
-m]] *ERROR* 03030002: hangcheck recover!
-[   76.077620] msm_mdp fd900100.display-controller: [drm:recover_worker [ms=
-m]] *ERROR* 03030002: offending task: kmscube (kmscube)
-[   76.080391] revision: 330 (03030002)
-[   76.080516] rb 0: fence:    -254/-254
-[   76.080630] rptr:     32
-[   76.080722] rb wptr:  32
-[   76.080811] CP_SCRATCH_REG0: 0
-[   76.080908] CP_SCRATCH_REG1: 0
-[   76.081005] CP_SCRATCH_REG2: 4294967041
-[   76.081108] CP_SCRATCH_REG3: 0
-[   76.081198] CP_SCRATCH_REG4: 0
-[   76.081291] CP_SCRATCH_REG5: 0
-[   76.081381] CP_SCRATCH_REG6: 0
-[   76.081469] CP_SCRATCH_REG7: 0
-[   77.074557] [drm:adreno_idle [msm]] *ERROR* 03030002: timeout waiting to=
- drain ringbuffer 0 rptr/wptr =3D 0/20
-
-
-Rendered 0 frames in 2.910409 sec (0.000000 fps)
-Rendered 113 frames in 2.000039 sec (56.498899 fps)
-Rendered 227 frames in 4.000177 sec (56.747482 fps)
-Rendered 341 frames in 6.000311 sec (56.830383 fps)
-Rendered 455 frames in 8.000458 sec (56.871746 fps)
-Rendered 569 frames in 10.000594 sec (56.896619 fps)
-
-This behavior actually reminds me a lot of the IOMMU branch I had
-somewhat working some years ago, every time kmscube starts, there's a
-hang but after it works solid.
-
-Regards
-Luca
-
-Diff I currently have - will try tomorrow or so to figure out which part
-is the good part.
-
-diff --git a/arch/arm/boot/dts/qcom/qcom-msm8974pro-fairphone-fp2.dts b/arc=
-h/arm/boot/dts/qcom/qcom-msm8974pro-fairphone-fp2.dts
-index 34c60437551a..130c35990972 100644
---- a/arch/arm/boot/dts/qcom/qcom-msm8974pro-fairphone-fp2.dts
-+++ b/arch/arm/boot/dts/qcom/qcom-msm8974pro-fairphone-fp2.dts
-@@ -84,6 +84,11 @@ vreg_vph_pwr: vreg-vph-pwr {
-=20
- 		regulator-always-on;
- 	};
-+
-+	foo {
-+		compatible =3D "foobar";
-+		power-domains =3D <&rpmpd MSM8974_VDDGFX>;
-+	};
- };
-=20
- &blsp1_i2c2 {
-diff --git a/drivers/clk/qcom/mmcc-msm8974.c b/drivers/clk/qcom/mmcc-msm897=
-4.c
-index b04885864baf..1a902230d138 100644
---- a/drivers/clk/qcom/mmcc-msm8974.c
-+++ b/drivers/clk/qcom/mmcc-msm8974.c
-@@ -2400,6 +2400,7 @@ static struct gdsc oxili_gdsc =3D {
- 		.name =3D "oxili",
- 	},
- 	.pwrsts =3D PWRSTS_OFF_ON,
-+	.flags =3D ALWAYS_ON,
- };
-=20
- static struct gdsc oxilicx_gdsc =3D {
-@@ -2409,6 +2410,7 @@ static struct gdsc oxilicx_gdsc =3D {
- 	},
- 	.parent =3D &oxili_gdsc.pd,
- 	.pwrsts =3D PWRSTS_OFF_ON,
-+	.flags =3D ALWAYS_ON,
- };
-=20
- static struct gdsc oxili_cx_gdsc_msm8226 =3D {
-
-
->
-> Regards
-> Luca
->
->>
->> Hope that helps!
->>
->> Thanks,
->> Micha=C5=82
-
-
+--=20
+Jani Nikula, Intel
