@@ -1,63 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239318;
-	b=2RFTFWwlXF1pNFvomhLkzrdsjwyO1PrDKO8TZq7FZ18xxI8fM6nUTv3p7y0OwmBkYIiH
-	 WoE/yI6cXVqMlB5IOSDjVxM7qumJ5xHIZ4TR/yi9Feyb+WP31hvWK3M5jh1ou5jcAgUN1
-	 kfFOrdS7iBsYh0eAvJp2lUlEGHKgu70LPQrQuT02tjAVt1mVVVVeAPGGZ5Nc48BHmCFyP
-	 MeiSOkAE8FD/WJNrWQ9Zlm8y47feLdmIPWZ6ndpmGqNHyvgtgH+4axr5g21EbTOxJotrD
-	 8Kj4Su3roLsd5BEDJfU3f+4AnG+ROE9YtSD1QqnzYBVwogJzpqivigHA3hyb94WdvdA==
+	t=1797239286;
+	b=ESLUzVcRA4R4zqlURsqp1jHPilCEpvyJzsz2VeLMY/QE1bkQ6G4AJEGY4xjf4RvYb3bY
+	 kD7HBkAu9sPx3mXAk6AkJAuxq4eTkJ1MtyNPV1J5FpjNpbq0LtHaI4BumiEzGKQoWLNlj
+	 ZB7udRt4J8RxAmqeHgwIhuzRGrGVaSEWvxr98/HPApB+G1Uy4NBEvSQniZIbv8gQzV7mL
+	 fQ2WXl6nTE1KKl6kfznTgqhe1Q/32n9v3e2Ps45mh8t/V2VHWW/rPl7LtFH70QieCWICL
+	 9ZtohW9jEUAUa0wKDlLAh03YqJZ7MaCYiUageK3JiaIuWiHrIxBpFD+90/ZbkAaygUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239318;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239286;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=ExgWu8L5sTtfv9OtPYmiY5tkBTJ/F9Cyp46i5jNuyoQ=;
-	b=ZD8/WzH09TXHbH9XRX62HvA70HDJp2jnao04jVUDw+HkPoo3aRfHmnDv+voWoaP9izbI
-	 JqwEG4gjHtzluum4jDMFi9mKByxVKnOPIR6GnMh3hX5jzdQgFWDCLRhBvLBU9nYIY/7K4
-	 8DP7D25EThv/x2OHbk+ntZOfHkWItuBgY8DLrRETVIHjCDboMsWlM4GepQJeJ1nBQtyhl
-	 RZ+upgiPOyjt4tiRRJXYM3B99E6O+b/3gIX8LqEubi9ksBYp50CQ3u+8mBc8EeYGr7kor
-	 1v3TejigDCA9byVpLrdOeanUixgsmSCeikCB8UNLN+KTGAZo7Jqil4hkyoXvpMNaR+g==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=HxFl34p3TzQcmlghSuBePCsnYIxJgm6bn11dN/JxRJE=;
+	b=yU7vPDGaeSISwheWFRGCPhwJeH2ZZuOJerj5ijIMW249HeOOpPZ8WrkDE7qzoxxCdga5
+	 dgfpESlQf4Bb/JLjJMTxfEMWSGQiFuECpphIzAxsbvK/rmY8w1eUADnw7JnZsySuz/R+I
+	 ZMF5aECqgRUJoRQxZEJqbuKN49agP43K/glGNHt7hMbl8IoSgbNcGnk87XBAhMxTWQM11
+	 wmhxPNeBM9mvRfkzIuy/tLmPcBPWhb3TnOh6vL8VMF+RuGIzG7inq6R1yw6EY9T+iBUCX
+	 OwBuzLRGG7JDZkqFIKEBsNA5jG0wjgas0EqyuFANaGV68Nt2Hf9iO0tEcCnUWgej53g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CGyFIFXB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R6L944HD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36F3B60884FC
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:08:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C5A96074AA1;
+	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CGyFIFXB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80C741F01563;
-	Mon, 14 Dec 2026 09:08:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R6L944HD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 819011F0180F;
+	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239317;
-	bh=ExgWu8L5sTtfv9OtPYmiY5tkBTJ/F9Cyp46i5jNuyoQ=;
+	s=k20260515; t=1797239286;
+	bh=HxFl34p3TzQcmlghSuBePCsnYIxJgm6bn11dN/JxRJE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CGyFIFXBSJ4memNEf5DzV64lE4SoEfwqPqvCE2y/pxbDJm/mj1go+L7pRRWflj3IA
-	 34UbiYDjLcsYyuiJ7xGxWs0ENUknD/ex8mbZj+NcfT+HzMq5W001QbH9j6eRhOnNgt
-	 TVUFOZAO7eXYJ6hfhc9k8D943MaI3MWVtXYn5E4XUWsl0aNG5ZU0QtbmXiWfgBlGD3
-	 PYVLtzXyyXN2togQYnlCQj6JRQmsSxA9NB00LfZMESGZsNXGPN0TxGiR2BrAIFRxss
-	 Dv9meNMmpsPY7B8uXmwuyABMYWj4jNzzVYxLFpRZ23NyWiEhus8pyboTCfZ2uiBy/s
-	 Y9hZjzERV7OWw==
-Date: Mon, 14 Dec 2026 11:08:30 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Mukesh Pilaniya <mpilaniy@redhat.com>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Pasha Tatashin <tatashin@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	kexec@lists.infradead.org
-Subject: Re: [PATCH 1/3] arm64: kexec_file: add EFI zboot image loader
-Message-ID: <ax-yDleLBTnNRTEJ@kernel.org>
-References: <20261209-zboot-loader-v1-0-a2965470b6f1@redhat.com>
- <20261209-zboot-loader-v1-1-a2965470b6f1@redhat.com>
- <axrcNEq3lshrMbOR@kernel.org>
- <21d3e5f8-55c3-4c81-9df5-acfb5d21b239@redhat.com>
+	b=R6L944HDUdzZkQNaqRkTPo1shHurp6HdSLESVrTJRUmO4l/ZAZ2Gaa12dPVlHwykH
+	 eH4ejLAI+EBj6fZESY0LrXxV4eLUB7ax2R4yzeqV533pe8znky4npChJs5r8d5OEBo
+	 dc7aVOj/n8sREZBKpNuq9eYUKSNaurH83B9Wh8g3pne+4gLqZriCbO1VrMkZdfH6fw
+	 sW/i9nRh+P7ce4UMYyzbjKxlJG2FDwb1ZYFTmh5WL08+sFGXf1vK+iTXbXH/pDd0B6
+	 mVh/mJymBlt0eqZh7c3bY09l5aB+rrOi1IPqVkna86wnqpZgk8xT1461CnyWgtOBlj
+	 oTP89rQJOkNNw==
+Date: Mon, 14 Dec 2026 10:08:03 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	stable@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] misc: apds9802als: init mutex before publishing sysfs
+ attrs
+Message-ID: <20261214-tricky-robin-of-judgment-f5fb9e@quoll>
+References: <20261211152008.1710221-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,56 +59,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <21d3e5f8-55c3-4c81-9df5-acfb5d21b239@redhat.com>
+In-Reply-To: <20261211152008.1710221-1-yuanfuxie@stu.pku.edu.cn>
 
-On Mon, Dec 14, 2026 at 01:00:06PM +0530, Mukesh Pilaniya wrote:
-> Hi Mike,
-> Thanks for reviewing, please check inline comments.
+
+On Fri, 11 Dec 2026 23:20:06 +0800, Yuanfu Xie wrote:
+> apds9802als_probe() calls sysfs_create_group() to publish the
+> lux0_input and lux0_sensor_range attributes before it runs
+> mutex_init(&data->mutex).  data comes from kzalloc_obj(), so until
+> mutex_init() runs, data->mutex is all zero.  The attributes are
+> visible in sysfs as soon as sysfs_create_group() creates the kernfs
+> files, so a reader of lux0_input (or a writer of lux0_sensor_range)
+> can reach als_lux0_input_data_show() / als_sensing_range_store() and
+> call mutex_lock() on the uninitialized mutex while probe() is still
+> inside als_set_default_config().
 > 
-> On 10/12/26 10:37 pm, Mike Rapoport wrote:
-> > Hu Mukesh,
-> > 
-> >> diff --git a/kernel/Kconfig.kexec b/kernel/Kconfig.kexec
-> >> index b7e29e4d4ad0..5b08d6785ec4 100644
-> >> --- a/kernel/Kconfig.kexec
-> >> +++ b/kernel/Kconfig.kexec
-> >> @@ -111,6 +111,21 @@ config KEXEC_IMAGE_VERIFY_SIG
-> >>  config ARCH_SUPPORTS_KEXEC_BZIMAGE_VERIFY_SIG
-> >>  	bool
-> >>  
-> >> +config KEXEC_ZBOOT
-> >> +	bool "Enable loading EFI zboot images with kexec_file_load() (ARM)"
-> > 
-> > Does it have to be user visible option at all?
-> > 
-> > And if yes, can you move it so it won't be between two bzimage
-> > configurations.
+> Trace (excerpt; the tail of the trace, including the userspace
+> register rows, is omitted) from a v7.3 test kernel with
+> CONFIG_DEBUG_MUTEXES=y, with the unmodified apds9802als driver built
+> out-of-tree and bound to an i2c-stub device; the reader (cat) read
+> lux0_input while probe() was inside als_set_default_config():
 > 
+>  ------------[ cut here ]------------
+>  DEBUG_LOCKS_WARN_ON(lock->magic != lock)
+>  WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0xa42/0x1500, CPU#1: cat/82
+>  CPU: 1 UID: 0 PID: 82 Comm: cat Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>  RIP: 0010:__mutex_lock+0xa49/0x1500
+>  Call Trace:
+>   <TASK>
+>   als_lux0_input_data_show+0x3f/0x110 [apds9802als]
+>   dev_attr_show+0x3b/0x90
+>   sysfs_kf_seq_show+0x129/0x1b0
+>   seq_read_iter+0x2a3/0x7d0
+>   copy_splice_read+0x2e5/0x590
+>   do_sendfile+0x5a2/0x670
+>   __x64_sys_sendfile64+0x142/0x160
+>   </TASK>
 > 
-> Placement fixed in v2 — KEXEC_ZBOOT is now after the
-> KEXEC_BZIMAGE_VERIFY_SIG
-> pair (kernel/Kconfig.kexec:123), no longer between
-> ARCH_SUPPORTS_KEXEC_BZIMAGE_VERIFY_SIG and KEXEC_BZIMAGE_VERIFY_SIG.
+> On kernels with CONFIG_DEBUG_MUTEXES this hits the
+> MUTEX_WARN_ON(lock->magic != lock) check early in __mutex_lock() and
+> raises a DEBUG_LOCKS_WARN_ON warning; the read races with the
+> still-running probe.  On non-debug kernels the zeroed mutex happens
+> to look like an unlocked mutex, so the lock silently "works" until
+> mutex_init() reinitializes it while a holder may exist.
+> 
+> Move mutex_init(&data->mutex) up next to i2c_set_clientdata(), before
+> sysfs_create_group().  mutex_init() only needs the data pointer, which
+> is already allocated at that point; the probe error paths are
+> unchanged (nothing before sysfs_create_group() can fail after the
+> allocation, and the original code never calls mutex_destroy()).
+> 
+> Fixes: 22d96aa59cf1 ("drivers/misc/apds9802als.c: ALS drivers for the apds9802als")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+>  drivers/misc/apds9802als.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> Tested in a QEMU guest on a v7.3 test kernel with KASAN, lockdep and
+> CONFIG_DEBUG_MUTEXES=y, with the apds9802als module built from an
+> unmodified v7.3 source and bound to an i2c-stub device via new_device.
+> The probe window was widened with a test kretprobe module hooked on
+> als_wait_for_data_ready() (the data-ready poll inside
+> als_set_default_config()): its return handler busy-waits 2 s on the
+> probe CPU.  Reading lux0_input inside that widened window produced the
+> DEBUG_LOCKS_WARN_ON above in 2/2 runs; a third unpatched run, from an
+> earlier variant of the guest script with a shorter delay before the
+> read, triggered in the natural blocking window (the ~330 ms data-ready
+> poll, before the kretprobe widened it) and warned as well, 3/3 in
+> total.  With this patch applied, the same test (window still widened
+> and entered, attributes created, chip init completed) produced no
+> warning in 1/1 run.  The patched driver builds with W=1 with no new
+> warnings.  On master b3b75d4f18c4 the probe order is unchanged and the
+> patch applies; on master I only ran checkpatch --strict (clean apart
+> from the missing Signed-off-by, which comes with sending) and verified
+> the ordering by inspection.
+> 
+> A reproducer is available privately on request.
+> 
 
-Thanks!
- 
-> On visibility: I kept it as a prompted bool default y to match
-> KEXEC_IMAGE_VERIFY_SIG/KEXEC_BZIMAGE_VERIFY_SIG and to allow opt-out
-> of the decompressor selects. If you prefer it hidden, I can make it a
-> hidden bool with default y and have arch select it — please let me know
-> your preference and I'll respin.
+You sent multiple independent patches, to multiple independent
+subsystems. The amount of these patches clearly suggest this was
+AI generated and most likely not tested.
 
-I don't mind it visible, the question was rather why user would want to
-enable/disable this option and how much expertise they'd need to decide?
- 
-> Link to v2:
-> https://patch.msgid.link/20261209-zboot-loader-v1-0-a2965470b6f1@redhat.com
+More importantly, you sent all this work without properly organizing
+relevant patches into patchsets. This makes reviewing difficult
+and might cause multiple reviewers to address the same issue.
+Replying to the entire set is impossible and requires handling each
+patch independently, instead of applying or discarding the set.
+Maintainers also won't see the bigger picture of your work. Quite
+worrying.
 
-Heh, this loops back here :)
+Please read kernel documentation BEFORE posting more work. It will
+explain you how to identify subsystems, how to organize your work per
+subsystem (so a patchset grouping multiple patches with a short cover
+letter), how to document the issue discovery method and what was
+or was not tested.
 
-But I see it in my inbox, just haven't got to it yet.
+It looks like you are doing the same approach as infamous last try from vulab.
+To remind: some maintainers marked everything from vulab as spam. Lesson to
+learn for you (my expectation was that you should NOT repeat known and obvious
+mistakes, but clearly doing any homework before posting thousands of emails is
+too much to ask).
 
--- 
-Sincerely yours,
-Mike.
+Best regards,
+Krzysztof
+
+
+
+
