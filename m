@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797274882;
-	b=sQQ66gb/YFlCWwWB8gMVGZrLTNAw/pokx/aPZpEkfoOeAln99hFxVRWJsXi9iVsAM2Rb
-	 OCMNftgOk47Faq9ZE+fXc2rOcdVzX8Sts9/kGqEmQxQNUWqE1v3tlaE7d3RdU/0XJ9J1F
-	 BChAkSpSyUgOHGRzJhDWIl1Y5LSiVghA5b+QhNjnpjdSgMyL/DOSsVwejCMjvhPJ90d8i
-	 3ajlQu9OQ7ZjNhuRiblhZJqKGb9+xQ0f2GCTJ2T303LI7MLJnx6lioOYNL8cewY4s5zx5
-	 +vQYUU+tjpmfGPzo1km8G9ei578BqTIp8PmwrdwNirouvqbehnlEAJWhernFZHC8lvw==
+	t=1797274883;
+	b=xHJylHceazsQzoKvuxyUtzK6Fg8a0PXMCSVrXuIzg6w/g8kGezVzTgvTj1AqnlhKXs9+
+	 uvts2A5Of/RLOr1H4TB/m70lxCmL37nFEhLh2w9/dAt782lHPUmygcZZxrkv3DxD2cPrC
+	 3OySIjDEv/spv2yztgQllh3nxDAGdc5J8fUJVO47C4MSIYA0QGgxRANVCjs1cZIsbE44z
+	 yIcNVthFWsL4Cd7S3KHcT6Rah4SMRM6NaYyLGOCBXIfK9epK4iSysaMLMXs/WyEVY9vYi
+	 3O4nrhi9QuawZjLHySIw+BAeNyKd+pI+ybllwJNM5TaPODcSjgAzVBfTS2V9yd3+Cqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274883;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=Ms2lbWRungHnQa08b9wWmdwwYIKAV50TVe0+olnObF4=;
-	b=swhuI6cH4HpYK5SMhkN50iUj+I+r/zCFEegyFREhOCPj1QnTT7NWC6XXO0Bp1CakOTxL
-	 ezocfS90Qc20G6T2i+0cn1MeY52tSO4JPjimpmz0kgt/YOHXEd2GJ/ftTNQV3JUnydiYe
-	 ATPCPEEJI9NzupdNvR2UbzZ1/JAc3+SBuaIJb1RVL7+/vgtGH82420xLjAfQ5w70FPFDR
-	 GKRy6iFl18IEuYa5yAFoQofIWNd7NO7N3esh7VOViUOmgV+x9RvSrDJZWxB1nXIgEQruG
-	 yGfrqAthe9FFu2pm8PKTzenzcpktxpUIGNoF5znOMG/vvUc3BmCzapKkrG+AKOaCJUw==
+	bh=VtXCzUx2MWpVuV3jHH1zfWbq1oCmkE7aI3UEPgk3YI0=;
+	b=AGALBtXIN4HhP92rSN9b1W0lL1l2H4U7e/Q1QEB8ZCq58wbeNXQ5oI+aThR/uFs6zCaw
+	 VR+TH/pAIi2uFMbVT+JrccFF7BycSWXKM+JFEp17gm1ZOaujIQR7ANVcWtiKNCsGsvsJZ
+	 kkisWwQLHnOGFcpwbge4jHJyzDyu2YKuvkAWVU5tvUFVgy/2R2F6hJfQOXnIE70roRG6b
+	 7ZpyJo/vTHZ+DiM968DU01MXQTy0AuGeknCpFrHsJV+a9/BgQRNmjdjVQea76rc70OB5Z
+	 AEn6oR4d0LKx3n7zrbNGsSk7VSQuzCN/TbWU8QzmD2Evso9d0xMbPW7CewtWSXuU8sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BOIsBxzf;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LgNUoEws;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A52606A693
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:01:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6A52606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 773AB606A6A2
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:01:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 773AB606A6A2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BOIsBxzf
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-574f8578e48so4593389b6e.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:01:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LgNUoEws
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38a3be03de8so409203eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:01:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797274880; x=1797879680; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797274882; x=1797879682; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Ms2lbWRungHnQa08b9wWmdwwYIKAV50TVe0+olnObF4=;
-        b=BOIsBxzfro+Ml94VimnxIquLlCiKhe5WtkfH6zTojSt68mBxHrkJbc1RQGe1qJWcLV
-         AGYy3SsnQMXfTKDAoySRnKrbQfbS5ZJ1g/WZO1uChkOl+NMfV2Zr9eSdHHV9tBpyZMMk
-         +dlqVaWFEP37mmTKdNST/ik4TSdHVICsoXOwObnk5JbChjQ+53NMm8ZEtIWrtWZ1Ujj9
-         4XRiFS0bLWsFUKh+tTFpw1s4mAG/EllMtuy+PVQnG7ziOv75vLOGqFUZoBiGSkI+nsaG
-         Uo9/R7pfRYlSCEq319712znI47Z2ApCRPeoVarvME5rU6Xfji2HcBPDAbjBvP1JBGEgz
-         wYHA==
+        bh=VtXCzUx2MWpVuV3jHH1zfWbq1oCmkE7aI3UEPgk3YI0=;
+        b=LgNUoEwspp2+sCZlZo2K68GrnIBtpxYmG1KOOEuhmLxX2zYmpTar+dGLOgQuV2Ccd7
+         x0hHmTUkJfutqzKRO4YXRH4P7GADwBIpH1XnhHkQXRSYDn74p2cUkySNqFlW108uUywR
+         JwJrFSkIMkWv/PCnYaunAAYtUvohpRYdzRwZuQsgYoouVQi8B+FUkeRd8VaUiJP37YhJ
+         zz0rZaox7ook8IHC60DSmQPjOrqRJMyyawVs57sywHyTWHzXrO7CLIPxihyMhCCf0clM
+         +XCgYcam/v2qaGf0BaqBaVhQ+ctBRrRpWksJzUqut6Yx+9kX49GkBKh8RJd2yRWCtN9g
+         7teA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797274880; x=1797879680;
+        d=1e100.net; s=20260707; t=1797274882; x=1797879682;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Ms2lbWRungHnQa08b9wWmdwwYIKAV50TVe0+olnObF4=;
-        b=YmgP9NNeLY8rsP71MzdDHiTXJRvFDccPKHQVjBLhw/xaC09otnF8nneADaueve+o2E
-         UJrAOfj7QYkPygZ2uchxHXX9lGG3exWilyzBcDo86Ig/pprRigdjAxlnYw60R4baEtB0
-         7gByPGDoNg9C1BLA4OByoJTXg6k6oubHf+s2Dj2hFSA3C6TA1BlVXSwlMCfy1egmWsFP
-         8X9QKLSPE6PE0LP+LB9WAVmI2nyVuSgNPplmEVqTLPBTeKuBEul6kM8trTVhK8ZuRcH5
-         PONcxzwZVS9lcbR/8iCPLmTy8aheq7Rk4wsKKkk1PXY5q3qyoOOC0n4aAMEBBgcDvkK3
-         3gNQ==
-X-Forwarded-Encrypted: i=1; AL+hErG0qU06F18sZqbydm5c0Ejk/4t2wFIvDF0cr8ONl2TK4iSvreNbx1X9vlS25gXjz2u9mogpcvH4i+g6G0Y=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/4I3iWV727UsGC7SGXViCRjmEZLxcjL/5w4AonOZAL+UM0PIbR
-	CQFw+ZvEZWQ6o2uO2vkdehH0+cKdbRCnfK3UP2DvYpNfRhD2FNuDCbzrg26v+39QkKYEYafXSLz
-	RHIsWAuHixw==
-X-Received: from oijd7.prod.google.com ([2002:a05:6808:5c7:b0:580:1469:65da])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:5193:b0:56a:dc07:f216
- with SMTP id 5614622812f47-57fed857a3fmr7945361b6e.5.1797274880346; Mon, 14
- Dec 2026 11:01:20 -0800 (PST)
-Date: Mon, 14 Dec 2026 11:01:11 -0800
+        bh=VtXCzUx2MWpVuV3jHH1zfWbq1oCmkE7aI3UEPgk3YI0=;
+        b=e0q2mZnRnliXuTktJw+TBthhHWLjjqphQh/td5YO6ZOaiW0sVav30Vs3acBf0AycDm
+         YBzQAIYbhxmWk/w5ZJ38ZYvzm9cSmUYKTdsdSSKWTFTHLv3Xn7vGGvmqEn0P43QpOmmx
+         1Ay8/zOpNJ6fXC+EIAiSmhpn33wQRcELOjkQ78CHhmQnLa5robtDT5AnF3lbS0wZ3CDh
+         XWnQS4/3m9QBS5nonfBw3wNZ1b0LIW7fKBwXvNV5kEBlFgXt2t4sneYv8GrGF+eeaTnw
+         eJMI5w3DJTT+1xZc2Z8kZ70LM1KdG80+uTGgBTIjTPdQp4QDMvdi33flyeR3jNSzUKCY
+         DeNw==
+X-Forwarded-Encrypted: i=1; AL+hErF0HxPd0j95rH1tcSwKZ84oEMiYqbZ41oFpwN6sabHMpSfRDX9wgE2Ec2VXqvOH2XWsxzXpsJcw/31q6KU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG7qEZFssJMk9lYL7HNKZYTkr1qj17TvZhIpeHLC8647eJhZg5m
+	kcu/8vTVi9nKOwKepNbNF2nYFjqd/UzRBcgD/+x0dyYp8Z2wQUD7okHcteAg5WEa1mW9++F9RzR
+	OQjp6wW5vMg==
+X-Received: from dyw27.prod.google.com ([2002:a05:7300:881b:b0:389:e839:7f8b])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:3b07:b0:386:bb1a:bd09
+ with SMTP id 5a478bee46e88-389fc909177mr9245662eec.12.1797274882048; Mon, 14
+ Dec 2026 11:01:22 -0800 (PST)
+Date: Mon, 14 Dec 2026 11:01:12 -0800
 In-Reply-To: <20261214190113.793840-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261214190113.793840-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214190113.793840-2-irogers@google.com>
-Subject: [PATCH 1/3] ARM: dts: broadcom: bcm2835: Add AXI PMU node
+Message-ID: <20261214190113.793840-3-irogers@google.com>
+Subject: [PATCH 2/3] ARM: dts: broadcom: bcm2711: Add AXI PMU node
 From: Ian Rogers <irogers@google.com>
 To: Florian Fainelli <florian.fainelli@broadcom.com>, Rob Herring <robh@kernel.org>, 
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
@@ -94,32 +94,32 @@ Cc: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Add the Broadcom AXI bus performance monitor node for BCM2835, BCM2836,
-and BCM2837 SoCs in bcm2835-common.dtsi. The two register ranges describe
-the System AXI monitor (0x7e009800) and the VideoCore VPU AXI monitor
-(0x7ee08000).
+Add the Broadcom AXI bus performance monitor node for BCM2711 SoCs
+(Raspberry Pi 4 / CM4 / Pi 400). The two register ranges describe the
+System AXI monitor (0x7e009800) and the VideoCore VPU AXI monitor
+(0x7ee00000).
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- arch/arm/boot/dts/broadcom/bcm2835-common.dtsi | 6 ++++++
+ arch/arm/boot/dts/broadcom/bcm2711.dtsi | 6 ++++++
  1 file changed, 6 insertions(+)
 
-diff --git a/arch/arm/boot/dts/broadcom/bcm2835-common.dtsi b/arch/arm/boot/dts/broadcom/bcm2835-common.dtsi
-index 39eea8ce1058..9976d57dfd81 100644
---- a/arch/arm/boot/dts/broadcom/bcm2835-common.dtsi
-+++ b/arch/arm/boot/dts/broadcom/bcm2835-common.dtsi
-@@ -49,6 +49,12 @@ dma: dma-controller@7e007000 {
- 			brcm,dma-channel-mask = <0x7f35>;
+diff --git a/arch/arm/boot/dts/broadcom/bcm2711.dtsi b/arch/arm/boot/dts/broadcom/bcm2711.dtsi
+index 5e3b4bb39396..f3111e562fa6 100644
+--- a/arch/arm/boot/dts/broadcom/bcm2711.dtsi
++++ b/arch/arm/boot/dts/broadcom/bcm2711.dtsi
+@@ -106,6 +106,12 @@ dma: dma-controller@7e007000 {
+ 			brcm,dma-channel-mask = <0x07f5>;
  		};
  
 +		axiperf: pmu@7e009800 {
-+			compatible = "brcm,bcm2835-axiperf";
++			compatible = "brcm,bcm2711-axiperf";
 +			reg = <0x7e009800 0x100>,
-+			      <0x7ee08000 0x100>;
++			      <0x7ee00000 0x100>;
 +		};
 +
- 		intc: interrupt-controller@7e00b200 {
- 			compatible = "brcm,bcm2835-armctrl-ic";
- 			reg = <0x7e00b200 0x200>;
+ 		pm: watchdog@7e100000 {
+ 			compatible = "brcm,bcm2711-pm", "brcm,bcm2835-pm-wdt";
+ 			#power-domain-cells = <1>;
 -- 
 2.56.1.987.g2ec0ab4260-goog
