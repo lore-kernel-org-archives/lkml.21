@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239286;
-	b=KJEj63a3tZALdhoaW7pOClawJJP5Jd96bpFtbtNqeh5zlh9jOwxrZIlb/RxR4/K0iz9S
-	 mk0dP7dDvm0p+e+6FQ07pbqWGAj7xNNwwihumb+TAqwrbK4SV1QZnFRIfGKC77j3MQzf2
-	 6YUD/hL5N+dk3MnuU6bG5W2MMZ0JhM/WJUJdCQpOrjjNFrEhJh9wi9aQRdvthQEoy1vdS
-	 X5T4eEgFkKpWuk+HKqofiogiSRXjeZktcBu8+qqH+HEPc35w7cCLP53mTEAAP4oTgJQRo
-	 ZwblfrJVd1lC9reIKEHwnShMp0SDJgkmUhos7/m/EucjqFySdNezXTZ8iuhFBFRHs7w==
+	t=1797239282;
+	b=0cswB/bUnguAbzwE3Hy8tZO4DrcHGRKqe0aHcFchEh+PNqAfRCAVIIScPpIxvixXKxIE
+	 Vw6+dtcouwvyy/UNB6DiP4vg0w+gxIatqJr5oodl/yBL7a0CKJCpvOGwV1lnkAMIAmvRP
+	 dXg0YAPWq9vus298Myfuur0xDmpLI4/tLb/lyTM+v6fV303G39Ky61g4rcb7ifpYAUHLo
+	 e4GSrAyN2WNZUe1gJwJ8AWBPSRqaeXos9/nVQXqfMNz8powgSUyHHlbwF+SoU+jgosgWt
+	 lR5/5aBAnRtkEW3yZxpF9gAD1PJ6bYLMmB7T/PNblbW08cT35GIm+sbzccrMw0hsLeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239286;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FGKXX/ADaKkoRX5zORGUZk+wPFuR+QZLS3Qgs3LMZn4=;
-	b=w1LxGmAh/JdUjllpzjw60OY2XvosGRoGHeGSby/8/5ce8rpv6D1A3iVVnXJdk3BltP1c
-	 2ejf1b8DqRbiFWbAPOm37XPohKtPoAFtZqa2YUl1rZe0bs5XWBbGwl3xe5rlUjWBsx/n3
-	 lo7zVLmOeii7RcwqDxCHHWR5IHErVV2mFELgqm8G3kRySA5SrYvmBNmgAlZxzSH/D2GZp
-	 w+MhAQATpWF3tlS8Rml0+2lkZZtKSBTDggYBpIOttgHw4HRX32VbyO9JWg9FsvHslyMl4
-	 NQa5yLdKShI4pwnnd8nbEnlKZtfX6ymv5QhAAmyOq4hLCKstIhZ2Om1jiUEymTgWoqA==
+	bh=/ppaFpofdQ4sltB+thk0Gt8o/J778UuByWlv1tPYugQ=;
+	b=hp/RK29wviHlF8bUOGTVEUOd8uMabUQACi+Nk4rbS2jKEx0cSdiMY7a7pJG5QfpZKDmq
+	 dolGqLA+5WLFHMGNR25b4J96R879GAKQJ1/fBKFssVVP6D6pRGxu3jEOBBRxEiEC4lYqe
+	 w6nLqMA08SJ5HuCH8Xh6sxUK1Z13C2Hmdd0k+po1HkpgPQ0eraxWcN7sVUATNwBWYvleV
+	 3h7ce/X1NTB8dsdSue8uNpbYLVS2kJJ4tKlPpyLMZMmFmYsyG1yswL5DAZa/NT1rECu3O
+	 I0UWuW5iRD+mBq//Lhlg5xC7cACDw8y9uJeiW24AeoEL8GABCnibRHsL3DAP0rjFeWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1l8OqSa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ul0bKsXW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EB866074AAE;
-	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0481607238C;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1l8OqSa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8F121F01822;
-	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ul0bKsXW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 030921F01823;
+	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239286;
-	bh=FGKXX/ADaKkoRX5zORGUZk+wPFuR+QZLS3Qgs3LMZn4=;
+	s=k20260515; t=1797239282;
+	bh=/ppaFpofdQ4sltB+thk0Gt8o/J778UuByWlv1tPYugQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=c1l8OqSa3xrbdJMYv52F/NLHZmZOdmu5JqNlfJnT/ZW1XmfuqylJ8cpPDaxBVhfq0
-	 sSWagRJUnCI3rlk/6y7Ra/0PUwvH2AZajexeAeVpzAts/rKhU/bnP+93WbQSbNWRe+
-	 aofF4ij5cEC7ZPRZ3NsIPzu7xD0/Jaf31oGI2d8Ix89yGnLA6+nkXsnCZS+tuYoVFd
-	 bK9k0Y0oaMyxIZe5HCWF0eBjtUI5OLk0DznBRdMicWGXw5MdFOLQa/QiDH8b+TTnRB
-	 uk8fXvjSW4x0g5714z1DHO3yoGrlw+pRpkWN+6ya8+sRtZx7k9gysiX3tx7pMcnLJH
-	 WYJANQOj+yTWw==
-Date: Mon, 14 Dec 2026 10:08:03 +0100
+	b=Ul0bKsXWAkT6jn83wtZqAbM3Liqiio8fsHLR4M6Q4UgTq1cSQLNB325BtEEZWkh+C
+	 jDQtQ8acEPtv7VhDudNMUtpKr352GpZq13xScDF0K3Yx1+VtNtiXKoEJJdUsoUp7Nk
+	 /Vx6pIpogKz08BjcOAYliKbYdh8Frxs/LS47IhXXpQ/DxhrIGUmSG41dyn71Fv/Tlt
+	 0ljog1olk725O4FWqc849pvFOojgv2VeQLkjax8dZQ+4wovouMbt5XW1GWMG0CX5kS
+	 pcl7vc6c6mDkWCiEMZJcL8fVQ2mTZ/7o7ZeTuD5W0yijMTbVGnHqvKZjBl4sceLwaQ
+	 hIW6opayPNQOg==
+Date: Mon, 14 Dec 2026 10:07:59 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Andrew Morton <akpm@linux-foundation.org>, davem@davemloft.net, 
-	Eric Dumazet <edumazet@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Alexandre Bounine <alexandre.bounine@idt.com>, linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	Paolo Abeni <pabeni@redhat.com>, Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org
-Subject: Re: [PATCH net] rionet: initialize per-net state before
- register_netdev
-Message-ID: <20261214-woodoo-careful-wrasse-d1a4d9@quoll>
-References: <20261211145715.1650779-1-yuanfuxie@stu.pku.edu.cn>
+Cc: kernel@collabora.com, linux-media@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, mchehab@kernel.org, dmitry.osipenko@collabora.com, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH] media: synopsys: hdmirx: register CEC before the video
+ device
+Message-ID: <20261214-groovy-wandering-buzzard-d93f84@quoll>
+References: <20261212074132.3139145-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,79 +60,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211145715.1650779-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212074132.3139145-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Fri, 11 Dec 2026 22:57:14 +0800, Yuanfu Xie wrote:
-> rionet_add_dev() registers the net_device before it initializes the
-> per-net state that rionet_open() depends on: register_netdev() happens
-> inside rionet_setup_netdev() (drivers/net/rionet.c:527), while
-> INIT_LIST_HEAD(&nets[netid].peers), spin_lock_init(&nets[netid].lock)
-> and the nact/ndev assignments run only afterwards, at
-> drivers/net/rionet.c:590-593.  nets[] is zero-initialized at boot, so
-> in the window between registration and those four lines
-> nets[netid].peers.next is NULL and nets[netid].lock is an unstructured
-> zeroed spinlock.
+On Sat, 12 Dec 2026 15:41:31 +0800, Yuanfu Xie wrote:
+> hdmirx_probe() publishes the video device with video_register_device()
+> and only then calls hdmirx_register_cec(), which is the sole writer of
+> hdmirx_dev->cec. In the window between the two, the device node is
+> already openable and VIDIOC_S_EDID reaches hdmirx_set_edid(), which
+> dereferences hdmirx_dev->cec->adap without a NULL check in both the
+> blocks == 0 branch (cec_phys_addr_invalidate()) and the blocks > 0
+> branch via hdmirx_write_edid_data() (cec_s_phys_addr_from_edid()).
+> hdmirx_dev is zero-initialized devm memory and ->cec stays NULL until
+> hdmirx_register_cec() assigns it, so the ioctl dereferences NULL and
+> oopses.
 > 
-> register_netdev() releases RTNL before it returns and the device is
-> visible to userspace at that point, so a concurrent dev_open() reaches
-> rionet_open() in that window.  rionet_open() takes
-> nets[netid].lock with spin_lock_irqsave() and walks nets[netid].peers
-> with list_for_each_entry() (drivers/net/rionet.c:354-358): with
-> CONFIG_DEBUG_SPINLOCK the zeroed lock makes the first
-> spin_lock_irqsave() a bad-magic BUG, and the NULL peers.next makes the
-> loop read peer->rdev at address 0x10, a kernel oops on any kernel.
+>   BUG: KASAN: null-ptr-deref in hdmirx_set_edid+0x14f/0x280 [synopsys_hdmirx]
+>   Read of size 8 at addr 0000000000000020 by task s_edid/95
+>   Call Trace:
+>    hdmirx_set_edid+0x14f/0x280 [synopsys_hdmirx]
+>    __video_do_ioctl+0x317/0x650
+>    video_usercopy+0x3a2/0xa00
+>    v4l2_ioctl+0xd6/0xf0
 > 
-> Found by a static analysis of probe() ordering in network drivers.
+> Move hdmirx_register_cec() before hdmirx_register_stream_vdev() so the
+> CEC adapter exists before the device node becomes visible, and rename
+> the error label so the CEC adapter is unregistered on the failure path.
 > 
-> From a v7.3 KASAN + lockdep test kernel with the unmodified rionet
-> module and a test module that holds register_netdev() for 1500 ms and
-> runs dev_open() in that window:
-> 
->  BUG: spinlock bad magic on CPU#1, repro/78
->   lock: nets+0x18/0x360 [rionet], .magic: 00000000, .owner: <none>/-1, .owner_cpu: 0
->   rionet_open+0x1db/0x2c0 [rionet]
->   __dev_open+0x231/0x460
->   netif_open+0xba/0x110
->   dev_open+0x5c/0x100
->   trigger_thread+0xf3/0x180 [rio_stub]
->  BUG: KASAN: null-ptr-deref in rionet_open+0x20a/0x2c0 [rionet]
->  Read of size 8 at addr 0000000000000010 by task repro/78
->  BUG: kernel NULL pointer dereference, address: 0000000000000010
->  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-> 
-> Move the four initializations before rionet_setup_netdev() so the
-> net_device is never registered against partially initialized state,
-> and clear nets[netid].ndev on the setup failure path so no dangling
-> net_device pointer is left behind.
-> 
-> Fixes: 2fb717ec3ec7 ("rapidio/rionet: rework to support multiple RIO master ports")
+> Fixes: 7b59b132ad43 ("media: platform: synopsys: Add support for HDMI input driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/net/rionet.c | 11 ++++++-----
->  1 file changed, 6 insertions(+), 5 deletions(-)
 > 
-> Tested in a QEMU guest on a v7.3 KASAN + lockdep kernel with an
-> unmodified rionet module built out of tree together with the rapidio
-> core (the guest has no RapidIO hardware).  A test module registers a
-> fake rio_mport and rio_dev, which reaches rionet_add_dev(), and holds
-> register_netdev() for 1500 ms with a kretprobe while another thread
-> runs dev_open() on the already registered net_device: the spinlock
-> bad-magic BUG, the KASAN null-ptr-deref in rionet_open() and the Oops
-> above appeared in 5/5 runs without the patch; with this patch applied
-> the same test gave no report in 2/2 runs and dev_open() returned 0.
-> The window in the unmodified code is only the version printk between
-> register_netdev() and the four lines, so without the kretprobe hold
-> the trigger was not attempted; the report above needs
-> CONFIG_DEBUG_SPINLOCK for the bad-magic BUG, the NULL deref and Oops
-> do not.  No rionet selftests exist, so none were run.  Both module
-> builds are warning-free at W=1 apart from two toolchain/pahole
-> environment messages.  The order is the same on master
-> b83b037f934ea2bc, where the patch applies; checkpatch --strict is
-> clean.
-> 
-> A reproducer is available privately on request.
+> Tested on Linux 7.4-rc6 in an x86_64 QEMU stub environment (DT plus fake
+> clock/reset/gpio/irq plumbing) that reaches the probe registration path;
+> the race window was widened by delaying the return of
+> __video_register_device() with a kretprobe for 3 s. The unwidened
+> race is untested. Unpatched, a VIDIOC_S_EDID ioctl inside the window
+> null-derefs in hdmirx_set_edid() 4/4 (one of the four logs ends
+> early after the oops); with this patch the same ioctl returns 0 1/1.
+> On torvalds/master b83b037f934ea2bc the patch was only applied and
+> checkpatch-checked, not run. A reproducer is available privately on
+> request.
+>  .../media/platform/synopsys/hdmirx/snps_hdmirx.c   | 14 +++++++-------
+>  1 file changed, 7 insertions(+), 7 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
