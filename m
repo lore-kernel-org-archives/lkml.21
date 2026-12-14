@@ -1,72 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797271973;
-	b=5RgnSNyEWJ0Akp3dxLDUjvErfegZ7wn3bqSMa3sqneG7aoA4f37JCZ5ZEuJIlrC+Jvoo
-	 Di53wvp8beQ1pkOBCoEQ6jYr9TmGgplg+Lj2jX+M89df+s5/HY6i40n4O3j0N1p4uUW4Z
-	 On8yBGVTPo5/HxLBA9cmz7brhQ5cJ8ZNdptV81jyyiIObRElM0AXos01w4mYWXU233XX3
-	 H88JseBH5JcpQjr3JB4JOYhtiVuDGijX+zDdRwKc//5hjtzzKorzFYmpD0f1mFcaHdHmZ
-	 7rS15WnLCDYmtvYOFV4KZYE0EeHovn8GXX87dzMcoEbOLFJm/D+7wSE4lTA3BNjtJ/A==
+	t=1797271994;
+	b=bxu5LeRkSpLBWIDzpHd78LCOcbN37Dwc6TYeQ4hB+y3LkCIeQ0nRQmqeE+wu0GM5zBBf
+	 91ryRhmOMSESB1KxQYRcuS+/sg4JJN69PCIQrNyiJ92EqixPRha+uMPwJx9VOTCpryLg4
+	 v3/L9DlKwzqpbIivJr58+e6WBNCsjGxcNPhyLF7m6DoM89T1Fz9Cf+R8o6JQCrw6VEm8P
+	 OFZeK2Xy7mSLFVHc6qy/V78RbYkNPSU446+VbcVf2wIOqlwdgi6JgGo+iEYQhZpw0zdMs
+	 nnxZdqACtA0FBX12cYAeeCk2w/joawDYy7IlbO/vfZEmuNP9JLgZs5SAogeF5ZnH3GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797271973;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=ypxEU7q3N+llZNGEkIo2jSk1jL7jNl8304m857mCeH0=;
-	b=FS76jcRsxgA1Tq+B7ATiHB58By1SeAqQMtHL10FJQrDHIk7R6O40fSth/0RgptxUEKvo
-	 oCXGGleW+DviPfxGn9XUtphBYMWdsJmqZzu6LzOixfiVJvcfqAo6CSECE68dFsS9M6XJD
-	 JVK2lRAfRj7aApHnaxCV35fN3Qs6NE07FhYdEGFIFNHH3gh7rvKJoEar2toJPyUvGMOIy
-	 LDmzjlPx14WK2sVDNZ/I6dMm1JoCS86DR2WvFd4oi2g87jXMYOXl4D2EpkkGH07HTH0/T
-	 fEZEs4Du0+rGcOhGxEbpLHBvkBVAJS/vBNxpwsAhddJmtJRf/BpMJ1ek+ETQglvHT0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271994;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=C3GlT4t3PfiTS3hEoEq2pallLomN7SRo3Ne7RuAjzFU=;
+	b=fjqx9tjoCRaOWD1Xh1zLh4q9JaTM76Pc8BOXtRknEQJwm3rkIuTF/X0ANLlJcwLDCQ7H
+	 XqpbsD46K2j3TEg5LebV1ygsmuvP1qJxI82vnosqYWeon8ZIox+mabz0NDswDpy9TMJcC
+	 VL0HG6silKKlL0KGoUm/y/m3UKVXCXJoI7X2fxE5l7YXG5qLt+6GDOVAQwbj3X0FtWBDF
+	 1u2JpGKeDV/kquDC+XaTLC8+w3h1KZ5hEi6Aeu3ehCBO9uaPx4wajmST3CaUVDiUkU/RD
+	 9PjFiJMgvU4NcTr4fwfboi4uWeOZrtWes6+QUqvYvUEu7sqwP3k0jPFDtitSRcOFxFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dmo1C91z;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=cVgKJZMa;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01760606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:12:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01760606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0A4A606A31D;
+	Mon, 14 Dec 2026 18:13:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0A4A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dmo1C91z
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-341eff9e381so8605532eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:12:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797271972; x=1797876772; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ypxEU7q3N+llZNGEkIo2jSk1jL7jNl8304m857mCeH0=;
-        b=dmo1C91zmITYh9JQ3CxAzJl21b9VCS15pT+PABAxrUEMITyBPjlM9zbgWJqhz60M+g
-         st5aA1QrYjjr0lE0Up8IZOB+24eoJUxcBD++CQn9Kkvg2YTTCQ6WMbpt7KDRvR0d1o4d
-         sJPZice4RSWqQo3kzGUPLI6J5xDkdLlvBalut8AkWzhfQIfJ36f+oKazTOmcBd7zF2nv
-         Ebem2maZbnYWUhW7pz0nCjI367Z9dKh3m7vC6WGICH6BZw89VGodQU9Va4nCgc0zgXrR
-         GpqsbHaLqx5BfL1UX88Ulu8hy03XPWvlKUURrSfHPydJonCHXPdkPQVSR2ja0PAtzkur
-         OSQw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797271972; x=1797876772;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ypxEU7q3N+llZNGEkIo2jSk1jL7jNl8304m857mCeH0=;
-        b=Ma+mRZbjH1LJrR/QU7oQSGY4Zck+v4WieSYZlOUy/rn0DMBEmuzM52SlC+1NrO6vrg
-         4IXKZGH//zp+fEsM5hMakE9gUH8HfF2MHlf8djqxy4xG2N9W4XO5kJY/vesdQTAX6Ixw
-         U6tKC6qAdcWv9jflehxiElA9F+qEDteZc08l3A8OiiOZInzmFKr0ZR72B3mimnwKb1LN
-         eoR/q+mcydj1UsPrxPqFJFnoxFcGicwY0zTSlSSd8OosSs/I4CV2JFZIPtCW75p/pkk/
-         pUTGXLdTFYKMAxLvVnbt7ZWtQJivkdAYiqlog9yGNkYftgUAh3EV75cLY1+MzBYyfxtw
-         UBRQ==
-X-Forwarded-Encrypted: i=1; AL+hErGelBTrJtXWvhVID3kejso7Hi3w/nsl72dBBOCYl7jT9LBhc02qytn75lC5hsXxCgEI1PdsVHVMOrSrzGI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEz5Y34dJd59UVlupiehG9Ck8uYWdvl77tzASQRLqi4zMraO+Wb
-	jVcgJjlLwgjSg3LhuZvBdjqWImsn4R9dYFaS3AizGYPcbwFZaZAONs8OYV9dscvbno7Ye+6DQYI
-	EWIM+pLZ4dw==
-X-Received: from dyrp13.prod.google.com ([2002:a05:693c:69cd:b0:389:ae47:750b])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:6115:b0:389:aca9:1cb8
- with SMTP id 5a478bee46e88-389fc96b18emr8052978eec.28.1797271971657; Mon, 14
- Dec 2026 10:12:51 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:12:45 -0800
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=cVgKJZMa
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Transfer-Encoding:Content-Disposition:
+	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:From:
+	Sender:Reply-To:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Content-Disposition:
+	In-Reply-To:References; bh=C3GlT4t3PfiTS3hEoEq2pallLomN7SRo3Ne7RuAjzFU=; b=cV
+	gKJZMaINs32d0mAAeXDtc5noRNMjhWd7dHNWswVkvOyu/Por2G9eXPZxGe1LcSjolW8lQGbzty5Ny
+	jZ8Wzcpp6EcKfDhuGuppApOdqNAdNmEKw3seW3OFYLGhvFA/vI0yzgxT3lPcKrnXetn6qpChGymKq
+	3RSIFNIdlb4iAGo=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xdAXo-0058UJ-0f; Mon, 14 Dec 2026 19:13:04 +0100
+Date: Mon, 14 Dec 2026 19:13:04 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Rustam Adilov <adilov@disroot.org>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Luiz Angelo Daros de Luca <luizluca@gmail.com>,
+	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Taiga Ogawa <zectaiga@gmail.com>
+Subject: Re: [RFC PATCH v2 net-next 1/6] net: dsa: tag_rtl8_4: add support
+ for RTL9607C tag variant
+Message-ID: <7482ab00-16ac-4335-990a-812f0c4cedb9@lunn.ch>
+References: <20261213174812.54542-1-adilov@disroot.org>
+ <20261213174812.54542-2-adilov@disroot.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,286 +77,31 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214181245.527551-1-irogers@google.com>
-Subject: [PATCH net] hinic: Fix out-of-bounds read in hinic_get_link_ksettings()
-From: Ian Rogers <irogers@google.com>
-To: Cai Huoqing <cai.huoqing@linux.dev>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Ian Rogers <irogers@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261213174812.54542-2-adilov@disroot.org>
 
-hinic_get_link_ksettings() builds link mode bitmasks in the 8-byte `u64`
-fields `settings.supported` and `settings.advertising` of `struct
-cmd_link_settings`, and then passes them to linkmode_copy():
+On Sun, Dec 13, 2026 at 10:47:12PM +0500, Rustam Adilov wrote:
+> The RTL9607C family of SoCs have an embedded switch that utilizes
+> the same Realtek CPU Tag protocol 4 with 8 bytes in size but have
+> a bit different of a layout. And that layout is also different for
+> TX versus RX sides and introduces new fields not seen by RTL8_4.
+> 
+> The fields PORT, RX_PORTMASK, PRI, PRI_EN, KEEP, LEARN_DIS, PSEL
+> share the same semantics as in RTL8_4 tag. The REASON is the same
+> 8 bit field at byte 3 but numbering seem to be very different.
+> 
+> Add basic necessities for this cpu tag variant to function.
+> 
+> Tested-by: Taiga Ogawa <zectaiga@gmail.com>
+> Signed-off-by: Rustam Adilov <adilov@disroot.org>
 
-    linkmode_copy(link_ksettings->link_modes.supported,
-                  (unsigned long *)&settings.supported);
-    linkmode_copy(link_ksettings->link_modes.advertising,
-                  (unsigned long *)&settings.advertising);
+This has some build problems:
 
-Because `__ETHTOOL_LINK_MODE_MASK_NBITS` exceeds 64 bits (currently 125
-bits = 16 bytes), linkmode_copy() reads 8 bytes out of bounds past each
-`u64`:
-- `supported[64..124]` is populated from `settings.advertising`,
-- `advertising[64..124]` is populated from `settings.speed`,
-  `settings.duplex`, `settings.port`, `settings.autoneg`, and struct
-  tail padding, reporting bogus high link-mode bits to userspace, and
-- copying `settings.advertising` overwrites the `Autoneg` bit that
-  hinic_get_link_ksettings() set earlier directly in
-  `link_ksettings->link_modes.advertising`.
+> +	if (unlikely(proto != RTL8_4_PROTOCOL_RTL9607C)) {
 
-In addition, the `ETHTOOL_ADD_*_SPEED_LINK_MODE` macros shifted `1UL` by
-link mode bits such as `ETHTOOL_LINK_MODE_100000baseKR4_Full_BIT` (36),
-which overflows `unsigned long` on 32-bit architectures.
+../net/dsa/tag_rtl8_4.c:365:31: error: ‘RTL8_4_PROTOCOL_RTL9607C’ undeclared (first use in this function); did you mean ‘RTL8_4_PROTOCOL_RTL8365MB’?
 
-Remove the intermediate `struct cmd_link_settings` and legacy bitmask
-macros and populate `link_ksettings->link_modes.{supported,advertising}`
-and `link_ksettings->base.port` directly using linkmode_set_bit() and
-ethtool_link_ksettings_add_link_mode(). Also fix the exposed `Autoneg`
-link mode reporting so `Autoneg` is set in `supported` when
-`port_cap.autoneg_cap & HINIC_AUTONEG_SUPPORTED` and in `advertising`
-when `port_cap.autoneg_state == HINIC_AUTONEG_ACTIVE` (matching
-hinic3_get_link_settings() and the ethtool link-mode contract).
-
-This issue was discovered by GCC 15.2's -Warray-bounds=2 warning on an
-x86_64 allyesconfig build (audited with AI assistance). Huawei HiNIC
-hardware is not available, so it was reproduced and tested in QEMU
-(x86_64 + KASAN/UBSAN) via a temporary KUnit harness with mocked
-firmware getters calling hinic_get_link_ksettings(): before the patch,
-linkmode_copy() populated bogus bits (e.g. bits 74, 77, 83) in
-supported/advertising[64..124] from adjacent struct fields and clobbered
-Autoneg; after the patch, bits 64..124 are all zero and Autoneg is set
-in supported when autoneg_cap is supported and in advertising only when
-autoneg_state is active, with zero KASAN/UBSAN errors (no kernel
-selftests cover this driver path).
-
-Fixes: 01f2b3dac8c4 ("hinic: add link_ksettings ethtool_ops support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ian Rogers <irogers@google.com>
----
-Gemini helped audit the warning and draft the patch.
-
- .../net/ethernet/huawei/hinic/hinic_ethtool.c | 112 ++++++++----------
- 1 file changed, 52 insertions(+), 60 deletions(-)
-
-diff --git a/drivers/net/ethernet/huawei/hinic/hinic_ethtool.c b/drivers/net/ethernet/huawei/hinic/hinic_ethtool.c
-index f75e8563f23a..995f823309c5 100644
---- a/drivers/net/ethernet/huawei/hinic/hinic_ethtool.c
-+++ b/drivers/net/ethernet/huawei/hinic/hinic_ethtool.c
-@@ -39,17 +39,6 @@
- #define GET_SUPPORTED_MODE	0
- #define GET_ADVERTISED_MODE	1
- 
--#define ETHTOOL_ADD_SUPPORTED_SPEED_LINK_MODE(ecmd, mode)	\
--		((ecmd)->supported |=	\
--		(1UL << hw_to_ethtool_link_mode_table[mode].link_mode_bit))
--#define ETHTOOL_ADD_ADVERTISED_SPEED_LINK_MODE(ecmd, mode)	\
--		((ecmd)->advertising |=	\
--		(1UL << hw_to_ethtool_link_mode_table[mode].link_mode_bit))
--#define ETHTOOL_ADD_SUPPORTED_LINK_MODE(ecmd, mode)	\
--				((ecmd)->supported |= SUPPORTED_##mode)
--#define ETHTOOL_ADD_ADVERTISED_LINK_MODE(ecmd, mode)	\
--				((ecmd)->advertising |= ADVERTISED_##mode)
--
- #define COALESCE_PENDING_LIMIT_UNIT	8
- #define	COALESCE_TIMER_CFG_UNIT		9
- #define COALESCE_ALL_QUEUE		0xFFFF
-@@ -62,16 +51,6 @@ struct hw2ethtool_link_mode {
- 	enum hinic_link_mode hw_link_mode;
- };
- 
--struct cmd_link_settings {
--	u64	supported;
--	u64	advertising;
--
--	u32	speed;
--	u8	duplex;
--	u8	port;
--	u8	autoneg;
--};
--
- static u32 hw_to_ethtool_speed[LINK_SPEED_LEVELS] = {
- 	SPEED_10, SPEED_100,
- 	SPEED_1000, SPEED_10000,
-@@ -193,61 +172,69 @@ static int hinic_get_link_mode_index(enum hinic_link_mode link_mode)
- 	return i;
- }
- 
--static void hinic_add_ethtool_link_mode(struct cmd_link_settings *link_settings,
-+static void hinic_add_ethtool_link_mode(struct ethtool_link_ksettings *ksettings,
- 					enum hinic_link_mode hw_link_mode,
- 					u32 name)
- {
- 	enum hinic_link_mode link_mode;
-+	unsigned long *dst;
- 	int idx = 0;
- 
-+	dst = (name == GET_SUPPORTED_MODE) ? ksettings->link_modes.supported :
-+					     ksettings->link_modes.advertising;
-+
- 	for (link_mode = 0; link_mode < HINIC_LINK_MODE_NUMBERS; link_mode++) {
- 		if (hw_link_mode & ((u32)1 << link_mode)) {
- 			idx = hinic_get_link_mode_index(link_mode);
- 			if (idx >= HINIC_LINK_MODE_NUMBERS)
- 				continue;
- 
--			if (name == GET_SUPPORTED_MODE)
--				ETHTOOL_ADD_SUPPORTED_SPEED_LINK_MODE
--					(link_settings, idx);
--			else
--				ETHTOOL_ADD_ADVERTISED_SPEED_LINK_MODE
--					(link_settings, idx);
-+			linkmode_set_bit(hw_to_ethtool_link_mode_table[idx].link_mode_bit,
-+					 dst);
- 		}
- 	}
- }
- 
--static void hinic_link_port_type(struct cmd_link_settings *link_settings,
-+static void hinic_link_port_type(struct ethtool_link_ksettings *link_ksettings,
- 				 enum hinic_port_type port_type)
- {
- 	switch (port_type) {
- 	case HINIC_PORT_ELEC:
- 	case HINIC_PORT_TP:
--		ETHTOOL_ADD_SUPPORTED_LINK_MODE(link_settings, TP);
--		ETHTOOL_ADD_ADVERTISED_LINK_MODE(link_settings, TP);
--		link_settings->port = PORT_TP;
-+		ethtool_link_ksettings_add_link_mode(link_ksettings, supported,
-+						     TP);
-+		ethtool_link_ksettings_add_link_mode(link_ksettings,
-+						     advertising, TP);
-+		link_ksettings->base.port = PORT_TP;
- 		break;
- 
- 	case HINIC_PORT_AOC:
- 	case HINIC_PORT_FIBRE:
--		ETHTOOL_ADD_SUPPORTED_LINK_MODE(link_settings, FIBRE);
--		ETHTOOL_ADD_ADVERTISED_LINK_MODE(link_settings, FIBRE);
--		link_settings->port = PORT_FIBRE;
-+		ethtool_link_ksettings_add_link_mode(link_ksettings, supported,
-+						     FIBRE);
-+		ethtool_link_ksettings_add_link_mode(link_ksettings,
-+						     advertising, FIBRE);
-+		link_ksettings->base.port = PORT_FIBRE;
- 		break;
- 
- 	case HINIC_PORT_COPPER:
--		ETHTOOL_ADD_SUPPORTED_LINK_MODE(link_settings, FIBRE);
--		ETHTOOL_ADD_ADVERTISED_LINK_MODE(link_settings, FIBRE);
--		link_settings->port = PORT_DA;
-+		ethtool_link_ksettings_add_link_mode(link_ksettings, supported,
-+						     FIBRE);
-+		ethtool_link_ksettings_add_link_mode(link_ksettings,
-+						     advertising, FIBRE);
-+		link_ksettings->base.port = PORT_DA;
- 		break;
- 
- 	case HINIC_PORT_BACKPLANE:
--		ETHTOOL_ADD_SUPPORTED_LINK_MODE(link_settings, Backplane);
--		ETHTOOL_ADD_ADVERTISED_LINK_MODE(link_settings, Backplane);
--		link_settings->port = PORT_NONE;
-+		ethtool_link_ksettings_add_link_mode(link_ksettings, supported,
-+						     Backplane);
-+		ethtool_link_ksettings_add_link_mode(link_ksettings,
-+						     advertising, Backplane);
-+		link_ksettings->base.port = PORT_NONE;
- 		break;
- 
- 	default:
--		link_settings->port = PORT_OTHER;
-+		link_ksettings->base.port = PORT_OTHER;
- 		break;
- 	}
- }
-@@ -259,7 +246,6 @@ static int hinic_get_link_ksettings(struct net_device *netdev,
- 	struct hinic_dev *nic_dev = netdev_priv(netdev);
- 	struct hinic_link_mode_cmd link_mode = { 0 };
- 	struct hinic_pause_config pause_info = { 0 };
--	struct cmd_link_settings settings = { 0 };
- 	enum hinic_port_link_state link_state;
- 	struct hinic_port_cap port_cap;
- 	int err;
-@@ -275,8 +261,7 @@ static int hinic_get_link_ksettings(struct net_device *netdev,
- 	if (err)
- 		return err;
- 
--	hinic_link_port_type(&settings, port_cap.port_type);
--	link_ksettings->base.port = settings.port;
-+	hinic_link_port_type(link_ksettings, port_cap.port_type);
- 
- 	err = hinic_port_link_state(nic_dev, &link_state);
- 	if (err)
-@@ -289,43 +274,50 @@ static int hinic_get_link_ksettings(struct net_device *netdev,
- 			DUPLEX_FULL : DUPLEX_HALF;
- 	}
- 
--	if (!!(port_cap.autoneg_cap & HINIC_AUTONEG_SUPPORTED))
-+	if (port_cap.autoneg_cap & HINIC_AUTONEG_SUPPORTED)
- 		ethtool_link_ksettings_add_link_mode(link_ksettings,
--						     advertising, Autoneg);
-+						     supported, Autoneg);
- 
--	if (port_cap.autoneg_state == HINIC_AUTONEG_ACTIVE)
-+	if (port_cap.autoneg_state == HINIC_AUTONEG_ACTIVE) {
- 		link_ksettings->base.autoneg = AUTONEG_ENABLE;
-+		ethtool_link_ksettings_add_link_mode(link_ksettings,
-+						     advertising, Autoneg);
-+	}
- 
- 	err = hinic_get_link_mode(nic_dev->hwdev, &link_mode);
- 	if (err || link_mode.supported == HINIC_SUPPORTED_UNKNOWN ||
- 	    link_mode.advertised == HINIC_SUPPORTED_UNKNOWN)
- 		return -EIO;
- 
--	hinic_add_ethtool_link_mode(&settings, link_mode.supported,
-+	hinic_add_ethtool_link_mode(link_ksettings, link_mode.supported,
- 				    GET_SUPPORTED_MODE);
--	hinic_add_ethtool_link_mode(&settings, link_mode.advertised,
-+	hinic_add_ethtool_link_mode(link_ksettings, link_mode.advertised,
- 				    GET_ADVERTISED_MODE);
- 
- 	if (!HINIC_IS_VF(nic_dev->hwdev->hwif)) {
- 		err = hinic_get_hw_pause_info(nic_dev->hwdev, &pause_info);
- 		if (err)
- 			return err;
--		ETHTOOL_ADD_SUPPORTED_LINK_MODE(&settings, Pause);
-+		ethtool_link_ksettings_add_link_mode(link_ksettings, supported,
-+						     Pause);
- 		if (pause_info.rx_pause && pause_info.tx_pause) {
--			ETHTOOL_ADD_ADVERTISED_LINK_MODE(&settings, Pause);
-+			ethtool_link_ksettings_add_link_mode(link_ksettings,
-+							     advertising,
-+							     Pause);
- 		} else if (pause_info.tx_pause) {
--			ETHTOOL_ADD_ADVERTISED_LINK_MODE(&settings, Asym_Pause);
-+			ethtool_link_ksettings_add_link_mode(link_ksettings,
-+							     advertising,
-+							     Asym_Pause);
- 		} else if (pause_info.rx_pause) {
--			ETHTOOL_ADD_ADVERTISED_LINK_MODE(&settings, Pause);
--			ETHTOOL_ADD_ADVERTISED_LINK_MODE(&settings, Asym_Pause);
-+			ethtool_link_ksettings_add_link_mode(link_ksettings,
-+							     advertising,
-+							     Pause);
-+			ethtool_link_ksettings_add_link_mode(link_ksettings,
-+							     advertising,
-+							     Asym_Pause);
- 		}
- 	}
- 
--	linkmode_copy(link_ksettings->link_modes.supported,
--		      (unsigned long *)&settings.supported);
--	linkmode_copy(link_ksettings->link_modes.advertising,
--		      (unsigned long *)&settings.advertising);
--
- 	return 0;
- }
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+	Andrew
