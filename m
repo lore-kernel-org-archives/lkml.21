@@ -1,107 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243698;
-	b=LGrM6C8hGbHQjFtzqwu8+fCXcwVQn6mdiTPSU/D75o5j5Eq95k5iwucoSieGLSKhFbdn
-	 Zi9EZmR+Y4qLgarYZkVu72gJcLJcH47L+Tx6Vuv6ZBbDW4biZi6FxCvBe9hgT4Zcn+3tH
-	 QDqDSOSDUvY1+4ZuiT8Eopj1VrfxYQCbR7zUTAzQ9kjklBevJUGglmQ8M3RNVdASlnmuJ
-	 4IO5l4fSrfVZkOZkjfcCS8pRxfkt4YrUzOXFbuRzx2k4lbPBQr6xkxlwhoH/DHJZn8+Tg
-	 0pR9OyMjfUeA7rIyT0YUw/b+7tyQNFhCfMCE/XgkxXmmsu+2oCcyJlbukLTXDJMB9Hg==
+	t=1797243741;
+	b=5myHpJ6ratsHkZy5jUKyN+q1RDyWCCsaC+V5wbwJwHc3Mmw4oExjNgAvxk4A+0Zw1j+W
+	 U1FPsZqB1ifymNHaQiLK4j0pLm0OVHCJNc79RkcuBMwNlPrZ99IVlJRSWksKngSvPx5HQ
+	 LJbb7KcEPjVeDXkLKidm1ujIEUZl1HFBQOur3tqzyYXDZYEStP0GeAVAGupPnBEOLoUYx
+	 0maiDAiCOtW1rlnHAe/7Yc1GwPz2OsrBIc2D27cQ/Om6n7X76QypHKfVBqHJfKRPCBQjC
+	 zGODFfrKzG8eu0rBMHot1ChiB5ATOX2OHb7Odum+Xn792cvR+WJI4VLQlScGW3ueO/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243698;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
-	bh=niqN9ndKXo+5EMgrzPWQucc9lEvBjwBE+bGRvAKkNlg=;
-	b=Q/9nSNrMctktb+YNyecXAYpX0lI32j0W89MZLl0PzOcwf+VqOu5z7UHaiLiiWU6MfBjS
-	 xevMOfI5HuccJL54XG++4A710vox4twVP2Alnf/uMT+S8AvtdmoHhJclLJMOZV3Y0jpj2
-	 ROqoPw5RGM6tEe7xGgjrlwlZxaFaa0HenkCFT5hmPpp23GSciPkgRO+s7+0PIIxsCUPRS
-	 EGH0HV3UYQDS7RDslbjVivwrX8gTRo5cs0UyIIHhVaLOiu5KV0J69dggK8lSl3JNulHP1
-	 Xm6/CD1XWItcavc6rOXJFqNpGKNGhNyt8uqZ9Nj4S4dIXtxEO5J9ES6oIs9Re4I7xfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243741;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=QaV5ul26vZ5ZoditLHtXG6L9DFE0d3oHJkQyub5Baic=;
+	b=jdeJwAp0+Gyj9FqWk5/CdMkeDFSa2JV6q3JE1WM4oqeVtoLebEu9wDToqd5NRW6+7HGA
+	 tHL9jt3ZrYrG7z5jv68wEpNsrSvZCX93QD+2VPY+pYylY0kf9F9leI49JsJpiJg/rY3ZV
+	 JUK9DA77N2gF5yLnas02FvWHsW32cX4Cr5j5+dkLhq49x7JjuEInXJFNhHlMfGAUA/ciI
+	 /xsuZDrzgsWgVzz5xiwMW4fUVMoQ6NwFApnPxwWjlrlXAnyO+xXQXjPlTEDPCgbyWN+8X
+	 Dnt/oENmsgxgTxAkCqLhedivjVv05inI37Uj2sk+2AQUuqjeQLy86ID8+b8m+ffo5UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=iudI4Tdx;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=eRNFqCmU;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=iudI4Tdx;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=eRNFqCmU;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=fJpdRPVJ;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89F68606A31D;
-	Mon, 14 Dec 2026 10:21:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89F68606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ABCD606A31D;
+	Mon, 14 Dec 2026 10:22:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ABCD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=iudI4Tdx;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=eRNFqCmU;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=iudI4Tdx;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=eRNFqCmU
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id A0D50220EE;
-	Mon, 14 Dec 2026 10:21:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797243695; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=niqN9ndKXo+5EMgrzPWQucc9lEvBjwBE+bGRvAKkNlg=;
-	b=iudI4Tdx3hhzKhMPl6toM/Zq05D24RrRBa8rW7jyN6wO9pbrfAptM9ceoBr78ROf5R/sMR
-	sNNGy2YQhKO5pwH814Fa1/YUB+/tteunABs5bYkx0Eust3xyDWv4Fx+FiU0kdSmCRB9l/4
-	iz8RYvWw1OfJiKpbTH/5acjWN/vrvZQ=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797243695;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=niqN9ndKXo+5EMgrzPWQucc9lEvBjwBE+bGRvAKkNlg=;
-	b=eRNFqCmUH8wV03sf6Y97RiUWa19t5wi/vla26ruJYZBkiCZTjRKVDK1VWEAp7rcZPY2p0n
-	z9cheCleSmWQoTBQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797243695; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=niqN9ndKXo+5EMgrzPWQucc9lEvBjwBE+bGRvAKkNlg=;
-	b=iudI4Tdx3hhzKhMPl6toM/Zq05D24RrRBa8rW7jyN6wO9pbrfAptM9ceoBr78ROf5R/sMR
-	sNNGy2YQhKO5pwH814Fa1/YUB+/tteunABs5bYkx0Eust3xyDWv4Fx+FiU0kdSmCRB9l/4
-	iz8RYvWw1OfJiKpbTH/5acjWN/vrvZQ=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797243695;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=niqN9ndKXo+5EMgrzPWQucc9lEvBjwBE+bGRvAKkNlg=;
-	b=eRNFqCmUH8wV03sf6Y97RiUWa19t5wi/vla26ruJYZBkiCZTjRKVDK1VWEAp7rcZPY2p0n
-	z9cheCleSmWQoTBQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id C63581344F;
-	Mon, 14 Dec 2026 10:21:34 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id ZpdlJS7DH2shJwAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Mon, 14 Dec 2026 10:21:34 +0000
-Date: Mon, 14 Dec 2026 11:21:34 +0100
-Message-ID: <87jylc5fip.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: J Sangster <jdsangster24@gmail.com>
-Cc: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ALSA: hda: Set up the BDL again after loading the DSP on resume
-In-Reply-To: <20261214061829.1024971-1-jdsangster24@gmail.com>
-References: <20261214061829.1024971-1-jdsangster24@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=fJpdRPVJ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=QaV5ul26vZ5ZoditLHtXG6L9DFE0d3oHJkQyub5Baic=; b=fJpdRPVJndhnkJAEJOVphmrfvf
+	l83J86XjizEEIXHnCWfLSYk4GsnmtMN9U7PiZOzESJFGUZy54C/YQvVONTJYH6UVYPk8ztd/7/5tB
+	fqaaGcdDZ3apDupyVJvgursWdQESsUsglABq4v2cAmya2j0HDUCgL8hD/WVqQj2iIryGtYLAbw+uc
+	U6Eo9PsdP+0Rwk1YQTeO2jHg+PF2Gb8p0NCMEtAvUtN3syjYFljh5r3Jy1siPOCI+2+KxitHLzXWF
+	XvoxGUZ/D5xgAB6BPQ2yb8FTDvqpn5ULuX0ounJPGsExPWMawulBSjwHCDv1Ed4rNuXD+pxsY80Nz
+	liaNQoAA==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd3C6-00000004XH7-1RnF;
+	Mon, 14 Dec 2026 10:22:10 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id A56C9300454; Mon, 14 Dec 2026 11:22:08 +0100 (CET)
+Date: Mon, 14 Dec 2026 11:22:08 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: JunYoung Lee <ljyoung04@gmail.com>
+Cc: Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+	david@kernel.org, jgg@ziepe.ca, jhubbard@nvidia.com,
+	peterx@redhat.com
+Subject: Re: [PATCH v3 2/2] perf/core: Don't loop forever on a bad pmd in
+ perf_get_pgtable_size()
+Message-ID: <20261214102208.GL2668804@noisy.programming.kicks-ass.net>
+References: <20261214043722.109440-1-ljyoung04@gmail.com>
+ <20261214043722.109440-3-ljyoung04@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,70 +76,99 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[5];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.30
-X-Spam-Flag: NO
-X-Spam-Level: 
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214043722.109440-3-ljyoung04@gmail.com>
 
-On Mon, 14 Dec 2026 07:18:29 +0100,
-J Sangster wrote:
+On Mon, Dec 14, 2026 at 01:37:22PM +0900, JunYoung Lee wrote:
+> perf_get_pgtable_size() hands pte_offset_map() a copy of the pmd. For a
+> bad pmd, such as an x86-64 espfix entry, pte_offset_map() fails and only
+> clears the copy, so the walk reads the same entry again and retries
+> forever with interrupts disabled. A PERF_SAMPLE_CODE_PAGE_SIZE sample
+> with an IP in the espfix area hangs the CPU this way.
 > 
-> When a PCM stream is open over a system suspend, loading the DSP firmware
-> on resume borrows the first playback stream from it.
-> snd_hda_codec_load_dsp_prepare() saves struct azx_dev and
-> snd_hda_codec_load_dsp_cleanup() restores it, but the BDL itself isn't
-> saved: snd_hdac_dsp_prepare() writes the entries of the DSP buffer to the
-> same memory, and that buffer is freed in the cleanup.
+> Return 0 for a bad pmd instead.
 > 
-> The next prepare of the PCM calls snd_hdac_stream_set_params(), which
-> only sets up the BDL if the buffer size, the period size or the format
-> has changed.  They are the same as before the suspend, so the stream is
-> started with the BDL of the freed DSP buffer.
+> Fixes: a92cbb82c8d3 ("perf/core: allow pte_offset_map() to fail")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: JunYoung Lee <ljyoung04@gmail.com>
+> ---
+> Changes in v3:
+> - None.
 > 
-> On a Sound BlasterX AE-5 Plus (1102:0012, subsystem 1102:0191) with
-> kernel 7.0, playback was dead after a resume from S3 with a running
-> stream: the PCM was in the RUNNING state, but the hardware pointer stayed
-> at 0 and there were no interrupts until the PCM was closed and opened
-> again.  The IOMMU reported:
+> Changes in v2:
+> - Split out of v1 into its own patch (Peter).
 > 
->   snd_hda_intel 0000:07:00.0: AMD-Vi: Event logged
->     [IO_PAGE_FAULT domain=0x001c address=0xfec80000 flags=0x0000]
+> Tested on 693c2e04e3f1 (kernelCTF LTS config, KVM guest, AMD host) with
+> a root exclude_kernel=0 breakpoint event probing the 128 espfix slots:
+> - Without this patch (patch 1 only): the probe of the populated slot
+>   never returns, the console fills with "bad pmd" messages and the
+>   guest stops answering.
+> - With both patches: all probes return with code_page_size=0 and no
+>   "bad pmd" message appears.
 > 
-> snd_hdac_dsp_cleanup() does clear these parameters, but restoring the
-> saved struct brings the old values back.  Clear them again after the
-> restore, so that the next prepare sets up the BDL for the PCM.
+>  kernel/events/core.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
 > 
-> Tested on the same AE-5 Plus with the fix applied to Ubuntu's 7.0 kernel:
-> a stream that was playing when the system went to S3 kept playing after
-> the resume, a new stream played too, and there were no IOMMU faults.
-> 
-> Fixes: eb49faa6a470 ("ALSA: hda - Fix abuse of snd_hda_lock_devices() for DSP loader")
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: J Sangster <jdsangster24@gmail.com>
+> diff --git a/kernel/events/core.c b/kernel/events/core.c
+> index b8f6f81e7..2ba548dc3 100644
+> --- a/kernel/events/core.c
+> +++ b/kernel/events/core.c
+> @@ -8709,6 +8709,14 @@ static u64 perf_get_pgtable_size(struct mm_struct *mm, unsigned long addr)
+>  	if (pmd_leaf(pmd))
+>  		return pmd_leaf_size(pmd);
+>  
+> +	/*
+> +	 * pte_offset_map() fails on a bad pmd and only clears our local
+> +	 * copy, so retrying would read the same entry again and loop
+> +	 * forever with interrupts disabled.
+> +	 */
+> +	if (pmd_bad(pmd))
+> +		return 0;
+> +
+>  	ptep = pte_offset_map(&pmd, addr);
+>  	if (!ptep)
+>  		goto again;
 
-Applied to for-next branch.  Thanks.
+Does it make sense to generalize and write it like so?
 
-
-Takashi
+---
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -8709,7 +8709,7 @@ static u64 perf_get_pgtable_size(struct
+ 
+ 	pgdp = pgd_offset(mm, addr);
+ 	pgd = pgdp_get(pgdp);
+-	if (pgd_none(pgd))
++	if (pgd_none(pgd) || pgd_bad(pgd))
+ 		return 0;
+ 
+ 	if (pgd_leaf(pgd))
+@@ -8717,7 +8717,7 @@ static u64 perf_get_pgtable_size(struct
+ 
+ 	p4dp = p4d_offset_lockless(pgdp, pgd, addr);
+ 	p4d = p4dp_get(p4dp);
+-	if (!p4d_present(p4d))
++	if (!p4d_present(p4d) || p4d_bad(p4d))
+ 		return 0;
+ 
+ 	if (p4d_leaf(p4d))
+@@ -8725,7 +8725,7 @@ static u64 perf_get_pgtable_size(struct
+ 
+ 	pudp = pud_offset_lockless(p4dp, p4d, addr);
+ 	pud = pudp_get(pudp);
+-	if (!pud_present(pud))
++	if (!pud_present(pud) || pud_bad(pud))
+ 		return 0;
+ 
+ 	if (pud_leaf(pud))
+@@ -8734,7 +8734,7 @@ static u64 perf_get_pgtable_size(struct
+ 	pmdp = pmd_offset_lockless(pudp, pud, addr);
+ again:
+ 	pmd = pmdp_get_lockless(pmdp);
+-	if (!pmd_present(pmd))
++	if (!pmd_present(pmd) || pmd_bad(pmd))
+ 		return 0;
+ 
+ 	if (pmd_leaf(pmd))
