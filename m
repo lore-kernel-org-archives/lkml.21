@@ -1,47 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238574;
-	b=XnnLjFZN/hNwHgP5KTqJKBs9ENZmV/MXhFub46q8p5t7Rq/jWzVWvNX0AbOfEsvQCtqg
-	 LTDYg2IkQL9cNNfMBYCcWi+SFg+jNsD++RLMoSfGROYvA5Q0sT+69rx6ZdcnI2yf6wfaK
-	 y6RetJAtw5fMRXA0o9tZvV8Ojy/7aNubJ8BhPPpZLDyMLlSlFSkQJO5ykO5t6n3uXMUi/
-	 TK5nvngpyebNgv+/KobSGcm1nRS8bLeeDZ7juRTEpuItrJbqKyt7PUHS49VNa1gHPgZhV
-	 BMzoCpqe9L1DrCgg5Je9uPAcHk4H4y8pohFLXFjmovXLBg75rQayIDftModTeBwMbBg==
+	t=1797238663;
+	b=n9/v1/ZS0ghhmU2S7QRmsdNMuPhD7bVOENAn+2PBYJ06/skAxjILk4DbjgZQU339CTeo
+	 pb+VKYeybgstIMRj9me0KVy6PMsaGrgKLq4EPSqqySEWmY634gedkGKxI1RKYHJ1dZ0O+
+	 o8HvWO/dXw+3X0ZX3v+sAH7zCcO3T4jZK+YliMFuzeJ648nOKtlfXHUmwovaHnQlaTXCb
+	 PqwXUDQp+8FdqQTI6+xnh6P586VNPV8/l3Sf10rVVe45kO09JmWJSgV5/cp8z0gw+Mpnk
+	 XpzkPFh2L+63tcis3ru90xzpHpgbm9LMJOGNh73MvWGWSbpTlG5OqD0ZGBBRpjAP54w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238574;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=xobpUYRyXDIVOe6Mu/LyxHv5KPZzYqgVtBQuXZFca9c=;
-	b=SVLXpNBnJQ0jFCAndizukpf7x/jG+bJOT04Y2TU7DZhaOSXHRG3w603b0i72cfUs0mUI
-	 xD1GShRAhKoxcR9Hs5qXgOMsqFLz2DMVwTplAqHV81VcWGTJl3OayQ6O3bOLx5jTvn0gR
-	 ELuW4DI88q7So+Y0anonae7lmYH/Bzh6RIowoBRrTl0itlXI5OCaQ5qqaRzqhFsGyOWYr
-	 +pXtu5ykuTXp1hv3AqtNcVSCCfMImPuZcBPPVh0Ml26D5Rgsiq9p9PL4HEQi6ptGz344X
-	 TJBrIZ/QIMwXHkvQoeNJifMhnG0TekOiX4TTvkXK5c/TPXIBYYZ2m4WYOKeVVzXbYqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238663;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=30JinCLieouA6yxCSPNi1OG4qUGBEw2dV4YiyFggCOo=;
+	b=1cktpjpTx78eDGi7lxoc97MNon+VoEp1uKvb7FjianzbL1m4XOpjm/jeDDIKtG2z91KW
+	 41kPV593Q+9EGYHmjHhSh8vH1wsSfuCbJqx3f+dG8+NIUFZHM30VgY6yTfQbL+GLzbTIh
+	 +w0RELgscGgDnPpzk74A6bmhsPmTwoYJ3hxp2xNUYX312oVEDRJIwXLPrPhms3ncxdZiI
+	 iK4Xv9prLXjNOP6cbIRLFLhoUqAEHim8U/Y054S0HhacedH2SjxOyne2R+uEQQnSX2zNw
+	 mfYGsAfh5sB63pR+0fKqpZ/O5iJIOYNhwQ+CjnnXDacT905bk0RuPuq9fVBghoKbkuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GMycLVrd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Sx91BYBj;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 458EA606A31D;
-	Mon, 14 Dec 2026 08:56:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11F66606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:57:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11F66606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GMycLVrd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BE1C1F01563;
-	Mon, 14 Dec 2026 08:56:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797238574;
-	bh=xobpUYRyXDIVOe6Mu/LyxHv5KPZzYqgVtBQuXZFca9c=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=GMycLVrdxxNHG21YrlNmb8PNNwdrB/gI/+HPGprwJSulWsyMQeV2+U5qqh3LYs3MM
-	 8ZIvUZg4pQqObQfsk0Ybb/DFtUcxUsehuL2oWe7KB9icTr3Bff1ej4L8dFIjHazMB/
-	 irBfwSCV9/Fws7mVkjKna9HeawSlnLCFQpuLxww2W8c+HGAxCtcBQHBrJ2+IJCmI+E
-	 Cou//aTY2EVBuSbmaBvNvlNxoFfUaT9/VaTQvEd/UU6ILdNJrvoxgkCQSGReRhZsJQ
-	 tkzNowq9rRbzPKdakGgPYVjLhADM7xwNe/++C3CgTvSrO41QqlRUuKTgix+gXTumTM
-	 k7wNaMjWlxKDg==
-Message-ID: <39d8c152-b5ba-4235-89a8-2cd2b4ca839a@kernel.org>
-Date: Mon, 14 Dec 2026 09:56:08 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Sx91BYBj
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4c84abcb549so2206130f8f.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:57:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1797238661; x=1797843461; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=30JinCLieouA6yxCSPNi1OG4qUGBEw2dV4YiyFggCOo=;
+        b=Sx91BYBjLOSc+sJDXt68vXw8N6TEs7E2EAECf3ziq3c7cggglpNjMtue/aursM06h4
+         +bja0G5puY9i8fucEROX6QfyIwLOctTD3cQ6p+81JzwxFdwQ07+/7Db+Eeos5/ukOclb
+         abiiJyshYZttjOc0YlI4D/PPJ0l0pOFJs97J8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797238661; x=1797843461;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=30JinCLieouA6yxCSPNi1OG4qUGBEw2dV4YiyFggCOo=;
+        b=M4fdiZA7UL66k3YEC+zJbrz2cg5ulJdO78XlM2bnik++0qGPx+bMmj4LSLZG6NYpfe
+         oAJc/INh3dCyQYHOYhn5MjJPZTx6XxwNwBGO96xGjWrEfApS4WTR+XZgyiIBayXcao5q
+         gGZgRFuID2wLiBirNH2Pg9Ggc/GEYmIy8aEiqOZbrN1YpmIpiCUoTGDnI9NZkzhfmd+k
+         x3QTYGXBJawlIiU6gScnZCIMjhlsgGgqyGHKCQrQ/48oQPTgb1vuKhqpxKiu2FvHN6/Q
+         LYiEVkH0SroicueZ2+kNwX5L7C+mJMljALxH4DUop+qyYSirD7lqdj99VtwRZbdH5xTG
+         +2iA==
+X-Forwarded-Encrypted: i=1; AL+hErEwkJpGja8StK5aPHePAL/X1Bz5axVYQC3XiNPZcKxCm4kVArhh4b5oVTElZI5gN8LKjtcCE+pcH/MLpxc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFb25kGDraRTCnHGMFOhM0ycn47XJmfl20GftGjg13VIN039OZB
+	8s+LZJKkGf5kWfFQyg2pMHgsEnOkTds/S9F6YiM3AosfHnzTTQ2y7s4KFoTsYKpRMhE=
+X-Gm-Gg: AZFdTZdRl89Gf+CtrqwqLM0AgNN8bA5rmu0FGwfzxEN1UdS0kNLTk7QZZH8qFo6eALZ
+	kyoOTAUAZBJRy3LKYiC0WctL01/A0hz75zTR44xYUaV73tWKqbEPHio8hAokxWLMQeyBLtjfjup
+	fvAZACUJNxB9lLPriw/oMrzJRsbIPMnKA62rRGy1Le2TInlcn4EOa/ym91OBq0iWTA+3OPirF63
+	5YAw64we3zKk48SKoXNU6Xs5zW+gpQ40CdUFfR2bU5ZQqu/WkE3GvvR0b9vzKnU4rLVD5iCSQko
+	60yqD95SVvI7dQf7lGWsXernzC8p9Wnk1WZPZv0s9CeVRCxSl0/1kSIiF+UZYyKnLE1HV5wlw+1
+	T0bhnNEyMJ1zU1D6rAO6HB0dpbR7o2tPb/gHh8NPGpMtaMedF1UQ4iBVzLa4hmea90mMzRbVh+W
+	6lnqEFzLgUCP1Z3DQagR3+IegJ3BCAKZNc1dLKOB4UG76nWAq5FvvLMjlOpM1fdJfB5MVC8aIcD
+	mAALcpBOW7x0OiHTCutmC/8NNKC6t/CkT325gZm/k6gozWK+h3ro3BT5mPPVOzrF0fgT5p5BdeH
+	rywKzWCoKTg8RUgU6LlKouY7iwDW3zyLZk2FIqyZg7HM4IRlI3c+1YzHsFu+jVbC4vyW2gHEOfu
+	GePSu+ipkgd5lB5coCcqjWGCxJt9tk4UyeFJ3sUx4rs1xlAgZ6NxUlZpUbRHiBUI2z21Gdk5496
+	xMft1/HDJDtUIF9pL6lmfV1sgulN4BZ7agKQQHifI5xvkO9UvCuEwj9mLf
+X-Received: by 2002:a05:6000:1a86:b0:4e3:462d:d09d with SMTP id ffacd0b85a97d-4e4e23bf72amr10027014f8f.5.1797238661433;
+        Mon, 14 Dec 2026 00:57:41 -0800 (PST)
+Received: from localhost ([169.150.197.53])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9ca77sm8611046f8f.34.2026.12.14.00.57.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 00:57:40 -0800 (PST)
+Date: Mon, 14 Dec 2026 08:57:38 +0000
+From: Chris Down <chris@chrisdown.name>
+To: Baoquan He <baoquan.he@linux.dev>
+Cc: Mike Rapoport <rppt@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pratyush Yadav <pratyush@kernel.org>, Dave Young <ruirui.yang@linux.dev>,
+ kexec@lists.infradead.org, linux-kernel@vger.kernel.org, vschneid@redhat.com,
+ sourabhjain@linux.ibm.com, srikar@linux.ibm.com, kernel-team@meta.com
+Subject: Re: [PATCH] kexec: avoid losing kdump when panicking during a kexec
+ reboot
+In-Reply-To: <ax-tAMAatcXGeiUm@fedora>
+References: <82aad498df79af288947b49d4f4d4a99ae1dd3a7.1796800197.git.chris@chrisdown.name>
+ <axpkSs_EJASEZmI6@fedora> <axt1VfnyAg5a-4x-@chrisdown.name>
+ <ax-XMbd-_PapAX4f@fedora> <ax-kTmRfUKAsfytc@chrisdown.name>
+ <ax-tAMAatcXGeiUm@fedora>
+Message-ID: <ax-vgjIsEAzhIJsL@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,84 +104,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: dts: qcom: sm8550: fix the swr2 port configuration
-To: Bjorn Andersson <andersson@kernel.org>, konradybcio@kernel.org,
- Yong Zhang <zy349931@163.com>
-Cc: abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, linux-arm-msm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261213140700.11366-1-zy349931@163.com>
- <179717914059.1271300.3942264572832079392.b4-ty@b4>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <179717914059.1271300.3942264572832079392.b4-ty@b4>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On 13/12/2026 17:25, Bjorn Andersson wrote:
-> 
-> On Sun, 13 Dec 2026 22:07:00 +0800, Yong Zhang wrote:
->> The TX SoundWire controller at 6d30000 reports one output port, but the
->> DT says zero.  The driver then logs a dout-ports mismatch and configures
->> the ports from a table that is off by one.  Set the output port count to
->> one and prepend the matching entry to each port property, following the
->> sm8650 fix (commit c0bec4b58b8e
->> ("arm64: dts: qcom: sm8650: fix soundwire ports properties")).
->>
->> [...]
-> 
-> Applied, thanks!
-> 
-> [1/1] arm64: dts: qcom: sm8550: fix the swr2 port configuration
->       commit: 0d3ab4b8d41e6f0e90a51fa8b8c7db8c232a50fc
+Hi Baoquan,
 
-Bjorn, this is most likely wrong. There were three or more postings of
-this, with multiple issues. Maybe last posting fixed previous issues,
-but you took the first. :/
+Baoquan He writes:
+>I personally do not suggest spending much effort to add code complixity
+>because all the on-flight DMA corrupting kernel happened in 2nd kernel,
+>usually it was intermittent observed and mostly it corrupted initramfs
+>region because it's bigger. We had never met corruption happening in 1st
+>kernel during shutting down or jumping. The special handling of virtio
+>.shutdown() could cause that failure during shutdown period. If you
+>research the virtio device .shutdown() adding and the followup fixing, it
+>could be an exceptional one, that's why I said it could be not worth
+>solving it.
 
-Best regards,
-Krzysztof
+Agreed that a vmcore from the first kernel can't help with DMA corrupting
+the second one. The case I'm after is the first kernel oopsing or hanging
+in a driver's shutdown path, and I don't think there's anything there
+specific to virtio.
+
+Just as one example I found from spelunking lei, Sourabh's reported [0]
+nx842_remove() oopsed under device_shutdown() in kernel_kexec() with kdump
+loaded, and the panic went straight to "Rebooting in 10 seconds..".
+
+>And I suddenly noticed you add CC to kernel-team@meta.com when I replied
+>to you in last mail, you are probably from Meta. As you know, I have an
+>conflict and argument with your colleagues in xswap/vswap thing even
+>though we agree to collaborate, who knows. I need to stay out of your
+>patch reviwing in case you might think I am against you. You can repost
+>with new way anyway, I believe Mike and other maintainers, reviewers can
+>have a look. If I like your patch, I will ack. I will mute if if I still
+>reserve my opinion.
+
+Oh, please don't worry about that at all :-) I'm not involved in the
+xswap/vswap work, and kernel-team@ is just on everything I send (it was
+on v1 too).
+
+For what it's worth I have never read your replies as being against me.
+You're weighing complexity in code you maintain, which is entirely fair,
+and I'd very much like your view on v2, even if you still think it isn't
+worth it.
+
+I'll send v2 then.
+
+Thanks,
+
+Chris
+
+[0]: https://lore.kernel.org/r/3c239727-6c46-45c2-80e7-d6853427f72c@linux.ibm.com
