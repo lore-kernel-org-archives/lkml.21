@@ -1,83 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797213571;
-	b=eqsAFrOaXEXblbopPS5PubiPuIA5/qT6YWs3uCNgfwID/1CMtABB/8Rd2sFW9qCHK/h+
-	 rvrAhN8oMd8P010cyXGmmhF32oN0amojt3V52zbtpVWjENBcyYrEHZXle34V+wsYSUBXu
-	 gs/2fA3J/UXgRPW0NFFw5j+PhcYXbo1R4Jj0CVQHHv69vUvkd7uzdkzq9DVRV4a5qSjFW
-	 8jpPLH7cq5NWHeo1FaMxOSjRIJ0IFR6Gv3RoQqKkipA4rL6goNVqF7H/wtChqmJIt5HDh
-	 zG3KJfIiTjvHfTeR9HXSibmUFxDRnAD0mPaltSx2mAuoQX+VvWlbP6tuRA+wtvXxWLA==
+	t=1797213672;
+	b=tJTjmMM0xPjjiSXmaBc2xf5Gab6KeJnkZ5cJZ/pHrVrbHrvghxFQ84LTJLDUyZ6OLBMA
+	 goUiLwsRf4g5H7sT+g9zel9wdqUNNv5bO1LigUZk1XwflTjwNBI+l1yXCHo4fe5BkT+OR
+	 JvL+zBYm0K3q6wRRlOoCLS3SM5qjJZrwEDXoJiB2EkBxX6oL9B+UmplhtSoXtntiljbmg
+	 YbIyOwCC3NUDUYhyBYGtJrrxzuh4ndmcuc3/z84OdTsQBe8QeF4pq8r7bQeMLJpUTwkZJ
+	 MOxeJ899Xrz2pxlwg+2+QRDtf0cQfcsBNmPGznRbHibkeCYzZgAu4y8FGylUPJagbAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797213571;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:Received:From:To:CC:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=X0DAhMx1nq1vTvA56d8390nl3pMMU3Qs31ep530pO2g=;
-	b=sdO335ur70Bp44YVrxx77bC+TGtAkIrt1aMaVseYfHhnkp8Yc9IJ0L6wTkTAsBUKcd0K
-	 wpiAc8ytf3tPFoMdpP1F/QyEs4yZyNOPIcx+IOmwCZhbZ9+MifVmCgmhx4+DTBufbVW9T
-	 ivc+wWfNtzOxZZ9lY1nZsXmAP6Q1qEJ1YxRnRqsuAxrIv8iXCKgRuMcb5tgm3WYyZFMla
-	 wXg0VV4z/Srf92WCih1Z+xLFwB0qOzyWx307kFypJdEOLXYVhgXAyrq3fS4yOEb+KNGqq
-	 z9DJPJ4uvCvVRmgajYbuUqlgxWGfU37rVjNzScIXX8sRlHwxau+pH7RWRy53FufJHug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797213672;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=Bl5RAkun2ycDdT/XkPxl+ETS2CdkXu39Ebj8Ek9csPQ=;
+	b=qstls5WB04ptwPOUMrkSbH4ov02uNeYrS97HAYS/RTXB8rbJognNmwm1cT/UqLW2vi+O
+	 AhXWS+UQdUF1SeVpVcXGZZGfkqtw0wiFQiFbGoKwPhnesm9iX+ahnVkowXZvSai3CvDTo
+	 gku4o7gq5ip0HIya51fOsk9UxA21LV/mMcNZboMuwx7/tqivUBn1psghs6U//IN6jtciS
+	 nlXR+zMoo1pMoFLeCJ3TLHIhRbj1gHyxDsUWOXGGGnmt1M+CMmkEQ4VCmvYKcxU+Ste2p
+	 OT9v/38D0X5hXfjwxP5WGfJLiKjjTMhdK1fI8I/iRAFxK3vX21Dm8nBEqoEa6mNumkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=airoha.com;
-	spf=pass smtp.mailfrom=airoha.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Zgy5ukxG;
-	arc=none smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68555606A31D;
-	Mon, 14 Dec 2026 01:59:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68555606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=airoha.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=airoha.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Zgy5ukxG
-X-UUID: f7ffadfef76111f1a7aecdb2598be72c-20261214
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=X0DAhMx1nq1vTvA56d8390nl3pMMU3Qs31ep530pO2g=;
-	b=Zgy5ukxGysg565SVgUhBc0D8esHrNDXX4UvR6baNM7lag1sqxv5yoJGZPaGnqKR57V0+oUz52+/y4MGyHRV0uJHhqGJBIZxqQ1IGWL9x+dzf/j1j7GH93M2Md60+09dDhsn2K/pl5KQE/qJCO2cCorsJ4GMy3GsrkZJZP9kdc8s=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:e1b5e14f-cd1f-454a-a5f2-f79873715001,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:976a6b2a-60c2-4bf4-abb7-45b02aa34aa7,B
-	ulkID:nil,BulkQuantity:0,SF:102|160|836|865|888|898,TC:-5,Content:0|15|50|
-	99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0
-	,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: f7ffadfef76111f1a7aecdb2598be72c-20261214
-Received: from mtkmbs13n1.mediatek.inc [(172.21.101.193)] by mailgw02.mediatek.com
-	(envelope-from <ar702101@airoha.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 548118828; Mon, 14 Dec 2026 09:59:16 +0800
-Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
- mtkmbs11n1.mediatek.inc (172.21.101.185) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 14 Dec 2026 09:59:15 +0800
-Received: from mediatek.com (172.18.153.125) by mtkmbs11n1.mediatek.inc
- (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Mon, 14 Dec 2026 09:59:15 +0800
-Received: by arhtenbupstream01.localdomain (Postfix, from userid 1007)
-	id BDBED140DEF; Mon, 14 Dec 2026 09:59:15 +0800 (CST)
-From: Weiting Lee <weiting.lee@airoha.com>
-To: <netdev@vger.kernel.org>
-CC: <andrew+netdev@lunn.ch>, <hkallweit1@gmail.com>, <linux@armlinux.org.uk>,
-	<davem@davemloft.net>, <kuba@kernel.org>, <edumazet@kernel.org>,
-	<pabeni@redhat.com>, <robh@kernel.org>, <krzk+dt@kernel.org>,
-	<conor+dt@kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <bjorn@mork.no>, <ericwouds@gmail.com>,
-	<frank-w@public-files.de>, <joseph.lin@airoha.com>,
-	<wenshin.chung@airoha.com>, <lucien.jheng@airoha.com>,
-	<albert-al.lee@airoha.com>, Weiting Lee <weiting.lee@airoha.com>
-Subject: [PATCH net-next 0/2] net: phy: air_en8811h: add AN8811HB surge 5R option
-Date: Mon, 14 Dec 2026 09:59:10 +0800
-Message-ID: <20261214015912.4000720-1-weiting.lee@airoha.com>
-X-Mailer: git-send-email 2.43.0
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BE712606A327;
+	Mon, 14 Dec 2026 02:01:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE712606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [10.20.42.62])
+	by gateway (Coremail) with SMTP id _____8CxvtLeTR9reUQoAA--.5137S3;
+	Mon, 14 Dec 2026 10:01:02 +0800 (CST)
+Received: from [127.0.0.1] (unknown [127.0.0.1])
+	by front1 (Coremail) with SMTP id qMiowJAxFs3bTR9reoo8AA--.60830S2;
+	Mon, 14 Dec 2026 10:01:02 +0800 (CST)
+Subject: Re: [PATCH] LoongArch: KVM: Delete the `kvm_is_ifetch_fault` function
+To: Xianglai Li <lixianglai@loongson.cn>, loongarch@lists.linux.dev,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org
+Cc: Tianrui Zhao <zhaotianrui@loongson.cn>,
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>
+References: <20261210090206.3696467-1-lixianglai@loongson.cn>
+From: Bibo Mao <maobibo@loongson.cn>
+Message-ID: <66f730d6-ed2d-4e8b-e87d-1f0142f50a6b@loongson.cn>
+Date: Mon, 14 Dec 2026 10:02:05 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,24 +54,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+In-Reply-To: <20261210090206.3696467-1-lixianglai@loongson.cn>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+X-CM-TRANSID:qMiowJAxFs3bTR9reoo8AA--.60830S2
+X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
+X-Coremail-Antispam: 1Uk129KBj93XoW7tw15uw1fXF4fWry5Xr45twc_yoW8KFy8pa
+	43Ca1kGr48Kr95tr9rtw4DurWYvr4kKr1Iga4UK395ZrsIv3s5tr4rK3s2vFZ8tay0qF4I
+	gF4rKFnYva1jy3cCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUv0b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
+	Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I
+	8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AK
+	xVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07AlzV
+	AYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E
+	14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIx
+	kGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAF
+	wI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r
+	4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8j-e5UU
+	UUU==
 
-Add an optional "airoha,surge-5r" property for the AN8811HB PHY. When
-the property is present, the 5R surge protection mode of the PHY is
-enabled. The default behaviour is unchanged.
 
-This patch series adds the devicetree binding documentation and the
-driver support.
 
-Weiting Lee (2):
-  dt-bindings: net: airoha,en8811h: add AN8811HB and airoha,surge-5r
-  net: phy: air_en8811h: add surge protection 5R option for AN8811HB
-
- .../bindings/net/airoha,en8811h.yaml          | 20 +++++++++++++++
- drivers/net/phy/air_en8811h.c                 | 25 +++++++++++++++++++
- 2 files changed, 45 insertions(+)
-
--- 
-2.43.0
+On 2026/12/10 下午5:02, Xianglai Li wrote:
+> The exit occurs during the second MMU, at which point badv is a GPA while
+> pc is a GVA. In the host model, it is difficult to obtain whether page
+> table mappings exist for the GVA and GPA, and thus we cannot determine
+> whether the current problem is caused by instruction prefetch. Therefore,
+> the original invalid flow needs to be removed.
+> 
+> Signed-off-by: Xianglai Li <lixianglai@loongson.cn>
+> ---
+> Cc: Tianrui Zhao <zhaotianrui@loongson.cn>
+> Cc: Bibo Mao <maobibo@loongson.cn>
+> Cc: Huacai Chen <chenhuacai@kernel.org>
+> Cc: WANG Xuerui <kernel@xen0n.name>
+> 
+>   arch/loongarch/include/asm/kvm_host.h | 12 ------------
+>   arch/loongarch/kvm/exit.c             |  6 ------
+>   2 files changed, 18 deletions(-)
+> 
+> diff --git a/arch/loongarch/include/asm/kvm_host.h b/arch/loongarch/include/asm/kvm_host.h
+> index b0692f89b243..957f50a6f186 100644
+> --- a/arch/loongarch/include/asm/kvm_host.h
+> +++ b/arch/loongarch/include/asm/kvm_host.h
+> @@ -339,18 +339,6 @@ static inline void update_pc(struct kvm_vcpu_arch *arch)
+>   	arch->pc += 4;
+>   }
+>   
+> -/*
+> - * kvm_is_ifetch_fault() - Find whether a TLBL exception is due to ifetch fault.
+> - * @vcpu:	Virtual CPU.
+> - *
+> - * Returns:	Whether the TLBL exception was likely due to an instruction
+> - *		fetch fault rather than a data load fault.
+> - */
+> -static inline bool kvm_is_ifetch_fault(struct kvm_vcpu_arch *arch)
+> -{
+> -	return arch->pc == arch->badv;
+> -}
+> -
+>   /* Misc */
+>   static inline void kvm_arch_hardware_unsetup(void) {}
+>   static inline void kvm_arch_memslots_updated(struct kvm *kvm, u64 gen) {}
+> diff --git a/arch/loongarch/kvm/exit.c b/arch/loongarch/kvm/exit.c
+> index 3b6daa946c76..d661593abefe 100644
+> --- a/arch/loongarch/kvm/exit.c
+> +++ b/arch/loongarch/kvm/exit.c
+> @@ -684,12 +684,6 @@ static int kvm_handle_rdwr_fault(struct kvm_vcpu *vcpu, bool write, int ecode)
+>   		if (write) {
+>   			er = kvm_emu_mmio_write(vcpu, inst);
+>   		} else {
+> -			/* A code fetch fault doesn't count as an MMIO */
+> -			if (kvm_is_ifetch_fault(&vcpu->arch)) {
+> -				kvm_queue_exception(vcpu, EXCCODE_ADE, EXSUBCODE_ADEF);
+> -				return RESUME_GUEST;
+> -			}
+> -
+>   			er = kvm_emu_mmio_read(vcpu, inst);
+>   		}
+>   	}
+> 
+> base-commit: 2076c0591c1f232f3c1e6ce047f189bcf59610b4
+> 
+Reviewed-by: Bibo Mao <maobibo@loongson.cn>
 
