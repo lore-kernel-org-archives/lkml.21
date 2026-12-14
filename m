@@ -1,68 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.148.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797226814;
-	b=gt8A+cGrMiX4srwh4wMzJoRU0CxahfQvnXJtqzB5sAF8G5FJg2M9t5I2Qbg3Jt0h97Px
-	 gmpZCorKRJAsUUXqZgIIJAXbLrwGpRcb33cIzEo2nMfRXFt5KC+bdYu0CiU7/o8O16dys
-	 gRvLsjdhX7pCElRjxVsG5Z005cDsFW07wamHm9otXHenYtDD9zXzp3FL4dMXSHm51YSta
-	 yFr6BeV82Emq0ZtN+QiEEudEeB3zffOWxwEJmbCwAixNLqkgot5SVw6W+yrpjm8oM5qus
-	 3fSnIcQOP4UrP6b2lDtMYnqT6jafpFna+YMY7ENCx1sayNyxDA9FNGFGgPDyO9Z4Lcw==
+	t=1797226816;
+	b=bM8Ovui3FwPeneBc+Ut6J8/ByvuHLp1dekCpasZTAmSH8fwm9aQqXNTYmEFsdpb6QNH6
+	 nJS4gO70xFCtGr9QZbpDPv+TqH523c1iTOug3N4ZQ+cEX6R/QZ1nEjHW5iGA7PO9oRNIm
+	 VrDrzsfrXIxUY03mExYVrhFjYKvv/I2W53/tXpO2AA0+/tFOUH6PbL6/it9UL7R9Jrhfy
+	 n8ftp6dVbq4ej5CFgxJFGnhT2Z8+wizh5v2K3ScsdR4+467O2c/rGiPcp43i9fB73AQ+s
+	 Xzw9F/ueMNdzEKqEaUrShr50AU45sNZrgQOehKeLwOOZ0GFZTlPILJuSolTXamE8pBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797226814;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797226816;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version;
-	bh=iQ8KgNWT8lF6jwvCWnYMYYFmO7N3XQ/7CclF04nLM8A=;
-	b=aT4hP4XZMDgadU7iTSmAyl74qB4K+xAJsvHr+yccJqGU/0KpnmS7Ir60s2DU40bv0aPD
-	 OX7XBr3Twg91Ndqeg/J+4XG0y36xBR7i8a6nKnPKpf5CxUgnRUkGoHil+PGpszco7ONgy
-	 5j1fsFGiOKiH9eRBdxbkcmBxJ5CSYxUOUMzdQUi7e+BYyg8Imx8rQ+eofPxabTB/kVyVt
-	 6lIMg0lgDuSQ8FKxaPyojGsi7bHv5ERZ3YmkU/ycG2T+lGWW2e6CnaEOdcpfnmWcGmKk0
-	 XpncJ9ZW6o6C0uUy+Z+vqgQ8rhnM935Gv227GqN3gMNX8Qx1vmNrlbRoWzgBiFFVNXg==
+	bh=1aLKAFZ7zOgaTUUp3wLQqHzRimUSr4Vgb6aYeKKyoA8=;
+	b=Tr3tAD+M5NVOIOMpNrRURWH4ky/t/BtK5XNeFCkLcvPAVspiIJKhJdLkDLFBXjVJcfhQ
+	 YLvqxgEx2hVf8QffwJL9rg5htK0Q+axAj3fMZ4MHIEsmK52ltDYwLoX8dY0F1ghZ22Oai
+	 VCevbHjhAaP5l9zht+nwRBhMpEu4nLxFS1Hny833bp9xYbzW7/DjVui1hYJboscabKIyq
+	 5zUvZNsj7s64CzLxUZxvKExweCX2HKQPRjoQYTOm0I4ZOyMZBY+KSysFUyv7AHBekA3aV
+	 BtoIFCAjhtywv7mUqeOoFJPXhsHw52iVapiUvh4kq17QeNrgNlG6u6m1bO98yW1I0ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=marvell.com;
 	spf=pass smtp.mailfrom=marvell.com;
-	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b="Z/I4lbu7";
+	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=fFTlGzRx;
 	arc=none smtp.remote-ip=67.231.148.174
-Received: from mx0a-0016f401.pphosted.com (mx0a-0016f401.pphosted.com [67.231.148.174])
+Received: from mx0b-0016f401.pphosted.com (mx0a-0016f401.pphosted.com [67.231.148.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C0C4606A327;
-	Mon, 14 Dec 2026 05:40:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C0C4606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01320606A329;
+	Mon, 14 Dec 2026 05:40:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01320606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=Z/I4lbu7
-Received: from pps.filterd (m0431384.ppops.net [127.0.0.1])
-	by mx0a-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3dPwM422230;
-	Sun, 13 Dec 2026 21:39:45 -0800
+	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=fFTlGzRx
+Received: from pps.filterd (m0045849.ppops.net [127.0.0.1])
+	by mx0a-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3djJQ1623859;
+	Sun, 13 Dec 2026 21:40:04 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pfpt0220; bh=i
-	Q8KgNWT8lF6jwvCWnYMYYFmO7N3XQ/7CclF04nLM8A=; b=Z/I4lbu7GyeaFHhsu
-	eX5LF279swGsbxPDnhfuU4QtpDn9MuXpJVGliohenzWHOngIijz87j53oTb+qxxb
-	50b4dwMAohMW1ljuU1HTzZrBneul8SU94obeP01DHSahKEzE61bo2DUdJ8MSng7C
-	CDxvzIjufZWlfTw9yQ9hcMqGxy/OLOr/Hp2REAnmeX6NaxUbZS1fw51Ow1znw+wV
-	Xu3frr9RFY1H0WbYHbPZfOHAmHZqcce+uRSOlGv4OIekPBtc3JI/EPj9s5joixLx
-	2fxvMB0gKRNlWHJQVCJ5lyBCpx6x8w3sp4+i7ZVzdkm8Dzcq8LjWJFR4QNhd66Ql
-	cRVMQ==
-Received: from dc6wp-exch02.marvell.com ([4.21.29.225])
-	by mx0a-0016f401.pphosted.com (PPS) with ESMTPS id 4jhudcsv68-1
+	:message-id:mime-version:references:subject:to; s=pfpt0220; bh=1
+	aLKAFZ7zOgaTUUp3wLQqHzRimUSr4Vgb6aYeKKyoA8=; b=fFTlGzRx/5f0dE0rx
+	k4f4G1ZMfba+4c34N2vdK6s31HwDlxTo2h/1CjiL+yt9gNXhHcARopXFqGprljdW
+	/gskuhHnTHIORmhMZmhD/0959NuLo/r5vieS8tntbSH2OPommvxMP33901iBvpem
+	ly/+/JE31+JL6LNXE0ZZ3tsQnpSlKT4pZEJ91vNjhhQXArZxO4308/EcoGpiFBTH
+	rO63JV/4Wx7+wbrkHFw6jVmO4f1ZqBkC6ZAuLlynpsEII/N4c6YF2FB5M/3gbl95
+	uyhsrGBGJhjPK5kBHJxC+vCKQbVBaKMwf3q7fYhq69zjhcL9QTajO02UeWIPHFEL
+	3IBwQ==
+Received: from dc5-exch05.marvell.com ([199.233.59.128])
+	by mx0a-0016f401.pphosted.com (PPS) with ESMTPS id 4jh4gqmea3-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Sun, 13 Dec 2026 21:39:45 -0800 (PST)
-Received: from DC6WP-EXCH02.marvell.com (10.76.176.209) by
- DC6WP-EXCH02.marvell.com (10.76.176.209) with Microsoft SMTP Server
+	Sun, 13 Dec 2026 21:40:04 -0800 (PST)
+Received: from DC5-EXCH05.marvell.com (10.69.176.209) by
+ DC5-EXCH05.marvell.com (10.69.176.209) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.17; Sun, 13 Dec 2026 21:39:44 -0800
-Received: from maili.marvell.com (10.69.176.80) by DC6WP-EXCH02.marvell.com
- (10.76.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
- Transport; Sun, 13 Dec 2026 21:39:44 -0800
+ 15.2.2562.17; Sun, 13 Dec 2026 21:40:03 -0800
+Received: from maili.marvell.com (10.69.176.80) by DC5-EXCH05.marvell.com
+ (10.69.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
+ Transport; Sun, 13 Dec 2026 21:40:03 -0800
 Received: from nitinsj-apex-workbox.marvell.com (unknown [10.28.40.177])
-	by maili.marvell.com (Postfix) with ESMTP id BD7B73F7054;
-	Sun, 13 Dec 2026 21:39:38 -0800 (PST)
+	by maili.marvell.com (Postfix) with ESMTP id 540723F7054;
+	Sun, 13 Dec 2026 21:39:59 -0800 (PST)
 From: <nshettyj@marvell.com>
 To: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>
 CC: Nitin Shetty J <nshettyj@marvell.com>,
@@ -76,20 +76,11 @@ CC: Nitin Shetty J <nshettyj@marvell.com>,
         Andrew Lunn <andrew+netdev@lunn.ch>,
         "David S. Miller" <davem@davemloft.net>,
         Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        "Alexei
- Starovoitov" <ast@kernel.org>,
-        Daniel Borkmann <daniel@iogearbox.net>,
-        "Jesper Dangaard Brouer" <hawk@kernel.org>,
-        John Fastabend
-	<john.fastabend@gmail.com>,
-        Stanislav Fomichev <sdf@fomichev.me>,
-        Hariprasad
- Kelam <hkelam@marvell.com>,
-        Suman Ghosh <sumang@marvell.com>
-Subject: [PATCH net 1/5] octeontx2-pf: fix XSK buffer pool attach for XDP send queues
-Date: Tue, 15 Dec 2026 05:08:04 +0530
-Message-ID: <20261214233809.55946-2-nshettyj@marvell.com>
+        Paolo Abeni <pabeni@redhat.com>, "Suman
+ Ghosh" <sumang@marvell.com>
+Subject: [PATCH net 4/5] octeontx2-pf: size the RQ buffers to the XSK frame for zero-copy queues
+Date: Tue, 15 Dec 2026 05:08:07 +0530
+Message-ID: <20261214233809.55946-5-nshettyj@marvell.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261214233809.55946-1-nshettyj@marvell.com>
 References: <20261214233809.55946-1-nshettyj@marvell.com>
@@ -104,64 +95,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-Authority-Analysis: v=2.4 cv=Dp/Da2/+ c=1 sm=1 tr=0 ts=6b1f8121 cx=c_pps
- a=gIfcoYsirJbf48DBMSPrZA==:117 a=gIfcoYsirJbf48DBMSPrZA==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAyMiBTYWx0ZWRfX1EQe7TRqeH+D
+ cKJNc+UzqzJeuEf8c58M0YJPP23Ql7FuSKQY43xtBHPFjRXeNNz1RdFgjVgCAhgOgQGBnX4OACq
+ BG/2YK1mYeaGx92iIB2t+Yk5wgPQvCeJCAO1Jj3h/wz+LM6MQg8GcRSZjOjQIpeDXqYFRps4bcF
+ KzvaUWIf3OkdQFGxlGfgk4Stq7dJ0ALib6WDmWzOm8JcNHq2w/MW57V8WiP+2Jr6cDsmMjT5Orz
+ HgAATJ58LfmEEAq9EtPeoahf4PRbcuaakQ4L3pP0Z92049l/Qildat/boji9aWiXj+VL7DsgRXu
+ /oH4Vk7SoHmcUcPtyksk+546kN/jKWANK0Jt5ST/cHiJgKNx78gmrJUpExVjKCRT1DL0Z3ZrNwh
+ iWssmTC2TlRAWnOZvnFzvSmLkQLUqChEh1TGn527hOZo+NmU/c+252cdISn9Z/LEbalDEniXlJP
+ THx95XktVowxUIsKtoQ==
+X-Proofpoint-ORIG-GUID: b1mX6ZML9aS9mr5R_NyQXUEeNcXKDAga
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAyMiBTYWx0ZWRfX3bUOE0fgyspV
+ 6B+pg3CJQ/vFmvBxRj00MttaSdkxky9GKHVkGoPTNsS2SUZ6vze0w+4ZpWSDYI+PqtAil2AT0/p
+ fLtqUjoggvxbwlfUFCtAAT3CaISTxk4=
+X-Proofpoint-GUID: b1mX6ZML9aS9mr5R_NyQXUEeNcXKDAga
+X-Authority-Analysis: v=2.4 cv=IcwSymqa c=1 sm=1 tr=0 ts=6b1f8134 cx=c_pps
+ a=rEv8fa4AjpPjGxpoe8rlIQ==:117 a=rEv8fa4AjpPjGxpoe8rlIQ==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=l0iWHRpgs5sLHlkKQ1IR:22
- a=TtqV-g6YmW1Jfm2GSLaY:22 a=M5GUcnROAAAA:8 a=ybCbRJFKbFV9mmg4W-UA:9
+ a=EAYMVhzMl8SCOHhVQcBL:22 a=M5GUcnROAAAA:8 a=b1lWH-heOiPoS6FK1_IA:9
  a=OBjm3rFKGHvpk9ecZwUJ:22
-X-Proofpoint-ORIG-GUID: kskKNf4sFfJ345uzPFTqqVartTvTcUP9
-X-Proofpoint-GUID: kskKNf4sFfJ345uzPFTqqVartTvTcUP9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAyMiBTYWx0ZWRfX5YZmNogHzIbA
- pXTUs43LfP2XcMdTvY8DAyRy2dJarA7THtM3N2LDwZnPVPVZ776t3OMVMvAIUyp63x/Ghj9ibtJ
- U2T80ROVrIoK5lCAytYzrmN9BB1IqY4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAyMiBTYWx0ZWRfX3rcdQlSOGQvH
- PP8ovhj6zO2gQawfpJeebjeSAesgXkwDkSdKE311/31yzAlSqG8c5S28DA+XByObI1gz48Yl0Zg
- 8wzK1+PF5OF+6GeUIFurwOps3J2mQJen8oarbyE/KrPeHMewgs2yGaBnhxp3Z1UGZFh+eJJej2s
- 2hvGbMDVAA53HRKn48uAF+ut0onltmfzzf/CyjNMxjcmFY5v3TS94MXcsYZECCZYx6WWP+SwG9W
- U7eBJYGmof+87IyQWRwaAThp4GDLYil1OYa79IEstB+LRFsZmIlsEa2GXkgB3Qaj9LG4Bi05DUi
- qrcSVOQ3MWTkS9OnDDafggbtCZKJ05Msb2WVhay3K0xTTNovkZa1d7RU87I6Pst5gEXqVGnROrM
- gqvmm2GjiSulloqrUrIjmYTs2Sh9N2xKb1SPxEEJLgChLpa3adocETLqd3WGKcVpcfrAa3prWec
- 2XSHtWlwv2x/WO4iuOw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_01,2026-12-12_02,2025-10-01_01
 
 From: Nitin Shetty J <nshettyj@marvell.com>
 
-otx2_sq_init() attaches the AF_XDP buffer pool to every send queue with
-qidx > xdp_queues, and uses qidx - xdp_queues as the zero-copy bitmap
-index. Send queues are laid out as the regular TX queues, then the XDP
-queues, then the QoS queues, so regular TX and QoS send queues match as
-well. They look up the bitmap with an index that is not theirs and can
-pick up the pool of an unrelated RX queue.
+The RQ buffer size is programmed from the page pool buffer size for
+every RQ. For a zero-copy RQ the buffers come from the UMEM, and the
+usable frame (the chunk size minus the XDP and UMEM headroom) can be
+smaller than that. With the default 2048 byte receive buffer the NIX is
+told that 1920 bytes are available, while a 2048 byte chunk leaves 1792
+bytes, and less with a larger UMEM headroom. A frame longer than the
+real frame is then written past the end of the chunk, into the next
+UMEM chunk.
 
-Attach the pool only to send queues in the XDP range, from tx_queues up
-to tx_queues + xdp_queues, and index the bitmap relative to the first
-XDP send queue.
+Use the frame size returned by xsk_pool_get_rx_frame_size() for queues
+that have an XSK pool. lpb_sizem1 is a 12 bit field, so clamp the value
+to the field maximum, as a large chunk size would otherwise wrap it.
 
-Fixes: 53616af09b5a ("octeontx2-pf: AF_XDP zero copy transmit support")
+Fixes: efabce290151 ("octeontx2-pf: AF_XDP zero copy receive support")
 Signed-off-by: Nitin Shetty J <nshettyj@marvell.com>
 ---
- drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../net/ethernet/marvell/octeontx2/nic/otx2_common.c  | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
-index 6bc42e7a3547..fa0413b08f69 100644
+index a8d484859536..b476c8679265 100644
 --- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
 +++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
-@@ -1029,9 +1029,9 @@ int otx2_sq_init(struct otx2_nic *pfvf, u16 qidx, u16 sqb_aura)
+@@ -887,9 +887,18 @@ void otx2_sqb_flush(struct otx2_nic *pfvf)
  
- 	sq->stats.bytes = 0;
- 	sq->stats.pkts = 0;
--	/* Attach XSK_BUFF_POOL to XDP queue */
--	if (qidx > pfvf->hw.xdp_queues)
--		otx2_attach_xsk_buff(pfvf, sq, (qidx - pfvf->hw.xdp_queues));
-+	if (qidx >= pfvf->hw.tx_queues &&
-+	    qidx < pfvf->hw.tx_queues + pfvf->hw.xdp_queues)
-+		otx2_attach_xsk_buff(pfvf, sq, (qidx - pfvf->hw.tx_queues));
+ int otx2_rq_init(struct otx2_nic *pfvf, u16 qidx, u16 lpb_aura)
+ {
++	u32 lpb_sizem1 = (DMA_BUFFER_LEN(pfvf->rbsize) / 8) - 1;
++	struct otx2_pool *pool = &pfvf->qset.pool[lpb_aura];
+ 	struct otx2_qset *qset = &pfvf->qset;
+ 	struct nix_aq_enq_req *aq;
  
- 	chan_offset = qidx % pfvf->hw.tx_chan_cnt;
- 	err = pfvf->hw_ops->sq_aq_init(pfvf, qidx, chan_offset, sqb_aura);
++	if (pool->xsk_pool) {
++		u32 frame_sizem1 = xsk_pool_get_rx_frame_size(pool->xsk_pool) / 8 - 1;
++
++		/* lpb_sizem1 is a 12 bit field */
++		lpb_sizem1 = min_t(u32, frame_sizem1, GENMASK(11, 0));
++	}
++
+ 	/* Get memory to put this msg */
+ 	aq = otx2_mbox_alloc_msg_nix_aq_enq(&pfvf->mbox);
+ 	if (!aq)
+@@ -899,7 +908,7 @@ int otx2_rq_init(struct otx2_nic *pfvf, u16 qidx, u16 lpb_aura)
+ 	aq->rq.ena = 1;
+ 	aq->rq.pb_caching = 1;
+ 	aq->rq.lpb_aura = lpb_aura; /* Use large packet buffer aura */
+-	aq->rq.lpb_sizem1 = (DMA_BUFFER_LEN(pfvf->rbsize) / 8) - 1;
++	aq->rq.lpb_sizem1 = lpb_sizem1;
+ 	aq->rq.xqe_imm_size = 0; /* Copying of packet to CQE not needed */
+ 	aq->rq.flow_tagw = 32; /* Copy full 32bit flow_tag to CQE header */
+ 	aq->rq.qint_idx = 0;
 -- 
 2.53.0
 
