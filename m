@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239282;
-	b=0cswB/bUnguAbzwE3Hy8tZO4DrcHGRKqe0aHcFchEh+PNqAfRCAVIIScPpIxvixXKxIE
-	 Vw6+dtcouwvyy/UNB6DiP4vg0w+gxIatqJr5oodl/yBL7a0CKJCpvOGwV1lnkAMIAmvRP
-	 dXg0YAPWq9vus298Myfuur0xDmpLI4/tLb/lyTM+v6fV303G39Ky61g4rcb7ifpYAUHLo
-	 e4GSrAyN2WNZUe1gJwJ8AWBPSRqaeXos9/nVQXqfMNz8powgSUyHHlbwF+SoU+jgosgWt
-	 lR5/5aBAnRtkEW3yZxpF9gAD1PJ6bYLMmB7T/PNblbW08cT35GIm+sbzccrMw0hsLeA==
+	t=1797239286;
+	b=rkbhZhn+LIoyQ0Z4b7PAPGVODdhPeQfkuM7haWH4cE0BDBQnxq77Xx7huNRqtOymbhEX
+	 fBg+HlYSspovgXHDRJ1troOnLwrdXQNntfzs2oIDCJZ2HY1EFJt2Nw7YyF2vixOy6f810
+	 ccyLz+noglx61VeqbTIW1yLjtnO6BddsmG6Mql/Wzkk94MqxOzvpU7De8zpV46SggyD2E
+	 rclzZkEwPFuEv5zDL9JYkL6wbcXFFOmMo1q7r24y0SKpxCwa8+Ds6Lzg2zzv80nNUeDXV
+	 pyAYhibJNKdcuALsGF9QL4N5+QVl4O6AL3p+ma6BMr797AGCLfKR/j1Ut93hIhw51lA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239286;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/ppaFpofdQ4sltB+thk0Gt8o/J778UuByWlv1tPYugQ=;
-	b=hp/RK29wviHlF8bUOGTVEUOd8uMabUQACi+Nk4rbS2jKEx0cSdiMY7a7pJG5QfpZKDmq
-	 dolGqLA+5WLFHMGNR25b4J96R879GAKQJ1/fBKFssVVP6D6pRGxu3jEOBBRxEiEC4lYqe
-	 w6nLqMA08SJ5HuCH8Xh6sxUK1Z13C2Hmdd0k+po1HkpgPQ0eraxWcN7sVUATNwBWYvleV
-	 3h7ce/X1NTB8dsdSue8uNpbYLVS2kJJ4tKlPpyLMZMmFmYsyG1yswL5DAZa/NT1rECu3O
-	 I0UWuW5iRD+mBq//Lhlg5xC7cACDw8y9uJeiW24AeoEL8GABCnibRHsL3DAP0rjFeWA==
+	bh=zOZlr996oqY3vJ9QXu89tjYnKlIJ2KI0LNXHibaZ0eU=;
+	b=FoKUolwzkoIKT3bblFVCPEudlaOG7bzcROUtHJ8THSnYa8nV6esWLLhpXUU81SFQFGzq
+	 f7TifeQOC1ZWLq3IXTDeJgF0iasXgtrsBiWZIq6KMkIQHkIAabPqNEnlUIfV8Uv6/hBUG
+	 HSGtrkiTSOa9XAaGwZoBd922jTxjnLP1hcoZKSGjqAiu4BNI4mmud3m1+RgAFUZGXx17t
+	 C9QNy2PdqW8XcsSihy+1BxWF01QpgNlrqn1HIgKJNKURzdUc3kciaPFvAVSyu1TYT2yO4
+	 KvC04/g++iDTS3OTr/QY97JzVEoNcp9t83ctjhGW7TDrBpXqZmyBzGZ2xufJl7szGLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ul0bKsXW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OAKkMutd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0481607238C;
-	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CB5F6074AB2;
+	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ul0bKsXW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 030921F01823;
-	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OAKkMutd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB0C01F02822;
+	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239282;
-	bh=/ppaFpofdQ4sltB+thk0Gt8o/J778UuByWlv1tPYugQ=;
+	s=k20260515; t=1797239286;
+	bh=zOZlr996oqY3vJ9QXu89tjYnKlIJ2KI0LNXHibaZ0eU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ul0bKsXWAkT6jn83wtZqAbM3Liqiio8fsHLR4M6Q4UgTq1cSQLNB325BtEEZWkh+C
-	 jDQtQ8acEPtv7VhDudNMUtpKr352GpZq13xScDF0K3Yx1+VtNtiXKoEJJdUsoUp7Nk
-	 /Vx6pIpogKz08BjcOAYliKbYdh8Frxs/LS47IhXXpQ/DxhrIGUmSG41dyn71Fv/Tlt
-	 0ljog1olk725O4FWqc849pvFOojgv2VeQLkjax8dZQ+4wovouMbt5XW1GWMG0CX5kS
-	 pcl7vc6c6mDkWCiEMZJcL8fVQ2mTZ/7o7ZeTuD5W0yijMTbVGnHqvKZjBl4sceLwaQ
-	 hIW6opayPNQOg==
-Date: Mon, 14 Dec 2026 10:07:59 +0100
+	b=OAKkMutd9P0FYyGq1FDBFY0ReK/1AWahQOm0tkeImXxP6XMzK+Ez6bBHhpPPTyggp
+	 DvjIyxpBh3a1OlAV/PkvHR6eR/4nlM+5mN1mGxJRJRbWjQqG3pj7IQxlzgH8bIOGs3
+	 nZVevWjzSZ+OivaTO+zppqYj9zusWnmeeBbjL0hJIAnW+3Oy9qMxmkYh1Ivz0C5J5O
+	 1LU6JbUo6rOX+H5qreLBav7a5vc50Mf91u74e4EMHbrbM/Ou/BY+H+ffMrSJ9QxgDG
+	 uYBLVKJur9McTHrFXh+L5NgU++sMhhI//Jh6hKt24BQyhD5vAgsG+AwfyLTRXD+vw/
+	 OY+tLGk2FzD7Q==
+Date: Mon, 14 Dec 2026 10:08:03 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: kernel@collabora.com, linux-media@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, mchehab@kernel.org, dmitry.osipenko@collabora.com, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH] media: synopsys: hdmirx: register CEC before the video
- device
-Message-ID: <20261214-groovy-wandering-buzzard-d93f84@quoll>
-References: <20261212074132.3139145-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org, 
+	stable@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, Richard Cochran <richardcochran@gmail.com>, 
+	linux-kernel@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, 
+	Jakub Kicinski <kuba@kernel.org>
+Subject: Re: [PATCH net] ptp: pch: init register_lock before registering the
+ clock
+Message-ID: <20261214-eager-snobbish-falcon-c6c1bf@quoll>
+References: <20261211145652.1648804-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,50 +62,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212074132.3139145-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211145652.1648804-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 15:41:31 +0800, Yuanfu Xie wrote:
-> hdmirx_probe() publishes the video device with video_register_device()
-> and only then calls hdmirx_register_cec(), which is the sole writer of
-> hdmirx_dev->cec. In the window between the two, the device node is
-> already openable and VIDIOC_S_EDID reaches hdmirx_set_edid(), which
-> dereferences hdmirx_dev->cec->adap without a NULL check in both the
-> blocks == 0 branch (cec_phys_addr_invalidate()) and the blocks > 0
-> branch via hdmirx_write_edid_data() (cec_s_phys_addr_from_edid()).
-> hdmirx_dev is zero-initialized devm memory and ->cec stays NULL until
-> hdmirx_register_cec() assigns it, so the ioctl dereferences NULL and
-> oopses.
+On Fri, 11 Dec 2026 22:56:49 +0800, Yuanfu Xie wrote:
+> pch_probe() publishes the PHC device with ptp_clock_register() at
+> drivers/ptp/ptp_pch.c:475 and initializes chip->register_lock only
+> afterwards, at :479.  chip comes from devm_kzalloc_obj() (:455), so the
+> lock is all zero when the device becomes visible to user space:
+> ptp_clock_register() returns only after posix_clock_register() ->
+> cdev_device_add() has added the character device, so user space can open
+> the new clock as soon as its device node appears, and nothing serializes
+> that against the PTP chardev.
 > 
->   BUG: KASAN: null-ptr-deref in hdmirx_set_edid+0x14f/0x280 [synopsys_hdmirx]
->   Read of size 8 at addr 0000000000000020 by task s_edid/95
->   Call Trace:
->    hdmirx_set_edid+0x14f/0x280 [synopsys_hdmirx]
->    __video_do_ioctl+0x317/0x650
->    video_usercopy+0x3a2/0xa00
->    v4l2_ioctl+0xd6/0xf0
+> A clock_gettime() on FD_TO_CLOCKID() of a descriptor opened on the new
+> device inside that window reaches ptp_pch_gettime(), which calls
+> spin_lock_irqsave() on the zeroed lock (:376).  With CONFIG_PROVE_LOCKING
+> lockdep cannot use the key and shuts itself down:
 > 
-> Move hdmirx_register_cec() before hdmirx_register_stream_vdev() so the
-> CEC adapter exists before the device node becomes visible, and rename
-> the error label so the CEC adapter is unregistered on the failure path.
+>  INFO: trying to register non-static key.
+>  The code is fine but needs lockdep annotation, or maybe
+>  you didn't initialize this object before use?
+>  turning off the locking correctness validator.
+>  CPU: 1 UID: 0 PID: 325 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>  Call Trace:
+>   <TASK>
+>   dump_stack_lvl+0x68/0xa0
+>   register_lock_class+0x6ae/0x7a0
+>   __lock_acquire+0xa1/0x1c40
+>   lock_acquire+0x187/0x2f0
+>   _raw_spin_lock_irqsave+0x40/0x60
+>   ptp_pch_gettime+0x3f/0xa0 [ptp_pch]
+>   pc_clock_gettime+0x99/0xf0
+>   __x64_sys_clock_gettime+0xda/0x160
+>   do_syscall_64+0x116/0x5f0
+>   </TASK>
 > 
-> Fixes: 7b59b132ad43 ("media: platform: synopsys: Add support for HDMI input driver")
+> On a kernel built without CONFIG_PROVE_LOCKING and CONFIG_DEBUG_SPINLOCK
+> the same call completes without a report: the zeroed raw lock reads as
+> unlocked, so while the window is open the lock excludes nothing.
+> 
+> Move spin_lock_init() before ptp_clock_register() so the lock exists
+> before the device is published.  ptp_clock_register() does not touch the
+> lock, and the new position depends only on chip, allocated earlier; the
+> error path is unchanged.
+> 
+> Found by a static analysis of probe() ordering in PTP drivers.
+> 
+> Fixes: 863d08ece9bf ("supports eg20t ptp clock")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
+>  drivers/ptp/ptp_pch.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
-> Tested on Linux 7.4-rc6 in an x86_64 QEMU stub environment (DT plus fake
-> clock/reset/gpio/irq plumbing) that reaches the probe registration path;
-> the race window was widened by delaying the return of
-> __video_register_device() with a kretprobe for 3 s. The unwidened
-> race is untested. Unpatched, a VIDIOC_S_EDID ioctl inside the window
-> null-derefs in hdmirx_set_edid() 4/4 (one of the four logs ends
-> early after the oops); with this patch the same ioctl returns 0 1/1.
-> On torvalds/master b83b037f934ea2bc the patch was only applied and
-> checkpatch-checked, not run. A reproducer is available privately on
-> request.
->  .../media/platform/synopsys/hdmirx/snps_hdmirx.c   | 14 +++++++-------
->  1 file changed, 7 insertions(+), 7 deletions(-)
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, using
+> the unmodified ptp_pch module built out of tree and bound to an emulated
+> vmxnet3 PCI device with driver_override (the guest has no EG20T).  A
+> kprobe module held ptp_clock_register() for 3 s, and on the second CPU a
+> program opened the new ptp device as soon as it appeared and called
+> clock_gettime(FD_TO_CLOCKID(fd)): the report above appeared in 3/3 runs
+> with the unmodified module.  With this patch applied the same test
+> reached the same window and made the same call, and gave no lockdep
+> report in 1/1 run.  No ptp selftest was run, since the guest has no
+> hardware clock of this type; the gettime path itself was exercised by
+> the trigger above.  Both module builds are warning-free at W=1 and with
+> default options, and checkpatch --strict is clean.  The order is the
+> same on master 07aa4b02beee, where the patch applies.
+> 
+> A reproducer is available privately on request.
 > 
 
 You sent multiple independent patches, to multiple independent
