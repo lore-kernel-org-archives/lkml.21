@@ -1,80 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797267383;
-	b=m2oSRWg51s9DgERAsiDM/gHSzn9knYSILpL3hIYNa96FIA7URLb8qqt9nTgnMdOJ4g+W
-	 K5beIMr4q3ObRhltFjZCxC+s5DsIEbT4CdZxujLmd4gtdYM6FrDJv2ztUJdvvLjhAlf6G
-	 ARIIZ1sfqKwQAO7pdSaE0H8m/vt+Eeq+i/kZ5GDtiLZ+fPvi7DwBN9PqD5XT5xkrJ7snE
-	 0jPaXtlMSxzKw4xgoaiK3eXjDTq2LZGfqxbQsbqUFApdrzz7Z6/KzPmuweLZzg3yvUmhz
-	 isDH0cskgvCq418SflCaGTwElz3EtUjEqsEL2INwNC4+MJ6vD9y6VNtCJ93J3OLYOkg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267383;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=5URcgvc4X/NYyFGCyV2K/sy3pjvgOcRAWHjpzfoPnIM=;
-	b=P3Tr6lTBdRX4GnwqRaQuci7sUD95aSqGgtmP+SsIgn4qdgdLGcL1nBiRwmnpnvxmQjxD
-	 K6Q52HnHECRN7YktESZRve7zjzHpUUkOlkp4r6CT4v7rL241QGp+A58vaYYCzpC9veuXm
-	 71tlhx5URZxO0NIpryXGWsad3zWUYwc7FfuKbwKgH6ZZ26RhBR6HAD8uklJC426muKoJm
-	 wukezbyEJcp02GHQ0q/NCCUKIQ52w1r9Y74e2WeZpJn45+qGyMgsL2RtkNQgb3FRpKiLL
-	 8M30fuPV4iNvWzyXI74YaqiONXclsTJaUwG2Q+R7aN1GYqY0Vc2rsI9noCmsONspiRQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b+ykS2Hs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797267447;
+	b=n2npvThvHk2Ta1E5QtrT8dCgUlv1mbqC2tZlK96V/8hmjN0AfzQD/NkuOEWl7pMzc1ry
+	 cc+sk3Hn2/5cD57BDhlwdvPaORiBhyO12UH8VWm3EUog6kZr9h/uDYu+IMih68BPaXniP
+	 1rCRckTSt5KOrmxf/wu7HW9o/vQmQQ765IPyxPnaacQG/j3IytZ+A1DYjcMDazwyQ4JfU
+	 87IeShMK1OUd76e41BStElpJeXW9KpnRZBqUEvNhWnZdyOL51Lxum1eVv0tPsjfFzFYXs
+	 I7uy4e3L+lDrQNKdIk5/XZZkeR9eAlrdvpKvrHxbkujckLCyPvch9ixzShLjvW7B4jg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267447;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=5VuFoluS1WSSMcaAdVmFzupebNCBgeTts/8PbQCh7n4=;
+	b=YX86krhAhVzAgbsmfnslTNWguGz5bfaz3EXhqifeoQ369PjOJU33NmH6mEp/0aXyCfkD
+	 rQxOOgCbebwcZ6DuLUEa8YJ9pKm87KC7i10TdvzmsXJBLIQcyPJTxFUmz54l5jyYjW8X3
+	 7Z7YJRH67T319woDBHOeVQJw8nSLfjcsQe4ZzoI+cNFRNLq1j9DAbh5I0E/9QO8JfVPnQ
+	 Q4/QaOpZ3/gOzPC9EnlZdvGgkJ3WbsReu6aHh1ov6rRiSEiCxEgvd03RNPtGvYL/020Vz
+	 w3kOaECKlftfzVmzUOUQdWW3YJSQSUQIkRcSDtJRTxSTUIcdwnEx7qHOmdv9QEWqRBA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9y3DeKc;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37030606A327;
-	Mon, 14 Dec 2026 16:56:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA85606A687;
+	Mon, 14 Dec 2026 16:57:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b+ykS2Hs
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797267382;
-	b=tmhnzVkvyarJb96RR03XiD+iBAr1xMdbJ3kkL8jzVjP8qe1HMnVZzOKcO//nYi9LaUOb
-	 5meqbpwnaThtp0CgGunMay0qVV0PLWXT/UAcDf1KhxahM0p0Co9YBmEgzoa2aXNeRN1sR
-	 8usvQKZUxmFNmASPdbFXqk7LHMK1R9ILhLq/gXDW4X2PhmqvjIxWzPxZs7qTdrjoC8TqW
-	 KgKPaefTnTxHa3N3047P0aMgLSDmVJt5b8BXbw9ioFtp3u2fTYSZlTH7dOrkTV2byPRsa
-	 2Lvp/+rwn3NVPjQFBvCkJbYRtesrcgP9Abe5NgI/4SyHalAACMBBXh9z26YOkEnqVVA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797267382;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=5URcgvc4X/NYyFGCyV2K/sy3pjvgOcRAWHjpzfoPnIM=;
-	b=dgd+3WJroCN1a4B9EXdPh9QpAMEyL+d7leOiJarQsukNC7uMKTc0c0Z+euMKsFYKMptL
-	 xZyJVZlC4FE8IsRiG51CMo8A3/aGfR6qwYNYzkApvZvF/NBd70tdPHghb4b+gjyGeKKGw
-	 ZpfTkHgxAPEN78pf44df/d5fvll2Q2I2FFIb0lGSEWGaE6HLLgQcJfjma5iAwmF0TTJvW
-	 I+QrpdbAz8pRe/T9d3w/8JIEDS6+2HPtdumB+9gjNd7z8E0ceXhbk712mJbYCCTpsnRnX
-	 /Du8o5VmyYmb/FXqOVfKRWIsifKV9r2fa4ntUbPOyQx2/mAM861C62P1IrSa8It0tOQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2399E1F01564;
-	Mon, 14 Dec 2026 16:56:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9y3DeKc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D24AD1F00936;
+	Mon, 14 Dec 2026 16:57:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797267382;
-	bh=5URcgvc4X/NYyFGCyV2K/sy3pjvgOcRAWHjpzfoPnIM=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=b+ykS2HsFCQpRD3C4noLOYRX//hk4Hv1yb/oybS7pZjB8qZsDURSBNCOHawVEjHH9
-	 dVsAocg50VbNpOR3fEn6LqN5Lz3P2isy08xIG+j6mO2bBibB3F/FnEJ72gYtSE8EoI
-	 zmI3m/KS+pQcYcJTXuxy4AtiMCE7uJTHGoMforYuh8bGPnEoBtMhvVBiIhvSwv4NS1
-	 oShK+nM/kaAeXVtQEmqSDTVzoPWBeFyASR0sDIYlXVI27378ngmKgEulw21LmIyRVB
-	 zWv8pHuhdKGAcJanIkuVm1xSTol+4ieDIxAh3kyil8t9W7TNHSN11DASosUdGz07UW
-	 c6aC+1BWKP/jQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 79C0153C5A;
-	Mon, 14 Dec 2026 16:56:21 +0000 (UTC)
-From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Subject: [PATCH mt76 0/2] wifi: mt76: usb: two fixes on top of the RX
- series
-Date: Mon, 14 Dec 2026 11:56:20 -0500
-Message-Id: <20261214-b4-disp-1d84e865-v1-0-268c582a7712@proton.me>
+	s=k20260515; t=1797267447;
+	bh=5VuFoluS1WSSMcaAdVmFzupebNCBgeTts/8PbQCh7n4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=i9y3DeKcGIG0mUTy2UKZVroc9kCguG+HRlqvODGFHtJyD1IdjbzxoljCANDhgMw39
+	 6Igw/9UMfc9F3oRiJa/MUUWvLAWArT2cY3HbK41jW14BZVfIgKbyonL0RNv0dWlAIu
+	 xoVfl3yGpmspL1dMv5iC7h5KBqb8YJlmMdXAIqoGPW3+LScPgIKIJ9BMdJZKoRnjwE
+	 dZ/oRDaXCISNNKUfO0PVgcyc+qWJJKaXc3XCR4Vnj9umTCOdFJC/RP+45Jb2UqcoZY
+	 ng2OO/WgVzJ94lf1YvnGjpKXP1aFk3u5XafGnoXKTqluXJ6FoDXTlDy5LmkrA8ZAbH
+	 xeAqJ5CWEUPJA==
+Message-ID: <aa672b22-ca2e-433d-a162-f13361217184@kernel.org>
+Date: Mon, 14 Dec 2026 17:57:20 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,125 +51,199 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 03/14] mm: synchronize pending TLB flushes before
+ installing page tables
+To: Ryan Roberts <ryan.roberts@arm.com>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Nick Piggin <npiggin@gmail.com>,
+ Peter Zijlstra <peterz@infradead.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>,
+ Linu Cherian <linu.cherian@arm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mm@kvack.org, stable@vger.kernel.org
+References: <20261214164156.176202-1-ryan.roberts@arm.com>
+ <20261214164156.176202-4-ryan.roberts@arm.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261214164156.176202-4-ryan.roberts@arm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQqDMBAAvyJ77kI2xih+pXjQZG23UJWsiiD+v
- Wl7nIGZE5STsEJbnJB4F5V5ykC3AsKznx6MEjODNdaTJYeDwyi6IMXGceMrdGx6Q2NlQllDzpb
- Eoxy/5R3ea+2h+1vdhheH9XuD6/oABe3uLnoAAAA=
-X-Change-ID: 20261214-b4-disp-1d84e865-4e0a01f50c37
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Ryder Lee <ryder.lee@mediatek.com>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Quan Zhou <quan.zhou@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>, 
- Sean Wang <sean.wang@mediatek.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- Mingyen Hsieh <mingyen.hsieh@mediatek.com>, 
- Leon Yen <leon.yen@mediatek.com>, Cheng Wen <wencheng@xidian.edu.cn>, 
- linux-wireless@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Peter Chiu <chui-hao.chiu@mediatek.com>, Hao Zhang <hao.zhang@mediatek.com>, 
- Bin Yu <byu@xidian.edu.cn>, linux-mediatek@lists.infradead.org, 
- YuanZhe Liu <25031212351@stu.xidian.edu.cn>, 
- Deren Wu <deren.wu@mediatek.com>, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797267381; l=4640;
- i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=fOXiEH4YHeE8z8Ov9s8mikh8kCHwxbe2RYwLpHUyLio=;
- b=Vl9XWf+/RphQKjts09K0hdNLgt1G+DGRGHLlRysDCNxkimexXSR1LnaA4hNGnIiR28Ifda1U8
- ziXFlAt2GhBAUNYrpHDY1BN28Y8sAsHw5ujywy2+XnMTSpAhYS1hqIC
-X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
- pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
-X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
- auth_id=893
-X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
-Reply-To: hexlabsecurity@proton.me
 
-These two grew out of changes I made to v1 of the USB RX series [1]
-for a v2. v1 is now in the mt76 tree, so they are based on it (mt76
-b46b0a6506b6):
+On 12/14/26 17:41, Ryan Roberts wrote:
+> A PMD may be none while translations through its previous entry are
+> still cached. Zapping a huge PMD can leave its invalidation in an
+> mmu_gather after dropping the PMD lock. Reclaiming an empty PTE table
+> can similarly clear the PMD and defer the invalidation. Either way,
+> pmd_install() can acquire the lock and link a new PTE table before the
+> old translations have been invalidated.
+> 
+> For most architectures, this is not a problem (actually in general it
+> could lead to loss of coherency if different CPUs transiently translate
+> the same VA to different PAs, but I think the only way this particular
+> race can be triggered is via a syscall (e.g. MADV_DONTNEED) which
+> doesn't guarantee coherency if user space concurrently accesses the
+> memory the syscall is operating on).
+> 
+> But arm64 requires break-before-make (BBM) here (see R_WHZWS, Arm ARM
+> DDI 0487 M.c, D8.17.1).
+> 
+> Introduce ARCH_NEEDS_TLB_FLUSH_FOR_BBM and sync_tlb_flush_for_bbm(). If
+> the arch opts in, flush the mm if it has any pending tlb flushes when we
+> install the table. Apply the same check when linking a PMD table on
+> architectures that can zap a transparent huge PUD.
+> 
+> This could have been done more optimally if pmd_install() had the VMA
+> and VA, but it's a lot of churn to add those, so let's live with
+> flushing the whole mm here, on the assumption that installing a PTE
+> table is fairly rare, and racing a concurrent flush is even rarer.
+> 
+> Fixes: af07484863e0 ("ARM64: mm: THP support.")
+> Cc: <stable@vger.kernel.org>
+> Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
+> ---
+>  arch/Kconfig              |  8 ++++++++
+>  include/linux/mm_inline.h | 24 ++++++++++++++++++++++++
+>  mm/memory.c               |  3 +++
+>  3 files changed, 35 insertions(+)
+> 
+> diff --git a/arch/Kconfig b/arch/Kconfig
+> index 1163736de1f9..d06e2e264a05 100644
+> --- a/arch/Kconfig
+> +++ b/arch/Kconfig
+> @@ -1110,6 +1110,14 @@ config HAVE_ARCH_HUGE_VMALLOC
+>  	depends on HAVE_ARCH_HUGE_VMAP
+>  	bool
+>  
+> +config ARCH_NEEDS_TLB_FLUSH_FOR_BBM
+> +	bool
+> +	help
+> +	  For architectures like arm64, which require break-before-make
+> +	  semantics when changing a page-table entry. This ensures any pending
+> +	  TLB invalidation is completed before installing a replacement present
+> +	  page-table entry.
+> +
+>  config ARCH_WANT_HUGE_PMD_SHARE
+>  	bool
+>  
+> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+> index 034575d7c5ea..7009d24f7e1b 100644
+> --- a/include/linux/mm_inline.h
+> +++ b/include/linux/mm_inline.h
+> @@ -11,6 +11,10 @@
+>  #include <linux/leafops.h>
+>  #include <linux/page_idle.h>
+>  
+> +#ifdef CONFIG_ARCH_NEEDS_TLB_FLUSH_FOR_BBM
+> +#include <asm/tlbflush.h>
+> +#endif
+> +
+>  /**
+>   * folio_is_file_lru - Should the folio be on a file LRU or anon LRU?
+>   * @folio: The folio to test.
+> @@ -821,6 +825,26 @@ static inline bool mm_tlb_flush_nested(const struct mm_struct *mm)
+>  	return atomic_read(&mm->tlb_flush_pending) > 1;
+>  }
+>  
+> +/**
+> + * sync_tlb_flush_for_bbm() - Synchronize an address space for break-before-make
+> + * @mm: Address space.
+> + *
+> + * A non-present page-table entry can still have a cached translation if the
+> + * thread that cleared it dropped the page-table lock before flushing. On
+> + * architectures requiring break-before-make, flush the whole mm before setting
+> + * replacement ptes if the mm has a pending invalidation.
+> + *
+> + * Context: The caller must hold the page-table lock protecting the entries
+> + * until the replacement is installed.
+> + */
+> +static inline void sync_tlb_flush_for_bbm(struct mm_struct *mm)
+> +{
+> +#ifdef CONFIG_ARCH_NEEDS_TLB_FLUSH_FOR_BBM
+> +	if (unlikely(mm_tlb_flush_pending(mm)))
+> +		flush_tlb_mm(mm);
+> +#endif
+> +}
+> +
+>  #ifdef CONFIG_MMU
+>  /*
+>   * Computes the pte marker to copy from the given source entry into dst_vma.
+> diff --git a/mm/memory.c b/mm/memory.c
+> index bf132a3bef2e..20a4b10a374e 100644
+> --- a/mm/memory.c
+> +++ b/mm/memory.c
+> @@ -427,6 +427,7 @@ void pmd_install(struct mm_struct *mm, pmd_t *pmd, pgtable_t *pte)
+>  	spinlock_t *ptl = pmd_lock(mm, pmd);
+>  
+>  	if (likely(pmd_none(*pmd))) {	/* Has another populated it ? */
+> +		sync_tlb_flush_for_bbm(mm);
+>  		mm_inc_nr_ptes(mm);
+>  		/*
+>  		 * Ensure all pte setup (eg. pte page lock and page clearing) are
+> @@ -7181,6 +7182,8 @@ int __pmd_alloc(struct mm_struct *mm, pud_t *pud, unsigned long address)
+>  
+>  	ptl = pud_lock(mm, pud);
+>  	if (!pud_present(*pud)) {
+> +		if (IS_ENABLED(CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD))
+> +			sync_tlb_flush_for_bbm(mm);
+>  		mm_inc_nr_pmds(mm);
+>  		smp_wmb(); /* See comment in pmd_install() */
+>  		pud_populate(mm, pud, new);
 
-  1/2  no RX after a system sleep, when the suspend command to the
-       chip failed. The bug is older than the series. Since the series
-       added the retry timer, mt76u_resume_rx() can also set the timer
-       up while it is pending, if no stop comes before the call [2]
-  2/2  the retry timer runs both RX queues, and it is armed again for
-       the next tick as long as the submit is refused [2]
+I don't enjoy us having to throw that in at magical places. Can't we somehow
+have that closer to where the magic happens? (pud_populate etc)
 
-I would like a review of these two before they are applied. v1 went
-into the mt76 tree about three hours after I sent it, with no reply
-on the list, and it was not complete: Sashiko's review of it [2]
-pointed at a call I had missed, mt76u_resume_rx() with no stop before
-it. That call has an older bug of its own, which 1/2 fixes.
+Same applies to the other patches: Isn't set_pte_at etc the right place for that?
 
-Tested on mt76 0519add28b3a, on a software model of the MT7921U
-(raw_gadget on dummy_hcd) under KASAN. Test-only hooks in mt76-usb
-return an error instead of chosen usb_submit_urb() calls, kill the RX
-URBs, call mt76u_stop_rx() and mt76u_resume_rx(), or delay the setup
-of the main queue. For the system sleep, the VM is put to sleep with
-pm_test set to "devices". A modified copy of dummy_hcd keeps the port
-connected through the sleep, the model's process is not frozen, and
-the model does not answer the suspend command. Each patch's note,
-below its --- line, gives the before and after results. With every mt76
-driver built as a module (139 objects, x86_64), the mt76 directory
-compiles with W=1 and passes sparse (C=2) without a warning, before
-and after.
+-- 
+Cheers,
 
-The tests ran before the mt76 tree moved to b46b0a6506b6. The two
-patches are rebased on it with no change. Seven of the cases in the
-notes were run again there: for 1/2, the system sleep, the two stops
-and the failed sixth submit; for 2/2, the 10 s of -EAGAIN, the early
-refusals, the MCU queue before the main queue, and the 300 refused
-submits. The results are the same. In the 10 s case, the patches again
-give 210 refused submits and 0 wake-ups of the rx worker; without
-them, the counts are 5099 and 4975. The W=1 and sparse check was run
-again there on a stack of these two and five other mt76 fixes, also
-without a warning.
-
-An earlier form of the two was tested as part of that v2 on
-wireless-next cf8d283d5db6, with more cases than here: more submit
-errors (-EPERM, and a real allocation failure from failslab), an
-unbind while every submit is refused, and a resume that fails inside
-the driver's chip reset. Those cases were not run again on the mt76
-tree. In that form, 2/2 doubled the delay on every refused submit.
-Here it does so only for the first one after a run of the timer, and
-the note in 2/2 has the case that shows the difference.
-
-Not tested: a real adapter under these failures; mt7925u, mt7663u,
-mt76x0u and mt76x2u, which share this code and were checked by reading
-only.
-
-2/2 does not apply without 1/2.
-
-1/2 rewrites mt76u_resume_rx(), and so does "wifi: mt76: usb: re-enable
-the rx worker when resuming fails" (v2, 31 Oct) [3]. That patch got
-there first on two of the failures that 1/2 handles: a resume that
-fails leaves the rx worker parked, and it leaves the MCU queue's URBs
-poisoned when the main queue is the one that fails. That patch
-unpoisons and submits every queue, keeps the first error and unparks
-the worker. 1/2 goes the other way when a submit fails: it poisons the
-URBs again and leaves RX stopped as a whole. It also remembers that RX
-is stopped, so the next mt76u_stop_rx() does nothing and the next
-mt76u_resume_rx() starts over. That patch does not apply cleanly to
-the mt76 tree anymore: git am needs -3 for it there, and on top of 1/2,
-it conflicts.
-
-[1] https://lore.kernel.org/all/20261213-b4-disp-dc649372-v1-0-3dd14fffb92b@proton.me/
-[2] https://sashiko.dev/#/patchset/20261213-b4-disp-dc649372-v1-0-3dd14fffb92b@proton.me?part=4
-[3] https://lore.kernel.org/all/20261031165103.2594-1-25031212351@stu.xidian.edu.cn/
-
----
-Bryam Vargas (2):
-      wifi: mt76: usb: do not unpoison RX URBs that were not poisoned
-      wifi: mt76: usb: back off the RX retry timer and run only the refused queue
-
- drivers/net/wireless/mediatek/mt76/mt76.h |  4 ++
- drivers/net/wireless/mediatek/mt76/usb.c  | 91 ++++++++++++++++++++++++++-----
- 2 files changed, 82 insertions(+), 13 deletions(-)
----
-base-commit: b46b0a6506b6880c791b38c115ee236fcba2d65d
-change-id: 20261214-b4-disp-1d84e865-4e0a01f50c37
-
-Best regards,
---  
-Bryam Vargas <hexlabsecurity@proton.me>
-
-
+David
