@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.137
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797258956;
-	b=MANFlslNDacFBPtpN4XrzQ7j4+KYQjbn8azEE9Ov4jDHQQBtFAT14Qpw9GqxWyHFrMUJ
-	 s6EMzEKCw4CXoNwPe+CYnAhy9rQxty3cmDhlu/s/OpIVqXg1S9UqT0WW8RBuRzTGmWtH2
-	 L5dmrPKVfHCfngy7OflY2odW/5//x1tevlFYjNQnoKV2xQeOsTC4OeirO4PoC94NJ3mVB
-	 E2X4O4fqPtikEg4hmUXPK4+87JeCN6h7PsrzkVUGSJ5wTxiG9ZiKC38chGen2io9Nhl5E
-	 fKB8fY+MrnqNM7IaAD/dGoXZkBwtEde7cUAM5autDO01/RDpI+AxkFTWerqWArjlAAQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258956;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=91ejeMVeGuJJNLodepNH87UzY90q6XDnU6ceac2xs5w=;
-	b=BOmU8R9jzsJJSmXIwaEy8yLUzPN6B/WoMNTgPHWu/RBgfGGdw5WYWvPCvoSavIx96EED
-	 Csrak7HNuN9/ojV/fPREUycUTOmopqvSx4fJN+L6anBkLquOAYOOcHO+FFI0ZQhmoD0pf
-	 CxNY522mD+TOFW3WcfZ5yZLEptwQ6QaZ3AvFegG8G2jPfxtTekMqqej8DIXtmFDPncj8x
-	 2c/k4eTzjHL9aKXB8d8KDiaZggEtHm/njvZbyoMK182Q/8Ck+aa/A8DYhdal0FlQP72cu
-	 HZ1jt+AFh/FGg67FQx25/FRL+/v9IbO0eLmC1cJrAswFGkgEIpIciSGnJpd2SBTzoPA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="l82UV/3n";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.137
-Received: from mail-qv2-f9.google.com (mail-qv2-f9.google.com [74.125.230.137])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.154.239.200
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797258952;
+	b=ZicUb6E7f0lSxo3kcCPjIEUSInFJj15wr2XAPqdPQLJ1MVhkd/8j/qwYG0XMelIKkc7q
+	 Sf7DA+t0yBXsf1WEIktzpGvpUzCsVqjkFvMxaR4/M92hc18pYWu0GrMumMWo9qm1i/436
+	 tF5yqe0F5UiqEXA5NlmNv+Xlf2r81xAMHpUe14P0aezoNp4DECEzUSz+AW6nxTAAzE0o4
+	 SIAUovBY7Y+T5ItbWroG1Bzfwp29pcxM/N3X2FmWnelquwAxjvtFkz2OqkkOFs94vPghg
+	 aMrcC2GKeTqTYl2/bIvi9kvHlk53O73AIHlvagPpXpnV0CbqlgWgFASxYatzZTic26Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258952;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=bf2NcT3w5+yy9S+Ki66Hht7rTJfzgnsSg4Lv6tUsnGc=;
+	b=ovbeEZcTH8kXGY1bKgEQAwPCRVVwylGDHbLUKFauvtUpELl1idE8UA/RWsOEgYNyYG5R
+	 qovb+HCESiRH+1JNyrH4PW4eBYbknp8D3FypPX+Pj1psnPErdvI9KXhZq+ubAABU8GQrT
+	 NNo1TE30JVTl+/6wPhNjlvF7pcu+KJr73x0UD9ZlmQF6rwJa4iQ+n1iZDaB0suKExsxnL
+	 hNBpOBfWMt/S4JKHo5aZJOQuvtXMepV8DyyEKmsFdQgla3U53/IgUkgBltm9h7b3ZNtT1
+	 WVpT+zYpEjDW3TVKy0Ks3GsfJHeh27aqsWf1p7ead2r0fZCUoWCrRrC8/yw+UbxEP2g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=yandex-team.ru;
+	spf=pass smtp.mailfrom=yandex-team.ru;
+	dkim=pass header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=shTnlPf4;
+	arc=none smtp.remote-ip=178.154.239.200
+Received: from forwardcorp1d.mail.yandex.net (forwardcorp1d.mail.yandex.net [178.154.239.200])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E8660A260F
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:35:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3E8660A260F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C8D606A329;
+	Mon, 14 Dec 2026 14:35:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99C8D606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex-team.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex-team.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l82UV/3n
-Received: by mail-qv2-f9.google.com with SMTP id 6a1803df08f44-92107bd48adso7618266d6.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:35:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797258955; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ePwj6tQl44quHIPtRY09WRJQhYFQlavaFySdnet005lzEGxEfJursopZKkiXmEI12T
-         tyyyAg+E9TqMXvkqUeThYkOdlwDZ5aUEEfddSZOjJoDdv2XUHzzg4u/Jna7lA0nkfVFx
-         sOuaDzId3qmsm94RdLwEdVg+18NXZfBmw1LZY/fM7yYwWSdzOiRaxfYg7/XelEiUpKGs
-         70byHzX/yqIEilJHwfYyMbvrFBjTeVx9cgVqe8FopV9JkJxUpN4KkDcAAJYhyDBbnv+7
-         uFfUWCyyEL0IBwDVg+7jFLhUKBNZ8MUTfCzr/yfKjo/+PSCPHNU4VwqhQuXgJ5IZLvtF
-         JPLg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=91ejeMVeGuJJNLodepNH87UzY90q6XDnU6ceac2xs5w=;
-        fh=Siem+bkMFpYSq2dB25U6twltT0ZOgxy3YQaNGAm98ik=;
-        b=UwXF4RoVrnT4uCsaR+lppQFHb2T+nhK3hnW/RiFS/4adlaVmjEGz//84GqaWhmCsQT
-         626cqqMykqr+zGu5Z3vVbiB/K/CS/NpQXM5eFKKhGMwkSAaVC2ZKBuRy6c84E1kcv5Vt
-         mpd8KPNWM94B1uBySOo5lNsdDDyJT7yMeenIuBEPrVmuYF+nvh4J22kQvits1VbC8WnC
-         A8dQQq/29frzl3sMwfdqnAbqwbcPlGtF7aHmXmfr1wVsYRakIQPKqakgP535/NjrnKlH
-         YSqSeDsYegiE5cYdla2Ar73CcGujG3C4G8Pr6WnltgESJA2GMDFG2SpXHXWqpoqfp5BU
-         sY1g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797258955; x=1797863755; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=91ejeMVeGuJJNLodepNH87UzY90q6XDnU6ceac2xs5w=;
-        b=l82UV/3nQb/49fpB/MIqdcmtAIZDgT/qpb2m3Wj0LbcOdLYNHr1l5jCI2JnXlcXcLJ
-         hT8V1v+IfDvXQWgeXwwhvej6TUIBWO4i6Oq8XxPvWQ/V00fYe1+wp7DzwjzCEvHUkeRI
-         ZHFVluvtnvu8EFHmXDnjiAiXEPOZttzWnAvhJUsmXzsPGRQlc+mCrh+c+BMNHfFoWaTc
-         ReenPa+xkRmPEB+CNoZlvijYYTTJpi4hzAIPSedUq97WbXLa8BvnUprPNqsMUmJs5Yci
-         dQO0cGwfhtqXWNJdEKiCP7FRvK3hG0l2Vas4oyHKsrbEGgmxASUEf+ApRwkjq1Hqjjfx
-         8hAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797258955; x=1797863755;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=91ejeMVeGuJJNLodepNH87UzY90q6XDnU6ceac2xs5w=;
-        b=1LYrxijC6ldrUOHjOmfgdwlKW6IztYfAcQIbhha7kZ1RZg+No/FZZvV1bWjyvjudwa
-         bvxoN335qK5UEoJfEA2+CiM+sipJLWLMxXrwCd/Uj6jvOANdyzCtTPwn2vA0Vn2I0lJM
-         v/7aFRr/2mm3kgAazTJgb70DY+sfvKfbUhipGE6kBh/xZj0RcAwCv9eLk+XbaHBU+p4r
-         jUtgTMtaA7OworhuhRCZdNQnm11pT2vuQiR1Kw+zMW0KchN6D/D/tDPKE6CkRilFOU7+
-         d5UZjifIgbMHJot8jr7LGqvAT1TGjaup9SZRDej7pqKkkx2hOMJ0/uJsDKIcMSkPvv4h
-         fQuw==
-X-Forwarded-Encrypted: i=1; AL+hErGEn0/8cfLRB2EUmZq9dYqDkhI0DU6dASwpVd/XPPsJxQHc9PYFC1H+tdwJ1fTsi8qYThJnAL1g/C0ATdU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGXItJzTmEuTCUEtXJOlU8oUTzwfY6xYN4lMtoG+gxkR8SDyYDm
-	gmLjJZi9jvS2EMw/5XsDOtl1OldF4AbElX8duGy6qSPWDZUFfLxtmHSaXfiiOlZKKKLpcg649BG
-	vQzROmOPROzgTLgEO8qTRo/YXn6pJbMvYpnLq5F0=
-X-Gm-Gg: AZFdTZfUMOUWp4H8PKk7cYWnGJJa+XxUVSkgUGVPBXn/PNgG0vSF8daB/TRCQ9DFc/H
-	Nq2CtLNeLo96qDD8M/wzGKSf7Fb2td0f1uM5y85n1Ih6b4JikmJa6+J/I+DigMkEm3/C489b8k6
-	OMIufcmaCaqgWguCyTfXwA/Sg5mCDqdU9SMKmymCmSCA5vvSGgOM+yRK1BxHGiejvkcWZ4XvBtE
-	+6pgiM+ebSPJRP2BqofruAJN3ZjnFGzGmklWuQAaj3Xi1pus2Cwqw60mS2IAFhLefQS8TwthLVP
-	DaPlxXLhA5Wvt5wvB4HjrfDeI53p0uFEacAvdofs4oBGTVkM9Rc+0cCH6iiYTCaYsnrmT3Pr37i
-	IeyMQ53sGo0SkxNJuFjSCmu1mleTlW5CaL1NG8eJl/3dhqyZ94Fp+0G3B9cJi
-X-Received: by 2002:ad4:5c66:0:b0:923:d170:c3b8 with SMTP id
- 6a1803df08f44-9241e29f4bbmr3423976d6.18.1797258954630; Mon, 14 Dec 2026
- 06:35:54 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=shTnlPf4
+Received: from mail-nwsmtp-smtp-corp-main-68 (mail-nwsmtp-smtp-corp-main-68.yp-c.yandex.net)
+	by forwardcorp1d.mail.yandex.net (postfix) with ESMTPS id 1F18480E82;
+	Mon, 14 Dec 2026 17:35:49 +0300 (MSK)
+Received: from [127.0.1.1]
+	by mail-nwsmtp-smtp-corp-main-68 with ESMTPSA id hZYi4M1aca60-sEMooen8;
+	Mon, 14 Dec 2026 17:35:48 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
+	s=default; t=1797258948;
+	bh=bf2NcT3w5+yy9S+Ki66Hht7rTJfzgnsSg4Lv6tUsnGc=;
+	h=Cc:In-Reply-To:Message-Id:To:Date:References:From:Subject;
+	b=shTnlPf4fbo2LUOSivJO3p0DW/CYvrFCQ+19USOd56rep4AzP+PpM2z+G8Oh5GJ4N
+	 rfOTwhDetgUOJ0ShylzVGnrCKiItsQTkPoWSf4psmuYq9pqBHCo+iPgO4t8VDzQp2X
+	 QzjakvXjSZhVW+i7ozDbpwNKbMOARwZQ0YLHGRrk=
+Authentication-Results: mail-nwsmtp-smtp-corp-main-68; dkim=pass header.i=@yandex-team.ru
+From: Mikhail Rudenko <xyzzy@yandex-team.ru>
+Date: Mon, 14 Dec 2026 17:34:13 +0300
+Subject: [PATCH v4 2/4] fbdev: acquire firmware framebuffer apertures
+ before mapping
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,36 +61,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214030749.1724864-1-thaumy.love@gmail.com> <20261214102633.GM2668804@noisy.programming.kicks-ass.net>
-In-Reply-To: <20261214102633.GM2668804@noisy.programming.kicks-ass.net>
-From: Thaumy <thaumy.love@gmail.com>
-Date: Mon, 14 Dec 2026 22:35:42 +0800
-X-Gm-Features: Aa3M54r-dtL9Uab-BUsor9BlGzwwOS9j6DqLxEppygscNls90nRLx5jpLyLENhY
-Message-ID: <CAKTNovFvkwed-9BBPBb4ST1V2hqXwqOXrENU7HyRUxV3qLXgTQ@mail.gmail.com>
-Subject: Re: [PATCH RESEND] perf/core: Preserve the hardware index field for
- missing branch stacks
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-efi-earlycon-v4-2-b4b2bb62a6e4@yandex-team.ru>
+References: <20261214-efi-earlycon-v4-0-b4b2bb62a6e4@yandex-team.ru>
+In-Reply-To: <20261214-efi-earlycon-v4-0-b4b2bb62a6e4@yandex-team.ru>
+To: Ard Biesheuvel <ardb@kernel.org>, 
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, 
+ Javier Martinez Canillas <javierm@redhat.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Peter Jones <pjones@redhat.com>, 
+ Helge Deller <deller@gmx.de>, Hans de Goede <hansg@kernel.org>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org, 
+ linux-doc@vger.kernel.org, Mikhail Rudenko <xyzzy@yandex-team.ru>
+X-Mailer: b4 0.15.2
 
-On Mon, Dec 14, 2026 at 6:26=E2=80=AFPM Peter Zijlstra <peterz@infradead.or=
-g> wrote:
-> I'm thinking this here needs a Fixes tag?
->
-> Is bbfd5e4fab63 ("perf/core: Add new branch sample type for HW index of r=
-aw branch records")
->
-> Correct?
+efifb and simplefb acquire their framebuffer apertures after mapping the
+framebuffer. Move acquisition ahead of mapping, so each driver claims
+the range before accessing it.
 
-Yes, that's correct. Please add:
+Acked-by: Javier Martinez Canillas <javierm@redhat.com>
+Signed-off-by: Mikhail Rudenko <xyzzy@yandex-team.ru>
+---
+ drivers/video/fbdev/efifb.c    | 12 +++++++-----
+ drivers/video/fbdev/simplefb.c | 11 ++++++-----
+ 2 files changed, 13 insertions(+), 10 deletions(-)
 
-Fixes: bbfd5e4fab63 ("perf/core: Add new branch sample type for HW
-index of raw branch records")
+diff --git a/drivers/video/fbdev/efifb.c b/drivers/video/fbdev/efifb.c
+index 6361861b3ccf3..28295829932b1 100644
+--- a/drivers/video/fbdev/efifb.c
++++ b/drivers/video/fbdev/efifb.c
+@@ -478,6 +478,13 @@ static int efifb_probe(struct platform_device *dev)
+ 			mem_flags &= md.attribute;
+ 		}
+ 	}
++
++	err = devm_aperture_acquire_for_platform_device(dev, par->base, par->size);
++	if (err) {
++		pr_err("efifb: cannot acquire aperture\n");
++		goto err_release_fb;
++	}
++
+ 	if (mem_flags & EFI_MEMORY_WC)
+ 		info->screen_base = ioremap_wc(efifb_fix.smem_start,
+ 					       efifb_fix.smem_len);
+@@ -569,11 +576,6 @@ static int efifb_probe(struct platform_device *dev)
+ 		goto err_unmap;
+ 	}
+ 
+-	err = devm_aperture_acquire_for_platform_device(dev, par->base, par->size);
+-	if (err) {
+-		pr_err("efifb: cannot acquire aperture\n");
+-		goto err_fb_dealloc_cmap;
+-	}
+ 	err = devm_register_framebuffer(&dev->dev, info);
+ 	if (err < 0) {
+ 		pr_err("efifb: cannot register framebuffer\n");
+diff --git a/drivers/video/fbdev/simplefb.c b/drivers/video/fbdev/simplefb.c
+index 60e5dcec201ff..f682ead384bf6 100644
+--- a/drivers/video/fbdev/simplefb.c
++++ b/drivers/video/fbdev/simplefb.c
+@@ -599,6 +599,12 @@ static int simplefb_probe(struct platform_device *pdev)
+ 	par->size = info->fix.smem_len;
+ 
+ 	info->fbops = &simplefb_ops;
++	ret = devm_aperture_acquire_for_platform_device(pdev, par->base, par->size);
++	if (ret) {
++		dev_err(&pdev->dev, "Unable to acquire aperture: %d\n", ret);
++		goto error_fb_release;
++	}
++
+ 	info->screen_base = ioremap_wc(info->fix.smem_start,
+ 				       info->fix.smem_len);
+ 	if (!info->screen_base) {
+@@ -632,11 +638,6 @@ static int simplefb_probe(struct platform_device *pdev)
+ 	if (mem != res)
+ 		par->mem = mem; /* release in clean-up handler */
+ 
+-	ret = devm_aperture_acquire_for_platform_device(pdev, par->base, par->size);
+-	if (ret) {
+-		dev_err(&pdev->dev, "Unable to acquire aperture: %d\n", ret);
+-		goto error_genpds;
+-	}
+ 	ret = register_framebuffer(info);
+ 	if (ret < 0) {
+ 		dev_err(&pdev->dev, "Unable to register simplefb: %d\n", ret);
 
-Thanks.
+-- 
+2.56.1
+
