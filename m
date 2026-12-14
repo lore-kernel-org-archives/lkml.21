@@ -1,72 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272027;
-	b=dd7pV4y46DGrGMaxzAipXZ6nRg85k5YzezPcZb9xi2zL1XI6Sn/hngWnagkEbncrLAHZ
-	 XOYEVOXcyCqxjM+A6KfqpocLAUotrzXEHb3x/PAGGK3dvxJPeDowSRFzUmD7+/8W98vwt
-	 isusuVgt0mFheCFA1TNaqz4kXazWPMbivbdVkt1GffHc/GirWzEneYwBRzJ+BpHfGnyMD
-	 nj2ZPsm1DmONDk72xVSfXQlKdATvZHEyduBG9+6YTwK7WBUs2fw9sI08TY2n02THHug3G
-	 h5pkCRUm1PMxm4X14ARUhWj7pvnm0dJBLX5jpeXGNlMeua1rkfuXXkZ/OkkcY0CYesg==
+	t=1797272083;
+	b=od928ZLHAuFuxZe1JsiiL5744xiKuA5TYF/oXS491q8BHi5VUsuJAEryqTJtWZB1uv+m
+	 YRZoLAMsMihZi7TJq4IpJSx5HS45nZIg31ijUthWAvZ364ZX5WCnqnkjyiLvBaeTFyfHu
+	 IUafmxE4/MHuKJoicLMosMhJ/cgoDRAGlDn//ypowN7gp89y/wpcGHPv1kKPtAmqgWYxq
+	 47BZxGviJDdCgc1RUxad92AOyCwYd7SVdhtsIcF03bQ/JCq17n95ipyhbY1DOSF1ntRu0
+	 KkX5VG8iXds+8Qgo9rA3PyzJe5AMq5p6ma+beZne71P2SnecxLwwcGqhBc+7ClUDyvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272027;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=FhoyDF8kFmk2fjG8LoRCyGRIAr1dXgd8gIXESoHtSpY=;
-	b=Va4uTmv2g1DS7kQ2VMcC65GkejitdvNZ4ZGFMHEV40KEazjaerDTHTImV5LAc4sRWuDj
-	 vQwgbH48id32CVQiWI1fSQZzcrtHegI9wuPZCNrLn2hT4PGQnOEQwwEFKmdoadJocvdd2
-	 u0GFtUthmY5jdFoqp4AUwd3ztKHK7fC0fkG3CRPg1SqTC+X5aYYwWv23xlvckLtQrKac4
-	 aC3pkiMi64dajP0JXVG3dk2UkwIHZXrj6TYKzSrM7XCnMMgzoYcloWjZnE0g/MWEYae8Y
-	 pKIbe74GEdhVvi46AGPi8lheCv18H5RnSyv7SEQzB4l4dowLi5Cc9MHznEMWR4svfyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272083;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=1x9S0nwKpvkB/EI+WkFlTBzRj9Lp6Jsgpu9G9GP3+JY=;
+	b=fK/RQB8uqjTZpxnElje0U2wv8ShmldgDkMTaOVhFLQEv8MhorTOc3d+u/AYtHOMIDePN
+	 2uC2hcjwUjvPhQMu3fDbUuC7VK0vDYbLicAjF22q/JHKtbDqWDzTrVuT92Gb4S2cr3LM1
+	 DbPiM2Zm2JqynrcgLdutiB/2N5GeLv6EUMP7ZxUP5UCY61HFN0uSQNBdQrhvRTrHk6o+p
+	 i0wnGUrTRsRMu7dni52UEdTWVAmBj3x2Hvba0Q1WNIEp78iQi17c8cd7IHdIhpx3cqZY1
+	 IWDji+PPqWso0ySJc5nWF58v2PsHiZL/WTJ2psuZsVLYdcLYQQJ6V7BuXEqG9omHWPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AB8YjGMA;
-	arc=none smtp.remote-ip=209.85.167.199
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qmi4DeA6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DDCB606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:13:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DDCB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB5E606A31D;
+	Mon, 14 Dec 2026 18:14:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AB8YjGMA
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-57eac2a0602so4066654b6e.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:13:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797272025; x=1797876825; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FhoyDF8kFmk2fjG8LoRCyGRIAr1dXgd8gIXESoHtSpY=;
-        b=AB8YjGMAgubrwd/9h7p1gDeA6VCQFUO6BNWESiGFBIikSrKRFKb3f2iTNUSbjcddTT
-         4HRCvpE06KJIkkF9ZegAPGqoVNeq753xu1lMlozmMOkuurZfODgocQ5yDWZOUnzWlbJP
-         TtO6VQByxFAUegN1pvCzHb+oUB2ZbN9wn42J8KmP3F3pAx8JBdpyIbg+npty7A6WdJfA
-         DlUfUjGoIbJ4iyTF+CO0yRukjZrDUnHFuXX2GNL/waVyIXsNNPZ5+h6aLNNhb6sJHF4O
-         vr+CUCsJ/0g+zrwvWdtpzneKqcKYGQ3U5Aduy9XMT8n76MRcQNTRDFwnicvw+s4vRLv+
-         WmfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272025; x=1797876825;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FhoyDF8kFmk2fjG8LoRCyGRIAr1dXgd8gIXESoHtSpY=;
-        b=c4bXD9ZFIxxnE6m1PgVPZZoWiOqr11f8zzlYU23WpvuoQc0PUPDu5S7rWJLXQEP70W
-         SH+gFXi8VFlDwTvmwJhH/MMlY0LC+QbCYML6xxGYtl/HrLQ7It+x/UVLdHPcxp1lIFwC
-         m3eFCuZV9BZkUFN4udMoX/4KuQ64BujOu32WhjPZWkI2kwh5dz4o297PJY2Mos5Na4Zf
-         dnhgnciSLAQnrAUR2ncuyqn7DnFaH4JxhIhtBTZqVwzbN5PleBWul8dALfyPukferDDs
-         +xv1QNc88ihR3yfVgsYej/0RPGz3y3EpX7vFWL0XGNI6nb8yPhKi3fB/zGk6o9mzomgE
-         gMLw==
-X-Forwarded-Encrypted: i=1; AL+hErFm4Ks/ynhYOkIV/msGOx5Z82n84WfGsnWEf5vPu/m46zI3RjAFHvb8+1t5S6A/oZltHMRtpAQbI4pHfBc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/rrpTRIaamgLf/iMeRBLXFQpYm53FWgtBN3TKH5C52au0HMV9J
-	d95ofTTAui6V4LnZVViUk7AJbidWW8pzIZcK9cDjsY14csc50Tdf1LK2rq7o98kIUpd+aZg5I3f
-	HanxhTetfmg==
-X-Received: from oicul2-n2.prod.google.com ([2002:a05:6809:682:20b0:4f7:c2e1:73f2])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:c1b9:b0:576:1161:cfeb
- with SMTP id 5614622812f47-57fedd1e135mr8394591b6e.66.1797272024888; Mon, 14
- Dec 2026 10:13:44 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:13:42 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qmi4DeA6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B1BC1F00936;
+	Mon, 14 Dec 2026 18:14:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797272082;
+	bh=1x9S0nwKpvkB/EI+WkFlTBzRj9Lp6Jsgpu9G9GP3+JY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Qmi4DeA6ABQthB/0GYweHFe6wYNklQ2EM2IWOe4T+jcoi3YYsO86D97qSX6IMg+26
+	 6sfpesyr10o3eX1vyQ2fFLOKEKbwL5DA1Nv5zBbJSZegIrV1sCs5MbLC9S1wG7hTdG
+	 uBHSon06ZEeKAyLQEIasxlJRojxRJq0aqu6n8IRSZo9VLAhyKyUHfeZWM592ADPEmb
+	 HXhCO1DcQGiLYNbRk7ehT3Yr7pYo8mcjf+2iORIMJMWbq91DnRBS2jMdehfmKDjaJh
+	 X4IKrrkO90k1L4sbarjHX20irtC/e9RXpXAdjQSfU+b1a12XG8HjIjSjxrPUHiNSdb
+	 PFOBTr31Dp1Vw==
+Date: Mon, 14 Dec 2026 18:14:37 +0000
+From: Will Deacon <will@kernel.org>
+To: Ayubjon Qosimov <ayubjon@amazon.de>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org, nh-open-source@amazon.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: hw_breakpoint: Reset the debug registers on all
+ CPUs at once
+Message-ID: <ayAyDSul0dkNIYY9@willie-the-truck>
+References: <20261204183014.79514-1-ayubjon@amazon.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,57 +59,83 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214181342.532912-1-irogers@google.com>
-Subject: [PATCH] scsi: bfa: Fix FDMI BIOS version attribute length calculation
-From: Ian Rogers <irogers@google.com>
-To: Anil Gurumurthy <anil.gurumurthy@qlogic.com>, 
-	Sudarsana Kalluru <sudarsana.kalluru@qlogic.com>, 
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
-	"Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Ian Rogers <irogers@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204183014.79514-1-ayubjon@amazon.de>
 
-In bfa_fcs_lport_fdmi_build_rhba_pyld(), the `FDMI_HBA_ATTRIB_BIOS_VER`
-block computes `templen = fc_roundup(attr->len, sizeof(u32));` before
-`attr->len` has been assigned (the buffer is zero-initialized, so
-`attr->len` is 0). As a result, `templen` is overwritten with 0,
-encoding `attr->len` as 4 instead of 68 and under-counting the returned
-RHBA payload length by 64 bytes.
+On Fri, Dec 04, 2026 at 06:30:14PM +0000, Ayubjon Qosimov wrote:
+> arch_hw_breakpoint_init() runs after SMP bringup, so cpuhp_setup_state()
+> invokes hw_breakpoint_reset() on each online CPU in turn: it kicks that
+> CPU's hotplug thread and waits for it to finish before moving on to the
+> next one. The time grows linearly with the number of CPUs, and most of
+> it is spent where accesses to the debug registers trap to a hypervisor:
+> in a 96-vCPU KVM guest the initcall takes about 1.0 ms, around 10 us
+> per CPU.
+> 
+> This is on the boot path of a kernel started by kexec with Kexec
+> HandOver for a live update (Documentation/core-api/liveupdate.rst),
+> where the preserved workloads stay paused until the new kernel is up.
+> 
+> Reset the online CPUs with a single on_each_cpu() call instead, so that
+> they all run the reset at the same time, with interrupts disabled as in
+> the STARTING callback, and register the callback for CPUs that come up
+> later with cpuhp_setup_state_nocalls_cpuslocked(). With the hotplug
+> lock held across both, no CPU can come up in between and every online
+> CPU is past the STARTING states, so the same CPUs are reset as before.
+> 
+> In the 96-vCPU KVM guest on a Graviton4 host, arch_hw_breakpoint_init()
+> goes from about 1.0 ms to 0.085 ms (13 boots each).
+> 
+> Signed-off-by: Ayubjon Qosimov <ayubjon@amazon.de>
+> ---
+> The same could be done for every STARTING state in the CPU hotplug core,
+> since STARTING callbacks cannot fail. I kept the change local to this
+> file, but can look at kernel/cpu.c instead if that is preferred.
+> ---
+>  arch/arm64/kernel/hw_breakpoint.c | 18 +++++++++++++++---
+>  1 file changed, 15 insertions(+), 3 deletions(-)
+> 
+> diff --git a/arch/arm64/kernel/hw_breakpoint.c b/arch/arm64/kernel/hw_breakpoint.c
+> index 32b38967433e..7d54e2f35cf7 100644
+> --- a/arch/arm64/kernel/hw_breakpoint.c
+> +++ b/arch/arm64/kernel/hw_breakpoint.c
+> @@ -1003,6 +1003,11 @@ static int hw_breakpoint_reset(unsigned int cpu)
+>  	return 0;
+>  }
+>  
+> +static void __init hw_breakpoint_reset_ipi(void *unused)
+> +{
+> +	hw_breakpoint_reset(smp_processor_id());
+> +}
+> +
+>  /*
+>   * One-time initialisation.
+>   */
+> @@ -1019,10 +1024,17 @@ static int __init arch_hw_breakpoint_init(void)
+>  	/*
+>  	 * Reset the breakpoint resources. We assume that a halting
+>  	 * debugger will leave the world in a nice state for us.
+> +	 *
+> +	 * The online CPUs are reset here, the ones that come up later by the
+> +	 * hotplug callback. Holding the hotplug lock keeps a CPU from coming
+> +	 * up in between.
+>  	 */
+> -	ret = cpuhp_setup_state(CPUHP_AP_PERF_ARM_HW_BREAKPOINT_STARTING,
+> -			  "perf/arm64/hw_breakpoint:starting",
+> -			  hw_breakpoint_reset, NULL);
+> +	cpus_read_lock();
+> +	on_each_cpu(hw_breakpoint_reset_ipi, NULL, 1);
+> +	ret = cpuhp_setup_state_nocalls_cpuslocked(CPUHP_AP_PERF_ARM_HW_BREAKPOINT_STARTING,
+> +						   "perf/arm64/hw_breakpoint:starting",
+> +						   hw_breakpoint_reset, NULL);
+> +	cpus_read_unlock();
 
-Pass `templen` rather than `attr->len` to fc_roundup(), matching all the
-other FDMI attribute blocks in the same function.
+I don't think drivers should be second-guessing the core hotplug logic
+like this. Maybe you want something more like:
 
-Fixes: d7cbc3044f2b ("[SCSI] bfa: FDMI enhancements")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ian Rogers <irogers@google.com>
----
-Found by code inspection while auditing GCC 15.2 -Warray-bounds=2 on
-bfa_fcs_lport.c; Gemini helped audit the function and draft the patch.
+https://lore.kernel.org/r/20261212124607.1623011-9-ssengar@linux.microsoft.com
 
-Verified in QEMU (x86_64 + KASAN/UBSAN) via a temporary KUnit harness
-calling bfa_fcs_lport_fdmi_build_rhba_pyld() with retry_cnt=0: before
-the patch, FDMI_HBA_ATTRIB_BIOS_VER encoded attr->len=4 (64 bytes
-truncated); after the patch, it encodes attr->len=68 cleanly.
+?
 
- drivers/scsi/bfa/bfa_fcs_lport.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/scsi/bfa/bfa_fcs_lport.c b/drivers/scsi/bfa/bfa_fcs_lport.c
-index 8c9d423129c0..21f04bf3d537 100644
---- a/drivers/scsi/bfa/bfa_fcs_lport.c
-+++ b/drivers/scsi/bfa/bfa_fcs_lport.c
-@@ -2093,7 +2093,7 @@ bfa_fcs_lport_fdmi_build_rhba_pyld(struct bfa_fcs_lport_fdmi_s *fdmi, u8 *pyld)
- 		attr->type = cpu_to_be16(FDMI_HBA_ATTRIB_BIOS_VER);
- 		templen = sizeof(fcs_hba_attr->bios_ver);
- 		memcpy(attr->value, &fcs_hba_attr->bios_ver, templen);
--		templen = fc_roundup(attr->len, sizeof(u32));
-+		templen = fc_roundup(templen, sizeof(u32));
- 		curr_ptr += sizeof(attr->type) + sizeof(templen) + templen;
- 		len += templen;
- 		count++;
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+Will
