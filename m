@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797285385;
-	b=Id5kofaCl49rWok2cMWps6cvtB1B2mQS7rTY4iNJRnxI/gZHEfSyaZFzzmoZyohaqJin
-	 5DotMlT3yKrdyCNIdXrG62ogyHFiCsVJ9IURhoVfnW3GWhMTeOth1dfYUQMKdwDOvARYB
-	 kZF3hW2v4JD8Nz7V8VgKpUGfuVo+FwuPZTA73uheNddf3qt1QlXDOKf0cYqLMIrSeVL3D
-	 Q5+q0LI5SuZfz+1/Mv7SKvbe9eFVLoL59XqcZvH1unHMEZBfgrt7+slTLpXGaQ0m8jL7F
-	 TO2qNKh+A+O5CKmtgUV4aeCmAmzVVgA6T93qar0u8qTLR9tDLEUZIE4wd/YIUY+zvRw==
+	t=1797285386;
+	b=LoLhFgqCYdZirMLzgseQYKBeZ2fcpZrVHbYYPxCjI4kpbXOEsvt1FKw9NwvrXMORZQJD
+	 rvE/Qc0tHfRpOeahVepU6WV2g7tjOXP9arUkHG6HA06zpKwGht5aVnttKiYg+0Jn2GBX4
+	 zPWgAH9AWbssclRb56g4RLP8uBLkm7ipiiGrYywcDYp+VcszfYr9MZfMIYdPewy2fC88i
+	 J5nPAhSlh7e2p6XavBsGUnioHUDSJ6lv9soFbJTZQTp9eYHotM9FpVfso2Iv4zwXpTSix
+	 2LdSIZ/ZovvUiMU2R6GtgVY5BtJA8e6ZHMHP620GoZYE+hySefdFhwwn67h7GnuaUYw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797285385;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=IWVQm9y4XCwsbBcNoayYHQ/WDjHFSx1crvA1IrHw5hQ=;
-	b=x8xeed2O9kSuNvq+5GiiO76k0z9TC35RfSeKhzTa74au2rFe5/Y70h29d5IZF02AWTdx
-	 5F8XDf7ZB4ZyvcE8861F7haKOd1iSqQ0UX/PCdV+n8PlSN7l65KnpuqWK6OOhLHTXktmU
-	 JrciylPiWPX1l1hOdEK8E+COtXIRXCma6rlGVTZCcSo8RO9zNQpV/SDvyHwKeJLfwLw/K
-	 bWZ8OrM2/925VScmFL0HmezDurcPJsC9PiHEaqsyVBxa/YGbcBCEaa+bX6PZPnjlTN3Cs
-	 xuxpfe/CtNLKjwYWXb/IrgNwII8QHAbN4AVBv9xWh2FwXrkvFXF4NRSu+9OYCQOds2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797285386;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PiwsbO6x65gStvkq+ENNaXsGmVwC+scGofGhL574q5E=;
+	b=L+JOYtR2SbLaqs+i2frS6uGQmdTFIQCu0s6oKX8fW/QqUpn9GmprFsP8Q5D3ehr200WA
+	 2qj7jSJETTvEViKhFWduzJ+6jxjs/1JsnErRcEM7XAvi23IhJ2n40hysCIoDNJU8QbjrQ
+	 8oELdu0uhhjGpineRhC4sokyr9HWls3AQjzG2rDEzXWLVOgCbb3v+L+YgXuIIlRGrhnBo
+	 7EsI1ufaGKWiC/mcVpuZKEN/xaXd89bwFIt0wH4qIiGTwYyD9x7P52KMvtIxbQpZrqRXI
+	 99xDGgK1ardJmyQzY0FaUTs4x0SMEI1VzAzdEF+BsoQmSt/yoGywcKxcmi54x+FjN1g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kju8LQNY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S795uNXU;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B3E606A31F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06B6B606A326;
 	Mon, 14 Dec 2026 21:56:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kju8LQNY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S795uNXU
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797285385;
-	b=EEDv52zeDSd15KtP1UYPlERG3mWlMXbPDsWMzPKwlwgbhKd2KuOkX80s8A6x5Jntv4kU
-	 D9fCkHaf4OK0VjwOtuiyTlO/gZX0w6wh7h//I+y8cZCpnmFqPMjOB+/fS0N1zNwXRxKPC
-	 QKwDmjGOIokBGiGGFvkdWHGhAv1sLDWYNaNSTlHmFPjOvJ7L3zf6wqRrvaNOXEk5uN70l
-	 ghnrzlXhzlWdffw/z0IuACbjC1XgB3vQ89nb1YvThxITCax3VI1qiy1r9sXF56OsWCM0v
-	 cozLrRXjkcnROGIWeQgzb4lBK/hoWa/MUQFcP48+XaL0pmepPlHOhi0ieLEhsgM8Apg==
+	b=PQlkjxy2nai5rIBl6JdlCqIsscic4cTLU1klPE1mzONCNVU8iCZ9XKg0FvvlRJNeHo17
+	 zUCbVK686Ba1vaDV4ASut2tIng3LqWH/7PhZ2ZjacbmrEH6DbIcUXI6/6EsVkjqBKm5VA
+	 7bsvhxc7UyOMAU79p2gq1CcCIVo9dNpj0clPlCxht+tIPm1T1msYROhkatoS5vqKr8s5z
+	 DXQlp0nkVooS3TRcaFP6Kz4agHQi8GaZGkOkqjpVDfuwhFS+G383Mnjv++AlWWCx68oko
+	 K1St0v63gzCBlKprmPC2Q5HBuN7IlZScg8uTC+8pqGaNW1/t2UVX5Y7my9DeQdlNwbg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797285385;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=IWVQm9y4XCwsbBcNoayYHQ/WDjHFSx1crvA1IrHw5hQ=;
-	b=EtfzFHsZxAyc0zcKsTsXyMjOl76aQb6nT7tzO8XR4azmEWo2A4/19scV2ULMwYvYzIyn
-	 suCkkM6mAuTK2BLEGkFvNCnjGPu/yc1LxCz3GKpZdgXFQLmUcQTpMog2qQb2Dv6I75kTQ
-	 vnO5Db1OmBk2h9TnBQGT/NA3ewXM0RLb9ts6TGNzdCjCE59aZf7DW5UrdQXJ1wan5CwEl
-	 llEcLGtoDD6lT3cEtCeZ95tOjPWdTIvx7jNeAbGH2sn9Tb/AkW5Tk1yXl+5wiLH0gzxg4
-	 YfdV5JxjSo0WpOFROceGpuM+D030Q8jfo15fMUAFt2wxHj7UFFHL1ChkVd2vBy65+Yw==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PiwsbO6x65gStvkq+ENNaXsGmVwC+scGofGhL574q5E=;
+	b=to1sOf+rHA9OziXUcbOGj5ACWMjA9xMfyB5OxW932xpFkW6fQfjQ8GNxrq+Toh1nZm3Z
+	 fHpgI0hAd/oKec1SU44iGpQGEkR99IrKOLzUg2KYmUvBJ+0ZfVIlhnBNN8jM5xSveOdeJ
+	 PHL11+m29KdvY9VVhY7iVJW6u48t/dDJYkhq1WeSleY7R4QhwQ7JUh9O7EE9gVI5o3fis
+	 QUapS4FNqa+hxbpeKNjCESa03nP00W1gE0dFM4PTT4rKKWnePHFVvLilzKWlJGl3KJPAv
+	 HMiHr0GSwyJzqahV3s9ii5dk1/ob6SZtHhDddiGhl2Cu8nEB8vHhCd1uDpxlU2Xo3AA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C81EE1F00936;
-	Mon, 14 Dec 2026 21:56:24 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0B9A51F01565;
+	Mon, 14 Dec 2026 21:56:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797285385;
-	bh=IWVQm9y4XCwsbBcNoayYHQ/WDjHFSx1crvA1IrHw5hQ=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=kju8LQNYjKqn/BaYg5cYxohzjjsRdcKf2io58cPe5f2J8/PdIfQ6YpDgEldYy3iz5
-	 CT+bJto5zbOZecEdxu4nJkBjWtyutYyhNfEnbh0XTTwpxq9pvO6iVwn1DaIacQ98Y5
-	 WPYMgKT4M3TyEUSpFiCtKE4zFIEa40AuRuQc/gJL8v0oXyI9FMV585WeNuxXEXpp1e
-	 aKZaKJU3bVtYfd7/ZVYgu1xuXh7F+1pctCeTpazGeBQ7vfSq/40MVfrMAk+KZSf81p
-	 gh62hVRVDCQKwDLtbG5dGYi25efIOdIjvUY1Ye4NmDSvZPGFl2FLh3qRc8b8d9DOkO
-	 vWZulYegrAwxA==
+	bh=PiwsbO6x65gStvkq+ENNaXsGmVwC+scGofGhL574q5E=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=S795uNXUZ3vNlfCss5R6DhRIdqTom4b28UfB5ylwXKkEPFJs47xhWMc/F72Aj9ak+
+	 5eugBGZ1ZRN8GEwXt5AOxFRa7cQ9WsiMcfiGGJu0KuJqG0Zw2UpE0EZEQwnhUyDfYR
+	 apZOIA7YlHqsV2LTP6HSrtbx/LhFpgD2zYzx2dBHliB/FR4Chl2/MTg9DKhn9kqeDu
+	 YJ51OpbgDaqE5qLskB9Do315utfTGdv7ewbgcpjTiE5VVzIlR9LTbvcPTGgCt/91H/
+	 FY2crKSprVQO7mtfF+gF7uVLtk5R2YnB7BJM4VbSgm+DorLPU94XfKMJZWd1emoWis
+	 MX3s28YjAQrKw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 459EA53D5F;
+	by lkml.kernel.org (Postfix) with ESMTP id 8C9F953D6B;
 	Mon, 14 Dec 2026 21:56:24 +0000 (UTC)
 From: Felix Marti via B4 Relay <devnull+felixmarti.microsoft.com@kernel.org>
-Subject: [PATCH net-next v3 0/3] net: mctp: i3c: fix bus removal and driver
- unbind races
-Date: Mon, 14 Dec 2026 22:56:20 +0100
-Message-Id: <20261214-net-mctp-i3c-v3-0-1a2e037c7a35@microsoft.com>
+Date: Mon, 14 Dec 2026 22:56:21 +0100
+Subject: [PATCH net-next v3 1/3] net: mctp: i3c: read drvdata under
+ busdevs_lock in mctp_i3c_remove()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,12 +84,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/23NQQ6CMBAF0KuYrq1pC0Jx5T2Mi9IOMia0pK0Nh
- nB3oW4Mcfkz/7+ZSQCPEMjlMBMPCQM6u4bieCC6V/YBFM2aiWCi4oILaiHSQceRYqEpcJC1lue
- KK0XWyeihwylzN7I1LUyR3L+X8GqfoOOmbd0eQ3T+nT8nnhf/nyROGe0aDqWpm0oYuA6ovQuui
- yfthswn8QsUO0BkAKQysmVly/bAsiwfF20c0AkBAAA=
-X-Change-ID: 20261212-net-mctp-i3c-e1e87c8561aa
+Message-Id: <20261214-net-mctp-i3c-v3-1-1a2e037c7a35@microsoft.com>
+References: <20261214-net-mctp-i3c-v3-0-1a2e037c7a35@microsoft.com>
+In-Reply-To: <20261214-net-mctp-i3c-v3-0-1a2e037c7a35@microsoft.com>
 To: Jeremy Kerr <jk@codeconstruct.com.au>, 
  Matt Johnston <matt@codeconstruct.com.au>, 
  Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -102,101 +98,81 @@ Cc: Simon Horman <horms@kernel.org>,
  linux-i3c@lists.infradead.org, netdev@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Felix Marti <felixmarti@microsoft.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797285383; l=4010;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797285383; l=2338;
  i=felixmarti@microsoft.com; s=20261211; h=from:subject:message-id;
- bh=TD8HsLXAfCIGog9oiWPU4xBS5OX6jB31YfYBvfmuSSg=;
- b=Xn3eDkDizVBh4lzxFptsX2tWjZyErekMNAZD4xXv5pTq12vEW6O9/H4jpvEZOoBlt/W22H4k4
- KfZ0C/ZXFH1BhdgnYG/3NB022NEYcgZLSL5SBohrL8A38Hazs6ueuIS
+ bh=7jvEV3/aDd7Cn9AX3tHd1jsGfwnw961RwDB0e94v6yE=;
+ b=4jK5t54IjRGK2XTVidygZQNhlEi5o88rP4QQ6Rxx5IJJHEZp1NDDUy/DB8bNGGLplcgIkQFEp
+ OuVXW7PWtOcAwDHWeetyE+zw4X4vygA+gBTyVyZjIhLU7RdNdkX6EEN
 X-Developer-Key: i=felixmarti@microsoft.com; a=ed25519;
  pk=hM3A8+GJsEIu770/9ZWbWxHKcxd9MHxxBWFymiHoSWg=
 X-Endpoint-Received: by B4 Relay for felixmarti@microsoft.com/20261211 with
  auth_id=1850
 X-Original-From: Felix Marti <felixmarti@microsoft.com>
 Reply-To: felixmarti@microsoft.com
+Content-Transfer-Encoding: 7bit
 
-Three fixes for mctp-i3c device and bus removal, on top of Sam
-Agazaryan's 9e50f59f80d8 ("net: mctp: i3c: fix deadlock on device
-removal") and Guangshuo Li's 5a3f240e32b2 ("mctp: i3c: Fix potential
-thread leak on registration failure") in net-next.
+From: Felix Marti <felixmarti@microsoft.com>
 
-Patch 1 reads the i3c drvdata in mctp_i3c_remove() under busdevs_lock,
-so a concurrent bus remove notify cannot free mi between the check and
-its use.
+mctp_i3c_remove() reads the drvdata before taking busdevs_lock. An
+I3C_NOTIFY_BUS_REMOVE for the same bus also removes the device, under
+busdevs_lock: mctp_i3c_remove_device() clears the drvdata and frees mi.
+If that runs between the read and mutex_lock(), mctp_i3c_remove() uses
+the freed mi.
 
-Patch 2 fixes a hang between bus removal and the TX thread. Bus removal
-holds busdevs_lock while kthread_stop() waits for the TX thread, and
-the TX thread may be waiting for busdevs_lock in mctp_i3c_lookup(). The
-lookup now uses mutex_lock_interruptible(), which kthread_stop()
-interrupts.
+The I3C core sends the bus remove notify before it unregisters the
+devices, from the same thread, so the two only overlap when the driver
+is unbound from the device at the same time. One example is unloading
+mctp-i3c: i3c_driver_unregister() runs mctp_i3c_remove() while the bus
+notifier is still registered, so the controller can be removed
+concurrently.
 
-Patch 3 fixes the mutex_unlock() lifetime issue Sashiko raised on v1.
-On driver unbind, mctp_i3c_remove_device() waits for the TX thread by
-taking mi->lock and then frees mi, but the TX thread's mutex_unlock()
-may still be using the mutex. mi now has a reference count, and the TX
-thread drops its reference only after mutex_unlock() returns.
+Read the drvdata after taking busdevs_lock. The notify path clears it
+under the same lock, so it is either still valid or already NULL.
 
-A GitHub Copilot-assisted audit found the first two issues. Sashiko
-identified the third while reviewing v1. Copilot helped draft the
-patches and the mock-controller test module.
+A GitHub Copilot audit identified the race. The locking was checked by
+inspection and the fix was compile-tested with W=1; the concurrent
+unbind was not reproduced or tested on hardware.
 
-Testing, on net-next:
-- QEMU (ast2600-evb, 2 CPUs, PROVE_LOCKING, DETECT_HUNG_TASK) with an
-  out-of-tree module that registers a mock I3C controller and binds
-  mctp-i3c to a mock endpoint.
-  - Patch 2: without the patch, the hung task dump shows the TX thread
-    waiting for busdevs_lock and the remover waiting in kthread_stop()
-    while holding that mutex and RTNL. With the patch, all removals
-    completed. The module does not count interrupted lookups.
-  - Patch 3: the module starts an endpoint unbind after a TX transfer
-    reaches the mock controller. With the full series and KASAN, across
-    five boots, 100 unbinds and 25 bus removals completed with no
-    hangs and no KASAN, lockdep or refcount reports. The test did not
-    determine which thread dropped the last reference and did not
-    reproduce the original use-after-free.
-  - Patch 1: not reproduced; checked by reading the code.
-- W=1 builds with GCC and Clang after each patch, plus x86_64
-  allyesconfig and allmodconfig W=1 builds of drivers/net/mctp and
-  net/mctp, and sparse on drivers/net/mctp: no diagnostics.
-
+Fixes: c8755b29b58e ("mctp i3c: MCTP I3C driver")
+Reviewed-by: Matt Johnston <matt@codeconstruct.com.au>
+Signed-off-by: Felix Marti <felixmarti@microsoft.com>
 ---
-Changes in v3:
-- Shortened the discovery and testing notes in patch 1 and moved the
-  detailed audit note below --- (Frank).
-- Patch 2: describe the problem without the audit narrative, and show
-  the key part of the QEMU test module as abridged C (Frank).
-- Patch 3: add mctp_i3c_device_get() to pair with
-  mctp_i3c_device_put() (Frank).
-- Added Matt's Reviewed-by to all three patches; the only code change
-  is the new helper in patch 3.
-- Rebased on current net-next.
-
-Changes in v2:
-- Rebased on net-next and retargeted there.
-- Dropped v1 patch 2, superseded by 9e50f59f80d8, and v1 patch 4,
-  superseded by 5a3f240e32b2.
-- Replaced v1 patch 1 (a per-bus device list lock) with the smaller
-  interruptible lookup in patch 2.
-- Patch 1 (v1 patch 3) no longer depends on the per-bus lock.
-- New patch 3, for the mutex_unlock() lifetime issue Sashiko raised on
-  v1.
-- Dropped Cc: stable.
-- v2: https://lore.kernel.org/r/20261213-net-mctp-i3c-v2-0-f9e8ad8b04b0@microsoft.com/
-- v1: https://lore.kernel.org/r/20261212-net-mctp-i3c-v1-0-f91e4d7962de@microsoft.com/
-
+Notes: the audit that found this was AI-assisted (GitHub Copilot),
+and Copilot also drafted the fix. I checked the ordering by reading the
+code and compile-tested the change with W=1 using GCC and Clang.
 ---
-Felix Marti (3):
-      net: mctp: i3c: read drvdata under busdevs_lock in mctp_i3c_remove()
-      net: mctp: i3c: don't deadlock bus removal against a pending TX
-      net: mctp: i3c: don't free mi while the TX thread is still unlocking it
+ drivers/net/mctp/mctp-i3c.c | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
- drivers/net/mctp/mctp-i3c.c | 46 ++++++++++++++++++++++++++++++++++-----------
- 1 file changed, 35 insertions(+), 11 deletions(-)
----
-base-commit: 5522001ea087422dccd05018e1b7ec9dc1060cd7
-change-id: 20261212-net-mctp-i3c-e1e87c8561aa
+diff --git a/drivers/net/mctp/mctp-i3c.c b/drivers/net/mctp/mctp-i3c.c
+index 978238434c0d..f21ef8d82c30 100644
+--- a/drivers/net/mctp/mctp-i3c.c
++++ b/drivers/net/mctp/mctp-i3c.c
+@@ -332,16 +332,15 @@ __must_hold(&busdevs_lock)
+ 
+ static void mctp_i3c_remove(struct i3c_device *i3c)
+ {
+-	struct mctp_i3c_device *mi = i3cdev_get_drvdata(i3c);
++	struct mctp_i3c_device *mi;
+ 
+-	/* We my have received a Bus Remove notify prior to device remove,
+-	 * so mi will already be removed.
++	/* A Bus Remove notify may have already removed and freed mi. Read
++	 * drvdata under busdevs_lock so that cannot happen after the check.
+ 	 */
+-	if (!mi)
+-		return;
+-
+ 	mutex_lock(&busdevs_lock);
+-	mctp_i3c_remove_device(mi);
++	mi = i3cdev_get_drvdata(i3c);
++	if (mi)
++		mctp_i3c_remove_device(mi);
+ 	mutex_unlock(&busdevs_lock);
+ }
+ 
 
-Best regards,
---  
-Felix Marti <felixmarti@microsoft.com>
+-- 
+Git-157)
 
 
