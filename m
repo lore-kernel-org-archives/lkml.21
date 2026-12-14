@@ -1,66 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797214490;
-	b=fSdL+5XL5HbT5ZPKp73vjFIQWq0ndl7m0wnyh+qGml1CiiScLhx7RbW5ibkR3f7Jore6
-	 938BqE8sy91t0o5cY78LmSp3f88aLvdjCX0caxullILpbK5yivkDVSGAkJjpHfcopjimp
-	 K3DJk5RdCqGkMmygRLD8DNLkMNnw7r6dnMpVYcJiJT8Ygc+3mJD5DQQ2Fo2LhEthkJdJd
-	 2S+B/VomSRCDnK4Q8VsR6NK+nJy2OA3eH9qy8VzXn7u2ynyUGVaeCwdsf6Hophvt6xLtJ
-	 orzkDJ+Hqxg3C9+V20hVtMttNSG1mKwXgY0bVcAiwXHfDfThrtJCjst4Dt8tJPmX3ZQ==
+	t=1797214592;
+	b=24eOECDgamZATzggAx8atQI0qSelv60iYTbtG1MjWeDxoEFOZ8un5Qcs1X5EvBrDIuim
+	 F4ktncwjoBZbOU+Q4KVomn74QZStn0sWKwASu2HRQeJYGzs3YCrbBWxzyVk+s3ekVSkwz
+	 hy4H65RIzh7xNBelpUxsKfkQQtM1tXWUBGpRtCuRdqmcBBZqeij1bATcb4eWkEkVLRa+I
+	 tOeIyzMW+yErXgM0L2GH0AGbI/PDhUTa61QTt0IoMcpZcdGkpz7HYH7I06XuTv+0ulXDT
+	 b/ICH9TKcB92PQHtPbDT+P3coPV6uPO4prfrpPVMAjJUfNpeqEvpOyp11DuLr4lQ2IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797214490;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5y1nrJ86/SRArltmJq8WnigT7c62yhBafQzIqxP3IiQ=;
-	b=ffz0GLt0NoiSXehfRCG/UTxUQmYF3ilh3W7VOXZlqX80f4ZbC7RLaN1Xp9nFyvFPnpc4
-	 CHQAWFlf5wndtXhuta6HP63cBFpmuHtH8Eq0k02jmvX3fFpbheH7/plUVhBf32AHerNQe
-	 zMNhiGROpuYjvpiUYlFe1Zaq8VlglmahHTVA/zQfqWqow60wFYMbaI6eP/E32GddOwly5
-	 gWhTMCMNG6svEBJeU+b6XVTFuI2F42J947o0qocSbPTJoWcUXQQuIem3pkabNgTqOKjbO
-	 lbH4p9oG2EKtotKiIU2s7tD1lxX4sBGR9UxCwN/SPSs3yIn0USdzchV+5qG3mML5afA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797214592;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=7CdSaB2a2IAwY27ipYR1GbTwNMtynRY9KoIN9DYykJo=;
+	b=r9ECeTr0bQl5thmsQNXPH1QUYasAqUDynMYlFy/f+YYD+UhAcpo1uesJgQ1t6qWIOM8Z
+	 7iqiK8KNJasc3rBujiRVehkqWlSSXG4S9IZPc+48hjFpxqRSm0uAWLFE90kYsD2Z3fjHl
+	 inf4ZeL5OvkAN+Md0Bo5xIp7QcNm14ANrAnWkm5p41uA4EK/idg7kw2gae77RbxE1M8tK
+	 Rh/jn1LA62f1aIauFO0RjczXrVHLSt+Ad4O76Vl7tZ3CSOcDUxLA2zdLg7rJS1u925Cbk
+	 WKNUCkGbe3zhOZPJZ0esV5t5ouw9Qvpq91EBMxge47BauztnEJN3XUzIrRvRN4WylyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=P0GiCP+c;
-	arc=none smtp.remote-ip=95.215.58.225
-Received: from mta1.migadu.com (out-225.mta1.migadu.com [95.215.58.225])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kaihong.com;
+	spf=pass smtp.mailfrom=kaihong.com;
+	arc=none smtp.remote-ip=115.124.28.49
+Received: from out28-49.mail.aliyun.com (out28-49.mail.aliyun.com [115.124.28.49])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAE1D606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:14:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAE1D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=P0GiCP+c
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=miH5aNzd6bB41ZdcYcwdpSLSMSn+WkLwa3Pa4SOd2Co=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797214488; v=1; x=1797819288;
- b=P0GiCP+csIwLe4KDL1q3yQQNZuW5n/Zz4D4IrjdajNba5HcVLxEAAu/uxwg0MFSBS6WLi0TI
- 4yIxDFbE6G+weeen0hsu+27y7QCEl3PPBYGWnHTPzKYeXPiRAftRlySAAW9gHjIFYgZGlkmVE0y
- qnAivsrhnNMlfcrPNbapMYAM=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 0fecc63825987ad7;
-	Mon, 14 Dec 2026 02:14:48 +0000
-X-Mizu-Trace-ID: 0fecc63825987ad7
-X-Migadu-Flow: FLOW_OUT
-From: xu.xin@linux.dev
-To: david@kernel.org,
-	pedrodemargomes@gmail.com
-Cc: akpm@linux-foundation.org,
-	chengming.zhou@linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	xu.xin@linux.dev
-Subject: Re: [RFC PATCH] mm/ksm: use checksum to speed up page comparison
-Date: Mon, 14 Dec 2026 10:14:39 +0800
-Message-Id: <20261214021439.204482-1-xu.xin@linux.dev>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 497AA606A31D;
+	Mon, 14 Dec 2026 02:16:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 497AA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07919353|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00317827-0.000156856-0.996665;FP=16713864537548091361|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037028158;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kNCzOK5_1797214580;
+Received: from nj-vm-261.pxvirt.local(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kNCzOK5_1797214580 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Mon, 14 Dec 2026 10:16:20 +0800
+From: Xiaolei Wang <wangxiaolei01@kaihong.com>
+To: andrea.porta@suse.com,
+	linusw@kernel.org,
+	florian.fainelli@broadcom.com,
+	bcm-kernel-feedback-list@broadcom.com,
+	daniel@dragonzap.com,
+	iivanov@suse.de,
+	phil@raspberrypi.com,
+	wangxiaolei01@kaihong.com
+Cc: linux-gpio@vger.kernel.org,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 0/2] pinctrl: rp1: fix RT sleep and clean up map freeing
+Date: Mon, 14 Dec 2026 02:16:14 +0000
+Message-Id: <20261214021616.959177-1-wangxiaolei01@kaihong.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <89e64c5d-f317-413e-9fa3-9b7e0a7f0f5f@kernel.org>
-References: <89e64c5d-f317-413e-9fa3-9b7e0a7f0f5f@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,82 +61,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> >>> Configuration:
-> >>>
-> >>> echo never >  /sys/kernel/mm/transparent_hugepage/enabled
-> >>> echo 1 >  /sys/kernel/mm/ksm/sleep_millisecs
-> >>> echo 100000 >  /sys/kernel/mm/ksm/pages_to_scan
-> >>
-> >> Given that the default is 100, and sleep_millisecs is 200 ... and it is known
-> >> that frequent scanning is harmful for performance, what is the real world impact
-> >> in common setups?
-> >>
-> >> IOW, do we even notice / care?
-> >>
-> > 
-> > As described in the KSM admin guide [1], the default values for pages_to_scan
-> > and sleep_millisecs are intended for demonstration purposes rather than
-> > production use.
-> 
-> Well, I argue that
-> 
-> 	echo 1 >  /sys/kernel/mm/ksm/sleep_millisecs
-> 	echo 100000 >  /sys/kernel/mm/ksm/pages_to_scan
-> 
-> is not for production use either?
-> 
-> > 
-> > At LPC 2023, Stefan Roesch described the use of KSM in a production workload at
-> > Meta [2] and presented optimizations such as Smart Scan and Advisor Mode, both
-> > of which have since been merged to reduce KSM's scanning overhead.
-> > 
-> > This RFC proposes a complementary optimization. KSM already computes a checksum
-> > for every scanned page to identify frequently changing pages and avoid
-> > unnecessary stable and unstable tree lookups. Reusing that checksum as an index
-> > into those trees can further reduce lookup costs, lowering CPU usage without
-> > changing KSM's behavior.
-> 
-> Yes, but the change is not completely trivial, so we better make sure that the
-> change is actually worth it in practice.
+This series contains two independent changes to the RP1 pinctrl driver:
+a fix for a real PREEMPT_RT bug, and a cleanup that removes duplicated
+code and a small leak.  They do not depend on each other.
 
-In our small embedded device use cases, we actually configure KSM in a similar way.
-The goal is to finish 2 full scan rounds as quickly as possible and then stop ksmd.
-On embedded devices, we generally don't want ksmd running continuously in the background;
-instead, we trigger it during specific windows (such as off-peak hours) and expect it to
-finish scanning rapidly (e.g., within 1 second). Therefore, this patch has strong
-practical value for us.
+Patch 1 makes the gpio, RIO and pads regmaps use raw spinlocks.  The
+gpio irq_chip callbacks run in atomic context -- irq_set_type() is
+called with the irq descriptor's raw spinlock held, and the driver
+itself disables preemption and interrupts while touching the registers.
+The gpio chip is also declared non-sleeping, so ->get(), ->set(),
+->get_direction() and ->set_config() can run in atomic context as well:
+the first three reach the RIO regmap, and ->set_config() ends up in the
+pinconf callbacks that program the pads regmap.  On PREEMPT_RT all three
+regmaps use the default spinlock_t, which becomes a sleepable
+rt_spin_lock, so writing a register field from those contexts sleeps
+and triggers "sleeping function called from invalid context".
 
-As for the patch itself, my main concern is whether the union overlap between the
-checksum field and struct list_head list is completely safe.
+The rio regmap needs the same treatment.  The gpio chip is declared
+.can_sleep = false, so ->get, ->set and ->get_direction may be called from
+atomic context, and none of those paths touch the gpio regmap at all:
+they go through rp1_get_value(), rp1_set_value(), rp1_get_dir() and
+rp1_set_dir(), which reach the rio registers via regmap_field_read() /
+regmap_field_write(), so the same sleepable rt_spin_lock applies.
 
-> pedro@fedora:~/tmp/linux$ pahole -C ksm_stable_node ./vmlinux
-> struct ksm_stable_node {
-> 	union {
-> 		struct {
-> 			struct rb_node node __attribute__((__aligned__(8))); /*     0    24 */
-> 			unsigned int checksum;           /*    24     4 */
-> 		} __attribute__((__aligned__(8))) __attribute__((__aligned__(8)));       /*     0    32 */
-> 		struct {
-> 			struct list_head * head;         /*     0     8 */
-> 			struct {
-> 				struct hlist_node hlist_dup; /*     8    16 */
-> 				struct list_head list;   /*    24    16 */
-> 			};                               /*     8    32 */
-> 		};                                       /*     0    40 */
-> 	} __attribute__((__aligned__(8)));               /*     0    40 */
-> 	struct hlist_head          hlist;                /*    40     8 */
-> 	union {
-> 		long unsigned int  kpfn;                 /*    48     8 */
-> 		long unsigned int  chain_prune_time;     /*    48     8 */
-> 	};                                               /*    48     8 */
-> 	int                        rmap_hlist_len;       /*    56     4 */
-> 	int                        nid;                  /*    60     4 */
-> 
-> 	/* size: 64, cachelines: 1, members: 5 */
-> 	/* forced alignments: 1 */
-> } __attribute__((__aligned__(8)));
+Patch 2 replaces the open-coded dt_free_map callback with the core
+pinctrl_utils_free_map() helper.  The local copy only frees config
+arrays of CONFIGS_PIN maps, but the driver may also produce CONFIGS_GROUP
+maps through the generic pinconf DT parser; their config arrays would be
+leaked.  The core helper handles both types and removes the duplicate
+code.
 
-To Pedro:
+The RT bug was reproduced on a Raspberry Pi 5 with a PREEMPT_RT kernel
+by requesting an edge-triggered GPIO line from userspace.  A full read
+of the pinctrl debugfs "pins" file (all 54 pins) produces no warnings.
 
-Could you provide a deeper analysis on the safety of this overlap? I will also
-take a closer look on my side.
+This patch was initially drafted with AI assistance and has been
+reviewed and modified by me.
+
+Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
+---
+Changes in v4:
+- Patch 1 also switches the pads regmap to a raw spinlock, so all three
+  regmaps (GPIO, RIO and pads) are now converted.
+
+Changes in v3:
+- Patch 1: also switch the rio regmap to a raw spinlock, as Andrea della
+  Porta pointed out: the non-sleeping gpio callbacks read and write the
+  rio registers, not the gpio ones.  The subject and the commit message
+  were updated accordingly, and the commit message now states explicitly
+  why the pads regmap is left unchanged.
+- Patch 2: unchanged since v2.
+
+Changes in v2:
+- Patch 1: unchanged since v1.
+- Patch 2: add the missing Fixes tag, which the automated Sashiko
+  review flagged as a low severity issue:
+  https://sashiko.dev/#/patchset/20261126035420.1836760-1-wangxiaolei01@kaihong.com?part=2
+  The CONFIGS_GROUP config arrays are allocated by the generic pinconf
+  DT parser, so the leak dates back to the commit that introduced this
+  driver's open-coded dt_free_map callback.  No other change.
+
+Link to v1: https://lore.kernel.org/all/20261126035420.1836760-1-wangxiaolei01@kaihong.com/
+
+
+Xiaolei Wang (2):
+  pinctrl: rp1: use raw spinlocks for the GPIO, RIO and pads regmaps
+  pinctrl: rp1: use pinctrl_utils_free_map() for map cleanup
+
+ drivers/pinctrl/pinctrl-rp1.c | 19 +++++--------------
+ 1 file changed, 5 insertions(+), 14 deletions(-)
+
+-- 
+2.34.1
+
