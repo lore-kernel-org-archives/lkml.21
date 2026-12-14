@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247109;
-	b=kt/oLDVWA8bTQpXiNP6tGKAcPAR2XGpre+k7FvEnFQGptAilE1chFaHnTVHdWK9tN7Ga
-	 rAT2quGZGMSi82/hBM4k5f4z9tbgNrkAOjQCbJKeCEekjC/eXVU61kgP3ZihPR4NVSfAV
-	 Je5SiMwWWJEtcnmK/MD06VlmcqqfO912uCSU4B/8QfjjcN1PITCoAR7mBRfOB9/j3sOiJ
-	 eDUl5do2rnQ7i3pT3qdCt03t9crIB6zFAG85MHq7xV4Ez4ONpGovYedGY0UVmCIH2OD/g
-	 qWWHrs5cjytr36gys0evJ/S3JIM+J0U3ElYs6vEuyoIn6UwqgIx5bbt/gyqqjlysT0A==
+	t=1797247104;
+	b=mG2cu/NrVobOrxNzeo4/xHTyM4necMsSJS/1lL8BgVNhkxrmsWeAJhAsOROe8bjUMNKJ
+	 BPTN8vrnioCJifyzQPtqyMF1VGwk5fgfzSmpzABTe3uVlZQtakR+cTMOrq1CUhS3Cg7Kg
+	 mR+onKjcUVUYs7euNsUpqO0jKMaNBDXiD7Ct3KMr2kaT908CaSnQZKuwvhxPJZjnofx8H
+	 mKvpLuSoBzFeAas2OasPW84DwBHvUd/5Jb3PQBd+7da+uSAGfCO+rrT+NSXCZj8THh5Zl
+	 1NHGRVw2UkmHng0c9HaCOfM7Cb+BFQYY6vSE34J1SkoAOLjGKQEkKrvVbH4ZouNcxOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247104;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=CUu8gnwTX23kwTj/WLsUcVfcIxcjbedHJoSg1hDdgto=;
-	b=L/07oUbexbbhlY8HS0hgWpqiHbR7y44meTBbLaAbx9F57InrYpsFdAs95ijXHGrTrNZt
-	 mQrkffQ49sD7zg3TYqaiASuapvWCpyyQmgQJMI5zF/A3RmvyUYuWHuMhAQgiOwLup7P/v
-	 nX0sKG+YTa0kYiYycnOK+cwZMaE+0IPT33ig8mrB86NN0wXj2yGdbicRYyrXK2vn9lu/m
-	 XenjP8DprVk9XdEGt2zLszid4CllTblqZr/hNW7E9n514vlXye2Lt/Gcncim9PE8mGf+W
-	 IqDA7hWt45DkGblywEopaJwWZBAFGLyUMzQZxAgyz5rzU28rb9CcAZLu/gX4h3v6btQ==
+	bh=+vwEi4TcNwyR0sngBu8G/S3+NHgujV2YWgKTLNfjq6Y=;
+	b=rb69zNLleEj3PiVOa/OH0OdwRnmcCOMTGaioChjPUExcvhYbPGPGkCkTMgO5ynUYq5B7
+	 N38o0gdSMv5uph1B5vtOjQBdr7EaHFql5fFbu6KhVpeeKk4JprYVUvsU5pKmqaJxZafOl
+	 0DSQhqsQlxu69n3pJ9ZUdjbjGVqblgZOaTYCCD1NbXyA8fvfApnIuzZhR4pCfcn3Se+0h
+	 609wz+nOlAQHGD61nRvfcdg7cZoGm1wG1so4mCLykak9r0/U6rfrATbxQcyNKO/FYE/tP
+	 Iw7uzb96VrsQykYzRNbnNE6xjBOVXmx0n4yM7H+fgRfpyT4osBX50I9KWpfd4FTEjeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=rjXnm1lX;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=alP2nIuH;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 234D1606A6B3;
-	Mon, 14 Dec 2026 11:18:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 234D1606A6B3
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1D0E2606A698;
+	Mon, 14 Dec 2026 11:18:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D0E2606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=rjXnm1lX
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=alP2nIuH
 Received: from linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net (linux.microsoft.com [13.77.154.182])
-	by linux.microsoft.com (Postfix) with ESMTPSA id CCF8520B716D;
-	Mon, 14 Dec 2026 03:18:18 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com CCF8520B716D
+	by linux.microsoft.com (Postfix) with ESMTPSA id 3127720B7168;
+	Mon, 14 Dec 2026 03:18:17 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 3127720B7168
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797247098;
-	bh=CUu8gnwTX23kwTj/WLsUcVfcIxcjbedHJoSg1hDdgto=;
-	h=From:To:Subject:Date:In-Reply-To:References:From;
-	b=rjXnm1lXVSp4O6jE4yznDQ+Bw56WwUZJtQE6JjhfxY3ybL4KpVLQ3BwVrAgZRfG/D
-	 m3kpdcBHq2ASrUr4LdhlEO3ggMgL5On07jtasPqe3JLPRqvjZQQ1yJ+OIrw46rQ0Np
-	 AmS8ynKfryaVLilEQcpK5yy4K0mBDtmxGDLFTEBQ=
+	s=default; t=1797247097;
+	bh=+vwEi4TcNwyR0sngBu8G/S3+NHgujV2YWgKTLNfjq6Y=;
+	h=From:To:Subject:Date:From;
+	b=alP2nIuHJcZqt4HERy8NdniMv9Sw/6efmUg46jvPGlx6m9ZBCO1FcYuM4BMQ5VGiK
+	 rG/criMAv8ZKZVm+VrskmhFkBaCgHUBLEPsU/evWVs4i43Z0w56XpqNL64Ot2Czbm8
+	 eQTTeIjD/8yK8/Wrr0ZTe8S3VMfA9kGa2+V3Q0GY=
 From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
 To: ptsm@linux.microsoft.com,
 	corbet@lwn.net,
@@ -74,12 +74,10 @@ To: ptsm@linux.microsoft.com,
 	ssengar@linux.microsoft.com,
 	asdesai@microsoft.com,
 	tgopinath@linux.microsoft.com
-Subject: [RFC PATCH 2/3] arm64: add NMI backtrace stall-check dispatcher
-Date: Mon, 14 Dec 2026 03:18:16 -0800
-Message-ID: <20261214111817.1971632-3-ptsm@linux.microsoft.com>
+Subject: [RFC PATCH 0/3] arm64: Report EL3 residency after a backtrace timeout
+Date: Mon, 14 Dec 2026 03:18:14 -0800
+Message-ID: <20261214111817.1971632-1-ptsm@linux.microsoft.com>
 X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261214111817.1971632-1-ptsm@linux.microsoft.com>
-References: <20261214111817.1971632-1-ptsm@linux.microsoft.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,72 +87,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Define nmi_backtrace_stall_snap() and nmi_backtrace_stall_check() on
-arm64 when NMI_BACKTRACE_STALL_CHECK is enabled, and provide
-arm64_register_nmi_stall_check() so platform or firmware drivers can
-register a stall-check callback without symbol collisions.
+A CPU that remains in EL3 cannot answer a kernel backtrace request.
+When the request times out, the requesting CPU knows which CPU did not
+respond, but not whether it was executing firmware.
 
-Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
----
- arch/arm64/include/asm/irq.h |  4 ++++
- arch/arm64/kernel/smp.c      | 27 +++++++++++++++++++++++++++
- 2 files changed, 31 insertions(+)
+This series makes the existing backtrace stall-check hooks available on
+arm64 without changing x86 behavior. On systems with the optional
+Trusted Firmware-A (TF-A) EL3 statistics service [1], the requesting
+CPU can query a nonresponding CPU without interrupting it. If the
+target is still in EL3, the report includes the duration of its current
+visit and the saved lower-EL PC and PSTATE. This is a snapshot at query
+time, not a determination of what caused the timeout. If the service is
+absent, backtrace behavior is unchanged.
 
-diff --git a/arch/arm64/include/asm/irq.h b/arch/arm64/include/asm/irq.h
-index e93548914c36..4b55ccbd7b17 100644
---- a/arch/arm64/include/asm/irq.h
-+++ b/arch/arm64/include/asm/irq.h
-@@ -11,6 +11,10 @@
- void arch_trigger_cpumask_backtrace(const cpumask_t *mask, int exclude_cpu);
- #define arch_trigger_cpumask_backtrace arch_trigger_cpumask_backtrace
- 
-+#ifdef CONFIG_NMI_BACKTRACE_STALL_CHECK
-+int arm64_register_nmi_stall_check(void (*check)(const struct cpumask *btp));
-+#endif
-+
- struct pt_regs;
- 
- int set_handle_irq(void (*handle_irq)(struct pt_regs *));
-diff --git a/arch/arm64/kernel/smp.c b/arch/arm64/kernel/smp.c
-index 014b163ce658..11d7d293ba02 100644
---- a/arch/arm64/kernel/smp.c
-+++ b/arch/arm64/kernel/smp.c
-@@ -972,6 +972,33 @@ void arch_trigger_cpumask_backtrace(const cpumask_t *mask, int exclude_cpu)
- 	nmi_trigger_cpumask_backtrace(mask, exclude_cpu, arm64_backtrace_ipi);
- }
- 
-+#ifdef CONFIG_NMI_BACKTRACE_STALL_CHECK
-+static void (*arm64_nmi_stall_check)(const struct cpumask *btp);
-+
-+int arm64_register_nmi_stall_check(void (*check)(const struct cpumask *btp))
-+{
-+	if (!check)
-+		return -EINVAL;
-+
-+	if (cmpxchg(&arm64_nmi_stall_check, NULL, check))
-+		return -EBUSY;
-+
-+	return 0;
-+}
-+
-+void nmi_backtrace_stall_snap(const struct cpumask *btp)
-+{
-+}
-+
-+void nmi_backtrace_stall_check(const struct cpumask *btp)
-+{
-+	void (*check)(const struct cpumask *btp) = READ_ONCE(arm64_nmi_stall_check);
-+
-+	if (check)
-+		check(btp);
-+}
-+#endif
-+
- #ifdef CONFIG_KGDB
- void kgdb_roundup_cpus(void)
- {
+Tested on arm64 QEMU by holding one CPU in a TF-A FIQ handler. The buddy
+watchdog on the other CPU detected the hard lockup. After the backtrace
+timed out, it reported that the target was still in EL3, about 16
+seconds into its current visit.
+
+Log:
+NOTICE:  QEMU TEST: CPU1 in EL3 FIQ, SGI 8; holding for 30 s
+[   11.240693] watchdog: CPU0: Watchdog detected hard LOCKUP on cpu 1
+[   11.241003] Sending NMI from CPU 0 to CPUs 1:
+[   21.255123] After 10 seconds, these CPUS still haven't responded to
+the NMI: 1
+[   21.255745] el3-stall: CPU1: still in EL3 firmware at query time,
+visit #13: 15902 ms so far (ELR_EL3 0xffff8000801cf3f0, SPSR_EL3
+0x400000c5)
+[   21.255809] el3-stall: CPU1: 12 completed EL3 visits: <1 ms total
+[   21.256174] Kernel panic - not syncing: Hard LOCKUP
+(note: log starting with "NOTICE:" are from TF-A)
+
+[1] Proposed TF-A ABI and documentation:
+    https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/57400
+    https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/57401
+
+Prasanna Kumar T S M (3):
+  nmi: decouple backtrace stall-check hooks from NMI_CHECK_CPU
+  arm64: add NMI backtrace stall-check dispatcher
+  firmware: report EL3 residency after an arm64 backtrace timeout
+
+ .../admin-guide/lockup-watchdogs.rst          |  29 +++
+ MAINTAINERS                                   |   6 +
+ arch/arm64/include/asm/irq.h                  |   4 +
+ arch/arm64/kernel/smp.c                       |  27 +++
+ drivers/firmware/Kconfig                      |  12 ++
+ drivers/firmware/Makefile                     |   1 +
+ drivers/firmware/el3_stall_check.c            | 180 ++++++++++++++++++
+ include/linux/nmi.h                           |   2 +-
+ lib/Kconfig.debug                             |   4 +
+ 9 files changed, 264 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/firmware/el3_stall_check.c
+
 -- 
 2.49.0
 
