@@ -1,91 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797214661;
-	b=uryuZ6Q5fx0a6TcI7ae06CG0aPrfqG+QkX/Cwpejb2D3wHsHw/ru51AOGju3L7lNM/MQ
-	 B2zIBLauSiRyvLoyr73APLtSex/jy3K1GqKMwv+5HPScY8rxfDk/EuPImzph3enEJ7P4A
-	 kMBIgRWBfe3OniPvYcUZp5M6Mfhv2a9wwFZk+ck5Mk4VxpiAQUEHIOpVf5eGFeQThBW04
-	 xr+BkZPbgLk0uQAtQuF4EDuK73eSOq4wQ3zMDmzhi604RSV9JakvDNLH0Ozbq1T3eKBQ+
-	 /rUxAkwpJmFYj6axQk1RZOEwfk5nkO/6Uqv5/1y1qvetImX6xw5VHlji09J8cMBPipw==
+	t=1797214662;
+	b=Bh9+oBe9eifhNiGyS9JbkpYxOrszw8WpGQdhoiwhI7cPxMxqdxNKx0LEbUoJy0czdHaV
+	 lFLe22Z134sjCXUa0IF9eYMo9plsp4XiT7ztHvgHu4ZGTk//W6tx6WDLTaeKb2Sh9pzis
+	 W1MIdpMYGU563hif5u30ekAV+7YSxAmnZhFV9F+/0lRcTs8fwKxV/IRJo7inmzgjnT/+M
+	 cVB9EZA1BfmNmqQ1wltqGTCYBPDpJ05l/sJMD/u0y4FCNxYPdyX6MuoIWfd1VQtAVTyEQ
+	 pAtej3nrgFpaJEhOiKprNaTbS7xp0oEGW4Ht3C0wCNcv0RHDo60mzjboo1DO2AppWfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797214661;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=TtUkuWeF7SKW2aXTftl3fo5bJ6DzRPLRJtMyrbnbizI=;
-	b=yVnBFB7qicGGR0tqq52Sx5ETXl3G0OssqVMXxuwspsvnfCk+twTk4W8xOvESa2LdZQ8t
-	 6MXfcxxh44TjKiDinIu/0ClOcETDuz8uryjtqB/6ik02dLs3KZ8n54p093iM6MK61lo2z
-	 h1T4LpEsjigmrjJKXjUopuatFnedKD9xrtZwFDrKCQ7aWuPKM5CYXZRA39Yp6HW+p0b1q
-	 8iHu/A73psRGVAF845FtfgyhJRzXEr/eWoMDd9IX3GUAb7VhzP1tq2QNSEkn7PGLRlk6A
-	 pHBaUbI9bTSngXPPwUkRTF43KQsqwkvgPpksPLNOucornlE9zBrdsT4R6DY3xWmzC2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797214662;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=d6enDQXdMXvZWH+NQjgymebIGaj6GgQhZ/VRo7YBa3g=;
+	b=5MKWvReeyqMKsbLAoKXtZaqCAUaGe6EpMOtrIX8iaWjhFp8Nosksz4MBFsxC5jY9iTLg
+	 43elezAJOqCxk/0gBq5IyF2cwyV+eQ+dSaT678JNyz0xB9JHf5AkemuIShpSXzxo4y14L
+	 iJEvMC2tr7k7vBHrJi0rS2SF+i0pDsCwDh5khe67uGiz7tTSCVMpKBTT9gbVxd7j0B3Kb
+	 /zv1qTAZywzlD6KOSl51N1dpAiVweLEgW84/zYbv0sLmXksGdKecGc5Yct2e2c0oqsv6X
+	 dNl4SDuR+cuJE/qQ1lva/rqDmiLv2dQwc2gKkbIyS7Ycr+1xOlF2bnI3qFip7uCUZHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zQmp75wc;
-	arc=none smtp.remote-ip=209.85.160.50
-Received: from mail-oa1-f50.google.com (mail-oa1-f50.google.com [209.85.160.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eLxt8Jbi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16897606A6AF
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:17:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16897606A6AF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3EB9160A3810;
+	Mon, 14 Dec 2026 02:17:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zQmp75wc
-Received: by mail-oa1-f50.google.com with SMTP id 586e51a60fabf-4ada9579947so1716190fac.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 18:17:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797214660; x=1797819460; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TtUkuWeF7SKW2aXTftl3fo5bJ6DzRPLRJtMyrbnbizI=;
-        b=zQmp75wcrz7p4rDDFc4xBERBxlUWqjOc//lnd86RVdhsYmbpMlqNQjsDthiTeMe1VC
-         xdW6AtD71QIffCrADMcP+K9gPU+j7VGGuz+/fDGj1i+ThNWPY4XN+ejxxkMUqtJEPG7I
-         d1tE8Zx5OKF8CCQFZPbaj5hydgE7ma3zLmoRIoJSsS/uoY12xsdpSFZ4CR8wEylSBzVT
-         KTNPuSQ4a7cti0HCnfCk9UAQmdO3xuSHXvOm+tQbYCJ0TRZL04wMEX/msEj6aij8tV93
-         4bTF5+cPYBfsqq9Ii5OHJbaMGcqvY/Ktwj5S2/PZ1CN5lM+YWZsAXkkJNHh7H4vNNX7I
-         lntg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797214660; x=1797819460;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TtUkuWeF7SKW2aXTftl3fo5bJ6DzRPLRJtMyrbnbizI=;
-        b=SllI3bC+9iUZtCT7tAqo8k1m29oI6PYw+1hneY86L965MeE670uznNBLapD9p/qYmy
-         IZN8P8MKZbc/GUqpNWmAIBUrieU9RW9lNWaJAP/iY4hIYKgnJVEKLfy9H30j6y3tnQi9
-         Ba4f4l38aXdo7KdBTDuC6goyjWsLH0Zg5UbCBCDmfqRHmlA7pgsE8TkYpXRSzUZfE0Lz
-         5374J41wLrPGe0mPRnUOXuXUVtDaG0N50FLvRmOcpQN0J3kb5ESJroXqCioCoPnYZx1U
-         nEapZRaeOdfVGHNdTT2wY1cUfWxu395L1k2jd28sGCf5gLuUKfDcnJSZcxuG+LfXchPQ
-         Xf7w==
-X-Forwarded-Encrypted: i=1; AL+hErEQhFGR4Ls7bTFiLkDtEO5dFQ6l8ZwjOHm/+wmM0B8cav0ExIEQfgB4chvnndfnPRAPBqUBI+nYVfmJTAI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFhmpanTtbeKkLcmK3gcboqPgD9OdJlag4TPKWoDUUw5uKgMHgA
-	8Dm3BWY/FHWD0WULIHpsAZOgZGtYGHBazOL3j/NCqr7YmpSEy30SpyWx
-X-Gm-Gg: AZFdTZeSYTU8Ti7lHohGqcYPd7CQ8xlXBqM0b6vn8vKLw7NFMPd/5RK1JprLbHcxO/A
-	AsHdUmr/Vc1wkX9uPdjQlgKJXD1HFyOfcR3HX+WNZYhMkdUVFoOKxc3+uUxuShCCG/4TVO188dC
-	Xs0r0D/IjflDhW3rpffbsyOuXZdd21lRmzEE1Lu1omsklo9AUcTQ7xDNfxKgiK6uFPoYi8K9lvs
-	g1BC2P+GTiaR1U12AwkpqY2aGdBoG7io/utsjYwS8R2lHXyKl7CK3iSucwAWli5TEL4W9Aa8NZp
-	clA6pn3+7xkQxUfMj1GBA2Nnx7zdipbofw9SXNv7jS8p4Ya/qB778pUA+q3B6QjjpXZ6Z5CoaBl
-	SqYrDvS2iTud7Sa2uW5dOQllPTtGPJsVW6yqvmDziU80So/+Gznzust7cIqeZkZDOc95//qULCA
-	WsVYKUJzvmdVd+9GcEX/6b6eE/v/PKqKO5VVkZfUHrn7u8jNV5MFwK/oTQOj9bAXiZD0ykIgY3J
-	i98chEcbkvHQr50hHAdM+YJCCHQXGNoxXegH5TaqeRyyeyALbETqImMLS1HDKgoIH1BT0tPFTfE
-	BmncoAJca4ps2vASnZNvTxw0IaX+5QaWRqYJ4l5/4pf4xNgua21WVMnvoG4IAHyA9ErXc4+x7A+
-	im3j+v348C/ODpizaOQKtGqZdVEiuXlu4aJutZQ+sLu+9qvfbaxyylyqctqsRraAo1tpY+sku5T
-	XfIaQiIolWx9b+eKCaXbD8LZDeZWRFuAuqNpqr5sHvlEjFYHSTIqKRkfx/mfM5hNmH1147yDyWQ
-	KA=
-X-Received: by 2002:a05:6870:2f14:b0:49e:45d7:f3c with SMTP id 586e51a60fabf-4fef44cd8f7mr4700537fac.28.1797214660040;
-        Sun, 13 Dec 2026 18:17:40 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff5acca8c2sm3954068fac.9.2026.12.13.18.17.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 18:17:39 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sun, 13 Dec 2026 19:17:09 -0700
-Subject: [PATCH v3 10/19] clk: mediatek: Restore the bypassed mux parent
- only for its clock change
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eLxt8Jbi
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 619651F01805;
+	Mon, 14 Dec 2026 02:17:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797214661;
+	bh=d6enDQXdMXvZWH+NQjgymebIGaj6GgQhZ/VRo7YBa3g=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=eLxt8JbiqjhA+opXTlud5ym3MwwUgm096GC7GIQPZQAzYmhz6nb6SjrfXeDiwzD9k
+	 nH2rTJTG+qddA8BWSh9YCriHurcUx17C+Hh/ILxmAg/6zaDC1x/sVn5C5e/tEld5nc
+	 G2IkQ7t4sb27LrQ2irzp60jkBZ7umhBBqn37GvLaRqF3wrR6B4v6uHu4imMdm7EbHU
+	 v65NbThU4/DmZgLzDjQLKQaoJxZUxrNoKZGp2NUbyFP+O+Roxm/XnhgyfcfSgABzjB
+	 Bc0vpqRw3ABjObCI71XFTUVao4wRPtSgQ3KppYmRNQxEIP8Jn++qeKo1eDPsKG/BXd
+	 UdnB+FrCzxDPg==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Alec Brown <alec.r.brown@oracle.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Jonathan McDowell <noodles@meta.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Ross Philipson <ross.philipson@gmail.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>
+Subject: [PATCH v2 18/32] KEYS: trusted: Recognize optional TPMKey fields
+Date: Mon, 14 Dec 2026 04:14:05 +0200
+Message-ID: <20261214021420.1799762-19-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261214021420.1799762-1-jarkko@kernel.org>
+References: <20261214021420.1799762-1-jarkko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,107 +81,146 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-submit-clk-parent-abort-v1-v3-10-c1028917ac0d@gmail.com>
-References: <20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com>
-In-Reply-To: <20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- Chen-Yu Tsai <wenst@chromium.org>, Miles Chen <miles.chen@mediatek.com>, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-If a peer vetoes a clock change before the mux notifier runs, the
-abort handler can select parent zero or a parent saved for an earlier
-change. A nested change can also overwrite the saved parent while the
-mux is on its temporary bypass clock.
+The TPMKey decoder only recognizes emptyAuth among the optional fields.
+An unsupported field can cause a TPMKey to be retried as a legacy blob.
 
-Reserve the saved parent for the change that selected bypass, after
-checking that the current parent can be restored. Ignore completions
-that do not own that reservation. Report a failed restore without
-stopping the remaining completion callbacks.
+Decode the optional fields, reject unsupported authorization and import
+forms, and check that the parent integer fits a TPM handle. Propagate
+TPMKey decoding errors instead of retrying the legacy format.
 
-Fixes: b66add7a74e8 ("clk: mediatek: mux: add clk notifier functions")
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>
-Cc: Chen-Yu Tsai <wenst@chromium.org>
-Cc: Miles Chen <miles.chen@mediatek.com>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-mediatek@lists.infradead.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- drivers/clk/mediatek/clk-mux.c | 23 +++++++++++++++++------
- drivers/clk/mediatek/clk-mux.h |  2 ++
- 2 files changed, 19 insertions(+), 6 deletions(-)
+ security/keys/trusted-keys/tpm2key.asn1   | 19 ++++++++
+ security/keys/trusted-keys/trusted_tpm2.c | 56 ++++++++++++++++++++++-
+ 2 files changed, 74 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/clk/mediatek/clk-mux.c b/drivers/clk/mediatek/clk-mux.c
-index 5f4b07e7c757..a1a49a835213 100644
---- a/drivers/clk/mediatek/clk-mux.c
-+++ b/drivers/clk/mediatek/clk-mux.c
-@@ -414,20 +414,31 @@ static int mtk_clk_mux_notifier_cb(struct notifier_block *nb,
- 	struct clk_notifier_data *data = _data;
- 	struct clk_hw *hw = __clk_get_hw(data->clk);
- 	struct mtk_mux_nb *mux_nb = to_mtk_mux_nb(nb);
--	int ret = 0;
-+	u8 index;
-+	int ret;
- 
- 	switch (event) {
- 	case PRE_RATE_CHANGE:
--		mux_nb->original_index = mux_nb->ops->get_parent(hw);
-+		index = mux_nb->ops->get_parent(hw);
-+		if (index >= clk_hw_get_num_parents(hw) ||
-+		    !clk_notifier_prepare(&mux_nb->guard, data))
-+			return NOTIFY_BAD;
-+		mux_nb->original_index = index;
- 		ret = mux_nb->ops->set_parent(hw, mux_nb->bypass_index);
--		break;
-+		return notifier_from_errno(ret);
- 	case POST_RATE_CHANGE:
- 	case ABORT_RATE_CHANGE:
-+		if (!clk_notifier_complete(&mux_nb->guard, data))
-+			return NOTIFY_DONE;
-+
- 		ret = mux_nb->ops->set_parent(hw, mux_nb->original_index);
--		break;
-+		if (ret)
-+			pr_err_ratelimited("%s: failed to restore clock parent: %d\n",
-+					   clk_hw_get_name(hw), ret);
-+		return NOTIFY_OK;
-+	default:
-+		return NOTIFY_DONE;
+diff --git a/security/keys/trusted-keys/tpm2key.asn1 b/security/keys/trusted-keys/tpm2key.asn1
+index f57f869ad600..d15dfcf593a5 100644
+--- a/security/keys/trusted-keys/tpm2key.asn1
++++ b/security/keys/trusted-keys/tpm2key.asn1
+@@ -5,7 +5,26 @@
+ TPMKey ::= SEQUENCE {
+ 	type		OBJECT IDENTIFIER ({tpm2_key_type}),
+ 	emptyAuth	[0] EXPLICIT BOOLEAN OPTIONAL,
++	policy		[1] EXPLICIT TPMPolicySequence OPTIONAL,
++	secret		[2] EXPLICIT OCTET STRING OPTIONAL ({tpm2_key_secret}),
++	authPolicy	[3] EXPLICIT TPMAuthPolicySequence OPTIONAL,
++	description	[4] EXPLICIT UTF8String OPTIONAL,
++	rsaParent	[5] EXPLICIT BOOLEAN OPTIONAL ({tpm2_key_rsa_parent}),
+ 	parent		INTEGER ({tpm2_key_parent}),
+ 	pubkey		OCTET STRING ({tpm2_key_pub}),
+ 	privkey		OCTET STRING ({tpm2_key_priv})
  	}
--
--	return notifier_from_errno(ret);
++
++TPMPolicySequence ::= SEQUENCE OF TPMPolicy ({tpm2_key_policy})
++
++TPMPolicy ::= SEQUENCE {
++	commandCode	[0] EXPLICIT INTEGER,
++	commandPolicy	[1] EXPLICIT OCTET STRING
++	}
++
++TPMAuthPolicySequence ::= SEQUENCE OF TPMAuthPolicy ({tpm2_key_auth_policy})
++
++TPMAuthPolicy ::= SEQUENCE {
++	name		[0] EXPLICIT UTF8String OPTIONAL,
++	policy		[1] EXPLICIT TPMPolicySequence
++	}
+diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
+index 0726d1e043f3..cca18505cfca 100644
+--- a/security/keys/trusted-keys/trusted_tpm2.c
++++ b/security/keys/trusted-keys/trusted_tpm2.c
+@@ -101,6 +101,7 @@ struct tpm2_key_context {
+ 	u32 pub_len;
+ 	const u8 *priv;
+ 	u32 priv_len;
++	bool has_policy;
+ };
+ 
+ static int tpm2_key_decode(struct trusted_key_payload *payload,
+@@ -119,6 +120,9 @@ static int tpm2_key_decode(struct trusted_key_payload *payload,
+ 	if (ret < 0)
+ 		return ret;
+ 
++	if (ctx.has_policy)
++		return -EOPNOTSUPP;
++
+ 	if (ctx.priv_len + ctx.pub_len > MAX_BLOB_SIZE)
+ 		return -EINVAL;
+ 
+@@ -138,13 +142,58 @@ static int tpm2_key_decode(struct trusted_key_payload *payload,
+ 	return 0;
  }
  
- int devm_mtk_clk_mux_notifier_register(struct device *dev, struct clk *clk,
-diff --git a/drivers/clk/mediatek/clk-mux.h b/drivers/clk/mediatek/clk-mux.h
-index 1a9baf306b4a..e50f0c2e7c8d 100644
---- a/drivers/clk/mediatek/clk-mux.h
-+++ b/drivers/clk/mediatek/clk-mux.h
-@@ -7,6 +7,7 @@
- #ifndef __DRV_CLK_MTK_MUX_H
- #define __DRV_CLK_MTK_MUX_H
++int tpm2_key_policy(void *context, size_t hdrlen,
++		    unsigned char tag,
++		    const void *value, size_t vlen)
++{
++	struct tpm2_key_context *ctx = context;
++
++	ctx->has_policy = true;
++	return 0;
++}
++
++int tpm2_key_secret(void *context, size_t hdrlen,
++		    unsigned char tag,
++		    const void *value, size_t vlen)
++{
++	return -EOPNOTSUPP;
++}
++
++int tpm2_key_auth_policy(void *context, size_t hdrlen,
++			 unsigned char tag,
++			 const void *value, size_t vlen)
++{
++	return -EOPNOTSUPP;
++}
++
++int tpm2_key_rsa_parent(void *context, size_t hdrlen,
++			unsigned char tag,
++			const void *value, size_t vlen)
++{
++	const u8 *v = value;
++
++	if (vlen != 1)
++		return -EBADMSG;
++	if (*v)
++		return -EOPNOTSUPP;
++
++	return 0;
++}
++
+ int tpm2_key_parent(void *context, size_t hdrlen,
+ 		  unsigned char tag,
+ 		  const void *value, size_t vlen)
+ {
+ 	struct tpm2_key_context *ctx = context;
+ 	const u8 *v = value;
+-	int i;
++	size_t i;
++
++	if (vlen > 1 && v[0] == 0) {
++		v++;
++		vlen--;
++	}
++	if (!vlen || vlen > sizeof(u32))
++		return -EBADMSG;
  
-+#include <linux/clk.h>
- #include <linux/notifier.h>
- #include <linux/spinlock.h>
- #include <linux/types.h>
-@@ -221,6 +222,7 @@ void mtk_clk_unregister_muxes(const struct mtk_mux *muxes, int num,
+ 	ctx->parent = 0;
+ 	for (i = 0; i < vlen; i++) {
+@@ -379,6 +428,11 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
  
- struct mtk_mux_nb {
- 	struct notifier_block	nb;
-+	struct clk_notifier_guard guard;
- 	const struct clk_ops	*ops;
- 
- 	u8	bypass_index;	/* Which parent to temporarily use */
-
+ 	rc = tpm2_key_decode(payload, options, &blob, &blob_len);
+ 	if (rc) {
++		if (rc != -EBADMSG ||
++		    (payload->blob_len &&
++		     payload->blob[0] == (ASN1_CONS_BIT | ASN1_SEQ)))
++			return rc;
++
+ 		/* old form */
+ 		blob = payload->blob;
+ 		blob_len = payload->blob_len;
 -- 
-2.53.0
+2.47.3
 
