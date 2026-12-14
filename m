@@ -1,71 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797242406;
-	b=IWcc+m54qWKFye0odni0gxhROg5CwD11pvxceiKVN6KjXKEX5HIV/hAkQwlbNLkgU5XA
-	 QLjhnJt+QKO58RfvY1qCoBGEuNS2JeRj0xfIAOU9GOuJedHJ387Y6XRs2cHNDaU6g1F7T
-	 Nn5lS79Ow6KZdHFTOinqiS8+ObiNDtnD+BqluaZhzePlKcKqT0OXqoZGmoojvE02EiCrP
-	 zEMp3nV+fk42hDTtFQ5wwOTIgnS3/Uy3IFNum1rII2HI1hcefDhu769PT2UQ8ivmfyLyu
-	 Xv41OjsFwcO8f4OKz6FSSu7jUyKUOauJUIYHCuYJfWVxqSl0HjpTQ4waJyqtz78MYPg==
+	b=5eWBQp/E3n5Gncz7q4inMQHikAkHJhL7P2h4CyK9kjBhZqy1U9rrMc0LsbPyKB1eO4kP
+	 m/7DNYZA1gdJ5gUuk04ROjOMdJt6KBtbP0hp+lstPr/ltKP5wohYew/Ucb/rN93F/85U1
+	 f4I7sVu20YWNEGLdqhY3kip6wy3RIa1Cn8rqL7hQjkTfo4tahHhqgi6LcJm4dqwRJ2J6R
+	 NIyqiyGBGx/PiK2EVbkFgakxfEd76WNbQPUhGBsEFy+w61IEr7OWMxhfUErxWr59A6HJV
+	 yT8yWqN2jcjndY5wDXxowP67LIH6tedCLNka/vYWS6Iaqu0tiKsE0aVbXETQEWKLIjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797242406;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=NQSFsaAEV74eG8Ftm5398ehdinQYr2s5DQqANvWUDC0=;
-	b=oqjgN9YvjwTkVRxkAdH7CMkPPqS2uihRJGDI4w4hr1UwtuoRGX7pjwo0tUzF/+JknFtG
-	 LIgRjpxQ8jT1jO0XplrdK7U97dNaK1uxm5LZjKdUnVFIb+6VQ7n736Ub2iu99Oz/ARZOH
-	 GDmYPb0OpPABcIQbONvInyV84236qiUJeC4vBlF37h3Sm8L4BHGceD/QLy5abVAUAL5Ml
-	 +eFILwBleNhOTXrSCTOdmQ7muZuK7OgnV/pXl1/HxjQW9ywOEmcxJghJSoT8opX1Ggu/F
-	 pkfk1YBE2hTc0hHjF4JAcaIYVKSM0xwklpOGGuV1L60EP6TKYt8ywBO+aI7sSsJJI6Q==
+	bh=j20KbQTGhAY6BSAJ1gCbtPD40WcWO1nOzpGm9+p4U40=;
+	b=39FqNn+BSOh48f5KbBHvoqEr0wNC3dFOLJIZX3nPFStfutiXbY18q0fCfDSmfdFINWin
+	 ISsXYfmA0QFNBgPpxMBNmQ/89kExjVU/Eb/NwvsZ8hPpZ9Z+sqS9xoUI9JCynJwBkhFQu
+	 4qjYZOPhBWYHRuRFJ8cYTh702dYlx0JL22cqd5osIOJjt1c3lv3JzJXe62R45RSN/0R71
+	 zyXRxJj9jGgRQJLxvxZfh2pxaDPSAxwLdjL/ZarAcDR4n6kEc5YluANN4lk9F4Kr3ugJf
+	 if7U5KeMasa0E/U6yDs74REJDswuH3fu4crXssPTwVnfTIE7zbpul9q3fr+DkS0NRWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tg83ZlEK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=v-m.hu;
+	spf=pass smtp.mailfrom=v-m.hu;
+	dkim=pass header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=gwDCWtLW;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 169E3606A329;
-	Mon, 14 Dec 2026 10:00:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A9AB606A338
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:00:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A9AB606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=v-m.hu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=v-m.hu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tg83ZlEK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3FDA1F00936;
-	Mon, 14 Dec 2026 10:00:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797242405;
-	bh=NQSFsaAEV74eG8Ftm5398ehdinQYr2s5DQqANvWUDC0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Tg83ZlEKkN+gnkW4nFV0y4olLkRhkAKY4LazgC94pzEadXSn3Jq199xIUiVxnTmli
-	 xvwX03zobn+gSa1Pm5sAGhxzrF4NJFRkc3d/dI9hIhRUi+9o1z/R9DQu/GcjqyC9F+
-	 dETv3KaTfcn8dhjbXWFek1orQAFSYuF++z4unWfpMsle87iMX88vsOmMzuNs2F5I5z
-	 YIuLtF6HEOAhH6Bfn+G5yuVVSHc74kXFpYqvRZEqYCz9O4JL1ZyB2uCb67TeV97iFT
-	 gA+jizQOo2AiV/wxa8UKGrK2r4LM5vM6L3JvXWAL213YH167VwZqdSiuN7CPiQJ3nW
-	 corZKBrANKgUA==
-From: "Barry Song (Xiaomi)" <baohua@kernel.org>
-To: ryncsn@gmail.com
-Cc: akpm@linux-foundation.org,
-	axelrasmussen@google.com,
-	baohua@kernel.org,
-	baolin.wang@linux.alibaba.com,
-	baoquan.he@linux.dev,
-	david@kernel.org,
-	hannes@cmpxchg.org,
-	kaleshsingh@google.com,
+	dkim=pass (2048-bit key) header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=gwDCWtLW
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so1780662f8f.3
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:00:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=v-m.hu; s=google; t=1797242405; x=1797847205; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=j20KbQTGhAY6BSAJ1gCbtPD40WcWO1nOzpGm9+p4U40=;
+        b=gwDCWtLWL9U0gJLzRHIH8fepSd344f/8kXJZinNlT5XBu61lQDQE1OiMJAQQl9/6sA
+         4KLSvhAMyObVZ7Xt868ZDo6hs2Yve1haTSfcM7e8jP7IXwb44A57TeI9+pcZQAMIXhjW
+         EobmgByGTWFcGT1iId3aFStz/8MYGVXe5y8RlsvFwH54wJvtwz3VUl1wlPDl9msznZxx
+         W0ItNP0I78oZlefuuJlXw5C5J4+PTzCslzLXzIkndt3keJgIvgdGhwZ1zAR7x28QL2y6
+         kDiBumIeShm3vYg5lPu80IvpzytLin9Pcp6e5Ni07IOdWRLqZHD3jnEeB8WLaBCFeted
+         2agQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797242405; x=1797847205;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=j20KbQTGhAY6BSAJ1gCbtPD40WcWO1nOzpGm9+p4U40=;
+        b=Fcm858g/1oNyQ29Ux2ozK+E85o+LwDYUn9AOiBwg5B7Qgyl4kZ1SpP4ZY5ukcPciQ5
+         BD3nMCH9pPeo4GhOh4PL4A9Upwm6WhgiAT8H3zoclpUvbrBCKWoIEefB9/Dj8RuMDjq2
+         Cn/hMZBBdLsIduHlaoOPbwTHEOmX6+88wJqUz0ehDGIvKh0x/TBeLpcsnGriQSXqFskP
+         //kgMfXh7athYcsc9c5qbgcybB6Lf9sRKkSuIZARvpYS1dDTvAeuxpDKRIvyIYasFVpl
+         +ioeawsXg22QJslQVZ4IGC8+4LU9kWnpC+4WMDiuiX5xYPy4J8zvtyYXsNuz9FosV+qK
+         r/4w==
+X-Forwarded-Encrypted: i=1; AL+hErFDzWYIELq4HuBxxRLYZWauyDf0kekUyMVo0XeqDI0r1Zt2dGl9KCYm+sop/cMkohIhDq3DAGnG1muME74=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Dt1IivxgSZhCgQSoC6+deqB/BCFpxZ72ge4a7HFWo+gKdZnpi
+	RUFBCjo2N0rrsBBPyLs+eGraWfMwgEGpvmRtzOKTivh5p9l3a0kIm0IFazsh9ClZSqc=
+X-Gm-Gg: AZFdTZexsQPtyBxXz4HVq3K1WKuX+PjIiXyq3RaZrDkgFF3qazujuy7Dg0Ocb95AmPQ
+	FvPehQBwKpa1DiZLcwHz1EiIhvPqUNq5qWLjvdz9QYhye6aAGF6SmkNO/81KmBh+kR46sI/DjJf
+	EPBKcNPuI3A0Y2GDHHwZUQ8NLFATVIhxAcGphKkkC6SD+dHRJLbexXOMSrID/aAAIJ5Wzu0o5MR
+	mx/obuCLb0nDydHhyocXAu9Qrrqe1B5hlx+HkQBZ1SZxxg/mp9NOm0FNKSR1qZG5A5f2DAuIMMS
+	kWnESpGETvipi5LWE6GA8Becom+cuUFqCnzgb+8Lt/yKqvjb1U+7bdbng+qpD6E6dTO63JnTpBU
+	asU+DD/OO5E1QzMeXi2PpfQpU5MVaWrPy7s/LP1z8OYSlsmeNGXEPe4egkP0+hEruF1EI1jJcHd
+	2e/OkkoJ28MqTcniFC9w8ZvJHP1QSloGObN+E04pZk7gFCD41l2a2kupr2yWy3rI4wl/IZ1i2pU
+	2Ng3nouDlbPLDpGBGeoub1Iff3egnFQtQQ+g4kiTLdOGk9PxDE/uRvDBKH2FglBsKQetluVZizM
+	CPO7DU0YD11AvffFwBxMm6PfAiz0LZnUCQ9i9PPsSKCL7Xumeqv9YhIquVRD7sfafVqcYY7GcFi
+	D2xraHMYURFdy84J3EOwUtXW3uDY=
+X-Received: by 2002:a05:600c:3508:b0:4bc:7c4:2348 with SMTP id 5b1f17b1804b1-4bc34d23d5cmr115581035e9.15.1797242404361;
+        Mon, 14 Dec 2026 02:00:04 -0800 (PST)
+Received: from localhost.localdomain (adslc3e4e722.fixip.t-online.hu. [195.228.231.34])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd815efcf1sm81671615e9.4.2026.12.14.02.00.03
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 14 Dec 2026 02:00:04 -0800 (PST)
+From: =?UTF-8?q?Imre=20V=C3=A1radi?= <varadi@v-m.hu>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-serial@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	mason@kernel.org,
-	mhocko@kernel.org,
-	qi.zheng@linux.dev,
-	shakeel.butt@linux.dev,
-	stable@vger.kernel.org,
-	weixugc@google.com,
-	yuanchu@google.com,
-	yuzhao@google.com
-Subject: Re: [PATCH] mm/mglru: reset the Bloom filter under mm_list->lock to avoid a memory leak
-Date: Mon, 14 Dec 2026 17:59:56 +0800
-Message-Id: <20261214095956.75498-1-baohua@kernel.org>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
-In-Reply-To: <CAMgjq7DztGp0Byvm_Ri8U5OkE6VaRxyx_V3A1agjQt30NzBj-A@mail.gmail.com>
-References: <CAMgjq7DztGp0Byvm_Ri8U5OkE6VaRxyx_V3A1agjQt30NzBj-A@mail.gmail.com>
+	Yixun Lan <dlan@kernel.org>,
+	spacemit@lists.linux.dev
+Subject: [RFC PATCH] serial: 8250: enable auto flow control for XScale UARTs
+Date: Mon, 14 Dec 2026 10:59:59 +0100
+Message-ID: <20261214095959.40902-1-varadi@v-m.hu>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,119 +102,74 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 4:34 PM Kairui Song <ryncsn@gmail.com> wrote:
->
-[...]
-> Hmm, the problem is, we will be allocating under mm_list->lock.
->
-> We will have:
-> mm_list->lock -> bitmap_zalloc() -> kmalloc_array() ->
-> __alloc_pages_slowpath() -> read_mems_allowed_begin() ->
-> __read_seqcount_begin() -> seqprop_sequence()
->
-> Here mems_allowed_seq is inited as:
-> seqcount_spinlock_init(&p->mems_allowed_seq, &p->alloc_lock)
->
-> And we have: SEQCOUNT_LOCKNAME(spinlock,     spinlock_t,      __SEQ_RT, spin).
->
-> So it may grab alloc_lock, on RT I think.
->
-> However, we have alloc_lock -> mm_list->lock in:
-> mem_cgroup_lru_gen_attach() -> task_lock(task) -> lru_gen_migrate_mm()
-> -> lru_gen_del_mm() -> spin_lock(&mm_list->lock)
->
-> Or in kernel_clone().
->
-> So, a deadlock. Maybe keep reset_bloom_filter() outside the lock and
-> use cmpxchg() + bitmap_free() for the race instead?
+The XScale-type UART (PXA, MMP, SpacemiT K1, all registered as
+PORT_XSCALE) supports hardware RTS/CTS flow control through MCR[5]
+(UART_MCR_AFE). The legacy PXA serial driver sets UART_MCR_AFE whenever
+CRTSCTS is requested (serial_pxa_set_termios() in
+drivers/tty/serial/pxa.c), but uart_config[PORT_XSCALE] in the 8250 core
+lacks UART_CAP_AFE, so serial8250_set_afe() never sets it. With CRTSCTS
+the hardware then never deasserts RTS when the 32-byte RX FIFO fills
+up, the port relies on software throttling only, and interrupt latency
+longer than the time needed to fill the remaining FIFO space (16 bytes
+above the RX trigger level, ~1.4 ms at 115200 baud) results in RX
+overruns.
 
-I actually went back and forth for a while before sending the patch,
-wondering whether to stick with the original code (allocation under
-the lock) or use cmpxchg(). I eventually concluded that `mm && first`
-is rarely true, so the additional spinlock contention should be
-negligible in practice.
+On an Orange Pi RV2 (SpacemiT K1), UART2 is connected to a Broadcom
+BCM4345 Bluetooth controller (hci_uart, 115200 baud, CRTSCTS). There
+this showed up as an RX overrun (non-zero "oe" counter in
+/proc/tty/driver/) during controller setup, followed by
+"hci0: command 0x0c14 tx timeout" and a failed setup, which leaves
+hci0 unusable for that boot. In a series of 36 boots, 10 failed this way,
+each with an overrun. With UART_CAP_AFE added, MCR reads back with AFE
+set and 36 of 36 boots completed setup with zero overruns. The kernel
+configuration and the device tree blob were identical in both series;
+apart from this change the two kernels differed only in an out-of-tree
+watchdog driver (a panic notifier), which does not touch the UART.
 
-However, the PREEMPT_RT case does seem to be a valid concern.
+Setting the "auto-flow-control" DT property instead is not equivalent:
+8250_of then passes UART_CAP_AFE in up->capabilities, and
+serial8250_set_defaults() only falls back to uart_config[type].flags
+when the capabilities are zero, so the port would lose UART_CAP_FIFO,
+UART_CAP_UUE and UART_CAP_RTOIE. This follows from reading the code; it
+was not tested.
 
-So this?
+UART_CAP_AFE only takes effect through serial8250_set_afe(), that is
+when CRTSCTS is set, so ports without hardware flow control (e.g.
+consoles) are not affected.
 
-From 8a03c2d733abc95a8e9dec2f89506c31b9c260af Mon Sep 17 00:00:00 2001
-From: Chris Mason <mason@kernel.org>
-Date: Wed, 9 Dec 2026 12:35:13 +0100
-Subject: [PATCH v2] mm/mglru: Fix a potential memory leak in
- reset_bloom_filter()
+Testing: the series above ran on Linux 7.3.5 with Armbian's SpacemiT
+patches and an out-of-tree Bluetooth device tree node (mainline
+k1-orangepi-rv2.dts has no Bluetooth node). On this tree the change was
+only build-tested (riscv defconfig, W=1, no new warnings). Not tested
+on PXA, MMP or CE4100 hardware.
 
-reset_bloom_filter() leaks a Bloom filter if two page table walkers race
-to allocate it for the same lruvec.
+The problem was investigated, and this patch and changelog were
+prepared, with the help of an AI coding assistant (Claude, Anthropic):
+it analysed the boot logs and the 8250 code and ran the boot series on
+the submitter's board; the submitter reviewed the result.
 
-iterate_mm_list() picks the first walker of an iteration under
-mm_list->lock, but that walker calls reset_bloom_filter() after dropping
-the lock. lru_gen_del_mm() can move mm_state->head back to &mm_list->fifo
-in between, which makes the next walker the first one too:
-
-    walker 1                          walker 2
-    ========                          ========
-    iterate_mm_list()
-      spin_lock(&mm_list->lock)
-      first = true
-      spin_unlock(&mm_list->lock)
-      reset_bloom_filter()
-        filters[gen] == NULL
-                                      iterate_mm_list()
-                                        first = true
-                                        reset_bloom_filter()
-                                          filters[gen] == NULL
-                                          filters[gen] = bitmap_zalloc()
-        filters[gen] = bitmap_zalloc()
-
-Nothing points to walker 2's filter after that, so it is never freed.
-
-Fix the race by using cmpxchg() to install the newly allocated Bloom
-filter and bitmap_free() to free it if another walker has already
-installed one.
-
-Fixes: 7f63cf2d9b9b ("mm: Multi-gen LRU: remove wait_event_killable()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Suggested-by: Kairui Song <ryncsn@gmail.com>
-[baohua@kernel.org: Changed the title and implemented Kairui's suggested
- fix using cmpxchg() and bitmap_free()]
-Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+Signed-off-by: Imre Váradi <varadi@v-m.hu>
 ---
- The patch was originally proposed by Chris and passed on to
- Kairui and Barry by David.
+No Fixes: tag: I could not identify a single commit that introduced this;
+the XScale entry has never had UART_CAP_AFE.
 
- v1 -> v2:
- - Use cmpxchg() and bitmap_free() instead of moving
-   reset_bloom_filter() under mm_list->lock, as suggested by Kairui.
-   This avoids a potential lock ordering inversion on PREEMPT_RT.
+ drivers/tty/serial/8250/8250_port.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
- mm/vmscan.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 5f95176f7969..e4847142b566 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -3180,7 +3180,7 @@ static void reset_bloom_filter(struct lru_gen_mm_state *mm_state, unsigned long
- 	unsigned long *filter;
- 	int gen = filter_gen_from_seq(seq);
- 
--	filter = mm_state->filters[gen];
-+	filter = READ_ONCE(mm_state->filters[gen]);
- 	if (filter) {
- 		bitmap_clear(filter, 0, BIT(BLOOM_FILTER_SHIFT));
- 		return;
-@@ -3188,7 +3188,8 @@ static void reset_bloom_filter(struct lru_gen_mm_state *mm_state, unsigned long
- 
- 	filter = bitmap_zalloc(BIT(BLOOM_FILTER_SHIFT),
- 			       __GFP_HIGH | __GFP_NOMEMALLOC | __GFP_NOWARN);
--	WRITE_ONCE(mm_state->filters[gen], filter);
-+	if (filter && cmpxchg(&mm_state->filters[gen], NULL, filter))
-+		bitmap_free(filter);
- }
- 
- /******************************************************************************
+diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
+index 462441237..293832c6a 100644
+--- a/drivers/tty/serial/8250/8250_port.c
++++ b/drivers/tty/serial/8250/8250_port.c
+@@ -149,7 +149,8 @@ static const struct serial8250_config uart_config[] = {
+ 		.fifo_size	= 32,
+ 		.tx_loadsz	= 32,
+ 		.fcr		= UART_FCR_ENABLE_FIFO | UART_FCR_R_TRIG_10,
+-		.flags		= UART_CAP_FIFO | UART_CAP_UUE | UART_CAP_RTOIE,
++		.flags		= UART_CAP_FIFO | UART_CAP_UUE | UART_CAP_RTOIE |
++				  UART_CAP_AFE,
+ 	},
+ 	[PORT_OCTEON] = {
+ 		.name		= "OCTEON",
 -- 
-2.39.3 (Apple Git-146)
+2.47.3
+
