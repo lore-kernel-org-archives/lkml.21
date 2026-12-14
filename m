@@ -1,104 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.35
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797286771;
-	b=Rk+MDUZPe+cJo5XaMpSNFlByqdmEtZGKwyTq2+wA0Y2+2CZNVBWiy3rUVR3UT9MER3nu
-	 mua2SdG0cF3/UllcKmpHRz7r2f1u30dz/0UV/Y8YnPLmAchiR35G5gC/sVzD3n/f9MA2i
-	 xddezF3Zu/et+gzA4/gTzw9RoNzlDiu1QE8nAXJg4Hnrjf0YLklLnCFCi2v7eJBemjENZ
-	 lktqa3t+0MnDC5SSG0QSpvcVcGRb5D9jF0O3MCZdXUXo5RPBdsKf3Dq9/HMo6jsu9bJ52
-	 42hCaVQrlBoqfQoCOPcJ+3Bzj47z2rNsTy9YpmWBLp9kGXTNxxPSmCL82BR4fenGwug==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797286771;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=JsnCSHX36Q3PEchyIARaNiJhYleKtJouPFLxii71EKA=;
-	b=sTFIsVeOZhmQ2bbZJeJmu9ASPP7Ry2AA1W4RnP5sf3+yJfOu2YVnL7D6uBMlzm2Gg6S+
-	 xgdvtmI9KZin3pvEIrjI75Fd0iU4vjkc8ie1fNK2Ww5wgboX00UI+6inR4DxHB6+8r0eM
-	 Y2biv3Lj5ITjm/HMwLx5abu9x68tHFs7CY/Hq6T0y2uaCpR3mk9Q8A7OxWgVO2q7wVmPy
-	 MHIWulaSJFsCPHqjDis7If2H9rHCCI7Mig71/MFetuSHkW/7hZByQbF/9FnGSA09LcF9a
-	 365r7FZlZrS8JdQlE3ZVMKreYZSAKL8vom8mqO/ImlgNxLyglBbskaZh7joTTChAmGw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=uTMRXJgK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.35
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013035.outbound.protection.outlook.com [40.93.201.35])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797286773;
+	b=yI72TgGScAjdcra1aQnxkk4ZVwWZwXrPcmhtd4Vn38Z6mkzDLSolJWe+/uPNImDYQLSO
+	 E7V+HUVeAcBr26b5luwtvZZZMYIwzjma400CBj3qrh/it+SKTMqw9wYUpsISsjEk+4QMk
+	 nItS6Ffenv7Fe6nBYzvdjS1Yd99r41oVqFZbMpkEiZk+L+HnRmUSk6KyUjYHqCMAfmRcg
+	 HNRHIuQ30cHNsxobbfp5yxg4FnjyJ7U9sxU5W6/X3wun82k0kxypdf3PNnywCyHd5xCSI
+	 kSly7CWvuttW5kapsGkl1990hD2enrnpxqKESoK5e9FcG44A6y04A7cM/w7JJu/nyDQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797286773;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=+pHkOL437lvTICEVqB12aQJxoMGUVfINEUMhafQhMm0=;
+	b=yVRrVAjub6+FbQ4BPbWEdoaLbRoysuLjs9o+7EX+Nzz9z0zUqBm4mjITJPvVK3SlPEnE
+	 CTNsqBIb8zpyKg01hQLKKRBFF99aUY6Fh0QEmHIAJ2IBmzgLlgMlKMSngYaH3psKZUC2e
+	 nZDhGJh4jsp9H28bb3CrXhIMonQRz5mx532wB1rVWdR9Rn5SZf3Q4t+HWrY0QNdHzuvSj
+	 wm0Vpq2n3QpdvmjLL5CCohjfuGuJxylGC8fQHqFv3yoob4xVVcFSnk/myShDlY1rEIaa1
+	 sMFVZVwqMtzrDe5TeZNaVZoYJd8G+51WiwymY+e9TCcgcE/Ab8c0upfQvkO8aOX1y0A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=telaak.dev;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.160.182
+Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C420E606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 22:19:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C420E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=uTMRXJgK
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=q8zyu7onVA4iEB7gfbXgAnQm2w8u8J69vzAs+/cQzgMBTo5DPDV3naDTV1NX0n7ZWjGMcXO747yn9bzm85j2dDvsOUDA9g1F29RZ3FTdH/S0DIL53pF/SjzCM1ITkJcI25WWoCMT2CiE44oa+v0mN6fN+bv2LS8sgoz71nSsaJ9cSo9sAN0yoFGrWPopp6mgAjvHr0BjD8KdANBWaXdd1OZSqvkIt7q3wce4U8G3YeJ89z4+YVNMZdzCYsxOY/r1fUQw5w2G4LUVE4TLzn1hmTkukx7Zr6a4p3Ce0B7/zA4hvOSdJM7ensNK+PuKFKiIgGwRlILsyLo7TsY9nHv21w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=JsnCSHX36Q3PEchyIARaNiJhYleKtJouPFLxii71EKA=;
- b=tE56RgfFV+wPKKjNukxiCV3DApXwSaavgwRrSygPhwLAvLEZcHnMDa4vMnECsbal8/x5YYCrtcToKa5viP9xGbhFIxqHCu+CzSB+19clO85FsaboPTha1AqBcHWN5IsQ3m4/P84IGYjKkG7sG16C9z8e2aHx06HS50Gs5j4SF1LPti2alEfkCUQx2IBwB55KH84+ziqYN5RBGTV88oaSqZdyd1RQDd8YAZq1Bu/8BuZoV7i0tab6JYY6RLF1XG5uAE0x9Nm996TEDLdWjbRM8M6uhlqwAejYmwCV0YecIEGqzNRFs6P10U/aipKh9HPSQPiTKpDCdXVatONCwSFEiA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=JsnCSHX36Q3PEchyIARaNiJhYleKtJouPFLxii71EKA=;
- b=uTMRXJgKknYNDJQzmMLwep4Donjcs+jGd+7KlkMEMyFIGM9KIvi6I4HM1ZeBYQep1O3NsouUbz25rsYS9ISW09CfLq/uQHE3wDgS6EAcgSlJ9p3pl1Yv4iE0sxC1nP3+S73WE1mB1/nxhjvJtuGWtz2u05Lk0WHSNeAEConNs74=
-Received: from DM6PR02CA0127.namprd02.prod.outlook.com (2603:10b6:5:1b4::29)
- by MN0PR12MB5762.namprd12.prod.outlook.com (2603:10b6:208:375::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
- 2026 22:19:26 +0000
-Received: from DSM2EPF0000000C.namprd02.prod.outlook.com
- (2603:10b6:5:1b4:cafe::11) by DM6PR02CA0127.outlook.office365.com
- (2603:10b6:5:1b4::29) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
- 14 Dec 2026 22:19:26 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- DSM2EPF0000000C.mail.protection.outlook.com (10.167.23.6) with Microsoft SMTP
- Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 22:19:26 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 14 Dec
- 2026 16:19:25 -0600
-Received: from xsjlizhih51.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 14 Dec 2026 16:19:25 -0600
-From: Lizhi Hou <lizhi.hou@amd.com>
-To: <ogabbay@kernel.org>, <quic_jhugo@quicinc.com>,
-	<dri-devel@lists.freedesktop.org>, <mario.limonciello@amd.com>,
-	<karol.wachowski@linux.intel.com>, <max.zhen@amd.com>
-CC: Lizhi Hou <lizhi.hou@amd.com>, <linux-kernel@vger.kernel.org>,
-	<sonal.santan@amd.com>
-Subject: [PATCH V1] accel/amdxdna: Abort in-flight jobs after the firmware context is gone
-Date: Mon, 14 Dec 2026 14:19:22 -0800
-Message-ID: <20261214221922.1317222-1-lizhi.hou@amd.com>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10CDC606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 22:19:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10CDC606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-53664b4860bso291961cf.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:19:31 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797286771; x=1797891571;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=+pHkOL437lvTICEVqB12aQJxoMGUVfINEUMhafQhMm0=;
+        b=UTGd6CIKpMYuTyTRHUiK58mwJFCJK4MczpdaOn8DD758dnymIjDvKW9TvpHetJxE33
+         oTTe0HhZ7wJitYQo8tDri/PGn1lUKNsKCEKrLSwU9V4phDGXV2FrmB31Ho25+Pmp//GZ
+         QzAnteID5EhYb5DZE3Pri+sd+PNl45glfo1YxxbbjBDAPracfpaJfTYvz9aeeY4dAdBN
+         hJllhWxq5ttWRmOpW7E6E9NvpRuWDocxAbzF74KJGnEBpGxyn/O/l6p4EveJtTtXPFS9
+         OqawclDf+IwdCx1scJ/LMVkm5OBrqfIch6O4l1USxGkgQ2zdWrv0zoO71SrBlmpAmaSl
+         GFEg==
+X-Forwarded-Encrypted: i=1; AL+hErGOszIIuvI3yiBLLz5S3SKr/oB9VtBl7DcCdNc3tferdSwFMOoMYapvIaxSRTaF3W5wIR/bMxi6CFEvCJs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9a73M6ur27RUK/0DIv0swbs9DKwwCFj6MD43shnhSco1Xxv6tt
+	FModuPePk5+4SGioTz+R58BKt4R3zL4ETA9P8GNGRLyuwnJfjVOeEOy5
+X-Gm-Gg: AZFdTZf188adQso3nOaCDnPPUiAyL+Zs81KM5R0sD4iMaTrdDC5wnWUeu4B2fWj79ZF
+	velgCQfIVv8sVZHWeJcYyPq3vrkO3bbr9EjBRwyhFyOb2l77QzbdDVyynMKG+5ADy+UvLTC/gqP
+	XHZOBJ3QhSYcrL7327JzxVRUU9wg3KjdXzfHHhC6VpUd35Iy3T726EF+mTqV1ZLWVGmewiOAeqI
+	DuXBqVR3Df4tGnZo2iW8UL8iiTMXbKSa0h1Aw5/23ie0R0q5mi0Vh3AGjJcE30FSzEMaBmlqW3K
+	oCddY05Nt1JS4wwtQgBgYnaOTl5ds3fzolB1psMyT3okItNx8G45ufIFr6sv8hMoZwpxdyEub4p
+	Kc32rVdDjcoEc1wGR1yIt2kam80rJmSpwuUVKo8NDwv1kLIGZnEOei8pfILCQMvMB595H3nGmii
+	gbnoQON49OrvdZUqQCHQlZGyQBUXJJxWJIuLpbtm7RcW2aHVTS5sS5v4xMsDbMEkXTX6FI0H0As
+	dpQnivCoFvLTrVnq7oxvgHTh8gpWucWfNBtVlbwO2CUg52ypGR3MI1ufGBcNYQ6thloOdvbEJ9F
+	aXDuVv1GM830qGHabCl87xT45yC0qwfJruC4S7nbDGaGlCR739U9AJmqlztjkP/9NVrAJGVcuc2
+	Ag429GAobVC3AWC2Bi7A/ILotXO4cDdXIByHbof1H5ToOfLZ9XmQOLGM=
+X-Received: by 2002:ac8:4448:0:b0:55e:b00b:5cd5 with SMTP id d75a77b69052e-55eb00b6345mr105011831cf.75.1797286770818;
+        Mon, 14 Dec 2026 14:19:30 -0800 (PST)
+Received: from Josephs-Mac-mini.local ([71.68.170.161])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56030f6bb63sm556861cf.10.2026.12.14.14.19.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 14:19:28 -0800 (PST)
+From: Joseph Telaak <joseph@telaak.dev>
+Date: Mon, 14 Dec 2026 17:19:24 -0500
+Subject: [PATCH net-next v3] net: dsa: b53: add LED support for BCM53125
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,166 +76,800 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DSM2EPF0000000C:EE_|MN0PR12MB5762:EE_
-X-MS-Office365-Filtering-Correlation-Id: ccc5004d-6fe5-438a-a0ca-08df5a305065
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|82310400026|376014|1800799024|23010399003|11063799006|56012099006|18002099003|3023799007|10067099003|261022075727099003|261021121427099003|261021123027099003|261022105027099003|261026121527099003|261026140227099003|261009223027099003|261028144727099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	DRK/xuXai7o2xXrM0eUn9wwp592GTUI6xvqmjNGhQZxvYMeLv9EHAPpESinbVNpeetkoFlDVzdZk5Gm+FwtOjUD21pi8DHEMKH/hEqnSBfXepaDKOazkONz/+8QsntQNGEY5INR66xRA4GEgJV+vFd/Edra7Ov9vs7kseZI6Qy6UMlLEKMHenbb6eNYNJwNZ3GQl8O/WJ8o0M9KVh7pICMODl3KUk6ikplzIdO1TvJO7y0YQN2ZQstZTKTB8TyJ0x2+9+22pg9xiFr3RIwhuypOE4/d5OXPTcB8MXH0WOLCPck6zapB5KPIBbmApWJKtyRB6sAvQ23typU7cJ5X88lCBM4msQvISXlhuRGAv5XW7giHTTQwM8ZPz7WnCK+ShRCXe7cKsnrlQ5vl9p7LvhMgMu3QlYV6reu7XG4w8R98SqCf0J2Arv1NXiexMUJYmwn1G8p2NN8AmEKo6pV9RlQbYuKm5/QfZHp13Qey69MMNI7qNWTy3am2U/0UINx7l9JZf1DjLKtCJhIJtP+fjqxoS9VEwAMmzulHUxmxH1cL2XiF107IU0hIpc3bBG1qK9g6aXUEluLxINjpm8Z86pjnbWl/ELZvjHwFVn0zg0uSMuK2fwtFUzbZ8jnuFHuZ7OqUWLlIuDM3NdpL0s0AbOY0EGw/KfEf0bu9lvOhBnwTHl4dYX0Kemiwzms3O9nkxKERBG/VZFVb00/Cpvj3FFQ==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(376014)(1800799024)(23010399003)(11063799006)(56012099006)(18002099003)(3023799007)(10067099003)(261022075727099003)(261021121427099003)(261021123027099003)(261022105027099003)(261026121527099003)(261026140227099003)(261009223027099003)(261028144727099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	13x9gk8h+nZn+ygkYjSKXxC5IY+2vwA4ejbOrXjEFuKitCrbGjk4oN8DT4hQOYIjZQ8x4RqS7pOPV30rRqYH6TFc0bxzeVhmOA21oEN2Yw4QbaoE5sqKXrX3RFM5AWpsxjCeLEZpZGx+irdjtKcVVBNlbBU0JCX9mqAND9bs2W9JtRKkMEIVJXYpbVA07VEe4RAhrD56qpkyMElmX+MJnxlJRvBuYv2dPKEuyzCIlULhh1eJgWmVTOqdQM9MN1iguf8kbPvhWLKcQ7t0+3pvW6KLUy9sJDaDkXtwd/Z/HpQg6p1q08Ht/vtUJ1cQ2ptpZ6pYvnHKZP1Awe7cMzv/IDijaW4YUG4opU/iCg857wW2AT6lSvsnzw8sUbVicyu/DgTtmrqq/zLJPXAh/rlIS90OOMskV86Bf6u82rg1x27HObz5lMTQCfEb/wd4ozR9
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 22:19:26.2867
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ccc5004d-6fe5-438a-a0ca-08df5a305065
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DSM2EPF0000000C.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB5762
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-b53-leds-v3-1-df831e90b502@telaak.dev>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/1WNQQ6CMBREr0K6toZfWgquvIdx0dKPVEkxtDYYw
+ t2FuhCXk5n3ZiYeR4uenLKZjBitt4NbQ3HISNMpd0NqzZoJy1kJACXVoqA9Gk95yQXXDIWEmqz
+ z54itnZLqQhwG6nAK5Ppt/EvfsQmbadt21odhfKfXCIlIBwzgdxCBApVC5q3hGlQlzwF7pR5Hg
+ zF5I9uTxY5kK4lQV60xIpf6n1yW5QP3MDmj9wAAAA==
+X-Change-ID: 20261116-b53-leds-46454b2e5719
+To: Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Jonas Gorski <jonas.gorski@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
+ Vladimir Oltean <olteanv@gmail.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Russell King <linux@armlinux.org.uk>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Lee Jones <lee@kernel.org>, linux-leds@vger.kernel.org, 
+ Joseph Telaak <joseph@telaak.dev>
+X-Mailer: b4 0.16.0
 
-aie2_destroy_context() stops the context mailbox channel before it sends
-the DESTROY_CONTEXT message. Stopping the channel completes every message
-still in flight with no data, which makes the scheduler mark the commands
-aborted, signal their fences and drop the last reference to the jobs. The
-buffers those jobs own are released at that point, while the firmware
-context is still alive and may still be executing the very same commands.
+The BCM53125 drives its port LEDs from one controller in the control
+page: two 16-bit function words (0x10, 0x12), a per-port map choosing one
+of them (0x14), an enable map (0x16) and two mode maps (0x18, 0x1a) that
+put a port's LEDs off, on, blinking or under control of the functions. A
+port shifts out the functions set in its word, highest bit first, so LED
+n of a port shows the n-th highest function, up to four LEDs per port.
+b53 leaves all of this at its strap defaults.
 
-Split the channel stop into a quiesce step, which releases the irq and
-drains the RX worker, and an abort step, which completes the messages that
-are left pending. xdna_mailbox_stop_channel() keeps its behaviour by
-calling both, so the management channel users are unchanged.
+Register the LEDs under a user port's "leds" node as LED class devices
+the netdev trigger can offload: link, activity, link and activity, full
+duplex, and link or link and activity at given speeds. A request is
+supported only if its function fits in order with those the trigger
+holds on the port's other LEDs, and a word can hold the port's new
+word: one that already does, else one no other port uses, else one that
+shows the held functions, else one only ports without LED nodes use,
+which then show the new functions too. A word another port with LED
+nodes uses is never rewritten. The port's other LEDs, which may have no
+DT node, keep their functions if the order allows, else take others
+that fit. Only chips flagged as having this controller register LEDs,
+today the BCM53125.
 
-Destroy the context between the two steps. The responses the firmware had
-already posted are consumed before DESTROY_CONTEXT is sent, so jobs that
-did complete still report their real status, and the jobs that did not are
-only aborted once the firmware can no longer touch their buffers. The
-abort runs even when DESTROY_CONTEXT fails, since the channel is going
-away either way and the jobs must not be left pending.
+The mode maps act per port, so one LED cannot be switched on, off or
+made to blink alone: there are no brightness or blink operations,
+default-state is not applied, and an LED keeps its hardware function,
+and its place in the order, when its trigger is removed.
 
-Fixes: d5b8b0347fa8 ("accel/amdxdna: Split mailbox channel create function")
-Signed-off-by: Lizhi Hou <lizhi.hou@amd.com>
+Tested on a BCM53125 with the two LEDs of two user ports offloaded to
+the netdev trigger from the strap defaults, one port's LEDs set first
+to last and the other's last to first.
+
+Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 ---
- drivers/accel/amdxdna/aie2_message.c    |  3 ++-
- drivers/accel/amdxdna/amdxdna_mailbox.c | 25 +++++++++++++++++++++----
- drivers/accel/amdxdna/amdxdna_mailbox.h | 23 +++++++++++++++++++++++
- 3 files changed, 46 insertions(+), 5 deletions(-)
+Hardware-offloaded port LEDs through the netdev trigger, following
+qca8k and mv88e6xxx. Only the BCM53125 is enabled, the chip I could
+test.
 
-diff --git a/drivers/accel/amdxdna/aie2_message.c b/drivers/accel/amdxdna/aie2_message.c
-index 078a53586e84..0feee7578354 100644
---- a/drivers/accel/amdxdna/aie2_message.c
-+++ b/drivers/accel/amdxdna/aie2_message.c
-@@ -292,8 +292,9 @@ int aie2_destroy_context(struct amdxdna_dev_hdl *ndev, struct amdxdna_hwctx *hwc
- 	if (!hwctx->priv->mbox_chann)
- 		return 0;
+It is independent of my b53 CPU mirror patch, which is on the list;
+the two apply in either order.
+
+Sashiko's points on v1 and v2 that this doesn't change are left as they
+are. As in mv88e6xxx and qca8k, the LEDs register before the user port's
+netdev exists, so a "netdev" default trigger can't bind to it at boot,
+and the trigger can reach the netdev before it is registered or after it
+is freed; a fix belongs in DSA. Two LEDs set at once can leave one of
+them reported as offloaded while it isn't: the driver rechecks under its
+lock and warns, but the netdev trigger ignores what hw_control_set()
+returns.
+---
+Changes in v3:
+- Only the functions the trigger holds on a port's other LEDs limit a
+  new one, so a port's LEDs can be set in any order (Florian)
+- A port's other LEDs keep their functions if the order allows, else
+  take others that fit, so LEDs without a DT node no longer go dark
+  (Florian)
+- Link to v2: https://patch.msgid.link/20261213-b53-leds-v2-1-e198fdd507b7@telaak.dev
+
+Changes in v2:
+- Fail setup on an LED node with a missing, out of range or duplicate
+  reg instead of skipping it (Andrew)
+- Find every port's LEDs in b53_setup(), before any LED registers, so
+  an earlier port can't take a word a later port needs, and a leds node
+  without LEDs claims no word (Sashiko)
+- A word whose first functions already show the rules counts as a
+  match for a port with fewer LEDs (Sashiko)
+- Link to v1: https://patch.msgid.link/20261211-b53-leds-v1-1-7570fd4b1a87@telaak.dev
+---
+ drivers/net/dsa/b53/Kconfig      |  10 +
+ drivers/net/dsa/b53/b53_common.c | 525 +++++++++++++++++++++++++++++++++++++++
+ drivers/net/dsa/b53/b53_priv.h   |  14 ++
+ drivers/net/dsa/b53/b53_regs.h   |  21 ++
+ 4 files changed, 570 insertions(+)
+
+diff --git a/drivers/net/dsa/b53/Kconfig b/drivers/net/dsa/b53/Kconfig
+index 915008e8eff53..ac177b4987fb4 100644
+--- a/drivers/net/dsa/b53/Kconfig
++++ b/drivers/net/dsa/b53/Kconfig
+@@ -12,6 +12,16 @@ menuconfig B53
+ 	  BCM5325E, BCM5365, BCM539x, BCM53115 and BCM53125 as well as BCM63XX
+ 	  integrated switches.
  
--	xdna_mailbox_stop_channel(hwctx->priv->mbox_chann);
-+	xdna_mailbox_quiesce_channel(hwctx->priv->mbox_chann);
- 	ret = aie2_destroy_context_req(ndev, hwctx->fw_ctx_id);
-+	xdna_mailbox_abort_msgs(hwctx->priv->mbox_chann);
- 	xdna_mailbox_free_channel(hwctx->priv->mbox_chann);
- 	XDNA_DBG(xdna, "Destroyed fw ctx %d", hwctx->fw_ctx_id);
- 	hwctx->priv->mbox_chann = NULL;
-diff --git a/drivers/accel/amdxdna/amdxdna_mailbox.c b/drivers/accel/amdxdna/amdxdna_mailbox.c
-index cd65ca74077b..35773478f790 100644
---- a/drivers/accel/amdxdna/amdxdna_mailbox.c
-+++ b/drivers/accel/amdxdna/amdxdna_mailbox.c
-@@ -628,11 +628,8 @@ xdna_mailbox_start_channel(struct mailbox_channel *mb_chann,
++config B53_LEDS
++	bool "LED support for BCM53125 switches"
++	depends on B53
++	depends on LEDS_CLASS=y || LEDS_CLASS=B53
++	depends on LEDS_TRIGGERS
++	help
++	  Register the port LEDs described in the device tree as LED class
++	  devices that the netdev trigger can offload to the switch's LED
++	  controller.
++
+ config B53_SPI_DRIVER
+ 	tristate "B53 SPI connected switch driver"
+ 	depends on B53 && SPI
+diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
+index ee2d27732c0c8..05d1329448d22 100644
+--- a/drivers/net/dsa/b53/b53_common.c
++++ b/drivers/net/dsa/b53/b53_common.c
+@@ -21,9 +21,11 @@
+ #include <linux/export.h>
+ #include <linux/gpio/consumer.h>
+ #include <linux/kernel.h>
++#include <linux/leds.h>
+ #include <linux/math.h>
+ #include <linux/minmax.h>
+ #include <linux/module.h>
++#include <linux/of.h>
+ #include <linux/platform_data/b53.h>
+ #include <linux/phy.h>
+ #include <linux/phylink.h>
+@@ -664,6 +666,511 @@ static void b53_eee_enable_set(struct dsa_switch *ds, int port, bool enable)
+ 	b53_write16(dev, B53_EEE_PAGE, B53_EEE_EN_CTRL, reg);
+ }
+ 
++#if IS_ENABLED(CONFIG_B53_LEDS)
++struct b53_led {
++	struct led_classdev cdev;
++	struct b53_device *dev;
++	int port;
++	u8 index;
++};
++
++#define B53_LED_RXTX	(BIT(TRIGGER_NETDEV_RX) | BIT(TRIGGER_NETDEV_TX))
++
++/* What each LED function shows, in netdev trigger terms */
++static const struct {
++	u16 func;
++	unsigned long rules;
++} b53_led_funcs[] = {
++	{ B53_LED_LNK, BIT(TRIGGER_NETDEV_LINK) },
++	{ B53_LED_DPX, BIT(TRIGGER_NETDEV_FULL_DUPLEX) },
++	{ B53_LED_ACT, B53_LED_RXTX },
++	{ B53_LED_LNK_ACT, BIT(TRIGGER_NETDEV_LINK) | B53_LED_RXTX },
++	{ B53_LED_SPD10M, BIT(TRIGGER_NETDEV_LINK_10) },
++	{ B53_LED_SPD100M, BIT(TRIGGER_NETDEV_LINK_100) },
++	{ B53_LED_SPD1G, BIT(TRIGGER_NETDEV_LINK_1000) },
++	{ B53_LED_10M_ACT, BIT(TRIGGER_NETDEV_LINK_10) | B53_LED_RXTX },
++	{ B53_LED_100M_ACT, BIT(TRIGGER_NETDEV_LINK_100) | B53_LED_RXTX },
++	{ B53_LED_10_100M_ACT, BIT(TRIGGER_NETDEV_LINK_10) |
++			       BIT(TRIGGER_NETDEV_LINK_100) | B53_LED_RXTX },
++	{ B53_LED_1G_ACT, BIT(TRIGGER_NETDEV_LINK_1000) | B53_LED_RXTX },
++};
++
++static int b53_led_rules_to_func(unsigned long rules)
++{
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(b53_led_funcs); i++)
++		if (b53_led_funcs[i].rules == rules)
++			return b53_led_funcs[i].func;
++
++	return -EOPNOTSUPP;
++}
++
++/* A port shifts out the functions set in its word, highest bit first:
++ * LED n of the port shows the n-th highest set bit.
++ */
++static u16 b53_led_nth_func(u16 word, unsigned int n)
++{
++	while (word) {
++		u16 bit = BIT(__fls(word));
++
++		if (!n--)
++			return bit;
++		word &= ~bit;
++	}
++
++	return 0;
++}
++
++/* Every function a word can hold */
++#define B53_LED_FUNCS	(GENMASK(13, 0) | B53_LED_PHYLED3)
++
++/* The functions below @hi and above @lo, where 0 is no bound */
++static u16 b53_led_between(u16 lo, u16 hi)
++{
++	u16 mask = B53_LED_FUNCS;
++
++	if (hi)
++		mask &= hi - 1;
++	if (lo)
++		mask &= ~(lo | (lo - 1));
++
++	return mask;
++}
++
++/* Whether @word shows each function in @funcs on its LED */
++static bool b53_led_word_shows(u16 word, const u16 *funcs)
++{
++	int i;
++
++	for (i = 0; i < B53_LEDS_PER_PORT; i++)
++		if (funcs[i] && b53_led_nth_func(word, i) != funcs[i])
++			return false;
++
++	return true;
++}
++
++/* Build a word that shows @funcs, the functions held on a port's LEDs,
++ * from @cur, the port's word now. Any other LED keeps its function if
++ * the order allows, else takes one of @cur's that fits, else any that
++ * does: it needs one if a later LED is held, and keeps one if it had
++ * one, as it may have no DT node.
++ */
++static int b53_led_build_word(const u16 *funcs, u16 cur, u16 *word)
++{
++	u16 prev = 0;
++	int last, i, j;
++
++	for (last = B53_LEDS_PER_PORT - 1; last >= 0; last--)
++		if (funcs[last])
++			break;
++
++	*word = 0;
++	for (i = 0; i < B53_LEDS_PER_PORT; i++) {
++		u16 bit = funcs[i], keep, next = 0, fits = 0, avail;
++		int gap = 0;
++
++		if (bit && prev && bit >= prev)
++			return -EOPNOTSUPP;
++
++		keep = b53_led_nth_func(cur, i);
++		if (!bit && (i < last || keep)) {
++			/* Leave room for the LEDs before the next held one */
++			for (j = i + 1; j <= last; j++) {
++				if (funcs[j]) {
++					next = funcs[j];
++					gap = j - i - 1;
++					break;
++				}
++			}
++			for (avail = b53_led_between(next, prev); avail;
++			     avail &= avail - 1) {
++				u16 b = avail & -avail;
++
++				if (hweight16(b53_led_between(next, b)) >= gap)
++					fits |= b;
++			}
++
++			if (keep & fits)
++				bit = keep;
++			else if (cur & fits)
++				bit = BIT(__fls(cur & fits));
++			else if (fits)
++				bit = BIT(__fls(fits));
++			else if (i < last)
++				return -EOPNOTSUPP;
++		}
++		if (!bit)
++			break;
++
++		*word |= bit;
++		prev = bit;
++	}
++
++	return 0;
++}
++
++struct b53_led_plan {
++	u16 func;	/* the LED's new function */
++	u16 word;	/* function word the port needs */
++	int set;	/* function word register to use */
++	bool rewrite;	/* that register needs the new word */
++	u16 map;	/* function map with the port selecting it */
++};
++
++/* The first @n functions of @word: a port with @n LEDs shows these */
++static u16 b53_led_head(u16 word, unsigned int n)
++{
++	u16 head = 0;
++
++	while (word && n--) {
++		u16 bit = BIT(__fls(word));
++
++		head |= bit;
++		word &= ~bit;
++	}
++
++	return head;
++}
++
++/* Rank a function word for a port that needs @new to show @funcs, where
++ * @users are the other ports selecting it and @led_users those of them
++ * with LED nodes: 0 shows @new already, 1 is free, 2 shows @funcs but
++ * not the port's other LEDs' functions, 3 is used only by ports without
++ * LED nodes, which then show the new functions too.
++ */
++static int b53_led_word_rank(u16 word, u16 new, const u16 *funcs,
++			     u16 users, u16 led_users)
++{
++	if (b53_led_head(word, hweight16(new)) == new)
++		return 0;
++	if (!users)
++		return 1;
++	if (b53_led_word_shows(word, funcs))
++		return 2;
++	if (!led_users)
++		return 3;
++
++	return 4;
++}
++
++/* Work out how to show @rules on @led without writing anything: a word
++ * with the new function in its LED's place and the port's other held
++ * functions in theirs, and a function word for it, the best ranked of
++ * the two, this port's on a tie. A word another port with LED nodes
++ * uses is never rewritten.
++ */
++static int b53_led_plan(struct b53_led *led, unsigned long rules,
++			struct b53_led_plan *plan)
++{
++	u16 map, en, word[2], users[2], led_users[2], all;
++	struct b53_device *dev = led->dev;
++	u16 funcs[B53_LEDS_PER_PORT];
++	int func, cur, ret, i;
++	int rank[2];
++
++	lockdep_assert_held(&dev->led_mutex);
++
++	func = b53_led_rules_to_func(rules);
++	if (func < 0)
++		return func;
++
++	ret = b53_read16(dev, B53_CTRL_PAGE, B53_LED_FUNC_MAP, &map) ?:
++	      b53_read16(dev, B53_CTRL_PAGE, B53_LED_EN_MAP, &en) ?:
++	      b53_read16(dev, B53_CTRL_PAGE, B53_LED_FUNC_CTL(0), &word[0]) ?:
++	      b53_read16(dev, B53_CTRL_PAGE, B53_LED_FUNC_CTL(1), &word[1]);
++	if (ret)
++		return ret;
++	cur = !!(map & BIT(led->port));
++
++	memcpy(funcs, dev->ports[led->port].led_funcs, sizeof(funcs));
++	funcs[led->index] = func;
++	ret = b53_led_build_word(funcs, word[cur], &plan->word);
++	if (ret)
++		return ret;
++	plan->func = func;
++
++	all = (en | dev->led_ports) & GENMASK(B53_LED_PORTS - 1, 0) &
++	      ~BIT(led->port);
++	users[0] = all & ~map;
++	users[1] = all & map;
++	for (i = 0; i < 2; i++) {
++		led_users[i] = users[i] & dev->led_ports;
++		rank[i] = b53_led_word_rank(word[i], plan->word, funcs,
++					    users[i], led_users[i]);
++	}
++	if (rank[cur] == 4 && rank[!cur] == 4)
++		return -EOPNOTSUPP;
++
++	plan->set = rank[!cur] < rank[cur] ? !cur : cur;
++	plan->rewrite = rank[plan->set] == 1 || rank[plan->set] == 3;
++	plan->map = plan->set ? map | BIT(led->port) : map & ~BIT(led->port);
++
++	return 0;
++}
++
++static int b53_led_hw_control_is_supported(struct led_classdev *ldev,
++					   unsigned long rules)
++{
++	struct b53_led *led = container_of(ldev, struct b53_led, cdev);
++	struct b53_led_plan plan;
++	int ret;
++
++	mutex_lock(&led->dev->led_mutex);
++	ret = b53_led_plan(led, rules, &plan);
++	mutex_unlock(&led->dev->led_mutex);
++
++	return ret;
++}
++
++static int b53_led_hw_control_set(struct led_classdev *ldev,
++				  unsigned long rules)
++{
++	struct b53_led *led = container_of(ldev, struct b53_led, cdev);
++	struct b53_device *dev = led->dev;
++	struct b53_led_plan plan;
++	int i, ret;
++	u16 val;
++
++	mutex_lock(&dev->led_mutex);
++	ret = b53_led_plan(led, rules, &plan);
++	if (ret) {
++		dev_warn_ratelimited(dev->dev,
++				     "port %d LED %u: rules %#lx not offloaded\n",
++				     led->port, led->index, rules);
++		goto out;
++	}
++
++	if (plan.rewrite) {
++		ret = b53_write16(dev, B53_CTRL_PAGE,
++				  B53_LED_FUNC_CTL(plan.set), plan.word);
++		if (ret)
++			goto out;
++	}
++	ret = b53_write16(dev, B53_CTRL_PAGE, B53_LED_FUNC_MAP, plan.map);
++	if (ret)
++		goto out;
++
++	/* The mode is per port, not per LED: auto lets the function drive */
++	for (i = 0; i < 2; i++) {
++		ret = b53_read16(dev, B53_CTRL_PAGE, B53_LED_MODE_MAP(i), &val);
++		if (ret)
++			goto out;
++		ret = b53_write16(dev, B53_CTRL_PAGE, B53_LED_MODE_MAP(i),
++				  val | BIT(led->port));
++		if (ret)
++			goto out;
++	}
++	ret = b53_read16(dev, B53_CTRL_PAGE, B53_LED_EN_MAP, &val) ?:
++	      b53_write16(dev, B53_CTRL_PAGE, B53_LED_EN_MAP,
++			  val | BIT(led->port));
++	if (!ret)
++		dev->ports[led->port].led_funcs[led->index] = plan.func;
++out:
++	mutex_unlock(&dev->led_mutex);
++	return ret;
++}
++
++static int b53_led_hw_control_get(struct led_classdev *ldev,
++				  unsigned long *rules)
++{
++	struct b53_led *led = container_of(ldev, struct b53_led, cdev);
++	struct b53_device *dev = led->dev;
++	u16 map, mode0, mode1, word, en;
++	int i, func, ret;
++
++	mutex_lock(&dev->led_mutex);
++	ret = b53_read16(dev, B53_CTRL_PAGE, B53_LED_EN_MAP, &en) ?:
++	      b53_read16(dev, B53_CTRL_PAGE, B53_LED_MODE_MAP(0), &mode0) ?:
++	      b53_read16(dev, B53_CTRL_PAGE, B53_LED_MODE_MAP(1), &mode1) ?:
++	      b53_read16(dev, B53_CTRL_PAGE, B53_LED_FUNC_MAP, &map) ?:
++	      b53_read16(dev, B53_CTRL_PAGE,
++			 B53_LED_FUNC_CTL(!!(map & BIT(led->port))), &word);
++	if (ret)
++		goto out;
++
++	ret = -EINVAL;
++	if (!(en & mode0 & mode1 & BIT(led->port)))
++		goto out;
++
++	ret = -EOPNOTSUPP;
++	func = b53_led_nth_func(word, led->index);
++	for (i = 0; i < ARRAY_SIZE(b53_led_funcs); i++) {
++		if (b53_led_funcs[i].func == func) {
++			*rules = b53_led_funcs[i].rules;
++			/* The trigger takes it over: hold it */
++			dev->ports[led->port].led_funcs[led->index] = func;
++			ret = 0;
++			break;
++		}
++	}
++out:
++	mutex_unlock(&dev->led_mutex);
++	return ret;
++}
++
++static struct device *b53_led_hw_control_get_device(struct led_classdev *ldev)
++{
++	struct b53_led *led = container_of(ldev, struct b53_led, cdev);
++	struct dsa_port *dp = dsa_to_port(led->dev->ds, led->port);
++
++	return dp && dp->user ? &dp->user->dev : NULL;
++}
++
++static void b53_port_teardown_leds(struct b53_device *dev, int port)
++{
++	struct b53_port *p = &dev->ports[port];
++	int i;
++
++	for (i = 0; i < B53_LEDS_PER_PORT; i++) {
++		if (!p->leds[i])
++			continue;
++		led_classdev_unregister(&p->leds[i]->cdev);
++		kfree(p->leds[i]);
++		p->leds[i] = NULL;
++	}
++	p->num_leds = 0;
++
++	mutex_lock(&dev->led_mutex);
++	memset(p->led_funcs, 0, sizeof(p->led_funcs));
++	dev->led_ports &= ~BIT(port);
++	mutex_unlock(&dev->led_mutex);
++}
++
++/* Claim the words of all LED ports before any LED can be offloaded */
++static int b53_setup_leds(struct b53_device *dev)
++{
++	struct dsa_port *dp;
++	u16 led_ports = 0;
++
++	if (!dev->has_leds)
++		return 0;
++
++	dsa_switch_for_each_user_port(dp, dev->ds) {
++		struct device_node *leds;
++		unsigned long seen = 0;
++		u8 num_leds = 0;
++		u32 reg;
++
++		/* The LED maps have bits for ports 0 to 5 only */
++		if (!dp->dn || dp->index >= B53_LED_PORTS)
++			continue;
++
++		leds = of_get_child_by_name(dp->dn, "leds");
++		if (!leds)
++			continue;
++
++		for_each_available_child_of_node_scoped(leds, np) {
++			if (of_property_read_u32(np, "reg", &reg) ||
++			    reg >= B53_LEDS_PER_PORT ||
++			    __test_and_set_bit(reg, &seen)) {
++				dev_err(dev->dev, "port %d: invalid LED %pOF\n",
++					dp->index, np);
++				of_node_put(leds);
++				return -EINVAL;
++			}
++			num_leds = max_t(u8, num_leds, reg + 1);
++		}
++		of_node_put(leds);
++
++		dev->ports[dp->index].num_leds = num_leds;
++		if (num_leds)
++			led_ports |= BIT(dp->index);
++	}
++
++	mutex_lock(&dev->led_mutex);
++	dev->led_ports = led_ports;
++	mutex_unlock(&dev->led_mutex);
++
++	return 0;
++}
++
++static int b53_port_setup_leds(struct b53_device *dev, int port)
++{
++	struct dsa_port *dp = dsa_to_port(dev->ds, port);
++	struct b53_port *p = &dev->ports[port];
++	struct led_init_data init_data = { };
++	struct device_node *leds;
++	int ret = 0;
++	u32 reg;
++
++	/* b53_setup_leds() found this port's LEDs */
++	if (!dev->has_leds || !p->num_leds)
++		return 0;
++
++	leds = of_get_child_by_name(dp->dn, "leds");
++	if (!leds)
++		return 0;
++
++	init_data.default_label = ":port";
++	init_data.devname_mandatory = true;
++
++	for_each_available_child_of_node_scoped(leds, np) {
++		struct b53_led *led;
++
++		/* Checked by b53_setup_leds() */
++		of_property_read_u32(np, "reg", &reg);
++
++		led = kzalloc_obj(*led);
++		if (!led) {
++			ret = -ENOMEM;
++			break;
++		}
++
++		led->dev = dev;
++		led->port = port;
++		led->index = reg;
++		led->cdev.max_brightness = 1;
++		led->cdev.hw_control_trigger = "netdev";
++		led->cdev.hw_control_is_supported =
++					b53_led_hw_control_is_supported;
++		led->cdev.hw_control_set = b53_led_hw_control_set;
++		led->cdev.hw_control_get = b53_led_hw_control_get;
++		led->cdev.hw_control_get_device = b53_led_hw_control_get_device;
++		init_data.fwnode = of_fwnode_handle(np);
++		init_data.devicename = kasprintf(GFP_KERNEL,
++						 "b53-%u.%u:%02d:%u",
++						 dev->ds->dst->index,
++						 dev->ds->index, port, reg);
++		if (!init_data.devicename) {
++			kfree(led);
++			ret = -ENOMEM;
++			break;
++		}
++
++		ret = led_classdev_register_ext(dev->dev, &led->cdev,
++						&init_data);
++		kfree(init_data.devicename);
++		if (ret) {
++			dev_err(dev->dev, "port %d: failed to register %pOF\n",
++				port, np);
++			kfree(led);
++			break;
++		}
++		p->leds[reg] = led;
++	}
++
++	if (ret)
++		b53_port_teardown_leds(dev, port);
++	of_node_put(leds);
++	return ret;
++}
++#else
++static int b53_setup_leds(struct b53_device *dev)
++{
++	return 0;
++}
++
++static int b53_port_setup_leds(struct b53_device *dev, int port)
++{
++	return 0;
++}
++
++static void b53_port_teardown_leds(struct b53_device *dev, int port)
++{
++}
++#endif
++
+ int b53_setup_port(struct dsa_switch *ds, int port)
+ {
+ 	struct b53_device *dev = ds->priv;
+@@ -693,10 +1200,18 @@ int b53_setup_port(struct dsa_switch *ds, int port)
+ 		b53_write8(dev, B53_CTRL_PAGE, B53_PD_MODE_CTRL_25, reg);
+ 	}
+ 
++	if (dsa_is_user_port(ds, port))
++		return b53_port_setup_leds(dev, port);
++
  	return 0;
  }
+ EXPORT_SYMBOL(b53_setup_port);
  
--void xdna_mailbox_stop_channel(struct mailbox_channel *mb_chann)
-+void xdna_mailbox_quiesce_channel(struct mailbox_channel *mb_chann)
++static void b53_teardown_port(struct dsa_switch *ds, int port)
++{
++	b53_port_teardown_leds(ds->priv, port);
++}
++
+ int b53_enable_port(struct dsa_switch *ds, int port, struct phy_device *phy)
  {
--	struct mailbox_msg *mb_msg;
--	u32 i;
--
- 	if (!mb_chann)
- 		return;
- 
-@@ -642,6 +639,17 @@ void xdna_mailbox_stop_channel(struct mailbox_channel *mb_chann)
- 	/* Cancel RX work and wait for it to finish */
- 	drain_workqueue(mb_chann->work_q);
- 
-+	MB_DBG(mb_chann, "Mailbox channel quiesced, irq: %d", mb_chann->msix_irq);
-+}
-+
-+void xdna_mailbox_abort_msgs(struct mailbox_channel *mb_chann)
-+{
-+	struct mailbox_msg *mb_msg;
-+	u32 i;
-+
-+	if (!mb_chann)
-+		return;
-+
- 	/* Release any in-flight messages in the pool
- 	 *
- 	 * Drain in submission order: next_slot points to the slot after
-@@ -658,6 +666,15 @@ void xdna_mailbox_stop_channel(struct mailbox_channel *mb_chann)
- 		       mb_msg->pkg.header.id, mb_msg->pkg.header.opcode);
- 		mailbox_msg_done(mb_msg, NULL, 0);
+ 	struct b53_device *dev = ds->priv;
+@@ -1360,6 +1875,11 @@ static int b53_setup(struct dsa_switch *ds)
+ 		return ret;
  	}
-+}
-+
-+void xdna_mailbox_stop_channel(struct mailbox_channel *mb_chann)
-+{
-+	if (!mb_chann)
-+		return;
-+
-+	xdna_mailbox_quiesce_channel(mb_chann);
-+	xdna_mailbox_abort_msgs(mb_chann);
  
- 	MB_DBG(mb_chann, "Mailbox channel stopped, irq: %d", mb_chann->msix_irq);
++	/* After the reset, which clears dev->ports */
++	ret = b53_setup_leds(dev);
++	if (ret)
++		return ret;
++
+ 	ret = b53_mirror_init(ds);
+ 	if (ret)
+ 		return ret;
+@@ -2901,6 +3421,7 @@ static const struct dsa_switch_ops b53_switch_ops = {
+ 	.phy_write		= b53_phy_write16,
+ 	.phylink_get_caps	= b53_phylink_get_caps,
+ 	.port_setup		= b53_setup_port,
++	.port_teardown		= b53_teardown_port,
+ 	.port_enable		= b53_enable_port,
+ 	.port_disable		= b53_disable_port,
+ 	.support_eee		= b53_support_eee,
+@@ -2963,6 +3484,7 @@ struct b53_chip_data {
+ 	u8 duplex_reg;
+ 	u8 jumbo_pm_reg;
+ 	u8 jumbo_size_reg;
++	bool leds;
+ 	const struct b53_arl_ops *arl_ops;
+ };
+ 
+@@ -3083,6 +3605,7 @@ static const struct b53_chip_data b53_switch_chips[] = {
+ 	{
+ 		.chip_id = BCM53125_DEVICE_ID,
+ 		.dev_name = "BCM53125",
++		.leds = true,
+ 		.vlans = 4096,
+ 		.enabled_ports = 0x1ff,
+ 		.arl_bins = 4,
+@@ -3306,6 +3829,7 @@ static int b53_switch_init(struct b53_device *dev)
+ 			dev->num_arl_bins = chip->arl_bins;
+ 			dev->num_arl_buckets = chip->arl_buckets;
+ 			dev->arl_ops = chip->arl_ops;
++			dev->has_leds = chip->leds;
+ 			break;
+ 		}
+ 	}
+@@ -3407,6 +3931,7 @@ struct b53_device *b53_switch_alloc(struct device *base,
+ 	mutex_init(&dev->reg_mutex);
+ 	mutex_init(&dev->stats_mutex);
+ 	mutex_init(&dev->arl_mutex);
++	mutex_init(&dev->led_mutex);
+ 
+ 	return dev;
  }
-diff --git a/drivers/accel/amdxdna/amdxdna_mailbox.h b/drivers/accel/amdxdna/amdxdna_mailbox.h
-index cf06bc8c6c09..8aad934bddff 100644
---- a/drivers/accel/amdxdna/amdxdna_mailbox.h
-+++ b/drivers/accel/amdxdna/amdxdna_mailbox.h
-@@ -126,10 +126,33 @@ void xdna_mailbox_set_async_cb(struct mailbox_channel *mb_chann, void *async_han
-  */
- void xdna_mailbox_free_channel(struct mailbox_channel *mailbox_chann);
+diff --git a/drivers/net/dsa/b53/b53_priv.h b/drivers/net/dsa/b53/b53_priv.h
+index df00a5ae46c9d..23390517ba401 100644
+--- a/drivers/net/dsa/b53/b53_priv.h
++++ b/drivers/net/dsa/b53/b53_priv.h
+@@ -118,12 +118,21 @@ struct b53_pcs {
+ #define B53_N_PORTS_25	6
+ #define B53_N_PCS	2
  
-+/*
-+ * xdna_mailbox_quiesce_channel() -- shut down the receive path of a channel
-+ *
-+ * @mailbox_chann: the handle return from xdna_mailbox_create_channel()
-+ *
-+ * Release the irq and drain the RX worker, so that no more responses are
-+ * consumed from the channel. Messages that are still in flight are left
-+ * pending; use xdna_mailbox_abort_msgs() to complete them.
-+ */
-+void xdna_mailbox_quiesce_channel(struct mailbox_channel *mailbox_chann);
++#define B53_LEDS_PER_PORT	4
++#define B53_LED_PORTS		6
 +
-+/*
-+ * xdna_mailbox_abort_msgs() -- complete the messages still in flight
-+ *
-+ * @mailbox_chann: the handle return from xdna_mailbox_create_channel()
-+ *
-+ * Call each pending message's notify_cb with no data, which tells the caller
-+ * that the message was aborted. The channel must be quiesced first.
-+ */
-+void xdna_mailbox_abort_msgs(struct mailbox_channel *mailbox_chann);
++struct b53_led;
 +
- /*
-  * xdna_mailbox_stop_channel() -- stop mailbox channel
-  *
-  * @mailbox_chann: the handle return from xdna_mailbox_create_channel()
-+ *
-+ * Quiesce the channel and abort the messages still in flight.
-  */
- void xdna_mailbox_stop_channel(struct mailbox_channel *mailbox_chann);
+ struct b53_port {
+ 	/* References to each egress/ingress mirror source mask bit. */
+ 	unsigned int mirror_count[2];
+ 	u16		vlan_ctl_mask;
+ 	u16		pvid;
+ 	struct ethtool_keee eee;
++	struct b53_led	*leds[B53_LEDS_PER_PORT];
++	/* Function the trigger holds on each LED, 0 if none */
++	u16		led_funcs[B53_LEDS_PER_PORT];
++	u8		num_leds;
+ };
  
--- 
-2.34.1
+ struct b53_vlan {
+@@ -140,6 +149,8 @@ struct b53_device {
+ 	struct mutex reg_mutex;
+ 	struct mutex stats_mutex;
+ 	struct mutex arl_mutex;
++	/* LED function words and maps, shared by all ports */
++	struct mutex led_mutex;
+ 	const struct b53_io_ops *ops;
+ 	const struct b53_arl_ops *arl_ops;
+ 
+@@ -158,6 +169,9 @@ struct b53_device {
+ 
+ 	/* used ports mask */
+ 	u16 enabled_ports;
++	/* LED controller of the BCM53125 layout, and ports with LEDs */
++	bool has_leds;
++	u16 led_ports;
+ 	unsigned int imp_port;
+ 
+ 	/* connect specific data */
+diff --git a/drivers/net/dsa/b53/b53_regs.h b/drivers/net/dsa/b53/b53_regs.h
+index ee049927a63ae..825d6ada5a984 100644
+--- a/drivers/net/dsa/b53/b53_regs.h
++++ b/drivers/net/dsa/b53/b53_regs.h
+@@ -109,6 +109,27 @@
+ /* Bit 0 also powers down the switch. */
+ #define  PD_MODE_POWER_DOWN_PORT(i)	BIT(i)
+ 
++/* LED controller of the BCM53125 (16 bit, one bit per port in the maps) */
++#define B53_LED_FUNC_CTL(i)		(0x10 + 2 * (i))
++#define  B53_LED_PHYLED4		BIT(0)
++#define  B53_LED_LNK			BIT(1)
++#define  B53_LED_DPX			BIT(2)
++#define  B53_LED_ACT			BIT(3)
++#define  B53_LED_COL			BIT(4)
++#define  B53_LED_LNK_ACT		BIT(5)
++#define  B53_LED_DPX_COL		BIT(6)
++#define  B53_LED_SPD10M		BIT(7)
++#define  B53_LED_SPD100M		BIT(8)
++#define  B53_LED_SPD1G			BIT(9)
++#define  B53_LED_10M_ACT		BIT(10)
++#define  B53_LED_100M_ACT		BIT(11)
++#define  B53_LED_10_100M_ACT		BIT(12)
++#define  B53_LED_1G_ACT		BIT(13)
++#define  B53_LED_PHYLED3		BIT(15)
++#define B53_LED_FUNC_MAP		0x14
++#define B53_LED_EN_MAP			0x16
++#define B53_LED_MODE_MAP(i)		(0x18 + 2 * (i))
++
+ /* IP Multicast control (8 bit) */
+ #define B53_IP_MULTICAST_CTRL		0x21
+ #define  B53_IP_MC			BIT(0)
+
+---
+base-commit: 71a58f7ebc7cdd7a9aa4de60749280058e1044a7
+change-id: 20261116-b53-leds-46454b2e5719
+
+Best regards,
+--  
+Joseph Telaak <joseph@telaak.dev>
 
