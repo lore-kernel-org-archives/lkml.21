@@ -1,57 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239283;
-	b=1Kufv3XYwJ1c/mm2NIy5f67Uj5LxbiBkYE/9LOg+y+TjHAINYvWggBcDBjS+vKwebOGy
-	 9VLVgMRhKdwlVoVMX9a/aDM6PioGNpkf52n5NpNdY+eCSgi7EUM/bB07oKUXO8d6ehFcv
-	 aovJwejAO8caW5sC7dlVjkZ/4Fl3bKKtKJaVWj1wRdRh954J67ZWX5nNiIvnCjshWPsQr
-	 gMJssZE1ev4AXe4kSbsHZFmEo/j8vdTqqhEwtvhFqIcpLrHEs/Op5O+y85ZznSz0uoLwb
-	 xhFNo6VE/dLy8MyM5Jo8hYDys2Hbu/YYGuk1WcjWx5MkKOejk0eiJL6j2e1ZckO/XrA==
+	t=1797239285;
+	b=NNvplGZwI/Rc9bZpDml0bDylWI7Rjz5imI0hlJcuYEf5uVfc8CYlRTXcF9VK3xE/dHDT
+	 F9Pqg0fnJUUJjSnVxMYl6o95Cs8Enm3//J30t1kXhV15V1o2wDkgPkDPP9UXxWn2UE4A/
+	 LX33gqPTyAYCFPbfsXu/j2tpaBN5w2PInL7d6QJjyB0HaZJJdYEDZAu9/IWGLXD37SPEk
+	 Tcvh155orgQD2fXc5qzaoNkwya/9HbI2bubk8R89TmNDkMoT4cGLcIa/AesXqrfDsztHP
+	 5/lPLYA00qs7ItN68pU+rnGXcrQmMo0glbq3rjWK8GjCq/D6YvZoli1iW3XhRMX+k2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NOaNIDjPkN/ElhHq/Occ4Wtkl4qPxSzo0qpPcFn+ots=;
-	b=D6v+EHqMyvEvslQZaN0X6Eoc1qd43EYVGr1yAJjfkk4hEFA7Jr5MUxLuTeNsvNki/64u
-	 hXJ0HqwupsgP6/5ym1RYCjnxqD0rXbOOh+RkWRsdzAjLV1owkQhPXuC/UfE0Pvc2np0BO
-	 nD6N4PHgOhPVblzzrUw9jEBFsB85/nKx1Zk3pAiz2PFCvBxMl/EWuw4f5fvA9XI82TI0E
-	 7ZvxIxuuHgd/jhbtQPrrW5zQ4H//5xM5umPzEXh2PyM2w0foKfjBrLtUBwlkDw46N/WSr
-	 01KWg6o0RtuhqkmawvDC49o9dxQ61fJpJEQTdAfUgeup1cavx+IgulceKuLZZtH1JjQ==
+	bh=B2zobsXFRpILVQUPLDSzqrUB+Q7bbf4NwZyWtSqj4dY=;
+	b=xlq9e1sKr/zxyE6RFtkl2h8SfcGheFMggNwdoZ/axYklyPAYm8fug1qxqoPXFLpCnbgg
+	 wNVL+fjUOfZq8FfachvoOxdZCcQy1QFf+up3eRzCmE64QwTg90z9wQlxooA7ynVChpzqY
+	 UvzPQLzA77G/IfFfEzbzA1bAbYm0WW97XX9ZXngOz+1SUnPtp65WH+FVqUqcj/lIXgSN7
+	 yOdx+xUwztPCJV/vz3pbVAr1iAzY+ajeOl0Ct0rlpRlLQHwsquoJToOUTQD5HoznP8wUz
+	 RF8QVAoQYOf8gjvy/3H+D32KgcO/Lyf3b4ohS9xGjx/BpAqozSwvON0ssMktC9W+BbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHY9ejUJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QZOeyViT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90ABB6072CA6;
-	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD9396074041;
+	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHY9ejUJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F08B21F01823;
-	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QZOeyViT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A58151F01D69;
+	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239283;
-	bh=NOaNIDjPkN/ElhHq/Occ4Wtkl4qPxSzo0qpPcFn+ots=;
+	s=k20260515; t=1797239285;
+	bh=B2zobsXFRpILVQUPLDSzqrUB+Q7bbf4NwZyWtSqj4dY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AHY9ejUJ9E0751Iyogk2Lb+6H+dfCX/k1vhITNTiI9msrwq3+cizs90pYiWHpCqXQ
-	 4gDpms1Ijrs5aviK0Ci+hVT7cu2njATcjg0GhOMhLX2bEQiElRkghDFeV6AJgXojMM
-	 dJ8wy2iQUzgk+EByMLDfHBJssXwZJ/XirqAXYYHeTDz5sQ7oEkKqq6gMHyaD5uT7ZP
-	 sng5dBtVWnC4hX51Fpa0ziaoZWzJ2qu827jWwuo3fwObfD6aoxWTuf1r70PVrOeaPH
-	 ACjNS/KbzLNBI5L+e4hadBemhNdW+t8gTQ21w+j2GxMmsPAxGBfZNpZj6z35YyC+6B
-	 l8yq3Im2roNew==
-Date: Mon, 14 Dec 2026 10:08:00 +0100
+	b=QZOeyViTa4R5IwnZ0/vzC+ky7C9UGxE4BMtjd0A0sX60KUcYQxyDArWNmaN+XrJiJ
+	 Mi5IPEYlk04Zl5CRisCKyUh78UDFwvRdTOsvvanK4Zu9VACciXB0xb6aBLerU89QgI
+	 yKwFcElF2ypJjOW9xtZHMS2uXWiEn+Ly+Bx3aZ8oY2q/NkIlSvL/ZGKvurOAHWMxO5
+	 P5HICH9flYghLToqsTYjxeEi6TRZ2ihZY/f5istP0ur5zkm3/w6AX03NAzdkopBAqw
+	 gDx1Ke1+2DXmWHfqFjOF0k1cVFYSSYVvVDZpuXfJogZ7zstuLNOyfn9/t1eCXW6BPL
+	 WzTDlXhMXfkFw==
+Date: Mon, 14 Dec 2026 10:08:02 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	linux-arm-kernel@lists.infradead.org, Houlong Wei <houlong.wei@mediatek.com>, 
-	Hans Verkuil <hverkuil@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Andrew-CT Chen <andrew-ct.chen@mediatek.com>, linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Matthias Brugger <matthias.bgg@gmail.com>, stable@vger.kernel.org, linux-media@vger.kernel.org, 
-	Minghsiu Tsai <minghsiu.tsai@mediatek.com>
-Subject: Re: [PATCH] media: mtk-mdp: set drvdata before registering video
- device
-Message-ID: <20261214-overjoyed-olive-buffalo-f70e29@quoll>
-References: <20261212044104.2934732-1-yuanfuxie@stu.pku.edu.cn>
+Cc: linux-wireless@vger.kernel.org, Jeff Johnson <jjohnson@kernel.org>, 
+	ath12k@lists.infradead.org, stable@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] wifi: ath12k: init userpd completions before enabling
+ IRQs
+Message-ID: <20261214-subtle-thoughtful-chupacabra-7f2cbf@quoll>
+References: <20261211192015.2236521-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,82 +59,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212044104.2934732-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211192015.2236521-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 12:41:04 +0800, Yuanfu Xie wrote:
-> mtk_mdp_probe() publishes /dev/videoN by calling
-> mtk_mdp_register_m2m_device() before the VPU side is set up:
-> mdp->vpu_dev is not assigned yet and platform_set_drvdata(pdev, mdp)
-> has not run.
+On Sat, 12 Dec 2026 03:20:14 +0800, Yuanfu Xie wrote:
+> ath12k_ahb_config_rproc_irq() requests the three UserPD threaded
+> interrupts in a loop and initializes ab_ahb->userpd_spawned,
+> userpd_ready and userpd_stopped only after the loop. The interrupt is
+> enabled from inside devm_request_threaded_irq(), before it returns, and
+> ath12k_userpd_irq_handler() calls complete() on these completions. The
+> ath12k_ahb object is zeroed by kzalloc(), so an interrupt that arrives in
+> that window calls complete() on a completion whose wait.lock and
+> task_list have not been initialized. That reports a non-static lockdep
+> key and then dereferences an invalid list entry through
+> swake_up_locked().
 > 
-> v4l2_device_register(), called just before the m2m registration, has
-> already set the platform device drvdata to &mdp->v4l2_dev (it only sets
-> it when it is empty, drivers/media/v4l2-core/v4l2-device.c).  An open()
-> landing in this window therefore reaches mtk_mdp_vpu_register(), which
-> takes platform_get_drvdata(pdev) and uses it as a struct mtk_mdp_dev *
-> -- but it is a struct v4l2_device *.  Reading ->vpu_dev at that wrong
-> pointer loads from beyond the end of struct mtk_mdp_dev, into the
-> zeroed tail of the surrounding devres allocation, and yields NULL,
-> which vpu_ipi_register() dereferences:
-> 
->   BUG: KASAN: null-ptr-deref in vpu_ipi_register+0x32/0xc0 [mtk_vpu]
->   Call Trace:
->    <TASK>
->    vpu_ipi_register+0x32/0xc0 [mtk_vpu]
->    mtk_mdp_vpu_register+0x51/0xa0 [mtk_mdp]
->    mtk_mdp_m2m_open+0x77d/0x8d0 [mtk_mdp]
->    v4l2_open+0x11a/0x250
->    chrdev_open+0x159/0x370
->   </TASK>
-> 
-> Move vpu_get_plat_device(), vpu_wdt_reg_handler() and
-> platform_set_drvdata() before v4l2_device_register(), so the video
-> device is only published with the VPU data in place;
-> v4l2_device_register() then finds drvdata already set and leaves it
-> alone.
-> 
-> The failure labels move with the code so that each error path undoes
-> exactly what the completed steps took: vpu_get_plat_device() holds a
-> reference to the VPU device (it looks the VPU up with
-> of_find_device_by_node()), so a failure of vpu_wdt_reg_handler() or
-> v4l2_device_register() now falls into a label that releases it with
-> platform_device_put() before the workqueues are destroyed, and a
-> failed mtk_mdp_register_m2m_device() undoes v4l2_device_register()
-> first -- it must not call mtk_mdp_unregister_m2m_device() because the
-> former frees its own state on failure.
-> 
-> Fixes: c8eb2d7e8202 ("[media] media: Add Mediatek MDP Driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
->  .../media/platform/mediatek/mdp/mtk_mdp_core.c | 39 +++++++++++-----------
->  1 file changed, 20 insertions(+), 19 deletions(-)
-> 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-> mtk-mdp module built from an unmodified v7.3 source.  x86 has no MT8173
-> device tree, so three test-only modules provide the environment: one
-> registers the "mtk-mdp" platform device with a minimal device node, one
-> fakes the VPU platform device, and one holds the probe for 1.5 s with a
-> kretprobe right after vpu_wdt_reg_handler() returns, which is still
-> before platform_set_drvdata().  The natural window is the two statements
-> between video_register_device() and platform_set_drvdata(); it was not
-> tested by itself -- all runs used the window widened to 1.5 s.  A
-> userspace loop opened the published /dev/video2 in that window and
-> produced the report above in 3/3 runs.  With the fix applied the same
-> test gave no report in 1/1 run, and none of the 525 opens produced the
-> driver's "vpu_load_firmware failed" or "mdp_vpu register failed"
-> messages.  The patched run used a module built from this exact patch
-> (default and W=1 builds, no warnings); the failure-path rollback was
-> rechecked against the resources each completed step acquires.
-> checkpatch --strict is clean.  The publish/set_drvdata order is
-> unchanged on master 07aa4b02beee4a45, where the patch applies; the
-> master file differs from the tested v7.3 file only in two
-> devm_kzalloc_obj() lines (:113, :152), outside the patched hunks.
+> Move the three init_completion() calls ahead of the request loop so the
+> completions are initialized before the handler can run.
 > 
 > A reproducer is available privately on request.
 > 
+> Fixes: f73e089745a000b6eb99457f71b47dc862ab221a ("wifi: ath12k: Register various userPD interrupts and save SMEM entries")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
 > 
+> Tested on v7.3 (x86_64, KASAN and lockdep) with the v7.3 ath12k
+> sources built out of tree. The window was widened with a kretprobe
+> that holds each devm_request_threaded_irq() return for one second,
+> and the interrupt was injected with generic_handle_irq(): the
+> unmodified module then reports a non-static lockdep key and a KASAN
+> out-of-bounds read in complete(); with this patch applied, the same
+> run shows neither. The changed object builds with no new warnings
+> (default and W=1) and checkpatch --strict is clean. On master the
+> patch applies and passes checkpatch; it was not built there.
+> 
+>  drivers/net/wireless/ath/ath12k/ahb.c | 7 ++++---
+>  1 file changed, 4 insertions(+), 3 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
