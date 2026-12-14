@@ -1,100 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.164
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244455;
-	b=NFMOAvgu1yFagj92PSDhNzefsoQu9N++ItS1DbMqGNNFiUbxPNgSVyDPgm5nI2HNiNKn
-	 ZIER4/U+j9eIMy1DDSk7N6MzosMps8fjWTcXxH9i+qWU12TmOyuJDRy3f7VzlNYBjQbkd
-	 Sfz5nV9l+RORzC5ofJ1oSEUJdhXjesRiWmBRm+B5+aEOK2lBgrvo+gs8x1+91WAWlX1Iq
-	 mySDzT/Vz5iWHIT9RQdFn2lU9ZQF2tM12LpKNn4cjdyd0/duenIIuc5ylY45FG6y2CJ49
-	 9faTChrvu3EN+OlGNXBzH83I/gMsnInx8V8EJPFFWKukj+eWM7WTymTA6YbTyew2Ytg==
+	t=1797244460;
+	b=ZzhfdMBzt/f81wyUgSul4S3F3kVIDKG76VCbqkAMxKdTiTIKFxolOB7CmzrVDAVjDi0Q
+	 pbA8opgMohKQmgVsFE/ygPitsG6nm3SW1+80x34m0nW3lo3j5W3a1dd+aBVlScPyNKYbI
+	 5KZaULB/ILxNrofvs8/yZPv5A9mP+pVHrLeP9HEIQk+jq650nEskHjc4wdbKYWxyXqT2K
+	 kErsG5OKE/noUgOzbVm7egr+64waa4+zEGkTrmVRW5+z6IVGA0ekrYC9tNSkJCaRWsl4p
+	 JEysW/DB9n6kH9B4HqeUOZNbAHg9MWF9jwLdoX3w6RNTw+DLycJfEsfUjwP6Ql6ruwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244455;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244460;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=m103Yn1zibQp8wwX5tp32nFLiBrsGwhkyI54EaI9Uzk=;
-	b=XjUhPAIBAbvruDJNvlvlYjiQ/1crylmOguiuz9O0j44S8yp7oOR1q2qMURdtNYBv+WDq
-	 AgMxScdOB7kT3LV7Pbzp/fqTL4oDlh9rE44fzmx7cjYst8carJNevW7VhvH4NkFU0W/ay
-	 UBm8PxEBoQR6lXgLLR3XmCMHSsJyvliOVjaI/gWaLdfPDVzuwTddRoGDY5DPrLNtax2KB
-	 A/XNImmgpRyk+PTZBcEE1fSw920S7baChj5/6txFVCDwCKSqNQQBkofpQADNiPt1YTEB0
-	 djnCEJnlkUlmanD0n92qSiH3444m4uBGmTtN9vCvOM6UGmjK6aOwUGM1fD7hyLnDP/Q==
+	bh=o+iwrf5Zo5lbl3Y8+NhHr9ito/cMHsoPL9BHCAcTVgY=;
+	b=sG44sqvTTKJXo7OAHpQWzpCJfjtIxMpRgk4lQ0EHercB79AHuDM4zgFWHXMt9IByqbHq
+	 dv29uBrs03phDk18MI00MWTJKjwNEQ2KXuIBoc0m8PlReK5IC3Yc9a1UwZJYdmFFBgQ1e
+	 SGLmHLIN5NupR68ciqX0t22TDszg/vuiq9l/yX3hRMiIT1jriuNbHPD0l0bLm6qIJYEp0
+	 XhyiVAp3DiCqMIwZfLaAJiOA/no3YJG+uDV4fLtTV7boY9Z0cS9ZEJgJQQRs2384fHmDD
+	 igXoZt+LuQDCGr/+ClO0gXhy/2kox8U9JgRvMzEvsbZqFbjLquSgL0qf/S5w5IRh32g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=N7xb0bWV;
-	arc=none smtp.remote-ip=91.218.175.164
-Received: from mta0.migadu.com (out-164.mta0.migadu.com [91.218.175.164])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G5mpVupC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CFD3606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:34:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CFD3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9636606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:34:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=N7xb0bWV
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=8w5mjwfaWsEVUJobJq27QaX+ztEcn91mhu2w7uXq584=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797244452; v=1; x=1797849252;
- b=N7xb0bWVKGjAMaw2jGtd84XQwinTA5QZdZDW3TD9HDbm2BzPnXHp6UCAsjk06DJSnKCsRYua
- rfkexcASSjRmQTbUtOugBeYj0wz4Dtcs8rj5mh7TElW72VtVsmgaTLeIKabJNMI+VaEOBtF1o0U
- cKwrgmiaZ4ueL4yWVhGvjxUA=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 6c5d5283cae7ae19;
-	Mon, 14 Dec 2026 10:34:06 +0000
-X-Mizu-Trace-ID: 6c5d5283cae7ae19
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 14 Dec 2026 18:33:59 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Miaohe Lin <linmiaohe@huawei.com>,
-	Naoya Horiguchi <nao.horiguchi@gmail.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Alexander Graf <graf@amazon.com>,
-	David Hildenbrand <david@kernel.org>,
-	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
-	Xu Xin <xu.xin@linux.dev>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Byungchul Park <byungchul@sk.com>,
-	Gregory Price <gourry@gourry.net>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Alistair Popple <apopple@nvidia.com>,
-	Michal Hocko <mhocko@kernel.org>,
-	David Rientjes <rientjes@google.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Chris Li <chrisl@kernel.org>, Nhat Pham <nphamcs@gmail.com>,
-	Youngjun Park <youngjun.park@lge.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Nico Pache <nico.pache@linux.dev>,
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
-	Lance Yang <lance.yang@linux.dev>,
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
-	Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
-	Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 05/13] MAINTAINERS: remove inactive MGLRU reviewers
-Message-ID: <ax_GFxmdNpSlLMyo@fedora>
-References: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
- <20261214-cleanup-inactive-mm-maintainers-v2-5-01225afefe67@kernel.org>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G5mpVupC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B17071F0156E;
+	Mon, 14 Dec 2026 10:34:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797244460;
+	bh=o+iwrf5Zo5lbl3Y8+NhHr9ito/cMHsoPL9BHCAcTVgY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=G5mpVupCr5G42WFhvcRcPaitWm4/i/jejimxu7qAF9Cjb61A8e+lXfvFV6bPRUX82
+	 2an2VCl6y3EVlFZipD8aMXcVmX1irZXA1CpAQ3PkSJWTsZHAQK+Hi4lNDxk1UfTAhl
+	 pKTiG8zBwEEtZ9E5dawPvmd7yrKptWHNxNnBYPiM=
+Date: Mon, 14 Dec 2026 11:29:36 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: imlunex2011@gmail.com
+Cc: Dave Penkler <dpenkler@gmail.com>, linux-kernel@vger.kernel.org,
+	Samir <thisissamir04@gmail.com>
+Subject: Re: [PATCH] gpib: nec7210: honor timeout in nec7210_parallel_poll()
+Message-ID: <2026121426-pamperer-geologist-413e@gregkh>
+References: <20261214102517.2075825-1-imlunex2011@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,43 +55,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214-cleanup-inactive-mm-maintainers-v2-5-01225afefe67@kernel.org>
+In-Reply-To: <20261214102517.2075825-1-imlunex2011@gmail.com>
 
-On 12/14/26 at 10:13am, Lorenzo Stoakes (ARM) wrote:
-> Over the past 12 months 651 series touched the MGLRU entry, drawing 2,756
-> replies.
+On Mon, Dec 14, 2026 at 04:25:17PM +0600, imlunex2011@gmail.com wrote:
+> From: Samir <thisissamir04@gmail.com>
 > 
-> Wei Xu - no replies.
-> Yuanchu Xie - 6 replies.
+> ibrpp() starts the board watchdog timer via os_start_timer() before
+> calling parallel_poll(), but nec7210_parallel_poll() waits only for
+> COMMAND_READY_BN and never checks TIMO_NUM. When the interrupt does not
+> arrive, the wait is unbounded and the configured timeout is ignored.
 > 
-> Remove both as reviewers.
+> Wake up on TIMO_NUM and return -ETIMEDOUT when set, matching
+> nec7210_command() and pio_read().
 > 
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Signed-off-by: Samir <thisissamir04@gmail.com>
 > ---
->  MAINTAINERS | 2 --
->  1 file changed, 2 deletions(-)
+>  drivers/gpib/nec7210/nec7210.c | 7 +++++--
+>  1 file changed, 5 insertions(+), 2 deletions(-)
 > 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 354239a012e7..022648fadf97 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -17627,8 +17627,6 @@ R:	Barry Song <baohua@kernel.org>
->  R:	Qi Zheng <qi.zheng@linux.dev>
->  R:	Shakeel Butt <shakeel.butt@linux.dev>
->  R:	Axel Rasmussen <axelrasmussen@google.com>
-> -R:	Yuanchu Xie <yuanchu@google.com>
-> -R:	Wei Xu <weixugc@google.com>
-
-Yuanchu and Wei are always welcome to come back when both of them
-have free time, we can add them back.
-
-Acked-by: Baoquan He <baoquan.he@linux.dev>
-
-
->  R:	Baoquan He <baoquan.he@linux.dev>
->  R:	Baolin Wang <baolin.wang@linux.alibaba.com>
->  L:	linux-mm@kvack.org
-> 
+> diff --git a/drivers/gpib/nec7210/nec7210.c b/drivers/gpib/nec7210/nec7210.c
+> index f15d38dfa4..934cb59147 100644
+> --- a/drivers/gpib/nec7210/nec7210.c
+> +++ b/drivers/gpib/nec7210/nec7210.c
+> @@ -52,12 +52,15 @@ int nec7210_parallel_poll(struct gpib_board *board, struct nec7210_priv *priv, u
+>  
+>  	// execute parallel poll
+>  	write_byte(priv, AUX_EPP, AUXMR);
+> -	// wait for result FIXME: support timeouts
+> -	ret = wait_event_interruptible(board->wait, test_bit(COMMAND_READY_BN, &priv->state));
+> +	ret = wait_event_interruptible(board->wait,
+> +				       test_bit(COMMAND_READY_BN, &priv->state) ||
+> +				       test_bit(TIMO_NUM, &board->status));
+>  	if (ret) {
+>  		dev_dbg(board->gpib_dev, "gpib: parallel poll interrupted\n");
+>  		return -ERESTARTSYS;
+>  	}
+> +	if (test_bit(TIMO_NUM, &board->status))
+> +		return -ETIMEDOUT;
+>  	*result = read_byte(priv, CPTR);
+>  
+>  	return 0;
 > -- 
-> 2.56.1
+> 2.54.0
 > 
+
+Hi,
+
+This is the friendly patch-bot of Greg Kroah-Hartman.  You have sent him
+a patch that has triggered this response.  He used to manually respond
+to these common problems, but in order to save his sanity (he kept
+writing the same thing over and over, yet to different people), I was
+created.  Hopefully you will not take offence and will fix the problem
+in your patch and resubmit it so that it can be accepted into the Linux
+kernel tree.
+
+You are receiving this message because of the following common error(s)
+as indicated below:
+
+- It looks like you did not use your "real" name for the patch on either
+  the Signed-off-by: line, or the From: line (both of which have to
+  match).  Please read the kernel file,
+  Documentation/process/submitting-patches.rst for how to do this
+  correctly.
+
+If you wish to discuss this problem further, or you have questions about
+how to resolve this issue, please feel free to respond to this email and
+Greg will reply once he has dug out from the pending patches received
+from other developers.
+
+thanks,
+
+greg k-h's patch email bot
