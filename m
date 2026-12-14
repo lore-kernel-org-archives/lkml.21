@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254955;
-	b=QyX6pGvTJX0r9nt4xIm/UHJeSO26YpsalR28jkhDqWUHJgcBVRifysU5hNUHUYhCkkCg
-	 i5JVLKxpB/3R8iGfWuUGs5w5l9Rj9wGpSwBbpPzXecWV6CINBhG/Rx4C8cTfRbCPRCMGj
-	 hzR2Ph20I9pTXvrn7gpvQ2nM38JIO3vYTUgF+4BpW2N+ZHF5wK8ldWfcIJfdgVLLhOXUA
-	 eKI9BQARAZu77+oOQ3YD3fZruShmhQubcHvSeIBbm+GeIxyroKtrCgSdIbyKD1cL49oNq
-	 sBfGlsF1Ew5W02SrtNW1sD8k6n1esvKV+E2k/wZbCEKTjCJKrs3zeg4LBFu9CS1IkcQ==
+	t=1797254977;
+	b=csbik4KZiThoL3npmpA3X9ZG/icxib1S7BZ4FyKCoS1HR472k++iXDkCs5/BfSqzo+fp
+	 YW9xolY6EGw3Qp03ByC2Bj27eZYSKaYbAmPuI8hW159Tz0bSCXclL7wP/l1W+t6DLVb9Y
+	 51rx/TSySOZoqBNA/Mbwedhx5d7nGpvRtyCVkccmHZOzP4P5QUYjLlRvJqBIP81FTS5xT
+	 BPkUpQjhPWbV9vNzCNGWyVDLQazYe1silNcqLWq27jcQV8aFYGQ/7N2MGH8UI6oFKYoRx
+	 88NwhkkKK2imircQ6RDOoXTr4+1LdhtxL/RB98a+h3+OGYMV/L8/8ZSEXv/9lyYgOYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254955;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=/FmtseDgh2FrJD93mmUW/NnSCe8ORT/B1RLopPUCywE=;
-	b=KBjbH5TGO/2/1Kh4/rW6k+UTs/yhLuz3jGif1tdTj9EegXJyzem+RUWycqTbNnvEB7zs
-	 vk2JmUDNoixqB7U4T9D7XlrxrA/OjX1oDTpazajjsXY/3amnvSPD3TbS1FfoH3mOf4VQd
-	 tL4/DO5jRL8T6UbyA/w7WWMjBcO3CYzYj7ZnlYbOymVUviAcIZqujDsmNmwpbRjd9oaUj
-	 cjN1VejMcAsFkCqQSXrtYKV2SD+NVIUzRRCRHBtPNyuN3fxX6xwLJOriaKPEOskJHrp/w
-	 RW1OsZWR8wFQ8aBxZeiCC4G6+7dGRsFtGXyn/43wnD3Lf5lBh2IMKajULB7fXQRllnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254977;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=cd0OxoO+OHnUrGQ41s0+LWV9xGDXSqf5tGSsiWRzcRo=;
+	b=mI/C3W2sFedNUKLh401BL8ZX0qVDSEDAiLHkXG3GR5SXrUxZ+ti2I8A2rLqYcGE4bOOW
+	 Tw9t9mjxVdMndAhGJZTG4UFYCXSeu9D5r+j80ITPuB0GZpxLbEd3bammD8WkghJ30w89P
+	 pFShJBVlkObQzDxux3Z6t9DXk60zRnqo/pc7ZB916Mtnt7D7voAhdVH7KxEQsaVfjmKuH
+	 WCocFWP/LmUshihp1nRSURrezs9H/lvMN4GiRZfbpdzXtssHpNXKV9b56qlMMVdin5lRZ
+	 /F/M/eAuv3Jmzx5vWYzVgwmDsn1yZQ0swZwcXnDl1YYFCsv+Ob15HpBdZ7WSPDVplhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZU+SQBXF;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=rHgDYX1p;
+	arc=none smtp.remote-ip=109.224.244.25
+Received: from mail-24425.protonmail.ch (mail-24425.protonmail.ch [109.224.244.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3FAD606A31D;
-	Mon, 14 Dec 2026 13:29:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3FAD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A115E606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:29:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A115E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZU+SQBXF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/F
-	mtseDgh2FrJD93mmUW/NnSCe8ORT/B1RLopPUCywE=; b=ZU+SQBXFV9vLbKfqGI
-	3+Cp4yYXIhfY6LY07IOPAkulBXXFmleHB/FG9avAUNJKcCxqnwRw6fUrKtzZ9XK3
-	eANrMUcdkTF0fwoz5PUyCe49puHlohRjbOfzBeaXZJTtX5sHS40GL4CzdpbLCRs3
-	602yGIWDpCy2vXLNoTlh2pxyY=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wBHJSIC7x9rnFbiOg--.4431S2;
-	Mon, 14 Dec 2026 21:28:34 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Mike Marshall <hubcap@omnibond.com>
-Cc: Martin Brandenburg <martin@omnibond.com>,
-	devel@lists.orangefs.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] orangefs: free bufmap->folio_array in orangefs_bufmap_free()
-Date: Mon, 14 Dec 2026 21:28:34 +0800
-Message-ID: <20261214132834.228009-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=rHgDYX1p
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797254974; x=1797514174;
+	bh=cd0OxoO+OHnUrGQ41s0+LWV9xGDXSqf5tGSsiWRzcRo=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=rHgDYX1pcoI8czaHHofrwMxnq2d4agcFymH3BGhiGzSsO9z1YovavKpCDm2IiDAvw
+	 455JbQbjMqQdUw3j8EW2oXp2qJ52EV93NjBBld+FrhW9ZBenC3nhWUac6jJ+14AzXP
+	 5IzfP/CxLzaEql/c6TjFn+O/QEIJc4XK4/QbJk5Y2/Is6/f9YoCVtwgLbAS9AGSCVJ
+	 jcUINiGIxNYw6q5UjaLs15l7Iokk/oGSLIlMw8yHcmabE48OPf2gSjXnWf9aFk/cUG
+	 Qcfq28hsoAWvzULMilIb0YhS99ajl272L57eyzMweYOFOFEyDIR4vlUWOunUgN4pNy
+	 zrOBfgkV8njjQ==
+Date: Mon, 14 Dec 2026 13:29:28 +0000
+To: "srinivas.pandruvada@linux.intel.com" <srinivas.pandruvada@linux.intel.com>
+From: contectforbusiness@proton.me
+Cc: "jikos@kernel.org" <jikos@kernel.org>, "linux-input@vger.kernel.org" <linux-input@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: [PATCH] HID: intel-ish-hid: ipc: reject non-memory BAR 0 in probe
+Message-ID: <pWLer51gGhfHin9fsN57ZMkUr4FStnHJdJ7DWOQYXDhaFuodn1_AJ5Et1_NhZ0mKgNcB3dT0TvpYq0zWYI9YG6NuW3xolbtAPK-MTc1vC9A=@proton.me>
+Feedback-ID: 147676893:user:proton
+X-Pm-Message-ID: 351bbc886cf845d5c6af4d565593b49bebf97503
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,43 +61,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wBHJSIC7x9rnFbiOg--.4431S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7XFyrJFy5GrWUJw4kKF4UJwb_yoWkAFb_u3
-	4Iyw1xWr4UCrW7Jw1jvrs7tr4kW3WrGwsa9rW2q3W3C343Xr93Wrn7Awn5Xas8Xw13Cr4D
-	Cw43trZ5Cr1fAjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUnTKZJUUUUU==
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gKe7msf7wKU9gAA3n
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-orangefs_bufmap_alloc() allocates bufmap->folio_array via kzalloc_objs(),
-but orangefs_bufmap_free() frees every other array on bufmap without
-freeing bufmap->folio_array, leaking it whenever a bufmap is torn down.
+ish_probe() maps BAR 0 with pcim_iomap_regions() intohw->mem_addr and later=
+ accesses it with raw readl()/
+writel() via ish_reg_read()/ish_reg_write(); the first
+access during probe init is readl() of IPC_REG_HOST_COMM.
+If BAR 0 is an I/O port BAR, pci_iomap() returns a port
+cookie rather than an MMIO mapping, and readl()
+dereferences that tiny cookie instead of issuing port I/O,
+faulting in probe.
 
-Free bufmap->folio_array in orangefs_bufmap_free().
+Normal PCI ID matching never binds this driver to such a
+device, but driver_override can force it: the dummy
+override id gives ent->driver_data =3D=3D 0, which merely
+selects the zeroed ISHTP_DRIVER_DATA_NONE entry, and the
+BAR type is never validated, so probe still proceeds.
 
-Compile-tested only on x86_64.
+Reject the device with -ENODEV unless BAR 0 is
+IORESOURCE_MEM, checked after pcim_enable_device() and
+before pci_set_master() and before the BAR is mapped,
+well before pci_alloc_irq_vectors() and any raw register
+access. This mirrors the existing validation in
+xillybus_pcie and the analogous ioat fix (ioat/xillybus
+pattern), which place the same check between enabling the
+device and mapping its BAR.
 
-Fixes: e61bc5e4d874 ("   bufmap: manage as folios, V2.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+No Fixes tag: this driver never validated the BAR type, and
+no introducing commit is claimed. No syzbot report exists for
+this driver; this is a proactive fix for the same pattern.
+
+Testing: reproduced in QEMU (GitHub Actions run
+https://github.com/thisisforlearn/kproof/actions/runs/48752598298):
+force-binding intel_ish_ipc via driver_override to the
+ne2k_pci device 0000:00:03.0 (I/O-port BAR 0 at port 0xc000)
+page-faults in ish_hw_start (readl of IPC_REG_HOST_COMM on
+the port cookie; CR2=3D0x1c038 =3D 0xc000 + PIO_OFFSET 0x10000 +
+0x38); with this patch the probe rejects the device with
+-ENODEV and no fault. checkpatch --strict: 0 errors;
+git apply --check clean. Harness:
+https://github.com/thisisforlearn/kproof
+
+Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
 ---
- fs/orangefs/orangefs-bufmap.c | 1 +
- 1 file changed, 1 insertion(+)
+=C2=A0drivers/hid/intel-ish-hid/ipc/pci-ish.c | 5 +++++
+=C2=A01 file changed, 5 insertions(+)
 
-diff --git a/fs/orangefs/orangefs-bufmap.c b/fs/orangefs/orangefs-bufmap.c
-index a557e1cf7436..968f868683e1 100644
---- a/fs/orangefs/orangefs-bufmap.c
-+++ b/fs/orangefs/orangefs-bufmap.c
-@@ -193,6 +193,7 @@ orangefs_bufmap_free(struct orangefs_bufmap *bufmap)
- 		bufmap->desc_array[i].folio_array = NULL;
- 		bufmap->desc_array[i].folio_offsets = NULL;
- 	}
-+	kfree(bufmap->folio_array);
- 	kfree(bufmap->page_array);
- 	kfree(bufmap->desc_array);
- 	bitmap_free(bufmap->buffer_index_array);
--- 
-2.43.0
+diff --git a/drivers/hid/intel-ish-hid/ipc/pci-ish.c b/drivers/hid/intel-is=
+h-hid/ipc/pci-ish.c
+index e7196e4..031bc5d 100644
+--- a/drivers/hid/intel-ish-hid/ipc/pci-ish.c
++++ b/drivers/hid/intel-ish-hid/ipc/pci-ish.c
+@@ -196,6 +196,11 @@ static int ish_probe(struct pci_dev *pdev, const struc=
+t pci_device_id *ent)
+=C2=A0 return ret;
+=C2=A0 }
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-
++ if (!(pci_resource_flags(pdev, 0) & IORESOURCE_MEM)) {
++ dev_err(dev, "ISH: BAR 0 is not IORESOURCE_MEM\n");
++ return -ENODEV;
++ }
++
+=C2=A0 /* set PCI host mastering */
+=C2=A0 pci_set_master(pdev);
