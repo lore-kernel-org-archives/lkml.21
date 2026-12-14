@@ -1,73 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797273025;
-	b=FcZR3rcPFYbO8bfQwTctx3+3YkuLLSzdTN6DVHzyPujxqyyLASnAezbLrqRQVvUzNWR/
-	 NFmMy4GnCItCC2XKHsrObMBvJh0l05euD6mSrYlKGyzt/JTLsNmMBN2VEkOv0COWd2YbN
-	 EmTDa2N8kqqWpWd4MxEC5s7yraXDM21ESlLUhOaEXFFhexZAEBI9lkkU+gbqn/Tu81Ubk
-	 kv3C9f+5j7YW1QqTX2/7q9BPKjVTHb+cD/KRXJI/JFcBbcm4glNCB96fU+x77mSGr6UCf
-	 POXdl8m8FeDXhg06d6WD660xhjVz9G0++0bi29Xc2YoObdVnzpJWRjRlWhARjjIqlPA==
+	t=1797273032;
+	b=iZ2GfnSA3dBLWscYKoPV0c2FBMRXdRI90h02V3vBhbVNr0Vq+qNArJvaKj33uDm/aTeB
+	 yOa3yECHiiiQ27Z/6ePUcx/SFWpxERBCmanVU3rx9Wr8zGYeMkf4Wz9Z2NWQjL/EmNp5+
+	 usINyjFnuIsBtd+SidepWQfLfSp6pz4iAqhvPO4TdKu/v7jt7m1OS+8SOT1VhUfpxYpdZ
+	 kaQiD2YRQvt5ob1ilNxLrx8lmDQGFyeeN80qanlS5N1C5okPBK61VLTI5Hbw16LlTTjRa
+	 J3PUU0FEqSz8LD9FkMeDtzQSOQ7+3WMgUDvbeZLteoM0t795XsIR1jxchq4bNvChM5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797273025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273032;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=kTSDLeLYq1qgWvthxLBsdSyBfBof962fqYTWL4pVDk4=;
-	b=Cn+GGp8kQ7ujQ/X8Uxg2szOZAq5+AW4w3qAzCYjxnXCrEjQhP25rDbGBanB/PF5l4axC
-	 wA4d+elhKpQBs5Un4Ly6Db7aZppvgUsJ6ze4A1G7Qg3ecp2z84RjUvgWUXEHHbQb/bZDr
-	 Y8ZCY83ThRqQWdhplaRc8I7hx2X4NGFeQyJNkQaLaf2dJCf3q91jTmx0an6Mo1I7j5Pny
-	 bj7BZ6K0hm7CfmRx3TDC+qpHi2YDgyVHN5ZftUEPjuBYamcjyEghI1GizKxsrtk/kh1LW
-	 dFyNeVeDSR8ahmD8c/6RHSgUGdID0vHLaSaJCMJOGSNcV5qzgWQ415luLh1R2+/h3Mg==
+	bh=zei99ORS3WZXdCCr2ZFky272gOwOoLw1PuaSuG/OezU=;
+	b=1/nlTXLirnQ8L4GLgd1TSZSpVYn2OWmSc1qJ+VAc7PW4WS0rxgq1fshmuJFjWs5ntJlG
+	 SFxa4lbG5JeB/p4nKdqMdl6mifo41SJqnQ0kUPo0rpMHXfFIHDDyQyV31dVDZNALwkw4x
+	 BW5K6tHX9H9EgEKpy3Ffm8w5/1eIwqPQgdP9JtrUOiC2UTeQaeOWUX2vslES9raY8fq66
+	 sBnXjnqRPgQVrj8Kdi2Zix2X9pgf5mZvP0o8B1PPz8mrZ3qOEE3uAz5X1nl2MBYbbOb87
+	 kanzl9yOH66xTUjr2qi0UkvgkYGm6UV3hv7hirjt9+rMMTPeBbHs5L6aJdbWV+prxPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--dmatlack.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c96pb7cj;
-	arc=none smtp.remote-ip=209.85.161.71
-Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FfRiLOpy;
+	arc=none smtp.remote-ip=209.85.161.72
+Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 319A1606A33A
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:30:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 319A1606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76863606A680
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:30:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76863606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dmatlack.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c96pb7cj
-Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-71c7c96d9e7so660523eaf.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:30:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FfRiLOpy
+Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-6dd94f8fa25so3168901eaf.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:30:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797273024; x=1797877824; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797273030; x=1797877830; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kTSDLeLYq1qgWvthxLBsdSyBfBof962fqYTWL4pVDk4=;
-        b=c96pb7cjIwURsvunCMdQ2NYWCGqdkIdVuZuNWyAhZcJaEGxsjxTEL7kx2YvPYHPQGf
-         VsO18ZIUHqV1YeIupcucaNwi1a0qwI5iWFxAY8fHDnK/bJU9OTC/EY6gYoHbKOEFgx8n
-         ALsFp/lXg3XtFkr/6y5YbOMB3/FeEWNP6t6fExz2grwi9OhSvjGyXCGHDpyVxiXuwxd+
-         nb3AL9clMPrNcO8sefwsnQCoXj8DG5pRN+pviAOuM1ibk6MM66RDb31PjEIUZufzugeC
-         2JeISS4lwtKyyUPSkLmH5+to1YekNEttwcOBNcFcwLnDfJh79fMOZcT1pEXM+vY/PwQ2
-         ZHEA==
+        bh=zei99ORS3WZXdCCr2ZFky272gOwOoLw1PuaSuG/OezU=;
+        b=FfRiLOpyTyHqZkAXjN5AlW5NYVzWxj4yb6/5U+EnAhWTecGD27J0qcRdrLAJzVr+pQ
+         JrsvUfXLhg1gYrrgxje9DszJhsW+LMD8fYQMBa+eEKO+lM4dxvTmLo7xWHneAO+xhHcI
+         /43zi0AJ6GjmBvixD88mN5nTU3aj2FXJ9zJRu33dDEcaizK9d/uAqhsilTzCBUeDHqnL
+         NFqEYLdIAoHsEf6j3a3RJppsSFvHF/+rECEGA1P10YMnddR6iNO9axJidggmGorAcbqb
+         WxXBHtSW6BWRKEgF6O61nrowNb2cMeMbpuxH8t5hcIbxP7GANkfodxn32qYG4O14HYrt
+         19fg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797273024; x=1797877824;
+        d=1e100.net; s=20260707; t=1797273030; x=1797877830;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kTSDLeLYq1qgWvthxLBsdSyBfBof962fqYTWL4pVDk4=;
-        b=NdTbHcJHJJxQNQUgM2XhxZ9bTyz0o2U3UwPgOtKcx6pvZefWKq3gUVnPfJ1XsRxDwx
-         IkZtYN85jbUcFQMY+pDGL2vJDtHCJwkIY/2eQfhz84Dw+FnDFOulZLmGDP7cT6kdUx2/
-         VnqDja7NAagPnnYPCA9o4MIh8taYwHZczeeyU82EkluqwKKqQkmM1zeNCXQeACxyc+7s
-         gEpz4sOhLTUnxz4218jNLCEds/AKjzMJ9wpDBBVAK1ostqPEc1Ha2ZEhYIyzKU/L408X
-         0WyyqS5jdY8NhYZhVNH0D1TRjfDyz4vhqUGkJLeDDOWhw/Uzt0eXFhdK13DPObqtQLQ+
-         Ow3A==
-X-Gm-Message-State: APuU4Z9/XNhIX6XcUo1/85z9ZQpN2O6tztccpKBGrppSPh/o4fR2i2CZ
-	r0b1zTePzvQVXDrFo4O/DSSmHHk6NrgOIYykA+vCcUD2ksNSp/SL6g4or2mQw14v4nur7ovpofb
-	L++cA82d6+svI9XPanIobBSvGhV68n8BL3f0mkhOz0A98h/2fQelG5SB2feQn43y9LolTjXTMpl
-	aUL/uTgtfxjKta9cauiaIoAedlBfhhTPxuCehdgc0b/y8qZa45/d8O5Cs=
-X-Received: from ilbep9-n2.prod.google.com ([2002:a05:6e02:2a09:20b0:51f:7667:1233])
+        bh=zei99ORS3WZXdCCr2ZFky272gOwOoLw1PuaSuG/OezU=;
+        b=j8ofYBwF4Wlur+q2hfKfg5QdfVKl4PsD7DNpiyrvd5oYZGhaRIzvSAo8Mm9ZVMxQxp
+         XOQmlawX8veAZS1jrlazcJvKVggBknEYiUP2Opv7Bmq9AqPaCxZTuLIFj4Z/clold7PY
+         nAXZxmof0BWQW10ODBS3ioPmliaPu73aDXkVvSE3D7Bmuyqs9d7SyMxGRG61t9DZW04e
+         fsmW0154SBSonyGV67alkE6ftvdNMqKp6uOU30M4D3UHfT6A9IhNDttNuPI+YnecyD2D
+         PBBWwLmtM8dW39fhXIGXmoM6ndaqHJIjpiikh9pqauYcAPNpjpRyQF/h3hivnCMt4eDz
+         OKJA==
+X-Gm-Message-State: APuU4Z+VSMS99JvPDODJ9YExNAYxjmEkslJhVVrBiKI+6pYdLSTs5VqO
+	s1+5BH4hSKmdK7h+gOVswcWGDzqBl48Xuk6Jv8+Ltp6ULBY/KMUOkBdj9a4jA77NkHbOMlEwlYv
+	HvUHTZ61tGPj5Q3h5PsaH99VyLJNmM4wO3xGBy/vuSev+/ewXB+7OeOmcdx1b/7Lkw+qzQXBJbY
+	4DKse30SoBNv/xV30i4q/xtYG5C0vpEPTNys57hqris3svjfpfMosPbu4=
+X-Received: from ioid3.prod.google.com ([2002:a05:6602:1843:b0:9c7:5697:9ad7])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:7095:10b0:71a:f082:3c7b with SMTP id 006d021491bc7-71c7a8c7d41mr981568eaf.52.1797273023912;
- Mon, 14 Dec 2026 10:30:23 -0800 (PST)
-Date: Mon, 14 Dec 2026 18:29:25 +0000
+ 2002:a05:6820:252:b0:71a:f14b:df48 with SMTP id 006d021491bc7-71c6a27a8efmr4132042eaf.59.1797273029897;
+ Mon, 14 Dec 2026 10:30:29 -0800 (PST)
+Date: Mon, 14 Dec 2026 18:29:30 +0000
 In-Reply-To: <20261214182938.3188494-1-dmatlack@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -80,8 +80,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261214182938.3188494-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214182938.3188494-7-dmatlack@google.com>
-Subject: [PATCH v2 06/18] selftests/liveupdate: Support test definitions in vmtest.sh
+Message-ID: <20261214182938.3188494-12-dmatlack@google.com>
+Subject: [PATCH v2 11/18] selftests/liveupdate: pci: Add a test with an
+ endpoint below a root port
 From: David Matlack <dmatlack@google.com>
 To: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
 	linux-pci@vger.kernel.org, linux-riscv@lists.infradead.org, 
@@ -98,224 +99,946 @@ Cc: Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
 	Vipin Sharma <vipinsh@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Allow a test to be described by a <test>.vmtest.sh file, which
-vmtest.sh sources. A test definition can set the test binary to run and
-the arguments to pass to it, extra QEMU arguments, the QEMU timeout, and
-a host-side check to run after the test passes in the VM. vmtest.sh
-writes the arguments to /test_args in the initrds, and init passes them
-to the test binary in both stages.
+Add the first PCI Live Update selftest, which preserves a PCI device
+across a Live Update in a QEMU VM and checks that the PCI core keeps
+it, and the bridges above it, running.
 
-This lets tests that need more than the default VM, e.g. a specific PCI
-topology, keep their setup out of vmtest.sh. Test definitions can also
-live in subdirectories, e.g. "vmtest.sh -T pci/root_port".
+The test builds a topology with two root ports and an IGB endpoint below
+each. It preserves one endpoint with the test driver, and binds the
+other (the control) to the test driver without preserving it. The next
+kernel then checks that:
+
+ - The preserved endpoint and the root port above it keep their BDF,
+   bus numbers, Bus Master Enable, ARI Forwarding Enable and ACS
+   controls, both before and after the test driver probes and finishes
+   the endpoint.
+
+ - The test driver sees the preserved endpoint as incoming-preserved at
+   probe time, and no longer after the session is finished.
+
+ - The control endpoint had Bus Master Enable cleared during kexec.
+
+The test binary, pci/luo_pci_test, takes the endpoints to preserve and
+to use as a control as arguments, and binds them to the test driver with
+driver_override in both kernels. Endpoints are named by their path
+from the root bus, so that tests do not depend on bus numbers.
+pci_vmtest_lib.sh provides helpers to build QEMU topologies and name the
+endpoints, for this test and the ones to follow.
+
+Add the Kconfig options that the PCI tests need to the Live Update
+selftests' config files.
+
+The test runs on x86_64 (q35), arm64 (virt) and riscv64 (virt). On
+arm64 and riscv64, QEMU's virt machine leaves bus numbers to the kernel,
+so every test there also goes through the PCI core's bus number
+preservation.
 
 Signed-off-by: David Matlack <dmatlack@google.com>
-Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
+Acked-by: Pasha Tatashin <tatashin@kernel.org>
 ---
- tools/testing/selftests/liveupdate/init.c    | 49 +++++++++++++++++++-
- tools/testing/selftests/liveupdate/vmtest.sh | 44 +++++++++++++++---
- 2 files changed, 84 insertions(+), 9 deletions(-)
+ tools/testing/selftests/liveupdate/Makefile   |   1 +
+ tools/testing/selftests/liveupdate/config     |   4 +
+ .../selftests/liveupdate/config.aarch64       |   1 +
+ .../selftests/liveupdate/config.riscv64       |   1 +
+ .../selftests/liveupdate/pci/luo_pci_test.c   | 759 ++++++++++++++++++
+ .../liveupdate/pci/pci_vmtest_lib.sh          |  64 ++
+ .../liveupdate/pci/root_port.vmtest.sh        |   7 +
+ 7 files changed, 837 insertions(+)
+ create mode 100644 tools/testing/selftests/liveupdate/pci/luo_pci_test.c
+ create mode 100644 tools/testing/selftests/liveupdate/pci/pci_vmtest_lib.sh
+ create mode 100644 tools/testing/selftests/liveupdate/pci/root_port.vmtest.sh
 
-diff --git a/tools/testing/selftests/liveupdate/init.c b/tools/testing/selftests/liveupdate/init.c
-index 824c9da2facf..bcb401295801 100644
---- a/tools/testing/selftests/liveupdate/init.c
-+++ b/tools/testing/selftests/liveupdate/init.c
-@@ -19,6 +19,8 @@
- #define KERNEL_IMAGE "/kernel"
- #define INITRD_IMAGE "/initrd.img"
- #define TEST_BINARY "/test_binary"
-+#define TEST_ARGS "/test_args"
-+#define MAX_TEST_ARGS 32
+diff --git a/tools/testing/selftests/liveupdate/Makefile b/tools/testing/selftests/liveupdate/Makefile
+index 82e7ea3f9314..48ae0a768c80 100644
+--- a/tools/testing/selftests/liveupdate/Makefile
++++ b/tools/testing/selftests/liveupdate/Makefile
+@@ -13,6 +13,7 @@ TEST_GEN_PROGS_EXTENDED += luo_kexec_simple
+ TEST_GEN_PROGS_EXTENDED += luo_multi_session
+ TEST_GEN_PROGS_EXTENDED += luo_stress_sessions
+ TEST_GEN_PROGS_EXTENDED += luo_stress_files
++TEST_GEN_PROGS_EXTENDED += pci/luo_pci_test
  
- static int mount_filesystems(void)
- {
-@@ -95,21 +97,64 @@ static int kexec_load(void)
- 	return err;
- }
+ TEST_FILES += do_kexec.sh
  
+diff --git a/tools/testing/selftests/liveupdate/config b/tools/testing/selftests/liveupdate/config
+index 016d009dba13..29fcfbcb7542 100644
+--- a/tools/testing/selftests/liveupdate/config
++++ b/tools/testing/selftests/liveupdate/config
+@@ -8,5 +8,9 @@ CONFIG_KEXEC_HANDOVER_DEBUG=y
+ CONFIG_LIVEUPDATE=y
+ CONFIG_LIVEUPDATE_TEST=y
+ CONFIG_MEMFD_CREATE=y
++CONFIG_MODULES=y
++CONFIG_PCI=y
++CONFIG_PCIEPORTBUS=y
++CONFIG_PCI_LIVEUPDATE=y
+ CONFIG_TMPFS=y
+ CONFIG_SHMEM=y
+diff --git a/tools/testing/selftests/liveupdate/config.aarch64 b/tools/testing/selftests/liveupdate/config.aarch64
+index 445716403925..3aaa919a80b6 100644
+--- a/tools/testing/selftests/liveupdate/config.aarch64
++++ b/tools/testing/selftests/liveupdate/config.aarch64
+@@ -1,2 +1,3 @@
++CONFIG_PCI_HOST_GENERIC=y
+ CONFIG_SERIAL_AMBA_PL011=y
+ CONFIG_SERIAL_AMBA_PL011_CONSOLE=y
+diff --git a/tools/testing/selftests/liveupdate/config.riscv64 b/tools/testing/selftests/liveupdate/config.riscv64
+index edbc551199b0..ab5ade373f11 100644
+--- a/tools/testing/selftests/liveupdate/config.riscv64
++++ b/tools/testing/selftests/liveupdate/config.riscv64
+@@ -1,3 +1,4 @@
++CONFIG_PCI_HOST_GENERIC=y
+ CONFIG_SERIAL_8250=y
+ CONFIG_SERIAL_8250_CONSOLE=y
+ CONFIG_SERIAL_OF_PLATFORM=y
+diff --git a/tools/testing/selftests/liveupdate/pci/luo_pci_test.c b/tools/testing/selftests/liveupdate/pci/luo_pci_test.c
+new file mode 100644
+index 000000000000..d76174968570
+--- /dev/null
++++ b/tools/testing/selftests/liveupdate/pci/luo_pci_test.c
+@@ -0,0 +1,759 @@
++// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * Split the contents of TEST_ARGS, if it exists, into @args at whitespace.
-+ * Returns the number of arguments, or -1 on error.
++ * Preserve a PCI device across a Live Update and check that the PCI core keeps
++ * it, and the bridges above it, running.
++ *
++ * The test takes the following options, which must be the same in both
++ * stages except for -s:
++ *
++ *   -s <stage>       1 before the Live Update, 2 after it.
++ *   -p <path>        Endpoint to preserve.
++ *   -c <path>        Optional. Endpoint to bind to the test driver but not
++ *                    preserve.
++ *
++ * A <path> identifies a device independently of bus numbers: a device on the
++ * root bus followed by the device.function of each device below it, e.g.
++ * 0000:00:02.0/00.0 is function 0 of device 0 below the bridge at 0000:00:02.0.
++ *
++ * Stage 1 snapshots the config space of the endpoints and of all bridges above
++ * them, and preserves the endpoint. Stage 2 checks the devices against the
++ * snapshot before binding them to the test driver, after the driver retrieves
++ * them, and after the session is finished.
++ *
++ * Copyright (c) 2026, Google LLC.
++ * David Matlack <dmatlack@google.com>
 + */
-+static int read_test_args(char *buf, size_t size, char **args, int max)
-+{
-+	int fd, nr_args = 0;
-+	ssize_t len;
-+	char *p;
 +
-+	fd = open(TEST_ARGS, O_RDONLY);
++#include <fcntl.h>
++#include <stdbool.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/ioctl.h>
++#include <sys/mount.h>
++#include <sys/stat.h>
++#include <sys/syscall.h>
++#include <unistd.h>
++
++#include <linux/pci_regs.h>
++
++#include <libliveupdate.h>
++
++#include "luo_pci_test_driver.h"
++
++#define STATE_SESSION_NAME	"lupci_state"
++#define STATE_MEMFD_TOKEN	1
++#define DATA_SESSION_NAME	"lupci_data"
++#define DATA_MEMFD_TOKEN	1
++#define DEVICE_SESSION_NAME	"lupci_devices"
++#define DEVICE_TOKEN		1
++
++#define CONFIG_SIZE		4096
++#define MAX_DEVICES		32
++#define BDF_LEN			12	/* DDDD:BB:dd.f */
++
++enum role {
++	ROLE_PRESERVED,
++	ROLE_CONTROL,
++};
++
++struct pci_snapshot {
++	char bdf[BDF_LEN + 1];
++	enum role role;
++	bool endpoint;		/* Named by a path, not an upstream bridge */
++	bool bridge;
++	uint16_t vendor;
++	uint16_t device;
++	uint16_t command;
++	uint8_t secondary;
++	uint8_t subordinate;
++	uint16_t pcie;		/* Capability offsets, 0 if not present */
++	uint16_t acs;
++	uint16_t devctl2;
++	uint16_t acs_ctrl;
++};
++
++static struct pci_snapshot devices[MAX_DEVICES];
++static int nr_devices;
++
++/* Stage 2 snapshot, taken before the test driver is loaded. */
++static struct pci_snapshot before[MAX_DEVICES];
++static int nr_before;
++
++static const char *opt_preserve = "";
++static const char *opt_control = "";
++
++/* strcspn(), which nolibc lacks. */
++static size_t span_until(const char *s, const char *reject)
++{
++	size_t len = 0;
++
++	while (s[len] && !strchr(reject, s[len]))
++		len++;
++
++	return len;
++}
++
++static int parse_args(int argc, char *argv[])
++{
++	int stage = 1;
++	int opt;
++
++	while ((opt = getopt(argc, argv, "s:p:c:")) != -1) {
++		switch (opt) {
++		case 's':
++			stage = atoi(optarg);
++			break;
++		case 'p':
++			opt_preserve = optarg;
++			break;
++		case 'c':
++			opt_control = optarg;
++			break;
++		default:
++			ksft_exit_fail_msg("Unknown option\n");
++		}
++	}
++
++	if (stage != 1 && stage != 2)
++		ksft_exit_fail_msg("Invalid stage (-s)\n");
++	if (!opt_preserve[0])
++		ksft_exit_fail_msg("No device to preserve (-p)\n");
++
++	return stage;
++}
++
++static void mount_sysfs(void)
++{
++	mkdir("/sys", 0755);
++	if (mount("sysfs", "/sys", "sysfs", 0, NULL) < 0 && errno != EBUSY)
++		fail_exit("mount sysfs");
++}
++
++static void write_string(const char *path, const char *s)
++{
++	ssize_t len = strlen(s);
++	int fd;
++
++	fd = open(path, O_WRONLY);
++	if (fd < 0 || write(fd, s, len) != len)
++		fail_exit("write %s to %s", s, path);
++
++	close(fd);
++}
++
++/* Bind @bdf to the test driver, which only binds through driver_override. */
++static void bind_device(const char *bdf)
++{
++	char path[96];
++
++	snprintf(path, sizeof(path), "/sys/bus/pci/drivers/%s/%s",
++		 LUO_PCI_TEST_DRIVER, bdf);
++	if (!access(path, F_OK))
++		return;
++
++	snprintf(path, sizeof(path), "/sys/bus/pci/devices/%s/driver", bdf);
++	if (!access(path, F_OK))
++		fail_exit("%s is bound to another driver", bdf);
++
++	snprintf(path, sizeof(path), "/sys/bus/pci/devices/%s/driver_override",
++		 bdf);
++	write_string(path, LUO_PCI_TEST_DRIVER);
++	write_string("/sys/bus/pci/drivers_probe", bdf);
++
++	snprintf(path, sizeof(path), "/sys/bus/pci/drivers/%s/%s",
++		 LUO_PCI_TEST_DRIVER, bdf);
++	if (access(path, F_OK))
++		fail_exit("Failed to bind %s to %s", bdf, LUO_PCI_TEST_DRIVER);
++}
++
++static void bind_endpoints(const struct pci_snapshot *devs, int nr)
++{
++	int i;
++
++	for (i = 0; i < nr; i++) {
++		if (devs[i].endpoint)
++			bind_device(devs[i].bdf);
++	}
++}
++
++static void load_module(void)
++{
++	int fd, ret;
++
++	fd = open(LUO_PCI_TEST_MODULE, O_RDONLY);
 +	if (fd < 0)
++		fail_exit("open %s", LUO_PCI_TEST_MODULE);
++
++	ret = syscall(__NR_finit_module, fd, "", 0);
++	if (ret < 0 && errno != EEXIST)
++		fail_exit("finit_module %s", LUO_PCI_TEST_MODULE);
++
++	close(fd);
++}
++
++static int read_config(const char *bdf, uint8_t *cfg)
++{
++	char path[64];
++	ssize_t n;
++	int fd, len = 0;
++
++	memset(cfg, 0, CONFIG_SIZE);
++
++	snprintf(path, sizeof(path), "/sys/bus/pci/devices/%s/config", bdf);
++	fd = open(path, O_RDONLY);
++	if (fd < 0)
++		return -errno;
++
++	while (len < CONFIG_SIZE) {
++		n = read(fd, cfg + len, CONFIG_SIZE - len);
++		if (n <= 0)
++			break;
++		len += n;
++	}
++
++	close(fd);
++	return len;
++}
++
++static uint16_t cfg16(const uint8_t *cfg, int pos)
++{
++	return cfg[pos] | cfg[pos + 1] << 8;
++}
++
++static uint32_t cfg32(const uint8_t *cfg, int pos)
++{
++	return cfg16(cfg, pos) | (uint32_t)cfg16(cfg, pos + 2) << 16;
++}
++
++static uint16_t find_cap(const uint8_t *cfg, uint8_t id)
++{
++	int ttl = 48;
++	uint8_t pos;
++
++	if (!(cfg16(cfg, PCI_STATUS) & PCI_STATUS_CAP_LIST))
 +		return 0;
 +
-+	len = read(fd, buf, size - 1);
-+	close(fd);
-+	if (len < 0)
-+		return -1;
-+	buf[len] = 0;
++	pos = cfg[PCI_CAPABILITY_LIST] & ~3;
++	while (pos && ttl--) {
++		if (cfg[pos + PCI_CAP_LIST_ID] == id)
++			return pos;
++		pos = cfg[pos + PCI_CAP_LIST_NEXT] & ~3;
++	}
 +
-+	for (p = buf; *p; ) {
-+		if (*p == ' ' || *p == '\n') {
-+			*p++ = 0;
++	return 0;
++}
++
++static uint16_t find_ext_cap(const uint8_t *cfg, int len, uint16_t id)
++{
++	int ttl = (CONFIG_SIZE - PCI_CFG_SPACE_SIZE) / 8;
++	uint16_t pos = PCI_CFG_SPACE_SIZE;
++	uint32_t header;
++
++	while (pos && pos + 4 <= len && ttl--) {
++		header = cfg32(cfg, pos);
++		if (!header)
++			return 0;
++		if (PCI_EXT_CAP_ID(header) == id)
++			return pos;
++		pos = PCI_EXT_CAP_NEXT(header);
++	}
++
++	return 0;
++}
++
++static void take_snapshot(struct pci_snapshot *dev)
++{
++	uint8_t cfg[CONFIG_SIZE];
++	int len;
++
++	len = read_config(dev->bdf, cfg);
++	if (len < PCI_CFG_SPACE_SIZE)
++		fail_exit("Failed to read config space of %s", dev->bdf);
++
++	dev->vendor = cfg16(cfg, PCI_VENDOR_ID);
++	dev->device = cfg16(cfg, PCI_DEVICE_ID);
++	dev->command = cfg16(cfg, PCI_COMMAND);
++	dev->bridge = (cfg[PCI_HEADER_TYPE] & PCI_HEADER_TYPE_MASK) == PCI_HEADER_TYPE_BRIDGE;
++	dev->secondary = dev->bridge ? cfg[PCI_SECONDARY_BUS] : 0;
++	dev->subordinate = dev->bridge ? cfg[PCI_SUBORDINATE_BUS] : 0;
++
++	dev->pcie = find_cap(cfg, PCI_CAP_ID_EXP);
++	dev->devctl2 = dev->pcie ? cfg16(cfg, dev->pcie + PCI_EXP_DEVCTL2) : 0;
++
++	dev->acs = find_ext_cap(cfg, len, PCI_EXT_CAP_ID_ACS);
++	/* Ignore a truncated ACS capability. */
++	if (dev->acs + PCI_ACS_CTRL + 2 > len)
++		dev->acs = 0;
++	dev->acs_ctrl = dev->acs ? cfg16(cfg, dev->acs + PCI_ACS_CTRL) : 0;
++}
++
++static struct pci_snapshot *find_device(const char *bdf)
++{
++	int i;
++
++	for (i = 0; i < nr_devices; i++) {
++		if (!strcmp(devices[i].bdf, bdf))
++			return &devices[i];
++	}
++
++	return NULL;
++}
++
++static struct pci_snapshot *add_device(const char *bdf, enum role role)
++{
++	struct pci_snapshot *dev = find_device(bdf);
++
++	if (dev) {
++		/* A bridge shared with a preserved endpoint is preserved. */
++		if (role == ROLE_PRESERVED)
++			dev->role = ROLE_PRESERVED;
++		return dev;
++	}
++
++	if (nr_devices == MAX_DEVICES)
++		fail_exit("Too many devices");
++
++	dev = &devices[nr_devices++];
++	memset(dev, 0, sizeof(*dev));
++	snprintf(dev->bdf, sizeof(dev->bdf), "%s", bdf);
++	dev->role = role;
++	return dev;
++}
++
++/* Find the device at @devfn (e.g. "00.0") on the secondary bus of @parent. */
++static void find_child(const char *parent, const char *devfn, size_t devfn_len,
++		       char *child)
++{
++	uint8_t cfg[CONFIG_SIZE];
++	char sysfs[64];
++
++	if (devfn_len != 4 || devfn[2] != '.')
++		fail_exit("Invalid device.function %.*s", (int)devfn_len, devfn);
++
++	if (read_config(parent, cfg) < PCI_CFG_SPACE_SIZE)
++		fail_exit("Failed to read config space of %s", parent);
++
++	if ((cfg[PCI_HEADER_TYPE] & PCI_HEADER_TYPE_MASK) != PCI_HEADER_TYPE_BRIDGE)
++		fail_exit("%s is not a bridge", parent);
++
++	/* A bridge's secondary bus must be numbered above its own bus. */
++	if (cfg[PCI_SECONDARY_BUS] <= strtoul(parent + 5, NULL, 16))
++		fail_exit("%s has an invalid secondary bus number (0x%02x)", parent,
++			  cfg[PCI_SECONDARY_BUS]);
++
++	snprintf(child, BDF_LEN + 1, "%04lx:%02x:", strtoul(parent, NULL, 16),
++		 cfg[PCI_SECONDARY_BUS]);
++	memcpy(child + 8, devfn, devfn_len);
++	child[BDF_LEN] = 0;
++
++	snprintf(sysfs, sizeof(sysfs), "/sys/bus/pci/devices/%s", child);
++	if (access(sysfs, F_OK))
++		fail_exit("No device %.*s below %s", (int)devfn_len, devfn, parent);
++}
++
++/* Add every device along @path, and mark the last one as an endpoint. */
++static void add_path(const char *path, enum role role)
++{
++	char bdf[BDF_LEN + 1];
++	const char *p = path;
++	char sysfs[64];
++	size_t n;
++
++	n = span_until(p, "/");
++	if (n != BDF_LEN)
++		fail_exit("Invalid device path %s", path);
++
++	memcpy(bdf, p, BDF_LEN);
++	bdf[BDF_LEN] = 0;
++
++	snprintf(sysfs, sizeof(sysfs), "/sys/bus/pci/devices/%s", bdf);
++	if (access(sysfs, F_OK))
++		fail_exit("No device %s", bdf);
++
++	add_device(bdf, role);
++	p += n;
++
++	while (*p == '/') {
++		char child[BDF_LEN + 1];
++
++		p++;
++		n = span_until(p, "/");
++		find_child(bdf, p, n, child);
++		memcpy(bdf, child, sizeof(bdf));
++		add_device(bdf, role);
++		p += n;
++	}
++
++	find_device(bdf)->endpoint = true;
++}
++
++static int format_snapshot(const struct pci_snapshot *dev, char *buf, size_t size)
++{
++	return snprintf(buf, size,
++			"bdf=%s role=%s endpoint=%d bridge=%d id=0x%04x device=0x%04x "
++			"cmd=0x%04x sec=0x%02x sub=0x%02x pcie=0x%x acs=0x%x "
++			"devctl2=0x%04x acsctrl=0x%04x\n",
++			dev->bdf, dev->role == ROLE_PRESERVED ? "preserved" : "control",
++			dev->endpoint, dev->bridge, dev->vendor, dev->device,
++			dev->command, dev->secondary, dev->subordinate, dev->pcie,
++			dev->acs, dev->devctl2, dev->acs_ctrl);
++}
++
++static unsigned long get_field(const char *line, const char *key)
++{
++	const char *p = strstr(line, key);
++
++	if (!p)
++		fail_exit("Snapshot is missing %s", key);
++
++	return strtoul(p + strlen(key), NULL, 0);
++}
++
++static void parse_snapshots(const char *text)
++{
++	struct pci_snapshot *dev;
++	const char *p = text;
++	char line[512];
++	size_t len;
++
++	while (*p) {
++		len = span_until(p, "\n");
++		if (len >= sizeof(line))
++			fail_exit("Snapshot line is too long");
++
++		memcpy(line, p, len);
++		line[len] = 0;
++		p += len;
++		if (*p == '\n')
++			p++;
++
++		if (!strstr(line, "bdf="))
++			continue;
++
++		if (nr_devices == MAX_DEVICES)
++			fail_exit("Too many devices in snapshot");
++
++		dev = &devices[nr_devices++];
++		memset(dev, 0, sizeof(*dev));
++		memcpy(dev->bdf, strstr(line, "bdf=") + 4, BDF_LEN);
++		dev->role = strstr(line, "role=preserved") ? ROLE_PRESERVED : ROLE_CONTROL;
++		dev->endpoint = get_field(line, "endpoint=");
++		dev->bridge = get_field(line, "bridge=");
++		dev->vendor = get_field(line, "id=");
++		dev->device = get_field(line, "device=");
++		dev->command = get_field(line, "cmd=");
++		dev->secondary = get_field(line, "sec=");
++		dev->subordinate = get_field(line, "sub=");
++		dev->pcie = get_field(line, "pcie=");
++		dev->acs = get_field(line, "acs=");
++		dev->devctl2 = get_field(line, "devctl2=");
++		dev->acs_ctrl = get_field(line, "acsctrl=");
++	}
++}
++
++static int get_device_fd(int ctl_fd, const char *bdf)
++{
++	struct luo_pci_test_device dev = {};
++	unsigned int domain, bus, slot, func;
++	int fd;
++
++	domain = strtoul(bdf, NULL, 16);
++	bus = strtoul(bdf + 5, NULL, 16);
++	slot = strtoul(bdf + 8, NULL, 16);
++	func = strtoul(bdf + 11, NULL, 16);
++
++	dev.domain = domain;
++	dev.bdf = bus << 8 | slot << 3 | func;
++
++	fd = ioctl(ctl_fd, LUO_PCI_TEST_GET_DEVICE_FD, &dev);
++	if (fd < 0)
++		fail_exit("Failed to get a file for %s. Is it bound to the test driver?", bdf);
++
++	return fd;
++}
++
++static uint16_t get_status(int fd, const char *bdf)
++{
++	struct luo_pci_test_device dev = {};
++	char actual[BDF_LEN + 1];
++
++	if (ioctl(fd, LUO_PCI_TEST_GET_STATUS, &dev) < 0)
++		fail_exit("LUO_PCI_TEST_GET_STATUS for %s", bdf);
++
++	snprintf(actual, sizeof(actual), "%04x:%02x:%02x.%x", dev.domain,
++		 dev.bdf >> 8, (dev.bdf >> 3) & 0x1f, dev.bdf & 7);
++	if (strcmp(actual, bdf))
++		fail_exit("Expected device %s, got %s", bdf, actual);
++
++	return dev.flags;
++}
++
++static int nr_failures;
++
++#define check(cond, fmt, ...) do {						\
++	if (!(cond)) {								\
++		ksft_print_msg("FAIL: " fmt "\n", ##__VA_ARGS__);		\
++		nr_failures++;							\
++	}									\
++} while (0)
++
++/*
++ * Check the devices against the stage 1 snapshot. If @taken is NULL, check
++ * their current state. Otherwise check the snapshots in @taken, which were
++ * taken in the same order as the stage 1 snapshot.
++ */
++static void check_devices(const char *when, const struct pci_snapshot *taken)
++{
++	struct pci_snapshot now;
++	int i;
++
++	ksft_print_msg("[STAGE 2] Checking devices %s\n", when);
++
++	for (i = 0; i < nr_devices; i++) {
++		const struct pci_snapshot *dev = &devices[i];
++
++		if (taken) {
++			now = taken[i];
++			check(!strcmp(now.bdf, dev->bdf), "%s: Device moved to %s",
++			      dev->bdf, now.bdf);
++		} else {
++			now = *dev;
++			take_snapshot(&now);
++		}
++
++		check(now.vendor == dev->vendor && now.device == dev->device,
++		      "%s: ID changed from %04x:%04x to %04x:%04x", dev->bdf,
++		      dev->vendor, dev->device, now.vendor, now.device);
++
++		if (dev->role == ROLE_CONTROL) {
++			if (dev->endpoint && taken)
++				check(!(now.command & PCI_COMMAND_MASTER),
++				      "%s: Bus Master still enabled on control device",
++				      dev->bdf);
 +			continue;
 +		}
 +
-+		if (nr_args == max)
-+			return -1;
++		check(now.command & PCI_COMMAND_MASTER,
++		      "%s: Bus Master disabled (Command 0x%04x)", dev->bdf, now.command);
 +
-+		args[nr_args++] = p;
-+		while (*p && *p != ' ' && *p != '\n')
-+			p++;
++		if (dev->bridge)
++			check(now.secondary == dev->secondary &&
++			      now.subordinate == dev->subordinate,
++			      "%s: Bus numbers changed from [%02x-%02x] to [%02x-%02x]",
++			      dev->bdf, dev->secondary, dev->subordinate,
++			      now.secondary, now.subordinate);
++
++		if (dev->bridge && dev->pcie)
++			check((now.devctl2 & PCI_EXP_DEVCTL2_ARI) ==
++			      (dev->devctl2 & PCI_EXP_DEVCTL2_ARI),
++			      "%s: ARI Forwarding Enable changed (DEVCTL2 0x%04x -> 0x%04x)",
++			      dev->bdf, dev->devctl2, now.devctl2);
++
++		if (dev->acs)
++			check(now.acs_ctrl == dev->acs_ctrl,
++			      "%s: ACS controls changed from 0x%04x to 0x%04x",
++			      dev->bdf, dev->acs_ctrl, now.acs_ctrl);
 +	}
 +
-+	return nr_args;
++	if (nr_failures)
++		ksft_exit_fail_msg("%d check(s) failed %s\n", nr_failures, when);
 +}
 +
- static int run_test(int stage)
- {
-+	char *argv[3 + MAX_TEST_ARGS + 1] = {TEST_BINARY, "-s"};
- 	char stage_arg[32];
-+	char args[1024];
- 	int status;
- 	pid_t pid;
- 
- 	snprintf(stage_arg, sizeof(stage_arg), "%d", stage);
-+	argv[2] = stage_arg;
++static void run_stage_1(int luo_fd)
++{
++	char text[4096] = {};
++	int session_fd, ctl_fd, fd, i;
++	size_t len = 0;
 +
-+	if (read_test_args(args, sizeof(args), &argv[3], MAX_TEST_ARGS) < 0) {
-+		fprintf(stderr, "INIT: Failed to read %s\n", TEST_ARGS);
-+		return -1;
++	ksft_print_msg("[STAGE 1] Starting pre-kexec setup...\n");
++
++	for (i = 0; i < nr_devices; i++) {
++		struct pci_snapshot *dev = &devices[i];
++
++		if (dev->role == ROLE_PRESERVED || dev->endpoint) {
++			if (!(dev->command & PCI_COMMAND_MASTER))
++				fail_exit("%s: Bus Master is not enabled", dev->bdf);
++		}
++
++		len += format_snapshot(dev, text + len, sizeof(text) - len);
++		if (len >= sizeof(text))
++			fail_exit("Snapshot is too large");
 +	}
- 
- 	pid = fork();
- 	if (pid < 0)
- 		return -1;
- 
- 	if (!pid) {
--		char *const argv[] = {TEST_BINARY, "-s", stage_arg, NULL};
--
- 		execve(TEST_BINARY, argv, NULL);
- 		fprintf(stderr, "INIT: execve failed\n");
- 		_exit(1);
-diff --git a/tools/testing/selftests/liveupdate/vmtest.sh b/tools/testing/selftests/liveupdate/vmtest.sh
-index 8d465f969f8b..02c16b3ecf38 100755
---- a/tools/testing/selftests/liveupdate/vmtest.sh
-+++ b/tools/testing/selftests/liveupdate/vmtest.sh
-@@ -13,6 +13,25 @@ headers_dir=""
- initrd=""
- KEEP_WORKSPACE=0
- 
-+# A test named "foo" either runs the binary "foo" built by the Makefile, or is
-+# described by foo.vmtest.sh. A test definition is sourced after $arch,
-+# $target, $test_dir and $workspace_dir are set, and may override any of the
-+# following:
++
++	create_state_file(luo_fd, STATE_SESSION_NAME, STATE_MEMFD_TOKEN, 2);
++
++	session_fd = luo_create_session(luo_fd, DATA_SESSION_NAME);
++	if (session_fd < 0)
++		fail_exit("luo_create_session %s", DATA_SESSION_NAME);
++	if (create_and_preserve_memfd(session_fd, DATA_MEMFD_TOKEN, text) < 0)
++		fail_exit("Failed to preserve snapshot");
++
++	session_fd = luo_create_session(luo_fd, DEVICE_SESSION_NAME);
++	if (session_fd < 0)
++		fail_exit("luo_create_session %s", DEVICE_SESSION_NAME);
++
++	ctl_fd = open(LUO_PCI_TEST_DEVICE, O_RDWR);
++	if (ctl_fd < 0)
++		fail_exit("open %s", LUO_PCI_TEST_DEVICE);
++
++	for (i = 0; i < nr_devices; i++) {
++		struct pci_snapshot *dev = &devices[i];
++
++		if (dev->role != ROLE_PRESERVED || !dev->endpoint)
++			continue;
++
++		ksft_print_msg("[STAGE 1] Preserving %s\n", dev->bdf);
++		fd = get_device_fd(ctl_fd, dev->bdf);
++		if (luo_session_preserve_fd(session_fd, fd, DEVICE_TOKEN) < 0)
++			fail_exit("Failed to preserve %s", dev->bdf);
++		close(fd);
++	}
++
++	close(ctl_fd);
++
++	close(luo_fd);
++	daemonize_and_wait();
++}
++
++static void run_stage_2(int luo_fd, int state_session_fd)
++{
++	int fds[MAX_DEVICES] = {};
++	int session_fd, ctl_fd, mfd, stage, i;
++	char text[4096] = {};
++	uint16_t flags;
++
++	ksft_print_msg("[STAGE 2] Starting post-kexec verification...\n");
++
++	restore_and_read_stage(state_session_fd, STATE_MEMFD_TOKEN, &stage);
++	if (stage != 2)
++		fail_exit("Expected stage 2, but state file contains %d", stage);
++
++	session_fd = luo_retrieve_session(luo_fd, DATA_SESSION_NAME);
++	if (session_fd < 0)
++		fail_exit("luo_retrieve_session %s", DATA_SESSION_NAME);
++
++	mfd = restore_and_verify_memfd(session_fd, DATA_MEMFD_TOKEN, NULL);
++	if (mfd < 0)
++		fail_exit("Failed to restore snapshot");
++	if (read(mfd, text, sizeof(text) - 1) < 0)
++		fail_exit("Failed to read snapshot");
++	close(mfd);
++
++	parse_snapshots(text);
++	if (luo_session_finish(session_fd) < 0)
++		fail_exit("luo_session_finish %s", DATA_SESSION_NAME);
++	close(session_fd);
++
++	if (nr_devices != nr_before)
++		fail_exit("Expected %d devices, found %d", nr_devices, nr_before);
++
++	check_devices("before probe", before);
++
++	session_fd = luo_retrieve_session(luo_fd, DEVICE_SESSION_NAME);
++	if (session_fd < 0)
++		fail_exit("luo_retrieve_session %s", DEVICE_SESSION_NAME);
++
++	ctl_fd = open(LUO_PCI_TEST_DEVICE, O_RDWR);
++	if (ctl_fd < 0)
++		fail_exit("open %s", LUO_PCI_TEST_DEVICE);
++
++	for (i = 0; i < nr_devices; i++) {
++		struct pci_snapshot *dev = &devices[i];
++
++		if (!dev->endpoint)
++			continue;
++
++		if (dev->role == ROLE_CONTROL) {
++			fds[i] = get_device_fd(ctl_fd, dev->bdf);
++			flags = get_status(fds[i], dev->bdf);
++			check(!(flags & LUO_PCI_TEST_INCOMING_AT_PROBE),
++			      "%s: Control device was incoming-preserved", dev->bdf);
++			continue;
++		}
++
++		ksft_print_msg("[STAGE 2] Retrieving %s\n", dev->bdf);
++		fds[i] = luo_session_retrieve_fd(session_fd, DEVICE_TOKEN);
++		if (fds[i] < 0)
++			fail_exit("Failed to retrieve %s", dev->bdf);
++
++		flags = get_status(fds[i], dev->bdf);
++		check(flags & LUO_PCI_TEST_INCOMING_AT_PROBE,
++		      "%s: Device was not incoming-preserved at probe", dev->bdf);
++		check(flags & LUO_PCI_TEST_INCOMING,
++		      "%s: Device is not incoming-preserved", dev->bdf);
++	}
++
++	check_devices("after probe", NULL);
++
++	ksft_print_msg("[STAGE 2] Finishing %s...\n", DEVICE_SESSION_NAME);
++	if (luo_session_finish(session_fd) < 0)
++		fail_exit("luo_session_finish %s", DEVICE_SESSION_NAME);
++
++	for (i = 0; i < nr_devices; i++) {
++		struct pci_snapshot *dev = &devices[i];
++
++		if (!dev->endpoint || dev->role != ROLE_PRESERVED)
++			continue;
++
++		flags = get_status(fds[i], dev->bdf);
++		check(!(flags & LUO_PCI_TEST_INCOMING),
++		      "%s: Device is still incoming-preserved after finish", dev->bdf);
++	}
++
++	check_devices("after finish", NULL);
++
++	if (luo_session_finish(state_session_fd) < 0)
++		fail_exit("luo_session_finish %s", STATE_SESSION_NAME);
++
++	ksft_print_msg("\n--- PCI LIVE UPDATE TEST PASSED ---\n");
++}
++
++int main(int argc, char *argv[])
++{
++	int stage = parse_args(argc, argv);
++	char stage_arg[] = { '0' + stage, 0 };
++	char *luo_argv[] = { argv[0], "-s", stage_arg, NULL };
++	int i;
++
++	mount_sysfs();
++
++	add_path(opt_preserve, ROLE_PRESERVED);
++	if (opt_control[0])
++		add_path(opt_control, ROLE_CONTROL);
++
++	/*
++	 * In stage 2, snapshot the devices before the test driver is loaded to
++	 * see how the PCI core left them after enumeration. They are checked
++	 * against the stage 1 snapshot once that is retrieved.
++	 */
++	if (stage == 2) {
++		for (i = 0; i < nr_devices; i++)
++			take_snapshot(&devices[i]);
++
++		memcpy(before, devices, sizeof(devices));
++		nr_before = nr_devices;
++		nr_devices = 0;
++	}
++
++	/*
++	 * LUO deserializes all preserved files when /dev/liveupdate is first
++	 * opened, which requires the test driver's file handler, and the
++	 * driver can only retrieve devices that are bound to it.
++	 */
++	load_module();
++	if (stage == 2)
++		bind_endpoints(before, nr_before);
++	else
++		bind_endpoints(devices, nr_devices);
++
++	/* In stage 1, snapshot the devices once the test driver is bound. */
++	if (stage == 1) {
++		for (i = 0; i < nr_devices; i++)
++			take_snapshot(&devices[i]);
++	}
++
++	/* luo_test() only takes -s. */
++	return luo_test(3, luo_argv, STATE_SESSION_NAME, run_stage_1, run_stage_2);
++}
+diff --git a/tools/testing/selftests/liveupdate/pci/pci_vmtest_lib.sh b/tools/testing/selftests/liveupdate/pci/pci_vmtest_lib.sh
+new file mode 100644
+index 000000000000..14a18fea6108
+--- /dev/null
++++ b/tools/testing/selftests/liveupdate/pci/pci_vmtest_lib.sh
+@@ -0,0 +1,64 @@
++# SPDX-License-Identifier: GPL-2.0
 +#
-+#   TEST_BINARY          Test binary to run, as named in the Makefile
-+#                        (default: the test name)
-+#   TEST_ARGS            Arguments for the test binary in both stages
-+#   TEST_QEMU_ARGS       Extra QEMU arguments
-+#   TEST_TIMEOUT         Timeout for the QEMU run
-+#   test_check()         Host-side check, run after the test passes in the VM
-+TEST_ARGS=()
-+TEST_QEMU_ARGS=()
-+TEST_TIMEOUT="30s"
++# Common setup for the PCI Live Update selftests.
++#
++# Sourced by pci/*.vmtest.sh, which are themselves sourced by ../vmtest.sh
++# after $arch, $target, $test_dir and $workspace_dir are set. See vmtest.sh for
++# the TEST_* variables.
++#
++# Each test builds a PCIe topology out of the helpers below, using the QEMU
++# "igb" device as the endpoint, and names the endpoints to preserve and the
++# control endpoints (bound to the test driver but not preserved) by their path
++# from the root bus. See luo_pci_test.c for the path format.
 +
-+function test_check() {
-+	return 0
++PCI_CHASSIS=0
++
++TEST_BINARY=pci/luo_pci_test
++TEST_MODULES=(luo_pci_test_driver)
++TEST_TIMEOUT="180s"
++
++TEST_QEMU_ARGS=()
++
++# The default x86 machine (pc) does not support PCIe.
++if [[ "$arch" == "x86" ]]; then
++	TEST_QEMU_ARGS+=(-M q35)
++fi
++
++# pci_vmtest_add_root_port <id> <addr>
++#   Add a root port at device <addr> on the root bus.
++function pci_vmtest_add_root_port() {
++	PCI_CHASSIS=$((PCI_CHASSIS + 1))
++	TEST_QEMU_ARGS+=(-device "pcie-root-port,id=$1,bus=pcie.0,addr=$2,chassis=$PCI_CHASSIS")
 +}
 +
- source "$test_dir/../kselftest/ktap_helpers.sh"
- 
- function get_arch_conf() {
-@@ -42,7 +61,7 @@ Options:
- 	-d)	path to the kernel build directory (default: .luo_test_build.<arch>)
- 	-j)	number of jobs for compilation
- 	-t)	run test for target_arch (aarch64, x86_64, riscv64)
--	-T)	test name to run (default: luo_kexec_simple)
-+	-T)	test name to run, e.g. luo_kexec_simple or pci/root_port (default: luo_kexec_simple)
- 	-w)	custom workspace directory (default: creates temp dir)
- 	-k)	keep workspace directory
- 	-h)	display this help
-@@ -138,11 +157,10 @@ function build_kernel() {
- function mkinitrd() {
- 	local build_dir=$1
- 	local kernel_path=$2
--	local test_name=$3
--	local make_cmd=$4
-+	local make_cmd=$3
- 	local output="$workspace_dir/build"
- 	local init="$output/init"
--	local test_binary="$output/$test_name"
-+	local test_binary="$output/$TEST_BINARY"
- 
- 	# Build the test binary and the init process, from scratch since the
- 	# workspace may have been used for another architecture
-@@ -151,6 +169,9 @@ function mkinitrd() {
- 	$make_cmd -C "$test_dir" NOLIBC=1 OUTPUT="$output" \
- 		KHDR_INCLUDES="-I$headers_dir/include" "$init" "$test_binary"
- 
-+	# init passes these to the test binary in both stages
-+	echo "${TEST_ARGS[*]}" > "$workspace_dir/test_args"
++# pci_vmtest_add_igb <id> <bus> [<addr>]
++#   Add an IGB endpoint at device <addr> (default 0) on <bus>.
++function pci_vmtest_add_igb() {
++	TEST_QEMU_ARGS+=(-device "igb,id=$1,bus=$2,addr=${3:-0}")
++}
 +
- 	cat > "$workspace_dir/cpio_list_inner" <<EOF
- dir /dev 0755 0 0
- dir /proc 0755 0 0
-@@ -158,6 +179,7 @@ dir /debugfs 0755 0 0
- nod /dev/console 0600 0 0 c 5 1
- file /init $init 0755 0 0
- file /test_binary $test_binary 0755 0 0
-+file /test_args $workspace_dir/test_args 0644 0 0
- EOF
- 
- 	# Generate inner_initrd.cpio
-@@ -171,6 +193,7 @@ nod /dev/console 0600 0 0 c 5 1
- file /init $init 0755 0 0
- file /kernel $kernel_path 0644 0 0
- file /test_binary $test_binary 0755 0 0
-+file /test_args $workspace_dir/test_args 0644 0 0
- file /initrd.img $workspace_dir/inner_initrd.cpio 0644 0 0
- EOF
- 
-@@ -187,15 +210,17 @@ function run_qemu() {
- 	cmdline="$cmdline liveupdate=on panic=-1"
- 
- 	echo "# Serial Log: $serial"
--	timeout 30s \
-+	timeout "$TEST_TIMEOUT" \
- 	$qemu_cmd -m 1G -smp 2 -no-reboot -nographic -nodefaults \
- 		  -accel kvm -accel hvf -accel tcg \
- 		  -serial file:"$serial" \
- 		  -append "$cmdline" \
- 		  -kernel "$kernel_path" \
--		  -initrd "$initrd"
-+		  -initrd "$initrd" \
-+		  "${TEST_QEMU_ARGS[@]}"
- 
- 	grep "TEST PASSED" "$serial" &> /dev/null || fail "Liveupdate failed"
-+	test_check || fail "Host-side check failed"
- }
- 
- function target_to_arch() {
-@@ -250,6 +275,11 @@ function main() {
- 
- 	local arch=$(target_to_arch "$target")
- 
-+	TEST_BINARY="$test_name"
-+	if [ -f "$test_dir/$test_name.vmtest.sh" ]; then
-+		source "$test_dir/$test_name.vmtest.sh"
-+	fi
++# pci_vmtest_preserve_endpoint <path>
++#   Preserve the endpoint at <path>.
++function pci_vmtest_preserve_endpoint() {
++	TEST_ARGS+=(-p "$1")
++}
 +
- 	if [ -z "$build_dir" ]; then
- 		build_dir="$kernel_dir/.luo_test_build.$arch"
- 	fi
-@@ -264,7 +294,7 @@ function main() {
- 	build_kernel "$build_dir" "$make_cmd_build" "$KERNEL_IMAGE" "$target"
- 
- 	local final_kernel="$build_dir/arch/$arch/boot/$KERNEL_IMAGE"
--	mkinitrd "$build_dir" "$final_kernel" "$test_name" "$make_cmd"
-+	mkinitrd "$build_dir" "$final_kernel" "$make_cmd"
- 
- 	run_qemu "$QEMU_CMD" "$KERNEL_CMDLINE" "$final_kernel"
- 	ktap_test_pass "$test_name succeeded"
++# pci_vmtest_bind_control_endpoint <path>
++#   Bind the endpoint at <path> to the test driver, but don't preserve it.
++#   Bus Master must be cleared on it during kexec.
++function pci_vmtest_bind_control_endpoint() {
++	TEST_ARGS+=(-c "$1")
++}
++
++# pci_vmtest_preserve_below_root_port
++#   Preserve an endpoint below a root port, next to a control endpoint below
++#   another root port.
++function pci_vmtest_preserve_below_root_port() {
++	pci_vmtest_add_root_port rp1 0x2
++	pci_vmtest_add_igb igb1 rp1
++	pci_vmtest_add_root_port rp2 0x3
++	pci_vmtest_add_igb igb2 rp2
++
++	pci_vmtest_preserve_endpoint 0000:00:02.0/00.0
++	pci_vmtest_bind_control_endpoint 0000:00:03.0/00.0
++}
+diff --git a/tools/testing/selftests/liveupdate/pci/root_port.vmtest.sh b/tools/testing/selftests/liveupdate/pci/root_port.vmtest.sh
+new file mode 100644
+index 000000000000..b5376dbefc26
+--- /dev/null
++++ b/tools/testing/selftests/liveupdate/pci/root_port.vmtest.sh
+@@ -0,0 +1,7 @@
++# SPDX-License-Identifier: GPL-2.0
++#
++# Preserve an endpoint below a root port.
++
++source "$test_dir/pci/pci_vmtest_lib.sh"
++
++pci_vmtest_preserve_below_root_port
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
