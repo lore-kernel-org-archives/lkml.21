@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797233344;
-	b=ViU9aZusaJDKqcp2PeMJ5jHKCAz/vrBDDNraXKaO/lt4YMmhDImG/6H9ZyG8yKP8Hvhm
-	 QNIh3yiF5ND8IfxAmw+/h5H1r1IrwhGD5X/Evxqxse01mnVe+1w433gbQDA8ls3fuBYsH
-	 upubzqxRejfYzDHiQgLoUew/zPN07IBmpqKvo789deZWVncYkF1Sgb23d29WiS1hiNMYa
-	 JTfpYcl1AaCbIaXZ90i7Yz3augz/+p6NlKivKpSlTaHZ6iNU8TdPEoO2QBh/SebzdsLeF
-	 zCKAnipXcp1VmSRgTiMNLKDN7QlBQOzFB9ccXmANQN4LNc34Ajoe9D/+VTCO2hg2NdA==
+	t=1797233339;
+	b=EOT9M9cqVWFDHfZCxfK445Sai/SbCSoyXKSLxQ8RHPHbJbPSh8UOPC01m+zPdllhCmvs
+	 ZJJ88SVNvcyxKO1s7mhZJrWZNHG/i9QHBx9A4Sxz6T+vewLtXapGIvondJIZc/8tDmG/V
+	 9WhKZwuEkIPz3GhhXhuqNIYfLCk2MlMEsDGJ+hB1rDxm6NwKHeIAdkF78l5f6ESZIwM38
+	 7m5Bi12evSDLWtTkLqG4/7FKWD1IJ5JzGHSTan/MoZ7X9TOs1LODKfJWStn+wPLAZG3jp
+	 mIHizLizt53vPKNysMOxVAbZqc9DQfowchm3jHELr4zYRCck88UR1viaXbxQGjRe5PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797233344;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233339;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=nsJhLUutQPWL8Ijz+TYGPqMfIoAwME0w7cI3KFDvguo=;
-	b=dzPCTiuu+Kxv31gBiyWajMtqYDq34B2gGgtURPFtG3Jeo2gyNIfXl71caIiBFhvVn+Jo
-	 fB2/UngnrWvh6e/It/RKMoDgHPu17EZYWIvru+x6DAzea42j+5eyQRaEJov+dOjuKJzba
-	 r6mUrjJUTR20qx/XNxPRm9KesoF/Bp1zy75K5DL4aKr5jSlL3w4Vpov+2qRwnZQZu5M0g
-	 aTHseAOd7e9+pq+ywNVCqDEZwkhJy4g1BkNpDfZn7Wbv4l2mFIQRSch6feUwLvDCWK5g0
-	 QLG9E5Ws1Knc3k7VSGf3LipIhBozjaEEc9paa2nCMsBEVsosaj2C8Ayhy1APmjw3uKw==
+	bh=mAzZz5rpPeqFVs+aeG1c64GJjqWOwo/JFVOrXEoVUEo=;
+	b=D28aZwNeDuHlKKrBYt/L4MN8OoR7Pr1PzOnmEgWD2yzpCgQUaOnTlsBpniUJt0e++Kca
+	 SghmkAxdVFD0jdkEur1cQ/w4J5h2sFH6iPnHDYrdceSSaH1PChVxBum2PpeNTenMDxfcv
+	 CdhU9C5uA6KQIr9KoXHPSAadRPitwQWBCUUFZHuhq9JruA7apip8EkPi/ZEoqZrGmfdDJ
+	 2g9WY2EHs7EMDCJ06UUsi/ykjpiXNUdBiFQGJ3riA0pxzdfIcf2mDrrAfZdMSJGF+lVLH
+	 oaDGAB90G8dBsF3j7pdeokGs6jS6FpIJv998rV5eSYkF69eYUlyrXMCYzCMGzcHUDlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fe0EfEeF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODcRSQdr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DF9A606A327;
-	Mon, 14 Dec 2026 07:29:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D40C5606A698;
+	Mon, 14 Dec 2026 07:28:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fe0EfEeF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A33711F01565;
-	Mon, 14 Dec 2026 07:29:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODcRSQdr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F31861F01563;
+	Mon, 14 Dec 2026 07:28:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797233344;
-	bh=nsJhLUutQPWL8Ijz+TYGPqMfIoAwME0w7cI3KFDvguo=;
+	s=k20260515; t=1797233339;
+	bh=mAzZz5rpPeqFVs+aeG1c64GJjqWOwo/JFVOrXEoVUEo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fe0EfEeFfuYcYxXbH+UffUFDwJZNhI6IpcwV4x+tC0aWzFaNYET3RrckGrSrjzSZK
-	 8e8Migt8G/6aslvTnvW3pl4yfbZK7vhxSk3CMBhOgd0+5/slfaJX6KJMc+s3zWguVj
-	 a/xsdXsJBP/mi57rXAgc3ETkE9jtbETZXMTT8/oHkr+hKe4BtqpJqEpUOjHyYdiaZM
-	 v0nypF2JZAmzvxoFFP9Q1k7CQwkvJfTTkYoDp6egiWldMCmtXeD4xaUIabqDezoBDt
-	 rCCYx26cfo04bK16tztsrtKkSnlX9Rm7k3KH5sVz3yKUO1nEj10U5AZT48ou3eY3a9
-	 BFoFHmh8jPFzA==
+	b=ODcRSQdrRi0PeHv6hULB32rG4HsDKvmN2tcDHudnZ2YXin0PCGJlB5ONAja/r+vf7
+	 KfBO+HT9nLbh/OHXPRdPGijg62btm7cbZ57tEHBoSARPTfbroAmP86/chxZAHS7t2+
+	 10BMDE2vOIdrqMdjltPJw1X6jgIL3vsUmF3yi9LCEchH30pO5FpxV8zwzFxkq+KsZR
+	 1duFSYfE+rfPs5ikPggubIuyY2Lj4/pXShB6Di/f/cPZgyzJsh0yMqOtYrNul2bEaL
+	 DCLRETugRkogbcJuf/K78DLCHdXLI3OkJUxviSXHq9InQmQW2/JJESHkvG6FZkseYw
+	 J16wwmEc60hQw==
 From: Josh Poimboeuf <jpoimboe@kernel.org>
 To: x86@kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -55,9 +55,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Miroslav Benes <mbenes@suse.cz>,
 	Petr Mladek <pmladek@suse.com>
-Subject: [PATCH v5 14/22] objtool: Reuse string references
-Date: Sun, 13 Dec 2026 23:28:06 -0800
-Message-ID: <250e72a3868f6302566a9b41f8bcca6499a98e24.1797232818.git.jpoimboe@kernel.org>
+Subject: [PATCH v5 08/22] arm64: Remove unnecessary empty alternatives
+Date: Sun, 13 Dec 2026 23:28:00 -0800
+Message-ID: <6d230fab226e2f47e8227006eaa6d145a822b041.1797232818.git.jpoimboe@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797232818.git.jpoimboe@kernel.org>
 References: <cover.1797232818.git.jpoimboe@kernel.org>
@@ -72,111 +72,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-For duplicate strings, elf_add_string() just blindly adds duplicates.
+The code in arch/arm64/mm/cache.S creates three empty alternatives, all
+from calling the dcache_by_myline_op_nosync asm macro.  If \op == cvau,
+it creates an empty alternative for ARM64_WORKAROUND_4311569.
 
-That can be a problem for arm64 which often uses two consecutive
-instructions (and corresponding relocations) to put an address into a
-register, like:
+Since orig_len == 0, the alternative patching code mostly ignores it,
+though it does do an unnecessary clean_dcache_range_nopatch().  It also
+triggers an objtool error ("empty alternative entry").
 
-  d8:   90000001        adrp    x1, 0 <meminfo_proc_show>       d8: R_AARCH64_ADR_PREL_PG_HI21  .rodata.meminfo_proc_show.str1.8
-  dc:   91000021        add     x1, x1, #0x0    dc: R_AARCH64_ADD_ABS_LO12_NC   .rodata.meminfo_proc_show.str1.8
+Clean it up by moving the .ifnc check outside the alternative emit.
 
-Referencing two different addresses in the ADRP+ADD pair would corrupt
-the memory access.  Avoid that by detecting and reusing duplicates when
-cloning string relocs.
-
-Acked-by: Song Liu <song@kernel.org>
 Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
 ---
- tools/objtool/elf.c                 | 34 ++++++++++++++++++++++++-----
- tools/objtool/include/objtool/elf.h |  3 ++-
- tools/objtool/klp-diff.c            |  4 +++-
- 3 files changed, 33 insertions(+), 8 deletions(-)
+ arch/arm64/include/asm/assembler.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/tools/objtool/elf.c b/tools/objtool/elf.c
-index 8bf225d70d918..f7dda8ce95d23 100644
---- a/tools/objtool/elf.c
-+++ b/tools/objtool/elf.c
-@@ -1379,9 +1379,32 @@ struct elf *elf_create_file(GElf_Ehdr *ehdr, const char *name)
- 	return elf;
- }
+diff --git a/arch/arm64/include/asm/assembler.h b/arch/arm64/include/asm/assembler.h
+index 020670814bda6..7793a3482a0de 100644
+--- a/arch/arm64/include/asm/assembler.h
++++ b/arch/arm64/include/asm/assembler.h
+@@ -369,13 +369,13 @@ alternative_else_nop_endif
+ 	add	\start, \start, \linesz
+ 	cmp	\start, \end
+ 	b.lo	.Ldcache_op\@
+-alternative_if ARM64_WORKAROUND_4311569
+ 	.ifnc	\op, cvau
++alternative_if ARM64_WORKAROUND_4311569
+ 	mov	\start, \tmp
+ 	mov	\tmp, xzr
+ 	cbnz	\start, .Ldcache_op\@
+-	.endif
+ alternative_else_nop_endif
++	.endif
  
--unsigned int elf_add_string(struct elf *elf, struct section *strtab, const char *str)
-+int elf_find_string(struct elf *elf, struct section *strtab, const char *str)
- {
--	unsigned int offset;
-+	char *d_buf;
-+	int i;
-+
-+	if (!strtab->data)
-+		return -1;
-+
-+	d_buf = strtab->data->d_buf;
-+
-+	for (i = 0; i < strtab->data->d_size; i += strlen(d_buf + i) + 1) {
-+		if (!strcmp(d_buf + i, str))
-+			return i;
-+	}
-+
-+	return -1;
-+}
-+
-+/*
-+ * Add a static string to the strtab section.
-+ *
-+ * Returns string offset on success, -1 on error.
-+ */
-+int elf_add_string(struct elf *elf, struct section *strtab, const char *str)
-+{
-+	void *data;
- 
- 	if (!strtab)
- 		strtab = find_section_by_name(elf, ".strtab");
-@@ -1395,12 +1418,11 @@ unsigned int elf_add_string(struct elf *elf, struct section *strtab, const char
- 		return -1;
- 	}
- 
--	offset = ALIGN(sec_size(strtab), strtab->sh.sh_addralign);
--
--	if (!elf_add_data(elf, strtab, str, strlen(str) + 1))
-+	data = elf_add_data(elf, strtab, str, strlen(str) + 1);
-+	if (!data)
- 		return -1;
- 
--	return offset;
-+	return data - strtab->data->d_buf;
- }
- 
- void *elf_add_data(struct elf *elf, struct section *sec, const void *data, size_t size)
-diff --git a/tools/objtool/include/objtool/elf.h b/tools/objtool/include/objtool/elf.h
-index 092c7c8baaa04..34572d8fccc6b 100644
---- a/tools/objtool/include/objtool/elf.h
-+++ b/tools/objtool/include/objtool/elf.h
-@@ -189,7 +189,8 @@ struct symbol *elf_create_section_symbol(struct elf *elf, struct section *sec);
- void *elf_add_data(struct elf *elf, struct section *sec, const void *data,
- 		   size_t size);
- 
--unsigned int elf_add_string(struct elf *elf, struct section *strtab, const char *str);
-+int elf_find_string(struct elf *elf, struct section *strtab, const char *str);
-+int elf_add_string(struct elf *elf, struct section *strtab, const char *str);
- 
- struct reloc *elf_create_reloc(struct elf *elf, struct section *sec,
- 			       unsigned long offset, struct symbol *sym,
-diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
-index e7ebbc153addd..b5010ac738dd9 100644
---- a/tools/objtool/klp-diff.c
-+++ b/tools/objtool/klp-diff.c
-@@ -1593,7 +1593,9 @@ static int clone_reloc(struct elfs *e, struct reloc *patched_reloc,
- 
- 		__dbg_clone("\"%s\"", escape_str(str));
- 
--		addend = elf_add_string(e->out, out_sym->sec, str);
-+		addend = elf_find_string(e->out, out_sym->sec, str);
-+		if (addend == -1)
-+			addend = elf_add_string(e->out, out_sym->sec, str);
- 		if (addend == -1)
- 			return -1;
- 	}
+ 	_cond_uaccess_extable .Ldcache_op\@, \fixup
+ 	.endm
 -- 
 2.56.1
 
