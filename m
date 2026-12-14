@@ -1,61 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797274685;
-	b=mwxQ1rOkH6XfTg3Q6njRIvWvNsE9zTAoxVaAGrTmqWD3xMuj852AJ5QOliYnGxuDjTuC
-	 xn7HpOoOoJHKaITekpO0fLftwAJu23TbKZExzGyBTZWrlZz7S0GPWeqZVbu+qXyqfssZD
-	 G7WgqumFkca710CYt+zRQUfh5flL1k2WqZRxgFFHaxmBoEbrKaUUFNTtJvFV4+moKPA7D
-	 Lp9XVl4HaAroDwAYStyF45J5ZmkuPS0CEiExRTWyRwt6oruo+LKswWT60Ip18r/Pt1El/
-	 4mWFll3wqFZ8sTTlPY6A4NQJYfTUFcSzFFsw1VOyzKsi8CLnThfJl4wH4Yraq9aZNiQ==
+	t=1797274719;
+	b=YTxc3d4gZaC1aKn8BvNr46YH5ohDS51ccX7a0TuJxoiw/hsU+0hORanWZmyR7Qn9/kMc
+	 Ze6crbctLhQax9a8FHJ9nlN3aELh/9r3JcgU7cVOJgwdqZalFl/JuUtJEjKJhN3ydRc0k
+	 GKGOsVsboDCnQOnrYdbLrxDVzTsGm/fx2nEmqS4DVHKB8BYl3yazZHFXgfz+r4IC5Tbka
+	 RDZeI1vjXCc0XwGy3RK2nY3xY58G51SC6pBoCgefR4to5XeSjbcDJ4CPI/Wvt3LqFDERS
+	 lpRD5ATxHB4g6ark4YU0aA7x86bFKTUtN55D1AdhtROX/7JW7OJi0gphXeBmT0/eu+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274685;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=YFY0cpXqgOwztD+QbFUtMADZE8QSBAIlWjJzK0A9XAg=;
-	b=OD6uNmew2Jox7Vq4MFtvBeqo4ju3HQ0WBfiKxA5Jtk2wqr/wgx9netqRIZDdwZab9Iio
-	 gx8qzum/HeoFM9nL1Zvyq0B0c/z+cJyW1qLVaSzSlrf6DqtON02syicg2BqMLlzdwCNPT
-	 pJhS8w4PxHsBSgGKHD1ygEIXzkhacJH3vsS3p2QkPRkMQTq8pVKmWj6luQnRHoTlW6kow
-	 BU4ZDz5TmxrXoE3XDN621SDgMEAbZ53teAiD7nLgHBNxu8518De2USq5ZPZyRMVvrw4di
-	 FNajBTZGmNuVw2DFLGTOG6d3tDV0YPYjhrLFn5iVIEhmFl7UX4nzR/74b90Qd0wZyEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274719;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
+	bh=wCvGDG6Bkaanx1u+jZ0FQW/57GPDb6RQd+nevY/UjDY=;
+	b=KiQDD6bJZQbFgbELqc7W5NSgmQ5lcnr0pXNTKrHP4yZSRu5gW0+gEWstCciN7HWJG6fJ
+	 1y8tw3DW0oLW/6LfR/oiZn4a1tmIThkixKy5kZsmbVMjY3vy6n/5WNzpgsHSiH609WYeV
+	 2QV7Dafvq4DUCmaY7o32a9jwZIVcVLzmqOUJV1dhZimAxYf61rah5XVV+2unU7KGpH+Oo
+	 3/bhBNRyJMLfZfYFtPbvqKR847QrKmZx5ez1MjTxCRVnuhU6fOaMKIPLj0ZVW5qw7dzMU
+	 bS+HvWU4ZRBi8bpXLEv32UMie9cV+CU2xPw+6fjOpaEMBukaAwmfbZAN1pmq4gmT+0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThtUyk6P;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1eP102XB;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=icXJaGXg;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1eP102XB;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=icXJaGXg;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D142606A31D;
-	Mon, 14 Dec 2026 18:58:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 255F5606A31D;
+	Mon, 14 Dec 2026 18:58:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 255F5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThtUyk6P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 601011F00936;
-	Mon, 14 Dec 2026 18:58:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797274685;
-	bh=YFY0cpXqgOwztD+QbFUtMADZE8QSBAIlWjJzK0A9XAg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ThtUyk6Pwzq5nev+/eTU9dzpjAUY6PB3QHz9wjBDBRK8tpIxt+D20DqvwM4SDG67X
-	 SIeHwIm1mASq9AS9ZM4tYW9A0gDWjmclvt1J2CssXCJukcfEN9gYsKBBtD81jEPaC4
-	 B/E8041DkSFYlm6ja6Br/5fD0TYCgUUwj2qIMoGMzl9r3WGPZQCnPMk65ri0Co6B+7
-	 35X8MGRDz2BN/1YyLnyakmXasfcYSIIXaO412b/BbNW6pwO8OiBPg5Ck+RtKg4Ht2B
-	 k2MknrUO9F8eqYSLta3BONlqNXDi0oKNme0v0sch0w1VTCRA4C1k0qZB4Rph5B56Xr
-	 Zx8zTzS6VO48w==
-Message-ID: <sashiko-outbox-269315@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 10/10] namespace: don't allow page faults under
- namespace_sem
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christian Brauner" <brauner@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>, "Jan
- Kara" <jack@suse.cz>
-Cc: "Josef Bacik" <josef@toxicpanda.com>, "Chris Mason" <mason@kernel.org>, "Thomas
- Gleixner" <tglx@kernel.org>, x86@kernel.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, "David
- Hildenbrand" <david@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org, "Linus Torvalds" <torvalds@linux-foundation.org>, linux-kernel@vger.kernel.org
-In-Reply-To: <20261214-work-lockdep-nofault-v1-10-0c9180dc78a5@kernel.org>
-References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
- <20261214-work-lockdep-nofault-v1-10-0c9180dc78a5@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1eP102XB;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=icXJaGXg;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1eP102XB;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=icXJaGXg
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 566A11FDAF;
+	Mon, 14 Dec 2026 18:58:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797274717; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=wCvGDG6Bkaanx1u+jZ0FQW/57GPDb6RQd+nevY/UjDY=;
+	b=1eP102XBNTLOYxQgAPulyJPTYgIxoHC8i562HZGMW+9cEAhQ6C9JR1DVq1l7AqkDf5BUyt
+	2R2Qk+xtvKZBFtBQ8ZQQY0d7wj7He1vSJUntiLs7uKJbqO3Ng043nqNXoqggrEY1EBP0pZ
+	0F0OEDXYG4sKTgR+GcirC8Hs66EnYHw=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797274717;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=wCvGDG6Bkaanx1u+jZ0FQW/57GPDb6RQd+nevY/UjDY=;
+	b=icXJaGXgmXOYdjXzlnL7OvYPGb4Qy1LewaXTrAtSOTZ3tadddmcfCyd1dUrSC86Tzb8yNx
+	HuYsPAkQmwod4aCw==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797274717; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=wCvGDG6Bkaanx1u+jZ0FQW/57GPDb6RQd+nevY/UjDY=;
+	b=1eP102XBNTLOYxQgAPulyJPTYgIxoHC8i562HZGMW+9cEAhQ6C9JR1DVq1l7AqkDf5BUyt
+	2R2Qk+xtvKZBFtBQ8ZQQY0d7wj7He1vSJUntiLs7uKJbqO3Ng043nqNXoqggrEY1EBP0pZ
+	0F0OEDXYG4sKTgR+GcirC8Hs66EnYHw=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797274717;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=wCvGDG6Bkaanx1u+jZ0FQW/57GPDb6RQd+nevY/UjDY=;
+	b=icXJaGXgmXOYdjXzlnL7OvYPGb4Qy1LewaXTrAtSOTZ3tadddmcfCyd1dUrSC86Tzb8yNx
+	HuYsPAkQmwod4aCw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 01C6A1344F;
+	Mon, 14 Dec 2026 18:58:36 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id TmnLMlw8IGtzSAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Mon, 14 Dec 2026 18:58:36 +0000
+Date: Mon, 14 Dec 2026 19:58:36 +0100
+Message-ID: <87sdzz4rkz.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Andrei Rusu de Castro <arc@empyreal.works>
+Cc: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Kailang Yang <kailang@realtek.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] ALSA: hda/realtek: disable internal mic boost on ASUS ROG Flow Z13 GZ302
+In-Reply-To: <20261214-alc269-gz302-mic-boost-9a3f71d0@empyreal.works>
+References: <20261214-alc269-gz302-mic-boost-9a3f71d0@empyreal.works>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,78 +112,50 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 18:58:03 +0000
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spam-Flag: NO
+X-Spam-Score: -12.30
+X-Spamd-Result: default: False [-12.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-0.997];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[7];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Level: 
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] fs/namespace: lockdep_set_nofault() splats on sleepable BPF
-  LSM hooks
-- [Low] fs/namespace: nofault namespace_sem splats on
-  btrfs_search_slot() tracing
---
+On Mon, 14 Dec 2026 18:54:14 +0100,
+Andrei Rusu de Castro wrote:
+> 
+> On the ASUS ROG Flow Z13 GZ302EA (1043:1fb3) and GZ302EAC (1043:1514),
+> the internal microphone pins (0x12 and 0x13) have a high baseline noise
+> floor. Combining pin boost with maximum ADC gain (+60 dB total) drives
+> self-noise to full-scale clipping, and each boost step adds more noise
+> than the equivalent ADC gain.
+> 
+> Override the input amp capabilities on pins 0x12 and 0x13 to remove pin
+> boost while chaining the existing ALC287_FIXUP_CS35L41_I2C_2 speaker
+> amp quirk; the ADC still provides up to +30 dB of capture gain.
+> 
+> Fixes: 12784ca33b62 ("ALSA: hda/realtek: Fix Asus Z13 2025 audio")
+> Fixes: 59f68dc1d8df ("ALSA: hda/realtek: Add quirk for ASUS ROG Flow Z13-KJP GZ302EAC")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Andrei Rusu de Castro <arc@empyreal.works>
 
-commit 0631a39e9f5a74cd05766effda3cbfb6b80da3c2
-Author: Christian Brauner <brauner@kernel.org>
+Applied to for-next branch.  Thanks.
 
-namespace: don't allow page faults under namespace_sem
 
-This commit marks namespace_sem with lockdep_set_nofault() in mnt_init()
-so lockdep catches page faults taken while namespace_sem is held.
-
-> diff --git a/fs/namespace.c b/fs/namespace.c
-> index 25e196c051263..7f15b4f206f4d 100644
-> --- a/fs/namespace.c
-> +++ b/fs/namespace.c
-> @@ -6481,6 +6481,8 @@ void __init mnt_init(void)
->  {
->  	int err;
-> =20
-> +	lockdep_set_nofault(&namespace_sem);
-> +
->  	mnt_cache =3D kmem_cache_create("mnt_cache", sizeof(struct mount),
->  			0, SLAB_HWCACHE_ALIGN|SLAB_PANIC|SLAB_ACCOUNT, NULL);
-
-[Severity: Medium]
-Will lockdep_set_nofault(&namespace_sem) trigger a lockdep splat on any
-sleepable bpf lsm program attached to sb_statfs or sb_show_options, even
-when the program does not read user memory?
-
-Both hooks remain in sleepable_lsm_hooks and run under namespace_sem,
-such as in do_statmount() -> security_sb_statfs().  On entry,
-__bpf_prog_enter_sleepable_recur() and __bpf_prog_enter_sleepable()
-unconditionally call might_fault() before running the program:
-
-kernel/bpf/trampoline.c:__bpf_prog_enter_sleepable_recur() {
-	...
-	rcu_read_lock_trace();
-	migrate_disable();
-	might_fault();
-	...
-}
-
-__might_fault() calls might_lock_read(&current->mm->mmap_lock), so even a
-sleepable program that never touches user memory will hit an invalid wait
-context splat and disable lockdep, contradicting the commit message.
-
-[Severity: Low]
-Can sleepable bpf tracing programs attached to btrfs_search_slot() also
-trigger a lockdep wait-context splat under namespace_sem?
-
-Reading /proc/<pid>/mounts or calling statmount() on a non-top-level
-btrfs subvolume holds namespace_sem across btrfs_show_options() ->
-btrfs_get_subvol_name_from_objectid() -> btrfs_search_backwards() ->
-btrfs_search_slot().
-
-Because btrfs_search_slot() is in the error-injection list and not in
-btf_non_sleepable_error_inject, check_attach_sleepable() allows sleepable
-tracing programs to attach to it.
-
-Entering the sleepable trampoline calls might_fault(), which triggers an
-invalid wait context splat and disables lockdep; those programs can also
-call faulting helpers like bpf_copy_from_user() while namespace_sem is
-held.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-work-lockd=
-ep-nofault-v1-0-0c9180dc78a5@kernel.org?part=3D10
+Takashi
