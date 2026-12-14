@@ -1,75 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239643;
-	b=mcVIE0knUKJMro2yDVjV7mN48rWwHiG4ZPO6tROBBYFjAcuBQoJG/yB8GFrscAHCej0t
-	 E98/lQW1MQsYflKTCkTdoNfD3Y9A8W167c9hddzwYxmH8dSaH6R606m+2uJl4u3K1wNIh
-	 WhpWpcyxg/T3anD3lM8CVuq5ov6uIAZFe7yjxbmKKWzkVPT2dPlKCnOqQn3ig2tWUhYDi
-	 437cvoI5uBzmfObqOVcTGyJppE8QQwnfnae6rMZX64ccT70d8oo1j/+qEkKyovaztQs4h
-	 7Cx2xY9wP0x23NCK5JZiTDaxArcuvcsAo49GxvRYIDIunv22RIPSG5o/wArsZXy8cIg==
+	t=1797239669;
+	b=D2XYbs4N8ptHIt2wwkSo73ghQALL/dg9K8CTn/k5ylOmqN8cPf2pC8tJM5QU/GJeWQO5
+	 8RAWRZhrCWpHS4zrug//RmcGYwfgXo+5sfZlCZPeOKQKA8c2054rnTT80Oxg5jouNwVhu
+	 6U1L9+LUHJ115WYmyF5u0HrnT5/kOxkfB/2HVP5EN6+xBWmfek7WzUhaEpo3q8bQyydL2
+	 pljhmicd6JHGi3yi3fi70RazyoMypb9PgQVc92odijFBS+n2RvSC3o3moguJIk6SQBW1D
+	 F5H9e4rLW0Ikz1xzaGyOJjn0d/8McFvZBJxDBnMT7dJSrqQL7aqx+Zarb2wZDr3+lmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239643;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=4yQYhc7DqQAQSwKVCtWs7RItxxG1V4qRx8ljDeeobOQ=;
-	b=O1rBpGhFWPR/rgtJyDUGI5Dwy99Rq6K80980ghE1/0eUSAKiFNZGDO1HmbZ+5R9Ukpx+
-	 mDhnkZZwJHcEXoFsPYXc7TKMfSOSl9mUmGRZZ/6uUG0g7GwUir12p0mJuPDWYCT8ljanX
-	 jSSiKiHXbDUKvYzMfwzKgsuk5enDpa2u0zaEq6wqhjXqx3K3EyfI+l/9An8GmEmUeMeri
-	 +2qFPD9TIecsGXJkYGgTWv42saR+59plO6UVX9fbujiyYMfYzaxm4chnCKcXNpafnMoIK
-	 7MS/yPI/D2kZhw29gvQYHz0mcblzwSKuRCPns+F6zGiJki8lh0ZDpCH4DzsT4fW1ijQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239669;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=q6dKgfjpuvDoRytGg8tkLZz/IqZ/HhKZcRdPHw6f6Hk=;
+	b=Hjk9/Lfwx9d2tLr1O6ETrA+Iz1PfGns0Gb9pgjAeft6NeX63TysgxPiJqY++GzW6WC5C
+	 kqAZUBdqLXT4xGpEV6n78VguOmwV1JFt9IBb2kx8eXjoav984DP3HWZ3WCFd0+YopQmwf
+	 qk6cx62nPdQTRrpR5wf2A+OgurFgv4iJRHFCArGRTqkDTP++Dw+4yqiwOE8d2n3kEiOWh
+	 G9/Jx6PoIshnNCE3C6VEp7tuIrd8ufnD3gKh30DOQnAGcxyU1eugV3u5E7ne6ykkQ01O+
+	 ONKHIhUaFFO+5dL3heEdvXB4MNjmuT264HzMr8TkGIOPu1KCNlf0j+NpEBhmbVtgR7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=eEFlk5jY;
-	arc=none smtp.remote-ip=212.227.15.4
-Received: from mout.web.de (mout.web.de [212.227.15.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INw2x9gj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88399606A698
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:14:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88399606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DC3A606AF0D;
+	Mon, 14 Dec 2026 09:14:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=eEFlk5jY
-DKIM2-Signature:  i=1; m=1; t=1797239640;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:RtObtM/+Du8qN6KU5PMkY6NmuU+T
-   rTWsTELMjhCl0jtNEYlbGn3zy3drcEWsn8QOXo8nAUzoKbxzLbO0/Wg9acXaCPZXAzISl6A8jEn
-   srs/kzUAa1BKqXSC8Cj1v/8FwHNnsB9eF4snmJX8QgV1ymWs7shlH9Ph48j709qlNYOCXUP4ux9
-   6XAMM/g7o+ctWxwyAMx/ofKyqnvlqTfXIQUGKfY33dHgqq+9f7kLss1qzUkevAiwFxQYSbaqY9D
-   3/bVbu+tlRe917mguTw4VN1981H5arJJkqIlJ3djRfIs7Z9e5CIGglsB1rQSABXGkh2YPzgPhEc
-   QJQNXO+LqVcaxg==;
-Message-Instance:  m=1;
- h=sha256:
-   3RxKxUFAFqRA+O3jZSFEsYd1KXYQyn4urSclPa2/csA=:
-   AczqpzE+Y46KG3bLJxRaWDnpF/LV9omYUfgHWkDptVE=,
-  sha512:
-   oH5qlGflCbUkZFzBUhLfPXDlM9E0dH3GZJVw3g/EgiRVQFMgBWoCQ6dFkuvncqZ8C3ZEz/ObXcY/CfuMcN3dKg==:
-   F0wZkvWCGjiPcCQQiGrOhAFs12NbnfSLB1fGckDmamtsJi6+sR1TAgDBbPKKsIMYXqAVeB5IgfHp5YL/HHmYWw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1797239630; x=1797844430; i=markus.elfring@web.de;
-	bh=4yQYhc7DqQAQSwKVCtWs7RItxxG1V4qRx8ljDeeobOQ=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=eEFlk5jYK9LZjKflvgR+6bXl824yxBl85P/D0gWSE9gJBq+RU4R0HqTP+qajEaaY
-	 A2IdMgoDnsg22BdseBcFcTgVJTxkdkzskxz0x+t4lP8KcbWd4japhbwFFwuQVhxfR
-	 wRxYbh2oAWWjaOzzAITPSeQZacZovvCoflW5dFEa02eC5nuxs1MMmElcUkt6YzCNC
-	 Uy7RYk+U8gOo9TfuBbdGACsFmyG2LiBnbGgtfvVjuoJmmIqiaV/e8xZ/aQ4OTptYV
-	 vZrjQ9Gpqi0E2Vv7exybp7pqJib9nCB69pMqWLXDGQLNI9eESy+ak+9PzPzX7aBUl
-	 xSFR/9tr7JkDer29KA==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb006
- [213.165.67.108]) with ESMTPSA (Nemesis) id 1MzkOL-1yP4JQ3QAL-0121tm; Mon, 14
- Dec 2026 10:13:49 +0100
-Message-ID: <a1bacf52-fcee-43b3-a67b-8e26aca7a75f@web.de>
-Date: Mon, 14 Dec 2026 10:13:47 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INw2x9gj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12F2D1F0156D;
+	Mon, 14 Dec 2026 09:14:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797239669;
+	bh=q6dKgfjpuvDoRytGg8tkLZz/IqZ/HhKZcRdPHw6f6Hk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=INw2x9gj/G4/I/e2nJEkXWncTxqHxmrN+bC2M932I4/aelnYZcHy5PKo3cr9YFGo6
+	 98Kv40keWzw0PO6Ad+KA9iOv7hiGAETFapxNplnI44xCV2OWrq6itbebb01olueDIn
+	 wV8/VNMKkssar4fILjIyQIld8LOOysM7bIC6HtDf7GjD02hWIKjms7KmKI9t+lZsQ3
+	 pIVAQdXSH4qIxYoYnXocumYxQb+blU1qCi5aZhzOIpzjRmylQ7rAJ3Bxz8bTyh99f7
+	 /OFADxJiW8tJ4DRPeJa8F0pOWEs2KefK/sNkemsk6geAJsZas3IatixL05QojPjGUh
+	 TYSPqB3pL0Hbw==
+Message-ID: <5a7cf04f-170c-4bd2-8597-f4dbd1b17bc5@kernel.org>
+Date: Mon, 14 Dec 2026 10:14:25 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,136 +52,115 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-To: Shan-Chun Hung <shanchun1218@gmail.com>, dmaengine@vger.kernel.org,
- devicetree@vger.kernel.org, linux-hardening@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, Conor Dooley <conor+dt@kernel.org>,
- Frank Li <Frank.Li@kernel.org>, "Gustavo A. R. Silva"
- <gustavoars@kernel.org>, Jacky Huang <ychuang3@nuvoton.com>,
- Kees Cook <kees@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Rob Herring <robh@kernel.org>, Vinod Koul <vkoul@kernel.org>
-Cc: Shan-Chun Hung <schung@nuvoton.com>, LKML <linux-kernel@vger.kernel.org>
-References: <20261214062306.1936887-3-shanchun1218@gmail.com>
-Subject: Re: [PATCH v5 2/2] dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261214062306.1936887-3-shanchun1218@gmail.com>
+Subject: Re: [RFC PATCH] ACPI: x86: Override I2CD status on VAIO
+ VJFE69F11X-B0321H
+To: Davi <daviazevedopessanha@gmail.com>, rafael@kernel.org
+Cc: lenb@kernel.org, linux-acpi@vger.kernel.org,
+ linux-kernel@vger.kernel.org, heikki.krogerus@linux.intel.com
+References: <CAFvbL31N71EaUp8GLj8YLUyHAEstQvm8m-YkNdQ2=80cwxAR0g@mail.gmail.com>
+From: Hans de Goede <hansg@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <CAFvbL31N71EaUp8GLj8YLUyHAEstQvm8m-YkNdQ2=80cwxAR0g@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:dmexpDq20/8dhNNC3jUhvIIvObMYpUgMp+tN6bPVnjilZ5XN+Xo
- JOmhJl//HcBeEGGFCzs50VepHsYHA0Khhd0O6ZhGV+AwsOyhfswobrQoxlzgyvdjJ4/C9pR
- LBbN+v9oc8J2vtwBKmQMCZ/4b8V+YYQcCerqfS6ceJmrXHOU5PN52SjgTUvHpI30XouN0Yb
- khkcSZm+UUoi7HUCJzz2g==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:Uem0ko+qFAk=;Te6oSorbhG+DzJ5wyCzke0UqLVH
- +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
+Content-Transfer-Encoding: 7bit
 
-=E2=80=A6
-> +++ b/drivers/dma/ma35d1-pdma.c
-> @@ -0,0 +1,663 @@
-=E2=80=A6
-> +/* PDMA global registers */
-> +#define PDMA_CHCTL		0x400
-> +#define PDMA_SWREQ		0x408
-> +#define PDMA_INTEN		0x418
-=E2=80=A6
+Hi,
 
-Would another enumeration become helpful for such constant values?
+On 13-Dec-26 03:33, Davi wrote:
+> The VAIO VJFE69F11X-B0321H with BIOS V1.24.X reports the I2CD
+> controller as absent while its TPDD touchpad child reports present.
+> Without a platform controller, the in-tree I2C HID drivers cannot
+> register the touchpad.
+> 
+> Hardware is Positivo Bahia - VAIO VJFE69F11X-B0321H, board VJFE69B,
+> Ryzen 7 5825U (AMD family/model 0x19/0x50), AMI V1.24.X dated
+> 2025-06-19.
+> 
+> Static ACPI analysis found that I2CD._STA requires TSOS >= 0x70 and
+> IC3E == 1. TPDD._STA separately requires TPOS >= 0x60 and THPD == 3.
+> In the control boot, firmware status was 0 for I2CD, with no platform
+> node, while TPDD reported 15. The initial TSOS and IC3E values were
+> not measured.
+> 
+> The physical A/B used the same Fedora-prepared 7.3.8 source and
+> identical resolved configuration, with different release suffixes
+> and local signing keys. The prepared command lines had no explicit
+> acpi_osi argument. Secure Boot remained disabled. Neither
+> amd_i2c_enable nor v4l2loopback was loaded. These were not official
+> Fedora-signed kernels.
+> 
+> The control had no I2CD platform device or touchpad event node. With
+> the override, the I2CD DesignWare adapter, TPDD i2c_hid_acpi client
+> and hid-multitouch Mouse/Touchpad devices registered. A repeated
+> five-second input test on the 0911:5289 Touchpad node counted 0 bytes
+> hands-off and 30480 bytes during finger movement. An earlier run
+> counted 13680/21696 bytes and was inconclusive. I2CE/F remained absent.
+> These are photograph transcriptions and physical observations, not
+> raw logs; cropped paths have not been reconstructed.
+> 
+> Override only I2CD on the tested CPU, product, board and BIOS
+> version/date. Retain the exact CPU, path and four DMI checks used in
+> the tested build. The candidate changes only the source comment
+> relative to that entry. It neither writes the firmware presence
+> fields nor explicitly invokes RSET, and leaves all children and
+> siblings to their existing methods. Successful enumeration does
+> allow the normal drivers and firmware power callbacks to operate.
+> 
+> The A/B supports enumeration and touchpad activity, not which parent
+> firmware condition caused absence. Clicks, gestures, suspend/resume
+> and long-term stability remain untested. Secure Boot and EAC
+> eligibility have not been established.
+> 
+> Link: https://bugzilla.redhat.com/show_bug.cgi?id=2597506
+
+Before we add a DMI quirk for this, can you attach an acpidump to
+the bugzilla please ?
+
+I wonder how TSOS gets set, note that is different for the TPOS
+TPDD._STA checks (according to your text).
 
 Regards,
-Markus
+
+Hans
+
+
+
+> ---
+> Hello,
+> 
+> Tool-use disclosure: AI coding assistants GPT-6.3 Astra and GPT-6.1 Sol
+> assisted with ACPI source analysis, the narrowly matched quirk, test
+> automation and this message. GPT-6.3 Astra played a fundamental role
+> in developing the fix and preparing and validating the experiments;
+> GPT-6.1 Sol assisted with subsequent review and submission preparation.
+> The requests were to diagnose native touchpad enumeration, minimize
+> the workaround to I2CD and check it against kernel source and A/B
+> evidence. I performed the physical tests reported above. Automated
+> checks covered patch application, style and laboratory boot.
+> 
+> This is an RFC for early guidance, not a request for stable inclusion.
+> No Signed-off-by or Tested-by tag is asserted in this review draft.
+> A genuine contributor DCO sign-off is still needed before a
+> merge-ready submission.
+> 
+> Are override_status_ids and this conservative match appropriate?
+> Would you require a different way to constrain the quirk or specific
+> PM tests before considering it? The four DMI slots are occupied by
+> product, board, BIOS version and date; there is no additional vendor
+> check. I have not generalized it to other BIOS revisions.
+> 
+> The Fedora bug also requests an early officially signed test build
+> while upstream review proceeds. VAIO has been asked for firmware
+> guidance; no firmware correction is confirmed.
+> 
+> Patch application was checked against mainline commit
+> 239844758791b9204d574c61f67b87e9a08c6b43. That mainline revision has
+> not been built or physically tested. The patch also applies to the
+> exact Fedora source used for the A/B.
+> 
+> The original patch is attached to preserve its whitespace and formatting
+> for this preliminary review.
+> 
+> Thank you,
+> Davi Azevedo Pessanha
+
