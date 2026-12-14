@@ -1,58 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797235465;
-	b=rRSEJA9JVPjugFmFzeAp+WP71Tu3g87pp0ToxTphgRCXniy5YkYVG6bXoZscjqCl9BXc
-	 IgVwCt/lkN7y7d6JiCqYRME0CaHmHOZUhZagPx7hc/lhrveCrYvV7XRMOAs3uvWXDakQv
-	 I17rx9S3WtSq2VSG7Z/SPrGHH8OlDK6OCQCvUwHqjnB9OhYT/rd3435u2s0H+/Utd3wo3
-	 5YmKcLNx6Djihv0oymDqxPvK58n6PtS7VkCYnFKWjmB8ekv811LxQJJcxHyFeBmAxlWtw
-	 aHG1pEzgFNzY32MZDs6jxFoihCf5PqpRRFdwy/xN7qoIRXQy79fGbSGmDIY8R3vIiwg==
+	t=1797235495;
+	b=zdoD3PNHox4rZqrtPoFBnfTtDx0d9zCCqtJMF4sHkHBY+v3cgNMhSil3UHfQr755mD1J
+	 2Gg18jq/NiLnTH706Md8UNmuerj8FrogDc3BoqoTlu9IG0z1cTG3g9A6+o/6Si276VfIn
+	 Pu4BMtR7yHL5AN3otWcENfqH0YE4NDsegV6VA8dDaB+GXIzNOEuJ4hl69ciNsMZX09Qdf
+	 BPmallaFsW3AdFXEJenfckG8YpivyU8yxSuebdoZ/Ou9odQqYhwlNvTje5Gk+D3lDrdMr
+	 3hid+iGmLdKwuztqgl7hwtnPXWK0BCYIbBAvutn9fg/EMS9rrnflbJeXhKpiNIgfQ+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797235465;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=N+DhgHfOesSmIm9/PgpP8uLXGQJhEM2ebbEppajIxq4=;
-	b=gme8haQoJWDEwkoxjb1bEABXrxExs7lcacHeaIsESlGjtz52J2XoZrnzSW13BmHWlA03
-	 TvDAVFSxjDw9sT+9hIKIiDyoB0vYpHEB7OauREuEtFzC2FBIDuDnCdsLq+/MNFXvx3bCe
-	 32KnUxzzSHRamR1lQLezYDDSAZeTwQ7oNTSFRLRRmCDemSIiYiYKWJAq+PVxIWOJ2laLu
-	 Kq1Q9ueOFVc1cjMLl9tQzGylirglKG+U1dEBOSnIsyyQFmvH57qB+UQPxkR9dWhMsl6Kb
-	 a3PHFSkq8VHznpbD3w9rrQGc5oyevqpPH6K6MHCeqEjWoQYjmMV3iU32rDWq43sVcaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797235495;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=cpj1cTon0BNI0q1ysGP88nAzwiBnnUAL/v8lCPJrkYI=;
+	b=iGHuE2sNva/d59Xx+y1zKPnqzUEyRbLgvatNbQx8urFQh/dW+jBoHS8uK5loH3Y7d13Y
+	 KWV/8VYsy2hjc6kicbHYmeoKb+OTenCGmBtHT5J3UZ7Q7RQATMVdSPscfaQj1XrQ/eYI2
+	 MkqxX57+2B53v8qAiEclxAIXZ/PkhhaYHvHq9Oa6tMSv6o3chbzIg3LMVoAt+tDzQwHKz
+	 kLeeU04/GohsJBQtge8xrDneUC9CaXF+TqkZYxr6sfSKv5lUzcaDOwm1xvbmsvN1+NS/+
+	 QOhJuIxNTwUi/xezC5zLlbgkq3GX9t0Dke+7M6mp8bcDcFxRQvY0U3ZDOiz5k0npauw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=TD7nGwyb;
-	arc=none smtp.remote-ip=113.46.200.226
-Received: from canpmsgout11.his.huawei.com (canpmsgout11.his.huawei.com [113.46.200.226])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ezmfpp2+;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF2F4606A32F;
-	Mon, 14 Dec 2026 08:04:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF2F4606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06E3B606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:04:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06E3B606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=TD7nGwyb
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=N+DhgHfOesSmIm9/PgpP8uLXGQJhEM2ebbEppajIxq4=;
-	b=TD7nGwyb67S5nyCS8zq2o7sngmJdf0AmsV7Ivith1uwL3f2McHjcxq7xTXO/0jHdDS56eTzep
-	Hb/zmB9fCBbHhkeLFRSDME79NYJGDGKz0KJizDyNvP/HvOagifYRenVsPaIMxdwhNpbI4wNlDQ1
-	nayBSFlIPGrsG0PyBEvoMek=
-Received: from mail.maildlp.com (unknown [172.19.163.163])
-	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jnt2X2mgczKm6C;
-	Mon, 14 Dec 2026 16:02:44 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id CD1974057A;
-	Mon, 14 Dec 2026 16:04:16 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 16:04:14 +0800
-Message-ID: <4a6433b6-b0bf-4d3a-9b97-93c4d14a3732@huawei.com>
-Date: Mon, 14 Dec 2026 16:04:14 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ezmfpp2+
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2efe591a1f6so10839775ad.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:04:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797235494; x=1797840294; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cpj1cTon0BNI0q1ysGP88nAzwiBnnUAL/v8lCPJrkYI=;
+        b=Ezmfpp2+T88cqdi1dNr3X5Tkz/NVhGyPhT6ywnx6Mwm97+ESJ3LoXVsdnVZ9jEtJ+Y
+         V30sE2OCUqKZ+hJOFoguQASv6zkzkxzBvnvsQ/o022NkYaSuqfV4EwXLr8JlPzqB+MeP
+         X/mQ+wKg5UTLG8iLmjJ7Z6RonACemmxKY1v7+ZtWOqHFvxDZ1yiKSlraq9hnMN5WXmJA
+         S2iHVzoKwMSBVaU/sxNApqGMR5/QFrGXRG9X0getIzyeOJeE6Ze8HcRBMHLfL17x1dNp
+         U7yG/RsvC3OezVT4Wmbl4vYiFsO4CqsvlCuUWIhpY1eWdWbj6L/7BXZySj0Fi2UeBvHp
+         oAKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797235494; x=1797840294;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cpj1cTon0BNI0q1ysGP88nAzwiBnnUAL/v8lCPJrkYI=;
+        b=LLdAKYJO6w5qaFb1p+cufrwIfgU3aOEpJiGLtqstayJL015l/beuqiecfwltlWaO+E
+         A6olHnwsUYuDGRNPNranDNtyF48uDoTVQbLqYZWax6ttCXOjhpBSpCIUq63rCY1qZZpc
+         VmkSHpIIUspPfxUQmKkwiFPm6vZ1U32gyJKo4Fwv2WYA6MTNiQL11lzHGKTeAxvqDw3F
+         OMtp2Cwu5e1lDJ3b3/o5zCEbY3Pd9svYVfPM/+n/GzOkpxBxkwZiltPqeQDPBhyFLgCd
+         IWpXoiU5jGbRqIjMydjod69aALf+VHc6HjHtRnKO4405m7MisVjTvV9QAbf41coOWCem
+         Sctw==
+X-Forwarded-Encrypted: i=1; AL+hErEPS64QsvOI87MInmY+FQYF8+5nz68AZyNv6TY9RO9YwzPPr74VAys4ZtQAEgZy5/iWbcFuderQI7y270c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEa3T7y+KpnZQzWp7bMs7a3giyNBo1HA+MLHdIEr/3MB/cLMkC1
+	ERwSiJFnbiG+SDzx1OoSwX7ORw+tpHDvu1+Z0rsjIFQj+01N2uS85vhuQcMSZw==
+X-Gm-Gg: AZFdTZdDIKJb9ktb6BqhzKN6+3Sxp8FU01BLeJKqbyxd/NitYOEShblqYwK2lkarkGu
+	SuIVuBztxp0uoqKRYwLFz2TQOO4IR0Iw9I4NC8GMbVZ9xx0POR20mUSBry2k2cZ3mJDc9Kb4cNw
+	TagBNTS2Epqtr+suGqWZN34Lhp7UIv0OsFGJyJFA6E+LXOnOZFvIZxUvh2I7Aa4ehULgpt5K4F5
+	EWLtKWRgBlxUggv1UAkME/uGIc/JnivCWHaNfmpjKxqyENSBB2aA5fJUcV9+SINVst7fzOI5Hj6
+	Bqwy35y86Ql+xhMDGDTDNkverAJDZIkD/XgZUwkWZwJkyhPux9PfluVjUzNzB8xoOo0Dzw9hnI8
+	S+Y46tEiMWuheayfHOVw83qofvM5n7pISuSTG8f6mHWzImfZrTQASN9gS56wSuvNMD0Vd5c/60X
+	h/S2qFZOMW8/E6SRaCN4Uqp486ac0BfekjbOu3zCOjkJ9vDELHh6QvbkuCMdjNr9L9vGVdMibNR
+	xxQz18IoiWBGVymPKkzNXXE3Xqbiw2YN9EmfF87nzW3NRS/apQNzgJrlYhl/JbXpvidPpISovfC
+	VGwavrgE+lpXCuVFZUPn96fmrw+7zbAospiXV1b1z0lLzA==
+X-Received: by 2002:a17:903:1207:b0:2ef:de2a:3bae with SMTP id d9443c01a7336-2f4a92b7c31mr42443685ad.30.1797235494183;
+        Mon, 14 Dec 2026 00:04:54 -0800 (PST)
+Received: from osman.mioffice.cn ([43.224.245.178])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3bba964sm34861465ad.75.2026.12.14.00.04.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 00:04:53 -0800 (PST)
+From: Zhan Xusheng <zhanxusheng1024@gmail.com>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: liubaolin12138@163.com,
+	ernest.borowski.git@proton.me,
+	ntfs@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	zhanxusheng@xiaomi.com
+Subject: [PATCH v8] ntfs: zero up to a page that a shared mapping makes writable
+Date: Mon, 14 Dec 2026 16:04:49 +0800
+Message-ID: <20261214080449.2666374-1-zhanxusheng1024@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,236 +99,292 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 05/11] riscv: kexec_file: Load the extra segments with
- common helpers
-To: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
-	<chenhuacai@kernel.org>, <kernel@xen0n.name>, <maddy@linux.ibm.com>,
-	<mpe@ellerman.id.au>, <npiggin@gmail.com>, <chleroy@kernel.org>,
-	<ritesh.list@gmail.com>, <sshegde@linux.ibm.com>, <pjw@kernel.org>,
-	<palmer@dabbelt.com>, <aou@eecs.berkeley.edu>, <alex@ghiti.fr>,
-	<tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
-	<dave.hansen@linux.intel.com>, <hpa@zytor.com>, <robh@kernel.org>,
-	<saravanak@kernel.org>, <akpm@linux-foundation.org>, <baoquan.he@linux.dev>,
-	<rppt@kernel.org>, <pasha.tatashin@soleen.com>, <pratyush@kernel.org>,
-	<ben@cressey.dev>, <leitao@debian.org>, <mpilaniy@redhat.com>,
-	<yeoreum.yun@arm.com>, <coiby.xu@gmail.com>, <Yeking@Red54.com>,
-	<prudo@redhat.com>, <bradley.morgan@linux.dev>, <sourabhjain@linux.ibm.com>,
-	<blum@kernel.org>, <hbathini@linux.ibm.com>, <qirui.001@bytedance.com>,
-	<hui.wang@canonical.com>, <sohammetha01@gmail.com>, <guoren@kernel.org>,
-	<gaohan@iscas.ac.cn>, <ionut.nechita@windriver.com>,
-	<vishal.l.verma@intel.com>, <seanjc@google.com>, <ardb@kernel.org>,
-	<arnd@arndb.de>, <tzimmermann@suse.de>, <kas@kernel.org>,
-	<rick.p.edgecombe@intel.com>, <mhklinux@outlook.com>, <piliu@redhat.com>,
-	<shradhagupta@linux.microsoft.com>, <thuth@redhat.com>,
-	<ebiggers@kernel.org>, <me@linux.beauty>, <mclapinski@google.com>,
-	<graf@amazon.com>, <tangyouling@kylinos.cn>, <x86@kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <loongarch@lists.linux.dev>,
-	<linuxppc-dev@lists.ozlabs.org>, <linux-riscv@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<kexec@lists.infradead.org>
-References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <20261127100925.3019877-6-ruanjinjie@huawei.com>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <20261127100925.3019877-6-ruanjinjie@huawei.com>
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- kwepemk200008.china.huawei.com (7.202.194.74)
 
-Hi Paul, Guo Ren,
+From: Zhan Xusheng <zhanxusheng@xiaomi.com>
 
-Do you agree with this rework? As Mike pointed out, your acked-by and
-reviewed-by are very much needed.
+A write fault on a page of a shared mapping moves the initialized size
+to the end of that page.  If the page starts past the initialized size,
+nothing zeroes the range in between.  With clusters larger than a page,
+the allocated tail of the old last cluster then reads back whatever the
+disk held.
 
-Thanks,
-Jinjie
+For example, with 64K clusters, write 4K to a new file, map it 4M
+MAP_SHARED, grow it to 4M with ftruncate() and store 8 bytes at 2M.
+After msync() and a remount, [4K, 64K) holds old disk contents.
 
-在 2026/11/27 18:09, Jinjie Ruan 写道:
-> Use the common segment helpers to load the elf core header, the initrd
-> and the DTB instead of open coding them.  The initrd and the command line
-> come from the image.
-> 
-> Cc: Palmer Dabbelt <palmer@rivosinc.com>
-> Cc: Alexandre Ghiti <alexghiti@rivosinc.com>
-> Cc: Andrew Morton <akpm@linux-foundation.org>
-> Cc: Baoquan He <baoquan.he@linux.dev>
-> Cc: Mike Rapoport <rppt@kernel.org>
-> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> ---
->  arch/riscv/include/asm/kexec.h         |  4 +-
->  arch/riscv/kernel/kexec_elf.c          |  3 +-
->  arch/riscv/kernel/kexec_image.c        |  3 +-
->  arch/riscv/kernel/machine_kexec_file.c | 79 +++++++-------------------
->  4 files changed, 24 insertions(+), 65 deletions(-)
-> 
-> diff --git a/arch/riscv/include/asm/kexec.h b/arch/riscv/include/asm/kexec.h
-> index e218835eb10c..34da4d0e2cdc 100644
-> --- a/arch/riscv/include/asm/kexec.h
-> +++ b/arch/riscv/include/asm/kexec.h
-> @@ -70,9 +70,7 @@ int arch_kimage_file_post_load_cleanup(struct kimage *image);
->  #define arch_kimage_file_post_load_cleanup arch_kimage_file_post_load_cleanup
->  
->  int load_extra_segments(struct kimage *image, unsigned long kernel_start,
-> -			unsigned long kernel_len, char *initrd,
-> -			unsigned long initrd_len, char *cmdline,
-> -			unsigned long cmdline_len);
-> +			unsigned long kernel_len);
->  #endif
->  
->  #ifdef CONFIG_CRASH_HOTPLUG
-> diff --git a/arch/riscv/kernel/kexec_elf.c b/arch/riscv/kernel/kexec_elf.c
-> index ca5abbad59e5..2071a22b846c 100644
-> --- a/arch/riscv/kernel/kexec_elf.c
-> +++ b/arch/riscv/kernel/kexec_elf.c
-> @@ -126,8 +126,7 @@ static void *elf_kexec_load(struct kimage *image, char *kernel_buf,
->  	if (ret)
->  		goto out;
->  
-> -	ret = load_extra_segments(image, image->start, kernel_len,
-> -				  initrd, initrd_len, cmdline, cmdline_len);
-> +	ret = load_extra_segments(image, image->start, kernel_len);
->  out:
->  	kexec_free_elf_info(&elf_info);
->  	return ret ? ERR_PTR(ret) : NULL;
-> diff --git a/arch/riscv/kernel/kexec_image.c b/arch/riscv/kernel/kexec_image.c
-> index 963a25f5b55b..010a84085cf8 100644
-> --- a/arch/riscv/kernel/kexec_image.c
-> +++ b/arch/riscv/kernel/kexec_image.c
-> @@ -83,8 +83,7 @@ static void *image_load(struct kimage *image,
->  	pr_info("Loaded kernel at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
->  		kbuf.mem, kbuf.bufsz, kbuf.memsz);
->  
-> -	ret = load_extra_segments(image, kbuf.mem, kbuf.memsz,
-> -				  initrd, initrd_len, cmdline, cmdline_len);
-> +	ret = load_extra_segments(image, kbuf.mem, kbuf.memsz);
->  
->  out:
->  	return ret ? ERR_PTR(ret) : NULL;
-> diff --git a/arch/riscv/kernel/machine_kexec_file.c b/arch/riscv/kernel/machine_kexec_file.c
-> index 1d67fb42617a..a8b6767cbf6a 100644
-> --- a/arch/riscv/kernel/machine_kexec_file.c
-> +++ b/arch/riscv/kernel/machine_kexec_file.c
-> @@ -236,53 +236,37 @@ int arch_kexec_apply_relocations_add(struct purgatory_info *pi,
->  
->  
->  int load_extra_segments(struct kimage *image, unsigned long kernel_start,
-> -			    unsigned long kernel_len, char *initrd,
-> -			    unsigned long initrd_len, char *cmdline,
-> -			    unsigned long cmdline_len)
-> +			unsigned long kernel_len)
->  {
-> -	int ret;
-> -	void *fdt;
-> +	struct kexec_buf kbuf = {
-> +		.image = image,
-> +		.buf_min = kernel_start + kernel_len,
-> +		.buf_max = PFN_PHYS(max_low_pfn),
-> +	};
-> +	char *cmdline = image->cmdline_buf;
->  	unsigned long initrd_pbase = 0UL;
-> -	struct kexec_buf kbuf = {};
->  	char *modified_cmdline = NULL;
-> -
-> -	kbuf.image = image;
-> -	kbuf.buf_min = kernel_start + kernel_len;
-> -	kbuf.buf_max = PFN_PHYS(max_low_pfn);
-> +	void *fdt = NULL;
-> +	int ret = 0;
->  
->  #ifdef CONFIG_CRASH_DUMP
->  	/* Add elfcorehdr */
->  	if (image->type == KEXEC_TYPE_CRASH) {
-> -		void *headers;
-> -		unsigned long headers_sz;
-> -		ret = crash_prepare_headers(true, &headers, &headers_sz, NULL);
-> -		if (ret) {
-> -			pr_err("Preparing elf core header failed\n");
-> +		ret = kexec_prepare_elf_core_header(image, true, NULL);
-> +		if (ret)
->  			goto out;
-> -		}
->  
-> -		kbuf.buffer = headers;
-> -		kbuf.bufsz = headers_sz;
-> -		kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
-> -		kbuf.memsz = headers_sz;
->  		kbuf.buf_align = ELF_CORE_HEADER_ALIGN;
->  		kbuf.top_down = true;
-> +		kbuf.memsz = image->elf_headers_sz;
->  
-> -		ret = kexec_add_buffer(&kbuf);
-> -		if (ret) {
-> -			vfree(headers);
-> +		ret = kexec_add_elf_core_header(image, &kbuf);
-> +		if (ret)
->  			goto out;
-> -		}
-> -		image->elf_headers = headers;
-> -		image->elf_load_addr = kbuf.mem;
-> -		image->elf_headers_sz = headers_sz;
-> -
-> -		kexec_dprintk("Loaded elf core header at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
-> -			      image->elf_load_addr, kbuf.bufsz, kbuf.memsz);
->  
->  		/* Setup cmdline for kdump kernel case */
->  		modified_cmdline = setup_kdump_cmdline(image, cmdline,
-> -						       cmdline_len);
-> +						       image->cmdline_buf_len);
->  		if (!modified_cmdline) {
->  			pr_err("Setting up cmdline for kdump kernel failed\n");
->  			ret = -EINVAL;
-> @@ -311,46 +295,25 @@ int load_extra_segments(struct kimage *image, unsigned long kernel_start,
->  #endif /* CONFIG_ARCH_SUPPORTS_KEXEC_PURGATORY */
->  
->  	/* Add the initrd to the image */
-> -	if (initrd != NULL) {
-> -		kbuf.buffer = initrd;
-> -		kbuf.bufsz = kbuf.memsz = initrd_len;
-> +	if (image->initrd_buf) {
->  		kbuf.buf_align = PAGE_SIZE;
->  		kbuf.top_down = true;
-> -		kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
-> -		ret = kexec_add_buffer(&kbuf);
-> +		ret = kexec_add_initrd(image, &kbuf);
->  		if (ret)
->  			goto out;
->  		initrd_pbase = kbuf.mem;
-> -		kexec_dprintk("Loaded initrd at 0x%lx\n", initrd_pbase);
->  	}
->  
->  	/* Add the DTB to the image */
-> -	fdt = of_kexec_alloc_and_setup_fdt(image, initrd_pbase,
-> -					   initrd_len, cmdline, 0);
-> -	if (!fdt) {
-> -		pr_err("Error setting up the new device tree.\n");
-> -		ret = -EINVAL;
-> -		goto out;
-> -	}
-> -
-> -	fdt_pack(fdt);
-> -	kbuf.buffer = fdt;
-> -	kbuf.bufsz = kbuf.memsz = fdt_totalsize(fdt);
->  	kbuf.buf_align = PAGE_SIZE;
-> -	kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
->  	kbuf.top_down = true;
-> -	ret = kexec_add_buffer(&kbuf);
-> -	if (ret) {
-> -		pr_err("Error add DTB kbuf ret=%d\n", ret);
-> -		goto out_free_fdt;
-> -	}
-> +	ret = of_kexec_add_fdt(image, &kbuf, initrd_pbase, cmdline, &fdt);
-> +	if (ret)
-> +		goto out;
-> +
->  	/* Cache the fdt buffer address for memory cleanup */
->  	image->arch.fdt = fdt;
-> -	kexec_dprintk("Loaded device tree at 0x%lx\n", kbuf.mem);
-> -	goto out;
->  
-> -out_free_fdt:
-> -	kvfree(fdt);
->  out:
->  	kfree(modified_cmdline);
->  	return ret;
+Zero the gap with ntfs_extend_initialized_size() before the fault, as a
+write does.  The fault does not hold i_rwsem, so an O_DIRECT read could
+read the gap from disk once the initialized size covers it.  Write the
+zeroes back first, and check the writeback error sequence taken before
+the zeroing, since a direct read that writes them back and fails clears
+AS_EIO.  mmap() of a shared writable range extends the initialized size
+without i_rwsem too, so do the same there.
+
+A truncate can lower the file size, and the rollback of a failed write
+the initialized size, after the fault looked at them, so check both
+under the invalidate lock.
+
+Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+---
+v8:
+- Wait for the write-back of the zeroes with filemap_fdatawait_range(),
+  which clears AS_EIO and AS_ENOSPC, and take the error from the error
+  sequence (Baolin).  v7 kept those bits, so after a failed write-back
+  the next O_DIRECT read or hole punch of the file failed once with
+  -EIO.  With v8 neither does, and an fd opened before the failure
+  still gets -EIO from its next fsync().
+- Advance the error sequence also when filemap_fdatawrite_range()
+  fails (Sashiko).  v7 skipped it then, so the next fault reported the
+  same error again.
+- Check the initialized size under the invalidate lock and check it
+  again after extending it (Sashiko).  The rollback of a failed write
+  can lower it between an unlocked check and iomap_page_mkwrite(),
+  which then moved it over the dropped range.  If it was lowered again
+  after the extension, return VM_FAULT_NOPAGE so the fault is retried
+  instead of looping.  I have no reproducer for the race; forcing that
+  retry after every extension gives the same test results below.
+- Skip compressed files in the fault, as the write path does, and have
+  ntfs_extend_initialized_size() skip an attribute that a truncate made
+  resident after the unlocked check.
+- Clearing AS_EIO here can hide it from a concurrent
+  filemap_write_and_wait_range() caller, as fsync() can.  fsync() on
+  an fd opened before the failure still reports it through wb_err.
+- Not changed, as answered on v6: the 32-bit torn read, and the
+  write-back under mmap_lock in mmap().
+
+v7: https://lore.kernel.org/all/20261212090157.2034968-1-zhanxusheng1024@gmail.com/
+v6: https://lore.kernel.org/all/20261211072853.1659836-1-zhanxusheng1024@gmail.com/
+v5: https://lore.kernel.org/all/20261208034021.349671-1-zhanxusheng1024@gmail.com/
+v4: https://lore.kernel.org/all/20261205092448.3416486-1-zhanxusheng1024@gmail.com/
+v3: https://lore.kernel.org/all/20261204035543.2835520-1-zhanxusheng1024@gmail.com/
+v2: https://lore.kernel.org/all/20261201125126.1651071-1-zhanxusheng1024@gmail.com/
+v1: https://lore.kernel.org/all/20261130030220.1100209-1-zhanxusheng1024@gmail.com/
+
+Tested in a VM on ntfs-next b327e561ac1e with the free space filled
+with a pattern first.  With 64K clusters, 0 old bytes for the example,
+for a direct read racing the store or mmap(), and for Baolin's failed
+write-back, where the store gets SIGBUS.  After that failure, with I/O
+working again, in six orders: a direct read, a hole punch, fsync() on
+a new fd and a second store succeed, fsync() on an older fd fails once.
+The truncate race leaves 65536, and 200 gapped writes do no write I/O.
+mmap, fsx, insert and collapse range, aio, partial O_DIRECT and the
+short write cases match the base.  No lockdep or KASAN reports.
+
+ fs/ntfs/file.c  | 41 +++++++++++++++++++++++++++++++---
+ fs/ntfs/inode.c | 59 +++++++++++++++++++++++++++++++++++++++++++------
+ fs/ntfs/inode.h |  4 ++--
+ 3 files changed, 92 insertions(+), 12 deletions(-)
+
+diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+index 5a041108cecf8..599d2cd30ce13 100644
+--- a/fs/ntfs/file.c
++++ b/fs/ntfs/file.c
+@@ -1164,13 +1164,13 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 		ret = ntfs_expand_for_write(ni, end);
+ 		if (!ret && NInoNonResident(ni) && !NInoCompressed(ni) &&
+ 		    end > old_init_size)
+-			ret = __ntfs_extend_initialized_size(vi, pos, end);
++			ret = __ntfs_extend_initialized_size(vi, pos, end, false);
+ 		filemap_invalidate_unlock(vi->i_mapping);
+ 		if (ret < 0)
+ 			goto out;
+ 	} else if (NInoNonResident(ni) && !NInoCompressed(ni) &&
+ 		   end > old_init_size) {
+-		ret = ntfs_extend_initialized_size(vi, pos, end);
++		ret = ntfs_extend_initialized_size(vi, pos, end, false);
+ 		if (ret < 0)
+ 			goto out;
+ 	}
+@@ -1211,6 +1211,9 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
+ 	struct inode *inode = file_inode(vmf->vma->vm_file);
+ 	struct address_space *mapping = inode->i_mapping;
+ 	bool stream = ntfs_inode_is_named_stream(NTFS_I(inode));
++	loff_t pos, init_size;
++	unsigned long flags;
++	bool extended = false;
+ 	int err;
+ 	vm_fault_t ret;
+ 
+@@ -1229,11 +1232,43 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
+ 		file_update_time(vmf->vma->vm_file);
+ 	}
+ 
++	pos = (loff_t)vmf->pgoff << PAGE_SHIFT;
++retry:
+ 	/*
+ 	 * Serialize against truncate/fallocate which hold the lock
+ 	 * exclusively while invalidating pagecache and changing extents.
+ 	 */
+ 	filemap_invalidate_lock_shared(mapping);
++
++	/*
++	 * Making the page writable moves the initialized size up to its end.
++	 * If the page starts past the initialized size, zero what lies between
++	 * first, as a write there would, or the tail of the last initialized
++	 * cluster becomes readable with whatever the disk held.  Check under
++	 * the lock: the rollback of a failed write can lower the initialized
++	 * size.  Past the end of the file, iomap_page_mkwrite() fails the
++	 * fault.
++	 */
++	read_lock_irqsave(&NTFS_I(inode)->size_lock, flags);
++	init_size = NTFS_I(inode)->initialized_size;
++	read_unlock_irqrestore(&NTFS_I(inode)->size_lock, flags);
++	if (NInoNonResident(NTFS_I(inode)) && !NInoCompressed(NTFS_I(inode)) &&
++	    pos > init_size && pos <= i_size_read(inode)) {
++		filemap_invalidate_unlock_shared(mapping);
++		/* lowered again meanwhile: let the fault be retried */
++		if (extended) {
++			sb_end_pagefault(inode->i_sb);
++			return VM_FAULT_NOPAGE;
++		}
++		err = -EIO;
++		if (!NVolShutdown(NTFS_I(inode)->vol))
++			err = ntfs_extend_initialized_size(inode, pos, pos, true);
++		if (err)
++			goto out_error;
++		extended = true;
++		goto retry;
++	}
++
+ 	ret = iomap_page_mkwrite(vmf, ntfs_page_mkwrite_iomap_next, NULL);
+ 	filemap_invalidate_unlock_shared(mapping);
+ 	sb_end_pagefault(inode->i_sb);
+@@ -1271,7 +1306,7 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
+ 			   from + desc->end - desc->start);
+ 
+ 		if (NTFS_I(inode)->initialized_size < to) {
+-			err = ntfs_extend_initialized_size(inode, to, to);
++			err = ntfs_extend_initialized_size(inode, to, to, true);
+ 			if (err)
+ 				return err;
+ 		}
+diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+index 9ce6d028ebe06..eb3e2e6d7b968 100644
+--- a/fs/ntfs/inode.c
++++ b/fs/ntfs/inode.c
+@@ -2608,7 +2608,7 @@ int ntfs_show_options(struct seq_file *sf, struct dentry *root)
+  * The caller must hold @vi's mapping invalidate lock.
+  */
+ int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
+-				   const loff_t new_size)
++				   const loff_t new_size, bool flush)
+ {
+ 	struct ntfs_inode *ni = NTFS_I(vi);
+ 	struct ntfs_inode *mrec_ni = ntfs_base_inode(ni);
+@@ -2633,20 +2633,58 @@ int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
+ 		goto out;
+ 
+ 	if (!NInoCompressed(ni)) {
++		/*
++		 * Another flush of the range, such as a direct read, can
++		 * clear AS_EIO before this one checks it, so check against
++		 * the error sequence.
++		 */
++		errseq_t since = filemap_sample_wb_err(vi->i_mapping);
++		bool did_zero = false;
++
+ 		/*
+ 		 * Zeroing skips holes, so discard cached uninitialized bytes
+ 		 * before making them visible to writes or shared mappings.
++		 * A fault or mmap() makes nothing past @new_size visible, and
++		 * the page of the fault holds zeroes, so keep it.
+ 		 */
+-		clear_size = max_t(loff_t, i_size_read(vi), new_size);
++		clear_size = flush ? new_size :
++			     max_t(loff_t, i_size_read(vi), new_size);
+ 		truncate_pagecache_range(vi, old_init_size, clear_size - 1);
+ 
+ 		if (old_init_size < offset) {
+ 			err = iomap_zero_range(vi, old_init_size,
+ 					       offset - old_init_size,
+-					       NULL, ntfs_seek_iomap_next,
++					       &did_zero, ntfs_seek_iomap_next,
+ 					       &ntfs_iomap_folio_ops, NULL);
+ 			if (err)
+ 				goto out;
++			/*
++			 * A direct read that is not excluded by i_rwsem and has
++			 * already flushed the page cache would read the gap from
++			 * disk once the initialized size covers it.
++			 */
++			if (flush && did_zero) {
++				int err2;
++
++				err = filemap_fdatawrite_range(vi->i_mapping,
++							       old_init_size,
++							       offset - 1);
++				/*
++				 * Report the error through the error sequence,
++				 * which also catches an earlier one that nobody
++				 * has seen yet, and mark it seen.  Clear AS_EIO
++				 * and AS_ENOSPC as well, as fsync() does, or the
++				 * next flush of the file fails on them again.
++				 */
++				filemap_fdatawait_range(vi->i_mapping,
++							old_init_size, offset - 1);
++				err2 = errseq_check_and_advance(&vi->i_mapping->wb_err,
++								&since);
++				if (!err)
++					err = err2;
++				if (err)
++					goto out;
++			}
+ 		}
+ 	}
+ 
+@@ -2658,12 +2696,19 @@ int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
+ }
+ 
+ int ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
+-				 const loff_t new_size)
++				 const loff_t new_size, bool flush)
+ {
+-	int err;
++	int err = 0;
+ 
+ 	filemap_invalidate_lock(vi->i_mapping);
+-	err = __ntfs_extend_initialized_size(vi, offset, new_size);
++	/*
++	 * A page fault or mmap() looks at the file without the lock, so a
++	 * truncate may have shrunk it since, or made it resident: don't
++	 * initialize past the end or a resident attribute.
++	 */
++	if (NInoNonResident(NTFS_I(vi)) && new_size <= i_size_read(vi))
++		err = __ntfs_extend_initialized_size(vi, offset, new_size,
++						     flush);
+ 	filemap_invalidate_unlock(vi->i_mapping);
+ 	return err;
+ }
+@@ -4189,7 +4234,7 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
+ 		 * invalidate lock.
+ 		 */
+ 		ret = __ntfs_extend_initialized_size(vi, pos + count,
+-				pos + count);
++				pos + count, false);
+ 		modified |= ni->initialized_size != old_init_size;
+ 		if (!ret)
+ 			ret = ntfs_attr_fallocate(ni, pos, count, true);
+diff --git a/fs/ntfs/inode.h b/fs/ntfs/inode.h
+index f8bb90376846d..8930a0f3fb10d 100644
+--- a/fs/ntfs/inode.h
++++ b/fs/ntfs/inode.h
+@@ -381,9 +381,9 @@ static inline void ntfs_commit_inode(struct inode *vi)
+ 
+ int ntfs_inode_sync_filename(struct ntfs_inode *ni);
+ int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
+-				   const loff_t new_size);
++				   const loff_t new_size, bool flush);
+ int ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
+-		const loff_t new_size);
++				 const loff_t new_size, bool flush);
+ void ntfs_set_vfs_operations(struct inode *inode, mode_t mode, dev_t dev);
+ struct folio *ntfs_get_locked_folio(struct address_space *mapping,
+ 		pgoff_t index, pgoff_t end_index, struct file_ra_state *ra);
+
+base-commit: b327e561ac1e6a63d6a718ea05534089d68a1534
+-- 
+2.43.0
 
