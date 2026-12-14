@@ -1,93 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.117
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797229303;
-	b=EEaAbM3LGfpU2b/bwo+ESIazWTKj/gSH/m/rcEYaw+kmYyi7C+o9RTqpn5/zul4ie7S7
-	 2AYDlA6K6MJGTzqpCIHtX3eXgnb1fkP21T5AHQFqhY1o756uXhJY2qfX8KNuyY8WMjhTV
-	 q3hALIp11msxYZepnWdylRZbu73kfsGkIiAJYyfHKQbjz8W18lz8hpW+8xQgh3xYJ3Jnw
-	 qX3DgsZ4YpHJOZpX8GAMrqhiz6xadzwDVxxX0KhPUFhmt1dehUvqFYyG2CWQQzu8cvkz3
-	 6zUXjR1sWi1vjGIVgAKmJjCpKQLYwlYLzzjHotX52KtA8B1ys9VMflDuDdNKHPh5dsQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797229303;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=xREJuKOGVMoZqQfzvM9b+pXaZ+g/waC1rVEb/RdaKXw=;
-	b=qaPxY7TB2hQUaAavYxXQiB1BMLKYRV+JxFVYpZ/vIojTnrVJ5qmD6oC4NdU15YEwgWoa
-	 +CUxteKORWSn6fcJdB/Q0rzBzvU1kAGFOd6cDeaOB+LkvOU/eZK7AX77zPDC0lsPCeijS
-	 e3Zk7Gt6fxjP45ABjSvZjBy0hmTPFv2943BEwoxms7SbxwZAiHGHjVrnAgoZg2fYHFF25
-	 2qIz3/6ZaBOIz7UEUzWcHVSczuzdM/WSD7gzYfPSw5ru0wuCayj9hKdlAVZL8VD3cYsbU
-	 waChZ9CPNoX5oeNPjw9SwCE4O/yn3BRA0od1NACs+tFwXxt8pStexfIQTCEK4u+1vTw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vaisala.com;
-	spf=pass smtp.mailfrom=vaisala.com;
-	dkim=pass header.d=vaisala.com header.i=@vaisala.com header.a=rsa-sha256 header.s=selector1 header.b=Q68pElV4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.117
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11020117.outbound.protection.outlook.com [52.101.69.117])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797229394;
+	b=UmysVHyoll9BxOCys9SCWOSvUVJeNev3vBEgQRjsuOU+qBuzg+mqsuFSyO9xVHjvEXAk
+	 oWd/T+FCEF8l54g0K24dTrny127Vu6Gy7RF/tcSwEIfROFT/PcVcwh5w7A2C1ooV7YzYP
+	 7G6Bk1dgDR0mMeXPG7On+IQ03UnuNV3JnLbAipkOtUA5AdXsFzWUokBfmTDnZqJL7mTT6
+	 tz43+d3GsdL2rJ5k9kVmCDerkVozin9FMJInTM7UMUUc3P0SDlA1jZM9TdJKV+LqITJ/y
+	 +wk75B5rmVsQY/N6riWne1CIVjvLcDqj87kzKOjMuhj2VaPOQK72MSrzNUPuuthgxgg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797229394;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=j7Buuq5ip2mUhRxesbuLlyBAAtbv+1p9SRxHRw17ckQ=;
+	b=RQAZar5fGa+/5o1DNeX1x336PM6BFm56ys+RjIb3mbUJPdpCTxmHNl+lcskWH0AecIQk
+	 V5GBBL6GRzjcELJKVVB4L9q3gEofhcISWCQ+UMQNaee4HPT/bS+6XNR6x0jMcpKVw8JP2
+	 Yri+KGvxplkLx36HWlzNhWR/CFZPSwsJMWxsbYXtg9vuR6Z0fHeUGfgi9IZ+qyaA8tPOm
+	 W1V5IHZBaIObH4basSjl6/BB4ulZ+D5ryBm8QqxgVPSMDizb78ksBEVFBdd4Q3qUKuFtP
+	 pMwXycd9kIACSQ3r8tfVj64Y3RENuqh+DfQTbsw5um4uW0aiq2hvuyHkeSbk0KomDBA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IdLZV+eL;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F682606A31D;
-	Mon, 14 Dec 2026 06:21:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F682606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vaisala.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vaisala.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5D46606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:23:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5D46606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vaisala.com header.i=@vaisala.com header.a=rsa-sha256 header.s=selector1 header.b=Q68pElV4
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=JN3CBCy8YncZXrMMtJjdcweIlWZmQsM/SFS2OyrSz023YNGV5BKkKy6un+NBtcOb5krY53cFkWoIK+auuFWfXl/kcRuhYQwjZoV4IQKzAuwagZdo6rPomgvSrW53aRBY5bsFuU+PaNLIpLqOM689XOtGSqkbGJhrJHkW4fW0XHXqUhTVBoXW29DV+n4bFSO+NiEHOA/X9Sx7mFVzHlfrr8SSGOQgus3iwUGDNtnZ3b2xlYVqksqcUwlTZ8WEPtqwHilBNN9NkQlTZBTF4GjEgzuK+ANXRlCDKFOWrPJj/IlvRwm6hfilucCBiTzX8vQP02/vAG8OLH5VIEnlFn1xbQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xREJuKOGVMoZqQfzvM9b+pXaZ+g/waC1rVEb/RdaKXw=;
- b=xr8FbF1r7uXTkIoATWcLn+3T69qUN0nU+QqLz/YIN005bTPwJUbwnNGhhpyT253RKnEbkEgBZwMBntlnZplGJNhOpwFj+c5Rf1I+vub4fR0bpJG9z2g/Qxb8WHO7dKCZFyH9khLn5zOWIqsXkzHT0HZXJcUp1cVvGWaRDHot16ZrHupbYNnL1Pv/qBLDv/nvCWXPqNirGqnQaoOQn0ckaJf+ifGV/YRbtL8/55f79CcjVdUkWqmfKFnpUnxgkc0LvvYloyrWUdL6+ImZkNHN2Q06WtQbaVFLn943Acyv0P4ucAItnA/b2A2vrZPeADL5sdO8AVCRRfrwe3PIHr6hsA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=vaisala.com; dmarc=pass action=none header.from=vaisala.com;
- dkim=pass header.d=vaisala.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vaisala.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xREJuKOGVMoZqQfzvM9b+pXaZ+g/waC1rVEb/RdaKXw=;
- b=Q68pElV4GQoMIJQ3NVn9u4lL2mux+DbYsfdie9BFZJH4y/W6VdmROZyFo54ZRLahXk6m+me1vXO40ZliUCfDkkm5jn40RNvCbIEya75ntZ6/0d5JTj/i7XidTZBt4H+8M9H1M2eXFYnTSG+SmQ9Yjc+KYGOr73dgoWf66YnNsRZO8eyC75TeK4C8EORvQkTFdyWLDsMfVA0VBQdGIa1+PCn8OfaIgoyW0n1xXg7JWv/tA9bv4Eqmov5+Rk5Sjy65b5fn13Z0Yj8GaXqrRG9lrl5Ls5fNqfCBptcK6VIo+eGy5jbR4u3f6YXeFSIJFOFBcpLIQ8Z9ovhGLMcrmwRpOg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=vaisala.com;
-Received: from AMBPR06MB107719.eurprd06.prod.outlook.com
- (2603:10a6:20b:819::9) by OSKPR06MB10051.eurprd06.prod.outlook.com with HTTP
- via P2P; Mon, 14 Dec 2026 06:21:34 +0000
-Received: from AMBPR06MB107719.eurprd06.prod.outlook.com
- ([fe80::6a5e:f07c:3763:6583]) by AMBPR06MB107719.eurprd06.prod.outlook.com
- ([fe80::6a5e:f07c:3763:6583%6]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
- 06:21:34 +0000
-Message-ID: <41ad5a64-c981-48e2-a54c-17d096bd865f@vaisala.com>
-Date: Mon, 14 Dec 2026 08:21:32 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/2] serial: core: two fixes for the port removal path
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jiri Slaby <jirislaby@kernel.org>
-Cc: Johan Hovold <johan@kernel.org>, stable@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org
-References: <20261116-serial-core-remove-deadlock-v3-0-899237225221@vaisala.com>
-Content-Language: en-US
-From: Tapio Reijonen <tapio.reijonen@vaisala.com>
-In-Reply-To: <20261116-serial-core-remove-deadlock-v3-0-899237225221@vaisala.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: GVZP280CA0035.SWEP280.PROD.OUTLOOK.COM
- (2603:10a6:150:26f::12) To AMBPR06MB107719.eurprd06.prod.outlook.com
- (2603:10a6:20b:819::9)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IdLZV+eL
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f066274caeso18718605ad.2
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:23:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797229393; x=1797834193; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=j7Buuq5ip2mUhRxesbuLlyBAAtbv+1p9SRxHRw17ckQ=;
+        b=IdLZV+eLxRM06EDPUwNuHqQR8Y822W6bJMGRfIAJdou7s5TBk97FFg5o9mG8pAhiIk
+         EaGEoy4dp6BvWypQ7lQXcehX2kReu4zdE1uQOz78J6Ifewc68ZzRtysCPPCdOIm/aMSa
+         DrnndcISDLics2ayxIIKQvhmhDVXhgb5ic4hZEzDNRKzGZWwSQcdE3MMBZGPSwpdQBNL
+         SfbnVp7/b8jYEdXcXicWCNig+PpaEOOPGmgwoGJ4cVhVuAzI9i0ynN7MwdhtB4BCYxRH
+         y4g2448K+fr5RnUyH7SAosrGiO6hwgu4pAwn25R9REKOpERaHh+doN1FbLnF+eKAiVhG
+         swoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797229393; x=1797834193;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=j7Buuq5ip2mUhRxesbuLlyBAAtbv+1p9SRxHRw17ckQ=;
+        b=yZumXmWfmkH2+ugBAn+/8UrPKFuzXoOKqmtMpiSeuD7uae41bJuq2Cj6wndlk71EmW
+         vj+U3ElN5k/zJ3hA48xBYiF34H4htaa3emPK57FbY9o36uCJzjs9x/V3Utj1h3a6mhuC
+         GMe6U1S7hCXxck8PXzQUF9wlfBotE5xk495YDQaCYUA8izUNT2FALWIWvhR9oTjUfR5u
+         LfgxbfNqU++cJ24O+BAlYuH5p86M9Qrnopa3z1sowJxIVbTRYUY9ZyKQvfsPZ5KCAIRy
+         Q2vja3FgpnbkhhiEX2mYK4D+wiATSSLrPYBuBOwRxk1L2VzMXwaGronyWDIi2on1SqBg
+         I0sQ==
+X-Forwarded-Encrypted: i=1; AL+hErFzkYVOy6bOvfPmkEbsbZaWYfswD3XwdG6VrsCLaNUL/inHn2xXr7GCvXctJY1yiPf10SpsqttYs/6zEd8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFk/MRLOVFtA6zMxSZk7adj8kUunjPQhSpzIJChhbwV3cbAfSvS
+	QruMnO1ijtz3ew9DR+FlsTq9D4OvwjcBnAs4zkKtjDZlPppDib8uh3wW
+X-Gm-Gg: AZFdTZdjCSMUrR6wBIoGmEqs7Fttd1CIjYpDUGQt0prgyauybpNKMP7ZgDs5istynDK
+	bVwwAFMCl7BMAY+kGinwrJqK7i6fECrYi0CvOa2U1DibfHKq9XZwblcRm6UIdHq3rzdumyKyp8W
+	hya5PLhEkEaZZnCsYn1HwC35QiKjRNqVd+4xLF80FPU58NTzKL0tj/gCOwfnH3wcUQP4FkMlnMH
+	uQo8f8QfoOyYJIiV7la6F7kddkf8bKZZE/0Vmra2uq3lS9nAEZPAgyxGBRmj0aN2/0hwDellPj1
+	qkFJiZFFgj685yToapA1Hm5ECVbwCKfY33jirr/d0S9LfrzgeXiEEl0vgepW9re1amYKNX/Gd/M
+	UCeJxPLI9dIp5Lxm57mBT/zwcJZaRfjnMp4Dkz0rQ91y2tMP7i61eUnbc8dKjwG710qZMg6o9Ju
+	JjJTUQicAXGkaiQUatYfQO1IHFY8n8Zl1+pS8uhuU2gzqtC4GMIj+v8R2r1F97JCpPnT/tBPZcG
+	XzN44gX1jOLcs+Cgr1b1LRBz/AzNbqqd/ZK5FUiEQRtefT8oYERtnniyCdVBDPWylM4HtTABB2k
+	dYnDT/gU9YpwVtoO7bRQvzQC/sVlzklHVZYzUpcDxF3ncGa0Dh21AHgwOPrO3mxZTKIqCuhhS8r
+	TUIcbiNW/9tu/G43fIDZXcW3jrrjXnMNxlRH+
+X-Received: by 2002:a17:902:ebcb:b0:2e9:5175:2eb with SMTP id d9443c01a7336-2f4a920d7cfmr43475495ad.1.1797229393054;
+        Sun, 13 Dec 2026 22:23:13 -0800 (PST)
+Received: from localhost.localdomain (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b9586bsm32261725ad.56.2026.12.13.22.23.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 22:23:12 -0800 (PST)
+From: Shan-Chun Hung <shanchun1218@gmail.com>
+To: ychuang3@nuvoton.com,
+	schung@nuvoton.com,
+	vkoul@kernel.org,
+	Frank.Li@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	kees@kernel.org,
+	gustavoars@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	dmaengine@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-hardening@vger.kernel.org
+Cc: Shan-Chun Hung <shanchun1218@gmail.com>
+Subject: [PATCH v5 0/2] dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
+Date: Mon, 14 Dec 2026 14:23:04 +0800
+Message-Id: <20261214062306.1936887-1-shanchun1218@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,90 +107,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AMBPR06MB107719:EE_|OSKPR06MB10051:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: cdaf2ac2-1851-4aa1-bb3f-2063c608acb9
-request-id: 5bf8c657-9482-4d39-488a-08df59aa803a
-X-MS-Office365-Filtering-Correlation-Id: 5bf8c657-9482-4d39-488a-08df59aa803a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261022105027099003|261026140227099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	u9wuT/HSfRe+43ZZDX0fBouoXt8ZtkvOlXqKXwxFvsHwHltNYQd40q8q6ai6IhIW1IX4bM/iUqrVH1J2lp5fNQe0Owyj/oS/xHYSIt7f9EfvMc25xw/O8dh60i1HtQ74RZIilLKMlEmxiDt1s4iV9C3FiFmcZRlDC/NsRADbJ9MiiNqmRo6bhG2oRQnpZ9uP5rNNX2ZHSf3c6gKio1xB370Xj1G6NsfcBP1US1D3RuTIjNFPm32p15DtEVKl3Emc1wy+8ubbjrujA7Ets0OeISFmhWbE47dHm+PskBgFBHX3J6Bro2SnxO0hw/rBhdaJMrQD1Co09ZaZHfi4pnmDnDbKlYbldV6Wzxlry0SABJ6Uo/wYYNJwKMqVOXoGJgkr4gbH03oTiAl8yT7BbTzy7f2Y3wcCf/PB7ezCIrX5VuuP/ZoWHqC6cOA16J+mY9rGuioE+QFEkKbOl/jtTY50c9zftjtbU9D5BHJnJb+uj94eqYB/o5/fgbgnysy07MLwNxQVRUSIfhLahdQH2hV0/eiQ4QTVEnkSN8Ji/Av826V2rCv/exHGBnNY5lYcdSm6A81Jp/O+jV2qexHmkWnbF+Swxb0UbUVrqxHppB3Vw0wGFHwqjrr4MzN6HjhI7UVvOMRMwaTU8jV8LHtvQRRAiHX5zwX13mucO0WKx9I224Q=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261022105027099003)(261026140227099003)(11063799006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?eWdRM2FXSkZFZW84Z3ZoYmt0d2I0YUhSNFd1dmRERHltNi81WVU1ZWFtZGgw?=
- =?utf-8?B?dFBZaVlyNUZOQnFVeWdrbjhQVm1UUjRSRndhR1lETXBvU0JmUnA3MGxLL094?=
- =?utf-8?B?L3drQzJtZkNVNE92UXBCN2IzbE9vMm5SMTJiTnI5K1JkejFabEZaZGcvVWw5?=
- =?utf-8?B?emFTQnAyTHp1aHE4OENHMU1KdC80c3JwbXkwV0Z1bExqWkZIcm1LLzRyWkU5?=
- =?utf-8?B?aTRyc3ZLeXZkZEF5K3g4Z0JYY21acXFrZnQ4SkRvdXdnTWxiRUpNM2FEeEZp?=
- =?utf-8?B?M1dzR1VETTNrK0xLSU1zTVkvaHVpK1NncHRuMUd5WjlFTS94SzMwOTBLYU40?=
- =?utf-8?B?VVNmcGtuY2Z5cWZsQVcvdFg5STQ5SkREbWhQeVFzRkFqV3ZFM0FrVkJvdG1P?=
- =?utf-8?B?dVZXQ3pDN3dvTHJEL01OdWtScXlnek9LazJ1em43Qm1PNG9hVW5STEQzaUlQ?=
- =?utf-8?B?TVBDb0RuSFpkT05jUkNkWmxZVjFSc0p0SVlkb3B4bXdYcmk2ZjFBTmNzQitt?=
- =?utf-8?B?ZlpwZEQrVEpTZUE5WllRbU1mV0d5SjVZMXNTcm1hV2UxRkFjcWhOUU9wNGtv?=
- =?utf-8?B?OGJ3Z0k0c0huUExFNUJnOVFlMWZ3SjVjYXl3bGNEWitvb04xL2NNYkhsd0Ju?=
- =?utf-8?B?SFlKNnBCVWkvYVdaQnB0M1lNUHYzOUJhekxldkZDaVpOQXczOU1UVnluNmsw?=
- =?utf-8?B?V1VwY2tQcGc0YS96cDdSelEzTEZ5WDhocHhOc2FydVlqdWJQUDhZbGdxeG5W?=
- =?utf-8?B?UGc1Q0xEallkVEhtNGFTMzJiZWRtQVY3TFBiTE1BLytleXNwWVh2Mlk3WExK?=
- =?utf-8?B?NUx4c3hxdVhqcmRsUEdhV3I4YVczTzhhZmJQb3lkekhOSXhxUjdTTk1TbU1B?=
- =?utf-8?B?eHNoOWV5UEJEcHVxSXcvWExXWFhMTWJjRG9ZajdGWjRjL2hUMHdjYlRzQkJN?=
- =?utf-8?B?WXRVQWFxOUdTUlpQbVljWXlIenoreDNsdmxyZGFUbWZjUjdoa05nczZva05x?=
- =?utf-8?B?WFlmNEtheDRtcHBCV0gwRVFzNTBVU3IrRU5DdmJia09QeUI3aGVuU1crL1lG?=
- =?utf-8?B?NnFCTndPYUl3VG01V3plT3U3TGtGdG05WmE4b3JFSFVuV2xiL2NwUGZ1cXhB?=
- =?utf-8?B?M2U0WTVWY09JdThjUzRaTytTbTF3M3dNbHBhTFkvb3FCT3BDcnpnYzBCNjNx?=
- =?utf-8?B?azZydmR4bVhMOWh2aEhUaWNzL0NaV1RDM3JkZkp4SUpQczlaVnpUL1gxNHhl?=
- =?utf-8?B?b2Npc0dQRWk2QVlHWEJsbThyS0RvMWs3TlFSd2VsT1o0M0g1WVpOR3loREFP?=
- =?utf-8?B?TnJrZUdCN1dVN2IxTTl1ZjkzNUZGVjY4cytNbWZHS2s4SmRQeEtCb3ZhNjAv?=
- =?utf-8?B?YzlpOTZwWU55R1BRR2dBR2RWQnFEM1JteXpoM3ZCczNmbHJieDdjNCtFY2c4?=
- =?utf-8?B?OEpZZmFiQVczcDlQRjBhR2Ywek11NTkwTTFZcHBENVR6UzRrclg1MzJ4S3c1?=
- =?utf-8?B?NkcvWUR1R1p4YmJZazcvbEFrU0RqOWUydDJLaUUzU0ZlOEhSeTdLWmlVeWVS?=
- =?utf-8?B?c1V1b051Mk85RTAraFJHcUo1R2hqRXZwNHN5MWhCVkpteitWaHB5LzdLZ3pL?=
- =?utf-8?B?c1p0QnZFRFp1K1RlZWFXaW5RY0diYldxSUhIY1lRNnpMSWJQVlBOZDNKeW5B?=
- =?utf-8?B?N2hLeTBEcVFZcDZDQmFRYVV2Q0RJaHpZNVp0bHFvTkl6d0xOWnkzUFNQOXhj?=
- =?utf-8?B?TE9zVTVXZkw2cWEzQnd6K0hVbkFQSm16ZTBZOTBjL3ROY1BmTVVTd3Q5QndX?=
- =?utf-8?B?aGI0MUpSYzBqc2RNS2JxQWhmTk05NXVZU1hOaDc5YzJJWDFOMzNLRFBoampx?=
- =?utf-8?B?UGNYTkRiNGU0ZEt6cDlKRDV1ODRtVXpNMVUvTlU5alVQcXJQS3A5Qi9tTUNi?=
- =?utf-8?B?Nkx4YjZCUGtzVjNnSUxBc2tNS3BFYXZrUVdhNWdtWlVpc05qK2NNSURZRmh3?=
- =?utf-8?B?aURpM1haQzgyQlhCWk5pWkd5VUZYbk5wUUZ4NWRrYjRORU04YUZxc1JLRmxM?=
- =?utf-8?B?MXNqWU80UWZpd3BwU2VEbnB5dlllTnd0WmJqSm9xbFJzTEh2NXlDQXYwUVFs?=
- =?utf-8?B?Q0htenJSM3kveDZ4NVgwQk5uM01Jc2I0b1o4cUE3bW4rc0toN2VJTWVRN2Ru?=
- =?utf-8?B?VzFJUXZIMDVYQnJQdGxJWkRjWVVQenViTVBDYkNDSU9hbHdWNURKODdNMCsw?=
- =?utf-8?B?REdGbC9vVFNWKzNYR3RZNGxMNlY4VHBaQ1NKTldFTEtUSnoxRElzeFpuMzdz?=
- =?utf-8?B?elhUZ2w5cTczYXZrVU4vRXk0elJzRVdDaUVPekNkQnJmQ1NUbUNMQUpaMU12?=
- =?utf-8?Q?LgWUQemO4kEIVWNo=3D?=
-X-OriginatorOrg: vaisala.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5bf8c657-9482-4d39-488a-08df59aa803a
-X-MS-Exchange-CrossTenant-AuthSource: AMBPR06MB107719.eurprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 06:21:34.1741
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 6d7393e0-41f5-4c2e-9b12-4c2be5da5c57
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 4Q08cvOGlGCNUDXJhxPgIzvqAt9ctlPrNyZuC6bSGgTaZmUxembcLtPYjF9mCapxMTJpfBi7QScz/+ScJZbe/Kx5OM6d8n4dArlbQflz4X8=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSKPR06MB10051
+Content-Transfer-Encoding: 8bit
 
-Hi Greg, Jiri,
+This series adds the PDMA controller driver and DT binding for the
+Nuvoton MA35D1 SoC.
 
-A gentle ping on this series of two serial core fixes:
+The driver supports memory-to-memory, slave scatter-gather and cyclic
+transfers.
 
-  1/2 fixes a deadlock between port removal and a tcdrain() in
-      flight: the removal waits for the port's references with the
-      port mutex held, and the drain needs that mutex. It is there
-      since 8ca59f7baee7 ("serial: fix ioctl hangup race"), which is
-      in v7.3 and tagged for stable.
-  2/2 fixes a read of the port after its last reference was dropped.
+Tested on the MA35D1 SOM board with Linux v7.4-rc6:
+ - memory-to-memory with dmatest (2000 iterations of 1MB buffers, no failures)
+ - slave scatter-gather with a local (not yet submitted) QSPI patch
+ - cyclic slave with a local (not yet submitted) I2S patch
 
-Both patches have Johan Hovold's Reviewed-by, and 1/2 his Tested-by;
-there has been no other reply since v3 was posted on 2026-11-16.
+Changes in v5:
+ - Address comments from Frank Li and Markus Elfring:
+   - Validate bus widths in device_config().
+   - Use a dma_pool for the hardware descriptors.
+   - Drop the length checks expected to be done by the dmaengine core.
+   - Use guard(), reduce the scope of locals, and use an enum for the
+     descriptor register offsets.
+ - Address issues identified by Sashiko AI review:
+   - Take irq_lock in issue_pending().
+   - Clear PDMA_INTEN and synchronize the IRQ in terminate_all().
+   - Disable the channel when a cyclic transfer is aborted.
+ - binding: put clocks before interrupts in the example.
 
-The series still applies to tty-next as of today (9fad79584d4d).
+Changes in v4:
+ - Address issues identified by Sashiko AI review:
+   - Call vchan_synchronize() in free_chan_resources() before freeing
+     descriptors.
+   - Add irq_lock to serialize the interrupt handler against
+     terminate_all(), avoiding a stale status completing a new
+     descriptor. Rename the register lock to reg_lock.
+   - Use devm actions for hardware disable and tasklet_kill in probe.
 
-Is anything else needed from my side?
+Changes in v3:
+ - Use dma_alloc_coherent() for the hardware SG table instead of
+   kzalloc() + dma_map_single(); defer descriptor free in terminate_all().
+ - Rename ma35d1_desc_submit() to ma35d1_desc_prep_done(); prep() only
+   prepares the descriptor.
+ - Rewrite the IRQ handler: read and ack TDSTS/ABTSTS once, then iterate
+   the set bits.
+ - Address issue identified by Sashiko AI review:
+   - Terminate the descriptor with vchan_terminate_vdesc() when a cyclic
+     transfer is aborted, avoiding a use-after-free in vchan_complete().
+ - Request the IRQ after the DMA device is registered.
+ - Use devm_of_dma_controller_register() and
+   dmaenginem_async_device_register(), and drop remove(); a devm action
+   stops the hardware and kills the tasklets.
 
-Thanks,
-Tapio
+Changes in v2:
+ - Address issues identified by Sashiko AI review:
+   - Program registers on descriptor start instead of prep.
+   - Fix interrupt completion handling and return IRQ_NONE when idle.
+   - Set PDMA_TBINTDIS on intermediate memcpy chunks.
+   - Validate scatter-gather lengths and bus width alignment.
+   - Fix channel request assignment in of_xlate().
+   - Safe controller teardown order in remove().
+   - Drop peripheral timeout support to simplify driver.
+ - binding: describe the hardware in the description, and drop
+   dma-channels and the dt-bindings header.
+ - Use a fixed number of 10 channels and trim the includes.
+
+Signed-off-by: Shan-Chun Hung <shanchun1218@gmail.com>
+
+Shan-Chun Hung (2):
+  dt-bindings: dma: nuvoton,ma35d1-pdma: Document MA35D1 PDMA controller
+  dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
+
+ .../bindings/dma/nuvoton,ma35d1-pdma.yaml     |  71 ++
+ drivers/dma/Kconfig                           |  12 +
+ drivers/dma/Makefile                          |   1 +
+ drivers/dma/ma35d1-pdma.c                     | 663 ++++++++++++++++++
+ 4 files changed, 747 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml
+ create mode 100644 drivers/dma/ma35d1-pdma.c
+
+-- 
+2.25.1
+
