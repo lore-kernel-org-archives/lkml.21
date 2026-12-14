@@ -1,54 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.237
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797249512;
-	b=jkJrvgsfg3NpHWaZfpFxD7N3RiuWo86DXU9JhMjFdrTUdTK19m/7UsdCGNDvm93jRJIM
-	 RnIRxHGwjDnDqE65NTpEcEo2w/QVcTiapm3dpqkzL3UYLN9873jLipxtzIcsivyXAs2MF
-	 8L/BkVAjuTjPodLH991v9kHNJ0PTCSrbkYjMa6HMo+KajRUzboPO3bt09yqo68ocilPXW
-	 JGM8tSQCxGQTogdGSvO2ll5Q8LDbHeBU3eOnClXMl8EA9O8VmRR0e7v7tTXWwhgeypFA2
-	 PP4ekhC/s4jjce4Kqe0DFPPGyP7PPl+L2m5TmIDQQRn6HjlCL67UeBTqbOEZfZeXpuA==
+	t=1797249524;
+	b=mkioV85fRbmQglQaSzKsTEWsiP4HSGl/kQqN3bgwVtXaARGmzNEfvR5ALVpwIHo7xxiu
+	 oIzEUW+4LIA+fjjts9aoUorvtcCgmAzJh2JA/pJczHU/QnXDfJPMEVfzpO9RalE52ERe1
+	 jHYc5h1NGDLnY5gsyoozg/JIhalEXcYDpRfkngtdsrX9ceTfY2O/I3EpgRvcikkHw3g/f
+	 h30IFOMohulR99eG3RQOBZMH4iN18JXXPwreu1ZhGLGDWDvdyQa03cFh6DRZrHBOrwYvV
+	 MtjJbvUOJbhk043nuLq1XgwRJmGw//ryV2r+B4tkwzgXNM4mPdmVFO1d8wxZSJwiHyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249512;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=cajPuOExQmeF+7FEsJYP3FOUdsle+J5Rxb3+UW/T3MM=;
-	b=1Ttch225Uo299Zf29UUmUY9lBjkMJHZNpWgs11pzwwGI6Ob7LM4U7+YtOwZnDyD1A5RS
-	 W7hCOu0iu5IWzXfm1dCl2VX0X9ciam15BrtGdM745f/709K+VNEBsi7kgjhV4ancnbjFg
-	 5/JFUX+4g5I3PO2CWYL5Bx0tLlzEt4xVPwuNJnzl8cThMAWBwXuigl3rUI4dj99maaMT4
-	 1vHx/NJ67kRB/BpOsPnwPC3eBjC4rmxSuSkNQJwowxKVe2ykeBhCAQyhrbDAxtKRirL8u
-	 xZGceuvN5lkhG38FfPff8ak5Gkme6vS5Quo9dHgyNtbul3WqofzKkRrNN6s6yKtwnwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797249524;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=NrSWzv7QfuUroJ8AgNWwoOW6BicyuY7ugg3CnrPs858=;
+	b=NX2BBZWG/j0u/Ow/EKpSbTDDvEf8NvvK9sYiLneQtjFTzSiqWenlfCUcm8GdUTr3M2h6
+	 zjjCr6U5qgylcEalcMLqwdgH6p+2e76dGP9NEl9LyXnIEj4TJL6OAlRmY840AcP0v3ryU
+	 0tSUdofrcXq6+OjIuEB7OJfmzZD6iR6RcGi9dnNZhn9Qa/el07WtG4MHagv6+1OLT7iFg
+	 itXvnRXw4OdbSQ2LwsFU4OUAB4geK3vViB1oW7lHPt2KMvjRa4BQWTTpC2QR/kaLXIdGg
+	 Tf4jqlEmXxRd+hlvZS777sO6Bpuv4dWHn6QNU7rE6I2mW6+QaNqIcpHzhHU+DqYChHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SaU0emuq;
-	arc=none smtp.remote-ip=91.218.175.237
-Received: from mta0.migadu.com (out-237.mta0.migadu.com [91.218.175.237])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nIf5ky1x;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09F62606A331
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:58:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09F62606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41360606A327;
+	Mon, 14 Dec 2026 11:58:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41360606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SaU0emuq
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7mflA0nPhBUrJoQBr1vMdP5Si/DJ9KK7atRo4OeTgWc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797249508; v=1; x=1797854308;
- b=SaU0emuq84Dbo3vZJihUwaHNwCzZtU/fErae6T4d8LjAiF0d6FEXHRwaDqrd2s75VVeZ44Q/
- uVrYV9HppX2+OCxFfHXCa2vX0JJMddl9ocL1E0D9wPyAvbG0JDzT5hZVDC2YAFFOyxRiMzPMvbp
- +FKdHapHgvyOH1i1d8rEta5A=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ff17543c1cbb7540;
-	Mon, 14 Dec 2026 11:58:28 +0000
-X-Mizu-Trace-ID: ff17543c1cbb7540
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <a2c87ad1-7efc-41ee-8587-7cfbc01befce@linux.dev>
-Date: Mon, 14 Dec 2026 19:58:20 +0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nIf5ky1x
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797249523; x=1828785523;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=NrSWzv7QfuUroJ8AgNWwoOW6BicyuY7ugg3CnrPs858=;
+  b=nIf5ky1xvgJNkTjrGO23davRaQj5y33U46ikuwnRuNoZ3yDAzpq5+GJ9
+   XE/sqG9rBtJFyhn5WKJIEkQD9650ucb59WmLLp0qNTWeXDAZGAi9Rf3C4
+   zVe48pqLnc37fsDlcJ5lkCQ6tdPsUTh1OuDKIACE4zOvK3+ImALJdw7B3
+   znQYIy5N4ZwNyPpEsllKAhKu0nUpya7MjNqF1AzkSdjW9456lwcLifii6
+   dyBMddX35WvSWyjtHLzZ+g95GakiMWB+H8OLGrxtltrh/ruE+BcLxFBXw
+   I9Y21owydRGGUgfot7DT3fKVtDavLs56Sx6CinKp7at1x69s101/fCB/r
+   Q==;
+X-CSE-ConnectionGUID: oODfSUDGTzmv0C50K8kwZw==
+X-CSE-MsgGUID: 4zv8KRR/QNW2aN1MsV+rfw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6124684"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6124684"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:57:19 -0800
+X-CSE-ConnectionGUID: Ne5W3vJzTFWJqVi5Eh3InQ==
+X-CSE-MsgGUID: 4boHHvnbQvWMY18Ig9gtmQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="18592647"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:57:15 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Mon, 14 Dec 2026 13:57:11 +0200 (EET)
+To: Denis Yakovlev <denis@mfthesun.ru>
+cc: Hans de Goede <hansg@kernel.org>, Ayman Bagabas <ayman.bagabas@gmail.com>, 
+    Guenter Roeck <linux@roeck-us.net>, 
+    =?ISO-8859-15?Q?Eren_=D6zen?= <erenozen@protonmail.com>, 
+    Fuwei Xie <12313607@mail.sustech.edu.cn>, 
+    Nikita Dubrovskih <testname142@gmail.com>, 
+    platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org, 
+    LKML <linux-kernel@vger.kernel.org>, Denis Yakovlev <mfthesun@vivaldi.net>
+Subject: Re: [PATCH v8 2/4] platform/x86: huawei-wmi: add keyboard backlight
+ LED and timeout
+In-Reply-To: <20261212190600.370177-3-denis@mfthesun.ru>
+Message-ID: <6492fcf9-16f7-a28f-03f6-ca0110f2d035@linux.intel.com>
+References: <20261212190600.370177-1-denis@mfthesun.ru> <20261212190600.370177-3-denis@mfthesun.ru>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,76 +84,456 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (macOS/Intel)
-Subject: Re: [PATCH] memcg: mark the CSS_DYING read in memcg_is_dying() as a
- data race
-To: Chris Down <chris@chrisdown.name>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
- "Harry Yoo (Meta)" <harry@kernel.org>, cgroups@vger.kernel.org,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, Tejun Heo <tj@kernel.org>,
- =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, kernel-team@meta.com
-References: <801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name>
-Content-Language: en-US
-From: Hui Zhu <hui.zhu@linux.dev>
-In-Reply-To: <801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=US-ASCII
 
+On Sat, 12 Dec 2026, Denis Yakovlev wrote:
 
-2026/12/14 03:26, Chris Down:
-> While working on another patch series I found that freeing memory
-> charged to a memcg while it goes offline can
->
->      BUG: KCSAN: data-race in css_killed_work_fn / mod_memcg_state.part.0
->
->      write to 0xffff8ab1c029df4c of 4 bytes by task 87 on cpu 0:
->       css_killed_work_fn+0x76/0x320
->       process_one_work+0x59c/0xc50
->
->      read to 0xffff8ab1c029df4c of 4 bytes by task 161 on cpu 1:
->       mod_memcg_state.part.0+0x66/0x460
->       uncharge_batch+0x17d/0x2d0
->       __mem_cgroup_uncharge+0x64/0x90
->       __folio_put+0x12f/0x220
->       anon_pipe_put_page+0x15e/0x170
->       anon_pipe_read+0x2b6/0x6c0
->
->      value changed: 0x00000012 -> 0x00000014
->
-> get_non_dying_memcg_start() and __lruvec_get_live() check it under
-> rcu_read_lock(), and CSS_DYING is set at least a grace period before the
-> memcg is reparented, so that doesn't matter.
->
-> Other callers only use it to stop retrying a limit write, reclaim, etc
-> once the cgroup is being removed so it doesn't matter.
->
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+> From: Denis Yakovlev <mfthesun@vivaldi.net>
+> 
+> HONOR MagicBook laptops such as the MagicBook Pro 16 (2024, DRA-XX)
+> control keyboard backlight via the HWMI methods \GKBM (0x1306), \SKBM
+> (0x1406), \GKBT (0x1206) and \SKBT (0x1106), and emit WMI events
+> 0x2b1-0x2b4 when Fn+Space cycles modes (off, low, high, auto).
+> 
+> Register a platform::kbd_backlight LED class device with max_brightness=2
+> (0=off, 1=low, 2=high) using LED_BRIGHT_HW_CHANGED when \GKBM/\SKBM
+> are present and report a known mode, and expose stop_timeout when
+> \GKBT/\SKBT are present.
+> 
+> The driver has no PM callbacks and leaves the EC state untouched during
+> suspend/resume. The firmware preserves raw modes, including AUTO, across
+> s2idle. The stop_timeout ABI accepts decimal values with s/m/h/d suffixes
+> and reads back in seconds with an s suffix.
+> 
+> Tested on HONOR MagicBook Pro 16 DRA-XX, including HIGH, OFF and AUTO
+> across suspend/resume.
+> 
+> Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
 > ---
->   include/linux/memcontrol.h | 3 ++-
->   1 file changed, 2 insertions(+), 1 deletion(-)
->
-> diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-> index 968789451035..e58506977552 100644
-> --- a/include/linux/memcontrol.h
-> +++ b/include/linux/memcontrol.h
-> @@ -571,7 +571,8 @@ static inline bool mem_cgroup_disabled(void)
->   
->   static inline bool memcg_is_dying(struct mem_cgroup *memcg)
->   {
-> -	return memcg ? css_is_dying(&memcg->css) : false;
-> +	/* lockless, callers must be able to cope with seeing CSS_DYING late */
-> +	return memcg ? data_race(css_is_dying(&memcg->css)) : false;
->   }
->   
->   static inline void mem_cgroup_protection(const struct mem_cgroup *root,
->
-> base-commit: 91c799b464eac06d46db68f7c03fa1d05ee49e72
+>  .../testing/sysfs-class-led-driver-huawei-wmi |  12 +
+>  drivers/platform/x86/huawei-wmi.c             | 280 +++++++++++++++++-
+>  2 files changed, 284 insertions(+), 8 deletions(-)
+>  create mode 100644 Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
+> 
+> diff --git a/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi b/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
+> new file mode 100644
+> index 000000000..11757daa7
+> --- /dev/null
+> +++ b/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
+> @@ -0,0 +1,12 @@
+> +What:		/sys/class/leds/platform::kbd_backlight/stop_timeout
+> +Date:		December 2026
+> +KernelVersion:	7.5
+> +Contact:	platform-driver-x86@vger.kernel.org
+> +Description:
+> +		Read/write keyboard backlight auto-off timeout, provided by
+> +		the huawei-wmi driver. Accepted values are 0..65535 seconds,
+> +		with an optional suffix: 's' (seconds), 'm' (minutes),
+> +		'h' (hours), or 'd' (days). Values are parsed in decimal.
 
-Reviewed-by: Hui Zhu <zhuhu@kylinos.cn>
+Isn't just one day more than 64k seconds??
 
-Thanks.
-Hui
+> +		Writing 0 or 0s disables automatic turn-off. Reading returns
+> +		the timeout in seconds followed by 's' (for example, "30s").
+> +		Exposed only when the ACPI \GKBT and \SKBT methods are present.
+> diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
+> index 6671bdca1..13c820b41 100644
+> --- a/drivers/platform/x86/huawei-wmi.c
+> +++ b/drivers/platform/x86/huawei-wmi.c
+> @@ -39,6 +39,10 @@ enum {
+>  	FN_LOCK_GET			= 0x00000604, /* \GFRS */
+>  	FN_LOCK_SET			= 0x00000704, /* \SFRS */
+>  	MICMUTE_LED_SET			= 0x00000b04, /* \SMLS */
+> +	KBDLIGHT_TIMEOUT_SET		= 0x00001106, /* \SKBT */
+> +	KBDLIGHT_TIMEOUT_GET		= 0x00001206, /* \GKBT */
+> +	KBDLIGHT_MODE_GET		= 0x00001306, /* \GKBM */
+> +	KBDLIGHT_MODE_SET		= 0x00001406, /* \SKBM */
+>  };
+>  
+>  union hwmi_arg {
+> @@ -65,6 +69,8 @@ struct huawei_wmi {
+>  
+>  	struct huawei_wmi_debug debug;
+>  	struct led_classdev cdev;
+> +	struct led_classdev kbd_cdev;
+> +	bool kbd_available;
+>  	struct device *dev;
+>  
+>  	struct mutex wmi_lock;
+> @@ -94,6 +100,11 @@ static const struct key_entry huawei_wmi_keymap[] = {
+>  	{ KE_IGNORE, 0x295, { KEY_KBDILLUMUP } },
+>  	/* Touchpad disabled by the EC, see 0x283 */
+>  	{ KE_KEY,    0x2a3, { KEY_TOUCHPAD_OFF } },
+> +	/* Keyboard backlight mode changed by the EC (Fn+Space) */
+> +	{ KE_IGNORE, 0x2b1, { KEY_KBDILLUMTOGGLE } },
+> +	{ KE_IGNORE, 0x2b2, { KEY_KBDILLUMTOGGLE } },
+> +	{ KE_IGNORE, 0x2b3, { KEY_KBDILLUMTOGGLE } },
+> +	{ KE_IGNORE, 0x2b4, { KEY_KBDILLUMTOGGLE } },
+>  	// Ignore Ambient Light Sensoring
+>  	{ KE_KEY,    0x2c1, { KEY_RESERVED } },
+>  	{ KE_END,	 0 }
+> @@ -311,6 +322,236 @@ static int huawei_wmi_micmute_led_set(struct led_classdev *led_cdev,
+>  	}
+>  }
+>  
+> +#define HWMI_KBD_MODE_OFF	0x02
+> +#define HWMI_KBD_MODE_LOW	0x03
+> +#define HWMI_KBD_MODE_HIGH	0x04
+> +#define HWMI_KBD_MODE_AUTO	0x10
+> +
+> +static int huawei_wmi_kbd_mode_to_brightness(u8 mode)
+> +{
+> +	switch (mode) {
+> +	case HWMI_KBD_MODE_OFF:
+> +		return 0;
+> +	case HWMI_KBD_MODE_LOW:
+> +	case HWMI_KBD_MODE_AUTO:
+> +		return 1;
+> +	case HWMI_KBD_MODE_HIGH:
+> +		return 2;
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +}
+> +
+> +static int huawei_wmi_kbd_mode_get(u8 *mode)
+> +{
+> +	u8 ret[0x100] = { 0 };
+
+= {}; is enough to initialize.
+
+> +	int err;
+> +
+> +	err = huawei_wmi_cmd(KBDLIGHT_MODE_GET, ret, sizeof(ret));
+> +	if (err)
+> +		return err;
+> +
+> +	*mode = ret[1];
+
+Can the magic offset be named with a define?
+
+> +	return 0;
+> +}
+> +
+> +static int huawei_wmi_kbd_mode_set(u8 mode)
+> +{
+> +	union hwmi_arg arg;
+> +
+> +	arg.cmd = KBDLIGHT_MODE_SET;
+> +	arg.args[2] = mode;
+
+Same here.
+
+> +	return huawei_wmi_cmd(arg.cmd, NULL, 0);
+> +}
+> +
+> +static enum led_brightness huawei_wmi_kbd_led_get(struct led_classdev *led_cdev)
+> +{
+> +	u8 mode;
+> +	int b;
+> +
+> +	if (huawei_wmi_kbd_mode_get(&mode))
+> +		return 0;
+> +
+> +	b = huawei_wmi_kbd_mode_to_brightness(mode);
+> +	return b < 0 ? 0 : b;
+
+Use a longer variable name please.
+
+> +}
+> +
+> +static int huawei_wmi_kbd_led_set(struct led_classdev *led_cdev,
+> +				  enum led_brightness brightness)
+> +{
+> +	static const u8 modes[] = {
+> +		HWMI_KBD_MODE_OFF, HWMI_KBD_MODE_LOW, HWMI_KBD_MODE_HIGH,
+> +	};
+> +
+> +	if (brightness >= ARRAY_SIZE(modes))
+
+Add include.
+
+> +		return -EINVAL;
+> +
+> +	return huawei_wmi_kbd_mode_set(modes[brightness]);
+> +}
+> +
+> +static int huawei_wmi_kbd_timeout_get(u16 *seconds)
+> +{
+> +	u8 ret[0x100] = { 0 };
+
+= {};
+
+> +	int err;
+> +
+> +	err = huawei_wmi_cmd(KBDLIGHT_TIMEOUT_GET, ret, sizeof(ret));
+> +	if (err)
+> +		return err;
+> +
+> +	*seconds = ret[1] | (ret[2] << 8);
+
+Proper endianness type and conversion helper should be used of any 
+endianness work (this looks unaligned too). Don't forget to add includes 
+when you start to use more stuff in this patch.
+
+> +	return 0;
+> +}
+> +
+> +static int huawei_wmi_kbd_timeout_set(u16 seconds)
+> +{
+> +	union hwmi_arg arg;
+> +
+> +	arg.cmd = KBDLIGHT_TIMEOUT_SET;
+> +	arg.args[2] = seconds & 0xff;
+> +	arg.args[3] = (seconds >> 8) & 0xff;
+
+Endianness.
+
+> +	return huawei_wmi_cmd(arg.cmd, NULL, 0);
+> +}
+> +
+> +static ssize_t stop_timeout_show(struct device *dev,
+> +				 struct device_attribute *attr, char *buf)
+> +{
+> +	u16 seconds = 0;
+
+Does compiler require initializing this unnecessarily?
+
+> +	int err;
+> +
+> +	err = huawei_wmi_kbd_timeout_get(&seconds);
+> +	if (err)
+> +		return err;
+> +
+> +	return sysfs_emit(buf, "%us\n", seconds);
+> +}
+> +
+> +static ssize_t stop_timeout_store(struct device *dev,
+> +				  struct device_attribute *attr,
+> +				  const char *buf, size_t count)
+> +{
+> +	u32 multiplier = 1;
+> +	u32 seconds = 0;
+> +	size_t len = count;
+> +	u32 max;
+> +	int err;
+> +	size_t i;
+
+
+reverse xmast ree order.
+
+> +	if (len && buf[len - 1] == '\n')
+> +		len--;
+> +
+> +	if (len) {
+> +		switch (buf[len - 1]) {
+> +		case 's':
+> +			len--;
+> +			break;
+> +		case 'm':
+> +			multiplier = 60;
+> +			len--;
+> +			break;
+> +		case 'h':
+> +			multiplier = 3600;
+> +			len--;
+> +			break;
+> +		case 'd':
+> +			multiplier = 86400;
+> +			len--;
+> +			break;
+> +		}
+> +	}
+> +
+> +	if (!len)
+> +		return -EINVAL;
+> +
+> +	max = U16_MAX / multiplier;
+
+Add include for U16_MAX
+
+> +	for (i = 0; i < len; i++) {
+> +		u32 digit;
+> +
+> +		if (buf[i] < '0' || buf[i] > '9')
+> +			return -EINVAL;
+> +
+> +		digit = buf[i] - '0';
+> +		if (seconds > max / 10 ||
+> +		    (seconds == max / 10 && digit > max % 10))
+> +			return -ERANGE;
+> +		seconds = seconds * 10 + digit;
+> +	}
+
+I think there's some parser for this somewhere so you don't need to write 
+your own.
+
+> +
+> +	err = huawei_wmi_kbd_timeout_set(seconds * multiplier);
+> +	if (err)
+> +		return err;
+> +
+> +	return count;
+> +}
+> +
+> +static DEVICE_ATTR_RW(stop_timeout);
+> +
+> +static umode_t huawei_wmi_kbd_attr_is_visible(struct kobject *kobj,
+> +					      struct attribute *attr, int n)
+> +{
+> +	if (!acpi_has_method(NULL, "\\GKBT") || !acpi_has_method(NULL, "\\SKBT"))
+> +		return 0;
+> +
+> +	return attr->mode;
+> +}
+> +
+> +static struct attribute *huawei_wmi_kbd_attrs[] = {
+> +	&dev_attr_stop_timeout.attr,
+> +	NULL
+> +};
+> +
+> +static const struct attribute_group huawei_wmi_kbd_group = {
+> +	.is_visible = huawei_wmi_kbd_attr_is_visible,
+> +	.attrs = huawei_wmi_kbd_attrs,
+> +};
+> +
+> +static const struct attribute_group *huawei_wmi_kbd_groups[] = {
+> +	&huawei_wmi_kbd_group,
+> +	NULL
+> +};
+> +
+> +static void huawei_wmi_kbd_led_setup(struct device *dev)
+> +{
+> +	struct huawei_wmi *huawei = dev_get_drvdata(dev);
+> +	u8 mode = 0;
+> +	int err;
+> +
+> +	huawei->kbd_available = false;
+> +
+> +	if (!acpi_has_method(NULL, "\\GKBM") || !acpi_has_method(NULL, "\\SKBM"))
+> +		return;
+> +
+> +	err = huawei_wmi_kbd_mode_get(&mode);
+> +	if (err || huawei_wmi_kbd_mode_to_brightness(mode) < 0)
+> +		return;
+> +	huawei->kbd_cdev.name = "platform::kbd_backlight";
+> +	huawei->kbd_cdev.max_brightness = 2;
+> +	huawei->kbd_cdev.brightness_set_blocking = huawei_wmi_kbd_led_set;
+> +	huawei->kbd_cdev.brightness_get = huawei_wmi_kbd_led_get;
+> +	huawei->kbd_cdev.flags = LED_BRIGHT_HW_CHANGED;
+> +	huawei->kbd_cdev.groups = huawei_wmi_kbd_groups;
+> +
+> +	if (!devm_led_classdev_register(dev, &huawei->kbd_cdev))
+> +		huawei->kbd_available = true;
+> +}
+> +
+> +static void huawei_wmi_kbd_led_notify(int code)
+> +{
+> +	static const u8 modes[] = {
+> +		HWMI_KBD_MODE_OFF, HWMI_KBD_MODE_LOW,
+> +		HWMI_KBD_MODE_HIGH, HWMI_KBD_MODE_AUTO,
+> +	};
+> +	int b;
+> +
+> +	if (!huawei_wmi || !huawei_wmi->kbd_available)
+> +		return;
+> +
+> +	b = huawei_wmi_kbd_mode_to_brightness(modes[code - 0x2b1]);
+
+Magic number. Use a define?
+
+> +	if (b < 0)
+> +		return;
+> +
+> +	led_classdev_notify_brightness_hw_changed(&huawei_wmi->kbd_cdev, b);
+> +}
+> +
+>  static void huawei_wmi_leds_setup(struct device *dev)
+>  {
+>  	struct huawei_wmi *huawei = dev_get_drvdata(dev);
+> @@ -827,6 +1068,9 @@ static void huawei_wmi_process_key(struct input_dev *idev, int code)
+>  		kfree(response.pointer);
+>  	}
+>  
+> +	if (code >= 0x2b1 && code <= 0x2b4)
+
+Definitely use a define because the same magic number is here.
+
+> +		huawei_wmi_kbd_led_notify(code);
+> +
+>  	key = sparse_keymap_entry_from_scancode(idev, code);
+>  	if (!key) {
+>  		dev_info(&idev->dev, "Unknown key pressed, code: 0x%04x\n", code);
+> @@ -902,28 +1146,46 @@ static int huawei_wmi_probe(struct platform_device *pdev)
+>  	platform_set_drvdata(pdev, huawei_wmi);
+>  	huawei_wmi->dev = &pdev->dev;
+>  
+> +	if (wmi_has_guid(HWMI_METHOD_GUID)) {
+> +		mutex_init(&huawei_wmi->wmi_lock);
+> +
+> +		huawei_wmi_leds_setup(&pdev->dev);
+> +		huawei_wmi_kbd_led_setup(&pdev->dev);
+> +		huawei_wmi_fn_lock_setup(&pdev->dev);
+> +		huawei_wmi_battery_setup(&pdev->dev);
+> +		huawei_wmi_debugfs_setup(&pdev->dev);
+> +	}
+> +
+>  	while (*guid->guid_string) {
+>  		if (wmi_has_guid(guid->guid_string)) {
+>  			err = huawei_wmi_input_setup(&pdev->dev, guid->guid_string);
+>  			if (err) {
+>  				dev_err(&pdev->dev, "Failed to setup input on %s\n", guid->guid_string);
+> -				return err;
+> +				goto err_input;
+>  			}
+>  		}
+>  
+>  		guid++;
+>  	}
+>  
+> -	if (wmi_has_guid(HWMI_METHOD_GUID)) {
+> -		mutex_init(&huawei_wmi->wmi_lock);
+> +	return 0;
+>  
+> -		huawei_wmi_leds_setup(&pdev->dev);
+> -		huawei_wmi_fn_lock_setup(&pdev->dev);
+> -		huawei_wmi_battery_setup(&pdev->dev);
+> -		huawei_wmi_debugfs_setup(&pdev->dev);
+> +err_input:
+> +	while (guid > huawei_wmi_events_id_table) {
+> +		guid--;
+> +		if (wmi_has_guid(guid->guid_string))
+> +			huawei_wmi_input_exit(&pdev->dev, guid->guid_string);
+>  	}
+>  
+> -	return 0;
+> +	huawei_wmi->kbd_available = false;
+> +
+> +	if (wmi_has_guid(HWMI_METHOD_GUID)) {
+> +		huawei_wmi_debugfs_exit(&pdev->dev);
+> +		huawei_wmi_battery_exit(&pdev->dev);
+> +		huawei_wmi_fn_lock_exit(&pdev->dev);
+> +	}
+> +
+> +	return err;
+
+You seem to be rearranging some code, can that be done in a separate prep 
+patch for clarity and focused explanation why you need to do it.
+
+>  }
+>  
+>  static void huawei_wmi_remove(struct platform_device *pdev)
+> @@ -937,6 +1199,8 @@ static void huawei_wmi_remove(struct platform_device *pdev)
+>  		guid++;
+>  	}
+>  
+> +	huawei_wmi->kbd_available = false;
+> +
+>  	if (wmi_has_guid(HWMI_METHOD_GUID)) {
+>  		huawei_wmi_debugfs_exit(&pdev->dev);
+>  		huawei_wmi_battery_exit(&pdev->dev);
+> 
+
+-- 
+ i.
 
