@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239279;
-	b=QK3YbgvCOaPvG7lx45cT5cntbOSAue2ijvpm+ogHfoTJq0V9zWg0MOlzt/Eg3v28SHI6
-	 h02Q1UkWEjGPw359I26VVaZZp3xqAdpiJ3L+NV9gozXx5tLRHxpAcCtclWtbbIt/U6Sc4
-	 uBTPRntc1iJAxRu5tdQ+Fw6DkhMN/TtyeXWyFLugUT69h0wVCHb/ij07Xask93Z+Subu/
-	 ACyxWf8D7Oo3+gyyLLrmGkXcE3MALmEvQf4f/NPj8prX6lwTSc/0HvpkSSd9hqCD8sgTr
-	 sKu5Ar8fNhMhDruWUimZIsQrH4DFyoed+Sdz2p50X38A1IKfGWScA8zUDhOlJoMnRxA==
+	b=Tp/XWhX/DZ9vEm6kwiwfTzH9i+JSOMqzWGG0w0pbkj7UrowI1kBu84JU/ozQKF330p4Z
+	 otmbAOMQkq3k9oeo5U8xV6i7xOnTG5TwLGqV3Fy+PH/Ww3Nf4g9XjmYtjp0aJjQcY4pLA
+	 3w1/M8U8J2nA0M6sRgLzyfJGZZbUiBqwk0drprmpYJceXqH7uq+xJ5N076fkKD56IiQ+c
+	 p5RNHJArPm1t01zPiRkffdcT3b9UGoQMqVgfVrJ/On0VSbof0wEK0PY8I5gi39cW0Wi+q
+	 brlMdJWOqRqPU5CcvIxrPdajTw2KsPJDJV7OTUbI3peHZG2iVEpBtXIvMuQLynKu1Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239279;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=YB9FdANBX9T4k9geC7jZsVYCfkbA8Csx9rL63In84DQ=;
-	b=QKLLi/Ii/F+BiKV0MBIBukrrSfRp9vhCbCI/23WPQ/vlgTEfEtS1XvD08+ZavQEJbHHC
-	 h7DCfyRHoCNI0+CihSxaqu0gmkNqUGE1+VoqcXUpy1MyeH7oihnctktQWyGphcJ393RS5
-	 gD6NcTFz8X6BH8L0KXUsTkctp/zAvlqRMaJaOFKGreO4AZ2ASE3AcKvp3U8l5ZpQdP5tp
-	 /DZyEQn3K+CbFCgm0tC0J8mHW0A+NyJF/DHjot+xtASCyhAiSrdgF0TjDAiv452e8Pg/Z
-	 yfUXgE5FuzOW3SONgvHhcRtgSR7JimEjKDCwT5wKQy5HwzavEGbDB3UqvjBmz6aIn9A==
+	bh=Us/NSAgV3Qvo9zZlIj6/cv60z1y/HjfBW0127SnOh18=;
+	b=Y7wcaZ4bQ5W5/Wl610odYvXYT2nEylK6mNqz/+Mz5Xa2WEWPtA5PRlmocISz1pQ+asl2
+	 Uk3P40fcEiRsV2T3zQg5pzfbJIV0mjqUrRmr1pTmjo338qFZDpmhyZl6TcIIwDv88yzVB
+	 vvAspvnWura4py+vFBjn84e9KDFilkHZANBvkZ5AVQSjkUpC+XGsYJDwftIYUuq6Xw9jT
+	 uM077Uwafu31w0GEQcD2EpTsVyhAWSiGDgduHRoYRH7lLtMgMVrVSBtM9wjl/6fjEE22M
+	 GSQandkY/k2TyJ5noeSdIp+j6j2d+fy05g1RMRoWLrR3WudzMlZ3xkuQxTeptqCW5NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3SG8Mz2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pvya7FMy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16808606DDAD;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2284F606DDB3;
 	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3SG8Mz2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ABC71F01823;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pvya7FMy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 530041F02803;
 	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239278;
-	bh=YB9FdANBX9T4k9geC7jZsVYCfkbA8Csx9rL63In84DQ=;
+	s=k20260515; t=1797239279;
+	bh=Us/NSAgV3Qvo9zZlIj6/cv60z1y/HjfBW0127SnOh18=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=P3SG8Mz2JRyl7HC0+KnzsyeOeUH60ufgkTT5KQlJgqUD4Fri3l4JnkpdXO5lNy1tX
-	 Y5PB7GqO0LKAE3mN60RfYmaoxg/vOJzGr53QuRQzAbULxRVHDzyeJ7f7UkOKQ0d2Gr
-	 liGVfhYrsgvkeITFVVRlyl+UN2QArHHTmedE1nBGFcFT+HyXVGMTxpn1E5+R+h+L5L
-	 d/opV/Enx2b8zEQcm2kWk0OrxC6Xy0v4cd8vOihEsorLIxIp1Z47U3nUGcqHF5UIQa
-	 s0I+xsFTP1dhPe0k+u13DMDEBFMzSNhvV/dmSVDwPK6aX01M5+z1qmgE4OxVpi1GM/
-	 hRhqOBFHp+PwQ==
+	b=Pvya7FMyN+1tCmGWe9HWN5+jM6BpMjAnlkjR3AbYNMXsk5IboWOP4Er3n4Ns0U4MU
+	 8Qd36Jxg8hgmHJOS2nWs+QMf4keH45lkCOM+Ip6xafBbgGgjEQllinAg8tuvqf9+3f
+	 t8YF8nWfkF6as+lGe8bKbTvWZ2kg36www4e9JUJcO+wjR+Vc1MrLpr0L4vUrMsW+ZV
+	 7bRW2X6BI6H0QYBycn7Z0H5oeLCURkWwOvlIZfnFxbzkRBBVZUAjvVRemW0/aaZZAg
+	 E88faIFy7aFTSr5y85eDbFQF6/BTer7u3Btr/kpCglZZ+h7rXvAYlx5G/9dzKSodMN
+	 A8Wlq886LRpag==
 Date: Mon, 14 Dec 2026 10:07:56 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, 
-	Daniel Scally <dan.scally@ideasonboard.com>, Jacopo Mondi <jacopo.mondi@ideasonboard.com>, 
-	linux-media@vger.kernel.org, stable@vger.kernel.org, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Subject: Re: [PATCH 0/2] media: mali-c55: assign the back-pointer before
- publishing the video nodes
-Message-ID: <20261214-enigmatic-swinging-turtle-6de1ac@quoll>
-References: <20261212144843.3796806-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Frank Li <Frank.Li@kernel.org>, stable@vger.kernel.org, 
+	dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org, Vinod Koul <vkoul@kernel.org>
+Subject: Re: [PATCH] dmaengine: txx9dmac: initialize registers and lists
+ before request_irq()
+Message-ID: <20261214-jolly-chubby-anaconda-13c13c@quoll>
+References: <20261212144613.3793540-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,30 +59,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212144843.3796806-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212144613.3793540-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 22:48:39 +0800, Yuanfu Xie wrote:
-> mali_c55_register_params() and mali_c55_register_stats() both publish a
-> video node with video_register_device() before storing the back-pointer
-> to struct mali_c55 in the node's private structure.  The character
-> device and its sysfs node become visible inside video_register_device(),
-> so a user that opens the new node in that window reaches buffer-prepare
-> or stream-on code paths that dereference the still-NULL pointer.
+On Sat, 12 Dec 2026 22:46:12 +0800, Yuanfu Xie wrote:
+> txx9dmac_chan_probe() registers the per-channel interrupt while
+> dc->ch_regs is still NULL: the register base, the lock, the list heads
+> and the channel reset are set up only after devm_request_irq() returns.
+> The controller is already enabled (TXX9_DMA_MCR_MSTEN) and the interrupt
+> handler schedules dc->tasklet unconditionally.  The tasklet reads the
+> channel CSR through ch_regs before taking dc->lock, so a channel
+> interrupt in that window dereferences NULL:
 > 
-> The two fixes are independent one-liners that move the assignment ahead
-> of the registration; they are sent together because they touch the same
-> probe path and share the maintainers.
+>  BUG: kernel NULL pointer dereference, address: 000000000000001c
+>  #PF: supervisor read access in kernel mode
+>  RIP: txx9dmac_chan_tasklet+0x70/0x90
+>  Call Trace:
+>   <IRQ>
+>   tasklet_action_common
+>   handle_softirqs
+>   __irq_exit_rcu
+>   sysvec_irq_work
+>   </IRQ>
 > 
-> Both were reproduced with KASAN+LOCKDEP debug kernels and
-> kprobe-widened windows: patch 1 on the shared v7.3 evidence kernel
-> (clk/reset stubs), patch 2 on a v7.4-rc6 debug kernel because the v7.3
-> tree lacks CONFIG_COMMON_CLK.  Reproducers are available on request.
+> Move the ch_regs assignment, the lock/list initialization and
+> txx9dmac_reset_chan() ahead of the interrupt request.
 > 
-> Thanks,
-> Yuanfu Xie
-> yuanfuxie@stu.pku.edu.cn
+> Fixes: ea76f0b37592 ("DMA: TXx9 Soc DMA Controller driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+>  drivers/dma/txx9dmac.c | 25 +++++++++++++------------
+>  1 file changed, 13 insertions(+), 12 deletions(-)
 > 
+> Tested on a v7.3 KASAN+LOCKDEP x86_64 kernel with the driver built as a
+> module.  Two virtual platform devices and an IRQ injected right after
+> devm_request_irq() returns reproduce the window: the unpatched driver
+> faults at address 0x1c in txx9dmac_chan_tasklet() 3/3 times; with this
+> patch applied the same injection produces no warning and probe completes
+> 1/1.  drivers/dma/txx9dmac.o builds with W=1 without new warnings and
+> checkpatch --strict is clean.  Applies to b3b75d4f18c4; not tested on
+> hardware.
 > 
 
 You sent multiple independent patches, to multiple independent
