@@ -1,101 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797208325;
-	b=djuZHI2yWQeCrP51hGeoDb47R7BBrxYaFoq+kxlrr8vcV5refwDdOOlz9lqTqwIxsM61
-	 GcshjprKGCjMuXOckPj2GQAmcPtfximq1ZFWobwVV9jV7suWMT5UVBMzM8oXFV+WwBOAk
-	 DEE6Ri2M8HYaJJLqdsgrMjPpgswDikJeim/nFrQ7+gqLDPPQ2D3lNjIWY6XLrTJSzsttK
-	 hTfBFFGgakN67gvdTkTYoe0oqBTpXRTyHak+oT40W5DhpL4vbmcI4MnC1NvtSm16P2JMb
-	 E5F6lrK/aqegZj94bWGnBdEHyVJTouHY7P0Fj5YJznpUqleA4411PwVp5g8LAskjCDQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797208325;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=hWsyQyxC9hE8PJfiEZhFNjuNyR8d4GAeyC/MffoSzx0=;
-	b=GoVLEHIP1v7HbNdiegewovMLcHpF1Araub6M4DvrC4Ml6aA1Bo757Vf0Jt/OiVaIX7GT
-	 sSqsRrFBnPYWlNFUN+2mpoHoUGMk43HtG9DDz30flf3sy+nXllz710BZ8L6MA8b/xo9xU
-	 r03bLmlBF30BqeeVH4FNVQAqIkt6vFOqVuAjK/RbvWW4ijYJD8lyUaKoxyB/5UNAXFCbQ
-	 FUN+Yjl92llW6t2q9TH7Wj43ec9rVH7rzv0QsfpUmfg1e+AEciI7wkDpzObao1A4uV8Kw
-	 8b+go9OCgZ5NOlkcf/A1XBBu0b/17h+t1lKEYIHw+1SFvg1+F9XOmFrfdnaDyBMwIkQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RzQ0PNY3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.42
-Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797208339;
+	b=1jsfXtgqkoRVluGtB7fyUDlwCWB4iCEPAJ1w0n6xPKiBUjfetRDKCiKl78WWYcqiWBWf
+	 KUVdpUX68GB4HmH8ARbRBBB5SfyWgkIfXlL9Yqu3FYik/MusQiTDRPfMLObnPcyze3l3k
+	 llTwkju/DF1QfzlowoZFb6NYVsW8kkrnxrwueshHJMmo+qmuwDhXsH1sgW1vFz2zsQ7t7
+	 2Y4Xr4U/RSGAEJAEtlUSxpDiQtMjZEPDMeQF0pOAtDgv2NzHYs5Gdfes0QGTfxX8KJRib
+	 pth8b3OckJmPNFvFZsIdEWE6Jp4dcHczOAV2+uEYK0KHFe8Agbg27ciy8L0nFpbLiFw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797208339;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+/zLIVStFgs9kMTlkTuGpwb7IU2im4ecjY7jylIdybg=;
+	b=I7VmSVNG/4a5p7dGGu0Unl+8H7eGb3CMkgUjXnJX8uMIWA6bd7ZfVgp9Of1Tg5b1dagO
+	 Izc9MG/9Z2ToYc1oiYoNM1NAcTONWb/BGtau2k6mDygy+w2mKvkkUY0sfBJh8IK4GqKTb
+	 /WGxHI8JPmnXUJ0nCMjWIOiILhH2XHfrHZN9z2rqe7auDgWBigwW6zjzAV09sdkFf61io
+	 4kNkrvyRugGkgSwzYf6hnCBzpyWkvttAPRaFSTHbimMJ9KOjUzSo1jKgMH6hYRgrG8cF4
+	 bVg+q/OMtlvuZod0bX3zPYOXYcDN+iTHLDa6vO88jFmmrCOq1S300lHSrg6f1W2UzHg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAS1TlnA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAF8A606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:32:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAF8A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E569F606A327;
+	Mon, 14 Dec 2026 00:32:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RzQ0PNY3
-Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-71b945cc4a6so1896424eaf.2
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 16:32:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797208323; cv=none;
-        d=google.com; s=arc-20260327;
-        b=j/gNFfyD0FiIjN6qCWLO8ZV/ShHt/0y/CUp3zBUQu0EXOBHPjkpw038a1lbxaa+5IX
-         PVjUgBnSOMpDlSnb3/GRtzkozospf0yZhrn7wWfHc21DiE5QxUNtNl5jkTe6eFVHbXBJ
-         rFhVDpqYIzvct6YQ83uWL8wCYyH4259CBgw6Y3szjMF/BAP9QuXVns5i82iJphFUQ/AI
-         BjVj9Hjv1rSl14IPyH/KOeKXgREC1DBLeLFGyrkry44h/epwEHeSgxemZAPYRpFKB6GF
-         hGUHJ6kvgEzyPsXRdAGRtEfD1PzIPgj8qrlNxgCxha0uF9z5N1bwSmzp+9PFPoNL5fw1
-         JHLg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=hWsyQyxC9hE8PJfiEZhFNjuNyR8d4GAeyC/MffoSzx0=;
-        fh=ll8ZXg4XOu4KYxFeOuka716bWtV5ioJ+u+XOHC60ADs=;
-        b=Z5lON4U1kV7gpezCi4f3Mx8lZO3doA3PaEBUutOjtVBNu4oKgUO1dsA3oUMwBcr2vu
-         SIaTbADPD0ZquWcccv3tZyIVwVrajoDGnjStUbwg8f4udG/x7bjmS1NhtxHcgDwGQv+u
-         OM75zKnT0UcwIC9/pNJ03svUlW8RwoxnAR3+E4N0fVSjtUhyhiedULEnpTGQVJsxKVMj
-         D/9vUOAVCv2o7AFEhBQVK4FkJqRdZjGmM9Tq4pJ3sV8Ry3dRMPzkTXmvdWaTPzASTJ15
-         WXxOaL3LHr7880e9u4ojqbpemLGlzNXhmIOAqPX96sHjv8pXT04T/5LniMiyhvWeAUGZ
-         6thw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797208323; x=1797813123; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hWsyQyxC9hE8PJfiEZhFNjuNyR8d4GAeyC/MffoSzx0=;
-        b=RzQ0PNY3KKJLNkZf/SWUdNQ8bsBR5lqfy9wTT9hRM0+/2ppiuVhuZDgktiFAGc6Iuz
-         f7fzOlIaaBYuBoum7SSZjA9cdj9nCUFHed68ufc3eqCxUWsueOjMc3RB8oWJ3mhKO36/
-         EKFiIpPXiBVyAT3iDqHHTrUCmy0ZH3kHAtMHs7ItUGB+gRjFG2QMficOnyc5m2nIqSIB
-         VLRfVKwpHARMijtxOGDcFc967HOpUQXG+/Iw1XHLY1fRiugU3uzr+ODZdlj77dG2ex/y
-         2gVTl+gmCNOb65V5GGMU7twt5qXTISn60XAX7AM/5rAeDVgtgCi/bMKT3TizvL2RxqZg
-         pmRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797208323; x=1797813123;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hWsyQyxC9hE8PJfiEZhFNjuNyR8d4GAeyC/MffoSzx0=;
-        b=P8KUEVBiBp4+QerJf/AcpuwTHoaAjlp5v8LCujvaBx312yPMKEMZlagn4TqkXO9DW9
-         rsp0kH82hrLI2ff9OuCYInF7F8Dq9zp5Fnlay/BamuVPE6zLvAY41+SpsiGnVyJClrwe
-         s4NQYTwKy+VRE7ICEykTCaphSu7djZ5wYLVT3mFSjw0CCdMAvunry3L2YhiBRmkbfNgq
-         sV5sSqw4m/Ybt4SvD7ZUxvih+wH84FUTvP0ovYE7wWCz9f9GAs/oWQK2sJhJk+IBcttW
-         g1u9Y1tVsOBvR0sxRKm1rP2jq0D3c6ccQ5tebwxmnhO8AzJglr0i7avgCPi2UZXvua24
-         rNyw==
-X-Forwarded-Encrypted: i=1; AL+hErHDF0ZpMb3wAJk61X4mnxoXhULKlsf4qZI/eUIRepRKpWZWH/mre5JThOs64LffvheFJmqCCCg+1f4345Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8shdsPgIlXyTXfgqzymBfghUBeeVmcVAoBbu9PyHztR0BIDxz2
-	Px1Uad0raFhZ4WTxnO9cRux9u3P6//bzUiS299LhdATVJvR4fclRsxZ7JYCjLNZzPHfxzPicVum
-	xcjOw7R4Rf3+8Wsnjzc8ZpuA5lvVS3aY=
-X-Gm-Gg: AZFdTZdWQ7TW5wkrYTe0bN4vTXzU4gZWp3LtZZG9Fu3x0KtvBeXrI9lnnYwpSiqxSTL
-	4mOVNnFWk4gHeNr766Oc6ExznH3VodVlhAQkXEjJ+fIsf7Mhr3HZ3Agn976bo+MzfN0oSviRpCp
-	jCOA373BGCSnDbmzbFF3DYeYmxtUd0W6kcPcW1MvDk1H/CqWojFTIyxqHZR8y2/vPg3EQxCPhNm
-	VSFK0mcPSRdDyOHRlZ7W4GGzL5EpsSWrB8hwfTGJsTI2K/Zb6abl5cE2AdqAh5rhzUKE7+H4kXl
-	ZvAtBd5Yn0EW/ayjXrzN1+7yQsDr1Lm7ON7/P/3EsUcVTrazzrVjR3BD8jsRWVjvQVLKSfzZJnV
-	Cly06Xrq5a7mHDQ3j7lBAtQ7efpG13KlG4ThwM6Bp0hl3062jxObur4veCLZ3hGmiyOw571sX/H
-	uxHBkg12Wu9SfeojU7Pg==
-X-Received: by 2002:a05:6820:188f:b0:71a:fbb7:da20 with SMTP id
- 006d021491bc7-71c5fc95652mr5616707eaf.58.1797208323565; Sun, 13 Dec 2026
- 16:32:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAS1TlnA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5461D1F00936;
+	Mon, 14 Dec 2026 00:32:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797208338;
+	bh=+/zLIVStFgs9kMTlkTuGpwb7IU2im4ecjY7jylIdybg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=IAS1TlnAihHA/JXiO7hvzG2lwEgbEhzjbt2cJ1aLsF6DhqKqQZPLTf1N1cT7Uo6M7
+	 MRclVeY5+f6CAn/xMyP4N0U5KE/qJ9JJoJQ3mYoqw56a4JqW15KKrR30jDwrmOsdxh
+	 u1ZTuttk6JWCKYkKvgN6pc4L9O+mDOqU0KSdy5yzVG1ab9BQgPaH3EDzL8SDO0ciU7
+	 onM/px3DViMJnqqA3ou5ZPjIcngtMLplXCasxzdx6UzLdA5JlOihVl9eSWpBjEWlJC
+	 IQYisDPRv1k9Kc5lt9jl0FPCb7XBB5SEsY5aQvFKkU8/c/TuKbvQlGJpz1z09LgAVW
+	 w7HIvybT6CeTw==
+Date: Mon, 14 Dec 2026 00:32:09 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Venkat Yadlapati via B4 Relay
+ <devnull+venkat.yadlapati.yahoo.com@kernel.org>
+Cc: venkat.yadlapati@yahoo.com, Sebastian Reichel <sre@kernel.org>, Rob
+ Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor
+ Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Chunfeng Yun <chunfeng.yun@mediatek.com>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, Badhri Jagan Sridharan <badhri@google.com>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, Liam Girdwood
+ <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org,
+ mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH v2 06/12] iio: adc: Add MediaTek MT6375 ADC
+Message-ID: <20261214003209.09a93a98@jic23-hlaptop>
+In-Reply-To: <20261213-aries-mt6375-v2-6-622da5156ad6@yahoo.com>
+References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
+	<20261213-aries-mt6375-v2-6-622da5156ad6@yahoo.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,56 +73,202 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203083330.3300442-1-jiangtianfeng@linux.alibaba.com>
-In-Reply-To: <20261203083330.3300442-1-jiangtianfeng@linux.alibaba.com>
-From: Jassi Brar <jassisinghbrar@gmail.com>
-Date: Sun, 13 Dec 2026 19:31:51 -0500
-X-Gm-Features: Aa3M54pAG1fahM4rqFEpExiwLYG5P5phybnGmsocUcSqVBnmOC6hjPNa7HkTPKo
-Message-ID: <CABb+yY1MSM6wG-USDEhbnKJ3c1mEJ0PMjk0AJ82yPT1UVO5V3g@mail.gmail.com>
-Subject: Re: [PATCH 0/2] mailbox: tegra-hsp: Reject duplicate mailbox clients
-To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Cc: thierry.reding@kernel.org, jonathanh@nvidia.com, 
-	linux-kernel@vger.kernel.org, linux-tegra@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 3, 2026 at 2:33=E2=80=AFAM Jiangtian Feng
-<jiangtianfeng@linux.alibaba.com> wrote:
->
-> These two small patches prevent a repeated mailbox request from changing
-> the state of an active client.
->
-> The doorbell patch rejects a duplicate request while chan->cl is live.
-> Using the client pointer rather than the channel pointer alone preserves
-> retries after a failed startup while keeping exclusive ownership during
-> normal use.
->
-> The shared mailbox patch rejects an occupied channel before changing
-> mb->ops or mb->producer, preserving the original client's direction,
-> width and interrupt mask.
->
-> The failed-startup channel-slot lifetime issue is pre-existing and is
-> intentionally outside this small series.
->
-> Validation:
-> - Independent static review found no High/Medium issues.
-> - W=3D1 tegra-hsp.o builds after each patch.
-> - Complete ARM64 Image build; size 44,833,280 bytes, SHA-256
->   f972a099b2da6e801c41d25558c3803af604bdbb1113adfdeda931b6e94e0d28.
-> - Fixes tags were verified against full repository history.
-> - Final patches have no checkpatch warnings; only the submitter's DCO
->   sign-off is pending.
->
-> NOT_RUN:
-> - Repeated client, BPMP, startup failure/rebind and IRQ runtime testing.
-> - NOIRQ suspend/resume and hardware fault injection.
->
-> Jiangtian Feng (2):
->   mailbox: tegra-hsp: Reject duplicate doorbell clients
->   mailbox: tegra-hsp: Reject duplicate shared mailbox clients
->
-Both seem like addressing typical AI paranoia -- one guards against
-broken DT and another a broken client driver.
+On Sun, 13 Dec 2026 22:20:57 +0530
+Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
 
-Regards,
-Jassi
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> 
+> Add a driver for the ADC of the MediaTek MT6375 SubPMIC, which measures
+> the charger input, battery and system voltages, the input and battery
+> currents, the USB Type-C pin voltages, the battery NTC and the die
+> temperature.
+> 
+> The scales are the ones of the MediaTek downstream driver.
+
+Ideally have a Link tag for that downstream driver source if it
+is somewhere you an point at.
+
+> 
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+
+Just a few comments. In general this seems to be in a good state.
+
+> diff --git a/drivers/iio/adc/mt6375-adc.c b/drivers/iio/adc/mt6375-adc.c
+> new file mode 100644
+> index 000000000000..732a75518998
+> --- /dev/null
+> +++ b/drivers/iio/adc/mt6375-adc.c
+> @@ -0,0 +1,313 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * MediaTek MT6375 SubPMIC ADC (charger side: VBUS, VBAT, VSYS, IBUS, IBAT,
+> + * Type-C pins, die temperature), battery thermistor and reference voltages.
+> + */
+> +
+> +#include <linux/array_size.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/bits.h>
+> +#include <linux/cleanup.h>
+> +#include <linux/delay.h>
+> +#include <linux/dev_printk.h>
+> +#include <linux/device.h>
+> +#include <linux/errno.h>
+> +#include <linux/fwnode.h>
+> +#include <linux/iio/iio.h>
+> +#include <linux/mod_devicetable.h>
+
+The platform_device header should contain includes that mean we don't
+need this.  If we do there are more specific includes now and this
+file is going away.
+
+> +#include <linux/module.h>
+> +#include <linux/mutex.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/regmap.h>
+> +#include <linux/types.h>
+> +#include <linux/units.h>
+
+> +static int mt6375_adc_read_aux(struct mt6375_adc *adc, unsigned int addr,
+> +			       unsigned int request, int *val)
+> +{
+> +	unsigned int msb;
+> +	__le16 raw;
+> +	int ret;
+> +
+> +	ret = regmap_write(adc->regmap, MT6375_REG_AUXADC_RQST0, request);
+> +	if (ret)
+> +		return ret;
+> +
+> +	fsleep(1000);
+> +	ret = regmap_read_poll_timeout(adc->regmap, addr + 1,
+> +				       msb, msb & MT6375_AUXADC_READY, 500, 11000);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = regmap_raw_read(adc->regmap, addr, &raw, sizeof(raw));
+> +	if (ret)
+> +		return ret;
+> +
+> +	*val = le16_to_cpu(raw) & MT6375_AUXADC_RAW_MASK;
+> +	return IIO_VAL_INT;
+> +}
+> +
+> +static int mt6375_adc_read_channel(struct mt6375_adc *adc, int chan, int *val)
+> +{
+> +	unsigned int addr, regval;
+> +	__be16 be_val;
+> +	int ret, err;
+> +
+> +	guard(mutex)(&adc->lock);
+> +
+> +	if (chan == MT6375_ADC_BATON)
+Seems like a switch statement might be more natural way of expressing
+the various paths in here.
+
+> +		return mt6375_adc_read_aux(adc, MT6375_REG_AUXADC_BATON,
+> +					   MT6375_BATON_REQUEST, val);
+> +
+> +	if (chan == MT6375_ADC_BIF_VREF)
+> +		return mt6375_adc_read_aux(adc, MT6375_REG_AUXADC_VREF,
+> +					   MT6375_VREF_REQUEST, val);
+> +
+> +	if (chan == MT6375_ADC_VBATMON) {
+> +		/* The battery voltage monitor runs on its own, not one-shot */
+> +		ret = regmap_set_bits(adc->regmap, MT6375_REG_ADC_CFG1,
+> +				      MT6375_VBATMON_EN_MASK);
+> +		if (ret)
+> +			return ret;
+> +		fsleep(2 * MT6375_ADC_CONV_US);
+> +		ret = regmap_raw_read(adc->regmap, MT6375_REG_ADC_MONRPTH,
+> +				      &be_val, sizeof(be_val));
+> +		err = regmap_clear_bits(adc->regmap, MT6375_REG_ADC_CFG1,
+> +					MT6375_VBATMON_EN_MASK);
+> +		if (ret || err)
+> +			return ret ?: err;
+> +	} else {
+> +		ret = regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG3,
+> +					 MT6375_ONESHOT_MASK,
+> +					 FIELD_PREP(MT6375_ONESHOT_MASK, chan));
+> +		if (ret)
+> +			return ret;
+> +		fsleep(MT6375_ADC_CONV_US);
+> +
+> +		ret = regmap_read_poll_timeout(adc->regmap, MT6375_REG_ADC_CFG3,
+> +					       regval,
+> +					       !(regval & MT6375_ONESHOT_MASK),
+> +					       MT6375_ADC_POLL_US,
+> +					       MT6375_ADC_TIMEOUT_US);
+> +		if (ret)
+> +			return ret;
+> +
+> +		addr = MT6375_REG_ADC_CH1RPTH + (chan - 1) * 2;
+> +		ret = regmap_raw_read(adc->regmap, addr, &be_val, sizeof(be_val));
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	*val = be16_to_cpu(be_val);
+> +	return IIO_VAL_INT;
+> +}
+
+
+> +
+> +static void mt6375_adc_disable(void *data)
+> +{
+> +	struct mt6375_adc *adc = data;
+> +
+> +	regmap_clear_bits(adc->regmap, MT6375_REG_ADC_CFG1, MT6375_ADCEN_MASK);
+> +}
+> +
+> +static int mt6375_adc_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct iio_dev *indio_dev;
+> +	struct mt6375_adc *adc;
+> +	int ret;
+> +
+> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*adc));
+> +	if (!indio_dev)
+> +		return -ENOMEM;
+> +
+> +	adc = iio_priv(indio_dev);
+> +	adc->regmap = dev_get_regmap(dev->parent, NULL);
+> +	if (!adc->regmap)
+> +		return dev_err_probe(dev, -ENODEV, "No parent regmap\n");
+> +
+> +	ret = devm_mutex_init(dev, &adc->lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Enable the ADC with only one-shot conversions */
+> +	ret = regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG1,
+> +				 MT6375_ADCEN_MASK | MT6375_ZCVEN_MASK |
+> +				 MT6375_VBATMON_EN_MASK, MT6375_ADCEN_MASK);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = regmap_raw_write(adc->regmap, MT6375_REG_ADC_CHEN,
+> +			       &(__le16){ 0 }, sizeof(__le16));
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = devm_add_action_or_reset(dev, mt6375_adc_disable, adc);
+This only seems to undo the effect of the first of the two calls above.
+Would it make more sense a few lines up, so immediately after that?
+
+> +	if (ret)
+> +		return ret;
+> +
+> +	indio_dev->name = "mt6375-adc";
+> +	indio_dev->info = &mt6375_adc_info;
+> +	indio_dev->modes = INDIO_DIRECT_MODE;
+> +	indio_dev->channels = mt6375_adc_channels;
+> +	indio_dev->num_channels = ARRAY_SIZE(mt6375_adc_channels);
+> +
+> +	return devm_iio_device_register(dev, indio_dev);
+> +}
+
+
