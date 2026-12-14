@@ -1,110 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237700;
-	b=gezCS2e6LfZHiDz1f2Q9Lgf0IT/reRxXz7lgpnS3vcRCSZDSk4mdtCU2cabJEIJEo0dO
-	 5b4pcLIlAARJgLqmu3VVHy+HDJlzQSUQ4sy9//cnZpufFA7dsOf0e+fvlA4OnNcr2SZkZ
-	 v+43DmhdKdS3xkQJJMrZ4J8jZtyL8YpA6XOABhGa1bwZjkRSji0Kd3AFNFFgeckPshPgo
-	 kNuQppJHaGopp2KmhhpW4a3bZV7jCYgAinixLUyVMHkNW9XGNBMAYKKcchAPKymU7XYER
-	 8LKQYboayaNKbUPgZfcQC98+C6aRB5jQpP0SfmwSMboOS6BNUoPiD9FLj+MfiK3IROQ==
+	t=1797237712;
+	b=rqIEz2760OGV6AcEoEK6r1gcPnjYHtGA/CG9G1+DCDR5lmcQYa9EV55Tr1JWaEYjiRXg
+	 6CmkFE6ScWDu5XGhqB6jdAXFaHzbiY5umXfSJz/r9V/EiUpu9esK1u4DA+FdviQZ2ih46
+	 0YjTGsCChooo4OYRIGxcUCh3Hb/GJ3XDH1H/Kj+XtNfDZ7xe2x6N+yNK2JdZEC6m3j0z+
+	 2Ci79IzDW5uZZ/pVvEaBIDov3yNIqYiDmvPT18WTbxYaCPct8tDte6BNjZZC0s0D/0lJo
+	 bQaaN222GJZT0DBs65FiuuknM2ghycu4Kf9fAH2QAY0Ue5DTdatgPnaNCEndhic7fOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237700;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=wNrQc0m0Niu+HDvShAIoaOOVgId5cHxQ8nd9OiX03Zg=;
-	b=jsXRFpgHfKsODrPVC1EWYTot+SmTN3gRM2LbfRR2/s14UpVOUSDQXQ0Bx6AP19a8JLx5
-	 5fpMdQjeoH6PlAZk7URfbg4KiatsvRbEYlZaX+uzWvlWQ0LsoKg0o4N/SUrLKpsd4GL1j
-	 vV8mficg02pg8niIDuJjmLNOtEgP8WuhTpuxIdN+GLQgYj9PWOu1YAw1zRk+aBywcb9en
-	 VmAN6BdTdk9RNHZp1HNi6+IzMFYD2OGh4iJiVOyS2eYoDRVFap/tve6B0WqVfZuVUFKOQ
-	 Q9wBQBQz65teRpJbqX2Jpp+Im7MDR2j2YvqSSLl+DgtyDvl2s5QkacWBM66MWLJMTXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237712;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=HkbGnJaZW7NR5O1w+OHTlErGNSQgMlGFmtjZYZZ4rrI=;
+	b=wx5gJ92AMh2gfthy33QA0hGE9VokR7NW3ECK9OaBtLFllI8nfZhKA3i984WpqLTpHtdt
+	 xpqz5pFd3/cf4seCPWUroN8rnY59NesUibqC4DMfLDttRsFXxkAW5g5gO5bK6ajDSdHLe
+	 LndnqrcA+J6gM4Cx52ZG9ToaXXybacUZyxwN9QGA95LSs7VQ25x9HLRmU4I7yIN11HFwh
+	 LE4z1FVBJe8A2uJ+bVcA3e31t8lwg9F5cCjNpqQSoFAubm3MVLfAW2Ii5GCuScY6HMzEC
+	 550wFugq8fSURtftwUZIelr00zt6G3V+dsLSit9fUJPehttzHK0VIpzm2WJADEXbMKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=Haa7pBAd;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=csail.mit.edu;
+	spf=pass smtp.mailfrom=csail.mit.edu;
+	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=Lh2D9ohh;
+	arc=none smtp.remote-ip=128.30.2.78
+Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB04606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:41:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FB04606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E497606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:41:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E497606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=Haa7pBAd
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-49d05d51553so21667625e9.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:41:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1797237697; x=1797842497; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wNrQc0m0Niu+HDvShAIoaOOVgId5cHxQ8nd9OiX03Zg=;
-        b=Haa7pBAdGGIokYTHNQtAKv8ngTMETGcYt2rIaYK1Cwl8SoY+CosVq6tefKF93nKUds
-         X4PfkRNgh6pXPQDshOp0vqMw6juO6FhqAonLfnUPaYw/vIYTQa+lGh5WEnP+1ryLgVBa
-         iE5TkFbnT3JNfS9vOaPCIuX0dPTtjMveqlYlRycKzE3Fur5SYKU6h4oE4jntGNzdYvsz
-         pUhZFy5FNQljAhi3mqbUzUflJPbNcC9PYeFDId9TxV6AFnMib+Bo6f+SPavksPXa43tv
-         W5jPTBROIVYh9grEGto6if/EuHdQrf9kkvsqIAq8oHlewmB3zoqk2yNZ3lPzPZ05gBrg
-         QlPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797237697; x=1797842497;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wNrQc0m0Niu+HDvShAIoaOOVgId5cHxQ8nd9OiX03Zg=;
-        b=mtMgZmvQjTFtuW2KHMC3b6HtCXWCOxSIRx3g2kRMsD0Z/urCgVt8s0Sl3epJXNqgVZ
-         ehANOEWDs86l4g59lgQhWfm0dzfJg3rCPT1lXO9NhNESNsmoOjuLw/BzrLk3dYC24fXd
-         p12RQ8SURrR+R/z+IWOodHfrWs1AOOBwtkW7nX4YBAN8e1ZyzV2I3sBSlsQVwKhKOht7
-         wW6cFSA3H0xCsPhLvpXA2qyw6h9G+xAiHtX4LNPE1eHm7HTE6v0GT+HPsH3AU/L7AcHG
-         /w5iGvd7klYTHh/AObI398yohH0qArGUFLlWi0jL/AB9uYGLRCzG6tOlHaDyD9MdmL6S
-         fVvg==
-X-Forwarded-Encrypted: i=1; AL+hErECbg4zIFj4WgNRyr+zjhnn/93AstKpo69xHPe+TVbf6oCDMJCbt+fpnkUPiJNPq1R/Mu9EXWMPCtg9NNg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9yHuhLI9OwH0KFVD3zmB2XaVpU8avz6jjuHyiV5g1kI5AgfMg3
-	lPveuwigEfbWIDFTlvRCMglRwKFdX75FGtBvpjENfzZfz1XES1AMMKTWUNf2ZzevPx0=
-X-Gm-Gg: AZFdTZfVv/Sb4BfFtSJBMX0WUsCE794vc3ja9ZVPeU9yo21wLwszKPgAlYDZRqddUaN
-	i9IddYLH5NINDr93uib49h1JsNgDmrbdfuBbP2S3lGxIYpx/n5nlymrL6Y3C1QgFJRHQA5hHkXk
-	lPf2Gkwtn1N7vZOZiHAYw9w4F7HGlNs7Ae2KynXbXpq8dvlCIZ+lB49VnMWxtzYESbvpZImaJAw
-	WnLlrjO/4+AQp6waH2YojxAYGi1Fm2/uEI6F+N5lNUXZch0nJl4Nw06ex2KhAi7sgnEmy6pG5ov
-	YJqSfiJ7Kib3MMB+aN6BBEEjzSJuP/kLeAFvxNuKijP94JOYcnVeHKEKliilduCsvKHqcs51Dj/
-	PWC2kcWPSVrfDB/WIK8mAinyf5x0UqWrxqw1DhUAEe11Rhf74NDi0iu2JsVV8Vo02M6PRNwMkqY
-	Oq7g+z0mXAtUAvVcVf+8QreOCD78LRypBWVgjvvNGihfY9W20qriwrEeYB2rbfwMwUYAM3mrycr
-	i+mGCTXkoUm5FWOByViiCM75gR3XeRprmQA+0byRsRRNyD1XBpe0Ff8sjjlskAJ+3nFjxoF3zj+
-	L0Lh8p9gc6EeA9G7FJk/voNkz0WUZ1NogHPzgQ==
-X-Received: by 2002:a05:600c:3e1b:b0:4bd:46dd:e65a with SMTP id 5b1f17b1804b1-4bd46dde71fmr59290565e9.26.1797237697366;
-        Mon, 14 Dec 2026 00:41:37 -0800 (PST)
-Received: from localhost ([128.77.52.125])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d73adc9sm8527936f8f.58.2026.12.14.00.41.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:41:36 -0800 (PST)
-Date: Mon, 14 Dec 2026 09:41:32 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Peter Fang <peter.fang@intel.com>
-Cc: Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, 
-	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
-	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 8/9] attestation: Add the TDX family specification
- and generated files
-Message-ID: <ax-rrtzCzMyQw0e7@FV6GYCPJ69>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-9-jiri@resnulli.us>
- <20261208201716.GA1125654@nvidia.com>
- <axkkAlhECrhp6HBX@FV6GYCPJ69>
- <20261209133339.GL139675@nvidia.com>
- <axlq9OdfXKPDN9LI@FV6GYCPJ69>
- <20261209151122.GS139675@nvidia.com>
- <axpjlc3AUmhgc-Ld@FV6GYCPJ69>
- <axxsURu5RY-REPQq@intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=Lh2D9ohh
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=outgoing.csail.mit.edu; s=test20231205; h=In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
+	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=HkbGnJaZW7NR5O1w+OHTlErGNSQgMlGFmtjZYZZ4rrI=; t=1797237710; x=1798101710; 
+	b=Lh2D9ohhGROO7lJIRgmniP1twmhKZv7xVC6uyfE8ZWVsCvzMaH4EIprhvs/R+hYtxAaHTNl0780
+	Q/A/fACZbpBB7HC77MyWlG1m1gCU3JB/pS3qlQnX66LzwGam9oOPPRnWvEyDI9A+6REgpzePNGXOf
+	2SIPjOE69OjD70v+eGkx/7skD6ujskUYoX9JJCvrqlOCCpLriV7QwY5UgtZxMz8hiyFLAQApdMH3p
+	P+8oakXAymDubxLrkzpQ1fFSxOo/H1y3zLh1jR0XVJglSpi3WFY3c9nkNbtIBKLg+mYlcYgCEAS1H
+	rCiZesp2La6EHqljfhItGwrY2M2paNjSHHnw==;
+Received: from [167.220.238.95] (helo=csail.mit.edu)
+	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.95)
+	(envelope-from <srivatsa@csail.mit.edu>)
+	id 1xd1ch-003ift-Ca;
+	Mon, 14 Dec 2026 03:41:31 -0500
+Date: Mon, 14 Dec 2026 14:11:19 +0530
+From: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>
+To: Evangelos Petrongonas <epetron@amazon.de>
+Cc: David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>,
+	Pasha Tatashin <tatashin@kernel.org>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Luka Absandze <absandze@amazon.de>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Jinjie Ruan <ruanjinjie@huawei.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Marc Zyngier <maz@kernel.org>, Damian Dinoiu <ddinoiu@amazon.de>,
+	Saurabh Sengar <ssengar@linux.microsoft.com>,
+	Joshua Machauer <machaujo@amazon.de>,
+	daniel.lezcano@oss.qualcomm.com, akpm@linux-foundation.org
+Subject: Re: [PATCH 00/19] arm64: Implement parallel CPU onlining with PSCI
+ v0.2+
+Message-ID: <ax-rr4tgrtN9jzF9@csail.mit.edu>
+References: <20260907164024.17164-1-will@kernel.org>
+ <f1ab0c03257d5055ada02877ac92a06f370c72b9.camel@infradead.org>
+ <asjLE0VkeVJKA554@willie-the-truck>
+ <b5c72d9c3812d3b4988353e842d736694fc9258d.camel@infradead.org>
+ <20261210103526.27255-1-epetron@amazon.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,82 +89,135 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axxsURu5RY-REPQq@intel.com>
+In-Reply-To: <20261210103526.27255-1-epetron@amazon.de>
 
-Fri, Dec 11, 2026 at 10:34:09PM +0100, peter.fang@intel.com wrote:
->On Thu, Dec 10, 2026 at 09:38:05AM +0100, Jiri Pirko wrote:
->
->[ ... ]
->
->> >> 
->> >> Fair. I looked researched who reads these values today::
->> >> 
->> >> - Confidential Containers and Kata put the digest of their "initdata"
->> >>   (agent policy and config) into MRCONFIGID, HOST_DATA or the RPV, and
->> >>   the agent in the guest compares what it was handed against it.
->> >> - Azure does the same with the container policy hash in HOST_DATA.
->> >> 
->> >> So on every platform it is one opaque value, 48, 32 or 64 bytes, in
->> >> practice a digest of a document the host passes in.
->> >> 
->> >> The other two TDX values are different. All three are set by the VMM
->> >> at launch, 48 bytes each, but I found no reader in the guest for
->> >> MROWNER and MROWNERCONFIG. MROWNER is checked by verifiers from the
->> >> quote, MROWNERCONFIG by nobody I could find. The same goes for SNP's
->> >> ID block fields.
->> >
->> >Yeah, not sure about SNPs other stuff myself..
->> >
->> >> So I would do this:
->> >> 
->> >> - device-get of the base family gets
->> >> 
->> >>     # What the host set at launch, immutable since.
->> >>     personalization?: binary(1..64)
->> >> 
->> >>   filled from MRCONFIGID here, HOST_DATA and the RPV in the other
->> >>   providers.
->> >
->> >That seems a reasonable place to start.
->> >> - ignore mrowner and mrownerconfig in TDX provider. A verifier has
->> >>   them in the quote.
->> >
->> >It looks to me like the two owner IDs are also intended as
->> >personalization information as well (and nobody used them). Why they
->> >split them formally is mysterious.
->> >
->> >I think Intel should decide here if we concatinate all their values
->> >into a giant field or we expose owner as say personalization_owner
->> >with the two concatenated?
->> >
->> >Though given there doesn't seem to be use of it already maybe it was
->> >just an idea that didn't work out and we can ignore it.
->> >
->> >We need to document the mappings for some of this stuff so admins can
->> >figure out how to use it..
->> 
->> Peter, could you please provide feedback?
->
->Hi Jiri & Jason,
->
->It took me a minute to poke around and do a bit of archaeology on this.
->These 3 fields came from some learning in the SGX era. Some SGX users
->wanted separate identifiers for their environments. For example, in a
->secure container type of use case, MRCONFIGID could identify the runtime
->layer. MROWNERCONFIG would be for the workload running above the runtime
->layer, and MROWNER for the owner of the environment. This was previously
->discussed in a QEMU thread [1].
->
->So in today's context, I think MRCONFIGID is a good starting point for
->the common layer. I think not mixing all 3 of them would be better,
->since they are intended to be used separately. Leaving MROWNERCONFIG and
->MROWNER out for now sounds okay to me.
+Hi Evangelos,
 
-Cool. Thanks!
+On Thu, Dec 10, 2026 at 10:35:23AM +0000, Evangelos Petrongonas wrote:
+> Hi David, Will,
+> 
+> On Fri, 2026-10-09 at 15:45 +0100, David Woodhouse wrote:
+> > > That gets _really_ hard because you need RCU up and running pretty
+> > > early.
+> >
+> > RCU should be OK, as long as a CPU which is registered doesn't *then*
+> > block in a spin-wait, like the traditional CPU hotplug machinery does.
+> 
+> I have numbers for the later stages. On a 193-CPU Neoverse V3 host,
+> onlining 192 CPUs after a kexec live update (LUO) is on the critical
+> path. This is with Will's v2 series.
+> 
+> Onlining takes 81.9 ms. The first pass is about 10 ms and the second
+> about 47 ms. Most of the remaining 24 ms or so is the cores powering
+> off beforehand, which David's spinwait work avoids [1].
+> 
+> In the second pass the control CPU releases a CPU, waits until it has
+> run CPU_STARTING and all its ONLINE states, then releases the next. A
+> CPU spends about 275 us there, 170 us of it in the ONLINE states:
+> workqueue 39 us, cacheinfo 36, SDEI 26, irq affinity 17, ACPI 14,
+> kthreads 11.
+> 
+> The pass is not lock-bound today. The lock contention tracepoints
+> record 6 to 18 us per pass on the hotplug threads, though they miss
+> single-waiter spinlocks and completions. Once the states overlap, I
+> expect sparse_irq_lock to bind first. cpuhp_bringup_ap() holds it until
+> a CPU reaches CPUHP_AP_ONLINE_IDLE, about 90 us per CPU here, and
+> irq_affinity_online_cpu() takes it too.
+> 
+> On RCU I am much less sure, so please correct me. All I have checked
+> is the ordering. A CPU registers with RCU before its first STARTING
+> callback, on arm64 from secondary_start_kernel(). If STARTING stays
+> serial, I think no registered CPU would sit in a spin-wait, which is
+> how I read David's condition. I have not yet checked what the ONLINE
+> callbacks themselves expect from RCU. rcutree_prepare_cpu() and
+> rcutree_dead_cpu() still assume one hotplug operation at a time, and
+> rcutorture has no test for concurrent onlining, so there may well be
+> assumptions I have missed. Will, if your point is about the window
+> before STARTING, I have no data on that.
+> 
+> Until the states can overlap, we cut what each one costs, since every
+> callback runs 192 times in a row. We and others have posted five
+> patches. Per CPU in this pass:
+> 
+>   workqueue_online_cpu      39 -> 21 us    Saurabh Sengar [2]
+>   workqueue_online_cpu      21 -> 18       pwq updates [6]
+>   irq_affinity_online_cpu   16.5 -> 9.0    in tip irq/core [3]
+>   cacheinfo_cpu_online      36 -> 31       under review [4]
+>   gic_populate_rdist        23 -> 4.3      irqchip v2 [5]
+> 
+> The first row was measured with an equivalent patch. Saurabh's is
+> commit 48097d461700 in linux-next. The [6] row is an estimate from the
+> calls it saves. Extrapolated over the 192 CPUs, I estimate the five
+> save 8 to 10 ms of the 47 ms second pass.
+> 
+> What remains is overlapping the ONLINE states of several CPUs. My rough
+> estimate from the per-state numbers is that the second pass would then
+> take 10 to 20 ms instead of 47 ms. I have not written it. I found
+> nothing posted on it, except that Pasha's Caretaker RFC v2 lists it as
+> T3.4, "Concurrent AP hotplug kthreads", yet to be sent [7]. In 2023
+> Thomas wanted every AP callback audited before any of them runs in
+> parallel [8]. I started such an audit a few days ago with the help of
+> an LLM, and I still have to go through it myself.
+> 
+> Pasha, have you started on T3.4?
+> 
+
+I had proposed an approach called "Group CPU bring-up" in my joint talk with
+Saurabh in LPC 2024 [1], where the goal was to parallelize the CPU hotplug core
+framework as well as all the callbacks (to the extent possible), so that we can
+speed up CPU onlining at boot by fully leveraging the parallelism available in
+the machine. The core idea was that, as secondary CPUs come online, they can
+take the role of Control CPUs and help prepare and launch other Target CPUs in
+parallel, without needing the Boot CPU to online all secondary CPUs.
+
+I have prototyped this approach (now renamed to "Cascaded CPU bring-up", given
+how the algorithm has evolved to its current state in my prototype after
+successive refinement and various optimizations), and it has shown promising
+results so far. On a Hyper-VM with 640 CPUs running on an x86-64 AMD host, I was
+able to reduce secondary CPU bring-up time from ~2 seconds on v7.3 to less than
+100 ms with Cascaded CPU bring-up and related optimizations, as shown in the
+breakdown below.
+
+Time taken for secondary CPU bring-up within smp_init:
+
+v7.3: 1,909.8 ms
+v7.3 + Saurabh's patches [2,3,4]: 813.3 ms
+v7.3 + Saurabh's patches + Daniel's patches [5] + Cascaded CPU bring-up [6]: 96.1 ms 
 
 
->
->Thanks,
->Peter
->
->[1] https://lore.kernel.org/all/31d6dbc1-f453-4cef-ab08-4813f4e0ff92@intel.com/
+I have pushed the Cascaded CPU bring-up commits to a branch on GitHub [6], in
+case you'd like to give them a try. They are not yet ready for submission to
+LKML, and I believe there is more room to speed up the secondary CPU onlining
+via parallel execution or complementary optimizations like faster/bulk
+preparation of resources that Target CPUs will need to come online. My plan is
+to continue working on that to see how far we can take Cascaded CPU bring-up to
+speed up booting, as well as getting the patches ready (+ any prerequisite
+cleanups/refactor/audits like Thomas suggested) for LKML submission. 
+
+Thank you very much!
+
+References:
+
+[1]. LPC'24 talk by Saurabh & Srivatsa: "Accelerating Linux Kernel Boot-Up for
+     Large Multi-Core Systems".
+     https://lpc.events/event/18/contributions/1817/
+
+Saurabh's patches:
+[2]. [PATCH] workqueue: Skip redundant unbound updates during CPU bringup - Saurabh Sengar
+     https://lore.kernel.org/all/20261124180010.1505819-1-ssengar@linux.microsoft.com/
+
+[3]. [PATCH v2] workqueue: Skip unrelated pools in workqueue_online_cpu() - Saurabh Sengar
+     https://lore.kernel.org/all/20261208053648.701672-1-ssengar@linux.microsoft.com/
+
+[4]. [PATCH] percpu_counter: Compute the batch value only once at boot - Saurabh Sengar
+     https://lore.kernel.org/all/20261207191309.625624-1-ssengar@linux.microsoft.com/
+
+Daniel's patches:
+[5]. [PATCH v2 0/2] powercap: idle_inject: Create threads on demand - Daniel Lezcano
+     https://lore.kernel.org/all/cover.1794992905.git.daniel.lezcano@oss.qualcomm.com/
+
+Cascaded CPU bring-up prototype:
+[6]. https://github.com/srivatsabhat/linux/tree/prototype/cascaded-cpu-bring-up
+
+Regards,
+Srivatsa
