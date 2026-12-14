@@ -1,112 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797229736;
-	b=qKj9elK9FtVK+Wd7P3G7L+zX9C3uLBMz2Y4HJwFgWdqmQB4bDn/9oVoCixsqBQPgfRtv
-	 9+tQaPFw4cyODGZ7NMRV8XppD2GU+3RhgL5CxfdZa3KD28z9VM++MFcFvlOHIc8cyZVHY
-	 ZKRjaF4wVeOqPRz4fvn5mAqObv2OHWMnwjGGXSGo45THPySF8b7IKB6++lDmeta0rmUN1
-	 1n6GNK8kT10ucz7yVxEiCPxV4qEPpV+5TInWMDfyFyM6qIcYsQ+1XQJ2RzfIkgTBDDe5P
-	 X0QvXvaIsJ0aYzennYDyFCm+2TBAJDlLUMIdGzhcsxRmDD2PhPmHHaZZTvYBRKQCRKQ==
+	t=1797229743;
+	b=fnuCOAvRgYu8QUoMYxqd0KWcOe+1YzmnxOGnmpnSrvb0OvCJXqOKoQr/mlFsKzrCKtlM
+	 MMikR3eh4YUzRfF/6Tp1DsJZGczuU9LIimhdR5cUlI2gTqZ9GCxgCx3i+/XS+swIggE+i
+	 XcufNO9SG9GXRY09fgToSgCcM5xLLxOP/mx79Unq4Sw7cQPGMaqLAXXIqYyIAuuhJzYBo
+	 lsu5XLQXGH/lwJfrVlkG7ER7SeEqdbvRvZbpq/aQFD9ZPCy5iz1AnH77BDgPmJyYKHeJ0
+	 RLl6vJxin07Bo07ditY9l847WNBFsS+tsRx4o8CMvkJ1gOdYUtFaPs6Hfnh1eayl9QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797229736;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797229743;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
-	 Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=tRdnRFmqruplY78Pa6Z2ZLGU2vkvtV1mY6zG6LGoEwQ=;
-	b=n/MiAkoMVI/x9MuVF3cgRdjJrwlH4jz7aI9FQT9TczUcd2CGmIOsbmRzG67qO2ok7mdN
-	 AmL1icxNhg9xp7IsPAwk3XgMki2u7t88FbELXXYSs0aPE6nS6eNaUYtEIVYx0uZ6+lnUU
-	 AwdXQqdYdSmwNKUxVkqKhwdG1af4d1m5+yo3gLkXfAsm3xgyCrRyBqdNPl0zu8x+4R49w
-	 hjiKKDDjZ3k9M+a+pstgtbRm7jxsHkRurZjiC0nhiZ0RNAFPtidiEtKtJuuuChghzVGUN
-	 FdlqoZ3vnquFE2QewL9wx4ck3ry8k/cT6q3XP54ZDYxDKbsloRJt5OsItnCuWOZ0f/w==
+	bh=kt4Y/tS5GOU4+L0D/QAUskc/3As8O+ZCdgiMBi7jF5g=;
+	b=KEklsouMLN/SN4bA3IFoJlfi/0GtygipnUzWnvbV4mnpRm0pr3l0tFh3d8k+lJLxyq7W
+	 6Ef2lQ/vTzcDRj/kLnWV/68tpBYlHPCo1uwH5bG4HoR35XfdiSoBABYZdlsgOSRtI+/k3
+	 0A1BD/YvSfZlH6KJDVOiWnXvVQuG+gp9lj0hWB85HtEfRYrAY2udMlHVx/dslFbvlwU8v
+	 OYtvZ4hbOpBEVxGcebklNj8Ndi8zsMkQgGkx0GKlJTJ3NudwADTgpuEnvipOHgCBNB8Or
+	 DJwpXeLq3pJ487VqG0/BIeECeJZxqma2qKI5aCPRotnEMtn7+JCir251hP0zZGzi42w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NY7W+3Cc;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DNWygzHz;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=f53Rddlb;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CsUM9k0m;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44EFE606A32F
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:28:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44EFE606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 747BA606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:29:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 747BA606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NY7W+3Cc;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DNWygzHz
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3fBGQ175097
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:28:54 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=f53Rddlb;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CsUM9k0m
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE57IpK1946509
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:29:01 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=tRdnRFmqruplY78Pa6Z2ZL
-	GU2vkvtV1mY6zG6LGoEwQ=; b=NY7W+3Ccl87ZbIUa3ZA73JLpJD63+x5+YsTlY4
-	tdb7izFIGpZwWh1oepu3Z98lbFSjE8j8cElxXE1sKO2NRx8+2axcqQlidldNso3X
-	kb5eDc7/EU4kUz2aNE/nVuDHKsWyXv32vlZ6ue36ZZSAY6zdz59MW5VizXbPChIz
-	thJ4JjOOZOoMbAWf1ROGNTrKnayLqsaUO3m64SLmlqUWKzija0rtpZY9rDW3ZXx1
-	H3wrxVx/z0zEht+Fuf+5lpr41HBw1xzt8tRZjPlw0Mxzyb89O+KAHq+7SxZ+A68+
-	SlA7TQOd8wUs5iWEVdl3EvoTB7de9CqxOpV+1J3xKyv00HAw==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyhkvmyh-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	kt4Y/tS5GOU4+L0D/QAUskc/3As8O+ZCdgiMBi7jF5g=; b=f53Rddlbs4M4JVQ5
+	BudhUiPydHuHSDC10gSeCX3d1OkkSZ7LZfAQ6Wh6dij10FXpJSrMzdwHppGvpzcX
+	+7MtKovolX2n5EP0O4r4++600uHbpM5g+fXDiFx6YS4xq632J7mNnkGyQcEHgW7t
+	pr233MGQ+uCKl7nErsj61zUISBf5ExPNm72pCvu7vyB3wwHcJbpUb4TGQEfdszAC
+	NhEFWrhy9lTrEKVJ4DgFfkNjwovbiE9AMp59mY/fOO3Ke1jnSDOcg7I+N2oo6N9U
+	vQaJmKh+qTKNUSroIep6wxj5HAuYaXEuN2gHryIa7O7qsovpSU8q6t+ki+w9tRUj
+	TMRjKA==
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jja1gr7ka-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:28:54 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f495a7a0f7so18005515ad.2
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:28:53 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:29:00 +0000 (GMT)
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f398eed127so38570045ad.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:29:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797229733; x=1797834533; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=tRdnRFmqruplY78Pa6Z2ZLGU2vkvtV1mY6zG6LGoEwQ=;
-        b=DNWygzHzGxcSOu0zlB8UrtdIan9OB9ONsauSQGEVLNCgMYvGPY9TqLJbhRpn4LWJm4
-         NKZp5Xj+AXEtIeFcjBFECDi6MOtlF0hh9x9Rt36D6tg+seTlyezRuQZkyfuk+89+Hxyh
-         LfFNKNRV3ySQ2IfVA/W0H+7LF1iwE3NyvemlKxatEPDOK4CNc1JbTkevUVKn1PeNXkeJ
-         I+EOYXZEDM4LWl9rge4TwhntEhOqi2X+sTvQtCU2/lyT/NhSqMp8LqFhGTTPu/s/mgej
-         manA/NJ1Qn4lZQ8pimsQp7ref97NXqUdFdscKyf+7j7ytHiDJ1h+ZQMBu5PewXsE7jgw
-         cIIA==
+        d=oss.qualcomm.com; s=google; t=1797229740; x=1797834540; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kt4Y/tS5GOU4+L0D/QAUskc/3As8O+ZCdgiMBi7jF5g=;
+        b=CsUM9k0mtKvSuaIpnswMLSPEZnRhA2w+O5hDM2nzDZ5MiST+tvtV6MHHaOIy+PiYhv
+         PCIffmeOPU5iIkTfxs5GuI4fdTeSKoGKOy20rGuQhIq5Vpq9TCXe3c6SWwtHFynX/fJC
+         pGhZ6q8tUZxWoSJEKZJCQALd/WDC7zT3seI8U0HKJGXIEMHoCCWkUnIlk2HjAVNHZFaf
+         vWc+rt3/J7EB3oLLs2lzEQAJmz0EUjn9rRU5L+vIvSzUB6a4/EUA3Vy4NKoaTEdj1s4c
+         0yq07v2pW/+09SmW9rd9yiKb+MM/+vji9jmAT+P1dRmdSCeSSNJju6bpDYvlBjBR5LQq
+         hzUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797229733; x=1797834533;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=tRdnRFmqruplY78Pa6Z2ZLGU2vkvtV1mY6zG6LGoEwQ=;
-        b=21mWyTdDizqaHtW17sTmCy+T40xkG0J8NjlKyvwTKHO9ZRIjZs5Se8HNE9ZrD0BFMo
-         +5jPizzmv2p03CpP8U7QnusxP1UjWrU59vQyumvzW2S4jVf8JG/FAuWjFIYCNO8vpYsa
-         H2kDsoQCiVg/27nuUx+Dy3A6UulutvGA2TypOnRdG+RPrwhtAW+GLrpKoHKu9AndEG9H
-         KIb0V75GOLeDSg9qWVKRaJB3jF8rXxhiT6CFB5fwaSBzGlpvZkvrvvI9TgkjpOMz4pB8
-         27BJ8eap7HRbPyhtjh223D8IPQzSfbyljfakf5qH7xO8qU8KNkirCqhXmRWfQwiMjsIG
-         Iw0A==
-X-Forwarded-Encrypted: i=1; AL+hErFtdf0FYFiy5kuI7CERXtplxlDIcusj0eKLZV4RK9Rzqcjq9ETOlu/qAfdUqeFAnZrezAhq2pq68NDwY0M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJ6oznUp9n7YYEAUuUNNC054PR4t80JKbPa1cXh4N3rJJsN3OV
-	/0QM9k0+IMP6z7uw9gHNI75KRd/yFXqkvzmydwuTS3mGONvHzWNnBgy/hHtN/XIbFKrH5Kp/c+k
-	lY/exDMiWwHkrEpls6kDe1weBjm8yfclFqNqMeRjHgZEp90SFkcCTAl6p/Pye+o8jK6Y=
-X-Gm-Gg: AZFdTZd/VkESHOyGprp0Z1mIZYUWHBzgHTNMrQtfjBoZ49CAhRwYeYFydljhlEoelFu
-	8cKBKZwC6856dmGBwxJdDgbEW/8ZbsV3bYVhyQp1SAb54rS+w11Uw7Zax8MDTtmgbNOprLtD2XT
-	Yo0rLDcCiwLM3U/VNYkw+FSZn67Tkft3EhjMtUS0VopNKcawocO6k4w/6NwOILzLE58s6PiWZHR
-	OesxmGk3Q2REKokyZjNJiE7ol4NfagnbKJL67d9kBwd3qxxy7xhKmyd4hbAuztBdTIcuAlVuM/U
-	IRvC5S4R0l1E7Ex0A8fbKJQumLfV8CHDEzN4ihF4jw85CxXpTDap2CHjaeuZB6ZM4nPMUn/QAf/
-	QY3uwmBlvX0o0/TiqMtTUgFVSSpOm158tze/aGFDW/5j9ooSr1xBOiXJNmjlSnkcHtC6M7zvmKg
-	K8s/MHZtjM5GuYiQ==
-X-Received: by 2002:a17:903:2307:b0:2ea:1b9b:b938 with SMTP id d9443c01a7336-2f4a93e33d1mr42226515ad.55.1797229732637;
-        Sun, 13 Dec 2026 22:28:52 -0800 (PST)
-X-Received: by 2002:a17:903:2307:b0:2ea:1b9b:b938 with SMTP id d9443c01a7336-2f4a93e33d1mr42226185ad.55.1797229732033;
-        Sun, 13 Dec 2026 22:28:52 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797229740; x=1797834540;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kt4Y/tS5GOU4+L0D/QAUskc/3As8O+ZCdgiMBi7jF5g=;
+        b=ziWZNNLlW/8TONI08o3dGdgDFmj1N3oNDsdgKfXm7mTOVM/FVAYOv1T7q1WB1EeBqN
+         vgRUjIezkNqreuG94JW1MzRp5qBj+JUSEn5piECo4QsmBduzIOSbGQ8gnV4v03nipmdU
+         iq8fnJMfsaQHpA5PkwqNYP2z1ZApWazU6KxhbJ9Ue+JwQGR1/PuBLd1KV6HFVZSKr6q6
+         XfemWv3zXxckep47dRjnPmaUarLdOwybigZQcFLP7NEOuS9mMyRdaHTEs68m3JN5au7E
+         PZu/6x6PU7jHBS9xoVyjttqdhnqoRsc36d1mXgAcTwGxDdfsiS8BE21UM+RhKshItGsL
+         lvmA==
+X-Forwarded-Encrypted: i=1; AL+hErFmaVsP5RR7vdf3cwdCCCY6DuJ3LocNRiCkEJG1oV61QpbeEyrpV2xzAOH24KZQ+VlBFcft5rn1fb2ZQnI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG09F8WzvGKRcGt1C8xMlLC8/rt2zzuAioGnV/XadfHmaS7u7FU
+	6GpBVAp7HopFkC21CoTDFW4nGB/RIu914ng+fsQa8OXzJziJCEt3xjQeY7018EWKYsSJ15Xe1I7
+	5pkoTLllibzwgTyTUNZJIPU/IcqcOxm+sLh7NOdDzeaB2osUUVZX2p/Vl5Vrde81HTt4=
+X-Gm-Gg: AZFdTZfYMMwfeOzZhuKma0P8QFCT5lX0DxDi6W5wMqkm9pn1b89FOZlelcZ1ML8r3Um
+	YkgB0sjdHa0E5GqPhYuQXi3P6X61wnTKWIt3uCWlZLAs8LEvgjGL+nkwgm02vhh0J5G6Y0Ngf9t
+	eLjOsrhAOfCVuG2MThKqAF6up1eKX21E6NevigUPmx6KBXKoXVUDLCFk2TxG4y6MF9w8HFoZGPH
+	1jZoV6/Kbty25mrYS+VFGlmm2Y+0As4zN0s+zbmH1wykWCnrOYm0t8FObaR+UuOatlBSsFkO8e7
+	rwgRikqiBGABbeAey7OxXTzmLzFZVgodbvgkG/4xEoNOiRXfHTjmjBMeky5SKyJOiUtkltrbe9d
+	4mnBJQU44XGiHn6qDw548c1jL8wWlmjzy+tCgjzVZxs7MH0Wm52oCxIyPA4geNnXbGtYs6/Ik7J
+	VteE6wZfUUbkmyMQ==
+X-Received: by 2002:a17:902:ef4e:b0:2f0:6576:2815 with SMTP id d9443c01a7336-2f4a91f5750mr36096005ad.1.1797229739808;
+        Sun, 13 Dec 2026 22:28:59 -0800 (PST)
+X-Received: by 2002:a17:902:ef4e:b0:2f0:6576:2815 with SMTP id d9443c01a7336-2f4a91f5750mr36095845ad.1.1797229739124;
+        Sun, 13 Dec 2026 22:28:59 -0800 (PST)
 Received: from hu-smankad-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b30788c3sm32635435ad.16.2026.12.13.22.28.45
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b30788c3sm32635435ad.16.2026.12.13.22.28.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 22:28:51 -0800 (PST)
+        Sun, 13 Dec 2026 22:28:58 -0800 (PST)
 From: Sneh Mankad <sneh.mankad@oss.qualcomm.com>
-Subject: [PATCH v5 0/2] Add fallback method to handle RPM notification in
- MPM driver
-Date: Mon, 14 Dec 2026 11:58:40 +0530
-Message-Id: <20261214-b4-shikra_lpm_addition-v5-0-6062abec3ce2@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 11:58:41 +0530
+Subject: [PATCH v5 1/2] irqchip: irq-qcom-mpm: Register MPM with cpu_pm for
+ RPM notification
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,12 +119,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAJiMH2sC/3XP20oDMRAG4FcpuTYlmRz1yvcQKTlM3GC3W5Mal
- LLvbraCemFuBv6B/xvmSiqWjJU87K6kYMs1L6ce1N2OhMmdXpDm2DMBBpppbqiXtE75tbjD8Tw
- fXIz50itUunsfLHiXEEkvnwum/HGDn557nnK9LOXzdqfxbftNGi5GZOOUURGtsjFB8D49LrXu3
- 97dMSzzvO+DbHKDH40zroYadM0Fk7hjUWlhB5r4o8Hw3Sa6JkE6H2JIFuRAk78a53aoyU3TiNY
- ggDL6H21d1y9cn+t/rQEAAA==
-X-Change-ID: 20260617-b4-shikra_lpm_addition-4a9bc82bafee
+Message-Id: <20261214-b4-shikra_lpm_addition-v5-1-6062abec3ce2@oss.qualcomm.com>
+References: <20261214-b4-shikra_lpm_addition-v5-0-6062abec3ce2@oss.qualcomm.com>
+In-Reply-To: <20261214-b4-shikra_lpm_addition-v5-0-6062abec3ce2@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>,
         Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
         Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -141,43 +139,43 @@ To: Bjorn Andersson <andersson@kernel.org>,
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
         linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
         linux-sound@vger.kernel.org,
-        Sneh Mankad <sneh.mankad@oss.qualcomm.com>,
-        Maulik Shah <maulik.shah@oss.qualcomm.com>
+        Sneh Mankad <sneh.mankad@oss.qualcomm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797229724; l=3538;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797229724; l=6883;
  i=sneh.mankad@oss.qualcomm.com; s=20250818; h=from:subject:message-id;
- bh=xGoPykrT0Rx67Haw+PuLA87hh/kuDGhrN+3ex4vKzqQ=;
- b=Jq1t7rkX+5wYXwQsM4WIxfMldxeyFQXpv1GN8SdLOX/L4039FCtdFSR9KAtoaJLP0D51053OP
- Vg9wD0edxaEBtq5R4qkyVix9xVsHMuhmc5YaA5pRQqndzRGi3ogpYv1
+ bh=McHDIBEyf6dorXE4rzzSRrle8sBt9jD9J4O2nE89s1U=;
+ b=rS/SwQ4eLnFamGC4j2lHTmSabeXbdN0dW0a7aDa/9GB+BjDl5ksAGE1OVFDsv2v5AftB4Mpy7
+ f+rKYksvXm9CorJorgVwntz+npyo/t7/hcsLHVagnGUU4oaYlmNFDgb
 X-Developer-Key: i=sneh.mankad@oss.qualcomm.com; a=ed25519;
  pk=sv57EGwdcfnp6xJmoBCIT1JFSqWI+gawRHkJWj/T2B0=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAyNSBTYWx0ZWRfX6AcbNd3ma/OW
- OWtMLPXIUyjVZ4ejB3BWZWNJdFMSTtgo+J0nslqfDM+//v9hpyUlbmSdKKXEXkCnRso9obUgLPN
- YVCkRNEqQ1qY4mj5ltMNYay003dG4IQ=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAyNSBTYWx0ZWRfX0cIyl/Zx/5Qb
- 2FtwsDNksxwQlIMJStF/twGOeGsYoFYiAqAIHW/uKzgZYXaxGTRNX+tM+NrzXhAfzG8wDiMHKAz
- YHQ6pJCXH5+fAY7O8WKuIJLu3ElLim0LbzJnNldvWW4MTszQ2ImO7XEhwmj8ef4T9mcZY9jccaX
- lw5w38JTns5wQIUL7KRb7K0ThKBcV7gviCkrkUjV5MD/5Vab+3hGAniVSoIOV8DpMRnzIuR4M+2
- 2LPCQS/K0/cwV6nQzjHoASKIU925sYbwKMhtnzAy4Oyk3CDnHhnDrkQxMprQGXTT6aoY/lN9iea
- E1eyjq5zsg3SBiq3FsdmewiAUaqoKakEV3Anna5C1fPRBfQdJUSN6LpGAc2BeK9i/ezu98TGul3
- s88ubd0fIAgnInQX1WImcAhkbH7POeE6ma8T1pkma2xGyvHt/lqO8sskrSQnn0F3SFaUbOpBQBi
- sfFVA6GiPao+It7paOA==
-X-Proofpoint-GUID: DEuG568HYE-eJzo5Cenwl-dTXB5EDRT5
-X-Authority-Analysis: v=2.4 cv=Uo72pOwB c=1 sm=1 tr=0 ts=6b1f8ca6 cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAyNSBTYWx0ZWRfX3zQJzhhVFILV
+ CI7pIfwqjDqImpwyixIhJ4FINEL/aZL1wIkIyKMikw0fBV4LFsikIUYrkbOj1KhLlFqUoQ2KAOC
+ uQMZ537X3GECOI8DFv42FVXUK+F4kfwYoBpGD42D4azCnetkGp1fqDNpD/q0kFh7pFKyNC0kW5b
+ U4tNgDqpps4GNM0Pz1Hk5DStJsbN9IHbeuRZuamC6lxnkaRPqtYs+IkmllXJFF6BPk591U2NWPp
+ 2TE1wQwgu8LGvCEO+R4AiAgBgkhWloXEvvK563TV7SgKlrbkuTuy4AcMjppfClxKFKDogIF9BCA
+ 0iUrOI0BBt16zqK51GfZ6iu5T5Vc7Q2IMQVttiGQw4RpSP7DF/4+WrAJHGoK8DM2xvsJWNyVdGg
+ nF6e6n78ZD1HxJdG841JJ/XtvC/YkYfjUCEvx5aArslmbk8dW37WjVc67ZWlp6yAmWOvhnREvVl
+ g0wb4jsc4aMKyF65NMQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAyNSBTYWx0ZWRfX/JV68ULnGp89
+ VJlGEkWMTu1Qa28iXJiwZxDdBm/Mwxi1cZ0lHJuIkll7G+Kycy27y0XUKPMEC6gZSIjnV/o/dHR
+ hliGD4CBGU2BU5Nc9xY/MrKuTz0N8+w=
+X-Proofpoint-ORIG-GUID: q6p9VMhE68dF74mhCsfUJ-b-bXRFVBa7
+X-Authority-Analysis: v=2.4 cv=Z4h5j3RA c=1 sm=1 tr=0 ts=6b1f8cac cx=c_pps
+ a=cmESyDAEBpBGqyK7t0alAg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=VwQbUJbxAAAA:8 a=ag1SF4gXAAAA:8 a=EUspDBNiAAAA:8 a=-g7Su3eQ9jgtFDl0TfQA:9
- a=QEXdDO2ut3YA:10 a=uG9DUKGECoFWVXl0Dc02:22 a=Yupwre4RP9_Eg_Bd0iYG:22
-X-Proofpoint-ORIG-GUID: DEuG568HYE-eJzo5Cenwl-dTXB5EDRT5
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=VwQbUJbxAAAA:8 a=ag1SF4gXAAAA:8 a=EUspDBNiAAAA:8 a=lt-0Ylhkz4Il63NEeiEA:9
+ a=QEXdDO2ut3YA:10 a=1OuFwYUASf3TG4hYMiVC:22 a=Yupwre4RP9_Eg_Bd0iYG:22
+X-Proofpoint-GUID: q6p9VMhE68dF74mhCsfUJ-b-bXRFVBa7
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_01,2026-12-12_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 adultscore=0 malwarescore=0 impostorscore=0 phishscore=0
- clxscore=1015 priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140025
+ adultscore=0 malwarescore=0 spamscore=0 impostorscore=0 phishscore=0
+ priorityscore=1501 lowpriorityscore=0 suspectscore=0 clxscore=1015
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140025
 
 MPM irqchip needs to notify RPM (Resource Power Manager) processor to read
 the latest wake up capable interrupts when the CPU cluster is entering the
@@ -209,51 +207,180 @@ For now as first step, register with cpu_pm as a fallback to manage RPM
 notification. Trigger the RPM notification when the last CPU in CPU cluster
 goes to power collapse.
 
-Add idle states for CPUs and CPU cluster for Shikra.
-
 [1] https://lore.kernel.org/all/20260909134240.685115374@linuxfoundation.org
 
 Signed-off-by: Sneh Mankad <sneh.mankad@oss.qualcomm.com>
 ---
-Changes in v5:
-- Handle a scenario where CPU has entered LPM before MPM driver registers
-  for cpu_pm notifier.
-- Link to v4: https://lore.kernel.org/r/20261118-b4-shikra_lpm_addition-v4-0-46ee87e22576@oss.qualcomm.com
+ drivers/irqchip/irq-qcom-mpm.c | 113 ++++++++++++++++++++++++++++++++---------
+ 1 file changed, 88 insertions(+), 25 deletions(-)
 
-Changes in v4:
-- Some code correctness in the driver changes introduced.
-- Link to v3: https://lore.kernel.org/r/20261027-b4-shikra_lpm_addition-v3-0-424abcdcf824@oss.qualcomm.com
+diff --git a/drivers/irqchip/irq-qcom-mpm.c b/drivers/irqchip/irq-qcom-mpm.c
+index 181320528a47ac1bde6cf7d2d0a9f79499990092..c7a00bf16e0ca7d46885b5a01b478352b523ff03 100644
+--- a/drivers/irqchip/irq-qcom-mpm.c
++++ b/drivers/irqchip/irq-qcom-mpm.c
+@@ -4,6 +4,8 @@
+  * Copyright (c) 2010-2020, The Linux Foundation. All rights reserved.
+  */
+ 
++#include <linux/cpu_pm.h>
++#include <linux/cpumask.h>
+ #include <linux/delay.h>
+ #include <linux/err.h>
+ #include <linux/init.h>
+@@ -85,6 +87,9 @@ struct qcom_mpm_priv {
+ 	unsigned int reg_stride;
+ 	struct irq_domain *domain;
+ 	struct generic_pm_domain genpd;
++	struct notifier_block mpm_pm;
++	cpumask_t cpus_entered_pm;
++	atomic_t cpus_in_pm;
+ };
+ 
+ static u32 qcom_mpm_read(struct qcom_mpm_priv *priv, unsigned int reg,
+@@ -292,10 +297,8 @@ static irqreturn_t qcom_mpm_handler(int irq, void *dev_id)
+ 	return ret;
+ }
+ 
+-static int mpm_pd_power_off(struct generic_pm_domain *genpd)
++static int handle_rpm_notification(struct qcom_mpm_priv *priv)
+ {
+-	struct qcom_mpm_priv *priv = container_of(genpd, struct qcom_mpm_priv,
+-						  genpd);
+ 	int i, ret;
+ 
+ 	for (i = 0; i < priv->reg_stride; i++)
+@@ -311,6 +314,55 @@ static int mpm_pd_power_off(struct generic_pm_domain *genpd)
+ 	return 0;
+ }
+ 
++static int mpm_pd_power_off(struct generic_pm_domain *genpd)
++{
++	struct qcom_mpm_priv *priv = container_of(genpd, struct qcom_mpm_priv, genpd);
++
++	return handle_rpm_notification(priv);
++}
++
++static int mpm_cpu_pm_callback(struct notifier_block *nfb, unsigned long action, void *v)
++{
++	struct qcom_mpm_priv *priv = container_of(nfb, struct qcom_mpm_priv, mpm_pm);
++	unsigned int cpu = smp_processor_id();
++	int cpus_in_pm;
++
++	switch (action) {
++	case CPU_PM_ENTER:
++		cpumask_set_cpu(cpu, &priv->cpus_entered_pm);
++		cpus_in_pm = atomic_inc_return(&priv->cpus_in_pm);
++		/*
++		 * NOTE: comments for num_online_cpus() point out that it's
++		 * only a snapshot so we need to be careful. It should be OK
++		 * for us to use, though.  It's important for us not to miss
++		 * if we're the last CPU going down so it would only be a
++		 * problem if a CPU went offline right after we did the check
++		 * AND that CPU was not idle AND that CPU was the last non-idle
++		 * CPU. That can't happen. CPUs would have to come out of idle
++		 * before the CPU could go offline.
++		 */
++		if (cpus_in_pm < num_online_cpus())
++			return NOTIFY_OK;
++		break;
++	case CPU_PM_ENTER_FAILED:
++	case CPU_PM_EXIT:
++		/* A CPU may have entered idle before notifier registration. */
++		if (cpumask_test_and_clear_cpu(cpu, &priv->cpus_entered_pm))
++			atomic_dec(&priv->cpus_in_pm);
++		return NOTIFY_OK;
++	default:
++		return NOTIFY_DONE;
++	}
++
++	if (handle_rpm_notification(priv)) {
++		if (cpumask_test_and_clear_cpu(cpu, &priv->cpus_entered_pm))
++			atomic_dec(&priv->cpus_in_pm);
++		return NOTIFY_BAD;
++	}
++
++	return NOTIFY_OK;
++}
++
+ static bool gic_hwirq_is_mapped(struct mpm_gic_map *maps, int cnt, u32 hwirq)
+ {
+ 	int i;
+@@ -415,26 +467,6 @@ static int qcom_mpm_probe(struct platform_device *pdev, struct device_node *pare
+ 	if (irq < 0)
+ 		return irq;
+ 
+-	genpd = &priv->genpd;
+-	genpd->flags = GENPD_FLAG_IRQ_SAFE;
+-	genpd->power_off = mpm_pd_power_off;
+-
+-	genpd->name = devm_kasprintf(dev, GFP_KERNEL, "%s", dev_name(dev));
+-	if (!genpd->name)
+-		return -ENOMEM;
+-
+-	ret = pm_genpd_init(genpd, NULL, false);
+-	if (ret) {
+-		dev_err(dev, "failed to init genpd: %d\n", ret);
+-		return ret;
+-	}
+-
+-	ret = of_genpd_add_provider_simple(np, genpd);
+-	if (ret) {
+-		dev_err(dev, "failed to add genpd provider: %d\n", ret);
+-		goto remove_genpd;
+-	}
+-
+ 	priv->mbox_client.dev = dev;
+ 	priv->mbox_client.knows_txdone = true;
+ 	priv->mbox_chan = mbox_request_channel(&priv->mbox_client, 0);
+@@ -469,14 +501,45 @@ static int qcom_mpm_probe(struct platform_device *pdev, struct device_node *pare
+ 		goto remove_domain;
+ 	}
+ 
++	if (of_find_property(np, "#power-domain-cells", NULL)) {
++		genpd = &priv->genpd;
++		genpd->flags = GENPD_FLAG_IRQ_SAFE;
++		genpd->power_off = mpm_pd_power_off;
++
++		genpd->name = devm_kasprintf(dev, GFP_KERNEL, "%s", dev_name(dev));
++		if (!genpd->name) {
++			ret = -ENOMEM;
++			goto remove_domain;
++		}
++
++		ret = pm_genpd_init(genpd, NULL, false);
++		if (ret) {
++			dev_err(dev, "failed to init genpd: %d\n", ret);
++			goto remove_domain;
++		}
++
++		ret = of_genpd_add_provider_simple(np, genpd);
++		if (ret) {
++			dev_err(dev, "failed to add genpd provider: %d\n", ret);
++			goto remove_genpd;
++		}
++	} else {
++		priv->mpm_pm.notifier_call = mpm_cpu_pm_callback;
++		ret = cpu_pm_register_notifier(&priv->mpm_pm);
++		if (ret) {
++			dev_err(dev, "failed to register for CPU_PM notifications: %d\n", ret);
++			goto remove_domain;
++		}
++	}
++
+ 	return 0;
+ 
++remove_genpd:
++	pm_genpd_remove(genpd);
+ remove_domain:
+ 	irq_domain_remove(priv->domain);
+ free_mbox:
+ 	mbox_free_channel(priv->mbox_chan);
+-remove_genpd:
+-	pm_genpd_remove(genpd);
+ 	return ret;
+ }
+ 
 
-Changes in v3:
-- Skip timer programming for now till we add support to register MPM
-  under CPU cluster power domain without blocking its idle states.
-- Skip modifying DTs other than Shikra to prioritize Shikra LPM
-  enablement.
-- Move genPD/cpu_pm registration after mbox_request_channel().
-- Link to v2: https://lore.kernel.org/r/20261015-b4-shikra_lpm_addition-v2-0-ac7f1a0d5638@oss.qualcomm.com
-
-Changes in v2:
-- Enable Shikra LPMs in the first patch, following patches concern
-  MPM driver.
-- Register with cpu_pm as a fallback to manage RPM notification.
-- Move USECS_TO_CYCLES and xloops_to_cycles to common header delay.h.
-- Reformat qcom_mpm_offset() as per feedback.
-- Avoid deleting cluster_pd node in qrb2210-rb1.dts.
-- Link to v1: https://lore.kernel.org/r/20260713-b4-shikra_lpm_addition-v1-0-3d858df2cbbf@oss.qualcomm.com
-
----
-Sneh Mankad (2):
-      irqchip: irq-qcom-mpm: Register MPM with cpu_pm for RPM notification
-      arm64: dts: qcom: shikra: Add CPU idle states
-
- arch/arm64/boot/dts/qcom/shikra.dtsi |  93 +++++++++++++++++++++++++++-
- drivers/irqchip/irq-qcom-mpm.c       | 113 +++++++++++++++++++++++++++--------
- 2 files changed, 180 insertions(+), 26 deletions(-)
----
-base-commit: 7777cc195ca1301a28008ca5cdb98bdb2a9d0def
-change-id: 20260617-b4-shikra_lpm_addition-4a9bc82bafee
-
-Best regards,
 -- 
-Sneh Mankad <sneh.mankad@oss.qualcomm.com>
+2.34.1
 
