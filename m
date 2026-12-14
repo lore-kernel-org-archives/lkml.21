@@ -1,63 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280666;
-	b=ylEofmYOnVSTxnw3O7denGIgzW732uiAD0ySNOGh0Sk4r4UpEKIUAN2PCABFCGePfFHQ
-	 fy5oO/VlMj989mxbjakiTRhRy0RdP9PaHOVolsXOvBXolT6e8/wO7ND76PCyHuQM3AwDK
-	 60c6K8cJYVyFIvjoQr5ICHchT924VufdEh788bxnp9oX9Y8XPqrjDfwTCwEbaSOZZGgMA
-	 gvt9cVRg/KuATfUegwZbuHzmWhVh6lg8y3vw3/l/pPjObKbPthSo/wCW4ZgfmCM2XlIPm
-	 HRHg6Tt/OTRAVsaYeUuwFBiFBbS008LumkttQ5sjk6VFGm70J/zfFFl0EHLBiVLqbLA==
+	t=1797280671;
+	b=Vsni43CglZymBNg6h3CnWyvR/HCgPMX1+WZccXdayoCMFlJWmzPKQ4Lj1F6HxKVhVbiN
+	 f2P/iC1AuLby1pBUi3SrFln2LTdjsBRqle5l7fM6FaVnmP/nWKOuUvzlY/u8ScKVNt6xz
+	 ZZPoqjBP7bd1JSZKr57QQLpEox083aXijfeJgggYHP4zpjLjcTBZMF7mLIYMCjRt2q7vQ
+	 6IeN9Kd6f4Y/ftbbu4QBoO7DI/GbK1u4KrYsiJRGhorzm8ABxTEThSs2yrfd5ON8p7hVK
+	 VW17zdmicx2FpkUz6nLd/u3Cjz1UIXSodwvC7JP/DsffSEAKnm7w8lNVE5YQ5AY+9LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280666;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280671;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=A157f+DZlVa1g2LycB4dp+rXutg8iXV0dt2MVKoXQDY=;
-	b=pgznjjfPyf3hHhgKBUoF9yI2lTPxvsHUGXw7w94mSiFMBT/dgxiBlicAsioPEtNvrNcL
-	 7SaTRnH1DnZ8++1ZP92UlCBGgne5OHtgabUV0IngaWw38AD/qqes27KGnMmcuTw7jFYqv
-	 3CHf/afvqVcW74ymX2pDlPc/FL+jMfu8rERFKBYeXFl4jhyPUVukeoRMZgamlVNOpoH7X
-	 pOvTJGzcSnQtBwpBKE9/h4udY9Zw+sFmjZn0vyMUcv3HcfsDao08RWTKMuoY0dUiErDhb
-	 hsIMFPHBkz15yWlg0g3QjHloZHtmJwOuUvT1pdth5ZNuET1qxxyNhVH+lRcaLTLdalQ==
+	bh=KrSgAuoCvjzc3XYfZ5oEhBOl12PJIdFgL3Z46U4ycek=;
+	b=VmMcEdv2zmQnRiKL4McnY59cjr0QSZSUAcNd8Nwe0YtNpT/u75QA8MnklNOE1RRRFGGV
+	 xLJeiX7gUD4tBpFAur6Q2QV8ZiDtnbzYEN6pVFDI77b08I8RR8MQE2wkwnc1Pytwuh92J
+	 kvP2yXIIoTZfCD7wR/SZc+poibLLPeWEimrJcbEGiklG3s/2QezQeoLm4wLOlLDqeQEck
+	 nJ6j3U6hPSJVAfrIwGyUD9YSZsBcshXwg7hM8B7a/UVJpkNqkRVBzIl002TVUy42EEZOv
+	 Mf+y/aNx9QecElKgShjnG7Krj9k5wXkXLDNYlGu2RufR/piqtCMX29OV9MnkEqOjcuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQUWMKIl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8A60IBV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B844606A33A
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:37:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E33CF606A31D;
+	Mon, 14 Dec 2026 20:37:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQUWMKIl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CBE41F01566;
-	Mon, 14 Dec 2026 20:37:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8A60IBV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 093541F01568;
+	Mon, 14 Dec 2026 20:37:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797280666;
-	bh=A157f+DZlVa1g2LycB4dp+rXutg8iXV0dt2MVKoXQDY=;
+	s=k20260515; t=1797280670;
+	bh=KrSgAuoCvjzc3XYfZ5oEhBOl12PJIdFgL3Z46U4ycek=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TQUWMKIl/TYNBqgEUSAIb8vYIJGDZ8L94fPMOp7qZkhoitnVGEi95MYQJ0vyqcq1Z
-	 Yg07DhGDHSxXgwbNj5iNIPS6D7UXABg/wDj6Voo0yN8uI3CLICogUXMsYMllTRSUFc
-	 az0PnZQP/d7kxi/D9/9JeZxaXpnVXikoX9JQjSMOyH1+CrN3jyJhwGD7xPmsEGVcml
-	 FMOqh9jAsTDyRC5UDoYh/q8YcqkLCSfsCVazjLoKvI5E3d0R9x7azCZicg/o43a3gN
-	 0O6Xtx0jfFYR8AI+VvGzHISu3ZPuG9o+zQn05Rtx5OdK/ZEq4LmtOTxL/7o1lft1a5
-	 hyCpgvfwVHhRQ==
+	b=C8A60IBVjtz0St3OFU3Kwnywd+dblEwWz13TMw59IxCmkIUiB3AJDozsclJJzlHHX
+	 Jml9T1yRNK8eGuQ/pJk/pQJZOMZv2gDLTmWkaJe6mnDFioGoug3GXvk0YGajkv7q+g
+	 +A87vyYNAR+9WHsBpES0eFPUE9mwOtl0T+DiZ0gwB8v7EyTyKgQvdULY1Uwm22Ijdi
+	 fTxanEmMM5voTaIpmMx+gzqPGeMMt7/n9/eyemggLiYjxIG0mU2+uC1jBcTz2Q+uiz
+	 d8bMod9UT9uXibIlom6AICk8I6cOSszPjxz2yem1FRLRPBJbv23q0s/TKZxbnKlPnQ
+	 LO19XLnZnwmew==
 From: Will Deacon <will@kernel.org>
-To: linux-arm-kernel@lists.infradead.org,
-	Beata Michalska <beata.michalska@arm.com>
-Cc: catalin.marinas@arm.com,
-	mark.rutland@arm.com,
-	kernel-team@android.com,
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Ben Cressey <ben@cressey.dev>
+Cc: kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	Vladimir.Murzin@arm.com,
-	christian.loehle@arm.com,
-	suzuki.poulose@arm.com,
-	xuewen.yan94@gmail.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] arm64: errata: Update AMU workarounds
-Date: Mon, 14 Dec 2026 20:37:24 +0000
-Message-ID: <179727119956.4171064.2289305485240615024.b4-ty@kernel.org>
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	Kees Cook <kees@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	kexec@lists.infradead.org,
+	llvm@lists.linux.dev,
+	Nathan Chancellor <nathan@kernel.org>,
+	Zhaoyang Huang <zhaoyang.huang@unisoc.com>,
+	Jeson Gao <jeson.gao@unisoc.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] arm64: use typed entries into copied code for kCFI
+Date: Mon, 14 Dec 2026 20:37:25 +0000
+Message-ID: <179727125263.4171692.6889828823123459426.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261112191211.3336725-1-beata.michalska@arm.com>
-References: <20261112191211.3336725-1-beata.michalska@arm.com>
+In-Reply-To: <20261111-arm64-kexec-nocfi-v2-0-ddf0c4aa326f@cressey.dev>
+References: <20261111-arm64-kexec-nocfi-v2-0-ddf0c4aa326f@cressey.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,18 +78,21 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Thu, 12 Nov 2026 20:12:06 +0100, Beata Michalska wrote:
-> This short series updates errata for AMU core & const counters.
-> The last patch in the series tries to optimize a bit the paired
-> readings of both counters, so that the workaround checks do not
-> skew the results. It is also intentionally the last one, as it
-> will not apply on older stable kernels.
+On Wed, 11 Nov 2026 15:26:03 -0800, Ben Cressey wrote:
+> An arm64 kernel built with CONFIG_CFI=y oopses after "Bye!" on every
+> kexec that relocates the image. v1 [1] marked machine_kexec() __nocfi.
+> This version types the copied relocation code instead, as Kees Cook
+> suggested [2], and does the same for hibernate, as Mark Rutland asked
+> [3], so that swsusp_arch_resume() loses its __nocfi. Only kexec faults
+> today, and its fix does not depend on the hibernate patch. x86 follows
+> as a separate patch.
 > 
+> [...]
 
 Applied last patch to arm64 (for-next/stragglers), thanks!
 
-[3/3] arm64: topology: Reduce the skew for AMU feedback counter sampling
-      https://git.kernel.org/arm64/c/8fc24d32a371
+[2/2] arm64: hibernate: use a typed entry to drop __nocfi
+      https://git.kernel.org/arm64/c/4418fef96505
 
 Cheers,
 -- 
