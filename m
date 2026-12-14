@@ -1,97 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261290;
-	b=dRS2hSHxdlJGlPD/qbzc/n6CjuX9pjMqlpUQrbOrZNWBiZtJL8fTIuQOoPo+6GhegOFd
-	 Jf+N/mPdMD8Zu1N4a6I7CRxAIKUWkQLNnd8fru77ssgh+3remupzd6LZtLCoyMsPEUzHE
-	 8XJ/OPVKMqAJoXfAexMCCN+hGCUBz8vme7vLrKdL69zgHtJ8mGRq7WgkaHSq5twJdVSOm
-	 /L6DO3AfbOse2DN3hZKT0NyJY/nlC/0bxyi/6L3BWZjU5t2Pcavj8pkC6Ry25MMdmmXBl
-	 f4rNfMZ1cQKXLcrNKbmQ97kWy1l372ZfAQWK/oiV54IjAbCqmKdh8N3BvWzlKv6yoKg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261290;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=LVu0tAigNTB/fUCCtumjBwTs9jrXJeboGijXKHB4iSs=;
-	b=swRzmm5xp3kap5LWIMm7OpokCivEBtDCfYWvDgaix/ewYbl6El7C7cO2VJQWtrsaXwpZ
-	 Q9T9Og2yD0wOknV5xJT50MTCNeriNmb31EjCpzOdyR3zQ1vM73pDK4AxiNMSchoFxVlqv
-	 6W3eDybqFEpSEDgiGM1UDSJi5o05mlg/5gLxnUYUvp5shYuoZ0mJgZlwbDt/avj/YXc/w
-	 ITgnEBVin/PYwBlsWFLBC615YOxbaGjno1xvMa6Z7RWsaYCgmgBzr39cxDLMHNO68b5C9
-	 broS3FWQSViHDQJW5+MMOWpSjO4ZeR5kJ9zGM8h//flYF3lR4kYLSiJdk27Kbn6Rk/A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=teNXeGFm;
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797261307;
+	b=leXgXh9Dixs1JqMYdaPzwxpMoKU4H7tKVxx7Cnw/cshMoSVgRWFSeWUVUWKJyv2RyYH5
+	 HkR+bbu9t6tVIoGSgc1xCTT7z2l0h80fQlSZ4cCedOR8hHBw7MK3Yc1Z6tMvc8iQUO+6A
+	 i1lPwFeGz7vfzmTjTEESSVtdd4YRA7yIMckZa29lpAvmraTlmHRwl3sqUmKean3bzxr3m
+	 +9Elt+LRzuZmLvz2L9HDHubTF8wy5H/1PFrw4Ss+eiIdDS5PTYQMm+Fohcr+EF03Ib5zU
+	 rtmRjhgNukCA5e1wvTDWFscIGDY9GR9QXQ3+XBkXcIoYXcgvOPD5rsx69fKfwp5UDyQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261307;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=h8E8cIN0gpCE8CcxPIdNvuE1+bC4Zxah5yrBKTYWoY0=;
+	b=2wybn2loanQ4jwom9GvqCDqESFw0U0j733al2tVP8AkK3hcoFw/ezfEoIN0O52i7d8Sb
+	 EyH7hWBpnztvRe6sd674gdBAFmKgK/bWEwUwfLmbooS7A8VeQ6XbisEleMp6POZCwRHs3
+	 jRH7ZPnLkAN8LkrNC9rlSqdJwPRLdaJekXGaBdu25FfPgyk6eGcetARDp/CSGzD/oyjOY
+	 jy1cDNqp8sd0o12XiMOGxi33Ww/JU8RDbnZfrQbwxe3cH1tFbaQ0nON8N/szC5BJQj7Z2
+	 TvpUo92BOvjLKhgq3iQQ6Qm+wHoO0SEgiWuDr8f1WwN08HMbsAWj5TeWiR6SKKu6fvQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VSg6rQ1o;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Agakd7LE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 640C8606A688
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:14:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 640C8606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3147606A32E
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:15:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3147606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=teNXeGFm
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c55abbe80d3so613806866b.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:14:49 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VSg6rQ1o;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Agakd7LE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797261304;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=h8E8cIN0gpCE8CcxPIdNvuE1+bC4Zxah5yrBKTYWoY0=;
+	b=VSg6rQ1oPfy41j59pYsOAL0NDgOXo+yJRmIJC0jvck4Vk6jsai2UxLmrkRiCipPoCbbT32
+	4Bvf/DNhi+oiqkFrjB/GITDR6BDTIOoqIngjEVSn5zefmKNXg6oqlUchdXrq48UkjDX55u
+	8nYzHCNMs/fzyUh1MHmZzUDlN2kOoT4=
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com
+ [74.125.82.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-515-tHYiDMbSMray7wtYO5Iikg-1; Mon, 14 Dec 2026 15:15:03 +0000
+X-MC-Unique: tHYiDMbSMray7wtYO5Iikg-1
+X-Mimecast-MFC-AGG-ID: tHYiDMbSMray7wtYO5Iikg_1797261302
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5d5f27b91so4050742c88.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:15:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797261302; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TvC8abOgYr2vLTZBkopDh4vWVFOOdpxLCyL0V0qoNoPxrvDwmoRvlNfxIdUuVSQU4D
+         XagggiiN/arKc+VsaXfeoQskAst2qAOzq7GPDnniqY17hi/ZuRGygvCGThpW8oWYGdC8
+         UKEMCl0x6XJF+SO6lB6+rIsRJDeecwndSZzOUAYSFz3/2GaSsJ0v5EUUL/iQkJMseaGf
+         3n3WiuQ/4NLTLi9UZcEo7Kk3O8xRWRadIBYNZavTT+OdsyHQ3207YKCiHRiiQJ5xRguI
+         U3KjXBZ5KN8N0QZVie2fST+fDR9qzB1fW6z15zPBpgJEeM+mq5wU8y9VIc7b4bMO5tPn
+         KLuQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=h8E8cIN0gpCE8CcxPIdNvuE1+bC4Zxah5yrBKTYWoY0=;
+        fh=XqFZ+b+M+7r8dtyrLBm5jT8oM/lOWlX0W+kuBLXsri8=;
+        b=c1Y/5hzZyAIAOEc8eSo6noZvR4M4dkg0AnIv67YlLiFTMvgSxzyMpG83g+EmCAeB1c
+         L928V7PfBiZhSnnDW4w243tcPVuIBxeb9URAQmdjJOCHVfmhjp8k9m6PiCbC9lsc7aXZ
+         OsXJ+cQM2IrjlvnowV2xgy5cR7qt7aqVwS2Ggx1j2/bE+5GZjS5mWhVX6n8NKjqX7XIu
+         RKfR2eGpBiNwDQpDQdeeY1i+azfFs0rO5IxaCl13Hnq+DcKyDh4aI/BubK+LMP5SZawW
+         RcAhv7Z5M/yfLgU9/o4znrdQaEJfsQdRt0PxBA3qO2hKuF9FvuLAMxP1dDfvb0pgf+gW
+         Dqng==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797261288; x=1797866088; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LVu0tAigNTB/fUCCtumjBwTs9jrXJeboGijXKHB4iSs=;
-        b=teNXeGFmhMUBIgzcg5Klp+8uXRGoxeQ7oVcrBhdTfIVO0L9XOHNh1KtWaQhhaIBW0w
-         uAxxTuIMYp2sRJ0feGFMH2oBfJIHcvIQR/n435fQUK4DCH1MEgPW2f+Pl33Dbss6BUpx
-         Q68/WopG1xPspqJjV5PRwNg8FzUAUk023peepn8VSeuI3kGUUSFSktcI6i1cYoSuDjic
-         pufyktaW9BZ+tO/v2aBHAgwQbG2wjkgDgEWh75tUHx7PVwY3HCUzNbAd6XDKMJRNaaQx
-         dHxvRFy9VWhOTje592bgC2UBBkQoSJ4lupjjrojhpCKU6EkrmtAWu0S5dzD0FC+T2cK7
-         P/2A==
+        d=redhat.com; s=google; t=1797261302; x=1797866102; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=h8E8cIN0gpCE8CcxPIdNvuE1+bC4Zxah5yrBKTYWoY0=;
+        b=Agakd7LEk1XZpwwS1W2XGY5g0lVzZUXKihxbYQggegCKNgkA3MULGoKHdul92xScFq
+         iNVzmoNRkrR6YXXVuxdh1lOib58+qdviV0VvcFWdHxCzGWZv434xmeZUXZY1zYA/7UzF
+         v4GMSCaHwxh4ww6hpEoql0utkNqL1pmrK53ug15FxY064UxEoV8hr7Q8fZYszWhx0GPu
+         Rr1ES3zxI55LUJozQy42a16daD1y3L7rn89dAOUetU20d1KLwlfymadP2hJrxYTWyWqI
+         yrqtirtjJmGPE06MF6Hha0oZ3LviL6ypIpXXPnF4Zmb1Yi1RgXdg1Zrk1y2cACDZZ2wf
+         heeA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797261288; x=1797866088;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LVu0tAigNTB/fUCCtumjBwTs9jrXJeboGijXKHB4iSs=;
-        b=Tx5HF2x56TpxeD9ztPpoDXoVlnUScfo5a929p+T51fzaiC7gYHzmTkHvC8GekuL3tO
-         +G4cO1ElSZ3yversE8Jxv3n0Upy2FfRaSIh3qRkyd2VpF83MLzdpPpifycbVo3FXLYHl
-         jjBhMYlC0IOmVDvlGwwKST85VHW1adknW9y5SH/VdiVz592JfkNfU8ollgZrDD85Er0s
-         K7kM64sFAalg9nq5PqERHtkaExMZ+fHpQSwjVsgE6vQZckgjQK5Qq2+T6/JbAeQHkppK
-         9SwD4lWUnoY5cvzutvuRd5vi0Vwho1iNRdQ+jGyRx2JpMJYpVDkLXCWPlDPHGntDvj9S
-         Nyvg==
-X-Forwarded-Encrypted: i=1; AL+hErGfRnJD2M/bjSrw1DGA+s6grEkqzg0QjWSbJI0nYXAL96OssRa5Vn2nPxoFnItnCBMlQkOqrqDEog4+Big=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9lKTQt9txX+4XHn6CzYGUB3+OnXOv1HohGFDI0QHhty2mqxPsS
-	dFj/TsV9ZzhgWaxmwBAq/pA1fkb3VxPL4JYX7oTax3gnzEv3JmcKF5iy
-X-Gm-Gg: AZFdTZcZnWGOVCe1FclBKzr8ZNcwhh/DLzgoqqGXgAGpEp1HK1RVE4PqLawdWeZ4zIY
-	3TzFbWNxCv2vWinNmcneL+YPnxE8yUhrmL2M8Dv0Gul6qYRQ0BJVKudGrG+UtyaGgtRcwYN/JML
-	k3jioYsBGjjclDcb0SdjJwGgSIonStCevmMTGD6dmsU/Rv6bt6AjSZiu6DBLlmECcLfCzQNo74L
-	8R2ZJzOjyhqVudI3ls9OGFoLgRJjdgt2+xvhgIlTvW6/lzosSy0rRyPgyZwC6SAwaElR2EZJhfL
-	rm2ytDUpS/wKI+/tlzoyuTf3FYyUw96+C9OF3oRa0UZ4E15Jdc9m1K55mTP+QuSjCBrs6dmRM60
-	P20a+Y5xD3AHCpzIviYqQljasNnRabfCcrOK4/WzAC3A8ZmskyqR8tvBLEjqAuHJAPbLTFIrZzn
-	Bi9NhZNtMPglREvrzSii8n2icoPQ08jdr2Ksy8J+uRdzaPp8mIlemXoDQX5toLuRpWbbywESNG/
-	EtbSYUo2R0WHuA4NpCOD2NdN7nbtOKPAplKolmqsPRYO5PYThv1mtQkK/zzJzS8vQqrIwvO1ua3
-	H74Ai7VHscXaDwKF9iBdcSunMdDlgNLmNAse0aRmwoPzRKaF5xG0aWdn2tRiE22qcSUX7OcCV6j
-	NsxOam+cpiw==
-X-Received: by 2002:a17:906:c14a:b0:c55:8953:a755 with SMTP id a640c23a62f3a-c55ede083c7mr460162266b.44.1797261287388;
-        Mon, 14 Dec 2026 07:14:47 -0800 (PST)
-Received: from xeon ([188.163.112.69])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017b7413sm192069766b.59.2026.12.14.07.14.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:14:46 -0800 (PST)
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-To: Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Svyatoslav Ryhel <clamor95@gmail.com>
-Cc: linux-leds@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 2/2] leds: lm3533: Support getting LED sources from DT
-Date: Mon, 14 Dec 2026 17:14:32 +0200
-Message-ID: <20261214151432.57753-3-clamor95@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261214151432.57753-1-clamor95@gmail.com>
-References: <20261214151432.57753-1-clamor95@gmail.com>
+        d=1e100.net; s=20260707; t=1797261302; x=1797866102;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=h8E8cIN0gpCE8CcxPIdNvuE1+bC4Zxah5yrBKTYWoY0=;
+        b=KaxcahZH1oWKA5z7wygTNDMY8XuXGgIovAfrDPkOU5NpZTOq7Q/LSxq8qJyY/dYfVa
+         TT6drgFryY+ms8M7bCaRLHWMlJBN6T5vWJNIadDxmyzvSY7DLEh27C+Nke5d6JZaUft4
+         TAMKED/FW16p6o7jzg/cNITwsmrfNBLp3MHzM3SqB2sURt/e8D5DOKotpT73biQFra9F
+         5Bv9Dh5UIybpeSqVCNYEhH6ALHSCsKyNVDkyHHK3OsZeSp1c/1yLMQMdr9rDpVXtdyYH
+         utaAQjCEc0R1WGfjoca8k17KqtAlcUMdumuX3Ns58UHGErSMGS9A1rqREcpcvioAWMdk
+         PeLA==
+X-Forwarded-Encrypted: i=1; AL+hErH8mXOzafX+TqZ3KfSkZtIK1uPXkETffqH7B/yozYg+DGYumVkNHer6l4E3YNAjaYTttmea7xA5bTdo+YE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFrgiiQO98yw1zM49semRHgYrvssjcOgUnEEx32S1/HOYRGXQqV
+	PKT2Cg7XRmZcjkhxTG1Pfpaz2DKWUBc+MCd3JjwiW2D+g/JdlWIlqB91EuFaspaJ8JgeXY2666E
+	NypCHYWFvrXYKIX7aM/naVOzh8g43CpBp08/1e10eOqPMgmmyF0vUlG/vlM7jeMXXQNWV19WeMt
+	W2JTv5gS3AMssG3Na6eiY+6PNZojLQ5l98Gm3IbGVN
+X-Gm-Gg: AZFdTZcEgBWxt039IWDnm2hPowC8l3FyYuo+BivG6d/LLCWtu/SkKhWsOmOx4z9QqqD
+	7faecZ8zJnYKjoRK4ygHDvBmdA3WkKCCro8x6EV2p+oUgiWL7psz4JqR0vq4upHfsbezhw/n+iI
+	I8mPbF50JCmSQnlTV+dkHylz1xkFUjp2GJPpAHKJohU6lXFkJ9/l82myeQ2+jweLgTy40=
+X-Received: by 2002:a05:7301:1f01:b0:389:ab49:60cf with SMTP id 5a478bee46e88-389fc98a332mr7166526eec.30.1797261301533;
+        Mon, 14 Dec 2026 07:15:01 -0800 (PST)
+X-Received: by 2002:a05:7301:1f01:b0:389:ab49:60cf with SMTP id
+ 5a478bee46e88-389fc98a332mr7166503eec.30.1797261300839; Mon, 14 Dec 2026
+ 07:15:00 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,114 +124,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <CAL2CeByu46f48j8O9=237fvhpPUCsKjOZkFuuHU3xrr3wVF5Eg@mail.gmail.com>
+ <20261126161526.1745191-1-jhladky@redhat.com> <179717324358.1220243.9439684244441016182.b4-ty@kernel.org>
+In-Reply-To: <179717324358.1220243.9439684244441016182.b4-ty@kernel.org>
+From: Jirka Hladky <jhladky@redhat.com>
+Date: Mon, 14 Dec 2026 16:14:47 +0100
+X-Gm-Features: Aa3M54riM25WzMuux-k3CjEZccVusbkHAezp6Zm0D-4S3bUtyPc8zGDy-RLaKiA
+Message-ID: <CAE4VaGDYcAWRrBbmdTJU=hduJ0XNgY0y1aqp6aMR=XwY59Tbgw@mail.gmail.com>
+Subject: Re: [PATCH v4] arm64: clear_user: keep alignment padding out of the
+ zeroing loop
+To: Will Deacon <will@kernel.org>
+Cc: catalin.marinas@arm.com, mark.rutland@arm.com, kernel-team@android.com, 
+	kristina.martsenko@arm.com, luyang@redhat.com, dockseed@proton.me, 
+	jmario@redhat.com, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Add support for the standard `led-sources` device tree property to
-configure the mapping between control banks and physical low-voltage LED
-(LVLED) outputs.
-
-Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
----
- drivers/leds/leds-lm3533.c | 65 ++++++++++++++++++++++++++++++++++++--
- 1 file changed, 63 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/leds/leds-lm3533.c b/drivers/leds/leds-lm3533.c
-index bafa2e6115bbb..4dc4af1f756f5 100644
---- a/drivers/leds/leds-lm3533.c
-+++ b/drivers/leds/leds-lm3533.c
-@@ -22,10 +22,20 @@
- #define LM3533_LVCTRLBANK_MIN		2
- #define LM3533_LVCTRLBANK_MAX		5
- #define LM3533_LVCTRLBANK_COUNT		4
-+#define LM3533_LVLED_COUNT		5
-+#define LM3533_LVLED_INDEX_MAX		4
- #define LM3533_RISEFALLTIME_MAX		7
- #define LM3533_ALS_CHANNEL_LV_MIN	1
- #define LM3533_ALS_CHANNEL_LV_MAX	2
- 
-+#define LM3533_REG_OUTPUT_CONF1			0x10
-+#define   OUTPUT_CONF1_SHIFT			2
-+#define   OUTPUT_LVLED_MASK			0x3
-+#define   OUTPUT_CONF1_PREP(x)			(((x) << OUTPUT_CONF1_SHIFT) & 0xff)
-+#define LM3533_REG_OUTPUT_CONF2			0x11
-+#define   OUTPUT_CONF2_SHIFT			6
-+#define   OUTPUT_CONF2_PREP(x)			(((x) >> OUTPUT_CONF2_SHIFT) & 0xff)
-+
- #define LM3533_REG_CTRLBANK_BCONF_BASE		0x1b
- #define LM3533_REG_PATTERN_ENABLE		0x28
- #define LM3533_REG_PATTERN_LOW_TIME_BASE	0x71
-@@ -620,10 +630,61 @@ static const struct attribute_group *lm3533_led_attribute_groups[] = {
- 	NULL
- };
- 
--static int lm3533_led_setup(struct lm3533_led *led)
-+static int lm3533_led_setup(struct device *dev, struct lm3533_led *led)
- {
-+	u32 leds[LM3533_LVLED_COUNT] = { };
-+	u32 output_cfg_shift = 0;
-+	u32 output_cfg_val = 0;
-+	u32 output_cfg_mask = 0;
-+	int num_leds;
- 	int ret;
- 
-+	/*
-+	 * If led-sources property is not set then either this Control Bank uses
-+	 * its default LVLED or is not linked to any LVLED at all.
-+	 */
-+	num_leds = device_property_count_u32(dev, "led-sources");
-+	if (num_leds > LM3533_LVLED_COUNT)
-+		return dev_err_probe(dev, -EINVAL,
-+				     "Number of LED sources exceeds maximum %d: %d\n",
-+				     LM3533_LVLED_COUNT, num_leds);
-+
-+	if (num_leds < 0)
-+		num_leds = 0;
-+
-+	if (num_leds > 0) {
-+		ret = device_property_read_u32_array(dev, "led-sources", leds, num_leds);
-+		if (ret)
-+			return dev_err_probe(dev, ret, "Failed to get led-sources\n");
-+	}
-+
-+	for (int i = 0; i < num_leds; i++) {
-+		if (leds[i] > LM3533_LVLED_INDEX_MAX)
-+			return dev_err_probe(dev, -EINVAL,
-+					     "LVLED index exceeds maximum %d: %u\n",
-+					     LM3533_LVLED_INDEX_MAX, leds[i]);
-+
-+		output_cfg_shift = leds[i] * 2;
-+		output_cfg_val |= led->id << output_cfg_shift;
-+		output_cfg_mask |= OUTPUT_LVLED_MASK << output_cfg_shift;
-+	}
-+
-+	if (num_leds) {
-+		/* LVLED1, LVLED2 and LVLED3 */
-+		ret = regmap_update_bits(led->regmap, LM3533_REG_OUTPUT_CONF1,
-+					 OUTPUT_CONF1_PREP(output_cfg_mask),
-+					 OUTPUT_CONF1_PREP(output_cfg_val));
-+		if (ret)
-+			return ret;
-+
-+		/* LVLED4 and LVLED5 */
-+		ret = regmap_update_bits(led->regmap, LM3533_REG_OUTPUT_CONF2,
-+					 OUTPUT_CONF2_PREP(output_cfg_mask),
-+					 OUTPUT_CONF2_PREP(output_cfg_val));
-+		if (ret)
-+			return ret;
-+	}
-+
- 	ret = lm3533_ctrlbank_set_max_current(&led->cb, led->max_current);
- 	if (ret)
- 		return ret;
-@@ -689,7 +750,7 @@ static int lm3533_led_probe(struct platform_device *pdev)
- 
- 	device_property_read_u32(dev, "ti,pwm-config-mask", &led->pwm);
- 
--	ret = lm3533_led_setup(led);
-+	ret = lm3533_led_setup(dev, led);
- 	if (ret)
- 		return ret;
- 
--- 
-2.53.0
-
+On Sun, Dec 13, 2026 at 9:16=E2=80=AFPM Will Deacon <will@kernel.org> wrote=
+:
+>
+> On Thu, 26 Nov 2026 17:15:26 +0100, Jirka Hladky wrote:
+> > Commit fe59e0358d9b ("arm64: lib: Use MOPS for usercopy routines")
+> > restructured __arch_clear_user() and moved the loop alignment inside
+> > the function. In doing so, the loop label ended up in front of its
+> > own alignment directive:
+> >
+> >       1:      .p2align 4
+> >       USER(9f, sttr   xzr, [x0])
+> >       add     x0, x0, #8
+> >       subs    x1, x1, #8
+> >       b.hi    1b
+> >
+> > [...]
+>
+> Applied to arm64 (for-next/misc), thanks!
+>
+Thanks, Will! Glad to see it picked up, looking forward to the stable backp=
+orts.
