@@ -1,74 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797221220;
-	b=JyznFgxZSZ6VNHtsqZvz4fto2d5/OPdU6HZdhUm05maG3YinY7e+pnXf7103yTehvbgN
-	 FJkUXMarcI7qUe+8emNAsa0+KfbSOOT0XoBF5YHzlQjFbqFx1Zfk7YNz48Vyoxokt5lIi
-	 6a/uHR7gG50/vd2G32JGWSqFYgc8HUzIKRZa5tilfsw1/wJ2eeurxabZtmXcJr/30RwEu
-	 qFkS22GdPAIHeeGZLsVdmf87YQNrZtaPyysFg3A8cgRQs1etcfkkHe/Ru/HWi8TqQU3cM
-	 izekTzr1LzTPraa2m8egux6BcMb3qQ+tSfU/y61DdPvUUdHAbJypkEVMu61wiP4tjGg==
+	t=1797221372;
+	b=wiFbD3KYAJ/LQI/rnthN22v3R8JHwhiNFv/KEN2lljrGJjxUtMR0mcRo9iZm2TqZ6qQg
+	 fHFB4TygWyu5H+DC40FXl0Ue2UDIe0yuglmloam/8yxNIYWdPoGBoTxMitHn7Zie7pVHy
+	 mGL5ijoyJin8aSzja54H7RniuN4W+ta5lTS+geO7JBZ+5fDJzdjnYhKU1bwd2yuWl9wP/
+	 OlzIZZQPWHnyhSjEWTPW7/fq5Gl3P7/lGWYN20tHba6yDm4OcIabasROLbntfOaCOgHWV
+	 h+8qHKKoCk7ozULavAYF/VRh/mn7JbdsF7931CCLSjew0fiT8htKDYke0pZtOVrMzzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797221220;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=388HhDWM0w0sPsuNIDZrE8YsyWqcbMGAX7mpe+KGlUg=;
-	b=PATnSAyZFA2lay0tHMvwkZq3Hy7LGpTX3BJr9uenOF4juMD5SPsxq8zR3uAOEkmOq805
-	 /jIdQuE6OcAsMZOMbvYgW3lqvwRRXVBAeuDgX+rp/odJg2cdLGQKiCC9OM3vM7Q52+u9O
-	 2ftX/bI9qlmil6lA49HS2joDmOW7MkQsIasewpchbyl5CLCCos66AxbBXV4DjtOGO3zf4
-	 r+h2IgDpiin+TP3eiNGAeKnG25iU4A2kTYiYHNxVk3L0/7sr4jI4yAFdBKktIcavB641B
-	 bO4mkF3mVUHjT+WbG54GPD+g8Y4K/kEWKXY/NVxUJVFHHFoTSw+Yrn0MUUgYDbDtBfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797221372;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=7PIykMAZanAwklSmp2owx4CwFFhOiP8KAOKLBJk/gM4=;
+	b=mG8G445112GrduyY1LhurqyPJP4pM+hA5uaYdzjlk2rIT0a3v2GD+Z8cOGXpzhDLREBc
+	 JVNs73M4tH5ev+TYvZUW2Gp04Wj9Bo2Qs5WqInhFS0Cl7XTGi8WD5cuZsfqmw2bkE/sWx
+	 Z3UmyGTXg83azYknwINc/3KLRx8NHoRjOhWjH+9NnleUz88VtKIMVvuvZtK1k71+AMTZA
+	 eqPAVPbaJ0eK8XFBUJqZL+wpHIZG+b23VutbskHwsoN7qZ2o7tWVihGrcXqkl3HU9XPEh
+	 jV/Bfpm5pLVgScHsNPFS5inRuvl4H+3mnL5mu+NSZbAVmm1ln7FSwIPuQ3kMUUkc0Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fwN4C+Nd;
-	arc=none smtp.remote-ip=209.85.214.200
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o2DN2O2C;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E9F9606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 04:07:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E9F9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B771606A31D;
+	Mon, 14 Dec 2026 04:09:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fwN4C+Nd
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f074b87307so21524215ad.2
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 20:07:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797221220; x=1797826020; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=388HhDWM0w0sPsuNIDZrE8YsyWqcbMGAX7mpe+KGlUg=;
-        b=fwN4C+Nd4Fl4VqL7ZpLjluD2jUmjggA5asQxELIL1kz61TfyMBdnca2boIqLDBhlM3
-         PhbP1e5n6WRmjFALjWLRHc2dJTsUbR1pAliGKbkeFFjA9jHolBK60No8YzA2A/eg1koP
-         KPp+FOgNmC6UqLMt/VWgaf1mD/ukSE29k69+1EYaFdchN8Dl02f8VVDJuhsJUlosbW8b
-         P7U8UhFNN1y7s4Lq8uvZuKa6413cgo8avzEO0TREqtX+PCS9iNEzPrx6yEGmApG+USiA
-         odVRSJq/DxpB+7bgoDzRZKQuRhZs4paHhfVLyrbMgj+n8xM6s+2BqfOPyRSSBLZHP5rS
-         8Ldg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797221220; x=1797826020;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=388HhDWM0w0sPsuNIDZrE8YsyWqcbMGAX7mpe+KGlUg=;
-        b=kJXkMeSa0yIWQWkCBt08Jx0bw0yTQMaOTiVjK+L4/X0e50EbXEoQ3FKaqxp3HJo404
-         y7MQ7bNfAP7jPNXjWRtaJZqwtIFyMSU5IAcfuyFkIgudIjdEh77EEpIXT1A7VUxW2atx
-         vzKO9Cde2dmdVd22dAHzPEZThTMQNW0+tw/+LDOgAhHT4yHJL12k6U94mZgFBf9bWALh
-         aiXt8u4dK8W0dbleUEcKxzGfisGwX4L3d9B7mKmIQ3GVPzKSEvNZYIwpwdARYL6siaXD
-         UQmx6mdeayDrKCgR3aQCnDd8Jc3w2OuuPFAOGmar1FMyxK7Sxze/nigPJYKGQUTIMq5K
-         O3ww==
-X-Forwarded-Encrypted: i=1; AL+hErFUcijg+TkFoZySnZOJrmcSGYEAWqNI+EEt0U0Nr4u9qUXRKCi/kMdSnSBuvXyD6BpYDKydL49sp6LjpaE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFMilBMIXF0ndouID5yRcu3cAAqTLx6hliqJC4tcFn8xMaEWNXu
-	FYE1IUdF8hyyNIRbosSr+ZTPwVkXOqHh+elfNkYf9xv2GTQ5ues5tZo4mhlF10kUXSHPCh8/IEa
-	tAvhbqA==
-X-Received: from plcr2.prod.google.com ([2002:a17:903:142:b0:2f3:d229:226b])
- (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:2f83:b0:2ed:fdb:b37a
- with SMTP id d9443c01a7336-2f4a91f14f9mr39395225ad.4.1797221219542; Sun, 13
- Dec 2026 20:06:59 -0800 (PST)
-Date: Mon, 14 Dec 2026 13:06:58 +0900
-In-Reply-To: <20260108115143.GK272712@noisy.programming.kicks-ass.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o2DN2O2C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69BDF1F00936;
+	Mon, 14 Dec 2026 04:09:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797221371;
+	bh=7PIykMAZanAwklSmp2owx4CwFFhOiP8KAOKLBJk/gM4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=o2DN2O2C6hylt07uHwyvphNPtX0BXGQPcumw60dh5zBwcDWjJL2eJeeuQPjk7Ez3a
+	 M1HyVS3G7XCSrFbIknf8e/4csqsaze7rUnvgv4DV6o/C521u/tzLQdaRtbhQ3Ld5Qy
+	 AmFyHFhYvNtzfjY1v1FsrbSkOkMg5NEgSlavoYD0kl8R9woNDLdYjz1LCvRS9SdtX9
+	 Syua1tFJAUbzXqWryYAupVFkbg2RhhtpLooFThkshbCSz8WYUZvIKJ3bxMHzf3uCk9
+	 3yKx5aRyj71uBgY2eEGzgcLszgUF08kDJ0clIMRVxuLCrJ/U4ykBEL7h0e6WX0vCEr
+	 K8/1pDXMeuR9Q==
+Date: Mon, 14 Dec 2026 04:09:25 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Rodrigo Alencar via B4 Relay
+ <devnull+rodrigo.alencar.analog.com@kernel.org>
+Cc: rodrigo.alencar@analog.com, George Mois <george.mois@analog.com>,
+ linux-iio@vger.kernel.org, linux@analog.com, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Michael Hennerich
+ <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
+ Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: [PATCH 01/11] dt-bindings: iio: frequency: add adi,admv1355
+Message-ID: <20261214040925.76a2ee13@jic23-hlaptop>
+In-Reply-To: <20261207-admv1355-driver-v1-1-4d025b50725c@analog.com>
+References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+	<20261207-admv1355-driver-v1-1-4d025b50725c@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,47 +67,35 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20251222201406.3725665-1-edumazet@google.com> <20260108115143.GK272712@noisy.programming.kicks-ass.net>
-Message-ID: <ax9qwy0jONjuQW8z@google.com>
-Subject: Re: [PATCH 0/3] x86: Use static_call for three smp_ops methods
-From: Kuniyuki Iwashima <kuniyu@google.com>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Eric Dumazet <edumazet@google.com>, Thomas Gleixner <tglx@linutronix.de>, 
-	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	"H . Peter Anvin" <hpa@zytor.com>, linux-kernel <linux-kernel@vger.kernel.org>, 
-	Eric Dumazet <eric.dumazet@gmail.com>
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Peter,
 
-On Thu, 08 Jan 2026 12:51:43 +0100, Peter Zijlstra wrote:
-> On Mon, Dec 22, 2025 at 08:14:03PM +0000, Eric Dumazet wrote:
-> > Busy hosts with RFS enabled can send more than 6,000,000 IPI
-> > per second. arch_send_call_function_single_ipi() is currently
-> > using an indirect call (because Xen can override the target).
-> > 
-> > Indirect calls are expensive on some platforms with retpoline.
-> > 
-> > This series converts three smp_ops methods to static_call
-> > infrastructure to remove common indirect calls.
-> > 
-> > Eric Dumazet (3):
-> >   x86/smp: Use static_call for arch_send_call_function_single_ipi()
-> >   x86/smp: Use static_call for arch_smp_send_reschedule()
-> >   x86/smp: Use static_call for arch_send_call_function_ipi()
-> > 
-> >  arch/x86/include/asm/smp.h | 23 +++++++++++++++++------
-> >  arch/x86/kernel/smp.c      | 19 +++++++++++++++++++
-> >  arch/x86/xen/smp_hvm.c     |  1 +
-> >  arch/x86/xen/smp_pv.c      |  1 +
-> >  4 files changed, 38 insertions(+), 6 deletions(-)
+
+
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index d748974b429f..f3b41fd3ec0b 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -1926,6 +1926,13 @@ W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/frequency/adi,admv1014.yaml
+>  F:	drivers/iio/frequency/admv1014.c
+>  
+> +ANALOG DEVICES INC ADMV1355 DRIVER
+> +M:	Rodrigo Alencar <rodrigo.alencar@analog.com>
+> +L:	linux-iio@vger.kernel.org
+
+Drop the list.  These are going away in individual entrees just
+as soon as I pick up the patch from the list.  Let us not introduce more
+to clean up.
+
+> +S:	Supported
+> +W:	https://ez.analog.com/linux-software-drivers
+> +F:	Documentation/devicetree/bindings/iio/frequency/adi,admv1355.yaml
+> +
+>  ANALOG DEVICES INC ADMV8818 DRIVER
+>  M:	Antoniu Miclaus <antoniu.miclaus@analog.com>
+>  L:	linux-iio@vger.kernel.org
 > 
-> Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 
-I noticed this series didn't land Linus' tree.
-
-Is there any chance that this can be merged if respun ?
-
-Thank you !
