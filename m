@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797273223;
-	b=bmKYHE0hMme2Ti8/imBVKe5OPVW87EAQjil6BkHACgxpMR7KfmmYVGUkOFNhQYgmHSFm
-	 yhDziTGR5RvnBmg88A2ddseOsOOPnD3gaIE9VLNJQlNUU0U01Qpvl/RPPUKMUNTH4FlUc
-	 uLdGSo3PzGhqL8ZmOTO7tPpdWH5ttVnqNxj+oNhGHdc/KzRLUB+Wyl7XJgKliS8REPASG
-	 9EMmIhNZREC5S08J7snNJ2UkoLgcuGQAxGGa8EyJg/LQb7DnClFDcRrRGuQAjuUWeFoV0
-	 aX7P9zDkXoNm+gI9Pn5iUNKS0SVlax2x7Y/AKCCBRMwyf2SD+sc8EyaNVS1Gxpq5t/Q==
+	t=1797273225;
+	b=rCYRF7AvQpRjU3Dp1dC7cTO3YtWrDmw0BOccQM/M+sDhPxkyJ2oX6CGqToALGOeJI50r
+	 JnuSZkKpMwlS8I9PrMJAOAXVCreIybVrMVGmqBid+nBIdBrFrMOc0GSSYuYEDy6+MjcbV
+	 OvMnVo+RnW18JYqHjCV/hO1wy6W++6R5+t3/oN578w6Q/ifTUibYDef/qXtEIID39WCGo
+	 ff2teFTN21WxikG9WL7YvynUIa17WSMj2nr/3wDEXxwPqFv6VsB+6ZyvWrYJWzn8Q17ih
+	 fZvM8QrPKjprzfZkbEstUBWnpO0lRC7Dzv7Kiin8PdE9ZQX1JId2+U7gEcwLkREuD4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797273223;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273225;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=y+/X0Nz7Rn59eWYcsJOT8KJ+v0ft3K3iSJ8vfrg7QBY=;
-	b=TQtnqDGJuJylnpvTDCR28U9u2pBAgpRrtCxZr0zwtLYkuOn8lI8aqdIzby7y9VsX9aBq
-	 xVzBTXA4jqzIIKSt8CptzEkqyd73zUg9JN55VkZCuhSZ8JOGBmpKZUTtXheIgZNuHQuO/
-	 7pLQyHCruMcjOXZwrof8BBfrEwsn83fI99X3wU0ADHMDLA92DfiV94aUUO6UY6lOOsaGb
-	 0gW0Ekl4otwSqUWGGMm+XDH0tPZsZis7hfuwRkRvey1XqzadpKADa9k8TXZagPRIV5mfQ
-	 xrHi53F44LGoGFEs5xhilsZU0MfpEfGZfAZEpcraikSw1awT+cLy25AMvnoY+u8RQMA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=0ThsxZr23gLNz9EAZVzlTIizgKAIC5hyeLnMuChWqS4=;
+	b=Ahp4e4W15QoJb4cHHITA7osR6UqAcwsMLRb4ELgA8JNaeM9fdNPWL4USBNFdtaS2c8dW
+	 cBHtu0F/eI7Qjoa1CvdumgO8V7ohsq2ke4THrPrp5XrIihfkhloyCGVBmqvvsrcwzkzOa
+	 krShMYiY0Aq+m+hqIE5dXySeJzhQGrtYIRYBO4fe9P/i6heER1HBQEAg7CuXUepwCTt1y
+	 7fv/hhbKYk7PNTYo9CXvbV3yREbNCr+XxHj2/bvf+VgJCBfTojdEHJEhcdcDojxtuCBuq
+	 VAIJwsan6UFFH8jwvfFONM+jJ4Rp7/8KDvNaZmiF9soA8o7+25dhmrlsa+1OFFk5+/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XpG8GCxF;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cY6ZWRGx;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA091606A322
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:33:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA091606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A78606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:33:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56A78606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XpG8GCxF
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc2f602ac1so24226155e9.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:33:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cY6ZWRGx
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd84544573so10323205e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:33:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797273221; x=1797878021; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=y+/X0Nz7Rn59eWYcsJOT8KJ+v0ft3K3iSJ8vfrg7QBY=;
-        b=XpG8GCxFSlePXLgaG/luLvaiqrpvdN92hZKodKmg+ZmtrL+BURnKd3N6ZGSqkZgrzq
-         b6ENVK3ArmzSSPk9LavxwHPzFR9jb5by+XRp6Q0oUX5/iMsBU+IBZVuF7D35qpzaVMhB
-         WHwZz9jMi2EGAqbIsjbUr/T1a40hG4DRAJThdGpEZX1wlc6TwymabubvibZXiD66wKqc
-         FEgEZb5w0jxtb+A6ZfI+xoEoqnKuv4PB+eLm5nYTui6NUsvaUtAYj82HtCotJoB6ch5l
-         5Ihs1MQ+CBOephbqBtYxe1bl4tP3gxIiw7ihYHp6Dzhwu15Kp492VPIAfkCBnKDWJwXl
-         yBNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797273221; x=1797878021;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797273224; x=1797878024; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=y+/X0Nz7Rn59eWYcsJOT8KJ+v0ft3K3iSJ8vfrg7QBY=;
-        b=aOAs0qeKfyCHAWuTQxn5wwMG6fnQWN6ZIRf3HpbU+3V1ZKppipxmo70u23iO2Ggk8M
-         A99mucsSaHOtvF29fAASKcXBAyFgFffWeqh9CoAmxqMEB9MNsmr7tNAVEjksAvQZdkjT
-         7dPL6tMCuGSB1AiGcI3bqpmKPipdzit3A2/LAeF0afCvJGP2hWjzkVooMVG/xJopvgtb
-         a0maI1kSx+Zjol+2EN2THAL77Bz9f3uNTgWuS1zVnUMWV6Z8jJGESB/ZpoIuO3SMFG8D
-         uW9bsBo+SP8xZo0yBVd7uywJmfXKq1EhlwtAhw5M30IkvniedI0jXeSl5CY5e2NPVia5
-         Td9A==
-X-Forwarded-Encrypted: i=1; AL+hErHqZbAn57ShJa9CguxSl7kUYc1hPZlC4J3uZh7ovLodRy9zBc5soW0dEZn1AIYINb2WJuP6FHvvJJf3s5k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/tXAIsrQQsM/gVmNVQYzhJx3WfHXxC+1nJLiO5ddX0/buX3ty/
-	kkJz/mwzZs3vS3kJ8DNBonvYBO8wh2wT0WT3nen6pxfSrrViRZKq89hBCnHLqtGdEw==
-X-Gm-Gg: AZFdTZfbktz07SGiV4dk0GIaKdgCiBlrNf31Vv0GYtyCnK5zs9mf5JMGQSh9SuqIklc
-	0uVDTG7i9DQUEqaRF1ArKyH37LrO3nKonwomNjJ4yN80TN9szN4r6ERaSq7/73Mw3S6Tm75T1Rx
-	pQ3TKrdCjO/N/rCsFzarPHxrY+Rj4jkodH3QwwntRY7TEdSGhL6zIS83UU0ht5cWnvAqHizOBmq
-	MYdtCjEsyKYNiyHyx03yYx0WAAIc9WqYGAumTuGlI6GkPE0ScCO1KqZcPo1NlNLzwUrGKKKQSHG
-	Ta3Fyb0WgEaHPZ1m/K547XUGs7JgKqujh6UaRSpLYgNQftcSuGtcmpNgMgf+8Os+wC8FOayXCCO
-	RHOm0+6tqlLHn7yQtLqGokap90dSGjifPawHLz7SNa4DzizyDw56BOXuXqD7m3hUmyPX0b5Fmu8
-	fXm5Sdr1vKPz97OrkLObJRRIyOb1yNGKvLOuSLcuqDqBc/zxh9mNmqXYUGmudC+G4GWBcA6PqNv
-	WUxhNeawmWtqbhBpZcld8BudLan/Q5J4bY1eLf+dEUJ6d9w23HAEjUOr5rgpJIKEnr256lqc8Bl
-	u+isN7l3be21oBkAvmbHomPn7BeuvGv6N8EPzAKQLDs5LR6U2C/HKnHBx5JjfWgoGRrfUyjodXH
-	mXljdZNM9l1LX4oD/Nw==
-X-Received: by 2002:a05:600c:4e54:b0:4bc:c059:a34b with SMTP id 5b1f17b1804b1-4bcc059a49bmr101171785e9.7.1797273220934;
-        Mon, 14 Dec 2026 10:33:40 -0800 (PST)
+        bh=0ThsxZr23gLNz9EAZVzlTIizgKAIC5hyeLnMuChWqS4=;
+        b=cY6ZWRGx3neIk7V8zXpnfvUR+cSvNZDwYg3RsODMwOL5Mu97+qiv3B/OeSxIhg8cco
+         L5gKaKURQUekCnoGdDTHKocUvj0d0er0Z7nLKbEHrnu1JEMHNw1iX9bAkkWyjftqFiCT
+         Pzi8KOSlxZsEsK7KjBevniK+Z2ahJT8l03lk256nP9EgKhhTp4n+hUCc0sHaIHN7gW3m
+         kQle1N+b7bkYMvsGZAR/bmi6tAD775wCkk4r7PCRHeuwofbMBaNx04o6NUcpDDM2q63S
+         btuErVx7o43NH39+XWiz0Nl7xbV7IetnSj/tuqLi0tTBWch0A2/JCUrEPYDqr6p2nmrB
+         svFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797273224; x=1797878024;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0ThsxZr23gLNz9EAZVzlTIizgKAIC5hyeLnMuChWqS4=;
+        b=Isr8WFcKUM2lRyx4MeLS8mtEEf2lB7nZH4OOnuHxS+F1Bu7tbVwVpv5gDXf3xhYjsf
+         oQWR+1lIsEWZl5I1MUSebIsOKLIU572ebNAfXfcZu0crsvExJ542jAtplxnixWR1S6Pf
+         7+B6yv1txLhooCBEnlrRITEByDocig03/Xg3gBEcMJ8WXtU/AiKNj43N4BxFgDrODMm9
+         krqJArV2M/uzyf3DF9NO8uLq9H7JN5sXMW6A0EkD4QYZx24nfpusD1Hh2CepIBMzdVd1
+         s8pCbVvd1Wkr0vnE4mRzNgak1Krcxx9xsdn8/+scuPkQtKS220TqszDwGvhLr4/ydML7
+         GQcg==
+X-Forwarded-Encrypted: i=1; AL+hErHulzkwCSExAvVhazX5bSVw9xX1LolFXHUFyA6WH4fr6auqwjVZysO2GsQppmo60ttFT0Jf/n60fqCfiYk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z84QEoO0ELrdNW/aUrXqB9c8oAK2YhULE3scpVuhwyjHW5PXbeA
+	lL/5xdrLunnsOdyzEn+wwJ1AMdi4v6DrzPjfcPsBh5n/Nfp1/3yiejc=
+X-Gm-Gg: AZFdTZdJtIESjnm86V7WiGiuFh4o8mVqJb1pxbYtKbofEidnTWujsJuO9WKn4xoq0a4
+	aTX9QNP8yzShllBSK4Tlo0mLL+asZLreb50Vf8yht/Om5QdaMd8i8iLZvREj8/r8bZiH7TMlXsY
+	Yh/HZjfVsbgIJdEDuQ/MbInmK4MAItdhCqab/c7xvTwY1F6Ttoi9LQvFOzwSiNz0cPj4f06TkEt
+	3blxOUb0bmDEemGFI/vEnwQgSbbunqJGfS+ciUc2jX/mv5FpLHiSgSp1jt/OwDdjtKPDU1AxdGp
+	xQpjSRzT6MjmjADEeMtHUNszf0TOXHdYPKpCc6aQo0x1rx5plM7RHM+YL4FcePmk3RDm+Z9zdlQ
+	JcIa5awc75zh2dmg74xH8B6ruCu0z0+kSgx5TH5PWLfeRUM8hZ09k3YVjRUnfk3cEIPoGdBboOs
+	1JNy0AbOke8jLDsqTdo4E9rbmKU0+GintMt5auHmgY4MlSSzukvWz6EhGHlNLhifLOnR+AhqHLE
+	wYH2oI8c/mpLgsMD4BGHnT+ywND/UXGtPnlr7b75qW8zibuxXrnd1mbSVO9v62NwynH/DRTEmZd
+	4VGxHeOJ998m7YL6wOjsOhZHwJSDkK/70Ob7hQ/2Me11jZerAKvflojZS0pea718stwBURtv
+X-Received: by 2002:a05:600d:82d0:b0:4bc:1347:f92d with SMTP id 5b1f17b1804b1-4bc34d1a350mr175949125e9.8.1797273223497;
+        Mon, 14 Dec 2026 10:33:43 -0800 (PST)
 Received: from gm-5411 ([193.207.92.227])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897903dasm16172235e9.6.2026.12.14.10.33.38
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897903dasm16172235e9.6.2026.12.14.10.33.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 10:33:40 -0800 (PST)
+        Mon, 14 Dec 2026 10:33:43 -0800 (PST)
 From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Dmitry Baryshkov <lumag@kernel.org>,
@@ -102,10 +102,12 @@ Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Subject: [PATCH v2 0/2] drm/bridge: Add Rockchip RK628 video interface bridge support
-Date: Mon, 14 Dec 2026 19:33:32 +0100
-Message-ID: <20261214183334.133780-1-gianfranco.mariotti94@gmail.com>
+Subject: [PATCH v2 1/2] dt-bindings: display: bridge: Add Rockchip RK628 video interface bridge
+Date: Mon, 14 Dec 2026 19:33:33 +0100
+Message-ID: <20261214183334.133780-2-gianfranco.mariotti94@gmail.com>
 X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261214183334.133780-1-gianfranco.mariotti94@gmail.com>
+References: <20261214183334.133780-1-gianfranco.mariotti94@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,71 +119,306 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds device tree bindings for the Rockchip RK628 (RK628D and
-RK628F) multi-interface video bridge IC and an atomic DRM bridge driver
-implementing HDMI-to-LVDS mode.
+Document the Rockchip RK628 (RK628D and RK628F) multi-interface video
+bridge and scaler IC, including power supplies, optional 24 MHz
+reference clock, interrupt and reset lines, and OF graph ports for all
+hardware video interfaces:
+- port@0: HDMI 1.4/2.0 input (HDMIRX; requires HDMI TMDS framing, raw
+  DVI is not supported)
+- port@1: Combo TX PHY Channel A output (LVDS ChA, MIPI DSI0, MIPI
+  CSI-2 TX, or GVI)
+- port@2: Combo TX PHY Channel B output (LVDS ChB or MIPI DSI1)
+- port@3: HDMI 1.4/2.0 output (HDMITX)
+- port@4: Parallel 24-bit RGB / YUV / BT.1120 input or output
 
-The RK628 integrates an HDMI 1.4/2.0 receiver, a bidirectional parallel
-RGB/YUV/BT.1120 interface, an internal clock and reset unit (CRU) with
-fractional dividers, a line-buffered post-processor (scaler, timing
-generator, and CSC), a dual-channel combo TX PHY (LVDS, MIPI DSI, MIPI
-CSI-2 TX, or GVI), and an HDMI 1.4/2.0 transmitter.
-
-Patch 1 documents the complete hardware DT binding (port@0..port@4,
-supplies, optional reference clock, interrupt, and reset) for
-rockchip,rk628d and rockchip,rk628f so future support for the remaining
-input/output interfaces can be added without DT ABI changes.
-
-Patch 2 adds the atomic DRM bridge driver (drivers/gpu/drm/bridge/rockchip-rk628.c)
-for the HDMI RX (port@0) to single- or dual-link LVDS TX (port@1,
-port@2) pipeline, tested on NXP i.MX8MP hardware driving a 1920x1080
-dual-link LVDS panel via RK628D.
-
-Hardware note on HDMI RX vs. DVI framing:
-Unlike simpler HDMI 1.4/DVI receivers, the RK628 HDMI receiver requires
-true HDMI TMDS framing (preambles and guard bands) to lock symbol
-alignment and color depth; raw DVI TMDS signalling is not supported.
-When chained directly to an upstream HDMI transmitter bridge with
-DRM_BRIDGE_ATTACH_NO_CONNECTOR (where no HDMI sink EDID/VSDB is read),
-the upstream transmitter must emit HDMI framing rather than defaulting
-to DVI mode.
-
+Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+---
 Changes in v2:
-- Patch 2: Drop redundant <linux/mod_devicetable.h> include (Uwe
-  Kleine-Koenig).
-- Patch 2: Document the RK628D GPLL/CPLL/pclk_logic bring-up sequence in
-  rk628_cru_init() (Chaoyi Chen).
-- Patch 2: Check regmap_read_poll_timeout() return value and log an
-  error if CPLL fails to lock in rk628_cru_set_cpll_rate() (Chaoyi
-  Chen).
-- Patch 2: Clarify RK628F 13-bit signed Q3.10 CSC coefficients comment
-  in rk628_post_process_csc() (Chaoyi Chen).
-- Patch 2: Switch rk628_parse_dt() to scoped __free(device_node) cleanup
-  for OF endpoint and port nodes (Chaoyi Chen).
-- Patch 2: Add missing 1 ms settle delay after switching CPLL to normal
-  mode in rk628_cru_init() and align RK628F y2r_bt709_dc[] rounding with
-  rockchip_calc_post_csc(), spotted while cross-checking Rockchip's
-  reference driver.
-- Patch 2: Add clarifying comments for RK628F CRU_MODE_CON00 reset
-  defaults, COMBRXPHY channel alignment, Q2.14 bilinear downscale mode
-  0, and unhalved sclk_vop COMBTXPHY PLL reference scaling in dual-link
-  LVDS mode.
-- Link to v1: https://lore.kernel.org/r/20261203013324.30650-1-gianfranco.mariotti94@gmail.com
+- No changes.
 
-Gianfranco Mariotti (2):
-  dt-bindings: display: bridge: Add Rockchip RK628 video interface
-    bridge
-  drm/bridge: Add Rockchip RK628 HDMI to LVDS bridge driver
-
- .../display/bridge/rockchip,rk628.yaml        |  253 +++
- MAINTAINERS                                   |    9 +
- drivers/gpu/drm/bridge/Kconfig                |   16 +
- drivers/gpu/drm/bridge/Makefile               |    1 +
- drivers/gpu/drm/bridge/rockchip-rk628.c       | 1938 +++++++++++++++++
- 5 files changed, 2217 insertions(+)
+ .../display/bridge/rockchip,rk628.yaml        | 253 ++++++++++++++++++
+ MAINTAINERS                                   |   8 +
+ 2 files changed, 261 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/display/bridge/rockchip,rk628.yaml
- create mode 100644 drivers/gpu/drm/bridge/rockchip-rk628.c
 
+diff --git a/Documentation/devicetree/bindings/display/bridge/rockchip,rk628.yaml b/Documentation/devicetree/bindings/display/bridge/rockchip,rk628.yaml
+new file mode 100644
+index 0000000000000..5186a20da7124
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/bridge/rockchip,rk628.yaml
+@@ -0,0 +1,253 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/bridge/rockchip,rk628.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Rockchip RK628 Video Interface Bridge
++
++maintainers:
++  - Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
++
++description: |
++  The Rockchip RK628 (RK628D and RK628F) is a multi-interface video bridge and
++  scaler IC controlled over I2C. It integrates an internal clock and reset unit
++  (CRU), a line-buffered post-processor (scaler, timing generator, and color
++  space converter), two video input paths, and multiple video output
++  interfaces:
++    - HDMI 1.4/2.0 receiver (input)
++    - Parallel 24-bit RGB / YUV / BT.1120 interface (input or output)
++    - Combo TX PHY Channel A (LVDS Channel A, MIPI DSI0, MIPI CSI-2 TX, or GVI)
++    - Combo TX PHY Channel B (LVDS Channel B or MIPI DSI1)
++    - HDMI 1.4/2.0 transmitter (output)
++
++properties:
++  compatible:
++    enum:
++      - rockchip,rk628d
++      - rockchip,rk628f
++
++  reg:
++    enum: [0x50, 0x51]
++
++  clocks:
++    maxItems: 1
++    description:
++      Optional 24 MHz reference clock if driven by an external oscillator
++      instead of a crystal across OSC_IN/OSC_OUT.
++
++  interrupts:
++    maxItems: 1
++
++  reset-gpios:
++    maxItems: 1
++    description: Active-low GPIO connected to the RESETN pin.
++
++  vdd-supply:
++    description:
++      Regulator for 1.1V digital core and analog PHY power (DVDD, AVDD_1V1).
++
++  vccio-supply:
++    description:
++      Regulator for 3.3V I/O and analog PHY power (VDDIO1, AVDD_3V3).
++
++  vddio2-supply:
++    description:
++      Optional 1.8V or 3.3V I/O supply for the parallel RGB/BT.1120 interface
++      bank (VDDIO2).
++
++  ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++
++    properties:
++      port@0:
++        $ref: /schemas/graph.yaml#/properties/port
++        description:
++          HDMI 1.4/2.0 input port (HDMIRX). Requires HDMI TMDS framing with
++          preambles and guard bands; raw DVI streams are not supported.
++
++      port@1:
++        $ref: /schemas/graph.yaml#/$defs/port-base
++        unevaluatedProperties: false
++        description:
++          Combo TX PHY Channel A output port (TX0..TX4), configurable as
++          single-link LVDS, dual-link LVDS Channel A, MIPI DSI0, MIPI CSI-2 TX,
++          or GVI.
++
++        properties:
++          endpoint:
++            $ref: /schemas/media/video-interfaces.yaml#
++            unevaluatedProperties: false
++
++            properties:
++              data-lanes:
++                minItems: 1
++                maxItems: 8
++                uniqueItems: true
++                items:
++                  minimum: 1
++                  maximum: 8
++                description:
++                  Active serial data lanes when operating in MIPI DSI (1..4),
++                  MIPI CSI-2 TX (1..4), or GVI (1..8) mode.
++
++      port@2:
++        $ref: /schemas/graph.yaml#/$defs/port-base
++        unevaluatedProperties: false
++        description:
++          Combo TX PHY Channel B output port (TX5..TX9), configurable as
++          dual-link LVDS Channel B or MIPI DSI1.
++
++        properties:
++          endpoint:
++            $ref: /schemas/media/video-interfaces.yaml#
++            unevaluatedProperties: false
++
++            properties:
++              data-lanes:
++                minItems: 1
++                maxItems: 4
++                uniqueItems: true
++                items:
++                  minimum: 1
++                  maximum: 4
++                description:
++                  Active serial data lanes when operating in MIPI DSI1 mode.
++
++      port@3:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: HDMI 1.4/2.0 output port (HDMITX).
++
++      port@4:
++        $ref: /schemas/graph.yaml#/$defs/port-base
++        unevaluatedProperties: false
++        description:
++          Parallel 24-bit RGB / YUV / BT.1120 input or output port
++          (VOP_D[23:0]).
++
++        properties:
++          endpoint:
++            $ref: /schemas/media/video-interfaces.yaml#
++            unevaluatedProperties: false
++
++            properties:
++              bus-width:
++                enum: [16, 18, 24]
++
++              pclk-sample: true
++
++    dependencies:
++      port@2: [port@1]
++
++    anyOf:
++      - required:
++          - port@0
++        anyOf:
++          - required: [port@1]
++          - required: [port@3]
++          - required: [port@4]
++      - required:
++          - port@4
++        anyOf:
++          - required: [port@1]
++          - required: [port@3]
++
++required:
++  - compatible
++  - reg
++  - vdd-supply
++  - vccio-supply
++  - ports
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    /* HDMI input to dual-link LVDS output */
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        bridge@51 {
++            compatible = "rockchip,rk628d";
++            reg = <0x51>;
++            reset-gpios = <&gpio1 1 GPIO_ACTIVE_LOW>;
++            vdd-supply = <&reg_1v1>;
++            vccio-supply = <&reg_3v3>;
++
++            ports {
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                port@0 {
++                    reg = <0>;
++
++                    rk628_in_hdmi: endpoint {
++                        remote-endpoint = <&hdmi_out>;
++                    };
++                };
++
++                port@1 {
++                    reg = <1>;
++
++                    rk628_out_lvds0: endpoint {
++                        remote-endpoint = <&panel_in_lvds_odd>;
++                    };
++                };
++
++                port@2 {
++                    reg = <2>;
++
++                    rk628_out_lvds1: endpoint {
++                        remote-endpoint = <&panel_in_lvds_even>;
++                    };
++                };
++            };
++        };
++    };
++
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    /* Parallel RGB input to HDMI output */
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        bridge@50 {
++            compatible = "rockchip,rk628f";
++            reg = <0x50>;
++            interrupt-parent = <&gpio3>;
++            interrupts = <20 IRQ_TYPE_LEVEL_HIGH>;
++            reset-gpios = <&gpio1 2 GPIO_ACTIVE_LOW>;
++            vdd-supply = <&reg_1v1>;
++            vccio-supply = <&reg_3v3>;
++            vddio2-supply = <&reg_1v8>;
++
++            ports {
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                port@3 {
++                    reg = <3>;
++
++                    rk628_out_hdmi: endpoint {
++                        remote-endpoint = <&hdmi_connector_in>;
++                    };
++                };
++
++                port@4 {
++                    reg = <4>;
++
++                    rk628_in_rgb: endpoint {
++                        remote-endpoint = <&dpi_out>;
++                        bus-width = <24>;
++                    };
++                };
++            };
++        };
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index c00d3612c9acf..0e0caed96838e 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -24599,6 +24599,14 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/media/rockchip-rga.yaml
+ F:	drivers/media/platform/rockchip/rga/
+ 
++ROCKCHIP RK628 VIDEO INTERFACE BRIDGE
++M:	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
++L:	dri-devel@lists.freedesktop.org
++L:	linux-rockchip@lists.infradead.org
++S:	Maintained
++T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
++F:	Documentation/devicetree/bindings/display/bridge/rockchip,rk628.yaml
++
+ ROCKCHIP RKVDEC VIDEO DECODER DRIVER
+ M:	Detlev Casanova <detlev.casanova@collabora.com>
+ M:	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>
 -- 
 2.25.1
 
