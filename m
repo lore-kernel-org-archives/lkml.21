@@ -1,54 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270251;
-	b=pq0ccFGFQxMiy7/MwpAXjTq5kEOl+lqw8pTLj2HqY/Pl+xQ0WZIiA5sxmbh6IN82hfVS
-	 VNfAUlJauzvNK921lJi9uUfe1mrWKYJegDaL9DHvd4HhAEERk6Xe3DLrZ0v7hJDjHrElo
-	 25Rqb0e98LZsZpxQuWR3/IZs8OmJVNkODkeTwuQWNZ+GHjn09ayBq0gZhF9D4zpofAx/m
-	 0/AuQw/VrbOEo5OOoBGva0SbNK3Zg8jewrO8eKJbP+Bv4lUhZvCTEwjnNJmc8sNBG7xxs
-	 Gnm9h7rd4czG3BcVQyiFFne2Qbk1oHY8cHEGgJ0yulIUer8TUotTsur2cyAoN9NpOUg==
+	t=1797270263;
+	b=ZbvztfTb1yFpsP34eQZkX2L4jYzq1weazh/V1lJzUBOqbgHtvTAd49Fa/j41XOClnlRQ
+	 DJv+eiFzeIU43sJqxbRAgkPEy7GdAl6tpvG4VRqo2Z0PGlf9Tea4/bqDXEvBtz1i0aHrj
+	 mJaF7obAKX2TFRH70PZ39eR4QzU5zP5x7GBCG7d16bnD6G3UEP1h30Oq6kD6I/aIyrUsa
+	 Vf4qUNS834nHY1QUUs8vGrwIljmV55FiPNYlGUOAKKe6ZHcQH35QUS0iwIdN/PDUY2LpR
+	 OHFsa23bbX9RFH/KA3MUo+w3KA5C0O9pqCyCoVDlGfefC6wQ0k2nwFbY9YJsONnj5pA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270251;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=3xNn5EOJTcpYgE32D5LarPcm9RSOydJa5eU2HpSemHM=;
-	b=IC5J/SG6UdA7k9PymkXuw5YkgshSvth+ioEFECfP63YUptFEjvYgaWuTPbqkXmzP0jtZ
-	 ypwZEo8WldQtLUqta2B6g1YZ3/ZvyxE+1GEIe8cbgtqPAZzsPT/RhK95XdWrP1l0aIBPe
-	 1fNm8Fxy6adfKjvOwPBG5sxpdqvgaMDsjFIo7XiX9k84dIIW194INXFUTxt2pCcJkpbvx
-	 Kb1o8NPb9wH4ZTJ5yxOQtcwfb8J/QMY8h41pC6r4rqztdehBfvF422PRgWjmDk/tcjeZl
-	 tkqfiZjWuxZ1S+kWqG7AvXsXWtekBypoX6yDpeUy+3rIWGIr/FSplaO/Cl/CAa0esaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270263;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=RAG2JMslIvPFwIuqz0pArgaD3gULbgTd0NiEW2CNLII=;
+	b=HJ8xY1amXllbj6NGgvI+sdCTPfqyuQhBeR2v3GpRFlNoNA4YwPZcCnu2d0twMi11QXCf
+	 E8f0IrGKy3nvhtJoGILhI/lt8oCjKfXI94O2eBR3VuGCIlLmlU6MxEGPkbm+hAw3fRbJV
+	 7c2AJz6kG0CI85StENuJrBhLk44gRponwdlJXIbPLTifSsZ/aOvPSqV6AaB4RSPuud39I
+	 HVmsQYRXOjBGEatOk5TENuGFitoYEinIH7B9ZYxOqo8sX0uWwsjlupwpo4GrGWzG8AAzA
+	 qlcpNNich6tlfhYzgyp9usN+b8NL6nqWiUHxAC8zD3jVTPKD1W99kcQEfeE4t+Feu/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=burc3K9w;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=vgXwkyID;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2588B606A31D;
-	Mon, 14 Dec 2026 17:44:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E51606A327;
+	Mon, 14 Dec 2026 17:44:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94E51606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=burc3K9w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1E9E1F00936;
-	Mon, 14 Dec 2026 17:44:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797270250;
-	bh=3xNn5EOJTcpYgE32D5LarPcm9RSOydJa5eU2HpSemHM=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=burc3K9waBDd4lAUasJde+JO4Xf2a1t1365YHeTUTJvpRbhUM4pcgFSjO/JGVl+bY
-	 NDRVqYtH2HDJsuh1OKqLCvzZuZCfmr3jzABLXnGf8BHA5D5AylPd+8iNe26bee4BeP
-	 nGc0WhkkNsIXPwLWlezTb3qu97DgCLTt6SkwRZQmwut+JpT46+D4A3Hn6ikOt7zsWC
-	 MZp+kg7L0ZbfdsvDS8AFuIntahDFsYnusXXCcVgYszpaUhRTDv1N/RCNF3giPxXbOR
-	 1ZV8LDK+pGQRrj5c4h47DIaw1K4hS3ugdpml034mrNwQlivioyi1OTIzZoZBxRVAZK
-	 UodQB5lO38UkQ==
-From: Mark Brown <broonie@kernel.org>
-To: linux-spi@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261214082853.2496843-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261214082853.2496843-1-yuanfuxie@stu.pku.edu.cn>
-Subject: Re: [PATCH] spi: mpc52xx-psc: configure PSC before requesting the
- IRQ
-Message-Id: <179726526041.34690.10147070517602062900.b4-ty@b4>
-Date: Mon, 14 Dec 2026 16:21:00 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=vgXwkyID
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1797270262; x=1828806262;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=kiRPH2OFAsS6NN8dAn2AW8YyjFZFKsW85BdDSLNwvN0=;
+  b=vgXwkyIDHXjBa8uo9S4loystbiCg5IlJVIq702zHU9Qj9Nw3WVJ09859
+   KvYpLXrVgE3sVoeLZi/cBWqrROGiMwbqOovY7x+zl9baFgil5irb3fxgL
+   vVrDZkvgldxpWCOqD0ypss5dGHJtsfLMiFbaHgSFQR1aU6rJRCKVpo1hQ
+   rr/m35wBXmsfdTh1uHA1GGCSafAPHxkFKoKDXDraP3vq8lgy4iWijftm6
+   GoYPIDuLYNImJnCZIPdw9sTXiLmrQznr+apzSta3139hepCTMDICW6cmB
+   5a7AnhWDPWZd+4TQ8bLMg5UIxQ4OA38Q+gfppKvsEkdn+Q5gVIHTIiTuO
+   g==;
+X-CSE-ConnectionGUID: y0f7WpTrSR6qKWmRbOS65Q==
+X-CSE-MsgGUID: tcJFP4X9RqmKDXLo3axJ/g==
+X-IronPort-AV: E=Sophos;i="6.29,100,1794898800"; 
+   d="scan'208";a="67891258"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 14 Dec 2026 10:44:21 -0700
+Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Mon, 14 Dec 2026 10:44:20 -0700
+Received: from MON-LT-C78453.mchp-main.com (10.10.85.11) by
+ chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58 via Frontend Transport; Mon, 14 Dec 2026 10:44:18 -0700
+Date: Mon, 14 Dec 2026 12:44:15 -0500
+From: Charles Perry <charles.perry@microchip.com>
+To: =?iso-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>
+CC: Conor Dooley <conor.dooley@microchip.com>, Andrew Lunn
+	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
+ Dumazet" <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Russell King <linux@armlinux.org.uk>, Simon Horman
+	<horms@kernel.org>, Kevin Hao <haokexin@gmail.com>, Richard Cochran
+	<richardcochran@gmail.com>, <netdev@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Nicolai Buchwitz <nb@tipi-net.de>, "Paolo
+ Valerio" <pvalerio@redhat.com>, Vladimir Kondratiev
+	<vladimir.kondratiev@mobileye.com>, Gregory CLEMENT
+	<gregory.clement@bootlin.com>, =?iso-8859-1?Q?Beno=EEt?= Monin
+	<benoit.monin@bootlin.com>, Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Vineeth Karumanchi
+	<vineeth.karumanchi@amd.com>, <charles.perry@microchip.com>
+Subject: Re: [PATCH net-next v10 3/7] net: macb: shuffle empty Tx rings
+Message-ID: <ayAq709xedWjIGBB@MON-LT-C78453.mchp-main.com>
+References: <20261211-macb-set-channels-v10-0-c64d63c6c722@bootlin.com>
+ <20261211-macb-set-channels-v10-3-c64d63c6c722@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,46 +91,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1126; i=broonie@kernel.org;
- h=from:subject:message-id; bh=z0LS6I6k3jndUOoJCnWNvgtr7mtzEnK6ayPW1jlZ/T8=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVtF7M0mUSYNY99lQyt+qA14pmjZAv+y3OidX62ArFJ
- Gp91djSUcrCIMbFICumyBKXxf2yvuT1Gr6DC9tg5rAygQxh4OIUgIksOcDIsLxO87izzDvRyYkh
- vuwncjeIPuSZcceouvv1ldSP0vIicxgZbl+c7G1puuVAyKuZuxqYk4+ov/ypeGSHZlrIjLu/5lr
- O4QIA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261211-macb-set-channels-v10-3-c64d63c6c722@bootlin.com>
 
-On Mon, 14 Dec 2026 16:28:53 +0800, Yuanfu Xie wrote:
-> spi: mpc52xx-psc: configure PSC before requesting the IRQ
+Hello Théo,
 
-Applied to
+On Fri, Dec 11, 2026 at 06:12:29PM +0100, Théo Lebrun wrote:
+> The shuffle algorithm has a shortcut if the ring is 'empty'. It means
+> all Tx frames were transmitted and reclaimed properly.
+> 
+> There is one risk with this shortcut: if slot 0 is a tail buffer from a
+> multi-buffer frame, its TX_USED is clear (known HW quirk) but its
+> address points to a buffer that was already unmapped.
+> 
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
+We do hit this issue in practice.
 
-Thanks!
+We carry this patch [1] on 6.18 for PIC64-HPSC but yours looks better.
 
-[1/1] spi: mpc52xx-psc: configure PSC before requesting the IRQ
-      https://git.kernel.org/broonie/spi/c/963e3eb6b78a
+[1]: https://github.com/pic64-hpsc-hx/linux/commit/2066fd016c7bba1909c383ce29b7ac7709e6059b
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
+-- 
 Thanks,
-Mark
-
+Charles
