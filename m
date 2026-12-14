@@ -1,52 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797266011;
-	b=ks11nv0s3KaiYCUyVkQYwayUK8feRkOiqvBuQAlzUN4veT3Wppsu9VlVxLXMZ+O4Qyle
-	 FbLU7tFkyJTJDS1I4S9EjQy5XSFMGdN4r240q9I8dXw0nk+d5tKOj3ajipEOW3nRjs+/M
-	 yITcuzzswWmPOJxOSM4wkZCWqvMvL7NCthb1byCUFFZP5BlM3CdL4ajJklbaCtcFqM7MC
-	 YMRiJjddEA1NnhRMGY2MSmAHPy7mkJTYJp/DxGOR1M+XePCUhpn//6OAyir6EOwsuXTNw
-	 HQCGGPw0XqYq/L8sGSaIJMhppS0EpuMBlY4HxIrz9YRGmmgzaU3P1pCk7HzyAeUeaVg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266011;
-	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-ZohoMailClient;
-	bh=oKMqg0fOgHM8rsg86iqfaNoLZNfVwJkQOJAJSSInWhs=;
-	b=p63c5VxhWiRbOa/HaTYkW3cImwXlkV07VFzbIiU+62YRnLqzzlS/T7Wz1GEDJRgyuaFc
-	 Ie5Nf4jVls0WKXLN2LlXZOMFkDYVRaKzlXN5LbGCzeS1++f9x5XnwnInbF/GuNhBv3BPH
-	 eonhjT5H0rsOspjQZYfk/rf2uKtUz/2xvvm9JVlDPHwm3AF+H2ye04aXnbeXZ0yWLiM2Q
-	 jca8AQc2lQJ5xf3dcVFojzGZkYtmlG5ErRIiKCZMJNvciw3WMSwRGBVOBE6a3shUOMEVI
-	 Ucmr/LwuEi6WrcYuEbg2+kbPvyMUayE3yfk9fKtAU1rvQ4QDFPo7cjDqiTN//kmc7pw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=kZkZlgUV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
-Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797266036;
+	b=wWKzTdDt2ASPaRDetFXdQudFWDjeGlgblIkRgLLgieh8wtIRvWmWwAe4mu/+AblU+rGm
+	 dudVDaaz6SMK1v+ARl9MzMxM9JoU+UOjm9+LZGcw1UNL9XV0+K1jqobInhK867KYHxf4P
+	 n+s2aIGqf64xIGv4w8uxhMV5SlQZ9Uu3RF99MmCoZzbabYmaGui0hpulCjxupE1Wg0oeO
+	 PAqNth5YZzjDIopa9M/6N/kpH7hdvozAr5sMxu8nrEBeNyPkVSAQFrN3U5t3KPn51X/nZ
+	 O4fLXY3aNRw5CVyee1v+5kMzZJ6BSD1VbvMeTL6+MgmHV4AXZ1a2A3e9qisoxHrg/zw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266036;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=a0AzoGRg+gBKAz76DSxqg6tkHjAapyTNQmiriIa6W7Q=;
+	b=dB5vMYrZLi56s3d2YX76Rl6v/RmJ32xL3ttjDj4o46V91KfuEUiHd4TwdbR8OwFIrhoF
+	 Jr2pLL1glDPvjrDODo000wNujAaQyN6irWBCN7KixmAwihtPtW8r7N139H6i3dSt/9W32
+	 9gOKKznjhAOP53RrF3ZCzwNYzl9hyk/u1nGb1U3iOKLfDXlQ8UXhnAlrgtiJ+pLOmXJ3y
+	 l4RyX8Vky5u0mXvoeaEqNOU8a9Rrbye3Y3UtBmtoLhDA/Gvv0Rwu9pMDloXFZslf164CS
+	 VMQvNLlFpCRA9lAu9E3qMnroGpKZsHYInyLtcRE4IQWmnVszFhCdyXNXRIe97pI+KvA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F61k1cT9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D392606A31D;
-	Mon, 14 Dec 2026 16:33:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D392606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D22B5606A32E;
+	Mon, 14 Dec 2026 16:33:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=kZkZlgUV
-ARC-Seal: i=1; a=rsa-sha256; t=1797265989; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=lZOLeZCbFm9uCVAdLr7TencjSn47acst6fBbFayH3eMcBVJYpGfzSwr5uPPgGaFzZgzXOWQImX2iLdexvLhS3WwmENVEUG4ychoB9Q1Je6ltHPBrBkRFtCuEz2ZomSKtU8vLEG/Vqdkx2Uz0ALDpi/cjHIYzY3J906L3yzGGMFM=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797265989; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=oKMqg0fOgHM8rsg86iqfaNoLZNfVwJkQOJAJSSInWhs=; 
-	b=PV0g86raG3clwnftEUBsEGS+OzINsWPZRLwtZX+ajOe0xlGwZH6tpnWd9R8KM26mbZsuda0dwcez2RyJWdbMIhZhNpjh8t25fF42pjXsuBukab4DRIaSjZcUWHCH7EI9TKIgTq6vR5pZrNO2Dc6XQJ4gwRehevbQy7jjxhPq2eo=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=kZkZlgUVGIHj88aiNDYiL2kbYheh6QlM+ec4++SraYXDhbIlVpRKJay1jEgazhalazO/zDC2Pd1smJOy6Pe1F4dMDtcXR9PnJQqYPQUzQQeQ1lHZvknf0+bFIQn5haDTObohakP4MJTldDQ05h8pKWR1d+CLFmgPNeTlHa9i0erVCH6HJGjdKStZod6HJbAMHCXkZpSVX8ix30zkdo/iDMsYi1xM4+e4pLwbhGapZPQTYPZurEmfX9oq9IdDQpMfHRsNGDlNdEJFuHOd7CMchDl71f6GPdCPghoz2xI/tEbUPxN9JhbmFCbSQCRL+Dq7u6EQ6g0LbJ7FRGcnViFKPQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=oKMqg0fOgHM8rsg86iqfaNoLZNfVwJkQOJAJSSInWhs=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 17972659852311013.192690234913;
-	Mon, 14 Dec 2026 08:33:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F61k1cT9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2070E1F01564;
+	Mon, 14 Dec 2026 16:33:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797266036;
+	bh=a0AzoGRg+gBKAz76DSxqg6tkHjAapyTNQmiriIa6W7Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=F61k1cT94bf4W19yotE4cQyrbs/u0PZ36tWgZd87MmUOdA3NDX86w0XOcdbU9Bq/I
+	 MkUtOc3yrkb4yjL22oM+ix2MwpuCDA/8/OKZu27tB5/+AD2l4rfLEyvv7zR3pUdLun
+	 IqljziFM8nRDKqSNoehdwLTyEdUJsFbk+ZXB1eIAgfbary9wFWesLW6aAiTgJkKaOc
+	 CsoeaNo+66nvc2kQUKrcBLWVo2vicHzADLqCdXSRIjyDoKiKPwqhyyZdDvwsHJNcCR
+	 mTM9SL0/V27mGP1jeNf2qumGdp78Nt6zt+7gdzvcrjHnXVWxMLYZQs2ulkQ4N+Kqdu
+	 Mlz3I6+6CebpQ==
+Date: Mon, 14 Dec 2026 10:33:47 -0600
+From: "Serge Hallyn (AMD)" <sergeh@kernel.org>
+To: Kim Phillips <kim.phillips@amd.com>
+Cc: Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Nikunj A Dadhania <nikunj@amd.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Michael Roth <michael.roth@amd.com>,
+	Borislav Petkov <borislav.petkov@amd.com>,
+	Borislav Petkov <bp@alien8.de>, Naveen Rao <naveen.rao@amd.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>, tglx@kernel.org,
+	mingo@redhat.com, ardb@kernel.org, hpa@zytor.com,
+	linux-kernel@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
+	Nathan Fontenot <nathan.fontenot@amd.com>
+Subject: Re: [PATCH v2 0/3] Subject: [PATCH v2 0/3] x86/sev: Make guest
+ termination reasons identifiable
+Message-ID: <ayAaa11ermlSJFFJ@shallyn-amd>
+References: <20261211184243.149740-1-kim.phillips@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,47 +67,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] platform/x86: thinkpad_acpi: guard hotkey open/close
- under HOTKEY_POLL
-From: Rong Zhang <i@rong.moe>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
- Mark Pearson <mpearson-lenovo@squebb.ca>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
- Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- ibm-acpi-devel@lists.sourceforge.net, platform-driver-x86@vger.kernel.org, 
- linux-kernel@vger.kernel.org, kernel test robot <lkp@intel.com>
-In-Reply-To: <20261213-thinkpad-acpi-hotkey-poll-fix-v1-1-e64530cc6555@gmail.com>
-References: <20261213-thinkpad-acpi-hotkey-poll-fix-v1-1-e64530cc6555@gmail.com>
-Date: Tue, 15 Dec 2026 00:32:53 +0800
-Message-Id: <179726597336.20970.10510763913743895798.b4-review@b4>
-X-Mailer: b4 0.17-dev-a1972
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211184243.149740-1-kim.phillips@amd.com>
 
-Hi Dmitry,
-
-Thanks for working on this.
-
-On Sun, 13 Dec 2026 17:09:44 -0800, Dmitry Torokhov <dmitry.torokhov@gmail.com> wrote:
-> When CONFIG_THINKPAD_ACPI_HOTKEY_POLL is disabled, hotkey_poll_setup()
-> is an empty stub, so hotkey_input_enabled is written in
-> hotkey_inputdev_open() and hotkey_inputdev_close() without ever being
-> read. With Clang and W=1 this triggers a -Wunused-but-set-global
-> warning.
+On Fri, Dec 11, 2026 at 12:42:40PM -0600, Kim Phillips wrote:
+> When an SEV-ES/SNP guest dies early, the only thing that reliably escapes
+> the guest is the GHCB MSR termination request: a 4-bit reason set and an
+> 8-bit reason code written to the GHCB MSR before the final VMGEXIT. There
+> is no console, no dmesg and no crash dump to fall back on - in a hosted
+> environment the guest owner often has nothing but that one code to work
+> with.
 > 
-> Because the open and close callbacks only exist to toggle NVRAM hotkey
-> polling, move hotkey_input_enabled, hotkey_inputdev_open(), and
-> hotkey_inputdev_close() under CONFIG_THINKPAD_ACPI_HOTKEY_POLL and
-> define the callbacks as NULL when polling is disabled.
+> Today a large fraction of the termination sites in the guest-side SEV code
+> collapse onto a handful of values that say almost nothing about what went
+> wrong:
 > 
-> [...]
+>  - Six sites terminate with the generic (SEV_TERM_SET_GEN,
+>    GHCB_SEV_ES_GEN_REQ) pair. A #VC the decompressor could not handle, a
+>    #VC the running kernel could not handle, a GHCB that could not be set
+>    up, and a GHCB protocol negotiation that failed are all reported
+>    identically.
+> 
+>  - do_vc_no_ghcb(), the MSR-protocol #VC handler used before a GHCB
+>    exists, funnels every one of its failure paths through a single label,
+>    so a CPUID table lookup failure, a failed hypervisor CPUID fallback and
+>    a hypervisor lying about SEV being active are indistinguishable.
+> 
+>  - Both find_cc_blob() implementations report GHCB_SNP_UNSUPPORTED when
+>    the Confidential Computing blob they found has a bad header magic. That
+>    code otherwise means "the hypervisor does not support SNP", so a
+>    firmware or bootloader bug inside the guest's own boot chain looks
+>    exactly like an unsupported host - and points debugging at the wrong
+>    party.
 
-Reviewed-by: Rong Zhang <i@rong.moe>
+Thanks, fwiw all three of these look good and useful to me.
 
--- 
-Thanks,
-Rong
+Reviewed-by: Serge Hallyn (AMD) <sergeh@kernel.org>
 
+> The cost of fixing this is low: the Linux-specific reason set
+> (SEV_TERM_SET_LINUX) exists precisely so the guest can report codes of its
+> own choosing, and the existing GHCB_TERM_* codes already follow this
+> pattern for more recently added features such as Secure TSC, SVSM and
+> Secure AVIC. These patches extend that convention to the older, more
+> generic sites, except where reason set 0 already names the failure.
+> 
+> Patch 1 replaces the six generic callsites. Five of them move to new
+> Linux-specific codes: GHCB_TERM_VC_FAIL and GHCB_TERM_GHCB_SETUP. The four
+> #VC handling failures deliberately share one code, as they are the same
+> failure class observed at different stages of boot. The sixth, the
+> protocol negotiation failure in setup_ghcb(), moves to the architectural
+> (SEV_TERM_SET_GEN, GHCB_SEV_ES_PROT_UNSUPPORTED) pair instead - reason set
+> 0 already names this failure, sev_enable() in the decompressor reports
+> that pair for a failure of the very same sev_es_negotiate_protocol()
+> helper, and a VMM can decode it without knowing Linux's private reason
+> set.
+> 
+> Patch 2 splits do_vc_no_ghcb()'s failure paths, reusing the existing
+> GHCB_TERM_CPUID and GHCB_TERM_CPUID_HV codes - no new codes needed. The
+> two checks that reject the #VC before any CPUID work is attempted keep
+> reporting GHCB_TERM_VC_FAIL.
+> 
+> Patch 3 adds GHCB_TERM_CC_BLOB for the invalid-blob-magic checks, leaving
+> the sites that genuinely mean "hypervisor does not support SNP",
+> including the CC-blob/SNP-enablement discrepancy check in sme_enable(),
+> on GHCB_SNP_UNSUPPORTED.
+> 
+> There is no functional change for a healthy guest: every modified site
+> already terminated the guest unconditionally, and only the reported reason
+> changes. Hypervisors that decode termination requests will see new codes
+> in the Linux reason set; that set is explicitly reserved for exactly this,
+> so no hypervisor can have been relying on the old values to mean anything
+> specific. The one site that stays in reason set 0 moves from the
+> catch-all GHCB_SEV_ES_GEN_REQ to GHCB_SEV_ES_PROT_UNSUPPORTED, which is
+> the architecturally defined code for that failure.
+> 
+> Changes since v1 [1]:
+> 
+>  - Patch 1: drop the new GHCB_TERM_NEGOTIATE code. The protocol
+>    negotiation failure in setup_ghcb() now reports the architectural
+>    (SEV_TERM_SET_GEN, GHCB_SEV_ES_PROT_UNSUPPORTED) pair, which already
+>    names that failure in reason set 0 and is what sev_enable() in the
+>    decompressor reports for a failure of the same helper. The series now
+>    adds three new Linux-specific codes instead of four.
+> 
+>  - Rebased onto current master, which gained GHCB_TERM_VC_NO_GHCB (13) in
+>    commit a7505e93b280 ("x86/sev: Handle DR7 accesses in the #VC handler
+>    after GHCB teardown"). The new codes are renumbered accordingly:
+>    GHCB_TERM_VC_FAIL is 14, GHCB_TERM_GHCB_SETUP is 15 and
+>    GHCB_TERM_CC_BLOB is 16. GHCB_TERM_VC_NO_GHCB names the narrower case
+>    of a #VC arriving with no GHCB available and an exit code that cannot
+>    be handled in that state; that site keeps its own code and is left
+>    alone, and patch 1's commit message now says so explicitly.
+> 
+> [1] https://lore.kernel.org/all/20261117223257.748178-1-kim.phillips@amd.com/
+> 
+> 
+> Kim Phillips (3):
+>   x86/sev: Report distinct termination reasons for generic requests
+>   x86/sev: Report distinct termination reasons in do_vc_no_ghcb()
+>   x86/sev: Distinguish CC-blob failures from generic SNP-unsupported
+> 
+>  arch/x86/boot/compressed/sev-handle-vc.c |  4 ++--
+>  arch/x86/boot/compressed/sev.c           |  2 +-
+>  arch/x86/boot/startup/sev-shared.c       | 14 +++++++++-----
+>  arch/x86/boot/startup/sev-startup.c      |  2 +-
+>  arch/x86/coco/sev/core.c                 |  2 +-
+>  arch/x86/coco/sev/vc-handle.c            |  4 ++--
+>  arch/x86/include/asm/sev-common.h        |  3 +++
+>  7 files changed, 19 insertions(+), 12 deletions(-)
+> 
+> -- 
+> 2.43.0
+> 
