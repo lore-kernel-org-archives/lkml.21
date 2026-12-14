@@ -1,74 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266535;
-	b=sNt+BpR/tPJKiJrcYL3/fgXCNOITQCrQxomuhKIiV5IdTs7zZgrv1+bTJj54Z3zJunKf
-	 yn+FV0J3Z3cO90DwrGZmQsdEswGtKWwnAWi45nuU6R54lupF6Op2MIxQU5fje4bkVG6E1
-	 /hJYfQ8urMl4X+tf2XV8IQ2BTg36Ysoqw2vwbNL5JAC/cHjfE4cCBvS69yxJQM6a8uQO/
-	 tjzGCNbBr3dgfrTGDot3jSf01hK1r2Ovj/+CHL15B4imyta/eNbEF+0BSD+6hUkx9Tc1S
-	 myJvy+PX21WX9Z7hQqeDpZFiD42FQhNQQycH2Br95baDf5rAoji9OcGjA+epACThe/Q==
+	t=1797266532;
+	b=pPcHFNaY5LebsG/vS8I6BR4jdCiWYKqjRyJGqzqzJF+YDiKwnmO0Hne8pC8qtAsKEdBG
+	 XgEazX1nLCW/fTp/Telr63KljQQHz634d6VGW7NBteUZgtsWKvjehUAW8zwtQGATXrjT+
+	 neRJOwQ8lxq4ozSUXf7oIXosQy9eSmHBbGctCVKaMnA60JApHv0fObmJN/hKBqMJWtNBI
+	 +rzXok2gjFWR9n+0MRcD/wzGFV8XeqiE+0eBbNE9j6fAYdaJ70MG4FarIYl/1LcOEwpuK
+	 p4of/UUNAxxfvH0hHcWXKF2feedRYPfQ+spOi5mESTUeRChJX6JkQlmxdh66LGp9VDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266535;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266532;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ojL8LSyHYx7n2q3bS/hbZOHQU+Dnk/48be9Qesur2YA=;
-	b=DLDyRI+sNiVYJts/tKgTF6D2urWfUP2cd0DYhGfW4LrnV7DMx0omDSKi3pZHjlDs5z0G
-	 qECy24C1Lcp+Wlfc2EnQdKK4QNMLAgmQcN02ht08PyS6XfNZU/fwGBZw+xzmAQIhmP2o7
-	 MfhcbcaULTy38UxnbOGUUwc3rcs4s4AftP45qd8ivKwzEOTNsNANuKTv2C2ubfOsW7ICw
-	 kPHFtyjq35WLJCsYUgGN5D+d2dtSYzlPn13jR2hUvhQ/KtkmAe5j6MuGcORa0tig/Pmuo
-	 g0PjtgF4kApxTEv1DH25GMe+IadXEtZ1lWJJwjbfU6ZPuHnxJF9eXyYx6Xz/0u0r+1g==
+	bh=0ebvaDzbFuvla5gzUtMxx8z6IItHn60Y5RUV7bhTUtQ=;
+	b=3aNhgaSzZyf7yaSEt82rfhlMdPdd4wrwHKHKD2iH/gCcKOaKf4/+ylS4sERE7KDzl22W
+	 q2Hk9ci2wviJ70OI1Sq3+omCTEWeChcGQZR376Mjv3mMVHDu2LX5eCGanTDczpzFaxVug
+	 YzUe6a5kzbdbC8nRmsq9uDUYO/syWiPyeHQWwSzDBd2cZI3s4GYSCN6axlw27SiXkfEL6
+	 BDt6Aj6UIO78TT8ko69Bl5wnjYi7SU5svX/ZDQ5S64gzirfDMXV2uDLLc4c3jfDnpBFAy
+	 /jT+5xXBX0E6P9JdH+d8qQg7WoueWS44MX0eii2iWt2i+7q1Fdqlxtyowrnkge+6MJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rNN209ra;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 516B9606A682;
-	Mon, 14 Dec 2026 16:42:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 516B9606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rNN209ra
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F2D951758;
-	Mon, 14 Dec 2026 08:42:11 -0800 (PST)
-Received: from e144440.cambridge.arm.com (e144440.arm.com [10.2.199.104])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 20FCF3F628;
-	Mon, 14 Dec 2026 08:42:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797266534; bh=dBB7XLPTeGaBAz/IN4MzX46ZwvB0IgYJZX2MyjnbgxY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=rNN209raOvBH+ZvBqPfnW+GQ86hhiiAjlGZBLFFLx38zKdRM8BG+1zpw+GKXSxJil
-	 Sb3f4B8zU7RtQGwDav0+KeoFISjPIS7fMqzGHmGf0xaDjAJ4P+9IPfpqj5UJ9OsR+8
-	 pGvKqG91hz9V8lc/phGdccsO+xH8zi0nFl/PzNoM=
-From: Ryan Roberts <ryan.roberts@arm.com>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Nick Piggin <npiggin@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Dev Jain <dev.jain@arm.com>,
-	Linu Cherian <linu.cherian@arm.com>
-Cc: Ryan Roberts <ryan.roberts@arm.com>,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mm@kvack.org,
-	stable@vger.kernel.org
-Subject: [PATCH v1 01/14] mm/migrate_device: flush the TLB before dropping the PTL to split a folio
-Date: Mon, 14 Dec 2026 16:41:41 +0000
-Message-ID: <20261214164156.176202-2-ryan.roberts@arm.com>
+	dmarc=pass header.from=tu-dortmund.de;
+	spf=pass smtp.mailfrom=tu-dortmund.de;
+	arc=none smtp.remote-ip=129.217.128.51
+Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1331606A31D;
+	Mon, 14 Dec 2026 16:42:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1331606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
+Received: from simon-Latitude-5450.fritz.box ([129.217.186.90])
+	(authenticated bits=0)
+	by unimail.uni-dortmund.de (8.19.0.13/8.19.0.13) with ESMTPSA id 6BEGfdT6027513
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 17:41:43 +0100 (CET)
+From: Simon Schippers <simon.schippers@tu-dortmund.de>
+To: netdev@vger.kernel.org
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+        kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+        horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
+        rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
+        daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+        sdf@fomichev.me, j.koeppeler@tu-berlin.de,
+        wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
+        david.laight.linux@gmail.com, linux-kernel@vger.kernel.org,
+        linux-doc@vger.kernel.org, bpf@vger.kernel.org,
+        Simon Schippers <simon.schippers@tu-dortmund.de>
+Subject: [PATCH net-next v10 2/4] net: add dev->bql flag to allow BQL sysfs for IFF_NO_QUEUE/lltx devices
+Date: Mon, 14 Dec 2026 17:41:11 +0100
+Message-ID: <20261214164113.34508-3-simon.schippers@tu-dortmund.de>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214164156.176202-1-ryan.roberts@arm.com>
-References: <20261214164156.176202-1-ryan.roberts@arm.com>
+In-Reply-To: <20261214164113.34508-1-simon.schippers@tu-dortmund.de>
+References: <20261214164113.34508-1-simon.schippers@tu-dortmund.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,125 +62,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-migrate_vma_collect_pmd() replaces present PTEs with migration entries
-and batches the TLB flush across the PTEs it collects. Normally it
-flushes before releasing the page-table lock. If the walk encounters a
-large folio, however, it drops the lock to split that folio while a
-flush for earlier PTEs can still be outstanding.
+From: Jesper Dangaard Brouer <hawk@kernel.org>
 
-A concurrent zap can clear one of those migration entries without
-waiting for the locked source folio. Since the entry is non-present,
-clearing it does not itself require a TLB flush. A subsequent fault can
-then map a different page at the same address while another CPU can
-still read from the old page through its cached translation. This
-effectively breaks coherency and applies to at least x86 and arm64,
-(presumably all architectures are affected). Additionally, on arm64,
-installing the new mapping can also violate the architecture's
-break-before-make requirements.
+Virtual devices with IFF_NO_QUEUE or lltx are excluded from BQL sysfs
+by netdev_uses_bql(), since they traditionally lack real hardware
+queues. However, some virtual devices like veth implement a real
+ptr_ring FIFO with NAPI processing and benefit from BQL to limit
+in-flight data and reduce latency.
 
-Flush the collected range under the PTL before dropping it in either
-split path, as the normal exit already does. This ensures that a zap
-taking the same lock can remove a migration entry only after the old
-translation has been invalidated. On retry, start a new batch at the
-address of the folio that required splitting.
+Add a per-device 'bql' bitfield boolean in the priv_flags_slow section
+of struct net_device. When set, it overrides the IFF_NO_QUEUE/lltx
+exclusion and exposes BQL sysfs entries (/sys/class/net/<dev>/queues/
+tx-<n>/byte_queue_limits/). The flag is still gated on CONFIG_BQL.
 
-CPU 0 (device migration)   CPU 1 (same mm)          CPU 2 (same mm)
-========================   ======================   ====================
-                                                    VA -> A cached
-migrate_vma_collect_pmd()
-  Replace PTE for A with
-  a migration entry.
-  Drop PTL to split a
-  later folio. TLB flush
-  for VA still pending.
-                           madvise(MADV_DONTNEED)
-                             zap_nonpresent_ptes()
-                             Clear migration entry.
-                           Subsequent access faults:
-                             do_anonymous_page()
-                             Map VA -> B.
-                                                    Load VA using stale
-                                                    translation VA -> A.
-  Flush collected range.
+This allows drivers that use BQL despite being IFF_NO_QUEUE or lltx to
+opt in to sysfs visibility for monitoring and debugging. veth is the
+first user, later in this series.
 
-Fixes: 022a12deda53 ("mm/migrate_device: handle partially mapped folios during collection")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
+Signed-off-by: Jesper Dangaard Brouer <hawk@kernel.org>
+Tested-by: Jonas Köppeler <j.koeppeler@tu-berlin.de>
+Signed-off-by: Simon Schippers <simon.schippers@tu-dortmund.de>
 ---
- mm/migrate_device.c | 28 ++++++++++++----------------
- 1 file changed, 12 insertions(+), 16 deletions(-)
+ Documentation/networking/net_cachelines/net_device.rst | 1 +
+ include/linux/netdevice.h                              | 3 +++
+ net/core/net-sysfs.c                                   | 8 +++++++-
+ 3 files changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-index c2c5dbe603d8..dd03f6a6f667 100644
---- a/mm/migrate_device.c
-+++ b/mm/migrate_device.c
-@@ -256,18 +256,16 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
+diff --git a/Documentation/networking/net_cachelines/net_device.rst b/Documentation/networking/net_cachelines/net_device.rst
+index 7620d3fcb8dce..f11a78d95e326 100644
+--- a/Documentation/networking/net_cachelines/net_device.rst
++++ b/Documentation/networking/net_cachelines/net_device.rst
+@@ -170,6 +170,7 @@ unsigned_long:1                     change_proto_down
+ unsigned_long:1                     netns_immutable
+ unsigned_long:1                     fcoe_mtu
+ unsigned_long:1                     xdp_from_upper
++unsigned_long:1                     bql                                                                 netdev_uses_bql(net-sysfs.c)
+ struct list_head                    net_notifier_list
+ struct macsec_ops*                  macsec_ops
+ struct udp_tunnel_nic_info*         udp_tunnel_nic_info
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index d2d1371abe31d..0121e389dee39 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -2119,6 +2119,8 @@ enum netdev_reg_state {
+  *	@change_proto_down: device supports setting carrier via IFLA_PROTO_DOWN
+  *	@netns_immutable: interface can't change network namespaces
+  *	@fcoe_mtu:	device supports maximum FCoE MTU, 2158 bytes
++ *	@bql:		expose BQL sysfs although the device is IFF_NO_QUEUE or
++ *			lltx, must be set before register_netdevice()
+  *
+  *	@net_notifier_list:	List of per-net netdev notifier block
+  *				that follow this device when it is moved
+@@ -2546,6 +2548,7 @@ struct net_device {
+ 	 *	upper and can't be replaced or removed through this device.
+ 	 */
+ 	unsigned long		xdp_from_upper:1;
++	unsigned long		bql:1;
  
- 		if (ret == -EAGAIN)
- 			goto again;
--		if (ret == 0) {
--			if (unmapped)
--				flush_tlb_range(walk->vma, start, end);
-+		if (ret == 0)
- 			return 0;
--		}
- 	}
+ 	struct list_head	net_notifier_list;
  
--	ptep = pte_offset_map_lock(mm, pmdp, start, &ptl);
-+	ptep = pte_offset_map_lock(mm, pmdp, addr, &ptl);
- 	if (!ptep)
- 		goto again;
- 	lazy_mmu_mode_enable();
--	ptep += (addr - start) / PAGE_SIZE;
-+	start = addr;
-+	unmapped = 0;
+diff --git a/net/core/net-sysfs.c b/net/core/net-sysfs.c
+index 69e9966069b1f..5a64f83aac7b2 100644
+--- a/net/core/net-sysfs.c
++++ b/net/core/net-sysfs.c
+@@ -1985,10 +1985,16 @@ static const struct kobj_type netdev_queue_ktype = {
  
- 	for (; addr < end; addr += PAGE_SIZE, ptep++) {
- 		struct dev_pagemap *pgmap;
-@@ -312,16 +310,15 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
- 				if (folio != fault_folio)
- 					folio_get(folio);
- 				lazy_mmu_mode_disable();
-+				/* A zap and refault can replace our entries after unlock. */
-+				if (unmapped)
-+					flush_tlb_range(vma, start, addr);
- 				pte_unmap_unlock(ptep, ptl);
- 				ret = migrate_vma_split_folio(folio,
- 							  migrate->fault_page);
+ static bool netdev_uses_bql(const struct net_device *dev)
+ {
++	if (!IS_ENABLED(CONFIG_BQL))
++		return false;
++
++	if (dev->bql)
++		return true;
++
+ 	if (dev->lltx || (dev->priv_flags & IFF_NO_QUEUE))
+ 		return false;
  
--				if (ret) {
--					if (unmapped)
--						flush_tlb_range(walk->vma, start, end);
--
-+				if (ret)
- 					return migrate_vma_collect_skip(addr, end, walk);
--				}
+-	return IS_ENABLED(CONFIG_BQL);
++	return true;
+ }
  
- 				goto again;
- 			}
-@@ -361,16 +358,15 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
- 				if (folio != fault_folio)
- 					folio_get(folio);
- 				lazy_mmu_mode_disable();
-+				/* A zap and refault can replace our entries after unlock. */
-+				if (unmapped)
-+					flush_tlb_range(vma, start, addr);
- 				pte_unmap_unlock(ptep, ptl);
- 				ret = migrate_vma_split_folio(folio,
- 							  migrate->fault_page);
- 
--				if (ret) {
--					if (unmapped)
--						flush_tlb_range(walk->vma, start, end);
--
-+				if (ret)
- 					return migrate_vma_collect_skip(addr, end, walk);
--				}
- 
- 				goto again;
- 			}
+ static int netdev_queue_add_kobject(struct net_device *dev, int index)
 -- 
 2.43.0
 
