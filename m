@@ -1,55 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240947;
-	b=MG94NVxoY8cWahI/6vjQHo7AySHEECYDtm5BdEls0VEfp9NNgdZNsBetFQvt8IBb4QJk
-	 bTr9ZwyR0zyvNVq3a0ZYVJU7fO7lOqzEIPEmsYPV29rdRl7nRzSGHka+t8hC0bQMUJSeL
-	 kHvIn8tZGrbVYE5dk3HDNiOzE5EGnsGOqgWxWsWK8npISMiWvGdGuV3PfxtZTaFQ5ah0+
-	 PH4uql54i0LHeRubTY5Q1EkH8kcfjZUYQyT5SoDqg9R0VrQugcNy7d5XaZ6d8fMJ+kxny
-	 l2EVHS0nmNZPF8btab1Yw9EtmDdIlTGAxA/f/1PvQkLSRpZHmrxkhjmvw3rvvbT/TZg==
+	t=1797240959;
+	b=0gosqmZ6XlrnBirQQtwcuny69KtZU9VXHlvX5cWaKE6gsRU9dv/WKAHp01C5Hk5DfA2C
+	 +gbJMmtdlaukbc1xLTp/g+uA7vXcL6iXC0caLXK5/mzUgi6IXaiTaKog9Fr7kSPLTzcVg
+	 ecgk7Y3coTvHyFGV/kXBQH73DU1wYX10q+UXBJAadvYmJcI/ZREKkXQe/93Nd6riCkZoQ
+	 k+qDkf2wgi0LdpIQTc6m9QazSzhsUumiEcR4LwwiL+wcFTBBbLH24CDKz2o76NZLL6pD3
+	 kQB5rmXuLL1bfr+wmeHBIk8R/13/4k/HqfHzxbGmBTXZjOFfcfLyW04+/A7n0Ge581A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240947;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=4aIbKh/Sz2+wjkU6vIFvri7jYlOOuWYDKTG2cUHsyJo=;
-	b=UVWYgyYIl6l5TauWrRxxJWew+mKN/rXBaW1fep1xAWPqVYCPUyfojtOBEvLEojat/MEM
-	 5Z3nYLNYoyFjBBUxD8GTa6WTziE3odizFP/9Nayahx7ik4slpMmLJnmJ2w8jE7meVdOML
-	 fntFYdHYjEsEEk5VbYeOG1DtmQSxaMIxIMFLqFXxMezJad9D7CvnqOhzOk81NgABpIB52
-	 ZpNjM7rBvdNsajHfAydRlMrMYERVkaHnvyynHmdzRa180MVq53nH5XmJv2lUkhSOjtcWS
-	 W1X2sti6NuJu4KnpC2K6ZYN4vo7bgnP9nI7U06MP6URyZ7l8muk5v2NIc+drDd+qoaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240959;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=3oKewrbfwdeE2KT3ghzcSkTEDrFRfhkP3A9Gxnv0SgA=;
+	b=DIfKnPTjIuJF1NopXIqrIqdlh4vi6LhfSzw8FFJd5ZL/atBIxHpPHIT2RQ0z8rQU+A5L
+	 9SyB3/vCpdq9XjEOw6HywJQLq1kUNo2av+xCr5FVUbd7adqGeZHwYh87sJG3ggrVrAUVY
+	 D2dMHoL/M9T/Lmhf1VvVgRMYTr9B/MBaS+8H3e0SsV342LU3qPEyD1D5AQaviZbRdME/z
+	 cLJdWRuP1EYk9h30SqwCyzqXrZpKnShcE6I46Zowpt/fPsZiVGWnsCwmvbqZ0tuAXqlWl
+	 9p+jksqv1s/pgzpqOqlAkapX3EEWzJcVRnWCXa7iIA7jDvGOtK6FEtat8+MTmWR4kZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XmgfmhTQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="X7WjO8H/";
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82252606A31D;
-	Mon, 14 Dec 2026 09:35:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23473606A31D;
+	Mon, 14 Dec 2026 09:35:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23473606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XmgfmhTQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 573F91F00936;
-	Mon, 14 Dec 2026 09:35:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797240947;
-	bh=4aIbKh/Sz2+wjkU6vIFvri7jYlOOuWYDKTG2cUHsyJo=;
-	h=From:To:Cc:Subject:Date;
-	b=XmgfmhTQSkdIPtVKaJT34penjzG+Pz5dil1cuQnGFoir5ghuD8uTn3MdQJOEcddD/
-	 j75DLiGv04NMrYQXWxRg+ICaJSnqQ95eg7PAjTjsot2QGF532JrImtpOBQLy8XQVW3
-	 q24+WkPVMjPcgdZaHbV3fy6yrgrYSAJ05szthkA5I7VuTk59oJ7kkmmYNsDkaZY9We
-	 6/96hid/tbj8EnnOesXbwUsgv8Cj5sACk7MlxUmf1Bt7+zEzh41+dHZvOY3oFfcxIg
-	 8te1smn2o2b58Qc/O7+Up34rBnInLHo1qHRA2C6pnn6qtGAP5T1c8/LEWg+IWIVI7a
-	 ZBeS6bsQeIrjQ==
-From: Imre Kaloz <kaloz@kernel.org>
-To: Bjorn Helgaas <bhelgaas@google.com>,
-	linux-pci@vger.kernel.org
-Cc: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] PCI: Runtime-resume the bridge while rescanning a bus
-Date: Mon, 14 Dec 2026 10:35:41 +0100
-Message-ID: <20261214093541.2800-1-kaloz@kernel.org>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=X7WjO8H/
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7Ufxb3426775;
+	Mon, 14 Dec 2026 09:35:53 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=3oKewr
+	bfwdeE2KT3ghzcSkTEDrFRfhkP3A9Gxnv0SgA=; b=X7WjO8H/WEDagrZhj/Avfg
+	N45ceDILecOjvIv4GdhWZx3vQIoEnVmELMaQEhRqgFqMUWlNL6MmcxgMtKT7DhW2
+	joZ3mF1e9wz3TXKKmN1Nhxc7emFfQ/Y5GF08aqeKbDNpO2+82ryujwQNrQeDKeZD
+	N00qC0+6q+UgREn+sJpTD5PeQ7ch3ne4ZoD6zgcFQKoJHayUom0waRYZWc//peJ+
+	AGIgszjifDxeUUbw/rySPP5F50WcKemJdx9yxt0vlfrGg1lhPEJdMvKRrV3aXbvH
+	V9LKvm7NBXCgJBoVC7xg5y6yFjNTQeZOZtqgao8GzmK/Kl5zeTa4XumGtejG5KXw
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyem8frd-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 09:35:52 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7YHH21671480;
+	Mon, 14 Dec 2026 09:35:51 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3gv7rv-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 09:35:51 +0000 (GMT)
+Received: from smtpav06.dal12v.mail.ibm.com (smtpav06.dal12v.mail.ibm.com [10.241.53.105])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BE9Zoov25559336
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 14 Dec 2026 09:35:50 GMT
+Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8807A58055;
+	Mon, 14 Dec 2026 09:35:50 +0000 (GMT)
+Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9948A58043;
+	Mon, 14 Dec 2026 09:35:42 +0000 (GMT)
+Received: from [9.43.76.107] (unknown [9.43.76.107])
+	by smtpav06.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 14 Dec 2026 09:35:42 +0000 (GMT)
+Message-ID: <31e9fcf0-2d88-4c42-a2e5-c094a2e0a8fd@linux.ibm.com>
+Date: Mon, 14 Dec 2026 15:05:40 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,59 +86,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 5/6] net/iucv: don't linger when no task waits for the
+ close
+From: Hidayath Khan <hidayath@linux.ibm.com>
+To: Christian Brauner <brauner@kernel.org>,
+        Eric Dumazet
+ <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+        Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>,
+        Kuniyuki Iwashima <kuniyu@google.com>,
+        "David S. Miller"
+ <davem@davemloft.net>,
+        Al Viro <viro@zeniv.linux.org.uk>, netdev@vger.kernel.org,
+        linux-bluetooth@vger.kernel.org, linux-rdma@vger.kernel.org,
+        linux-s390@vger.kernel.org, virtualization@lists.linux.dev,
+        kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261209-work-net-linger-v1-0-d45eef1440b2@kernel.org>
+ <20261209-work-net-linger-v1-5-d45eef1440b2@kernel.org>
+ <6cdb36ca-9aee-4413-9129-21b4c80e6af0@linux.ibm.com>
+Content-Language: en-GB
+In-Reply-To: <6cdb36ca-9aee-4413-9129-21b4c80e6af0@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAzNyBTYWx0ZWRfX1yNq0ffOT1rR
+ k6rUWnMihpfAzV8vAsHdgj6i16STJEERD0c3D8OOXnvmZQvWQRwVrsc2w1DQGwxSQiwQsLWAzlj
+ uohmKi868WitcOCKEjKgOf1bjFcCh0M=
+X-Proofpoint-GUID: V_k-rK_wr0_bjaYWmkuQlSDQrCw7wp7D
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b1fb878 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
+ a=VwQbUJbxAAAA:8 a=urn_4E4jxN3HZ05yjDgA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: 5KnvLwn4k02IztQcb-u5cu1ZUy8MHQhd
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAzNyBTYWx0ZWRfX8qxq11YuUr5f
+ QqliQXbjOXk/6Ma/hGQAlJ6tcP9ccEF9V6snMiwgFHhljjiRdEyfNOxjJ4czUd1+b0pOqcq3BgU
+ ZHO2IRCOPQ3vhN7H3cVYssOcXL2r1+A4Sk24o6XvkTX8nFmK54niOY7emNyQD6gNB8q+AXb/IY3
+ rjbp1t9CSEfxkHMEJqWcx1kweRutTj7EPREr/0m7L0acbGNQ/auXplpQKvC3IjJWb5fDTiKoFXY
+ TeNSv9A4q/NS6/Cjt3brK7UfUy79SRvljwhMhh/Pz8wco8M0jYcQT0k716JyPx057QVN7yFVQ7b
+ NsAEVZ+uWv6bFM/C1iWJj1Gd7uhV9gnrMMGu3t7op/TK6lD1lukeZLHpri5S4HijfQUC6eteUUF
+ PMhtWVIOodeUFlXHqauUc29FFbaGac+/YmCLRaUC8v+CL9PPWKGTBgHu/l4euz5hHmBwL+f6cKh
+ Oge/UNxGwYwFdnWX3qQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140037
 
-Since commit dc421bb3c0db ("PCI: Enable runtime PM of the host bridge"),
-the host bridge of a pci_host_probe() host runtime-suspends once its last
-child is removed.  A later rescan adds the new devices active from
-pci_pm_init(), which the runtime PM core refuses under a suspended parent:
 
-  pci 0000:00:00.0: runtime PM trying to activate child device 0000:00:00.0 but parent (pci0000:00) is not active
+On 11/12/26 8:39 pm, Hidayath Khan wrote:
+>
+> On 10/12/26 4:17 am, Christian Brauner wrote:
+>> With SO_LINGER __iucv_sock_close() waits for the linger time instead of
+>> IUCV_DISCONN_TIMEOUT for the skbs that are still in transmission. Unlike
+>> the other protocols it does that for an exiting task as well and no
+>> signal can end that wait anymore. It also does it for a kernel thread
+>> that drops the last reference to the socket, e.g., the delayed_fput()
+>> work, which can't release any other file meanwhile. Nobody waits for the
+>> close in either case.
+>>
+>> Use sock_close_has_waiter() and don't wait longer than
+>> IUCV_DISCONN_TIMEOUT then, like for a socket without SO_LINGER.
+>>
+>> Found by reading the release functions of the other protocols. This
+>> wasn't triggered and the patch is only compile tested for s390.
+> Hi Christian,
+>
+> Thanks for covering af_iucv. The fix looks right to me.
+>
+> I agree with the point the AI review raised on 5/6.
+>
+> I will test it on z/VM (classic transport; it does not reproduce on
+> HiperSockets) next week and follow up with results and a review.
+Hi Christian,
 
-If the new device is a Root Port, the device below it is still added
-active, and enabling runtime PM on the Root Port then warns "Enabling
-runtime PM for inactive device with active children".
+Tested on z/VM with classic IUCV.
 
-Removing every device on the root bus of a pci-host-generic host through
-sysfs and writing /sys/bus/pci/rescan triggers both.
+Unpatched, a task that sets SO_LINGER to 20 s and exits without close()
+blocks in do_exit() for 20312 ms, and a SIGKILL after 1 s does not shorten
+it. With the patch, 2012 ms. A 1 s linger still gives 1045 ms, and an
+explicit close() from a live task still waits the full 20 s.
 
-In pci_rescan_bus(), hold a runtime PM reference on the bus bridge across
-the scan and device addition, as acpiphp does around its rescans.  No
-reference is taken for a bus without a bridge device, such as an SR-IOV
-virtual bus.
+Tested-by: Hidayath Khan <hidayath@linux.ibm.com>
 
-Fixes: dc421bb3c0db ("PCI: Enable runtime PM of the host bridge")
-Cc: stable@vger.kernel.org
-Signed-off-by: Imre Kaloz <kaloz@kernel.org>
----
- drivers/pci/probe.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Two things for the changelog. The task is unkillable while it waits, and
+sock_setsockopt() will store MAX_SCHEDULE_TIMEOUT, so the caller picks how
+long.
 
-diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-index d46c356871b2..589a4cfec83e 100644
---- a/drivers/pci/probe.c
-+++ b/drivers/pci/probe.c
-@@ -3518,9 +3518,18 @@ unsigned int pci_rescan_bus(struct pci_bus *bus)
- {
- 	unsigned int max;
- 
-+	/*
-+	 * New devices are added active, which needs an active parent, but
-+	 * the bridge may have runtime-suspended once its last child was
-+	 * removed.  bus->bridge is NULL on an SR-IOV virtual bus.
-+	 */
-+	if (bus->bridge)
-+		pm_runtime_get_sync(bus->bridge);
- 	max = pci_scan_child_bus(bus);
- 	pci_assign_unassigned_bus_resources(bus);
- 	pci_bus_add_devices(bus);
-+	if (bus->bridge)
-+		pm_runtime_put(bus->bridge);
- 
- 	return max;
- }
-
-base-commit: 96609a399e2d77626bd3c995a6d2dd3287031910
--- 
-2.47.3
-
+Thanks
+Hidayath
+>
+> Thanks,
+> Hidayath
+>>
+>> Fixes: eac3731bd04c ("[S390]: Add AF_IUCV socket support")
+>> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+>> ---
+>>   net/iucv/af_iucv.c | 2 ++
+>>   1 file changed, 2 insertions(+)
+>>
+>> diff --git a/net/iucv/af_iucv.c b/net/iucv/af_iucv.c
+>> index ce13fe3c85b5..9ff7d73312f2 100644
+>> --- a/net/iucv/af_iucv.c
+>> +++ b/net/iucv/af_iucv.c
+>> @@ -428,6 +428,8 @@ static void __iucv_sock_close(struct sock *sk)
+>>                   timeo = sk->sk_lingertime;
+>>               else
+>>                   timeo = IUCV_DISCONN_TIMEOUT;
+>> +            if (!sock_close_has_waiter())
+>> +                timeo = min(timeo, IUCV_DISCONN_TIMEOUT);
+>>               iucv_sock_wait(sk,
+>>                       iucv_sock_in_state(sk, IUCV_CLOSED, 0),
+>>                       timeo);
+>>
+>
