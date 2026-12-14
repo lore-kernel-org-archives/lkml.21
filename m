@@ -1,74 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797291441;
-	b=gT5fSzZGnodpnMkOJeg/gNs6Lkn4U99Q/efPdMuEErCj7CE6sXeT7+8JsXS2rRRsyoM/
-	 FzW1TgmktVyvBOXd7DLMpsAe4pM64j0fquY0ENgM82aTslUCZJduSfIBea4HRZyyRSeUB
-	 e6Kf1w8HcwjZCk+AJd7H4aiWuqG7TtJWr6czrYPJIS/0n6//0pyvLulk85R3vGM5MtvoO
-	 pWCZdXwebN800gpeT/2wUHXyqP0U2eeeoVwIbkBv0bljL4kEI67Q3N04xRt1NCCNZ6lcc
-	 OpMtdQFumVtaRg/10gaNNmL38FTntahdJjtrT/W/MXyfNHClh/Qg7phV8Tp2NSk/+1w==
+	t=1797291490;
+	b=oFx7WZy4x8vIv6tg9wPI/jizycegy4n38e8VsXjBwEtxbA2kTJbjLTBDovnzxabvq4yg
+	 h1jyGK8eRrzz7cMv7aQ9YfJe7Kh7ckTxOSZ5xPm1PfQzTy4CFqlSpQFZe67mXlk2wTwGj
+	 FY9BGb5fwuQj2RwzZXEm8pbd8EfNzBYIXA7zkJyUc3Nxa/rpFo6uoIhoi20vRaiGjoyJj
+	 Vte5sZd+OClUWGg1ulQOYMTyMMIxbiAQ8LbdFnxZtHlmMnTl5fwUbh7Cvi0AsoVES6RAl
+	 sBum5Sk4vxmjWqmYH1UB5g5j6ECISdTWLnIoFx70NgIzWT6ANfzIiLAUAlc56Bo5LyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797291441;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=132JN1FYOoJoxK0jQ0M2xLJBO66OLX50aDEw9OReIh4=;
-	b=vOh3sP1VKY/P/0AXp5y8jQVfdk5xsMUIfm9xEgKvC+YMFh3781BVTtfF7dMGDbH/SxxZ
-	 0J+B+k/xnaDyBAOE5iNvtOGIPlpaHS9TFaTrcejfD82DfSB87kgeWNvLB/faV5o/U9JVb
-	 /HmpRzzH9d1pWFIMM+MvXGGmsZEH84rqwEqBTsuI+XVkk3aW1BqI13Q6+IQjQTBILVOYY
-	 IC7HC3HfWt0zVg30ycE++BwgTNEC59DfUKguPD6rRL1AOZaLBXXyODuwJMQF8PJgW1Mto
-	 9onTn2LKLW0iMRKH4dRwSDiOHWos20xSkAAg8rEllJIBcIclcsBjb7ZphH8pQXTFS4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291490;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Debian-User;
+	bh=ODP7YuzUAvKFL/09dOvj8Q4fLZoOnnmwtgisUmPhtSU=;
+	b=aWdsGxgt/X6io1pPZAgkPAL3v0dTtyydOiTToC3c/QuKdkaIOVQDyYktzP1+yJ5rhHl/
+	 aU5boMNNt52kky+RBogFGIbm/aRWESoaRDUb1kt0Ep1YlEtqE61zoT7T9fUtgESPufx2g
+	 oQlChRBo1nMuhz8uvsguPAcOvHox3Xyh/TvUnsVA5Wt5vzruy5ujpAtWKw41NKxiO0clu
+	 wmOsJWkoNjO4DVYGV80AkMkoYWzhtyS174gFyQjT79NMemc/R1zXy7T/acR3Ha7sNeBmT
+	 lucpkZLT4vnLn3CF9FwnfEA2Z9nFzbNjiUBfdLPRmOGqHoqB6hofu1khAmYIFE0zUUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DV7OjZ2X;
-	arc=none smtp.remote-ip=74.125.82.70
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=mcWmZ+4O;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B153960A262A
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:37:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B153960A262A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AB3B606A31D;
+	Mon, 14 Dec 2026 23:38:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AB3B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DV7OjZ2X
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b56c696405so415113c88.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:37:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797291440; x=1797896240; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=132JN1FYOoJoxK0jQ0M2xLJBO66OLX50aDEw9OReIh4=;
-        b=DV7OjZ2X13t92K1yqEdTNEvt589lk6oEZNdbu1cjPOIX0yjEwH9q494VQGgkgWCcjh
-         zEiMBqaOwu3ipircdttQRyXVTz4LEOVJNhZxKskLjjem0Em4U/TP4PKS/hvJiObINiZ2
-         Fh3dkHygp5JlVKCSqGDl4P0c5H57/EJSqup+ky5VY79q76CEqpntJFdffm0vO+mHQ8om
-         5pPxUyIOHlbOrmQkJb7xyg1sMZ1VvTc3JCTmVhDm0rAF3fWAM66WmJv7KolvzePepa1q
-         vzy+2FT84kcuwNMtNLuwd2XLU1JtFr4qo68NRqUGIlZI5rCHFNCcTuqD7PnfloP/AWKd
-         Vsig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797291440; x=1797896240;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=132JN1FYOoJoxK0jQ0M2xLJBO66OLX50aDEw9OReIh4=;
-        b=dG5cLmNS1tShmeSHTXTqpNl5eLuBzkYZWbE2P3GoXVWOQtFz81MM6am+AJZK9hRqZE
-         BzEx0BoBh7KLvTxLR+LCrUFJBzRekmq/bvhd4OwIhr0AfTnjokCneSKnteokmYuzewGU
-         s2/clUacvm3OQ70woABVMG3tmZKCiW1q3XYPkcP98luLE+4NLid2LxnEjXUTIgTQzFzB
-         vmqS+1mXERmIX9X5e1DsJxk1Cj/km+vRDeHGBjVFfvr7NknydKPsHBouNRaQp32KZxLg
-         mt2l9wyvysajCojEvvUhpPAXbvbrPgXvZ38slgrEefQu92iNGpF24JjUAKZOio4P6UzA
-         rc+A==
-X-Gm-Message-State: APuU4Z/3Lxo6oQR3dVrLKro9Xskw3qcoDF20PjVCQKh+4JH4120v7umE
-	/iuOcrO2r9n82Dpz7FoqnH9x0mjTm1NlYCCn/0OjT+SaXg8gWnlFZOIY9YNe+ROECo8V1PJWJXx
-	9TbTvoAztTaitPfjePqg6Xunh7lzPVaZJquyfa2p9T5K81hb1TPnckKcwIXC+UM/5ABo3gA0OQ1
-	8o4G4IPCollOtjmigrgwKr4jxrEoHeO07Ug9Z/KtT1Z9u8K0hx3w==
-X-Received: from dlbbo35.prod.google.com ([2002:a05:7022:43a3:b0:1b5:b49b:ce13])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:8148:20b0:1b2:559b:67ed
- with SMTP id a92af1059eb24-1b783c1f6a3mr151441c88.26.1797291439444; Mon, 14
- Dec 2026 15:37:19 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:36:28 -0800
-In-Reply-To: <20261214233628.2800829-1-irogers@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=mcWmZ+4O
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=ODP7YuzUAvKFL/09dOvj8Q4fLZoOnnmwtgisUmPhtSU=; b=mcWmZ+4OneJTaQ/ZDDsuk3vZpm
+	8odL1/RW9iijOvKjDv7StgA6TZpt91awuSu+z9CAEJ48mSNbNTo2SLEGnLb00/LBZ8IHF3JiB2EF6
+	kWsmraq93mdFxiRJ1u+oPHbPcwfnggitTiMgk0QM38MDG9DHnbU1yd7TKDEfOyNHfYOB/Q/Fmn5R4
+	qX+IHQSygfL9PsKLoIEL+YxYVWQR4pGF7S3d/UsMOFA3vxtICkpe2rygBBU4/sI5f0auN+4ekAxTz
+	qndVJXggxZLpif6uUqrMQaV11fsJBQfz/5m9BvVv/4DGF2suGbSVKdn+vVAT4nRPjzEyOmVa3ymly
+	Z6QCx5gw==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <fourdollars@debian.org>)
+	id 1xdFcJ-0042pL-0y;
+	Mon, 14 Dec 2026 23:38:04 +0000
+From: Shih-Yuan Lee <fourdollars@debian.org>
+To: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>
+Cc: Andrea Righi <arighi@nvidia.com>,
+	linux-sound@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Shih-Yuan Lee <fourdollars@debian.org>
+Subject: [PATCH v4 0/2] ALSA: hda/cs420x: Add MacBook8,1 speaker and headset mic support
+Date: Tue, 15 Dec 2026 07:37:12 +0800
+Message-Id: <20261214233714.30393-1-fourdollars@debian.org>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,72 +69,76 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261214233628.2800829-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214233628.2800829-16-irogers@google.com>
-Subject: [RFC PATCH v4 15/15] MAINTAINERS: Add Minimal DWARF CFI stack
- unwinding entry
-From: Ian Rogers <irogers@google.com>
-To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	jremus@linux.ibm.com, acme@kernel.org, namhyung@kernel.org, 
-	dylanbhatch@google.com
-Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org, 
-	mingo@redhat.com, tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, 
-	x86@kernel.org, hpa@zytor.com, catalin.marinas@arm.com, will@kernel.org, 
-	mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	linux-riscv@lists.infradead.org, hca@linux.ibm.com, gor@linux.ibm.com, 
-	agordeev@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com, 
-	linux-s390@vger.kernel.org, arnd@arndb.de, linux-arch@vger.kernel.org, 
-	shuah@kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-perf-users@vger.kernel.org, wnliu@google.com, 
-	Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Debian-User: fourdollars
 
-Add a MAINTAINERS entry for Minimal DWARF CFI stack unwinding covering
-the core .eh_frame / .eh_frame_hdr bytecode interpreter and KUnit tests,
-the user-space PT_GNU_EH_FRAME VMA unwinder, and the deferred user-space
-CFI kselftest.
+This series adds speaker and 3.5 mm combo-jack headset microphone support
+for the 12-inch MacBook (MacBook8,1, Cirrus Logic CS4208 SSID 106b:6400).
 
-Also add arch/*/include/asm/unwind_user*.h to USERSPACE STACK UNWINDING
-so architectural unwind_user headers on x86, arm64, riscv, s390, and
-future ports are routed to the user-space unwinding maintainers.
+Per Takashi's suggestion, this series is now scoped strictly to Cirrus
+codec changes (sound/hda/codecs/cirrus/cs420x.c and models.rst); the
+generic HD-audio core lifecycle fixes from v3 will be submitted in a
+separate follow-up series.
 
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- MAINTAINERS | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Patch 1/2 adds the MacBook8,1 CS4208 TDM digital speaker fixup (NID 0x1d /
+converter 0x0a, GPIO0 amplifier power, { FL, FR, NA, NA } channel map, and
+disabled analog-to-SPDIF sharing).
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index aa5ea0090cb6..efab106fe510 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -9487,6 +9487,16 @@ Q:	http://patchwork.linuxtv.org/project/linux-media/list/
- F:	drivers/media/usb/dvb-usb-v2/dvb_usb*
- F:	drivers/media/usb/dvb-usb-v2/usb_urb.c
- 
-+DWARF CFI STACK UNWINDING
-+M:	Ian Rogers <irogers@google.com>
-+L:	linux-trace-kernel@vger.kernel.org
-+L:	linux-kernel@vger.kernel.org
-+S:	Maintained
-+F:	include/linux/unwind_dwarf_cfi.h
-+F:	kernel/unwind/dwarf_cfi*.c
-+F:	kernel/unwind/user_cfi.c
-+F:	tools/testing/selftests/perf_events/unwind_user_cfi.c
-+
- DYNAMIC DEBUG
- M:	Jason Baron <jbaron@akamai.com>
- M:	Jim Cromie <jim.cromie@gmail.com>
-@@ -29280,6 +29290,7 @@ USERSPACE STACK UNWINDING
- M:	Josh Poimboeuf <jpoimboe@kernel.org>
- M:	Steven Rostedt <rostedt@goodmis.org>
- S:	Maintained
-+F:	arch/*/include/asm/unwind_user*.h
- F:	include/asm-generic/unwind_user*.h
- F:	include/linux/unwind*.h
- F:	kernel/unwind/
+Patch 2/2 adds asynchronous 3.5 mm TRRS headset microphone polarity
+detection (CTIA / OMTP / 3-pole headphone) on pin 0x18 via the CS4208
+HS3/HS4 impedance detector.
+
+Changes in v4:
+- Drop the generic HD-audio core patch (bind.c/jack.c) from this series
+  so Cirrus-specific changes can be reviewed and merged independently.
+- Patch 1/2:
+  - Check is_jack_detectable() in cs4208_mb81_hp_present() so
+    jack_detect=0 configurations do not treat phantom jacks as plugged.
+  - Access spec->gen.multiout.share_spdif_kctl directly instead of
+    snd_hda_find_mixer_ctl(), and emit SNDRV_CTL_EVENT_MASK_INFO | VALUE
+    after clearing share_spdif.
+- Patch 2/2:
+  - Register the lifecycle device as SNDRV_DEV_JACK (after CS4208 jacks)
+    instead of SNDRV_DEV_CONTROL, which snd_device_free_all() skips in
+    pass 1, so hs_detect_work is always drained before CS4208 jack free.
+  - Make cs4208_mb81_dev_disconnect() strictly non-blocking to avoid
+    deadlocking when azx_acquire_irq() invokes snd_card_disconnect()
+    synchronously under bus->core.cmd_mutex; drain synchronously only in
+    .dev_free() and cs_remove().
+  - Track mb81->hs_detected so normal runtime resume restores the cached
+    HS switch immediately without re-running destructive impedance
+    detection (avoiding mid-stream capture dropouts and D0 wake inflation)
+    while still re-detecting on boot, S3/S4 resume, and D3 insertions.
+  - Re-check hs_stopping inside hs_mutex in cs4208_mb81_hp_cb().
+  - In cs4208_mb81_hs_detect_work(), preserve the debounce PM reference
+    and defer if a newer debounced timer is already pending after waking
+    from snd_hda_power_up(); move non-blocking cancel_delayed_work()
+    under hs_mutex across hp_cb(), cs_suspend(), and cs_init().
+  - In cs4208_mb81_hs_detect_locked() out_abort, preserve hs_mic_present
+    on bus read errors instead of clearing it without syncing the jack.
+
+Testing and tooling note:
+- Runtime-tested on MacBook8,1 (CS4208 SSID 106b:6400) via DKMS: cold
+  boot auto-match, 4ch TDM speakers, read-only IEC958 Default PCM switch,
+  TRRS headset mic detection/plug-unplug, runtime PM, and S3
+  suspend/resume.
+- Compile-tested per commit with W=1 under CONFIG_PM=y and CONFIG_PM=n;
+  checkpatch.pl --strict clean.
+- Concurrency and lifecycle fixes were cross-checked with a Promela/SPIN
+  model and automated review tooling (sashiko).
+
+Link: https://lore.kernel.org/linux-sound/20261209143431.19529-1-fourdollars@debian.org/
+
+Shih-Yuan Lee (2):
+  ALSA: hda/cs420x: Add CS4208 TDM speaker fixup for MacBook8,1
+  ALSA: hda/cs420x: Support headset mic type detection on MacBook8,1
+
+ Documentation/sound/hd-audio/models.rst |   2 +
+ sound/hda/codecs/cirrus/cs420x.c        | 949 +++++++++++++++++++++++-
+ 2 files changed, 945 insertions(+), 6 deletions(-)
+
+
+base-commit: b3edb5894c81528937dcd2f9d8e61072d1a98f04
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+2.39.5
