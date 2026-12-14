@@ -1,101 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797218059;
-	b=P/bWUps9xsgBXXk8tm0zqyYQY096TJA4R5M31c/2OpuPIRcL+L5OYg8NEiL0ZBsAOGjz
-	 jpqLJXFJYLy2EY8n9LII2xVQDETZsBY1jMmPvB3bnl8Be3supVbc3+CmDx4mcW35+T9C3
-	 1/YKi7D/ZSr17nqGQFz1XdYeAjT8dDm2J+v6VtFqdewfe1dsUk0zon3J4dKuEu7+lXzc1
-	 S6j5EWgsXaVKzTG4l1rnEQAUZ4nEXwIqIfnyninri1Tmb5z2osjozrRKMPWkAxEOjA6pi
-	 7EX7shQkIGRcaURRUxZNXjwzkfTuxBU6RMCJYZnDWs+otdhcYjBViMjelqYlxE2F09A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797218059;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=yib3tt+vmk7F4hKyj6N+rYu4QqxUUsWlip2cbtBTVLI=;
-	b=efutTl7fOXL3tZvJKsmnGQKhuTcLqrEMOLHy7O5sW9uwqgseQuIVZvxfRQIgVoClTMRl
-	 U/8txx4G2nAzovth0r5nlsm+XAoAbGpk4OJuddDLNdld4LuHUk+AImQVatnsyGnfJR0Om
-	 Q2GX0a99TGBhU5QfXS5Gcl72f36XpBVJBzE9eaSEw3d6dE06zVS7AdqFwOkWmTi6UF/qc
-	 Tb9K/KMmv/foFP1J2zFeE8HdJ+I9+kgoOoVIRtpUthNL3SWW/NzyXkVTffrMeQDEJW11+
-	 FzelTRKe32pLPqa8QtfbZEZlvDxdvpyMuSLTL3yto/QFodPkqJb9F3nIKABHw0nseKw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=S9PNhCok;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797218157;
+	b=pPDhJHhnEcDRuEUDQ0YdlW/A0dB9DlGtw5QBpY4G9xihVc4Cj+VbK5gCFm+RjRvJGsgR
+	 ExtjdrEJ03xMkjgeSjadMzw+8dBNfSzz7gc+/qa6WPKbX1xOOF9vEeoEqSLdzJmfrPLZT
+	 K+DQbzLwgyMB5EpYzyLQrMCEwzOhXsjd3CZi6lbX3p7Eyt2wMF7Rl1VRlR2sW0J+EiP/j
+	 jIIkZ7doB/s7n1lWuT7ZCqdCD9PRXG7CLXwd4BA0k8M7MsTiBicJDjPom4uD5421Nz6SD
+	 TR10lKYeP4csWlEoUFyp4OjIHhjLmjADfC5aurJE0P7MngL20pYJXlhxQ9ZsqnylXkQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797218157;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=fnHW+lswWTOUUnn2GUZXRAjY0HzguDwk4lRmpqiOX10=;
+	b=m2/jZeiHiBjim1drsIjbNSRimtQ/yoMqw3uoYhAuG+gGMIIlMVDiW4hHk6dW3c+rc5f1
+	 uAfs7V3Ebpll2Q8qKpGOodfEO7AIJ8Eo1jkmPiCLkWjhGHKEUY2k8jRXjNDEy79UUivG2
+	 PGI06mO6AVuZ+IC9OGNriqGNk0PlfquvrY/FvIGxNti9cVPNgIgWz62dfAQqB7+my5pt8
+	 E+GOOCzNJstl/21OpkyVi4TTqAbDK+zXxgv0c7+OhnzbvE5D0XWrhgNfA0T1zWMSq7Ni0
+	 zuH+xY0/KWxv0GzQLfyoelPdYs6QOsvEQFmJfAn/ZgZUUpkSG+rx5Oqx2DA8Vh4Ww9g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=FAsUBcrk;
+	arc=none smtp.remote-ip=35.89.44.37
+Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62830606A338
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:14:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62830606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BB9A606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:15:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BB9A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=S9PNhCok
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce146f2b8f9so1164082a12.2
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 19:14:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797218059; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fcTWyDcokzH1uZr6BNa+IWfzEnX6e+7o35Yv7E8SGw7hEuT1EnLkWDphNIDWiBIII6
-         suSBgqjIzsdvnTVhbzjXjJB4g7vYv/tcaLe0p+jsmDcK/iEVAHFYEGDzowBkHctxB/QF
-         89AFUNCY24CyftKeBoeLT+UI2NJtzL5FZOZlid59tvOOC0OGnFsci7ibxzftP4QvrRyW
-         EH78mzz/6VP9lEPcclAo5+X8wayxpLr7G+c6eS0uX78vdeguErP205K/r6UUOBlETYK+
-         ybI+8HNRYRWqmkL/B8sPUnZSa+FxM5qO7ei9qZp21j9UbiLItCg97/xbpQn/MWNUrJ5w
-         HEPA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=yib3tt+vmk7F4hKyj6N+rYu4QqxUUsWlip2cbtBTVLI=;
-        fh=67C3zdzEij3DxlPOMGq5+nAqqeFXJjRjDp0F53RelPE=;
-        b=rh+RH1ORkuuWyNB4g9eiLl05+KvsXCOlSuVu91HP2NBYbNawUJVoDD4RM1AfmJWYg/
-         2XtcP3nKEnUUMAIKmUUEo9p6VCnY5yK9Bxi+EU2QSr0Ev3n1Gayk5kWTmFdwibdZvq3H
-         2fqVpFaJCM0qcZBdj5jYIaqkoN33lpqsmDUVf+HW8kaxD74DmiWo5fxrRypvcv7b7oRD
-         Hx1RczLRhO7oTC3k0O1MFMLwkwoK5vp0n6tho6V0Z3DninCIIODuLqiK3Y4hlB2YWrxa
-         U3Gl2ZNfnoQRV8AphpbJslM/kH3vj+X0fYhMzN0KLHfmtzw2tibTLy2CZwi7YsXwNWLy
-         bpng==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1797218059; x=1797822859; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yib3tt+vmk7F4hKyj6N+rYu4QqxUUsWlip2cbtBTVLI=;
-        b=S9PNhCokfnhj6vXk6VYFOQ66uE5Z3lLkI4QhZ+tXdn/fYsCpTIMe37Z384f9b47iJr
-         ieyL6MxBSW7hgowuYmqS4CuEY1heBZzMRw5oIFenkZCI/jmuHXp6pZHUR+RMt9n7+3Dr
-         rtlz4hRtcJronSyYG/meJKaWYavwv2aI4mXr2NhWl8vAUICehkKXRGXixInGrin9c/nG
-         zX41/cM1CQ3hWZh4r4DgmqvJ9QJw1N/y3Rg7WJhrTlltbb2uHpa1H6QAWcKekHNS4Pee
-         JTkd3TMMiuLZ/1bnVwm+k54UoZp4q3+hAjCx9J8bdXwir1WhbCGafmJ4fXTqnulLg2ji
-         8jMg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797218059; x=1797822859;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yib3tt+vmk7F4hKyj6N+rYu4QqxUUsWlip2cbtBTVLI=;
-        b=FLE0gkhvXl8Tlmjm+CDab/qfAi/fP0aGHkMebbxNJ2iTyfUp6MRGMDhc3kOVhfAapL
-         MvjcdGPIx1kqVRe/UESqVcfbdS9+1dQPney5t2lDYLu2+vE3FD1CSO3xl5cKgduaGzlY
-         Gb7Q+D0MXV6twVnEumMymytVO/7j88ft8izgW4kMs19np6xxYTiZlp1R41twmG+AlJBa
-         RRKnYyLxE2NiHc1q7W8qKYvzO5nC1g+P7xlex3cVzKoCw/K/f3aKLqxwHKOjvIvn+zWf
-         aMkDmzqfRhwGUHil35ySPMuAP3Q7sMjKRfZ5qcvFkNyya3TS3wUV03y2jA+RgwqaNc70
-         ofKg==
-X-Forwarded-Encrypted: i=1; AL+hErG8w1j1DRxujJmfqGEbXMkCzp+ZF8W0tVRPFfaHSbjlSeAfueqYV4gdGgery2g74C0TTKpPVgtphAJVpCQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE4Y2m6vcfB74dQMYe0OE0HxAd940wRXOB2U/CCf07IeWoeP9By
-	ItoLZvSAxRaz8r3eCqqlt2zY+C8NU+XOJ+SaPtoS9FsBA0hsYX7tqOVKJ4gzOFHGgiOW2njy0oA
-	czrXmGhnxOH4tQr3Szwhr6Ew9mOH7c4Bb8PGUEIRBTkEhqSVrpgRDJ+Fk
-X-Gm-Gg: AZFdTZc3KoouCzjISa8gok5mJfWIxmG0uvOiqphSWih6BQaPDi5zXriVgVV0oEh+PRH
-	LIpirrbtOcn6u/M1kOqbWaT9NFnn+tENZctASjgWbwildK32YxnNBM0mtSCxvnFzD4O+CcjtZJF
-	w0Du6gsF8zR0OkXa0gt/rTnb2irENA8zG0NdQT5CcOMLgegCYgsMz06nzSwduPp1bb3anMf3Hco
-	M+qcBzf7vBIlIorgyNdGqlSsxHT0eT+awffNuX4qF/L/aZ78xzi6jZ+FB0mYuE7OSwpn3Apl5wT
-	cRpUO8vT4ndYBtAS8mkgt4hFqQ4RiWuYIG7EV/o7xb/NdQRFwybQ3ZnDPvKik2D+x+gGmGWsTKc
-	mEKGopasRsyVt7/BHPAozovmVsDqnhuNa6ACfvnBBxUo4raZdLewtOYJP9qM/fOdFCiRd6kZI0K
-	Qe650RVE9yQ7CtrTTNrMjIOwkk8IdF
-X-Received: by 2002:a17:90b:3f4c:b0:3a7:b260:9ced with SMTP id
- 98e67ed59e1d1-3b8ea012902mr3435601a91.58.1797218058683; Sun, 13 Dec 2026
- 19:14:18 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=FAsUBcrk
+Received: from eig-obgw-6003b.ext.cloudfilter.net ([10.0.30.175])
+	by cmsmtp with ESMTPS
+	id ceb6xg6roVK9UcwXcxha3l; Mon, 14 Dec 2026 03:15:56 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id cwXcxhEDHXduOcwXcxLjWB; Mon, 14 Dec 2026 03:15:56 +0000
+X-Authority-Analysis: v=2.4 cv=Xe2JzJ55 c=1 sm=1 tr=0 ts=6b1f5f6c
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=Ez5zhwj1nUogmxwm9jkA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=fnHW+lswWTOUUnn2GUZXRAjY0HzguDwk4lRmpqiOX10=; b=FAsUBcrk6wcQ
+	C67nZ1Y9e81Gds3wp/cm8kooe2q78U6WUTx6iAdXgxeoUQpVihWj3a3f0jPbK7hJA6YgiPXflajvV
+	CB8/OXOLzK/w9CPxEQYtE8HIJpjug0eQOTGulo0r7B6JWfFB4mwE1b8jijd2Tos4muGVI2MFkLqPP
+	raY6u7cHHOIUzu3Qd7vqCzYyT29tQDe/QHQekLQOKJqAct7yR8wm4pnZWtv/Lccu8KcnlVaCwl8EX
+	fU663HfnvL9s4S6eEJxjCx5zIDdL/0yxZTFYglY3EuYoUQnM0iotLEhUwVwAfVKcr1r81FfoHoEm9
+	0HITyRgHFyD4JpNX1Yrz2A==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:40902)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xcwXb-000000003NK-3POT;
+	Mon, 14 Dec 2026 08:45:55 +0530
+Message-ID: <1fe5866b-4718-4ac5-9626-d853503fb99d@roeck-us.net>
+Date: Sun, 13 Dec 2026 19:15:54 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,141 +75,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261117101845.2523770-1-mic@digikod.net> <20261117101845.2523770-2-mic@digikod.net>
- <CAHC9VhR=nDNKhGs8zJb1aR+7WUXKb+vdcwKAkUxJhRFuiUkCNA@mail.gmail.com>
- <CAHC9VhSAZakZQjppT9ki75fgzMn5RfE+WFh+jREJU28kNa+g_g@mail.gmail.com> <axwoL9x/q2WJSkvN@hallyn.com>
-In-Reply-To: <axwoL9x/q2WJSkvN@hallyn.com>
-From: Paul Moore <paul@paul-moore.com>
-Date: Sun, 13 Dec 2026 22:14:05 -0500
-X-Gm-Features: Aa3M54rUax5GgyRil617B-7fzA9zaNXjMBE4yAhFf7WnrkFumgowA9xi0hfX-4Q
-Message-ID: <CAHC9VhTV=HD4sOb1YhAJ6Q196DLYLYRUW9mc_4uo+1OyTdPFng@mail.gmail.com>
-Subject: Re: [PATCH v2 1/6] lsm: Add a capable_lsm hook for capabilities
- guarding an LSM's policy
-To: "Serge E. Hallyn" <serge@hallyn.com>
-Cc: =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	Casey Schaufler <casey@schaufler-ca.com>, Georgia Garcia <georgia.garcia@canonical.com>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	James Morris <jmorris@namei.org>, John Johansen <john.johansen@canonical.com>, 
-	=?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
-	Stephen Smalley <stephen.smalley.work@gmail.com>, Christian Brauner <brauner@kernel.org>, 
-	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, apparmor@lists.ubuntu.com, 
-	bpf@vger.kernel.org, kernel-team@cloudflare.com, linux-kernel@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] hwmon: (surface_fan) Expose fan1_min when
+ minimum-speed command is supported
+To: Emfox Zhou <emfox@debian.org>
+Cc: Maximilian Luz <luzmaximilian@gmail.com>, Ivor Wanders
+ <ivor@iwanders.net>, linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org,
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
+ sashiko-reviews@lists.linux.dev
+References: <20261213163100.1193405-1-emfox@debian.org>
+ <sashiko-outbox-266975@kernel.org>
+ <fc9999e4-59b4-488f-9990-c3f0a609c10d@roeck-us.net>
+ <3970fc1b-8609-46f6-a9e1-8f3e9019f653@roeck-us.net>
+ <cdad1b2aca0d534a7cccc23b0934e5aa@debian.org>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ xsFNBE6H1WcBEACu6jIcw5kZ5dGeJ7E7B2uweQR/4FGxH10/H1O1+ApmcQ9i87XdZQiB9cpN
+ RYHA7RCEK2dh6dDccykQk3bC90xXMPg+O3R+C/SkwcnUak1UZaeK/SwQbq/t0tkMzYDRxfJ7
+ nyFiKxUehbNF3r9qlJgPqONwX5vJy4/GvDHdddSCxV41P/ejsZ8PykxyJs98UWhF54tGRWFl
+ 7i1xvaDB9lN5WTLRKSO7wICuLiSz5WZHXMkyF4d+/O5ll7yz/o/JxK5vO/sduYDIlFTvBZDh
+ gzaEtNf5tQjsjG4io8E0Yq0ViobLkS2RTNZT8ICq/Jmvl0SpbHRvYwa2DhNsK0YjHFQBB0FX
+ IdhdUEzNefcNcYvqigJpdICoP2e4yJSyflHFO4dr0OrdnGLe1Zi/8Xo/2+M1dSSEt196rXaC
+ kwu2KgIgmkRBb3cp2vIBBIIowU8W3qC1+w+RdMUrZxKGWJ3juwcgveJlzMpMZNyM1jobSXZ0
+ VHGMNJ3MwXlrEFPXaYJgibcg6brM6wGfX/LBvc/haWw4yO24lT5eitm4UBdIy9pKkKmHHh7s
+ jfZJkB5fWKVdoCv/omy6UyH6ykLOPFugl+hVL2Prf8xrXuZe1CMS7ID9Lc8FaL1ROIN/W8Vk
+ BIsJMaWOhks//7d92Uf3EArDlDShwR2+D+AMon8NULuLBHiEUQARAQABzTJHdWVudGVyIFJv
+ ZWNrIChMaW51eCBhY2NvdW50KSA8bGludXhAcm9lY2stdXMubmV0PsLBgQQTAQIAKwIbAwYL
+ CQgHAwIGFQgCCQoLBBYCAwECHgECF4ACGQEFAmgrMyQFCSbODQkACgkQyx8mb86fmYGcWRAA
+ oRwrk7V8fULqnGGpBIjp7pvR187Yzx+lhMGUHuM5H56TFEqeVwCMLWB2x1YRolYbY4MEFlQg
+ VUFcfeW0OknSr1s6wtrtQm0gdkolM8OcCL9ptTHOg1mmXa4YpW8QJiL0AVtbpE9BroeWGl9v
+ 2TGILPm9mVp+GmMQgkNeCS7Jonq5f5pDUGumAMguWzMFEg+Imt9wr2YA7aGen7KPSqJeQPpj
+ onPKhu7O/KJKkuC50ylxizHzmGx+IUSmOZxN950pZUFvVZH9CwhAAl+NYUtcF5ry/uSYG2U7
+ DCvpzqOryJRemKN63qt1bjF6cltsXwxjKOw6CvdjJYA3n6xCWLuJ6yk6CAy1Ukh545NhgBAs
+ rGGVkl6TUBi0ixL3EF3RWLa9IMDcHN32r7OBhw6vbul8HqyTFZWY2ksTvlTl+qG3zV6AJuzT
+ WdXmbcKN+TdhO5XlxVlbZoCm7ViBj1+PvIFQZCnLAhqSd/DJlhaq8fFXx1dCUPgQDcD+wo65
+ qulV/NijfU8bzFfEPgYP/3LP+BSAyFs33y/mdP8kbMxSCjnLEhimQMrSSo/To1Gxp5C97fw5
+ 3m1CaMILGKCmfI1B8iA8zd8ib7t1Rg0qCwcAnvsM36SkrID32GfFbv873bNskJCHAISK3Xkz
+ qo7IYZmjk/IJGbsiGzxUhvicwkgKE9r7a1rOwU0ETofVZwEQALlLbQeBDTDbwQYrj0gbx3bq
+ 7kpKABxN2MqeuqGr02DpS9883d/t7ontxasXoEz2GTioevvRmllJlPQERVxM8gQoNg22twF7
+ pB/zsrIjxkE9heE4wYfN1AyzT+AxgYN6f8hVQ7Nrc9XgZZe+8IkuW/Nf64KzNJXnSH4u6nJM
+ J2+Dt274YoFcXR1nG76Q259mKwzbCukKbd6piL+VsT/qBrLhZe9Ivbjq5WMdkQKnP7gYKCAi
+ pNVJC4enWfivZsYupMd9qn7Uv/oCZDYoBTdMSBUblaLMwlcjnPpOYK5rfHvC4opxl+P/Vzyz
+ 6WC2TLkPtKvYvXmdsI6rnEI4Uucg0Au/Ulg7aqqKhzGPIbVaL+U0Wk82nz6hz+WP2ggTrY1w
+ ZlPlRt8WM9w6WfLf2j+PuGklj37m+KvaOEfLsF1v464dSpy1tQVHhhp8LFTxh/6RWkRIR2uF
+ I4v3Xu/k5D0LhaZHpQ4C+xKsQxpTGuYh2tnRaRL14YMW1dlI3HfeB2gj7Yc8XdHh9vkpPyuT
+ nY/ZsFbnvBtiw7GchKKri2gDhRb2QNNDyBnQn5mRFw7CyuFclAksOdV/sdpQnYlYcRQWOUGY
+ HhQ5eqTRZjm9z+qQe/T0HQpmiPTqQcIaG/edgKVTUjITfA7AJMKLQHgp04Vylb+G6jocnQQX
+ JqvvP09whbqrABEBAAHCwWUEGAECAA8CGwwFAmgrMyQFCSbODQkACgkQyx8mb86fmYHlgg/9
+ H5JeDmB4jsreE9Bn621wZk7NMzxy9STxiVKSh8Mq4pb+IDu1RU2iLyetCY1TiJlcxnE362kj
+ njrfAdqyPteHM+LU59NtEbGwrfcXdQoh4XdMuPA5ADetPLma3YiRa3VsVkLwpnR7ilgwQw6u
+ dycEaOxQ7LUXCs0JaGVVP25Z2hMkHBwx6BlW6EZLNgzGI2rswSZ7SKcsBd1IRHVf0miwIFYy
+ j/UEfAFNW+tbtKPNn3xZTLs3quQN7GdYLh+J0XxITpBZaFOpwEKV+VS36pSLnNl0T5wm0E/y
+ scPJ0OVY7ly5Vm1nnoH4licaU5Y1nSkFR/j2douI5P7Cj687WuNMC6CcFd6j72kRfxklOqXw
+ zvy+2NEcXyziiLXp84130yxAKXfluax9sZhhrhKT6VrD45S6N3HxJpXQ/RY/EX35neH2/F7B
+ RgSloce2+zWfpELyS1qRkCUTt1tlGV2p+y2BPfXzrHn2vxvbhEn1QpQ6t+85FKN8YEhJEygJ
+ F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
+ FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <cdad1b2aca0d534a7cccc23b0934e5aa@debian.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xcwXb-000000003NK-3POT
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:40902
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 2
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfGp1DqJ+V2oU9XTNmnrLS2OdxapMRjDTk19nIU/0dvja7p0mEgl3csBiXQLu+9IQY8aMvHcIKY0Hhv4IYfa7GXBxsmozZOI8VWn+aV7tdDv+L7gUTVmk
+ 69yQDmZhAuJpFYxv7/IVOO5MNv2QYE2TkPreC/GJyIuX3y2IQGB8Zdc437H6c9VnMuHjK/7UXmFILxcrm9hES4diuas4dujJSe5x4s9zK7ITHFA6jGnlgCGN
 
-On Fri, Dec 11, 2026 at 11:43=E2=80=AFAM Serge E. Hallyn <serge@hallyn.com>=
- wrote:
-> On Fri, Dec 11, 2026 at 10:54:39AM -0500, Paul Moore wrote:
-> > On Fri, Dec 11, 2026 at 10:47=E2=80=AFAM Paul Moore <paul@paul-moore.co=
-m> wrote:
-> > > On Tue, Nov 17, 2026 at 5:18=E2=80=AFAM Micka=C3=ABl Sala=C3=BCn <mic=
-@digikod.net> wrote:
-> > > >
-> > > > AppArmor, Smack and SELinux check the capabilities that guard their=
- own
-> > > > policy (e.g. CAP_MAC_ADMIN, CAP_MAC_OVERRIDE, or CAP_SYS_PTRACE for
-> > > > Smack's ptrace rule) with cap_capable(), usually followed by their =
-own
-> > > > internal check.  They use cap_capable() instead of capable() on pur=
-pose:
-> > > > other stacked LSMs should not have to authorize these capabilities,
-> > > > which may mean something else for their security model.  This also =
-hides
-> > > > these capability uses from LSMs that restrict capability use in gen=
-eral:
-> > > > a Landlock domain that denies CAP_MAC_ADMIN does not prevent a proc=
-ess
-> > > > from managing AppArmor policy.
-> > > >
-> > > > Add security_capable_lsm() for these checks, and a capable_lsm hook=
- that
-> > > > it calls after cap_capable().  Only LSMs that implement this new ho=
-ok
-> > > > see these checks, so LSMs that only implement the capable hook are =
-still
-> > > > not asked about another LSM's policy, and the calling LSM's own cap=
-able
-> > > > hook is not called.  The hook gets the LSM_ID_* of the LSM whose po=
-licy
-> > > > the capability guards, so that BPF LSM programs can tell these chec=
-ks
-> > > > apart, and so that an LSM calling the helper can recognize its own
-> > > > checks.  Landlock implements this hook in the next commit.
-> > > >
-> > > > The new hook changes nothing for current users of the capable hook,=
- and
-> > > > only adds a new BPF LSM attach point.  Calling every capable hook e=
-xcept
-> > > > the caller's would not keep this property: BPF LSM programs attache=
-d to
-> > > > the capable hook would start seeing, and could deny, these checks a=
-fter
-> > > > a kernel update, and the other MAC LSMs would be asked about anothe=
-r
-> > > > LSM's policy again.  A new CAP_OPT_* flag for these checks would ha=
-ve
-> > > > the same effect on BPF LSM programs, and would require every MAC LS=
-M to
-> > > > explicitly ignore the flagged checks.
-> > > >
-> > > > Cc: Casey Schaufler <casey@schaufler-ca.com>
-> > > > Cc: G=C3=BCnther Noack <gnoack@google.com>
-> > > > Cc: John Johansen <john.johansen@canonical.com>
-> > > > Cc: KP Singh <kpsingh@kernel.org>
-> > > > Cc: Matt Bobrowski <matt@bobrowski.net>
-> > > > Cc: Paul Moore <paul@paul-moore.com>
-> > > > Cc: Serge Hallyn <serge@hallyn.com>
-> > > > Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-> > > > Signed-off-by: Micka=C3=ABl Sala=C3=BCn <mic@digikod.net>
-> > > > ---
-> > > >  include/linux/lsm_hook_defs.h |  2 ++
-> > > >  include/linux/security.h      |  9 +++++++
-> > > >  security/security.c           | 47 +++++++++++++++++++++++++++++++=
-++++
-> > > >  3 files changed, 58 insertions(+)
-> > >
-> > > My apologies, you had a couple of patchsets in flight with similar
-> > > names and when I was clearing out my review queue I mistakenly though=
-t
-> > > this was superseeded by the patchset below (based solely on the name)=
-.
-> > > I'll try to get to this today, this weekend, or early next week.
-> > >
-> > > https://lore.kernel.org/linux-security-module/20261118145217.2551053-=
-1-mic@digikod.net
-> >
-> > I'm quickly skimming the code and descriptions and I thought I would
-> > put this out for a quick sanity check: this patchset allows any LSM
-> > that registers a security_capable_lsm() to enforce policy on other
-> > LSMs when those LSMs call security_capable_lsm()?  Is that correct?
->
-> Yes.
->
-> I was wondering whether there would be objections on those grounds.  But
-> it's what landmark needs (well, wants).
+On 12/13/26 18:59, Emfox Zhou wrote:
+> On Sun, Dec 13, 2026 at 06:18:45PM -0800, Guenter Roeck wrote:
+>> I didn't look into the code, but does that mean that min_rpm is
+>> 0 until it is set by a write into a sysfs attribute ? That would be,
+>> at the very least, undesirable. I guess it can't be helped if there
+>> is no means to extract it from the EC. If it can't be extracted,
+>> I don't think there is a reason to use has_fan_min. Instead, just
+>> document that min_rpm can't be retrieved from the EC (or that it is
+>> unknown how to do it), and that the limit can and should only be
+>> updated if set from userspace. Checking for has_fan_min would be
+>> unnecessary / pointless in this case because min_rpm != 0 would imply
+>> has_fan_min.
+> 
+> After reading the code again, you are right: min_rpm is only updated
+> after a successful FAN 0x0b write, so it stays zero on devices that do
+> not support the command.  clear_floor and resume only need to check
+> min_rpm; I will drop the has_fan_min checks.  has_fan_min stays only in
+> is_visible().
+> 
+> I will send a v4 that only updates the documentation to say that the EC
+> cannot read the floor back, and that the cached value is the last value
+> successfully written through the attribute.
 
-Yeah, to be honest I'm kinda surprised this was even proposed, but I
-guess it doesn't hurt to toss an idea out to see if there is any
-interest.  However, in this particular case I'm not convinced the new
-security_capable_lsm() hook has much value as it is currently
-implemented (patch 1/6), and I don't want to change the CAP_MAC_ADMIN
-behavior in SELinux at this moment (patch 5/6).
+Also please comment in the code itself.
 
-Looking at patch 1/6 and patch 2/6, we see that security_capable_lsm()
-is being introduced as a way of enforcing a capability check on a
-specific LSM.  Unfortunately, the only LSM to register a callback in
-this patchset is Landlock, and it ignores the LSM parameter, removing
-the only thing that makes this hook unique, effectively turning this
-into another security_capable() hook.  This is not a very convincing
-argument for the new hook.
+Thanks,
+Guenter
 
-Even if Landlock incorporated the specified LSM into the capability
-check, I'm not convinced this is a good idea, or even in keeping with
-the basic concept of capabilities.  If Landlock wants to enfoce
-capability restrictions on other LSMs, LSMs that have explicitly
-avoided this in the past, I think Landlock first needs to convince
-those other LSMs to use security_capable().
-
---=20
-paul-moore.com
