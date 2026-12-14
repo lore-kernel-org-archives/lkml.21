@@ -1,76 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.204.71.243
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267906;
-	b=30Ko/bO1E24Iij3EvNkHzJR/vUgEoQLOuirEeFibXMHUibKskUFF0KzcH1bTZplLhuWY
-	 JSTgwdW2qvVic6cjc0xtMpDHhkFh689/VJOGmtbqstPIbiQL4TmFbFen0kl7mDF80hHjF
-	 3Wq7l1LXzzuA3v37rvC3b6U/1sY6hi1c62simIjE/5OTAKJ2l1oCal1t08o3Iy3XS97tB
-	 8ZoaQO2cZVJvZKAPMOMR5IppnOpeyaGPTT9DmXaYcEusN9Zj5VfXSQ001F3UFiYIT3Y1Z
-	 9dbvKAuH+oD9+beO23LVjwaUppgJProhoUzfioqinuf1yqkX/hoj9HmJ3YwPAl+0Xjg==
+	t=1797267943;
+	b=FRq3BPkOWaqUMcEq4SI+o8bMBY1zRr+W+Bll6L6jpNWPXp1OSwt03nOqjYnpm2o8uQR6
+	 ssi1ZMMa/7uBozTSJIDgOXY8J4eVpDK8YPicRooriJxye7sXdYO3HtxHFP11ONQ1nHJwD
+	 M23t2ZfpMHxTB4J1FRd3Wt2qJA9ImC4YJJlHNNGWzlK4qX5A49eXzjRkukFXN4fZEkEY1
+	 d+D4lBFwqAyNtZJNFouBgna1S5KmBwvkbio0lznVkpCpR+E3GGjpCasP5LBrkPdm8K9Xf
+	 dtH6L1k/ORikNKENXlSontQK0ztLxeVL+ktOrV5+KDaKs112laGQv6oQJxZjL984bEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267906;
-	h=DMARC-Filter:Received:X-SECURESERVER-ACCT:x-originating-ip:
-	 X-CMAE-Analysis:Received:DKIM-Signature:Received-SPF:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=s/tpx3UILfK/FDz8w+g8b6/xso61Hy13LzDh93dOUL0=;
-	b=jM1VRku676QRd8pw219uz4nQnJcAMCtlSqYKoy7ikKhXuL7KiPv8Oc7XbJuuy7AOt8ao
-	 XVw+WhFNCsBMLol9Gi5Fz1qX4w1mrv/YotqT3d2swjkybcECpVa/UlIRMEFzPRq4mEEeW
-	 LVeYdunXgmSC0hxDU3Wm6+SreJuer01IgrTeU4T44k/JHGofvhCH/ULOy8IBJF6rmj6rP
-	 MRoFs47jGqD0Ug/fYoiOYpRrFDzv5IsVMlxscOs68Qm5AbDtFmFx1ZnD3yzpltHpqjKiw
-	 WzVkGwAs8G1mLQh6U6nO5lrq3N/LQvdMysAoiogHjLkEK7f73hNwZAx6ZxeIMyZz45Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267943;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=mqUgTaUHE0FsdHQIuNwD1Rtr0uKT3xUReovt5qEB44E=;
+	b=42jHk6/b3xAG21BgzB4xQUIi0Ly3vTLTaLeWPB6JvlWlphOO8AYVAOgA8axoCklexUIS
+	 gpyvAl2Jjm8sZYCAoe7WQKt7RM8ZVg9KdgjLRr0JWQ7BJsEvzN6C4w+01bdVAoODy437i
+	 5Ky5tBLnTextnuaZC9gKZhvIRGvgMa1RWpJuP10Ch5XC4AkuWneIU+xfSVaDPBD75tDPi
+	 wsWEuSTRFEDCKcUxgJGSZW5vO3ya60CUljk/+G7E9hC8Ydu4IpH8gF/vT3Yyy7XGd8GrC
+	 +mN5ntyWWVdnuzWasKneCi90R8aUU6tLMtAGEvP2IXlc5uudRAbwKqGOpjeWdqt2rtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mowerk.net;
-	spf=none smtp.mailfrom=mowerk.net;
-	arc=none smtp.remote-ip=92.204.71.243
-Received: from sxb1nlsmtp02-04.prod.sxb1.secureserver.net (sxb1nlsmtp02-04.prod.sxb1.secureserver.net [92.204.71.243])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2YlCRrI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D368606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 17:05:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D368606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mowerk.net
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mowerk.net
-Received: from 64.189.205.92.host.secureserver.net ([92.205.189.64])
-	by : HOSTING RELAY : with ESMTPS
-	id d9SuxpeOXJO5bd9Sux99nY; Mon, 14 Dec 2026 17:03:57 +0000
-X-SECURESERVER-ACCT: 92.205.189.64
-X-CMAE-Analysis: v=2.4 cv=fKOsTpae c=1 sm=1 tr=0 ts=6b20217d
- a=CBZFPsu8XN3xZqRUUnmjPA==:117 a=CBZFPsu8XN3xZqRUUnmjPA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=hmkcLg2-ik4A:10
- a=VwQbUJbxAAAA:8 a=-38Avk4fAAAA:8 a=EUspDBNiAAAA:8 a=pGLkceISAAAA:8
- a=-U3b7nvNy9ar18kMRFwA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=qEJGOrSQMkVTVZfT2C9t:22
-Received: from mo-e15-eos.fritz.box (p54b43e1f.dip0.t-ipconnect.de [84.180.62.31])
-	by 64.189.205.92.host.secureserver.net (Postfix) with ESMTPSA id EE4B421A0;
-	Mon, 14 Dec 2026 17:03:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mowerk.net;
-	s=default; t=1797267836;
-	bh=s/tpx3UILfK/FDz8w+g8b6/xso61Hy13LzDh93dOUL0=; h=From:To:Subject;
-	b=Yf8Bd9s4/cT9wcIz284Tqb8BA0qMYnzcZZboZ4GoE+bLoEutPeZ+bcMY1uia4+tU+
-	 38gKBFv/KjQHuDiA7spEGj7P+oJZ5hMstkKL26o40M9FIq2KJkKTBiJqxUSCsgFdYV
-	 RFJHYkwfi8tecLyG2+pHQaoGNsvppu9A+HDPvL7y9uoKVWmoBc+AKaqDgzeWZ7ARiH
-	 +HmImLtlxcpxFA6GlMGQxJRKLua+bPO8wtl+pXOvKJ4plPTu/ObxSRYjl63mXaH0VQ
-	 i1LzBdvDk3cyZ3d+SCxiSrv8bKuQJzqBDjnO6W55Fs3QLpqKOQwCs0Rc0L4t78Meof
-	 ifOvBfJ2wbVqw==
-Authentication-Results: 64.189.205.92.host.secureserver.net;
-	spf=pass (sender IP is 84.180.62.31) smtp.mailfrom=mo@mowerk.net smtp.helo=mo-e15-eos.fritz.box
-Received-SPF: pass (64.189.205.92.host.secureserver.net: connection is authenticated)
-From: =?UTF-8?q?Timo=20K=C3=B6nnecke?= <mo@mowerk.net>
-To: Bartosz Golaszewski <brgl@kernel.org>
-Cc: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Shuai Zhang <shuai.zhang@oss.qualcomm.com>,
-	Majid Hajiheidari <majidhhdri@gmail.com>,
-	linux-bluetooth@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Timo=20K=C3=B6nnecke?= <mo@mowerk.net>
-Subject: [PATCH v2] Bluetooth: hci_qca: WCN3950: Drop baudrate change vendor event
-Date: Mon, 14 Dec 2026 18:03:34 +0100
-Message-ID: <20261214170334.2009473-1-mo@mowerk.net>
-X-Mailer: git-send-email 2.56.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA30606A31D;
+	Mon, 14 Dec 2026 17:05:43 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2YlCRrI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74D631F00936;
+	Mon, 14 Dec 2026 17:05:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797267943;
+	bh=mqUgTaUHE0FsdHQIuNwD1Rtr0uKT3xUReovt5qEB44E=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=E2YlCRrIUX4agrm+LpayD36PrJmxucWIeVbSI+b66/qASm5vuvqO5/lXf2qFgIpM8
+	 wngn7nwRb6ietyidRvCkwsDxkCEsCVKb8SBgrjlQB6JL32ietDToSZJc+eOqZAl8PX
+	 Rgr/46BmaJpn1zXBRfDgrmYijPgaoSygxjn3TloxX9D0kX7kUyhp7VRLM33yXXZ4tu
+	 /uE7ROT5HBKQZAWMO6m4/VsgEX5BbiCDGOKKJSl+ZgGTjTIrt/LpCe05dcMU3AmwY8
+	 Z7NmXhHsmDL4oh8FWJi0k5Ro777z8G/zVi8APThTXhcrONqlT9RqPZ2kYsOn0TNnRS
+	 SBIqZbx5Z8wsw==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xd9Ua-0000000BJ9K-48CL;
+	Mon, 14 Dec 2026 17:05:41 +0000
+Date: Mon, 14 Dec 2026 17:05:40 +0000
+Message-ID: <86ik0vvlln.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Justin He <Justin.He@arm.com>,
+	Wei Lin Chang <WeiLin.Chang@arm.com>,
+	Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	nd <nd@arm.com>,
+	Joey Gouly <Joey.Gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki Poulose <Suzuki.Poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <Catalin.Marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <Mark.Rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Sascha Bischoff <Sascha.Bischoff@arm.com>,
+	Dan Carpenter <dan@pereq.eu>,
+	Yao Yuan <yaoyuan@linux.alibaba.com>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH v3 1/2] KVM: arm64: Don't load hardware vCPU state before first run
+In-Reply-To: <ayAYgHuVsXnyriMG@gremlin>
+References: <20261206031105.497206-1-justin.he@arm.com>
+	<20261206031105.497206-2-justin.he@arm.com>
+	<oqqh3xwyszpkern4hrpvrl6ydcl2c7sncito4p3c27smv5wvis@547m3aowjrbi>
+	<AS2PR08MB97865C5B146B6474A85C7CD4F7572@AS2PR08MB9786.eurprd08.prod.outlook.com>
+	<86jyllwlgf.wl-maz@kernel.org>
+	<AS2PR08MB97864AE538CB541EA839D458F7572@AS2PR08MB9786.eurprd08.prod.outlook.com>
+	<ayAYgHuVsXnyriMG@gremlin>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,75 +94,61 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfD0zzvvHKjhUpSsq0LiHDPF9pt5qzn8FE2OGW9Ok/X7GbrD8NM8LjNJSbn4moOR+Ah7DwfjRzS8BwMY6DVcGDyqGLuoR/0JU8sJnzil/SYOxDJeGtjMj
- p6I9AyHdGdnKsS/U7a9U7Jkj02YI4bOceAdKcBhRHdiCLZzkWlSnmozWUUBgL5zjzsdfu7shCYlSfbvGgnFOg2QSF/wqaPGHiRgusmEdbsTOpunN4x9QpUll
- D/18YX+rcLYuX1kTnlM35o05e+Bg0hFEz/8nu0zYnEVbDScq0PQTYx6hO7kBlkUc9tEvS8raLbGr+UCpaL5KiK/7LOd7Z7BSyLH3F7RgxQfxzsBlwxD6SQMZ
- 0FcTMP3aBxY59J4+JIHwQ4um69aiG9MAcqoIncHOp37XQmtzX2C9pJ2LoRQReNJa0TRfOUrRWtI+gH3Yi/kmXyMT8dmcxynyQHqhZSc4xtZ4RE/ovyorlWN0
- bM9Z/Nkos/iNf6XL1Y92k7+EpOQgIeZUL5sp+g==
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: ljs@kernel.org, Justin.He@arm.com, WeiLin.Chang@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, nd@arm.com, Joey.Gouly@arm.com, seiden@linux.ibm.com, Suzuki.Poulose@arm.com, yuzenghui@huawei.com, Catalin.Marinas@arm.com, will@kernel.org, Mark.Rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, Sascha.Bischoff@arm.com, dan@pereq.eu, yaoyuan@linux.alibaba.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-The WCN3950 sends the vendor event for the baudrate change late, and it
-is taken as the answer to the last firmware segment:
+On Mon, 14 Dec 2026 16:41:30 +0000,
+"Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
+> 
+> On Mon, Dec 07, 2026 at 09:57:35AM +0000, Justin He wrote:
+> >
+> >
+> > > -----Original Message-----
+> > [...]
+> > > > I agree, the split between kvm_running_vcpu and __hyp_running_vcpu on
+> > > > VHE isn't graceful. I couldn't find a cleaner option either without
+> > > > changing the generic KVM_PRE_FAULT_MEMORY path or breaking userspace
+> > > > setup ordering - as you noted, finalizing early can fail and would
+> > > > also block configuring ID regs, vGIC, PMU, or SVE after pre-faulting
+> > > > and before the first KVM_RUN.
+> > >
+> > > On the other hand, we have a unique opportunity to avoid the papering
+> > > over the issue:
+> > >
+> > > - pre-faulting is brand new, and we can still break in as much as we
+> > >   want (we can even take as long as we want to fix it if I disable it
+> > >   upstream right now)
+> > >
+> > > - injecting an event is not something that makes sense much sense
+> > >   without having the state configured. Even if an SError can be
+> > >   injected in the non-NV case, an SEA absolutely depends on having
+> > >   VBAR and such configured.
+> > >
+> > > Given that, pre-faulting and event injection before having defined the
+> > > state is pretty stupid. So I'd really like to explore what it takes to
+> > > get these two suckers to do an early init rather than making
+> > > everything else even more fragile.
+> > >
+> > Agreed. Performing the one-time initialization before vcpu_load() in both
+> > ioctls avoids partial loading altogether. It also ensures that
+> > KVM_SET_VCPU_EVENTS evaluates exception routing against properly
+> > initialized state.
+> 
+> OK so I see that this is something of a mess then, right now, ugh. Thanks
+> for looking into this.
 
-  Bluetooth: hci0: QCA TLV response size mismatch
+[...]
 
-Drop it in qca_recv_event() and wait for it in qca_set_speed() on the
-WCN3950, as already done for WCN3990, WCN6750, WCN6855 and WCN7850.
+You're late to that party. See [1], which is merged and on its way to
+Paolo.
 
-The problem was found and the fix written with an AI coding assistant
-(Claude).
+	M.
 
-Fixes: d5712c511cb3 ("Bluetooth: qca: add WCN3950 support")
-Tested-by: Majid Hajiheidari <majidhhdri@gmail.com> # sm6125-xiaomi-laurel-sprout
-Signed-off-by: Timo Könnecke <mo@mowerk.net>
----
+[1] https://lore.kernel.org/all/20261207142851.3709151-1-justin.he@arm.com/
 
-Notes:
-    Changes in v2:
-    - Add the missing "---" separator; in v1 the notes below it ended up in
-      the commit message.
-    - Shorter commit message, the tool use as one sentence instead of the
-      disclosure lines.
-    - Add Majid's Tested-by.
-    - Link to v1: https://lore.kernel.org/all/20261212220803.571116-1-mo@mowerk.net/
-    
-    Tested on a F(x)tec Pro1-X (SM6115, WCN3950), 7.4-rc5 based: 20 of 20
-    Bluetooth power-ons, each with a firmware download at 3.2 Mbaud, no
-    baudrate timeout and no failed download. The tests were run by the
-    assistant on my device; I read the change and the results back.
-    Compile-tested on bluetooth-next.
-    
-    Shuai Zhang posted the same change for the WCN3988, the two patches
-    touch neighbouring lines:
-    https://lore.kernel.org/all/20261104095026.3414666-1-shuai.zhang@oss.qualcomm.com/
-
- drivers/bluetooth/hci_qca.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-index f695fe3c70e7..7b4a5ac4f473 100644
---- a/drivers/bluetooth/hci_qca.c
-+++ b/drivers/bluetooth/hci_qca.c
-@@ -1531,6 +1531,7 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
- 		}
- 
- 		switch (soc_type) {
-+		case QCA_WCN3950:
- 		case QCA_WCN3990:
- 		case QCA_WCN6750:
- 		case QCA_WCN6855:
-@@ -1570,6 +1571,7 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
- 		}
- 
- 		switch (soc_type) {
-+		case QCA_WCN3950:
- 		case QCA_WCN3990:
- 		case QCA_WCN6750:
- 		case QCA_WCN6855:
-
-base-commit: 683a8aa7362c3f582dae07ffc7ffe2cfe8c6c845
 -- 
-2.56.1
-
+Without deviation from the norm, progress is not possible.
