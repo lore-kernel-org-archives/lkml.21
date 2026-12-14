@@ -1,89 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.187
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244513;
-	b=xvr9/+uXvMvDWO9grJ2z16uUNIdNuheoapS72Ak5WGqvLdv/sSSyKgmLZAnTPvFhdbTS
-	 JmHfexk+0uDaEmr5hfWbkx9BLWk4AO0TNoZyEbRoxefu8vdELXOv3pwAhqSiHFXPUiErN
-	 gEQJj05Ugz9ea9t/v/qE5tjBcbZu7WBFbCJFeYvn0DX4MMNwIacBCHB9kUFEnLNk6/mpd
-	 A32+A7zhps5SqZDDOxUpP5a5IU9tRLDj+e6H5oTiQ8udZRO+PA/Cd7HskKzke4BTCB+jN
-	 xTvEK5slwqWe3v8bHI+R6WfTwTDM6MfkWSfSybBoH71ZvsffOAGfo38RhWYpTVD+swg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244513;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=hlSUmV/ArPGYWxEecLuXV6ESnfrv8srfzKpxiZM70NQ=;
-	b=vjFvXbKlEjWVMkepRQvZUS/MscoB7NLBHg98X4h0JJ0FHYhohyjwApMTg7l7DjQDlHJW
-	 7fXo9Q0JpB3Og7WeTKmAxgV4NqcX6YAlNrFePrTRfFiNItRAr6AAgsk+4Zp0XA8qEIi40
-	 sp14eXM+flP1H0O2DWQNUs70kGF1pg44uMf0fenlWoBCwYTpgReBSu381D9fVNwoXaaUO
-	 h2ACPDV8+CDGQ4WD6dsREjYcuqmnfSVPr4iRkhzwh53snlvX5CD9LnCYMITp+070OBPEZ
-	 RldRWy/I702iTvFS+b920OJh9VouRGGUcedlVLNfXIyVU8NQBtSBrjdJ7dyMrn2yPHw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jonasjelonek.de;
-	spf=pass smtp.mailfrom=jonasjelonek.de;
-	dkim=pass header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=Lh3iDZNA;
-	arc=none smtp.remote-ip=212.227.126.187
-Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.187])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797244519;
+	b=5f7RZyXOSlvx0xNkEfePu5VuJShyXjWlM6+wwN8mSUBoFuAjDWswhvFxHh8FUeqBQ9yo
+	 YXrgQldc74nqP34RusEnTX4mdKClVQBJDT93JYdV7OQsIunx1tQHt6vZyoBMslH7qSKZG
+	 uFO7uW2QRVHUBH7lqHMGPBP2zusTG8AKY/CeZ3tpKdrQhQWAkWI3bP/i3aHfAjAuY/2jn
+	 GMWx93HTEaZD7XDsiBNECS7eUv7nNNI2O/9eSeiN7Mtg9Fhkm5xbRnftbnjBhpZ/mTYMp
+	 MAo0eJU+FKeZqlBI8jTq0gXeqgEw2fHgjkBT3+YYurqDasU3rVXa919mKIXRTsml7Ew==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244519;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Content-Type;
+	bh=G4yxwFohJMHddGwzoPT08bc/8tQY1MlaHJZtVqLodSU=;
+	b=DCSk369CY3IiUZ96PmglWBtUI0v91bVnGYOW8mpKZhwuSO3UU54W95MInP12u7j1ubhK
+	 DhCNYlkYwxzYuWvsKsOJTN4GpALBbjKDdVCJBCxp4OC+H/mIr6myT7WdHy3ZNOhoztCto
+	 v95f1dla7K97DYnaoyoZu23VaxqTjZMgnJnfrRD5onAmwb543Z3koadPgUQdIG6RXPAhe
+	 JOkgk4O0FplS56mWGv4Ccj/88e/g3tG+WX+qQXIp12FFX8dWsQ6EQkyydJrv3ozslHInU
+	 dJw+06ojKAeEEHI+fgd5F1maqByFW/bKvD4l3UWMcvWhh/Udbs+xcN2bwptMHznyWdQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SA2wx9zU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B8CD606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:35:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B8CD606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jonasjelonek.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jonasjelonek.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B94AB606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:35:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B94AB606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=Lh3iDZNA
-DKIM2-Signature:  i=1; m=1; t=1797244511;
- mf=PGpvbmFzQGpvbmFzamVsb25lay5kZT4=;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=jonasjelonek.de;
- s=s1-ionos:rsa-sha256:mCdLzsJbLYw/umCAS9Xt6Z55KvgW
-   OjGbEghfyFaAutQNnAgw7DkhooC2trUQNftSSY7sl2lzXPCTjZ+98prKar3b/vHTEWg6FFVnI7T
-   XDHpipNZaJRW+wod4rLmInu20BJD8vclkR90CdlLdD/fVSxqAK1StrrJE9x/GmnDIiWzeQ+5Rmq
-   x9G6ppRWOYEMs3e+/gZfnDSkcjtk4g5WuYhXYR9SnjaZXCbYdtlLy6t/N/gOHPKjAp6Q9T6znMh
-   PVVeHEgvjxM65t+A/y8NJ6yZpTEkWzWvfZ3j2CIVBic33l9gP/5VpkwwupsZ4/d5fVHF1yT0pw4
-   G3xDwGtZJP2hbg==;
-Message-Instance:  m=1;
- h=sha256:
-   z7pbL04KHfqGiHh5trU72DNU2M14pZvNzU9HcrYvpaY=:
-   3kkaeG9LkohnNPplyNgMsuZpqwYHPS8+QL+R7704Pug=,
-  sha512:
-   8eDJ/oBB2ZfaUNfswDxqKDMUHrzhMRyExqM6VVdL/VJBp+jYENvBvAwZiRXWFegt/1irtq7GQ0yWrhmohnlx2w==:
-   0UvPrsHX9Yd9cuc8OZ7GQO2vtMmlGTGxf9KTb1T2a9mVF/qHKmdlhnUwQDBSjdKF21CnAEkhRI1solbLPgEAeQ==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jonasjelonek.de;
-	s=s1-ionos; t=1797244499; x=1797849299; i=jonas@jonasjelonek.de;
-	bh=hlSUmV/ArPGYWxEecLuXV6ESnfrv8srfzKpxiZM70NQ=;
-	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:cc:
-	 content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=Lh3iDZNAOHLZZuYEMbXXnjDKcbKn+0OhyOn+PjeN5L2JROWKRou4TeeIrfshyxSo
-	 c5zfO1nFhWgZ+71rUfHneWpf7eVnLvX9WdiBxS4QhsOqNRtYONt7dCB2NjaEP+prh
-	 tnBRx1qwdNCsMHHLCaEHn9bvcb9SvzPuEK1qZG19QK4IJ1hlMypzK5wekvP1iXO20
-	 9CHWsnTyDeXwnxsvVQ+rED/1hOYBBw8gmBreuyWtvB+vxlqhHOpqvIC5qgj4FCAKh
-	 kgSRiBKl2rkzQjCjOkJxZ0iToRVMifyHjUzVvj+Rw3bp129T1PHGM76fgMf/d0858
-	 HtjyXm+TTV5A2/No+w==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue010
- [213.165.67.97]) with ESMTPSA (Nemesis) id 1MHo6Y-1xfqgW2ugw-00EuVr; Mon, 14
- Dec 2026 11:34:58 +0100
-From: Jonas Jelonek <jonas@jonasjelonek.de>
-To: Chris Packham <chris.packham@alliedtelesis.co.nz>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-i2c@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jonas Jelonek <jonas@jonasjelonek.de>
-Subject: [PATCH 5/5] i2c: rtl9300: add support for RTL9330 family
-Date: Mon, 14 Dec 2026 10:34:39 +0000
-Message-ID: <20261214103439.870334-6-jonas@jonasjelonek.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261214103439.870334-1-jonas@jonasjelonek.de>
-References: <20261214103439.870334-1-jonas@jonasjelonek.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SA2wx9zU
+Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-67dc7eb1442so2707075d50.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:35:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797244518; cv=none;
+        d=google.com; s=arc-20260327;
+        b=eon3LJgjGpQBGvkCvrJstPvnZ01vrM+vA5Q/fqbq+PGAgGODqf7ufiYF+Z1nstEqQP
+         4WsuaUpAwnZBzZjBt096GqLkADMUpsTcWD3NwEODfzxUwp/zG/Q2UQdAs3W3E8/YcCQC
+         SkZ/HbhT2rATGx5CFOsRTDOndbnE4Ko5d9hf00ok1YjMxdlcPxhe+9EGRg6AoSa6xTBi
+         4JwvACspr4ZWd3NFegwKGyE3u/2UOrVGTUCLL6+cK4JtF6BAFvnfa4O1AHLxTBNtlz8J
+         zXCpftxIn4NBnCKd9Svb3RJAs/Vu0+65tufuoqcwa04d4lrNhvgCNK07KSJAU8nU+drT
+         8aPg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:references:in-reply-to
+         :dkim-signature;
+        bh=G4yxwFohJMHddGwzoPT08bc/8tQY1MlaHJZtVqLodSU=;
+        fh=c0gwOZeihrsRBB3BwInI/ecLWHyqXpNVhcSwZGk4GNw=;
+        b=YFBBA4JMTtE7y0Q8n49J/D/tjB2Hmnv4rCs/M7SR4aBQYdfPDsSSjCc0ErWhSwPrSw
+         lNTxEIws62pNhwvzOSWjKx7Q5AekTmV5ny2qxF8M0X1KqJ2PU5QuYPR4Mre9VqiAkA0U
+         4LGW89gEG1MT8A3amdxTS/h5GG1M7gcpiJTLJkcsZ6w5OFzPs3f4FYut7rGc9UixL/I9
+         D4dVdyEC8WCi0qbwqOlEznUy2rR2KF3etle2asip8bYf4YnhYj2wyjF33dOoVAny8C0a
+         CX4LM1VoP7rbvDgZK05cXPfc2bfgVdB9aWBGnQA2sSK5jpAhqF2d/0yXWVlOgp8bZZZI
+         NFgQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797244518; x=1797849318; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=G4yxwFohJMHddGwzoPT08bc/8tQY1MlaHJZtVqLodSU=;
+        b=SA2wx9zU34fjFABmD4rH8p8nH0xShxuktoIK7HKWvEc4EXGr+g6HyMEuyfULclEhcF
+         XHv8fLHA0BC8ED68i24JIBRMvxS9LGKo8czu5z1lJbbA8qUk39DNd3mGeH4b6rarC8CE
+         OE9RPMzh9s9kNNNxWHzqrY7F1BkbGCmXhALGTWYTuxEcp9/uYFRF3zIkCgc5v7m0gsxY
+         K86n28ofm4QiPFYkOmPjbWKm8l1hzWGuYoUecTlxCLble4ft+7ATAFvb3owT0iYCvHyM
+         t0qQfZpnAinigRUQS05JD9gPpuLALJu2/8G1NdtSXx4EytmDPmzxEmU/2x+NrpfSqqKZ
+         sAZA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797244518; x=1797849318;
+        h=content-type:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=G4yxwFohJMHddGwzoPT08bc/8tQY1MlaHJZtVqLodSU=;
+        b=xcrv06N2Qtp9ryPWsENiPU1w3m5LPF0f+F16sD3/QO0ceTzo7XZmEyVyWROQH/EnLn
+         6NUAPdAPB3cLijsAtfbXPxz9r4RLufak4czihGQhyucHbkQ4sxR9S1KqCY1UKb5TkFOx
+         A3tigayxm6TWM38xBQq5FkOIY9kldCbdw3rUFaYQjTbzBciJx0ogD4UDhlprI79NPEwZ
+         smcj0KUSu93San/gpbo80WgEJ4bsmM0EBu6LfFj1PNbnaIAcIGT2OwLKUEql5XQx288R
+         IAMvStw4WqgLuQDYOZoqGOq4ZyNHN6XtiD8BFd7bJeby1UsVkpVlNV2ZPfURHOkD7vN0
+         VymA==
+X-Forwarded-Encrypted: i=1; AL+hErErm4nuZc42hpIZNGQTP89nUwkToT4Z/SAWs/RsULFrdwPSCcXPu7zcvK2GJcRv8pnLvS6WtLv4/8cU5XU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE6OqLob9TALCHMwJjJEghLOXhvSnnueNqi30N65X8neJkKwfj/
+	wPIxbJ82P+7G3QFGHM7BzAsZ7uT8OlPinOMcI5CsKJHtohGuYXG0qHPNKIS/82M+QR/nq5Luofa
+	9zqG/JEbeARjekrl9aSxb0KPEurBzOHg=
+X-Gm-Gg: AZFdTZev5gikxEoDHwt13xXcdDIRv7xqi8ZrzzFA0Y5lW8pLa+UDIb9xaBkiwpK7IOf
+	IxinkYsUbXLNc1NEhaa1zEaFsF5m+scKkYe5S4SG4TK9+8543DvVF/qFQBJm8dlqSkDrJPTrVEl
+	4tXxaxtT5hH2GsEjQP1REpGYGQK9yh9q3e72XLSJ8AlSy699mBecznBZRxC8ch+AS0vP3LtQ/5P
+	Oy+CZcFHyPh+8XgcNm5NsE1tHap53sMtGQQpVUNyeb57q2B1eWRz7i+K2H6sFeEP6YtxsWo+gZM
+	Y8eacoVLpj85tSAIAnEyDiVwdBpvCd8S8UWqovJCNWPnmjXBlxfv5TjEu6pEQw3SBgFtRYEn1q5
+	5WJG3Ii4svNuJNOcFSfYuzYzsMkWl/Uo97RU2q9IJ5Kf0j3bFbwpxZJb4qt+OwjBg3ktxG917lI
+	RpsRkW64OhTnJ6bVBsuGBt5L/iW16lspfPoJtmmnz1QFl5AqKgDx9k7kqVCDG3WXtrAxk8ZmA+t
+	YUj1MG4eWY20VZpX5iHKyk8MbQhr307Br97Z80T
+X-Received: by 2002:a05:690e:b86:b0:680:46e4:252 with SMTP id
+ 956f58d0204a3-6806448730amr3245569d50.31.1797244517686; Mon, 14 Dec 2026
+ 02:35:17 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Mon, 14 Dec 2026 05:35:17 -0500
+In-Reply-To: <179724010937.3294.15993087010437518104@kernel.org>
+References: <20261214091700.500-1-luob87709@gmail.com> <179724010937.3294.15993087010437518104@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,315 +109,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:0CEYvJgC1KIy2zPgryXgzvOmya5h+GY/67fBM3O6oXAi7qSndxP
- tr0YqU6Ls9HG4UkZY3I62p5eIbLeme5+XsWMqhrWuTO4tpF1yU0xIwuVAmL/Wo2VBj+LpBT
- nG8XRBwEM+/L+/D26G5yOPMCqfHlho+6tP6u8C9ZR8DN6VjmL3gW54vLQo/lxIgJFge4aTP
- u+VyHvja7StylM1dfkKEw==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:J/qD3O0pE4M=;ZI+b2ZFf5pZryFv6TOcqKo12cul
- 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
+From: bin luo <luob87709@gmail.com>
+Date: Mon, 14 Dec 2026 05:35:17 -0500
+X-Gm-Features: Aa3M54rxwG-G0i6BOg2K17uRAf14dRocS9yqYZ7Ph-k8trPbNkBzDxLhQMwt0HE
+Message-ID: <CALa7h7F0z9KJ5rCV3LN2Jzkwr-e9-YcQHDJ44L642c-FXN4paQ@mail.gmail.com>
+Subject: Re: [PATCH net] mac802154: disable beacon and scan work synchronously
+ during teardown
+To: netdev-bot+sinfo@kernel.org, Bin Luo <luob87709@gmail.com>, 
+	Alexander Aring <alex.aring@gmail.com>, Stefan Schmidt <stefan@datenfreihafen.org>, 
+	Miquel Raynal <miquel.raynal@bootlin.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Simon Horman <horms@kernel.org>, linux-wpan@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-RTL9330 SoCs have four independent I2C masters with dedicated SCL/SDA
-pairs. Register one adapter on each master node, with clients directly
-below it, while retaining the SDA-channel layout for existing variants.
+Hi,
 
-Use the node's MST_CTRL_0 register offset for the control and address
-fields. Resolve the data-buffer offset once during initialization to
-account for the different control-bank and data-buffer strides. Use the
-SDK's SCL_DIV encodings for 50, 100 and 400 kHz, without SCL/SDA selection=
-.
+This issue was discovered by a static analysis scan for delayed-work /
+reference-transfer lifecycle inconsistencies across net/mac802154,
+followed by manual code inspection comparing commit f89a03c1e1db
+("mac802154: Cancel scan work synchronously during hardware teardown")
+against local->beacon_work.
 
-Reject unsupported RTL9330 clock frequencies and permit ARCH_REALTEK
-builds.
+It was then reproduced and verified on an unmodified kernel in QEMU KVM
+(KASAN + PROVE_LOCKING + DEBUG_OBJECTS_TIMERS) using mac802154_hwsim
+and nl802154 by deleting a radio with active periodic beacons
+(reproducing ODEBUG: free active on mac802154_beacon_worker in 5/10
+rounds before the fix, and 0/30 rounds plus start/stop/restart
+functional tests passing after the fix).
 
-Tested on RTL9335.
-
-Signed-off-by: Jonas Jelonek <jonas@jonasjelonek.de>
-=2D--
- drivers/i2c/busses/Kconfig       |  4 +-
- drivers/i2c/busses/i2c-rtl9300.c | 98 ++++++++++++++++++++++++++++++--
- 2 files changed, 94 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/i2c/busses/Kconfig b/drivers/i2c/busses/Kconfig
-index 1bebffc7d1b8..5cc5a42253a4 100644
-=2D-- a/drivers/i2c/busses/Kconfig
-+++ b/drivers/i2c/busses/Kconfig
-@@ -1125,10 +1125,10 @@ config I2C_RK3X
-=20
- config I2C_RTL9300
- 	tristate "Realtek RTL9300 I2C controller"
--	depends on MACH_REALTEK_RTL || COMPILE_TEST
-+	depends on MACH_REALTEK_RTL || ARCH_REALTEK || COMPILE_TEST
- 	help
- 	  Say Y here to include support for the I2C controller in Realtek
--	  RTL9300 SoCs.
-+	  RTL9300, RTL9310, RTL9330 and RTL9607 SoCs.
-=20
- 	  This driver can also be built as a module. If so, the module will
- 	  be called i2c-rtl9300.
-diff --git a/drivers/i2c/busses/i2c-rtl9300.c b/drivers/i2c/busses/i2c-rtl=
-9300.c
-index 5c2e22cf696a..69e8f44cd66d 100644
-=2D-- a/drivers/i2c/busses/i2c-rtl9300.c
-+++ b/drivers/i2c/busses/i2c-rtl9300.c
-@@ -66,13 +66,15 @@ struct rtl9300_i2c_drv_data {
- 	struct rtl9300_i2c_reg_field field_desc[F_NUM_FIELDS];
- 	int (*select_scl)(struct rtl9300_i2c *i2c, u8 scl);
- 	int (*config_chan)(struct rtl9300_i2c *i2c, struct rtl9300_i2c_chan *cha=
-n);
--	void (*config_clock)(u32 clock_freq, struct rtl9300_i2c_chan *chan);
-+	int (*config_clock)(u32 clock_freq, struct rtl9300_i2c_chan *chan);
- 	int (*misc_init)(struct rtl9300_i2c *i2c);
- 	u32 rd_reg;
- 	u32 wd_reg;
- 	u8 max_nchan;
- 	u8 max_data_len;
- 	u8 reg_addr_8bit_len;
-+	/* The controller node itself represents the bus, without SDA children. =
-*/
-+	bool direct_bus;
- };
-=20
- #define RTL9300_I2C_MUX_NCHAN	8
-@@ -137,6 +139,12 @@ struct rtl9300_i2c_xfer {
- #define RTL9607_I2C_IND_RD				0x18
- #define RTL9607_REG_ADDR_8BIT_LEN			0
-=20
-+#define RTL9330_I2C_MST0_CTRL0				0x1004
-+#define RTL9330_I2C_MST_CTRL				0x10
-+#define RTL9330_I2C_MST_MEMADDR_CTRL			0x20
-+#define RTL9330_I2C_MST_DATA_OFFSET			0x30
-+#define RTL9330_I2C_NUM_MASTERS				4
-+
- static int rtl9300_i2c_reg_addr_set(struct rtl9300_i2c *i2c, u32 reg, u16=
- len)
- {
- 	int ret;
-@@ -209,7 +217,7 @@ static int rtl9607_i2c_config_chan(struct rtl9300_i2c =
-*i2c, struct rtl9300_i2c_c
- 	return 0;
- }
-=20
--static void rtl9300_i2c_config_clock(u32 clock_freq, struct rtl9300_i2c_c=
-han *chan)
-+static int rtl9300_i2c_config_clock(u32 clock_freq, struct rtl9300_i2c_ch=
-an *chan)
- {
- 	struct rtl9300_i2c *i2c =3D chan->i2c;
-=20
-@@ -231,13 +239,42 @@ static void rtl9300_i2c_config_clock(u32 clock_freq,=
- struct rtl9300_i2c_chan *ch
- 			 chan->sda_num, clock_freq);
- 		break;
- 	}
-+
-+	return 0;
-+}
-+
-+static int rtl9330_i2c_config_chan(struct rtl9300_i2c *i2c, struct rtl930=
-0_i2c_chan *chan)
-+{
-+	return regmap_field_write(i2c->fields[F_CLK_DIV], chan->clk_div);
- }
-=20
--static void rtl9607_i2c_config_clock(u32 clock_freq, struct rtl9300_i2c_c=
-han *chan)
-+static int rtl9330_i2c_config_clock(u32 clock_freq, struct rtl9300_i2c_ch=
-an *chan)
-+{
-+	switch (clock_freq) {
-+	case RTL9300_I2C_MAX_SLOW_FREQ:
-+		chan->clk_div =3D 0;
-+		break;
-+	case I2C_MAX_STANDARD_MODE_FREQ:
-+		chan->clk_div =3D 1;
-+		break;
-+	case I2C_MAX_FAST_MODE_FREQ:
-+		chan->clk_div =3D 2;
-+		break;
-+	default:
-+		return dev_err_probe(chan->i2c->dev, -EINVAL,
-+				     "Unsupported clock-frequency %u\n", clock_freq);
-+	}
-+
-+	return 0;
-+}
-+
-+static int rtl9607_i2c_config_clock(u32 clock_freq, struct rtl9300_i2c_ch=
-an *chan)
- {
- 	struct rtl9300_i2c *i2c =3D chan->i2c;
-=20
- 	chan->clk_div =3D clk_get_rate(i2c->clk) / clock_freq - 1;
-+
-+	return 0;
- }
-=20
- static int rtl9300_i2c_read(struct rtl9300_i2c *i2c, u8 *buf, u8 len)
-@@ -465,6 +502,24 @@ static int rtl9607_i2c_init(struct rtl9300_i2c *i2c)
- 	return regmap_field_write(i2c->fields[F_EXT_SCK_5MS], 1);
- }
-=20
-+static int rtl9330_i2c_init(struct rtl9300_i2c *i2c)
-+{
-+	u32 master;
-+
-+	if (i2c->reg_base < RTL9330_I2C_MST0_CTRL0 ||
-+	    i2c->reg_base >=3D RTL9330_I2C_MST0_CTRL0 + 4 * RTL9330_I2C_NUM_MAST=
-ERS ||
-+	    !IS_ALIGNED(i2c->reg_base, 4))
-+		return dev_err_probe(i2c->dev, -EINVAL,
-+				     "Invalid master register offset %#x\n", i2c->reg_base);
-+
-+	master =3D (i2c->reg_base - RTL9330_I2C_MST0_CTRL0) / 4;
-+	/* Control banks advance by 4 bytes per master; data buffers by 16. */
-+	i2c->rd_reg =3D i2c->reg_base + RTL9330_I2C_MST_DATA_OFFSET + 12 * maste=
-r;
-+	i2c->wd_reg =3D i2c->rd_reg;
-+
-+	return rtl9300_i2c_init(i2c);
-+}
-+
- static int rtl9300_i2c_add_adapter(struct rtl9300_i2c *i2c,
- 				   struct rtl9300_i2c_chan *chan,
- 				   struct device_node *node, u32 sda_num)
-@@ -481,7 +536,9 @@ static int rtl9300_i2c_add_adapter(struct rtl9300_i2c =
-*i2c,
-=20
- 	chan->sda_num =3D sda_num;
- 	chan->i2c =3D i2c;
--	drv_data->config_clock(clock_freq, chan);
-+	ret =3D drv_data->config_clock(clock_freq, chan);
-+	if (ret)
-+		return ret;
-=20
- 	adap->owner =3D THIS_MODULE;
- 	adap->algo =3D &rtl9300_i2c_algo;
-@@ -490,7 +547,10 @@ static int rtl9300_i2c_add_adapter(struct rtl9300_i2c=
- *i2c,
- 	adap->dev.parent =3D dev;
- 	i2c_set_adapdata(adap, chan);
- 	adap->dev.of_node =3D node;
--	snprintf(adap->name, sizeof(adap->name), "%s SDA%d\n", dev_name(dev), sd=
-a_num);
-+	if (drv_data->direct_bus)
-+		snprintf(adap->name, sizeof(adap->name), "%s", dev_name(dev));
-+	else
-+		snprintf(adap->name, sizeof(adap->name), "%s SDA%d\n", dev_name(dev), s=
-da_num);
-=20
- 	return devm_i2c_add_adapter(dev, adap);
- }
-@@ -533,7 +593,7 @@ static int rtl9300_i2c_probe(struct platform_device *p=
-dev)
- 	platform_set_drvdata(pdev, i2c);
-=20
- 	drv_data =3D device_get_match_data(i2c->dev);
--	if (device_get_child_node_count(dev) > drv_data->max_nchan)
-+	if (!drv_data->direct_bus && device_get_child_node_count(dev) > drv_data=
-->max_nchan)
- 		return dev_err_probe(dev, -EINVAL, "Too many channels\n");
-=20
- 	i2c->rd_reg =3D i2c->reg_base + drv_data->rd_reg;
-@@ -556,6 +616,9 @@ static int rtl9300_i2c_probe(struct platform_device *p=
-dev)
- 	if (ret)
- 		return ret;
-=20
-+	if (drv_data->direct_bus)
-+		return rtl9300_i2c_add_adapter(i2c, &i2c->chans[0], dev->of_node, 0);
-+
- 	i =3D 0;
- 	for_each_child_of_node_scoped(dev->of_node, child) {
- 		struct rtl9300_i2c_chan *chan =3D &i2c->chans[i];
-@@ -632,6 +695,28 @@ static const struct rtl9300_i2c_drv_data rtl9310_i2c_=
-drv_data =3D {
- 	.reg_addr_8bit_len =3D RTL9300_REG_ADDR_8BIT_LEN,
- };
-=20
-+static const struct rtl9300_i2c_drv_data rtl9330_i2c_drv_data =3D {
-+	.field_desc =3D {
-+		[F_CLK_DIV]		=3D MST_REG_FIELD(RTL9330_I2C_MST_CTRL, 18, 20),
-+		[F_DEV_ADDR]		=3D MST_REG_FIELD(RTL9330_I2C_MST_CTRL, 11, 17),
-+		[F_MEM_ADDR_WIDTH]	=3D MST_REG_FIELD(RTL9330_I2C_MST_CTRL, 9, 10),
-+		[F_DATA_WIDTH]		=3D MST_REG_FIELD(RTL9330_I2C_MST_CTRL, 5, 8),
-+		[F_RD_MODE]		=3D MST_REG_FIELD(RTL9330_I2C_MST_CTRL, 4, 4),
-+		[F_RWOP]		=3D MST_REG_FIELD(RTL9330_I2C_MST_CTRL, 2, 2),
-+		[F_I2C_FAIL]		=3D MST_REG_FIELD(RTL9330_I2C_MST_CTRL, 1, 1),
-+		[F_I2C_TRIG]		=3D MST_REG_FIELD(RTL9330_I2C_MST_CTRL, 0, 0),
-+		[F_BUSY]		=3D MST_REG_FIELD(RTL9330_I2C_MST_CTRL, 0, 0),
-+		[F_MEM_ADDR]		=3D MST_REG_FIELD(RTL9330_I2C_MST_MEMADDR_CTRL, 0, 23),
-+	},
-+	.config_chan =3D rtl9330_i2c_config_chan,
-+	.config_clock =3D rtl9330_i2c_config_clock,
-+	.misc_init =3D rtl9330_i2c_init,
-+	.max_nchan =3D 1,
-+	.max_data_len =3D RTL9300_I2C_MAX_DATA_LEN,
-+	.reg_addr_8bit_len =3D RTL9300_REG_ADDR_8BIT_LEN,
-+	.direct_bus =3D true,
-+};
-+
- static const struct rtl9300_i2c_drv_data rtl9607_i2c_drv_data =3D {
- 	.field_desc =3D {
- 		[F_SCL_SEL]		=3D GLB_REG_FIELD(RTL9607_IO_MODE_EN, 13, 14),
-@@ -666,6 +751,7 @@ static const struct of_device_id i2c_rtl9300_dt_ids[] =
-=3D {
- 	{ .compatible =3D "realtek,rtl9311-i2c", .data =3D &rtl9310_i2c_drv_data=
- },
- 	{ .compatible =3D "realtek,rtl9312-i2c", .data =3D &rtl9310_i2c_drv_data=
- },
- 	{ .compatible =3D "realtek,rtl9313-i2c", .data =3D &rtl9310_i2c_drv_data=
- },
-+	{ .compatible =3D "realtek,rtl9330-i2c", .data =3D &rtl9330_i2c_drv_data=
- },
- 	{ .compatible =3D "realtek,rtl9607-i2c", .data =3D &rtl9607_i2c_drv_data=
- },
- 	{}
- };
-=2D-=20
-2.53.0
-
+Thanks,
+Bin Luo
