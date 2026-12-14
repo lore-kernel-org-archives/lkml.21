@@ -1,87 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275643;
-	b=CMRvAsyR6+XCiQH3/vqotANSXdUJ3JPpkb/ADWC/QqVcvAklrnLXjscO1ZtiqkaJejyH
-	 BVrDysuF+2hj7KWF7Bim4SO/VYWi89OilG9EZC39U6/gNfjOKp/G18zWaIDJOZiClpyqp
-	 H0fRY3s4Xwmcvk64+MXW61mFPY6CtI8NU/bHEPUxw6aJgDJrheR34VyCi5JA9nn38OSel
-	 Zmfa5ZMvI8KlBKIx/54C0cTwYfDtp/NtFwFm6ndljJp4bcooWoKM2bIZu0gDCK/G6/KHb
-	 6nCb8abPOg3AcdQXRSGBYoCxqD2QslrcnFk1hxdbyeUfm7nYW/LqPEJ+qQD6jazuEGA==
+	t=1797275668;
+	b=b2cX+U8VM/8JqU8FRNto/4/0pXdU6PYTJbv9Cj+69IWr1J0RP+wQMIo/HGtY0XL5TiCe
+	 HGdZn7KVosaoAuBP1Mw3emRWB2cnnA8Keda0Pj4LTVVd4gdzOS378GRxeDA9xoD1NIpYm
+	 fZEFDB6Ur4SalmO0O1pnflahOxO/mDgOJNUjvrKZnW6hrbq12al191D/z7NbGrYMjhUwS
+	 QT6mM4iL7Ze5n4VbGLXPJIyOeGEIpMBeWAOZWnccIfCqhxnjTHfSI0+otxAuRdoCvV5Ju
+	 aDMAqCZZBNBK5+ZhX8advUM6CHAp5rbQgukutN6+uyedfBCmWBLWqFJjgfHnlq6jtbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275643;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275668;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=DB80WfWCcdVIP+eRFA8ymsm60xql7skdIbSd2N9OhX8=;
-	b=iiWwKKKh3SP1L3VDjwkzqsMPZFpRnOvW2raImVMa1O/8ELvU9GkEyVJZNYKWwzG7aKvJ
-	 CMxT4TESeXEOZSaIIT+RajZ6fLPs84g/vbZEw76RPq97DEvqIPoUrPckAcz3dpSlA5cn/
-	 lpyAknDyUiqy2VZxWpjE7Xf2Jj7IganvSZCJxd6w+HwiQgR80A0mniU0Bc/5b2kh2YwSI
-	 rN9KFVWttHYc856vAraNQ+9d04HAn5MfNJ9lEDqDloYhKPA4lj+b6lNQaBNH/XfcGocTu
-	 Pr0GRcCI52nSkzE3IijKjoAHcAiKytVZyacvAzrI5jerWvnXENWfUWpOx4Uq1/JzZPA==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=2iH4SMLS5oR3iX7WOlfqxf5RxbNl3o1axeWA60zN6Dc=;
+	b=ZrEDrBkz8UQ+QbVJHC6FBYofZVsj8zpaGzDgRPCGlwq4v32MV4S1snfA9yL+9uQ7ovwI
+	 PW+sH7QC6wqY0utcNZmuw+z7iRGKG61NoEiEG90Qq/0L0A6hSOOxXzb+7lSn9NuaTAv+U
+	 Aw88SnsGDWQBsK1cKk3YiuboykyeVdWfit/B2x2OF6/fu099fwwxcpfxeP41/qLr1meVl
+	 lHq7X4i5Q2GoUb0ugNG+Na6YwySzyP+448lCgmeKJgk+A5d+MpxQHzVnuZ6GHmEWxfTWl
+	 FPnk1gTorNtLaJMPOspwW2q0W1Iv38pNR5JIk0kvw/JXGfXHy8v0GTqC7Ua5LSKE93g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Z4B/yioB";
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VY2Ie4dR;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA2B606A31F;
-	Mon, 14 Dec 2026 19:14:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAA2B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF094606A31F;
+	Mon, 14 Dec 2026 19:14:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF094606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z4B/yioB
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VY2Ie4dR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797275642; x=1828811642;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=DB80WfWCcdVIP+eRFA8ymsm60xql7skdIbSd2N9OhX8=;
-  b=Z4B/yioBrz6G/Qwu65rlc9gOGE5CVh70DHxTWVaMdTKOBxmQUnvADQwH
-   Jp/FLxxeUcPdWZlulIAWgnwMEHJYwvS/zrdt80oZv+hfLClfTh/KrVxC2
-   p84uXX9nX8uY2wHC3KM/6aZBtq5bH7/vl6VIP6h0fwZB0ae+IqXmR4Tuh
-   pWVM0E6yr6h5yuhwSdTpoNxnxcQCwYc83hSabZpO3fU6js8L4xXeo2oFd
-   +lzJG0rcQGWRq465FT3NgGpSqFrEh81vGYM6rNdm4zDVt7va/6bTa7+Ir
-   08OgB7MDaTOECE/g4GZZb5tK/2t61Znze5uKKTHjhGkmnEjJQpSDYuoj3
-   w==;
-X-CSE-ConnectionGUID: L7nxZebvRBSVdVnSvo4iqQ==
-X-CSE-MsgGUID: b5iqROwrSRK3sGR3SjJnxQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6313273"
+  t=1797275668; x=1828811668;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=2iH4SMLS5oR3iX7WOlfqxf5RxbNl3o1axeWA60zN6Dc=;
+  b=VY2Ie4dRvf9mePsTuwZh3t7p9y8RYV7Rj9ssytIQZYKOvogzz0l3bH+V
+   kv4Ijq7hs93zmAZ4nVgddG5d0DOpQSS+jyBtKpPM9X8k0OAAi3q8wOUau
+   wNrCPI5+IFASr/0949bqOVOPcm2rOvvlPuY28uMo6agbXkfbo5dl1Myjz
+   UcF+J8eLuiOjSTVlgtjKw0AEMcXN3OFIL32Eus8+lMWKpsao+AniT0pBu
+   CrbrAQWM2i0GwlzvXZfKqxs2BtqoEuQ1t4l7BFO7gmRBuNyiS4O9ETpse
+   iFuDZn0cedGK7imDbKvVn13FEiS+DGdeWS7v/1GGiAnotCkDB87jSloF+
+   A==;
+X-CSE-ConnectionGUID: zQTs23fRT2u6bH2WwuJsVg==
+X-CSE-MsgGUID: 6+oR6eU6Rai3ziD8Pu+4UA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6188703"
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6313273"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:14:02 -0800
-X-CSE-ConnectionGUID: lRuTylnpR9aceRjDSz66qw==
-X-CSE-MsgGUID: ZGIusPYLR52slixTN8JUuA==
+   d="scan'208";a="6188703"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:14:27 -0800
+X-CSE-ConnectionGUID: mjEvHTsjS4CFAcMaswg33Q==
+X-CSE-MsgGUID: 22gIzHdASMKJYwM9la5eLQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="18459834"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa011.fm.intel.com with ESMTP; 14 Dec 2026 11:13:56 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdBUe-00000000HZ1-2gCv;
-	Mon, 14 Dec 2026 19:13:52 +0000
-Date: Tue, 15 Dec 2026 03:13:34 +0800
-From: kernel test robot <lkp@intel.com>
-To: Alex Elder <elder@riscstar.com>, sboyd@kernel.org,
-	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, p.zabel@pengutronix.de,
-	andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org,
-	arnd@arndb.de, gregkh@linuxfoundation.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
-	lorenzo.bianconi@oss.qualcomm.com, fabrice.gasnier@foss.st.com,
-	alexandre.torgue@foss.st.com, marex@nabladev.com,
-	changhuang.liang@starfivetech.com, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 3/4] clk: toshiba: introduce a TC9564 clock driver
-Message-ID: <20261215030356.bIioZflN-lkp@intel.com>
-References: <20261209141839.1235590-4-elder@riscstar.com>
+   d="scan'208";a="16651709"
+Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.235]) ([10.125.109.235])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:14:24 -0800
+Message-ID: <9d40ceb0-d7e2-4705-a7b1-8f1ba607e30c@intel.com>
+Date: Mon, 14 Dec 2026 11:14:23 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,82 +73,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209141839.1235590-4-elder@riscstar.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 3/6] x86/virt/tdx: Add SEAMCALL wrappers for TDX I/O
+ stack setup
+To: Lu Baolu <baolu.lu@linux.intel.com>, iommu@lists.linux.dev,
+ x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, Kevin Tian <kevin.tian@intel.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe
+ <rick.p.edgecombe@intel.com>, yilun.xu@linux.intel.com,
+ xiaoyao.li@intel.com, Chao Gao <chao.gao@intel.com>,
+ Binbin Wu <binbin.wu@linux.intel.com>, linux-kernel@vger.kernel.org,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
+References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
+ <20261212035940.504658-4-baolu.lu@linux.intel.com>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20261212035940.504658-4-baolu.lu@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Alex,
+On 12/11/26 19:59, Lu Baolu wrote:
+> +#define TDX_IOMMU_MT_IQ_NR	2
+> +#define TDX_IOMMU_MT_MAX_PAGES	(PAGE_SIZE / sizeof(u64) - TDX_IOMMU_MT_IQ_NR)
+> +
+> +/* IOMMU_MT parameter page for TDH.IOMMU.SETUP (ABI spec Table 3.35). */
+> +struct tdx_iommu_mt_param {
+> +	u64 iq[TDX_IOMMU_MT_IQ_NR];	/* HPA | number of 4K pages */
+> +	u64 mt[TDX_IOMMU_MT_MAX_PAGES];	/* HPA of each metadata page */
+> +};
+> +
+> +static_assert(sizeof(struct tdx_iommu_mt_param) == PAGE_SIZE);
 
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on 9506959bd8b31926e29de94eb4edadf4ff2b1653]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Alex-Elder/dt-bindings-toshiba-introduce-toshiba-tc9564-clock-yaml/20261209-081834
-base:   9506959bd8b31926e29de94eb4edadf4ff2b1653
-patch link:    https://lore.kernel.org/r/20261209141839.1235590-4-elder%40riscstar.com
-patch subject: [PATCH v7 3/4] clk: toshiba: introduce a TC9564 clock driver
-config: s390-allmodconfig (https://download.01.org/0day-ci/archive/20261215/20261215030356.bIioZflN-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 1058f33daddaa906d7b2bc7de985b161428b1190)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215030356.bIioZflN-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261215030356.bIioZflN-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
->> drivers/clk/clk-tc9564.c:233:20: warning: cast to smaller integer type 'unsigned int' from 'void *' [-Wvoid-pointer-to-int-cast]
-     233 |         unsigned int id = (unsigned int)data;
-         |                           ^~~~~~~~~~~~~~~~~~
->> drivers/clk/clk-tc9564.c:255:58: warning: cast to 'void *' from smaller integer type 'int' [-Wint-to-void-pointer-cast]
-     255 |         ret = devm_add_action_or_reset(dev, reset_adev_id_free, (void *)id);
-         |                                                                 ^~~~~~~~~~
-   include/linux/device/devres.h:283:42: note: expanded from macro 'devm_add_action_or_reset'
-     283 |         __devm_add_action_or_reset(dev, action, data, #action)
-         |                                                 ^~~~
-   2 warnings generated.
-
-
-vim +233 drivers/clk/clk-tc9564.c
-
-   230	
-   231	static void reset_adev_id_free(void *data)
-   232	{
- > 233		unsigned int id = (unsigned int)data;
-   234	
-   235		ida_free(&reset_ids, id);
-   236	}
-   237	
-   238	/* Create the TC9564 reset auxiliary device; called by probe */
-   239	static int tc9564_reset_auxdev_create(struct device *dev, void __iomem *regs)
-   240	{
-   241		struct tc9564_aux_data *aux_data;
-   242		struct auxiliary_device *adev;
-   243		int ret;
-   244		int id;
-   245	
-   246		aux_data = devm_kzalloc_obj(dev, *aux_data);
-   247		if (!aux_data)
-   248			return -ENOMEM;
-   249		aux_data->regs = regs;
-   250	
-   251		id = ida_alloc(&reset_ids, GFP_KERNEL);
-   252		if (id < 0)
-   253			return dev_err_probe(dev, id, "failed to get reset id\n");
-   254	
- > 255		ret = devm_add_action_or_reset(dev, reset_adev_id_free, (void *)id);
-   256		if (ret)
-   257			return ret;
-   258	
-   259		adev = __devm_auxiliary_device_create(dev, TC9564_CLK_MODNAME,
-   260						      TC9564_RESET_DEV_NAME,
-   261						      aux_data, id);
-   262	
-   263		return adev ? 0 : -ENOMEM;
-   264	}
-   265	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Wait a sec. Is this just a host "gift" of memory for the TDX module? We
+have an interface for that, no? Why does this need to be yet another one
+ but IOMMU specific?
