@@ -1,53 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.76.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797227448;
-	b=cPN6oWaOFRs76259HptKZMybI3H3CO0kj4M/bCYPHcl8+OGziO6AUHM0tc4cJtPzoZZK
-	 Am1yod0bt8zQO86XAJpK/ZOG0dWPh1/KU+k3FgKWL452EiGJe2aKbTfiuqsfkaJA4xME9
-	 vELMsUUoUUg/yGwdRPi6a29Ai5PLftdtsUVUKD8Exc4E3Jdwaugw/ZInB4hZan5nsEpjy
-	 IqGtTvnaO3P06crRjcyPkM4fNASH5ebafpYnHQvMlq4AiUaOu2TDbKjq5qUVzfux7PmLL
-	 8WZuElhDypjLz5qvf654w5QjT9pY2D6dGQzO0nGCSmOxsJVLSxU/bldDC3WooZVx+lg==
+	t=1797227498;
+	b=rwzGuBE16Wp6Ahlk/GtcK+BVhIzL2ymulH07ztIbnHrHMYHr8ZjrBCn5adC7y++afJG9
+	 /L7TE2jRmvkFTLNX0TzakEjDkodd0sOk/n2uG3mAAnkdTK9M/uhqrIPNgRNXQSQCz+sZt
+	 WHj9pC3tI8d6rjpKHPqqoQXp7bu9GcmkZS3oAvj33JxZUMc6LzzHU4eOdcBWl+3ZieJFg
+	 1Venb9YpLGcidHYjRsRllB1+Q5ajAL6GTY5WA2hQ3A7tLHP5WZJN+3eBQ+LKtG30G1FPD
+	 78CW2zwTsun0zxohoSe4+m1qYFYXj14KIwh1rwv+iXMuXRsxKfqKdprg0v/YTrHi/5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797227448;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=ph93Dx0RiOhMn7yJGLfpEz8Pl/9DUUdmPN0CcoBJUkc=;
-	b=Nq5AdJFXzQ8noGaLfNwVyJDBAUFnrsIS/VtJ2TMPFhPUKwAazLOK1JqN5CoONTz7g6Vd
-	 7n4nH96S0WW3/ll4vnOFkPEzz6INOQVTO4BMLUpn13fZX/8F1VLYa6Qio5Co9NovMcUXV
-	 pm0Eo5rJZgrjcftazSQT82CKmTIJurrTpNYdrxlKhxWTqmINYVv0SUxPt+Af1Lh6/11M3
-	 RxdSpL7KV8IdYYP4z4AQlDJUsboHxHBfi7n1F/8+outi+Xt3YHl9DuwdrCz0QiKA9W4jE
-	 98S01CkOnF1LHhw/fmyOishvmXjgbU3heBFTb6pCUX1BVZDF1fRCQ1DDq1v+7mMjz9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797227498;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=e0WNpCPg1rr9oWhRx9SiYztDG/+WJpo5Erey0WSZrnQ=;
+	b=ZrKJHqu0CX1nwifcTjJ621LAdMcuFm+3gGOmLHw8Warhs8RnYTnqNd8yBLB+WWGEmJRs
+	 T/BlXLIvrZ7jWwVvYoZvfYkFgpi9gysd8rZMs/MjyLMpuzuiHJbITNehovG0oLOAcqrWV
+	 bNeVrvEw+v8SMpDnOvEt+yAqyfSy6ZzWsc/kyuUHkAwkfjGmuG9Uq2+Sci/eAgDbRHuQY
+	 sj+eq3b8eywFOmPQu5CwqaXBe7wj043Lfv+PvJ7uAZF60u6CbXIy8oFTCHNeNIRE08r1R
+	 w5W9VAysmytlRpKmUGOxIoovFMefgzGO7fieObA+4KtTzRT31Vdd8vO68NRPbCOxwxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seu.edu.cn;
-	spf=pass smtp.mailfrom=seu.edu.cn;
-	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=aeFF75aO;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dmarc=pass header.from=email.cz;
+	spf=pass smtp.mailfrom=email.cz;
+	dkim=pass header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=QqS27vKu;
+	arc=none smtp.remote-ip=77.75.76.210
+Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.76.210])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4954A606A31D;
-	Mon, 14 Dec 2026 05:50:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4954A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46781606A31D;
+	Mon, 14 Dec 2026 05:51:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46781606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=email.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=email.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=aeFF75aO
-Received: from PC-202605011814.localdomain (unknown [222.191.246.242])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70cc63a69;
-	Mon, 14 Dec 2026 13:50:42 +0800 (GMT+08:00)
-From: Runyu Xiao <runyu.xiao@seu.edu.cn>
-To: bhelgaas@google.com
-Cc: linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	runyu.xiao@seu.edu.cn,
-	jianhao.xu@seu.edu.cn,
-	stable@vger.kernel.org,
-	Ziwen Wang <ziwenwang@seu.edu.cn>
-Subject: [PATCH] PCI: shpchp: Fix poll timer teardown and cleanup ordering
-Date: Mon, 14 Dec 2026 14:50:35 +0900
-Message-Id: <20261214055035.643728-1-runyu.xiao@seu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=QqS27vKu
+Received: from email.seznam.cz
+	by smtpc-mxd-6df5d499bc-tblkt
+	(smtpc-mxd-6df5d499bc-tblkt [2a02:598:96:8a00::1200:70f])
+	id 56c13c69a8358ec3564fb271;
+	Mon, 14 Dec 2026 06:51:19 +0100 (CET)
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=email.cz; s=szn1;
+	t=1797227479; bh=e0WNpCPg1rr9oWhRx9SiYztDG/+WJpo5Erey0WSZrnQ=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	b=QqS27vKupTKKcWabHLNHq1liMM26dc4LJdnyM/C43RxGDfPW3Gv55Dl5hfly5/zTY
+	 xtMk+NZvlrCXVGalDc9IRuiVCB7TWBTllbVPN9RUUhKL2PzqSz6dbSf5IMFDWpII1l
+	 akx0Q2yFGGTK4U5HbJx2At2PZdxbGdhDiStTfwqmnDtcC+ZXdAf1DsdZTx2zU4Vhep
+	 BfeRqfTpGow4Cm8jAAYr8AYK6bLRV+N3ER4VunyWft0yCsPhxws/mB1QB/7WGBh4/w
+	 dSba9qgtSewiRnLoh4TiQfpMudqPytc8QMjjty5WATKH4Xx/cWAyxfuHzxwKsAl/xb
+	 h0CCJnYDzAMjg==
+Received: from localhost.localdomain (184-143.ktuo.cz [82.144.143.184])
+	by smtpd-relay-d844dc688-gw9t6 (szn-email-smtpd/2.1.8) with ESMTPA
+	id e1ffcc7d-c469-4f5b-8572-cb36f41ba68e;
+	Mon, 14 Dec 2026 06:50:26 +0100
+From: Tomas Paukrt <tomaspaukrt@email.cz>
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Tomas Paukrt <tomaspaukrt@email.cz>,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] crypto: ahash - Fix virtual address requests of block-only algorithms
+Date: Mon, 14 Dec 2026 06:50:06 +0100
+Message-ID: <20261214055008.542404-1-tomaspaukrt@email.cz>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,165 +71,82 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2731a701f03a1kunmb7ac207718666f
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQ0JPVh9NGEJCTEsfHx0aTFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkJKVUlPTVVJT0lZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pPSExVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=aeFF75aOekGjbBzGfcEQ7neEft9Ijd7pbLdG0/hOHO1zG/cNjEMzIYPrzDFkYFKlV0iC8T7yZMoqjMMIH6N8T+k3JMbfMHbsHJewO8J9U4woHlompKFW7mkck0PKW0LjGNV1asRdtDqYguS/sJ/UaBMdlLck+fRJX4nXOgwZjp4=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
-	bh=ph93Dx0RiOhMn7yJGLfpEz8Pl/9DUUdmPN0CcoBJUkc=;
-	h=date:mime-version:subject:message-id:from;
 
-When shpchp is loaded with shpchp_poll_mode=1, int_poll_timeout()
-calls shpc_isr(0, ctrl) and unconditionally rearms ctrl->poll_timer via
-start_int_poll_timer() -> add_timer().  However, shpchp_release_ctlr()
-cancels the timer with asynchronous timer_delete(), which neither waits
-for an in-flight callback on another CPU nor prevents rearming before
-iounmap(ctrl->creg) and kfree(ctrl) in shpc_remove() and shpc_probe()
-error paths.
+Hashing data from a virtual address in several steps gives a wrong
+digest, without any error, if the algorithm is block-only and does not
+support virtual addresses (CRYPTO_AHASH_ALG_BLOCK_ONLY without
+CRYPTO_ALG_REQ_VIRT).
 
-In addition, shpchp_release_ctlr() calls cleanup_slots(ctrl) before
-stopping the poll timer or freeing the IRQ (and shpc_probe() also calls
-cleanup_slots(ctrl) before shpchp_release_ctlr() on the sysfs creation
-error path).  A concurrent poll callback or interrupt can therefore
-traverse ctrl->slot_list and access freed slots or destroyed workqueues.
+Such requests go to the fallback, but the code around the call expects
+a scatterlist:
 
-Finally, shpchp_poll_mode is a 0644 writable module parameter; changing
-it between shpc_init() and shpchp_release_ctlr() causes teardown to skip
-poll_timer deletion or run it on an uninitialized timer while leaking or
-falsely freeing the IRQ.
+- A buffered partial block is chained to req->src first. This overwrites
+  req->svirt, which shares its storage with req->src, and the fallback
+  hashes req->sg_head instead of the data.
 
-Snapshot ctrl->poll_mode in shpc_init(), use timer_shutdown_sync() to
-synchronously stop and permanently prevent rearming of ctrl->poll_timer,
-move cleanup_slots(ctrl) after stopping the timer or IRQ in
-shpchp_release_ctlr(), and drop the premature err_cleanup_slots step in
-shpc_probe().
+- Without a buffered partial block, the bytes that the fallback leaves
+  over are dropped in ahash_update_finish().
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org # v6.2+
-Link: https://lore.kernel.org/r/c7d31a4.1b587.1a18b257651.Coremail.xuhx@hust.edu.cn
-Co-developed-by: Ziwen Wang <ziwenwang@seu.edu.cn>
-Signed-off-by: Ziwen Wang <ziwenwang@seu.edu.cn>
-Assisted-by: LLM
-Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
+Call the fallback before the chaining. The partial block travels with
+the exported state, so nothing else is needed.
+
+Fixes: 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API")
+Signed-off-by: Tomas Paukrt <tomaspaukrt@email.cz>
 ---
- drivers/pci/hotplug/shpchp.h      |  1 +
- drivers/pci/hotplug/shpchp_core.c |  4 +---
- drivers/pci/hotplug/shpchp_hpc.c  | 22 ++++++++++++----------
- 3 files changed, 14 insertions(+), 13 deletions(-)
+Found by Sashiko in its review of my mxs-dcp series [1]. The series
+makes the DCP hashes block-only without CRYPTO_ALG_REQ_VIRT, following
+what was done for aspeed-hace.
 
-diff --git a/drivers/pci/hotplug/shpchp.h b/drivers/pci/hotplug/shpchp.h
-index a425530e0939..cc5fcbd8df4f 100644
---- a/drivers/pci/hotplug/shpchp.h
-+++ b/drivers/pci/hotplug/shpchp.h
-@@ -86,6 +86,7 @@ struct controller {
- 	unsigned long mmio_size;
- 	void __iomem *creg;
- 	struct timer_list poll_timer;
-+	bool poll_mode;
- };
- 
- /* Define AMD SHPC ID  */
-diff --git a/drivers/pci/hotplug/shpchp_core.c b/drivers/pci/hotplug/shpchp_core.c
-index 8d6f8eea599d..35827be09c8e 100644
---- a/drivers/pci/hotplug/shpchp_core.c
-+++ b/drivers/pci/hotplug/shpchp_core.c
-@@ -282,13 +282,11 @@ static int shpc_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 
- 	rc = shpchp_create_ctrl_files(ctrl);
- 	if (rc)
--		goto err_cleanup_slots;
-+		goto err_out_release_ctlr;
- 
- 	pdev->shpc_managed = 1;
- 	return 0;
- 
--err_cleanup_slots:
--	cleanup_slots(ctrl);
- err_out_release_ctlr:
- 	shpchp_release_ctlr(ctrl);
- err_out_free_ctrl:
-diff --git a/drivers/pci/hotplug/shpchp_hpc.c b/drivers/pci/hotplug/shpchp_hpc.c
-index 183bf43510a1..33f44c318a75 100644
---- a/drivers/pci/hotplug/shpchp_hpc.c
-+++ b/drivers/pci/hotplug/shpchp_hpc.c
-@@ -268,7 +268,7 @@ static inline int shpc_wait_cmd(struct controller *ctrl)
- 	unsigned long timeout = msecs_to_jiffies(1000);
- 	int rc;
- 
--	if (shpchp_poll_mode)
-+	if (ctrl->poll_mode)
- 		rc = shpc_poll_ctrl_busy(ctrl);
- 	else
- 		rc = wait_event_interruptible_timeout(ctrl->queue,
-@@ -552,8 +552,6 @@ void shpchp_release_ctlr(struct controller *ctrl)
- 		shpc_writel(ctrl, SLOT_REG(i), slot_reg);
+Tested on i.MX6ULL (v7.4-rc1 plus that series) with 3000 random
+sequences of updates from virtual addresses, for sha256-dcp and
+hmac(sha256-dcp). Before: about 2670 wrong digests. After: none.
+
+I did not find a caller in the tree that hashes this way, and the
+self-tests do not seem to use virtual addresses, which would explain
+why it went unnoticed.
+
+Not covered:
+
+- aspeed-hace looks affected too, but I cannot test it.
+- Block-only algorithms that support virtual addresses have the same
+  chaining problem. I found none in the tree.
+
+I do not know this code well, so there may be a better place for the
+check.
+
+[1] https://lore.kernel.org/linux-crypto/20261213231310.397182-1-tomaspaukrt@email.cz/
+
+ crypto/ahash.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/crypto/ahash.c b/crypto/ahash.c
+index d86c78f8d550..984b5429b4de 100644
+--- a/crypto/ahash.c
++++ b/crypto/ahash.c
+@@ -475,6 +475,10 @@ int crypto_ahash_update(struct ahash_request *req)
+ 		return 0;
  	}
  
--	cleanup_slots(ctrl);
--
- 	/*
- 	 * Mask SERR and System Interrupt generation
- 	 */
-@@ -563,13 +561,15 @@ void shpchp_release_ctlr(struct controller *ctrl)
- 	serr_int &= ~SERR_INTR_RSVDZ_MASK;
- 	shpc_writel(ctrl, SERR_INTR_ENABLE, serr_int);
- 
--	if (shpchp_poll_mode)
--		timer_delete(&ctrl->poll_timer);
--	else {
-+	if (ctrl->poll_mode) {
-+		timer_shutdown_sync(&ctrl->poll_timer);
-+	} else {
- 		free_irq(ctrl->pci_dev->irq, ctrl);
- 		pci_disable_msi(ctrl->pci_dev);
- 	}
- 
-+	cleanup_slots(ctrl);
++	/* The fallback takes over the partial block with the state. */
++	if (ahash_request_isvirt(req) && !crypto_ahash_req_virt(tfm))
++		return ahash_do_req_chain(req, &crypto_ahash_alg(tfm)->update);
 +
- 	iounmap(ctrl->creg);
- 	release_mem_region(ctrl->mmio_base, ctrl->mmio_size);
- }
-@@ -759,7 +759,7 @@ static irqreturn_t shpc_isr(int irq, void *dev_id)
+ 	if (blen) {
+ 		memset(req->sg_head, 0, sizeof(req->sg_head[0]));
+ 		sg_set_buf(req->sg_head, buf, blen);
+@@ -542,6 +546,10 @@ int crypto_ahash_finup(struct ahash_request *req)
+ 	if (!crypto_ahash_block_only(tfm))
+ 		return ahash_do_req_chain(req, &crypto_ahash_alg(tfm)->finup);
  
- 	ctrl_dbg(ctrl, "%s: intr_loc = %x\n", __func__, intr_loc);
- 
--	if (!shpchp_poll_mode) {
-+	if (!ctrl->poll_mode) {
- 		/*
- 		 * Mask Global Interrupt Mask - see implementation
- 		 * note on p. 139 of SHPC spec rev 1.0
-@@ -815,7 +815,7 @@ static irqreturn_t shpc_isr(int irq, void *dev_id)
- 		shpc_writel(ctrl, SLOT_REG(hp_slot), slot_reg);
- 	}
-  out:
--	if (!shpchp_poll_mode) {
-+	if (!ctrl->poll_mode) {
- 		/* Unmask Global Interrupt Mask */
- 		serr_int = shpc_readl(ctrl, SERR_INTR_ENABLE);
- 		serr_int &= ~(GLOBAL_INTR_MASK | SERR_INTR_RSVDZ_MASK);
-@@ -987,7 +987,9 @@ int shpc_init(struct controller *ctrl, struct pci_dev *pdev)
- 		shpc_writel(ctrl, SLOT_REG(hp_slot), slot_reg);
- 	}
- 
--	if (shpchp_poll_mode) {
-+	ctrl->poll_mode = READ_ONCE(shpchp_poll_mode);
++	/* The fallback takes over the partial block with the state. */
++	if (ahash_request_isvirt(req) && !crypto_ahash_req_virt(tfm))
++		return ahash_do_req_chain(req, &crypto_ahash_alg(tfm)->finup);
 +
-+	if (ctrl->poll_mode) {
- 		/* Install interrupt polling timer. Start with 10 sec delay */
- 		timer_setup(&ctrl->poll_timer, int_poll_timeout, 0);
- 		start_int_poll_timer(ctrl, 10);
-@@ -1028,7 +1030,7 @@ int shpc_init(struct controller *ctrl, struct pci_dev *pdev)
- 			      CON_PFAULT_INTR_MASK | SLOT_REG_RSVDZ_MASK);
- 		shpc_writel(ctrl, SLOT_REG(hp_slot), slot_reg);
- 	}
--	if (!shpchp_poll_mode) {
-+	if (!ctrl->poll_mode) {
- 		/* Unmask all general input interrupts and SERR */
- 		tempdword = shpc_readl(ctrl, SERR_INTR_ENABLE);
- 		tempdword &= ~(GLOBAL_INTR_MASK | COMMAND_INTR_MASK |
+ 	blenp += crypto_ahash_reqsize(tfm) - 1;
+ 	blen = *blenp;
+ 	buf = blenp - bs;
+
+base-commit: 33ef9b450225bf0e6d6578849a4491476db4c232
 -- 
-2.55.0
+2.43.0
 
