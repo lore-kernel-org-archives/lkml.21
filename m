@@ -1,76 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797289349;
-	b=zGqwT/EzGZxkv2FKlP/JIvg1y2JeIh4D/QndyP0NAxeIygagm1Nbh1JQ4TcuvrT0WuXv
-	 Tn15V/C1YIYiZN/ztOdk0vxvr2SOx06kpeOTxrcMwzOWmGayDPEErb30jlgTkpgBP2nNQ
-	 3c1w4nMbWG35T0kztOVpa2WMPBGZloVXjkAEtL2Lp9d4q7zWEdBRjmko5pxpqE22njzdh
-	 fwdaabJibBeERoQRYaQll3Z0DpNXPAG3BoRzkqtLD24rPddREPwT86XjfXrezXJmmB3mp
-	 bU1xsZhEhx/1XWyz8grkDAsRcca0TfhE8atSG+dNGMv+v/lZcjcuQeKEySL9oewYu2g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797289349;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=9P9H0RlPi5Q4kPu0sRcLHkdv1BgTrVHHSrBxC6E9xoY=;
-	b=ZWqszRHKBovA0sE7Ybn+A5F+HllfuEhcI+TOO8EWVPOZHhp2lHVJeRK/I8YAx0LyzczC
-	 /h+MMXUyxJ6jOWniPGuTGghAPpGZ4O0J5+As5E3bybabBGbi6BqgdyeBrwgXYRxywbefd
-	 EizO4BSgIdBoLAWLmspr+NWKLu71EDi7zCDcse3HVzN+vyujUYsSxrGrItKr1HS9cIelP
-	 mRQNSUDitsjwgrfPDAvPYHwbDwwlWjYDladO+XbZCQWtQgFnmJ60rJB+2PW1I+9X20ggd
-	 mr7/7oUAdUPivL5lX1sRwx7OyV6wtnaKHSB8udSByj5STD30/XGNO537Rx3Fuc1RFQw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--ctshao.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BjfP0DAI;
-	arc=none smtp.remote-ip=209.85.161.71
-Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.30
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797289357;
+	b=dojzFsmmUptiWr557ZFjL7AxzkarlBdUONfiYDjbhYqyNDS0avjMzIN1uwrfjD8Fp4Zk
+	 DbF4zH2/Ib3FutKrwFl/+aLmrcH6rQrVoxj1Pq6k7Jtbcrah1VVy4al+7U4i2EZCyKrAU
+	 GoYsSld4S+3JmkhN7HXiEyyipuJmKgdeHTAkM9vsefODjILYnBhrvoe7WGJP8SX2CZoR7
+	 8WKDzZlj/c4au8rL6jgnhvrJG8RCkrxaIikf8oHmfavBokO+2ufjaa9puX8fyY1Okc0B8
+	 scF39S+QUazbHkBkOEII9ZzIVTObTF/MxnyWNBU9B0ARXC3QNNoUoKvDFvFqFiaRtQA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797289357;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Po9euejxybUaOSXvNfhIbNSXAdb+/p8SFDsT2y1OMpw=;
+	b=T5C8d54Z5SaV+linMhzCS4CSh+v5x2P6I9pK3SAEAFXsARJf5u6ol6ALdr7pWVg+FBqx
+	 p21DA81PbyKY3wGuuKAcJdYs2vn7fSEirZ0l8IBggLnqJb1JpXm/slh6cHMStYJimcCB+
+	 zryWtz90VTik83Ld2okYndaC3JvTyQXHieg3j0GrYSixZA/C7JC79Tvq2xAoZFpeN4Szz
+	 FHQHroozx3dbqTswVmLkMG0GnLDhxo6GiB9NjsLKkevV9hpexdtqH2W7l9h94knv08X05
+	 Ak1l/0QdKIyuM66gzyMfCmVQtp8gAsD7uMVV0A50RqNLkUVewQ68ttbi+bYZaigycwg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=CzCZGvpX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.30
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011030.outbound.protection.outlook.com [52.101.70.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11523606A321
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:02:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11523606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ctshao.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAB8F606A321;
+	Mon, 14 Dec 2026 23:02:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAB8F606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BjfP0DAI
-Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-71c6895551aso188071eaf.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:02:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797289347; x=1797894147; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=9P9H0RlPi5Q4kPu0sRcLHkdv1BgTrVHHSrBxC6E9xoY=;
-        b=BjfP0DAI0U87pSBVL/Wpd8xNkMy367LzwO35V3ptwAdC86jGNz42/tFReQhUafL5Ic
-         cF906WkxcVXwDmCJw6RVsc1vPuBjqoWRBkDvYxWqTK9T3O7OLTdmbIeMZCACQgB7h0I8
-         Db7CFGqbXstTmTu0jy48qH2meJru06kLvmoyIumUj6KeRM+tgMe6YyLtfkMh6uSqgnud
-         9Qtj0ZbiS5u0n7LAPVtnuoMasmIUJSns+76biX9Y+FcS5dvjt+zswzo7hnYKMr3akCAX
-         N6a0/coEUNFtZ4FNzjc9aY4XFbQUQMvsq1Xr72vnwcg852i5sJc2AqB574mpV82/RzWI
-         h7oA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797289347; x=1797894147;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9P9H0RlPi5Q4kPu0sRcLHkdv1BgTrVHHSrBxC6E9xoY=;
-        b=MQuHCchqaflfqMorx/qNbgqxIVfwbAocdwvHmmdLpn6eDf/M7Kev/F2SlLXftlGP8P
-         SsH6kbRGiYrM5+euS+jXQp2/siByxqcBsCSsUPq7MnjN7e3vPdEmirzFBG93JSpijiki
-         2pY1MJzsUalHIqv4rHuEes4aMfXtj/LSEmN8Ey+3yGiVYdOgiXwmdEqH3omZ07MsGNON
-         b0dO88wn2LpESzYwuTOED+IptYvj42iQBIlaFE6Bi2kX9n4+S3y0tQZjrdSf5k4c7wAA
-         Szn/9gPCiJEHVRfbMAJ1Fw2p2t4n8r0OtxGWKe9gGXa6X3fylDS36m+adlfVy4sWNkE7
-         P5Og==
-X-Forwarded-Encrypted: i=1; AL+hErGyQlmzf4GBpuJpkqeGLqLfq9SDWzoTQ+NYPVPqsmVpOd0WBb9kEEQVsE0VvBVT5M9J85xuwDkg14x1KxE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/VGKsV9IuVcqlwnGA45LLBhaplH2FrfgwCoH7FUNUV1lntccP/
-	jspFyFOB904Ol1971JYmyCXDMU/79Js++dvaBgE6z227F4s1WQgPMCpvvA/FERMRipbo9XNo69v
-	SttcwDw==
-X-Received: from ioru1.prod.google.com ([2002:a5d:83c1:0:b0:9c7:85f4:7637])
- (user=ctshao job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:f00e:b0:70b:9806:c916
- with SMTP id 006d021491bc7-71c623b68f0mr6748949eaf.51.1797289346599; Mon, 14
- Dec 2026 15:02:26 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:02:14 -0800
-In-Reply-To: <20261208003233.2129953-1-ctshao@google.com>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=CzCZGvpX
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=QFZu+RdzrK9B2a2CUceqaEh2rqKIq5jCdIGidc4JHnXQR8XMYk5G44T0BRl6lZeEKOFON/t0H6zsrsZFMryrX3TePo8ud3K6ifjoQ0uqkNRXv75iz3Udpasggp46asobaVSp2PgFDngXrhjXv/Q+pxDVvZ04Ye6cEGs9eNXJlYPKPiV+eTgUdtjrou/0YygZvmX8TaFeuHrsm/R4dHrdaO2ZAJXKEZLSb2GeodMI66vaF8hFrldPBs5vtxoYiaGzDcefs7vKMty7h4zlsvzAZ8Z2c9LcDYfNRZI+oJdP29UECEr3eL+1DYSBsrVLeV9oKUPNkIwpPtNCfeL9eGqNKQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Po9euejxybUaOSXvNfhIbNSXAdb+/p8SFDsT2y1OMpw=;
+ b=BHIOTNq01N04HEzdv7YtWtU2l9wHOuXRmatf/TPE7nJ2IUrhqMeg53C2RWWbWC6iDEDI3mmUkIuRoLiCFyV8TPDuGAeBH9Xh81ej4V8scYrW+FWHyh0wfy+bTUFZA4IGwNOswSISL35zJr0w6rOl/JIrjji/wuaYnGl4c78RrbGnj3Hk5FMxqWmkYzDDVNRE6TgMzXqRjKEevtxNszOT2A9ewuhEqjiIm9xXNIVtIHbxu791CSl/8YzzEcZemLZt4/HAKkuwAe8CuTj2JWnARiYLxfTeXmKPipDrH1BQGw9qmhtkaLagePPflQ0h3LrewveiuCpOxMxyF6WR/1PHAw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Po9euejxybUaOSXvNfhIbNSXAdb+/p8SFDsT2y1OMpw=;
+ b=CzCZGvpXjkxHs0MTlKxiXsvCx4JujcKtos2wqrFkjjibdhItUtgRVP+jiohgYgeY16f3UyWNHT0hNmslHkIzEehERtyZiQvj7DDrCIYkhf0bc+T/VKzOqGzC970jo2w14plVjWj0GROjV8toJzwv6D3JgZycALallqGsgV5N+WotX9gs3IL5PlxzBMc9Zq7QIfaC7M244lS+0c1kjN5XaC9hGXq7RLmHrzz3FeGczFaMctOIEWDFOobFPe12j19i6hBhkdWqGdRmfLqJZrnytI7xo9X8zMQwLJ4bKkAoM0V/b31p+3mJNciprV82Ped1N6+zqnOiTrN5WAkBdHoqfQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by DB9PR04MB9497.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 23:02:32 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
+ 23:02:32 +0000
+Date: Mon, 14 Dec 2026 18:02:27 -0500
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
+	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Sanjay R Mehta <sanju.mehta@amd.com>,
+	Gary R Hook <gary.hook@amd.com>, dmaengine@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [RESEND v2 05/11] dmaengine: ptdma: Remove completed descriptor
+ under vc.lock in pt_cmd_callback_work()
+Message-ID: <ayB1gz0QCvbVAo4b@lizhi-Precision-Tower-5810>
+References: <20261210200719.3541000-1-lee@kernel.org>
+ <20261210200719.3541000-6-lee@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210200719.3541000-6-lee@kernel.org>
+X-ClientProxiedBy: CPH1EPF00000541.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:388::655) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,115 +98,103 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208003233.2129953-1-ctshao@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214230214.1487114-1-ctshao@google.com>
-Subject: [PATCH v2] perf vendor events arm64: Add Tegra410 UCF SLC read
- hit/miss metrics
-From: Chun-Tse Shao <ctshao@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>
-Cc: Besar Wicaksono <bwicaksono@nvidia.com>, Stephane Eranian <eranian@google.com>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, John Garry <john.garry@linux.dev>, 
-	Will Deacon <will@kernel.org>, James Clark <james.clark@linaro.org>, 
-	Mike Leach <mike.leach@arm.com>, Leo Yan <leo.yan@linux.dev>, linux-perf-users@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Chun-Tse Shao <ctshao@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DB9PR04MB9497:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 4749e3ad-b649-4c6e-bdb7-bb5001c7e7fa
+request-id: a81f3f2c-4ad3-44a0-4047-08df5a3655d7
+X-MS-Office365-Filtering-Correlation-Id: a81f3f2c-4ad3-44a0-4047-08df5a3655d7
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|366016|23010399003|1800799024|7416014|376014|5023799004|11063799006|4143699003|56012099006|261009223027099003|6133799003|22082099003|18002099003|261102123227099003|261021123027099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	G2DDE+Piwp+0R1pGH2byz1GCw6sLH5vA3MquWiU9yxFutAl2kj5LoLvVLA5rgrgrm1XLFvo7Wfk/gF5LlA96DV6YElagOPUON9rGof/U5XBGywvfF749wL045ua56mufcb9KZecHp/BV+RC/awS5JxdhJTZNApXQngJHrfLwuxvF+t08CWy5Qb2JCNY22xQbN2GcVDEFFXYRWsdRI6L6PcwV3T+OTWywLeT2lai8iWcNtgMAoiZcXzj8MbXsmWohDREgpdxQfzf8nIUOtEAbaUJKcqpL8s9a3SEnRucWBIv/773SR0jPngfaIkaY4/RyYNvXqdmysSgoTB4av50HcAUe0Bt2ZI9EphtYqk+PDI2UQr+leyOhFz8DvpnWfOoGBNLvh0jKMEHFATAjxXAwe/jQw40gLakk3FDoxvrSwT62bUkxJdoO+naHRVFNVCPXtu/UImR5t6rc4VmNFXQyFZ5kHF7j75KB6s+7lEGo2uNzmojta79tfbnBJP76Bzi4IuNmpIBUlxU8A9GjJuj5Ju2EfrHth0jJmlJ4KYUflorx7DQHxV767Ffu6W6goRL2bmWwlIKExmM/ZMsJH1fSglNXEUk8+OxqF3L5CF64qc4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(1800799024)(7416014)(376014)(5023799004)(11063799006)(4143699003)(56012099006)(261009223027099003)(6133799003)(22082099003)(18002099003)(261102123227099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?UKMDMmgD3O5F8G5Xobxld5OeSvwssBBp+MUyKdrKua2sC3MKAvE7Gc0ZbKHD?=
+ =?us-ascii?Q?jO5yD4Z1ht+g3zaHrp4OfqwInOUmKo+GXzvT7tebSSl/3Mt010sKJP3VDD1l?=
+ =?us-ascii?Q?C1KIVsfhScTakOU1gOpKqBGEuGyioSeDMuZVaKjR7pL1zqgGs10+VSHxx0WP?=
+ =?us-ascii?Q?8DvSGNVmqW/g7jMiVAJvOa3DxFVr8RaIvOZnH6Geojie6PxnpM9HsfCUDHr7?=
+ =?us-ascii?Q?LW6Udk/8m6CACX2g6tJkFfo6X4T/E/WxYp2GvbPQNHbwb7BfFwlnLpydHzjC?=
+ =?us-ascii?Q?0P0I2XPU3s2eeIJ8CTSDDZqSAI70HOCqCvbGYQr+sdzwAPTqyEtMSGZXzyia?=
+ =?us-ascii?Q?moethFgheptuh9akG0S+pzSKAp5RnTD7NNh3GCT6bIYeVTqO63vxqCeHSDeE?=
+ =?us-ascii?Q?HgHs3N9X08T4lqCqr66G1PX7QpmCAtErG39s1N/WaWnkEYluVA9XeoaDLgrW?=
+ =?us-ascii?Q?ipee5sHHmnwBop4Sb7IfzIEyNv2BPClf+2UcIfRwCDe3BeWenC9qA0Xvlf5+?=
+ =?us-ascii?Q?4wKEqZnLLebfGXE/EJI/F4/nQlCNz6WcoGq2vuBMBE548Oj9AyQTGOZRSGhO?=
+ =?us-ascii?Q?AbTA4M95KLS8MaPzaeTs6fhBlrjUTTj5pJcYiu6vUf0gsFrQEk+dkaEt1VXA?=
+ =?us-ascii?Q?f7zy2I0ljsz97osbArPfEegqnjDkz71UtUniGJF1QIWBw/uejnx4IVqtMvN8?=
+ =?us-ascii?Q?ypMBlkCHece3QyQd1OJAOsqHKhqruIcraQDTTgJLAVs9gRIl6rcGXSlOYgQo?=
+ =?us-ascii?Q?X68YJb7ukhEy5JM2Lu/Ge3zbiVxu5urK231romtvEf0CzPwia/o/26yXiMpS?=
+ =?us-ascii?Q?jr0zNt6TqlV0Q3LWoWFqIm3T48lvpLcFvHbFPHl+7+wV6PsHNKImpZ0PPVV8?=
+ =?us-ascii?Q?NnNiWazXVQb7yJmntTd6i7YEcRaJPgc9XHW3TdHMtWLBDURbZiqiYowQfd1x?=
+ =?us-ascii?Q?mAvApS3vRG/zumaj6N+7tharvXNw9hhXIMewiGa7Qs6BdAxcEChjjPl13Cq2?=
+ =?us-ascii?Q?Q7yM/M5H9uuHlvxYY1KK9EqsgUDkUbudQDAWQNd/vxuMkJ/GSFGTw1hIgyKG?=
+ =?us-ascii?Q?7P56H//+omFh/Cswb/0fSK1EhRRbVtNrW8ajNfUjQq7X1hbswM/UUSEg7eBe?=
+ =?us-ascii?Q?ltoUj6zc4PxPCIG0SORfed4V68jQkQMZPVc1MVi5RmV72DcC0bCYYVa1iIOl?=
+ =?us-ascii?Q?1B118N1oSKEF5CBoFtx9Le6gJ8WjXfNTf4IcdilzEROPsQs8sSCJlIy6ecYJ?=
+ =?us-ascii?Q?RY/vrLiKFkZ/cGFDoiZXgKjIMjMaotORxeJO2kLcyC4A/2QPyvip1nzLj3D4?=
+ =?us-ascii?Q?80YnaoZzViDujQ7kjAAKjacWn7tHkgK78G0NzG5rMGD7AjXYOMmkzO9myEi6?=
+ =?us-ascii?Q?wJdY6FaqiCqjvZ4PLMb4F1PwIuinxnLQXJwX5TBFnhtWN0G0sxj47QSh7wg6?=
+ =?us-ascii?Q?I5XGjvAz5ioW35pDvtYr/2U+Rud53Gl+1lRO01KmtpFW1twzdHQGAIfTd6zc?=
+ =?us-ascii?Q?/zWL9Msv82Y3+c6GR62qjVEz7JuCJYG2v0dQzPNMr+6baqk5mwtsGmXBRFkZ?=
+ =?us-ascii?Q?41ULBf/3/Lu5fJDe/VsoqHAnd6nUQ4Zp6tdwbSxwns3E9WnDBWS2PHoN5XJf?=
+ =?us-ascii?Q?SN2Mk3u/a765RjoL++O98zAX0YzVBfLY+sQ6qhghd1T/V+EiRvL1rCIClHqY?=
+ =?us-ascii?Q?jusxFQS8svehNztWvTy1fxKY9JbgKehw2aFJ+FkQUnaE/Ql9RqvgbP34TK8C?=
+ =?us-ascii?Q?GU0sWXFOgRaLgH43BnAIByzeP5ygul0pJkGyE/6X2qMIoy3RO1MJ?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a81f3f2c-4ad3-44a0-4047-08df5a3655d7
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 23:02:32.5467
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: sRd8R2uglIovIRc2j+ML6SrMmjlp16jXSD/7bj4JJEtOdAPqHngN3X7hNaqklpDqPH9joD2bFXF2VHiIHr8H+lG4TVieaMYXOWMdqSGBm23ocXk9sbpfdNCE+FSXXsEx
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB9497
 
-Add L3 (System Level Cache, SLC) inbound read access rate, hit ratio,
-and miss ratio metrics to NVIDIA Tegra410's uncore-ucf.json using
-UCF_SLC_ACCESS_RD and UCF_SLC_HIT_RD. On Tegra410, the SLC in the
-Unified Coherence Fabric (UCF) serves as the per-socket unified L3
-cache.
+On Thu, Dec 10, 2026 at 08:06:07PM +0000, Lee Jones wrote:
+> pt_cmd_callback_work() drops chan->vc.lock before calling
+> list_del(&desc->vd.node), racing with concurrent virt-dma list
+> operations such as pt_terminate_all().
+>
+> Move list_del(&desc->vd.node) inside the chan->vc.lock critical section,
+> matching pt_handle_active_desc().
+>
+> Fixes: 656543989457 ("dmaengine: ptdma: Utilize the AE4DMA engine's multi-queue functionality")
+> Closes: https://sashiko.dev/#/bug/linux-55f1563b-5563-492a-a291-1a5b772ffd42
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
 
-The metrics are placed in MetricGroup "UCF_SLC;l3":
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-  ucf_slc_rd_access_rate: Inbound read requests per second to SLC (L3).
-  ucf_slc_rd_hit_ratio: Inbound read hit ratio to SLC (L3) (%).
-  ucf_slc_rd_miss_ratio: Inbound read miss ratio to SLC (L3) (%).
-
-Clamp the denominator of ucf_slc_rd_hit_ratio and ucf_slc_rd_miss_ratio
-to max(UCF_SLC_ACCESS_RD, UCF_SLC_HIT_RD) so hit ratio stays <=3D 100% and
-miss ratio stays >=3D 0% under counter multiplexing or boundary skew,
-while keeping ucf_slc_rd_access_rate on the single event
-UCF_SLC_ACCESS_RD.
-
-Signed-off-by: Chun-Tse Shao <ctshao@google.com>
----
-Changes in v2:
-- Rename ucf_slc_rd_accesses to ucf_slc_rd_access_rate and change its
-  ScaleUnit from "1accesses per sec" to "1requests per sec" (Besar).
-- Rename ucf_slc_rd_hit_rate and ucf_slc_rd_miss_rate to
-  ucf_slc_rd_hit_ratio and ucf_slc_rd_miss_ratio (Besar).
-- Clarify BriefDescription and PublicDescription to specify inbound read
-  requests to the SLC (L3 cache) (Besar).
-
-v1: https://lore.kernel.org/linux-perf-users/20261208003233.2129953-1-ctsha=
-o@google.com/
-
- .../arch/arm64/nvidia/t410/uncore-ucf.json    | 27 +++++++++++++++++++
- 1 file changed, 27 insertions(+)
-
-diff --git a/tools/perf/pmu-events/arch/arm64/nvidia/t410/uncore-ucf.json b=
-/tools/perf/pmu-events/arch/arm64/nvidia/t410/uncore-ucf.json
-index 9cb964f7c53d..6e81834c14f7 100644
---- a/tools/perf/pmu-events/arch/arm64/nvidia/t410/uncore-ucf.json
-+++ b/tools/perf/pmu-events/arch/arm64/nvidia/t410/uncore-ucf.json
-@@ -760,5 +760,32 @@
-         "BriefDescription": "Average SLC-to-memory write bandwidth for rem=
-ote memory, for traffic initiated by a remote socket.",
-         "PublicDescription": "Average SLC-to-memory write bandwidth for re=
-mote memory, for traffic initiated by a remote socket. Includes write-backs=
-, attributed as described for UCF_SLC_WB. Data-bearing snoop responses to e=
-victions by a home SLC in another socket or a connected GPU's GL2 are not c=
-ounted (see UCF_SLC_WB).",
-         "Unit": "nvidia_ucf_pmu_"
-+    },
-+    {
-+        "MetricName": "ucf_slc_rd_access_rate",
-+        "MetricGroup": "UCF_SLC;l3",
-+        "MetricExpr": "d_ratio(UCF_SLC_ACCESS_RD, duration_time)",
-+        "ScaleUnit": "1requests per sec",
-+        "BriefDescription": "Average rate of inbound read requests to the =
-SLC (L3 cache).",
-+        "PublicDescription": "Average rate of inbound read requests to the=
- SLC (L3 cache), in requests per second, across all sources and destination=
-s. On Tegra410, the SLC in the UCF serves as the per-socket unified L3 cach=
-e.",
-+        "Unit": "nvidia_ucf_pmu_"
-+    },
-+    {
-+        "MetricName": "ucf_slc_rd_hit_ratio",
-+        "MetricGroup": "UCF_SLC;l3",
-+        "MetricExpr": "d_ratio(UCF_SLC_HIT_RD, max(UCF_SLC_ACCESS_RD, UCF_=
-SLC_HIT_RD))",
-+        "ScaleUnit": "100%",
-+        "BriefDescription": "Hit ratio of inbound read requests to the SLC=
- (L3 cache).",
-+        "PublicDescription": "Percentage of inbound read requests across a=
-ll sources and destinations that hit in the SLC (L3 cache) or in a peer req=
-uester cache.",
-+        "Unit": "nvidia_ucf_pmu_"
-+    },
-+    {
-+        "MetricName": "ucf_slc_rd_miss_ratio",
-+        "MetricGroup": "UCF_SLC;l3",
-+        "MetricExpr": "d_ratio(max(UCF_SLC_ACCESS_RD, UCF_SLC_HIT_RD) - UC=
-F_SLC_HIT_RD, max(UCF_SLC_ACCESS_RD, UCF_SLC_HIT_RD))",
-+        "ScaleUnit": "100%",
-+        "BriefDescription": "Miss ratio of inbound read requests to the SL=
-C (L3 cache).",
-+        "PublicDescription": "Percentage of inbound read requests across a=
-ll sources and destinations that miss in the SLC (L3 cache) and peer reques=
-ter caches.",
-+        "Unit": "nvidia_ucf_pmu_"
-     }
- ]
---=20
-2.56.1.987.g2ec0ab4260-goog
-
+>  drivers/dma/amd/ptdma/ptdma-dmaengine.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/drivers/dma/amd/ptdma/ptdma-dmaengine.c b/drivers/dma/amd/ptdma/ptdma-dmaengine.c
+> index 8e2bb6868158..b1255bccb10f 100644
+> --- a/drivers/dma/amd/ptdma/ptdma-dmaengine.c
+> +++ b/drivers/dma/amd/ptdma/ptdma-dmaengine.c
+> @@ -365,6 +365,7 @@ static void pt_cmd_callback_work(void *data, int err)
+>
+>  		dma_cookie_complete(tx_desc);
+>  		dma_descriptor_unmap(tx_desc);
+> +		list_del(&desc->vd.node);
+>  	} else {
+>  		tx_desc = NULL;
+>  	}
+> @@ -373,7 +374,6 @@ static void pt_cmd_callback_work(void *data, int err)
+>  	if (tx_desc) {
+>  		dmaengine_desc_get_callback_invoke(tx_desc, NULL);
+>  		dma_run_dependencies(tx_desc);
+> -		list_del(&desc->vd.node);
+>  		vchan_vdesc_fini(vd);
+>  	}
+>  }
+> --
+> 2.56.1.987.g2ec0ab4260-goog
+>
