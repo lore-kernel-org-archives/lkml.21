@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797233358;
-	b=TQXDQ3nK7f8a+0j57R285fuzrOH6atsqmC+YTlRuLS+jp4liGGUQ5HrCSiCGD1ia1ym7
-	 4QGlzQpD2SXDy3GgpWpJZ36uXSPgDuIGlDYTh/voUvZHRo77iKMH4S0/hf3jTb6jSJHBI
-	 xNgJjHrFTEyNd9ZLsZFONxPmF1XTGb1DTQK2OKtmxCT+Xrq81jQs3x2BgeXUWRqaFJH0p
-	 7dfycB7/R8UOy4tdETczGu9xhal61L9W0x3QaZLT6Y4143HopgJ2/A8/8xU4+eqhpQxL9
-	 SELLvKRUgjDtQ8ABkHYiFtU0QAHNYHzJ7EEkoAJc2Cx6kkEK51/+4pabGcxwDu+ImWQ==
+	t=1797233353;
+	b=DkScVrfbGuFaAnxiF1wWdTCM0ILWdKB0Nffg8Io9b4gi1hUMGEuthfv1Jhj6EagE94/L
+	 YnigEUAhIPXjOk1NgZGfUgr5EySu2SoI91Ce9r5BjuV7fk7oCSmsc0djVDhcSUApHF7Fa
+	 JSno7Q86tw+1pl1AcvTgEJMGeeyJQSA8s5FAmA3fbfHewaUiSZqyWDwhoT9XAFXIIbhJR
+	 6ScxeY/9WL9yXN2N9uPCMoFcqWMMXY0GGEX4yEy63evzWLMe/81Lk8xfMrX5AOprV8Mtd
+	 O5GJstOZgkSY+NLvlLBbPmE+QkzOnfWnYPgmvUzTwAtqddbnoMT99rmamH/DDGsaWrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797233358;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233353;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=suAADXHBhSVKC6prfZ4l7C2gqXh9DRioJxMHU+soqA0=;
-	b=heCWr9fLM7pQpJCQQl21Vdiz1kWDtk9dkTyMN0sgMHqp2oC6mDksaPE5Fd3fbPehh/8V
-	 +k8IeqyXosaAaY3KDfseFjGpLhtpuG8J+aF2qSI7+pJfVwtPZVzHXPyBG+mlPaQQFN+9j
-	 2A4HQVt/UjFon4FffZ2zSQJPUP09TJ6KcfEFs0C63GwcBQrR8VIjVEp+PZTkNp0sWzHmW
-	 Zj16TV507YpFQHxmb/4WeZGiyeTylPD9hpULW1cmiRcxzSQ46OqdHjv1PibpEK3dHJDG8
-	 QPUJ8WqR4zZ46B/oUuSAKcC+9DmpI1S7nfHzOBVVG3OGEENBKmUi4o/AXu+WZQDSnzA==
+	bh=udO2g5iieN/47pKr/Nl846aC/A+1EJxpCvWGuqHW6wk=;
+	b=jxq2sm/zH6p7WpgalcpRb6EmgoY80tv7nZagyg7MXNWCwvwHSp/3C8mpxFjIy2Qyoan7
+	 U13zJIn7yS7rawgUu25+P9Wb9hA8hSDJjyXj9LS62o0y+RkjODW8LTBOuceuP9akqf/wa
+	 zXkrUfY3avaMVAdPdK1P+78gtrKsT6QMB+UcPwq0ADpUF3fuJ2J/asM6IeVNUEJ+yJggY
+	 pJNuIdC8bIHzl4ZCHc1qWJ31uHw5jic5iFbu2omyze8iC4e8ZUQl2Wil8PgiaE/r2bhjR
+	 jvWt3tyDfQNM3GrTwo3W3i77nNeMP5CGZVW4hzdU28HQy73Y+eL+KesnLVBsIBj6mgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpkTjUsc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAMVDXNc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93D3B606B30D;
-	Mon, 14 Dec 2026 07:29:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C790060A6F6B;
+	Mon, 14 Dec 2026 07:29:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpkTjUsc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A86661F01565;
-	Mon, 14 Dec 2026 07:29:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAMVDXNc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6CA91F0157C;
+	Mon, 14 Dec 2026 07:29:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797233358;
-	bh=suAADXHBhSVKC6prfZ4l7C2gqXh9DRioJxMHU+soqA0=;
+	s=k20260515; t=1797233353;
+	bh=udO2g5iieN/47pKr/Nl846aC/A+1EJxpCvWGuqHW6wk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mpkTjUscnImgEIRXS4Efolt7GYFyM0IVFo66hPJscU51/5DjbQ7v1lcaEQ7G6zaGC
-	 HCylHv7BFKxLQKrDXUruNue6snuk0gQtSCUdSC4qGLYyaTSY3VCYzydEeITGcVM8jB
-	 NRZwLNAugBAW2ys0XVunzZONVLYAvHg01hk9RbAivKVeo+f60qSXvulH2tsVwJ1bZ0
-	 +xGDLdJwG0cV/jVDHJo3jDix3WNGXIwXuSz6b5Guuzk+s/83bBqu3RpTmG6c9VpkJY
-	 WeID11+aTa9OTjCcYz5rGt+8Sh+nptjJ7tbMKTLIEBEFi4lwvqPMS83NXvxCtbui9B
-	 F8rVHP9SMZROA==
+	b=SAMVDXNcbKKCNzdGtHFKqTRDAusEQdEPUq6bCAmrhqydCbEcr7JeDTpUGpixA/CWl
+	 T0xNZmt+vHoKw0pZBd5f4SIXlT1o6ZMPvoJQdBLxijp4xqoCj1ehA50G/lqYd05SK3
+	 p4O4iE1Kir43nyWTnM+KUleiUQM+2WHeuTDbryffCBIuEdqGj9wtr371PD3ZTsuMyY
+	 ceqC3/C5NHOy15mIg2DSB30S7sWt9S1f3aKGmVL6unmmKAd7I/IaqiL3Cs7eseKXMd
+	 OOWoHgO/nVUtBGYCl/zq9AqyrO9Evr2UE0amb/799mE9g3RIF5ID+x9mopeViP3lmU
+	 pTZvg49xux/rQ==
 From: Josh Poimboeuf <jpoimboe@kernel.org>
 To: x86@kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -55,9 +55,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Miroslav Benes <mbenes@suse.cz>,
 	Petr Mladek <pmladek@suse.com>
-Subject: [PATCH v5 11/22] kbuild: Only run objtool if there is at least one command
-Date: Sun, 13 Dec 2026 23:28:26 -0800
-Message-ID: <eda9e547b876abe260cc16638e22987b0ccf5bb1.1797232818.git.jpoimboe@kernel.org>
+Subject: [PATCH v5 04/22] arm64: Fix EFI linking with -fdata-sections
+Date: Sun, 13 Dec 2026 23:28:19 -0800
+Message-ID: <edcc0886152239b174458a34789321e0413940d6.1797232818.git.jpoimboe@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797232818.git.jpoimboe@kernel.org>
 References: <cover.1797232818.git.jpoimboe@kernel.org>
@@ -71,164 +71,32 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214072826._gEB2XLAFwCn3lXgFg7jEyMy3UE9Gevnqfk_9OJpmno@z>
+Message-ID: <20261214072819.vx7pvMzcS41lQXbEVQb0AyOoz3N7fojAso5xYiuewfk@z>
 
-Split the objtool args into commands and options, such that if no
-commands have been enabled, objtool doesn't run.
+When building with -fdata-sections, the .init.bss section gets split up
+into a bunch of .init.bss.<var> sections.  Make sure they get linked
+into .init.data.
 
-This is in preparation for enabling objtool and klp-build for arm64.
-
-Reviewed-by: Nathan Chancellor <nathan@kernel.org>
-Reviewed-by: Nicolas Schier <nsc@kernel.org>
-Tested-by: Nathan Chancellor <nathan@kernel.org>
 Acked-by: Song Liu <song@kernel.org>
+Reviewed-by: Miroslav Benes <mbenes@suse.cz>
 Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
 ---
- arch/x86/boot/startup/Makefile |  2 +-
- scripts/Makefile.build         |  4 +--
- scripts/Makefile.lib           | 52 ++++++++++++++++++----------------
- scripts/Makefile.vmlinux_o     | 18 +++++-------
- 4 files changed, 38 insertions(+), 38 deletions(-)
+ arch/arm64/kernel/vmlinux.lds.S | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/x86/boot/startup/Makefile b/arch/x86/boot/startup/Makefile
-index 5e499cfb29b5c..a08297829fc63 100644
---- a/arch/x86/boot/startup/Makefile
-+++ b/arch/x86/boot/startup/Makefile
-@@ -36,7 +36,7 @@ $(patsubst %.o,$(obj)/%.o,$(lib-y)): OBJECT_FILES_NON_STANDARD := y
- # relocations, even if other objtool actions are being deferred.
- #
- $(pi-objs): objtool-enabled	= 1
--$(pi-objs): objtool-args	= $(if $(delay-objtool),--dry-run,$(objtool-args-y)) --noabs
-+$(pi-objs): objtool-args	= $(if $(delay-objtool),--dry-run,$(objtool-cmds-y) $(objtool-opts-y)) --noabs
- 
- #
- # Confine the startup code by prefixing all symbols with __pi_ (for position
-diff --git a/scripts/Makefile.build b/scripts/Makefile.build
-index 6127feb970c65..0484aac0afff0 100644
---- a/scripts/Makefile.build
-+++ b/scripts/Makefile.build
-@@ -278,7 +278,7 @@ endif # CONFIG_FTRACE_MCOUNT_USE_RECORDMCOUNT
- is-standard-object = $(if $(filter-out y%, $(OBJECT_FILES_NON_STANDARD_$(target-stem).o)$(OBJECT_FILES_NON_STANDARD)n),$(is-kernel-object))
- 
- ifdef CONFIG_OBJTOOL
--$(obj)/%.o: private objtool-enabled = $(if $(is-standard-object),$(if $(delay-objtool),$(is-single-obj-m),y))
-+$(obj)/%.o: private objtool-enabled = $(and $(is-standard-object),$(objtool-cmds-y),$(if $(delay-objtool),$(is-single-obj-m),y))
- endif
- 
- ifneq ($(findstring 1, $(KBUILD_EXTRA_WARN)),)
-@@ -525,7 +525,7 @@ define rule_ld_multi_m
- 	$(call cmd,gen_objtooldep)
- endef
- 
--$(multi-obj-m): private objtool-enabled := $(delay-objtool)
-+$(multi-obj-m): private objtool-enabled := $(if $(objtool-cmds-y),$(delay-objtool))
- $(multi-obj-m): private part-of-module := y
- $(multi-obj-m): %.o: %.mod FORCE
- 	$(call if_changed_rule,ld_multi_m)
-diff --git a/scripts/Makefile.lib b/scripts/Makefile.lib
-index 19e96b30a122f..4b00769f6c4a6 100644
---- a/scripts/Makefile.lib
-+++ b/scripts/Makefile.lib
-@@ -186,30 +186,34 @@ ifdef CONFIG_OBJTOOL
- 
- objtool := $(objtree)/tools/objtool/objtool
- 
--objtool-args-$(CONFIG_HAVE_JUMP_LABEL_HACK)		+= --hacks=jump_label
--objtool-args-$(CONFIG_HAVE_NOINSTR_HACK)		+= --hacks=noinstr
--objtool-args-$(CONFIG_MITIGATION_CALL_DEPTH_TRACKING)	+= --hacks=skylake
--objtool-args-$(CONFIG_X86_KERNEL_IBT)			+= --ibt
--objtool-args-$(CONFIG_CALL_PADDING)			+= --prefix=$(CONFIG_FUNCTION_PADDING_BYTES)
--ifdef CONFIG_CALL_PADDING
--objtool-args-$(CONFIG_CFI)				+= --cfi
--objtool-args-$(CONFIG_FINEIBT)				+= --fineibt
--endif
--objtool-args-$(CONFIG_FTRACE_MCOUNT_USE_OBJTOOL)	+= --mcount
--ifdef CONFIG_FTRACE_MCOUNT_USE_OBJTOOL
--objtool-args-$(CONFIG_HAVE_OBJTOOL_NOP_MCOUNT)		+= --mnop
--endif
--objtool-args-$(CONFIG_UNWINDER_ORC)			+= --orc
--objtool-args-$(CONFIG_MITIGATION_RETPOLINE)		+= --retpoline
--objtool-args-$(CONFIG_MITIGATION_RETHUNK)		+= --rethunk
--objtool-args-$(CONFIG_MITIGATION_SLS)			+= --sls
--objtool-args-$(CONFIG_STACK_VALIDATION)			+= --stackval
--objtool-args-$(CONFIG_HAVE_STATIC_CALL_INLINE)		+= --static-call
--objtool-args-$(CONFIG_HAVE_UACCESS_VALIDATION)		+= --uaccess
--objtool-args-$(or $(CONFIG_GCOV_KERNEL),$(CONFIG_KCOV))	+= --no-unreachable
--objtool-args-$(CONFIG_OBJTOOL_WERROR)			+= --werror
-+# objtool commands
-+objtool-cmds-$(CONFIG_HAVE_JUMP_LABEL_HACK)		+= --hacks=jump_label
-+objtool-cmds-$(CONFIG_HAVE_NOINSTR_HACK)		+= --hacks=noinstr
-+objtool-cmds-$(CONFIG_MITIGATION_CALL_DEPTH_TRACKING)	+= --hacks=skylake
-+objtool-cmds-$(CONFIG_X86_KERNEL_IBT)			+= --ibt
-+objtool-cmds-$(CONFIG_CALL_PADDING)			+= --prefix=$(CONFIG_FUNCTION_PADDING_BYTES)
-+objtool-cmds-$(CONFIG_FTRACE_MCOUNT_USE_OBJTOOL)	+= --mcount
-+objtool-cmds-$(CONFIG_UNWINDER_ORC)			+= --orc
-+objtool-cmds-$(CONFIG_MITIGATION_RETPOLINE)		+= --retpoline
-+objtool-cmds-$(CONFIG_MITIGATION_RETHUNK)		+= --rethunk
-+objtool-cmds-$(CONFIG_MITIGATION_SLS)			+= --sls
-+objtool-cmds-$(CONFIG_STACK_VALIDATION)			+= --stackval
-+objtool-cmds-$(CONFIG_HAVE_STATIC_CALL_INLINE)		+= --static-call
-+objtool-cmds-$(CONFIG_HAVE_UACCESS_VALIDATION)		+= --uaccess
-+objtool-cmds-y						+= $(OBJTOOL_ARGS)
- 
--objtool-args = $(objtool-args-y)					\
-+# objtool options
-+ifdef CONFIG_CALL_PADDING
-+objtool-opts-$(CONFIG_CFI)				+= --cfi
-+objtool-opts-$(CONFIG_FINEIBT)				+= --fineibt
-+endif
-+ifdef CONFIG_FTRACE_MCOUNT_USE_OBJTOOL
-+objtool-opts-$(CONFIG_HAVE_OBJTOOL_NOP_MCOUNT)		+= --mnop
-+endif
-+objtool-opts-$(or $(CONFIG_GCOV_KERNEL),$(CONFIG_KCOV))	+= --no-unreachable
-+objtool-opts-$(CONFIG_OBJTOOL_WERROR)			+= --werror
-+
-+objtool-args = $(objtool-cmds-y) $(objtool-opts-y)			\
- 	$(if $(delay-objtool), --link)					\
- 	$(if $(part-of-module), --module)
- 
-@@ -218,7 +222,7 @@ delay-objtool := $(or $(CONFIG_LTO_CLANG),$(CONFIG_X86_KERNEL_IBT),$(CONFIG_KLP_
- cmd_objtool = $(if $(objtool-enabled), ; $(objtool) $(objtool-args) $@)
- cmd_gen_objtooldep = $(if $(objtool-enabled), { echo ; echo '$@: $$(wildcard $(objtool))' ; } >> $(dot-target).cmd)
- 
--objtool-enabled := y
-+objtool-enabled = $(if $(objtool-cmds-y),y)
- 
- endif # CONFIG_OBJTOOL
- 
-diff --git a/scripts/Makefile.vmlinux_o b/scripts/Makefile.vmlinux_o
-index 0b37bd5dc3a49..01ffb6f1f81f4 100644
---- a/scripts/Makefile.vmlinux_o
-+++ b/scripts/Makefile.vmlinux_o
-@@ -36,21 +36,17 @@ endif
- # For !delay-objtool + CONFIG_NOINSTR_VALIDATION, it runs on both translation
- # units and vmlinux.o, with the latter only used for noinstr/unret validation.
- 
--objtool-enabled := $(or $(delay-objtool),$(CONFIG_NOINSTR_VALIDATION))
--
--ifeq ($(delay-objtool),y)
--vmlinux-objtool-args-y					+= $(objtool-args-y)
--else
--vmlinux-objtool-args-$(CONFIG_OBJTOOL_WERROR)		+= --werror
-+ifneq ($(delay-objtool),y)
-+objtool-cmds-y					 =
-+objtool-opts-y					 = --link
-+objtool-opts-$(CONFIG_OBJTOOL_WERROR)		+= --werror
- endif
- 
--vmlinux-objtool-args-$(CONFIG_NOINSTR_VALIDATION)	+= --noinstr \
--							   $(if $(or $(CONFIG_MITIGATION_UNRET_ENTRY),$(CONFIG_MITIGATION_SRSO)), --unret)
-+objtool-cmds-$(CONFIG_NOINSTR_VALIDATION)	+= --noinstr \
-+						$(if $(or $(CONFIG_MITIGATION_UNRET_ENTRY),$(CONFIG_MITIGATION_SRSO)), --unret)
- 
- # Only used for builds initiated by klp-build
--vmlinux-objtool-args-$(if $(KLP_SYMIDS),y)		+= --klp-symids
--
--objtool-args = $(vmlinux-objtool-args-y) --link
-+objtool-cmds-$(if $(KLP_SYMIDS),y)		+= --klp-symids
- 
- # Link of vmlinux.o used for section mismatch analysis
- # ---------------------------------------------------------------------------
+diff --git a/arch/arm64/kernel/vmlinux.lds.S b/arch/arm64/kernel/vmlinux.lds.S
+index c95243a8b24ec..402e3d3fd0b4a 100644
+--- a/arch/arm64/kernel/vmlinux.lds.S
++++ b/arch/arm64/kernel/vmlinux.lds.S
+@@ -289,7 +289,7 @@ SECTIONS
+ 		INIT_CALLS
+ 		CON_INITCALL
+ 		INIT_RAM_FS
+-		*(.init.altinstructions .init.bss)	/* from the EFI stub */
++		*(.init.altinstructions .init.bss .init.bss.*)	/* from the EFI stub */
+ 	}
+ 	.exit.data : {
+ 		EXIT_DATA
 -- 
 2.56.1
 
