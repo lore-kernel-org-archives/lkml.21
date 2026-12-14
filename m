@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270871;
-	b=VydNTvLHzGxlNDDk6rjpv1TumDUJzSD8sQdgRoxdDX43uE4gmotKLAFhRo95HKK6ar9X
-	 5o0N+WqmqDo0a7eSA2gRgikZgNgSh9R9mpEfgxL7dLox7KG6BF0RSzu69OJH+LWS+xzsp
-	 zk4cwOxkPGNfTxTa71FwmbFaa4u+h9UBgB6LKCI6vKXJ4NRNyftHLpj3LNTk4v7MIEc7a
-	 x8qafpMJXlNTFiyA5SqqMtxPchSRIFucf2sdfs63O/f5n/4Ec9YLK+s0LPg3llNNtI17E
-	 zPHaVgnxsmsJuVuL6S+A3PMvnXH1DEkCTgL8vIM4JQWKdLLxp1TZKkSk+uXItIFkaoQ==
+	t=1797270876;
+	b=b31ur6L4Pkj+re3y8vciAFSL8/nSeS1FUIRkUyXy3xBzomUFmREkK/cEu1/XEt2t6H/Y
+	 5OttHVlbmZ5qFBUQod5Hw1VIM5GTmoIcWkmBg/NdoRyLQGVcldDgfHpm8whf8yFikOgQN
+	 ZwjLuMWMgDUMT3d3vJACuj3o+npOZLe5V9W6FyhOP5QEBIXJPaK8hVG/SZJcrG4gkmnAu
+	 mwe1MkktsS5/2CBCtquo2wZC25gLnPz1eWS16OkUCruTc3TQyQJEK064hA+DxDN4cgaqo
+	 N3F8qkOi+8+1udZseI/Vke2I7NU0A5LgpKFCv+Q3Mw67j5qO6hMc+y8Nm+8Nah7+/xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270871;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270876;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=uNoZaU9mx5kCcQm6uPl1lWqRmVg7F6eyCyqaGP5lNes=;
-	b=5bLsHoDhr6xlF2fn+fX1FXiVJxWnVc0l5vib9P+HuSvWmC1WcU7doHRyHlbuZ5xw4954
-	 5S7VzWb+7lwYyPV3tK0kpUv2d8n14A6ps+faF379UGbjVkfE11k5bwZfpgdNDMXTswX6S
-	 cJza9qq4u7F0NTSHrJ5ios+ozCVmbKEAOgmxyiY2+pmfAM7mHKXctoJqOkMcbbj5Kmxya
-	 nQJf+okMDydZaiNUfODYp2kMDxtzt9yRHU4KuFr2gCI5z1/hOnsLjyo1q3w0VBX3AaZaF
-	 VEZPGmojySeaIMlJtt5GK0lZv94jHP4CU4dWKMWfJZSFe4YU8oBQReynRpgTjgEwz6g==
+	bh=4iPa6WTzPDQIOsJjj6pYYZU/Gs2zZbM2HqrYuLo5iOQ=;
+	b=zuC6uBibNywCpnGIeL7lUCUPnWBl/D0JuJ36ukla193AWhScla1vq/04ztS/IJQoRZ4d
+	 omFATFTRjqzB28uBktdmsnarvH6OQMgke0RgLos7VkmqHOgrrdk09RfDLP9uZvytvn4Ri
+	 fq+bT20PUzsA82uf1Mtz+k3jGAg3RKZE248vD3TW3v3wQ5ZrA8h/DxhCpcsok0JIxbjJW
+	 w6jXYM8LruRz/FzMiuI71Q3DKk+ZC7fBoMdrXZ9ke/zE6/BUnPObTtJiT6/IHstk6ZM+U
+	 o5CuPOpv3iTsDy0EXQ/4arjAUWLra0WxpID0sXkKHwxUcbs/6I4qK7vSwacS2knrKmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=empyreal.works;
 	spf=pass smtp.mailfrom=empyreal.works;
-	dkim=pass header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=tFlYFRvL;
-	arc=none smtp.remote-ip=185.70.43.99
-Received: from mail-4399.protonmail.ch (mail-4399.protonmail.ch [185.70.43.99])
+	dkim=pass header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=X9QwRiPJ;
+	arc=none smtp.remote-ip=79.135.106.116
+Received: from mail-106116.protonmail.ch (mail-106116.protonmail.ch [79.135.106.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB338606A31F;
-	Mon, 14 Dec 2026 17:54:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB338606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 196CF606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 17:54:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 196CF606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=empyreal.works
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=empyreal.works
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=tFlYFRvL
+	dkim=pass (2048-bit key, unprotected) header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=X9QwRiPJ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=empyreal.works;
-	s=protonmail2; t=1797270859; x=1797530059;
-	bh=uNoZaU9mx5kCcQm6uPl1lWqRmVg7F6eyCyqaGP5lNes=;
+	s=protonmail2; t=1797270864; x=1797530064;
+	bh=4iPa6WTzPDQIOsJjj6pYYZU/Gs2zZbM2HqrYuLo5iOQ=;
 	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
 	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=tFlYFRvL9iogGejDL77TrBtd3+cKYTZA3tttGrHWn353E0nESRfo/bMmVPKXhzh+E
-	 p9W3EvSRoOhp+dIED44uJXMS7cOMIIW9aM8e5lWxf4XKxBqVk+P5Zt0vAAPBUw4Z+V
-	 yTNeVHnsPFZT5W8rwFMYUhBEM5N4A4VLj+4s/V5NNpgzBmfX7e2A/QpvRD+UVG2u+O
-	 59qNNHAwahrncwhdC60O7O23DjYVrfYrR7Ye++WNLLwC6zf85dKvYrnbB50cAPPyQo
-	 JYnvBbAXzoPRHake349qLq5VqcjIgqC9gCJ+TgsOO4Cqm6yY1ZbIzvlYiTjvmwwSse
-	 i0quQuLOQIzpw==
-Date: Mon, 14 Dec 2026 17:54:14 +0000
-To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
+	b=X9QwRiPJQ6mtyeMFE301hOOwtpQDh1XM4fQ5Wl0nSIG8jUnX2quJZBzHnsZEisBQD
+	 8twQ9D1hCAE70xmiL1Nipbm72eCui2TcuN8kckQmbUk2uvryXHJRExIi+e5Ifqt6em
+	 jqgjegfQlJE9zdhgMYv7o143zYtV5Lc7aqgQ8PYU5CG61pn8NsFZ44Eccf4Be/YzOc
+	 CPgSck3+7oYQj9MzG8PNwu16hYEs9UqGPh7Rbn4vk0JAWDvzV4eu4iDSLFdwH8lXuy
+	 BtlMn/+quLB+uS+yDVbsSU1+IYz00mhkcFxuPQjT5ODtiV/YeQgBaIfNSUehu+1jmg
+	 50pGtIOGmKDEg==
+Date: Mon, 14 Dec 2026 17:54:20 +0000
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>
 From: Andrei Rusu de Castro <arc@empyreal.works>
-Cc: Kailang Yang <kailang@realtek.com>, linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH] ALSA: hda/realtek: disable internal mic boost on ASUS ROG Flow Z13 GZ302
-Message-ID: <20261214-alc269-gz302-mic-boost-9a3f71d0@empyreal.works>
+Cc: Xiuzhuo Shang <xiuzhuo.shang@oss.qualcomm.com>, Kevin Dewald <kevin@simpleble.org>, linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH] Bluetooth: MGMT: Fix discovery stuck in STARTING on failed start
+Message-ID: <20261214-bt-mgmt-start-discovery-c4128f6b@empyreal.works>
 Feedback-ID: 182420409:user:proton
-X-Pm-Message-ID: b06009563f2e07c3725e2132a6d07364b8793c4f
+X-Pm-Message-ID: e7a09db050725eac28fd2805e6db1c572b3918c9
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,119 +64,69 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On the ASUS ROG Flow Z13 GZ302EA (1043:1fb3) and GZ302EAC (1043:1514),
-the internal microphone pins (0x12 and 0x13) have a high baseline noise
-floor. Combining pin boost with maximum ADC gain (+60 dB total) drives
-self-noise to full-scale clipping, and each boost step adds more noise
-than the equivalent ADC gain.
+Start Discovery sets hdev->discovery.state to DISCOVERY_STARTING before
+queueing start_discovery_sync(), and start_discovery_complete() advances
+the state without holding hdev->lock and returns early when
+!mgmt_pending_valid(hdev, cmd). If the queued start fails after the
+pending command was removed, or races another hdev->lock holder,
+discovery.state remains stuck in DISCOVERY_STARTING and every later
+Start Discovery or Start Service Discovery fails with MGMT_STATUS_BUSY.
 
-Override the input amp capabilities on pins 0x12 and 0x13 to remove pin
-boost while chaining the existing ALC287_FIXUP_CS35L41_I2C_2 speaker
-amp quirk; the ADC still provides up to +30 dB of capture gain.
+Follow commit 60b10121db60 ("Bluetooth: MGMT: Fix discovery stuck after
+a failed Stop Discovery") on the start side: update discovery.state
+under hci_dev_lock() while it is still DISCOVERY_STARTING, resetting it
+to DISCOVERY_STOPPED on failure even if the pending command is gone, and
+update the state before replying so a client acting on the completion
+sees the settled state. Keep the -ECANCELED early return before
+hci_dev_lock() because cancellation from __mgmt_power_off() via
+hci_dev_close_sync() already holds hdev->lock and resets discovery state
+itself.
 
-Fixes: 12784ca33b62 ("ALSA: hda/realtek: Fix Asus Z13 2025 audio")
-Fixes: 59f68dc1d8df ("ALSA: hda/realtek: Add quirk for ASUS ROG Flow Z13-KJ=
-P GZ302EAC")
+Fixes: abfeea476c68 ("Bluetooth: hci_sync: Convert MGMT_OP_START_DISCOVERY"=
+)
 Cc: stable@vger.kernel.org
 Signed-off-by: Andrei Rusu de Castro <arc@empyreal.works>
 ---
- sound/hda/codecs/realtek/alc269.c | 35 +++++++++++++++++++++++++++++--
- 1 file changed, 33 insertions(+), 2 deletions(-)
+ net/bluetooth/mgmt.c | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/a=
-lc269.c
-index d48c1ca7d777..d8c8fa41fd73 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -2628,6 +2628,30 @@ static void alc_fixup_tpt470_dock(struct hda_codec *=
-codec,
- =09}
- }
+diff --git a/net/bluetooth/mgmt.c b/net/bluetooth/mgmt.c
+index 24bab42e28ef..483ed75fd98d 100644
+--- a/net/bluetooth/mgmt.c
++++ b/net/bluetooth/mgmt.c
+@@ -6276,15 +6276,26 @@ static void start_discovery_complete(struct hci_dev=
+ *hdev, void *data, int err)
 =20
-+/* On the ASUS ROG Flow Z13 GZ302EA/GZ302EAC the internal mic noise is
-+ * already high at 0 dB. With the pin boost and the ADC gain at maximum
-+ * (+60 dB in total) the noise alone drives the signal to full scale, and
-+ * each boost step adds more noise than the same ADC gain. Remove the pin
-+ * boost from the internal mic pins; the ADC still provides up to +30 dB.
-+ */
-+static void alc294_fixup_asus_gz302_mic(struct hda_codec *codec,
-+=09=09=09=09=09const struct hda_fixup *fix,
-+=09=09=09=09=09int action)
-+{
-+=09static const hda_nid_t pins[] =3D { 0x12, 0x13 };
-+=09int i;
-+
-+=09if (action !=3D HDA_FIXUP_ACT_PRE_PROBE)
+ =09bt_dev_dbg(hdev, "err %d", err);
+=20
+-=09if (err =3D=3D -ECANCELED || !mgmt_pending_valid(hdev, cmd))
++=09/* -ECANCELED can arrive from __mgmt_power_off() via
++=09 * hci_dev_close_sync() with hdev->lock already held; power-off resets
++=09 * discovery state itself.
++=09 */
++=09if (err =3D=3D -ECANCELED)
 +=09=09return;
 +
-+=09for (i =3D 0; i < ARRAY_SIZE(pins); i++)
-+=09=09snd_hda_override_amp_caps(codec, pins[i], HDA_INPUT,
-+=09=09=09=09=09  (0x00 << AC_AMPCAP_OFFSET_SHIFT) |
-+=09=09=09=09=09  (0x00 << AC_AMPCAP_NUM_STEPS_SHIFT) |
-+=09=09=09=09=09  (0x27 << AC_AMPCAP_STEP_SIZE_SHIFT) |
-+=09=09=09=09=09  (0 << AC_AMPCAP_MUTE_SHIFT));
-+}
++=09hci_dev_lock(hdev);
++=09if (hdev->discovery.state =3D=3D DISCOVERY_STARTING &&
++=09    (err || mgmt_pending_valid(hdev, cmd)))
++=09=09hci_discovery_set_state(hdev, err ? DISCOVERY_STOPPED :
++=09=09=09=09=09DISCOVERY_FINDING);
++=09hci_dev_unlock(hdev);
 +
- static void alc_fixup_tpt470_dacs(struct hda_codec *codec,
- =09=09=09=09  const struct hda_fixup *fix, int action)
- {
-@@ -4759,6 +4783,7 @@ enum {
- =09ALC245_FIXUP_MINISFORUM_V3_MIC_NO_PRESENCE,
- =09ALC287_FIXUP_TAS2781_I2C_DAC,
- =09ALC245_FIXUP_ONEXPLAYER_AMP,
-+=09ALC294_FIXUP_ASUS_GZ302_MIC,
- };
++=09if (!mgmt_pending_valid(hdev, cmd))
+ =09=09return;
 =20
- /* A special fixup for Lenovo C940 and Yoga Duet 7;
-@@ -7731,6 +7756,12 @@ static const struct hda_fixup alc269_fixups[] =3D {
- =09=09.type =3D HDA_FIXUP_FUNC,
- =09=09.v.func =3D alc245_fixup_onexplayer_amp,
- =09},
-+=09[ALC294_FIXUP_ASUS_GZ302_MIC] =3D {
-+=09=09.type =3D HDA_FIXUP_FUNC,
-+=09=09.v.func =3D alc294_fixup_asus_gz302_mic,
-+=09=09.chained =3D true,
-+=09=09.chain_id =3D ALC287_FIXUP_CS35L41_I2C_2,
-+=09},
- };
+ =09mgmt_cmd_complete(cmd->sk, cmd->hdev->id, cmd->opcode, mgmt_status(err)=
+,
+ =09=09=09  cmd->param, 1);
+ =09mgmt_pending_free(cmd);
+-
+-=09hci_discovery_set_state(hdev, err ? DISCOVERY_STOPPED:
+-=09=09=09=09DISCOVERY_FINDING);
+ }
 =20
- static const struct hda_quirk alc269_fixup_tbl[] =3D {
-@@ -8467,7 +8498,7 @@ static const struct hda_quirk alc269_fixup_tbl[] =3D =
-{
- =09SND_PCI_QUIRK(0x1043, 0x14e3, "ASUS G513PI/PU/PV", ALC287_FIXUP_CS35L41=
-_I2C_2),
- =09SND_PCI_QUIRK(0x1043, 0x14f2, "ASUS VivoBook X515JA", ALC256_FIXUP_ASUS=
-_MIC_NO_PRESENCE),
- =09SND_PCI_QUIRK(0x1043, 0x1503, "ASUS G733PY/PZ/PZV/PYV", ALC287_FIXUP_CS=
-35L41_I2C_2),
--=09SND_PCI_QUIRK(0x1043, 0x1514, "ASUS ROG Flow Z13 GZ302EAC", ALC287_FIXU=
-P_CS35L41_I2C_2),
-+=09SND_PCI_QUIRK(0x1043, 0x1514, "ASUS ROG Flow Z13 GZ302EAC", ALC294_FIXU=
-P_ASUS_GZ302_MIC),
- =09SND_PCI_QUIRK(0x1043, 0x1517, "Asus Zenbook UX31A", ALC269VB_FIXUP_ASUS=
-_ZENBOOK_UX31A),
- =09SND_PCI_QUIRK(0x1043, 0x1533, "ASUS GV302XA/XJ/XQ/XU/XV/XI", ALC287_FIX=
-UP_CS35L41_I2C_2),
- =09SND_PCI_QUIRK(0x1043, 0x1573, "ASUS GZ301VV/VQ/VU/VJ/VA/VC/VE/VVC/VQC/V=
-UC/VJC/VEC/VCC", ALC285_FIXUP_ASUS_HEADSET_MIC),
-@@ -8553,7 +8584,7 @@ static const struct hda_quirk alc269_fixup_tbl[] =3D =
-{
- =09SND_PCI_QUIRK(0x1043, 0x1f62, "ASUS UX7602ZM", ALC245_FIXUP_CS35L41_SPI=
-_2),
- =09SND_PCI_QUIRK(0x1043, 0x1f63, "ASUS P5405CSA", ALC245_FIXUP_CS35L41_SPI=
-_2),
- =09SND_PCI_QUIRK(0x1043, 0x1f92, "ASUS ROG Flow X16", ALC289_FIXUP_ASUS_GA=
-401),
--=09SND_PCI_QUIRK(0x1043, 0x1fb3, "ASUS ROG Flow Z13 GZ302EA", ALC287_FIXUP=
-_CS35L41_I2C_2),
-+=09SND_PCI_QUIRK(0x1043, 0x1fb3, "ASUS ROG Flow Z13 GZ302EA", ALC294_FIXUP=
-_ASUS_GZ302_MIC),
- =09SND_PCI_QUIRK(0x1043, 0x3011, "ASUS B5605CVA", ALC245_FIXUP_CS35L41_SPI=
-_2),
- =09SND_PCI_QUIRK(0x1043, 0x3030, "ASUS ZN270IE", ALC256_FIXUP_ASUS_AIO_GPI=
-O2),
- =09SND_PCI_QUIRK(0x1043, 0x3061, "ASUS B3405CCA", ALC294_FIXUP_ASUS_CS35L4=
-1_SPI_2),
+ static int start_discovery_sync(struct hci_dev *hdev, void *data)
 --=20
 2.56.0
 
