@@ -1,104 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253084;
-	b=OuRv7mJfXTbl82/T4fgRPAgYam9ypxmRZExroYKMy2Fhy5TlEXsD4F2jwYeMDQf+a40e
-	 WGwyqCszC33T2fgfgFp7ZbGvXtDW7seRW7ONMP3bmrkOFBx1t/nAE0y1KbPuW4bHW8eFl
-	 qPvu5avecTvdJBFGwUNumlNEJbMpdYgmdmuR6jeXGzjbij5/bp5qEtwG/8v2jJH9IAOC4
-	 BN0QumWd7SF8I+rNUA4ipikXRl92CEWHP7OpUc+Zw4oFcnxzftyFyIId6V2hOnQaT1Kvq
-	 ccDbHzGE0UU+xQdV1zEz7sg9Gs8zOQJ6QNyWlmaduTZdxTqUGDdYSgi00+0I1Dmh9kg==
+	t=1797253093;
+	b=EJy4ifJr4kAsKwSRfy+F9cN5NpxJIZg7L9NFiEOnbtzqD+/c2ADLBHlSjIxIM0qE4Xee
+	 mou4F4kJpjEtO3Eg0lLuPPx2fgI6UymDGQhT74ei0Ce2i4nEruuOoobTipDbT6DH0065M
+	 dydJZAM0k/9+ALsKHccCHZi3RuoqjuLJZgxpnIHlnbRAPc7p0Wxe6Exqw+aZiAX78lST3
+	 3FTUmNDsX66fXbI3Rwoo7Du8X8FEnqiNPb3qVSWo6vqP+8TdA3I6FM9MPjKaP+SRzLp9I
+	 LIrajGxIEUsZon3dGJkyoJ1Nv1GvUrWNfHMMYEkg1Oc0EPPiD3FONgqZZ1Meakug5Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253084;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Action:
-	 X-Rspamd-Server:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:
-	 X-Spam-Flag;
-	bh=G9l29YHheoRiMfZZb58auSmBwaKs5MTvQV7pU9tjtM8=;
-	b=MhhE9ye9gQYohYBYoen5bJ1SCrYjXUVIDvlWrA8aCFcQE+XKQyJN7Y1SbSbyiKOPBpNw
-	 UT7G8cX/rjhl+LqVgkcESujHa4nf9YCCcPYvp+btxIgtEgy8okofIz7cGZqJ+IfwKCXyF
-	 qIYYDAvJxHTWd7Dt4k87Pmm43c3ca2sV1q7hs9uGS6NNyXzpS+z/2bE4k8S/Dc3KpMVKQ
-	 w8N+1dH5l3i1LyLDmh/eQWjJ0EE0ZPjfWWK4myXMycnp+uGN3NrxtJbgntT27wvfVcARh
-	 vnesXE3Cszdn3t8F6+Af2Mu4LcTGlSIUu/UYuXVI9TFmitPVFwU63SZYms51dR4IEFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253093;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Date:Message-ID;
+	bh=S7J4X4MiYmbNVVknn58n+Bw3EPSM+IxB2WhBRRG21qs=;
+	b=EwdSYF3nwS7R6Bv+RiKD0BhA2xXGO1EMqEJ/Qj81Sbj3oXqakUzOtCWLuF35j9k/Ev54
+	 /R7yVajwPNnOHhG/zyGQc9tfogsL4cptBKh88UN+V7+QWpXHEX949GL4UW4+tF5ettFo9
+	 MAkoaAoTsFNgNeOdvGntfJkJbK51xbyr6INJifwqK0Y+5tj1sO2SWIdQS2gqy3EKo6zjz
+	 TyYxKU52Y5eWPefplf/sj2LJ3LOB3oZrRgGMXdDMlNBT+VCk3srYk4h55xewOW2GBE9fg
+	 SX09pproNGrc3N7S5e3KWKyEpjlJaUYe26niVgD9/EeZAxQZwoNkmBXpR2OtKGJxbew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kBVjMNxr;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C9cBlW+I;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kBVjMNxr;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C9cBlW+I;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QsUFOXgp;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEE3F606A331;
-	Mon, 14 Dec 2026 12:58:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEE3F606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 770B9606A330
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:58:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 770B9606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kBVjMNxr;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C9cBlW+I;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kBVjMNxr;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C9cBlW+I
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id DADF72219E;
-	Mon, 14 Dec 2026 12:57:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797253069; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=G9l29YHheoRiMfZZb58auSmBwaKs5MTvQV7pU9tjtM8=;
-	b=kBVjMNxrMMDKp3gVyCiwfmiFmt8xxEqNUlGgSxo2oIee6rctNkS99CW6WM54ZIMkQo5EmO
-	1yGVN881RixLVWoi3enkTfG/J6bTkRfbUnS2d+TOIBggszpjB82ucv/0stDgqgqbo3ifHW
-	JcybKkIHH0sJYQCyedzWHoVydGQ15CY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797253069;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=G9l29YHheoRiMfZZb58auSmBwaKs5MTvQV7pU9tjtM8=;
-	b=C9cBlW+I32RjvXvcf5uMjM/rZ3MOl8DPt+Ce0U27QQ3RshFzKN+KgXafrsqOWxDSdZ2nnq
-	uZzez50koSUmOnBg==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=kBVjMNxr;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=C9cBlW+I
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797253069; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=G9l29YHheoRiMfZZb58auSmBwaKs5MTvQV7pU9tjtM8=;
-	b=kBVjMNxrMMDKp3gVyCiwfmiFmt8xxEqNUlGgSxo2oIee6rctNkS99CW6WM54ZIMkQo5EmO
-	1yGVN881RixLVWoi3enkTfG/J6bTkRfbUnS2d+TOIBggszpjB82ucv/0stDgqgqbo3ifHW
-	JcybKkIHH0sJYQCyedzWHoVydGQ15CY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797253069;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=G9l29YHheoRiMfZZb58auSmBwaKs5MTvQV7pU9tjtM8=;
-	b=C9cBlW+I32RjvXvcf5uMjM/rZ3MOl8DPt+Ce0U27QQ3RshFzKN+KgXafrsqOWxDSdZ2nnq
-	uZzez50koSUmOnBg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 771D013353;
-	Mon, 14 Dec 2026 12:57:49 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id HJBtFM3nH2tPXAAAD6G6ig
-	(envelope-from <hare@suse.de>); Mon, 14 Dec 2026 12:57:49 +0000
-Message-ID: <1c025ac9-d69e-4adf-bc3c-85f8dc59f444@suse.de>
-Date: Mon, 14 Dec 2026 13:57:49 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QsUFOXgp
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso1619288a91.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 04:58:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797253092; x=1797857892; darn=vger.kernel.org;
+        h=message-id:date:content-transfer-encoding:content-type:mime-version
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=S7J4X4MiYmbNVVknn58n+Bw3EPSM+IxB2WhBRRG21qs=;
+        b=QsUFOXgpwwQgmkcBHvJt0o0ZgA2ggETBPx1v3qNcTTLwIkGsCVe3GzKDV5RMi3b9am
+         bNBm7zsfWqVeJMdRJDr2OWpG5IWjVTLZRVBd94R/dW29AHbMye088mks7mZX8QNaah9g
+         eJObScgPxp2754p80Ztfbx9Xkxej04PaR1Kte2mv49TPdrU0z+AqvyfXcQOghvD6oRvY
+         ssZCJfya4PLwLUfPQglk0n/OfsW7zNMIsfWny0o/mwr/3D48sAfyQB1wIIVP2246lU9g
+         2f2AgEp1yi1YdTB/HCcECPxxmjGqfAPYs4CEBG68bY+U5HTddogHJ2m/31Y/101OxjU4
+         NLBg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797253092; x=1797857892;
+        h=message-id:date:content-transfer-encoding:content-type:mime-version
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=S7J4X4MiYmbNVVknn58n+Bw3EPSM+IxB2WhBRRG21qs=;
+        b=l5vfVYeq8oureU486l93BsCAYfWce9cGIm7TYjpSz3fJ61b5rmtrHYc5QTLc1Hp9aq
+         pd+4Pi3fzPrrzQdAtde8B1t3k4rij5pyBetGEa1UAO6egF1V08Arhs61OXYS8KSAZo3x
+         G72aVP5l7PYCxzJwlk24qx0Tqjs6Jlffgi7qN4bbRohIIdXs+Z9ckU+zI+ocvMLsk+tM
+         IwUBmCCseI2oUEn7nXFXrUlELirmk1a7a/dBFj5kJO+56bcGbmaaOYVC6OjRrED3V4GP
+         xLziRIC6SDK2Ho2VC6gxIkZtowzcVm0npO355cMckQQeBf9ETTxWu7RaqEBsfYtWZMSx
+         iAqw==
+X-Gm-Message-State: AB4q+uGhbVDCSZeLILscqzQielfk44sRIDgQd5TsNy/OJ3F4y0GzfT8b
+	i0KuwLFf2Z5EpbZ2IeYJopgjfZGAFSMzr5rqhFMD3wxPojFryM+waDza
+X-Gm-Gg: AZFdTZfu5hVj95nMLlh9ybokQOFlLrH2wqKV0e/VxPSoO3sEx5Six2oVe1/yL3iP4bg
+	4/Sm6LNx7uOJa/ZiP+7XgV4d+PDgogyU5uSFPLh9uIKat+qCgRohL+Byqhs3pE7IAY0P/EI6WjL
+	ZUfWcYPo3N4ispyZHnYCyvRAm+y4krjTntMGo+fUqaanzEwGylPe9T/EWzQyEAxVcJAZb4PxE+g
+	lMbdWnga/OPGRgUA6LWMzGOZCLkgMSpa08fY3ivWWCBm9tUPR3XEcr/CPXVRbuvMF2Owt+DuMv/
+	wGiD2hkGfj0yB7+tCocyWvYUOVkSQQtQjU8ID6CrEiSlwG4jP3VW+fYnScMuZXXuXvNPVMFqN2w
+	bqqYxnzTd4fba+fG+qYkuMdnAq5gZDTSjYUCz23Azc4UD66ZDICvV8VUAazVaTATjiUJbhfQboZ
+	U7TcoAcgSzxm1ZIT9nkX2equC5twU1o4YNOVgFLdyqURwtD5oaV9JpwQya8ZLaUklOkEwjYipS6
+	tjeiXXBsU7WvV24wrm9VcHDbHXZmtpxelKKFJYfRkzesfGqENR4t0HwWd20lCxdurnij7OpCrR4
+	F+qaIAdDrK99A8h9UeP5De9SXV/iz/ePVZdTWgTYYgmmPRo=
+X-Received: by 2002:a17:90b:55c4:b0:3b3:c6b1:2277 with SMTP id 98e67ed59e1d1-3b8dd7ac7bbmr4120619a91.32.1797253091763;
+        Mon, 14 Dec 2026 04:58:11 -0800 (PST)
+Received: from [169.254.42.106] ([113.200.174.91])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8d710a0f4sm13795390a91.11.2026.12.14.04.58.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 04:58:11 -0800 (PST)
+From: Zheng Shuhao <viennaoffh@gmail.com>
+To: linux-xfs@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, hch@infradead.org,
+ cem@kernel.org, djwong@kernel.org, hemanth.selam@gmail.com,
+ shinsj4653@gmail.com,
+ syzbot+e7f24354da9f7915bc54@syzkaller.appspotmail.com,
+ stable@vger.kernel.org
+Subject: [PATCH v4 RESEND] xfs: fix slab-use-after-free in xrep_newbt_free()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,137 +93,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 00/15] nvme-auth: switch to use the kernel keyring
-To: Martin Belanger <martin.nvme.dev@gmail.com>,
- Eric Biggers <ebiggers@kernel.org>, Hannes Reinecke <hare@kernel.org>
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, David Howells <dhowells@redhat.com>,
- Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>,
- linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
- keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-hardening@vger.kernel.org
-References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
- <20261209034938.GE2380@sol> <d434b118-fc9f-4f24-962b-64975b146927@suse.de>
- <0df6c252-2172-490c-8085-3aaa5c158be9@gmail.com>
- <c3c6d04e-4462-480f-96c6-3b3081a249f8@suse.de>
- <11d7af44-74f4-407a-9fdd-3721197baa94@gmail.com>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <11d7af44-74f4-407a-9fdd-3721197baa94@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-12.00 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	XM_UA_NO_VERSION(0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCPT_COUNT_TWELVE(0.00)[20];
-	FREEMAIL_TO(0.00)[gmail.com,kernel.org];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_TRACE(0.00)[suse.de:+];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DWL_DNSWL_BLOCKED(0.00)[suse.de:dkim];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,suse.de:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -12.00
-X-Spam-Level: 
-X-Rspamd-Queue-Id: DADF72219E
-X-Spam-Flag: NO
+Date: Mon, 14 Dec 2026 20:58:02 +0800
+Message-ID: <179725308284.18692.16181336781417994929@gmail.com>
 
-On 12/14/26 12:33 PM, Martin Belanger wrote:
-> 
-> 
-> On 12/14/26 03:33, Hannes Reinecke wrote:
-> 
->> Well, yes. But what I meant here was: we only need access to the key
->> material during DH-HMAC-CHAP runs. So in the controller structure
->> _any_ reference to the key will do, be it a 'struct key' or a key
->> serial. When using the key serial the key has a completely independent
->> lifetime from the DH-HMAC-CHAP usage; whether that's good or bad
->> depends on the use case and the current policy, I guess.
->>
->> But I'll be reworking the key handling mechanism anyway; Eric Biggers
->> pointed out some issues with the current handling.
->> So current plan is to 'duplicate' keys for controllers (ie not just
->> keep a reference to the key but an actual copy). That allow us to
->> work on abstract keys (ie keys without a keyring), and each key
->> can then be revoked/invalidated when the controller is reset.
-> 
-> Hannes,
-> 
-> Let me describe a use case, to see how you think it should work.
-> 
-> A user keeps all secrets and keys (KX-HMAC-CHAP and TLS) in an
-> external KMS. All hosts and storage arrays get their secrets from
-> this KMS. The user changes the configuration in one place only: the
-> KMS.
-> 
-> On the host, nvme-keysd reacts to a change in the KMS. It fetches
-> the new secret and updates the key in the keyring (keyctl update).
-> nvme-keysd does not know which controllers use the key.
-> 
-> When should the new secret take effect on the host?
-> 
-> I think it should take effect at the next authentication of each
-> controller that uses the key, e.g. at the next reconnect. This is
-> how TLS PSKs work today: nvme-tcp looks up the PSK at each connect
-> of a queue.
-> 
-> With a copy per controller, it depends on when the copy is taken.
-> If it is taken once at connect, a reconnect uses the old secret. If
-> it is taken at the start of each authentication, a reconnect uses
-> the new secret. Which one do you plan?
-> 
+Hi,
 
-Yeah, that's the problem with the dhchap keys; host and target 
-implementations have different lifetimes. For the host implementation
-the current model of using (and updating) keys by reference works
-nicely, but for the target implementation it doesn't:
-We can't update the per-controller keys, we can only update the
-host keys from which all controllers derive their keys.
-The only chance we have to get to the per-controller keys on the
-target side is via debugfs, and I'm not sure if we should do that
-for normal operations.
-So if have no good way of invalidating the generated keys for the
-target implementation, and we either risk of invalidating keys
-while they are still in use or not invalidate the generated keys,
-causing issues when lookup up these keys.
+A failed deferred operation can shut down the filesystem and free
+deferred items referenced by autoreaps. During repair unwind,
+xrep_newbt_free() can then call xfs_alloc_commit_autoreap() on a stale
+pointer from the junkit cleanup path, causing a slab-use-after-free.
 
-Hmm. But maybe we can make the generated keys _not_ show up during
-lookup (ie disable the SEARCH attribute), then we can leave them
-as they are and wait for the last reference to drop.
+Transaction teardown cancels any remaining deferred items, so remove the
+autoreap commit from the junkit cleanup path.
 
-Let me check.
+Fixes: 6bb9ea8ecd2c ("xfs: log EFIs for all btree blocks being used to stage a btree")
+Suggested-by: Christoph Hellwig <hch@infradead.org>
+Reported-by: syzbot+e7f24354da9f7915bc54@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=e7f24354da9f7915bc54
+Cc: stable@vger.kernel.org
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Zheng Shuhao <viennaoffh@gmail.com>
 
-Cheers,
+---
+v4:
+- Resend the same fix with the missing context line restored; the
+  previous v4 email contained a malformed hunk and did not apply.
 
-Hannes
+ fs/xfs/scrub/newbt.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/fs/xfs/scrub/newbt.c b/fs/xfs/scrub/newbt.c
+index 584076b2a6eed..d7de07296edfa 100644
+--- a/fs/xfs/scrub/newbt.c
++++ b/fs/xfs/scrub/newbt.c
+@@ -514,12 +514,11 @@ xrep_newbt_free(
+ 
+ junkit:
+ 	/*
+ 	 * If we still have reservations attached to @newbt, cleanup must have
+-	 * failed and the filesystem is about to go down.  Clean up the incore
+-	 * reservations and try to commit to freeing the space we used.
++	 * failed and the filesystem is about to go down.  Clean up the incore
++	 * reservations; transaction teardown cancels any remaining items.
+ 	 */
+ 	list_for_each_entry_safe(resv, n, &xnr->resv_list, list) {
+-		xfs_alloc_commit_autoreap(sc->tp, &resv->autoreap);
+ 		list_del(&resv->list);
+ 		xfs_perag_put(resv->pag);
+ 		kfree(resv);
 -- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+2.43.0
