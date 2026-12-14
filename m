@@ -1,75 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797285296;
-	b=3wSi+J8t6AcgXThOMJVFGORR54OLo8cQtpLiXW+40BvJ32XqsuQ5Tx2gNl5xsVqMOdjb
-	 eA+ArMxKIY6E0V8LuDmx+7iHnOq3eLTYlaF7d8QJL4KK1jrN+axfVLDgGfLUwF0vdPrfV
-	 HTiaMETTn30mslSVxRwSFTmzpNhV9xt4eSRbzeIkF3DjSpDJri18QbqNqIPD920Oz35Kz
-	 XQDm9IPFwy9ZFNhz50cAuZUyD7MOeGrHEdVto9owBycijKrjbzuwcG7AlPAUTajLweHCK
-	 cmNu32ZOHu5PKbeotPOtEv3YeQNoAy6/rzBqWdUgP0qplHJ2fpW/TOqWCtL+t7SpHew==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797285296;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=YR5CZkikf3+ZYf4Fg0eKJlj/5qXx12zBFyQRTsMeWzA=;
-	b=LMfdeaCRl9MJk3YyOwZYvAz/DWAoqpHzzn9MxfYoCCeD8j/XQId1Gs51j8IS1JkQWsLN
-	 x+S2RrI97EuWvhH4tvZx61jJbIpGKQHMLc/TqZMAGJR6KTpowYQVDNVPSf1DH+uH3JXKZ
-	 NbyrNBz4il8tZoqWnEQ5fauWoiotBVTrU0dGbvSSviKVgUaO175v+Fw2q8doM5s4R6wuY
-	 w71l8EMLxTz8fX0ZwgcHdExA6WMy6oVNdOUjALaSY7esYd6HOcn9EI5tNG/3wrKI54wQs
-	 yf83flFnOARO+TrQMOSXsterJ5gM6+IpY0DRrMymToObQQkiP5sdlmXaQayH/BArUhg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=M3q71dfP;
-	arc=none smtp.remote-ip=74.125.82.69
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797285385;
+	b=Id5kofaCl49rWok2cMWps6cvtB1B2mQS7rTY4iNJRnxI/gZHEfSyaZFzzmoZyohaqJin
+	 5DotMlT3yKrdyCNIdXrG62ogyHFiCsVJ9IURhoVfnW3GWhMTeOth1dfYUQMKdwDOvARYB
+	 kZF3hW2v4JD8Nz7V8VgKpUGfuVo+FwuPZTA73uheNddf3qt1QlXDOKf0cYqLMIrSeVL3D
+	 Q5+q0LI5SuZfz+1/Mv7SKvbe9eFVLoL59XqcZvH1unHMEZBfgrt7+slTLpXGaQ0m8jL7F
+	 TO2qNKh+A+O5CKmtgUV4aeCmAmzVVgA6T93qar0u8qTLR9tDLEUZIE4wd/YIUY+zvRw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797285385;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=IWVQm9y4XCwsbBcNoayYHQ/WDjHFSx1crvA1IrHw5hQ=;
+	b=x8xeed2O9kSuNvq+5GiiO76k0z9TC35RfSeKhzTa74au2rFe5/Y70h29d5IZF02AWTdx
+	 5F8XDf7ZB4ZyvcE8861F7haKOd1iSqQ0UX/PCdV+n8PlSN7l65KnpuqWK6OOhLHTXktmU
+	 JrciylPiWPX1l1hOdEK8E+COtXIRXCma6rlGVTZCcSo8RO9zNQpV/SDvyHwKeJLfwLw/K
+	 bWZ8OrM2/925VScmFL0HmezDurcPJsC9PiHEaqsyVBxa/YGbcBCEaa+bX6PZPnjlTN3Cs
+	 xuxpfe/CtNLKjwYWXb/IrgNwII8QHAbN4AVBv9xWh2FwXrkvFXF4NRSu+9OYCQOds2g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kju8LQNY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B3E606A31F;
+	Mon, 14 Dec 2026 21:56:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kju8LQNY
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797285385;
+	b=EEDv52zeDSd15KtP1UYPlERG3mWlMXbPDsWMzPKwlwgbhKd2KuOkX80s8A6x5Jntv4kU
+	 D9fCkHaf4OK0VjwOtuiyTlO/gZX0w6wh7h//I+y8cZCpnmFqPMjOB+/fS0N1zNwXRxKPC
+	 QKwDmjGOIokBGiGGFvkdWHGhAv1sLDWYNaNSTlHmFPjOvJ7L3zf6wqRrvaNOXEk5uN70l
+	 ghnrzlXhzlWdffw/z0IuACbjC1XgB3vQ89nb1YvThxITCax3VI1qiy1r9sXF56OsWCM0v
+	 cozLrRXjkcnROGIWeQgzb4lBK/hoWa/MUQFcP48+XaL0pmepPlHOhi0ieLEhsgM8Apg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797285385;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=IWVQm9y4XCwsbBcNoayYHQ/WDjHFSx1crvA1IrHw5hQ=;
+	b=EtfzFHsZxAyc0zcKsTsXyMjOl76aQb6nT7tzO8XR4azmEWo2A4/19scV2ULMwYvYzIyn
+	 suCkkM6mAuTK2BLEGkFvNCnjGPu/yc1LxCz3GKpZdgXFQLmUcQTpMog2qQb2Dv6I75kTQ
+	 vnO5Db1OmBk2h9TnBQGT/NA3ewXM0RLb9ts6TGNzdCjCE59aZf7DW5UrdQXJ1wan5CwEl
+	 llEcLGtoDD6lT3cEtCeZ95tOjPWdTIvx7jNeAbGH2sn9Tb/AkW5Tk1yXl+5wiLH0gzxg4
+	 YfdV5JxjSo0WpOFROceGpuM+D030Q8jfo15fMUAFt2wxHj7UFFHL1ChkVd2vBy65+Yw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF32606A324
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:54:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FF32606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=M3q71dfP
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b56c696405so211239c88.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:54:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797285295; x=1797890095; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YR5CZkikf3+ZYf4Fg0eKJlj/5qXx12zBFyQRTsMeWzA=;
-        b=M3q71dfPhpPpppiXj7ulrQmHS7gPeALKkQhZfZsvWZhCPuMcNUHCFyqrON6JYBTnnH
-         K5Ufi1ZdDTY3KZOLwZQpvRRrzl7vU9JgxKUfy+3ne7GdIIM8enXIbfgK11LSgxYysI7y
-         X3nLJJfOe346qGHGxy70L88r4l+W3cZqIDJiFaUchkVxOHh+a/y3dsLskgg50vetTrAE
-         WlOm70wFXS29df95NBZpwYCjd0YorNq9nz5G5AODgfEcFzR4VKPfqzUHxg6CdWXvQjpq
-         KDzGzp7gttv+sX3J+1zRMt4oy7QFP1yKxBVOfnDr7SmCxmd4++2QdCJkpuJx1wgzUJ2n
-         YLiw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797285295; x=1797890095;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YR5CZkikf3+ZYf4Fg0eKJlj/5qXx12zBFyQRTsMeWzA=;
-        b=f77/wyUNutT0zOd/wiLK5PjXzmgLaMUvT4XVsUf5RpQJbRG+GKqsM/ToT7UG+EQx7T
-         lBGBc/zxnSpP6bLXkoFxzeXi8woHAgtHxdF0TPnskGCt+7KtomF/Wb08s+7ppqUKlH9f
-         Oa8xhCTdzqCwx3QE8M4y0iAxApKFCSAzY7b/GUSs77lkhjfj96bZOPSsaA/AnloetlCU
-         RmhJpjtXDb3GjHVKu/DQWbb/lD9nbCKopdBf3bsT9KA3gHq09gNDDts4ha7ksRxm7sfR
-         ZzxsW5EvYGObuRxfbts97H18yokWZEXU1/9ssVNaFzJtdNo9U9ImOjdzFPK3XQkwz0O+
-         6yXQ==
-X-Forwarded-Encrypted: i=1; AL+hErEbdejfEhKfP3paybR0JM8vsByzmJzrFW1TUllPWwS7mrSb/K/MKlDHy66TqR8+zRGuot9K7qBvChREDCs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8uyPnlGIWa305AGFpUai6dSTQ6V9dGW9s6w640VA8QfzTbHOkF
-	4l15rjK95Y/Lz+Qaa2OtGeldVhXS8yzrG3ahUWnu2nn7Fhd4QW3A3rX17bM1JK58PyJZGTcMtEa
-	bLHMSmnTswg==
-X-Received: from dleb10-n2.prod.google.com ([2002:a05:701b:424a:20b0:1b7:743c:39b2])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7023:a47:20b0:1b6:2b65:a574
- with SMTP id a92af1059eb24-1b62b65aaa6mr4819581c88.19.1797285295066; Mon, 14
- Dec 2026 13:54:55 -0800 (PST)
-Date: Mon, 14 Dec 2026 13:54:45 -0800
-In-Reply-To: <20261214215445.1896086-1-irogers@google.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id C81EE1F00936;
+	Mon, 14 Dec 2026 21:56:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797285385;
+	bh=IWVQm9y4XCwsbBcNoayYHQ/WDjHFSx1crvA1IrHw5hQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=kju8LQNYjKqn/BaYg5cYxohzjjsRdcKf2io58cPe5f2J8/PdIfQ6YpDgEldYy3iz5
+	 CT+bJto5zbOZecEdxu4nJkBjWtyutYyhNfEnbh0XTTwpxq9pvO6iVwn1DaIacQ98Y5
+	 WPYMgKT4M3TyEUSpFiCtKE4zFIEa40AuRuQc/gJL8v0oXyI9FMV585WeNuxXEXpp1e
+	 aKZaKJU3bVtYfd7/ZVYgu1xuXh7F+1pctCeTpazGeBQ7vfSq/40MVfrMAk+KZSf81p
+	 gh62hVRVDCQKwDLtbG5dGYi25efIOdIjvUY1Ye4NmDSvZPGFl2FLh3qRc8b8d9DOkO
+	 vWZulYegrAwxA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 459EA53D5F;
+	Mon, 14 Dec 2026 21:56:24 +0000 (UTC)
+From: Felix Marti via B4 Relay <devnull+felixmarti.microsoft.com@kernel.org>
+Subject: [PATCH net-next v3 0/3] net: mctp: i3c: fix bus removal and driver
+ unbind races
+Date: Mon, 14 Dec 2026 22:56:20 +0100
+Message-Id: <20261214-net-mctp-i3c-v3-0-1a2e037c7a35@microsoft.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,563 +83,120 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261214215445.1896086-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214215445.1896086-4-irogers@google.com>
-Subject: [PATCH v4 3/3] perf tests: Add NVMe PMU event parsing test
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>
-Cc: Christoph Hellwig <hch@infradead.org>, Daniel Wagner <dwagner@suse.de>, Yuzhuo Jing <yuzhuo@google.com>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	Tomas Glozar <tglozar@redhat.com>, Michael Jeanson <mjeanson@efficios.com>, 
-	Dmitrii Dolgov <9erthalion6@gmail.com>, Alexandre Chartre <alexandre.chartre@oracle.com>, 
-	Leo Yan <leo.yan@arm.com>, German Gomez <german.gomez@arm.com>, 
-	Anubhav Shelat <ashelat@redhat.com>, linux-perf-users@vger.kernel.org, 
-	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/23NQQ6CMBAF0KuYrq1pC0Jx5T2Mi9IOMia0pK0Nh
+ nB3oW4Mcfkz/7+ZSQCPEMjlMBMPCQM6u4bieCC6V/YBFM2aiWCi4oILaiHSQceRYqEpcJC1lue
+ KK0XWyeihwylzN7I1LUyR3L+X8GqfoOOmbd0eQ3T+nT8nnhf/nyROGe0aDqWpm0oYuA6ovQuui
+ yfthswn8QsUO0BkAKQysmVly/bAsiwfF20c0AkBAAA=
+X-Change-ID: 20261212-net-mctp-i3c-e1e87c8561aa
+To: Jeremy Kerr <jk@codeconstruct.com.au>, 
+ Matt Johnston <matt@codeconstruct.com.au>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>, 
+ Sam Agazaryan <samagazaryan@google.com>, Frank Li <Frank.Li@nxp.com>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ linux-i3c@lists.infradead.org, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Felix Marti <felixmarti@microsoft.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797285383; l=4010;
+ i=felixmarti@microsoft.com; s=20261211; h=from:subject:message-id;
+ bh=TD8HsLXAfCIGog9oiWPU4xBS5OX6jB31YfYBvfmuSSg=;
+ b=Xn3eDkDizVBh4lzxFptsX2tWjZyErekMNAZD4xXv5pTq12vEW6O9/H4jpvEZOoBlt/W22H4k4
+ KfZ0C/ZXFH1BhdgnYG/3NB022NEYcgZLSL5SBohrL8A38Hazs6ueuIS
+X-Developer-Key: i=felixmarti@microsoft.com; a=ed25519;
+ pk=hM3A8+GJsEIu770/9ZWbWxHKcxd9MHxxBWFymiHoSWg=
+X-Endpoint-Received: by B4 Relay for felixmarti@microsoft.com/20261211 with
+ auth_id=1850
+X-Original-From: Felix Marti <felixmarti@microsoft.com>
+Reply-To: felixmarti@microsoft.com
 
-Introduce a unit test suite for the NVMe tool PMU event parser. The test
-registers a mock test NVMe PMU ('nvme_a_test_nvme_pmu' with alias
-'nvme1234') and verifies:
-- Event parsing without a PMU prefix and with both PMU name and alias.
-- Event config encoding, unit, and scale across SMART, Endurance, FDP,
-  Error, and ZNS log events (including Kelvin temperature scaling).
-- Support for 'event=<name>', raw 'config=0x...', and 'name=' qualifiers.
-- Clean rejection of unknown event names, invalid raw configs, duplicate
-  event terms, and unsupported string terms where term->config is NULL.
-- Proper errno propagation, threads->err_thread preservation, and
-  evsel enable/disable handling without ioctl failures on character
-  device descriptors, plus TEST_SKIP reporting when built without
-  libnvme.
+Three fixes for mctp-i3c device and bus removal, on top of Sam
+Agazaryan's 9e50f59f80d8 ("net: mctp: i3c: fix deadlock on device
+removal") and Guangshuo Li's 5a3f240e32b2 ("mctp: i3c: Fix potential
+thread leak on registration failure") in net-next.
 
-Signed-off-by: Ian Rogers <irogers@google.com>
+Patch 1 reads the i3c drvdata in mctp_i3c_remove() under busdevs_lock,
+so a concurrent bus remove notify cannot free mi between the check and
+its use.
+
+Patch 2 fixes a hang between bus removal and the TX thread. Bus removal
+holds busdevs_lock while kthread_stop() waits for the TX thread, and
+the TX thread may be waiting for busdevs_lock in mctp_i3c_lookup(). The
+lookup now uses mutex_lock_interruptible(), which kthread_stop()
+interrupts.
+
+Patch 3 fixes the mutex_unlock() lifetime issue Sashiko raised on v1.
+On driver unbind, mctp_i3c_remove_device() waits for the TX thread by
+taking mi->lock and then frees mi, but the TX thread's mutex_unlock()
+may still be using the mutex. mi now has a reference count, and the TX
+thread drops its reference only after mutex_unlock() returns.
+
+A GitHub Copilot-assisted audit found the first two issues. Sashiko
+identified the third while reviewing v1. Copilot helped draft the
+patches and the mock-controller test module.
+
+Testing, on net-next:
+- QEMU (ast2600-evb, 2 CPUs, PROVE_LOCKING, DETECT_HUNG_TASK) with an
+  out-of-tree module that registers a mock I3C controller and binds
+  mctp-i3c to a mock endpoint.
+  - Patch 2: without the patch, the hung task dump shows the TX thread
+    waiting for busdevs_lock and the remover waiting in kthread_stop()
+    while holding that mutex and RTNL. With the patch, all removals
+    completed. The module does not count interrupted lookups.
+  - Patch 3: the module starts an endpoint unbind after a TX transfer
+    reaches the mock controller. With the full series and KASAN, across
+    five boots, 100 unbinds and 25 bus removals completed with no
+    hangs and no KASAN, lockdep or refcount reports. The test did not
+    determine which thread dropped the last reference and did not
+    reproduce the original use-after-free.
+  - Patch 1: not reproduced; checked by reading the code.
+- W=1 builds with GCC and Clang after each patch, plus x86_64
+  allyesconfig and allmodconfig W=1 builds of drivers/net/mctp and
+  net/mctp, and sparse on drivers/net/mctp: no diagnostics.
+
 ---
- tools/perf/tests/Build          |   1 +
- tools/perf/tests/builtin-test.c |   1 +
- tools/perf/tests/nvme_pmu.c     | 444 ++++++++++++++++++++++++++++++++
- tools/perf/tests/tests.h        |   1 +
- tools/perf/util/pmus.c          |   5 +
- tools/perf/util/pmus.h          |   1 +
- 6 files changed, 453 insertions(+)
- create mode 100644 tools/perf/tests/nvme_pmu.c
+Changes in v3:
+- Shortened the discovery and testing notes in patch 1 and moved the
+  detailed audit note below --- (Frank).
+- Patch 2: describe the problem without the audit narrative, and show
+  the key part of the QEMU test module as abridged C (Frank).
+- Patch 3: add mctp_i3c_device_get() to pair with
+  mctp_i3c_device_put() (Frank).
+- Added Matt's Reviewed-by to all three patches; the only code change
+  is the new helper in patch 3.
+- Rebased on current net-next.
 
-diff --git a/tools/perf/tests/Build b/tools/perf/tests/Build
-index ce36ee23a5e9..e1f36c54078d 100644
---- a/tools/perf/tests/Build
-+++ b/tools/perf/tests/Build
-@@ -73,6 +73,7 @@ perf-test-y += symbols.o
- perf-test-y += symbol-lazy.o
- perf-test-y += util.o
- perf-test-y += hwmon_pmu.o
-+perf-test-y += nvme_pmu.o
- perf-test-y += tool_pmu.o
- perf-test-y += subcmd-help.o
- perf-test-y += kallsyms-split.o
-diff --git a/tools/perf/tests/builtin-test.c b/tools/perf/tests/builtin-test.c
-index 26e608167d9f..1b110c09e872 100644
---- a/tools/perf/tests/builtin-test.c
-+++ b/tools/perf/tests/builtin-test.c
-@@ -124,6 +124,7 @@ static struct test_suite *generic_tests[] = {
- 	&suite__pmu,
- 	&suite__pmu_events,
- 	&suite__hwmon_pmu,
-+	&suite__nvme_pmu,
- 	&suite__tool_pmu,
- 	&suite__dso_data,
- 	&suite__perf_evsel__roundtrip_name_test,
-diff --git a/tools/perf/tests/nvme_pmu.c b/tools/perf/tests/nvme_pmu.c
-new file mode 100644
-index 000000000000..a84c56cc647d
---- /dev/null
-+++ b/tools/perf/tests/nvme_pmu.c
-@@ -0,0 +1,444 @@
-+// SPDX-License-Identifier: (LGPL-2.1 OR BSD-2-Clause)
-+#include "nvme_pmu.h"
-+
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <inttypes.h>
-+#include <stdio.h>
-+#include <string.h>
-+#include <unistd.h>
-+#include <internal/threadmap.h>
-+#include <internal/xyarray.h>
-+#include <linux/compiler.h>
-+#include <linux/kernel.h>
-+#include <linux/list.h>
-+#include <linux/string.h>
-+#include <perf/evsel.h>
-+#include <perf/threadmap.h>
-+
-+#include "debug.h"
-+#include "evlist.h"
-+#include "evsel.h"
-+#include "parse-events.h"
-+#include "pmus.h"
-+#include "tests.h"
-+#include "thread_map.h"
-+
-+#ifdef HAVE_LIBNVME_SUPPORT
-+
-+enum test_encoding_mode {
-+	TEST_ENCODING_NAME,
-+	TEST_ENCODING_ALIAS_PMU,
-+	TEST_ENCODING_EVENT_TERM,
-+	TEST_ENCODING_RAW_CONFIG,
-+	TEST_ENCODING_WITH_NAME_QUALIFIER,
-+};
-+
-+static const struct test_event {
-+	const char *name;
-+	const char *unit;
-+	double scale;
-+	uint64_t config;
-+} test_events[] = {
-+	{
-+		"smart_temperature",
-+		"K",
-+		1.0,
-+		NVME_SMART(2, temperature),
-+	},
-+	{
-+		"smart_data_units_read",
-+		"B",
-+		512000.0,
-+		NVME_SMART(16, data_units_read),
-+	},
-+	{
-+		"endurance_percent_used",
-+		"",
-+		1.0,
-+		NVME_ENDURANCE(1, percent_used),
-+	},
-+	{
-+		"endurance_data_units_read",
-+		"B",
-+		1000000000.0,
-+		NVME_ENDURANCE(16, data_units_read),
-+	},
-+	{
-+		"fdp_hbmw",
-+		"B",
-+		1.0,
-+		NVME_FDP(16, hbmw),
-+	},
-+	{
-+		"error_count",
-+		"",
-+		1.0,
-+		NVME_ERROR(8, error_count),
-+	},
-+	{
-+		"zns_nrzid",
-+		"",
-+		1.0,
-+		NVME_ZNS(2, nrzid),
-+	},
-+};
-+
-+static int do_test(size_t i, bool with_pmu, enum test_encoding_mode mode)
-+{
-+	struct evlist *evlist = evlist__new();
-+	struct evsel *evsel;
-+	struct parse_events_error err;
-+	int ret;
-+	char str[128];
-+	bool found = false;
-+
-+	if (!evlist) {
-+		pr_err("evlist allocation failed\n");
-+		return TEST_FAIL;
-+	}
-+
-+	if (!with_pmu) {
-+		strlcpy(str, test_events[i].name, sizeof(str));
-+	} else {
-+		switch (mode) {
-+		case TEST_ENCODING_NAME:
-+			snprintf(str, sizeof(str), "nvme_a_test_nvme_pmu/%s/",
-+				 test_events[i].name);
-+			break;
-+		case TEST_ENCODING_ALIAS_PMU:
-+			snprintf(str, sizeof(str), "nvme1234/%s/", test_events[i].name);
-+			break;
-+		case TEST_ENCODING_EVENT_TERM:
-+			snprintf(str, sizeof(str), "nvme_a_test_nvme_pmu/event=%s/",
-+				 test_events[i].name);
-+			break;
-+		case TEST_ENCODING_RAW_CONFIG:
-+			snprintf(str, sizeof(str), "nvme_a_test_nvme_pmu/config=0x%" PRIx64 "/",
-+				 test_events[i].config);
-+			break;
-+		case TEST_ENCODING_WITH_NAME_QUALIFIER:
-+			snprintf(str, sizeof(str),
-+				 "nvme_a_test_nvme_pmu/%s,name=custom_nvme_event/",
-+				 test_events[i].name);
-+			break;
-+		default:
-+			ret = TEST_FAIL;
-+			goto out_put;
-+		}
-+	}
-+
-+	pr_debug("Testing '%s'\n", str);
-+	parse_events_error__init(&err);
-+	ret = parse_events(evlist, str, &err);
-+	if (ret) {
-+		pr_debug("FAILED %s:%d failed to parse event '%s', err %d\n",
-+			 __FILE__, __LINE__, str, ret);
-+		parse_events_error__print(&err, str);
-+		ret = TEST_FAIL;
-+		goto out;
-+	}
-+
-+	ret = TEST_OK;
-+	if (with_pmu ? (evlist__nr_entries(evlist) != 1)
-+		     : (evlist__nr_entries(evlist) < 1)) {
-+		pr_debug("FAILED %s:%d Unexpected number of events for '%s' of %d\n",
-+			 __FILE__, __LINE__, str, evlist__nr_entries(evlist));
-+		ret = TEST_FAIL;
-+		goto out;
-+	}
-+
-+	evlist__for_each_entry(evlist, evsel) {
-+		if (!evsel->pmu || !evsel->pmu->name ||
-+		    strcmp(evsel->pmu->name, "nvme_a_test_nvme_pmu"))
-+			continue;
-+
-+		if (evsel->core.attr.config != test_events[i].config) {
-+			pr_debug("FAILED %s:%d Unexpected config for '%s', %"
-+				 PRIu64 " != %" PRIu64 "\n",
-+				 __FILE__, __LINE__, str,
-+				 (uint64_t)evsel->core.attr.config,
-+				 test_events[i].config);
-+			ret = TEST_FAIL;
-+			goto out;
-+		}
-+		if (!evsel->unit || strcmp(evsel->unit, test_events[i].unit) != 0 ||
-+		    evsel->scale != test_events[i].scale) {
-+			pr_debug("FAILED %s:%d Unexpected unit/scale for '%s', '%s'/%g != '%s'/%g\n",
-+				 __FILE__, __LINE__, str,
-+				 evsel->unit ?: "(null)", evsel->scale,
-+				 test_events[i].unit, test_events[i].scale);
-+			ret = TEST_FAIL;
-+			goto out;
-+		}
-+		if (mode == TEST_ENCODING_WITH_NAME_QUALIFIER &&
-+		    strcmp(evsel__name(evsel), "custom_nvme_event") != 0) {
-+			pr_debug("FAILED %s:%d Unexpected custom name '%s'\n",
-+				 __FILE__, __LINE__, evsel__name(evsel));
-+			ret = TEST_FAIL;
-+			goto out;
-+		}
-+		found = true;
-+	}
-+
-+	if (!found) {
-+		pr_debug("FAILED %s:%d Didn't find nvme event '%s' in parsed evsels\n",
-+			 __FILE__, __LINE__, str);
-+		ret = TEST_FAIL;
-+	}
-+
-+out:
-+	parse_events_error__exit(&err);
-+out_put:
-+	evlist__put(evlist);
-+	return ret;
-+}
-+
-+static int test__nvme_pmu(bool with_pmu)
-+{
-+	struct perf_pmu *pmu = perf_pmus__add_test_nvme_pmu("nvme1234", "a_test_nvme_pmu");
-+	int ret = TEST_OK;
-+
-+	if (!pmu)
-+		return TEST_FAIL;
-+
-+	for (size_t i = 0; i < ARRAY_SIZE(test_events); i++) {
-+		ret = do_test(i, with_pmu, TEST_ENCODING_NAME);
-+		if (ret != TEST_OK)
-+			break;
-+
-+		if (with_pmu) {
-+			ret = do_test(i, with_pmu, TEST_ENCODING_ALIAS_PMU);
-+			if (ret != TEST_OK)
-+				break;
-+
-+			ret = do_test(i, with_pmu, TEST_ENCODING_EVENT_TERM);
-+			if (ret != TEST_OK)
-+				break;
-+
-+			ret = do_test(i, with_pmu, TEST_ENCODING_RAW_CONFIG);
-+			if (ret != TEST_OK)
-+				break;
-+
-+			ret = do_test(i, with_pmu, TEST_ENCODING_WITH_NAME_QUALIFIER);
-+			if (ret != TEST_OK)
-+				break;
-+		}
-+	}
-+
-+	list_del(&pmu->list);
-+	perf_pmu__delete(pmu);
-+	return ret;
-+}
-+
-+static int test__nvme_pmu_invalid_terms(struct test_suite *test __maybe_unused,
-+					int subtest __maybe_unused)
-+{
-+	static const char * const invalid_events[] = {
-+		"nvme_a_test_nvme_pmu/nonexistent_event/",
-+		"nvme_a_test_nvme_pmu/call-graph=fp/",
-+		"nvme_a_test_nvme_pmu/config=0xffffffff/",
-+		"nvme_a_test_nvme_pmu/name=only_name/",
-+		"nvme_a_test_nvme_pmu/smart_temperature,error_count/",
-+		"nvme_a_test_nvme_pmu/smart_temperature=2/",
-+	};
-+	struct perf_pmu *pmu = perf_pmus__add_test_nvme_pmu("nvme1234", "a_test_nvme_pmu");
-+	int ret = TEST_OK;
-+
-+	if (!pmu)
-+		return TEST_FAIL;
-+
-+	for (size_t i = 0; i < ARRAY_SIZE(invalid_events); i++) {
-+		struct evlist *evlist = evlist__new();
-+		struct parse_events_error err;
-+		int parse_ret;
-+
-+		if (!evlist) {
-+			ret = TEST_FAIL;
-+			break;
-+		}
-+		parse_events_error__init(&err);
-+		parse_ret = parse_events(evlist, invalid_events[i], &err);
-+		if (parse_ret == 0 || list_empty(&err.list)) {
-+			pr_debug("FAILED %s:%d Unexpected parse result %d for invalid event '%s'\n",
-+				 __FILE__, __LINE__, parse_ret, invalid_events[i]);
-+			parse_events_error__exit(&err);
-+			evlist__put(evlist);
-+			ret = TEST_FAIL;
-+			break;
-+		}
-+		parse_events_error__exit(&err);
-+		evlist__put(evlist);
-+	}
-+
-+	list_del(&pmu->list);
-+	perf_pmu__delete(pmu);
-+	return ret;
-+}
-+
-+static int test__nvme_pmu_open_and_enable(struct test_suite *test __maybe_unused,
-+					  int subtest __maybe_unused)
-+{
-+	struct perf_pmu *pmu = perf_pmus__add_test_nvme_pmu("nvme1234", "a_test_nvme_pmu");
-+	struct evlist *evlist = NULL;
-+	struct perf_thread_map *threads = NULL;
-+	struct evsel *evsel;
-+	struct parse_events_error err;
-+	int ret = TEST_FAIL, open_ret, devnull_fd;
-+
-+	if (!pmu)
-+		return TEST_FAIL;
-+
-+	evlist = evlist__new();
-+	if (!evlist)
-+		goto out;
-+
-+	parse_events_error__init(&err);
-+	open_ret = parse_events(evlist, "nvme_a_test_nvme_pmu/smart_temperature/", &err);
-+	parse_events_error__exit(&err);
-+	if (open_ret)
-+		goto out;
-+
-+	evsel = evlist__first(evlist);
-+	threads = thread_map__new_by_tid(getpid());
-+	if (!evsel || !threads)
-+		goto out;
-+
-+	/* Sampling must be rejected with errno == EINVAL and err_thread untouched. */
-+	threads->err_thread = -1;
-+	evsel->core.attr.sample_period = 100;
-+	errno = 0;
-+	open_ret = evsel__open_per_thread(evsel, threads);
-+	if (open_ret != -EINVAL || errno != EINVAL || threads->err_thread != -1) {
-+		pr_debug("FAILED %s:%d Unexpected sampling open result %d errno %d err_thread %d\n",
-+			 __FILE__, __LINE__, open_ret, errno, threads->err_thread);
-+		goto out;
-+	}
-+	evsel->core.attr.sample_period = 0;
-+
-+	/* Missing /dev/nvme1234 must set errno == ENOENT and leave err_thread == -1. */
-+	errno = 0;
-+	open_ret = evsel__open_per_thread(evsel, threads);
-+	if (open_ret != -ENOENT || errno != ENOENT || threads->err_thread != -1) {
-+		pr_debug("FAILED %s:%d Unexpected missing-dev open result %d errno %d err_thread %d\n",
-+			 __FILE__, __LINE__, open_ret, errno, threads->err_thread);
-+		goto out;
-+	}
-+
-+	/*
-+	 * Character device fds reject PERF_EVENT_IOC_ENABLE/DISABLE with -ENOTTY;
-+	 * verify evsel enable/disable handles NVMe evsels without ioctl errors.
-+	 */
-+	devnull_fd = open("/dev/null", O_RDONLY | O_CLOEXEC);
-+	if (devnull_fd < 0)
-+		goto out;
-+	*(int *)xyarray__entry(evsel->core.fd, 0, 0) = devnull_fd;
-+	evsel->disabled = true;
-+
-+	if (evsel__enable(evsel) != 0 || evsel->disabled) {
-+		pr_debug("FAILED %s:%d evsel__enable failed\n", __FILE__, __LINE__);
-+		goto out;
-+	}
-+	if (evsel__disable(evsel) != 0 || !evsel->disabled) {
-+		pr_debug("FAILED %s:%d evsel__disable failed\n", __FILE__, __LINE__);
-+		goto out;
-+	}
-+	if (evsel__enable_cpu(evsel, 0) != 0 || evsel__disable_cpu(evsel, 0) != 0) {
-+		pr_debug("FAILED %s:%d evsel__enable_cpu/disable_cpu failed\n", __FILE__, __LINE__);
-+		goto out;
-+	}
-+
-+	/*
-+	 * Verify mixed groups of NVMe and software events split cleanly rather
-+	 * than leaving the software event as a non-leader PERF_FORMAT_GROUP member.
-+	 */
-+	evlist__for_each_entry(evlist, evsel)
-+		evsel__close(evsel);
-+	evlist__put(evlist);
-+	evlist = evlist__new();
-+	if (!evlist)
-+		goto out;
-+
-+	parse_events_error__init(&err);
-+	open_ret = parse_events(evlist, "{nvme_a_test_nvme_pmu/smart_temperature/,faults}", &err);
-+	parse_events_error__exit(&err);
-+	if (open_ret || evlist__nr_entries(evlist) != 2) {
-+		pr_debug("FAILED %s:%d Unexpected mixed group parse result %d nr %d\n",
-+			 __FILE__, __LINE__, open_ret, evlist__nr_entries(evlist));
-+		goto out;
-+	}
-+	evlist__for_each_entry(evlist, evsel) {
-+		if (!evsel__is_group_leader(evsel) || evsel->core.nr_members != 1) {
-+			pr_debug("FAILED %s:%d Mixed group event '%s' was not split\n",
-+				 __FILE__, __LINE__, evsel__name(evsel));
-+			goto out;
-+		}
-+	}
-+
-+	ret = TEST_OK;
-+out:
-+	if (evlist) {
-+		evlist__for_each_entry(evlist, evsel)
-+			evsel__close(evsel);
-+		evlist__put(evlist);
-+	}
-+	perf_thread_map__put(threads);
-+	list_del(&pmu->list);
-+	perf_pmu__delete(pmu);
-+	return ret;
-+}
-+
-+static int test__nvme_pmu_without_pmu(struct test_suite *test __maybe_unused,
-+				      int subtest __maybe_unused)
-+{
-+	return test__nvme_pmu(/*with_pmu=*/false);
-+}
-+
-+static int test__nvme_pmu_with_pmu(struct test_suite *test __maybe_unused,
-+				   int subtest __maybe_unused)
-+{
-+	return test__nvme_pmu(/*with_pmu=*/true);
-+}
-+
-+#else
-+
-+static int test__nvme_pmu_without_pmu(struct test_suite *test __maybe_unused,
-+				      int subtest __maybe_unused)
-+{
-+	return TEST_SKIP;
-+}
-+
-+static int test__nvme_pmu_with_pmu(struct test_suite *test __maybe_unused,
-+				   int subtest __maybe_unused)
-+{
-+	return TEST_SKIP;
-+}
-+
-+static int test__nvme_pmu_invalid_terms(struct test_suite *test __maybe_unused,
-+					int subtest __maybe_unused)
-+{
-+	return TEST_SKIP;
-+}
-+
-+static int test__nvme_pmu_open_and_enable(struct test_suite *test __maybe_unused,
-+					  int subtest __maybe_unused)
-+{
-+	return TEST_SKIP;
-+}
-+
-+#endif
-+
-+static struct test_case tests__nvme_pmu[] = {
-+	TEST_CASE_REASON("Parsing without PMU name", nvme_pmu_without_pmu, "not compiled in"),
-+	TEST_CASE_REASON("Parsing with PMU name", nvme_pmu_with_pmu, "not compiled in"),
-+	TEST_CASE_REASON("Rejecting invalid event terms", nvme_pmu_invalid_terms,
-+			 "not compiled in"),
-+	TEST_CASE_REASON("Open error handling and enable/disable", nvme_pmu_open_and_enable,
-+			 "not compiled in"),
-+	{	.name = NULL, }
-+};
-+
-+struct test_suite suite__nvme_pmu = {
-+	.desc = "NVMe PMU",
-+	.test_cases = tests__nvme_pmu,
-+};
-diff --git a/tools/perf/tests/tests.h b/tools/perf/tests/tests.h
-index 1cef7de18183..de22d62ab571 100644
---- a/tools/perf/tests/tests.h
-+++ b/tools/perf/tests/tests.h
-@@ -135,6 +135,7 @@ DECLARE_SUITE(syscall_openat_tp_fields);
- DECLARE_SUITE(pmu);
- DECLARE_SUITE(pmu_events);
- DECLARE_SUITE(hwmon_pmu);
-+DECLARE_SUITE(nvme_pmu);
- DECLARE_SUITE(tool_pmu);
- DECLARE_SUITE(attr);
- DECLARE_SUITE(dso_data);
-diff --git a/tools/perf/util/pmus.c b/tools/perf/util/pmus.c
-index a831e4f81606..3b48d11df081 100644
---- a/tools/perf/util/pmus.c
-+++ b/tools/perf/util/pmus.c
-@@ -948,6 +948,11 @@ struct perf_pmu *perf_pmus__add_test_hwmon_pmu(const char *hwmon_dir,
- 	return hwmon_pmu__new(&other_pmus, hwmon_dir, sysfs_name, name);
- }
- 
-+struct perf_pmu *perf_pmus__add_test_nvme_pmu(const char *sysfs_name, const char *name)
-+{
-+	return nvme_pmu__new(&other_pmus, sysfs_name, name);
-+}
-+
- struct perf_pmu *perf_pmus__fake_pmu(void)
- {
- 	static struct perf_pmu fake = {
-diff --git a/tools/perf/util/pmus.h b/tools/perf/util/pmus.h
-index 0d55edb3f2fc..2045d4cf44d1 100644
---- a/tools/perf/util/pmus.h
-+++ b/tools/perf/util/pmus.h
-@@ -37,6 +37,7 @@ struct perf_pmu *perf_pmus__add_test_pmu(int test_sysfs_dirfd, const char *name)
- struct perf_pmu *perf_pmus__add_test_hwmon_pmu(const char *hwmon_dir,
- 					       const char *sysfs_name,
- 					       const char *name);
-+struct perf_pmu *perf_pmus__add_test_nvme_pmu(const char *sysfs_name, const char *name);
- struct perf_pmu *perf_pmus__fake_pmu(void);
- struct perf_pmu *perf_pmus__find_core_pmu(void);
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
+Changes in v2:
+- Rebased on net-next and retargeted there.
+- Dropped v1 patch 2, superseded by 9e50f59f80d8, and v1 patch 4,
+  superseded by 5a3f240e32b2.
+- Replaced v1 patch 1 (a per-bus device list lock) with the smaller
+  interruptible lookup in patch 2.
+- Patch 1 (v1 patch 3) no longer depends on the per-bus lock.
+- New patch 3, for the mutex_unlock() lifetime issue Sashiko raised on
+  v1.
+- Dropped Cc: stable.
+- v2: https://lore.kernel.org/r/20261213-net-mctp-i3c-v2-0-f9e8ad8b04b0@microsoft.com/
+- v1: https://lore.kernel.org/r/20261212-net-mctp-i3c-v1-0-f91e4d7962de@microsoft.com/
+
+---
+Felix Marti (3):
+      net: mctp: i3c: read drvdata under busdevs_lock in mctp_i3c_remove()
+      net: mctp: i3c: don't deadlock bus removal against a pending TX
+      net: mctp: i3c: don't free mi while the TX thread is still unlocking it
+
+ drivers/net/mctp/mctp-i3c.c | 46 ++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 35 insertions(+), 11 deletions(-)
+---
+base-commit: 5522001ea087422dccd05018e1b7ec9dc1060cd7
+change-id: 20261212-net-mctp-i3c-e1e87c8561aa
+
+Best regards,
+--  
+Felix Marti <felixmarti@microsoft.com>
+
 
