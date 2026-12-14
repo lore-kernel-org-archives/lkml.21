@@ -1,77 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244990;
-	b=Kqv8eVEszHIKreI8tMKDArXK0G8kXLFCAdmtgCt0SYVSoEqBy8W5td2/0PDT6ruymJuB
-	 b482Z51QNXOyagxwTnZWbveLBMEkXG5rqTZinpBpMNdGLxN9WRo70e6PJqGA4CcWGVYUk
-	 +C6ipxVNsvsvKPBPLlXEONwiYHN7h8xtrcoCJ+BcdRB1Q98UXrnMNLgUhSOyIBUQ0Z1VZ
-	 ErOv1UlmUO1hyR4LD+9741g+nhXamzlMN4E5Y7NKE4c+kq8a96OJAmB30/C5poNlOw5NE
-	 icrnVwoc5ohEyeN1KI3XbipZiohTsBr9w8m+hvV48X7WUkYdA9pBlUnbGykIEYSjMGw==
+	t=1797244988;
+	b=E1bMsgrHZjVbC06RDCp37z3do4nOOhprMdeuUrCHa7FSPQGo74pbykgAKnQOE/VaZCvh
+	 aA5J81iVQjeS/bvAB2OhTDLcz4lU4WB9JSP7vp0oQ8LviTkzXwCEQgdlauv1LEumcTAc8
+	 7qq8ew4u/FewaKiYOTrd/3X3lz6NUBoIidgAJ0U10KQuVxarbaIu7CPfDCtbJE1uo5Eg7
+	 iqCwiw4acj2IQyzdmH8H3R9DMOOSV1JZ85Nz3p9q95heRgTgw11dbrEYtiadXmwvxOTKn
+	 58S0JRzWQ6r2j3LFBPuBtGZYYpmrUfIoK05xHMwOdQctZj0xQyz6uZYvhyqxmSp5UIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244990;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ijAk9vlEBCbM8ZEz4pbpw+9OxoYaC8VxQ6R4ifAF/b0=;
-	b=sPkCS6O9E7t+tbR0nE3xFKiPMn2QS20vhmMAo1m4gzknrmq268G3Udq67IdlZFkpXWRd
-	 +lOWb9thQ0gk+hlDNaCxb0ebKQd7QXmcCgGnXHjxgGHnvLa5CFBsVHoU7JHWCyGy/XrM7
-	 cVFYrSFGj/9jUPptcgMqct6+q+HArFiytdFMagOS9cG+f7BJtqidRag/b/y5JfI0fNu0B
-	 RnGqJquESXsjkHRZYz3kDjK2UQbbM4F+M7NZS6MMvCtGf3rr8LziEdmg/mHC9yH+kSzJA
-	 OdMyDNKDvsp6YGUkDguwwdbN2MmVN7BKEeH0irw3mBPnKHCGJXeLzko1io6niGzi2jQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244988;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=x/gbmNgAgbsNZfF7A5M/k+X40uFUoWwieEZEOUop+yQ=;
+	b=jcZMW7Qq20ZM5LnasHPqr6hh4jgb1/C+25octDBzIeXteyEtzFjNLiWQyX1h5brV2peO
+	 V82wgcxuvEuM0tEvD/kTjhc6A9vjWtlb9iGhKjxZ/KTuMLIdg3W0+eigQdh+0q/DxYHAI
+	 8AEVWtPGAkI7EzsaLxe9cIDjXEE1Tj1+HTrZfDd9AtPe0pzKD195f+oQLgZBkrblHqPUz
+	 oSpctPJrCtky5/u2+iO/mrYy1NHU0JABq5kaQ/OVp0xFCRB1kyKnPKasG829ftMoUqvyN
+	 4fGHBrGJ+UnRheqjBQfbWfvp0+/iJNEz2SeeQR/tKdvoTqLrN/DAArfj5hAUwz7UAhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i1fKXu0J;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.221
+Received: from out28-221.mail.aliyun.com (out28-221.mail.aliyun.com [115.124.28.221])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC0AE606A33B;
-	Mon, 14 Dec 2026 10:43:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC0AE606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i1fKXu0J
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797244990; x=1828780990;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ijAk9vlEBCbM8ZEz4pbpw+9OxoYaC8VxQ6R4ifAF/b0=;
-  b=i1fKXu0Jo/SYVDFVLgYx21y/ZLKvfL2A1S3PPbqIkRRT1px4w1gnOlbZ
-   3TYRmx5YD6koJ0dvNlVcgiPuukpflvCbLrJWDwTUsc6RXPT02glB142Vt
-   nT1e/3oZjgocYqsZLtb0xshjDd1T2ur56b9hn8ceaChmiX+d3NFGlsSc4
-   jcExwmqmZ3OI9FDmFpnIU1DEyJnIwnDLh5VFIJ/GGqOJfqcD3anLt/Y6H
-   EYWjosjeUhZHPYom7JFO7czxI1CT8ly7qEos2wv6eYz2b0rW8wXKAn3hh
-   2+Fkw4enJaB8j1i314kd4mkitdoELnSWB2fjoN5Gf0hrS8bXkWEmXpDbV
-   A==;
-X-CSE-ConnectionGUID: 2ei9HRsdQDWWSmb4LrX0mQ==
-X-CSE-MsgGUID: qnxKNNXLRRurWcTwVw8NEQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6256412"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6256412"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:43:06 -0800
-X-CSE-ConnectionGUID: skpitJdRTNObw3gV02g37g==
-X-CSE-MsgGUID: /bkNqmG/RW+kwY+Br1iWFQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="18247243"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa012.fm.intel.com with ESMTP; 14 Dec 2026 02:43:05 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id A4F9E9B; Mon, 14 Dec 2026 11:43:03 +0100 (CET)
-Date: Mon, 14 Dec 2026 11:43:03 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Matti Paksula <matti.paksula@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] usb: typec: ucsi: clamp returned message length to
- buffer size
-Message-ID: <ax_IN3a8rwffYnWP@black.igk.intel.com>
-References: <20261206100349.15-1-matti.paksula@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25834606A330;
+	Mon, 14 Dec 2026 10:43:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25834606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.06742129|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.04611-0.00409288-0.949797;FP=6944753743128167669|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037033194;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=18;RT=18;SR=0;TI=SMTPD_---.kNYxG7h_1797244979;
+Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kNYxG7h_1797244979 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Mon, 14 Dec 2026 18:43:00 +0800
+From: Kyle Switch <kyle.switch@motor-comm.com>
+To: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	andrew@lunn.ch,
+	hkallweit1@gmail.com,
+	linux@armlinux.org.uk,
+	Frank.Sae@motor-comm.com,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: ming.xu@motor-comm.com,
+	xiaolin.xu@motor-comm.com,
+	jianmin.wang@motor-comm.com
+Subject: [PATCH net-next v30 1/3] dt-bindings: net: Document Motorcomm YT8824 PHY package
+Date: Mon, 14 Dec 2026 18:42:52 +0800
+Message-Id: <20261214104254.2019202-2-kyle.switch@motor-comm.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261214104254.2019202-1-kyle.switch@motor-comm.com>
+References: <20261214104254.2019202-1-kyle.switch@motor-comm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,114 +68,164 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206100349.15-1-matti.paksula@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Add Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+describing the Motorcomm YT8824, a PHY package containing four PHYs,
+built on top of ethernet-phy-package.yaml.
 
-I'm sorry to keep you waiting.
+The binding introduces a new vendor property, motorcomm,package-mode,
+to describe whether the package operates in internal or external mode.
+This is new DT ABI.
 
-On Sun, Dec 06, 2026 at 10:03:49AM +0000, Matti Paksula wrote:
-> ucsi_sync_control_common() only copies at most `size` bytes from
-> MESSAGE_IN into `data`, yet ucsi_run_command() returned
-> UCSI_CCI_LENGTH(*cci) unclamped.
-> 
-> If a PPM reports a CCI length larger than the caller's buffer `size`,
-> callers that derive element counts from the return value can read past
-> the end of their buffers. On a Lenovo ThinkPad X1 Carbon Gen 14 (UCSI
-> 2.x/3.x PPM), the first UCSI_GET_PDOS call in ucsi_get_pdos() requests
-> UCSI_MAX_PDOS (4) PDOs into a 16-byte slice of con->src_pdos[7], yet
-> firmware reports UCSI_CCI_LENGTH(*cci) == 24 (6 PDOs). Because the
-> unclamped return value gives num_pdos = 6 (which is >= UCSI_MAX_PDOS),
-> the second call fetches the remaining 2 PDOs and ucsi_get_pdos()
-> returns 8, setting con->num_pdos = 8 and triggering out-of-bounds reads
-> in ucsi_psy_get_voltage_max() and ucsi_psy_get_current_max():
-> 
->   UBSAN: array-index-out-of-bounds in drivers/usb/typec/ucsi/psy.c:122:23
->   index 7 is out of range for type 'u32 [7]'
->   Hardware name: LENOVO 21V7CTO1WW/21V7CTO1WW, BIOS N4OET56W (1.19 ) 11/11/2026
->   Call Trace:
->    ucsi_psy_get_prop+0x4d4/0x510 [typec_ucsi]
->    power_supply_format_property+0x102/0x3c0
-> 
->   UBSAN: array-index-out-of-bounds in drivers/usb/typec/ucsi/psy.c:188:23
->   index 7 is out of range for type 'u32 [7]'
-> 
-> The same unclamped return value also affects ucsi_register_altmodes(),
-> which iterates up to `len / sizeof(alt[0])` over `alt[2]`.
-> 
-> Clamp the length returned by ucsi_run_command() to `size` whenever a
-> destination buffer `data` was supplied, so callers never observe more
-> bytes than were actually copied into `data`. Also guard `index <=
-> con->num_pdos` in ucsi_psy_get_voltage_now() so an RDO object position
-> beyond the stored PDOs (both during port registration before
-> ucsi_get_src_pdos() has populated con->src_pdos, and for EPR object
-> positions > 7) cannot index past valid entries in `con->src_pdos`.
+The binding also specifies that the package reg property gives the
+address of the shared top extended register block, which is different
+from the usual ethernet-phy-package.yaml convention where reg is the
+first member PHY's address.
 
-That explanation is a bit odd, but I think I got the message. You
-want to make sure that ucsi_run_command() return size is limited to
-the buffer size, right?
+In addition, add a new M: entry for Kyle Switch to the existing
+MOTORCOMM PHY DRIVER section in MAINTAINERS, and list the new binding
+in that section's F: entries. Note that this makes Kyle a maintainer
+of all existing Motorcomm PHY code (drivers/net/phy/motorcomm.c and
+motorcomm,yt8xxx.yaml), not only the new binding.
 
-Since this is a workaround for a FW issue, there should be a check and
-a print in the code. If the size is less than the actual buffer length
-then print a warning, or at least use dev_dbg..
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Kyle Switch <kyle.switch@motor-comm.com>
+---
+ .../bindings/net/motorcomm,yt8824.yaml        | 108 ++++++++++++++++++
+ MAINTAINERS                                   |   2 +
+ 2 files changed, 110 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
 
-I must ask that you improve the commit message. If you use LLMs, then
-just ask them to summarize that explanation. Tell them to avoid words
-like "clamp", and don't allow them to list anything. The subject line
-seems to be tricky for even the latest LLMs. Make sure the subject has
-the function that is being modified, and it should become fairly
-clear even when generated.
-
-Or, just use your own words. :)
-
-Thanks,
-
-> Fixes: 1f4642b72be7 ("usb: typec: ucsi: Retrieve all the PDOs instead of just the first 4")
-> Fixes: 992a60ed0d5e ("usb: typec: ucsi: register with power_supply class")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Matti Paksula <matti.paksula@gmail.com>
-> ---
->  drivers/usb/typec/ucsi/psy.c  | 2 +-
->  drivers/usb/typec/ucsi/ucsi.c | 8 +++++++-
->  2 files changed, 8 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/usb/typec/ucsi/psy.c b/drivers/usb/typec/ucsi/psy.c
-> index c8ebab8ba..bd4c33cf9 100644
-> --- a/drivers/usb/typec/ucsi/psy.c
-> +++ b/drivers/usb/typec/ucsi/psy.c
-> @@ -149,7 +149,7 @@ static int ucsi_psy_get_voltage_now(struct ucsi_connector *con,
->  	switch (UCSI_CONSTAT(con, PWR_OPMODE)) {
->  	case UCSI_CONSTAT_PWR_OPMODE_PD:
->  		index = rdo_index(con->rdo);
-> -		if (index > 0) {
-> +		if (index > 0 && index <= con->num_pdos) {
->  			pdo = con->src_pdos[index - 1];
->  			val->intval = pdo_fixed_voltage(pdo) * 1000;
->  		} else {
-> diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-> index 9e453d216..04af3d786 100644
-> --- a/drivers/usb/typec/ucsi/ucsi.c
-> +++ b/drivers/usb/typec/ucsi/ucsi.c
-> @@ -163,7 +163,13 @@ static int ucsi_run_command(struct ucsi *ucsi, u64 command, u32 *cci,
->  	if (ret)
->  		return ret;
->  
-> -	return err ?: UCSI_CCI_LENGTH(*cci);
-> +	if (err)
-> +		return err;
-> +
-> +	if (data)
-> +		return min_t(size_t, UCSI_CCI_LENGTH(*cci), size);
-> +
-> +	return UCSI_CCI_LENGTH(*cci);
->  }
->  
->  static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
-> -- 
-> 2.56.1
-> 
-
+diff --git a/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+new file mode 100644
+index 000000000000..8b547e1be634
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+@@ -0,0 +1,108 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/motorcomm,yt8824.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: MotorComm YT8824 Ethernet PHY
++
++maintainers:
++  - Kyle Switch <kyle.switch@motor-comm.com>
++
++description:
++  Motorcomm YT8824 Ethernet PHY is a PHY package of 4 PHYs.
++
++$ref: ethernet-phy-package.yaml#
++
++properties:
++  compatible:
++    enum:
++      - motorcomm,yt8824-package
++
++  reg:
++    description:
++      The absolute MDIO address of the YT8824 shared top extended
++      register block.
++      For internal mode, this is fixed at 9;
++      For 10g-qxgmii mode, it is the base MDIO address of the four
++      member PHYs plus 4, where base is typically 0x0.
++      Note that this is NOT the reg of the first member PHY.
++
++  motorcomm,package-mode:
++    description: |
++      PHY package can be configured in 2 modes:
++      - internal: YT8824 is embedded in the switch, using
++        an internal interface to the MAC. The member PHYs are
++        fixed at MDIO addresses 4..7 and the shared top
++        extended register block is at address 9.
++      - 10g-qxgmii: YT8824 is a standalone external PHY,
++        connected via 10G QXGMII. The member PHYs start at
++        the base MDIO address and the shared top extended
++        register block is at base + 4.
++    $ref: /schemas/types.yaml#/definitions/string
++    enum: [ internal, 10g-qxgmii ]
++
++required:
++  - compatible
++  - reg
++  - motorcomm,package-mode
++
++allOf:
++  - if:
++      properties:
++        motorcomm,package-mode:
++          const: internal
++    then:
++      properties:
++        reg:
++          const: 9
++      patternProperties:
++        "^ethernet-phy@[a-f0-9]+$":
++          properties:
++            reg:
++              minimum: 4
++              maximum: 7
++
++  - if:
++      properties:
++        motorcomm,package-mode:
++          const: 10g-qxgmii
++    then:
++      properties:
++        reg:
++          minimum: 4
++          maximum: 31
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    mdio {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        ethernet-phy-package@9 {
++            #address-cells = <1>;
++            #size-cells = <0>;
++            compatible = "motorcomm,yt8824-package";
++            reg = <9>;
++
++            motorcomm,package-mode = "internal";
++
++            ethernet-phy@4 {
++                reg = <4>;
++            };
++
++            ethernet-phy@5 {
++                reg = <5>;
++            };
++
++            ethernet-phy@6 {
++                reg = <6>;
++            };
++
++            ethernet-phy@7 {
++                reg = <7>;
++            };
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 0675dbf094ac..482068f54184 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -18931,8 +18931,10 @@ F:	drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
+ 
+ MOTORCOMM PHY DRIVER
+ M:	Frank <Frank.Sae@motor-comm.com>
++M:	Kyle Switch <kyle.switch@motor-comm.com>
+ L:	netdev@vger.kernel.org
+ S:	Maintained
++F:	Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+ F:	Documentation/devicetree/bindings/net/motorcomm,yt8xxx.yaml
+ F:	drivers/net/phy/motorcomm.c
+ 
 -- 
-heikki
+2.25.1
+
