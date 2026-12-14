@@ -1,61 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259162;
-	b=x6yaHJ/CGHubRXROAuQKXXCVXGebJE+ac4Km1kIvygqzBSTC50KUm7lY2oAKrE1ZRsdy
-	 gJ2qMLaeauyeYAWVJeg2wOTXhcoqxhmZZAHd3imU05vKA/vxttVFSlc12zNuZv1UGP4mf
-	 jl8ID7rXu2R+Qp4n6mhqdiafQuNOPWfS0sdrxK1cE+y9EzRSl2Rjnmre83yvFw1TjmNIT
-	 LjGSbCaoVxHPKtzyP99SS5CfJ8sOOKKlteFE6/KT07hs0sz935jS7VjR30CDxDCNNwuJl
-	 oBPa31aH5LZdpJ85yLphxTe2fs5CYJJ7RoyY1P+ICnWOYjCWhH4XXToH3aja0ovWg1w==
+	t=1797259198;
+	b=fG8qVSKrxxMWxlcQ5uzcOEShNGRhwhJi9yxInhVT2T8ne3zWbH/1jtouvBV0z2OqF5w7
+	 vOV76L2OR0lzECVUulZUNXQxRJh2tNiacQ0q/fnYIGA/wbbv58WE4YQzSzkXuefVA/zOR
+	 qdme3WLJCxTUKMAwoYiWwC8GAY1plEgePn9BS0YJn8ai50oofispNw+CbrC01WvH+7pnR
+	 50Gloshnmh5B9msVoke6I6sxUhlRy8/aPNn/HZDjPF7iHxfNCIzywo4qAkLAfK7uo6rlW
+	 VBht4bW/HxJDUi8gotL6S2TQUR52FAJw/gFqM3pUuPW9bMsq6n4b8HvzGxGsmAPvM0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259162;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oBH5K+BuN8DV9tx9LZuVfe6s7Ozfr2i1eOFB2bfVEak=;
-	b=IhwVxCgkgNgN1cJ0PckxsrzRmzn7d0Xcx9NMXVqyyK/J/uusoMDs7a/kcEH9ZJcodD+a
-	 RVcdRmus3p3j8KIg7+6KIz6ArShWVIKLtVZbf9a8crriFqZfXpons+ouMCpjIlplolnnI
-	 tdQogrb+QmlWazJuA27psdvQM32o0h6qo7CnTllZulrt/ODGMZGTkf4IvnBUUokRGt8q/
-	 75+oAlU2glemvXL4/pVGKWT/MGxv3KfPeHYj6WechOaFCYcbIODtEqID8/a1BUs1nQs/I
-	 UmSUgsIsYYDB7oyiH0tz1kpjdsRkm+OEV7UwC/G1kavHWfDj2iNcEWlFLZhwG4ECbIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259198;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=rrrAhO41tSSuqIWmGjunZoskTnA9mSseicPnWGXIZXo=;
+	b=nnIa71Vm4OlRlNb89lGlNIOYyNmmW3GqcGWRYXacEWTKrB5xdJzqNJN9i2b5f5rg11rZ
+	 2as5/KJUC6dcEAbIezBPEGOhscf8kQeBcyzJ26u4NiVBNJDWfGHNmsAajn1XtScr9fya0
+	 1fIKFTRFFl/nKhJolsc6RhLec9qF7DufAzghz1poTvUb3Csylyht/LreWKE16hlxipki/
+	 AFpHIb1M1grZ+NQEnAen5YFxxKPKhWMi/1j54+pCGH04TccdeD2rP/CuHFuhjTz9PQ6C6
+	 H68v07IjAUUmeJJa4eO+uUPnQKWVxxkYgEMzswdFh8b2By85lfigeoup27Mdhpyec5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zb4RLQvo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OIIY9kWJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9503606BB70;
-	Mon, 14 Dec 2026 14:39:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F5AB606A682
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:39:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zb4RLQvo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E43B1F01566;
-	Mon, 14 Dec 2026 14:39:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OIIY9kWJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BDEC1F00936
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:39:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797259162;
-	bh=oBH5K+BuN8DV9tx9LZuVfe6s7Ozfr2i1eOFB2bfVEak=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Zb4RLQvoMYxFCaWHlMLNDZhZcK8uWNM16hsbjGYmjnUoRI8rWuZSGZHfZ3t6SbXnY
-	 WujcmeJXaWvcql4ccSHwoaEQdGXf1yD8NR4OkHV8IuIE3Gg8JCF0SWCfdeWAEUJopl
-	 6TQoNhJ/RwHFd5MtwOdJ4a/9TkkfN6zWtEmTvetuVw9um27nnmH0YkR+XhHjw8lxlw
-	 BkEhVuqEwacQQ1+nHiF+7Nw7M6hxwgKaFzS8PEbGvzsbl0geA+wGpeOUG3TH1asOt/
-	 sdwysC5AwwcA/CGc0WE9J+qUODFUTHMbj87n/sxwaQCZLU3KxVkQnLJIWEBjSgNacE
-	 SzoGb3eiOWp8w==
-Subject:
- Re: [PATCH net-next v6] selftests: net: add tests for the QRTR socket family
-From: netdev-bot+sashiko@kernel.org
-To: muralikrishna2444b@gmail.com
-Cc: mani@kernel.org, shuah@kernel.org, hangbin.liu@linux.dev,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Mon, 14 Dec 2026 14:39:21 +0000
-Message-ID: <179725916162.3136.2291633406072185535@kernel.org>
-In-Reply-To: <20261210114029.32352-1-muralikrishna2444b@gmail.com>
-References: <20261210114029.32352-1-muralikrishna2444b@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797259197;
+	bh=rrrAhO41tSSuqIWmGjunZoskTnA9mSseicPnWGXIZXo=;
+	h=Date:From:To:Cc:Subject;
+	b=OIIY9kWJwf0f3hIaaN77zyE26/WnRWYm0vN6wYhlM9SfYHa4of+/7IyvqwpZb3zEu
+	 lRwRnRciwQWkm77oPzV9dm0/2oHYjcpshR/hIZxYNU3NKR2mANrWEUmbhslE+0AOIV
+	 AkLNG5PZxBlC+CMg9mEynSqytvhpb7DoQjRev+TceSDAmJKJN58KI37k8FzQVIDtMC
+	 e7j1CLWuY/z+fkZ+QDdvbk7UhdEy/jvDteASXeZoazMyj5sV0FIEGjUeyHXrWp9CBZ
+	 UOnP/zIIG70/5NeV8gLccXZGQGBRjjhBeAVtPICHYUclW8FS+xuCel1OSj8EgzMQkI
+	 S1xyUaRkRZl2Q==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 33A7A780043;
+	Mon, 14 Dec 2026 09:39:57 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Mon, 14 Dec 2026 09:39:57 -0500
+X-ME-Sender: <xms:vf8fa8cQ6xdEbgVaoa2-tIatUGKXwcKa32h1nHvQbv74vsstNux_pw>
+    <xme:vf8fa5DCK0XXYp2idX9NSmA4zOb4XhhLIbUqD-skzpxpDk3rjDvMT8MM-jYtTeABo
+    xQR0vkskkyJnZGxB0Md5mRw5ivmWUfT8eZ-2nn8BdlDX0E6zUxs8vTJ>
+X-ME-Proxy-Cause: dmFkZTFZvIXJ3KyyNSok846C+060OO3ppt08AHlrERI+UU3V8a3epc7akGOPqRw7Nn22rp
+    uYP82ichSXRwGjBfaHi5dekBBSYPjiyHzqcktHKx9YeN+2md4wpro3K+ffH0pLN0GbIHX3
+    SWfxOJohEzEkn00pK4L61EDhlEVA5CBvcs0YtUwGemV03acr25kGKmBq+UvV7+v9iJ5eCf
+    I301TI+1+HEd1gGr6U6Qe3RB1xq9zmrGAzm7ERI621IbKD5F8rupLYMvc+BpkRVZmFOz7K
+    GcVY5Ie69upvqpb5uXlpV65SGVnSFm1+/a+x3cyqieWkjPcsarCHSy8tRTFW84AsbDFWeF
+    ZLinWsSxsGSCy0OHove8aGHXV34bG933c4fIPYHTUvtLJ+e+Qn4CpljICGFA9qljj65gy7
+    uN9lTtaE4gTaB/1WnkANnz15dx7p98iFXcdbgTDeq/S7Nb/V4+VkMi3rMCnLkCpWMU35zX
+    zrNsuESDRu6+fc5+GA+4Mm0Oyp+zCj2mOH/QDhIYd7ocjr26l7hhijkQG8qSmLvpGDExY4
+    jb0zZBD9aVa3v19vTr95fKxmsE6oGuNBbDC9ipqI6ZS2Yb5zLjaM5+Z9VzTTfEfmEnMc3n
+    A4arsCzkOpq+iYXk6DpVafEVDt+6OUNeKzj04kLsAG/NeaQMJfEomOgWIzqA
+X-ME-Proxy: <xmx:vf8fa1-XjP2bKktKCaVPUCA__pULDmhp_PPvvozHckm0wiCUjoMZ3A>
+    <xmx:vf8fa0rsn8HEQ2BbMupniQnGu6gFChcpGeiydED70P8po2V3KWPsZQ>
+    <xmx:vf8fayCOoi2rq831NmgGBOqMQs-oDZqTDTfWU3qVU6IGMKiLC1MxNA>
+    <xmx:vf8fa-xHNT4hiAaGiaSHPTjI2EXelSUi7ajdxiBarkic6cQxamP-xA>
+    <xmx:vf8fa32DITyrYgpHSSw71kiq1yvgCnag1-S5dc7Eufm-Xy73HulIhxiC>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 0412CF6008B; Mon, 14 Dec 2026 09:39:57 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,94 +77,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-ThreadId: Aytx1UT6xpDJ
+Date: Mon, 14 Dec 2026 09:39:36 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: danielt@kernel.org, jason.wessel@windriver.com,
+ kgdb-bugreport@lists.sourceforge.net
+Cc: dianders@chromium.org, riel@surriel.com, linux-kernel@vger.kernel.org
+Message-Id: <20261210034644.14865-1-mason@kernel.org>
+Subject: [PATCH] kdb: don't read the parent of a reaped task
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+kdb's ps and bt commands cause a use-after-free if a CPU is still
+running a task that has been reaped.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+A task that nobody waits for reaps itself in exit_notify(), and runs on
+for a while. If its parent exits during that time, the task doesn't get
+a new one. kdb_ps1() then reads the PID of a freed parent.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The fix used here is to skip the parent of a task that has been reaped.
+This also adds a missing rcu_dereference().
 
-- [Medium] Running the new qrtr_endpoint selftest on a board with an IPA
-  modem resets IPA's record of the modem's QMI state, and the patch puts…
+Fixes: 5d5314d6795f ("kdb: core for kgdb back end (1 of 2)")
+Reviewed-by: Rik van Riel <riel@surriel.com>
+Reviewed-by: Douglas Anderson <dianders@chromium.org>
+Signed-off-by: Chris Mason <mason@kernel.org>
+---
+This is an AI generated fix, on top of v7.4-rc6.
 
---
+It's from this series, and Alexei only took the bpf patches:
+https://lore.kernel.org/all/20261208195337.14861-1-mason@kernel.org/
 
-selftests: net: add tests for the QRTR socket family
+ kernel/debug/kdb/kdb_main.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-This adds tools/testing/selftests/net/qrtr with two programs. qrtr_sock
-covers the AF_QIPCRTR socket contract. qrtr_endpoint writes crafted frames
-to /dev/qrtr-tun to exercise frame validation in qrtr_endpoint_post(). A
-qrtr.sh wrapper loads the modules and runs both programs, and net/qrtr is
-added to the default kselftest TARGETS.
+diff --git a/kernel/debug/kdb/kdb_main.c b/kernel/debug/kdb/kdb_main.c
+index 40c332d2179d8..9cffe1837dd67 100644
+--- a/kernel/debug/kdb/kdb_main.c
++++ b/kernel/debug/kdb/kdb_main.c
+@@ -2197,7 +2197,8 @@ void kdb_ps1(const struct task_struct *p)
+ 
+ 	cpu = kdb_process_cpu(p);
+ 	kdb_printf("0x%px %8d %8d  %d %4d   %c  0x%px %c%s\n",
+-		   (void *)p, p->pid, p->parent->pid,
++		   (void *)p, p->pid,
++		   pid_alive(p) ? rcu_dereference(p->parent)->pid : 0,
+ 		   kdb_task_has_cpu(p), kdb_process_cpu(p),
+ 		   kdb_task_state_char(p),
+ 		   (void *)(&p->thread),
 
-Link: https://lore.kernel.org/r/20261209095540.13069-1-muralikrishna2444b@gmail.com [1]
-
-> diff --git a/tools/testing/selftests/Makefile b/tools/testing/selftests/Makefile
-> index c55d7792b27c4..3d0916b60f450 100644
-> --- a/tools/testing/selftests/Makefile
-> +++ b/tools/testing/selftests/Makefile
-> @@ -97,6 +97,7 @@ TARGETS += net/openvswitch
->  TARGETS += net/ovpn
->  TARGETS += net/packetdrill
->  TARGETS += net/ppp
-> +TARGETS += net/qrtr
-
-[Severity: Medium]
-With net/qrtr in the default TARGETS, a plain kselftest run also runs
-qrtr_endpoint. On a board with an IPA modem, could that reset IPA's modem
-QMI state while the modem is still running?
-
-Five tests get a frame accepted: valid_hello, legacy_control_port,
-valid_v2_hello, data_to_normal_port and resume_tx_to_normal_port. For each
-of them, qrtr_endpoint_post() calls qrtr_node_assign() for node 0xfff0.
-
-FIXTURE_TEARDOWN(tun) then closes /dev/qrtr-tun, and the BYE goes out like
-this:
-
-qrtr_endpoint_unregister()
-  qrtr_local_enqueue(NULL, skb, QRTR_TYPE_BYE, &src, &dst)
-    (src.sq_node = 0xfff0, delivered to the name server)
-ctrl_cmd_bye() in net/qrtr/ns.c
-  forwards a BYE with client.node = 0xfff0 to every local server
-qmi_recv_bye()
-  ops->bye() -> ipa_server_bye()
-
-ipa_server_bye() in drivers/net/ipa/ipa_qmi.c never checks node:
-
-static void ipa_server_bye(struct qmi_handle *qmi, unsigned int node)
-{
-	...
-	memset(&ipa_qmi->modem_sq, 0, sizeof(ipa_qmi->modem_sq));
-	...
-	ipa_qmi->modem_ready = false;
-	ipa_qmi->indication_requested = false;
-	ipa_qmi->indication_sent = false;
-}
-
-The modem does not repeat the handshake by itself, so this state stays
-wrong until the modem really restarts.
-
-If the run overlaps the boot handshake, after INIT_DRIVER succeeded but
-before DRIVER_INIT_COMPLETE, clearing modem_ready makes ipa_qmi_ready()
-return early. Wouldn't ipa_modem_start() then never be called?
-
-The commit message describes this case: "A fix for ipa_qmi.c has been
-posted [1]. Until it is applied, running qrtr_endpoint on such a board
-resets that state." That fix is not in this tree, and this patch does not
-depend on it. There is no series ordering and no opt-in. There is also no
-skip guard, such as skipping when a real remote QRTR node or an IPA QMI
-service is present.
-
-Could this patch be ordered after the ipa_qmi.c fix? If not, could
-qrtr_endpoint stay out of default runs until the fix is merged?
-
-For comparison, qmi_bye_cb() in sound/usb/qcom/qc_audio_offload.c is the
-only other in-tree .bye handler, and it does check the node.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210114029.32352-1-muralikrishna2444b%40gmail.com
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
