@@ -1,60 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238808;
-	b=RKgt9mKvlUdnBpFukK8bcIDSqHArwMLeBGsGWxv+nLtDtx/KssnxIdphSjzV9d+rp87r
-	 awOaXUyHdvv5AtddIHqseJNttrl5sqSqI59y0EgQk1ZnlDSrPG6jLINQDnj54kAJ8Rmlu
-	 YC78fWIL2OSzevqAMhx7kUcPNLKyBlILR6pYbQ03G/YOxEZdsZKRWaEOQNY6PBhPxwq2y
-	 I0GDhQJ4cKtYxCnPkvNjVrbs5BJp77KICAacMy/5BpmV8mNs34R4ABOa82ctahSvAz2js
-	 Vil5qxn6SF7Hw2f7Ug54mXetKZdkb508yY7Y51hNwQDKqmmHSPbno+BlyFlzNRoWWXQ==
+	t=1797238839;
+	b=nCA8Bv1Eor5iK3O+l1pPtcduc5S6DGm0C0oRfogoJS+ZgzpP4w7quatcWCA6hFFBF5NZ
+	 qFlIP8R9GhinBrntJQpOkaoKJQIghfncHNg7pLXCagVjkX1Gj8gnal4GsDgQWuUpTkKml
+	 peDdrG8qFBQxFuYIMGLAYHM3mctpm0KYsQrv+Lo/UAEkMGyfW/8SLJdWtcZJ0PkDTRl/0
+	 O7wNnnkc0A9iFCJyF5mrT92GFKCuXYabQTYZyhGHMvJsSqvwCSKn9E8rKsJorIk+FGi4X
+	 fZCEKiXNuPR0uoU6sIDu4T6ijXSqclVjuvGo0NEhguvrxBG8XTdHpV9EkZOd+ZteMKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238808;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=FFfwCRK1sThQeJmhUvwNo+bBMf9YPO2nbfYNre6VRr8=;
-	b=scFwwflSP2VaUu7IcfWlZk3G3Gcf2lSOzkLO0jahZxZ6CwN/nagauLEIWJUVKVVN33xH
-	 CpnJzWIqwkO/sswjnrg9J/qB47lYNeJYWiQD4F+fFibFzyO8WZAP7+7RGUgyElkiwrthG
-	 CMGl7cZVjy+IcBo6hpYoBYidu/srT2dmAdY6uvGXnxDk9JJYPej9NLhzPqCKGk0BRxJhG
-	 sbR3cavmiC9/Pfg7SPDC6OvUmnoV7fLrmXtWbe7Wk9Xv5yq3cbG8SaEQ4LyygR9H0CN9F
-	 Kckt/CD5MWTQt4JOG+hMCbHdnUzV4FJO5eh9Boskos8G7Q4C5StZ15UT6l16A2w3sew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238839;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 Content-Language:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=fa0kqZ+2O3BN0koVC7P+U6WEUA21Bvh+ete5sSnQWNw=;
+	b=Ghikk/JtvhRl8bWrgK9+IZB+8KZCRrWIIihD7oq4Qm9Xja5uRAz/g5e9ivIij5BVWCUY
+	 X283JYEKrPYg6Wd0SW6gnaq/aluo57Fm/cCEPZ0pMyamkc/cKcx9ho8W/ZkNeSiP8+hHC
+	 qAlIKoDsFkPvAvm0Zp4zUZJS/bX78sAM9GWmWHJGmKIqv1hw/xx7H7WDoL3U/3SzCODdE
+	 AWdy1bmUXFqXQTigeLVw7kvrlRvchdoq9jbyIwLkcoX+PS9zVq5O/7NsV5z4+EL/EKjog
+	 kD2xDQ+k5IId5iTVjochaL3KSs0dwFu8TPZthLoW7XaJDCB1BTECZebRB3kbtygK2Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OigLj21g;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EbTGcN1S;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=EuaX5nDu;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CB09606A31D;
-	Mon, 14 Dec 2026 09:00:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5990606A32E
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:00:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5990606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OigLj21g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FC7D1F00936;
-	Mon, 14 Dec 2026 09:00:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797238808;
-	bh=FFfwCRK1sThQeJmhUvwNo+bBMf9YPO2nbfYNre6VRr8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=OigLj21gwfJBmu5TDsLu8Z8rGn0S9IHGYa+B/AMLJlRXgvbOOV1rF9lCEwZKM8WoE
-	 3dRnQYNtfpTDBCsModEmTHH30HmQDyVaUk34RPIfuWkka1xR4Xk5egZFL79Ugq5OjK
-	 jmnPdCdU5oH4CX/eZ9CkIMoKrwlHuoS1QxpyGlVchDwMyCIQZxctmbY+gBrEJNj20o
-	 ylkHcWlj/0vBEBPHDaNXq/SaPS5/b27XwFU2ZnCeSmklGWVvFM2FeSotKlNgHBrygU
-	 glhvVX0/cko8R8tN+Tr6zp1troJRI0YDhfwa58rM8I0rFZnC2MPs20jneZxYrJjNDL
-	 m3OVKUmXHuolA==
-Subject:
- Re: [PATCH net] net: dsa: ar9331: free parent IRQ before removing IRQ domain
-From: netdev-bot+sashiko@kernel.org
-To: yuanfuxie@stu.pku.edu.cn
-Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- kees+treewide@kernel.org, vivien.didelot@gmail.com, o.rempel@pengutronix.de
-Date: Mon, 14 Dec 2026 09:00:07 +0000
-Message-ID: <179723880702.3136.6502142625212160064@kernel.org>
-In-Reply-To: <20261210080153.4191709-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261210080153.4191709-1-yuanfuxie@stu.pku.edu.cn>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EbTGcN1S;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=EuaX5nDu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797238837;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fa0kqZ+2O3BN0koVC7P+U6WEUA21Bvh+ete5sSnQWNw=;
+	b=EbTGcN1S+oWyNWJXL1nXwa5ezBhiO49vfvfBs6HHgQtRGk/N0iYub8dT6c+jn4ZHAdnBLD
+	o+ndsIEL3hQtwvfURL19b3mOHQhPuNFkEW1A7F0sgjGIueYn9YTsH4FwfMulwW+JtD7lCx
+	SWrsDIWzZ0/gna3KI6J2TEZ793wp8zo=
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com
+ [209.85.216.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-78-d27ItQVjNRaDBQvgcX9QiA-1; Mon, 14 Dec 2026 09:00:34 +0000
+X-MC-Unique: d27ItQVjNRaDBQvgcX9QiA-1
+X-Mimecast-MFC-AGG-ID: d27ItQVjNRaDBQvgcX9QiA_1797238834
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b4b76a2b95so4196214a91.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:00:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797238834; x=1797843634; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fa0kqZ+2O3BN0koVC7P+U6WEUA21Bvh+ete5sSnQWNw=;
+        b=EuaX5nDulbFtUtO8Ui95FXBam82RxkjMvuKzxf2j/CWBIrVV0w3VQf1BPgX1Mas1lN
+         6cmmnO8oWxNPk8YxYhvvJTdsE9sW5D2owwvi7ITAFN0E+m8+Pu+GFL9x3iIJ78fA35OI
+         9WX6I23dQvyLQAKzs0bUUvB0WupXUrNBQsLcVP+bkGgUVBXqMdex3bsNC4XulJ3wPqv2
+         LL8HR+67Z+TLs7m1YXRJBxQlFfG7689wtOs+QWRq8YM2D26l+eohOyulp9487PWx+ijg
+         KyQ+C722YIZhCwzByD4SwdQCZEq7HyhiTm9ol883QE2Cu33jAjO07zz2MzgQFnj/huD6
+         pp8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797238834; x=1797843634;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fa0kqZ+2O3BN0koVC7P+U6WEUA21Bvh+ete5sSnQWNw=;
+        b=ACs3z3jZXYSplCbYXVQEK0vU8gkisoQrDkbyOSA+JnmxNyOVSjA76knRkAh8h64YI/
+         pVwQCtjKDKNk4MlV3G6pbZdCQjzOCuPUCffdslURhmnpz5B0dBQwDyWJcVEma5nVo742
+         hhYKrN3KVb60blUPrSJK+v7Be5te3Nv/4GcqnzB+bREmu1v5UUxSb9SMIhlvrKuW0P0h
+         sm25Hpvol+mU+WMkXeswcy79srYXxiR9IiaVW4k2gQZRtNDNxgkgD771HK16uqwRhqeK
+         odShAFScHCItys4LHV+UZMsf2LUUL1BcrUDA4AlyHW9T0VcjwFSLnoI9jlQ8QwmCXzV+
+         FcIQ==
+X-Forwarded-Encrypted: i=1; AL+hErGkkf3ip+9jUBw3jEel5z2nsWwIwxc0BWNipuEXKrzQTx2V9h93iDqJBOMoaOt9VAvJQ2a9Atk2752wINM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHbhM/tXhKG7oOe50c3ywqY6UYRE7uCTWCo+G3hqH1SZNfDtsEw
+	Fv5buHIrNOlmYjJqygunVO+9zqP5tTyit6Aqa9gnBeqENgMQ7nYASOHMzVnuaDl+nJGVVhAwpjY
+	5AHZbs3eUzuwV66yXLdezs7qBKH5SOSyS+wU/by6aVEDM+FA0usyiYegNDD5UrwMNVGF8Zu5zEg
+	==
+X-Gm-Gg: AZFdTZeYlq11p1Vcy7ovrAK8t/+yrJXsj7S0vW1H4EqW6qgsM8uUR5/arMWcGLLn58J
+	OlWcrPgDpaCDCYMsWyemRbpZMr1x+J/ecmmeVMU17ZxKoQLFL2j9LZ4qg7MOLAHNvS/7V31o3IA
+	4uGG7OrhkSjw9qbhZku65JPBlyqAHIKpgOsEmxOVvc4RMh2DINLWxyZ8oEJTdJXhYY1JW9zwzZ9
+	Nxx4EQrOtM43z0jFY4E320RLPvebJfEGOrwhgvHuRiPeJrMrJr7HrB55bWlbheR9COIqcxHly/z
+	zLYtvcT42adsnfyfqbfa2a4z+viUNCC0QJ6GpaouXVKCl1+oHMcL5NNAYYMusI1wEKkeWT4iXKf
+	xBYhxUKQkqEJNX9MQKkc3T4U9zo6a/F/L7yWQgEElKETHwbfbzWYDbqWSbILN3A+rkTyj
+X-Received: by 2002:a17:90b:3f0e:b0:3b5:b5f3:5300 with SMTP id 98e67ed59e1d1-3b8e05c038emr4948274a91.17.1797238833024;
+        Mon, 14 Dec 2026 01:00:33 -0800 (PST)
+X-Received: by 2002:a17:90b:3f0e:b0:3b5:b5f3:5300 with SMTP id 98e67ed59e1d1-3b8e05c038emr4948260a91.17.1797238832545;
+        Mon, 14 Dec 2026 01:00:32 -0800 (PST)
+Received: from [10.76.99.122] ([115.110.236.142])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4d7b7dsm17128317a91.11.2026.12.14.01.00.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 01:00:31 -0800 (PST)
+Message-ID: <bae7b87d-5fde-41a6-9958-da166f6110e5@redhat.com>
+Date: Mon, 14 Dec 2026 14:30:26 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,150 +111,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] liveupdate: Check the ioctl number before reading the
+ user size
+Content-Language: en-US
+To: Chris Down <chris@chrisdown.name>, Mike Rapoport <rppt@kernel.org>,
+ Pratyush Yadav <pratyush@kernel.org>, pasha.tatashin@soleen.com
+Cc: Shuah Khan <shuah@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>,
+ Pasha Tatashin <tatashin@kernel.org>, linux-kselftest@vger.kernel.org,
+ kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-api@vger.kernel.org, kernel-team@meta.com
+References: <cover.1796710977.git.chris@chrisdown.name>
+ <ed2f5a38d7a7fb4adb21d1f74bf389ada90572e3.1796710977.git.chris@chrisdown.name>
+From: Mukesh Pilaniya <mpilaniy@redhat.com>
+In-Reply-To: <ed2f5a38d7a7fb4adb21d1f74bf389ada90572e3.1796710977.git.chris@chrisdown.name>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On 08/12/26 11:53 am, Chris Down wrote:
+> luo_ioctl() and luo_session_ioctl() read the size from the first u32 of
+> the argument before they check that the command matches the op in its
+> table slot. So a command from another driver whose _IOC_NR() happens to
+> fall inside the table gets EFAULT when its argument is NULL or otherwise
+> unreadable, but according to liveupdate.h, this should be ENOTTY. For
+> example, with a NULL argument, TCGETS on /dev/liveupdate and _IO('T',
+> 0x40) on a session fd both fail with EFAULT.
+> 
+> To fix this, let's look up the op and compare its ioctl_num before
+> calling get_user(), as fwctl_fops_ioctl() already does.
+> 
+> Fixes: 81cd25d263a1 ("liveupdate: luo_core: add user interface")
+> Fixes: 16cec0d26521 ("liveupdate: luo_session: add ioctls for file preservation")
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+Reviewed-by: Mukesh Pilaniya <mpilaniy@redhat.com>
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The patch fixes the handler-side use of the freed irq_domain but
-  leaves the same freed object reachable through a different path, and…
-- [Low] In ar9331_sw_remove() the patch replaces
-  cancel_delayed_work_sync() with disable_delayed_work_sync().
-
---
-
-net: dsa: ar9331: free parent IRQ before removing IRQ domain
-
-This patch creates the IRQ domain before requesting the parent interrupt,
-and stores the parent IRQ in priv->irq. Both teardown paths now free the
-parent IRQ with devm_free_irq() before irq_domain_remove(). In
-ar9331_sw_remove(), dsa_unregister_switch() now runs first and the MIB
-work is quiesced with disable_delayed_work_sync().
-
-> diff --git a/drivers/net/dsa/qca/ar9331.c b/drivers/net/dsa/qca/ar9331.c
-> index 0222cba5b3670..93028d91b02eb 100644
-> --- a/drivers/net/dsa/qca/ar9331.c
-> +++ b/drivers/net/dsa/qca/ar9331.c
-
-[ ... ]
-
-> @@ -830,6 +825,16 @@ static int ar9331_sw_irq_init(struct ar9331_sw_priv *priv)
+> ---
+>  kernel/liveupdate/luo_core.c    | 7 ++++---
+>  kernel/liveupdate/luo_session.c | 7 ++++---
+>  2 files changed, 8 insertions(+), 6 deletions(-)
+> 
+> diff --git a/kernel/liveupdate/luo_core.c b/kernel/liveupdate/luo_core.c
+> index 34422b81beaf..0dc6c1c81c10 100644
+> --- a/kernel/liveupdate/luo_core.c
+> +++ b/kernel/liveupdate/luo_core.c
+> @@ -396,14 +396,15 @@ static long luo_ioctl(struct file *filep, unsigned int cmd, unsigned long arg)
+>  	if (nr - LIVEUPDATE_CMD_BASE >= ARRAY_SIZE(luo_ioctl_ops))
+>  		return -ENOIOCTLCMD;
 >  
->  	irq_set_parent(irq_create_mapping(priv->irqdomain, 0), irq);
->  
-> +	ret = devm_request_threaded_irq(dev, irq, NULL, ar9331_sw_irq,
-> +					IRQF_ONESHOT, AR9331_SW_NAME, priv);
-> +	if (ret) {
-> +		dev_err(dev, "unable to request irq: %d\n", ret);
-> +		irq_domain_remove(priv->irqdomain);
-
-[Severity: High]
-Does this leak the virq mapping for hwirq 0 and leave its irq_desc
-pointing at the freed domain?
-
-irq_create_mapping(priv->irqdomain, 0) above allocates an irq_desc.
-ar9331_sw_irq_map() then sets chip_data to priv and chip to
-&ar9331_sw_irq_chip. Nothing calls irq_dispose_mapping() before
-irq_domain_remove(), so ar9331_sw_irq_unmap() is never reached.
-
-The domain is linear with size 1, so hwirq 0 lives in revmap[] and not in
-revmap_tree. That means this check in irq_domain_remove() stays silent:
-
-    WARN_ON(!radix_tree_empty(&domain->revmap_tree));
-
-and irq_domain_free() still kfree's the domain. The kernel-doc of
-irq_domain_remove() says the caller must dispose of all mappings before
-calling it.
-
-The leaked desc keeps three stale pointers: irq_data.domain points at the
-freed domain, chip_data at the devm-freed priv, and chip into module data.
-With CONFIG_GENERIC_IRQ_DEBUGFS, a read of
-/sys/kernel/debug/irq/irqs/<virq> goes through:
-
-irq_debug_show()->irq_debug_show_data()
-
-That reads data->domain->name and data->domain->ops->debug_show from the
-freed domain. It also calls through ops->debug_show when that pointer is
-non-NULL. irq_debug_show_chip() reads chip->name as well.
-
-Before this patch, a devm_request_threaded_irq() failure returned before
-any domain or mapping existed, so this error branch is new.
-
-The same pattern shows up in two other places:
-
-- the err_remove_irq rollback in ar9331_sw_probe(), which can be hit
-  repeatedly when dsa_register_switch() returns -EPROBE_DEFER
-- the reordered ar9331_sw_remove()
-
-Each of these leaks one irq_desc.
-
-Would calling irq_dispose_mapping(irq_find_mapping(priv->irqdomain, 0))
-before each irq_domain_remove() fix this? Where a parent IRQ was
-requested, the call would go after it is freed.
-
-> +		return ret;
-> +	}
+> +	op = &luo_ioctl_ops[nr - LIVEUPDATE_CMD_BASE];
+> +	if (op->ioctl_num != cmd)
+> +		return -ENOIOCTLCMD;
 > +
-> +	priv->irq = irq;
+>  	ucmd.ubuffer = (void __user *)arg;
+>  	err = get_user(ucmd.user_size, (u32 __user *)ucmd.ubuffer);
+>  	if (err)
+>  		return err;
+>  
+> -	op = &luo_ioctl_ops[nr - LIVEUPDATE_CMD_BASE];
+> -	if (op->ioctl_num != cmd)
+> -		return -ENOIOCTLCMD;
+>  	if (ucmd.user_size < op->min_size)
+>  		return -EINVAL;
+>  
+> diff --git a/kernel/liveupdate/luo_session.c b/kernel/liveupdate/luo_session.c
+> index 6ea2d3d36f70..42b70953ff92 100644
+> --- a/kernel/liveupdate/luo_session.c
+> +++ b/kernel/liveupdate/luo_session.c
+> @@ -416,14 +416,15 @@ static long luo_session_ioctl(struct file *filep, unsigned int cmd,
+>  	if ((nr - LIVEUPDATE_CMD_SESSION_BASE) >= ARRAY_SIZE(luo_session_ioctl_ops))
+>  		return -ENOIOCTLCMD;
+>  
+> +	op = &luo_session_ioctl_ops[nr - LIVEUPDATE_CMD_SESSION_BASE];
+> +	if (op->ioctl_num != cmd)
+> +		return -ENOIOCTLCMD;
 > +
->  	return 0;
->  }
-
-[ ... ]
-
-> @@ -1096,14 +1102,16 @@ static void ar9331_sw_remove(struct mdio_device *mdiodev)
->  	if (!priv)
->  		return;
+>  	ucmd.ubuffer = (void __user *)arg;
+>  	ret = get_user(ucmd.user_size, (u32 __user *)ucmd.ubuffer);
+>  	if (ret)
+>  		return ret;
 >  
-> +	dsa_unregister_switch(&priv->ds);
-> +
->  	for (i = 0; i < ARRAY_SIZE(priv->port); i++) {
->  		struct ar9331_sw_port *port = &priv->port[i];
->  
-> -		cancel_delayed_work_sync(&port->mib_read);
-> +		disable_delayed_work_sync(&port->mib_read);
-
-[Severity: Low]
-Is disable_delayed_work_sync() needed here?
-
-It was added in v6.10 by commit 86898fa6b8cd ("workqueue: Implement
-disable/enable for (delayed) work items"). The Fixes: tag points at
-ec6698c272de, which is from v5.7. Stable backports to 6.6, 6.1, 5.15 and
-5.10 would not build.
-
-With dsa_unregister_switch() now running first, the only way mib_read can
-be re-armed is the self-requeue in ar9331_do_stats_poll().
-cancel_delayed_work_sync() already handles that case.
-
-ar9331_sw_phylink_mac_link_up() does:
-
-    schedule_delayed_work(&priv->port[port].mib_read, 0);
-
-but it cannot run once dsa_unregister_switch() has torn down phylink.
-
-Would keeping cancel_delayed_work_sync() fix the same bug and still
-backport cleanly?
-
-Also, moving dsa_unregister_switch() first closes a separate, older race.
-In the old order, link_up could re-arm the work after the cancel loop and
-before the unregister. The commit message doesn't mention this. Could it
-be noted there?
-
->  	}
->  
-> +	devm_free_irq(priv->dev, priv->irq, priv);
->  	irq_domain_remove(priv->irqdomain);
-> -	dsa_unregister_switch(&priv->ds);
->  
->  	reset_control_assert(priv->sw_reset);
->  }
+> -	op = &luo_session_ioctl_ops[nr - LIVEUPDATE_CMD_SESSION_BASE];
+> -	if (op->ioctl_num != cmd)
+> -		return -ENOIOCTLCMD;
+>  	if (!luo_ioctl_type_valid(session, op))
+>  		return -EINVAL;
+>  	if (ucmd.user_size < op->min_size)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210080153.4191709-1-yuanfuxie%40stu.pku.edu.cn
+Regards,
+Mukesh Pilaniya
+
