@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797291521;
-	b=DKCrpnlE0pwlelFF01vTeGed8H6UynIGcfGV5FXjUzGs8rx62cVcEQ6b2as3NemHJdFk
-	 6w1NgYT5k2wcA/UltdyIxVUq+OgeQyDva/eReF+woeAxGS6BdrS6IldyK5JHqie5+3xiX
-	 kcrdmnTrcsQ7V/o+ijzdnXVhYGhApC0JeQQNh5DqPpACbaMG5kY9AG80jsTCvyY9/pMjh
-	 14F5VMjy0H1OPEUAussDMOE1exmCWOwC5bEpRPPPL4m+dhTugZWmQTycRCOu13YMev6lY
-	 mSxZ5cBu8Gw1TZn/xZbs3kPXzmrlptEa7usR8sa54jN4tnJUrq+YqN4QHSvQXF3pKtw==
+	t=1797291525;
+	b=FjnfKtv58d1xrBctsnq7AsiYSb+T1IuMcpxzsn2j9+by7MK9Tif6EbWWv1uFZ2LPYyK2
+	 rZcvCFc62pxChdwp7b5IZxVpeIC6Dq3HD4kSv7V4DWwgzJ1qgMU4LTWN4g1NcYpN2IzvR
+	 WKrG/YI7U06og6FHiPaQQ2ts7CYC0XITtd7sP8rtR8uHqL/qg0F906sdJlEaVWYG22Q/E
+	 zYXAZbTq5/pwgjGk4uwlYGDS+zQkSb6dQKeI+FGMbQOftGQRFZFObyeBYAQFuc4xUpHer
+	 RLI59lTVwVTPFfS0otsZ952y/dwcRTqFw3Qyl141cKuAQZxJzZ4ZxEhVaJdI3KdgG8g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797291521;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291525;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GUCBQUc/zJsxPt8gGqNXTdnr0oObuc6SZSiUlfL+EUk=;
-	b=iK75FfawwU1f4umGc2gMgoeoBaSAPG4Jf1KmTO9aDc65AcTjxJXqNAQNnKMbcUkrlp/5
-	 NP7eLeGQpKpvVI4GRaarYxHdhx4MESFxZlcLbd2MLdN106+S2+VZ/vmlL8WRcT/VwOPBG
-	 dwd9UBClp06LYnjhYp17VF+pjo5YJJ1LIyzdj8eaZQ/r75J5eBO165C6fY/ftRhOv1M5s
-	 eaUt7QMzZnpicGfAa4BJrPHnm+0hvy0CPbklXx1W6WzNhKIYEem62zCGg4x9t91H2Zxwe
-	 gbk6neqx7/2Uf5x12x4FnQP8NgQwVeIiYLNnr0EZnHH1wg83mfJYH5cRwvuCOOdJYVg==
+	bh=94oR9wOgKfA64xF/9hvij1gthAU750aPhQVu6ElePJM=;
+	b=kJhXzK/SEXpUX/8Gxvhnc1miRiC3TLDkfXplMZPUWgxjEFYYPYPEEwJbxFgIjMuNNR25
+	 oGHIGfh/7VTq18/0FCrkhFQUxnE3e8mBgmiR9T0iyWy+PFeubJkxQHb/4VoG+st9AzdEs
+	 EfcnFgluTz3WgnGWfud3oKAWyyEBqFWj+HxYxr/FFAP/RrpQtvVJR2bZAJpSZ4wwwj5a5
+	 NSE4iV1RABSOofxZQnxYyu9c5HsrBmt5kMoS9W8WNyrBeF01YsbgLTgW0d1uIaf4B63IY
+	 IMFCp3oqT8MQTqGWYgDgTXHFvO1KRiUrR/+GLPO3F+jzfC/bH+AojFE6kwi5dVTDqrA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5utXwqu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EZLsps34;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E69606A680;
-	Mon, 14 Dec 2026 23:38:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B34F606A6B0;
+	Mon, 14 Dec 2026 23:38:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5utXwqu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EZLsps34
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797291520;
-	b=vtoJ+44z/OQi2EHOwMcY2MX1nMVT7RCLu4d65oJc1jRMJpS0I0KP2mPdvl4v1TU8x62i
-	 aypcV+ZkWzbIPZjzCnDRfWig1rrmhtEWAz9KyMWXuAgzR6IuxoRJpSt3P6Ifx27CtAtWQ
-	 6finn37frgRRTrvBBQv+zPrn3SyUK4NJwmYEu6RTX/gEjfCF3ZZwNbW+2h4n3eCDsB/dW
-	 fqcq8dK6A+C41Tp8iqmF1+Avy0IdWEopiUUOifrTc6uEAPvNUofQTt3WGAodLDD9XBJsP
-	 REbTARh+vIWHdoWyHYdruoEjtFdzM+WuP451l953KIKLCu5A2yv4YrZgHvQxeoeKb8Q==
+	t=1797291525;
+	b=K0R98iL6KvCk8HXnUZB05QKEopPhWYaS+BynUpsnCMp7Np3jOlvXJtBB7TFjBzIseS/+
+	 PgWnvxsAcoV7J+surng6kV/IIFthiEJtktKsCOxMJP78S2MqD+4nETQrcKFweJMjFDSkm
+	 zhb4cq7njRMuPn62SS7MLEln1lAqmgbjXrWhdncm475C1Hvpmv3tjy/cAB3FVlj0iUMPG
+	 chQ3y3MGYaGZh43dZNnhVUvptGSWtNGfEUjUeLtGxZAGEobyQ/NZznmQe+v9/0K+XIfRE
+	 kn1Q3wC/4bLjJj+bQZRA3uIZRzlhmN4MVafq+QTdeccorU1NjolRJE+u2Cy0sVxXqVA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797291520;
+	c=relaxed/relaxed; t=1797291525;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GUCBQUc/zJsxPt8gGqNXTdnr0oObuc6SZSiUlfL+EUk=;
-	b=Y221tMMnFBYEk18uAaq1L+yOH3y6ChvNnkmWloLsWRKlfG7TBD7c67PVD5qzG1il+2O1
-	 cJ8QczdLq7EF2m/HfDpem+dNakC6pMGPxbqymPJXIcinr0yIzTY5NwxSfoDH2Pw4jx0xx
-	 xqrJI6XnnhZY2CJ/kibuoBgtn7S88BaieTlLvW8pjgWGmhB7+qM0QbyyOcvRK74xcxXWr
-	 fMMhAOo37vAWbMjKyJ7bVEqQVaefDou5aY+L3WD3Ha11ErI3cs87aw18Wo/1ei/a6xmS8
-	 Khp/Q1Zl0NgQPfwUgAggrDcPWl5LvN7Mh3z0XK85G+pdfNm3CZo68dfRY5XTbUngYmg==
+	bh=94oR9wOgKfA64xF/9hvij1gthAU750aPhQVu6ElePJM=;
+	b=yuuApL2gSn734gQykrGrgp5Q2hjvg3FCaiBu0k6kLjrr6+BmAw2NduC84bp0WteSEkk1
+	 iC0T4F3FqrGPBngBbVSsbvvNt23h9l4gKxg4MAY9X/oO6rD3MWZPlicS37iXXnIANL35J
+	 MvjDgrW1MDKISzdxHDFIeyTFHthzOv7lDywKAvPV3JXnkaC3Zof3tJ0TgLiMx1t5trauM
+	 oNeQxrdLHgxBJ6AWkpJSDneumM/bEYSmdkVwaiG3qC/LjabNV+ZuHTuRC3HjzwfAjL+KF
+	 b2T+UOwNfko6tKPznRoJJc5dNL6P3qsqqtRm5lut+Ta0rP4MufXJaWmcqp3KDeRERDw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 648D11F01569;
-	Mon, 14 Dec 2026 23:38:38 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2D3141F01568;
+	Mon, 14 Dec 2026 23:38:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797291520;
-	bh=GUCBQUc/zJsxPt8gGqNXTdnr0oObuc6SZSiUlfL+EUk=;
+	s=k20260515; t=1797291525;
+	bh=94oR9wOgKfA64xF/9hvij1gthAU750aPhQVu6ElePJM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Q5utXwquiKnaN/n0P6+oxpQ7vNEx3sXRhjK76nw5M9UgONcI8zR6ZKxOrsfLhIR/L
-	 YP70sc01MYCKyzjIIlC0w1X+F+zaTqg8bA2mzq14uDCO1+g25jPJ1udTcwzd6AmJ9N
-	 Zn4pHzDpfYc3PkfaDfUUWTGKITZ1TdULleO/d4ZUJbn4ErqXBnZPumjYWpB/qwJcYh
-	 R8XdhPTFiKeXiJb8OuLhwySrcP8zYDd2bR3+LrxsugUyPn1qPmzg+10TXaOt1U7i3K
-	 Wj/1c+al1hjHnE8HNed5rWfj1GWIb1+a1GJ3rmkivTfm8GdEClCPLd8wJbKnHIdNvr
-	 dX5s4/b8X0nJQ==
+	b=EZLsps34bO31iLb7CqwPdGjJ2oi3Y6bduEeYtM4G6R9uiWt0mA7hpiQqIRHw8esyI
+	 uB7rUlubL16VmonSOKbAXdr8HnrXm15k7T3YpF1Xxobf4usoZovvpQBFKIkIeUjfmS
+	 h6+QF9ScCWbhmZYn7EufJh0v6rvHaqyAFGoJkiJlpfhPI+kUSt1G/SHaBDQZXEL+CI
+	 A71TXrMo8dLG8koPhbw9A8SwMB4tl7XyB52g985lHidbsnRt32LPd/VnNDaHTN38do
+	 yBSdajU4XrvlOhyJOt2gBz3Yj56dUrcrHQX5GZN2m8Co/t1YREboPeunT5grt5AbcE
+	 0zzgOTCEqJYgA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E10BC53DDC;
-	Mon, 14 Dec 2026 23:38:37 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 50D3953DF4;
+	Mon, 14 Dec 2026 23:38:39 +0000 (UTC)
 From: Selvamani Rajagopal via B4 Relay <devnull+Selvamani.Rajagopal.onsemi.com@kernel.org>
-Date: Mon, 14 Dec 2026 15:38:02 -0800
-Subject: [PATCH net-next v14 03/15] net: ethernet: oa_tc6: Move oa_tc6.c to
- its own directory
+Date: Mon, 14 Dec 2026 15:38:08 -0800
+Subject: [PATCH net-next v14 09/15] net: ethernet: oa_tc6: Support for
+ vendor specific MMS
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-s2500-mac-phy-support-v14-3-75475944266b@onsemi.com>
+Message-Id: <20261214-s2500-mac-phy-support-v14-9-75475944266b@onsemi.com>
 References: <20261214-s2500-mac-phy-support-v14-0-75475944266b@onsemi.com>
 In-Reply-To: <20261214-s2500-mac-phy-support-v14-0-75475944266b@onsemi.com>
 To: Selva Rajagopal <selvamani.rajagopal@onsemi.com>, 
@@ -108,11 +108,11 @@ Cc: Selva Rajagopal <Selvamani.Rajagopal@onsemi.com>,
  Jerry Ray <jerry.ray@microchip.com>, 
  Ciprian Regus <ciprian.regus@analog.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797291488; l=5373;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797291488; l=6255;
  i=Selvamani.Rajagopal@onsemi.com; s=20260531; h=from:subject:message-id;
- bh=6ayXkVPcBjMQi6VB0g2qZdeqaGESzUPgl2vqx5GIDe4=;
- b=8Sc5qn5HKBDXu6KalUTGV0WV5h0uNJDt5u1rGnorlwekTZcmTR5iriauuyb/AQIxVznSsGxOc
- o1FFkaIgQcDCkT7zmpiBR2s5BEJ75AorAbBXRd9ldzPA+QufSJq2933
+ bh=rjPKg7HV1BpO6muRy841iF+QoGeLIUb31jEjCpCnHtI=;
+ b=8c0RLgNPTAl1nEsw0KlyuLRwSnnOcNrMMeMFJd7lKwVUQ2TPvbQbNjcLK5WOXlSd1Fo/IJ+Q9
+ eDVqI0eYvk1CSfo78VPW4fZu4AQqCX9R6SCpjltn21mz//mQLgY2IS+
 X-Developer-Key: i=Selvamani.Rajagopal@onsemi.com; a=ed25519;
  pk=5QRdM0HS/LGWWcUZZ9hVfZ+qbPQGZCumcTXOiN7Fyug=
 X-Endpoint-Received: by B4 Relay for
@@ -123,15 +123,17 @@ Content-Transfer-Encoding: 7bit
 
 From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 
-Move oa_tc6.c to its own directory, drivers/net/ethernet/oa_tc6.
-File oa_tc6.c is renamed to oa_tc6_main.c to maintain the kernel
-module's name as oa_tc6.
+Add vend1_mms to struct oa_tc6_quirks to let a vendor driver
+map MDIO_MMD_VEND1 to one of the vendor specific MMS values,
+10 to 15, in table 6 of the OPEN Alliance 10BASE-T1x MAC-PHY
+Serial Interface specification.
 
-Having a separate oa_tc6 directory will facilitate adding more
-files as subsequent patches will add files for hardware timestamping
-and PTP support.
+The mapping must be known when oa_tc6_init() scans for the PHY,
+which can access MMD VEND1.
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+A zero vend1_mms keeps the current behavior. A value outside 10 to 15
+makes oa_tc6_init() fail with -EINVAL.
+
 Signed-off-by: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 
 ---
@@ -140,15 +142,14 @@ changes in v14
 changes in v13
   - No change
 changes in v12
-  - Changed the commit message to remove the term "patch series".
+  - Dropped Reviewed-by from Andrew Lunn as the code has changed.
+  - MMD VEND1 mapping is now part of the quirks, not an API.
 changes in v11
-  - Mentioned the renaming of oa_tc6.c in the commit message
+  - Accidentally patch got removed
 changes in v10
-  - Kernel module restored to oa_tc6.ko from oa_tc6_mod.ko
+  - No change
 changes in v9
-  - Changed MAINTAINERS to add "all files" under oa_tc6
-  - Added the missing "if COMPILE_TEST"
-  - Added Reviewed by tag
+  - No change
 changes in v8
   - No change
 changes in v7
@@ -156,120 +157,155 @@ changes in v7
 changes in v6
   - No change
 changes in v5
-  - No change
+  - no change
 changes in v4
-  - Removed reference to onsemi in Kconfig files
+  - no change
 changes in v3
-  - Moved oa_tc6.c to its own, oa_tc6 directory under ethernet.
-  - First patch
+  - no change
+changes in v2
+  - Moved the handling of vendor specific MMS mapping to separate patch
+  - new patch
 ---
- MAINTAINERS                                             |  2 +-
- drivers/net/ethernet/Kconfig                            | 12 +-----------
- drivers/net/ethernet/Makefile                           |  2 +-
- drivers/net/ethernet/oa_tc6/Kconfig                     | 15 +++++++++++++++
- drivers/net/ethernet/oa_tc6/Makefile                    |  7 +++++++
- drivers/net/ethernet/{oa_tc6.c => oa_tc6/oa_tc6_main.c} |  0
- 6 files changed, 25 insertions(+), 13 deletions(-)
+ Documentation/networking/oa-tc6-framework.rst | 12 +++++++++++-
+ drivers/net/ethernet/oa_tc6/oa_tc6_main.c     | 22 ++++++++++++++++------
+ drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h  |  6 +++++-
+ include/linux/oa_tc6.h                        |  1 +
+ 4 files changed, 33 insertions(+), 8 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index bd1d091ab23a..c115ace538a8 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -21042,7 +21042,7 @@ M:	Parthiban Veerasooran <parthiban.veerasooran@microchip.com>
- L:	netdev@vger.kernel.org
- S:	Maintained
- F:	Documentation/networking/oa-tc6-framework.rst
--F:	drivers/net/ethernet/oa_tc6.c
-+F:	drivers/net/ethernet/oa_tc6/*
- F:	include/linux/oa_tc6.h
+diff --git a/Documentation/networking/oa-tc6-framework.rst b/Documentation/networking/oa-tc6-framework.rst
+index f50199897c06..8b936a0ed382 100644
+--- a/Documentation/networking/oa-tc6-framework.rst
++++ b/Documentation/networking/oa-tc6-framework.rst
+@@ -468,7 +468,17 @@ The include/linux/oa_tc6.h defines the following functions:
+                                            struct net_device *netdev, \
+                                            struct oa_tc6_quirks *quirks)
  
- OPEN FIRMWARE AND FLATTENED DEVICE TREE
-diff --git a/drivers/net/ethernet/Kconfig b/drivers/net/ethernet/Kconfig
-index c2b0161d0bec..5758e0fbbca5 100644
---- a/drivers/net/ethernet/Kconfig
-+++ b/drivers/net/ethernet/Kconfig
-@@ -135,6 +135,7 @@ source "drivers/net/ethernet/netronome/Kconfig"
- source "drivers/net/ethernet/8390/Kconfig"
- source "drivers/net/ethernet/nvidia/Kconfig"
- source "drivers/net/ethernet/nxp/Kconfig"
-+source "drivers/net/ethernet/oa_tc6/Kconfig"
- source "drivers/net/ethernet/oki-semi/Kconfig"
+-Initialize OA TC6 lib.
++Initialize the OA TC6 lib. Pass ``NULL`` for quirks if no device-specific
++settings are needed.
++
++The quirk_flags field supports:
++
++- OA_TC6_BROKEN_PHY: Leave MDIO bus registration and PHY connection to the
++  vendor driver instead of the framework.
++
++A zero value for vend1_mms means no Clause 45 ``MDIO_MMD_VEND1``
++mapping is requested; it does not select MMS 0. For any nonzero value
++outside the range 10 through 15, ``oa_tc6_init()`` fails with ``-EINVAL``.
  
- config ETHOC
-@@ -147,17 +148,6 @@ config ETHOC
- 	help
- 	  Say Y here if you want to use the OpenCores 10/100 Mbps Ethernet MAC.
+ .. c:function:: void oa_tc6_exit(struct oa_tc6 *tc6)
  
--config OA_TC6
--	tristate "OPEN Alliance TC6 10BASE-T1x MAC-PHY support" if COMPILE_TEST
--	depends on SPI
--	select PHYLIB
--	help
--	  This library implements OPEN Alliance TC6 10BASE-T1x MAC-PHY
--	  Serial Interface protocol for supporting 10BASE-T1x MAC-PHYs.
--
--	  To know the implementation details, refer documentation in
--	  <file:Documentation/networking/oa-tc6-framework.rst>.
--
- source "drivers/net/ethernet/pasemi/Kconfig"
- source "drivers/net/ethernet/pensando/Kconfig"
- source "drivers/net/ethernet/qlogic/Kconfig"
-diff --git a/drivers/net/ethernet/Makefile b/drivers/net/ethernet/Makefile
-index a306dae23bcb..e0e86c249e42 100644
---- a/drivers/net/ethernet/Makefile
-+++ b/drivers/net/ethernet/Makefile
-@@ -72,6 +72,7 @@ obj-$(CONFIG_NET_VENDOR_NETRONOME) += netronome/
- obj-$(CONFIG_NET_VENDOR_NI) += ni/
- obj-$(CONFIG_NET_VENDOR_NVIDIA) += nvidia/
- obj-$(CONFIG_LPC_ENET) += nxp/
-+obj-$(CONFIG_OA_TC6) += oa_tc6/
- obj-$(CONFIG_NET_VENDOR_OKI) += oki-semi/
- obj-$(CONFIG_ETHOC) += ethoc.o
- obj-$(CONFIG_NET_VENDOR_PASEMI) += pasemi/
-@@ -105,5 +106,4 @@ obj-$(CONFIG_NET_VENDOR_XILINX) += xilinx/
- obj-$(CONFIG_NET_VENDOR_XIRCOM) += xircom/
- obj-$(CONFIG_NET_VENDOR_SYNOPSYS) += synopsys/
- obj-$(CONFIG_NET_VENDOR_PENSANDO) += pensando/
--obj-$(CONFIG_OA_TC6) += oa_tc6.o
- obj-$(CONFIG_NET_VENDOR_ZTE) += zte/
-diff --git a/drivers/net/ethernet/oa_tc6/Kconfig b/drivers/net/ethernet/oa_tc6/Kconfig
-new file mode 100644
-index 000000000000..ec2787eae4b1
---- /dev/null
-+++ b/drivers/net/ethernet/oa_tc6/Kconfig
-@@ -0,0 +1,15 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+#
-+# OA TC6 10BASE-T1x MAC-PHY configuration
-+#
+diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
+index 6a02e264ec83..7ff6233a4bdc 100644
+--- a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
++++ b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
+@@ -605,7 +605,7 @@ static int oa_tc6_mdiobus_write(struct mii_bus *bus, int addr, int regnum,
+ 				     val);
+ }
+ 
+-static int oa_tc6_get_phy_c45_mms(int devnum)
++static int oa_tc6_get_phy_c45_mms(struct oa_tc6 *tc6, int devnum)
+ {
+ 	switch (devnum) {
+ 	case MDIO_MMD_PCS:
+@@ -618,6 +618,8 @@ static int oa_tc6_get_phy_c45_mms(int devnum)
+ 		return OA_TC6_PHY_C45_AUTO_NEG_MMS5;
+ 	case MDIO_MMD_POWER_UNIT:
+ 		return OA_TC6_PHY_C45_POWER_UNIT_MMS6;
++	case MDIO_MMD_VEND1:
++		return tc6->quirks.vend1_mms;
+ 	default:
+ 		return -EOPNOTSUPP;
+ 	}
+@@ -631,7 +633,7 @@ int oa_tc6_mdiobus_read_c45(struct mii_bus *bus, int addr, int devnum,
+ 	int mms;
+ 	int ret;
+ 
+-	mms = oa_tc6_get_phy_c45_mms(devnum);
++	mms = oa_tc6_get_phy_c45_mms(tc6, devnum);
+ 	if (mms < 0)
+ 		return mms;
+ 
+@@ -649,7 +651,7 @@ int oa_tc6_mdiobus_write_c45(struct mii_bus *bus, int addr, int devnum,
+ 	struct oa_tc6 *tc6 = bus->priv;
+ 	int mms;
+ 
+-	mms = oa_tc6_get_phy_c45_mms(devnum);
++	mms = oa_tc6_get_phy_c45_mms(tc6, devnum);
+ 	if (mms < 0)
+ 		return mms;
+ 
+@@ -708,7 +710,7 @@ static int oa_tc6_phy_init(struct oa_tc6 *tc6)
+ {
+ 	int ret;
+ 
+-	if (tc6->quirk_flags & OA_TC6_BROKEN_PHY)
++	if (tc6->quirks.quirk_flags & OA_TC6_BROKEN_PHY)
+ 		return 0;
+ 
+ 	ret = oa_tc6_check_phy_reg_direct_access_capability(tc6);
+@@ -747,7 +749,7 @@ static int oa_tc6_phy_init(struct oa_tc6 *tc6)
+ 
+ static void oa_tc6_phy_exit(struct oa_tc6 *tc6)
+ {
+-	if (tc6->quirk_flags & OA_TC6_BROKEN_PHY)
++	if (tc6->quirks.quirk_flags & OA_TC6_BROKEN_PHY)
+ 		return;
+ 
+ 	phy_disconnect(tc6->phydev);
+@@ -1711,7 +1713,15 @@ struct oa_tc6 *oa_tc6_init(struct spi_device *spi, struct net_device *netdev,
+ 	init_completion(&tc6->ts_cfg_done);
+ 
+ 	if (quirks)
+-		tc6->quirk_flags = quirks->quirk_flags;
++		tc6->quirks = *quirks;
 +
-+config OA_TC6
-+	tristate "OPEN Alliance TC6 10BASE-T1x MAC-PHY support" if COMPILE_TEST
-+	depends on SPI
-+	select PHYLIB
-+	help
-+	  This library implements OPEN Alliance TC6 10BASE-T1x MAC-PHY
-+	  Serial Interface protocol for supporting 10BASE-T1x MAC-PHYs.
++	if (!tc6->quirks.vend1_mms)
++		tc6->quirks.vend1_mms = -EOPNOTSUPP;
++	else if (tc6->quirks.vend1_mms < OA_TC6_VENDOR_MMS_MIN ||
++		 tc6->quirks.vend1_mms > OA_TC6_VENDOR_MMS_MAX)
++		return ERR_PTR(dev_err_probe(&spi->dev, -EINVAL,
++					     "Invalid VEND1 MMS: %d\n",
++					     tc6->quirks.vend1_mms));
+ 
+ 	/* Set the SPI controller to pump at realtime priority */
+ 	tc6->spi->rt = true;
+diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h b/drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h
+index ec9a9bb03c0d..cbc4fd661113 100644
+--- a/drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h
++++ b/drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h
+@@ -32,6 +32,10 @@
+ #define OA_TC6_CTRL_HEADER_LENGTH		GENMASK(7, 1)
+ #define OA_TC6_CTRL_HEADER_PARITY		BIT(0)
+ 
++/* Vendor-specific MMS range from Table 6 of OA TC6 specification. */
++#define OA_TC6_VENDOR_MMS_MIN			10
++#define OA_TC6_VENDOR_MMS_MAX			15
 +
-+	  To know the implementation details, refer documentation in
-+	  <file:Documentation/networking/oa-tc6-framework.rst>.
-diff --git a/drivers/net/ethernet/oa_tc6/Makefile b/drivers/net/ethernet/oa_tc6/Makefile
-new file mode 100644
-index 000000000000..c51621fae8be
---- /dev/null
-+++ b/drivers/net/ethernet/oa_tc6/Makefile
-@@ -0,0 +1,7 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+#
-+# Makefile for OA TC6 10BASE-T1x MAC-PHY
-+#
-+
-+obj-$(CONFIG_OA_TC6) += oa_tc6.o
-+oa_tc6-objs := oa_tc6_main.o
-diff --git a/drivers/net/ethernet/oa_tc6.c b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
-similarity index 100%
-rename from drivers/net/ethernet/oa_tc6.c
-rename to drivers/net/ethernet/oa_tc6/oa_tc6_main.c
+ /* Data header */
+ #define OA_TC6_DATA_HEADER_DATA_NOT_CTRL	BIT(31)
+ #define OA_TC6_DATA_HEADER_DATA_VALID		BIT(21)
+@@ -131,7 +135,7 @@ struct oa_tc6 {
+ 	bool int_flag;
+ 	bool disable_traffic;
+ 	bool prot_ctrl;
+-	enum oa_tc6_quirk_flag quirk_flags;
++	struct oa_tc6_quirks quirks;
+ 	struct gpio_desc *reset_gpio;
+ 	struct list_head ttsc_skb_list;
+ 	struct ptp_clock *ptp_clock;
+diff --git a/include/linux/oa_tc6.h b/include/linux/oa_tc6.h
+index 32c25b5e2aa3..f34ed8218a7c 100644
+--- a/include/linux/oa_tc6.h
++++ b/include/linux/oa_tc6.h
+@@ -86,6 +86,7 @@ enum oa_tc6_quirk_flag {
+ 
+ struct oa_tc6_quirks {
+ 	enum oa_tc6_quirk_flag quirk_flags;
++	int vend1_mms;
+ };
+ 
+ struct oa_tc6 *oa_tc6_init(struct spi_device *spi, struct net_device *netdev,
 
 -- 
 2.43.0
