@@ -1,61 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236571;
-	b=cUZN2A3kyDYBO1W56UYBA8NOd7/C7ELqdknaDcTsL6h6fPNV/0E7fznBWQq1RlhAW9wy
-	 +RNAf5iQIWIFWI+ZihYaYm2KTFp7ncCMd/BQLz9VP9N9pt0mp5Ml1Tw46wucdiVeN50JQ
-	 qGBV8Gz4xtMnmlSLEeAi8SNr0S818w1O3Ves8nRjz8gXva7C1tLw9tpcgSO6TZA5Z8WaB
-	 LeT+AqY5RsiI91hFMqFdsgB8tMKEbt2JSIuoEbVz6BdTONPQ/5lnxsmPiZUMCgiijmHww
-	 NPc225p2agHBzg9fi1KdUqKpeBW3xrX83j1hA38Gk42ogyXOn2JdU4ZBGXjB/yCngNQ==
+	t=1797236594;
+	b=3ff2uuNZ0lelYPTPcUsvz1Deoeck9H8vOJt7C1fPsAFxl6UMryOopoi7JsttbwgNVcI5
+	 wsBUcT506WimJgUYSODsgcbaUjucmq+vJNPIAshRw+yxX9jtWbBzE9GS+ZH23qK1+lWxc
+	 QLje1KRlYrgS8YSDmcKt0NGpVWkbHWoXhvVyS5Qp6xBs1ufPYp8qBVSRVCBzp35pd5PNQ
+	 +FYCV7gpu8tHFrqJam0yFL+Q2fsu6lyHRy53Q8S5+ddHhocJF8aVSva+F6aQL1lWqYzaB
+	 CWA4zPrwSBlS8tYPWW7M1bP2vJLFM83GBKjCz7VTDkR+Inhc6CVXJTau7gsRbLiJqrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236571;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=PIZDdu4SE8QxllSE+d4UJi/Pawze9gShhveevCGkOHM=;
-	b=uCycC74skao9bHkSmgVCDsKzt8HGprG2PYBjK/V08QqBkvhjwuqb+/NF5ehlA2kBQvE+
-	 jAB0sNvmYNxO/kN66Gb0bhLMpo0btUodroXbhkK539nxOb6WUpPah8LppvCyDeo5pQu/Y
-	 aiOkDmrszvaB+ettqumIrhzW73Xk/OLjL9ks7oEfQ1LH9QUNTfdKlTO5nwkb1Edw2aWa5
-	 TL2GtqutwfAjqq2UQvcEustMAOHlZgcLTkkECWlEQhFu0+4GyolHnU55ahUXf+VkS9gAw
-	 y2Vebjg+xiEVaPbSQXLKjyCkPDNgrrzLzemT1BmS4KvBoMqxl+ylTPcf9M7ZrT5pfKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236594;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=t3dZHEbflI4R8fX62XYR8hEWS64oDFrjZs61csSczds=;
+	b=Vc1ZRS+ndt8ZSkMYd7n7RaxSFAUb1j4KId62WL5+ZcucYtEgTEMbMDUsgmW5QB/RrfBi
+	 kYgaE34Gd00yLOVVuKIaGoAifaX+TV70kv56neCnMzAIJlMdoCV4c8t4H++GHI3f1zacH
+	 FTLJ/eYYvEVFcuO4ci25iUM17Bk4CHLyyziJ90cmsdJmWYNV6nYiVErKrV5cm+Zonwse5
+	 tzq8jErQJ74EfBthw8P9qe99VgLgksGSPnbQkAz/1zSeMtyVreY5KbViQz8uYhBbXCQ95
+	 V1O1zs5mYkl0tz1jsfdf3GfiCBWM1j8ipXDemCmd+0h8P/nu9dmK3YSH8IKKx5AGyXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9+pRMgz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZUTZXXrW;
+	arc=none smtp.remote-ip=95.215.58.2
+Received: from mta1.migadu.com (out-2.mta1.migadu.com [95.215.58.2])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2851660A2612;
-	Mon, 14 Dec 2026 08:22:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCD28606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:23:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCD28606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9+pRMgz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B59B1F01571;
-	Mon, 14 Dec 2026 08:22:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797236571;
-	bh=PIZDdu4SE8QxllSE+d4UJi/Pawze9gShhveevCGkOHM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=i9+pRMgzU5MuChuTafMP7xoFWuADiFlRopIOCZP5nn4D6toIX282VuxFWAabJtIa5
-	 uSTft24xRRyiCWOvIkuGnWhEnABydXLZod3KBbv38ywcAXodSwKnMJ1mkniFE3rhqO
-	 wsn/lT/Kv7GDPXRXlWlf1cdD45W/m483MxNBu+t2AuU2FJB56p1jxeId1TcIar3Fk8
-	 Hxn554a+fNojyLjKV3WCpEB0gNWmx6qoyOsg1UVR4uZmDkshoFzWAGsiVLsz2kGAbc
-	 LRSPqUbpT0TECcetx7pzZqdSMgAAUKJ+BNnjbddrMXBWC/kbPPhr4EJzpzy1sygk7B
-	 ciI3xpcQ+tYHg==
-Subject: Re: [PATCH ipsec] xfrm: iptfs: fix KASAN slab-out-of-bounds write of
- the mac header
-From: netdev-bot+sashiko@kernel.org
-To: piyus@iiitd.ac.in
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, netdev@vger.kernel.org, ipsec@lists.linux.dev,
- horms@kernel.org, linux-kernel@vger.kernel.org, kapil@presceralabs.ai,
- chopps@labn.net
-Date: Mon, 14 Dec 2026 08:22:49 +0000
-Message-ID: <179723656975.3136.12052041456083879025@kernel.org>
-In-Reply-To: <20261210075114.2258219-1-piyus@iiitd.ac.in>
-References: <20261210075114.2258219-1-piyus@iiitd.ac.in>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZUTZXXrW
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=7GK9uPqH/jeBK/Tiy56Mv1w5VfdRp1G+qDZY0tD0364=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797236591; v=1; x=1797841391;
+ b=ZUTZXXrWCtA99VwpCPMazEUQpt9rY6wpLYQkj2ZfAS/KflkrAPJm1TTDeD9HIolBmv1UivWv
+ Zo4pEAiyGdJJmz1dlpRXN3mlyEYdcHrXhGiydkMfxsVhoJYjMvZhlmsxgrGdzDiaVjEmVPcYBmY
+ F3W64CWD0/8YgyfgGZ2DBHoc=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 7a3e7145037a4522;
+	Mon, 14 Dec 2026 08:23:11 +0000
+X-Mizu-Trace-ID: 7a3e7145037a4522
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 14 Dec 2026 09:23:04 +0100
+From: Richard Leitner <richard.leitner@linux.dev>
+To: Alexander Stein <alexander.stein@ew.tq-group.com>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+	Gyula Kelemen <gyula.kelemen@advasolutions.com>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-media@vger.kernel.org
+Subject: Re: [PATCH v2 2/3] dt-bindings: media: i2c: Add
+ vision-components,mipi-module-controller
+Message-ID: <ax-m3WTVaPInnMgk@bombadil>
+References: <20261210-vc-mipi-ctrl-v2-0-3c9b6ee2c497@linux.dev>
+ <20261210-vc-mipi-ctrl-v2-2-3c9b6ee2c497@linux.dev>
+ <7213805.lOV4Wx5bFT@steina-w>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,141 +70,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <7213805.lOV4Wx5bFT@steina-w>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hi Alexander,
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
+thanks for the feedback!
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On Fri, Dec 11, 2026 at 04:16:20PM +0100, Alexander Stein wrote:
+> Hi Richard,
+> 
+> thanks for the patch.
+> 
+> Am Donnerstag, 10. Dezember 2026, 17:15:56 Mitteleuropäische Normalzeit schrieb Richard Leitner:
+> > Vision Components MIPI camera modules feature an FPGA-based controller
+> > between the module connector and the image sensor. The controller sits
+> > on the host I2C bus and forwards I2C transactions addressed to the
+> > sensor onto a separate, sensor-facing I2C bus. It also provides the
+> > sensor clock, derived from an oscillator on the module, and switches
+> > the on-module sensor supplies.
+> > 
+> > This binding describes this FPGA-based controller as a single, generic
+> > compatible. All VC MIPI modules use the same controller with the same
+> > register interface regardless of the attached sensor.
+> > 
+> > This stability "guarantee" is based on information from the vendor and
+> > on about a decade of experience with these modules. Differences
+> > observed so far come from FPGA bitstream revisions that fix bugs. They
+> > do not change the register interface, are not tied to a sensor type and
+> > cannot be distinguished by a sensor-specific compatible.
+> > 
+> > Should a module ever expose an incompatible interface a more specific
+> > compatible can be added then.
+> > 
+> > Signed-off-by: Richard Leitner <richard.leitner@linux.dev>
+> > ---
+> >  .../vision-components,mipi-module-controller.yaml  | 101 +++++++++++++++++++++
+> >  MAINTAINERS                                        |   7 ++
+> >  2 files changed, 108 insertions(+)
+> > 
+> > diff --git a/Documentation/devicetree/bindings/media/i2c/vision-components,mipi-module-controller.yaml b/Documentation/devicetree/bindings/media/i2c/vision-components,mipi-module-controller.yaml
+> > new file mode 100644
+> > index 0000000000000..feb40edb2389e
+> > --- /dev/null
+> > +++ b/Documentation/devicetree/bindings/media/i2c/vision-components,mipi-module-controller.yaml
+> [...]
+> > +examples:
+> > +  - |
+> > +    i2c {
+> > +        #address-cells = <1>;
+> > +        #size-cells = <0>;
+> > +
+> > +        vc_mipi_ctrl: controller@10 {
+> > +            compatible = "vision-components,mipi-module-controller";
+> > +            reg = <0x10>;
+> > +            vcc-supply = <&cam_3v3>;
+> > +
+> > +            #clock-cells = <0>;
+> > +            clock-frequency = <37125000>;
+> > +
+> > +            i2c-tunnel {
+> > +                #address-cells = <1>;
+> > +                #size-cells = <0>;
+> > +
+> > +                vc_mipi_sensor: camera@60 {
+> 
+> No need for a label here.
+> 
+> > +                    compatible = "ovti,ov9281";
+> > +                    reg = <0x60>;
+> > +
+> > +                    clocks = <&vc_mipi_ctrl>;
+> > +
+> > +                    avdd-supply = <&vc_mipi_ctrl>;
+> > +                    dvdd-supply = <&vc_mipi_ctrl>;
+> > +                    dovdd-supply = <&vc_mipi_ctrl>;
+> > +
+> > +                    port {
+> > +                        ov9281_ew_out: endpoint {
+> > +                            remote-endpoint = <&mipi_csi_0_in>;
+> > +                            data-lanes = <1 2>;
+> > +                            link-frequencies = /bits/ 64 <400000000>;
+> > +                        };
+> > +                    };
+> > +                };
+> > +            };
+> > +        };
+> > +    };
+> > +...
+> > +
+> 
+> Superfluous newline at the end.
 
-- [Medium] The commit message describes a bug that the target tree has
-  already fixed, and the code it adds can never run.
+Sure. Will fix both (and the relevant part of the sashiko review) in v3.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it sits on the
-  exact lines the patch changes.
+regards;rl
 
---
-
-xfrm: iptfs: fix KASAN slab-out-of-bounds write of the mac header
-
-This patch adds a skb_cow_head() call in __input_process_payload() before
-the outer mac header is copied in front of a newly allocated inner skb.
-If skb_cow_head() fails, the inner packet is dropped and
-LINUX_MIB_XFRMINBUFFERERROR is incremented. The goal is to stop the
-mac_header offset from wrapping when mac_len exceeds the skb headroom.
-
-> diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-> index 9c24849787396..b8cd47cefed2b 100644
-> --- a/net/xfrm/xfrm_iptfs.c
-> +++ b/net/xfrm/xfrm_iptfs.c
-> @@ -1162,6 +1162,13 @@ static bool __input_process_payload(struct xfrm_state *x, u32 data,
->  			skb->protocol = protocol;
->  			if (old_mac) {
->  				/* rebuild the mac header */
-> +				if (skb_cow_head(skb, first_skb->mac_len)) {
-> +					XFRM_INC_STATS(net,
-> +						       LINUX_MIB_XFRMINBUFFERERROR);
-> +					kfree_skb(skb);
-> +					data += capturelen;
-> +					continue;
-> +				}
-
-[Severity: Medium]
-Can this skb_cow_head() call ever fail here? The commit message says:
-
-  The new skb comes from iptfs_alloc_skb() with only
-  XFRM_IPTFS_MIN_L2HEADROOM bytes of headroom, 80 on x86-64.  Nothing
-  checks that the mac header fits, and it can be longer.
-
-The tree this applies to already has commit 818dce1fc13f ("xfrm: iptfs:
-reserve room for the outer MAC header in new inner skbs"). That commit has
-the same Fixes: tag and Cc: stable. It makes iptfs_alloc_skb() reserve
-room for the template's mac_len:
-
-net/xfrm/xfrm_iptfs.c:iptfs_alloc_skb() {
-    ...
-	if (!l3resv) {
-		resv = XFRM_IPTFS_MIN_L2HEADROOM;
-		...
-		if (unlikely(tpl->mac_len > resv))
-			resv += ALIGN(tpl->mac_len - resv, L1_CACHE_BYTES);
-    ...
-	skb_reserve(skb, resv);
-}
-
-Both allocators that reach this block use first_skb as the template:
-
-  iptfs_pskb_add_frags(first_skb, ...)
-    iptfs_alloc_skb(tpl, copy_len, false)
-
-  iptfs_pskb_extract_seq(...)
-    iptfs_alloc_skb(st->root_skb, skblen, false)
-
-Here st->root_skb is first_skb. The new skb is freshly allocated and not
-cloned, so skb_headroom(skb) >= first_skb->mac_len and __skb_cow() should
-return 0. If so, the XFRMINBUFFERERROR / kfree_skb() / continue branch
-can never run.
-
-The test base named below the cut line, d70570cf8003, does not appear to
-contain 818dce1fc13f. That would explain why KASAN reproduced there.
-
-Should this patch be dropped as superseded, or reworded as hardening on
-top of 818dce1fc13f? As written, the commit message describes an
-out-of-bounds write that a user in a user namespace can trigger. Together
-with the Cc: stable tag, it suggests the current tree is still affected.
-
->  				skb_set_mac_header(skb, -first_skb->mac_len);
->  				memcpy(skb_mac_header(skb), old_mac, first_skb->mac_len);
->  				eth_hdr(skb)->h_proto = skb->protocol;
-
-[Severity: High]
-This isn't a bug introduced by this patch, but it is on the lines being
-changed. Is this h_proto store safe when first_skb->mac_len is smaller
-than ETH_HLEN?
-
-old_mac only records whether a mac header was set, not how long it is:
-
-	old_mac = skb_mac_header_was_set(skb) ? skb_mac_header(skb) : NULL;
-
-ESP can arrive on an L3 device with no link-layer header, such as tun in
-IFF_TUN mode, PPP/PPPoE, ipip/sit/ip6tnl or non-NBMA ipgre. Then the mac
-header is set but mac_len is 0. skb_set_mac_header(skb, 0) points at the
-inner IP header that was just copied in, and the eth_hdr(skb)->h_proto
-store overwrites bytes 12-13 of that header.
-
-For IPv4 this overwrites the first two bytes of saddr. After
-xfrm_input(skb, 0, 0, -2) re-injects the packet, the ip_fast_csum() check
-in ip_rcv_core() fails and the packet is dropped.
-
-For IPv6 it overwrites part of saddr. iptfs_complete_inner_skb() sets
-ip_summed to CHECKSUM_NONE, so the transport checksum either drops the
-packet or it is delivered with a corrupted source address. Any mac_len
-from 1 to 13 gives the same overwrite.
-
-The reuse path earlier in __input_process_payload() already guards the
-same store:
-
-	skb_mac_header_rebuild(skb);
-	if (skb->mac_len)
-		eth_hdr(skb)->h_proto = skb->protocol;
-
-xfrm4_remove_tunnel_encap() and xfrm6_remove_tunnel_encap() in
-net/xfrm/xfrm_input.c guard it the same way.
-
-This affects every inner packet that takes the new-skb path. That
-includes the second and later packets of each aggregated payload.
-
-Should this block be gated on first_skb->mac_len? Ideally the h_proto
-write would require mac_len >= ETH_HLEN.
-
->  			}
->  		}
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210075114.2258219-1-piyus%40iiitd.ac.in
+> 
+> 
+> Best regards
+> Alexander
+> -- 
+> TQ-Systems GmbH | Mühlstraße 2, Gut Delling | 82229 Seefeld, Germany
+> Amtsgericht München, HRB 105018
+> Geschäftsführer: Detlef Schneider, Rüdiger Stahl, Stefan Schneider
+> http://www.tq-group.com/
+> 
+> 
