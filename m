@@ -1,111 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797279625;
-	b=P4I76uM6sbI/e5Xdid65+XKH+xUpe/GOTbMG0Ole/fNqmqFJg1PfUQBO3bsSqRLxkCC9
-	 6F7LPbArlTX/7bpXDJFN32Ki9Jkf4t8B/ZtGLAHcuEByS9e/nyiZiYz9mDMOD+9O7YFEc
-	 ioWOogISYTbc/6Vj9eqcRLneIixphQr0PjcZdFHqhN5lx4v0+oqLHMka27fuy1A7OOvIP
-	 UoxIGrBdafJ8GdrS+P2c/CuO5hkHPAwPLiGdquENONfeqGJuSjDHwth98Rpy0z1zADWtS
-	 qBsVIElKCZa7WwTC3+NpH2jZpvjWXPDurMfEFS4etEQza4lC7TTvELxU93OunN63OdQ==
+	t=1797279685;
+	b=JKQL1K1UOmBDyoG/j6R3z+HA0Ch43tMpg04CFGNnuDlN6gck1OCKCvJzCEVpRyFL22ug
+	 9E+qExrWqCB+X10Eq9CHYgsNHzBwZbYinbEUMQqdylhnWAa3NWurlkznk5c0XYav5yR2V
+	 8FA5c5scq6bn9NWFGMx4Pg70t1yc1mkGAaxOqsSBzRO9O9/Iut5A/7vAjz9lvqf1dBtip
+	 ntGpc4DzpEpWo2LSMxzrLAB19nlEb2ttsrNJZZ5OQ6U6zAlTxg0QkUwR7h/q28USoWI37
+	 tN0QQRsa0ngUZpkxWyz5EmYRoCR+4roUOqYcCJ4ZqeTK/HtvyXWLRghkHqYJh2CR3vQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797279625;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=r3bvVT/yb5aGEa2A9xAmj/K+rnkrqaFTLCqCH6p6FbM=;
-	b=BiWwxDjqEqXCOmrkkfa3kPLlGVTNnw3q3UbGGcKFFi57rT1pmt1KMgOoBJVZj7to3dvg
-	 VR/l8mgCdLcntb06rpivZMv4/0QJw1mA5yyLs6Jk7adieUD1qudm9GbbCuhp7seeL/89g
-	 6NC06TT+crKbAgQVZEZd8cYoNXXW0uek8kH3olY9wcz/We20HnJe3bKwJn7dECcIVL9FT
-	 ILAmEBzDMpf+XjhXaazxDjW2JqKzWmPhQVTkw9DZmdbTah9GaWtK5f7rWyXtneT32/8zC
-	 4mp6Vz+p4+/ULivJVcfZhrsleGqd8SuafIPbCVDPAPKG/QwqzDlz4g2rvA/buAgmEFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797279685;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=t/C3/mOVt1tOVaZkJ4YD+7tWk5LbaEC6lCy6DuEXMpI=;
+	b=Vy4aNgQ2pqKfvai09uF+9kwRf7NtRcOGQX4s1jqyu7/xgIPlGFaqOo0fWbMzC8p136Ec
+	 GeHRdJV9i3JY1wChroh7TxQtinPjzUNpnkzVY3UXsNz5S4i3PZ8m6sdY/CXL2DUXiRBas
+	 HbhP8vTgYMeblNyjbPgp5iAm6W7GeqYW0rzHzXXgWSiwn3CUoNhQCPRlmjeX0iIf0SFRR
+	 wjD4/O4rdVq0Z++903xx+drz+bRTrEvs/PObu1PG8be0Ma2Ifn5iE91Sma2kqcTYc5R0w
+	 sAbU/QVScaA8eesxoPk7bYOP+FDqheCdbVW3WIyv7guzPxfC65a4ORmHFqhVtywFpnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=squebb.ca;
-	spf=pass smtp.mailfrom=squebb.ca;
-	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=oDYVp5qX;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pnnb1lBY;
-	arc=none smtp.remote-ip=103.168.172.146
-Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=MZet3uS0;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24E17606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:20:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24E17606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76ECC606A31D;
+	Mon, 14 Dec 2026 20:21:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76ECC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=oDYVp5qX;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pnnb1lBY
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfout.phl.internal (Postfix) with ESMTP id 10D16EC0271
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:20:23 -0500 (EST)
-Received: from stl-imap-02 ([10.204.2.93])
-  by stl-compute-04.internal (MEProxy); Mon, 14 Dec 2026 15:20:23 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1797279621;
-	 x=1797366021; bh=r3bvVT/yb5aGEa2A9xAmj/K+rnkrqaFTLCqCH6p6FbM=; b=
-	oDYVp5qX8giwI1C5GwiIbRPlpghDigIFI5szH4W13Q99FTXj9+cEjDOaESzlLCI+
-	P9mWj7Cnavzkl8vyTJhbTY6lWDinVLMqutB8YkjcJCNuaVp+BRLKhO924uWkby3S
-	2TEEOqBHsdHz0XWnng9uRyeA9CS8TLyI/Oh9Nm9hnR+YGw9TVz5n0PRx6QupvDVB
-	EjMz7WQS9LJxcpf7h/ZpKBraQpv1T6+01zRDy5zAvwnSXrGISJYVSmYd7B3lkRGS
-	MSAjZgAMccBnxNHe65GUB79eh/dWbDdaNSm8dQ/2tpXVJp28rUCodfxvvU9cbBg/
-	J+f2is+K8n+IDIGh3vHcPw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797279621; x=
-	1797366021; bh=r3bvVT/yb5aGEa2A9xAmj/K+rnkrqaFTLCqCH6p6FbM=; b=p
-	nnb1lBYNOrhqnkeGsU4q352K9TEe26Vo2vw7V32qUiflPEBU/+sCcyZIcG4lS7/i
-	J1Fc/a/U/CIKbFUZRoIKMdCs9McZgHJJPTKQfMfS5PvS/Tktv6w9xzu+WwHAtVtO
-	jX4W52T6aKrczB9jrf6HSVAdRQJs32ahj9vI8MEOW2tgS7SxCyZf2od9jrh/+oSL
-	P5Ad/p2k2RjF+QgIZlSZAmE5uwKnNrWPwHFK9wtQae1o6VEIoV4IY6KgHUafi5n8
-	FZ85CuYsD1PsaWwREAsnKUNiD14TmUuR7VP43l6urld8S/Hpzzpv89fO9TPQU/wR
-	1slq4kXET/W8F7rGm5ckw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=squebb.ca a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797279621; d=squebb.ca;
-	mf=PG1wZWFyc29uLWxlbm92b0BzcXVlYmIuY2E+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:Zo7hmUVfEu74OIRoxzZpYJ4KcPcXf7GoMGd9b7fR3pcrMz9
-	hBoOS00ys38XU/NnbbMhILPdRBGDseOb/e8wZ7mAV8aODMMZ2EriZCNLAm5cSZLU
-	1bxI5wAIC0A165FBJgVrZU2Qd9RT2Ed1j1UlRehMASBhXaWRDaA689vSZr1opnGZ
-	Uo3X9Na3Awe8urDDkrMC6CMGGJj8FsNlczn3/V3BEkwOlx4nwV8rYpIAO8VGC6ov
-	hsTgfW6WKvikWC9tCAK80yqTGMkYQYhSJDPs5DaiO7aHEi6JxLQwj7MksMfpuuGM
-	8nsw7CPwnjJvM+c67krB9v5QnuRIn1kALcVH9GQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:1+9bj2B8VMDLfgzvvWfIiZ0zOnWjFYYU2w5ujv6gYvw=:nehr1Enprs3QhrJMhje0aeTiH2PovyTFNKl2DKGXKjQ=;
-X-ME-Sender: <xms:hE8gawveO6k28Im2JAjZcos0JAaauVNt07Y83_qINGys6GJAhzLZBg>
-    <xme:hE8ga4RAru9JGqXuV7vRxIv0bFhBLPHKxHBsjc4DkKgIhZ4WKEMUCBnqTbm0W9tiO
-    BeitBqoFu26Ucy-_K-_Vklh-ebm64HDaFFAQFiGjgHNn4eV7vHYfi2U>
-X-ME-Proxy-Cause: dmFkZTEnAkjQ/YytUQkkN89E5bsJJC31uXgazr9/jhjHwRQEoxCBCoW/DILS7BCNAkgI8s
-    ragup1epqVOaIlT+x0ovOMHGzcpyiW8zSRc+DlXV99YoKHKh3ClBdvBdgVQqd36lG3iJnf
-    zqFRvJE/4nioHtV2bqew8/rnLLGeYO8iGYBzJE8yZpfezKupxfI1g9pejUUPfFaFsWPky8
-    CdtaV4jz+eAse2lsbW3wddL2TYFGamV896Sha1Os7eLeBMFPPak9Tr7LM2Px89O04H+4rd
-    hw13Upo46wuLubdFGla9+16je3nm8si5TpYUUlS0XgziWb1Vl6H70bcfNs3iIKN+hBSeB+
-    LoDqqkhg6Dko4ZtjO9c7owjaIohr6H7EQOFIfStv2wp1liL9/eHB6ZZWBYzyXs7DhvJBzs
-    Rkcgh0SfyyRXSlo44uHQyZVvy+jLcn6KZXemHkTmZxzx4QlVuilVVXDaa+Tmfg0vVCNEFr
-    EMSev+GM6Z0Y89IWiThLUr6fB7+wHSYdUzAlTC4PBGFxRZ/KlX1Fg+b41v7kpi4hLm7HUY
-    kVVaRdssCFrdBxJovOZOrMd4UX//XzLwkzic0bde3P+2vbA7pN1xoksGvUtFeCQaxIv6+5
-    uJHXPgiNily6wQFN8wG1CEIiqcUjHw1puJgdGzEiX3QprnKpcgs5WbBLfM4Q
-X-ME-Proxy: <xmx:hU8ga0QUt7i7SCXtciJa9cpZ763HXvqcTF0YaM7lkaqmT8UvVEtBuQ>
-    <xmx:hU8ga9qLvb8zoVzWvv-DIKKlxAzBTeBygkrsjWnmf7Ie6MCUH6bgJA>
-    <xmx:hU8ga-2CHbgucJEPd_T6v8IaXL2JHxKIaL4yc7MT_aNIhTy7dnC3ZQ>
-    <xmx:hU8ga84X391MWLX6CjbVExYxr8LnMuU4qih-ZFyoz5gW-T8v4H3dKg>
-    <xmx:hU8ga7TUrQRkR6uTCmjDGtwJtNg46W3b_H_9689-7YCPTC0laGouEVgX>
-Feedback-ID: ibe194615:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id DB9B62C00085; Mon, 14 Dec 2026 15:20:20 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=MZet3uS0
+Received: from omf17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id E869780539;
+	Mon, 14 Dec 2026 20:21:22 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf17.hostedemail.com (Postfix) with ESMTPA id 40A0617;
+	Mon, 14 Dec 2026 20:21:21 +0000 (UTC)
+Date: Mon, 14 Dec 2026 15:21:19 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Tomas Glozar <tglozar@redhat.com>
+Cc: Chaosheng Qu <chaosheng.qu.linux@gmail.com>, Daniel Wagner
+ <wagi@monom.org>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org
+Subject: Re: [GIT PULL] RTLA changes for 7.5
+Message-ID: <20261214152119.356cc34f@gandalf.local.home>
+In-Reply-To: <CAP4=nvR34u8==JgL57SpHMXOdNgLYh7wxFTxK8reCWZCqtOT+w@mail.gmail.com>
+References: <20261211125813.1140637-1-tglozar@redhat.com>
+	<20261211102346.6101d5ae@gandalf.local.home>
+	<CAP4=nvR34u8==JgL57SpHMXOdNgLYh7wxFTxK8reCWZCqtOT+w@mail.gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,141 +62,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A-7xjXMFJpGk
-Date: Mon, 14 Dec 2026 15:20:00 -0500
-From: "Mark Pearson" <mpearson-lenovo@squebb.ca>
-To: "Dmitry Torokhov" <dmitry.torokhov@gmail.com>,
- "Henrique de Moraes Holschuh" <hmh@hmh.eng.br>,
- "Derek J . Clark" <derekjohn.clark@gmail.com>, "Rong Zhang" <i@rong.moe>,
- "Hans de Goede" <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: ibm-acpi-devel@lists.sourceforge.net,
- "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
- linux-kernel@vger.kernel.org, "kernel test robot" <lkp@intel.com>
-Message-Id: <46277884-9dae-4a36-9b02-caaf3501a9ab@app.fastmail.com>
-In-Reply-To: 
- <20261213-thinkpad-acpi-hotkey-poll-fix-v1-1-e64530cc6555@gmail.com>
-References: 
- <20261213-thinkpad-acpi-hotkey-poll-fix-v1-1-e64530cc6555@gmail.com>
-Subject: Re: [PATCH] platform/x86: thinkpad_acpi: guard hotkey open/close under
- HOTKEY_POLL
-Content-Type: text/plain
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout06
+X-Rspamd-Queue-Id: 40A0617
+X-Stat-Signature: j7tw1t4i7ud9szqgj4dmmpmfzororqmh
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/AOWMWGZbwx2BtlvjXETisK/VXrJgSdik=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=t/C3/mOVt1tOVaZkJ4YD+7tWk5LbaEC6lCy6DuEXMpI=; b=MZet3uS0x55yldM7wQZNOUA11NxSjdlqTrCDMi9U+7d2n7fpacC/92AsdGV7O1uOFFzt39eWxBOpruyEjjP+4T6I09+xd6TkLERV7nlCXMkQu9vH2WpHQfnnze3oF5VxAcTewAoXDxeeLjglXRL0DBs5CqVOmVJJ6RJ0kjvF66g=
+X-HE-Tag: 1797279681-885616
+X-HE-Meta: U2FsdGVkX18fLnrSvFhbZwLIn/yYtTwsT5a3Wz4wrcfP130OMi1pBa5pG8uAVzbPnkmsn8UvpyL3OolPNans2N04varrPCR3k6pg25Sf3AfGPPOCsraolqZHp+zv8vuMcwSWFc1tTPeGgOK7zpt0LsMs2c1e+PeOJDlJbm/8/ab0+eygWI5ENDumSTRt6dzzftiHIr3jBzNWfATsE5htgT+bCd/IA8cuDHstuS2wgWBvExju94lcJzKbQkgJP0EqcqmnocczTgY4bUxR8tb/UH37/81r44mUGlGTSypHFZN5+zhW7jBnPAcYFXLjmLjlOQXz1lU169es2mIdrv7+rc+FKmVFdhlF
+
+On Mon, 14 Dec 2026 15:36:33 +0100
+Tomas Glozar <tglozar@redhat.com> wrote:
+
+> In a Ubuntu 26.04 container, I get the following:
+> 
+> /usr/bin/x86_64-linux-gnu-ld.bfd:
+> /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libcheck.a(check.o):
+> in function `tcase_create':
+> (.text+0x1c6): undefined reference to `floor'
+> /usr/bin/x86_64-linux-gnu-ld.bfd: (.text+0x1d9): undefined reference to `floor'
+> /usr/bin/x86_64-linux-gnu-ld.bfd:
+> /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libcheck.a(check.o):
+> in function `tcase_set_timeout':
+> (.text+0x6ba): undefined reference to `floor'
+> /usr/bin/x86_64-linux-gnu-ld.bfd: (.text+0x6cd): undefined reference to `floor'
+> collect2: error: ld returned 1 exit status
+> 
+> libm seems to be missing during linking, somehow, on Ubuntu only; on
+> Fedora, this is not an issue for some reason, for example, the rtla-ci
+> script builds unit tests without issue on both Fedora and CentOS
+> Stream containers [3].
+> 
 
 
-On Sun, Dec 13, 2026, at 8:09 PM, Dmitry Torokhov wrote:
-> When CONFIG_THINKPAD_ACPI_HOTKEY_POLL is disabled, hotkey_poll_setup()
-> is an empty stub, so hotkey_input_enabled is written in
-> hotkey_inputdev_open() and hotkey_inputdev_close() without ever being
-> read. With Clang and W=1 this triggers a -Wunused-but-set-global
-> warning.
->
-> Because the open and close callbacks only exist to toggle NVRAM hotkey
-> polling, move hotkey_input_enabled, hotkey_inputdev_open(), and
-> hotkey_inputdev_close() under CONFIG_THINKPAD_ACPI_HOTKEY_POLL and
-> define the callbacks as NULL when polling is disabled.
->
-> Fixes: 81cdaedb9719 ("platform/x86: thinkpad_acpi: fix deadlock in 
-> hotkey input open/close")
-> Reported-by: kernel test robot <lkp@intel.com>
-> Closes: 
-> https://lore.kernel.org/oe-kbuild-all/20261212214329.udUV9n8h-lkp@intel.com/
-> Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-> ---
->  drivers/platform/x86/lenovo/thinkpad_acpi.c | 32 
-> ++++++++++++++++-------------
->  1 file changed, 18 insertions(+), 14 deletions(-)
->
-> diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c 
-> b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> index e51e00153efb..0af86a9e6018 100644
-> --- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> +++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> @@ -1813,6 +1813,8 @@ struct tp_nvram_state {
->  /* kthread for the hotkey poller */
->  static struct task_struct *tpacpi_hotkey_task;
-> 
-> +static bool hotkey_input_enabled;
-> +
->  /*
->   * Acquire spinlock to write poller control variables as an
->   * atomic block.
-> @@ -1854,7 +1856,6 @@ static u32 hotkey_reserved_mask;	/* events better 
-> left disabled */
->  static u32 hotkey_driver_mask;		/* events needed by the driver */
->  static u32 hotkey_user_mask;		/* events visible to userspace */
->  static u32 hotkey_acpi_mask;		/* events enabled in firmware */
-> -static bool hotkey_input_enabled;
-> 
->  static bool tpacpi_driver_event(const unsigned int hkey_event);
->  static void hotkey_poll_setup(const bool may_warn);
-> @@ -2545,17 +2546,6 @@ static void hotkey_poll_set_freq(unsigned int freq)
->  	hotkey_poll_freq = freq;
->  }
-> 
-> -#else /* CONFIG_THINKPAD_ACPI_HOTKEY_POLL */
-> -
-> -static void hotkey_poll_setup(const bool __unused)
-> -{
-> -}
-> -
-> -static void hotkey_poll_stop_sync(void)
-> -{
-> -}
-> -#endif /* CONFIG_THINKPAD_ACPI_HOTKEY_POLL */
-> -
->  static int hotkey_inputdev_open(struct input_dev *dev)
->  {
->  	guard(mutex)(&hotkey_mutex);
-> @@ -2574,6 +2564,20 @@ static void hotkey_inputdev_close(struct input_dev *dev)
->  	hotkey_poll_setup(false);
->  }
-> 
-> +#else /* CONFIG_THINKPAD_ACPI_HOTKEY_POLL */
-> +
-> +static void hotkey_poll_setup(const bool __unused)
-> +{
-> +}
-> +
-> +static void hotkey_poll_stop_sync(void)
-> +{
-> +}
-> +
-> +#define hotkey_inputdev_open	NULL
-> +#define hotkey_inputdev_close	NULL
-> +#endif /* CONFIG_THINKPAD_ACPI_HOTKEY_POLL */
-> +
->  /* sysfs hotkey enable 
-> ------------------------------------------------- */
->  static ssize_t hotkey_enable_show(struct device *dev,
->  			   struct device_attribute *attr,
-> @@ -3544,8 +3548,8 @@ static int __init hotkey_init(struct 
-> ibm_init_struct *iibm)
->  		return res;
->  	}
-> 
-> -	tpacpi_inputdev->open = &hotkey_inputdev_open;
-> -	tpacpi_inputdev->close = &hotkey_inputdev_close;
-> +	tpacpi_inputdev->open = hotkey_inputdev_open;
-> +	tpacpi_inputdev->close = hotkey_inputdev_close;
+Yeah, but it should build and run on both ubuntu and debian. Can you look
+into a fix?
 
-Minor - but shouldn't this change be mentioned in the changelog. I think
-its an extra fix/correction isn't it?
+Thanks,
 
-> 
->  	/* Enable TrackPoint doubletap event reporting by default. */
->  	tp_features.trackpoint_doubletap_enable = 1;
->
-> ---
-> base-commit: 0caf783ff13f7742f816097f9beab830026a5983
-> change-id: 20261212-thinkpad-acpi-hotkey-poll-fix-244738720468
->
-> Thanks.
->
-> -- 
-> Dmitry
-
-Changes all look good to me. Thanks
-Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
-
-Mark
+-- Steve
