@@ -1,121 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797234281;
-	b=FWz1tLtxzccA2QohgqdchynIA8YvaghZWf0PtwXCRIY00POe7RhA7GgOOQn9nkPnAO1k
-	 t/gJAUReLREhm09kc7Tc8oOACcgtvD40xkm7PsD/BnW3Z6O51IUOEPZg2wy9bLstjdjsc
-	 qMZ2jCK6eMcPmLtMaLbf+53iELVNKnAcZpC5jujoRqcuQ0UnA0Mra+ykxT7jfHW9vtsNR
-	 Phat2FZcQ1uvZ720RwfIPSZaD66MpkCkveLlGHEHx04XipedmJCqclQqCRtS37I82PcEC
-	 UqpYRr8/5+55WdlvpAvJ3/zirUFHkAmNDR53Qc0vG7kvZtO7FaI+j8lw2qMpw6jslcw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234281;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qx/7Tm/F7lzR/AhowmxLzIxKAcI9tZK2IgPG2irQHdg=;
-	b=eRxwskAcWnx5aoUj1jznC1C3n3xtqrORY7kwQBIXsjj5hqtUiclYNiFR5HID0JGAkS9u
-	 iSbUGxxaXNTVidV4o1WhgaTX3CRa8eYGZXqWGAjVfbXjGaGYBE+Mxcg3puulVln/DwB8s
-	 b2g6Q+O0lgMZRsTZkaomQOfulBPDWF369rL2sEOlfLII5aeD+bhDU7kYtJroSwfjpRXOm
-	 +loY3eRjPnys0GXj0UhTAYrcUUjj02FXlqZsQ3MHGNSarOKZk9y6VJM9096jpZKQ51s/r
-	 qi89Gy13pAxOyL++Bktvg1B9ZQaklGqylkhi4VSQ0mRUBybgyggn9vAp8K//XO8lSlA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IB9JEDrU;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=DSn0Rort;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797234320;
+	b=NaBt1MddehnrZPsFIHrqMmgip5Rb8JNXaBDEedAmWnB+PAG2KBmKB9gnLXbgoSqogVqu
+	 jtZykoEYm5H6O1jK0CtFpmim4ojSXfT4UwirkUYsmFd7oMKwiWa1rPIaz4Wq5cp9GYdRT
+	 AuPOhaGg39fW7aduEkHeWsp9I2d5e6/iXRjsiWHWQGlSyKaMfwJBX1YwK9ysNEaPkYbsF
+	 P12cVIIDJCQoNFp1QcPRBKLT1gFKx7s55bD3rRqzgxtS5XF7tPsJWVtxLCsj4kQne6qpk
+	 osWCw7MbS2PWgRFYqGESG+wCd0E7CP2dNJpnKDU1nRm9byeMWdDsv1RjeokEfUUgmxQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234320;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=4fhNptXCYyupZJfYsLQQQ/7Rv8K3F1YYcd1mPBO7Y/E=;
+	b=Z4NKBVHE6cygLvcddGU3kQ2w196HpYzwqZv557bX6g2vb+T5I/wBEaKxnBfkEVfISMNF
+	 p/ekkruaV4iehRccCrV4ZDwVWpgzvNpFB970U24BoBraafIKk8b2IOi/DCYj6rzsnHqhg
+	 J5KJLiC6vArjzxQhX7169Scvpxcf8Q2gkoIEWSKHCpofMWufgtFCneDBqCdeVn8rVwebY
+	 H7VOoToOzNm2dfbsPr79E8aCNJn1IXs9uU5/0oA1hQjlBdIFFaWKhepRg9i8EnMScROA3
+	 byTvpMcKxTkHKPcHnhvv6JP3iNq5UNRiCqRLcHlsfdcUiQZzy1IDoOpwHB6BpratXug==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j2rXoFj+;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC40606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:44:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEC40606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB4C7606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:45:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB4C7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IB9JEDrU;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=DSn0Rort
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797234278;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qx/7Tm/F7lzR/AhowmxLzIxKAcI9tZK2IgPG2irQHdg=;
-	b=IB9JEDrUR4qNxzT/26FVNfaKz2/Mx8b/wNfpuKOjM9HqAJVYNrdb0ToMWt7dayQEa/Qak+
-	eWBn8dZNFh4s3eNkloBS6wR9fOwzWUTOJvKiW6/A5O0preAnioC24RnGdZvTAxxiziFrfC
-	87gkX8U3q+gKj9EO+20pnlDMWgWCOhk=
-Received: from mail-yw1-f200.google.com (mail-yw1-f200.google.com
- [209.85.128.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-65-iZ52UdPSP3Oj8FDKu3Q1Mg-1; Mon, 14 Dec 2026 07:44:36 +0000
-X-MC-Unique: iZ52UdPSP3Oj8FDKu3Q1Mg-1
-X-Mimecast-MFC-AGG-ID: iZ52UdPSP3Oj8FDKu3Q1Mg_1797234276
-Received: by mail-yw1-f200.google.com with SMTP id 00721157ae682-8b4bb8bf464so45966917b3.2
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 23:44:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797234276; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Reiku5/e/ECJ12T7qAfQGF02oM5e720UQvT0HOKF2ZsxUzLuUP/qo3X3Jp/3OBKYTV
-         1XK13Vd1Oc28d0xzWvLECoZ+Ma8TTUac+hlzvYDZ0X+QEmlu8WK/WXCdVuzkEewB/3b6
-         F0inoI+wt3MqW6+n3S0cJDBWt6eV2jWTC1bApfcbc2QRqzEo5AG+lKfnqhh2lpEgcOJD
-         HDLPqZn+Ayu/6q6Hc9Qw9D3/kRy9rkRKmXfVuYNmK/ekxIuszt1jD7E6c+4uLbifPz75
-         Qcuz5zKYpFJrt5urAzxxR+vXfmouspNU1i2KLjhZdTsQCWlB2c7/nUrGLL9XXlHZ3FxD
-         ZZfw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=qx/7Tm/F7lzR/AhowmxLzIxKAcI9tZK2IgPG2irQHdg=;
-        fh=lwxu5C7lcZYuutLtzxb4hJKfdJuslcdP5zcmlQRVyKg=;
-        b=pezOoWqrT1dEx+Ofx0hMKIPE8CK0ckXL1jP+CE9dG1Zu54/ofNbrROqBMO8ochTAtU
-         Ng04EPHc+ZuM3OJ9N+b8rE4rGvH4uuxLQFwoeD85w61LmE0oVVr9gVF4qi/oAgbKdWUE
-         iHiJ1K/acW6J5VxAkkWODERecygsAUIgGDMdELuRuJHsgOJxdPIJvhwbpTbEX/L2Zr4c
-         1uYrgqgy3DIoL6PMFu0qVvZiQ4DfNCHDjtS4xsSb4VVwCB+CtF+aLvhiPCDN+KEdTUJ1
-         rAXltmShKU2AvtsRXDs+oJqIzOOjp1z+lKQ1FgoZyCVna2Fv0V8ZQdkpOgiU4AkfHuRa
-         A1+g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j2rXoFj+
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so2546134c88.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 23:45:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797234276; x=1797839076; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797234319; x=1797839119; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=qx/7Tm/F7lzR/AhowmxLzIxKAcI9tZK2IgPG2irQHdg=;
-        b=DSn0Rortk2Of/ceDdNDFvyJ3GvCjcMXVnPRuGxwkVPdzVfVpvXYKCxqPNlCKQDJmiL
-         /+HTUC2s5AttpWEoweeYKrbrU/uP0nzy8ZDtpaneEfNaXJW9eyL6Z68HUO5M8xLH4y3s
-         BlfNrFOn3EnP7xZmaJtNsed3TktKL1U3CwrA9hlT7iPUd7yqSoti2eiR00B8F+3DMqef
-         nL5N0rnt0gtSpllmvmKQQiP2entoOIOp54dYUJ58rvQX6oEcYpSFo4llhxnCJCx84PXj
-         Dfgr5u4QCMZ4oXfZwvAzfPE+WLrNqRtfFd0gtJzE3dIUu24yTGq5Cd3DkTIh1tV56yLf
-         +kdg==
+        bh=4fhNptXCYyupZJfYsLQQQ/7Rv8K3F1YYcd1mPBO7Y/E=;
+        b=j2rXoFj+L5ZAmYv8dNfTJP9ZSMBBeeSrIaebCoIXKdKi7kE+JygKucoNbrqhCCkAGn
+         RUroncZrtmrorxZcrce8aJxETzrewB+O0hFXBXybXlFtelxSoU6lffc3kwxUsDAP6TSb
+         hEmbBhPVQs25+uuIsXp2sBZ5kTxi2nKcyyzYrt9P32XNzlHq8fxi09gwv1+fYDTivDxs
+         FrwkD8Pw7Asl2VK5JPdwDo8PkEUI+bLKquwzDzu4+LheRmuApXiDFEjqo/kEQs0blYhS
+         1LCxVLJ0Qc/5p5sEeV+dXpZvMD4Bz3mXDVcn+B6peAqTDre74s2sPCQ0cTL58sVBxVOh
+         OeZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797234276; x=1797839076;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797234319; x=1797839119;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qx/7Tm/F7lzR/AhowmxLzIxKAcI9tZK2IgPG2irQHdg=;
-        b=BZeENqtbD24UA9ljoO6YlBDWeAZMezmAPaLpvWc3fnHFkiguzGHHr1heuCs2Yl8uHI
-         2MjeZctzJDdAw+Te4wzJ1L0MYSIaT+f5zGfxPqA1q2CDcR8tVcaCqNXlM0Ognm2vYHkR
-         2ToI8Kai5zSSE4LGCaoPwxqjli3mnDs8jzWNnOhZgZoMShsepLgUnJQ3e2SjKdy7AFwg
-         ifHITufIKkcggf6bUpxo2rf+lm6OHCBgbm05hp5QgCn9kaenwOTYMJBYXSa0WW7bPBG2
-         mAffwuMqnQQTnZECHn7OEiFyi6jgxyvB4WyhK2LFUJKXRJcUJppkY9nxGa5D+XYBP1/R
-         9bbg==
-X-Forwarded-Encrypted: i=1; AL+hErGbWmG84MmscSVKYHT3xe12Ac/IWVXhHgY6ddWqs6FNE4AnAGgBAmYbJHhFj6OiRnEJOzK4BXLMm1ikzpg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFkkDMZ+c1peNqv8RraoL2MsBvnGz9AGqwT+q1sxcIo9m02HuDF
-	zCTpbo8R0/3j3D9zPHOr4xoxfiwdobgi+48b+cNlm/sXglg/kXnSH9y2pebaIMn9njfMhEnOaQQ
-	aQRbRRkdn4w/iATafNu4exCBhorxOHzYdXxDIaUMqJ+bpoitXvFKS1G7ESt7n4DNDUWSfw88osr
-	XiD0r+ZSOiF9n7Ogtiy6dKRjwC0EjrSQxc9fYS2fsh8eOKHK98mRc=
-X-Gm-Gg: AZFdTZdVUDWbjKMxDe/NiqoOweTKOBKveFHUEoZz9TkZOSWycPaF2G4HqM+rd5n0bDr
-	9Zd8IJuRnxQgeyOmHTLm2GN/fxDjyHA+XajLeqJ4g1PBbkDjy63WVsVyp41rv4FijtOzjnUCUCo
-	6MFfGe244jwvqsLH+JrLDEP9SLCcCaCmF+WKNTOZ2V8Ogr9dUNutxqe2GK1cesjOUIgGJcYI51h
-	QEC1UwJGvtQ2JHD5Iw+ag6F/lLt3WB1hAkSrc2p40Pkqq3pWBduad+tYYQ=
-X-Received: by 2002:a05:690c:3481:b0:8b5:5e99:b04f with SMTP id 00721157ae682-8b7775d3634mr22172657b3.37.1797234276243;
-        Sun, 13 Dec 2026 23:44:36 -0800 (PST)
-X-Received: by 2002:a05:690c:3481:b0:8b5:5e99:b04f with SMTP id
- 00721157ae682-8b7775d3634mr22172507b3.37.1797234275750; Sun, 13 Dec 2026
- 23:44:35 -0800 (PST)
+        bh=4fhNptXCYyupZJfYsLQQQ/7Rv8K3F1YYcd1mPBO7Y/E=;
+        b=J4Z2G45/8Nw00UTNZ/KHlCkSL04Ymg91UuZ8hpg0Cr4Tk1OsaezEd++xI1oCn25qFj
+         o+FvlDlNMvDufhJ3sB4zx5ONOpBcvWw4qroHb0nRJ9/PppFK49GKSuke4ut/tvAV8NiO
+         tGHYTUQdpMVAkuDwdjzMdEZp3+Yc++j6jGStRqHkM/2thEOqcgDMxgvrLL9RQr15hWTf
+         ZZgGeWJrjd3D+t3jnCunRPB6ZaTRrbBJdWPuk0Th4zlngD3zuNfcmvhOdtStsxqiR5NS
+         qQfV6OuBYQFDCdbsgtytB+3pdl2EZuhdnvn3IKog7OVaL+wYhR+qu6JmAOY8ClOG2QmZ
+         YStw==
+X-Forwarded-Encrypted: i=1; AL+hErFURzazyUngQ7Z5zakGgrf8jSxVDGgIyJ2d9BfztNeo+WSpm26SMxLiJRaiUDuKx+MkQbIC1M2t2ngZ3Ko=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/7E+qqZyDynxJ6ehlVVc8NEj22zjB20s5etZP6oE7QrqePmQJM
+	tGh7tBg5GkW7kEY0b2zV/FPbcXUvOfWf1AzMGr3q4Cqo4F5q15WVZtxA
+X-Gm-Gg: AZFdTZcCcULCWhvMdCyazjVSCfQ9Xe74MZxyLw/HgiFdaWLf4pDrEQJoZ/rFVSEN0sm
+	8dpXgA0CotLJeNFQCSftDTsbZjv+Tl+yPRJdjlGSyS2560/tbhHXy4xmIYR+bbOsZ9D4PUiRjCF
+	ndu+jY6U2k19Av5T22YcE14xevou2IpEwZg+BdMvArkDLfyqN+OWnSezOA2wXz/AwaSLd4WTsWZ
+	SofMYMSznvNO4LtijVkmxZ8jLemmrAe98aYdDz0WzoX6hqY7lbKJFkKk5tmIvjssYd/t6OOgekV
+	mFthOamGq3zBOjxrSlmpf5LPV4BnOyAdUm3/zraZAjiOFTHAqsUsAMoySvcsN+swNfTMAFn8csr
+	C5IccO/yH7BCkPtCIueZxYdt/IJ7GjV7tgca0ZrWtwpgSt2cYhDU062K+5xwKCeEcepR9Wvz9WD
+	U+klzR3mt607cww0FT6nakZgTU7z1PIMum+WxeSXMxZow4i/B9iwhknHkbABly4Ufz3WmKJ+P3W
+	nmMWTXtE1YEGWidzXinfAG5udpmu/M4QdjFYSDAbVeQ7VWnwgyMxNZWSHRuDsw+aAaL0uRsmhWa
+	MQPrZCZ2rnCzVUXIWQeb3XjgfREmgqeleKRPAfd/8lzvYaL04He7EyoyqsWVxqbvO6LdFGUTylu
+	5mDRBKl0PQJZtsjy+tOEWO7aimPEXDvSYdcPtq1rGGigXV7dasuc6J7m6
+X-Received: by 2002:a05:701a:cc4f:20b0:1b6:2d54:4045 with SMTP id a92af1059eb24-1b62d544142mr3072349c88.38.1797234318768;
+        Sun, 13 Dec 2026 23:45:18 -0800 (PST)
+Received: from server1868-4.tail96fc24.ts.net ([199.188.91.198])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b62db581e7sm12655039c88.11.2026.12.13.23.45.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 23:45:17 -0800 (PST)
+From: Austin Schuh <austin.linux@gmail.com>
+To: Mel Gorman <mgorman@techsingularity.net>
+Cc: Austin Schuh <austin.linux@gmail.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Seiji Nishikawa <snishika@redhat.com>,
+	Mian Yousaf Kaukab <ykaukab@suse.de>,
+	LKML <linux-kernel@vger.kernel.org>,
+	Josh Lafleur <josh.lafleur@outlook.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH v3] sched/rt: Do not account migrate-disabled tasks as pushable
+Date: Sun, 13 Dec 2026 23:45:13 -0800
+Message-ID: <20261214074515.3753383-1-austin.linux@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <av9x3iMaKhtByVzM@techsingularity.net>
+References: <20261113160655.2909479-1-mgorman@techsingularity.net> <20261117152026.GI1813469@noisy.programming.kicks-ass.net> <20261117152414.GG1922751@noisy.programming.kicks-ass.net> <av1q-2D_tdi9oNEj@techsingularity.net> <av7Pj6uBsSVAoxbZ@techsingularity.net> <20261119150812.GT2668200@noisy.programming.kicks-ass.net> <20261119151739.GF2669272@noisy.programming.kicks-ass.net> <20261119152827.GG2669272@noisy.programming.kicks-ass.net> <20261119164050.GJ1922751@noisy.programming.kicks-ass.net> <av9x3iMaKhtByVzM@techsingularity.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,105 +109,480 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <DM5PR20MB213465BE22E7311A0E6F8305D2512@DM5PR20MB2134.namprd20.prod.outlook.com>
-In-Reply-To: <DM5PR20MB213465BE22E7311A0E6F8305D2512@DM5PR20MB2134.namprd20.prod.outlook.com>
-From: Eugenio Perez Martin <eperezma@redhat.com>
-Date: Mon, 14 Dec 2026 08:43:59 +0100
-X-Gm-Features: Aa3M54oDeSWORePw8dCcKo8IOMYaT6nKEWYXRSG51dca1_sQ581GeDPqhkdV-Is
-Message-ID: <CAJaqyWePjhbO7ASSyjXWEGbdKWCfO+cKzbbSvaDVR=KYcv3OGA@mail.gmail.com>
-Subject: Re: [PATCH] vhost-vdpa: check DRIVER_OK before mutating vq state
-To: lite luna <NicoleBarnes6102@outlook.com>
-Cc: "mst@redhat.com" <mst@redhat.com>, "jasowangio@gmail.com" <jasowangio@gmail.com>, 
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>, 
-	"virtualization@lists.linux.dev" <virtualization@lists.linux.dev>, 
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/mixed; boundary="===============8454067333056122957=="
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 13, 2026 at 5:41=E2=80=AFAM lite luna <NicoleBarnes6102@outlook=
-.com> wrote:
->
-> From: luna lite <nicolebarnes6102@outlook.com>
->
-> vhost_vdpa_vring_ioctl() calls vhost_vring_ioctl() before checking
-> whether VIRTIO_CONFIG_S_DRIVER_OK is set and v->suspended is false for
-> VHOST_SET_VRING_ADDR and VHOST_SET_VRING_BASE.
->
-> For VHOST_SET_VRING_ADDR, vhost_vring_ioctl() overwrites vq->desc,
-> vq->avail, vq->used, vq->log_used, and vq->log_addr. It also resets
-> the IOTLB metadata cache. For VHOST_SET_VRING_BASE, vhost_vring_ioctl()
-> updates vq->last_avail_idx, vq->next_avail_head, and vq->avail_idx,
-> along with vq->last_used_idx on packed rings. Returning -EINVAL
-> afterward leaves vhost_virtqueue out of sync with the vDPA device.
->
-> Check VIRTIO_CONFIG_S_DRIVER_OK and !v->suspended before calling
-> vhost_vring_ioctl() so both ioctls fail with -EINVAL without changing
-> vhost_virtqueue state. Remove the duplicate post-call checks.
->
-> Assisted by Antigravity and Gemini for analysis and QEMU KASAN testing.
->
-> Fixes: a09483c4065f ("vdpa: Block vq property changes in DRIVER_OK")
-> Signed-off-by: luna lite <nicolebarnes6102@outlook.com>
+--===============8454067333056122957==
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 
-Good catch!
+On Thu, Nov 19, 2026 at 11:34:18PM +0000, Mel Gorman wrote:
+> On Thu, Nov 19, 2026 at 05:40:50PM +0100, Peter Zijlstra wrote:
+> > I'm not sure changing this is going to be 'trivial', so perhaps
+> > sprinkling more is_migration_disabled() is the simple solution for now.
+> > Dunno.
+>
+> For the spurious IPI thing sure, but I still think the RT_PUSH_IPI
+> check is necessary as well just because deadline doesn't even have a
+> PUSH_IPI.
 
-Reviewed-by: Eugenio P=C3=A9rez <eperezma@redhat.com>
+A data point for that from PREEMPT_RT, where a task preempted inside a
+spinlock_t section is migrate-disabled. The !RT_PUSH_IPI pull path you
+kept is now the only thing that pushes rq->curr away so that such a
+task can run. With RT_PUSH_IPI, the default on PREEMPT_RT, that
+fallback has been gone since dae5c0292080 ("sched/rt,dl: Skip
+migrate-disabled tasks when picking a push candidate"): the pinned task
+waits until rq->curr sleeps, even with other CPUs idle. v3 doesn't
+change that.
 
-Thanks!
+We hit this on a Jetson Orin (6.18.59-rt, with the 6.18.53 backport of
+dae5c0292080). A FIFO 5 task preempted this way by a FIFO 6 CPU hog
+waited up to 133 ms with two of six CPUs idle. 15 of 34 test runs went
+over 10 ms, against 0 of 10 with dae5c0292080 reverted.
 
-> ---
-> Tested on RISC-V QEMU with KASAN and lockdep enabled using vdpasim_net
-> for split rings and VDUSE for packed rings.
->
->  drivers/vhost/vdpa.c | 12 ++++++------
->  1 file changed, 6 insertions(+), 6 deletions(-)
->
-> diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
-> index c912ac40c..968a9d0f8 100644
-> --- a/drivers/vhost/vdpa.c
-> +++ b/drivers/vhost/vdpa.c
-> @@ -748,6 +748,12 @@ static long vhost_vdpa_vring_ioctl(struct vhost_vdpa=
- *v, unsigned int cmd,
->                 if (copy_to_user(argp, &s, sizeof(s)))
->                         return -EFAULT;
->                 return 0;
-> +       case VHOST_SET_VRING_ADDR:
-> +       case VHOST_SET_VRING_BASE:
-> +               if ((ops->get_status(vdpa) & VIRTIO_CONFIG_S_DRIVER_OK) &=
-&
-> +                   !v->suspended)
-> +                       return -EINVAL;
-> +               break;
->         case VHOST_GET_VRING_BASE:
->                 r =3D ops->get_vq_state(v->vdpa, idx, &vq_state);
->                 if (r)
-> @@ -810,9 +816,6 @@ static long vhost_vdpa_vring_ioctl(struct vhost_vdpa =
-*v, unsigned int cmd,
->
->         switch (cmd) {
->         case VHOST_SET_VRING_ADDR:
-> -               if ((ops->get_status(vdpa) & VIRTIO_CONFIG_S_DRIVER_OK) &=
-& !v->suspended)
-> -                       return -EINVAL;
-> -
->                 if (ops->set_vq_address(vdpa, idx,
->                                         (u64)(uintptr_t)vq->desc,
->                                         (u64)(uintptr_t)vq->avail,
-> @@ -821,9 +824,6 @@ static long vhost_vdpa_vring_ioctl(struct vhost_vdpa =
-*v, unsigned int cmd,
->                 break;
->
->         case VHOST_SET_VRING_BASE:
-> -               if ((ops->get_status(vdpa) & VIRTIO_CONFIG_S_DRIVER_OK) &=
-& !v->suspended)
-> -                       return -EINVAL;
-> -
->                 if (vhost_has_feature(vq, VIRTIO_F_RING_PACKED)) {
->                         vq_state.packed.last_avail_idx =3D vq->last_avail=
-_idx & 0x7fff;
->                         vq_state.packed.last_avail_counter =3D !!(vq->las=
-t_avail_idx & 0x8000);
->
-> base-commit: 368c8aaaef5e76664339c54d364cd65e0a1970b0
->
+The attached reproducer needs no kernel changes: a FIFO 5 victim
+sending UDP over loopback, a FIFO 6 hog spinning in 15 ms bursts on its
+CPU, and a FIFO 1 ticker on each other CPU standing in for IRQ threads.
+x86_64 VM, 4 CPUs, PREEMPT_RT, tip/sched/urgent (da4a6f99fd04), 20 s
+runs.
+
+Victim stalls over 5 ms, three runs:
+
+  kernel                          stalls            longest
+  tip/sched/urgent                303, 319, 305     15.1 ms
+  + v3                            318, 314, 313     15.4 ms
+  tip, NO_RT_PUSH_IPI               0,   0,   0      2.7 ms
+  + v3, NO_RT_PUSH_IPI              0,   0,   0      3.0 ms
+  + revert of dae5c0292080          0,   0,   0      2.2 ms
+  + Josh Lafleur's 2/2 [1]          0,   0,   0      1.5 ms
+
+IPIs and stopper runs, two runs (CAL counts the push IPI on x86):
+
+  kernel                          stalls     CAL            stopper
+  tip/sched/urgent                298, 299   14568, 14473   192, 200
+  + v3                            288, 308    1345,  1208   208, 185
+  tip, NO_RT_PUSH_IPI               0,   0    1485,  1777   850, 868
+  + v3, NO_RT_PUSH_IPI              0,   0    1685,  1541   879, 858
+  + revert of dae5c0292080          0,   0    2497,  2631   869, 833
+  + Josh's 2/2                      0,   0    2664,  2325   886, 849
+
+Every stall is the pinned victim waiting out a whole burst. With
+NO_RT_PUSH_IPI, the pull path finds the migrate-disabled task and the
+stopper pushes the hog away, which matches the WARN you saw fire there.
+So as far as I can tell, an unconditional is_migration_disabled() check
+in enqueue_pushable_task() would bring the same stall to the
+!RT_PUSH_IPI path too.
+
+dae5c0292080's equal-priority loop, reproduced with it reverted
+("seiji" mode), two runs:
+
+  kernel                          waited out / stuck   CAL            stopper
+  tip/sched/urgent                313/314, 330/331     17417, 18114       1,     2
+  + v3                            310/311, 316/317      1486,  1474       4,     2
+  + revert of dae5c0292080        325/326, 311/312     17744, 17003   14296, 13626
+  + Josh's 2/2                      0/281,   0/298      4492,  4612     281,   302
+
+Josh's series removes the stalls and most of the IPIs, with one stopper
+run per stuck cycle, and doesn't bring the loop back. v3 removes most of
+the IPIs but not the stalls. Could the two be looked at together?
+
+[1] "[PATCH 0/2] sched/rt: Restore the PUSH_IPI fallback for migration
+    disabled next_task", 2026-11-23,
+    https://lore.kernel.org/r/20261123-migrate-on-ipi-v1-0-eacfe7e4b808@outlook.com
+
+The reproducer and the analysis were done with an LLM coding agent
+(Claude) and reviewed by me; the Orin numbers are from our own hardware.
+The v3 and Josh's kernels were built from the patches as posted.
+
+Thanks,
+Austin
+
+--===============8454067333056122957==
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="rt_pinned_push.c"
+MIME-Version: 1.0
+
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Reproducer: an RT task preempted while migrate-disabled must not wait out
+ * a higher-priority task when other CPUs are idle.  The scheduler should push
+ * the running task away instead (push_rt_task() falling back to rq->curr).
+ *
+ * The victim (SCHED_FIFO 5) sends UDP to itself over loopback.  On
+ * PREEMPT_RT most of that time is spent in BH-disabled and spinlock_t
+ * sections, which are migrate-disabled.  The hog (SCHED_FIFO 6, any CPU)
+ * keeps going back to the victim's CPU and spins in bursts there.  When a
+ * burst preempts the victim outside such a section, the victim is pushed to
+ * an idle CPU.  When it preempts it inside one, only pushing the hog away
+ * lets the victim run.  A stall as long as a burst means nothing was pushed.
+ *
+ * That push is driven by RT balancing on the other CPUs: when an RT task
+ * sleeps there, the CPU pulls, and with RT_PUSH_IPI it asks the overloaded
+ * CPU to push.  On a real PREEMPT_RT system IRQ threads and timers do this
+ * all the time; here a FIFO 1 ticker on each other CPU sleeps every 1 ms.
+ *
+ * Needs root and a PREEMPT_RT kernel with at least 3 CPUs, otherwise idle.
+ * With "equal", each burst is followed by another at the victim's own
+ * priority: a pinned task queued behind an equal-priority rq->curr, the
+ * case where pushing rq->curr used to loop on the push IPI.
+ *
+ * With "seiji", the hog builds the state from commit dae5c0292080's
+ * changelog on every kernel: it wakes at FIFO 6 pinned to the victim's
+ * CPU, so nothing can push it, and preempts the victim for 2 ms.  Then it
+ * drops to the victim's priority, which keeps it running at the head of
+ * the queue, and allows every CPU: a pinned task queued behind an
+ * equal-priority rq->curr that can move.  The test reports how long the
+ * victim then waits, counting only cycles where it was really stuck.
+ *
+ * Usage: rt_pinned_push [seconds] [noticker] [equal|seiji]
+ * Exit: 0 if no stall over STALL_LIMIT_US, 1 if there was, 4 to skip.
+ */
+#define _GNU_SOURCE
+#include <arpa/inet.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <stdarg.h>
+#include <netinet/in.h>
+#include <sched.h>
+#include <signal.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mman.h>
+#include <sys/socket.h>
+#include <sys/utsname.h>
+#include <sys/wait.h>
+#include <time.h>
+#include <unistd.h>
+
+#define CPU		1	/* where both tasks keep meeting */
+#define VICTIM_PRIO	5
+#define HOG_PRIO	6
+#define BURST_US	15000
+#define WORK_US		40000	/* victim works this long, then sleeps */
+#define REST_US		10000
+#define STALL_LIMIT_US	5000	/* well under a burst */
+#define TICKER_PRIO	1
+#define SEIJI_P1_US	2000
+#define TICK_US		1000
+
+struct shared {
+	volatile int hog_running;
+	volatile int stop;
+	volatile long bursts;
+	volatile int equal;
+	volatile int seiji;
+	volatile long long last_iter;	/* victim's latest iteration */
+	volatile int in_work;		/* victim is in its work loop */
+	volatile long long p2_start;	/* seiji: equal-priority phase began */
+	volatile long long first_after;	/* victim's first iteration after it */
+	volatile long cycles, stuck, waits_over, max_wait;
+};
+
+static int marker_fd = -1;
+
+/* Note an event in the ftrace buffer, if tracing is there. */
+static void mark(const char *fmt, ...)
+{
+	char buf[128];
+	va_list ap;
+	int n;
+
+	if (marker_fd < 0)
+		return;
+	va_start(ap, fmt);
+	n = vsnprintf(buf, sizeof(buf), fmt, ap);
+	va_end(ap);
+	if (write(marker_fd, buf, n) < 0)
+		marker_fd = -1;
+}
+
+static long long now_us(void)
+{
+	struct timespec ts;
+
+	clock_gettime(CLOCK_MONOTONIC, &ts);
+	return ts.tv_sec * 1000000LL + ts.tv_nsec / 1000;
+}
+
+static void die(const char *what)
+{
+	perror(what);
+	exit(1);
+}
+
+static void set_fifo(int prio)
+{
+	struct sched_param sp = { .sched_priority = prio };
+
+	if (sched_setscheduler(0, SCHED_FIFO, &sp))
+		die("sched_setscheduler");
+}
+
+/* Move to CPU, then allow every CPU again, staying on CPU for now. */
+static void go_to_cpu(void)
+{
+	cpu_set_t one, all;
+	int i;
+
+	CPU_ZERO(&one);
+	CPU_SET(CPU, &one);
+	CPU_ZERO(&all);
+	for (i = 0; i < CPU_SETSIZE; i++)
+		CPU_SET(i, &all);
+	if (sched_setaffinity(0, sizeof(one), &one) ||
+	    sched_setaffinity(0, sizeof(all), &all))
+		die("sched_setaffinity");
+}
+
+static void sleep_us(long us)
+{
+	struct timespec ts = { us / 1000000, (us % 1000000) * 1000 };
+
+	while (clock_nanosleep(CLOCK_MONOTONIC, 0, &ts, &ts) == EINTR)
+		;
+}
+
+static void ticker(struct shared *sh, int cpu)
+{
+	cpu_set_t one;
+
+	CPU_ZERO(&one);
+	CPU_SET(cpu, &one);
+	if (sched_setaffinity(0, sizeof(one), &one))
+		die("sched_setaffinity");
+	set_fifo(TICKER_PRIO);
+	while (!sh->stop)
+		sleep_us(TICK_US);
+	exit(0);
+}
+
+static void pin_to_cpu(void)
+{
+	cpu_set_t one;
+
+	CPU_ZERO(&one);
+	CPU_SET(CPU, &one);
+	if (sched_setaffinity(0, sizeof(one), &one))
+		die("sched_setaffinity");
+}
+
+static void allow_all_cpus(void)
+{
+	cpu_set_t all;
+	int i;
+
+	CPU_ZERO(&all);
+	for (i = 0; i < CPU_SETSIZE; i++)
+		CPU_SET(i, &all);
+	if (sched_setaffinity(0, sizeof(all), &all))
+		die("sched_setaffinity");
+}
+
+static void hog_seiji(struct shared *sh)
+{
+	set_fifo(HOG_PRIO);
+	srand(getpid());
+	while (!sh->stop) {
+		long long p1, end, wait;
+
+		pin_to_cpu();
+		sleep_us(5000 + rand() % 35000);
+		sh->hog_running = 1;
+		p1 = now_us();
+		end = p1 + SEIJI_P1_US;
+		while (now_us() < end)
+			;
+		sh->cycles++;
+		/*
+		 * Stuck only if the victim was in its work loop, not asleep,
+		 * and made no progress at all.
+		 */
+		if (sh->in_work && sh->last_iter < p1) {
+			sh->stuck++;
+			sh->first_after = 0;
+			sh->p2_start = now_us();
+			mark("P2 start hog=%d victim=%d", getpid(), getppid());
+			set_fifo(VICTIM_PRIO);
+			allow_all_cpus();
+			mark("P2 dropped");
+			end = sh->p2_start + BURST_US;
+			while (now_us() < end)
+				;
+			wait = sh->first_after ? sh->first_after - sh->p2_start
+					       : BURST_US;
+			mark("P2 end wait=%lld", wait);
+			if (wait > STALL_LIMIT_US)
+				sh->waits_over++;
+			if (wait > sh->max_wait)
+				sh->max_wait = wait;
+			set_fifo(HOG_PRIO);
+		}
+		sh->p2_start = 0;
+		sh->hog_running = 0;
+		sh->bursts++;
+	}
+	exit(0);
+}
+
+static void hog(struct shared *sh)
+{
+	if (sh->seiji)
+		hog_seiji(sh);
+	set_fifo(HOG_PRIO);
+	srand(getpid());
+	while (!sh->stop) {
+		long long end;
+
+		/* Sleep on CPU so that the wakeup preempts the victim there. */
+		go_to_cpu();
+		sleep_us(5000 + rand() % 35000);
+		sh->hog_running = 1;
+		end = now_us() + BURST_US;
+		while (now_us() < end)
+			;
+		if (sh->equal) {
+			set_fifo(VICTIM_PRIO);
+			end = now_us() + BURST_US;
+			while (now_us() < end)
+				;
+			set_fifo(HOG_PRIO);
+		}
+		sh->hog_running = 0;
+		sh->bursts++;
+	}
+	exit(0);
+}
+
+int main(int argc, char **argv)
+{
+	struct sockaddr_in sin = { .sin_family = AF_INET };
+	long stalls = 0, near = 0, iters = 0;
+	long long max_gap = 0, end, deadline;
+	int secs = argc > 1 ? atoi(argv[1]) : 20;
+	bool noticker = false;
+	int a;
+	struct shared *sh;
+	socklen_t len = sizeof(sin);
+	char buf[64] = { 0 };
+	int fd, cpu, ncpu, nkids = 0;
+	pid_t pid, kids[64];
+
+	if (geteuid()) {
+		fprintf(stderr, "needs root\n");
+		return 4;
+	}
+	ncpu = sysconf(_SC_NPROCESSORS_ONLN);
+	if (ncpu < 3) {
+		fprintf(stderr, "needs at least 3 CPUs\n");
+		return 4;
+	}
+
+	marker_fd = open("/sys/kernel/tracing/trace_marker", O_WRONLY);
+	sh = mmap(NULL, sizeof(*sh), PROT_READ | PROT_WRITE,
+		  MAP_SHARED | MAP_ANONYMOUS, -1, 0);
+	if (sh == MAP_FAILED)
+		die("mmap");
+
+	fd = socket(AF_INET, SOCK_DGRAM, 0);
+	sin.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+	if (fd < 0 || bind(fd, (struct sockaddr *)&sin, sizeof(sin)) ||
+	    getsockname(fd, (struct sockaddr *)&sin, &len))
+		die("socket");
+
+	for (a = 2; a < argc; a++) {
+		if (!strcmp(argv[a], "noticker"))
+			noticker = true;
+		else if (!strcmp(argv[a], "equal"))
+			sh->equal = 1;
+		else if (!strcmp(argv[a], "seiji"))
+			sh->seiji = 1;
+	}
+
+	pid = fork();
+	if (pid < 0)
+		die("fork");
+	if (!pid)
+		hog(sh);
+	kids[nkids++] = pid;
+	for (cpu = 0; cpu < ncpu && nkids < 64; cpu++) {
+		if (cpu == CPU || noticker)
+			continue;
+		pid = fork();
+		if (pid < 0)
+			die("fork");
+		if (!pid)
+			ticker(sh, cpu);
+		kids[nkids++] = pid;
+	}
+
+	set_fifo(VICTIM_PRIO);
+	deadline = now_us() + secs * 1000000LL;
+	while (now_us() < deadline) {
+		long long prev;
+
+		while (sh->hog_running)
+			sleep_us(1000);
+		go_to_cpu();
+		sh->in_work = 1;
+		prev = now_us();
+		end = prev + WORK_US;
+		while (prev < end) {
+			long long t, gap;
+
+			if (sendto(fd, buf, sizeof(buf), 0,
+				   (struct sockaddr *)&sin, sizeof(sin)) < 0)
+				die("sendto");
+			while (recv(fd, buf, sizeof(buf), MSG_DONTWAIT) > 0)
+				;
+			iters++;
+			t = now_us();
+			sh->last_iter = t;
+			if (sh->p2_start && !sh->first_after && t > sh->p2_start)
+				sh->first_after = t;
+			gap = t - prev;
+			if (gap > max_gap)
+				max_gap = gap;
+			if (gap > STALL_LIMIT_US)
+				stalls++;
+			else if (gap > 1000)
+				near++;
+			prev = t;
+		}
+		sh->in_work = 0;
+		sleep_us(REST_US);
+	}
+	sh->stop = 1;
+	while (nkids--) {
+		kill(kids[nkids], SIGKILL);
+		waitpid(kids[nkids], NULL, 0);
+	}
+
+	printf("%ld hog bursts of %d us%s, %ld victim iterations\n",
+	       sh->bursts, BURST_US,
+	       sh->equal ? " (then as long at the victim's priority)" : "",
+	       iters);
+	printf("victim stalls over %d us: %ld, 1-%d us: %ld, longest %lld us\n",
+	       STALL_LIMIT_US, stalls, STALL_LIMIT_US, near, max_gap);
+	if (sh->seiji) {
+		printf("seiji: %ld cycles, victim stuck in %ld, waited over %d us behind the equal-priority hog in %ld, longest %ld us\n",
+		       sh->cycles, sh->stuck, STALL_LIMIT_US, sh->waits_over,
+		       sh->max_wait);
+		if (!sh->stuck) {
+			printf("SKIP: the victim was never stuck\n");
+			return 4;
+		}
+		printf("%s\n", sh->waits_over ? "FAIL" : "PASS");
+		return sh->waits_over ? 1 : 0;
+	}
+	if (!sh->bursts) {
+		printf("SKIP: the hog never ran\n");
+		return 4;
+	}
+	printf("%s\n", stalls ? "FAIL" : "PASS");
+	return stalls ? 1 : 0;
+}
+
+--===============8454067333056122957==--
