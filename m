@@ -1,58 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239283;
-	b=d8eadJS7h58ILQmA6UgXh61Ofq6BupvDfBxudFZhIOEfUS2tQaj2TAvjFr/6rkZu/NLN
-	 OQC6CZ55p2PIwA4KkjlKOrVWei3gdQZLazTTQl73QvMFyZ7Aogxi8DfK2KKjhgeGJZCdM
-	 Xg/NwKmhkkX36nCoXi5IusPRpe4Ujd+R5S5tDnNFPwyZN9PP9rJQbA0rYWluetZfkOlxC
-	 Hga9YUTl0RakimzrxbQUk/fdRfqdZTDN55zCKnqDuqw17vVXrom/gvSbjetqOEjc84BnM
-	 nG4U2HkAS14EM0BFEUKcpTk/mr2euPFAxd4B46HpcE1HyQlK7Y5RT59e2pivLC6fziA==
+	t=1797239284;
+	b=wJVBlHCOAzO4V0RVSprWe6Qqv5JvPm/+AdWGIqa3vSAVKMDrwNg6/2LOjlMtVk69iI4s
+	 e4SuIaSA3MDDZ+xgl/n+bA8LaJgbvUxZvwb4FKWMnPebmwhH3MpQF5GM+rXIoW9MiPaS6
+	 c/ShPYCxm5irIxJQebdLKF86X41CVhSI0qlM4itiCxwbsD7lOe+aFoSOUzkWHJUucJyQ/
+	 6wok2YKM6J67KKemcGY4hQVC3aQ2jTYmNoqXVoDzUYZbt/pkay6xR4HME5CE0AGrfbuiU
+	 tMBp4Gry7q4UZWRYQK3Qdyf8aLq8hhvw09FqY0UH791IU3bzDkyuRFmJwpzDBEwVECQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239284;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+HcOzHWKAXD29XFIKx7JP8fyqTjKyu5Em8d8mPggAqU=;
-	b=Kt4GKySES1IdLF8iSXoBe26w8sEOTLqwN9Mm9XOCVYlQUZNRfWlhQSOeLSnvHH1JWNRQ
-	 /sO8mY+QmkNA2Tt1Kr4Oo9iCukOYGSd33D9shILVa0OC18aICfw+tDI/kErYAlV0pJkxK
-	 CXZ6/0Fl9+fz3z8VvRrQl/XvnyOWTIP1qlnBdenVPa+QtU+j34hBB1hrZG/NriNHUiWd9
-	 nityc11gJfmkQCTbq7YOQ/+IrZnmjF8KgC21E/l+qU2v5mGRq6ccJ7Xc1tnhT5cWorBvu
-	 AGAIqBX9G2MMFLuXbrhETD7F94av0tkLdqr29ijkp2x/1lcrF0rfSpO4s4pnAd+Lc6w==
+	bh=LxU+YvpRgIMLHc3NY2BhjPukSFEdbWafqAA9i64Keps=;
+	b=NZMhysG2b5I3znAbs0DHK2n2ywln50Zdk5Q1rO9dYOGTyrxZODSa8xoJwFgvO+FMLCR3
+	 ntJB0DgnN5O8wXq5iHk3Q5VZzJQ+CJwc7Jn713aQR9dywlQpd98I8mfgEneMAy1OcFma6
+	 D/HDJz7njTP0SZxxiKmECmM6/dsksn5ZZc3fmxA1YgVkz1idI8gOhArEEam6JcauTJI+N
+	 cCHPP9f4+do1LSZ8BFEGpNjm2qJJVddWMg6u+qK/MpW6oXyOh8CqEDmaC6IxE8MCg8hDm
+	 nQvfqZ4HQlPA8YF+ix0hVLB9ZsSGPyxRynCkUVxD+kamQDgDsfxuCsKtGV5LqFNMukA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbfazFNi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mEm5drYQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90ADC6072CA7;
-	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34DC56073946;
+	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbfazFNi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C409D1F02839;
-	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mEm5drYQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71F6B1F01566;
+	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239283;
-	bh=+HcOzHWKAXD29XFIKx7JP8fyqTjKyu5Em8d8mPggAqU=;
+	s=k20260515; t=1797239284;
+	bh=LxU+YvpRgIMLHc3NY2BhjPukSFEdbWafqAA9i64Keps=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BbfazFNi70K/NGg3lkLfN40B62PrZPN+/5wqEAtCfFSKxUkxcR/v5jqklGRGPZLB1
-	 /i/PfzDRW+8xQ3jmZhn+5/jNFFCw1mAVEHOQKOS8AdhVuLjfPbDKxJ+7fOFycEeC1O
-	 sdCjlsIC2GkXeZqpTQKbRgyFF8TWbQfpovLfyHieIbEeuZStVp4nfNQAdQ8Aa+qAeV
-	 2iXu5qlLwxpf8njKiX32wQznoDp3HnKRwoz8fDdUlKJFfCde0giJBR3qV3KAe4hPwx
-	 a10nkIeL4vDiZ9ibd6kc3C8oHO8CBbTAb4meZnD83ioQvfp5MGM7DETnBppH5whXKb
-	 pcXLewS0Bt8Eg==
-Date: Mon, 14 Dec 2026 10:08:00 +0100
+	b=mEm5drYQeD9LNBrBOULajDjZ7/DnOSYiBXuBggRnGKzKLG/oFVg8yBH9o7eShE+7V
+	 erFL8NrhFlgIhO5rI4sx/43H4CjUQj6PC+T9Oz4373IL69x65wE269KGkyBNnOZpX/
+	 H25H5fwA7mK6D4iJr3H5jUeZeirQZdQEmN1iVOYFfMXmgDAJ2F+YW1Bzfz9QBJyITJ
+	 RpKcXB7hnHd+ULJ0+ZV693jgulnGjDwDNS3TynIJcFUATX9fGKa118SnarE1cACO2Z
+	 kj3yPJ7T8Ia4ZD2wD9makWOlOI80ujNXtA6UoOASHDUpLwArung4WYiJa8JER+2U3M
+	 jlpVivFKnJOqg==
+Date: Mon, 14 Dec 2026 10:08:01 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Paolo Abeni <pabeni@redhat.com>, 
-	Steen Hegelund <Steen.Hegelund@microchip.com>, netdev@vger.kernel.org, 
-	Daniel Machon <daniel.machon@microchip.com>, linux-kernel@vger.kernel.org, Simon Horman <horms@kernel.org>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, UNGLinuxDriver@microchip.com, 
-	Quentin Freimanis <quentin@q-lab.dev>, linux-arm-kernel@lists.infradead.org, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, stable@vger.kernel.org, 
-	"David S . Miller" <davem@davemloft.net>
-Subject: Re: [PATCH net] net: sparx5: set up the injection timer before
- register_netdev()
-Message-ID: <20261214-groovy-bumblebee-of-bloom-0e4861@quoll>
-References: <20261212044129.2936026-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Frank Li <Frank.Li@kernel.org>, stable@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org, 
+	Patrice Chotard <patrice.chotard@foss.st.com>, linux-arm-kernel@lists.infradead.org, 
+	Vinod Koul <vkoul@kernel.org>
+Subject: Re: [PATCH] dmaengine: st_fdma: request the IRQ after slim_rproc init
+Message-ID: <20261214-opalescent-flawless-lionfish-3aeeb9@quoll>
+References: <20261212034656.2882414-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,76 +60,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212044129.2936026-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212034656.2882414-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 12:41:29 +0800, Yuanfu Xie wrote:
-> sparx5_register_netdevs() publishes each port netdev with
-> register_netdev() and only then calls sparx5_port_inj_timer_setup(),
-> which runs hrtimer_setup() on port->inj_timer.  register_netdev()
-> releases the rtnl mutex before returning, so once it has returned the
-> netdev is visible and the port can be brought up and used from
-> userspace while the hrtimer is still all zero: port->inj_timer comes
-> from the zeroed netdev private area and nothing else initializes it.
+On Sat, 12 Dec 2026 11:46:55 +0800, Yuanfu Xie wrote:
+> st_fdma_probe() publishes the interrupt handler before the state that the
+> handler reads exists.  devm_request_irq() is called at
+> drivers/dma/st_fdma.c:772, while fdev->slim_rproc is assigned at :779 and
+> each fchan->fdev in the loop starting at :791.  fdev comes from
+> devm_kzalloc_obj() (:749) and stays zeroed until then.
 > 
-> In that window, a transmit that fills the injection queue hits the
-> QS_INJ_STATUS watermark in sparx5_inject() and calls
-> hrtimer_start() on the uninitialized timer
-> (drivers/net/ethernet/microchip/sparx5/sparx5_packet.c:223).  On a
-> kernel without CONFIG_DEBUG_OBJECTS_TIMERS this dereferences the NULL
-> timer->base in hrtimer_start_range_ns() and oopses; with debugobjects
-> enabled it reports "ODEBUG: assert_init not available ... object type:
-> hrtimer hint: 0x0" and fixes the object up with a stub timer.  The
-> watermark path is only taken with manual injection (fdma_irq <= 0,
-> e.g. no "fdma" interrupt in the device tree).
+> No IRQF_NO_AUTOEN is passed, so __setup_irq() starts the interrupt line
+> and installs the action before request_threaded_irq() returns
+> (kernel/irq/manage.c:1773 irq_startup(), :1796 *old_ptr = new).  An
+> interrupt that arrives in that window runs st_fdma_irq_handler() against
+> the zeroed device.  Its first access is
+> fdma_read(fdev, FDMA_INT_STA_OFST), which drivers/dma/st_fdma.h:166
+> expands to readl((fdev)->slim_rproc->peri + 0xFD0), so the handler
+> dereferences slim_rproc before looking at anything else.  An interrupt
+> that arrives after :779 but before :791 reaches the same kind of
+> dereference through fchan->fdev in fchan_read().  Either way the fault is
+> in interrupt context and panics the machine.
 > 
-> Trace from a v7.3 QEMU guest with CONFIG_DEBUG_OBJECTS_TIMERS=y,
-> running the unmodified sparx5 driver as an out-of-tree module: a
-> kretprobe held the probe for 2 s right after register_netdev() while
-> a packet generator drove the xmit path during the hold, and the
-> following appeared in 3/3 runs:
+> Trace from the unmodified driver on a v7.3 KASAN test kernel:
 > 
->  ODEBUG: assert_init not available (active state 0) object: ...
->  WARNING: lib/debugobjects.c:629 at debug_print_object+0xd1/0x120, CPU#1: kworker/1:2/58
+>  BUG: KASAN: null-ptr-deref in st_fdma_irq_handler+0x56/0x4e0 [st_fdma]
+>  Read of size 8 at addr 0000000000000040 by task repro/80
 >  Call Trace:
->   <TASK>
->   debug_object_assert_init+0x1c2/0x250
->   hrtimer_start_range_ns+0x34/0x110
->   sparx5_port_xmit_impl+0x681/0x6e0 [sparx5_switch]
->   dev_hard_start_xmit+0xd5/0x3a0
->   sch_direct_xmit+0x182/0x420
->   </TASK>
+>   <IRQ>
+>   st_fdma_irq_handler+0x56/0x4e0 [st_fdma]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_irq_event+0x59/0xc0
+>   handle_simple_irq+0xdf/0x100
+>   irq_sim_handle_irq+0x165/0x170
+>   </IRQ>
+>  BUG: kernel NULL pointer dereference, address: 0000000000000040
+>  RIP: 0010:st_fdma_irq_handler+0x56/0x4e0 [st_fdma]
+>  Kernel panic - not syncing: Fatal exception in interrupt
 > 
-> Move sparx5_port_inj_timer_setup() in front of register_netdev().  The
-> setup only takes the timer address and a static callback, so it does
-> not depend on anything register_netdev() does; the failure path is
-> unchanged because a timer that has not been started needs no
-> cancellation.
+> 0x40 is the offset of peri in struct st_slim_rproc, and the faulting
+> instruction reads that field first (mov 0x40(%rbx),%rax with rbx zero)
+> before it loads FDMA_INT_STA_OFST from the result.
 > 
-> Found by a static analysis of probe() ordering in network drivers.
+> Move platform_get_irq() and devm_request_irq() after the slim rproc
+> allocation and the channel loop, so the handler is only published once
+> everything it dereferences is set up.  Both new failure paths jump to
+> err_rproc, which releases the slim rproc and the channels; the channel
+> list and the vchan state have been initialised by then, so st_fdma_free()
+> only acts on set-up objects.
 > 
-> Fixes: f3cad2611a77 ("net: sparx5: add hostmode with phylink support")
+> A reproducer is available privately on request.
+> 
+> Fixes: 6b4cd727eaf1 ("dmaengine: st_fdma: Add STMicroelectronics FDMA engine driver support")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/net/ethernet/microchip/sparx5/sparx5_netdev.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  drivers/dma/st_fdma.c | 24 +++++++++++++-----------
+>  1 file changed, 13 insertions(+), 11 deletions(-)
 > 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN, lockdep and
-> CONFIG_DEBUG_OBJECTS_TIMERS=y, with the sparx5 driver built from the
-> unmodified source as an out-of-tree module, bound to a test platform
-> device with a hand-built device node and stubbed memory-mapped
-> registers.  A kretprobe held the probe for 2 s right after
-> register_netdev() and a packet generator drove the xmit path during
-> the hold: the ODEBUG report and the WARNING above appeared in 3/3
-> runs.  With this patch applied the same test gave no report in 1/1 run
-> and the injection timer was only started after being set up.  The
-> natural window without the kretprobe hold was not attempted.
-> checkpatch --strict is clean apart from a false-positive unknown
-> commit id warning for the Fixes: tag.  The order is the same on master
-> b3b75d4f18c4, where the patch applies.
-> 
-> A reproducer is available privately on request.
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
+> st_fdma built as a module from the unmodified v7.3 source.  A kprobe held
+> the probe thread for 3 s right after request_threaded_irq() and an
+> interrupt was injected into that window: the handler dereferenced the
+> zeroed fdev->slim_rproc in 3/3 runs, RIP st_fdma_irq_handler+0x56, CR2
+> 0x40, ending in "Fatal exception in interrupt".  With this patch applied
+> the same injection ran 28 times inside the window and the driver probed to
+> completion in 1/1 run, with no warning and no panic.  The test kernel has
+> CONFIG_REMOTEPROC unset, so the module was linked against a small stub
+> providing st_slim_rproc_alloc(), st_slim_rproc_put(), rproc_boot() and
+> rproc_shutdown(), and the device was provided by a test module; the driver
+> source itself was not modified.  On master only git am and checkpatch
+> --strict were run.
 > 
 
 You sent multiple independent patches, to multiple independent
