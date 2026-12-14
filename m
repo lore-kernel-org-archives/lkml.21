@@ -1,64 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244983;
-	b=b5nyU+f53Ub8oCtqIws/5bkB0vg0Svpr9TOEdXcF8cycGVaJBiJNXWeJe38wsjNEdHk3
-	 ZobohzvYt+09r2JBFYnBYeYaKbz27nyWg/CJp9IwGt3Sny5nnZ4y5RwnIM5sjp6/bW7aH
-	 Wu5PN0yj+/HCUo8B1hb3vskVtMCH1qD2FB86UwhnzKC06H+nYEeQ2x4eBcw7fDFRVxV5a
-	 Sgt6a0NrySM1yKBF6MIf12M9jXKjVQ+ZCrry0Gyr4st5W8yBVTDxrdWTYhlyJ4r+rx6v2
-	 3nOUOtQOMBBVoNs7h+CKRHbp4gBmg2IFaVi36DYQ5L1rNWkIyVXzQMU0Q0c50B28Ngg==
+	t=1797244989;
+	b=nL7k2su7fLWpjg0Nmrg/oeVb4vbHby3Lkj4WqbpRXbieZdEHWLSBj2bmv0rXbeLRUHVw
+	 nCZZ+uZ7RatMUvExkPlgqewJ4Hy9/evji0S/eGAVOmUuwhNwgaRsEtOGwb2tZGtbZVuIj
+	 d6u3UdXfDZDSrUjuWIx+y8PXIADD8emDUlwyziVcopeBCd5jNUHZ5E5fG0zPklKK02/b4
+	 rWUOgY0RzJAZikB7S1X/wIFeBljA8kmggUDx4H9Ciw11u2+h5djCSYGvf9x3sB7uJckiU
+	 3CQGWscoKSZxQEdJ5lscJ0/Hx+ymgWyC/F/9y695Z2nZDLwZsubIQqH68F5v2gpfrjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244983;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=jyvVS2z1BDBXw3vwEGSHhly6/5M8m2x++WMQmsPc0rI=;
-	b=WiG3JyVZqFoMyUktwg9SQSyTZuLOwdfjMWpZkOmQQ+To8cP82AFCqWYwJDrZuksmTK2D
-	 3rUVfsivEFoLu/166C+bEpA0WtTzdb7jI+FhPTuhlUKXtco/R4Blt6y8ppXvDVvqr5mND
-	 Z9ErdQMeYcwDn0JPtcXSYxyzfqx7DfmY9tjXz43VexJiDf+/FGligofwaITg/nSJ8ljxr
-	 YkN9X6PsMY4zwWxvZzYujC5z0FW9sRFjjccF6nkBAOBgntVvRExY4Hci9hDwcjCzKtzmA
-	 WXpiMY++Ka4BOf2DSmFkjTRxZV8cWsOzzkWV/XvbKH4vY6ocExlx8dRgAU38JcEH2fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244989;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=AL6lwcog1Zkq9nB9/AHR9jGF+9uSKHrbYrElm77s/qA=;
+	b=U7sMS0CEFs7XA4ADxssEJTfQtP/I8DGINM26hsTOn7wMM1b3//FZPYNOSpLyTTgwufNV
+	 mNz5KtHW4vIRarT8GY+yDhQkM2DX6rV2TjdC7On/4Fmx3gkDdewzWp0lJzZD8sZxULpyj
+	 USExSgZTWz1eyjgJwIwshxjciwv4KHZq9bBtrWAGd6SrcOS5eNLW1lZfrr9Rqz32SEK1b
+	 hxbDBafpASORJA7VEtVt3sXYtcH0k6PqEdKhmVPbIAIx6QxbMtKm3PxX/b0cn8/R82IPV
+	 CasSt9SsWekoFVlTMCHePVIs+tGoGPvGbz7tXKPZYHDWk4wKdLJ42vY0U5WfxtbjJcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oCA5RbGv;
-	arc=none smtp.remote-ip=95.215.58.219
-Received: from mta1.migadu.com (out-219.mta1.migadu.com [95.215.58.219])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.170
+Received: from out28-170.mail.aliyun.com (out28-170.mail.aliyun.com [115.124.28.170])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00284606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:43:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00284606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oCA5RbGv
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=pGojXbyrUtF+uNgbWJP2VTmEr/E4HlOrcaTAYxCbUOQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797244980; v=1; x=1797849779;
- b=oCA5RbGvXxFneEaiK2k+h9Bx8A75wYjkxhnCxLcUaKNymT11CDp3D2pA8GoIQFzyiL41/vY4
- ZQf2n7KErKjG2JDiqExrxM3RyWnQ20Cz4yOthpw8k/PHVP9Dt+HY6/EuDdIMrSvWGcdZiHNIXKa
- 8mi63fD5OvcVn0dP/kCHJjpQ=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id eb39892432482547;
-	Mon, 14 Dec 2026 10:42:59 +0000
-X-Mizu-Trace-ID: eb39892432482547
-X-Migadu-Flow: FLOW_OUT
-From: xu.xin@linux.dev
-To: xu.xin@linux.dev
-Cc: chengming.zhou@linux.dev,
-	david@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: [PATCH v3 5/6] selftests/ksm: consolidate ksm_stat readers into ksm_get_self_stat()
-Date: Mon, 14 Dec 2026 18:42:49 +0800
-Message-Id: <20261214104249.403873-1-xu.xin@linux.dev>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261214103817.402352-1-xu.xin@linux.dev>
-References: <20261214103817.402352-1-xu.xin@linux.dev>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12C57606A32F;
+	Mon, 14 Dec 2026 10:43:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12C57606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.0671292|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0134643-0.000115836-0.98642;FP=16767207868511903474|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=18;RT=18;SR=0;TI=SMTPD_---.kNYxG2G_1797244974;
+Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kNYxG2G_1797244974 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Mon, 14 Dec 2026 18:42:59 +0800
+From: Kyle Switch <kyle.switch@motor-comm.com>
+To: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	andrew@lunn.ch,
+	hkallweit1@gmail.com,
+	linux@armlinux.org.uk,
+	Frank.Sae@motor-comm.com,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: ming.xu@motor-comm.com,
+	xiaolin.xu@motor-comm.com,
+	jianmin.wang@motor-comm.com
+Subject: [PATCH net-next v30 0/3] net: phy: Add driver for Motorcomm Quad 2.5GbE phy
+Date: Mon, 14 Dec 2026 18:42:51 +0800
+Message-Id: <20261214104254.2019202-1-kyle.switch@motor-comm.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,215 +67,196 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: "Xu Xin (vivo)" <xu.xin@linux.dev>
+This patchset mainly implements the phy8824 driver. The phy8824 is
+an Ethernet PHY that provides one 10G SerDes output to four 2.5G ports.
+The driver mainly covers two application scenarios:
+ 1. external PHY8824
+ 2. PHY8824 embedded in a switch.
+The patchset mainly consists of three parts:
+ 1. the DTS for the phy8824
+ 2. a generic template testmode configuration api.
+ 3. the phy8824 functional functions.
 
-ksm_get_self_zero_pages() and ksm_get_self_merging_pages() both read
-per-mm KSM counters, but from two different places: the former parses
-/proc/self/ksm_stat while the latter reads the separate
-/proc/self/ksm_merging_pages file. All three counters (ksm_zero_pages,
-ksm_merging_pages and ksm_rmap_items) are already reported together in
-/proc/self/ksm_stat, so consolidate the two readers into a single
-ksm_get_self_stat(key) that parses that one file.
+changes in v30
+1) Modify the dts reg validity check in patch1.
+2) Add pma testmode4 dual selection in patch2.
+3) Move the share register to the yt8824_config_utp_top_ext_init_paged
+   interface to avoid repeated configuration in patch3.
+4) Modify the code comments to keep them consistent with the code.
 
-The key is validated against the set of counters the selftest actually
-uses, so a typo cannot silently read the wrong line.
+changes in v29
+1) Add allOf/if-then constraints to the binding so reg is validated against
+   motorcomm,package-mode, instead of only being described in prose.
+2) Optimize the commit message for patch1.
+3) Remove GENMASK() in uapi/linux/mdio.h and replace it with plain hex.
+4) Rename genphy_c45_template_testmode() to genphy_c45_pma_test_mode().
+5) Modify the PHY8824 register layout.
+6) Add utp_shared_initialized to track whether the UTP shared register
+   initialization has completed.
+7) Add package_validated to indicate whether package initialization has
+   actually completed.
 
-No functional change intended.
+changes in v28:
+1) Rebase.
 
-Signed-off-by: Xu Xin (vivo) <xu.xin@linux.dev>
----
- .../selftests/mm/ksm_functional_tests.c       | 26 +++++-----
- tools/testing/selftests/mm/vm_util.c          | 48 ++++++++-----------
- tools/testing/selftests/mm/vm_util.h          |  3 +-
- 3 files changed, 34 insertions(+), 43 deletions(-)
+changes in v27:
+1) Remove unuse macros and "," after yt8824_read_page() and
+   yt8824_write_page().
+2) Modify the function description for yt8824_restore_working_status()
+   and yt8824_config_init().
+3) Add UTP power up operation after init success in yt8824_config_init().
+4) Set sds_initialized to 1 in resume.
 
-diff --git a/tools/testing/selftests/mm/ksm_functional_tests.c b/tools/testing/selftests/mm/ksm_functional_tests.c
-index b60b9af82959..1a4489972ce9 100644
---- a/tools/testing/selftests/mm/ksm_functional_tests.c
-+++ b/tools/testing/selftests/mm/ksm_functional_tests.c
-@@ -85,7 +85,7 @@ static char *__mmap_and_merge_range(char val, unsigned long size, int prot,
- 		return err_map;
- 	}
- 
--	if (ksm_get_self_merging_pages() > 0) {
-+	if (ksm_get_self_stat("ksm_merging_pages") > 0) {
- 		ksft_print_msg("Still pages merged\n");
- 		return err_map;
- 	}
-@@ -144,7 +144,7 @@ static char *__mmap_and_merge_range(char val, unsigned long size, int prot,
- 	 * Check if anything was merged at all. Ignore the zero page that is
- 	 * accounted differently (depending on kernel support).
- 	 */
--	if (val && !ksm_get_self_merging_pages()) {
-+	if (val && !ksm_get_self_stat("ksm_merging_pages")) {
- 		ksft_print_msg("No pages got merged\n");
- 		goto unmap;
- 	}
-@@ -204,7 +204,7 @@ static void test_unmerge_zero_pages(void)
- 
- 	ksft_print_msg("[RUN] %s\n", __func__);
- 
--	if (ksm_get_self_zero_pages() < 0) {
-+	if (ksm_get_self_stat("ksm_zero_pages") < 0) {
- 		ksft_test_result_skip("accessing \"/proc/self/ksm_stat\" failed\n");
- 		return;
- 	}
-@@ -221,7 +221,7 @@ static void test_unmerge_zero_pages(void)
- 
- 	/* Check if ksm_zero_pages is updated correctly after KSM merging */
- 	pages_expected = size / pagesize;
--	if (pages_expected != ksm_get_self_zero_pages()) {
-+	if (pages_expected != ksm_get_self_stat("ksm_zero_pages")) {
- 		ksft_test_result_fail("'ksm_zero_pages' updated after merging\n");
- 		goto unmap;
- 	}
-@@ -234,7 +234,7 @@ static void test_unmerge_zero_pages(void)
- 
- 	/* Check if ksm_zero_pages is updated correctly after unmerging */
- 	pages_expected /= 2;
--	if (pages_expected != ksm_get_self_zero_pages()) {
-+	if (pages_expected != ksm_get_self_stat("ksm_zero_pages")) {
- 		ksft_test_result_fail("'ksm_zero_pages' updated after unmerging\n");
- 		goto unmap;
- 	}
-@@ -244,7 +244,7 @@ static void test_unmerge_zero_pages(void)
- 		*((unsigned int *)&map[offs]) = offs;
- 
- 	/* Now we should have no zeropages remaining. */
--	if (ksm_get_self_zero_pages()) {
-+	if (ksm_get_self_stat("ksm_zero_pages")) {
- 		ksft_test_result_fail("'ksm_zero_pages' updated after write fault\n");
- 		goto unmap;
- 	}
-@@ -683,8 +683,8 @@ static void test_fork_ksm_counters(void)
- 	if (zero_map == MAP_FAILED)
- 		goto unmap;
- 
--	merging_pages = ksm_get_self_merging_pages();
--	zero_pages = ksm_get_self_zero_pages();
-+	merging_pages = ksm_get_self_stat("ksm_merging_pages");
-+	zero_pages = ksm_get_self_stat("ksm_zero_pages");
- 	if (merging_pages < 0 || zero_pages < 0) {
- 		ksft_test_result_skip("Reading KSM counters failed\n");
- 		goto unmap;
-@@ -702,8 +702,8 @@ static void test_fork_ksm_counters(void)
- 
- 	child_pid = fork();
- 	if (!child_pid) {
--		merging_pages = ksm_get_self_merging_pages();
--		zero_pages = ksm_get_self_zero_pages();
-+		merging_pages = ksm_get_self_stat("ksm_merging_pages");
-+		zero_pages = ksm_get_self_stat("ksm_zero_pages");
- 		exit(merging_pages != 0 || zero_pages != 0);
- 	} else if (child_pid < 0) {
- 		ksft_test_result_fail("fork() failed\n");
-@@ -806,7 +806,7 @@ static void test_merge_aged_pairs(void)
- 		goto unmap;
- 	}
- 
--	ksft_test_result(ksm_get_self_merging_pages() == 2 * pairs,
-+	ksft_test_result(ksm_get_self_stat("ksm_merging_pages") == 2 * pairs,
- 			 "Pages aged by smart scan got merged\n");
- unmap:
- 	ksm_stop();
-@@ -828,8 +828,8 @@ static void init_global_file_handles(void)
- 	pagemap_fd = open("/proc/self/pagemap", O_RDONLY);
- 	if (pagemap_fd < 0)
- 		ksft_exit_skip("open(\"/proc/self/pagemap\") failed\n");
--	if (ksm_get_self_merging_pages() < 0)
--		ksft_exit_skip("accessing \"/proc/self/ksm_merging_pages\") failed\n");
-+	if (ksm_get_self_stat("ksm_merging_pages") < 0)
-+		ksft_exit_skip("accessing \"/proc/self/ksm_stat\" failed\n");
- 
- 	pages_to_scan_fd = open("/sys/kernel/mm/ksm/pages_to_scan", O_RDWR);
- 	if (pages_to_scan_fd < 0)
-diff --git a/tools/testing/selftests/mm/vm_util.c b/tools/testing/selftests/mm/vm_util.c
-index 8b245fb65780..daf831e3b75f 100644
---- a/tools/testing/selftests/mm/vm_util.c
-+++ b/tools/testing/selftests/mm/vm_util.c
-@@ -961,13 +961,27 @@ bool detect_huge_zeropage(void)
- 	return enabled;
- }
- 
--long ksm_get_self_zero_pages(void)
-+static const char * const ksm_stat_keys[] = {
-+	"ksm_zero_pages",
-+	"ksm_merging_pages",
-+	"ksm_rmap_items",
-+};
-+
-+long ksm_get_self_stat(const char *key)
- {
- 	int proc_self_ksm_stat_fd;
- 	char buf[200];
--	char *substr_ksm_zero;
-+	char *substr;
- 	size_t value_pos;
- 	ssize_t read_size;
-+	unsigned int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(ksm_stat_keys); i++) {
-+		if (!strcmp(key, ksm_stat_keys[i]))
-+			break;
-+	}
-+	if (i == ARRAY_SIZE(ksm_stat_keys))
-+		return -EINVAL;
- 
- 	proc_self_ksm_stat_fd = open("/proc/self/ksm_stat", O_RDONLY);
- 	if (proc_self_ksm_stat_fd < 0)
-@@ -982,34 +996,12 @@ long ksm_get_self_zero_pages(void)
- 
- 	buf[read_size] = 0;
- 
--	substr_ksm_zero = strstr(buf, "ksm_zero_pages");
--	if (!substr_ksm_zero)
-+	substr = strstr(buf, key);
-+	if (!substr)
- 		return 0;
- 
--	value_pos = strcspn(substr_ksm_zero, "0123456789");
--	return strtol(substr_ksm_zero + value_pos, NULL, 10);
--}
--
--long ksm_get_self_merging_pages(void)
--{
--	int proc_self_ksm_merging_pages_fd;
--	char buf[10];
--	ssize_t ret;
--
--	proc_self_ksm_merging_pages_fd = open("/proc/self/ksm_merging_pages",
--						O_RDONLY);
--	if (proc_self_ksm_merging_pages_fd < 0)
--		return -errno;
--
--	ret = pread(proc_self_ksm_merging_pages_fd, buf, sizeof(buf) - 1, 0);
--	close(proc_self_ksm_merging_pages_fd);
--	if (ret < 0)
--		return -errno;
--	if (!ret)
--		return -EIO;
--	buf[ret] = 0;
--
--	return strtol(buf, NULL, 10);
-+	value_pos = strcspn(substr, "0123456789");
-+	return strtol(substr + value_pos, NULL, 10);
- }
- 
- long ksm_get_full_scans(void)
-diff --git a/tools/testing/selftests/mm/vm_util.h b/tools/testing/selftests/mm/vm_util.h
-index 3c30188fccc4..8cd78a8cc7c1 100644
---- a/tools/testing/selftests/mm/vm_util.h
-+++ b/tools/testing/selftests/mm/vm_util.h
-@@ -195,8 +195,7 @@ static inline uint64_t size_to_shift(uint64_t size)
- void *sys_mremap(void *old_address, unsigned long old_size,
- 		 unsigned long new_size, int flags, void *new_address);
- 
--long ksm_get_self_zero_pages(void);
--long ksm_get_self_merging_pages(void);
-+long ksm_get_self_stat(const char *key);
- long ksm_get_full_scans(void);
- int ksm_wait_full_scans(long nr);
- int ksm_get_smart_scan(void);
+changes in v26:
+1) Rebase
+
+changes in v25:
+1) Correct the naming of some register name macro definitions used for
+phy8824 initialization to follow the conventional naming style.
+
+No functional change.
+
+changes in v24:
+1) Fix the typo during sds init.
+2) Add priv->sds_initialized to indicate whether the SDS extended
+registers shared by the four channels have been initialized.
+
+changes in v23:
+1) Remove meaningless comments in driver.
+2) Using #define to replace magic numbers during PHY8824 init.
+
+changes in v22:
+1) Using motorcomm,package-mode to replace phy-mode in DTS.
+2) The corresponding parsing has also been updated, using
+   "motorcomm,package-mode".
+
+changes in v21:
+patch 1: 1) Add maintainer for motorcomm,yt8824.yaml.
+    2) Using 10g-qxgmii instead of usxgmii.
+patch 3: 1) Change the usxgmii space to serdes space.
+         2) Add lock operation during phy-package init in probe()
+         3) Add check for whether auto-negotiation is enabled
+         when updating the link status in read_status().
+
+changes in v20:
+patch 1: Add phy-mode description in properties in motorcomm,yt8824.yaml
+
+changes in v19:
+patch 2: Replace the int type with the u16 type for test_mode.
+patch 3: 1) Merge yt8824_utp_normal_test_mode_paged() and
+         yt8824_utp_invalid_test_mode_paged() into 
+         yt8824_utp_set_template_test_mode().
+  2) Add a fatal error return when phy-mode is missing in
+         the DTS.
+
+changes in v18:
+1. Split the template_testmode() into a small patch 
+   and optimize the implementation.
+2. Optimize the definition and initialization of 
+   interface_mode by adopting the existing approach.
+
+changes in v17:
+patch 1: Remove redundant description.
+         Use phy-mode instead of motorcomm,interface to describe the
+         interface.
+         Add the required checks.
+patch 2: Use phy-mode to get interface mode.
+         Need return after init configuration is done to avoid falling
+         into the error path.
+
+changes in v16:
+1. Add DTS documentation.
+2. Fix redundant initialization.
+
+changes in v14:
+1. Refactor the error return path to preserve and return the initial error,
+   rather than letting later errors mask it.
+
+changes in v13:
+1. Fix the lock release issue on the error path to prevent potential
+   deadlock or resource leak.
+2. Add a func yt8824_restore_defaults() to restore configuration on
+   the error path,ensuring the hardware/device is left in a known
+   good state upon failure.
+
+changes in v12:
+1. Refactor the yt8824_read_status() function to ensure proper state
+   synchronization between hardware registers and the phy_device structure.
+
+changes in v11:
+1. Clean build_clang warning.
+
+changes in v10:
+1. Within the interface that swaps to the USXGMII reg space,the lock
+   include shared_lock and mdio mutex must remain held throughout 
+   the entire operation and should only be released after all steps
+   have completed.
+2. Improve the template interface in phy-c45.c
+3. Fix the handling of some failure paths.
+
+changes in v9:
+1. Add shared_lock mutex prevents UTPs from interfering with each other 
+   due to swapping reg space.
+
+change in v8:
+1. Clean up format warning.
+2. Fix exception handling code logic based on Sashiko/Gemini.
+3. Remove interrupt/handle function
+
+changes in v7:
+1. Refactor the using of mdio lock
+  In all cases of swapping to the USXGMII side interface, lock the MDIO bus
+  at the beginning, switch to the UTP address space after the operation is
+  completed, and then release the lock.The purpose of doing this is to
+  ensure that it will not affect other UTPs operating in the UTP address
+  space.
+2. Rename YT8824_RSSR_FIBER_SPACE to YT8824_RSSR_USXGMII_SPACE.
+
+changes in v6:
+1. Add  test mode helper in phy-c45.c
+2. Refactor the using of swapping paged for utp and fiber
+
+changes in v5:
+1. Fix diffs issue which caused by unexpected whitespace.
+2. Fix "exceeding 80 columns" warning.
+
+changes in v4:
+1. Remove motorcomm,yt8xxx.yaml, will update in other patch thread
+2. Fix locking issue. Since every interface requires switching of space, 
+   the bus is already locked during the space switching process in
+   phy_select_page(), other operations within the interface cannot 
+   be locked again before unlock in phy_restore_page().
+3. Fix warning log identified during the inspection process using
+   checkpatch.pl.
+4. Fix the way of using common api in phy_package.c
+
+
+changes in v3:
+1. Using common apis defined in phy_package.c to handle shared top
+extend register space.
+2. Add dts demo in motorcomm,yt8xxx.yaml.
+3. Fix unnecessary redundant judgments.
+4. Fix BMCR registers operation using magic number.
+5. Rename function based on its approximate functionality.
+
+changes in v2:
+1. Remove duplicate code and replace it with existing api.
+
+Kyle Switch (3):
+  dt-bindings: net: Document Motorcomm YT8824 PHY package
+  net: phy: add genphy_c45_pma_test_mode() helper
+  net: phy: Add driver for Motorcomm Quad 2.5GbE phy
+
+ .../bindings/net/motorcomm,yt8824.yaml        |  108 +
+ MAINTAINERS                                   |    2 +
+ drivers/net/phy/Kconfig                       |    4 +-
+ drivers/net/phy/motorcomm.c                   | 2160 ++++++++++++++++-
+ drivers/net/phy/phy-c45.c                     |   53 +
+ include/linux/phy.h                           |    1 +
+ include/uapi/linux/mdio.h                     |   22 +
+ 7 files changed, 2347 insertions(+), 3 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+
 -- 
-2.34.1
+2.25.1
 
