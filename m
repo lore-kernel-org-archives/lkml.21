@@ -1,102 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797215139;
-	b=QgmApTbtGdJDHMFcnMFtiEqF72D0dqgAjsqGNs2YBlXWLD8zt59RE0WDLVYaBzmTV9hs
-	 fZbsN4Nk3OqCGr9KJEJLKMtSCikE2n/nrc85Bk05sE3ROZ8XNUNqm3xfgdVD4HQfuNMxi
-	 CqC+YdyhqNTZzmBcPpT/vWDDvzNm9SD2u7TDaYn6z1/+pI8Mt45d/Mdqpmx7ZyeWWfHJS
-	 AeyAEZAQTInruVZbQLPE6jfyWXucgA+zLtLXKaMVOFKfURLn1Yaizl9vh4f0ExlnXhtnj
-	 IrHndv1U3TRDDuUUZObf8KesUSV1tChr2f9gJetUYgseWP41zyZJNqpZlyl1jvBoMng==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797215139;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797215307;
+	b=aJjlolY5C6YQlyFOANMyw2eotPdSH0ZiQ5PnRBIfSn5hC4ARRIdGlSWRCCdwwSpH7v6C
+	 HZCHsritcWWXiWSXMmzTjSwzFFhrnhQmn3SI61+iYVdIPZprGp8bdFp84/dhfLhZJtLXg
+	 L+y/YBRVg6RmQLJTx8+3Ab2qNwKHqf2j24HVQ8tPBGeZxAfALOBXlavUkhmCAqOxn1s2s
+	 rfGfGRSfewKMqKw5dOOkfXqWA1uQfaBep3ko7r3tsF3x6vAoflek1Smgc1doTDnJMpH+2
+	 BMohyp7qYRK+MF3Eh9T+n8I6OdeC1A//+vw1bJPVFS10nelIIshPsAs7Mqzx+dZG0hQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797215307;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=T8gmGoWndlG5BZUz5S1Cn23T5lsg8BIHQHf79y+h3x0=;
-	b=E/TcWlqvSwZVgYh50ZYF+qdRxC2azHm6eysaB74wkJeeLB5UxmDGHS50PHZJq1oA5EcU
-	 PXP/jrz6cuBCzRtgudoXMwdiQv/SevWKpkAMN49OVh7+bbzsFmRc58WJBWmXJPtu0L/Pd
-	 +QEiKfnY/Tjp4riAGv193aOob450ZasNxSUXtSIdfD6m3u52cMqOoOJxHBuQhovI44z8N
-	 EnY81QRcg+0ZsU5mWZy91NeyjT5X0p7ckqbWTDn4GM7cWQmz7lnYCtBswf9NTQCW94Ara
-	 +6W5kUFT9D0qM+xHgH73Z9hP+JMEz2zuuLkV0c6QXZDS9lZNc0UuChPBUeDoNLt5JFA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ctHruieb783KQBPVy41/JJNm6tJdmB/54beegHz7yqw=;
+	b=igbpPqYWMdC/CTOQi4C16bC8c+XQBwqNwqznw66j2fPPSKlR1TzU0lQkRqrPXO6mgp+H
+	 +IxqTY0eHX5Ephxo8mgLaDLYK6+CoyGvdgGIPUySHR6M19QEfMM3ifluR5oStYkiYfopz
+	 m8X5pBWDvvmuhw8RBNo6euIlRJdKrIOjyYNaw7V4ydjljTJerw9pfpeccgejDdVs9UeEo
+	 mQYSPnsCKVYdefE/MtYsQiXW5o/sjGtJkhZY8Am0MVgYGXeV5Q4GoJRD9jGYTVTZ0cZMo
+	 J4+k/5/l8voUwXIsHvA5f6j/vJOVoi7P1TPwwc3EtvlARLAX7rOVi2m2dUK/Eab9SQg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KEzMl2rb;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="J/xz66Sg";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C827606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:25:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C827606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EFB3606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:28:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EFB3606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KEzMl2rb
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-386d1859e1cso2317374eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 18:25:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J/xz66Sg
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc28257948so25934415e9.3
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 18:28:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797215306; cv=none;
+        d=google.com; s=arc-20260327;
+        b=p+l7acZlDXZGsIbLS/4Hwme5WnNyL/LuxTUL/1nfrbr/QzE1wOJbbC66xfo03zpUAp
+         1w7VZk/D7rRDG/cW/+OO1vh854mbN4q3KPDiUucc2BKvCyhTjPBeZ/fBetugs26Uqlb3
+         Lr+J/tc4nmmeM4H2wJ/f+zqG24H+qT3oFTktdX8lpxfVnnnCKwEThp7Nlsm1yJw+NhAi
+         Kbsyra0INZJK552dgFq5eNAPoHdOSUqgdtbvj+cPDv9R8iXxYxJPHwe85j429UD+Wlud
+         a5dDE9gFGpTuBtBhEGFgecubot1Y9kiHYTgr3nysgFEBpWeEYnsR5/tpeNVTkAwqHA3H
+         wClA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ctHruieb783KQBPVy41/JJNm6tJdmB/54beegHz7yqw=;
+        fh=h/wV0AMdXf13Su9gjiL4YiWSuWhWRSuhG8K8JfZw6GE=;
+        b=YBMr3hPsps0iuP+vAM3gt1l/kliw2B0pmZfgYCIKTNkBUPMixZMEuqEmncnm3GYavI
+         LBmFz3cqg2EjxYQSRpdIkesu/Jwegs44/s2OH4rP/HbpBAUD9P8agssQpBqJmEEfcQFC
+         deseYoMkx+tZy/3XoFpGXWGhDxuqqSKKWXyd2colMX0FvH5XybTfTBwwSGq6fSLj90TX
+         bGCpl3Nsqhxda2hMR2mNcl0wk+DV45cs0zrJ4CP7QVZb81OjyKJiWAFtySFOmY9bNOM5
+         G+twPiW4w1SUe36eRLFceVGaaEhS4guXVgYh0gaTpX3NBPs956Hgg6uoVeXUv8RsHV1z
+         qC+w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797215139; x=1797819939; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797215306; x=1797820106; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=T8gmGoWndlG5BZUz5S1Cn23T5lsg8BIHQHf79y+h3x0=;
-        b=KEzMl2rbxh2mAebimz8A+MiIIOc9kgKoEhgGKn7nzQQlZD4oTOurxr7xpUVf0HSUTz
-         Dz5MDsRV1LvZp93br8ZVdeiAugtHMFjyqT63XozXGuPYKC4vbQGEGLlweGK3un+JgYL4
-         Tu7iweVS4kxEA7VIlSmdZ2GmwcHxuv+xXSY8jviKrCGLHfMulaT0WIefRPl5WZmZ3skD
-         CNdw4G0Vc55mHGbJZsRLgk/kxJ3BRADeZfvcJkLzZ72zXeTQUmi1DW2xpOiB840/NWKT
-         PX41t5Sb+nv7iKUbnRdUn71HyqSRLXGIms5BsuTuptX8WuEPUD+yvNNx+p1i45TudTdk
-         7cJg==
+        bh=ctHruieb783KQBPVy41/JJNm6tJdmB/54beegHz7yqw=;
+        b=J/xz66SgyCZ+mrKKCVS/wYGTIEdlfxMC/3W+JZrV9tAbOFP34a5GhykS4rU3eE0UOo
+         UAnvt6LjdgMuizy7tebdbdV0K/HscdEJNhESQNWcwrQV1atb+lFgsl3mjHzMLF/LK6/Z
+         HYYCnvbSb92bHhbb9GH7JZRUkJcn8q3OF9z6n6CvtSi9YmZccLBswZwxXIAQwCS+0Z+d
+         kQM15EItO4bLSXXDt+SDg3po3x92MnvS9C8O6PqYeJGJDiLr8HIk5IITR+ZUhgLUACbK
+         n6DiuAIlvYSOvi1LIPu8T7O2skpYXbFkfOHp6e++SrZVS+ePoZA210ZzDDCxR3dhVTdC
+         6s8A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797215139; x=1797819939;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797215306; x=1797820106;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=T8gmGoWndlG5BZUz5S1Cn23T5lsg8BIHQHf79y+h3x0=;
-        b=lmFaG4nU5ktYsKzJ2eMI11dSymXbWnIQV9x2atffBGeWFzdnHhSDbqDWzIsM5uW2LE
-         qZSkrUs7hVelWawkRR92sj3tLKHm15W7C7dMDGnepGq0weygnDc3tyno6SKM7E7sNKj+
-         oiSTvn2OT8VQ96eNTV0AL0yfhkDaD8+IBlmmo9p+BHIEmsbwj/j3SAp1hQQNKzcYl1iC
-         +Nr5pVWwL5YDYHrbux+oR5CByw82rxnFiZ7fD3e04fiqtyzJ6Br1NIeJP3LUzcU2VQZZ
-         fdqOYsAXcUWVPldapYIEcsYqThl2yL8vvRrWQrJgc97QEN2hGx2JgJyg+00DdTMecRdy
-         Mfgg==
-X-Forwarded-Encrypted: i=1; AL+hErGt47bN0GiH4LD17PHmvrW3o+92ApGSfdXX0vEuNkGBDZjiX1R9MlXvTSH4JdKXSI8TkObnBVLPnbRgMoM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhC/z0w2KnOv0egzB5DwsKEeH63KnadgYsNV0nz0H5kA9B5vd7
-	dGwBmrmOhANWDi8dEJoyhqdW3dotaAd7JvN8trT967+ZUzRnUhxPwx7A
-X-Gm-Gg: AZFdTZc6/w/+WJDCsLoSGBnRNxKgJoGimmzFIAB1goRLYmVjaJEUjifdMxpm3FC0yp9
-	APMjCBNj/dDM5uWXvxhcg04OB5UGjGzZz4IZu4WoFSOx4UOcioN9LPpoJprBFWLbW34uXUz6cxU
-	LgHwaVtvlzfCzuziSab/Szev5HKgVilGOg9xqgN1LpcTPveM0C3FeV9T4rfE+ID/KUsWYYKqttP
-	suBimUoZ7iMxorcnmRte1QFGPVb52KGdYaZB2ij8zIoK5CrfAlrhPRtUV1HGy8yjMMooG6XSK1r
-	JBdN70j+2wSfqF0UzNmiyfIiom4WtP0Ja56EStvWDsd5D3Zu5ZODfyHCW+H5aGIkcqeIinKLvLI
-	AX29E2hkIAr1uIWe/ItKbBqbPJCGclKY/z7dPenW1KdT+od54JjBljtaofvr8LJfZF/QHSvOPKc
-	GJ0m9KsaycbroQTOVfHB9LaBKcpFEbzoaIA1iLWr7keaYyCnetjuQFhBf7VdXGh+FKX687bl1ip
-	LYfQOGoWzgCRmX8ojkrGOkWdeTdYPbCxK3j/7+TY6oGEgCwiUHQ9Gr4owOeAV0FA3GI4q35OYa8
-	frrwlBkeGQaX53w84p6LrD+5oVaxe74Z2pvQZaHdHMmsyYB7XUVVHDPrahHOhQW3bWM3ds9oZU0
-	lc5P1eztsnjysFjkJsrCToyOrDvAo8SRlbDpQOKF6qPctJT6jwrUttGdXrG4E
-X-Received: by 2002:a05:693c:884c:b0:36c:a3ae:936e with SMTP id 5a478bee46e88-389f4879c0amr5201833eec.5.1797215138513;
-        Sun, 13 Dec 2026 18:25:38 -0800 (PST)
-Received: from lenovo (r167-58-115-135.dialup.adsl.anteldata.net.uy. [167.58.115.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7729041sm26966749eec.27.2026.12.13.18.25.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 18:25:37 -0800 (PST)
-From: =?UTF-8?q?Luis=20Felipe=20Dom=C3=ADnguez=20Vega?= <ldominguezvega@gmail.com>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org
-Cc: Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 2/2] hwmon: Add Bitland EC fan driver for Lenovo ThinkBook 16p Gen 2
-Date: Sun, 13 Dec 2026 23:25:21 -0300
-Message-ID: <148ea82940cfbdbedb064eb32b60956c75c26bcb.1797215076.git.ldominguezvega@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1797215076.git.ldominguezvega@gmail.com>
-References: <20261213145730.1770845-1-ldominguezvega@gmail.com> <cover.1797215076.git.ldominguezvega@gmail.com>
+        bh=ctHruieb783KQBPVy41/JJNm6tJdmB/54beegHz7yqw=;
+        b=aOXDF+6P1xd6BUHH7O0mR4DSs38c6Fqh9JxauOiMofkIBSN2KXjhWYicgeGcxtn4q5
+         oem1UJI3BMQHkAQ/rv7zeBy1qIJz4o0zX2VU/MlJG1dZTBIm9LBZXCpfYht6zKF45c1K
+         /T59OOqn50ydqPwdPwt9VbSOJyl32azi82qlH9a1WpoLQUfVKalbSsOTsXRYozfGmVpK
+         fdacHa4ncJcS8gbkwwKOz2xsyUJ/K59M4ut5qjJM8EtC3eyFJTi7JK0z33gNP5IVu0fx
+         5TJ0Qk5KrMfxGpC3eQvxoJepPRUu0O+fj5updq02BknEItabwOWVo9IJWDNNfXd3O44H
+         C9tA==
+X-Forwarded-Encrypted: i=1; AL+hErFet8PeOObiS1v78yzYVYgO2HqkRnoZou5IEL+FS05lm4uOUVebIkzsJrPhE3H9gV04jMpV4sFn/04DXVw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/WbjOX0byxCBzdOMwFPrWZlvfW+BWSJfBt+X3jfb3KqptljLzs
+	BUQBvzHHLiuS0a4VBokaRXPsdLayafzC7c0j0L6KlXEMYZubjYoYd2V+YtDizzYlIjwz2vR6d+A
+	GItU4uXAJ1FdAHp7/pTAIkqNhbyi8XTY=
+X-Gm-Gg: AZFdTZeYe9F/c3tiFu4qq0uteA7zGPC3aJOXGwszUJQANmph8sQe1M3rCpElIAi0Swq
+	xWuIegmHezIQVQlmJrzup7IbnSAxP3c6Njy48pf9oHUNZVj+YVgo6jHGtVlUrm365F/kc2AS0zQ
+	98b8qzbs+1mQCi2vwZwzc+jMPsTd/BIYPVwE4/jMlTD0V1FyD5yhEcqLA0JO4lPXwGp4iEOUyJp
+	XnBIP/0Vyxh0GYQkK8oqqkcaaQ8upJpdK81TQRddNJ1IbO9XW+GlFE7PA2pwyVhLbvWEoTatcmj
+	1lYtMs8wlOzf167RevJgbgJXYRj7PKUT0HpM2xqiWtcqCZAKP4McfJMd5//SIoamW/mRYVXsxug
+	ftJ2TXRw43Mk9w6DUs/rEzUmCAL5hfosYR5POJdfcil45y235sonhTgC8LIBKA2Kv0xdP4gWefV
+	WpsxXz8IKTENHYzLMorgQDIRH5kfsYO7SiYwfi/MdBVIkqYJjixNSQXzkA8iIAX70x3fl57gL/X
+	BhocvOnA4sLyi4=
+X-Received: by 2002:a05:600c:8b35:b0:4bd:83e3:2db4 with SMTP id
+ 5b1f17b1804b1-4bd83e3300fmr13383975e9.18.1797215305623; Sun, 13 Dec 2026
+ 18:28:25 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,460 +106,320 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261211135630.1294602-1-kunwu.chan@gmail.com>
+ <20261211135630.1294602-4-kunwu.chan@gmail.com> <2faeb458ba11ed1e4434eb2d26bd946b3a81ce51@linux.dev>
+In-Reply-To: <2faeb458ba11ed1e4434eb2d26bd946b3a81ce51@linux.dev>
+From: KunWu Chan <kunwu.chan@gmail.com>
+Date: Mon, 14 Dec 2026 10:28:14 +0800
+X-Gm-Features: Aa3M54rspENgjgBHCibqOlHUjD_-ywKXeQGGoI9a3L_YYpwfi6WFxlybOxOo2UM
+Message-ID: <CAN_Opa8iGu-LY+-u8HC-9ub0YKkCitR=ZTj0qfd-ZAL4UU6-Qw@mail.gmail.com>
+Subject: Re: [PATCH v2 03/17] srcu: Try idle expedited GPs in the caller
+To: Zqiang <qiang.zhang@linux.dev>, paulmck@kernel.org
+Cc: dave@stgolabs.net, josh@joshtriplett.org, frederic@kernel.org, 
+	neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com, boqun@kernel.org, 
+	urezki@gmail.com, rostedt@goodmis.org, mathieu.desnoyers@efficios.com, 
+	jiangshanlai@gmail.com, linux-kernel@vger.kernel.org, rcu@vger.kernel.org, 
+	dwmw2@infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Add a hwmon driver for the two fans of the Bitland embedded controller
-on the Lenovo ThinkBook 16p Gen 2 (AMD). It binds to the bitland_ec.fan
-auxiliary device that the bitland-ec platform driver creates only on the
-BIOS and EC firmware release whose EC firmware was analysed, and uses
-the EC RAM helpers from <linux/platform_data/x86/bitland-ec.h>:
+On Sat, Dec 12, 2026 at 11:15=E2=80=AFAM Zqiang <qiang.zhang@linux.dev> wro=
+te:
+>
+> >
+> > Avoid the completion callback round trip for expedited GPs that can
+> > finish in the caller. Disable preemption before trying either mutex.
+> > If the cookie is already complete after taking the locks, return.
+> > Otherwise start the GP, scan each retired rank once and use normal GP
+> > completion. A cookie taken before synchronize_srcu_expedited() must
+> > poll complete when the call returns.
+> >
+> > If either scan misses, the caller has already started a GP. Register
+> > the caller's completion under srcu_gp_mutex before handing that GP to
+> > the worker. Drop the domain's raw spinlock before queueing the work,
+> > while both mutexes still serialize the handoff. This avoids the
+> > irq_work relay, which can wait for a tick on systems without a
+> > self-IPI. The worker takes the completion under srcu_gp_mutex and
+> > signals it after GP-end processing. The caller checks its original
+> > cookie without queueing a callback that needs a later GP.
+> >
+> > When the caller completes a SMALL GP, try to lock the boot CPU's
+> > callback list. Skip queueing callback work only if the trylock
+> > succeeds and the callback count is zero.
+> >
+> > Suggested-by: Paul E. McKenney <paulmck@kernel.org>
+> > Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
+> > ---
+> > Changes in v2
+> >  - On a scan miss, queue the GP worker directly and wait for the
+> >  original GP.
+> >  - After a caller-completed SMALL GP, skip callback work only if
+> >  the caller gets the boot CPU's callback lock and finds the list empty
+> >
+> >  include/linux/srcutree.h | 1 +
+> >  kernel/rcu/srcutree.c | 156 +++++++++++++++++++++++++++++++++++++--
+> >  2 files changed, 151 insertions(+), 6 deletions(-)
+> >
+> > diff --git a/include/linux/srcutree.h b/include/linux/srcutree.h
+> > index 332d228da2700..cd2cdb79ffeee 100644
+> > --- a/include/linux/srcutree.h
+> > +++ b/include/linux/srcutree.h
+> > @@ -81,6 +81,7 @@ struct srcu_usage {
+> >  struct mutex srcu_cb_mutex; /* Serialize CB preparation. */
+> >  raw_spinlock_t __private lock; /* Protect counters and size state. */
+> >  struct mutex srcu_gp_mutex; /* Serialize GP work. */
+> > + struct completion *srcu_gp_waiter; /* Handoff waiter, under GP mutex.=
+ */
+> >  atomic_t srcu_atomic_gp_flag; /* Serialize atomic GP work. */
+> >  unsigned long srcu_gp_seq; /* Grace-period seq #. */
+> >  unsigned long srcu_gp_seq_needed; /* Latest gp_seq needed. */
+> > diff --git a/kernel/rcu/srcutree.c b/kernel/rcu/srcutree.c
+> > index 16b1a6b677e13..ba379545023df 100644
+> > --- a/kernel/rcu/srcutree.c
+> > +++ b/kernel/rcu/srcutree.c
+> > @@ -588,6 +588,25 @@ static unsigned long srcu_readers_unlock_idx(struc=
+t srcu_struct *ssp, int idx, u
+> >  return sum;
+> >  }
+> >
+> > +/*
+> > + * Check the inactive rank once under srcu_gp_mutex. Retirement limits
+> > + * late increments for the wrap bound in srcu_readers_active_idx_check=
+().
+> > + * Reject SLOWGP even without PROVE_RCU.
+> > + */
+> > +static bool srcu_readers_inactive_check(struct srcu_struct *ssp)
+> > +{
+> > + int idx =3D !(ssp->srcu_ctrp - &ssp->sda->srcu_ctrs[0]);
+> > + unsigned long rdm;
+> > + unsigned long unlocks;
+> > +
+> > + lockdep_assert_held(&ssp->srcu_sup->srcu_gp_mutex);
+> > + unlocks =3D srcu_readers_unlock_idx(ssp, idx, &rdm);
+> > + if (rdm & SRCU_READ_FLAVOR_SLOWGP)
+> > + return false;
+> > + smp_mb(); /* A, pairs with the readers' B and C. */
+> > + return srcu_readers_lock_idx(ssp, idx, false, unlocks);
+> > +}
+> > +
+> >  /*
+> >  * Return true if the number of pre-existing readers is determined to
+> >  * be zero.
+> > @@ -992,6 +1011,7 @@ static void srcu_schedule_cbs_snp(struct srcu_stru=
+ct *ssp, struct srcu_node *snp
+> >  static void __srcu_gp_end(struct srcu_struct *ssp, bool is_atomic, int=
+ ss_state)
+> >  {
+> >  unsigned long cbdelay =3D 1;
+> > + bool caller_small =3D ss_state =3D=3D SRCU_SIZE_SMALL;
+> >  bool cbs;
+> >  bool last_lvl;
+> >  int cpu;
+> > @@ -1030,8 +1050,15 @@ static void __srcu_gp_end(struct srcu_struct *ss=
+p, bool is_atomic, int ss_state)
+> >  if (ss_state < 0)
+> >  ss_state =3D smp_load_acquire(&sup->srcu_size_state); /* Size-state pu=
+blication. */
+> >  if (!is_atomic && ss_state < SRCU_SIZE_WAIT_BARRIER) {
+> > - srcu_schedule_cbs_sdp(per_cpu_ptr(ssp->sda, get_boot_cpu_id()),
+> > - cbdelay);
+> > + sdp =3D per_cpu_ptr(ssp->sda, get_boot_cpu_id());
+> > + cbs =3D true;
+> > + /* Order the empty check after GP completion and against enqueue. */
+> > + if (caller_small && raw_spin_trylock_irqsave_rcu_node(sdp, flags)) {
+> > + cbs =3D rcu_segcblist_n_cbs(&sdp->srcu_cblist) !=3D 0;
+> > + raw_spin_unlock_irqrestore_rcu_node(sdp, flags);
+> > + }
+> > + if (cbs)
+> > + srcu_schedule_cbs_sdp(sdp, cbdelay);
+> >  } else if (!is_atomic) {
+> >  idx =3D rcu_seq_ctr(gpseq) % ARRAY_SIZE(snp->srcu_have_cbs);
+> >  srcu_for_each_node_breadth_first(ssp, snp) {
+> > @@ -1098,10 +1125,21 @@ static void __srcu_gp_end(struct srcu_struct *s=
+sp, bool is_atomic, int ss_state)
+> >
+> >  static void srcu_gp_end(struct srcu_struct *ssp, bool is_atomic)
+> >  {
+> > - /* Prevent more than one additional grace period. */
+> > - if (!is_atomic)
+> > - mutex_lock(&ssp->srcu_sup->srcu_cb_mutex);
+> > + struct completion *waiter =3D NULL;
+> > + struct srcu_usage *sup =3D ssp->srcu_sup;
+> > +
+> > + if (!is_atomic) {
+> > + lockdep_assert_held(&sup->srcu_gp_mutex);
+> > + /* Prevent more than one additional grace period. */
+> > + mutex_lock(&sup->srcu_cb_mutex);
+> > + /* Detach the waiter before dropping srcu_gp_mutex. */
+> > + waiter =3D sup->srcu_gp_waiter;
+> > + if (waiter)
+> > + sup->srcu_gp_waiter =3D NULL;
+> > + }
+> >  __srcu_gp_end(ssp, is_atomic, SRCU_GP_END_CURRENT_SIZE);
+> > + if (waiter)
+> > + complete(waiter);
+> >  }
+> >
+> >  /*
+> > @@ -1693,8 +1731,110 @@ void call_srcu(struct srcu_struct *ssp, struct =
+rcu_head *rhp,
+> >  EXPORT_SYMBOL_GPL(call_srcu);
+> >
+> >  /*
+> > - * Helper function for synchronize_srcu() and synchronize_srcu_expedit=
+ed().
+> > + * Try to complete a reader-free GP in the caller. On a scan miss,
+> > + * hand the started GP to the worker and wait for its completion.
+> > + * Take both mutexes before GP start to exclude an older callback tail=
+.
+> > + * Disable preemption across both mutexes to keep the GP moving.
+> >  */
+> > +static bool srcu_expedited_fastpath(struct srcu_struct *ssp, struct co=
+mpletion *completion)
+> > +{
+> > + unsigned long cookie, delay, flags;
+> > + int cpu;
+> > + int ss_state;
+> > + struct srcu_usage *sup =3D ssp->srcu_sup;
+> > +
+> > + if (!srcu_init_done || rcu_scheduler_active !=3D RCU_SCHEDULER_RUNNIN=
+G ||
+> > + (READ_ONCE(ssp->srcu_reader_flavor) & SRCU_READ_FLAVOR_SLOWGP))
+> > + return false;
+> > +
+> > + /* Pending callbacks are a hint to use the worker. */
+> > + for_each_possible_cpu(cpu)
+> > + if (rcu_segcblist_n_cbs(&per_cpu_ptr(ssp->sda, cpu)->srcu_cblist))
+> > + return false;
+> > +
+> > + /* Reader hint. Ordered scans follow GP start. */
+> > + if (srcu_readers_active(ssp))
+> > + return false;
+> > + cookie =3D get_state_synchronize_srcu(ssp);
+> > +
+> > + preempt_disable();
+> > + if (!mutex_trylock(&sup->srcu_gp_mutex))
+> > + goto out_preempt;
+> > + if (!mutex_trylock(&sup->srcu_cb_mutex))
+> > + goto out_gp;
+> > + raw_spin_lock_irqsave_rcu_node(sup, flags);
+> > + if (poll_state_synchronize_srcu(ssp, cookie)) {
+> > + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+> > + mutex_unlock(&sup->srcu_cb_mutex);
+> > + mutex_unlock(&sup->srcu_gp_mutex);
+> > + preempt_enable();
+> > + return true;
+> > + }
+> > +
+> > + ss_state =3D smp_load_acquire(&sup->srcu_size_state); /* See init_src=
+u_struct_nodes(). */
+> > + /* Keep per-CPU sequence maintenance in the normal driver. */
+> > + if (rcu_seq_state(READ_ONCE(sup->srcu_gp_seq)) !=3D SRCU_STATE_IDLE |=
+|
+> > + ULONG_CMP_LT(sup->srcu_gp_seq, sup->srcu_gp_seq_needed) ||
+> > + !((sup->srcu_gp_seq + RCU_SEQ_GP) & counter_wrap_check) ||
+> > + (ss_state !=3D SRCU_SIZE_SMALL && ss_state !=3D SRCU_SIZE_BIG)) {
+> > + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+> > + goto out_cb;
+> > + }
+> > +
+> > + smp_store_release(&sup->srcu_gp_seq_needed, cookie); /* See srcu_funn=
+el_gp_start(). */
+> > + WRITE_ONCE(sup->srcu_gp_seq_needed_exp, cookie);
+> > + srcu_gp_start(ssp);
+> > + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+> > +
+> > + /* Match the scan and flip order in srcu_advance_state(). */
+> > + if (!srcu_readers_inactive_check(ssp))
+> > + goto out_reschedule;
+> > +
+> > + srcu_flip(ssp);
+> > + raw_spin_lock_irqsave_rcu_node(sup, flags);
+> > + rcu_seq_set_state(&sup->srcu_gp_seq, SRCU_STATE_SCAN2);
+> > + sup->srcu_n_exp_nodelay =3D 0;
+> > + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+> > +
+> > + if (!srcu_readers_inactive_check(ssp))
+> > + goto out_reschedule;
+> > +
+> > + /*
+> > + * Contention can set ALLOC during a SMALL GP. Both states queue
+> > + * callbacks on the boot CPU. Leave allocation to the worker.
+> > + */
+> > + __srcu_gp_end(ssp, false, ss_state);
+> > + preempt_enable();
+> > + return poll_state_synchronize_srcu(ssp, cookie);
+> > +
+> > +out_reschedule:
+> > + /* Only the caller that started this GP can register here. */
+> > + init_completion(completion);
+> > + sup->srcu_gp_waiter =3D completion;
+> > + /*
+> > + * Queue the work after dropping the domain's raw spinlock. Both
+> > + * mutexes still protect the handoff. This avoids the irq_work
+> > + * relay, which can wait for a tick on systems without a self-IPI.
+> > + */
+> > + raw_spin_lock_irqsave_rcu_node(sup, flags);
+> > + delay =3D srcu_get_delay(ssp);
+> > + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+> > + queue_delayed_work(rcu_gp_wq, &sup->work, !!delay);
+> > + mutex_unlock(&sup->srcu_cb_mutex);
+> > + mutex_unlock(&sup->srcu_gp_mutex);
+> > + preempt_enable();
+> > + wait_for_completion(completion);
+> > + return poll_state_synchronize_srcu(ssp, cookie);
+> > +
+> > +out_cb:
+> > + mutex_unlock(&sup->srcu_cb_mutex);
+> > +out_gp:
+> > + mutex_unlock(&sup->srcu_gp_mutex);
+> > +out_preempt:
+> > + preempt_enable();
+> > + return false;
+>
+> Do we also use 'return poll_state_synchronize_srcu(ssp, cookie)' instead =
+of 'return false' here ?
+>
 
- - fan[1-2]_input reports the fan speed in RPM (EC RAM 0x8830/0x8832,
-   big-endian, clamped at 4000 by the firmware). The EC updates the two
-   bytes separately, so the reading is retried until the high byte is
-   stable.
- - pwm[1-2] reports the current duty (0x1805/0x1804) scaled by the PWM
-   cycle (0x1841) to 0-255.
- - pwm[1-2]_enable switches each fan between the EC fan curve (2) and
-   full speed (0) through the duty overrides at 0x883E/0x883F. A lower
-   manual duty is deliberately not offered: once an override is set,
-   the EC firmware has no thermal fallback and only sleep or power-off
-   clears it. Suspend, shutdown and unbinding return both fans to the
-   EC curve; from shutdown onwards further writes are refused under the
-   hwmon lock, so a racing write cannot leave a fan at full speed across
-   a reboot.
+Thanks Zqiang.
 
-Tested on a ThinkBook 16p G2 ACH (20YM) with BIOS GXCN50WW: switching a
-fan to full speed raises its duty to 255 and its reading to the
-firmware's 4000 RPM cap, and switching back returns it to the EC curve;
-values other than 0 and 2 are rejected; unloading this driver, or the
-platform driver while this one is bound, returns a fan at full speed to
-the EC curve, and the driver rebinds when the platform driver is loaded
-again. The suspend and shutdown fan reset was not tested on hardware.
-Built with W=1 and checked with sparse and checkpatch --strict.
+Paul, could you please fold this into 03/17 on your dev branch
+and add Zqiang's Suggested-by tag? I can send a fixup if that's
+easier.
 
-Tool use: this driver and changelog were produced by an AI coding
-assistant, Claude Opus 5.5 through Claude Code, working interactively
-with the submitter, who directed the work, ran every hardware test
-above, reviewed the code and is responsible for it. Its code was moved
-out of the platform driver of earlier versions, which Claude Fable 5.2
-reviewed for correctness and security (its findings on suspend and
-shutdown handling are addressed here).
+Suggested-by: Zqiang <qiang.zhang@linux.dev>
 
-Signed-off-by: Luis Felipe Domínguez Vega <ldominguezvega@gmail.com>
----
- Documentation/hwmon/bitland-ec-hwmon.rst |  45 ++++
- Documentation/hwmon/index.rst            |   1 +
- MAINTAINERS                              |   3 +
- drivers/hwmon/Kconfig                    |  12 +
- drivers/hwmon/Makefile                   |   1 +
- drivers/hwmon/bitland-ec-hwmon.c         | 281 +++++++++++++++++++++++
- 6 files changed, 343 insertions(+)
- create mode 100644 Documentation/hwmon/bitland-ec-hwmon.rst
- create mode 100644 drivers/hwmon/bitland-ec-hwmon.c
+ out_preempt:
+        preempt_enable();
+-       return false;
++       return poll_state_synchronize_srcu(ssp, cookie);
+ }
 
-diff --git a/Documentation/hwmon/bitland-ec-hwmon.rst b/Documentation/hwmon/bitland-ec-hwmon.rst
-new file mode 100644
-index 000000000..008870233
---- /dev/null
-+++ b/Documentation/hwmon/bitland-ec-hwmon.rst
-@@ -0,0 +1,45 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+Kernel driver bitland-ec-hwmon
-+==============================
-+
-+Supported systems:
-+
-+  * Lenovo ThinkBook 16p Gen 2 (AMD, "ThinkBook 16p G2 ACH") with BIOS
-+    GXCN50WW (EC firmware release 1.50)
-+
-+Author: Luis Felipe Domínguez Vega <ldominguezvega@gmail.com>
-+
-+Description
-+-----------
-+
-+This driver reports the two fans of the Bitland embedded controller found
-+on the Lenovo ThinkBook 16p Gen 2, and can switch each fan between the EC
-+fan curve and full speed. It binds to the auxiliary device created by the
-+``bitland-ec`` platform driver, which only creates it on the BIOS and EC
-+firmware release listed above; see
-+Documentation/admin-guide/laptops/bitland-ec.rst.
-+
-+The fan state lives in EC RAM outside the ACPI EC address space and is read
-+and written through vendor EC commands. The EC firmware has no thermal
-+fallback once a manual duty override is set, so the driver only offers full
-+speed or the EC curve, never a lower manual duty.
-+
-+Sysfs entries
-+-------------
-+
-+The hwmon device is named ``bitland_ec``.
-+
-+======================= ==== ================================================
-+fan[1-2]_input          RO   Fan speed in RPM. The EC firmware clamps the
-+                             reading at 4000 RPM, so any higher speed reads
-+                             as 4000.
-+pwm[1-2]                RO   Current PWM duty, 0-255.
-+pwm[1-2]_enable         RW   ``2``: the EC fan curve drives the fan
-+                             (default). ``0``: full speed. No other value is
-+                             accepted.
-+======================= ==== ================================================
-+
-+After switching back to ``2`` the EC lowers the duty one step at a time,
-+which takes about 40 seconds. Suspend, shutdown and unloading the driver
-+return both fans to the EC curve; set ``0`` again after resume if needed.
-diff --git a/Documentation/hwmon/index.rst b/Documentation/hwmon/index.rst
-index 199ca7962..11fe0ee8d 100644
---- a/Documentation/hwmon/index.rst
-+++ b/Documentation/hwmon/index.rst
-@@ -55,6 +55,7 @@ Hardware Monitoring Kernel Drivers
-    axiado-tsadc
-    bcm54140
-    bel-pfe
-+   bitland-ec-hwmon
-    bpa-rs600
-    cgbc-hwmon
-    chipcap2
-diff --git a/MAINTAINERS b/MAINTAINERS
-index b0692b921..92d718bc9 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -4784,8 +4784,11 @@ F:	block/bfq-*
- BITLAND EC DRIVER
- M:	Luis Felipe Domínguez Vega <ldominguezvega@gmail.com>
- L:	platform-driver-x86@vger.kernel.org
-+L:	linux-hwmon@vger.kernel.org
- S:	Maintained
- F:	Documentation/admin-guide/laptops/bitland-ec.rst
-+F:	Documentation/hwmon/bitland-ec-hwmon.rst
-+F:	drivers/hwmon/bitland-ec-hwmon.c
- F:	drivers/platform/x86/bitland-ec.c
- F:	include/linux/platform_data/x86/bitland-ec.h
- 
-diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
-index 18c682e1a..def84ea4a 100644
---- a/drivers/hwmon/Kconfig
-+++ b/drivers/hwmon/Kconfig
-@@ -2866,6 +2866,18 @@ config SENSORS_ASUS_EC
- 	  This driver can also be built as a module. If so, the module
- 	  will be called asus_ec_sensors.
- 
-+config SENSORS_BITLAND_EC
-+	tristate "Bitland EC fans on the Lenovo ThinkBook 16p Gen 2"
-+	depends on BITLAND_EC
-+	help
-+	  If you say yes here you get fan speed and PWM duty monitoring,
-+	  and switching each fan between full speed and the EC fan curve,
-+	  for the Bitland embedded controller of the Lenovo ThinkBook 16p
-+	  Gen 2 (AMD).
-+
-+	  This driver can also be built as a module. If so, the module
-+	  will be called bitland-ec-hwmon.
-+
- config SENSORS_HONOR_FMI
- 	tristate "HONOR FMI-XX fan monitor"
- 	depends on X86 && ACPI
-diff --git a/drivers/hwmon/Makefile b/drivers/hwmon/Makefile
-index d4c345ed7..6fb8ea28c 100644
---- a/drivers/hwmon/Makefile
-+++ b/drivers/hwmon/Makefile
-@@ -11,6 +11,7 @@ obj-$(CONFIG_SENSORS_ACPI_POWER) += acpi_power_meter.o
- obj-$(CONFIG_SENSORS_ATK0110)	+= asus_atk0110.o
- obj-$(CONFIG_SENSORS_ASUS_EC)	+= asus-ec-sensors.o
- obj-$(CONFIG_SENSORS_ASUS_WMI)	+= asus_wmi_sensors.o
-+obj-$(CONFIG_SENSORS_BITLAND_EC)	+= bitland-ec-hwmon.o
- obj-$(CONFIG_SENSORS_HONOR_FMI)	+= honor-fmi.o
- obj-$(CONFIG_SENSORS_HP_WMI)	+= hp-wmi-sensors.o
- 
-diff --git a/drivers/hwmon/bitland-ec-hwmon.c b/drivers/hwmon/bitland-ec-hwmon.c
-new file mode 100644
-index 000000000..f082e219a
---- /dev/null
-+++ b/drivers/hwmon/bitland-ec-hwmon.c
-@@ -0,0 +1,281 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Fan monitoring and full-speed control for the Bitland embedded controller
-+ * of the Lenovo ThinkBook 16p Gen 2
-+ *
-+ * Binds to the auxiliary device created by the bitland-ec platform driver,
-+ * which only creates it on the machine and EC firmware analysed.
-+ *
-+ * EC RAM:
-+ *   0x8830-31 / 0x8832-33  fan 1 / fan 2 speed in RPM, big-endian. The
-+ *                          firmware clamps the reading at 4000.
-+ *   0x883E / 0x883F        fan 1 / fan 2 duty override. 0 selects the EC
-+ *                          fan curve; any other value makes the EC drive
-+ *                          the PWM at min(value, cycle).
-+ *   0x1805 / 0x1804        fan 1 / fan 2 PWM duty, 0x1841 PWM cycle.
-+ *
-+ * Only full speed (0xFF) or the EC curve (0x00) is ever written to the
-+ * overrides. A lower manual duty is deliberately not supported: once an
-+ * override is set the EC firmware has no thermal fallback, and only sleep
-+ * or power-off clears it.
-+ */
-+
-+#include <linux/array_size.h>
-+#include <linux/auxiliary_bus.h>
-+#include <linux/cleanup.h>
-+#include <linux/device.h>
-+#include <linux/err.h>
-+#include <linux/errno.h>
-+#include <linux/hwmon.h>
-+#include <linux/minmax.h>
-+#include <linux/mod_devicetable.h>
-+#include <linux/module.h>
-+#include <linux/platform_data/x86/bitland-ec.h>
-+#include <linux/pm.h>
-+#include <linux/types.h>
-+
-+#define BITLAND_EC_FAN_OVERRIDE_FULL	0xFF
-+#define BITLAND_EC_FAN_OVERRIDE_AUTO	0x00
-+#define BITLAND_EC_PWM_ENABLE_FULL	0
-+#define BITLAND_EC_PWM_ENABLE_AUTO	2
-+#define BITLAND_EC_PWM_CYCLE		0x1841
-+
-+static const u16 bitland_ec_fan_rpm[] = { 0x8830, 0x8832 };
-+static const u16 bitland_ec_fan_override[] = { 0x883E, 0x883F };
-+static const u16 bitland_ec_fan_duty[] = { 0x1805, 0x1804 };
-+
-+struct bitland_ec_hwmon {
-+	struct device *hwmon;
-+	bool shutdown;		/* set under the hwmon lock; no more fan writes */
-+};
-+
-+static int bitland_ec_set_fan_override(int channel, u8 val)
-+{
-+	u16 addr = bitland_ec_fan_override[channel];
-+	u8 back;
-+	int ret;
-+
-+	ret = bitland_ec_write(addr, val);
-+	if (ret)
-+		return ret;
-+
-+	ret = bitland_ec_read(addr, &back);
-+	if (ret)
-+		return ret;
-+
-+	return back == val ? 0 : -EIO;
-+}
-+
-+/* The EC updates the two bytes separately; re-read until the high byte is stable. */
-+static int bitland_ec_read_rpm(int channel, long *val)
-+{
-+	u16 addr = bitland_ec_fan_rpm[channel];
-+	unsigned int tries = 3;
-+	u8 hi, lo, hi2;
-+	int ret;
-+
-+	do {
-+		ret = bitland_ec_read(addr, &hi);
-+		if (ret)
-+			return ret;
-+		ret = bitland_ec_read(addr + 1, &lo);
-+		if (ret)
-+			return ret;
-+		ret = bitland_ec_read(addr, &hi2);
-+		if (ret)
-+			return ret;
-+	} while (hi != hi2 && --tries);
-+
-+	if (hi != hi2)
-+		return -EIO;
-+
-+	*val = (hi2 << 8) | lo;
-+	return 0;
-+}
-+
-+/* Current PWM duty scaled to the hwmon 0-255 range. */
-+static int bitland_ec_read_pwm(int channel, long *val)
-+{
-+	u8 duty, cycle;
-+	int ret;
-+
-+	ret = bitland_ec_read(bitland_ec_fan_duty[channel], &duty);
-+	if (ret)
-+		return ret;
-+	ret = bitland_ec_read(BITLAND_EC_PWM_CYCLE, &cycle);
-+	if (ret)
-+		return ret;
-+
-+	*val = cycle ? min(255, duty * 255 / cycle) : 0;
-+	return 0;
-+}
-+
-+static umode_t bitland_ec_hwmon_is_visible(const void *drvdata,
-+					   enum hwmon_sensor_types type,
-+					   u32 attr, int channel)
-+{
-+	switch (type) {
-+	case hwmon_fan:
-+		return attr == hwmon_fan_input ? 0444 : 0;
-+	case hwmon_pwm:
-+		if (attr == hwmon_pwm_input)
-+			return 0444;
-+		if (attr == hwmon_pwm_enable)
-+			return 0644;
-+		return 0;
-+	default:
-+		return 0;
-+	}
-+}
-+
-+static int bitland_ec_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
-+				 u32 attr, int channel, long *val)
-+{
-+	u8 override;
-+	int ret;
-+
-+	switch (type) {
-+	case hwmon_fan:
-+		if (attr == hwmon_fan_input)
-+			return bitland_ec_read_rpm(channel, val);
-+		break;
-+	case hwmon_pwm:
-+		switch (attr) {
-+		case hwmon_pwm_input:
-+			return bitland_ec_read_pwm(channel, val);
-+		case hwmon_pwm_enable:
-+			/* Report the EC state: resume clears the override. */
-+			ret = bitland_ec_read(bitland_ec_fan_override[channel], &override);
-+			if (ret)
-+				return ret;
-+			*val = override ? BITLAND_EC_PWM_ENABLE_FULL : BITLAND_EC_PWM_ENABLE_AUTO;
-+			return 0;
-+		default:
-+			break;
-+		}
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	return -EOPNOTSUPP;
-+}
-+
-+static int bitland_ec_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
-+				  u32 attr, int channel, long val)
-+{
-+	struct bitland_ec_hwmon *data = dev_get_drvdata(dev);
-+
-+	if (type != hwmon_pwm || attr != hwmon_pwm_enable)
-+		return -EOPNOTSUPP;
-+
-+	/* The hwmon core holds the hwmon lock, which shutdown also takes. */
-+	if (data->shutdown)
-+		return -ESHUTDOWN;
-+
-+	switch (val) {
-+	case BITLAND_EC_PWM_ENABLE_FULL:
-+		return bitland_ec_set_fan_override(channel, BITLAND_EC_FAN_OVERRIDE_FULL);
-+	case BITLAND_EC_PWM_ENABLE_AUTO:
-+		return bitland_ec_set_fan_override(channel, BITLAND_EC_FAN_OVERRIDE_AUTO);
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static const struct hwmon_ops bitland_ec_hwmon_ops = {
-+	.is_visible = bitland_ec_hwmon_is_visible,
-+	.read = bitland_ec_hwmon_read,
-+	.write = bitland_ec_hwmon_write,
-+};
-+
-+static const struct hwmon_channel_info *const bitland_ec_hwmon_info[] = {
-+	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT, HWMON_F_INPUT),
-+	HWMON_CHANNEL_INFO(pwm,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE),
-+	NULL
-+};
-+
-+static const struct hwmon_chip_info bitland_ec_chip_info = {
-+	.ops = &bitland_ec_hwmon_ops,
-+	.info = bitland_ec_hwmon_info,
-+};
-+
-+static void bitland_ec_fans_auto(struct device *dev)
-+{
-+	unsigned int ch;
-+
-+	for (ch = 0; ch < ARRAY_SIZE(bitland_ec_fan_override); ch++)
-+		if (bitland_ec_set_fan_override(ch, BITLAND_EC_FAN_OVERRIDE_AUTO))
-+			dev_warn(dev, "fan %u left at full speed\n", ch + 1);
-+}
-+
-+static void bitland_ec_fans_auto_action(void *dev)
-+{
-+	bitland_ec_fans_auto(dev);
-+}
-+
-+static int bitland_ec_hwmon_probe(struct auxiliary_device *auxdev,
-+				  const struct auxiliary_device_id *id)
-+{
-+	struct device *dev = &auxdev->dev;
-+	struct bitland_ec_hwmon *data;
-+	int ret;
-+
-+	data = devm_kzalloc_obj(dev, *data);
-+	if (!data)
-+		return -ENOMEM;
-+
-+	/* Registered first so it runs after the hwmon device is gone. */
-+	ret = devm_add_action_or_reset(dev, bitland_ec_fans_auto_action, dev);
-+	if (ret)
-+		return ret;
-+
-+	data->hwmon = devm_hwmon_device_register_with_info(dev, "bitland_ec", data,
-+							   &bitland_ec_chip_info, NULL);
-+	if (IS_ERR(data->hwmon))
-+		return PTR_ERR(data->hwmon);
-+
-+	auxiliary_set_drvdata(auxdev, data);
-+	return 0;
-+}
-+
-+/* The firmware clears the overrides on S3; do it for every sleep state. */
-+static int bitland_ec_hwmon_suspend(struct device *dev)
-+{
-+	bitland_ec_fans_auto(dev);
-+	return 0;
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(bitland_ec_hwmon_pm_ops, bitland_ec_hwmon_suspend, NULL);
-+
-+/* Block further fan writes, then restore the EC curve, under the hwmon lock. */
-+static void bitland_ec_hwmon_shutdown(struct auxiliary_device *auxdev)
-+{
-+	struct bitland_ec_hwmon *data = auxiliary_get_drvdata(auxdev);
-+
-+	guard(hwmon_lock)(data->hwmon);
-+	data->shutdown = true;
-+	bitland_ec_fans_auto(&auxdev->dev);
-+}
-+
-+static const struct auxiliary_device_id bitland_ec_hwmon_id_table[] = {
-+	{ .name = "bitland_ec." BITLAND_EC_AUX_FAN },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(auxiliary, bitland_ec_hwmon_id_table);
-+
-+static struct auxiliary_driver bitland_ec_hwmon_driver = {
-+	.driver = {
-+		.pm = pm_sleep_ptr(&bitland_ec_hwmon_pm_ops),
-+	},
-+	.probe = bitland_ec_hwmon_probe,
-+	.shutdown = bitland_ec_hwmon_shutdown,
-+	.id_table = bitland_ec_hwmon_id_table,
-+};
-+module_auxiliary_driver(bitland_ec_hwmon_driver);
-+
-+MODULE_AUTHOR("Luis Felipe Domínguez Vega <ldominguezvega@gmail.com>");
-+MODULE_DESCRIPTION("Bitland EC fan driver for the Lenovo ThinkBook 16p Gen 2");
-+MODULE_LICENSE("GPL");
--- 
-2.56.1
 
+Thanks,
+Kunwu
+
+> Thanks
+> Zqiang
+>
+>
+> > +}
+> > +
+> >  static void __synchronize_srcu(struct srcu_struct *ssp, bool do_norm)
+> >  {
+> >  struct rcu_synchronize rcu;
+> > @@ -1716,6 +1856,10 @@ static void __synchronize_srcu(struct srcu_struc=
+t *ssp, bool do_norm)
+> >  }
+> >  might_sleep();
+> >  check_init_srcu_struct(ssp, false);
+> > +
+> > + if (!do_norm && srcu_expedited_fastpath(ssp, &rcu.completion))
+> > + return;
+> > +
+> >  init_completion(&rcu.completion);
+> >  init_rcu_head_on_stack(&rcu.head);
+> >  __call_srcu(ssp, &rcu.head, wakeme_after_rcu, do_norm);
+> > --
+> > 2.43.0
+> >
