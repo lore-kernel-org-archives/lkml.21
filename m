@@ -1,96 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.35
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797277824;
-	b=2fDi2QAgPNVF2hibZuLk3EmyaIgQ8fCcWJI4FVikGWIow/XkhXwYahirJYq6sE5y2HAT
-	 zqj1d6A5u/5scFYbGWEMZRm/oXrh3OnhcO4hrrePyATXeY29wUdz2eYLGrHHsonRhc/s3
-	 HYOW8EUQZ/BjW2Hxsnt1itm0orGImibvGIYPpiTokkGZIof5yf+tCj/SHHwzWHeLwvdp2
-	 dBUJ9UGiBTWgRp+4MMVmdAHKOClmnNHe/sgPLlDvYWymRb/8nhTvoxkGwqp3DU1NJK4Fj
-	 aR58QjIlifAWVZd0eYjzPG17tcWLACMoqKODKdYnEQaTmSpYFvwY7IwnqZ2arYn15yQ==
+	t=1797277829;
+	b=aarHHxlOPCionEmdZWHuTre2BsoNcsePfYRst8txeiHVMOJ6mp0qoqF+9sqLMOqqs2nj
+	 MtWMH2NBvTyLZ0EX2VGFhRzRqDG3Xr6/2muwObNE5beOrDNK4q0hgEYVVUm7/sZqmO7UF
+	 bOxm/TfbS5ip+dBPAbhAIbliSR4U+fiw1QCx0a9F31GjEzAWfS+dk7rO2jLGDN3drkVe+
+	 OQau6MlCHUnBMqa6nkEgNDAUCCrwwwuO61mZ2OE1hI2DqDZ5MPBtdrK6YR4M+vQijbGL1
+	 mAB2jZL+SOGv95bPtz9PQ2AcwBqNoMSpXWKOws5BdzQIN2X0bFl4ms9+H69YUbY5/WA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797277824;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=72vCHsi0UL/27+27WA1Kw4bfHNTD3eQS5ecnXIsGAxg=;
-	b=44u6Ctz6rY2cINNw1oPFQtTVgF3cOe+lcJK3ZWJMl97r7LXazwq4/ctxwHbN1syDj9vA
-	 O5rZP7ENXwW3fMDyiapi1ZuvtBrt2umukqjxnc6iH0OiLDQ/ERqQnsRzcEJ2nO5px+puP
-	 ne0XrjC3PoD2iO7tzB7xQC/nisGDfwMVtlYttP/j1DMLSwAttVDaz3hSVfnwv/DHOkDeI
-	 n6+iQosWeRRtONBo6UXnAzgJPHiP97o81NZw7o+IyAFOMtXB9KBq5sioj9cgKQdrg5+R/
-	 KDbOOBV0d7JAJbJpgBBmzt2Mto572qtfJt0tStHA3t8yqzsqymbOD86yO/mQLc/N9Lw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797277829;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=ATMDWR6CaBPLnzFvgwFxpVzhJkPGhH7weaUUqP6OPtU=;
+	b=DnsM1PiEHgdCqrTjenPtHFCfhz7UqPb1kpBVVCPb6MwwQwZUF+QmDdOIE621+YUuA64+
+	 AuJhTNzCvfVRL4ihVCDUCItXuRhDPG+3AuVHRXGwF7h6eQnKDTSkWoI+019QndFm3jOWI
+	 /ZAm+B8cdG1NKM9POCoawxyMte9lkaBCRNExUDvKt0t3Zk/MXqJSmIAhZciqfKhg07lWe
+	 dBgwNGqc7dYhEvoS2yV7mCxGtoxCRS4nG1WcqTnb7jpqdXaOPznnGzSW0JutMCRDn6jMG
+	 eWPumtcz0x9MjQmtTRkKHjhxcJsNG5/nZY7didKSBoXwYnORRP+TcvhXZsqVp6diOdA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="DxE/+pM8";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.35
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010035.outbound.protection.outlook.com [52.101.201.35])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=uber.com;
+	spf=fail smtp.mailfrom=uber.com;
+	dkim=pass header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b=V1XnKAES;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
+Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B2D4606A321;
-	Mon, 14 Dec 2026 19:50:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B2D4606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67C5F606A322
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:50:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67C5F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=uber.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=uber.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=DxE/+pM8
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cI6TQF9pvnrK9iln5ZoDgooCFGg2UZNs+EM7+X9ExeQF2I1SUt9ASh4JqRtKhiF3is3ftgdibHWWCZOMsZF61p7zAXv4OlujxI+jTX9iObbmyGvXXL2e3kCfo22o0sIUi/Q8RutXw8NplewGO60dVZNvWzdjb5LZuOM82ahHaxALNf+z7kZHChmFhp/bxQG0vo7HqTa3+KqTe0T4BRfPucKjYYfdjUhOrB6AsJ4aPmht/KLZ0htF2ODWm0fRbui31idwcqASgJVyo/M+YOjBetgg+0rK3L4yNFPM1VAox8xc44/LO27XigbMwhdayTk5/l1ejmaq534uL5QM9619Cw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=72vCHsi0UL/27+27WA1Kw4bfHNTD3eQS5ecnXIsGAxg=;
- b=bcGyF9A4bjpKxNGmToKz/4GFRS6yEKdYOeSwnZlt1jYzPu2NHWf72sqByg+dMudVHtQsJ6TjQF4CzejeZciO9URzOVuyX8kLdVwpnczAJK25s0Ft9WDxTgTCjcwgy8sk+JzBLmcX/bUJza9XPAzTlTMhiDy3BmXTd6h5DNB4Q5dU3Mo7vliDq2PEKYGSK4Aqd7qAd649e3inxJfx5XkzWsZd5T1+DZr1ccRwu+nM9F6jSxrl6AGfK9DUqIT4WgzUqJthRjyCyj7oiZdQECDzODK9BJDGvXEKR09jUvjcaikELiAGhajYYCu8CuQCOWSvbvZBD9sSjYr8xP87MJeJcw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=davemloft.net smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=72vCHsi0UL/27+27WA1Kw4bfHNTD3eQS5ecnXIsGAxg=;
- b=DxE/+pM8jMvGlB1jdJ/t0oiBAzGHWhOETsZMkKQzDOTLNhmqvstiHazm2C6FVRVUnKnZc0V/Y/9daS5Qu6bFnsuHyBo67Bpd50ZqTYwnCDDStvJ4UvKVnzXr2zbpDqYaCZKtlnZ5nkaNxSLgMk8S3BG+qkUVjTT6yrRCEYyN+jA=
-Received: from BN0PR08CA0025.namprd08.prod.outlook.com (2603:10b6:408:142::10)
- by MW4PR12MB7438.namprd12.prod.outlook.com (2603:10b6:303:219::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Mon, 14 Dec
- 2026 19:50:14 +0000
-Received: from MN1PEPF000793FF.namprd05.prod.outlook.com
- (2603:10b6:408:142:cafe::12) by BN0PR08CA0025.outlook.office365.com
- (2603:10b6:408:142::10) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
- 14 Dec 2026 19:50:11 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- MN1PEPF000793FF.mail.protection.outlook.com (10.167.249.201) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 19:50:11 +0000
-Received: from [10.11.96.223] (10.180.168.240) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 14 Dec
- 2026 13:50:08 -0600
-From: "Nikhil P. Rao" <nikhil.rao@amd.com>
-Date: Mon, 14 Dec 2026 19:49:29 +0000
-Subject: [PATCH net v3 2/4] ionic: fix device info register reads racing
- the BAR unmap on PCI reset
+	dkim=pass (1024-bit key) header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b=V1XnKAES
+Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b10d24345dso33685217b3.3
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:50:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797277828; cv=none;
+        d=google.com; s=arc-20260327;
+        b=b+oAVDuWj+/ePbpompIRR5IaF00LkKg5GOKj1A2921Y15xird2YH4FghXKUGqNstSj
+         oxmyDJM+tF6Iz4VVoleH7yn60wrOOhIxO4rm9EqflVfdRxxTFdWpPjGB4fth2cqRTlfX
+         G3u+Oz2neaQIZFIriMK8PrZSIz+r9w4tvwgPH2IxKW2zhIpqFaPCbVvGpGpeP5cpWu9t
+         0X1+wE6ZhMnAOCXIDPmHswMW5r2K5SZJwDi/S0ZXI7lL58+VOdobX67QkngqxQHmHaDB
+         CiInxcegOvoUEzkApxI2t4eAFOyDy7EU7zke5P93sIOckuxv858ikgcW1sEGQQIUAJUT
+         XpaA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=ATMDWR6CaBPLnzFvgwFxpVzhJkPGhH7weaUUqP6OPtU=;
+        fh=xKQ3JamlOD54b1hbZ4lZthgw9JPDFGYY/ExJGguIg1U=;
+        b=ge5eGAd/Uu3AaYUgmEdniUfS2utE38STd66BEPq0wYqsyZIA8yxLNXfRmXZnJzX4jz
+         yuhHusXUuBsTyk+Yb/YRdXtQ07w19egVVgfRf4hbUQRxvyWSoEbkLPHKTzlIrLKz0OmI
+         K+j1tGd5udMdDVvro4gXheo3qBYZd9wqfCaDk6p6v0lzErnk/tdMn/tDBEKj0fJZ617t
+         eJ1xzh8ZPhRd1auWfQeE2zPqHbvm80NfDcfs/tRtk6ZRoGKnmrGVdO4RmH8kmLAnOD1b
+         eGKf12BzM/PZYaJw2BSz/w4w69DvVuhKRNfBSgfroeMYPwNfw6pGF7J09DmWz7NAYtV+
+         loVw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=uber.com; s=google; t=1797277828; x=1797882628; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ATMDWR6CaBPLnzFvgwFxpVzhJkPGhH7weaUUqP6OPtU=;
+        b=V1XnKAESBaCl8V5GcVME951xBAO5jWYTEG1DoiXMtqJWhzItG3i0tkfbpRpprKWWL/
+         NxUBtM6srLy2UI9V8Ckl6fZG7LNuF6SfJzOmNZZEH2Bv9w1m6iPc39YjKqNexTO5fYJN
+         2OGL2pLcjQ9/ukFg/eEZJKkyBaDez29LWE3V0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797277828; x=1797882628;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ATMDWR6CaBPLnzFvgwFxpVzhJkPGhH7weaUUqP6OPtU=;
+        b=Wqb7p32dtVEWAch5wK/L8d7TpF8cynmI76+4Lu78G2XqRg4aMl9cyRrIomNjZcjHUv
+         woGs48BQXvkRv9K8PGWEMWqNAAqWuIqDpkeYK1/2xZtgS96SMq/HyCZWZLURAZ+Hi0R5
+         bEH2sakF2SLGkKPcRtdRGbSXAzdz9LqB+wJLTToYdMBi0+ee7KNT/JBxiK3X2CwM61Dn
+         JCP+wsjTTPTt1iwCy8CbP0M89F04jcTA9cy1ztZldsxD2qVKKSEGuJRFP7WxgDsJFp70
+         O/KqlndFLyine1OKoKlNYY9LnxP/ayTsfVu+rhOGsfAcLKkTF8fB34ObNtGFs1WQy4er
+         ZDzw==
+X-Forwarded-Encrypted: i=1; AL+hErFMcmfQDw+LNouCMhZQBRZA8CsxhKT6xKkh46TyQKJSmEakIdAwzx5wjY0W7urSU1o7MfScOiuXv/a0DHY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7+sErfa8+Kqn4xRnI/JzF+fArM/gBoTsUSM9v4q7QkjCPdSDb
+	Ej4SbKRdefHx/ihG5OiSr84ejJHjRFs9+D4DdB7XSqsF82dfYTterkHzqwqg0CjvUtlDNmlMEN2
+	f1yQQZv8AkhyRHYBHkFIzbgg1PyQw70FnsJ7vh4YSMg==
+X-Gm-Gg: AZFdTZfpLmcEvKhaIxa4cnC5xJtUQNgpzWNoDEElgr+2aWnc/nwkJ6qDile+30SjMgT
+	Da4+Tdln3EVLitsnDtui9ewahlIDjEod8bAKPslf9A9+Tj4dZP0axtA5DtYcpDVklno5/s+M0Z5
+	zF4aHHQ1m+eGnXUSHp9E/xLBlurW3pvAFnisa/2yzk5lwNJSIr7NHMppnDQUkmfxme/YGz5yUI7
+	kNM5P47V8EJLftbSC7Q2aTylDDGkPWWYmAfI1Uz8kaUdRwakNrcI1fLNRxQJDHUQY/3OukWxRxt
+	pFfHh7bN8MGFTwE8UNOYkCiPNLEEIgGUU88WoCaiMKSBWysH8Vf6rDGhS3ALSVZct7hgA3cagVI
+	yzqCLOKOR2C5iWZzrLEPnc8IpbNoN0+RLgie+upYxql/SAXqnSvxdOVkTI9U9HWMjHvqDrqI=
+X-Received: by 2002:a05:690e:4785:20b0:67d:a4e2:eccd with SMTP id
+ 956f58d0204a3-68067e47beemr2072968d50.101.1797277827927; Mon, 14 Dec 2026
+ 11:50:27 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,206 +100,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261214-b4-pr60-v3-2-2dacf1c4d348@amd.com>
-References: <20261214-b4-pr60-v3-0-2dacf1c4d348@amd.com>
-In-Reply-To: <20261214-b4-pr60-v3-0-2dacf1c4d348@amd.com>
-To: Brett Creeley <brett.creeley@amd.com>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>
-CC: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Eric Joyner
-	<eric.joyner@amd.com>, Abhijit Gangurde <abhijit.gangurde@amd.com>, "Allen
- Hubbe" <allen.hubbe@amd.com>, "Nikhil P. Rao" <nikhil.rao@amd.com>
-X-Mailer: b4 0.15.2
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
- (10.181.42.218)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MN1PEPF000793FF:EE_|MW4PR12MB7438:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5988f14d-49ba-4059-75fb-08df5a1b76d5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|376014|82310400026|18002099003|22082099003|10067099003|261026135527099003|261022075727099003|261021123027099003|261022113327099003|261022105027099003|261021130227099003|261021133027099003|261021135927099003|261028144727099003|261022115727099003|261026140227099003|261021121427099003|261026121527099003|261102123227099003|261026130827099003|261009223027099003|6133799003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	DNZWa/EY9ZD7utssGOx27Q8YJylQJqC5ELSmhYqDs4OfmwB/CNNUm0ux3I0Ha+Dz7UQXMhLmnN3iSjOZPxgbb1FEwmZNJcJBNNHeTXBWHNxYOU6AWHomI/QfOmeVvQ17PwW6OWQNCUQR+aeq0ri0LJ4kKfZh0gAz2F2uQzBx6MmIyQ/M7NaflysnDl9a5gbRyh9i8gJAolR4rLCguz7EOeG7boFrRXetoWaQUd2WSuAvicy8QMF/oMdbcKZHkJ4RvHYN5onrrwXflrrz+3WdPdIs9rhi8qvT8gMTA/cLWF/xX58wS1qBAO38KFbVbQItw+GQP7YLoyObtPy2ciOlCPSZeeUgRvU8NMv0DCl5B6qgJhtOnpmsnsEF3LJavluFIqeio+XpozJIN248o2zETQle84VOuq9se/hgwLDWLwjrWFZwBTADYU4rHdyDZg/1tCwKcfEBcpCE0DVYHNJFnWyRsUQWnexE62PjKAnYbArcJMCRKNpgXpswId2/3Mxp4YelNdtljMJ7XEM1FeHqiaipxVO/+9Ft815mJDf3TMXBMkKUDCjojyphgfvp+i3slUs3TCMR17m3/7UHXN8I3smJPrTdtRHzTkRFiiyNB6W/J00adY312f/bXdKvivPOD9ahiIJ9IByuZzOLxxwuaV7ElvVKgG+WCmqV/9ZN4x0KgXtKaH0cQczJs1VkCR0FM1KDt5LBD1OVh5RVVdu/rw==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(82310400026)(18002099003)(22082099003)(10067099003)(261026135527099003)(261022075727099003)(261021123027099003)(261022113327099003)(261022105027099003)(261021130227099003)(261021133027099003)(261021135927099003)(261028144727099003)(261022115727099003)(261026140227099003)(261021121427099003)(261026121527099003)(261102123227099003)(261026130827099003)(261009223027099003)(6133799003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	7pQ944nDf99A3vUS/iV0giLt2HgzOXJt1gTLVuuQ3EW0qO9Y0CxvaJhLvEegDkTZa4JTSW0h1CbfTq777w8oggCO+rSP3BAdgtY0Fa0tgnvib8kwe5S/4b38sG3YE5rNTFBC5pqvIvpnL+Lz3WaUYyvKaTpKIGDoKDzi16brywfQemBig0SZqOCfwSBWkTRB0Wp9xU27/y6mjrnKT/92ljiBbfdUOSCBKvFfkunZdnSXK2FcyYj6OGY2NJGG16SeV6Jz/lEeswd6ruhXZ4FGYIjpXi0LBV9D32GTaHDZB8QnolHudV8otrY7IAzytTdz9DhzACGqt6QZWYCV6YKI7H7o5dmgLpDghQMWevaczKzodYwv2lBZb4U7+iltHKFGpC3MRUNBQ1lLKquH64GcVCIUOQy1Kk7ZnYXQ4xWC4A+v7m73yERTi0Ve2HrKqpu2
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 19:50:11.3771
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5988f14d-49ba-4059-75fb-08df5a1b76d5
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MN1PEPF000793FF.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB7438
+References: <20261214182919.602130-1-irogers@google.com> <20261214182919.602130-14-irogers@google.com>
+In-Reply-To: <20261214182919.602130-14-irogers@google.com>
+From: Alireza Haghdoost <haghdoost@uber.com>
+Date: Mon, 14 Dec 2026 11:50:11 -0800
+X-Gm-Features: Aa3M54rwe4IfxvdNh-XFibLpUrNl2qU9ttWhLNSZwkdCdDIviDhsClR4JcZyzcc
+Message-ID: <CA+w=M=Qypn3dR_8CbeNpVZdDgDpBBpvxtyPuTJTL4-Sxfpx1zg@mail.gmail.com>
+Subject: Re: [PATCH v13 13/15] perf symbol: Cache and validate symtab file
+ when loading lazy names
+To: Ian Rogers <irogers@google.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-ionic_clear_pci() clears idev.dev_info_regs and unmaps BAR0 while
-lockless readers that only NULL-check it can still be running: the
-firmware status and heartbeat checks and the ethtool register dump. A
-PCI reset can unmap the BAR between their check and their read.
+Hi Ian,
 
-The readers run in atomic context (the watchdog timer, and
-ionic_adminq_post() under adminq_lock), so protect the pointer with RCU
-rather than a lock. The pointer is __iomem and sparse allows only one
-address space, so the RCU accessors are open-coded.
+On Mon, Dec 14, 2026 at 10:29 AM Ian Rogers wrote:
+> dso__load_symbol_names() previously rebuilt the path via
+> dso__get_filename() and called open(filename, O_RDONLY | O_CLOEXEC) on
+> every lazy symbol lookup without verifying that the reopened file still
+> matched the ELF binary opened by symsrc__init().
 
-Reproduced on an AMD Pensando NIC, on a kernel with KASAN and lockdep,
-by holding ethtool -d between the dev_info_regs check and its read with
-a test-only kprobe module while a PCI reset ran, flushing the local TLB
-so the stale mapping faults: without this patch the read faults, with
-it the reset waits for the reader.
+Thanks for v13 and for dropping lazy-by-default. I ran the perf script
+workload on the 338 MiB binary again, since you asked about the pread64
+count. Here are base, v13, and Namhyung's v4 DSO data cache series [1],
+all with --lazy-load-symbols:
 
-Fixes: a79b559e99be ("ionic: add FLR recovery support")
-Fixes: 219e183272b4 ("ionic: no fw read when PCI reset failed")
-Reported-by: sashiko-bot@kernel.org # Running on a local machine
-Reviewed-by: Brett Creeley <brett.creeley@amd.com>
-Signed-off-by: Nikhil P. Rao <nikhil.rao@amd.com>
----
- .../net/ethernet/pensando/ionic/ionic_bus_pci.c    |  3 ++-
- drivers/net/ethernet/pensando/ionic/ionic_dev.c    | 28 +++++++++++++---------
- drivers/net/ethernet/pensando/ionic/ionic_dev.h    |  1 +
- .../net/ethernet/pensando/ionic/ionic_ethtool.c    | 10 ++++++--
- 4 files changed, 28 insertions(+), 14 deletions(-)
+                    base         v13          Namhyung v4
+  time              1.9-2.2 s    0.78 s       2.0-2.2 s
+  max RSS           182 MiB      170 MiB      182 MiB
+  openat            1,223        3,686        52
+  pread64           891,775      2,444        891,182
 
-diff --git a/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c b/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
-index 49941fc6bbc4..07bc61d6f964 100644
---- a/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
-+++ b/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
-@@ -218,12 +218,13 @@ static int ionic_sriov_configure(struct pci_dev *pdev, int num_vfs)
- static void ionic_clear_pci(struct ionic *ionic)
- {
- 	if (ionic->num_bars) {
--		ionic->idev.dev_info_regs = NULL;
-+		WRITE_ONCE(ionic->idev.dev_info_regs, NULL);
- 		mutex_lock(&ionic->dev_cmd_lock);
- 		ionic->idev.dev_cmd_regs = NULL;
- 		mutex_unlock(&ionic->dev_cmd_lock);
- 		ionic->idev.intr_status = NULL;
- 		ionic->idev.intr_ctrl = NULL;
-+		synchronize_rcu();
- 
- 		ionic_unmap_bars(ionic);
- 		pci_release_regions(ionic->pdev);
-diff --git a/drivers/net/ethernet/pensando/ionic/ionic_dev.c b/drivers/net/ethernet/pensando/ionic/ionic_dev.c
-index bd41bbcd37a0..5ec5af41141a 100644
---- a/drivers/net/ethernet/pensando/ionic/ionic_dev.c
-+++ b/drivers/net/ethernet/pensando/ionic/ionic_dev.c
-@@ -410,7 +410,9 @@ int ionic_dev_setup(struct ionic *ionic)
- 	}
- 
- 	mutex_lock(&ionic->dev_cmd_lock);
--	idev->dev_info_regs = bar->vaddr + IONIC_BAR0_DEV_INFO_REGS_OFFSET;
-+	/* Pairs with READ_ONCE() in the RCU readers of dev_info_regs */
-+	smp_store_release(&idev->dev_info_regs,
-+			  bar->vaddr + IONIC_BAR0_DEV_INFO_REGS_OFFSET);
- 	idev->dev_cmd_regs = bar->vaddr + IONIC_BAR0_DEV_CMD_REGS_OFFSET;
- 	mutex_unlock(&ionic->dev_cmd_lock);
- 	idev->intr_status = bar->vaddr + IONIC_BAR0_INTR_STATUS_OFFSET;
-@@ -477,21 +479,17 @@ void ionic_dev_teardown(struct ionic *ionic)
- /* Devcmd Interface */
- static bool __ionic_is_fw_running(struct ionic_dev *idev, u8 *status_ptr)
- {
-+	union ionic_dev_info_regs __iomem *info_regs;
- 	u8 fw_status;
- 
--	if (!idev->dev_info_regs) {
--		if (status_ptr)
--			*status_ptr = 0xff;
--		return false;
--	}
-+	rcu_read_lock();
-+	info_regs = READ_ONCE(idev->dev_info_regs);
-+	fw_status = info_regs ? ioread8(&info_regs->fw_status) : 0xff;
-+	rcu_read_unlock();
- 
--	fw_status = ioread8(&idev->dev_info_regs->fw_status);
- 	if (status_ptr)
- 		*status_ptr = fw_status;
- 
--	/* firmware is useful only if the running bit is set and
--	 * fw_status != 0xff (bad PCI read)
--	 */
- 	return (fw_status != 0xff) && (fw_status & IONIC_FW_STS_F_RUNNING);
- }
- 
-@@ -502,6 +500,7 @@ bool ionic_is_fw_running(struct ionic_dev *idev)
- 
- int ionic_heartbeat_check(struct ionic *ionic)
- {
-+	union ionic_dev_info_regs __iomem *info_regs;
- 	unsigned long check_time, last_check_time;
- 	struct ionic_dev *idev = &ionic->idev;
- 	struct ionic_lif *lif = ionic->lif;
-@@ -598,7 +597,14 @@ int ionic_heartbeat_check(struct ionic *ionic)
- 	if (time_before(check_time, last_check_time + DEVCMD_TIMEOUT * 2 * HZ))
- 		return 0;
- 
--	fw_hb = ioread32(&idev->dev_info_regs->fw_heartbeat);
-+	rcu_read_lock();
-+	info_regs = READ_ONCE(idev->dev_info_regs);
-+	if (!info_regs) {
-+		rcu_read_unlock();
-+		return -ENXIO;
-+	}
-+	fw_hb = ioread32(&info_regs->fw_heartbeat);
-+	rcu_read_unlock();
- 	fw_hb_ready = fw_hb != idev->last_fw_hb;
- 
- 	/* early FW version had no heartbeat, so fake it */
-diff --git a/drivers/net/ethernet/pensando/ionic/ionic_dev.h b/drivers/net/ethernet/pensando/ionic/ionic_dev.h
-index 4b3e244e6bbb..6e2366663b48 100644
---- a/drivers/net/ethernet/pensando/ionic/ionic_dev.h
-+++ b/drivers/net/ethernet/pensando/ionic/ionic_dev.h
-@@ -154,6 +154,7 @@ struct ionic_devinfo {
- };
- 
- struct ionic_dev {
-+	/* RCU: cleared before BAR0 unmap */
- 	union ionic_dev_info_regs __iomem *dev_info_regs;
- 	union ionic_dev_cmd_regs __iomem *dev_cmd_regs;
- 	struct ionic_hwstamp_regs __iomem *hwstamp_regs;
-diff --git a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-index d899e44c3902..1360a3dfb7c6 100644
---- a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-+++ b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-@@ -91,6 +91,7 @@ static int ionic_get_regs_len(struct net_device *netdev)
- static void ionic_get_regs(struct net_device *netdev, struct ethtool_regs *regs,
- 			   void *p)
- {
-+	union ionic_dev_info_regs __iomem *info_regs;
- 	struct ionic_lif *lif = netdev_priv(netdev);
- 	struct ionic_dev *idev;
- 	unsigned int offset;
-@@ -99,12 +100,17 @@ static void ionic_get_regs(struct net_device *netdev, struct ethtool_regs *regs,
- 	regs->version = IONIC_DEV_CMD_REG_VERSION;
- 
- 	idev = &lif->ionic->idev;
--	if (!idev->dev_info_regs)
-+	rcu_read_lock();
-+	info_regs = READ_ONCE(idev->dev_info_regs);
-+	if (!info_regs) {
-+		rcu_read_unlock();
- 		return;
-+	}
- 
- 	offset = 0;
- 	size = IONIC_DEV_INFO_REG_COUNT * sizeof(u32);
--	memcpy_fromio(p + offset, lif->ionic->idev.dev_info_regs->words, size);
-+	memcpy_fromio(p + offset, info_regs->words, size);
-+	rcu_read_unlock();
- 
- 	offset += size;
- 	size = IONIC_DEV_CMD_REG_COUNT * sizeof(u32);
+Output is identical across all three and matches eager. Eager RSS is
+unchanged at 332 MiB.
 
--- 
-2.43.0
+The big win is 14/15. Nearly all of those preads came from the alias
+pass. Keeping duplicate exported symbols lazy while reading the
+remaining aliases from the in-memory string tables fixes that and
+drops RSS by 12 MiB.
 
+On this workload, though, openat triples from 1,223 to 3,686. 14/15
+keeps more exported symbols lazy, so more distinct symbols trigger
+lazy lookups. 13/15 doubles the opens per lookup: an O_PATH open
+followed by a /proc/self/fd reopen.
+
+13/15 also rewrites the same function as Namhyung's 24/26 ("perf
+symbols: Use dso data cache in dso__load_symbol_names()"). His patch
+reads through the cached data fd instead of reopening, also avoiding
+repeated DEBUGLINK re-parsing. 13/15 does not apply on top of his v4.
+14/15 conflicts with his 24/26 too, since 24/26 changed
+read_symbol_names() to take a read callback.
+
+In my opinion, the two series complement each other: his 24 removes
+the per-lookup opens and your 14 removes the alias-pass preads. Would
+it make sense to drop 13 (perhaps keeping the is_regular_file() chroot
+fix) and rebase 14 on his series? If you still want the FIFO/symlink
+check, the data cache open might be a good place for it, since it would
+run once per open and cover the other data cache users as well.
+
+I'd also second the procfs point raised earlier: without procfs
+mounted, the /proc/self/fd reopen fails and lazy names show up as
+[unknown]. Perhaps dso__can_reopen_symtab() could return false when
+procfs__mountpoint() is NULL, so perf falls back to eager loading.
+
+[1] https://lore.kernel.org/linux-perf-users/20261214000421.407395-1-namhyung@kernel.org/
+
+Thanks
+Alireza
