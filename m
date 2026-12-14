@@ -1,162 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.20.94
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797259827;
-	b=qdeYlY54zagVmg/Q5WS1gY6KZ7c/5ben7bOCUBNlYgioJFpUHGjsjH4Ujs5mS6c+wdbe
-	 hJo99I3+j0caKD9bddkGFlwxvRpbbFyKMp27TxTKX+Gl1R4vvZMzC3AwwjLvRZ+9Uj0ps
-	 p0LJqk/ninbp3sPsbr+f9OPfVj3Bsi9ifOZpg403UrJkuvXIVyLjHEVYXcKlPKam+v92K
-	 rUv+knSPgJcB8j7Khd1WUv4itclHf9smt9+z7+UyJCL0oEQntfn1LCePJ72WmYgOD9Kz0
-	 Yjz9aR9n8rGfXI8LjBSdKkZv1c4ISSEAQqhA+FyovPBG+GFPigsOSQRnLQ5uialZ2RA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259827;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=JzcP30Y8I3IGtpaPML635z82OneBh7LrobEnxDrrdNI=;
-	b=47WNY8+qvQx7wdJWTY/rIjzDuZg9V31uLr/S7h2V4h4NvHGOiHG2amtHZUwZu/Wv4adI
-	 MqJ67PwPh/ipljv3u+pf1lyEx6w7frsffRvmy+g8CqtKix26G4yIh8UWti9OS/dcByHkV
-	 Qs40dUV5hpSY07VsSTmB8nMdsid6wZEGI+siU2F+nwNj19/fPa4SYBdp2BeqOTRXvM5aZ
-	 ZISkm2gcPn0WCO2OULHi2VbQKB/LgF88yuLwYytYO+aGF+l3Pt2lvS0WW+BkCOXC2b1Eb
-	 fj32m/cWiO10qKG3dPBHmxpKPw6sHVN6PrhG34w1P1ttaK4aql0jDRUQwH8nxA8wvSw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=LMn20qyL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.20.94
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazolkn19013094.outbound.protection.outlook.com [52.103.20.94])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797259842;
+	b=BDFjzhPBA/DOkMbUMzzX5LkSctYi0C6ap4y1lD/i876fEXWofdQFys37qxPeS2Va5+hT
+	 3NNHdFFMFB2XxEf2Hqh6K8vNZNkxCmFw1nptLh+ryVRCs6EHi8Ei0UMTkVsBptVsDYaBv
+	 INXQo1bAA2ZERzWheV9Dq/Wx+HTf8MwqS6eAdqc52373jxdmg8V60reNAZF9wNEW3P69s
+	 lMcm1WeA4ZHIHB8UjibWSIhR0ZVjV7vv0lrXbD5LVHUTyV5xXmHBBy0KkaHz1cjghdS3m
+	 aIWXEyM/0Og8Cf/QErIaquWy/vEsBZTjPLXayGplq+LkxTDZ/1Fh6LYKg4uchpuY0Mw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259842;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
+	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
+	bh=eT26CDTphjtiVbpBqsgUhNR6F12P7xrQDpJo+5IHJNI=;
+	b=hoJFzCkqLcjpWBp71aPEzhqDZYy3Ei2XOgq7WXNdjy6VVCEU1j0x6JrVhT8Rd0SNOlBO
+	 tH/vFEkdghCtiYOqPHUqugAPnO3/F8vbab2VJX3ulwTOBD9zlGyDUmybrHeMIaVXk3GeN
+	 QyUdiTDp1iHfh2GWj/NlkAezgt6ldm0RuBv0jPcEqgvihEaws78dvB17AdQm26R8cfh64
+	 cQZy9/BmiiU5/alG42aSEpSZi7meWPDHXlS8P/WBQhSsocjdt5CFosdlTZ6oQ+Qf4QnFY
+	 q5cqMx7LRBD/KaIxAHKmB6Ka7+xRxztzxE2foUOdDuobmSE4yI+vEZZwkfV9EU5uKsw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=uIVAcD1G;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=51UasQhx;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="y47ZI2/k";
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nc+RFAzz;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B58606AB43
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:50:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6B58606AB43
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43F68606A33F;
+	Mon, 14 Dec 2026 14:50:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43F68606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=LMn20qyL
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=d3R0X0PAqHsdGZ5wPuZRVEzL34keLobgzm9efBXPg4Ny4+RAlN+eYR0QvTiAdk9W2vMa2VBlOekaYD28jtg4T86t/+lMnVl9yNro+se91mT+P3Kb0rWgD5uSH6zOPNZ7riZ9S1ZLALlO8tllZy0/hjVjL1CZ2xfDRBpS53RVze0q9V6ZyKpEkqJc4frePg4Fbq/Oh7m1FBu5XJmEFgwEx5YEy0w8ziEy2k0JV3i735CIHxjPSqINQNci3fvr46VO6/eTAsSWffOZPn1PdLWeSUlHrLkxXrFUWXGpcyxlYdhV3X6wy4vYtC6JR62AM+PRxBZD1I0bnkJjmupkPm38gw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=JzcP30Y8I3IGtpaPML635z82OneBh7LrobEnxDrrdNI=;
- b=JsFBuJ2gJrikXJFEb29VyltuNBForIyjouIjjTwhRWwnxhIDOyl5MaLrV88+Uvx5Vcx0ZYgHKto8lPxFQ2RqURSf12PUQHcjZjQdBLWF65cVOYEAhwzI1Wv4hxR+H2+DPQh+NbBXR+aw7z1OvN0tBQPTC5noIqhWa+GdFr/KEAr8QH2ba11Qduxz3er8VpDhM5SyL59HPEBDEWX4R3uag/AJ14rBFoyoOunccCjtbi+vzOEnnw9TajaC6BYJzlwVGlQH7+Oz8+R46v3p4YU/uMzc3V6VWv7YcjdVyhRwRva1CjD3skErA43sW3eKzvPXXxtYhf/k9mJ9uwn3zhbKGw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=JzcP30Y8I3IGtpaPML635z82OneBh7LrobEnxDrrdNI=;
- b=LMn20qyLNqVnbagyYc/Tl6fyL2Hvwje01psprzdiwYMUodWXD+ZSS7BvoEresk0IQztStCdUZBCJreaWmqn7u1EKtCdIc0RO/s4F58bbbg94OpV4nkCah9GIczEetSrtBnCkMNBDV3azskVQhOkT9OXYxDxOPxdo+C/tMHAIhcMTsQuNvG7Fa9p3m0nxPHuChSaDXCpnz7EuhrBei/+FFNIn9mIHtAfNQ1F3vsvZfVNoHpa/FQ0UJAGqzU9zglVu2+UPz5WpClSBR24lc70cSQkkXj/ChUbmcUU+OK5qv0nTn0H8idUAAJYo62KSah62jNk3zlkUDD3sJPY8633Zwg==
-Received: from DM5PR20MB2134.namprd20.prod.outlook.com (2603:10b6:4:b1::39) by
- PH7PR20MB5211.namprd20.prod.outlook.com (2603:10b6:510:1ae::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Mon, 14 Dec
- 2026 14:50:22 +0000
-Received: from DM5PR20MB2134.namprd20.prod.outlook.com
- ([fe80::e2cb:726e:b28:262f]) by DM5PR20MB2134.namprd20.prod.outlook.com
- ([fe80::e2cb:726e:b28:262f%5]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
- 14:50:22 +0000
-From: lite luna <NicoleBarnes6102@outlook.com>
-To: "mst@redhat.com" <mst@redhat.com>, "jasowangio@gmail.com"
-	<jasowangio@gmail.com>, Eugenio Perez Martin <eperezma@redhat.com>,
-	"xuanzhuo@linux.alibaba.com" <xuanzhuo@linux.alibaba.com>
-CC: "virtualization@lists.linux.dev" <virtualization@lists.linux.dev>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [PATCH] vduse: avoid leaking IOVA domains on vdpa_dev_add() re-add
-Thread-Topic: [PATCH] vduse: avoid leaking IOVA domains on vdpa_dev_add()
- re-add
-Thread-Index: AQHdi9oLfbx1r74Mc0+tPs8zMsWpcg==
-Date: Mon, 14 Dec 2026 14:50:22 +0000
-Message-ID:
- <DM5PR20MB2134EA379260F9395F875A71D2502@DM5PR20MB2134.namprd20.prod.outlook.com>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DM5PR20MB2134:EE_|PH7PR20MB5211:EE_
-x-ms-office365-filtering-correlation-id: 1d0e4651-c558-4f38-4d77-08df59f1946f
-x-microsoft-antispam:
- BCL:0;ARA:14566002|8062599012|8060799015|19110799012|31061999003|24121999003|22091999003|15030799006|15080799012|41001999006|12121999013|19101099003|4140399003|25010399006|52005399003|26121999007|3412199025|440099028|102099032|40105399003|260806224601699006;
-x-microsoft-antispam-message-info:
- =?gb2312?B?NndnM2o1VXhQbDdLTVdHQjhrQkdZeDRHSWVNb1g1WG9rcW8wUWZOSUIwYmVF?=
- =?gb2312?B?WHFUUG83Y1FvQWE2N1lDQy80clBveUEyMU1qaE8zUnQ2VkMwNUZhMXhOcXZs?=
- =?gb2312?B?d2lab1FRSnhHQnY2QUlXZlVkVGx2K0NuUzFiY1o1WUZzc2l2K0prZ3lvNlRl?=
- =?gb2312?B?cXNQTFlSSDVHOThFTmZIa2JuYUthZFI3dHc1UmthVUZPOHpnZTB6clRvTXRj?=
- =?gb2312?B?Z0lBR0pOQzNaTGYrWWNGR1JCM05Qd045QzZyYmU0Mi9sb0RJdHZycmJqMXdq?=
- =?gb2312?B?Z1dqME1EN2g2VzJpRFB2b1BXRGtQdlI2TmV3UlFYYTZzUUYwRWEvRFNOT1ZV?=
- =?gb2312?B?cWZIeXg3VzYwT1k1eGgrVzBENWE4Q0I0aUVEckZOZWZQUFpWZ1EvMTRrejl3?=
- =?gb2312?B?ZGlmMllFWjlCNmRlSHUwQmlDbDUzM1FkcXRiMldsOEdQY0h4bVptRmxvcGVB?=
- =?gb2312?B?U2lXYWx4OUJzZzlqUkZXeGdJci9vaTlHQUFlNG0wRzlaOE5XUXNvNlFvQk4x?=
- =?gb2312?B?K0lEN2dMaWdmNkNZQ2ZFVm9PL0VKcXZ3V05HdmZOakVMbTV3VHViQkNmS1BN?=
- =?gb2312?B?N0YwRTJxSjBkdSt2WlIzK0pMMTlmbWltQWk2d2NZbFBGQUx0bnRXby90L21Y?=
- =?gb2312?B?RUI5SnMrMDdmM1dNek1CU3dzQTZ6dCtIN3RMVVdiZXhJWnA2czRDcVFTNUVU?=
- =?gb2312?B?M0xTTWkyNEYwTWRzenpmTFQ1T2JrMWlUdE1uTi8wWDZPRkhvbG8rV214ekhO?=
- =?gb2312?B?TVZIU0VJMUt4SW9oYjNMbEozSkdPaEcwYWVjbHJ4Vlk4Z1lhTDBaZDhQbEdz?=
- =?gb2312?B?R0Z0RkppZlRPQzZrdkxCWjBJeXR4dEdvY2Z5QjlINFliZXR3bEdMYit5Slhj?=
- =?gb2312?B?TzRFazd6OERNYjRwS3QyTDYyNEhUMXUwVDY2S2V6TFYrcGUxWGZQMUZnZUxs?=
- =?gb2312?B?Z3hmUFBFQVNaZThHY1VpbFAwbEJ4eWpFS3VNb0crR3p6RmI2UmtNVWZLd241?=
- =?gb2312?B?aXFoMVJ1c2E5VWc5bktGTFFoUzdHZHBZSk1rQ1hmYW1uTXAzZHp3YmNnNzRw?=
- =?gb2312?B?WUZoekpIMGY1dGFjVy9YK09LclBscVhGNml4TlUzUnIxVkRJWmtrSFZVaG9x?=
- =?gb2312?B?Y1FkelN6Q2c3dFVydlI2WjJjWlJ4Vjg5WDJReVV3WGR3QUxEaU45M0NOM3pr?=
- =?gb2312?B?cmdTUTlSWEl0eUswU0RlUktFWGFkdVhVOGtJTENjeGtSUm5ya2xza0h2aUxR?=
- =?gb2312?B?VGpkb05zUm1LQ29ydm11aXBRSFJUSzJ1YjM4N3RlTHBZbTRWMmRuWEMvSWhU?=
- =?gb2312?B?Ri9iMndJODFkNUhqSTZWR3lDS2xlZCtvQjhkcGZxYTVmQ1hKNk14RFhBY0I4?=
- =?gb2312?B?Z0M5MWhDWW1kdFcrd3hsZ1BVazNYUFpUMjc5ZFFvd1BKZHIxeFJyRThPMzJU?=
- =?gb2312?B?Y3MwWlRtcnp6dUl0VnN0VzBUejhSQlBkeEZhMWpJeUZXMzN6VmhOZzlrcmpC?=
- =?gb2312?B?MTVkeFpBUlFnU2R6SXhnSnpkOXI5L0F0NzF3OGhsMHRWaGF0WUtKVHZJU1ZC?=
- =?gb2312?Q?qWXUU15Uaqu4YDuJpEGtk4Bc2HjhoewZXZlfpZzdJbB+Ua?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?gb2312?B?ejlmcXVxaGR1VHgzSHlZQ1BlYTRGNTVuM2t2L3BKUVN3Mmtuc3JTMGFsQm1G?=
- =?gb2312?B?NFhwWGl1SGVtS0NUc0ZJaTNaYnprOHBwYXpMRHdUcVpTdE5EN1Y5V09BeGFC?=
- =?gb2312?B?Mm1WRDIwdGVFbjFXTy9wbCtDZkZSb1g4NkRHOXV6dDRiUWRuelRyRVFEcEY5?=
- =?gb2312?B?TjR1RU9HejVzcTdsdU1zcGlSNWFtZHlXVzVGZmMrejJTUis1Q2s4SnNWeko1?=
- =?gb2312?B?QmNCR3BpaHRweEpiRjd2VGI3bWdIeTcwd3hQTW1zQksxcUdSTWlqcmxwU1c5?=
- =?gb2312?B?RkJZUDRxdVRVQnp1Vk5nVHhGaWtNL2dxU09vTGp6ZUtEcUZUMHpiRTNQVjIr?=
- =?gb2312?B?U3JSYmVvTHFlLzhxd0FZWGViUjd5RGZlSVFMdzZOY0ZWRG9ScjYyb1BhcytI?=
- =?gb2312?B?N0ZkdVZvcVNhQTA3TUZnbjJFNTBhc1AzaW9aaTNXUWkvaEVEMlRuS0NkUlpO?=
- =?gb2312?B?MkkxLys1UDNmVStxMG82aHlxTU40RzhLcGVUbWVNNy94cHZKeEtBQXRVQjEx?=
- =?gb2312?B?TTVRckIycmRtNUZlMkliUnBMRUprRGY3UENQWmVNOE9TekJFTkFYN1Brbi8v?=
- =?gb2312?B?by9VMm5QTkdhQXViZ2U3aE85Zm11UGVNV2VOZEZiV1A2Z2ZmN1ovOXBwOW45?=
- =?gb2312?B?eThCdEIyVy9xWksvTHBYb254K3M5Q2ljMHlxUXZHdFNWMkRhSUVCZ3lmYWlB?=
- =?gb2312?B?QWV1bFgxcGpBaWtteC9ZOTkvekxPWVUwWGt1bnBDeXl0SWp3bld1Y2NtMmVn?=
- =?gb2312?B?QmpMLy9VdWlDWkxkUExLUlNjUzhoSnlibVo3NFlObUFRSmNTN0w2aDgrV3VS?=
- =?gb2312?B?RHVkTnQxWGE5dmk0QlZIKzR6NHhUTzk2MzBCd2JRcWFoU2NuMmpZVG5DT0xn?=
- =?gb2312?B?cnc2LytiVUNFOGRVeDlRT3FWUVBqMk4zMHRJbnpIKzM3dVljSk1KMGJpbXRB?=
- =?gb2312?B?bVBFbFplNGxwRWorcnE5TnBQakUwNElmNlNwWHpNVWkrT0kzUXJpcEgzS2Vo?=
- =?gb2312?B?bXk1NGJ2dGg5SlpoWnNRb0s1T3E2TWZrZERGUUpHOUR0OGhDRWhTZ3hkeGNT?=
- =?gb2312?B?alZQUGd4VGhldWJlRGVTdWwrdlFJajFuYUlEd0U5TnBCSmZqL2RQMGF2Ulg3?=
- =?gb2312?B?empra0pUOHlDeURDZkxoZ2Y2YUU2US9mN0JvcUxhUTZBWEVpN1d6V0daV2Jk?=
- =?gb2312?B?ZjA0N0t4Q3dlSGZuc0hTckUwMHRLZVg3eWFCOHRTTEFpWDlzUFVWV1lCcDlS?=
- =?gb2312?B?bzNtSGJ1ZnRybzdGZmFieDdTN3RENjJkRVhiNHBCdnRQR21udEFQbHpqVkpK?=
- =?gb2312?B?Z0VxTVhPajh1L1NkMGRsQitYQ25aTVNHRktUVCsyNXBpOE1meEpZUGU1ZTdX?=
- =?gb2312?B?RG1qb05LWnVSU0FIL2ZBVzNIZTltWUIyR3NIbjFzVG5nSlZjVnpDc09iWjY2?=
- =?gb2312?B?Z1ZON0x4cDQrbmREOFMwVEVNVXBNWGpTd1dJRXVGdmJiUTJXaHVlb3VCeHl1?=
- =?gb2312?B?NDZ6Y2Y3YWxNZXc0eUUvejdWeDJ4bC9Nd0VCbW53N1A2bmhDaW1xODJ4QUw3?=
- =?gb2312?B?cGlRbnE0b3V0dUtLWWEyS2VKVm53UDhnS2lZRzJBUGd6aGxVbVpUUEZGR2lm?=
- =?gb2312?B?aUlOZFFGaVd5MGwxY05YMmFkOURQZ1hJL2ZlRTkrd1Y5Rjl0ZVI1REVGbTlM?=
- =?gb2312?B?bXRwY2hBektGWW1GUHdCYzl6R0dQOXdVRVYwSmJ1bS9KTUJJK20xZm1MUzZo?=
- =?gb2312?B?R1FGZ3ByUmR0dlJsT2J6NzhmYXEyUEhWeUptN0YzbmJzbGlTQ3pjWG40Wkt2?=
- =?gb2312?B?RGF0enBoNFp3aytjcUFwdEsrZ0J5RlFTTWtIcytORFZzbEdKUlpXaDFyYTRn?=
- =?gb2312?Q?iQhjfabiagdcK?=
-Content-Type: text/plain; charset="gb2312"
-Content-Transfer-Encoding: base64
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=uIVAcD1G;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=51UasQhx;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=y47ZI2/k;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nc+RFAzz
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 24D3E1FCBB;
+	Mon, 14 Dec 2026 14:50:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797259831; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=eT26CDTphjtiVbpBqsgUhNR6F12P7xrQDpJo+5IHJNI=;
+	b=uIVAcD1GB3WE+cySXhdxemizuBluP3vnEtwS8Xl/qsLIwyaYQRuB2efNPHmpYbwHwurg4O
+	G94ZYWJnV0qldrgpus8ekwp9+ae7Sm/yzWJ+Ge5Wt7IUreKXgQfMS0ds5ZJFbnZdDAi6XL
+	xXbHL0hT/RM+pLsDhpIQP5aFBB5z7Go=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797259831;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=eT26CDTphjtiVbpBqsgUhNR6F12P7xrQDpJo+5IHJNI=;
+	b=51UasQhxVPLiavUVN8k+Qim5CKHiU5FSaX0Ge3/CmPFBth1IH5pneQdiUTNiFrH7ZjOX5A
+	usqg4h7lFo89rwDQ==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b="y47ZI2/k";
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=nc+RFAzz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797259830; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=eT26CDTphjtiVbpBqsgUhNR6F12P7xrQDpJo+5IHJNI=;
+	b=y47ZI2/k8P5Wxp83+M+LqZ3PAnkqdywJ3QEX23ocAjJobt8tZngJnMlz7Velr5mZ5x2Smp
+	2z3o23NAYMEnQL5qrbLEZIFZBLQv7xeAL4ReSdOlCbFq4i98Wfnl7r8F361BBzja+S/OYm
+	7caFEYtfLoYX41kuZgQUd2BZ/BTxwVw=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797259830;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=eT26CDTphjtiVbpBqsgUhNR6F12P7xrQDpJo+5IHJNI=;
+	b=nc+RFAzzzssQFhfpFx9Kq/gnI747ShqhgYGY0EuG8LqNtV5LMBbRQn52IRKyvpKXqm0TiU
+	QzVd9nUU7cOYlBBQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id EA13413353;
+	Mon, 14 Dec 2026 14:50:29 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id gelXMTUCIGsYUQAAD6G6ig
+	(envelope-from <jack@suse.cz>); Mon, 14 Dec 2026 14:50:29 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 7E3FA11E718; Mon, 14 Dec 2026 15:50:29 +0100 (CET)
+Date: Mon, 14 Dec 2026 15:50:29 +0100
+From: Jan Kara <jack@suse.cz>
+To: Ding Feng <dingf3ng@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>, 
+	"Eric W . Biederman" <ebiederm@xmission.com>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Jan Kara <jack@suse.cz>, Kees Cook <kees@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
+	Matt Bobrowski <matt@bobrowski.net>, Andrew Morton <akpm@linux-foundation.org>, 
+	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, Tejun Heo <tj@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, 
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, Anna-Maria Behnsen <anna-maria@linutronix.de>, 
+	Frederic Weisbecker <frederic@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, linux-fsdevel@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, 
+	netdev@vger.kernel.org
+Subject: Re: [PATCH] ucount: tell a failed allocation from a reached limit
+Message-ID: <4k2sppvspqic6qsgvj6iz5vtccjy4mdkcj7i5h5zmdtoj3pccz@uigxok3rptl7>
+References: <20261213141540.86693-1-dingf3ng@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -166,68 +122,389 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DM5PR20MB2134.namprd20.prod.outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1d0e4651-c558-4f38-4d77-08df59f1946f
-X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 14:50:22.1923
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR20MB5211
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213141540.86693-1-dingf3ng@gmail.com>
+X-Rspamd-Queue-Id: 24D3E1FCBB
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-13.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_COUNT_THREE(0.00)[3];
+	ARC_NA(0.00)[];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FREEMAIL_TO(0.00)[gmail.com];
+	RCPT_COUNT_TWELVE(0.00)[29];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_TLS_LAST(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	R_RATELIMIT(0.00)[to_ip_from(RLtfwqtwqh1i9dpjkjmfpuncx3)];
+	MISSING_XM_UA(0.00)[];
+	FREEMAIL_CC(0.00)[kernel.org,xmission.com,zeniv.linux.org.uk,suse.cz,gmail.com,bobrowski.net,linux-foundation.org,colorfullife.com,stgolabs.net,cmpxchg.org,suse.com,virtuozzo.com,linutronix.de,davemloft.net,redhat.com,google.com,vger.kernel.org,kvack.org];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:email,suse.cz:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email]
+X-Spam-Level: 
+X-Spam-Score: -13.01
 
-RnJvbTogbHVuYSBsaXRlIDxuaWNvbGViYXJuZXM2MTAyQG91dGxvb2suY29tPgoKdmRwYV9kZXZf
-ZGVsKCkgdW5yZWdpc3RlcnMgdGhlIHZEUEEgZGV2aWNlIHdpdGhvdXQgZGVzdHJveWluZyB0aGUK
-cGVyLUFTSUQgSU9WQSBkb21haW5zIGluIGRldi0+YXNbXS4gVGhvc2UgZG9tYWlucyBzdGF5IGFs
-aXZlIHVudGlsCnZkdXNlX2Rlc3Ryb3lfZGV2KCkuIFdoZW4gdmRwYV9kZXZfYWRkKCkgcnVucyBh
-Z2FpbiBmb3IgdGhlIHNhbWUgVkRVU0UKZGV2aWNlLCBpdCBhbGxvY2F0ZXMgZnJlc2ggZG9tYWlu
-cyB3aXRoIHZkdXNlX2RvbWFpbl9jcmVhdGUoKSBhbmQKb3ZlcndyaXRlcyB0aGUgZXhpc3Rpbmcg
-ZGV2LT5hc1tpXS5kb21haW4gcG9pbnRlcnMuIEVhY2ggb3ZlcndyaXR0ZW4KZG9tYWluIGxlYWtz
-IGl0cyBzdHJ1Y3QgdmR1c2VfaW92YV9kb21haW4sIGFub25faW5vZGUgZmlsZSwgdm1hbGxvYwpi
-b3VuY2UgbWFwLCBhbmQgYW55IHJlZ2lzdGVyZWQgVU1FTS4KCkNoZWNrIGRldi0+YXNbMF0uZG9t
-YWluIHVuZGVyIGRldi0+ZG9tYWluX2xvY2sgYmVmb3JlIGNyZWF0aW5nIGRvbWFpbnMsCm1hdGNo
-aW5nIHRoZSBhbGwtb3Itbm9uZSBpbnZhcmlhbnQgYWxyZWFkeSBhc3N1bWVkIGJ5CmJvdW5jZV9z
-aXplX3N0b3JlKCkuIFRyYWNrIHdoZXRoZXIgdGhpcyB2ZHBhX2Rldl9hZGQoKSBjYWxsIGNyZWF0
-ZWQgdGhlCmRvbWFpbnMgc28gX3ZkcGFfcmVnaXN0ZXJfZGV2aWNlKCkgZmFpbHVyZSBvbmx5IGRl
-c3Ryb3lzIG5ld2x5IGNyZWF0ZWQKZG9tYWlucyBhbmQgcHJlc2VydmVzIHByZS1leGlzdGluZyBv
-bmVzLgoKRml4ZXM6IDA3OTIxMmY2ODc3ZSAoInZkdXNlOiBhZGQgdnEgZ3JvdXAgYXNpZCBzdXBw
-b3J0IikKU2lnbmVkLW9mZi1ieTogbHVuYSBsaXRlIDxuaWNvbGViYXJuZXM2MTAyQG91dGxvb2su
-Y29tPgotLS0KVGVzdGVkIG9uIFJJU0MtViA2NC1iaXQgUUVNVSB2aXJ0IHdpdGggQ09ORklHX1ZE
-UEFfVVNFUj15LApDT05GSUdfREVCVUdfS01FTUxFQUs9eSwgQ09ORklHX0tBU0FOPXksIGFuZCBD
-T05GSUdfUFJPVkVfTE9DS0lORz15CmFjcm9zcyByZXBlYXRlZCBWRFBBX0NNRF9ERVZfTkVXIGFu
-ZCBWRFBBX0NNRF9ERVZfREVMIGN5Y2xlcyBmb3IKbmFzPTEgYW5kIG5hcz0yIGRldmljZXMuCgog
-ZHJpdmVycy92ZHBhL3ZkcGFfdXNlci92ZHVzZV9kZXYuYyB8IDI3ICsrKysrKysrKysrKysrKyst
-LS0tLS0tLS0tLQogMSBmaWxlIGNoYW5nZWQsIDE2IGluc2VydGlvbnMoKyksIDExIGRlbGV0aW9u
-cygtKQoKZGlmZiAtLWdpdCBhL2RyaXZlcnMvdmRwYS92ZHBhX3VzZXIvdmR1c2VfZGV2LmMgYi9k
-cml2ZXJzL3ZkcGEvdmRwYV91c2VyL3ZkdXNlX2Rldi5jCmluZGV4IGY5NTMzNTNiNS4uOTNlY2Uy
-MTdjIDEwMDY0NAotLS0gYS9kcml2ZXJzL3ZkcGEvdmRwYV91c2VyL3ZkdXNlX2Rldi5jCisrKyBi
-L2RyaXZlcnMvdmRwYS92ZHBhX3VzZXIvdmR1c2VfZGV2LmMKQEAgLTI1ODUsNyArMjU4NSw4IEBA
-IHN0YXRpYyBpbnQgdmRwYV9kZXZfYWRkKHN0cnVjdCB2ZHBhX21nbXRfZGV2ICptZGV2LCBjb25z
-dCBjaGFyICpuYW1lLAogewogCXN0cnVjdCB2ZHVzZV9kZXYgKmRldjsKIAlzaXplX3QgZG9tYWlu
-X2JvdW5jZV9zaXplOwotCWludCByZXQsIGk7CisJYm9vbCBkb21haW5zX2NyZWF0ZWQgPSBmYWxz
-ZTsKKwlpbnQgcmV0LCBpID0gMDsKIAogCW11dGV4X2xvY2soJnZkdXNlX2xvY2spOwogCWRldiA9
-IHZkdXNlX2ZpbmRfZGV2KG5hbWUpOwpAQCAtMjU5OSwxOCArMjYwMCwxOCBAQCBzdGF0aWMgaW50
-IHZkcGFfZGV2X2FkZChzdHJ1Y3QgdmRwYV9tZ210X2RldiAqbWRldiwgY29uc3QgY2hhciAqbmFt
-ZSwKIAkJcmV0dXJuIHJldDsKIAogCW11dGV4X2xvY2soJmRldi0+ZG9tYWluX2xvY2spOwotCXJl
-dCA9IDA7Ci0KLQlkb21haW5fYm91bmNlX3NpemUgPSBkZXYtPmJvdW5jZV9zaXplIC8gZGV2LT5u
-YXM7Ci0JZm9yIChpID0gMDsgaSA8IGRldi0+bmFzOyArK2kpIHsKLQkJZGV2LT5hc1tpXS5kb21h
-aW4gPSB2ZHVzZV9kb21haW5fY3JlYXRlKFZEVVNFX0lPVkFfU0laRSAtIDEsCi0JCQkJCQkJZG9t
-YWluX2JvdW5jZV9zaXplKTsKLQkJaWYgKCFkZXYtPmFzW2ldLmRvbWFpbikgewotCQkJcmV0ID0g
-LUVOT01FTTsKLQkJCWdvdG8gZXJyOworCWlmICghZGV2LT5hc1swXS5kb21haW4pIHsKKwkJZG9t
-YWluX2JvdW5jZV9zaXplID0gZGV2LT5ib3VuY2Vfc2l6ZSAvIGRldi0+bmFzOworCQlmb3IgKGkg
-PSAwOyBpIDwgZGV2LT5uYXM7ICsraSkgeworCQkJZGV2LT5hc1tpXS5kb21haW4gPSB2ZHVzZV9k
-b21haW5fY3JlYXRlKFZEVVNFX0lPVkFfU0laRSAtIDEsCisJCQkJCQkJCWRvbWFpbl9ib3VuY2Vf
-c2l6ZSk7CisJCQlpZiAoIWRldi0+YXNbaV0uZG9tYWluKSB7CisJCQkJcmV0ID0gLUVOT01FTTsK
-KwkJCQlnb3RvIGVycjsKKwkJCX0KIAkJfQorCQlkb21haW5zX2NyZWF0ZWQgPSB0cnVlOwogCX0K
-LQogCW11dGV4X3VubG9jaygmZGV2LT5kb21haW5fbG9jayk7CiAKIAlyZXQgPSBfdmRwYV9yZWdp
-c3Rlcl9kZXZpY2UoJmRldi0+dmRldi0+dmRwYSwgZGV2LT52cV9udW0pOwpAQCAtMjYyMCw2ICsy
-NjIxLDkgQEAgc3RhdGljIGludCB2ZHBhX2Rldl9hZGQoc3RydWN0IHZkcGFfbWdtdF9kZXYgKm1k
-ZXYsIGNvbnN0IGNoYXIgKm5hbWUsCiAJcmV0dXJuIDA7CiAKIGVycl9yZWdpc3RlcjoKKwlpZiAo
-IWRvbWFpbnNfY3JlYXRlZCkKKwkJZ290byBlcnJfcHV0OworCiAJbXV0ZXhfbG9jaygmZGV2LT5k
-b21haW5fbG9jayk7CiAKIGVycjoKQEAgLTI2MzEsNiArMjYzNSw3IEBAIHN0YXRpYyBpbnQgdmRw
-YV9kZXZfYWRkKHN0cnVjdCB2ZHBhX21nbXRfZGV2ICptZGV2LCBjb25zdCBjaGFyICpuYW1lLAog
-CX0KIAltdXRleF91bmxvY2soJmRldi0+ZG9tYWluX2xvY2spOwogCitlcnJfcHV0OgogCXB1dF9k
-ZXZpY2UoJmRldi0+dmRldi0+dmRwYS5kZXYpOwogCiAJcmV0dXJuIHJldDsKCmJhc2UtY29tbWl0
-OiAwYzJiYzdlNzdmOGE0NjEyNWQ2ZGEzN2EwNDg2MTJmZTdkZDRiZTI0Cg==
+On Sun 13-12-26 22:15:40, Ding Feng wrote:
+> inc_ucount() returns NULL both when the ucounts cannot be allocated and
+> when a limit is reached. Its callers take NULL for the limit. So when
+> memory is short, unshare(), clone() and open_tree(OPEN_TREE_CLONE) can
+> fail with ENOSPC, and inotify_init() and fanotify_init() with EMFILE,
+> although no limit is reached. The man pages give ENOMEM for a lack of
+> memory.
+> 
+> Return ERR_PTR(-ENOMEM) or ERR_PTR(-ENOSPC) instead, and pass the error
+> on. inotify_init() and fanotify_init() still turn a reached limit into
+> EMFILE. They also store the ucounts in the group only once it is valid,
+> because freeing the group drops whatever is stored there.
+> 
+> Found with the help of our verification tool and the AI coding assistant
+> Claude. Claude was also used to write the patch, the tests and this text.
+> 
+> Fixes: f6b2db1a3e8d ("userns: Make the count of user namespaces per user")
+> Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+
+Looks good. Feel free to add:
+
+Reviewed-by: Jan Kara <jack@suse.cz>
+
+								Honza
+
+> ---
+> Tested on v7.4-rc6 in QEMU, by failing each allocation of a call in turn:
+> open_tree(OPEN_TREE_CLONE), unshare() of the eight namespace types,
+> inotify_init1() and fanotify_init(). For unshare(CLONE_NEWNET) these were
+> the first 399 allocations. Without the patch, one allocation of every call
+> gives ENOSPC, or EMFILE for inotify_init1(). With it, that allocation
+> gives ENOMEM. A limit of 0 still gives ENOSPC or EMFILE.
+> 
+> fanotify_init() was tested for this only with the patch.
+> 
+> With a limit of 1, inotify_init1(), fanotify_init(), inotify_add_watch(),
+> fanotify_mark() and a binfmt_misc registration with the F flag behave the
+> same with and without the patch: the first call passes, the second hits
+> the limit, and once the first is undone the next one passes again.
+> 
+> The calls fail either way, only with a misleading error, so I did not add
+> a stable tag. I can send the tests.
+> 
+>  fs/binfmt_misc.c                   |  4 ++--
+>  fs/namespace.c                     |  4 ++--
+>  fs/notify/fanotify/fanotify_user.c | 18 +++++++++++-------
+>  fs/notify/inotify/inotify_user.c   | 19 +++++++++++--------
+>  ipc/namespace.c                    |  4 ++--
+>  kernel/cgroup/namespace.c          |  4 ++--
+>  kernel/pid_namespace.c             |  4 +++-
+>  kernel/time/namespace.c            |  5 +++--
+>  kernel/ucount.c                    | 10 +++++++++-
+>  kernel/user_namespace.c            |  4 +++-
+>  kernel/utsname.c                   |  5 +++--
+>  net/core/net_namespace.c           |  4 ++--
+>  12 files changed, 53 insertions(+), 32 deletions(-)
+> 
+> diff --git a/fs/binfmt_misc.c b/fs/binfmt_misc.c
+> index d945b4f..aa8afd2 100644
+> --- a/fs/binfmt_misc.c
+> +++ b/fs/binfmt_misc.c
+> @@ -334,8 +334,8 @@ static int entry_attach_interpreter(struct binfmt_misc_entry *e,
+>  	/* The binding keeps a file open, so charge it to whoever binds it. */
+>  	ucounts = inc_ucount(current_user_ns(), current_euid(),
+>  			     UCOUNT_BINFMT_MISC_INTERPRETERS);
+> -	if (!ucounts)
+> -		return -ENOSPC;
+> +	if (IS_ERR(ucounts))
+> +		return PTR_ERR(ucounts);
+>  
+>  	/* One allocation, both strings in it, like the entry's own buffer. */
+>  	interp = kmalloc_flex(*interp, name, nlen + plen + 2,
+> diff --git a/fs/namespace.c b/fs/namespace.c
+> index 229b9be..6c99ec0 100644
+> --- a/fs/namespace.c
+> +++ b/fs/namespace.c
+> @@ -4412,8 +4412,8 @@ static struct mnt_namespace *alloc_mnt_ns(struct user_namespace *user_ns,
+>  		ns_flags |= NS_COMMON_KERNEL;
+>  
+>  	ucounts = inc_mnt_namespaces(user_ns);
+> -	if (!ucounts)
+> -		return ERR_PTR(-ENOSPC);
+> +	if (IS_ERR(ucounts))
+> +		return ERR_CAST(ucounts);
+>  
+>  	new_ns = kzalloc_obj(struct mnt_namespace, GFP_KERNEL_ACCOUNT);
+>  	if (!new_ns) {
+> diff --git a/fs/notify/fanotify/fanotify_user.c b/fs/notify/fanotify/fanotify_user.c
+> index 63c9759..5a1a870 100644
+> --- a/fs/notify/fanotify/fanotify_user.c
+> +++ b/fs/notify/fanotify/fanotify_user.c
+> @@ -1414,9 +1414,12 @@ static struct fsnotify_mark *fanotify_add_new_mark(struct fsnotify_group *group,
+>  	 * in the limited groups account.
+>  	 */
+>  	BUILD_BUG_ON(!(FANOTIFY_ADMIN_INIT_FLAGS & FAN_UNLIMITED_MARKS));
+> -	if (!FAN_GROUP_FLAG(group, FAN_UNLIMITED_MARKS) &&
+> -	    !inc_ucount(ucounts->ns, ucounts->uid, UCOUNT_FANOTIFY_MARKS))
+> -		return ERR_PTR(-ENOSPC);
+> +	if (!FAN_GROUP_FLAG(group, FAN_UNLIMITED_MARKS)) {
+> +		ucounts = inc_ucount(ucounts->ns, ucounts->uid,
+> +				     UCOUNT_FANOTIFY_MARKS);
+> +		if (IS_ERR(ucounts))
+> +			return ERR_CAST(ucounts);
+> +	}
+>  
+>  	fan_mark = kmem_cache_alloc(fanotify_mark_cache, GFP_KERNEL);
+>  	if (!fan_mark) {
+> @@ -1589,6 +1592,7 @@ DEFINE_CLASS(fsnotify_group,
+>  SYSCALL_DEFINE2(fanotify_init, unsigned int, flags, unsigned int, event_f_flags)
+>  {
+>  	struct user_namespace *user_ns = current_user_ns();
+> +	struct ucounts *ucounts;
+>  	int f_flags, fd;
+>  	unsigned int fid_mode = flags & FANOTIFY_FID_BITS;
+>  	unsigned int class = flags & FANOTIFY_CLASS_BITS;
+> @@ -1676,11 +1680,11 @@ SYSCALL_DEFINE2(fanotify_init, unsigned int, flags, unsigned int, event_f_flags)
+>  		return PTR_ERR(group);
+>  
+>  	/* Enforce groups limits per user in all containing user ns */
+> -	group->fanotify_data.ucounts = inc_ucount(user_ns, current_euid(),
+> -						  UCOUNT_FANOTIFY_GROUPS);
+> -	if (!group->fanotify_data.ucounts)
+> -		return -EMFILE;
+> +	ucounts = inc_ucount(user_ns, current_euid(), UCOUNT_FANOTIFY_GROUPS);
+> +	if (IS_ERR(ucounts))
+> +		return PTR_ERR(ucounts) == -ENOSPC ? -EMFILE : PTR_ERR(ucounts);
+>  
+> +	group->fanotify_data.ucounts = ucounts;
+>  	group->fanotify_data.flags = flags | internal_flags;
+>  	group->memcg = get_mem_cgroup_from_mm(current->mm);
+>  	group->user_ns = get_user_ns(user_ns);
+> diff --git a/fs/notify/inotify/inotify_user.c b/fs/notify/inotify/inotify_user.c
+> index 5f19c24..3fed786 100644
+> --- a/fs/notify/inotify/inotify_user.c
+> +++ b/fs/notify/inotify/inotify_user.c
+> @@ -579,6 +579,7 @@ static int inotify_new_watch(struct fsnotify_group *group,
+>  			     u32 arg)
+>  {
+>  	struct inotify_inode_mark *tmp_i_mark;
+> +	struct ucounts *ucounts;
+>  	int ret;
+>  	struct idr *idr = &group->inotify_data.idr;
+>  	spinlock_t *idr_lock = &group->inotify_data.idr_lock;
+> @@ -597,9 +598,10 @@ static int inotify_new_watch(struct fsnotify_group *group,
+>  		goto out_err;
+>  
+>  	/* increment the number of watches the user has */
+> -	if (!inc_inotify_watches(group->inotify_data.ucounts)) {
+> +	ucounts = inc_inotify_watches(group->inotify_data.ucounts);
+> +	if (IS_ERR(ucounts)) {
+>  		inotify_remove_from_idr(group, tmp_i_mark);
+> -		ret = -ENOSPC;
+> +		ret = PTR_ERR(ucounts);
+>  		goto out_err;
+>  	}
+>  
+> @@ -642,6 +644,7 @@ static struct fsnotify_group *inotify_new_group(unsigned int max_events)
+>  {
+>  	struct fsnotify_group *group;
+>  	struct inotify_event_info *oevent;
+> +	struct ucounts *ucounts;
+>  
+>  	group = fsnotify_alloc_group(&inotify_fsnotify_ops,
+>  				     FSNOTIFY_GROUP_USER);
+> @@ -665,14 +668,14 @@ static struct fsnotify_group *inotify_new_group(unsigned int max_events)
+>  
+>  	spin_lock_init(&group->inotify_data.idr_lock);
+>  	idr_init(&group->inotify_data.idr);
+> -	group->inotify_data.ucounts = inc_ucount(current_user_ns(),
+> -						 current_euid(),
+> -						 UCOUNT_INOTIFY_INSTANCES);
+> -
+> -	if (!group->inotify_data.ucounts) {
+> +	ucounts = inc_ucount(current_user_ns(), current_euid(),
+> +			     UCOUNT_INOTIFY_INSTANCES);
+> +	if (IS_ERR(ucounts)) {
+>  		fsnotify_destroy_group(group);
+> -		return ERR_PTR(-EMFILE);
+> +		return PTR_ERR(ucounts) == -ENOSPC ? ERR_PTR(-EMFILE) :
+> +						     ERR_CAST(ucounts);
+>  	}
+> +	group->inotify_data.ucounts = ucounts;
+>  
+>  	return group;
+>  }
+> diff --git a/ipc/namespace.c b/ipc/namespace.c
+> index 69a7c94..90b8576 100644
+> --- a/ipc/namespace.c
+> +++ b/ipc/namespace.c
+> @@ -43,10 +43,9 @@ static struct ipc_namespace *create_ipc_ns(struct user_namespace *user_ns,
+>  	struct ucounts *ucounts;
+>  	int err;
+>  
+> -	err = -ENOSPC;
+>   again:
+>  	ucounts = inc_ipc_namespaces(user_ns);
+> -	if (!ucounts) {
+> +	if (IS_ERR(ucounts)) {
+>  		/*
+>  		 * IPC namespaces are freed asynchronously, by free_ipc_work.
+>  		 * If frees were pending, flush_work will wait, and
+> @@ -54,6 +53,7 @@ static struct ipc_namespace *create_ipc_ns(struct user_namespace *user_ns,
+>  		 */
+>  		if (flush_work(&free_ipc_work))
+>  			goto again;
+> +		err = PTR_ERR(ucounts);
+>  		goto fail;
+>  	}
+>  
+> diff --git a/kernel/cgroup/namespace.c b/kernel/cgroup/namespace.c
+> index 7666033..b78bf7b 100644
+> --- a/kernel/cgroup/namespace.c
+> +++ b/kernel/cgroup/namespace.c
+> @@ -63,8 +63,8 @@ struct cgroup_namespace *copy_cgroup_ns(u64 flags,
+>  		return ERR_PTR(-EPERM);
+>  
+>  	ucounts = inc_cgroup_namespaces(user_ns);
+> -	if (!ucounts)
+> -		return ERR_PTR(-ENOSPC);
+> +	if (IS_ERR(ucounts))
+> +		return ERR_CAST(ucounts);
+>  
+>  	/* It is not safe to take cgroup_mutex here */
+>  	spin_lock_irq(&css_set_lock);
+> diff --git a/kernel/pid_namespace.c b/kernel/pid_namespace.c
+> index 127a5fd..f2f16ab 100644
+> --- a/kernel/pid_namespace.c
+> +++ b/kernel/pid_namespace.c
+> @@ -89,8 +89,10 @@ static struct pid_namespace *create_pid_namespace(struct user_namespace *user_ns
+>  	if (level > MAX_PID_NS_LEVEL)
+>  		goto out;
+>  	ucounts = inc_pid_namespaces(user_ns);
+> -	if (!ucounts)
+> +	if (IS_ERR(ucounts)) {
+> +		err = PTR_ERR(ucounts);
+>  		goto out;
+> +	}
+>  
+>  	err = -ENOMEM;
+>  	ns = kmem_cache_zalloc(pid_ns_cachep, GFP_KERNEL);
+> diff --git a/kernel/time/namespace.c b/kernel/time/namespace.c
+> index 635f7e5..f452cc4 100644
+> --- a/kernel/time/namespace.c
+> +++ b/kernel/time/namespace.c
+> @@ -85,10 +85,11 @@ static struct time_namespace *clone_time_ns(struct user_namespace *user_ns,
+>  	struct ucounts *ucounts;
+>  	int err;
+>  
+> -	err = -ENOSPC;
+>  	ucounts = inc_time_namespaces(user_ns);
+> -	if (!ucounts)
+> +	if (IS_ERR(ucounts)) {
+> +		err = PTR_ERR(ucounts);
+>  		goto fail;
+> +	}
+>  
+>  	err = -ENOMEM;
+>  	ns = kzalloc_obj(*ns, GFP_KERNEL_ACCOUNT);
+> diff --git a/kernel/ucount.c b/kernel/ucount.c
+> index 94b7050..52e8fb4 100644
+> --- a/kernel/ucount.c
+> +++ b/kernel/ucount.c
+> @@ -215,12 +215,20 @@ static inline bool atomic_long_inc_below(atomic_long_t *v, long u)
+>  	return true;
+>  }
+>  
+> +/*
+> + * Return: the charged ucounts, ERR_PTR(-ENOMEM) if it cannot be allocated, or
+> + * ERR_PTR(-ENOSPC) if a limit of @ns or of one of its ancestors is reached.
+> + */
+>  struct ucounts *inc_ucount(struct user_namespace *ns, kuid_t uid,
+>  			   enum ucount_type type)
+>  {
+>  	struct ucounts *ucounts, *iter, *bad;
+>  	struct user_namespace *tns;
+> +
+>  	ucounts = alloc_ucounts(ns, uid);
+> +	if (!ucounts)
+> +		return ERR_PTR(-ENOMEM);
+> +
+>  	for (iter = ucounts; iter; iter = tns->ucounts) {
+>  		long max;
+>  		tns = iter->ns;
+> @@ -235,7 +243,7 @@ fail:
+>  		atomic_long_dec(&iter->ucount[type]);
+>  
+>  	put_ucounts(ucounts);
+> -	return NULL;
+> +	return ERR_PTR(-ENOSPC);
+>  }
+>  EXPORT_SYMBOL_FOR_MODULES(inc_ucount, "binfmt_misc");
+>  
+> diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+> index 5b04619..247e201 100644
+> --- a/kernel/user_namespace.c
+> +++ b/kernel/user_namespace.c
+> @@ -97,8 +97,10 @@ int create_user_ns(struct cred *new)
+>  		goto fail;
+>  
+>  	ucounts = inc_user_namespaces(parent_ns, owner);
+> -	if (!ucounts)
+> +	if (IS_ERR(ucounts)) {
+> +		ret = PTR_ERR(ucounts);
+>  		goto fail;
+> +	}
+>  
+>  	/*
+>  	 * Verify that we can not violate the policy of which files
+> diff --git a/kernel/utsname.c b/kernel/utsname.c
+> index 1ebf87e..486e124 100644
+> --- a/kernel/utsname.c
+> +++ b/kernel/utsname.c
+> @@ -40,10 +40,11 @@ static struct uts_namespace *clone_uts_ns(struct user_namespace *user_ns,
+>  	struct ucounts *ucounts;
+>  	int err;
+>  
+> -	err = -ENOSPC;
+>  	ucounts = inc_uts_namespaces(user_ns);
+> -	if (!ucounts)
+> +	if (IS_ERR(ucounts)) {
+> +		err = PTR_ERR(ucounts);
+>  		goto fail;
+> +	}
+>  
+>  	err = -ENOMEM;
+>  	ns = kmem_cache_zalloc(uts_ns_cache, GFP_KERNEL);
+> diff --git a/net/core/net_namespace.c b/net/core/net_namespace.c
+> index 217021e..1fe3980 100644
+> --- a/net/core/net_namespace.c
+> +++ b/net/core/net_namespace.c
+> @@ -565,8 +565,8 @@ struct net *copy_net_ns(u64 flags,
+>  		return get_net(old_net);
+>  
+>  	ucounts = inc_net_namespaces(user_ns);
+> -	if (!ucounts)
+> -		return ERR_PTR(-ENOSPC);
+> +	if (IS_ERR(ucounts))
+> +		return ERR_CAST(ucounts);
+>  
+>  	net = net_alloc();
+>  	if (!net) {
+> -- 
+> 2.56.1
+> 
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
