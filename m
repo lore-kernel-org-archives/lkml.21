@@ -1,113 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260349;
-	b=pMOcIpd6p1IGv4ZpcAifgPBUbLnOv/VuCUvyDY9BU9Jov9bG0H2fcIitQCIdjq3jMT82
-	 CecCvVCvzKg/qEJSrhDMI7DoHLtahjjl2OGIRwfr7ZGklPZknOCBcHN8ZhUsiey1DukcD
-	 4P0HO5gs+iascnIQyeB8mRk+xL9/91UcRnm2LhGo0uXK1OG8r3RpMt5njTqyDzLb7CCE0
-	 MSLJZba4DEKceczMYHTvROidBDRp7Sybl4KqYN405pX6tayxFvozTB1ZCsgZ7zS8rHZx5
-	 +ceGix0GV64pg36neZVsDoS1TAw1sOJKwyohkuz3Bcak6yJmmktrqBxsWZAZ6XkEDtQ==
+	t=1797260378;
+	b=hsqPYwjnDE0yVX/DHBrWBsYg/F54dmd8Fn+GJIqA4Y+H7kDqk8T7dDeFUGncQc6KtF/V
+	 1skTXvcT2i1H0NH20lNF7ZHVN8eDTmVFvOl6cJDOnQ86fru4jIIWJi3qpt6V52qCTsJMx
+	 iD7lW2JiLblDrhH08RsTh9DTbxL0rWvc+dHycae7MK0FYXAwWXePLg1Sz2wTcM4LS+rHL
+	 WGwUPf2+zEBFfvE6FqFdM7qPD3HD6s9ZP5ae1AsHQS7bTqB/7Ft+Mq3ffuJ6nFXsnsz0F
+	 SQaMtpgXBL4NyPkGoxLuqhUriKJgw+gxxqgfVAtDdrXySV9Winb3oaWowj4HCViA6dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260349;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=sSG1XF9MEDWOQVkfrmvMd+AhvAd7CvF+2af4GaLh+Fk=;
-	b=U3C280Xk/jKEm/xO25/FOMNKnCcBiG+0DVBYne2wHPFtwWr4Hndat9m/21Ej9/djcPYY
-	 5hRuZZ7j9AKfRPYsk4Qvo2FN4fZNzYirI8rv+L7NnyyZLEbALd67ROSNK97Syx76BZaY+
-	 UKuFNqCzyKy+awFEWWY59icjvbeO0khac1ABEL4yehJo3t12+Vm8cvZQmCAnK2nQxAqli
-	 HDOXChXKznFze5JzqM5nBXWynEga2e7kgHzMQzbXEqhJL96DW07sF7BZcsZt/uyRhSr9+
-	 8QkTvYFqSUl4yd3X+7zFnUBXmhkjMfPLFGZ7Q4aPSqUYnCgQKmuH5NIL3iHzZ4qwm2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260378;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=71BlAqueylrRJ/mOoSMMZC7kX5zXFsMGipnQXnMlgFs=;
+	b=l5hUi767/SIWxzYQraV5NBdJeGBHq5/g8Ojoo/IKUp0QDxHw6HCoX7mi5b0wl+cLuq7a
+	 QE9Xl9MgPAsP3uVGvWZ0dzkdI5z2yxJm01X7AdC8XLo89A1sk1eqcYKq6iRmnSaZv3imI
+	 qi0LSMSmVTu9Dhh6+QscS9NP62gRASg/5O6hUFaXvKR65Mh6MVJxmGLNQ84HIfOknJe+S
+	 +XhDYNFbJ1ZAxt9nsIz4baPdrlqweWhPRILKLwQBpIWY+UlfqKjWUybh7QS5yukUvdFrN
+	 jEKQ5GEMgORlv9G7u1DjdX3p50cqZ9gNJYhYRa8/1uF8erdtm/fiwHp5GUlJ9RG3yWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gZOnhqAl;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CdmeFafw;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27E46606A32C
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:59:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27E46606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WPT99LPU;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 62337606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:59:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62337606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gZOnhqAl;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CdmeFafw
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDkJZH063463
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:59:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	sSG1XF9MEDWOQVkfrmvMd+AhvAd7CvF+2af4GaLh+Fk=; b=gZOnhqAlIzDyqO3i
-	qmN1gOXcj+gCUhPnujifealJCuzcRiS6WlCd+ILiqJBz/KgJ5oMI+3ywslpLpst8
-	8b2RTgtwKWKaVR0y79Snp3OGrFOUdlXK8joHywEeLZz1SHIXoBYwyP8+c8Rs5zJy
-	IpO9qwo4CL9ldSLssOHGC4RoGl2hvxNitrga47zyTBlFtDHS3FLRSvPq/h6/fQkj
-	9jwtWm93Yl+RZkrerUmkHoaoGmF5jJRWYubudPNZRumYxzRFdaupoJg+K1YVhOk8
-	HhM796fNEvzmkMmQkaWeokX0g8EJ5kiMMLuofaln0o1GAUUGduLDUtL1XGaL151h
-	fLdPYA==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjegcgyyu-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:59:08 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b890462b83so3683596a91.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:59:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797260347; x=1797865147; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sSG1XF9MEDWOQVkfrmvMd+AhvAd7CvF+2af4GaLh+Fk=;
-        b=CdmeFafwZZm8w2+Egh3Y9UGfetCMtooS17z2oc87NgzqRjdqQ7iZWQKvDfdsnB7RaC
-         79qsEIRKiFRLKhh/8XVf0D+3Vo4dTyzJKA0mO4YURrVYxrkGTXDsBbny3XmuViBAt6MM
-         +CdjqB5AKstdxTLH1WFEg8RW1M7abcdOw38kY2rjxEqGlqFdbwmk+02IToyzxeI5vMd1
-         YxchRPQMauaRTEsIUPrHFCKOHMU9mOLwvwYgekuJNsqz+3T4S/Hx/bkWVl2uCoRmzguj
-         EeNVYMFwI0SWF5sdSUFAQUpINvUr1TyLOxjkKVrrNY93SqStu1MNhNUE4HxtfwmlOXWQ
-         xkiA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797260347; x=1797865147;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sSG1XF9MEDWOQVkfrmvMd+AhvAd7CvF+2af4GaLh+Fk=;
-        b=HK7oYuZfYyo5RmhLP2UNgLGZHA/Wvix/eWOQGlDx8Q1mCDhBd0qXyxyltCbvwc6HyY
-         oKaWRNu1Tcb3pHpGGaGO1IHzszvKrJsXxr9M+MgYHMRhlX0jvn3kpDr3ntBZtZkSBgVn
-         1hbDNOk6DdjouqhF69OlFbxZb2UhXg+3VswKOs+79PnKplwy2IW0lUuvp8feMqAYlIx8
-         5++rZW4W1I38z6DV3WjYBvkW9g0evb8PYmtX4IDl3RJveuxVv+Q4iZNOdm6oQcn0F1PH
-         uORoGJVazy9HZ5uhJ4HGnLMfbix1yKabddjMg4QwVyYvbvni5ytihEe5CYfqa62DpSkq
-         l1NQ==
-X-Forwarded-Encrypted: i=1; AL+hErGvXilg52R8Vd18voxAJw43tv73dSJ4bmToR7vKuWll2MKWj9sqmaoWOBHEqnUuYnFFM8JJilNk9VXKw4o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+dqIOsUcjp28Btg1G5qngzzTSY+vWMClbCUUSPGtBdJ501CQy
-	EO9tWrr3tiHg5gqyFazSIIfqMJpZgEfajA2OLKDEezwY+T3BgEIlLY1jFqbh0Wd3zlOZTFyWAP7
-	WVCg8o96s66DFPy6B3jrDmZkKl5IRy8rwgP3zREF1iJjh6+teQvTLAf3HPSZxlcNCR+Y=
-X-Gm-Gg: AZFdTZcRLKasfHWjfHBc4TYwBLoxhgwky6qYde/4QImIB1xtSuWpcaaESsRhidfWxQh
-	5zDbFe+WC8XFIDqpUhVrXZjxW8CuvXyF3nDda6/V9t/lBa16d28r3gWdUBG4ZlXVHncwexfsN7l
-	Ap+59nd/yIK8JV8jJQJMHsywJb1a1KgRZueKrUWmltljOiXfWpo5z2JibPwydGfZHu3u04k2Trz
-	DhZibeWJmBpRI8q/6upGv+EmEJuYj3eY+6kStmFV+RwJhjaqwU7+g//wgYXzw3D260yAebfGrS7
-	+oi5ThVvk9cb1RWpeRi4opzmYW4h7WZm3ydf0qIcMwspruutj9B8kfeULwFSROw+0KDMbeaPReY
-	jFqDZoz6+hlAYGlytC4g6otTcza1DvDA7yehyIB2nPPNItjxyc1yYjyAiWJsjPozvjWe+PAHrFn
-	bj3rI4rnAbKkp6h607+e/M7eQWRENbTrCk
-X-Received: by 2002:a17:90b:5404:b0:3b3:9ce9:f747 with SMTP id 98e67ed59e1d1-3b8e9fe1615mr4480808a91.19.1797260347248;
-        Mon, 14 Dec 2026 06:59:07 -0800 (PST)
-X-Received: by 2002:a17:90b:5404:b0:3b3:9ce9:f747 with SMTP id 98e67ed59e1d1-3b8e9fe1615mr4480750a91.19.1797260346641;
-        Mon, 14 Dec 2026 06:59:06 -0800 (PST)
-Received: from yli42-gv.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b92b6221dasm265609a91.14.2026.12.14.06.58.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 06:59:06 -0800 (PST)
-From: Yin Li <yin.li@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 22:55:34 +0800
-Subject: [PATCH v6 6/6] arm64: dts: qcom: nord: Add MPAM MSC nodes for the
- L2 caches
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WPT99LPU
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D6E53143D;
+	Mon, 14 Dec 2026 06:59:34 -0800 (PST)
+Received: from [10.211.55.3] (unknown [10.57.92.49])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6C1883F628;
+	Mon, 14 Dec 2026 06:59:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797260377; bh=lfRMadzX1mmbj87LMSsQqn2ppBM/VcISJf9MxciZZUk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=WPT99LPUfauHREBUrN9SgxnqxMxExEOwHPdj4HYVAhL4fePu/xM9z2lo7qvGsK8Jd
+	 GQNCoq8bpdfdA6eBTOdky30KdKt2iY3Akdsv0tzc8NRIo93Bb8A4R4ge/sJUngoGB9
+	 s/GK6XNyCF31/ALr19KN/Yb76EfQzm/C2VdOhDiI=
+Message-ID: <d539e4b0-bbe0-485c-837f-b05cbbbadc6f@arm.com>
+Date: Mon, 14 Dec 2026 14:59:32 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,195 +53,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Thunderbird Daily
+Subject: Re: [RFC v3] arm,x86,fs/resctrl: Generic schema description Proof of
+ Concept
+To: Reinette Chatre <reinette.chatre@intel.com>,
+ Tony Luck <tony.luck@intel.com>, James Morse <james.morse@arm.com>,
+ Dave Martin <Dave.Martin@arm.com>, Babu Moger <babu.moger@amd.com>,
+ Drew Fustini <fustini@kernel.org>, Fenghua Yu <fenghuay@nvidia.com>,
+ Chen Yu <yu.c.chen@intel.com>, Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: Borislav Petkov <bp@alien8.de>, Thomas Gleixner <tglx@linutronix.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ Peter Newman <peternewman@google.com>, "x86@kernel.org" <x86@kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <b06e1fc2-87f1-4004-8102-c8cc8928345c@intel.com>
+ <b44bb19f-6202-43fd-8b22-8df33fba6a1d@arm.com>
+ <cb86747a-4a4d-44d8-821f-e365173c867d@intel.com>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <cb86747a-4a4d-44d8-821f-e365173c867d@intel.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-mpam-resctrl-dt-knp-support-v6-6-d66399ede171@oss.qualcomm.com>
-References: <20261214-mpam-resctrl-dt-knp-support-v6-0-d66399ede171@oss.qualcomm.com>
-In-Reply-To: <20261214-mpam-resctrl-dt-knp-support-v6-0-d66399ede171@oss.qualcomm.com>
-To: James Morse <james.morse@arm.com>, Rob Herring <robh@kernel.org>,
-        Shanker Donthineni <sdonthineni@nvidia.com>,
-        Ben Horgan <ben.horgan@arm.com>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Danilo Krummrich <dakr@kernel.org>,
-        Reinette Chatre <reinette.chatre@intel.com>,
-        Fenghua Yu <fenghuay@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>, Gavin Shan <gshan@redhat.com>,
-        Johan Hovold <johan@kernel.org>, Conor Dooley <conor@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>
-Cc: Yin Li <yin.li@oss.qualcomm.com>, Andre Przywara <andre.przywara@arm.com>,
-        Drew Fustini <fustini@kernel.org>,
-        =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-        Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
-        trilok.soni@oss.qualcomm.com, aiqun.yu@oss.qualcomm.com,
-        ganapatrao.kulkarni@oss.qualcomm.com,
-        Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>,
-        Huang Yiwei <huang.yiwei@oss.qualcomm.com>,
-        linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-        devicetree@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797260237; l=3174;
- i=yin.li@oss.qualcomm.com; s=20260811; h=from:subject:message-id;
- bh=nh6GyddSlATafxq4IRZM1X2fNmNER204oAx4kxmBwhw=;
- b=2s0aNqfIYIBR6NlrRSrcoboTSVfHUDJoG1ARoD07FK8I6epBxGRpo7xXoZEKmOPGB290C1J7i
- 9+KhyuweLJsDYcrSf3wPB7wUruDZqIcVxyBDrf1Z9YRJj7pM4Q6/Iao
-X-Developer-Key: i=yin.li@oss.qualcomm.com; a=ed25519;
- pk=e/2LM97aSWGBMrxY240URBi9Zi8/kL5hXgB+VHkYvW0=
-X-Proofpoint-GUID: epnpl54ioJjkg0OMcXdFFOEDLp7VLmGl
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1OSBTYWx0ZWRfX3IrBfdAuPM3z
- tQgBLe9PF7irmcy3GO9d/9yBMqN5qDsP1MY+jyNmqGXRjB7NCBpL//5I8fvxSVVAh6Wt4R/b+jq
- upo88c9uUIGP/N/B1jhydm0/rwD1hTaq3NvG12ZDM55dYlDq/Bez27Rer3ufv+rNNfteqHoYnwQ
- kh4QPcZ0NxKb5nzJwDLGNHt/ycC2BnelWiLROvUMiptDbAuRK1irfH5tPVSUXH4pCntQAh0QJWL
- cBNl+oW8e64R48XlOBaeGp2S7sy/MoQfgS5JbhYYK0F53BoFsdkvTAqgKtIvSAh4e77iXDTFRqH
- ujYRsp0TvM+XM/l5yvdMF3v/TN78S0nxlegph+9g4DrVXftXcKAIbwO58lQ+p0wJDCLJV06r4hi
- mB1NeNJgAtkcyNG0HWNchYVsmYcLk4UjS+gh0QbquSQ428EKIt+wORgNYm1/XEm+EfbsyAJiZqD
- ttZGFpFU1lbledydhMQ==
-X-Authority-Analysis: v=2.4 cv=cssOAF4i c=1 sm=1 tr=0 ts=6b20043c cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=SOWVPGG40zWAznzFnVgA:9 a=QEXdDO2ut3YA:10
- a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-ORIG-GUID: epnpl54ioJjkg0OMcXdFFOEDLp7VLmGl
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1OSBTYWx0ZWRfXzknXjOJtvjyb
- Zn4F9UMpX9JaR96VQyhFtgxgX8ggKdJABn9Yk1o6E+DdsF/1LwKiMCd+EQ6afXNAdISATbewKiR
- ezzVje5iEFmdT+3qy1sAvVP2UFv7TPc=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 adultscore=0 clxscore=1015 malwarescore=0
- priorityscore=1501 impostorscore=0 lowpriorityscore=0 bulkscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612140059
 
-Add an MPAM MSC device node for each L2 cache. Each MSC is nested
-directly under its L2 cache node so that the cache node is the MSC's
-parent device and its CPU affinity is derived from that cache.
+Hi Reinette,
 
-The L2 cache nodes are placed directly under the root node rather than
-under their CPU nodes, to allow the MSC register region to be mapped:
-CPU nodes do not provide an MMIO address space, so an MSC nested under
-a CPU-parented cache node cannot be mapped.
+On 08/12/2026 03:40, Reinette Chatre wrote:
+> Hi Ben,
+> 
+> On 11/30/26 4:37 AM, Ben Horgan wrote:
+>> On 20/11/2026 05:04, Reinette Chatre wrote:
+> 
+> ...
+> 
+>> Questions for Ben: [Copied from patch]
+>> - The scalar size calculation divides by resolution before multiplying by
+>>   scale and the control value, so precision is lost when resolution does
+>>   not divide the cache size evenly. Is that intended?
+>>
+>> No, just a mistake.
+>>
+>> - What does "scale" represent for a cache control?
+>>
+>> Hmmm, my patch only really works if it's 1 which obviously isn't the most helpful thing.
+>>
+>> The scalar cache controls that I have been considering are CMAX and CMIN. These are programmed with
+>> a proportion of the cache.
+>>
+>> 'scale' needs to keep a consistent meaning. And the 'size' of the control should be the same as for
+>> any other scalar, that is '(ctrl_val * scale)' units.
+>>
+>> If we have non-proportional unit, e.g. bytes, the architecture should fill in the scale based on the
+>> cache size and not leave this up to resctrl. In that way the same helper could be used for the size
+>> of all scalars if we can make sure the units are correct. Although, we are now back to the same loss
+>> of precision problem.
+>>
+>> If we have the special proportional unit, RESCTRL_CTRL_UNIT_ALL, then scale can always be 1 and then
+>> resctrl can calculate the size based on the resolution and cache size. The loss of precision can be
+>> avoided here and looks to be the best option, at least, for the MPAM controls. Here we could use:
+>>
+>> size = (ctrl * cache_size) / resolution
+>>
+>> Does that make sense?
+> 
+> I can address this in two parts:
+> 
+> - Grow controls_init() (called via resctrl_init() that is called by arch driver 
+>   after all controls are initialized) to include a sanity check on cache
+>   scalar controls to enforce supported properties of cache scalar control.
+> 
+>   Without knowing details about an absolute cache scalar control it is difficult
+>   to add support for it, so resctrl can just start by constraining support for
+>   cache scalar controls to proportional controls.
+> 
+>   For example:
+> 
+>   if ((r->rid == RDT_RESOURCE_L2 || r->rid == RDT_RESOURCE_L3) &&
+>       ctrl->type == RESCTRL_CTRL_SCALAR &&
+>       (ctrl->scalar.unit != RESCTRL_CTRL_UNIT_ALL ||
+>        ctrl->scalar.scale != 1 || !ctrl->scalar.resolution)) {
+> 	WARN_ONCE(1, "Scalar cache control must be proportional with scale 1\n");
+> 	return -EINVAL;
+>   }
+> 
+> - Fix size computation:
+> 	resctrl_cache_ctrl_to_size()
+> 	{
+> 
+> 		...
+> 		} else if (ctrl->type == RESCTRL_CTRL_SCALAR) {
+> 			/* Proportional control: ctrl_val parts of the cache out of resolution. */
+> 			size = mult_frac(ci->size, ctrl_val, ctrl->scalar.resolution);
+> 		}
+> 		...
+> 	}
+> 
+> Would this work for MPAM?
 
-Co-developed-by: Huang Yiwei <huang.yiwei@oss.qualcomm.com>
-Signed-off-by: Huang Yiwei <huang.yiwei@oss.qualcomm.com>
-Signed-off-by: Yin Li <yin.li@oss.qualcomm.com>
----
- arch/arm64/boot/dts/qcom/nord.dtsi | 72 ++++++++++++++++++++++++++++----------
- 1 file changed, 54 insertions(+), 18 deletions(-)
+Yes, that seems sensible. For MPAM, CMAX and CMIN are the scalar cache controls and they both fit this.
 
-diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qcom/nord.dtsi
-index ed6ef7bdc496..c57edbec4932 100644
---- a/arch/arm64/boot/dts/qcom/nord.dtsi
-+++ b/arch/arm64/boot/dts/qcom/nord.dtsi
-@@ -29,12 +29,6 @@ cpu0: cpu@0 {
- 			power-domain-names = "psci", "perf";
- 			next-level-cache = <&l2_0>;
- 			#cooling-cells = <2>;
--
--			l2_0: l2-cache {
--				compatible = "cache";
--				cache-level = <2>;
--				cache-unified;
--			};
- 		};
- 
- 		cpu1: cpu@100 {
-@@ -101,12 +95,6 @@ cpu6: cpu@10000 {
- 			enable-method = "psci";
- 			next-level-cache = <&l2_10000>;
- 			#cooling-cells = <2>;
--
--			l2_10000: l2-cache {
--				compatible = "cache";
--				cache-level = <2>;
--				cache-unified;
--			};
- 		};
- 
- 		cpu7: cpu@10100 {
-@@ -173,12 +161,6 @@ cpu12: cpu@20000 {
- 			power-domain-names = "psci", "perf";
- 			next-level-cache = <&l2_20000>;
- 			#cooling-cells = <2>;
--
--			l2_20000: l2-cache {
--				compatible = "cache";
--				cache-level = <2>;
--				cache-unified;
--			};
- 		};
- 
- 		cpu13: cpu@20100 {
-@@ -348,6 +330,60 @@ domain_ss3: domain-sleep-0 {
- 		};
- 	};
- 
-+	l2_0: cache@19870000 {
-+		compatible = "qcom,nord-l2-cache", "cache";
-+		reg = <0x0 0x19870000 0x0 0x2000>;
-+		ranges = <0x0 0x0 0x19870000 0x2000>;
-+		cache-level = <2>;
-+		cache-unified;
-+		cache-size = <0xc00000>;
-+
-+		#address-cells = <1>;
-+		#size-cells = <1>;
-+
-+		msc@0 {
-+			compatible = "arm,mpam-msc";
-+			reg = <0x0 0x2000>;
-+			arm,not-ready-us = <1>;
-+		};
-+	};
-+
-+	l2_10000: cache@1a870000 {
-+		compatible = "qcom,nord-l2-cache", "cache";
-+		reg = <0x0 0x1a870000 0x0 0x2000>;
-+		ranges = <0x0 0x0 0x1a870000 0x2000>;
-+		cache-level = <2>;
-+		cache-unified;
-+		cache-size = <0xc00000>;
-+
-+		#address-cells = <1>;
-+		#size-cells = <1>;
-+
-+		msc@0 {
-+			compatible = "arm,mpam-msc";
-+			reg = <0x0 0x2000>;
-+			arm,not-ready-us = <1>;
-+		};
-+	};
-+
-+	l2_20000: cache@1b870000 {
-+		compatible = "qcom,nord-l2-cache", "cache";
-+		reg = <0x0 0x1b870000 0x0 0x2000>;
-+		ranges = <0x0 0x0 0x1b870000 0x2000>;
-+		cache-level = <2>;
-+		cache-unified;
-+		cache-size = <0xc00000>;
-+
-+		#address-cells = <1>;
-+		#size-cells = <1>;
-+
-+		msc@0 {
-+			compatible = "arm,mpam-msc";
-+			reg = <0x0 0x2000>;
-+			arm,not-ready-us = <1>;
-+		};
-+	};
-+
- 	firmware: firmware {
- 		scm {
- 			compatible = "qcom,scm-nord",
+Thanks,
 
--- 
-2.34.1
+Ben
+
+> 
+>>
+>>
+>>> - MPAM only compile tested.
+>>> - The same x86 "SAMPLE" code as RFC v2 to demonstrate emulated controls.
+>>> - Add relationships between controls. For example, cannot set "MIN" control
+>>>   value to be larger than "MAX. Unclear how to do this in resctrl fs when
+>>>   considering that the relationship may span between emulated and backing
+>>>   controls. This is potentially something that needs to be managed by architecture
+>>>   and thus potentially without a consistent failure to user space.
+>>
+>> The MPAM hardware configuration is still well-defined if MIN is greater than MAX. However, if MIN is
+>> greater than MAX then only the MIN is relevant and so we don't gain any extra configurations. Hence,
+>> from an MPAM point of view, the controls relationships aren't necessary but if they are there they
+>> don't cause a problem.
+>>
+> Thank you very much for this insight.
+> > Reinette
+> 
 
