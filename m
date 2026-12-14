@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270344;
-	b=fJwTxMdnXw2t4VavObsIzRqN1EgW4aBahGO/Zl5mTSpVEYIOwhgdtUN+HWhucsbJVEV9
-	 dw8gTtTaSe9AyIIEc+XKQZpEz+tVtYv8ua8daVV04aySiHTJLH83QD16XleZfrL1k2+Yy
-	 8t1jb61k6Edz7IIDPo3PdKoxfMT4Qrmxf27zmPV/gmT2S2sBL4O5Xeu+EIK5kU/kr5pbi
-	 qTSPOClaFVwCDfFTAB8k2Q11f/HhsApPxwMquy329npgWA9Bvf79eV8qDF+Kr3kHAOahm
-	 9/Zr1g5NeyUaBKf8cgr7Xqxnuk9viw41D02qtpyyRmb3PkTlL88oF/gsbL7cHS9Q0EA==
+	t=1797270346;
+	b=Rgr2CN2Kbizf/YRELOFpNdF/FHv1R4gxaeJHmFz42SlyjM7R6uk8KCVLrKi1ZVMJCSOZ
+	 Uqxm5fjJfNlSCHXKcrQ/1HNH9gPnewouOTkhnMfZW+3tZUaaGmizVKqQn6r9LQEXEiXWK
+	 RMn5a1ltxfKcSBGPde1FbEQB/wA7LeKH/jRt9Bf0YlUq/mcyVyK3ihSy7lrrpHQnle8jb
+	 s1f5fIXkhsVRtibLOzs6fEfMCa1ov3zhCnPGEd0bSWSVu3fRxmAz6ARdgBye5S4ctN4gA
+	 h1i/iIPk892XlHc9TMaNEeEVcDS5c+liREJ8q7acg5jkx4pDYlYoNlU/lqGU/Gs+5sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270344;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=4iUaAknu2LLKSafcLUzA/BnY0b9fmEe5Dx1IypHnUEM=;
-	b=D+HKmwlneTA4acbR9G+HPIfSEqitv+3VOUROvUxMoD+dXt2xHP/rDdNoYfCzRhxRZYC4
-	 J7zLi6G6V7ySQ1jt/gQ/X54abHYzpji/7zANttaJUwz3WMobKfBP374aUG0GKiy0FyJpX
-	 QMnM4aa40R6Nzw4fNjlivlO4B2mQlmMtJWO9vYW458E0sesiBthxCurkxwPGV5lC7wNIv
-	 0ZK6pD6Z5S+x2N4Hh74M1X2vVUr1GLw81P2U7ZdxLpVmy/ei+HiIfepeFadcDWWMUrawd
-	 UU5ckrJnUcjBKMFjdtTtVKw3ziIsVdGE6Hu3A8t3yPMAs1nTcGgZr3FeYEmzBwgC+Nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270346;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=/PAM7+uXr813Fly4PGzd4XEI+7L7JXSNamKMS0jP9CI=;
+	b=T+FLuXzyZNimsbgh1tFHY5n2K8DAuFubKLKjLp456WSrZxyqzdxyq9FxNecQAvEOS+kW
+	 DwtHIOE2MsXEGygalHPdMm9RNMA24VIyqmQ+tS1lJBJzEl424pMkW9XxJ2839ytBSNFte
+	 AGg/MI+1MG0mCbgw/kAM8eEAC1UaGA7LhqpyKjb24ONfzh2JSgL5hh6FKJPjFuaM3R5ME
+	 xbtu/i3bHULB0mFL6jTdCotG5Iy4/b7JDYS+kcwhTdQpppJVHQ4xiCQSDNE4prV5PrVZP
+	 M/IIMivfGinKB9lU1nsiZ7S5XvnLf+5IiMuGqyIBrFh33ioGG0Mh8RXQzzszW8zu0tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=C+qAgjoa;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7946A606A321;
-	Mon, 14 Dec 2026 17:45:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7946A606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kxzBTkg3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2FB5606A326;
+	Mon, 14 Dec 2026 17:45:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=C+qAgjoa
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 36D3E143D;
-	Mon, 14 Dec 2026 09:45:40 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 782223F632;
-	Mon, 14 Dec 2026 09:45:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797270342; bh=pD1oHvKG5NROmZ8B4lrvS3m0ujQ0nOvIWjX0qLtKUCI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=C+qAgjoaYTSD3UPAx4jtQkODOPmHEJlxsXmnl7URJOJ4Z9Z6hDjI+qN1H32FyI8iW
-	 3itpeUtF9dyJ4YMPlE8+0yZLJxgMsid8eFTXre5Tj47IU/NFc/EVNLh7akq7Bot9IM
-	 MxGGtiIkjkYPSuZMl+3rge2nfkTeJrYgw7j6wtSA=
-Date: Mon, 14 Dec 2026 17:45:40 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: Guanglei Zhu <zhugl3@xiaopeng.com>
-Cc: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] perf: arm-ccn: validate the comparison mask index of
- a watchpoint
-Message-ID: <20261214174540.GH7232@e132581.arm.com>
-References: <20261211101653.1859825-1-zhugl3@xiaopeng.com>
- <20261214082235.52808-1-zhugl3@xiaopeng.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kxzBTkg3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C48B1F01566;
+	Mon, 14 Dec 2026 17:45:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797270346;
+	bh=/PAM7+uXr813Fly4PGzd4XEI+7L7JXSNamKMS0jP9CI=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=kxzBTkg3Y5miVrdDaOC34Dn7Y+B99B1zJvyXMRH3jVcn+QPQ7f1EWFLKIwWTTHZon
+	 0ZLLwn1JJvedmZlmwlr+gkYFHv7KJ0XWkZ4bzN/09/bg1FC+gC0UMNFjb82UcA0Ju7
+	 1K3k+zubZn+nfPX4R64YJHcH5C2GUiO32AB/WSldUpF8Ygi/n+IEBqTdYWt948d1lW
+	 C8poOCRJ0eAYP7ABiDtA+GQ6OUzVAevoOOvI2YCyA/kGiQr/KKIXH1pQ3zv9gj0aj/
+	 9sgX7PpRpkAbUsqTKB+TpcwaoRDwN3WKhG6E5AxJtcS25tFNFPk9miq9055fX8HmiH
+	 c3qq2qS3pVcbQ==
+From: Mark Brown <broonie@kernel.org>
+To: Markus Klotzbuecher <mk@mkio.de>
+Cc: linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-omap@vger.kernel.org, Vignesh Raghavendra <vigneshr@ti.com>, 
+ stable@vger.kernel.org
+In-Reply-To: <20261214114728.1410496-1-mk@mkio.de>
+References: <20261214114728.1410496-1-mk@mkio.de>
+Subject: Re: [PATCH] spi: omap2-mcspi: align the K3 DMA transfer limit
+Message-Id: <179726510250.34690.4066426528432145968.b4-ty@b4>
+Date: Mon, 14 Dec 2026 16:18:22 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,32 +59,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214082235.52808-1-zhugl3@xiaopeng.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1119; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=29vojL1eQPwPwy6/gvBHGKdB5Jz3TKGpR3oi+kg1GWU=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVtN1fCn9VELHcubhEeMHKK6+9d5QrZn+4t1rmoMWh7
+ Zv1kzUTOkpZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCReB1Ghh3at2/Lf92ypbzK
+ ctOEeWZVwm53L3K9M/qoOCt/BlfcCx9Ghv9CrRbnd2R4tf/ZNO1YQWnAZempi6KfM5xuqDh/7vi
+ JGh4A
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Mon, Dec 14, 2026 at 04:22:35PM +0800, Guanglei Zhu wrote:
+On Mon, 14 Dec 2026 12:47:28 +0100, Markus Klotzbuecher wrote:
+> spi: omap2-mcspi: align the K3 DMA transfer limit
 
-[...]
+Applied to
 
-> @@ -743,6 +743,15 @@ static int arm_ccn_pmu_event_init(struct perf_event *event)
->  	type = CCN_CONFIG_TYPE(event->attr.config);
->  	event_id = CCN_CONFIG_EVENT(event->attr.config);
->  
-> +	/* A watchpoint event names one of the comparison masks of the DT */
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.4
 
-Could we describe the bounds check directly?
+Thanks!
 
-        /* Check that the watchpoint mask index is in range */
+[1/1] spi: omap2-mcspi: align the K3 DMA transfer limit
+      https://git.kernel.org/broonie/spi/c/2b28314c89e8
 
-Otherwise, looks good to me.
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-Reviewed-by: Leo Yan <leo.yan@arm.com>
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
-> +	if (event_id == CCN_EVENT_WATCHPOINT &&
-> +	    CCN_CONFIG_MASK(event->attr.config) >=
-> +	    ARRAY_SIZE(ccn->dt.cmp_mask)) {
-> +		dev_dbg(ccn->dev, "Invalid cmp mask index %llu\n",
-> +			CCN_CONFIG_MASK(event->attr.config));
-> +		return -EINVAL;
-> +	}
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
