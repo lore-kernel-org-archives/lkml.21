@@ -1,56 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797269786;
-	b=wONg7s0HrisSGK1oZa9YfKw+MnCW/gxML9Ofq00PMAV6XfTYBQohTT0rae2drrRbSs8O
-	 OWkpHNrpM4mOv87/uwQ+LQjuN+xqqTvWSBVjA7orMOOXB1lyNfbGvWO6TPHoujjxTLXsP
-	 gBm3+4R5EdBmqK+fT46vLTYPrEOb31TSxL7ka9AFm6g937bMzgTcFAjmLHJsRkXOB3rOm
-	 XO4v4sOpCuS4Wsb3mVXpN6F4MbgiECS7oEFprNM7ZO7NEu48FHNP/4JSgTAwYMf5MAndX
-	 wPanTElwGzHqtZR2oVL0dZRpUMMrG0Q8m0gqso9z+FsxhEk3rdn+mE/LpmhbQKkxFpA==
+	t=1797269815;
+	b=SkuffD2m5prguk1YKJTSrmlAGHL02nsc2wwH0/Xv/KF9CWpFz8CNdEeN3i1JMSBgYfNN
+	 E39FQ6eSxjabsZjnz1iCYWy51niYBl3APw8+g3kgCiqFqtRBB8ACB9FHfrbnR9+lvRrru
+	 acuH6dQXIXi9l6OgpCf06mrdcwKwUQLjKcSoZxF4WvuPosxwFJK/IfOCEp+9+QaeK0L/G
+	 bFBe9xScAZsyE7jmX566XW4JrREV4M18ZWoo41ekh2d9aLbOuUSwN2NQRhkjV3DWz/acI
+	 03tCz6afSshm5nxr1PJGhb3kMWKPpU4bduhDfFG5b6QN45RYxWL752KleOKz+/d1A3g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269786;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=teyTkAnwSCXArgmaLgrp1g7JYBT8XOgs897haUMVRic=;
-	b=KShqfwnP3MUStTq1Uh3TjL+MCqCDAK7lKcEc3zE5aRCPF9WzI14yDT0aBBUvQ8MFrskW
-	 y2KS1O4fVBGJOzzU/73S563HryL42CXzXdgpjrB63SR8yOpF8THTSaduc4h0FSW6P8ngn
-	 2rf4Afh3i5VMEDg/QuAorfgM/hag6aiQMlHBm1di1nTHmzSPoIjyKLVdyrfusSkvf4mAq
-	 E4KHAvSik6JIK1GxNH/pmXO+kiwOfmlOCbnpm/Q+hp7o4Li6SbEQ/y2EN/NFOWP1XDlhZ
-	 UePQKEMnB34DN0OMVk5w8uCaArzZJHZwlZ0kV0FA65gTVKNVdCvljibOrGIDTLM7wNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269815;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=VOSMdp+eBoC8XaEEEP2DlGVldS8vbktD39RXX04fpeE=;
+	b=nnBh32Z4pHiPXKyNEFDf4U0x87upBty58zJv9AXSwUkW9CtI2b/5hhbC9aGsoqak0tYF
+	 YTlGO3lo9aSIbyrba0YxpiO3oiK9FWTKOAA4OUUtsgIQp47FDX/5jSgdprflfFdQ5b1F9
+	 60KDFYHnHSrI9XEoohmt3iHJCWOh4hcObe2L80YKQAUJSIYkB8rBjgN/YHxJ0eHf4KQPN
+	 kp/rnH5/bw1NI52+CFMpUi9Vh2+yAk/HTu9WnzWzdstSjxo3K3re7o/b5SrIKVR22Jn+c
+	 HZ0et+8RB8GpO13kHEOHbx3UoU/3xfsFRvwaS/x1YuSaX+/qB4zYYPFckXPZtpSmQAA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=inferno0230.in;
-	spf=pass smtp.mailfrom=inferno0230.in;
-	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=TtiFJm8Z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
-Received: from sender-of-o53.zoho.in (sender-of-o53.zoho.in [103.117.158.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y8l8lhQR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
+Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24B05606A6AF;
-	Mon, 14 Dec 2026 17:36:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24B05606A6AF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 788A9606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 17:36:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 788A9606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=TtiFJm8Z
-ARC-Seal: i=1; a=rsa-sha256; t=1797269773; cv=none; 
-	d=zohomail.in; s=zohoarc; 
-	b=Z3Y8hizXREiedz47mJAF6nkpAuLxBFUMpcND/0T1DPsbywS6751+2KK3rDvxEnsCnyum+pmYa2Vx36cO06O1HThD2sHLs8aVoK9ObgH+YoCIKXQ1Ptl9i57EMqMhMfTNx+B/7cfv06ZPb6ZyKGnbL6aQ6S2yhofeZJAdnPDtLTw=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797269773; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=teyTkAnwSCXArgmaLgrp1g7JYBT8XOgs897haUMVRic=; 
-	b=dYP8xMDz0hcSNDt5VN8BOwPMUl/AI7ngr6T0NGD/co5biF5Q8n3fFd31OfIMLdK6GXeMXjSh68/QTv3Zyn36eOfvAUcMA56Oy810sfrc/7Vz6cn/cHYWauSl/ke57H/ja0UD6QOBAxucoEGXaMQKmg+hjDEwnnTNpevw0rnaf/U=
-ARC-Authentication-Results: i=1; mx.zohomail.in;
-	dkim=pass  header.i=inferno0230.in;
-	spf=pass  smtp.mailfrom=mail@inferno0230.in;
-	dmarc=pass header.from=<mail@inferno0230.in>
-DKIM-Signature: a=rsa-sha256; b=TtiFJm8Z9qCCtneIApNMGlCmxWVgN7a5nUWm1O795QZFoPnAFnMhRaEH4KXTPvYjFpM++1R0wUZ0Zge5WwPEQJzsuz3PKRW0GUmZPf6oJtIByOAczNPggT0Wr3C+WuRuUTCUdwMJlPCJi5KfLWa8uivCUW1PgzL0SYLEGTQdSG0=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=teyTkAnwSCXArgmaLgrp1g7JYBT8XOgs897haUMVRic=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1797269771556865.6445232584787;
-	Mon, 14 Dec 2026 23:06:11 +0530 (IST)
-From: Aditya Choudhury <mail@inferno0230.in>
-Date: Mon, 14 Dec 2026 17:36:05 +0000
-Subject: [PATCH v2 1/2] dt-bindings: interconnect: document the RPMh
- Network-On-Chip Interconnect in Qualcomm Camano SoC
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y8l8lhQR
+Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b51871c5c4so3251187b3.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:36:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797269814; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QN9tKzRqvFYJSXXHXnhemicolLytkRHkkAINd2o2sMq0TIw9LERMWJDdKtgsPYOo6n
+         Stif3aqAoT2ur9ea06ARuYjtq1ohFMn1yABhifER92g/j4sYSSSNCFWPfdB07k6BuZ1H
+         lvVAuRBoSle2IUD4uZ/tyhLtfNpP6YUTSMclir9Vj6iG/FXHBmly2fwfUh71v/QixK/f
+         hSHmVVJuJUffQ8P+t1tNyC8nKI4tf+G7zuz7jlqJq3v/dLBdx8KhY2uPWlxPI+WG0EXN
+         VC0ttyHsk//dSuBBEKa02ZU+6T4UyK3LMTQLQbXBoUuByIyJUDhNKZ77msPp8+iD6Lo/
+         06dg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=VOSMdp+eBoC8XaEEEP2DlGVldS8vbktD39RXX04fpeE=;
+        fh=Al/P7FsHWyA0gVC8czOQG2gKv81p8qt6jQk11jW8RgI=;
+        b=AiSY5z5v+nKEGAulNxhwR6IP27uj2vsF5PJiHAYRzyFG65xWSG4j2fDCUdV4g7ujTg
+         xWrcQhmgGvVQCRv/L0yUNdIqCdzLTK9YGfHCj4hJyx3zB+fRIr9l9qvtzhE7OTb34q+c
+         umxvc6JER+d9sp81AYU6dw5Rdgjqy8zBsztFyd0h+TntgVJIJfIJ+n4CAERQf7pNFTVh
+         u7IZGx1kUYa0TYheBDWEx4JwkBD2ram6qx9sdBo7XrnKfgyDsjUWkoG6zotFn/ZZ8pGa
+         YKILisRKHX0LGaj2B2rDX2yp9KJNk0FB9be52c+NjV/M8FoKa2inYkuGoucl5Ynq5Gbb
+         e/tg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797269814; x=1797874614; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VOSMdp+eBoC8XaEEEP2DlGVldS8vbktD39RXX04fpeE=;
+        b=Y8l8lhQR3JR6ZOwsbJWWS2b1m/fbg6aFQFO3DHLbPHPkFWUYBEZkoG0NVxyNePpEbF
+         tBY1M0Lzkb3QxlJjs0lUt2wlAbfp9TF6X0MgsdeRE+EbDk5whPSUQlIHI1FbD50uwOni
+         xhOCL4RhLphtvdptGm1Z6lizBJ9OTwhD+9BF2/1GzZjlXrWn6yFAyr/mZlP9n0wMqsjq
+         HKjasANxaVoXfQxF/Q+9p5XlOr9ISVUBRNLn35INrYgy3+5e9PYXPdhdztrLUuOGMwo1
+         Oba9HvEU7iAZ4jYb1XULrEoEvwtjwAZmbl1aepg1S7yjC1D/qdZfAnelHV7RDv75XCev
+         UoQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797269814; x=1797874614;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VOSMdp+eBoC8XaEEEP2DlGVldS8vbktD39RXX04fpeE=;
+        b=wn2ihhxJltpO3k0P/iKjLe2nH+tECmnLwy1ip1Y4Od5nnF8P8CxiTb6yQ7ZnyNqF4/
+         UW0abSXwMeAtpm/FmzE/bPls/2DkqoxIqLamECsXf/ad6NgEda3ZcVb4/1n05GMMbfK5
+         o5nkRBSFm4n1Pc3Bhr+T7tFX6W/N6NdaCdNEnpzSDhAXcawWxMJ1UKBo6JAzb0lW8FXn
+         k8uLvIRi/Pbw1URY1pOc5wSe7hTZXqrCWUEOu2QewV7Xx4NmsEzwGxowgtzq9ZCR+aDI
+         LrYitsWnrQXtRXX3E2IkOD1eOLj+oX3E+gdlo6GdbLCfJKYKOnEgrHO8+OKzAdA3hqZ/
+         SC+A==
+X-Forwarded-Encrypted: i=1; AL+hErGGSIUWTVzLauM0JPuAdZdxQZHsnzsAahHepg+hPHtJi4J50TC2+Q+WvyKV4SB4apM9WLTBL+jgccmAsQ4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHdiJHLj12BXquJ74Y5XLLdjEeqs/MPiIxGqH0PktP7ci2n8j3e
+	E4hPtbPB5tiq8NmU9tays3jlI8cuwved914DI+dABradMEekrTHgmJ5rn9NBBRWRf7NTMwMR1fE
+	hdSD2tryVl6e+dKoT5lm6+2MHSzn8pXYV/+40dMs=
+X-Gm-Gg: AZFdTZfB6UTScjeUJ/rEs2WKnYNcXUJYa4eL3OVRxEN63o7aKP+HbCVGI0QiGRM2HNQ
+	joB2kdkQr6sxAkZ3Fva/ZKkvjcwy4wWc/D3ltEED0Rng+8obF3ZtBfFwL/W2p433YIgUEwoh1wI
+	0gtaUS+H9CjnMQrPU/dD1m7KZGjPLo0NX3FWjeGB+41UlH9mdvAvWq3Y8FAWvpGu/K+MolSpNbn
+	o1l+Jyc5tGt8mUnjAD3xwJI+xE9zPFRr4QHrtqA8WiUU+FfpelwD9Z254U9vY65wiB3Gu16iwhl
+	bNdYjNflIg8N5F0QhtKK/QI98MVwLy2KXaHzM/xc0tQmG0LsAbsU/Wh2kiOXgeP/uBVOK9rhujn
+	rE5mUTjZNWGci+1O2ZJEgTPzSPu7dMZaQzHxK3NhXHfM2MXnAwXJUWnpmV6aolI9ZOSepWsYtCY
+	8WQT6U4zC8S7S6PY4=
+X-Received: by 2002:a53:bb86:0:b0:67d:a846:6e0a with SMTP id
+ 956f58d0204a3-6808eb165a6mr220703d50.51.1797269814533; Mon, 14 Dec 2026
+ 09:36:54 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,318 +105,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-camano-icc-v2-1-50874871a9c4@inferno0230.in>
-References: <20261214-camano-icc-v2-0-50874871a9c4@inferno0230.in>
-In-Reply-To: <20261214-camano-icc-v2-0-50874871a9c4@inferno0230.in>
-To: Georgi Djakov <djakov@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Aditya Choudhury <mail@inferno0230.in>
-X-Mailer: b4 0.15.2
-X-ZohoMailClient: External
+References: <20261212-jump-batch-261128-v6-0-3c6a1664e80e@gmail.com>
+ <20261212-jump-batch-261128-v6-3-3c6a1664e80e@gmail.com> <20261214124906.GS2668804@noisy.programming.kicks-ass.net>
+In-Reply-To: <20261214124906.GS2668804@noisy.programming.kicks-ass.net>
+From: jim.cromie@gmail.com
+Date: Mon, 14 Dec 2026 10:36:28 -0700
+X-Gm-Features: Aa3M54ofplhEc33ohCeVMA1hFP7XRJExCeHRNQIic5WYylrPKCkMgz9fs6q2VQo
+Message-ID: <CAJfuBxyCR3HiHX8xqbg-sz_=XY4xOtV+kju22gcnFY0xjEGAsA@mail.gmail.com>
+Subject: Re: [PATCH v6 3/5] jump_label: Add static_key_batch API
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	"H. Peter Anvin" <hpa@zytor.com>, Josh Poimboeuf <jpoimboe@kernel.org>, Jason Baron <jbaron@akamai.com>, 
+	Alice Ryhl <aliceryhl@google.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Ard Biesheuvel <ardb@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Document the RPMh Network-On-Chip Interconnect of the Camano (e.g.
-SM7550) SoC.
+On Mon, Dec 14, 2026 at 5:49=E2=80=AFAM Peter Zijlstra <peterz@infradead.or=
+g> wrote:
+>
+> On Sat, Dec 12, 2026 at 03:47:29PM -0700, Jim Cromie via B4 Relay wrote:
+>
+>
+> > +static void __static_key_enable(struct static_key *key)
+> >  {
+> > +     int val;
+> > +
+> >       STATIC_KEY_CHECK_USE(key);
+> >
+> > +     val =3D atomic_read(&key->enabled);
+> > +     if (val > 0) {
+> > +             WARN_ON_ONCE(val !=3D 1);
+> >               return;
+> >       }
+> >
+> > +     guard(jump_label_batch_lock)();
+> >       if (atomic_read(&key->enabled) =3D=3D 0) {
+> > +             jump_label_flush_key(key);
+> >               atomic_set(&key->enabled, -1);
+> >               jump_label_update(key);
+> >       }
+> > -     jump_label_unlock();
+> > +}
+>
+> > +static void jump_label_flush_key(struct static_key *key)
+> > +{
+> > +     for (unsigned int i =3D 0; i < jump_label_nr_queued; i++) {
+> > +             if (jump_label_queue[i] =3D=3D key) {
+> > +                     __jump_label_finish();
+> > +                     return;
+> > +             }
+> > +     }
+> > +}
+>
+> Strictly speaking this makes the whole thing O(n^2) when enabling a pile
+> of keys, but given we're bounded: n<256, and the real cost is those
+> IPIs, this all still works out I suppose.
+>
+> Just something I had to note.
+>
+> Do you want me to take these patches into tip? They seem fine.
 
-Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
----
- .../bindings/interconnect/qcom,camano-rpmh.yaml    | 133 +++++++++++++++++++
- .../dt-bindings/interconnect/qcom,camano-rpmh.h    | 143 +++++++++++++++++++++
- 2 files changed, 276 insertions(+)
-
-diff --git a/Documentation/devicetree/bindings/interconnect/qcom,camano-rpmh.yaml b/Documentation/devicetree/bindings/interconnect/qcom,camano-rpmh.yaml
-new file mode 100644
-index 000000000000..d32e827a03e0
---- /dev/null
-+++ b/Documentation/devicetree/bindings/interconnect/qcom,camano-rpmh.yaml
-@@ -0,0 +1,133 @@
-+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/interconnect/qcom,camano-rpmh.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Qualcomm RPMh Network-On-Chip Interconnect on Camano SoC
-+
-+maintainers:
-+  - Aditya Choudhury <mail@inferno0230.in>
-+
-+description: |
-+  RPMh interconnect providers support system bandwidth requirements through
-+  RPMh hardware accelerators known as Bus Clock Manager (BCM). The provider is
-+  able to communicate with the BCM through the Resource State Coordinator (RSC)
-+  associated with each execution environment. Provider nodes must point to at
-+  least one RPMh device child node pertaining to their RSC and each provider
-+  can map to multiple RPMh resources.
-+
-+  See also: include/dt-bindings/interconnect/qcom,camano-rpmh.h
-+
-+properties:
-+  compatible:
-+    enum:
-+      - qcom,camano-aggre1-noc
-+      - qcom,camano-aggre2-noc
-+      - qcom,camano-clk-virt
-+      - qcom,camano-cnoc-cfg
-+      - qcom,camano-cnoc-main
-+      - qcom,camano-gem-noc
-+      - qcom,camano-lpass-ag-noc
-+      - qcom,camano-mc-virt
-+      - qcom,camano-mmss-noc
-+      - qcom,camano-nsp-noc
-+      - qcom,camano-pcie-anoc
-+      - qcom,camano-system-noc
-+
-+  reg:
-+    maxItems: 1
-+
-+  clocks:
-+    minItems: 1
-+    maxItems: 2
-+
-+required:
-+  - compatible
-+
-+allOf:
-+  - $ref: qcom,rpmh-common.yaml#
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - qcom,camano-clk-virt
-+              - qcom,camano-mc-virt
-+    then:
-+      properties:
-+        reg: false
-+    else:
-+      required:
-+        - reg
-+
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - qcom,camano-pcie-anoc
-+    then:
-+      properties:
-+        clocks:
-+          items:
-+            - description: aggre-NOC PCIe AXI clock
-+            - description: cfg-NOC PCIe a-NOC AHB clock
-+
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - qcom,camano-aggre1-noc
-+    then:
-+      properties:
-+        clocks:
-+          items:
-+            - description: aggre USB3 PRIM AXI clock
-+            - description: aggre UFS PHY AXI clock
-+
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - qcom,camano-aggre2-noc
-+    then:
-+      properties:
-+        clocks:
-+          items:
-+            - description: RPMH CC IPA clock
-+
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - qcom,camano-aggre1-noc
-+              - qcom,camano-aggre2-noc
-+              - qcom,camano-pcie-anoc
-+    then:
-+      required:
-+        - clocks
-+    else:
-+      properties:
-+        clocks: false
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    interconnect-0 {
-+        compatible = "qcom,camano-clk-virt";
-+        #interconnect-cells = <2>;
-+        qcom,bcm-voters = <&apps_bcm_voter>;
-+    };
-+
-+    interconnect@16e0000 {
-+        compatible = "qcom,camano-aggre1-noc";
-+        reg = <0x016e0000 0x14400>;
-+        #interconnect-cells = <2>;
-+        clocks = <&gcc_usb3_prim_axi_clk>, <&gcc_ufs_phy_axi_clk>;
-+        qcom,bcm-voters = <&apps_bcm_voter>;
-+    };
-diff --git a/include/dt-bindings/interconnect/qcom,camano-rpmh.h b/include/dt-bindings/interconnect/qcom,camano-rpmh.h
-new file mode 100644
-index 000000000000..a4a4e69425bd
---- /dev/null
-+++ b/include/dt-bindings/interconnect/qcom,camano-rpmh.h
-@@ -0,0 +1,143 @@
-+/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
-+/*
-+ * Copyright (c) 2023, Qualcomm Innovation Center, Inc. All rights reserved.
-+ * Copyright (c) 2026, Aditya Choudhury <mail@inferno0230.in>
-+ */
-+
-+#ifndef __DT_BINDINGS_INTERCONNECT_QCOM_CAMANO_H
-+#define __DT_BINDINGS_INTERCONNECT_QCOM_CAMANO_H
-+
-+#define MASTER_QUP_1				0
-+#define MASTER_SDCC_1				1
-+#define MASTER_UFS_MEM				2
-+#define MASTER_USB3_0				3
-+#define SLAVE_A1NOC_SNOC			4
-+
-+#define MASTER_QDSS_BAM				0
-+#define MASTER_QSPI_0				1
-+#define MASTER_QUP_0				2
-+#define MASTER_CNOC_A2NOC			3
-+#define MASTER_CRYPTO				4
-+#define MASTER_IPA				5
-+#define MASTER_QDSS_ETR				6
-+#define MASTER_QDSS_ETR_1			7
-+#define MASTER_SDCC_2				8
-+#define SLAVE_A2NOC_SNOC			9
-+
-+#define MASTER_QUP_CORE_0			0
-+#define MASTER_QUP_CORE_1			1
-+#define SLAVE_QUP_CORE_0			2
-+#define SLAVE_QUP_CORE_1			3
-+
-+#define MASTER_CNOC_CFG				0
-+#define SLAVE_AHB2PHY_SOUTH			1
-+#define SLAVE_AHB2PHY_NORTH			2
-+#define SLAVE_CAMERA_CFG			3
-+#define SLAVE_CLK_CTL				4
-+#define SLAVE_CDSP_CFG				5
-+#define SLAVE_RBCPR_CX_CFG			6
-+#define SLAVE_RBCPR_MXA_CFG			7
-+#define SLAVE_RBCPR_MXC_CFG			8
-+#define SLAVE_CRYPTO_0_CFG			9
-+#define SLAVE_CX_RDPM				10
-+#define SLAVE_DISPLAY_CFG			11
-+#define SLAVE_GFX3D_CFG				12
-+#define SLAVE_IMEM_CFG				13
-+#define SLAVE_CNOC_MSS				14
-+#define SLAVE_MX_RDPM				15
-+#define SLAVE_PCIE_0_CFG			16
-+#define SLAVE_PDM				17
-+#define SLAVE_PRNG				18
-+#define SLAVE_QDSS_CFG				19
-+#define SLAVE_QSPI_0				20
-+#define SLAVE_QUP_0				21
-+#define SLAVE_QUP_1				22
-+#define SLAVE_SDC1				23
-+#define SLAVE_SDCC_2				24
-+#define SLAVE_TCSR				25
-+#define SLAVE_TLMM				26
-+#define SLAVE_UFS_MEM_CFG			27
-+#define SLAVE_USB3_0				28
-+#define SLAVE_VENUS_CFG				29
-+#define SLAVE_VSENSE_CTRL_CFG			30
-+#define SLAVE_LPASS_QTB_CFG			31
-+#define SLAVE_CNOC_MNOC_CFG			32
-+#define SLAVE_NSP_QTB_CFG			33
-+#define SLAVE_PCIE_ANOC_CFG			34
-+#define SLAVE_QDSS_STM				35
-+#define SLAVE_TCU				36
-+
-+#define MASTER_GEM_NOC_CNOC			0
-+#define MASTER_GEM_NOC_PCIE_SNOC		1
-+#define SLAVE_AOSS				2
-+#define SLAVE_APPSS				3
-+#define SLAVE_IPA_CFG				4
-+#define SLAVE_IPC_ROUTER_CFG			5
-+#define SLAVE_LPASS				6
-+#define SLAVE_TME_CFG				7
-+#define SLAVE_CNOC_CFG				8
-+#define SLAVE_DDRSS_CFG				9
-+#define SLAVE_BOOT_IMEM				10
-+#define SLAVE_BOOT_IMEM_2			11
-+#define SLAVE_IMEM				12
-+#define SLAVE_PCIE_0				13
-+
-+#define MASTER_GPU_TCU				0
-+#define MASTER_SYS_TCU				1
-+#define MASTER_APPSS_PROC			2
-+#define MASTER_GFX3D				3
-+#define MASTER_LPASS_GEM_NOC			4
-+#define MASTER_MSS_PROC				5
-+#define MASTER_MNOC_HF_MEM_NOC			6
-+#define MASTER_MNOC_SF_MEM_NOC			7
-+#define MASTER_COMPUTE_NOC			8
-+#define MASTER_ANOC_PCIE_GEM_NOC		9
-+#define MASTER_SNOC_GC_MEM_NOC			10
-+#define MASTER_SNOC_SF_MEM_NOC			11
-+#define MASTER_WLAN_Q6				12
-+#define SLAVE_GEM_NOC_CNOC			13
-+#define SLAVE_LLCC				14
-+#define SLAVE_MEM_NOC_PCIE_SNOC			15
-+
-+#define MASTER_CNOC_LPASS_AG_NOC		0
-+#define MASTER_LPASS_PROC			1
-+#define SLAVE_LPASS_CORE_CFG			2
-+#define SLAVE_LPASS_LPI_CFG			3
-+#define SLAVE_LPASS_MPU_CFG			4
-+#define SLAVE_LPASS_TOP_CFG			5
-+#define SLAVE_LPASS_ANOC			6
-+#define SLAVE_SERVICES_LPASS_AML_NOC		7
-+#define SLAVE_SERVICE_LPASS_AG_NOC		8
-+
-+#define MASTER_LLCC				0
-+#define SLAVE_EBI1				1
-+
-+#define MASTER_CAMNOC_HF			0
-+#define MASTER_CAMNOC_ICP			1
-+#define MASTER_CAMNOC_SF			2
-+#define MASTER_MDP				3
-+#define MASTER_VIDEO				4
-+#define MASTER_VIDEO_PROC			5
-+#define MASTER_CNOC_MNOC_CFG			6
-+#define SLAVE_MNOC_HF_MEM_NOC			7
-+#define SLAVE_MNOC_SF_MEM_NOC			8
-+#define SLAVE_SERVICE_MNOC			9
-+
-+#define MASTER_CDSP_NOC_CFG			0
-+#define MASTER_CDSP_PROC			1
-+#define SLAVE_CDSP_MEM_NOC			2
-+#define SLAVE_SERVICE_NSP_NOC			3
-+
-+#define MASTER_PCIE_ANOC_CFG			0
-+#define MASTER_PCIE_0				1
-+#define SLAVE_ANOC_PCIE_GEM_NOC			2
-+#define SLAVE_SERVICE_PCIE_ANOC			3
-+
-+#define MASTER_GIC_AHB				0
-+#define MASTER_A1NOC_SNOC			1
-+#define MASTER_A2NOC_SNOC			2
-+#define MASTER_GIC				3
-+#define SLAVE_SNOC_GEM_NOC_GC			4
-+#define SLAVE_SNOC_GEM_NOC_SF			5
-+
-+#endif
-
--- 
-2.56.1
-
+yes please.
+thanks for the review, and the guidance to get there.
