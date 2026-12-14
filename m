@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270237;
-	b=Ex/m55GaG4wGHbIkzETFAAkmYc27kqznZH6eOeKuA49xIm5b5GclfpzBkfHgUbItOMvg
-	 0ZAk3hYNdaWibcwArows2KcTXELIa7pIbmiZHNksRJj2p45WaKkbZP5LTYzeoKV3rZG/a
-	 1A5uzvLAWp8+3dVXmySQB4+TCdHRaKlw6xgMNkPxf5zy1tO+VSm/VJ2O31bIiCulsB98/
-	 D5dK1G8V8q1OLBX7s485yj5YBJ7s20gEiI4zd8nkCGEDZhV4tY4SS5DOR9eCfyO9jotU6
-	 1tOFuEJre8lq3cC42pYzQ+4YFbRkscFoaugGKQ1bn1jbpEKRs/gGsV0GkoZWmRJJaYQ==
+	t=1797270251;
+	b=pq0ccFGFQxMiy7/MwpAXjTq5kEOl+lqw8pTLj2HqY/Pl+xQ0WZIiA5sxmbh6IN82hfVS
+	 VNfAUlJauzvNK921lJi9uUfe1mrWKYJegDaL9DHvd4HhAEERk6Xe3DLrZ0v7hJDjHrElo
+	 25Rqb0e98LZsZpxQuWR3/IZs8OmJVNkODkeTwuQWNZ+GHjn09ayBq0gZhF9D4zpofAx/m
+	 0/AuQw/VrbOEo5OOoBGva0SbNK3Zg8jewrO8eKJbP+Bv4lUhZvCTEwjnNJmc8sNBG7xxs
+	 Gnm9h7rd4czG3BcVQyiFFne2Qbk1oHY8cHEGgJ0yulIUer8TUotTsur2cyAoN9NpOUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270237;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-ThriftRelayHost:Received:From:To:CC:In-Reply-To:References:Subject:
-	 Message-ID:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version;
-	bh=jkDMIu/TpYIxSIw0IAMsgS1rAzGJRUvNVosVHJa5CPU=;
-	b=lpxDPfktR5T0SSN4zld+Q9l6sZoeUddpsqd5Rt/KpTNmqAiexcQLQDX+W6K2pDmHhHuE
-	 a/9ayEggZeeUnpYpKHSf9smYa5rWjkAMBJhkCLxe62TF2ZHofKjU93bXO6XvE3fKQXh7k
-	 NB+ARNt0PCcfgIFzekI8sW2YuwTMPwmuVK3sjEry2RCBZzc2JA9fIZsSRXDxWKPVH6/Ow
-	 htGzEEL6raZ55Ac2WgUUaMaZgb0aAmV5v1s93ioivXttEXaf/lY4Er+Ecvcct5MYaT218
-	 GWdQp9X+4+lLW2BQI5fQyoUGPZzQUvh/PiEpwXw4TksS1RA+QnrJK+XDnTDxARN/7xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270251;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=3xNn5EOJTcpYgE32D5LarPcm9RSOydJa5eU2HpSemHM=;
+	b=IC5J/SG6UdA7k9PymkXuw5YkgshSvth+ioEFECfP63YUptFEjvYgaWuTPbqkXmzP0jtZ
+	 ypwZEo8WldQtLUqta2B6g1YZ3/ZvyxE+1GEIe8cbgtqPAZzsPT/RhK95XdWrP1l0aIBPe
+	 1fNm8Fxy6adfKjvOwPBG5sxpdqvgaMDsjFIo7XiX9k84dIIW194INXFUTxt2pCcJkpbvx
+	 Kb1o8NPb9wH4ZTJ5yxOQtcwfb8J/QMY8h41pC6r4rqztdehBfvF422PRgWjmDk/tcjeZl
+	 tkqfiZjWuxZ1S+kWqG7AvXsXWtekBypoX6yDpeUy+3rIWGIr/FSplaO/Cl/CAa0esaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=RbuvO75d;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=burc3K9w;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6781606A32D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 17:43:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6781606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2588B606A31D;
+	Mon, 14 Dec 2026 17:44:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=RbuvO75d
-Received: from pps.filterd (m0044010.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEG9ZDF2909739
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:43:56 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=jkDMIu/TpYIxSIw0IAMsgS1rAzGJRUvNVosVH
-	Ja5CPU=; b=RbuvO75dWDf/mdqF9H2bU2EbMJdQ7/gwhjCjF4nC3z8YBcoCAfqe8
-	HWNn6v3XydSiV9X8ktCOCWqy3b7hPpQMJOd1TJvRa+oylGvQ1zWlyEzBONA2ogz2
-	Rvol/Jc8jc/jkvEwhV2TIMjt9E6K07ZN6kR+P934uWuTG8iKKzBtn7qJz9hpp3q7
-	I0+gF9FnA9pmfK6Oubw8yS1Mq1AuwhToPBEg3Kma2/GVkPDj3VNs/K6+1gf/wnB3
-	b16r/1csehixnwghrXFf6MYvGu71v6YeUHgHJwxpSuCKobN0szI6O1fo5pWTbnLP
-	UD/ypln4OsoJ1NuerLL0UZiNbtrfS1lnA==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jh2f22t8a-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:43:55 -0800 (PST)
-Received: from twshared26732.04.snb2.facebook.com (2620:10d:c085:208::7cb7) by
- mail.thefacebook.com (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Mon, 14 Dec 2026 17:43:55 +0000
-X-ThriftRelayHost: devbig197.nha3.facebook.com
-Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
-	by devbig197.nha3.facebook.com (Postfix) with ESMTP id BDE6C30AA4AAA;
-	Mon, 14 Dec 2026 08:33:47 -0800 (PST)
-From: Keith Busch <kbusch@meta.com>
-To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-        Chaitanya Kulkarni <kch@nvidia.com>,
-        Andrew Stellman
-	<bugs@stellman-greene.com>
-CC: Keith Busch <kbusch@kernel.org>, Guixin Liu <kanie@linux.alibaba.com>,
-        <linux-nvme@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-In-Reply-To: <20261212032427.8896-1-bugs@stellman-greene.com>
-References: <20261212032427.8896-1-bugs@stellman-greene.com>
-Subject: Re: [PATCH] nvmet: check Flush data length before skipping
- write-through flush
-Message-ID: <179726602777.2108814.8883665517583194372.b4-ty@meta.com>
-Date: Mon, 14 Dec 2026 08:33:47 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=burc3K9w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1E9E1F00936;
+	Mon, 14 Dec 2026 17:44:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797270250;
+	bh=3xNn5EOJTcpYgE32D5LarPcm9RSOydJa5eU2HpSemHM=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=burc3K9waBDd4lAUasJde+JO4Xf2a1t1365YHeTUTJvpRbhUM4pcgFSjO/JGVl+bY
+	 NDRVqYtH2HDJsuh1OKqLCvzZuZCfmr3jzABLXnGf8BHA5D5AylPd+8iNe26bee4BeP
+	 nGc0WhkkNsIXPwLWlezTb3qu97DgCLTt6SkwRZQmwut+JpT46+D4A3Hn6ikOt7zsWC
+	 MZp+kg7L0ZbfdsvDS8AFuIntahDFsYnusXXCcVgYszpaUhRTDv1N/RCNF3giPxXbOR
+	 1ZV8LDK+pGQRrj5c4h47DIaw1K4hS3ugdpml034mrNwQlivioyi1OTIzZoZBxRVAZK
+	 UodQB5lO38UkQ==
+From: Mark Brown <broonie@kernel.org>
+To: linux-spi@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261214082853.2496843-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261214082853.2496843-1-yuanfuxie@stu.pku.edu.cn>
+Subject: Re: [PATCH] spi: mpc52xx-psc: configure PSC before requesting the
+ IRQ
+Message-Id: <179726526041.34690.10147070517602062900.b4-ty@b4>
+Date: Mon, 14 Dec 2026 16:21:00 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,48 +60,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.13.0
-X-Proofpoint-ORIG-GUID: aNtJsNHHDNLDzuKqvGwVSRaXKLqvHkbl
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA3MCBTYWx0ZWRfX0cw1dl8lyfyA
- rffoXVCOkI7qBSU9Vw78TkRGiTsPZmG8lGdeTz3jW7EHSJ6Fyt7qkXfXQZoIqKM9hQ/uhCUVkot
- WAOuFZoESeZ4n7ye+0OD6ac4gWWHWHM=
-X-Authority-Analysis: v=2.4 cv=Yp6a1IYX c=1 sm=1 tr=0 ts=6b202adb cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=8elwO82fXORLTBIkMd32:22
- a=NEAV23lmAAAA:8 a=VwQbUJbxAAAA:8 a=6j1U_tJzJ_zlZldcvqgA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: aNtJsNHHDNLDzuKqvGwVSRaXKLqvHkbl
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA3MCBTYWx0ZWRfX565evS8oeW+e
- 1YbV/UY7E8k+EmSertsp7DbKMvphLYU6NgN+USQnzVFy18Dy2mHD4XgTFBKD611MbB50Jx2ebfI
- dfm+1qabf46v5dvImifquhYZE4tZqYHksonW76EpcEOas540V4tL6O225mbCJVZLPz1W9WNx8BL
- h1ZntEDyIxvMtFxsdOC/qNDSgbKkLEf05ZzRb/72n6gghp21t3s/Qy/+sRGrLmF9EquljnmnnCW
- tZ/6Sp1aj9PbmIVseTQPYp42qxPd5A64bheLBrRotVQThEOFMU+PEJrNCw0/aidCc36vQOzPY1d
- ziaNlFca4uFZV6eiH6ZXDaS5SIsohQ1V0475lBMj4e/ODA0NXJSkyVx7qQ1zGiU3ihq+XofQ6it
- I4z9pIaMvwvF1FjZxhspdT5K+9WIlHmcecCkZo/YQyClD5UEc0ihAojM8WcmCsl780/pEqxrrsX
- uKWVi0TEo29NzEj8hsw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_04,2026-12-14_01,2025-10-01_01
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1126; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=z0LS6I6k3jndUOoJCnWNvgtr7mtzEnK6ayPW1jlZ/T8=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVtF7M0mUSYNY99lQyt+qA14pmjZAv+y3OidX62ArFJ
+ Gp91djSUcrCIMbFICumyBKXxf2yvuT1Gr6DC9tg5rAygQxh4OIUgIksOcDIsLxO87izzDvRyYkh
+ vuwncjeIPuSZcceouvv1ldSP0vIicxgZbl+c7G1puuVAyKuZuxqYk4+ov/ypeGSHZlrIjLu/5lr
+ O4QIA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Fri, 11 Dec 2026 22:24:27 -0500, Andrew Stellman wrote:
-> nvmet_bdev_execute_flush() returns success if the bdev doesn't have a
-> write cache, skipping the call to nvmet_check_transfer_len(). In
-> testing, the target returned 4 KiB of unexpected data to the host. Move
-> the length check before the write cache check so the target rejects an
-> invalid Flush regardless of whether the bdev has a write cache.
-> 
-> The issue was found by Claude Opus 5.5 running Quality Playbook, an
-> LLM-driven code review tool:
-> https://github.com/andrewstellman/quality-playbook
-> The fix was drafted with OpenAI GPT-6 (Codex); I wrote this changelog.
-> 
-> [...]
+On Mon, 14 Dec 2026 16:28:53 +0800, Yuanfu Xie wrote:
+> spi: mpc52xx-psc: configure PSC before requesting the IRQ
 
-Thanks, applied to nvme-7.5.
+Applied to
 
-[1/1] nvmet: check Flush data length before skipping write-through flush
-      commit: 1a8e04f78021234d75d85f6688f96a1f0e74cf6b
---
-Keith Busch <kbusch@kernel.org>
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
+Thanks!
+
+[1/1] spi: mpc52xx-psc: configure PSC before requesting the IRQ
+      https://git.kernel.org/broonie/spi/c/963e3eb6b78a
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
