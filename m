@@ -1,56 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266800;
-	b=oNpNL1Hhn2k5++LFfdaXARkHNrgtSs7w2loWbq9+BztSlRALUpUYlxqAqkK8/9lG4q7l
-	 9x6xGR41D7AY6g8FhzqooxkaShaiEsdtisCByCmS6JCjUDR8zGkrj+UYXy9T1gH24cjkl
-	 xQoBROpyiTh1EV2lzIyzydj4RwfsrHunzwmJXyiRjsDHRPmjq8FRKdlkBFAJ8RPfmtk6H
-	 bVwn+W4Md3/YHnM4dx6cHZck6eOdvkExi9/KHJmrJVhCUzo8nQTlxKLHKwBXBnyvu7Zrh
-	 lY6TNb8XBENEx16pSWdTlQuo2oK62Y96tU1fj8ToppjHzFFIFr7n6v1QuyWc4RBHkAg==
+	t=1797266812;
+	b=JsRYoFk2hasjv4ISFwqFzGuvui98lAnSQULSBMJqA7QaJods/C5EdYaTpQz/feJyoMUN
+	 YM0klimMRkIK+6+XbMjyBkNre0R9TTQhbS/FQyKqxn0cmiswagcSSLItTDwQayk+yTHKl
+	 im+ejI8xo90glSjG1vn1NeX2P8EoPGBw/kqopFmncjO24E3gV1bAoQUdXZR0iO08FWLe5
+	 iQTfqgayXjHw/wn9n7pTV3z5k5vGvCj4P/CSWP2qtAQEfDu4sUVw7it/OIf9F/SuWaWfY
+	 soIdEfSsTUOSCkaBHMl9c2eDmo4/kRehu80DOVHfAy+9YCHZYFwHpVb++vSftcLcQzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266800;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:Cc:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=wwKh7A6F88ruW3jcuzOVr15j+ri3vnoMkPGsCDdWmqQ=;
-	b=cHy4BGpvYBUuYAhefJu7EyqxUhxMiiiNirS13NVeo58i78xLJX4F5mFClwHNreVWvbJu
-	 gkIuYBJkmaynUvOchfBShxS9cK0aMdADO87K0sL53/pCWFUGgGyMwrJyinXr19asrvj5W
-	 GMDkUhcfEdGTwcktzPpFFH7bWj06k+vygiZghlnJrFanlv26bc8TUMDJJY5zVGuEYLm0G
-	 JACpo1bdsT/wtFbwR6dwzTokfQZyh/pF6tUoEAUqe/wGSXe6MIA+1Opto4ybYpRnZ5vKk
-	 YkO0l20j0eNlKmiLQOtIPnxRkqC2dUrjZpB8gT0/gMBoMHNMGv9PFWck8fdCazpo7ZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266812;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=63VWdUiMTYJU1Q23vKz2HvFuyb1Ot5RtqBCEevojcaw=;
+	b=CSNAqjaHIZMaHURBVlgUpYbnTV38sPjnuid5mut7tROV3U2UdCFCDPQjgXiBrjXQOOBd
+	 Oq/N10ZW2fQQhZauSE+U3o6m31TEEPLw6M9X8Y9KeTEFIYySxeyAcYSorItbaiRvJDjNF
+	 jqLs0bitvWJw2NjIhSjlxLY9AGVU0TAeqmYqOqyYV+tHu8iNX4KRPDSMQMaEI3brJw0TT
+	 fxG+U9gEtBPTJjIYh3hYyqOSlX/p5VeNRwbN3W9alzVPoFs0jC7cx6HfGFqMcdAKk8HfL
+	 0LijsHoWXtfjX7e6tcXJGKqAMVs+CAlYG2YwfSSG3mT6cAqwRHkCVw6eB3ZgGi6+EHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=ftUkgP6s;
-	arc=none smtp.remote-ip=192.134.164.83
-Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BfPirTCL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFFE3606A331
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:46:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFFE3606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AC28606A691;
+	Mon, 14 Dec 2026 16:46:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=ftUkgP6s
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=message-id:date:mime-version:subject:to:references:cc:
-   from:in-reply-to:content-transfer-encoding;
-  bh=wwKh7A6F88ruW3jcuzOVr15j+ri3vnoMkPGsCDdWmqQ=;
-  b=ftUkgP6s3SdT6fyUegLAKjv0cr9vofxVxB+VzVfBnPySy4/19DgpBwkM
-   /K9PL8D2lSpCWKSJokKjV7im0tGbZmg4kUBM8D/NemxUcT9aTusv7PHck
-   sUrRTV63h/YWl0Hm9W/Z0UF9MIjMkagdSBIjmNxYXRwRWZHCVAnupcTUs
-   w=;
-X-CSE-ConnectionGUID: xp7qqQuuRVGzYDXefudmLg==
-X-CSE-MsgGUID: nuqNJy8PT3+9ZZRHwtRywA==
-Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,100,1794870000"; 
-   d="scan'208";a="310454576"
-Received: from dt-aponte.paris.inria.fr (HELO [128.93.67.66]) ([128.93.67.66])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 17:46:36 +0100
-Message-ID: <dff24a42-a1fe-4664-b7dc-3fdcfdfcb8c8@inria.fr>
-Date: Mon, 14 Dec 2026 17:46:36 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BfPirTCL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B1B91F00936;
+	Mon, 14 Dec 2026 16:46:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797266812;
+	bh=63VWdUiMTYJU1Q23vKz2HvFuyb1Ot5RtqBCEevojcaw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=BfPirTCLNXpOv3XGuVsvuW85+4HYG/obEhQ230Ir7N3WSROxwshqiM+NkvGCkNMgF
+	 HTBgyOK9D+zzYVV6Y35EM9xC4d8qTP4WUgRpc/e4Km0qeLZCwtXTttSZuEj0u48pAV
+	 Jr5yynRxJMkVA6P+80C6soWqGMGZwiKBHEZLA2XQFJh8s+zRv/QaWoza0Wq0BwRCdx
+	 sjHXr59vwQutjG1AniIgcAZ29MTmnxVbEeEGqNaGZW62ZaA8B6+njDi6rDzUIMPnw6
+	 IzRPgVhAS8UL6/WL2DVE9wtpY9Br//vcwAbKOZELxAymFmsYEusfeGjmx3G1DCUUKk
+	 xtf4JW9Kp6fAw==
+Subject: Re: [PATCH net v6 2/4] octeontx2-af: Fix channel loop wrap in NIX
+ backpressure handlers
+From: netdev-bot+sashiko@kernel.org
+To: nshettyj@marvell.com
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ rkudurumalla@marvell.com, sgoutham@marvell.com, rkannoth@marvell.com,
+ gakula@marvell.com, sbhatta@marvell.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org
+Date: Mon, 14 Dec 2026 16:46:50 +0000
+Message-ID: <179726681099.3136.6999481343310829334@kernel.org>
+In-Reply-To: <20261210160712.2112829-3-nshettyj@marvell.com>
+References: <20261210160712.2112829-3-nshettyj@marvell.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,97 +65,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] sched/topology: Fix sd_share_id of CPUs without a
- cluster domain
-To: Valentin Schneider <vschneid@redhat.com>,
- Tim Chen <tim.c.chen@linux.intel.com>, linux-kernel@vger.kernel.org
-References: <20261208172817.272007-1-keisuke.nishimura@inria.fr>
- <xhsmhik12nm2l.mognet@vschneid-thinkpadt14sgen2i.remote.csb>
- <18ae59995c5c22b1751c639401ad3d19bdc5b682.camel@linux.intel.com>
- <xhsmha4m7opk1.mognet@vschneid-thinkpadt14sgen2i.remote.csb>
-Content-Language: en-US
-Cc: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
- Juri Lelli <juri.lelli@redhat.com>,
- Vincent Guittot <vincent.guittot@linaro.org>,
- Dietmar Eggemann <dietmar.eggemann@arm.com>,
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
- Mel Gorman <mgorman@suse.de>, K Prateek Nayak <kprateek.nayak@amd.com>,
- Barry Song <baohua@kernel.org>, Yicong Yang <yangyicong@hisilicon.com>,
- "Gautham R. Shenoy" <gautham.shenoy@amd.com>
-From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-In-Reply-To: <xhsmha4m7opk1.mognet@vschneid-thinkpadt14sgen2i.remote.csb>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-Hi Valentin and Tim,
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Thanks again for your feedback. I have sent v3, which adds the comment suggested 
-by Tim. The implementation is unchanged from v2.
+Low priority / nit picks for your consideration:
 
-Best,
-Keisuke
+- [Low] The commit message of "octeontx2-af: Fix channel loop wrap in NIX
+  backpressure handlers" says both nix_bp_enable() and nix_bp_disable()…
 
-On 12/14/26 16:22, Valentin Schneider wrote:
-> On 10/12/26 12:51, Tim Chen wrote:
->> On Wed, 2026-12-09 at 23:09 +0100, Valentin Schneider wrote:
->>> @@ -761,6 +747,24 @@ cpu_attach_domain(struct sched_domain *sd, struct root_domain *rd, int cpu)
->>>   	struct rq *rq = cpu_rq(cpu);
->>>   	struct sched_domain *tmp;
->>>   
->>> +	/*
->>> +	 * SD_CLUSTER represents real underlying hardware properties, but may
->>> +	 * be degenerated out due to hotplug or topology layouts, e.g. SMT and
->>> +	 * CLUSTER spans are the same so CLUSTER gets degenerated.
->>> +	 *
->>> +	 * keeping CLUSTER domains alive in such cases doesn't make sense, but
->>> +	 * they still carry relevant information for cpus_share_resources(), so
->>> +	 * record that before degeneration.
->>> +	 */
->>> +	if (static_branch_unlikely(&sched_cluster_active)) {
->>
->> Valentin,
->>
->> Taking the id from CLUSTER span before degeneration is nice.
->>
->> However, from my reading of the code, sched_cluster_active is not yet
->> set here.  build_sched_domains() increments it only after its
->> cpu_attach_domain() loop, and detach_destroy_domains() drops it before
->> a rebuild.  So with a single root domain sd_share_id is never written,
->> stays 0 on all CPUs, and cpus_share_resources() is true for any two
->> CPUs once the key is on.
->>
-> 
-> Ah damn, I glanced over that part too quickly. I suppose that could be
-> changed but IMO not worth the hassle - sorry about the noise.
-> 
->>> +		__for_each_domain(sd, tmp) {
->>> +			if (tmp->flags & SD_CLUSTER) {
->>> +				per_cpu(sd_share_id, cpu) = cpumask_first(sched_domain_span(tmp));
->>
->> The id is also left stale when there is no CLUSTER level.  That happens
->> when the whole root domain is a single SMT core, as
->> build_sched_domains() stops at the first level whose span equals
->> cpu_map, and when sd is NULL in detach_destroy_domains().  So we may
->> need a default: the first CPU of the sd span, or the CPU itself when
->> sd is NULL.
->>
-> 
-> And that's another vote for having this in update_top_cache_domain() then.
-> 
->> Thanks.
->>
->> Tim
->>
->>
->>> +				break;
->>> +			}
->>> +		}
->>> +	}
->>> +
->>>   	/* Remove the sched domains which do not contribute to scheduling. */
->>>   	for (tmp = sd; tmp; ) {
->>>   		struct sched_domain *parent = tmp->parent;
->>>
-> 
+--
 
+octeontx2-af: Fix channel loop wrap in NIX backpressure handlers
+
+This commit changes the channel loops in nix_bp_enable() and
+nix_bp_disable() in rvu_nix.c. The loops now count from 0 to chan_cnt with
+an int and compute the u16 channel number from that count. This stops the
+u16 loop variable from wrapping when chan_base + chan_cnt crosses 0xFFFF.
+
+> nix_bp_enable() and nix_bp_disable() iterate with a u16 channel number
+> up to chan_base + chan_cnt, where the bound is evaluated as an int.
+> When the channel range crosses 0xFFFF, the u16 loop variable wraps and
+> never reaches the bound, so the mailbox handler loops forever.
+
+[Severity: Low]
+Is "loops forever" accurate for nix_bp_enable()? Before this patch, only
+the loop in nix_bp_disable() appears to have no way out other than the
+wrapping bound.
+
+The old loop in nix_bp_enable() calls rvu_nix_get_bpid() on every
+iteration and returns when that call fails:
+
+    for (chan = chan_base; chan < (chan_base + req->chan_cnt); chan++) {
+        if (bpid < 0) {
+            dev_warn(rvu->dev, "Fail to enable backpressure\n");
+            return -EINVAL;
+        }
+        ...
+        chan_id++;
+        bpid = rvu_nix_get_bpid(rvu, req, type, chan_id);
+    }
+
+For CGX and SDP, rvu_nix_get_bpid() rejects any request where
+req->chan_base + req->chan_cnt is larger than NIX_BPIDS_PER_LMAC or
+bp->sdp_bpid_cnt. The channel range therefore stays inside the 4096
+channel space and cannot reach 0xFFFF.
+
+LBK has no range check, so the u16 counter can wrap. However, each
+iteration allocates a new BPID from a finite pool:
+
+rvu_nix_get_bpid()->rvu_alloc_rsrc()
+    id = find_first_zero_bit(rsrc->bmap, rsrc->max);
+    if (id >= rsrc->max)
+        return -ENOSPC;
+
+When the pool is empty, the bpid < 0 check returns -EINVAL and the loop
+ends.
+
+So with a single requester, a wrapping LBK request does not hang the old
+nix_bp_enable(). It seems to use up the shared LBK BPID pool instead. Before
+it fails, it also writes the BP enable and BPID bits into wrapped or
+foreign NIX_AF_RX_CHANX_CFG registers.
+
+A second LBK VF calling the unchecked nix_bp_disable() at the same time
+could keep freeing pool entries and make the enable loop run longer.
+One requester on its own cannot make it loop forever.
+
+The code change itself looks fine as hardening. Could the commit message
+say the infinite loop only happens in nix_bp_disable(), and describe what
+nix_bp_enable() actually did before this patch?
+
+The follow-up patch "octeontx2-af: Validate channel range in NIX
+backpressure requests" does not correct this description either.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210160712.2112829-1-nshettyj%40marvell.com
