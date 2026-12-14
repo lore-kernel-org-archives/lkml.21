@@ -1,69 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797208339;
-	b=1jsfXtgqkoRVluGtB7fyUDlwCWB4iCEPAJ1w0n6xPKiBUjfetRDKCiKl78WWYcqiWBWf
-	 KUVdpUX68GB4HmH8ARbRBBB5SfyWgkIfXlL9Yqu3FYik/MusQiTDRPfMLObnPcyze3l3k
-	 llTwkju/DF1QfzlowoZFb6NYVsW8kkrnxrwueshHJMmo+qmuwDhXsH1sgW1vFz2zsQ7t7
-	 2Y4Xr4U/RSGAEJAEtlUSxpDiQtMjZEPDMeQF0pOAtDgv2NzHYs5Gdfes0QGTfxX8KJRib
-	 pth8b3OckJmPNFvFZsIdEWE6Jp4dcHczOAV2+uEYK0KHFe8Agbg27ciy8L0nFpbLiFw==
+	t=1797208397;
+	b=dkXYa4vvJefoQn/GuUjmmbihWuvYsnqOcQi4k/L7cgJgNRxqwF6ZeNEBW/PZsbe7W/NS
+	 T6b6Rt5oQNGq3ipKs8amB/WrblmVnSwpvzC5QfPaFn/Wb6J3mu1LjtTLdx+mF7SeIh//c
+	 iIgT0D/12TPVkVgyqnxQr5Bv5xYoXCmiHmu1Dz0og+fEC4PNv9GVBI7UKEntavROoL2b1
+	 VLglQ+xaJ1UqZUxQmmFo4sza8CriQBifxikJBgkGB5Bl0mxNv5x31OpdK2/UBnJJ2xv54
+	 n7+HPS1XmwMztP5bLm17YlDisu6GWUvKaXC14l5uLpLlf3zGLdNwo7h8XYi8COVR8MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797208339;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+/zLIVStFgs9kMTlkTuGpwb7IU2im4ecjY7jylIdybg=;
-	b=I7VmSVNG/4a5p7dGGu0Unl+8H7eGb3CMkgUjXnJX8uMIWA6bd7ZfVgp9Of1Tg5b1dagO
-	 Izc9MG/9Z2ToYc1oiYoNM1NAcTONWb/BGtau2k6mDygy+w2mKvkkUY0sfBJh8IK4GqKTb
-	 /WGxHI8JPmnXUJ0nCMjWIOiILhH2XHfrHZN9z2rqe7auDgWBigwW6zjzAV09sdkFf61io
-	 4kNkrvyRugGkgSwzYf6hnCBzpyWkvttAPRaFSTHbimMJ9KOjUzSo1jKgMH6hYRgrG8cF4
-	 bVg+q/OMtlvuZod0bX3zPYOXYcDN+iTHLDa6vO88jFmmrCOq1S300lHSrg6f1W2UzHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797208397;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=3tqsmXmSxu/LZlwSznLUc2QfMUX7/eWXRPskTfN4AdQ=;
+	b=SN2gHYoERMK69ZaFhiUhpjINpJKzb52kNnKQOmly+p4OefmmuxkFRIFDmUSVjl1LSn2u
+	 eKdsW4canUJIpcilg7jr0U7tlb+LL1nWap9ppSaxcEvsIaz0sDkNKcvq3m28iOaM8nFYH
+	 YvSFoA+gnN22vEPwgmuSEfLsK0IPF0bOIaP816vCrERYNiZWNArowzhDqfvEHWH+exJLX
+	 ESzGIHc5fIKsQZCbP6BF6EDSdvVGPhEmZYf333Bh0flJx2lo5/EG+5ODcg6x6OrYrjkPi
+	 zmqgtUD3cD7ZEeMTEqi4n/uUdvU8y8kAyoa9nQM56HqVr9MZBVgqX5uqM534/0kNpFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAS1TlnA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LkVUINNn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E569F606A327;
-	Mon, 14 Dec 2026 00:32:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 001D5606A31D;
+	Mon, 14 Dec 2026 00:33:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAS1TlnA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5461D1F00936;
-	Mon, 14 Dec 2026 00:32:13 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LkVUINNn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2269E1F00936;
+	Mon, 14 Dec 2026 00:33:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797208338;
-	bh=+/zLIVStFgs9kMTlkTuGpwb7IU2im4ecjY7jylIdybg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=IAS1TlnAihHA/JXiO7hvzG2lwEgbEhzjbt2cJ1aLsF6DhqKqQZPLTf1N1cT7Uo6M7
-	 MRclVeY5+f6CAn/xMyP4N0U5KE/qJ9JJoJQ3mYoqw56a4JqW15KKrR30jDwrmOsdxh
-	 u1ZTuttk6JWCKYkKvgN6pc4L9O+mDOqU0KSdy5yzVG1ab9BQgPaH3EDzL8SDO0ciU7
-	 onM/px3DViMJnqqA3ou5ZPjIcngtMLplXCasxzdx6UzLdA5JlOihVl9eSWpBjEWlJC
-	 IQYisDPRv1k9Kc5lt9jl0FPCb7XBB5SEsY5aQvFKkU8/c/TuKbvQlGJpz1z09LgAVW
-	 w7HIvybT6CeTw==
-Date: Mon, 14 Dec 2026 00:32:09 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Venkat Yadlapati via B4 Relay
- <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Cc: venkat.yadlapati@yahoo.com, Sebastian Reichel <sre@kernel.org>, Rob
- Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor
- Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Chunfeng Yun <chunfeng.yun@mediatek.com>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, Badhri Jagan Sridharan <badhri@google.com>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, Liam Girdwood
- <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org,
- mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH v2 06/12] iio: adc: Add MediaTek MT6375 ADC
-Message-ID: <20261214003209.09a93a98@jic23-hlaptop>
-In-Reply-To: <20261213-aries-mt6375-v2-6-622da5156ad6@yahoo.com>
-References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
-	<20261213-aries-mt6375-v2-6-622da5156ad6@yahoo.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1797208396;
+	bh=3tqsmXmSxu/LZlwSznLUc2QfMUX7/eWXRPskTfN4AdQ=;
+	h=From:To:Cc:Subject:Date;
+	b=LkVUINNnrINclXvIuVAfSj5uHNHAExTn9mbZCPXImYeckmRQV0UZlymZfdi1fknFK
+	 VM55v252URym0FfVjusQ6Hx0oOGa4XuzZ5rzvPuBRsLPH/90PKxWpwmqHsvO7c3TMv
+	 pazDrHAOz3Pr4ECNlxCFdfvMZCDJvcTTOufOMPKL+yvAfOx+ccmQc1SjEeZlMk0LLp
+	 HFH5NUrqIg08t6iCbZ26Kzb8NOlBdUoSkIUAuT3iTDYtTf/GZAqZyAUstaoPY4u49p
+	 tZVfnG96VMcZYzjiE3RfO/mkkHJtJP9RTzwO0KFuVgQ7E4/NrvxQRcyCd93KkejZPA
+	 tZ2HhiXBMlIRQ==
+From: Arnaldo Carvalho de Melo <acme@kernel.org>
+To: Namhyung Kim <namhyung@kernel.org>,
+	linux-perf-users@vger.kernel.org
+Cc: Ingo Molnar <mingo@kernel.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	James Clark <james.clark@linaro.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Clark Williams <williams@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Leo Yan <leo.yan@linaro.org>,
+	linux-kernel@vger.kernel.org,
+	Thomas Richter <tmricht@linux.ibm.com>
+Subject: [PATCH v2 0/5] perf annotate: Data type resolution  fixes
+Date: Sun, 13 Dec 2026 21:33:00 -0300
+Message-ID: <20261214003305.17578-1-acme@kernel.org>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,202 +66,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Sun, 13 Dec 2026 22:20:57 +0530
-Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
+Hi,
 
-> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> 
-> Add a driver for the ADC of the MediaTek MT6375 SubPMIC, which measures
-> the charger input, battery and system voltages, the input and battery
-> currents, the USB Type-C pin voltages, the battery NTC and the die
-> temperature.
-> 
-> The scales are the ones of the MediaTek downstream driver.
+a small set of fixes for the annotate --code-with-type / data
+type resolution paths, split out of the data type cache series
+so they can land on their own: the cache patch itself stays in
+its own series, these are the parts that stand without it, plus
+four small fixes against the merged annotate-data code that the
+TODO.hardening sweep had collected.
 
-Ideally have a Link tag for that downstream driver source if it
-is somewhere you an point at.
+- 1/5: split three-operand x86 instructions on their last
+  operand, so a memory source is not taken as the destination.
 
-> 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+- 2/5: include stdio.h/stdlib.h in the data type browser.
 
-Just a few comments. In general this seems to be in a good state.
+- 3/5: free the whole browser entry tree on teardown.
 
-> diff --git a/drivers/iio/adc/mt6375-adc.c b/drivers/iio/adc/mt6375-adc.c
-> new file mode 100644
-> index 000000000000..732a75518998
-> --- /dev/null
-> +++ b/drivers/iio/adc/mt6375-adc.c
-> @@ -0,0 +1,313 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * MediaTek MT6375 SubPMIC ADC (charger side: VBUS, VBAT, VSYS, IBUS, IBAT,
-> + * Type-C pins, die temperature), battery thermistor and reference voltages.
-> + */
-> +
-> +#include <linux/array_size.h>
-> +#include <linux/bitfield.h>
-> +#include <linux/bits.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/delay.h>
-> +#include <linux/dev_printk.h>
-> +#include <linux/device.h>
-> +#include <linux/errno.h>
-> +#include <linux/fwnode.h>
-> +#include <linux/iio/iio.h>
-> +#include <linux/mod_devicetable.h>
+- 4/5: clean up data_type_profiling.sh temp files on the skips.
 
-The platform_device header should contain includes that mean we don't
-need this.  If we do there are more specific includes now and this
-file is going away.
+- 5/5: skip (don't fail) the data symbol test when recording
+  is not permitted.
 
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/regmap.h>
-> +#include <linux/types.h>
-> +#include <linux/units.h>
+What changed from v1:
 
-> +static int mt6375_adc_read_aux(struct mt6375_adc *adc, unsigned int addr,
-> +			       unsigned int request, int *val)
-> +{
-> +	unsigned int msb;
-> +	__le16 raw;
-> +	int ret;
-> +
-> +	ret = regmap_write(adc->regmap, MT6375_REG_AUXADC_RQST0, request);
-> +	if (ret)
-> +		return ret;
-> +
-> +	fsleep(1000);
-> +	ret = regmap_read_poll_timeout(adc->regmap, addr + 1,
-> +				       msb, msb & MT6375_AUXADC_READY, 500, 11000);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_raw_read(adc->regmap, addr, &raw, sizeof(raw));
-> +	if (ret)
-> +		return ret;
-> +
-> +	*val = le16_to_cpu(raw) & MT6375_AUXADC_RAW_MASK;
-> +	return IIO_VAL_INT;
-> +}
-> +
-> +static int mt6375_adc_read_channel(struct mt6375_adc *adc, int chan, int *val)
-> +{
-> +	unsigned int addr, regval;
-> +	__be16 be_val;
-> +	int ret, err;
-> +
-> +	guard(mutex)(&adc->lock);
-> +
-> +	if (chan == MT6375_ADC_BATON)
-Seems like a switch statement might be more natural way of expressing
-the various paths in here.
+- v1 patches 1-3 (lock prefix skip, fprintf2 guard, annotated
+  map_symbol) were merged upstream and are dropped here; the
+  remaining five are rebased onto perf-tools-next.
 
-> +		return mt6375_adc_read_aux(adc, MT6375_REG_AUXADC_BATON,
-> +					   MT6375_BATON_REQUEST, val);
-> +
-> +	if (chan == MT6375_ADC_BIF_VREF)
-> +		return mt6375_adc_read_aux(adc, MT6375_REG_AUXADC_VREF,
-> +					   MT6375_VREF_REQUEST, val);
-> +
-> +	if (chan == MT6375_ADC_VBATMON) {
-> +		/* The battery voltage monitor runs on its own, not one-shot */
-> +		ret = regmap_set_bits(adc->regmap, MT6375_REG_ADC_CFG1,
-> +				      MT6375_VBATMON_EN_MASK);
-> +		if (ret)
-> +			return ret;
-> +		fsleep(2 * MT6375_ADC_CONV_US);
-> +		ret = regmap_raw_read(adc->regmap, MT6375_REG_ADC_MONRPTH,
-> +				      &be_val, sizeof(be_val));
-> +		err = regmap_clear_bits(adc->regmap, MT6375_REG_ADC_CFG1,
-> +					MT6375_VBATMON_EN_MASK);
-> +		if (ret || err)
-> +			return ret ?: err;
-> +	} else {
-> +		ret = regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG3,
-> +					 MT6375_ONESHOT_MASK,
-> +					 FIELD_PREP(MT6375_ONESHOT_MASK, chan));
-> +		if (ret)
-> +			return ret;
-> +		fsleep(MT6375_ADC_CONV_US);
-> +
-> +		ret = regmap_read_poll_timeout(adc->regmap, MT6375_REG_ADC_CFG3,
-> +					       regval,
-> +					       !(regval & MT6375_ONESHOT_MASK),
-> +					       MT6375_ADC_POLL_US,
-> +					       MT6375_ADC_TIMEOUT_US);
-> +		if (ret)
-> +			return ret;
-> +
-> +		addr = MT6375_REG_ADC_CH1RPTH + (chan - 1) * 2;
-> +		ret = regmap_raw_read(adc->regmap, addr, &be_val, sizeof(be_val));
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	*val = be16_to_cpu(be_val);
-> +	return IIO_VAL_INT;
-> +}
+- 1/5: multi-operand sources stay intact for %gs operands and
+  printing, the comment symbol replaces only the RIP-relative
+  operand, and unbalanced parens now fail the parse.
 
+- 3/5: Fixes now cites the folding and event-group commits
+  that introduced the two leaks.
 
-> +
-> +static void mt6375_adc_disable(void *data)
-> +{
-> +	struct mt6375_adc *adc = data;
-> +
-> +	regmap_clear_bits(adc->regmap, MT6375_REG_ADC_CFG1, MT6375_ADCEN_MASK);
-> +}
-> +
-> +static int mt6375_adc_probe(struct platform_device *pdev)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	struct iio_dev *indio_dev;
-> +	struct mt6375_adc *adc;
-> +	int ret;
-> +
-> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*adc));
-> +	if (!indio_dev)
-> +		return -ENOMEM;
-> +
-> +	adc = iio_priv(indio_dev);
-> +	adc->regmap = dev_get_regmap(dev->parent, NULL);
-> +	if (!adc->regmap)
-> +		return dev_err_probe(dev, -ENODEV, "No parent regmap\n");
-> +
-> +	ret = devm_mutex_init(dev, &adc->lock);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Enable the ADC with only one-shot conversions */
-> +	ret = regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG1,
-> +				 MT6375_ADCEN_MASK | MT6375_ZCVEN_MASK |
-> +				 MT6375_VBATMON_EN_MASK, MT6375_ADCEN_MASK);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_raw_write(adc->regmap, MT6375_REG_ADC_CHEN,
-> +			       &(__le16){ 0 }, sizeof(__le16));
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = devm_add_action_or_reset(dev, mt6375_adc_disable, adc);
-This only seems to undo the effect of the first of the two calls above.
-Would it make more sense a few lines up, so immediately after that?
+- 5/5: probe with a trivial record first and skip only then;
+  failing to record the workload itself now fails the test.
 
-> +	if (ret)
-> +		return ret;
-> +
-> +	indio_dev->name = "mt6375-adc";
-> +	indio_dev->info = &mt6375_adc_info;
-> +	indio_dev->modes = INDIO_DIRECT_MODE;
-> +	indio_dev->channels = mt6375_adc_channels;
-> +	indio_dev->num_channels = ARRAY_SIZE(mt6375_adc_channels);
-> +
-> +	return devm_iio_device_register(dev, indio_dev);
-> +}
+Built and tested on an AMD Ryzen box (perf_event_paranoid=1,
+unprivileged): the operand parsing tests (including the %gs
+segment, unbalanced-parens and printed-form cases) pass, data
+type tests Ok, and 'data symbol' Skips where recording is not
+permitted.
+
+Full disclosure: this series was developed with an AI coding
+assistant (OpenCode) -- collecting the standalone fixes, writing
+the four new ones and their tests -- under my review; I tested
+every patch and the evidence is in the commit logs. This v2
+addresses the sashiko-bot review of v1 and the review comments
+on the v2 draft.
+
+Arnaldo Carvalho de Melo (5):
+  perf annotate-data: Split three operand x86 instructions on their last
+    operand
+  perf annotate-data: Include stdio.h and stdlib.h in the data type
+    browser
+  perf annotate-data: Free the whole browser entry tree on teardown
+  perf tests: Clean up the data type profiling files on the early skips
+  perf test: Skip the data symbol test when recording is not permitted
+
+ tools/perf/tests/Build                        |   1 +
+ tools/perf/tests/annotate-parse.c             | 231 ++++++++++++++++++
+ tools/perf/tests/builtin-test.c               |   1 +
+ tools/perf/tests/shell/data_type_profiling.sh |   5 +-
+ tools/perf/tests/shell/test_data_symbol.sh    |  26 +-
+ tools/perf/tests/tests.h                      |   1 +
+ tools/perf/ui/browsers/annotate-data.c        |  19 +-
+ tools/perf/util/annotate-arch/annotate-x86.c  |  44 +++-
+ tools/perf/util/disasm.c                      | 113 ++++++++-
+ 9 files changed, 426 insertions(+), 15 deletions(-)
+ create mode 100644 tools/perf/tests/annotate-parse.c
+
+-- 
+2.56.0
 
 
