@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259126;
-	b=kGoXU2tsKVgLBn4qyr8DAQ6kn1kGzy+5LkCsvmlUrL591IfsnnUDrzxoamRjt+XuudzM
-	 0k2nEdB7XvcvhF0M4Wpm57fBiFn48gOaXZb5UIqp0fQUvjlCz7sTmo2P+uhji1MtqG+i4
-	 IAvR6d6X/c8Wl3pi6uwGRL+J1auEE4RCAIPxVj8rJT+yEIuyjuPD0rCk2VcTA/VJaOl55
-	 ncEZRbAPBlLqopLDzgni0gnKmB78rb4pTaLZVn5/hpe02W4lfXDp8n49GkP/oT/9Hxu8h
-	 lOxKLYnQ2WHKBLjg5BbPIUhEfS6oxBE1sNSqyJ6PA2WPLUOoL54HNFCvzSvbsiivLZA==
+	t=1797259127;
+	b=hNYIbcKjD2oX7Dmyna/5d5laDJckdy3B7MNb1Ic/nngmImsuvv4pl/gloRVWwumCnz01
+	 UeuZlW2B85uFkOPvd8uYHQG7UgOzB9VGU9aTKZXLnLWc/0ZOtjelXWVxsMc8ZEghp6QiC
+	 1Zs79QpVTMjafMUQSZRDL//IEA9Tjo+2O3ewabvddBvUS58uiWBX2WVMFzmIa7kKRtkXa
+	 u2lR0LrB/cB+cxdR0HDvUztwSQNF8AZaRSUaLSBAP7m/dXwrXsmcss79j+XOK2ewK8w3U
+	 qbhnEAHGd5JpzKS68s06v8/kl6TZbvlEV8ayBufSMv5QqqXwJTKB9mxoFVJ07KCdxWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259126;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259127;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=DfkbXZu15TDEnlNDVBtxb4IPkGHKEtUR0S25rHZPKLA=;
-	b=y5Sr55RK8saBXUDEw4uOvFz+Av3vybYNHOf1RtTdJXV10aX/+Ld80fSx7tBqEeWmZePN
-	 rAgoHes9i3wzqudgYXT6y1GC90eVQtNjSPOOLO/SgW44zrBLbZZbZzCudueDOfAqEWtJP
-	 htrh12F4rqdN1ws5X45pRDtDNPBJGtl+80N5nLpwcCzKc8CUsH5g7t9sX18Qi856D6H1k
-	 BWd8TQYABj3L4Vzj/5UWdnkMOJ4PxqbdqlCNJoHM5SvQNBerjgD37lpRi8s+pWgbE1mWy
-	 +8vDnL7v4GZy0YvdJlIf/xwJii1iln6umX8rrtG9/D88assdBXNZ1m0I1lAyiY/ZfBg==
+	bh=J220Kpe6jy6RGWXwVXKheq18joTAAORVyfTyNd+XDa8=;
+	b=Ul4npxBprGd6ASgz9H3ung4uTctYoGr28teGs96TSPuyDVhtBTzWKGzh29tVuT+vuGsf
+	 7kPd1Htlga3/jt6fgapJtAKct9f5lfzCm72WQL21bWYL+FKEqtCd5E8UMwRZCYsqp8m6N
+	 OF1psLI5ffZQKI+ytEUUpAzhHDUNGwrSNKWhebjTrIJQ1qf41rAq7zvJKWrlnkiKrQ0Zt
+	 xyjALc1u+b5i0xR+NJJVooE1OTqbILzoQCjvq7OdiO9f9mfRhoLbx6ottghV4KnCwMwdh
+	 Y5YEAHR9oZxd63KlYZM/0wYRhk0JXFT1eL98h2iQSWBJP9FhrCBdQKe+FAA9E15gOPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=KVBX2l6G;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=SNc+xHvG;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FE9B606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:38:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FE9B606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E3A2606A68E
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:38:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E3A2606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=KVBX2l6G
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=SNc+xHvG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797259119;
-	bh=DfkbXZu15TDEnlNDVBtxb4IPkGHKEtUR0S25rHZPKLA=;
+	s=smtpout1; t=1797259120;
+	bh=J220Kpe6jy6RGWXwVXKheq18joTAAORVyfTyNd+XDa8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=KVBX2l6GWj4+2+iFkVPqm+MfWyLqXroAPEKOsZsGuA2ntJbanRAtxmVZYghaXhf5P
-	 kWJwcH2qrrKlhMhckvEuk174QG2E7Ellv2qbWKVPzGfs5LXmRoK3OnBasqyElEci+Z
-	 zW1gThQyUVEiLSzdcLI7Ct35MGzWoQwjR8XPz0m6QhncAMKX4WM41drwd2ZUNmVA0B
-	 uqiGMT00vrfcqWEtYktQWmbVpd+DTyA6szxq2dQDM06L+EcPjZQR/ozwuGPbZvIVQZ
-	 wJVZUaX8c9wh+OVFpeSxmcHp82xs+uxY64TSMfaDYdREfdCmj8J5Cakta9DFzLKnON
-	 RWWPRploZcOYw==
+	b=SNc+xHvG1BSljVU+4aOWq2qz0acOxTaDHefOsS087tKDIBz+V1uUITHGubNBgTSQX
+	 NJOqiAN2PlD6ULZHI0lTk4PVpwcYjzPng5FPEVK11hNZfokE9/q16vIAHqpA+J9WhB
+	 9Ae94/qignqON/vzqKSJ7o8Tmj7ZZo32NtVGMtQjZWX8+tF+CAV/1W5isUeeCoCorF
+	 g93ekTCWglssX6WzcgQUWjc6rYyef9sqtBaTRPKJNahacdnC1SfhfjR3YCoFmhH9S2
+	 btvMaGsK+i5LdHUG5goFS26xQHmzw7P1c28HIUco28ZiqpCv+iKqYUBH5H5BO2k1nH
+	 Y5eSXvLIUvsHg==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2qM19k7zfZC;
-	Mon, 14 Dec 2026 09:38:39 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2qN2GRfzgLR;
+	Mon, 14 Dec 2026 09:38:40 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v15 12/58] sched/deadline: Keep departing bandwidth across a root domain rebuild
-Date: Mon, 14 Dec 2026 09:38:06 -0500
-Message-ID: <20261214143837.763930-5-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v15 30/58] sched/deadline: Use HK_TYPE_DOMAIN_BOOT for the isolated CPUs of a rebuild
+Date: Mon, 14 Dec 2026 09:38:16 -0500
+Message-ID: <20261214143837.763930-15-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-264129@kernel.org>
-References: <cover.1797008330.git.mathieu.desnoyers@efficios.com> <bfe267c12f8644130a6287138c29b3e7729e0bb4.1797008330.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-264129@kernel.org>
+In-Reply-To: <sashiko-outbox-264166@kernel.org>
+References: <cover.1797008330.git.mathieu.desnoyers@efficios.com> <c7b3b13197a6600a6f4de738dab7aa4d72e848c5.1797008330.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-264166@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,25 +71,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Does nesting dl_b->lock and __dl_sub() inside the global
-> dl_departed_lock break per-root-domain lock isolation across cpuset
-> partitions?
+> Can this miscount a SCHED_DEADLINE per-CPU kthread pinned to a
+> cpuset-isolated CPU when no boot isolcpus=domain option is set?
 
-Yes, the lock is global and nests dl_b->lock. The message of this patch
-states why: a rebuild frees the root domains. The cover letter asks
-Peter whether one global lock is acceptable. v16 does not change this.
-
-> Can holding the global raw spinlock dl_departed_lock with interrupts
-> disabled across dl_clear_root_domains() cause long stalls on large
-> systems and unrelated partitions?
-
-Yes. The message of this patch states the cost. Interrupts stay off
-while the clear walks every possible CPU and every departed task. For
-each CPU, dl_server_add_bw() also walks the span of its root domain. So
-the cost grows with the square of the size of a root domain. Upstream
-does the same, one root domain at a time. Here, all root domains are
-cleared in one section. The cover letter asks Peter about this lock and
-its cost. v16 does not change this.
+Not at the end of this series. Patch 31 fixes the active case: the
+rebuild counts the task on the active CPU of its mask, in
+def_root_domain. For the offline case, patch 35 refuses the offline. The
+top cpuset would give the task CPUs outside def_root_domain, so
+dl_task_leaves_span() returns true. That check is skipped during a
+suspend and with admission control off. The cover letter lists this
+under Known limits (35).
 
 Thanks,
 
