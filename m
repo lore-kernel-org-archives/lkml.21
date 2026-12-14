@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239275;
-	b=kk1FjvxB7PUTk/x6LmYJo2HUMDNqF06+ABTULrpBtavjUsN0f5/XLvdPswpSbOmPmSpo
-	 qaOkhAdRUWgKFNeQd12wVdkM6Gcv76dJ2oQtzPb0Mx7PvesNlaW0lUXE1XZ8wFJXLP5el
-	 gT89evMllggbv+xi+upjsJlnEfXJk4g030X4ecLPZOLaerI3yWY6SFyk9kBr29+sz4R8D
-	 2eArsV5QIo3bdAu6613rdaJTUpsmb2cs9c9W7KHtPphH/Z84qFgk3A7359g2/HAJWlaeI
-	 lONMOoJflXkkfmXul5pYLWAq6gSAyV2iNN7vEzR4dd75r5A2l42N5t/ZIISzezkK+4w==
+	t=1797239274;
+	b=ZciyDCtZXJ0ciVSoSJig9vz9K7Hv4wH655qrXxptfcjav6jVRtX5JmSBO0OAddsVCK4Z
+	 wAYAlls+V3xbI9mSwwRRlHgY84GrklksmoWU8AeGsVbU10SJdeEX08by+1ydc5iNaW1wa
+	 HYqDNm+9tYUF/ksaa4Dl/zoHm6XUU3ET680NASkSwtQF/+4myVc+eDClSF5pWMp4zVQM6
+	 qED5dyYi5mj7WDyCrgzo4CMxcOdxShMjpwFp3j8WG1nkYyryJvlD1JUk08Sk31FrC7uBF
+	 2DIsC5klUzNrb437/hwlD96RXpLvIW1TEnPjy6o69bfu49WpV1xPOY9bUH1XQfbIU5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239274;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6JFXy20G+g9eP/zOP107OX6kZAgnVQrpkVDVuTE7Yy0=;
-	b=pMDPQXbDYXTtLX5dOvlEF/XC/S2K+vvd72wFNNZOkimafXLt0UrbhjsnJj2agUVh7tk/
-	 Ki71AKRUDbgQTH/VAv/NIQMxJnUx+c3my5iShfnp+9jAPLINYNfoMbuF+Fm217RX0Vwx8
-	 nmq16LhG1VlQ1M/CNyWbPjPhWkF4gjC4nnuYl4eMSqXZxxfznDVXVNbmFfB46lEZ7FuOl
-	 67/mE+5IOQiVOhT6YOExqCP9+eTAaVhBTUbirgdKJd9gHisQO0kdP6yE1dEtRkn6rrUgo
-	 VPiyW3elU3C9YCYNUAipcGpcdf/hYkaD6ni7MMR1342Yrly98o1abbDg6pUt6JwB79g==
+	bh=s++1u0Tw8ZWxmOY39g9qyQDRLypsUhzlvgY328C8yXQ=;
+	b=K9weKZftX/Ev3d0rcYhfYf/D+DULKIQgsuYRBJcvbT78uCnhck/V0z19xWZoP0aVjjck
+	 4CJ4Y723WsqaCcP8LH6Q6SvcLLyxR7cv8oMPul67jfunymEWnZnsPtSX+bo5CDsnWn6eY
+	 pgqAX9wEYDf8+rJpxpHNizurXThiz3Mk/P1s+ykLdruQAYM7XO2VT/6MK3RzQq2oHSpk4
+	 Gha+1r+V8EJehY2axKK8tOagMkcHSZ/RCjr0rLMCerKY/y66tYVnB4ww0FrWFuOnTbKFa
+	 FpfF8fUIaP+ei8GkscIC5M3PciWcBYvfDJ+NA1gQZ5ecvoKBXv+yj8IAMcE29O0CSQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzHYSSLI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bV5d7gGE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 238E5606DF2E;
-	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzHYSSLI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DFB91F01801;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EBA760A6F5A;
 	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bV5d7gGE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE5741F01D5D;
+	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239275;
-	bh=6JFXy20G+g9eP/zOP107OX6kZAgnVQrpkVDVuTE7Yy0=;
+	s=k20260515; t=1797239274;
+	bh=s++1u0Tw8ZWxmOY39g9qyQDRLypsUhzlvgY328C8yXQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NzHYSSLI1mRvXfkMaiubgyVl+Pwlm0M4ZsAW7zoatfdc6Ql5sJt6IO59t31H6Y1yM
-	 6tqTc6R+IHnevANpPx7mhUgzO4Z9YUK/3U3UXyWvWupkOGtBzRbO+w9vC6SQYXqHj1
-	 R45cXy0otgtZ4gEXMmb9eQ6kD/k0L9xhH0CTyPXxeAQ38jWcdfb4zt4Lb9MD66q8wS
-	 Ns8GWEXByJDiZU6Glw2/CNdN+ji9zXjCzdNwMOc5345XFewpJes8gu5F7/PYsVEUP9
-	 Hv58YJvDWDJEYwxVml2brFO2KbREbHdnmexDCWT16hIvRI0oAHNBbmWFeAtC8BqSH8
-	 H5HHNWc4B8l1w==
-Date: Mon, 14 Dec 2026 10:07:52 +0100
+	b=bV5d7gGE2PT9CjFM9hLy2FHLHJqZV6wbkp7UlbVBJmWWwAhw4qUh7E75V/tEF4I0k
+	 zy7zublo7Y/65La9vbenPDAmjFguuaYmWxXsHoLwssyk+i0/HYEOSfU0KgCjGxzkV/
+	 PQMow+0dA58EO6Q92PApdXD3HeqfXFb8AXAr8L/JVkMNZ1kv9iHk0vfiIm/uFh/cdK
+	 bs43dfCOZ5FTUqvBcYL2w4JTGNPwXhsKOkKoYlx7Kpx/xbYEgF+jqwGDKLeefiHDBf
+	 rsvQx2lEQkZ/Wrdi93YDNsdtkmsq8XVA4YMzY0tBLshLUw/+B4WnCjbyqmQDHjaEYj
+	 jheCsjPDcvkHA==
+Date: Mon, 14 Dec 2026 10:07:51 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Andy Shevchenko <andy@kernel.org>, Nancy Yuen <yuenn@google.com>, 
-	openbmc@lists.ozlabs.org, Patrick Venture <venture@google.com>, 
-	linux-kernel@vger.kernel.org, Tomer Maimon <tmaimon77@gmail.com>, 
-	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, linux-iio@vger.kernel.org, stable@vger.kernel.org, 
-	Benjamin Fair <benjaminfair@google.com>, Jonathan Cameron <jic23@kernel.org>, 
-	Avi Fishman <avifishman70@gmail.com>, Tali Perry <tali.perry1@gmail.com>, 
-	Andrew Jeffery <andrew@codeconstruct.com.au>, David Lechner <dlechner@baylibre.com>
-Subject: Re: [PATCH v2] iio: adc: npcm: initialize wait queue before
- requesting the IRQ
-Message-ID: <20261214-gay-meticulous-stork-214753@quoll>
-References: <20261213-b186-v2-v2-1-d8cb7f1621fd@stu.pku.edu.cn>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: "David S. Miller" <davem@davemloft.net>, 
+	Paolo Abeni <pabeni@redhat.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Subject: Re: [PATCH net] net: enc28j60: cancel work queues before freeing the
+ netdev
+Message-ID: <20261214-adventurous-loris-of-forgiveness-ff7ca9@quoll>
+References: <20261212093123.2754510-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,23 +61,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261213-b186-v2-v2-1-d8cb7f1621fd@stu.pku.edu.cn>
+In-Reply-To: <20261212093123.2754510-1-haojiang@stu.pku.edu.cn>
 
 
-On Sun, 13 Dec 2026 16:21:32 +0800, Yuanfu Xie wrote:
-> The wait queue is initialized after the IRQ is requested, so the handler
-> can wait on it before it exists.  Move init_waitqueue_head() next to
-> mutex_init() at the top of probe.
+On Sat, 12 Dec 2026 17:31:23 +0800, Hao Jiang wrote:
+> enc28j60_remove() frees the net device while the driver's own work items can
+> still be pending or running.  It calls unregister_netdev(), free_irq() and
+> then free_netdev() (enc28j60.c:1603-1605), and free_netdev() releases the
+> netdev private area that holds struct enc28j60_net.  Three works are queued
+> from paths that are not synchronised against removal: priv->tx_work from
+> enc28j60_send_packet() (:1298, the ndo_start_xmit path), whose handler reads
+> priv->tx_skb, priv->msg_enable and priv->netdev through enc28j60_hw_tx();
+> priv->restart_work from enc28j60_tx_timeout() (:1321), whose handler
+> dereferences priv->netdev and re-opens the device; and priv->setrx_work from
+> enc28j60_set_multicast_list() (:1402, the ndo_set_rx_mode path), whose
+> handler reads priv->rxfilter, priv->spi and priv->msg_enable and then writes
+> the receive filter registers.  A transmit, a tx timeout or a multicast filter
+> update that is still pending when the SPI device is unbound therefore runs
+> after free_netdev() and reads freed memory.
 > 
-> Fixes: 9bf85fbc9d8f ("iio: adc: add NPCM ADC driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> Initialize the wait queue together with the mutex before requesting the IRQ.
-> ---
->  drivers/iio/adc/npcm_adc.c | 3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
+> Found by a static analysis of device removal ordering in network drivers,
+> and validated by reproducing it in QEMU on 7.4.0-rc6 with the unmodified
+> driver bound to a fake SPI controller.  The same KASAN report still
+> reproduces on origin/master (07aa4b02beee), and enc28j60.c is unchanged
+> between 7.4-rc6 and that commit.
 > 
+> Fix this by cancelling all three works with cancel_work_sync() after
+> free_irq() and before free_netdev().  The cancels sit in the removal window
+> where priv is still valid, so they only wait for a handler that is already
+> running; unregister_netdev() has taken the device out of the transmit path,
+> deactivated the tx watchdog and removed it from the ndo_set_rx_mode path, and
+> free_irq() is ahead of the cancels, so nothing can queue any of the works
+> again afterwards.  No lock is added and the change is three lines.
+> 
+> Fixes: 3ec9c11da033 ("add driver for enc28j60 ethernet chip")
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> ---
+> Tested in QEMU on 7.4.0-rc6 (x86_64, CONFIG_KASAN=y) with a fake SPI
+> controller standing in for the ENC28J60 chip; no real hardware was
+> available and the driver itself was not modified in either case.  Without
+> the patch, 3 out of 3 runs report the KASAN report below; with the patch,
+> 3 out of 3 runs report no KASAN report and the unbind completes normally.
+> No kernel selftest covers this driver, so the fix was tested against the
+> reproducer only.  A reproducer is available privately on request.
+> 
+> [    8.515411] ==================================================================
+> [    8.515418] BUG: KASAN: slab-use-after-free in enc28j60_tx_work_handler+0x22b/0x4e0 [enc28j60]
+> [    8.515449] Read of size 4 at addr ffff88800c0e8f88 by task kworker/1:0/27
+> [    8.515582] Workqueue: events enc28j60_tx_work_handler [enc28j60]
+> [    8.515631] Call Trace:
+> [    8.515640]  <TASK>
+> [    8.515814]  enc28j60_tx_work_handler+0x22b/0x4e0 [enc28j60]
+> [    8.515841]  process_one_work+0x5a2/0xcf0
+> [    8.515944]  worker_thread+0x30a/0x5a0
+>  ...
+> [    8.516121] Allocated by task 80:
+> [    8.516179]  alloc_netdev_mqs+0x78/0x8b0
+> [    8.516192]  enc28j60_probe+0x87/0x550 [enc28j60]
+>  ...
+> [    8.516509]  kfree+0x31f/0x500
+> [    8.516521]  device_release+0x70/0x100
+> [    8.516535]  kobject_put+0xad/0x120
+> [    8.516548]  device_release_driver_internal+0x21b/0x2e0
+> 
+> [    8.516656] Last potentially related work creation:
+> [    8.516712]  queue_work_on+0x77/0x80
+> [    8.516722]  enc28j60_send_packet+0x93/0xa0 [enc28j60]
+> 
+>  drivers/net/ethernet/microchip/enc28j60.c | 3 +++
+>  1 file changed, 3 insertions(+)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
