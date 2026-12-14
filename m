@@ -1,121 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240672;
-	b=vKoSkuCENoEHEjTAbiilVAHhB1+Ap0gWtcMN2el2NEhcc1/x1Iomg65d+IP3oXACt0LA
-	 QgGMcz+Fq3SnvwKI/OTamgtwlNJOVdMUfy4I0XW4h5f4tmvC9csVhZDiIYIQ/uUY5TTlt
-	 Bh5JkY6QpdEarmhRUeuo7hfilquskcuk42is1pZU2GQmwDnsUmb24bndD8bIUV91T2Y0g
-	 DuZocKIYC7gUBmqW8i87Nb2Uk77ynn9rp0t0Hf3sCxNjVl5qINv88xUnpMHBEMCaBN+Wc
-	 LlwOccZJD5uO8lA3U+I588ptK24Zynb0LfG8gCAY53bG3ghKB+fQKPb0NfUD36vZFjg==
+	t=1797240716;
+	b=iF/tYxaToq6IrGUojB9+TZLlHFffUMr4AeszlDeO2x7/gWpxf6x0eu7ZlDu0OIKUWe1k
+	 +W3+M1OPbDYikg+hWinrpd/eHtvh1ltPbaeKnYi8oobCpXJrmOQGgutXOBlTLSPLl0oW5
+	 cwtpRIZqSexap7Q3QPyKGiMQ2ZVcE9lyfOl1RIKOrJKODVrFWYIGehpPQI6JR+4K6KYz7
+	 j9Mg0kD8NKWEHU5QVH3dtdPsBi+J4D6PDaJ9SG6DD0fPmGDl4rBOa3cavZA8cyzctO27P
+	 Nc7o7DMKFnYmSDjKIAIiP23cAq0RgnozNuYdHTmnu1UISpFlfbr2h2w9Lbo+TTWY3ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240672;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=XxL2kE3sIf6ZVdrd43mIhtRNabkUhJNTu+8WYeglC3A=;
-	b=CD8yVc0/wfeiAdFs+HDA3CM1w1kZ/rKKbzho4iqfEO6PSvTEcKf+1CmGa0zPQQGyVhdO
-	 9S6To132PIGYJF8wGu20AAWpEyOANpe8AzzDDYyVYOe1DpFvOWuSbLcWcqIDXdB+0wJgV
-	 CH1mhvfWw4cxn/2cOz3ctGOF9+KDYnVKvjTZXbKk4VNgNa4AHScv96Xa7OrjIMDt/jAvb
-	 U9Kt331N07x2IWYF/4QGA7UyvkSf8jU2NhmLapbwNQTG+4TUe6juoj+kxrt9xLRut9Id8
-	 4Q5HKq1XNj3VGpUNwOs6TLWgJ0i5pHC8SYzvGcFMmlREjuVlk/0eG7as1y1vLBZT9FA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240716;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=j6q+F65c69Jo3EMo97Vqe7ffAaQy5UORNzMiufBgg7g=;
+	b=YYqxHqoFnaA0WCBb7C3u+Ug23PMnNMOYFfn02xacfbrNQ/rGAIpK5cLJdwJ5wa5pu9F2
+	 2ZUTudkLHRf6/usoRi4CWNDzsYpic/4dktfB2AnOrul4UBXZ8qUdNiRaMeG7GdpyK+wB6
+	 VZykRUletczeHfhXHBuhm2rZ21vImKDse10ixIjXtyrqZLaeRwYviHhXUtAsw960/3TBY
+	 eWlcbDZGxOn6v//XE6hoCfkMBfnjwld438YjVPVXuErCddqmiKwOSyeKqgyVizZTdJv4r
+	 fBJaF8efpcRDHv+a0oz70aDXcpBMx0rd71bNuaCKvN+T96V6QvKQl9y28To5PrYUSLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sakamocchi.jp;
-	spf=pass smtp.mailfrom=sakamocchi.jp;
-	dkim=pass header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=iIIWzbbW;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zeGL1wEH;
-	arc=none smtp.remote-ip=202.12.124.156
-Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=telaak.dev;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF80B606A6A7
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:31:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF80B606A6A7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sakamocchi.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sakamocchi.jp
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=iIIWzbbW;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zeGL1wEH
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 755A27A0096
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 04:31:11 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-09.internal (MEProxy); Mon, 14 Dec 2026 04:31:11 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sakamocchi.jp;
-	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
-	:from:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1797240671; x=
-	1797327071; bh=XxL2kE3sIf6ZVdrd43mIhtRNabkUhJNTu+8WYeglC3A=; b=i
-	IIWzbbW4eEzmoMILnpHXRKMMA1J3NdN04QW81mDRq0tsxfBTI2aWKDONsSP/B7e3
-	ys4BHzTaSbvsOmqtg6BSgYyEE0Vpmt/+n0KZSUnlekbCsirSVUW13yI3XvEzPUED
-	z1AwmxYmuf5uT8U2Nh2B+WXiLrbcfqFEQXQ5QWkdBMQPi40gr6ZhnbQmlLDb6dlP
-	ojXfemLJ1hqdUnYgV6Wps39dq09rUzqIXEzyC71xdMdbG4KbH3IyP3A9rt5x+V6/
-	ltd6ihjYhMhAxiYiYwnLCez50CbF16RhcYPVvwU+tk2wbu4WCEdoVz/0mJkhh4/+
-	bvqjA+F45AHQljvASR5KA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797240671; x=1797327071; bh=X
-	xL2kE3sIf6ZVdrd43mIhtRNabkUhJNTu+8WYeglC3A=; b=zeGL1wEH0hC75s9+1
-	fh3sbgo2y0+3Ps7AnYqnKVark+/y8kYEB5SsutqSIjDAha79gvK3flf5MurHod90
-	/72W9R/2Z1UxKFJEi8w7U/nhy/RtO0FxqPbHomZGfFRtcnHiPnb84wriSRnUarK4
-	i/suLdmEdT0xoR8PJBCUHPOLxwAlmjb3wgFzpv2xH9sFtpJO6ZOZY7x+I35Xcyms
-	FBuU1jjexGgC2xC27xCPMUt/8t8XrBXe5lhT1XOaEsMEr7IYFIR0RgNt62rdwKQw
-	fdAtXGSWu+BtOJ1oPa6yVXdl1XKb60Bz1KuZB6iGItcPvdeD9ZLnbU4xGqiqEnmk
-	08hqg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=sakamocchi.jp a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797240671; d=sakamocchi.jp;
-	mf=PG8tdGFrYXNoaUBzYWthbW9jY2hpLmpwPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:PwEyRRpnsSA3Q7aMaClCRFCqyursMY6+7Kn1UplbqoMa5fS
-	fjReJK4kdxlVwdShDD3i8Tvn+njyBZHbk9akjisdL3BKEziqckdxpP3G9TSbHjIn
-	fTXTbBBmSMNKs9MFw9bkkl8lTOPcXaweLxRZ9cYcIWtnYKBiZa6SWgqQwpcU9ndF
-	Om9+oziLnqulgKEWeNo6sFxiSXsxgZyeUZOjzPkXnCcB9XfPC+iLV2QdVx15FkUb
-	n42exi184xxkOGDY/HqCSP/GfQac5A84rCuRNn1BtJGYDPYz1WabD8TUScZZKXUs
-	Nc8WcFlEXh87/0vUShQIiCkFYXsIOBuObXFJFyQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:OLaZ6RKbeOOfk0zFrKynBBkfMeftd8VObRWjbMILCr0=:fYsuNMtpt214KusMKcPp+q3p9yGKqPFoFbpa7yX//s8=;
-X-ME-Sender: <xms:X7cfa7sWn76ksXi2Ozqwn0ZlF5yuYYYaGPGdt7vZdJB-PW5VWE9U4A>
-    <xme:X7cfa8kwHkET5MiSOSNBM4v_XxKllJBLFzbZVZuOMi30vlLFXFTbrA9O6lAC3PAnw
-    8Yi5H4_dloCiIYOi2DKzlqg-aY90kWkhMi_jXpo_bovTzkYUyiSeK9hww>
-X-ME-Received: <xmr:X7cfa2tlzo69edOmWOp-ObVX3PDoGt96fJ6deZ7pLRzufYl2MqHHZSfDYUC_VtVQfIcPO1CKjwyj3y2qHWfsJa7498urmEoC4zEspyjwGNXm>
-X-ME-Proxy-Cause: dmFkZTEgFf+ZHTesKfCfz7AS0/l5eoJube06PMUFWfD3zwtoVv+z32hgMrMHpnCfTtcI/b
-    nchgJUQSOuh0cAhvOJzAshqbgvbaF3oErKqZc09nivWdG4TSb6DJ7VNOEZI7DjJnxn8Rv4
-    ZLpT54Z3DPTg3oZSwCKMgX9zp+UYkMMV0CZDUdW0BbdUjxaRdCgMK5YUxgIijN1dVOzptF
-    RXkTsiTe36LatdZ+9Ibgmu2F0z2Vxwc60+qOp8QdHlxLubREb02Ht8UNtJIp9kQarFt3eQ
-    saK6OZCLaSR0XjfHLCDjYL8B06a3JHFy21W1LGWrHBuaReUML5zjKtp/oMsZjubo/TFtlk
-    fyp6LM2WKiCihEoHI8Rj2UUqYa1kcVnNzF0s+OMUD9Fdd2spQ0wlCOri5O+8HyxGLFR2uY
-    Q9Kv6HnECjqnatwO+L7iR3odfSAR465Yi32mqTFwLy7BcW9gPGVyZjyu8gdghce8GSKEcA
-    1aSK9Uw5VV+e+rgWTp0h5nZ90pksG6NL8sC79l5Q8TTVg3LpevpttvQWKae/LSMAiuIco5
-    cRwZtRpdJD6jam5mum89w2sFb+XDnbaXfq86kz1xzspWDM/wgvVfy2DPvdd5sVIOH/Ly27
-    DJHmFqq1vOVFLDtjkZCKvOwB2TAdv6rJXQWojObCEBK0xVb4slJI/lQB6kFQ
-X-ME-Proxy: <xmx:X7cfaycR0ugxlDHykeKu_3tXoyKMF23uJUvdy9kNfYRaCEdcC5_b_g>
-    <xmx:X7cfa2xluOzOxyCQrynMe3rXJRiGOrCqhJBD__SK6sLafNELLo4ceg>
-    <xmx:X7cfawFFUnYTfxecJvIQc3uTbT7VN-tK1wF1eRIWZwRq2HbSf8Ee_w>
-    <xmx:X7cfayx9M3MRxVcfVfwAaJyqi1CxsYHGYyyCdNMacX7C70eQYMwDkw>
-    <xmx:X7cfa3BL4DlEGgOm0VzJZbAtChhpSM2VrtkmApII4mDYOohFHaFIdl2g>
-Feedback-ID: ie8e14432:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 14 Dec 2026 04:31:09 -0500 (EST)
-From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
-To: linux1394@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org,
-	linux1394-devel@lists.sourceforge.net
-Subject: [PATCH 3/3] firewire: sbp2: update linux1394 mailing list address
-Date: Mon, 14 Dec 2026 18:31:00 +0900
-Message-ID: <20261214093100.13389-4-o-takashi@sakamocchi.jp>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261214093100.13389-1-o-takashi@sakamocchi.jp>
-References: <20261214093100.13389-1-o-takashi@sakamocchi.jp>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F576606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:31:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F576606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94c649bfeb0so93657785a.3
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:31:55 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797240715; x=1797845515;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=j6q+F65c69Jo3EMo97Vqe7ffAaQy5UORNzMiufBgg7g=;
+        b=x3fcnMEf6Hc7X56qxQiw/mmW85Y0gAXVP4hjMxDWQq4T5syDYjmxiCJwivWRW+JrRx
+         kbrHTQwvM378RSla/u8mv33bGeXPoZesjE9U7zyWYobpoCIg1VCB4QRhDjuYVUnXMkej
+         DmV11QlfFJb9ZR7UMMGXElmOPHI31GrS76G681RUvFOSl0Q1jT5dBYVRU9IHSqKFu34M
+         czJPdpddibxAE37ugT2IoytwArACOSviHAvLZ9wi4aNh/bSqJFDxeKZb64ySrOWNZBKJ
+         KQgIXD6wt3U8tmIFZMGp9cawnHooypGVAuLbE/mG3usXabtoZTk9P3PvEhbwzmiJokS0
+         NJ1g==
+X-Forwarded-Encrypted: i=1; AL+hErHduSe5XKyhHCb84y6X9aPlUt+mkTHBG9uAqJK5D4p9O9dHpIQlws0Yy319guGK1RQ6JKAu2N4pRK0HGoY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Kkmctk2C1//hsDAaZ2LLdIOuD9lZFxQWWeQHL6AIzlHAsmyIQ
+	jVZ4YHnZhoQGw6lvUEp5UlzpbZaFuVDnRKASO5EWyaUFs70Dky6wp3017Q8GFeDd
+X-Gm-Gg: AZFdTZfdQe1BVE/DCvsif+VEf2B7YwUi3Eyq8M0p2YJ7dnt24jms5Dn0/6EM+KDICMX
+	DVOTgA8w53B2L8teQiy37AU2pOLGylha1uoJYpBTZiXLpf352sVb4BXR0yQ7UKFJ3X3TH3UPIWi
+	sTW1C5XBeTIP+xnJ8B2iFjWD/vdW47hcFoZ4QIIgT3NnvfK1y0pimYEfYs5E7O0UfnEUnx/ttwu
+	7GjNa/qMJOLMeCtZEzMwwW1mTg7yPo/VQYA2unwR9zqEBABUhS4mLrdbKPfCMuBKEkjLhnyKI8E
+	1EyUnqw6niHNtYDUAsvijgXod93Mb09ZtM5J2E5DYOR9uFo1Qg87fsrRdnrNhCR03ull52lH5MX
+	Wdk6PKPwVCSEjFkPWNtraFLg3pI7h/ZPpaVmj5UNXDet0dGXUADwbOxjYGkjmEuYFjFM9aWj0AO
+	FqEduPPjhXUbDu+JEtYCHGFAuUaM5kYbVF6luCBRvHrw2JxZpOg5I2VKh5Yi//wjPb1khBsfe0R
+	vG9l2U2RlQckF1+M2ltxgG3Mr4AYKqUcjy+SJKvKfMTMGV5lWFx2Bu/MWP5GAG+LdcUAeRj/VU2
+	J+NisROXzZShBJX2igrOBUkCpi1cs5au07WfJkKc11T/tAVNXB/mpFhXBX36PSckGMVk7GZOlMM
+	m6+b4C6t1k38HU8qsFslhxletR7B06jvsqHj2XbDmqUJYmHUT0ETc7g==
+X-Received: by 2002:a05:620a:4544:b0:94a:d021:420e with SMTP id af79cd13be357-94b002298b7mr1076844285a.19.1797240714613;
+        Mon, 14 Dec 2026 01:31:54 -0800 (PST)
+Received: from localhost.localdomain ([71.68.170.161])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94c2e4c8d42sm356384685a.33.2026.12.14.01.31.53
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 14 Dec 2026 01:31:54 -0800 (PST)
+From: Joseph Telaak <joseph@telaak.dev>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org
+Subject: Re: [PATCH] serial: 8250: Check THRE in the LSR on polled ports
+Date: Mon, 14 Dec 2026 04:31:52 -0500
+Message-ID: <20261214093152.59086-1-joseph@telaak.dev>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <ax-ygBnSd5hm7Uy9@ashevche-desk.local>
+References: <20261211-serial-8250-polled-thre-v1-1-4ec23e18149f@telaak.dev> <ax0FbCZrYomZaZlt@ashevche-desk.local> <20261213212818.21672-1-joseph@telaak.dev> <ax-ygBnSd5hm7Uy9@ashevche-desk.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,28 +87,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The firewire subsystem mailing list has moved to lists.linux.dev. Update
-the mailing list address in the firewire-sbp2 driver's notice message to
-reflect this change.
+On Mon, Dec 14, 2026 at 11:10:24AM +0200, Andy Shevchenko wrote:
+> Wait, it has ACPI tables as well as DT? Or I didn't get the last part in the
+> parentheses about ACPI.
 
-Signed-off-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
----
- drivers/firewire/sbp2.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Yes, both. The firmware's DSDT describes the PCI buses but not the
+UARTs, so the UARTs come from DT, where a serdev device sits on one of
+them. Their interrupt is a PCI interrupt routed by the DSDT's _PRT, and
+a DT node can't refer to that, so the ports have no IRQ and are polled.
 
-diff --git a/drivers/firewire/sbp2.c b/drivers/firewire/sbp2.c
-index 31ee94ecb892..47dc3d8da8ce 100644
---- a/drivers/firewire/sbp2.c
-+++ b/drivers/firewire/sbp2.c
-@@ -1090,7 +1090,7 @@ static void sbp2_init_workarounds(struct sbp2_target *tgt, u32 model,
- 
- 	if (w)
- 		dev_notice(tgt_dev(tgt),
--			   "Please notify linux1394-devel@lists.sf.net "
-+			   "Please notify linux1394@lists.linux.dev "
- 			   "if you need the workarounds parameter\n");
- 
- 	if (w & SBP2_WORKAROUND_OVERRIDE)
--- 
-2.55.0
-
+--
+Joseph
