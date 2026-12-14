@@ -1,105 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797276986;
-	b=NJ19jUtbHs4AUZbPuWpjdb4pAwueJBcA+6O6ZFD9+SvQX9G7HkVgMUiuXqS+ISqvWoUc
-	 cG/X3+6M2WHw03OJUiQ89Rotz9fg6G+UekYR57txjAs+qluWIG4hxoK8zW0WK/5JsvVOB
-	 WxFTiu0iX5E3lMZ0zWjwDgpTVBT5ADlbTOx76Myzvi6V48SZLbUuBrPMG/JFhQwdH8i+H
-	 18nIqZvFYRFSaGtRf/r7PTfQUGc/e6iAFEbvj9o1Wxh5e7K5nBtb7z9N6UxVLqOBYCDaj
-	 tTeEy/ML2dgMUaoHzN2fTwBz0Z5j58UFOXqNUnVc2ZhGE3Fs0wYLFnUtcwHVlPOajYg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276986;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=R+kPIQQFkwRB7f8VEXj9CFPgNdkfPkABH+illACYKik=;
-	b=47RCRgenYxMZo8YYVnEDRM4C3XAUBF/525xwUSBIFbqGbaCKAhy5ibzn72CifGEojpFc
-	 6mS0P45Y8reo+z7li1RATaAXuOcVK2QC9LDUuK8Mx1HtuY0XG3UDIXvuTot78q/ARpDId
-	 i9c/9eHfb+SU2NhbeAUrbNj5/VYfch62KIL8Ctjj1S3vVe37cK3bIdVndoPgxvg3mffrV
-	 S3rRm722i9Pe2FDNMdzXfizm57Ki45svh058pSKerw1DF+mku8/wnmnBgkt+0yLPYk0bj
-	 Pxv9FOr1zC7AvM8PfbKjFfAJs5bBiSa+HdNn1ss8Kc4zuOvuawoWls7mjGpqyz2oBpg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j0OnaGbL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.52
-Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797276991;
+	b=f3wem/idgOSZsHoWHsH9QRhKPawe6vBROVOhQUcG/6ItEgqwgKQ63+K6rw4j158m87qa
+	 /a1ST+Jz4bP8b+42bUhQ60xkENqnTTgqJFYtfBBT/zzn46r5PB7LZToWK/501VzDLsHOQ
+	 fPBKQ4BdGMK8Cg0YVfqwHtFZtGmEjZ02jRjK4VrZg3m9tNW0HCQ0CXQ25KElImyqR9uL2
+	 03T8oPa7PyarV/Dr01goG7PXXZzKV6TZW3MMqKAGV7PPnNnhafXFBeXj1NFbdXPtzgxCS
+	 Pr9VWUXE2QNtBMUpmf32NY8Y3m1tdPPz+R6jgkjWjylSFg9Kqnd3vg82aZbF6okEG2A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797276991;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=x3bBVgTzYjyIZ8OKDrPl7rXhWin/djnCIIAKJrBivxE=;
+	b=Qpp3+VCrfnMUuhjemByg0lQkY4rsfn/8qcE8NQEoehL19gLKGtJT5ewo37fX0LpSSwtH
+	 e5bysZjxl6gAp6cfzMNT/Rx0JjNQxsbXIX/YGyED80s0a2hWjzp5sYFpYEMwHSDvPFqQ/
+	 kFgAfxmwUyoBzFZAo8ioEDSmE79cSuAFgmtmCd/nGVefLnhh1xOm0xY5w5+Ql429xmnuw
+	 MI8wL/SjklTTVuJ4d4/LhFwE7oOKn+2xxij/upAWssD1+Re7Ct3zRKM50jIPS22MkiaQH
+	 iDGjX2rp2jgEiAjt0X1amVktkf0TXNWmDQmfs1raWZ3lOVLZnJ/jXW5NBhm0Uxqclpg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=djEDtUMH;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 357A3606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:36:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 357A3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41643606A31D;
+	Mon, 14 Dec 2026 19:36:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41643606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j0OnaGbL
-Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-8643070b8d8so673857a34.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:36:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797276985; cv=none;
-        d=google.com; s=arc-20260327;
-        b=I7zcLZmvKz+Xdo7Yc0gRC/fhzE7C+wUtkaiXEo6SXWaH7MPr2Su0yfPH9AKQRXisDp
-         htgxV7A6t06EaukjXTbi0tXKnoW3G5tiVwnrRYx7X4tfkvfJt5VKX7AAqaTRvsqn4dcx
-         FpvNSkx9Pd4cQhTyb8383o5f0pA9vbvuWFTj2GVdu/jahAB1gTAaNBIuTmMXGCnMqS6m
-         IF7XTFtaV+s8VYc7AjYzAZTwxgaSaT/TXJFeRZqUcmfXKRdSUlLTM5alpmMGDz753syh
-         DYz4nEtA4TZBlDE7F3x9Y4SpFDtAsQ4Wwr+u2YsueSicbRmyAygpCxqwmr7b+q8XtpnY
-         Q1Kw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date
-         :mime-version:references:in-reply-to:from:dkim-signature;
-        bh=R+kPIQQFkwRB7f8VEXj9CFPgNdkfPkABH+illACYKik=;
-        fh=zT9PoOlJkrpettMWEuYlECE6tq3FIvc/piBvL2oi+Bg=;
-        b=JQWo2v3CM1G/4eD7GEyKZuE+hSPFaoIgReoILfnfMBLSaqvzrldtZOmU6fUAufI3ux
-         ekUI0E+Lh8hJ5bDCsj79dc29cbuGD2n/TX39cQaxF2kdmWG2KI38IuANeG7fHrnSFEs8
-         BjaOLCGdpPPF39olGjvsksI6CQ3N4xBw27OUWf0mcKXRdVp0o8zM7juyLn5H4vEwHpLI
-         VVFUeuwUWyxvlwmsXZX8jYex1GYZ4D3w4fem5g8wOEZD9ASRu24KNf6CmYqNj5F352RA
-         ZCSiNzKUkSDELU4EMs3cFlpbP3oeDqOeSd3pAWNiQ+6C3gFEDxj8clp/+wo8xOzxGcyy
-         5IaA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=djEDtUMH
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797276985; x=1797881785; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:mime-version:references:in-reply-to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=R+kPIQQFkwRB7f8VEXj9CFPgNdkfPkABH+illACYKik=;
-        b=j0OnaGbLyek54CW5X9uPO1lG1/527rMP4rL81BFfH5yXLPypzdo0alxHmKiiy+xSvd
-         KK75JPuaQGsS0gzWMrVRjnPM2sD47iFQmILQrXWhUIUFKdlTTaC+qsToR2pKSjrPI7L/
-         Wf8P4iFT0IkqcTj5wgfLDL+Rp3JcMa+gnDV69TBHG1NG7kyz5ul9A4+6EIUczTZw92Y4
-         ozCDQoi8GhyA3cDIg1hX1f579gHZNiSMxBeN/geLJ5/QUqJ4AA8YfM6tMFNtrlgdOxCa
-         eLGYTyJQbbqiqnq2Kp0LFx7YeVW+mwzL7x/YuML/HFSeV/6j5BEA5VefZVO8G3S/M++A
-         u85w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797276985; x=1797881785;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:mime-version:references:in-reply-to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=R+kPIQQFkwRB7f8VEXj9CFPgNdkfPkABH+illACYKik=;
-        b=LJ3UkrBi2S3fYgiZqZ0VPzOzCXTgfar6F5odZUQHGoV6alal+TZ7YozXCqj5qXmNXr
-         T5lTs5hsET9dBTy3FVVKb0h0102Am7dKP1v7lAaOPJRvTuYnNba3AqA7QMOw+J9KGlnx
-         wgxlLZievMkJjSZdTqkeV0Imcu/WZZEco20IA4fub6PhyhGeEHy+3Cm8YEnQHUHFgpw0
-         eCa2kxwYJQD8xKrT4VN1m6HuJO6AsnXKd7j0u+0gFGsjftqPzS33UeUMExBZZ+fj+BZq
-         sXT2QNQIQdAalWojp/JTN7+qFDtC+dKID22Qo+Qf3o6wIiUEl9WmjEFG4ApJsZBbH2YV
-         6QXQ==
-X-Forwarded-Encrypted: i=1; AL+hErH+JLE4B0DNHyX3zQ1DBk2SovQfzc1QEH/Lnu3Fcb4eBLedwFSf1IfjnygcC4nmAAA6LU2jpigxL2Wv+HY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9dlShBgdGFaMtZ2s53ePheI/1Un5dl/VfsTUW0OFH0yVYJxcKk
-	D5C5uLKSSpZSvx8ltlhWNYvNUkw2NSyFndp1wepAHjenVGvenAJPNyqcTfomPGn49y7RmY6Q2A9
-	QNqF28+T2N/kMhzNeSgSE8BRrFCtoNZs=
-X-Gm-Gg: AZFdTZcUwJb3hD40l0s6Pqr79ekv8GoSn682psiIGHu+etIx9wGqsvZwX0NQkkhxhuU
-	SNqCcLtvknAnLzzQU80rGqxQ5d+aC2zZS3fIKecjYNvX1KYklj9RFGorwpEO0BnYCpgSKnHVzYH
-	uRG7CRvpKrNbEaFoXqXOr2MaPNqZS6EoBbJJkS0jvp/8DQRGqK2UyqsKJehbK1MTBLwceVKxqWe
-	VBcYIlUKv74OziGwe7nNdfpIf/cuQrnV/4UOPdHmoYbSGoMW6hkCeFKcUg1rW2NLrTw8OGuel3u
-	0YEL7Fyk18xBlUZzXs4zDT2fHglxYjFeQc2gZwSYAI7w2pCyYtIFC6R4NvDI4EFTIi6dL1tgjE2
-	jC1PdWhzCQTj9n5IWGPk3b6888iw+3yAMeUgRTMw48HAdMciJHVre++6L
-X-Received: by 2002:a4a:d667:0:b0:71a:ef18:ef3 with SMTP id
- 006d021491bc7-71c5b1142ecmr10269566eaf.0.1797276985058; Mon, 14 Dec 2026
- 11:36:25 -0800 (PST)
-Received: from 95991385052 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 14 Dec 2026 11:36:23 -0800
-From: Andrey Ryabinin <ryabinin.a.a@gmail.com>
-In-Reply-To: <20261211-kasan-poison-pages-v2-2-8f41913b6705@google.com>
-References: <20261211-kasan-poison-pages-v2-0-8f41913b6705@google.com> <20261211-kasan-poison-pages-v2-2-8f41913b6705@google.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797276991; x=1828812991;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=x3bBVgTzYjyIZ8OKDrPl7rXhWin/djnCIIAKJrBivxE=;
+  b=djEDtUMHgL7V8pwb46xlSqROhMSw4zaFqHHoOiSs/r7tOqMgK9vxn+9F
+   /KGAMacGvhbSvVWztlKdIvzS+jyMmKw3TN8wCeZ6outDxQoS9dttpKFZD
+   AKCr/atsWtfKkOr3cRx5IjPGlPwAzrA04yF7MIgk886DK8xLJuBu9S05b
+   pGb9igddK0f1Xd9zZ216N6+HtLRgZ2jJx/7zAfO44g4xCaIBXlT5yYXLK
+   UepLi8h4Wxc2yHzcuztAT9h6OUqjGEbfRObh5UfvhqknDceBf+penGcdt
+   bCFQyIpp3EHyC261guL30KG5EwoRKX6iT0lZ/bGeIHVlnvDquJsq5jI8J
+   w==;
+X-CSE-ConnectionGUID: 2Z508cI0TIStWffenrhjKg==
+X-CSE-MsgGUID: Jak6FjpGQHGp3jdV9mHkxw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6231581"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="6231581"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:36:31 -0800
+X-CSE-ConnectionGUID: bFbd1+ofRDe8u58i1f3LTg==
+X-CSE-MsgGUID: YDyO8EkXSg2OfHr9QTMYnw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="16839577"
+Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.235]) ([10.125.109.235])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:36:29 -0800
+Message-ID: <6351bad5-ef88-427a-948f-9cb629491913@intel.com>
+Date: Mon, 14 Dec 2026 11:36:27 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,141 +73,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 11:36:23 -0800
-X-Gm-Features: Aa3M54o8v_CzWAGnZz1AJxmj79QpxLGzk0WoYEA4vJ882s7Vbs75xQ8PLLPF8SE
-Message-ID: <CAPAsAGyvbT0H2FuKG1atfNxiW2nHAET+YRcnSP_rv+sDrCGBGw@mail.gmail.com>
-Subject: Re: [PATCH v2 2/4] kasan: add page-granularity (un)poison helpers
-To: =?UTF-8?Q?Pierre=2DCl=C3=A9ment_Tosi?= <ptosi@google.com>, 
-	Alexander Potapenko <glider@google.com>, Andrey Konovalov <andreyknvl@gmail.com>, 
-	Dmitry Vyukov <dvyukov@google.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>, 
-	Harry Yoo <harry@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Jeff Xu <jeffxu@chromium.org>, Ryan Roberts <ryan.roberts@arm.com>, kasan-dev@googlegroups.com, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 4/4] mm: Generalize page fault trace points
+To: Nam Cao <namcao@linutronix.de>, Steven Rostedt <rostedt@goodmis.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ linux-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
+ James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org,
+ David Hildenbrand <david@kernel.org>, "Liam R . Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
+ linux-mm@kvack.org
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Justinien Bouron <jbouron@amazon.com>, Balbir Singh <balbirs@nvidia.com>
+References: <cover.1796911662.git.namcao@linutronix.de>
+ <3b14a1e19d418ecbb9ffe01c45f7b638bf374727.1796911662.git.namcao@linutronix.de>
+ <70c10e69-cd2f-4d33-ac16-08b5aee8ef6c@intel.com> <8733s5t4oi.fsf@yellow.woof>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <8733s5t4oi.fsf@yellow.woof>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-"Pierre-Cl=C3=A9ment Tosi" <ptosi@google.com> writes:
+On 12/10/26 09:40, Nam Cao wrote:
+> Dave Hansen <dave.hansen@intel.com> writes:
+>> On 12/10/26 06:31, Nam Cao wrote:
+>>> This slightly changes the tracepoints' semantic. For instance, before, the
+>>> tracepoints are also triggered on erroneous faults; now they are only
+>>> triggered for successfully-resolved faults. But it is unlikely that anyone
+>>> cares about that.
+>>
+>> I *really* care about these.
+>>
+>> This means that if the architecture code screws up, we can't see it on
+>> traces any more. Things like errata handling, spurious faults, or wild
+>> user accesses no longer get caught by tracing.
+>>
+>> To me, an an architecture maintainer, that's basically all the good
+>> stuff. It's exactly what I need tracing *for*. I need tracing as close
+>> as possible to the hardware event delivery.
+>>
+>> I can't tell you how many times I've used this mechanism and the
+>> *current* (before this patch) tracepoint placement to find and fix
+>> things.
+>>
+>> I guess we can go back and add a new tracepoint to replace the
+>> old one of this goes in.
+> 
+> There is plan to add tracepoints for exceptions entry & exit. I trust
+> that will satisfy your use case?
+> https://lore.kernel.org/lkml/87o6avj02k.fsf@yellow.woof/
 
-> Multiple KASAN callers deal with whole-page ranges, which they pass
-> directly into the byte-granularity kasan_[un]poison() API. However,
-> certain KASAN implementations such as MTE (HW_TAGS on arm64) already
-> provide optimized page-granularity routines, for tagged user memory.
->
-> Therefore, introduce a KASAN abstraction for such arch APIs, which are
-> expected to perform better (purpose-built & I-cache resident if user MTE
-> is active) and lead to more compact KASAN code by replacing the inlined
-> arch_set_mem_tag_range() and its unnecessary head/tail handling code.
->
-> Fall back to the byte-granularity API if this API isn't supported. For
-> now, that includes arm64 but a future change will switch it over.
->
-> Convert whole-page users to the new API, slightly improving readability.
->
-> Note that npages=3D=3D0 is short-circuited since there's nothing to do,
-> permitting arch_set_mem_tag_pages() to directly wrap arch routines that
-> assume a non-zero page count.
->
+No, sorry, it won't. Those don't provide the page fault address, which
+is kinda important.
 
-Instead of adding a second set of helpers and converting the callers one
-by one, couldn't the HW_TAGS kasan_poison()/kasan_unpoison() do this on
-their own? For a range of a page or more:
-
-  1. tag the part up to the first page boundary the way we do now,
-  2. pass the whole pages to arch_set_mem_tag_pages(),
-  3. tag what is left.
-
-Something like this:
-
----
-diff --git a/mm/kasan/hw_tags.c b/mm/kasan/hw_tags.c
-index a848eb2f9910..9700feb2147f 100644
---- a/mm/kasan/hw_tags.c
-+++ b/mm/kasan/hw_tags.c
-@@ -282,6 +282,28 @@ void __init kasan_init_hw_tags(void)
- 		str_on_off(kasan_flag_write_only));
- }
-
-+/*
-+ * Tag the part up to the first page boundary, then the whole pages, then
-+ * what is left. A step that has nothing to do tags nothing.
-+ */
-+void kasan_set_mem_tag(void *addr, size_t size, u8 tag, bool init)
-+{
-+	size_t head =3D min(size, offset_in_page(-(unsigned long)addr));
-+	unsigned long nr_pages;
-+
-+	hw_set_mem_tag_range(addr, head, tag, init);
-+	addr +=3D head;
-+	size -=3D head;
-+
-+	nr_pages =3D size >> PAGE_SHIFT;
-+	if (nr_pages) {
-+		hw_set_mem_tag_pages(addr, nr_pages, tag, init);
-+		addr +=3D nr_pages << PAGE_SHIFT;
-+	}
-+
-+	hw_set_mem_tag_range(addr, offset_in_page(size), tag, init);
-+}
-+
- #ifdef CONFIG_KASAN_VMALLOC
-
- static void unpoison_vmalloc_pages(const void *addr, u8 tag)
-diff --git a/mm/kasan/kasan.h b/mm/kasan/kasan.h
-index 43d608899544..f1fbc8b346e1 100644
---- a/mm/kasan/kasan.h
-+++ b/mm/kasan/kasan.h
-@@ -470,6 +470,17 @@ static inline const void
-*arch_kasan_set_tag(const void *addr, u8 tag)
- #define hw_set_mem_tag_range(addr, size, tag, init) \
- 			arch_set_mem_tag_range((addr), (size), (tag), (init))
-
-+/*
-+ * An architecture may provide a faster routine for tagging whole pages:
-+ * @addr is page-aligned and @npages is not zero.
-+ */
-+#ifndef arch_set_mem_tag_pages
-+#define arch_set_mem_tag_pages(addr, npages, tag, init) \
-+	arch_set_mem_tag_range((addr), (size_t)(npages) << PAGE_SHIFT, (tag), (in=
-it))
-+#endif
-+#define hw_set_mem_tag_pages(addr, npages, tag, init) \
-+			arch_set_mem_tag_pages((addr), (npages), (tag), (init))
-+
- void kasan_enable_hw_tags(void);
-
- #else /* CONFIG_KASAN_HW_TAGS */
-@@ -508,6 +519,8 @@ static inline u8 kasan_random_tag(void) { return 0; }
-
- #ifdef CONFIG_KASAN_HW_TAGS
-
-+void kasan_set_mem_tag(void *addr, size_t size, u8 tag, bool init);
-+
- static inline void kasan_poison(const void *addr, size_t size, u8
-value, bool init)
- {
- 	if (WARN_ON((unsigned long)addr & KASAN_GRANULE_MASK))
-@@ -515,7 +528,7 @@ static inline void kasan_poison(const void *addr,
-size_t size, u8 value, bool in
- 	if (WARN_ON(size & KASAN_GRANULE_MASK))
- 		return;
-
--	hw_set_mem_tag_range(kasan_reset_tag(addr), size, value, init);
-+	kasan_set_mem_tag(kasan_reset_tag(addr), size, value, init);
- }
-
- static inline void kasan_unpoison(const void *addr, size_t size, bool init=
-)
-@@ -526,7 +539,7 @@ static inline void kasan_unpoison(const void
-*addr, size_t size, bool init)
- 		return;
- 	size =3D round_up(size, KASAN_GRANULE_SIZE);
-
--	hw_set_mem_tag_range(kasan_reset_tag(addr), size, tag, init);
-+	kasan_set_mem_tag(kasan_reset_tag(addr), size, tag, init);
- }
-
- static inline bool kasan_byte_accessible(const void *addr)
+This series addresses a real problem. But it does it in the wrong way
+and causes collateral damage along the way. I really hope it doesn't get
+applied.
