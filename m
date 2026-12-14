@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239277;
-	b=j+JvgIGEwwnRqJR4iOqSpQoCCKWz7NdU2G0seDRU33xNn1v6lTBK1CUrWtRedBJ3st1l
-	 JB0fmkBzTXBFHqgsrDSzrh0oiQ6VK3YP/NJ/SZCt5hGfYDn8ipzW/nN8pNA9jnKGgYb7h
-	 e3EANY/z0H8v9TK3POCb2VnhdgmE/7ACAOKrAo/GEK0B4nDirvnAI2slMu8T2abYGiOMX
-	 2CGsNzZRogwSdrUKA8+z3Ixxm8acEtSKRgFh/8+GjKmg0+9oi61CoBfmMZHMtZzp+KMso
-	 6VspzkHbteT/HGcIsxhscPWvs9HZfdHqeM++pUD5zPp+TnbsDuwR8hQqlk3ZDdvXhFA==
+	t=1797239278;
+	b=AAIdhlgdkG2NgWS7KT0IceWpMQB9FZmL0HKCopl4+hztCSep8gyjnncelzpZUMsN/AYH
+	 zqZj/gqku3xKstAgvLfw3gJ6fQU7bIV5u2jMqSy63GQlN67Y02Ff0TfmU+nh/Ng4jir7x
+	 GDDUESeQb40bDFDQw+6/5UlxbudtUitSo4SyV3bW/pDJ3Vu7wWurYV6ItnQM8ibpLuBpo
+	 rDZB2ttRAHE+Qab7+8nL4ahJJzRYj8qBlgw5Rf6GpG7ABBbJubm+rtS9xkyyWdjlBfPty
+	 HICYhiSKx1Ilr+vm9T46NWpEcOJwy/z5DCZj/aZQrBWZeEYlnBikBCWV3mrEztspqtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239278;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=VlGzd+UKn6+tB/d7Wt4/bPf+EqEIgM74JxU/hrwJyiI=;
-	b=H/cUA59xKsXX6RmNgp3SLdW2E6x7LAbogWHp6s9cReTWwAjrb4JBewzMpr3vs8Fs2pSr
-	 1UqvUoRwvi/IlNMWBQky9nJ8v+ukj597tiyGTO62g0afUKOon8hqqn43jG4GAOwRD2fGs
-	 2HYT3+dXoY2k2tQgHPBPdolNtZYMB5TWU1xh1RzYR8eyZWlqfV56QT98PvaRDtG4y7n1D
-	 7FomnzDr/IQhGW63BswqNk5jzTrXvJaQvwD/mINNrogezQLl1OcQP4ug8SqXRhcQwx7nh
-	 YC6/TIFW4vmsI1Wvq0RKZT2fSh2hjPIa+YKmFMprV7KmSEUh9UQwQVCE0+u/RQW+9Tg==
+	bh=4ruPY5s342N6UnQB8wJ8b3qux0mW9cMrBavFSJ9k6Zo=;
+	b=32S39aLJ/wuCgEGhHj7Mwvlx7BZ9BXaA+/3k09eX2Ir0MEUVjN+K+sogQXAAAuzPlUx3
+	 GX9X/QgzPhMdsPrU5EYn9TTmrd12fZ9BBraORQgEYtuzSD39Fo31GgpERrRs+e0rb7e11
+	 yvDUs0wsE+sNtrlVcXuotWwcgYnTALrRqdh1NxKhUXl7PaK7f8nvJDB+ORyPdtR5dTX/h
+	 AgHmcQS5mCtST96ze+5oGe4uClCz7dRIRaXP91gjR9qlpjaEQBvLxQ+KFYoa63gYrDC6s
+	 ZXfYXJST9Bb6ckXrODCsi7CEizHIYd1rRtHFLQPX8CEVeAodxWkzp+F8GGirNESLHfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbjrD0qe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvME+a0x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63CC8606C820;
-	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A35E5606DD8B;
+	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbjrD0qe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 831A11F01574;
-	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvME+a0x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2AB11F01D7A;
+	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239277;
-	bh=VlGzd+UKn6+tB/d7Wt4/bPf+EqEIgM74JxU/hrwJyiI=;
+	s=k20260515; t=1797239278;
+	bh=4ruPY5s342N6UnQB8wJ8b3qux0mW9cMrBavFSJ9k6Zo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NbjrD0qe4M8la59YZSp/HOPZTO7WuSxprO/cUbfW8fmLc4FTm4nRARYOcQKq3KWYG
-	 kcyON62UBqvKswRdn6I4NW+XKw7K8yqriUhwrOZKBR5mgKzQQR4wKIJlhTPRjUTQzq
-	 aNwkUvjCcByVDb7NK9i83tJSlUQeGayya8DmotztF0ReMBVN7oUyvGiTkYJNyAsbPR
-	 /aeyiO4QWMm+jphKdgxm8U5dioA80O1YzdMFBLCHRafGGuvv3L7h53rR5k9tIhm0hW
-	 jT3PHom52Nwe+lhQ+o6nnaK8JJIBRKmV+0wXeSIlrw1IGlWPx/g+o1OnXQwJwIr3bh
-	 GnUyfDZR48QSQ==
-Date: Mon, 14 Dec 2026 10:07:54 +0100
+	b=VvME+a0xuMkiiKUJnIdTj2vN1A+2DFbjajpz65VBJp341741je3MD16jw88BKoI52
+	 912oKpB1vyM2sFfuXdH5iqzy/EdjL75hhEZcCDP/MY26Jz0EewWgqH/9jhLj6roSXY
+	 9gdFAlGmTt2NPj3jMl3KFeWU2tSJu3/QcjJ0f6dmi8rehBbFh9SeF+AcIOqr6mL9Jv
+	 /zBwKxdtax2NYD0oDHswsWoCOnISIl8Ch7NbUY8zLTLJ0UkPjz5XxK1bXSfsCGaY6F
+	 nmiOzBmW1lyXTXhwWI4+BP9xyirKqoAZEi7v0RXTyFg/mRRwczMNSmChZ1ctN97rKo
+	 fWugnpm+4mBuQ==
+Date: Mon, 14 Dec 2026 10:07:55 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-iio@vger.kernel.org, imx@lists.linux.dev, 
-	Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, 
-	Haibo Chen <haibo.chen@nxp.com>
-Subject: Re: [PATCH] iio: adc: vf610: initialize completion before
- request_irq()
-Message-ID: <20261214-inscrutable-annoying-wrasse-7a7937@quoll>
-References: <20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Benjamin Tissoires <bentiss@kernel.org>, 
+	Mark Pearson <mpearson-lenovo@squebb.ca>, "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+	stable@vger.kernel.org, Jiri Kosina <jikos@kernel.org>, linux-kernel@vger.kernel.org, 
+	linux-input@vger.kernel.org
+Subject: Re: [PATCH] HID: hid-lenovo-go: initialize LED pointer and
+ completion before sysfs
+Message-ID: <20261214-cinnamon-gorilla-of-champagne-3d6d1b@quoll>
+References: <20261212150344.3844351-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,81 +61,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212150344.3844351-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 11:49:31 +0800, Yuanfu Xie wrote:
-> vf610_adc_probe() calls devm_request_irq() at
-> drivers/iio/adc/vf610_adc.c:849 and only calls
-> init_completion(&info->completion) at :880.  The interrupt is requested
-> without IRQF_NO_AUTOEN and without IRQF_SHARED, so __setup_irq() installs
-> the action and starts the line inside the call; vf610_adc_isr() can
-> therefore run as soon as devm_request_irq() returns, before the completion
-> exists.  The window is longer than a handful of instructions: it spans
-> devm_clk_get_enabled() at :855, devm_regulator_get() at :859,
-> regulator_enable() at :863, devm_add_action_or_reset() at :867,
-> regulator_get_voltage() at :871 and the device-property reads at :873 and
-> :876.  The clock and regulator calls take mutexes and can sleep; the devm
-> calls allocate with GFP_KERNEL.
+On Sat, 12 Dec 2026 23:03:43 +0800, Yuanfu Xie wrote:
+> hid_go_cfg_probe() creates the gamepad configuration attribute group,
+> registers the multicolor LED class device and adds the RGB attribute
+> group before drvdata.led_cdev is assigned and
+> drvdata.send_cmd_complete is initialized. The sysfs files and the LED
+> device are usable as soon as the registration calls return, so a
+> process that reads a top-level attribute or writes the LED brightness
+> in that window reaches the driver callbacks with the fields not set up.
 > 
-> info lives in the private area of devm_iio_device_alloc(), which is
-> kzalloc()ed, so until init_completion() runs info->completion is all
-> zeros.  In the ISR, when HS.COCO0 reads as set and iio_buffer_enabled()
-> is false (currentmode is still zero at this point), the else branch calls
-> complete() on that zeroed completion.  complete() takes x->wait.lock and
-> calls swake_up_locked(); with task_list.next zero, list_empty() reports
-> the list as non-empty and list_first_entry() yields NULL -
-> offsetof(struct swait_queue, task_list), 0xfffffffffffffff8, which
-> try_to_wake_up() then reads.
+> hid_go_brightness_set() passes drvdata.led_cdev, still NULL, through
+> lcdev_to_mccdev() and dereferences mc_cdev->subled_info; with KASAN the
+> read is reported at offsetof(struct led_classdev_mc, subled_info), and
+> the callback then oopses. mcu_property_out() waits on the all-zero
+> drvdata.send_cmd_complete: with CONFIG_DEBUG_LIST and
+> CONFIG_BUG_ON_DATA_CORRUPTION the wait ends in "list_add corruption.
+> prev is NULL." and a BUG in lib/list_debug.c; without the list checks
+> it faults in list_add_tail().
 > 
-> With lockdep the zeroed spinlock is reported first as "trying to register
-> non-static key", followed by:
+> Assign drvdata.led_cdev and initialize the completion before the first
+> registration. Both only reference the static go_cdev_rgb object and the
+> global drvdata, so nothing else depends on their old position, and the
+> error paths still return directly as before.
 > 
->   BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
->   Read of size 8 at addr fffffffffffffff8 by task swapper/1/0
->   Call Trace:
->   <IRQ>
->   kasan_report+0x96/0xd0
->   complete+0x5f/0xe0
->   vf610_adc_isr+0x184/0x1b0 [vf610_adc]
->   __handle_irq_event_percpu+0x115/0x430
->   handle_irq_event+0x59/0xc0
->   handle_simple_irq+0xdf/0x100
->   ...
->   </IRQ>
->   Kernel panic - not syncing: Fatal exception in interrupt
-> 
-> Without debug options the same read faults: 0xfffffffffffffff8 is a
-> canonical address with no mapping, and on x86 the Oops in interrupt
-> context becomes a panic.
-> 
-> Move init_completion() to just before devm_request_irq(), so the
-> completion is usable before the handler can run.  init_completion() reads
-> no probe state and fails never, so the error paths between the two old
-> positions are unaffected.
-> 
-> Fixes: a775427632fd ("iio:adc:imx: add Freescale Vybrid vf610 adc driver")
+> Fixes: d69ccfcbc955 ("HID: hid-lenovo-go: Add Lenovo Legion Go Series HID Driver")
+> Fixes: 325262fa1d2e ("HID: hid-lenovo-go: Add RGB LED control interface")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
 > 
-> Tested in a QEMU guest on a 7.4-rc6 debug kernel with KASAN and lockdep,
-> with vf610_adc built from the kernel tree source.  QEMU has no Vybrid ADC,
-> so a stub platform device provides the fsl,vf610-adc device, a fake
-> register page in which HS.COCO0 reads as set, and a virtual IRQ; a
-> kretprobe holds probe for 1000 ms right after devm_request_threaded_irq()
-> returns, and the IRQ fires from CPU 1 in that window.  Unmodified driver:
-> the report above in 6/6 runs.  With this patch applied, the same run gives
-> no report in 3/3 runs (the window is opened the same way, the IRQ fires,
-> and the probe completes).  Runs without the widener were not tried.  The
-> driver object builds with no new warnings on v7.3 and on 7.4-rc6, with
-> and without W=1, before and after the patch;
-> checkpatch --strict is clean, and the patch applies to master b3b75d4f18c4.
+> Tested in an x86_64 QEMU guest on a v7.3 kernel with KASAN, lockdep,
+> DEBUG_LIST, DEBUG_SPINLOCK and BUG_ON_DATA_CORRUPTION, using dummy_hcd
+> with a configfs f_hid
+> gadget that presents the gamepad interface. An environment stub sets
+> the IN endpoint address the driver expects and answers
+> hid_hw_output_report() the way the device would; a kprobe holds
+> led_classdev_register_ext() in the publish window for 3 s while a
+> process on the second CPU reads product_version and writes the LED
+> brightness.
+> 
+> - unmodified driver: 5/5 runs with both triggers inside the window;
+>   the read reports spinlock bad magic, "list_add corruption. prev is
+>   NULL." and "kernel BUG at lib/list_debug.c:25" with
+>   __wait_for_common <- mcu_property_out <- version_product_mcu_show,
+>   and the write reports "BUG: KASAN: null-ptr-deref in
+>   hid_go_brightness_set" (8-byte read at 0x2c8,
+>   offsetof(struct led_classdev_mc, subled_info)).
+> 
+> - with this patch applied: no report in 3/3 runs; in the two runs that
+>   repeated the completion trigger with the matching fixed module, both
+>   triggers completed inside the window (the product_version read
+>   returns 0, so mcu_property_out() went through the wait; the
+>   brightness write succeeds).
+> 
+> The module builds with no new warnings before and after the patch
+> (default and W=1, x86_64). checkpatch --strict is clean. On v7.4-rc6
+> (292ac9b693fa) and master b3b75d4f18c4 the order is unchanged and the
+> patch applies.
 > 
 > A reproducer is available privately on request.
 > 
->  drivers/iio/adc/vf610_adc.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+>  drivers/hid/hid-lenovo-go.c | 6 ++----
+>  1 file changed, 2 insertions(+), 4 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
