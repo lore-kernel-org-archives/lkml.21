@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239287;
-	b=KydXifCHubPmQLdD2pTs+EDwMUE5rkgQQfAiQEBlCkICWkTCnZG/o81+Q6iheT29O9JF
-	 N/9pOFjyQwMKPb0QuPOd0BLJkDwZryBZ89Km1ftiUzvVfcoCwpMvA/gSylTlmRavyS3BF
-	 nFLZPw7O8+1vcua2lh7nzceoZTHm34KitVQXIU9FmZSfazIURs+Dt/l8f2D4vLAM34u5J
-	 KWepVxkR7VpECO+3MczuFAlkZj+m9qk/BB0nva2jg3m7RAl0xksfTYWOGhPtmnxnhcN/h
-	 rjH2lu8piRyoQaVwdc5Dgvm9bXAKH/DhcnYhkuQ+DpnIQ7+RK/wZSbcMsMBPRysPcsw==
+	t=1797239285;
+	b=STfX4xDVZxdLmWxGKhk84xyR79ikcUpBKgHUoQEbeQJ0g2owmbuItwk3y1cXpAYpdX/v
+	 y3FvR6vndPehyY43FTlTSDExY1fLki3uChAzYVBkYPNyXBRkn52M/wcbwg7HOGD2Mc9i5
+	 QT9I+8vdFXa+LVt21PUEZ7/SuCnY+Y6y4SG5WwdbrDRFuD8wp4Hi0jOKGpOfNgQHSN+Rb
+	 0AuVS/iKMeJxCJxEjBfg/Ql+eAsKenASjcvInJw5XCE261i/4d3mooRhfOq/yhKPaIaC1
+	 i/PBnmo7fO+ZV8NsYuJGlGv3aAOiuXXorro+dmMM2VxyLd0HrHYGRzXKmAVAuBBgqUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239287;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=TG2XM2VQA69MNm047Ml05AQ9G4yuFd3C3nQZ02hAnvQ=;
-	b=sTPdLbwjwge2zqItH22qAkD+Bk09xMFr3nuxcOL82kB3yvUqiMDxuVPPcCkYOagON/R4
-	 w8RMNBX1ck6pq8x1yj1dEu6fcez6MC4eyyuWB64xR5MICR9VrECjDcNPRuPWo3weIWHvj
-	 0cOcN6Ux6PsDfHipvZO7EoHd9pDIBM3LrjhM5teNiD18FfiRaaoVYXr/SOszHJAxeI6gL
-	 r/8LqxpFcuY0zH4/Rg9gd53c9M9pSkwMQd4ZkQu3d6H5TpRDbFbwjW7ld8II/ByQ/cph7
-	 cDLAwhuUN3OnDgFVZqhPBa30zw/ekhLEUocnmpoQbe+XKCxVIyG9ogbQQAopl1dRvBg==
+	bh=Li0ehwK1q0iK42KLNX64sCPQJ/V761nJ9ctK3hJELRY=;
+	b=VKoEFqqz6VlxCMo7Q1U+Wjo6g/QBmF+ClMAKc/BeymubM/tEL7xX9GUYwRLfVGw9ZMVW
+	 KMc2Z4HmnpHkCed2UUcQeGxHuBvfxeoGn3XGaPaJZ8Dm8FqGC58a+BqCrZauOucytDWSc
+	 MwCYpZbFetLk2f3rXpXygMqQN0SVFnjWbSX/OeH/Icb69pmCiG4MhkJxPKoHrKY+gaE7Z
+	 O8QRYNQ20lNlvdRT1YqW9+EAu4Kani5tdN85fo5kTUxe/0uluMfxRW/2fZXX7Vff6/r8i
+	 /Zqzh9wzfTpnXEeZYFvxAhpW4yNqW2T+IKaA0TIIH5F1kM8c/IFrZZGUnszuU2kyC0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMxc1Jac;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPLnNW95;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C81860753D3;
-	Mon, 14 Dec 2026 09:08:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1DC8607407E;
+	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMxc1Jac
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A20A1F02810;
-	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPLnNW95
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2D981F01811;
+	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239286;
-	bh=TG2XM2VQA69MNm047Ml05AQ9G4yuFd3C3nQZ02hAnvQ=;
+	s=k20260515; t=1797239285;
+	bh=Li0ehwK1q0iK42KLNX64sCPQJ/V761nJ9ctK3hJELRY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JMxc1JacxDmFyqNSXqfNIcOHkgsvyZW3y2XDGfMLQmmzPiVZ6prcsOKEHyVehAuFw
-	 H6Sl3Ik81hC09U/4bH6JBeeiEPU+SjtOND7ffqgZ0KQ+YBmxAA83lhOx65S6kohSVG
-	 B5e7sgOLKXm1Fvu87/Kywr/im8MUhQNTLq5kQcriR4GdHPrEgbpl+rT9k/pnMejM8S
-	 pLbdn0X2XU0tgFU0PlFZHuQxE2Zvx75WbBS8HHfIE9Qo7b+556cIQY/iSBOzPmAvSb
-	 4wL0x4aWGUHE8GXaoMsmduewHjHP2ze7aIoXhnaUCY3sHWjEFUVlpwOKQno1d9XyTi
-	 t0Dav47T3P86g==
-Date: Mon, 14 Dec 2026 10:08:04 +0100
+	b=VPLnNW95zmivwZf0h+bJAAkmI6onl1+b+47ykkxCwz7/nmJkXVvNcyMstwHCEGfZW
+	 Yt2BcjE2veJRPN8C8VdWl1PYEJJDgud9lEztTZOokRp3bC9rhbHVtB53qgXJEkF0EC
+	 b677uFx+MAvZ8itnjkpyexGRqfh61CSx8F+kQzFrEeI4JRPmro+pfuMD/rwo0vMH7m
+	 3tkQl06NP7TCxpGCSjCNDyRaESzF5V00Gp0UFA6cP7K+YIfxyH2VFzylK+VcEJr8hY
+	 +cVBy822pdTFlpSykVE0SOKWLdSt7XUCuMueSyxEzhE7N0k6y76beF8rPQOKPzUS9e
+	 HbEyqiZGu7oJA==
+Date: Mon, 14 Dec 2026 10:08:02 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, 
-	Scott Bardone <sbardone@chelsio.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Jakub Kicinski <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
-	Andrew Morton <akpm@osdl.org>, netdev@vger.kernel.org, Christoph Lameter <christoph@graphe.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Tina Yang <tinay@chelsio.com>
-Subject: Re: [PATCH net] cxgb: cancel MAC statistics delayed work
- synchronously
-Message-ID: <20261214-stalwart-nice-kingfisher-23deab@quoll>
-References: <20261210080415.5032-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, linux-kernel@vger.kernel.org, 
+	netdev@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, 
+	Eric Dumazet <edumazet@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH net] net: fealnx: initialize the timers before requesting
+ the interrupt
+Message-ID: <20261214-essential-gaur-from-lemuria-e052cc@quoll>
+References: <20261211152435.1719044-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,109 +61,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261210080415.5032-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211152435.1719044-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Thu, 10 Dec 2026 16:04:14 +0800, Yuanfu Xie wrote:
-> mac_stats_task() calls p->mac->ops->statistics_update() and reads
-> adapter->regs while running outside adapter->work_lock; it only takes
-> work_lock afterwards to decide whether to reschedule itself.
-> cxgb_close() clears open_device_map, locks and immediately unlocks
-> work_lock "to sync with update task", and then calls
-> cancel_mac_stats_update(), which uses the non-synchronous
-> cancel_delayed_work(). Neither the brief lock nor the non-synchronous
-> cancel waits for a mac_stats_task() that is already running.
+On Fri, 11 Dec 2026 23:24:33 +0800, Yuanfu Xie wrote:
+> netdev_open() installs the shared interrupt handler with request_irq()
+> and enables the chip interrupts (iowrite32(np->imrvalue, IMR)) long
+> before timer_setup(&np->reset_timer, ...) runs at the end of the
+> function.
 > 
-> Removing the device reaches this path through remove_one(), which
-> calls unregister_netdev() on each registered port and thereby
-> cxgb_close(), and then goes on to free the software state with
-> t1_free_sw_modules(), unmap adapter->regs with iounmap(), and release
-> the net devices with free_netdev(). A statistics task that was already
-> running when the last open port closed keeps dereferencing the freed
-> objects: KASAN reports a slab-use-after-free in the work, followed by
-> an oops from a page fault on the already unmapped adapter->regs in
-> __t1_tpi_read().
+> The handler must be ready from the moment request_irq() returns: on a
+> shared line another device can raise an interrupt immediately.  If
+> intr_handler() then exhausts its work budget, it calls
+> add_timer(&np->reset_timer) on the zero-initialized timer.  With
+> CONFIG_DEBUG_OBJECTS_TIMERS the untracked timer triggers the ODEBUG
+> assert_init warning and is faked up with stub_timer; without it,
+> __mod_timer() silently drops the timer, so the "too much work" recovery
+> never restarts the queue.
 > 
-> Found by a static analysis of remove() ordering in network drivers.
+> Move both timer_setup() calls and reset_timer_armed = 0 before
+> request_irq().
 > 
-> Confirmed in QEMU on a KASAN kernel with the unmodified driver bound
-> to an emulated PCI device. Reproducing it required a kprobe stalling
-> the statistics work in t1_tpi_read() for 10 seconds to widen the
-> window; the kernel and the driver sources were not modified.
+> Found by a static analysis of initialization order in network drivers.
 > 
->   BUG: KASAN: slab-use-after-free in _raw_spin_lock+0x31/0x40
->   Read of size 1 at addr ffff888008a812d8 by task kworker/0:0/10
->   Workqueue: events mac_stats_task [cxgb]
->   Call Trace:
->    t1_tpi_read+0x28/0x50 [cxgb]
->    pm3393_update_statistics+0x12ec/0x13e0 [cxgb]
->    mac_stats_task+0xd6/0x170 [cxgb]
->    process_one_work+0x5a7/0xcf0
-> 	...
->   Freed by task 114:
->    kfree+0x324/0x510
->    device_release+0x75/0x100
->    kobject_put+0xad/0x120
->    remove_one+0x111/0x180 [cxgb]
->    unbind_store+0xb1/0xc0
+> Trace (v7.3, handler invoked in the getlinkstatus() window):
 > 
-> Use cancel_delayed_work_sync() in cancel_mac_stats_update() so that
-> close waits for an in-flight statistics task before remove_one() frees
-> what the task touches. The only caller runs in process context in
-> cxgb_close(), so sleeping there is fine. No other behavior changes.
+>  ODEBUG: assert_init not available (active state 0) object type: timer_list
+>  WARNING: lib/debugobjects.c:629 at debug_print_object+0xd1/0x120
+>  Call Trace:
+>   <TASK>
+>   debug_object_assert_init
+>   __mod_timer
+>   intr_handler
+>   </TASK>
 > 
-> Fixes: 8199d3a79c22 ("[PATCH] A new 10GB Ethernet Driver by Chelsio Communications")
+> Fixes: 8f1482080104 ("eth: fealnx: bring back this old driver")
+> Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested on Linux 7.4-rc6 (292ac9b693fa) in QEMU with a KASAN and
-> lockdep enabled kernel. The cxgb driver was built unmodified
-> out-of-tree from the in-tree sources. A usb-ehci PCI device serves as
-> the stand-in device and is bound to cxgb via driver_override. A stub
-> module supplies the probe-time environment the stand-in lacks (board
-> revision and VPD EEPROM reads) and installs kprobes: one clears the
-> 900-second statistics reschedule delay so the work actually runs
-> during the test, and one on t1_tpi_read() stalls each statistics
-> iteration mid-flight for 10 seconds to widen the removal window.
+>  drivers/net/ethernet/fealnx.c | 7 ++++---
+>  1 file changed, 4 insertions(+), 3 deletions(-)
+> Tested on Linux v7.3 (KASAN+LOCKDEP+DEBUG_OBJECTS debug build) with a kick
+> module that calls the unmodified netdev_open() and invokes its registered
+> handler inside the getlinkstatus() window: before this change the log shows
+> ODEBUG assert_init + WARNING with intr_handler in the stack (3/3); after it
+> the same sequence arms and runs reset_timer() normally with no report.
+> Builds with zero new warnings (default and W=1); checkpatch --strict is clean.
 > 
-> With the unpatched module, unbinding the device during an in-flight
-> statistics iteration reproduced the bug in 3 of 5 runs with the same
-> script and module; in the other 2 runs no crash signature appeared.
-> In the hits, KASAN reports a slab-use-after-free in mac_stats_task,
-> followed by an oops from a page fault on the unmapped adapter->regs
-> in __t1_tpi_read; the excerpt below is from one of those runs. In one
-> complete run with the patched module and the same test script, the
-> run finished with no KASAN, BUG or Oops signature:
-> cancel_delayed_work_sync() waits for the in-flight worker inside
-> close. Probe, bringing the interface up, statistics iterations and
-> unbind all proceed as before. No real Chelsio hardware was involved
-> and the kernel selftests were not run. The patch applies cleanly and
-> checkpatch.pl --strict reports no errors or warnings.
-> 
-> A reproducer is available privately on request.
-> 
-> [   31.760716] BUG: KASAN: slab-use-after-free in _raw_spin_lock+0x31/0x40
-> [   31.760726] Read of size 1 at addr ffff888008a812d8 by task kworker/0:0/10
-> [   31.760750] Workqueue: events mac_stats_task [cxgb]
-> [   31.760772] Call Trace:
-> [   31.760868]  t1_tpi_read+0x28/0x50 [cxgb]
-> [   31.760889]  pm3393_update_statistics+0x12ec/0x13e0 [cxgb]
-> [   31.760945]  mac_stats_task+0xd6/0x170 [cxgb]
-> [   31.760964]  process_one_work+0x5a7/0xcf0
-> 	...
-> [   31.761218] Freed by task 114:
-> [   31.761238]  kfree+0x324/0x510
-> [   31.761243]  device_release+0x75/0x100
-> [   31.761249]  kobject_put+0xad/0x120
-> [   31.761254]  remove_one+0x111/0x180 [cxgb]
-> [   31.761279]  unbind_store+0xb1/0xc0
-> 	...
-> [   31.761538] BUG: unable to handle page fault for address: ffffc900000b1280
-> [   31.948288] #PF: supervisor write access in kernel mode
-> [   31.953015] Oops: Oops: 0002 [#1] SMP KASAN NOPTI
-> [   31.963147] RIP: 0010:__t1_tpi_read+0x20/0xd0 [cxgb]
-> ---
->  drivers/net/ethernet/chelsio/cxgb/cxgb2.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
 
 You sent multiple independent patches, to multiple independent
