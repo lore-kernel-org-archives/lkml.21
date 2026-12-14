@@ -1,81 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262676;
-	b=GiAyb+PjyvWo2/ph3P4k31HIM8XEgWPIFguVzxDPg2f21krwPkNkkKWTNlYdOPnCW/DX
-	 rhE1/4iDLGbs7vgvm0OsyacCbM3Uqhe2RGfuk7XGYg+RvFpj6OTkuGKSU14kCCyn5hMUH
-	 WlyxSuxfw2PFljo+Wc23VbW5gGWJpCRqXDBIfyf2M059BujQgjNC1DNErh1u5UmvVxvvA
-	 i9EySXOSfwWfvCLZIOcVag0/ukZKLkvxT8jr4mdyrmX5hjhoz8m/Mi/rJmricepsjy+N5
-	 8vxpffCIVVbE1CNxmfjYJ/WtjxzLpm7Y5wMxPlb9FTREclUtev7Dbj0HA0JBBVWbWYA==
+	t=1797262708;
+	b=VUNe9vmVasYJlMMl5GSPHQexgOSROZCS0o2uamo2wM0HIOO0Y6MH/kb+bTlc34eFV8Ja
+	 iyfvsBMOb27sd8DRJKMbJPeruSB08uXSWCY080+O0GkoxFGCrpXmrWrqXLojqKs6pmL9s
+	 G8W0wbrL0xNGeOlpqtVGOrkGC1cObVF0HmeXb5xuWHZTFNoRnWY0GOJ8UsxZhZTeoCEUo
+	 ZFdukMThXwnFdlikGcrSIEUU2ZrdqFWHomZx1RTGm4be4sOOhXe66zYPmNfXCPpINlP8l
+	 UPbg+mg1BdOKrY2Ee/1Ku++S7JV7oFMved7Z14p0uM1H7ssuJ8dMIovmHZa6SMy4GDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262676;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=KPxaCo+nntuz5tm1Z+/y4VVA39S5Jpj+jTf/yvWXJBk=;
-	b=nRcuPp4wau7UgEplUSpQDwXxC6IWd0q6P07/eZvzMekTGQGW2Jwg2Gms880Aq2F24r+b
-	 rZ7ykMkAHkA3Cu8fGyAZ4XV6R25NLxDha4bDjOijeDhd5jRK0j7oza+8ZIe0VFOqUd6Kv
-	 81bjA6Qb+kg8tUvS9Xbp62+OqCBypTu459rd/4WiZMhSZ2OIj5c+qHRrFDtBCCDQjtFOX
-	 0i6LmkPpAvDecGHC5Dd4uafAucvGwjDQIh48mnaPs5aSztNYjs0Gndn7InE43rqqvr5Q/
-	 8JoijiYh1nrKqHxQNv7fqJxxKDX4Qj72t2qN8yZkeB58lSKbkVnyLvhvPyWxq1URQKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262708;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=vdTCPKdXzNAjY1ZQOM6k07StqYvkMe9WbZGMQtxcVH8=;
+	b=MS1GEpA2S2oZeDsjDMbJPDX/glCDGtRgxBok023m88g7p1nT2O6qu0pWy39Cp4lCb1Xd
+	 /jBY7TmAyifF76qwddm+93Mm+CoZjhJcalqbsSp/teFROPUzVz4lkr4g6ZCFDBR1AD8jv
+	 oNxV9fTces2e8IqxyRg711hBMt1OdPjgJRzOvPRoxATRkYyY86VvlZXz1iB0c9oIa0Uvi
+	 uYDWnp2FQCsgMGXmnfRbrTKk/CLvDYoAFCzvY7MEBEkCBBq91YYxPBzW9VdxUEmLSK3A1
+	 ce5wOQuuGD4ybjAhd+QiIzrRPO4B9qQJhshkPb+yUlXeX0yxn4AAIo4j8LtTP83ljhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ReU+5QQn;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 709D2606A327;
-	Mon, 14 Dec 2026 15:37:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 709D2606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=O1Bf+Nao;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A7E89606A327;
+	Mon, 14 Dec 2026 15:38:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7E89606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ReU+5QQn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797262676; x=1828798676;
-  h=message-id:subject:from:to:cc:date:in-reply-to:
-   references:content-transfer-encoding:mime-version;
-  bh=KPxaCo+nntuz5tm1Z+/y4VVA39S5Jpj+jTf/yvWXJBk=;
-  b=ReU+5QQnsNe+Po4TzBK7fFGWcPDt82iqs271li5xb+at1WMME9boZBOf
-   p59XLNLqR0PjiGbBbWBxYyr/nQRHBXTH5zlbJMvkH7uodmylh122Rdjz+
-   mlWvr3/seTolasprvo9ysF0X8mrfpHfKqJcTZ/9A+c8WXqBaC4PDsQ4Bq
-   dWs68v8Yg5FICiPUkTkEOKXy7HrmiWlwsq2LAgi+XWXuw8hsyIl2FyFfd
-   sbW0yjRgLuRPykz7k9ToT7yJFi0BV/e2Q6hZwoJULZ94geu5qlLsow6H7
-   moV19UDhTB8DTJB0ofkK0RPnemtAo4Mg67jL5ajirejbR+hiVsdcpAF8A
-   w==;
-X-CSE-ConnectionGUID: cPG+hMnaTT6hHiAiKJDuGg==
-X-CSE-MsgGUID: nrH9WIi1QM+YUlQYkdVScA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6409934"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6409934"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:37:56 -0800
-X-CSE-ConnectionGUID: GA0P7ybQSienpbolWIa3zQ==
-X-CSE-MsgGUID: wlLaWC69RlyNxQtdtgkA1Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16701384"
-Received: from spandruv-mobl5.amr.corp.intel.com (HELO [10.124.221.239]) ([10.124.221.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:37:55 -0800
-Message-ID: <ec907068d46c52efd2dde52c7fa88daca60f7157.camel@linux.intel.com>
-Subject: Re: [PATCH] HID: intel-ish-hid: ipc: reject non-memory BAR 0 in
- probe
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-To: contectforbusiness@proton.me
-Cc: "jikos@kernel.org" <jikos@kernel.org>, "linux-input@vger.kernel.org"
-	 <linux-input@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	 <linux-kernel@vger.kernel.org>
-Date: Mon, 14 Dec 2026 07:37:54 -0800
-In-Reply-To: <pWLer51gGhfHin9fsN57ZMkUr4FStnHJdJ7DWOQYXDhaFuodn1_AJ5Et1_NhZ0mKgNcB3dT0TvpYq0zWYI9YG6NuW3xolbtAPK-MTc1vC9A=@proton.me>
-References: 
-	<pWLer51gGhfHin9fsN57ZMkUr4FStnHJdJ7DWOQYXDhaFuodn1_AJ5Et1_NhZ0mKgNcB3dT0TvpYq0zWYI9YG6NuW3xolbtAPK-MTc1vC9A=@proton.me>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=O1Bf+Nao
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 53C81143D;
+	Mon, 14 Dec 2026 07:38:24 -0800 (PST)
+Received: from J2N7QTR9R3.cambridge.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EB5123F632;
+	Mon, 14 Dec 2026 07:38:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797262707; bh=X7G9hnUlYfEHBN4EsnvveZyQm4i7mD3VGEzvCGIOgZY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=O1Bf+Naoe7t+f/8hHOl30jU44Xlg5pn3hdmHEYPEH2JEurknO86EgycSvEoI8cWnE
+	 KBbXm8AZyEMBrDHZSGcwW91aL4wLrZeNdYke4DMFlzxcQ84RdcCoaLP8vK0hErPPsx
+	 Z0y88Vb0wNE27wE2jS+M017rh8hXRdMdTqxR0Ufw=
+Date: Mon, 14 Dec 2026 15:38:19 +0000
+From: Mark Rutland <mark.rutland@arm.com>
+To: Bradley Morgan <bradley.morgan@linux.dev>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Brown <broonie@kernel.org>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 1/2] arm64/fpsimd: signal: Require ZA context when
+ restoring ZT context
+Message-ID: <ayANa90hDjj1yJTa@J2N7QTR9R3.cambridge.arm.com>
+References: <20261110221836.3265929-1-bradley.morgan@linux.dev>
+ <20261110221836.3265929-2-bradley.morgan@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,72 +63,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261110221836.3265929-2-bradley.morgan@linux.dev>
 
-On Mon, 2026-12-14 at 13:29 +0000, contectforbusiness@proton.me wrote:
-> ish_probe() maps BAR 0 with pcim_iomap_regions() intohw->mem_addr and
-> later accesses it with raw readl()/
-> writel() via ish_reg_read()/ish_reg_write(); the first
-> access during probe init is readl() of IPC_REG_HOST_COMM.
-> If BAR 0 is an I/O port BAR, pci_iomap() returns a port
-> cookie rather than an MMIO mapping, and readl()
-> dereferences that tiny cookie instead of issuing port I/O,
-> faulting in probe.
->=20
-> Normal PCI ID matching never binds this driver to such a
-> device, but driver_override can force it: the dummy
-> override id gives ent->driver_data =3D=3D 0, which merely
-> selects the zeroed ISHTP_DRIVER_DATA_NONE entry, and the
-> BAR type is never validated, so probe still proceeds.
->=20
-> Reject the device with -ENODEV unless BAR 0 is
-> IORESOURCE_MEM, checked after pcim_enable_device() and
-> before pci_set_master() and before the BAR is mapped,
-> well before pci_alloc_irq_vectors() and any raw register
-> access. This mirrors the existing validation in
-> xillybus_pcie and the analogous ioat fix (ioat/xillybus
-> pattern), which place the same check between enabling the
-> device and mapping its BAR.
->=20
-> No Fixes tag: this driver never validated the BAR type, and
-> no introducing commit is claimed. No syzbot report exists for
-> this driver; this is a proactive fix for the same pattern.
->=20
-> Testing: reproduced in QEMU (GitHub Actions run
-> https://github.com/thisisforlearn/kproof/actions/runs/48752598298):
-> force-binding intel_ish_ipc via driver_override to the
-> ne2k_pci device 0000:00:03.0 (I/O-port BAR 0 at port 0xc000)
-> page-faults in ish_hw_start (readl of IPC_REG_HOST_COMM on
-> the port cookie; CR2=3D0x1c038 =3D 0xc000 + PIO_OFFSET 0x10000 +
-> 0x38); with this patch the probe rejects the device with
-> -ENODEV and no fault. checkpatch --strict: 0 errors;
-> git apply --check clean. Harness:
-> https://github.com/thisisforlearn/kproof
->=20
-> Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
+At a high-level, I don't think we should take this patch. Rationale
+below.
 
-Run  ./scripts/checkpatch.pl before sending patch.
+On Tue, Nov 10, 2026 at 10:18:35PM +0000, Bradley Morgan wrote:
+> When restoring the signal frame, restore_zt_context() checks whether ZA
+> is enabled via thread_za_enabled(&current->thread). However, if user.za
+> is omitted from the signal frame, restore_za_context() is skipped entirely.
 
-Thanks,
-Srinivas
+That's a common pattern for signal frames.
 
+Per restore_sigframe(), when resetoring signal frames, we don't mandate
+the presence of:
+
+* The GCS frame (GCS_MAGIC)
+* The TPIDR2 sigframe (TPIDR2_MAGIC)
+* The FPMR frame (FPMR_MAGIC)
+* The ZA frame (ZA_MAGIC)
+* The ZT frame (ZT_MAGIC)
+* The POE frame (POE_MAGIC)
+
+For all of those, if the signal frame doesn't exist, the current state
+(before the sigreturn) will be inherited.
+
+However, per setup_sigframe(), we create the following:
+
+* FPSIMD_MAGIC, if system_supports_fpsimd()
+* ESR_MAGIC, always
+* GCS_MAGIC, if system_supports_gcs()
+* SVE_MAGIC, if (system_supports_sve() || system_supports_sme())
+* TPIDR2_MAGIC, if system_supports_tpidr2()
+* FPMR_MAGIC, if system_supports_fpmr()
+* POE_MAGIC, if system_supports_poe()
+* ZA_MAGIC, if system_supports_sme()
+* ZT_MAGIC, if system_supports_sme2()
+
+In order to have a ZT_MAGIC frame without a ZA_MAGIC frame, userspace
+would have to remove or corrupt the ZA_MAGIC frame, which it can equally
+do for any of the other signal frames above.
+
+Why do we care about that specifically, and not all the other cases
+above?
+
+> If the signal handler touched SME prior to rt_sigreturn(), ZA remains
+> enabled in current->thread.svcr from the handler context, causing
+> thread_za_enabled() to succeed and restore_zt_context() to write userspace
+> ZT data without restoring ZA state.
+
+For this to happen, userspace must have corrupted the signal frames. The
+live ZA state will be inherited across the sigreturn, which can equally
+happen *without* a ZT signal frame.
+
+> Require user->za to be present in the signal frame before restoring ZT.
+> 
+> Fixes: ee072cf70804 ("arm64/sme: Implement signal handling for ZT")
+
+What functional bug is this fixing?
+
+AFAICT, the only potential concerns here are:
+
+* When userspace corrupts the ZA signal frame, userspace will inherit
+  its own live ZA state across a sigreturn. This is not a security
+  concern.
+
+* When userspace corrupts the ZA signal frame, the restore of the ZT
+  signal frame might fail non-deterministically depending on whether the
+  signal handler set PSTATE.ZA. Again, this is not a security concern.
+
+Am I missing something?
+
+While I'm not against being stricter on signal return generally, as-is
+this is not a functional fix (and doesn't need to be CC'd to stable),
+and I don't see a reason to do this specifically in isolation.
+
+Mark.
+
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
 > ---
-> =C2=A0drivers/hid/intel-ish-hid/ipc/pci-ish.c | 5 +++++
-> =C2=A01 file changed, 5 insertions(+)
->=20
-> diff --git a/drivers/hid/intel-ish-hid/ipc/pci-ish.c
-> b/drivers/hid/intel-ish-hid/ipc/pci-ish.c
-> index e7196e4..031bc5d 100644
-> --- a/drivers/hid/intel-ish-hid/ipc/pci-ish.c
-> +++ b/drivers/hid/intel-ish-hid/ipc/pci-ish.c
-> @@ -196,6 +196,11 @@ static int ish_probe(struct pci_dev *pdev, const
-> struct pci_device_id *ent)
-> =C2=A0 return ret;
-> =C2=A0 }
->=20
-> + if (!(pci_resource_flags(pdev, 0) & IORESOURCE_MEM)) {
-> + dev_err(dev, "ISH: BAR 0 is not IORESOURCE_MEM\n");
-> + return -ENODEV;
-> + }
-> +
-> =C2=A0 /* set PCI host mastering */
-> =C2=A0 pci_set_master(pdev);
+>  arch/arm64/kernel/signal.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/arch/arm64/kernel/signal.c b/arch/arm64/kernel/signal.c
+> index 6a06a4e352b1d..20d5f19921e0d 100644
+> --- a/arch/arm64/kernel/signal.c
+> +++ b/arch/arm64/kernel/signal.c
+> @@ -678,7 +678,7 @@ static int restore_zt_context(struct user_ctxs *user)
+>  	u16 nregs;
+>  
+>  	/* ZA must be restored first for this check to be valid */
+> -	if (!thread_za_enabled(&current->thread))
+> +	if (!user->za || !thread_za_enabled(&current->thread))
+>  		return -EINVAL;
+>  
+>  	if (user->zt_size != ZT_SIG_CONTEXT_SIZE(1))
+> -- 
+> 2.53.0
+> 
