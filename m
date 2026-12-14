@@ -1,57 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797235729;
-	b=oDwlSF6UMofQJyY+/dc37sSXKvfFzbU162Y6CEGZiyxkush3LJolKf6ZOay1XjTqixYE
-	 ZtvgoVkARsPzgnbRyl0ZD+gYg8ABHYEIaHWgjwmRvD68gVVDuCmq6bNGS248HTYOrenQG
-	 HmT1l10LSb0L898WlRizE4FLcN74jQbpmq8PNgpxzfu6djzKSsfKf7C6aTPWmcbCPxGWp
-	 gtI/DNaEUPvHyUv1CKKb26Bq+bx6AWajV5ihkDxOwnvpKs2DzKZvOifkTRtTbrT+aCbZ+
-	 3uu/xrS5N11MgVD827ICMMiDxcOJkjNkHeBMs0Fgl8w6yFt5PsnSTI1JSbhq4FaygIw==
+	t=1797235765;
+	b=hdUZMWgJhEsr+Tmf/FfDDkXM/pzFZe/X26/8xHLFskWRxWZF2LxKRwYpB1fWx8glj+oF
+	 WGd1FwtYUuuHkmzu2Ac2LXdww94UABszS95r4cP3h1KsBYd3YB0OzYQegoYD2xa8aKUN3
+	 kxafuqXLwdP+aq2fnN7/rOEKJivdSL1TCZ5jh/rJaqgc5aDnZkn74m+uopqIw5OFjghfK
+	 FbvZc7ODzkZpJRZqjrdSQrXWaVlcIp3avrWuZ1fB+gLzvvGB9L7lGWQ0Dm9wBCNPb0oVR
+	 r5Do4aneZZH/5GKl/wcd3IGA9si+PIANEHLGI9tVmAAnLFZqEhrufJwBEtkBjJDVrbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797235729;
-	h=DMARC-Filter:DKIM-Signature:Content-Type:Subject:X-Mailer:
-	 Content-Transfer-Encoding:X-Original-From:To:Cc:Mime-Version:From:
-	 X-Lms-Return-Path:Date:Message-Id;
-	bh=fL+aknpHMXGiAUWLSXGBBmHUKXW46MXBdlJwug1owAI=;
-	b=fITpifHhgygI9MqtW5TdZiiBsugNTpu/CfPkd7DbrGA6ckHDjELxjfseoWjbKhCkRKsY
-	 TQ/ArHYrQiHa/M67ZvxdgAV9U2JTE2zkRg1LgBwxtyZRfxERlmRKfGIA/RahIrCxZQIgV
-	 oxvrz3SOWOu9U76y259tfKFBQf4vLd/5CcBO0wb/LoFvWLAMEe92xVvI77bw7iNr8NOPk
-	 ZmftXgZXaY8SFahX5ajvhcTL2neKwI7SbCNpe13jcSsA24HoAW+5BdyO4uTt/Zd7ZMt/T
-	 KqNwUVuJCAaTIA70zfrTBjcOWd2HHfi4ihwc3yca+6IHzF3f9djr2brdbPRxzpPZitg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797235765;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=cEycWJHGM5h1+AbEq9jnEsx/Wm9pOr6ABBTpRp9KK6c=;
+	b=jrWK3o3sEggol6ghD0y343IMze6vzq+8V9/2AufL3bjPoSag1ahJQet+DfSgcOmR2Ej9
+	 CiVuUDFCKY9aF8cvJitCnMm5SfnGmFkV23eh9AgkITXhTkhsNVH+DXz+Rz90GdwTeqWRD
+	 /KdtpOkoZwuCHYmH9nrrfADLLyW7g35GhrHM5yZld30XSk4shZjZHb/BVkV9iU4puGV1G
+	 J30eeo9rZL7+zWFACbkJyMI/JABnTAz0ZQ9G+zQOYp/V5UF6hJiZUbHxCvjFoQr7GGojR
+	 CoAoGIgEW7DjzkEY/U8xCDuguJwwXkYYnWo/W0AH37SgM8UNQQ0G9+Lzj7TpUDSvOww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=iJHYrk7i;
-	arc=none smtp.remote-ip=209.127.231.113
-Received: from va-2-113.ptr.blmpb.com (va-2-113.ptr.blmpb.com [209.127.231.113])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=M8s1TdFg;
+	arc=none smtp.remote-ip=113.46.200.220
+Received: from canpmsgout05.his.huawei.com (canpmsgout05.his.huawei.com [113.46.200.220])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E7C606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:08:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94E7C606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 135E1606A31D;
+	Mon, 14 Dec 2026 08:09:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 135E1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=iJHYrk7i
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797235724; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=fL+aknpHMXGiAUWLSXGBBmHUKXW46MXBdlJwug1owAI=;
- b=iJHYrk7i7I65G9yGqW8x0rr8RadJ3U2HlVbzYgleH35+s+lrsInLxdyn/ebaROJtgHMuWQ
- 3/9Oa4mwLAqQEgC9vDWp+pPVIuUutSYY8JS5Qa0WpTGkU7FmeVO3Q789QEN0PV1hddnzZB
- OA83eym8MnEswACK694FsWpODqQZvQ9W5a2jD9UcEL/nNGRW9iMC/UGtucuY4Yz1X3K0PH
- EGEgdvchSH+dKO00NlJASMlcBGL8grIRc01fPwLuxJSSND2MvutOaDJ5VZmbUmA5ij/Ria
- XVirhtcWr47x93BOKe2dK0dQFtnrSBp3aue0LM/c8nMwGAnj2YEpv5+ROoTmgg==
-Content-Type: text/plain; charset=UTF-8
-Subject: [PATCH] scsi: sd: validate mode data before MODE SELECT
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-Content-Transfer-Encoding: 7bit
-X-Original-From: Jiacheng Xu <jiacheng.98@bytedance.com>
-To: <linux-scsi@vger.kernel.org>
-Cc: "Jiacheng Xu" <jiacheng.98@bytedance.com>, 
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
-	"Martin K. Petersen" <mkp@kernel.org>, <linux-kernel@vger.kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=M8s1TdFg
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=cEycWJHGM5h1+AbEq9jnEsx/Wm9pOr6ABBTpRp9KK6c=;
+	b=M8s1TdFggjMZc193ORUDplgcN656YRk3/tPUc7eBELdf5sk9QNdr20SgXQ+fWf7aDxcDRH/cG
+	r76QEYvB6bkBadD4g0+mtRXC+FTfMOwdApFDPgIvpvE1LgvskzoJvRl84kjvyauR9giOx9UKOSO
+	ld2o9PXcyRvHdG/tLfzIyXw=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jnt8F6NNGz12LDV;
+	Mon, 14 Dec 2026 16:07:41 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 88EC840561;
+	Mon, 14 Dec 2026 16:09:20 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
+ 2026 16:09:18 +0800
+Message-ID: <64e70439-d79b-4105-8bb2-2d1d909c302c@huawei.com>
+Date: Mon, 14 Dec 2026 16:09:17 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,73 +61,136 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: "Jiacheng Xu" <jiacheng.98@bytedance.com>
-X-Lms-Return-Path: <lba+26b1fa40a+1cbc8c+vger.kernel.org+jiacheng.98@bytedance.com>
-Date: Mon, 14 Dec 2026 16:08:07 +0800
-Message-Id: <20261214080807.1646-1-jiacheng.98@bytedance.com>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 07/11] powerpc: kexec_file: Use the common segment
+ helpers
+To: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
+	<chenhuacai@kernel.org>, <kernel@xen0n.name>, <maddy@linux.ibm.com>,
+	<mpe@ellerman.id.au>, <npiggin@gmail.com>, <chleroy@kernel.org>,
+	<ritesh.list@gmail.com>, <sshegde@linux.ibm.com>, <pjw@kernel.org>,
+	<palmer@dabbelt.com>, <aou@eecs.berkeley.edu>, <alex@ghiti.fr>,
+	<tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
+	<dave.hansen@linux.intel.com>, <hpa@zytor.com>, <robh@kernel.org>,
+	<saravanak@kernel.org>, <akpm@linux-foundation.org>, <baoquan.he@linux.dev>,
+	<rppt@kernel.org>, <pasha.tatashin@soleen.com>, <pratyush@kernel.org>,
+	<ben@cressey.dev>, <leitao@debian.org>, <mpilaniy@redhat.com>,
+	<yeoreum.yun@arm.com>, <coiby.xu@gmail.com>, <Yeking@Red54.com>,
+	<prudo@redhat.com>, <bradley.morgan@linux.dev>, <sourabhjain@linux.ibm.com>,
+	<blum@kernel.org>, <hbathini@linux.ibm.com>, <qirui.001@bytedance.com>,
+	<hui.wang@canonical.com>, <sohammetha01@gmail.com>, <guoren@kernel.org>,
+	<gaohan@iscas.ac.cn>, <ionut.nechita@windriver.com>,
+	<vishal.l.verma@intel.com>, <seanjc@google.com>, <ardb@kernel.org>,
+	<arnd@arndb.de>, <tzimmermann@suse.de>, <kas@kernel.org>,
+	<rick.p.edgecombe@intel.com>, <mhklinux@outlook.com>, <piliu@redhat.com>,
+	<shradhagupta@linux.microsoft.com>, <thuth@redhat.com>,
+	<ebiggers@kernel.org>, <me@linux.beauty>, <mclapinski@google.com>,
+	<graf@amazon.com>, <tangyouling@kylinos.cn>, <x86@kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <loongarch@lists.linux.dev>,
+	<linuxppc-dev@lists.ozlabs.org>, <linux-riscv@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<kexec@lists.infradead.org>
+References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+ <20261127100925.3019877-8-ruanjinjie@huawei.com>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <20261127100925.3019877-8-ruanjinjie@huawei.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-cache_type_store() uses a 64-byte stack buffer for MODE SENSE data. It
-limits the MODE SELECT payload length to the buffer size, but calculates
-the payload pointer independently from the mode header and block
-descriptor lengths.
+Hi Madhavan, Michael, Sourabh,
 
-A malformed MODE SENSE(6) response with a length of 68 bytes, a
-four-byte header, and no block descriptor makes the current code pass
-64 bytes from buffer + 4 to scsi_mode_select(). This reads four bytes
-past the end of the stack buffer.
+Do you agree with this rework? As Mike pointed out, your acked-by and
+reviewed-by are very much needed.
 
-Bound the reported mode-data length by the size of the local buffer, and
-validate the header and block descriptor lengths against the remaining
-space before calculating the payload pointer. Reject responses that do
-not contain the cache mode-page fields instead of reading beyond the
-buffer.
+Thanks,
+Jinjie
 
-Signed-off-by: Jiacheng Xu <jiacheng.98@bytedance.com>
+在 2026/11/27 18:09, Jinjie Ruan 写道:
+> load_elfcorehdr_segment() builds the elf core header from the powerpc
+> crash memory ranges and places it as a segment.  The header needs
+> powerpc specific post processing, so keep building it here, but use
+> kexec_add_elf_core_header() to place it.
+> 
+> elf64_load() also loads the initrd by hand, use kexec_add_initrd()
+> for it.
+> 
+> Cc: Michael Ellerman <mpe@ellerman.id.au>
+> Cc: Nicholas Piggin <npiggin@gmail.com>
+> Cc: Christophe Leroy <chleroy@kernel.org>
+> Cc: Andrew Morton <akpm@linux-foundation.org>
+> Cc: Baoquan He <baoquan.he@linux.dev>
+> Cc: Mike Rapoport <rppt@kernel.org>
+> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> ---
+>  arch/powerpc/kexec/elf_64.c       |  9 ++-------
+>  arch/powerpc/kexec/file_load_64.c | 14 ++++----------
+>  2 files changed, 6 insertions(+), 17 deletions(-)
+> 
+> diff --git a/arch/powerpc/kexec/elf_64.c b/arch/powerpc/kexec/elf_64.c
+> index d9a466cd602e..1ef444494641 100644
+> --- a/arch/powerpc/kexec/elf_64.c
+> +++ b/arch/powerpc/kexec/elf_64.c
+> @@ -96,18 +96,13 @@ static void *elf64_load(struct kimage *image, char *kernel_buf,
+>  
+>  	kexec_dprintk("Command line: %s", cmdline ? cmdline : "");
+>  
+> -	if (initrd != NULL) {
+> -		kbuf.buffer = initrd;
+> -		kbuf.bufsz = kbuf.memsz = initrd_len;
+> +	if (initrd) {
+>  		kbuf.buf_align = PAGE_SIZE;
+>  		kbuf.top_down = false;
+> -		kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
+> -		ret = kexec_add_buffer(&kbuf);
+> +		ret = kexec_add_initrd(image, &kbuf);
+>  		if (ret)
+>  			goto out;
+>  		initrd_load_addr = kbuf.mem;
+> -
+> -		kexec_dprintk("Loaded initrd at 0x%lx\n", initrd_load_addr);
+>  	}
+>  
+>  	ret = get_reserved_memory_ranges(&rmem);
+> diff --git a/arch/powerpc/kexec/file_load_64.c b/arch/powerpc/kexec/file_load_64.c
+> index 0cf03cee35a7..77652db7d1ca 100644
+> --- a/arch/powerpc/kexec/file_load_64.c
+> +++ b/arch/powerpc/kexec/file_load_64.c
+> @@ -416,9 +416,8 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
+>  	/* Fix the offset for backup region in the ELF header */
+>  	sync_backup_region_phdr(image, headers, false);
+>  
+> -	kbuf->buffer = headers;
+> -	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
+> -	kbuf->bufsz = headers_sz;
+> +	image->elf_headers = headers;
+> +	image->elf_headers_sz = headers_sz;
+>  
+>  	/*
+>  	 * Account for extra space required to accommodate additional memory
+> @@ -427,13 +426,9 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
+>  	kbuf->memsz = headers_sz + kdump_extra_elfcorehdr_size(cmem);
+>  	kbuf->top_down = false;
+>  
+> -	ret = kexec_add_buffer(kbuf);
+> -	if (ret) {
+> -		vfree(headers);
+> +	ret = kexec_add_elf_core_header(image, kbuf);
+> +	if (ret)
+>  		goto out;
+> -	}
+> -
+> -	image->elf_load_addr = kbuf->mem;
+>  
+>  	/*
+>  	 * If CONFIG_CRASH_HOTPLUG is enabled, the elfcorehdr kexec segment
+> @@ -442,7 +437,6 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
+>  	 * memory in the FDT prepared for kdump.
+>  	 */
+>  	image->elf_headers_sz = kbuf->memsz;
+> -	image->elf_headers = headers;
+>  out:
+>  	kfree(cmem);
+>  	return ret;
 
----
- drivers/scsi/sd.c | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/scsi/sd.c b/drivers/scsi/sd.c
-index dc45df819c426a01615eeaf8ee23a3c6094bbf7c..9291e794f8ad170dfd1774b546b56ae0b763f4d1 100644
---- a/drivers/scsi/sd.c
-+++ b/drivers/scsi/sd.c
-@@ -227,6 +227,7 @@ cache_type_store(struct device *dev, struct device_attribute *attr,
- 	char *buffer_data;
- 	struct scsi_mode_data data;
- 	struct scsi_sense_hdr sshdr;
-+	size_t avail, offset;
- 	static const char temp[] = "temporary ";
- 	int len, ret;
- 
-@@ -268,10 +269,22 @@ cache_type_store(struct device *dev, struct device_attribute *attr,
- 	if (scsi_mode_sense(sdp, 0x08, 8, 0, buffer, sizeof(buffer), SD_TIMEOUT,
- 			    sdkp->max_retries, &data, NULL))
- 		return -EINVAL;
--	len = min_t(size_t, sizeof(buffer), data.length - data.header_length -
--		  data.block_descriptor_length);
--	buffer_data = buffer + data.header_length +
--		data.block_descriptor_length;
-+	avail = min_t(size_t, data.length, sizeof(buffer));
-+	if (data.header_length > avail)
-+		return -EINVAL;
-+
-+	offset = data.header_length;
-+	avail -= data.header_length;
-+	if (data.block_descriptor_length > avail)
-+		return -EINVAL;
-+
-+	offset += data.block_descriptor_length;
-+	avail -= data.block_descriptor_length;
-+	if (avail < 3)
-+		return -EINVAL;
-+
-+	buffer_data = buffer + offset;
-+	len = avail;
- 	buffer_data[2] &= ~0x05;
- 	buffer_data[2] |= wce << 2 | rcd;
- 	sp = buffer_data[0] & 0x80 ? 1 : 0;
-
--- 
-2.47.0
