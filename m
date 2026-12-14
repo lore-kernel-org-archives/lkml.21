@@ -1,60 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.0.68
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241534;
-	b=GGHf6GI9CCoA5rc6oWp0kO0JGUqlozzW/UgV37qR01uOeFng3BDZMJAjPOtBLqoQv2D8
-	 yJQ3MCt/a6yE9UwQ1XXBnIb76dut6aZVnAChzZrbsvDLi9jvhHFfkzf6FdK83QUr/yfhU
-	 hvIMfPsqqq30JljCAymBvD/xIrA9XibmycH4xBOcPZ6c8CZdqpGdTtGb2bjzrAR6uqXb+
-	 bkOQSN/347uAbdZN8WJiRjv2BCKiGvVmiqUVrrl+KR3Hp7rBZn4gRXXGP5857Qm4S3LhF
-	 EXRo85akorC9qEiK4PJBeRPCiqRZGyWFeuEfg3yXogR61f4eAFFnfOCPWmqWp9HLckg==
+	t=1797241573;
+	b=HP4mjunDkXUvVkUATQpImDsLPknSe7+0h3VyxZg+OU8t+PILK854Q5eTKdC7e0548kVe
+	 e0eIz/1BWZQd0gQyrnUXnKmBcxaW9gV8g6WOPtG3jX4G/16v3Li1TAx6R+ODMgv5RZSVi
+	 6qh5qgavWtEZBI+T9oa7ZctewqTAGTkRSNGoeIUflcr0kP+EOp2J+TAjPg7M/DSo+iA7G
+	 EgQv+G45UjqEGovSqvuUzg4nyJ34lPq1SzcyDbFwo0M3mxi95jaGlftaBVz2aV2E9NX4X
+	 0oYHnn6818RF1HbFjPHsmpACwS+1IOYDZPU8ofWdx5gY2SRWCvEYVb25DGaGYDLbq9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241534;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=9Bn5XDELwi5R7EP2LhMit34Jm4rYKJ3LNBFn0jcIR00=;
-	b=DcFMSiRvHfNndOoxnipgQVrGKMwTsSv8/QTF2A9dahdEXUCuu14IgnTtqJcaWt6d+qdH
-	 SrFdt8zSrsWbufASdprqd9iyPJ6v5bm1UZAFwZhdyi2XJijA1gN9lVlfobUYipD3BqDud
-	 hAFP8KKjKOdRns/pbkzfq/rnQ4S4nAx2GoZ6JJdcaEynQks/0ws45pZ1uxZwY34UnEQG+
-	 7NMbw0xXBn8oi9pI6PuMJ9bJhG6hSpw7pUvPaKUIfJIL38DrvggnXCZDRnkR/+nLNgE2t
-	 ZPJ1s0Btkjl0Huxp1g7kthUouk73KXB608QinaXROyl0ZXXFJ2+5tWDIlh6F8/p2SJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241573;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:References:
+	 In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=bRlNUzYEeRA7631P+VHbbcHPHurgyx8e/Ai05a1P+Uo=;
+	b=ZcOvxOokdcmqge814+HQwt2km015NtSGfA1u2H7HGxRiQxN5th0knE/GTofJa1QwyiYd
+	 bJHQNHlvZl1lk1XwURtgKE3ySPKR9kDoR8CSnVlvxkjNs0P02ukvCRgf1Bv2ccxsec9Jh
+	 NTnDH9EHukU0w/om5PpsMQqZQH7afHuXxV7eJ0xhgtjiA4QoxHDD7D+eMn9Q7BeCINkaR
+	 M/vrFAhfYbUp+JvBJ/YW6twGEu6IqkeRyTkE/iLLMV2jd1r8Gk1aDtodeAMO0m530ocHM
+	 gE1FRN7Gdlfn35OxV1gr7Qpfmd+gDMN8q4WZzXmv3nUysxQU/S70RXpjKnnJUklLalQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQtjkFBR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=talkjune.com;
+	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
+	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=d88tkCLo;
+	dkim=pass header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=VjNV01rZ;
+	arc=none smtp.remote-ip=104.30.0.68
+Received: from a-gi.cloudflare-email.net (a-gi.cloudflare-email.net [104.30.0.68])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3217E606A329;
-	Mon, 14 Dec 2026 09:45:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63AF8606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:46:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63AF8606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQtjkFBR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1904C1F01564;
-	Mon, 14 Dec 2026 09:45:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797241533;
-	bh=9Bn5XDELwi5R7EP2LhMit34Jm4rYKJ3LNBFn0jcIR00=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=OQtjkFBR85h+2MwFtPp/Xxf39vv8IUJ3uM5fmkh/qZHfe8QaN4CoiWVLrfKkcBEkw
-	 QpA+0ZB3txUikRhX/zN80jOLK9o/hPit61QBiD7ViO1Hinnzm+x1QkbjmKFsgwP0OU
-	 Rcyg54g96m1VQksu2miNXMrFvInx18gpjYD7757J/w3ei6IdypQYi6iwiFRe6T31SC
-	 YZxZpCqqdJJxNyox9DrBAlvZ3sjylxzNx9Zd85hbqTPkUtkzV7emB4ZYbZYwq0FWh6
-	 S/ZXa4F2nxD4ALomRmtHE1gKMDDpaK1ReeLDV8f65QOJWaNBITLqDTosEXJvQ8gtul
-	 sDEHA+de+KViw==
-Subject:
- Re: [PATCH net] xfrm: fix UAF in xfrm_dev_resume() during async ESP crypto
-From: netdev-bot+sashiko@kernel.org
-To: atharva.a.vartak@gmail.com
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, davem@davemloft.net,
- horms@kernel.org, netdev@vger.kernel.org, ipsec@lists.linux.dev,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Mon, 14 Dec 2026 09:45:32 +0000
-Message-ID: <179724153265.3136.13963963696474814314@kernel.org>
-In-Reply-To: <20261210081220.971668-1-atharva.a.vartak@gmail.com>
-References: <20261210081220.971668-1-atharva.a.vartak@gmail.com>
-X-sashiko-severity: Critical
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=d88tkCLo;
+	dkim=pass (2048-bit key) header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=VjNV01rZ
+DKIM2-Signature: i=1; m=1; t=1797241572; d=talkjune.com; mf=PGIxYXVrYnZu
+	Y25tN25hZmxyaDd5NjJnbXFoY2piYjZpYXdmamhkamlpN28zbjdrZ3hnNHFAY2YtYm91bmNl
+	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
+	cf-bounce:rsa-sha256:e0iR/69C4vZfp+00OvJ5uTiQaxc3WvNlHWaRRyCh382rQ8Qgrf8i
+	Jo7Bjw2VUcPx7GwEQ6L+I0zBZ5wlsjk0PtqSNjX/fPZOOICzERMU3vufSY/fHyXHFCtmuDI1
+	7qjoimwv0FfkWUbWpVp39QC+ir9kJBG1MEbDLm8hgpbnAGnlX38IiUCCrqkPVIWEPfA7OYl6
+	dAcELsTEp4YowBYo1Mwj8DUktZaD9HpAbTj02J/sYupaUY512aZ51dwMz6iUE0l5DtJmQgN0
+	9LiwEpkqvJHC64JS15aFdeI1UpjSVUvYUtIZQFsI1Ger08uwyzAjrdQBYKS2hWMmIZ3pOX6m
+	QA==;
+Message-Instance: m=1; h=sha256:kOSeLBRlOUGTdpUeE2VsdT1eDzvyiRVQaA9msNeP
+	Nh0=:MKqSKbi3Er4CzbGVQKQrDNbEaVsOD6bc6zaVsgKQbpg=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
+	h=In-Reply-To:References:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1797241572; x=1797846372; bh=
+	bRlNUzYEeRA7631P+VHbbcHPHurgyx8e/Ai05a1P+Uo=; b=d88tkCLoZvwg7KSyWxLofXwDb5h
+	4O2WYhNYkq09ZZrxjmY9cGugLqe+UW8fiHZF5czNulWH8fnDxZ9OIKtFHHLcM4Xnff3JSSJhAww
+	kqboJCJgpq3pAXbFXAeCPq/TZsmxVYC/grcT2aEi9Fw3e1uhNOrbrX0FOM0gqk4PoY9p78RdHQ8
+	T+K6bVAgWwXc/IFclkd2Ap9JVCPcWLnMe3jU0Gv/m2mDh8T1awqodX5PCCpnLAAfAgGIGblMlK7
+	vXvxo9bbrj1opBMM63jwIFsuX6mr8uUmQwrk9ZKDGTk0KR7rJeSXAV0GBaZVSgrzTyGZkX9+Sh/
+	YKx4XsbcQ8kmLeg==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; c=relaxed/relaxed;
+	h=In-Reply-To:References:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1797241572; x=1797846372; bh=
+	bRlNUzYEeRA7631P+VHbbcHPHurgyx8e/Ai05a1P+Uo=; b=VjNV01rZVxpPauCDDWfNUjnoTn6
+	zpCBTliwF0HXr54qjdxgBszQPtMDpEaa8lKknMQa8PzxEwjg7//LrYkeQWt5kyNsXBDTOdKBu3V
+	GZRwKi1z8BY4/5hLvNvoM3G7AxhN7ZDD9UbE9pevwgWMMwK0aPyLCmmhquoriq1Qtqsrz5eth8Q
+	1zAP/ALFkbOibSlBrtMAzDLv7Eg6n7C/uhbIe7KGLwjHCphLx/wVdABwV+e0L46ZJltFVmE2mar
+	IFPeaJ1M+E9XOFQUj2NbsdfotvX8Ofo+eHjoZ/7+IajM8TDcO9qmk1osWPWfG9jVbH/PyPFuqaD
+	6dTH6+4ss0NHnKg==;
+Feedback-ID: talkjune.com:5:3:Cloudflare
+From: "Mar Dominguez" <mar@talkjune.com>
+Message-ID: <5wiAYhQI4wcsaq88Uvod6tTkosnaTt7BGnb9@talkjune.com>
+Date: Mon, 14 Dec 2026 09:46:09 +0000
+Subject: [PATCH v4 3/5] RDMA/rtrs-srv: zero the chunks when allocating them
+To: "Md. Haris Iqbal" <haris.iqbal@ionos.com>, "Jack Wang" <jinpu.wang@ionos.com>, "Jason
+ Gunthorpe" <jgg@ziepe.ca>, "Leon Romanovsky" <leon@kernel.org>, linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <zmpgofQkCOtOIrcT7sR8l11xAqG8ktqrwjRI@talkjune.com>
+In-Reply-To: <zmpgofQkCOtOIrcT7sR8l11xAqG8ktqrwjRI@talkjune.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,225 +86,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+get_or_create_srv() allocates the chunks of a new session with
+alloc_pages(GFP_KERNEL), so they start out with whatever the previous
+owners of those pages left in them. A client writes only the part of a
+chunk that holds its request, but rdma_write_sg() answers a READ with
+desc[0].len bytes from the start of the chunk, and that length comes
+from the client: up to max_chunk_size bytes of a chunk the session has
+not written yet can be sent to the client.
 
-Critical: 1 · High: 2 · Medium: 0 (1) · Low: 0
+Allocate the chunks zeroed, so that a chunk only ever holds data of its
+own session. This costs one memset per chunk when the session is
+created, 64 MiB with the default queue depth and chunk size. Kernels
+booted with init_on_alloc=3D1 already get zeroed pages, but that is not
+the default.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Tested with a KUnit test that frees pages filled with a marker and then
+calls get_or_create_srv() (x86_64, stand-in ib_device, init_on_alloc=3D0):
+both chunks of the new session held 131072 bytes of the marker before
+the patch and none after it. Not tested on RDMA hardware or with rxe.
 
-- [Critical] xfrm: UAF in xfrm_dev_resume() after ndo_stop() and
-  ndo_uninit()
-- [High] If the TX queue never wakes up, the new device reference on an
-  skb in the per-CPU xfrm backlog is never released.
-- [High] validate_xmit_xfrm() assumes every -EINPROGRESS from
-  x->type_offload->xmit() means the skb will come back through…
+Sashiko's AI review of an earlier rtrs-srv patch had already asked
+whether the unzeroed chunks leak to the client through desc[0].len:
 
-Pre-existing issues:
-- [Medium] This problem was not introduced by this patch, and no concrete
-  driver is shown to be affected.
+Link: https://sashiko.dev/#/patchset/20260612-master-v1-1-70cde5c6fdc9@gmai=
+l.com
 
---
+Found and written with an LLM coding assistant.
 
-xfrm: fix UAF in xfrm_dev_resume() during async ESP crypto
+Fixes: 9cb837480424 ("RDMA/rtrs: server: main functionality")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mar Dominguez <mar@talkjune.com>
+---
+ drivers/infiniband/ulp/rtrs/rtrs-srv.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-This patch takes a net_device reference with dev_hold() in
-validate_xmit_xfrm() before calling the offload xmit that may complete
-asynchronously. The reference is dropped in xfrm_dev_resume() after a
-successful transmit, or in the esp_output_done() error paths. The goal is
-to keep xfrm_dev_resume() from using a freed skb->dev when async ESP crypto
-completes after the device has been unregistered.
+diff --git a/drivers/infiniband/ulp/rtrs/rtrs-srv.c b/drivers/infiniband/ul=
+p/rtrs/rtrs-srv.c
+index 20c6ba1549..ba8bbe0d65 100644
+--- a/drivers/infiniband/ulp/rtrs/rtrs-srv.c
++++ b/drivers/infiniband/ulp/rtrs/rtrs-srv.c
+@@ -1493,7 +1493,7 @@ static struct rtrs_srv_sess *get_or_create_srv(struct=
+ rtrs_srv_ctx *ctx,
+ 		goto err_free_srv;
+=20
+ 	for (i =3D 0; i < srv->queue_depth; i++) {
+-		srv->chunks[i] =3D alloc_pages(GFP_KERNEL,
++		srv->chunks[i] =3D alloc_pages(GFP_KERNEL | __GFP_ZERO,
+ 					     get_order(max_chunk_size));
+ 		if (!srv->chunks[i])
+ 			goto err_free_chunks;
+--=20
+2.53.0
 
-> diff --git a/net/xfrm/xfrm_device.c b/net/xfrm/xfrm_device.c
-> index 3bbb970cd337f..d02b7b19e4a80 100644
-> --- a/net/xfrm/xfrm_device.c
-> +++ b/net/xfrm/xfrm_device.c
-> @@ -179,15 +179,18 @@ struct sk_buff *validate_xmit_xfrm(struct sk_buff *skb, netdev_features_t featur
->  
->  		xo->flags |= XFRM_DEV_RESUME;
->  
-> +		dev_hold(dev);
->  		err = x->type_offload->xmit(x, skb, esp_features);
->  		if (err) {
->  			if (err == -EINPROGRESS)
->  				return ERR_PTR(-EINPROGRESS);
 
-[Severity: High]
-Can this leak the reference on dev when the SA uses TCP encapsulation?
-
-This return keeps the reference because it assumes every -EINPROGRESS
-means esp_output_done()->xfrm_dev_resume() will run later. However,
-esp_output_tail() also returns -EINPROGRESS when crypto_aead_encrypt()
-succeeds synchronously on an espintcp SA:
-
-net/ipv4/esp4.c:esp_output_tail() {
-    ...
-	if (!err && x->encap && x->encap->encap_type == TCP_ENCAP_ESPINTCP)
-		err = esp_output_tail_tcp(x, skb);
-    ...
-}
-
-net/ipv4/esp4.c:esp_output_tail_tcp() {
-    ...
-	/* EINPROGRESS just happens to do the right thing.  It
-	 * actually means that the skb has been consumed and
-	 * isn't coming back.
-	 */
-	return err ?: -EINPROGRESS;
-}
-
-On this path no AEAD completion callback runs, so neither
-esp_output_done() nor xfrm_dev_resume() calls dev_put().
-
-esp_xmit() and esp6_xmit() reach esp_output_tail() on the CRYPTO_FALLBACK
-path. That happens when validate_xmit_xfrm() strips NETIF_F_HW_ESP for a
-rerouted GSO skb or on sequence overflow, or when esp-hw-offload is turned
-off with ethtool. Neither xfrm_dev_state_add() nor drivers such as
-netdevsim and ixgbe reject x->encap for crypto offload states.
-
-The segment-list loop below has the same problem. Its final -EINPROGRESS
-else branch also skips dev_put(), so one reference would leak per segment.
-The IPv6 path (esp6_output_tail()->esp_output_tail_tcp()) looks the same.
-
-Wouldn't the leaked reference leave the device stuck in
-netdev_wait_allrefs_any() at unregister time?
-
-[ ... ]
-
-> @@ -495,6 +501,8 @@ void xfrm_dev_resume(struct sk_buff *skb)
->  		skb_queue_tail(&sd->xfrm_backlog, skb);
->  		raise_softirq_irqoff(NET_TX_SOFTIRQ);
->  		local_irq_restore(flags);
-> +	} else {
-> +		dev_put(dev);
->  	}
->  	rcu_read_unlock();
->  }
-
-[Severity: Critical]
-Does holding a reference on dev here actually make xfrm_dev_resume()
-safe once the device is being unregistered?
-
-dev_hold() only delays free_netdev() until netdev_run_todo() sees the
-refcount drop in netdev_wait_allrefs_any(). It does not stop
-unregister_netdevice_many_notify() from running __dev_close_many()
-(ndo_stop), dev_shutdown(), the NETDEV_UNREGISTER notifiers and
-ndo_uninit() while the skb is still sitting in cryptd.
-
-When the completion fires afterwards,
-esp_output_done()->xfrm_dev_resume() calls netdev_core_pick_tx(),
-which may invoke ndo_select_queue(). It then calls
-dev_hard_start_xmit() whenever the txq is not stopped. Nothing checks
-netif_running(dev) or dev->reg_state first.
-
-Looking closer at macvlan and vxlan, this doesn't seem theoretical.
-
-macvlan_stop() does not stop the TX queues, while macvlan_uninit() does
-free_percpu(vlan->pcpu_stats) and can call macvlan_port_destroy(). A
-late macvlan_start_xmit() would then go through macvlan_queue_xmit()
-using vlan->port and update this_cpu_ptr(vlan->pcpu_stats), which is a
-write to freed per-CPU memory.
-
-vxlan_uninit() calls rhashtable_destroy(&vxlan->fdb_hash_tbl) and
-vxlan_vnigroup_uninit(), again with the queues left running, so a late
-vxlan_xmit()->vxlan_find_mac_tx() would walk a destroyed table.
-
-An unprivileged user inside a user+net namespace can create both
-devices and a software ESP SA backed by cryptd. Deleting the device or
-exiting the netns while encryption is in flight therefore looks
-reachable without privileges.
-
-So on these drivers the patch moves the UAF from the struct net_device
-to the driver-private state. For drivers that do stop their queues in
-ndo_stop(), it ends up in the xfrm_backlog retry loop described above.
-
-Would it be enough to test netif_running(dev) inside the existing
-rcu_read_lock() section in xfrm_dev_resume(), and drop the skb with a
-dev_put() when the device is down? That would rely on the
-synchronize_net() that follows clearing __LINK_STATE_START on the
-close path. Or is there a better place to flush these in-flight skbs
-at unregister time?
-
-[Severity: High]
-Does anything release this reference if the TX queue never wakes up?
-
-The commit message says:
-
-  When xfrm_dev_resume() re-queues the packet to xfrm_backlog because
-  the TX queue is busy, the reference is kept until the backlog
-  retry successfully transmits.
-
-The only consumer of sd->xfrm_backlog is xfrm_dev_backlog(), called from
-net_tx_action(). It just calls xfrm_dev_resume() again:
-
-	while (!skb_queue_empty(&list)) {
-		skb = __skb_dequeue(&list);
-		xfrm_dev_resume(skb);
-	}
-
-It has no device state check, no retry limit and no drop path.
-
-Nothing else cleans up these skbs either. flush_backlog() only walks
-input_pkt_queue and process_queue. dev_cpu_dead() neither migrates nor
-frees xfrm_backlog. So nothing purges these skbs when the device is
-unregistered or the CPU goes offline.
-
-For example, with a software ESP SA using cryptd over a tun device:
-
-validate_xmit_xfrm()
-    dev_hold(dev)
-    esp_xmit() returns -EINPROGRESS
-ip link set tun0 down
-    tun_net_close() stops all TX queues
-esp_output_done()
-    xfrm_dev_resume()
-        netif_xmit_frozen_or_stopped(txq) is true
-        skb re-queued to xfrm_backlog, reference kept
-net_tx_action()->xfrm_dev_backlog()->xfrm_dev_resume()
-    re-queued again, indefinitely
-
-Deleting tun0 or exiting the netns would then wait forever in
-netdev_wait_allrefs_any() ("unregister_netdevice: waiting for tun0 to
-become free"). In the netns exit case this would also stall cleanup_net().
-
-Before this patch, the same sequence was the use-after-free being fixed.
-On this path, the patch seems to turn the UAF into a permanent reference
-hold.
-
-Would this need a purge of xfrm_backlog entries for a device being
-unregistered, and at CPU-dead time, with a matching dev_put()? The other
-option would be to release the reference before re-queueing.
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but should xfrm_dev_resume()
-check netif_running() or reg_state before calling into the driver?
-
-xfrm_dev_resume() runs from the async crypto completion, outside the
-original __dev_queue_xmit() RCU-BH section. The only check before
-dev_hard_start_xmit() is netif_xmit_frozen_or_stopped(txq):
-
-	txq = netdev_core_pick_tx(dev, skb, NULL);
-
-	HARD_TX_LOCK(dev, txq, smp_processor_id());
-	if (!netif_xmit_frozen_or_stopped(txq))
-		skb = dev_hard_start_xmit(skb, dev, txq, &ret);
-
-The synchronize_net() in dev_deactivate_many() does not wait for pending
-crypto requests. So ndo_start_xmit could be entered after ndo_stop, or
-after ndo_uninit during unregister, on a driver that does not stop its
-queues.
-
-The new dev_hold() only pins the struct net_device allocation and does
-not order against teardown.
-
-No in-tree driver has been found that actually dereferences freed
-resources here. vxlan, ip_tunnel and wireguard looked safe, so this may be
-theoretical.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210081220.971668-1-atharva.a.vartak%40gmail.com
