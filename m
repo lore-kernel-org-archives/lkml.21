@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797284149;
-	b=C4OWum7OvfUm2Nq1qP2LEn8ScWQdvkS5K+s+GoH8Yui1fDBeNDynU+4arH3iJnmakIji
-	 xZB/yZND+W+HRRZ/bAbtjTeVIv9BeoPxXavhC9VJKy3xmEh4H9RinpJXCgoQ5kLSFr+3n
-	 lLW3aCY4GX1QiJ/0JkNKUo0kFAZn7LOaOABrlTFbBFKvvx5ioOYXeM98Bm02mrRxwZ5Or
-	 NW81v9unzAkCjV34LUaYQS91wNGBmZSyoNeF5zWNc1Nl3MFH92pt7RWZVqM/aQZHH6ko7
-	 1OGwrr5tMPgb1fqzw5zlOW0syH3vxlZzCoR43QdtDwfHwdmEdoGqFXr1FfwB4uJRIhg==
+	t=1797284148;
+	b=iWyrRhq/rgGTAu1U2IHLjYCGiqLfQ9krdU9i9/hWPl4x3LtZp0w/iaCNpCmT6dWxEX/9
+	 g2tsqtofJ9sUfoIplx6kq1824FisZyxuVswbBn4B/qZN1e4ME/hOlI09cHsz77i50gsGV
+	 Fhv0BqJZXmXiWKP8tzTFl7iLtkvUiwGMYAbIDgJKtE0Jks6vmfPk4G4R3X7ta/rQgFsyb
+	 klGntXl1/oyB9x+25hbiKEL6tfTkP/9jiP+TaufwD1NXI5kLRPE4rLHHCj5wJlcmT0snj
+	 NPIyVb0QqafoC6rnUXndu/YgArySVB3xPxoTyd0ShyKWG9+fpm+OUiiDcKTGdPHU5vQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797284149;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797284148;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=sQzev+n+yFo3OOJByqo98itziNlZKvOOp4+V57aTNB4=;
-	b=W/bS7Ydd+2EWkDpt3JgfJ/OyZFU/aIm574jYY2Um6hHkdh/plVyCwiTWx4GNy4Kc6HXR
-	 wcsIGfImstDs7r7Z0DYCKcBkJvSC2TFXonvfU39nagXMCWL8eU5P4u+fhH5NhQ2fVXiAG
-	 h9FEVv3RdD6RalQ8qAI1zEMPtrZc5RSKWpBoBCwGEz5dA/uCiYg12kszsA9C9okL6g8ma
-	 Zh5bcUK8lVLFUKo9xspOjjn6KaLDbWnps73BNFRddCMqyXNxd1Kcshw+UJYPcNaQ1xFGX
-	 YgoZTSrNKmH/lDPWQVyyODHJJpFxE/GmFi/2qL1Q86tbZgx8Ppho0jjL8o6AurYGxKw==
+	bh=eGG3IRIbKDJbBIiPCFxNp0gyavTTri8LBoquJfRw1YU=;
+	b=o17co54pHjZYT3GNFDKhHv53Qv3hnJnjiVqYi5EjNSMb96uL9fqB81EQbTFychWsGNSd
+	 t+5P/OMhuGYNccFdv/dntWEXqXD5NmTnqa3Ph5zE0FHkZzZHx45cr4vmYfKck/9K1h+t/
+	 QJ5tU0v1l2Ja98R18ap5c5lo7Z3cxms1aA+OE4DPMglZG3RE88cY6g6W1yK8+h/IzquR8
+	 otGzpircOge6NlCDbY7dLGjhxFMo5R5gms+RpTSGwz8PVhDMThhL+dwSNCwCdD8KXBzqp
+	 vETONLesI6owYC7kj6Lk3fmDta/+UBhIMeXy4X/8stWgWDadbb4FMlM/z0U+gYQK7ZA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hn8w07Tg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTunxCiG;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F37A8606A6B6;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B226B606A32C;
 	Mon, 14 Dec 2026 21:35:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hn8w07Tg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTunxCiG
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797284148;
-	b=WGFTbP8eo11fQM3P/ukODNYm5WxJ5u1gUMXSmHDa4/87JcfpZJpVhhn3KiCRXvcoHBjs
-	 Nn+BQLgGycUDtXTDoIwSKVxkuUlRx2LU+Nb93oS/ewNSwXPYCgjmWG0XaoOXY2D7ESM4i
-	 KqHsrQhjMVJCeEh0jMcg7y4db7DEFGxRaH0dxFdQQFeiOd0Vyqo0x8xNU0Ek+6ws+auOP
-	 vgeLchCPwwiNKmLKweKmRUXgaITaNjn1co84nPEZd/dXNMEYAA0C30VveoIqCz+l9s3ai
-	 uyjNlp9oHu785Jt2jk4GXXuE/0Cv62gIjWed08ZjG98kkgiDm/rYQY8QO6dsg+aOPFA==
+	b=PkiyhxkEtAU8t3/JGYJ0y2VjWH7c57d51nAhaFMUurOPaiU2E049QNa/Y0CdgmsKFPWI
+	 CXhHQn7liYxg04rd4psoU0QNE9+n1CFEuMyFPh5oX3OQIuZdg23xsouXmPizIJQnbcujN
+	 bLdkzvo7KZoj/UsJr6qdSCpQDiXyJYfKXzwLhWVH99Ya7o7qgQ2J+7qQY6mD/tcrVRm/Y
+	 /Keq5XQG60WdFVczFZU8J3cJcN5IMG42WPYHPfS8BDtGJv2nXUNy03fUWGH2zWFP03+3W
+	 Sa/Y1qdyGc+wco+dN071fpb9kiMZa1y15LywXYHYF/V9ki2f+45tLMlsYu1L9Mf6MlQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797284148;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=sQzev+n+yFo3OOJByqo98itziNlZKvOOp4+V57aTNB4=;
-	b=qCw15yqTyx8QDC4NmN2CBcBAataFLQjKuk+Q9BjMe23ofGQVWkdUt1bOwmLfWBanlRx2
-	 54icq9FZOcB3zWH+ZLF/Tqa+Xt/jGkmyqfO7jua9rNtdhRIrN3WUKDpLpms+UWg28aEpi
-	 BdSd1cC+GghMF5+Hh+0yNu/YJNsP26r++GI30R8t279HU0EEGYVAgb35CzPuTI44pAUwH
-	 exmRZlRua/Te2WKbJv22mEkQ+Pi1SJAGWNXlg+5FcMd13K32gdkFUjP3FIcqVbCooX1Qu
-	 QPcXTNLyVKtRePigbqyGdjVHETzraleHcLWunUtoLmIFQJBGli5rD0gSc6EQ72aVFsQ==
+	bh=eGG3IRIbKDJbBIiPCFxNp0gyavTTri8LBoquJfRw1YU=;
+	b=wk1ux871YM+T6xWDkxm/lqSuC3WfBUttPNWeETPp7QZx8UCSf/BQjSCdx7rxFTmzfPFr
+	 +NmPvtLH0gsw/Knq0vYm4m3b7AmLq/DaIvs7WNXOQV2gtQ7ObsPYiUJuq2A3RydAcLD9y
+	 BnbI9GdCgYdOkwIs8nHlqpAm2bzQeVv4bbMu9KWEWtL4GyvkvFLTgsXRRJ4tFBDgoOTf7
+	 3/N6DEC/ZB+DGZkfY/65sEkhbiyHB/4cCKrbxetrLNPZSWjG2Eyt5+cCxdpOY0unDKU4X
+	 DQM/pB0P8KDtloCwIjHxiJxIOiSiaR9vtvV1dQEd2JBi0Ymsst88xI+1Ix2ITsCsYvg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 43E7E1F01568;
+	by smtp.kernel.org (Postfix) with ESMTPS id 0E3371F01564;
 	Mon, 14 Dec 2026 21:35:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797284148;
-	bh=sQzev+n+yFo3OOJByqo98itziNlZKvOOp4+V57aTNB4=;
+	bh=eGG3IRIbKDJbBIiPCFxNp0gyavTTri8LBoquJfRw1YU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hn8w07TgBu2ucVrUW6VmUSuuoWkBbodm0g88Ozp9nvxdqL8vduncZl9IuHsWpindG
-	 NdOAEbAAdMRGTK7Yzx+ZPf4Do/0JAh41bA9aXAe1lYiCHL9SXNu4KC783BrBx3aNNl
-	 KkAlANiA8q1nVv5TRRW2R/HtPuN/i9caIBQvrwYHDKQ2wpyBa5FSKECXH0DWO4npcd
-	 x2xaKkghqvMVWH/Aa3RlAc5VIp1YUkrNtIdlEww9kX9QzGIaVz4IfUkf/CLkoXqNr1
-	 WYGsmU93psy1jllPwEMUbPFEADIbkrNWCn+I+WvewbwUzMlqrZzF46Oq85Uj32l8hY
-	 MlEVWEMNxSKvQ==
+	b=RTunxCiGptp9WgUKS3p/h+1zC4pJig4CahqAnyxC3aaQiARs38dfDBRTfOC7NaUwm
+	 vh04r/i6ki4hCsxjT2aiKUZu4mLYQAYP22HdWmaxtK+Ms3Jc8poo9jBc7fZ653Zqg5
+	 UcTmTuHuAnQWEj9MEzw+j8Xi42HNfP+T3m/yQrZ14WUoxZU4D+g9b6g1pXIlsWE0/v
+	 x7l9YJ+P0BMhXbdBNn5gltXK19I/vZHx8nP5gg8ckWU6m2a9Uabpm4O4ZU0SDvkuLV
+	 IB4ZGZNg/CsRlmbmq6ySaZSqi81ka3XQMFdzfs/OyP/Ssb7WptwcdlBXviSYEsdtmR
+	 +w51LzHwyOWoQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C6AB153D4B;
+	by lkml.kernel.org (Postfix) with ESMTP id 9039E53D43;
 	Mon, 14 Dec 2026 21:35:47 +0000 (UTC)
 From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
-Date: Mon, 14 Dec 2026 22:35:45 +0100
-Subject: [PATCH net-next v2 2/5] net: ipa: set DDR max_reads_beats to 120
- for IPA v4.1
+Date: Mon, 14 Dec 2026 22:35:44 +0100
+Subject: [PATCH net-next v2 1/5] net: ipa: preserve DDR QSB_MAX_READS
+ fields when configuring PCIe
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-qcom-ipa-sc8180x-qsb-v2-2-7d2f24402a73@gmail.com>
+Message-Id: <20261214-qcom-ipa-sc8180x-qsb-v2-1-7d2f24402a73@gmail.com>
 References: <20261214-qcom-ipa-sc8180x-qsb-v2-0-7d2f24402a73@gmail.com>
 In-Reply-To: <20261214-qcom-ipa-sc8180x-qsb-v2-0-7d2f24402a73@gmail.com>
 To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -95,11 +95,11 @@ Cc: Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
  linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Robert Ijtsma <robertijtsma@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797284145; l=1305;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797284145; l=1934;
  i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
- bh=EpCIJbpO/mpdyUQ1E6aRwyTnsn+siroBG/r1z7i+I6U=;
- b=iRQBE4FJL4ajuhDH5izUGg1nvcrXbVsH4EDemiizfP4I/1MkX49MxFqesAvwaJHCkpD+IVkHX
- /+m+EkwIpG/CpAQD0HxjWkCuRoZ6+KuZxqEWDin+p4r8fGkDYPlZIBx
+ bh=4mMPY/Z1rHXqT9/opzBnMAc1wqqp8Q6QobzEzZ9J0nM=;
+ b=mh/XF8j3NR/5J3K09HttF4AxmYINBVS24UxalNrkWTZHicv3NwDW9GAFmKVReSzsi7W4k0Gn9
+ kBa8yiRmt3DCqdSJJ/wiGTn+bCzgOrRWwEULZtoZE0gs9yGYM9gknnJ
 X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
  pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
 X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
@@ -110,43 +110,46 @@ Content-Transfer-Encoding: 7bit
 
 From: Robert Ijtsma <robertijtsma@gmail.com>
 
-IPA v4.0 and newer program GEN_QMB_0_MAX_READS_BEATS in QSB_MAX_READS
-from ipa_qsb_data[IPA_QSB_MASTER_DDR].max_reads_beats. Leaving
-max_reads_beats unset in ipa_data-v4.1.c leaves the DDR read beat limit
-disabled (0) instead of programming the 120-beat limit used on
-SC8180X / SM8150 (IPA v4.1).
+In ipa_hardware_config_qsb(), GEN_QMB_0_MAX_READS and (on IPA v4.0+)
+GEN_QMB_0_MAX_READS_BEATS are encoded into val for the DDR QSB master
+before the data->qsb_count > 1 branch encodes the PCIe QSB master
+fields. However, commit 62b9c009a862 ("net: ipa: define some more IPA
+register fields") replaced '|=' with '=' when encoding
+GEN_QMB_1_MAX_READS, overwriting the DDR master's max_reads and
+max_reads_beats fields in QSB_MAX_READS back to 0 on every SoC that
+defines both DDR and PCIe QSB masters.
 
-Set .max_reads_beats = 120 on IPA_QSB_MASTER_DDR in ipa_data-v4.1.c.
+Use '|=' when encoding GEN_QMB_1_MAX_READS, matching QSB_MAX_WRITES
+immediately above.
 
-Suggested-by: Alex Elder <elder@kernel.org>
+In QSB_MAX_READS, a field value of 0 means no limit (hardware max), so
+leaving the DDR fields at 0 has not caused a runtime failure in the
+wild; target net-next without a Fixes tag alongside the IPA v4.1 QSB
+configuration update that depends on it.
+
+This issue was discovered by the Sashiko AI code review agent while
+reviewing the IPA v4.1 QSB configuration patch, and confirmed by manual
+code inspection of ipa_hardware_config_qsb() against the QSB_MAX_READS
+register field definitions. Compile-tested only.
+
 Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
 ---
- drivers/net/ipa/data/ipa_data-v4.1.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ drivers/net/ipa/ipa_main.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ipa/data/ipa_data-v4.1.c b/drivers/net/ipa/data/ipa_data-v4.1.c
-index 9e12419684d7..bc10d29a39c8 100644
---- a/drivers/net/ipa/data/ipa_data-v4.1.c
-+++ b/drivers/net/ipa/data/ipa_data-v4.1.c
-@@ -48,12 +48,14 @@ enum ipa_rsrc_group_id {
- /* QSB configuration data for an SoC having IPA v4.1 */
- static const struct ipa_qsb_data ipa_qsb_data[] = {
- 	[IPA_QSB_MASTER_DDR] = {
--		.max_writes	= 8,
--		.max_reads	= 12,
-+		.max_writes		= 8,
-+		.max_reads		= 12,
-+		.max_reads_beats	= 120,
- 	},
- 	[IPA_QSB_MASTER_PCIE] = {
--		.max_writes	= 4,
--		.max_reads	= 12,
-+		.max_writes		= 4,
-+		.max_reads		= 12,
-+		/* no outstanding read byte (beat) limit */
- 	},
- };
- 
+diff --git a/drivers/net/ipa/ipa_main.c b/drivers/net/ipa/ipa_main.c
+index fa26f36f64e5..fd1c2dae1c55 100644
+--- a/drivers/net/ipa/ipa_main.c
++++ b/drivers/net/ipa/ipa_main.c
+@@ -317,7 +317,7 @@ ipa_hardware_config_qsb(struct ipa *ipa, const struct ipa_data *data)
+ 		val |= reg_encode(reg, GEN_QMB_0_MAX_READS_BEATS,
+ 				  data0->max_reads_beats);
+ 	if (data->qsb_count > 1) {
+-		val = reg_encode(reg, GEN_QMB_1_MAX_READS, data1->max_reads);
++		val |= reg_encode(reg, GEN_QMB_1_MAX_READS, data1->max_reads);
+ 		if (ipa->version >= IPA_VERSION_4_0)
+ 			val |= reg_encode(reg, GEN_QMB_1_MAX_READS_BEATS,
+ 					  data1->max_reads_beats);
 
 -- 
 2.56.1
