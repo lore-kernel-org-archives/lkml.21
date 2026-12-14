@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=63.250.43.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.177.127.196
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797218165;
-	b=gP6kcgAw0NwBFnn0nLd1+WZnundFbsZlmiP/p2Vz+DQ/GRlGs03g5bHEo8SB6a8IUQKY
-	 +B5OFWoRk/iRVss3CHX/X49Zcy6aU4GU1Pfoj1Z+fOYrs14crcP1liVvtrfHWqZUBlb3X
-	 RuvPIqURafCeFryu3aS7wpl/UjO4C0PqcIwG/kwZGDVkEW8HIvOBUPfwR6TjL7ozEQgBO
-	 Jnh6e8r8E8Q/8KrBSClfKU5TAwdgNIj8CLGOpJAmc9G/Kw6AnmtC1EEC3ShQnQp+T/T2l
-	 93ysBCUqPz4SpRz7rF8bLYxzK6yDA69FnxRjsS0Tvc6vSIHjY6kSwhOakZ8c75QGnvw==
+	t=1797218190;
+	b=N8pvwv/dXiRpLH4S6HGHGfH2ROJz2T06EMuFXbwwROk2tptljnRQnowNQcfp7RiAiNUY
+	 06eyR1uy5KBtbTpdqLjySqLoM4sJcPJK4X4G9NCAPFgoo8f0+1mdUQ4Im+a8eUglC6Osm
+	 zCRI75XOoeHeIUwFh6rZu2eV/jxxqqR8sDEBuRpUibjP7nC7G4P3pgx0IZ7ZhSA2RALIi
+	 T4yRNW5929Gl9RpedDWQDh5/Nl/ZrTfLNnpbC6nPsm3YtJAkkSwUtmnxjbDCMXMznoZsK
+	 7dcafhDnJOx+rHM2Xu4w6/cRZIYeuikQ01nww9pUIw6T6zL1gvNzN9CpuOfbFeVA+Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797218165;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797218190;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-Envelope-From;
-	bh=TM2AimfxH6xKzVmO72/ndaBDG503/uav0C6vUOtyjM4=;
-	b=Spd7i5532G0MfFLjrOvGgX1ihbg/29DzQEuycmUR/v07L7UjlpINL5jBVRehPRVWoFTN
-	 3OQZA/UmcXVWBMTQkM1KEm0Pt8KYhi2M/orhw6REfa73McTM9mkDYDBPzG8mh9YMyM54Q
-	 8Aq75ktHOK7xUyKkZn9zyBk90YoOE/b751AbkCSB1cTiTHJtD7JduJJA8bhy82XCXEBbM
-	 7aloFCqFnP5SvpD7LLRCp6oQyd7zdWUhvTHrPtbLZx2IYfTP1DJ1zd8F74kdkCYPpTQ+F
-	 1WMLb4N0BwTmRQXK25qC4lXRksBsB9Eg6H92nPgks/BHHtaOZeFkKFeb8qOZ0TwNCHA==
+	bh=eqFy4U6dl/7C3yd9U+L5dE1iS9KgL6P0lSEUpv0JgTE=;
+	b=kx7qy9n8FfBSe1Nj4+nGRiaYp/Wvj4JqwWOc4WmdRKzp6j5wz5YmSXINdO3l61cmLxN+
+	 YnaE7dtb0Sh3EegTPeZrlOmeP6+u6GU3LuNupjRP+FiHJUwVmY54ZAnzJCDK7HoQzWiBT
+	 IlrmNNEl5QWoZ7CMbqFohta6WkgtJylqeegQkYCwl5tqCZy79A5HlbfruEYigA29MXDyv
+	 w/2XzvLe/Oni2ANLVoq3Bc5qKd5FPQ8HkHv1CZhBiHWY/FenbG1EVN1DeWLM2D3mXWSEy
+	 znlTLiteqRGzaCPbTL7tgncx9M5PTfSBhOafYk7DLekBuV9ksX8BRIULY+HFROQO4tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=eltavine.com;
 	spf=pass smtp.mailfrom=eltavine.com;
-	arc=none smtp.remote-ip=63.250.43.81
-Received: from out-2uec-a81.jellyfish.systems (out-2uec-a81.jellyfish.systems [63.250.43.81])
+	arc=none smtp.remote-ip=198.177.127.196
+Received: from out-utut-a196.jellyfish.systems (out-utut-a196.jellyfish.systems [198.177.127.196])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F088606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:16:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F088606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2427606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:16:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2427606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eltavine.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eltavine.com
 Received: from localhost.localdomain (unknown [64.118.140.61])
 	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA512)
 	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jnlgW4Xnbz2x98;
-	Mon, 14 Dec 2026 03:15:51 +0000 (UTC)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jnlgl24xJz8sWP;
+	Mon, 14 Dec 2026 03:16:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eltavine.com;
-	s=spacemail; t=1797218155;
-	bh=TM2AimfxH6xKzVmO72/ndaBDG503/uav0C6vUOtyjM4=;
+	s=spacemail; t=1797218167;
+	bh=eqFy4U6dl/7C3yd9U+L5dE1iS9KgL6P0lSEUpv0JgTE=;
 	h=From:To:Cc:Subject:Date:From;
-	b=bqxNhDJg8iLqomJCcqI28wAUPWoLl49zM2qz+9FHDWbliRuRE13gVrpvk2LTi7Z58
-	 Nim4StFR8AzwNtughRyebaMXAOHPBUweyy8qS5+gp+OjH+HMZaIQVPZ92y0ExsK9TO
-	 C/d3peP4MDUDARgX5EzW/Qpj5UDPSQB94tE2wXj2zeYF0lBlRB6FfO3fxRjgdG4NDB
-	 jptH/9q91lNhK7a/eXk/NmOUme2wHf3D6TADNOlirujsN2ts/VbvOjV0FGlBSyLPyE
-	 mKQxfhD0vWUCCH0klfpK0+tigETvPpHI39vcOBZ09kFKn+iNZmttT3SuG+3O5fzG/1
-	 JzbSGb+V+3iWQ==
+	b=iXabjCmqFPJkqas5D+ck+ZBVbFJPPFuO8Dj+ur1JzPcbnzMdUMC8HPRP58BIfTiFX
+	 wE/vanHiA3tYB/ovRE07h+ZTqIIBui0LUgs97JmdBB/jorwoj0YJt1GKsgLRIisQMP
+	 gKdxUqNze6PZzLN9rjcqGLic0L6eB83vnCXU1LZ0MdXWvz8GWVlup40QxtUaGZEHpv
+	 /Pb/olRlvjbpbxz371LtpXtdNKPUWxgYbtQ1UWFS1T0Xo9Im4tTo/NAeLO2MzauFFG
+	 06NRh64YIqpBgHlFlB0liOOaAdMam0D7XXPCsQIAddF16w2H7zQ/OTkTCIzODMB9af
+	 OwD5Do1TXJ1LA==
 From: eltavine <me@eltavine.com>
 To: Jason Gunthorpe <jgg@ziepe.ca>,
 	Kevin Tian <kevin.tian@intel.com>,
@@ -55,9 +55,9 @@ Cc: Robin Murphy <robin.murphy@arm.com>,
 	iommu@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] iommufd: Use wake_up_all() for destroy_wait in iommufd_put_object()
-Date: Mon, 14 Dec 2026 11:15:47 +0800
-Message-ID: <20261214031547.26538-1-me@eltavine.com>
+Subject: [PATCH] iommufd: Hold objects lock around iommufd_lock_obj() in unmap notify
+Date: Mon, 14 Dec 2026 11:15:58 +0800
+Message-ID: <20261214031558.26563-1-me@eltavine.com>
 X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -71,38 +71,57 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Envelope-From: me@eltavine.com
 
-When iommufd_object_remove() waits in iommufd_object_dec_wait() for a
-concurrent holder to call iommufd_put_object(), the waiter misses the
-wakeup and stalls until the 60-second wait_event_timeout() expires.
+Concurrent iommufd_access_notify_unmap() and iommufd_access_destroy()
+can cause iommufd_object_destroy_user() to fail with -EBUSY:
 
-iommufd_object_dec_wait() sleeps via wait_event_timeout() on
-ictx->destroy_wait in TASK_UNINTERRUPTIBLE state, while
-iommufd_put_object() calls wake_up_interruptible_all(), which only wakes
-TASK_INTERRUPTIBLE tasks.
+  WARNING: drivers/iommu/iommufd/iommufd_private.h:241 at iommufd_access_destroy+0x7c/0xb0
 
-Use wake_up_all(&ictx->destroy_wait) in iommufd_put_object() so waiters
-in iommufd_object_dec_wait() are woken when wait_cnt reaches zero.
+Because iommufd_access_destroy() returns without removing the access, a
+caller freeing access->data afterward can hit a use-after-free when
+iommufd_access_notify_unmap() invokes access->ops->unmap().
+
+iommufd_lock_obj() increments obj->users before checking obj->wait_cnt
+and requires callers without a reference on obj to hold
+xa_lock(&ictx->objects). iommufd_access_notify_unmap() only holds
+ioas->iopt.access_list, so iommufd_object_remove(REMOVE_WAIT) can
+acquire ictx->objects after zeroing wait_cnt, observe the transient
+users increment, fail refcount_dec_if_one(&obj->users) with -EBUSY, and
+restore wait_cnt to 1.
+
+Acquire xa_lock_nested(&access->ictx->objects, SINGLE_DEPTH_NESTING)
+around iommufd_lock_obj(&access->obj) in iommufd_access_notify_unmap()
+after skipping internal accesses. ictx->objects is a leaf lock with
+respect to iopt->access_list, and SINGLE_DEPTH_NESTING avoids lockdep
+recursion warnings between the two xarray locks.
 
 Fixes: 6f9c4d8c468c ("iommufd: Do not UAF during iommufd_put_object()")
 Cc: stable@vger.kernel.org
 Signed-off-by: eltavine <me@eltavine.com>
 ---
- drivers/iommu/iommufd/iommufd_private.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/iommu/iommufd/device.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/iommu/iommufd/iommufd_private.h b/drivers/iommu/iommufd/iommufd_private.h
-index 86549f1e40..df06734d47 100644
---- a/drivers/iommu/iommufd/iommufd_private.h
-+++ b/drivers/iommu/iommufd/iommufd_private.h
-@@ -204,7 +204,7 @@ static inline void iommufd_put_object(struct iommufd_ctx *ictx,
- 	 */
- 	refcount_dec(&obj->users);
- 	if (refcount_dec_and_test(&obj->wait_cnt))
--		wake_up_interruptible_all(&ictx->destroy_wait);
-+		wake_up_all(&ictx->destroy_wait);
- }
+diff --git a/drivers/iommu/iommufd/device.c b/drivers/iommu/iommufd/device.c
+index eb86619bbb..2068a8abd9 100644
+--- a/drivers/iommu/iommufd/device.c
++++ b/drivers/iommu/iommufd/device.c
+@@ -1388,8 +1388,14 @@ void iommufd_access_notify_unmap(struct io_pagetable *iopt, unsigned long iova,
  
- void iommufd_object_abort(struct iommufd_ctx *ictx, struct iommufd_object *obj);
+ 	xa_lock(&ioas->iopt.access_list);
+ 	xa_for_each(&ioas->iopt.access_list, index, access) {
+-		if (iommufd_access_is_internal(access) ||
+-		    !iommufd_lock_obj(&access->obj))
++		bool locked;
++
++		if (iommufd_access_is_internal(access))
++			continue;
++		xa_lock_nested(&access->ictx->objects, SINGLE_DEPTH_NESTING);
++		locked = iommufd_lock_obj(&access->obj);
++		xa_unlock(&access->ictx->objects);
++		if (!locked)
+ 			continue;
+ 		xa_unlock(&ioas->iopt.access_list);
+ 
 -- 
 2.43.0
 
