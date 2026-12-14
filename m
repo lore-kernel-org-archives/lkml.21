@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239285;
-	b=STfX4xDVZxdLmWxGKhk84xyR79ikcUpBKgHUoQEbeQJ0g2owmbuItwk3y1cXpAYpdX/v
-	 y3FvR6vndPehyY43FTlTSDExY1fLki3uChAzYVBkYPNyXBRkn52M/wcbwg7HOGD2Mc9i5
-	 QT9I+8vdFXa+LVt21PUEZ7/SuCnY+Y6y4SG5WwdbrDRFuD8wp4Hi0jOKGpOfNgQHSN+Rb
-	 0AuVS/iKMeJxCJxEjBfg/Ql+eAsKenASjcvInJw5XCE261i/4d3mooRhfOq/yhKPaIaC1
-	 i/PBnmo7fO+ZV8NsYuJGlGv3aAOiuXXorro+dmMM2VxyLd0HrHYGRzXKmAVAuBBgqUQ==
+	t=1797239287;
+	b=rsyLYXCJr6ufHiCvrPrA07A2nrbScQWPtXJfQC9FS2/FMn/dOCfTiPArJ7h3mNvA/Nex
+	 e5HUtXLHke8eew69rZorBSir1hhdCnekRs0C2lgHxyzfafaIA+UA1B7n685wfDI4rOjfY
+	 +pnx0qUVWiAj3iiGkBfd5fOw9jEtoDM3sUk8ToUOrHdtHDoNj62+xRpIXmjtQjf8vqhmC
+	 6kaGdeANgD14lhBAEnyFLtg2HKA9XEltyCORnc9md1ySF7PPdbgEqf6s/jRu9cVyN8Pn7
+	 MJVGyu4nolt3ZQ9x+bZfW1On+vl1SD1/J0t36tlHCFawn8AYd63AJnkV/FIlC6AIrCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239287;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Li0ehwK1q0iK42KLNX64sCPQJ/V761nJ9ctK3hJELRY=;
-	b=VKoEFqqz6VlxCMo7Q1U+Wjo6g/QBmF+ClMAKc/BeymubM/tEL7xX9GUYwRLfVGw9ZMVW
-	 KMc2Z4HmnpHkCed2UUcQeGxHuBvfxeoGn3XGaPaJZ8Dm8FqGC58a+BqCrZauOucytDWSc
-	 MwCYpZbFetLk2f3rXpXygMqQN0SVFnjWbSX/OeH/Icb69pmCiG4MhkJxPKoHrKY+gaE7Z
-	 O8QRYNQ20lNlvdRT1YqW9+EAu4Kani5tdN85fo5kTUxe/0uluMfxRW/2fZXX7Vff6/r8i
-	 /Zqzh9wzfTpnXEeZYFvxAhpW4yNqW2T+IKaA0TIIH5F1kM8c/IFrZZGUnszuU2kyC0A==
+	bh=fUlI7iNjvCISKLTzqjbgrlzR9jj3wMWik/OBCz/Acg0=;
+	b=hurrbRqUxuSE0IsFIfB+2mIW/7sDoIaRPvOFCFPGtO5hm0+2/V9LO0a4fTlMBz9HIy5N
+	 3X8wC+nPMmRfMCYy/TJhVWCRTycULWaT/y1oK3BAL3HTp+WfmLwvzDxLj41mmw+BIcjx2
+	 JnzGzm08TkCQtMSJplxRhKHWWxiSUZ44fBKgfFWYyeQSpjz48qSLniK+0k4nPNkr76pZS
+	 KVaP0J2c543/nrVSFnXuCbd0CyEc8NuUXoVBOPusREdemRiILuhaWNuUFwjh5taT/MvaZ
+	 c+WobIjOUrRTREEkPj0N2W+0jPCybkrqvT/iDUrI8dXycpdD4k4wA3iBDs+Xqk+U4UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPLnNW95;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJ0ACT6O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1DC8607407E;
-	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A20260753E3;
+	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPLnNW95
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2D981F01811;
-	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJ0ACT6O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A4471F01811;
+	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239285;
-	bh=Li0ehwK1q0iK42KLNX64sCPQJ/V761nJ9ctK3hJELRY=;
+	s=k20260515; t=1797239286;
+	bh=fUlI7iNjvCISKLTzqjbgrlzR9jj3wMWik/OBCz/Acg0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VPLnNW95zmivwZf0h+bJAAkmI6onl1+b+47ykkxCwz7/nmJkXVvNcyMstwHCEGfZW
-	 Yt2BcjE2veJRPN8C8VdWl1PYEJJDgud9lEztTZOokRp3bC9rhbHVtB53qgXJEkF0EC
-	 b677uFx+MAvZ8itnjkpyexGRqfh61CSx8F+kQzFrEeI4JRPmro+pfuMD/rwo0vMH7m
-	 3tkQl06NP7TCxpGCSjCNDyRaESzF5V00Gp0UFA6cP7K+YIfxyH2VFzylK+VcEJr8hY
-	 +cVBy822pdTFlpSykVE0SOKWLdSt7XUCuMueSyxEzhE7N0k6y76beF8rPQOKPzUS9e
-	 HbEyqiZGu7oJA==
-Date: Mon, 14 Dec 2026 10:08:02 +0100
+	b=NJ0ACT6OTNLVo5Q87TXQjX+jQdomq/v9fElsNa517DbnXcDHz7JD0djNeFjVrjDDn
+	 Favo4yNR9yw77vDzd5Yhp7NgPJXfLDKTWBXqDZzmuxwVtNMhX7OUHVYm4tniH+tXIX
+	 K6zC1P2X36yKbO9g08KW9xYmAlf9JRG2xTzPgw/96Yko+aBvlOPVk9zHEU3yMwONkO
+	 6hx+DGJ+5PfIie3I1N3l7f5BgLjPaT0pIvx3KNXHSwsMOsXN2neClS7L+2ibDKdYyT
+	 aR8bveG8kr+CG9LyKNeGt41WuSrD3qC9k9HZQdTxv7q/dn5Tj2O43BcriVfQVtudyf
+	 hp1ZkAS28y5sg==
+Date: Mon, 14 Dec 2026 10:08:04 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, linux-kernel@vger.kernel.org, 
-	netdev@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, 
-	Eric Dumazet <edumazet@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH net] net: fealnx: initialize the timers before requesting
- the interrupt
-Message-ID: <20261214-essential-gaur-from-lemuria-e052cc@quoll>
-References: <20261211152435.1719044-1-yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, Dave Jiang <dave.jiang@intel.com>, 
+	stable@vger.kernel.org, Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
+	Vinicius Costa Gomes <vinicius.gomes@intel.com>, dmaengine@vger.kernel.org
+Subject: Re: [PATCH] dmaengine: idxd: initialize perfmon before setting up
+ interrupts
+Message-ID: <20261214-dynamic-agile-raccoon-67f3dc@quoll>
+References: <20261211132534.1369608-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,53 +60,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211152435.1719044-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211132534.1369608-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Fri, 11 Dec 2026 23:24:33 +0800, Yuanfu Xie wrote:
-> netdev_open() installs the shared interrupt handler with request_irq()
-> and enables the chip interrupts (iowrite32(np->imrvalue, IMR)) long
-> before timer_setup(&np->reset_timer, ...) runs at the end of the
-> function.
+On Fri, 11 Dec 2026 21:25:33 +0800, Yuanfu Xie wrote:
+> idxd_probe() calls idxd_setup_interrupts() before perfmon_pmu_init().
+> The former registers the MSI-X handler with request_threaded_irq(),
+> which enables the interrupt immediately. idxd_misc_thread() calls
+> perfmon_counter_overflow() when a performance-monitor overflow
+> interrupt is reported, and that function dereferences idxd->idxd_pmu,
+> which is only assigned by perfmon_pmu_init(). A pending perfmon
+> overflow that survives a device reset, or any overflow reported
+> during probe, crashes the kernel with a NULL pointer dereference in
+> perfmon_counter_overflow().
 > 
-> The handler must be ready from the moment request_irq() returns: on a
-> shared line another device can raise an interrupt immediately.  If
-> intr_handler() then exhausts its work budget, it calls
-> add_timer(&np->reset_timer) on the zero-initialized timer.  With
-> CONFIG_DEBUG_OBJECTS_TIMERS the untracked timer triggers the ODEBUG
-> assert_init warning and is faked up with stub_timer; without it,
-> __mod_timer() silently drops the timer, so the "too much work" recovery
-> never restarts the queue.
+> Initialize the perfmon PMU before the interrupts are set up, and tear
+> it down on the error path after that point.
 > 
-> Move both timer_setup() calls and reset_timer_armed = 0 before
-> request_irq().
+> The crash seen when the interrupt arrives during the window:
 > 
-> Found by a static analysis of initialization order in network drivers.
-> 
-> Trace (v7.3, handler invoked in the getlinkstatus() window):
-> 
->  ODEBUG: assert_init not available (active state 0) object type: timer_list
->  WARNING: lib/debugobjects.c:629 at debug_print_object+0xd1/0x120
+>  BUG: KASAN: null-ptr-deref in perfmon_counter_overflow+0xb1/0x240 [idxd]
+>  Read of size 4 at addr 0000000000000410 by task irq/24-idxd-mis/329
 >  Call Trace:
 >   <TASK>
->   debug_object_assert_init
->   __mod_timer
->   intr_handler
+>   perfmon_counter_overflow+0xb1/0x240 [idxd]
+>   idxd_misc_thread+0x525/0xac0 [idxd]
+>   irq_thread_fn+0x45/0xb0
+>   irq_thread+0x275/0x470
+>   kthread+0x1dc/0x220
+>   ret_from_fork+0x3ca/0x530
 >   </TASK>
 > 
-> Fixes: 8f1482080104 ("eth: fealnx: bring back this old driver")
+> Fixes: 0bde4444ec44 ("dmaengine: idxd: Enable IDXD performance monitor support")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/net/ethernet/fealnx.c | 7 ++++---
->  1 file changed, 4 insertions(+), 3 deletions(-)
-> Tested on Linux v7.3 (KASAN+LOCKDEP+DEBUG_OBJECTS debug build) with a kick
-> module that calls the unmodified netdev_open() and invokes its registered
-> handler inside the getlinkstatus() window: before this change the log shows
-> ODEBUG assert_init + WARNING with intr_handler in the stack (3/3); after it
-> the same sequence arms and runs reset_timer() normally with no report.
-> Builds with zero new warnings (default and W=1); checkpatch --strict is clean.
+>  drivers/dma/idxd/init.c | 9 +++++----
+>  1 file changed, 5 insertions(+), 4 deletions(-)
 > 
+> Tested on a v7.3 kernel (x86_64, KASAN + LOCKDEP) with the unmodified
+> driver bound to a QEMU virtio-serial-pci device through a dynamically
+> added PCI ID and a stubbed register BAR. Injecting a perfmon overflow
+> interrupt right after request_threaded_irq() dereferences the NULL
+> idxd->idxd_pmu in perfmon_counter_overflow() (3/3 runs); with this
+> change applied the same injection produces no warning. Both the
+> unmodified and the patched module build with W=1 without new warnings;
+> checkpatch --strict is clean.
 > 
 
 You sent multiple independent patches, to multiple independent
