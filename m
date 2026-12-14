@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797282046;
-	b=Fx5VEOwoqBJhPTTSh0AzRiH0yfpjVk8W9Ahf4/x1xNvsCVp9CksgfK1IaHfySOlGowcW
-	 YP4/wOP9VG7GyZDK8O+vVnbjMBq1UgqWX8/DDRQuEuiiu+ZjZSo+OmNjoAa28VqLQOL52
-	 xqpiq2q2PVMMF2gbFB9Z07R9AYcbzPmAmA3RZWKVpV28iovixsCvQ9mWJOy5WyQ6dmVQs
-	 N/eEB4ZWsZPiAWRUSzSbn6sUX2xP9qlwrprDhYskV7oCTJ4yHSDBOGWO1TmBlBF0UGNnB
-	 FOZGYTJyVPeXCahMJnBKIOGMbWxq46JOVVWtzq53WsXqW2xsg5mX23LQ59PdSTtLXRQ==
+	t=1797282048;
+	b=rE68blnve3LEGd8CVthC/N8Ykj+ISaCWrr+EFWrzXXO+qgdFGV3HR3qCgjhZ69U20Tbk
+	 CrwjgafzmDfEZsTmXzkDrJJm8ibNwVityqeuKAMvJfsJlHnretPdNZ9BhLC0i8UBDfKt8
+	 31jUpE9s883Psw0Le34WFTz+Sridh4tcm1wHcqBXSMOLBtwnJK7E8uiutdD9V7276hgv+
+	 eIn0Wf865WspGzHHWFOlI1vemC/XLwMBBsBls61kJ+GfLNU1smCVLgPzHlQggJQ36aEB9
+	 K94AX/D8cv9eXvVWFv1jS8liRuCUE78wFUWLX9MIgzoMXwTV9XZhZlZJrCmS9o2rViA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797282046;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797282048;
 	h=Received:From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=uwdLuY0a4XcrAfEJBRKuZdKmGW1x/cWXgOdDtu8fTho=;
-	b=KUpXIe9U50EtMRRvXakXVz0ahmoPxjArnIUJtWIhchlXmglrHA7CMfL27hCxoeNLeupR
-	 cK7gdAXkeMi7dsXrt2mD1GJ6EG/L/o2pAO3dwKDnZo96KAFq7Fy8JJ4dNNlI2K4uTLuzg
-	 y2P48I3ecp0YNuBTPh6Zs/duWGk+QXRz1yOt3MY9T+RBSoSN6oZnmChHmSkHxvbs4XwMe
-	 b1QBwsW9U+AsAIF1e09/nnaTCSCGbE/QLea4tCXbOTBhDHBlWvC9ooycz7eMSh832KMbp
-	 2Yn4ssmZmFl5vvmiDZIbl3vXUxDiP50GdDYJPryIDZebSbwDa9u9Z7lCz2n7w/eq0yg==
+	bh=N5Mi5jNPwNIP7zdXCdT3BMPjnsb3mMAz8F5gIHEc1cw=;
+	b=WFfNZ4R/idHDGGm/wyhoX08MHcFuXfL7f+kXbhEGTRoa+L6JP34SLpr/7Ibl1P36qcEK
+	 pnYU8HmAUvBLX6MczklBlNSfRMUEJF50KQVUfFtbphBSEZy8O3GLgZ6FOzgvjHyYzpLTa
+	 JsSPpqJNzIk5hto+AvmI+H1/Dv6TrSfWQ9lqGFUhrz9ENt4wj4w+I7vmC1XGsSgXTTqm9
+	 xiS2yUf2exVoG4bF+k+T/8gec9K/KLGGM8SIVemQkksMRlFbg81C7G9+bmv5UYIRrq3yE
+	 gN+SnTVGuF1zMsdbECtNqTGHbwTXiMKc/wt0y6IWdl1LtZCjHq66hLXtGIj5shyFzMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10A20606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7389606A326;
+	Mon, 14 Dec 2026 21:00:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32BB91F00936;
 	Mon, 14 Dec 2026 21:00:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77D431F00936;
-	Mon, 14 Dec 2026 21:00:42 +0000 (UTC)
 From: Claudiu Beznea <claudiu.beznea@tuxon.dev>
-To: linux@roeck-us.net, robh@kernel.org, krzk+dt@kernel.org, 
- conor+dt@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org, 
- rdunlap@infradead.org, nicolas.ferre@microchip.com, 
- linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, 
- Robert Marko <robert.marko@sartura.hr>
-Cc: luka.perkov@sartura.hr
-In-Reply-To: <20261111161619.232141-1-robert.marko@sartura.hr>
-References: <20261111161619.232141-1-robert.marko@sartura.hr>
-Subject: Re: (subset) [PATCH v3 1/4] dt-bindings: hwmon: fan-common: reject
- zero pulses per revolution
-Message-Id: <179728204221.893413.4324310731118310056.b4-ty@tuxon.dev>
-Date: Mon, 14 Dec 2026 23:00:42 +0200
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Nicolas Ferre <nicolas.ferre@microchip.com>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Kendall Willis <k-willis@ti.com>
+Cc: s-kochidanadu@ti.com, a-kaur@ti.com, s-tripathi1@ti.com, vishalm@ti.com, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20260928-gpio-dt-binding-fix-v1-1-552e4b324a36@ti.com>
+References: <20260928-gpio-dt-binding-fix-v1-1-552e4b324a36@ti.com>
+Subject: Re: [PATCH] ARM: dts: microchip: at91-kizbox3-hs: consolidate
+ gpio-keys pinctrl
+Message-Id: <179728204586.893413.1900311599047379156.b4-ty@tuxon.dev>
+Date: Mon, 14 Dec 2026 23:00:45 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,15 +55,20 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.13.0
 
 
-On Wed, 11 Nov 2026 17:12:45 +0100, Robert Marko wrote:
-> A fan sensor cannot produce zero tachometer pulses per revolution.
-> Add a minimum of one to the shared fan schema so every user rejects
-> this invalid value.
+On Mon, 28 Sep 2026 15:33:03 -0500, Kendall Willis wrote:
+> The gpio-keys node had five pinctrl entries (pinctrl-0 through pinctrl-4)
+> all mapped to the same state name "default". Merge all phandles into a
+> single pinctrl-0 property with one "default" state name. This causes no
+> functional change, but is inline with the current kernel style of one
+> pinctrl entry per state.
+> 
+> 
+> [...]
 
 Applied, thanks!
 
-[4/4] arm64: dts: microchip: lan969x: add fan controller
-      https://git.kernel.org/at91/c/f1ac0d69c4a25dbe4eac162d6114faa5b620fe7f
+[1/1] ARM: dts: microchip: at91-kizbox3-hs: consolidate gpio-keys pinctrl
+      https://git.kernel.org/at91/c/215ba6848b4d564da38460779db7d754090a2356
 
 Best regards,
 -- 
