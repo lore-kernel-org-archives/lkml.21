@@ -1,78 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267003;
-	b=rIQDkEMZMdXDUZLhX/U5rBEe4MctrtX3D5J4VmKGp4pRKHIFRVvIu+R3FZtDKXKm6djF
-	 sZnbhFaXBYuvGsqPNV9dVOPQRL6/aku/W+KKBg+zLoG/8uQZR5BG88sWhvPpqvOwfzoib
-	 h2NNI1gHnQjn9UtOHpHNlrgd3yl6KwmKjmhYLv09JLM9jCEiNEOUQLljRBb6vWUFYGUaF
-	 /IE+HzcBI/Yfd1bjo+gsmPsc4hJDRLO2Q7GvsZLL+1bB7Socruw6aAUEAiBQeZ55/QrXN
-	 +D+RxXNg0Ko7eJJ61LCV2WJRdf7C7r4f6tkKkLDh3N3lgb60DHB32BD/iS28oiSHHBQ==
+	t=1797267011;
+	b=HIkOn6e0QUUeg7lm2Allc3NL91nckZq2sCo/hh0NCeIdZl5hJoWdNhYKFCFkMVN0qHNV
+	 mDLBY24nE50Mle3fUzdoWkWTZRTCBQ/bp5othQpR36zDECwS8ENn2I6zPm6G3MizQD33j
+	 O7+2rlbzEfG4LEaOdIrt/KzN/uhXb40qz5xuxBJ+56yPOwIzhFGgiLlvqq9ah7YL6T8XM
+	 rtkizDqo8ViKwy0iJ1ek8vhqahPBJhsa0H2qrHvLqXJbvjaSZIlnfyac8fu7hhWr+dby2
+	 ucgzB+umM2xYVUYH9544xaIlil8q4+d2kpnh+RkbOtyk5yd5S+fQ7lDK80Xp5iQzWAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267003;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-ThriftRelayHost:Received:From:To:CC:In-Reply-To:References:Subject:
-	 Message-ID:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
-	bh=SXYnDomoMZh5REn8wN/zqIxXXjtMaUguwq1ZiAMuYkk=;
-	b=odeLOUbD1oc6CtwqgQemSzpfOUIOaja3SRZlXPPstLEy6pioK/tFloT+/ny+Gd/Wiveu
-	 7Jozdz1dM+NY1Vj0o0QwfrdejEHvIYcD49kDw+jeM3KHVQlsC1E8m3jn4uk5MrtVW3cF3
-	 Zq9+sioK3wKqKLbx1+8+GALXRVJqqiEf1V82M4OWQobKC5MtAAMizTttpiWkYztqajWUY
-	 /y8BbNSquqAzalcNrso/qM/QGM0BHs2ePj1FYrIHKgN56ANvadQepLZP2J61aD8Ql7QRv
-	 7T+VNmCFygpjtvCuGeveDkaUQLb6kkCOQ+KQmckZ7skdkOPcDZUe293yn61D3ARZ3jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267011;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=8IN2iOHZwBDTY9FFNQ5zfTMtmk35gjEYT7JfpvFyoGg=;
+	b=O5nzE24ZjLksaeWuj5OdE8KikuG824EltOkYphQD0c+kFMUJMHTRTh9X58cVHFpD8ud1
+	 TEPhM/hjwhbVZqNNyVPqf349ZSb82JouRdytMV3Sth7drGvZPMzA+iUvjmLY6J92jEfxT
+	 xUy0j6xoBn11DEV38Gc+QquDoKOCw8oKq9cvPubgMLUTRKmADtj0fMTyJbbQ7aDYvHkV3
+	 +dsOeQGueYEZcfb1kZ0n4TIDVEJ7sh9mo0U1P1xzswJ4InkF5pnQfa2c+/370/q0157sj
+	 UqU2dWxiojKx9Maqs/IML9aNo3mv7RRd+xCDtB+jKa4VxN48QzetYlTvamRunj8Ui8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=MUORseVI;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kLKxRBpc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4B1A606A686
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:50:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4B1A606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D3A606A684;
+	Mon, 14 Dec 2026 16:50:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=MUORseVI
-Received: from pps.filterd (m0109334.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEG9xB41287617
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:50:02 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=SXYnDomoMZh5REn8wN/zqIxXXjtMaUguwq1Zi
-	AMuYkk=; b=MUORseVI8XlvJEZFkRuoMezAOApC1RPPFfzMMyat0OaeifmippzHe
-	btupDsH9iXM6L+ZnAadUqWTnceMBgKAiXkWrL2FG1U3p/IaXUrHSJLnhEqnFfrhz
-	kvPgqQeFJFd5wPcrrNWiWK48Hi2mLHwdgIWWhwAs57+FFHiB61dkCoN68JNrAw6b
-	KH6Fv2jspJKW9sKUp/DgFBeU0ZVRYJUEOdsvYhdNRyBUuVwSp/yl5wDjs28idUTZ
-	/m/w+Vk468NZyrSSFfM9nFQYqEo50uMB4Ny+z5BmXgj7l0gaXQrbQjuUsU4ILX4W
-	9kHIERQ/sXM4lbRfPE/xLPEq0E15DUWmg==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jh6ekhqy0-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:50:02 -0800 (PST)
-Received: from twshared116698.16.frc2.facebook.com (2620:10d:c0a8:1b::2d) by
- mail.thefacebook.com (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Mon, 14 Dec 2026 16:50:00 +0000
-X-ThriftRelayHost: devbig197.nha3.facebook.com
-Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
-	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 227FF30AA4A9F;
-	Mon, 14 Dec 2026 08:33:46 -0800 (PST)
-From: Keith Busch <kbusch@meta.com>
-To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-        Chaitanya Kulkarni <kch@nvidia.com>,
-        Weidong Wang <weidongw@illinois.edu>
-CC: Jens Axboe <axboe@kernel.dk>, <linux-nvme@lists.infradead.org>,
-        <linux-kernel@vger.kernel.org>
-In-Reply-To: <20261210-kbug-l2563-v1-1-74034b0a3e56@illinois.edu>
-References: <20261210-kbug-l2563-v1-1-74034b0a3e56@illinois.edu>
-Subject: Re: [PATCH] nvmet: read the subsystem pointer before dropping
- nvmet_config_sem
-Message-ID: <179726602613.2108814.12975741725909121615.b4-ty@meta.com>
-Date: Mon, 14 Dec 2026 08:33:46 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kLKxRBpc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 586BF1F00936;
+	Mon, 14 Dec 2026 16:50:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797267011;
+	bh=8IN2iOHZwBDTY9FFNQ5zfTMtmk35gjEYT7JfpvFyoGg=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=kLKxRBpcPe578KR+5H+HCMzvoz8M4G1nefX6lsaQ3j4O1x3yYHG14YzBqNTerf9mK
+	 WUYZTvkxeKm9bOVeC+m3Mw0H/+LW1fzof1RjLBm++T/tKvEfPT24+DwHdsW7sCTZhg
+	 XQD15DycXd+7Ol0+9DtVsDERZr/kNd4DP8i/tO2/zvGJWvYp5a4D7XFz/LlVJcxhnh
+	 mDPzuhDUdt4r4aWRSyJvBZp26rwldQWYxIiLewmEyBwZiYN9Hdx0n6qA/D/Gu1aE1r
+	 aS2BVqfXFIC86A+V55augKXoEZzbn89wK/aDSuH3cZsLXwwXwYfuYQRvPgPG65Atq1
+	 iJLZ1f3VnYOTg==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id 1CECBCE0A73; Mon, 14 Dec 2026 08:50:11 -0800 (PST)
+Date: Mon, 14 Dec 2026 08:50:11 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: KunWu Chan <kunwu.chan@gmail.com>
+Cc: Zqiang <qiang.zhang@linux.dev>, dave@stgolabs.net,
+	josh@joshtriplett.org, frederic@kernel.org,
+	neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com, boqun@kernel.org,
+	urezki@gmail.com, rostedt@goodmis.org,
+	mathieu.desnoyers@efficios.com, jiangshanlai@gmail.com,
+	linux-kernel@vger.kernel.org, rcu@vger.kernel.org,
+	dwmw2@infradead.org
+Subject: Re: [PATCH v2 03/17] srcu: Try idle expedited GPs in the caller
+Message-ID: <cd090c71-29e4-42dd-a4a7-9f82f6e89b65@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <20261211135630.1294602-1-kunwu.chan@gmail.com>
+ <20261211135630.1294602-4-kunwu.chan@gmail.com>
+ <2faeb458ba11ed1e4434eb2d26bd946b3a81ce51@linux.dev>
+ <CAN_Opa8iGu-LY+-u8HC-9ub0YKkCitR=ZTj0qfd-ZAL4UU6-Qw@mail.gmail.com>
+ <9b10384c-21c3-420e-b1de-4f2697188c19@paulmck-laptop>
+ <CAN_Opa9atQrSWXwNgAhehtbFjm8=tHKrTqXK6+HkhLujYmffog@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,46 +70,110 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.13.0
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2NiBTYWx0ZWRfX9iZoVeWdKV3G
- zp06CodEKPxwmWeK0m7U82NhdzIwYvCRDvN5BoE+Pm+XDYerCvxaQAjGlOBqRoMG0ltwP387w9N
- jHCAcGGbqZLo3LsZP4sf7khoL9BPFq4=
-X-Authority-Analysis: v=2.4 cv=Ut72pOwB c=1 sm=1 tr=0 ts=6b201e3a cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=crHB47gyY4rKiduisYu9:22
- a=VwQbUJbxAAAA:8 a=FZkZM2evt9gJDU4wo3UA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: MotC06XzJeB1GvbGnBTuuQ2ai-3qzHVM
-X-Proofpoint-ORIG-GUID: MotC06XzJeB1GvbGnBTuuQ2ai-3qzHVM
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2NiBTYWx0ZWRfXziw5egcsNL+b
- 6mcbKuYUqpubkfjDin+eHZBRUQJWUjn9MpuMHtgnCNGjViyG3O6msVzosccJOzp6ayQge8ye8pm
- thrT0ofDi06+XjrjTot2iKcW3DBcOTPx6FRLBuX9zqbJYwm+nx7I8wIp8Me7FIKpqbBpS4nvImO
- jyL4sxaEYdQFGScaokWUg300iJ+MxxCuK2Q6StC28EacJPPZRiV3sl0jwb24gJJYA683hANQiTg
- XCJlCnftDYb2E3NG9tQTE3HNeuFFNf5QYZolE0ofqt69zznh/cxZgnpceEN2EEzoAfgdcsIpPMF
- KFjATEuocqbFst4X4EjQSe2YOIr7/pkIJCx0qEnqUbRu9oT27BnhftCe+DHHUMiUq5Tx3G5sz8K
- xLjMMa1Qv30bqtgklFvQjmICVQ814e08wQy+LWtf5csXEEj3qYSnesJo4/brqYSVkS/7BBC3ZSG
- Ls6cacg0hB2xElGcuHA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_04,2026-12-14_01,2025-10-01_01
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAN_Opa9atQrSWXwNgAhehtbFjm8=tHKrTqXK6+HkhLujYmffog@mail.gmail.com>
 
-On Thu, 10 Dec 2026 19:17:53 -0600, Weidong Wang wrote:
-> nvmet_find_get_subsys() takes a reference on the subsystem, drops
-> nvmet_config_sem and then returns p->subsys, which reads the
-> nvmet_subsys_link again. nvmet_port_subsys_drop_link() can free that
-> link as soon as the semaphore is released, so a host connect racing
-> with removal of the port's subsystem link reads freed memory. Save the
-> pointer while the semaphore is held.
+On Mon, Dec 14, 2026 at 02:16:52PM +0800, KunWu Chan wrote:
+> On Mon, Dec 14, 2026 at 11:59 AM Paul E. McKenney <paulmck@kernel.org> wrote:
+> >
+> > On Mon, Dec 14, 2026 at 10:28:14AM +0800, KunWu Chan wrote:
+> > > On Sat, Dec 12, 2026 at 11:15 AM Zqiang <qiang.zhang@linux.dev> wrote:
+> >
+> > [ . . . ]
+> >
+> > > > > +out_reschedule:
+> > > > > + /* Only the caller that started this GP can register here. */
+> > > > > + init_completion(completion);
+> > > > > + sup->srcu_gp_waiter = completion;
+> > > > > + /*
+> > > > > + * Queue the work after dropping the domain's raw spinlock. Both
+> > > > > + * mutexes still protect the handoff. This avoids the irq_work
+> > > > > + * relay, which can wait for a tick on systems without a self-IPI.
+> > > > > + */
+> > > > > + raw_spin_lock_irqsave_rcu_node(sup, flags);
+> > > > > + delay = srcu_get_delay(ssp);
+> > > > > + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+> > > > > + queue_delayed_work(rcu_gp_wq, &sup->work, !!delay);
+> > > > > + mutex_unlock(&sup->srcu_cb_mutex);
+> > > > > + mutex_unlock(&sup->srcu_gp_mutex);
+> > > > > + preempt_enable();
+> > > > > + wait_for_completion(completion);
+> > > > > + return poll_state_synchronize_srcu(ssp, cookie);
+> > > > > +
+> > > > > +out_cb:
+> > > > > + mutex_unlock(&sup->srcu_cb_mutex);
+> > > > > +out_gp:
+> > > > > + mutex_unlock(&sup->srcu_gp_mutex);
+> > > > > +out_preempt:
+> > > > > + preempt_enable();
+> > > > > + return false;
+> > > >
+> > > > Do we also use 'return poll_state_synchronize_srcu(ssp, cookie)' instead of 'return false' here ?
+> > >
+> > > Thanks Zqiang.
+> >
+> > What Kunwu said, nice catch!!!
+> >
+> > > Paul, could you please fold this into 03/17 on your dev branch
+> > > and add Zqiang's Suggested-by tag? I can send a fixup if that's
+> > > easier.
+> > >
+> > > Suggested-by: Zqiang <qiang.zhang@linux.dev>
+> > >
+> > >  out_preempt:
+> > >         preempt_enable();
+> > > -       return false;
+> > > +       return poll_state_synchronize_srcu(ssp, cookie);
+> > >  }
+> >
+> > I am curious to see if my testing will cause Zqiang's bug to happen,
+> > so please fold it in and send it in a new version of the full series,
+> > along with whatever else shows up in the meantime.
+> >
+> > We have plenty of time, given that Joel has already sent the pull
+> > request for the upcoming merge window.
+> >
 > 
-> [...]
+> Thanks, Paul. I'll leave some time for testing before sending
+> the full v3 series.
+> 
+> In the meantime, I'll fold the cookie recheck into 03/17 with
+> Zqiang's Suggested-by, test the change here, and address any
+> other issues that come up.
 
-Thanks, applied to nvme-7.5.
+Sounds good, thank you!
 
-[1/1] nvmet: read the subsystem pointer before dropping nvmet_config_sem
-      commit: 7adefb8156e8e3879e868c6c320070fd01c1fe50
---
-Keith Busch <kbusch@kernel.org>
+							Thanx, Paul
 
-
+> Thanks , Kunwu
+> 
+> >                                                         Thanx, Paul
+> >
+> > > Thanks,
+> > > Kunwu
+> > >
+> > > > Thanks
+> > > > Zqiang
+> > > >
+> > > >
+> > > > > +}
+> > > > > +
+> > > > >  static void __synchronize_srcu(struct srcu_struct *ssp, bool do_norm)
+> > > > >  {
+> > > > >  struct rcu_synchronize rcu;
+> > > > > @@ -1716,6 +1856,10 @@ static void __synchronize_srcu(struct srcu_struct *ssp, bool do_norm)
+> > > > >  }
+> > > > >  might_sleep();
+> > > > >  check_init_srcu_struct(ssp, false);
+> > > > > +
+> > > > > + if (!do_norm && srcu_expedited_fastpath(ssp, &rcu.completion))
+> > > > > + return;
+> > > > > +
+> > > > >  init_completion(&rcu.completion);
+> > > > >  init_rcu_head_on_stack(&rcu.head);
+> > > > >  __call_srcu(ssp, &rcu.head, wakeme_after_rcu, do_norm);
+> > > > > --
+> > > > > 2.43.0
+> > > > >
