@@ -1,86 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.159.188.251
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262417;
-	b=Pumas+unjTXjwIZtG5iYGFanFkooRnaY3oIMj2tbjVq8DqfW42WRnye7aiN7o/flCAZh
-	 4LmhIpproe2C0tVDdMT5maCNxc11ymWuhtMbnSNs4GbL1nbM8MJBkMFXlY5OhJMbitq3E
-	 Wu2VWmdPuZ+to9ootW+9HbYHu+EDrBrQogdKNiIUP1MKFM5Ob9ycgF7pnkwrP6dcVD9aZ
-	 oaR/jaHCFmxDKGBxGKIL/4/hcS0kcy6ss3YYdA+lYNmv1uXUmvfBQbpvptEASZHR8W+Co
-	 Bg6BbT4A2zB4n8r+sbhTEGEI65dKfVJp6EWyKwMZo3VN7+O+ncnboh0/nlqPHMCaIJg==
+	t=1797262473;
+	b=2RFdn7q1chCAXX1TzSs/hJt8oLZ4KS+QUgC307ZgMoFVUIOpkox7u7fFDpjCRCkCX/cS
+	 v3L2TylUBA/Lu0UBIOqot8pV7Toc0b9tYuamjgdmkYSV8DiORLKH4l9c26C/UfWBAVUHf
+	 JE82micPiDi+IHYg//r4t/3R3NXuoQi1OGtfmtfCvrnCX+Ztmiii5GR522lKK+Wq4RAoM
+	 4kwk9O7XbMtLBnmcran9Yqro/sjCrEzfY+TMHUUNItc6P1BIs/73yPDSStlG4TzUx0ji7
+	 SJwquDuS14QRKcIYAk2LKffR5UlLTPxKEcCiA3nDnSH8CurKLMeIK/dXlrh2rahGoOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262417;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=GL2hLhpMu8F2dWPjxVIKEI6V1XYxtUgKF82lgGZbCl0=;
-	b=LTMWdxNvX/9zHF3lrCrRddcc2RDjsT/R8GbYVEVfl7A5vsBnwS1sLS7qzlvB2glHLwxn
-	 lSL1AoZRNZEVJgIJK4E+VB8Np2SQpJP8nS51KPr3r6DkM/xYPRffZvZ+lcGzufHtqnbWQ
-	 yujTc5DSOzlTCk/85V8Mdx/jKlQ31hiQpdbqr0q0PQ7H9RaM4V5m/I6AcUvHOnyq+nLtP
-	 srTF0SVSSBCzy9OSuBSONQ7tT2d26NfqyFG/yMDUISEMWm8g+69zWlxbk4HBsf9uhqrt8
-	 1sNfn9ADojTkNTPK8jvTvb/0XBRi9aRDfKhPEp+L3tP9fwktbrE8MFQpSl28USphLOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262473;
+	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-Get-Message-Sender-Via:X-Authenticated-Sender:X-Source:
+	 X-Source-Args:X-Source-Dir;
+	bh=UY3xj0Lj5SfUT2dDyXbnx9wvCtDMLt0aIDZnGHB26FY=;
+	b=QI20dtb58XXrBtR9hyfbY2ZFtpJ83uwy8oXyfcjD8tUVx0tCNzjN0gCZ2akjtYxuUNdb
+	 /avsZ/ogjkF6vAsex8VJb/+0mxJHr91ASVuF6kScpshcZRBHvRgGDVUSu/M6Nc/BxP6/y
+	 WsSL4kTv+7No+1FPSoZePpZPx06MTZXAcfLTo+wvp4ube/Bb2ppB8w36Y/zuqqzA+XZ11
+	 tVQeB08kylDVAoAY2Z34iQrMT+8IYclowVyngTo0QPX9YRyznujcsiY6uysSW9d1YcxX5
+	 B1c/+UX8ELSE0CnFFQOMdxon5SVrb66ANF/T8dCsiSDmigyGs2IPSidNCDmMIKZYW9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aLiMofx4;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.cyber.gouv.fr;
+	spf=pass smtp.mailfrom=oss.cyber.gouv.fr;
+	dkim=pass header.d=oss.cyber.gouv.fr header.i=@oss.cyber.gouv.fr header.a=rsa-sha256 header.s=default header.b=C3yLfzd4;
+	arc=none smtp.remote-ip=51.159.188.251
+Received: from oss.cyber.gouv.fr (oss.cyber.gouv.fr [51.159.188.251])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2BE8606A32C
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:33:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2BE8606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE867606A31D;
+	Mon, 14 Dec 2026 15:34:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE867606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.cyber.gouv.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.cyber.gouv.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aLiMofx4
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so35764655e9.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:33:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797262415; x=1797867215; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GL2hLhpMu8F2dWPjxVIKEI6V1XYxtUgKF82lgGZbCl0=;
-        b=aLiMofx49miJY6pbErkye4njdAQLSvMKK86uE7ReqrtzEa20/zQp74PgY40AmiggcY
-         3c2Ppj+xlfw2PAukbrWWM8dtjYfix2CMa/cBaRs7sd225TeWEVG+ExSFESzOEGl7BKEL
-         VTPnJICMA10IcoZcik0mZScH3y90Di8583ru2m0lQhN7eHhcHuLIs2UwVqplnlAuRMi6
-         +NzYeRbObuWO5jFIk4DKp1LAGShXz7kQF8NhgoSYEyIF4JkR9TMc22uGFCoOUigZaSwp
-         uik9qFiqjuCo9fHylmqrUtE6gHV55b4SI6BNUYJb4qzxpavUeuuQA9in4uqODQ2IfKEE
-         IH/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797262415; x=1797867215;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GL2hLhpMu8F2dWPjxVIKEI6V1XYxtUgKF82lgGZbCl0=;
-        b=o0kG1iWMVPswhQbQ8M74IrTXS5A1y2Tt5D32b/F4/syqRHhzCB5aSeztHjyjok40hr
-         6vmA+R22r6wXV31QNrhEUZj4kokGd99p4vi64ce+rlFLiy7WwYu9Lye0ikF9mVMnZu95
-         RxJo76BhXCTUUB7qV/i42mMGVXDWKpwfjeGgxQEHDNvrmW03rHSB3CqjyK1PInBOMMYl
-         omlvwZfdC5wLSqq+q1Kgo53WyKPkdHDI+VlEc828ZOrYT06WuAmHigwvEGTzyrdlKUyr
-         Au/JH+2y5GBwLxBAS30/PZEb/QsNrXbCXf1P51rlnq0y7HBrR9fqg5fjrndISmuvLSvj
-         nZPQ==
-X-Forwarded-Encrypted: i=1; AL+hErEa003gG5Y0bUfQlOGNPzdS1kxvLs6BQgGfzpeGrVn9DnG2k+GGOwn4iVFOKDTR9iH0EIKh4uueXMR+OWA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/TEB1BzN/EXW59LW1tDxT9/SRtaEjyNSasZLZ7MI86dHiudjPl
-	OZcx1Vz2TwGmyxmgzKQeGRWl3AbuwJnOTx8h2m6H6YNTt9oilJ1XY3ENPsQVD2fhEIU=
-X-Gm-Gg: AZFdTZfc6yC36DVvpgkQ9FFZ5MxSlJINjDOiwK/WepCn50XvQX1/Lc7Orh155f50QnB
-	HnRYqT5fFUxbDep9MeZO+pTeZQDwjyIFG+VU28BIUStyKfiKKNDoEyE2NyIiyfAVlA5WbysEhtn
-	jBz/yg+8kqmc//MnkixxmtbO6sEEc2on4KdyJYeyc2OtQ5oP2wUcZOb3HhBj9CCmWU3lxTT5iQY
-	MpXFAO2SlsInNZcMYZTYKI8CqVA1o55xuLAVcKqPgzUiUFF0yBsjISFkpix6rS/ZKxs4LuFPde8
-	jtpc6xsyvHO/S4S7mewtJlzNJqJBFqAuYHObstm/MJFXhA+0SwTCQCzyyPvC46FYVOgnP3tPdCI
-	Fe52hjjHoOiBeGG8Z2KKShAox3gSUPu4MSE62M3LbkuI1Jx1kldQtTB/beTw7QSIjTFShsF2lHm
-	ZVz5KUDsXaYSY/Ou4ckazkJC7MgHFxwIBcaw8KpUGdCTcjGGohwM0D1sdE1tdpIKXgcLFeqXxbt
-	ZlzY8ovJEhhIqhrzxrKZyiRUyVSVRa8o55wk8Ru8iFLgu821WItxBmRreuQjC6O1zdE/zfQJBwi
-	dOSkJQdhtPbe2VcaQ2ZhuV2Wi30eHeeXKzJ55JErKwzB5Mnf6A5hQ5/ul1L90lU=
-X-Received: by 2002:a05:600c:a11b:b0:4bc:549a:d4b with SMTP id 5b1f17b1804b1-4bc549a0fe6mr79871415e9.14.1797262414842;
-        Mon, 14 Dec 2026 07:33:34 -0800 (PST)
-Received: from [192.168.0.167] ([93.107.68.199])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd89709469sm6449855e9.2.2026.12.14.07.33.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 07:33:34 -0800 (PST)
-Message-ID: <8d4971c2-370a-45a5-8d31-f951aaef3d1f@linaro.org>
-Date: Mon, 14 Dec 2026 15:33:31 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=oss.cyber.gouv.fr header.i=@oss.cyber.gouv.fr header.a=rsa-sha256 header.s=default header.b=C3yLfzd4
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=oss.cyber.gouv.fr; s=default; h=Message-Id:Date:References:In-Reply-To:Cc:
+	To:From:Subject:Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:
+	Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID;
+	bh=UY3xj0Lj5SfUT2dDyXbnx9wvCtDMLt0aIDZnGHB26FY=; b=C3yLfzd4SU+31zPeb0lAGKIlIn
+	ZWeDFdTurRn3nKehSDC9Mbrlc9lA16cfzEXrkDC2ZSAaSn2dPkhtKvB1Hu8kDQZSAb3qxyemnw7Ce
+	HL10VDYbAmcGMxAYhp5HxNz2il9Hiu2T6F8nsinSyciWtC8KkBeyEnStFgNtpLnkTp52RoRbrzZkK
+	+sz3u7gxReC0CL1xTSkIwCYBLQ5x7GjytjVmgMHJj38VQtHuswsJhM18/hUxgYAhQpRhX1Lobx9Ao
+	l/bfYoHFwwH6ivEL4VulBEoYWZvEv6R8TBl94IcJzanSLM1GBQAZCachAMsLE0ZmiQXuS2XEIuY+Z
+	bTshg8fQ==;
+Received: from laubervilliers-658-1-215-187.w90-63.abo.wanadoo.fr ([90.63.246.187]:39965 helo=archlinux.local)
+	by pf-012.whm.fr-par.scw.cloud with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <nicolas.bouchinet@oss.cyber.gouv.fr>)
+	id 1xd84G-00000002PSz-48up;
+	Mon, 14 Dec 2026 16:34:24 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,36 +62,147 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] media: qcom: camss: Revert to using sg buffers when
- IOMMU is available
-To: Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>, bod@kernel.org,
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Allan Siriani <allan@fatecpompeia.edu.br>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org, David Heidelberg <david@ixit.cz>
-References: <20261213-contig-buf-fix-v2-1-cf293a717e6e@kernel.org>
- <068091e6-1b7e-4ff7-bcb8-c032ee7a5af3@oss.qualcomm.com>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Content-Language: en-GB
-In-Reply-To: <068091e6-1b7e-4ff7-bcb8-c032ee7a5af3@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v5 8/8] selftests/lsm: add lockdown securityfs test
+From: Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
+To: Cai Xinchen <caixinchen1@huawei.com>
+Cc: nicolas.bouchinet@oss.cyber.gouv.fr, xiujianfeng@huawei.com, 
+ paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com, shuah@kernel.org, 
+ kalevi@kolttonen.fi, maguicai@kylinos.cn, 
+ linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, bpf@vger.kernel.org, lujialin4@huawei.com
+In-Reply-To: <20261207114433.2340643-9-caixinchen1@huawei.com>
+References: <20261207114433.2340643-1-caixinchen1@huawei.com>
+ <20261207114433.2340643-9-caixinchen1@huawei.com>
+Date: Mon, 14 Dec 2026 16:34:15 +0100
+Message-Id: <179726245502.18249.10059870315159407014.b4-review@b4>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3072;
+ i=nicolas.bouchinet@oss.cyber.gouv.fr; h=from:subject:message-id;
+ bh=4AYhq1yA+r8nVO2IPxYvqsotx1OGz7qDMH1b6bn/l68=;
+ b=owGbwMvMwCU2peIRu9mVXWKMp9WSGLIVeKqMRfjUt336GVX35K7Aw7myq96c5Xj1uV6MpfS/P
+ fuWlwEJHaUsDGJcDLJiiiyb3M71zc5VfuTyu+0gzBxWJpAhDFycAjCR5QEM/xMOetRtEpe34c+v
+ MFr6qHFFAdv341+9L+5eEdn/d9fbH2GMDN3FRjdOFlltflfVZ3F5Ua5G2gHWJU1Wu0xPPG42F6i
+ KZQUA
+X-Developer-Key: i=nicolas.bouchinet@oss.cyber.gouv.fr; a=openpgp;
+ fpr=FB48DC6D172A3DE30BA94B0DA548BF06BE454ED7
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - pf-012.whm.fr-par.scw.cloud
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - oss.cyber.gouv.fr
+X-Get-Message-Sender-Via: pf-012.whm.fr-par.scw.cloud: authenticated_id: nicolas.bouchinet@oss.cyber.gouv.fr
+X-Authenticated-Sender: pf-012.whm.fr-par.scw.cloud: nicolas.bouchinet@oss.cyber.gouv.fr
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 
-On 14/12/2026 15:01, Vijay Kumar Tumati wrote:
->> +    camss->has_iommu = of_property_present(dev->of_node, "iommus");
-> Should we rely on iommu_get_domain_for_dev() -> IOMMU_DOMAIN_DMA 
-> instead, in case the system disabled IOMMU using kernel configs like 
-> iommu.passthrough=1 although the camss Device has iommus.
+On Mon, 07 Dec 2026 19:44:33 +0800, Cai Xinchen <caixinchen1@huawei.com> wrote:
 
-Sigh, I should have just reverted the other patch outright.
+Hi Cai,
 
-You're right simply having the IOMMU in the DT doesn't imply its used. 
-I'll V3 this.
+I'm sorry I didn't have time to review this last week.
+I think this is going well, I still have few small comments though.
 
-I was really hoping to fix this before -rc7 but too late.
+Xiu do you have anything else to add ?
+Paul, would you prefer if we move those tests in a separated directory
+or is tools/testing/selftests/lsm/ fine with you ?
 
----
-bod
+>
+> diff --git a/tools/testing/selftests/lsm/lockdown_test.c b/tools/testing/selftests/lsm/lockdown_test.c
+> new file mode 100644
+> index 0000000000000..885c5fa5091b9
+> --- /dev/null
+> +++ b/tools/testing/selftests/lsm/lockdown_test.c
+> @@ -0,0 +1,202 @@
+> [ ... skip 39 lines ... ]
+> +	[LOCKDOWN_NONE] = "[none] integrity confidentiality\n",
+> +	[LOCKDOWN_INTEGRITY] = "none [integrity] confidentiality\n",
+> +	[LOCKDOWN_CONFIDENTIALITY] = "none integrity [confidentiality]\n",
+> +};
+> +
+> +static int write_status(const char *value)
+
+Could you name this function `write_lockdown_status` to keep it consistent
+with `read_lockdown_status` ? Same with other functions.
+
+> [ ... skip 14 lines ... ]
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static int status_writable(void)
+
+The function name makes me think it is a boolean
+returning function and thus the reading looks weird :
+
+Is status_writable ? yes -> error :
+
+```C
+if (status_writable())
+	SKIP(return, "cannot open %s for writing: %s",
+	     LOCKDOWN_PATH, strerror(errno));
+```
+
+Could you invert the return values so it makes sense when reading
+conditions (or invert the function name logic) ?
+
+> [ ... skip 24 lines ... ]
+> +{
+> +	errno = 0;
+> +	if (!read_file(LOCKDOWN_PATH, buf, size))
+> +		return 0;
+> +
+> +	return errno == ENOENT ? 1 : -1;
+
+Why don't you just return errno in this case ?
+
+> [ ... skip 12 lines ... ]
+> +	ret = read_lockdown_status(self->status, sizeof(self->status));
+> +	if (ret) {
+> +		if (ret > 0)
+> +			SKIP(return, "%s is not present", LOCKDOWN_PATH);
+> +		if (errno)
+> +			SKIP(return, "cannot read %s: %s", LOCKDOWN_PATH, strerror(errno));
+
+I think you could just call the second SKIP if errno is set.
+
+> +		SKIP(return, "cannot read %s", LOCKDOWN_PATH);
+
+IIUC the only scenario where read_lockdown_status returns an error
+without filling errno is the following :
+
+```C
+if (!len || len == (ssize_t)size)
+	return -1;
+```
+
+The error message does thus not seems to be appropriate.
+
+> [ ... skip 43 lines ... ]
+> +	int next;
+> +	char after[128];
+> +
+> +	upgrade = getenv("LOCKDOWN_TEST_UPGRADE");
+> +	if (!upgrade || strcmp(upgrade, "1"))
+> +		SKIP(return, "set LOCKDOWN_TEST_UPGRADE=1 to run the destructive test");
+
+It really doe not seem common to send environment variables to selftests
+to avoid them to be executed. I think I prefer the previous approach.
+
+> [ ... skip 33 lines ... ]
+> +
+> +	ASSERT_EQ(0, read_file(LOCKDOWN_PATH, after, sizeof(after)));
+> +	ASSERT_STREQ(self->status, after);
+> +}
+> +
+> +TEST_HARNESS_MAIN
+
+Best regards,
+
+Nicolas
+
+-- 
+Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
