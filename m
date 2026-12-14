@@ -1,112 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.0.229
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241839;
-	b=2GQ1tC2e+px3jHNFEo6YbxoLLbISsgUOqTeCQMwsLy/UxRnz32sRrxVrG/0moKx/1dXB
-	 1lfL9N87LqvpNlADwJv4JN3WEHvT9MGOErNoIYelCHXT7/6UkFBhrogsZ8nnRevi57IQR
-	 mC7dEMZoEEP3Xve7iXUW1fAv6rEQSgTKPZ0e+jAbhhN/oD6PM+8tCenfedeO3TUX6RRek
-	 buFZWEYGimVZZ8Yizg2jld5JsDTmxwkrSwfiG0IZOZ4Lzvh7WK39VtYc8+fQpgioBG4VR
-	 zTJwfGrcHGqCKgZyF5b5D546+bT1+YZc3RvsJVzdra83h9UM9Kmp7eLd6/OeJrsoh3Q==
+	t=1797241850;
+	b=sX0kqqzl2f54rYvKTjZyOi74JeLcRDrMhgZcDxLjbVZBSvdVEBDsqMxV4tAzEuLoxB9m
+	 t7oWpX52UQ4EECJw3lJWDXjbyUT5GW6oQzysxv6473tLirEHVftBWlin7zhQwv7rZBLge
+	 64Rnt9i6gxrP3jOxio+dopHMM6AJAvQw2HPIPC+7KK6mm1hqdtDVhFKz9ImEHxYOPFiSi
+	 FCliAwaoTszSiC8PfrDF5G+bPMECP3Sf/1Wy2TPwXftrdA6tMbh0p3PjVdPZ/baQvWKZk
+	 g0R+6Xxyb9w5Ij6pzp989+WKGzQPYmt7DGTlF6zNfdB9TQgFoJHBg7TdBMjbBz2UYoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241839;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=9nynzq+GS1TLZNVnCkBTPiD1U7Zp895pJItZLJK+ZJo=;
-	b=pHPUKU7RfXYypA8RAHEpMMxMYGqOTDouaO4OLu02U2U7mI+/81xIgK//qqLELlzpMKNA
-	 0Pt4lL/YwV7f9cBzPnYMMR4/B7/1L0o+dcQeWPUeNgtfLaMegfB+5fCg5jLMzL9G9r9V2
-	 8OsYDLdanfQhZ7jZercRq6CHwPWyvm8vD3wbN9Zix1g+EH/s4hW7BmLGXp2lPasJ+gJYJ
-	 2cb6DN4dKS0XlQS+drZVbDMzhwbAu7eXyRFylGlcwi7Xi5XUApF58GANzjom8fzpb4YLY
-	 2I7kgDrHT9LG8aXMHfKzjummlrWrOkCzdf6JqJaD6L4uHZmXWwdvNiaJuIHs7R1XvcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241850;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=cM/6Oioh/bzet+gtV4pe3zJ7ST8hdXSHUV4xhPRMmm0=;
+	b=q7nOxH3nqiKzkKabdw99q0Jxfo1nNOY6UdVIgNVYfQaVhzUFul/GhGR0Mf8RGp2GPmOr
+	 ED7jtYwT5+S4evvdR2J55BFfbhlmpr6dwf9knQZ+jgQW7qWEnieXv96Nhx1PonGVD22lw
+	 LGDvqjwsVB48HY3+9THBCjkQIRZ7zVLwf6Xa4NhN8YO8Pt7LmBkWDcAM2p0KUW0ei0aQT
+	 jAp9SFLmID5M2EPoJu1D3QQVx1feWwwqLOtbstMMmnzMxjYnxcw0dXqXayAfqGP2uk3vC
+	 T9reJM8xRXuLtfz/vRNoXUGQC60tlVm+DiBlHpbdmBiiWloNDpyJezhjoRDgjhf3E9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="O/bbhA+y";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aiCAfpgL;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=talkjune.com;
+	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
+	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=LJvKu8DE;
+	dkim=pass header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=Z+LHA0i8;
+	arc=none smtp.remote-ip=104.30.0.229
+Received: from a-ccj.cloudflare-email.net (a-ccj.cloudflare-email.net [104.30.0.229])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C68EB606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:50:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C68EB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D7DF606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:50:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D7DF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=O/bbhA+y;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aiCAfpgL
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE8BZVl1569090
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:50:38 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	9nynzq+GS1TLZNVnCkBTPiD1U7Zp895pJItZLJK+ZJo=; b=O/bbhA+yB2pQvcg5
-	BQtJ9my5lpKZ/j2RfOZTvGlW6S2UGG7+dgWvbtFixsQHiMYIelnR363zFXIs4b5p
-	SndqPcCNKBTPVeduiLdpXMhm/PhTetAIxjlZYPzFZV+FEAVFF3gbD520SKFqrNHv
-	zUPw2KbytGskRzvNQDi4cMOguBtEFuWis0wUl19pd3agvOyw3nYGvx76GqIc8UkK
-	CK5yZCooqYqyxAgsliXWjDzbrS68YgNpBl4JzvDWMK6GqwT4aWGdZ4cVcIGHlm0v
-	CQI/jjvanKlQvUA3geu5RoyWOn6A7cCleJCtzP/sZQn0OXXbrS8z5w63hUM6OqTW
-	4vv1XQ==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjcqw0d2q-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:50:38 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e6cea06b1fso2513439b3a.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:50:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797241837; x=1797846637; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9nynzq+GS1TLZNVnCkBTPiD1U7Zp895pJItZLJK+ZJo=;
-        b=aiCAfpgLJ8M5lSCDa+XCy4Kylg24Bj8+eMu22lovtoz3KioX0AmZgeGt53C3cgbcqv
-         IkD9Nj9FiEWcGTiaSoQRmxwfvNSL3skgDrzPZfGiisNhXCpPAmb6KdyB3Pn63cIDFvzX
-         vzoEcZrcS0fEZjG39+qO+WF5rUW4jUk2dWufN3OAXdSO4NNl15iPA7fe9RMzMmCru9Z3
-         Ng6ly5gm5Sr4KuLusjkNWY3zkgW+UEI7PYvI5I5W5/02u6iTwEXH8HBmrCyac5lPAaUU
-         aORfz1NV+uDn09OOA5oqiKMX7p3iEmm+EE7LvhLQIFbOIU/Ydzvz66sj+se74GKo2x6N
-         vffw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797241837; x=1797846637;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9nynzq+GS1TLZNVnCkBTPiD1U7Zp895pJItZLJK+ZJo=;
-        b=bzl2kscoyW9OqlMADgB/RZOFjroSl/JkCi0yhho1lc34+Me9nJw4YPKV/MZeP0cATm
-         81T9LUaljMpKU6cLZkmOnG9UH2k6Edx8X8M/MNuDZio5NigMW40jDZMc/va/sD4MYE1D
-         jRpzitd3GyMlzKzXZvH74jr/e5OoVb4jpBe69d+e1uXrmeap1qrYz8rCmSctQOg6om36
-         9c674ySAsoEAkcSWBJAGPbiEBJeAwZKgSoQCTvqc6XlcxCfJC4d/xEBu0uN2mK6LSkdY
-         OUeUTpyXAc3cuS9y57QCC7scTsLYBJY8VKC4CBCfIr0rFg5/vRMmBszeI7BnuGf4/3W0
-         QGqg==
-X-Forwarded-Encrypted: i=1; AL+hErHokzWibPXZtsbz1A9CUMdg6nI4lJtt2Sg3hIgIURnMfXHsTL/N+NirzITgQHoCbLSHiY1kWK+YN9zRYgI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGJnot9UCZfH+dVQO9h1j4poEq2R31D29+ynqsxbz7VPf0vgUs2
-	1egkI/t21yPm1udACgwDDur/9Tg3Mrg+JovWpOBL9TCx9JIWIMwt0fg22Hj3djSikttOS2Lioo8
-	Kx+oOt30dgFAjmN5w4dbfTtDf5mcEssxhWtqUGt6+lqOKLdt8K33mY3dPhI7+3GC0l6I=
-X-Gm-Gg: AZFdTZdNOinBToO6bkRtz5CRySuJSxujnkHuFfm3rMOAj2NlzmrOkP8X0h0i99aInIW
-	8LPKXF2CbEW5aYNuvkJsMkgrF6Hrk3KEgKhOIqAdkMqVKlbhE5Kvnc0XY2RZn+n7Xv+TSrEuKw5
-	FwoiTXWDBmJuAVZmBndWR+BKdU+gZ41D9kBJt7zbxf0AhxoCk1EyBrmZbONmOgv/NtCBWInWMHo
-	dP/32jLP30lMkvGTYDQboXb0UYuzPWoTR7icK/YR1rA7aycHfHih8EHC1UQc1ytuyNUwB8Y/rp5
-	OwKu/nzUDqTIPlQiccEm3T0o5vIJ7KNoCr5RpYLPMV4A+pvD+M8/M289ZPQ8Vat9PNYmZj2WmlS
-	TSWXYzzr/gqZd6vuNkSeCaZxmRAa/89AFbmYAHele9JcPDHQ7W9pO3rvU8ucmXsmBk98urnE193
-	AtkBvV
-X-Received: by 2002:a05:6a00:2e02:b0:89e:b291:89c1 with SMTP id d2e1a72fcca58-8e984cd40b6mr5537423b3a.53.1797241837436;
-        Mon, 14 Dec 2026 01:50:37 -0800 (PST)
-X-Received: by 2002:a05:6a00:2e02:b0:89e:b291:89c1 with SMTP id d2e1a72fcca58-8e984cd40b6mr5537405b3a.53.1797241836997;
-        Mon, 14 Dec 2026 01:50:36 -0800 (PST)
-Received: from [10.218.25.112] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea4564a883sm3103200b3a.47.2026.12.14.01.50.32
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 01:50:36 -0800 (PST)
-Message-ID: <7053f7de-291b-4bc3-addc-3cf61a4883bb@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 15:20:31 +0530
+	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=LJvKu8DE;
+	dkim=pass (2048-bit key) header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=Z+LHA0i8
+DKIM2-Signature: i=1; m=1; t=1797241848; d=talkjune.com; mf=PGIxYXVrYm5q
+	b3U1Y2Eya3MyaDZ5aTRhcHZpN2djZ2phaDRzazdnYTRhc3ByNTRyaTM1MmFAY2YtYm91bmNl
+	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
+	cf-bounce:rsa-sha256:AyODhsQPPureiX9J+HFIAACytY5JLAJSqWxRWfwe9n4jsZmrHzlI
+	Z+7Eo2Rd53vJ1qJ0esNOeQacau/yPz9t67UIjqtLQCkPfhmCTd9AIi6vpT9wPC0k/umPo6u2
+	FIdlCjquXDmphXTsB9Of4TYxKcEUK8QZe0HHHZ5tH2K21ADZo5S1jmmnTznsw80oXCySdqQr
+	6mGui4rphyEpw69FuPevigzCiMk+MwWNobtPqTDlwRD3Z1G3hMXqz+1Vws1vYY3P+3rxPfMX
+	MNCymyn4FXd+NB/FLZyTw/cUhQSxvotL+jUEvErExO6iCHi3CM+w+gc9loCqtBS8c4XY0ran
+	8Q==;
+Message-Instance: m=1; h=sha256:BDyf6bgzktqaxfriaX2WPep5g1doQt21ugfueVdw
+	6l4=:kCK+w1qztLzWN4QA/CuI/8UfUJFCocXZpL1zQnOSugw=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
+	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1797241848; x=1797846648; bh=
+	cM/6Oioh/bzet+gtV4pe3zJ7ST8hdXSHUV4xhPRMmm0=; b=LJvKu8DE3D5maH43R/4b9Aro3+H
+	rulmsLfaCjDnw8v1ik0Arz0sx+K/eC02ES5OcdBbbpt8dWZLLeNvdD0HtrNU233W3lVgXoFyrYC
+	HT5ycR3Q0C76tbNM+2tiFldA3W/wBt4yCX5IE2S8cHd7GsGfU954+W6NNKv1Cd0lYaEL9DSXrE6
+	6QssmzyMZZf+RoV6/aqp01u8GcKOdIRg/Qm8C2LBkTnNI61pYsfJP0dPIA4FFBZOVZALxrhaP3w
+	wJ6OXPmxaanNaleh0Bf+HyYezOwigh6KUR1lCKN76W0N2Mri1+Vek0lq35c3c/NimVp1Wk6/WIy
+	K73g5tx7ruqJEQg==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; c=relaxed/relaxed;
+	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1797241848; x=1797846648; bh=
+	cM/6Oioh/bzet+gtV4pe3zJ7ST8hdXSHUV4xhPRMmm0=; b=Z+LHA0i8GV+sEZBFj1CvMKpABdz
+	jIx5rlgJlGMyRf/SWLtn1lOKn/inj6dwloJ3IKijmQABQYHNR0tdJaxZqOC/tCweh0lAoKxJMAu
+	hker4+2Eyhlo0wk/YxhoQD87e5/UJuCCJl958BwcO8TOUB3raq4z9cW34pR3ObnARrrA1g00fcG
+	d31UsVcmGsu5f7KN6yMQndBN0iDmuI9PSvEuefc0TT+RBVJX2dMgTGOAH3Q2L3VqlhVSnLEE3DD
+	50xBv5nHxaMLjM50yrh9mROe0AvTAEJrmFzuCMbYzCy9FVwiyuV87Rmkw+3rdtByPRuxwF1Dy53
+	KsP/SpJIuJMrlkw==;
+Feedback-ID: talkjune.com:5:3:Cloudflare
+From: "Mar Dominguez" <mar@talkjune.com>
+Message-ID: <cfXwurAaPaXpDqb5k20jVu77yD8mZKcTwI6o@talkjune.com>
+Date: Mon, 14 Dec 2026 09:50:43 +0000
+Subject: [PATCH v4 5/5] RDMA/rtrs-srv: read the message type and usr_len of
+ a request once
+To: "Md. Haris Iqbal" <haris.iqbal@ionos.com>, "Jack Wang" <jinpu.wang@ionos.com>, "Jason
+ Gunthorpe" <jgg@ziepe.ca>, "Leon Romanovsky" <leon@kernel.org>, linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <zmpgofQkCOtOIrcT7sR8l11xAqG8ktqrwjRI@talkjune.com>
+References: <zmpgofQkCOtOIrcT7sR8l11xAqG8ktqrwjRI@talkjune.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,75 +88,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH V6 2/3] arm64: dts: qcom: monaco-evk: Enable SDHCI for SD
- Card via overlay
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: dmitry.baryshkov@oss.qualcomm.com, konradybcio@kernel.org, robh@kernel.org,
-        krzk+dt@kernel.org, conor+dt@kernel.org, mani@kernel.org,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, sarthak.garg@oss.qualcomm.com,
-        pradeep.pragallapati@oss.qualcomm.com, nitin.rawat@oss.qualcomm.com,
-        shiraz.hashim@oss.qualcomm.com
-References: <20261105101955.3732723-1-monish.chunara@oss.qualcomm.com>
- <20261105101955.3732723-3-monish.chunara@oss.qualcomm.com>
- <axMafWsx1yK6Wfc1@zenbook>
-Content-Language: en-US
-From: Monish Chunara <monish.chunara@oss.qualcomm.com>
-In-Reply-To: <axMafWsx1yK6Wfc1@zenbook>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: 7FRGRvXtT9XBRG5ICGiv5MgG3sV3CEc_
-X-Authority-Analysis: v=2.4 cv=LvoHWXdc c=1 sm=1 tr=0 ts=6b1fbbee cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=ISnrlQgaCVGRGYcWUn8A:9 a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10
- a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-ORIG-GUID: 7FRGRvXtT9XBRG5ICGiv5MgG3sV3CEc_
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAzOSBTYWx0ZWRfX4IwNn+jGirFk
- BiBo74XwfMPZF81WBzbtFEccwoelzypiKY6ppG0MpI6zHddQzB3+JfA4f15RwVwOclzhp6IFVaF
- elJENsZwFnxMqtEjnIF3AfzbDLcc/77BXcN59zsw8uG76fJirvBFL+NP0txND/y3pP4cbc7Xjss
- mjOegyn2w/jVjRay1MV2UUUPIlPCO2CQcNDSQwfmmp9skJ9x+jTi/ta59GeA9rP51RNTVdGy/Na
- 0rCM5mwekFtvY63uKl6yw4WV+he23EFA82bpYZAdYFCStDah63VAAVq8ISTBsoSTnyyJOWMF2d9
- HNDUjg59tTHKjiWOwUTrimO819BJEf+qzJJDSc/cc3SrT6ui8+69ajRv+VcORp3yk5hFSu+iWi8
- vs7eB8dwetuR4X6JeBDQw0spwROjGQIoLGt3G+15tUjuqkRBxN1rwOCInFiGPBCoQETZ+bcj8+I
- Fv+F4m+Y1zt9oDCvZtQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAzOSBTYWx0ZWRfX2NLOiyIKLOCK
- 515Y3BO/Fs6CfRRIwrdZXOicMKBgn0pK4nFkC/Q+QRzURQm4N3c1qq3MzD9YW/BxhHgHC0WzzEb
- Ydxw6HA6WhXMnRykmAkxDY69se2A40c=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 phishscore=0 spamscore=0 lowpriorityscore=0
- impostorscore=0 priorityscore=1501 malwarescore=0 bulkscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140039
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+process_write() reads usr_len from the header of a WRITE in the chunk,
+checks it against off, and then uses it again for data_len =3D off -
+usr_len and for the pointer to the user data it passes to the user
+module. process_io_req() reads the message type from the chunk and then
+picks the handler, the length check for that handler, and the text of
+the error message from it.
+
+The chunk stays writable by the client while the request is processed
+(every path of a session registers the same srv->chunks in an MR of its
+own that allows remote writes, and with always_invalidate=3DN no MR is
+invalidated), so these are not values the server can assume to stay the
+same. As plain loads, the compiler may load them from the chunk again
+instead of keeping them in a register, and a usr_len or type that has
+changed since it was checked defeats the check: usr_len > off would then
+make data_len wrap around and the user module would get a data pointer
+and length outside the chunk.
+
+Copy both out of the chunk into stack locals once with memcpy() followed
+by barrier(), avoiding READ_ONCE() on the unaligned peer-controlled
+offset (which can fault on arm64 CONFIG_LTO=3Dy), like process_read() does
+for the READ header since the first patch of this series.
+
+This is hardening: I have no test that fails without it. Built with W=3D1
+and run with the KUnit tests of this series on x86_64, which do not
+change the chunk between the two reads.
+
+Found and written with an LLM coding assistant.
+
+Signed-off-by: Mar Dominguez <mar@talkjune.com>
+---
+ drivers/infiniband/ulp/rtrs/rtrs-srv.c | 22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/infiniband/ulp/rtrs/rtrs-srv.c b/drivers/infiniband/ul=
+p/rtrs/rtrs-srv.c
+index 26657bdfe1..7bda17b7b9 100644
+--- a/drivers/infiniband/ulp/rtrs/rtrs-srv.c
++++ b/drivers/infiniband/ulp/rtrs/rtrs-srv.c
+@@ -1138,6 +1138,7 @@ static void process_write(struct rtrs_srv_con *con,
+ 	struct rtrs_srv_op *id;
+=20
+ 	size_t data_len, usr_len;
++	__le16 raw_usr_len;
+ 	void *data;
+ 	int ret;
+=20
+@@ -1147,7 +1148,14 @@ static void process_write(struct rtrs_srv_con *con,
+ 			     rtrs_srv_state_str(srv_path->state));
+ 		return;
+ 	}
+-	usr_len =3D le16_to_cpu(req->usr_len);
++	/*
++	 * Copy usr_len out of the client-writable chunk once; off may be
++	 * unaligned, so avoid READ_ONCE() on req directly.
++	 */
++	memcpy(&raw_usr_len, &req->usr_len, sizeof(raw_usr_len));
++	/* Keep the compiler from reloading usr_len from the chunk. */
++	barrier();
++	usr_len =3D le16_to_cpu(raw_usr_len);
+ 	if (usr_len > off) {
+ 		pr_debug("rtrs-srv: Invalid usr_len %zu > off %u\n", usr_len, off);
+ 		return;
+@@ -1188,14 +1196,20 @@ static void process_io_req(struct rtrs_srv_con *con=
+, void *msg,
+ {
+ 	struct rtrs_path *s =3D con->c.path;
+ 	struct rtrs_srv_path *srv_path =3D to_srv_path(s);
+-	struct rtrs_msg_rdma_hdr *hdr;
++	struct rtrs_msg_rdma_hdr hdr;
+ 	unsigned int type;
+=20
+ 	ib_dma_sync_single_for_cpu(srv_path->s.dev->ib_dev,
+ 				   srv_path->dma_addr[id],
+ 				   max_chunk_size, DMA_BIDIRECTIONAL);
+-	hdr =3D msg;
+-	type =3D le16_to_cpu(hdr->type);
++	/*
++	 * Copy the header out of the client-writable chunk once; off may be
++	 * unaligned, so avoid READ_ONCE() on msg directly.
++	 */
++	memcpy(&hdr, msg, sizeof(hdr));
++	/* Keep the compiler from reloading type from the chunk. */
++	barrier();
++	type =3D le16_to_cpu(hdr.type);
+=20
+ 	switch (type) {
+ 	case RTRS_MSG_WRITE:
+--=20
+2.53.0
 
 
-
-On 05-12-2026 01:25, Bjorn Andersson wrote:
-> On Thu, Nov 05, 2026 at 03:49:54PM +0530, Monish Chunara wrote:
->> The monaco EVK board supports either eMMC or SD-card, but only one can
->> be active at a time.
->>
-> 
-> What does that mean?
-The EVK board has a DIP switch that routes the sdio lines to either of eMMC /
-SD card. The host-controller to both of these is common, and based on the 
-position of the DIP switch, it behaves as per one of them at a time.
-
-> 
->> Make the base monaco-evk.dtsi storage-agnostic by removing eMMC-specific
->> configuration from it. This allows storage media selection to be handled
->> through device tree overlays.
->>
-> 
-> Doesn't that imply that eMMC support is now gone?
-> eMMC specific properties are added separately via overlay, the support for
-which is added through patch [3/3] of this series. The host controller properties
-which are common for both storage media, is retained in the dtsi file.
-
-Thanks and regards,
-Monish
