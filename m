@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272538;
-	b=PhMuwR/Cq3ZiIpTvxmuU0+viXfaN5EsLmjJHQIh0oUNXYAgC2Qq07sB8D9BTdNrgwn2i
-	 mDjjXPtmMEAUX3ATqAYXPtt/PDXBhr8Xav0CtWJouys17PIdQ0iFroMYpb9KcFNYtGbFe
-	 dR9O5k9+iqZoE8q590xWpzAlP0Jq7lz6ql9dERt68owaD6Bw22ryvhEeURiTPhGYxmvcR
-	 fLi8z22hsLtbZsTez47DCPzKVxhsQ6rcqZXN3qdhwDUZKUKH1l8wY10da540iYMmtLu3B
-	 yDs0QWzhIqtWf2v/8jeJz/Rr963G7oEg7Gugn8gV/8AwCzf5e61wjC0t1SSzu6jZQWQ==
+	t=1797272541;
+	b=TYw57uFkbFCr5hqtxnrdYNkV2gsU9VxQGuKzmMJdhWRN6wupqztTiJ7s5ooRFw2dYxVJ
+	 Z3bn0m+reBEs72Lo9yHpIvXEUw/yk5H9IjIB4FJFSBk0tzzyqwqKE0eUYevfbXzobZTs4
+	 qZp/zbs68pPspinaY2fa+yqM3YjppGl3Rs/He9+2/YFHRuMUUXu9LqENas/6ZAWrNo7Es
+	 hYnGt5Hv9sz8yIln3FZQHVi1XQca76z5AzPYhUs8nyYqaw3u2k+Ie8+ZviZbjMntJAa0Y
+	 UK/VrCWcso+FYRDy4FvP6NO7kWlQjScFgxpcnKCz5nJNK8FHALoWvZVRTOwwQKOl4Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272538;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272541;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qZQMvIp4r6VQpZVI1ArhkBfzSBVTOJymk2wTRcpSsYI=;
-	b=sdjQiDCbcQHz6pHHDJui/udilsYzBKVh8VYPJGL0+FOHyhhU5SfyGJaqkRBENm9pPiS/
-	 SujKE7J/LhnP3So3YIwFObxThyXSVoba/cx4kFVTln7R7pm7swOqO6O38mBgfuDMn8mbe
-	 0wmf0OfL4II8bzqvKDQyj61+PPNYBwj5h79Qd7myVc/999uUjREjClo5OGTKOuCV1kwuG
-	 PnIdPOMI2dr23CKsGZnpHp3dfMc1LAaeDUoYXoBnZLeZ2ECIXN2S0aVUndw/cs3zMJVPX
-	 lPGUTRasGzXpKdPXI4Pf2iREnLKp68Fh8oFkfeC7m3A/vJFq3JHHwRiG8I39G9sha3Q==
+	bh=hM2aTZAuJu6wOO/PgwCDduEDj55rxgNaFqdObYJP+vs=;
+	b=5CCq9NJQ4A7i7sEImQWer1/Jvbg8FowfoSAZwckSdUVUWhrG4K8jkMMpnZfo3eRFDm9H
+	 7LZIHOcrsh2lJSw7NbwPboPn3pPgb1LRTXiyL2eAqORu4yjuPhTAjHj6nhrf6RrPa4FZT
+	 BtQYKNIvQAEAPtldJVkTkGo3dq0FzBYsNOeLw+X+9CJ2Z/PYSDSciyJngO3R3PrthgnCm
+	 U1vtdlK2vodSC5mneDRSXON9WvdKNIfwKV7w9/yBgMATK/FnFrKnaxLz+KwyLzHadwRjz
+	 rWMXqTMCeyEnvncw3nZLAb3RoA152jnouhFnKmEJgVks4ikJ+su1QpRM0/m6DbvD2fQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TLNo1hCK;
-	arc=none smtp.remote-ip=209.85.128.179
-Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o3KYySKw;
+	arc=none smtp.remote-ip=74.125.224.47
+Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3720D606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:22:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3720D606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFD07606A324
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:22:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFD07606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TLNo1hCK
-Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b4e2fcc300so36745777b3.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:22:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o3KYySKw
+Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-67db1f6f50eso3362224d50.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:22:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797272536; x=1797877336; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797272540; x=1797877340; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qZQMvIp4r6VQpZVI1ArhkBfzSBVTOJymk2wTRcpSsYI=;
-        b=TLNo1hCKQEnva49JRX5S0UEWJVt9O/5PQT2tp80G+BQnvjqm9GR95T1ip40z1RfeIV
-         0hXU7Nzw9DKvEldhFzaYYnpyLrPuZ7iv26QjbB62o/Q+5W8WTkGPcNqqZKSUrnG5z//C
-         FVDYecvKjn3+KiGvHgYGSC4O/ED+xzojhhDU6QtMaAfPSKNRVfNC33/CwdGN8mjRDD8c
-         js6gnvQn/CdwVtFkDYBGtMNQMfbsSZCjI85FayheSbBVGvdoCdUFW8Z5dTdnv3v/uFfS
-         9yBbUqRNeCv8vWStqsTrbM0tgW3hvF8jFGj6NAYicRyzNpoU73aS2uTgdSLi9uW+Ouz6
-         LhEQ==
+        bh=hM2aTZAuJu6wOO/PgwCDduEDj55rxgNaFqdObYJP+vs=;
+        b=o3KYySKw4x88GK2cLXhRP4ist3uOsY9boeSchq0WSSa77JpxIc/gEtzZn2zCD39epb
+         +kxKriTzg26ifPhwRbNRxWGQzPfFvTA4EKT4z4zgY9OGMhBbcmcSQA99wRB9SDchy+i5
+         JKHvjFYGW7DFuRUVe9NY0+BM/hFnEDtqPCuBWOUbycwLm45J73tdy1/VCI0Ex6lXZh6J
+         57VOi/KoYPXaxJdMHnRRlbRdkrmDLZL+eXB1j7+TYFj3E2p9vYJwHPKdK96C1HZSSpDf
+         LkHAcx701WUCBLxbcbOCnkVk+8gPlDD+xG44XNE+/ueIuMGi+1s5SJ+WyTe6o3ZV4Nd9
+         Mfyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272536; x=1797877336;
+        d=1e100.net; s=20260707; t=1797272540; x=1797877340;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qZQMvIp4r6VQpZVI1ArhkBfzSBVTOJymk2wTRcpSsYI=;
-        b=aKy8t/3O0oAGHswV8ZWobF/jo1BbPqcVf8yK4oMaExfMHhLdXm7LyhrVs0sFuW34qi
-         wTGhs+wPLIczJ6riMNhlHAHlxf4araKw4qn1GtQcLfWIQP8e1ihanX3h7y+XDtYkYfoU
-         cPuUjiTEP974G6ksS3qd5srDd0UomkSBK4+SVJ0Ay2ElY7Cafl+hecQwbBLSuu/X+soO
-         CjD/jCGIWQFbJzrD9iEjMLiFiq0FzvPdkpjgihHXwfo9uauqJMVJDUD/geD8qvMZ1LHk
-         Aq88q3joKXqM1xrtCEDCDKMSrI9kG55xaDPKtZF7XvKJu9mdM09m/9uZCnH+Y/HFyq8K
-         hM5w==
-X-Forwarded-Encrypted: i=1; AL+hErENOH+iKqpeE48oSf4HhXcCPTgh9sZtD1NjW06eVwO0VgJ4ozq/fj2Pr4v07BQncOanZpnzMZVXutbmg3I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG8W+AFrvmZbumOv4+2rIZ5nWdf2RBN84vDz//LbVeUHsRK3fLa
-	yU4hoy3mNYHbfuvBV8K+XmaSz5ozP3wvDzc8J/Yw3zDKngZtNEoXL+Hi
-X-Gm-Gg: AZFdTZdNbwnDBSUHUu2Qa6dsOQ9vB05K37LmcccNhdbVQ7BQJCttfBzs1jCZNh2MkUf
-	/xg987oL+vdYzSo2q5SMNGuRPSd/+ApvivbcMyAyu2UXFwVmwUmNXXYRLs0l45OWsont9fOzx9w
-	Qvwx0N/umAREqtA/XKM0BGl/x9Ft8DcR6pioyptK5aDSL07cNZJo4Qy7zQPAvXY5yfV3DkZDbrQ
-	iXAshxap6FvbBCt7SxHAH19NTGy58Za+pl/tt9Ok9Rn9zqGl2Q05GAUOa0QIqKXVZISFO5pRnxQ
-	5JSMji4B/qXqnmG4AIP3GpJTVgqP8Rdgv3ulLf4zu+fA4KqIf8AYgm5+3U7qiQniaaxPo8sJ4eY
-	auBq0iRhNGd54U6PlMYoVkut+81gVr+46HNw6U1gb8SHBIHHArNWSiqI1tXGL3YzxQssNmRoztw
-	/3P1kUVU/xvg+P6LDZ5J34c1UjgFk2KgbPIctpN7vZeo3CKaye8ZN7Be0lOUi3P0dsAcuqbeWZC
-	aDxNpW2J0/KMzTMYdh3sgv+FdfDKi+LiYbuJUqC2wdz+U7PVRJsQnwAjfvh5hMkEJFt8t6RNFgm
-	AAEr9c+2/+hA6wRGHXPXkuLp0LpkUdNoNnNo1NOExhPgsbinupE4mgbv+jVASNbCd8JSaBLpXDy
-	o1rtl/0dTwzWL/8aDBgfwNuOBM8d956HioBnkhoKOcyVkcDkmQSShFNGousmYi0oBckTo7yfKNR
-	py14uQEEY=
-X-Received: by 2002:a05:690c:87:b0:8b1:567c:e7ae with SMTP id 00721157ae682-8b7775322camr28919187b3.47.1797272535900;
-        Mon, 14 Dec 2026 10:22:15 -0800 (PST)
+        bh=hM2aTZAuJu6wOO/PgwCDduEDj55rxgNaFqdObYJP+vs=;
+        b=gKJvugL0iHkRpIcWY+L8imIh4FFafQrAe4Z2HLJE/OJDKeFwTWKaEh2XFnatpXGRJt
+         iGpPM6uYTeomkOn/VrkQ3Jf/yTnIHDRdx8DKLiypgEtvJdzCubxDX01FqCkf366qlaE/
+         yFDuBqN7N7OpbmErNK6VTw+SyKOetqubmN+qwSSCDW2n0NZyKBaNSjwI/PfTW4zsuma9
+         7tPXSV72W07idzYAGjea6i4kADd6nTk4CevgY3e00J2n8BZbkul2uthV2L+4071iBrF+
+         vVwIzIMHh8kLcFgOUpIu4ZHyOWc3Rcw8Vu6Zj9o1pTcGVZjN8vZuC8r8LPJMeP4SkPnu
+         EfFg==
+X-Forwarded-Encrypted: i=1; AL+hErG43Ur67Sv2uGOItP4pfCcNtBCO9igqLl4nJZhPZI3ZBld8BaVyA1UfvC6C8ZCDvexg27b448VXI1LCkIA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmnrV/WdwOIR2PWYaf4MnuyRj8zWJL2yXYSJFMZV/k+h6goUha
+	UCfHgfNDwiux3hjrPhqabL0WRzkWs9+LWkuHJ9UsD33UEAmoD3/EOq4t
+X-Gm-Gg: AZFdTZdX7B1fPACO7ZuXQiVo8zrNf3UH1U5u3jrj8X+YPSZpXTQkxvNDKtMxCb7oBks
+	fkiAPMKTlydwTSRjUeYgBhKcMQa0RgRcxPDahXVx3hZr3CxiGXcqs9rLABQUHzapE/mkXLE5Uxx
+	Tt1sP1U1/hOfb9idPFJYChArDYrpm0BPokiMOzItUhjpQlYbzA7HWr/FH7CFbZhYlT4I0ZdtN3n
+	WNdXdtqt87PgEC13bWmqX2MSlzraUaQQZvNdrzzzQ7+zP4CKYWA1HucUzeUD2YOCbMbCS0JzMXK
+	uKt41xVSkkBkEOV5Fu2Pjg+iFkpQ9bH2LMpSGsjpYplwywkEutWd7+zOFmcgTzIr2PHyuY836ZD
+	46ZwAu+8KFNn9qJf41d4jvQ/cdVNUHOvvLF48stOxR1OqG/ziNp9ceh2SWb9vEceL77L/Flfsgt
+	GXXS7oG1ejUW9NWmrZjikfeSEEcaP6Q8Put+pfXSpqvQqkr/DIXuHZO+jK5d2T2Vt9JKNuvbR0+
+	go+4/7cRzNNC6yodJi/85sG/u9e8XHT3bVBfE2tvmfiqLYPrxRHgasrWY4Dsxd7dVS2JPcvm+ep
+	vJf6EtfuP7LcTichGfIWjHy3030DJFnqs1K3c5JKVC5H/12c0v5yM6DXuQZGka7Tk0vih/0Ollk
+	1umrIaUgsemUx2WIRvgD1JvFzg+OOK5XnU/qRX2pagPNBzKApQ5pKCr6PpaGpnQ==
+X-Received: by 2002:a53:ac98:0:b0:680:4dff:f4c1 with SMTP id 956f58d0204a3-68067e506fdmr3308673d50.75.1797272539929;
+        Mon, 14 Dec 2026 10:22:19 -0800 (PST)
 Received: from alsa-dev.int.suenodeluz.com.do ([74.244.193.145])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68069642f5fsm3361725d50.8.2026.12.14.10.22.14
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68069642f5fsm3361725d50.8.2026.12.14.10.22.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 10:22:15 -0800 (PST)
+        Mon, 14 Dec 2026 10:22:19 -0800 (PST)
 From: Frank van de Pol <fvdpol@gmail.com>
 To: tiwai@suse.de,
 	perex@perex.cz
@@ -89,9 +88,9 @@ Cc: corbet@lwn.net,
 	fvdpol@gmail.com,
 	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 10/13] ALSA: jockey3: Add MIDI support
-Date: Mon, 14 Dec 2026 14:20:56 -0400
-Message-ID: <20261214182100.412414-11-fvdpol@gmail.com>
+Subject: [PATCH v6 11/13] ALSA: jockey3: Add power management
+Date: Mon, 14 Dec 2026 14:20:57 -0400
+Message-ID: <20261214182100.412414-12-fvdpol@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261214182100.412414-1-fvdpol@gmail.com>
 References: <20261214182100.412414-1-fvdpol@gmail.com>
@@ -106,578 +105,168 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a rawmidi device for the control surface.
+Add suspend, resume and reset_resume callbacks.
 
-MIDI OUT is multiplexed into the playback stream, one byte per packet.
-A leaky bucket holds the output to about 2500 bytes per second. The
-device communicates internally with the control surface at the full
-MIDI rate of 3125 bytes per second, but the control surface stops
-responding under sustained traffic at that rate.
+Suspend stops the URBs. Resume programs the rate again and restarts
+them; reset_resume also repeats the initialization handshake first.
+The URBs are restarted even if a step of that fails, so that the stall
+check reports a device that did not come back.
 
-The device does not accept and handle MIDI Running Status, so
-ploytec_midi.c expands it before the bytes are sent.
+The card is set to D3hot for the duration, as snd-usb-audio does, so
+the ALSA core holds every PCM ioctl until the device is back.
 
-MIDI IN arrives on its own bulk endpoint, which has been polled since
-the transport patch. The completion handler now strips the padding
-bytes the firmware inserts and passes the rest to the rawmidi core.
+SNDRV_PCM_INFO_RESUME is not set. The device loses stream
+synchronization across a suspend, so userspace has to prepare the
+stream again.
 
 Assisted-by: LLM
 Signed-off-by: Frank van de Pol <fvdpol@gmail.com>
 ---
- sound/usb/jockey3/.kunitconfig   |   1 +
- sound/usb/jockey3/Kconfig        |   1 +
- sound/usb/jockey3/Makefile       |   2 +-
- sound/usb/jockey3/jockey3.c      | 236 ++++++++++++++++++++++++++++++-
- sound/usb/jockey3/ploytec_midi.c |  81 +++++++++++
- sound/usb/jockey3/ploytec_midi.h |  33 +++++
- 6 files changed, 346 insertions(+), 8 deletions(-)
- create mode 100644 sound/usb/jockey3/ploytec_midi.c
- create mode 100644 sound/usb/jockey3/ploytec_midi.h
+ sound/usb/jockey3/jockey3.c | 110 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 110 insertions(+)
 
-diff --git a/sound/usb/jockey3/.kunitconfig b/sound/usb/jockey3/.kunitconfig
-index a562106b37b8f..a9681c891f096 100644
---- a/sound/usb/jockey3/.kunitconfig
-+++ b/sound/usb/jockey3/.kunitconfig
-@@ -3,6 +3,7 @@ CONFIG_KUNIT=y
- CONFIG_SOUND=y
- CONFIG_SND=y
- CONFIG_SND_PCM=y
-+CONFIG_SND_RAWMIDI=y
- 
- CONFIG_USB_SUPPORT=y
- CONFIG_USB=y
-diff --git a/sound/usb/jockey3/Kconfig b/sound/usb/jockey3/Kconfig
-index b61a11738e9bf..4b40a962417dd 100644
---- a/sound/usb/jockey3/Kconfig
-+++ b/sound/usb/jockey3/Kconfig
-@@ -2,6 +2,7 @@
- config SND_USB_JOCKEY3
- 	tristate "Reloop Jockey 3 support"
- 	select SND_PCM
-+	select SND_RAWMIDI
- 	help
- 	  Say Y here to include support for the Reloop Jockey 3 DJ controllers.
- 	  These devices utilize a non-standard, proprietary Ploytec USB
-diff --git a/sound/usb/jockey3/Makefile b/sound/usb/jockey3/Makefile
-index 381f006134930..3f339608f4d23 100644
---- a/sound/usb/jockey3/Makefile
-+++ b/sound/usb/jockey3/Makefile
-@@ -1,6 +1,6 @@
- # SPDX-License-Identifier: GPL-2.0
- obj-$(CONFIG_SND_USB_JOCKEY3) += snd-reloop-jockey3.o
--snd-reloop-jockey3-y := jockey3.o ploytec_proto.o ploytec_codec.o
-+snd-reloop-jockey3-y := jockey3.o ploytec_proto.o ploytec_codec.o ploytec_midi.o
- 
- # The codec functions are not exported, so the KUnit tests are
- # linked into the driver module rather than built as a separate test module.
 diff --git a/sound/usb/jockey3/jockey3.c b/sound/usb/jockey3/jockey3.c
-index d798a91586541..e076fa6f62c8b 100644
+index e076fa6f62c8b..5a889c44f90f0 100644
 --- a/sound/usb/jockey3/jockey3.c
 +++ b/sound/usb/jockey3/jockey3.c
-@@ -22,10 +22,12 @@
- #include <linux/cleanup.h>
- #include <sound/core.h>
- #include <sound/initval.h>
-+#include <sound/rawmidi.h>
- #include <sound/pcm.h>
- #include <sound/pcm_params.h>
- #include "ploytec_proto.h"
- #include "ploytec_codec.h"
-+#include "ploytec_midi.h"
- 
- #define RELOOP_VENDOR_ID         0x200c
- #define RELOOP_JOCKEY3_ME_PID    0x1019
-@@ -282,6 +284,7 @@ struct jockey3_pcm_urb_stream {
-  * @intf0: interface 0, which the driver is bound to; read-only after probe
-  * @intf1: interface 1, claimed explicitly because it owns EP 0x86
-  * @pcm: the PCM device; read-only after probe
-+ * @rmidi: the rawmidi device; read-only after probe
-  * @rate_mutex: serializes sample-rate changes and the URB stop/start that goes
-  *	with them; process context only, outermost lock
-  * @flags: JOCKEY3_FLAG_* bits, atomic bitops
-@@ -290,9 +293,15 @@ struct jockey3_pcm_urb_stream {
-  * @stall_work: checks once a second that both directions complete URBs; see
-  *	jockey3_stall_work(). Scheduled by jockey3_start_urbs() and cancelled by
-  *	jockey3_stop_urbs(), so it runs exactly while the URBs are meant to flow.
-+ * @midi_in_substream: open MIDI IN substream, or NULL; @midi_lock
-+ * @midi_out_substream: open MIDI OUT substream, or NULL; @midi_lock
-  * @midi_in_urb: the single MIDI IN URB; not anchored, killed directly
-  * @midi_in_buf: transfer buffer for @midi_in_urb
-  * @midi_lock: protects the MIDI fields; IRQ-safe leaf
-+ * @midi_out_acc: accumulator for the MIDI OUT rate limiter; @midi_lock
-+ * @midi_rate_divisor: current_rate / PLOYTEC_PLAYBACK_FRAMES; @midi_lock. See
-+ *	jockey3_set_current_rate().
-+ * @midi_state: Running Status expander state; @midi_lock
-  * @midi_stopping: see jockey3_pcm_urb_stream.stopping; @midi_lock
-  * @midi_consec_errors: consecutive MIDI IN URB errors; @midi_lock
-  * @playback: playback streaming state
-@@ -304,6 +313,7 @@ struct jockey3_chip {
- 	struct usb_interface *intf0;
- 	struct usb_interface *intf1;
- 	struct snd_pcm *pcm;
-+	struct snd_rawmidi *rmidi;
- 	struct mutex rate_mutex;	/* serializes rate changes; outermost lock */
- 	unsigned long flags;
- 	unsigned int current_rate;
-@@ -311,9 +321,14 @@ struct jockey3_chip {
- 	struct delayed_work stall_work;
- 
- 	/* MIDI Path */
-+	struct snd_rawmidi_substream *midi_in_substream;
-+	struct snd_rawmidi_substream *midi_out_substream;
- 	struct urb *midi_in_urb;
- 	unsigned char *midi_in_buf;
- 	spinlock_t midi_lock;	/* protects the MIDI fields; IRQ-safe leaf */
-+	unsigned int midi_out_acc;
-+	unsigned int midi_rate_divisor;
-+	struct ploytec_midi_running_status midi_state;
- 	bool midi_stopping;
- 	unsigned int midi_consec_errors;
- 
-@@ -381,11 +396,28 @@ static inline struct jockey3_pcm_urb_stream *jockey3_get_pcm_urb_stream(struct j
- 		return &chip->capture;
+@@ -1545,6 +1545,10 @@ static int jockey3_set_rate(struct jockey3_chip *chip, unsigned int rate, bool c
+  * SNDRV_PCM_INFO_BATCH: the hardware pointer only advances once per completed
+  * bulk URB (a whole Ploytec frame group), never per sample, so userspace must
+  * not assume a sample-accurate position.
++ *
++ * SNDRV_PCM_INFO_RESUME is deliberately absent: the device loses stream
++ * synchronization across a suspend, so the ALSA core should return -ESTRPIPE
++ * and have userspace re-prepare rather than issue TRIGGER_RESUME.
+  */
+ #define JOCKEY3_PCM_INFO	(SNDRV_PCM_INFO_MMAP |		\
+ 				 SNDRV_PCM_INFO_INTERLEAVED |	\
+@@ -1782,6 +1786,7 @@ static int jockey3_pcm_trigger(struct snd_pcm_substream *substream, int cmd)
+ 			urb_stream->running = true;
+ 			break;
+ 		case SNDRV_PCM_TRIGGER_STOP:
++		case SNDRV_PCM_TRIGGER_SUSPEND:
+ 			urb_stream->running = false;
+ 			break;
+ 		default:
+@@ -2649,6 +2654,108 @@ static void jockey3_disconnect(struct usb_interface *intf)
+ 	usb_set_intfdata(intf, NULL);
  }
  
 +/*
-+ * Publish a new sample rate.
++ * Bring the device back up after a suspend: the initialization handshake if
++ * @init, then the rate, then the URBs. Caller holds rate_mutex.
 + *
-+ * chip->current_rate is protected by rate_mutex, but the MIDI OUT rate limiter
-+ * runs in URB completion (atomic) context and cannot take it. Rather than have
-+ * that path read current_rate unlocked, the value it actually needs is derived
-+ * here and published under midi_lock -- which also gets the division off the
-+ * per-URB hot path.
++ * Stops at the first EP0 step that fails, since on a device that does not
++ * answer each one waits out a full control timeout. The URBs are started
++ * regardless: that also schedules jockey3_stall_work(), which reports a
++ * device that stayed silent. A device that did not come back at all is
++ * NOTATTACHED and on its way to jockey3_disconnect(), so it gets nothing.
++ *
++ * Return: the first error, or 0.
 + */
- static void jockey3_set_current_rate(struct jockey3_chip *chip, unsigned int rate)
- {
- 	lockdep_assert_held(&chip->rate_mutex);
- 
- 	chip->current_rate = rate;
-+	scoped_guard(spinlock_irqsave, &chip->midi_lock) {
-+		chip->midi_rate_divisor = rate / PLOYTEC_PLAYBACK_FRAMES;
-+		/*
-+		 * Restart the limiter: a credit built up under a larger divisor
-+		 * would let several bytes through back to back at the new rate.
-+		 */
-+		chip->midi_out_acc = 0;
-+	}
- }
- 
- /*
-@@ -857,6 +889,55 @@ static void jockey3_capture_callback(struct urb *urb)
- 		jockey3_resubmit_failed(chip, ret, "capture");
- }
- 
-+/**
-+ * jockey3_get_next_midi_out_byte() - pick the MIDI byte for one playback packet
-+ * @chip: driver state
-+ *
-+ * Every outgoing playback packet reserves one slot for MIDI. This returns the
-+ * byte for it, through a leaky-bucket limiter holding the stream to roughly
-+ * 2500 bytes/sec. The hardware carries the full MIDI line rate of 3125
-+ * bytes/sec, but sustained traffic at it makes the control surface stop
-+ * responding to updates, so the limit sits below that. The idle byte is
-+ * returned when there is nothing to send or no budget.
-+ *
-+ * midi_lock is held across snd_rawmidi_transmit() so
-+ * chip->midi_out_substream cannot change under us. The order is safe because
-+ * the rawmidi core calls snd_rawmidi_output_trigger() without substream->lock,
-+ * and holding a driver lock there is the established idiom (sound/usb/midi.c
-+ * does it under ep->buffer_lock).
-+ *
-+ * Called from the playback URB completion handler, so this runs in atomic
-+ * context.
-+ *
-+ * Return: the byte to place in the packet's MIDI slot.
-+ */
-+static u8 jockey3_get_next_midi_out_byte(struct jockey3_chip *chip)
++static int jockey3_bring_up(struct jockey3_chip *chip, bool init)
 +{
-+	u8 b;
++	int ret = 0;
++	int err;
 +
-+	guard(spinlock_irqsave)(&chip->midi_lock);
++	lockdep_assert_held(&chip->rate_mutex);
 +
-+	/* The leaky bucket; see the kernel-doc above for the rate */
-+	chip->midi_out_acc += 2500;
-+	if (chip->midi_out_acc < chip->midi_rate_divisor)
-+		return PLOYTEC_MIDI_IDLE_BYTE;
-+	chip->midi_out_acc -= chip->midi_rate_divisor;
-+
-+	/* Handle queued byte from Running Status expansion first before consuming from ALSA */
-+	if (chip->midi_state.has_queued_byte) {
-+		chip->midi_state.has_queued_byte = false;
-+		return chip->midi_state.queued_byte;
-+	}
-+
-+	if (!chip->midi_out_substream)
-+		return PLOYTEC_MIDI_IDLE_BYTE;
-+
-+	if (snd_rawmidi_transmit(chip->midi_out_substream, &b, 1) != 1)
-+		return PLOYTEC_MIDI_IDLE_BYTE;
-+
-+	return ploytec_midi_running_status_expand(&chip->midi_state, b);
-+}
-+
- /*
-  * Fill the sample area of a playback packet with silence, for when there is
-  * no PCM data to send.
-@@ -903,6 +984,7 @@ static void jockey3_playback_callback(struct urb *urb)
- 	unsigned int submit_pkts;
- 	bool period_elapsed = false;
- 	bool data_valid = true;
-+	bool resubmit;
- 	bool active = false;
- 	bool stopping;
- 	int i, sp, ret;
-@@ -941,6 +1023,13 @@ static void jockey3_playback_callback(struct urb *urb)
- 	 */
- 	scoped_guard(spinlock_irqsave, &urb_stream->lock) {
- 		submit_pkts = urb_stream->n_pkts;
-+		/*
-+		 * Whether this URB will go out again, as far as can be told
-+		 * now; the resubmit below tests it again. A URB that will not
-+		 * must not take MIDI bytes from rawmidi that it never sends.
-+		 */
-+		resubmit = !urb_stream->stopping &&
-+			   urb_stream->consec_errors < JOCKEY3_MAX_URB_ERRORS;
- 
- 		if (data_valid && urb_stream->consec_errors < JOCKEY3_MAX_URB_ERRORS) {
- 			urb_stream->consec_errors = 0;
-@@ -964,13 +1053,17 @@ static void jockey3_playback_callback(struct urb *urb)
- 	}
- 
- 	/*
--	 * Every packet reserves one slot for a MIDI OUT byte. Nothing feeds it
--	 * yet, so it carries the idle byte.
-+	 * The outgoing MIDI data is encapsulated in the playback stream, one
-+	 * real (rate-limited) byte per packet: jockey3_get_next_midi_out_byte()'s
-+	 * leaky-bucket limiter is calibrated on @midi_rate_divisor, which
-+	 * assumes exactly one call per packet interval. Calling it once
-+	 * per URB instead of once per packet would silently divide MIDI
-+	 * OUT throughput by the chosen N.
- 	 */
--	for (sp = 0; sp < submit_pkts; sp++) {
-+	for (sp = 0; resubmit && sp < submit_pkts; sp++) {
- 		u8 *sub = buf + sp * PLOYTEC_PKT_SIZE;
- 
--		sub[PLOYTEC_MIDI_OUT_OFFSET] = PLOYTEC_MIDI_IDLE_BYTE;
-+		sub[PLOYTEC_MIDI_OUT_OFFSET] = jockey3_get_next_midi_out_byte(chip);
- 
- 		/* Ploytec Sync byte and gap padding */
- 		sub[PLOYTEC_SYNC_BYTE_OFFSET] = PLOYTEC_SYNC_BYTE_VALUE;
-@@ -1021,9 +1114,10 @@ static void jockey3_playback_callback(struct urb *urb)
- static void jockey3_midi_in_callback(struct urb *urb)
- {
- 	struct jockey3_chip *chip = urb->context;
-+	unsigned char *buf = (unsigned char *)urb->transfer_buffer;
- 	unsigned int errors;
- 	bool stopping;
--	int ret;
-+	int i, n = 0, ret;
- 
- 	switch (jockey3_urb_check(urb)) {
- 	case JOCKEY3_URB_STOPPED:
-@@ -1047,6 +1141,8 @@ static void jockey3_midi_in_callback(struct urb *urb)
- 				"MIDI IN stopped after %u consecutive URB errors\n", errors);
- 			return;
- 		}
-+		/* Transient: resubmit, but there is no usable data in this buffer */
-+		urb->actual_length = 0;
- 		break;
- 	case JOCKEY3_URB_OK:
- 		scoped_guard(spinlock_irqsave, &chip->midi_lock)
-@@ -1058,11 +1154,29 @@ static void jockey3_midi_in_callback(struct urb *urb)
- 		return;
- 
- 	/*
--	 * Nothing consumes the payload yet, but the endpoint is kept polled: the
--	 * device is only ever run with all three bulk endpoints serviced.
-+	 * Compact the payload in place, dropping the padding the device emits
-+	 * between real MIDI bytes. The transfer buffer is ours, so this needs no
-+	 * lock; doing it up front turns the delivery below into a single locked
-+	 * call instead of one per byte.
-+	 *
-+	 * For different devices (firmware revision) different padding bytes have
-+	 * been observed: 0xF9, 0xFB, 0xFD, 0xFF. Since the device is not sending
-+	 * any MIDI system or real-time messages, we can safely ignore any byte
-+	 * 0xF0..0xFF received from the device.
- 	 */
-+	for (i = 0; i < urb->actual_length; i++)
-+		if (buf[i] < 0xF0)
-+			buf[n++] = buf[i];
-+
- 	ret = 0;
- 	scoped_guard(spinlock_irqsave, &chip->midi_lock) {
-+		/*
-+		 * Deliver under midi_lock so the substream cannot be cleared by
-+		 * jockey3_midi_in_close() while we are dereferencing it.
-+		 */
-+		if (n && !chip->midi_stopping && chip->midi_in_substream)
-+			snd_rawmidi_receive(chip->midi_in_substream, buf, n);
-+
- 		if (!chip->midi_stopping && !jockey3_is_disconnected(chip))
- 			ret = usb_submit_urb(urb, GFP_ATOMIC);
- 	}
-@@ -1895,6 +2009,90 @@ static const struct snd_pcm_ops jockey3_pcm_ops = {
- 	.pointer = jockey3_pcm_pointer,
- };
- 
-+static int jockey3_midi_in_open(struct snd_rawmidi_substream *substream)
-+{
-+	struct jockey3_chip *chip = substream->rmidi->private_data;
-+
-+	if (jockey3_is_disconnected(chip))
++	if (chip->dev->state == USB_STATE_NOTATTACHED)
 +		return -ENODEV;
 +
++	if (init)
++		ret = jockey3_initialize_ploytec(chip, NULL);
++
++	/* Unconditionally, as the vendor sequence does */
++	if (!ret)
++		ret = jockey3_set_rate(chip, chip->current_rate, true);
++
++	err = jockey3_start_urbs(chip);
++	return ret ?: err;
++}
++
++static int jockey3_suspend(struct usb_interface *intf, pm_message_t message)
++{
++	struct jockey3_chip *chip = usb_get_intfdata(intf);
++
++	if (chip && intf == chip->intf0) {
++		dev_dbg(&intf->dev, "USB suspend, stopping URBs\n");
++
++		/*
++		 * Holds every PCM ioctl from here on in the ALSA core's
++		 * snd_power_wait() until jockey3_restore_device() sets D0, so
++		 * none of them reaches the hardware while it is down. This
++		 * driver does no autosuspend, so every suspend here is a system
++		 * one.
++		 */
++		snd_power_change_state(chip->card, SNDRV_CTL_POWER_D3hot);
++
++		/* Notify ALSA core to transition state and unblock userspace */
++		snd_pcm_suspend_all(chip->pcm);
++
++		scoped_guard(mutex, &chip->rate_mutex)
++			jockey3_stop_urbs(chip);
++	}
 +	return 0;
 +}
 +
-+/*
-+ * Normally trigger(0) has already cleared the pointer, but the rawmidi core can
-+ * reach close without it (an interrupted drain, or close_substream() with
-+ * cleanup suppressed), so drop it here too rather than leave a dangling
-+ * reference for the URB callback.
-+ */
-+static int jockey3_midi_in_close(struct snd_rawmidi_substream *substream)
++static int jockey3_restore_device(struct jockey3_chip *chip, bool reset)
 +{
-+	struct jockey3_chip *chip = substream->rmidi->private_data;
-+
-+	guard(spinlock_irqsave)(&chip->midi_lock);
-+	if (chip->midi_in_substream == substream)
-+		chip->midi_in_substream = NULL;
-+
-+	return 0;
-+}
-+
-+static void jockey3_midi_in_trigger(struct snd_rawmidi_substream *substream, int up)
-+{
-+	struct jockey3_chip *chip = substream->rmidi->private_data;
-+
-+	guard(spinlock_irqsave)(&chip->midi_lock);
-+	chip->midi_in_substream = up ? substream : NULL;
-+}
-+
-+static int jockey3_midi_out_open(struct snd_rawmidi_substream *substream)
-+{
-+	struct jockey3_chip *chip = substream->rmidi->private_data;
-+
-+	if (jockey3_is_disconnected(chip))
-+		return -ENODEV;
++	int ret;
 +
 +	/*
-+	 * Start every session from a clean Running Status state: a writer that
-+	 * closed mid-message would otherwise have the next one's bytes expanded
-+	 * against its stale status.
++	 * The URBs are started even when a step fails. The USB core only logs
++	 * a failed resume and keeps the driver bound, and a ring that then
++	 * stays silent is what jockey3_stall_work() reports. The first error
++	 * is still returned.
 +	 */
-+	scoped_guard(spinlock_irqsave, &chip->midi_lock)
-+		memset(&chip->midi_state, 0, sizeof(chip->midi_state));
-+	return 0;
++	scoped_guard(mutex, &chip->rate_mutex)
++		ret = jockey3_bring_up(chip, reset);
++
++	/*
++	 * Releases the PCM ioctls jockey3_suspend() held, once the ring is
++	 * back. Whatever the bring-up returned: left in D3hot, every PCM ioctl
++	 * on the card would block until it is unplugged.
++	 */
++	snd_power_change_state(chip->card, SNDRV_CTL_POWER_D0);
++	return ret;
 +}
 +
-+/* See jockey3_midi_in_close() for why the pointer is cleared here as well. */
-+static int jockey3_midi_out_close(struct snd_rawmidi_substream *substream)
++static int jockey3_resume(struct usb_interface *intf)
 +{
-+	struct jockey3_chip *chip = substream->rmidi->private_data;
++	struct jockey3_chip *chip = usb_get_intfdata(intf);
 +
-+	guard(spinlock_irqsave)(&chip->midi_lock);
-+	if (chip->midi_out_substream == substream)
-+		chip->midi_out_substream = NULL;
-+
-+	return 0;
-+}
-+
-+static void jockey3_midi_out_trigger(struct snd_rawmidi_substream *substream, int up)
-+{
-+	struct jockey3_chip *chip = substream->rmidi->private_data;
-+
-+	guard(spinlock_irqsave)(&chip->midi_lock);
-+	chip->midi_out_substream = up ? substream : NULL;
-+}
-+
-+static const struct snd_rawmidi_ops jockey3_midi_in_ops = {
-+	.open = jockey3_midi_in_open,
-+	.close = jockey3_midi_in_close,
-+	.trigger = jockey3_midi_in_trigger
-+};
-+
-+static const struct snd_rawmidi_ops jockey3_midi_out_ops = {
-+	.open = jockey3_midi_out_open,
-+	.close = jockey3_midi_out_close,
-+	.trigger = jockey3_midi_out_trigger
-+};
-+
- static int jockey3_initialize(struct jockey3_chip *chip, int model)
- {
- 	int ret;
-@@ -2024,6 +2222,9 @@ static int jockey3_init_midi_urb(struct jockey3_chip *chip)
- {
- 	struct usb_device *dev = chip->dev;
- 
-+	memset(&chip->midi_state, 0, sizeof(chip->midi_state));
-+	chip->midi_out_acc = 0;
-+
- 	chip->midi_in_buf = kmalloc(PLOYTEC_PKT_SIZE, GFP_KERNEL);
- 	if (!chip->midi_in_buf)
- 		return -ENOMEM;
-@@ -2192,6 +2393,23 @@ static int jockey3_init_pcm(struct jockey3_chip *chip)
- 				      jockey3_capture_chmap, 6, 0, NULL);
- }
- 
-+static int jockey3_init_midi(struct jockey3_chip *chip)
-+{
-+	int ret = snd_rawmidi_new(chip->card, CARD_NAME " MIDI", 0, 1, 1, &chip->rmidi);
-+
-+	if (ret < 0)
-+		return ret;
-+
-+	chip->rmidi->private_data = chip;
-+	strscpy(chip->rmidi->name, CARD_NAME " MIDI", sizeof(chip->rmidi->name));
-+	snd_rawmidi_set_ops(chip->rmidi, SNDRV_RAWMIDI_STREAM_INPUT, &jockey3_midi_in_ops);
-+	snd_rawmidi_set_ops(chip->rmidi, SNDRV_RAWMIDI_STREAM_OUTPUT, &jockey3_midi_out_ops);
-+	chip->rmidi->info_flags = SNDRV_RAWMIDI_INFO_INPUT |
-+				  SNDRV_RAWMIDI_INFO_OUTPUT |
-+				  SNDRV_RAWMIDI_INFO_DUPLEX;
-+	return 0;
-+}
-+
- static void jockey3_setup_card_names(struct jockey3_chip *chip, int driver_info)
- {
- 	/*
-@@ -2320,6 +2538,10 @@ static int jockey3_probe(struct usb_interface *intf, const struct usb_device_id
- 	if (ret < 0)
- 		goto err_free_card;
- 
-+	ret = jockey3_init_midi(chip);
-+	if (ret < 0)
-+		goto err_free_card;
-+
- 	jockey3_setup_card_names(chip, usb_id->driver_info);
- 
- 	if (card->id[0] == '\0')
-diff --git a/sound/usb/jockey3/ploytec_midi.c b/sound/usb/jockey3/ploytec_midi.c
-new file mode 100644
-index 0000000000000..3ffb7b1696c3e
---- /dev/null
-+++ b/sound/usb/jockey3/ploytec_midi.c
-@@ -0,0 +1,81 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ *   Generic MIDI 1.0 Running Status expander
-+ *
-+ *   Copyright (c) 2026 by Frank van de Pol <fvdpol@gmail.com>
-+ */
-+
-+/*
-+ * The logic here is generic MIDI 1.0 Running Status handling: it operates
-+ * purely on a byte stream, with no dependency on USB or on the rest of this
-+ * driver. It carries the ploytec_ prefix and lives in the Ploytec layer
-+ * because that firmware is what requires it -- the device does not accept a
-+ * Running Status stream and needs every message fully status-prefixed.
-+ *
-+ * Should a second driver ever need the same behavior, this would be a
-+ * reasonable candidate to migrate into a shared kernel library rather than
-+ * duplicating it.
-+ */
-+
-+#include "ploytec_midi.h"
-+
-+/**
-+ * ploytec_midi_running_status_expand() - Expand MIDI 1.0 Running Status
-+ * @state: expander state, zero-initialized by the caller before first use
-+ * @b: the next raw MIDI byte from the source stream, in stream order
-+ *
-+ * MIDI 1.0 allows the status byte of a Channel Voice Message to be omitted
-+ * when it repeats the previous message's status ("Running Status"). Some
-+ * MIDI receivers don't implement Running Status and require every message
-+ * to carry its status byte explicitly; this function expands a Running
-+ * Status stream back into fully status-prefixed messages.
-+ *
-+ * Call this once per raw input byte. Most calls simply return @b unchanged.
-+ * When a data byte arrives while Running Status is active, the synthesised
-+ * status byte is returned immediately for the caller to send first, and @b
-+ * itself is queued in @state->queued_byte (with @state->has_queued_byte set)
-+ * for the caller to retrieve and send on the next output opportunity, ahead
-+ * of consuming any further input.
-+ *
-+ * Return: the next byte to send to the receiver.
-+ */
-+u8 ploytec_midi_running_status_expand(struct ploytec_midi_running_status *state, u8 b)
-+{
-+	u8 byte;
-+
-+	if (b >= 0x80) { // Status byte
-+		if (b < 0xf0) { // Channel Voice Message (0x80-0xEF)
-+			state->running_status = b;
-+			/* Determine expected data bytes based on MIDI opcode */
-+			if ((b & 0xf0) == 0xc0 || (b & 0xf0) == 0xd0)
-+				state->expected_data = 1; // PC, Channel Pressure
-+			else
-+				state->expected_data = 2; // Note On/Off, CC, etc.
-+		} else if (b < 0xf8) { // System Common Message (0xf0-0xf7)
-+			/* System Common messages clear Running Status */
-+			state->running_status = 0;
-+			state->expected_data = 0;
-+		} else { // System Real-Time Message (0xf8-0xff), do not affect Running Status
-+			return b;
-+		}
-+
-+		state->data_count = state->expected_data; // initialize expected data byte count
-+		return b;
++	if (chip && intf == chip->intf0) {
++		dev_dbg(&intf->dev, "USB resume, restoring device\n");
++		return jockey3_restore_device(chip, false);
 +	}
-+
-+	/* Data byte */
-+	if (state->data_count > 0) {
-+		state->data_count--;
-+		return b;
-+	} else if (state->running_status >= 0x80) {
-+		/* Message is complete but we got a data byte -> expand Running Status */
-+		byte = state->running_status;
-+		state->queued_byte = b;
-+		state->has_queued_byte = true;
-+		state->data_count = state->expected_data - 1; // already 1 byte queued
-+		return byte;
-+	}
-+
-+	/* No running status expansion active, just send the data byte */
-+	return b;
++	return 0;
 +}
-diff --git a/sound/usb/jockey3/ploytec_midi.h b/sound/usb/jockey3/ploytec_midi.h
-new file mode 100644
-index 0000000000000..ea88525ba215a
---- /dev/null
-+++ b/sound/usb/jockey3/ploytec_midi.h
-@@ -0,0 +1,33 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+/*
-+ *   Generic MIDI 1.0 Running Status expander
-+ *
-+ *   Copyright (c) 2026 by Frank van de Pol <fvdpol@gmail.com>
-+ */
 +
-+#ifndef __SOUND_USB_JOCKEY3_PLOYTEC_MIDI_H
-+#define __SOUND_USB_JOCKEY3_PLOYTEC_MIDI_H
++static int jockey3_reset_resume(struct usb_interface *intf)
++{
++	struct jockey3_chip *chip = usb_get_intfdata(intf);
 +
-+#include <linux/types.h>
++	if (chip && intf == chip->intf0) {
++		dev_dbg(&intf->dev, "USB reset resume, restoring device\n");
++		return jockey3_restore_device(chip, true);
++	}
++	return 0;
++}
 +
-+/**
-+ * struct ploytec_midi_running_status - MIDI 1.0 Running Status expander state
-+ * @expected_data: number of data bytes expected for the current @running_status message
-+ * @data_count: number of data bytes still to be consumed for the in-progress message
-+ * @running_status: the currently active Running Status (Channel Voice) opcode, or 0 if none
-+ * @queued_byte: data byte held back when a Running Status byte had to be synthesised
-+ * @has_queued_byte: true when @queued_byte holds a byte still to be delivered
-+ *
-+ * Zero-initialize before first use.
-+ */
-+struct ploytec_midi_running_status {
-+	int expected_data;
-+	int data_count;
-+	u8 running_status;
-+	u8 queued_byte;
-+	bool has_queued_byte;
-+};
-+
-+u8 ploytec_midi_running_status_expand(struct ploytec_midi_running_status *state, u8 b);
-+
-+#endif /* __SOUND_USB_JOCKEY3_PLOYTEC_MIDI_H */
+ static const struct usb_device_id jockey3_ids[] = {
+ 	{ USB_DEVICE(RELOOP_VENDOR_ID, RELOOP_JOCKEY3_ME_PID), .driver_info = JOCKEY3_ME },
+ 	{ USB_DEVICE(RELOOP_VENDOR_ID, RELOOP_JOCKEY3_REMIX_PID), .driver_info = JOCKEY3_REMIX },
+@@ -2675,6 +2782,9 @@ static struct usb_driver jockey3_driver = {
+ 	.soft_unbind = 1,
+ 	.probe = jockey3_probe,
+ 	.disconnect = jockey3_disconnect,
++	.suspend = jockey3_suspend,
++	.resume = jockey3_resume,
++	.reset_resume = jockey3_reset_resume,
+ 	.id_table = jockey3_ids
+ };
+ 
 -- 
 2.47.3
 
