@@ -1,79 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797255120;
-	b=AjZDWJHh/1DxE5Vv/AbfTZu/9BAkYlrXxWt+qkKQVmf7k4tsp5mGiqwT1b779IA9vyWs
-	 VlPzE5WfuIVu8fTaUk17jwB81/ZKYE9w4lXbUyxwOCRe7hVa1QMvwDD2nGSMqT0GFxpo6
-	 LUuWwUFtRg9UiUnZLb1yfXN4ev2HG+0Un3SaBFnuGW+Gv5cSqOEeu3wEPtsiiF+Hm9veF
-	 VYV56NrVRVG9HGgURFeSTjg6ITeYqoyAtoh/2ADJeWxylZaI4rx5YxwYFLgBKPSE6g9CI
-	 YGvQ1N8JJxV8J07tw9aLrRqEUlRBGnywjQxbnTrsBlsrGz2LLFo0MrXwqCnyyuFr8bw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255120;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wdrVDGlPoo/qlcmB4Fy6y28ew1JBnTwQHyqh5suC+3w=;
-	b=MOcL5czNEAikJx+mTYJJilTx4rzKBeywzBGN8z3hT7z18Ex0/dqaBcsiCCk/2FgkW9f0
-	 ws/10PEUAweRfnEXDgTj9xxQ9HtSFKCIUit70Zgjk4oWwNVT129Rdj1YeV/21bagE89x2
-	 /CKOpS7Mqp33VcJvP5FS8u9w4PasRnYZQdAXJk+ZQt85O+P/8RIi6+m/04TRdDk7nlBM1
-	 Z2ZqdlEHA/h49XZSbIUXia8P3WV4dn0fdHKc0Le6YFRyJxMmAe0mfCtBvqsjV0u9dmMte
-	 Gixc0bQL1r0o/t5kPHia7fbNZLdVQ83iE8NeOWxSS0o4zymy0OvB2cqd5T6u+LD/geA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TaIK2pNW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797255123;
+	b=sbV1EWgjFOd6mCxBdIDa3acIqle7gyL1+37q2nzOHQXj7TheqatVgVbx5uPEVaQ6tTmb
+	 HD2oCLyUuwW9h76LgBQtqWt2XnKqipU/mxv3139BKA75lPxsDuJOFsyMvbpktD8pZJIgn
+	 Cpb9SaGDgKsPkx1DHFPA0540FRSP4lb2eMsRxHNKkDUx7Tl1USW+01p1omw7KBK6N/xlV
+	 Xhp54QkRS5dgL6/3zK5UVopYh2BjXsN+ZYEuZvybXMYPhVb1Bz1PhUqBBGekWM2zE81tH
+	 e63KwNuu6jeDNkICqbA4MMFT6NfWQiWimwQUhJkc1bjMI3hCmEcV2PxVfn2rfocKrOg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255123;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=hoHl277v3ycqQCIojxRjY6yQ40CJdp029i0DY6bpP5w=;
+	b=D+ftt6X7K76z+PuR5n0Ra5lZkSEWbkG+FlwJ+9WGX96TA7NmL4dV//sIVwPdgsOnjaPs
+	 ioWASEHoVzi+kKEUDz3KD5HvJMN2DyHdI3lKFlWCpwHd1FI7DSG6E7HJoeCYytqqsZVsj
+	 8SoWzXmxNS2mPQ6BouVgqOESsSLOVVfH8nGIY21gDoxpYM6ZgI36MhPuFdTfogJQKxlBY
+	 wqKXn1+9XJY9MncgCaOcMdIy06JMr/nNO36MSlNQ3a+TYJDlGKPblCXa3RICSXe8YnTjJ
+	 QwzG3b5D4Ns9zxzDPb7WZ3EpGDIylctEDE8vDhwlT3U/q5UInZBxaoWV5CJivJsMg3w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oKsIVV1H;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EEE5606A31D;
-	Mon, 14 Dec 2026 13:32:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8677606A330;
+	Mon, 14 Dec 2026 13:32:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TaIK2pNW
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797255120;
-	b=wmanyoplGYXLxUhfWHT8TvVsfZXxP8kCzlrUwsgauYc5dtqo4O4sxZHn8Dio2DV5SLNH
-	 CQX9lHUzmQXqWWeDxD+/DoHTy1S7DMc4JvC+GBte7kt3gsYAHyyq6zDWeByK9dm17yQO4
-	 5KP974urBXT9ubdrN2UbU7sFdfNFAsigT6fL81Ytyz7foRPzIgubfpmZ1kOLD4oHiDOuv
-	 DR4ZxwIEhEKJMqyzWY3cMecrGT2eEBNurWr/q110UvcdLZzSWnTGYbjrSwOeImJYbaayW
-	 JBMpsMYvN5PpxLq65l58Jl2m4VntDA00fu6JWN/0/Ei9Wjjz9dIOVlMjbCPhnZYfVPA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797255120;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wdrVDGlPoo/qlcmB4Fy6y28ew1JBnTwQHyqh5suC+3w=;
-	b=L+z4QdTgeDr0RgavmndSIcNVuQTGKBe8Q4XWa2xAhzDKpHNvmQGYy5eRdlUXDU5MWfh1
-	 96t1eM+Oiz9GXtlyD23C7j6qvp66/nO9cLGRUtARxQImgl6dTpub5kkkIAl9O15PJh9LY
-	 NPvbmYAd6O+76IQfL5gWu4b5bskTv1GbdC84J5kqg3GUZRZXuVLJyWNLj5wn7UWJTG5wt
-	 dyfsjvww838MZ0V8Erl4xf29IW7VTqronVUzQD+C7ubzIHSetMkrg+YyUWJikUuF2MBVs
-	 VsIfHG4DVKza2QKqLWNfhbNpbwNHVDrZuszE0ISmNEx1JA/hHMRfd9E/Itb+LzCXpWw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5DB101F01563;
-	Mon, 14 Dec 2026 13:31:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oKsIVV1H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CFA81F00936;
+	Mon, 14 Dec 2026 13:31:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797255120;
-	bh=wdrVDGlPoo/qlcmB4Fy6y28ew1JBnTwQHyqh5suC+3w=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=TaIK2pNWwV9z43tti3Iolt1XZhduqojWUoPfiqy6epfKWspf7z5rCG2e/m2hA2Si1
-	 9knZ0nAOBaqaLmiv4bnWprvEh8M58FMZgRbAoF5rXxlC+at9LVK8vKYAok5Rb+7efn
-	 3153omijUmkvrWZHzyf7XkNMEKNFSWgVUtCaH4ymYbsf6V0u6wbee4gqeCjbPgljhQ
-	 LYQqhq6ZItuO/trj37Uz3ioqtQy+uq9FQJ4WSDmZDJqTkcG74sU+JzrCIVZbQn/o3d
-	 eeE1YnfkjrWLQ0f37UTrPBLxubZbvroUD2xCucFzbDZtQt4f6UopZuR/IG47yQob8D
-	 reL1SshtCKYKw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B569353BBD;
-	Mon, 14 Dec 2026 13:31:58 +0000 (UTC)
-From: =?utf-8?q?Eren_=C3=96zen_via_B4_Relay?= <devnull+erenozen.protonmail.com@kernel.org>
-Date: Mon, 14 Dec 2026 16:31:47 +0300
-Subject: [PATCH v2] platform/x86: huawei-wmi: Set battery charge thresholds
- through \SBCM
+	s=k20260515; t=1797255123;
+	bh=hoHl277v3ycqQCIojxRjY6yQ40CJdp029i0DY6bpP5w=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=oKsIVV1Hzl+7jvaU/XNzWz8SfkgfPLUzyZZf2g3yhICtuba/0mBOn2WVXdA+pGXLT
+	 NDfFLoZP94XAo93kwkjE9LDE7pVcsuEKAdUTP8Km9HN0THiQGeYMbsV8RAsfzkz3bz
+	 9ragDMGMA78zKhZuipilUfdBKRxYlE11ea/fHuoKDPNADZ+F9+tdTLKAqYg+N/zyV0
+	 hZcdEjcV6D9UME/kBSGZQBNvSE/BTi2xLINdstvzS+5iqVbWmjUR9Vu0lY48qst8NT
+	 tcEknCxSZhRvIVt6XuPmeUxImYV6viCILDc6V0N3B6pUG2UkkkCG/bqGx/3/58EyqK
+	 JslitVK0RamaA==
+From: Christian Brauner <brauner@kernel.org>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	tglx@kernel.org,
+	peterz@infradead.org
+Cc: Christian Brauner <brauner@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	mingo@redhat.com,
+	juri.lelli@redhat.com,
+	vincent.guittot@linaro.org,
+	dietmar.eggemann@arm.com,
+	rostedt@goodmis.org,
+	bsegall@google.com,
+	mgorman@suse.de,
+	vschneid@redhat.com,
+	kprateek.nayak@amd.com,
+	paulmck@kernel.org,
+	boqun@kernel.org,
+	shuah@kernel.org,
+	kees@kernel.org,
+	viro@zeniv.linux.org.uk,
+	jack@suse.cz,
+	oleg@redhat.com,
+	bestswngs@gmail.com,
+	xmei5@asu.edu,
+	xujiakai24@mails.ucas.ac.cn,
+	linux-mm@kvack.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	kmehltretter@gmail.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 01/13] sched/mmcid: Move the execve() hooks into exec_mmap()
+Date: Mon, 14 Dec 2026 14:31:51 +0100
+Message-ID: <20261214-kursrutsch-zeitweilig-betuchte-c948d0597b4e@brauner>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <be70a178db85ef74c1c8366e235ed43ecfeac546.1796169827.git.mathieu.desnoyers@efficios.com>
+References: <cover.1796169827.git.mathieu.desnoyers@efficios.com> <be70a178db85ef74c1c8366e235ed43ecfeac546.1796169827.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,290 +85,146 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-huawei-wmi-charge-mode-v2-1-b8d474b25711@protonmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/4XNQQ6CMBBA0as0s2YMUxGElfcwLGoZ6CSWkhZBQ
- 7i7kQu4/Yv3N0gchRM0aoPIiyQJIzRKZwqsM+PAKB00CnSuSyLS6F5mZcHVC1pn4sDoQ8dY9UV
- v67Kgc95BpmCK3Mv7gO9tpsBJmkP8HJ+FfvUvuRASXuu6KsyD+Hqpb1MMcxi9kefJBg/tvu9fp
- nNnjsEAAAA=
-X-Change-ID: 20261112-huawei-wmi-charge-mode-7f4fc964130d
-To: Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Fuwei Xie <12313607@mail.sustech.edu.cn>, 
- =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797255117; l=9115;
- i=erenozen@protonmail.com; s=20261110; h=from:subject:message-id;
- bh=F06PYN1KqQNlQGGQ1Wx1+MBrruYk9MAzNBZxVfgYvWE=;
- b=RgYUwdc4mWPY5TXTCWhoFsh4Y8BSiuNi43vds65aLzvXMWvszhIFUxu9Luyg37nIhUGt140k+
- KtPsurUNpEiDzhcnZuvLOwntqDb5k0mzyV70ZbVupE45+dVwgLydtq1
-X-Developer-Key: i=erenozen@protonmail.com; a=ed25519;
- pk=tPAwfVmIbYF3QziJ3LcoTIZDU12BsjVK+EkAB9nN1gA=
-X-Endpoint-Received: by B4 Relay for erenozen@protonmail.com/20261110 with
- auth_id=1479
-X-Original-From: =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-Reply-To: erenozen@protonmail.com
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5443; i=brauner@kernel.org; h=from:subject:message-id; bh=LtmDoSF/6g4hz62WjLzCShbS5l1lY5j/FXmnxNnIrTo=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrH+/IVt93NTrA9T6Zrob/fPrp7bJZnnQrGiwXU HduzkpYNs+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCax/vyAAKCRCOsFbVPuyx LSvLD/kB6LNXsIhGKV785a/MUirkowv9HqUYeOFSpN5yqKBwrzLtjJdx2e1jAQT+6pyO/772Uzc NPcB4au/dPtQBiBG7BvUDDoy6PFsxX36yZArc0kVRe38vJvJxLyTIjxDeA2uRFvm8/xj1THYWY3 mPmguplBNrlcqjFWPsj+PBxhVjPilpzcvHmk4sg2YFnd8djc3vt/vIrle2bxO6Qmuvpr7F5Yl8r PGQqRaY2X8NQj6021JL5Y2ZUwXo9KZz4Dt78ArUjo/Pba/NH8AMgWH8+HC+feLc80nLntUScx5J /BYKkDfMijpModGBrjlPn6zixBe5ZMKWq8HeeIcEltBrCFgJM/sZEc/L+tOwZstJLejWNtPuOgL OWhYzDchwOwjmV1nqwHapigIKivNycGMA4BceDX7oez0BygjWbTgPqbnFBQM8p99ULRSOu8p19a NTl2L0/FL4i/1SO2Miu1y7GEuNyNYLoho1W1h6kxZYz6aWQxj3MV1Zi7Ob9fp/kXttihAUSBPcu DBWzOHYV9Bw8vAp9gzX9DUKuLDbeF4bKQim+ED0YrvStoltLIFYMq43vxkDiZwnTZoD5SKHlEMb ysAew2C3EgpMyl5jtHYa5y+6+YZV/+CMsXVwcuIeYogQxNrad3CpTYErsCNHW/Qs94Ck7NPkgY7 O7MIAmJRxD
+ SgQ+g==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
 
-From: Eren Özen <erenozen@protonmail.com>
+On Tue, Dec 01, 2026 at 07:27:49PM -0500, Mathieu Desnoyers wrote:
+> @@ -908,6 +917,7 @@ static int exec_mmap(struct linux_binprm *bprm)
+>  	} else {
+>  		mmdrop_lazy_tlb(active_mm);
+>  	}
+> +	sched_mm_cid_after_execve(current);
+>  	futex_exec_done(tsk);
+>  	return 0;
+>  }
 
-Newer Huawei firmware has \GBCM/\SBCM ("battery charge mode", HWMI
-functions 0x1603 and 0x1503) next to \GBTT/\SBTT. Besides the two
-thresholds, they hold a charge mode and a parameter byte of unknown
-meaning.
+Sorry for being late as this in tip already. The placement is fine but
+this now takes mm_cid.mutex of the new mm with exec_update_lock held for
+writing.
 
-On the HUAWEI MateBook 16 (CREM-WXX9, BIOS 2.32), the charge mode
-decides whether the EC uses the thresholds from \GBTT. With the charger
-connected and the battery above the end threshold, the battery
-discharged in charge modes 1, 2 and 3, but charged in modes 0 and 4.
+I have a series that moves most sleeping stuff out from under
+exec_update_lock (cf. [1]) and that I plan to merge for the next cycle.
 
-The driver turns the limit off by writing 0/100 through \SBTT, which
-stores it as 0/0. On this machine that switches the EC to charge mode 4
-("smart charge" in Huawei's PC Manager), after which \GBTT and the
-driver report 40/70. In this mode the battery charged from 75% to 87%
-in 20 minutes.
+We've been piling work under that lock for a while and every reader in
+procfs, ptrace, perf and so on waits behind an exec that sleeps there.
 
-A later \SBTT write does not always leave mode 4: 40/70 switched the EC
-back to mode 1, but 75/80, which UPower writes on this machine, did not,
-and the battery kept charging at 88% while the driver reported 75/80.
-So after turning GNOME's "Preserve Battery Health" off and on again,
-the battery can charge past the limit.
+I know the mutex can't be contended at that point so this isn't a bug.
+But I'd really like to end up with no sleeping locks under
+exec_update_lock at all at some point so that we can keep it that way.
 
-When the firmware has \GBCM and \SBCM, write the thresholds through
-\SBCM in charge mode 1, keeping the parameter byte, and write 0/100 as
-0/0. \GBTT also reports thresholds set through \SBCM, so keep reading
-them from there, but report 0/100 while the EC is in a mode other than
-1 to 3 (set by another OS or an older kernel), and report 0/0 as 0/100.
+The join doesn't need the mutex in the first place. A task can only join
+its own mm and the exec'ing task is the only one that has the new mm. It
+has no user yet. So there's no fork(), no exit() and no mm_cid_work_fn()
+it could race with.
 
-Only use the new methods if both exist and \GBCM succeeds with a
-non-zero reply, so other firmware keeps using \GBTT/\SBTT.
+The first user doesn't switch the mode either so it never gets to the
+fixups. All that's left is pi_lock and mm_cid.lock for the affinity
+changes. So sm like the below on top of core/rseq?
 
-Link: https://github.com/aymanbagabas/Huawei-WMI/issues/55
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Eren Özen <erenozen@protonmail.com>
+I don't care if it's done differently. I mostly care that there's no
+additional sleeping locks under exec_update_lock.
+
+-- >8 --
+From: Christian Brauner <brauner@kernel.org>
+Subject: [PATCH] sched/mmcid: join the new mm after execve() without
+ mm_cid.mutex
+
+Commit 0d47f7f041cc ("sched/mmcid: Move the execve() hooks into
+exec_mmap()") moved the join of the new mm into exec_mmap(). It is
+called right after the mm switch and so with exec_update_lock held for
+writing. The join goes through sched_mm_cid_fork() which takes the
+mm_cid.mutex of the new mm.
+
+The mutex is never contended there and exec doesn't need it. A task can
+only join the MM CID management of its own mm and the exec'ing task is
+the only task that has the new mm. The new mm doesn't have a user yet.
+So there's no fork(), no exit() and no deferred mode switch work that
+the join would have to be serialized against. The first user never
+switches the mode either. All the join needs is pi_lock and mm_cid.lock
+to protect against concurrent affinity changes.
+
+Add sched_mm_cid_add_first_user() and let sched_mm_cid_after_execve()
+call it with only pi_lock and mm_cid.lock held. The join stays where it
+is and no sleeping lock is taken under exec_update_lock anymore.
+
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
-Tested on a HUAWEI MateBook 16 (CREM-WXX9, AMD, BIOS 2.32), with the
-module built out of tree and the EC state read through raw HWMI calls.
-v1 on Fedora's 7.2.15 kernel, charger connected, battery at 83-84%:
+ kernel/sched/core.c | 40 ++++++++++++++++++++++++++++++++--------
+ 1 file changed, 32 insertions(+), 8 deletions(-)
 
-  mode 1 or 2 with \GBTT 40/70             -> reads 40/70
-  mode 0 or 4 with \GBTT 40/70             -> reads 0/100
-  in-tree driver state (mode 1, 40/70 in
-    \GBTT, 0/0 in \GBCM)                   -> reads 40/70
-  mode 4, then write 75/80                 -> mode 1, discharging
-  GNOME off (UPower)                       -> mode 1 0/0, charging
-  GNOME on (UPower)                        -> mode 1 75/80, discharging
-
-An earlier revision with the same write path was also tested with
-single-attribute writes, 0/80, 40/100, invalid values and s2idle.
-
-v2 on 7.3.8: reads in modes 0 to 4, writes through both sysfs
-interfaces (also from mode 4) checked against the raw \GBCM bytes, and
-probing in modes 0, 1 and 4 and in the in-tree driver's state.
-
-Fuwei Xie tested v1 on an NbF-XX [1]: 75/80 moved the EC from mode 4
-to mode 1 and charging stopped. Fuwei's power profile series will be
-rebased on top of this patch.
-
-Not tested: other models, firmware without \GBCM (I only checked that
-this machine's HWMI dispatcher fails unknown functions), and a \GBCM
-that returns only zeroes. Tested-by from other owners is welcome.
-
-This EC does not seem to use the start threshold: with 79/83 it charged
-straight back to 83% from 82%. The patch does not change that.
-
-I used Claude for the ACPI/EC analysis, the test tooling and the patch,
-and reviewed and tested the result myself.
-
-[1] https://lore.kernel.org/all/5556899A230C78D1+20261130101218.243426-1-12313607@mail.sustech.edu.cn/
----
-Changes in v2:
-- Named fields instead of literal indexes for the \SBCM argument (Ilpo)
-  and the \GBCM reply. The \SBCM argument bytes are unchanged.
-- Fall back to \GBTT/\SBTT if \GBCM returns only zeroes (stub method).
-- Report only 0/0 as 0/100 (v1 also turned 40/0 into 40/100).
-- Code comment: the EC behaviour was measured on the MateBook 16.
-- Rebased onto for-next.
-- Link to v1: https://lore.kernel.org/r/20261112-huawei-wmi-charge-mode-v1-1-89974ab1e859@protonmail.com
----
- drivers/platform/x86/huawei-wmi.c | 115 ++++++++++++++++++++++++++++++++++++--
- 1 file changed, 110 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
-index 96ee9a97c9b8..75d74badb8d4 100644
---- a/drivers/platform/x86/huawei-wmi.c
-+++ b/drivers/platform/x86/huawei-wmi.c
-@@ -36,6 +36,8 @@
- enum {
- 	BATTERY_THRESH_GET		= 0x00001103, /* \GBTT */
- 	BATTERY_THRESH_SET		= 0x00001003, /* \SBTT */
-+	BATTERY_CHARGE_MODE_GET		= 0x00001603, /* \GBCM */
-+	BATTERY_CHARGE_MODE_SET		= 0x00001503, /* \SBCM */
- 	FN_LOCK_GET			= 0x00000604, /* \GFRS */
- 	FN_LOCK_SET			= 0x00000704, /* \SFRS */
- 	MICMUTE_LED_SET			= 0x00000b04, /* \SMLS */
-@@ -61,6 +63,7 @@ struct huawei_wmi_debug {
- 
- struct huawei_wmi {
- 	bool battery_available;
-+	bool charge_mode_available;
- 	bool fn_lock_available;
- 
- 	struct huawei_wmi_debug debug;
-@@ -324,10 +327,93 @@ static void huawei_wmi_leds_setup(struct device *dev)
- 
- /* Battery protection */
- 
-+/*
-+ * Newer firmware also has \GBCM and \SBCM ("battery charge mode"). \GBCM
-+ * returns the charge mode, a parameter of unknown meaning and the two
-+ * thresholds in bytes 1 to 4, and \SBCM takes them in bytes 2 to 5.
-+ *
-+ * On the MateBook 16 (CREM-WXX9), the EC only enforces the end threshold
-+ * from \GBTT in charge modes 1 to 3, and 0/0 means no limit. \GBTT also
-+ * returns thresholds set through \SBCM, but not the other way round.
-+ * \SBTT 0/0 switches the EC to mode 4 ("smart charge"), which ignores the
-+ * thresholds, and a later \SBTT write does not always switch it back, so
-+ * write through \SBCM in mode 1 instead.
-+ */
-+#define HWMI_CHARGE_MODE_THRESHOLDS	1
-+#define HWMI_CHARGE_MODE_PRESET_LAST	3
-+
-+struct hwmi_charge_mode {
-+	u8 mode;
-+	u8 param;
-+	u8 start;
-+	u8 end;
-+};
-+
-+union hwmi_charge_mode_arg {
-+	u64 cmd;
-+	struct {
-+		u8 func[2];
-+		struct hwmi_charge_mode values;
-+	};
-+};
-+
-+static int huawei_wmi_charge_mode_get(struct hwmi_charge_mode *values)
-+{
-+	u8 ret[0x100] = {};
-+	int err;
-+
-+	err = huawei_wmi_cmd(BATTERY_CHARGE_MODE_GET, ret, sizeof(ret));
-+	if (err)
-+		return err;
-+
-+	/* Skip the status byte. */
-+	memcpy(values, &ret[1], sizeof(*values));
-+
-+	return 0;
-+}
-+
-+static int huawei_wmi_charge_mode_set(int start, int end)
-+{
-+	union hwmi_charge_mode_arg arg = { .cmd = BATTERY_CHARGE_MODE_SET };
-+	int err;
-+
-+	/* Keep the parameter byte reported by the firmware. */
-+	err = huawei_wmi_charge_mode_get(&arg.values);
-+	if (err)
-+		return err;
-+
-+	if (start == 0 && end == 100)
-+		end = 0;
-+
-+	arg.values.mode = HWMI_CHARGE_MODE_THRESHOLDS;
-+	arg.values.start = start;
-+	arg.values.end = end;
-+
-+	return huawei_wmi_cmd(arg.cmd, NULL, 0);
-+}
-+
- static int huawei_wmi_battery_get(int *start, int *end)
- {
- 	u8 ret[0x100];
--	int err, i;
-+	int err, i, s, e;
-+
-+	if (huawei_wmi->charge_mode_available) {
-+		struct hwmi_charge_mode values;
-+
-+		err = huawei_wmi_charge_mode_get(&values);
-+		if (err)
-+			return err;
-+
-+		/* The thresholds are not used in the other charge modes. */
-+		if (values.mode < HWMI_CHARGE_MODE_THRESHOLDS ||
-+		    values.mode > HWMI_CHARGE_MODE_PRESET_LAST) {
-+			if (start)
-+				*start = 0;
-+			if (end)
-+				*end = 100;
-+			return 0;
-+		}
-+	}
- 
- 	err = huawei_wmi_cmd(BATTERY_THRESH_GET, ret, sizeof(ret));
- 	if (err)
-@@ -336,12 +422,19 @@ static int huawei_wmi_battery_get(int *start, int *end)
- 	/* Find the last two non-zero values. Return status is ignored. */
- 	i = ARRAY_SIZE(ret) - 1;
- 	do {
--		if (start)
--			*start = ret[i-1];
--		if (end)
--			*end = ret[i];
-+		s = ret[i - 1];
-+		e = ret[i];
- 	} while (i > 2 && !ret[i--]);
- 
-+	/* A 0/0 pair means that charging is not limited. */
-+	if (huawei_wmi->charge_mode_available && !s && !e)
-+		e = 100;
-+
-+	if (start)
-+		*start = s;
-+	if (end)
-+		*end = e;
-+
- 	return 0;
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index fd441faade46..48b38dfc2515 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -10700,7 +10700,9 @@ void call_trace_sched_update_nr_running(struct rq *rq, int count)
+  *
+  * mm::mm_cid::mutex:	Serializes fork() and exit() and therefore
+  *			protects mm::mm_cid::users and mode switch
+- *			transitions
++ *			transitions. Not taken when execve() joins the new
++ *			MM as its first user because nothing else can get
++ *			at the MM CID state of that MM yet.
+  *
+  * mm::mm_cid::lock:	Serializes mm_update_max_cids() and
+  *			mm_update_cpus_allowed(). Nests in mm_cid::mutex
+@@ -11080,6 +11082,14 @@ static bool sched_mm_cid_add_user(struct task_struct *t, struct mm_struct *mm)
+ 	return mm_update_max_cids(mm);
  }
  
-@@ -353,6 +446,9 @@ static int huawei_wmi_battery_set(int start, int end)
- 	if (start < 0 || end < 0 || start > 100 || end > 100)
- 		return -EINVAL;
- 
-+	if (huawei_wmi->charge_mode_available)
-+		return huawei_wmi_charge_mode_set(start, end);
++static void sched_mm_cid_add_first_user(struct task_struct *t, struct mm_struct *mm)
++{
++	sched_mm_cid_add_user(t, mm);
++	t->mm_cid.cid = mm_get_cid(mm);
++	/* Required for execve() as the task is running */
++	this_cpu_ptr(mm->mm_cid.pcpu)->cid = t->mm_cid.cid;
++}
 +
- 	arg.cmd = BATTERY_THRESH_SET;
- 	arg.args[2] = start;
- 	arg.args[3] = end;
-@@ -506,7 +602,16 @@ static struct acpi_battery_hook huawei_wmi_battery_hook = {
- static void huawei_wmi_battery_setup(struct device *dev)
+ static void sched_mm_cid_fork(struct task_struct *t)
  {
- 	struct huawei_wmi *huawei = dev_get_drvdata(dev);
-+	struct hwmi_charge_mode values;
+ 	struct mm_struct *mm = t->mm;
+@@ -11103,10 +11113,7 @@ static void sched_mm_cid_fork(struct task_struct *t)
  
-+	/*
-+	 * Some HWMI dispatchers may report success for unknown functions, and
-+	 * a stub \GBCM would return only zeroes.
-+	 */
-+	huawei->charge_mode_available = acpi_has_method(NULL, "\\GBCM") &&
-+					acpi_has_method(NULL, "\\SBCM") &&
-+					!huawei_wmi_charge_mode_get(&values) &&
-+					memchr_inv(&values, 0, sizeof(values));
- 	huawei->battery_available = true;
- 	if (huawei_wmi_battery_get(NULL, NULL)) {
- 		huawei->battery_available = false;
-
----
-base-commit: 08682ae9f796869bd78bb579e5b56d05ff2aca34
-change-id: 20261112-huawei-wmi-charge-mode-7f4fc964130d
-
-Best regards,
--- 
-Eren Özen <erenozen@protonmail.com>
-
-
+ 		/* First user ? */
+ 		if (!mm->mm_cid.users) {
+-			sched_mm_cid_add_user(t, mm);
+-			t->mm_cid.cid = mm_get_cid(mm);
+-			/* Required for execve() as the task is running */
+-			pcp->cid = t->mm_cid.cid;
++			sched_mm_cid_add_first_user(t, mm);
+ 			return;
+ 		}
+ 
+@@ -11234,11 +11241,28 @@ void sched_mm_cid_before_execve(struct task_struct *t)
+ 	sched_mm_cid_exit(t);
+ }
+ 
+-/* Reactivate MM CID after execve() */
++/*
++ * Reactivate MM CID after execve() switched to the new MM.
++ *
++ * A task can only join the MM CID management of its own MM and the
++ * exec'ing task is the only task which has the new MM. The new MM has no
++ * user yet. So there is no fork(), no exit() and no deferred mode switch
++ * work to serialize against and mm_cid::mutex is not required. This is
++ * invoked with exec_update_lock held and therefore must not take a
++ * sleeping lock.
++ */
+ void sched_mm_cid_after_execve(struct task_struct *t)
+ {
+-	if (t->mm)
+-		sched_mm_cid_fork(t);
++	struct mm_struct *mm = t->mm;
++
++	WARN_ON_ONCE(t->mm_cid.cid != MM_CID_UNSET);
++
++	/* Protect against concurrent affinity changes */
++	guard(raw_spinlock_irq)(&t->pi_lock);
++	guard(raw_spinlock)(&mm->mm_cid.lock);
++
++	if (!WARN_ON_ONCE(mm->mm_cid.users))
++		sched_mm_cid_add_first_user(t, mm);
+ }
+ 
+ static void mm_cid_work_fn(struct work_struct *work)
