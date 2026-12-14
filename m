@@ -1,62 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797216002;
-	b=RmgRYgwzeYdfCLcloyFI7GpCsLMW0Gp62XGlHLF0fgNEIklpt2fEy3nP4mza/YBGhCiq
-	 Dmj7izQCBDReDCLB2MUd1m8Oi2hKw/ljsdmtq+Y3UnNZMw/HfFMGZMbP9N7u8Aeb/JCxH
-	 icqjHWp+UBH8e0V3u46J4u3nzSIuSinrEbQqw4V6c+Qkm2LnR9gnDPTWJhoosWTgn6Xjw
-	 WoFGUUE9ZGLYd5cFA/njvYngF1jqfqyCulwN+MYaVViK5p34sdioBwcYFi+fjmzSScOMh
-	 u8APp8QSMuitKCh1lF2kCwuZQpaZ52VeDfQOXjgG/XoZikC9G2WUTeLVK5yJ3PsXzYA==
+	t=1797216030;
+	b=qur3zxHIgJ7IAZIheUw+a4ilEbLmBKG39FBwn+v+KDyZEpvgBvpaAhBS6tdGpnqx3Ylx
+	 PAOXQhfH6HpcSkpMLAKNTdLwEtcIVglwVgR+ZoJ9LPFKZGJczImnYYTNUDJI4YCl8Pnlm
+	 4yU3/JPCATA/bnYFICULzlKxp6hN9aZvYcXIru3cgnhJP/leFt7oXTlUN9+lyfOG7YzY1
+	 ADtb1oMbK1FT7lQKHxy/nUllKkXMu6VeAshcYUP2U1Z2KN5fmuClKAmZwtuV0Qu4AovsN
+	 jv2kNZdvCSDUc9W91WeZR5xbADfRAiVp6iuXvwoSZWHbjW0pCdY2qBv3yUa5nPizbzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797216002;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:
-	 Subject:In-Reply-To:References:X-Debian-User;
-	bh=CyY+TzopCf1KtoSn7S2dKm/8fikHHp9MYjMioBOx9c8=;
-	b=tg5NomInBvxCJMxuJeJkzVolxXdcozbvGN4XfQrAd3wGDclH2SvW3G6+MRMe6exbjju2
-	 pn/cpPrwDitCedY2poNsffef5uxOF0sOY/kB7dm84tFw4Iq0VL0jbVeMBqpvpOawOT49X
-	 gMOQ4/asP4BvUVqHqrbSPgQHYZL6kDTkHi1Rn3vQXzrv39rg7voWUevjTtdu75qXd8Z9y
-	 YjtYTpcWLPAin+agOLiHdTUnZVZuiMlOp/WotkYSplXN/hftMRKx18u5rFFfUJVKj11jn
-	 djt9BtlBO1LE+YUedyx+QkmbgU7YfmxNOwFp2CmeCCHTtTQNf+IoJ370M701UDIqirQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797216030;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:CC:Subject:User-Agent:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=3aeZU5V/XO73XwvJDvn1mRasbwOedCbg0FCYumXjLKA=;
+	b=pm1lu6DYstIpAPm0Lmyy7JkRx6C8DkyZs6BM0XaUSYc/4EeMrRqN2ypGFjOavCz1L8h2
+	 AaUxCXTRdm1Wjk+djzJKQ42dXzVaLh1cVCKFsz6H6nx2TI07VbrszoWqS9YG18lz+zWqT
+	 x4YasMlZwnFNc+q9+9uTrEx6K2IcnVsEdpvOpU30Go6UQoW46YVKAPd/qJnDmePOpyt5i
+	 Y2+NaNiv5wDopUDb0F1bJBvZxUMVEj7QWTZtbVVtJlCoYB2Pm+9mLDaTk5DdhHrTqsvvZ
+	 ITVzh+eYxfzE4YV0l9h2PoRSTgPjS/z/OzRTn1+YsYNp1TgrEeOgYU0kVfqIas2w2+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=h5c94jg7;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="cagwqE/d";
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7448E606A31D;
-	Mon, 14 Dec 2026 02:40:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7448E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E2C5606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:40:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E2C5606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=h5c94jg7
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:References:In-Reply-To:Subject:Cc:To:
-	From:Message-ID:Date:Reply-To:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=CyY+TzopCf1KtoSn7S2dKm/8fikHHp9MYjMioBOx9c8=; b=h5c94jg7g+XHRUfK2d2dYzgoEO
-	uYyi3YiJTsAnMkAasLNXjTbJZ2d/A+hem7IiUuJGxrpKVpFfv9ZJEM5UIO87t0f1POw0boEiO3i9u
-	jilxz6mY+QCR7LlTffqtgBIlv6VoserO/xOPkF1DDhMpnkP/5KurKiQ4RGrDhwpwGYzX70sWBvzPL
-	JxJZplx8ISJlDuBR4xB8L/Xr9yL39gxh1JarMQy9RIVKB1/6zghOVnoddZ1SKUOUtGSbfL9Tku4AS
-	U8lvviZDGDgc3MqWw8TgIL3lHSPJgj7gwP6qCSQ2KtDRPzA1s7xd0V/zDxsyY2GbFbsYXStDt8C5A
-	iHjnN08A==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <emfox@debian.org>)
-	id 1xcvyp-003Mbv-2T;
-	Mon, 14 Dec 2026 02:40:00 +0000
-Date: Mon, 14 Dec 2026 10:39:55 +0800
-Message-ID: <f092ed2eccea1fb0fd9766d1a8a16e25@debian.org>
-From: Emfox Zhou <emfox@debian.org>
-To: Haipeng Lin <jimmie.lin@gmail.com>
-Cc: Sebastian Reichel <sre@kernel.org>, Maximilian Luz <luzmaximilian@gmail.com>, linux-pm@vger.kernel.org, platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] power: supply: surface_battery: report the UEFI battery limit
-In-Reply-To: <642130c9-d5b1-4840-8b14-f3b8842580a3@gmail.com>
-References: <20261212093809.505987-1-emfox@debian.org> <642130c9-d5b1-4840-8b14-f3b8842580a3@gmail.com>
-X-Debian-User: emfox
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cagwqE/d
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b47c8930efso326490a91.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 18:40:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797216030; x=1797820830; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id
+         :references:in-reply-to:user-agent:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=3aeZU5V/XO73XwvJDvn1mRasbwOedCbg0FCYumXjLKA=;
+        b=cagwqE/dZoWdxdUWv+B5R+Wxmwx2ZY2OX5ngTpEd8HsH2Q5OCJnCPHGoZgINP2hp02
+         xRZOTyzFuWUcqitA8xj/ENpLMrh4veHjBcjEzpR7ei4JaMnPm1ErsyHuGxwrfHj45p80
+         nxxS8JKyVOSrGyANfQPoAZMmGbYrqQbjZ50HK7+b8vmP3W1uYLdCckgZgZ1JHRqF3zR4
+         umN6MncTtcB0R2ZMTsjgEeQEDIE8tqHBJH1WRp3gX8oF8QRHjo8hYK2OW464iDL/JbGP
+         iRIzF6KIcIl2KjD+GIjB7ZJTJgLH08cXRvtuLSGBRiQM/68+jsKDJMCT/IYXAFCBMa6m
+         WpHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797216030; x=1797820830;
+        h=content-transfer-encoding:content-type:mime-version:message-id
+         :references:in-reply-to:user-agent:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3aeZU5V/XO73XwvJDvn1mRasbwOedCbg0FCYumXjLKA=;
+        b=h5U3eEeEHeAiR00fH46pl9NxF42fPLCvNYzqjn8dhuNbjqG/axaVkcNE9p0ToBOCAQ
+         do3tsA0wKwDJNNXNdN9y0FVtGZwKekmUkVOTzbfFqEE505g5HGW2zm3JvZrPYxsrEkW7
+         Hr5mQY0hJ74K+ry0VD73fgFePfhw/mBuZ7Vm0O5ki0J2cNvoT5dYKRcZtnHfgIHWOYEJ
+         dmQFQttG9TGUhAgCuhKV9+QmYE3h+VLnfSFhh5OIpen27ZGDfULh44mSo3DLGS7LTgET
+         x/N8FgI7k/D/Uppz/VKscPZoo+73+CeHYhz/ZXcDCRdNfSSpfWAVKh4czvVhlFPsENio
+         MR2A==
+X-Forwarded-Encrypted: i=1; AL+hErEVf3z3Sk+wNvV8osn6MTuud9QE4+Gca1GIHqicfNGW4Z05fhvKQySI0pjmmBCNyJoOjK2pHEW0QICmEOg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFEJgXG9FSXfbZLxEKfTP7XQazpiGz9U/oeQw328S8U+e3zrPqY
+	dod6nZVYBXmHhUEAIE8/fX0oKY1wN9CIO/l8uiXwO+FlmkhhY0AChg9/
+X-Gm-Gg: AZFdTZdSkUcW7/Al4LT4A0LrfDqd2ot/UWsmXGIqtoo+BbgTbIAX2n+50nJE9ELUeW8
+	ovzIRq/mtlTH8XG4kSymQRPg8Y+s5BxXYZxI+eV6ObVzpgNiYgx/CGrecs4bJQNIBYpNklEvL2G
+	jce16/2Jv1NEbS1mb2gOV/8JErReHziZNLiT6SMaLmOJFeOLheSFu+iCLu+PQuxEZojogiLnICi
+	eYxlGNIVQjjgyiii8P3C2mVo5QMcWHYdhc7VtKQvJ0wXeTG6LH2fEws6oFsTL+N84exLojiTLBc
+	gtfpRExX/0doQahwd63PuhfrSXUffKdKh5l3vxw5eBvkMu24rORg3dNU06l47O21zn2/avwihF/
+	RfOkDIDRM1DxiCOiR/yEsKvMBGQAMIAZ+/Xo+q/0oKmiusgWSsfeDQ6xpbKt8Qkp2hvNbhJMKYP
+	1fPty3SW+q5tQePAceD8iQtdD5OMFq/zGyK3k11sGlWuxlp7oOs9pu173NaxGW/EwdtnxOW4fH9
+	KbDjG3N6oz1IOkxb05WBfe/RuW9iyPvtUAuOxs7DBxmA9V4HnfQTH2M7BfPr2F6eVf1EQX+aSKe
+	RbilEQKcLk32NOUohDVgoVxSLBYCLgWo/FIRJPE=
+X-Received: by 2002:a17:90b:3b44:b0:3b4:9d6:5be1 with SMTP id 98e67ed59e1d1-3b8c95b1b59mr11868887a91.4.1797216029650;
+        Sun, 13 Dec 2026 18:40:29 -0800 (PST)
+Received: from ehlo.thunderbird.net ([66.23.165.139])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea448ad718sm2180710b3a.11.2026.12.13.18.40.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 13 Dec 2026 18:40:29 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:40:24 +0800
+From: Adam Azuddin <azuddinadam@gmail.com>
+To: gollusciolorenzo@gmail.com,
+ Lorenzo Golluscio via B4 Relay <devnull+gollusciolorenzo.gmail.com@kernel.org>,
+ Rob Clark <robin.clark@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+CC: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH=5D_drm/msm/dsi/phy=3A_Unprepa?=
+ =?US-ASCII?Q?re_iface_clock_across_system_suspend?=
+User-Agent: Thunderbird for Android
+In-Reply-To: <20261213-drm-msm-dsi-phy-s2idle-iface-clk-v1-1-b5069d3abf52@gmail.com>
+References: <20261213-drm-msm-dsi-phy-s2idle-iface-clk-v1-1-b5069d3abf52@gmail.com>
+Message-ID: <9C524CA4-FE97-46C7-B497-52C16317A028@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,19 +108,244 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Haipeng,
+On 14 December 2026 6:44:41=E2=80=AFam MYT, Lorenzo Golluscio via B4 Relay =
+<devnull+gollusciolorenzo=2Egmail=2Ecom@kernel=2Eorg> wrote:
+>From: Lorenzo Golluscio <gollusciolorenzo@gmail=2Ecom>
+>
+>Commit 0b3ccb76b95b ("drm/msm/dsi: Fix 14nm DSI PHY PLL Lock issue") move=
+d
+>the DSI PHY "iface" clock to pm_clk so CCF runtime PM toggles it before
+>PLL clock operations without acquiring prepare_lock=2E
+>
+>Because pm_clk_add() prepares the clock at probe and pm_clk_suspend() onl=
+y
+>calls clk_disable(), the iface clock stays prepared across system suspend=
+=2E
+>On Qualcomm RPMh platforms (such as SM8750), disp_cc_mdss_ahb_clk descend=
+s
+>from bi_tcxo, so keeping it prepared pins RPMh xo=2Elvl at 3 throughout
+>s2idle and blocks XO shutdown and deep sleep states=2E
+>
+>Manage the iface clock directly instead of using pm_clk:
+>- Prepare iface_clk once at probe (with a devm cleanup action) and keep
+>  runtime PM callbacks spinlock-only (clk_enable()/clk_disable()) so CCF
+>  provider runtime PM cannot deadlock on prepare_lock=2E
+>- In LATE_SYSTEM_SLEEP_PM_OPS, call pm_runtime_force_suspend() and
+>  unprepare iface_clk on suspend, and re-prepare it before
+>  pm_runtime_force_resume() on resume=2E
+>
+>Tested on OnePlus Pad 3 (SM8750): bi_tcxo drops to zero prepared consumer=
+s
+>(xo=2Elvl=3D0) during s2idle across repeated suspend/resume cycles=2E
+>
+>Fixes: 0b3ccb76b95b ("drm/msm/dsi: Fix 14nm DSI PHY PLL Lock issue")
+>Cc: stable@vger=2Ekernel=2Eorg
+>Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail=2Ecom>
+>---
+>Tooling note: AI assistance was used during root-cause audit and patch
+>drafting; all changes, cross-config build checks, and runtime s2idle
+>verification on OnePlus Pad 3 (SM8750) were reviewed and verified by me=
+=2E
+>---
+> drivers/gpu/drm/msm/dsi/phy/dsi_phy=2Ec | 94 +++++++++++++++++++++++++++=
+++++----
+> drivers/gpu/drm/msm/dsi/phy/dsi_phy=2Eh |  2 +
+> 2 files changed, 85 insertions(+), 11 deletions(-)
+>
+>diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy=2Ec b/drivers/gpu/drm/ms=
+m/dsi/phy/dsi_phy=2Ec
+>index a14e71d8c=2E=2Eef3ecaf99 100644
+>--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy=2Ec
+>+++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy=2Ec
+>@@ -3,9 +3,9 @@
+>  * Copyright (c) 2015, The Linux Foundation=2E All rights reserved=2E
+>  */
+>=20
+>+#include <linux/clk=2Eh>
+> #include <linux/clk-provider=2Eh>
+> #include <linux/platform_device=2Eh>
+>-#include <linux/pm_clock=2Eh>
+> #include <linux/pm_runtime=2Eh>
+> #include <dt-bindings/phy/phy=2Eh>
+>=20
+>@@ -610,6 +610,16 @@ static int dsi_phy_get_id(struct msm_dsi_phy *phy)
+> 	return -EINVAL;
+> }
+>=20
+>+static void dsi_phy_unprepare_iface_clk(void *data)
+>+{
+>+	struct msm_dsi_phy *phy =3D data;
+>+
+>+	if (phy->iface_prepared) {
+>+		clk_unprepare(phy->iface_clk);
+>+		phy->iface_prepared =3D false;
+>+	}
+>+}
+>+
+> static int dsi_phy_driver_probe(struct platform_device *pdev)
+> {
+> 	struct msm_dsi_phy *phy;
+>@@ -682,18 +692,25 @@ static int dsi_phy_driver_probe(struct platform_dev=
+ice *pdev)
+>=20
+> 	platform_set_drvdata(pdev, phy);
+>=20
+>+	phy->iface_clk =3D devm_clk_get(dev, "iface");
+>+	if (IS_ERR(phy->iface_clk))
+>+		return dev_err_probe(dev, PTR_ERR(phy->iface_clk),
+>+				     "Unable to get iface clk\n");
+>+
+>+	ret =3D clk_prepare(phy->iface_clk);
+>+	if (ret)
+>+		return dev_err_probe(dev, ret,
+>+				     "Unable to prepare iface clk\n");
+>+
+>+	phy->iface_prepared =3D true;
+>+	ret =3D devm_add_action_or_reset(dev, dsi_phy_unprepare_iface_clk, phy)=
+;
+>+	if (ret)
+>+		return ret;
+>+
+> 	ret =3D devm_pm_runtime_enable(dev);
+> 	if (ret)
+> 		return ret;
+>=20
+>-	ret =3D devm_pm_clk_create(dev);
+>-	if (ret)
+>-		return ret;
+>-
+>-	ret =3D pm_clk_add(dev, "iface");
+>-	if (ret < 0)
+>-		return dev_err_probe(dev, ret, "Unable to get iface clk\n");
+>-
+> 	if (phy->cfg->ops=2Epll_init) {
+> 		ret =3D phy->cfg->ops=2Epll_init(phy);
+> 		if (ret)
+>@@ -710,8 +727,63 @@ static int dsi_phy_driver_probe(struct platform_devi=
+ce *pdev)
+> 	return 0;
+> }
+>=20
+>+/*
+>+ * DSI PHY is a clock provider whose PLL clocks trigger runtime PM on th=
+is
+>+ * device under CCF's prepare_lock=2E Keep runtime PM callbacks spinlock=
+-only
+>+ * and drop the prepare count only across late system suspend so parent =
+RPMh
+>+ * clocks such as BI_TCXO can enter low-power states during s2idle=2E
+>+ */
+>+static int dsi_phy_runtime_suspend(struct device *dev)
+>+{
+>+	struct msm_dsi_phy *phy =3D dev_get_drvdata(dev);
+>+
+>+	clk_disable(phy->iface_clk);
+>+
+>+	return 0;
+>+}
+>+
+>+static int dsi_phy_runtime_resume(struct device *dev)
+>+{
+>+	struct msm_dsi_phy *phy =3D dev_get_drvdata(dev);
+>+
+>+	return clk_enable(phy->iface_clk);
+>+}
+>+
+>+static int dsi_phy_suspend(struct device *dev)
+>+{
+>+	struct msm_dsi_phy *phy =3D dev_get_drvdata(dev);
+>+	int ret;
+>+
+>+	ret =3D pm_runtime_force_suspend(dev);
+>+	if (ret)
+>+		return ret;
+>+
+>+	if (phy->iface_prepared) {
+>+		clk_unprepare(phy->iface_clk);
+>+		phy->iface_prepared =3D false;
+>+	}
+>+
+>+	return 0;
+>+}
+>+
+>+static int dsi_phy_resume(struct device *dev)
+>+{
+>+	struct msm_dsi_phy *phy =3D dev_get_drvdata(dev);
+>+	int ret;
+>+
+>+	if (!phy->iface_prepared) {
+>+		ret =3D clk_prepare(phy->iface_clk);
+>+		if (ret)
+>+			return ret;
+>+		phy->iface_prepared =3D true;
+>+	}
+>+
+>+	return pm_runtime_force_resume(dev);
+>+}
+>+
+> static const struct dev_pm_ops dsi_phy_pm_ops =3D {
+>-	SET_RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+>+	RUNTIME_PM_OPS(dsi_phy_runtime_suspend, dsi_phy_runtime_resume, NULL)
+>+	LATE_SYSTEM_SLEEP_PM_OPS(dsi_phy_suspend, dsi_phy_resume)
+> };
+>=20
+> static struct platform_driver dsi_phy_platform_driver =3D {
+>@@ -719,7 +791,7 @@ static struct platform_driver dsi_phy_platform_driver=
+ =3D {
+> 	=2Edriver     =3D {
+> 		=2Ename   =3D "msm_dsi_phy",
+> 		=2Eof_match_table =3D dsi_phy_dt_match,
+>-		=2Epm =3D &dsi_phy_pm_ops,
+>+		=2Epm =3D pm_ptr(&dsi_phy_pm_ops),
+> 	},
+> };
+>=20
+>diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy=2Eh b/drivers/gpu/drm/ms=
+m/dsi/phy/dsi_phy=2Eh
+>index f5d3e806f=2E=2E376f0e9e6 100644
+>--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy=2Eh
+>+++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy=2Eh
+>@@ -96,6 +96,7 @@ struct msm_dsi_dphy_timing {
+>=20
+> struct msm_dsi_phy {
+> 	struct platform_device *pdev;
+>+	struct clk *iface_clk;
+> 	void __iomem *base;
+> 	void __iomem *pll_base;
+> 	void __iomem *reg_base;
+>@@ -123,6 +124,7 @@ struct msm_dsi_phy {
+> 	struct clk_hw_onecell_data *provided_clocks;
+>=20
+> 	bool state_saved;
+>+	bool iface_prepared;
+> };
+>=20
+> /*
+>
+>---
+>base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+>change-id: 20261213-drm-msm-dsi-phy-s2idle-iface-clk-8ff9eedd6a83
+>
+>Best regards,
+>-- =20
+>Lorenzo Golluscio <gollusciolorenzo@gmail=2Ecom>
+>
+>
 
-Thanks for testing on the Pro 11 Snapdragon and for the review.  I sent a v2:
+Hi Lorenzo,
 
-  https://lore.kernel.org/all/20261214023745.1772069-1-emfox@debian.org/
+I believe similar patch has been applied to msm-next [1]=2E
 
-It reads the limit once at probe, keeps only the read-only charge_type
-(no charge_types), returns -ENODATA when the variable is absent or cannot
-be read, and drops the unrelated BAT_PROT change.
+Would you mind applying the patch and see if the issue is fixed on your bo=
+ard?
 
-Could you give v2 a try on the Pro 11?  If it works, a Tested-by would be
-appreciated.
+[1] https://lore=2Ekernel=2Eorg/dri-devel/20261006-dsi-ahb-clk-suspend-fix=
+-v1-1-67da848e1b0a@oss=2Equalcomm=2Ecom/
 
-Thanks,
-Emfox
+Best regards,
+Adam
