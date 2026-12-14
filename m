@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259521;
-	b=duvkXZYbf5TxRDYS64D1WVtyiOyEemnhJw+xBVL0jNdGSmw1tfUWhunTMJNzWeB9rXEj
-	 VXhR5ILEZti/WbaFFLsvdydArbdJAoOYmCOWCEukXJoLBgX1fmrryUeu0uI19AMOnseaz
-	 C/Mu3r2IDStwzQlBywJeialSzzVI/YtNOSSsX3nHDA5Cdm1JtlSQUGDIQ3DrgVahndCdd
-	 WRT2XKyqiA1cAI5nmZiwwXZk1sVgwvb5P+OOcdGo7Isi/ar9jd0Ltai9JaMSLQSjndZX+
-	 DMjJWCbDxxQNwjXOuxrdVgrNoe1LV2E/IREEsHmWEfMBav+GYw/vI/mf8OEHIMe+I8w==
+	t=1797259531;
+	b=k9KYZ9MZ/+d4TNgD2ujFmaVYwh9cjhn0IME//xoGgtk7Yr9YpEriLudgiAKYjmBmN03T
+	 fEDm4GaOiWSTbUC7TOuGquCYmvmVsGvR7aeKfN6hC70iU8B9OUQMRGaQRdeaqTQSj2iv6
+	 rMo7HKr2qnJ+XqQrgYwPVfyrWdLw3hM+A+j/9NuqvTOYlT0RQObPiSFtWCttbalZMibHO
+	 OocfxsDEwAisAI9AIrcgc2/6nkxU8g7/sVG2UlhE5dDgZWWFeTj80VszGF8XmsHsrEulC
+	 YGB3KMnPBkyw06DkS4doPCJGvc/DvYAvNYH/jdwjaJGo1cQ0lSBMxXPpa21Gi98we7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259521;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259531;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=+oRcnsnUCjD4BYFBNO/49HeanFdLjIm07js7Xsv6ivM=;
-	b=HmzDVzTbRAgRaG53kZ2DKiedV9lolT96K9zwJ5PNY287jHGILP4gCXpEEMYoM2IlhsxW
-	 JgF6hoYQAupjOfbQAmW3pMAj+ju2rnkepsQVy2StSMuIGXH91fG9XR5uAOtKzidwVingH
-	 XXl7XNsXx+zOuwpdmojSTCxTefPJN5emDkICwebbqKOvNebfjHEaYE97avoRa/odYEMYu
-	 gv9vuSSh2pqEB94z8CLSPQqonnzj4nq/eAFyENbebXkJl31QHWmX8hSuO37WsWXtH8kJa
-	 /IA1icr7a4C3iL2FFWzp+ClWdsyNpDvKB0mui1cwNhBE/hjYy1czJmkpEHk7LQmUEBQ==
+	bh=Br7vy9LjyRrm7BY2eBaBJxCB0J4EA9UO9o3JmG7rde4=;
+	b=iFiarP+Rf0Dl887l2aDOPUMigPK+mLvsYgezVCcIZKpAzaJwD210aj/EwKkSRimInxui
+	 r48WwIG16+MsxClkw9rr5fVoEQtvbXiRh088bZUKh3e8vGaffr0AY3P060njgSJfWKljI
+	 uuJjGiFPKJErrASsMWJI3SJmrYBJsDGiOjT22g461fOAuqyma5YHHCQY1sthbgLtD5DvN
+	 96xy+XhyIFsEz29ecjtbk0KElCHb3Iccpr2kU1ImORmGFjRQUIACEUa6lMa5jCE7DrGSe
+	 G2b9sFmJ0//PJnDhJzfloaRRV3XIopBfQgCDRKbWJtTmHmbLhWx2z/oJPKtYDWW/X+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=wD385R80;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=WCRCkM7c;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14BBC606AB50;
-	Mon, 14 Dec 2026 14:45:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14BBC606AB50
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E62DD6073827;
+	Mon, 14 Dec 2026 14:45:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E62DD6073827
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=wD385R80
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=WCRCkM7c
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797259515;
-	bh=+oRcnsnUCjD4BYFBNO/49HeanFdLjIm07js7Xsv6ivM=;
+	s=smtpout1; t=1797259519;
+	bh=Br7vy9LjyRrm7BY2eBaBJxCB0J4EA9UO9o3JmG7rde4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=wD385R807Aa4ZKVzFFCTQMB5jjwjF3OoxYhu2LxkE5nsQKShrEG+iADOd0tkLUspJ
-	 jh8Q+BXSPab2gEgqL7eHhgDdWoyMwdnLNZumiIyULro1TbNpwTIw4Jvd2u/YnPknkF
-	 LjqTjWHp9ANan2lStVzQg7PJHBqdPlvwckpCvbSkMSmACOZiQDQigUbdYO8FcRHA7p
-	 HfrUmocaD43hTO0Ac2UYhGncmbHtWmGPfQEXTII96ykGNmxm4uFUXzMhLtDLMObkdH
-	 vMTu6FP79Ek7BNRYlx5BFX75FMUn+YMZJ38gwcOVFndunTVDIIJVhQe9at7wVW5mTw
-	 xvUFXMYFphPDg==
+	b=WCRCkM7csAwmfENZUyNaH3X78uO9Kaek0GCTN4ia9wv3TGk6FZvWXDms9LsW8oe6E
+	 0lLyjB5I0zsjryafdW8odApy5CS9GwFx+if2Tkj4lO9jjVqtcSCfpjHf2UN3PP8kpf
+	 qJbCDAmAPPEkZdbNCTIJDNfVZPiCNdDIvoR0IlWObC+lW9WMchcsMj4pzmQbMGkaVa
+	 aPnJZPGdi98D1pJPXPg6ipt6cFM3S5gSlxREgpqZRnbE3ErGwkY0kEUuad/3PeFPc5
+	 zsfIYli8gEmG7vyoWr2e2kAQ5hYX/gH/EGp7LtWsej1Dz7D0Mdhq4/bofPQuapc4ME
+	 jvn/eKS/GU18A==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2yz0h1PzgF7;
-	Mon, 14 Dec 2026 09:45:15 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2z31VPWzgNT;
+	Mon, 14 Dec 2026 09:45:19 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v16 23/58] sched: Make deadline policy changes wait for a cpuset attach
-Date: Mon, 14 Dec 2026 09:44:34 -0500
-Message-ID: <65065a9b13bd7cb5fe89a117d354fc55a993b387.1797258820.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v16 45/58] sched/deadline: Throttle a task enqueued with no runtime
+Date: Mon, 14 Dec 2026 09:44:56 -0500
+Message-ID: <ec15f6495dbc64c77e714c3434fa9b7d974f27d9.1797258820.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
@@ -101,189 +101,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__sched_setscheduler() takes cpuset_mutex for a change that involves
-SCHED_DEADLINE. Commit 710da3c8ea7d ("sched/core: Prevent race condition
-between cpuset and __sched_setscheduler()") added that lock. It keeps
-the cpuset code from changing the root domains while the deadline
-admission test runs.
+A constrained task that wakes up before its deadline gets the revised
+wakeup rule, update_dl_revised_wakeup(). It cuts the runtime left to
+what the density of the task allows until the deadline. The rule comes
+from commit 3effcb4247e7 ("sched/deadline: Use the revised wakeup rule
+for suspending constrained dl tasks"). A task that wakes up after its
+deadline is throttled until its next period instead.
 
-But a cpuset attach drops cpuset_mutex between cpuset_can_attach() and
-cpuset_attach(). cpuset_can_attach() reserves room in the destination
-root domain for the deadline tasks it moves. cpuset_attach() then moves
-their bandwidth, relying on that reservation. A sched_setattr() can run
-in between.
+A wakeup just before the deadline gets neither outcome. With less than
+dl_deadline / dl_runtime nanoseconds left, the rule gives a runtime of
+0, and nothing throttles the task. For a runtime of 2us and a deadline
+of 1s, that is about the last 500us. The deadline can also come from a
+PI donor. A task that wakes up boosted after its deadline gets the
+relative deadline of its donor, and keeps it after the deboost. Its
+next wakeup just before that deadline then gets a runtime of 0.
 
-In this example, R is the root domain of the root cgroup. A process
-there has two deadline threads of 20% of a CPU each. Its thread T is
-not a deadline task. P is a partition root with one CPU and a root
-domain of its own. Task A, outside the process, moves the process into
-P. Task B makes T a deadline task of 30%:
+The task is then queued with no runtime. It runs until the next update
+of its runtime, at the latest the next tick or hrtick. A task whose
+runtime ends between two ticks overruns too, but only after it used
+the runtime that admission control granted. This task got none. It
+takes that time from tasks with later deadlines, which could then miss
+them. The task repays the overrun from its next jobs. A reproducer
+ran on tip sched/core with HZ=1000. Each of its 148 such wakeups of a
+deboosted task was queued with no runtime. The task overran by 48us in
+the median, and by up to 101us. An update of its runtime came before
+the tick and ended the overrun.
 
-  A                                    B
+Fix this by throttling a task queued with no runtime, at the enqueue,
+as the tick does. The timer then refills it at dl_next_period(). With
+a deadline from the donor, that time is off by the difference of the
+two relative deadlines, as it is at the tick. "sched/deadline: Keep
+the debt of a task across a change of parameters" makes
+dl_next_period() count from the start of the period.
 
-  echo PID > P/cgroup.procs
-  cpuset_can_attach()
-    lock cpuset_mutex
-    cpuset_reserve_dl_bw()
-      P's total_bw += 2 x 20%
-      (T is not a deadline task)
-    unlock cpuset_mutex
-                                       sched_setattr(T, SCHED_DEADLINE)
-                                         lock cpuset_mutex
-                                         sched_dl_overflow()
-                                           R's total_bw += 30%
-                                         unlock cpuset_mutex
-  cpuset_attach()
-    lock cpuset_mutex
-    move T to P
-      set_cpus_allowed_dl(T)
-        R's total_bw -= 30%
-    unlock cpuset_mutex
-
-P has no room reserved for T, so no root domain counts T any more. In
-testing, P then admitted three tasks of 10% beyond its capacity.
-Deadline tasks that use all their runtime would then miss deadlines
-there.
-
-A deadline thread that leaves the class, or changes its bandwidth, in
-that window would leave P wrong too. P keeps the bandwidth reserved
-for the thread, which no longer matches it. P would then refuse tasks
-that fit, or admit too many.
-
-Fix this by making these calls wait until no cpuset attach is in
-progress:
- - sched_setattr() and sched_setscheduler() on a deadline task
- - sched_setattr() that makes a task a deadline task
-
-They take cpuset_mutex with the new cpuset_lock_no_attach(). It waits
-on the count of attaches in progress, as cpuset_partition_write() and
-cpuset_hotplug_update_tasks() already do with wait_attach_done_lock().
-A policy change then comes before the attach and is part of its
-reservation, or comes after it.
-
-For user-space, these calls can now wait for any process that moves
-to another cpuset, or forks a child into one. The wait is for any
-attach, not only for an attach of the task, for these reasons:
- - cpuset has one count of the attaches in progress.
- - These calls already waited on cpuset_mutex, which both halves of an
-   attach take.
- - A wait per task would need a mark on every task of the attach,
-   deadline task or not. That is more than a fix for stable should add.
-
-A fatal signal ends the wait of a call that checks permissions, such
-as a system call, with -EINTR. The task is then dying, so user-space
-never sees this error. Other signals stay pending, as they did while
-these calls slept on cpuset_mutex. The _nocheck() calls come from the
-kernel, and might not expect this error: they wait to the end. When
-no attach is in progress, the results of these calls are unchanged.
-
-With two threads of 30% and a T of 40%, P has no room for the three.
-The move and the sched_setattr() then no longer both succeed:
- - If the sched_setattr() comes first, the move fails with EBUSY.
- - If it comes after, sched_setattr() asks P for room, and fails with
-   EBUSY.
-
-Two cases of deadline_bw_test test this, one per configuration:
-move_became_deadline and move_became_deadline_no_room. Both fail
-without this patch. The patch "selftests/sched: Test cpuset moves in
-deadline_bw_test", later in this series, adds them.
-
-Fixes: 710da3c8ea7d ("sched/core: Prevent race condition between cpuset and __sched_setscheduler()")
+Fixes: 3effcb4247e7 ("sched/deadline: Use the revised wakeup rule for suspending constrained dl tasks")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: stable@vger.kernel.org # 7.2.x and older: 75f7a25ec6bb: cgroup/cpuset: Prevent race between task attach and cpuset state change
+Cc: stable@vger.kernel.org
 ---
- include/linux/cpuset.h  |  2 ++
- kernel/cgroup/cpuset.c  | 28 ++++++++++++++++++++++++++++
- kernel/sched/syscalls.c | 14 +++++++++++++-
- 3 files changed, 43 insertions(+), 1 deletion(-)
+ kernel/sched/deadline.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/include/linux/cpuset.h b/include/linux/cpuset.h
-index db1cc2fc0324..49991657d8a9 100644
---- a/include/linux/cpuset.h
-+++ b/include/linux/cpuset.h
-@@ -73,6 +73,7 @@ extern void cpuset_init_smp(void);
- extern void cpuset_force_rebuild(void);
- extern void cpuset_update_active_cpus(void);
- extern void cpuset_lock(void);
-+extern int cpuset_lock_no_attach(bool killable);
- extern void cpuset_unlock(void);
- extern void lockdep_assert_cpuset_lock_held(void);
- extern void cpuset_cpus_allowed_locked(struct task_struct *p, struct cpumask *mask);
-@@ -192,6 +193,7 @@ static inline void cpuset_update_active_cpus(void)
- }
- 
- static inline void cpuset_lock(void) { }
-+static inline int cpuset_lock_no_attach(bool killable) { return 0; }
- static inline void cpuset_unlock(void) { }
- static inline void lockdep_assert_cpuset_lock_held(void) { }
- 
-diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-index e5176ec7091f..7fb44094c31f 100644
---- a/kernel/cgroup/cpuset.c
-+++ b/kernel/cgroup/cpuset.c
-@@ -379,6 +379,34 @@ static void wait_attach_done_lock(void)
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+index 5b2a43d3b538..fa89bb2c81df 100644
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -2962,6 +2962,23 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
+ 		setup_new_dl_entity(dl_se);
  	}
- }
  
-+/**
-+ * cpuset_lock_no_attach - Acquire cpuset_mutex with no task attach in progress
-+ * @killable: let a fatal signal end the wait for the attach
-+ *
-+ * A task attach drops cpuset_mutex between cpuset_can_attach() and
-+ * cpuset_attach(). Use this to keep a change out of that window.
-+ * Release cpuset_mutex with cpuset_unlock().
-+ *
-+ * Return: 0 with cpuset_mutex held, or -EINTR without it if @killable is
-+ * set and a fatal signal ended the wait.
-+ */
-+int cpuset_lock_no_attach(bool killable)
-+{
-+	if (!killable) {
-+		wait_attach_done_lock();
-+		return 0;
-+	}
-+	for (;;) {
-+		mutex_lock(&cpuset_mutex);
-+		if (!attach_ctx.in_progress)
-+			return 0;
-+		mutex_unlock(&cpuset_mutex);
-+		if (wait_event_killable(cpuset_attach_wq,
-+					attach_ctx.in_progress == 0))
-+			return -EINTR;
-+	}
-+}
++	/*
++	 * A task can be enqueued with no runtime left before its deadline,
++	 * for example when update_dl_revised_wakeup() leaves it none at a
++	 * wakeup just before that deadline. It would run until the next
++	 * tick. Throttle it now, as update_curr_dl_se() would.
++	 */
++	if (!dl_server(dl_se) && !is_dl_boosted(dl_se) &&
++	    !dl_entity_is_special(dl_se) && dl_se->dl_runtime &&
++	    !dl_se->dl_throttled && dl_se->runtime <= 0) {
++		struct rq *rq = rq_of_dl_se(dl_se);
 +
- static inline void check_insane_mems_config(nodemask_t *nodes)
- {
- 	if (!cpusets_insane_config() &&
-diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
-index 107d640f7a9d..69a0e3e8173d 100644
---- a/kernel/sched/syscalls.c
-+++ b/kernel/sched/syscalls.c
-@@ -589,10 +589,22 @@ int __sched_setscheduler(struct task_struct *p,
- 	 * the accounting. Take cpuset_mutex, or dl_accounting_mutex without
- 	 * cpusets. Do not take them when pi is unset: the caller is
- 	 * normalize_rt_tasks(), which holds tasklist_lock and cannot sleep.
-+	 *
-+	 * Wait for a task attach in progress. cpuset_can_attach() reserved
-+	 * the bandwidth of the deadline tasks it saw, and cpuset_attach()
-+	 * moves them. A task that enters or leaves the class, or changes its
-+	 * bandwidth, in between would not match that reservation.
-+	 *
-+	 * The attach can be the move of any process. So a fatal signal ends
-+	 * the wait when @user is set, as for a system call. The _nocheck()
-+	 * calls (@user unset) come from the kernel, and might not expect
-+	 * -EINTR: they wait to the end.
- 	 */
- 	if (pi && (dl_policy(policy) || dl_policy(p->policy))) {
-+		retval = cpuset_lock_no_attach(user);
-+		if (retval)
-+			return retval;
- 		dl_locked = true;
--		cpuset_lock();
- 		dl_accounting_lock();
- 	}
- 
++		trace_sched_dl_throttle_tp(dl_se, cpu_of(rq), dl_get_type(dl_se, rq));
++		dl_se->dl_throttled = 1;
++		if (task_current_donor(rq, dl_task_of(dl_se)))
++			resched_curr(rq);
++	}
++
+ 	/*
+ 	 * If the reservation is still throttled, e.g., it got replenished but is a
+ 	 * deferred task and still got to wait, don't enqueue.
 -- 
 2.47.3
 
