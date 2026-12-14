@@ -1,47 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797257608;
-	b=LBkxTXm9M4kwrM2aJZLr4wTKmSWPhsdf/aFj8tcTFTMoG0mn1Zq8PiMbhlpwcPOgLaOI
-	 0JGLp7wB3v5kT+7qvdVDogOstz/E2CU14NDUMiRLXRd0mRs0KTKLEneTX9z1DCL4waGFl
-	 T8JJnTdvd1YGVuDKo2GlA/nm0TBcaaGtwp4HbiewsQXkyk/NmiOhH9Uj/C4ruhfknRdkG
-	 Rf0zO2FW3LUgDl832gqaoLun3/bGK0S4HiQL420zDsWdQK2r0rx1hf3wECM7LeICDRP6i
-	 8KeAgRSFyyLz44eg7VZ9Suef6PWr/JxdhFnw1sGYkyVPJYNadnujJ8ZcOSe3ePsVoMg==
+	t=1797257713;
+	b=eskX+cg0sCly8sq7N+gnL7qCVbcl5NBD8xZaeF4JVxjsG6OqMcHgJ5S9j2u8PsM8mp7l
+	 X9hEo3rHio4rMv/UlxbOK3jJ0x2WkqybbbS0asArYQ8/C8RJqxmZmv2PnpeGnINgqbvgH
+	 H4ErtPtZZ5weORYpn1vN8X1bbSADS/G09eLAQmi4Mq1Eoi3CJpnbYMlNP3Z9MapCBeajT
+	 wucoB4CZ7KK5IlXZXk2GDhDXB6O2czoFChHCJ/vMRMF6kFaBlfwzP7CmLAIaOSRFpmbo7
+	 3Tk1quxsKXQBniGKmBEeny3wDjR/1p+8WyKcbqTjXyNfp2wen/QAD5o3oYb5+A0/lIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257608;
-	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
-	bh=qKEWX8KjWaRK4YDdeOsjNYlubJ93s43L5kj+xpKHHa0=;
-	b=aM0yHkpbqy7ZoU3TRnpEy8mNQXe4LvfHZOzKT9Y4tgE25upmf7RR5VuRGi9dTyHZEdnF
-	 pcz6TLyv0xEGf3h3gmSRWLw5v2NN6Iv18KG1zdk8WECRcHrQatg41sOov+C0nZUUMfEpo
-	 9ZF+DNvcgZkTRg9oOud9oEEQB/1jTQDEqjbPjlK3vLCTpApc2o4Q/cYeCQKSsUU9RDIOq
-	 bnGtAcVQh2yQqnp+uuMpdCx02D9quwXiNEW5trKbtukWBMXiKFs897oKlcB6VCKocXFkR
-	 X3q4cAiYAQp4n5qbqI9lKnOBuhevEsxvolhdjJ+JX3h6GZfoLw+eABLR+IiadKR/QDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257713;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Content-Type:
+	 Date:Message-Id:Subject:From:To:Cc:Mime-Version:
+	 Content-Transfer-Encoding:X-Mailer:References:In-Reply-To:
+	 X-Last-TLS-Session-Version;
+	bh=ADOIuE+fPeSDz+rsxLgvJ9Xv7qEER4yPOpk0yXT5WzQ=;
+	b=VM4WdFH1pWxqtnFwdctWPRsGKlZpvFzyRlmxP2JyWzB0o2iRbO2TZ4ioihhYfgYR9zfx
+	 7PSJXJ7/IZL5Emwy/zvpEpiVOJ5rovS3duwbC7ScPtDTXEAen9BHp9ZInrzahKjNX2jPh
+	 pqpGcN2tcjNBi6U9ywWlh7VbJ5bVNesdFicvOWnU0ptMXt1QIIgiCj2Q8nIb74QLAIo3k
+	 bGOmRPBv94LRhtztxgGgdCMX2kKTzQNxsc8U4XXOoszVXRQKD97no8lTDYxLyNdmRV3lU
+	 KC1SJGpeYl+rLwdXvZbpobYh0688vF9AsjVzt3jrs45cGo7m1YAyh9MQ8ckn7spq2fQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TR0m5NhB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wHMtbuqP;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E016606A6AF;
-	Mon, 14 Dec 2026 14:13:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA9F1606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:15:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA9F1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TR0m5NhB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B25BC1F0156C;
-	Mon, 14 Dec 2026 14:13:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797257608;
-	bh=qKEWX8KjWaRK4YDdeOsjNYlubJ93s43L5kj+xpKHHa0=;
-	h=Date:From:Cc:To:In-Reply-To:References:Subject;
-	b=TR0m5NhBqpnH/BsxBMSDxv8lhUmUJwXIx7DioS36/uxLvSpc/tSPnsyOoLlIeS2wL
-	 c82TPALAwseyG3MonZL82WJeEJfnZHDUQDUeeb8IGG077n9nEB2Csi7P3wtZ96JpgN
-	 tysnYggpjTA4vH3IRDYk0JhAISyg7B/RZl1ZgvDt2SnZG8iFksUXSf4zbFrNaeWstR
-	 WZBspRKO6EI2gXEq1bmPrSFfL/ce6EwP7lX5fkQ5jQQUVVKO8pQ/xAS2snyu7nKKZl
-	 r2SP1TynvWDzKgAICjmmd80btRpwNHBEEJG/M31M9uPN3YsJsJbF4a28BA7o3NbKL1
-	 1XbW3NmA/clVA==
-Date: Mon, 14 Dec 2026 08:13:26 -0600
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wHMtbuqP
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 259EF1A1A93;
+	Mon, 14 Dec 2026 14:15:10 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id EC5FA60223;
+	Mon, 14 Dec 2026 14:15:09 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D9FB811ED2DED;
+	Mon, 14 Dec 2026 15:15:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797257705; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=ADOIuE+fPeSDz+rsxLgvJ9Xv7qEER4yPOpk0yXT5WzQ=;
+	b=wHMtbuqP3rq+dBZc+xu9iToxmwNN7hgMpSX8Rx+zL94zK7MAjuaPl2orZFRxxRgLWuPAtY
+	6zkLhOwFRJ8VtFY4boD8pPDKmL2QuozQVyHNZRQH12XvOjYnp8CJ9tImnbpUtQ15hrqodx
+	x+mIFJX6zd6y6Pa1apcshTlVDOjK7VaGpy9dpA1CezRWdKI6LDUGuzC+JVTcsQGQ+g6wQS
+	AY8neB+9Etkbu7SQZaRmc9ExWjzqNJHV+wBQ9gt6hEiSz/sJyhKZwCSFZUlO0W5aMViKyY
+	hwHqT9JGiHKOZNAl8GaQhntUBzev4QnmzHDxYMrFVa7LHRpDfEMO/xPMkIzS5Q==
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 14 Dec 2026 15:15:03 +0100
+Message-Id: <DNKIOMKAAJIK.1TPD4UJV37E4K@bootlin.com>
+Subject: Re: [PATCH v5 5/5] watchdog: w83627hf_wdt: Add minute mode counting
+From: "Paul Louvel" <paul.louvel@bootlin.com>
+To: "Guenter Roeck" <linux@roeck-us.net>, "Paul Louvel"
+ <paul.louvel@bootlin.com>, "Wim Van Sebroeck" <wim@linux-watchdog.org>
+Cc: "Tzung-Bi Shih" <tzungbi@kernel.org>, <linux-watchdog@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, "Thomas Petazzoni"
+ <thomas.petazzoni@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,62 +69,59 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-From: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: Chris Packham <chris.packham@alliedtelesis.co.nz>, 
- linux-i2c@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-To: Jonas Jelonek <jonas@jonasjelonek.de>
-In-Reply-To: <20261214103439.870334-5-jonas@jonasjelonek.de>
-References: <20261214103439.870334-1-jonas@jonasjelonek.de>
- <20261214103439.870334-5-jonas@jonasjelonek.de>
-Message-Id: <179725751320.3772933.6258254357444477379.robh@kernel.org>
-Subject: Re: [PATCH 4/5] dt-bindings: i2c: realtek,rtl9301-i2c: add support
- for RTL9330 family
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261020-w83627hf_wdt-improvements-v5-0-90b226684fc7@bootlin.com> <20261020-w83627hf_wdt-improvements-v5-5-90b226684fc7@bootlin.com> <865349b3-77a5-406e-96e6-f8187ae112ad@roeck-us.net>
+In-Reply-To: <865349b3-77a5-406e-96e6-f8187ae112ad@roeck-us.net>
+X-Last-TLS-Session-Version: TLSv1.3
 
+Hi Guenter,
 
-On Mon, 14 Dec 2026 10:34:38 +0000, Jonas Jelonek wrote:
-> RTL9330 SoCs have four independent I2C masters with dedicated SCL/SDA
-> pairs, so its clients sit directly below each master node rather than below
-> intermediate SDA channel nodes.
-> 
-> Extend the binding for this layout and the switch-core-relative MST_CTRL_0
-> offsets, retaining the SDA-channel layout for existing variants. Restrict
-> RTL9330 clock frequencies to 50, 100 and 400 kHz and disallow SCL
-> selection.
-> 
-> Add RTL9332 and RTL9335 compatibles with an RTL9330 fallback, following the
-> existing RTL9310-family pattern.
-> 
-> Signed-off-by: Jonas Jelonek <jonas@jonasjelonek.de>
-> ---
->  .../bindings/i2c/realtek,rtl9301-i2c.yaml     | 75 ++++++++++++++++---
->  1 file changed, 63 insertions(+), 12 deletions(-)
-> 
+I am coming back on this series after a while.
 
-My bot found errors running 'make dt_binding_check' on your patch:
+On Tue Oct 27, 2026 at 8:35 PM CET, Guenter Roeck wrote:
+> On 10/20/26 01:11, Paul Louvel wrote:
+>> @@ -526,10 +545,27 @@ static int wdt_probe(struct platform_device *pdev)
+>>   	watchdog_set_nowayout(wdd, nowayout);
+>>   	watchdog_stop_on_reboot(wdd);
+>>  =20
+>> +	wdt_set_timeout(wdd, wdd->timeout);
+>> +
+>>   	ret =3D w83627hf_init(wdd, chip);
+>>   	if (ret)
+>>   		return dev_err_probe(dev, ret, "failed to initialize watchdog\n");
+>>  =20
+>> +	if (data->early_timer_val) {
+>> +		if (early_disable) {
+>
+> The purpose of this flag is specifically to disable the watchdog
+> "at module load time or kernel boot time". Moving it into the probe
+> function would delay that and is therefore undesirable.
 
-yamllint warnings/errors:
+Does it really matters here ? Because the probe function would be called
+synchronously and immediately after calling platform_device_register_data()=
+, so
+the delay would be minimal.
 
-dtschema/dtc warnings/errors:
-Documentation/devicetree/bindings/i2c/realtek,rtl9301-i2c.example.dtb: syscon@2000000 (syscon): compatible: ["syscon","simple-mfd"] has less than 3 items
-	from schema $id: http://devicetree.org/schemas/mfd/syscon-common.yaml
+Still, I agree that the meaning of the flag is still violated because now i=
+t is
+taken into account during probe.
 
-doc reference errors (make refcheckdocs):
+So to fix this issue, w83627hf_init() would need to be called in the module=
+ init
+function? What bothers me is the wdog->timeout value that is used:
 
-See https://patchwork.kernel.org/project/devicetree/patch/20261214103439.870334-5-jonas@jonasjelonek.de
+ superio_outb(cr_wdt_timeout, wdog->timeout);
 
-The base for the series is generally the latest rc1. A different dependency
-should be noted in *this* patch.
+It is validated and optionally modified by the core with
+watchdog_init_timeout(). If it is called from the module init function, the=
+re is
+no watchdog device yet.
 
-If you already ran 'make dt_binding_check' and didn't see the above
-error(s), then make sure 'yamllint' is installed and dt-schema is up to
-date:
-
-pip3 install dtschema --upgrade
-
-Please check and re-submit after running the above command yourself. Note
-that DT_SCHEMA_FILES can be set to your schema file to speed up checking
-your schema. However, it must be unset to test all examples with your schema.
+Thanks,
+--=20
+Paul Louvel, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
