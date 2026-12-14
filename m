@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.70
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241022;
-	b=bO7KHgVEImkrTbvxq1vJr0NFJs821YFjs1lJ4HLL9zUEn/kgsP/GqgJjevs0aUNjGraE
-	 F2yS3pYnpX2xFpYE1nNQ5YxvDdkVg657KsQHZpbPhcmItb+w/K979iPmKCccSbOC1ENbH
-	 SfcqyeAQzawOcOicHgLUngLHduXhh8rlk9XdpV0zYJ2BfEHDUp/dHyWdspWssvtiGbGjJ
-	 RlAGxVrh4PdqOFQSnnlo3FfhZEokKQMQxFOB5thC/ZB2FIcGNuCDGSvq+QqmO8cThiqBy
-	 IgKE050GwfpgULcAYKR1gkJQyMpztiXGIgEWIfzH7A9uVZYWvoa0GXorzRQqptJsjxQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241022;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ayQWBpaHoj23W1rqFI52UZY+CDcP5rnN/0AVi5HYA34=;
-	b=LiMzHYYQAcBEhVxSeyRpySWPyE7DBJh2c0BAHbtMhUn9fHO+1on3g2m29aefZNnkVeXl
-	 qanXtjiyV9HwkdVnuiqJ5n8ycWPaMIMIYJPE4+W/6ehbPIYt2bdcPh3U9VNhXxJurwnx6
-	 oejLxHj5MZFaImC4BYap60QoNZLwYJacwY3YxByrtXCDrtb8qymfrf1BvfeEtvDLw12B+
-	 2ct7Pn7UTn2d99DkMJsvgO1KHRLGSnAg2c0D5rTMcgUm9bvOjJcXweiGlCv1mj0UbkkDe
-	 ABKDjggzj5Z9NEBJdSf96jQlKjDWF71VU6wov8PuASoH1sQhfX3oN95qC9JVjmJH7rA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GCnZ9b6Y;
-	arc=none smtp.remote-ip=95.215.58.70
-Received: from mta1.migadu.com (out-70.mta1.migadu.com [95.215.58.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.37
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797241037;
+	b=qROwugU0L6yvc8MIL91Ih79KqE2MY/WkFY79W5G7IpbtIdd+On7yl7c6vhI7EQGlw7rV
+	 V9IKt+1cHe1oXem0NSxKEDDwSWg0ehZ6mkNbk7F9fwWjIrmgIGf23YRNldvRN+gWEIBOD
+	 tR/x9016LaoFYe0rpPZGrLw4ltlpMAqJFydUgq+QliG7jLb14R8k5d/Yo3nmQELLKCfUa
+	 JVqOVUoKCHL4k4LuSqB1BOQbvdbST1Svva2Z8Kdz79TA4fPQWiDV85qhsdjJJ19SEeDH2
+	 hBZsczm2TEo9U7BKLbnJT8omYcxMHRLoLEV/1cep40GIzeh2pXjcl4yb0d7HABHoscA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241037;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=CAPZgZ2CqH6VD5wFKyMgBdUBDghlQ2sUGllFHhAKFWY=;
+	b=vILcfOiQF+YMo7G4UC6XsiNg6994Mt3e/P11a8NMhRBUlU5QQ82tZMW27FKlrStJh8fo
+	 XJRzYJuDb5sbon0IC+McA5yEOs3C+m4nFhr75XfFQvPnS8wkOdtELil4mGVtKRQI8tLYS
+	 B2bXOJnpnHHZJu9bmG371RL5ZIvPPiS4X3eiQGEAVCYyOji6Mz5s0GxruYJAAmvviX+h4
+	 WJW2HgjK7Jkk6TQzdzmBj18JhLSPOXtWDfMURZRNhndCh3oL4JO7ewymtt8pRjVXrRS6b
+	 Ke1A6W02e5j9i/8ZGUf89TRFrQKs4LXN1MLktxFyUtmGlFtUUH2zBtxTecJbdrtLUMA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=criteo.com;
+	spf=pass smtp.mailfrom=criteo.com;
+	dkim=pass header.d=criteo.com header.i=@criteo.com header.a=rsa-sha256 header.s=selector2 header.b=tbL+E6CK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.37
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012037.outbound.protection.outlook.com [52.101.66.37])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 494B6606A6BC
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:37:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 494B6606A6BC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 673D9606A31D;
+	Mon, 14 Dec 2026 09:37:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 673D9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=criteo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=criteo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GCnZ9b6Y
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=LU3cgkiV2t1h7Q7vsT79mu+I9ufx3T9gvrzmxybeQ6s=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797241019; v=1; x=1797845819;
- b=GCnZ9b6Yg9+TyaSacv1YtQjJf+vm3CQhPZs1y3b54CzlYj5oe5epKUmQ5okjfEybw8dLaX/Q
- dE/7suNRFyoXY5oILbonnbfdIxPDPFnXP8H7OQpgpdE5LBt6WfrY7AmQ0BJh7Fx4KwQr3g94VNb
- iqap3QoBIM7RTuinxq20us+c=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 58943db34509bb06;
-	Mon, 14 Dec 2026 09:36:59 +0000
-X-Mizu-Trace-ID: 58943db34509bb06
-X-Migadu-Flow: FLOW_OUT
-From: Fuad Tabba <fuad.tabba@linux.dev>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: Will Deacon <will@kernel.org>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Quentin Perret <qperret@google.com>,
-	=?UTF-8?q?=C8=98tefania=20Ion?= <stefion@google.com>,
-	Mihai Moldovanu <mmol@google.com>,
-	Fuad Tabba <tabba@google.com>,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 09/18] KVM: arm64: selftests: Add pkvm_mem_share hypercall test
-Date: Mon, 14 Dec 2026 09:36:15 +0000
-Message-ID: <20261214093625.3652669-10-fuad.tabba@linux.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261214093625.3652669-1-fuad.tabba@linux.dev>
-References: <20261214093625.3652669-1-fuad.tabba@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=criteo.com header.i=@criteo.com header.a=rsa-sha256 header.s=selector2 header.b=tbL+E6CK
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mjB1bpPAipgRbOek+KwE/wnYUsMnf9noE7/LD5CXWyx3S52qt98gfxEUXIQX2TsLN98bnqu+gnca28iIV3n+/wMf81LEonqkop0VypJYvCL51a8FFKJDzuobTBv1byqvXU9R8b0seHlUTvZ7u7UBghe9QcZe3+bYrNl15Dko5mgF8vJ1I/gLu+MQDTkJeUBobdX+7tX4HLtL0m/Qqf/D9fflYMQQ+nIJTj78cKwnhV3kdKjJwsZKTqEKbiKwWuB+JMx+p6nmPkoFv7YCRw0ZsL/VV2USnm7waY/4IFrMRf/JC6TUh/op9SCHwOG6VNVHvI1YZfwnIL5rsaUJhQuZwQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=CAPZgZ2CqH6VD5wFKyMgBdUBDghlQ2sUGllFHhAKFWY=;
+ b=VD5r8euh2AeGuxSf5imxvq8EjMS/18cUSSaPYCW59VldVWyKOo5hZ0wv6zg46/GDD45fl2+BBOJkRE2JTXd/duCIfhJMF1k0OrVduGXx9TJV4Wk3qj2lLe8l+IlMttjXVAAksQo85qizmplYDlKIDXYtjw2jaCAPbZryBC07kXbw67WSQCZoyTc+hannvh9ldorg8dTbfd1woYcYMJJOIg9Z/wRP5FzagsCLj8HeQjywbTBcpsvBJncOxSML6WuQnIWXGl8vipCTWU0vnN+NIMEvvEaPCjzmZ8HPd6Q02a9nDfyYOGZws4cAnjf/tOoLEpG0SGNRD3XPZncw/lSQvw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=criteo.com; dmarc=pass action=none header.from=criteo.com;
+ dkim=pass header.d=criteo.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=criteo.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=CAPZgZ2CqH6VD5wFKyMgBdUBDghlQ2sUGllFHhAKFWY=;
+ b=tbL+E6CKSrYRl0f/ObcFRZASidGtb+BweC8yhcO47qzQ/GlxhcowFLCbTip6qmDZQuaflTFVKktqIbHKEXefF84zy/DXIZ2S/EEqEjpA+X8EmdnJoO2xizrROB6ZjCdXVVJXD0jlzPP7gaIsEhXddI6JZ2Oggqz9bjQUuSEEdgScyQtxIKvSZYg49CJbdjxq/7hYKyj2ZQcmLxDRVJ0Vz+oGI7BANg5O30LCX9JiekMSeGYQYlgmIo2sIv95lForvnazERd0jLTXTqLw+gYSHmm4WgOrLUVm0nOrOnjyjFu5ZKgTntQyP4A4fOmj/zTfNZOP0vV5PBsaSU9T9ph66Q==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=criteo.com;
+Received: from VI1PR04MB5310.eurprd04.prod.outlook.com (2603:10a6:803:57::26)
+ by MRWPR04MB12355.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 09:37:12 +0000
+Received: from VI1PR04MB5310.eurprd04.prod.outlook.com
+ ([fe80::3b8e:ff4c:76b4:a012]) by VI1PR04MB5310.eurprd04.prod.outlook.com
+ ([fe80::3b8e:ff4c:76b4:a012%4]) with mapi id 15.21.0688.011; Mon, 14 Dec 2026
+ 09:37:12 +0000
+Message-ID: <b434a6b6-9384-44ab-8b22-d7e45413786e@criteo.com>
+Date: Mon, 14 Dec 2026 10:37:10 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/5] platform/x86/amd/hsmp: Unify per-socket sysfs
+ metrics
+To: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Carlos Bilbao <carlos.bilbao.osdev@gmail.com>
+Cc: Erwan Velu <erwanaliasr1@gmail.com>,
+ Naveen Krishna Chatradhi <naveenkrishna.chatradhi@amd.com>,
+ Hans de Goede <hansg@kernel.org>, Carlos Bilbao <carlos.bilbao@kernel.org>,
+ Muralidhara M K <muralidhara.mk@amd.com>, Suma Hegde <suma.hegde@amd.com>,
+ Muthusamy Ramalingam <muthusamy.ramalingam@amd.com>,
+ platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
+References: <20261116155147.769630-1-erwanaliasr1@gmail.com>
+ <3aee09df-b8e3-4c67-9095-1153219d306b@criteo.com>
+ <84bf38b6-023d-4a62-851f-542691cb1eef@gmail.com>
+ <7959c329-b677-af47-a2d7-3624c3dfc44f@linux.intel.com>
+Content-Language: en-US
+From: Erwan Velu <e.velu@criteo.com>
+In-Reply-To: <7959c329-b677-af47-a2d7-3624c3dfc44f@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: LN2PEPF00020242.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:608:1::536) To VI1PR04MB5310.eurprd04.prod.outlook.com
+ (2603:10a6:803:57::26)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,440 +105,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: VI1PR04MB5310:EE_|MRWPR04MB12355:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: d555d585-1835-4531-885f-18842195036b
+request-id: 18c7b427-aee4-42ee-f8d0-08df59c5d4aa
+X-MS-Office365-Filtering-Correlation-Id: 18c7b427-aee4-42ee-f8d0-08df59c5d4aa
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|22082099003|18002099003|10067099003|56012099006|261026140227099003|261028144727099003|261022105027099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	V6ONtDLR3kjQ0Md1Jh/ht6DunzoiYhpcLWkiV+6b4zbUlDi2gnebSqL7VJQ+HaFH35XUT/59S5TCTyCGlLNbxNcI1bJNnGRZT5PZKEYhkxVXn9HWfrxLukLDZVWSQIaYfqBDyrpTFkdfUfnzTH/OZJ7CL12jfjx/Amryzl1Mp5L+UAcoFlWhwWP2ZWdY7yd/x5LjHp8IUU0nD8l059e3SIjwcgG9qDPY7k15L7xIpt7jtENL/v7JcdBY6MMUqLpUTRxQzp1PF4Fpy374aMX6qvUBr2cLvJCzp9GPvYDuBeUIqMPSVaFqmax4bGeJmMg9izYchqoY08xpnpgfVEI807ygk3Ve2yIebWS5j/+Ddg7yGHg/fDUmF24C46P5oHbZnLca7z0/TDGwVCXKqFw/Q1xqQs8z6/HeRA+MfhLSmCPQPCiPIJ+NPiLQtRugGB2ysnuEI/9mwOVFWAuj7zKhAY/ilIr3RtGiClhx1n4FyYm8UJXOwGyGVXiKap0qqvSDDbRwQAiomCk+e9UbdTT4IFMTkostjsAKTlcYQGb5BGo7eJwNF1bJoaDh5nGbgGOaol3FChwuclOnD9wC3uXUbGjNo2VUnPxBD0+Tt3r1Z1C8Mmed0Q5k4BSYoFa6a3azefdtbMc1HXEI8F0SQlTzZIeko90qlaV0b7RsAriCiyc=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261022105027099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?N2tHdlRzQzBpMkN2SndXdE9xdWFYQkR3NHZkdXNuM1pGbnBQcGhyT3hTYnVC?=
+ =?utf-8?B?TzFiL0oxanV2c2RMZWVrc3ZIM0RpZEN4bmZVZG5QNUszcVdnR2xHV2krdDZQ?=
+ =?utf-8?B?dVVhUGFNSnZrY1VxblgxeTJxYXh6K3RnSG5Va1JNVHc5NHRtSlFkSmgxalQ3?=
+ =?utf-8?B?dEZZY2VjUG8vRzk5Tmp3akdBeC9aNU9rRVpab0hadmdNSFFIejN6bzhPYkE1?=
+ =?utf-8?B?YTFqdkZia1pzenl5T1pNNHVTTFIraDlsUjFBNGhaREdqYjBVbHhHWFRQTGtH?=
+ =?utf-8?B?SitNY1RGR1RvTUlLeFVLSEI1WFVqbG43N2VkOVpQcld6RFIrOTlVQkJwSkxI?=
+ =?utf-8?B?MnplVUU3WUdjRU1hSkFtL1lFMXlMUmhJQmlJcXh4SXV3amJRS2cwczRTUWJW?=
+ =?utf-8?B?SEI2dkhRYVJ5bVY0L0JFQWE0cXU1OGhrRjVjcTN3THhPMVZaT2YzOW02aGJm?=
+ =?utf-8?B?VjZxWVozR1Q4YzdaZDJJc2lZcE1GS3ZVdHdBNk1uOUg2SXdzZlJDR2lVV09p?=
+ =?utf-8?B?d3RiWXhDQ3krblYwbFFqeFFzM01CU1VCVjlJMm9QSjFGemNZbE9iS0V3ZnRr?=
+ =?utf-8?B?VmtiSnVXSm1QMnNqVUp0TVJWUXF1N21GN1pvSnljeDhpWmY4RWFrRUhCdW42?=
+ =?utf-8?B?VTUxZ3NpUi9Nd2pJRUYyNEljb2lUcE92Tjdjb3p3MTE3dmlrZVg2cHJ0c2lD?=
+ =?utf-8?B?ZXJMbEFuajZxc2pIRFJ0ZHY0QU01ZTlSSlhkdFZVWTVvWExPV3Q4Y3MyQkdH?=
+ =?utf-8?B?eVBFNzlUMkpsRmNtU1RHOHBSMkFsQnVkSXhzWUM5UHpNRDFOWEZibmNPZlRT?=
+ =?utf-8?B?Z00xV2hRM2VIN0ZqY3luSEhjajdJOVEvUEg4Z0hIcHRlaFZTU2hMWFRuM1Nr?=
+ =?utf-8?B?ZXNXOVRYK2RqZkZKS0pVemgyOGJ6RTZESUo5d2JHOEpDS0E3TlJZZnNWaVd4?=
+ =?utf-8?B?QkJVSkxYejFoVkZBRmd4bDRFWk43eXRVWDk3RHVteEZHUmhmczhzdXk3ZEtH?=
+ =?utf-8?B?azFOSFZHNFU0WUhDQVZKaHJjRUFhYWlpcExJU0EzSDdMV0xub1MxVkVCNCtZ?=
+ =?utf-8?B?MGFORlcwdEpvZFJaQ200VHNWYjJhUWRTaEpON0lnajFVR3paOVRQSzQxVjhM?=
+ =?utf-8?B?TUVqQSt1U1N6ZFpPeXdFSXVYYU5QUnM5WHVES1FWazlQaFZaSDVmcmthcjhL?=
+ =?utf-8?B?eTd0RFZrbGZVWFRkNWNGNjRHekR3c2RFc2xhUzB5Z1cxelVzN2pKL0NqTzlq?=
+ =?utf-8?B?a1JtazhJNnZRZ1l0SmFDRlY1MGxtVmp2UmQ2WFY5Nm9mS0NDN0c1SERKYVIx?=
+ =?utf-8?B?dU9oTlVvQkhPZVRzZXlha2NVTDBIUHFJQ05OSzlSR01XZm1CZ1dsaks0Lzcr?=
+ =?utf-8?B?RUs3R0NFVjE1QzJ0bzluZzJlY1ZrTzh1MlFVcFBybWVCWEpUbjhhRHVzWCtk?=
+ =?utf-8?B?MTRhS045T0JaV0dHUnN4NGx5ay93eTZGMjVWdWdRRUFMMGlRZUhwTjk5dFly?=
+ =?utf-8?B?WDkzMEpOQVZnc0FLc1BERXVCYzh0VGJmaU51NkhFeUlLUmxUSmhwaVJOMytk?=
+ =?utf-8?B?aDJjN015NmtjK3Q1OGdWNWRURDVPRjNNNm5IQ2EyOEtIdEZ6SFdGQklIWUh4?=
+ =?utf-8?B?M1ErVHZHMjR3RDFhb2tDeDdNY2dhMlYrcG9ZTHV0U2FQaGVrZ2lRbXZGdmFl?=
+ =?utf-8?B?dEk3MDNSZmJ0cEtlYUN3WXpkUkxYQm1lWVZPTjk3aHF3a0FKMTlLMFp0eTRH?=
+ =?utf-8?B?NmJVd094L1pRL1VTTStYY3pXcHFUdkhaUWZxUjlEVVhzRm1LM2xXVW9MS2Fa?=
+ =?utf-8?B?cjBMSHo3ZGR6bGxoNnhGbldxRG1PUDFJWElqczNsY3dwZDNqelY5TjdrZVN0?=
+ =?utf-8?B?cnhnbWxsMFVVcEZVQm5hWTFrV1A1SHozUnFMRHJ0VVlDbEs1YlZ6QW50UVB2?=
+ =?utf-8?B?dDlENVhseVlDR3QzV3pCVXNJeEhaSVNpN09UdE4rNUZVdUtOM1lLK3BUcFk0?=
+ =?utf-8?B?bG1tdUh3SDFFVi9sWWNpVWhET3dhUXFqQmMwVEdIR1VjY1RCUVlSQ00rNHpX?=
+ =?utf-8?B?N29CRXg5YS91cDVubXk4MjVvYTlXY2F2TVdRZGRnbWwxNEEzcnYxRVhHYjRN?=
+ =?utf-8?B?VW43Zi85UlJsUm1zaGxkWmpDOWNJVVFQWkpwam5uVFp0eUt4Q1AwSlMwS3JK?=
+ =?utf-8?B?QmxsTGZXNDFPRjkwUUtsS3JSRWhHMmtIVnpjVWl5SnZDSEtlaWRWdTRzdmxW?=
+ =?utf-8?B?QmgwUU9VYjhVQUhJVEo4ZlY2YjNKT2dGVXFHRWhUcG1ld25FR1BnSEVoWUFN?=
+ =?utf-8?B?SmZuV0Z2aGJ0NlNFZmpCbUNjNnJHZHYxLy9zOW44anEwalhvRUxNUT09?=
+X-OriginatorOrg: criteo.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 18c7b427-aee4-42ee-f8d0-08df59c5d4aa
+X-MS-Exchange-CrossTenant-AuthSource: VI1PR04MB5310.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 09:37:12.2857
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 2a35d8fd-574d-48e3-927c-8c398e225a01
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: V2D6YUv7VqNUu921GuRuW8KjyWtgHddiDsrXuWo+UYCIEc1fDpgQTDfLlObVVmWV8muER9TblveGLQzoY59lPg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MRWPR04MB12355
 
-A protected guest shares a page with the host with MEM_SHARE and
-unshares it with MEM_UNSHARE, in pages of the size HYP_MEMINFO returns.
-At teardown, EL2 zeroes the pages that the guest isn't sharing.
 
-Test the three calls, the host's access to shared and private pages,
-and the zeroing. Also check that hugetlb-backed memory fails KVM_RUN
-with EIO, that sharing an IPA outside every memslot makes the guest
-take an external abort, and that the guest can fault in pages that each
-require new stage-2 tables.
+On 12/8/26 18:43, Ilpo Järvinen wrote:
+> Extra challenge here is that there's overlapping work in the Suma's
+> thread, which makes the process even slower...
+>
+> ...From maintainer's point of view, it would be the most optimal and
+> smoothest if the submitters sending on similar things would end up
+> agreeing to sending just a single series which contains no overlap of
+> contributions, taking what's best in both series.
+>
+AMD will push a new version of its patchset including some of my 
+proposals here.
 
-Tested-by: Ștefania Ion <stefion@google.com>
-Tested-by: Mihai Moldovanu <mmol@google.com>
-Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
----
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../selftests/kvm/arm64/pkvm_mem_share.c      | 394 ++++++++++++++++++
- 2 files changed, 395 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_mem_share.c
+So I'm retiring this one in favor of an incoming aggregated one.
 
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 2ca6ca9f5de53..b70bb4a8740df 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -191,6 +191,7 @@ TEST_GEN_PROGS_arm64 += arm64/external_aborts
- TEST_GEN_PROGS_arm64 += arm64/mmio_sign_ext
- TEST_GEN_PROGS_arm64 += arm64/page_fault_test
- TEST_GEN_PROGS_arm64 += arm64/pkvm_host_abi
-+TEST_GEN_PROGS_arm64 += arm64/pkvm_mem_share
- TEST_GEN_PROGS_arm64 += arm64/pkvm_psci
- TEST_GEN_PROGS_arm64 += arm64/psci_test
- TEST_GEN_PROGS_arm64 += arm64/sea_to_user
-diff --git a/tools/testing/selftests/kvm/arm64/pkvm_mem_share.c b/tools/testing/selftests/kvm/arm64/pkvm_mem_share.c
-new file mode 100644
-index 0000000000000..ffd7e4dde1642
---- /dev/null
-+++ b/tools/testing/selftests/kvm/arm64/pkvm_mem_share.c
-@@ -0,0 +1,394 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * pkvm_mem_share - MEM_SHARE, MEM_UNSHARE and HYP_MEMINFO, and EL2 zeroing a
-+ * protected VM's private pages at teardown.
-+ *
-+ * Copyright (C) 2025 Google LLC
-+ * Author: Fuad Tabba <fuad.tabba@linux.dev>
-+ */
-+
-+#include <errno.h>
-+#include <setjmp.h>
-+#include <signal.h>
-+#include <stdio.h>
-+
-+#include <linux/arm-smccc.h>
-+
-+#include "kvm_util.h"
-+#include "pkvm.h"
-+#include "processor.h"
-+#include "test_util.h"
-+
-+/* A page here is a host page, which is the granule of MEM_SHARE. */
-+static u64 granule;
-+
-+#define GUEST_MEMSLOT	(PKVM_IDMAP_MEMSLOT + 1)
-+#define GPA_BASE	BIT_ULL(30)
-+#define GVA_BASE	GPA_BASE
-+#define GPA_PAGES	16
-+#define GPA_SIZE	((size_t)GPA_PAGES * granule)
-+
-+/* Each case uses its own pages of the guest memslot. */
-+#define P_SHARE			0
-+#define P_SHARED_AT_TEARDOWN	1
-+
-+/* Recognizable value the host must still see in a page that isn't zeroed. */
-+#define DIRTY_VAL		0x0badf00ddeadbeefUL
-+
-+/* An aligned IPA outside every memslot. */
-+#define OUTSIDE_IPA		BIT_ULL(31)
-+
-+/* What one last-level stage-2 table maps, e.g., 2M on a 4K host. */
-+#define BLOCK_SIZE		(granule / 8 * granule)
-+
-+#define PRESSURE_MEMSLOT	(GUEST_MEMSLOT + 1)
-+#define PRESSURE_PAGES		64
-+#define PRESSURE_SIZE		((u64)PRESSURE_PAGES * BLOCK_SIZE)
-+#define PRESSURE_GPA		BIT_ULL(32)
-+#define PRESSURE_GVA		BIT_ULL(32)
-+
-+enum guest_cmd {
-+	CMD_HOST_INC_SHARED = 1,
-+	CMD_HOST_ACCESS_PRIVATE,
-+};
-+
-+#define HOST_CMD(cmd, idx)	GUEST_SYNC_ARGS(cmd, idx, 0, 0, 0)
-+
-+static u64 page_ipa(int idx)
-+{
-+	return GPA_BASE + (u64)idx * granule;
-+}
-+
-+static volatile u64 *page_va(int idx)
-+{
-+	return (volatile u64 *)(GVA_BASE + (u64)idx * granule);
-+}
-+
-+static unsigned long hvc_share(u64 ipa, u64 arg2, u64 arg3)
-+{
-+	return pkvm_hvc(ARM_SMCCC_VENDOR_HYP_KVM_MEM_SHARE_FUNC_ID, ipa, arg2, arg3);
-+}
-+
-+static unsigned long hvc_unshare(u64 ipa, u64 arg2, u64 arg3)
-+{
-+	return pkvm_hvc(ARM_SMCCC_VENDOR_HYP_KVM_MEM_UNSHARE_FUNC_ID, ipa, arg2, arg3);
-+}
-+
-+static void test_meminfo(void)
-+{
-+	u32 meminfo = ARM_SMCCC_VENDOR_HYP_KVM_HYP_MEMINFO_FUNC_ID;
-+
-+	GUEST_ASSERT_EQ(pkvm_hvc(meminfo, 0, 0, 0), granule);
-+
-+	GUEST_ASSERT_EQ(pkvm_hvc(meminfo, 1, 0, 0), SMCCC_RET_INVALID_PARAMETER);
-+	GUEST_ASSERT_EQ(pkvm_hvc(meminfo, 0, 1, 0), SMCCC_RET_INVALID_PARAMETER);
-+	GUEST_ASSERT_EQ(pkvm_hvc(meminfo, 0, 0, 1), SMCCC_RET_INVALID_PARAMETER);
-+}
-+
-+static void test_arg_validation(void)
-+{
-+	u64 ipa = page_ipa(P_SHARE);
-+
-+	/* Non-zero arg2 or arg3, and an unaligned IPA, are rejected before any page walk. */
-+	GUEST_ASSERT_EQ(hvc_share(ipa, 1, 0), SMCCC_RET_INVALID_PARAMETER);
-+	GUEST_ASSERT_EQ(hvc_share(ipa, 0, 1), SMCCC_RET_INVALID_PARAMETER);
-+	GUEST_ASSERT_EQ(hvc_share(ipa + 0x80, 0, 0), SMCCC_RET_INVALID_PARAMETER);
-+	GUEST_ASSERT_EQ(hvc_unshare(ipa, 1, 0), SMCCC_RET_INVALID_PARAMETER);
-+	GUEST_ASSERT_EQ(hvc_unshare(ipa, 0, 1), SMCCC_RET_INVALID_PARAMETER);
-+	GUEST_ASSERT_EQ(hvc_unshare(ipa + 0x80, 0, 0), SMCCC_RET_INVALID_PARAMETER);
-+}
-+
-+static void test_share_unshare(void)
-+{
-+	volatile u64 *val = page_va(P_SHARE);
-+	u64 ipa = page_ipa(P_SHARE);
-+
-+	*val = 42;
-+
-+	HOST_CMD(CMD_HOST_ACCESS_PRIVATE, P_SHARE);
-+	GUEST_ASSERT_EQ(*val, 42);
-+
-+	GUEST_ASSERT_EQ(hvc_share(ipa, 0, 0), SMCCC_RET_SUCCESS);
-+	GUEST_ASSERT_EQ(hvc_share(ipa, 0, 0), SMCCC_RET_INVALID_PARAMETER);
-+
-+	HOST_CMD(CMD_HOST_INC_SHARED, P_SHARE);
-+	GUEST_ASSERT_EQ(*val, 43);
-+
-+	GUEST_ASSERT_EQ(hvc_unshare(ipa, 0, 0), SMCCC_RET_SUCCESS);
-+	GUEST_ASSERT_EQ(hvc_unshare(ipa, 0, 0), SMCCC_RET_INVALID_PARAMETER);
-+
-+	HOST_CMD(CMD_HOST_ACCESS_PRIVATE, P_SHARE);
-+	GUEST_ASSERT_EQ(*val, 43);
-+}
-+
-+static void guest_code(void)
-+{
-+	volatile u64 *p = (volatile u64 *)GVA_BASE;
-+	size_t i;
-+
-+	pkvm_guest_init();
-+
-+	test_meminfo();
-+	test_arg_validation();
-+	test_share_unshare();
-+
-+	/* Dirty every page, so that a page that reads 0 after teardown is one EL2 zeroed. */
-+	for (i = 0; i < GPA_SIZE / sizeof(*p); i++)
-+		p[i] = DIRTY_VAL;
-+
-+	/* Teardown doesn't zero a page the guest left shared. */
-+	GUEST_ASSERT_EQ(hvc_share(page_ipa(P_SHARED_AT_TEARDOWN), 0, 0), SMCCC_RET_SUCCESS);
-+
-+	GUEST_DONE();
-+}
-+
-+static void expect_sea_handler(struct ex_regs *regs)
-+{
-+	u64 esr = read_sysreg(esr_el1);
-+
-+	GUEST_ASSERT_EQ(ESR_ELx_EC(esr), ESR_ELx_EC_DABT_CUR);
-+	GUEST_ASSERT_EQ(esr & ESR_ELx_FSC, ESR_ELx_FSC_EXTABT);
-+
-+	GUEST_DONE();
-+}
-+
-+static void guest_share_outside(void)
-+{
-+	pkvm_guest_init();
-+
-+	hvc_share(OUTSIDE_IPA, 0, 0);
-+	GUEST_FAIL("MEM_SHARE of an IPA outside every memslot returned to the guest");
-+}
-+
-+/* Each fault requires a new stage-2 last-level table. */
-+static void guest_memcache_pressure(void)
-+{
-+	volatile u64 *p = (volatile u64 *)PRESSURE_GVA;
-+	int i;
-+
-+	pkvm_guest_init();
-+
-+	for (i = 0; i < PRESSURE_PAGES; i++)
-+		p[i * granule / sizeof(*p)] = i + 1;
-+	for (i = 0; i < PRESSURE_PAGES; i++)
-+		GUEST_ASSERT_EQ(p[i * granule / sizeof(*p)], i + 1);
-+
-+	GUEST_DONE();
-+}
-+
-+static void guest_touch_one_page(void)
-+{
-+	pkvm_guest_init();
-+
-+	*page_va(0) = 1;
-+
-+	GUEST_DONE();
-+}
-+
-+static sigjmp_buf sigsegv_jmpbuf;
-+static volatile void *sigsegv_expected;
-+
-+/* The test maps the guest memslot itself, so it can read the memory after the VM is freed. */
-+static u64 *guest_mem;
-+
-+static u64 *host_page(int idx)
-+{
-+	return guest_mem + (size_t)idx * granule / sizeof(*guest_mem);
-+}
-+
-+static void sigsegv_handler(int sig, siginfo_t *si, void *ctx)
-+{
-+	TEST_ASSERT(si->si_addr == sigsegv_expected,
-+		    "SIGSEGV at %p, expected %p", si->si_addr, sigsegv_expected);
-+	siglongjmp(sigsegv_jmpbuf, 1);
-+}
-+
-+static void host_access_private(int idx)
-+{
-+	struct sigaction old, sa = {
-+		.sa_sigaction	= sigsegv_handler,
-+		.sa_flags	= SA_SIGINFO,
-+	};
-+	volatile bool read_faulted = false, write_faulted = false;
-+	volatile u64 *p = host_page(idx);
-+
-+	sigsegv_expected = (void *)p;
-+	sigaction(SIGSEGV, &sa, &old);
-+	if (sigsetjmp(sigsegv_jmpbuf, 1) == 0)
-+		(void)*p;
-+	else
-+		read_faulted = true;
-+	if (sigsetjmp(sigsegv_jmpbuf, 1) == 0)
-+		*p = DIRTY_VAL;
-+	else
-+		write_faulted = true;
-+	sigaction(SIGSEGV, &old, NULL);
-+
-+	TEST_ASSERT(read_faulted, "Host read private guest memory without faulting");
-+	TEST_ASSERT(write_faulted, "Host wrote private guest memory without faulting");
-+}
-+
-+static void on_sync(struct kvm_vcpu *vcpu, struct ucall *uc)
-+{
-+	u64 *p = host_page(uc->args[2]);
-+
-+	switch (uc->args[1]) {
-+	case CMD_HOST_INC_SHARED:
-+		(*p)++;
-+		break;
-+	case CMD_HOST_ACCESS_PRIVATE:
-+		host_access_private(uc->args[2]);
-+		break;
-+	default:
-+		TEST_FAIL("Unexpected guest command %lu", uc->args[1]);
-+	}
-+}
-+
-+static void test_run(void)
-+{
-+	const char *name = "share/unshare, and teardown zeroing";
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	size_t j;
-+	int i;
-+
-+	vm = pkvm_vm_create_with_one_vcpu(&vcpu, guest_code);
-+	guest_mem = kvm_mmap(GPA_SIZE, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1);
-+	vm_set_user_memory_region2(vm, GUEST_MEMSLOT, 0, GPA_BASE, GPA_SIZE, guest_mem, -1, 0);
-+	virt_map(vm, GVA_BASE, GPA_BASE, GPA_SIZE / vm->page_size);
-+	write_guest_global(vm, granule, granule);
-+
-+	pkvm_run_loop(vcpu, on_sync);
-+	kvm_vm_free(vm);
-+
-+	for (i = 0; i < GPA_PAGES; i++) {
-+		u64 want = i == P_SHARED_AT_TEARDOWN ? DIRTY_VAL : 0;
-+		u64 *p = host_page(i);
-+
-+		for (j = 0; j < granule / sizeof(*p); j++)
-+			TEST_ASSERT(p[j] == want,
-+				    "Guest page %d holds 0x%lx, not 0x%lx, after teardown",
-+				    i, p[j], want);
-+	}
-+	kvm_munmap(guest_mem, GPA_SIZE);
-+
-+	ksft_test_result_pass("%s\n", name);
-+}
-+
-+/*
-+ * EL2 reports the share to the host as a stage-2 translation fault on the IPA with ISV clear.
-+ * The host doesn't find a memslot for the IPA, and injects an external abort.
-+ */
-+static void test_share_outside_memslot(void)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+
-+	vm = pkvm_vm_create_with_one_vcpu(&vcpu, guest_share_outside);
-+	vm_install_sync_handler(vm, VECTOR_SYNC_CURRENT, ESR_ELx_EC_DABT_CUR, expect_sea_handler);
-+
-+	pkvm_run_loop(vcpu, NULL);
-+	kvm_vm_free(vm);
-+
-+	ksft_test_result_pass("share of an IPA outside every memslot takes an external abort\n");
-+}
-+
-+static void test_memcache_pressure(void)
-+{
-+	const char *name = "faults that each require new stage-2 tables";
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	void *mem;
-+	int i;
-+
-+	vm = pkvm_vm_create_with_one_vcpu(&vcpu, guest_memcache_pressure);
-+
-+	/* 32G on a 64K host, of which the guest touches one page per block. */
-+	mem = kvm_mmap(PRESSURE_SIZE, PROT_READ | PROT_WRITE,
-+		       MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1);
-+	if (thp_configured())
-+		kvm_madvise(mem, PRESSURE_SIZE, MADV_NOHUGEPAGE);
-+	vm_set_user_memory_region2(vm, PRESSURE_MEMSLOT, 0, PRESSURE_GPA, PRESSURE_SIZE,
-+				   mem, -1, 0);
-+	for (i = 0; i < PRESSURE_PAGES; i++)
-+		virt_pg_map(vm, PRESSURE_GVA + i * granule, PRESSURE_GPA + i * BLOCK_SIZE);
-+	write_guest_global(vm, granule, granule);
-+
-+	pkvm_run_loop(vcpu, NULL);
-+	kvm_vm_free(vm);
-+	kvm_munmap(mem, PRESSURE_SIZE);
-+
-+	ksft_test_result_pass("%s\n", name);
-+}
-+
-+static unsigned long hugetlb_free_pages(void)
-+{
-+	unsigned long free = 0, rsvd = 0;
-+	char line[64];
-+	FILE *f;
-+
-+	f = fopen("/proc/meminfo", "r");
-+	TEST_ASSERT(f, "fopen /proc/meminfo");
-+
-+	while (fgets(line, sizeof(line), f)) {
-+		if (sscanf(line, "HugePages_Free: %lu", &free) == 1)
-+			continue;
-+		if (sscanf(line, "HugePages_Rsvd: %lu", &rsvd) == 1)
-+			break;
-+	}
-+	fclose(f);
-+
-+	return free > rsvd ? free - rsvd : 0;
-+}
-+
-+/* A protected guest's pages must be swap-backed, so the first fault on a hugetlb page fails. */
-+static void test_hugetlb_refused(const char *name)
-+{
-+	size_t hpage_size = get_backing_src_pagesz(VM_MEM_SRC_ANONYMOUS_HUGETLB);
-+	gpa_t gpa = align_up(GPA_BASE, hpage_size);
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	int ret;
-+
-+	vm = pkvm_vm_create_with_one_vcpu(&vcpu, guest_touch_one_page);
-+	if (gpa + hpage_size > pkvm_idmap_gpa(vm)) {
-+		kvm_vm_free(vm);
-+		ksft_test_result_skip("%s: default hugepage doesn't fit in IPA space\n", name);
-+		return;
-+	}
-+
-+	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS_HUGETLB, gpa, GUEST_MEMSLOT,
-+				    hpage_size / vm->page_size, 0);
-+	virt_map(vm, GVA_BASE, gpa, 1);
-+
-+	ret = _vcpu_run(vcpu);
-+	TEST_ASSERT(ret == -1 && errno == EIO,
-+		    "hugetlb-backed memslot: KVM_RUN rc %d errno %d", ret, errno);
-+
-+	kvm_vm_free(vm);
-+
-+	ksft_test_result_pass("%s\n", name);
-+}
-+
-+int main(void)
-+{
-+	const char *hugetlb = "hugetlb memory rejected for a protected VM";
-+
-+	TEST_REQUIRE(pkvm_supported());
-+	granule = getpagesize();
-+
-+	ksft_print_header();
-+	ksft_set_plan(4);
-+
-+	test_run();
-+
-+	if (hugetlb_free_pages())
-+		test_hugetlb_refused(hugetlb);
-+	else
-+		ksft_test_result_skip("%s: no hugetlb pages free\n", hugetlb);
-+
-+	test_share_outside_memslot();
-+	test_memcache_pressure();
-+
-+	ksft_finished();
-+}
--- 
-2.47.3
+Erwan,
+
 
