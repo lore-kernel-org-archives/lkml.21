@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259531;
-	b=nsuK8yS3qY0kBf+YMU6EtTIVYEty4beS/9HJgEUTlMTIOoD9ONpDqXGnNvVpfLQn0sKB
-	 0ITFyzIREOxUuiY3nj4DS61iItJuReXJShjokTl/EOVVfUHbVdCkC9RB5OoV0Ro1N5QVK
-	 TW40ksTwWKWADvpBV0BWwiuLs9ecOQeRWbGB/aq3MXrGKhKpgnmodb776BQ4oyspVIl1s
-	 qn8zxTkNItz5r/Jj3Ll9zVXraF7QkCQSngRHpfDt1iFyIy+faCcWrAutAmogvBXfB9utS
-	 /mNN8iZ9bA+IEgPuVz4LJzYUQ6CYLQRShiZ32Q35PJWNN/YGI9qnUwK8/T/k2DhtPuQ==
+	t=1797259522;
+	b=LIKbVgLvKqOgfu8ki+4AiDOPwhyex5PILvpvC7orL5hzzf1JvybD680J6bnSqzoSPn6F
+	 o9c80vRZt0fy2xlZy0wF/AlyIXIX46SW5D5aXk70La3ZpcipqPFRu5KDKeGdbsOav9eJK
+	 5YsnI8c5IYjIQ2RfltMOTRlaijO/VS2evMzJz/uZ50WrA6R8tG2IE2OzEshRWGGSPX8mR
+	 8Xur2SfPbCwK71WKNUEFDl8WzUAIsXae3PtsQssMtKmfyGljUGOULLinfySR80ZHWHmsQ
+	 3QoM/i/XjPSU0NArtRlb6sFgvHNbGp3gS9FGY9mA5P5HqUnrkDQOcPVB6ymVetwOmvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259531;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259522;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=NOJ7tter08B6SZMc1O93KeF08as+wLkrnpRTKW6uofQ=;
-	b=rM/sFY7G2YQFdXxoqLUp6/+NxQbaNV+D1b2DWD/FQnqaR9/JPMfdp1I21FXDBVw+AWcf
-	 R+4BH18DFDK4xhJmn4sYFUE+b4MAyVMZjNQZwpe4zOLysu2WAG/KmR4UOc6k9NL5rS2KL
-	 CoN/urpup/9RWVaxK/QIrCXlxfUE4gQ+fwhdzgFNsqOjaVU2b2nTx5waO5O8MgFc0Teyc
-	 E+46JYXjuwfeLjyF1I9KKB+GIyreaj09f89qVVj6srjAQWqXMU+GZDzW8JfyQu7NLcgki
-	 b6q5AqN3cgZiTEPnXu3GHcL3t5keDXq3IsBeX1ipEr0XQIQPbP7s5WhfzF8BZGdDW5g==
+	bh=Pf6zIPcvz11bZiUpJ8XblCX+0XP19Fkh2LuN88xJO+U=;
+	b=UhL/jbPbkFryyuJM+GcHeqQXxNGzsrTw2PY9mFGGbZqodJiLIybLcLAOt4IzFrCLHwtv
+	 mptO1kQ7gu0ycbkTlGRZ9J41nXX26up7pSqW8S1UjOL7LTmylap+0Eh5hKIt6ruXLLJyd
+	 5G0TDYm27yaIltpDnxtNeOJOSs2ungvLCxcwDV4BKyNAb1GdQzFktglSjJmdzu4JGx91b
+	 zFACWjK8ZNxjuNbu2OSDNh4KeLo8SIJMMAweWRy5EMsIoNik7XSWPHLzVffmEeLd8b5O9
+	 rk9HaAGnAvBSa2Q4H00i2PI91j6ZN5pVMCXFmN/cY0HTFR5SKYxvu6C+cXSPOJ5zCEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=eZIUZ4E+;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="hhu/NeAn";
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67CFB60A2630;
-	Mon, 14 Dec 2026 14:45:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67CFB60A2630
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96207606D368;
+	Mon, 14 Dec 2026 14:45:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96207606D368
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=eZIUZ4E+
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=hhu/NeAn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797259519;
-	bh=NOJ7tter08B6SZMc1O93KeF08as+wLkrnpRTKW6uofQ=;
+	s=smtpout1; t=1797259515;
+	bh=Pf6zIPcvz11bZiUpJ8XblCX+0XP19Fkh2LuN88xJO+U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=eZIUZ4E+/h+dgG2G6Owmf1pRliHRZCy9GFXNFp8PtwByAVv1S8F5PGdLAZ8wgisWd
-	 op/tUsp0r+X1SSbWet9KLbfEpWhw1C9BWSszIFz70BJ2NU30TxQSsdIiEMUMgShpyb
-	 WHAYSSFFuSjvJvD6sK4Nv/PF0gHzuYycCmYyOMJHCQkDnSdqdlAmxJuFVwvyGvLC/q
-	 N91qhnIwmEEI8Se2S0eltULPTKImzYqVrnx4jYVJljaP8H4OlGn92Nqx8Ilai/N/CV
-	 GhiO2rwgpRzvtw283OmZuxirW9apBjbz3XwUW8sdEptjI2xqiohe8RZV1ta0tyQSvJ
-	 CW/F5Uqxf2cBw==
+	b=hhu/NeAnB0Tp5Ya29cuVX1Z4gal0AEbPidXQGLoIZCNaIQDOqiKNEiD0QermNFAQA
+	 Fp5zat4WAhaZALckDY6LkYN5ZcP7+DqN74zFr3FQBZFGhiRaRj/1bq4RCZP79T9kgA
+	 zEh5CuGEiurD+CYPaLAnoygbk5K+HkQ1+lW2MpMwDKRs6dZs84M42U9q4VmWB2Xyrt
+	 60jg9vdJY0GjqlXSUWCnSxgtsuYX0oRoPEajsWtFf0cg93nzGUrvOGR3IMzSEPbj6v
+	 lyn4iWuQ2g7rJYqgrG0snPaDZRFOWWBnogBO24KRRJLXSTqFYAMSVb+tTXiGbfgUm2
+	 MxZuMBZ9fLEkg==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2z32hZlzgNV;
-	Mon, 14 Dec 2026 09:45:19 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2yz4TPSzgF9;
+	Mon, 14 Dec 2026 09:45:15 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v16 46/58] sched/deadline: Add a flag to check the runtime at the next enqueue
-Date: Mon, 14 Dec 2026 09:44:57 -0500
-Message-ID: <80b5de0dc3adf587e78d4deaac3c3adec76dc7d7.1797258820.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v16 26/58] sched: Make sched_setaffinity() wait for a cpuset attach
+Date: Mon, 14 Dec 2026 09:44:37 -0500
+Message-ID: <4da338c9f2a2ea16395a85a4cc84e96743701963.1797258820.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
@@ -101,126 +101,199 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The later patch "sched/deadline: Keep the debt of a task across a
-change of parameters" applies new parameters to the period in progress
-at sched_setattr(). It leaves three kinds of task as they are:
-- A task with no period in progress: it is new to the class, or it
-  left the class and its old parameters were cleared.
-- A boosted task, which runs on the reservation of its donor.
-- A task that comes back to the class with the same parameters, before
-  its 0-lag time. It still has its old runtime and deadline.
+A cpuset attach reserves the bandwidth of its deadline tasks in
+cpuset_can_attach(), the last step that can fail. cpuset_attach() moves
+the bandwidth later, with cpuset_mutex free in between.
 
-The runtime left and the deadline of these tasks were set before the
-change. They need the check that a wakeup does in update_dl_entity().
-A wakeup does that check, and so does an enqueue that brings the task
-into the class. A requeue inside the class does not, such as the one
-of sched_setattr() or of a deboost.
+A cpuset can span more than one root domain. So a later patch reserves
+in the root domain of one CPU per task. It picks that CPU within the
+sched_setaffinity() mask of the task, as the move does. That patch is
+"cgroup/cpuset: Reserve the bandwidth in the root domain a task moves
+to". A sched_setaffinity() between the two steps could leave that CPU
+out. The task would then run in a root domain that does not count it.
+That root domain would admit deadline tasks beyond its capacity. So
+that patch needs this one, and a backport needs both.
 
-So add the flag dl_new_params. The next enqueue of a task that is not
-boosted checks its runtime left and clears the flag. For a queued
-task, this is the requeue of sched_setattr() itself. A throttled task
-keeps the flag, and its replenishment checks its runtime left. A
-boosted task keeps the flag until its first enqueue after the deboost.
+Fix this by making sched_setaffinity() of a deadline task wait until no
+attach is in progress, as a policy change does. The wait is for any
+attach, not only one of this task, so a fatal signal ends it. The
+caller is then dying, so user space sees no new error.
 
-The flag comes in its own patch, so that the later patch is smaller to
-review. Nothing sets the flag yet: no functional change.
+Tasks of other policies do not wait. An attach moves no bandwidth for
+them, so the wait would protect nothing. It would make every
+sched_setaffinity() in the system take cpuset_mutex, and sleep behind
+any cpuset attach, cpuset write or rebuild of the sched domains.
+Commit 111cd11bbc54 ("sched/cpuset: Bring back cpuset_mutex") made the
+same choice for policy changes: it takes cpuset_mutex only for deadline
+tasks.
 
+sched_setaffinity() reads the policy with no lock. That leaves this
+race on a task T. CPU 2 is the CPU that the attach picks for T:
+
+  sched_setaffinity(T)     sched_setattr(T)        attach of T
+  reads: not deadline
+                           makes T deadline,
+                           no attach to wait for
+                                                   cpuset_can_attach()
+                                                   reserves on CPU 2
+  sets a mask
+  without CPU 2
+
+The mask update now checks the policy again, under the rq lock that
+sched_setattr() holds to change it. A deadline task makes
+sched_setaffinity() start over and wait. It starts over at most once:
+the second pass waits whatever the policy, so a thread that keeps
+changing the policy cannot make it loop. No signal ends the wait of the
+second mask update, after a race with a cpuset update. The update must
+bring the mask back into the cpuset.
+
+On an earlier version of this series, with "cgroup/cpuset: Reserve the
+bandwidth in the root domain a task moves to" applied, a delay added by
+hand in that window made move_affinity_became_deadline fail in 3 guests
+of 3 without the check. The task stayed counted in the root domain it
+left. With the check, it passed in 3 of 3.
+
+Fixes: 7f51412a415d ("sched/deadline: Fix bandwidth check/update when migrating tasks between exclusive cpusets")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: stable@vger.kernel.org
 ---
- include/linux/sched.h   |  6 ++++++
- kernel/sched/deadline.c | 32 ++++++++++++++++++++++++++------
- 2 files changed, 32 insertions(+), 6 deletions(-)
+ kernel/sched/core.c     | 12 +++++++++
+ kernel/sched/sched.h    |  2 ++
+ kernel/sched/syscalls.c | 60 +++++++++++++++++++++++++++++++++++------
+ 3 files changed, 66 insertions(+), 8 deletions(-)
 
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 8d42b125a5ba..1ca809cb40d6 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -711,6 +711,11 @@ struct sched_dl_entity {
- 	 * @dl_bw_oncpu tells if the this_bw of a runqueue counts the task's
- 	 * @dl_bw: add_rq_bw() and sub_rq_bw() set and clear it, under that
- 	 * runqueue's lock. Not for servers, which keep @dl_bw_attached.
-+	 *
-+	 * @dl_new_params tells that the runtime left still needs the check
-+	 * that a wakeup does, after sched_setattr(). The next enqueue does
-+	 * that check, or the replenishment of a throttled task. It stays
-+	 * set while the task is boosted.
- 	 */
- 	unsigned int			dl_throttled      : 1;
- 	unsigned int			dl_yielded        : 1;
-@@ -724,6 +729,7 @@ struct sched_dl_entity {
- 	unsigned int			dl_defer_idle     : 1;
- 	unsigned int			dl_bw_attached    : 1;
- 	unsigned int			dl_bw_oncpu       : 1;
-+	unsigned int			dl_new_params     : 1;
- 
- 	/*
- 	 * Bandwidth enforcement timer. Each -deadline task has its
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index fa89bb2c81df..55bc42a16edf 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -2899,8 +2899,9 @@ static void __dequeue_dl_entity(struct sched_dl_entity *dl_se)
- static void
- enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
- {
--	WARN_ON_ONCE(on_dl_rq(dl_se));
-+	bool new_params = dl_se->dl_new_params;
- 
-+	WARN_ON_ONCE(on_dl_rq(dl_se));
- 	update_stats_enqueue_dl(dl_rq_of_se(dl_se), dl_se, flags);
- 
- 	/*
-@@ -2938,6 +2939,15 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
- 		return;
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index ee18a985316e..bcbfdefb5e1f 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -3208,6 +3208,18 @@ static int __set_cpus_allowed_ptr_locked(struct task_struct *p,
+ 		goto out;
  	}
  
 +	/*
-+	 * Clear the flag: the code below checks the runtime left, as a
-+	 * wakeup does. A throttled task keeps the flag until its
-+	 * replenishment. A boosted task runs on its donor's reservation:
-+	 * keep the flag for its first enqueue after the deboost.
++	 * sched_setaffinity() read the policy with no lock, and did not
++	 * wait for a cpuset attach. If @p is a deadline task now, return
++	 * -EAGAIN, so that the caller waits and tries again. Return before
++	 * the swap of user_cpus_ptr, so that the caller can pass the same
++	 * user_mask again.
 +	 */
-+	if (!is_dl_boosted(dl_se))
-+		dl_se->dl_new_params = 0;
++	if ((ctx->flags & SCA_DL_NOWAIT) && task_has_dl_policy(p)) {
++		ret = -EAGAIN;
++		goto out;
++	}
 +
  	/*
- 	 * If this is a wakeup or a new instance, the scheduling
- 	 * parameters of the task might need updating. Otherwise,
-@@ -2948,12 +2958,21 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
- 		update_dl_entity(dl_se);
- 	} else if (flags & ENQUEUE_REPLENISH) {
- 		replenish_dl_entity(dl_se);
--	} else if ((flags & ENQUEUE_CLASS) && !is_dl_boosted(dl_se)) {
- 		/*
--		 * The task enters the class runnable. It may come back before
--		 * its deadline, with the runtime left from older parameters.
--		 * Check that runtime against the new parameters, as a wakeup
--		 * does.
-+		 * The replenishment starts the next period at the start of
-+		 * the last one, plus the new dl_period. After a change to a
-+		 * shorter period, that start can be in the past. The task
-+		 * would then get a full runtime with a deadline close to
-+		 * now. Check the runtime left, as a wakeup does.
-+		 */
-+		if (new_params && !is_dl_boosted(dl_se))
-+			update_dl_entity(dl_se);
-+	} else if (((flags & ENQUEUE_CLASS) || new_params) &&
-+		   !is_dl_boosted(dl_se)) {
-+		/*
-+		 * The task enters the class while it is runnable, or it has
-+		 * dl_new_params set. Its runtime left may come from older
-+		 * parameters. Check it as a wakeup does.
- 		 */
- 		update_dl_entity(dl_se);
- 	} else if ((flags & ENQUEUE_MOVE) &&
-@@ -5312,6 +5331,7 @@ static void __dl_clear_params(struct sched_dl_entity *dl_se)
- 	dl_se->dl_defer_running		= 0;
- 	dl_se->dl_defer_armed		= 0;
- 	dl_se->dl_bw_oncpu		= 0;
-+	dl_se->dl_new_params		= 0;
- }
+ 	 * Check under the same lock that __sched_setscheduler() holds for
+ 	 * its admission test, so that p cannot become SCHED_DEADLINE
+diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
+index 464def62b9e5..88e886bb9f2f 100644
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
+@@ -3106,6 +3106,8 @@ extern struct task_struct *pick_task_idle(struct rq *rq, struct rq_flags *rf);
+ #define SCA_DL_CHECK		0x10
+ /* The caller made room for the deadline bandwidth in the new root domain. */
+ #define SCA_DL_BW_RESERVED	0x20
++/* The caller did not wait for a cpuset attach. Fail a deadline task. */
++#define SCA_DL_NOWAIT		0x40
  
- /*
+ extern void update_group_capacity(struct sched_domain *sd, int cpu);
+ 
+diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
+index 69a0e3e8173d..cc51807c5bfd 100644
+--- a/kernel/sched/syscalls.c
++++ b/kernel/sched/syscalls.c
+@@ -1294,10 +1294,13 @@ int __sched_setaffinity(struct task_struct *p, struct affinity_context *ctx)
+ 
+ 	cpuset_cpus_allowed(p, cpus_allowed);
+ 	if (!cpumask_subset(new_mask, cpus_allowed)) {
++		bool locked = false;
++
+ 		/*
+ 		 * We must have raced with a concurrent cpuset update.
+ 		 * Just reset the cpumask to the cpuset's cpus_allowed.
+ 		 */
++retry:
+ 		cpumask_copy(new_mask, cpus_allowed);
+ 
+ 		/*
+@@ -1321,7 +1324,24 @@ int __sched_setaffinity(struct task_struct *p, struct affinity_context *ctx)
+ 		 * cpuset_update_tasks_cpumask() sets it on a deadline task.
+ 		 */
+ 		ctx->flags &= ~SCA_DL_CHECK;
+-		__set_cpus_allowed_ptr(p, ctx);
++		/*
++		 * Keep SCA_DL_NOWAIT, so that a task of another policy does
++		 * not wait. -EAGAIN means that sched_setattr() made @p a
++		 * deadline task after the first call. Then wait for a cpuset
++		 * attach, and try again. The attach can move @p, so read the
++		 * cpuset mask again. No signal ends the wait: the first call
++		 * set a mask outside the cpuset, and this call must bring it
++		 * back.
++		 */
++		if (__set_cpus_allowed_ptr(p, ctx) == -EAGAIN) {
++			ctx->flags &= ~SCA_DL_NOWAIT;
++			cpuset_lock_no_attach(false);
++			locked = true;
++			cpuset_cpus_allowed(p, cpus_allowed);
++			goto retry;
++		}
++		if (locked)
++			cpuset_unlock();
+ 		retval = -EINVAL;
+ 	}
+ 
+@@ -1337,6 +1357,7 @@ long sched_setaffinity(pid_t pid, const struct cpumask *in_mask)
+ 	struct affinity_context ac;
+ 	struct cpumask *user_mask;
+ 	int retval;
++	bool dl = false;
+ 
+ 	CLASS(find_get_task, p)(pid);
+ 	if (!p)
+@@ -1366,13 +1387,36 @@ long sched_setaffinity(pid_t pid, const struct cpumask *in_mask)
+ 		return -ENOMEM;
+ 	}
+ 
+-	ac = (struct affinity_context){
+-		.new_mask  = in_mask,
+-		.user_mask = user_mask,
+-		.flags     = SCA_USER,
+-	};
+-
+-	retval = __sched_setaffinity(p, &ac);
++	/*
++	 * Wait for a cpuset attach in progress before changing the affinity
++	 * of a deadline task, as a policy change does. The wait is for any
++	 * attach, not only one of @p, so a fatal signal ends it.
++	 *
++	 * The policy is read here with no lock. If sched_setattr() makes @p
++	 * a deadline task after this, SCA_DL_NOWAIT makes
++	 * __set_cpus_allowed_ptr_locked() return -EAGAIN. Then try again,
++	 * with the waits of a deadline task whatever the policy. So a thread
++	 * that keeps changing the policy cannot make the loop run forever.
++	 */
++	for (;;) {
++		dl = dl || dl_policy(READ_ONCE(p->policy));
++		ac = (struct affinity_context){
++			.new_mask  = in_mask,
++			.user_mask = user_mask,
++			.flags     = SCA_USER | (dl ? 0 : SCA_DL_NOWAIT),
++		};
++		if (dl) {
++			retval = cpuset_lock_no_attach(true);
++			if (retval)
++				break;
++		}
++		retval = __sched_setaffinity(p, &ac);
++		if (dl)
++			cpuset_unlock();
++		if (dl || retval != -EAGAIN)
++			break;
++		dl = true;
++	}
+ 	kfree(ac.user_mask);
+ 
+ 	return retval;
 -- 
 2.47.3
 
