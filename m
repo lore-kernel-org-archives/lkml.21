@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239287;
-	b=LhYWdffkuNOu/1NPTQVGswcUk7HeZW/mmcmXtQFrzekPg2p4113XjTe95eOelW5atEiP
-	 MpOLjkiP/EYsBRD/UfDvD12g4ghryI0m9YbkGOnxHYsi/9jYDkXowulLlJnINb8y9vsnG
-	 2bPnTjDHcYpQFsVbPtg/kJXJOEsiGZTWdelW596JF04lxYodjqJdhQpSTndM/TrxrIiwc
-	 fys2xUFpyN4ZH0++QXhh8MXVFPT9qS0lsEW7rbLtoAFyOdCLJSACNHd2nmqG4mfgkmBHA
-	 vPPswUiPmwsWEhufvlYguT8xL79+by24knU5fy61ohuYLzqCE15kPuZiwvfKcXHjAOw==
+	t=1797239286;
+	b=W7Bx5ivAK1jS70eP3JxuAeB+XcztPVHGIsjJHIFkUrDA3UAFNMi59iCp3cppv4shxB/C
+	 C+H0rlrHrXBIs1d3Zk6jy9XgWWX1LvfPn0ffmZcBxGkjMZgkh0DOcuajODtIk2pAuoz65
+	 yTZU1tHl9EkRHjjGH7dfrOeCiOAhrrtaYVo2+A9kpgS5HVGUrEdJc4aAPO7iUElDDRGyw
+	 ZgHjvrZGf7mirpT9MK5pgdRVw1dc7A9AtzXCCq3js/1kWqS7NCRhtsNrVwxFNmJo/lfnN
+	 gqxR1r/rhihz+XaF/cb1tBgHP0i2TVotLvWC9qxPYx5TIBKGsKJCjQnyF45qOErUt/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239287;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239286;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DbK0UcyaN/vv9DIBbZIakoEOqBkGyaVjlP1yr38Px5w=;
-	b=d1pMfKq/xvTBc3spy+Q2wRzv46DWwet6f7HJtTf4UHupTVaHoK/Dkd8SIoh0lNxaaiYD
-	 oDxj6lL9xGFYRIrpMp4NGEqjV8TTc8vdocLSbRimQ5tS0jndF0mA1DtpSqrc++WK30zKw
-	 QqJLnGEFTHr/9XOpIgpXmzTEl7iqGUUvEbSLQ4DvI/qlMmXgTohv52Y8JOfu4LHMeDmnX
-	 43rqcAeDDZvFu/oFN15j6dMdYvgZn7zf12A82UARgOS6nXgQEv668rGGo3OjmVwlJCu2g
-	 qgm76RJ+tZ5RrVnYJdn/k9QdBUS/BVz14JhCbwSkeRvyNaSJE5PESjcgBSq/vf7BcfA==
+	bh=mCBhiyjy33YYTREn0w29yw9v39+4tHC5kzVNpVTHxDA=;
+	b=0a4UzN3C19JenA1w+9Gc4H3xJTP7yFRmwUMMzECRgU1otuB/WMCs0Nkbo/TqHmk2ovpr
+	 UB6yRCMVkHiHdcMijxwEyOWJgccp31auenAXi6P5xIVnAwpzswU5Dg4CW1UyyUDhj4V6x
+	 ZOFxu4vB++rLFN99+a4pqBm5tc5VzQzWbG7fg3m7qTq+XIKFllzkQDyUsKrKZlVwtMWYi
+	 ihupXwszW+w5wzYpOna8BZ0epAYshYSz/aqsX+uInaJLiRDpkK6ZZwZqoeX0X/Z5BqcLT
+	 uX5idkVW6024d1Dz9scRQFWzqj6zqIgLmCz9Azj995eb1c9pa0jiKTJ4YzBwcjNJlkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="na/q8hcX";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=If9u01DJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F566075CC8;
-	Mon, 14 Dec 2026 09:08:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E40A560A3821;
+	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=na/q8hcX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9D991F0180F;
-	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=If9u01DJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 250281F02813;
+	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239287;
-	bh=DbK0UcyaN/vv9DIBbZIakoEOqBkGyaVjlP1yr38Px5w=;
+	s=k20260515; t=1797239285;
+	bh=mCBhiyjy33YYTREn0w29yw9v39+4tHC5kzVNpVTHxDA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=na/q8hcXosdmSKKN4wE2u8HBCWRgWIm5eJBo1zm4LJ3+4ZJQYLEr0Nm3hSPIp+xzD
-	 mM8VnS28FQKmqZyx7BXLOtoQ8SQCAwG2EBp7hL4Fe0tG/dhq/HEXc9THb1RC084eng
-	 fRRaNoBgDDQn20LIMT59SMizFtE0LB9BLz3hn4Hl20Q2iGIwPjwNaL7TNRgNICdKi9
-	 iAFleMeZk9Dy5AkxslCZNXJmqtWzW57dWijmMcgqUUTqcZGSQMID18VPJPtSOS/EvQ
-	 rye903qOZ/qVt3cceYyDIkl1hVUrCemq7XJwCIVwVX7pmPoJxzxtkkd5UU+ASLusFw
-	 nueq9bT1n8cmg==
-Date: Mon, 14 Dec 2026 10:08:04 +0100
+	b=If9u01DJOycXgGz5a62ZU1QbQr2pLvO3ba3M3P4gnx0jPlZ0yNyiP3/M+X0P4zNnV
+	 WxC1fOo3gYxy1UszT2I8wOHgSZpOwMmhX694dcvxvtpTPECFiAqbtLSCo5/TWrvtWM
+	 OqjpGbvAHHdDaWnE7PuaOUQFF+lfqKoCHrzJk5Le4OjggyENHagdtffDy1SbuGoELv
+	 ddOMxrSrjOUgRJBjDGVd+n7FG0J/VbearEGN15aa7xO4H/zEfd6RiPBTI/In1WkSjY
+	 lrADBQPzYk8Dw9pYThlrK3IgtVLBHR1UAlhe9OZdU1PJjXlh1CLTjJbRDKX/sJ7FXD
+	 UNtIlr7TwPmbg==
+Date: Mon, 14 Dec 2026 10:08:03 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: stable@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Fei Li <fei1.li@intel.com>, Shuo Liu <shuo.a.liu@intel.com>
-Subject: Re: [PATCH] virt: acrn: set up the ioreq handler before /dev/acrn_hsm
-Message-ID: <20261214-mellow-rose-hare-71b1d0@quoll>
-References: <20261209214304.1045803-1-yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org, linux-tegra@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, Dmitry Osipenko <digetx@gmail.com>, 
+	Jonathan Hunter <jonathanh@nvidia.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Thierry Reding <thierry.reding@kernel.org>
+Subject: Re: [PATCH] media: tegra-vde: init m2m before registering the video
+ device
+Message-ID: <20261214-kind-bonobo-from-ganymede-9ec170@quoll>
+References: <20261211152409.1718101-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,77 +61,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261209214304.1045803-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211152409.1718101-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Thu, 10 Dec 2026 05:43:03 +0800, Yuanfu Xie wrote:
-> hsm_init() publishes /dev/acrn_hsm with misc_register() and only then
-> calls acrn_ioreq_intr_setup(), which registers the hypervisor upcall
-> handler (acrn_setup_intr_handler()) and allocates the ioreq_wq
-> workqueue.  ioreq_wq is a file-scope static in drivers/virt/acrn/ioreq.c
-> and stays NULL in between.
+On Fri, 11 Dec 2026 23:24:08 +0800, Yuanfu Xie wrote:
+> tegra_vde_v4l2_init() publishes /dev/videoN with video_register_device()
+> before vde->m2m is initialized by v4l2_m2m_init().  A user can open the
+> new device node in that window.
 > 
-> Once misc_register() has added the device, a process on another CPU can
-> open /dev/acrn_hsm and run the ioctl sequence ACRN_IOCTL_CREATE_VM,
-> ACRN_IOCTL_CREATE_IOREQ_CLIENT, ACRN_IOCTL_DESTROY_IOREQ_CLIENT while
-> hsm_init() is still between the two calls.  ACRN_IOCTL_DESTROY_IOREQ_CLIENT
-> reaches ioreq_pause(), which calls drain_workqueue(ioreq_wq); with
-> ioreq_wq still NULL, mutex_lock(&wq->mutex) dereferences the NULL
-> workqueue and oopses, killing the task that called the ioctl.
+> tegra_open() calls v4l2_m2m_ctx_init(ctx->vde->m2m, ...) with m2m_dev ==
+> NULL; v4l2_m2m_ctx_init() only stores the pointer and does not dereference
+> it, so the open succeeds.  When the file is released, tegra_release() ->
+> v4l2_m2m_ctx_release() -> v4l2_m2m_cancel_job() takes
+> m2m_ctx->m2m_dev->job_spinlock, dereferencing the NULL pointer.
 > 
-> Trace from the v7.3 KASAN test kernel with an unmodified acrn module; a
-> test module holds hsm_init() for 2 s right after misc_register() and
-> fakes the hypercall returns, so a program on a second CPU can run the
-> ioctl sequence inside the window:
+> Move v4l2_m2m_init() before the media/v4l2/video device registration and
+> release the m2m device on the error paths that now sit after it.
 > 
->   BUG: KASAN: null-ptr-deref in __mutex_lock+0x109/0x1500
->   Read of size 8 at addr 0000000000000078 by task repro/81
->   CPU: 1 UID: 0 PID: 81 Comm: repro Tainted: G           O        7.3.0 #1
->   Call Trace:
->    <TASK>
->    __mutex_lock+0x109/0x1500
->    drain_workqueue+0x28/0x1c0
->    acrn_ioreq_client_destroy+0x38/0x260 [acrn]
->    acrn_dev_ioctl+0x9b9/0xed0 [acrn]
->    __x64_sys_ioctl+0xc6/0x110
->    entry_SYSCALL_64_after_hwframe+0x77/0x7f
->    </TASK>
->   BUG: kernel NULL pointer dereference, address: 0000000000000078
->   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+> Trace (v7.3, opening and closing /dev/video0 during the window):
 > 
-> 0x78 is &wq->mutex + 0x58 with wq == NULL: the mutex_lock() at the top
-> of drain_workqueue().  On a kernel without KASAN the same call
-> faults and the ioctl task is killed by the oops.
+>  BUG: KASAN: null-ptr-deref in range [0x230-0x237]
+>  Oops: general protection fault, probably for non-canonical address
+>  RIP: 0010:kasan_byte_accessible+0x15/0x30
+>  Call Trace:
+>   <TASK>
+>   __kasan_check_byte
+>   lock_acquire
+>   _raw_spin_lock_irqsave
+>   v4l2_m2m_cancel_job
+>   v4l2_m2m_ctx_release
+>   tegra_release
+>   v4l2_release
+>   __fput
+>   __x64_sys_close
+>   </TASK>
 > 
-> Move acrn_ioreq_intr_setup() before misc_register() so the upcall
-> handler and the workqueue exist before the device node appears.  The
-> failure paths stay correct: when the workqueue allocation fails,
-> acrn_ioreq_intr_setup() releases the upcall handler itself, and a
-> failing misc_register() now rolls both back through
-> acrn_ioreq_intr_remove(), whose destroy_workqueue() is skipped while
-> ioreq_wq is NULL.
-> 
-> Fixes: 72f293de3ff4 ("virt: acrn: Introduce I/O request management")
+> Fixes: 24d5d2bafb46 ("media: staging: tegra-vde: Support V4L stateless video decoder API")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/virt/acrn/hsm.c | 10 +++++-----
->  1 file changed, 5 insertions(+), 5 deletions(-)
+>  drivers/media/platform/nvidia/tegra-vde/v4l2.c | 18 ++++++++++--------
+>  1 file changed, 10 insertions(+), 8 deletions(-)
+> Tested on Linux v7.3 (KASAN+LOCKDEP debug build) with a kick module that
+> calls the unmodified tegra_vde_v4l2_init() and opens/closes /dev/video0 while
+> video_register_device() has returned but v4l2_m2m_init() has not run yet:
+> before this change the close crashes in v4l2_m2m_cancel_job() (KASAN
+> null-ptr-deref), after it the same sequence completes with no report (3/3).
+> Builds with zero new warnings (default and W=1); checkpatch --strict is clean.
 > 
-> Tested in a QEMU/KVM guest on a v7.3 test kernel with KASAN and lockdep,
-> with the acrn module built from the unmodified v7.3 sources (the two
-> hypervisor upcall helpers the guest kernel does not provide are supplied
-> verbatim from arch/x86/kernel/cpu/acrn.c, since CONFIG_ACRN_GUEST is
-> off).  A test module holds hsm_init() for 2 s right after misc_register()
-> and fakes the hypercall returns, so a program on a second CPU can run
-> the open/ioctl sequence inside the window: the report above came out in
-> 3/3 runs with the unmodified module.  With this patch applied the same
-> test gave no report in 1/1 run and the test program exited normally.
-> The module builds with no warnings before and after the patch (extra
-> kbuild warnings enabled); checkpatch --strict is clean.  The hsm_init()
-> order is the same on master b83b037f934e, where the patch applies.
-> 
-> A reproducer is available privately on request.
 > 
 
 You sent multiple independent patches, to multiple independent
