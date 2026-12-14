@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255030;
-	b=xGV4JxTVACorJ7BGj78HhDx6vVSLnZxr4jyIpN8+JnbVHFpBFUr+kvviCakszIXVrbth
-	 Ll3jjmKmOjNYIAVL3OnvIIExukN7OS8duY9MYff+NeyqJ/Su1Sapas0n5DXPnZdQpGK5H
-	 K0BKnb4QwynNpX2EVTdeWovwTGaO9OhUZkGmxg7GmSbcLb9JGlnOUNxRzpehWU6upSD6+
-	 WUNwyoZ9HBVdgMsBKdx662h0z8gwaoqc2TrSDmrBWX105BtmJ/XOea2jPISGqFGJdKyc7
-	 /ox3F/FKt3b2GaQ2rTBmTCcyvW89I7CxNklpJW8pKtGvWaMi0vgW4O17nchBnZyxX8A==
+	t=1797255105;
+	b=OfFfE0hdmpcAsHKhOzbec8WaXnh6NkpXqB/yAx3pz24o/3VKM5cK/Ow25b1ZkdbhQJUN
+	 dGrPQWNKrZY4Ncy2+kQRXejErHRXyEIfWFQ7pLgSvRDAasnzv/r58SVfB+0vLiRm9sGm6
+	 beCa17dzDJaltHxppjpJD+hZZg+8YZ7z3QNS1JjjMj5vcUAzWxckxS6SQ2240GIAN37Oq
+	 gedc2Bds8XIkhpqd7VLjKuqdBorBig7Ry5R/AJzEt3Auub1S4AfDHG5+Q3fRc6FVy1pov
+	 avyGY0PR7oh/u1jyPYpoU6IrX3AisNNrnCXrD0OTGOCcKBbcM5voZ6aFRq1c9m7M6Qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255030;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=06jDqy8rxPXeMPl+LJ2Ky5ws5VDNPTpjSFJ7DsqJGfY=;
-	b=UxYlVdqhhIyHLcjirVLDEW0NyM/mbIJtOaHpoB3MXga8g0jSGWOi5Glxcnip28pqDlig
-	 HhTgQ0y0mlPG7y8bJGGamffK+PTLflZologxm2crpYfII29uKg0tUGmxaztN/CjIWj5Ut
-	 O+H09Dg5ocN3KOpkbH9KviqjJGg2OQ3p16AN6cqfacMwVxTDXQX0nH7IZiIUg8Ru2O91+
-	 lAh1I+x2chC5jByIn9IKyZ6OZe6JjSfShQw8IwX5htYch4yp1okK5qaSn74uUqHNriaXU
-	 nQ6UlCqOCcrAo1rqaH2xy0GU7x6MGBbWC72SXEK3EzS2TKTqixUM4KtEa2H913u266A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255105;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=6RFV+afbwbmicka7z/pMEBQegZw2mwwI+MlCaAoVq0o=;
+	b=upU8MWTCtfPYsh3I2B3CtsvNJm12EfLYgGY77nLLV4RSaCEDiuvsdUD2twklrTul8WIe
+	 UeFZQJQJmLIt5ANsQTjE3Yov1PWi0M1c4uv39Bu0THkt8hpkPNslLuZ3+qTM+o+aIhp1Z
+	 Qa//ubFMY4sQ7eMyib+rp68uZ0Z+tJ8o5F7sMexltR6XCvn4epwAxF0xKb/IZorBNsamE
+	 PVC2C2/zT99v+AJg9dvhbhE+BQuRZjP0mG7Kf/xKC/T/LE5ej+18AklEQPpLjiEmqPt3Z
+	 74NwGzEjwutklPxU/rp+z4rehGEVLlmIH7JDIgjUmfyCUq/7n/3hZFDiOG5h2ydji2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pKq9RqBs;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=oozx3md5rvhb5oelnxqvrscluy.protonmail2 header.b=fuyR4Irk;
+	arc=none smtp.remote-ip=185.70.43.25
+Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD6AF606A31D;
-	Mon, 14 Dec 2026 13:30:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD6AF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 427BF606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:31:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 427BF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pKq9RqBs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=06
-	jDqy8rxPXeMPl+LJ2Ky5ws5VDNPTpjSFJ7DsqJGfY=; b=pKq9RqBsCYqOzvdrgG
-	wBuyyekrhcWlg+j+Y6EYQMBLNCj5uqpgDidYDvCdQzkMU1HLpy8wvWcytxw5AVPy
-	8/6L5gjNISXpJZaoxzOJMKR6tSb/uBf820jxTXPxMMa0A2JCCg2LdVQJCtlU6bzY
-	GgiQrndjLO5BJCk54uuSXhxCE=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgA3En9R7x9r1IlCLw--.58878S2;
-	Mon, 14 Dec 2026 21:29:54 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Jose Abreu <Jose.Abreu@synopsys.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2] net: dwc-xlgmac: clear skb after freeing on RX error path
-Date: Mon, 14 Dec 2026 21:29:53 +0800
-Message-ID: <20261214132953.228176-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=oozx3md5rvhb5oelnxqvrscluy.protonmail2 header.b=fuyR4Irk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=oozx3md5rvhb5oelnxqvrscluy.protonmail2; t=1797255100;
+	x=1797514300; bh=6RFV+afbwbmicka7z/pMEBQegZw2mwwI+MlCaAoVq0o=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=fuyR4Irk30sM+doLVFXYUHKFXZHoqYdMWiVipj8sW7Hmfuj8Vs80prswizLmQGZ2K
+	 WvNd7TqRe6eEqTyzluwcgA5tn7b05OB2gUBJlb4xLCTSZrGW54IkONXIU8RicyQjSD
+	 8lIC0DSaJb8HhvWAg12LC4SeGfNiXlZKFIV5OoTjwNg0yXpW0r/DlBl0sCKOOPvolx
+	 WA8SlglF7/NDdQd4KFuxuE4PRzSBMKHi4n1YoqFifHyurF1dJLNGumapEQO/fINBL2
+	 WMNqhKscuzjzC53nttJ8PWDpYDTZIldY632j3zro1a7Qiw495BOv2wllNouJyecgPn
+	 1sGFs0ZjeAv+g==
+Date: Mon, 14 Dec 2026 13:31:37 +0000
+To: "paul@paul-moore.com" <paul@paul-moore.com>
+From: contectforbusiness@proton.me
+Cc: "stephen.smalley.work@gmail.com" <stephen.smalley.work@gmail.com>, "omosnacek@gmail.com" <omosnacek@gmail.com>, "selinux@vger.kernel.org" <selinux@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: [PATCH] selinux: fix memory leak on policydb_read() size_check failure
+Message-ID: <xNs8NpObr1ypcNaYPpxh6nN48YLbkqoPMwsBTEfkd8I0GTDXHmNfZvWqLn-31juVxTNz1J-p7YjAN3O08czPQFR_aYo1OFT0bWO4D6be4G4=@proton.me>
+Feedback-ID: 147676893:user:proton
+X-Pm-Message-ID: 42dbc10e2f0d125e5826bcd2e4dd829e8369b0ee
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,57 +61,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgA3En9R7x9r1IlCLw--.58878S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7CFW5Xr15JryxJFyDur1ftFb_yoW8ZrWkpF
-	4DX3yDCrn3JrW8Zas7u3WrXFyUJan5JrW5Wry7Gw13XF15CFyjgrsFgFyY9F4jyrWru3W3
-	tr45uwn5WFn0vFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jMXdbUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RKyA2sf71ItywAA3h
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-In xlgmac_rx_poll(), when error or pkt_info->errors is set, the driver
-frees skb with dev_kfree_skb(skb) and jumps to next_packet without
-clearing skb.
+Three error paths in the symbol-table loop of policydb_read()
+jump to "out" instead of "bad" on failure: the size_check()
+on nel, symtab_init() and roles_init(). Every other failure
+in the function goes to "bad", including the analogous
+role-transition size_check() just below and every read_f[]()
+failure inside the loop body.
 
-If the same descriptor also has CONTEXT_NEXT set (CDA=1) and the NAPI
-budget is exhausted on that iteration, the post-loop check
-"if (received && (incomplete || context_next))" saves the freed skb
-pointer into desc_data->state.skb of the next ring slot.  On the next
-xlgmac_rx_poll() call, that dangling skb pointer is restored and freed a
-second time.
+Jumping to "out" returns without calling policydb_destroy(),
+so everything allocated so far -- the symbol tables (htables,
+entries, keys and datums, including nested structures) built
+in earlier iterations, the current table when roles_init()
+fails, and any pre-loop ebitmaps -- is leaked. The caller,
+security_load_policy(), frees only the sidtab and the
+policydb container on this path, and the policydb is
+embedded in that container, so all of those allocations are
+orphaned. Repeated malformed policy loads therefore leak
+kernel memory without bound, roughly 66 bytes per attempt
+for a single valid commons entry.
 
-Clear skb to NULL after dev_kfree_skb(skb) on the error path so any
-saved state across poll boundaries holds NULL while still preserving
-state.error and state.len for draining multi-descriptor frames.
+Route all three failures to "bad" instead. This is safe at
+each site:
 
-Found by LLM-assisted static analysis. v1 was reproduced with KASAN in
-QEMU; v2 drops the extra state-save guard (v2 compile-tested with clang on
-x86_64; runtime verification pending).
+* size_check(): symtab[i] has not been initialised yet for
+  this iteration; earlier tables are complete and
+  destroyable.
+* symtab_init(): hashtab_init() zeroes nel/size/htable
+  before allocating and leaves htable =3D=3D NULL and size =3D=3D 0
+  on -ENOMEM, which hashtab_destroy() handles.
+* roles_init(): it frees its own key and role datum on
+  failure and inserts nothing on failure; symtab_init() has
+  already allocated the roles htable, which
+  policydb_destroy() then frees.
 
-Fixes: 65e0ace2c5cd ("net: dwc-xlgmac: Initial driver for DesignWare Enterprise Ethernet")
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+In all three cases rtk and rtd are still NULL (initialised
+so at function entry and first allocated only after the
+loop), so the kfree(rtk)/kfree(rtd) in "bad:" are no-ops.
+"bad:" is already the error label used at the top of this
+function with a fully zeroed policydb, so destroying the
+partially built one here follows the existing design. This
+is the same class of load-error-path leak accepted for MLS
+range category bitmaps in range_read() in Dec 2026, except
+that here cleanup is already centralised in
+policydb_destroy(), so only the jump targets change.
+
+Testing: reproduced in QEMU (GitHub Actions run
+https://github.com/thisisforlearn/kproof/actions/runs/48776777043):
+100 single-write loads of a crafted 65-byte policy (valid
+commons entry, then classes nel=3D0x10000000 failing
+size_check) each return -EINVAL; on the unpatched kernel
+kmemleak reports the leaked policydb allocations
+(common_read/str_read/hashtab_init + policydb_read stacks),
+with the fix there are no predicted-site hits and the
+-EINVAL result is preserved. checkpatch --strict: 0 errors.
+Harness: https://github.com/thisisforlearn/kproof
+
+Fixes: 9f515660c829 ("selinux: check length fields in policies")
+Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
 ---
-v1 -> v2:
-- Drop the extra "skb &&" check in the post-loop state-save condition so
-  multi-descriptor frames with skb == NULL and error == 1 still save
-  their drain state across poll boundaries (caught by Sashiko AI review).
+ security/selinux/ss/policydb.c | 6 ++++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-v1: https://lore.kernel.org/r/20261212040156.44321-1-zihengw03@163.com
- drivers/net/ethernet/synopsys/dwc-xlgmac-net.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/net/ethernet/synopsys/dwc-xlgmac-net.c b/drivers/net/ethernet/synopsys/dwc-xlgmac-net.c
-index 37101dc50d04..1ac66ae89e8b 100644
---- a/drivers/net/ethernet/synopsys/dwc-xlgmac-net.c
-+++ b/drivers/net/ethernet/synopsys/dwc-xlgmac-net.c
-@@ -1180,6 +1180,7 @@ read_again:
- 				netif_err(pdata, rx_err, netdev,
- 					  "error in received packet\n");
- 			dev_kfree_skb(skb);
-+			skb = NULL;
- 			goto next_packet;
- 		}
- 
-
-base-commit: 45bacdddb52a72fa32f4e46eb00b5f4219c46d97
+diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policydb.=
+c
+index fe0c079..7f90960 100644
+--- a/security/selinux/ss/policydb.c
++++ b/security/selinux/ss/policydb.c
+@@ -3021,16 +3021,16 @@ int policydb_read(struct policydb *p, struct policy=
+_file *fp)
+ =09=09 */
+ =09=09rc =3D size_check(4 * sizeof(u32), nel, fp);
+ =09=09if (rc)
+-=09=09=09goto out;
++=09=09=09goto bad;
+=20
+ =09=09rc =3D symtab_init(&p->symtab[i], nel);
+ =09=09if (rc)
+-=09=09=09goto out;
++=09=09=09goto bad;
+=20
+ =09=09if (i =3D=3D SYM_ROLES) {
+ =09=09=09rc =3D roles_init(p);
+ =09=09=09if (rc)
+-=09=09=09=09goto out;
++=09=09=09=09goto bad;
+ =09=09}
+=20
+ =09=09for (j =3D 0; j < nel; j++) {
 
