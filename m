@@ -1,71 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797264324;
-	b=AbkTtxXL/Y6a2cMN+PolaecUa0SMzQHKlsoywEkRApM+3ltChIKtuXKF8QUQFHeBCMUK
-	 wo0q0L2LmkfO8oKnqePEf00DH3eMMdfdRrwP5OUD7NjlQLRCaicgOBnPJM/d8EuyxFjF0
-	 TgaVvBfdjd3kjq0gT/FSGSJwDx81nNiubr9tXTHqF+5uDDy9Now9NitdA0iIjBcMaNghJ
-	 nKJp11YYR5PDFFYiMCLzpuRiSzwLT4UGm0r8dDtKsXynlQET1Jnb4zD99DbPpeqxJhy9V
-	 SInSGFTB0tfS0Ovjedamc2qAdzr5dKotM0CmM4H62MI6FM6//z0GCthTbGhPlgfECdA==
+	t=1797264321;
+	b=00Tv4NxfvPTSP+Cstn2VIRmF2AMtbkTolo6/JPEkTI7SsdEFMZfH3MzwJ20KeXWwoDbe
+	 hBfn80tRRksAaGB7K6h3nEJo2kP70j8CI1/rvQTZtS8cxISC6/Oi2MSRcHg3lKfdDePjz
+	 WWgvLNWUke8Y45VKkV2RVfogr7YkbskjXB7ZyFaO58RGd6vMETogfSaOA85A8dWbUfbd6
+	 L9SLyKuNupCEPUt51jbCTQU0/5tnge3D4x5mDMqmYLjdWdUEJqNuf8k1Pk2tdgdMKTZdd
+	 MNYN0yD98KtkHyO952iKyAgS37DKJD8uHrGLp2FU2pqJFUjRsBR9N5zskHIXR7/K5LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264324;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=4jUjWpqnv7gv8w41E1sCmScdu8T6zFZWkixk2kZ4R/w=;
-	b=Lo2dO2vJrXorUil57RWEyTIQI0KOvs5IF+1ISRj3f8XNae1OdvTDZnNrvxQ9Lb0rgxt0
-	 Tnlm6/74OnsuF7QLyQzdi3D8hFQUjcplTa61t5okxHiEu8Lk99MJod8vd5XLajuNIZsOd
-	 IVGPEHwX9WYK8gJUoa4NWzB4KEyHDuW0Q27sMrMsGvjKyAzWJoGZxnR85Z/vy5dLFpvPJ
-	 hZLpzgWqv3BNlZBhNIzgpa6KGYOvyOBNy2gU8mOqE0C+uJVRuh6ptfLOGeEf6YLVzGROB
-	 dgMDwxvMH3Eq6hWIu20eD7y4yh+Dh0z3haiPsdOtJPaVBzuLtzkY3gognfn0lEgJJqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264321;
+	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=2FORMY1s7g87e3RHuqcF/NG16UJinitxs5b3rJz7wNs=;
+	b=qxrC7d/S8A6UWnty3icnnmXTm6SkIQp5t0z9RiTstex5N8hlWgMq9+6E76nMopz2hCxC
+	 9m5QR2RqfTex6kjtm25DPU/5DmKuckxikJGR0iJR+jWY29OwBjAvt1WoyBdvwfLgN2akH
+	 Ar3IC0qeU7AFywUF5r7OzSQSHVYQTGDV1IG3GrNsIfqYDL2MnYTw0eHIvxFrvOBwhiYGv
+	 eE1RdDnnumjN5R5/mXoMMAaJ6G0PHPz1OoFGkz4BElziceNMFg32nL0VeXXp0J5ZMtq5J
+	 LdNduKUJ6Usxdf2AjKnfbLzncu0Vg9y356JJZsslVeG5AEj+ve+4BbcBwW/ody52g2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ST0lwZ8g;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=sEJy0cmX;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EE3E606A69B
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:05:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EE3E606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82F79606A687;
+	Mon, 14 Dec 2026 16:05:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82F79606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ST0lwZ8g
-Received: from eig-obgw-6002b.ext.cloudfilter.net ([10.0.30.203])
-	by cmsmtp with ESMTPS
-	id d7X9xzuZcX1kwd8YGxb09F; Mon, 14 Dec 2026 16:05:24 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id d8YExlBueuGcDd8YExbe3K; Mon, 14 Dec 2026 16:05:22 +0000
-X-Authority-Analysis: v=2.4 cv=BbvY0qt2 c=1 sm=1 tr=0 ts=6b2013c3
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=KxI8VRr_GGMvpp-E0G4A:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=sEJy0cmX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=4jUjWpqnv7gv8w41E1sCmScdu8T6zFZWkixk2kZ4R/w=; b=ST0lwZ8gEUOG
-	tblKFsb6LK1LjNiuFvZuTTHfBSpLAXKFNx/TIn6ChJ1y82zPaZWaUzWnI2c3/gusfGrJkLde75vlW
-	TST6gxjY3lNMSkQO02XhOlKxmgr6pGNDWQ6vofOZ8+T1xrmpLJ2Awi6J/OouzFMI7pYSVc5X76W65
-	LGiQeP/P7nBE7ADBnB790kmhfFlngvczryIjOB4n1JDjQmTMDob6qjubGiow73FsqXoq2IxkPwA5h
-	hs159XCMcIlD4ZjXKlIIbG34NYW4RKDUMjwlu9BdEn6VamIJROOXcJwcoDoXm5IrqfkcmR1dJODLd
-	+/7cDiQ9iKIC8s+Vmh1huQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:35410)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xd8YD-0000000296z-36Sx;
-	Mon, 14 Dec 2026 21:35:21 +0530
-Message-ID: <22b42931-a0b8-4535-a5a2-0e694d9fe9ea@roeck-us.net>
-Date: Mon, 14 Dec 2026 08:05:19 -0800
+	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=2FORMY1s7g87e3RHuqcF/NG16UJinitxs5b3rJz7wNs=; t=1797264321; x=1798473921; 
+	b=sEJy0cmXAe8cWA5te6EmG8zWX0w6oy9yTKrzrp0DTVGBqjHdEw6W891KXvTVKQEkoWR2g/VQEgN
+	7UvQPSMJQiQ1u0RtvtAhCkL36ClxDcBBPRqJvkSsuxOOfBtQZpfeJ18qHikelSnm4VBz8S/qERVFR
+	jdSg7Gvv4dzmmks8KgYFPIYD35CnVtEdCUwpRXyUrXwhATyqx/rm/jcIjh/PNU92kGduMaV/wON3+
+	zXSL/1Xvq5Z9G6tCqKkKZ99XJ8vbMVmLXjmCPC5HajS/z1+SP+7xuGXsjHItY5c3+IaOhOxn74Q9R
+	C1WNvCynvoZRBphzDctrsqisEjgUwDhsk6wQ==;
+From: Andreas Kemnade <andreas@kemnade.info>
+Date: Mon, 14 Dec 2026 17:04:07 +0100
+Subject: [PATCH RFC 4/7] wifi: rtl8xxxu: limit some USB only quirks
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,106 +54,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] MAINTAINERS: Add Aveline Noir as coretemp maintainer
-To: Aveline Noir <jm5905938@gmail.com>, andriy.shevchenko@intel.com
-Cc: dave.hansen@intel.com, jdelvare@suse.com, dave.hansen@linux.intel.com,
- linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
- asafbertizlioglu@gmail.com
-References: <20261211-hwmon-coretemp-maintainer-v1-1-1aeca7b6cbe2@gmail.com>
- <bcc7ec3b-71c0-4146-82cf-05e4d9414faf@roeck-us.net>
- <fdc0d4a1-27f0-4141-867c-b924a8aa2936@intel.com>
- <6e9a4414-49e6-401f-aa13-e2dda0dee936@roeck-us.net>
- <ayAE0GURvcfXbmrC@black.igk.intel.com>
- <CANOyQmGYR_UVak0be-SRq86n8i_535u77n4ZGAmSKFSz4QaBog@mail.gmail.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <CANOyQmGYR_UVak0be-SRq86n8i_535u77n4ZGAmSKFSz4QaBog@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xd8YD-0000000296z-36Sx
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:35410
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 10
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfH+aiElIYWu8hb5eS1ektYijpFxSjQvDLURlW15hCijP++nTmeinqkiX86is3/dAVjzZIllclL19gtN+Y2OlfSy8OocePwM7FS3hsnyiA//8FiW/9G5a
- 25Roo2f+ymmSaUMg4ZthIgGRisb5HlqCUZ2bQozu9MyDnVaSvW3FuJ2w3qEVHVvnRntyOZYiZsx2BQ/V2Qeul6R4ON2OYtI9pLwh5LkCdwPhAaExpitvu9qK
+Message-Id: <20261214-rtl8xxxu-sdio-v1-4-d3c2f1705eb1@kemnade.info>
+References: <20261214-rtl8xxxu-sdio-v1-0-d3c2f1705eb1@kemnade.info>
+In-Reply-To: <20261214-rtl8xxxu-sdio-v1-0-d3c2f1705eb1@kemnade.info>
+To: Jes Sorensen <Jes.Sorensen@gmail.com>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ hns@goldelico.com, Andreas Kemnade <andreas@kemnade.info>
+X-Mailer: b4 0.17-dev-1b309
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1069; i=andreas@kemnade.info;
+ h=from:subject:message-id; bh=xhQCCEMas+DqETMJVCvCS4UdqHqfaYLViKMp1oFTIMA=;
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrIBObU/EcpPwx/XU0V3Qo3b0o6lFYxlm4ckqvF
+ 5fqhcpSnE2JAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCayATmwAKCRCEYUX6QCjc
+ 8QMVD/9uhcOjpwt8RYkk/cs1FURs4yBjrD5uzIeCNxD6Iuo+fjgbG90xj/FSvqTBHeLOsU/g1PD
+ tzAZsGF+iueUu5mcZK0V2bxzCERqU8+CAKLgI94E6qTnxJAADSqb+nbQX9qNP4F/qQ1hZyyzZm7
+ NGKbgPtPOJKg838BPDPb2IHQRtDCxklQyhV4dHBPlFC10YAMMVvScKsclabLEQlNzPpLzkcWaVO
+ tzFeqQ5ESfZQ1TXtvuJzRiyQ+GXPLPkPwHUjaenzGELh0UXuQh9ImcJDstlyABh05m8pipx3tFJ
+ 4N5bM62gbvggSTxdpQ2lTPascTEV+kGEi+vASXvhOSZkeFn+jS9szicKTh0tt17xfKd0rHN2MgA
+ riKHBM4ph9WZismVabrkM60RTWDIQcvORb2lnLerp8TtKJLUaqJ6tPpyDrTp1oD3FeNmsRvD5Fx
+ mpW68uQer5ONZvcE8D1TEU24PIyPiwsJXRjsb2nP9SpdpXZ1my9BTRNnKicxCW1o3jwVb2Z1SVD
+ A5K6FCg07Slc6qKD2hXjs+D+DuBqdXISB4XIBIXmbcYg63/Yc4YMJV1ztS7KyYwzivtloNtFJfG
+ YYg5TFxr/Dgx7O2hqBvvkGS4iIuNSupEwnxrwB8xLiflmqnFpbSHZH/iSRMIayj+v0suhJ0utwa
+ 4di+Q4GPlN3ao1A==
+X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
+ fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 
-On 12/14/26 07:36, Aveline Noir wrote:
-> Hi Andy,
-> 
->> So, TL;DR: my point is that having somebody without a
->> record in MAINTAINERS is a bold step.
-> 
-> That's a fair point. I've been actively contributing to the MM
-> subsystem for some time. Of course, this doesn't substitute for
-> experience with coretemp, but I hope my existing contributions can
-> provide some context here.
-> 
-> I volunteered to maintain coretemp because it was orphaned and I'd
-> like to help reduce Guenter's workload. I'm certainly happy to have
-> him keep a close eye on my work, as he suggested.
-> 
+EP configuration is only needed for USB. Do not move this to usb.c to avoid
+circular dependencies.
 
-Oh, I will most definitely do that. Either case, as you may have noticed,
-I suggested to Andy to send an official NACK to your patch. We'll see
-how to proceed if/when he does that.
+Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
+---
+ drivers/net/wireless/realtek/rtl8xxxu/core.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Guenter
+diff --git a/drivers/net/wireless/realtek/rtl8xxxu/core.c b/drivers/net/wireless/realtek/rtl8xxxu/core.c
+index ae91338a07d0c..c6404bedc4552 100644
+--- a/drivers/net/wireless/realtek/rtl8xxxu/core.c
++++ b/drivers/net/wireless/realtek/rtl8xxxu/core.c
+@@ -1552,6 +1552,10 @@ void rtl8xxxu_config_endpoints_sie(struct rtl8xxxu_priv *priv)
+ {
+ 	u16 val16;
+ 
++	/* no need for non-usb devices */
++	if (!priv->udev)
++		return;
++
+ 	val16 = rtl8xxxu_read16(priv, REG_NORMAL_SIE_EP_TX);
+ 
+ 	if (val16 & NORMAL_SIE_EP_TX_HIGH_MASK) {
+@@ -1574,6 +1578,10 @@ int rtl8xxxu_config_endpoints_no_sie(struct rtl8xxxu_priv *priv)
+ {
+ 	struct device *dev = priv->dev;
+ 
++	/* no need for non-usb devices */
++	if (!priv->udev)
++		return 0;
++
+ 	switch (priv->nr_out_eps) {
+ 	case 6:
+ 	case 5:
+
+-- 
+2.47.3
 
