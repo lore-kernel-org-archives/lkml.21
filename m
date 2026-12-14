@@ -1,79 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242066;
-	b=vvsGD8GBOq7+3sZBmTRWZKqfFhbhZbaNOMx+wrK8OLqOENUcEsX5LVkC5DdB96NkrwXH
-	 yM3kPS8HTFifUkbPjFgeTRsFrfNvbFCNB4uLH3U7s0NAUjD6rAxVpRPzvFdcGYD4Wj2M/
-	 xyx8TzmzwQ3JYKF0h6p8JIcjB4T+9WFgyhgURtqkKpab4G9d6tfws8fDVsE8Zq9bcjScf
-	 qU3SXGnJi8G1d0dRlt9O1JCZnBIoWHcIeYcJkYzLpEJoekJtw9R8ATKEPrEWOLXZVBGiZ
-	 mF49Jg8I6wsQNHdLYlCwdky6pKvbwJ+QLXdOI4q7OocfDG36KMEVwuyYW+y/4R4vKBw==
+	t=1797242156;
+	b=Bo3RluGsLK1oL4qVMVY1K9X/sovztVKj+n2TaLAV8MkQh06tlWLSY0lTSJvH3PZzd7GG
+	 a/21MAkxgzrEY3FckFEPrt1gMiecI6E5Alv3rd50398JH0zVaw6m/Xf6b8cLR2kSmCD7R
+	 FqF7+b5KsmHvDBijVA8HSFKaLuKj8kG+YTbYs0Ks2c1nO2Qyfq0aTVZfMmUBt2eGTrMav
+	 tlMvDhf4TDFHhJA//JptJM8t2TcMIARyr+tW185fiNwSF64cIo4HLITc5mL+0RLTjpVRm
+	 rRWOuxdO7ghMNWdqFkv5I9GIrQVWs22rH98PEZd/kzTAwjmbGka0pZ1G/HJfl7JRWxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242066;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=GD7PZWqvnwyTwHD3N73oHRzSpAXhsxfjvYmZu7lytJA=;
-	b=pJte0JUA12QXY0DVS12vcqp/vVwsO0d1+miHKKWSowTEcldP/wjW8FOhNOpXTUMYjP2s
-	 j0Aq1kcq6RYu4cqnV6p5elrukuz6FyNByljWYDU57nGGWeivScfo5uLyJmxim9+Kmzioc
-	 0J7G1e8hIOzS232gc8s32fzfHMgLw3yfCfDxG7VwjJwD9dQ/bVNDOhJXPT4XMcXgH/Wma
-	 1weAXlqrclmHWYZ3JHwzvi9tsmC3u2UTJHhnUGMmGm3Qmz56jfAKXqBihG4ODX+KhRXR8
-	 x0aCmsm5aofDb3+SBZynwyZqOz45PZs4s6ND6teSBDWQjO9m8tAa2abrJL6oJ6QCyog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242156;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Zb5W8yN9Bk5Dn/u9pOPFm66PxmRZBGkLzsOyvvlKj98=;
+	b=oaRc4JSQIflqM6u23Cibf9M5ZJVfS11hAUGhTKyT48+wg7QN/zjBTQ4id386YBQgqoEt
+	 o531yzXd0wG0hXTV1mlJ3EXeKgcx9GQVq6AaAL15PxTnbNZsogcz07bzfg21I5BYkyInq
+	 k7A4RGA4NJkN0EYzLzfd7OREhnbotfEv7XHaIW8tPmewnY6/ka9a4Bz0z41ICdGJ7p+jM
+	 PLsQLTi9YbLaKVt4hYgDtA+hq6b/cCPHMnPoCSH2i2GlH/50JFdLuujKz/KAWV0pF3Q4A
+	 dVBLViQgHueyaU8qDUwiSERnuGAH1EILyRmOfsnjaBEqHjLqrwaTJ2TMGmYwWXVkJNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Cy4lCcpk;
-	arc=none smtp.remote-ip=103.168.172.143
-Received: from flow-a8-smtp.messagingengine.com (flow-a8-smtp.messagingengine.com [103.168.172.143])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZNUBZXw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE69606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:54:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DE69606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FF4606A329;
+	Mon, 14 Dec 2026 09:55:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Cy4lCcpk
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 5262813801B0;
-	Mon, 14 Dec 2026 04:54:25 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Mon, 14 Dec 2026 04:54:25 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797242064; x=
-	1797245664; bh=GD7PZWqvnwyTwHD3N73oHRzSpAXhsxfjvYmZu7lytJA=; b=C
-	y4lCcpksaW6XcMlZr9pviO8aWzWioNRphNZ5f29wpOIlN7BAFS2V/CAhYF7nUVyy
-	QIoS9CcRtXLeW58O47N/B08Dr/sJLoAEMXSKW8waWC33zres/SoPURzo2mYf9ck1
-	/BqdQ/aQM8xy+FJUswtj5Jk1ZbgzdUxvJSaBiclBGSP1QyrNHBvgNzCjJHlo1Wu7
-	2ILoMys91xJlSAt2dZ2WFajoFG2VPg6UmnwgEbFSVZpjwmdCNdMuhyIUn+HcHgo2
-	El5YuA02mG5EwqJlo4ma0sty2FCeq2hhJNggVdLbZdU701EnIfuOc6nZYn80H9HD
-	G0viddW2mjvHvRU3WhQhQ==
-X-ME-Sender: <xms:0Lwfa3PSDLgrxoJfdVluBTv3P9LMTRWkM0BgHsvXFiPZwj8ddPDCIg>
-    <xme:0Lwfa8zAG3pCH1wPep7-mJGSXgUsTStjgjSOwJwfrolh8eYSYZ4UbET4MohpJjbzK
-    MKoQwsvYSgCUDNOapAQ2yNwAqtdSPzLld6Euxv9_j1LNB2zMOTe5OSe>
-X-ME-Proxy-Cause: dmFkZTGyOtpAwft0d8WAZLb5USvg9MulT5vAoiT5qRgXj7N7BE/Q3+H6FzPZ9Wc2KD1Rk3
-    aK0ezbRyNbh9xnh/zZWgeL1QGF1Ek2kBsWS/EwZ3EdmPl7Qn1Zoi8rjjI2w3pAfvngE8hJ
-    MM9ncPCirmwXuuzrvorbiQvEpxvtwd7R/BpXvmJPK3IorV6xI2JEuq+Ek4GDZzprgvC1CM
-    /ObrjMwv+PHSqgZX1bdQZC4T8MyfGV8CmVou4xApfZvDeqBQhfYjG5menikH8kEs1BlOic
-    lgMTLu8/uxJC29UYF5D8lzHIQ09o3wRZHdGxVXiB1Q716NEU/VD7+a5chqPhLKKsts80EN
-    JffuAWZmM+d30UVnM6uoCLcUDGhLxeH7uW4WNdgxmqazP0ZeLVCJyIuvhWROTqe2uCFHjR
-    3ujic675PdGaKpIafO0pjFqFb8CiR3zhBNgy3fZPYqNlAm02N6iHsrM+hfh4eBqfjxAXns
-    2nOL/Fnydq+vnZ3sFAHcbLPCd9j7ZouibhJ9UzzFysKxQuD3kX/3VRk7i5x2JFVAbaPC3e
-    FPDvcU38hbSIowQKquF5gg1hjqAVHyTwBr5RtR/sg9zhGzOjiE8aP/sUrmCTe5uUZvdlI/
-    swAF0boNtsD+WUrg406nODCHlaAR5ZR32GSeAPAFpIJQQyUTtbjwAYiv8XOA
-X-ME-Proxy: <xmx:0Lwfa5YVbtW99YCAzao7yXFkYX06oeh5va1kwl2AWGPz1xUiOEyFmQ>
-    <xmx:0Lwfa5VOiMWjfQkXF9NOlLvQtztWyRoobIQAnZ25UOjEAtS8TqXdYw>
-    <xmx:0Lwfa3ibOI-QSf1Pazsjv4z5ZK2BlVZo-gO9VC34NCLmle6NO6Du1g>
-    <xmx:0Lwfa3tD2TC9v9KaWkQ2JF-AK78lRPntb9aF6Icv-0zkK4UfrbV0lQ>
-    <xmx:0Lwfa4nho7-qUmLmwezH62S5ZBrit1ZMBGCYcorYQD9Jg_EgYxgbq2Md>
-Feedback-ID: i59e84a84:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 15C5FF8009C; Mon, 14 Dec 2026 04:54:24 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZNUBZXw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0677E1F00936;
+	Mon, 14 Dec 2026 09:55:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797242155;
+	bh=Zb5W8yN9Bk5Dn/u9pOPFm66PxmRZBGkLzsOyvvlKj98=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YZNUBZXwk2ezdX3ty4crv5FzuCNNLKBjGf3vx69iHPukkeY8q+vFJkYpxfDqYd37C
+	 EuCqCfCwxObNWf3KuK5nx8hBg3+y1qnhdoyB6Uw2ufO0KtX2ZV5RRK2VdlhqtMvDcY
+	 MrsYzsStx3JvOsXrzZvt/y/mFnR4PcuRhuM/lFu8fcP+Ozaem8JRxLWACQrFZbp73n
+	 PpxkTkL+n1QVo3Jhi9QdCUgEto5yAbj/MXJcI10RpRH1bpnRXNqeUmFBG2Apvx5UII
+	 oI1YKKUGp1zP2neWfL45sf+dGU4xmgvSFCp3NnzMxzQT5MZvr68hLkWKcC8yVDf2+7
+	 6Kk6Cb2d6QQnA==
+Date: Mon, 14 Dec 2026 10:55:46 +0100
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Bartosz Golaszewski <brgl@kernel.org>, Kees Cook <kees@kernel.org>
+Cc: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, linux-hardening@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk@kernel.org>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
+	Geert Uytterhoeven <geert@linux-m68k.org>, Andreas Schwab <schwab@linux-m68k.org>, 
+	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-gpio@vger.kernel.org
+Subject: Re: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
+Message-ID: <ax-7osoH3KkgNPTB@devuan>
+References: <cover.1793876837.git.alx@kernel.org>
+ <cover.1795695151.git.alx@kernel.org>
+ <axKxwhUiNoSqZ4kt@devuan>
+ <ax1nWvlI-uZIE6DF@devuan>
+ <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,48 +72,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: Aq8KwOa1gP6w
-Date: Mon, 14 Dec 2026 10:54:03 +0100
-From: "Geert Uytterhoeven" <geert@linux-m68k.org>
-To: "Daniel Palmer" <daniel@0x0f.com>
-Cc: "Greg Ungerer" <gerg@linux-m68k.org>, linux-m68k@lists.linux-m68k.org,
- linux-kernel@vger.kernel.org, "Paolo Pisati" <p.pisati@gmail.com>
-Message-Id: <66ddfb2e-6c3e-473a-b608-6952bcfc6a2a@app.fastmail.com>
-In-Reply-To: <20261210102644.3643649-5-daniel@0x0f.com>
-References: <20261210102644.3643649-1-daniel@0x0f.com>
- <20261210102644.3643649-5-daniel@0x0f.com>
-Subject: Re: [PATCH v2 4/4] m68k: show the 68060's PCR in /proc/cpuinfo
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="wzd7rtqapn2zxogp"
+Content-Disposition: inline
+In-Reply-To: <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
 
-On Thu, Dec 10, 2026, at 11:26, Daniel Palmer wrote:
-> Add the revision information etc from the PCR to /proc/cpuinfo.
-> This is useful to confirm the 68060 you have is actually the
-> revision written on the chip.
+
+--wzd7rtqapn2zxogp
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Bartosz Golaszewski <brgl@kernel.org>, Kees Cook <kees@kernel.org>
+Cc: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, linux-hardening@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk@kernel.org>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
+	Geert Uytterhoeven <geert@linux-m68k.org>, Andreas Schwab <schwab@linux-m68k.org>, 
+	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-gpio@vger.kernel.org
+Subject: Re: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
+Message-ID: <ax-7osoH3KkgNPTB@devuan>
+References: <cover.1793876837.git.alx@kernel.org>
+ <cover.1795695151.git.alx@kernel.org>
+ <axKxwhUiNoSqZ4kt@devuan>
+ <ax1nWvlI-uZIE6DF@devuan>
+ <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
+MIME-Version: 1.0
+In-Reply-To: <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
+
+Hi Bartosz, Kees,
+
+> Date: 2026-12-14 09:47:32+0100
+> From: Bartosz Golaszewski <brgl@kernel.org>
 >
-> My Amiga A4000 with a full 68060, revision 6 looks like this:
->
->   CPU:		68060
->   MMU:		68060
->   FPU:		68060
->   Clocking:	49.3MHz
->   BogoMips:	98.71
->   Calibration:	493568 loops
->   PCR:		0x04300601 (ID 0x0430, revision 6, superscalar)
->
-> Tested-by: Paolo Pisati <p.pisati@gmail.com>
-> Signed-off-by: Daniel Palmer <daniel@0x0f.com>
+> On Sat, Dec 12, 2026 at 04:28:47PM +0100, Alejandro Colomar wrote:
+> > Ping^2
+> >=20
+> > Hi Kees, Andy, Steven,
+> >=20
+> > Are there any issues with the patch set?  Or is it just lack of
+> > maintainer/reviewer's time?
+> >=20
+> > I wouldn't normally be concerned with my patch taking time to get
+> > merged, but since Bartosz's patch set depends on mine, I'm a bit nervous
+> > about it (I don't want to be blocking Bartosz's work).
+> >
+>=20
+> I think it's not clear from the cover letter what the merging strategy
+> is for this series.
 
-Reviewed-by: Geert Uytterhoeven <geert@linux-m68k.org>
-i.e. will queue in the m68k tree for v7.5.
+I don't know about merging strategies.  I've only contributed a few
+patches here and there in the kernel.
 
-Gr{oetje,eeting}s,
+> I'd suggest an Ack from Kees and have it go through
+> the driver core tree but it's not explicitly said anywhere.
 
-                                                Geert
+Thanks!!  I'll resend the series with that information, adding
+driver-core@.
 
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+Kees, would you mind reviewing the patch set?
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+
+Have a lovely day!
+Alex
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--wzd7rtqapn2zxogp
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsfvRoACgkQ64mZXMKQ
+wqk1HA//UR5dDKAY/Qg6jSNnA9V52NR2GnbkWHI3MfgKprl400BJTXMY4dOCT81d
+2l05puu4QiANXx1FvQzucM3eloJPIMwjegeWkDo3W5o0O24AC2EhQZbAexlMeFCw
+U+CQ3O6vxVgdnBtc14ST+Py0TaNUUISd0qq2/c3wblI+O353NNWduJpvI+6LstBy
+PHlYbSJ+RdEXutjBiBqLNdGcltWQlDM12NanQ+7FqUj8t1VagompUbdrOjRkcN0K
+GiIWS2htLCq4AGpqiJePuZpdJAZv/2mNhfcDw0kDNffulkd9/K9S818pd/LNFxK2
+3SrVKYQMwgLBvAao6BsucynpzzjHZDXvoZ9pFSpsKsYXWPf/+4tIPNtdzPsFbm+D
+3Ugktp8WwmIIXYH97xumueZXqvD2xpW1XTqZt9lv1i7qyMyMcRkk6Q+HG13eMPgf
++ExMMH4fNPxIdsBzvvTTIpllgK6iY7p/jy0mh8+MlvmO7otVqoyYMsveXYCBP5eF
+zahO6zb63jP0GUhCRmQkjngYbXs2F8EUCk5iKelIUo3J0G3/m6PlQyWOIP9yd3vo
+YwG6hrDseTo9NsS1X13ZfhhABerbYObxmDjfwpqHxk0lgX6sKq3EC7LllW8Fgp8p
+TbTsBCS8fPlH3SiBOomPaD6OPqQy/jREbyi/2yQrzVcRwH7J8Ts=
+=qbqk
+-----END PGP SIGNATURE-----
+
+--wzd7rtqapn2zxogp--
