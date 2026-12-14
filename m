@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239287;
-	b=fPEZohg2N6TDnc/6P9MP1cDGit/WKXPt/y41qaEwviTZo8IEeLfkgLNvQW7337FCDbU/
-	 TUvuusQDqpTYFJ85rohswQkAZUpz0dexLMraGNwZuQ+XHdjnbXu+l0EQxvHacACewGJKV
-	 REe/ZSRTfc8gnweLW78lnLtgHVX9ZmQZRNB8uMQASOiGAtijrn80/ZcxK3+Tkz83+kIoB
-	 BjQ1LEC7ps5rDGHr34ORNM+ON5WpIR9LruBcjtafLtaZdXjtSrsnKrfltpevw4PQ2TGbt
-	 70d/CWvh1fGLhF3gYBlviU4WtIIAgIB7tV8pwc4yclPF2E1jtpTkQti6wyHLAJAOSlg==
+	b=RIArOQEOlfM+3l2CZLP1bm64Z0fd+KQOVBnYQyRG3bEjgiyzAQ39GbqL4TCF4gwL2s9C
+	 pIbWb6feLlFlKPTWvtuuiMAdne0wuCi6u3oWQgCTPr4qoxIUcZgI+QFVJA9tgWm/rxjQx
+	 upX3gdz2+IsIqyyzs0ixcP1HcwcOb+wXW31VQAPrB0diXuAA8BIvcDptMB0vF1TTrWAdM
+	 ndw13YgELbA0h4e+qiyL0mkLnYDb5NnflDE/xN0iyxH0bS46q3CmyB24OPGTeZsQNKcRF
+	 8JavQNdsnKgsSgYN+PvbRcqX1IBIj9hQ6lD5PusdoHWQmyj0LuHIPDzm5JYkT5wn9VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239287;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=x6EfZcxK8pXglz50Tmu/xYrA1pL4K6h8mzfCCKzLyNk=;
-	b=4PGQsnBwXO+Mq/4f03LnP5DgdxrxthKAdrKjUGgU9Zo1o/8iVrlKVWLABrxFxUaybV89
-	 f9Etk48lkZDP+GD08JcbTClbVcm4CTvzf2sBZtaJXjToNz6sXN5mGdmrF4hHBav920tks
-	 I8HwJHfOLh9iSqFqtDu+BgKnHZkfYLsxx0tvRqYBsB7CvoLDuKVZaViP5ZgboE683+nPL
-	 paxYc9plt7kkHIyNj/kFFV6YXlos48WvKwjJC9IJzI9B3mGVIcXSBolXRhl8wBn+F59io
-	 RGvhr1hrCNstWzTPUMWokwTBMBTF/Qn4DxmXhbRIZUblwu2oLpoIvzved+UeZ7baiXg==
+	bh=+v77oQZ0EySIRv77dZzq0RJsNMQxlATwu0roaqi6il4=;
+	b=LZ/3hQy/5myw1Eee7JELNmBPUVG1x+YBVpRnT6LSDDLiy2MVyEpUSWt8+Mm7wF/oxy8Z
+	 LK/RDHr1tryn4OyNhfBiFpITJL6c/rnR9/32c/E1g6cdsJr9WYv91qzRQnawpiV8TrKou
+	 wOW71iZ4+cphgDPigkCD4VXKEAp688nX7zv8ozsNrFF/XGCn0lTfGdysGG0sD3pHThvAP
+	 Nm+4SPshJZQhUAtCoGvocYd4QhGWpLgfxLc8SZAIIBIvOMi1YlSizoA/pS3oZNGJ+y/Of
+	 0WFXUaR3/dzN+TlXZDkTdXbiIh7ulEXT7ibVhYe3HMYEQ+PHAemDJvpU0xui0gnrQpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Tv/VZZLr";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBf71Jyz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 401FA60753ED;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E4466075CD8;
 	Mon, 14 Dec 2026 09:08:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tv/VZZLr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F3D51F02828;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBf71Jyz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B30911F02803;
 	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239287;
-	bh=x6EfZcxK8pXglz50Tmu/xYrA1pL4K6h8mzfCCKzLyNk=;
+	bh=+v77oQZ0EySIRv77dZzq0RJsNMQxlATwu0roaqi6il4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Tv/VZZLrxaAjofdCw6sPjJ0sHdBLI3QXZPIL7/wQFDUmpUYIaMuiEzI2LeBOwbF4M
-	 4TcSOup6eVMou+TjOLVO4q+1ebTRbHhuYjcW8yQ9J1HI+EGUdfW186bqoXcafRNA+6
-	 o6rkhiDfe35sEf06ubzFux+sYv9TzaFOWqvbjAAIdQM37Ufdd/HUYEp5VZLnU2YxQL
-	 CIr3IpobuGC/dVmlCIHmmYyL+OTIUmHPjvE8X1PTRsYoFrLX/YjQI934iWIdWg/6hm
-	 UZ43iUmVAUK0SJLl0W0R8VIkBemka5PPxyq9tYGV/NMxaAkwLrFTukMjed9wlTLPJ8
-	 U8Z+tS2ZCP90g==
+	b=YBf71Jyz5LSPklt1GKy+vxcyDvVRnBN7F4prVJcPpn90T5jL8H3O4WgIcP0JXjtrK
+	 biF5127PCITUMg8ozlNiT0HkR7P2CrvMJV3AgVJ2taQxWNDOeLWjlKsFd+BWq5GWau
+	 4Yk0wAs5wnG6qAWTgjE5klLD3oQLPevDzAnDrDCMPZANbWDRB+7cMoIlnr2eUbb8Oi
+	 t938pf26hRW4lvm1xAM8P+cGdB15JvQmGuO8cLxQ0Xd92wNqsRmfevJgVlJw4o9ymZ
+	 9fIBhnV5HZTQtlml4m8RIGQME1VhV9VQQRpHtTICAntWuO7LFqpDGbyrsY+lxThyPx
+	 1gGuU3BstGiDw==
 Date: Mon, 14 Dec 2026 10:08:04 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: GR-Linux-NIC-Dev@marvell.com, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>, linux-kernel@vger.kernel.org, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, netdev@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>
-Subject: Re: [PATCH net] net: qla3xxx: init workqueue and timer before
- register_netdev()
-Message-ID: <20261214-uppish-ammonite-from-betelgeuse-f5ccb0@quoll>
-References: <CC87EAE3-A7E3-49C7-B04D-0FF426E1C58B@stu.pku.edu.cn>
+Cc: Hans Verkuil <hverkuil@kernel.org>, linux-kernel@vger.kernel.org, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org
+Subject: Re: [PATCH] media: cobalt: Flush queued work before unmapping bar1
+Message-ID: <20261214-fluffy-roadrunner-of-felicity-8d6ee4@quoll>
+References: <20261209215010.1108724-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,74 +58,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <CC87EAE3-A7E3-49C7-B04D-0FF426E1C58B@stu.pku.edu.cn>
+In-Reply-To: <20261209215010.1108724-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Tue, 08 Dec 2026 03:00:08 +0800, Yuanfu Xie wrote:
-> ql3xxx_probe() registers the netdev before it creates qdev->workqueue,
-> initialises the three delayed works and sets up qdev->adapter_timer.
-> Once register_netdev() has returned the netdev is visible to userspace,
-> so ndo_open() can run on another CPU while the rest of probe() is still
-> pending.  qdev comes zeroed from alloc_etherdev(), so until then
-> qdev->workqueue is NULL and the works and the timer are uninitialised.
+On Thu, 10 Dec 2026 05:50:04 +0800, Yuanfu Xie wrote:
+> In cobalt_remove() and in the err_pci unwind of cobalt_probe()
+> (drivers/media/pci/cobalt/cobalt-driver.c), cobalt_free_msi() calls
+> free_irq() on the IRQF_SHARED handler cobalt_irq_handler. With
+> CONFIG_DEBUG_SHIRQ=y, free_irq() invokes the handler once; the handler
+> queues cobalt->irq_work_queue with queue_work()
+> (drivers/media/pci/cobalt/cobalt-irq.c:173). The unwind then runs
+> cobalt_pci_iounmap(), which unmaps cobalt->bar1 and clears it
+> (cobalt-driver.c:285-286), and destroys the workqueue only afterwards
+> (cobalt-driver.c:746 and :781), so destroy_workqueue() flushes the
+> already-queued work after bar1 is gone.
 > 
-> ql_adapter_up() installs the interrupt handler before it initialises
-> the adapter.  ql3xxx_isr() queues qdev->reset_work whenever
-> ispControlStatus has ISP_CONTROL_FE or ISP_CONTROL_RI set.  If that
-> happens before probe() has got past register_netdev(), queue_delayed_work()
-> hands the NULL qdev->workqueue to __queue_work(), which dereferences it
-> and oopses.  ql3xxx_tx_timeout() and ql3xxx_timer() use qdev->workqueue
-> the same way.
+> When the flushed cobalt_irq_work_handler runs after the unmap, it reads
+> COBALT_SYS_STAT_MASK through cobalt_read_bar1()
+> (drivers/media/pci/cobalt/cobalt-irq.c:213), which is an ioread32() on
+> the stale mapping, and the read faults. This is reached by unbinding the
+> device, which runs cobalt_remove(), or by a probe failure reaching
+> err_pci. The oops observed:
 > 
-> Create the workqueue, initialise the delayed works and set up the timer
-> before register_netdev(), and destroy the workqueue if register_netdev()
-> fails.  ndev->name is still "eth%d" at that point, so name the workqueue
-> after the PCI device.
+>   BUG: unable to handle page fault for address: ffffc90000900508
+>   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+>   Workqueue: cobalt-0 cobalt_irq_work_handler [cobalt]
+>   RIP: 0010:ioread32+0x32/0x70
+>   Call Trace:
+>    <TASK>
+>    process_one_work+0x5a7/0xcf0
+>    ? __pfx_cobalt_irq_work_handler+0x10/0x10 [cobalt]
+>    worker_thread+0x30f/0x5b0
+>    kthread+0x1dc/0x220
+>    </TASK>
+>   CR2: ffffc90000900508
 > 
-> Discovered by a static analysis of probe() ordering in network drivers.
-> The oops was reproduced on v7.3 in a QEMU guest with
-> no QLA3xxx hardware and no modification of kernel or driver code: the
-> unmodified driver was bound to a virtio-9p-pci device, out-of-tree
-> kprobe modules made probe() pass its NVRAM tests, held it for 20 s
-> after register_netdev() and forced the branch the handler takes for
-> FE|RI, and the handler was entered through the CONFIG_DEBUG_SHIRQ call
-> in free_irq().  The race was not hit without holding probe(), and it
-> was not observed on real hardware.  Reproducer available on request.
+> Drain the work before bar1 is invalidated: in cobalt_remove(),
+> destroy_workqueue() now immediately follows cobalt_free_msi(), before
+> cobalt_s_bit_sysctrl() and cobalt_pci_iounmap(); in the err_pci path,
+> flush_workqueue() is added after cobalt_free_msi() and before
+> cobalt_pci_iounmap(), leaving the existing destroy_workqueue() at err_wq
+> for the earlier failure branches. The work queued by the free_irq()
+> spurious call is then completed while bar1 is still mapped. There is no
+> functional change on the success path.
 > 
-> BUG: KASAN: null-ptr-deref in __queue_work+0x96/0x970
-> Read of size 4 at addr 00000000000001c0 by task ifconfig/2101
-> RIP: 0010:__queue_work+0x96/0x970
-> Call Trace:
->  <TASK>
->  queue_delayed_work_on+0x80/0x90
->  ql3xxx_isr+0x2ce/0x300 [qla3xxx]
->  free_irq+0x34e/0x4c0
->  ql_adapter_up+0xc88/0x2c70 [qla3xxx]
->  __dev_open+0x231/0x460
->  __dev_change_flags+0x2e9/0x390
->  ...
->  dev_change_flags+0x64/0x110
->  devinet_ioctl+0x959/0xbe0
->  ...
->  __x64_sys_ioctl+0xc6/0x110
->  </TASK>
-> BUG: kernel NULL pointer dereference, address: 00000000000001c0
-> Oops: 0000 [#1] SMP KASAN NOPTI
-> 
-> Fixes: 5a4faa873782 ("[PATCH] qla3xxx NIC driver")
+> Fixes: 85756a069c55 ("[media] cobalt: add new driver")
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in the same QEMU set-up on v7.3 (KASAN, lockdep, DEBUG_SHIRQ):
-> 13/13 runs without the patch oops as shown above, 4/4 runs with it do
-> not, and three bind/unbind cycles with no concurrent open behave the
-> same with and without it.  Compiled on master (d14d00a5fea1) with W=1,
-> no new warnings.  Not tested on real QLA3xxx hardware; the driver has
-> no selftests.  The unmodified driver still reproduces on master
-> v7.4-rc6 (292ac9b693fa): 3/3 boot runs hit the same signature with
-> the master-tree qla3xxx.ko loaded as is.
+> Tested on Linux 7.4-rc6 (292ac9b693fa), forensic kernel config with
+> KASAN, lockdep and CONFIG_DEBUG_SHIRQ, run in QEMU. The cobalt driver
+> does not correspond to a QEMU device, so probe and removal were driven
+> against a stand-in PCI device (q35 machine, pcie-root-port, e1000e
+> bound to cobalt via driver_override, module built out-of-tree from the
+> unmodified sources with cobalt(ignore_err=1)), together with an
+> environment stub module: it fakes register read values (kretprobes on
+> ioread8/ioread32 for the stand-in BAR range) and widens the teardown
+> window (when the second pci_iounmap return unmaps bar1 it requeues the
+> work and busy-waits, so the teardown thread stays inside the
+> iounmap-to-destroy_workqueue window; the stub only supplies the
+> environment and does not modify the driver). With the unpatched module
+> the oops below appeared in 3 out of 3 runs; the excerpt is from one of
+> them. With the patched module built from the same sources, the same
+> test runs to completion with no oops or warning and shuts down
+> normally; probe and removal behave as before. The patched module
+> builds against the same tree, and scripts/checkpatch.pl --strict
+> reports 0 errors and 0 warnings.
+> 
+> A reproducer is available privately on request.
+> 
+> [    3.718335] BUG: unable to handle page fault for address: ffffc90000900508
+> 	...
+> [    3.719742] Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+> 	...
+> [    3.721024] Workqueue: cobalt-0 cobalt_irq_work_handler [cobalt]
+> [    3.721313] RIP: 0010:ioread32+0x32/0x70
+> 	...
+> [    3.725378] Call Trace:
+> [    3.725501]  <TASK>
+> 	...
+> [    3.725812]  process_one_work+0x5a7/0xcf0
+> 	...
+> [    3.726650]  ? __pfx_cobalt_irq_work_handler+0x10/0x10 [cobalt]
+> [    3.726935]  worker_thread+0x30f/0x5b0
+> 	...
+> [    3.727324]  kthread+0x1dc/0x220
+> 	...
+> [    3.728795]  </TASK>
+> 	...
+> [    3.729462] CR2: ffffc90000900508
 > ---
->  drivers/net/ethernet/qlogic/qla3xxx.c | 32 ++++++++++++++++-----------
->  1 file changed, 19 insertions(+), 13 deletions(-)
+>  drivers/media/pci/cobalt/cobalt-driver.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
 > 
 
 You sent multiple independent patches, to multiple independent
