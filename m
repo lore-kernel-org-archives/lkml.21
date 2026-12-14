@@ -1,92 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255204;
-	b=2AIM0bj7GlCiMTRpajI/yRNs9F0BL3F38/rYkl+nWYz+e/HInscL8z2yOZV/T4qH7UjI
-	 fsd0XGVGt3IdI78XLXxB6xnaqwpJkccD2QQYo31sYVCOEilnDniTCVZvt78VwhQ3zDV/E
-	 VcW9Iqzb/FrMdtO4/OUTLvDshnNIX8jeysC5L1guiGeS0SsA+vbdoajdp4NeKsykbMTUk
-	 RWHyi2cnygRhfmibSEsEMQUWJCBHRNSNJ3/6tktlXvvB0LE0hc1OO2A7cnaIBQJgxewFu
-	 yOBWllwpR1t8/9mXJ/mfrehgEQbGAniow6qeM6vpj3GC5vs8Ghoj4XdVSPTYL+UL+ew==
+	t=1797255219;
+	b=sLqZG/+o1xMr8Zor+NIAI9cFPb+XldTC+jV4pkEJU1UK4SIYl1tdHNpqQ5Mbe+lGG86K
+	 BcDGkIfgxmDORNZ84wXMtTwF6+MOTADWhHj5w9abe4CfeQG8R8FQEqn9sm9uqReoqNQKE
+	 +gBx86zT9jJ0yqabULRfTZtkl3tfGVXQo0ZjIwqy4Fnv/GyQSTxoAjYV3y5kxPZ9hpzKQ
+	 arXr4F4X+dCpKnOdx4kto2Wzin9Bqgs4hDRWlsnSSux7e+WyKGiQGB8Lt9Mm9Y+19uGqQ
+	 raAHKWLTDYgIfjQrXjVg/1mpaFgdIGDM3NoSa+m1/OIppBF9V7/dOxMYCisV92dWI4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255204;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255219;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=WhW7CY3g07XOPB4YPrATlY4KFrISvUEV57ZmqwWQHY4=;
-	b=YJhL1Bo+Bv5r3HBdWRqMQvvAKDi7wI83TUNaYnmZD1XllQ1ofMSUK1fH/aGDX+XOr6w/
-	 qfdeLRGzRYFDrh5vSlI27crWtG0dLrlZ46QSz4rKmJEFTGGTHYDyeltbtyytOEpC+py4f
-	 dkEQWFM1W8flICoUmmSRmDfWeQBp9KUsyhxBs+sy4/CTAwyISk+4+hBMhTVe3bgl0fYwM
-	 4L58cYzxIRlFLYAix+pXxMqd33wTjYRalIy+/98KOU3miUpglM7E2IX4ttPcZt8/Oyiwb
-	 Z/2YGjhalPE5sUgyHwOXSpHs8zObIlw5/7aUYUI/pwPmcHk3WBV0c5SkPhh9QblxA7A==
+	bh=cVk4Qb6WGlAaXuYqPs072Krs0YC5wPbSiGNtD2keqKg=;
+	b=H+ZJc1Gnth87+MFG60fPd31BcAI+xdA1wa6JPsTQNChKst1hj1g8oNatYR1YqzT2K1z7
+	 LbpaNPNO/+ugyi+2G72YteMCSHoE+prKD+UyXtkYbQ981j9zLF1gpxnze3gAQa2uwxCDA
+	 y9rYr1Z1Ot0VzgqGtkFiC4Orqq3RzAi1MYoQSkHGnNLS+docWzF1WdakogiVeZFmH7TwF
+	 XiuGEKkAbod8BU4mDc5g01ae8QTUcxCBoAAF5prdWG+2jgHVMLucUlZYMm0YfShgj5wCm
+	 O371waTJUVDrBaJx64GpJ2O1Iltpz1Ca/IqJtculXZcdnjPSoYrkmid0i3qy41HRXSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xNZFdidx;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Hv0wurUy;
+	arc=none smtp.remote-ip=79.135.106.99
+Received: from mail-10699.protonmail.ch (mail-10699.protonmail.ch [79.135.106.99])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61C59606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:33:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61C59606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7432B606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:33:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7432B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xNZFdidx
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8dfd285e3b9so1744249b3a.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 05:33:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797255204; x=1797860004; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WhW7CY3g07XOPB4YPrATlY4KFrISvUEV57ZmqwWQHY4=;
-        b=xNZFdidx0edPMbK0JoblvUF7V7LFfmuOXSya+HbdTUTERF8PT0nxPSLm70sC2AqOvV
-         2J+FkumniPe8yJO/Lb/gZu9IIUMe4YHudXNTX86TMDaBcuJ9XEYmzhKbf9j4IUiN7zYc
-         B/R4a9j+PyQGA9H+KBYYUyZPhOTas+P1cgwr+mThzGN1XoML6XL8xA88dsv+qW+oDjv+
-         i1W/E1xhmDpP9+9wXA6x8ZKkE368iAAMGWRAxn7lwBkhIcldE+urVb7muMvdu5h742nr
-         XvZpOt0pHvhZD3ztZpiF36+mEd7KtZhU9zaD4WRcQagAAwj+GqgYN4FpkmK+gXeyX7Pi
-         8bnA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797255204; x=1797860004;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WhW7CY3g07XOPB4YPrATlY4KFrISvUEV57ZmqwWQHY4=;
-        b=w7V1IFRgrF3fYQAqH0Mb9Z8XZpgd2psDA9XQLZZNYbo7s9MDdmPll4za1On6qEFczs
-         7hT/YXWfVgLxTHr6c6KaG4BchJq9w/gPnUhehG3R0Fc7qKP8XbvaBdIoQ7zqEIAfMTm3
-         UP2OopMTZANW8Z3PEvfpXx6PwAOnI97QjlxaA2LPw41yEY+WI9Jhz18GVGIZ1zVLj8al
-         EsYsrW+MDD4h4lEVdomXWUmMN7id+t43t31MHADPMEAebY18dfTL1nhvj3tPXLXJKQX9
-         NtAs2vfzJ+VbWlCIenbhhMOGrFTQ//Ig1ZiYYGx/EV83Cku9+nafk6/WxJ0cK81Xl0bu
-         DDMA==
-X-Forwarded-Encrypted: i=1; AL+hErER1vhk8dW2aPrqE16efE+55nDIz7Yfsba9UIxUTkhSxC2gPMqRIRY/8XgGoLvp2Pkg2OB6x3x2n+T0Aws=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHqY6j0iY3Tk1d7SnnyZaQ4ZawBcTyJLDOE/VurPkvAP46yhmHm
-	zU0wfmpatZDJJY5MEjlR2q+1AEu+3V/4o/awuz+bHVujPMsQozS5/Du5
-X-Gm-Gg: AZFdTZcGVoNAlGkoVQ+sezrEOxAgy6twV8AvoOoqWs3VBcvVxCwaST9XboLGmPZ/0Tc
-	UJMfPUaGvHD2JhyUzZdBplDPcawXERf5yK5qCFKzl6MErL0VZrDiGJH48jucbRKTYzGGBWd1f01
-	z6MzvQdzE06ooaILkLEhFIeHJqUimhiVEG/18cQ7xf5EY1/zE3F3NfALvuDUsdPc+tDRJNTV1Ms
-	UvWgbcn08QZ0VDlCl65tJvIWEIvugk2VxyQG4xB6/K2sBmdeYCKCeQyRcJr2qRf/jxc0a4WJK7G
-	Z1876N0dDM3W0Js3+JYsaNyrOdvJiPjSprcnL1hCwL/zAaIN6YVuk5dUpHtSSK8uHLA1kBEderc
-	EUtCtEkEpWgqkR/ddFVZro+3QUWxJDaupF/lGA8ZUGocEg9EpPBgFxq9TE2lh3g+FXqMHXbNO77
-	O1SXlUxBfvP+ATMpin9INFjyDWnFQVtlkh/34CJnC0jg6LnU523NRWjN75oCxQUNmlB0rh6KiP4
-	lhiveHs0IaLuKU4jHPiDqsUjg7NjB9oFR7HvqAgchUBDuRS6PxZvpxzeI6GWFuY4V1WHsftUDeb
-	JHYy/QuyJ+2DkaylsXa2Gsv9nysnwoa1o/Fk+Q==
-X-Received: by 2002:a05:6a00:94c7:b0:8e1:421e:740c with SMTP id d2e1a72fcca58-8e981462d6cmr5085199b3a.3.1797255203389;
-        Mon, 14 Dec 2026 05:33:23 -0800 (PST)
-Received: from localhost ([143.92.118.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea422fef60sm3608990b3a.7.2026.12.14.05.33.21
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 14 Dec 2026 05:33:22 -0800 (PST)
-From: "YuKun.Song" <rkun422@gmail.com>
-To: Theodore Ts'o <tytso@mit.edu>,
-	Jan Kara <jack@suse.cz>
-Cc: linux-ext4@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+c9c72dac0af06fc4c94e@syzkaller.appspotmail.com
-Subject: [PATCH] jbd2: use proc_remove() in jbd2_stats_proc_exit()
-Date: Mon, 14 Dec 2026 21:33:17 +0800
-Message-ID: <20261214133317.43869-1-rkun422@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Hv0wurUy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797255215; x=1797514415;
+	bh=cVk4Qb6WGlAaXuYqPs072Krs0YC5wPbSiGNtD2keqKg=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=Hv0wurUyShKLU3gjIQjQTEYj8ygpntNwkgFsX3UNIv7Fjc8HrqrbkuAUjzEjvrGzj
+	 MwEG4/smaZ8sMFuVnkwf4eETxheAJkF7y9EtldR6GVjlk4OfeEjMrCU2AkD7GeMcvN
+	 Satzvud7igz1UaEEPXDHkzQ06b+lopBQKDhRYPFNXOB1sGBeg9rkpUT9MZ7q0vE84L
+	 +NKv0HE6S22tObEQD6tJvxQYkY2jslChtYmIEB0DXgfs7BL5Zs+ObjAfmQripedSFm
+	 F7Vdo5LKPdYYoTNB+ouBzxic4HGOGlKu+joKdewloaQ9CNNx0n75vFg8oh61DDugUf
+	 H+HQKCmXsWBSA==
+Date: Mon, 14 Dec 2026 13:33:27 +0000
+To: "agruenba@redhat.com" <agruenba@redhat.com>
+From: contectforbusiness@proton.me
+Cc: "gfs2@lists.linux.dev" <gfs2@lists.linux.dev>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: [PATCH] gfs2: validate lf_depth against inode depth in get_leaf()
+Message-ID: <OfpseO0c8tYC3p3d5tgu1h8t-bc2iQ3BttfMx2D-oul1l4RSy-QKbUdxXIU4pYZTr-qVPIwsvIhIKHFaK0gyDDX2qTNVMxXC48jbn5m5B6w=@proton.me>
+Feedback-ID: 147676893:user:proton
+X-Pm-Message-ID: 7eddddf9b2d2aae896eeb65f8fbe76a0357168dc
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,47 +61,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-jbd2_stats_proc_init() does not check whether proc_create_data() for
-the "info" file succeeds. If that allocation fails,
-jbd2_stats_proc_exit() later calls remove_proc_entry("info", ...) for an
-entry that does not exist, which triggers the WARNING in
-remove_proc_entry():
+i_depth is validated when the dinode is loaded(fs/gfs2/glops.c:453-463: gfs=
+2_consist_inode() + -EIO for
+di_depth out of range), but lf_depth read from a leaf block on
+disk is never compared against it.
 
-  WARNING: fs/proc/generic.c:742 at remove_proc_entry+0x313/0x520
-  Call Trace:
-   jbd2_journal_destroy+0x4ef/0x930
-   ...
+With a crafted or corrupted leaf carrying lf_depth > i_depth,
+BIT(dip->i_depth - lf_depth) underflows to a huge shift count.
+The shift is undefined behavior, and on x86-64 the masked count
+truncates to len =3D=3D 0 in the u32 destination, so dir_e_read()
+never advances its hash index and readdir spins in-kernel.
+gfs2_dir_exhash_dealloc() likewise never advances and repeatedly
+processes the same leaf. dir_split_leaf() performs the same
+shift, and its !half_len guard runs only after that shift and
+after new_leaf() has allocated a block; a larger depth delta can
+mask to a non-zero wrong len and bypass the guard entirely.
 
-This can be reproduced by mounting an ext4 filesystem with fail-nth
-fault injection.
+Validate lf_depth centrally in get_leaf(), which already takes
+the dinode (dip) and through which every lf_depth reader obtains
+its leaf buffer: dir_e_read() via gfs2_dir_read_leaf(),
+gfs2_dir_exhash_dealloc(), and dir_split_leaf() (get_leaf() at
+fs/gfs2/dir.c:1030, before its BIT() use). Reject
+lf_depth > i_depth with gfs2_consist_inode() and -EIO, following
+the di_depth validation in gfs2_get_inode() and the existing
+depth-inconsistency handling in dir_split_leaf()
+(fs/gfs2/dir.c:1053-1056).
 
-Use proc_remove() on the journal directory instead. It removes the
-directory together with whatever entries were created under it.
+Legitimate images are unaffected: kernel-written leaves always
+satisfy lf_depth <=3D i_depth (dir_make_exhash() starts at depth
+0, dir_split_leaf() returns "can't split" when lf_depth =3D=3D
+i_depth, and chained leaves inherit the head leaf's depth), and
+lf_depth =3D=3D i_depth remains allowed. No Fixes tag is included:
+no introducing commit is proven.
 
-Fixes: 8e85fb3f305b ("jbd2: jbd2 stats through procfs")
-Reported-by: syzbot+c9c72dac0af06fc4c94e@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=c9c72dac0af06fc4c94e
-Signed-off-by: YuKun.Song <rkun422@gmail.com>
+Testing: reproduced in QEMU (GitHub Actions run
+https://github.com/thisisforlearn/kproof/actions/runs/48776777043):
+guest-created exhash directory with one leaf byte patched to
+lf_depth=3D9 (i_depth+1), mounted read-only -- the unpatched
+kernel reports a UBSAN shift-out-of-bounds at dir.c:1569 in
+dir_e_read() and readdir spins; with this patch the lookup
+fails fast with -EIO and no UBSAN report. checkpatch --strict:
+0 errors. Harness: https://github.com/thisisforlearn/kproof
+
+Reported-by: Guikun Yang <yangguikun19@qq.com>
+Link: https://lore.kernel.org/all/tencent_B367A2067C2EA3845289BED747449C264=
+D09@qq.com/
+Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
 ---
- fs/jbd2/journal.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+=C2=A0fs/gfs2/dir.c | 7 +++++++
+=C2=A01 file changed, 7 insertions(+)
 
-diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
-index ee8c916cb9..00aff705f2 100644
---- a/fs/jbd2/journal.c
-+++ b/fs/jbd2/journal.c
-@@ -1246,8 +1246,7 @@ static void jbd2_stats_proc_init(journal_t *journal)
- 
- static void jbd2_stats_proc_exit(journal_t *journal)
- {
--	remove_proc_entry("info", journal->j_proc_entry);
--	remove_proc_entry(journal->j_devname, proc_jbd2_stats);
-+	proc_remove(journal->j_proc_entry);
- }
- 
- /* Minimum size of descriptor tag */
--- 
-2.31.1
+diff --git a/fs/gfs2/dir.c b/fs/gfs2/dir.c
+index 52248d7..2375aab 100644
+--- a/fs/gfs2/dir.c
++++ b/fs/gfs2/dir.c
+@@ -768,12 +768,19 @@ static int get_leaf(struct gfs2_inode *dip, u64 leaf_=
+no,
+=C2=A0 struct inode *inode =3D &dip->i_inode;
+=C2=A0 struct gfs2_glock *gl =3D gfs2_inode_glock(inode);
+=C2=A0 struct gfs2_sbd *sdp =3D GFS2_SB(inode);
++ struct gfs2_leaf *leaf;
+=C2=A0 int error;
 
+=C2=A0 error =3D gfs2_meta_read(gl, leaf_no, DIO_WAIT, 0, bhp);
+=C2=A0 if (!error && gfs2_metatype_check(sdp, *bhp, GFS2_METATYPE_LF)) {
+=C2=A0 /* pr_info("block num=3D%llu\n", leaf_no); */
+=C2=A0 error =3D -EIO;
++ } else if (!error) {
++ leaf =3D (struct gfs2_leaf *)(*bhp)->b_data;
++ if (be16_to_cpu(leaf->lf_depth) > dip->i_depth) {
++ gfs2_consist_inode(dip);
++ error =3D -EIO;
++ }
+=C2=A0 }
+
+=C2=A0 return error;
