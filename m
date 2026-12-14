@@ -1,111 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797283516;
-	b=KXoINIQarEV2OU40N2uZjITaovmZLrC87iGn6CJfoLVAOp27JanBHe8mdcmbxAsl/f4e
-	 tMUMvJU8YAOQcpRcSwC1yQeXZITjuK1Wq2Bl9yf1819rLXANMVBMe2NcI8qO2njoNwF3o
-	 7CNCAtZlSpGxf4Si+wRmTMOIS4Qpgm9E6USMULZE8qKSBxJj5DCo/VlcJh2KTXzH5cn92
-	 WW3+0VgGs3J9DFRbbMhH22wYCgE8wXpbB4KwPNvPJ99HzM/myMbnKP8Y/AuazYf+CFG8V
-	 Y4nUQxVyuAcFONbFQYmyuWJih8aAOJfJIv+DJcAdg7MMreO429X7BaUI8vfiPin8P/A==
+	t=1797283539;
+	b=xvLCgS2Ya6JumcAG3jB0dJYq1PFAAiQqgSRJGnknTI/u/Qb4aH3aUu8qwnczxTdpRmIg
+	 GLdaExlcHyue91f5CkkDMV9PLvdLoJwL/DpkuW866t+OoWlEZSRYQ7R+qYodLKsb0akku
+	 Dvw59kGTUUZLoUdDoTYOeLhJM4MbImpB/XBpB6mjcI9EE4IxyIQwqWWlqFhXnjbGvE8I2
+	 T6PaCsg8aQqXp+1jifuzIcJU1l+sMIIAmhG8svriqMNyBhXugo4rKUOSc4fULW3Y4HNyc
+	 llqKg6ewMVkHrSyyad9mMjydBh//4V6oXpX6eoAEHS8MRqAWHjnM042ZMtQOL3lIHOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797283516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797283539;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=tXoLYAi6ghE8NArOqp2nFk67X9N33VQtWghDfKEjG+0=;
-	b=owzEpysroln9CpwWe2kwZ4Vn5akGDF8PMCg00Zh0YHrMzkvK2ku6wz5XmXmJRkbshoHx
-	 3X26F4oZvuTP+oeNC5rMRAi8bnNrNOBpxmSTwNx2cU38rzYDzBHSeFzKWYObNgWJzAhQA
-	 3lNPP8NKTx8/Hc/PdKdIOXalcUfyaCsdubg2MQUC2Y+k1X+Jt74E9dF63z2SZZJPhZpzq
-	 DJ5jBjnwUfSyH8tQnViHAYyBUH3eu79WHIGYvF4nXhXJi6/VYcse2fDkwOpBfi+/eZse9
-	 IepGrMFXSZ4egCZ/ee1dqMsrvSRVxLxMrpiNrJu7Sy9c3E9HQcI7bgqQ9qFrubd6RgA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=XqR2okn8rdVYP8Isd2C4zXqlf9x0oDXaAwJH4YGLxbI=;
+	b=lgVsNwBYytyE13BoeUtiJL1FJezhHX89TJpfQ5FkF7tZ3IKd6RZROYK1A/zk8T7escol
+	 GxxummhzTuOnytEdnfNrNwAPUlhbWx25fhcH3v2P+wdIkjFr5pjiXykORx9rCfLd5DyH6
+	 ZtuGpuNPnwA0L1Z1vZXbnmEmouXT275DveLIc0ttpR00OoBNPstmtbFRtJDIuQ72Qum6a
+	 LNtkDQFcpwv/YEe0cq1xShB97oqwbvMGCv0nv3jfZWltCejcnudQDcdAa5cJ4KbG+5KVC
+	 zWDnsttKXs+OoTUKgWsCm9YcXYcUTmlD3r0kC7PKWk9jbvsNCPLDmnn2XABW5eKdXKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pr9vz1IX;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="YaucmJ/D";
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E44F5606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:25:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E44F5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCBDB606A324
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:25:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCBDB606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pr9vz1IX
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso7486eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:25:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YaucmJ/D
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-30bcb065bfdso6485eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:25:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797283515; x=1797888315; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tXoLYAi6ghE8NArOqp2nFk67X9N33VQtWghDfKEjG+0=;
-        b=Pr9vz1IXR6AUZq2hIGyQm0WOXtXUQu+6Pco+e2RzOhJt0gO3AQrS0LxuXpBW/iTdab
-         uX+20FjZDuZPiRgs9ONFaoAv/4XG5CbeOR2NtCmWRVV68lmrVRLH3h6EpuNM5Ce+vyEL
-         mUscsbO+Sa7wGvZ6GRKqG4urw9WY9di0U857hR29dD+Pvlmwe+/UbRLYppU4vQkMBhzn
-         LDzHO06NwKviAVk2a6WvRlNqe/VvgKL/rpuZFyYEp2ysi7/tZv3db9oVEaa2YZiAXFHQ
-         T4SA/oNvBQ8eCAPZd2xmSi41ndP5Mj24i0u4gS2ZtyqqcZpb3tUbeTfWiROYgUzX6J24
-         BoDw==
+        d=google.com; s=20260707; t=1797283538; x=1797888338; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XqR2okn8rdVYP8Isd2C4zXqlf9x0oDXaAwJH4YGLxbI=;
+        b=YaucmJ/DgJ8Wb9ahF6c3MWheVYFNjyZ3zl9LfPSUVLLgbYienNGlEUr21QN6Xw8GdB
+         OyMN5pjA5U0+cjp6rGuKWuj4AUyubIkXkMoXmgHK1/jQ/RQBKB7cJ50N8YLH05H30Re1
+         ROWGGmA82/ZQ3wBxNpuJZNVFnpC7ag+iQyVM4Lq5WoSx3SjVVA1Yfkb6zVnYStahPLD6
+         Uhh8tuU0q7oaIkNjsRJ+cuiJ8Bipbr6JOmK7NeoeJALrnzZ5TPIBsnSGq8RO2p+lkhNK
+         kq8F5vl7SM8wiL6E6I2iL2fjm3YEVyHhheUooWPQN4yw+2uotgg0UYFlq1VbJxaZyX3o
+         9a+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797283515; x=1797888315;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797283538; x=1797888338;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tXoLYAi6ghE8NArOqp2nFk67X9N33VQtWghDfKEjG+0=;
-        b=gjJ2a7SOWa8oiRAVl8U59rGnJvKfHGLL1/TRAAqfJedgOIr3BZndAHxoyyGgNXG7Bl
-         OvEUYCA6I1TIUJwnKKHaB4+pxg3rOFMH/jsJh94GQD/WyRgIdDzGvEcijXfXkIkP749L
-         qqwDLh9NGNfdVdhGTFQXTqAXzNrqkHXY3Snz+2SfZIMuP7cpGYxaSKUgvK9PIAixDDj5
-         kWdLivJA77AucJXHQa5gkKBeKy4gDylJNu5uN9dj2T5IB6RmpgoF4So/C8c0Ymzo/wP2
-         pesgZ8lYnPpgj2vcxKESIzf2TyNeCEWntsDUYeuIUZP7h6B5nY4n/ICnyhsbHD64MGaR
-         /NWw==
-X-Forwarded-Encrypted: i=1; AL+hErHB5Va50WJeReoEqBreXMPb3uPy/d/OK/tBFh0Cvskf0a6KMH86ZWZT7yosSaN/aKJkU/4g66tbYp0guOM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFk+2o/6VtABXR5y8n8mbwi9MJTeshWo3TrkBg7/psuZqO282eR
-	KQX+kPlX527E8Yy8NeOi8YZnJEfzvvhjCr7f0Ys1m9dXELR4BOlI1bu5gci5V639KSs=
-X-Gm-Gg: AZFdTZfFUSxtOsYztwkQaNOyvRBoGyA9Oo3FOaLLLt9V4hKb6pHiiDT40xLbNj+75n9
-	7JfzlV4/2tcvmmYBOOyjh+R8TQj/rBiciD2J8YhXmHCoGIXq7aZDTLc42gvvvlB9xTJQsepJ01L
-	Xnz8kZrKmAEQER682SD8JIjG9xytqsz26SlWoGp6TQkmaNYVo/8HpY7b+QzJmIVAPxuLW6wIQH2
-	u9T62VxiHLdOARh1Avhn2jIjtWNuHCak3WDlK4vlXMaLWdvq0SVV4ncsD/oLdSlSjlegCr55aTN
-	ktNPQ2VlUjw/K5Y3YIB1NzJ8jZ68Q4Y+5iH+Wm6oHE9PGvjITPoU2VQXrt7WTaG66Y87jOXZx33
-	Y9rw/xf9lC/NrfGdpBAEUGq8oJrIMs3psuYuO8EMsYeSQIPp0s4PuGYDnzAv91IiVHMWluLa/JS
-	dBVwcPWgKPwxXZOk/FkVv4+iwJ4JD35sou/3k3ZHX5Dj+FdqffBDcIYe5m3ErHS7ylDnAlSvPrp
-	/ZH9V1n8fgdprtiRNaSEK5z+cXBVRaZOnHMc4NSy/dIeBA+YzAQe4PCKfeK53qJmRmaS3qClMiO
-	dANJGwUtpv0iN/XZ4/uujSbo+IYzwGlQ7e808Fn/486k7E/9doHZlYvqcRHOJQzplAe+pWEvw/X
-	nStyVtjJDruLmHQkr0TPXvg==
-X-Received: by 2002:a05:7301:619c:10b0:38a:3dcd:159e with SMTP id 5a478bee46e88-38a3dcd17d2mr440232eec.31.1797283515032;
-        Mon, 14 Dec 2026 13:25:15 -0800 (PST)
-Received: from localhost.localdomain ([177.37.182.76])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f772f97asm30827605eec.28.2026.12.14.13.25.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 13:25:14 -0800 (PST)
-From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?= <paulojjj@gmail.com>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/8] Add Allwinner A733 USB 2.0 host support
-Date: Mon, 14 Dec 2026 18:25:13 -0300
-Message-ID: <20261214212513.6929-1-paulojjj@gmail.com>
-X-Mailer: git-send-email 2.54.1
-In-Reply-To: <20261213013127.3204917-1-alastair@d-silva.org>
-References: <20261213013127.3204917-1-alastair@d-silva.org>
+        bh=XqR2okn8rdVYP8Isd2C4zXqlf9x0oDXaAwJH4YGLxbI=;
+        b=L0NXW+T6GQ3l22kgwCc8MMEg5ES8l6i9LUT2G3BERChU2gKUZmKD+XBMOmd2GGXcUK
+         plNf12ENRQxVCj0LI84tsXfq8FNyHurQ0ENdSBjvFS54XLkqWHl+HJ5vFAB/KVD7c6a+
+         d73rDUBdiAU+MG746UzXnlciHoJg9D1DR4GVqViKI0CaZq4uhTzbgm9cAwU7naPuaUk6
+         xhCxj19Ta8ShK12K1/9T0g6L0mMoRwS8oKeFRlj0JceR3d2Hy210duJgDHGjQELl+Ql7
+         U/2Ecg+3qKdn6SoCsaNbmw8UlUkUWJtlyIMsSe7W7BNdxc1Ly7VnkJ7CdT11IBKHQZcI
+         DZaA==
+X-Forwarded-Encrypted: i=1; AL+hErGDJYCOdKri/BnCuOmqehqn/RPRG7l++MSGYz3fpIQIVLs4Zb7jpUAQpO4afRsJTG6Bnb633En2LRfhbEA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7ZpdY/UxkOGS6bhz9OHpcY1r67e9y+9kcAc4rFpnXBaY04700
+	rL1duvIod4dvJ7CYKp0DCnlhK+Y2YzdZsp6DbBBuGeFYoJ5dEKMCvlSWmT39tB/WNRnxptKXf9u
+	+uqkeXSV9Bg==
+X-Received: from dlgr13-n1.prod.google.com ([2002:a05:701a:698d:10b0:1b5:717d:2654])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:5f16:b0:389:a95f:28ed
+ with SMTP id 5a478bee46e88-389f6393dbdmr10225631eec.11.1797283537634; Mon, 14
+ Dec 2026 13:25:37 -0800 (PST)
+Date: Mon, 14 Dec 2026 13:25:17 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,34 +75,305 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214212518.1633800-1-irogers@google.com>
+Subject: [PATCH] scsi: hisi_sas: Move ITCT clear completion into struct hisi_hba
+From: Ian Rogers <irogers@google.com>
+To: Xingui Yang <yangxingui@huawei.com>, 
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>
+Cc: John Garry <john.garry@linux.dev>, linux-scsi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Sun, 13 Dec 2026 12:31:19 +1100, Alastair D'Silva wrote:
-> This series adds USB 2.0 host support (EHCI and OHCI) for the Allwinner
-> A733 (sun60i-a733) SoC and enables USB1 on the Xunlong OrangePi 4 Pro
-> and Radxa Cubie A7A, A7S, and A7Z.
+clear_itct_v2_hw() and clear_itct_v3_hw() declare a completion on the
+stack with DECLARE_COMPLETION_ONSTACK(completion) and store its address
+in the persistent `sas_dev->completion` pointer without ever clearing
+it. If wait_for_completion_timeout() times out and returns -ETIMEDOUT
+(or if a spurious/late ENT_INT_SRC3_ITC_INT interrupt arrives after
+clear_itct_v{2,3}_hw() returns), fatal_axi_int_v{2,3}_hw() invokes
+complete(sas_dev->completion) from hardirq context on a freed stack
+frame (or on NULL before the first clear_itct call), corrupting kernel
+stack memory.
 
-I booted patches 1-4 and 6 on a Radxa Cubie A7A (V1.10), on top of
-v7.4-rc6 + sunxi/for-next (c9700803) + Vinicius' sun4i-usb v4 and the
-other A733 series this needs.
+Hardware has a single ITCT_CLR register and ENT_INT_SRC3_ITC_INT bit per
+HBA, and the sole caller hisi_sas_dev_gone() already serializes
+clear_itct() under `hisi_hba->sem`. Replace the per-device `completion`
+pointer with `itct_clr_lock`, `itct_clr_comp`, and `itct_clr_active` in
+`struct hisi_hba`, initialized in hisi_sas_alloc() before IRQs are
+requested. Guard ENT_INT_SRC3_ITC_INT_MSK checking/clearing,
+reinit_completion(), `itct_clr_active`, ITCT_CLR writes, and hardirq
+complete() with `itct_clr_lock`, clearing non-ITC bits in ENT_INT_SRC3
+beforehand and restoring ENT_INT_SRC_MSK3 inside `itct_clr_lock` before
+complete() so back-to-back clears cannot lose their ITC interrupt and
+stale ITC samples cannot cancel or complete a subsequent clear_itct().
+On timeout, clear `itct_clr_active`, ITCT_CLR, and any pending ITC
+interrupt bit and synchronize the fatal AXI IRQ before returning
+-ETIMEDOUT.
 
-- A USB 2.0 flash drive in the lower USB-A port enumerates on ehci1 at
-  480M, with no enumeration errors on ehci1/ohci1 and no
-  clk_ignore_unused, on 3 warm boots.
-- 150 ehci1/ohci1 unbind/rebind cycles: the drive came back at 480M
-  every time.
-- With ehci1 and ohci1 unbound, mbus-msi-lite2 drops to an enable count
-  of 0 and usb1-vbus is disabled (PL2 reads low); both come back on
-  rebind. So the host controllers do hold the clock, and 6/8 switches
-  the port's VBUS.
-- PL2 for the lower port matches the board schematic (V1.10, page 14:
-  USB0-DRVVBUS -> SGM2576 -> VBUS of the lower USB-A port, whose USB 2.0
-  pair is USB1).
+Fixes: 640acc9a9693 ("scsi: hisi_sas: service interrupt ITCT_CLR interrupt in v2 hw")
+Fixes: 13cd5ed612da ("scsi: hisi_sas: fix a bug when free device for v3 hw")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+Found by GCC 15.2 (-Wdangling-pointer=2) on clear_itct_v2_hw() during an
+x86_64 allyesconfig build, and inspection revealed the identical bug in
+clear_itct_v3_hw(); Gemini helped audit the warning and draft the patch.
 
-Not tested: cold boots, a full/low-speed device on ohci1, and the
-A7S/A7Z/OrangePi patches.
+Verified in QEMU (x86_64 + KASAN/UBSAN) via a temporary KUnit harness
+with RAM-backed MMIO for clear_itct_v{2,3}_hw() and
+fatal_axi_int_v{2,3}_hw(): before the patch, both v2 and v3 timed out
+leaving sas_dev->completion pointing to a freed stack frame
+(object_is_on_stack() == true); after the patch, both clear ITCT_CLR on
+timeout, ignore late/spurious ITC interrupts when inactive, and complete
+itct_clr_comp cleanly when active with zero KASAN/UBSAN errors.
 
-For patches 1-4 and 6:
-Tested-by: Paulo José Rolim Braga Filho <paulojjj@gmail.com> # Radxa Cubie A7A
+ drivers/scsi/hisi_sas/hisi_sas.h       |  5 ++-
+ drivers/scsi/hisi_sas/hisi_sas_main.c  |  2 +
+ drivers/scsi/hisi_sas/hisi_sas_v2_hw.c | 58 ++++++++++++++++++--------
+ drivers/scsi/hisi_sas/hisi_sas_v3_hw.c | 54 ++++++++++++++++++------
+ 4 files changed, 88 insertions(+), 31 deletions(-)
+
+diff --git a/drivers/scsi/hisi_sas/hisi_sas.h b/drivers/scsi/hisi_sas/hisi_sas.h
+index d48ba3747b81..3d72abf7dccc 100644
+--- a/drivers/scsi/hisi_sas/hisi_sas.h
++++ b/drivers/scsi/hisi_sas/hisi_sas.h
+@@ -10,6 +10,7 @@
+ #include <linux/acpi.h>
+ #include <linux/blk-mq.h>
+ #include <linux/clk.h>
++#include <linux/completion.h>
+ #include <linux/debugfs.h>
+ #include <linux/dmapool.h>
+ #include <linux/iopoll.h>
+@@ -232,7 +233,6 @@ struct hisi_sas_dq {
+ struct hisi_sas_device {
+ 	struct hisi_hba		*hisi_hba;
+ 	struct domain_device	*sas_device;
+-	struct completion *completion;
+ 	struct hisi_sas_dq	*dq;
+ 	struct list_head	list;
+ 	enum sas_device_type	dev_type;
+@@ -423,6 +423,9 @@ struct hisi_hba {
+ 	int n_phy;
+ 	spinlock_t lock;
+ 	struct semaphore sem;
++	spinlock_t itct_clr_lock; /* protects itct_clr_comp and ITCT_CLR */
++	struct completion itct_clr_comp;
++	bool itct_clr_active;
+ 
+ 	struct timer_list timer;
+ 	struct workqueue_struct *wq;
+diff --git a/drivers/scsi/hisi_sas/hisi_sas_main.c b/drivers/scsi/hisi_sas/hisi_sas_main.c
+index 06455c7a9e2a..e0b9503df3b1 100644
+--- a/drivers/scsi/hisi_sas/hisi_sas_main.c
++++ b/drivers/scsi/hisi_sas/hisi_sas_main.c
+@@ -2270,6 +2270,8 @@ int hisi_sas_alloc(struct hisi_hba *hisi_hba)
+ 
+ 	sema_init(&hisi_hba->sem, 1);
+ 	spin_lock_init(&hisi_hba->lock);
++	spin_lock_init(&hisi_hba->itct_clr_lock);
++	init_completion(&hisi_hba->itct_clr_comp);
+ 	for (i = 0; i < hisi_hba->n_phy; i++) {
+ 		hisi_sas_phy_init(hisi_hba, i);
+ 		hisi_hba->port[i].port_attached = 0;
+diff --git a/drivers/scsi/hisi_sas/hisi_sas_v2_hw.c b/drivers/scsi/hisi_sas/hisi_sas_v2_hw.c
+index f16896e962fd..f25f152c3480 100644
+--- a/drivers/scsi/hisi_sas/hisi_sas_v2_hw.c
++++ b/drivers/scsi/hisi_sas/hisi_sas_v2_hw.c
+@@ -974,26 +974,39 @@ static void setup_itct_v2_hw(struct hisi_hba *hisi_hba,
+ static int clear_itct_v2_hw(struct hisi_hba *hisi_hba,
+ 			    struct hisi_sas_device *sas_dev)
+ {
+-	DECLARE_COMPLETION_ONSTACK(completion);
+ 	u64 dev_id = sas_dev->device_id;
+ 	struct hisi_sas_itct *itct = &hisi_hba->itct[dev_id];
+-	u32 reg_val = hisi_sas_read32(hisi_hba, ENT_INT_SRC3);
+ 	struct device *dev = hisi_hba->dev;
++	unsigned long flags;
++	u32 reg_val;
+ 	int i;
+ 
+-	sas_dev->completion = &completion;
+-
+-	/* clear the itct interrupt state */
+-	if (ENT_INT_SRC3_ITC_INT_MSK & reg_val)
+-		hisi_sas_write32(hisi_hba, ENT_INT_SRC3,
+-				 ENT_INT_SRC3_ITC_INT_MSK);
+-
+ 	/* need to set register twice to clear ITCT for v2 hw */
+ 	for (i = 0; i < 2; i++) {
++		spin_lock_irqsave(&hisi_hba->itct_clr_lock, flags);
++		/* clear the itct interrupt state */
++		reg_val = hisi_sas_read32(hisi_hba, ENT_INT_SRC3);
++		if (ENT_INT_SRC3_ITC_INT_MSK & reg_val)
++			hisi_sas_write32(hisi_hba, ENT_INT_SRC3,
++					 ENT_INT_SRC3_ITC_INT_MSK);
++		reinit_completion(&hisi_hba->itct_clr_comp);
++		hisi_hba->itct_clr_active = true;
+ 		reg_val = ITCT_CLR_EN_MSK | (dev_id & ITCT_DEV_MSK);
+ 		hisi_sas_write32(hisi_hba, ITCT_CLR, reg_val);
+-		if (!wait_for_completion_timeout(sas_dev->completion,
++		spin_unlock_irqrestore(&hisi_hba->itct_clr_lock, flags);
++
++		if (!wait_for_completion_timeout(&hisi_hba->itct_clr_comp,
+ 						 HISI_SAS_CLEAR_ITCT_TIMEOUT)) {
++			spin_lock_irqsave(&hisi_hba->itct_clr_lock, flags);
++			hisi_hba->itct_clr_active = false;
++			hisi_sas_write32(hisi_hba, ITCT_CLR, 0);
++			reg_val = hisi_sas_read32(hisi_hba, ENT_INT_SRC3);
++			if (ENT_INT_SRC3_ITC_INT_MSK & reg_val)
++				hisi_sas_write32(hisi_hba, ENT_INT_SRC3,
++						 ENT_INT_SRC3_ITC_INT_MSK);
++			spin_unlock_irqrestore(&hisi_hba->itct_clr_lock, flags);
++			if (hisi_hba->irq_map && hisi_hba->irq_map[82] > 0)
++				synchronize_irq(hisi_hba->irq_map[82]);
+ 			dev_warn(dev, "failed to clear ITCT\n");
+ 			return -ETIMEDOUT;
+ 		}
+@@ -3066,6 +3079,8 @@ static irqreturn_t fatal_axi_int_v2_hw(int irq_no, void *p)
+ 	u32 irq_value, irq_msk, err_value;
+ 	struct device *dev = hisi_hba->dev;
+ 	const struct hisi_sas_hw_error *axi_error;
++	bool complete_itct = false;
++	unsigned long flags;
+ 	int i;
+ 
+ 	irq_msk = hisi_sas_read32(hisi_hba, ENT_INT_SRC_MSK3);
+@@ -3098,18 +3113,27 @@ static irqreturn_t fatal_axi_int_v2_hw(int irq_no, void *p)
+ 		}
+ 	}
+ 
+-	if (irq_value & BIT(ENT_INT_SRC3_ITC_INT_OFF)) {
+-		u32 reg_val = hisi_sas_read32(hisi_hba, ITCT_CLR);
+-		u32 dev_id = reg_val & ITCT_DEV_MSK;
+-		struct hisi_sas_device *sas_dev = &hisi_hba->devices[dev_id];
++	irq_value &= ~ENT_INT_SRC3_ITC_INT_MSK;
++	if (irq_value)
++		hisi_sas_write32(hisi_hba, ENT_INT_SRC3, irq_value);
+ 
++	spin_lock_irqsave(&hisi_hba->itct_clr_lock, flags);
++	if (!(irq_msk & ENT_INT_SRC3_ITC_INT_MSK) &&
++	    (hisi_sas_read32(hisi_hba, ENT_INT_SRC3) &
++	     ENT_INT_SRC3_ITC_INT_MSK)) {
++		hisi_sas_write32(hisi_hba, ENT_INT_SRC3,
++				 ENT_INT_SRC3_ITC_INT_MSK);
+ 		hisi_sas_write32(hisi_hba, ITCT_CLR, 0);
+ 		dev_dbg(dev, "clear ITCT ok\n");
+-		complete(sas_dev->completion);
++		if (hisi_hba->itct_clr_active) {
++			hisi_hba->itct_clr_active = false;
++			complete_itct = true;
++		}
+ 	}
+-
+-	hisi_sas_write32(hisi_hba, ENT_INT_SRC3, irq_value);
+ 	hisi_sas_write32(hisi_hba, ENT_INT_SRC_MSK3, irq_msk);
++	if (complete_itct)
++		complete(&hisi_hba->itct_clr_comp);
++	spin_unlock_irqrestore(&hisi_hba->itct_clr_lock, flags);
+ 
+ 	return IRQ_HANDLED;
+ }
+diff --git a/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c b/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
+index 9391d031f5df..3310b938f3e4 100644
+--- a/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
++++ b/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
+@@ -927,25 +927,43 @@ static void setup_itct_v3_hw(struct hisi_hba *hisi_hba,
+ static int clear_itct_v3_hw(struct hisi_hba *hisi_hba,
+ 			    struct hisi_sas_device *sas_dev)
+ {
+-	DECLARE_COMPLETION_ONSTACK(completion);
+ 	u64 dev_id = sas_dev->device_id;
+ 	struct hisi_sas_itct *itct = &hisi_hba->itct[dev_id];
+-	u32 reg_val = hisi_sas_read32(hisi_hba, ENT_INT_SRC3);
+ 	struct device *dev = hisi_hba->dev;
++	unsigned long flags;
++	u32 reg_val;
+ 
+-	sas_dev->completion = &completion;
+-
++	spin_lock_irqsave(&hisi_hba->itct_clr_lock, flags);
+ 	/* clear the itct interrupt state */
++	reg_val = hisi_sas_read32(hisi_hba, ENT_INT_SRC3);
+ 	if (ENT_INT_SRC3_ITC_INT_MSK & reg_val)
+ 		hisi_sas_write32(hisi_hba, ENT_INT_SRC3,
+ 				 ENT_INT_SRC3_ITC_INT_MSK);
+ 
+ 	/* clear the itct table */
++	reinit_completion(&hisi_hba->itct_clr_comp);
++	hisi_hba->itct_clr_active = true;
+ 	reg_val = ITCT_CLR_EN_MSK | (dev_id & ITCT_DEV_MSK);
+ 	hisi_sas_write32(hisi_hba, ITCT_CLR, reg_val);
++	spin_unlock_irqrestore(&hisi_hba->itct_clr_lock, flags);
+ 
+-	if (!wait_for_completion_timeout(sas_dev->completion,
++	if (!wait_for_completion_timeout(&hisi_hba->itct_clr_comp,
+ 					 HISI_SAS_CLEAR_ITCT_TIMEOUT)) {
++		spin_lock_irqsave(&hisi_hba->itct_clr_lock, flags);
++		hisi_hba->itct_clr_active = false;
++		hisi_sas_write32(hisi_hba, ITCT_CLR, 0);
++		reg_val = hisi_sas_read32(hisi_hba, ENT_INT_SRC3);
++		if (ENT_INT_SRC3_ITC_INT_MSK & reg_val)
++			hisi_sas_write32(hisi_hba, ENT_INT_SRC3,
++					 ENT_INT_SRC3_ITC_INT_MSK);
++		spin_unlock_irqrestore(&hisi_hba->itct_clr_lock, flags);
++		if (hisi_hba->pci_dev) {
++			int irq = pci_irq_vector(hisi_hba->pci_dev,
++						 IRQ_AXI_INDEX);
++
++			if (irq > 0)
++				synchronize_irq(irq);
++		}
+ 		dev_warn(dev, "failed to clear ITCT\n");
+ 		return -ETIMEDOUT;
+ 	}
+@@ -2198,6 +2216,8 @@ static irqreturn_t fatal_axi_int_v3_hw(int irq_no, void *p)
+ 	struct hisi_hba *hisi_hba = p;
+ 	struct device *dev = hisi_hba->dev;
+ 	struct pci_dev *pdev = hisi_hba->pci_dev;
++	bool complete_itct = false;
++	unsigned long flags;
+ 	int i;
+ 
+ 	irq_msk = hisi_sas_read32(hisi_hba, ENT_INT_SRC_MSK3);
+@@ -2244,19 +2264,27 @@ static irqreturn_t fatal_axi_int_v3_hw(int irq_no, void *p)
+ 
+ 	fatal_ecc_int_v3_hw(hisi_hba);
+ 
+-	if (irq_value & BIT(ENT_INT_SRC3_ITC_INT_OFF)) {
+-		u32 reg_val = hisi_sas_read32(hisi_hba, ITCT_CLR);
+-		u32 dev_id = reg_val & ITCT_DEV_MSK;
+-		struct hisi_sas_device *sas_dev =
+-				&hisi_hba->devices[dev_id];
++	irq_value &= 0x1df00 & ~ENT_INT_SRC3_ITC_INT_MSK;
++	if (irq_value)
++		hisi_sas_write32(hisi_hba, ENT_INT_SRC3, irq_value);
+ 
++	spin_lock_irqsave(&hisi_hba->itct_clr_lock, flags);
++	if (!(irq_msk & ENT_INT_SRC3_ITC_INT_MSK) &&
++	    (hisi_sas_read32(hisi_hba, ENT_INT_SRC3) &
++	     ENT_INT_SRC3_ITC_INT_MSK)) {
++		hisi_sas_write32(hisi_hba, ENT_INT_SRC3,
++				 ENT_INT_SRC3_ITC_INT_MSK);
+ 		hisi_sas_write32(hisi_hba, ITCT_CLR, 0);
+ 		dev_dbg(dev, "clear ITCT ok\n");
+-		complete(sas_dev->completion);
++		if (hisi_hba->itct_clr_active) {
++			hisi_hba->itct_clr_active = false;
++			complete_itct = true;
++		}
+ 	}
+-
+-	hisi_sas_write32(hisi_hba, ENT_INT_SRC3, irq_value & 0x1df00);
+ 	hisi_sas_write32(hisi_hba, ENT_INT_SRC_MSK3, irq_msk);
++	if (complete_itct)
++		complete(&hisi_hba->itct_clr_comp);
++	spin_unlock_irqrestore(&hisi_hba->itct_clr_lock, flags);
+ 
+ 	return IRQ_HANDLED;
+ }
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
